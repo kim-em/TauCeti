@@ -14,31 +14,34 @@ import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 import Mathlib.Analysis.Normed.Group.Ultra
 import TauCeti.Analysis.Normed.Operator.Extend
 import TauCeti.Topology.ContinuousMap.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral measures from finite coordinates on the p-adic units
 
-A compatible family of integral coefficients on the finite groups `(ℤ/p^nℤ)ˣ` defines
-integration on locally constant tests by finite summation. Refinement independence makes this
-well-defined, and its norm bound allows extension to all continuous tests. The resulting measure
-has exactly the prescribed coordinates and is unique. This gives a finite-coordinate construction
-of measures without using compactness of a space of measures.
+A compatible family of integral coefficients on the finite groups $`(\mathbb{Z}/p^n\mathbb{Z})^x`
+defines integration on locally constant tests by finite summation. Refinement independence makes
+this well-defined, and its norm bound allows extension to all continuous tests. The resulting
+measure has exactly the prescribed coordinates and is unique. This gives a finite-coordinate
+construction of measures without using compactness of a space of measures.
 
 The descent and density of cylinder functions are supplied by
-`TauCeti.NumberTheory.Padics.CongruenceQuotients`. Finite coefficients form `Finsupp`-valued
-coordinate families; reconstructed measures use Mathlib's `AbstractMeasure` carrier and the
-existing `AbstractMeasure.finiteProjection`.
+{module}`TauCeti.NumberTheory.Padics.CongruenceQuotients`. Finite coefficients form
+{name}`Finsupp`-valued coordinate families; reconstructed measures use Mathlib's
+{name}`AbstractMeasure` carrier and the existing {name}`AbstractMeasure.finiteProjection`.
 
-The reconstruction API is in `TauCeti`. The measure lemmas
-`AbstractMeasure.finiteProjection_unitsToZModPow_ext` and
-`AbstractMeasure.mapDomain_finiteProjection_unitsToZModPow` prove uniqueness and compatibility,
-respectively; `TauCeti.ofUnitCoordinates_finiteProjection` reconstructs a measure.
-`AbstractMeasure.jointUnitCoordinates` records these coefficients modulo every power of the prime;
-its joint coordinates also determine the measure.
+The reconstruction API is in the TauCeti namespace. The measure lemmas
+{forward}`AbstractMeasure.finiteProjection_unitsToZModPow_ext` and
+{forward}`AbstractMeasure.mapDomain_finiteProjection_unitsToZModPow` prove uniqueness and
+compatibility, respectively; {forward}`TauCeti.ofUnitCoordinates_finiteProjection` reconstructs a
+measure. {forward}`AbstractMeasure.jointUnitCoordinates` records these coefficients modulo every
+power of the prime; its joint coordinates also determine the measure.
 
 ## References
 
-J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
+J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
 Definitions 3.7–3.8, Remarks 3.11–3.12 and Proposition 3.16 with its inverse construction.
 -/
 
@@ -85,7 +88,7 @@ theorem mapDomain_finiteProjection_unitsToZModPow {R : Type*} [TopologicalSpace 
     (finiteProjection_comp (PadicInt.unitsToZModPow (p := p) n).toContinuousMap t μ).symm
 
 /-- Joint coordinates record finite unit coefficients at independent coefficient precision
-`r` and group depth `n`. Each target ring has its discrete topology. -/
+$`r` and group depth $`n`. Each target ring has its discrete topology. -/
 def jointUnitCoordinates : D(ℤ_[p]ˣ, ℤ_[p]) →+
     ∀ r n : ℕ, (ZMod (p ^ n))ˣ → ZMod (p ^ r) where
   toFun μ r n a := jointFiniteProjection r (PadicInt.unitsToZModPow (p := p) n).toContinuousMap μ a

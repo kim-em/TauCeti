@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.Primorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coprimality to a primorial
 
-The primorial `m#` is the product of the primes `p ≤ m`, so a natural number is coprime to it
-exactly when it has no prime factor `p ≤ m`. This is the form in which sieves use the primorial:
-the integers coprime to `m#` are the integers that survive sifting by the primes up to `m`.
+The primorial $`m\#` is the product of the primes $`p \le m`, so a natural number is coprime to it
+exactly when it has no prime factor $`p \le m`. This is the form in which sieves use the primorial:
+the integers coprime to $`m\#` are the integers that survive sifting by the primes up to $`m`.
 
 ## Main results
 
-* `Nat.coprime_primorial_iff`: `n` is coprime to `m#` exactly when no prime `p ≤ m` divides `n`.
+* {forward}`Nat.coprime_primorial_iff`: $`n` is coprime to $`m\#` exactly when no prime $`p \le m`
+  divides $`n`.
 -/
 
 public section
 
 namespace Nat
 
-/-- A natural number is coprime to the primorial `m#` exactly when no prime `p ≤ m` divides
+/-- A natural number is coprime to the primorial $`m\#` exactly when no prime $`p \le m` divides
 it. -/
 theorem coprime_primorial_iff {n m : ℕ} :
     n.Coprime (primorial m) ↔ ∀ p : ℕ, p.Prime → p ≤ m → ¬p ∣ n := by

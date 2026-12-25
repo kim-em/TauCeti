@@ -10,20 +10,22 @@ public import TauCeti.NumberTheory.Padics.Measure.Clopen.Topology
 public import TauCeti.NumberTheory.Padics.Measure.FiniteProjection
 public import TauCeti.NumberTheory.Padics.Measure.Multiples
 
+set_option doc.verso true
+
 /-!
 # Restricting p-adic measures to residue classes
 
-The residue classes modulo `p ^ n` give a finite clopen partition of `ℤ_p`. Weighting by their
-indicators defines orthogonal projectors on measures on the ambient space, whose sum is the
+The residue classes modulo $`p^n` give a finite clopen partition of $`\mathbb{Z}_p`. Weighting by
+their indicators defines orthogonal projectors on measures on the ambient space, whose sum is the
 identity. Passing to a finer modulus decomposes each projector into the projectors above it.
 
 These restrictions agree with restriction to the clopen subtype followed by inclusion. Their
 masses are the finite coordinates of a measure, and their Amice coefficients are the corresponding
-restricted Mahler moments. Depth zero is allowed and gives the identity, including at `p = 2`.
+restricted Mahler moments. Depth zero is allowed and gives the identity, including at $`p = 2`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.5.3–5,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.5.3–5,
   Remark 3.31 and equation (3-5).
 -/
 
@@ -42,7 +44,8 @@ variable {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
 local instance instContinuousMulResidue : ContinuousMul C(ℤ_[p], R) :=
   ContinuousMap.instContinuousMulOfLocallyCompactSpace
 
-/-- Restriction to a residue class, extended by zero on the ambient `ℤ_p` measure carrier. -/
+/-- Restriction to a residue class, extended by zero on the ambient $`\mathbb{Z}_p` measure carrier.
+-/
 def restrictResidue (n : ℕ) (a : ZMod (p ^ n)) : D(ℤ_[p], R) →ₗ[R] D(ℤ_[p], R) :=
   weight (fiberIndicator ⟨PadicInt.toZModPow n, PadicInt.continuous_toZModPow n⟩ a)
 
@@ -110,7 +113,7 @@ theorem sum_restrictResidue (n : ℕ) (μ : D(ℤ_[p], R)) :
   simpa only [map_sum, _root_.sum_apply, coe_toCLMEquiv, restrictResidue_apply] using
     congrArg μ hfun
 
-/-- Modulo `p ^ 0 = 1` there is only one residue class, so restriction is the identity. -/
+/-- Modulo $`p^0 = 1` there is only one residue class, so restriction is the identity. -/
 @[simp]
 theorem restrictResidue_zero_depth (a : ZMod (p ^ 0)) (μ : D(ℤ_[p], R)) :
     restrictResidue 0 a μ = μ := by
@@ -209,7 +212,7 @@ theorem continuous_restrictResidue_weak (n : ℕ) (a : ZMod (p ^ n)) :
   exact (h.comp (Clopens.continuous_restrictClopen_weak (PadicInt.residueClopen n a))).congr
     fun μ ↦ (restrictResidue_eq_map_restrictClopen n a μ).symm
 
-/-- The zero residue class modulo `p` recovers restriction to the multiples of `p`. -/
+/-- The zero residue class modulo {lean}`p` recovers restriction to the multiples of {lean}`p`. -/
 theorem restrictResidue_one_zero (μ : D(ℤ_[p], R)) :
     restrictResidue 1 0 μ = restrictMultiples μ := by
   ext f

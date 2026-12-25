@@ -7,81 +7,87 @@ module
 
 public import TauCeti.NumberTheory.Padics.Distribution.AnalyticStage
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Summation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic functions on finitely many polydiscs
 
-Let `T` be a finite set of charts and `ι` a finite set of coordinates. A function analytic on the
-closed unit polydiscs `ℤ_pᶥ` of the charts `t ∈ T` is a family of restricted power series
+Let $`T` be a finite set of charts and $`\iota` a finite set of coordinates. A function analytic on
+the closed unit polydiscs $`\mathbb{Z}_p^\iota` of the charts $`t \in T` is a family of restricted
+power series
 
-`w ↦ ∑ₙ wⁿ • c(t, n)`,  `wⁿ = ∏ᵢ wᵢ ^ nᵢ`,
+$`w \mapsto \sum_n w^n \cdot c(t, n)`,  $`w^n = \prod_i w_i^{n_i}`,
 
-in the normalized chart coordinates `w ∈ ℤ_pᶥ`, whose coefficients `c(t, n)` tend to zero. With
-coefficients in a complete ultrametric normed `ℤ_p`-module `E`, the coefficient families make up
-the Banach space `C₀(T × (ι → ℕ), E)` of families tending to zero, normed by the largest
-coefficient. This space is used directly as the analytic stage on the polydiscs: in the
-applications the chart of `t` is `z = a_t + pʰ w` for a centre `a_t` and a radius `p⁻ʰ`, and the
-stage is the radius-`h` stage of the compact `p`-adic manifold covered by these charts. Taking
-`E` to be a Banach algebra `A` gives the stages of `A`-valued analytic functions.
+in the normalized chart coordinates $`w \in \mathbb{Z}_p^\iota`, whose coefficients $`c(t, n)` tend
+to zero. With coefficients in a complete ultrametric normed $`\mathbb{Z}_p`-module $`E`, the
+coefficient families make up the Banach space $`C_0(T \times (\iota \to \mathbb{N}), E)` of families
+tending to zero, normed by the largest coefficient. This space is used directly as the analytic
+stage on the polydiscs: in the applications the chart of $`t` is $`z = a_t + p^h w` for a centre
+$`a_t` and a radius $`p^{-h}`, and the stage is the radius-$`h` stage of the compact $`p`-adic
+manifold covered by these charts. Taking $`E` to be a Banach algebra $`A` gives the stages of
+$`A`-valued analytic functions.
 
-The realization `TauCeti.polydiscEval p S` sends a coefficient family to the continuous function
-`(t, w) ↦ ∑ₙ wⁿ • c(t, n)` on `T × ℤ_pᶥ`; it is `TauCeti.restrictedSeriesEval` for the
-monomials `wⁿ`, the construction that also underlies `TauCeti.AnalyticStage.eval`. It is
-linear over every scalar ring acting on `E` compatibly with `ℤ_p`, and does not increase
-norms. Its values are the sums of the power series
-(`TauCeti.hasSum_polydiscEval_apply`); a monomial supported on one chart realizes to that
-monomial on that chart and to zero on the others (`TauCeti.polydiscEval_single`); and for zero
-coordinates the realization reads off the constant coefficient of each chart
-(`TauCeti.polydiscEval_apply_of_isEmpty`).
+The realization {forward}`TauCeti.polydiscEval` $`p` $`S` sends a coefficient family to the
+continuous function $`(t, w) \mapsto \sum_n w^n \cdot c(t, n)` on $`T \times \mathbb{Z}_p^\iota`; it
+is {name}`TauCeti.restrictedSeriesEval` for the monomials $`w^n`, the construction that also
+underlies {name}`TauCeti.AnalyticStage.eval`. It is linear over every scalar ring acting on $`E`
+compatibly with $`\mathbb{Z}_p`, and does not increase norms. Its values are the sums of the power
+series ({forward}`TauCeti.hasSum_polydiscEval_apply`); a monomial supported on one chart realizes to
+that monomial on that chart and to zero on the others ({forward}`TauCeti.polydiscEval_single`); and
+for zero coordinates the realization reads off the constant coefficient of each chart
+({forward}`TauCeti.polydiscEval_apply_of_isEmpty`).
 
-The coefficient families are kept distinct from the functions they define, and the main result
-is that no information is lost when multiplication by `p` on `E` is injective, for instance over
-a field of characteristic zero: the realization is injective
-(`TauCeti.polydiscEval_injective`). This rests on the identity theorem for restricted power
-series in several variables (`TauCeti.eq_zero_of_forall_tsum_prod_pow_smul_eq_zero`): a family
-tending to zero whose power series vanishes at every point of `ℤ_pᶥ` is zero. It is proved by
-induction on the coordinates. Splitting off one coordinate `w₀` writes the series as
-`∑ₖ w₀ᵏ • eₖ(w')`, where the inner sums `eₖ(w')` again tend to zero; the one-variable identity
-theorem `TauCeti.eq_zero_of_forall_tsum_pow_smul_eq_zero`, the injectivity of
-`TauCeti.AnalyticStage.eval` on the single disc `ℤ_p`, kills every `eₖ(w')`, and the induction
-hypothesis kills their coefficients. Without the regularity hypothesis the realization need not
-be injective: if `p • e = 0` with `e ≠ 0`, the monomials `wᵖ • e` and `w • e` have the same
-realization on `ℤ_p`, since `wᵖ - w ∈ pℤ_p`.
+The coefficient families are kept distinct from the functions they define, and the main result is
+that no information is lost when multiplication by $`p` on $`E` is injective, for instance over a
+field of characteristic zero: the realization is injective
+({forward}`TauCeti.polydiscEval_injective`). This rests on the identity theorem for restricted power
+series in several variables ({forward}`TauCeti.eq_zero_of_forall_tsum_prod_pow_smul_eq_zero`): a
+family tending to zero whose power series vanishes at every point of $`\mathbb{Z}_p^\iota` is zero.
+It is proved by induction on the coordinates. Splitting off one coordinate $`w_0` writes the series
+as $`\sum_k w_0^k \cdot e_k(w')`, where the inner sums $`e_k(w')` again tend to zero; the
+one-variable identity theorem {forward}`TauCeti.eq_zero_of_forall_tsum_pow_smul_eq_zero`, the
+injectivity of {name}`TauCeti.AnalyticStage.eval` on the single disc $`\mathbb{Z}_p`, kills every
+$`e_k(w')`, and the induction hypothesis kills their coefficients. Without the regularity hypothesis
+the realization need not be injective: if $`p \cdot e = 0` with $`e \ne 0`, the monomials
+$`w^p \cdot e` and $`w \cdot e` have the same realization on $`\mathbb{Z}_p`, since
+$`w^p - w \in p\mathbb{Z}_p`.
 
-For coefficients in a Banach space over `ℚ_p` carrying a jointly injective family of functionals
-into fields, coefficient recovery on `ℤ_pⁿ` is also
-`TauCeti.MvPowerSeries.IsRestrictedFamily.eq_zero_of_familyEval_padicInt_eq_zero`, proved by
-Strassmann's theorem. The identity theorem here needs neither a `ℚ_p`-structure nor functionals,
-only that `p` is a nonzerodivisor on `E`, so it also applies to integral coefficient lattices such
-as `ℤ_p` or the unit ball of a Banach algebra.
+For coefficients in a Banach space over $`\mathbb{Q}_p` carrying a jointly injective family of
+functionals into fields, coefficient recovery on $`\mathbb{Z}_p^n` is also
+{name (scope := "TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Eval")}`TauCeti.MvPowerSeries.IsRestrictedFamily.eq_zero_of_familyEval_padicInt_eq_zero`,
+proved by Strassmann's theorem. The identity theorem here needs neither a $`\mathbb{Q}_p`-structure
+nor functionals, only that $`p` is a nonzerodivisor on $`E`, so it also applies to integral
+coefficient lattices such as $`\mathbb{Z}_p` or the unit ball of a Banach algebra.
 
 ## Main definitions
 
-* `TauCeti.polydiscEval p S`: the realization
-  `C₀(T × (ι → ℕ), E) →L[S] C(T × (ι → ℤ_p), E)`.
+* {forward}`TauCeti.polydiscEval` $`p` $`S`: the realization a continuous $`S`-linear map from
+  $`C_0(T \times (\iota \to \mathbb{N}), E)` to $`C(T \times (\iota \to \mathbb{Z}_p), E)`.
 
 ## Main results
 
-* `TauCeti.hasSum_polydiscEval_apply`, `TauCeti.polydiscEval_apply`: the realization at
-  `(t, w)` is the sum `∑ₙ wⁿ • c(t, n)`.
-* `TauCeti.norm_polydiscEval_le`, `TauCeti.opNorm_polydiscEval_le_one`: the realization does
-  not increase norms.
-* `TauCeti.polydiscEval_single`: the realization of a monomial on one chart.
-* `TauCeti.polydiscEval_apply_of_isEmpty`: zero-dimensional charts.
-* `TauCeti.polydiscEval_eq_polydiscEval_padicInt`: the realization does not depend on the scalar
-  ring.
-* `TauCeti.eq_zero_of_forall_tsum_pow_smul_eq_zero`: the identity theorem for restricted power
-  series on `ℤ_p`.
-* `TauCeti.eq_zero_of_forall_tsum_prod_pow_smul_eq_zero`: the identity theorem for restricted
-  power series on `ℤ_pᶥ`.
-* `TauCeti.polydiscEval_injective`: the realization is injective when multiplication by `p` on
-  `E` is injective.
+* {forward}`TauCeti.hasSum_polydiscEval_apply`, {forward}`TauCeti.polydiscEval_apply`: the
+  realization at $`(t, w)` is the sum $`\sum_n w^n \cdot c(t, n)`.
+* {forward}`TauCeti.norm_polydiscEval_le`, {forward}`TauCeti.opNorm_polydiscEval_le_one`: the
+  realization does not increase norms.
+* {forward}`TauCeti.polydiscEval_single`: the realization of a monomial on one chart.
+* {forward}`TauCeti.polydiscEval_apply_of_isEmpty`: zero-dimensional charts.
+* {forward}`TauCeti.polydiscEval_eq_polydiscEval_padicInt`: the realization does not depend on the
+  scalar ring.
+* {forward}`TauCeti.eq_zero_of_forall_tsum_pow_smul_eq_zero`: the identity theorem for restricted
+  power series on $`\mathbb{Z}_p`.
+* {forward}`TauCeti.eq_zero_of_forall_tsum_prod_pow_smul_eq_zero`: the identity theorem for
+  restricted power series on $`\mathbb{Z}_p^\iota`.
+* {forward}`TauCeti.polydiscEval_injective`: the realization is injective when multiplication by
+  $`p` on $`E` is injective.
 
 ## References
 
 * P. Schneider, J. Teitelbaum, *Locally analytic distributions and p-adic representation theory,
   with applications to GL₂*, J. Amer. Math. Soc. 15 (2002), 443–468, §1.
-* P. Schneider, *p-Adic Lie Groups*, Grundlehren der mathematischen Wissenschaften 344,
+* P. Schneider, _p-Adic Lie Groups_, Grundlehren der mathematischen Wissenschaften 344,
   Springer, 2011, §5.
 -/
 
@@ -101,10 +107,11 @@ section OneVariable
 variable {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E]
   [IsUltrametricDist E] [CompleteSpace E]
 
-/-- **Identity theorem for restricted power series on `ℤ_p`.** If multiplication by `p` on `E`
-is injective, a sequence of coefficients `f : ℕ → E` tending to zero whose power series
-`∑ₙ wⁿ • f n` vanishes at every point `w` of `ℤ_p` is zero. This is the injectivity of the
-evaluation of the analytic stage of level `0`, whose single disc is `ℤ_p` with coordinate `w`. -/
+/-- *Identity theorem for restricted power series on $`\mathbb{Z}_p`.* If multiplication by
+{lean}`p` on {lean}`E` is injective, a sequence of coefficients $`f : \mathbb{N} \to E` tending to
+zero whose power series $`\sum_n w^n \cdot f(n)` vanishes at every point $`w` of $`\mathbb{Z}_p` is
+zero. This is the injectivity of the evaluation of the analytic stage of level $`0`, whose single
+disc is $`\mathbb{Z}_p` with coordinate $`w`. -/
 theorem eq_zero_of_forall_tsum_pow_smul_eq_zero (hpE : IsSMulRegular E (p : ℤ_[p]))
     {f : ℕ → E} (hf : Tendsto f cofinite (𝓝 0)) (h : ∀ w : ℤ_[p], ∑' n, w ^ n • f n = 0) :
     f = 0 := by
@@ -175,9 +182,10 @@ private theorem eq_zero_of_forall_tsum_prod_pow_smul_eq_zero_option
   rw [← e.symm_apply_apply n]
   exact hn
 
-/-- **Identity theorem for restricted power series on `ℤ_pᶥ`.** If multiplication by `p` on `E`
-is injective, a family of coefficients `f : (ι → ℕ) → E` tending to zero whose power series
-`∑ₙ wⁿ • f n` vanishes at every point `w` of `ℤ_pᶥ` is zero. -/
+/-- *Identity theorem for restricted power series on $`\mathbb{Z}_p^\iota`.* If multiplication by
+{lean}`p` on {lean}`E` is injective, a family of coefficients $`f : (\iota \to \mathbb{N}) \to E`
+tending to zero whose power series $`\sum_n w^n \cdot f(n)` vanishes at every point $`w` of
+$`\mathbb{Z}_p^\iota` is zero. -/
 theorem eq_zero_of_forall_tsum_prod_pow_smul_eq_zero (hpE : IsSMulRegular E (p : ℤ_[p]))
     {ι : Type*} [Fintype ι] {f : (ι → ℕ) → E} (hf : Tendsto f cofinite (𝓝 0))
     (h : ∀ w : ι → ℤ_[p], ∑' n, (∏ i, w i ^ n i) • f n = 0) : f = 0 := by
@@ -217,27 +225,29 @@ variable {T ι E : Type*} [TopologicalSpace T] [DiscreteTopology T] [Finite T] [
 variable (p) (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E]
   [SMulCommClass ℤ_[p] S E]
 
-/-- The **realization** of the analytic stage on finitely many polydiscs: the coefficient family
-`c` defines the continuous function `(t, w) ↦ ∑ₙ wⁿ • c(t, n)` on `T × ℤ_pᶥ`, where
-`wⁿ = ∏ᵢ wᵢ ^ nᵢ` and `w` is the normalized coordinate on the chart of `t`. It is linear over
-every scalar ring `S` acting on `E` compatibly with `ℤ_p`. -/
+/-- The *realization* of the analytic stage on finitely many polydiscs: the coefficient family $`c`
+defines the continuous function $`(t, w) \mapsto \sum_n w^n \cdot c(t, n)` on
+$`T \times \mathbb{Z}_p^\iota`, where $`w^n = \prod_i w_i^{n_i}` and $`w` is the normalized
+coordinate on the chart of $`t`. It is linear over every scalar ring {lean}`S` acting on {lean}`E`
+compatibly with $`\mathbb{Z}_p`. -/
 noncomputable def polydiscEval : C₀(T × (ι → ℕ), E) →L[S] C(T × (ι → ℤ_[p]), E) :=
   restrictedSeriesEval S fun n ↦ ⟨fun w ↦ ∏ i, w i ^ n i, by fun_prop⟩
 
 variable {p}
 
-/-- The realization of `c` at `(t, w)` is the sum of the power series `∑ₙ wⁿ • c(t, n)` of the
-chart `t` at the point `w`. -/
+/-- The realization of {lean}`c` at $`(t, w)` is the sum of the power series
+$`\sum_n w^n \cdot c(t, n)` of the chart {lean}`t` at the point {lean}`w`. -/
 theorem hasSum_polydiscEval_apply (c : C₀(T × (ι → ℕ), E)) (t : T) (w : ι → ℤ_[p]) :
     HasSum (fun n ↦ (∏ i, w i ^ n i) • c (t, n)) (polydiscEval p S c (t, w)) :=
   hasSum_restrictedSeriesEval_apply S _ c t w
 
-/-- The realization of `c` at `(t, w)` is `∑' n, wⁿ • c(t, n)`. -/
+/-- The realization of {lean}`c` at $`(t, w)` is $`\sum_n w^n \cdot c(t, n)`. -/
 theorem polydiscEval_apply (c : C₀(T × (ι → ℕ), E)) (t : T) (w : ι → ℤ_[p]) :
     polydiscEval p S c (t, w) = ∑' n, (∏ i, w i ^ n i) • c (t, n) :=
   (hasSum_polydiscEval_apply S c t w).tsum_eq.symm
 
-/-- The realization `polydiscEval p S c` does not depend on the auxiliary scalar ring `S`. -/
+/-- The realization {lean}`polydiscEval p S c` does not depend on the auxiliary scalar ring
+{lean}`S`. -/
 theorem polydiscEval_eq_polydiscEval_padicInt (c : C₀(T × (ι → ℕ), E)) :
     polydiscEval p S c = polydiscEval p ℤ_[p] c := by
   ext ⟨t, w⟩
@@ -248,15 +258,15 @@ on the polydiscs is at most its largest coefficient. -/
 theorem norm_polydiscEval_le (c : C₀(T × (ι → ℕ), E)) : ‖polydiscEval p S c‖ ≤ ‖c‖ :=
   norm_restrictedSeriesEval_le S _ c
 
-/-- The realization has operator norm at most `1`. -/
+/-- The realization has operator norm at most $`1`. -/
 theorem opNorm_polydiscEval_le_one {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E]
     [SMulCommClass ℤ_[p] 𝕜 E] :
     ‖polydiscEval (T := T) (ι := ι) (E := E) p 𝕜‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun c ↦ by
     simpa using norm_polydiscEval_le 𝕜 c
 
-/-- The realization of the monomial `single (t, n) e` is `wⁿ • e` on the chart of `t` and zero on
-the other charts. -/
+/-- The realization of the monomial {lean}`ZeroAtInftyContinuousMap.single (t, n) e` is
+$`w^n \cdot e` on the chart of {lean}`t` and zero on the other charts. -/
 @[simp]
 theorem polydiscEval_single [DecidableEq T] (t : T) (n : ι → ℕ) (e : E) (s : T)
     (w : ι → ℤ_[p]) :
@@ -268,16 +278,16 @@ theorem polydiscEval_single [DecidableEq T] (t : T) (n : ι → ℕ) (e : E) (s 
     simp [ZeroAtInftyContinuousMap.single_apply, hm]
 
 /-- On zero-dimensional charts the realization reads off the constant coefficient of each chart:
-the realized functions are the locally constant functions on `T`. -/
+the realized functions are the locally constant functions on {lean}`T`. -/
 @[simp]
 theorem polydiscEval_apply_of_isEmpty [IsEmpty ι] (c : C₀(T × (ι → ℕ), E)) (t : T)
     (w : ι → ℤ_[p]) : polydiscEval p S c (t, w) = c (t, default) := by
   rw [polydiscEval_apply, tsum_eq_single default fun m hm ↦ absurd (Subsingleton.elim m _) hm]
   simp
 
-/-- **Injectivity of the realization.** If multiplication by `p` on `E` is injective, a family of
-restricted power series on the polydiscs is determined by the function it defines on
-`T × ℤ_pᶥ`. -/
+/-- *Injectivity of the realization.* If multiplication by {lean}`p` on {lean}`E` is injective, a
+family of restricted power series on the polydiscs is determined by the function it defines on
+$`T \times \mathbb{Z}_p^\iota`. -/
 theorem polydiscEval_injective (hpE : IsSMulRegular E (p : ℤ_[p])) :
     Function.Injective (polydiscEval (T := T) (ι := ι) (E := E) p S) := by
   refine (injective_iff_map_eq_zero (polydiscEval p S)).mpr fun c hc ↦ ?_

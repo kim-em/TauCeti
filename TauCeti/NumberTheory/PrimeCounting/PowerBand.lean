@@ -9,16 +9,18 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Order.Interval.Finset.Nat
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Logarithmic weight of primes with a power in a narrow band
 
 For a fixed positive exponent, the smallest and largest bases in a power band control the
-sum of reciprocal bases. Grouping by a witnessing exponent then bounds the sum of `log p / p`
+sum of reciprocal bases. Grouping by a witnessing exponent then bounds the sum of $`\log p / p`
 without using a prime-counting theorem. This argument works for composite bases as well.
 
-The band estimate is used to charge discarded primes in the loss estimate
-`Formalism.RankGapBounds.WeightedMeanData.Data.LoP` in Levent Alpöge's
-[published formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005).
+The band estimate is used to charge discarded primes in the loss estimate LoP of the source in
+Levent Alpöge's [published
+formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005).
 -/
 
 public section
@@ -27,14 +29,14 @@ open Filter
 
 namespace Finset
 
-/-- The width term `U / L - 1 + P⁻¹` of a band `[L, U]` with `0 < L ≤ U` is nonnegative. -/
+/-- The width term $`U / L - 1 + P^{-1}` of a band $`[L, U]` with $`0 < L \le U` is nonnegative. -/
 private theorem div_sub_one_add_inv_nonneg {L U : ℝ} (hL : 0 < L) (hLU : L ≤ U) (P : ℕ) :
     0 ≤ U / L - 1 + (P : ℝ)⁻¹ := by
   have : 1 ≤ U / L := (one_le_div hL).2 hLU
   positivity
 
-/-- The reciprocal sum over natural numbers `n ≥ P` whose `k`th powers lie in `[L, U]` is
-bounded by the relative width `U / L - 1` and the weight of one endpoint. -/
+/-- The reciprocal sum over natural numbers $`n \ge P` whose {lean}`k`th powers lie in $`[L, U]` is
+bounded by the relative width $`U / L - 1` and the weight of one endpoint. -/
 theorem sum_inv_le_of_pow_mem_Icc (s : Finset ℕ) {P k : ℕ} {L U : ℝ}
     (hP : 0 < P) (hk : 0 < k) (hL : 0 < L) (hLU : L ≤ U)
     (hs : ∀ n ∈ s, P ≤ n ∧ (n : ℝ) ^ k ∈ Set.Icc L U) :
@@ -76,8 +78,8 @@ theorem sum_inv_le_of_pow_mem_Icc (s : Finset ℕ) {P k : ℕ} {L U : ℝ}
       gcongr
       exact ha.1
 
-/-- Bound the logarithmic weight of a finite set of bases `n ≥ P` each having a positive
-power in `[L, U]`. A base with several witnessing exponents is still counted only once. -/
+/-- Bound the logarithmic weight of a finite set of bases $`n \ge P` each having a positive
+power in $`[L, U]`. A base with several witnessing exponents is still counted only once. -/
 theorem sum_log_div_le_of_exists_pow_mem_Icc (s : Finset ℕ) {P : ℕ} {L U : ℝ}
     (hP : 1 < P) (hL : 0 < L) (hLU : L ≤ U)
     (hs : ∀ n ∈ s, P ≤ n ∧ ∃ k : ℕ, 0 < k ∧ (n : ℝ) ^ k ∈ Set.Icc L U) :
@@ -134,10 +136,10 @@ end Finset
 
 namespace TauCeti
 
-/-- Uniform narrow-band estimate: if `log (2 * X) ≤ C * x ^ δ` for some fixed `δ < 1/2`,
-a relative width at most `x⁻²` and a base cutoff at least `x²` give a logarithmic weight
-of at most `c / x` for every `c > 0` at sufficiently large scales. The threshold is
-independent of the band centre, its width, the cutoff, and the selected bases. -/
+/-- Uniform narrow-band estimate: if $`\log (2 \cdot X) \le C \cdot x^{\delta}` for some fixed
+$`\delta < 1/2`, a relative width at most $`x^{-2}` and a base cutoff at least $`x^2` give a
+logarithmic weight of at most $`c / x` for every $`c > 0` at sufficiently large scales. The
+threshold is independent of the band centre, its width, the cutoff, and the selected bases. -/
 theorem eventually_sum_log_div_le_of_exists_pow_mem_Icc (C : ℝ) {δ c : ℝ}
     (hδ : δ < 1 / 2) (hc : 0 < c) :
     ∀ᶠ x : ℝ in atTop, ∀ (X ρ : ℝ) (P : ℕ) (s : Finset ℕ),

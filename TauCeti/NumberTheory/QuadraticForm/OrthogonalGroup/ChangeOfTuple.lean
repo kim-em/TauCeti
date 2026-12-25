@@ -6,41 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.DoubleCoset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the compatible compact-open tuple
 
-Let `U` and `U'` be compatible compact-open tuples for a rational quadratic form whose
-orthogonal and Spin reference families agree at almost every prime; for instance `U'` may be the
-shrinking `U.infOpenSubgroup W hW` of `U` at finitely many primes. The finite adelic groups
-`O(V)(𝔸_f)`, `SO(V)(𝔸_f)` and `Spin(V)(𝔸_f)` built from the two tuples are then identified by
-`TauCeti.restrictedProductCongr`, which is the identity on coordinates. This file shows that these
-identifications carry the rational diagonal of one tuple to the rational diagonal of the other;
-these are the orthogonal instances of `TauCeti.rationalDiagonal_change_family`.
+Let $`U` and $`U'` be compatible compact-open tuples for a rational quadratic form whose orthogonal
+and Spin reference families agree at almost every prime; for instance $`U'` may be the shrinking
+{name}`TauCeti.QuadraticMap.OrthogonalCompactOpens.infOpenSubgroup` applied to $`U`, $`W` and $`hW`
+of $`U` at finitely many primes. The finite adelic groups $`O(V)(\mathbb{A}_f)`,
+$`\operatorname{SO}(V)(\mathbb{A}_f)` and $`\operatorname{Spin}(V)(\mathbb{A}_f)` built from the two
+tuples are then identified by {name}`TauCeti.restrictedProductCongr`, which is the identity on
+coordinates. This file shows that these identifications carry the rational diagonal of one tuple to
+the rational diagonal of the other; these are the orthogonal instances of
+{name}`TauCeti.rationalDiagonal_change_family`.
 
 They need not identify the everywhere-integral subgroups: by
-`TauCeti.map_integralSubgroup_restrictedProductCongr_eq_iff` they do so only when the reference
-families agree at every prime. So for two tuples differing at a single prime, transport along the
-identification matches the class set `G(ℚ) \ G(𝔸_f) / ∏_p U_p` with the quotient by the image of
-`∏_p U_p`, which is not `∏_p U'_p`. What there is, when one tuple is contained in the other at every
-prime, is the comparison map of class sets obtained by transporting along the identification and
-then enlarging the right compact-open subgroup with `DoubleCoset.quotientMapOfLERight`. That map
-sends the class of an adele to the class of the same adele, and it is surjective.
+{name}`TauCeti.map_integralSubgroup_restrictedProductCongr_eq_iff` they do so only when the
+reference families agree at every prime. So for two tuples differing at a single prime, transport
+along the identification matches the class set
+$`G(\mathbb{Q}) \backslash G(\mathbb{A}_f) / \prod_p U_p` with the quotient by the image of
+$`\prod_p U_p`, which is not $`\prod_p U'_p`. What there is, when one tuple is contained in the
+other at every prime, is the comparison map of class sets obtained by transporting along the
+identification and then enlarging the right compact-open subgroup with
+{name}`DoubleCoset.quotientMapOfLERight`. That map sends the class of an adele to the class of the
+same adele, and it is surjective.
 
 ## Main results
 
-* `OrthogonalCompactOpens.restrictedProductCongr_finiteAdelicOrthogonalDiagonal`, and its special
-  orthogonal and Spin versions: the identifications commute with the rational diagonals.
-* `OrthogonalCompactOpens.map_integralSubgroup_infOpenSubgroup_orthogonal_eq_iff`: shrinking a
-  tuple at some prime changes the everywhere-integral subgroup, even after the identification.
-* `OrthogonalCompactOpens.finiteAdelicOrthogonalDoubleCosetMapOfTupleLE`, and its special
-  orthogonal and Spin versions: the comparison of class sets for nested tuples, with its value on
-  representatives and its surjectivity.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.restrictedProductCongr_finiteAdelicOrthogonalDiagonal)}`OrthogonalCompactOpens.restrictedProductCongr_finiteAdelicOrthogonalDiagonal`,
+  and its special orthogonal and Spin versions: the identifications commute with the rational
+  diagonals.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.map_integralSubgroup_infOpenSubgroup_orthogonal_eq_iff)}`OrthogonalCompactOpens.map_integralSubgroup_infOpenSubgroup_orthogonal_eq_iff`:
+  shrinking a tuple at some prime changes the everywhere-integral subgroup, even after the
+  identification.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicOrthogonalDoubleCosetMapOfTupleLE)}`OrthogonalCompactOpens.finiteAdelicOrthogonalDoubleCosetMapOfTupleLE`,
+  and its special orthogonal and Spin versions: the comparison of class sets for nested tuples, with
+  its value on representatives and its surjectivity.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101–102.
-* A. Weil, *Adeles and Algebraic Groups* (1982), Chapter I.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101–102.
+* A. Weil, _Adeles and Algebraic Groups_ (1982), Chapter I.
 -/
 
 public section
@@ -136,9 +145,10 @@ end SpecialOrthogonal
 
 /-! ### Integral subgroups of a shrunken tuple -/
 
-/-- Shrinking a tuple by open subgroups `W` leaves the ambient finite adelic orthogonal group
-unchanged up to `restrictedProductCongr`, but that identification carries `∏_p (U_p^O ⊓ W_p)`
-onto `∏_p U_p^O` only when the shrinking is trivial at every prime. -/
+/-- Shrinking a tuple by open subgroups {lean}`W` leaves the ambient finite adelic orthogonal group
+unchanged up to {name}`restrictedProductCongr`, but that identification carries
+$`\prod_p (U_p^O \sqcap W_p)` onto $`\prod_p U_p^O` only when the shrinking is trivial at every
+prime. -/
 theorem map_integralSubgroup_infOpenSubgroup_orthogonal_eq_iff [FiniteDimensional ℚ V]
     (W : ∀ p : Nat.Primes, OpenSubgroup (orthogonalGroup (Q.baseChange ℚ_[p])))
     (hW : ∀ᶠ p in cofinite, U.orthogonal p ≤ W p) :
@@ -152,9 +162,9 @@ theorem map_integralSubgroup_infOpenSubgroup_orthogonal_eq_iff [FiniteDimensiona
 
 /-! ### Comparison of class sets for nested tuples -/
 
-/-- The comparison of finite adelic orthogonal class sets for tuples `U ≤ U'` agreeing at almost
-every prime: transport along `restrictedProductCongr`, then enlarge the right subgroup from the
-image of `∏_p U_p^O` to `∏_p U'_p^O`. -/
+/-- The comparison of finite adelic orthogonal class sets for tuples $`U \le U'` agreeing at almost
+every prime: transport along {name}`restrictedProductCongr`, then enlarge the right subgroup from
+the image of $`\prod_p U_p^O` to $`\prod_p {U'_p}^O`. -/
 def finiteAdelicOrthogonalDoubleCosetMapOfTupleLE
     (hle : ∀ p, U.orthogonal p ≤ U'.orthogonal p)
     (h : ∀ᶠ p in cofinite, U.orthogonal p = U'.orthogonal p) :
@@ -188,9 +198,9 @@ theorem finiteAdelicOrthogonalDoubleCosetMapOfTupleLE_surjective
   unfold finiteAdelicOrthogonalDoubleCosetMapOfTupleLE
   exact (DoubleCoset.quotientMapOfLERight_surjective _ _).comp (Equiv.surjective _)
 
-/-- The comparison of finite adelic Spin class sets for tuples `U ≤ U'` agreeing at almost every
-prime: transport along `restrictedProductCongr`, then enlarge the right subgroup from the image
-of `∏_p U_p^{Spin}` to `∏_p U'_p^{Spin}`. -/
+/-- The comparison of finite adelic Spin class sets for tuples $`U \le U'` agreeing at almost every
+prime: transport along {name}`restrictedProductCongr`, then enlarge the right subgroup from the
+image of $`\prod_p U_p^{\operatorname{Spin}}` to $`\prod_p {U'_p}^{\operatorname{Spin}}`. -/
 def finiteAdelicSpinDoubleCosetMapOfTupleLE
     (hle : ∀ p, U.spin p ≤ U'.spin p) (h : ∀ᶠ p in cofinite, U.spin p = U'.spin p) :
     U.finiteAdelicSpinDoubleCoset → U'.finiteAdelicSpinDoubleCoset :=
@@ -226,10 +236,11 @@ section SpecialOrthogonal
 variable [FiniteDimensional ℚ V]
 
 /-- The comparison of finite adelic special orthogonal class sets for tuples whose special
-orthogonal reference families satisfy `U ≤ U'` and agree at almost every prime: transport along
-`restrictedProductCongr`, then enlarge the right subgroup from the image of `∏_p U_p^{SO}` to
-`∏_p U'_p^{SO}`. The hypotheses follow from the corresponding ones on the orthogonal families by
-`specialOrthogonal_mono` and `eventually_specialOrthogonal_eq`. -/
+orthogonal reference families satisfy $`U \le U'` and agree at almost every prime: transport along
+{name}`restrictedProductCongr`, then enlarge the right subgroup from the image of
+$`\prod_p U_p^{\operatorname{SO}}` to $`\prod_p {U'_p}^{\operatorname{SO}}`. The hypotheses follow
+from the corresponding ones on the orthogonal families by {name}`specialOrthogonal_mono` and
+{name}`eventually_specialOrthogonal_eq`. -/
 def finiteAdelicSpecialOrthogonalDoubleCosetMapOfTupleLE
     (hle : ∀ p, U.specialOrthogonal p ≤ U'.specialOrthogonal p)
     (h : ∀ᶠ p in cofinite, U.specialOrthogonal p = U'.specialOrthogonal p) :

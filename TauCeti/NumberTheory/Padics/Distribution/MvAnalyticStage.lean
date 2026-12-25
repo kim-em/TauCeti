@@ -11,51 +11,62 @@ public import TauCeti.NumberTheory.Padics.Distribution.PolydiscStage
 public import TauCeti.Topology.Algebra.InfiniteSum.Nonarchimedean
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Bilinear.Discrete
 import TauCeti.Analysis.Normed.Ring.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The analytic stages of `ℤ_pⁿ`
+# The analytic stages of $`\mathbb{Z}_p^n`
 
-For a finite set of variables `ι` and `h : ℕ`, the residue classes `a ∈ (ZMod (pʰ))ᶥ` cut `ℤ_pᶥ`
-into the polydiscs `a + pʰℤ_pᶥ`, on which `w = (z - a) / pʰ` is a coordinate running through
-`ℤ_pᶥ`. A function analytic on each of these polydiscs is a family of restricted power series
-`∑ₙ wⁿ • c(a, n)`, `wⁿ = ∏ᵢ wᵢ ^ nᵢ`, whose coefficients tend to zero. With coefficients in a
-complete ultrametric normed `ℤ_p`-module `E` these coefficient families make up the analytic stage
+For a finite set of variables $`\iota` and $`h : \mathbb{N}`, the residue classes
+$`a \in (\operatorname{ZMod}(p^h))^\iota` cut $`\mathbb{Z}_p^\iota` into the polydiscs
+$`a + p^h\mathbb{Z}_p^\iota`, on which $`w = (z - a) / p^h` is a coordinate running through
+$`\mathbb{Z}_p^\iota`. A function analytic on each of these polydiscs is a family of restricted
+power series $`\sum_n w^n \cdot c(a, n)`, $`w^n = \prod_i w_i^{n_i}`, whose coefficients tend to
+zero. With coefficients in a complete ultrametric normed $`\mathbb{Z}_p`-module $`E` these
+coefficient families make up the analytic stage
 
-`LA_h(ℤ_pᶥ, E) = C₀((ZMod (pʰ))ᶥ × ℕᶥ, E)`,
+$`\operatorname{LA}_h(\mathbb{Z}_p^\iota, E) = C_0((\operatorname{ZMod}(p^h))^\iota \times \mathbb{N}^\iota, E)`,
 
-`TauCeti.MvAnalyticStage p ι h E`, normed by the largest coefficient. Its evaluation
-`TauCeti.MvAnalyticStage.eval` is the realization `TauCeti.polydiscEval` of the polydisc charts,
-read through the disc decomposition `TauCeti.PadicInt.discHomeomorph` of each coordinate. For one
-variable the stage is `TauCeti.AnalyticStage`.
+{forward}`TauCeti.MvAnalyticStage` of $`p`, $`\iota`, $`h` and $`E`, normed by the largest
+coefficient. Its evaluation
+{forward}`TauCeti.MvAnalyticStage.eval` is the realization {name}`TauCeti.polydiscEval` of the
+polydisc charts, read through the disc decomposition
+{name (scope := "TauCeti.NumberTheory.Padics.Disc")}`TauCeti.PadicInt.discHomeomorph` of each
+coordinate. For one variable the stage is {name}`TauCeti.AnalyticStage`.
 
-Products of one-variable stages land in the stage in several variables: for `cᵢ ∈ LA_h(ℚ_p)` and
-`e ∈ E`, the coefficient family `(a, n) ↦ (∏ᵢ cᵢ(aᵢ, nᵢ)) • e` lies in `LA_h(ℤ_pᶥ, E)`. This is
-`TauCeti.MvAnalyticStage.prodSMul e`, a continuous multilinear map of norm at most `‖e‖`; it
-evaluates to `z ↦ (∏ᵢ eval cᵢ (zᵢ)) • e`, by the product formula
-`TauCeti.hasSum_prod_of_nonarchimedean` for series in `ℚ_p`, and a coordinate vector of the
-stage is the product of one-variable coordinate vectors. Amice's density theorem in several
+Products of one-variable stages land in the stage in several variables: for
+$`c_i \in \operatorname{LA}_h(\mathbb{Q}_p)` and $`e \in E`, the coefficient family
+$`(a, n) \mapsto (\prod_i c_i(a_i, n_i)) \cdot e` lies in
+$`\operatorname{LA}_h(\mathbb{Z}_p^\iota, E)`. This is {forward}`TauCeti.MvAnalyticStage.prodSMul`
+applied to $`e`, a continuous multilinear map of norm at most $`\|e\|`; it evaluates to
+$`z \mapsto (\prod_i \operatorname{eval}(c_i)(z_i)) \cdot e`, by the product formula
+{name}`TauCeti.hasSum_prod_of_nonarchimedean` for series in $`\mathbb{Q}_p`, and a coordinate vector
+of the stage is the product of one-variable coordinate vectors. Amice's density theorem in several
 variables is deduced from these facts in
-`TauCeti.NumberTheory.Padics.Distribution.Amice.MvPolynomial`.
+{module -checked}`TauCeti.NumberTheory.Padics.Distribution.Amice.MvPolynomial`.
 
 ## Main definitions
 
-* `TauCeti.MvAnalyticStage p ι h E`: the analytic stage of level `h` on `ℤ_pᶥ`.
-* `TauCeti.MvAnalyticStage.eval`: its evaluation `LA_h(ℤ_pᶥ, E) →L C(ℤ_pᶥ, E)`.
-* `TauCeti.MvAnalyticStage.prodSMul`: the coefficient family of `z ↦ (∏ᵢ fᵢ(zᵢ)) • e` from
-  one-variable coefficient vectors of the `fᵢ`.
+* {forward}`TauCeti.MvAnalyticStage` of $`p`, $`\iota`, $`h` and $`E`: the analytic stage of level
+  $`h` on $`\mathbb{Z}_p^\iota`.
+* {forward}`TauCeti.MvAnalyticStage.eval`: its evaluation a continuous linear map from
+  $`\operatorname{LA}_h(\mathbb{Z}_p^\iota, E)` to $`C(\mathbb{Z}_p^\iota, E)`.
+* {forward}`TauCeti.MvAnalyticStage.prodSMul`: the coefficient family of
+  $`z \mapsto (\prod_i f_i(z_i)) \cdot e` from one-variable coefficient vectors of the $`f_i`.
 
 ## Main results
 
-* `TauCeti.MvAnalyticStage.hasSum_eval_apply`: the value of the evaluation at `z` is the power
-  series of the polydisc of `z` at the polydisc coordinate of `z`.
-* `TauCeti.MvAnalyticStage.eval_prodSMul`: the evaluation of a product.
-* `TauCeti.MvAnalyticStage.prodSMul_single`: a coordinate vector is a product of one-variable
-  coordinate vectors.
+* {forward}`TauCeti.MvAnalyticStage.hasSum_eval_apply`: the value of the evaluation at $`z` is the
+  power series of the polydisc of $`z` at the polydisc coordinate of $`z`.
+* {forward}`TauCeti.MvAnalyticStage.eval_prodSMul`: the evaluation of a product.
+* {forward}`TauCeti.MvAnalyticStage.prodSMul_single`: a coordinate vector is a product of
+  one-variable coordinate vectors.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964), 117–180.
-* G. Dospinescu, V. Paškūnas, B. Schraen, *Infinitesimal characters in arithmetic families*,
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964), 117–180.
+* G. Dospinescu, V. Paškūnas, B. Schraen, _Infinitesimal characters in arithmetic families_,
   arXiv:2012.01041 (2020), §7, proof of Theorem 7.4.
 -/
 
@@ -69,10 +80,12 @@ variable {p : ℕ} [hp : Fact p.Prime]
 namespace TauCeti
 
 variable (p) in
-/-- The analytic stage `LA_h(ℤ_pᶥ, E) = C₀((ZMod (pʰ))ᶥ × ℕᶥ, E)` of level `h` on `ℤ_pᶥ`: the
-coefficient vectors `c(a, n)` of families of restricted power series `∑ₙ wⁿ • c(a, n)`, one on
-each polydisc `a + pʰℤ_pᶥ`, in the coordinate `w = (z - a) / pʰ`, where `wⁿ = ∏ᵢ wᵢ ^ nᵢ`. Its
-norm is the largest coefficient norm. -/
+/-- The analytic stage
+$`\operatorname{LA}_h(\mathbb{Z}_p^\iota, E) = C_0((\operatorname{ZMod}(p^h))^\iota \times \mathbb{N}^\iota, E)`
+of level {lean}`h` on $`\mathbb{Z}_p^\iota`: the coefficient vectors $`c(a, n)` of families of
+restricted power series $`\sum_n w^n \cdot c(a, n)`, one on each polydisc
+$`a + p^h\mathbb{Z}_p^\iota`, in the coordinate $`w = (z - a) / p^h`, where
+$`w^n = \prod_i w_i^{n_i}`. Its norm is the largest coefficient norm. -/
 abbrev MvAnalyticStage (ι : Type*) (h : ℕ) (E : Type*) [NormedAddCommGroup E] : Type _ :=
   C₀((ι → ZMod (p ^ h)) × (ι → ℕ), E)
 
@@ -85,8 +98,8 @@ variable {ι : Type*} {h : ℕ}
 section Eval
 
 variable (p h) in
-/-- The polydisc decomposition of `ℤ_pᶥ`: a point goes to its residue classes modulo `pʰ` and to
-its polydisc coordinate. -/
+/-- The polydisc decomposition of $`\mathbb{Z}_p^\iota`: a point goes to its residue classes modulo
+$`p^h` and to its polydisc coordinate. -/
 private noncomputable def chart : C(ι → ℤ_[p], (ι → ZMod (p ^ h)) × (ι → ℤ_[p])) :=
   ⟨fun z ↦ (fun i ↦ ((PadicInt.discHomeomorph p h).symm (z i)).1,
     fun i ↦ ((PadicInt.discHomeomorph p h).symm (z i)).2), by fun_prop⟩
@@ -97,28 +110,29 @@ variable {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul �
   [IsUltrametricDist E] [CompleteSpace E]
   (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- Evaluation of the analytic stage `LA_h(ℤ_pᶥ, E)`: the coefficient vector `c` defines the
-continuous function equal to `∑ₙ wⁿ • c(a, n)` on the polydisc `a + pʰℤ_pᶥ`, where `w` is the
-polydisc coordinate. It is linear over every scalar ring `S` acting on `E` compatibly with
-`ℤ_p`. -/
+/-- Evaluation of the analytic stage $`\operatorname{LA}_h(\mathbb{Z}_p^\iota, E)`: the coefficient
+vector $`c` defines the continuous function equal to $`\sum_n w^n \cdot c(a, n)` on the polydisc
+$`a + p^h\mathbb{Z}_p^\iota`, where $`w` is the polydisc coordinate. It is linear over every scalar
+ring {lean}`S` acting on {lean}`E` compatibly with $`\mathbb{Z}_p`. -/
 noncomputable def eval : MvAnalyticStage p ι h E →L[S] C(ι → ℤ_[p], E) :=
   (ContinuousMap.compCLM S E (chart p h)).comp (polydiscEval p S)
 
-/-- The value of the evaluation at `z` is the power series of the polydisc of `z`, the classes
-of the coordinates `zᵢ` modulo `pʰ`, at the polydisc coordinate of `z`. -/
+/-- The value of the evaluation at {lean}`z` is the power series of the polydisc of {lean}`z`, the
+classes of the coordinates $`z_i` modulo $`p^h`, at the polydisc coordinate of {lean}`z`. -/
 theorem hasSum_eval_apply (c : MvAnalyticStage p ι h E) (z : ι → ℤ_[p]) :
     HasSum (fun n : ι → ℕ ↦ (∏ i, ((PadicInt.discHomeomorph p h).symm (z i)).2 ^ n i) •
       c (fun i ↦ PadicInt.toZModPow h (z i), n)) (eval S c z) := by
   simpa [eval, chart] using hasSum_polydiscEval_apply S c _ _
 
-/-- The evaluation of `c` at `z` is the sum of the power series of the polydisc of `z` at the
-polydisc coordinate of `z`. -/
+/-- The evaluation of {lean}`c` at {lean}`z` is the sum of the power series of the polydisc of
+{lean}`z` at the polydisc coordinate of {lean}`z`. -/
 theorem eval_apply (c : MvAnalyticStage p ι h E) (z : ι → ℤ_[p]) :
     eval S c z = ∑' n : ι → ℕ, (∏ i, ((PadicInt.discHomeomorph p h).symm (z i)).2 ^ n i) •
       c (fun i ↦ PadicInt.toZModPow h (z i), n) :=
   (hasSum_eval_apply S c z).tsum_eq.symm
 
-/-- The underlying function of `eval S c` does not depend on the auxiliary scalar ring `S`. -/
+/-- The underlying function of {lean}`eval S c` does not depend on the auxiliary scalar ring
+{lean}`S`. -/
 theorem eval_eq_eval_padicInt (c : MvAnalyticStage p ι h E) : eval S c = eval ℤ_[p] c := by
   ext z
   rw [eval_apply, eval_apply]
@@ -139,13 +153,16 @@ variable [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℚ_[p] E]
 
 open ZeroAtInftyContinuousMap in
-/-- The **product of one-variable coefficient vectors**: for `cᵢ ∈ LA_h(ℚ_p)`, one for each
-variable, and `e ∈ E`, the coefficient vector `(a, n) ↦ (∏ᵢ cᵢ(aᵢ, nᵢ)) • e` in `LA_h(ℤ_pᶥ, E)`.
-It is the coefficient vector of the function `z ↦ (∏ᵢ fᵢ(zᵢ)) • e`, where `fᵢ` is the function
-defined by `cᵢ` (`TauCeti.MvAnalyticStage.eval_prodSMul`), and it is continuous and multilinear
-in the factors, with norm at most `‖e‖ * ∏ᵢ ‖cᵢ‖`. It is the outer product
-`ZeroAtInftyContinuousMap.piProdMul`, reindexed along `(ι → ZMod (pʰ) × ℕ) ≃ (ι → ZMod (pʰ)) × ℕᶥ`
-and scaled by `e`. -/
+/-- The *product of one-variable coefficient vectors*: for
+$`c_i \in \operatorname{LA}_h(\mathbb{Q}_p)`, one for each variable, and $`e \in E`, the coefficient
+vector $`(a, n) \mapsto (\prod_i c_i(a_i, n_i)) \cdot e` in
+$`\operatorname{LA}_h(\mathbb{Z}_p^\iota, E)`. It is the coefficient vector of the function
+$`z \mapsto (\prod_i f_i(z_i)) \cdot e`, where $`f_i` is the function defined by $`c_i`
+({forward}`TauCeti.MvAnalyticStage.eval_prodSMul`), and it is continuous and multilinear in the
+factors, with norm at most $`\|e\| \cdot \prod_i \|c_i\|`. It is the outer product
+{name}`ZeroAtInftyContinuousMap.piProdMul`, reindexed along
+$`(\iota \to \operatorname{ZMod}(p^h) \times \mathbb{N}) \simeq (\iota \to \operatorname{ZMod}(p^h)) \times \mathbb{N}^\iota`
+and scaled by {lean}`e`. -/
 noncomputable def prodSMul (e : E) :
     ContinuousMultilinearMap ℚ_[p] (fun _ : ι ↦ AnalyticStage p h ℚ_[p])
       (MvAnalyticStage p ι h E) :=
@@ -155,14 +172,15 @@ noncomputable def prodSMul (e : E) :
       (fun _ ↦ ℕ)).toHomeomorphOfDiscrete : _ →L[ℚ_[p]] _)).compContinuousMultilinearMap
     (piProdMul ℚ_[p] fun _ : ι ↦ ZMod (p ^ h) × ℕ)
 
-/-- The coefficients of `prodSMul e c` are `(∏ᵢ cᵢ(aᵢ, nᵢ)) • e`. -/
+/-- The coefficients of {lean}`prodSMul e c` are $`(\prod_i c_i(a_i, n_i)) \cdot e`. -/
 @[simp]
 theorem prodSMul_apply (e : E) (c : ι → AnalyticStage p h ℚ_[p])
     (x : (ι → ZMod (p ^ h)) × (ι → ℕ)) :
     prodSMul e c x = (∏ i, c i (x.1 i, x.2 i)) • e := by
   simp [prodSMul, ZeroAtInftyContinuousMap.compLeft_apply, Equiv.toHomeomorphOfDiscrete]
 
-/-- The product of one-variable coefficient vectors has norm at most `‖e‖ * ∏ᵢ ‖cᵢ‖`. -/
+/-- The product of one-variable coefficient vectors has norm at most $`\|e\| \cdot \prod_i \|c_i\|`.
+-/
 theorem norm_prodSMul_apply_le (e : E) (c : ι → AnalyticStage p h ℚ_[p]) :
     ‖prodSMul e c‖ ≤ ‖e‖ * ∏ i, ‖c i‖ := by
   refine (ZeroAtInftyContinuousMap.norm_le (by positivity)).mpr fun x ↦ ?_
@@ -170,8 +188,9 @@ theorem norm_prodSMul_apply_le (e : E) (c : ι → AnalyticStage p h ℚ_[p]) :
   gcongr with i
   exact (c i).norm_coe_le_norm _
 
-/-- A coordinate vector `single (a, n) e` of `LA_h(ℤ_pᶥ, E)` is the product of the one-variable
-coordinate vectors `single (aᵢ, nᵢ) 1`, scaled by `e`. -/
+/-- A coordinate vector {lean}`ZeroAtInftyContinuousMap.single (a, n) e` of
+$`\operatorname{LA}_h(\mathbb{Z}_p^\iota, E)` is the product of the one-variable coordinate vectors
+$`\operatorname{single}((a_i, n_i), 1)`, scaled by {lean}`e`. -/
 @[simp]
 theorem prodSMul_single (e : E) (a : ι → ZMod (p ^ h)) (n : ι → ℕ) :
     prodSMul e (fun i ↦ ZeroAtInftyContinuousMap.single (a i, n i) (1 : ℚ_[p])) =
@@ -188,8 +207,9 @@ variable [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E] [IsScalarTower ℤ_[p] ℚ
   [IsUltrametricDist E] [CompleteSpace E]
   (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- **Evaluation of a product**: the coefficient vector `prodSMul e c` defines the function
-`z ↦ (∏ᵢ fᵢ(zᵢ)) • e`, where `fᵢ` is the function on `ℤ_p` defined by `cᵢ`. -/
+/-- *Evaluation of a product*: the coefficient vector {lean}`prodSMul e c` defines the function
+$`z \mapsto (\prod_i f_i(z_i)) \cdot e`, where $`f_i` is the function on $`\mathbb{Z}_p` defined by
+$`c_i`. -/
 theorem eval_prodSMul (e : E) (c : ι → AnalyticStage p h ℚ_[p]) :
     eval S (prodSMul e c) =
       (∏ i, (AnalyticStage.eval ℤ_[p] (c i)).comp (ContinuousMap.eval i : C(ι → ℤ_[p], ℤ_[p]))) •

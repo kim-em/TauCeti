@@ -13,39 +13,46 @@ public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete
 import Mathlib.RingTheory.PowerSeries.Binomial
 import TauCeti.Data.Nat.Choose.Sum
 import TauCeti.RingTheory.PowerSeries.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mahler basis on the p-adic integers
 
-This file records identities for Mathlib's Mahler basis functions on `ℤ_p` and for Mathlib's
-Mahler isometry `PadicInt.mahlerEquiv E : C(ℤ_[p], E) ≃ₗᵢ[ℤ_[p]] C₀(ℕ, E)`, which sends a continuous
-function to its sequence of Mahler coefficients `Δ^n f (0)`.
+This file records identities for Mathlib's Mahler basis functions on $`\mathbb{Z}_p` and for
+Mathlib's Mahler isometry {name}`PadicInt.mahlerEquiv`, the $`\mathbb{Z}_p`-linear isometric
+equivalence $`C(\mathbb{Z}_p, E) \simeq C_0(\mathbb{N}, E)` (for each $`E`), which sends a
+continuous function to its sequence of Mahler coefficients $`\Delta^n f (0)`.
 
-Mathlib states Mahler's theorem as a `ℤ_[p]`-linear isometry. Since the forward differences
+Mathlib states Mahler's theorem as a $`\mathbb{Z}_p`-linear isometry. Since the forward differences
 commute with every scalar action on the coefficient module, the isometry is linear over any
-additional scalars `S` acting on `E`; this scalar-linear refinement is
-`PadicInt.mahlerLinearIsometryEquiv S E`. It is what turns Mahler's theorem into a statement about
-`S`-linear functionals, for instance measures with values in a `ℤ_[p]`-algebra `S = E`.
+additional scalars $`S` acting on $`E`; this scalar-linear refinement is
+{forward}`PadicInt.mahlerLinearIsometryEquiv` applied to $`S` and $`E`. It is what turns Mahler's
+theorem into a statement about $`S`-linear functionals, for instance measures with values in a
+$`\mathbb{Z}_p`-algebra $`S = E`.
 
 ## Main results
 
-* `TauCeti.id_mul_mahler`: multiplication by the coordinate function satisfies
-  `x * mahler n = (n + 1) • mahler (n + 1) + n • mahler n`.
-* `TauCeti.factorial_smul_mahler`: `n ! • mahler n` is the descending Pochhammer polynomial
-  `x (x - 1) ⋯ (x - n + 1)`.
-* `PadicInt.mahlerEquiv_smul`: the Mahler coefficients commute with scalar actions.
-* `PadicInt.mahlerLinearIsometryEquiv`: Mahler's isometry as an `S`-linear isometric equivalence.
-* `PadicInt.mahlerEquiv_symm_single`: the Mahler series of a coordinate vector `single n a` is the
-  Mahler term `x ↦ (x choose n) • a`.
-* `PadicInt.mahlerTerm_eq_smul`: over a normed ring with a `ℤ_[p]`-action commuting with left
-  multiplication, the Mahler term with coefficient `a` is `a` times `mahler n • 1`.
-* `PadicInt.mahler_natCast_mul`: for `m : ℕ`, the Mahler function `(m x choose n)` is the integral
-  combination of the `(x choose k)`, `k ≤ n`, with coefficients those of `((1 + T) ^ m - 1) ^ k`
-  at `T ^ n`.
-* `PadicInt.mahlerEquiv_eq_pow_of_coe_eq_addChar`: the Mahler coefficients of the
-  character `χ_t(x) = (1 + t) ^ x` are the powers `tⁿ`.
-* `PadicInt.mahlerEquiv_eq_choose_smul_of_coe_eq_mahler_smul`: the Mahler coefficients of
-  `x ↦ (x choose n) • (1 + t) ^ x` are `(m choose n) • (1 + t) ^ n t ^ (m - n)`.
+* {forward}`TauCeti.id_mul_mahler`: multiplication by the coordinate function satisfies
+  $`x \cdot \operatorname{mahler}(n) = (n + 1) \cdot \operatorname{mahler}(n + 1) + n \cdot \operatorname{mahler}(n)`.
+* {forward}`TauCeti.factorial_smul_mahler`: $`n! \cdot \operatorname{mahler}(n)` is the descending
+  Pochhammer polynomial $`x (x - 1) \cdots (x - n + 1)`.
+* {forward}`PadicInt.mahlerEquiv_smul`: the Mahler coefficients commute with scalar actions.
+* {forward}`PadicInt.mahlerLinearIsometryEquiv`: Mahler's isometry as an $`S`-linear isometric
+  equivalence.
+* {forward}`PadicInt.mahlerEquiv_symm_single`: the Mahler series of a coordinate vector
+  $`\operatorname{single}(n, a)` is the Mahler term $`x \mapsto \binom{x}{n} \cdot a`.
+* {forward}`PadicInt.mahlerTerm_eq_smul`: over a normed ring with a $`\mathbb{Z}_p`-action commuting
+  with left multiplication, the Mahler term with coefficient $`a` is $`a` times
+  $`\operatorname{mahler}(n) \cdot 1`.
+* {forward}`PadicInt.mahler_natCast_mul`: for $`m : \mathbb{N}`, the Mahler function
+  $`\binom{m x}{n}` is the integral combination of the $`\binom{x}{k}`, $`k \le n`, with
+  coefficients those of $`((1 + T)^m - 1)^k` at $`T^n`.
+* {forward}`PadicInt.mahlerEquiv_eq_pow_of_coe_eq_addChar`: the Mahler coefficients of the
+  character $`\chi_t(x) = (1 + t)^x` are the powers $`t^n`.
+* {forward}`PadicInt.mahlerEquiv_eq_choose_smul_of_coe_eq_mahler_smul`: the Mahler coefficients of
+  $`x \mapsto \binom{x}{n} \cdot (1 + t)^x` are $`\binom{m}{n} \cdot (1 + t)^n t^{m - n}`.
 -/
 
 public section
@@ -54,7 +61,8 @@ variable {p : ℕ} [Fact p.Prime]
 
 namespace TauCeti
 
-/-- The Mahler recurrence `x * (x choose n) = (n + 1) * (x choose (n + 1)) + n * (x choose n)`. -/
+/-- The Mahler recurrence
+$`x \cdot \binom{x}{n} = (n + 1) \cdot \binom{x}{n + 1} + n \cdot \binom{x}{n}`. -/
 theorem id_mul_mahler (n : ℕ) :
     ContinuousMap.id ℤ_[p] * mahler n = (n + 1) • mahler (n + 1) + n • mahler n := by
   refine ContinuousMap.ext fun x => ?_
@@ -66,8 +74,8 @@ theorem id_mul_mahler (n : ℕ) :
   rw [hrec, nsmul_eq_mul]
   ring
 
-/-- `n !` times the Mahler function `x choose n` is the descending Pochhammer polynomial
-`x (x - 1) ⋯ (x - n + 1)`. -/
+/-- {lean}`n.factorial` times the Mahler function $`\binom{x}{n}` is the descending Pochhammer
+polynomial $`x (x - 1) \cdots (x - n + 1)`. -/
 theorem factorial_smul_mahler (n : ℕ) :
     n.factorial • mahler n = (descPochhammer ℤ_[p] n).toContinuousMap := by
   refine ContinuousMap.ext fun x => ?_
@@ -87,8 +95,8 @@ section Module
 variable {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E]
   [IsUltrametricDist E] [CompleteSpace E]
 
-/-- The Mahler coefficients of `c • f` are `c` times those of `f`, for every scalar action on the
-coefficient module, since the forward differences commute with it. -/
+/-- The Mahler coefficients of $`c \cdot f` are {lean}`c` times those of {lean}`f`, for every scalar
+action on the coefficient module, since the forward differences commute with it. -/
 theorem mahlerEquiv_smul {S : Type*} [Monoid S] [DistribMulAction S E] [ContinuousConstSMul S E]
     (c : S) (f : C(ℤ_[p], E)) : mahlerEquiv E (c • f) = c • mahlerEquiv E f := by
   ext n
@@ -96,9 +104,9 @@ theorem mahlerEquiv_smul {S : Type*} [Monoid S] [DistribMulAction S E] [Continuo
 
 end Module
 
-/-- **Mahler's theorem, scalar-linear form.** Mathlib's Mahler isometry
-`mahlerEquiv E : C(ℤ_[p], E) ≃ₗᵢ[ℤ_[p]] C₀(ℕ, E)` is linear over any semiring `S` acting on the
-coefficient module `E`. -/
+/-- *Mahler's theorem, scalar-linear form.* Mathlib's Mahler isometry
+{lean}`mahlerEquiv E : C(ℤ_[p], E) ≃ₗᵢ[ℤ_[p]] C₀(ℕ, E)` is linear over any semiring {lean}`S` acting
+on the coefficient module {lean}`E`. -/
 noncomputable def mahlerLinearIsometryEquiv (S E : Type*) [Semiring S] [NormedAddCommGroup E]
     [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E] [IsUltrametricDist E] [CompleteSpace E] [Module S E]
     [ContinuousConstSMul S E] : C(ℤ_[p], E) ≃ₗᵢ[S] C₀(ℕ, E) where
@@ -133,8 +141,8 @@ section Module
 variable {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E]
   [IsUltrametricDist E] [CompleteSpace E]
 
-/-- The Mahler series of the coordinate vector `single n a` is the single Mahler term
-`x ↦ (x choose n) • a`. -/
+/-- The Mahler series of the coordinate vector {lean}`single n a` is the single Mahler term
+$`x \mapsto \binom{x}{n} \cdot a`. -/
 @[simp]
 theorem mahlerEquiv_symm_single (n : ℕ) (a : E) :
     (mahlerEquiv (p := p) E).symm (single n a) = mahlerTerm a n := by
@@ -142,7 +150,7 @@ theorem mahlerEquiv_symm_single (n : ℕ) (a : E) :
     simp [single_apply, hk, mahlerTerm]]
   simp
 
-/-- The Mahler coordinates of a single Mahler term form the coordinate vector `single n a`. -/
+/-- The Mahler coordinates of a single Mahler term form the coordinate vector {lean}`single n a`. -/
 @[simp]
 theorem mahlerEquiv_mahlerTerm (n : ℕ) (a : E) :
     mahlerEquiv (p := p) E (mahlerTerm a n) = single n a := by
@@ -157,17 +165,19 @@ open Filter Topology
 variable {R : Type*} [NormedRing R] [Algebra ℤ_[p] R] [IsBoundedSMul ℤ_[p] R]
   [IsUltrametricDist R] [CompleteSpace R]
 
-/-- **The Mahler coefficients of `χ_t` are the powers `tⁿ`.** If a continuous function `f` on `ℤ_p`
-evaluates to the character `χ_t(x) = (1 + t) ^ x`, its `n`-th Mahler coefficient is `tⁿ`. -/
+/-- *The Mahler coefficients of $`\chi_t` are the powers $`t^n`.* If a continuous function {lean}`f`
+on $`\mathbb{Z}_p` evaluates to the character $`\chi_t(x) = (1 + t)^x`, its {lean}`n`-th Mahler
+coefficient is $`t^n`. -/
 theorem mahlerEquiv_eq_pow_of_coe_eq_addChar {t : R} (hr : Tendsto (t ^ ·) atTop (𝓝 0))
     {f : C(ℤ_[p], R)} (hf : ⇑f = addChar_of_value_at_one t hr) (n : ℕ) :
     mahlerEquiv R f n = t ^ n := by
   rw [mahlerEquiv_apply, hf, coe_addChar_of_value_at_one]
   exact fwdDiff_mahlerSeries hr n
 
-/-- **The Mahler coefficients of `x ↦ (x choose n) • χ_t(x)`.** If a continuous function `f` on
-`ℤ_p` is `x ↦ (x choose n) • (1 + t) ^ x`, its `m`-th Mahler coefficient is
-`(m choose n) • (1 + t) ^ n t ^ (m - n)`, the coefficient of `Tⁿ` in `(t + (1 + t) T) ^ m`. -/
+/-- *The Mahler coefficients of $`x \mapsto \binom{x}{n} \cdot \chi_t(x)`.* If a continuous function
+{lean}`f` on $`\mathbb{Z}_p` is $`x \mapsto \binom{x}{n} \cdot (1 + t)^x`, its {lean}`m`-th Mahler
+coefficient is $`\binom{m}{n} \cdot (1 + t)^n t^{m - n}`, the coefficient of $`T^n` in
+$`(t + (1 + t) T)^m`. -/
 theorem mahlerEquiv_eq_choose_smul_of_coe_eq_mahler_smul {t : R}
     (hr : Tendsto (t ^ ·) atTop (𝓝 0)) (n : ℕ) {f : C(ℤ_[p], R)}
     (hf : ∀ x, f x = mahler n x • addChar_of_value_at_one t hr x) (m : ℕ) :
@@ -198,8 +208,9 @@ theorem mahlerEquiv_eq_choose_smul_of_coe_eq_mahler_smul {t : R}
 
 end AddChar
 
-/-- For a normed ring `R` with a `ℤ_[p]`-action commuting with left multiplication, the Mahler term
-with coefficient `a` is `a` times the Mahler basis function `mahler n • 1`. -/
+/-- For a normed ring {lean}`R` with a $`\mathbb{Z}_p`-action commuting with left multiplication,
+the Mahler term with coefficient {lean}`a` is {lean}`a` times the Mahler basis function
+$`\operatorname{mahler}(n) \cdot 1`. -/
 theorem mahlerTerm_eq_smul {R : Type*} [NormedRing R] [Module ℤ_[p] R] [IsBoundedSMul ℤ_[p] R]
     [SMulCommClass ℤ_[p] R R] (a : R) (n : ℕ) :
     mahlerTerm a n = a • ((mahler n : C(ℤ_[p], ℤ_[p])) • (1 : C(ℤ_[p], R))) := by
@@ -210,10 +221,10 @@ section Dilation
 
 open PowerSeries
 
-/-- **Mahler functions of a dilation.** For `m : ℕ`, the function `x ↦ (m x choose n)` is the
-integral combination `∑_{k ≤ n} c_{n,k} (x choose k)`, where `c_{n,k}` is the coefficient of `T ^ n`
-in `((1 + T) ^ m - 1) ^ k`. This is the coefficientwise form of
-`(1 + T) ^ (m x) = ((1 + T) ^ m) ^ x = ∑_k (x choose k) ((1 + T) ^ m - 1) ^ k`. -/
+/-- *Mahler functions of a dilation.* For $`m : \mathbb{N}`, the function
+$`x \mapsto \binom{m x}{n}` is the integral combination $`\sum_{k \le n} c_{n,k} \binom{x}{k}`,
+where $`c_{n,k}` is the coefficient of $`T^n` in $`((1 + T)^m - 1)^k`. This is the coefficientwise
+form of $`(1 + T)^{m x} = ((1 + T)^m)^x = \sum_k \binom{x}{k} ((1 + T)^m - 1)^k`. -/
 theorem mahler_natCast_mul (m n : ℕ) (x : ℤ_[p]) :
     mahler n ((m : ℤ_[p]) * x) = ∑ k ∈ Finset.range (n + 1),
       ((coeff n (((1 + X) ^ m - 1) ^ k : ℤ⟦X⟧) : ℤ) : ℤ_[p]) * mahler k x := by

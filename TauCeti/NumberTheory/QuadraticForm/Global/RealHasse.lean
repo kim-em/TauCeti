@@ -7,29 +7,33 @@ module
 
 public import TauCeti.NumberTheory.HilbertSymbol.Archimedean
 public import TauCeti.NumberTheory.QuadraticForm.Global.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The archimedean Hasse sign of a quadratic form over a number field
 
 For a diagonalization of a quadratic form over a number field by global units, this file computes
 the product of the real Hilbert symbols of the localized coefficients over the ordered pairs of
-indices: it is `(-1)^(q(q-1)/2)`, where `q` is the negative index of the form at the real place.
+indices: it is $`(-1)^{q(q-1)/2}`, where $`q` is the negative index of the form at the real place.
 In particular the product depends on the form and the place alone, not on the chosen
 diagonalization; it is the archimedean factor of the product over all places of the Hasse signs
 of a global form.
 
 The archimedean classification that supplies the negative index is
-`TauCeti.NumberTheory.QuadraticForm.Global.Signature` at the real places and
-`TauCeti.NumberTheory.QuadraticForm.Global.ComplexPlaces` through the complex embeddings.
+{module}`TauCeti.NumberTheory.QuadraticForm.Global.Signature` at the real places and
+{module -checked}`TauCeti.NumberTheory.QuadraticForm.Global.ComplexPlaces` through the complex
+embeddings.
 
 ## Main results
 
-* `TauCeti.prod_hilbertSymbol_unitAtRealPlace_of_equiv_weightedSumSquares`: the archimedean Hasse
-  sign of a diagonalization.
+* {forward}`TauCeti.prod_hilbertSymbol_unitAtRealPlace_of_equiv_weightedSumSquares`: the archimedean
+  Hasse sign of a diagonalization.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 71:18 for the real Hilbert
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 71:18 for the real Hilbert
   symbol and §61 for the archimedean classification.
 -/
 
@@ -42,10 +46,11 @@ namespace TauCeti
 variable {K : Type*} [Field K]
 variable {V : Type*} [AddCommGroup V] [Module K V]
 
-/-- **The archimedean Hasse sign.** For a diagonalization `Q ≃ ⟨a₁, …, aₙ⟩` by global units, the
-product of the real Hilbert symbols of the localized coefficients over the ordered pairs `i < j`
-is `(-1)^(q(q-1)/2)`, where `q` is the negative index of `Q` at the real place.  In particular
-the product depends on `Q` and the place alone, not on the chosen diagonalization. -/
+/-- *The archimedean Hasse sign.* For a diagonalization $`Q \simeq \langle a_1, \ldots, a_n\rangle`
+by global units, the product of the real Hilbert symbols of the localized coefficients over the
+ordered pairs $`i < j` is $`(-1)^{q(q-1)/2}`, where $`q` is the negative index of {lean}`Q` at the
+real place. In particular the product depends on {lean}`Q` and the place alone, not on the chosen
+diagonalization. -/
 theorem prod_hilbertSymbol_unitAtRealPlace_of_equiv_weightedSumSquares
     {ι : Type*} [Fintype ι] [LinearOrder ι] {Q : _root_.QuadraticForm K V}
     {a : ι → Kˣ} (h : Q.Equivalent (weightedSumSquares K fun i ↦ (a i : K)))

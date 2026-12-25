@@ -10,23 +10,26 @@ public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Topology
 import TauCeti.Topology.LocallyConstant.Basic
 import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
+set_option doc.verso true
+
 /-!
 # The topological limit Kummer comparison
 
-The group `kummerH1Limit p K` carries the subspace topology from the product of the discrete
-cohomology groups `DiscreteH1 G_K μ_(p^m)`. When the power-class quotients of `K` are discrete,
-the existing limit Kummer isomorphism and its inverse are continuous. In particular this gives
-a homeomorphism for every mixed-characteristic nonarchimedean local field, whether its residue
-characteristic equals `p` or not. Its target is compact and totally disconnected.
+The group $`\operatorname{kummerH1Limit}(p, K)` carries the subspace topology from the product of
+the discrete cohomology groups $`\operatorname{DiscreteH1}(G_K, \mu_{p^m})`. When the power-class
+quotients of $`K` are discrete, the existing limit Kummer isomorphism and its inverse are
+continuous. In particular this gives a homeomorphism for every mixed-characteristic nonarchimedean
+local field, whether its residue characteristic equals $`p` or not. Its target is compact and
+totally disconnected.
 
-The comparison is packaged as a continuous `ℤ_p`-linear equivalence. Its coordinates are the
-finite-level Kummer class maps; its inverse recovers the power classes. This compares inverse
-limits of finite-level cohomology groups, without identifying their limit with continuous
-cohomology of the compact Tate module.
+The comparison is packaged as a continuous $`\mathbb{Z}_p`-linear equivalence. Its coordinates are
+the finite-level Kummer class maps; its inverse recovers the power classes. This compares inverse
+limits of finite-level cohomology groups, without identifying their limit with continuous cohomology
+of the compact Tate module.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Appendix B, §2, Proposition 2.7.
+* K. Rubin, _Euler Systems_, Appendix B, §2, Proposition 2.7.
 -/
 
 public section
@@ -39,8 +42,8 @@ open ContCohomology
 
 variable (p : ℕ) (K : Type*) [Field K]
 
-/-- The intrinsic `ℤ_p`-action on the inverse limit of the discrete Kummer groups is jointly
-continuous; each coordinate depends only on the scalar modulo `p^m`. -/
+/-- The intrinsic $`\mathbb{Z}_p`-action on the inverse limit of the discrete Kummer groups is
+jointly continuous; each coordinate depends only on the scalar modulo $`p^m`. -/
 instance kummerH1LimitContinuousSMul [Fact p.Prime] :
     ContinuousSMul ℤ_[p] (kummerH1Limit p K) := by
   refine ⟨continuous_induced_rng.2 (continuous_pi fun m ↦ ?_)⟩
@@ -94,7 +97,7 @@ theorem continuous_padicKummerEquiv_symm (hp : IsUnit (p : K)) :
   rw [← padicKummerEquiv_apply, ← padicKummerEquiv_apply]
   simpa only [LinearEquiv.apply_symm_apply] using h
 
-/-- The limit Kummer isomorphism as a continuous `ℤ_p`-linear equivalence for discrete
+/-- The limit Kummer isomorphism as a continuous $`\mathbb{Z}_p`-linear equivalence for discrete
 power-class quotients. In particular its underlying map is a homeomorphism. -/
 def padicKummerContinuousLinearEquiv (hp : IsUnit (p : K)) :
     Additive (padicCompletionUnits p K) ≃L[ℤ_[p]] kummerH1Limit p K where

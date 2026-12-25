@@ -9,15 +9,18 @@ public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Reciprocity
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.RelationModule.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Map
 import TauCeti.NumberTheory.Padics.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relation-module surjections from presentations of local Galois groups
 
-Let `L/K` be a finite Galois extension of `p`-adic fields, and let a free profinite group
-surject onto `G_K`. Restricting this surjection to the kernel of its presentation of
-`Gal(L/K)` gives a surjection onto `G_L`. Abelianizing and taking the maximal pro-`p`
-quotient, Lyndon's isomorphism and local reciprocity identify the resulting map with a
-`ℤ_p[Gal(L/K)]`-linear surjection from the relation module onto `A(L)`.
+Let $`L/K` be a finite Galois extension of $`p`-adic fields, and let a free profinite group surject
+onto $`G_K`. Restricting this surjection to the kernel of its presentation of
+$`\operatorname{Gal}(L/K)` gives a surjection onto $`G_L`. Abelianizing and taking the maximal
+pro-$`p` quotient, Lyndon's isomorphism and local reciprocity identify the resulting map with a
+$`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-linear surjection from the relation module onto $`A(L)`.
 
 The theorem retains the map on classes of relations, so its kernel can subsequently be
 studied through the original free presentation. It makes no assertion about projectivity
@@ -25,17 +28,19 @@ or the rank of that kernel. The number of generators is arbitrary.
 
 ## Main results
 
-* `TauCeti.exists_relationModule_surjective_of_presentation`: a surjective free profinite
-  presentation of `G_K` induces an equivariant surjection onto `A(L)`, with its values pinned
+* {forward}`TauCeti.exists_relationModule_surjective_of_presentation`: a surjective free profinite
+  presentation of $`G_K` induces an equivariant surjection onto $`A(L)`, with its values pinned
   through Lyndon's isomorphism and reciprocity.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (5.6.6) and the proof of (7.4.2)(i).
 
-The construction uses `freeProfiniteGroup.abelianizationProPEquivRelationModule` for
-Lyndon's coordinates and `padicCompletionUnitsEquivAbelianizationProP` for reciprocity.
+The construction uses
+{name (full := TauCeti.freeProfiniteGroup.abelianizationProPEquivRelationModule)}`freeProfiniteGroup.abelianizationProPEquivRelationModule`
+for Lyndon's coordinates and
+{forward_lean (ns := TauCeti)}`padicCompletionUnitsEquivAbelianizationProP` for reciprocity.
 -/
 
 public section
@@ -71,8 +76,8 @@ theorem presentation_ker_le_comap :
 include hφ in
 omit [Fintype ι] [DecidableEq ι] [Algebra ℚ_[p] K] [Algebra ℚ_[p] L] [IsScalarTower ℚ_[p] K L]
   [Module.Finite ℚ_[p] L] [ValuativeExtension ℚ_[p] L] in
-/-- Restricting a presentation of `G_K` to the presentation kernel and reading it through local
-reciprocity gives a continuous surjection from `R^ab(p)` onto `A(L)`. -/
+/-- Restricting a presentation of $`G_K` to the presentation kernel and reading it through local
+reciprocity gives a continuous surjection from $`R^{\mathrm{ab}}(p)` onto $`A(L)`. -/
 private theorem exists_surjective_continuousMonoidHom (hsurj : Function.Surjective φ) :
     ∃ ψ : abelianizationProP p (freeProfiniteGroup ι)
         (freeProfiniteGroup.lift g : freeProfiniteGroup ι →* L ≃ₐ[K] L).ker →ₜ*
@@ -107,9 +112,10 @@ private theorem exists_surjective_continuousMonoidHom (hsurj : Function.Surjecti
   exact a.apply_symm_apply (κ x)
 
 include hφ in
-/-- A continuous homomorphism `ψ` from `R^ab(p)` to `A(L)` which is equivariant for `Gal(L/K)`,
-as read through local reciprocity, gives a `ℤ_p[Gal(L/K)]`-linear map from the relation module
-whose composite with Lyndon's isomorphism is `ψ`. -/
+/-- A continuous homomorphism {lean}`ψ` from $`R^{\mathrm{ab}}(p)` to $`A(L)` which is equivariant
+for $`\operatorname{Gal}(L/K)`, as read through local reciprocity, gives a
+$`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-linear map from the relation module whose composite with
+Lyndon's isomorphism is {lean}`ψ`. -/
 private theorem exists_linearMap_of_equivariant
     (ψ : abelianizationProP p (freeProfiniteGroup ι)
         (freeProfiniteGroup.lift g : freeProfiniteGroup ι →* L ≃ₐ[K] L).ker →ₜ*
@@ -169,10 +175,11 @@ private theorem exists_linearMap_of_equivariant
   rw [← freeProfiniteGroup.abelianizationProPLinearEquivRelationModule_apply]
   simp only [e, LinearEquiv.symm_apply_apply, toMul_ofMul]
 
-/-- A surjective free profinite presentation of `G_K` induces a `ℤ_p[Gal(L/K)]`-linear
-surjection from the relation module onto the completed multiplicative group `A(L)`.
-On a class of a relation `r`, the map is the class of `φ r` read through local reciprocity.
-No hypothesis of tame ramification or bound on the number of generators is needed. -/
+/-- A surjective free profinite presentation of $`G_K` induces a
+$`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-linear surjection from the relation module onto the
+completed multiplicative group $`A(L)`. On a class of a relation $`r`, the map is the class of
+$`\varphi r` read through local reciprocity. No hypothesis of tame ramification or bound on the
+number of generators is needed. -/
 theorem exists_relationModule_surjective_of_presentation (hsurj : Function.Surjective φ) :
     ∃ β : MonoidAlgebra.relationModule ℤ_[p] (L ≃ₐ[K] L) g →ₗ[
         MonoidAlgebra ℤ_[p] (L ≃ₐ[K] L)] Additive ↑(padicCompletionUnits p L),

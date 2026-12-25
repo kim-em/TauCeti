@@ -9,26 +9,31 @@ public import TauCeti.GroupTheory.Divisible.Prufer
 public import TauCeti.NumberTheory.Padics.RatCast
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The primary rational circle as a p-adic quotient
 
-Rational inclusion identifies the Prüfer group `ratCirclePrimaryComponent p` with `ℚ_p/ℤ_p`.
+Rational inclusion identifies the Prüfer group
+{forward_lean (ns := TauCeti)}`ratCirclePrimaryComponent p` with $`\mathbb{Q}_p/\mathbb{Z}_p`.
 
 ## Main definitions
 
-* `TauCeti.ratCirclePrimaryEquivPadicQuotient`: the additive equivalence from the Prüfer group
-  to the quotient of the p-adic field by its integers.
+* {forward}`TauCeti.ratCirclePrimaryEquivPadicQuotient`: the additive equivalence from the Prüfer
+  group to the quotient of the p-adic field by its integers.
 
 ## Main results
 
-* `TauCeti.ratCirclePrimaryEquivPadicQuotient_toRatCirclePrimaryComponent`: the image of the
-  canonical cyclic element.
+* {forward}`TauCeti.ratCirclePrimaryEquivPadicQuotient_toRatCirclePrimaryComponent`: the image of
+  the canonical cyclic element.
 
-* `TauCeti.ratCirclePrimaryEquivPadicQuotient_apply` and
-  `TauCeti.ratCirclePrimaryEquivPadicQuotient_symm_mk`: forward and inverse equations on rational
-  representatives whose classes in `ℚ/ℤ` belong to `ratCirclePrimaryComponent p`. For arbitrary
-  rational classes, use `ratCircleToPadicQuotient_coe`.
+* {forward}`TauCeti.ratCirclePrimaryEquivPadicQuotient_apply` and
+  {forward}`TauCeti.ratCirclePrimaryEquivPadicQuotient_symm_mk`: forward and inverse equations on
+  rational representatives whose classes in $`\mathbb{Q}/\mathbb{Z}` belong to
+  {forward_lean (ns := TauCeti)}`ratCirclePrimaryComponent p`. For arbitrary rational classes, use
+  {name (full := TauCeti.ratCircleToPadicQuotient_coe)}`ratCircleToPadicQuotient_coe`.
 -/
 
 public section
@@ -65,8 +70,8 @@ private theorem exists_rat_primary_representative (x : ℚ_[p]) :
     exact (AddCircle.coe_eq_zero_iff _).mpr ⟨a, by simp⟩
   · simpa only [Rat.cast_div, Rat.cast_natCast, Rat.cast_pow] using ha
 
-/-- Rational inclusion identifies the `p`-primary component of the rational circle with
-`ℚ_p/ℤ_p`. -/
+/-- Rational inclusion identifies the {lean}`p`-primary component of the rational circle with
+$`\mathbb{Q}_p/\mathbb{Z}_p`. -/
 noncomputable def ratCirclePrimaryEquivPadicQuotient :
     ratCirclePrimaryComponent p ≃+
       ℚ_[p] ⧸ (1 : Submodule ℤ_[p] ℚ_[p]) :=
@@ -88,8 +93,9 @@ noncomputable def ratCirclePrimaryEquivPadicQuotient :
         ratCircleToPadicQuotient_coe]
       exact heq
 
-/-- On a rational representative whose class belongs to `ratCirclePrimaryComponent p`, the
-equivalence sends its class in the primary component of `ℚ/ℤ` to its class in `ℚ_p/ℤ_p`. -/
+/-- On a rational representative whose class belongs to {lean}`ratCirclePrimaryComponent p`, the
+equivalence sends its class in the primary component of $`\mathbb{Q}/\mathbb{Z}` to its class in
+$`\mathbb{Q}_p/\mathbb{Z}_p`. -/
 theorem ratCirclePrimaryEquivPadicQuotient_apply (q : ℚ)
     (hq : (q : AddCircle (1 : ℚ)) ∈ ratCirclePrimaryComponent p) :
     ratCirclePrimaryEquivPadicQuotient p ⟨q, hq⟩ =
@@ -101,7 +107,7 @@ theorem ratCirclePrimaryEquivPadicQuotient_apply (q : ℚ)
       rw [AddMonoidHom.comp_apply, AddSubgroup.subtype_apply]
       exact ratCircleToPadicQuotient_coe p q
 
-/-- The comparison sends the canonical cyclic element to its order-`p` p-adic class. -/
+/-- The comparison sends the canonical cyclic element to its order-{lean}`p` p-adic class. -/
 theorem ratCirclePrimaryEquivPadicQuotient_toRatCirclePrimaryComponent (a : ZMod p) :
     ratCirclePrimaryEquivPadicQuotient p (ZMod.toRatCirclePrimaryComponent p a) =
       Submodule.Quotient.mk ((a.val : ℚ_[p]) / p) := by
@@ -116,7 +122,7 @@ theorem ratCirclePrimaryEquivPadicQuotient_toRatCirclePrimaryComponent (a : ZMod
   simp only [Rat.cast_div, Rat.cast_natCast]
 
 /-- The inverse equivalence sends a primary rational representative back to its class in
-the primary component of `ℚ/ℤ`. -/
+the primary component of $`\mathbb{Q}/\mathbb{Z}`. -/
 theorem ratCirclePrimaryEquivPadicQuotient_symm_mk (q : ℚ)
     (hq : (q : AddCircle (1 : ℚ)) ∈ ratCirclePrimaryComponent p) :
     (ratCirclePrimaryEquivPadicQuotient p).symm

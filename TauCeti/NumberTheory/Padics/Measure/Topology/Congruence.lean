@@ -9,23 +9,26 @@ public import TauCeti.NumberTheory.Padics.Measure.TowerCoordinates
 public import Mathlib.Topology.Algebra.LinearTopology
 import TauCeti.Topology.Algebra.Group.Profinite.Limit
 
+set_option doc.verso true
+
 /-!
 # Congruence neighbourhoods of integral measures along a finite quotient tower
 
-For a compact group with a tower of finite quotients, the kernel of joint coordinates at
-coefficient precision `r` and group depth `n` is an open ideal of its convolution algebra of
-integral measures. These ideals form a neighbourhood basis of zero for the weak topology.
-The diagonal `r = n` already forms a decreasing basis, making the topology linear over `ℤ_p`
-and over the measure algebra itself.
+For a compact group with a tower of finite quotients, the kernel of joint coordinates at coefficient
+precision $`r` and group depth $`n` is an open ideal of its convolution algebra of integral
+measures. These ideals form a neighbourhood basis of zero for the weak topology. The diagonal
+$`r = n` already forms a decreasing basis, making the topology linear over $`\mathbb{Z}_p` and over
+the measure algebra itself.
 
-Specialising to `FiniteQuotientTower.unitTower p` gives the congruence neighbourhoods on `ℤ_pˣ`;
-`FiniteQuotientTower.padicTower p` gives those on the additive group `ℤ_p`. The coefficient
-precision and group depth are independent. Precision zero gives the whole ring. All primes,
-including two, are allowed. No global topology instance is installed on measures.
+Specialising to {name}`TauCeti.FiniteQuotientTower.unitTower` of $`p` gives the congruence
+neighbourhoods on $`\mathbb{Z}_p^x`; {name}`TauCeti.FiniteQuotientTower.padicTower` of $`p` gives
+those on the additive group $`\mathbb{Z}_p`. The coefficient precision and group depth are
+independent. Precision zero gives the whole ring. All primes, including two, are allowed. No
+global topology instance is installed on measures.
 
 ## References
 
-Rodrigues Jacinto and Williams, *An introduction to p-adic L-functions*, Definition 3.5,
+Rodrigues Jacinto and Williams, _An introduction to p-adic L-functions_, Definition 3.5,
 Proposition 3.16 and Remark 3.18.
 -/
 
@@ -40,7 +43,7 @@ variable {p : ℕ} [Fact p.Prime]
   {A : ℕ → Type*} [∀ n, Group (A n)] [∀ n, TopologicalSpace (A n)]
   [∀ n, DiscreteTopology (A n)] [∀ n, Finite (A n)] (T : FiniteQuotientTower Γ A)
 
-/-- Integral measures whose coordinates at tower depth `n` vanish modulo `p ^ r`. -/
+/-- Integral measures whose coordinates at tower depth {lean}`n` vanish modulo $`p^r`. -/
 def congruenceIdeal (r n : ℕ) : Ideal D(Γ, ℤ_[p]) :=
   RingHom.ker ((T.q n).jointFiniteProjectionRingHom r)
 
@@ -132,7 +135,7 @@ theorem hasBasis_nhds_zero_congruenceIdeal :
     T.congruenceIdeal_anti (Nat.le_max_left r n) (Nat.le_max_right r n)⟩
 
 include T in
-/-- The weak topology on integral measures along a tower is linear over `ℤ_p`. -/
+/-- The weak topology on integral measures along a tower is linear over $`\mathbb{Z}_p`. -/
 theorem isLinearTopology_integralMeasures_weak :
     @IsLinearTopology ℤ_[p] D(Γ, ℤ_[p]) _ _ _ WeakTopology := by
   let : TopologicalSpace D(Γ, ℤ_[p]) := WeakTopology

@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.Padics.Measure.ExtendCoefficients.Clopen
 public import TauCeti.NumberTheory.Padics.Measure.Units.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient extension on the p-adic unit group
 
@@ -20,7 +22,7 @@ measures and then restricting to the units.
 ## References
 
 * J. Rodrigues Jacinto and C. Williams,
-  [*An introduction to p-adic L-functions*](https://doi.org/10.2140/ent.2025.4.101),
+  [_An introduction to p-adic L-functions_](https://doi.org/10.2140/ent.2025.4.101),
   §3.5.3, Remarks 3.31 and 3.33.
 -/
 

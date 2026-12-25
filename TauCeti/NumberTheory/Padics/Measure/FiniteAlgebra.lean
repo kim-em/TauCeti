@@ -11,18 +11,20 @@ public import TauCeti.NumberTheory.Padics.Measure.JointFiniteProjection
 import Mathlib.Algebra.Group.TypeTags.Finite
 import Mathlib.Topology.Instances.ZMod
 
+set_option doc.verso true
+
 /-!
 # Finite measure algebras
 
 Measures on a finite discrete monoid identify with its monoid algebra: the coefficients are the
 values on singleton fibres, and the inverse takes the finite linear combination of Dirac measures.
 This identifies convolution with monoid-algebra multiplication. Pushing forward along a continuous
-monoid homomorphism gives finite algebra coordinates, and reducing integral `p`-adic coefficients
+monoid homomorphism gives finite algebra coordinates, and reducing integral $`p`-adic coefficients
 gives finite-precision ring coordinates.
 
 The algebra structure and the map from a monoid algebra to measures are Mathlib's
-`AbstractMeasure.monoidAlgebraHom`; this file proves that map bijective in the finite discrete case.
-The finite-coordinate description follows Rodrigues Jacinto and Williams, *An introduction to
+{name}`AbstractMeasure.monoidAlgebraHom`; this file proves that map bijective in the finite discrete
+case. The finite-coordinate description follows Rodrigues Jacinto and Williams, *An introduction to
 p-adic L-functions*, Sections 3.2--3.3, Propositions 3.15--3.16, pp. 121--123.
 -/
 
@@ -172,7 +174,7 @@ variable {p : ℕ} [Fact p.Prime]
   [Monoid G] [ContinuousMul G] [LocallyCompactSpace G]
   [Monoid A] [Finite A] [DiscreteTopology A]
 
-/-- Finite algebra coordinates with integral coefficients reduced modulo `p ^ r`.
+/-- Finite algebra coordinates with integral coefficients reduced modulo $`p^r`.
 The precision and the finite quotient are independent; precision zero gives the zero ring. -/
 def jointFiniteProjectionRingHom (r : ℕ) (q : G →ₜ* A) :
     D(G, ℤ_[p]) →+* MonoidAlgebra (ZMod (p ^ r)) A :=

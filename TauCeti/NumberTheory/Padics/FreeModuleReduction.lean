@@ -12,26 +12,32 @@ import Mathlib.RingTheory.QuotSMulTop
 import Mathlib.Tactic.LinearCombination
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.RingTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduction modulo `p` of finite free `ℤ_p`-modules
+# Reduction modulo $`p` of finite free $`\mathbb{Z}_p`-modules
 
-A finite free `ℤ_p`-module `M` of rank `r` is isomorphic to `ℤ_p ^ r`, so its reduction
-`M / pM` is isomorphic to `(ℤ_p / p) ^ r ≃ 𝔽_p ^ r` and has `p ^ r` elements.
+A finite free $`\mathbb{Z}_p`-module $`M` of rank $`r` is isomorphic to $`\mathbb{Z}_p^r`, so its
+reduction $`M / pM` is isomorphic to $`(\mathbb{Z}_p / p)^r \simeq \mathbb{F}_p^r` and has $`p^r`
+elements.
 
-For the free `ℤ_p`-module `ℤ_p[X] = X →₀ ℤ_[p]`, the integral lattice `ℤ[X] = X →₀ ℤ`, embedded
-by the integral cast `Finsupp.mapRange.addMonoidHom (Int.castAddHom ℤ_[p])`, already surjects
-onto `ℤ_p[X] / p ℤ_p[X]`, and it is `p`-saturated in `ℤ_p[X]`. So the cokernel of
-`ℤ[X] → ℤ_p[X]` is uniquely `p`-divisible.
+For the free $`\mathbb{Z}_p`-module $`\mathbb{Z}_p[X]` of finitely supported functions from $`X`
+to $`\mathbb{Z}_p`, the integral lattice $`\mathbb{Z}[X]`, the finitely supported functions from
+$`X` to $`\mathbb{Z}` ({name}`Finsupp`), embedded by the integral cast
+({name}`Finsupp.mapRange.addMonoidHom` applied to {name}`Int.castAddHom`), already surjects onto
+$`\mathbb{Z}_p[X] / p \mathbb{Z}_p[X]`, and it is $`p`-saturated in $`\mathbb{Z}_p[X]`. So the
+cokernel of $`\mathbb{Z}[X] \to \mathbb{Z}_p[X]` is uniquely $`p`-divisible.
 
 ## Main results
 
-* `TauCeti.natCard_quotient_padicInt_smul_top`: reduction modulo `p` of a finite free
-  `ℤ_p`-module of rank `r` has `p^r` elements.
-* `TauCeti.PadicInt.exists_finsupp_eq_mapRange_intCast_add`: every element of `ℤ_p[X]` lies in
-  `ℤ[X]` modulo `p`.
-* `TauCeti.PadicInt.mem_range_finsupp_mapRange_intCast_of_smul_mem`: an element of `ℤ_p[X]`
-  whose `p`-fold lies in `ℤ[X]` lies in `ℤ[X]`.
+* {forward}`TauCeti.natCard_quotient_padicInt_smul_top`: reduction modulo $`p` of a finite free
+  $`\mathbb{Z}_p`-module of rank $`r` has $`p^r` elements.
+* {forward}`TauCeti.PadicInt.exists_finsupp_eq_mapRange_intCast_add`: every element of
+  $`\mathbb{Z}_p[X]` lies in $`\mathbb{Z}[X]` modulo $`p`.
+* {forward}`TauCeti.PadicInt.mem_range_finsupp_mapRange_intCast_of_smul_mem`: an element of
+  $`\mathbb{Z}_p[X]` whose $`p`-fold lies in $`\mathbb{Z}[X]` lies in $`\mathbb{Z}[X]`.
 -/
 
 public section
@@ -44,8 +50,10 @@ universe u
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **The reduction of a finite free `ℤ_p`-module has the expected cardinality.** If `M` is
-free of finite rank over `ℤ_p`, then `M / pM` has `p ^ finrank M` elements. -/
+/-- *The reduction of a finite free $`\mathbb{Z}_p`-module has the expected cardinality.* If
+{lean}`M` is free of finite rank over $`\mathbb{Z}_p`, then $`M / pM` has
+{lean}`p ^ Module.finrank ℤ_[p] M` elements.
+-/
 theorem natCard_quotient_padicInt_smul_top (M : Type u) [AddCommGroup M] [Module ℤ_[p] M]
     [Module.Free ℤ_[p] M] [Module.Finite ℤ_[p] M] :
     Nat.card (M ⧸ (p : ℤ_[p]) • (⊤ : Submodule ℤ_[p] M)) =
@@ -58,8 +66,9 @@ namespace PadicInt
 
 variable {p} {X : Type*}
 
-/-- Every element of `ℤ_p[X] = X →₀ ℤ_[p]` lies in the integral lattice `ℤ[X]` modulo `p`: every
-`p`-adic integer is congruent to an integer modulo `p`. -/
+/-- Every element of $`\mathbb{Z}_p[X]` = {lean}`X →₀ ℤ_[p]` lies in the integral lattice
+$`\mathbb{Z}[X]` modulo {lean}`p`: every {lean}`p`-adic integer is congruent to an integer
+modulo {lean}`p`. -/
 theorem exists_finsupp_eq_mapRange_intCast_add (v : X →₀ ℤ_[p]) :
     ∃ w : X →₀ ℤ, ∃ y : X →₀ ℤ_[p],
       v = Finsupp.mapRange.addMonoidHom (Int.castAddHom ℤ_[p]) w + (p : ℤ) • y := by
@@ -77,8 +86,9 @@ theorem exists_finsupp_eq_mapRange_intCast_add (v : X →₀ ℤ_[p]) :
   · simp [hx]
   · simpa [hx] using hz (v x)
 
-/-- An element of `ℤ_p[X] = X →₀ ℤ_[p]` whose `p`-fold lies in the integral lattice `ℤ[X]` lies
-in `ℤ[X]` itself: if `p a = n` for an integer `n`, then `‖n‖ < 1`, so `p ∣ n` and `a = n / p`. -/
+/-- An element of $`\mathbb{Z}_p[X]` = {lean}`X →₀ ℤ_[p]` whose {lean}`p`-fold lies in the
+integral lattice $`\mathbb{Z}[X]` lies in $`\mathbb{Z}[X]` itself: if $`p a = n` for an integer
+$`n`, then $`\|n\| < 1`, so $`p \mid n` and $`a = n / p`. -/
 theorem mem_range_finsupp_mapRange_intCast_of_smul_mem {v : X →₀ ℤ_[p]}
     (h : (p : ℤ) • v ∈ (Finsupp.mapRange.addMonoidHom (Int.castAddHom ℤ_[p])).range) :
     v ∈ (Finsupp.mapRange.addMonoidHom (Int.castAddHom ℤ_[p])).range := by

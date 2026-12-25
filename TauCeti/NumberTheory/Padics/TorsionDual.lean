@@ -17,50 +17,64 @@ import Mathlib.LinearAlgebra.BilinearMap
 import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Ext¹(-, ℤ_p)` of a presented module is the dual of its `p`-power torsion
+# $`\operatorname{Ext}^1(-, \mathbb{Z}_p)` of a presented module is the dual of its $`p`-power
+torsion
 
-Let `0 → P₁ → P₀ → M → 0` be an exact sequence of `ℤ_p`-modules, with first map `f`. Applying
-`Hom_{ℤ_p}(-, ℤ_p)` gives `Hom(P₀, ℤ_p) → Hom(P₁, ℤ_p)`, whose cokernel is `Ext¹_{ℤ_p}(M, ℤ_p)` when
-`P₀` is projective. For `M` finitely generated this cokernel is the Pontryagin dual
-`Hom_{ℤ_p}(M[p^∞], ℚ_p / ℤ_p)` of the `p`-power torsion `M[p^∞]` of `M`. More generally,
-the comparison holds whenever `M / M[p^∞]` is projective over `ℤ_p`; finite generation guarantees
-this because the quotient is torsion-free.
+Let $`0 \to P_1 \to P_0 \to M \to 0` be an exact sequence of $`\mathbb{Z}_p`-modules, with first map
+$`f`. Applying $`\operatorname{Hom}_{\mathbb{Z}_p}(-, \mathbb{Z}_p)` gives
+$`\operatorname{Hom}(P_0, \mathbb{Z}_p) \to \operatorname{Hom}(P_1, \mathbb{Z}_p)`, whose cokernel
+is $`\operatorname{Ext}^1_{\mathbb{Z}_p}(M, \mathbb{Z}_p)` when $`P_0` is projective. For $`M`
+finitely generated this cokernel is the Pontryagin dual
+$`\operatorname{Hom}_{\mathbb{Z}_p}(M[p^{\infty}], \mathbb{Q}_p / \mathbb{Z}_p)` of the $`p`-power
+torsion $`M[p^{\infty}]` of $`M`. More generally, the comparison holds whenever $`M / M[p^{\infty}]`
+is projective over $`\mathbb{Z}_p`; finite generation guarantees this because the quotient is
+torsion-free.
 
 The comparison is the connecting map of the long exact sequence for
-`0 → ℤ_p → ℚ_p → ℚ_p / ℤ_p → 0`, written out by hand: a torsion element `t` lifts to `x ∈ P₀` with
-`p ^ n • x = f k` for some `k ∈ P₁`, and a functional `ψ` on `P₁` sends `t` to the class of
-`ψ k / p ^ n`. Its kernel consists of the functionals extending along `f`, because `M[p^∞]` is a
-direct summand of `M` over `ℤ_p`. Surjectivity needs only projectivity of `P₀`, since
-`ℚ_p / ℤ_p` is injective over `ℤ_p` and every character of the torsion extends to `M`.
+$`0 \to \mathbb{Z}_p \to \mathbb{Q}_p \to \mathbb{Q}_p / \mathbb{Z}_p \to 0`, written out by hand: a
+torsion element $`t` lifts to $`x \in P_0` with $`p^n \cdot x = f k` for some $`k \in P_1`, and a
+functional $`\psi` on $`P_1` sends $`t` to the class of $`\psi k / p^n`. Its kernel consists of the
+functionals extending along $`f`, because $`M[p^{\infty}]` is a direct summand of $`M` over
+$`\mathbb{Z}_p`. Surjectivity needs only projectivity of $`P_0`, since
+$`\mathbb{Q}_p / \mathbb{Z}_p` is injective over $`\mathbb{Z}_p` and every character of the torsion
+extends to $`M`.
 
-The construction and surjectivity allow an action of a semiring `A`, compatible with that of
-`ℤ_p`, for which the maps are `A`-linear. The kernel and cokernel statements assume `A` is a ring.
-The connecting map is compatible with the contragredient actions of `A`:
-precomposing a functional on `P₁` with the action of `a ∈ A` corresponds to precomposing a character
-of `M[p^∞]` with the action of `a`. Applied to the group algebra `A = ℤ_p[G]` of a finite group,
-this identifies `E¹(M) = Ext¹_{ℤ_p[G]}(M, ℤ_p[G])` of a module of projective dimension one with the
-Pontryagin dual of its `p`-power torsion.
+The construction and surjectivity allow an action of a semiring $`A`, compatible with that of
+$`\mathbb{Z}_p`, for which the maps are $`A`-linear. The kernel and cokernel statements assume $`A`
+is a ring. The connecting map is compatible with the contragredient actions of $`A`: precomposing a
+functional on $`P_1` with the action of $`a \in A` corresponds to precomposing a character of
+$`M[p^{\infty}]` with the action of $`a`. Applied to the group algebra $`A = \mathbb{Z}_p[G]` of a
+finite group, this identifies $`E^1(M) = \operatorname{Ext}^1_{\mathbb{Z}_p[G]}(M, \mathbb{Z}_p[G])`
+of a module of projective dimension one with the Pontryagin dual of its $`p`-power torsion.
 
 ## Main definitions
 
-* `TauCeti.torsionDualMap`: the connecting map `Hom(P₁, ℤ_p) → Hom(M[p^∞], ℚ_p / ℤ_p)`.
-* `TauCeti.torsionDualEquiv`: the induced isomorphism of its cokernel with the dual of the torsion.
+* {forward}`TauCeti.torsionDualMap`: the connecting map
+  $`\operatorname{Hom}(P_1, \mathbb{Z}_p) \to \operatorname{Hom}(M[p^{\infty}], \mathbb{Q}_p / \mathbb{Z}_p)`.
+* {forward}`TauCeti.torsionDualEquiv`: the induced isomorphism of its cokernel with the dual of the
+  torsion.
 
 ## Main results
 
-* `TauCeti.torsionDualMap_apply`: the connecting map on representatives.
-* `TauCeti.torsionDualMap_apply_of_extension`: the connecting map at a functional extending along
-  `f` to a `ℚ_p`-valued functional `Φ` sends `π x` to the class of `Φ x`.
-* `TauCeti.ker_torsionDualMap`: its kernel is the range of `Hom(P₀, ℤ_p) → Hom(P₁, ℤ_p)`.
-* `TauCeti.torsionDualMap_surjective`: it is surjective when `P₀` is projective over `ℤ_p`.
-* `TauCeti.torsionDualMap_comp_toLinearMap_apply`: it is compatible with the contragredient
-  actions of `A` on functionals and on characters.
+* {forward}`TauCeti.torsionDualMap_apply`: the connecting map on representatives.
+* {forward}`TauCeti.torsionDualMap_apply_of_extension`: the connecting map at a functional extending
+  along $`f` to a $`\mathbb{Q}_p`-valued functional $`\Phi` sends $`\pi x` to the class of
+  $`\Phi x`.
+* {forward}`TauCeti.ker_torsionDualMap`: its kernel is the range of
+  $`\operatorname{Hom}(P_0, \mathbb{Z}_p) \to \operatorname{Hom}(P_1, \mathbb{Z}_p)`.
+* {forward}`TauCeti.torsionDualMap_surjective`: it is surjective when $`P_0` is projective over
+  $`\mathbb{Z}_p`.
+* {forward}`TauCeti.torsionDualMap_comp_toLinearMap_apply`: it is compatible with the contragredient
+  actions of $`A` on functionals and on characters.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Grundlehren 323,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Grundlehren 323,
   Springer (2008), (5.4.11) and (5.6.9).
 -/
 
@@ -83,15 +97,16 @@ section Extension
 
 omit [Fact p.Prime] [SMul ℤ_[p] A] [Module ℤ_[p] P₁] [IsScalarTower ℤ_[p] A P₁] [Module ℤ_[p] P₀]
   [IsScalarTower ℤ_[p] A P₀] in
-/-- Some power of `p` carries an element of the preimage of the `p`-power torsion into the range
-of `f`. -/
+/-- Some power of {lean}`p` carries an element of the preimage of the {lean}`p`-power torsion into
+the range of {lean}`f`. -/
 private theorem exists_nsmul_eq (hf : Function.Exact f π) (y : (pPowerTorsion p A M).comap π) :
     ∃ nk : ℕ × P₁, p ^ nk.1 • (y : P₀) = f nk.2 := by
   obtain ⟨n, hn⟩ := mem_pPowerTorsion_iff.mp (Submodule.mem_comap.mp y.property)
   obtain ⟨k, hk⟩ := (hf _).mp (by rw [map_nsmul, hn])
   exact ⟨(n, k), hk.symm⟩
 
-/-- The value at `y` of the `ℚ_p`-valued extension of `ψ`, through a chosen `p ^ n • y = f k`. -/
+/-- The value at {lean}`y` of the $`\mathbb{Q}_p`-valued extension of {lean}`ψ`, through a chosen
+$`p^n \cdot y = f k`. -/
 private def extendDualFun (hf : Function.Exact f π) (ψ : Dual ℤ_[p] P₁)
     (y : (pPowerTorsion p A M).comap π) : ℚ_[p] :=
   (ψ (exists_nsmul_eq hf y).choose.2 : ℚ_[p]) / (p : ℚ_[p]) ^ (exists_nsmul_eq hf y).choose.1
@@ -114,8 +129,8 @@ private theorem extendDualFun_eq (hf : Function.Exact f π) (hfi : Function.Inje
 
 variable (hf : Function.Exact f π) (hfi : Function.Injective f)
 
-/-- The `ℚ_p`-valued extension of a functional on `P₁` to the preimage in `P₀` of the `p`-power
-torsion, determined by `p ^ n • y = f k ↦ ψ k / p ^ n`. -/
+/-- The $`\mathbb{Q}_p`-valued extension of a functional on {lean}`P₁` to the preimage in {lean}`P₀`
+of the {lean}`p`-power torsion, determined by $`p^n \cdot y = f k \mapsto \psi k / p^n`. -/
 private def extendDual :
     Dual ℤ_[p] P₁ →ₗ[ℤ_[p]] (pPowerTorsion p A M).comap π →ₗ[ℤ_[p]] ℚ_[p] :=
   LinearMap.mk₂ ℤ_[p] (extendDualFun hf)
@@ -152,7 +167,7 @@ private theorem extendDual_eq (ψ : Dual ℤ_[p] P₁) (y : (pPowerTorsion p A M
     extendDual hf hfi ψ y = ψ k / (p : ℚ_[p]) ^ n :=
   extendDualFun_eq hf hfi ψ y h
 
-/-- On the range of `f`, the extension of `ψ` takes the values of `ψ`. -/
+/-- On the range of {lean}`f`, the extension of {lean}`ψ` takes the values of {lean}`ψ`. -/
 private theorem extendDual_eq_of_eq (ψ : Dual ℤ_[p] P₁) (y : (pPowerTorsion p A M).comap π)
     {k : P₁} (h : (y : P₀) = f k) : extendDual hf hfi ψ y = ψ k := by
   rw [extendDual_eq hf hfi ψ y (n := 0) (by rw [pow_zero, one_smul, h]), pow_zero, div_one]
@@ -170,7 +185,8 @@ private theorem exists_lift (hπ : Function.Surjective π) (t : pPowerTorsion p 
   obtain ⟨x, hx⟩ := hπ t
   exact ⟨⟨x, by simp [hx]⟩, Subtype.ext hx⟩
 
-/-- The class in `ℚ_p / ℤ_p` of the extension of `ψ` at a chosen lift of `t`. -/
+/-- The class in $`\mathbb{Q}_p / \mathbb{Z}_p` of the extension of {lean}`ψ` at a chosen lift of
+{lean}`t`. -/
 private def torsionDualFun (ψ : Dual ℤ_[p] P₁) (t : pPowerTorsion p A M) :
     ℚ_[p] ⧸ (1 : Submodule ℤ_[p] ℚ_[p]) :=
   Submodule.Quotient.mk (extendDual hf hfi ψ (exists_lift hπ t).choose)
@@ -193,14 +209,16 @@ private theorem torsionDualFun_eq (ψ : Dual ℤ_[p] P₁) (y : (pPowerTorsion p
 variable [Module ℤ_[p] M] [IsScalarTower ℤ_[p] A M]
 
 variable (p) in
-/-- The **connecting map** `Hom(P₁, ℤ_p) → Hom(M[p^∞], ℚ_p / ℤ_p)` of a presentation
-`0 → P₁ → P₀ → M → 0`: for `t` in the `p`-power torsion of `M`, choose `x ∈ P₀` over `t` and
-`p ^ n • x = f k`; then `ψ` sends `t` to the class of `ψ k / p ^ n`. When `M` is finitely generated
-over `ℤ_p`, its kernel consists of the functionals extending along `f`
-(`TauCeti.ker_torsionDualMap`). It is surjective whenever `P₀` is projective, without assuming
-finite generation (`TauCeti.torsionDualMap_surjective`). Together these identify
-`Ext¹_{ℤ_p}(M, ℤ_p)` with the Pontryagin dual of the `p`-power torsion of `M`
-(`TauCeti.torsionDualEquiv`). -/
+/-- The *connecting map*
+$`\operatorname{Hom}(P_1, \mathbb{Z}_p) \to \operatorname{Hom}(M[p^{\infty}], \mathbb{Q}_p / \mathbb{Z}_p)`
+of a presentation $`0 \to P_1 \to P_0 \to M \to 0`: for $`t` in the {lean}`p`-power torsion of
+{lean}`M`, choose $`x \in P_0` over $`t` and $`p^n \cdot x = f k`; then $`\psi` sends $`t` to the
+class of $`\psi k / p^n`. When {lean}`M` is finitely generated over $`\mathbb{Z}_p`, its kernel
+consists of the functionals extending along {lean}`f` ({forward}`TauCeti.ker_torsionDualMap`). It is
+surjective whenever {lean}`P₀` is projective, without assuming finite generation
+({forward}`TauCeti.torsionDualMap_surjective`). Together these identify
+$`\operatorname{Ext}^1_{\mathbb{Z}_p}(M, \mathbb{Z}_p)` with the Pontryagin dual of the
+{lean}`p`-power torsion of {lean}`M` ({forward}`TauCeti.torsionDualEquiv`). -/
 def torsionDualMap :
     Dual ℤ_[p] P₁ →ₗ[ℤ_[p]] pPowerTorsion p A M →ₗ[ℤ_[p]] ℚ_[p] ⧸ (1 : Submodule ℤ_[p] ℚ_[p]) :=
   LinearMap.mk₂ ℤ_[p] (torsionDualFun hf hfi hπ)
@@ -227,8 +245,8 @@ private theorem torsionDualMap_eq (ψ : Dual ℤ_[p] P₁) (y : (pPowerTorsion p
 
 omit [Fact p.Prime] [SMul ℤ_[p] A] [Module ℤ_[p] P₁] [IsScalarTower ℤ_[p] A P₁] [Module ℤ_[p] P₀]
   [IsScalarTower ℤ_[p] A P₀] in
-/-- Every `p`-power torsion element of `M` has a lift `x ∈ P₀` with `p ^ n • x` in the range of
-`f`. -/
+/-- Every {lean}`p`-power torsion element of {lean}`M` has a lift $`x \in P_0` with $`p^n \cdot x`
+in the range of {lean}`f`. -/
 private theorem exists_lift_nsmul_eq (hf : Function.Exact f π) (hπ : Function.Surjective π)
     (t : pPowerTorsion p A M) :
     ∃ x : P₀, ∃ n : ℕ, ∃ k : P₁, π x = t ∧ p ^ n • x = f k := by
@@ -236,8 +254,8 @@ private theorem exists_lift_nsmul_eq (hf : Function.Exact f π) (hπ : Function.
   obtain ⟨⟨n, k⟩, h⟩ := exists_nsmul_eq hf y
   exact ⟨y, n, k, rfl, h⟩
 
-/-- The connecting map on a `p`-power torsion element `t`: if `π x = t` and `p ^ n • x = f k`,
-then `ψ` sends `t` to the class of `ψ k / p ^ n`. -/
+/-- The connecting map on a {lean}`p`-power torsion element {lean}`t`: if {lean}`π x = t` and
+{lean}`p ^ n • x = f k`, then {lean}`ψ` sends {lean}`t` to the class of $`\psi k / p^n`. -/
 theorem torsionDualMap_apply (ψ : Dual ℤ_[p] P₁) (t : pPowerTorsion p A M) {x : P₀} {n : ℕ}
     {k : P₁} (hx : π x = t) (hk : p ^ n • x = f k) :
     torsionDualMap p hf hfi hπ ψ t = Submodule.Quotient.mk ((ψ k : ℚ_[p]) / (p : ℚ_[p]) ^ n) := by
@@ -247,8 +265,9 @@ theorem torsionDualMap_apply (ψ : Dual ℤ_[p] P₁) (t : pPowerTorsion p A M) 
   obtain rfl : (⟨π x, hy⟩ : pPowerTorsion p A M) = t := Subtype.ext hx
   rw [torsionDualMap_eq hf hfi hπ ψ ⟨x, hy⟩, extendDual_eq hf hfi ψ _ hk]
 
-/-- The connecting map at a functional `ψ` that extends along `f` to a `ℚ_p`-valued functional `Φ`
-on `P₀`: it sends `π x` to the class of `Φ x`. -/
+/-- The connecting map at a functional {lean}`ψ` that extends along {lean}`f` to a
+$`\mathbb{Q}_p`-valued functional {lean}`Φ` on {lean}`P₀`: it sends {lean}`π x` to the class of
+{lean}`Φ x`. -/
 theorem torsionDualMap_apply_of_extension (ψ : Dual ℤ_[p] P₁) (Φ : P₀ →ₗ[ℤ_[p]] ℚ_[p])
     (hΦ : ∀ k, (ψ k : ℚ_[p]) = Φ (f k)) (t : pPowerTorsion p A M) {x : P₀} (hx : π x = t) :
     torsionDualMap p hf hfi hπ ψ t = Submodule.Quotient.mk (Φ x) := by
@@ -262,8 +281,9 @@ theorem torsionDualMap_apply_of_extension (ψ : Dual ℤ_[p] P₁) (Φ : P₀ �
   simp [← hk, hp]
 
 variable [SMulCommClass A ℤ_[p] P₁] in
-/-- The connecting map is compatible with the contragredient actions of `A`: precomposing a
-functional with the action of `a ∈ A` on `P₁` corresponds to evaluating its image at `a • t`. -/
+/-- The connecting map is compatible with the contragredient actions of {lean}`A`: precomposing a
+functional with the action of $`a \in A` on {lean}`P₁` corresponds to evaluating its image at
+$`a \cdot t`. -/
 @[simp]
 theorem torsionDualMap_comp_toLinearMap_apply (ψ : Dual ℤ_[p] P₁) (a : A)
     (t : pPowerTorsion p A M) :
@@ -275,7 +295,7 @@ theorem torsionDualMap_comp_toLinearMap_apply (ψ : Dual ℤ_[p] P₁) (a : A)
       (by rw [map_smul, hx, Submodule.coe_smul]) (by rw [smul_comm, hk, map_smul]),
     LinearMap.comp_apply, DistribSMul.toLinearMap_apply]
 
-/-- The connecting map vanishes on the functionals that extend along `f`. -/
+/-- The connecting map vanishes on the functionals that extend along {lean}`f`. -/
 @[simp]
 theorem torsionDualMap_dualMap (φ : Dual ℤ_[p] P₀) :
     torsionDualMap p hf hfi hπ ((f.restrictScalars ℤ_[p]).dualMap φ) = 0 := by
@@ -285,9 +305,9 @@ theorem torsionDualMap_dualMap (φ : Dual ℤ_[p] P₀) :
     (fun _ ↦ rfl) t hx, LinearMap.zero_apply, Submodule.Quotient.mk_eq_zero]
   exact Submodule.mem_one.mpr ⟨φ x, rfl⟩
 
-/-- The connecting map is surjective when `P₀` is projective over `ℤ_p`: every character of the
-`p`-power torsion of `M` comes from a functional on `P₁`, without a finite-generation assumption
-on `M`. -/
+/-- The connecting map is surjective when {lean}`P₀` is projective over $`\mathbb{Z}_p`: every
+character of the {lean}`p`-power torsion of {lean}`M` comes from a functional on {lean}`P₁`, without
+a finite-generation assumption on {lean}`M`. -/
 theorem torsionDualMap_surjective [Module.Projective ℤ_[p] P₀] :
     Function.Surjective (torsionDualMap p hf hfi hπ) := by
   intro χ
@@ -316,10 +336,10 @@ section Bijective
 /-!
 ## Kernel and cokernel of the connecting map
 
-Throughout this section, the quotient `M / M[p^∞]` is assumed projective over `ℤ_p`. Under this
-hypothesis, the kernel consists of the functionals extending along `f`. When `P₀` is also
-projective, the connecting map induces the cokernel equivalence. Finite generation of `M`
-implies the common quotient-projectivity hypothesis.
+Throughout this section, the quotient $`M / M[p^{\infty}]` is assumed projective over
+$`\mathbb{Z}_p`. Under this hypothesis, the kernel consists of the functionals extending along $`f`.
+When $`P_0` is also projective, the connecting map induces the cokernel equivalence. Finite
+generation of $`M` implies the common quotient-projectivity hypothesis.
 -/
 
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [Ring A] [SMul ℤ_[p] A]
@@ -332,7 +352,8 @@ variable [Module.Projective ℤ_[p] (M ⧸ pPowerTorsion p A M)]
   (hf : Function.Exact f π) (hfi : Function.Injective f) (hπ : Function.Surjective π)
 
 omit [Module ℤ_[p] P₁] [IsScalarTower ℤ_[p] A P₁] in
-/-- The surjection `P₀ → M` has a section over the projective quotient by `p`-power torsion. -/
+/-- The surjection $`P_0 \to M` has a section over the projective quotient by {lean}`p`-power
+torsion. -/
 private theorem exists_section (hπ : Function.Surjective π) :
     ∃ σ : (M ⧸ pPowerTorsion p A M) →ₗ[ℤ_[p]] P₀,
       ∀ z, Submodule.Quotient.mk (π (σ z)) = z := by
@@ -341,9 +362,9 @@ private theorem exists_section (hπ : Function.Surjective π) :
     ((Submodule.mkQ_surjective _).comp hπ)
   exact ⟨σ, fun z ↦ LinearMap.congr_fun hσ z⟩
 
-/-- If the quotient of `M` by its `p`-power torsion is projective over `ℤ_p`, the kernel of the
-connecting map consists exactly of the functionals that extend along `f`. In particular, this holds
-when `M` is finitely generated over `ℤ_p`. -/
+/-- If the quotient of {lean}`M` by its {lean}`p`-power torsion is projective over $`\mathbb{Z}_p`,
+the kernel of the connecting map consists exactly of the functionals that extend along {lean}`f`. In
+particular, this holds when {lean}`M` is finitely generated over $`\mathbb{Z}_p`. -/
 theorem ker_torsionDualMap :
     LinearMap.ker (torsionDualMap p hf hfi hπ) =
       LinearMap.range (f.restrictScalars ℤ_[p]).dualMap := by
@@ -373,19 +394,21 @@ theorem ker_torsionDualMap :
     simp [pr, hf.apply_apply_eq_zero])
 
 variable (p) in
-/-- **`Ext¹_{ℤ_p}(M, ℤ_p)` is the Pontryagin dual of the `p`-power torsion of `M`.** For an exact
-sequence `0 → P₁ → P₀ → M → 0` with `P₀` and `M / M[p^∞]` projective over `ℤ_p`, the cokernel
-of `Hom(P₀, ℤ_p) → Hom(P₁, ℤ_p)` is isomorphic to
-`Hom_{ℤ_p}(M[p^∞], ℚ_p / ℤ_p)`, through the connecting map `TauCeti.torsionDualMap`. The
-projectivity of `M / M[p^∞]` holds in particular when `M` is finitely generated over `ℤ_p`. -/
+/-- *$`\operatorname{Ext}^1_{\mathbb{Z}_p}(M, \mathbb{Z}_p)` is the Pontryagin dual of the
+{lean}`p`-power torsion of {lean}`M`.* For an exact sequence $`0 \to P_1 \to P_0 \to M \to 0` with
+{lean}`P₀` and $`M / M[p^{\infty}]` projective over $`\mathbb{Z}_p`, the cokernel of
+$`\operatorname{Hom}(P_0, \mathbb{Z}_p) \to \operatorname{Hom}(P_1, \mathbb{Z}_p)` is isomorphic to
+$`\operatorname{Hom}_{\mathbb{Z}_p}(M[p^{\infty}], \mathbb{Q}_p / \mathbb{Z}_p)`, through the
+connecting map {name}`TauCeti.torsionDualMap`. The projectivity of $`M / M[p^{\infty}]` holds in
+particular when {lean}`M` is finitely generated over $`\mathbb{Z}_p`. -/
 def torsionDualEquiv [Module.Projective ℤ_[p] P₀] :
     (Dual ℤ_[p] P₁ ⧸ LinearMap.range (f.restrictScalars ℤ_[p]).dualMap) ≃ₗ[ℤ_[p]]
       (pPowerTorsion p A M →ₗ[ℤ_[p]] ℚ_[p] ⧸ (1 : Submodule ℤ_[p] ℚ_[p])) :=
   (Submodule.quotEquivOfEq _ _ (ker_torsionDualMap hf hfi hπ).symm).trans
     ((torsionDualMap p hf hfi hπ).quotKerEquivOfSurjective (torsionDualMap_surjective hf hfi hπ))
 
-/-- `TauCeti.torsionDualEquiv` sends the class of a functional to its image under the connecting
-map. -/
+/-- {name}`TauCeti.torsionDualEquiv` sends the class of a functional to its image under the
+connecting map. -/
 @[simp]
 theorem torsionDualEquiv_mk [Module.Projective ℤ_[p] P₀] (ψ : Dual ℤ_[p] P₁) :
     torsionDualEquiv p hf hfi hπ (Submodule.Quotient.mk ψ) = torsionDualMap p hf hfi hπ ψ := by

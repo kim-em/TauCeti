@@ -9,45 +9,54 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import TauCeti.Data.Nat.Prime.Basic
 import Mathlib.Data.Nat.Factorization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product formula over finitely many primes
 
-For a nonzero rational number `q` and a bound `B` larger than the numerator and the denominator
-of `|q|`, every prime `p` with `|q|_p ≠ 1` is below `B`, so the product formula for `q` is a
-finite product over the primes `p < B`. For `q = 0` every `|q|_p` is `0`; the logarithmic form
-still holds, since both of its terms vanish by the convention `Real.log 0 = 0`.
+For a nonzero rational number $`q` and a bound $`B` larger than the numerator and the denominator
+of $`|q|`, every prime $`p` with $`|q|_p \ne 1` is below $`B`, so the product formula for $`q` is a
+finite product over the primes $`p < B`. For $`q = 0` every $`|q|_p` is $`0`; the logarithmic form
+still holds, since both of its terms vanish by the convention {lean}`Real.log 0 = 0`.
 
-For a nonzero integer, its absolute value times the product of its `p`-adic norms over any
+For a nonzero integer, its absolute value times the product of its $`p`-adic norms over any
 finite set of primes is at least one, with equality when the set contains every prime factor.
 
 ## Main results
 
-* `padicNorm.eq_div_of_ne_zero`: `|q|_p = p ^ v_p(den q) / p ^ v_p(num q)` for `q ≠ 0`, with
-  `v_p` the multiplicity.
-* `Rat.abs_mul_prod_padicNorm_eq_one`: `|q| · ∏_{p < B prime} |q|_p = 1` for `q ≠ 0`.
-* `Rat.log_abs_add_sum_log_padicNorm_eq_zero`: `log |q| + ∑_{p < B prime} log |q|_p = 0`, also
-  for `q = 0` with Mathlib's convention `Real.log 0 = 0`.
-* `Int.one_le_abs_mul_prod_padicNorm`: `1 ≤ |m| · ∏_{p ∈ S} |m|_p` for a nonzero integer `m` and
-  any finite set `S` of primes.
-* `Int.abs_mul_prod_padicNorm_eq_one`: `|m| · ∏_{p ∈ S} |m|_p = 1` when `S` contains every prime
-  factor of `m`.
-* `TauCeti.natCast_mul_prod_norm_le`: a bound for a product of norms from divisibility by a
+* {forward}`padicNorm.eq_div_of_ne_zero`:
+  $`|q|_p = p^{v_p(\operatorname{den}(q))} / p^{v_p(\operatorname{num}(q))}` for $`q \ne 0`, with
+  $`v_p` the multiplicity.
+* {forward}`Rat.abs_mul_prod_padicNorm_eq_one`:
+  $`|q| \cdot \prod_{p < B,\ p \text{ prime}} |q|_p = 1` for $`q \ne 0`.
+* {forward}`Rat.log_abs_add_sum_log_padicNorm_eq_zero`:
+  $`\log |q| + \sum_{p < B,\ p \text{ prime}} \log |q|_p = 0`, also for $`q = 0` with Mathlib's
+  convention {lean}`Real.log 0 = 0`.
+* {forward}`Int.one_le_abs_mul_prod_padicNorm`: $`1 \le |m| \cdot \prod_{p \in S} |m|_p` for a
+  nonzero integer $`m` and any finite set $`S` of primes.
+* {forward}`Int.abs_mul_prod_padicNorm_eq_one`: $`|m| \cdot \prod_{p \in S} |m|_p = 1` when $`S`
+  contains every prime factor of $`m`.
+* {forward}`TauCeti.natCast_mul_prod_norm_le`: a bound for a product of norms from divisibility by a
   natural number supported on the given primes.
 
 ## References
 
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207 (`New.log_product_formula`).
+* The folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207 (the
+  source's logarithmic product formula lemma).
 -/
 
 public section
 
 open Finset
 
-/-- The `p`-adic norm of a nonzero rational number `q` through the multiplicities of `p` in its
-numerator and its denominator: `|q|_p = p ^ v_p(q.den) / p ^ v_p(|q.num|)`. No primality of `p`
-is needed: for `p = 0` and `p = 1` both sides are `1`. -/
+/-- The {lean}`p`-adic norm of a nonzero rational number {lean}`q` through the multiplicities of
+{lean}`p` in its numerator and its denominator:
+$`|q|_p = p^{v_p(\operatorname{den}(q))} / p^{v_p(|\operatorname{num}(q)|)}`. No primality of
+{lean}`p` is needed: for $`p = 0` and $`p = 1` both sides are $`1`. -/
 theorem padicNorm.eq_div_of_ne_zero {q : ℚ} (hq : q ≠ 0) (p : ℕ) :
     padicNorm p q = (p : ℚ) ^ multiplicity p q.den / (p : ℚ) ^ multiplicity p q.num.natAbs := by
   rcases eq_or_ne p 0 with rfl | hp
@@ -57,8 +66,8 @@ theorem padicNorm.eq_div_of_ne_zero {q : ℚ} (hq : q ≠ 0) (p : ℕ) :
 
 namespace Rat
 
-/-- **Product formula** for a nonzero rational number, over the primes below a bound `B` larger
-than its numerator and its denominator: `|q| · ∏_{p < B prime} |q|_p = 1`. -/
+/-- *Product formula* for a nonzero rational number, over the primes below a bound {lean}`B` larger
+than its numerator and its denominator: $`|q| \cdot \prod_{p < B,\ p \text{ prime}} |q|_p = 1`. -/
 theorem abs_mul_prod_padicNorm_eq_one {q : ℚ} (hq : q ≠ 0) {B : ℕ} (hnum : q.num.natAbs < B)
     (hden : q.den < B) : |q| * ∏ p ∈ range B with p.Prime, padicNorm p q = 1 := by
   rw [prod_congr rfl fun p _ ↦ by rw [padicNorm.eq_div_of_ne_zero hq p, ← Nat.cast_pow,
@@ -70,9 +79,10 @@ theorem abs_mul_prod_padicNorm_eq_one {q : ℚ} (hq : q ≠ 0) {B : ℕ} (hnum :
   rw [abs_div, Nat.abs_cast, Nat.cast_natAbs, Int.cast_abs]
   field_simp [h1]
 
-/-- **Product formula** in logarithmic form, over the primes below a bound `B` larger than the
-numerator and the denominator of `q`: `log |q| + ∑_{p < B prime} log |q|_p = 0`. For `q = 0`
-both sides vanish by the convention `Real.log 0 = 0`. -/
+/-- *Product formula* in logarithmic form, over the primes below a bound {lean}`B` larger than the
+numerator and the denominator of {lean}`q`:
+$`\log |q| + \sum_{p < B,\ p \text{ prime}} \log |q|_p = 0`. For $`q = 0` both sides vanish by the
+convention {lean}`Real.log 0 = 0`. -/
 theorem log_abs_add_sum_log_padicNorm_eq_zero (q : ℚ) {B : ℕ} (hnum : q.num.natAbs < B)
     (hden : q.den < B) :
     Real.log |(q : ℝ)| + ∑ p ∈ range B with p.Prime, Real.log (padicNorm p q) = 0 := by
@@ -89,8 +99,8 @@ end Rat
 
 namespace Int
 
-/-- The product formula for a nonzero integer over a finite set of primes containing those of `S`
-and every prime factor of the integer. -/
+/-- The product formula for a nonzero integer over a finite set of primes containing those of
+{lean}`S` and every prime factor of the integer. -/
 private theorem exists_abs_mul_prod_padicNorm_eq_one {m : ℤ} (hm : m ≠ 0) (S : Finset Nat.Primes) :
     ∃ T : Finset ℕ, S.image ((↑) : Nat.Primes → ℕ) ⊆ T ∧ (∀ n ∈ T, n.Prime) ∧
       |(m : ℚ)| * ∏ n ∈ T, padicNorm n m = 1 ∧
@@ -106,8 +116,9 @@ private theorem exists_abs_mul_prod_padicNorm_eq_one {m : ℤ} (hm : m ≠ 0) (S
     simpa using Rat.abs_mul_prod_padicNorm_eq_one (q := m) (by exact_mod_cast hm)
       (B := B) (by simp; omega) (by simp; omega)
 
-/-- For a nonzero integer `m` and a finite set `S` of primes, `|m| · ∏_{p ∈ S} |m|_p ≥ 1`: the
-`p`-adic norms at the primes of `S` remove at most the part of `|m|` supported on `S`. -/
+/-- For a nonzero integer {lean}`m` and a finite set {lean}`S` of primes,
+$`|m| \cdot \prod_{p \in S} |m|_p \ge 1`: the $`p`-adic norms at the primes of {lean}`S` remove at
+most the part of $`|m|` supported on {lean}`S`. -/
 theorem one_le_abs_mul_prod_padicNorm {m : ℤ} (hm : m ≠ 0) (S : Finset Nat.Primes) :
     1 ≤ |(m : ℚ)| * ∏ p ∈ S, padicNorm p m := by
   obtain ⟨T, hST, hT, h, hS⟩ := exists_abs_mul_prod_padicNorm_eq_one hm S
@@ -117,8 +128,8 @@ theorem one_le_abs_mul_prod_padicNorm {m : ℤ} (hm : m ≠ 0) (S : Finset Nat.P
   have := Fact.mk (hT n hn)
   exact padicNorm.of_int m
 
-/-- **Product formula** for a nonzero integer `m` over a finite set `S` of primes containing every
-prime factor of `m`: `|m| · ∏_{p ∈ S} |m|_p = 1`. -/
+/-- *Product formula* for a nonzero integer {lean}`m` over a finite set {lean}`S` of primes
+containing every prime factor of {lean}`m`: $`|m| \cdot \prod_{p \in S} |m|_p = 1`. -/
 theorem abs_mul_prod_padicNorm_eq_one {m : ℤ} (hm : m ≠ 0) {S : Finset Nat.Primes}
     (hS : ∀ p : Nat.Primes, (p : ℤ) ∣ m → p ∈ S) :
     |(m : ℚ)| * ∏ p ∈ S, padicNorm p m = 1 := by
@@ -132,8 +143,9 @@ end Int
 
 namespace TauCeti
 
-/-- For a nonzero integer `m` and a natural number `q` all of whose prime factors lie in `P`, if
-`q` divides `m y_p` at every `p ∈ P`, then `q ∏_{p ∈ P} ‖y_p‖ ≤ |m|`. -/
+/-- For a nonzero integer {lean}`m` and a natural number {lean}`q` all of whose prime factors lie in
+{lean}`P`, if {lean}`q` divides $`m y_p` at every $`p \in P`, then
+$`q \prod_{p \in P} \|y_p\| \le |m|`. -/
 theorem natCast_mul_prod_norm_le {P : Finset Nat.Primes} {q : ℕ}
     (hqP : ∀ r : ℕ, r.Prime → r ∣ q → ∃ p ∈ P, (p : ℕ) = r) {m : ℤ} (hm : m ≠ 0)
     (y : (p : Nat.Primes) → ℤ_[p]) (h : ∀ p ∈ P, (m : ℤ_[p]) * y p ∈ Ideal.span {(q : ℤ_[p])}) :

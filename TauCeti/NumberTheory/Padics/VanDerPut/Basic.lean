@@ -10,55 +10,69 @@ public import Mathlib.Topology.MetricSpace.Ultra.ContinuousMaps
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete
 import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The van der Put basis of continuous functions on `ℤ_p`
+# The van der Put basis of continuous functions on $`\mathbb{Z}_p`
 
-For `n : ℕ` let `ℓ(n) = (p.digits n).length` be the number of base-`p` digits of `n`, so that
-`ℓ(0) = 0` and `p ^ (ℓ(n) - 1) ≤ n < p ^ ℓ(n)` for `n > 0`. The `n`-th van der Put function is
-the indicator of the ball `n + p ^ ℓ(n) ℤ_p`, that is of the `x` whose truncation modulo
-`p ^ ℓ(n)` is `n`; for `n = 0` this is the constant function `1`. Deleting the leading digit of
-`n > 0` gives `n⁻ = n % p ^ (ℓ(n) - 1)`, and the `n`-th van der Put coefficient of a function
-`f` on `ℤ_p` is `f 0` for `n = 0` and `f n - f n⁻` for `n > 0`.
+For $`n : \mathbb{N}` let $`\ell(n) = \operatorname{length}(\operatorname{digits}_p(n))` be the
+number of base-$`p` digits of $`n`, so that $`\mathcal{l}(0) = 0` and
+$`p^{\mathcal{l}(n) - 1} \le n < p^{\mathcal{l}}(n)` for $`n > 0`. The $`n`-th van der Put function
+is the indicator of the ball $`n + p^{\mathcal{l}}(n) \mathbb{Z}_p`, that is of the $`x` whose
+truncation modulo $`p^{\mathcal{l}}(n)` is $`n`; for $`n = 0` this is the constant function $`1`.
+Deleting the leading digit of $`n > 0` gives $`n^- = n \bmod p^{\ell(n) - 1}`, and the $`n`-th van
+der Put coefficient of a function $`f` on $`\mathbb{Z}_p` is $`f(0)` for $`n = 0` and $`f n - f n^-`
+for $`n > 0`.
 
-Van der Put's theorem says that for an ultrametric normed group `E`, a continuous
-`f : ℤ_[p] → E` is the uniformly convergent sum of its van der Put terms, its coefficients tend to
-zero, and its sup norm is the sup norm of its coefficients. If `E` is also complete, conversely
-every null sequence of coefficients defines a continuous function. Together, the coefficients then
-give an isometric isomorphism `C(ℤ_[p], E) ≃ₗᵢ C₀(ℕ, E)`, linear over any scalars acting
-continuously on `E`.
+Van der Put's theorem says that for an ultrametric normed group $`E`, a continuous
+$`f : \mathbb{Z}_p \to E` is the uniformly convergent sum of its van der Put terms, its coefficients
+tend to zero, and its sup norm is the sup norm of its coefficients. If $`E` is also complete,
+conversely every null sequence of coefficients defines a continuous function. Together, the
+coefficients then give an isometric isomorphism
+$`C(\mathbb{Z}_p, E) \simeq_{\mathrm{li}} C_0(\mathbb{N}, E)`, linear over any scalars acting
+continuously on $`E`.
 
-Unlike Mahler's theorem (`PadicInt.mahlerEquiv`), this needs no `ℤ_[p]`-module structure on `E`,
-and its basis functions are locally constant. The proof rests on the telescoping identity
-`∑_{n < p ^ k} e_n(x) a_n(f) = f (x mod p ^ k)` (`PadicInt.sum_vanDerPutTerm_vanDerPutCoeff_apply`)
-and on the biorthogonality of terms and coefficients (`PadicInt.vanDerPutCoeff_vanDerPutTerm`).
+Unlike Mahler's theorem
+({name (scope := "Mathlib.NumberTheory.Padics.MahlerBasis")}`PadicInt.mahlerEquiv`), this needs no
+$`\mathbb{Z}_p`-module structure on $`E`, and its basis functions are locally constant. The proof
+rests on the telescoping identity $`\sum_{n < p^k} e_n(x) a_n(f) = f(x \bmod p^k)`
+({forward}`PadicInt.sum_vanDerPutTerm_vanDerPutCoeff_apply`) and on the biorthogonality of terms and
+coefficients ({forward}`PadicInt.vanDerPutCoeff_vanDerPutTerm`).
 
 ## Main definitions
 
-* `PadicInt.vanDerPutTerm a n`: the function equal to `a` on `n + p ^ ℓ(n) ℤ_p` and to `0` off it.
-* `PadicInt.vanDerPutCoeff f n`: the `n`-th van der Put coefficient of `f : ℤ_[p] → E`.
-* `PadicInt.vanDerPutSeries a`: the sum of the van der Put terms with coefficients `a`.
-* `PadicInt.vanDerPutEquiv S E`: the isometric isomorphism `C(ℤ_[p], E) ≃ₗᵢ[S] C₀(ℕ, E)`.
+* {forward}`PadicInt.vanDerPutTerm` $`a` $`n`: the function equal to $`a` on
+  $`n + p^{\mathcal{l}}(n) \mathbb{Z}_p` and to $`0` off it.
+* {forward}`PadicInt.vanDerPutCoeff` $`f` $`n`: the $`n`-th van der Put coefficient of
+  $`f : \mathbb{Z}_p \to E`.
+* {forward}`PadicInt.vanDerPutSeries` $`a`: the sum of the van der Put terms with coefficients $`a`.
+* {forward}`PadicInt.vanDerPutEquiv` $`S` $`E`: the isometric isomorphism
+  $`C(\mathbb{Z}_p, E) \simeq_{\mathrm{li}[S]} C_0(\mathbb{N}, E)`.
 
 ## Main results
 
-* `PadicInt.sum_vanDerPutTerm_vanDerPutCoeff_apply`: the partial sums over `n < p ^ k` of the van
-  der Put expansion of any function evaluate it at the truncations modulo `p ^ k`.
-* `PadicInt.vanDerPutCoeff_vanDerPutTerm`: the coefficients of a single term.
-* `PadicInt.tendsto_vanDerPutCoeff`, `PadicInt.norm_vanDerPutCoeff_le`: the coefficients of a
-  continuous function tend to zero and are bounded by its sup norm.
-* `PadicInt.hasSum_vanDerPut`: **van der Put's theorem**, the expansion of a continuous function.
-* `PadicInt.vanDerPutCoeff_id`: the coefficients of the identity of `ℤ_[p]` are the leading
-  digit parts `n - n⁻`.
+* {forward}`PadicInt.sum_vanDerPutTerm_vanDerPutCoeff_apply`: the partial sums over $`n < p^k` of
+  the van der Put expansion of any function evaluate it at the truncations modulo $`p^k`.
+* {forward}`PadicInt.vanDerPutCoeff_vanDerPutTerm`: the coefficients of a single term.
+* {forward}`PadicInt.tendsto_vanDerPutCoeff`, {forward}`PadicInt.norm_vanDerPutCoeff_le`: the
+  coefficients of a continuous function tend to zero and are bounded by its sup norm.
+* {forward}`PadicInt.hasSum_vanDerPut`: *van der Put's theorem*, the expansion of a continuous
+  function.
+* {forward}`PadicInt.vanDerPutCoeff_id`: the coefficients of the identity of $`\mathbb{Z}_p` are the
+  leading digit parts $`n - n^-`.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), 13–59.
-* W. H. Schikhof, *Ultrametric Calculus*, Cambridge University Press, 1984, §62.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), 13–59.
+* W. H. Schikhof, _Ultrametric Calculus_, Cambridge University Press, 1984, §62.
 
 The definitions and the proof of the isometry are modelled on Mathlib's treatment of the Mahler
-basis in `Mathlib.NumberTheory.Padics.MahlerBasis` (`PadicInt.mahlerTerm`, `PadicInt.mahlerSeries`
-and `PadicInt.mahlerEquiv`).
+basis in {module -checked}`Mathlib.NumberTheory.Padics.MahlerBasis`
+({name (scope := "Mathlib.NumberTheory.Padics.MahlerBasis")}`PadicInt.mahlerTerm`,
+{name (scope := "Mathlib.NumberTheory.Padics.MahlerBasis")}`PadicInt.mahlerSeries` and
+{name (scope := "Mathlib.NumberTheory.Padics.MahlerBasis")}`PadicInt.mahlerEquiv`).
 -/
 
 public section
@@ -74,49 +88,50 @@ section Term
 
 variable {E : Type*} [TopologicalSpace E] [Zero E]
 
-/-- The `n`-th van der Put term with value `a`: the locally constant function on `ℤ_[p]` equal to
-`a` at the `x` whose truncation modulo `p ^ ℓ` is `n`, and to `0` elsewhere, where
-`ℓ = (p.digits n).length` is the number of base-`p` digits of `n`. These `x` form the ball
-`n + p ^ ℓ ℤ_[p]` (`PadicInt.vanDerPutTerm_apply_eq_ite_norm_sub_le`); for `n = 0` it is all of
-`ℤ_[p]`. -/
+/-- The {lean}`n`-th van der Put term with value {lean}`a`: the locally constant function on
+$`\mathbb{Z}_p` equal to {lean}`a` at the $`x` whose truncation modulo $`p^{\mathcal{l}}` is
+{lean}`n`, and to $`0` elsewhere, where $`\ell` = {lean}`(p.digits n).length` is the number of
+base-{lean}`p` digits of {lean}`n`. These $`x` form the ball $`n + p^{\mathcal{l}} \mathbb{Z}_p`
+({forward}`PadicInt.vanDerPutTerm_apply_eq_ite_norm_sub_le`); for $`n = 0` it is all of
+$`\mathbb{Z}_p`. -/
 noncomputable def vanDerPutTerm (a : E) (n : ℕ) : C(ℤ_[p], E) where
   toFun x := if x.appr (p.digits n).length = n then a else 0
   continuous_toFun :=
     (continuous_of_discreteTopology (f := fun m : ℕ ↦ if m = n then a else 0)).comp
       (continuous_appr _)
 
-/-- The defining formula of `vanDerPutTerm`. -/
+/-- The defining formula of {name}`vanDerPutTerm`. -/
 theorem vanDerPutTerm_apply (a : E) (n : ℕ) (x : ℤ_[p]) :
     vanDerPutTerm a n x = if x.appr (p.digits n).length = n then a else 0 :=
   (rfl)
 
-/-- The `n`-th van der Put term is supported on the closed ball of radius `p ^ (-ℓ)` around `n`,
-`ℓ` the number of base-`p` digits of `n`. -/
+/-- The {lean}`n`-th van der Put term is supported on the closed ball of radius $`p^{-\mathcal{l}}`
+around {lean}`n`, $`\mathcal{l}` the number of base-{lean}`p` digits of {lean}`n`. -/
 theorem vanDerPutTerm_apply_eq_ite_norm_sub_le (a : E) (n : ℕ) (x : ℤ_[p]) :
     vanDerPutTerm a n x =
       if ‖x - n‖ ≤ (p : ℝ) ^ (-((p.digits n).length : ℤ)) then a else 0 := by
   rw [vanDerPutTerm_apply]
   exact if_congr (appr_eq_iff_norm_sub_le x (Nat.lt_base_pow_length_digits hp.out.one_lt)) rfl rfl
 
-/-- The value of the `n`-th van der Put term at a natural number `m`. -/
+/-- The value of the {lean}`n`-th van der Put term at a natural number {lean}`m`. -/
 theorem vanDerPutTerm_natCast (a : E) (n m : ℕ) :
     vanDerPutTerm a n (m : ℤ_[p]) = if m % p ^ (p.digits n).length = n then a else 0 := by
   rw [vanDerPutTerm_apply, appr_natCast]
 
-/-- The `0`-th van der Put term is constant. -/
+/-- The $`0`-th van der Put term is constant. -/
 @[simp]
 theorem vanDerPutTerm_zero_right (a : E) :
     vanDerPutTerm (p := p) a 0 = ContinuousMap.const ℤ_[p] a := by
   ext x
   simp [vanDerPutTerm_apply]
 
-/-- The van der Put term with value `0` vanishes. -/
+/-- The van der Put term with value $`0` vanishes. -/
 @[simp]
 theorem vanDerPutTerm_zero_left (n : ℕ) : vanDerPutTerm (p := p) (0 : E) n = 0 := by
   ext x
   simp [vanDerPutTerm_apply]
 
-/-- The `n`-th van der Put term takes the value `a` at `n`. -/
+/-- The {lean}`n`-th van der Put term takes the value {lean}`a` at {lean}`n`. -/
 @[simp]
 theorem vanDerPutTerm_natCast_self (a : E) (n : ℕ) : vanDerPutTerm (p := p) a n n = a := by
   rw [vanDerPutTerm_natCast, Nat.mod_eq_of_lt (Nat.lt_base_pow_length_digits hp.out.one_lt),
@@ -159,18 +174,18 @@ section Coeff
 
 variable {E : Type*}
 
-/-- The `n`-th van der Put coefficient of a function `f` on `ℤ_[p]`: `f 0` for `n = 0`, and
-`f n - f n⁻` for `n > 0`, where `n⁻ = n % p ^ Nat.log p n` is `n` with its leading base-`p` digit
-deleted. -/
+/-- The {lean}`n`-th van der Put coefficient of a function {lean}`f` on $`\mathbb{Z}_p`: {lean}`f 0`
+for $`n = 0`, and $`f n - f n^-` for $`n > 0`, where $`n^-` = {lean}`n % p ^ Nat.log p n` is
+{lean}`n` with its leading base-{lean}`p` digit deleted. -/
 noncomputable def vanDerPutCoeff [Sub E] (f : ℤ_[p] → E) (n : ℕ) : E :=
   if n = 0 then f 0 else f n - f (n % p ^ Nat.log p n : ℕ)
 
-/-- The `0`-th van der Put coefficient is the value at `0`. -/
+/-- The $`0`-th van der Put coefficient is the value at $`0`. -/
 @[simp]
 theorem vanDerPutCoeff_zero [Sub E] (f : ℤ_[p] → E) : vanDerPutCoeff f 0 = f 0 :=
   ite_eq_left rfl
 
-/-- For `n ≠ 0`, the `n`-th van der Put coefficient is `f n - f n⁻`. -/
+/-- For $`n \ne 0`, the {lean}`n`-th van der Put coefficient is $`f n - f n^-`. -/
 theorem vanDerPutCoeff_of_ne_zero [Sub E] (f : ℤ_[p] → E) {n : ℕ} (hn : n ≠ 0) :
     vanDerPutCoeff f n = f n - f (n % p ^ Nat.log p n : ℕ) :=
   ite_eq_right hn
@@ -207,14 +222,15 @@ theorem vanDerPutCoeff_smul {S : Type*} [AddGroup E] [DistribSMul S E] (c : S) (
   · simp
   · simp only [vanDerPutCoeff_of_ne_zero _ hn, Pi.smul_apply, smul_sub]
 
-/-- The van der Put coefficient of a nonzero `n` is a difference of values at two natural
-numbers congruent modulo `p ^ Nat.log p n`. -/
+/-- The van der Put coefficient of a nonzero {lean}`n` is a difference of values at two natural
+numbers congruent modulo {lean}`p ^ Nat.log p n`. -/
 private theorem vanDerPutCoeff_of_ne_zero_eq_sub_appr [Sub E] (f : ℤ_[p] → E) {n : ℕ} (hn : n ≠ 0) :
     vanDerPutCoeff f n = f n - f ((n : ℤ_[p]).appr (Nat.log p n) : ℕ) := by
   rw [vanDerPutCoeff_of_ne_zero f hn, appr_natCast]
 
-/-- **The telescoping identity.** For any function `f` on `ℤ_[p]`, the partial sum over `n < p ^ k`
-of its van der Put expansion at `x` is the value of `f` at the truncation of `x` modulo `p ^ k`. -/
+/-- *The telescoping identity.* For any function {lean}`f` on $`\mathbb{Z}_p`, the partial sum over
+$`n < p^k` of its van der Put expansion at {lean}`x` is the value of {lean}`f` at the truncation of
+{lean}`x` modulo $`p^k`. -/
 theorem sum_vanDerPutTerm_vanDerPutCoeff_apply [AddCommGroup E] [TopologicalSpace E] (f : ℤ_[p] → E)
     (x : ℤ_[p]) (k : ℕ) :
     ∑ n ∈ Finset.range (p ^ k), vanDerPutTerm (vanDerPutCoeff f n) n x = f (x.appr k) := by
@@ -245,8 +261,8 @@ theorem sum_vanDerPutTerm_vanDerPutCoeff_apply [AddCommGroup E] [TopologicalSpac
         exact h (Finset.mem_Ico.mpr ⟨not_lt.mp hge, appr_lt x (k + 1)⟩)
       rw [add_zero, ← appr_mod_pow x k.le_succ, Nat.mod_eq_of_lt hlt]
 
-/-- **Biorthogonality**: the van der Put coefficients of the `m`-th van der Put term with value `a`
-are `a` at `m` and `0` elsewhere. -/
+/-- *Biorthogonality*: the van der Put coefficients of the {lean}`m`-th van der Put term with value
+{lean}`a` are {lean}`a` at {lean}`m` and $`0` elsewhere. -/
 @[simp]
 theorem vanDerPutCoeff_vanDerPutTerm [AddGroup E] [TopologicalSpace E] (a : E) (m n : ℕ) :
     vanDerPutCoeff (vanDerPutTerm (p := p) a m) n = if n = m then a else 0 := by
@@ -291,8 +307,8 @@ theorem norm_vanDerPutTerm (a : E) (n : ℕ) :
     split_ifs <;> simp
   · simpa using (vanDerPutTerm (p := p) a n).norm_coe_le_norm n
 
-/-- The van der Put coefficients of a continuous function tend to zero: `n` and `n⁻` are
-congruent modulo `p ^ Nat.log p n`, and `f` is uniformly continuous. -/
+/-- The van der Put coefficients of a continuous function tend to zero: $`n` and $`n^-` are
+congruent modulo {forward_lean}`p ^ Nat.log p n`, and {lean}`f` is uniformly continuous. -/
 theorem tendsto_vanDerPutCoeff (f : C(ℤ_[p], E)) :
     Tendsto (vanDerPutCoeff f) atTop (𝓝 0) := by
   refine Metric.tendsto_atTop.mpr fun ε hε ↦ ?_
@@ -321,13 +337,13 @@ section Normed
 
 variable {S E : Type*} [NormedAddCommGroup E]
 
-/-- The van der Put series `x ↦ ∑ n, e_n(x) a n` with coefficients `a`. -/
+/-- The van der Put series $`x \mapsto \sum_n e_n(x) a(n)` with coefficients {lean}`a`. -/
 noncomputable def vanDerPutSeries (a : ℕ → E) : C(ℤ_[p], E) :=
   ∑' n, vanDerPutTerm (a n) n
 
 variable [IsUltrametricDist E]
 
-/-- **Van der Put's theorem**: a continuous function on `ℤ_[p]` with values in an ultrametric
+/-- *Van der Put's theorem*: a continuous function on $`\mathbb{Z}_p` with values in an ultrametric
 normed group is the uniformly convergent sum of its van der Put terms, without assuming
 completeness. -/
 theorem hasSum_vanDerPut (f : C(ℤ_[p], E)) :
@@ -399,10 +415,10 @@ theorem vanDerPutCoeff_vanDerPutSeries (ha : Tendsto a atTop (𝓝 0)) (n : ℕ)
 end Series
 
 variable (S E) in
-/-- **Van der Put's theorem**, as an isometric isomorphism between the continuous functions on
-`ℤ_[p]` with values in a complete ultrametric normed group `E` and the null sequences in `E`,
-sending a function to its van der Put coefficients. It is linear over any scalars `S` acting
-continuously on `E`. -/
+/-- *Van der Put's theorem*, as an isometric isomorphism between the continuous functions on
+$`\mathbb{Z}_p` with values in a complete ultrametric normed group {lean}`E` and the null sequences
+in {lean}`E`, sending a function to its van der Put coefficients. It is linear over any scalars
+{lean}`S` acting continuously on {lean}`E`. -/
 noncomputable def vanDerPutEquiv [Semiring S] [Module S E] [ContinuousConstSMul S E] :
     C(ℤ_[p], E) ≃ₗᵢ[S] C₀(ℕ, E) where
   toFun f := ZeroAtInftyContinuousMap.mkOfDiscrete (vanDerPutCoeff f)
@@ -429,19 +445,20 @@ noncomputable def vanDerPutEquiv [Semiring S] [Module S E] [ContinuousConstSMul 
 
 variable [Semiring S] [Module S E] [ContinuousConstSMul S E]
 
-/-- The coordinates of `vanDerPutEquiv S E f` are the van der Put coefficients of `f`. -/
+/-- The coordinates of {lean}`vanDerPutEquiv S E f` are the van der Put coefficients of {lean}`f`.
+-/
 @[simp]
 theorem vanDerPutEquiv_apply (f : C(ℤ_[p], E)) (n : ℕ) :
     vanDerPutEquiv S E f n = vanDerPutCoeff f n :=
   congrFun (ZeroAtInftyContinuousMap.coe_mkOfDiscrete _ _) n
 
-/-- The inverse of `vanDerPutEquiv S E` sums the van der Put series. -/
+/-- The inverse of {lean}`vanDerPutEquiv (p := p) S E` sums the van der Put series. -/
 theorem vanDerPutEquiv_symm_apply (a : C₀(ℕ, E)) :
     (vanDerPutEquiv S E).symm a = vanDerPutSeries (p := p) a :=
   (rfl)
 
-/-- The van der Put series of the coordinate vector `single n a` is the van der Put term
-`vanDerPutTerm a n`. -/
+/-- The van der Put series of the coordinate vector {lean}`ZeroAtInftyContinuousMap.single n a` is
+the van der Put term {lean}`vanDerPutTerm (p := p) a n`. -/
 @[simp]
 theorem vanDerPutEquiv_symm_single (n : ℕ) (a : E) :
     (vanDerPutEquiv S E).symm (ZeroAtInftyContinuousMap.single n a) =
@@ -453,8 +470,9 @@ theorem vanDerPutEquiv_symm_single (n : ℕ) (a : E) :
 
 end Normed
 
-/-- The van der Put coefficients of the identity of `ℤ_[p]`: the `n`-th coefficient is `n - n⁻`,
-the leading base-`p` digit of `n` times `p ^ Nat.log p n` (both sides are `0` for `n = 0`). -/
+/-- The van der Put coefficients of the identity of $`\mathbb{Z}_p`: the {lean}`n`-th coefficient is
+$`n - n^-`, the leading base-{lean}`p` digit of {lean}`n` times {lean}`p ^ Nat.log p n` (both sides
+are $`0` for $`n = 0`). -/
 theorem vanDerPutCoeff_id (n : ℕ) :
     vanDerPutCoeff (fun x : ℤ_[p] ↦ x) n =
       ((n / p ^ Nat.log p n * p ^ Nat.log p n : ℕ) : ℤ_[p]) := by

@@ -8,27 +8,38 @@ module
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.Diagonal.Finite
 public import TauCeti.Topology.Algebra.RestrictedProduct.Congr.DoubleCoset
 
+set_option doc.verso true
+
 /-!
 # Finite adelic double cosets of orthogonal and Spin groups
 
-Let `Q` be a quadratic form over `ℚ` and let `U` be compatible compact-open reference data.
-The finite adelic class sets attached to `U` are
+Let $`Q` be a quadratic form over $`\mathbb{Q}` and let $`U` be compatible compact-open reference
+data. The finite adelic class sets attached to $`U` are
 
-`G(ℚ) \ G(𝔸_f) / ∏_p U_p`
+$`G(\mathbb{Q}) \backslash G(\mathbb{A}_f) / \prod_p U_p`
 
-for `G = O`, `SO`, and `Spin`. The left subgroup is the range of the corresponding rational
-diagonal, rather than an unrelated copy of `G(ℚ)`, and the right subgroup is the
-everywhere-integral subgroup of the restricted product.
+for $`G = O`, $`\operatorname{SO}`, and $`\operatorname{Spin}`. The left subgroup is the range of
+the corresponding rational diagonal, rather than an unrelated copy of $`G(\mathbb{Q})`, and the
+right subgroup is the everywhere-integral subgroup of the restricted product.
 
 The comparisons for these types are deliberately the general double-coset constructions:
 
-* the `finiteAdelic*DoubleCosetMapOfLE` maps are the surjections obtained by enlarging the right
-  compact-open subgroup;
-* the `finiteAdelic*DoubleCosetConj` equivalences compare a right compact-open subgroup with its
-  conjugate by right translation;
-* the `finiteAdelic*DoubleCosetCongr` equivalences compare the actual class sets attached to two
-  compatible tuples when componentwise equivalences preserve every reference subgroup and the
-  rational diagonals.
+* the maps (for $`O`, $`\operatorname{SO}` and $`\operatorname{Spin}` respectively)
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicOrthogonalDoubleCosetMapOfLE)}`finiteAdelicOrthogonalDoubleCosetMapOfLE`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalDoubleCosetMapOfLE)}`finiteAdelicSpecialOrthogonalDoubleCosetMapOfLE`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpinDoubleCosetMapOfLE)}`finiteAdelicSpinDoubleCosetMapOfLE`
+  are the surjections obtained by enlarging the right compact-open subgroup;
+* the equivalences (for $`O`, $`\operatorname{SO}` and $`\operatorname{Spin}` respectively)
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicOrthogonalDoubleCosetConj)}`finiteAdelicOrthogonalDoubleCosetConj`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalDoubleCosetConj)}`finiteAdelicSpecialOrthogonalDoubleCosetConj`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpinDoubleCosetConj)}`finiteAdelicSpinDoubleCosetConj`
+  compare a right compact-open subgroup with its conjugate by right translation;
+* the equivalences (for $`O`, $`\operatorname{SO}` and $`\operatorname{Spin}` respectively)
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicOrthogonalDoubleCosetCongr)}`finiteAdelicOrthogonalDoubleCosetCongr`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalDoubleCosetCongr)}`finiteAdelicSpecialOrthogonalDoubleCosetCongr`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpinDoubleCosetCongr)}`finiteAdelicSpinDoubleCosetCongr`
+  compare the actual class sets attached to two compatible tuples when componentwise equivalences
+  preserve every reference subgroup and the rational diagonals.
 
 Keeping these maps separate matters. An eventual change of reference family canonically
 identifies the ambient restricted products, but need not carry one everywhere-integral subgroup
@@ -36,8 +47,8 @@ to the other.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
-* A. Weil, *Adeles and Algebraic Groups* (1982), Chapter I.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
+* A. Weil, _Adeles and Algebraic Groups_ (1982), Chapter I.
 -/
 
 public section
@@ -54,19 +65,21 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V]
   {Q : QuadraticForm ℚ V} (U : OrthogonalCompactOpens Q)
 
 /-- The finite adelic orthogonal double-coset set
-`O(V)(ℚ) \ O(V)(𝔸_f) / ∏_p U_p^O`. -/
+$`O(V)(\mathbb{Q}) \backslash O(V)(\mathbb{A}_f) / \prod_p U_p^O`. -/
 abbrev finiteAdelicOrthogonalDoubleCoset : Type _ :=
   DoubleCoset.Quotient (U.finiteAdelicOrthogonalDiagonal.range : Set U.finiteAdelicOrthogonal)
     (integralSubgroup U.orthogonal : Set U.finiteAdelicOrthogonal)
 
 /-- The finite adelic Spin double-coset set
-`Spin(V)(ℚ) \ Spin(V)(𝔸_f) / ∏_p U_p^{Spin}`. -/
+$`\operatorname{Spin}(V)(\mathbb{Q}) \backslash \operatorname{Spin}(V)(\mathbb{A}_f) / \prod_p U_p^{\operatorname{Spin}}`.
+-/
 abbrev finiteAdelicSpinDoubleCoset : Type _ :=
   DoubleCoset.Quotient (U.finiteAdelicSpinDiagonal.range : Set U.finiteAdelicSpin)
     (integralSubgroup U.spin : Set U.finiteAdelicSpin)
 
 /-- The finite adelic special-orthogonal double-coset set
-`SO(V)(ℚ) \ SO(V)(𝔸_f) / ∏_p U_p^{SO}`. -/
+$`\operatorname{SO}(V)(\mathbb{Q}) \backslash \operatorname{SO}(V)(\mathbb{A}_f) / \prod_p U_p^{\operatorname{SO}}`.
+-/
 abbrev finiteAdelicSpecialOrthogonalDoubleCoset [FiniteDimensional ℚ V] : Type _ :=
   DoubleCoset.Quotient
     (U.finiteAdelicSpecialOrthogonalDiagonal.range : Set U.finiteAdelicSpecialOrthogonal)
@@ -112,10 +125,10 @@ def finiteAdelicOrthogonalDoubleCosetConj (g : U.finiteAdelicOrthogonal) :
   DoubleCoset.quotientConjRight U.finiteAdelicOrthogonalDiagonal.range
     (integralSubgroup U.orthogonal) g
 
-/-- Orthogonal right translation sends the class of `x` to the class of `x * g`.
+/-- Orthogonal right translation sends the class of {lean}`x` to the class of $`x \cdot g`.
 
-Not a `simp` lemma: the codomain contains a coerced mapped subgroup, which `simp` rewrites to a
-set image in the dependent type. -/
+Not a {tactic}`simp` lemma: the codomain contains a coerced mapped subgroup, which {tactic}`simp`
+rewrites to a set image in the dependent type. -/
 theorem finiteAdelicOrthogonalDoubleCosetConj_apply_mk (g x : U.finiteAdelicOrthogonal) :
     U.finiteAdelicOrthogonalDoubleCosetConj g
         (DoubleCoset.mk U.finiteAdelicOrthogonalDiagonal.range
@@ -127,10 +140,11 @@ theorem finiteAdelicOrthogonalDoubleCosetConj_apply_mk (g x : U.finiteAdelicOrth
   DoubleCoset.quotientConjRight_apply_mk U.finiteAdelicOrthogonalDiagonal.range
     (integralSubgroup U.orthogonal) g x
 
-/-- The inverse orthogonal right translation sends the class of `y` to the class of `y * g⁻¹`.
+/-- The inverse orthogonal right translation sends the class of {lean}`y` to the class of
+$`y \cdot g^{-1}`.
 
-Not a `simp` lemma, for the same dependent-type reason as
-`finiteAdelicOrthogonalDoubleCosetConj_apply_mk`. -/
+Not a {tactic}`simp` lemma, for the same dependent-type reason as
+{name}`finiteAdelicOrthogonalDoubleCosetConj_apply_mk`. -/
 theorem finiteAdelicOrthogonalDoubleCosetConj_symm_apply_mk (g y : U.finiteAdelicOrthogonal) :
     (U.finiteAdelicOrthogonalDoubleCosetConj g).symm
         (DoubleCoset.mk U.finiteAdelicOrthogonalDiagonal.range
@@ -175,10 +189,10 @@ def finiteAdelicSpinDoubleCosetConj (g : U.finiteAdelicSpin) :
           Set U.finiteAdelicSpin) :=
   DoubleCoset.quotientConjRight U.finiteAdelicSpinDiagonal.range (integralSubgroup U.spin) g
 
-/-- Spin right translation sends the class of `x` to the class of `x * g`.
+/-- Spin right translation sends the class of {lean}`x` to the class of $`x \cdot g`.
 
-Not a `simp` lemma: the codomain contains a coerced mapped subgroup, which `simp` rewrites to a
-set image in the dependent type. -/
+Not a {tactic}`simp` lemma: the codomain contains a coerced mapped subgroup, which {tactic}`simp`
+rewrites to a set image in the dependent type. -/
 theorem finiteAdelicSpinDoubleCosetConj_apply_mk (g x : U.finiteAdelicSpin) :
     U.finiteAdelicSpinDoubleCosetConj g
         (DoubleCoset.mk U.finiteAdelicSpinDiagonal.range (integralSubgroup U.spin) x) =
@@ -188,10 +202,11 @@ theorem finiteAdelicSpinDoubleCosetConj_apply_mk (g x : U.finiteAdelicSpin) :
   DoubleCoset.quotientConjRight_apply_mk U.finiteAdelicSpinDiagonal.range
     (integralSubgroup U.spin) g x
 
-/-- The inverse Spin right translation sends the class of `y` to the class of `y * g⁻¹`.
+/-- The inverse Spin right translation sends the class of {lean}`y` to the class of
+$`y \cdot g^{-1}`.
 
-Not a `simp` lemma, for the same dependent-type reason as
-`finiteAdelicSpinDoubleCosetConj_apply_mk`. -/
+Not a {tactic}`simp` lemma, for the same dependent-type reason as
+{name}`finiteAdelicSpinDoubleCosetConj_apply_mk`. -/
 theorem finiteAdelicSpinDoubleCosetConj_symm_apply_mk (g y : U.finiteAdelicSpin) :
     (U.finiteAdelicSpinDoubleCosetConj g).symm
         (DoubleCoset.mk U.finiteAdelicSpinDiagonal.range
@@ -249,10 +264,10 @@ def finiteAdelicSpecialOrthogonalDoubleCosetConj
   DoubleCoset.quotientConjRight U.finiteAdelicSpecialOrthogonalDiagonal.range
     (integralSubgroup U.specialOrthogonal) g
 
-/-- Special-orthogonal right translation sends the class of `x` to the class of `x * g`.
+/-- Special-orthogonal right translation sends the class of {lean}`x` to the class of $`x \cdot g`.
 
-Not a `simp` lemma: the codomain contains a coerced mapped subgroup, which `simp` rewrites to a
-set image in the dependent type. -/
+Not a {tactic}`simp` lemma: the codomain contains a coerced mapped subgroup, which {tactic}`simp`
+rewrites to a set image in the dependent type. -/
 theorem finiteAdelicSpecialOrthogonalDoubleCosetConj_apply_mk
     (g x : U.finiteAdelicSpecialOrthogonal) :
     U.finiteAdelicSpecialOrthogonalDoubleCosetConj g
@@ -265,11 +280,11 @@ theorem finiteAdelicSpecialOrthogonalDoubleCosetConj_apply_mk
   DoubleCoset.quotientConjRight_apply_mk U.finiteAdelicSpecialOrthogonalDiagonal.range
     (integralSubgroup U.specialOrthogonal) g x
 
-/-- The inverse special-orthogonal right translation sends the class of `y` to the class of
-`y * g⁻¹`.
+/-- The inverse special-orthogonal right translation sends the class of {lean}`y` to the class of
+$`y \cdot g^{-1}`.
 
-Not a `simp` lemma, for the same dependent-type reason as
-`finiteAdelicSpecialOrthogonalDoubleCosetConj_apply_mk`. -/
+Not a {tactic}`simp` lemma, for the same dependent-type reason as
+{name}`finiteAdelicSpecialOrthogonalDoubleCosetConj_apply_mk`. -/
 theorem finiteAdelicSpecialOrthogonalDoubleCosetConj_symm_apply_mk
     (g y : U.finiteAdelicSpecialOrthogonal) :
     (U.finiteAdelicSpecialOrthogonalDoubleCosetConj g).symm

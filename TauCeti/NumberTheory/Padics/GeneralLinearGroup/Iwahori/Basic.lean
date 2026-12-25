@@ -9,23 +9,32 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iw
 -- `PadicInt.finite_residueField` and `PadicInt.card_residueField`: the residue field of `ℤ_[p]`
 -- has `p` elements.
 public import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Iwahori subgroups of `GL_m(ℤ_p)`
+# Iwahori subgroups of $`\operatorname{GL}_m(\mathbb{Z}_p)`
 
-The residue field of `ℤ_p` has `p` elements, so the general index formulas for Iwahori subgroups
-over a local ring specialize to `[GL₂(ℤ_p) : Iw] = p + 1` and `[Iw : Iw₁] = (p - 1) ^ #m`.
+The residue field of $`\mathbb{Z}_p` has $`p` elements, so the general index formulas for Iwahori
+subgroups over a local ring specialize to
+$`[\operatorname{GL}_2(\mathbb{Z}_p) : \operatorname{Iw}] = p + 1` and
+$`[\operatorname{Iw} : \operatorname{Iw}_1] = (p - 1)^{\# m}`.
 
-In particular the pro-`p` Iwahori subgroup `Iw₁` of `GL_m(ℤ_p)` is the whole Iwahori subgroup
-exactly when `p = 2` or `m` is empty: over `𝔽₂` every invertible upper-triangular matrix is
-unitriangular, whereas for odd `p` the diagonal quotient `Iw ⧸ Iw₁ ≃ (𝔽_pˣ)^m` is nontrivial.
+In particular the pro-$`p` Iwahori subgroup $`\operatorname{Iw}_1` of
+$`\operatorname{GL}_m(\mathbb{Z}_p)` is the whole Iwahori subgroup exactly when $`p = 2` or $`m` is
+empty: over $`\mathbb{F}_2` every invertible upper-triangular matrix is unitriangular, whereas for
+odd $`p` the diagonal quotient
+$`\operatorname{Iw} / \operatorname{Iw}_1 \simeq (\mathbb{F}_p^\times)^m` is nontrivial.
 
 ## Main declarations
 
-* `TauCeti.index_iwahori_fin_two_padicInt`: `[GL₂(ℤ_p) : Iw] = p + 1`.
-* `TauCeti.relIndex_iwahoriOne_iwahori_padicInt`: `[Iw : Iw₁] = (p - 1) ^ #m`.
-* `TauCeti.iwahoriOne_eq_iwahori_padicInt_iff`: `Iw₁ = Iw` exactly when `p = 2` or `m` is
-  empty.
+* {forward}`TauCeti.index_iwahori_fin_two_padicInt`:
+  $`[\operatorname{GL}_2(\mathbb{Z}_p) : \operatorname{Iw}] = p + 1`.
+* {forward}`TauCeti.relIndex_iwahoriOne_iwahori_padicInt`:
+  $`[\operatorname{Iw} : \operatorname{Iw}_1] = (p - 1)^{\# m}`.
+* {forward}`TauCeti.iwahoriOne_eq_iwahori_padicInt_iff`: $`\operatorname{Iw}_1 = \operatorname{Iw}`
+  exactly when $`p = 2` or $`m` is empty.
 -/
 
 public section
@@ -34,18 +43,18 @@ namespace TauCeti
 
 variable (m : Type*) [Fintype m] [LinearOrder m] (p : ℕ) [Fact p.Prime]
 
-/-- The Iwahori subgroup of `GL₂(ℤ_p)` has index `p + 1`. -/
+/-- The Iwahori subgroup of $`\operatorname{GL}_2(\mathbb{Z}_p)` has index $`p + 1`. -/
 theorem index_iwahori_fin_two_padicInt : (iwahori (Fin 2) ℤ_[p]).index = p + 1 := by
   rw [index_iwahori_fin_two, PadicInt.card_residueField p]
 
-/-- The pro-`p` Iwahori subgroup of `GL_m(ℤ_p)` has index `(p - 1) ^ #m` in the Iwahori
-subgroup. -/
+/-- The pro-{lean}`p` Iwahori subgroup of $`\operatorname{GL}_m(\mathbb{Z}_p)` has index
+$`(p - 1)^{\# m}` in the Iwahori subgroup. -/
 theorem relIndex_iwahoriOne_iwahori_padicInt :
     (iwahoriOne m ℤ_[p]).relIndex (iwahori m ℤ_[p]) = (p - 1) ^ Fintype.card m := by
   rw [relIndex_iwahoriOne_iwahori, PadicInt.card_residueField p]
 
-/-- The pro-`p` Iwahori subgroup of `GL_m(ℤ_p)` is the whole Iwahori subgroup exactly when `p = 2`
-or `m` is empty. -/
+/-- The pro-{lean}`p` Iwahori subgroup of $`\operatorname{GL}_m(\mathbb{Z}_p)` is the whole Iwahori
+subgroup exactly when $`p = 2` or {lean}`m` is empty. -/
 theorem iwahoriOne_eq_iwahori_padicInt_iff :
     iwahoriOne m ℤ_[p] = iwahori m ℤ_[p] ↔ p = 2 ∨ IsEmpty m := by
   have hp := (Fact.out : p.Prime).two_le

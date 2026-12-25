@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.QuadraticForm.Global.Invariants
 
+set_option doc.verso true
+
 /-!
 # Parity of finite Hasse discrepancies
 
@@ -19,7 +21,7 @@ of support. The filtered set is exactly the set of finite places where the two s
 
 ## Reference
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 72:1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 72:1.
 -/
 
 public section
@@ -31,7 +33,7 @@ namespace TauCeti.NumberField.QuadraticForm.GlobalFormInvariants
 variable {K : Type*} [Field K] [NumberField K]
 
 /-- If two systems have Hasse product one and equal real Hasse signs, the number of finite
-places at which their finite Hasse signs differ is even. The finite set `S` may contain extra
+places at which their finite Hasse signs differ is even. The finite set {lean}`S` may contain extra
 places, since these are removed by the filter. -/
 theorem even_card_finiteHasse_ne (I J : GlobalFormInvariants K)
     (hI : I.hasseProduct = 1) (hJ : J.hasseProduct = 1)

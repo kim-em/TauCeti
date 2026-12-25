@@ -20,15 +20,16 @@ set_option doc.verso true
 /-!
 # The rational and real valuations on $`\mathbb{C}_p`
 
-Every nonzero norm of the algebraic closure {forward_lean}`PadicAlgCl p` of $`\mathbb{Q}_p` is a
+Every nonzero norm of {name}`PadicAlgCl` of $`p`, the algebraic closure of $`\mathbb{Q}_p`, is a
 rational power of $`p`, because the norm of an algebraic element is a root of the norm of an element
 of $`\mathbb{Q}_p`. Every nonzero norm of its completion $`\mathbb{C}_p` is a norm of
-{forward_lean}`PadicAlgCl p`, because in an ultrametric field a sufficiently close approximation of
-a nonzero element has the same norm. So the norm of $`\mathbb{C}_p` is commensurable with $`p`, and $`\mathbb{C}_p` carries both
-the rational-valued additive valuation {forward}`PadicComplex.addValuation` of $`p` (with values in
-{lean}`WithTop ℚ`) and the real-valued additive valuation {forward}`PadicComplex.realValuation` of
-$`p` (with values in {lean}`WithTop ℝ`), both normalised by $`v(p) = 1` and recovering the norm
-through $`\|x\| = p^{-v(x)}`.
+{name}`PadicAlgCl` of $`p`, because in an ultrametric field a sufficiently close approximation of a
+nonzero element has the same norm. So the norm of $`\mathbb{C}_p` is commensurable with $`p`, and
+$`\mathbb{C}_p` carries both the rational-valued additive valuation
+{forward}`PadicComplex.addValuation` of $`p` (with values in {lean}`WithTop ℚ`) and the real-valued
+additive valuation {forward}`PadicComplex.realValuation` of $`p` (with values in
+{lean}`WithTop ℝ`), both normalised by $`v(p) = 1` and recovering the norm through
+$`\|x\| = p^{-v(x)}`.
 
 On $`\mathbb{Q}_p` {forward}`PadicComplex.addValuation` of $`p` restricts to Mathlib's
 {name}`Padic.addValuation`. {forward}`PadicComplex.realValuation` of $`p` agrees with
@@ -53,7 +54,7 @@ $`1 / 3`. Consequently every rational power of $`p` is attained as a norm on $`\
 ## Main results
 
 * {forward}`PadicAlgCl.isCommensurable`, {forward}`PadicComplex.isCommensurable`: the norms of
-  {forward_lean}`PadicAlgCl p` and $`\mathbb{C}_p` are commensurable with every multiplicative
+  {name}`PadicAlgCl` of $`p` and $`\mathbb{C}_p` are commensurable with every multiplicative
   pseudo-uniformiser.
 * {forward}`PadicComplex.addValuation_eq_coe_iff` and
   {forward}`PadicComplex.realValuation_eq_coe_iff`: norm recovery,

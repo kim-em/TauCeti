@@ -9,18 +9,24 @@ public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Set.Basic
 import Mathlib.Data.Finsupp.Order
 import Mathlib.Order.Lattice.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicities of lowest-exponent theta couplings
 
 A family selects one coupling per source, each uniquely of lowest exponent at its partner.
-`TauCeti.IsCouplingFamily.eq_mapDomain_iff` characterizes the only multiplicities with the
-prescribed partner degrees and at most the selected total source degree. This is the
-degree comparison for the extremal coefficient in `New.IsCouplingFamily.norm_coeff_pairExponent`
-in `grh/src/New/Derivatives/Sharpness/Couplings.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) at commit `72fead1`
-(Apache 2.0, Copyright 2026 Anthropic, PBC).
-The proof uses `Finsupp.sum_mapDomain_index` to sum the degrees by their partners.
+{forward}`TauCeti.IsCouplingFamily.eq_mapDomain_iff` characterizes the only multiplicities with the
+prescribed partner degrees and at most the selected total source degree. This is the degree
+comparison for the extremal coefficient in the source's lemma on the norm of the pair-exponent
+coefficient of a coupling family in [grh/src/New/Derivatives/Sharpness/Couplings.lean][Couplings] of
+[grh-lean](https://github.com/lsernau/grh-lean) at commit [72fead1][grhlean-72fead1] (Apache 2.0,
+Copyright 2026 Anthropic, PBC). The proof uses {name}`Finsupp.sum_mapDomain_index` to sum the
+degrees by their partners.
+
+[Couplings]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/Couplings.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -31,7 +37,7 @@ namespace TauCeti
 
 /-- Each selected exponent is admissible and its coupling is the unique one of lowest
 exponent among the admissible couplings with the same partner. To restrict the source
-places, take `ι` to be the subtype of those places. -/
+places, take {lean}`ι` to be the subtype of those places. -/
 structure IsCouplingFamily {ι κ : Type*} (S : Set ℕ) (pr : ℕ → ι → κ) (e : ι → ℕ) : Prop where
   /-- Each selected exponent belongs to the admissible set. -/
   mem (i : ι) : e i ∈ S
@@ -104,7 +110,7 @@ theorem support_subset_range_of_sum_pow_mul_le (h : IsCouplingFamily S pr e)
 
 /-- An assignment of multiplicities using admissible exponents with the prescribed partner
 degrees and with total source degree at most the selected one must use the selected couplings.
-A coupling with exponent `k` contributes `p ^ k` per copy to the source degree. -/
+A coupling with exponent $`k` contributes $`p^k` per copy to the source degree. -/
 theorem eq_mapDomain_of_sum_pow_mul_le (h : IsCouplingFamily S pr e) {p : ℕ} (hp : 1 < p)
     {m : (ι × ℕ) →₀ ℕ} {j : ι →₀ ℕ} (hm : ∀ a ∈ m.support, a.2 ∈ S)
     (hpartner : m.mapDomain (fun a ↦ pr a.2 a.1) = j.mapDomain (fun i ↦ pr (e i) i))

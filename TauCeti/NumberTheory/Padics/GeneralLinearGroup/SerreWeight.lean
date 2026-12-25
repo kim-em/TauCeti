@@ -16,57 +16,76 @@ import TauCeti.Data.Nat.Factorial.NatCast
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
 import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Unitriangular
 import TauCeti.RingTheory.MvPolynomial.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Serre weights of `GL₂(ℤ_ℓ)`
+# Serre weights of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`
 
-Let `ℓ` be a prime and `k` a field of characteristic `ℓ`. For `n : ℕ` and `m : ℤ`, the Serre
-weight `σ_{n,m} = Sym^n k² ⊗ det^m` is the representation of `GL₂(ℤ_ℓ)` on the binary forms of
-degree `n` over `k` obtained by reducing modulo `ℓ`: a matrix `g` acts through its image `r(g)`
-in `GL₂(𝔽_ℓ) ⊆ GL₂(k)`, by the substitution of standard vectors `TauCeti.polynomialAction`
-twisted by `det(r(g))^m` (`TauCeti.serreWeight`). The forms of degree `n` are `Sym^n k²` with its
-induced action (`TauCeti.symPowerRepEquivPolynomialRep`), and they have dimension `n + 1`
-(`TauCeti.finrank_homogeneousSubmodule_fin_two`); in particular `σ_{0,m}` is the character
-`det^m` and `σ_{ℓ-1,0}` has dimension `ℓ`.
+Let $`\mathcal{l}` be a prime and $`k` a field of characteristic $`\mathcal{l}`. For
+$`n : \mathbb{N}` and $`m : \mathbb{Z}`, the Serre weight
+$`\sigma_{n,m} = \operatorname{Sym}^n k^2 \otimes \det^m` is the representation of
+$`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` on the binary forms of degree $`n` over $`k`
+obtained by reducing modulo $`\mathcal{l}`: a matrix $`g` acts through its image $`r(g)` in
+$`\operatorname{GL}_2(\mathbb{F}_{\mathcal{l}}) \subseteq \operatorname{GL}_2(k)`, by the
+substitution of standard vectors {name}`TauCeti.polynomialAction` twisted by $`\det(r(g))^m`
+({forward}`TauCeti.serreWeight`). The forms of degree $`n` are $`\operatorname{Sym}^n k^2` with its
+induced action
+({name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Polynomial")}`TauCeti.symPowerRepEquivPolynomialRep`),
+and they have dimension $`n + 1` ({name}`TauCeti.finrank_homogeneousSubmodule_fin_two`); in
+particular $`\sigma_{0,m}` is the character $`\det^m` and $`\sigma_{\mathcal{l}-1,0}` has dimension
+$`\mathcal{l}`.
 
-For `0 ≤ n ≤ ℓ - 1` and `m` modulo `ℓ - 1`, the `ℓ (ℓ - 1)` representations `σ_{n,m}` are the
-irreducible smooth representations of `GL₂(ℤ_ℓ)` over an algebraic closure of `𝔽_ℓ` (BCDT, §1.3).
-They are the weights from which the mod `ℓ` representations of `GL₂(ℚ_ℓ)` are compactly induced.
-This file constructs them and proves:
+For $`0 \le n \le \mathcal{l} - 1` and $`m` modulo $`\mathcal{l} - 1`, the
+$`\mathcal{l} (\mathcal{l} - 1)` representations $`\sigma_{n,m}` are the irreducible smooth
+representations of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` over an algebraic closure of
+$`\mathbb{F}_{\mathcal{l}}` (BCDT, §1.3). They are the weights from which the mod $`\mathcal{l}`
+representations of $`\operatorname{GL}_2(\mathbb{Q}_{\mathcal{l}})` are compactly induced. This file
+constructs them and proves:
 
-* they factor through `GL₂(𝔽_ℓ)`: the first congruence subgroup, the kernel of reduction modulo
-  `ℓ`, acts trivially (`TauCeti.serreWeight_apply_eq_one`);
-* `σ_{n,m}` only depends on `m` modulo `ℓ - 1`, because `det(r(g))` lies in `𝔽_ℓ^×`
-  (`TauCeti.serreWeight_eq_of_modEq`);
-* `σ_{n,m}` is absolutely irreducible for `n < ℓ`: it is irreducible over every field of
-  characteristic `ℓ` (`TauCeti.isIrreducible_serreWeight`), because `GL₂(ℤ_ℓ)` acts irreducibly
-  on `Sym^n k²` through `GL₂(k)` (`TauCeti.isIrreducible_polynomialRep_comp_map`);
-* for `n, n' < ℓ`, `σ_{n,m} ≅ σ_{n',m'}` exactly when `n = n'` and `m ≡ m' [ZMOD ℓ - 1]`
-  (`TauCeti.nonempty_equiv_serreWeight_iff`), so the `ℓ (ℓ - 1)` weights are pairwise
-  non-isomorphic.
+* they factor through $`\operatorname{GL}_2(\mathbb{F}_{\mathcal{l}})`: the first congruence
+  subgroup, the kernel of reduction modulo $`\mathcal{l}`, acts trivially
+  ({forward}`TauCeti.serreWeight_apply_eq_one`);
+* $`\sigma_{n,m}` only depends on $`m` modulo $`\mathcal{l} - 1`, because $`\det(r(g))` lies in
+  $`\mathbb{F}_{\mathcal{l}}^\times` ({forward}`TauCeti.serreWeight_eq_of_modEq`);
+* $`\sigma_{n,m}` is absolutely irreducible for $`n < \mathcal{l}`: it is irreducible over every
+  field of characteristic $`\mathcal{l}` ({forward}`TauCeti.isIrreducible_serreWeight`), because
+  $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` acts irreducibly on $`\operatorname{Sym}^n k^2`
+  through $`\operatorname{GL}_2(k)` ({name}`TauCeti.isIrreducible_polynomialRep_comp_map`);
+* for $`n, n' < \mathcal{l}`, $`\sigma_{n,m} \cong \sigma_{n',m'}` exactly when $`n = n'` and
+  {forward_lean}`m ≡ m' [ZMOD ℓ - 1]` ({forward}`TauCeti.nonempty_equiv_serreWeight_iff`), so the
+  $`\mathcal{l} (\mathcal{l} - 1)` weights are pairwise non-isomorphic.
 
-That every irreducible smooth representation is some `σ_{n,m}` is not proved here.
+That every irreducible smooth representation is some $`\sigma_{n,m}` is not proved here.
 
 ## Main definitions
 
-* `TauCeti.serreWeight ℓ k n m`: the Serre weight `σ_{n,m} = Sym^n k² ⊗ det^m` of `GL₂(ℤ_ℓ)`.
+* {forward}`TauCeti.serreWeight`, applied to $`\mathcal{l}`, $`k`, $`n` and $`m`: the Serre weight
+  $`\sigma_{n,m} = \operatorname{Sym}^n k^2 \otimes \det^m` of
+  $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`.
 
 ## Main results
 
-* `TauCeti.serreWeight_def`: `σ_{n,m}` is the twist by `det^m` of the binary forms of degree `n`.
-* `TauCeti.coe_serreWeight_apply`: `g` acts by `det(r(g))^m` times the substitution of standard
-  vectors by `r(g)`.
-* `TauCeti.serreWeight_apply_eq_one`: the kernel of reduction modulo `ℓ` acts trivially.
-* `TauCeti.serreWeight_eq_of_modEq`: `σ_{n,m} = σ_{n,m'}` when `m ≡ m' [ZMOD ℓ - 1]`.
-* `TauCeti.isIrreducible_serreWeight`: `σ_{n,m}` is irreducible for `n < ℓ`.
-* `TauCeti.nonempty_equiv_serreWeight_iff`: for `n < ℓ`, `σ_{n,m} ≅ σ_{n',m'}` if and only if
-  `n = n'` and `m ≡ m' [ZMOD ℓ - 1]`.
+* {forward}`TauCeti.serreWeight_def`: $`\sigma_{n,m}` is the twist by $`\det^m` of the binary forms
+  of degree $`n`.
+* {forward}`TauCeti.coe_serreWeight_apply`: $`g` acts by $`\det(r(g))^m` times the substitution of
+  standard vectors by $`r(g)`.
+* {forward}`TauCeti.serreWeight_apply_eq_one`: the kernel of reduction modulo $`\mathcal{l}` acts
+  trivially.
+* {forward}`TauCeti.serreWeight_eq_of_modEq`: $`\sigma_{n,m} = \sigma_{n,m'}` when
+  {forward_lean}`m ≡ m' [ZMOD ℓ - 1]`.
+* {forward}`TauCeti.isIrreducible_serreWeight`: $`\sigma_{n,m}` is irreducible for
+  $`n < \mathcal{l}`.
+* {forward}`TauCeti.nonempty_equiv_serreWeight_iff`: for $`n < \mathcal{l}`,
+  $`\sigma_{n,m} \cong \sigma_{n',m'}` if and only if $`n = n'` and
+  {forward_lean}`m ≡ m' [ZMOD ℓ - 1]`.
 
 ## References
 
-* C. Breuil, B. Conrad, F. Diamond and R. Taylor, *On the modularity of elliptic curves over `ℚ`:
-  wild 3-adic exercises*, J. Amer. Math. Soc. 14 (2001), §1.3, p. 854: the irreducible
-  representations `σ_{n,m}` of `GL₂(ℤ_ℓ)`.
+* C. Breuil, B. Conrad, F. Diamond and R. Taylor, *On the modularity of elliptic curves over
+  $`\mathbb{Q}`: wild 3-adic exercises*, J. Amer. Math. Soc. 14 (2001), §1.3, p. 854: the
+  irreducible representations $`\sigma_{n,m}` of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`.
 -/
 
 public section
@@ -77,10 +96,11 @@ namespace TauCeti
 
 variable (ℓ : ℕ) [Fact ℓ.Prime] (k : Type*) [Field k] [CharP k ℓ]
 
-/-- **The Serre weight `σ_{n,m} = Sym^n k² ⊗ det^m` of `GL₂(ℤ_ℓ)`**, for a field `k` of
-characteristic `ℓ`. A matrix `g` acts on the binary forms of degree `n` over `k` through its
-reduction `r(g)` modulo `ℓ`, by `det(r(g))^m` times the substitution of standard vectors by
-`r(g)`. -/
+/-- *The Serre weight $`\sigma_{n,m} = \operatorname{Sym}^n k^2 \otimes \det^m` of
+$`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`*, for a field {lean}`k` of characteristic
+{lean}`ℓ`. A matrix $`g` acts on the binary forms of degree {lean}`n` over {lean}`k` through its
+reduction $`r(g)` modulo {lean}`ℓ`, by $`\det(r(g))^m` times the substitution of standard vectors by
+$`r(g)`. -/
 noncomputable def serreWeight (n : ℕ) (m : ℤ) :
     Representation k (GL (Fin 2) ℤ_[ℓ]) (homogeneousSubmodule (Fin 2) k n) :=
   Representation.charTwist
@@ -89,9 +109,10 @@ noncomputable def serreWeight (n : ℕ) (m : ℤ) :
     ((polynomialRep (Fin 2) k n).comp ((GeneralLinearGroup.map (ZMod.castHom dvd_rfl k)).comp
       (GeneralLinearGroup.map PadicInt.toZMod)))
 
-/-- The defining equation of `TauCeti.serreWeight`: it is the twist of the binary forms of degree
-`n`, on which `GL₂(ℤ_ℓ)` acts through reduction modulo `ℓ`, by the character `det^m` of the
-reduction. This is how the general theory of `Representation.charTwist` applies to it. -/
+/-- The defining equation of {name}`TauCeti.serreWeight`: it is the twist of the binary forms of
+degree {lean}`n`, on which $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` acts through reduction
+modulo {lean}`ℓ`, by the character $`\det^m` of the reduction. This is how the general theory of
+{name}`Representation.charTwist` applies to it. -/
 theorem serreWeight_def (n : ℕ) (m : ℤ) :
     serreWeight ℓ k n m = Representation.charTwist
       ((GeneralLinearGroup.det ^ m).comp ((GeneralLinearGroup.map (ZMod.castHom dvd_rfl k)).comp
@@ -102,9 +123,10 @@ theorem serreWeight_def (n : ℕ) (m : ℤ) :
 
 variable {ℓ k}
 
-/-- **The action of `GL₂(ℤ_ℓ)` on a Serre weight**: with `r(g) ∈ GL₂(k)` the reduction of `g`
-modulo `ℓ`, `g` sends a form `f(x, y)` of degree `n` to
-`det(r(g))^m f(r(g)₀₀ x + r(g)₁₀ y, r(g)₀₁ x + r(g)₁₁ y)`. -/
+/-- *The action of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` on a Serre weight*: with
+$`r(g) \in \operatorname{GL}_2(k)` the reduction of {lean}`g` modulo {lean}`ℓ`, {lean}`g` sends a
+form $`f(x, y)` of degree {lean}`n` to
+$`\det(r(g))^m f(r(g)_{00} x + r(g)_{10} y, r(g)_{01} x + r(g)_{11} y)`. -/
 @[simp]
 theorem coe_serreWeight_apply {n : ℕ} {m : ℤ} (g : GL (Fin 2) ℤ_[ℓ])
     (f : homogeneousSubmodule (Fin 2) k n) :
@@ -115,15 +137,16 @@ theorem coe_serreWeight_apply {n : ℕ} {m : ℤ} (g : GL (Fin 2) ℤ_[ℓ])
           (GeneralLinearGroup.map PadicInt.toZMod g) : Matrix (Fin 2) (Fin 2) k) f := by
   simp [serreWeight_def]
 
-/-- **Serre weights factor through `GL₂(𝔽_ℓ)`**: a matrix congruent to the identity modulo `ℓ`
-acts trivially. -/
+/-- *Serre weights factor through $`\operatorname{GL}_2(\mathbb{F}_{\mathcal{l}})`*: a matrix
+congruent to the identity modulo {lean}`ℓ` acts trivially. -/
 theorem serreWeight_apply_eq_one {n : ℕ} {m : ℤ} {g : GL (Fin 2) ℤ_[ℓ]}
     (hg : GeneralLinearGroup.map PadicInt.toZMod g = 1) : serreWeight ℓ k n m g = 1 := by
   refine LinearMap.ext fun f ↦ Subtype.ext ?_
   simp [hg]
 
-/-- **A Serre weight only depends on the determinant exponent modulo `ℓ - 1`**: the reduction of
-`det g` lies in `𝔽_ℓ^×`, whose elements have order dividing `ℓ - 1`. -/
+/-- *A Serre weight only depends on the determinant exponent modulo $`\mathcal{l} - 1`*: the
+reduction of $`\det g` lies in $`\mathbb{F}_{\mathcal{l}}^\times`, whose elements have order
+dividing $`\mathcal{l} - 1`. -/
 theorem serreWeight_eq_of_modEq {n : ℕ} {m m' : ℤ} (h : m ≡ m' [ZMOD (ℓ - 1 : ℕ)]) :
     serreWeight ℓ k n m = serreWeight ℓ k n m' := by
   refine MonoidHom.ext fun g ↦ LinearMap.ext fun f ↦ Subtype.ext ?_
@@ -135,8 +158,9 @@ theorem serreWeight_eq_of_modEq {n : ℕ} {m m' : ℤ} (h : m ≡ m' [ZMOD (ℓ 
     rw [← map_pow, ZMod.units_pow_card_sub_one_eq_one, map_one]
   rw [zpow_eq_zpow_emod' m hu, zpow_eq_zpow_emod' m' hu, h.eq]
 
-/-- **Serre weights are irreducible**: for `n < ℓ`, the Serre weight `σ_{n,m}` is an irreducible
-representation of `GL₂(ℤ_ℓ)` over every field `k` of characteristic `ℓ`. -/
+/-- *Serre weights are irreducible*: for $`n < \mathcal{l}`, the Serre weight $`\sigma_{n,m}` is an
+irreducible representation of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` over every field
+{lean}`k` of characteristic {lean}`ℓ`. -/
 theorem isIrreducible_serreWeight {n : ℕ} (hn : n < ℓ) (m : ℤ) :
     (serreWeight ℓ k n m).IsIrreducible := by
   rw [serreWeight_def, Representation.isIrreducible_charTwist_iff,
@@ -157,8 +181,8 @@ private theorem coe_serreWeight_apply_of_map_eq_transvection {n : ℕ} {m : ℤ}
     rw [GeneralLinearGroup.val_det_apply, hg, det_transvection_of_ne _ _ (by decide), Units.val_one]
   rw [coe_serreWeight_apply, hdet, _root_.one_zpow, Units.val_one, one_smul, hg]
 
-/-- A matrix reducing to `diag(u, 1)` scales a multiple of `xⁿ` in the Serre weight `σ_{n,m}` by
-`u^m uⁿ`. -/
+/-- A matrix reducing to $`\operatorname{diag}(u, 1)` scales a multiple of $`x^n` in the Serre
+weight $`\sigma_{n,m}` by $`u^m u^n`. -/
 private theorem coe_serreWeight_apply_of_map_eq_diagonal {n : ℕ} {m : ℤ} {g : GL (Fin 2) ℤ_[ℓ]}
     {u : kˣ} (hg : (GeneralLinearGroup.map (ZMod.castHom dvd_rfl k) (GeneralLinearGroup.map
       PadicInt.toZMod g) : Matrix (Fin 2) (Fin 2) k) = diagonal ![(u : k), 1])
@@ -174,11 +198,13 @@ private theorem coe_serreWeight_apply_of_map_eq_diagonal {n : ℕ} {m : ℤ} {g 
   rw [coe_serreWeight_apply, hdet, hg, Submodule.coe_smul, hf, map_smul, hx]
   simp [smul_smul, mul_comm, mul_left_comm]
 
-/-- **The determinant exponent of a Serre weight is determined modulo `ℓ - 1`.** For `n < ℓ`, a
-linear automorphism of the forms of degree `n` intertwining `σ_{n,m}` with `σ_{n,m'}` forces
-`m ≡ m' [ZMOD ℓ - 1]`. It carries the line of `xⁿ`, the vectors fixed by the upper unitriangular
-matrices, to itself, and `diag(a, 1)` acts on that line by `aᵐ⁺ⁿ` on one side and by `aᵐ'⁺ⁿ` on the
-other; taking `a` reducing to a generator of `𝔽_ℓ^×` gives the congruence. -/
+/-- *The determinant exponent of a Serre weight is determined modulo $`\mathcal{l} - 1`.* For
+$`n < \mathcal{l}`, a linear automorphism of the forms of degree {lean}`n` intertwining
+$`\sigma_{n,m}` with $`\sigma_{n,m'}` forces {lean}`m ≡ m' [ZMOD ℓ - 1]`. It carries the line of
+$`x^n`, the vectors fixed by the upper unitriangular matrices, to itself, and
+$`\operatorname{diag}(a, 1)` acts on that line by $`a^{m+n}` on one side and by $`a^{m'+n}` on the
+other; taking $`a` reducing to a generator of $`\mathbb{F}_{\mathcal{l}}^\times` gives the
+congruence. -/
 private theorem modEq_of_linearEquiv {n : ℕ} (hn : n < ℓ) {m m' : ℤ}
     (F : homogeneousSubmodule (Fin 2) k n ≃ₗ[k] homogeneousSubmodule (Fin 2) k n)
     (hF : ∀ g v, F (serreWeight ℓ k n m g v) = serreWeight ℓ k n m' g (F v)) :
@@ -223,10 +249,11 @@ private theorem modEq_of_linearEquiv {n : ℕ} (hn : n < ℓ) {m m' : ℤ}
     rw [orderOf_eq_card_of_forall_mem_zpowers ha₀, Nat.card_eq_fintype_card, ZMod.card_units]
   exact hord ▸ zpow_eq_zpow_iff_modEq.mp (Units.map_injective (ZMod.castHom dvd_rfl k).injective hu)
 
-/-- **Classification of isomorphisms between Serre weights**: for `n < ℓ`, the Serre weights
-`σ_{n,m}` and `σ_{n',m'}` are isomorphic exactly when `n = n'` and `m ≡ m' [ZMOD ℓ - 1]`. Thus
-`σ_{n,m}` for `0 ≤ n ≤ ℓ - 1` and `m` modulo `ℓ - 1` are `ℓ (ℓ - 1)` pairwise non-isomorphic
-irreducible representations of `GL₂(ℤ_ℓ)`. -/
+/-- *Classification of isomorphisms between Serre weights*: for $`n < \mathcal{l}`, the Serre
+weights $`\sigma_{n,m}` and $`\sigma_{n',m'}` are isomorphic exactly when $`n = n'` and
+{lean}`m ≡ m' [ZMOD ℓ - 1]`. Thus $`\sigma_{n,m}` for $`0 \le n \le \mathcal{l} - 1` and {lean}`m`
+modulo $`\mathcal{l} - 1` are $`\mathcal{l} (\mathcal{l} - 1)` pairwise non-isomorphic irreducible
+representations of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`. -/
 theorem nonempty_equiv_serreWeight_iff {n n' : ℕ} (hn : n < ℓ) {m m' : ℤ} :
     Nonempty (Representation.Equiv (serreWeight ℓ k n m) (serreWeight ℓ k n' m')) ↔
       n = n' ∧ m ≡ m' [ZMOD (ℓ - 1 : ℕ)] := by

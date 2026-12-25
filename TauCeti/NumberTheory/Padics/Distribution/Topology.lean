@@ -9,67 +9,78 @@ public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Topology.Metrizable.Uniformity
 public import TauCeti.NumberTheory.Padics.Distribution.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective-limit topology on locally analytic distributions
 
-A locally analytic distribution `μ` on `ℤ_p` restricts to a continuous linear functional
-`stage h μ` on every analytic stage `LA_h(K)`, and these restrictions determine `μ`. The space
-`TauCeti.LocallyAnalyticDistribution p K` therefore carries the projective-limit topology of the
-Banach duals of the stages: the coarsest topology making every restriction
-`stage h : D(ℤ_p, K) → LA_h(K)'` continuous, `LA_h(K)'` having its operator norm. This file puts
-this topology, and the corresponding uniform structure, on the distributions. The construction of
-the topology and uniform structure as infima of induced ones, together with the proofs of the
-group, scalar-action and uniform-embedding facts about them, follows `ContDiffMapSupportedIn` in
-`Mathlib.Analysis.Distribution.ContDiffMapSupportedIn`.
+A locally analytic distribution $`\mu` on $`\mathbb{Z}_p` restricts to a continuous linear
+functional $`\operatorname{stage}(h, \mu)` on every analytic stage $`LA_h(K)`, and these
+restrictions determine $`\mu`. The space {name}`TauCeti.LocallyAnalyticDistribution` of $`p` and
+$`K` therefore carries the projective-limit topology of the Banach duals of the stages: the coarsest
+topology making every restriction $`\operatorname{stage}(h) : D(\mathbb{Z}_p, K) \to LA_h(K)'`
+continuous, $`LA_h(K)'` having its operator norm. This file puts this topology, and the
+corresponding uniform structure, on the distributions. The construction of the topology and uniform
+structure as infima of induced ones, together with the proofs of the group, scalar-action and
+uniform-embedding facts about them, follows
+{name (scope := "Mathlib.Analysis.Distribution.ContDiffMapSupportedIn")}`ContDiffMapSupportedIn` in
+{module -checked}`Mathlib.Analysis.Distribution.ContDiffMapSupportedIn`.
 
 Equivalently, the topology is given by the family of stage seminorms
-`stageSeminorm h μ = ‖stage h μ‖` (`withSeminorms_stageSeminorm`): a net of distributions
-converges exactly when it converges in every stage seminorm (`tendsto_iff_stageSeminorm`). The
-family is countable, so the uniformity is countably generated and the space is metrizable. Since
+$`\operatorname{stageSeminorm}(h, \mu) = \|\operatorname{stage}(h, \mu)\|`
+({forward (full := TauCeti.LocallyAnalyticDistribution.withSeminorms_stageSeminorm)}`withSeminorms_stageSeminorm`):
+a net of distributions converges exactly when it converges in every stage seminorm
+({forward (full := TauCeti.LocallyAnalyticDistribution.tendsto_iff_stageSeminorm)}`tendsto_iff_stageSeminorm`).
+The family is countable, so the uniformity is countably generated and the space is metrizable. Since
 distributions are exactly the compatible families of functionals on the stages, the restrictions
-embed `D(ℤ_p, K)` as a closed subspace of the product of the complete stage duals, so the space
-is complete. Altogether `D(ℤ_p, K)` is a complete metrizable space whose topology is given by a
-countable family of seminorms, that is, a Fréchet space in the nonarchimedean sense. These are not
-instances of Mathlib's real `LocallyConvexSpace`; the seminorm description is recorded by
-`WithSeminorms` and `PolynormableSpace`, which make sense over any normed field.
+embed $`D(\mathbb{Z}_p, K)` as a closed subspace of the product of the complete stage duals, so the
+space is complete. Altogether $`D(\mathbb{Z}_p, K)` is a complete metrizable space whose topology is
+given by a countable family of seminorms, that is, a Fréchet space in the nonarchimedean sense.
+These are not instances of Mathlib's real {name}`LocallyConvexSpace`; the seminorm description is
+recorded by {name}`WithSeminorms` and {name}`PolynormableSpace`, which make sense over any normed
+field.
 
-The transpose `dualMap T T' hT` of an operator on locally analytic functions sending each stage
-continuously into a stage is continuous for this topology (`continuous_dualMap`). Convolution of
-distributions is jointly continuous: on each stage, `μ * ν` is `stage h μ` composed with the right
-convolution operator of `stage h ν`, whose operator norm is at most `‖stage h ν‖`. So the
-distributions form a topological ring.
+The transpose $`\operatorname{dualMap}(T, T', hT)` of an operator on locally analytic functions
+sending each stage continuously into a stage is continuous for this topology
+({forward (full := TauCeti.LocallyAnalyticDistribution.continuous_dualMap)}`continuous_dualMap`).
+Convolution of distributions is jointly continuous: on each stage, $`\mu \cdot \nu` is
+$`\operatorname{stage}(h, \mu)` composed with the right convolution operator of
+$`\operatorname{stage}(h, \nu)`, whose operator norm is at most $`\|\operatorname{stage}(h, \nu)\|`.
+So the distributions form a topological ring.
 
 ## Main definitions
 
-* `TauCeti.LocallyAnalyticDistribution.topologicalSpace`,
-  `TauCeti.LocallyAnalyticDistribution.uniformSpace`: the projective-limit topology and uniform
-  structure, induced by all restrictions `stage h`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.topologicalSpace`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.uniformSpace`: the projective-limit topology and
+  uniform structure, induced by all restrictions $`\operatorname{stage}(h)`.
 
 ## Main results
 
-* `TauCeti.LocallyAnalyticDistribution.isUniformEmbedding_pi_stage`: the restrictions to all stages
-  together form a uniform embedding into the product of the stage duals.
-* `TauCeti.LocallyAnalyticDistribution.withSeminorms_stageSeminorm`: the topology is given by the
-  stage seminorms.
-* `TauCeti.LocallyAnalyticDistribution.tendsto_iff`,
-  `TauCeti.LocallyAnalyticDistribution.continuous_iff`,
-  `TauCeti.LocallyAnalyticDistribution.uniformContinuous_iff`: convergence, continuity and uniform
-  continuity are tested on each stage.
-* `TauCeti.LocallyAnalyticDistribution.tendsto_iff_stageSeminorm`: convergence is convergence in
-  every stage seminorm.
-* `TauCeti.LocallyAnalyticDistribution.range_pi_stage`: the image of the restrictions consists of
-  the compatible families of stage functionals, a closed set.
-* Instances: `IsUniformAddGroup`, `ContinuousSMul K`, `PolynormableSpace K`, `T2Space`, a
-  countably generated uniformity (hence `MetrizableSpace`), `CompleteSpace`, and
-  `IsTopologicalRing` for convolution.
-* `TauCeti.LocallyAnalyticDistribution.continuous_dualMap`: transposes of stagewise continuous
-  operators are continuous.
+* {forward}`TauCeti.LocallyAnalyticDistribution.isUniformEmbedding_pi_stage`: the restrictions to
+  all stages together form a uniform embedding into the product of the stage duals.
+* {forward}`TauCeti.LocallyAnalyticDistribution.withSeminorms_stageSeminorm`: the topology is given
+  by the stage seminorms.
+* {forward}`TauCeti.LocallyAnalyticDistribution.tendsto_iff`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.continuous_iff`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.uniformContinuous_iff`: convergence, continuity and
+  uniform continuity are tested on each stage.
+* {forward}`TauCeti.LocallyAnalyticDistribution.tendsto_iff_stageSeminorm`: convergence is
+  convergence in every stage seminorm.
+* {forward}`TauCeti.LocallyAnalyticDistribution.range_pi_stage`: the image of the restrictions
+  consists of the compatible families of stage functionals, a closed set.
+* Instances: {name}`IsUniformAddGroup`, {forward_lean}`ContinuousSMul K`,
+  {forward_lean}`PolynormableSpace K`, {name}`T2Space`, a countably generated uniformity (hence
+  {name}`TopologicalSpace.MetrizableSpace`), {name}`CompleteSpace`, and {name}`IsTopologicalRing`
+  for convolution.
+* {forward}`TauCeti.LocallyAnalyticDistribution.continuous_dualMap`: transposes of stagewise
+  continuous operators are continuous.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4 and §II.2.
-* P. Schneider and J. Teitelbaum, *p-adic Fourier theory*, Documenta Math. 6 (2001), 447–481.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4 and §II.2.
+* P. Schneider and J. Teitelbaum, _p-adic Fourier theory_, Documenta Math. 6 (2001), 447–481.
 -/
 
 public section
@@ -111,13 +122,13 @@ instance : IsUniformAddGroup (LocallyAnalyticDistribution p K) := by
 instance : ContinuousSMul K (LocallyAnalyticDistribution p K) :=
   continuousSMul_iInf fun h ↦ continuousSMul_induced (stage h)
 
-/-- The restriction to the stage of level `h` is continuous. -/
+/-- The restriction to the stage of level {lean}`h` is continuous. -/
 @[fun_prop]
 theorem continuous_stage (h : ℕ) :
     Continuous (stage (p := p) (K := K) h) :=
   continuous_iInf_dom continuous_induced_dom
 
-/-- **The universal property of the projective-limit topology.** A map into the distributions is
+/-- *The universal property of the projective-limit topology.* A map into the distributions is
 continuous exactly when each of its restrictions to the stages is continuous. -/
 theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → LocallyAnalyticDistribution p K} :
     Continuous f ↔ ∀ h, Continuous fun x ↦ stage h (f x) := by
@@ -131,7 +142,7 @@ theorem uniformContinuous_iff {X : Type*} [UniformSpace X]
   rw [uniformSpace_eq_iInf, uniformContinuous_iInf_rng]
   exact forall_congr' fun h ↦ tendsto_comap_iff
 
-/-- The restriction to the stage of level `h` is uniformly continuous. -/
+/-- The restriction to the stage of level {lean}`h` is uniformly continuous. -/
 theorem uniformContinuous_stage (h : ℕ) :
     UniformContinuous (stage (p := p) (K := K) h) :=
   uniformContinuous_iff.mp uniformContinuous_id h
@@ -142,7 +153,7 @@ theorem tendsto_iff {ι : Type*} {l : Filter ι} {f : ι → LocallyAnalyticDist
     Tendsto f l (𝓝 μ) ↔ ∀ h, Tendsto (fun i ↦ stage h (f i)) l (𝓝 (stage h μ)) := by
   simp only [nhds_iInf, nhds_induced, tendsto_iInf, tendsto_comap_iff, Function.comp_def]
 
-/-- **The topology of distributions is given by the stage seminorms.** -/
+/-- *The topology of distributions is given by the stage seminorms.* -/
 theorem withSeminorms_stageSeminorm :
     WithSeminorms (stageSeminorm : SeminormFamily K (LocallyAnalyticDistribution p K) ℕ) := by
   let q : SeminormFamily K (LocallyAnalyticDistribution p K) ((_ : ℕ) × Unit) :=
@@ -211,7 +222,7 @@ instance : (𝓤 (LocallyAnalyticDistribution p K)).IsCountablyGenerated := by
   have := withSeminorms_stageSeminorm (p := p) (K := K).firstCountableTopology
   exact IsUniformAddGroup.uniformity_countably_generated
 
-/-- **Completeness of distributions.** A Cauchy family of distributions converges, since the
+/-- *Completeness of distributions.* A Cauchy family of distributions converges, since the
 compatible families of stage functionals form a closed subspace of a product of Banach spaces. -/
 instance : CompleteSpace (LocallyAnalyticDistribution p K) := by
   rw [completeSpace_iff_isComplete_range isUniformEmbedding_pi_stage.isUniformInducing,
@@ -234,8 +245,9 @@ theorem continuous_dualMap : Continuous (dualMap T T' hT) :=
 
 end DualMap
 
-/-- **Convolution is jointly continuous.** On each stage, `μ * ν` is `stage h μ` composed with the
-right convolution operator of `stage h ν`, which depends continuously on `stage h ν`. -/
+/-- *Convolution is jointly continuous.* On each stage, $`\mu \cdot \nu` is
+$`\operatorname{stage}(h, \mu)` composed with the right convolution operator of
+$`\operatorname{stage}(h, \nu)`, which depends continuously on $`\operatorname{stage}(h, \nu)`. -/
 instance : ContinuousMul (LocallyAnalyticDistribution p K) where
   continuous_mul := continuous_iff.mpr fun h ↦ by
     simp only [stage_mul_eq_comp_convolveFunRightStage]

@@ -10,32 +10,36 @@ public import Mathlib.NumberTheory.Padics.RingHoms
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.RingTheory.Henselian.SquareClasses
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Squares of `p`-adic units
+# Squares of $`p`-adic units
 
-At an odd prime `p` the ring `ℤ_p` is Henselian with residue field `ℤ/p` and `2` is a unit, so a
-unit of `ℤ_p` is a square exactly when its reduction modulo `p` is a square
-(`PadicInt.isSquare_iff_isSquare_toZMod`). Hence the square classes of `ℤ_pˣ` are read off the
-Legendre symbol of an integer congruent to the unit modulo `p`: two products of `p`-adic integers
-whose representatives modulo `p` (those of the second product prime to `p`) have Legendre symbols
-with equal products multiply to a square (`PadicInt.isSquare_prod_mul_prod_of_prod_legendreSym_eq`).
+At an odd prime $`p` the ring $`\mathbb{Z}_p` is Henselian with residue field $`\mathbb{Z}/p` and
+$`2` is a unit, so a unit of $`\mathbb{Z}_p` is a square exactly when its reduction modulo $`p` is a
+square ({forward}`PadicInt.isSquare_iff_isSquare_toZMod`). Hence the square classes of
+$`\mathbb{Z}_p^x` are read off the Legendre symbol of an integer congruent to the unit modulo $`p`:
+two products of $`p`-adic integers whose representatives modulo $`p` (those of the second product
+prime to $`p`) have Legendre symbols with equal products multiply to a square
+({forward}`PadicInt.isSquare_prod_mul_prod_of_prod_legendreSym_eq`).
 
-At every prime, a unit `a` of `ℤ_p` whose product `a pⁿ` with a power of `p` is a square is itself
-a square (`PadicInt.isSquare_of_isUnit_of_mul_pow_eq_sq`): a square has even valuation, so
-`n = 2k` and the square root is `p^k` times a unit. This is how the unit part of a determinant,
-known only up to a power of `p`, is compared with a square.
+At every prime, a unit $`a` of $`\mathbb{Z}_p` whose product $`a p^n` with a power of $`p` is a
+square is itself a square ({forward}`PadicInt.isSquare_of_isUnit_of_mul_pow_eq_sq`): a square has
+even valuation, so $`n = 2k` and the square root is $`p^k` times a unit. This is how the unit part
+of a determinant, known only up to a power of $`p`, is compared with a square.
 
 ## Main results
 
-* `PadicInt.isSquare_iff_isSquare_toZMod`: at an odd prime, a unit of `ℤ_p` is a square exactly when
-  its reduction modulo `p` is.
-* `PadicInt.isSquare_of_isUnit_of_mul_pow_eq_sq`: a unit whose product with a power of `p` is a
-  square is a square.
+* {forward}`PadicInt.isSquare_iff_isSquare_toZMod`: at an odd prime, a unit of $`\mathbb{Z}_p` is a
+  square exactly when its reduction modulo $`p` is.
+* {forward}`PadicInt.isSquare_of_isUnit_of_mul_pow_eq_sq`: a unit whose product with a power of $`p`
+  is a square is a square.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter II, §3.3.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter II, §3.3.
 -/
 
 public section
@@ -44,8 +48,8 @@ namespace PadicInt
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- **Squares of units at an odd prime.** A unit of `ℤ_p`, for an odd prime `p`, is a square
-exactly when its reduction modulo `p` is a square. -/
+/-- *Squares of units at an odd prime.* A unit of $`\mathbb{Z}_p`, for an odd prime {lean}`p`, is a
+square exactly when its reduction modulo {lean}`p` is a square. -/
 theorem isSquare_iff_isSquare_toZMod (hp : p ≠ 2) {x : ℤ_[p]} (hx : IsUnit x) :
     IsSquare x ↔ IsSquare (toZMod x) := by
   rw [TauCeti.HenselianLocalRing.isSquare_iff_residue_isSquare (isUnit_two hp) hx,
@@ -53,10 +57,11 @@ theorem isSquare_iff_isSquare_toZMod (hp : p ≠ 2) {x : ℤ_[p]} (hx : IsUnit x
   refine ⟨fun h ↦ h.map residueField.toRingHom, fun h ↦ ?_⟩
   simpa using h.map residueField.symm.toRingHom
 
-/-- **Square classes through Legendre symbols.** Let `p` be an odd prime, and `x`, `y` families of
-`p`-adic integers congruent modulo `p` to integers `θ`, `η`, with the `ηⱼ`, `j ∈ t`, prime to `p`.
-If the Legendre symbols of the `θᵢ`, `i ∈ s`, and of the `ηⱼ`, `j ∈ t`, have the same product,
-then `(∏ i ∈ s, xᵢ) * ∏ j ∈ t, yⱼ` is a square in `ℤ_p`. -/
+/-- *Square classes through Legendre symbols.* Let {lean}`p` be an odd prime, and {lean}`x`,
+{lean}`y` families of {lean}`p`-adic integers congruent modulo {lean}`p` to integers {lean}`θ`,
+{lean}`η`, with the $`\eta_j`, $`j \in t`, prime to {lean}`p`. If the Legendre symbols of the
+$`\theta_i`, $`i \in s`, and of the $`\eta_j`, $`j \in t`, have the same product, then
+$`\left(\prod_{i \in s} x_i\right) \cdot \prod_{j \in t} y_j` is a square in $`\mathbb{Z}_p`. -/
 theorem isSquare_prod_mul_prod_of_prod_legendreSym_eq (hp : p ≠ 2) {ι κ : Type*} {s : Finset ι}
     {t : Finset κ} {x : ι → ℤ_[p]} {y : κ → ℤ_[p]} {θ : ι → ℤ} {η : κ → ℤ}
     (hx : ∀ i ∈ s, toZMod (x i) = θ i) (hy : ∀ j ∈ t, toZMod (y j) = η j)
@@ -84,7 +89,8 @@ theorem isSquare_prod_mul_prod_of_prod_legendreSym_eq (hp : p ≠ 2) {ι κ : Ty
   rw [isSquare_iff_isSquare_toZMod hp hunit, hz]
   exact (legendreSym.eq_one_iff p ha0).mp ha
 
-/-- A unit of `ℤ_p` whose product with a power of `p` is a square is itself a square. -/
+/-- A unit of $`\mathbb{Z}_p` whose product with a power of {lean}`p` is a square is itself a
+square. -/
 theorem isSquare_of_isUnit_of_mul_pow_eq_sq {a s : ℤ_[p]} (ha : IsUnit a) {n : ℕ}
     (h : a * (p : ℤ_[p]) ^ n = s ^ 2) : IsSquare a := by
   have hp0 : (p : ℤ_[p]) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero

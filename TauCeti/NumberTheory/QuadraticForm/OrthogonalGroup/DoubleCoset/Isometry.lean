@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.DoubleCoset.Basic
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.Diagonal.Isometry
 
+set_option doc.verso true
+
 /-!
 # Isometric transport of finite adelic class sets
 
@@ -21,13 +23,15 @@ The forward and inverse representative formulas compute the comparison by the co
 local isometries. These identifications let class sets be computed in convenient quadratic
 coordinates, including when the source and target vector spaces have different carriers.
 
-The constructions use `DoubleCoset.quotientCongr`, through the general componentwise comparisons
-in `DoubleCoset.Basic`, and the diagonal naturality theorems in `Diagonal.Isometry`.
+The constructions use {name}`DoubleCoset.quotientCongr`, through the general componentwise
+comparisons in {module}`TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.DoubleCoset.Basic`, and
+the diagonal naturality theorems in
+{module}`TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.Diagonal.Isometry`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101–102.
-* A. Weil, *Adeles and Algebraic Groups* (1982), Chapter I.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101–102.
+* A. Weil, _Adeles and Algebraic Groups_ (1982), Chapter I.
 -/
 
 public section

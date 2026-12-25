@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.Discriminant
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.SquareClass
 import TauCeti.NumberTheory.NumberField.Global.Approximation.SquareClass
 
+set_option doc.verso true
+
 /-!
 # Approximating local quadratic forms with a fixed discriminant
 
@@ -24,7 +26,7 @@ last coefficient is determined by their product.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 72:1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 72:1.
 -/
 
 public section

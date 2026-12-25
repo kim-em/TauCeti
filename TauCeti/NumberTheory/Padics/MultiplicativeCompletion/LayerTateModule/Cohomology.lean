@@ -13,34 +13,39 @@ import Mathlib.RingTheory.Finiteness.Small
 import TauCeti.NumberTheory.LocalField.FiniteExtension.Basic
 import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Cohomology
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Corestriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of the Tate module of a finite layer
 
-Let `L/K` be a finite Galois extension of `p`-adic fields. The Tate module of the layer
-(`TauCeti.LayerTateModule`) exists: it is the splitting module of the class `u` of the class
-module, carried to `A(L)` along local reciprocity. Tate's hypotheses for `u` on the
-`p`-subgroups of `Gal(L/K)` are NSW (3.6.4) at `G_K`, whose input is `scd_p G_K = 2`
-(`TauCeti.isZero_groupCohomology_one_res_padicCompletionUnits`,
-`TauCeti.natCard_groupCohomology_two_res_padicCompletionUnits`); the restriction of `u` generates
-on each `p`-subgroup because `u` has the full `p`-part of `#Gal(L/K)` as its order
-(`groupCohomology.zmultiples_map_subtype_eq_top`).
+Let $`L/K` be a finite Galois extension of $`p`-adic fields. The Tate module of the layer
+({name}`TauCeti.LayerTateModule`) exists: it is the splitting module of the class $`u` of the class
+module, carried to $`A(L)` along local reciprocity. Tate's hypotheses for $`u` on the $`p`-subgroups
+of $`\operatorname{Gal}(L/K)` are NSW (3.6.4) at $`G_K`, whose input is
+$`\operatorname{scd}_p G_K = 2`
+({name}`TauCeti.isZero_groupCohomology_one_res_padicCompletionUnits`,
+{name}`TauCeti.natCard_groupCohomology_two_res_padicCompletionUnits`); the restriction of $`u`
+generates on each $`p`-subgroup because $`u` has the full $`p`-part of $`\#\operatorname{Gal}(L/K)`
+as its order ({name}`groupCohomology.zmultiples_map_subtype_eq_top`).
 
 ## Main statements
 
-* `TauCeti.nonempty_layerTateModule`: the Tate module of a finite Galois layer of `p`-adic fields
-  exists.
+* {forward}`TauCeti.nonempty_layerTateModule`: the Tate module of a finite Galois layer of $`p`-adic
+  fields exists.
 
 ## Implementation notes
 
-Local reciprocity and Mathlib's representations are stated for fields in `Type`. For fields in
-an arbitrary universe the layer is first moved to its copy `Shrink L / Shrink K` in `Type`, and
-the Tate module of the copy is carried back along the induced isomorphisms of Galois groups and
-of `A(L)` (`TauCeti.padicCompletionUnitsCongr`, `TauCeti.LayerTateModule.nonempty_of_equiv`).
+Local reciprocity and Mathlib's representations are stated for fields in {lean}`Type`. For fields in
+an arbitrary universe the layer is first moved to its copy
+$`\operatorname{Shrink}(L) / \operatorname{Shrink}(K)` in {lean}`Type`, and the Tate module of the
+copy is carried back along the induced isomorphisms of Galois groups and of $`A(L)`
+({name}`TauCeti.padicCompletionUnitsCongr`, {name}`TauCeti.LayerTateModule.nonempty_of_equiv`).
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.6.4), (5.6.5)
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.6.4), (5.6.5)
   and the proof of (7.4.1).
 -/
 
@@ -54,7 +59,7 @@ variable (p : ℕ) [Fact p.Prime]
 
 universe u
 
-/-- **Existence of the Tate module, for fields in `Type`.** -/
+/-- *Existence of the Tate module, for fields in {lean}`Type`.* -/
 private theorem nonempty_layerTateModule_of_type (L K : Type) [Field L] [Field K] [Algebra K L]
     [Algebra ℚ_[p] L] [Module.Finite ℚ_[p] L] [Algebra ℚ_[p] K] [IsScalarTower ℚ_[p] K L]
     [IsGalois K L] : Nonempty (LayerTateModule p L K) := by
@@ -87,10 +92,10 @@ private theorem nonempty_layerTateModule_of_type (L K : Type) [Field L] [Field K
   obtain ⟨m, hm⟩ := AddSubgroup.mem_zmultiples_iff.1 (hgen ▸ AddSubgroup.mem_top x)
   exact ⟨m, by rw [Int.cast_smul_eq_zsmul, hm]⟩
 
-/-- **Existence of the Tate module of a finite layer** (NSW (5.6.5) and the proof of (7.4.1)). For
-a finite Galois extension `L/K` of `p`-adic fields there is a finitely generated
-`ℤ_p[Gal(L/K)]`-module of projective dimension at most one which is an extension of the
-augmentation ideal by `A(L)`. -/
+/-- *Existence of the Tate module of a finite layer* (NSW (5.6.5) and the proof of (7.4.1)). For a
+finite Galois extension $`L/K` of {lean}`p`-adic fields there is a finitely generated
+$`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-module of projective dimension at most one which is an
+extension of the augmentation ideal by $`A(L)`. -/
 theorem nonempty_layerTateModule (K L : Type u) [Field L] [Field K] [Algebra K L]
     [Algebra ℚ_[p] L] [Module.Finite ℚ_[p] L] [Algebra ℚ_[p] K] [IsScalarTower ℚ_[p] K L]
     [IsGalois K L] : Nonempty (LayerTateModule p L K) := by

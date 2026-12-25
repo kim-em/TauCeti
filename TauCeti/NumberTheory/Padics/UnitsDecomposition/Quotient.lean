@@ -8,28 +8,34 @@ module
 public import TauCeti.GroupTheory.OrderOfElement.Basic
 public import TauCeti.NumberTheory.Padics.UnitsDecomposition.Logarithm
 public import TauCeti.Topology.Algebra.Group.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The p-adic units modulo torsion
 
-The logarithmic unit decomposition identifies the quotient of `ℤ_[p]ˣ` by its full torsion
-subgroup with `Multiplicative ℤ_[p]`, with its quotient topology. The class of
-`padicUnitsGenerator p` has coordinate `1`. This supplies a coordinate in which multiplication
-by the chosen generator becomes translation by `+1`, as used in continuous difference equations.
+The logarithmic unit decomposition identifies the quotient of $`\mathbb{Z}_p^x` by its full torsion
+subgroup with $`\operatorname{Multiplicative}(\mathbb{Z}_p)`, with its quotient topology. The class
+of $`\operatorname{padicUnitsGenerator}(p)` has coordinate $`1`. This supplies a coordinate in which
+multiplication by the chosen generator becomes translation by $`+1`, as used in continuous
+difference equations.
 
-The finite factor is the image of `padicUnitsSection p`: the `(p - 1)`-st roots of unity for
-odd primes, but `{±1}` at `2`. In particular the dyadic quotient removes the sign factor,
-not merely the trivial group of first roots of unity. Its exponent divides `φ(q)`, `q = p` for odd
-`p` and `q = 4` for `p = 2`, so a homomorphism to `ℤ_[p]ˣ` has finite order exactly when each of its
-values does (`isOfFinOrder_monoidHom_padicIntUnits_iff`).
+The finite factor is the image of $`\operatorname{padicUnitsSection}(p)`: the $`(p - 1)`-st roots of
+unity for odd primes, but $`\{\pm 1\}` at $`2`. In particular the dyadic quotient removes the sign
+factor, not merely the trivial group of first roots of unity. Its exponent divides $`\varphi(q)`,
+$`q = p` for odd $`p` and $`q = 4` for $`p = 2`, so a homomorphism to $`\mathbb{Z}_p^x` has finite
+order exactly when each of its values does
+({forward (full := TauCeti.isOfFinOrder_monoidHom_padicIntUnits_iff)}`isOfFinOrder_monoidHom_padicIntUnits_iff`).
 
-We use the logarithmic splitting `padicIntUnitsEquivZModUnitsProd` and the general topological
-torsion-quotient construction `quotientTorsionContinuousMulEquiv`.
+We use the logarithmic splitting {forward_lean (ns := TauCeti)}`padicIntUnitsEquivZModUnitsProd` and
+the general topological torsion-quotient construction
+{forward}`TauCeti.quotientTorsionContinuousMulEquiv`.
 
 ## References
 
-* J.-P. Serre, *Corps Locaux*, Chapter II, §4.
-* Douglas–Francis–Henriques–Hill (eds.), *Topological Modular Forms*, Chapter 6.
+* J.-P. Serre, _Corps Locaux_, Chapter II, §4.
+* Douglas–Francis–Henriques–Hill (eds.), _Topological Modular Forms_, Chapter 6.
 -/
 
 public section
@@ -68,8 +74,8 @@ theorem mem_torsion_padicIntUnits_iff (u : ℤ_[p]ˣ) :
   exact (mem_torsion_iff_of_mulEquiv (x := u) isAddTorsion_of_finite
     (unitsTorsionDecomposition p).toMulEquiv).trans toAdd_eq_zero
 
-/-- The full torsion subgroup is precisely the finite section of reduction modulo `p`, or
-modulo `4` at the prime `2`. -/
+/-- The full torsion subgroup is precisely the finite section of reduction modulo {lean}`p`, or
+modulo $`4` at the prime $`2`. -/
 theorem torsion_padicIntUnits_eq_range_section :
     torsion ℤ_[p]ˣ = (padicUnitsSection p).range := by
   ext u
@@ -85,9 +91,10 @@ theorem torsion_padicIntUnits_eq_range_section :
     simp
 
 variable {p} in
-/-- **A homomorphism to `ℤ_pˣ` has finite order exactly when each of its values does.** The
-torsion of `ℤ_pˣ` consists of roots of unity of order dividing `φ(q)`, `q = p` for odd `p` and
-`q = 4` for `p = 2`, so such a homomorphism with values of finite order has `φ(q)`-th power `1`. -/
+/-- *A homomorphism to $`\mathbb{Z}_p^x` has finite order exactly when each of its values does.* The
+torsion of $`\mathbb{Z}_p^x` consists of roots of unity of order dividing $`\varphi(q)`, $`q = p`
+for odd {lean}`p` and $`q = 4` for $`p = 2`, so such a homomorphism with values of finite order has
+$`\varphi(q)`-th power $`1`. -/
 theorem isOfFinOrder_monoidHom_padicIntUnits_iff {G : Type*} [MulOneClass G]
     (ψ : G →* ℤ_[p]ˣ) : IsOfFinOrder ψ ↔ ∀ g, IsOfFinOrder (ψ g) := by
   rw [MonoidHom.isOfFinOrder_iff_exists_pow_apply_eq_one]
@@ -99,7 +106,7 @@ theorem isOfFinOrder_monoidHom_padicIntUnits_iff {G : Type*} [MulOneClass G]
     exact h g
   rw [← hδ, padicUnitsSection_pow_totient]
 
-/-- The torsion subgroup of the p-adic units is finite, including at `p = 2`. -/
+/-- The torsion subgroup of the p-adic units is finite, including at $`p = 2`. -/
 instance finite_torsion_padicIntUnits : Finite (torsion ℤ_[p]ˣ) :=
   finite_torsion_of_mulEquiv (unitsTorsionDecomposition p).toMulEquiv
 
@@ -130,7 +137,7 @@ theorem padicIntUnitsQuotientTorsionEquiv_symm_apply (s : Multiplicative ℤ_[p]
   simp only [toMul_zero, ofAdd_toAdd, padicIntUnitsEquivZModUnitsProd_symm_apply,
     map_one, one_mul]
 
-/-- At an odd prime, the full torsion subgroup consists of the `(p - 1)`-st roots of unity. -/
+/-- At an odd prime, the full torsion subgroup consists of the $`(p - 1)`-st roots of unity. -/
 theorem torsion_padicIntUnits_of_ne_two (hp : p ≠ 2) :
     torsion ℤ_[p]ˣ = rootsOfUnity (p - 1) ℤ_[p] := by
   ext u
@@ -145,7 +152,7 @@ theorem torsion_padicIntUnits_of_ne_two (hp : p ≠ 2) :
     exact isOfFinOrder_iff_pow_eq_one.mpr
       ⟨p - 1, Nat.sub_pos_of_lt (Fact.out : p.Prime).one_lt, (mem_rootsOfUnity _ _).mp hu⟩
 
-/-- At `2`, the full torsion subgroup is the sign subgroup `{±1}`. -/
+/-- At $`2`, the full torsion subgroup is the sign subgroup $`\{\pm 1\}`. -/
 theorem torsion_padicIntUnits_two : torsion ℤ_[2]ˣ = Subgroup.zpowers (-1) := by
   ext u
   constructor

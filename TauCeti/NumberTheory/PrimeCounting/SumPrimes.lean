@@ -7,34 +7,38 @@ module
 
 public import Mathlib.NumberTheory.LSeries.WeakPNT
 import TauCeti.NumberTheory.AbelSummation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of primes
 
-The prime number theorem, in the form `θ x ~ x` (`Chebyshev.isEquivalent_theta_id`), determines
-the growth of the sum of the primes up to `x`:
-`∑_{p ≤ x} p ~ x ^ 2 / (2 log x)`.
+The prime number theorem, in the form $`\theta(x) \sim x` ({name}`Chebyshev.isEquivalent_theta_id`),
+determines the growth of the sum of the primes up to $`x`:
+$`\sum_{p \le x} p \sim x^2 / (2 \log x)`.
 
-Partial summation with the weight `t` turns `θ x ~ x` into `∑_{p ≤ x} p log p ~ x ^ 2 / 2`. The
-weight `log p` is then removed by comparing it with `log x` from both sides: `log p ≤ log x` for
-every prime `p ≤ x`, while the primes `p ≤ x / log x`, the only ones with `log p` noticeably
-smaller than `log x`, contribute at most `(x / log x + 1) * (x / log x)`, which is
-`o(x ^ 2 / log x)`.
+Partial summation with the weight $`t` turns $`\theta(x) \sim x` into
+$`\sum_{p \le x} p \log p \sim x^2 / 2`. The weight $`\log p` is then removed by comparing it with
+$`\log x` from both sides: $`\log p \le \log x` for every prime $`p \le x`, while the primes
+$`p \le x / \log x`, the only ones with $`\log p` noticeably smaller than $`\log x`, contribute at
+most $`(x / \log x + 1) \cdot (x / \log x)`, which is $`o(x^2 / \log x)`.
 
-Taking the difference at `2 Q` and at `Q` gives the sum of the primes in `(Q, 2 Q]`, asymptotic to
-`(3 / 2) Q ^ 2 / log Q`. This is the main term of the first moment of prime twists of a
-Rankin–Selberg `L`-function in the argument of Luo, Rudnick and Sarnak
-(`TauCeti.DirichletCharacter.tendsto_sum_primeTwistModuli_div`).
+Taking the difference at $`2 Q` and at $`Q` gives the sum of the primes in $`(Q, 2 Q]`, asymptotic
+to $`(3 / 2) Q^2 / \log Q`. This is the main term of the first moment of prime twists of a
+Rankin–Selberg $`L`-function in the argument of Luo, Rudnick and Sarnak
+({name (scope := "TauCeti.NumberTheory.DirichletCharacter.PrimeTwistSum.MainTerm")}`TauCeti.DirichletCharacter.tendsto_sum_primeTwistModuli_div`).
 
 ## Main results
 
-* `TauCeti.tendsto_sum_primesLE_mul_log_div_sq`: `(∑_{p ≤ x} p log p) / x ^ 2 → 1 / 2`.
-* `TauCeti.tendsto_sum_primesLE_div`: `(∑_{p ≤ x} p) / (x ^ 2 / log x) → 1 / 2`.
-* `TauCeti.isEquivalent_sum_primesLE`: `∑_{p ≤ x} p ~ x ^ 2 / (2 log x)`.
+* {forward}`TauCeti.tendsto_sum_primesLE_mul_log_div_sq`:
+  $`(\sum_{p \le x} p \log p) / x^2 \to 1 / 2`.
+* {forward}`TauCeti.tendsto_sum_primesLE_div`: $`(\sum_{p \le x} p) / (x^2 / \log x) \to 1 / 2`.
+* {forward}`TauCeti.isEquivalent_sum_primesLE`: $`\sum_{p \le x} p \sim x^2 / (2 \log x)`.
 
 ## References
 
-* W. Luo, Z. Rudnick and P. Sarnak, *On Selberg's eigenvalue conjecture*, Geom. Funct. Anal. 5
+* W. Luo, Z. Rudnick and P. Sarnak, _On Selberg's eigenvalue conjecture_, Geom. Funct. Anal. 5
   (1995), 387–401, proof of Proposition 3.1, for the use of the dyadic sum of primes.
 -/
 
@@ -45,8 +49,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The sum of `p log p` over the primes `p ≤ x` is asymptotic to `x ^ 2 / 2`: partial summation
-with the weight `t` applied to the prime number theorem `θ x ~ x`. -/
+/-- The sum of $`p \log p` over the primes $`p \le x` is asymptotic to $`x^2 / 2`: partial summation
+with the weight $`t` applied to the prime number theorem $`\theta(x) \sim x`. -/
 theorem tendsto_sum_primesLE_mul_log_div_sq :
     Tendsto (fun x : ℝ ↦ (∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ) * Real.log p) / x ^ 2) atTop
       (𝓝 (1 / 2)) := by
@@ -62,8 +66,8 @@ theorem tendsto_sum_primesLE_mul_log_div_sq :
   rw [Real.rpow_two, inv_mul_eq_div, Nat.primesLE_eq_filter_Icc_one, sum_filter]
   simp [c, mul_ite]
 
-/-- Splitting the primes at `y > 1`: those `p ≤ y` contribute at most `(y + 1) y`, and every
-other prime is at most `p log p / log y`. -/
+/-- Splitting the primes at $`y > 1`: those $`p \le y` contribute at most $`(y + 1) y`, and every
+other prime is at most $`p \log p / \log y`. -/
 private theorem sum_primesLE_le_add_div_log {y : ℝ} (hy : 1 < y) (n : ℕ) :
     ∑ p ∈ Nat.primesLE n, (p : ℝ) ≤
       (y + 1) * y + (∑ p ∈ Nat.primesLE n, (p : ℝ) * Real.log p) / Real.log y := by
@@ -96,8 +100,8 @@ private theorem sum_primesLE_le_add_div_log {y : ℝ} (hy : 1 < y) (n : ℕ) :
     _ ≤ (y + 1) * y + (∑ p ∈ Nat.primesLE n, (p : ℝ) * Real.log p) / Real.log y := by
         gcongr
 
-/-- **The sum of the primes up to `x`**, in quotient form:
-`(∑_{p ≤ x} p) / (x ^ 2 / log x) → 1 / 2`. -/
+/-- *The sum of the primes up to $`x`*, in quotient form:
+$`(\sum_{p \le x} p) / (x^2 / \log x) \to 1 / 2`. -/
 theorem tendsto_sum_primesLE_div :
     Tendsto (fun x : ℝ ↦ (∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)) / (x ^ 2 / Real.log x)) atTop
       (𝓝 (1 / 2)) := by
@@ -139,7 +143,7 @@ theorem tendsto_sum_primesLE_div :
         rw [← hxy]
         field_simp
 
-/-- **The sum of the primes up to `x`** is asymptotic to `x ^ 2 / (2 log x)`. -/
+/-- *The sum of the primes up to $`x`* is asymptotic to $`x^2 / (2 \log x)`. -/
 theorem isEquivalent_sum_primesLE :
     (fun x : ℝ ↦ ∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)) ~[atTop]
       fun x ↦ x ^ 2 / (2 * Real.log x) := by

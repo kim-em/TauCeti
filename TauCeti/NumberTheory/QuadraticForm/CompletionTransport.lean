@@ -8,22 +8,26 @@ module
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Hasse
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting regular-form classes and local Hasse invariants at adic completions
 
-For a valuation-preserving isomorphism `e : K ≃+* K'` between the fraction fields of Dedekind
-domains `R` and `R'` intertwining height-one primes `v` and `w`, the induced completion
-isomorphism `adicCompletionCongr v w e he : K_v ≃+* K'_w` commutes with extending regular-form
-isometry classes to the completions. When the residue fields `R ⧸ v` and `R' ⧸ w` are finite, both
-completions are nonarchimedean local fields and transporting a regular-form class along `e`
-preserves its local Hasse invariant at the corresponding completion.
+For a valuation-preserving isomorphism $`e : K \simeq_{+*} K'` between the fraction fields of
+Dedekind domains $`R` and $`R'` intertwining height-one primes $`v` and $`w`, the induced completion
+isomorphism $`\operatorname{adicCompletionCongr}(v, w, e, he) : K_v \simeq_{+*} K'_w` commutes with
+extending regular-form isometry classes to the completions. When the residue fields $`R / v` and
+$`R' / w` are finite, both completions are nonarchimedean local fields and transporting a
+regular-form class along $`e` preserves its local Hasse invariant at the corresponding completion.
 
 ## Main results
 
-* `TauCeti.RegularFormClass.mapRingEquiv_adicCompletionCongr_baseChange`: `adicCompletionCongr`
+* {forward}`TauCeti.RegularFormClass.mapRingEquiv_adicCompletionCongr_baseChange`:
+  {name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionCongr)}`adicCompletionCongr`
   commutes with extending regular-form classes to adic completions.
-* `TauCeti.RegularFormClass.localHasse_baseChange_adicCompletion_mapRingEquiv_of_valuation_eq`:
+* {forward}`TauCeti.RegularFormClass.localHasse_baseChange_adicCompletion_mapRingEquiv_of_valuation_eq`:
   transporting a regular-form class along a valuation-preserving isomorphism preserves its local
   Hasse invariant at the corresponding adic completion.
 -/
@@ -42,8 +46,9 @@ variable {R R' K K' : Type*} [CommRing R] [IsDedekindDomain R] [CommRing R'] [Is
 -- Not `@[simp]`: firing bottom-up inside `localHasse` would block `@[simp] localHasse_mapRingEquiv`
 -- from cancelling `mapRingEquiv`, matching the non-`simp` naturality lemma
 -- `mapRingEquiv_baseChange`.
-/-- Transporting the `K_v`-scalar extension of a regular-form class along `adicCompletionCongr`
-agrees with extending scalars of the `e`-transported class to `K'_w`. -/
+/-- Transporting the $`K_v`-scalar extension of a regular-form class along
+{name}`adicCompletionCongr` agrees with extending scalars of the {lean}`e`-transported class to
+$`K'_w`. -/
 theorem mapRingEquiv_adicCompletionCongr_baseChange
     {v : HeightOneSpectrum R} {w : HeightOneSpectrum R'}
     [Invertible (2 : K)] [Invertible (2 : K')]
@@ -54,9 +59,10 @@ theorem mapRingEquiv_adicCompletionCongr_baseChange
       baseChange (w.adicCompletion K') (mapRingEquiv e x) :=
   mapRingEquiv_baseChange e (adicCompletionCongr v w e he) (adicCompletionCongr_algebraMap he) x
 
-/-- Along a valuation-preserving isomorphism `e : K ≃+* K'` of fraction fields of Dedekind domains
-with finite residue fields at `v` and `w`, the local Hasse invariant at `w` of a transported
-regular-form class equals the local Hasse invariant at `v` of the original class. -/
+/-- Along a valuation-preserving isomorphism {lean}`e : K ≃+* K'` of fraction fields of Dedekind
+domains with finite residue fields at {lean}`v` and {lean}`w`, the local Hasse invariant at
+{lean}`w` of a transported regular-form class equals the local Hasse invariant at {lean}`v` of the
+original class. -/
 theorem localHasse_baseChange_adicCompletion_mapRingEquiv_of_valuation_eq
     {v : HeightOneSpectrum R} {w : HeightOneSpectrum R'}
     [Finite (R ⧸ v.asIdeal)] [Finite (R' ⧸ w.asIdeal)]

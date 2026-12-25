@@ -19,45 +19,51 @@ import TauCeti.RingTheory.Valuation.Integral.ResidueDegree
 import TauCeti.RingTheory.Valuation.PValuation.Henselian
 import TauCeti.RingTheory.Valuation.PValuation.Invariants
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite extensions of `ℚ_p` are p-valued and p-adically closed
+# Finite extensions of $`\mathbb{Q}_p` are p-valued and p-adically closed
 
-Let `F` be a finite extension of `ℚ_[p]` of degree `n`. The `p`-adic integers, the valuation
-subring of Mathlib's `Padic.mulValuation`, form a henselian discrete valuation ring, so they have a
-unique prolongation `W` to `F`, the integral closure of `ℤ_p` in `F`. It is free of rank `n` over
-`ℤ_p`, so `W / pW` is an `n`-dimensional `𝔽_p`-vector space, with `p ^ n` elements: in the sense
-of Prestel and Roquette, `F` with `W` is a p-valued field of p-rank `n`, and it is p-adically
-closed of p-rank `n`.
+Let $`F` be a finite extension of $`\mathbb{Q}_p` of degree $`n`. The $`p`-adic integers, the
+valuation subring of Mathlib's {name}`Padic.mulValuation`, form a henselian discrete valuation ring,
+so they have a unique prolongation $`W` to $`F`, the integral closure of $`\mathbb{Z}_p` in $`F`. It
+is free of rank $`n` over $`\mathbb{Z}_p`, so $`W / pW` is an $`n`-dimensional
+$`\mathbb{F}_p`-vector space, with $`p^n` elements: in the sense of Prestel and Roquette, $`F` with
+$`W` is a p-valued field of p-rank $`n`, and it is p-adically closed of p-rank $`n`.
 
-The `p`-adic integers themselves, and likewise the valuation subring `ℤ_(p)` of `ℚ` for
-Mathlib's `Rat.padicValuation p`, are p-valuations of p-rank `1`. They have ramification index
-and residue degree `1`, so they are of type `(1, 1)`.
+The $`p`-adic integers themselves, and likewise the valuation subring $`\mathbb{Z}_p` of
+$`\mathbb{Q}` for Mathlib's {name}`Rat.padicValuation` at $`p`, are p-valuations of p-rank $`1`.
+They have ramification index and residue degree $`1`, so they are of type $`(1, 1)`.
 
-Two quadratic extensions show the extreme splittings of `d = e · f`, checked at the end of the
-file. In `ℚ_p(√p)`, the root field of the Eisenstein polynomial `X ^ 2 - p`, the prolongation of
-`ℤ_p` is totally ramified: `d = 2`, `e = 2` and `f = 1`. In the root field of a monic quadratic
-polynomial over `ℤ_p` whose reduction modulo `p` is irreducible, the prolongation is unramified:
-`d = 2`, `e = 1` and `f = 2`.
+Two quadratic extensions show the extreme splittings of $`d = e \cdot f`, checked at the end of the
+file. In $`\mathbb{Q}_p(\sqrt{p})`, the root field of the Eisenstein polynomial $`X^2 - p`, the
+prolongation of $`\mathbb{Z}_p` is totally ramified: $`d = 2`, $`e = 2` and $`f = 1`. In the root
+field of a monic quadratic polynomial over $`\mathbb{Z}_p` whose reduction modulo $`p` is
+irreducible, the prolongation is unramified: $`d = 2`, $`e = 1` and $`f = 2`.
 
 ## Main results
 
-* `TauCeti.Padic.isPValuation_mulValuation_valuationSubring`,
-  `TauCeti.Rat.isPValuation_padicValuation_valuationSubring`: the valuation subrings of
-  `Padic.mulValuation` and of `Rat.padicValuation p` are p-valuations of p-rank `1`. By
-  `TauCeti.IsPValuation.ncard_Ico_eq_one` and `TauCeti.IsPValuation.natCard_residueField_eq` they
-  have `e = f = d = 1`, and so they are of type `(1, 1)`.
-* `TauCeti.Padic.isPValuation_of_comap_eq`: a valuation subring of a finite extension `F` of `ℚ_[p]`
-  prolonging the `p`-adic integers is a p-valuation of p-rank `[F : ℚ_[p]]`.
-* `TauCeti.Padic.existsUnique_comap_eq_isPValuation`: such a valuation subring exists and is unique.
-* `TauCeti.Padic.isPadicallyClosed_of_comap_eq`: such a valuation subring is p-adically closed of
-  p-rank `[F : ℚ_[p]]`.
+* {forward}`TauCeti.Padic.isPValuation_mulValuation_valuationSubring`,
+  {forward}`TauCeti.Rat.isPValuation_padicValuation_valuationSubring`: the valuation subrings of
+  {name}`Padic.mulValuation` and of {name}`Rat.padicValuation` at $`p` are p-valuations of p-rank
+  $`1`. By {name}`TauCeti.IsPValuation.ncard_Ico_eq_one` and
+  {name}`TauCeti.IsPValuation.natCard_residueField_eq` they have $`e = f = d = 1`, and so they are
+  of type $`(1, 1)`.
+* {forward}`TauCeti.Padic.isPValuation_of_comap_eq`: a valuation subring of a finite extension $`F`
+  of $`\mathbb{Q}_p` prolonging the $`p`-adic integers is a p-valuation of p-rank
+  $`[F : \mathbb{Q}_p]`.
+* {forward}`TauCeti.Padic.existsUnique_comap_eq_isPValuation`: such a valuation subring exists and
+  is unique.
+* {forward}`TauCeti.Padic.isPadicallyClosed_of_comap_eq`: such a valuation subring is p-adically
+  closed of p-rank $`[F : \mathbb{Q}_p]`.
 
 ## References
 
-* A. Prestel and P. Roquette, *Formally p-adic Fields*, Lecture Notes in Mathematics 1050,
+* A. Prestel and P. Roquette, _Formally p-adic Fields_, Lecture Notes in Mathematics 1050,
   Springer, 1984, §§2–3.
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer, 1979, Chapter I, §6.
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer, 1979, Chapter I, §6.
 -/
 
 public section
@@ -69,7 +75,8 @@ open _root_.Padic
 variable {p : ℕ} [Fact p.Prime] {F : Type*} [Field F] [Algebra ℚ_[p] F] [FiniteDimensional ℚ_[p] F]
 
 variable (p) in
-/-- The valuation subring `ℤ_[p]` of `Padic.mulValuation` is a p-valuation of p-rank `1`. -/
+/-- The valuation subring $`\mathbb{Z}_p` of {name}`Padic.mulValuation` is a p-valuation of p-rank
+$`1`. -/
 theorem isPValuation_mulValuation_valuationSubring :
     IsPValuation p 1 (mulValuation (p := p)).valuationSubring :=
   ⟨Fact.out, inferInstance, one_pos, by
@@ -84,16 +91,17 @@ example :
   have h := isPValuation_mulValuation_valuationSubring p
   ⟨h.ncard_Ico_eq_one, h.natCard_residueField_eq, h.isPValuationOfType⟩
 
-/-- **Finite extensions of `ℚ_p` are p-valued.** A valuation subring `W` of a finite extension `F`
-of `ℚ_[p]` that prolongs the `p`-adic integers is a p-valuation of p-rank `[F : ℚ_[p]]`. -/
+/-- *Finite extensions of $`\mathbb{Q}_p` are p-valued.* A valuation subring {lean}`W` of a finite
+extension {lean}`F` of $`\mathbb{Q}_p` that prolongs the {lean}`p`-adic integers is a p-valuation of
+p-rank $`[F : \mathbb{Q}_p]`. -/
 theorem isPValuation_of_comap_eq {W : ValuationSubring F}
     (hW : W.comap (algebraMap ℚ_[p] F) = (mulValuation (p := p)).valuationSubring) :
     IsPValuation p (Module.finrank ℚ_[p] F) W := by
   simpa only [one_mul] using (isPValuation_mulValuation_valuationSubring p).of_comap_eq hW
 
 variable (p F) in
-/-- A finite extension `F` of `ℚ_[p]` has a unique valuation subring prolonging the `p`-adic
-integers, and it is a p-valuation of p-rank `[F : ℚ_[p]]`. -/
+/-- A finite extension {lean}`F` of $`\mathbb{Q}_p` has a unique valuation subring prolonging the
+{lean}`p`-adic integers, and it is a p-valuation of p-rank $`[F : \mathbb{Q}_p]`. -/
 theorem existsUnique_comap_eq_isPValuation :
     ∃! W : ValuationSubring F, W.comap (algebraMap ℚ_[p] F) =
       (mulValuation (p := p)).valuationSubring ∧ IsPValuation p (Module.finrank ℚ_[p] F) W := by
@@ -102,10 +110,10 @@ theorem existsUnique_comap_eq_isPValuation :
       (mulValuation (p := p)).valuationSubring
   exact ⟨W, ⟨hW, isPValuation_of_comap_eq hW⟩, fun W' hW' ↦ huniq W' hW'.1⟩
 
-/-- **Finite extensions of `ℚ_p` are p-adically closed.** A valuation subring `W` of a finite
-extension `F` of `ℚ_[p]` that prolongs the `p`-adic integers is p-adically closed of p-rank
-`[F : ℚ_[p]]`: no proper algebraic extension of `F` in the universe of `F` carries a p-valuation
-of p-rank `[F : ℚ_[p]]` prolonging `W`. -/
+/-- *Finite extensions of $`\mathbb{Q}_p` are p-adically closed.* A valuation subring {lean}`W` of a
+finite extension {lean}`F` of $`\mathbb{Q}_p` that prolongs the {lean}`p`-adic integers is
+p-adically closed of p-rank $`[F : \mathbb{Q}_p]`: no proper algebraic extension of {lean}`F` in the
+universe of {lean}`F` carries a p-valuation of p-rank $`[F : \mathbb{Q}_p]` prolonging {lean}`W`. -/
 theorem isPadicallyClosed_of_comap_eq {W : ValuationSubring F}
     (hW : W.comap (algebraMap ℚ_[p] F) = (mulValuation (p := p)).valuationSubring) :
     IsPadicallyClosed p (Module.finrank ℚ_[p] F) W := by
@@ -115,12 +123,13 @@ theorem isPadicallyClosed_of_comap_eq {W : ValuationSubring F}
   rw [Module.finrank_self] at h
   simpa only [one_mul] using IsPadicallyClosed.of_comap_eq h hW
 
-/-! ### The checks `ℚ_p(√p)` and the unramified quadratic extension
+/-! ### The checks $`\mathbb{Q}_p(\sqrt{p})` and the unramified quadratic extension
 
-In `ℚ_p(√p)`, the root field of the Eisenstein polynomial `X ^ 2 - p`, the value of `√p` is a
-square root of `|p|`, so `e = 2`, `f = 1` and `d = 2`. In the root field of a monic quadratic
-polynomial over `ℤ_p` whose reduction is irreducible over the residue field `𝔽_p`, the residue
-field contains a root of that reduction, so `f = 2`, `e = 1` and `d = 2`. -/
+In $`\mathbb{Q}_p(\sqrt{p})`, the root field of the Eisenstein polynomial $`X^2 - p`, the value of
+$`\sqrt{p}` is a square root of $`|p|`, so $`e = 2`, $`f = 1` and $`d = 2`. In the root field of a
+monic quadratic polynomial over $`\mathbb{Z}_p` whose reduction is irreducible over the residue
+field $`\mathbb{F}_p`, the residue field contains a root of that reduction, so $`f = 2`, $`e = 1`
+and $`d = 2`. -/
 
 section Checks
 
@@ -186,7 +195,8 @@ namespace TauCeti.Rat
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The valuation subring `ℤ_(p)` of `Rat.padicValuation p` is a p-valuation of p-rank `1`. -/
+/-- The valuation subring $`\mathbb{Z}_p` of {lean}`Rat.padicValuation p` is a p-valuation of p-rank
+$`1`. -/
 theorem isPValuation_padicValuation_valuationSubring :
     IsPValuation p 1 (Rat.padicValuation p).valuationSubring :=
   ⟨Fact.out, inferInstance, one_pos, by

@@ -10,19 +10,23 @@ public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
 public import TauCeti.NumberTheory.Quaternion.Fuchsian.RealSplitting
 public import TauCeti.NumberTheory.Quaternion.Order.Basic
 public import TauCeti.RingTheory.IntegralOrder.Star.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective norm-one images of quaternion orders
 
-A real splitting carries the reduced-norm-one group of a quaternion order into `SL(2, ℝ)`.
-Its image in `PSL(2, ℝ)` is `RealSplitting.normOneImage`, the group conventionally denoted
-`Γ¹(Λ)`. The construction is monotone in the order. Over a base ring with finite quotients,
-changing the order gives groups of finite relative index in each other. Thus the projective
-image of a smaller order has finite index in that of the larger order.
+A real splitting carries the reduced-norm-one group of a quaternion order into
+$`\operatorname{SL}(2, \mathbb{R})`. Its image in $`\operatorname{PSL}(2, \mathbb{R})` is
+{forward (full := TauCeti.RealSplitting.normOneImage)}`RealSplitting.normOneImage`, the group
+conventionally denoted $`\Gamma^1(\Lambda)`. The construction is monotone in the order. Over a base
+ring with finite quotients, changing the order gives groups of finite relative index in each other.
+Thus the projective image of a smaller order has finite index in that of the larger order.
 
 ## References
 
-* J. Voight, *Quaternion algebras*, §38.1.5 and §38.3.1.
+* J. Voight, _Quaternion algebras_, §38.1.5 and §38.3.1.
 -/
 
 public section
@@ -39,21 +43,22 @@ variable {R k : Type*} [CommRing R] [Field k] [Algebra R k]
   (S : RealSplitting k a b) {Λ Γ : Subalgebra R ℍ[k,a,b]}
 
 /-- The projective image of the reduced-norm-one group of a quaternion order under a real
-splitting. This is the group `Γ¹(Λ)` used to define arithmetic Fuchsian groups. -/
+splitting. This is the group $`\Gamma^1(\Lambda)` used to define arithmetic Fuchsian groups. -/
 def normOneImage (hΛ : IntegralOrder.IsOrder k Λ) : Subgroup (PSL(2, ℝ)) :=
   (StarOrder.ofSubalgebra Λ hΛ fun _ hx => hΛ.star_mem hx).unitarySubgroup.map
     ((QuotientGroup.mk' (Subgroup.center (SL(2, ℝ)))).comp S.unitaryToSpecialLinear)
 
 /-- The projective norm-one image is the map of the order's unitary subgroup along the real
-splitting into `SL(2, ℝ)` followed by the quotient to `PSL(2, ℝ)`. -/
+splitting into $`\operatorname{SL}(2, \mathbb{R})` followed by the quotient to
+$`\operatorname{PSL}(2, \mathbb{R})`. -/
 theorem normOneImage_def (hΛ : IntegralOrder.IsOrder k Λ) :
     S.normOneImage hΛ =
       (StarOrder.ofSubalgebra Λ hΛ fun _ hx => hΛ.star_mem hx).unitarySubgroup.map
         ((QuotientGroup.mk' (Subgroup.center (SL(2, ℝ)))).comp S.unitaryToSpecialLinear) :=
   (rfl)
 
-/-- An element of `PSL(2, ℝ)` belongs to the projective norm-one image exactly when it has a
-norm-one quaternion representative belonging to the order. -/
+/-- An element of $`\operatorname{PSL}(2, \mathbb{R})` belongs to the projective norm-one image
+exactly when it has a norm-one quaternion representative belonging to the order. -/
 @[simp]
 theorem mem_normOneImage (hΛ : IntegralOrder.IsOrder k Λ) {g : PSL(2, ℝ)} :
     g ∈ S.normOneImage hΛ ↔ ∃ x : unitary ℍ[k,a,b], (x : ℍ[k,a,b]) ∈ Λ ∧

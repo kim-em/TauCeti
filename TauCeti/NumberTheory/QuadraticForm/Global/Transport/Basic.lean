@@ -16,64 +16,77 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport
 import TauCeti.Algebra.Ring.Hom
 import TauCeti.Analysis.Normed.Field.WithAbs
 import TauCeti.NumberTheory.QuadraticForm.CompletionTransport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting local quadratic invariants along field isomorphisms
 
-A ring isomorphism `e : K ≃+* L` of number fields identifies the finite places of `K` with those of
-`L` by `HeightOneSpectrum.equivOfRingEquiv (RingOfIntegers.mapRingEquiv e)` and the infinite and
-real places of `K` with those of `L` by `NumberField.InfinitePlace.equivOfRingEquiv e` and
-`NumberField.InfinitePlace.realEquivOfRingEquiv e`. At each pair of corresponding finite places `v`
-and `w`, `adicCompletionCongr` extends `e` to a ring isomorphism `K_v ≃+* L_w` that intertwines
-`unitAtFinitePlace`, preserves local squares, preserves the norm-equation Hilbert symbol and the
-local and finite Hasse invariants, and preserves solvability of the quadratic norm equation
-`a = x² - d y²`. At each pair of corresponding infinite places `w` and `w'`,
-`AbsoluteValue.Completion.congr` extends `e` to `K_w ≃+* L_{w'}` and likewise preserves
-solvability of `a = x² - d y²`; at real places `realEquivOfRingEquiv e` intertwines
-`unitAtRealPlace` on the nose in `ℝˣ`.
+A ring isomorphism $`e : K \simeq_{+*} L` of number fields identifies the finite places of $`K` with
+those of $`L` by
+{name (full := IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv)}`HeightOneSpectrum.equivOfRingEquiv`
+applied to {name (full := NumberField.RingOfIntegers.mapRingEquiv)}`RingOfIntegers.mapRingEquiv` of
+$`e` and the infinite and real places of $`K` with those of $`L` by
+{name}`NumberField.InfinitePlace.equivOfRingEquiv` of $`e` and
+{name}`NumberField.InfinitePlace.realEquivOfRingEquiv` of $`e`. At each pair of corresponding finite
+places $`v` and $`w`,
+{name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionCongr)}`adicCompletionCongr` extends
+$`e` to a ring isomorphism $`K_v \simeq_{+*} L_w` that intertwines
+{name (full := IsDedekindDomain.HeightOneSpectrum.unitAtFinitePlace)}`unitAtFinitePlace`, preserves
+local squares, preserves the norm-equation Hilbert symbol and the local and finite Hasse invariants,
+and preserves solvability of the quadratic norm equation $`a = x^2 - d y^2`. At each pair of
+corresponding infinite places $`w` and $`w'`, {name}`AbsoluteValue.Completion.congr` extends $`e` to
+$`K_w \simeq_{+*} L_{w'}` and likewise preserves solvability of $`a = x^2 - d y^2`; at real places
+$`\operatorname{realEquivOfRingEquiv}(e)` intertwines
+{name (full := TauCeti.unitAtRealPlace)}`unitAtRealPlace` on the nose in $`\mathbb{R}^x`.
 
 Reindexing along the place bijections shows that the product of the finite-place Hilbert symbols
-`(a_v, b_v)_v`, the product of the real-place Hilbert symbols `(a_w, b_w)_w`, and everywhere-local
-solvability of `a = x² - d y²` are all invariant under `e`. In particular, global statements
+$`(a_v, b_v)_v`, the product of the real-place Hilbert symbols $`(a_w, b_w)_w`, and everywhere-local
+solvability of $`a = x^2 - d y^2` are all invariant under $`e`. In particular, global statements
 expressed through local squareness, localized Hilbert symbols, regular-form classes, finite Hasse
-signs, or local norm equations transfer along `Shrink.ringEquiv K : Shrink.{0} K ≃+* K` from `Type`
-to number fields in any universe.
+signs, or local norm equations transfer along the ring isomorphism {name}`Shrink.ringEquiv`
+$`\operatorname{Shrink}_{0}(K) \simeq_{+*} K` from {lean}`Type` to number fields in any universe.
 
 ## Main results
 
-* `TauCeti.units_map_adicCompletionCongr_unitAtFinitePlace`: `adicCompletionCongr` intertwines
-  `unitAtFinitePlace` with `Units.map e`.
-* `TauCeti.isSquare_unitAtFinitePlace_iff_of_ringEquiv`,
-  `TauCeti.isSquare_unitAtFinitePlace_equivOfRingEquiv`: local squareness at a finite place is
-  preserved along `e`.
-* `TauCeti.hilbertSymbol_unitAtFinitePlace_of_ringEquiv`,
-  `TauCeti.hilbertSymbol_unitAtFinitePlace_equivOfRingEquiv`: the localized Hilbert symbol at a
-  finite place is preserved along `e`.
-* `TauCeti.finprod_hilbertSymbol_unitAtFinitePlace_ringEquiv`: the product of the finite-place
-  Hilbert symbols is preserved along `e`.
-* `TauCeti.RegularFormClass.localHasse_baseChange_adicCompletion_mapRingEquiv`: transporting a
-  global regular-form class along a field isomorphism of number fields preserves its local Hasse
-  invariant at corresponding finite places.
-* `QuadraticForm.finiteHasse_eq_of_semilinearEquiv_of_valuation_eq`,
-  `QuadraticForm.finiteHasse_eq_of_semilinearEquiv`,
-  `QuadraticForm.finiteHasse_equivOfRingEquiv_of_semilinearEquiv`,
-  `QuadraticForm.finiteHasse_transport_equivOfRingEquiv`: regular quadratic forms intertwined by
-  a semilinear equivalence over an isomorphism of number fields have the same finite Hasse sign at
-  corresponding finite places.
-* `RingEquiv.exists_sq_sub_mul_sq_adicCompletion_iff_of_ringEquiv`,
-  `RingEquiv.exists_sq_sub_mul_sq_adicCompletion_equivOfRingEquiv`,
-  `RingEquiv.forall_adicCompletion_exists_sq_sub_mul_sq_iff_of_ringEquiv`: solvability of
-  `a = x² - d y²` in adic completions is preserved along `e`.
-* `TauCeti.unitAtRealPlace_realEquivOfRingEquiv`,
-  `TauCeti.unitAtRealPlace_realEquivOfRingEquiv_units_map`: `unitAtRealPlace` at a transported real
-  place pulls back along `e.symm`, and is unchanged when both place and unit are transported along
-  `e`.
-* `TauCeti.prod_hilbertSymbol_unitAtRealPlace_ringEquiv`: the product of the real-place Hilbert
-  symbols is preserved along `e`.
-* `TauCeti.exists_sq_sub_mul_sq_infinitePlaceCompletion_iff_of_apply_eq`,
-  `RingEquiv.exists_sq_sub_mul_sq_infinitePlaceCompletion_equivOfRingEquiv`,
-  `RingEquiv.forall_infinitePlaceCompletion_exists_sq_sub_mul_sq_iff_of_ringEquiv`: solvability of
-  `a = x² - d y²` in archimedean completions is preserved along `e`.
+* {forward}`TauCeti.units_map_adicCompletionCongr_unitAtFinitePlace`:
+  {name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionCongr)}`adicCompletionCongr`
+  intertwines
+  {name (full := IsDedekindDomain.HeightOneSpectrum.unitAtFinitePlace)}`unitAtFinitePlace` with
+  {name}`Units.map` applied to $`e`.
+* {forward}`TauCeti.isSquare_unitAtFinitePlace_iff_of_ringEquiv`,
+  {forward}`TauCeti.isSquare_unitAtFinitePlace_equivOfRingEquiv`: local squareness at a finite place
+  is preserved along $`e`.
+* {forward}`TauCeti.hilbertSymbol_unitAtFinitePlace_of_ringEquiv`,
+  {forward}`TauCeti.hilbertSymbol_unitAtFinitePlace_equivOfRingEquiv`: the localized Hilbert symbol
+  at a finite place is preserved along $`e`.
+* {forward}`TauCeti.finprod_hilbertSymbol_unitAtFinitePlace_ringEquiv`: the product of the
+  finite-place Hilbert symbols is preserved along $`e`.
+* {forward}`TauCeti.RegularFormClass.localHasse_baseChange_adicCompletion_mapRingEquiv`:
+  transporting a global regular-form class along a field isomorphism of number fields preserves its
+  local Hasse invariant at corresponding finite places.
+* {forward}`QuadraticForm.finiteHasse_eq_of_semilinearEquiv_of_valuation_eq`,
+  {forward}`QuadraticForm.finiteHasse_eq_of_semilinearEquiv`,
+  {forward}`QuadraticForm.finiteHasse_equivOfRingEquiv_of_semilinearEquiv`,
+  {forward}`QuadraticForm.finiteHasse_transport_equivOfRingEquiv`: regular quadratic forms
+  intertwined by a semilinear equivalence over an isomorphism of number fields have the same finite
+  Hasse sign at corresponding finite places.
+* {forward}`RingEquiv.exists_sq_sub_mul_sq_adicCompletion_iff_of_ringEquiv`,
+  {forward}`RingEquiv.exists_sq_sub_mul_sq_adicCompletion_equivOfRingEquiv`,
+  {forward}`RingEquiv.forall_adicCompletion_exists_sq_sub_mul_sq_iff_of_ringEquiv`: solvability of
+  $`a = x^2 - d y^2` in adic completions is preserved along $`e`.
+* {forward}`TauCeti.unitAtRealPlace_realEquivOfRingEquiv`,
+  {forward}`TauCeti.unitAtRealPlace_realEquivOfRingEquiv_units_map`:
+  {name (full := TauCeti.unitAtRealPlace)}`unitAtRealPlace` at a transported real place pulls back
+  along {name}`RingEquiv.symm` of $`e`, and is unchanged when both place and unit are transported
+  along $`e`.
+* {forward}`TauCeti.prod_hilbertSymbol_unitAtRealPlace_ringEquiv`: the product of the real-place
+  Hilbert symbols is preserved along $`e`.
+* {forward}`TauCeti.exists_sq_sub_mul_sq_infinitePlaceCompletion_iff_of_apply_eq`,
+  {forward}`RingEquiv.exists_sq_sub_mul_sq_infinitePlaceCompletion_equivOfRingEquiv`,
+  {forward}`RingEquiv.forall_infinitePlaceCompletion_exists_sq_sub_mul_sq_iff_of_ringEquiv`:
+  solvability of $`a = x^2 - d y^2` in archimedean completions is preserved along $`e`.
 -/
 
 public section
@@ -88,8 +101,8 @@ variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
 
 namespace TauCeti
 
-/-- Extending a valuation-preserving isomorphism `e : K ≃+* L` to the adic completions intertwines
-`unitAtFinitePlace` with `Units.map e`. -/
+/-- Extending a valuation-preserving isomorphism {lean}`e : K ≃+* L` to the adic completions
+intertwines {name}`unitAtFinitePlace` with {name}`Units.map` applied to $`e`. -/
 @[simp]
 theorem units_map_adicCompletionCongr_unitAtFinitePlace
     {v : HeightOneSpectrum (𝓞 K)} {w : HeightOneSpectrum (𝓞 L)} {e : K ≃+* L}
@@ -100,8 +113,8 @@ theorem units_map_adicCompletionCongr_unitAtFinitePlace
   ext
   simp
 
-/-- Local squareness at a finite place is preserved under a ring isomorphism `e : K ≃+* L` of
-number fields carrying `v` to `w`. -/
+/-- Local squareness at a finite place is preserved under a ring isomorphism {lean}`e : K ≃+* L` of
+number fields carrying {lean}`v` to {lean}`w`. -/
 theorem isSquare_unitAtFinitePlace_iff_of_ringEquiv (e : K ≃+* L)
     {v : HeightOneSpectrum (𝓞 K)} {w : HeightOneSpectrum (𝓞 L)}
     (hvw : w.asIdeal = Ideal.map (RingOfIntegers.mapRingEquiv e) v.asIdeal) (a : Kˣ) :
@@ -115,7 +128,7 @@ theorem isSquare_unitAtFinitePlace_iff_of_ringEquiv (e : K ≃+* L)
   exact ⟨fun h ↦ by simpa using h.map f.symm, fun h ↦ h.map f⟩
 
 /-- Local squareness at a finite place is preserved when both the place and the unit are
-transported along `e : K ≃+* L`. -/
+transported along {lean}`e : K ≃+* L`. -/
 @[simp]
 theorem isSquare_unitAtFinitePlace_equivOfRingEquiv (e : K ≃+* L)
     (v : HeightOneSpectrum (𝓞 K)) (a : Kˣ) :
@@ -127,7 +140,7 @@ theorem isSquare_unitAtFinitePlace_equivOfRingEquiv (e : K ≃+* L)
     (asIdeal_equivOfRingEquiv (RingOfIntegers.mapRingEquiv e) v) a
 
 /-- The localized Hilbert symbol at a finite place is preserved under a ring isomorphism
-`e : K ≃+* L` of number fields carrying `v` to `w`. -/
+{lean}`e : K ≃+* L` of number fields carrying {lean}`v` to {lean}`w`. -/
 theorem hilbertSymbol_unitAtFinitePlace_of_ringEquiv (e : K ≃+* L)
     {v : HeightOneSpectrum (𝓞 K)} {w : HeightOneSpectrum (𝓞 L)}
     (hvw : w.asIdeal = Ideal.map (RingOfIntegers.mapRingEquiv e) v.asIdeal) (a b : Kˣ) :
@@ -140,7 +153,7 @@ theorem hilbertSymbol_unitAtFinitePlace_of_ringEquiv (e : K ≃+* L)
     hilbertSymbol_units_map_ringEquiv (adicCompletionCongr v w e he)]
 
 /-- The localized Hilbert symbol at a finite place is preserved when both the place and the units
-are transported along `e : K ≃+* L`. -/
+are transported along {lean}`e : K ≃+* L`. -/
 @[simp]
 theorem hilbertSymbol_unitAtFinitePlace_equivOfRingEquiv (e : K ≃+* L)
     (v : HeightOneSpectrum (𝓞 K)) (a b : Kˣ) :
@@ -154,7 +167,7 @@ theorem hilbertSymbol_unitAtFinitePlace_equivOfRingEquiv (e : K ≃+* L)
     (asIdeal_equivOfRingEquiv (RingOfIntegers.mapRingEquiv e) v) a b
 
 /-- The product of the localized Hilbert symbols over all finite places is preserved under a ring
-isomorphism `e : K ≃+* L` of number fields. -/
+isomorphism {lean}`e : K ≃+* L` of number fields. -/
 theorem finprod_hilbertSymbol_unitAtFinitePlace_ringEquiv (e : K ≃+* L) (a b : Kˣ) :
     (∏ᶠ w : HeightOneSpectrum (𝓞 L),
         hilbertSymbol (w.unitAtFinitePlace (Units.map (e : K →* L) a))
@@ -164,9 +177,9 @@ theorem finprod_hilbertSymbol_unitAtFinitePlace_ringEquiv (e : K ≃+* L) (a b :
   rw [← finprod_comp_equiv (HeightOneSpectrum.equivOfRingEquiv (RingOfIntegers.mapRingEquiv e))]
   exact finprod_congr fun v ↦ hilbertSymbol_unitAtFinitePlace_equivOfRingEquiv e v a b
 
-/-- For a ring isomorphism `e : K ≃+* L` of number fields carrying a finite place `v` to `w`, the
-local Hasse invariant at `w` of a transported global regular-form class equals the local Hasse
-invariant at `v` of the original class. -/
+/-- For a ring isomorphism {lean}`e : K ≃+* L` of number fields carrying a finite place {lean}`v` to
+{lean}`w`, the local Hasse invariant at {lean}`w` of a transported global regular-form class equals
+the local Hasse invariant at {lean}`v` of the original class. -/
 theorem RegularFormClass.localHasse_baseChange_adicCompletion_mapRingEquiv (e : K ≃+* L)
     {v : HeightOneSpectrum (𝓞 K)} {w : HeightOneSpectrum (𝓞 L)}
     (hvw : w.asIdeal = Ideal.map (RingOfIntegers.mapRingEquiv e) v.asIdeal)
@@ -194,8 +207,8 @@ variable {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 variable {W : Type*} [AddCommGroup W] [Module L W] [FiniteDimensional L W]
 
 /-- Regular quadratic forms over number fields intertwined by a semilinear equivalence
-`f : V ≃ₛₗ[σ] W` (`Q' (f u) = σ (Q u)`) have the same finite Hasse sign at finite places `v` and
-`w` whose valuations are intertwined by `σ`. -/
+{lean}`f : V ≃ₛₗ[σ] W` ({lean}`∀ u, Q' (f u) = σ (Q u)`) have the same finite Hasse sign at finite
+places {lean}`v` and {lean}`w` whose valuations are intertwined by {lean}`σ`. -/
 theorem finiteHasse_eq_of_semilinearEquiv_of_valuation_eq
     {Q : _root_.QuadraticForm K V} {Q' : _root_.QuadraticForm L W}
     (hQ : Q.Nondegenerate) (hQ' : Q'.Nondegenerate)
@@ -212,8 +225,8 @@ theorem finiteHasse_eq_of_semilinearEquiv_of_valuation_eq
     (fun a ↦ by rw [RingHomInvPair.toRingEquiv_apply]; exact he a) (formClass Q hQ)
 
 /-- Regular quadratic forms over number fields intertwined by a semilinear equivalence
-`f : V ≃ₛₗ[σ] W` carrying a finite place `v` to `w` have the same finite Hasse sign at `w` and
-`v`. -/
+{lean}`f : V ≃ₛₗ[σ] W` carrying a finite place {lean}`v` to {lean}`w` have the same finite Hasse
+sign at {lean}`w` and {lean}`v`. -/
 theorem finiteHasse_eq_of_semilinearEquiv
     {Q : _root_.QuadraticForm K V} {Q' : _root_.QuadraticForm L W}
     (hQ : Q.Nondegenerate) (hQ' : Q'.Nondegenerate)
@@ -225,8 +238,9 @@ theorem finiteHasse_eq_of_semilinearEquiv
   finiteHasse_eq_of_semilinearEquiv_of_valuation_eq hQ hQ' f hf
     ((RingHomInvPair.toRingEquiv σ σ').valuation_apply_of_asIdeal_eq hvw)
 
-/-- Specialization of `finiteHasse_eq_of_semilinearEquiv` when the place of `L` is the image of `v`
-under `HeightOneSpectrum.equivOfRingEquiv` along `RingHomInvPair.toRingEquiv σ σ'`. -/
+/-- Specialization of {name}`finiteHasse_eq_of_semilinearEquiv` when the place of {lean}`L` is the
+image of {lean}`v` under {name}`HeightOneSpectrum.equivOfRingEquiv` along
+{lean}`RingHomInvPair.toRingEquiv σ σ'`. -/
 theorem finiteHasse_equivOfRingEquiv_of_semilinearEquiv
     {Q : _root_.QuadraticForm K V} {Q' : _root_.QuadraticForm L W}
     (hQ : Q.Nondegenerate) (hQ' : Q'.Nondegenerate)
@@ -239,8 +253,8 @@ theorem finiteHasse_equivOfRingEquiv_of_semilinearEquiv
   finiteHasse_eq_of_semilinearEquiv hQ hQ' f hf
     (asIdeal_equivOfRingEquiv (RingOfIntegers.mapRingEquiv (RingHomInvPair.toRingEquiv σ σ')) v)
 
-/-- The finite Hasse sign of a semilinearly transported regular form `Q.transport f` at the image
-finite place equals the finite Hasse sign of `Q` at `v`. -/
+/-- The finite Hasse sign of a semilinearly transported regular form {lean}`Q.transport f` at the
+image finite place equals the finite Hasse sign of {lean}`Q` at {lean}`v`. -/
 @[simp↓]
 theorem finiteHasse_transport_equivOfRingEquiv
     {Q : _root_.QuadraticForm K V} {f : V ≃ₛₗ[σ] W}
@@ -258,8 +272,8 @@ end QuadraticForm
 
 namespace RingEquiv
 
-/-- Solvability of `a = x² - d y²` in the adic completion is preserved under a ring isomorphism
-`e : K ≃+* L` of number fields carrying `v` to `w`. -/
+/-- Solvability of $`a = x^2 - d y^2` in the adic completion is preserved under a ring isomorphism
+{lean}`e : K ≃+* L` of number fields carrying {lean}`v` to {lean}`w`. -/
 theorem exists_sq_sub_mul_sq_adicCompletion_iff_of_ringEquiv (e : K ≃+* L)
     {v : HeightOneSpectrum (𝓞 K)} {w : HeightOneSpectrum (𝓞 L)}
     (hvw : w.asIdeal = Ideal.map (RingOfIntegers.mapRingEquiv e) v.asIdeal) (d a : K) :
@@ -273,8 +287,8 @@ theorem exists_sq_sub_mul_sq_adicCompletion_iff_of_ringEquiv (e : K ≃+* L)
   rw [← adicCompletionCongr_algebraMap he a, ← adicCompletionCongr_algebraMap he d,
     (adicCompletionCongr v w e he).exists_eq_sq_sub_mul_sq_map_iff]
 
-/-- Solvability of `a = x² - d y²` in the adic completion is preserved when both the finite place
-and the coefficients are transported along `e : K ≃+* L`. -/
+/-- Solvability of $`a = x^2 - d y^2` in the adic completion is preserved when both the finite place
+and the coefficients are transported along {lean}`e : K ≃+* L`. -/
 theorem exists_sq_sub_mul_sq_adicCompletion_equivOfRingEquiv (e : K ≃+* L)
     (v : HeightOneSpectrum (𝓞 K)) (d a : K) :
     (∃ x y :
@@ -292,8 +306,8 @@ theorem exists_sq_sub_mul_sq_adicCompletion_equivOfRingEquiv (e : K ≃+* L)
   e.exists_sq_sub_mul_sq_adicCompletion_iff_of_ringEquiv
     (asIdeal_equivOfRingEquiv (RingOfIntegers.mapRingEquiv e) v) d a
 
-/-- Solvability of `a = x² - d y²` in every finite completion is preserved under a ring isomorphism
-`e : K ≃+* L` of number fields. -/
+/-- Solvability of $`a = x^2 - d y^2` in every finite completion is preserved under a ring
+isomorphism {lean}`e : K ≃+* L` of number fields. -/
 theorem forall_adicCompletion_exists_sq_sub_mul_sq_iff_of_ringEquiv (e : K ≃+* L) (d a : K) :
     (∀ w : HeightOneSpectrum (𝓞 L), ∃ x y : w.adicCompletion L,
         algebraMap L (w.adicCompletion L) (e a) =
@@ -314,8 +328,8 @@ variable {K L : Type*} [Field K] [Field L]
 
 namespace TauCeti
 
-/-- Evaluating `unitAtRealPlace` at a real place transported along `e : K ≃+* L` pulls the unit
-back along `e.symm`. -/
+/-- Evaluating {name}`unitAtRealPlace` at a real place transported along {lean}`e : K ≃+* L` pulls
+the unit back along {lean}`e.symm`. -/
 @[simp]
 theorem unitAtRealPlace_realEquivOfRingEquiv (e : K ≃+* L)
     (w : {w : InfinitePlace K // w.IsReal}) (b : Lˣ) :
@@ -325,8 +339,8 @@ theorem unitAtRealPlace_realEquivOfRingEquiv (e : K ≃+* L)
   simp
 
 -- Not `@[simp]`: `unitAtRealPlace_realEquivOfRingEquiv` already simplifies the left-hand side.
-/-- Transporting both a real place and a global unit along `e : K ≃+* L` leaves `unitAtRealPlace`
-unchanged. -/
+/-- Transporting both a real place and a global unit along {lean}`e : K ≃+* L` leaves
+{name}`unitAtRealPlace` unchanged. -/
 theorem unitAtRealPlace_realEquivOfRingEquiv_units_map (e : K ≃+* L)
     (w : {w : InfinitePlace K // w.IsReal}) (a : Kˣ) :
     unitAtRealPlace (InfinitePlace.realEquivOfRingEquiv e w) (Units.map (e : K →* L) a) =
@@ -335,7 +349,7 @@ theorem unitAtRealPlace_realEquivOfRingEquiv_units_map (e : K ≃+* L)
   simp
 
 /-- The product of the localized Hilbert symbols over all real places is preserved under a ring
-isomorphism `e : K ≃+* L`. -/
+isomorphism {lean}`e : K ≃+* L`. -/
 theorem prod_hilbertSymbol_unitAtRealPlace_ringEquiv
     [Fintype {w : InfinitePlace K // w.IsReal}] [Fintype {w : InfinitePlace L // w.IsReal}]
     (e : K ≃+* L) (a b : Kˣ) :
@@ -349,8 +363,8 @@ theorem prod_hilbertSymbol_unitAtRealPlace_ringEquiv
     rw [unitAtRealPlace_realEquivOfRingEquiv_units_map,
       unitAtRealPlace_realEquivOfRingEquiv_units_map]
 
-/-- Solvability of `a = x² - d y²` in an archimedean completion is preserved under a ring
-isomorphism `e : K ≃+* L` intertwining `w` and `w'`. -/
+/-- Solvability of $`a = x^2 - d y^2` in an archimedean completion is preserved under a ring
+isomorphism {lean}`e : K ≃+* L` intertwining {lean}`w` and {lean}`w'`. -/
 theorem exists_sq_sub_mul_sq_infinitePlaceCompletion_iff_of_apply_eq
     {e : K ≃+* L} {w : InfinitePlace K} {w' : InfinitePlace L}
     (hw : ∀ x, w' (e x) = w x) (d a : K) :
@@ -368,8 +382,8 @@ end TauCeti
 
 namespace RingEquiv
 
-/-- Solvability of `a = x² - d y²` in an archimedean completion is preserved when both the infinite
-place and the coefficients are transported along `e : K ≃+* L`. -/
+/-- Solvability of $`a = x^2 - d y^2` in an archimedean completion is preserved when both the
+infinite place and the coefficients are transported along {lean}`e : K ≃+* L`. -/
 theorem exists_sq_sub_mul_sq_infinitePlaceCompletion_equivOfRingEquiv (e : K ≃+* L)
     (w : InfinitePlace K) (d a : K) :
     (∃ x y : (InfinitePlace.equivOfRingEquiv e w).Completion,
@@ -381,8 +395,8 @@ theorem exists_sq_sub_mul_sq_infinitePlaceCompletion_equivOfRingEquiv (e : K ≃
   TauCeti.exists_sq_sub_mul_sq_infinitePlaceCompletion_iff_of_apply_eq
     (InfinitePlace.eq_equivOfRingEquiv_iff.mp rfl) d a
 
-/-- Solvability of `a = x² - d y²` in every archimedean completion is preserved under a ring
-isomorphism `e : K ≃+* L` of fields. -/
+/-- Solvability of $`a = x^2 - d y^2` in every archimedean completion is preserved under a ring
+isomorphism {lean}`e : K ≃+* L` of fields. -/
 theorem forall_infinitePlaceCompletion_exists_sq_sub_mul_sq_iff_of_ringEquiv (e : K ≃+* L)
     (d a : K) :
     (∀ w' : InfinitePlace L, ∃ x y : w'.Completion,

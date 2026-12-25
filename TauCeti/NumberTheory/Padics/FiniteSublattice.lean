@@ -12,16 +12,18 @@ public import TauCeti.Data.ZMod.PiReduction
 import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.LinearAlgebra.Pi
 
+set_option doc.verso true
+
 /-!
 # Integral and p-adic sublattices modulo a prime power
 
-Sublattices of `ℤⁿ` containing `pᵏ ℤⁿ` and sublattices of `ℤ_pⁿ` containing `pᵏ ℤ_pⁿ`
-have the same finite description: submodules of `(ℤ/pᵏ)ⁿ`. This gives an order isomorphism,
-compatible with the inclusion of integral vectors into p-adic vectors. In particular it
-preserves flags and the number of intermediate lattices. The additive quotients are identified
-by the inclusion of integral vectors, and the p-adic lattice is the p-adic span of its integral
-points. These finite correspondences are the lattice-counting input to comparisons of
-integral and p-adic double-coset products.
+Sublattices of $`\mathbb{Z}^n` containing $`p^k \mathbb{Z}^n` and sublattices of $`\mathbb{Z}_p^n`
+containing $`p^k \mathbb{Z}_p^n` have the same finite description: submodules of
+$`(\mathbb{Z}/p^k)^n`. This gives an order isomorphism, compatible with the inclusion of integral
+vectors into p-adic vectors. In particular it preserves flags and the number of intermediate
+lattices. The additive quotients are identified by the inclusion of integral vectors, and the p-adic
+lattice is the p-adic span of its integral points. These finite correspondences are the
+lattice-counting input to comparisons of integral and p-adic double-coset products.
 
 The order and quotient isomorphisms allow any coordinate type. Finiteness of the coordinate
 type is needed for the span identification and the finiteness of the intervals.
@@ -29,7 +31,7 @@ The exponent zero is included.
 
 ## References
 
-* J. A. Rhodes and T. R. Shemanske, *Bruhat–Tits buildings and Hecke operators*,
+* J. A. Rhodes and T. R. Shemanske, _Bruhat–Tits buildings and Hecke operators_,
   12 June 1998 author manuscript, §3.1 Proposition 3.2 and §3.2 Lemma 3.3.
   The bounded lattice correspondence here supplies the intermediate-lattice comparison.
 -/
@@ -48,17 +50,18 @@ def intVectorToPadic : (ι → ℤ) →ₗ[ℤ] (ι → ℤ_[p]) :=
 theorem intVectorToPadic_apply (x : ι → ℤ) (i : ι) :
     intVectorToPadic ι p x i = (x i : ℤ_[p]) := (rfl)
 
-/-- Coordinatewise reduction of integral vectors modulo `pᵏ`. -/
+/-- Coordinatewise reduction of integral vectors modulo $`p^k`. -/
 def intVectorReduction : (ι → ℤ) →ₛₗ[Int.castRingHom (ZMod (p ^ k))] (ι → ZMod (p ^ k)) where
   __ := ZMod.piReduction ι (p ^ k)
   map_smul' _ _ := by ext; simp
 
 omit [Fact p.Prime] in
-/-- Integral reduction modulo `pᵏ` is the coordinatewise reduction `ZMod.piReduction ι (p ^ k)`. -/
+/-- Integral reduction modulo $`p^k` is the coordinatewise reduction
+{lean}`ZMod.piReduction ι (p ^ k)`. -/
 theorem coe_intVectorReduction : ⇑(intVectorReduction ι p k) = ⇑(ZMod.piReduction ι (p ^ k)) :=
   (rfl)
 
-/-- Coordinatewise reduction of p-adic integral vectors modulo `pᵏ`. -/
+/-- Coordinatewise reduction of p-adic integral vectors modulo $`p^k`. -/
 def padicVectorReduction : (ι → ℤ_[p]) →ₛₗ[PadicInt.toZModPow (p := p) k] (ι → ZMod (p ^ k)) where
   toFun x i := PadicInt.toZModPow k (x i)
   map_add' _ _ := by ext; simp
@@ -84,7 +87,7 @@ theorem intVectorReduction_surjective : Function.Surjective (intVectorReduction 
 theorem padicVectorReduction_surjective : Function.Surjective (padicVectorReduction ι p k) :=
   Function.Surjective.piMap fun _ ↦ ZMod.ringHom_surjective (PadicInt.toZModPow k)
 
-/-- P-adic reduction modulo `pᵏ` is continuous for the product topologies, the residue vectors
+/-- P-adic reduction modulo $`p^k` is continuous for the product topologies, the residue vectors
 carrying the discrete topology. -/
 theorem continuous_padicVectorReduction : Continuous (padicVectorReduction ι p k) :=
   continuous_pi fun i ↦ (PadicInt.continuous_toZModPow k).comp (continuous_apply i)
@@ -95,7 +98,7 @@ theorem padicVectorReduction_intVectorToPadic (x : ι → ℤ) :
     padicVectorReduction ι p k (intVectorToPadic ι p x) = intVectorReduction ι p k x := by
   ext; simp
 
-/-- Reduction and integral inclusion commute as `ℤ`-linear maps. -/
+/-- Reduction and integral inclusion commute as $`\mathbb{Z}`-linear maps. -/
 @[simp]
 theorem padicVectorReduction_comp_intVectorToPadic :
     (padicVectorReduction ι p k).toAddMonoidHom.toIntLinearMap.comp (intVectorToPadic ι p) =
@@ -104,13 +107,13 @@ theorem padicVectorReduction_comp_intVectorToPadic :
   simp
 
 omit [Fact p.Prime] in
-/-- The kernel of integral reduction consists exactly of the multiples of `pᵏ`. -/
+/-- The kernel of integral reduction consists exactly of the multiples of $`p^k`. -/
 theorem mem_ker_intVectorReduction_iff (x : ι → ℤ) :
     x ∈ LinearMap.ker (intVectorReduction ι p k) ↔ ∃ y : ι → ℤ, x = (p : ℤ) ^ k • y := by
   rw [LinearMap.mem_ker, coe_intVectorReduction, ← AddMonoidHom.mem_ker, ← Nat.cast_pow]
   exact ZMod.mem_ker_piReduction_iff ι (p ^ k) x
 
-/-- The kernel of p-adic reduction consists exactly of the multiples of `pᵏ`. -/
+/-- The kernel of p-adic reduction consists exactly of the multiples of $`p^k`. -/
 theorem mem_ker_padicVectorReduction_iff (x : ι → ℤ_[p]) :
     x ∈ LinearMap.ker (padicVectorReduction ι p k) ↔ ∃ y : ι → ℤ_[p], x = (p : ℤ_[p]) ^ k • y := by
   have h (i : ι) : PadicInt.toZModPow k (x i) = 0 ↔ ∃ y, x i = (p : ℤ_[p]) ^ k * y := by
@@ -124,9 +127,9 @@ theorem mem_ker_padicVectorReduction_iff (x : ι → ℤ_[p]) :
   · rintro ⟨y, rfl⟩ i
     exact ⟨y i, by simp⟩
 
-/-- Sublattices of `ℤⁿ` containing `pᵏ ℤⁿ`, expressed as the interval above the reduction
-kernel, correspond to sublattices of `ℤ_pⁿ` containing `pᵏ ℤ_pⁿ`. Both correspondences use the
-same submodule of `(ℤ/pᵏ)ⁿ`. -/
+/-- Sublattices of $`\mathbb{Z}^n` containing $`p^k \mathbb{Z}^n`, expressed as the interval above
+the reduction kernel, correspond to sublattices of $`\mathbb{Z}_p^n` containing
+$`p^k \mathbb{Z}_p^n`. Both correspondences use the same submodule of $`(\mathbb{Z}/p^k)^n`. -/
 def pPowerSublatticeEquiv :
     Set.Ici (LinearMap.ker (intVectorReduction ι p k)) ≃o
       Set.Ici (LinearMap.ker (padicVectorReduction ι p k)) :=
@@ -161,9 +164,9 @@ theorem mem_pPowerSublatticeEquiv_symm_iff
   rw [← intVectorToPadic_mem_pPowerSublatticeEquiv_iff ι p k
     ((pPowerSublatticeEquiv ι p k).symm P), OrderIso.apply_symm_apply]
 
-/-- The corresponding lattices have canonically isomorphic `ℤ`-linear quotients. This preserves
-indices and, for finite coordinate sets, the elementary divisors of the finite abelian quotients.
-No finiteness assumption is needed to construct the isomorphism. -/
+/-- The corresponding lattices have canonically isomorphic $`\mathbb{Z}`-linear quotients. This
+preserves indices and, for finite coordinate sets, the elementary divisors of the finite abelian
+quotients. No finiteness assumption is needed to construct the isomorphism. -/
 def pPowerSublatticeQuotientEquiv
     (L : Set.Ici (LinearMap.ker (intVectorReduction ι p k))) :
     ((ι → ℤ) ⧸ L.val) ≃ₗ[ℤ]

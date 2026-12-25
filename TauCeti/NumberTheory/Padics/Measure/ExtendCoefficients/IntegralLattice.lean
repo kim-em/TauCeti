@@ -7,24 +7,27 @@ module
 
 public import TauCeti.NumberTheory.Padics.Basic
 public import TauCeti.NumberTheory.Padics.Measure.ExtendCoefficients.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral lattices of measures
 
 For measures on a profinite space and a closed-unit-ball coefficient embedding into a complete
-ultrametric normed field `K`, a single power of any nonzero `π : K` with `‖π‖ < 1` carries the
-whole measure into the range of coefficient extension. This is
-`AbstractMeasure.exists_inv_pow_smul_extendCoefficients_eq_of_norm_lt_one`.
+ultrametric normed field $`K`, a single power of any nonzero $`\pi : K` with $`\|\pi\| < 1` carries
+the whole measure into the range of coefficient extension. This is
+{forward}`AbstractMeasure.exists_inv_pow_smul_extendCoefficients_eq_of_norm_lt_one`.
 
-For measures on a profinite space with coefficients in `ℚ_p`, the specialization
-`AbstractMeasure.exists_inv_pow_smul_extendCoefficients_eq` uses powers of `p` and coefficient
-extension from `ℤ_p`. After scaling, its values on all continuous `ℤ_p`-valued test functions
-are integral.
+For measures on a profinite space with coefficients in $`\mathbb{Q}_p`, the specialization
+{forward}`AbstractMeasure.exists_inv_pow_smul_extendCoefficients_eq` uses powers of $`p` and
+coefficient extension from $`\mathbb{Z}_p`. After scaling, its values on all continuous
+$`\mathbb{Z}_p`-valued test functions are integral.
 
 ## References
 
 * J. Rodrigues Jacinto and C. Williams,
-  [*An introduction to p-adic L-functions*](https://doi.org/10.2140/ent.2025.4.101),
+  [_An introduction to p-adic L-functions_](https://doi.org/10.2140/ent.2025.4.101),
   Remark 3.28(1).
 -/
 
@@ -38,7 +41,7 @@ variable {X : Type*} [TopologicalSpace X] [CompactSpace X]
 
 variable [T2Space X] [TotallyDisconnectedSpace X]
 
-/-- On a profinite space, a single power of a nonzero scalar of norm less than `1` puts the
+/-- On a profinite space, a single power of a nonzero scalar of norm less than $`1` puts the
 whole measure in the image of coefficient extension along a closed-unit-ball embedding. -/
 theorem exists_inv_pow_smul_extendCoefficients_eq_of_norm_lt_one {K O : Type*}
     [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [CommRing O]
@@ -61,9 +64,9 @@ theorem exists_inv_pow_smul_extendCoefficients_eq_of_norm_lt_one {K O : Type*}
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- A single power of `p` puts the whole bounded rational p-adic measure in the image of
-extension of coefficients from `ℤ_p`. After scaling, its values on all continuous `ℤ_p`-valued
-test functions are integral. -/
+/-- A single power of {lean}`p` puts the whole bounded rational p-adic measure in the image of
+extension of coefficients from $`\mathbb{Z}_p`. After scaling, its values on all continuous
+$`\mathbb{Z}_p`-valued test functions are integral. -/
 theorem exists_inv_pow_smul_extendCoefficients_eq (ν : D(X, ℚ_[p])) :
     ∃ (n : ℕ) (μ : D(X, ℤ_[p])),
       ((p : ℚ_[p]) ^ n)⁻¹ •

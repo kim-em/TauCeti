@@ -8,73 +8,83 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.NumberTheory.Padics.MahlerBasis.Basic
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Functions of class `C^r` on `ℤ_p`
+# Functions of class $`C^r` on $`\mathbb{Z}_p`
 
-Let `E` be a complete ultrametric normed `ℤ_p`-module. By Mahler's theorem
-(`PadicInt.mahlerEquiv`) a continuous function `f : ℤ_p → E` is the sum of its Mahler series
-`∑ₙ (x choose n) • aₙ(f)`, where the Mahler coefficients `aₙ(f) = Δⁿ f (0)` tend to zero, and
-`‖f‖ = supₙ ‖aₙ(f)‖`.
+Let $`E` be a complete ultrametric normed $`\mathbb{Z}_p`-module. By Mahler's theorem
+({name}`PadicInt.mahlerEquiv`) a continuous function $`f : \mathbb{Z}_p \to E` is the sum of its
+Mahler series $`\sum_n \binom{x}{n} \cdot a_n(f)`, where the Mahler coefficients
+$`a_n(f) = \Delta^n f (0)` tend to zero, and $`\|f\| = \sup_n \|a_n(f)\|`.
 
-Write `ℓ(n)` for the number of base-`p` digits of `n` (so `ℓ(0) = 0`). For a real `r ≥ 0`, a
-continuous function `f` is *of class `C^r`* when its Mahler coefficients decay faster than
-`p ^ (-r ℓ(n))`:
+Write $`\mathcal{l}(n)` for the number of base-$`p` digits of $`n` (so $`\mathcal{l}(0) = 0`). For a
+real $`r \ge 0`, a continuous function $`f` is _of class $`C^r`_ when its Mahler coefficients decay
+faster than $`p^{-r \mathcal{l}(n)}`:
 
-`p ^ (r ℓ(n)) ‖aₙ(f)‖ → 0`, that is, `v_p(aₙ(f)) - r ℓ(n) → +∞`.
+$`p^{r \mathcal{l}(n)} \|a_n(f)\| \to 0`, that is, $`v_p(a_n(f)) - r \mathcal{l}(n) \to +\infty`.
 
-These functions form the space `TauCeti.ClassC p E r`, normed by
+These functions form the space {forward}`TauCeti.ClassC` (of $`p`, $`E` and $`r`), normed by
 
-`‖f‖_{C^r} = supₙ p ^ (r ℓ(n)) ‖aₙ(f)‖`,
+$`\|f\|_{C^r} = \sup_n p^{r \mathcal{l}(n)} \|a_n(f)\|`,
 
-which is Colmez's valuation `v_{C^r}(f) = infₙ (v_p(aₙ(f)) - r ℓ(n))` written multiplicatively.
-Colmez defines `C^r` by Taylor expansions of order `⌊r⌋` with remainders that are `o(p^(-rh))` on
-the discs of radius `p⁻ʰ`, and proves that this is equivalent to the decay condition on Mahler
-coefficients used here (Colmez, Theorem I.5.14); that equivalence is not formalized here.
+which is Colmez's valuation $`v_{C^r}(f) = \inf_n (v_p(a_n(f)) - r \mathcal{l}(n))` written
+multiplicatively. Colmez defines $`C^r` by Taylor expansions of order $`\lfloor r\rfloor` with
+remainders that are $`o(p^{-rh})` on the discs of radius $`p^{-h}`, and proves that this is
+equivalent to the decay condition on Mahler coefficients used here (Colmez, Theorem I.5.14); that
+equivalence is not formalized here.
 
-The space `C^r(ℤ_p, E)` is a Banach space with an ultrametric norm. The Mahler terms
-`x ↦ (x choose n) • a` are of class `C^r` with norm `p ^ (r ℓ(n)) ‖a‖`, and the Mahler series of a
-function of class `C^r` converges to it in the `C^r` norm, so the polynomial functions are dense in
-`C^r(ℤ_p, E)`. The condition becomes stronger as `r` grows: `C^s ⊆ C^r` for `r ≤ s`, contractively,
-and `C^0` is the space of all continuous functions, isometrically.
+The space $`C^r(\mathbb{Z}_p, E)` is a Banach space with an ultrametric norm. The Mahler terms
+$`x \mapsto \binom{x}{n} \cdot a` are of class $`C^r` with norm $`p^{r \mathcal{l}(n)} \|a\|`, and
+the Mahler series of a function of class $`C^r` converges to it in the $`C^r` norm, so the
+polynomial functions are dense in $`C^r(\mathbb{Z}_p, E)`. The condition becomes stronger as $`r`
+grows: $`C^s \subseteq C^r` for $`r \le s`, contractively, and $`C^0` is the space of all continuous
+functions, isometrically.
 
-Dually, for a complete ultrametric field `K`, a continuous linear map `L` from `C^r(ℤ_p, K)` to a
-Hausdorff topological `K`-module `F` is determined by its *moments* `bₙ = L(x ↦ (x choose n))`: it
-takes the value `∑ₙ aₙ(f) • bₙ` on `f`. When `F` is an ultrametric normed space, the norm of `L`
-is `supₙ ‖bₙ‖ / p ^ (r ℓ(n))`, and, when `F` is moreover complete, every sequence with
-`‖bₙ‖ = O(p ^ (r ℓ(n)))` is the sequence of moments of a continuous linear map. For `F = K` this is
-the form in which the distributions of order `r` are identified with the dual of `C^r`.
+Dually, for a complete ultrametric field $`K`, a continuous linear map $`L` from
+$`C^r(\mathbb{Z}_p, K)` to a Hausdorff topological $`K`-module $`F` is determined by its _moments_
+$`b_n = L(x \mapsto \binom{x}{n})`: it takes the value $`\sum_n a_n(f) \cdot b_n` on $`f`. When $`F`
+is an ultrametric normed space, the norm of $`L` is $`\sup_n \|b_n\| / p^{r \mathcal{l}(n)}`, and,
+when $`F` is moreover complete, every sequence with $`\|b_n\| = O(p^{r \mathcal{l}(n)})` is the
+sequence of moments of a continuous linear map. For $`F = K` this is the form in which the
+distributions of order $`r` are identified with the dual of $`C^r`.
 
 ## Main definitions
 
-* `TauCeti.ClassC.weight p r n`: the weight `p ^ (r ℓ(n))`.
-* `TauCeti.ClassC p E r`: the functions `ℤ_p → E` of class `C^r`, a complete ultrametric normed
-  group, and a normed space over every normed field acting boundedly on `E`.
-* `TauCeti.ClassC.toContinuousMapCLM S`: the inclusion `C^r(ℤ_p, E) → C(ℤ_p, E)`.
-* `TauCeti.ClassC.ofLE S`: the inclusion `C^s(ℤ_p, E) → C^r(ℤ_p, E)` for `r ≤ s`.
-* `TauCeti.ClassC.zeroLinearIsometryEquiv S`: `C^0(ℤ_p, E) ≃ C(ℤ_p, E)`.
-* `TauCeti.ClassC.mahlerTerm r a n`: the Mahler term `x ↦ (x choose n) • a` as a function of
-  class `C^r`.
-* `TauCeti.ClassC.ofMahlerMoments r b hb`: the continuous linear map on `C^r(ℤ_p, K)` with
-  moments `bₙ`, when `‖bₙ‖ = O(p ^ (r ℓ(n)))`.
+* {forward_lean}`TauCeti.ClassC.weight p r n`: the weight $`p^{r \mathcal{l}(n)}`.
+* {forward}`TauCeti.ClassC` (of $`p`, $`E` and $`r`): the functions $`\mathbb{Z}_p \to E` of class
+  $`C^r`, a complete ultrametric normed group, and a normed space over every normed field acting
+  boundedly on $`E`.
+* {forward}`TauCeti.ClassC.toContinuousMapCLM` over $`S`: the inclusion
+  $`C^r(\mathbb{Z}_p, E) \to C(\mathbb{Z}_p, E)`.
+* {forward}`TauCeti.ClassC.ofLE` over $`S`: the inclusion
+  $`C^s(\mathbb{Z}_p, E) \to C^r(\mathbb{Z}_p, E)` for $`r \le s`.
+* {forward}`TauCeti.ClassC.zeroLinearIsometryEquiv` over $`S`:
+  $`C^0(\mathbb{Z}_p, E) \simeq C(\mathbb{Z}_p, E)`.
+* {forward}`TauCeti.ClassC.mahlerTerm` (of $`r`, $`a` and $`n`): the Mahler term
+  $`x \mapsto \binom{x}{n} \cdot a` as a function of class $`C^r`.
+* {forward}`TauCeti.ClassC.ofMahlerMoments` (of $`r`, $`b` and a bound hb): the continuous linear
+  map on $`C^r(\mathbb{Z}_p, K)` with moments $`b_n`, when $`\|b_n\| = O(p^{r \mathcal{l}(n)})`.
 
 ## Main results
 
-* `TauCeti.ClassC.range_toContinuousMap`: a continuous function is of class `C^r` exactly when
-  `p ^ (r ℓ(n)) ‖aₙ(f)‖ → 0`.
-* `TauCeti.ClassC.norm_le_iff`: `‖f‖_{C^r} ≤ C` exactly when `p ^ (r ℓ(n)) ‖aₙ(f)‖ ≤ C` for all
-  `n`.
-* `TauCeti.ClassC.norm_toContinuousMap_le`: the sup norm is at most the `C^r` norm.
-* `TauCeti.ClassC.norm_mahlerTerm` and `TauCeti.ClassC.hasSum_mahlerTerm`: the Mahler terms have
-  norm `p ^ (r ℓ(n)) ‖a‖`, and the Mahler series converges in `C^r`.
-* `TauCeti.ClassC.hasSum_mahlerEquiv_smul_apply_mahlerTerm`: a continuous linear map on
-  `C^r(ℤ_p, K)` is the series of the Mahler coefficients against its moments.
-* `TauCeti.ClassC.opNorm_eq_iSup_norm_apply_mahlerTerm_div_weight`: its norm is
-  `supₙ ‖bₙ‖ / p ^ (r ℓ(n))`.
+* {forward}`TauCeti.ClassC.range_toContinuousMap`: a continuous function is of class $`C^r` exactly
+  when $`p^{r \mathcal{l}(n)} \|a_n(f)\| \to 0`.
+* {forward}`TauCeti.ClassC.norm_le_iff`: $`\|f\|_{C^r} \le C` exactly when
+  $`p^{r \mathcal{l}(n)} \|a_n(f)\| \le C` for all $`n`.
+* {forward}`TauCeti.ClassC.norm_toContinuousMap_le`: the sup norm is at most the $`C^r` norm.
+* {forward}`TauCeti.ClassC.norm_mahlerTerm` and {forward}`TauCeti.ClassC.hasSum_mahlerTerm`: the
+  Mahler terms have norm $`p^{r \mathcal{l}(n)} \|a\|`, and the Mahler series converges in $`C^r`.
+* {forward}`TauCeti.ClassC.hasSum_mahlerEquiv_smul_apply_mahlerTerm`: a continuous linear map on
+  $`C^r(\mathbb{Z}_p, K)` is the series of the Mahler coefficients against its moments.
+* {forward}`TauCeti.ClassC.opNorm_eq_iSup_norm_apply_mahlerTerm_div_weight`: its norm is
+  $`\sup_n \|b_n\| / p^{r \mathcal{l}(n)}`.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.5.1 and
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.5.1 and
   Theorem I.5.14.
 -/
 
@@ -92,8 +102,8 @@ section Weight
 variable {p : ℕ}
 
 variable (p) in
-/-- The weight `p ^ (r ℓ(n))` of the `n`-th Mahler coefficient in the `C^r` norm, where `ℓ(n)` is
-the number of base-`p` digits of `n`. -/
+/-- The weight $`p^{r \mathcal{l}(n)}` of the {lean}`n`-th Mahler coefficient in the $`C^r` norm,
+where $`\mathcal{l}(n)` is the number of base-{lean}`p` digits of {lean}`n`. -/
 def weight (r : ℝ≥0) (n : ℕ) : ℝ :=
   (p : ℝ) ^ ((r : ℝ) * (p.digits n).length)
 
@@ -124,9 +134,10 @@ end ClassC
 variable {p : ℕ} [hp : Fact p.Prime]
 
 variable (p) in
-/-- **Functions of class `C^r`** on `ℤ_p` with values in a complete ultrametric normed
-`ℤ_p`-module `E`: the continuous functions whose Mahler coefficients `aₙ` satisfy
-`p ^ (r ℓ(n)) ‖aₙ‖ → 0`, where `ℓ(n)` is the number of base-`p` digits of `n`. -/
+/-- *Functions of class $`C^r`* on $`\mathbb{Z}_p` with values in a complete ultrametric normed
+$`\mathbb{Z}_p`-module {lean}`E`: the continuous functions whose Mahler coefficients $`a_n` satisfy
+$`p^{r \mathcal{l}(n)} \|a_n\| \to 0`, where $`\mathcal{l}(n)` is the number of base-{lean}`p`
+digits of $`n`. -/
 structure ClassC (E : Type*) [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E]
     [IsUltrametricDist E] [CompleteSpace E] (r : ℝ≥0) where
   /-- The underlying continuous function. -/
@@ -140,7 +151,7 @@ namespace ClassC
 variable {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E]
   [IsUltrametricDist E] [CompleteSpace E] {r s : ℝ≥0}
 
-/-! ### Functions of class `C^r` as functions -/
+/-! ### Functions of class $`C^r` as functions -/
 
 theorem toContinuousMap_injective :
     Function.Injective (toContinuousMap : ClassC p E r → C(ℤ_[p], E)) := by
@@ -168,20 +179,21 @@ theorem coe_mk (f : C(ℤ_[p], E))
 theorem ext {f g : ClassC p E r} (h : ∀ x, f x = g x) : f = g :=
   DFunLike.ext _ _ h
 
-/-- The weighted Mahler coefficients `p ^ (r ℓ(n)) ‖aₙ(f)‖` of a function of class `C^r` tend to
-zero. -/
+/-- The weighted Mahler coefficients $`p^{r \mathcal{l}(n)} \|a_n(f)\|` of a function of class
+$`C^r` tend to zero. -/
 theorem tendsto_weight_mul_norm_mahlerEquiv (f : ClassC p E r) :
     Tendsto (fun n ↦ weight p r n * ‖mahlerEquiv E f.toContinuousMap n‖) atTop (𝓝 0) :=
   f.tendsto_weight_mul_norm_mahlerEquiv'
 
-/-- For every `ε > 0`, the weighted Mahler coefficients `p ^ (r ℓ(n)) ‖aₙ(f)‖` of a function of
-class `C^r` are eventually smaller than `ε`. -/
+/-- For every $`\varepsilon > 0`, the weighted Mahler coefficients
+$`p^{r \mathcal{l}(n)} \|a_n(f)\|` of a function of class $`C^r` are eventually smaller than
+{lean}`ε`. -/
 theorem exists_weight_mul_norm_mahlerEquiv_lt (f : ClassC p E r) {ε : ℝ} (hε : 0 < ε) :
     ∃ N, ∀ n ≥ N, weight p r n * ‖mahlerEquiv E f.toContinuousMap n‖ < ε :=
   eventually_atTop.1 (f.tendsto_weight_mul_norm_mahlerEquiv.eventually (gt_mem_nhds hε))
 
-/-- A continuous function `f : ℤ_p → E` underlies a function of class `C^r` exactly when its
-Mahler coefficients satisfy `p ^ (r ℓ(n)) ‖aₙ(f)‖ → 0`. -/
+/-- A continuous function $`f : \mathbb{Z}_p \to E` underlies a function of class $`C^r` exactly
+when its Mahler coefficients satisfy $`p^{r \mathcal{l}(n)} \|a_n(f)\| \to 0`. -/
 theorem range_toContinuousMap :
     Set.range (toContinuousMap : ClassC p E r → C(ℤ_[p], E)) =
       {f | Tendsto (fun n ↦ weight p r n * ‖mahlerEquiv E f n‖) atTop (𝓝 0)} := by
@@ -193,7 +205,7 @@ theorem range_toContinuousMap :
 section Algebra
 
 /-- A continuous function whose Mahler coefficients are dominated by a multiple of those of a
-function of class `C^r` is of class `C^r`. -/
+function of class $`C^r` is of class $`C^r`. -/
 theorem tendsto_weight_mul_norm_mahlerEquiv_of_le_mul {f g : C(ℤ_[p], E)} (C : ℝ)
     (hf : Tendsto (fun n ↦ weight p r n * ‖mahlerEquiv E f n‖) atTop (𝓝 0))
     (h : ∀ n, ‖mahlerEquiv E g n‖ ≤ C * ‖mahlerEquiv E f n‖) :
@@ -206,7 +218,7 @@ theorem tendsto_weight_mul_norm_mahlerEquiv_of_le_mul {f g : C(ℤ_[p], E)} (C :
     _ = C * (weight p r n * ‖mahlerEquiv E f n‖) := by ring
 
 /-- A continuous function whose Mahler coefficients are dominated by the sum of those of two
-functions of class `C^r` is of class `C^r`. -/
+functions of class $`C^r` is of class $`C^r`. -/
 theorem tendsto_weight_mul_norm_mahlerEquiv_of_le_add {f₁ f₂ g : C(ℤ_[p], E)}
     (h₁ : Tendsto (fun n ↦ weight p r n * ‖mahlerEquiv E f₁ n‖) atTop (𝓝 0))
     (h₂ : Tendsto (fun n ↦ weight p r n * ‖mahlerEquiv E f₂ n‖) atTop (𝓝 0))
@@ -321,16 +333,16 @@ theorem toContinuousMap_sum {ι : Type*} (t : Finset ι) (f : ι → ClassC p E 
 
 end Algebra
 
-/-! ### The `C^r` norm -/
+/-! ### The $`C^r` norm -/
 
 section Norm
 
-/-- The weighted Mahler coefficients of a function of class `C^r` are bounded. -/
+/-- The weighted Mahler coefficients of a function of class $`C^r` are bounded. -/
 private theorem bddAbove_range_weight_mul_norm (f : ClassC p E r) :
     BddAbove (Set.range fun n ↦ weight p r n * ‖mahlerEquiv E f.toContinuousMap n‖) :=
   f.tendsto_weight_mul_norm_mahlerEquiv.bddAbove_range
 
-/-- The `C^r` norm `‖f‖_{C^r} = supₙ p ^ (r ℓ(n)) ‖aₙ(f)‖`. -/
+/-- The $`C^r` norm $`\|f\|_{C^r} = \sup_n p^{r \mathcal{l}(n)} \|a_n(f)\|`. -/
 instance : NormedAddCommGroup (ClassC p E r) :=
   AddGroupNorm.toNormedAddCommGroup
     { toFun f := ⨆ n, weight p r n * ‖mahlerEquiv E f.toContinuousMap n‖
@@ -357,23 +369,23 @@ theorem norm_def (f : ClassC p E r) :
     ‖f‖ = ⨆ n, weight p r n * ‖mahlerEquiv E f.toContinuousMap n‖ :=
   (rfl)
 
-/-- Each weighted Mahler coefficient is bounded by the `C^r` norm. -/
+/-- Each weighted Mahler coefficient is bounded by the $`C^r` norm. -/
 theorem weight_mul_norm_mahlerEquiv_le_norm (f : ClassC p E r) (n : ℕ) :
     weight p r n * ‖mahlerEquiv E f.toContinuousMap n‖ ≤ ‖f‖ :=
   le_ciSup (bddAbove_range_weight_mul_norm f) n
 
-/-- The `C^r` norm is at most `C` exactly when every weighted Mahler coefficient is. -/
+/-- The $`C^r` norm is at most {lean}`C` exactly when every weighted Mahler coefficient is. -/
 theorem norm_le_iff {f : ClassC p E r} {C : ℝ} :
     ‖f‖ ≤ C ↔ ∀ n, weight p r n * ‖mahlerEquiv E f.toContinuousMap n‖ ≤ C :=
   ⟨fun h n ↦ (weight_mul_norm_mahlerEquiv_le_norm f n).trans h, ciSup_le⟩
 
-/-- Each Mahler coefficient is bounded by the `C^r` norm. -/
+/-- Each Mahler coefficient is bounded by the $`C^r` norm. -/
 theorem norm_mahlerEquiv_le_norm (f : ClassC p E r) (n : ℕ) :
     ‖mahlerEquiv E f.toContinuousMap n‖ ≤ ‖f‖ :=
   (le_mul_of_one_le_left (norm_nonneg _) (one_le_weight r n)).trans
     (weight_mul_norm_mahlerEquiv_le_norm f n)
 
-/-- The sup norm of a function of class `C^r` is at most its `C^r` norm. -/
+/-- The sup norm of a function of class $`C^r` is at most its $`C^r` norm. -/
 theorem norm_toContinuousMap_le (f : ClassC p E r) : ‖f.toContinuousMap‖ ≤ ‖f‖ := by
   rw [← (mahlerEquiv E).norm_map, ZeroAtInftyContinuousMap.norm_le (norm_nonneg f)]
   exact norm_mahlerEquiv_le_norm f
@@ -406,7 +418,7 @@ instance {S : Type*} [SeminormedRing S] [Module S E] [IsBoundedSMul S E] :
 instance {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 E] : NormedSpace 𝕜 (ClassC p E r) where
   norm_smul_le := norm_smul_le
 
-/-- **`C^r(ℤ_p, E)` is a Banach space**: it is complete for the `C^r` norm. -/
+/-- *$`C^r(\mathbb{Z}_p, E)` is a Banach space*: it is complete for the $`C^r` norm. -/
 instance : CompleteSpace (ClassC p E r) := by
   -- A Cauchy sequence for the `C^r` norm is Cauchy for the sup norm, so it converges uniformly;
   -- passing to the limit in the bounds on the weighted Mahler coefficients of the differences
@@ -463,7 +475,7 @@ section Inclusion
 
 variable (S : Type*) [SeminormedRing S] [Module S E] [IsBoundedSMul S E]
 
-/-- The inclusion `C^r(ℤ_p, E) → C(ℤ_p, E)`; it does not increase norms. -/
+/-- The inclusion $`C^r(\mathbb{Z}_p, E) \to C(\mathbb{Z}_p, E)`; it does not increase norms. -/
 def toContinuousMapCLM : ClassC p E r →L[S] C(ℤ_[p], E) :=
   LinearMap.mkContinuous
     { toFun := toContinuousMap
@@ -476,13 +488,13 @@ theorem toContinuousMapCLM_apply (f : ClassC p E r) :
     toContinuousMapCLM S f = f.toContinuousMap :=
   (rfl)
 
-/-- For `r ≤ s`, the `C^s` norm bounds the coefficients weighted for the `C^r` norm. -/
+/-- For $`r \le s`, the $`C^s` norm bounds the coefficients weighted for the $`C^r` norm. -/
 private theorem weight_mul_norm_mahlerEquiv_le_norm_of_le (hrs : r ≤ s) (f : ClassC p E s)
     (n : ℕ) : weight p r n * ‖mahlerEquiv E f.toContinuousMap n‖ ≤ ‖f‖ :=
   (mul_le_mul_of_nonneg_right (weight_le_weight hrs n) (norm_nonneg _)).trans
     (weight_mul_norm_mahlerEquiv_le_norm f n)
 
-/-- For `r ≤ s`, a function of class `C^s` is of class `C^r`. -/
+/-- For $`r \le s`, a function of class $`C^s` is of class $`C^r`. -/
 def ofLE (hrs : r ≤ s) : ClassC p E s →L[S] ClassC p E r :=
   LinearMap.mkContinuous
     { toFun f := ⟨f.toContinuousMap, squeeze_zero
@@ -506,8 +518,8 @@ theorem coe_ofLE (hrs : r ≤ s) (f : ClassC p E s) : ⇑(ofLE S hrs f) = f :=
 theorem norm_ofLE_apply_le (hrs : r ≤ s) (f : ClassC p E s) : ‖ofLE S hrs f‖ ≤ ‖f‖ :=
   norm_le_iff.2 (weight_mul_norm_mahlerEquiv_le_norm_of_le hrs f)
 
-/-- **`C^0` is the space of continuous functions**: every continuous function is of class `C^0`,
-and the `C^0` norm is the sup norm. -/
+/-- *$`C^0` is the space of continuous functions*: every continuous function is of class $`C^0`,
+and the $`C^0` norm is the sup norm. -/
 def zeroLinearIsometryEquiv : ClassC p E 0 ≃ₗᵢ[S] C(ℤ_[p], E) where
   toFun := toContinuousMap
   invFun f := ⟨f, by
@@ -538,8 +550,8 @@ end Inclusion
 section Mahler
 
 variable (r) in
-/-- The Mahler term `x ↦ (x choose n) • a` as a function of class `C^r`: its only nonzero Mahler
-coefficient is the `n`-th one. -/
+/-- The Mahler term $`x \mapsto \binom{x}{n} \cdot a` as a function of class $`C^r`: its only
+nonzero Mahler coefficient is the {lean}`n`-th one. -/
 def mahlerTerm (a : E) (n : ℕ) : ClassC p E r :=
   ⟨PadicInt.mahlerTerm a n, tendsto_const_nhds.congr' <| eventually_atTop.2 ⟨n + 1, fun k hk ↦ by
     simp [mahlerEquiv_mahlerTerm, ZeroAtInftyContinuousMap.single_apply, show k ≠ n by omega]⟩⟩
@@ -549,7 +561,8 @@ theorem toContinuousMap_mahlerTerm (a : E) (n : ℕ) :
     (mahlerTerm (p := p) r a n).toContinuousMap = PadicInt.mahlerTerm a n :=
   (rfl)
 
-/-- The Mahler term `x ↦ (x choose n) • a` has `C^r` norm `p ^ (r ℓ(n)) ‖a‖`. -/
+/-- The Mahler term $`x \mapsto \binom{x}{n} \cdot a` has $`C^r` norm $`p^{r \mathcal{l}(n)} \|a\|`.
+-/
 theorem norm_mahlerTerm (a : E) (n : ℕ) :
     ‖mahlerTerm (p := p) r a n‖ = weight p r n * ‖a‖ := by
   refine le_antisymm (norm_le_iff.2 fun k ↦ ?_) ?_
@@ -561,8 +574,8 @@ theorem norm_mahlerTerm (a : E) (n : ℕ) :
   · simpa [mahlerEquiv_mahlerTerm] using weight_mul_norm_mahlerEquiv_le_norm
       (mahlerTerm (p := p) r a n) n
 
-/-- **The Mahler series converges in `C^r`.** A function of class `C^r` is the sum, for the `C^r`
-norm, of its Mahler terms `x ↦ (x choose n) • aₙ(f)`. -/
+/-- *The Mahler series converges in $`C^r`.* A function of class $`C^r` is the sum, for the $`C^r`
+norm, of its Mahler terms $`x \mapsto \binom{x}{n} \cdot a_n(f)`. -/
 theorem hasSum_mahlerTerm (f : ClassC p E r) :
     HasSum (fun n ↦ mahlerTerm r (mahlerEquiv E f.toContinuousMap n) n) f := by
   classical
@@ -583,8 +596,8 @@ theorem hasSum_mahlerTerm (f : ClassC p E r) :
     rw [zero_sub, norm_neg]
     exact (hN n hNn).le
 
-/-- With values in a normed ring, the Mahler term with coefficient `a` is `a` times the Mahler
-term `x ↦ (x choose n)`. -/
+/-- With values in a normed ring, the Mahler term with coefficient {lean}`a` is {lean}`a` times the
+Mahler term $`x \mapsto \binom{x}{n}`. -/
 theorem mahlerTerm_eq_smul {R : Type*} [NormedRing R] [Module ℤ_[p] R] [IsBoundedSMul ℤ_[p] R]
     [IsUltrametricDist R] [CompleteSpace R] [SMulCommClass ℤ_[p] R R] (a : R) (n : ℕ) :
     mahlerTerm r a n = a • mahlerTerm (p := p) r 1 n :=
@@ -594,7 +607,7 @@ theorem mahlerTerm_eq_smul {R : Type*} [NormedRing R] [Module ℤ_[p] R] [IsBoun
 
 end Mahler
 
-/-! ### Continuous linear maps on `C^r` -/
+/-! ### Continuous linear maps on $`C^r` -/
 
 section Dual
 
@@ -605,8 +618,8 @@ section Moments
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace K F]
 
-/-- The terms `aₙ(f) • bₙ` of the pairing of `f ∈ C^r(ℤ_p, K)` with moments
-`‖bₙ‖ ≤ C p ^ (r ℓ(n))` are bounded by `C p ^ (r ℓ(n)) ‖aₙ(f)‖`. -/
+/-- The terms $`a_n(f) \cdot b_n` of the pairing of $`f \in C^r(\mathbb{Z}_p, K)` with moments
+$`\|b_n\| \le C p^{r \mathcal{l}(n)}` are bounded by $`C p^{r \mathcal{l}(n)} \|a_n(f)\|`. -/
 private theorem norm_mahlerEquiv_smul_le {b : ℕ → F} {C : ℝ}
     (hb : ∀ n, ‖b n‖ ≤ C * weight p r n) (f : ClassC p K r) (n : ℕ) :
     ‖mahlerEquiv K f.toContinuousMap n • b n‖ ≤ C * (weight p r n *
@@ -619,7 +632,8 @@ private theorem norm_mahlerEquiv_smul_le {b : ℕ → F} {C : ℝ}
 
 variable [IsUltrametricDist F] [CompleteSpace F]
 
-/-- The pairing of `f ∈ C^r(ℤ_p, K)` with moments `‖bₙ‖ = O(p ^ (r ℓ(n)))` converges. -/
+/-- The pairing of $`f \in C^r(\mathbb{Z}_p, K)` with moments $`\|b_n\| = O(p^{r \mathcal{l}(n)})`
+converges. -/
 private theorem summable_mahlerEquiv_smul {b : ℕ → F} (hb : ∃ C, ∀ n, ‖b n‖ ≤ C * weight p r n)
     (f : ClassC p K r) : Summable fun n ↦ mahlerEquiv K f.toContinuousMap n • b n := by
   obtain ⟨C, hC⟩ := hb
@@ -629,11 +643,12 @@ private theorem summable_mahlerEquiv_smul {b : ℕ → F} (hb : ∃ C, ∀ n, �
   simpa using f.tendsto_weight_mul_norm_mahlerEquiv.const_mul C
 
 variable (r) in
-/-- **Continuous linear maps on `C^r` with prescribed moments.** For a sequence `bₙ` in a complete
-ultrametric normed `K`-space `F` with `‖bₙ‖ = O(p ^ (r ℓ(n)))`, where `ℓ(n)` is the number of
-base-`p` digits of `n`, the continuous linear map `f ↦ ∑ₙ aₙ(f) • bₙ` from `C^r(ℤ_p, K)` to `F`,
-which takes the value `bₙ` on the Mahler term `x ↦ (x choose n)`
-(`TauCeti.ClassC.ofMahlerMoments_mahlerTerm`). -/
+/-- *Continuous linear maps on $`C^r` with prescribed moments.* For a sequence $`b_n` in a complete
+ultrametric normed {lean}`K`-space {lean}`F` with $`\|b_n\| = O(p^{r \mathcal{l}(n)})`, where
+$`\mathcal{l}(n)` is the number of base-{lean}`p` digits of $`n`, the continuous linear map
+$`f \mapsto \sum_n a_n(f) \cdot b_n` from $`C^r(\mathbb{Z}_p, K)` to {lean}`F`, which takes the
+value $`b_n` on the Mahler term $`x \mapsto \binom{x}{n}`
+({forward}`TauCeti.ClassC.ofMahlerMoments_mahlerTerm`). -/
 def ofMahlerMoments (b : ℕ → F) (hb : ∃ C, ∀ n, ‖b n‖ ≤ C * weight p r n) :
     ClassC p K r →L[K] F :=
   LinearMap.mkContinuousOfExistsBound
@@ -651,15 +666,15 @@ def ofMahlerMoments (b : ℕ → F) (hb : ∃ C, ∀ n, ‖b n‖ ≤ C * weight
     exact mul_le_mul (le_max_left C 0) (weight_mul_norm_mahlerEquiv_le_norm f n)
       (mul_nonneg (weight_pos r n).le (norm_nonneg _)) (le_max_right C 0)
 
-/-- The continuous linear map with moments `bₙ` takes the value `∑ₙ aₙ(f) • bₙ` on `f`, a
-convergent series in the Mahler coefficients `aₙ(f)` of `f`. -/
+/-- The continuous linear map with moments $`b_n` takes the value $`\sum_n a_n(f) \cdot b_n` on
+{lean}`f`, a convergent series in the Mahler coefficients $`a_n(f)` of {lean}`f`. -/
 theorem hasSum_ofMahlerMoments {b : ℕ → F} (hb : ∃ C, ∀ n, ‖b n‖ ≤ C * weight p r n)
     (f : ClassC p K r) :
     HasSum (fun n ↦ mahlerEquiv K f.toContinuousMap n • b n) (ofMahlerMoments r b hb f) :=
   (summable_mahlerEquiv_smul hb f).hasSum
 
-/-- The continuous linear map with moments `bₙ` takes the value `bₙ` on the Mahler term
-`x ↦ (x choose n)`. -/
+/-- The continuous linear map with moments $`b_n` takes the value $`b_n` on the Mahler term
+$`x \mapsto \binom{x}{n}`. -/
 @[simp]
 theorem ofMahlerMoments_mahlerTerm {b : ℕ → F} (hb : ∃ C, ∀ n, ‖b n‖ ≤ C * weight p r n)
     (n : ℕ) : ofMahlerMoments r b hb (mahlerTerm r (1 : K) n) = b n := by
@@ -673,18 +688,18 @@ end Moments
 
 variable [SMulCommClass ℤ_[p] K K]
 
-/-- **Mahler expansion of a continuous linear map on `C^r`.** A continuous linear map `L` from
-`C^r(ℤ_p, K)` to a Hausdorff topological `K`-module takes the value
-`∑ₙ aₙ(f) • L(x ↦ (x choose n))` on `f`, where `aₙ(f)` are the Mahler coefficients of `f`, and the
-series converges. -/
+/-- *Mahler expansion of a continuous linear map on $`C^r`.* A continuous linear map {lean}`L` from
+$`C^r(\mathbb{Z}_p, K)` to a Hausdorff topological {lean}`K`-module takes the value
+$`\sum_n a_n(f) \cdot L(x \mapsto \binom{x}{n})` on {lean}`f`, where $`a_n(f)` are the Mahler
+coefficients of {lean}`f`, and the series converges. -/
 theorem hasSum_mahlerEquiv_smul_apply_mahlerTerm {F : Type*} [AddCommMonoid F] [TopologicalSpace F]
     [Module K F] (L : ClassC p K r →L[K] F) (f : ClassC p K r) :
     HasSum (fun n ↦ mahlerEquiv K f.toContinuousMap n • L (mahlerTerm r 1 n)) (L f) := by
   convert (hasSum_mahlerTerm f).mapL L using 2 with n
   rw [mahlerTerm_eq_smul (mahlerEquiv K f.toContinuousMap n), map_smul]
 
-/-- A continuous linear map from `C^r(ℤ_p, K)` to a Hausdorff topological `K`-module is
-determined by its values on the Mahler terms `x ↦ (x choose n)`. -/
+/-- A continuous linear map from $`C^r(\mathbb{Z}_p, K)` to a Hausdorff topological {lean}`K`-module
+is determined by its values on the Mahler terms $`x \mapsto \binom{x}{n}`. -/
 theorem continuousLinearMap_ext_mahlerTerm {F : Type*} [AddCommMonoid F] [TopologicalSpace F]
     [Module K F] [T2Space F] {L L' : ClassC p K r →L[K] F}
     (h : ∀ n, L (mahlerTerm r 1 n) = L' (mahlerTerm r 1 n)) : L = L' :=
@@ -699,10 +714,10 @@ variable {K : Type*} [NontriviallyNormedField K] [Module ℤ_[p] K] [IsBoundedSM
   [IsUltrametricDist K] [CompleteSpace K] [SMulCommClass ℤ_[p] K K]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace K F] [IsUltrametricDist F]
 
-/-- **Norm of a continuous linear map on `C^r`.** A continuous linear map `L` from `C^r(ℤ_p, K)`
-to an ultrametric normed `K`-space has norm at most `C` exactly when
-`‖L(x ↦ (x choose n))‖ ≤ C p ^ (r ℓ(n))` for every `n`, where `ℓ(n)` is the number of base-`p`
-digits of `n`. -/
+/-- *Norm of a continuous linear map on $`C^r`.* A continuous linear map {lean}`L` from
+$`C^r(\mathbb{Z}_p, K)` to an ultrametric normed {lean}`K`-space has norm at most {lean}`C` exactly
+when $`\|L(x \mapsto \binom{x}{n})\| \le C p^{r \mathcal{l}(n)}` for every $`n`, where
+$`\mathcal{l}(n)` is the number of base-{lean}`p` digits of $`n`. -/
 theorem opNorm_le_iff_forall_norm_apply_mahlerTerm_le {L : ClassC p K r →L[K] F} {C : ℝ} :
     ‖L‖ ≤ C ↔ ∀ n, ‖L (mahlerTerm r 1 n)‖ ≤ C * weight p r n := by
   refine ⟨fun hL n ↦ (L.le_opNorm _).trans ?_, fun h ↦ ?_⟩
@@ -715,9 +730,9 @@ theorem opNorm_le_iff_forall_norm_apply_mahlerTerm_le {L : ClassC p K r →L[K] 
     (norm_mahlerEquiv_smul_le h f n).trans
       (mul_le_mul_of_nonneg_left (weight_mul_norm_mahlerEquiv_le_norm f n) hC)
 
-/-- The norm of a continuous linear map `L` from `C^r(ℤ_p, K)` to an ultrametric normed `K`-space
-is `supₙ ‖L(x ↦ (x choose n))‖ / p ^ (r ℓ(n))`, where `ℓ(n)` is the number of base-`p` digits
-of `n`. -/
+/-- The norm of a continuous linear map {lean}`L` from $`C^r(\mathbb{Z}_p, K)` to an ultrametric
+normed {lean}`K`-space is $`\sup_n \|L(x \mapsto \binom{x}{n})\| / p^{r \mathcal{l}(n)}`, where
+$`\mathcal{l}(n)` is the number of base-{lean}`p` digits of $`n`. -/
 theorem opNorm_eq_iSup_norm_apply_mahlerTerm_div_weight (L : ClassC p K r →L[K] F) :
     ‖L‖ = ⨆ n, ‖L (mahlerTerm r 1 n)‖ / weight p r n := by
   have hle (n : ℕ) : ‖L (mahlerTerm r 1 n)‖ / weight p r n ≤ ‖L‖ :=

@@ -8,26 +8,29 @@ module
 public import TauCeti.NumberTheory.Padics.TranslationDifference.Basic
 public import TauCeti.NumberTheory.Padics.UnitsDecomposition.Quotient
 
+set_option doc.verso true
+
 /-!
 # Translation difference on the p-adic units modulo torsion
 
-On `Γ = ℤ_[p]ˣ ⧸ CommGroup.torsion ℤ_[p]ˣ`, multiplication by the class of
-`padicUnitsGenerator p` corresponds to translation by `+1` in the logarithmic coordinate.
-Consequently `f ↦ (x ↦ f (x γ) - f x)` has kernel the constants and is surjective for complete
-ultrametric normed modules with bounded `ℤ_[p]` action. Its continuous linear right inverse is
-normalized to vanish at the identity. We transport `mahlerPrimitive`, rather than choosing
-preimages abstractly. These are the continuous-function difference equations used in
-height-one descent.
+On $`\Gamma = \mathbb{Z}_p^\times / \operatorname{torsion}(\mathbb{Z}_p^\times)`, multiplication by
+the class of $`\operatorname{padicUnitsGenerator}(p)` corresponds to translation by $`+1` in the
+logarithmic coordinate. Consequently $`f \mapsto (x \mapsto f(x \gamma) - f(x))` has kernel the
+constants and is surjective for complete ultrametric normed modules with bounded $`\mathbb{Z}_p`
+action. Its continuous linear right inverse is normalized to vanish at the identity. We transport
+{name}`TauCeti.mahlerPrimitive`, rather than choosing preimages abstractly. These are the
+continuous-function difference equations used in height-one descent.
 
 The generator matters: replacing it by its inverse changes the operator to
-`f (x γ⁻¹) - f x`, not to the same operator. Here it is pinned to `padicUnitsGenerator p`.
-The full torsion quotient works at every prime; at `2` its finite subgroup is `{±1}`.
+$`f(x \gamma^{-1}) - f(x)`, not to the same operator. Here it is pinned to
+$`\operatorname{padicUnitsGenerator}(p)`. The full torsion quotient works at every prime; at $`2`
+its finite subgroup is $`\{\pm 1\}`.
 
 ## References
 
-* Douglas–Francis–Henriques–Hill (eds.), *Topological Modular Forms*, Chapter 6.
-* The additive construction is `TauCeti.mahlerPrimitive`, built from Mathlib's
-  `PadicInt.mahlerEquiv`.
+* Douglas–Francis–Henriques–Hill (eds.), _Topological Modular Forms_, Chapter 6.
+* The additive construction is {name}`TauCeti.mahlerPrimitive`, built from Mathlib's
+  {name}`PadicInt.mahlerEquiv`.
 -/
 
 public section
@@ -170,7 +173,7 @@ theorem unitsQuotientDiff_primitive
   simp only [pullbackCoordinate_diff, unitsQuotientPrimitive, ContinuousLinearMap.comp_apply,
     LinearIsometry.coe_toContinuousLinearMap, pullback_pushforward, fwdDiffCLM_mahlerPrimitive]
 
-/-- The generator difference is onto, at every prime, including `2`. -/
+/-- The generator difference is onto, at every prime, including $`2`. -/
 theorem unitsQuotientDiff_surjective : Function.Surjective (unitsQuotientDiff (p := p) E) :=
   fun f ↦ ⟨unitsQuotientPrimitive E f, unitsQuotientDiff_primitive E f⟩
 

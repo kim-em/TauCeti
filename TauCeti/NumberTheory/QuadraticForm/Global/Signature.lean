@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.Real
 public import TauCeti.LinearAlgebra.QuadraticForm.Signature
 public import TauCeti.NumberTheory.QuadraticForm.Global.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signatures of quadratic forms at real places
@@ -20,45 +23,45 @@ The signature is invariant under equivalence, additive under orthogonal products
 components under negation or negative scaling, and is unchanged by positive scaling.  For a
 nondegenerate form, the two indices add to the global rank.
 
-Sylvester's law of inertia turns that invariant into a complete one: at a real place regular
-forms are isometric exactly when their signatures agree, so at a fixed global rank the positive
-index alone separates them, and the localization is isometric to the normal form
-`QuadraticForm.realSignatureForm p q` exactly when `(p, q)` is its signature.  This is the real
-half of the archimedean classification; the complex half is in
-`TauCeti.NumberTheory.QuadraticForm.Global.ComplexPlaces`.
+Sylvester's law of inertia turns that invariant into a complete one: at a real place regular forms
+are isometric exactly when their signatures agree, so at a fixed global rank the positive index
+alone separates them, and the localization is isometric to the normal form
+{forward_lean}`QuadraticForm.realSignatureForm p q` exactly when $`(p, q)` is its signature. This is
+the real half of the archimedean classification; the complex half is in
+{module -checked}`TauCeti.NumberTheory.QuadraticForm.Global.ComplexPlaces`.
 
 ## Main definitions
 
-* `QuadraticForm.realSignature`: the positive and negative indices at a real place.
-* `QuadraticForm.realPositiveIndex`: the positive component of the real signature.
-* `QuadraticForm.realNegativeIndex`: the negative component of the real signature.
+* {forward}`QuadraticForm.realSignature`: the positive and negative indices at a real place.
+* {forward}`QuadraticForm.realPositiveIndex`: the positive component of the real signature.
+* {forward}`QuadraticForm.realNegativeIndex`: the negative component of the real signature.
 
 ## Main results
 
-* `QuadraticForm.realPositiveIndex_add_realNegativeIndex_eq_finrank`: the indices of a
+* {forward}`QuadraticForm.realPositiveIndex_add_realNegativeIndex_eq_finrank`: the indices of a
   nondegenerate form add to its rank.
-* `QuadraticForm.realPositiveIndex_weightedSumSquares`,
-  `QuadraticForm.realNegativeIndex_weightedSumSquares`: the indices of a diagonal form count its
-  coefficients that are positive, respectively negative, at the place.
-* `QuadraticMap.Equivalent.realSignature_eq`: equivalent forms have equal real signatures.
-* `QuadraticForm.realSignature_prod`: real-place signatures are additive under orthogonal
+* {forward}`QuadraticForm.realPositiveIndex_weightedSumSquares`,
+  {forward}`QuadraticForm.realNegativeIndex_weightedSumSquares`: the indices of a diagonal form
+  count its coefficients that are positive, respectively negative, at the place.
+* {forward}`QuadraticMap.Equivalent.realSignature_eq`: equivalent forms have equal real signatures.
+* {forward}`QuadraticForm.realSignature_prod`: real-place signatures are additive under orthogonal
   products.
-* `QuadraticForm.equivalent_atRealPlace_iff_realSignature_eq`: at a real place regular forms are
-  classified by their signature.
-* `QuadraticForm.equivalent_atRealPlace_iff_realPositiveIndex_eq_of_finrank_eq`: at a fixed
+* {forward}`QuadraticForm.equivalent_atRealPlace_iff_realSignature_eq`: at a real place regular
+  forms are classified by their signature.
+* {forward}`QuadraticForm.equivalent_atRealPlace_iff_realPositiveIndex_eq_of_finrank_eq`: at a fixed
   global rank the positive index alone classifies them.
-* `QuadraticForm.equivalent_atRealPlace_realSignatureForm_iff_realSignature_eq` and
-  `QuadraticForm.equivalent_atRealPlace_realSignatureForm`: the localization is the normal form
-  `p⟨1⟩ ⊥ q⟨-1⟩` exactly when `(p, q)` is its signature, hence is always the normal form of its
-  own signature.
-* `QuadraticForm.anisotropic_atRealPlace_iff_realNegativeIndex_eq_zero_or_realPositiveIndex_eq_zero`
+* {forward}`QuadraticForm.equivalent_atRealPlace_realSignatureForm_iff_realSignature_eq` and
+  {forward}`QuadraticForm.equivalent_atRealPlace_realSignatureForm`: the localization is the normal
+  form $`p\langle1\rangle \bot q\langle-1\rangle` exactly when $`(p, q)` is its signature, hence is
+  always the normal form of its own signature.
+* {forward}`QuadraticForm.anisotropic_atRealPlace_iff_realNegativeIndex_eq_zero_or_realPositiveIndex_eq_zero`
   says that a regular form is anisotropic at a real place exactly when it is definite there.
-* `QuadraticForm.anisotropic_atRealPlace_weightedSumSquares_iff`: a diagonal form is
+* {forward}`QuadraticForm.anisotropic_atRealPlace_weightedSumSquares_iff`: a diagonal form is
   anisotropic at a real place exactly when its coefficients there all have the same sign.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), §61 for the archimedean
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), §61 for the archimedean
   classification.
 -/
 
@@ -154,16 +157,16 @@ section WeightedSumSquares
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The positive index of a diagonal form `⟨a₁, …, aₙ⟩` at a real place `w` is the number of
-coefficients that are positive under the real embedding of `w`. -/
+/-- The positive index of a diagonal form $`\langle a_1, \ldots, a_n\rangle` at a real place
+{lean}`w` is the number of coefficients that are positive under the real embedding of {lean}`w`. -/
 theorem realPositiveIndex_weightedSumSquares (a : ι → K) (w : {w : InfinitePlace K // w.IsReal}) :
     realPositiveIndex (QuadraticMap.weightedSumSquares K a) w =
       {i | 0 < embedding_of_isReal w.property (a i)}.ncard := by
   rw [realPositiveIndex_eq_sigPos, (QuadraticMap.Equivalent.sigPos_eq
     ⟨atRealPlaceWeightedSumSquares w a⟩), sigPos_weightedSumSquares]
 
-/-- The negative index of a diagonal form `⟨a₁, …, aₙ⟩` at a real place `w` is the number of
-coefficients that are negative under the real embedding of `w`. -/
+/-- The negative index of a diagonal form $`\langle a_1, \ldots, a_n\rangle` at a real place
+{lean}`w` is the number of coefficients that are negative under the real embedding of {lean}`w`. -/
 theorem realNegativeIndex_weightedSumSquares (a : ι → K) (w : {w : InfinitePlace K // w.IsReal}) :
     realNegativeIndex (QuadraticMap.weightedSumSquares K a) w =
       {i | embedding_of_isReal w.property (a i) < 0}.ncard := by
@@ -348,7 +351,7 @@ section Classification
 
 variable [FiniteDimensional K V] [FiniteDimensional K W]
 
-/-- **Sylvester's law of inertia at a real place.** Two regular quadratic forms become isometric
+/-- *Sylvester's law of inertia at a real place.* Two regular quadratic forms become isometric
 at a real place exactly when their signatures there agree. -/
 @[simp]
 theorem equivalent_atRealPlace_iff_realSignature_eq (hQ : Q.Nondegenerate) (hR : R.Nondegenerate)
@@ -372,8 +375,8 @@ theorem equivalent_atRealPlace_iff_realPositiveIndex_eq_of_finrank_eq (hQ : Q.No
   simp only [Prod.ext_iff, realSignature_fst, realSignature_snd]
   omega
 
-/-- A regular quadratic form is isometric at a real place to the normal form `p⟨1⟩ ⊥ q⟨-1⟩`
-exactly when `(p, q)` is its signature there. -/
+/-- A regular quadratic form is isometric at a real place to the normal form
+$`p\langle1\rangle \bot q\langle-1\rangle` exactly when $`(p, q)` is its signature there. -/
 @[simp]
 theorem equivalent_atRealPlace_realSignatureForm_iff_realSignature_eq (hQ : Q.Nondegenerate)
     (w : {w : InfinitePlace K // w.IsReal}) (p q : ℕ) :
@@ -399,8 +402,8 @@ theorem anisotropic_atRealPlace_iff_realNegativeIndex_eq_zero_or_realPositiveInd
     (Nondegenerate.atRealPlace hQ w).radical_eq_bot, realNegativeIndex_eq_sigNeg,
     realPositiveIndex_eq_sigPos]
 
-/-- A diagonal form `⟨a₁, …, aₙ⟩` is anisotropic at a real place exactly when its coefficients
-there are all positive or all negative. -/
+/-- A diagonal form $`\langle a_1, \ldots, a_n\rangle` is anisotropic at a real place exactly when
+its coefficients there are all positive or all negative. -/
 theorem anisotropic_atRealPlace_weightedSumSquares_iff {ι : Type*} [Fintype ι] (a : ι → K)
     (w : {w : InfinitePlace K // w.IsReal}) :
     (atRealPlace (QuadraticMap.weightedSumSquares K a) w).Anisotropic ↔

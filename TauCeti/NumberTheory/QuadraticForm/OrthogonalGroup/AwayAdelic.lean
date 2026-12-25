@@ -7,84 +7,104 @@ module
 
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.FiniteAdelic
 public import TauCeti.Topology.Algebra.RestrictedProduct.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal, special orthogonal, and Spin points of the adeles away from a set of primes
 
-Let `Q` be a quadratic form on a finite-dimensional rational vector space `V`, let `U` be a
+Let $`Q` be a quadratic form on a finite-dimensional rational vector space $`V`, let $`U` be a
 compatible family of compact-open reference subgroups of the local orthogonal and Spin groups
-(`TauCeti.QuadraticMap.OrthogonalCompactOpens`), and let `S` be a set of primes. For a finite set
-of places containing the archimedean one, `S` is the set of its finite places, and the adelic
-points away from it are the restricted products over the primes **outside** `S` of the local
-groups of `Q ⊗ ℚ_p`, relative to `U`. This file forms them for each of `O`, `SO` and `Spin`, as
-`RestrictedProductGroupAway S` of the reference families already used for the finite adelic
-groups, so that the away groups are the factors split off by `awayDecomposition`. No finiteness
-of `S` is needed for any of the constructions.
+({name}`TauCeti.QuadraticMap.OrthogonalCompactOpens`), and let $`S` be a set of primes. For a finite
+set of places containing the archimedean one, $`S` is the set of its finite places, and the adelic
+points away from it are the restricted products over the primes *outside* $`S` of the local groups
+of $`Q \otimes \mathbb{Q}_p`, relative to $`U`. This file forms them for each of $`O`,
+$`\operatorname{SO}` and $`\operatorname{Spin}`, as restricted products away from $`S` of the
+reference families already used for the finite adelic groups, so that the away groups are the
+factors split off by the away decomposition. No finiteness of $`S` is needed for any of the
+constructions.
 
 Every reference subgroup is open, so each away group is a Hausdorff topological group, locally
-compact for `O` and `Spin`. The local projections `Spin(V_p) → SO(V_p) → O(V_p)` assemble into
-continuous componentwise homomorphisms of away groups, and these commute with the restrictions
-`restrictAway S` from the finite adelic groups, which forget the components at `S`. As for the
-finite adelic groups, `SO(V)(𝔸^S) → O(V)(𝔸^S)` is injective with image cut out by the
-determinant at every prime outside `S`, and for a nondegenerate form on a nonzero space the
-kernel of `Spin(V)(𝔸^S) → SO(V)(𝔸^S)` consists of the elements whose every component is `1` or
-`-1`.
+compact for $`O` and $`\operatorname{Spin}`. The local projections
+$`\operatorname{Spin}(V_p) \to \operatorname{SO}(V_p) \to O(V_p)` assemble into continuous
+componentwise homomorphisms of away groups, and these commute with the restrictions
+$`\operatorname{restrictAway}(S)` from the finite adelic groups, which forget the components at
+$`S`. As for the finite adelic groups, $`\operatorname{SO}(V)(\mathbb{A}^S) \to O(V)(\mathbb{A}^S)`
+is injective with image cut out by the determinant at every prime outside $`S`, and for a
+nondegenerate form on a nonzero space the kernel of
+$`\operatorname{Spin}(V)(\mathbb{A}^S) \to \operatorname{SO}(V)(\mathbb{A}^S)` consists of the
+elements whose every component is $`1` or $`-1`.
 
-Local isometries `Q ⊗ ℚ_p ≃ Q' ⊗ ℚ_p` at the primes outside `S`, carrying the reference subgroups
-onto one another at almost every such prime, give isomorphisms of topological groups between the
-groups away from `S` of `Q` and of `Q'`, compatible with the maps `Spin → SO → O`. When the local
-isometries are given at every prime, restricting away from `S` turns the finite adelic transport
-`TauCeti.restrictedProductCongrRight` into the transport away from `S`.
+Local isometries $`Q \otimes \mathbb{Q}_p \simeq Q' \otimes \mathbb{Q}_p` at the primes outside
+$`S`, carrying the reference subgroups onto one another at almost every such prime, give
+isomorphisms of topological groups between the groups away from $`S` of $`Q` and of $`Q'`,
+compatible with the maps $`\operatorname{Spin} \to \operatorname{SO} \to O`. When the local
+isometries are given at every prime, restricting away from $`S` turns the finite adelic transport
+{name}`TauCeti.restrictedProductCongrRight` into the transport away from $`S`.
 
-When no finite prime is removed, the named empty-away equivalences identify all three point
-groups with their finite adelic groups. They specialize the canonical topological reindexing
-`TauCeti.awayEmptyContinuousMulEquiv`, preserve every prime coordinate, and have inverses given
-by `restrictAway ∅`.
+When no finite prime is removed, the named empty-away equivalences identify all three point groups
+with their finite adelic groups. They specialize the canonical topological reindexing
+{name}`TauCeti.awayEmptyContinuousMulEquiv`, preserve every prime coordinate, and have inverses
+given by {name}`TauCeti.restrictAway` at $`\emptyset`.
 
 ## Main definitions
 
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicOrthogonal`,
-  `TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpecialOrthogonal`,
-  `TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpin`: the point groups away from `S`.
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpinToSpecialOrthogonal` and
-  `TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpecialOrthogonalToOrthogonal`: the
-  componentwise projections.
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicOrthogonalCongr`,
-  `TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpecialOrthogonalCongr`,
-  `TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpinCongr`: transport of points away from
-  `S` along local isometries.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicOrthogonal`,
+  {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpecialOrthogonal`,
+  {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpin`: the point groups away from
+  $`S`.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpinToSpecialOrthogonal` and
+  {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpecialOrthogonalToOrthogonal`:
+  the componentwise projections.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicOrthogonalCongr`,
+  {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpecialOrthogonalCongr`,
+  {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpinCongr`: transport of points
+  away from $`S` along local isometries.
 
-* `OrthogonalCompactOpens.awayAdelicOrthogonalEmptyEquiv`,
-  `OrthogonalCompactOpens.awayAdelicSpecialOrthogonalEmptyEquiv`,
-  `OrthogonalCompactOpens.awayAdelicSpinEmptyEquiv`: the canonical empty-away topological
-  comparisons with finite adelic groups.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicOrthogonalEmptyEquiv)}`OrthogonalCompactOpens.awayAdelicOrthogonalEmptyEquiv`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpecialOrthogonalEmptyEquiv)}`OrthogonalCompactOpens.awayAdelicSpecialOrthogonalEmptyEquiv`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpinEmptyEquiv)}`OrthogonalCompactOpens.awayAdelicSpinEmptyEquiv`:
+  the canonical empty-away topological comparisons with finite adelic groups.
 
 ## Main results
 
-* `OrthogonalCompactOpens.awayAdelicSpinToSpecialOrthogonal_comp_restrictAway` and
-  `OrthogonalCompactOpens.awayAdelicSpecialOrthogonalToOrthogonal_comp_restrictAway`: the
-  restrictions from the finite adelic groups commute with the componentwise projections.
-* `OrthogonalCompactOpens.mem_range_awayAdelicSpecialOrthogonalToOrthogonal_iff`: the image of
-  `SO` in `O` away from `S` is cut out by the determinant at every prime outside `S`.
-* `OrthogonalCompactOpens.mem_ker_awayAdelicSpinToSpecialOrthogonal_iff`: the kernel of
-  `Spin → SO` away from `S` is the componentwise `±1`.
-* `awayAdelicSpecialOrthogonalCongr_comp_awayAdelicSpinToSpecialOrthogonal` and
-  `awayAdelicSpecialOrthogonalToOrthogonal_comp_awayAdelicSpecialOrthogonalCongr`, in the
-  namespace `OrthogonalCompactOpens`: transport away from `S` commutes with `Spin → SO → O`.
-* `OrthogonalCompactOpens.awayAdelicOrthogonalCongr_comp_restrictAway` and its special
-  orthogonal and Spin versions: restriction away from `S` intertwines finite adelic transport with
-  transport away from `S`.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpinToSpecialOrthogonal_comp_restrictAway)}`OrthogonalCompactOpens.awayAdelicSpinToSpecialOrthogonal_comp_restrictAway`
+  and
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpecialOrthogonalToOrthogonal_comp_restrictAway)}`OrthogonalCompactOpens.awayAdelicSpecialOrthogonalToOrthogonal_comp_restrictAway`:
+  the restrictions from the finite adelic groups commute with the componentwise projections.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.mem_range_awayAdelicSpecialOrthogonalToOrthogonal_iff)}`OrthogonalCompactOpens.mem_range_awayAdelicSpecialOrthogonalToOrthogonal_iff`:
+  the image of $`\operatorname{SO}` in $`O` away from $`S` is cut out by the determinant at every
+  prime outside $`S`.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.mem_ker_awayAdelicSpinToSpecialOrthogonal_iff)}`OrthogonalCompactOpens.mem_ker_awayAdelicSpinToSpecialOrthogonal_iff`:
+  the kernel of $`\operatorname{Spin} \to \operatorname{SO}` away from $`S` is the componentwise
+  $`\pm1`.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpecialOrthogonalCongr_comp_awayAdelicSpinToSpecialOrthogonal)}`awayAdelicSpecialOrthogonalCongr_comp_awayAdelicSpinToSpecialOrthogonal`
+  and
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpecialOrthogonalToOrthogonal_comp_awayAdelicSpecialOrthogonalCongr)}`awayAdelicSpecialOrthogonalToOrthogonal_comp_awayAdelicSpecialOrthogonalCongr`,
+  in the namespace {name}`TauCeti.QuadraticMap.OrthogonalCompactOpens`: transport away from $`S`
+  commutes with $`\operatorname{Spin} \to \operatorname{SO} \to O`.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicOrthogonalCongr_comp_restrictAway)}`OrthogonalCompactOpens.awayAdelicOrthogonalCongr_comp_restrictAway`
+  and its special orthogonal and Spin versions: restriction away from $`S` intertwines finite adelic
+  transport with transport away from $`S`.
 
-* The `awayAdelic*EmptyEquiv_apply` and `awayAdelic*EmptyEquiv_symm_apply` lemmas give the
-  coordinate and inverse formulas;
-  `OrthogonalCompactOpens.awayAdelicSpecialOrthogonalEmptyEquiv_spinToSpecialOrthogonal` and
-  `OrthogonalCompactOpens.awayAdelicOrthogonalEmptyEquiv_specialOrthogonalToOrthogonal` show
-  that the comparisons commute with `Spin → SO → O`.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicOrthogonalEmptyEquiv_apply)}`OrthogonalCompactOpens.awayAdelicOrthogonalEmptyEquiv_apply`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpecialOrthogonalEmptyEquiv_apply)}`OrthogonalCompactOpens.awayAdelicSpecialOrthogonalEmptyEquiv_apply`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpinEmptyEquiv_apply)}`OrthogonalCompactOpens.awayAdelicSpinEmptyEquiv_apply`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicOrthogonalEmptyEquiv_symm_apply)}`OrthogonalCompactOpens.awayAdelicOrthogonalEmptyEquiv_symm_apply`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpecialOrthogonalEmptyEquiv_symm_apply)}`OrthogonalCompactOpens.awayAdelicSpecialOrthogonalEmptyEquiv_symm_apply`
+  and
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpinEmptyEquiv_symm_apply)}`OrthogonalCompactOpens.awayAdelicSpinEmptyEquiv_symm_apply`
+  give the coordinate and inverse formulas;
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicSpecialOrthogonalEmptyEquiv_spinToSpecialOrthogonal)}`OrthogonalCompactOpens.awayAdelicSpecialOrthogonalEmptyEquiv_spinToSpecialOrthogonal`
+  and
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.awayAdelicOrthogonalEmptyEquiv_specialOrthogonalToOrthogonal)}`OrthogonalCompactOpens.awayAdelicOrthogonalEmptyEquiv_specialOrthogonalToOrthogonal`
+  show that the comparisons commute with $`\operatorname{Spin} \to \operatorname{SO} \to O`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
-* A. Weil, *Adeles and Algebraic Groups* (1982), Chapter I.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
+* A. Weil, _Adeles and Algebraic Groups_ (1982), Chapter I.
 -/
 
 public section
@@ -103,22 +123,23 @@ namespace OrthogonalCompactOpens
 
 variable {Q : QuadraticForm ℚ V} (U : OrthogonalCompactOpens Q) (S : Set Nat.Primes)
 
-/-! ### The three point groups away from `S` -/
+/-! ### The three point groups away from $`S` -/
 
-/-- The orthogonal group `O(V)(𝔸^S)` of the adeles away from `S`: the restricted product over the
-primes outside `S` of the local orthogonal groups relative to the reference subgroups
-`U.orthogonal p`. -/
+/-- The orthogonal group $`O(V)(\mathbb{A}^S)` of the adeles away from {lean}`S`: the restricted
+product over the primes outside {lean}`S` of the local orthogonal groups relative to the reference
+subgroups {lean}`U.orthogonal` at $`p`. -/
 abbrev awayAdelicOrthogonal : Type _ :=
   RestrictedProductGroupAway S U.orthogonal
 
-/-- The special orthogonal group `SO(V)(𝔸^S)` of the adeles away from `S`: the restricted product
-over the primes outside `S` of the local special orthogonal groups relative to the derived
-reference subgroups `U.specialOrthogonal p`. -/
+/-- The special orthogonal group $`\operatorname{SO}(V)(\mathbb{A}^S)` of the adeles away from
+{lean}`S`: the restricted product over the primes outside {lean}`S` of the local special orthogonal
+groups relative to the derived reference subgroups {lean}`U.specialOrthogonal` at $`p`. -/
 abbrev awayAdelicSpecialOrthogonal : Type _ :=
   RestrictedProductGroupAway S U.specialOrthogonal
 
-/-- The Spin group `Spin(V)(𝔸^S)` of the adeles away from `S`: the restricted product over the
-primes outside `S` of the local Spin groups relative to the reference subgroups `U.spin p`. -/
+/-- The Spin group $`\operatorname{Spin}(V)(\mathbb{A}^S)` of the adeles away from {lean}`S`: the
+restricted product over the primes outside {lean}`S` of the local Spin groups relative to the
+reference subgroups {lean}`U.spin` at $`p`. -/
 abbrev awayAdelicSpin : Type _ :=
   RestrictedProductGroupAway S U.spin
 
@@ -189,22 +210,22 @@ theorem awayAdelicSpinEmptyEquiv_symm_apply (x : U.finiteAdelicSpin) :
 
 /-! ### Topology -/
 
-/-- The orthogonal reference subgroups at the primes outside `S` are open, which makes the
-orthogonal group away from `S` a topological group. -/
+/-- The orthogonal reference subgroups at the primes outside {lean}`S` are open, which makes the
+orthogonal group away from {lean}`S` a topological group. -/
 instance factIsOpenOrthogonalAway :
     Fact (∀ p : {p : Nat.Primes // p ∉ S},
       IsOpen (U.orthogonal p.val : Set (orthogonalGroup (Q.baseChange ℚ_[p.val])))) :=
   ⟨fun p ↦ U.isOpen_orthogonal p.val⟩
 
-/-- The special orthogonal reference subgroups at the primes outside `S` are open, which makes the
-special orthogonal group away from `S` a topological group. -/
+/-- The special orthogonal reference subgroups at the primes outside {lean}`S` are open, which makes
+the special orthogonal group away from {lean}`S` a topological group. -/
 instance factIsOpenSpecialOrthogonalAway :
     Fact (∀ p : {p : Nat.Primes // p ∉ S}, IsOpen (U.specialOrthogonal p.val :
       Set (specialOrthogonalGroup (Q.baseChange ℚ_[p.val])))) :=
   ⟨fun p ↦ U.isOpen_specialOrthogonal p.val⟩
 
-/-- The Spin reference subgroups at the primes outside `S` are open, which makes the Spin group
-away from `S` a topological group. -/
+/-- The Spin reference subgroups at the primes outside {lean}`S` are open, which makes the Spin
+group away from {lean}`S` a topological group. -/
 instance factIsOpenSpinAway :
     Fact (∀ p : {p : Nat.Primes // p ∉ S},
       IsOpen (U.spin p.val : Set (spinGroup (Q.baseChange ℚ_[p.val])))) :=
@@ -212,8 +233,9 @@ instance factIsOpenSpinAway :
 
 /-! ### The componentwise projections -/
 
-/-- The componentwise projection `Spin(V)(𝔸^S) → SO(V)(𝔸^S)`, assembled from the local Spin
-projections at the primes outside `S`. -/
+/-- The componentwise projection
+$`\operatorname{Spin}(V)(\mathbb{A}^S) \to \operatorname{SO}(V)(\mathbb{A}^S)`, assembled from the
+local Spin projections at the primes outside {lean}`S`. -/
 def awayAdelicSpinToSpecialOrthogonal :
     U.awayAdelicSpin S →* U.awayAdelicSpecialOrthogonal S :=
   restrictedProductMapOfForall (fun p : {p : Nat.Primes // p ∉ S} ↦ U.spin p.val)
@@ -221,7 +243,8 @@ def awayAdelicSpinToSpecialOrthogonal :
     (fun p ↦ CliffordAlgebra.spinToSpecialOrthogonal (Q.baseChange ℚ_[p.val]))
     fun p ↦ U.mapsTo_specialOrthogonal p.val
 
-/-- The Spin projection away from `S` is the local Spin projection at every prime outside `S`. -/
+/-- The Spin projection away from {lean}`S` is the local Spin projection at every prime outside
+{lean}`S`. -/
 @[simp]
 theorem awayAdelicSpinToSpecialOrthogonal_apply (x : U.awayAdelicSpin S)
     (p : {p : Nat.Primes // p ∉ S}) :
@@ -229,14 +252,15 @@ theorem awayAdelicSpinToSpecialOrthogonal_apply (x : U.awayAdelicSpin S)
       CliffordAlgebra.spinToSpecialOrthogonal (Q.baseChange ℚ_[p.val]) (x p) :=
   restrictedProductMapOfForall_apply _ _ _ _ x p
 
-/-- The Spin projection away from `S` is continuous. -/
+/-- The Spin projection away from {lean}`S` is continuous. -/
 theorem continuous_awayAdelicSpinToSpecialOrthogonal [FiniteDimensional ℚ V] :
     Continuous (U.awayAdelicSpinToSpecialOrthogonal S) :=
   continuous_restrictedProductMapOfForall _ _ _ _ fun p : {p : Nat.Primes // p ∉ S} ↦
     CliffordAlgebra.continuous_spinToSpecialOrthogonal (Q.baseChange ℚ_[p.val])
 
-/-- The componentwise inclusion `SO(V)(𝔸^S) → O(V)(𝔸^S)`. It is well defined because the special
-orthogonal reference subgroups are the preimages of the orthogonal ones. -/
+/-- The componentwise inclusion $`\operatorname{SO}(V)(\mathbb{A}^S) \to O(V)(\mathbb{A}^S)`. It is
+well defined because the special orthogonal reference subgroups are the preimages of the orthogonal
+ones. -/
 def awayAdelicSpecialOrthogonalToOrthogonal :
     U.awayAdelicSpecialOrthogonal S →* U.awayAdelicOrthogonal S :=
   restrictedProductMapOfForall (fun p : {p : Nat.Primes // p ∉ S} ↦ U.specialOrthogonal p.val)
@@ -244,8 +268,8 @@ def awayAdelicSpecialOrthogonalToOrthogonal :
     (fun p ↦ specialOrthogonalToOrthogonal (Q.baseChange ℚ_[p.val]))
     fun p _ hg ↦ (U.mem_specialOrthogonal_iff p.val _).mp hg
 
-/-- The inclusion of `SO` into `O` away from `S` is the local inclusion at every prime outside
-`S`. -/
+/-- The inclusion of $`\operatorname{SO}` into $`O` away from {lean}`S` is the local inclusion at
+every prime outside {lean}`S`. -/
 @[simp]
 theorem awayAdelicSpecialOrthogonalToOrthogonal_apply (x : U.awayAdelicSpecialOrthogonal S)
     (p : {p : Nat.Primes // p ∉ S}) :
@@ -253,13 +277,13 @@ theorem awayAdelicSpecialOrthogonalToOrthogonal_apply (x : U.awayAdelicSpecialOr
       specialOrthogonalToOrthogonal (Q.baseChange ℚ_[p.val]) (x p) :=
   restrictedProductMapOfForall_apply _ _ _ _ x p
 
-/-- The inclusion of `SO` into `O` away from `S` is continuous. -/
+/-- The inclusion of $`\operatorname{SO}` into $`O` away from {lean}`S` is continuous. -/
 theorem continuous_awayAdelicSpecialOrthogonalToOrthogonal :
     Continuous (U.awayAdelicSpecialOrthogonalToOrthogonal S) :=
   continuous_restrictedProductMapOfForall _ _ _ _ fun p : {p : Nat.Primes // p ∉ S} ↦
     continuous_specialOrthogonalToOrthogonal (Q.baseChange ℚ_[p.val])
 
-/-- The empty-away comparison commutes with the projection from Spin to `SO`. -/
+/-- The empty-away comparison commutes with the projection from Spin to $`\operatorname{SO}`. -/
 @[simp]
 theorem awayAdelicSpecialOrthogonalEmptyEquiv_spinToSpecialOrthogonal
     (x : U.awayAdelicSpin ∅) :
@@ -268,7 +292,7 @@ theorem awayAdelicSpecialOrthogonalEmptyEquiv_spinToSpecialOrthogonal
   ext p
   simp
 
-/-- The empty-away comparison commutes with the inclusion from `SO` to `O`. -/
+/-- The empty-away comparison commutes with the inclusion from $`\operatorname{SO}` to $`O`. -/
 @[simp]
 theorem awayAdelicOrthogonalEmptyEquiv_specialOrthogonalToOrthogonal
     (x : U.awayAdelicSpecialOrthogonal ∅) :
@@ -279,7 +303,8 @@ theorem awayAdelicOrthogonalEmptyEquiv_specialOrthogonalToOrthogonal
 
 /-! ### Compatibility with the restrictions from the finite adeles -/
 
-/-- Restricting a finite adelic Spin point away from `S` commutes with projecting it to `SO`. -/
+/-- Restricting a finite adelic Spin point away from {lean}`S` commutes with projecting it to
+$`\operatorname{SO}`. -/
 @[simp]
 theorem awayAdelicSpinToSpecialOrthogonal_comp_restrictAway :
     (U.awayAdelicSpinToSpecialOrthogonal S).comp (restrictAway S U.spin) =
@@ -287,8 +312,8 @@ theorem awayAdelicSpinToSpecialOrthogonal_comp_restrictAway :
   ext x p
   simp
 
-/-- Restricting a finite adelic special orthogonal point away from `S` commutes with including it
-in `O`. -/
+/-- Restricting a finite adelic special orthogonal point away from {lean}`S` commutes with including
+it in $`O`. -/
 @[simp]
 theorem awayAdelicSpecialOrthogonalToOrthogonal_comp_restrictAway :
     (U.awayAdelicSpecialOrthogonalToOrthogonal S).comp (restrictAway S U.specialOrthogonal) =
@@ -296,9 +321,9 @@ theorem awayAdelicSpecialOrthogonalToOrthogonal_comp_restrictAway :
   ext x p
   simp
 
-/-! ### The image of `SO` and the kernel of the Spin projection -/
+/-! ### The image of $`\operatorname{SO}` and the kernel of the Spin projection -/
 
-/-- The inclusion of `SO` into `O` away from `S` is injective. -/
+/-- The inclusion of $`\operatorname{SO}` into $`O` away from {lean}`S` is injective. -/
 theorem awayAdelicSpecialOrthogonalToOrthogonal_injective :
     Function.Injective (U.awayAdelicSpecialOrthogonalToOrthogonal S) := by
   intro x y h
@@ -307,10 +332,10 @@ theorem awayAdelicSpecialOrthogonalToOrthogonal_injective :
   rw [← awayAdelicSpecialOrthogonalToOrthogonal_apply,
     ← awayAdelicSpecialOrthogonalToOrthogonal_apply, h]
 
-/-- An orthogonal point away from `S` comes from the special orthogonal group away from `S`
-exactly when each of its components has determinant one. As for the finite adelic groups, the
-derived reference subgroups make this exact: a proper local isometry in `U.orthogonal p` lies in
-`U.specialOrthogonal p`. -/
+/-- An orthogonal point away from {lean}`S` comes from the special orthogonal group away from
+{lean}`S` exactly when each of its components has determinant one. As for the finite adelic groups,
+the derived reference subgroups make this exact: a proper local isometry in {lean}`U.orthogonal` at
+$`p` lies in {lean}`U.specialOrthogonal` at $`p`. -/
 theorem mem_range_awayAdelicSpecialOrthogonalToOrthogonal_iff (x : U.awayAdelicOrthogonal S) :
     x ∈ (U.awayAdelicSpecialOrthogonalToOrthogonal S).range ↔
       ∀ p : {p : Nat.Primes // p ∉ S},
@@ -330,9 +355,9 @@ theorem mem_range_awayAdelicSpecialOrthogonalToOrthogonal_iff (x : U.awayAdelicO
     · ext p : 1
       exact (U.awayAdelicSpecialOrthogonalToOrthogonal_apply S _ p).trans (hy p)
 
-/-- For a nondegenerate form, a Spin point away from `S` projects to the
-identity of `SO(V)(𝔸^S)` exactly when each of its components is `1` or `-1` in the local Clifford
-algebra. -/
+/-- For a nondegenerate form, a Spin point away from {lean}`S` projects to the identity of
+$`\operatorname{SO}(V)(\mathbb{A}^S)` exactly when each of its components is $`1` or $`-1` in the
+local Clifford algebra. -/
 theorem mem_ker_awayAdelicSpinToSpecialOrthogonal_iff [FiniteDimensional ℚ V]
     (hQ : Q.Nondegenerate) (x : U.awayAdelicSpin S) :
     x ∈ (U.awayAdelicSpinToSpecialOrthogonal S).ker ↔
@@ -370,9 +395,9 @@ variable {W : Type*} [AddCommGroup W] [Module ℚ W] {Q' : QuadraticForm ℚ W}
   (e : ∀ p : {p : Nat.Primes // p ∉ S},
     (Q.baseChange ℚ_[p.val]).IsometryEquiv (Q'.baseChange ℚ_[p.val]))
 
-/-- The isomorphism of orthogonal groups away from `S` induced by local isometries at the primes
-outside `S` which carry the orthogonal reference subgroups onto one another at almost every such
-prime. -/
+/-- The isomorphism of orthogonal groups away from {lean}`S` induced by local isometries at the
+primes outside {lean}`S` which carry the orthogonal reference subgroups onto one another at almost
+every such prime. -/
 def awayAdelicOrthogonalCongr
     (he : ∀ᶠ p in cofinite, Set.BijOn (e p).orthogonalGroupCongr
       (U.orthogonal p.val) (U'.orthogonal p.val)) :
@@ -385,7 +410,8 @@ def awayAdelicOrthogonalCongr
     rw [(e p).orthogonalGroupCongr_symm]
     exact (e p).symm.continuous_orthogonalGroupCongr
 
-/-- Orthogonal transport away from `S` applies the local isometry at every prime outside `S`. -/
+/-- Orthogonal transport away from {lean}`S` applies the local isometry at every prime outside
+{lean}`S`. -/
 @[simp]
 theorem awayAdelicOrthogonalCongr_apply
     (he : ∀ᶠ p in cofinite, Set.BijOn (e p).orthogonalGroupCongr
@@ -394,7 +420,7 @@ theorem awayAdelicOrthogonalCongr_apply
     U.awayAdelicOrthogonalCongr S U' e he x p = (e p).orthogonalGroupCongr (x p) :=
   restrictedProductCongrRight_apply _ _ _ he x p
 
-/-- Inverse orthogonal transport away from `S` applies the inverse local isometries. -/
+/-- Inverse orthogonal transport away from {lean}`S` applies the inverse local isometries. -/
 @[simp]
 theorem awayAdelicOrthogonalCongr_symm_apply
     (he : ∀ᶠ p in cofinite, Set.BijOn (e p).orthogonalGroupCongr
@@ -403,9 +429,9 @@ theorem awayAdelicOrthogonalCongr_symm_apply
     (U.awayAdelicOrthogonalCongr S U' e he).symm y p = (e p).orthogonalGroupCongr.symm (y p) :=
   restrictedProductCongrRight_symm_apply _ _ _ he y p
 
-/-- The isomorphism of special orthogonal groups away from `S` induced by local isometries at
-the primes outside `S` which carry the special orthogonal reference subgroups onto one another at
-almost every such prime. -/
+/-- The isomorphism of special orthogonal groups away from {lean}`S` induced by local isometries at
+the primes outside {lean}`S` which carry the special orthogonal reference subgroups onto one another
+at almost every such prime. -/
 def awayAdelicSpecialOrthogonalCongr
     (hso : ∀ᶠ p in cofinite, Set.BijOn (e p).specialOrthogonalGroupCongr
       (U.specialOrthogonal p.val) (U'.specialOrthogonal p.val)) :
@@ -419,8 +445,8 @@ def awayAdelicSpecialOrthogonalCongr
     rw [(e p).specialOrthogonalGroupCongr_symm]
     exact (e p).symm.continuous_specialOrthogonalGroupCongr
 
-/-- Special orthogonal transport away from `S` applies the local isometry at every prime outside
-`S`. -/
+/-- Special orthogonal transport away from {lean}`S` applies the local isometry at every prime
+outside {lean}`S`. -/
 @[simp]
 theorem awayAdelicSpecialOrthogonalCongr_apply
     (hso : ∀ᶠ p in cofinite, Set.BijOn (e p).specialOrthogonalGroupCongr
@@ -430,7 +456,8 @@ theorem awayAdelicSpecialOrthogonalCongr_apply
       (e p).specialOrthogonalGroupCongr (x p) :=
   restrictedProductCongrRight_apply _ _ _ hso x p
 
-/-- Inverse special orthogonal transport away from `S` applies the inverse local isometries. -/
+/-- Inverse special orthogonal transport away from {lean}`S` applies the inverse local isometries.
+-/
 @[simp]
 theorem awayAdelicSpecialOrthogonalCongr_symm_apply
     (hso : ∀ᶠ p in cofinite, Set.BijOn (e p).specialOrthogonalGroupCongr
@@ -440,8 +467,8 @@ theorem awayAdelicSpecialOrthogonalCongr_symm_apply
       (e p).specialOrthogonalGroupCongr.symm (y p) :=
   restrictedProductCongrRight_symm_apply _ _ _ hso y p
 
-/-- The isomorphism of Spin groups away from `S` induced by local isometries at the primes
-outside `S` which carry the Spin reference subgroups onto one another at almost every such
+/-- The isomorphism of Spin groups away from {lean}`S` induced by local isometries at the primes
+outside {lean}`S` which carry the Spin reference subgroups onto one another at almost every such
 prime. -/
 def awayAdelicSpinCongr
     (hs : ∀ᶠ p in cofinite, Set.BijOn (e p).spinGroupEquiv (U.spin p.val) (U'.spin p.val)) :
@@ -454,7 +481,8 @@ def awayAdelicSpinCongr
     rw [(e p).spinGroupEquiv_symm]
     exact (e p).symm.continuous_spinGroupEquiv
 
-/-- Spin transport away from `S` applies the local isometry at every prime outside `S`. -/
+/-- Spin transport away from {lean}`S` applies the local isometry at every prime outside {lean}`S`.
+-/
 @[simp]
 theorem awayAdelicSpinCongr_apply
     (hs : ∀ᶠ p in cofinite, Set.BijOn (e p).spinGroupEquiv (U.spin p.val) (U'.spin p.val))
@@ -462,7 +490,7 @@ theorem awayAdelicSpinCongr_apply
     U.awayAdelicSpinCongr S U' e hs x p = (e p).spinGroupEquiv (x p) :=
   restrictedProductCongrRight_apply _ _ _ hs x p
 
-/-- Inverse Spin transport away from `S` applies the inverse local isometries. -/
+/-- Inverse Spin transport away from {lean}`S` applies the inverse local isometries. -/
 @[simp]
 theorem awayAdelicSpinCongr_symm_apply
     (hs : ∀ᶠ p in cofinite, Set.BijOn (e p).spinGroupEquiv (U.spin p.val) (U'.spin p.val))
@@ -470,7 +498,7 @@ theorem awayAdelicSpinCongr_symm_apply
     (U.awayAdelicSpinCongr S U' e hs).symm y p = (e p).spinGroupEquiv.symm (y p) :=
   restrictedProductCongrRight_symm_apply _ _ _ hs y p
 
-/-- Transport away from `S` intertwines the Spin projections away from `S`. -/
+/-- Transport away from {lean}`S` intertwines the Spin projections away from {lean}`S`. -/
 theorem awayAdelicSpecialOrthogonalCongr_comp_awayAdelicSpinToSpecialOrthogonal
     (hs : ∀ᶠ p in cofinite, Set.BijOn (e p).spinGroupEquiv (U.spin p.val) (U'.spin p.val))
     (hso : ∀ᶠ p in cofinite, Set.BijOn (e p).specialOrthogonalGroupCongr
@@ -483,7 +511,8 @@ theorem awayAdelicSpecialOrthogonalCongr_comp_awayAdelicSpinToSpecialOrthogonal
   ext x p : 2
   simp
 
-/-- Transport away from `S` intertwines the inclusions of `SO` into `O` away from `S`. -/
+/-- Transport away from {lean}`S` intertwines the inclusions of $`\operatorname{SO}` into $`O` away
+from {lean}`S`. -/
 theorem awayAdelicSpecialOrthogonalToOrthogonal_comp_awayAdelicSpecialOrthogonalCongr
     (he : ∀ᶠ p in cofinite, Set.BijOn (e p).orthogonalGroupCongr
       (U.orthogonal p.val) (U'.orthogonal p.val))
@@ -510,8 +539,8 @@ variable {W : Type*} [AddCommGroup W] [Module ℚ W] {Q' : QuadraticForm ℚ W}
   (U' : OrthogonalCompactOpens Q')
   (e : ∀ p : Nat.Primes, (Q.baseChange ℚ_[p]).IsometryEquiv (Q'.baseChange ℚ_[p]))
 
-/-- Restricting away from `S` turns finite adelic orthogonal transport into orthogonal transport
-away from `S`. -/
+/-- Restricting away from {lean}`S` turns finite adelic orthogonal transport into orthogonal
+transport away from {lean}`S`. -/
 @[simp]
 theorem awayAdelicOrthogonalCongr_comp_restrictAway
     (he : ∀ᶠ p in cofinite, Set.BijOn (e p).orthogonalGroupCongr
@@ -527,8 +556,8 @@ theorem awayAdelicOrthogonalCongr_comp_restrictAway
   ext x p : 2
   simp
 
-/-- Restricting away from `S` turns finite adelic special orthogonal transport into special
-orthogonal transport away from `S`. -/
+/-- Restricting away from {lean}`S` turns finite adelic special orthogonal transport into special
+orthogonal transport away from {lean}`S`. -/
 @[simp]
 theorem awayAdelicSpecialOrthogonalCongr_comp_restrictAway
     (hso : ∀ᶠ p in cofinite, Set.BijOn (e p).specialOrthogonalGroupCongr
@@ -544,8 +573,8 @@ theorem awayAdelicSpecialOrthogonalCongr_comp_restrictAway
   ext x p : 2
   simp
 
-/-- Restricting away from `S` turns finite adelic Spin transport into Spin transport away from
-`S`. -/
+/-- Restricting away from {lean}`S` turns finite adelic Spin transport into Spin transport away from
+{lean}`S`. -/
 @[simp]
 theorem awayAdelicSpinCongr_comp_restrictAway
     (hs : ∀ᶠ p in cofinite, Set.BijOn (e p).spinGroupEquiv (U.spin p) (U'.spin p)) :

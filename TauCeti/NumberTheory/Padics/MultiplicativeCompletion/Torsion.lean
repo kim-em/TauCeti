@@ -9,42 +9,46 @@ public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Basic
 public import TauCeti.NumberTheory.LocalField.RootsOfUnity.Basic
 public import TauCeti.Algebra.Module.Torsion.PrimaryComponent
 import TauCeti.NumberTheory.Padics.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion in the p-adic completion of a multiplicative group
 
-For a prime `p` and a field `L`, this file computes the torsion of the completed multiplicative
-module `A(L) = lim_m Lˣ/(Lˣ)^(p^m)` of `TauCeti.padicCompletionUnits`: it is exactly the image
-of the `p`-power roots of unity of `L`. Every level `Lˣ/(Lˣ)^(p^m)` has exponent dividing `p^m`,
-so `A(L)` has no torsion prime to `p`; an element killed by `p^j` is, at every level, the class of
-a `p^j`-th root of unity, and since there are only finitely many of those a single root of unity
-represents it at all levels simultaneously.
+For a prime $`p` and a field $`L`, this file computes the torsion of the completed multiplicative
+module $`A(L) = \lim_m L^x/(L^x)^{p^m}` of {name}`TauCeti.padicCompletionUnits`: it is exactly the
+image of the $`p`-power roots of unity of $`L`. Every level $`L^x/(L^x)^{p^m}` has exponent dividing
+$`p^m`, so $`A(L)` has no torsion prime to $`p`; an element killed by $`p^j` is, at every level, the
+class of a $`p^j`-th root of unity, and since there are only finitely many of those a single root of
+unity represents it at all levels simultaneously.
 
-When the `p`-power roots of unity of `L` are finite (for instance when `L` is a finite extension
-of `ℚ_p`, by `TauCeti.finite_pPowerRootsOfUnity`), they embed into `A(L)`, so the torsion of
-`A(L)` is finite of order `q(L) = TauCeti.localRootOfUnityOrder`. Finally, the torsion of `A(L)`
-as a `ℤ_p`-module is the torsion of the underlying multiplicative group: being killed by a nonzero
-`p`-adic integer is being killed by a power of `p`.
+When the $`p`-power roots of unity of $`L` are finite (for instance when $`L` is a finite extension
+of $`\mathbb{Q}_p`, by {name}`TauCeti.finite_pPowerRootsOfUnity`), they embed into $`A(L)`, so the
+torsion of $`A(L)` is finite of order $`q(L)`, given by {name}`TauCeti.localRootOfUnityOrder`.
+Finally, the torsion of $`A(L)` as a $`\mathbb{Z}_p`-module is the torsion of the underlying
+multiplicative group: being killed by a nonzero $`p`-adic integer is being killed by a power of
+$`p`.
 
 ## Main results
 
-* `TauCeti.padicCompletionUnits_pow_eq_one_iff`: an element of `A(L)` is killed by `p^j` exactly
-  when it is the class of a `p^j`-th root of unity.
-* `TauCeti.torsion_padicCompletionUnits`: the torsion subgroup of `A(L)` is the image of
-  `TauCeti.pPowerRootsOfUnity p L`.
-* `TauCeti.padicCompletionUnitsOf_injOn_pPowerRootsOfUnity`: finitely many `p`-power roots of
-  unity embed into `A(L)`.
-* `TauCeti.natCard_torsion_padicCompletionUnits`: the torsion of `A(L)` has order `q(L)`.
-* `TauCeti.mem_torsion_padicCompletionUnits_iff`: the `ℤ_p`-torsion submodule of `A(L)` is the
-  additive form of its group torsion.
-* `TauCeti.mem_pPowerTorsion_padicCompletionUnits_iff`,
-  `TauCeti.natCard_pPowerTorsion_padicCompletionUnits`: the `p`-power torsion submodule of `A(L)`,
-  over any ring acting on it (such as `ℤ_p[Gal(L/K)]`), is the additive form of its group torsion,
-  of order `q(L)`.
+* {forward}`TauCeti.padicCompletionUnits_pow_eq_one_iff`: an element of $`A(L)` is killed by $`p^j`
+  exactly when it is the class of a $`p^j`-th root of unity.
+* {forward}`TauCeti.torsion_padicCompletionUnits`: the torsion subgroup of $`A(L)` is the image of
+  {name}`TauCeti.pPowerRootsOfUnity` applied to $`p` and $`L`.
+* {forward}`TauCeti.padicCompletionUnitsOf_injOn_pPowerRootsOfUnity`: finitely many $`p`-power roots
+  of unity embed into $`A(L)`.
+* {forward}`TauCeti.natCard_torsion_padicCompletionUnits`: the torsion of $`A(L)` has order $`q(L)`.
+* {forward}`TauCeti.mem_torsion_padicCompletionUnits_iff`: the $`\mathbb{Z}_p`-torsion submodule of
+  $`A(L)` is the additive form of its group torsion.
+* {forward}`TauCeti.mem_pPowerTorsion_padicCompletionUnits_iff`,
+  {forward}`TauCeti.natCard_pPowerTorsion_padicCompletionUnits`: the $`p`-power torsion submodule of
+  $`A(L)`, over any ring acting on it (such as $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`), is the
+  additive form of its group torsion, of order $`q(L)`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, §VII.4.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, §VII.4.
 -/
 
 public section
@@ -66,7 +70,7 @@ private theorem mk_eq_padicCompletionUnits_apply_of_le (x : ↑(padicCompletionU
     rw [← padicCompletionTransition_mk p L l u, hu]
     exact (mem_padicCompletionUnits_iff p L x.val).mp x.property l
 
-/-- An element of `A(L)` killed by a natural number prime to `p` is trivial. -/
+/-- An element of $`A(L)` killed by a natural number prime to {lean}`p` is trivial. -/
 private theorem eq_one_of_pow_eq_one_of_coprime (x : ↑(padicCompletionUnits p L)) {n : ℕ}
     (hn : n.Coprime p) (hx : x ^ n = 1) : x = 1 := by
   apply Subtype.ext
@@ -78,8 +82,8 @@ private theorem eq_one_of_pow_eq_one_of_coprime (x : ↑(padicCompletionUnits p 
 
 variable [Fact p.Prime]
 
-/-- An element of `A(L)` is killed by `p^j` exactly when it is the class of a `p^j`-th root of
-unity of `L`. -/
+/-- An element of $`A(L)` is killed by $`p^j` exactly when it is the class of a $`p^j`-th root of
+unity of {lean}`L`. -/
 theorem padicCompletionUnits_pow_eq_one_iff (x : ↑(padicCompletionUnits p L)) (j : ℕ) :
     x ^ p ^ j = 1 ↔ x ∈ (rootsOfUnity (p ^ j) L).map (padicCompletionUnitsOf p L) := by
   constructor
@@ -115,7 +119,8 @@ theorem padicCompletionUnits_pow_eq_one_iff (x : ↑(padicCompletionUnits p L)) 
   · rintro ⟨ζ, hζ, rfl⟩
     rw [← map_pow, (mem_rootsOfUnity _ _).mp hζ, map_one]
 
-/-- The torsion subgroup of `A(L)` is the image of the `p`-power roots of unity of `L`. -/
+/-- The torsion subgroup of $`A(L)` is the image of the {lean}`p`-power roots of unity of {lean}`L`.
+-/
 theorem torsion_padicCompletionUnits :
     CommGroup.torsion ↑(padicCompletionUnits p L) =
       (pPowerRootsOfUnity p L).map (padicCompletionUnitsOf p L) := by
@@ -134,8 +139,8 @@ theorem torsion_padicCompletionUnits :
     exact isOfFinOrder_iff_pow_eq_one.mpr
       ⟨p ^ a, pow_pos hp.pos a, by rw [← map_pow, ha, map_one]⟩
 
-/-- When `L` has only finitely many `p`-power roots of unity, they map injectively to `A(L)`:
-a `p`-power root of unity that is a `p^m`-th power for every `m` is trivial. -/
+/-- When {lean}`L` has only finitely many {lean}`p`-power roots of unity, they map injectively to
+$`A(L)`: a {lean}`p`-power root of unity that is a $`p^m`-th power for every $`m` is trivial. -/
 theorem padicCompletionUnitsOf_injOn_pPowerRootsOfUnity (h : Finite (pPowerRootsOfUnity p L)) :
     Set.InjOn (padicCompletionUnitsOf p L) (pPowerRootsOfUnity p L) := by
   intro ζ hζ ξ hξ he
@@ -153,8 +158,8 @@ theorem padicCompletionUnitsOf_injOn_pPowerRootsOfUnity (h : Finite (pPowerRoots
   rw [hvT] at hv
   exact mul_inv_eq_one.mp hv.symm
 
-/-- When `L` has only finitely many `p`-power roots of unity, the torsion of `A(L)` has order
-`q(L)`, the order of the group of `p`-power roots of unity of `L`. -/
+/-- When {lean}`L` has only finitely many {lean}`p`-power roots of unity, the torsion of $`A(L)` has
+order $`q(L)`, the order of the group of {lean}`p`-power roots of unity of {lean}`L`. -/
 theorem natCard_torsion_padicCompletionUnits (h : Finite (pPowerRootsOfUnity p L)) :
     Nat.card (CommGroup.torsion ↑(padicCompletionUnits p L)) = localRootOfUnityOrder p L h := by
   rw [torsion_padicCompletionUnits, localRootOfUnityOrder_def, ← SetLike.coe_sort_coe,
@@ -162,23 +167,25 @@ theorem natCard_torsion_padicCompletionUnits (h : Finite (pPowerRootsOfUnity p L
     Nat.card_image_of_injOn (padicCompletionUnitsOf_injOn_pPowerRootsOfUnity p L h),
     SetLike.coe_sort_coe]
 
-/-- When `L` has only finitely many `p`-power roots of unity, the torsion of `A(L)` is finite. -/
+/-- When {lean}`L` has only finitely many {lean}`p`-power roots of unity, the torsion of $`A(L)` is
+finite. -/
 theorem finite_torsion_padicCompletionUnits (h : Finite (pPowerRootsOfUnity p L)) :
     Finite (CommGroup.torsion ↑(padicCompletionUnits p L)) :=
   Nat.finite_of_card_ne_zero <| by
     rw [natCard_torsion_padicCompletionUnits p L h]
     exact (localRootOfUnityOrder_pos p L h).ne'
 
-/-- The `ℤ_p`-torsion submodule of `A(L)` is the additive form of its group torsion: an element
-is killed by a nonzero `p`-adic integer exactly when it has finite multiplicative order. -/
+/-- The $`\mathbb{Z}_p`-torsion submodule of $`A(L)` is the additive form of its group torsion: an
+element is killed by a nonzero {lean}`p`-adic integer exactly when it has finite multiplicative
+order. -/
 theorem mem_torsion_padicCompletionUnits_iff (x : Additive ↑(padicCompletionUnits p L)) :
     x ∈ Submodule.torsion ℤ_[p] (Additive ↑(padicCompletionUnits p L)) ↔
       x.toMul ∈ CommGroup.torsion ↑(padicCompletionUnits p L) := by
   rw [← Submodule.mem_toAddSubgroup, Submodule.torsion_padicInt, AddCommGroup.mem_torsion,
     CommGroup.mem_torsion, ← isOfFinAddOrder_ofMul_iff, ofMul_toMul]
 
-/-- The `p`-power torsion of `A(L)`, as a submodule over any ring acting on it, is the additive
-form of its group torsion: every element of finite order has `p`-power order. -/
+/-- The {lean}`p`-power torsion of $`A(L)`, as a submodule over any ring acting on it, is the
+additive form of its group torsion: every element of finite order has {lean}`p`-power order. -/
 theorem mem_pPowerTorsion_padicCompletionUnits_iff {A : Type*} [Semiring A]
     [Module A (Additive ↑(padicCompletionUnits p L))] (x : Additive ↑(padicCompletionUnits p L)) :
     x ∈ pPowerTorsion p A (Additive ↑(padicCompletionUnits p L)) ↔
@@ -196,8 +203,8 @@ theorem mem_pPowerTorsion_padicCompletionUnits_iff {A : Type*} [Semiring A]
     refine ⟨k, Additive.toMul.injective ?_⟩
     rw [toMul_nsmul, ← hζx, ← map_pow, hk, map_one, toMul_zero]
 
-/-- When `L` has only finitely many `p`-power roots of unity, the `p`-power torsion of `A(L)`, as a
-submodule over any ring acting on it, has order `q(L)`. -/
+/-- When {lean}`L` has only finitely many {lean}`p`-power roots of unity, the {lean}`p`-power
+torsion of $`A(L)`, as a submodule over any ring acting on it, has order $`q(L)`. -/
 theorem natCard_pPowerTorsion_padicCompletionUnits (A : Type*) [Semiring A]
     [Module A (Additive ↑(padicCompletionUnits p L))] (h : Finite (pPowerRootsOfUnity p L)) :
     Nat.card (pPowerTorsion p A (Additive ↑(padicCompletionUnits p L))) =

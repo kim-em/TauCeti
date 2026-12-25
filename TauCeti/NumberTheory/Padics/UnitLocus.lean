@@ -8,16 +8,18 @@ module
 public import TauCeti.NumberTheory.Padics.Division
 public import TauCeti.NumberTheory.Padics.PadicInt.Basic
 
+set_option doc.verso true
+
 /-!
 # The clopen unit locus of the p-adic integers
 
-The group `ℤ_pˣ` is homeomorphic, by its value map, to the clopen subset of units in `ℤ_p`.
-This identifies intrinsic test functions on the unit group with test functions on that clopen
-subset, so they can be extended by zero to `ℤ_p`.
+The group $`\mathbb{Z}_p^x` is homeomorphic, by its value map, to the clopen subset of units in
+$`\mathbb{Z}_p`. This identifies intrinsic test functions on the unit group with test functions on
+that clopen subset, so they can be extended by zero to $`\mathbb{Z}_p`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.5.3,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.5.3,
   Remark 3.31 and Corollary 3.32.
 -/
 

@@ -10,54 +10,61 @@ public import TauCeti.NumberTheory.Padics.Measure.Dilation
 public import TauCeti.NumberTheory.Padics.Measure.Moments
 public import TauCeti.RingTheory.PowerSeries.CyclotomicSeries
 import TauCeti.RingTheory.PowerSeries.SmoothingSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The smoothed Bernoulli measure of a `p`-adic unit
+# The smoothed Bernoulli measure of a $`p`-adic unit
 
-For a natural number `a` prime to `p`, the smoothed Bernoulli measure `μ_a` on `ℤ_p` is the
-integral measure whose Amice transform `∫ (1 + T) ^ x dμ_a` is the smoothing series `F_a`, the
-solution of `T f_a F_a = f_a - a` for `f_a = ((1 + T) ^ a - 1) / T`. Both series make sense for an
-arbitrary unit `u` of `ℤ_p`: the binomial series `(1 + T) ^ u` has integral coefficients
-`choose u n`, so `q_u = ((1 + T) ^ u - 1) / T` is a power series over `ℤ_p` with constant
-coefficient `u`, and the binomial smoothing series `F_u` with `T q_u F_u = q_u - u` is integral.
-This file defines the smoothed Bernoulli measure of a `p`-adic unit,
+For a natural number $`a` prime to $`p`, the smoothed Bernoulli measure $`\mu_a` on $`\mathbb{Z}_p`
+is the integral measure whose Amice transform $`\int (1 + T)^x \, d\mu_a` is the smoothing series
+$`F_a`, the solution of $`T f_a F_a = f_a - a` for $`f_a = ((1 + T)^a - 1) / T`. Both series make
+sense for an arbitrary unit $`u` of $`\mathbb{Z}_p`: the binomial series $`(1 + T)^u` has integral
+coefficients {tactic}`choose u n`, so $`q_u = ((1 + T)^u - 1) / T` is a power series over
+$`\mathbb{Z}_p` with constant coefficient $`u`, and the binomial smoothing series $`F_u` with
+$`T q_u F_u = q_u - u` is integral. This file defines the smoothed Bernoulli measure of a $`p`-adic
+unit,
 
-`μ_u = padicSmoothedMeasure u`, the integral measure with Amice transform `F_u`,
+$`\mu_u = \operatorname{padicSmoothedMeasure}(u)`, the integral measure with Amice transform $`F_u`,
 
 and proves:
 
-* agreement with `μ_a` at natural units: the Amice transform of `μ_u` satisfies
-  `T f_a A = f_a - a` when `u = a`, which is the hypothesis of the moment, unit-restriction and
-  residue theorems for `μ_a`;
-* its mass: `2 μ_u(1) = u - 1`;
-* its moments: `μ_u(x ^ k) = (1 - u ^ (k + 1)) B_(k+1) / (k + 1)` in `ℚ_p`, with `B₁ = -1/2`;
-* the cocycle `μ_(u v) = μ_u + u σ_u μ_v`, where `σ_u` is pushforward by multiplication by `u`;
-* the values `μ_1 = 0` and `μ_(-1) = -δ_0`.
+* agreement with $`\mu_a` at natural units: the Amice transform of $`\mu_u` satisfies
+  $`T f_a A = f_a - a` when $`u = a`, which is the hypothesis of the moment, unit-restriction and
+  residue theorems for $`\mu_a`;
+* its mass: $`2 \mu_u(1) = u - 1`;
+* its moments: $`\mu_u(x^k) = (1 - u^{k + 1}) B_{k+1} / (k + 1)` in $`\mathbb{Q}_p`, with
+  $`B_1 = -1/2`;
+* the cocycle $`\mu_{u v} = \mu_u + u \sigma_u \mu_v`, where $`\sigma_u` is pushforward by
+  multiplication by $`u`;
+* the values $`\mu_1 = 0` and $`\mu_{-1} = -\delta_0`.
 
-The cocycle comes from the formal identity `F_(u v) = F_u + u F_v((1 + T) ^ u - 1)`
-(`PowerSeries.binomialSmoothingSeries_mul`) and the action of `σ_u` on Amice transforms by the
-substitution `T ↦ (1 + T) ^ u - 1` (`AbstractMeasure.amiceTransform_map_mulLeft`). The scalar `u`
-is essential: on moments, `σ_u` multiplies `μ_v(x ^ k)` by `u ^ k`, and the cocycle reads
-`(1 - (u v) ^ (k + 1)) = (1 - u ^ (k + 1)) + u ^ (k + 1) (1 - v ^ (k + 1))` after removing the
-common Bernoulli factor.
+The cocycle comes from the formal identity $`F_{u v} = F_u + u F_v((1 + T)^u - 1)`
+({name}`PowerSeries.binomialSmoothingSeries_mul`) and the action of $`\sigma_u` on Amice transforms
+by the substitution $`T \mapsto (1 + T)^u - 1` ({name}`AbstractMeasure.amiceTransform_map_mulLeft`).
+The scalar $`u` is essential: on moments, $`\sigma_u` multiplies $`\mu_v(x^k)` by $`u^k`, and the
+cocycle reads $`(1 - (u v)^{k + 1}) = (1 - u^{k + 1}) + u^{k + 1} (1 - v^{k + 1})` after removing
+the common Bernoulli factor.
 
 ## Main definitions
 
-* `Units.padicSmoothedMeasure u`: the smoothed Bernoulli measure of `u ∈ ℤ_pˣ`.
+* {forward}`Units.padicSmoothedMeasure` $`u`: the smoothed Bernoulli measure of
+  $`u \in \mathbb{Z}_p^x`.
 
 ## Main results
 
-* `Units.eq_padicSmoothedMeasure_iff`: `μ_u` is the unique integral measure whose Amice
-  transform `A` satisfies `T q_u A = q_u - u`.
-* `Units.X_mul_cyclotomicSeries_mul_amiceTransform_padicSmoothedMeasure`: agreement with
+* {forward}`Units.eq_padicSmoothedMeasure_iff`: $`\mu_u` is the unique integral measure whose Amice
+  transform $`A` satisfies $`T q_u A = q_u - u`.
+* {forward}`Units.X_mul_cyclotomicSeries_mul_amiceTransform_padicSmoothedMeasure`: agreement with
   the natural-parameter smoothing equation.
-* `Units.two_mul_padicSmoothedMeasure_apply_one`: the mass `(u - 1) / 2`.
-* `Units.ordinaryMoment_padicSmoothedMeasure`: the moments.
-* `Units.padicSmoothedMeasure_mul`: the cocycle `μ_(u v) = μ_u + u σ_u μ_v`.
+* {forward}`Units.two_mul_padicSmoothedMeasure_apply_one`: the mass $`(u - 1) / 2`.
+* {forward}`Units.ordinaryMoment_padicSmoothedMeasure`: the moments.
+* {forward}`Units.padicSmoothedMeasure_mul`: the cocycle $`\mu_{u v} = \mu_u + u \sigma_u \mu_v`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Essential Number
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Essential Number
   Theory 4 (2025), Proposition 4.4, Definition 4.5, Proposition 4.6 and §4.3.
 -/
 
@@ -72,23 +79,24 @@ namespace Units
 
 open AbstractMeasure TauCeti
 
-/-- The **smoothed Bernoulli measure of a `p`-adic unit** `u`: the integral measure `μ_u` on `ℤ_p`
-whose Amice transform is the binomial smoothing series `F_u`, the solution of `T q_u F_u = q_u - u`
-for `q_u = ((1 + T) ^ u - 1) / T` (`Units.eq_padicSmoothedMeasure_iff`). At a natural
-unit `a` it is the smoothed Bernoulli measure `μ_a` with Amice transform `F_a`
-(`Units.X_mul_cyclotomicSeries_mul_amiceTransform_padicSmoothedMeasure`). -/
+/-- The *smoothed Bernoulli measure of a {lean}`p`-adic unit* {lean}`u`: the integral measure
+$`\mu_u` on $`\mathbb{Z}_p` whose Amice transform is the binomial smoothing series $`F_u`, the
+solution of $`T q_u F_u = q_u - u` for $`q_u = ((1 + T)^u - 1) / T`
+({forward}`Units.eq_padicSmoothedMeasure_iff`). At a natural unit $`a` it is the smoothed Bernoulli
+measure $`\mu_a` with Amice transform $`F_a`
+({forward}`Units.X_mul_cyclotomicSeries_mul_amiceTransform_padicSmoothedMeasure`). -/
 def padicSmoothedMeasure (u : ℤ_[p]ˣ) : D(ℤ_[p], ℤ_[p]) :=
   invTransform (binomialSmoothingSeries (u : ℤ_[p]) (by simp))
 
-/-- The Amice transform of `μ_u` is the binomial smoothing series `F_u`. -/
+/-- The Amice transform of $`\mu_u` is the binomial smoothing series $`F_u`. -/
 @[simp]
 theorem amiceTransform_padicSmoothedMeasure (u : ℤ_[p]ˣ) :
     (padicSmoothedMeasure u).amiceTransform =
       binomialSmoothingSeries (u : ℤ_[p]) (by simp) :=
   amiceTransform_invTransform _
 
-/-- **Characterization of `μ_u`**: an integral measure on `ℤ_p` is the smoothed Bernoulli measure
-of `u` if and only if its Amice transform `A` satisfies `T q_u A = q_u - u`. -/
+/-- *Characterization of $`\mu_u`*: an integral measure on $`\mathbb{Z}_p` is the smoothed Bernoulli
+measure of {lean}`u` if and only if its Amice transform $`A` satisfies $`T q_u A = q_u - u`. -/
 theorem eq_padicSmoothedMeasure_iff {u : ℤ_[p]ˣ} {μ : D(ℤ_[p], ℤ_[p])} :
     μ = padicSmoothedMeasure u ↔
       X * binomialCyclotomicSeries ℤ_[p] (u : ℤ_[p]) * μ.amiceTransform =
@@ -96,8 +104,9 @@ theorem eq_padicSmoothedMeasure_iff {u : ℤ_[p]ˣ} {μ : D(ℤ_[p], ℤ_[p])} :
   rw [← injective_amiceTransform.eq_iff, amiceTransform_padicSmoothedMeasure,
     eq_binomialSmoothingSeries_iff, Algebra.algebraMap_self, RingHom.id_apply]
 
-/-- **Agreement at natural units**: if `u` is the natural number `a`, the Amice transform `A` of
-`μ_u` satisfies `T f_a A = f_a - a`, so `μ_u` is the smoothed Bernoulli measure `μ_a`. -/
+/-- *Agreement at natural units*: if {lean}`u` is the natural number {lean}`a`, the Amice transform
+$`A` of $`\mu_u` satisfies $`T f_a A = f_a - a`, so $`\mu_u` is the smoothed Bernoulli measure
+$`\mu_a`. -/
 theorem X_mul_cyclotomicSeries_mul_amiceTransform_padicSmoothedMeasure {u : ℤ_[p]ˣ} {a : ℕ}
     (hu : (u : ℤ_[p]) = a) :
     X * cyclotomicSeries a * (padicSmoothedMeasure u).amiceTransform =
@@ -105,15 +114,16 @@ theorem X_mul_cyclotomicSeries_mul_amiceTransform_padicSmoothedMeasure {u : ℤ_
   have h := eq_padicSmoothedMeasure_iff.1 (rfl : padicSmoothedMeasure u = _)
   rwa [hu, binomialCyclotomicSeries_natCast] at h
 
-/-- The mass of the smoothed Bernoulli measure of `u` is `(u - 1) / 2`: `2 μ_u(1) = u - 1`, with
-no division by `2`. -/
+/-- The mass of the smoothed Bernoulli measure of {lean}`u` is $`(u - 1) / 2`:
+$`2 \mu_u(1) = u - 1`, with no division by $`2`. -/
 theorem two_mul_padicSmoothedMeasure_apply_one (u : ℤ_[p]ˣ) :
     2 * padicSmoothedMeasure u 1 = u - 1 := by
   rw [← constantCoeff_amiceTransform, amiceTransform_padicSmoothedMeasure,
     two_mul_constantCoeff_binomialSmoothingSeries, Algebra.algebraMap_self, RingHom.id_apply]
 
-/-- **Moments of the smoothed Bernoulli measure of a `p`-adic unit**: in `ℚ_p`,
-`μ_u(x ^ k) = (1 - u ^ (k + 1)) B_(k+1) / (k + 1)`, with Mathlib's `bernoulli` (so `B₁ = -1/2`). -/
+/-- *Moments of the smoothed Bernoulli measure of a {lean}`p`-adic unit*: in $`\mathbb{Q}_p`,
+$`\mu_u(x^k) = (1 - u^{k + 1}) B_{k+1} / (k + 1)`, with Mathlib's {name}`bernoulli` (so
+$`B_1 = -1/2`). -/
 theorem ordinaryMoment_padicSmoothedMeasure (u : ℤ_[p]ˣ) (k : ℕ) :
     (padicSmoothedMeasure u (ContinuousMap.id ℤ_[p] ^ k) : ℚ_[p]) =
       (1 - ((u : ℤ_[p]) : ℚ_[p]) ^ (k + 1)) * ((bernoulli (k + 1) / (k + 1) : ℚ) : ℚ_[p]) := by
@@ -128,16 +138,16 @@ theorem padicSmoothedMeasure_one : padicSmoothedMeasure (1 : ℤ_[p]ˣ) = 0 := b
   rw [eq_comm, eq_padicSmoothedMeasure_iff]
   simp
 
-/-- At the unit `-1` the smoothed Bernoulli measure is `-δ_0`: its Amice transform is the constant
-`F_(-1) = -1`. -/
+/-- At the unit $`-1` the smoothed Bernoulli measure is $`-\delta_0`: its Amice transform is the
+constant $`F_{-1} = -1`. -/
 @[simp]
 theorem padicSmoothedMeasure_neg_one : padicSmoothedMeasure (-1 : ℤ_[p]ˣ) = -dirac ℤ_[p] 0 := by
   refine injective_amiceTransform ?_
   rw [amiceTransform_padicSmoothedMeasure, map_neg, amiceTransform_dirac, binomialSeries_zero]
   simp
 
-/-- **The cocycle of the smoothed Bernoulli measures**: `μ_(u v) = μ_u + u σ_u μ_v`, where `σ_u`
-is the pushforward by multiplication by `u`. -/
+/-- *The cocycle of the smoothed Bernoulli measures*: $`\mu_{u v} = \mu_u + u \sigma_u \mu_v`, where
+$`\sigma_u` is the pushforward by multiplication by {lean}`u`. -/
 theorem padicSmoothedMeasure_mul (u v : ℤ_[p]ˣ) :
     padicSmoothedMeasure (u * v) = padicSmoothedMeasure u +
       (u : ℤ_[p]) •

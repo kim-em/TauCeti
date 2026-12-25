@@ -18,130 +18,156 @@ import TauCeti.Data.ZMod.Cast
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Curry
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Analytic stages on `ℤ_p` and their evaluation
+# Analytic stages on $`\mathbb{Z}_p` and their evaluation
 
-For `h : ℕ`, the residue classes `a ∈ ZMod (p ^ h)` cut `ℤ_p` into the discs `a + pʰℤ_p`, where
-`a` is represented by its natural representative `a.val < pʰ`. On the disc of `a` the coordinate
-`w = (x - a) / pʰ` runs through `ℤ_p`, and a function analytic on each of these discs is a family
-of power series `∑ₙ c(a, n) wⁿ` whose coefficients tend to zero. With coefficients in a complete
-ultrametric normed `ℤ_p`-module `E`, these coefficient families make up the analytic stage
+For $`h : \mathbb{N}`, the residue classes $`a` in {forward_lean}`ZMod (p ^ h)` cut $`\mathbb{Z}_p`
+into the discs $`a + p^h\mathbb{Z}_p`, where $`a` is represented by its natural representative
+$`\operatorname{val}(a) < p^h`. On the disc of $`a` the coordinate $`w = (x - a) / p^h` runs through
+$`\mathbb{Z}_p`, and a function analytic on each of these discs is a family of power series
+$`\sum_n c(a, n) w^n` whose coefficients tend to zero. With coefficients in a complete ultrametric
+normed $`\mathbb{Z}_p`-module $`E`, these coefficient families make up the analytic stage
 
-`LA_h(E) = C₀(ZMod (pʰ) × ℕ, E)`,
+$`\operatorname{LA}_h(E) = C_0(\operatorname{ZMod}(p^h) \times \mathbb{N}, E)`,
 
 normed by the largest coefficient (the maximum of the Gauss norms on the discs). Its elements are
 coefficient vectors, kept distinct from the functions they define: evaluation need not be
-injective when `E` has `p`-torsion. If multiplication by `p` on `E` is injective, evaluation
-is injective: values at powers of `p` in each normalized disc coordinate determine all
+injective when $`E` has $`p`-torsion. If multiplication by $`p` on $`E` is injective, evaluation
+is injective: values at powers of $`p` in each normalized disc coordinate determine all
 coefficients by cancellation and a vanishing tail estimate.
 
-Evaluation `TauCeti.AnalyticStage.eval` sends a coefficient vector to the continuous function
-`x ↦ ∑ₙ wⁿ • c(a, n)`. It is linear over every scalar ring acting on `E` compatibly with `ℤ_p`,
-and does not increase norms.
-It is built from `TauCeti.restrictedSeriesEval`, which evaluates a coefficient family
-`c : C₀(T × N, E)` on finitely many charts `T` against any family of continuous functions
-`m n : X → ℤ_p` on a compact space, as `(t, x) ↦ ∑ₙ m n x • c(t, n)`; here `m n = wⁿ` on `ℤ_p`.
+Evaluation {forward}`TauCeti.AnalyticStage.eval` sends a coefficient vector to the continuous
+function $`x \mapsto \sum_n w^n \cdot c(a, n)`. It is linear over every scalar ring acting on $`E`
+compatibly with $`\mathbb{Z}_p`, and does not increase norms. It is built from
+{forward}`TauCeti.restrictedSeriesEval`, which evaluates a coefficient family
+$`c : C_0(T \times N, E)` on finitely many charts $`T` against any family of continuous functions
+$`m n : X \to \mathbb{Z}_p` on a compact space, as $`(t, x) \mapsto \sum_n m(n)(x) \cdot c(t, n)`;
+here $`m n = w^n` on $`\mathbb{Z}_p`.
 
-Passing from level `h` to level `h + 1` subdivides each disc `a + pʰℤ_p` into the `p` discs of the
-classes `a' = a + pʰ b`, `0 ≤ b < p`, in `ZMod (p ^ (h + 1))`. On the smaller disc
-`w = b + p v`, so re-expanding in `v` gives the coefficients
+Passing from level $`h` to level $`h + 1` subdivides each disc $`a + p^h\mathbb{Z}_p` into the $`p`
+discs of the classes $`a' = a + p^h b`, $`0 \le b < p`, in {forward_lean}`ZMod (p ^ (h + 1))`. On
+the smaller disc $`w = b + p v`, so re-expanding in $`v` gives the coefficients
 
-`d(a', j) = ∑_{k ≥ j} (k choose j) b^(k - j) pʲ • c(a, k)`.
+$`d(a', j) = \sum_{k \ge j} \binom{k}{j} b^{k - j} p^j \cdot c(a, k)`.
 
-More generally, `TauCeti.AnalyticStage.reexpand s t c` is the coefficient sequence of
-`∑ₙ (s + t v)ⁿ • cₙ` in powers of `v`, for any `s t ∈ ℤ_p`. Re-expanding twice along affine
-substitutions is re-expanding once along their composite, so summing a re-expansion against the
-powers of `v` evaluates the original series at `s + t v`.
+More generally, {forward}`TauCeti.AnalyticStage.reexpand` applied to $`s`, $`t` and $`c` is the
+coefficient sequence of $`\sum_n (s + t v)^n \cdot c_n` in powers of $`v`, for any
+$`s t \in \mathbb{Z}_p`. Re-expanding twice along affine substitutions is re-expanding once along
+their composite, so summing a re-expansion against the powers of $`v` evaluates the original series
+at $`s + t v`.
 
-The transition `TauCeti.AnalyticStage.transition` is the re-expansion along `b + p v`. It does
-not increase norms and it is compatible with evaluation. Composing these adjacent transitions
-gives `transitionLE S hhk : LA_h(E) →L[S] LA_k(E)` for every `h ≤ k`. These maps form a directed
-system, do not increase norms, and preserve evaluation. No injectivity assumption is needed.
-When multiplication by `p` on `E` is injective, every transition is injective: reading the
-coefficients on the subdisc with the same centre recovers `p^j` times the original coefficient.
+The transition {forward}`TauCeti.AnalyticStage.transition` is the re-expansion along $`b + p v`. It
+does not increase norms and it is compatible with evaluation. Composing these adjacent transitions
+gives {forward}`TauCeti.AnalyticStage.transitionLE` applied to $`S` and hhk, a continuous
+$`S`-linear map from $`\operatorname{LA}_h(E)` to $`\operatorname{LA}_k(E)`, for every $`h \le k`.
+These maps form a directed system, do not increase norms, and preserve evaluation. No injectivity
+assumption is needed. When multiplication by $`p` on $`E` is injective, every transition is
+injective: reading the coefficients on the subdisc with the same centre recovers $`p^j` times the
+original coefficient.
 
-The coordinate projection `ZeroAtInftyContinuousMap.indicatorCLM` onto the discs of a set of
+The coordinate projection {name}`ZeroAtInftyContinuousMap.indicatorCLM` onto the discs of a set of
 classes evaluates to the product with the indicator of their union, and re-expansion only reads
 the coefficients on the disc containing a smaller disc, so it commutes with these projections.
 
-The product of two functions analytic on every disc `a + pʰℤ_p` is analytic on every such disc,
-with the Cauchy product of the two power series as coefficients:
-`(g • c)(a, n) = ∑_{i + j = n} g(a, i) • c(a, j)`. This is `TauCeti.AnalyticStage.smulLeft S g`,
-for a coefficient vector `g` with values in a normed ring `R` acting on `E`: a continuous linear
-map of norm at most `‖g‖` that evaluates to the pointwise product.
+The product of two functions analytic on every disc $`a + p^h\mathbb{Z}_p` is analytic on every such
+disc, with the Cauchy product of the two power series as coefficients:
+$`(g \cdot c)(a, n) = \sum_{i + j = n} g(a, i) \cdot c(a, j)`. This is
+{forward}`TauCeti.AnalyticStage.smulLeft` applied to $`S` and $`g`, for a coefficient vector $`g`
+with values in a normed ring $`R` acting on $`E`: a continuous linear map of norm at most $`\|g\|`
+that evaluates to the pointwise product.
 
-The disc decomposition itself is the homeomorphism `PadicInt.discHomeomorph` of
-`TauCeti.NumberTheory.Padics.Disc`, which sends `(a, w)` to `a.val + pʰ w`.
+The disc decomposition itself is the homeomorphism {name}`PadicInt.discHomeomorph` of
+{module}`TauCeti.NumberTheory.Padics.Disc`, which sends $`(a, w)` to
+$`\operatorname{val}(a) + p^h w`.
 
 ## Main definitions
 
-* `TauCeti.restrictedSeriesEval S m`: the evaluation `C₀(T × N, E) →L[S] C(T × X, E)` of
-  restricted series `∑ₙ m n • c(t, n)` on finitely many charts.
-* `TauCeti.AnalyticStage p h E`: the analytic stage `C₀(ZMod (pʰ) × ℕ, E)`.
-* `TauCeti.AnalyticStage.ofDiscs d hd`: the vector of `LA_h(E)` with null coefficient sequence
-  `d a` on the disc of each class `a`.
-* `TauCeti.AnalyticStage.eval S`: evaluation `LA_h(E) →L[S] C(ℤ_p, E)`.
-* `TauCeti.AnalyticStage.reexpand s t c`: the coefficients of `∑ₙ (s + t v)ⁿ • cₙ` in powers
-  of `v`.
-* `TauCeti.AnalyticStage.reexpandMap S σ s t`: the pullback `LA_h(E) →L[S] LA_k(E)` along a map
-  that is affine from each disc of level `k` into a disc of level `h`.
-* `TauCeti.AnalyticStage.transition S`: the re-expansion `LA_h(E) →L[S] LA_{h+1}(E)`.
-* `TauCeti.AnalyticStage.transitionLE S hhk`: re-expansion from level `h` to level `k` for `h ≤ k`.
-* `TauCeti.AnalyticStage.smulLeft S g`: multiplication by the coefficient vector `g` on
-  `LA_h(E)`, by Cauchy products on each disc.
+* {forward}`TauCeti.restrictedSeriesEval` applied to $`S` and $`m`: the evaluation a continuous
+  $`S`-linear map from $`C_0(T \times N, E)` to $`C(T \times X, E)` of restricted series
+  $`\sum_n m(n) \cdot c(t, n)` on finitely many charts.
+* {forward}`TauCeti.AnalyticStage` applied to $`p`, $`h` and $`E`: the analytic stage
+  $`C_0(\operatorname{ZMod}(p^h) \times \mathbb{N}, E)`.
+* {forward}`TauCeti.AnalyticStage.ofDiscs` applied to $`d` and its null-sequence hypothesis hd: the
+  vector of $`\operatorname{LA}_h(E)` with null coefficient sequence $`d(a)` on the disc of each
+  class $`a`.
+* {forward}`TauCeti.AnalyticStage.eval` applied to $`S`: evaluation a continuous $`S`-linear map
+  from $`\operatorname{LA}_h(E)` to $`C(\mathbb{Z}_p, E)`.
+* {forward}`TauCeti.AnalyticStage.reexpand` applied to $`s`, $`t` and $`c`: the coefficients of
+  $`\sum_n (s + t v)^n \cdot c_n` in powers of $`v`.
+* {forward}`TauCeti.AnalyticStage.reexpandMap` applied to $`S`, $`\sigma`, $`s` and $`t`: the
+  pullback a continuous $`S`-linear map from $`\operatorname{LA}_h(E)` to $`\operatorname{LA}_k(E)`
+  along a map that is affine from each disc of level $`k` into a disc of level $`h`.
+* {forward}`TauCeti.AnalyticStage.transition` applied to $`S`: the re-expansion a continuous
+  $`S`-linear map from $`\operatorname{LA}_h(E)` to $`\operatorname{LA}_{h+1}(E)`.
+* {forward}`TauCeti.AnalyticStage.transitionLE` applied to $`S` and the hypothesis hhk: re-expansion
+  from level $`h` to level $`k` for $`h \le k`.
+* {forward}`TauCeti.AnalyticStage.smulLeft` applied to $`S` and $`g`: multiplication by the
+  coefficient vector $`g` on $`\operatorname{LA}_h(E)`, by Cauchy products on each disc.
 
 ## Main results
 
-* `TauCeti.AnalyticStage.eval_natCast_val_add_mul`: on the disc of `a`, the evaluation of `c` is
-  `∑ₙ wⁿ • c(a, n)`; `TauCeti.AnalyticStage.eval_apply_zero` specializes to `0`, and
-  `TauCeti.AnalyticStage.eval_single` evaluates a single coordinate vector; at level `0`,
-  `TauCeti.AnalyticStage.hasSum_eval_zero` is the single power series `∑ₙ sⁿ • c(0, n)` on `ℤ_p`.
-* `TauCeti.AnalyticStage.norm_eval_le`, `TauCeti.AnalyticStage.opNorm_eval_le_one`: evaluation
-  does not increase norms.
-* `TauCeti.AnalyticStage.eval_compLeft`: evaluation commutes with uniformly bounded coefficient maps
-  compatible with `ℤ_p`.
-* `TauCeti.AnalyticStage.eval_injective`: evaluation is injective when multiplication by `p`
-  on the coefficient module is injective.
-* `TauCeti.AnalyticStage.reexpand_reexpand`: re-expansions compose along affine substitutions.
-* `TauCeti.AnalyticStage.tsum_pow_smul_reexpand`: a re-expansion evaluates the original series
-  at `s + t v`.
-* `TauCeti.AnalyticStage.eval_reexpandMap_natCast_val_add_mul`: a re-expansion map evaluates to
-  the pullback along the corresponding affine maps of discs.
-* `TauCeti.AnalyticStage.transition_apply`, `TauCeti.AnalyticStage.hasSum_transition_apply`: the
-  re-expansion formula for the transition.
-* `TauCeti.AnalyticStage.reexpandScalar_succ_succ`: Pascal's rule for the re-expansion scalars.
-* `TauCeti.AnalyticStage.norm_transition_apply_le`: the coefficient of `vʲ` after the transition
-  has norm at most `‖p‖ʲ ‖c‖`.
-* `TauCeti.AnalyticStage.transition_apply_cast`: the same-centre coefficients recover
-  `p^j` times the original coefficients.
-* `TauCeti.AnalyticStage.transition_injective`: the transition is injective when multiplication
-  by `p` on the coefficients is injective.
-* `TauCeti.AnalyticStage.norm_transition_le`: the transition does not increase norms.
-* `TauCeti.AnalyticStage.exists_norm_transition_le`: uniform boundedness of `transition`.
-* `TauCeti.AnalyticStage.transition_compLeft`: the transition commutes with uniformly bounded
-  coefficient maps compatible with `ℤ_p`.
-* `TauCeti.AnalyticStage.eval_transition`, `TauCeti.AnalyticStage.eval_comp_transition`: the
-  transition is compatible with evaluation.
-* `TauCeti.AnalyticStage.transitionLE_comp`: re-expansion through an intermediate level is
+* {forward}`TauCeti.AnalyticStage.eval_natCast_val_add_mul`: on the disc of $`a`, the evaluation of
+  $`c` is $`\sum_n w^n \cdot c(a, n)`; {forward}`TauCeti.AnalyticStage.eval_apply_zero` specializes
+  to $`0`, and {forward}`TauCeti.AnalyticStage.eval_single` evaluates a single coordinate vector; at
+  level $`0`, {forward}`TauCeti.AnalyticStage.hasSum_eval_zero` is the single power series
+  $`\sum_n s^n \cdot c(0, n)` on $`\mathbb{Z}_p`.
+* {forward}`TauCeti.AnalyticStage.norm_eval_le`,
+  {forward}`TauCeti.AnalyticStage.opNorm_eval_le_one`: evaluation does not increase norms.
+* {forward}`TauCeti.AnalyticStage.eval_compLeft`: evaluation commutes with uniformly bounded
+  coefficient maps compatible with $`\mathbb{Z}_p`.
+* {forward}`TauCeti.AnalyticStage.eval_injective`: evaluation is injective when multiplication by
+  $`p` on the coefficient module is injective.
+* {forward}`TauCeti.AnalyticStage.reexpand_reexpand`: re-expansions compose along affine
+  substitutions.
+* {forward}`TauCeti.AnalyticStage.tsum_pow_smul_reexpand`: a re-expansion evaluates the original
+  series at $`s + t v`.
+* {forward}`TauCeti.AnalyticStage.eval_reexpandMap_natCast_val_add_mul`: a re-expansion map
+  evaluates to the pullback along the corresponding affine maps of discs.
+* {forward}`TauCeti.AnalyticStage.transition_apply`,
+  {forward}`TauCeti.AnalyticStage.hasSum_transition_apply`: the re-expansion formula for the
+  transition.
+* {forward}`TauCeti.AnalyticStage.reexpandScalar_succ_succ`: Pascal's rule for the re-expansion
+  scalars.
+* {forward}`TauCeti.AnalyticStage.norm_transition_apply_le`: the coefficient of $`v^j` after the
+  transition has norm at most $`\|p\|^j \|c\|`.
+* {forward}`TauCeti.AnalyticStage.transition_apply_cast`: the same-centre coefficients recover
+  $`p^j` times the original coefficients.
+* {forward}`TauCeti.AnalyticStage.transition_injective`: the transition is injective when
+  multiplication by $`p` on the coefficients is injective.
+* {forward}`TauCeti.AnalyticStage.norm_transition_le`: the transition does not increase norms.
+* {forward}`TauCeti.AnalyticStage.exists_norm_transition_le`: uniform boundedness of
+  {forward (full := TauCeti.AnalyticStage.transition)}`transition`.
+* {forward}`TauCeti.AnalyticStage.transition_compLeft`: the transition commutes with uniformly
+  bounded coefficient maps compatible with $`\mathbb{Z}_p`.
+* {forward}`TauCeti.AnalyticStage.eval_transition`,
+  {forward}`TauCeti.AnalyticStage.eval_comp_transition`: the transition is compatible with
+  evaluation.
+* {forward}`TauCeti.AnalyticStage.transitionLE_comp`: re-expansion through an intermediate level is
   re-expansion to the final level.
-* `TauCeti.AnalyticStage.norm_transitionLE_le`,
-  `TauCeti.AnalyticStage.opNorm_transitionLE_le_one`: every multi-level transition decreases norms.
-* `TauCeti.AnalyticStage.eval_transitionLE`, `TauCeti.AnalyticStage.eval_comp_transitionLE`:
-  every multi-level transition preserves evaluation.
-* `TauCeti.AnalyticStage.transitionLE_injective`: multi-level transitions are injective under
-  the same scalar-regularity hypothesis.
-* `TauCeti.AnalyticStage.eval_indicatorCLM`: projecting onto the discs of a set of classes
+* {forward}`TauCeti.AnalyticStage.norm_transitionLE_le`,
+  {forward}`TauCeti.AnalyticStage.opNorm_transitionLE_le_one`: every multi-level transition
+  decreases norms.
+* {forward}`TauCeti.AnalyticStage.eval_transitionLE`,
+  {forward}`TauCeti.AnalyticStage.eval_comp_transitionLE`: every multi-level transition preserves
+  evaluation.
+* {forward}`TauCeti.AnalyticStage.transitionLE_injective`: multi-level transitions are injective
+  under the same scalar-regularity hypothesis.
+* {forward}`TauCeti.AnalyticStage.eval_indicatorCLM`: projecting onto the discs of a set of classes
   evaluates to the product with the indicator of their union.
-* `TauCeti.AnalyticStage.transitionLE_indicatorCLM`: re-expansion commutes with the projections
-  onto the discs of a set of classes.
-* `TauCeti.AnalyticStage.eval_smulLeft`: the product of coefficient vectors evaluates to the
-  product of their evaluations; `TauCeti.AnalyticStage.opNorm_smulLeft_le` bounds its norm.
+* {forward}`TauCeti.AnalyticStage.transitionLE_indicatorCLM`: re-expansion commutes with the
+  projections onto the discs of a set of classes.
+* {forward}`TauCeti.AnalyticStage.eval_smulLeft`: the product of coefficient vectors evaluates to
+  the product of their evaluations; {forward}`TauCeti.AnalyticStage.opNorm_smulLeft_le` bounds its
+  norm.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964), 117–180.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964), 117–180.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
 -/
 
 public section
@@ -162,7 +188,7 @@ variable {T N X E : Type*} [TopologicalSpace T] [DiscreteTopology T] [Finite T]
   [IsBoundedSMul ℤ_[p] E]
 
 open scoped Classical in
-/-- The term `m n x • e` on the chart of `t`, extended by zero, as a function of `(s, x)`. -/
+/-- The term $`m n x \cdot e` on the chart of $`t`, extended by zero, as a function of $`(s, x)`. -/
 private noncomputable def seriesTerm (m : N → C(X, ℤ_[p])) (i : T × N) (e : E) :
     C(T × X, E) where
   toFun y := if y.1 = i.1 then m i.2 y.2 • e else 0
@@ -183,8 +209,8 @@ private theorem norm_seriesTerm_le (m : N → C(X, ℤ_[p])) (i : T × N) (e : E
 
 variable [TopologicalSpace N] [DiscreteTopology N] [IsUltrametricDist E] [CompleteSpace E]
 
-/-- The family of series with coefficient family `c`, as a continuous function of the chart and
-the chart coordinate. -/
+/-- The family of series with coefficient family {lean}`c`, as a continuous function of the chart
+and the chart coordinate. -/
 private noncomputable def seriesSum (m : N → C(X, ℤ_[p])) (c : C₀(T × N, E)) : C(T × X, E) :=
   ∑' i, seriesTerm m i (c i)
 
@@ -214,11 +240,13 @@ private theorem norm_seriesSum_le (m : N → C(X, ℤ_[p])) (c : C₀(T × N, E)
 
 variable (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- The **evaluation of restricted series** on finitely many charts: for continuous
-`ℤ_p`-valued functions `m n` on a compact space `X`, the coefficient family `c`, tending to zero,
-defines the continuous function `(t, x) ↦ ∑ₙ m n x • c(t, n)` on `T × X`. It is linear over every
-scalar ring `S` acting on `E` compatibly with `ℤ_p`. With the powers `m n = wⁿ` on `X = ℤ_p` it
-underlies `TauCeti.AnalyticStage.eval`. -/
+/-- The *evaluation of restricted series* on finitely many charts: for continuous
+$`\mathbb{Z}_p`-valued functions $`m(n)` on a compact space {lean}`X`, the coefficient family $`c`,
+tending to zero, defines the continuous function $`(t, x) \mapsto \sum_n m(n)(x) \cdot c(t, n)` on
+$`T \times X`. It is linear over every scalar ring {lean}`S` acting on {lean}`E` compatibly with
+$`\mathbb{Z}_p`. With the powers $`m n = w^n` on $`X = \mathbb{Z}_p` it underlies
+{forward}`TauCeti.AnalyticStage.eval`.
+-/
 noncomputable def restrictedSeriesEval (m : N → C(X, ℤ_[p])) :
     C₀(T × N, E) →L[S] C(T × X, E) :=
   let L : C₀(T × N, E) →ₗ[S] C(T × X, E) :=
@@ -238,7 +266,8 @@ noncomputable def restrictedSeriesEval (m : N → C(X, ℤ_[p])) :
       rw [one_mul]
       exact norm_seriesSum_le m c }
 
-/-- The evaluation of a restricted series at `(t, x)` is the sum `∑ₙ m n x • c(t, n)`. -/
+/-- The evaluation of a restricted series at $`(t, x)` is the sum $`\sum_n m(n)(x) \cdot c(t, n)`.
+-/
 theorem hasSum_restrictedSeriesEval_apply (m : N → C(X, ℤ_[p])) (c : C₀(T × N, E)) (t : T)
     (x : X) : HasSum (fun n ↦ m n x • c (t, n)) (restrictedSeriesEval S m c (t, x)) :=
   hasSum_seriesSum_apply m c (t, x)
@@ -253,9 +282,11 @@ end RestrictedSeries
 /-! ### Analytic stages -/
 
 variable (p) in
-/-- The analytic stage `LA_h(E) = C₀(ZMod (pʰ) × ℕ, E)` of level `h`: the coefficient vectors
-`c(a, n)` of families of power series `∑ₙ c(a, n) wⁿ`, one on each disc `a + pʰℤ_p`, in the
-coordinate `w = (x - a.val) / pʰ`. Its norm is the largest coefficient norm. -/
+/-- The analytic stage
+$`\operatorname{LA}_h(E) = C_0(\operatorname{ZMod}(p^h) \times \mathbb{N}, E)` of level {lean}`h`:
+the coefficient vectors $`c(a, n)` of families of power series $`\sum_n c(a, n) w^n`, one on each
+disc $`a + p^h\mathbb{Z}_p`, in the coordinate $`w = (x - \operatorname{val}(a)) / p^h`. Its norm is
+the largest coefficient norm. -/
 abbrev AnalyticStage (h : ℕ) (E : Type*) [NormedAddCommGroup E] : Type _ :=
   C₀(ZMod (p ^ h) × ℕ, E)
 
@@ -264,19 +295,19 @@ namespace AnalyticStage
 variable {h : ℕ} {E : Type*} [NormedAddCommGroup E]
 
 omit hp in
-/-- The coefficients of a vector in `LA_h(E)` on a single disc tend to zero. -/
+/-- The coefficients of a vector in $`\operatorname{LA}_h(E)` on a single disc tend to zero. -/
 theorem tendsto_apply_mk (c : AnalyticStage p h E) (a : ZMod (p ^ h)) :
     Tendsto (fun n ↦ c (a, n)) cofinite (𝓝 0) :=
   c.tendsto_cofinite.comp (Prod.mk_right_injective a).tendsto_cofinite
 
-/-- A family of null sequences `d a`, one for each residue class `a` modulo `pʰ`, as the vector of
-`LA_h(E)` whose power series on the disc of `a` has coefficients `d a`. -/
+/-- A family of null sequences $`d(a)`, one for each residue class $`a` modulo $`p^h`, as the vector
+of $`\operatorname{LA}_h(E)` whose power series on the disc of $`a` has coefficients $`d(a)`. -/
 noncomputable def ofDiscs (d : ZMod (p ^ h) → ℕ → E) (hd : ∀ a, Tendsto (d a) cofinite (𝓝 0)) :
     AnalyticStage p h E :=
   ZeroAtInftyContinuousMap.uncurry <| ZeroAtInftyContinuousMap.mkOfDiscrete
     (fun a ↦ ZeroAtInftyContinuousMap.mkOfDiscrete (d a) (hd a)) (by simp [cofinite_eq_bot])
 
-/-- The coefficients of `ofDiscs d hd` on the disc of `a` are `d a`. -/
+/-- The coefficients of {lean}`ofDiscs d hd` on the disc of {lean}`a` are {lean}`d a`. -/
 @[simp]
 theorem ofDiscs_apply (d : ZMod (p ^ h) → ℕ → E) (hd : ∀ a, Tendsto (d a) cofinite (𝓝 0))
     (a : ZMod (p ^ h)) (n : ℕ) : ofDiscs d hd (a, n) = d a n := by
@@ -284,8 +315,8 @@ theorem ofDiscs_apply (d : ZMod (p ^ h) → ℕ → E) (hd : ∀ a, Tendsto (d a
 
 variable [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E] [IsUltrametricDist E] [CompleteSpace E]
 
-/-- The power series of a vector in `LA_h(E)` on a single disc converges at every point of
-`ℤ_p`, and more generally against any `ℤ_p`-valued weights. -/
+/-- The power series of a vector in $`\operatorname{LA}_h(E)` on a single disc converges at every
+point of $`\mathbb{Z}_p`, and more generally against any $`\mathbb{Z}_p`-valued weights. -/
 theorem summable_smul_apply (c : AnalyticStage p h E) (a : ZMod (p ^ h)) (r : ℕ → ℤ_[p]) :
     Summable fun n ↦ r n • c (a, n) :=
   summable_smul_of_tendsto_of_norm_le_one (tendsto_apply_mk c a) fun n ↦
@@ -293,7 +324,7 @@ theorem summable_smul_apply (c : AnalyticStage p h E) (a : ZMod (p ^ h)) (r : �
 
 variable (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- The family of power series with coefficient vector `c`, as a continuous function of the
+/-- The family of power series with coefficient vector $`c`, as a continuous function of the
 disc label and the disc coordinate. -/
 private noncomputable abbrev discSeries :
     AnalyticStage p h E →L[S] C(ZMod (p ^ h) × ℤ_[p], E) :=
@@ -308,9 +339,10 @@ private theorem norm_discSeries_comp_le (c : AnalyticStage p h E) :
   (ContinuousMap.norm_le _ (norm_nonneg c)).mpr fun _ ↦
     ((discSeries S c).norm_coe_le_norm _).trans (norm_restrictedSeriesEval_le S _ c)
 
-/-- Evaluation of the analytic stage `LA_h(E)`: the coefficient vector `c` defines the continuous
-function equal to `∑ₙ wⁿ • c(a, n)` on the disc `a + pʰℤ_p`, where `w = (x - a.val) / pʰ`. It is
-linear over every scalar ring `S` acting on `E` compatibly with `ℤ_p`. -/
+/-- Evaluation of the analytic stage $`\operatorname{LA}_h(E)`: the coefficient vector $`c` defines
+the continuous function equal to $`\sum_n w^n \cdot c(a, n)` on the disc $`a + p^h\mathbb{Z}_p`,
+where $`w = (x - \operatorname{val}(a)) / p^h`. It is linear over every scalar ring {lean}`S` acting
+on {lean}`E` compatibly with $`\mathbb{Z}_p`. -/
 noncomputable def eval : AnalyticStage p h E →L[S] C(ℤ_[p], E) :=
   let L : AnalyticStage p h E →ₗ[S] C(ℤ_[p], E) :=
     { toFun c := (discSeries S c).comp (PadicInt.discHomeomorph p h).symm.toContinuousMap
@@ -325,37 +357,39 @@ private theorem eval_apply_eq_discSeries (c : AnalyticStage p h E) (x : ℤ_[p])
     eval S c x = discSeries S c ((PadicInt.discHomeomorph p h).symm x) :=
   (rfl)
 
-/-- The value of the evaluation at `x` is the power series of the disc of `x` at the disc
-coordinate of `x`. -/
+/-- The value of the evaluation at {lean}`x` is the power series of the disc of {lean}`x` at the
+disc coordinate of {lean}`x`. -/
 theorem hasSum_eval_apply (c : AnalyticStage p h E) (x : ℤ_[p]) :
     HasSum (fun n ↦ ((PadicInt.discHomeomorph p h).symm x).2 ^ n •
       c (PadicInt.toZModPow h x, n)) (eval S c x) := by
   simpa only [eval_apply_eq_discSeries, PadicInt.fst_discHomeomorph_symm] using
     hasSum_discSeries_apply S c ((PadicInt.discHomeomorph p h).symm x)
 
-/-- The evaluation of `c` at `x` is the sum of the power series of the disc of `x` at the disc
-coordinate of `x`. -/
+/-- The evaluation of {lean}`c` at {lean}`x` is the sum of the power series of the disc of {lean}`x`
+at the disc coordinate of {lean}`x`. -/
 theorem eval_apply (c : AnalyticStage p h E) (x : ℤ_[p]) :
     eval S c x = ∑' n, ((PadicInt.discHomeomorph p h).symm x).2 ^ n •
       c (PadicInt.toZModPow h x, n) :=
   (hasSum_eval_apply S c x).tsum_eq.symm
 
-/-- On the disc `a + pʰℤ_p`, the evaluation of `c` is the power series `∑ₙ wⁿ • c(a, n)` in the
-disc coordinate `w`. -/
+/-- On the disc $`a + p^h\mathbb{Z}_p`, the evaluation of {lean}`c` is the power series
+$`\sum_n w^n \cdot c(a, n)` in the disc coordinate {lean}`w`. -/
 theorem hasSum_eval_natCast_val_add_mul (c : AnalyticStage p h E) (a : ZMod (p ^ h))
     (w : ℤ_[p]) :
     HasSum (fun n ↦ w ^ n • c (a, n)) (eval S c ((a.val : ℤ_[p]) + (p : ℤ_[p]) ^ h * w)) := by
   simpa only [eval_apply_eq_discSeries, PadicInt.discHomeomorph_symm_natCast_val_add_mul] using
     hasSum_discSeries_apply S c (a, w)
 
-/-- On the stage of level `0`, whose only disc is `ℤ_p` itself, the evaluation of `c` at `s` is
-the sum `∑ₙ sⁿ • c(0, n)`. -/
+/-- On the stage of level $`0`, whose only disc is $`\mathbb{Z}_p` itself, the evaluation of
+{lean}`c` at {lean}`s` is the sum $`\sum_n s^n \cdot c(0, n)`. -/
 theorem hasSum_eval_zero (c : AnalyticStage p 0 E) (s : ℤ_[p]) :
     HasSum (fun n ↦ s ^ n • c (0, n)) (eval S c s) := by
   simpa only [ZMod.val_zero, Nat.cast_zero, pow_zero, one_mul, zero_add] using
     hasSum_eval_natCast_val_add_mul S c 0 s
 
-/-- On the disc of `a`, the evaluation of `c` at `a.val + pʰ w` is `∑' n, wⁿ • c(a, n)`. -/
+/-- On the disc of {lean}`a`, the evaluation of {lean}`c` at $`\operatorname{val}(a) + p^h w` is
+$`\sum_n w^n \cdot c(a, n)`.
+-/
 theorem eval_natCast_val_add_mul (c : AnalyticStage p h E) (a : ZMod (p ^ h)) (w : ℤ_[p]) :
     eval S c ((a.val : ℤ_[p]) + (p : ℤ_[p]) ^ h * w) = ∑' n, w ^ n • c (a, n) :=
   (hasSum_eval_natCast_val_add_mul S c a w).tsum_eq.symm
@@ -364,13 +398,14 @@ theorem eval_natCast_val_add_mul (c : AnalyticStage p h E) (a : ZMod (p ^ h)) (w
 theorem norm_eval_le (c : AnalyticStage p h E) : ‖eval S c‖ ≤ ‖c‖ :=
   norm_discSeries_comp_le S c
 
-/-- Evaluation has operator norm at most `1`. -/
+/-- Evaluation has operator norm at most $`1`. -/
 theorem opNorm_eval_le_one {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E]
     [SMulCommClass ℤ_[p] 𝕜 E] : ‖eval (p := p) (h := h) (E := E) 𝕜‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun c ↦ by
     simpa using norm_eval_le 𝕜 c
 
-/-- Stage evaluation at `0` reads off the constant coefficient on the disc `pʰℤ_p` of `0`. -/
+/-- Stage evaluation at $`0` reads off the constant coefficient on the disc $`p^h\mathbb{Z}_p` of
+$`0`. -/
 @[simp]
 theorem eval_apply_zero (c : AnalyticStage p h E) :
     eval S c 0 = c (0, 0) := by
@@ -382,8 +417,9 @@ theorem eval_apply_zero (c : AnalyticStage p h E) :
   · intro n hn
     simp [zero_pow hn]
 
-/-- Stage evaluation of a coordinate vector `single (a, n) e` at `z`: it vanishes outside the disc
-of `a` and equals `w ^ n • e` on that disc, where `w` is the local disc coordinate of `z`. -/
+/-- Stage evaluation of a coordinate vector {lean}`ZeroAtInftyContinuousMap.single (a, n) e` at
+{lean}`z`: it vanishes outside the disc of {lean}`a` and equals $`w^n \cdot e` on that disc, where
+$`w` is the local disc coordinate of {lean}`z`. -/
 theorem eval_single (a : ZMod (p ^ h)) (n : ℕ) (e : E) (z : ℤ_[p]) :
     eval S (ZeroAtInftyContinuousMap.single (a, n) e) z =
       if PadicInt.toZModPow h z = a then ((PadicInt.discHomeomorph p h).symm z).2 ^ n • e
@@ -395,13 +431,15 @@ theorem eval_single (a : ZMod (p ^ h)) (n : ℕ) (e : E) (z : ℤ_[p]) :
   · intro k hk
     simp [ZeroAtInftyContinuousMap.single_apply, hk]
 
-/-- The underlying function of `eval S c` does not depend on the auxiliary scalar ring `S`. -/
+/-- The underlying function of {lean}`eval S c` does not depend on the auxiliary scalar ring
+{lean}`S`. -/
 theorem eval_eq_eval_padicInt (c : AnalyticStage p h E) :
     eval S c = eval ℤ_[p] c := by
   ext x
   rw [eval_apply, eval_apply]
 
-/-- Stage evaluation commutes with any uniformly bounded coefficient map compatible with `ℤ_p`. -/
+/-- Stage evaluation commutes with any uniformly bounded coefficient map compatible with
+$`\mathbb{Z}_p`. -/
 theorem eval_compLeft {F : Type*} [NormedAddCommGroup F] [Module ℤ_[p] F] [IsBoundedSMul ℤ_[p] F]
     [IsUltrametricDist F] [CompleteSpace F] [Module S F] [ContinuousConstSMul S F]
     [SMulCommClass ℤ_[p] S F] [LinearMap.CompatibleSMul E F ℤ_[p] S]
@@ -456,7 +494,7 @@ private theorem norm_apply_le_of_eval_eq_zero (hpE : IsSMulRegular E (p : ℤ_[p
         (pow_le_one₀ (norm_nonneg x) (PadicInt.norm_le_one x)))
       (c.norm_coe_le_norm _) (norm_nonneg _) (norm_nonneg _)
 
-/-- Analytic-stage evaluation is injective if multiplication by `p` on the coefficient module
+/-- Analytic-stage evaluation is injective if multiplication by {lean}`p` on the coefficient module
 is injective. The coefficient module need not carry a field structure or an isometric scalar
 action. -/
 theorem eval_injective (hpE : IsSMulRegular E (p : ℤ_[p])) :
@@ -481,7 +519,7 @@ section Reexpansion
 
 open Polynomial
 
-/-- The coefficient `(n choose j) sⁿ⁻ʲ tʲ` of `vʲ` in `(s + t v)ⁿ`. -/
+/-- The coefficient $`\binom{n}{j} s^{n-j} t^j` of $`v^j` in $`(s + t v)^n`. -/
 noncomputable def reexpandScalar (s t : ℤ_[p]) (n j : ℕ) : ℤ_[p] :=
   (n.choose j : ℤ_[p]) * s ^ (n - j) * t ^ j
 
@@ -490,12 +528,13 @@ theorem reexpandScalar_def (s t : ℤ_[p]) (n j : ℕ) :
     reexpandScalar s t n j = (n.choose j : ℤ_[p]) * s ^ (n - j) * t ^ j := by
   rw [reexpandScalar]
 
-/-- The re-expansion scalar vanishes above the degree: `(s + t v)ⁿ` has no `vʲ` term for `n < j`. -/
+/-- The re-expansion scalar vanishes above the degree: $`(s + t v)^n` has no $`v^j` term for
+$`n < j`. -/
 theorem reexpandScalar_of_lt (s t : ℤ_[p]) {n j : ℕ} (hnj : n < j) :
     reexpandScalar s t n j = 0 := by
   simp [reexpandScalar, Nat.choose_eq_zero_of_lt hnj]
 
-/-- The re-expansion scalar of degree `j` has norm at most `‖t‖ʲ`. -/
+/-- The re-expansion scalar of degree {lean}`j` has norm at most $`\|t\|^j`. -/
 theorem norm_reexpandScalar_le (s t : ℤ_[p]) (n j : ℕ) : ‖reexpandScalar s t n j‖ ≤ ‖t‖ ^ j := by
   rw [reexpandScalar, norm_mul, norm_mul, norm_pow t]
   calc _ ≤ 1 * 1 * ‖t‖ ^ j := by
@@ -503,7 +542,8 @@ theorem norm_reexpandScalar_le (s t : ℤ_[p]) (n j : ℕ) : ‖reexpandScalar s
         exacts [PadicInt.norm_le_one _, PadicInt.norm_le_one _]
     _ = _ := by ring
 
-/-- Re-expanding twice is re-expanding once: `s₁ + t₁ (s₂ + t₂ u) = (s₁ + t₁ s₂) + t₁ t₂ u`. -/
+/-- Re-expanding twice is re-expanding once:
+$`s_1 + t_1 (s_2 + t_2 u) = (s_1 + t_1 s_2) + t_1 t_2 u`. -/
 theorem sum_reexpandScalar_mul (s₁ t₁ s₂ t₂ : ℤ_[p]) (n j : ℕ) :
     ∑ m ∈ Finset.range (n + 1), reexpandScalar s₂ t₂ m j * reexpandScalar s₁ t₁ n m =
       reexpandScalar (s₁ + t₁ * s₂) (t₁ * t₂) n j := by
@@ -521,13 +561,13 @@ theorem sum_reexpandScalar_mul (s₁ t₁ s₂ t₂ : ℤ_[p]) (n j : ℕ) :
   exact Finset.sum_congr rfl fun m _ ↦ by
     rw [coeff_C_add_C_mul_X_pow, reexpandScalar_def, reexpandScalar_def, mul_comm]
 
-/-- The constant re-expansion scalars are the powers `sⁿ`. -/
+/-- The constant re-expansion scalars are the powers $`s^n`. -/
 @[simp]
 theorem reexpandScalar_zero_right (s t : ℤ_[p]) (n : ℕ) : reexpandScalar s t n 0 = s ^ n := by
   simp [reexpandScalar]
 
 /-- Pascal's rule for the re-expansion scalars:
-`R(n + 1, j + 1) = s R(n, j + 1) + t R(n, j)`. -/
+$`R(n + 1, j + 1) = s R(n, j + 1) + t R(n, j)`. -/
 theorem reexpandScalar_succ_succ (s t : ℤ_[p]) (n j : ℕ) :
     reexpandScalar s t (n + 1) (j + 1) =
       s * reexpandScalar s t n (j + 1) + t * reexpandScalar s t n j := by
@@ -541,7 +581,8 @@ theorem reexpandScalar_succ_succ (s t : ℤ_[p]) (n j : ℕ) :
   · simp [Nat.choose_eq_zero_of_lt hjn, Nat.choose_eq_zero_of_lt (Nat.lt_succ_of_lt hjn)]
 
 omit [IsBoundedSMul ℤ_[p] E] [IsUltrametricDist E] [CompleteSpace E] in
-/-- The coefficients `∑ₙ (n choose j) sⁿ⁻ʲ tʲ • cₙ` of `∑ₙ (s + t v)ⁿ • cₙ` in powers of `v`. -/
+/-- The coefficients $`\sum_n \binom{n}{j} s^{n-j} t^j \cdot c_n` of $`\sum_n (s + t v)^n \cdot c_n`
+in powers of $`v`. -/
 noncomputable def reexpand (s t : ℤ_[p]) (c : ℕ → E) (j : ℕ) : E :=
   ∑' n, reexpandScalar s t n j • c n
 
@@ -552,7 +593,7 @@ theorem reexpand_def (s t : ℤ_[p]) (c : ℕ → E) (j : ℕ) :
   rw [reexpand]
 
 omit [IsBoundedSMul ℤ_[p] E] [IsUltrametricDist E] [CompleteSpace E] in
-/-- Re-expanding along `0 + t v` scales the coefficient of `vʲ` by `tʲ`. -/
+/-- Re-expanding along $`0 + t v` scales the coefficient of $`v^j` by $`t^j`. -/
 @[simp]
 theorem reexpand_zero_left (t : ℤ_[p]) (c : ℕ → E) (j : ℕ) : reexpand 0 t c j = t ^ j • c j := by
   rw [reexpand, tsum_eq_single j fun n hn ↦ ?_]
@@ -568,7 +609,7 @@ theorem reexpand_zero (s t : ℤ_[p]) (j : ℕ) : reexpand s t (fun _ ↦ (0 : E
   simp [reexpand_def]
 
 omit [IsBoundedSMul ℤ_[p] E] [IsUltrametricDist E] [CompleteSpace E] in
-/-- Re-expanding the coefficients of a polynomial is substituting `s + t X` into it. -/
+/-- Re-expanding the coefficients of a polynomial is substituting $`s + t X` into it. -/
 theorem reexpand_coeff_smul (P : ℤ_[p][X]) (s t : ℤ_[p]) (e : E) (j : ℕ) :
     reexpand s t (fun k ↦ P.coeff k • e) j = (P.comp (C s + C t * X)).coeff j • e := by
   rw [coeff_comp_C_add_C_mul_X P (Nat.lt_succ_self _) s t j, Finset.sum_smul, reexpand]
@@ -578,7 +619,7 @@ theorem reexpand_coeff_smul (P : ℤ_[p][X]) (s t : ℤ_[p]) (e : E) (j : ℕ) :
   simp [coeff_eq_zero_of_natDegree_lt (Nat.lt_of_succ_le hk)]
 
 omit [CompleteSpace E] in
-/-- The coefficient of `vʲ` in a re-expansion along `s + t v` is bounded by `‖t‖ʲ` times the
+/-- The coefficient of $`v^j` in a re-expansion along $`s + t v` is bounded by $`\|t\|^j` times the
 coefficients of the same or higher degree. -/
 theorem norm_reexpand_le (s t : ℤ_[p]) {c : ℕ → E} {C : ℝ} (hC : 0 ≤ C) {j : ℕ}
     (hc : ∀ n, j ≤ n → ‖c n‖ ≤ C) : ‖reexpand s t c j‖ ≤ ‖t‖ ^ j * C :=
@@ -588,8 +629,8 @@ theorem norm_reexpand_le (s t : ℤ_[p]) {c : ℕ → E} {C : ℝ} (hC : 0 ≤ C
     · exact (norm_smul_le _ _).trans <|
         mul_le_mul (norm_reexpandScalar_le s t n j) (hc n hn) (norm_nonneg _) (by positivity)
 
-/-- **Composition of re-expansions.** Re-expanding `∑ₙ (s₁ + t₁ v)ⁿ • cₙ` along
-`v = s₂ + t₂ u` is the re-expansion along `s₁ + t₁ (s₂ + t₂ u)`. -/
+/-- *Composition of re-expansions.* Re-expanding $`\sum_n (s_1 + t_1 v)^n \cdot c_n` along
+$`v = s_2 + t_2 u` is the re-expansion along $`s_1 + t_1 (s_2 + t_2 u)`. -/
 theorem reexpand_reexpand {c : ℕ → E} (hc : Tendsto c cofinite (𝓝 0))
     (s₁ t₁ s₂ t₂ : ℤ_[p]) (j : ℕ) :
     reexpand s₂ t₂ (reexpand s₁ t₁ c) j = reexpand (s₁ + t₁ * s₂) (t₁ * t₂) c j := by
@@ -622,8 +663,8 @@ theorem reexpand_reexpand {c : ℕ → E} (hc : Tendsto c cofinite (𝓝 0))
         rw [Finset.mem_range, not_lt] at hm
         simp [f, reexpandScalar_of_lt s₁ t₁ (Nat.lt_of_succ_le hm)]
 
-/-- Summing a re-expansion against the powers of `w` evaluates the original series at
-`s + t w`. -/
+/-- Summing a re-expansion against the powers of {lean}`w` evaluates the original series at
+{lean}`s + t * w`. -/
 theorem tsum_pow_smul_reexpand {c : ℕ → E} (hc : Tendsto c cofinite (𝓝 0)) (s t w : ℤ_[p]) :
     ∑' j, w ^ j • reexpand s t c j = ∑' n, (s + t * w) ^ n • c n := by
   -- Re-expand once more along the constant substitution `w + 0 u` and read off the coefficient
@@ -666,10 +707,12 @@ private theorem tendsto_reexpand_apply (c : AnalyticStage p h E) :
   have := hN ⟨_, hmem, rfl⟩
   omega
 
-/-- The pullback `LA_h(E) →L[S] LA_k(E)` along a self-map of `ℤ_p` that sends the disc of each
-class `b` of level `k` into the disc of `σ b` of level `h`, affinely in the disc coordinates as
-`w ↦ s b + t b w`. The series `∑ₙ c(σ b, n) vⁿ` becomes `∑ₙ c(σ b, n) (s b + t b w)ⁿ`, whose
-coefficient of `wʲ` is the re-expansion `∑ₙ (n choose j) (s b)ⁿ⁻ʲ (t b)ʲ • c(σ b, n)`. -/
+/-- The pullback a continuous $`S`-linear map from $`\operatorname{LA}_h(E)` to
+$`\operatorname{LA}_k(E)` along a self-map of $`\mathbb{Z}_p` that sends the disc of each class $`b`
+of level {lean}`k` into the disc of $`\sigma b` of level {lean}`h`, affinely in the disc coordinates
+as $`w \mapsto s b + t b w`. The series $`\sum_n c(\sigma(b), n) v^n` becomes
+$`\sum_n c(\sigma(b), n) (s(b) + t(b) w)^n`, whose coefficient of $`w^j` is the re-expansion
+$`\sum_n \binom{n}{j} s(b)^{n-j} t(b)^j \cdot c(\sigma(b), n)`. -/
 noncomputable def reexpandMap : AnalyticStage p h E →L[S] AnalyticStage p k E :=
   let L : AnalyticStage p h E →ₗ[S] AnalyticStage p k E :=
     { toFun c := ZeroAtInftyContinuousMap.mkOfDiscrete _ (tendsto_reexpand_apply σ s t c)
@@ -690,8 +733,8 @@ noncomputable def reexpandMap : AnalyticStage p h E →L[S] AnalyticStage p k E 
       simp only [L, LinearMap.coe_mk, AddHom.coe_mk, ZeroAtInftyContinuousMap.coe_mkOfDiscrete]
       exact norm_reexpand_apply_le σ s t c i }
 
-/-- The coefficients of `reexpandMap S σ s t c` on the disc of `b` re-expand those of `c` on the
-disc of `σ b` along `s b + t b w`. -/
+/-- The coefficients of {lean}`reexpandMap S σ s t c` on the disc of {lean}`b` re-expand those of
+{lean}`c` on the disc of {lean}`σ b` along $`s(b) + t(b) w`. -/
 @[simp]
 theorem reexpandMap_apply (c : AnalyticStage p h E) (b : ZMod (p ^ k)) (j : ℕ) :
     reexpandMap S σ s t c (b, j) = reexpand (s b) (t b) (fun n ↦ c (σ b, n)) j :=
@@ -702,8 +745,9 @@ theorem norm_reexpandMap_le (c : AnalyticStage p h E) : ‖reexpandMap S σ s t 
   (ZeroAtInftyContinuousMap.norm_le (norm_nonneg c)).mpr fun i ↦
     reexpandMap_apply S σ s t c i.1 i.2 ▸ norm_reexpand_apply_le σ s t c i
 
-/-- A re-expansion map evaluates on the disc of `b` to `c` evaluated at the affine image
-`(σ b).val + pʰ (s b + t b w)` of the point `b.val + pᵏ w`. -/
+/-- A re-expansion map evaluates on the disc of {lean}`b` to {lean}`c` evaluated at the affine image
+$`\operatorname{val}(\sigma(b)) + p^h (s(b) + t(b) w)` of the point
+$`\operatorname{val}(b) + p^k w`. -/
 theorem eval_reexpandMap_natCast_val_add_mul (c : AnalyticStage p h E) (b : ZMod (p ^ k))
     (w : ℤ_[p]) :
     eval S (reexpandMap S σ s t c) ((b.val : ℤ_[p]) + (p : ℤ_[p]) ^ k * w) =
@@ -715,33 +759,35 @@ end ReexpandMap
 
 /-! ### Raising the level -/
 
-/-- The transition `LA_h(E) → LA_{h+1}(E)`. The disc of `a ∈ ZMod (pʰ)` is the union of the discs
-of the classes `a' = a + pʰ b`, `0 ≤ b < p`, in `ZMod (p ^ (h + 1))`, where `b = ⌊a'.val / pʰ⌋`.
-On the disc of `a'` the coordinates are related by `w = b + p v`, and the transition re-expands
-`∑ₖ c(a, k) wᵏ` in powers of `v`:
+/-- The transition $`\operatorname{LA}_h(E) \to \operatorname{LA}_{h+1}(E)`. The disc of $`a` in
+{lean}`ZMod (p ^ h)` is the union of the discs of the classes $`a' = a + p^h b`, $`0 \le b < p`, in
+{lean}`ZMod (p ^ (h + 1))`, where $`b = \lfloor \operatorname{val}(a') / p^h \rfloor`. On the disc
+of $`a'` the coordinates are related by $`w = b + p v`, and the transition re-expands
+$`\sum_k c(a, k) w^k` in powers of $`v`:
 
-`d(a', j) = ∑ₖ (k choose j) b^(k - j) pʲ • c(a, k)`. -/
+$`d(a', j) = \sum_k \binom{k}{j} b^{k - j} p^j \cdot c(a, k)`. -/
 noncomputable def transition : AnalyticStage p h E →L[S] AnalyticStage p (h + 1) E :=
   reexpandMap S (fun a' ↦ (a'.val : ZMod (p ^ h))) (fun a' ↦ ((a'.val / p ^ h : ℕ) : ℤ_[p]))
     fun _ ↦ (p : ℤ_[p])
 
-/-- The re-expansion formula for the transition: on the disc of `a'`, the transition re-expands
-the coefficients on the disc of level `h` containing it along `⌊a'.val / pʰ⌋ + p v`. -/
+/-- The re-expansion formula for the transition: on the disc of {lean}`a'`, the transition
+re-expands the coefficients on the disc of level {lean}`h` containing it along
+$`\lfloor \operatorname{val}(a') / p^h \rfloor + p v`. -/
 theorem transition_apply (c : AnalyticStage p h E) (a' : ZMod (p ^ (h + 1))) (j : ℕ) :
     transition S c (a', j) =
       reexpand ((a'.val / p ^ h : ℕ) : ℤ_[p]) p (fun k ↦ c ((a'.val : ZMod (p ^ h)), k)) j := by
   rw [transition, reexpandMap_apply]
 
 /-- The re-expansion formula for the transition, as a convergent series in the re-expansion
-scalars `reexpandScalar`. -/
+scalars {name}`reexpandScalar`. -/
 theorem hasSum_transition_apply (c : AnalyticStage p h E) (a' : ZMod (p ^ (h + 1))) (j : ℕ) :
     HasSum (fun k ↦ reexpandScalar ((a'.val / p ^ h : ℕ) : ℤ_[p]) p k j •
       c ((a'.val : ZMod (p ^ h)), k)) (transition S c (a', j)) := by
   rw [transition_apply, reexpand_def]
   exact (summable_smul_apply c _ _).hasSum
 
-/-- On the subdisc with the same natural centre, re-expansion multiplies the degree-`j`
-coefficient by `p^j`. -/
+/-- On the subdisc with the same natural centre, re-expansion multiplies the degree-{lean}`j`
+coefficient by $`p^j`. -/
 @[simp]
 theorem transition_apply_cast (c : AnalyticStage p h E) (a : ZMod (p ^ h)) (j : ℕ) :
     transition S c ((a.cast : ZMod (p ^ (h + 1))), j) = (p : ℤ_[p]) ^ j • c (a, j) := by
@@ -751,7 +797,7 @@ theorem transition_apply_cast (c : AnalyticStage p h E) (a : ZMod (p ^ h)) (j : 
   rw [transition_apply, hval, Nat.div_eq_of_lt (ZMod.val_lt a), Nat.cast_zero, reexpand_zero_left,
     ZMod.natCast_zmod_val]
 
-/-- Raising the level is injective if multiplication by `p` on the coefficient module is
+/-- Raising the level is injective if multiplication by {lean}`p` on the coefficient module is
 injective. -/
 theorem transition_injective (hpE : IsSMulRegular E (p : ℤ_[p])) :
     Function.Injective (transition (p := p) (h := h) (E := E) S) := by
@@ -761,7 +807,7 @@ theorem transition_injective (hpE : IsSMulRegular E (p : ℤ_[p])) :
   simpa only [transition_apply_cast] using
     DFunLike.congr_fun hcd ((a.cast : ZMod (p ^ (h + 1))), j)
 
-/-- The coefficient of `vʲ` after the transition has norm at most `‖p‖ʲ ‖c‖`. -/
+/-- The coefficient of $`v^j` after the transition has norm at most $`\|p\|^j \|c\|`. -/
 theorem norm_transition_apply_le (c : AnalyticStage p h E) (a' : ZMod (p ^ (h + 1))) (j : ℕ) :
     ‖transition S c (a', j)‖ ≤ ‖(p : ℤ_[p])‖ ^ j * ‖c‖ := by
   rw [transition_apply]
@@ -772,19 +818,21 @@ theorem norm_transition_le (c : AnalyticStage p h E) : ‖transition S c‖ ≤ 
   norm_reexpandMap_le S _ _ _ c
 
 /-- The transition is uniformly bounded, in the form required by
-`ZeroAtInftyContinuousMap.compLeft`. -/
+{name}`ZeroAtInftyContinuousMap.compLeft`. -/
 theorem exists_norm_transition_le :
     ∃ C, ∀ c : AnalyticStage p h E, ‖transition S c‖ ≤ C * ‖c‖ :=
   ⟨1, fun c ↦ by simpa only [one_mul] using norm_transition_le S c⟩
 
-/-- The underlying vector of `transition S c` does not depend on the auxiliary scalar ring `S`. -/
+/-- The underlying vector of {lean}`transition S c` does not depend on the auxiliary scalar ring
+{lean}`S`. -/
 theorem transition_eq_transition_padicInt (c : AnalyticStage p h E) :
     transition S c = transition ℤ_[p] c := by
   ext ⟨a', j⟩
   rw [transition_apply, transition_apply]
 
 open ZeroAtInftyContinuousMap in
-/-- Stage re-expansion commutes with any uniformly bounded coefficient map compatible with `ℤ_p`. -/
+/-- Stage re-expansion commutes with any uniformly bounded coefficient map compatible with
+$`\mathbb{Z}_p`. -/
 theorem transition_compLeft {F : Type*} [NormedAddCommGroup F] [Module ℤ_[p] F]
     [IsBoundedSMul ℤ_[p] F] [IsUltrametricDist F] [CompleteSpace F]
     [Module S F] [ContinuousConstSMul S F] [SMulCommClass ℤ_[p] S F]
@@ -825,7 +873,8 @@ theorem eval_comp_transition :
 
 variable {k l : ℕ}
 
-/-- Re-expansion from level `h` to level `k`, obtained by composing adjacent transitions. -/
+/-- Re-expansion from level {lean}`h` to level {lean}`k`, obtained by composing adjacent
+transitions. -/
 noncomputable def transitionLE (hhk : h ≤ k) : AnalyticStage p h E →L[S] AnalyticStage p k E :=
   Nat.leRecOn hhk (fun {_} L ↦ (transition S).comp L) (ContinuousLinearMap.id S _)
 
@@ -926,7 +975,7 @@ theorem norm_transitionLE_le (hhk : h ≤ k) (c : AnalyticStage p h E) :
     rw [transitionLE_succ S hhk, ContinuousLinearMap.comp_apply]
     exact (norm_transition_le S _).trans ih
 
-/-- Re-expansion between any two analytic levels has operator norm at most `1`. -/
+/-- Re-expansion between any two analytic levels has operator norm at most $`1`. -/
 theorem opNorm_transitionLE_le_one {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E]
     [SMulCommClass ℤ_[p] 𝕜 E] (hhk : h ≤ k) : ‖transitionLE (p := p) (E := E) 𝕜 hhk‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun c ↦ by
@@ -948,7 +997,7 @@ theorem eval_comp_transitionLE (hhk : h ≤ k) :
     (eval (p := p) (h := k) (E := E) S).comp (transitionLE S hhk) = eval S :=
   ContinuousLinearMap.ext (eval_transitionLE S hhk)
 
-/-- Re-expansion between any two levels is injective if multiplication by `p` on the
+/-- Re-expansion between any two levels is injective if multiplication by {lean}`p` on the
 coefficient module is injective. -/
 theorem transitionLE_injective (hpE : IsSMulRegular E (p : ℤ_[p])) (hhk : h ≤ k) :
     Function.Injective (transitionLE (p := p) (E := E) S hhk) := by
@@ -966,8 +1015,8 @@ section IndicatorCLM
 
 open ZeroAtInftyContinuousMap
 
-/-- Projecting onto the discs of a set `U` of classes of level `h` evaluates to the product of the
-function with the indicator of the union of these discs. -/
+/-- Projecting onto the discs of a set {lean}`U` of classes of level {lean}`h` evaluates to the
+product of the function with the indicator of the union of these discs. -/
 @[simp]
 theorem eval_indicatorCLM (U : Set (ZMod (p ^ h))) (c : AnalyticStage p h E) (x : ℤ_[p]) :
     eval S (indicatorCLM S (Prod.fst ⁻¹' U) c) x =
@@ -978,8 +1027,8 @@ theorem eval_indicatorCLM (U : Set (ZMod (p ^ h))) (c : AnalyticStage p h E) (x 
     PadicInt.toZModPow_natCast_val_add_mul, eval_natCast_val_add_mul, eval_natCast_val_add_mul]
   by_cases ha : a ∈ U <;> simp [ha]
 
-/-- Re-expanding a vector projected onto the discs of a set `U` of classes of level `h` projects
-the re-expansion onto the discs of level `h + 1` lying in them. -/
+/-- Re-expanding a vector projected onto the discs of a set {lean}`U` of classes of level {lean}`h`
+projects the re-expansion onto the discs of level $`h + 1` lying in them. -/
 theorem transition_indicatorCLM (U : Set (ZMod (p ^ h))) (c : AnalyticStage p h E) :
     transition S (indicatorCLM S (Prod.fst ⁻¹' U) c) =
       indicatorCLM S
@@ -988,8 +1037,8 @@ theorem transition_indicatorCLM (U : Set (ZMod (p ^ h))) (c : AnalyticStage p h 
   ext ⟨a', j⟩
   by_cases ha : (ZMod.cast a' : ZMod (p ^ h)) ∈ U <;> simp [transition_apply, ha, reexpand_def]
 
-/-- Re-expanding a vector projected onto the discs of a set `U` of classes of level `h` to a level
-`k ≥ h` projects the re-expansion onto the discs of level `k` lying in them. -/
+/-- Re-expanding a vector projected onto the discs of a set {lean}`U` of classes of level {lean}`h`
+to a level $`k \ge h` projects the re-expansion onto the discs of level {lean}`k` lying in them. -/
 theorem transitionLE_indicatorCLM (hhk : h ≤ k) (U : Set (ZMod (p ^ h)))
     (c : AnalyticStage p h E) :
     transitionLE S hhk (indicatorCLM S (Prod.fst ⁻¹' U) c) =
@@ -1018,8 +1067,8 @@ section SMulLeft
 variable {h : ℕ} {R E : Type*} [NormedRing R] [IsUltrametricDist R] [CompleteSpace R]
   [NormedAddCommGroup E] [IsUltrametricDist E] [CompleteSpace E] [Module R E] [IsBoundedSMul R E]
 
-/-- The coefficient of `wⁿ` in the product of the power series of `g` and of `c` on the disc
-of `a`. -/
+/-- The coefficient of $`w^n` in the product of the power series of {lean}`g` and of {lean}`c` on
+the disc of {lean}`a`. -/
 private noncomputable def smulLeftCoeff (g : AnalyticStage p h R) (c : AnalyticStage p h E)
     (a : ZMod (p ^ h)) (n : ℕ) : E :=
   ∑ ij ∈ Finset.antidiagonal n, g (a, ij.1) • c (a, ij.2)
@@ -1041,7 +1090,8 @@ private theorem norm_smulLeftCoeff_le (g : AnalyticStage p h R) (c : AnalyticSta
     (norm_smul_le _ _).trans <| mul_le_mul (g.norm_coe_le_norm _) (c.norm_coe_le_norm _)
       (norm_nonneg _) (norm_nonneg _)
 
-/-- The product of `g` and `c` as a vector of `LA_h(E)`, assembled disc by disc. -/
+/-- The product of {lean}`g` and {lean}`c` as a vector of $`\operatorname{LA}_h(E)`, assembled disc
+by disc. -/
 private noncomputable def smulLeftVec (g : AnalyticStage p h R) (c : AnalyticStage p h E) :
     AnalyticStage p h E :=
   ofDiscs (smulLeftCoeff g c) (tendsto_smulLeftCoeff g c)
@@ -1052,9 +1102,10 @@ private theorem smulLeftVec_apply (g : AnalyticStage p h R) (c : AnalyticStage p
 
 variable (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass R S E]
 
-/-- **Multiplication by a coefficient vector** `g ∈ LA_h(R)` on the analytic stage `LA_h(E)`: on
-the disc of `a`, the power series of `g • c` is the Cauchy product of those of `g` and `c`,
-with coefficients `∑_{i + j = n} g(a, i) • c(a, j)`. -/
+/-- *Multiplication by a coefficient vector* $`g \in \operatorname{LA}_h(R)` on the analytic stage
+$`\operatorname{LA}_h(E)`: on the disc of $`a`, the power series of $`g \cdot c` is the Cauchy
+product of those of {lean}`g` and $`c`, with coefficients $`\sum_{i + j = n} g(a, i) \cdot c(a, j)`.
+-/
 noncomputable def smulLeft (g : AnalyticStage p h R) :
     AnalyticStage p h E →L[S] AnalyticStage p h E :=
   let L : AnalyticStage p h E →ₗ[S] AnalyticStage p h E :=
@@ -1071,27 +1122,27 @@ noncomputable def smulLeft (g : AnalyticStage p h R) :
         simpa only [L, LinearMap.coe_mk, AddHom.coe_mk, smulLeftVec_apply] using
           norm_smulLeftCoeff_le g c i.1 i.2 }
 
-/-- The coefficients of `g • c` on the disc of `a` are the Cauchy products of those of `g` and
-`c`. -/
+/-- The coefficients of $`g \cdot c` on the disc of {lean}`a` are the Cauchy products of those of
+{lean}`g` and {lean}`c`. -/
 @[simp]
 theorem smulLeft_apply (g : AnalyticStage p h R) (c : AnalyticStage p h E) (a : ZMod (p ^ h))
     (n : ℕ) :
     smulLeft S g c (a, n) = ∑ ij ∈ Finset.antidiagonal n, g (a, ij.1) • c (a, ij.2) :=
   smulLeftVec_apply g c (a, n)
 
-/-- Multiplication by `g` scales norms by at most `‖g‖`. -/
+/-- Multiplication by {lean}`g` scales norms by at most $`\|g\|`. -/
 theorem norm_smulLeft_le (g : AnalyticStage p h R) (c : AnalyticStage p h E) :
     ‖smulLeft S g c‖ ≤ ‖g‖ * ‖c‖ :=
   (ZeroAtInftyContinuousMap.norm_le (by positivity)).mpr fun i ↦
     smulLeft_apply S g c i.1 i.2 ▸ norm_smulLeftCoeff_le g c i.1 i.2
 
-/-- Multiplication by `g` has operator norm at most `‖g‖`. -/
+/-- Multiplication by {lean}`g` has operator norm at most $`\|g\|`. -/
 theorem opNorm_smulLeft_le {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E]
     [SMulCommClass R 𝕜 E] (g : AnalyticStage p h R) :
     ‖smulLeft (E := E) 𝕜 g‖ ≤ ‖g‖ :=
   ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg g) (norm_smulLeft_le 𝕜 g)
 
-/-- **The product of coefficient vectors evaluates to the product of their evaluations.** -/
+/-- *The product of coefficient vectors evaluates to the product of their evaluations.* -/
 @[simp]
 theorem eval_smulLeft [Module ℤ_[p] R] [IsBoundedSMul ℤ_[p] R] [Module ℤ_[p] E]
     [IsBoundedSMul ℤ_[p] E] [SMulCommClass ℤ_[p] S E] [IsScalarTower ℤ_[p] R E]

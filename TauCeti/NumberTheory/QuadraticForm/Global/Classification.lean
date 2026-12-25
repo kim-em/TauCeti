@@ -10,68 +10,75 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.FormInvariants
 public import TauCeti.NumberTheory.QuadraticForm.Global.LocalRealization
 public import TauCeti.NumberTheory.QuadraticForm.Global.Predicates
 import TauCeti.NumberTheory.QuadraticForm.Global.Squares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local classification of quadratic forms over a number field
 
 Over a nonarchimedean local field, regular quadratic forms are classified by their rank, plain
 discriminant and local Hasse invariant
-(`QuadraticForm.equivalent_iff_finrank_eq_and_discr_eq_and_localHasse_eq`). This file restates
-that classification at a finite place `v` of a number field `K` in terms of the invariants of a
-global regular form `Q`: the rank of the localization `Q_v` is the rank of `Q`, its discriminant
-is the image in `K_vˣ/(K_vˣ)²` of the global discriminant `d(Q)`, and its local Hasse invariant is
-the finite Hasse sign `s_v(Q)`. So `Q_v` is isometric to a regular form `U` over `K_v` exactly when
-these three invariants match those of `U`, and two localizations `Q_v` and `R_v` are isometric
-exactly when `Q` and `R` have the same rank, the same discriminant at `v` and the same Hasse sign
-at `v`.
+({name}`QuadraticForm.equivalent_iff_finrank_eq_and_discr_eq_and_localHasse_eq`). This file restates
+that classification at a finite place $`v` of a number field $`K` in terms of the invariants of a
+global regular form $`Q`: the rank of the localization $`Q_v` is the rank of $`Q`, its discriminant
+is the image in $`K_v^x/(K_v^x)^2` of the global discriminant $`d(Q)`, and its local Hasse invariant
+is the finite Hasse sign $`s_v(Q)`. So $`Q_v` is isometric to a regular form $`U` over $`K_v`
+exactly when these three invariants match those of $`U`, and two localizations $`Q_v` and $`R_v` are
+isometric exactly when $`Q` and $`R` have the same rank, the same discriminant at $`v` and the same
+Hasse sign at $`v`.
 
 Combined with Sylvester's law at the real places, this characterizes local equivalence (at every
 finite and real place) by the rank, the discriminants at the finite places, the finite Hasse signs
 and the real positive indices. By the global square theorem, agreement of the localized
 discriminants outside a finite set of finite places forces equality of the global discriminants in
-`SquareClassGroup K`. Two regular forms are therefore locally equivalent if and only if they have
-the same system of local invariants `QuadraticForm.globalInvariants`, and a global form has system
-`I` if and only if it is isometric at every finite and real place to a family of local forms
-realizing `I`.
+the square class group of $`K`. Two regular forms are therefore locally equivalent if and only if
+they have the same system of local invariants {name}`QuadraticForm.globalInvariants`, and a global
+form has system $`I` if and only if it is isometric at every finite and real place to a family of
+local forms realizing $`I`.
 
 In global notation, the two exceptions of the local realization theorem
-`TauCeti.RegularFormClass.exists_of_realization` are the small-rank conditions of
-`TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsAdmissible`.
+{name}`TauCeti.RegularFormClass.exists_of_realization` are the small-rank conditions of
+{name}`TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsAdmissible`.
 
 ## Main results
 
-* `formClass_atFinitePlace`: the class of the localization of a form at a finite place is the
-  scalar extension of the class of the form.
-* `atFinitePlace_equivalent_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq`: the localization of
-  a global form at a finite place is isometric to a regular local form exactly when their ranks,
-  discriminants and Hasse invariants agree.
-* `equivalent_atFinitePlace_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq`: two localizations at
-  a finite place are isometric exactly when the ranks, the discriminants at that place and the
-  finite Hasse signs agree.
-* `locallyEquivalent_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq_and_realPositiveIndex_eq`:
+* {forward (full := QuadraticForm.formClass_atFinitePlace)}`formClass_atFinitePlace`: the class of
+  the localization of a form at a finite place is the scalar extension of the class of the form.
+* {forward (full := QuadraticForm.atFinitePlace_equivalent_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq)}`atFinitePlace_equivalent_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq`:
+  the localization of a global form at a finite place is isometric to a regular local form exactly
+  when their ranks, discriminants and Hasse invariants agree.
+* {forward (full := QuadraticForm.equivalent_atFinitePlace_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq)}`equivalent_atFinitePlace_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq`:
+  two localizations at a finite place are isometric exactly when the ranks, the discriminants at
+  that place and the finite Hasse signs agree.
+* {forward (full := QuadraticForm.locallyEquivalent_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq_and_realPositiveIndex_eq)}`locallyEquivalent_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq_and_realPositiveIndex_eq`:
   two regular forms are locally equivalent exactly when their ranks, their discriminants at every
   finite place, their finite Hasse signs and their real positive indices agree.
-* `QuadraticForm.discr_eq_of_equivalent_atFinitePlace_of_notMem`,
-  `QuadraticForm.LocallyEquivalent.discr_eq`: local equivalence at all but finitely many finite
-  places (and in particular `LocallyEquivalent`) forces equality of the global discriminants.
-* `QuadraticForm.locallyEquivalent_iff_globalInvariants_eq`: two regular forms are locally
+* {forward}`QuadraticForm.discr_eq_of_equivalent_atFinitePlace_of_notMem`,
+  {forward}`QuadraticForm.LocallyEquivalent.discr_eq`: local equivalence at all but finitely many
+  finite places (and in particular
+  {name (full := QuadraticForm.LocallyEquivalent)}`LocallyEquivalent`) forces equality of the global
+  discriminants.
+* {forward}`QuadraticForm.locallyEquivalent_iff_globalInvariants_eq`: two regular forms are locally
   equivalent if and only if they have the same system of local invariants.
-* `GlobalFormInvariants.IsLocalRealization.equivalent_atFinitePlace`,
-  `GlobalFormInvariants.IsLocalRealization.equivalent_atRealPlace`,
-  `GlobalFormInvariants.IsLocalRealization.globalInvariants_eq_iff`: a regular form has system `I`
-  if and only if it is isometric at every finite and real place to a family realizing `I`.
-* `GlobalFormInvariants.IsLocalRealization.atFinitePlace_equivalent_iff_finiteHasse_eq`: a form
-  with the rank and global discriminant of `I` is isometric at a finite place to a family
-  realizing `I` exactly when its Hasse sign there is the prescribed one.
-* `GlobalFormInvariants.IsLocalRealization.atRealPlace_equivalent_iff_realPositiveIndex_eq`: a
-  form of rank `I.rank` is isometric at a real place to a family realizing `I` exactly when its
-  positive index there is the prescribed one.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsLocalRealization.equivalent_atFinitePlace)}`GlobalFormInvariants.IsLocalRealization.equivalent_atFinitePlace`,
+  {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsLocalRealization.equivalent_atRealPlace)}`GlobalFormInvariants.IsLocalRealization.equivalent_atRealPlace`,
+  {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsLocalRealization.globalInvariants_eq_iff)}`GlobalFormInvariants.IsLocalRealization.globalInvariants_eq_iff`:
+  a regular form has system $`I` if and only if it is isometric at every finite and real place to a
+  family realizing $`I`.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsLocalRealization.atFinitePlace_equivalent_iff_finiteHasse_eq)}`GlobalFormInvariants.IsLocalRealization.atFinitePlace_equivalent_iff_finiteHasse_eq`:
+  a form with the rank and global discriminant of $`I` is isometric at a finite place to a family
+  realizing $`I` exactly when its Hasse sign there is the prescribed one.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsLocalRealization.atRealPlace_equivalent_iff_realPositiveIndex_eq)}`GlobalFormInvariants.IsLocalRealization.atRealPlace_equivalent_iff_realPositiveIndex_eq`:
+  a form of rank {name}`TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.rank` of $`I` is
+  isometric at a real place to a family realizing $`I` exactly when its positive index there is the
+  prescribed one.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 63:20 for the local
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 63:20 for the local
   classification and 66:5 for the local invariants of a global form.
-* J.-P. Serre, *A Course in Arithmetic*, Springer (1973), Chapter IV, §2.3, Theorem 7, and §3.1.
+* J.-P. Serre, _A Course in Arithmetic_, Springer (1973), Chapter IV, §2.3, Theorem 7, and §3.1.
 -/
 
 public section
@@ -97,10 +104,11 @@ theorem formClass_atFinitePlace (Q : _root_.QuadraticForm K V) (hQ : Q.Nondegene
   congr 1
   simp only [atFinitePlace_def]
 
-/-- **Local classification at a finite place, in global notation.** The localization of a regular
-form `Q` at a finite place `v` is isometric to a regular form `U` over `K_v` exactly when the rank
-of `Q` is the dimension of `U`, the image of the global discriminant of `Q` in `K_vˣ/(K_vˣ)²` is
-the discriminant of `U`, and the finite Hasse sign `s_v(Q)` is the local Hasse invariant of `U`. -/
+/-- *Local classification at a finite place, in global notation.* The localization of a regular form
+{lean}`Q` at a finite place {lean}`v` is isometric to a regular form {lean}`U` over $`K_v` exactly
+when the rank of {lean}`Q` is the dimension of {lean}`U`, the image of the global discriminant of
+{lean}`Q` in $`K_v^x/(K_v^x)^2` is the discriminant of {lean}`U`, and the finite Hasse sign
+$`s_v(Q)` is the local Hasse invariant of {lean}`U`. -/
 theorem atFinitePlace_equivalent_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq
     (Q : _root_.QuadraticForm K V) (hQ : Q.Nondegenerate) (v : HeightOneSpectrum (𝓞 K))
     {X : Type*} [AddCommGroup X] [Module (v.adicCompletion K) X]
@@ -115,9 +123,10 @@ theorem atFinitePlace_equivalent_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq
     (Nondegenerate.atFinitePlace hQ v) hU, finiteHasse_def, formClass_atFinitePlace,
     RegularFormClass.discr_baseChange, Module.finrank_baseChange]
 
-/-- **Local classification at a finite place.** The localizations of two regular forms `Q` and
-`R` at a finite place `v` are isometric exactly when `Q` and `R` have the same rank, the images of
-their global discriminants in `K_vˣ/(K_vˣ)²` agree, and their finite Hasse signs at `v` agree. -/
+/-- *Local classification at a finite place.* The localizations of two regular forms {lean}`Q` and
+{lean}`R` at a finite place {lean}`v` are isometric exactly when {lean}`Q` and {lean}`R` have the
+same rank, the images of their global discriminants in $`K_v^x/(K_v^x)^2` agree, and their finite
+Hasse signs at {lean}`v` agree. -/
 theorem equivalent_atFinitePlace_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq
     (Q : _root_.QuadraticForm K V) (hQ : Q.Nondegenerate) (R : _root_.QuadraticForm K W)
     (hR : R.Nondegenerate) (v : HeightOneSpectrum (𝓞 K)) :
@@ -133,7 +142,7 @@ theorem equivalent_atFinitePlace_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq
     formClass_atFinitePlace, RegularFormClass.discr_baseChange, Module.finrank_baseChange,
     finiteHasse_eq_localHasse_baseChange R hR v]
 
-/-- **Local equivalence by invariants.** Two regular forms over a number field are isometric at
+/-- *Local equivalence by invariants.* Two regular forms over a number field are isometric at
 every finite and every real place exactly when they have the same rank, the images of their global
 discriminants agree at every finite place, and they have the same Hasse sign at every finite place
 and the same positive index at every real place. -/
@@ -229,8 +238,8 @@ variable {I : GlobalFormInvariants K}
   {R : {w : InfinitePlace K // w.IsReal} → _root_.QuadraticForm ℝ (Fin I.rank → ℝ)}
   {Q : _root_.QuadraticForm K V} {hQ : Q.Nondegenerate}
 
-/-- A regular form whose system of local invariants is `I` is isometric at every finite place `v`
-to the form at `v` of any family realizing `I`. -/
+/-- A regular form whose system of local invariants is {lean}`I` is isometric at every finite place
+{lean}`v` to the form at {lean}`v` of any family realizing {lean}`I`. -/
 theorem equivalent_atFinitePlace (hL : I.IsLocalRealization U R)
     (hQI : Q.globalInvariants hQ = I) (v : HeightOneSpectrum (𝓞 K)) :
     (Q.atFinitePlace v).Equivalent (U v) := by
@@ -241,9 +250,9 @@ theorem equivalent_atFinitePlace (hL : I.IsLocalRealization U R)
       QuadraticForm.globalInvariants_discr]
   · rw [hL.localHasse_finite, QuadraticForm.globalInvariants_finiteHasse]
 
-/-- A regular form of rank `I.rank` with the global discriminant of `I` is isometric at a finite
-place `v` to the form at `v` of a family realizing `I` exactly when its Hasse sign at `v` is the
-prescribed one. -/
+/-- A regular form of rank {lean}`I.rank` with the global discriminant of {lean}`I` is isometric at
+a finite place {lean}`v` to the form at {lean}`v` of a family realizing {lean}`I` exactly when its
+Hasse sign at {lean}`v` is the prescribed one. -/
 theorem atFinitePlace_equivalent_iff_finiteHasse_eq (hL : I.IsLocalRealization U R)
     (hQr : Module.finrank K V = I.rank)
     (hQd : letI : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
@@ -255,8 +264,9 @@ theorem atFinitePlace_equivalent_iff_finiteHasse_eq (hL : I.IsLocalRealization U
     GlobalFormInvariants.discrAtFinitePlace_def, hQd]
   simp [hQr]
 
-/-- A regular form of rank `I.rank` is isometric at a real place `w` to the form at `w` of a
-family realizing `I` exactly when its positive index at `w` is the prescribed one. -/
+/-- A regular form of rank {lean}`I.rank` is isometric at a real place {lean}`w` to the form at
+{lean}`w` of a family realizing {lean}`I` exactly when its positive index at {lean}`w` is the
+prescribed one. -/
 theorem atRealPlace_equivalent_iff_realPositiveIndex_eq (hL : I.IsLocalRealization U R)
     (hQ : Q.Nondegenerate) (hQr : Module.finrank K V = I.rank)
     (w : {w : InfinitePlace K // w.IsReal}) :
@@ -268,8 +278,8 @@ theorem atRealPlace_equivalent_iff_realPositiveIndex_eq (hL : I.IsLocalRealizati
     ← QuadraticForm.realNegativeIndex_eq_sigNeg, GlobalFormInvariants.realNegativeIndex_def]
   omega
 
-/-- A regular form whose system of local invariants is `I` is isometric at every real place `w`
-to the form at `w` of any family realizing `I`. -/
+/-- A regular form whose system of local invariants is {lean}`I` is isometric at every real place
+{lean}`w` to the form at {lean}`w` of any family realizing {lean}`I`. -/
 theorem equivalent_atRealPlace (hL : I.IsLocalRealization U R)
     (hQI : Q.globalInvariants hQ = I) (w : {w : InfinitePlace K // w.IsReal}) :
     (Q.atRealPlace w).Equivalent (R w) := by
@@ -281,8 +291,8 @@ theorem equivalent_atRealPlace (hL : I.IsLocalRealization U R)
     QuadraticForm.realNegativeIndex_eq_sigNeg]
   exact ⟨rfl, rfl⟩
 
-/-- A regular form has system of local invariants `I` if and only if it is isometric at every
-finite and real place to a family of local forms realizing `I`. -/
+/-- A regular form has system of local invariants {lean}`I` if and only if it is isometric at every
+finite and real place to a family of local forms realizing {lean}`I`. -/
 theorem globalInvariants_eq_iff (hL : I.IsLocalRealization U R) (hQ : Q.Nondegenerate) :
     Q.globalInvariants hQ = I ↔
       (∀ v : HeightOneSpectrum (𝓞 K), (Q.atFinitePlace v).Equivalent (U v)) ∧

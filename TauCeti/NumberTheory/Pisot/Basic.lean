@@ -13,40 +13,45 @@ import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 import Mathlib.Analysis.Polynomial.MahlerMeasure
 import TauCeti.FieldTheory.Minpoly.IsConjRoot
 import TauCeti.NumberTheory.Real.GoldenRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pisot numbers
 
-A *Pisot number* is a real algebraic integer `θ > 1` all of whose other complex conjugates lie in
-the open unit disc: every complex root `z ≠ θ` of `minpoly ℤ θ` satisfies `‖z‖ < 1`. Degree one is
-allowed, so the integers `n ≥ 2` are Pisot numbers, while `1` is not. Integrality is part of the
-definition: `3 / 2` has no other conjugate but is not a Pisot number.
+A _Pisot number_ is a real algebraic integer $`\theta > 1` all of whose other complex conjugates lie
+in the open unit disc: every complex root $`z \ne \theta` of
+$`\operatorname{minpoly}(\mathbb{Z}, \theta)` satisfies $`\|z\| < 1`. Degree one is allowed, so the
+integers $`n \ge 2` are Pisot numbers, while $`1` is not. Integrality is part of the definition:
+$`3 / 2` has no other conjugate but is not a Pisot number.
 
 The powers of a Pisot number are close to integers, and the smallest Pisot number, the real root
-of `X³ - X - 1`, is the constant in Smyth's lower bound for the Mahler measure of a nonreciprocal
+of $`X^3 - X - 1`, is the constant in Smyth's lower bound for the Mahler measure of a nonreciprocal
 algebraic integer. A conjugate on the unit circle instead leads to Salem numbers.
 
 ## Main definitions
 
-* `TauCeti.IsPisot θ`: `θ` is a Pisot number.
+* {forward_lean}`TauCeti.IsPisot θ`: $`\theta` is a Pisot number.
 
 ## Main results
 
-* `TauCeti.IsPisot.eq_of_one_le_norm`: `θ` is the only conjugate of a Pisot number `θ` outside the
-  open unit disc.
-* `TauCeti.isPisot_iff_minpoly_rat`: the definition read with the minimal polynomial over `ℚ`.
-* `TauCeti.IsPisot.of_monic`: a real root `θ > 1` of a monic integer polynomial, all of whose
-  other complex roots lie in the open unit disc, is a Pisot number; the polynomial need not be
-  irreducible.
-* `TauCeti.isPisot_intCast_iff`, `TauCeti.isPisot_natCast_iff`: an integer is a Pisot number
-  exactly when it is at least `2`.
-* `TauCeti.isPisot_goldenRatio`: the golden ratio is a Pisot number.
+* {forward}`TauCeti.IsPisot.eq_of_one_le_norm`: $`\theta` is the only conjugate of a Pisot number
+  $`\theta` outside the open unit disc.
+* {forward}`TauCeti.isPisot_iff_minpoly_rat`: the definition read with the minimal polynomial over
+  $`\mathbb{Q}`.
+* {forward}`TauCeti.IsPisot.of_monic`: a real root $`\theta > 1` of a monic integer polynomial, all
+  of whose other complex roots lie in the open unit disc, is a Pisot number; the polynomial need not
+  be irreducible.
+* {forward}`TauCeti.isPisot_intCast_iff`, {forward}`TauCeti.isPisot_natCast_iff`: an integer is a
+  Pisot number exactly when it is at least $`2`.
+* {forward}`TauCeti.isPisot_goldenRatio`: the golden ratio is a Pisot number.
 
 ## References
 
-* C. Smyth, *Seventy years of Salem numbers*, Bull. Lond. Math. Soc. 47 (2015), §1.
-* C. Smyth, *The Mahler measure of algebraic numbers: a survey* (2008), §§1, 5.1.
-* V. Srivastava, S. Gollapudi, *Pisot numbers*, Euler Circle (2018), §§1–2.
+* C. Smyth, _Seventy years of Salem numbers_, Bull. Lond. Math. Soc. 47 (2015), §1.
+* C. Smyth, _The Mahler measure of algebraic numbers: a survey_ (2008), §§1, 5.1.
+* V. Srivastava, S. Gollapudi, _Pisot numbers_, Euler Circle (2018), §§1–2.
 -/
 
 public section
@@ -55,13 +60,13 @@ open Polynomial
 
 namespace TauCeti
 
-/-- A real number `θ` is a *Pisot number* if it is an algebraic integer, `1 < θ`, and every other
-complex conjugate of `θ`, that is, every complex root `z ≠ θ` of `minpoly ℤ θ`, satisfies
-`‖z‖ < 1`. -/
+/-- A real number {lean}`θ` is a _Pisot number_ if it is an algebraic integer, $`1 < \theta`, and
+every other complex conjugate of {lean}`θ`, that is, every complex root $`z \ne \theta` of
+{lean}`minpoly ℤ θ`, satisfies $`\|z\| < 1`. -/
 structure IsPisot (θ : ℝ) : Prop where
   /-- A Pisot number is an algebraic integer. -/
   isIntegral : IsIntegral ℤ θ
-  /-- A Pisot number is greater than `1`. -/
+  /-- A Pisot number is greater than $`1`. -/
   one_lt : 1 < θ
   /-- Every conjugate of a Pisot number other than itself lies in the open unit disc. -/
   norm_lt_one ⦃z : ℂ⦄ : z ∈ (minpoly ℤ θ).aroots ℂ → z ≠ θ → ‖z‖ < 1
@@ -70,14 +75,14 @@ namespace IsPisot
 
 variable {θ : ℝ}
 
-/-- A Pisot number `θ` is the only conjugate of `θ` outside the open unit disc. -/
+/-- A Pisot number {lean}`θ` is the only conjugate of {lean}`θ` outside the open unit disc. -/
 theorem eq_of_one_le_norm (h : IsPisot θ) {z : ℂ} (hz : z ∈ (minpoly ℤ θ).aroots ℂ)
     (hz1 : 1 ≤ ‖z‖) : z = θ :=
   of_not_not fun hne ↦ (h.norm_lt_one hz hne).not_ge hz1
 
-/-- A real root `θ > 1` of a monic integer polynomial `P`, all of whose complex roots other than
-`θ` lie in the open unit disc, is a Pisot number. The polynomial `P` need not be irreducible, and
-the hypothesis only concerns the roots different from `θ`. -/
+/-- A real root $`\theta > 1` of a monic integer polynomial {lean}`P`, all of whose complex roots
+other than {lean}`θ` lie in the open unit disc, is a Pisot number. The polynomial {lean}`P` need not
+be irreducible, and the hypothesis only concerns the roots different from {lean}`θ`. -/
 theorem of_monic {P : ℤ[X]} (hP : P.Monic) (hθ : aeval θ P = 0) (h1 : 1 < θ)
     (hroots : ∀ z ∈ P.aroots ℂ, z ≠ θ → ‖z‖ < 1) : IsPisot θ := by
   have hint : IsIntegral ℤ θ := ⟨P, hP, by rwa [← aeval_def]⟩
@@ -86,9 +91,9 @@ theorem of_monic {P : ℤ[X]} (hP : P.Monic) (hθ : aeval θ P = 0) (h1 : 1 < θ
 
 end IsPisot
 
-/-- A real number is a Pisot number if and only if it is an algebraic integer, it is greater
-than `1`, and every complex root `z ≠ θ` of its minimal polynomial over `ℚ` satisfies
-`‖z‖ < 1`. -/
+/-- A real number is a Pisot number if and only if it is an algebraic integer, it is greater than
+$`1`, and every complex root $`z \ne \theta` of its minimal polynomial over $`\mathbb{Q}` satisfies
+$`\|z\| < 1`. -/
 theorem isPisot_iff_minpoly_rat {θ : ℝ} :
     IsPisot θ ↔ IsIntegral ℤ θ ∧ 1 < θ ∧ ∀ z ∈ (minpoly ℚ θ).aroots ℂ, z ≠ θ → ‖z‖ < 1 := by
   refine ⟨fun h ↦ ⟨h.isIntegral, h.one_lt, ?_⟩, fun ⟨hint, h1, h⟩ ↦ ⟨hint, h1, ?_⟩⟩
@@ -96,7 +101,7 @@ theorem isPisot_iff_minpoly_rat {θ : ℝ} :
     exact h.norm_lt_one
   · rwa [minpoly.isIntegrallyClosed_eq_field_fractions' ℚ hint, aroots_map] at h
 
-/-- An integer is a Pisot number exactly when it is at least `2`. -/
+/-- An integer is a Pisot number exactly when it is at least $`2`. -/
 @[simp]
 theorem isPisot_intCast_iff {n : ℤ} : IsPisot n ↔ 2 ≤ n := by
   refine ⟨fun h ↦ by exact_mod_cast h.one_lt, fun hn ↦ ?_⟩
@@ -104,18 +109,18 @@ theorem isPisot_intCast_iff {n : ℤ} : IsPisot n ↔ 2 ≤ n := by
   rw [aroots_X_sub_C, Multiset.mem_singleton, eq_intCast] at hz
   exact absurd (hz.trans (Complex.ofReal_intCast n).symm) hne
 
-/-- A natural number is a Pisot number exactly when it is at least `2`. -/
+/-- A natural number is a Pisot number exactly when it is at least $`2`. -/
 @[simp]
 theorem isPisot_natCast_iff {n : ℕ} : IsPisot n ↔ 2 ≤ n := by
   simpa using isPisot_intCast_iff (n := n)
 
-/-- A numeral `n ≥ 2` is a Pisot number. -/
+/-- A numeral $`n \ge 2` is a Pisot number. -/
 @[simp]
 theorem isPisot_ofNat (n : ℕ) [n.AtLeastTwo] : IsPisot (ofNat(n) : ℝ) :=
   isPisot_natCast_iff.mpr Nat.AtLeastTwo.prop
 
-/-- The golden ratio `φ = (1 + √5) / 2` is a Pisot number: its conjugate `ψ = (1 - √5) / 2`
-satisfies `|ψ| < 1`. -/
+/-- The golden ratio $`\varphi = (1 + \sqrt{5}) / 2` is a Pisot number: its conjugate
+$`\psi = (1 - \sqrt{5}) / 2` satisfies $`|\psi| < 1`. -/
 theorem isPisot_goldenRatio : IsPisot Real.goldenRatio := by
   refine IsPisot.of_monic (P := X ^ 2 - X - 1) (by monicity!) ?_ Real.one_lt_goldenRatio ?_
   · simp [Real.goldenRatio_sq]

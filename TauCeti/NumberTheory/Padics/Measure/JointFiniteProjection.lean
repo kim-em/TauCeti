@@ -8,16 +8,18 @@ module
 public import TauCeti.NumberTheory.Padics.Measure.FiniteProjection
 public import TauCeti.NumberTheory.Padics.RingHoms
 
+set_option doc.verso true
+
 /-!
 # Joint finite and coefficient projections of p-adic measures
 
-Reducing the coefficients of a finite projection modulo a power of `p` gives a finite coordinate
-of an integral `p`-adic measure.  This file constructs these joint coordinates, proves their
+Reducing the coefficients of a finite projection modulo a power of $`p` gives a finite coordinate
+of an integral $`p`-adic measure.  This file constructs these joint coordinates, proves their
 compatibility in both the coefficient precision and the finite quotient, and shows that the full
 family of joint coordinates determines a measure on a profinite space.
 
 The construction follows the finite-coefficient description in Rodrigues Jacinto and Williams,
-*An introduction to p-adic L-functions*, Sections 3.2--3.3.
+_An introduction to p-adic L-functions_, Sections 3.2--3.3.
 -/
 
 public noncomputable section
@@ -29,15 +31,15 @@ variable {X A B : Type*} [TopologicalSpace X] [TopologicalSpace A] [TopologicalS
 
 namespace AbstractMeasure
 
-/-- The joint finite projection reduces every coefficient of a finite projection modulo `p ^ r`.
+/-- The joint finite projection reduces every coefficient of a finite projection modulo $`p^r`.
 
-The precision `r` and the finite quotient `q` are independent parameters. -/
+The precision {lean}`r` and the finite quotient {lean}`q` are independent parameters. -/
 def jointFiniteProjection (r : ℕ) [Finite A] [DiscreteTopology A] (q : C(X, A)) :
     D(X, ℤ_[p]) →+ A →₀ ZMod (p ^ r) :=
   (Finsupp.mapRange.addMonoidHom (PadicInt.toZModPow r).toAddMonoidHom).comp
     (finiteProjection q).toAddMonoidHom
 
-/-- A joint finite coefficient is the corresponding finite coefficient reduced modulo `p ^ r`. -/
+/-- A joint finite coefficient is the corresponding finite coefficient reduced modulo $`p^r`. -/
 @[simp]
 theorem jointFiniteProjection_apply (r : ℕ) [Finite A] [DiscreteTopology A]
     (q : C(X, A)) (μ : D(X, ℤ_[p])) (a : A) :
@@ -96,7 +98,7 @@ theorem jointFiniteProjection_comp (r : ℕ) [Finite A] [Finite B]
   exact (Finsupp.mapDomain_mapRange t (finiteProjection q μ) _ (map_zero _) (map_add _)).symm
 
 /-- The joint finite projection of a Dirac measure is the point mass at its image, with coefficient
-one in `ZMod (p ^ r)`. -/
+one in {lean}`ZMod (p ^ r)`. -/
 @[simp]
 theorem jointFiniteProjection_dirac (r : ℕ) [Finite A] [DiscreteTopology A]
     (q : C(X, A)) (x : X) :
@@ -107,7 +109,7 @@ section Profinite
 
 variable [CompactSpace X] [T2Space X] [TotallyDisconnectedSpace X]
 
-/-- An integral `p`-adic measure on a profinite space is determined by its binary projections
+/-- An integral {lean}`p`-adic measure on a profinite space is determined by its binary projections
 at all coefficient precisions. -/
 theorem jointFiniteProjection_ext (μ ν : D(X, ℤ_[p]))
     (h : ∀ (r : ℕ) (q : C(X, Fin 2)),

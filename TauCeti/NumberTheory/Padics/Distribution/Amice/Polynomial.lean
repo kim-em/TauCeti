@@ -7,41 +7,45 @@ module
 
 public import TauCeti.NumberTheory.Padics.Distribution.Amice.Mahler
 public import TauCeti.NumberTheory.Padics.MahlerBasis.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of polynomial functions in the analytic stages
 
-Let `E` be a complete ultrametric normed `ℤ_p`-module with contractive action which is also a
-`ℚ_p`-vector space. The `E`-valued polynomial functions on `ℤ_p`
-(`TauCeti.ContinuousMap.polynomialFunctions ℤ_[p] E`, the span of the monomials `x ↦ xᵏ • a`) are
-analytic on the discs of every level `h`, and their coefficient vectors are dense in the analytic
-stage `LA_h(E)`.
-This is the one-variable case of the density of polynomials among locally analytic functions.
+Let $`E` be a complete ultrametric normed $`\mathbb{Z}_p`-module with contractive action which is
+also a $`\mathbb{Q}_p`-vector space. The $`E`-valued polynomial functions on $`\mathbb{Z}_p`
+({name}`TauCeti.ContinuousMap.polynomialFunctions` with $`R = \mathbb{Z}_p`, the span of the
+monomials $`x \mapsto x^k \cdot a`) are analytic on the discs of every level $`h`, and their
+coefficient vectors are dense in the analytic stage $`\operatorname{LA}_h(E)`. This is the
+one-variable case of the density of polynomials among locally analytic functions.
 
 The proof reads Amice's theorem through Mahler coordinates. A continuous function is a polynomial
 function exactly when only finitely many of its Mahler coefficients are nonzero
-(`TauCeti.PadicInt.mem_polynomialFunctions_iff_eventually_mahlerEquiv_eq_zero`). The Mahler
-coefficients of the function defined by `c ∈ LA_h(E)` are `⌊n / pʰ⌋!` times the Amice
-coordinates of `c` (`TauCeti.AnalyticStage.mahlerEquiv_eval`), and these factorials act
-invertibly on `E`. So `c` defines a polynomial function exactly when its Amice coordinates are
-eventually zero. Amice's isometry `TauCeti.AnalyticStage.amiceEquiv : C₀(ℕ, E) ≃ₗᵢ LA_h(E)`
-carries the dense set of finitely supported null sequences onto these vectors, which are
-therefore dense. The density is for the Gauss norm of the stage, which bounds the supremum norm
-of the functions.
+({name}`TauCeti.PadicInt.mem_polynomialFunctions_iff_eventually_mahlerEquiv_eq_zero`). The Mahler
+coefficients of the function defined by $`c \in \operatorname{LA}_h(E)` are
+$`\lfloor n / p^h\rfloor!` times the Amice coordinates of $`c`
+({name}`TauCeti.AnalyticStage.mahlerEquiv_eval`), and these factorials act invertibly on $`E`. So
+$`c` defines a polynomial function exactly when its Amice coordinates are eventually zero. Amice's
+isometry {name}`TauCeti.AnalyticStage.amiceEquiv`, a linear isometric equivalence
+$`C_0(\mathbb{N}, E) \simeq_{li} \operatorname{LA}_h(E)`, carries the dense set of finitely
+supported null sequences onto these vectors, which are therefore dense. The density is for the Gauss
+norm of the stage, which bounds the supremum norm of the functions.
 
 ## Main results
 
-* `TauCeti.AnalyticStage.eval_mem_polynomialFunctions_iff`: a coefficient vector defines a
+* {forward}`TauCeti.AnalyticStage.eval_mem_polynomialFunctions_iff`: a coefficient vector defines a
   polynomial function exactly when its Amice coordinates are eventually zero.
-* `TauCeti.AnalyticStage.polynomialFunctions_subset_range_eval`: every polynomial function is
-  analytic on the discs of every level.
-* `TauCeti.AnalyticStage.dense_setOf_eval_mem_polynomialFunctions`: the coefficient vectors of
-  polynomial functions are dense in every analytic stage.
+* {forward}`TauCeti.AnalyticStage.polynomialFunctions_subset_range_eval`: every polynomial function
+  is analytic on the discs of every level.
+* {forward}`TauCeti.AnalyticStage.dense_setOf_eval_mem_polynomialFunctions`: the coefficient vectors
+  of polynomial functions are dense in every analytic stage.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964), 117–180.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964), 117–180.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
 -/
 
 public section
@@ -58,9 +62,9 @@ variable {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul �
   (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
   {h : ℕ}
 
-/-- A coefficient vector `c ∈ LA_h(E)` defines a polynomial function exactly when its Amice
-coordinates are eventually zero, that is, when `c` is a finite combination of Amice's
-polynomials `e_{h,n}(x) = ⌊n / pʰ⌋! (x choose n)`. -/
+/-- A coefficient vector $`c \in \operatorname{LA}_h(E)` defines a polynomial function exactly when
+its Amice coordinates are eventually zero, that is, when {lean}`c` is a finite combination of
+Amice's polynomials $`e_{h,n}(x) = \lfloor n / p^h\rfloor! \binom{x}{n}`. -/
 theorem eval_mem_polynomialFunctions_iff (c : AnalyticStage p h E) :
     eval S c ∈ ContinuousMap.polynomialFunctions ℤ_[p] E ↔
       ∀ᶠ n in atTop, (amiceEquiv p h S).symm c n = 0 := by
@@ -68,8 +72,8 @@ theorem eval_mem_polynomialFunctions_iff (c : AnalyticStage p h E) :
   refine eventually_congr (.of_forall fun n ↦ ?_)
   simp [amiceEquiv_symm_apply, factorial_ne_zero]
 
-/-- Every polynomial function on `ℤ_p` is analytic on the discs of every level `h`: it is the
-evaluation of a coefficient vector in `LA_h(E)`. -/
+/-- Every polynomial function on $`\mathbb{Z}_p` is analytic on the discs of every level {lean}`h`:
+it is the evaluation of a coefficient vector in $`\operatorname{LA}_h(E)`. -/
 theorem polynomialFunctions_subset_range_eval :
     (ContinuousMap.polynomialFunctions ℤ_[p] E : Set C(ℤ_[p], E)) ⊆
       Set.range (eval (p := p) (h := h) S) := by
@@ -78,8 +82,9 @@ theorem polynomialFunctions_subset_range_eval :
   rw [mem_range_eval_iff]
   exact tendsto_const_nhds.congr' (hf.mono fun n hn ↦ by simp [hn])
 
-/-- **Density of polynomials in an analytic stage.** The coefficient vectors in `LA_h(E)` of the
-polynomial functions on `ℤ_p` are dense in `LA_h(E)` for its Gauss norm. -/
+/-- *Density of polynomials in an analytic stage.* The coefficient vectors in
+$`\operatorname{LA}_h(E)` of the polynomial functions on $`\mathbb{Z}_p` are dense in
+$`\operatorname{LA}_h(E)` for its Gauss norm. -/
 theorem dense_setOf_eval_mem_polynomialFunctions :
     Dense {c : AnalyticStage p h E | eval S c ∈ ContinuousMap.polynomialFunctions ℤ_[p] E} := by
   refine ((amiceEquiv p h S (E := E)).surjective.denseRange.dense_image

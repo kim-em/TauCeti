@@ -8,56 +8,64 @@ module
 public import TauCeti.NumberTheory.Padics.Measure.Units.Moments
 public import TauCeti.RingTheory.Iwasawa.Pseudomeasure
 public import Mathlib.Topology.Algebra.Group.CompactOpen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Evaluation of pseudo-measures on `ℤ_pˣ` at characters
+# Evaluation of pseudo-measures on $`\mathbb{Z}_p^x` at characters
 
-Let `M = D(ℤ_pˣ, ℤ_p)` be the convolution algebra of measures on the unit group and `Q` its total
-quotient ring. A pseudo-measure is an element `z : Q` such that `(δ_a - 1) z` is a measure for
-every unit `a`; the `p`-adic zeta function of Kubota–Leopoldt is the basic example. Since the
-character integral `μ ↦ μ κ` of a nontrivial continuous character `κ` does not extend to `Q`, a
-pseudo-measure is evaluated at `κ` by clearing a denominator: for any `g` with `κ g ≠ 1`,
+Let $`M = D(\mathbb{Z}_p^x, \mathbb{Z}_p)` be the convolution algebra of measures on the unit group
+and $`Q` its total quotient ring. A pseudo-measure is an element $`z : Q` such that
+$`(\delta_a - 1) z` is a measure for every unit $`a`; the $`p`-adic zeta function of Kubota–Leopoldt
+is the basic example. Since the character integral $`\mu \mapsto \mu \kappa` of a nontrivial
+continuous character $`\kappa` does not extend to $`Q`, a pseudo-measure is evaluated at $`\kappa`
+by clearing a denominator: for any $`g` with $`\kappa g \ne 1`,
 
-  `E_κ(z) = (n_g(z))(κ) / (κ g - 1)`,
+  $`E_{\kappa}(z) = (n_g(z))(\kappa) / (\kappa g - 1)`,
 
-where `n_g(z) = (δ_g - 1) z ∈ M` is the cleared numerator. This value lies in `ℚ_p` and does not
-depend on `g`. It is the unique additive extension of `μ ↦ μ κ` to pseudo-measures that is
-compatible with the action of measures.
+where $`n_g(z) = (\delta_g - 1) z \in M` is the cleared numerator. This value lies in
+$`\mathbb{Q}_p` and does not depend on $`g`. It is the unique additive extension of
+$`\mu \mapsto \mu \kappa` to pseudo-measures that is compatible with the action of measures.
 
 The positive moments of a pseudo-measure are its evaluations at the power characters
-`u ↦ u ^ k`, `k > 0`. Clearing denominators with the regular element `δ_{1+p} - 1` reduces the
-statement that these moments determine a pseudo-measure to the corresponding statement for
-measures, `AbstractMeasure.units_eq_zero_of_positive_moments`. Hence the nontrivial characters
-separate pseudo-measures.
+$`u \mapsto u^k`, $`k > 0`. Clearing denominators with the regular element $`\delta_{1+p} - 1`
+reduces the statement that these moments determine a pseudo-measure to the corresponding statement
+for measures, {name}`AbstractMeasure.units_eq_zero_of_positive_moments`. Hence the nontrivial
+characters separate pseudo-measures.
 
-Near a parameter at which `κ g ≠ 1`, the ratio formula at the fixed clearing element `g` shows
-that the evaluation varies continuously with the character.
+Near a parameter at which $`\kappa g \ne 1`, the ratio formula at the fixed clearing element $`g`
+shows that the evaluation varies continuously with the character.
 
 ## Main definitions
 
-* `AbstractMeasure.unitsPseudomeasures p`: the pseudo-measures on `ℤ_pˣ`, an `M`-submodule of the
-  total quotient ring of `M`.
-* `ContinuousMonoidHom.unitCharacterEval κ hκ`: evaluation of pseudo-measures at a nontrivial
-  continuous character `κ : ℤ_pˣ →ₜ* ℤ_p`, with values in `ℚ_p`.
+* {forward}`AbstractMeasure.unitsPseudomeasures` applied to $`p`: the pseudo-measures on
+  $`\mathbb{Z}_p^x`, an $`M`-submodule of the total quotient ring of $`M`.
+* {forward}`ContinuousMonoidHom.unitCharacterEval` applied to κ and a nontriviality hypothesis hκ:
+  evaluation of pseudo-measures at a nontrivial continuous character $`\kappa`, a continuous monoid
+  homomorphism from $`\mathbb{Z}_p^\times` to $`\mathbb{Z}_p`, with values in $`\mathbb{Q}_p`.
 
 ## Main results
 
-* `ContinuousMonoidHom.unitCharacterEval_spec`: the cleared identity
-  `(κ g - 1) E_κ(z) = n_g(z)(κ)`, for every `g`.
-* `ContinuousMonoidHom.unitCharacterEval_eq_div`: the ratio formula at any `g` with `κ g ≠ 1`.
-* `ContinuousMonoidHom.unitCharacterEval_integral` and `ContinuousMonoidHom.unitCharacterEval_smul`:
-  `E_κ` extends `μ ↦ μ κ` and is compatible with the action of measures.
-* `ContinuousMonoidHom.unitCharacterEval_unique`: these two properties characterise `E_κ`.
-* `ContinuousMonoidHom.continuous_unitCharacterEval`: for a continuous family of characters
-  `κ_s`, the value `E_{κ_s}(z)` is continuous in `s` away from the trivial character.
-* `AbstractMeasure.unitsPseudomeasure_eq_zero_of_positive_moments`: a pseudo-measure with vanishing
-  positive moments is zero.
-* `AbstractMeasure.unitCharacterEval_ext`: pseudo-measures with the same evaluation at every
-  nontrivial character are equal.
+* {forward}`ContinuousMonoidHom.unitCharacterEval_spec`: the cleared identity
+  $`(\kappa g - 1) E_{\kappa}(z) = n_g(z)(\kappa)`, for every $`g`.
+* {forward}`ContinuousMonoidHom.unitCharacterEval_eq_div`: the ratio formula at any $`g` with
+  $`\kappa g \ne 1`.
+* {forward}`ContinuousMonoidHom.unitCharacterEval_integral` and
+  {forward}`ContinuousMonoidHom.unitCharacterEval_smul`: $`E_{\kappa}` extends
+  $`\mu \mapsto \mu \kappa` and is compatible with the action of measures.
+* {forward}`ContinuousMonoidHom.unitCharacterEval_unique`: these two properties characterise
+  $`E_{\kappa}`.
+* {forward}`ContinuousMonoidHom.continuous_unitCharacterEval`: for a continuous family of characters
+  $`\kappa_s`, the value $`E_{\kappa_s}(z)` is continuous in $`s` away from the trivial character.
+* {forward}`AbstractMeasure.unitsPseudomeasure_eq_zero_of_positive_moments`: a pseudo-measure with
+  vanishing positive moments is zero.
+* {forward}`AbstractMeasure.unitCharacterEval_ext`: pseudo-measures with the same evaluation at
+  every nontrivial character are equal.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.6,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.6,
   Definition 3.34, equation (3-11), Remark 3.35 and Lemma 3.36.
 -/
 
@@ -72,8 +80,9 @@ variable {p : ℕ} [Fact p.Prime]
 namespace AbstractMeasure
 
 variable (p) in
-/-- The pseudo-measures on `ℤ_pˣ`: the elements `z` of the total quotient ring of
-`D(ℤ_pˣ, ℤ_p)` such that `(δ_a - 1) z` is a measure for every unit `a`. -/
+/-- The pseudo-measures on $`\mathbb{Z}_p^x`: the elements $`z` of the total quotient ring of
+$`D(\mathbb{Z}_p^x, \mathbb{Z}_p)` such that $`(\delta_a - 1) z` is a measure for every unit $`a`.
+-/
 abbrev unitsPseudomeasures : Submodule D(ℤ_[p]ˣ, ℤ_[p]) (FractionRing D(ℤ_[p]ˣ, ℤ_[p])) :=
   pseudomeasures (diracHom (R := ℤ_[p])) (FractionRing D(ℤ_[p]ˣ, ℤ_[p]))
 
@@ -85,11 +94,13 @@ open AbstractMeasure
 
 variable (κ : ℤ_[p]ˣ →ₜ* ℤ_[p])
 
-/-- The character integral `μ ↦ μ κ` on `D(ℤ_pˣ, ℤ_p)`, followed by the inclusion `ℤ_p → ℚ_p`. -/
+/-- The character integral $`\mu \mapsto \mu \kappa` on $`D(\mathbb{Z}_p^x, \mathbb{Z}_p)`, followed
+by the inclusion $`\mathbb{Z}_p \to \mathbb{Q}_p`. -/
 private def toPadicRingHom : D(ℤ_[p]ˣ, ℤ_[p]) →+* ℚ_[p] :=
   (algebraMap ℤ_[p] ℚ_[p]).comp (characterIntegralAlgHom κ).toRingHom
 
-/-- For the algebra structure on `ℚ_p` given by `toPadicRingHom κ`, `algebraMap` is `μ ↦ μ κ`. -/
+/-- For the algebra structure on $`\mathbb{Q}_p` given by {lean}`toPadicRingHom κ`,
+{name}`algebraMap` is $`\mu \mapsto \mu \kappa`. -/
 private theorem algebraMap_toAlgebra_apply (μ : D(ℤ_[p]ˣ, ℤ_[p])) :
     letI := (toPadicRingHom κ).toAlgebra
     algebraMap D(ℤ_[p]ˣ, ℤ_[p]) ℚ_[p] μ = (μ κ.toContinuousMap : ℚ_[p]) := by
@@ -111,27 +122,27 @@ private theorem coe_apply_sub_one_ne_zero {g : ℤ_[p]ˣ} (hg : κ g ≠ 1) :
     (κ g : ℚ_[p]) - 1 ≠ 0 := by
   exact_mod_cast PadicInt.coe_ne_zero.2 (sub_ne_zero.2 hg)
 
-/-- For the algebra structure given by `μ ↦ μ κ`, the clearing factor `δ_g - 1` of a unit `g` with
-`κ g ≠ 1` maps to a unit of `ℚ_p`. -/
+/-- For the algebra structure given by $`\mu \mapsto \mu \kappa`, the clearing factor
+$`\delta_g - 1` of a unit {lean}`g` with {lean}`κ g ≠ 1` maps to a unit of $`\mathbb{Q}_p`. -/
 private theorem isUnit_algebraMap_dirac_sub_one {g : ℤ_[p]ˣ} (hg : κ g ≠ 1) :
     letI := (toPadicRingHom κ).toAlgebra
     IsUnit (algebraMap D(ℤ_[p]ˣ, ℤ_[p]) ℚ_[p] (diracHom g - 1)) := by
   rw [algebraMap_toAlgebra_dirac_sub_one]
   exact Ne.isUnit (coe_apply_sub_one_ne_zero κ hg)
 
-/-- Evaluation of pseudo-measures on `ℤ_pˣ` at a nontrivial continuous character `κ`: the
-pseudo-measure `z` is sent to `n_g(z)(κ) / (κ g - 1)` in `ℚ_p`, for any `g` with `κ g ≠ 1`, where
-`n_g(z) = (δ_g - 1) z` is the cleared numerator. The value does not depend on `g`
-(`unitCharacterEval_eq_div`). -/
+/-- Evaluation of pseudo-measures on $`\mathbb{Z}_p^x` at a nontrivial continuous character
+{lean}`κ`: the pseudo-measure $`z` is sent to $`n_g(z)(\kappa) / (\kappa g - 1)` in $`\mathbb{Q}_p`,
+for any $`g` with $`\kappa g \ne 1`, where $`n_g(z) = (\delta_g - 1) z` is the cleared numerator.
+The value does not depend on $`g` ({forward}`unitCharacterEval_eq_div`). -/
 def unitCharacterEval (hκ : κ ≠ 1) : unitsPseudomeasures p →+ ℚ_[p] :=
   letI := (toPadicRingHom κ).toAlgebra
   (evalAt (diracHom (R := ℤ_[p])) (FractionRing D(ℤ_[p]ˣ, ℤ_[p])) ℚ_[p]
     (exists_apply_ne_one hκ).choose
     (isUnit_algebraMap_dirac_sub_one κ (exists_apply_ne_one hκ).choose_spec)).toAddMonoidHom
 
-/-- `unitCharacterEval` is `evalAt` at the chosen clearing element, for the algebra structure on
-`ℚ_p` given by `μ ↦ μ κ`. All of its properties are derived from the `evalAt` API through this
-unfolding. -/
+/-- {name}`unitCharacterEval` is {name}`evalAt` at the chosen clearing element, for the algebra
+structure on $`\mathbb{Q}_p` given by $`\mu \mapsto \mu \kappa`. All of its properties are derived
+from the {name}`evalAt` API through this unfolding. -/
 private theorem unitCharacterEval_apply (hκ : κ ≠ 1) (z : unitsPseudomeasures p) :
     letI := (toPadicRingHom κ).toAlgebra
     κ.unitCharacterEval hκ z =
@@ -139,8 +150,9 @@ private theorem unitCharacterEval_apply (hκ : κ ≠ 1) (z : unitsPseudomeasure
         (isUnit_algebraMap_dirac_sub_one κ (exists_apply_ne_one hκ).choose_spec) z :=
   rfl
 
-/-- The cleared identity for the evaluation at a nontrivial character: for every unit `g`,
-`(κ g - 1) E_κ(z) = n_g(z)(κ)`, where `n_g(z) = (δ_g - 1) z` is the cleared numerator. -/
+/-- The cleared identity for the evaluation at a nontrivial character: for every unit {lean}`g`,
+$`(\kappa g - 1) E_{\kappa}(z) = n_g(z)(\kappa)`, where $`n_g(z) = (\delta_g - 1) z` is the cleared
+numerator. -/
 theorem unitCharacterEval_spec (hκ : κ ≠ 1) (g : ℤ_[p]ˣ) (z : unitsPseudomeasures p) :
     ((κ g : ℚ_[p]) - 1) * κ.unitCharacterEval hκ z =
       (numerator (diracHom (R := ℤ_[p])) _ g z κ.toContinuousMap : ℚ_[p]) := by
@@ -149,8 +161,8 @@ theorem unitCharacterEval_spec (hκ : κ ≠ 1) (g : ℤ_[p]ˣ) (z : unitsPseudo
     ← algebraMap_toAlgebra_apply]
   exact evalAt_cross _ g _ z
 
-/-- The ratio formula: for any unit `g` with `κ g ≠ 1`, the evaluation of a pseudo-measure `z` at
-`κ` is `n_g(z)(κ) / (κ g - 1)`. -/
+/-- The ratio formula: for any unit {lean}`g` with {lean}`κ g ≠ 1`, the evaluation of a
+pseudo-measure {lean}`z` at {lean}`κ` is $`n_g(z)(\kappa) / (\kappa g - 1)`. -/
 theorem unitCharacterEval_eq_div (hκ : κ ≠ 1) {g : ℤ_[p]ˣ} (hg : κ g ≠ 1)
     (z : unitsPseudomeasures p) :
     κ.unitCharacterEval hκ z =
@@ -158,8 +170,8 @@ theorem unitCharacterEval_eq_div (hκ : κ ≠ 1) {g : ℤ_[p]ˣ} (hg : κ g ≠
         by
   rw [eq_div_iff (coe_apply_sub_one_ne_zero κ hg), mul_comm, unitCharacterEval_spec]
 
-/-- The evaluation at `κ` extends the character integral `μ ↦ μ κ` from measures to
-pseudo-measures. -/
+/-- The evaluation at {lean}`κ` extends the character integral $`\mu \mapsto \mu \kappa` from
+measures to pseudo-measures. -/
 @[simp]
 theorem unitCharacterEval_integral (hκ : κ ≠ 1) (μ : D(ℤ_[p]ˣ, ℤ_[p])) :
     κ.unitCharacterEval hκ (integral (diracHom (R := ℤ_[p])) _ μ) =
@@ -168,8 +180,8 @@ theorem unitCharacterEval_integral (hκ : κ ≠ 1) (μ : D(ℤ_[p]ˣ, ℤ_[p]))
   rw [unitCharacterEval_apply, ← algebraMap_toAlgebra_apply]
   exact evalAt_integral _ _ μ
 
-/-- The evaluation at `κ` is compatible with the action of measures on pseudo-measures:
-`E_κ(μ z) = μ(κ) E_κ(z)`. -/
+/-- The evaluation at {lean}`κ` is compatible with the action of measures on pseudo-measures:
+$`E_{\kappa}(\mu z) = \mu(\kappa) E_{\kappa}(z)`. -/
 theorem unitCharacterEval_smul (hκ : κ ≠ 1) (μ : D(ℤ_[p]ˣ, ℤ_[p])) (z : unitsPseudomeasures p) :
     κ.unitCharacterEval hκ (μ • z) = (μ κ.toContinuousMap : ℚ_[p]) * κ.unitCharacterEval hκ z := by
   let := (toPadicRingHom κ).toAlgebra
@@ -177,8 +189,9 @@ theorem unitCharacterEval_smul (hκ : κ ≠ 1) (μ : D(ℤ_[p]ˣ, ℤ_[p])) (z 
     ← Algebra.smul_def]
   exact map_smul (evalAt (diracHom (R := ℤ_[p])) _ ℚ_[p] _ _) μ z
 
-/-- Uniqueness of the evaluation at `κ`: an additive map on pseudo-measures which extends the
-character integral `μ ↦ μ κ` and is compatible with the action of measures is `E_κ`. -/
+/-- Uniqueness of the evaluation at {lean}`κ`: an additive map on pseudo-measures which extends the
+character integral $`\mu \mapsto \mu \kappa` and is compatible with the action of measures is
+$`E_{\kappa}`. -/
 theorem unitCharacterEval_unique (hκ : κ ≠ 1) (L : unitsPseudomeasures p →+ ℚ_[p])
     (hsmul : ∀ (μ : D(ℤ_[p]ˣ, ℤ_[p])) z, L (μ • z) = (μ κ.toContinuousMap : ℚ_[p]) * L z)
     (hint : ∀ μ : D(ℤ_[p]ˣ, ℤ_[p]), L (integral (diracHom (R := ℤ_[p])) _ μ) =
@@ -200,9 +213,11 @@ theorem unitCharacterEval_unique (hκ : κ ≠ 1) (L : unitsPseudomeasures p →
     (algebraMap_toAlgebra_apply κ μ).symm) z
 
 /-- Continuity of the evaluation away from the trivial character: for a continuous family of
-characters `κ : S → (ℤ_pˣ →ₜ* ℤ_p)` (for the compact-open topology, which is the topology of uniform
-convergence since `ℤ_pˣ` is compact) and a fixed pseudo-measure `z`, the value `E_{κ s}(z)` depends
-continuously on the parameter `s` ranging over `{s | κ s ≠ 1}`. -/
+characters $`\kappa`, mapping each point of $`S` to a continuous monoid homomorphism from
+$`\mathbb{Z}_p^\times` to $`\mathbb{Z}_p` (for the compact-open topology, which is the topology of
+uniform convergence since $`\mathbb{Z}_p^x` is compact) and a fixed pseudo-measure {lean}`z`, the
+value $`E_{\kappa s}(z)` depends continuously on the parameter $`s` ranging over
+{lean}`{s | κ s ≠ 1}`. -/
 theorem continuous_unitCharacterEval {S : Type*} [TopologicalSpace S]
     {κ : S → ℤ_[p]ˣ →ₜ* ℤ_[p]} (hκ : Continuous κ) (z : unitsPseudomeasures p) :
     Continuous fun s : {s // κ s ≠ 1} => (κ s).unitCharacterEval s.property z := by
@@ -233,8 +248,8 @@ namespace AbstractMeasure
 
 open ContinuousMonoidHom
 
-/-- A pseudo-measure on `ℤ_pˣ` whose positive moments, its evaluations at the power characters
-`u ↦ u ^ k` for `k > 0`, all vanish is zero. -/
+/-- A pseudo-measure on $`\mathbb{Z}_p^x` whose positive moments, its evaluations at the power
+characters $`u \mapsto u^k` for $`k > 0`, all vanish is zero. -/
 theorem unitsPseudomeasure_eq_zero_of_positive_moments (z : unitsPseudomeasures p)
     (hz : ∀ k (hk : 0 < k),
       (unitsPowCharacter p k).unitCharacterEval (unitsPowCharacter_ne_one hk) z = 0) :
@@ -252,8 +267,8 @@ theorem unitsPseudomeasure_eq_zero_of_positive_moments (z : unitsPseudomeasures 
     (IsLocalization.map_units (FractionRing D(ℤ_[p]ˣ, ℤ_[p])) ⟨_, hreg⟩).mul_right_eq_zero] at hz'
   exact Subtype.ext hz'
 
-/-- Pseudo-measures on `ℤ_pˣ` are determined by their evaluations at the nontrivial continuous
-characters. -/
+/-- Pseudo-measures on $`\mathbb{Z}_p^x` are determined by their evaluations at the nontrivial
+continuous characters. -/
 theorem unitCharacterEval_ext {z η : unitsPseudomeasures p}
     (h : ∀ (κ : ℤ_[p]ˣ →ₜ* ℤ_[p]) (hκ : κ ≠ 1),
       κ.unitCharacterEval hκ z = κ.unitCharacterEval hκ η) :

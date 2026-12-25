@@ -12,54 +12,61 @@ public import TauCeti.NumberTheory.Padics.Measure.Weight
 public import TauCeti.RingTheory.PowerSeries.MahlerDerivation
 import Mathlib.RingTheory.Polynomial.Tower
 import TauCeti.Topology.ContinuousMap.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Moments of measures on `ℤ_p` and the Amice transform
+# Moments of measures on $`\mathbb{Z}_p` and the Amice transform
 
-The Amice transform of a measure `μ` on `ℤ_p` is the power series `A_μ` whose `n`-th coefficient is
-`μ (x choose n)` (Mathlib's `AbstractMeasure.amiceTransform`). The Mahler basis satisfies the
-recurrence
+The Amice transform of a measure $`\mu` on $`\mathbb{Z}_p` is the power series $`A_{\mu}` whose
+$`n`-th coefficient is $`\mu\binom{x}{n}` (Mathlib's {name}`AbstractMeasure.amiceTransform`). The
+Mahler basis satisfies the recurrence
 
-`x * (x choose n) = (n + 1) * (x choose (n + 1)) + n * (x choose n)`,
+$`x \binom{x}{n} = (n + 1) \binom{x}{n + 1} + n \binom{x}{n}`,
 
-which says exactly that multiplying the measure by the coordinate function `x` acts on `A_μ` as the
-Mahler derivation `∂ = (1 + T) d/dT`. Iterating, the moment `μ (x ^ k)` is the constant
-coefficient of `∂ ^ k A_μ`, and over `ℚ_p` it is `k !` times the `k`-th coefficient of
-`A_μ (exp T - 1)`. This is how the values of a p-adic L-function at negative integers are read
-off from the power series of its measure.
+which says exactly that multiplying the measure by the coordinate function $`x` acts on $`A_{\mu}`
+as the Mahler derivation $`\partial = (1 + T) \frac{d}{dT}`. Iterating, the moment $`\mu (x^k)` is
+the constant coefficient of $`\partial^k A_{\mu}`, and over $`\mathbb{Q}_p` it is $`k!` times the
+$`k`-th coefficient of $`A_{\mu}(\exp T - 1)`. This is how the values of a p-adic L-function at
+negative integers are read off from the power series of its measure.
 
-Conversely, `n ! * (x choose n)` is the descending Pochhammer polynomial `x (x - 1) ⋯ (x - n + 1)`,
-which has no constant term for `n > 0`. So over coefficients without additive torsion, a measure
-whose positive moments `μ (x ^ k)`, `k > 0`, all vanish has constant Amice transform. This is the
-step by which positive moments determine measures on the units `ℤ_pˣ`.
+Conversely, $`n! \binom{x}{n}` is the descending Pochhammer polynomial
+$`x (x - 1) \cdots (x - n + 1)`, which has no constant term for $`n > 0`. So over coefficients
+without additive torsion, a measure whose positive moments $`\mu (x^k)`, $`k > 0`, all vanish has
+constant Amice transform. This is the step by which positive moments determine measures on the units
+$`\mathbb{Z}_p^x`.
 
-The statements are made for a measure with values in any topological `ℤ_p`-algebra `R`, where the
-coordinate function is `x_R = ContinuousMap.id ℤ_[p] • 1 : C(ℤ_[p], R)`, following the convention
-`mahler n • 1` of `AbstractMeasure.amiceTransform`; the forms for `R = ℤ_p` use `x` itself.
+The statements are made for a measure with values in any topological $`\mathbb{Z}_p`-algebra $`R`,
+where the coordinate function is $`x_R = \operatorname{id} \cdot 1`, a continuous function from
+$`\mathbb{Z}_p` to $`R`, following the convention $`\operatorname{mahler}(n) \cdot 1` of
+{name}`AbstractMeasure.amiceTransform`; the forms for $`R = \mathbb{Z}_p` use $`x` itself.
 
 ## Main results
 
-* `TauCeti.id_mul_mahler`: the recurrence `x * mahler n = (n + 1) • mahler (n + 1) + n • mahler n`.
-* `AbstractMeasure.constantCoeff_amiceTransform`: the constant coefficient of `A_μ` is the total
-  mass `μ 1`.
-* `AbstractMeasure.amiceTransform_weight_id_smul_one`: `A (x_R μ) = ∂ A_μ`.
-* `AbstractMeasure.ordinaryMoment_smul_one_eq_constantCoeff`: `μ (x_R ^ k)` is the constant
-  coefficient of `∂ ^ k A_μ`.
-* `AbstractMeasure.ordinaryMoment_smul_one_eq_factorial_coeff`: over a `ℚ`-algebra,
-  `μ (x_R ^ k) = k ! * coeff k (A_μ (exp T - 1))`.
-* `AbstractMeasure.amiceTransform_weight_id`, `AbstractMeasure.ordinaryMoment_eq_constantCoeff`
-  and `AbstractMeasure.ordinaryMoment_eq_factorial_coeff`: the forms for `ℤ_p`-valued measures,
-  the last with its moments compared in `ℚ_p`.
-* `AbstractMeasure.polynomial_apply_eq_zero_of_positive_moments`: a measure whose positive moments
-  vanish kills every polynomial in `x_R` without constant term.
-* `AbstractMeasure.amiceTransform_eq_C_iff`: over coefficients without additive torsion, the
-  positive moments of `μ` vanish if and only if `A_μ` is the constant `μ 1`.
+* {name}`TauCeti.id_mul_mahler`: the recurrence
+  $`x \cdot \operatorname{mahler}(n) = (n + 1) \cdot \operatorname{mahler}(n + 1) + n \cdot \operatorname{mahler}(n)`.
+* {forward}`AbstractMeasure.constantCoeff_amiceTransform`: the constant coefficient of $`A_{\mu}` is
+  the total mass $`\mu 1`.
+* {forward}`AbstractMeasure.amiceTransform_weight_id_smul_one`: $`A(x_R \mu) = \partial A_{\mu}`.
+* {forward}`AbstractMeasure.ordinaryMoment_smul_one_eq_constantCoeff`: $`\mu (x_R^k)` is the
+  constant coefficient of $`\partial^k A_{\mu}`.
+* {forward}`AbstractMeasure.ordinaryMoment_smul_one_eq_factorial_coeff`: over a
+  $`\mathbb{Q}`-algebra, $`\mu(x_R^k) = k! \cdot \operatorname{coeff}_k(A_{\mu}(\exp T - 1))`.
+* {forward}`AbstractMeasure.amiceTransform_weight_id`,
+  {forward}`AbstractMeasure.ordinaryMoment_eq_constantCoeff` and
+  {forward}`AbstractMeasure.ordinaryMoment_eq_factorial_coeff`: the forms for $`\mathbb{Z}_p`-valued
+  measures, the last with its moments compared in $`\mathbb{Q}_p`.
+* {forward}`AbstractMeasure.polynomial_apply_eq_zero_of_positive_moments`: a measure whose positive
+  moments vanish kills every polynomial in $`x_R` without constant term.
+* {forward}`AbstractMeasure.amiceTransform_eq_C_iff`: over coefficients without additive torsion,
+  the positive moments of $`\mu` vanish if and only if $`A_{\mu}` is the constant $`\mu 1`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.5.1,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.5.1,
   Lemma 3.29 and Corollary 3.30; §4.1, Lemma 4.3.
-* P. Colmez, *Fonctions d'une variable p-adique*, §II.2.
+* P. Colmez, _Fonctions d'une variable p-adique_, §II.2.
 -/
 
 public noncomputable section
@@ -82,15 +89,15 @@ theorem constantCoeff_amiceTransform (μ : D(ℤ_[p], R)) :
       rw [ContinuousMap.smul_apply', mahler_apply, Ring.choose_zero_right, one_smul]
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_amiceTransform, h]
 
-/-- The Amice transform of a Dirac measure is the binomial series `(1 + X) ^ x`. -/
+/-- The Amice transform of a Dirac measure is the binomial series $`(1 + X)^x`. -/
 @[simp]
 theorem amiceTransform_dirac (x : ℤ_[p]) :
     amiceTransform (dirac R x) = PowerSeries.binomialSeries R x := by
   ext n
   simp [coeff_amiceTransform, mahler_apply]
 
-/-- The Amice transform of the measure `μ` multiplied by the coordinate function is the Mahler
-derivation `(1 + T) d/dT` of the Amice transform of `μ`. -/
+/-- The Amice transform of the measure {lean}`μ` multiplied by the coordinate function is the Mahler
+derivation $`(1 + T) \frac{d}{dT}` of the Amice transform of {lean}`μ`. -/
 theorem amiceTransform_weight_id_smul_one (μ : D(ℤ_[p], R)) :
     (weight (ContinuousMap.id ℤ_[p] • 1 : C(ℤ_[p], R)) μ).amiceTransform =
       PowerSeries.mahlerDerivation R μ.amiceTransform := by
@@ -112,8 +119,8 @@ theorem amiceTransform_weight_id_smul_one (μ : D(ℤ_[p], R)) :
   push_cast
   ring
 
-/-- The iterated form of `amiceTransform_weight_id_smul_one`: multiplying by `x ^ k` acts on the
-Amice transform as `∂ ^ k`. -/
+/-- The iterated form of {name}`amiceTransform_weight_id_smul_one`: multiplying by $`x^k` acts on
+the Amice transform as $`\partial^k`. -/
 theorem amiceTransform_iterate_weight_id_smul_one (μ : D(ℤ_[p], R)) (k : ℕ) :
     ((weight (ContinuousMap.id ℤ_[p] • 1 : C(ℤ_[p], R)))^[k] μ).amiceTransform =
       (PowerSeries.mahlerDerivation R)^[k] μ.amiceTransform := by
@@ -122,44 +129,46 @@ theorem amiceTransform_iterate_weight_id_smul_one (μ : D(ℤ_[p], R)) (k : ℕ)
   | succ k ih => rw [Function.iterate_succ_apply, Function.iterate_succ_apply, ih,
       amiceTransform_weight_id_smul_one]
 
-/-- The `k`-th moment `μ (x ^ k)` of a measure on `ℤ_p` is the constant coefficient of the `k`-th
-Mahler derivative of its Amice transform. -/
+/-- The {lean}`k`-th moment $`\mu (x^k)` of a measure on $`\mathbb{Z}_p` is the constant coefficient
+of the {lean}`k`-th Mahler derivative of its Amice transform. -/
 theorem ordinaryMoment_smul_one_eq_constantCoeff (μ : D(ℤ_[p], R)) (k : ℕ) :
     μ ((ContinuousMap.id ℤ_[p] • 1 : C(ℤ_[p], R)) ^ k) =
       PowerSeries.constantCoeff ((PowerSeries.mahlerDerivation R)^[k] μ.amiceTransform) := by
   rw [← amiceTransform_iterate_weight_id_smul_one, constantCoeff_amiceTransform,
     iterate_weight_apply, mul_one]
 
-/-- Over a `ℚ`-algebra, the `k`-th moment `μ (x ^ k)` of a measure on `ℤ_p` is `k !` times the
-`k`-th coefficient of its Amice transform evaluated at `exp T - 1`. -/
+/-- Over a $`\mathbb{Q}`-algebra, the {lean}`k`-th moment $`\mu (x^k)` of a measure on
+$`\mathbb{Z}_p` is $`k!` times the {lean}`k`-th coefficient of its Amice transform evaluated at
+$`\exp T - 1`. -/
 theorem ordinaryMoment_smul_one_eq_factorial_coeff [Algebra ℚ R] (μ : D(ℤ_[p], R)) (k : ℕ) :
     μ ((ContinuousMap.id ℤ_[p] • 1 : C(ℤ_[p], R)) ^ k) =
       k.factorial * PowerSeries.coeff k (μ.amiceTransform.subst (PowerSeries.exp R - 1)) := by
   rw [ordinaryMoment_smul_one_eq_constantCoeff,
     PowerSeries.constantCoeff_iterate_mahlerDerivation]
 
-/-- For `ℤ_p`-valued measures, multiplication by `x` acts on the Amice transform as the Mahler
-derivation: `A (x μ) = (1 + T) d/dT A_μ`. -/
+/-- For $`\mathbb{Z}_p`-valued measures, multiplication by $`x` acts on the Amice transform as the
+Mahler derivation: $`A(x(\mu)) = (1 + T)(d)/\operatorname{dT}(A_{\mu})`. -/
 theorem amiceTransform_weight_id (μ : D(ℤ_[p], ℤ_[p])) :
     (weight (ContinuousMap.id ℤ_[p]) μ).amiceTransform =
       PowerSeries.mahlerDerivation ℤ_[p] μ.amiceTransform := by
   simpa only [smul_eq_mul, mul_one] using amiceTransform_weight_id_smul_one μ
 
-/-- For `ℤ_p`-valued measures, multiplication by `x ^ k` acts on the Amice transform as `∂ ^ k`. -/
+/-- For $`\mathbb{Z}_p`-valued measures, multiplication by $`x^k` acts on the Amice transform as
+$`\partial^k`. -/
 theorem amiceTransform_iterate_weight_id (μ : D(ℤ_[p], ℤ_[p])) (k : ℕ) :
     ((weight (ContinuousMap.id ℤ_[p]))^[k] μ).amiceTransform =
       (PowerSeries.mahlerDerivation ℤ_[p])^[k] μ.amiceTransform := by
   simpa only [smul_eq_mul, mul_one] using amiceTransform_iterate_weight_id_smul_one μ k
 
-/-- The moments of a `ℤ_p`-valued measure on `ℤ_p` are the constant coefficients of the iterated
-Mahler derivatives of its Amice transform. -/
+/-- The moments of a $`\mathbb{Z}_p`-valued measure on $`\mathbb{Z}_p` are the constant coefficients
+of the iterated Mahler derivatives of its Amice transform. -/
 theorem ordinaryMoment_eq_constantCoeff (μ : D(ℤ_[p], ℤ_[p])) (k : ℕ) :
     μ (ContinuousMap.id ℤ_[p] ^ k) =
       PowerSeries.constantCoeff ((PowerSeries.mahlerDerivation ℤ_[p])^[k] μ.amiceTransform) := by
   simpa only [smul_eq_mul, mul_one] using ordinaryMoment_smul_one_eq_constantCoeff μ k
 
-/-- The moments of a `ℤ_p`-valued measure on `ℤ_p` as exponential coefficients: in `ℚ_p`,
-`μ (x ^ k) = k ! * coeff k (A_μ (exp T - 1))`. -/
+/-- The moments of a $`\mathbb{Z}_p`-valued measure on $`\mathbb{Z}_p` as exponential coefficients:
+in $`\mathbb{Q}_p`, $`\mu(x^k) = k! \cdot \operatorname{coeff}_k(A_{\mu}(\exp T - 1))`. -/
 theorem ordinaryMoment_eq_factorial_coeff (μ : D(ℤ_[p], ℤ_[p])) (k : ℕ) :
     (μ (ContinuousMap.id ℤ_[p] ^ k) : ℚ_[p]) =
       k.factorial * PowerSeries.coeff k
@@ -189,8 +198,8 @@ theorem ordinaryMoment_eq_factorial_coeff (μ : D(ℤ_[p], ℤ_[p])) (k : ℕ) :
 
 section PositiveMoments
 
-/-- A measure on `ℤ_p` whose positive moments `μ (x ^ k)`, `k > 0`, all vanish kills every
-polynomial in the coordinate function without constant term. -/
+/-- A measure on $`\mathbb{Z}_p` whose positive moments $`\mu (x^k)`, $`k > 0`, all vanish kills
+every polynomial in the coordinate function without constant term. -/
 theorem polynomial_apply_eq_zero_of_positive_moments (μ : D(ℤ_[p], R))
     (hμ : ∀ k, 0 < k → μ ((ContinuousMap.id ℤ_[p] • 1 : C(ℤ_[p], R)) ^ k) = 0) {P : R[X]}
     (hP : P.coeff 0 = 0) :
@@ -202,9 +211,9 @@ theorem polynomial_apply_eq_zero_of_positive_moments (μ : D(ℤ_[p], R))
   · rw [hP, zero_mul]
   · rw [hμ k hk, mul_zero]
 
-/-- Over coefficients without additive torsion, a measure on `ℤ_p` whose positive moments all
-vanish kills every Mahler function `x choose n` of positive index: the coefficients of its Amice
-transform in positive degree vanish. -/
+/-- Over coefficients without additive torsion, a measure on $`\mathbb{Z}_p` whose positive moments
+all vanish kills every Mahler function $`\binom{x}{n}` of positive index: the coefficients of its
+Amice transform in positive degree vanish. -/
 theorem coeff_amiceTransform_eq_zero_of_positive_moments [IsAddTorsionFree R] (μ : D(ℤ_[p], R))
     (hμ : ∀ k, 0 < k → μ ((ContinuousMap.id ℤ_[p] • 1 : C(ℤ_[p], R)) ^ k) = 0) {n : ℕ}
     (hn : n ≠ 0) : PowerSeries.coeff n μ.amiceTransform = 0 := by
@@ -219,8 +228,9 @@ theorem coeff_amiceTransform_eq_zero_of_positive_moments [IsAddTorsionFree R] (�
   refine polynomial_apply_eq_zero_of_positive_moments μ hμ ?_
   rw [Polynomial.coeff_zero_eq_eval_zero, descPochhammer_ne_zero_eval_zero R hn]
 
-/-- Over coefficients without additive torsion, a measure on `ℤ_p` has constant Amice transform,
-necessarily equal to its total mass, if and only if all of its positive moments vanish. -/
+/-- Over coefficients without additive torsion, a measure on $`\mathbb{Z}_p` has constant Amice
+transform, necessarily equal to its total mass, if and only if all of its positive moments vanish.
+-/
 theorem amiceTransform_eq_C_iff [IsAddTorsionFree R] (μ : D(ℤ_[p], R)) :
     μ.amiceTransform = PowerSeries.C (μ 1) ↔
       ∀ k, 0 < k → μ ((ContinuousMap.id ℤ_[p] • 1 : C(ℤ_[p], R)) ^ k) = 0 := by

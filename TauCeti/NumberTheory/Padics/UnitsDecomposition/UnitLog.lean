@@ -8,45 +8,53 @@ module
 public import TauCeti.NumberTheory.Padics.UnitsDecomposition.Logarithm
 import TauCeti.Analysis.Normed.Algebra.Logarithm.Basic
 import TauCeti.NumberTheory.Padics.UnitsDecomposition.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The logarithm of a `p`-adic unit
+# The logarithm of a $`p`-adic unit
 
-For a prime `p`, put `m = 2 (p - 1)`. The `p`-adic logarithm of a unit `x ∈ ℤ_pˣ` is
+For a prime $`p`, put $`m = 2(p - 1)`. The $`p`-adic logarithm of a unit $`x \in \mathbb{Z}_p^x` is
 
-`TauCeti.padicUnitLog p x = m⁻¹ log (x ^ m) = m⁻¹ ∑_{n ≥ 1} (-1) ^ (n - 1) (x ^ m - 1) ^ n / n`,
+$`\operatorname{padicUnitLog}(p, x) = m^{-1} \log(x^m) = m^{-1} \sum_{n \ge 1} (-1)^{n-1} (x^m - 1)^n / n`,
 
-with Mathlib's series `NormedSpace.log`. Since `x ^ (p - 1) ≡ 1 mod p`, and `x ^ 2 ≡ 1 mod 8`
-for `p = 2`, the element `x ^ m - 1` lies in `qℤ_p`, where `q = p` for odd `p` and `q = 4` for
-`p = 2`; one exponent serves every prime. Precomposing with a character with values in `ℤ_pˣ`,
-such as the cyclotomic character `χ`, gives the homomorphism `log χ` that spans first continuous
-Galois cohomology of the completed algebraic closure in Tate's calculation.
+with Mathlib's series {name}`NormedSpace.log`. Since $`x^{p-1} \equiv 1 \bmod p`, and
+$`x^2 \equiv 1 \bmod 8` for $`p = 2`, the element $`x^m - 1` lies in $`q\mathbb{Z}_p`, where
+$`q = p` for odd $`p` and $`q = 4` for $`p = 2`; one exponent serves every prime. Precomposing with
+a character with values in $`\mathbb{Z}_p^x`, such as the cyclotomic character $`\chi`, gives the
+homomorphism $`\log \chi` that spans first continuous Galois cohomology of the completed algebraic
+closure in Tate's calculation.
 
-Write `x = ω(x) u` with `ω(x)` the root of unity `TauCeti.padicUnitsSection p (x mod q)` and
-`u ∈ 1 + qℤ_p`. Since `ω(x) ^ m = 1`, the unit logarithm is `log u`, which is `q` times the
-logarithmic coordinate of `x` in the decomposition
-`TauCeti.padicIntUnitsEquivZModUnitsProd p : ℤ_pˣ ≃ₜ* (ℤ/qℤ)ˣ × ℤ_p`
-(`TauCeti.padicUnitLog_eq_mul_padicIntUnitsEquivZModUnitsProd_snd`).
-The properties below follow from this decomposition.
+Write $`x = \omega(x) u` with $`\omega(x)` the root of unity
+$`\operatorname{padicUnitsSection}(p, x \bmod q)` and $`u \in 1 + q\mathbb{Z}_p`. Since
+$`\omega(x)^m = 1`, the unit logarithm is $`\log u`, which is $`q` times the logarithmic coordinate
+of $`x` in the decomposition
+$`\operatorname{padicIntUnitsEquivZModUnitsProd}(p) : \mathbb{Z}_p^\times \simeq_{t*} (\mathbb{Z}/q\mathbb{Z})^\times \times \mathbb{Z}_p`
+({forward}`TauCeti.padicUnitLog_eq_mul_padicIntUnitsEquivZModUnitsProd_snd`). The properties below
+follow from this decomposition.
 
 ## Main declarations
 
-* `TauCeti.padicUnitLog p`: the logarithm `ℤ_pˣ → ℚ_p`, with its series form
-  `TauCeti.padicUnitLog_eq_tsum`.
-* `TauCeti.padicUnitLogHom p`: the same map as a continuous homomorphism
-  `ℤ_pˣ →ₜ* Multiplicative ℚ_p`, from the multiplicative to the additive group.
-* `TauCeti.padicUnitLog_eq_zero_iff`: the logarithm vanishes exactly on the roots of unity.
-* `TauCeti.padicUnitLog_eq_log`: on `1 + qℤ_p` the unit logarithm is the logarithm series
-  itself; for odd `p` this is every `x ≡ 1 mod p` (`TauCeti.padicUnitLog_eq_log_of_ne_two`).
-* `TauCeti.range_padicUnitLog`: the image is the disc `qℤ_p = {y : ‖y‖ ≤ ‖q‖}`, that is `pℤ_p`
-  for odd `p` (`TauCeti.range_padicUnitLog_of_ne_two`) and `4ℤ_2` for `p = 2`
-  (`TauCeti.range_padicUnitLog_two`).
+* {forward}`TauCeti.padicUnitLog` $`p`: the logarithm $`\mathbb{Z}_p^x \to \mathbb{Q}_p`, with its
+  series form {forward}`TauCeti.padicUnitLog_eq_tsum`.
+* {forward}`TauCeti.padicUnitLogHom` $`p`: the same map as a continuous homomorphism
+  $`\mathbb{Z}_p^\times \to_{t*} \operatorname{Multiplicative}(\mathbb{Q}_p)`,
+  from the multiplicative to the additive group.
+* {forward}`TauCeti.padicUnitLog_eq_zero_iff`: the logarithm vanishes exactly on the roots of unity.
+* {forward}`TauCeti.padicUnitLog_eq_log`: on $`1 + q\mathbb{Z}_p` the unit logarithm is the
+  logarithm series itself; for odd $`p` this is every $`x \equiv 1 \bmod p`
+  ({forward}`TauCeti.padicUnitLog_eq_log_of_ne_two`).
+* {forward}`TauCeti.range_padicUnitLog`: the image is the disc
+  $`q\mathbb{Z}_p = \{y : \|y\| \le \|q\|\}`, that is $`p\mathbb{Z}_p` for odd $`p`
+  ({forward}`TauCeti.range_padicUnitLog_of_ne_two`) and $`4\mathbb{Z}_2` for $`p = 2`
+  ({forward}`TauCeti.range_padicUnitLog_two`).
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI summer school notes on `p`-adic Hodge theory*, §9.2, p. 139
+* O. Brinon and B. Conrad, _CMI summer school notes on $`p`-adic Hodge theory_, §9.2, p. 139
   (the logarithm on units that kills roots of unity and is the series on principal units), and
-  §1.3, p. 9 (the images `pℤ_p` and `4ℤ_2`).
+  §1.3, p. 9 (the images $`p\mathbb{Z}_p` and $`4\mathbb{Z}_2`).
 -/
 
 public section
@@ -57,11 +65,12 @@ namespace TauCeti
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- **The `p`-adic logarithm of a unit.** For `x ∈ ℤ_pˣ` and `m = 2 (p - 1)`, it is
-`m⁻¹ log (x ^ m)`, with Mathlib's logarithm series `NormedSpace.log`; the series converges because
-`x ^ m ≡ 1` modulo `p` for odd `p` and modulo `8` for `p = 2`. It is a continuous homomorphism
-`ℤ_pˣ → ℚ_p` (`TauCeti.padicUnitLogHom`), vanishing exactly on the roots of unity, and equal to
-`log x` on `1 + qℤ_p`, where `q = p` for odd `p` and `q = 4` for `p = 2`. -/
+/-- *The {lean}`p`-adic logarithm of a unit.* For $`x \in \mathbb{Z}_p^x` and $`m = 2(p - 1)`, it is
+$`m^{-1} \log (x^m)`, with Mathlib's logarithm series {name}`NormedSpace.log`; the series converges
+because $`x^m \equiv 1` modulo {lean}`p` for odd {lean}`p` and modulo $`8` for $`p = 2`. It is a
+continuous homomorphism $`\mathbb{Z}_p^x \to \mathbb{Q}_p` ({forward}`TauCeti.padicUnitLogHom`),
+vanishing exactly on the roots of unity, and equal to $`\log x` on $`1 + q\mathbb{Z}_p`, where
+$`q = p` for odd {lean}`p` and $`q = 4` for $`p = 2`. -/
 noncomputable def padicUnitLog (x : ℤ_[p]ˣ) : ℚ_[p] :=
   ((2 * (p - 1) : ℕ) : ℚ_[p])⁻¹ * log (((x : ℤ_[p]) : ℚ_[p]) ^ (2 * (p - 1)))
 
@@ -72,7 +81,8 @@ theorem padicUnitLog_def (x : ℤ_[p]ˣ) :
 
 variable {p}
 
-/-- The order `φ(q)` of `(ℤ/qℤ)ˣ` divides the exponent `m = 2 (p - 1)`. -/
+/-- The order $`\varphi(q)` of $`(\mathbb{Z}/q\mathbb{Z})^\times` divides the exponent
+$`m = 2(p - 1)`. -/
 private theorem totient_dvd : (p ^ padicUnitsDepth p).totient ∣ 2 * (p - 1) := by
   rw [Nat.totient_prime_pow hp.out (padicUnitsDepth_pos p)]
   by_cases h : p = 2
@@ -81,7 +91,7 @@ private theorem totient_dvd : (p ^ padicUnitsDepth p).totient ∣ 2 * (p - 1) :=
   · rw [padicUnitsDepth_of_ne_two h, Nat.sub_self, pow_zero, one_mul]
     exact Dvd.intro_left 2 rfl
 
-/-- The `m`-th power of a unit is congruent to `1` modulo `q`. -/
+/-- The $`m`-th power of a unit is congruent to $`1` modulo $`q`. -/
 private theorem unitsToZModPow_pow (x : ℤ_[p]ˣ) :
     PadicInt.unitsToZModPow (padicUnitsDepth p) (x ^ (2 * (p - 1))) = 1 := by
   obtain ⟨c, hc⟩ := totient_dvd (p := p)
@@ -90,8 +100,9 @@ private theorem unitsToZModPow_pow (x : ℤ_[p]ˣ) :
 private theorem natCast_two_mul_ne_zero : ((2 * (p - 1) : ℕ) : ℚ_[p]) ≠ 0 :=
   Nat.cast_ne_zero.mpr (by have := hp.out.two_le; omega)
 
-/-- **The unit logarithm is `q` times the logarithmic coordinate** of the decomposition
-`ℤ_pˣ ≃ₜ* (ℤ/qℤ)ˣ × ℤ_p`, with `q = p ^ padicUnitsDepth p`. -/
+/-- *The unit logarithm is $`q` times the logarithmic coordinate* of the decomposition
+$`\mathbb{Z}_p^\times \simeq_{t*} (\mathbb{Z}/q\mathbb{Z})^\times \times \mathbb{Z}_p`, with
+{forward_lean}`q = p ^ padicUnitsDepth p`. -/
 theorem padicUnitLog_eq_mul_padicIntUnitsEquivZModUnitsProd_snd (x : ℤ_[p]ˣ) :
     padicUnitLog p x = (p : ℚ_[p]) ^ padicUnitsDepth p *
       ((padicIntUnitsEquivZModUnitsProd p x).2.toAdd : ℚ_[p]) := by
@@ -102,15 +113,15 @@ theorem padicUnitLog_eq_mul_padicIntUnitsEquivZModUnitsProd_snd (x : ℤ_[p]ˣ) 
   rw [padicUnitLog_def, ← h, inv_mul_eq_iff_eq_mul₀ natCast_two_mul_ne_zero]
   ring
 
-/-- The unit logarithm of `x` is the logarithm series at `x / ω(x mod q)`, the principal-unit
-part of `x`. -/
+/-- The unit logarithm of {lean}`x` is the logarithm series at $`x / \omega(x \bmod q)`, the
+principal-unit part of {lean}`x`. -/
 theorem padicUnitLog_eq_log_inv_padicUnitsSection_mul (x : ℤ_[p]ˣ) :
     padicUnitLog p x = log ((((padicUnitsSection p
       (PadicInt.unitsToZModPow (padicUnitsDepth p) x))⁻¹ * x : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p]) := by
   rw [padicUnitLog_eq_mul_padicIntUnitsEquivZModUnitsProd_snd,
     coe_padicIntUnitsEquivZModUnitsProd_apply_snd, mul_div_cancel₀ _ pow_padicUnitsDepth_ne_zero]
 
-/-- The element `x ^ m - 1`, `m = 2 (p - 1)`, lies in the disc of convergence of the logarithm
+/-- The element $`x^m - 1`, $`m = 2(p - 1)`, lies in the disc of convergence of the logarithm
 series. -/
 private theorem norm_coe_pow_sub_one_lt_one (x : ℤ_[p]ˣ) :
     ‖((x : ℤ_[p]) : ℚ_[p]) ^ (2 * (p - 1)) - 1‖ < 1 := by
@@ -120,8 +131,9 @@ private theorem norm_coe_pow_sub_one_lt_one (x : ℤ_[p]ˣ) :
   exact h.trans_lt (zpow_lt_one_of_neg₀ (by exact_mod_cast hp.out.one_lt)
     (by simpa using padicUnitsDepth_pos p))
 
-/-- **The series form of the unit logarithm**:
-`padicUnitLog p x = m⁻¹ ∑_{n ≥ 0} (-1) ^ n (x ^ m - 1) ^ (n + 1) / (n + 1)`, `m = 2 (p - 1)`. -/
+/-- *The series form of the unit logarithm*:
+$`\operatorname{padicUnitLog}(p, x) = m^{-1} \sum_{n \ge 0} (-1)^n (x^m - 1)^{n+1} / (n + 1)`,
+$`m = 2(p - 1)`. -/
 theorem padicUnitLog_eq_tsum (x : ℤ_[p]ˣ) :
     padicUnitLog p x = ((2 * (p - 1) : ℕ) : ℚ_[p])⁻¹ * ∑' n : ℕ,
       (-1 : ℚ_[p]) ^ n * (((x : ℤ_[p]) : ℚ_[p]) ^ (2 * (p - 1)) - 1) ^ (n + 1) / (n + 1) := by
@@ -133,7 +145,7 @@ theorem padicUnitLog_eq_tsum (x : ℤ_[p]ˣ) :
   exact tsum_congr fun n ↦ by ring
 
 variable (p) in
-/-- The unit logarithm is additive: `log (x y) = log x + log y`. -/
+/-- The unit logarithm is additive: $`\log(x(y)) = \log x + \log y`. -/
 @[simp]
 theorem padicUnitLog_mul (x y : ℤ_[p]ˣ) :
     padicUnitLog p (x * y) = padicUnitLog p x + padicUnitLog p y := by
@@ -153,8 +165,8 @@ theorem continuous_padicUnitLog : Continuous (padicUnitLog p) := by
     (continuous_toAdd.comp (padicIntUnitsEquivZModUnitsProd p).continuous.snd))
 
 variable (p) in
-/-- **The unit logarithm as a continuous homomorphism** `ℤ_pˣ → ℚ_p`, from the multiplicative
-group of units to the additive group of `ℚ_p`. -/
+/-- *The unit logarithm as a continuous homomorphism* $`\mathbb{Z}_p^x \to \mathbb{Q}_p`, from the
+multiplicative group of units to the additive group of $`\mathbb{Q}_p`. -/
 noncomputable def padicUnitLogHom : ℤ_[p]ˣ →ₜ* Multiplicative ℚ_[p] where
   toFun x := .ofAdd (padicUnitLog p x)
   map_one' := by rw [padicUnitLog_one, ofAdd_zero]
@@ -184,8 +196,8 @@ theorem padicUnitLog_pow (x : ℤ_[p]ˣ) (n : ℕ) :
     padicUnitLog p (x ^ n) = n * padicUnitLog p x := by
   simpa using padicUnitLog_zpow x n
 
-/-- **The unit logarithm vanishes exactly on the roots of unity** of `ℤ_p`: the `(p - 1)`-st
-roots of unity for odd `p` and `±1` for `p = 2`. -/
+/-- *The unit logarithm vanishes exactly on the roots of unity* of $`\mathbb{Z}_p`: the
+$`(p - 1)`-st roots of unity for odd {lean}`p` and $`\pm1` for $`p = 2`. -/
 theorem padicUnitLog_eq_zero_iff {x : ℤ_[p]ˣ} : padicUnitLog p x = 0 ↔ IsOfFinOrder x := by
   rw [padicUnitLog_eq_mul_padicIntUnitsEquivZModUnitsProd_snd, mul_eq_zero,
     or_iff_right pow_padicUnitsDepth_ne_zero, PadicInt.coe_eq_zero, toAdd_eq_zero,
@@ -196,28 +208,29 @@ variable (p) in
 theorem padicUnitLog_neg_one : padicUnitLog p (-1) = 0 :=
   padicUnitLog_eq_zero_iff.mpr (isOfFinOrder_iff_pow_eq_one.mpr ⟨2, two_pos, by simp⟩)
 
-/-- **The unit logarithm is the logarithm series on `1 + qℤ_p`**, where `q = p` for odd `p`
-and `q = 4` for `p = 2`. -/
+/-- *The unit logarithm is the logarithm series on $`1 + q\mathbb{Z}_p`*, where $`q = p` for odd
+{lean}`p` and $`q = 4` for $`p = 2`. -/
 theorem padicUnitLog_eq_log {x : ℤ_[p]ˣ} (hx : x ∈ unitsPrincipal p (padicUnitsDepth p)) :
     padicUnitLog p x = log ((x : ℤ_[p]) : ℚ_[p]) := by
   rw [padicUnitLog_eq_log_inv_padicUnitsSection_mul, unitsToZModPow_eq_one_iff.mpr hx, map_one,
     inv_one, one_mul]
 
-/-- For odd `p`, the unit logarithm of every `x ≡ 1 mod p` is the logarithm series at `x`. -/
+/-- For odd {lean}`p`, the unit logarithm of every $`x \equiv 1 \bmod p` is the logarithm series at
+{lean}`x`. -/
 theorem padicUnitLog_eq_log_of_ne_two (hp₂ : p ≠ 2) {x : ℤ_[p]ˣ}
     (hx : x ∈ unitsPrincipal p 1) : padicUnitLog p x = log ((x : ℤ_[p]) : ℚ_[p]) :=
   padicUnitLog_eq_log (by rwa [padicUnitsDepth_of_ne_two hp₂])
 
 variable (p) in
-/-- The generator `γ = exp q` of `1 + qℤ_p` has unit logarithm `q`. -/
+/-- The generator $`\gamma = \exp q` of $`1 + q\mathbb{Z}_p` has unit logarithm $`q`. -/
 @[simp]
 theorem padicUnitLog_padicUnitsGenerator :
     padicUnitLog p (padicUnitsGenerator p) = (p : ℚ_[p]) ^ padicUnitsDepth p := by
   simp [padicUnitLog_eq_mul_padicIntUnitsEquivZModUnitsProd_snd]
 
 variable (p) in
-/-- **The image of the unit logarithm is `qℤ_p`**, the closed disc of radius `‖q‖ = p ^ (-k)`,
-where `q = p ^ k` with `k = padicUnitsDepth p`. -/
+/-- *The image of the unit logarithm is $`q\mathbb{Z}_p`*, the closed disc of radius
+$`\|q\| = p^{-k}`, where $`q = p^k` with {forward_lean}`k = padicUnitsDepth p`. -/
 theorem range_padicUnitLog :
     Set.range (padicUnitLog p) = {y : ℚ_[p] | ‖y‖ ≤ (p : ℝ) ^ (-(padicUnitsDepth p : ℤ))} := by
   ext y
@@ -232,18 +245,18 @@ theorem range_padicUnitLog :
     rw [padicUnitLog_eq_mul_padicIntUnitsEquivZModUnitsProd_snd, hx, toAdd_ofAdd]
     exact mul_div_cancel₀ y pow_padicUnitsDepth_ne_zero
 
-/-- The unit logarithm takes values in `qℤ_p`; in particular in `ℤ_p`. -/
+/-- The unit logarithm takes values in $`q\mathbb{Z}_p`; in particular in $`\mathbb{Z}_p`. -/
 theorem norm_padicUnitLog_le (x : ℤ_[p]ˣ) :
     ‖padicUnitLog p x‖ ≤ (p : ℝ) ^ (-(padicUnitsDepth p : ℤ)) := by
   have hx : padicUnitLog p x ∈ Set.range (padicUnitLog p) := ⟨x, rfl⟩
   rwa [range_padicUnitLog] at hx
 
-/-- For odd `p` the image of the unit logarithm is `pℤ_p`. -/
+/-- For odd {lean}`p` the image of the unit logarithm is $`p\mathbb{Z}_p`. -/
 theorem range_padicUnitLog_of_ne_two (hp₂ : p ≠ 2) :
     Set.range (padicUnitLog p) = {y : ℚ_[p] | ‖y‖ ≤ (p : ℝ)⁻¹} := by
   rw [range_padicUnitLog, padicUnitsDepth_of_ne_two hp₂, Nat.cast_one, zpow_neg_one]
 
-/-- For `p = 2` the image of the unit logarithm is `4ℤ_2`. -/
+/-- For $`p = 2` the image of the unit logarithm is $`4\mathbb{Z}_2`. -/
 theorem range_padicUnitLog_two :
     Set.range (padicUnitLog 2) = {y : ℚ_[2] | ‖y‖ ≤ (4 : ℝ)⁻¹} := by
   rw [range_padicUnitLog, padicUnitsDepth_two]

@@ -7,32 +7,40 @@ module
 
 public import TauCeti.RingTheory.Huber.Padic.Basic
 public import TauCeti.RingTheory.PowerSeries.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Power series over the `p`-adic integers: evaluation and division by `X - c`
+# Power series over the $`p`-adic integers: evaluation and division by $`X - c`
 
-An arbitrary power series `ψ ∈ ℤ_[p]⟦X⟧` can be evaluated at a `p`-adic integer `c` exactly when
-`p ∣ c`: this is the condition `PowerSeries.HasEval c`, which for `ℤ_[p]` is topological
-nilpotence (`TauCeti.Huber.PadicInt.isTopologicallyNilpotent_iff_dvd`), and `ψ ↦ ψ(c)` is then
-Mathlib's continuous `ℤ_[p]`-algebra homomorphism `PowerSeries.aeval : ℤ_[p]⟦X⟧ →ₐ[ℤ_[p]] ℤ_[p]`,
-given by the convergent sum of the monomials (`PowerSeries.hasSum_aeval`). The linear topology
-on `ℤ_[p]` that this evaluation needs is `TauCeti.Huber.PadicInt.instIsLinearTopology`. For such
-`c`, division by `X - c` is `ψ = (X - c) * q + ψ(c)` with the explicit quotient
-`PowerSeries.divXSubC`, whose `n`-th coefficient is the convergent series `∑ₖ ψ_{n+1+k} c^k`, so a
-power series is divisible by `X - c` exactly when it vanishes at `c`: this is the special case of
-Weierstrass division that produces the basis corrections in Labute's classification of Demushkin
-groups, and the specialisation to `ℤ_[p]` and its maximal ideal `(p)` of the results of
-`TauCeti.RingTheory.PowerSeries.Evaluation`.
+An arbitrary power series $`\psi \in \mathbb{Z}_p[[X]]` can be evaluated at a $`p`-adic integer $`c`
+exactly when $`p \mid c`: this is the condition {name}`PowerSeries.HasEval` of $`c`, which for
+$`\mathbb{Z}_p` is topological nilpotence
+({name}`TauCeti.Huber.PadicInt.isTopologicallyNilpotent_iff_dvd`), and $`\psi \mapsto \psi(c)` is
+then Mathlib's continuous $`\mathbb{Z}_p`-algebra homomorphism
+{name}`PowerSeries.aeval` : $`\mathbb{Z}_p[[X]] \to_{\mathbb{Z}_p\text{-alg}} \mathbb{Z}_p`,
+given by the convergent sum of the monomials
+({name}`PowerSeries.hasSum_aeval`). The linear topology on $`\mathbb{Z}_p` that this evaluation
+needs is {name}`TauCeti.Huber.PadicInt.instIsLinearTopology`. For such $`c`, division by $`X - c` is
+$`\psi = (X - c) \cdot q + \psi(c)` with the explicit quotient {name}`PowerSeries.divXSubC`, whose
+$`n`-th coefficient is the convergent series $`\sum_k \psi_{n+1+k} c^k`, so a power series is
+divisible by $`X - c` exactly when it vanishes at $`c`: this is the special case of Weierstrass
+division that produces the basis corrections in Labute's classification of Demushkin groups, and the
+specialisation to $`\mathbb{Z}_p` and its maximal ideal $`(p)` of the results of
+{module}`TauCeti.RingTheory.PowerSeries.Evaluation`.
 
 ## Main results
 
-* `PadicInt.X_sub_C_mul_divXSubC_add_C_aeval`: for `p ∣ c`, `ψ = (X - C c) * q + C (ψ(c))` with
-  the explicit quotient `q = PowerSeries.divXSubC _ ψ`.
-* `PadicInt.X_sub_C_dvd_iff_aeval_eq_zero`: for `p ∣ c`, `(X - C c) ∣ ψ ↔ ψ(c) = 0`.
+* {forward}`PadicInt.X_sub_C_mul_divXSubC_add_C_aeval`: for $`p \mid c`,
+  $`\psi = (X - C(c)) \cdot q + C(\psi(c))` with the explicit quotient
+  $`q = ` {name}`PowerSeries.divXSubC` applied to $`\psi`.
+* {forward}`PadicInt.X_sub_C_dvd_iff_aeval_eq_zero`: for $`p \mid c`,
+  $`(X - C c) \mid \psi \leftrightarrow \psi(c) = 0`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), §4, p. 122.
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), §4, p. 122.
 -/
 
 public section
@@ -41,9 +49,9 @@ namespace PadicInt
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- **Division by `X - c` over `ℤ_[p]`.** For a `p`-adic integer `c` divisible by `p`, a power
-series `f` over `ℤ_[p]` is `(X - C c) * q + C (f(c))`, with the explicit quotient
-`q = PowerSeries.divXSubC _ f`. -/
+/-- *Division by $`X - c` over $`\mathbb{Z}_p`.* For a {lean}`p`-adic integer {lean}`c` divisible by
+{lean}`p`, a power series {lean}`f` over $`\mathbb{Z}_p` is $`(X - C(c)) \cdot q + C(f(c))`, with
+the explicit quotient $`q = ` {name}`PowerSeries.divXSubC` applied to {lean}`f`. -/
 theorem X_sub_C_mul_divXSubC_add_C_aeval {c : ℤ_[p]} (hc : (p : ℤ_[p]) ∣ c)
     (f : PowerSeries ℤ_[p]) :
     (PowerSeries.X - PowerSeries.C c) *
@@ -53,8 +61,9 @@ theorem X_sub_C_mul_divXSubC_add_C_aeval {c : ℤ_[p]} (hc : (p : ℤ_[p]) ∣ c
       f :=
   PowerSeries.X_sub_C_mul_divXSubC_add_C_aeval _ f
 
-/-- **Divisibility by `X - c` over `ℤ_[p]`.** For a `p`-adic integer `c` divisible by `p`, a power
-series over `ℤ_[p]` is divisible by `X - C c` exactly when its value at `c` is zero. -/
+/-- *Divisibility by $`X - c` over $`\mathbb{Z}_p`.* For a {lean}`p`-adic integer {lean}`c`
+divisible by {lean}`p`, a power series over $`\mathbb{Z}_p` is divisible by
+{lean}`PowerSeries.X - PowerSeries.C c` exactly when its value at {lean}`c` is zero. -/
 theorem X_sub_C_dvd_iff_aeval_eq_zero {c : ℤ_[p]} (hc : (p : ℤ_[p]) ∣ c) (f : PowerSeries ℤ_[p]) :
     (PowerSeries.X - PowerSeries.C c) ∣ f ↔
       PowerSeries.aeval (TauCeti.Huber.PadicInt.isTopologicallyNilpotent_iff_dvd.mpr hc) f = 0 :=

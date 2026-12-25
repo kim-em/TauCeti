@@ -8,31 +8,36 @@ module
 public import TauCeti.NumberTheory.Padics.Measure.ExtendCoefficients.Algebra
 public import TauCeti.NumberTheory.Padics.Measure.Units.Pseudomeasure
 public import TauCeti.NumberTheory.Padics.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar-valued character evaluations of integral pseudomeasures
 
-Let `G` be a commutative profinite monoid, `O` a Hausdorff topological commutative ring, and
-`j : O →+* K` a coefficient homomorphism into the closed unit ball of a complete ultrametric
-field. A continuous character `χ : G →ₜ* K` integrates against `O`-valued measures through
-`χ.extendedCharacterRingHom j hj`. If `χ ≠ 1`, this scalar map extends uniquely to
-pseudomeasures: clear a denominator `δ g - 1` with `χ g ≠ 1`, and divide in `K`.
+Let $`G` be a commutative profinite monoid, $`O` a Hausdorff topological commutative ring, and a
+ring homomorphism $`j` from $`O` to $`K` a coefficient homomorphism into the closed unit ball of a
+complete ultrametric field. A continuous character a continuous monoid homomorphism $`\chi` from
+$`G` to $`K` integrates against $`O`-valued measures through
+$`\operatorname{extendedCharacterRingHom}(\chi, j, hj)`. If $`\chi \ne 1`, this scalar map extends
+uniquely to pseudomeasures: clear a denominator $`\delta g - 1` with $`\chi g \ne 1`, and divide in
+$`K`.
 
-The resulting additive map `ContinuousMonoidHom.extendedPseudoCharacterEval` satisfies the
-cleared-numerator identity at every `g`, including those with `χ g = 1`. Its ratio formula
-therefore uses any admissible clearing element. It agrees with character integration on
-integral measures, respects the action of measures, and varies continuously with the character
-away from the trivial character. For `G = ℤ_pˣ` and the inclusion `ℤ_p → ℚ_p`, it recovers
-`ContinuousMonoidHom.unitCharacterEval` on integral-valued characters.
+The resulting additive map {forward}`ContinuousMonoidHom.extendedPseudoCharacterEval` satisfies the
+cleared-numerator identity at every $`g`, including those with $`\chi g = 1`. Its ratio formula
+therefore uses any admissible clearing element. It agrees with character integration on integral
+measures, respects the action of measures, and varies continuously with the character away from the
+trivial character. For $`G = \mathbb{Z}_p^x` and the inclusion $`\mathbb{Z}_p \to \mathbb{Q}_p`, it
+recovers {name}`ContinuousMonoidHom.unitCharacterEval` on integral-valued characters.
 
-Only the scalar denominator `χ g - 1` is inverted. No regularity of `δ g - 1` and no map on an
-entire total quotient ring is required. The construction works in any faithful commutative
+Only the scalar denominator $`\chi g - 1` is inverted. No regularity of $`\delta g - 1` and no map
+on an entire total quotient ring is required. The construction works in any faithful commutative
 algebra of measures, in particular their total quotient ring. It combines the existing
-`AbstractMeasure.extendCoefficients` and `TauCeti.Iwasawa.evalAt` APIs.
+{name}`AbstractMeasure.extendCoefficients` and {name}`TauCeti.Iwasawa.evalAt` APIs.
 
 ## References
 
-J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.6,
+J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.6,
 Definition 3.34, equation (3-11) and Remark 3.35; Remark 3.28 for extension of coefficients.
 -/
 
@@ -63,8 +68,8 @@ def extendedPseudoCharacterEval (hχ : χ ≠ 1) :
   (evalAt (diracHom (G := G) (R := O)) Q K (DFunLike.ne_iff.mp hχ).choose
     (isUnit_extended_clearing χ j hj (DFunLike.ne_iff.mp hχ).choose_spec)).toAddMonoidHom
 
-/-- Scalar character evaluation is the generic admissible evaluation at any `g` with
-`χ g ≠ 1`, for the algebra structure supplied by extended character integration. -/
+/-- Scalar character evaluation is the generic admissible evaluation at any {lean}`g` with
+{lean}`χ g ≠ 1`, for the algebra structure supplied by extended character integration. -/
 theorem extendedPseudoCharacterEval_eq_evalAt (hχ : χ ≠ 1) (g : G) :
     let := (χ.extendedCharacterRingHom j hj).toAlgebra
     ∀ hg' : IsUnit (algebraMap D(G, O) K (diracHom g - 1)),
@@ -169,8 +174,8 @@ namespace ContinuousMonoidHom
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- On `ℤ_p`-valued unit characters followed by the inclusion in `ℚ_p`, scalar evaluation
-agrees with the intrinsic integral-character evaluation. -/
+/-- On $`\mathbb{Z}_p`-valued unit characters followed by the inclusion in $`\mathbb{Q}_p`, scalar
+evaluation agrees with the intrinsic integral-character evaluation. -/
 theorem extendedPseudoCharacterEval_eq_unitCharacterEval
     (χ : ℤ_[p]ˣ →ₜ* ℚ_[p]) (κ : ℤ_[p]ˣ →ₜ* ℤ_[p]) (hχ : χ ≠ 1) (hκ : κ ≠ 1)
     (hχκ : ∀ u, χ u = (κ u : ℚ_[p])) :

@@ -13,16 +13,19 @@ import TauCeti.NumberTheory.LocalField.PowerSubgroup.Open
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.Topology.Algebra.GroupWithZero.Squares
 
+set_option doc.verso true
+
 /-!
 # Continuity of localized quadratic forms
 
-Finite, real, and complex localizations of a finite-dimensional quadratic form are continuous
-for the module topology on their scalar extensions. The statements accept any topology with
-`IsModuleTopology`, so they do not depend on a basis or on a chosen construction of that topology.
+Finite, real, and complex localizations of a finite-dimensional quadratic form are continuous for
+the module topology on their scalar extensions. The statements accept any topology with
+{name}`IsModuleTopology`, so they do not depend on a basis or on a chosen construction of that
+topology.
 
 At a real place, a neighborhood of a vector with nonzero value preserves the square class of
 that value. This is the real-place input for choosing a global vector by weak approximation
-while controlling its quadratic value, as in O'Meara, *Introduction to Quadratic Forms*, §66.
+while controlling its quadratic value, as in O'Meara, _Introduction to Quadratic Forms_, §66.
 
 The same conclusion holds at every finite place, including places above two. It uses openness
 of the square subgroup in the unit group of the nonarchimedean completion.

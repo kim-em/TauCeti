@@ -11,6 +11,9 @@ import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Witt.Decomposition
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Proper
 import TauCeti.Topology.Algebra.QuadraticForm.OrthogonalGroup.Compact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Low-rank compact-open reference families
@@ -27,14 +30,15 @@ classes: such an identification requires hypotheses on the integral family and o
 
 ## Main declarations
 
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.topOfFinrankLeOne`: compatible compact-open data
-  obtained from the full local point groups in dimension at most one.
-* `TauCeti.QuadraticMap.exists_localSpinorNormImage_ne_unitSquareClasses`: a one-dimensional
-  family whose local spinor-norm images differ from the unit square classes at every odd prime.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.topOfFinrankLeOne`: compatible compact-open
+  data obtained from the full local point groups in dimension at most one.
+* {forward}`TauCeti.QuadraticMap.exists_localSpinorNormImage_ne_unitSquareClasses`: a
+  one-dimensional family whose local spinor-norm images differ from the unit square classes at every
+  odd prime.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §§101–102.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §§101–102.
 -/
 
 public section

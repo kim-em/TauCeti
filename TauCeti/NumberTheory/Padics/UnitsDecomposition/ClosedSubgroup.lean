@@ -11,21 +11,25 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Topology.Algebra.IsUniformGroup.DiscreteSubgroup
 import TauCeti.NumberTheory.Padics.UnitsDecomposition.Logarithm
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed subgroups of the p-adic units
 
-Every closed subgroup of `ℤ_pˣ` is finite or has an open subgroup topologically isomorphic
-to the additive group of `ℤ_p`. In the infinite case the subgroup itself is open in
-`ℤ_pˣ`. Its intersection with the deep principal units is nontrivial, because the quotient
-by the deep principal units is finite. The classification of closed subgroups of the principal
-units identifies this intersection with a principal unit group of some finite level.
+Every closed subgroup of $`\mathbb{Z}_p^x` is finite or has an open subgroup topologically
+isomorphic to the additive group of $`\mathbb{Z}_p`. In the infinite case the subgroup itself is
+open in $`\mathbb{Z}_p^x`. Its intersection with the deep principal units is nontrivial, because the
+quotient by the deep principal units is finite. The classification of closed subgroups of the
+principal units identifies this intersection with a principal unit group of some finite level.
 
 ## Main results
 
-* `Subgroup.isOpen_padicUnits_of_isClosed_of_not_finite`: an infinite closed subgroup is open.
-* `Subgroup.exists_openSubgroup_padicInt_equiv_of_isClosed_of_not_finite`: an infinite closed
-  subgroup has an open subgroup topologically isomorphic to the additive `ℤ_p`.
+* {forward}`Subgroup.isOpen_padicUnits_of_isClosed_of_not_finite`: an infinite closed subgroup is
+  open.
+* {forward}`Subgroup.exists_openSubgroup_padicInt_equiv_of_isClosed_of_not_finite`: an infinite
+  closed subgroup has an open subgroup topologically isomorphic to the additive $`\mathbb{Z}_p`.
 -/
 
 public section

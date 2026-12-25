@@ -8,13 +8,15 @@ module
 public import TauCeti.NumberTheory.Padics.Measure.ExtendCoefficients.Basic
 public import TauCeti.NumberTheory.Padics.Measure.Clopen.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient extension and clopen restriction
 
 Extending the coefficients of a measure along a uniformly bounded homomorphism from a topological
 commutative ring to a complete ultrametric normed commutative ring commutes with restriction to
 any clopen subset of a profinite space. Both orders give the same integrals on that subset. With
-`AbstractMeasure.extendCoefficients_map`, this also compares the ambient extensions by zero.
+{name}`AbstractMeasure.extendCoefficients_map`, this also compares the ambient extensions by zero.
 
 The coefficient homomorphism need not be continuous: finite projections test only locally constant
 functions, and coefficient extension already agrees on these tests. No norm or topology instance
@@ -22,7 +24,7 @@ on measures is introduced.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Proposition 3.16,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Proposition 3.16,
   Remark 3.28 and §3.5.3, Remark 3.31.
 -/
 

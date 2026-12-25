@@ -9,37 +9,42 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import Mathlib.NumberTheory.Bertrand
 public import TauCeti.Data.Nat.Squarefree
 public import Mathlib.NumberTheory.PrimeCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products of distinct primes in `[x / 2, x]`
+# Products of distinct primes in $`[x / 2, x]`
 
-For a real `x` and a natural number `m`, this file defines the finite set `N_m(x)` of products of
-`m` distinct primes from the closed interval `[x / 2, x]`, following Bary-Soroker, Koukoulopoulos
-and Kozma, *Irreducibility of random polynomials: general measures*, Invent. Math. (2023), §3.6,
-where it appears immediately before equation (3.4). Unique factorization identifies `N_m(x)` with
-the `m`-element subsets of the primes in `[x / 2, x]`, which gives its cardinality as a binomial
+For a real $`x` and a natural number $`m`, this file defines the finite set $`N_m(x)` of products of
+$`m` distinct primes from the closed interval $`[x / 2, x]`, following Bary-Soroker, Koukoulopoulos
+and Kozma, _Irreducibility of random polynomials: general measures_, Invent. Math. (2023), §3.6,
+where it appears immediately before equation (3.4). Unique factorization identifies $`N_m(x)` with
+the $`m`-element subsets of the primes in $`[x / 2, x]`, which gives its cardinality as a binomial
 coefficient.
 
 ## Main definitions
 
-* `TauCeti.mediumPrimes x`: the finite set of primes `p` with `x / 2 ≤ p ≤ x`.
-* `TauCeti.mediumPrimeProducts x m`: the finite set of products of `m` distinct elements of
-  `TauCeti.mediumPrimes x`.
+* {forward_lean}`TauCeti.mediumPrimes x`: the finite set of primes $`p` with $`x / 2 \le p \le x`.
+* {forward_lean}`TauCeti.mediumPrimeProducts x m`: the finite set of products of $`m` distinct
+  elements of {forward_lean}`TauCeti.mediumPrimes x`.
 
 ## Main results
 
-* `TauCeti.mediumPrimes_nonempty_iff`: there is a prime in `[x / 2, x]` exactly when `2 ≤ x`.
-* `TauCeti.mediumPrimes_union_primesLE`,
-  `TauCeti.primeCounting_le_card_mediumPrimes_add_primeCounting`,
-  `TauCeti.card_mediumPrimes_add_primeCounting_le_primeCounting_add_one`: the primes up to `x`
-  are those in `[x / 2, x]` together with those up to `x / 2`, so the number `k(x)` of primes in
-  `[x / 2, x]` satisfies `π(x) ≤ k(x) + π(x / 2) ≤ π(x) + 1`.
-* `TauCeti.mem_mediumPrimeProducts_iff_primeFactors`: `n ∈ N_m(x)` exactly when `n` is squarefree
-  with `m` prime factors, all of them in `[x / 2, x]`.
-* `TauCeti.card_mediumPrimeProducts`: `#N_m(x)` is the binomial coefficient of the number of
-  primes in `[x / 2, x]` and `m`.
-* `TauCeti.pow_le_of_mem_mediumPrimeProducts`, `TauCeti.le_pow_of_mem_mediumPrimeProducts`: every
-  `n ∈ N_m(x)` satisfies `(x / 2) ^ m ≤ n ≤ x ^ m`.
+* {forward}`TauCeti.mediumPrimes_nonempty_iff`: there is a prime in $`[x / 2, x]` exactly when
+  $`2 \le x`.
+* {forward}`TauCeti.mediumPrimes_union_primesLE`,
+  {forward}`TauCeti.primeCounting_le_card_mediumPrimes_add_primeCounting`,
+  {forward}`TauCeti.card_mediumPrimes_add_primeCounting_le_primeCounting_add_one`: the primes up to
+  $`x` are those in $`[x / 2, x]` together with those up to $`x / 2`, so the number $`k(x)` of
+  primes in $`[x / 2, x]` satisfies $`\pi(x) \le k(x) + \pi(x / 2) \le \pi(x) + 1`.
+* {forward}`TauCeti.mem_mediumPrimeProducts_iff_primeFactors`: $`n \in N_m(x)` exactly when $`n` is
+  squarefree with $`m` prime factors, all of them in $`[x / 2, x]`.
+* {forward}`TauCeti.card_mediumPrimeProducts`: $`\#N_m(x)` is the binomial coefficient of the number
+  of primes in $`[x / 2, x]` and $`m`.
+* {forward}`TauCeti.pow_le_of_mem_mediumPrimeProducts`,
+  {forward}`TauCeti.le_pow_of_mem_mediumPrimeProducts`: every $`n \in N_m(x)` satisfies
+  $`(x / 2)^m \le n \le x^m`.
 -/
 
 public section
@@ -51,28 +56,29 @@ namespace TauCeti
 
 variable {x : ℝ} {m n p : ℕ}
 
-/-! ### Primes in `[x / 2, x]` -/
+/-! ### Primes in $`[x / 2, x]` -/
 
-/-- The finite set of primes in the closed real interval `[x / 2, x]`. -/
+/-- The finite set of primes in the closed real interval $`[x / 2, x]`. -/
 noncomputable def mediumPrimes (x : ℝ) : Finset ℕ :=
   {p ∈ Icc ⌈x / 2⌉₊ ⌊x⌋₊ | p.Prime}
 
-/-- The primes in `[x / 2, x]` are the primes between `⌈x / 2⌉₊` and `⌊x⌋₊`. -/
+/-- The primes in $`[x / 2, x]` are the primes between $`\lceil x / 2\rceil_+` and
+$`\lfloor x\rfloor_+`. -/
 theorem mediumPrimes_def (x : ℝ) : mediumPrimes x = {p ∈ Icc ⌈x / 2⌉₊ ⌊x⌋₊ | p.Prime} := (rfl)
 
-/-- Membership in `TauCeti.mediumPrimes x` is primality together with `x / 2 ≤ p ≤ x`, for every
-real `x`. -/
+/-- Membership in {lean}`TauCeti.mediumPrimes x` is primality together with $`x / 2 \le p \le x`,
+for every real {lean}`x`. -/
 @[simp]
 theorem mem_mediumPrimes : p ∈ mediumPrimes x ↔ p.Prime ∧ x / 2 ≤ p ∧ (p : ℝ) ≤ x := by
   rw [mediumPrimes_def, mem_filter, mem_Icc, ceil_le, and_comm]
   exact and_congr_right fun hp ↦ and_congr_right fun _ ↦ le_floor_iff' hp.ne_zero
 
-/-- The elements of `TauCeti.mediumPrimes x` are prime. -/
+/-- The elements of {lean}`TauCeti.mediumPrimes x` are prime. -/
 theorem prime_of_mem_mediumPrimes (hp : p ∈ mediumPrimes x) : p.Prime :=
   (mem_mediumPrimes.mp hp).1
 
-/-- At a natural number `N`, the primes in `[N / 2, N]` are those between `(N + 1) / 2` (natural
-division) and `N`. -/
+/-- At a natural number {lean}`N`, the primes in $`[N / 2, N]` are those between $`(N + 1) / 2`
+(natural division) and {lean}`N`. -/
 theorem mediumPrimes_natCast (N : ℕ) :
     mediumPrimes (N : ℝ) = {p ∈ Icc ((N + 1) / 2) N | p.Prime} := by
   ext p
@@ -82,7 +88,7 @@ theorem mediumPrimes_natCast (N : ℕ) :
     omega
   rw [mem_mediumPrimes, mem_filter, mem_Icc, h, cast_le, and_comm]
 
-/-- There is a prime in `[x / 2, x]` exactly when `2 ≤ x`, by Bertrand's postulate. -/
+/-- There is a prime in $`[x / 2, x]` exactly when $`2 \le x`, by Bertrand's postulate. -/
 @[simp]
 theorem mediumPrimes_nonempty_iff : (mediumPrimes x).Nonempty ↔ 2 ≤ x := by
   constructor
@@ -98,8 +104,8 @@ theorem mediumPrimes_nonempty_iff : (mediumPrimes x).Nonempty ↔ 2 ≤ x := by
       _ ≤ 2 * (x / 2) := by gcongr; exact floor_le hx0
       _ = x := by ring
 
-/-- The primes up to `x` are the primes in `[x / 2, x]` together with the primes up to `x / 2`,
-for every real `x`. Only a prime equal to `x / 2` is in both sets. -/
+/-- The primes up to {lean}`x` are the primes in $`[x / 2, x]` together with the primes up to
+$`x / 2`, for every real {lean}`x`. Only a prime equal to $`x / 2` is in both sets. -/
 @[simp]
 theorem mediumPrimes_union_primesLE (x : ℝ) :
     mediumPrimes x ∪ primesLE ⌊x / 2⌋₊ = primesLE ⌊x⌋₊ := by
@@ -116,17 +122,18 @@ theorem mediumPrimes_union_primesLE (x : ℝ) :
     · exact Or.inr ⟨h, hp⟩
     · exact Or.inl ⟨hp, (lt_of_floor_lt (not_le.1 h)).le, (le_floor_iff' hp.ne_zero).1 hpx⟩
 
-/-- The closed interval `[x / 2, x]` contains at least `π(x) - π(x / 2)` primes, for every real
-`x`; in additive form, `π(x) ≤ #{p prime : x / 2 ≤ p ≤ x} + π(x / 2)`. -/
+/-- The closed interval $`[x / 2, x]` contains at least $`\pi(x) - \pi(x / 2)` primes, for every
+real {lean}`x`; in additive form,
+$`\pi(x) \le \#\{p \text{ prime} : x / 2 \le p \le x\} + \pi(x / 2)`. -/
 theorem primeCounting_le_card_mediumPrimes_add_primeCounting (x : ℝ) :
     primeCounting ⌊x⌋₊ ≤ #(mediumPrimes x) + primeCounting ⌊x / 2⌋₊ := by
   have h : #(mediumPrimes x ∪ primesLE ⌊x / 2⌋₊) ≤ #(mediumPrimes x) + #(primesLE ⌊x / 2⌋₊) :=
     card_union_le _ _
   simpa only [mediumPrimes_union_primesLE, primesLE_card_eq_primeCounting] using h
 
-/-- Including the lower endpoint adds at most one prime to the count `π(x) - π(x / 2)` of the
-primes in `(x / 2, x]`, for every real `x`; in additive form,
-`#{p prime : x / 2 ≤ p ≤ x} + π(x / 2) ≤ π(x) + 1`. -/
+/-- Including the lower endpoint adds at most one prime to the count $`\pi(x) - \pi(x / 2)` of the
+primes in $`(x / 2, x]`, for every real {lean}`x`; in additive form,
+$`\#\{p \text{ prime} : x / 2 \le p \le x\} + \pi(x / 2) \le \pi(x) + 1`. -/
 theorem card_mediumPrimes_add_primeCounting_le_primeCounting_add_one (x : ℝ) :
     #(mediumPrimes x) + primeCounting ⌊x / 2⌋₊ ≤ primeCounting ⌊x⌋₊ + 1 := by
   have key : ∀ c ∈ mediumPrimes x ∩ primesLE ⌊x / 2⌋₊, (c : ℝ) = x / 2 := fun c hc ↦ by
@@ -139,27 +146,27 @@ theorem card_mediumPrimes_add_primeCounting_le_primeCounting_add_one (x : ℝ) :
       fun a ha b hb ↦ Nat.cast_injective (R := ℝ) ((key a ha).trans (key b hb).symm)) _)
   simpa only [mediumPrimes_union_primesLE, primesLE_card_eq_primeCounting] using h
 
-/-! ### Products of distinct primes in `[x / 2, x]` -/
+/-! ### Products of distinct primes in $`[x / 2, x]` -/
 
-/-- The finite set `N_m(x)` of products of `m` distinct primes from the closed interval
-`[x / 2, x]`. -/
+/-- The finite set $`N_m(x)` of products of {lean}`m` distinct primes from the closed interval
+$`[x / 2, x]`. -/
 noncomputable def mediumPrimeProducts (x : ℝ) (m : ℕ) : Finset ℕ :=
   ((mediumPrimes x).powersetCard m).image fun t ↦ ∏ p ∈ t, p
 
-/-- `N_m(x)` is the image of the `m`-element subsets of `TauCeti.mediumPrimes x` under the
-product. -/
+/-- $`N_m(x)` is the image of the {lean}`m`-element subsets of {lean}`TauCeti.mediumPrimes x` under
+the product. -/
 theorem mediumPrimeProducts_def (x : ℝ) (m : ℕ) :
     mediumPrimeProducts x m = ((mediumPrimes x).powersetCard m).image fun t ↦ ∏ p ∈ t, p := (rfl)
 
-/-- `n ∈ N_m(x)` exactly when `n` is the product of an `m`-element set of primes in
-`[x / 2, x]`. -/
+/-- $`n \in N_m(x)` exactly when {lean}`n` is the product of an {lean}`m`-element set of primes in
+$`[x / 2, x]`. -/
 theorem mem_mediumPrimeProducts :
     n ∈ mediumPrimeProducts x m ↔ ∃ t ⊆ mediumPrimes x, #t = m ∧ ∏ p ∈ t, p = n := by
   rw [mediumPrimeProducts_def, mem_image]
   simp only [mem_powersetCard, and_assoc]
 
-/-- `n ∈ N_m(x)` exactly when `n` is squarefree with exactly `m` prime factors, all of them in
-`[x / 2, x]`. -/
+/-- $`n \in N_m(x)` exactly when {lean}`n` is squarefree with exactly {lean}`m` prime factors, all
+of them in $`[x / 2, x]`. -/
 theorem mem_mediumPrimeProducts_iff_primeFactors :
     n ∈ mediumPrimeProducts x m ↔
       Squarefree n ∧ n.primeFactors ⊆ mediumPrimes x ∧ #n.primeFactors = m := by
@@ -172,12 +179,12 @@ theorem mem_mediumPrimeProducts_iff_primeFactors :
   · rintro ⟨hsq, hsub, hcard⟩
     exact ⟨n.primeFactors, hsub, hcard, prod_primeFactors_of_squarefree hsq⟩
 
-/-- The only product of no primes is `1`, for every real `x`. -/
+/-- The only product of no primes is $`1`, for every real {lean}`x`. -/
 @[simp]
 theorem mediumPrimeProducts_zero (x : ℝ) : mediumPrimeProducts x 0 = {1} := by
   rw [mediumPrimeProducts_def, powersetCard_zero, image_singleton, prod_empty]
 
-/-- The products of one prime in `[x / 2, x]` are the primes in `[x / 2, x]`. -/
+/-- The products of one prime in $`[x / 2, x]` are the primes in $`[x / 2, x]`. -/
 @[simp]
 theorem mediumPrimeProducts_one (x : ℝ) : mediumPrimeProducts x 1 = mediumPrimes x := by
   ext n
@@ -190,49 +197,49 @@ theorem mediumPrimeProducts_one (x : ℝ) : mediumPrimeProducts x 1 = mediumPrim
   · intro hn
     exact ⟨{n}, singleton_subset_iff.mpr hn, card_singleton n, prod_singleton _ n⟩
 
-/-- The number of products of `m` distinct primes in `[x / 2, x]` is the binomial coefficient of
-the number of such primes and `m`. -/
+/-- The number of products of {lean}`m` distinct primes in $`[x / 2, x]` is the binomial coefficient
+of the number of such primes and {lean}`m`. -/
 @[simp]
 theorem card_mediumPrimeProducts (x : ℝ) (m : ℕ) :
     #(mediumPrimeProducts x m) = (#(mediumPrimes x)).choose m := by
   rw [mediumPrimeProducts_def]
   exact card_image_prod_powersetCard (fun p ↦ prime_of_mem_mediumPrimes) m
 
-/-- `N_m(x)` is empty exactly when there are fewer than `m` primes in `[x / 2, x]`. -/
+/-- $`N_m(x)` is empty exactly when there are fewer than {lean}`m` primes in $`[x / 2, x]`. -/
 @[simp]
 theorem mediumPrimeProducts_eq_empty_iff :
     mediumPrimeProducts x m = ∅ ↔ #(mediumPrimes x) < m := by
   rw [← Finset.card_eq_zero, card_mediumPrimeProducts, choose_eq_zero_iff]
 
-/-- The elements of `N_m(x)` are squarefree. -/
+/-- The elements of $`N_m(x)` are squarefree. -/
 theorem squarefree_of_mem_mediumPrimeProducts (hn : n ∈ mediumPrimeProducts x m) :
     Squarefree n :=
   (mem_mediumPrimeProducts_iff_primeFactors.mp hn).1
 
-/-- The prime factors of an element of `N_m(x)` lie in `[x / 2, x]`. -/
+/-- The prime factors of an element of $`N_m(x)` lie in $`[x / 2, x]`. -/
 theorem primeFactors_subset_of_mem_mediumPrimeProducts (hn : n ∈ mediumPrimeProducts x m) :
     n.primeFactors ⊆ mediumPrimes x :=
   (mem_mediumPrimeProducts_iff_primeFactors.mp hn).2.1
 
-/-- An element of `N_m(x)` has exactly `m` prime factors. -/
+/-- An element of $`N_m(x)` has exactly {lean}`m` prime factors. -/
 theorem card_primeFactors_of_mem_mediumPrimeProducts (hn : n ∈ mediumPrimeProducts x m) :
     #n.primeFactors = m :=
   (mem_mediumPrimeProducts_iff_primeFactors.mp hn).2.2
 
-/-- An element of `N_m(x)` has exactly `m` distinct prime factors. -/
+/-- An element of $`N_m(x)` has exactly {lean}`m` distinct prime factors. -/
 theorem cardDistinctFactors_of_mem_mediumPrimeProducts (hn : n ∈ mediumPrimeProducts x m) :
     ω n = m := by
   rw [ArithmeticFunction.cardDistinctFactors_eq_card_primeFactors,
     card_primeFactors_of_mem_mediumPrimeProducts hn]
 
-/-- An element of `N_m(x)` has exactly `m` prime factors counted with multiplicity. -/
+/-- An element of $`N_m(x)` has exactly {lean}`m` prime factors counted with multiplicity. -/
 theorem cardFactors_of_mem_mediumPrimeProducts (hn : n ∈ mediumPrimeProducts x m) :
     Ω n = m := by
   have hsq := squarefree_of_mem_mediumPrimeProducts hn
   rw [← (ArithmeticFunction.cardDistinctFactors_eq_cardFactors_iff_squarefree hsq.ne_zero).mpr
     hsq, cardDistinctFactors_of_mem_mediumPrimeProducts hn]
 
-/-- Every element of `N_m(x)` is at least `(x / 2) ^ m`, for every real `x`. -/
+/-- Every element of $`N_m(x)` is at least $`(x / 2)^m`, for every real {lean}`x`. -/
 theorem pow_le_of_mem_mediumPrimeProducts (hn : n ∈ mediumPrimeProducts x m) :
     (x / 2) ^ m ≤ n := by
   obtain ⟨t, ht, rfl, rfl⟩ := mem_mediumPrimeProducts.mp hn
@@ -241,7 +248,7 @@ theorem pow_le_of_mem_mediumPrimeProducts (hn : n ∈ mediumPrimeProducts x m) :
   refine prod_le_prod₀ (fun p hp ↦ ?_) fun p hp ↦ (hmem p hp).1
   linarith [(hmem p hp).2, (p.cast_nonneg : (0 : ℝ) ≤ p)]
 
-/-- Every element of `N_m(x)` is at most `x ^ m`. -/
+/-- Every element of $`N_m(x)` is at most $`x^m`. -/
 theorem le_pow_of_mem_mediumPrimeProducts (hn : n ∈ mediumPrimeProducts x m) :
     (n : ℝ) ≤ x ^ m := by
   obtain ⟨t, ht, rfl, rfl⟩ := mem_mediumPrimeProducts.mp hn

@@ -12,47 +12,50 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.Discriminant
 import Mathlib.Algebra.QuadraticAlgebra.Basic
 import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.NumberTheory.QuadraticForm.Global.Ternary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quaternary case of the Hasse–Minkowski theorem
 
-Let `Q` be a regular quadratic form of dimension four over a number field `K`. This file transfers
-local isotropy of `Q` to the subforms of dimension three, and deduces the Hasse–Minkowski theorem
-for `Q` from the Hasse–Minkowski theorem for ternary forms.
+Let $`Q` be a regular quadratic form of dimension four over a number field $`K`. This file transfers
+local isotropy of $`Q` to the subforms of dimension three, and deduces the Hasse–Minkowski theorem
+for $`Q` from the Hasse–Minkowski theorem for ternary forms.
 
-If the discriminant of `Q` is a square, then at every place the localization of `Q` has square
+If the discriminant of $`Q` is a square, then at every place the localization of $`Q` has square
 discriminant, so a form of dimension at least three represented by that localization is isotropic
-as soon as `Q` is (O'Meara 42:12). Hence a form of dimension at least three locally represented by
-`Q`, for instance the restriction of `Q` to a ternary subspace, is locally isotropic exactly when
-`Q` is. If moreover `Q` is locally isotropic, the ternary theorem makes such a subform, and hence
-`Q`, isotropic over `K`.
+as soon as $`Q` is (O'Meara 42:12). Hence a form of dimension at least three locally represented by
+$`Q`, for instance the restriction of $`Q` to a ternary subspace, is locally isotropic exactly when
+$`Q` is. If moreover $`Q` is locally isotropic, the ternary theorem makes such a subform, and hence
+$`Q`, isotropic over $`K`.
 
-If the discriminant of `Q` is the class of `d`, then over any extension `L` of `K` containing a
-square root of `d` the scalar extension of `Q` has square discriminant, and it is locally isotropic
-when `Q` is, place by place through the completion tower. So every form of dimension at least three
-locally represented by `Q ⊗ L` is locally isotropic. For `L = K(√d)` with `d` a nonsquare, the
-square-discriminant case makes `Q ⊗ L` isotropic, and quaternary descent
-(`QuadraticForm.anisotropic_baseChange_iff_quaternary`) brings isotropy of `Q ⊗ L` back to `Q`.
-Since an anisotropic form over a number field is automatically regular, the final quaternary
-Hasse–Minkowski isotropy theorem holds without assuming nondegeneracy.
+If the discriminant of $`Q` is the class of $`d`, then over any extension $`L` of $`K` containing a
+square root of $`d` the scalar extension of $`Q` has square discriminant, and it is locally
+isotropic when $`Q` is, place by place through the completion tower. So every form of dimension at
+least three locally represented by $`Q \otimes L` is locally isotropic. For $`L = K(\sqrt{d})` with
+$`d` a nonsquare, the square-discriminant case makes $`Q \otimes L` isotropic, and quaternary
+descent ({name}`QuadraticForm.anisotropic_baseChange_iff_quaternary`) brings isotropy of
+$`Q \otimes L` back to $`Q`. Since an anisotropic form over a number field is automatically regular,
+the final quaternary Hasse–Minkowski isotropy theorem holds without assuming nondegeneracy.
 
 ## Main results
 
-* `QuadraticForm.LocallyRepresents.isLocallyIsotropic_iff_quaternary`: for `Q` regular quaternary
-  of square discriminant, a form of dimension at least three locally represented by `Q` is locally
-  isotropic exactly when `Q` is.
-* `QuadraticForm.LocallyRepresents.isLocallyIsotropic_of_baseChange_quaternary`: for `Q` regular
-  quaternary and locally isotropic, with discriminant the class of `d`, every form of dimension at
-  least three locally represented by the scalar extension of `Q` to a number field containing a
-  square root of `d` is locally isotropic.
-* `QuadraticForm.not_anisotropic_of_isLocallyIsotropic_quaternary_of_discr_eq_zero`: a locally
-  isotropic regular quaternary form of square discriminant is isotropic.
-* `QuadraticForm.not_anisotropic_of_isLocallyIsotropic_quaternary`: a locally isotropic
+* {forward}`QuadraticForm.LocallyRepresents.isLocallyIsotropic_iff_quaternary`: for $`Q` regular
+  quaternary of square discriminant, a form of dimension at least three locally represented by $`Q`
+  is locally isotropic exactly when $`Q` is.
+* {forward}`QuadraticForm.LocallyRepresents.isLocallyIsotropic_of_baseChange_quaternary`: for $`Q`
+  regular quaternary and locally isotropic, with discriminant the class of $`d`, every form of
+  dimension at least three locally represented by the scalar extension of $`Q` to a number field
+  containing a square root of $`d` is locally isotropic.
+* {forward}`QuadraticForm.not_anisotropic_of_isLocallyIsotropic_quaternary_of_discr_eq_zero`: a
+  locally isotropic regular quaternary form of square discriminant is isotropic.
+* {forward}`QuadraticForm.not_anisotropic_of_isLocallyIsotropic_quaternary`: a locally isotropic
   four-dimensional quadratic form over a number field is isotropic.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 42:12, 58:7 and 66:1, the
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 42:12, 58:7 and 66:1, the
   case of dimension four.
 -/
 
@@ -68,8 +71,9 @@ variable {K : Type u} [Field K] [NumberField K]
 variable {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 variable {W : Type w} [AddCommGroup W] [Module K W]
 
-/-- Let `Q` be a regular quaternary form over a number field with square discriminant. A form of
-dimension at least three locally represented by `Q` is locally isotropic exactly when `Q` is. -/
+/-- Let {lean}`Q` be a regular quaternary form over a number field with square discriminant. A form
+of dimension at least three locally represented by {lean}`Q` is locally isotropic exactly when
+{lean}`Q` is. -/
 theorem LocallyRepresents.isLocallyIsotropic_iff_quaternary {Q : _root_.QuadraticForm K V}
     {R : _root_.QuadraticForm K W} (hRQ : R.LocallyRepresents Q) (hQ : Q.Nondegenerate)
     (hrank : Module.finrank K V = 4) (hdiscr : RegularFormClass.discr (formClass Q hQ) = 0)
@@ -91,11 +95,11 @@ theorem LocallyRepresents.isLocallyIsotropic_iff_quaternary {Q : _root_.Quadrati
       (hQreal w)
     rw [discr_atRealPlace Q hQ w, hdiscr, map_zero]
 
-/-- Let `Q` be a regular quaternary form over a number field `K` which is isotropic at every finite
-and real place, and whose discriminant is the class of `d`. Let `L` be an extension of `K`
-containing a square root `s` of `d`. Then every form of dimension at least three locally
-represented by the scalar extension of `Q` to `L` is isotropic at every finite and real place of
-`L`. -/
+/-- Let {lean}`Q` be a regular quaternary form over a number field {lean}`K` which is isotropic at
+every finite and real place, and whose discriminant is the class of {lean}`d`. Let {lean}`L` be an
+extension of {lean}`K` containing a square root {lean}`s` of {lean}`d`. Then every form of dimension
+at least three locally represented by the scalar extension of {lean}`Q` to {lean}`L` is isotropic at
+every finite and real place of {lean}`L`. -/
 theorem LocallyRepresents.isLocallyIsotropic_of_baseChange_quaternary
     {L : Type*} [Field L] [NumberField L] [Algebra K L] {Q : _root_.QuadraticForm K V}
     {W : Type*} [AddCommGroup W] [Module L W] {R : _root_.QuadraticForm L W}
@@ -106,9 +110,9 @@ theorem LocallyRepresents.isLocallyIsotropic_of_baseChange_quaternary
   (hRQ.isLocallyIsotropic_iff_quaternary (Nondegenerate.baseChange hQ) (by simpa using hrank)
     (discr_formClass_baseChange_eq_zero Q hQ hd hs) hR).mpr hQloc.baseChange
 
-/-- **The quaternary case of the Hasse–Minkowski theorem, square discriminant.** A regular
-quaternary form over a number field `K` whose discriminant is a square and which is isotropic at
-every finite and real place is isotropic over `K`. -/
+/-- *The quaternary case of the Hasse–Minkowski theorem, square discriminant.* A regular quaternary
+form over a number field {lean}`K` whose discriminant is a square and which is isotropic at every
+finite and real place is isotropic over {lean}`K`. -/
 theorem not_anisotropic_of_isLocallyIsotropic_quaternary_of_discr_eq_zero
     {Q : _root_.QuadraticForm K V} (hQ : Q.Nondegenerate) (hrank : Module.finrank K V = 4)
     (hdiscr : RegularFormClass.discr (formClass Q hQ) = 0) (hloc : Q.IsLocallyIsotropic) :
@@ -125,8 +129,9 @@ theorem not_anisotropic_of_isLocallyIsotropic_quaternary_of_discr_eq_zero
     hdiscr (by simp [p₃])).mpr hloc
 
 omit [FiniteDimensional K V] in
-/-- **The quaternary case of the Hasse–Minkowski theorem.** A four-dimensional quadratic form over
-a number field `K` which is isotropic at every finite and real place is isotropic over `K`. -/
+/-- *The quaternary case of the Hasse–Minkowski theorem.* A four-dimensional quadratic form over a
+number field {lean}`K` which is isotropic at every finite and real place is isotropic over
+{lean}`K`. -/
 theorem not_anisotropic_of_isLocallyIsotropic_quaternary
     {Q : _root_.QuadraticForm K V} (hrank : Module.finrank K V = 4)
     (hloc : Q.IsLocallyIsotropic) :

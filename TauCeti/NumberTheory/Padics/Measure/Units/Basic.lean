@@ -8,20 +8,26 @@ module
 public import TauCeti.NumberTheory.Padics.UnitLocus
 public import TauCeti.NumberTheory.Padics.Measure.Clopen.Basic
 public import TauCeti.NumberTheory.Padics.Measure.PhiPsi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures on the p-adic unit group
 
-Restriction to the clopen unit locus, transported along `PadicInt.unitsHomeomorphIsUnit`, gives
-`restrictUnits : D(ℤ_p, R) →ₗ[R] D(ℤ_pˣ, R)`. It is a left inverse of pushforward along the value
-map. In the other order their composite is the ambient unit projector `unitRestriction`.
-Consequently the measures on the unit group identify with the kernel of `psiMeasure` on ambient
-measures. This lets intrinsic unit-group tests and ambient Amice calculations describe the same
-measure. Restriction commutes with the dilation `x ↦ u x` by a unit
-(`AbstractMeasure.restrictUnits_map_mulLeft`). For integral coefficients,
-`unitsMeasureAmiceEquiv` identifies these measures with the kernel of series psi via the Amice
-transform. Both comparisons are linear: additive convolution on `ℤ_p` and multiplicative
-convolution on `ℤ_pˣ` are different operations.
+Restriction to the clopen unit locus, transported along {name}`PadicInt.unitsHomeomorphIsUnit`,
+gives the $`R`-linear map {forward}`AbstractMeasure.restrictUnits` from
+$`D(\mathbb{Z}_p, R)` to $`D(\mathbb{Z}_p^\times, R)`. It is a left inverse of pushforward along
+the value map. In the other order their composite is the ambient unit projector
+{name (full := AbstractMeasure.unitRestriction)}`unitRestriction`. Consequently the measures on the
+unit group identify with the kernel of {name (full := AbstractMeasure.psiMeasure)}`psiMeasure` on
+ambient measures. This lets intrinsic unit-group tests and ambient Amice calculations describe the
+same measure. Restriction commutes with the dilation $`x \mapsto u x` by a unit
+({forward}`AbstractMeasure.restrictUnits_map_mulLeft`). For integral coefficients,
+{forward (full := AbstractMeasure.unitsMeasureAmiceEquiv)}`unitsMeasureAmiceEquiv` identifies these
+measures with the kernel of series psi via the Amice transform. Both comparisons are linear:
+additive convolution on $`\mathbb{Z}_p` and multiplicative convolution on $`\mathbb{Z}_p^x` are
+different operations.
 
 The construction uses the existing clopen restriction and pushforward APIs. Coefficients may be
 any topological commutative ring, including the zero ring; no completeness or ultrametricity is
@@ -29,7 +35,7 @@ needed.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.5.3,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.5.3,
   Remark 3.31, Corollary 3.32 and Remark 3.33.
 -/
 
@@ -90,7 +96,8 @@ theorem map_unitsVal_injective :
     Function.Injective (map ⟨Units.val, Units.continuous_val⟩ : D(ℤ_[p]ˣ, R) → D(ℤ_[p], R)) :=
   Function.LeftInverse.injective restrictUnits_map_unitsVal
 
-/-- Restriction to the unit group commutes with the dilation `x ↦ u x` by a unit `u`. -/
+/-- Restriction to the unit group commutes with the dilation $`x \mapsto u x` by a unit {lean}`u`.
+-/
 theorem restrictUnits_map_mulLeft (u : ℤ_[p]ˣ) (μ : D(ℤ_[p], R)) :
     restrictUnits (map (ContinuousMap.mulLeft (u : ℤ_[p])) μ) =
       map (ContinuousMap.mulLeft u) (restrictUnits μ) := by
@@ -128,7 +135,7 @@ theorem range_map_unitsVal :
     exact ⟨restrictUnits μ, (map_unitsVal_restrictUnits μ).trans h⟩
 
 /-- Measures on the unit group are precisely the ambient measures killed by psi.
-The forward map is pushforward along `Units.val`, and the inverse is intrinsic restriction. -/
+The forward map is pushforward along {name}`Units.val`, and the inverse is intrinsic restriction. -/
 def unitsMeasureEquivKerPsi : D(ℤ_[p]ˣ, R) ≃ₗ[R]
     LinearMap.ker (psiMeasure : D(ℤ_[p], R) →ₗ[R] D(ℤ_[p], R)) :=
   (LinearEquiv.ofInjective (map ⟨Units.val, Units.continuous_val⟩)
@@ -149,7 +156,7 @@ theorem unitsMeasureEquivKerPsi_symm_apply
   simpa only [unitsMeasureEquivKerPsi_apply, restrictUnits_map_unitsVal] using h
 
 /-- Integral measures on the unit group are the integral series killed by psi.
-The map is the Amice transform of inclusion along `Units.val`. -/
+The map is the Amice transform of inclusion along {name}`Units.val`. -/
 def unitsMeasureAmiceEquiv : D(ℤ_[p]ˣ, ℤ_[p]) ≃ₗ[ℤ_[p]] LinearMap.ker (TauCeti.psiSeries p) :=
   unitsMeasureEquivKerPsi.trans <| amiceTransformEquiv.ofSubmodules _ _ (by
     rw [Submodule.map_equiv_eq_comap_symm]

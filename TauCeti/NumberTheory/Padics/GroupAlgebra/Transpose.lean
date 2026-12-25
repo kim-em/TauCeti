@@ -10,44 +10,55 @@ public import TauCeti.NumberTheory.Padics.TorsionDual
 import Mathlib.Algebra.Module.Projective
 import Mathlib.RingTheory.Finiteness.Prod
 import TauCeti.Algebra.Module.AuslanderReiten.StableTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The transpose of a `ℤ_p[G]`-module of projective dimension one
+# The transpose of a $`\mathbb{Z}_p[G]`-module of projective dimension one
 
-Let `G` be a finite group and `0 → P₁ → P₀ → M → 0` an exact sequence of `ℤ_p[G]`-modules with
-`P₀, P₁` finitely generated projective, so that `M` has projective dimension at most one. Its
-Auslander–Reiten transpose `Tr f`, the cokernel of
-`Hom_{ℤ_p[G]}(P₀, ℤ_p[G]) → Hom_{ℤ_p[G]}(P₁, ℤ_p[G])`, is `E¹(M) = Ext¹_{ℤ_p[G]}(M, ℤ_p[G])`.
-This file identifies it with the Pontryagin dual `Hom_{ℤ_p}(M[p^∞], ℚ_p / ℤ_p)` of the `p`-power
-torsion of `M`, compatibly with the action of `ℤ_p[G]ᵐᵒᵖ`. The identification composes the
-symmetric Frobenius duality of `ℤ_p[G]` (`TauCeti.AuslanderReitenTranspose.groupAlgebraDualEquiv`),
-which rewrites the transpose through `ℤ_p`-linear duals, with the connecting map
-`TauCeti.torsionDualMap` over `ℤ_p`.
+Let $`G` be a finite group and $`0 \to P_1 \to P_0 \to M \to 0` an exact sequence of
+$`\mathbb{Z}_p[G]`-modules with $`P_0, P_1` finitely generated projective, so that $`M` has
+projective dimension at most one. Its Auslander–Reiten transpose $`\operatorname{Tr} f`, the
+cokernel of
+$`\operatorname{Hom}_{\mathbb{Z}_p[G]}(P_0, \mathbb{Z}_p[G]) \to \operatorname{Hom}_{\mathbb{Z}_p[G]}(P_1, \mathbb{Z}_p[G])`,
+is $`E^1(M) = \operatorname{Ext}^1_{\mathbb{Z}_p[G]}(M, \mathbb{Z}_p[G])`. This file identifies it
+with the Pontryagin dual
+$`\operatorname{Hom}_{\mathbb{Z}_p}(M[p^{\infty}], \mathbb{Q}_p / \mathbb{Z}_p)` of the $`p`-power
+torsion of $`M`, compatibly with the action of $`\mathbb{Z}_p[G]^{mop}`. The identification composes
+the symmetric Frobenius duality of $`\mathbb{Z}_p[G]`
+({name}`TauCeti.AuslanderReitenTranspose.groupAlgebraDualEquiv`), which rewrites the transpose
+through $`\mathbb{Z}_p`-linear duals, with the connecting map {name}`TauCeti.torsionDualMap` over
+$`\mathbb{Z}_p`.
 
 Since the transpose determines a finitely presented module up to projective summands
-(`TauCeti.AuslanderReitenTranspose.nonempty_linearEquiv_prod_of_linearEquiv`), two such modules
-with isomorphic `p`-power torsion are stably isomorphic. This is how Neukirch–Schmidt–Wingberg
-compare modules of projective dimension one over `ℤ_p[G]` before cancelling projective summands.
+({name}`TauCeti.AuslanderReitenTranspose.nonempty_linearEquiv_prod_of_linearEquiv`), two such
+modules with isomorphic $`p`-power torsion are stably isomorphic. This is how
+Neukirch–Schmidt–Wingberg compare modules of projective dimension one over $`\mathbb{Z}_p[G]` before
+cancelling projective summands.
 
 ## Main definitions
 
-* `TauCeti.instModulePadicCharacterContragredient`: the contragredient action of `ℤ_p[G]ᵐᵒᵖ` on
-  the `ℚ_p / ℤ_p`-valued characters of a `ℤ_p[G]`-module.
-* `TauCeti.AuslanderReitenTranspose.torsionDualLinearEquiv`: the transpose `Tr f` is
-  `ℤ_p[G]ᵐᵒᵖ`-linearly isomorphic to the Pontryagin dual of the `p`-power torsion of `M`.
+* {forward}`TauCeti.instModulePadicCharacterContragredient`: the contragredient action of
+  $`\mathbb{Z}_p[G]^{mop}` on the $`\mathbb{Q}_p / \mathbb{Z}_p`-valued characters of a
+  $`\mathbb{Z}_p[G]`-module.
+* {forward}`TauCeti.AuslanderReitenTranspose.torsionDualLinearEquiv`: the transpose
+  $`\operatorname{Tr} f` is $`\mathbb{Z}_p[G]^{mop}`-linearly isomorphic to the Pontryagin dual of
+  the $`p`-power torsion of $`M`.
 
 ## Main results
 
-* `TauCeti.nonempty_linearEquiv_prod_of_pPowerTorsion_linearEquiv`: modules of projective dimension
-  one with isomorphic `p`-power torsion satisfy `M ⊕ P₁ ⊕ Q₀ ≃ N ⊕ P₀ ⊕ Q₁`.
-* `TauCeti.exists_projective_prod_linearEquiv_of_torsion`: the same, as `M ⊕ P ≃ N ⊕ Q` for some
-  finitely generated projective `P` and `Q`.
+* {forward}`TauCeti.nonempty_linearEquiv_prod_of_pPowerTorsion_linearEquiv`: modules of projective
+  dimension one with isomorphic $`p`-power torsion satisfy
+  $`M \oplus P_1 \oplus Q_0 \simeq N \oplus P_0 \oplus Q_1`.
+* {forward}`TauCeti.exists_projective_prod_linearEquiv_of_torsion`: the same, as
+  $`M \oplus P \simeq N \oplus Q` for some finitely generated projective $`P` and $`Q`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Grundlehren 323,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Grundlehren 323,
   Springer (2008), (5.4.11) and (5.6.9).
-* M. Auslander, M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
+* M. Auslander, M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
 -/
 
 public section
@@ -65,8 +76,9 @@ section ContragredientCharacter
 variable {X : Type*} [AddCommGroup X] [Module (MonoidAlgebra ℤ_[p] G) X] [Module ℤ_[p] X]
   [SMulCommClass ℤ_[p] (MonoidAlgebra ℤ_[p] G) X]
 
-/-- The contragredient action of `ℤ_p[G]` on the `ℚ_p / ℤ_p`-valued characters of a
-`ℤ_p[G]`-module: `op a` sends `χ` to `x ↦ χ (a • x)`. -/
+/-- The contragredient action of $`\mathbb{Z}_p[G]` on the $`\mathbb{Q}_p / \mathbb{Z}_p`-valued
+characters of a $`\mathbb{Z}_p[G]`-module: $`\operatorname{op} a` sends $`\chi` to
+$`x \mapsto \chi (a \cdot x)`. -/
 noncomputable instance instModulePadicCharacterContragredient :
     Module (MonoidAlgebra ℤ_[p] G)ᵐᵒᵖ (X →ₗ[ℤ_[p]] ℚ_[p] ⧸ (1 : Submodule ℤ_[p] ℚ_[p])) :=
   inferInstanceAs (Module (DomMulAct (MonoidAlgebra ℤ_[p] G)) _)
@@ -86,7 +98,7 @@ variable {P₁ P₀ M : Type*} [AddCommGroup P₁] [Module (MonoidAlgebra ℤ_[p
   {f : P₁ →ₗ[MonoidAlgebra ℤ_[p] G] P₀} {π : P₀ →ₗ[MonoidAlgebra ℤ_[p] G] M}
   (hf : Function.Exact f π) (hfi : Function.Injective f) (hπ : Function.Surjective π)
 
-/-- The additive part of `TauCeti.AuslanderReitenTranspose.torsionDualLinearEquiv`. -/
+/-- The additive part of {forward}`TauCeti.AuslanderReitenTranspose.torsionDualLinearEquiv`. -/
 private def torsionDualAddEquiv :
     AuslanderReitenTranspose f ≃+
       (pPowerTorsion p (MonoidAlgebra ℤ_[p] G) M →ₗ[ℤ_[p]] ℚ_[p] ⧸ (1 : Submodule ℤ_[p] ℚ_[p])) :=
@@ -99,12 +111,15 @@ private theorem torsionDualAddEquiv_mk (φ : Dual (MonoidAlgebra ℤ_[p] G) P₁
       torsionDualMap p hf hfi hπ (MonoidAlgebra.dualLinearEquiv φ) := by
   simp [torsionDualAddEquiv]
 
-/-- **The transpose of a `ℤ_p[G]`-module of projective dimension one is the Pontryagin dual of
-its `p`-power torsion.** For a finite group `G` and an exact sequence `0 → P₁ → P₀ → M → 0` of
-`ℤ_p[G]`-modules with `P₀` projective over `ℤ_p` and `M` finitely generated over `ℤ_p`, the
-transpose `Tr f` (which is `E¹(M)` when `P₀` and `P₁` are projective over `ℤ_p[G]`) is isomorphic
-to `Hom_{ℤ_p}(M[p^∞], ℚ_p / ℤ_p)`, compatibly with the action of `ℤ_p[G]ᵐᵒᵖ` on the transpose and
-the contragredient action on characters. -/
+/-- *The transpose of a $`\mathbb{Z}_p[G]`-module of projective dimension one is the Pontryagin dual
+of its {lean}`p`-power torsion.* For a finite group {lean}`G` and an exact sequence
+$`0 \to P_1 \to P_0 \to M \to 0` of $`\mathbb{Z}_p[G]`-modules with {lean}`P₀` projective over
+$`\mathbb{Z}_p` and {lean}`M` finitely generated over $`\mathbb{Z}_p`, the transpose
+$`\operatorname{Tr} f` (which is $`E^1(M)` when {lean}`P₀` and {lean}`P₁` are projective over
+$`\mathbb{Z}_p[G]`) is isomorphic to
+$`\operatorname{Hom}_{\mathbb{Z}_p}(M[p^{\infty}], \mathbb{Q}_p / \mathbb{Z}_p)`, compatibly with
+the action of $`\mathbb{Z}_p[G]^{mop}` on the transpose and the contragredient action on characters.
+-/
 def torsionDualLinearEquiv :
     AuslanderReitenTranspose f ≃ₗ[(MonoidAlgebra ℤ_[p] G)ᵐᵒᵖ]
       (pPowerTorsion p (MonoidAlgebra ℤ_[p] G) M →ₗ[ℤ_[p]]
@@ -120,8 +135,9 @@ def torsionDualLinearEquiv :
     refine congrArg (torsionDualMap p hf hfi hπ · t) (LinearMap.ext fun m ↦ ?_)
     erw [DomMulAct.mk_smul_linearMap_apply (MulOpposite.unop a)]
 
-/-- `TauCeti.AuslanderReitenTranspose.torsionDualLinearEquiv` sends the class of a group-algebra
-functional to the image of its coefficient-at-one functional under the connecting map. -/
+/-- {name}`TauCeti.AuslanderReitenTranspose.torsionDualLinearEquiv` sends the class of a
+group-algebra functional to the image of its coefficient-at-one functional under the connecting map.
+-/
 @[simp]
 theorem torsionDualLinearEquiv_mk (φ : Dual (MonoidAlgebra ℤ_[p] G) P₁) :
     torsionDualLinearEquiv hf hfi hπ (mk f φ) =
@@ -150,11 +166,13 @@ variable {M N : Type*} {P₀ : Type u₀} {P₁ : Type u₁} {Q₀ : Type v₀} 
   {f : P₁ →ₗ[MonoidAlgebra ℤ_[p] G] P₀} {π : P₀ →ₗ[MonoidAlgebra ℤ_[p] G] M}
   {g : Q₁ →ₗ[MonoidAlgebra ℤ_[p] G] Q₀} {ρ : Q₀ →ₗ[MonoidAlgebra ℤ_[p] G] N}
 
-/-- **Modules of projective dimension one with isomorphic `p`-power torsion are stably
-isomorphic** (NSW (5.4.11) with (5.6.9)). Let `G` be a finite group and let
-`0 → P₁ → P₀ → M → 0` and `0 → Q₁ → Q₀ → N → 0` be exact sequences of `ℤ_p[G]`-modules with
-finitely generated projective `P₀, P₁, Q₀, Q₁`. If the `p`-power torsion submodules of `M` and `N`
-are isomorphic as `ℤ_p[G]`-modules, then `M ⊕ P₁ ⊕ Q₀ ≃ N ⊕ P₀ ⊕ Q₁` as `ℤ_p[G]`-modules. -/
+/-- *Modules of projective dimension one with isomorphic {lean}`p`-power torsion are stably
+isomorphic* (NSW (5.4.11) with (5.6.9)). Let {lean}`G` be a finite group and let
+$`0 \to P_1 \to P_0 \to M \to 0` and $`0 \to Q_1 \to Q_0 \to N \to 0` be exact sequences of
+$`\mathbb{Z}_p[G]`-modules with finitely generated projective $`P_0, P_1, Q_0, Q_1`. If the
+{lean}`p`-power torsion submodules of {lean}`M` and {lean}`N` are isomorphic as
+$`\mathbb{Z}_p[G]`-modules, then $`M \oplus P_1 \oplus Q_0 \simeq N \oplus P_0 \oplus Q_1` as
+$`\mathbb{Z}_p[G]`-modules. -/
 theorem nonempty_linearEquiv_prod_of_pPowerTorsion_linearEquiv
     (hf : Function.Exact f π) (hfi : Function.Injective f) (hπ : Function.Surjective π)
     (hg : Function.Exact g ρ) (hgi : Function.Injective g) (hρ : Function.Surjective ρ)
@@ -198,12 +216,12 @@ theorem nonempty_linearEquiv_prod_of_pPowerTorsion_linearEquiv
   exact nonempty_linearEquiv_prod_of_linearEquiv hf hπ hg hρ
     ((torsionDualLinearEquiv hf hfi hπ).trans (eT.trans (torsionDualLinearEquiv hg hgi hρ).symm))
 
-/-- **The stable class of a module of projective dimension one is determined by its torsion**
-(NSW (5.4.11) with (5.6.9)). For a finite group `G`, two `ℤ_p[G]`-modules presented as quotients
-of finitely generated projectives by projective submodules, with isomorphic `p`-power torsion
-submodules, become isomorphic after adding finitely generated projective `ℤ_p[G]`-modules:
-`M ⊕ P ≃ N ⊕ Q`. The summands are explicit in
-`TauCeti.nonempty_linearEquiv_prod_of_pPowerTorsion_linearEquiv`. -/
+/-- *The stable class of a module of projective dimension one is determined by its torsion* (NSW
+(5.4.11) with (5.6.9)). For a finite group {lean}`G`, two $`\mathbb{Z}_p[G]`-modules presented as
+quotients of finitely generated projectives by projective submodules, with isomorphic
+{lean}`p`-power torsion submodules, become isomorphic after adding finitely generated projective
+$`\mathbb{Z}_p[G]`-modules: $`M \oplus P \simeq N \oplus Q`. The summands are explicit in
+{name}`TauCeti.nonempty_linearEquiv_prod_of_pPowerTorsion_linearEquiv`. -/
 theorem exists_projective_prod_linearEquiv_of_torsion
     (hf : Function.Exact f π) (hfi : Function.Injective f) (hπ : Function.Surjective π)
     (hg : Function.Exact g ρ) (hgi : Function.Injective g) (hρ : Function.Surjective ρ)

@@ -8,25 +8,31 @@ module
 public import TauCeti.GroupTheory.DoubleCoset.Reduction
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Kernel
 
+set_option doc.verso true
+
 /-!
 # Double-coset stabilizers at a split prime
 
-For a finite-adelic matrix group, a place with completion `ℚ_[p]` gives a projection to
-`GL n ℚ_[p]` that is faithful on the rational points. On an integral level this projection
-factors through `GL n ℤ_[p]`. At an odd prime, one such factor suffices to bound the order
-of each finite class stabilizer by divisibility and to show that levels reducing to the
-identity have trivial stabilizers. These facts remove stabilizer denominators from class
-sums at principal level.
+For a finite-adelic matrix group, a place with completion $`\mathbb{Q}_p` gives a projection to
+$`\operatorname{GL} n \mathbb{Q}_p` that is faithful on the rational points. On an integral level
+this projection factors through $`\operatorname{GL} n \mathbb{Z}_p`. At an odd prime, one such
+factor suffices to bound the order of each finite class stabilizer by divisibility and to show that
+levels reducing to the identity have trivial stabilizers. These facts remove stabilizer denominators
+from class sums at principal level.
 
-The class-stabilizer conclusions correspond to `New.Data.classAut_eq_bot_of_le_levelOf_chosenPlace`
-and `New.Data.card_classAut_dvd_chosenGroupOrder` in `New/UpperBound/Objects/LiftChains.lean`
-of lsernau/grh-lean, revision `72fead1`. The local argument uses Serre's congruence lemma
-instead of bounding characteristic polynomial coefficients at the infinite places. The
-order divisibility argument is an application of Minkowski's congruence method.
+The class-stabilizer conclusions correspond to the source's lemma stating that the class
+automorphism group is trivial when the level is at most the level of the chosen place and the
+source's lemma stating that the order of the class automorphism group divides the chosen group order
+in
+[New/UpperBound/Objects/LiftChains.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/UpperBound/Objects/LiftChains.lean)
+of lsernau/grh-lean, revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). The
+local argument uses Serre's congruence lemma instead of bounding characteristic polynomial
+coefficients at the infinite places. The order divisibility argument is an application of
+Minkowski's congruence method.
 
 ## References
 
-* H. Minkowski, *Zur Theorie der positiven quadratischen Formen*, J. Reine Angew. Math. 101 (1887),
+* H. Minkowski, _Zur Theorie der positiven quadratischen Formen_, J. Reine Angew. Math. 101 (1887),
   196–202.
 -/
 
@@ -40,9 +46,10 @@ open Matrix.GeneralLinearGroup (map isMulTorsionFree_ker_map_toZMod)
 variable {G n : Type*} [Group G] [Fintype n] [DecidableEq n] {p : ℕ} [Fact p.Prime]
   {Γ K : Subgroup G} {g : G}
 
-/-- At an odd prime `p`, if the level-side stabilizer `K ∩ g⁻¹Γg` is torsion, its conjugate
-`Γ ∩ gKg⁻¹` has order dividing `|GL n (ZMod p)|`, provided the projection on the level-side
-stabilizer lifts to `GL n ℤ_[p]` and the field projection is faithful on `Γ`. -/
+/-- At an odd prime {lean}`p`, if the level-side stabilizer $`K \cap g^{-1}\Gamma g` is torsion, its
+conjugate $`\Gamma \cap g K g^{-1}` has order dividing {lean}`Nat.card (GL n (ZMod p))`, provided
+the projection on the level-side stabilizer lifts to {lean}`GL n ℤ_[p]` and the field projection is
+faithful on {lean}`Γ`. -/
 theorem natCard_mackeySubgroup_dvd_card_GL_zmod (hp : Odd p)
     (π : G →* GL n ℚ_[p]) (hπ : Set.InjOn π Γ) (ρ : mackeySubgroup g⁻¹ Γ K →* GL n ℤ_[p])
     (hρ : (map (algebraMap ℤ_[p] ℚ_[p])).comp ρ = π.domRestrict (mackeySubgroup g⁻¹ Γ K))
@@ -52,9 +59,10 @@ theorem natCard_mackeySubgroup_dvd_card_GL_zmod (hp : Odd p)
   exact natCard_mackeySubgroup_dvd_of_injective
     (injective_mackey_reduction_of_isMulTorsionFree_ker hπ hρ (map PadicInt.toZMod) hS)
 
-/-- A level `J` reducing to the identity at one odd prime has trivial class stabilizers.
-The local field projection must be faithful on `Γ` and agree on `J` with the integral
-projection after scalar extension. Only the level-side stabilizer `J ∩ g⁻¹Γg` must be torsion. -/
+/-- A level {lean}`J` reducing to the identity at one odd prime has trivial class stabilizers. The
+local field projection must be faithful on {lean}`Γ` and agree on {lean}`J` with the integral
+projection after scalar extension. Only the level-side stabilizer $`J \cap g^{-1}\Gamma g` must be
+torsion. -/
 theorem mackeySubgroup_eq_bot_of_padic_reduction (hp : Odd p)
     {J : Subgroup G} (π : G →* GL n ℚ_[p]) (hπ : Set.InjOn π Γ)
     (ρ : J →* GL n ℤ_[p]) (hρ : (map (algebraMap ℤ_[p] ℚ_[p])).comp ρ = π.domRestrict J)

@@ -6,31 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.Padics.Measure.Mirabolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Translating measures on `ℤ_p`
+# Translating measures on $`\mathbb{Z}_p`
 
-Translation by `b ∈ ℤ_p` pushes a measure `μ` on `ℤ_p` forward along `x ↦ x + b`. On Amice
-transforms it is multiplication by the binomial series `(1 + T) ^ b`: this is the coefficientwise
-form of `(1 + T) ^ (x + b) = (1 + T) ^ b (1 + T) ^ x`, that is, of the Chu–Vandermonde identity
-`(x + b choose n) = ∑_{i + j = n} (b choose i) (x choose j)` for the Mahler basis.
+Translation by $`b \in \mathbb{Z}_p` pushes a measure $`\mu` on $`\mathbb{Z}_p` forward along
+$`x \mapsto x + b`. On Amice transforms it is multiplication by the binomial series $`(1 + T)^b`:
+this is the coefficientwise form of $`(1 + T)^{x + b} = (1 + T)^b (1 + T)^x`, that is, of the
+Chu–Vandermonde identity $`\binom{x + b}{n} = \sum_{i + j = n} \binom{b}{i} \binom{x}{j}` for the
+Mahler basis.
 
-The operator `ψ` intertwines translation by `p b` with translation by `b` (the case `a = 1` of
-`AbstractMeasure.psiMeasure_comp_affineRep`). On Amice transforms this is the semilinearity of
-`ψ` with respect to the binomial series:
+The operator $`\psi` intertwines translation by $`p b` with translation by $`b` (the case $`a = 1`
+of {name}`AbstractMeasure.psiMeasure_comp_affineRep`). On Amice transforms this is the semilinearity
+of $`\psi` with respect to the binomial series:
 
-`ψ ((1 + T) ^ (p b) F) = (1 + T) ^ b ψ F`.
+$`\psi ((1 + T)^{p b} F) = (1 + T)^b \psi F`.
 
 ## Main results
 
-* `AbstractMeasure.amiceTransform_map_addRight`: `A_(τ_b μ) = (1 + T) ^ b A_μ`.
-* `TauCeti.psiSeries_binomialSeries_mul_mul`: `ψ ((1 + T) ^ (p b) F) = (1 + T) ^ b ψ F`.
-* `TauCeti.psiSeries_one_add_X_pow_mul_mul`: the same for natural exponents.
+* {forward}`AbstractMeasure.amiceTransform_map_addRight`: $`A_{\tau_b \mu} = (1 + T)^b A_{\mu}`.
+* {forward}`TauCeti.psiSeries_binomialSeries_mul_mul`: $`\psi ((1 + T)^{p b} F) = (1 + T)^b \psi F`.
+* {forward}`TauCeti.psiSeries_one_add_X_pow_mul_mul`: the same for natural exponents.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §II.2.
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.5.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §II.2.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.5.
 -/
 
 public noncomputable section
@@ -42,8 +46,8 @@ variable {p : ℕ} [Fact p.Prime]
 
 namespace AbstractMeasure
 
-/-- **Translation on Amice transforms**: pushing a measure forward along `x ↦ x + b` multiplies
-its Amice transform by the binomial series `(1 + T) ^ b`. -/
+/-- *Translation on Amice transforms*: pushing a measure forward along $`x \mapsto x + b` multiplies
+its Amice transform by the binomial series $`(1 + T)^b`. -/
 theorem amiceTransform_map_addRight {R : Type*} [CommRing R] [TopologicalSpace R]
     [IsTopologicalRing R] [Algebra ℤ_[p] R] [ContinuousSMul ℤ_[p] R]
     (b : ℤ_[p]) (μ : D(ℤ_[p], R)) :
@@ -71,8 +75,8 @@ namespace TauCeti
 
 open AbstractMeasure
 
-/-- **Semilinearity of `ψ`** on integral Amice transforms:
-`ψ ((1 + T) ^ (p b) F) = (1 + T) ^ b ψ F`. -/
+/-- *Semilinearity of $`\psi`* on integral Amice transforms:
+$`\psi ((1 + T)^{p b} F) = (1 + T)^b \psi F`. -/
 theorem psiSeries_binomialSeries_mul_mul (b : ℤ_[p]) (F : ℤ_[p]⟦X⟧) :
     psiSeries p (binomialSeries ℤ_[p] ((p : ℤ_[p]) * b) * F) =
       binomialSeries ℤ_[p] b * psiSeries p F := by
@@ -90,7 +94,8 @@ theorem psiSeries_binomialSeries_mul_mul (b : ℤ_[p]) (F : ℤ_[p]⟦X⟧) :
   rw [amiceTransformEquiv_apply, ← amiceTransform_map_addRight, psiSeries_amiceTransform, hψ,
     amiceTransform_map_addRight, psiSeries_amiceTransform]
 
-/-- **Semilinearity of `ψ`** for natural exponents: `ψ ((1 + T) ^ (p n) F) = (1 + T) ^ n ψ F`. -/
+/-- *Semilinearity of $`\psi`* for natural exponents: $`\psi ((1 + T)^{p n} F) = (1 + T)^n \psi F`.
+-/
 theorem psiSeries_one_add_X_pow_mul_mul (n : ℕ) (F : ℤ_[p]⟦X⟧) :
     psiSeries p ((1 + X) ^ (p * n) * F) = (1 + X) ^ n * psiSeries p F := by
   simpa only [← Nat.cast_mul, binomialSeries_nat] using

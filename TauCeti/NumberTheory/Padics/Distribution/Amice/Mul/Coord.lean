@@ -9,34 +9,41 @@ public import TauCeti.NumberTheory.Padics.Distribution.Amice.Transform
 public import TauCeti.NumberTheory.Padics.Distribution.Mul.Coord
 public import TauCeti.NumberTheory.Padics.Measure.Moments
 import Mathlib.Algebra.CharZero.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Amice transform of multiplication by the coordinate
 
 Multiplication by the coordinate on locally analytic functions,
-`TauCeti.LocallyAnalytic.mulCoord`, acts on the locally analytic Mahler terms by the Mahler
+{name}`TauCeti.LocallyAnalytic.mulCoord`, acts on the locally analytic Mahler terms by the Mahler
 recurrence
 
-`x (x choose n) = (n + 1) (x choose (n + 1)) + n (x choose n)`
+$`x \binom{x}{n} = (n + 1) \binom{x}{n + 1} + n \binom{x}{n}`
 
-(`LocallyAnalytic.mulCoord_mahlerTerm`), proved on the stage of level `n + 1`, where Amice's vectors
-of degree `n` and `n + 1` are the Mahler terms themselves.
+({forward (full := TauCeti.LocallyAnalytic.mulCoord_mahlerTerm)}`LocallyAnalytic.mulCoord_mahlerTerm`),
+proved on the stage of level $`n + 1`, where Amice's vectors of degree $`n` and $`n + 1` are the
+Mahler terms themselves.
 
-By the Mahler recurrence, the transpose `TauCeti.LocallyAnalyticDistribution.mulCoord`,
-`(x μ)(f) = μ(x f)`, acts on the Amice transform as the Mahler derivation `∂ = (1 + T) d/dT`
-(`amiceTransform_mulCoord`). On the distribution of a measure, the corresponding identity is
-`AbstractMeasure.amiceTransform_weight_id_smul_one`.
+By the Mahler recurrence, the transpose {name}`TauCeti.LocallyAnalyticDistribution.mulCoord`,
+$`(x \mu)(f) = \mu(x f)`, acts on the Amice transform as the Mahler derivation
+$`\partial = (1 + T) \frac{d}{dT}`
+({forward (full := TauCeti.LocallyAnalyticDistribution.amiceTransform_mulCoord)}`amiceTransform_mulCoord`).
+On the distribution of a measure, the corresponding identity is
+{name}`AbstractMeasure.amiceTransform_weight_id_smul_one`.
 
 ## Main results
 
-* `TauCeti.LocallyAnalytic.mulCoord_mahlerTerm`: the Mahler recurrence for locally analytic
+* {forward}`TauCeti.LocallyAnalytic.mulCoord_mahlerTerm`: the Mahler recurrence for locally analytic
   Mahler terms.
-* `TauCeti.LocallyAnalyticDistribution.amiceTransform_mulCoord`: `A_{xμ} = ∂ A_μ`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.amiceTransform_mulCoord`:
+  $`A_{x\mu} = \partial A_\mu`.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §II.4.
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.5.1,
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §II.4.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.5.1,
   Lemma 3.29.
 -/
 
@@ -54,9 +61,9 @@ variable {h : ℕ} {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoun
   [IsUltrametricDist E]
   (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- The Mahler recurrence for Amice's polynomials of degrees `n` and `n + 1 < pʰ` on the disc of
-`a`: these are `(a + pʰ w choose n)` and its successor, so multiplying by the coordinate
-`a + pʰ w` gives `(n + 1) (a + pʰ w choose (n + 1)) + n (a + pʰ w choose n)`. -/
+/-- The Mahler recurrence for Amice's polynomials of degrees {lean}`n` and $`n + 1 < p^h` on the
+disc of {lean}`a`: these are $`\binom{a + p^h w}{n}` and its successor, so multiplying by the
+coordinate $`a + p^h w` gives $`(n + 1) \binom{a + p^h w}{n + 1} + n \binom{a + p^h w}{n}`. -/
 private theorem coord_mul_amicePolynomial {n : ℕ} (hn : n + 1 < p ^ h) (a : ℤ_[p]) :
     (Polynomial.C a + Polynomial.C ((p : ℤ_[p]) ^ h) * Polynomial.X) *
         amicePolynomial p h n a =
@@ -73,10 +80,10 @@ private theorem coord_mul_amicePolynomial {n : ℕ} (hn : n + 1 < p ^ h) (a : �
   push_cast at hrec ⊢
   exact hrec
 
-/-- On the stage of a level `h` with `n + 1 < pʰ`, multiplication by the coordinate sends Amice's
-vector `e_{h,n} • e = (x choose n) • e` to
-`(x choose (n + 1)) • (n + 1) e + (x choose n) • n e`: for such `h` the factors `⌊n / pʰ⌋!` and
-`⌊(n + 1) / pʰ⌋!` of Amice's vectors are `1`. -/
+/-- On the stage of a level {lean}`h` with $`n + 1 < p^h`, multiplication by the coordinate sends
+Amice's vector $`e_{h,n} \cdot e = \binom{x}{n} \cdot e` to
+$`\binom{x}{n + 1} \cdot (n + 1) e + \binom{x}{n} \cdot n e`: for such {lean}`h` the factors
+$`\lfloor n / p^h\rfloor!` and $`\lfloor(n + 1) / p^h\rfloor!` of Amice's vectors are $`1`. -/
 private theorem mulCoord_amiceTerm {n : ℕ} (hn : n + 1 < p ^ h) (e : E) :
     mulCoord S (amiceTerm p h n e) =
       amiceTerm p h (n + 1) ((n + 1) • e) + amiceTerm p h n (n • e) := by
@@ -103,8 +110,9 @@ variable {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul �
   [IsUltrametricDist E] [CompleteSpace E]
   (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- **The Mahler recurrence.** Multiplication by the coordinate sends the Mahler term
-`x ↦ (x choose n) • e` to `(x choose (n + 1)) • (n + 1) e + (x choose n) • n e`. -/
+/-- *The Mahler recurrence.* Multiplication by the coordinate sends the Mahler term
+$`x \mapsto \binom{x}{n} \cdot e` to $`\binom{x}{n + 1} \cdot (n + 1) e + \binom{x}{n} \cdot n e`.
+-/
 theorem mulCoord_mahlerTerm (e : E) (n : ℕ) :
     mulCoord S (mahlerTerm p S e n) =
       mahlerTerm p S ((n + 1) • e) (n + 1) + mahlerTerm p S (n • e) n := by
@@ -124,8 +132,8 @@ open AnalyticStage LocallyAnalytic
 variable {K : Type*} [NontriviallyNormedField K] [Algebra ℤ_[p] K]
   [IsBoundedSMul ℤ_[p] K] [IsUltrametricDist K] [CompleteSpace K]
 
-/-- **The Amice transform of `x μ`** is the Mahler derivation `∂ = (1 + T) d/dT` of the Amice
-transform of `μ`. -/
+/-- *The Amice transform of $`x \mu`* is the Mahler derivation $`\partial = (1 + T) \frac{d}{dT}` of
+the Amice transform of {lean}`μ`. -/
 @[simp]
 theorem amiceTransform_mulCoord (μ : LocallyAnalyticDistribution p K) :
     amiceTransform (mulCoord μ) = PowerSeries.mahlerDerivation K (amiceTransform μ) := by
@@ -135,7 +143,7 @@ theorem amiceTransform_mulCoord (μ : LocallyAnalyticDistribution p K) :
   push_cast [smul_eq_mul]
   ring
 
-/-- Iterating, multiplication by `x ^ k` acts on the Amice transform as `∂ ^ k`. -/
+/-- Iterating, multiplication by $`x^k` acts on the Amice transform as $`\partial^k`. -/
 theorem amiceTransform_iterate_mulCoord (μ : LocallyAnalyticDistribution p K) (k : ℕ) :
     amiceTransform (mulCoord^[k] μ) =
       (PowerSeries.mahlerDerivation K)^[k] (amiceTransform μ) :=

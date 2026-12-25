@@ -9,39 +9,43 @@ public import Mathlib.Data.Nat.ModEq
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.NumberTheory.Padics.RingHoms
 import TauCeti.RingTheory.ZMod.PrimitiveRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Primitive roots modulo `p` congruent to `1` modulo `N` in `ℤ_[p]`-algebras
+# Primitive roots modulo $`p` congruent to $`1` modulo $`N` in $`\mathbb{Z}_p`-algebras
 
-Given a prime `p` and a natural number `N` coprime to `p`,
-`Nat.Coprime.exists_modEq_one_isPrimitiveRoot` lifts a primitive `(p - 1)`-st root of unity in
-`ZMod p` to a natural number `a ≡ 1 [MOD N]` coprime to `p`.
+Given a prime $`p` and a natural number $`N` coprime to $`p`,
+{name}`Nat.Coprime.exists_modEq_one_isPrimitiveRoot` lifts a primitive $`(p - 1)`-st root of unity
+in {forward_lean}`ZMod p` to a natural number {forward_lean}`a ≡ 1 [MOD N]` coprime to $`p`.
 
-Consequently, for any ring `R` equipped with a `ℤ_[p]`-algebra structure, `(a : R) ^ k - 1` is a
-unit in `R` for every `k : ℕ` not divisible by `p - 1`
-(`Nat.Coprime.exists_modEq_one_forall_isUnit_pow_sub_one`).
+Consequently, for any ring $`R` equipped with a $`\mathbb{Z}_p`-algebra structure, $`(a : R)^k - 1`
+is a unit in $`R` for every $`k : \mathbb{N}` not divisible by $`p - 1`
+({forward}`Nat.Coprime.exists_modEq_one_forall_isUnit_pow_sub_one`).
 
 ## Main results
 
-* `Nat.Coprime.exists_modEq_one_forall_isUnit_pow_sub_one`: for a prime `p` coprime to `N` and any
-  `ℤ_[p]`-algebra `R`, there is `a : ℕ` with `a ≡ 1 [MOD N]`, `p.Coprime a`, and
-  `IsUnit ((a : R) ^ k - 1)` for all `k : ℕ` with `¬ (p - 1) ∣ k`.
+* {forward}`Nat.Coprime.exists_modEq_one_forall_isUnit_pow_sub_one`: for a prime $`p` coprime to
+  $`N` and any $`\mathbb{Z}_p`-algebra $`R`, there is $`a : \mathbb{N}` with
+  {forward_lean}`a ≡ 1 [MOD N]`, {forward_lean}`Nat.Coprime p a`, and {name}`IsUnit`
+  $`(a : R)^k - 1` for all $`k : \mathbb{N}` with $`\neg (p - 1) \mid k`.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
 src/Lib/Cyclotomic/Kolyvagin/ReciprocityComponentBounds.lean
-(`exists_modEq_one_forall_isUnit_pow_sub_one`).
+({forward (full := Nat.Coprime.exists_modEq_one_forall_isUnit_pow_sub_one)}`exists_modEq_one_forall_isUnit_pow_sub_one`).
 -/
 
 public section
 
 namespace Nat.Coprime
 
-/-- For a prime `p` coprime to `N` and any `ℤ_[p]`-algebra `R`, there exists `a : ℕ` congruent to
-`1` modulo `N` and coprime to `p` such that `(a : R) ^ k - 1` is a unit in `R` for every `k : ℕ`
-not divisible by `p - 1`. -/
+/-- For a prime {lean}`p` coprime to {lean}`N` and any $`\mathbb{Z}_p`-algebra {lean}`R`, there
+exists $`a : \mathbb{N}` congruent to $`1` modulo {lean}`N` and coprime to {lean}`p` such that
+$`(a : R)^k - 1` is a unit in {lean}`R` for every $`k : \mathbb{N}` not divisible by $`p - 1`. -/
 theorem exists_modEq_one_forall_isUnit_pow_sub_one {p N : ℕ} [Fact p.Prime]
     {R : Type*} [Ring R] [Algebra ℤ_[p] R] (hN : p.Coprime N) :
     ∃ a : ℕ, a ≡ 1 [MOD N] ∧ p.Coprime a ∧

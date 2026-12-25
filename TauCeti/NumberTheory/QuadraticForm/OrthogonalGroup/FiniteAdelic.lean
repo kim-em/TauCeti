@@ -11,61 +11,71 @@ public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.CompactOpen
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Projection
 public import TauCeti.Topology.Algebra.RestrictedProduct.Congr.Right
 public import TauCeti.Topology.Algebra.RestrictedProduct.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite adelic orthogonal, special orthogonal, and Spin groups
 
-Let `Q` be a quadratic form on a finite-dimensional rational vector space `V`, and let `U` be a
+Let $`Q` be a quadratic form on a finite-dimensional rational vector space $`V`, and let $`U` be a
 compatible family of compact-open reference subgroups of the local orthogonal and Spin groups
-(`TauCeti.QuadraticMap.OrthogonalCompactOpens`). This file forms the three finite adelic point
-groups `O(V)(𝔸_f)`, `SO(V)(𝔸_f)` and `Spin(V)(𝔸_f)`: the restricted products over the primes of
-the local groups of `Q ⊗ ℚ_p` relative to `U`, the special orthogonal reference subgroups being the
+({name}`TauCeti.QuadraticMap.OrthogonalCompactOpens`). This file forms the three finite adelic point
+groups $`O(V)(\mathbb{A}_f)`, $`\operatorname{SO}(V)(\mathbb{A}_f)` and
+$`\operatorname{Spin}(V)(\mathbb{A}_f)`: the restricted products over the primes of the local groups
+of $`Q \otimes \mathbb{Q}_p` relative to $`U`, the special orthogonal reference subgroups being the
 ones derived from the orthogonal family.
 
 Every reference subgroup is open, so each of the three restricted products is a Hausdorff
 topological group for its restricted-product topology, and the orthogonal and Spin ones are
 locally compact because their reference subgroups are compact. The local topologies are the
 canonical ones on linear automorphisms and on the Clifford algebra, so the compactness and
-openness recorded in `U` are statements about these adelic groups.
+openness recorded in $`U` are statements about these adelic groups.
 
-The local projections `Spin(V_p) → SO(V_p) → O(V_p)` carry the reference subgroups into one
-another at every prime, so they assemble into continuous componentwise homomorphisms of finite
-adelic groups. The map `SO(V)(𝔸_f) → O(V)(𝔸_f)` is injective, and its image is exactly the
-finite adelic isometries whose every component has determinant one: a proper isometry lying in
-`U_p^O` lies in the derived subgroup `U_p^{SO}` by definition, so no integrality is lost. For a
-nondegenerate form on a nonzero space, the kernel of `Spin(V)(𝔸_f) → SO(V)(𝔸_f)` consists of the
-finite adeles whose every component is `1` or `-1`.
+The local projections $`\operatorname{Spin}(V_p) \to \operatorname{SO}(V_p) \to O(V_p)` carry the
+reference subgroups into one another at every prime, so they assemble into continuous componentwise
+homomorphisms of finite adelic groups. The map
+$`\operatorname{SO}(V)(\mathbb{A}_f) \to O(V)(\mathbb{A}_f)` is injective, and its image is exactly
+the finite adelic isometries whose every component has determinant one: a proper isometry lying in
+$`U_p^O` lies in the derived subgroup $`U_p^{\operatorname{SO}}` by definition, so no integrality is
+lost. For a nondegenerate form on a nonzero space, the kernel of
+$`\operatorname{Spin}(V)(\mathbb{A}_f) \to \operatorname{SO}(V)(\mathbb{A}_f)` consists of the
+finite adeles whose every component is $`1` or $`-1`.
 
-Local isometries `Q ⊗ ℚ_p ≃ Q' ⊗ ℚ_p` which carry the reference subgroups onto one another at
-almost every prime identify the finite adelic groups of `Q` and `Q'` through
-`TauCeti.restrictedProductCongrRight`, and these identifications intertwine the componentwise
-projections `Spin → SO → O`.
+Local isometries $`Q \otimes \mathbb{Q}_p \simeq Q' \otimes \mathbb{Q}_p` which carry the reference
+subgroups onto one another at almost every prime identify the finite adelic groups of $`Q` and $`Q'`
+through {name}`TauCeti.restrictedProductCongrRight`, and these identifications intertwine the
+componentwise projections $`\operatorname{Spin} \to \operatorname{SO} \to O`.
 
 ## Main definitions
 
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicOrthogonal`,
-  `TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpecialOrthogonal`,
-  `TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpin`: the finite adelic point groups.
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpinToSpecialOrthogonal` and
-  `TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalToOrthogonal`: the
-  componentwise projections.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicOrthogonal`,
+  {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpecialOrthogonal`,
+  {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpin`: the finite adelic point
+  groups.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpinToSpecialOrthogonal` and
+  {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalToOrthogonal`:
+  the componentwise projections.
 
 ## Main results
 
-* `OrthogonalCompactOpens.mem_range_finiteAdelicSpecialOrthogonalToOrthogonal_iff`: the image of
-  adelic `SO` in adelic `O` is cut out by the determinant at every prime.
-* `OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalToOrthogonal_mem_integralSubgroup_iff`: an
-  element of adelic `SO` is everywhere integral exactly when its image in adelic `O` is.
-* `OrthogonalCompactOpens.mem_ker_finiteAdelicSpinToSpecialOrthogonal_iff`: the kernel of adelic
-  `Spin → SO` is the componentwise `±1`.
-* `OrthogonalCompactOpens.restrictedProductCongrRight_finiteAdelicSpinToSpecialOrthogonal` and
-  `OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalToOrthogonal_restrictedProductCongrRight`:
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.mem_range_finiteAdelicSpecialOrthogonalToOrthogonal_iff)}`OrthogonalCompactOpens.mem_range_finiteAdelicSpecialOrthogonalToOrthogonal_iff`:
+  the image of adelic $`\operatorname{SO}` in adelic $`O` is cut out by the determinant at every
+  prime.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalToOrthogonal_mem_integralSubgroup_iff)}`OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalToOrthogonal_mem_integralSubgroup_iff`:
+  an element of adelic $`\operatorname{SO}` is everywhere integral exactly when its image in adelic
+  $`O` is.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.mem_ker_finiteAdelicSpinToSpecialOrthogonal_iff)}`OrthogonalCompactOpens.mem_ker_finiteAdelicSpinToSpecialOrthogonal_iff`:
+  the kernel of adelic $`\operatorname{Spin} \to \operatorname{SO}` is the componentwise $`\pm1`.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.restrictedProductCongrRight_finiteAdelicSpinToSpecialOrthogonal)}`OrthogonalCompactOpens.restrictedProductCongrRight_finiteAdelicSpinToSpecialOrthogonal`
+  and
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalToOrthogonal_restrictedProductCongrRight)}`OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalToOrthogonal_restrictedProductCongrRight`:
   local isometric transport commutes with the componentwise projections.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
-* A. Weil, *Adeles and Algebraic Groups* (1982), Chapter I.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
+* A. Weil, _Adeles and Algebraic Groups_ (1982), Chapter I.
 -/
 
 public section
@@ -86,18 +96,19 @@ variable {Q : QuadraticForm ℚ V} (U : OrthogonalCompactOpens Q)
 
 /-! ### The three finite adelic groups -/
 
-/-- The finite adelic orthogonal group `O(V)(𝔸_f)`: the restricted product of the local
-orthogonal groups `O(V_p)` relative to the reference subgroups `U.orthogonal p`. -/
+/-- The finite adelic orthogonal group $`O(V)(\mathbb{A}_f)`: the restricted product of the local
+orthogonal groups $`O(V_p)` relative to the reference subgroups {lean}`U.orthogonal` at $`p`. -/
 abbrev finiteAdelicOrthogonal : Type _ :=
   RestrictedProductGroup U.orthogonal
 
-/-- The finite adelic special orthogonal group `SO(V)(𝔸_f)`: the restricted product of the local
-special orthogonal groups relative to the derived reference subgroups `U.specialOrthogonal p`. -/
+/-- The finite adelic special orthogonal group $`\operatorname{SO}(V)(\mathbb{A}_f)`: the restricted
+product of the local special orthogonal groups relative to the derived reference subgroups
+{lean}`U.specialOrthogonal` at $`p`. -/
 abbrev finiteAdelicSpecialOrthogonal : Type _ :=
   RestrictedProductGroup U.specialOrthogonal
 
-/-- The finite adelic Spin group `Spin(V)(𝔸_f)`: the restricted product of the local Spin groups
-relative to the reference subgroups `U.spin p`. -/
+/-- The finite adelic Spin group $`\operatorname{Spin}(V)(\mathbb{A}_f)`: the restricted product of
+the local Spin groups relative to the reference subgroups {lean}`U.spin` at $`p`. -/
 abbrev finiteAdelicSpin : Type _ :=
   RestrictedProductGroup U.spin
 
@@ -133,8 +144,10 @@ instance compactSpace_spin (p : Nat.Primes) : CompactSpace (U.spin p) :=
 
 /-! ### The componentwise projections -/
 
-/-- The componentwise projection `Spin(V)(𝔸_f) → SO(V)(𝔸_f)`, assembled from the local Spin
-projections, which carry `U.spin p` into the derived subgroup `U.specialOrthogonal p`. -/
+/-- The componentwise projection
+$`\operatorname{Spin}(V)(\mathbb{A}_f) \to \operatorname{SO}(V)(\mathbb{A}_f)`, assembled from the
+local Spin projections, which carry {lean}`U.spin` at $`p` into the derived subgroup
+{lean}`U.specialOrthogonal` at $`p`. -/
 def finiteAdelicSpinToSpecialOrthogonal :
     U.finiteAdelicSpin →* U.finiteAdelicSpecialOrthogonal :=
   restrictedProductMapOfForall U.spin U.specialOrthogonal
@@ -154,15 +167,16 @@ theorem continuous_finiteAdelicSpinToSpecialOrthogonal [FiniteDimensional ℚ V]
   continuous_restrictedProductMapOfForall _ _ _ _
     fun p : Nat.Primes ↦ CliffordAlgebra.continuous_spinToSpecialOrthogonal (Q.baseChange ℚ_[p])
 
-/-- The componentwise inclusion `SO(V)(𝔸_f) → O(V)(𝔸_f)`. It is well defined because the special
-orthogonal reference subgroups are the preimages of the orthogonal ones. -/
+/-- The componentwise inclusion $`\operatorname{SO}(V)(\mathbb{A}_f) \to O(V)(\mathbb{A}_f)`. It is
+well defined because the special orthogonal reference subgroups are the preimages of the orthogonal
+ones. -/
 def finiteAdelicSpecialOrthogonalToOrthogonal :
     U.finiteAdelicSpecialOrthogonal →* U.finiteAdelicOrthogonal :=
   restrictedProductMapOfForall U.specialOrthogonal U.orthogonal
     (fun p ↦ specialOrthogonalToOrthogonal (Q.baseChange ℚ_[p]))
     (fun p _ hg ↦ (U.mem_specialOrthogonal_iff p _).mp hg)
 
-/-- The adelic inclusion of `SO` into `O` is the local inclusion at every prime. -/
+/-- The adelic inclusion of $`\operatorname{SO}` into $`O` is the local inclusion at every prime. -/
 @[simp]
 theorem finiteAdelicSpecialOrthogonalToOrthogonal_apply (x : U.finiteAdelicSpecialOrthogonal)
     (p : Nat.Primes) :
@@ -170,13 +184,13 @@ theorem finiteAdelicSpecialOrthogonalToOrthogonal_apply (x : U.finiteAdelicSpeci
       specialOrthogonalToOrthogonal (Q.baseChange ℚ_[p]) (x p) :=
   restrictedProductMapOfForall_apply _ _ _ _ x p
 
-/-- The adelic inclusion of `SO` into `O` is continuous. -/
+/-- The adelic inclusion of $`\operatorname{SO}` into $`O` is continuous. -/
 theorem continuous_finiteAdelicSpecialOrthogonalToOrthogonal :
     Continuous U.finiteAdelicSpecialOrthogonalToOrthogonal :=
   continuous_restrictedProductMapOfForall _ _ _ _
     fun p : Nat.Primes ↦ continuous_specialOrthogonalToOrthogonal (Q.baseChange ℚ_[p])
 
-/-- The adelic inclusion of `SO` into `O` is injective. -/
+/-- The adelic inclusion of $`\operatorname{SO}` into $`O` is injective. -/
 theorem finiteAdelicSpecialOrthogonalToOrthogonal_injective :
     Function.Injective U.finiteAdelicSpecialOrthogonalToOrthogonal := by
   intro x y h
@@ -185,9 +199,10 @@ theorem finiteAdelicSpecialOrthogonalToOrthogonal_injective :
   rw [← finiteAdelicSpecialOrthogonalToOrthogonal_apply,
     ← finiteAdelicSpecialOrthogonalToOrthogonal_apply, h]
 
-/-- An element of `SO(V)(𝔸_f)` is everywhere integral exactly when its image in `O(V)(𝔸_f)` is,
-since the special orthogonal reference subgroups are the preimages of the orthogonal ones. Not a
-`simp` lemma: `simp` proves it componentwise from `mem_integralSubgroup`. -/
+/-- An element of $`\operatorname{SO}(V)(\mathbb{A}_f)` is everywhere integral exactly when its
+image in $`O(V)(\mathbb{A}_f)` is, since the special orthogonal reference subgroups are the
+preimages of the orthogonal ones. Not a {tactic}`simp` lemma: {tactic}`simp` proves it componentwise
+from {name}`mem_integralSubgroup`. -/
 theorem finiteAdelicSpecialOrthogonalToOrthogonal_mem_integralSubgroup_iff
     (x : U.finiteAdelicSpecialOrthogonal) :
     U.finiteAdelicSpecialOrthogonalToOrthogonal x ∈ integralSubgroup U.orthogonal ↔
@@ -195,9 +210,9 @@ theorem finiteAdelicSpecialOrthogonalToOrthogonal_mem_integralSubgroup_iff
   simp only [mem_integralSubgroup, finiteAdelicSpecialOrthogonalToOrthogonal_apply,
     mem_specialOrthogonal_iff]
 
-/-- A finite adelic isometry comes from the finite adelic special orthogonal group exactly when
-each of its components has determinant one. The derived reference subgroups make this exact:
-a proper local isometry in `U.orthogonal p` lies in `U.specialOrthogonal p`. -/
+/-- A finite adelic isometry comes from the finite adelic special orthogonal group exactly when each
+of its components has determinant one. The derived reference subgroups make this exact: a proper
+local isometry in {lean}`U.orthogonal` at $`p` lies in {lean}`U.specialOrthogonal` at $`p`. -/
 theorem mem_range_finiteAdelicSpecialOrthogonalToOrthogonal_iff (x : U.finiteAdelicOrthogonal) :
     x ∈ U.finiteAdelicSpecialOrthogonalToOrthogonal.range ↔
       ∀ p : Nat.Primes, x p ∈ specialOrthogonalWithin (Q.baseChange ℚ_[p]) := by
@@ -216,9 +231,9 @@ theorem mem_range_finiteAdelicSpecialOrthogonalToOrthogonal_iff (x : U.finiteAde
     · ext p : 1
       exact (U.finiteAdelicSpecialOrthogonalToOrthogonal_apply _ p).trans (hy p)
 
-/-- For a nondegenerate form, a finite adelic Spin element projects to the
-identity of `SO(V)(𝔸_f)` exactly when each of its components is `1` or `-1` in the local Clifford
-algebra. -/
+/-- For a nondegenerate form, a finite adelic Spin element projects to the identity of
+$`\operatorname{SO}(V)(\mathbb{A}_f)` exactly when each of its components is $`1` or $`-1` in the
+local Clifford algebra. -/
 theorem mem_ker_finiteAdelicSpinToSpecialOrthogonal_iff [FiniteDimensional ℚ V]
     (hQ : Q.Nondegenerate)
     (x : U.finiteAdelicSpin) :
@@ -282,8 +297,8 @@ theorem restrictedProductCongrRight_finiteAdelicSpinToSpecialOrthogonal
   simp only [restrictedProductCongrRight_apply, finiteAdelicSpinToSpecialOrthogonal_apply]
   exact (e p).specialOrthogonalGroupCongr_spinToSpecialOrthogonal (x p)
 
-/-- Local isometric transport of finite adelic points intertwines the adelic inclusions of `SO`
-into `O`. -/
+/-- Local isometric transport of finite adelic points intertwines the adelic inclusions of
+$`\operatorname{SO}` into $`O`. -/
 @[simp]
 theorem finiteAdelicSpecialOrthogonalToOrthogonal_restrictedProductCongrRight
     (he : ∀ᶠ p in cofinite, Set.BijOn (e p).orthogonalGroupCongr

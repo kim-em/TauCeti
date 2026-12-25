@@ -8,22 +8,28 @@ module
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import TauCeti.NumberTheory.Padics.Module
 import TauCeti.Topology.Algebra.Module.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The discrete quotient `ℚ_p/ℤ_p` and its character twists
+# The discrete quotient $`\mathbb{Q}_p/\mathbb{Z}_p` and its character twists
 
 The p-adic rationals modulo the p-adic integers, with the quotient topology, are discrete. For a
-continuous character `χ : G → ℤ_pˣ`, the twist `TauCeti.PadicQuotientTwist χ` is `ℚ_p/ℤ_p` with
-`g` acting by multiplication by `χ g`, a discrete `G`-module with continuous action. These are
-discrete coefficients of p-adic twists, parallel to the finite levels `TauCeti.ZModTwist`.
+continuous character $`\chi : G \to \mathbb{Z}_p^x`, the twist
+{forward}`TauCeti.PadicQuotientTwist` of $`\chi` is $`\mathbb{Q}_p/\mathbb{Z}_p` with $`g` acting by
+multiplication by $`\chi g`, a discrete $`G`-module with continuous action. These are discrete
+coefficients of p-adic twists, parallel to the finite levels
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.ZModTwist")}`TauCeti.ZModTwist`.
 
 ## Main definitions and results
 
-* `TauCeti.discreteTopology_padicQuotient`: `ℚ_p/ℤ_p` is discrete.
-* `TauCeti.PadicQuotientTwist`: the character twist of `ℚ_p/ℤ_p`, with
-  `TauCeti.PadicQuotientTwist.equiv` its additive identification with `ℚ_p/ℤ_p` and
-  `TauCeti.PadicQuotientTwist.val_smul` the action; elements in the kernel of `χ` act trivially
-  (`TauCeti.PadicQuotientTwist.smul_eq_self_of_apply_eq_one`).
+* {forward}`TauCeti.discreteTopology_padicQuotient`: $`\mathbb{Q}_p/\mathbb{Z}_p` is discrete.
+* {forward}`TauCeti.PadicQuotientTwist`: the character twist of $`\mathbb{Q}_p/\mathbb{Z}_p`, with
+  {forward}`TauCeti.PadicQuotientTwist.equiv` its additive identification with
+  $`\mathbb{Q}_p/\mathbb{Z}_p` and {forward}`TauCeti.PadicQuotientTwist.val_smul` the action;
+  elements in the kernel of $`\chi` act trivially
+  ({forward}`TauCeti.PadicQuotientTwist.smul_eq_self_of_apply_eq_one`).
 -/
 
 public section
@@ -34,7 +40,7 @@ variable {p : ℕ} [Fact p.Prime]
 
 local notation "D" => ℚ_[p] ⧸ (1 : Submodule ℤ_[p] ℚ_[p])
 
-/-- The quotient `ℚ_p/ℤ_p` is discrete in its quotient topology. -/
+/-- The quotient $`\mathbb{Q}_p/\mathbb{Z}_p` is discrete in its quotient topology. -/
 instance discreteTopology_padicQuotient : DiscreteTopology D := by
   apply Submodule.Quotient.discreteTopology_of_isOpen (1 : Submodule ℤ_[p] ℚ_[p])
   have heq : ((1 : Submodule ℤ_[p] ℚ_[p]) : Set ℚ_[p]) = Set.range ((↑) : ℤ_[p] → ℚ_[p]) := by
@@ -49,12 +55,12 @@ instance discreteTopology_padicQuotient : DiscreteTopology D := by
 
 variable {G : Type*} [Monoid G] [TopologicalSpace G]
 
-/-- **The character twist of `ℚ_p/ℤ_p`**: the additive group `ℚ_p/ℤ_p`, discrete, on which `g`
-acts by multiplication by `χ g`. The character is a parameter of the type so that the action can
-be an instance. -/
+/-- *The character twist of $`\mathbb{Q}_p/\mathbb{Z}_p`*: the additive group
+$`\mathbb{Q}_p/\mathbb{Z}_p`, discrete, on which $`g` acts by multiplication by $`\chi g`. The
+character is a parameter of the type so that the action can be an instance. -/
 @[ext]
 structure PadicQuotientTwist (χ : G →ₜ* ℤ_[p]ˣ) where
-  /-- The underlying element of `ℚ_p/ℤ_p`. -/
+  /-- The underlying element of $`\mathbb{Q}_p/\mathbb{Z}_p`. -/
   val : D
 
 namespace PadicQuotientTwist
@@ -64,8 +70,8 @@ variable (χ : G →ₜ* ℤ_[p]ˣ)
 noncomputable instance : AddCommGroup (PadicQuotientTwist χ) :=
   Equiv.addCommGroup ⟨val, mk, fun _ ↦ rfl, fun _ ↦ rfl⟩
 
-/-- The identification of the twist with `ℚ_p/ℤ_p` as an additive group, forgetting the
-action. -/
+/-- The identification of the twist with $`\mathbb{Q}_p/\mathbb{Z}_p` as an additive group,
+forgetting the action. -/
 noncomputable def equiv : PadicQuotientTwist χ ≃+ D where
   toFun := val
   invFun := mk
@@ -95,7 +101,7 @@ instance : TopologicalSpace (PadicQuotientTwist χ) := ⊥
 
 instance : DiscreteTopology (PadicQuotientTwist χ) := ⟨rfl⟩
 
-/-- `G` acts on the twist by multiplication by `χ g`. -/
+/-- {lean}`G` acts on the twist by multiplication by $`\chi g`. -/
 noncomputable instance : SMul G (PadicQuotientTwist χ) where
   smul g x := ⟨(χ g : ℤ_[p]) • x.val⟩
 
@@ -104,20 +110,20 @@ theorem val_smul (g : G) (x : PadicQuotientTwist χ) : (g • x).val = (χ g : �
   (rfl)
 
 variable {χ} in
-/-- An element on which `χ` is trivial acts trivially on the twist. -/
+/-- An element on which {lean}`χ` is trivial acts trivially on the twist. -/
 theorem smul_eq_self_of_apply_eq_one {g : G} (h : χ g = 1) (x : PadicQuotientTwist χ) :
     g • x = x :=
   PadicQuotientTwist.ext (by rw [val_smul, h, Units.val_one, one_smul])
 
-/-- The action of `G` on the twist through `χ` is distributive. -/
+/-- The action of {lean}`G` on the twist through {lean}`χ` is distributive. -/
 noncomputable instance : DistribMulAction G (PadicQuotientTwist χ) where
   one_smul x := PadicQuotientTwist.ext (by simp)
   mul_smul g h x := PadicQuotientTwist.ext (by simp [mul_smul])
   smul_zero g := PadicQuotientTwist.ext (by simp)
   smul_add g x y := PadicQuotientTwist.ext (by simp)
 
-/-- The action of `G` on the discrete twist is continuous, because `χ` and the scalar action of
-`ℤ_p` on `ℚ_p/ℤ_p` are. -/
+/-- The action of {lean}`G` on the discrete twist is continuous, because {lean}`χ` and the scalar
+action of $`\mathbb{Z}_p` on $`\mathbb{Q}_p/\mathbb{Z}_p` are. -/
 instance : ContinuousSMul G (PadicQuotientTwist χ) where
   continuous_smul :=
     (continuous_of_discreteTopology (f := fun y : D ↦ (⟨y⟩ : PadicQuotientTwist χ))).comp

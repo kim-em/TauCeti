@@ -8,22 +8,27 @@ module
 public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Topology
 public import TauCeti.Topology.Algebra.Group.Profinite.Completion
 public import TauCeti.Topology.Algebra.Group.Profinite.MaximalProP
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative p-adic completion as a maximal pro-p quotient
 
-For a mixed-characteristic nonarchimedean local field `L`, the inverse limit
-`A(L) = lim_m Lˣ/(Lˣ)^(p^m)` is canonically the maximal pro-`p` quotient of the profinite
-completion `(Lˣ)^` of the abstract group `Lˣ`. The comparison is characterized by sending the
-class of a unit to its compatible family of power classes.
+For a mixed-characteristic nonarchimedean local field $`L`, the inverse limit
+$`A(L) = \lim_m L^x/(L^x)^{p^m}` is canonically the maximal pro-$`p` quotient of the profinite
+completion $`(L^x)^{\wedge}` of the abstract group $`L^x`. The comparison is characterized by
+sending the class of a unit to its compatible family of power classes.
 
-Local reciprocity identifies `(Lˣ)^` with the abelianized absolute Galois group of `L`, so this
-comparison is the bridge from `A(L)` to the maximal abelian pro-`p` quotient of that Galois group.
+Local reciprocity identifies $`(L^x)^{\wedge}` with the abelianized absolute Galois group of $`L`,
+so this comparison is the bridge from $`A(L)` to the maximal abelian pro-$`p` quotient of that
+Galois group.
 
 ## Main declarations
 
-* `TauCeti.maximalProPQuotientProfiniteCompletionEquivPadicCompletionUnits`: the canonical
-  isomorphism of topological groups from the maximal pro-`p` quotient of `(Lˣ)^` to `A(L)`.
+* {forward}`TauCeti.maximalProPQuotientProfiniteCompletionEquivPadicCompletionUnits`: the canonical
+  isomorphism of topological groups from the maximal pro-$`p` quotient of $`(L^x)^{\wedge}` to
+  $`A(L)`.
 -/
 
 public section
@@ -35,7 +40,7 @@ namespace TauCeti
 variable (p : ℕ) [Fact p.Prime] (L : Type*) [Field L] [ValuativeRel L]
   [TopologicalSpace L] [IsNonarchimedeanLocalField L] [CharZero L]
 
-/-- The continuous extension of `Lˣ → A(L)` to the profinite completion of `Lˣ`. -/
+/-- The continuous extension of $`L^x \to A(L)` to the profinite completion of $`L^x`. -/
 private def profiniteCompletionToPadicCompletionUnits :
     ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of Lˣ) →ₜ*
       ↑(padicCompletionUnits p L) :=
@@ -54,7 +59,8 @@ private theorem surjective_profiniteCompletionToPadicCompletionUnits :
     simpa only [profiniteCompletionToPadicCompletionUnits_etaFn] using
       denseRange_padicCompletionUnitsOf p L
 
-/-- The kernel of `(Lˣ)^ → A(L)` lies in the pro-`p` kernel of `(Lˣ)^`. -/
+/-- The kernel of $`(L^x)^{\wedge} \to A(L)` lies in the pro-{lean}`p` kernel of $`(L^x)^{\wedge}`.
+-/
 private theorem mem_proPKernel_of_profiniteCompletionToPadicCompletionUnits_eq_one
     {c : ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of Lˣ)}
     (hc : profiniteCompletionToPadicCompletionUnits p L c = 1) :
@@ -85,8 +91,8 @@ private theorem mem_proPKernel_of_profiniteCompletionToPadicCompletionUnits_eq_o
   rw [← QuotientGroup.eq_one_iff, ← QuotientGroup.mk'_apply, hfac, hc]
   exact map_one e
 
-/-- The maximal pro-`p` quotient of the profinite completion of `Lˣ` is canonically the
-inverse-limit completion `A(L) = lim_m Lˣ/(Lˣ)^(p^m)`. -/
+/-- The maximal pro-{lean}`p` quotient of the profinite completion of $`L^x` is canonically the
+inverse-limit completion $`A(L) = \lim_m L^x/(L^x)^{p^m}`. -/
 def maximalProPQuotientProfiniteCompletionEquivPadicCompletionUnits :
     maximalProPQuotient p (ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of Lˣ)) ≃ₜ*
       ↑(padicCompletionUnits p L) :=

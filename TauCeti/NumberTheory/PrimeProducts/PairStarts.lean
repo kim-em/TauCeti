@@ -9,38 +9,45 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The starts at which a pair of factors occupies two moving windows
 
-Fix reals `x`, `u` and a band `[a, b]` of starts `t`. A pair of positive reals `(p, q)` occupies
-the two moving windows `(t, u * t]` and `(x / t, u * x / t]` when `t < p ≤ u * t` and
-`x / t < q ≤ u * x / t`. For `0 < u`, `0 < q` and `0 < t`, clearing the denominators shows that the
-set of such starts in `[a, b]` is
+Fix reals $`x`, $`u` and a band $`[a, b]` of starts $`t`. A pair of positive reals $`(p, q)`
+occupies the two moving windows $`(t, u \cdot t]` and $`(x / t, u \cdot x / t]` when
+$`t < p \le u \cdot t` and $`x / t < q \le u \cdot x / t`. For $`0 < u`, $`0 < q` and $`0 < t`,
+clearing the denominators shows that the set of such starts in $`[a, b]` is
 
-  `[a, b] ∩ [p / u, p) ∩ (x / q, u * x / q]`.
+  $`[a, b] \cap [p / u, p) \cap (x / q, u \cdot x / q]`.
 
-For `u = 1 + d` with `0 ≤ d`, a nonempty set of this form has `p / (1 + d) ≤ b`, so its length is
-at most `p - p / (1 + d) = d * (p / (1 + d)) ≤ d * b`. Summing the indicators over a finite family
-of pairs and integrating gives at most `ENNReal.ofReal (d * b)` times the number of pairs.
+For $`u = 1 + d` with $`0 \le d`, a nonempty set of this form has $`p / (1 + d) \le b`, so its
+length is at most $`p - p / (1 + d) = d \cdot (p / (1 + d)) \le d \cdot b`. Summing the indicators
+over a finite family of pairs and integrating gives at most {forward_lean}`ENNReal.ofReal (d * b)`
+times the number of pairs.
 
 ## Main definitions
 
-* `TauCeti.pairStarts x a b u p q`: the set `[a, b] ∩ [p / u, p) ∩ (x / q, u * x / q]`.
+* {forward_lean}`TauCeti.pairStarts x a b u p q`: the set
+  $`[a, b] \cap [p / u, p) \cap (x / q, u \cdot x / q]`.
 
 ## Main statements
 
-* `TauCeti.mem_pairStarts`: for `0 < u`, `0 < q` and `0 < t`, `t ∈ pairStarts x a b u p q` if
-  and only if `t ∈ [a, b]`, `t < p ≤ u * t` and `x / t < q ≤ u * x / t`.
-* `TauCeti.volume_pairStarts_le`: for `0 ≤ d`, the set `pairStarts x a b (1 + d) p q` has
-  Lebesgue measure at most `ENNReal.ofReal (d * b)`.
-* `TauCeti.lintegral_sum_indicator_pairStarts_le`: for `0 ≤ d`, the integral of the sum of the
-  indicators of `pairStarts x a b (1 + d) (p i) (q i)` over `i ∈ s` is at most
-  `#s * ENNReal.ofReal (d * b)`.
+* {forward}`TauCeti.mem_pairStarts`: for $`0 < u`, $`0 < q` and $`0 < t`,
+  {forward_lean (ns := TauCeti)}`t ∈ pairStarts x a b u p q` if and only if $`t \in [a, b]`,
+  $`t < p \le u \cdot t` and $`x / t < q \le u \cdot x / t`.
+* {forward}`TauCeti.volume_pairStarts_le`: for $`0 \le d`, the set
+  {forward_lean (ns := TauCeti)}`pairStarts x a b (1 + d) p q` has Lebesgue measure at most
+  {forward_lean}`ENNReal.ofReal (d * b)`.
+* {forward}`TauCeti.lintegral_sum_indicator_pairStarts_le`: for $`0 \le d`, the integral of the sum
+  of the indicators of $`\operatorname{pairStarts}(x, a, b, 1 + d, p(i), q(i))` over $`i \in s` is
+  at most {forward_lean}`((Finset.card (s : Finset ℕ) : ENNReal) * ENNReal.ofReal (d * b))`.
 
 ## References
 
-* A. Henriksson, *Balanced semiprimes in short intervals under the Riemann hypothesis*,
+* A. Henriksson, _Balanced semiprimes in short intervals under the Riemann hypothesis_,
   Theorem 1.1 and §2, equations (1)-(4). The set of starts of a fixed pair and its length bound
   appear in §2. [DOI 10.5281/zenodo.24416597](https://doi.org/10.5281/zenodo.24416597)
 -/
@@ -52,26 +59,26 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The set `[a, b] ∩ [p / u, p) ∩ (x / q, u * x / q]`. For `0 < u`, `0 < q` and `0 < t`, a start
-`t` lies in it if and only if `t ∈ [a, b]` and `p` and `q` occupy the two moving windows
-`(t, u * t]` and `(x / t, u * x / t]`. -/
+/-- The set $`[a, b] \cap [p / u, p) \cap (x / q, u \cdot x / q]`. For $`0 < u`, $`0 < q` and
+$`0 < t`, a start $`t` lies in it if and only if $`t \in [a, b]` and {lean}`p` and {lean}`q` occupy
+the two moving windows $`(t, u \cdot t]` and $`(x / t, u \cdot x / t]`. -/
 noncomputable def pairStarts (x a b u p q : ℝ) : Set ℝ :=
   Icc a b ∩ Ico (p / u) p ∩ Ioc (x / q) (u * x / q)
 
-/-- `pairStarts x a b u p q` is `[a, b] ∩ [p / u, p) ∩ (x / q, u * x / q]`. -/
+/-- {lean}`pairStarts x a b u p q` is $`[a, b] \cap [p / u, p) \cap (x / q, u \cdot x / q]`. -/
 theorem pairStarts_def (x a b u p q : ℝ) :
     pairStarts x a b u p q = Icc a b ∩ Ico (p / u) p ∩ Ioc (x / q) (u * x / q) := (rfl)
 
-/-- The start `t` lies in `pairStarts x a b u p q` if and only if `a ≤ t ≤ b`, `p / u ≤ t < p`
-and `x / q < t ≤ u * x / q`. -/
+/-- The start {lean}`t` lies in {lean}`pairStarts x a b u p q` if and only if $`a \le t \le b`,
+$`p / u \le t < p` and $`x / q < t \le u \cdot x / q`. -/
 @[simp, grind =]
 theorem mem_pairStarts_iff_endpoints {x a b u p q t : ℝ} :
     t ∈ pairStarts x a b u p q ↔
       a ≤ t ∧ t ≤ b ∧ p / u ≤ t ∧ t < p ∧ x / q < t ∧ t ≤ u * x / q := by
   simp only [pairStarts_def, mem_inter_iff, mem_Icc, mem_Ico, mem_Ioc, and_assoc]
 
-/-- For `0 < u`, `0 < q` and `0 < t`, the start `t` lies in `pairStarts x a b u p q` if and only
-if `t ∈ [a, b]`, `t < p ≤ u * t` and `x / t < q ≤ u * x / t`. -/
+/-- For $`0 < u`, $`0 < q` and $`0 < t`, the start {lean}`t` lies in {lean}`pairStarts x a b u p q`
+if and only if $`t \in [a, b]`, $`t < p \le u \cdot t` and $`x / t < q \le u \cdot x / t`. -/
 theorem mem_pairStarts {x a b u p q t : ℝ} (hu : 0 < u) (hq : 0 < q) (ht : 0 < t) :
     t ∈ pairStarts x a b u p q ↔
       t ∈ Icc a b ∧ t < p ∧ p ≤ u * t ∧ x / t < q ∧ q ≤ u * x / t := by
@@ -79,13 +86,13 @@ theorem mem_pairStarts {x a b u p q t : ℝ} (hu : 0 < u) (hq : 0 < q) (ht : 0 <
     le_div_iff₀ hq, div_lt_iff₀ ht, le_div_iff₀ ht, mul_comm q t, mul_comm u t]
   tauto
 
-/-- `pairStarts x a b u p q` is a measurable set. -/
+/-- {lean}`pairStarts x a b u p q` is a measurable set. -/
 @[measurability]
 theorem measurableSet_pairStarts (x a b u p q : ℝ) : MeasurableSet (pairStarts x a b u p q) :=
   (measurableSet_Icc.inter measurableSet_Ico).inter measurableSet_Ioc
 
-/-- For `0 ≤ d`, the set `pairStarts x a b (1 + d) p q` has Lebesgue measure at most
-`ENNReal.ofReal (d * b)`. -/
+/-- For $`0 \le d`, the set {lean}`pairStarts x a b (1 + d) p q` has Lebesgue measure at most
+{lean}`ENNReal.ofReal (d * b)`. -/
 theorem volume_pairStarts_le (x a b d p q : ℝ) (hd : 0 ≤ d) :
     volume (pairStarts x a b (1 + d) p q) ≤ ENNReal.ofReal (d * b) := by
   rcases (pairStarts x a b (1 + d) p q).eq_empty_or_nonempty with h |
@@ -102,9 +109,9 @@ theorem volume_pairStarts_le (x a b d p q : ℝ) (hd : 0 ≤ d) :
     _ ≤ ENNReal.ofReal (d * b) :=
         ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left (hpt.trans htb) hd)
 
-/-- For `0 ≤ d` and a finite family of pairs `(p i, q i)`, `i ∈ s`, the integral over the starts
-of the sum of the indicators of `pairStarts x a b (1 + d) (p i) (q i)` is at most
-`#s * ENNReal.ofReal (d * b)`. -/
+/-- For $`0 \le d` and a finite family of pairs $`(p(i), q(i))`, $`i \in s`, the integral over the
+starts of the sum of the indicators of $`\operatorname{pairStarts}(x, a, b, 1 + d, p(i), q(i))` is
+at most {forward_lean}`((Finset.card (s : Finset ℕ) : ENNReal) * ENNReal.ofReal (d * b))`. -/
 theorem lintegral_sum_indicator_pairStarts_le (x a b d : ℝ) {ι : Type*} (s : Finset ι)
     (p q : ι → ℝ) (hd : 0 ≤ d) :
     ∫⁻ t, ∑ i ∈ s, (pairStarts x a b (1 + d) (p i) (q i)).indicator 1 t ≤
@@ -115,7 +122,7 @@ theorem lintegral_sum_indicator_pairStarts_le (x a b d : ℝ) {ι : Type*} (s : 
   exact (lintegral_indicator_one (measurableSet_pairStarts ..)).trans_le
     (volume_pairStarts_le x a b d _ _ hd)
 
-/-! ### The endpoint check at `x = 35`, `u = 2`, `p = 7` and `[a, b] = [3, 8]` -/
+/-! ### The endpoint check at $`x = 35`, $`u = 2`, $`p = 7` and $`[a, b] = [3, 8]` -/
 
 /-- For `q = 5` the first window needs `t < 7` and the second needs `7 < t`. -/
 example : pairStarts 35 3 8 2 7 5 = ∅ := by

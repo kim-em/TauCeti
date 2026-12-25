@@ -8,25 +8,29 @@ module
 public import TauCeti.NumberTheory.QuadraticForm.Global.Realization.Basic
 import TauCeti.NumberTheory.QuadraticForm.Global.ProductFormula
 
+set_option doc.verso true
+
 /-!
 # Existence with prescribed local quadratic forms
 
-A family of regular quadratic forms of fixed positive rank at all finite and real places of a
-number field comes from one global form with discriminant `d` precisely when its discriminants
-are the images of `d`, its finite Hasse signs have finite support, and its total Hasse product is
-one. Here the real contribution is `(-1)^(q.choose 2)`, where `q` is the negative index.
+A family of regular quadratic forms of fixed positive rank at all finite and real places of a number
+field comes from one global form with discriminant $`d` precisely when its discriminants are the
+images of $`d`, its finite Hasse signs have finite support, and its total Hasse product is one. Here
+the real contribution is {lean}`fun q : ℕ => ((-1 : ℤ) ^ (q.choose 2))`, where $`q` is the negative
+index.
 
 The global discriminant is prescribed as a square class in the number field, not merely through
 its local images. The forms at real places are prescribed up to isometry, so their full signatures
 are retained, even when determinant and Hasse sign alone do not distinguish them.
 
 The existence direction uses
-`GlobalFormInvariants.IsAdmissible.exists_globalForm_equivalent_at_places`; the converse uses the
-invariants of a global form and their compatibility with localization and isometry.
+{name (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsAdmissible.exists_globalForm_equivalent_at_places)}`GlobalFormInvariants.IsAdmissible.exists_globalForm_equivalent_at_places`;
+the converse uses the invariants of a global form and their compatibility with localization and
+isometry.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 72:1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 72:1.
 -/
 
 public section
@@ -39,9 +43,9 @@ namespace TauCeti.NumberField.QuadraticForm
 variable {K : Type*} [Field K] [NumberField K] {n : ℕ}
 
 open scoped Classical in
-/-- **Existence with prescribed local behavior.** Regular forms of rank `n ≥ 1` at every finite
-and real place are the localizations, up to isometry, of a regular global form with plain
-discriminant `d` if and only if their discriminants come from `d`, their finite Hasse signs have
+/-- *Existence with prescribed local behavior.* Regular forms of rank $`n \ge 1` at every finite and
+real place are the localizations, up to isometry, of a regular global form with plain discriminant
+{lean}`d` if and only if their discriminants come from {lean}`d`, their finite Hasse signs have
 finite support, and the product of those signs and their real Hasse signs is one. -/
 theorem exists_form_discr_eq_equivalent_at_all_places_iff (hn : 1 ≤ n)
     (d : SquareClassGroup K)

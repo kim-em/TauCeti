@@ -9,38 +9,50 @@ public import TauCeti.NumberTheory.Padics.Distribution.Amice.Basis
 public import TauCeti.NumberTheory.Padics.Distribution.Comul
 import TauCeti.Data.Finset.NatAntidiagonal
 import TauCeti.Data.Nat.Factorial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comultiplication on Amice's basis vectors
 
-At any analytic stage `h` and degree `n`, the curried stage comultiplication
-`TauCeti.AnalyticStage.comulCurried` splits Amice's vector `amiceTerm p h n e` according to
-Vandermonde's identity:
+At any analytic stage $`h` and degree $`n`, the curried stage comultiplication
+{name}`TauCeti.AnalyticStage.comulCurried` splits Amice's vector
+$`\operatorname{amiceTerm}(p, h, n, e)` according to Vandermonde's identity:
 
-`comulCurried S (amiceTerm p h n e) =`
-`  ∑_{i + j = n} (⌊n / pʰ⌋! / (⌊i / pʰ⌋! ⌊j / pʰ⌋!)) • amiceTerm p h i (amiceTerm p h j e)`.
+$`\operatorname{comulCurried}(S, \operatorname{amiceTerm}(p, h, n, e)) =`
+$`\quad \sum_{i + j = n} \frac{\lfloor n / p^h\rfloor!}{\lfloor i / p^h\rfloor!\,\lfloor j / p^h\rfloor!} \bullet \operatorname{amiceTerm}(p, h, i, \operatorname{amiceTerm}(p, h, j, e))`.
 
-For `E = ℤ_p`, this is proved directly from `eval_eval_comulCurried`, `eval_amiceTerm`, and
-`Ring.add_choose_eq` via `eval_injective`. Coefficient functoriality along `r ↦ r • e`
-(`comulCurried_compLeft` and `compLeft_amiceTerm`) then transfers the identity to arbitrary
-complete ultrametric `ℤ_p`-modules `E`, without assuming torsion-freeness or `n < p ^ h`.
-For `n < p ^ h`, where the factorial weight `⌊n / pʰ⌋!` equals `1`, uncurrying yields the
-Vandermonde expansion of `comul S (amiceTerm p h n 1)` into outer products `prodMul`
-(`TauCeti.AnalyticStage.comul_amiceTerm_of_lt`).
+For $`E = \mathbb{Z}_p`, this is proved directly from
+{name (full := TauCeti.AnalyticStage.eval_eval_comulCurried)}`eval_eval_comulCurried`,
+{name (full := TauCeti.AnalyticStage.eval_amiceTerm)}`eval_amiceTerm`, and
+{name}`Ring.add_choose_eq` via
+{name (full := TauCeti.AnalyticStage.eval_injective)}`eval_injective`. Coefficient functoriality
+along $`r \mapsto r \cdot e`
+({name (full := TauCeti.AnalyticStage.comulCurried_compLeft)}`comulCurried_compLeft` and
+{name (full := TauCeti.AnalyticStage.compLeft_amiceTerm)}`compLeft_amiceTerm`) then transfers the
+identity to arbitrary complete ultrametric $`\mathbb{Z}_p`-modules $`E`, without assuming
+torsion-freeness or $`n < p^h`. For $`n < p^h`, where the factorial weight
+$`\lfloor n / p^h\rfloor!` equals $`1`, uncurrying yields the Vandermonde expansion of
+$`\operatorname{comul}(S, \operatorname{amiceTerm}(p, h, n, 1))` into outer products
+{name (full := ZeroAtInftyContinuousMap.prodMul)}`prodMul`
+({forward}`TauCeti.AnalyticStage.comul_amiceTerm_of_lt`).
 
 ## Main results
 
-* `TauCeti.AnalyticStage.comulCurried_amiceTerm`: Vandermonde comultiplication formula for
-  `amiceTerm p h n e` at arbitrary stage level `h` and degree `n`.
-* `TauCeti.AnalyticStage.comulCurried_amiceTerm_of_lt`: unweighted Vandermonde expansion of
-  `comulCurried` on `amiceTerm p h n e` for `n < p ^ h`.
-* `TauCeti.AnalyticStage.comul_amiceTerm_of_lt`: Vandermonde expansion of `comul` on unweighted
-  Amice basis vectors `amiceTerm p h n 1` for `n < p ^ h`.
+* {forward}`TauCeti.AnalyticStage.comulCurried_amiceTerm`: Vandermonde comultiplication formula for
+  $`\operatorname{amiceTerm}(p, h, n, e)` at arbitrary stage level $`h` and degree $`n`.
+* {forward}`TauCeti.AnalyticStage.comulCurried_amiceTerm_of_lt`: unweighted Vandermonde expansion of
+  {name (full := TauCeti.AnalyticStage.comulCurried)}`comulCurried` on
+  $`\operatorname{amiceTerm}(p, h, n, e)` for $`n < p^h`.
+* {forward}`TauCeti.AnalyticStage.comul_amiceTerm_of_lt`: Vandermonde expansion of
+  {name (full := TauCeti.AnalyticStage.comul)}`comul` on unweighted Amice basis vectors
+  $`\operatorname{amiceTerm}(p, h, n, 1)` for $`n < p^h`.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964), 117–180.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §II.2.
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964), 117–180.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §II.2.
 -/
 
 public section
@@ -82,10 +94,10 @@ private theorem comulCurried_amiceTerm_padicInt (h n : ℕ) :
   rw [← hfac]
   ring
 
-/-- **Binomial comultiplication on Amice's vectors.** At any level `h`, curried comultiplication on
-Amice's vector `e_{h,n} • e` splits according to Vandermonde's identity into
-`∑_{i + j = n} (⌊n / pʰ⌋! / (⌊i / pʰ⌋! ⌊j / pʰ⌋!)) • e_{h,i} • (e_{h,j} • e)`. No
-torsion-freeness of `E` or bound `n < p ^ h` is needed. -/
+/-- *Binomial comultiplication on Amice's vectors.* At any level {lean}`h`, curried comultiplication
+on Amice's vector $`e_{h,n} \cdot e` splits according to Vandermonde's identity into
+$`\sum_{i + j = n} (\lfloor n / p^h\rfloor! / (\lfloor i / p^h\rfloor! \lfloor j / p^h\rfloor!)) \cdot e_{h,i} \cdot (e_{h,j} \cdot e)`.
+No torsion-freeness of {lean}`E` or bound $`n < p^h` is needed. -/
 theorem comulCurried_amiceTerm (n : ℕ) (e : E) :
     comulCurried S (amiceTerm p h n e) =
       ∑ ij ∈ Finset.antidiagonal n,
@@ -102,9 +114,9 @@ theorem comulCurried_amiceTerm (n : ℕ) (e : E) :
   refine Finset.sum_congr rfl fun ij _ ↦ ?_
   simp [u]
 
-/-- **Unweighted binomial comultiplication on Amice's vectors.** When `n < p ^ h`, every
-factorial weight in `comulCurried_amiceTerm` equals `1`, so curried comultiplication on
-`amiceTerm p h n e` reduces to the unweighted Vandermonde sum. -/
+/-- *Unweighted binomial comultiplication on Amice's vectors.* When $`n < p^h`, every
+factorial weight in {name}`comulCurried_amiceTerm` equals $`1`, so curried comultiplication on
+{lean}`amiceTerm p h n e` reduces to the unweighted Vandermonde sum. -/
 theorem comulCurried_amiceTerm_of_lt {n : ℕ} (hn : n < p ^ h) (e : E) :
     comulCurried S (amiceTerm p h n e) =
       ∑ ij ∈ Finset.antidiagonal n, amiceTerm p h ij.1 (amiceTerm p h ij.2 e) := by
@@ -115,9 +127,11 @@ theorem comulCurried_amiceTerm_of_lt {n : ℕ} (hn : n < p ^ h) (e : E) :
 
 end Curried
 
-/-- **Vandermonde formula for `comul` on unweighted Amice basis vectors.** When `n < p ^ h`, so
-that `⌊n / pʰ⌋! = 1` and `amiceTerm p h n 1` represents `x choose n`, stage comultiplication
-expands `amiceTerm p h n 1` into `∑_{i + j = n} prodMul (amiceTerm p h i 1) (amiceTerm p h j 1)`. -/
+/-- *Vandermonde formula for {name}`comul` on unweighted Amice basis vectors.* When $`n < p^h`, so
+that $`\lfloor n / p^h\rfloor! = 1` and $`\operatorname{amiceTerm}(p, h, n, 1)` represents
+$`\binom{x}{n}`, stage comultiplication expands $`\operatorname{amiceTerm}(p, h, n, 1)` into
+$`\sum_{i + j = n} \operatorname{prodMul}(\operatorname{amiceTerm}(p, h, i, 1), \operatorname{amiceTerm}(p, h, j, 1))`.
+-/
 theorem comul_amiceTerm_of_lt {p : ℕ} [Fact p.Prime] {h n : ℕ}
     {R : Type*} [NormedRing R] [Algebra ℤ_[p] R] [IsBoundedSMul ℤ_[p] R] [IsUltrametricDist R]
     [CompleteSpace R] (S : Type*) [Semiring S] [Module S R] [ContinuousConstSMul S R]

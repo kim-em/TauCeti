@@ -14,34 +14,40 @@ import Mathlib.NumberTheory.Chebyshev
 import TauCeti.Algebra.Order.Floor.Semifield
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.NumberTheory.PrimeCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting prime powers
 
-For `x ≥ 0`, grouping the prime powers `m ≤ x` by their exponent `k` expresses their count as
-`∑_{1 ≤ k ≤ log x / log 2} π(x^{1/k})`. Since each term with `k ≥ 2` is at most `√x`, the count
-for `x ≥ 2` is at most `π(x) + (log x / log 2 − 1) √x ≤ 6 x / log x`, yielding the asymptotic
-bound `O(x / log x)` (and `O(N / log N)` for prime powers strictly below `N : ℕ`).
+For $`x \ge 0`, grouping the prime powers $`m \le x` by their exponent $`k` expresses their count as
+$`\sum_{1 \le k \le \log x / \log 2} \pi(x^{1/k})`. Since each term with $`k \ge 2` is at most
+$`\sqrt{x}`, the count for $`x \ge 2` is at most
+$`\pi(x) + (\log x / \log 2 - 1) \sqrt{x} \le 6 x / \log x`, yielding the asymptotic bound
+$`O(x / \log x)` (and $`O(N / \log N)` for prime powers strictly below $`N : \mathbb{N}`).
 
 ## Main results
 
-* `TauCeti.card_filter_isPrimePow_eq_sum_primeCounting`: exact decomposition of the prime-power
-  count up to `x ≥ 0` into `∑_{1 ≤ k ≤ log x / log 2} π(x^{1/k})`.
-* `TauCeti.card_filter_isPrimePow_le`:
-  `#{n ∈ Ioc 0 ⌊x⌋₊ | IsPrimePow n} ≤ π(x) + (log x / log 2 - 1) √x` for `x ≥ 2`.
-* `TauCeti.card_filter_isPrimePow_le_six_mul_div_log`:
-  explicit `6 x / log x` upper bound for `x ≥ 2`.
-* `TauCeti.card_filter_range_isPrimePow_le_six_mul_div_log`: explicit `6 N / log N` upper bound
-  for prime powers strictly below `N ≥ 2`.
-* `TauCeti.isBigO_card_filter_isPrimePow_div_log`,
-  `TauCeti.isBigO_card_filter_range_isPrimePow_div_log`: asymptotic `O(x / log x)` and
-  `O(N / log N)` prime-power counts.
+* {forward}`TauCeti.card_filter_isPrimePow_eq_sum_primeCounting`: exact decomposition of the
+  prime-power count up to $`x \ge 0` into $`\sum_{1 \le k \le \log x / \log 2} \pi(x^{1/k})`.
+* {forward}`TauCeti.card_filter_isPrimePow_le`:
+  $`\#\{n \in (0, \lfloor x \rfloor] \mid \operatorname{IsPrimePow}(n)\} \le \pi(x) + (\log x / \log 2 - 1) \sqrt{x}`
+  for $`x \ge 2`.
+* {forward}`TauCeti.card_filter_isPrimePow_le_six_mul_div_log`:
+  explicit $`6 x / \log x` upper bound for $`x \ge 2`.
+* {forward}`TauCeti.card_filter_range_isPrimePow_le_six_mul_div_log`: explicit $`6 N / \log N` upper
+  bound for prime powers strictly below $`N \ge 2`.
+* {forward}`TauCeti.isBigO_card_filter_isPrimePow_div_log`,
+  {forward}`TauCeti.isBigO_card_filter_range_isPrimePow_div_log`: asymptotic $`O(x / \log x)` and
+  $`O(N / \log N)` prime-power counts.
 
 ## References
 
-* The decomposition `TauCeti.card_filter_isPrimePow_eq_sum_primeCounting` adapts Mathlib's
-  `Chebyshev.sum_PrimePow_eq_sum_sum`, and `TauCeti.card_filter_isPrimePow_le_six_mul_div_log`
-  combines it with Mathlib's `Chebyshev.pi_le_log4_mul_div`.
+* The decomposition {forward}`TauCeti.card_filter_isPrimePow_eq_sum_primeCounting` adapts Mathlib's
+  {name}`Chebyshev.sum_PrimePow_eq_sum_sum`, and
+  {forward}`TauCeti.card_filter_isPrimePow_le_six_mul_div_log` combines it with Mathlib's
+  {name}`Chebyshev.pi_le_log4_mul_div`.
 -/
 
 public section
@@ -51,7 +57,8 @@ open scoped Asymptotics Chebyshev
 
 namespace TauCeti
 
-/-- The prime powers `m ≤ x` number `∑_{1 ≤ k ≤ log x / log 2} π(x^{1/k})`, for `x ≥ 0`. -/
+/-- The prime powers $`m \le x` number $`\sum_{1 \le k \le \log x / \log 2} \pi(x^{1/k})`, for
+$`x \ge 0`. -/
 theorem card_filter_isPrimePow_eq_sum_primeCounting {x : ℝ} (hx : 0 ≤ x) :
     #{n ∈ Ioc 0 ⌊x⌋₊ | IsPrimePow n} =
       ∑ k ∈ Icc 1 ⌊log x / log 2⌋₊, Nat.primeCounting ⌊x ^ ((1 : ℝ) / k)⌋₊ := by
@@ -59,8 +66,9 @@ theorem card_filter_isPrimePow_eq_sum_primeCounting {x : ℝ} (hx : 0 ≤ x) :
   convert Chebyshev.sum_PrimePow_eq_sum_sum (fun _ ↦ 1) hx using 2 with k
   rw [← card_eq_sum_ones, ← Nat.primesLE_eq_filter_Ioc_zero, Nat.primesLE_card_eq_primeCounting]
 
-/-- For `x ≥ 2`, the prime powers `m ≤ x` number at most `π(x) + (log x / log 2 − 1) √x`: each
-`π(x^{1/k})` with `k ≥ 2` is at most `√x`. -/
+/-- For $`x \ge 2`, the prime powers $`m \le x` number at most
+$`\pi(x) + (\log x / \log 2 - 1) \sqrt{x}`: each $`\pi(x^{1/k})` with $`k \ge 2` is at most
+$`\sqrt{x}`. -/
 theorem card_filter_isPrimePow_le {x : ℝ} (hx : 2 ≤ x) :
     (#{n ∈ Ioc 0 ⌊x⌋₊ | IsPrimePow n} : ℝ) ≤
       Nat.primeCounting ⌊x⌋₊ + (log x / log 2 - 1) * √x := by
@@ -89,7 +97,7 @@ theorem card_filter_isPrimePow_le {x : ℝ} (hx : 2 ≤ x) :
     push_cast
     ring
 
-/-- For `x ≥ 2`, the prime powers `m ≤ x` number at most `6 x / log x`. -/
+/-- For $`x \ge 2`, the prime powers $`m \le x` number at most $`6 x / \log x`. -/
 theorem card_filter_isPrimePow_le_six_mul_div_log {x : ℝ} (hx : 2 ≤ x) :
     (#{n ∈ Ioc 0 ⌊x⌋₊ | IsPrimePow n} : ℝ) ≤ 6 * x / log x := by
   have hx0 : 0 < x := by linarith
@@ -132,7 +140,8 @@ theorem card_filter_isPrimePow_le_six_mul_div_log {x : ℝ} (hx : 2 ≤ x) :
           nlinarith
         linarith
 
-/-- For every integer `N ≥ 2`, the prime powers below `N` number at most `6 N / log N`. -/
+/-- For every integer $`N \ge 2`, the prime powers below {lean}`N` number at most $`6 N / \log N`.
+-/
 theorem card_filter_range_isPrimePow_le_six_mul_div_log {N : ℕ} (hN : 2 ≤ N) :
     (#{m ∈ range N | IsPrimePow m} : ℝ) ≤ 6 * N / log N := by
   refine le_trans ?_ (card_filter_isPrimePow_le_six_mul_div_log (by exact_mod_cast hN))
@@ -141,8 +150,9 @@ theorem card_filter_range_isPrimePow_le_six_mul_div_log {N : ℕ} (hN : 2 ≤ N)
     simp only [mem_filter, mem_range, mem_Ioc] at hm ⊢
     exact ⟨⟨hm.2.pos, hm.1.le⟩, hm.2⟩
 
-/-- Asymptotic bound for the prime-power count on `ℝ`:
-`#{n ∈ Ioc 0 ⌊x⌋₊ | IsPrimePow n} = O(x / log x)` as `x → ∞`. -/
+/-- Asymptotic bound for the prime-power count on $`\mathbb{R}`:
+$`\#\{n \in (0, \lfloor x \rfloor] \mid \operatorname{IsPrimePow}(n)\} = O(x / \log x)` as
+$`x \to \infty`. -/
 theorem isBigO_card_filter_isPrimePow_div_log :
     (fun x : ℝ ↦ (#{n ∈ Ioc 0 ⌊x⌋₊ | IsPrimePow n} : ℝ)) =O[atTop]
       (fun x : ℝ ↦ x / log x) := by
@@ -152,8 +162,9 @@ theorem isBigO_card_filter_isPrimePow_div_log :
   rw [norm_of_nonneg (Nat.cast_nonneg _), norm_of_nonneg (by positivity)]
   simpa only [mul_div_assoc] using card_filter_isPrimePow_le_six_mul_div_log hx
 
-/-- Asymptotic bound for the prime-power count below `N : ℕ`:
-`#{n ∈ range N | IsPrimePow n} = O(N / log N)` as `N → ∞`. -/
+/-- Asymptotic bound for the prime-power count below $`N : \mathbb{N}`:
+$`\#\{n \in \operatorname{range}(N) \mid \operatorname{IsPrimePow}(n)\} = O(N / \log N)` as
+$`N \to \infty`. -/
 theorem isBigO_card_filter_range_isPrimePow_div_log :
     (fun N : ℕ ↦ (#{n ∈ range N | IsPrimePow n} : ℝ)) =O[atTop]
       (fun N : ℕ ↦ (N : ℝ) / log N) := by

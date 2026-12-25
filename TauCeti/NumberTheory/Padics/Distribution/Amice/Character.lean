@@ -8,78 +8,90 @@ module
 public import Mathlib.NumberTheory.Padics.AddChar
 public import TauCeti.NumberTheory.Padics.Distribution.Amice.Mahler
 import Mathlib.Data.Nat.Choose.Dvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Analyticity of the additive characters of `ℤ_p`
+# Analyticity of the additive characters of $`\mathbb{Z}_p`
 
-For `t` with `tⁿ → 0` in a complete ultrametric normed `ℤ_p`-algebra `R`, Mathlib's
-`PadicInt.addChar_of_value_at_one t` is the continuous character `χ_t(x) = (1 + t) ^ x`, the
-Mahler series `∑ₙ tⁿ (x choose n)`. This file expands `χ_t` on the discs of level `h`.
+For $`t` with $`t^n \to 0` in a complete ultrametric normed $`\mathbb{Z}_p`-algebra $`R`, Mathlib's
+{name}`PadicInt.addChar_of_value_at_one` applied to $`t` is the continuous character
+$`\chi_t(x) = (1 + t)^x`, the Mahler series $`\sum_n t^n \binom{x}{n}`. This file expands $`\chi_t`
+on the discs of level $`h`.
 
-When `R` is moreover a normed `ℚ_p`-module, the Mahler coefficient `tⁿ` is `⌊n / pʰ⌋! cₙ` with
-Amice coordinate
+When $`R` is moreover a normed $`\mathbb{Q}_p`-module, the Mahler coefficient $`t^n` is
+$`\lfloor n / p^h\rfloor! c_n` with Amice coordinate
 
-`cₙ = tⁿ / ⌊n / pʰ⌋!`   (`TauCeti.amiceCharCoeff`).
+$`c_n = t^n / \lfloor n / p^h\rfloor!`   ({forward}`TauCeti.amiceCharCoeff`).
 
-The weight bound `r_hⁿ ≤ ‖⌊n / pʰ⌋!‖`, with `r_h = p ^ (-1 / ((p - 1) pʰ))`, shows that these
-coordinates tend to zero, and have norm at most one, when `‖t‖ < r_h`. Amice's map then sends them
-to a coefficient vector in the analytic stage `LA_h(R)` whose evaluation is `χ_t`
-(`TauCeti.AnalyticStage.eval_addCharExpansion`): the character is analytic on every disc
-`a + pʰℤ_p`. When the norm of `R` is multiplicative, as over a normed field, the expansion on each
-disc has Gauss norm exactly one, its constant term being `χ_t(a)`, of norm one.
+The weight bound $`r_h^n \le \|\lfloor n / p^h\rfloor!\|`, with $`r_h = p^{-1 / ((p - 1) p^h)}`,
+shows that these coordinates tend to zero, and have norm at most one, when $`\|t\| < r_h`. Amice's
+map then sends them to a coefficient vector in the analytic stage $`\operatorname{LA}_h(R)` whose
+evaluation is $`\chi_t` ({forward}`TauCeti.AnalyticStage.eval_addCharExpansion`): the character is
+analytic on every disc $`a + p^h\mathbb{Z}_p`. When the norm of $`R` is multiplicative, as over a
+normed field, the expansion on each disc has Gauss norm exactly one, its constant term being
+$`\chi_t(a)`, of norm one.
 
-For a multiplicative norm the Amice coordinates tend to zero *exactly* when `‖t‖ < r_h`
-(`TauCeti.tendsto_amiceCharCoeff_iff`): on the boundary and beyond, along `n = p^(h + k)` they keep
-norm at least `p ^ (-1 / (p - 1))`, the weight bound being sharp there. Since `r_h → 1`, every
-continuous character of `ℤ_p` with values in a complete normed field over `ℚ_p`, or more generally
-in such an algebra with multiplicative norm, is analytic at some level
-(`TauCeti.AnalyticStage.exists_eval_eq_addChar`). For a general Banach algebra, `‖t‖ < r_h` remains
-a sufficient condition, and the expansion has norm exactly one.
+For a multiplicative norm the Amice coordinates tend to zero _exactly_ when $`\|t\| < r_h`
+({forward}`TauCeti.tendsto_amiceCharCoeff_iff`): on the boundary and beyond, along $`n = p^{h + k}`
+they keep norm at least $`p^{-1 / (p - 1)}`, the weight bound being sharp there. Since $`r_h \to 1`,
+every continuous character of $`\mathbb{Z}_p` with values in a complete normed field over
+$`\mathbb{Q}_p`, or more generally in such an algebra with multiplicative norm, is analytic at some
+level ({forward}`TauCeti.AnalyticStage.exists_eval_eq_addChar`). For a general Banach algebra,
+$`\|t\| < r_h` remains a sufficient condition, and the expansion has norm exactly one.
 
-Conversely, for a multiplicative norm `χ_t` lies in the image of `LA_h(K)` only when
-`‖t‖ < r_h` (`TauCeti.AnalyticStage.exists_eval_eq_addChar_iff`). By Amice's theorem a continuous
-function is analytic on the discs of level `h` exactly when its Mahler coefficients divided by
-`⌊n / pʰ⌋!` tend to zero (`TauCeti.AnalyticStage.mem_range_eval_iff`), and for `χ_t` these
-quotients are the Amice coordinates `tⁿ / ⌊n / pʰ⌋!`.
+Conversely, for a multiplicative norm $`\chi_t` lies in the image of $`\operatorname{LA}_h(K)` only
+when $`\|t\| < r_h` ({forward}`TauCeti.AnalyticStage.exists_eval_eq_addChar_iff`). By Amice's
+theorem a continuous function is analytic on the discs of level $`h` exactly when its Mahler
+coefficients divided by $`\lfloor n / p^h\rfloor!` tend to zero
+({name}`TauCeti.AnalyticStage.mem_range_eval_iff`), and for $`\chi_t` these quotients are the Amice
+coordinates $`t^n / \lfloor n / p^h\rfloor!`.
 
-The condition `‖t‖ < r_h` can be read on the value `χ_t(pʰ) = (1 + t) ^ (pʰ)`: for a multiplicative
-ultrametric norm, `‖t‖ < r_h` exactly when `‖(1 + t) ^ (pʰ) - 1‖ < r_0 = p ^ (-1 / (p - 1))`, the
-radius of convergence of the `p`-adic exponential (`TauCeti.norm_one_add_pow_sub_one_lt_iff`). One
-step `t ↦ (1 + t) ^ p - 1` compares `r_{h+1}` with `r_h = r_{h+1} ^ p`: inside `r_0` the binomial
-term `p t` keeps `(1 + t) ^ p - 1` inside `r_0`, while beyond `r_0` the term `tᵖ` dominates.
+The condition $`\|t\| < r_h` can be read on the value $`\chi_t(p^h) = (1 + t)^{p^h}`: for a
+multiplicative ultrametric norm, $`\|t\| < r_h` exactly when
+$`\|(1 + t)^{p^h} - 1\| < r_0 = p^{-1 / (p - 1)}`, the radius of convergence of the $`p`-adic
+exponential ({forward}`TauCeti.norm_one_add_pow_sub_one_lt_iff`). One step
+$`t \mapsto (1 + t)^p - 1` compares $`r_{h+1}` with $`r_h = r_{h+1}^p`: inside $`r_0` the binomial
+term $`p t` keeps $`(1 + t)^p - 1` inside $`r_0`, while beyond $`r_0` the term $`t^p` dominates.
 
 ## Main definitions
 
-* `TauCeti.amiceCharCoeff p h t n`: the Amice coordinate `tⁿ / ⌊n / pʰ⌋!` of `χ_t` at level `h`.
-* `TauCeti.AnalyticStage.addCharExpansion p h t ht`: the expansion of `χ_t` in `LA_h(R)`, for
-  `‖t‖ < r_h`.
+* {forward}`TauCeti.amiceCharCoeff` applied to $`p`, $`h`, $`t` and $`n`: the Amice coordinate
+  $`t^n / \lfloor n / p^h\rfloor!` of $`\chi_t` at level $`h`.
+* {forward}`TauCeti.AnalyticStage.addCharExpansion` applied to $`p`, $`h`, $`t` and a proof
+  of $`\|t\| < r_h`: the expansion of $`\chi_t` in $`\operatorname{LA}_h(R)`.
 
 ## Main results
 
-* `TauCeti.tendsto_amiceCharCoeff`: the Amice coordinates tend to zero when `‖t‖ < r_h`.
-* `TauCeti.tendsto_amiceCharCoeff_iff`: for a multiplicative norm, they tend to zero exactly when
-  `‖t‖ < r_h`; `TauCeti.le_norm_amiceCharCoeff_pow` is the subsequence detecting the failure.
-* `TauCeti.not_tendsto_amiceCharCoeff_one_and_tendsto_amiceCharCoeff_two`: at `p = 2`, a parameter
-  of norm `2 ^ (-1 / 2)` fails the criterion at level one and satisfies it at level two.
-* `TauCeti.AnalyticStage.eval_addCharExpansion`: the expansion evaluates to `χ_t`.
-* `TauCeti.AnalyticStage.norm_addCharExpansion`: the expansion has norm exactly one.
-* `TauCeti.AnalyticStage.isGreatest_norm_addCharExpansion`: for a multiplicative norm, the
+* {forward}`TauCeti.tendsto_amiceCharCoeff`: the Amice coordinates tend to zero when $`\|t\| < r_h`.
+* {forward}`TauCeti.tendsto_amiceCharCoeff_iff`: for a multiplicative norm, they tend to zero
+  exactly when $`\|t\| < r_h`; {forward}`TauCeti.le_norm_amiceCharCoeff_pow` is the subsequence
+  detecting the failure.
+* {forward}`TauCeti.not_tendsto_amiceCharCoeff_one_and_tendsto_amiceCharCoeff_two`: at $`p = 2`, a
+  parameter of norm $`2^{-1 / 2}` fails the criterion at level one and satisfies it at level two.
+* {forward}`TauCeti.AnalyticStage.eval_addCharExpansion`: the expansion evaluates to $`\chi_t`.
+* {forward}`TauCeti.AnalyticStage.norm_addCharExpansion`: the expansion has norm exactly one.
+* {forward}`TauCeti.AnalyticStage.isGreatest_norm_addCharExpansion`: for a multiplicative norm, the
   expansion has Gauss norm exactly one on each disc.
-* `TauCeti.AnalyticStage.exists_eval_eq_addChar_iff`: for a multiplicative norm, `χ_t` is analytic
-  on the discs of level `h` exactly when `‖t‖ < r_h`.
-* `TauCeti.AnalyticStage.exists_eval_eq_addChar`: every continuous character of `ℤ_p` with values
-  in a complete normed field over `ℚ_p` is analytic at some level.
-* `TauCeti.norm_one_add_pow_sub_one_lt_iff`: for a multiplicative norm, `‖t‖ < r_h` exactly when
-  `‖(1 + t) ^ (pʰ) - 1‖ < r_0`; `TauCeti.norm_one_add_pow_sub_one_lt_of_norm_lt` is the sufficient
-  direction for a submultiplicative norm.
-* `TauCeti.norm_sub_one_lt_amiceRadius_of_pow_eq_one`: for a multiplicative norm, a `pʰ`-th root
-  of unity `η` satisfies `‖η - 1‖ < r_h`; `TauCeti.norm_pow_sub_one_lt_one_of_pow_eq_one` is its
-  consequence `‖ζ ^ j - 1‖ < 1` in a normed field over `ℚ_p`.
+* {forward}`TauCeti.AnalyticStage.exists_eval_eq_addChar_iff`: for a multiplicative norm, $`\chi_t`
+  is analytic on the discs of level $`h` exactly when $`\|t\| < r_h`.
+* {forward}`TauCeti.AnalyticStage.exists_eval_eq_addChar`: every continuous character of
+  $`\mathbb{Z}_p` with values in a complete normed field over $`\mathbb{Q}_p` is analytic at some
+  level.
+* {forward}`TauCeti.norm_one_add_pow_sub_one_lt_iff`: for a multiplicative norm, $`\|t\| < r_h`
+  exactly when $`\|(1 + t)^{p^h} - 1\| < r_0`;
+  {forward}`TauCeti.norm_one_add_pow_sub_one_lt_of_norm_lt` is the sufficient direction for a
+  submultiplicative norm.
+* {forward}`TauCeti.norm_sub_one_lt_amiceRadius_of_pow_eq_one`: for a multiplicative norm, a
+  $`p^h`-th root of unity $`\eta` satisfies $`\|\eta - 1\| < r_h`;
+  {forward}`TauCeti.norm_pow_sub_one_lt_one_of_pow_eq_one` is its consequence $`\|\zeta^j - 1\| < 1`
+  in a normed field over $`\mathbb{Q}_p`.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964), 117–180.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964), 117–180.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
 -/
 
 public section
@@ -98,8 +110,9 @@ section Coordinates
 variable {R : Type*} [NormedRing R] [Module ℚ_[p] R]
 
 variable (p) in
-/-- The Amice coordinate `tⁿ / ⌊n / pʰ⌋!` at level `h` of the character `x ↦ (1 + t) ^ x`, whose
-Mahler coefficients are the powers `tⁿ`. The factorial is inverted in `ℚ_p`. -/
+/-- The Amice coordinate $`t^n / \lfloor n / p^h\rfloor!` at level {lean}`h` of the character
+$`x \mapsto (1 + t)^x`, whose Mahler coefficients are the powers $`t^n`. The factorial is inverted
+in $`\mathbb{Q}_p`. -/
 noncomputable def amiceCharCoeff (h : ℕ) (t : R) (n : ℕ) : R :=
   ((n / p ^ h)! : ℚ_[p])⁻¹ • t ^ n
 
@@ -108,7 +121,8 @@ theorem amiceCharCoeff_def (h : ℕ) (t : R) (n : ℕ) :
     amiceCharCoeff p h t n = ((n / p ^ h)! : ℚ_[p])⁻¹ • t ^ n :=
   (rfl)
 
-/-- Multiplying the Amice coordinate by `⌊n / pʰ⌋!` recovers the Mahler coefficient `tⁿ`. -/
+/-- Multiplying the Amice coordinate by $`\lfloor n / p^h\rfloor!` recovers the Mahler coefficient
+$`t^n`. -/
 theorem factorial_smul_amiceCharCoeff (h : ℕ) (t : R) (n : ℕ) :
     (n / p ^ h)! • amiceCharCoeff p h t n = t ^ n := by
   rw [amiceCharCoeff_def, ← Nat.cast_smul_eq_nsmul ℚ_[p], smul_smul,
@@ -116,13 +130,13 @@ theorem factorial_smul_amiceCharCoeff (h : ℕ) (t : R) (n : ℕ) :
 
 variable [IsBoundedSMul ℚ_[p] R]
 
-/-- The Amice coordinate has norm at most `‖tⁿ‖ / ‖⌊n / pʰ⌋!‖`. -/
+/-- The Amice coordinate has norm at most $`\|t^n\| / \|\lfloor n / p^h\rfloor!\|`. -/
 theorem norm_amiceCharCoeff_le (h : ℕ) (t : R) (n : ℕ) :
     ‖amiceCharCoeff p h t n‖ ≤ ‖t ^ n‖ / ‖((n / p ^ h)! : ℚ_[p])‖ := by
   rw [amiceCharCoeff_def, div_eq_inv_mul, ← norm_inv]
   exact norm_smul_le _ _
 
-/-- For `n ≥ 1` the Amice coordinate has norm at most `(‖t‖ / r_h)ⁿ`. -/
+/-- For $`n \ge 1` the Amice coordinate has norm at most $`(\|t\| / r_h)^n`. -/
 private theorem norm_amiceCharCoeff_le_div_pow {h n : ℕ} (t : R) (hn : n ≠ 0) :
     ‖amiceCharCoeff p h t n‖ ≤ (‖t‖ / amiceRadius p h) ^ n := by
   have hr := (pow_pos (amiceRadius_pos (p := p) h) n)
@@ -131,7 +145,7 @@ private theorem norm_amiceCharCoeff_le_div_pow {h n : ℕ} (t : R) (hn : n ≠ 0
   exact div_le_div₀ (by positivity) (norm_pow_le' t (Nat.pos_of_ne_zero hn)) hr
     (amiceRadius_pow_le_norm_factorial h n)
 
-/-- **The Amice coordinates of `χ_t` tend to zero** when `‖t‖ < r_h`. -/
+/-- *The Amice coordinates of $`\chi_t` tend to zero* when $`\|t\| < r_h`. -/
 theorem tendsto_amiceCharCoeff {h : ℕ} {t : R} (ht : ‖t‖ < amiceRadius p h) :
     Tendsto (amiceCharCoeff p h t) atTop (𝓝 0) := by
   have hr := amiceRadius_pos (p := p) h
@@ -139,7 +153,7 @@ theorem tendsto_amiceCharCoeff {h : ℕ} {t : R} (ht : ‖t‖ < amiceRadius p h
     norm_amiceCharCoeff_le_div_pow t (Nat.one_le_iff_ne_zero.mp hn)⟩) ?_
   exact tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) ((div_lt_one hr).mpr ht)
 
-/-- When `‖t‖ ≤ r_h`, every Amice coordinate of `χ_t` has norm at most one. -/
+/-- When $`\|t\| \le r_h`, every Amice coordinate of $`\chi_t` has norm at most one. -/
 theorem norm_amiceCharCoeff_le_one [NormOneClass R] {h : ℕ} {t : R}
     (ht : ‖t‖ ≤ amiceRadius p h) (n : ℕ) : ‖amiceCharCoeff p h t n‖ ≤ 1 := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -155,13 +169,15 @@ section NormMulClass
 variable {K : Type*} [NormedRing K] [NormMulClass K] [NormOneClass K] [Module ℚ_[p] K]
   [NormSMulClass ℚ_[p] K]
 
-/-- For a multiplicative norm, the Amice coordinate has norm exactly `‖t‖ⁿ / ‖⌊n / pʰ⌋!‖`. -/
+/-- For a multiplicative norm, the Amice coordinate has norm exactly
+$`\|t\|^n / \|\lfloor n / p^h\rfloor!\|`. -/
 theorem norm_amiceCharCoeff (h : ℕ) (t : K) (n : ℕ) :
     ‖amiceCharCoeff p h t n‖ = ‖t‖ ^ n / ‖((n / p ^ h)! : ℚ_[p])‖ := by
   rw [amiceCharCoeff_def, norm_smul, norm_inv, norm_pow, inv_mul_eq_div]
 
-/-- **The Amice coordinates do not tend to zero on and beyond the boundary.** If `r_h ≤ ‖t‖`, then
-along `n = p^(h + k)` the Amice coordinate of `χ_t` has norm at least `p ^ (-1 / (p - 1))`. -/
+/-- *The Amice coordinates do not tend to zero on and beyond the boundary.* If $`r_h \le \|t\|`,
+then along $`n = p^{h + k}` the Amice coordinate of $`\chi_t` has norm at least $`p^{-1 / (p - 1)}`.
+-/
 theorem le_norm_amiceCharCoeff_pow {h : ℕ} {t : K} (ht : amiceRadius p h ≤ ‖t‖) (k : ℕ) :
     (p : ℝ) ^ (-(1 / ((p : ℝ) - 1))) ≤ ‖amiceCharCoeff p h t (p ^ (h + k))‖ := by
   have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.out.pos
@@ -171,8 +187,9 @@ theorem le_norm_amiceCharCoeff_pow {h : ℕ} {t : K} (ht : amiceRadius p h ≤ �
     Real.rpow_neg hp0.le, inv_mul_cancel₀ (by positivity), one_mul, ← pow_add]
   exact pow_le_pow_left₀ (amiceRadius_pos h).le ht _
 
-/-- **The coefficient criterion for analyticity of `χ_t`.** For a multiplicative norm, the Amice
-coordinates `tⁿ / ⌊n / pʰ⌋!` tend to zero exactly when `‖t‖ < r_h = p ^ (-1 / ((p - 1) pʰ))`. -/
+/-- *The coefficient criterion for analyticity of $`\chi_t`.* For a multiplicative norm, the Amice
+coordinates $`t^n / \lfloor n / p^h\rfloor!` tend to zero exactly when
+$`\|t\| < r_h = p^{-1 / ((p - 1) p^h)}`. -/
 theorem tendsto_amiceCharCoeff_iff {h : ℕ} {t : K} :
     Tendsto (amiceCharCoeff p h t) atTop (𝓝 0) ↔ ‖t‖ < amiceRadius p h := by
   refine ⟨fun hlim ↦ ?_, tendsto_amiceCharCoeff⟩
@@ -186,9 +203,9 @@ theorem tendsto_amiceCharCoeff_iff {h : ℕ} {t : K} :
     (gt_mem_nhds hpos)).exists
   exact (le_norm_amiceCharCoeff_pow ht k).not_gt hk
 
-/-- **A parameter on the level-one boundary at `p = 2`.** If `‖t‖ = 2 ^ (-1 / 2)`, then the Amice
-coordinates of `χ_t` do not tend to zero at level one, where `r_1 = 2 ^ (-1 / 2)`, but do at level
-two, where `r_2 = 2 ^ (-1 / 4)`. -/
+/-- *A parameter on the level-one boundary at $`p = 2`.* If $`\|t\| = 2^{-1 / 2}`, then the Amice
+coordinates of $`\chi_t` do not tend to zero at level one, where $`r_1 = 2^{-1 / 2}`, but do at
+level two, where $`r_2 = 2^{-1 / 4}`. -/
 theorem not_tendsto_amiceCharCoeff_one_and_tendsto_amiceCharCoeff_two [Module ℚ_[2] K]
     [NormSMulClass ℚ_[2] K] {t : K} (ht : ‖t‖ = (2 : ℝ) ^ (-(1 / 2 : ℝ))) :
     ¬ Tendsto (amiceCharCoeff 2 1 t) atTop (𝓝 0) ∧ Tendsto (amiceCharCoeff 2 2 t) atTop (𝓝 0) := by
@@ -198,7 +215,7 @@ theorem not_tendsto_amiceCharCoeff_one_and_tendsto_amiceCharCoeff_two [Module �
 
 end NormMulClass
 
-/-! ### The radius `r_h` read through `(1 + t) ^ (p ^ h)` -/
+/-! ### The radius $`r_h` read through $`(1 + t)^{p^h}` -/
 
 section OneAddPow
 
@@ -206,7 +223,7 @@ section Bound
 
 variable {R : Type*} [NormedRing R] [Module ℚ_[p] R]
 
-/-- The middle binomial terms: `(1 + t) ^ p - 1 - t ^ p = ∑_{0 < i < p} (p choose i) tⁱ`. -/
+/-- The middle binomial terms: $`(1 + t)^p - 1 - t^p = \sum_{0 < i < p} \binom{p}{i} t^i`. -/
 theorem one_add_pow_prime_sub_one_sub_pow (t : R) :
     (1 + t) ^ p - 1 - t ^ p = ∑ i ∈ Finset.Ico 1 p, ((p.choose i : ℕ) : ℚ_[p]) • t ^ i := by
   rw [add_comm, (Commute.one_right t).add_pow, Finset.sum_range_succ,
@@ -217,7 +234,8 @@ theorem one_add_pow_prime_sub_one_sub_pow (t : R) :
 
 variable [IsBoundedSMul ℚ_[p] R]
 
-/-- Each middle binomial term has norm at most `p⁻¹ ‖t‖ⁱ`, since `p` divides `p choose i`. -/
+/-- Each middle binomial term has norm at most $`p^{-1} \|t\|^i`, since {lean}`p` divides
+{lean}`p.choose i`. -/
 theorem norm_choose_smul_pow_le {i : ℕ} (hi : i ∈ Finset.Ico 1 p) (t : R) :
     ‖((p.choose i : ℕ) : ℚ_[p]) • t ^ i‖ ≤ (p : ℝ)⁻¹ * ‖t‖ ^ i := by
   rw [Finset.mem_Ico] at hi
@@ -230,8 +248,8 @@ theorem norm_choose_smul_pow_le {i : ℕ} (hi : i ∈ Finset.Ico 1 p) (t : R) :
 
 variable [IsUltrametricDist R]
 
-/-- Inside the radius `r_0`, raising `1 + t` to the power `p` stays inside it:
-`‖(1 + t) ^ p - 1‖ < r_0` when `‖t‖ ≤ r_0`. -/
+/-- Inside the radius $`r_0`, raising $`1 + t` to the power {lean}`p` stays inside it:
+$`\|(1 + t)^p - 1\| < r_0` when $`\|t\| \le r_0`. -/
 private theorem norm_one_add_pow_prime_sub_one_lt_of_le {t : R} (ht : ‖t‖ ≤ amiceRadius p 0) :
     ‖(1 + t) ^ p - 1‖ < amiceRadius p 0 := by
   have hr := amiceRadius_pos (p := p) 0
@@ -251,8 +269,8 @@ private theorem norm_one_add_pow_prime_sub_one_lt_of_le {t : R} (ht : ‖t‖ �
   refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt ?_
   exact (max_le hpow hmid).trans_lt (mul_lt_of_lt_one_left hr hp1)
 
-/-- Beyond the radius `r_0`, the term `tᵖ` dominates the middle binomial terms:
-`‖(1 + t) ^ p - 1 - tᵖ‖ < ‖t‖ ^ p`. -/
+/-- Beyond the radius $`r_0`, the term $`t^p` dominates the middle binomial terms:
+$`\|(1 + t)^p - 1 - t^p\| < \|t\|^p`. -/
 private theorem norm_one_add_pow_prime_sub_one_sub_pow_lt {t : R}
     (ht : amiceRadius p 0 < ‖t‖) : ‖(1 + t) ^ p - 1 - t ^ p‖ < ‖t‖ ^ p := by
   have hr := amiceRadius_pos (p := p) 0
@@ -271,14 +289,14 @@ private theorem norm_one_add_pow_prime_sub_one_sub_pow_lt {t : R}
   rw [← pow_sub_mul_pow ‖t‖ hip.le]
   exact mul_lt_mul_of_pos_right hlt (pow_pos (hr.trans ht) i)
 
-/-- Beyond the radius `r_0`, `‖(1 + t) ^ p - 1‖ ≤ ‖t‖ ^ p`. -/
+/-- Beyond the radius $`r_0`, $`\|(1 + t)^p - 1\| \le \|t\|^p`. -/
 private theorem norm_one_add_pow_prime_sub_one_le {t : R} (ht : amiceRadius p 0 < ‖t‖) :
     ‖(1 + t) ^ p - 1‖ ≤ ‖t‖ ^ p := by
   rw [← add_sub_cancel (t ^ p) ((1 + t) ^ p - 1)]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans
     (max_le (norm_pow_le' t hp.out.pos) (norm_one_add_pow_prime_sub_one_sub_pow_lt ht).le)
 
-/-- One step of the radius comparison: `‖t‖ < r_{h+1}` implies `‖(1 + t) ^ p - 1‖ < r_h`. -/
+/-- One step of the radius comparison: $`\|t\| < r_{h+1}` implies $`\|(1 + t)^p - 1\| < r_h`. -/
 private theorem norm_one_add_pow_prime_sub_one_lt {h : ℕ} {t : R}
     (ht : ‖t‖ < amiceRadius p (h + 1)) : ‖(1 + t) ^ p - 1‖ < amiceRadius p h := by
   rcases le_or_gt ‖t‖ (amiceRadius p 0) with h0 | h0
@@ -288,9 +306,9 @@ private theorem norm_one_add_pow_prime_sub_one_lt {h : ℕ} {t : R}
     exact (norm_one_add_pow_prime_sub_one_le h0).trans_lt
       (pow_lt_pow_left₀ ht (norm_nonneg t) hp.out.ne_zero)
 
-/-- **The radius `r_h` through `(1 + t) ^ (p ^ h)`, sufficient direction.** In an ultrametric
-normed ring with bounded `ℚ_p`-action, `‖t‖ < r_h` implies `‖(1 + t) ^ (p ^ h) - 1‖ < r_0`, where
-`r_0 = p ^ (-1 / (p - 1))` is the radius of convergence of the `p`-adic exponential. -/
+/-- *The radius $`r_h` through $`(1 + t)^{p^h}`, sufficient direction.* In an ultrametric normed
+ring with bounded $`\mathbb{Q}_p`-action, $`\|t\| < r_h` implies $`\|(1 + t)^{p^h} - 1\| < r_0`,
+where $`r_0 = p^{-1 / (p - 1)}` is the radius of convergence of the {lean}`p`-adic exponential. -/
 theorem norm_one_add_pow_sub_one_lt_of_norm_lt {h : ℕ} {t : R} (ht : ‖t‖ < amiceRadius p h) :
     ‖(1 + t) ^ p ^ h - 1‖ < amiceRadius p 0 := by
   induction h generalizing t with
@@ -305,7 +323,7 @@ variable {K : Type*} [NormedRing K] [NormMulClass K] [NormOneClass K] [Module �
   [NormSMulClass ℚ_[p] K] [IsUltrametricDist K]
 
 /-- One step of the radius comparison for a multiplicative norm:
-`‖(1 + t) ^ p - 1‖ < r_h` exactly when `‖t‖ < r_{h+1}`. -/
+$`\|(1 + t)^p - 1\| < r_h` exactly when $`\|t\| < r_{h+1}`. -/
 private theorem norm_one_add_pow_prime_sub_one_lt_iff {h : ℕ} {t : K} :
     ‖(1 + t) ^ p - 1‖ < amiceRadius p h ↔ ‖t‖ < amiceRadius p (h + 1) := by
   refine ⟨fun hs ↦ ?_, norm_one_add_pow_prime_sub_one_lt⟩
@@ -320,11 +338,12 @@ private theorem norm_one_add_pow_prime_sub_one_lt_iff {h : ℕ} {t : K} :
     rw [heq, ← amiceRadius_succ_pow] at hs
     exact lt_of_pow_lt_pow_left₀ p (amiceRadius_pos _).le hs
 
-/-- **The radius `r_h` through `(1 + t) ^ (p ^ h)`.** For a multiplicative ultrametric norm,
-`‖t‖ < r_h = p ^ (-1 / ((p - 1) pʰ))` exactly when `‖(1 + t) ^ (p ^ h) - 1‖ < r_0`, where
-`r_0 = p ^ (-1 / (p - 1))` is the radius of convergence of the `p`-adic exponential. Thus the
-analyticity criterion `TauCeti.AnalyticStage.exists_eval_eq_addChar_iff` for `χ_t` at level `h`
-says equivalently that `χ_t(pʰ) - 1` lies in the disc of convergence of the exponential. -/
+/-- *The radius $`r_h` through $`(1 + t)^{p^h}`.* For a multiplicative ultrametric norm,
+$`\|t\| < r_h = p^{-1 / ((p - 1) p^h)}` exactly when $`\|(1 + t)^{p^h} - 1\| < r_0`, where
+$`r_0 = p^{-1 / (p - 1)}` is the radius of convergence of the {lean}`p`-adic exponential. Thus the
+analyticity criterion {forward}`TauCeti.AnalyticStage.exists_eval_eq_addChar_iff` for $`\chi_t` at
+level {lean}`h` says equivalently that $`\chi_t(p^h) - 1` lies in the disc of convergence of the
+exponential. -/
 theorem norm_one_add_pow_sub_one_lt_iff {h : ℕ} {t : K} :
     ‖(1 + t) ^ p ^ h - 1‖ < amiceRadius p 0 ↔ ‖t‖ < amiceRadius p h := by
   induction h generalizing t with
@@ -333,8 +352,8 @@ theorem norm_one_add_pow_sub_one_lt_iff {h : ℕ} {t : K} :
     rw [pow_succ', pow_mul, ← add_sub_cancel 1 ((1 + t) ^ p), ih,
       norm_one_add_pow_prime_sub_one_lt_iff]
 
-/-- **The `pʰ`-th roots of unity lie in the disc of radius `r_h` about one.** For a multiplicative
-ultrametric norm, `η ^ pʰ = 1` implies `‖η - 1‖ < r_h`. -/
+/-- *The $`p^h`-th roots of unity lie in the disc of radius $`r_h` about one.* For a multiplicative
+ultrametric norm, $`\eta^{p^h} = 1` implies $`\|\eta - 1\| < r_h`. -/
 theorem norm_sub_one_lt_amiceRadius_of_pow_eq_one {h : ℕ} {η : K} (hη : η ^ p ^ h = 1) :
     ‖η - 1‖ < amiceRadius p h := by
   rw [← norm_one_add_pow_sub_one_lt_iff, add_sub_cancel, hη, sub_self, norm_zero]
@@ -342,8 +361,10 @@ theorem norm_sub_one_lt_amiceRadius_of_pow_eq_one {h : ℕ} {η : K} (hη : η ^
 
 end OneAddPow
 
-/-- **The powers of a `pʰ`-th root of unity lie in the open unit disc about one**, in an
-ultrametric normed field over `ℚ_p`: if `ζ ^ pʰ = 1`, then `‖ζ ^ j - 1‖ < 1` for every `j`. -/
+/-- *The powers of a $`p^h`-th root of unity lie in the open unit disc about one*, in an ultrametric
+normed field over $`\mathbb{Q}_p`: if $`\zeta^{p^h} = 1`, then $`\|\zeta^j - 1\| < 1` for every
+{lean}`j`.
+-/
 theorem norm_pow_sub_one_lt_one_of_pow_eq_one {K : Type*} [NormedField K] [Module ℚ_[p] K]
     [IsBoundedSMul ℚ_[p] K] [IsUltrametricDist K] {h : ℕ} {ζ : K} (hζ : ζ ^ p ^ h = 1) (j : ℕ) :
     ‖ζ ^ j - 1‖ < 1 := by
@@ -352,7 +373,7 @@ theorem norm_pow_sub_one_lt_one_of_pow_eq_one {K : Type*} [NormedField K] [Modul
     (amiceRadius_lt_one (p := p) h)
   rw [pow_right_comm, hζ, one_pow]
 
-/-! ### The expansion of a character on the discs of level `h` -/
+/-! ### The expansion of a character on the discs of level $`h` -/
 
 namespace AnalyticStage
 
@@ -360,17 +381,19 @@ variable {R : Type*} [NormedRing R] [Algebra ℤ_[p] R] [IsBoundedSMul ℤ_[p] R
   [IsBoundedSMul ℚ_[p] R] [IsUltrametricDist R] [CompleteSpace R]
 
 variable (p) in
-/-- **The expansion of the character `x ↦ (1 + t) ^ x` on the discs of level `h`**, for
-`‖t‖ < r_h`: the image under Amice's map of the Amice coordinates `tⁿ / ⌊n / pʰ⌋!`. -/
+/-- *The expansion of the character $`x \mapsto (1 + t)^x` on the discs of level {lean}`h`*, for
+$`\|t\| < r_h`: the image under Amice's map of the Amice coordinates
+$`t^n / \lfloor n / p^h\rfloor!`. -/
 noncomputable def addCharExpansion (h : ℕ) (t : R) (ht : ‖t‖ < amiceRadius p h) :
     AnalyticStage p h R :=
   amiceMap p h ℤ_[p] <| ZeroAtInftyContinuousMap.mkOfDiscrete (amiceCharCoeff p h t) <| by
     rw [Nat.cofinite_eq_atTop]
     exact tendsto_amiceCharCoeff ht
 
-/-- The coefficients of the expansion of `χ_t`: on the disc of `a`, the coefficient of `wᵏ` is the
-sum over `n` of the `k`-th coefficient of Amice's polynomial `amicePolynomial p h n a.val`, times
-the Amice coordinate `tⁿ / ⌊n / pʰ⌋!`. -/
+/-- The coefficients of the expansion of $`\chi_t`: on the disc of $`a`, the coefficient of $`w^k`
+is the sum over $`n` of the $`k`-th coefficient of Amice's polynomial
+{name}`TauCeti.amicePolynomial` applied to $`p`, $`h`, $`n` and a.val, times the Amice coordinate
+$`t^n / \lfloor n / p^h\rfloor!`. -/
 theorem addCharExpansion_apply {h : ℕ} {t : R} (ht : ‖t‖ < amiceRadius p h)
     (i : ZMod (p ^ h) × ℕ) :
     addCharExpansion p h t ht i =
@@ -379,9 +402,9 @@ theorem addCharExpansion_apply {h : ℕ} {t : R} (ht : ‖t‖ < amiceRadius p h
 
 variable (S : Type*) [Semiring S] [Module S R] [ContinuousConstSMul S R] [SMulCommClass ℤ_[p] S R]
 
-/-- **The character `χ_t` is analytic on the discs of level `h`** when `‖t‖ < r_h`: its expansion
-evaluates to `x ↦ (1 + t) ^ x`. (The hypothesis `hr`, needed to name the character, follows from
-`ht`.) -/
+/-- *The character $`\chi_t` is analytic on the discs of level {lean}`h`* when $`\|t\| < r_h`: its
+expansion evaluates to $`x \mapsto (1 + t)^x`. (The hypothesis {lean}`hr`, needed to name the
+character, follows from {lean}`ht`.) -/
 theorem eval_addCharExpansion {h : ℕ} {t : R} (ht : ‖t‖ < amiceRadius p h)
     (hr : Tendsto (t ^ ·) atTop (𝓝 0)) :
     ⇑(eval S (addCharExpansion p h t ht)) = PadicInt.addChar_of_value_at_one t hr := by
@@ -390,14 +413,14 @@ theorem eval_addCharExpansion {h : ℕ} {t : R} (ht : ‖t‖ < amiceRadius p h)
     (hasSum_amiceMap ℤ_[p] _).unique (hasSum_amiceMap S _), eval_amiceMap]
   simp only [ZeroAtInftyContinuousMap.coe_mkOfDiscrete, factorial_smul_amiceCharCoeff]
 
-/-- The expansion of `χ_t` has norm at most one. -/
+/-- The expansion of $`\chi_t` has norm at most one. -/
 theorem norm_addCharExpansion_le [NormOneClass R] {h : ℕ} {t : R}
     (ht : ‖t‖ < amiceRadius p h) : ‖addCharExpansion p h t ht‖ ≤ 1 :=
   (norm_amiceMap_le ℤ_[p] _).trans <| (ZeroAtInftyContinuousMap.norm_le zero_le_one).mpr fun n ↦ by
     simpa using norm_amiceCharCoeff_le_one ht.le n
 
-/-- The constant term of the expansion of `χ_t` on the disc of `a` is `χ_t(a)`, the value at its
-centre `a.val`. -/
+/-- The constant term of the expansion of $`\chi_t` on the disc of {lean}`a` is $`\chi_t(a)`, the
+value at its centre {lean}`a.val`. -/
 @[simp]
 theorem addCharExpansion_apply_zero {h : ℕ} {t : R} (ht : ‖t‖ < amiceRadius p h)
     (a : ZMod (p ^ h)) :
@@ -409,7 +432,8 @@ theorem addCharExpansion_apply_zero {h : ℕ} {t : R} (ht : ‖t‖ < amiceRadiu
       (tendsto_pow_atTop_nhds_zero_of_norm_lt_one (ht.trans (amiceRadius_lt_one h))),
     ← nsmul_one, AddChar.map_nsmul_eq_pow, PadicInt.addChar_of_value_at_one_def]
 
-/-- The expansion of `χ_t` has norm exactly one: its constant term on the disc of `0` is `1`. -/
+/-- The expansion of $`\chi_t` has norm exactly one: its constant term on the disc of $`0` is $`1`.
+-/
 @[simp]
 theorem norm_addCharExpansion [NormOneClass R] {h : ℕ} {t : R} (ht : ‖t‖ < amiceRadius p h) :
     ‖addCharExpansion p h t ht‖ = 1 :=
@@ -424,9 +448,9 @@ variable {K : Type*} [NormedRing K] [NormMulClass K] [NormOneClass K] [Algebra �
   [IsBoundedSMul ℤ_[p] K] [Module ℚ_[p] K] [NormSMulClass ℚ_[p] K] [IsUltrametricDist K]
   [CompleteSpace K]
 
-/-- **The expansion of `χ_t` has Gauss norm one on every disc.** For a multiplicative norm, on the
-disc of `a` the largest coefficient norm of the expansion is one, attained by the constant term
-`χ_t(a)`. -/
+/-- *The expansion of $`\chi_t` has Gauss norm one on every disc.* For a multiplicative norm, on the
+disc of {lean}`a` the largest coefficient norm of the expansion is one, attained by the constant
+term $`\chi_t(a)`. -/
 theorem isGreatest_norm_addCharExpansion {h : ℕ} {t : K} (ht : ‖t‖ < amiceRadius p h)
     (a : ZMod (p ^ h)) :
     IsGreatest (Set.range fun k ↦ ‖addCharExpansion p h t ht (a, k)‖) 1 := by
@@ -441,9 +465,9 @@ theorem isGreatest_norm_addCharExpansion {h : ℕ} {t : K} (ht : ‖t‖ < amice
 
 variable (S : Type*) [Semiring S] [Module S K] [ContinuousConstSMul S K] [SMulCommClass ℤ_[p] S K]
 
-/-- **The analyticity criterion for the character `χ_t`.** For a multiplicative norm, the
-character `x ↦ (1 + t) ^ x` is the evaluation of a coefficient vector in `LA_h(K)` exactly when
-`‖t‖ < r_h = p ^ (-1 / ((p - 1) pʰ))`. -/
+/-- *The analyticity criterion for the character $`\chi_t`.* For a multiplicative norm, the
+character $`x \mapsto (1 + t)^x` is the evaluation of a coefficient vector in
+$`\operatorname{LA}_h(K)` exactly when $`\|t\| < r_h = p^{-1 / ((p - 1) p^h)}`. -/
 theorem exists_eval_eq_addChar_iff {h : ℕ} {t : K} (hr : Tendsto (t ^ ·) atTop (𝓝 0)) :
     (∃ f : AnalyticStage p h K, ⇑(eval S f) = PadicInt.addChar_of_value_at_one t hr) ↔
       ‖t‖ < amiceRadius p h := by
@@ -452,10 +476,10 @@ theorem exists_eval_eq_addChar_iff {h : ℕ} {t : K} (hr : Tendsto (t ^ ·) atTo
   refine ((mem_range_eval_iff S).mp ⟨f, rfl⟩).congr fun n ↦ ?_
   rw [PadicInt.mahlerEquiv_eq_pow_of_coe_eq_addChar hr hf, amiceCharCoeff_def]
 
-/-- **Every continuous character of `ℤ_p` is analytic at some level**, when its values lie in a
-complete ultrametric normed `ℚ_p`-algebra with multiplicative norm, such as a complete normed field
-over `ℚ_p`: it is the evaluation of a coefficient vector of norm one in some analytic stage
-`LA_h(K)`. -/
+/-- *Every continuous character of $`\mathbb{Z}_p` is analytic at some level*, when its values lie
+in a complete ultrametric normed $`\mathbb{Q}_p`-algebra with multiplicative norm, such as a
+complete normed field over $`\mathbb{Q}_p`: it is the evaluation of a coefficient vector of norm one
+in some analytic stage $`\operatorname{LA}_h(K)`. -/
 theorem exists_eval_eq_addChar {κ : AddChar ℤ_[p] K} (hκ : Continuous κ) :
     ∃ h, ∃ f : AnalyticStage p h K, ‖f‖ = 1 ∧ ⇑(eval S f) = κ := by
   have hlim := AddChar.tendsto_eval_one_sub_pow hκ

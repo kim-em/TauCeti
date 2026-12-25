@@ -10,71 +10,90 @@ public import TauCeti.NumberTheory.Padics.Distribution.Dual
 public import TauCeti.NumberTheory.Padics.Distribution.StageConvolution
 public import TauCeti.NumberTheory.Padics.Distribution.Translation
 import TauCeti.NumberTheory.Padics.Measure.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Point masses and additive convolution of locally analytic distributions on `ℤ_p`
+# Point masses and additive convolution of locally analytic distributions on $`\mathbb{Z}_p`
 
-Let `K` be a complete nontrivially normed field with contractive `ℤ_p`-action. Using the
-two-variable addition re-expansion `TauCeti.AnalyticStage.comul` and the stage-level right
-convolution operator `TauCeti.LocallyAnalyticDistribution.convolveFunRightStage` (from
-`TauCeti.NumberTheory.Padics.Distribution.StageConvolution`), this file equips the space
-`TauCeti.LocallyAnalyticDistribution p K` with point masses and its genuine additive convolution
-`K`-algebra structure directly across the analytic stages:
+Let $`K` be a complete nontrivially normed field with contractive $`\mathbb{Z}_p`-action. Using the
+two-variable addition re-expansion {name}`TauCeti.AnalyticStage.comul` and the stage-level right
+convolution operator {name}`TauCeti.LocallyAnalyticDistribution.convolveFunRightStage` (from
+{module}`TauCeti.NumberTheory.Padics.Distribution.StageConvolution`), this file equips the space
+{name}`TauCeti.LocallyAnalyticDistribution` (for $`p` and $`K`) with point masses and its genuine
+additive convolution $`K`-algebra structure directly across the analytic stages:
 
-* `TauCeti.LocallyAnalyticDistribution.dirac`: the point-mass distribution `δ_x` at `x ∈ ℤ_p`,
-  evaluating locally analytic functions at `x`, with `stageSeminorm h (dirac x) = 1` at every
-  analytic level `h`;
-* `One (LocallyAnalyticDistribution p K)` and `Mul (LocallyAnalyticDistribution p K)`: the unit
-  `1 = dirac 0` and the additive convolution `μ * ν`, defined on each analytic stage `LA_h(K)` by
-  `(stage h μ) ∘ convolveFunRightStage (stage h ν)`, equivalently
-  `(stage h μ ⊗ stage h ν) ∘ comul`;
-* `TauCeti.LocallyAnalyticDistribution.stageSeminorm_mul_le`: submultiplicativity of every stage
-  seminorm, `stageSeminorm h (μ * ν) ≤ stageSeminorm h μ * stageSeminorm h ν`;
-* `CommRing (LocallyAnalyticDistribution p K)` and `Algebra K (LocallyAnalyticDistribution p K)`:
-  the commutative convolution `K`-algebra structure, proved from the counit, cocommutativity,
-  transition compatibility, and coassociativity of `comul` without appealing to the Amice
-  transform or assuming characteristic zero;
-* `TauCeti.LocallyAnalyticDistribution.convolveFunRight`: the right-handed convolution action of
-  distributions on locally analytic test functions, sending `f` to `x ↦ ν (y ↦ f (x + y))` and
-  satisfying `(μ * ν) f = μ (convolveFunRight ν f)`;
-* `TauCeti.LocallyAnalyticDistribution.ofMeasure_map_add_prodMk'` and
-  `TauCeti.LocallyAnalyticDistribution.ofMulMeasure`: compatibility of `ofMeasure` with native
-  additive measure convolution on `ℤ_p`, bundled as an injective `K`-algebra homomorphism
-  `D(Multiplicative ℤ_p, K) →ₐ[K] LocallyAnalyticDistribution p K`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.dirac`: the point-mass distribution $`\delta_x` at
+  $`x \in \mathbb{Z}_p`, evaluating locally analytic functions at $`x`, with
+  $`\operatorname{stageSeminorm}(h, \operatorname{dirac}(x)) = 1` at every analytic level $`h`;
+* the {name}`One` and {name}`Mul` instances on {name}`TauCeti.LocallyAnalyticDistribution` (for
+  $`p` and $`K`): the unit $`1 = \operatorname{dirac}(0)` and the additive convolution
+  $`\mu \cdot \nu`, defined on each analytic stage $`\operatorname{LA}_h(K)` by
+  $`(\operatorname{stage}(h, \mu)) \circ \operatorname{convolveFunRightStage}(\operatorname{stage}(h, \nu))`,
+  equivalently
+  $`(\operatorname{stage}(h, \mu) \otimes \operatorname{stage}(h, \nu)) \circ \operatorname{comul}`;
+* {forward}`TauCeti.LocallyAnalyticDistribution.stageSeminorm_mul_le`: submultiplicativity of every
+  stage seminorm,
+  $`\operatorname{stageSeminorm}(h, \mu \cdot \nu) \le \operatorname{stageSeminorm}(h, \mu) \cdot \operatorname{stageSeminorm}(h, \nu)`;
+* the {name}`CommRing` instance and the {name}`Algebra` instance over $`K` on
+  {name}`TauCeti.LocallyAnalyticDistribution` (for $`p` and $`K`): the commutative
+  convolution $`K`-algebra structure, proved from the counit, cocommutativity, transition
+  compatibility, and coassociativity of {name}`TauCeti.AnalyticStage.comul` without
+  appealing to the Amice transform or assuming characteristic zero;
+* {forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRight`: the right-handed convolution
+  action of distributions on locally analytic test functions, sending $`f` to
+  $`x \mapsto \nu (y \mapsto f (x + y))` and satisfying
+  $`(\mu \cdot \nu)(f) = \mu(\operatorname{convolveFunRight}(\nu, f))`;
+* {forward}`TauCeti.LocallyAnalyticDistribution.ofMeasure_map_add_prodMk'` and
+  {forward}`TauCeti.LocallyAnalyticDistribution.ofMulMeasure`: compatibility of
+  {name}`TauCeti.LocallyAnalyticDistribution.ofMeasure` with native additive measure convolution on
+  $`\mathbb{Z}_p`, bundled as an injective $`K`-algebra homomorphism from
+  $`D(\operatorname{Multiplicative}(\mathbb{Z}_p), K)` to
+  {name}`TauCeti.LocallyAnalyticDistribution` (for $`p` and $`K`).
 
 ## Main definitions
 
-* `TauCeti.LocallyAnalyticDistribution.dirac`: point-mass distribution at `x ∈ ℤ_p`.
-* `TauCeti.LocallyAnalyticDistribution.diracHom`: the monoid homomorphism
-  `Multiplicative ℤ_p →* LocallyAnalyticDistribution p K` sending `ofAdd x` to `dirac x`.
-* `TauCeti.LocallyAnalyticDistribution.convolveFunRight`: right convolution on `LA(ℤ_p, K)`.
-* `TauCeti.LocallyAnalyticDistribution.ofMulMeasure`: the convolution `K`-algebra embedding
-  `D(Multiplicative ℤ_p, K) →ₐ[K] LocallyAnalyticDistribution p K`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.dirac`: point-mass distribution at
+  $`x \in \mathbb{Z}_p`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.diracHom`: the monoid homomorphism from
+  $`\operatorname{Multiplicative}(\mathbb{Z}_p)` to {name}`TauCeti.LocallyAnalyticDistribution` (for
+  $`p` and $`K`) sending $`\operatorname{ofAdd}(x)` to $`\operatorname{dirac}(x)`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRight`: right convolution on
+  $`\operatorname{LA}(\mathbb{Z}_p, K)`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.ofMulMeasure`: the convolution $`K`-algebra
+  embedding from $`D(\operatorname{Multiplicative}(\mathbb{Z}_p), K)` to
+  {name}`TauCeti.LocallyAnalyticDistribution` (for $`p` and $`K`).
 
 ## Main results
 
-* `TauCeti.LocallyAnalyticDistribution.stageSeminorm_dirac`: every point mass has stage seminorm
-  `1` at every level.
-* `TauCeti.LocallyAnalyticDistribution.dirac_injective`: `dirac` is injective.
-* `TauCeti.LocallyAnalyticDistribution.stage_mul`: stage restriction of `μ * ν` is
-  `prodFunctional (stage h μ) (stage h ν) _ ∘L comul K`.
-* `TauCeti.LocallyAnalyticDistribution.stageSeminorm_mul_le`: stage seminorms are submultiplicative.
-* `TauCeti.LocallyAnalyticDistribution.dirac_add`: `dirac (x + y) = dirac x * dirac y`.
-* `TauCeti.LocallyAnalyticDistribution.coe_mul_apply`,
-  `TauCeti.LocallyAnalyticDistribution.eval_convolveFunRight_zero`,
-  `TauCeti.LocallyAnalyticDistribution.convolveFunRight_injective`,
-  `TauCeti.LocallyAnalyticDistribution.convolveFunRight_dirac`,
-  `TauCeti.LocallyAnalyticDistribution.convolveFunRight_mul`: evaluation, zero-evaluation recovery,
-  faithfulness, Dirac specialization, and module action for right convolution.
-* `TauCeti.LocallyAnalyticDistribution.ofMeasure_map_add_prodMk'`: `ofMeasure` intertwines
-  pushforward product-measure convolution along `+ : ℤ_p × ℤ_p → ℤ_p` with distribution
+* {forward}`TauCeti.LocallyAnalyticDistribution.stageSeminorm_dirac`: every point mass has stage
+  seminorm $`1` at every level.
+* {forward}`TauCeti.LocallyAnalyticDistribution.dirac_injective`:
+  {forward (full := TauCeti.LocallyAnalyticDistribution.dirac)}`dirac` is injective.
+* {forward}`TauCeti.LocallyAnalyticDistribution.stage_mul`: stage restriction of $`\mu \cdot \nu` is
+  $`\operatorname{prodFunctional}(\operatorname{stage}(h, \mu), \operatorname{stage}(h, \nu), \_) \circ \operatorname{comul}(K)`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.stageSeminorm_mul_le`: stage seminorms are
+  submultiplicative.
+* {forward}`TauCeti.LocallyAnalyticDistribution.dirac_add`:
+  $`\operatorname{dirac}(x + y) = \operatorname{dirac}(x) \cdot \operatorname{dirac}(y)`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.coe_mul_apply`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.eval_convolveFunRight_zero`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRight_injective`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRight_dirac`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRight_mul`: evaluation, zero-evaluation
+  recovery, faithfulness, Dirac specialization, and module action for right convolution.
+* {forward}`TauCeti.LocallyAnalyticDistribution.ofMeasure_map_add_prodMk'`:
+  {name}`TauCeti.LocallyAnalyticDistribution.ofMeasure` intertwines pushforward product-measure
+  convolution along $`+ : \mathbb{Z}_p \times \mathbb{Z}_p \to \mathbb{Z}_p` with distribution
   convolution.
-* `TauCeti.LocallyAnalyticDistribution.ofMulMeasure_injective`: `ofMulMeasure` is injective.
+* {forward}`TauCeti.LocallyAnalyticDistribution.ofMulMeasure_injective`:
+  {forward (full := TauCeti.LocallyAnalyticDistribution.ofMulMeasure)}`ofMulMeasure` is injective.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4 and §II.2.
-* P. Schneider and J. Teitelbaum, *p-adic Fourier theory*, Documenta Math. 6 (2001), 447–481.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4 and §II.2.
+* P. Schneider and J. Teitelbaum, _p-adic Fourier theory_, Documenta Math. 6 (2001), 447–481.
 -/
 
 public section
@@ -91,30 +110,32 @@ open AnalyticStage LocallyAnalytic
 
 /-! ### Point-mass distributions -/
 
-/-- **Point-mass locally analytic distribution** `δ_x` at `x ∈ ℤ_p`, induced by the Dirac measure
-at `x`. -/
+/-- *Point-mass locally analytic distribution* $`\delta_x` at $`x \in \mathbb{Z}_p`, induced by the
+Dirac measure at {lean}`x`. -/
 noncomputable def dirac (x : ℤ_[p]) : LocallyAnalyticDistribution p K :=
   ofMeasure (AbstractMeasure.dirac K x)
 
-/-- The image of a Dirac measure under `ofMeasure` is `dirac`. -/
+/-- The image of a Dirac measure under {name}`ofMeasure` is {name}`dirac`. -/
 @[simp]
 theorem ofMeasure_dirac (x : ℤ_[p]) :
     ofMeasure (p := p) (K := K) (AbstractMeasure.dirac K x) = dirac x :=
   (rfl)
 
-/-- `dirac x` evaluates a locally analytic function at `x`. -/
+/-- $`\operatorname{dirac}(x)` evaluates a locally analytic function at {lean}`x`. -/
 @[simp]
 theorem coe_dirac_apply (x : ℤ_[p]) (f : LocallyAnalytic p K K) :
     (dirac (K := K) x : Module.Dual K (LocallyAnalytic p K K)) f =
       LocallyAnalytic.eval K f x := by
   rw [dirac, coe_ofMeasure_apply, AbstractMeasure.dirac_apply]
 
-/-- On the analytic stage `LA_h(K)`, `dirac x` evaluates the series of `c` at `x`. -/
+/-- On the analytic stage $`\operatorname{LA}_h(K)`, $`\operatorname{dirac}(x)` evaluates the series
+of {lean}`c` at {lean}`x`. -/
 theorem stage_dirac_apply (h : ℕ) (x : ℤ_[p]) (c : AnalyticStage p h K) :
     stage h (dirac (K := K) x) c = AnalyticStage.eval K c x := by
   simp
 
-/-- On every analytic stage `LA_h(K)`, the point mass `dirac x` has operator norm `1`. -/
+/-- On every analytic stage $`\operatorname{LA}_h(K)`, the point mass $`\operatorname{dirac}(x)` has
+operator norm $`1`. -/
 @[simp]
 theorem norm_stage_dirac (h : ℕ) (x : ℤ_[p]) :
     ‖stage h (dirac (p := p) (K := K) x)‖ = 1 := by
@@ -131,7 +152,9 @@ theorem norm_stage_dirac (h : ℕ) (x : ℤ_[p]) :
     rw [hc_eval, hc_norm, norm_one, mul_one] at hle
     exact hle
 
-/-- Every point mass `dirac x` has stage seminorm equal to `1` at every analytic level `h`. -/
+/-- Every point mass $`\operatorname{dirac}(x)` has stage seminorm equal to $`1` at every analytic
+level {lean}`h`.
+-/
 theorem stageSeminorm_dirac (h : ℕ) (x : ℤ_[p]) :
     stageSeminorm h (dirac (p := p) (K := K) x) = 1 := by
   simp
@@ -144,8 +167,8 @@ theorem dirac_ne_zero (x : ℤ_[p]) : dirac (p := p) (K := K) x ≠ 0 := by
   rw [hx, map_zero] at h1
   exact zero_ne_one h1
 
-/-- Distinct points of `ℤ_p` define distinct point-mass distributions, separated by locally
-constant indicator functions of residue discs. -/
+/-- Distinct points of $`\mathbb{Z}_p` define distinct point-mass distributions, separated by
+locally constant indicator functions of residue discs. -/
 theorem dirac_injective : Function.Injective (dirac (p := p) (K := K)) := by
   intro x y hxy
   refine PadicInt.ext_of_toZModPow.mp fun h ↦ ?_
@@ -162,7 +185,7 @@ theorem dirac_inj {x y : ℤ_[p]} : dirac (p := p) (K := K) x = dirac y ↔ x = 
 
 /-! ### Stage-level right convolution specializations -/
 
-/-- For a distribution `ν`, the stage-level right convolution operators commute with adjacent
+/-- For a distribution {lean}`ν`, the stage-level right convolution operators commute with adjacent
 transitions. -/
 theorem convolveFunRightStage_stage_transition (ν : LocallyAnalyticDistribution p K) {h : ℕ}
     (c : AnalyticStage p h K) :
@@ -170,47 +193,51 @@ theorem convolveFunRightStage_stage_transition (ν : LocallyAnalyticDistribution
       transition K (convolveFunRightStage (stage h ν) c) := by
   rw [convolveFunRightStage_transition, stage_comp_transition]
 
-/-- For a distribution `ν`, the stage-level right convolution operators commute with multi-level
-transitions. -/
+/-- For a distribution {lean}`ν`, the stage-level right convolution operators commute with
+multi-level transitions. -/
 theorem convolveFunRightStage_stage_transitionLE (ν : LocallyAnalyticDistribution p K) {h k : ℕ}
     (hhk : h ≤ k) (c : AnalyticStage p h K) :
     convolveFunRightStage (stage k ν) (transitionLE K hhk c) =
       transitionLE K hhk (convolveFunRightStage (stage h ν) c) := by
   rw [convolveFunRightStage_transitionLE, stage_comp_transitionLE]
 
-/-- On the analytic stage `LA_h(K)`, `dirac x` is evaluation at `x`. -/
+/-- On the analytic stage $`\operatorname{LA}_h(K)`, $`\operatorname{dirac}(x)` is evaluation at
+{lean}`x`. -/
 theorem stage_dirac (h : ℕ) (x : ℤ_[p]) :
     stage h (dirac (p := p) (K := K) x) =
       (ContinuousMap.evalCLM K x).comp (AnalyticStage.eval K) := by
   ext c
   simp
 
-/-- Stage-level right convolution with a Dirac distribution at `x` is stage translation by `x`. -/
+/-- Stage-level right convolution with a Dirac distribution at {lean}`x` is stage translation by
+{lean}`x`. -/
 theorem convolveFunRightStage_stage_dirac (h : ℕ) (x : ℤ_[p]) :
     convolveFunRightStage (stage h (dirac (p := p) (K := K) x)) =
       (AnalyticStage.translate K x).toLinearIsometry.toContinuousLinearMap := by
   rw [stage_dirac, convolveFunRightStage_evalCLM_comp_eval]
 
-/-- Stage-level right convolution with a Dirac distribution at `x` is translation by `x`. -/
+/-- Stage-level right convolution with a Dirac distribution at {lean}`x` is translation by
+{lean}`x`. -/
 @[simp]
 theorem convolveFunRightStage_stage_dirac_apply (x : ℤ_[p]) {h : ℕ} (c : AnalyticStage p h K) :
     convolveFunRightStage (stage h (dirac x)) c = AnalyticStage.translate K x c := by
   simpa using DFunLike.congr_fun (convolveFunRightStage_stage_dirac h x) c
 
-/-! ### Stage-by-stage additive convolution and `CommRing` / `Algebra` structure -/
+/-! ### Stage-by-stage additive convolution and {name}`CommRing` / {name}`Algebra` structure -/
 
-/-- The convolution unit of `LocallyAnalyticDistribution p K` is the point mass `dirac 0`. -/
+/-- The convolution unit of {lean}`LocallyAnalyticDistribution p K` is the point mass
+{lean}`(dirac 0 : LocallyAnalyticDistribution p K)`. -/
 noncomputable instance : One (LocallyAnalyticDistribution p K) where
   one := dirac 0
 
-/-- The convolution unit `1` is the point mass at `0`. -/
+/-- The convolution unit $`1` is the point mass at $`0`. -/
 theorem one_def : (1 : LocallyAnalyticDistribution p K) = dirac 0 := (rfl)
 
-/-- The point mass at `0` is the convolution unit `1`. -/
+/-- The point mass at $`0` is the convolution unit $`1`. -/
 @[simp]
 theorem dirac_zero : dirac (p := p) (K := K) 0 = 1 := (rfl)
 
-/-- The convolution unit `1` evaluates a locally analytic function at `0`. -/
+/-- The convolution unit $`1` evaluates a locally analytic function at $`0`. -/
 @[simp]
 theorem coe_one_apply (f : LocallyAnalytic p K K) :
     ((1 : LocallyAnalyticDistribution p K) : Module.Dual K (LocallyAnalytic p K K)) f =
@@ -220,8 +247,9 @@ theorem coe_one_apply (f : LocallyAnalytic p K K) :
 instance : Nontrivial (LocallyAnalyticDistribution p K) :=
   nontrivial_of_ne 1 0 (dirac_ne_zero 0)
 
-/-- **Additive convolution of locally analytic distributions**, defined on each analytic stage
-`LA_h(K)` by composing `stage h μ` with `convolveFunRightStage (stage h ν)`. -/
+/-- *Additive convolution of locally analytic distributions*, defined on each analytic stage
+$`\operatorname{LA}_h(K)` by composing $`\operatorname{stage}(h, \mu)` with
+$`\operatorname{convolveFunRightStage}(\operatorname{stage}(h, \nu))`. -/
 noncomputable instance : Mul (LocallyAnalyticDistribution p K) where
   mul μ ν := stagesEquiv.symm
     ⟨fun h ↦ (stage h μ).comp (convolveFunRightStage (stage h ν)),
@@ -230,21 +258,22 @@ noncomputable instance : Mul (LocallyAnalyticDistribution p K) where
         simp only [ContinuousLinearMap.comp_apply, convolveFunRightStage_stage_transition]
         rw [← ContinuousLinearMap.comp_apply (stage (h + 1) μ), stage_comp_transition μ h]⟩
 
-/-- On the stage `LA_h(K)`, the convolution unit `1` evaluates the `(0, 0)`-coordinate. -/
+/-- On the stage $`\operatorname{LA}_h(K)`, the convolution unit $`1` evaluates the
+$`(0, 0)`-coordinate. -/
 @[simp]
 theorem stage_one (h : ℕ) :
     stage h (1 : LocallyAnalyticDistribution p K) = evalCLM K (0, 0) := by
   ext c
   rw [one_def, stage_dirac_apply, eval_apply_zero, evalCLM_apply]
 
-/-- Restricting the convolution `μ * ν` to stage `h` composes `stage h μ` with the stage-level
-right convolution operator of `stage h ν`. -/
+/-- Restricting the convolution $`\mu \cdot \nu` to stage {lean}`h` composes {lean}`stage h μ` with
+the stage-level right convolution operator of {lean}`stage h ν`. -/
 theorem stage_mul_eq_comp_convolveFunRightStage (h : ℕ) (μ ν : LocallyAnalyticDistribution p K) :
     stage h (μ * ν) = (stage h μ).comp (convolveFunRightStage (stage h ν)) :=
   stage_stagesEquiv_symm _ h
 
-/-- On the stage `LA_h(K)`, `μ * ν` is the two-variable product functional of `stage h μ` and
-`stage h ν` composed with `comul K`. -/
+/-- On the stage $`\operatorname{LA}_h(K)`, $`\mu \cdot \nu` is the two-variable product functional
+of {lean}`stage h μ` and {lean}`stage h ν` composed with $`\operatorname{comul}(K)`. -/
 theorem stage_mul (h : ℕ) (μ ν : LocallyAnalyticDistribution p K) :
     stage h (μ * ν) =
       (prodFunctional (stage h μ) (stage h ν)
@@ -254,7 +283,7 @@ theorem stage_mul (h : ℕ) (μ ν : LocallyAnalyticDistribution p K) :
     ContinuousLinearMap.comp_apply, prodFunctional_apply, curryEquiv_comul]
   exact congrArg (stage h μ) (by ext i; simp)
 
-/-- **Submultiplicativity of the stage seminorms** under additive convolution. -/
+/-- *Submultiplicativity of the stage seminorms* under additive convolution. -/
 theorem stageSeminorm_mul_le (h : ℕ) (μ ν : LocallyAnalyticDistribution p K) :
     stageSeminorm h (μ * ν) ≤ stageSeminorm h μ * stageSeminorm h ν := by
   rw [stageSeminorm_apply, stageSeminorm_apply, stageSeminorm_apply, stage_mul]
@@ -262,7 +291,7 @@ theorem stageSeminorm_mul_le (h : ℕ) (μ ν : LocallyAnalyticDistribution p K)
   rw [opNorm_prodFunctional]
   exact mul_le_of_le_one_right (by positivity) opNorm_comul_le_one
 
-/-- Every stage seminorm of the convolution unit `1` equals `1`. -/
+/-- Every stage seminorm of the convolution unit $`1` equals $`1`. -/
 theorem stageSeminorm_one (h : ℕ) :
     stageSeminorm h (1 : LocallyAnalyticDistribution p K) = 1 := by
   simp
@@ -296,7 +325,7 @@ noncomputable instance : Ring (LocallyAnalyticDistribution p K) where
       ContinuousLinearMap.comp_id]
 
 /-- Locally analytic distributions form a commutative ring under additive convolution, with unit
-`1 = dirac 0`. -/
+$`1 = \operatorname{dirac}(0)`. -/
 noncomputable instance : CommRing (LocallyAnalyticDistribution p K) where
   mul_comm μ ν := LocallyAnalyticDistribution.ext fun h ↦ ContinuousLinearMap.ext fun c ↦ by
     simp only [stage_mul, ContinuousLinearMap.comp_apply]
@@ -305,8 +334,8 @@ noncomputable instance : CommRing (LocallyAnalyticDistribution p K) where
       ((stage h μ).bound.imp fun _ hb ↦ hb.2)]
     simp
 
-/-- Locally analytic distributions form a commutative `K`-algebra under additive convolution, with
-scalar action inherited without diamond from the defining `Submodule K`. -/
+/-- Locally analytic distributions form a commutative {lean}`K`-algebra under additive convolution,
+with scalar action inherited without diamond from the defining {lean}`Submodule K`. -/
 noncomputable instance : Algebra K (LocallyAnalyticDistribution p K) :=
   have hsmul_mul (r : K) (μ ν : LocallyAnalyticDistribution p K) : (r • μ) * ν = r • (μ * ν) :=
     LocallyAnalyticDistribution.ext fun h ↦ ContinuousLinearMap.ext fun c ↦ by
@@ -321,8 +350,8 @@ example : (inferInstance : CommRing (LocallyAnalyticDistribution p K)).toAddComm
 example : (inferInstance : Algebra K (LocallyAnalyticDistribution p K)).toModule =
     Submodule.module (LocallyAnalyticDistribution p K) := rfl
 
-/-- A scalar distribution `algebraMap K _ a` evaluates a locally analytic function at `0`, scaled
-by `a`. -/
+/-- A scalar distribution {lean}`(algebraMap K _ a : LocallyAnalyticDistribution p K)` evaluates a
+locally analytic function at $`0`, scaled by {lean}`a`. -/
 @[simp]
 theorem coe_algebraMap_apply (a : K) (f : LocallyAnalytic p K K) :
     (algebraMap K (LocallyAnalyticDistribution p K) a :
@@ -330,18 +359,21 @@ theorem coe_algebraMap_apply (a : K) (f : LocallyAnalytic p K K) :
   rw [Algebra.algebraMap_eq_smul_one]
   simp
 
-/-- On the stage `LA_h(K)`, `algebraMap K _ a` is `a • evalCLM K (0, 0)`. -/
+/-- On the stage $`\operatorname{LA}_h(K)`,
+{lean}`(algebraMap K _ a : LocallyAnalyticDistribution p K)` is
+$`a \cdot \operatorname{evalCLM}(K, (0, 0))`. -/
 @[simp]
 theorem stage_algebraMap (h : ℕ) (a : K) :
     stage h (algebraMap K (LocallyAnalyticDistribution p K) a) = a • evalCLM K (0, 0) := by
   rw [Algebra.algebraMap_eq_smul_one, map_smul, stage_one]
 
-/-- Every stage seminorm of a scalar distribution `algebraMap K _ a` equals `‖a‖`. -/
+/-- Every stage seminorm of a scalar distribution
+{lean}`(algebraMap K _ a : LocallyAnalyticDistribution p K)` equals $`\|a\|`. -/
 theorem stageSeminorm_algebraMap (h : ℕ) (a : K) :
     stageSeminorm h (algebraMap K (LocallyAnalyticDistribution p K) a) = ‖a‖ := by
   rw [Algebra.algebraMap_eq_smul_one, map_smul_eq_mul, stageSeminorm_one, mul_one]
 
-/-- Convolution of point-mass distributions corresponds to addition in `ℤ_p`. -/
+/-- Convolution of point-mass distributions corresponds to addition in $`\mathbb{Z}_p`. -/
 theorem dirac_add (x y : ℤ_[p]) :
     dirac (p := p) (K := K) (x + y) = dirac x * dirac y := by
   refine LocallyAnalyticDistribution.ext fun h ↦ ContinuousLinearMap.ext fun c ↦ ?_
@@ -349,22 +381,25 @@ theorem dirac_add (x y : ℤ_[p]) :
     convolveFunRightStage_stage_dirac_apply, stage_dirac_apply, stage_dirac_apply,
     AnalyticStage.eval_translate, add_comm]
 
-/-- Point-mass distributions as a monoid homomorphism from `Multiplicative ℤ_p`. -/
+/-- Point-mass distributions as a monoid homomorphism from
+$`\operatorname{Multiplicative}(\mathbb{Z}_p)`. -/
 noncomputable def diracHom : Multiplicative ℤ_[p] →* LocallyAnalyticDistribution p K where
   toFun x := dirac x.toAdd
   map_one' := dirac_zero
   map_mul' x y := dirac_add x.toAdd y.toAdd
 
-/-- `diracHom` sends `x : Multiplicative ℤ_p` to `dirac x.toAdd`. -/
+/-- {name}`diracHom` sends $`x \in \operatorname{Multiplicative}(\mathbb{Z}_p)` to
+{lean}`(dirac x.toAdd : LocallyAnalyticDistribution p K)`. -/
 @[simp]
 theorem diracHom_apply (x : Multiplicative ℤ_[p]) :
     diracHom (p := p) (K := K) x = dirac x.toAdd := (rfl)
 
 /-! ### Comparison with native convolution of measures -/
 
-/-- **Compatibility of `ofMeasure` with additive convolution of measures on `ℤ_p`.** Pushing the
-product measure `μ.prodMk' ν` forward along `+ : ℤ_p × ℤ_p → ℤ_p` and viewing the result as a
-locally analytic distribution gives the stage-wise convolution `ofMeasure μ * ofMeasure ν`. -/
+/-- *Compatibility of {name}`ofMeasure` with additive convolution of measures on $`\mathbb{Z}_p`.*
+Pushing the product measure {lean}`μ.prodMk' ν` forward along
+$`+ : \mathbb{Z}_p \times \mathbb{Z}_p \to \mathbb{Z}_p` and viewing the result as a locally
+analytic distribution gives the stage-wise convolution {lean}`ofMeasure μ * ofMeasure ν`. -/
 theorem ofMeasure_map_add_prodMk' (μ ν : D(ℤ_[p], K)) :
     ofMeasure (p := p) (K := K)
         (AbstractMeasure.map ⟨fun q : ℤ_[p] × ℤ_[p] ↦ q.1 + q.2, continuous_add⟩ (μ.prodMk' ν)) =
@@ -379,9 +414,10 @@ theorem ofMeasure_map_add_prodMk' (μ ν : D(ℤ_[p], K)) :
   refine congrArg ν (ContinuousMap.ext fun y ↦ ?_)
   simp
 
-/-- **Embedding of multiplicative `ℤ_p`-measures as a `K`-algebra homomorphism.** Transports a
-measure on `Multiplicative ℤ_p` along `Homeomorph.ofAdd.symm` and views it as a locally analytic
-distribution on `ℤ_p`, intertwining Mathlib's measure convolution with distribution convolution. -/
+/-- *Embedding of multiplicative $`\mathbb{Z}_p`-measures as a {lean}`K`-algebra homomorphism.*
+Transports a measure on $`\operatorname{Multiplicative}(\mathbb{Z}_p)` along {name}`Homeomorph.symm`
+of {name}`Homeomorph.ofAdd` and views it as a locally analytic distribution on $`\mathbb{Z}_p`,
+intertwining Mathlib's measure convolution with distribution convolution. -/
 noncomputable def ofMulMeasure :
     D(Multiplicative ℤ_[p], K) →ₐ[K] LocallyAnalyticDistribution p K :=
   AlgHom.ofLinearMap
@@ -403,32 +439,36 @@ noncomputable def ofMulMeasure :
         simp [ContinuousMap.comp_apply, toAdd_mul]
       rw [hpush, ofMeasure_map_add_prodMk'])
 
-/-- `ofMulMeasure` applies `ofMeasure` after transporting along `Homeomorph.ofAdd.symm`. -/
+/-- {name}`ofMulMeasure` applies {name}`ofMeasure` after transporting along {name}`Homeomorph.symm`
+of {name}`Homeomorph.ofAdd`.
+-/
 theorem ofMulMeasure_apply (μ : D(Multiplicative ℤ_[p], K)) :
     ofMulMeasure (p := p) (K := K) μ =
       ofMeasure (AbstractMeasure.arrowCongrLeft Homeomorph.ofAdd.symm μ) :=
   (rfl)
 
-/-- Transporting an additive `ℤ_p`-measure along `Homeomorph.ofAdd` and applying `ofMulMeasure`
-recovers `ofMeasure`. -/
+/-- Transporting an additive $`\mathbb{Z}_p`-measure along {name}`Homeomorph.ofAdd` and applying
+{name}`ofMulMeasure` recovers {name}`ofMeasure`. -/
 @[simp]
 theorem ofMulMeasure_ofAdd (μ : D(ℤ_[p], K)) :
     ofMulMeasure (p := p) (K := K) (AbstractMeasure.arrowCongrLeft Homeomorph.ofAdd μ) =
       ofMeasure μ := by
   rw [ofMulMeasure_apply, ← AbstractMeasure.arrowCongrLeft_symm, LinearEquiv.symm_apply_apply]
 
-/-- `ofMulMeasure` sends the Dirac measure at `x : Multiplicative ℤ_p` to `dirac x.toAdd`. -/
+/-- {name}`ofMulMeasure` sends the Dirac measure at
+$`x \in \operatorname{Multiplicative}(\mathbb{Z}_p)` to
+{lean}`(dirac x.toAdd : LocallyAnalyticDistribution p K)`. -/
 @[simp]
 theorem ofMulMeasure_dirac (x : Multiplicative ℤ_[p]) :
     ofMulMeasure (p := p) (K := K) (AbstractMeasure.dirac K x) = dirac x.toAdd := by
   simp [ofMulMeasure_apply, AbstractMeasure.coe_arrowCongrLeft]
 
-/-- The `K`-algebra homomorphism `ofMulMeasure` is injective. -/
+/-- The {lean}`K`-algebra homomorphism {name}`ofMulMeasure` is injective. -/
 theorem ofMulMeasure_injective :
     Function.Injective (ofMulMeasure (p := p) (K := K)) :=
   ofMeasure_injective.comp (AbstractMeasure.arrowCongrLeft Homeomorph.ofAdd.symm).injective
 
-/-- Every stage seminorm of `ofMulMeasure μ` is bounded by the measure norm of `μ`. -/
+/-- Every stage seminorm of {lean}`ofMulMeasure μ` is bounded by the measure norm of {lean}`μ`. -/
 theorem stageSeminorm_ofMulMeasure_le (μ : D(Multiplicative ℤ_[p], K)) (h : ℕ) :
     stageSeminorm h (ofMulMeasure (p := p) (K := K) μ) ≤ ‖AbstractMeasure.toCLMEquiv μ‖ := by
   rw [ofMulMeasure_apply, AbstractMeasure.coe_arrowCongrLeft]
@@ -442,9 +482,9 @@ theorem convolveFunRightStage_stage_mul (μ ν : LocallyAnalyticDistribution p K
       (convolveFunRightStage (stage h μ)).comp (convolveFunRightStage (stage h ν)) := by
   rw [stage_mul_eq_comp_convolveFunRightStage, convolveFunRightStage_comp]
 
-/-- Right convolution of a locally analytic function with a distribution, as a `K`-algebra
-homomorphism into `Module.End K (LocallyAnalytic p K K)`, sending `ν` to
-`f ↦ (x ↦ ν (y ↦ f (x + y)))`. -/
+/-- Right convolution of a locally analytic function with a distribution, as a {lean}`K`-algebra
+homomorphism into {lean}`Module.End K (LocallyAnalytic p K K)`, sending $`\nu` to
+$`f \mapsto (x \mapsto \nu (y \mapsto f (x + y)))`. -/
 noncomputable def convolveFunRight :
     LocallyAnalyticDistribution p K →ₐ[K] Module.End K (LocallyAnalytic p K K) :=
   AlgHom.ofLinearMap
@@ -462,7 +502,7 @@ noncomputable def convolveFunRight :
     (fun μ ν ↦ Module.DirectLimit.hom_ext fun h ↦ LinearMap.ext fun c ↦ by
       simp [convolveFunRightStage_stage_mul])
 
-/-- Right convolution restricts to `convolveFunRightStage (stage h ν)` on stage `h`. -/
+/-- Right convolution restricts to {lean}`convolveFunRightStage (stage h ν)` on stage {lean}`h`. -/
 @[simp]
 theorem convolveFunRight_ofStage (ν : LocallyAnalyticDistribution p K) (h : ℕ)
     (c : AnalyticStage p h K) :
@@ -470,7 +510,8 @@ theorem convolveFunRight_ofStage (ν : LocallyAnalyticDistribution p K) (h : ℕ
       ofStage K h (convolveFunRightStage (stage h ν) c) := by
   simp [convolveFunRight, ofStage_def]
 
-/-- Evaluating `convolveFunRight ν f` at `x` applies `ν` to the translate of `f` by `x`. -/
+/-- Evaluating {lean}`convolveFunRight ν f` at {lean}`x` applies {lean}`ν` to the translate of
+{lean}`f` by {lean}`x`. -/
 @[simp]
 theorem eval_convolveFunRight (ν : LocallyAnalyticDistribution p K) (f : LocallyAnalytic p K K)
     (x : ℤ_[p]) :
@@ -480,14 +521,14 @@ theorem eval_convolveFunRight (ν : LocallyAnalyticDistribution p K) (f : Locall
   rw [← ofStage_def, convolveFunRight_ofStage, eval_ofStage, eval_convolveFunRightStage,
     LocallyAnalytic.translate_ofStage, stage_apply]
 
-/-- Evaluating `convolveFunRight ν f` at `0` recovers `ν f`. -/
+/-- Evaluating {lean}`convolveFunRight ν f` at $`0` recovers $`\nu f`. -/
 theorem eval_convolveFunRight_zero (ν : LocallyAnalyticDistribution p K)
     (f : LocallyAnalytic p K K) :
     LocallyAnalytic.eval K (convolveFunRight ν f) 0 =
       (ν : Module.Dual K (LocallyAnalytic p K K)) f := by
   simp
 
-/-- The right convolution action `convolveFunRight` is injective. -/
+/-- The right convolution action {name}`convolveFunRight` is injective. -/
 theorem convolveFunRight_injective :
     Function.Injective (convolveFunRight (p := p) (K := K)) := by
   intro μ ν hμν
@@ -495,7 +536,7 @@ theorem convolveFunRight_injective :
   simpa only [eval_convolveFunRight_zero] using
     congrArg (fun T ↦ LocallyAnalytic.eval K (T f) 0) hμν
 
-/-- Right convolution with a Dirac distribution at `x` is translation by `x`. -/
+/-- Right convolution with a Dirac distribution at {lean}`x` is translation by {lean}`x`. -/
 @[simp]
 theorem convolveFunRight_dirac (x : ℤ_[p]) (f : LocallyAnalytic p K K) :
     convolveFunRight (dirac x) f = LocallyAnalytic.translate K x f := by
@@ -503,12 +544,13 @@ theorem convolveFunRight_dirac (x : ℤ_[p]) (f : LocallyAnalytic p K K) :
   rw [← ofStage_def, convolveFunRight_ofStage, convolveFunRightStage_stage_dirac_apply,
     LocallyAnalytic.translate_ofStage]
 
-/-- Right convolution with `1` is the identity on locally analytic functions. -/
+/-- Right convolution with $`1` is the identity on locally analytic functions. -/
 theorem convolveFunRight_one (f : LocallyAnalytic p K K) :
     convolveFunRight (1 : LocallyAnalyticDistribution p K) f = f := by
   simp
 
-/-- Applying the convolution `μ * ν` to `f` applies `μ` to `convolveFunRight ν f`. -/
+/-- Applying the convolution $`\mu \cdot \nu` to {lean}`f` applies {lean}`μ` to
+{lean}`convolveFunRight ν f`. -/
 @[simp]
 theorem coe_mul_apply (μ ν : LocallyAnalyticDistribution p K) (f : LocallyAnalytic p K K) :
     ((μ * ν : LocallyAnalyticDistribution p K) : Module.Dual K (LocallyAnalytic p K K)) f =
@@ -517,8 +559,8 @@ theorem coe_mul_apply (μ ν : LocallyAnalyticDistribution p K) (f : LocallyAnal
   rw [← ofStage_def, convolveFunRight_ofStage, ← stage_apply, ← stage_apply,
     stage_mul_eq_comp_convolveFunRightStage, ContinuousLinearMap.comp_apply]
 
-/-- Right convolution turns `LocallyAnalytic p K K` into a module action of the convolution
-algebra: `convolveFunRight (μ * ν) = convolveFunRight μ ∘ convolveFunRight ν`. -/
+/-- Right convolution turns {lean}`LocallyAnalytic p K K` into a module action of the convolution
+algebra: {lean}`convolveFunRight (μ * ν) = convolveFunRight μ ∘ convolveFunRight ν`. -/
 theorem convolveFunRight_mul (μ ν : LocallyAnalyticDistribution p K) (f : LocallyAnalytic p K K) :
     convolveFunRight (μ * ν) f = convolveFunRight μ (convolveFunRight ν f) := by
   rw [map_mul, mul_apply_eq_comp]

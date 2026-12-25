@@ -15,43 +15,46 @@ import Mathlib.RingTheory.Flat.Localization
 import TauCeti.NumberTheory.Padics.GroupAlgebra.Reduction
 import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.OfModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Invariants of projective `p`-adic group-algebra modules
+# Invariants of projective $`p`-adic group-algebra modules
 
-Let `X` be an integral representation of a finite group and let `Y` be a projective modular
-representation obtained from `X` by reduction modulo `p`. Taking invariants commutes with this
-reduction: every invariant of `Y` has an invariant lift, and an invariant vector of `X` that is
-divisible by `p` in `X` is already divisible by `p` inside `X^G`. Consequently
+Let $`X` be an integral representation of a finite group and let $`Y` be a projective modular
+representation obtained from $`X` by reduction modulo $`p`. Taking invariants commutes with this
+reduction: every invariant of $`Y` has an invariant lift, and an invariant vector of $`X` that is
+divisible by $`p` in $`X` is already divisible by $`p` inside $`X^G`. Consequently
 
 ```
 #Y^G = p ^ rank_{ℤ_p}(X^G).
 ```
 
 This is the numerical bridge between modular Hom spaces and the ordinary characters of their
-projective `ℤ_p[G]`-lifts. The latter determine `rank(X^G)` by the character-average formula.
-Together these facts are the fixed-point calculation in Swan's rational detection theorem for
-projective integral representations.
+projective $`\mathbb{Z}_p[G]`-lifts. The latter determine $`\operatorname{rank}(X^G)` by the
+character-average formula. Together these facts are the fixed-point calculation in Swan's rational
+detection theorem for projective integral representations.
 
 ## Main results
 
-* `Representation.finrank_invariants_baseChange_ratPadic`: extending scalars from `ℤ_p` to
-  `ℚ_p` preserves the rank of the invariant submodule.
-* `Representation.natCard_invariants_eq_pow_finrank_of_reduction`: the invariant count
+* {forward}`Representation.finrank_invariants_baseChange_ratPadic`: extending scalars from
+  $`\mathbb{Z}_p` to $`\mathbb{Q}_p` preserves the rank of the invariant submodule.
+* {forward}`Representation.natCard_invariants_eq_pow_finrank_of_reduction`: the invariant count
   above, for an arbitrary equivariant semilinear reduction map with the expected kernel. The
-  cardinality of the reduction of a finite free `ℤ_p`-module is
-  `TauCeti.natCard_quotient_padicInt_smul_top`.
-* `Representation.natCard_invariants_eq_pow_finrank_of_bijective`: the same count when
-  the projective modular representation is identified with the reduction of a `ℤ_p[G]`-module.
-* `Representation.natCard_invariants_eq_of_trace_eq`: two such reductions of finitely generated
-  projective `ℤ_p`-modules with the same character have equally many invariants.
+  cardinality of the reduction of a finite free $`\mathbb{Z}_p`-module is
+  {name}`TauCeti.natCard_quotient_padicInt_smul_top`.
+* {forward}`Representation.natCard_invariants_eq_pow_finrank_of_bijective`: the same count when the
+  projective modular representation is identified with the reduction of a $`\mathbb{Z}_p[G]`-module.
+* {forward}`Representation.natCard_invariants_eq_of_trace_eq`: two such reductions of finitely
+  generated projective $`\mathbb{Z}_p`-modules with the same character have equally many invariants.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   Proposition (5.6.10).
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §15–16.
-* R. G. Swan, *Induced representations and projective modules*, Ann. of Math. 71 (1960).
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §15–16.
+* R. G. Swan, _Induced representations and projective modules_, Ann. of Math. 71 (1960).
 -/
 
 public section
@@ -69,9 +72,9 @@ variable {V : Type v} [AddCommGroup V] [Module ℤ_[p] V] [Module.Finite ℤ_[p]
   [Module.IsTorsionFree ℤ_[p] V]
 variable {W : Type w} [AddCommGroup W] [Module (ZMod p) W]
 
-/-- Extending a finite torsion-free `ℤ_p`-representation to `ℚ_p` preserves the rank of its
-invariant submodule. This is the rational counterpart to invariant lifting modulo `p`: it lets
-the integral invariant count be read from the rationalized representation. -/
+/-- Extending a finite torsion-free $`\mathbb{Z}_p`-representation to $`\mathbb{Q}_p` preserves the
+rank of its invariant submodule. This is the rational counterpart to invariant lifting modulo
+{lean}`p`: it lets the integral invariant count be read from the rationalized representation. -/
 theorem finrank_invariants_baseChange_ratPadic (ρ : Representation ℤ_[p] G V) :
     Module.finrank ℚ_[p] (Representation.baseChange ℚ_[p] ρ).invariants =
       Module.finrank ℤ_[p] ρ.invariants := by
@@ -82,13 +85,14 @@ theorem finrank_invariants_baseChange_ratPadic (ρ : Representation ℤ_[p] G V)
     (_root_.Representation.invariantsBaseChangeEquiv (A := ℚ_[p]) ρ)).symm.trans
       Module.finrank_baseChange
 
-/-- **Invariant vectors commute numerically with projective reduction modulo `p`.** Let `ρ` be
-an integral representation and `σ` a projective modular representation. Suppose that the
-equivariant semilinear surjection `f : V → W` has kernel `pV`. Then
-`#(σ^G) = p ^ rank_{ℤ_p}(ρ^G)`.
+/-- *Invariant vectors commute numerically with projective reduction modulo {lean}`p`.* Let
+{lean}`ρ` be an integral representation and {lean}`σ` a projective modular representation. Suppose
+that the equivariant semilinear surjection $`f : V \to W` has kernel $`pV`. Then
+$`\#(\sigma^G) = p^{\operatorname{rank}_{\mathbb{Z}_p}(\rho^G)}`.
 
-More precisely, `f` restricts to a surjection `ρ^G → σ^G` with kernel `p ρ^G`, so `σ^G` is the
-reduction modulo `p` of the finite free `ℤ_p`-module `ρ^G`. -/
+More precisely, {lean}`f` restricts to a surjection $`\rho^G \to \sigma^G` with kernel $`p \rho^G`,
+so $`\sigma^G` is the reduction modulo {lean}`p` of the finite free $`\mathbb{Z}_p`-module
+$`\rho^G`. -/
 theorem natCard_invariants_eq_pow_finrank_of_reduction
     (ρ : Representation ℤ_[p] G V) (σ : Representation (ZMod p) G W)
     [Module.Projective (MonoidAlgebra (ZMod p) G) σ.asModule]
@@ -153,8 +157,10 @@ open TauCeti TauCeti.Representation
 
 namespace Representation
 
-/-- **Invariant counts of projective lifts.** If a projective `𝔽_p[G]`-representation `η` is the
-reduction of a `ℤ_p[G]`-module `X`, then `#η^G = p ^ rank (X^G)`. -/
+/-- *Invariant counts of projective lifts.* If a projective $`\mathbb{F}_p[G]`-representation
+{lean}`η` is the reduction of a $`\mathbb{Z}_p[G]`-module {lean}`X`, then
+$`\#\eta^G = p^{\operatorname{rank}(X^G)}`.
+-/
 theorem natCard_invariants_eq_pow_finrank_of_bijective
     (p : ℕ) [Fact p.Prime] {G : Type*} [Group G] [Finite G] {W : Type*} [AddCommGroup W]
     [Module (ZMod p) W] (η : _root_.Representation (ZMod p) G W)
@@ -180,9 +186,9 @@ theorem natCard_invariants_eq_pow_finrank_of_bijective
     (compPadicReductionMk_ofModule' p G f) (compPadicReductionMk_eq_zero_iff p G f hf.1)
 
 
-/-- **Invariant counts from characters.** Projective `𝔽_p[G]`-representations that are the
-reductions of `ℤ_p[G]`-lattices with the same characters have equally many invariants: both
-counts are `p` to the rank of the invariants of the lattice, which is the average of the
+/-- *Invariant counts from characters.* Projective $`\mathbb{F}_p[G]`-representations that are the
+reductions of $`\mathbb{Z}_p[G]`-lattices with the same characters have equally many invariants:
+both counts are {lean}`p` to the rank of the invariants of the lattice, which is the average of the
 character. -/
 theorem natCard_invariants_eq_of_trace_eq (p : ℕ) [Fact p.Prime] {G : Type u} [Group G]
     [Finite G] {W₁ W₂ : Type*} [AddCommGroup W₁] [Module (ZMod p) W₁] [AddCommGroup W₂]

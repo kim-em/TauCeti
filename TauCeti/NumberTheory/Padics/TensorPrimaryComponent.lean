@@ -16,48 +16,55 @@ import TauCeti.Algebra.Group.Primary.Basic
 import TauCeti.NumberTheory.Padics.Module
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scalar extension to `ℤ_p` of a group of finite exponent
+# Scalar extension to $`\mathbb{Z}_p` of a group of finite exponent
 
-Let `A` be an abelian group killed by some positive integer, for instance a finite abelian group,
-and let `p` be a prime. Extending scalars from `ℤ` to `ℤ_p` keeps exactly the `p`-primary
-component of `A`: the map `x ↦ 1 ⊗ x` restricts to an additive equivalence
+Let $`A` be an abelian group killed by some positive integer, for instance a finite abelian group,
+and let $`p` be a prime. Extending scalars from $`\mathbb{Z}` to $`\mathbb{Z}_p` keeps exactly the
+$`p`-primary component of $`A`: the map $`x \mapsto 1 \otimes x` restricts to an additive
+equivalence
 
-```text
+```
 A[p^∞] ≃ ℤ_p ⊗[ℤ] A.
 ```
 
-Write the exponent of `A` as `p ^ N * m` with `p ∤ m`. An integer `m` prime to `p` is a unit of
-`ℤ_p`, so `a ⊗ y = 0` whenever `m • y = 0`, and the prime-to-`p` part of `A` dies in the tensor
-product. On the `p`-primary part, which is killed by `p ^ N`, a `p`-adic scalar acts through its
-truncation modulo `p ^ N`. The inverse uses an integer `c` with `c ≡ 1 (mod p ^ N)` and `m ∣ c`,
-so that `x ↦ c • x` is the projection of `A` onto its `p`-primary component.
+Write the exponent of $`A` as $`p^N \cdot m` with $`p \nmid m`. An integer $`m` prime to $`p` is a
+unit of $`\mathbb{Z}_p`, so $`a \otimes y = 0` whenever $`m \cdot y = 0`, and the prime-to-$`p` part
+of $`A` dies in the tensor product. On the $`p`-primary part, which is killed by $`p^N`, a $`p`-adic
+scalar acts through its truncation modulo $`p^N`. The inverse uses an integer $`c` with
+$`c \equiv 1 (\operatorname{mod}(p)^N)` and $`m \mid c`, so that $`x \mapsto c \cdot x` is the
+projection of $`A` onto its $`p`-primary component.
 
-This is how the discriminant group of a lattice over `ℤ` is compared with the discriminant group
-of its localization at `p`.
+This is how the discriminant group of a lattice over $`\mathbb{Z}` is compared with the discriminant
+group of its localization at $`p`.
 
 ## Main declarations
 
-* `TauCeti.AddCommGroup.primaryComponentEquivPadicIntTensor`: the `p`-primary component of a
-  group of finite exponent is additively equivalent to its scalar extension to `ℤ_p`.
-* `TauCeti.AddCommGroup.primaryComponentEquivPadicIntTensor_apply`: the equivalence is
-  `x ↦ 1 ⊗ x`.
-* `TauCeti.AddCommGroup.padicIntTensorEquivPrimaryComponent`: the inverse as a linear
+* {forward}`TauCeti.AddCommGroup.primaryComponentEquivPadicIntTensor`: the $`p`-primary component of
+  a group of finite exponent is additively equivalent to its scalar extension to $`\mathbb{Z}_p`.
+* {forward}`TauCeti.AddCommGroup.primaryComponentEquivPadicIntTensor_apply`: the equivalence is
+  $`x \mapsto 1 \otimes x`.
+* {forward}`TauCeti.AddCommGroup.padicIntTensorEquivPrimaryComponent`: the inverse as a linear
   equivalence for groups of finite exponent, natural in the group. In multiplicative notation,
-  the underlying element of the image of `1 ⊗ x` is `TauCeti.pPart p x`.
-* `AddMonoidHom.primaryComponent`: the induced linear map on primary components.
-* `TauCeti.AddCommGroup.tmul_eq_zero_of_nsmul_eq_zero`: an element killed by an integer prime to
-  `p` vanishes in `ℤ_p ⊗[ℤ] A`.
-* `TauCeti.AddCommGroup.tmul_eq_one_tmul_appr`: on an element killed by `p ^ N`, a `p`-adic
-  scalar acts through its truncation modulo `p ^ N`.
+  the underlying element of the image of $`1 \otimes x` is the $`p`-part
+  {name}`TauCeti.pPart` of $`x`.
+* {forward}`AddMonoidHom.primaryComponent`: the induced linear map on primary components.
+* {forward}`TauCeti.AddCommGroup.tmul_eq_zero_of_nsmul_eq_zero`: an element killed by an integer
+  prime to $`p` vanishes in $`\mathbb{Z}_p \otimes_{\mathbb{Z}} A`.
+* {forward}`TauCeti.AddCommGroup.tmul_eq_one_tmul_appr`: on an element killed by $`p^N`, a $`p`-adic
+  scalar acts through its truncation modulo $`p^N`.
 
-This is the case of finite `ℤ`-modules of the comparison `Â ⊗ M ≅ M̂` between scalar extension
-to a completion and completion, since the `p`-adic completion of `A` is its `p`-primary component.
+This is the case of finite $`\mathbb{Z}`-modules of the comparison
+$`\hat{A} \otimes M \cong \hat{M}` between scalar extension to a completion and completion, since
+the $`p`-adic completion of $`A` is its $`p`-primary component.
 
 ## References
 
-* M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Proposition 10.13.
+* M. F. Atiyah and I. G. Macdonald, _Introduction to Commutative Algebra_, Proposition 10.13.
 -/
 
 public section
@@ -68,8 +75,8 @@ namespace TauCeti.AddCommGroup
 
 variable {p : ℕ} [hp : Fact p.Prime] {A : Type*} [AddCommGroup A]
 
-/-- The decomposition data of an exponent: `p ^ N * m` with `p ∤ m`, and an integer `c` that is
-`1` modulo `p ^ N` and divisible by `m`. -/
+/-- The decomposition data of an exponent: $`p^N \cdot m` with $`p \nmid m`, and an integer $`c`
+that is $`1` modulo $`p^N` and divisible by $`m`. -/
 private theorem exists_idempotent_data (hA : AddMonoid.ExponentExists A) :
     ∃ (N m : ℕ) (c : ℤ), ¬p ∣ m ∧ (∀ x : A, (p ^ N * m) • x = 0) ∧
       ((p : ℤ) ^ N ∣ c - 1) ∧ (m : ℤ) ∣ c := by
@@ -83,8 +90,8 @@ private theorem exists_idempotent_data (hA : AddMonoid.ExponentExists A) :
     dvd_mul_left _ _⟩
   linear_combination huv
 
-/-- An element killed by a natural number prime to `p` vanishes after scalar extension to
-`ℤ_p`, because that number is a unit of `ℤ_p`. -/
+/-- An element killed by a natural number prime to {lean}`p` vanishes after scalar extension to
+$`\mathbb{Z}_p`, because that number is a unit of $`\mathbb{Z}_p`. -/
 theorem tmul_eq_zero_of_nsmul_eq_zero {m : ℕ} (hm : ¬p ∣ m) {y : A} (hy : m • y = 0)
     (a : ℤ_[p]) : a ⊗ₜ[ℤ] y = 0 := by
   obtain ⟨u, hu⟩ := PadicInt.isUnit_natCast_iff.mpr hm
@@ -92,8 +99,8 @@ theorem tmul_eq_zero_of_nsmul_eq_zero {m : ℕ} (hm : ¬p ∣ m) {y : A} (hy : m
     rw [zsmul_eq_mul, Int.cast_natCast, ← hu, mul_left_comm, Units.mul_inv, mul_one]
   rw [ha, smul_tmul, natCast_zsmul, hy, tmul_zero]
 
-/-- On an element killed by `p ^ N`, a `p`-adic scalar acts through its truncation modulo
-`p ^ N`. -/
+/-- On an element killed by $`p^N`, a {lean}`p`-adic scalar acts through its truncation modulo
+$`p^N`. -/
 theorem tmul_eq_one_tmul_appr {N : ℕ} {y : A} (hy : ((p : ℤ) ^ N) • y = 0) (a : ℤ_[p]) :
     a ⊗ₜ[ℤ] y = 1 ⊗ₜ[ℤ] ((a.appr N : ℤ) • y) := by
   obtain ⟨t, ht⟩ := PadicInt.dvd_sub_appr a N
@@ -106,14 +113,15 @@ theorem tmul_eq_one_tmul_appr {N : ℕ} {y : A} (hy : ((p : ℤ) ^ N) • y = 0)
 
 section IdempotentData
 
-/-! Throughout, `A` is killed by `p ^ N * m` with `p ∤ m`, and `c` is `1` modulo `p ^ N` and
-divisible by `m`, so that `x ↦ c • x` projects `A` onto its `p`-primary component. -/
+/-! Throughout, $`A` is killed by $`p^N \cdot m` with $`p \nmid m`, and $`c` is $`1` modulo $`p^N`
+and divisible by $`m`, so that $`x \mapsto c \cdot x` projects $`A` onto its $`p`-primary component.
+-/
 
 variable {N m : ℕ} {c : ℤ} (hA : ∀ x : A, (p ^ N * m) • x = 0) (hmc : (m : ℤ) ∣ c)
 include hA hmc
 
 omit hp in
-/-- `(k * c) • x = 0` whenever `p ^ N ∣ k`. -/
+/-- $`(k \cdot c) \cdot x = 0` whenever $`p^N \mid k`. -/
 private theorem mul_zsmul_eq_zero {k : ℤ} (hk : (p : ℤ) ^ N ∣ k) (x : A) : (k * c) • x = 0 := by
   obtain ⟨j, rfl⟩ := hk
   obtain ⟨l, rfl⟩ := hmc
@@ -123,13 +131,14 @@ private theorem mul_zsmul_eq_zero {k : ℤ} (hk : (p : ℤ) ^ N ∣ k) (x : A) :
   rw [hk, mul_zsmul, natCast_zsmul, hA, zsmul_zero]
 
 omit hp in
-/-- `c • x` is killed by `p ^ N`. -/
+/-- $`c \cdot x` is killed by $`p^N`. -/
 private theorem pow_zsmul_zsmul_eq_zero (x : A) : ((p : ℤ) ^ N) • c • x = 0 := by
   rw [smul_smul]
   exact mul_zsmul_eq_zero hA hmc dvd_rfl x
 
-/-- The left inverse `a ⊗ x ↦ (appr a N * c) • x` of `x ↦ 1 ⊗ x` on the `p`-primary
-component. -/
+/-- The left inverse
+$`a \otimes x \mapsto (\operatorname{appr}(a, N) \cdot c) \cdot x` of $`x \mapsto 1 \otimes x`
+on the {lean}`p`-primary component. -/
 private noncomputable def tensorRetraction : ℤ_[p] ⊗[ℤ] A →+ A :=
   liftAddHom
     { toFun := fun a ↦ zsmulAddGroupHom ((a.appr N : ℤ) * c)
@@ -155,7 +164,7 @@ private theorem tensorRetraction_tmul (a : ℤ_[p]) (x : A) :
 variable (hm : ¬p ∣ m) (hc : (p : ℤ) ^ N ∣ c - 1)
 include hm hc
 
-/-- The retraction recovers every `p`-primary element from `1 ⊗ x`. -/
+/-- The retraction recovers every {lean}`p`-primary element from $`1 \otimes x`. -/
 private theorem tensorRetraction_one_tmul {x : A} (hx : x ∈ AddCommGroup.primaryComponent A p) :
     tensorRetraction hA hmc ((1 : ℤ_[p]) ⊗ₜ x) = x := by
   have hpow : ((p : ℤ) ^ N) • x = 0 := by
@@ -173,7 +182,8 @@ private theorem tensorRetraction_one_tmul {x : A} (hx : x ∈ AddCommGroup.prima
   nth_rw 2 [← one_zsmul x]
   exact hcong (by exact_mod_cast (Nat.mod_modEq 1 (p ^ N)).dvd)
 
-/-- Every element of `ℤ_p ⊗[ℤ] A` is `1 ⊗ x` for a `p`-primary `x`. -/
+/-- Every element of $`\mathbb{Z}_p \otimes_{\mathbb{Z}} A` is $`1 \otimes x` for a
+{lean}`p`-primary $`x`. -/
 private theorem exists_mem_primaryComponent_one_tmul_eq (t : ℤ_[p] ⊗[ℤ] A) :
     ∃ x ∈ AddCommGroup.primaryComponent A p, (1 : ℤ_[p]) ⊗ₜ[ℤ] x = t := by
   induction t using TensorProduct.inductionOn with
@@ -199,9 +209,9 @@ private theorem exists_mem_primaryComponent_one_tmul_eq (t : ℤ_[p] ⊗[ℤ] A)
 end IdempotentData
 
 variable (p A) in
-/-- **The `p`-primary component is the scalar extension to `ℤ_p`.** For an abelian group `A` of
-finite exponent, `x ↦ 1 ⊗ x` is an additive equivalence from the `p`-primary component of `A`
-onto `ℤ_p ⊗[ℤ] A`. -/
+/-- *The {lean}`p`-primary component is the scalar extension to $`\mathbb{Z}_p`.* For an abelian
+group {lean}`A` of finite exponent, $`x \mapsto 1 \otimes x` is an additive equivalence from the
+{lean}`p`-primary component of {lean}`A` onto $`\mathbb{Z}_p \otimes_{\mathbb{Z}} A`. -/
 noncomputable def primaryComponentEquivPadicIntTensor (hA : AddMonoid.ExponentExists A) :
     AddCommGroup.primaryComponent A p ≃+ ℤ_[p] ⊗[ℤ] A :=
   AddEquiv.ofBijective
@@ -215,7 +225,8 @@ noncomputable def primaryComponentEquivPadicIntTensor (hA : AddMonoid.ExponentEx
     · obtain ⟨x, hx, rfl⟩ := exists_mem_primaryComponent_one_tmul_eq hA hmc hm hc t
       exact ⟨⟨x, hx⟩, rfl⟩
 
-/-- The equivalence `A[p^∞] ≃ ℤ_p ⊗[ℤ] A` is `x ↦ 1 ⊗ x`. -/
+/-- The equivalence $`A[p^{\infty}] \simeq \mathbb{Z}_p \otimes_{\mathbb{Z}} A` is
+$`x \mapsto 1 \otimes x`. -/
 @[simp]
 theorem primaryComponentEquivPadicIntTensor_apply (hA : AddMonoid.ExponentExists A)
     (x : AddCommGroup.primaryComponent A p) :
@@ -230,7 +241,7 @@ end TauCeti.AddCommGroup
 
 The module structure is transported along the additive comparison. The reduction formula
 identifies this action intrinsically on each element, independently of the exponent used.
-This is the scalar extension used for ideal class groups in R. Sharifi, *Iwasawa Theory*,
+This is the scalar extension used for ideal class groups in R. Sharifi, _Iwasawa Theory_,
 §§1.3 and 2.8.
 -/
 
@@ -250,8 +261,8 @@ instance instModulePadicIntPrimaryComponent : Module ℤ_[p] (primaryComponent A
   (primaryComponentEquivPadicIntTensor p A
     (AddMonoid.exponent_ne_zero.mp (NeZero.ne _))).module ℤ_[p]
 
-/-- On a primary element killed by `p ^ n`, a scalar acts in the ambient group through
-its reduction modulo `p ^ n`. Any annihilating power gives the same result. -/
+/-- On a primary element killed by $`p^n`, a scalar acts in the ambient group through
+its reduction modulo $`p^n`. Any annihilating power gives the same result. -/
 theorem _root_.PadicInt.coe_smul_primaryComponent (a : ℤ_[p]) {x : primaryComponent A p} {n : ℕ}
     (hx : p ^ n • (x : A) = 0) :
     ↑(a • x) = (PadicInt.toZModPow n a).val • (x : A) := by
@@ -261,7 +272,7 @@ theorem _root_.PadicInt.coe_smul_primaryComponent (a : ℤ_[p]) {x : primaryComp
 
 variable (p A) in
 /-- Scalar extension to the p-adic integers is linearly equivalent to the primary component.
-The inverse is the inclusion followed by `x ↦ 1 ⊗ x`. -/
+The inverse is the inclusion followed by $`x \mapsto 1 \otimes x`. -/
 def padicIntTensorEquivPrimaryComponent :
     ℤ_[p] ⊗[ℤ] A ≃ₗ[ℤ_[p]] primaryComponent A p :=
   ((primaryComponentEquivPadicIntTensor p A
@@ -302,7 +313,7 @@ local instance : NeZero (AddMonoid.exponent (Additive G)) := by
   infer_instance
 
 /-- The tensor projection selects exactly the p-part in the finite-order decomposition
-`x = pFreePart p x * pPart p x`. -/
+{lean}`x = pFreePart p x * pPart p x`. -/
 @[simp]
 theorem coe_primaryComponentProj_ofMul (x : G) :
     (primaryComponentProj p (Additive G) (Additive.ofMul x) : Additive G) =

@@ -7,55 +7,61 @@ module
 
 public import TauCeti.NumberTheory.Padics.Distribution.Amice.Isometry
 public import TauCeti.NumberTheory.Padics.Distribution.Amice.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic stages in Mahler coordinates
 
-Let `E` be a complete ultrametric normed `ℤ_p`-module with contractive action, and put
-`m_h(n) = ⌊n / pʰ⌋!`. By Amice's theorem (`TauCeti.AnalyticStage.amiceEquiv`) every coefficient
-vector `c` in the analytic stage `LA_h(E)` is `∑ₙ e_{h,n} • dₙ` for a unique null sequence `d`
-with `‖c‖ = supₙ ‖dₙ‖`, where `e_{h,n}(x) = m_h(n) (x choose n)`. Evaluating, the function
-defined by `c` has Mahler coefficients
+Let $`E` be a complete ultrametric normed $`\mathbb{Z}_p`-module with contractive action, and put
+$`m_h(n) = \lfloor n / p^h\rfloor!`. By Amice's theorem ({name}`TauCeti.AnalyticStage.amiceEquiv`)
+every coefficient vector $`c` in the analytic stage $`\operatorname{LA}_h(E)` is
+$`\sum_n e_{h,n} \cdot d_n` for a unique null sequence $`d` with $`\|c\| = \sup_n \|d_n\|`, where
+$`e_{h,n}(x) = m_h(n) \binom{x}{n}`. Evaluating, the function defined by $`c` has Mahler
+coefficients
 
-`aₙ = m_h(n) • dₙ`   (`TauCeti.AnalyticStage.mahlerEquiv_eval`),
+$`a_n = m_h(n) \cdot d_n`   ({forward}`TauCeti.AnalyticStage.mahlerEquiv_eval`),
 
-so evaluation followed by Mahler's isometry `PadicInt.mahlerEquiv` is diagonal in Amice
-coordinates. No torsion-freeness of `E` is needed for this.
+so evaluation followed by Mahler's isometry {name}`PadicInt.mahlerEquiv` is diagonal in Amice
+coordinates. No torsion-freeness of $`E` is needed for this.
 
-When `E` is moreover a `ℚ_p`-module, the factorials can be inverted, and the Amice coordinates are
-recovered from the Mahler coefficients as `dₙ = m_h(n)⁻¹ • aₙ`. This describes the functions in the
-image of `LA_h(E)` and their norms entirely in terms of Mahler coefficients: a continuous function
-`f : ℤ_p → E` with Mahler coefficients `aₙ` is analytic on the discs of level `h` exactly when
-`m_h(n)⁻¹ • aₙ → 0`, that is, `‖aₙ‖ / ‖m_h(n)‖ → 0` when the norm is compatible with the
-`ℚ_p`-action. The vector representing it then has norm `supₙ ‖aₙ‖ / ‖m_h(n)‖`.
+When $`E` is moreover a $`\mathbb{Q}_p`-module, the factorials can be inverted, and the Amice
+coordinates are recovered from the Mahler coefficients as $`d_n = m_h(n)^{-1} \cdot a_n`. This
+describes the functions in the image of $`\operatorname{LA}_h(E)` and their norms entirely in terms
+of Mahler coefficients: a continuous function $`f : \mathbb{Z}_p \to E` with Mahler coefficients
+$`a_n` is analytic on the discs of level $`h` exactly when $`m_h(n)^{-1} \cdot a_n \to 0`, that is,
+$`\|a_n\| / \|m_h(n)\| \to 0` when the norm is compatible with the $`\mathbb{Q}_p`-action. The
+vector representing it then has norm $`\sup_n \|a_n\| / \|m_h(n)\|`.
 
-Comparing the weights `‖m_h(n)‖` with the powers of the radii
-`r_h = p ^ (-1 / ((p - 1) pʰ))`, which increase to `1`, gives Amice's characterisation of
-locally analytic functions: `f` is analytic on the discs of some level exactly when its Mahler
-coefficients decay exponentially, `‖aₙ‖ ≤ C ρⁿ` for some `C` and `0 ≤ ρ < 1`. The forward
-direction holds for every `E`: at level `h` the Mahler coefficients are bounded by
-`p ‖c‖ r_{h+1}ⁿ`.
+Comparing the weights $`\|m_h(n)\|` with the powers of the radii $`r_h = p^{-1 / ((p - 1) p^h)}`,
+which increase to $`1`, gives Amice's characterisation of locally analytic functions: $`f` is
+analytic on the discs of some level exactly when its Mahler coefficients decay exponentially,
+$`\|a_n\| \le C \rho^n` for some $`C` and $`0 \le \rho < 1`. The forward direction holds for every
+$`E`: at level $`h` the Mahler coefficients are bounded by $`p \|c\| r_{h+1}^n`.
 
 ## Main results
 
-* `TauCeti.AnalyticStage.mahlerEquiv_eval`: the Mahler coefficients of an evaluated coefficient
-  vector are `⌊n / pʰ⌋!` times its Amice coordinates.
-* `TauCeti.AnalyticStage.norm_mahlerEquiv_eval_le`: the Mahler coefficients of an evaluated
-  coefficient vector at level `h` are bounded by `p ‖c‖ r_{h+1}ⁿ`.
-* `TauCeti.AnalyticStage.amiceEquiv_symm_apply`: over `ℚ_p`, the Amice coordinates are the Mahler
-  coefficients divided by `⌊n / pʰ⌋!`.
-* `TauCeti.AnalyticStage.mem_range_eval_iff`,
-  `TauCeti.AnalyticStage.mem_range_eval_iff_tendsto_norm_div`: a continuous function is analytic on
-  the discs of level `h` exactly when its Mahler coefficients divided by `⌊n / pʰ⌋!` tend to zero.
-* `TauCeti.AnalyticStage.norm_eq_iSup_norm_mahlerEquiv_div`: the norm of a coefficient vector is
-  `supₙ ‖aₙ‖ / ‖⌊n / pʰ⌋!‖`, where `aₙ` are the Mahler coefficients of its evaluation.
-* `TauCeti.AnalyticStage.exists_mem_range_eval_iff`: a continuous function is analytic at some level
-  exactly when its Mahler coefficients decay exponentially.
+* {forward}`TauCeti.AnalyticStage.mahlerEquiv_eval`: the Mahler coefficients of an evaluated
+  coefficient vector are $`\lfloor n / p^h\rfloor!` times its Amice coordinates.
+* {forward}`TauCeti.AnalyticStage.norm_mahlerEquiv_eval_le`: the Mahler coefficients of an evaluated
+  coefficient vector at level $`h` are bounded by $`p \|c\| r_{h+1}^n`.
+* {forward}`TauCeti.AnalyticStage.amiceEquiv_symm_apply`: over $`\mathbb{Q}_p`, the Amice
+  coordinates are the Mahler coefficients divided by $`\lfloor n / p^h\rfloor!`.
+* {forward}`TauCeti.AnalyticStage.mem_range_eval_iff`,
+  {forward}`TauCeti.AnalyticStage.mem_range_eval_iff_tendsto_norm_div`: a continuous function is
+  analytic on the discs of level $`h` exactly when its Mahler coefficients divided by
+  $`\lfloor n / p^h\rfloor!` tend to zero.
+* {forward}`TauCeti.AnalyticStage.norm_eq_iSup_norm_mahlerEquiv_div`: the norm of a coefficient
+  vector is $`\sup_n \|a_n\| / \|\lfloor n / p^h\rfloor!\|`, where $`a_n` are the Mahler
+  coefficients of its evaluation.
+* {forward}`TauCeti.AnalyticStage.exists_mem_range_eval_iff`: a continuous function is analytic at
+  some level exactly when its Mahler coefficients decay exponentially.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964), 117–180.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964), 117–180.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
 -/
 
 public section
@@ -77,8 +83,8 @@ section Diagonal
 
 variable {h : ℕ}
 
-/-- The Mahler coefficients of the evaluation of Amice's series `∑ₙ e_{h,n} • cₙ` are
-`⌊n / pʰ⌋! • cₙ`. -/
+/-- The Mahler coefficients of the evaluation of Amice's series $`\sum_n e_{h,n} \cdot c_n` are
+$`\lfloor n / p^h\rfloor! \cdot c_n`. -/
 @[simp]
 theorem mahlerEquiv_eval_amiceMap (c : C₀(ℕ, E)) (n : ℕ) :
     mahlerEquiv E (eval S (amiceMap p h S c)) n = (n / p ^ h)! • c n := by
@@ -90,15 +96,16 @@ theorem mahlerEquiv_eval_amiceMap (c : C₀(ℕ, E)) (n : ℕ) :
   rw [eval_amiceMap, mahlerEquiv_apply]
   exact fwdDiff_mahlerSeries hc n
 
-/-- **Evaluation is diagonal in Amice and Mahler coordinates.** The `n`-th Mahler coefficient of
-the function defined by `c ∈ LA_h(E)` is `⌊n / pʰ⌋!` times the `n`-th Amice coordinate of `c`. -/
+/-- *Evaluation is diagonal in Amice and Mahler coordinates.* The {lean}`n`-th Mahler coefficient of
+the function defined by $`c \in \operatorname{LA}_h(E)` is $`\lfloor n / p^h\rfloor!` times the
+{lean}`n`-th Amice coordinate of {lean}`c`. -/
 theorem mahlerEquiv_eval (c : AnalyticStage p h E) (n : ℕ) :
     mahlerEquiv E (eval S c) n = (n / p ^ h)! • (amiceEquiv p h S).symm c n := by
   conv_lhs => rw [← (amiceEquiv p h S).apply_symm_apply c, amiceEquiv_apply]
   exact mahlerEquiv_eval_amiceMap S _ n
 
-/-- At level `h`, the Mahler coefficients of the function defined by `c ∈ LA_h(E)` are bounded by
-`p ‖c‖ r_{h+1}ⁿ`. -/
+/-- At level {lean}`h`, the Mahler coefficients of the function defined by
+$`c \in \operatorname{LA}_h(E)` are bounded by $`p \|c\| r_{h+1}^n`. -/
 theorem norm_mahlerEquiv_eval_le (c : AnalyticStage p h E) (n : ℕ) :
     ‖mahlerEquiv E (eval S c) n‖ ≤ p * ‖c‖ * amiceRadius p (h + 1) ^ n := by
   rw [mahlerEquiv_eval, ← Nat.cast_smul_eq_nsmul ℤ_[p], mul_right_comm]
@@ -110,22 +117,22 @@ theorem norm_mahlerEquiv_eval_le (c : AnalyticStage p h E) (n : ℕ) :
 
 end Diagonal
 
-/-! ### Coefficients in a `ℚ_p`-module -/
+/-! ### Coefficients in a $`\mathbb{Q}_p`-module -/
 
 section Rational
 
 variable {h : ℕ} [Module ℚ_[p] E]
 
-/-- Over `ℚ_p`, the Amice coordinates of `c ∈ LA_h(E)` are the Mahler coefficients of its
-evaluation divided by `⌊n / pʰ⌋!`. -/
+/-- Over $`\mathbb{Q}_p`, the Amice coordinates of $`c \in \operatorname{LA}_h(E)` are the Mahler
+coefficients of its evaluation divided by $`\lfloor n / p^h\rfloor!`. -/
 theorem amiceEquiv_symm_apply (c : AnalyticStage p h E) (n : ℕ) :
     (amiceEquiv p h S).symm c n = ((n / p ^ h)! : ℚ_[p])⁻¹ • mahlerEquiv E (eval S c) n := by
   rw [mahlerEquiv_eval, ← Nat.cast_smul_eq_nsmul ℚ_[p], smul_smul,
     inv_mul_cancel₀ (by exact_mod_cast factorial_ne_zero _), one_smul]
 
-/-- **The Mahler-coefficient criterion for analyticity.** A continuous function `f : ℤ_p → E` with
-Mahler coefficients `aₙ` is the evaluation of a coefficient vector in `LA_h(E)` exactly when
-`⌊n / pʰ⌋!⁻¹ • aₙ → 0`. -/
+/-- *The Mahler-coefficient criterion for analyticity.* A continuous function
+$`f : \mathbb{Z}_p \to E` with Mahler coefficients $`a_n` is the evaluation of a coefficient vector
+in $`\operatorname{LA}_h(E)` exactly when $`\lfloor n / p^h\rfloor!^{-1} \cdot a_n \to 0`. -/
 theorem mem_range_eval_iff {f : C(ℤ_[p], E)} :
     f ∈ Set.range (eval (p := p) (h := h) S) ↔
       Tendsto (fun n ↦ ((n / p ^ h)! : ℚ_[p])⁻¹ • mahlerEquiv E f n) atTop (𝓝 0) := by
@@ -143,17 +150,18 @@ theorem mem_range_eval_iff {f : C(ℤ_[p], E)} :
 
 variable [NormSMulClass ℚ_[p] E]
 
-/-- **The Mahler-coefficient criterion for analyticity**, with norms: a continuous function
-`f : ℤ_p → E` with Mahler coefficients `aₙ` is the evaluation of a coefficient vector in `LA_h(E)`
-exactly when `‖aₙ‖ / ‖⌊n / pʰ⌋!‖ → 0`. -/
+/-- *The Mahler-coefficient criterion for analyticity*, with norms: a continuous function
+$`f : \mathbb{Z}_p \to E` with Mahler coefficients $`a_n` is the evaluation of a coefficient vector
+in $`\operatorname{LA}_h(E)` exactly when $`\|a_n\| / \|\lfloor n / p^h\rfloor!\| \to 0`. -/
 theorem mem_range_eval_iff_tendsto_norm_div {f : C(ℤ_[p], E)} :
     f ∈ Set.range (eval (p := p) (h := h) S) ↔
       Tendsto (fun n ↦ ‖mahlerEquiv E f n‖ / ‖((n / p ^ h)! : ℚ_[p])‖) atTop (𝓝 0) := by
   rw [mem_range_eval_iff, tendsto_zero_iff_norm_tendsto_zero]
   simp only [norm_smul, norm_inv, div_eq_inv_mul]
 
-/-- **The norm of an analytic stage in Mahler coordinates.** The norm of `c ∈ LA_h(E)` is
-`supₙ ‖aₙ‖ / ‖⌊n / pʰ⌋!‖`, where `aₙ` are the Mahler coefficients of the function it defines. -/
+/-- *The norm of an analytic stage in Mahler coordinates.* The norm of
+$`c \in \operatorname{LA}_h(E)` is $`\sup_n \|a_n\| / \|\lfloor n / p^h\rfloor!\|`, where $`a_n` are
+the Mahler coefficients of the function it defines. -/
 theorem norm_eq_iSup_norm_mahlerEquiv_div (c : AnalyticStage p h E) :
     ‖c‖ = ⨆ n, ‖mahlerEquiv E (eval S c) n‖ / ‖((n / p ^ h)! : ℚ_[p])‖ := by
   rw [← (amiceEquiv p h S).symm.norm_map, ZeroAtInftyContinuousMap.norm_eq_iSup_norm]
@@ -167,9 +175,10 @@ section Decay
 
 variable [Module ℚ_[p] E] [IsBoundedSMul ℚ_[p] E]
 
-/-- **Amice's characterisation of locally analytic functions.** A continuous function
-`f : ℤ_p → E` is analytic on the discs of some level `h` exactly when its Mahler coefficients decay
-exponentially: `‖aₙ‖ ≤ C ρⁿ` for some `C` and some `0 ≤ ρ < 1`. -/
+/-- *Amice's characterisation of locally analytic functions.* A continuous function
+$`f : \mathbb{Z}_p \to E` is analytic on the discs of some level $`h` exactly when its Mahler
+coefficients decay exponentially: $`\|a_n\| \le C \rho^n` for some $`C` and some $`0 \le \rho < 1`.
+-/
 theorem exists_mem_range_eval_iff {f : C(ℤ_[p], E)} :
     (∃ h, f ∈ Set.range (eval (p := p) (h := h) S)) ↔
       ∃ C ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ n, ‖mahlerEquiv E f n‖ ≤ C * ρ ^ n := by

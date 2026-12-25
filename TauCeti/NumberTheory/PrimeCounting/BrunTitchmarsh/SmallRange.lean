@@ -10,32 +10,36 @@ public import Mathlib.Data.Nat.Totient
 import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Data.Int.CardIntervalMod
 import TauCeti.Data.Nat.Totient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Brun–Titchmarsh inequality with constant `2` for intervals of length at most `25k`
+# The Brun–Titchmarsh inequality with constant $`2` for intervals of length at most $`25k`
 
-Montgomery and Vaughan's form of the Brun–Titchmarsh inequality says that for real `x`, `y` and
-a modulus `k ≥ 1` with `y > k`, the interval `(x, x + y]` contains at most
-`2y / (φ(k) log(y / k))` primes `p ≡ l (mod k)`. Their proof, by the weighted large sieve, needs
-`y / k` to be large. This file proves the inequality when `k < y ≤ 25k` by counting alone, with no
-coprimality condition on `l` and `k`.
+Montgomery and Vaughan's form of the Brun–Titchmarsh inequality says that for real $`x`, $`y` and a
+modulus $`k \ge 1` with $`y > k`, the interval $`(x, x + y]` contains at most
+$`2y / (\varphi(k) \log(y / k))` primes $`p \equiv l(\operatorname{mod}(k))`. Their proof, by the
+weighted large sieve, needs $`y / k` to be large. This file proves the inequality when
+$`k < y \le 25k` by counting alone, with no coprimality condition on $`l` and $`k`.
 
-Put `t = y / k`, so that `1 < t ≤ 25`. The class of `l` meets the integers of `(x, x + y]` in
-fewer than `t + 1` points. When `k` is even, `φ(k) ≤ k / 2`, so the right side is at least
-`4t / log t`, which exceeds `t + 1`. When `k` is odd, every prime of the class other than `2` lies
-in a single class modulo `2k`, which has fewer than `t / 2 + 1` points in the interval, and
-the right side is at least `2t / log t ≥ t / 2 + 2`. Both comparisons reduce to
-`(t + 4) log t ≤ 4t` for `1 ≤ t ≤ 25`, which follows from the tangent bounds
-`log t ≤ log c + t / c - 1` at `c = 4, 8, 16, 32`.
+Put $`t = y / k`, so that $`1 < t \le 25`. The class of $`l` meets the integers of $`(x, x + y]` in
+fewer than $`t + 1` points. When $`k` is even, $`\varphi(k) \le k / 2`, so the right side is at
+least $`4t / \log t`, which exceeds $`t + 1`. When $`k` is odd, every prime of the class other than
+$`2` lies in a single class modulo $`2k`, which has fewer than $`t / 2 + 1` points in the interval,
+and the right side is at least $`2t / \log t \ge t / 2 + 2`. Both comparisons reduce to
+$`(t + 4) \log t \le 4t` for $`1 \le t \le 25`, which follows from the tangent bounds
+$`\log t \le \log c + t / c - 1` at $`c = 4, 8, 16, 32`.
 
 ## Main results
 
-* `TauCeti.card_Ioc_filter_prime_modEq_le_two_mul_div_totient_mul_log`: for `k < y ≤ 25k`, the
-  number of primes `p ≡ l (mod k)` in `(⌊x⌋₊, ⌊x + y⌋₊]` is at most `2y / (φ(k) log(y / k))`.
+* {forward}`TauCeti.card_Ioc_filter_prime_modEq_le_two_mul_div_totient_mul_log`: for
+  $`k < y \le 25k`, the number of primes $`p \equiv l(\operatorname{mod}(k))` in
+  $`(\lfloor x\rfloor_+, \lfloor x + y\rfloor_+]` is at most $`2y / (\varphi(k) \log(y / k))`.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *The large sieve*, Mathematika **20** (1973), 119–134,
+* H. L. Montgomery and R. C. Vaughan, _The large sieve_, Mathematika *20* (1973), 119–134,
   Theorem 2.
 -/
 
@@ -46,7 +50,8 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- `(t + 4) log t ≤ 4t` for `1 ≤ t ≤ 25`, from the tangent bounds of `log` at `4, 8, 16, 32`. -/
+/-- $`(t + 4) \log t \le 4t` for $`1 \le t \le 25`, from the tangent bounds of {name}`log` at
+$`4, 8, 16, 32`. -/
 private theorem add_four_mul_log_le {t : ℝ} (h1 : 1 ≤ t) (h25 : t ≤ 25) :
     (t + 4) * log t ≤ 4 * t := by
   have hl := Real.log_two_lt_d9
@@ -73,8 +78,9 @@ private theorem add_four_mul_log_le {t : ℝ} (h1 : 1 ≤ t) (h25 : t ≤ 25) :
     push_cast at this
     nlinarith [mul_nonneg (sub_nonneg.2 h16) (sub_nonneg.2 h25)]
 
-/-- For odd `k`, the primes of one class modulo `k` in `(⌊x⌋₊, ⌊x + y⌋₊]` number fewer than
-`y / (2k) + 2`: apart from `2`, they lie in a single class modulo `2k`. -/
+/-- For odd {lean}`k`, the primes of one class modulo {lean}`k` in
+$`(\lfloor x\rfloor_+, \lfloor x + y\rfloor_+]` number fewer than $`y / (2k) + 2`: apart from $`2`,
+they lie in a single class modulo $`2k`. -/
 private theorem card_filter_prime_modEq_lt_of_odd (x : ℝ) {y : ℝ} (hy : 0 ≤ y) {k : ℕ}
     (hk : Odd k) (l : ℕ) :
     (#{p ∈ Ioc ⌊x⌋₊ ⌊x + y⌋₊ | p.Prime ∧ p ≡ l [MOD k]} : ℝ) < y / k / 2 + 2 := by
@@ -94,11 +100,12 @@ private theorem card_filter_prime_modEq_lt_of_odd (x : ℝ) {y : ℝ} (hy : 0 �
   have hsplit : y / (2 * k) = y / k / 2 := by rw [div_div, mul_comm]
   linarith
 
-/-- **The Brun–Titchmarsh inequality with constant `2` for `k < y ≤ 25k`.** For real `x` and
-natural numbers `k`, `l` with `k < y ≤ 25k`, the number of primes `p ≡ l (mod k)` in
-`(⌊x⌋₊, ⌊x + y⌋₊]`, that is, in the real interval `(x, x + y]` when `x ≥ 0`, is at most
-`2y / (φ(k) log(y / k))`. Montgomery and Vaughan's inequality asserts this bound for every
-`y > k` when `k` and `l` are coprime; on this range it holds without coprimality. -/
+/-- *The Brun–Titchmarsh inequality with constant $`2` for $`k < y \le 25k`.* For real {lean}`x` and
+natural numbers {lean}`k`, {lean}`l` with $`k < y \le 25k`, the number of primes
+$`p \equiv l(\operatorname{mod}(k))` in $`(\lfloor x\rfloor_+, \lfloor x + y\rfloor_+]`, that is, in
+the real interval $`(x, x + y]` when $`x \ge 0`, is at most $`2y / (\varphi(k) \log(y / k))`.
+Montgomery and Vaughan's inequality asserts this bound for every $`y > k` when {lean}`k` and
+{lean}`l` are coprime; on this range it holds without coprimality. -/
 theorem card_Ioc_filter_prime_modEq_le_two_mul_div_totient_mul_log {x y : ℝ} {k l : ℕ}
     (hky : (k : ℝ) < y) (hyk : y ≤ 25 * k) :
     (#{p ∈ Ioc ⌊x⌋₊ ⌊x + y⌋₊ | p.Prime ∧ p ≡ l [MOD k]} : ℝ) ≤

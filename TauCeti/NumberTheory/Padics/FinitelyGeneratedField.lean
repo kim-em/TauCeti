@@ -14,6 +14,8 @@ import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 import TauCeti.Algebra.Polynomial.Eval.Nonarchimedean
 import TauCeti.NumberTheory.Padics.MvPolynomial
 
+set_option doc.verso true
+
 /-!
 # Embedding finitely generated fields into p-adic fields
 
@@ -32,7 +34,7 @@ image lies in the finite extension generated over the p-adics by the images of t
 
 ## References
 
-* C. Lech, *A note on recurring series*, Arkiv för Matematik 2 (1953), 417–421.
+* C. Lech, _A note on recurring series_, Arkiv för Matematik 2 (1953), 417–421.
 -/
 
 public section
@@ -84,8 +86,8 @@ theorem exists_algHom_padicAlgCl {K : Type*} [Field K] [CharZero K] [FinTrdeg �
   have hpos : 0 < ‖f x‖ := norm_pos_iff.mpr ((map_ne_zero f).mpr (hs x hx))
   simpa only [map_inv₀, norm_inv, inv_le_one₀ hpos] using hi
 
-/-- **Lech's embedding lemma.** A finitely generated field of characteristic zero embeds into a
-finite extension of some `ℚ_[p]`, with every member of a prescribed finite set of nonzero elements
+/-- *Lech's embedding lemma.* A finitely generated field of characteristic zero embeds into a finite
+extension of some $`\mathbb{Q}_p`, with every member of a prescribed finite set of nonzero elements
 mapping to an element of p-adic norm one. -/
 theorem exists_algHom_padic_of_essFiniteType {K : Type*} [Field K] [CharZero K]
     [Algebra.EssFiniteType ℚ K] (s : Finset K) (hs : ∀ x ∈ s, x ≠ 0) :

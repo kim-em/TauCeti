@@ -10,16 +10,20 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.Signature
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
 import TauCeti.NumberTheory.NumberField.Units.Signature.Integer
 import TauCeti.NumberTheory.QuadraticForm.Global.AnisotropicPlaces
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropy at every completion but one real place
 
-The Hasse–Minkowski theorem asks for isotropy at *every* finite and real completion, and no single
-real place can be omitted. Let `K` be a number field with a real place `w₀`, and let `a ∈ Kˣ` be
-positive at `w₀` and negative at every other real place; such an `a` exists because every pattern
-of signs at the real places is realized by an element of `Kˣ`. For every `n ≥ 4` the diagonal form
+The Hasse–Minkowski theorem asks for isotropy at _every_ finite and real completion, and no single
+real place can be omitted. Let $`K` be a number field with a real place $`w_0`, and let $`a \in K^x`
+be positive at $`w_0` and negative at every other real place; such an $`a` exists because every
+pattern of signs at the real places is realized by an element of $`K^x`. For every $`n \ge 4` the
+diagonal form
 
-```text
+```
 Q = ⟨a, 1, …, 1⟩        (rank n + 1 ≥ 5)
 ```
 
@@ -27,28 +31,28 @@ is regular and
 
 * isotropic at every finite place, because a regular form of rank at least five over a
   nonarchimedean local field is isotropic;
-* isotropic at every real place `w ≠ w₀`, where it is indefinite;
-* anisotropic at `w₀`, where it is positive definite, and therefore anisotropic over `K`.
+* isotropic at every real place $`w \ne w_0`, where it is indefinite;
+* anisotropic at $`w_0`, where it is positive definite, and therefore anisotropic over $`K`.
 
-So isotropy at all completions but one does not imply global isotropy. If `K` has a second real
-place `w₁ ≠ w₀`, the form is indefinite at `w₁`, so indefiniteness at one real embedding does not
-imply global isotropy either. Over `ℚ`, with its single real place, one may take `a = 1`, giving
-the sum of `n + 1` squares.
+So isotropy at all completions but one does not imply global isotropy. If $`K` has a second real
+place $`w_1 \ne w_0`, the form is indefinite at $`w_1`, so indefiniteness at one real embedding does
+not imply global isotropy either. Over $`\mathbb{Q}`, with its single real place, one may take
+$`a = 1`, giving the sum of $`n + 1` squares.
 
 In rank at least five every form is isotropic at every finite place, so in these ranks only a
 real place can be the omitted one.
 
 ## Main results
 
-* `TauCeti.NumberField.QuadraticForm.exists_anisotropic_and_not_anisotropic_away_from_realPlace`:
-  for every real place `w₀` and every rank at least five, a regular form isotropic at every finite
-  place and at every real place other than `w₀`, but anisotropic at `w₀` and over `K`.
+* {forward}`TauCeti.NumberField.QuadraticForm.exists_anisotropic_and_not_anisotropic_away_from_realPlace`:
+  for every real place $`w_0` and every rank at least five, a regular form isotropic at every finite
+  place and at every real place other than $`w_0`, but anisotropic at $`w_0` and over $`K`.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Springer (1973), Chapter IV, §2.2, Theorem 6 (iv) for
+* J.-P. Serre, _A Course in Arithmetic_, Springer (1973), Chapter IV, §2.2, Theorem 6 (iv) for
   isotropy in dimension at least five over a local field, and §3 for the Hasse–Minkowski theorem.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), §66.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), §66.
 -/
 
 public section
@@ -60,11 +64,11 @@ namespace TauCeti.NumberField.QuadraticForm
 
 variable {K : Type*} [Field K] [NumberField K] {n : ℕ}
 
-/-- **Isotropy at every completion but one does not imply isotropy.** For every real place `w₀`
-of a number field `K` and every `n ≥ 4` there is a regular quadratic form of rank `n + 1` which is
-isotropic at every finite place and at every real place other than `w₀`, but is anisotropic at
-`w₀` and over `K`. It is `⟨a, 1, …, 1⟩` for an `a ∈ Kˣ` positive at `w₀` and negative at every
-other real place. -/
+/-- *Isotropy at every completion but one does not imply isotropy.* For every real place {lean}`w₀`
+of a number field {lean}`K` and every $`n \ge 4` there is a regular quadratic form of rank $`n + 1`
+which is isotropic at every finite place and at every real place other than {lean}`w₀`, but is
+anisotropic at {lean}`w₀` and over {lean}`K`. It is $`\langle a, 1, \ldots, 1\rangle` for an
+$`a \in K^x` positive at {lean}`w₀` and negative at every other real place. -/
 theorem exists_anisotropic_and_not_anisotropic_away_from_realPlace
     (w₀ : {w : InfinitePlace K // w.IsReal}) (hn : 4 ≤ n) :
     ∃ Q : _root_.QuadraticForm K (Fin (n + 1) → K), Q.Nondegenerate ∧ Q.Anisotropic ∧

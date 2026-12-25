@@ -17,49 +17,61 @@ import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FieldCardTwo
 -- Non-public: `TauCeti.commutatorSet_pow_subset_commutator`, in one proof only.
 import TauCeti.GroupTheory.Commutator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The commutator subgroup of `GL₂(ℤ_ℓ)`
+# The commutator subgroup of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`
 
-For an odd prime `ℓ`, the abstract commutator subgroup of `GL₂(ℤ_ℓ)` is `SL₂(ℤ_ℓ)`, and every
-element of `SL₂(ℤ_ℓ)` is a product of four commutators. For `ℓ = 2` the commutator subgroup is the
-proper subgroup of `SL₂(ℤ₂)` of the matrices whose reduction modulo `2` has cube `1`: through
-`GL₂(𝔽₂) ≅ S₃` these are the matrices whose reduction lies in `A₃`, the kernel of the sign. Again
-every element of it is a product of four commutators.
+For an odd prime $`\mathcal{l}`, the abstract commutator subgroup of
+$`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` is
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`, and every element of
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` is a product of four commutators. For
+$`\mathcal{l} = 2` the commutator subgroup is the proper subgroup of
+$`\operatorname{SL}_2(\mathbb{Z}_2)` of the matrices whose reduction modulo $`2` has cube $`1`:
+through $`\operatorname{GL}_2(\mathbb{F}_2) \cong S_3` these are the matrices whose reduction lies
+in $`A_3`, the kernel of the sign. Again every element of it is a product of four commutators.
 
-The bound on the number of commutators is uniform in `ℓ`. This is what lets the local statements be
-assembled over all primes at once: an element of `∏_ℓ GL₂(ℤ_ℓ)` whose components all lie in the
+The bound on the number of commutators is uniform in $`\mathcal{l}`. This is what lets the local
+statements be assembled over all primes at once: an element of
+$`\prod_{\mathcal{l}} \operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` whose components all lie in the
 local commutator subgroups is a product of four commutators of the product, so the abstract
 commutator subgroup of the product is the product of the local ones, and is closed.
 
-The proof writes an element `g = [[a, b], [c, d]]` of `SL₂` with `a` a unit as
-`[[1, 0], [c/a, 1]] · diag(a, a⁻¹) · [[1, b/a], [0, 1]]`, and uses that `diag(a, a⁻¹)` is a
-commutator, and that an elementary matrix with coefficient `(u - 1) y` is the commutator of
-`diag(u, 1)` and the elementary matrix with coefficient `y`. For odd `ℓ` take `u = 2`, so that
-`u - 1 = 1`. For `ℓ = 2` take `u = 3`, so that `u - 1 = 2`: this covers the first congruence
-subgroup, and the commutator `[[1, -1], [-1, 2]]` of the Weyl element and `[[1, 1], [0, 1]]`, whose
-reduction has order three, covers the other two cosets.
+The proof writes an element $`g = [[a, b], [c, d]]` of $`\operatorname{SL}_2` with $`a` a unit as
+$`[[1, 0], [c/a, 1]] \cdot \operatorname{diag}(a, a^{-1}) \cdot [[1, b/a], [0, 1]]`, and uses that
+$`\operatorname{diag}(a, a^{-1})` is a commutator, and that an elementary matrix with coefficient
+$`(u - 1) y` is the commutator of $`\operatorname{diag}(u, 1)` and the elementary matrix with
+coefficient $`y`. For odd $`\mathcal{l}` take $`u = 2`, so that $`u - 1 = 1`. For $`\mathcal{l} = 2`
+take $`u = 3`, so that $`u - 1 = 2`: this covers the first congruence subgroup, and the commutator
+$`[[1, -1], [-1, 2]]` of the Weyl element and $`[[1, 1], [0, 1]]`, whose reduction has order three,
+covers the other two cosets.
 
 ## Main results
 
-* `TauCeti.commutator_eq_ker_det_padicInt`: for odd `ℓ`, `[GL₂(ℤ_ℓ), GL₂(ℤ_ℓ)] = SL₂(ℤ_ℓ)`.
-* `TauCeti.mem_commutatorSet_pow_four_padicInt`: for odd `ℓ`, every element of `SL₂(ℤ_ℓ)` is a
-  product of four commutators of `GL₂(ℤ_ℓ)`.
-* `TauCeti.toGL_mem_commutatorSet_pow_three_of_mem_firstCongruenceSubgroup`: for every prime `p`,
-  every element of the first congruence subgroup of `SL₂(ℤ_p)` is a product of three commutators of
-  `GL₂(ℤ_p)`.
-* `TauCeti.mem_commutator_padicInt_two_iff`: an element of `GL₂(ℤ₂)` is a product of commutators
-  exactly when its determinant is `1` and the cube of its reduction modulo `2` is `1`.
-* `TauCeti.mem_commutatorSet_pow_four_padicInt_two`: every such element is a product of four
-  commutators.
-* `TauCeti.transvectionUnit_one_notMem_commutator_padicInt_two`: `[[1, 1], [0, 1]]` is not a product
-  of commutators in `GL₂(ℤ₂)`, so the commutator subgroup is a proper subgroup of `SL₂(ℤ₂)`.
+* {forward}`TauCeti.commutator_eq_ker_det_padicInt`: for odd $`\mathcal{l}`,
+  $`[\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}}), \operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})] = \operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`.
+* {forward}`TauCeti.mem_commutatorSet_pow_four_padicInt`: for odd $`\mathcal{l}`, every element of
+  $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` is a product of four commutators of
+  $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`.
+* {forward}`TauCeti.toGL_mem_commutatorSet_pow_three_of_mem_firstCongruenceSubgroup`: for every
+  prime $`p`, every element of the first congruence subgroup of $`\operatorname{SL}_2(\mathbb{Z}_p)`
+  is a product of three commutators of $`\operatorname{GL}_2(\mathbb{Z}_p)`.
+* {forward}`TauCeti.mem_commutator_padicInt_two_iff`: an element of
+  $`\operatorname{GL}_2(\mathbb{Z}_2)` is a product of commutators exactly when its determinant is
+  $`1` and the cube of its reduction modulo $`2` is $`1`.
+* {forward}`TauCeti.mem_commutatorSet_pow_four_padicInt_two`: every such element is a product of
+  four commutators.
+* {forward}`TauCeti.transvectionUnit_one_notMem_commutator_padicInt_two`: $`[[1, 1], [0, 1]]` is not
+  a product of commutators in $`\operatorname{GL}_2(\mathbb{Z}_2)`, so the commutator subgroup is a
+  proper subgroup of $`\operatorname{SL}_2(\mathbb{Z}_2)`.
 
 ## References
 
-* J.-P. Serre, *Propriétés galoisiennes des points d'ordre fini des courbes elliptiques*, Invent.
+* J.-P. Serre, _Propriétés galoisiennes des points d'ordre fini des courbes elliptiques_, Invent.
   Math. 15 (1972), §5.5.
-* D. Zywina, *Elliptic curves with maximal Galois action on their torsion points*, Bull. Lond.
+* D. Zywina, _Elliptic curves with maximal Galois action on their torsion points_, Bull. Lond.
   Math. Soc. 42 (2010), §1.
 -/
 
@@ -76,15 +88,16 @@ section Odd
 
 variable {ℓ : ℕ} [Fact ℓ.Prime]
 
-/-- For an odd prime `ℓ`, the abstract commutator subgroup of `GL₂(ℤ_ℓ)` is the kernel of the
-determinant, that is `SL₂(ℤ_ℓ)`. -/
+/-- For an odd prime {lean}`ℓ`, the abstract commutator subgroup of
+$`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` is the kernel of the determinant, that is
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`. -/
 theorem commutator_eq_ker_det_padicInt (hℓ : ℓ ≠ 2) :
     commutator (GL (Fin 2) ℤ_[ℓ]) = (GeneralLinearGroup.det : GL (Fin 2) ℤ_[ℓ] →* ℤ_[ℓ]ˣ).ker :=
   GeneralLinearGroup.commutator_eq_ker_det_fin_two_of_isLocalRing (isUnit_two hℓ).unit
     (by norm_num [IsUnit.unit_spec])
 
-/-- For an odd prime `ℓ`, every element of `GL₂(ℤ_ℓ)` of determinant one is a product of four
-commutators. -/
+/-- For an odd prime {lean}`ℓ`, every element of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` of
+determinant one is a product of four commutators. -/
 theorem mem_commutatorSet_pow_four_padicInt (hℓ : ℓ ≠ 2) {g : GL (Fin 2) ℤ_[ℓ]}
     (hg : GeneralLinearGroup.det g = 1) : g ∈ commutatorSet (GL (Fin 2) ℤ_[ℓ]) ^ 4 := by
   obtain ⟨s, rfl⟩ : g ∈ (SpecialLinearGroup.toGL : SL(2, ℤ_[ℓ]) →* GL (Fin 2) ℤ_[ℓ]).range := by
@@ -95,8 +108,9 @@ end Odd
 
 /-! ### The first congruence subgroup -/
 
-/-- For every prime `p`, every element of the first congruence subgroup of `SL₂(ℤ_p)`, the
-kernel of reduction modulo `p`, is a product of three commutators of `GL₂(ℤ_p)`. -/
+/-- For every prime {lean}`p`, every element of the first congruence subgroup of
+$`\operatorname{SL}_2(\mathbb{Z}_p)`, the kernel of reduction modulo {lean}`p`, is a product of
+three commutators of $`\operatorname{GL}_2(\mathbb{Z}_p)`. -/
 theorem toGL_mem_commutatorSet_pow_three_of_mem_firstCongruenceSubgroup {p : ℕ} [Fact p.Prime]
     {s : SL(2, ℤ_[p])} (hs : s ∈ firstCongruenceSubgroup (Fin 2) p) :
     SpecialLinearGroup.toGL s ∈ commutatorSet (GL (Fin 2) ℤ_[p]) ^ 3 := by
@@ -107,12 +121,12 @@ theorem toGL_mem_commutatorSet_pow_three_of_mem_firstCongruenceSubgroup {p : ℕ
   · simpa [IsUnit.unit_spec] using hs 0 1
   · simpa [IsUnit.unit_spec] using hs 1 0
 
-/-! ### The prime `2` -/
+/-! ### The prime $`2` -/
 
 section Two
 
-/-- An element of `GL₂(ℤ₂)` of determinant one reducing to the identity modulo `2` is a product of
-three commutators. -/
+/-- An element of $`\operatorname{GL}_2(\mathbb{Z}_2)` of determinant one reducing to the identity
+modulo $`2` is a product of three commutators. -/
 private theorem mem_commutatorSet_pow_three_of_map_eq_one {g : GL (Fin 2) ℤ_[2]}
     (hdet : GeneralLinearGroup.det g = 1) (hg : GeneralLinearGroup.map (toZMod (p := 2)) g = 1) :
     g ∈ commutatorSet (GL (Fin 2) ℤ_[2]) ^ 3 := by
@@ -123,8 +137,8 @@ private theorem mem_commutatorSet_pow_three_of_map_eq_one {g : GL (Fin 2) ℤ_[2
   apply SpecialLinearGroup.toGL_injective
   rwa [SpecialLinearGroup.toGL_map, map_one]
 
-/-- An element of `GL₂(ℤ₂)` of determinant one whose reduction modulo `2` has cube `1` is a product
-of four commutators. -/
+/-- An element of $`\operatorname{GL}_2(\mathbb{Z}_2)` of determinant one whose reduction modulo
+$`2` has cube $`1` is a product of four commutators. -/
 theorem mem_commutatorSet_pow_four_padicInt_two {g : GL (Fin 2) ℤ_[2]}
     (hdet : GeneralLinearGroup.det g = 1)
     (hg : GeneralLinearGroup.map (toZMod (p := 2)) g ^ 3 = 1) :
@@ -160,9 +174,11 @@ theorem mem_commutatorSet_pow_four_padicInt_two {g : GL (Fin 2) ℤ_[2]}
     rw [commutatorElement_inv]
     exact commutator_mem_commutatorSet _ _
 
-/-- **The commutator subgroup of `GL₂(ℤ₂)`.** An element of `GL₂(ℤ₂)` is a product of commutators
-exactly when its determinant is `1` and the cube of its reduction modulo `2` is `1`, that is, when
-it lies in `SL₂(ℤ₂)` and its reduction lies in the alternating group `A₃` of `GL₂(𝔽₂) ≅ S₃`. -/
+/-- *The commutator subgroup of $`\operatorname{GL}_2(\mathbb{Z}_2)`.* An element of
+$`\operatorname{GL}_2(\mathbb{Z}_2)` is a product of commutators exactly when its determinant is
+$`1` and the cube of its reduction modulo $`2` is $`1`, that is, when it lies in
+$`\operatorname{SL}_2(\mathbb{Z}_2)` and its reduction lies in the alternating group $`A_3` of
+$`\operatorname{GL}_2(\mathbb{F}_2) \cong S_3`. -/
 theorem mem_commutator_padicInt_two_iff {g : GL (Fin 2) ℤ_[2]} :
     g ∈ commutator (GL (Fin 2) ℤ_[2]) ↔
       GeneralLinearGroup.det g = 1 ∧ GeneralLinearGroup.map (toZMod (p := 2)) g ^ 3 = 1 := by
@@ -175,9 +191,11 @@ theorem mem_commutator_padicInt_two_iff {g : GL (Fin 2) ℤ_[2]} :
       (hle (Subgroup.mem_map_of_mem _ hg))
   · exact commutatorSet_pow_subset_commutator 4 (mem_commutatorSet_pow_four_padicInt_two hdet hg)
 
-/-- The elementary matrix `[[1, 1], [0, 1]]` is not a product of commutators in `GL₂(ℤ₂)`: its
-reduction modulo `2` is a transposition of `GL₂(𝔽₂) ≅ S₃`. So the commutator subgroup of `GL₂(ℤ₂)`
-is a proper subgroup of `SL₂(ℤ₂)`, unlike for odd primes. -/
+/-- The elementary matrix $`[[1, 1], [0, 1]]` is not a product of commutators in
+$`\operatorname{GL}_2(\mathbb{Z}_2)`: its reduction modulo $`2` is a transposition of
+$`\operatorname{GL}_2(\mathbb{F}_2) \cong S_3`. So the commutator subgroup of
+$`\operatorname{GL}_2(\mathbb{Z}_2)` is a proper subgroup of $`\operatorname{SL}_2(\mathbb{Z}_2)`,
+unlike for odd primes. -/
 theorem transvectionUnit_one_notMem_commutator_padicInt_two :
     transvectionUnit (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : ℤ_[2]) ∉
       commutator (GL (Fin 2) ℤ_[2]) := by

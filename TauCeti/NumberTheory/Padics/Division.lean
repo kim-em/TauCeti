@@ -9,26 +9,31 @@ public import TauCeti.NumberTheory.Padics.RingHoms
 public import TauCeti.Topology.ContinuousMap.Clopen
 import Mathlib.Topology.ContinuousMap.Compact
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact division on p-adic multiples
 
-The multiples of `p` form a clopen subset of `ℤ_p`. Multiplication by `p` is a homeomorphism from
-`ℤ_p` onto this subset, so its inverse extends continuously by zero to all of `ℤ_p`. The resulting
-function `PadicInt.divideByP` divides exactly on `pℤ_p` and vanishes on the units.
+The multiples of $`p` form a clopen subset of $`\mathbb{Z}_p`. Multiplication by $`p` is a
+homeomorphism from $`\mathbb{Z}_p` onto this subset, so its inverse extends continuously by zero to
+all of $`\mathbb{Z}_p`. The resulting function {forward}`PadicInt.divideByP` divides exactly on
+$`p\mathbb{Z}_p` and vanishes on the units.
 
 This continuous partial division is used to construct the left inverse of Frobenius on bounded
 p-adic measures.
 
 ## Main definitions
 
-* `PadicInt.multiplesClopen`: the clopen subset `pℤ_p`.
-* `PadicInt.mulPHomeomorph`: multiplication by `p`, as a homeomorphism onto `pℤ_p`.
-* `PadicInt.divideByP`: division by `p` on `pℤ_p`, extended by zero.
+* {forward}`PadicInt.multiplesClopen`: the clopen subset $`p\mathbb{Z}_p`.
+* {forward}`PadicInt.mulPHomeomorph`: multiplication by $`p`, as a homeomorphism onto
+  $`p\mathbb{Z}_p`.
+* {forward}`PadicInt.divideByP`: division by $`p` on $`p\mathbb{Z}_p`, extended by zero.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.5.5.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.5.5.
 -/
 
 public noncomputable section
@@ -39,17 +44,18 @@ namespace PadicInt
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The clopen subset `pℤ_p` of p-adic integers divisible by `p`. -/
+/-- The clopen subset $`p\mathbb{Z}_p` of p-adic integers divisible by {lean}`p`. -/
 def multiplesClopen : Clopens ℤ_[p] where
   carrier := (toZMod : ℤ_[p] →+* ZMod p) ⁻¹' {0}
   isClopen' := IsClopen.preimage (isClopen_discrete {0}) continuous_toZMod
 
-/-- A p-adic integer belongs to `pℤ_p` exactly when it is divisible by `p`. -/
+/-- A p-adic integer belongs to $`p\mathbb{Z}_p` exactly when it is divisible by {lean}`p`. -/
 @[simp]
 theorem mem_multiplesClopen_iff {x : ℤ_[p]} : x ∈ multiplesClopen p ↔ (p : ℤ_[p]) ∣ x := by
   exact toZMod_eq_zero_iff_dvd x
 
-/-- Multiplication by `p` is a homeomorphism from `ℤ_p` onto the clopen subset `pℤ_p`. -/
+/-- Multiplication by {lean}`p` is a homeomorphism from $`\mathbb{Z}_p` onto the clopen subset
+$`p\mathbb{Z}_p`. -/
 def mulPHomeomorph : ℤ_[p] ≃ₜ multiplesClopen p := by
   let f : ℤ_[p] → multiplesClopen p := fun x ↦
     ⟨p * x, (mem_multiplesClopen_iff (p := p)).mpr ⟨x, rfl⟩⟩
@@ -66,41 +72,42 @@ def mulPHomeomorph : ℤ_[p] ≃ₜ multiplesClopen p := by
       continuous_toFun := hf
       continuous_invFun := hf.continuous_symm_of_equiv_compact_to_t2 (f := e) }
 
-/-- Multiplication by `p`, viewed in `pℤ_p`, is the forward map of `mulPHomeomorph`. -/
+/-- Multiplication by {lean}`p`, viewed in $`p\mathbb{Z}_p`, is the forward map of
+{name}`mulPHomeomorph`. -/
 @[simp]
 theorem mulPHomeomorph_apply (x : ℤ_[p]) :
     mulPHomeomorph p x =
       ⟨p * x, (mem_multiplesClopen_iff (p := p)).mpr ⟨x, rfl⟩⟩ :=
   (rfl)
 
-/-- The inverse homeomorphism divides a multiple of `p` by `p`. -/
+/-- The inverse homeomorphism divides a multiple of {lean}`p` by {lean}`p`. -/
 @[simp]
 theorem mulPHomeomorph_symm_apply_mul (x : ℤ_[p]) :
     (mulPHomeomorph p).symm
         ⟨p * x, (mem_multiplesClopen_iff (p := p)).mpr ⟨x, rfl⟩⟩ = x :=
   (mulPHomeomorph p).symm_apply_apply x
 
-/-- Division by `p` as a continuous map from `pℤ_p` to `ℤ_p`. -/
+/-- Division by {lean}`p` as a continuous map from $`p\mathbb{Z}_p` to $`\mathbb{Z}_p`. -/
 private def divideOnMultiples : C(multiplesClopen p, ℤ_[p]) :=
   ⟨(mulPHomeomorph p).symm, (mulPHomeomorph p).symm.continuous⟩
 
-/-- Division by `p` on `pℤ_p`, extended continuously by zero to the p-adic units. -/
+/-- Division by {lean}`p` on $`p\mathbb{Z}_p`, extended continuously by zero to the p-adic units. -/
 def divideByP : C(ℤ_[p], ℤ_[p]) :=
   zeroExtendClopen ℤ_[p] (multiplesClopen p) (divideOnMultiples p)
 
-/-- Exact division by `p`: dividing `p * x` recovers `x`. -/
+/-- Exact division by {lean}`p`: dividing $`p \cdot x` recovers {lean}`x`. -/
 @[simp]
 theorem divideByP_mul (x : ℤ_[p]) : divideByP p (p * x) = x := by
   rw [divideByP, zeroExtendClopen_apply_mem (multiplesClopen p)
     (divideOnMultiples p) ((mem_multiplesClopen_iff (p := p)).mpr ⟨x, rfl⟩)]
   exact mulPHomeomorph_symm_apply_mul p x
 
-/-- Multiplying the exact quotient by `p` recovers every multiple of `p`. -/
+/-- Multiplying the exact quotient by {lean}`p` recovers every multiple of {lean}`p`. -/
 theorem mul_divideByP {x : ℤ_[p]} (hx : (p : ℤ_[p]) ∣ x) : p * divideByP p x = x := by
   obtain ⟨y, rfl⟩ := hx
   rw [divideByP_mul]
 
-/-- Exact division by `p` vanishes away from `pℤ_p`. -/
+/-- Exact division by {lean}`p` vanishes away from $`p\mathbb{Z}_p`. -/
 @[simp]
 theorem divideByP_of_not_dvd {x : ℤ_[p]} (hx : ¬(p : ℤ_[p]) ∣ x) : divideByP p x = 0 :=
   zeroExtendClopen_apply_not_mem (multiplesClopen p) (divideOnMultiples p)

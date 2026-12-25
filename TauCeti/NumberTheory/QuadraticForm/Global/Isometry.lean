@@ -7,41 +7,46 @@ module
 
 public import TauCeti.NumberTheory.QuadraticForm.Global.Predicates
 import TauCeti.NumberTheory.QuadraticForm.Global.Isotropy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hasse–Minkowski theorem for representation and isometry of forms
 
-Let `Q` be a regular quadratic form and `R` a quadratic form on a finite-dimensional vector space,
-both over a number field `K`. This file proves that `Q` admits an injective isometry into `R` if
-and only if it does so at every finite and every real place of `K`
-(`QuadraticForm.LocallyRepresents`), and that `Q` and `R` are isometric if and only if they are
-isometric at every finite and every real place (`QuadraticForm.LocallyEquivalent`). For
-representation only `Q` needs to be regular: a zero orthogonal summand of `R` does not help to
-represent a regular form, globally or locally, so in the representation theorem `R` may be replaced
+Let $`Q` be a regular quadratic form and $`R` a quadratic form on a finite-dimensional vector space,
+both over a number field $`K`. This file proves that $`Q` admits an injective isometry into $`R` if
+and only if it does so at every finite and every real place of $`K`
+({name}`QuadraticForm.LocallyRepresents`), and that $`Q` and $`R` are isometric if and only if they
+are isometric at every finite and every real place ({name}`QuadraticForm.LocallyEquivalent`). For
+representation only $`Q` needs to be regular: a zero orthogonal summand of $`R` does not help to
+represent a regular form, globally or locally, so in the representation theorem $`R` may be replaced
 by its regular restriction to a complement of its radical.
 
-For regular `R`, the representation theorem is proved by induction on the rank of `Q`. A regular
-form of positive rank has a nonzero value `c`; the line `⟨c⟩` is then represented by `Q` and, by the
-Hasse–Minkowski theorem for scalars, by `R`. Splitting it off gives `Q ≅ ⟨c⟩ ⊥ Q'` and
-`R ≅ ⟨c⟩ ⊥ R'` with `Q'` and `R'` regular, and Witt cancellation for representation, applied at
-every finite and every real place, shows that `Q'` is locally represented by `R'`. The isometry
-theorem follows from the representation theorem: local isometry forces `Q` and `R` to have the same
-dimension, so the resulting injective isometry is bijective.
+For regular $`R`, the representation theorem is proved by induction on the rank of $`Q`. A regular
+form of positive rank has a nonzero value $`c`; the line $`\langle c\rangle` is then represented by
+$`Q` and, by the Hasse–Minkowski theorem for scalars, by $`R`. Splitting it off gives
+$`Q \cong \langle c\rangle \bot Q'` and $`R \cong \langle c\rangle \bot R'` with $`Q'` and $`R'`
+regular, and Witt cancellation for representation, applied at every finite and every real place,
+shows that $`Q'` is locally represented by $`R'`. The isometry theorem follows from the
+representation theorem: local isometry forces $`Q` and $`R` to have the same dimension, so the
+resulting injective isometry is bijective.
 
 ## Main results
 
-* `QuadraticForm.locallyRepresents_of_locallyRepresents_prod`: a regular finite-dimensional summand
-  cancels from a local representation of orthogonal sums.
-* `QuadraticForm.LocallyRepresents.isRepresentedBy`,
-  `QuadraticForm.isRepresentedBy_iff_locallyRepresents`: the Hasse–Minkowski theorem for
+* {forward}`QuadraticForm.locallyRepresents_of_locallyRepresents_prod`: a regular finite-dimensional
+  summand cancels from a local representation of orthogonal sums.
+* {forward}`QuadraticForm.LocallyRepresents.isRepresentedBy`,
+  {forward}`QuadraticForm.isRepresentedBy_iff_locallyRepresents`: the Hasse–Minkowski theorem for
   representation of regular forms.
-* `QuadraticForm.LocallyEquivalent.equivalent`, `QuadraticForm.equivalent_iff_locallyEquivalent`:
-  the Hasse–Minkowski theorem for isometry of regular forms.
+* {forward}`QuadraticForm.LocallyEquivalent.equivalent`,
+  {forward}`QuadraticForm.equivalent_iff_locallyEquivalent`: the Hasse–Minkowski theorem for
+  isometry of regular forms.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 66:3 and 66:4.
-* J.-P. Serre, *A Course in Arithmetic*, Springer (1973), Chapter IV, §3.3, Theorem 9.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 66:3 and 66:4.
+* J.-P. Serre, _A Course in Arithmetic_, Springer (1973), Chapter IV, §3.3, Theorem 9.
 -/
 
 public section
@@ -57,9 +62,9 @@ variable {V : Type v} [AddCommGroup V] [Module K V]
 variable {W : Type w} [AddCommGroup W] [Module K W] [FiniteDimensional K W]
 
 omit [FiniteDimensional K W] in
-/-- **Local Witt cancellation for representation.** A regular finite-dimensional summand cancels
-from a local representation of orthogonal sums over a number field: if `Q₀ ⊥ Q` is represented by
-`Q₀ ⊥ R` at every finite and every real place, then so is `Q` by `R`. -/
+/-- *Local Witt cancellation for representation.* A regular finite-dimensional summand cancels from
+a local representation of orthogonal sums over a number field: if $`Q_0 \bot Q` is represented by
+$`Q_0 \bot R` at every finite and every real place, then so is {lean}`Q` by {lean}`R`. -/
 theorem locallyRepresents_of_locallyRepresents_prod {V₀ : Type v₀} [AddCommGroup V₀] [Module K V₀]
     [FiniteDimensional K V₀] {Q₀ : _root_.QuadraticForm K V₀} {Q : _root_.QuadraticForm K V}
     {R : _root_.QuadraticForm K W} (hQ₀ : Q₀.Nondegenerate)
@@ -113,9 +118,10 @@ private theorem isRepresentedBy_of_locallyRepresents_of_nondegenerate [FiniteDim
     exact (hQP.isRepresentedBy_congr hRS).mpr
       ((IsRepresentedBy.refl L).prod (ih hP hS hloc hPn))
 
-/-- **The Hasse–Minkowski theorem for representation of forms** (O'Meara 66:3). A regular form `Q`
-over a number field `K` that is represented by a form `R` on a finite-dimensional space at every
-finite and every real place is represented by `R` over `K`. -/
+/-- *The Hasse–Minkowski theorem for representation of forms* (O'Meara 66:3). A regular form
+{lean}`Q` over a number field {lean}`K` that is represented by a form {lean}`R` on a
+finite-dimensional space at every finite and every real place is represented by {lean}`R` over
+{lean}`K`. -/
 theorem LocallyRepresents.isRepresentedBy {Q : _root_.QuadraticForm K V}
     {R : _root_.QuadraticForm K W} (hQ : Q.Nondegenerate) (h : Q.LocallyRepresents R) :
     Q.IsRepresentedBy R := by
@@ -130,17 +136,17 @@ theorem LocallyRepresents.isRepresentedBy {Q : _root_.QuadraticForm K V}
   exact (isRepresentedBy_of_locallyRepresents_of_nondegenerate hQ
     (nondegenerate_restrict_of_isCompl_radical R hC) hloc).trans (restrict_isRepresentedBy R C)
 
-/-- **The Hasse–Minkowski theorem for representation of forms** (O'Meara 66:3). A regular form over
-a number field `K` is represented over `K` by a form on a finite-dimensional space if and only if it
-is represented by it at every finite and every real place. -/
+/-- *The Hasse–Minkowski theorem for representation of forms* (O'Meara 66:3). A regular form over a
+number field {lean}`K` is represented over {lean}`K` by a form on a finite-dimensional space if and
+only if it is represented by it at every finite and every real place. -/
 theorem isRepresentedBy_iff_locallyRepresents {Q : _root_.QuadraticForm K V}
     (R : _root_.QuadraticForm K W) (hQ : Q.Nondegenerate) :
     Q.IsRepresentedBy R ↔ Q.LocallyRepresents R :=
   ⟨LocallyRepresents.of_isRepresentedBy, fun h ↦ h.isRepresentedBy hQ⟩
 
-/-- **The Hasse–Minkowski theorem for isometry** (O'Meara 66:4). A regular form over a number field
-`K` that is isometric to a form `R` on a finite-dimensional space at every finite and every real
-place is isometric to `R` over `K`. -/
+/-- *The Hasse–Minkowski theorem for isometry* (O'Meara 66:4). A regular form over a number field
+{lean}`K` that is isometric to a form {lean}`R` on a finite-dimensional space at every finite and
+every real place is isometric to {lean}`R` over {lean}`K`. -/
 theorem LocallyEquivalent.equivalent {Q : _root_.QuadraticForm K V}
     {R : _root_.QuadraticForm K W} (hQ : Q.Nondegenerate) (h : Q.LocallyEquivalent R) :
     Q.Equivalent R := by
@@ -153,9 +159,9 @@ theorem LocallyEquivalent.equivalent {Q : _root_.QuadraticForm K V}
              simpa only [LinearEquiv.coe_toLinearMap, LinearMap.toFun_eq_coe,
                LinearEquiv.ofBijective_apply] using hfQ x }⟩
 
-/-- **The Hasse–Minkowski theorem for isometry** (O'Meara 66:4). A regular form over a number field
-`K` is isometric over `K` to a form on a finite-dimensional space if and only if the two forms are
-isometric at every finite and every real place. -/
+/-- *The Hasse–Minkowski theorem for isometry* (O'Meara 66:4). A regular form over a number field
+{lean}`K` is isometric over {lean}`K` to a form on a finite-dimensional space if and only if the two
+forms are isometric at every finite and every real place. -/
 theorem equivalent_iff_locallyEquivalent {Q : _root_.QuadraticForm K V}
     (R : _root_.QuadraticForm K W) (hQ : Q.Nondegenerate) :
     Q.Equivalent R ↔ Q.LocallyEquivalent R :=

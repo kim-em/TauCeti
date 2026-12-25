@@ -14,47 +14,51 @@ import TauCeti.NumberTheory.QuadraticForm.Global.ArchimedeanSymbol
 import TauCeti.NumberTheory.QuadraticForm.Global.CompleteInvariant
 import TauCeti.NumberTheory.QuadraticForm.Global.ProductFormula
 import TauCeti.NumberTheory.QuadraticForm.Global.Realization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A mixed-signature global form over `ℚ(√5)`
+# A mixed-signature global form over $`\mathbb{Q}(\sqrt{5})`
 
-Present `K = ℚ(√5)` by an integral generator `θ` with minimal polynomial `X² - X - 1`.
-There are two real places and the ideal `(2)` is prime. We construct an admissible system
-of rank three and trivial plain discriminant, with positive indices three and one at the
-two real places and finite Hasse sign `-1` exactly at `(2)`.
+Present $`K = \mathbb{Q}(\sqrt{5})` by an integral generator $`\theta` with minimal polynomial
+$`X^2 - X - 1`. There are two real places and the ideal $`(2)` is prime. We construct an admissible
+system of rank three and trivial plain discriminant, with positive indices three and one at the two
+real places and finite Hasse sign $`-1` exactly at $`(2)`.
 
-The real negative indices are zero and two, so their Hasse signs are `1` and `-1`.
-The single finite sign `-1` therefore makes the total Hasse product one. The two
+The real negative indices are zero and two, so their Hasse signs are $`1` and $`-1`.
+The single finite sign $`-1` therefore makes the total Hasse product one. The two
 small-rank realization exceptions do not apply in rank three.
 
 The system has regular local realizations at every finite and real place, by the local
 realization theorem. The global existence theorem for admissible systems then produces
 a regular global form with exactly these invariants, independently of an explicit formula.
 
-Separately, the system is realized by the explicit regular global form `⟨1, θ, θ⟩`. Its
-discriminant is the class of `θ²`. Since `θ` has norm `-1`, it is positive at one real place and
-negative at the other, which gives the two positive indices. Its Hasse sign at a finite place `v`
-is `(θ, θ)_v = (θ, -1)_v`. Away from `(2)` both entries are units at an odd place, so the symbol is
-`1`. At `(2)` the sign comes from Hilbert's product formula for `θ` and `-1`: the two real symbols
-multiply to `-1`, so the remaining finite symbol at `(2)` is `-1`. Thus the explicit computation
-and the existence theorem give two independent ways of realizing the same local data.
-By `QuadraticForm.equivalent_iff_globalInvariants_eq`, they give the same isometry class.
+Separately, the system is realized by the explicit regular global form
+$`\langle1, \theta, \theta\rangle`. Its discriminant is the class of $`\theta^2`. Since $`\theta`
+has norm $`-1`, it is positive at one real place and negative at the other, which gives the two
+positive indices. Its Hasse sign at a finite place $`v` is $`(\theta, \theta)_v = (\theta, -1)_v`.
+Away from $`(2)` both entries are units at an odd place, so the symbol is $`1`. At $`(2)` the sign
+comes from Hilbert's product formula for $`\theta` and $`-1`: the two real symbols multiply to
+$`-1`, so the remaining finite symbol at $`(2)` is $`-1`. Thus the explicit computation and the
+existence theorem give two independent ways of realizing the same local data. By
+{name}`QuadraticForm.equivalent_iff_globalInvariants_eq`, they give the same isometry class.
 
 ## Main results
 
-* `TauCeti.NumberField.QuadraticForm.Sqrt5.globalInvariants_weightedSumSquares_one_self_self`:
-  the system of local invariants of `⟨1, θ, θ⟩`.
-* `TauCeti.NumberField.QuadraticForm.Sqrt5.equivalent_weightedSumSquares_one_self_self_iff`:
-  a criterion for isometry to `⟨1, θ, θ⟩` in terms of these invariants.
-* `TauCeti.NumberField.QuadraticForm.Sqrt5.exists_admissible_rank_three`: the admissible
+* {forward}`TauCeti.NumberField.QuadraticForm.Sqrt5.globalInvariants_weightedSumSquares_one_self_self`:
+  the system of local invariants of $`\langle1, \theta, \theta\rangle`.
+* {forward}`TauCeti.NumberField.QuadraticForm.Sqrt5.equivalent_weightedSumSquares_one_self_self_iff`:
+  a criterion for isometry to $`\langle1, \theta, \theta\rangle` in terms of these invariants.
+* {forward}`TauCeti.NumberField.QuadraticForm.Sqrt5.exists_admissible_rank_three`: the admissible
   mixed-signature system, its local realizations, and a global realization obtained from
-  admissibility and identified with `⟨1, θ, θ⟩`.
+  admissibility and identified with $`\langle1, \theta, \theta\rangle`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 72:1, and 71:18 for the
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 72:1, and 71:18 for the
   product formula.
-* J.-P. Serre, *A Course in Arithmetic*, Springer (1973), Chapter III, §2, Theorem 3.
+* J.-P. Serre, _A Course in Arithmetic_, Springer (1973), Chapter III, §2, Theorem 3.
 -/
 
 public section
@@ -69,7 +73,7 @@ open _root_.QuadraticMap
 
 section GlobalForm
 
-/-- The golden-ratio generator `θ` as a unit of `K`. -/
+/-- The golden-ratio generator {lean}`θ` as a unit of {lean}`K`. -/
 private def thetaUnit (hmin : minpoly ℤ θ = X ^ 2 - X - 1) : Kˣ :=
   Units.mk0 (θ : K) fun h => by
     have h1 := congrArg ((↑) : 𝓞 K → K) (TauCeti.NumberField.Sqrt5.mul_sub_one_eq_one hmin)
@@ -79,8 +83,8 @@ private theorem coe_thetaUnit (hmin : minpoly ℤ θ = X ^ 2 - X - 1) :
     (thetaUnit hmin : K) = θ :=
   rfl
 
-/-- Away from the prime `(2)`, the symbol `(θ, -1)_v` is trivial: `2`, `θ` and `-1` are all
-`v`-adic units. -/
+/-- Away from the prime $`(2)`, the symbol $`(\theta, -1)_v` is trivial: $`2`, {lean}`θ` and $`-1`
+are all {lean}`v`-adic units. -/
 private theorem hilbertSymbol_thetaUnit_neg_one_of_ne (hmin : minpoly ℤ θ = X ^ 2 - X - 1)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {v : HeightOneSpectrum (𝓞 K)}
     (hv : v.asIdeal ≠ Ideal.span {(2 : 𝓞 K)}) :
@@ -103,9 +107,9 @@ private theorem hilbertSymbol_thetaUnit_neg_one_of_ne (hmin : minpoly ℤ θ = X
     exact (v.valuation_eq_one_iff_notMem (K := K)).mpr hθ
 
 open scoped Classical in
-/-- At the prime `(2)` the symbol `(θ, -1)_2` is `-1`. This is read off from Hilbert's product
-formula: the symbol is trivial at every other finite place, and of
-the two real symbols exactly one is `-1`, because `θ` is negative at exactly one real place. -/
+/-- At the prime $`(2)` the symbol $`(\theta, -1)_2` is $`-1`. This is read off from Hilbert's
+product formula: the symbol is trivial at every other finite place, and of the two real symbols
+exactly one is $`-1`, because {lean}`θ` is negative at exactly one real place. -/
 private theorem hilbertSymbol_thetaUnit_neg_one_of_eq (hmin : minpoly ℤ θ = X ^ 2 - X - 1)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) {v₂ : HeightOneSpectrum (𝓞 K)}
     (hv₂ : v₂.asIdeal = Ideal.span {(2 : 𝓞 K)}) :
@@ -126,10 +130,10 @@ private theorem hilbertSymbol_thetaUnit_neg_one_of_eq (hmin : minpoly ℤ θ = X
   rwa [hreal, mul_neg_one, neg_eq_iff_eq_neg] at hpf
 
 open scoped Classical in
-/-- **The local invariants of `⟨1, θ, θ⟩` over `ℚ(√5)`.** The diagonal form `⟨1, θ, θ⟩` has rank
-three and trivial plain discriminant; its finite Hasse sign is `-1` exactly at the prime `(2)`,
-and its positive index at a real place `w` is three where `θ` is positive and one where `θ` is
-negative. -/
+/-- *The local invariants of $`\langle1, \theta, \theta\rangle` over $`\mathbb{Q}(\sqrt{5})`.* The
+diagonal form $`\langle1, \theta, \theta\rangle` has rank three and trivial plain discriminant; its
+finite Hasse sign is $`-1` exactly at the prime $`(2)`, and its positive index at a real place $`w`
+is three where {lean}`θ` is positive and one where {lean}`θ` is negative. -/
 theorem globalInvariants_weightedSumSquares_one_self_self (hmin : minpoly ℤ θ = X ^ 2 - X - 1)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (h : (weightedSumSquares K ![1, (θ : K), (θ : K)]).Nondegenerate) :
@@ -180,9 +184,9 @@ theorem globalInvariants_weightedSumSquares_one_self_self (hmin : minpoly ℤ θ
       rw [hset, Set.ncard_singleton]
 
 open scoped Classical in
-/-- A regular form over `ℚ(√5)` is isometric to `⟨1, θ, θ⟩` exactly when it has rank three,
-trivial discriminant, finite Hasse sign `-1` precisely at `(2)`, and positive index three
-where `θ` is positive and one where `θ` is negative. -/
+/-- A regular form over $`\mathbb{Q}(\sqrt{5})` is isometric to $`\langle1, \theta, \theta\rangle`
+exactly when it has rank three, trivial discriminant, finite Hasse sign $`-1` precisely at $`(2)`,
+and positive index three where {lean}`θ` is positive and one where {lean}`θ` is negative. -/
 theorem equivalent_weightedSumSquares_one_self_self_iff
     (hmin : minpoly ℤ θ = X ^ 2 - X - 1) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
@@ -208,10 +212,10 @@ theorem equivalent_weightedSumSquares_one_self_self_iff
 end GlobalForm
 
 open scoped Classical in
-/-- Over `ℚ(√5)` there is an admissible rank-three system of trivial discriminant, with
-positive indices three and one at its two real places and Hasse sign `-1` exactly at the
-prime `(2)`. The system has regular local realizations and a regular global realization with
-these prescribed invariants, isometric to `⟨1, θ, θ⟩`. -/
+/-- Over $`\mathbb{Q}(\sqrt{5})` there is an admissible rank-three system of trivial discriminant,
+with positive indices three and one at its two real places and Hasse sign $`-1` exactly at the prime
+$`(2)`. The system has regular local realizations and a regular global realization with these
+prescribed invariants, isometric to $`\langle1, \theta, \theta\rangle`. -/
 theorem exists_admissible_rank_three
     (hmin : minpoly ℤ θ = X ^ 2 - X - 1)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :

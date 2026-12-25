@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Real
 public import TauCeti.NumberTheory.QuadraticForm.Global.Localization
 public import TauCeti.NumberTheory.QuadraticForm.Global.Signature
 
+set_option doc.verso true
+
 /-!
 # Discriminants of localized quadratic forms
 
@@ -20,8 +22,8 @@ Thus the discriminant attached to an actual localized form agrees with the squar
 by applying the corresponding place map to the global invariant.
 
 At a real place the real square class of the global discriminant is a sign, and it is determined by
-the signature there: it is `(-1)^q` for the negative index `q = n - p` of the localized form of
-rank `n` and positive index `p`.
+the signature there: it is $`(-1)^q` for the negative index $`q = n - p` of the localized form of
+rank $`n` and positive index $`p`.
 -/
 
 public section
@@ -89,7 +91,7 @@ theorem discr_atComplexEmbedding (Q : _root_.QuadraticForm K V) (hQ : Q.Nondegen
   rw [QuadraticForm.formClass_baseChange Q hQ, TauCeti.RegularFormClass.discr_baseChange,
     RingHom.algebraMap_toAlgebra]
 
-/-- At a real place, the image of the global discriminant is the class of `(-1)^q`, where `q` is
+/-- At a real place, the image of the global discriminant is the class of $`(-1)^q`, where $`q` is
 the negative index of the form at that place. -/
 theorem squareClassMap_discr_formClass_eq_realNegativeIndex_nsmul
     (Q : _root_.QuadraticForm K V) (hQ : Q.Nondegenerate)
@@ -100,8 +102,8 @@ theorem squareClassMap_discr_formClass_eq_realNegativeIndex_nsmul
       Q.realNegativeIndex place • TauCeti.squareClass (-1 : ℝˣ) := by
   rw [← discr_atRealPlace, discr_formClass_eq_sigNeg_nsmul, realNegativeIndex_eq_sigNeg]
 
-/-- At a real place, the image of the global discriminant of a form of rank `n` and positive index
-`p` is the class of `(-1)^(n - p)`. -/
+/-- At a real place, the image of the global discriminant of a form of rank $`n` and positive index
+$`p` is the class of $`(-1)^{n - p}`. -/
 theorem squareClassMap_discr_formClass_eq_finrank_sub_realPositiveIndex_nsmul
     (Q : _root_.QuadraticForm K V) (hQ : Q.Nondegenerate)
     (place : {w : InfinitePlace K // w.IsReal}) :

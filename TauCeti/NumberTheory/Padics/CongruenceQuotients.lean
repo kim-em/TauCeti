@@ -21,9 +21,9 @@ set_option doc.verso true
 Truncation modulo $`p^n` on units, the map
 $`\mathbb{Z}_p^x \to (\mathbb{Z}/p^n\mathbb{Z})^x` given by {name}`PadicInt.unitsToZModPow` at
 level $`n`, is a surjective continuous homomorphism with kernel the principal unit group
-$`U^n = 1 + p^n \mathbb{Z}_p`, and these kernels form a neighbourhood basis of $`1`. This file records the consequences that make the
-finite groups $`(\mathbb{Z}/p^n\mathbb{Z})^x` a complete system of finite coordinates for
-$`\mathbb{Z}_p^x`:
+$`U^n = 1 + p^n \mathbb{Z}_p`, and these kernels form a neighbourhood basis of $`1`. This file
+records the consequences that make the finite groups $`(\mathbb{Z}/p^n\mathbb{Z})^x` a complete
+system of finite coordinates for $`\mathbb{Z}_p^x`:
 
 * the quotient $`\mathbb{Z}_p^x / U^n` is identified with $`(\mathbb{Z}/p^n\mathbb{Z})^x`
   ({forward}`TauCeti.unitsToZModPowQuotient`), so two units have the same truncation modulo $`p^n`

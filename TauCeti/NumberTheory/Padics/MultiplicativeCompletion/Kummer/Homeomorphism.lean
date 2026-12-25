@@ -8,18 +8,20 @@ module
 public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Kummer.Cohomology
 public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Kummer.Topology
 
+set_option doc.verso true
+
 /-!
 # The topology of compact Tate Kummer cohomology
 
-The quotient topology on continuous `H¹(G_K, ℤ_p(1))` agrees with the inverse-limit topology
-of the discrete finite-level Kummer cohomology groups. Consequently, if the power-class
-quotients of `Kˣ` are discrete, the p-adic Kummer equivalence with the multiplicative completion
-is a homeomorphism. Over a nonarchimedean local field in which `p` is invertible, the
-power-class quotients are finite and discrete, so this compares the profinite topologies.
+The quotient topology on continuous $`H^1(G_K, \mathbb{Z}_p(1))` agrees with the inverse-limit
+topology of the discrete finite-level Kummer cohomology groups. Consequently, if the power-class
+quotients of $`K^x` are discrete, the p-adic Kummer equivalence with the multiplicative completion
+is a homeomorphism. Over a nonarchimedean local field in which $`p` is invertible, the power-class
+quotients are finite and discrete, so this compares the profinite topologies.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Appendix B, §2, Propositions 2.3 and 2.7.
+* K. Rubin, _Euler Systems_, Appendix B, §2, Propositions 2.3 and 2.7.
 -/
 
 public section
@@ -45,7 +47,7 @@ def padicKummerCohomologyContinuousLinearEquiv (hp : IsUnit (p : K)) :
     (padicKummerContinuousLinearEquiv p K hp).symm
 
 /-- The underlying linear equivalence of the topological comparison is
-`padicKummerCohomologyEquiv`. -/
+{name}`padicKummerCohomologyEquiv`. -/
 @[simp]
 theorem padicKummerCohomologyContinuousLinearEquiv_toLinearEquiv (hp : IsUnit (p : K)) :
     (padicKummerCohomologyContinuousLinearEquiv p K hp).toLinearEquiv =
@@ -59,7 +61,7 @@ theorem padicKummerCohomologyContinuousLinearEquiv_toLinearEquiv (hp : IsUnit (p
   rw [LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply, padicKummerEquiv_apply,
     padicKummerMap_padicKummerCohomologyEquiv]
 
-/-- The continuous comparison acts by `padicKummerCohomologyEquiv`. -/
+/-- The continuous comparison acts by {name}`padicKummerCohomologyEquiv`. -/
 @[simp]
 theorem padicKummerCohomologyContinuousLinearEquiv_apply (hp : IsUnit (p : K))
     (x : continuousCohomology 1 (compactTateCoefficients p K)) :
@@ -67,7 +69,7 @@ theorem padicKummerCohomologyContinuousLinearEquiv_apply (hp : IsUnit (p : K))
   congrArg (fun e : _ ≃ₗ[ℤ_[p]] _ ↦ e x)
     (padicKummerCohomologyContinuousLinearEquiv_toLinearEquiv p K hp)
 
-/-- The inverse continuous comparison acts by the inverse of `padicKummerCohomologyEquiv`. -/
+/-- The inverse continuous comparison acts by the inverse of {name}`padicKummerCohomologyEquiv`. -/
 @[simp]
 theorem padicKummerCohomologyContinuousLinearEquiv_symm_apply (hp : IsUnit (p : K))
     (a : Additive (padicCompletionUnits p K)) :

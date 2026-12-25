@@ -7,6 +7,9 @@ module
 
 public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.LayerTateModule.Decomposition
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.ProjectiveKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of the tame-frame relation module
@@ -18,13 +21,13 @@ cohomology computations of the p-adic completion of units.
 
 ## Main result
 
-* `AlgEquiv.exists_relationModule_surjective_isIso_groupCohomology`: the relation-module
+* {forward}`AlgEquiv.exists_relationModule_surjective_isIso_groupCohomology`: the relation-module
   surjection has free rank-one kernel and induces an isomorphism in every positive degree.
   Degree two is the cohomological compatibility in the proof of NSW (7.4.1).
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., proof of
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., proof of
   (7.4.1).
 -/
 
@@ -38,13 +41,13 @@ variable {p : ℕ} [Fact p.Prime] {L K : Type} [Field L] [Field K] [Algebra K L]
 
 local notation "Λ" => MonoidAlgebra ℤ_[p] (L ≃ₐ[K] L)
 
-/-- **The relation-module surjection on cohomology** (the comparison of `H²(G, R^ab(p))` with
-`H²(G, A(L))` in the proof of NSW (7.4.1)). Let `L/K` be a finite Galois extension of `p`-adic
-fields with group `G` and `N = [K : ℚ_p]`. Let `σ, τ` generate
-`G`, with the order of `τ` prime to `p`. Then for every generating family `g` of `G` of size
-`N + 2` there is a surjection `β` from the relation module of `g` onto `A(L)` with kernel
-isomorphic to `ℤ_p[G]`, and `β` induces an isomorphism `Hⁿ⁺¹(G, R) ≅ Hⁿ⁺¹(G, A(L))` for every
-`n`. -/
+/-- *The relation-module surjection on cohomology* (the comparison of $`H^2(G, R^{ab}(p))` with
+$`H^2(G, A(L))` in the proof of NSW (7.4.1)). Let $`L/K` be a finite Galois extension of
+{lean}`p`-adic fields with group $`G` and $`N = [K : \mathbb{Q}_p]`. Let $`\sigma, \tau` generate
+$`G`, with the order of {lean}`τ` prime to {lean}`p`. Then for every generating family {lean}`g` of
+$`G` of size $`N + 2` there is a surjection $`\beta` from the relation module of {lean}`g` onto
+$`A(L)` with kernel isomorphic to $`\mathbb{Z}_p[G]`, and $`\beta` induces an isomorphism
+$`H^{n+1}(G, R) \cong H^{n+1}(G, A(L))` for every $`n`. -/
 theorem exists_relationModule_surjective_isIso_groupCohomology [Algebra ℚ_[p] L]
     [Module.Finite ℚ_[p] L] [Algebra ℚ_[p] K] [IsScalarTower ℚ_[p] K L] [IsGalois K L]
     (σ τ : L ≃ₐ[K] L) (hgen : Subgroup.closure {σ, τ} = ⊤)

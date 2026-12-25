@@ -10,22 +10,24 @@ import TauCeti.NumberTheory.LocalField.QuadraticForm.Brauer
 import TauCeti.NumberTheory.QuadraticForm.Global.SignPrescription
 import TauCeti.NumberTheory.QuadraticForm.Global.ProductFormula
 
+set_option doc.verso true
+
 /-!
 # Realizing ternary global invariants
 
-Every admissible rank-three invariant system over a number field in any universe is realized by
-a regular ternary form. The construction is a scaled pure quaternion norm form
-`d⟨-a, -b, ab⟩`, where `d` represents the prescribed plain discriminant. Its finite Hasse sign is
-`(a,b) · (-1,-d)`. Hilbert sign prescription supplies `a,b`; at real places the discriminant
-and Hasse sign distinguish the four possible signatures of a ternary form.
+Every admissible rank-three invariant system over a number field in any universe is realized by a
+regular ternary form. The construction is a scaled pure quaternion norm form
+$`d\langle-a, -b, ab\rangle`, where $`d` represents the prescribed plain discriminant. Its finite
+Hasse sign is $`(a,b) \cdot (-1,-d)`. Hilbert sign prescription supplies $`a,b`; at real places the
+discriminant and Hasse sign distinguish the four possible signatures of a ternary form.
 
 This gives existence, including local isometries to any family realizing the system, without a
 local-global isotropy or representation theorem.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, 71:19 and 72:1.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter V, §3, for pure quaternion
+* O. T. O'Meara, _Introduction to Quadratic Forms_, 71:19 and 72:1.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter V, §3, for pure quaternion
   norm forms and their Hasse invariants.
 -/
 

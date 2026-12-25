@@ -7,45 +7,52 @@ module
 
 public import Mathlib.NumberTheory.Padics.Measure.Basic
 public import TauCeti.Topology.ContinuousMap.Clopen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of measures to clopen subsets
 
-For a topological space `X`, a clopen subset `s` and a topological commutative ring `R`,
-a measure on `X` restricts to a measure on `s` by integrating extensions by zero of test functions
-on `s`:
-`restrictClopen s μ f = μ (zeroExtendClopen R s f)`. In the other direction, pushforward along the
-inclusion `s ↪ X` (Mathlib's `AbstractMeasure.map (ContinuousMap.subtypeVal s)`) extends a measure
-on `s` to `X`. Restriction is a left inverse of this extension, and extending the restriction of
-`μ` integrates `f` to `μ (χ_s * f)`, where `χ_s` is the characteristic function of `s`.
+For a topological space $`X`, a clopen subset $`s` and a topological commutative ring $`R`, a
+measure on $`X` restricts to a measure on $`s` by integrating extensions by zero of test functions
+on $`s`:
+$`\operatorname{restrictClopen}(s, \mu, f) = \mu(\operatorname{zeroExtendClopen}(R, s, f))`. In the
+other direction, pushforward along the inclusion $`s \hookrightarrow X` (Mathlib's
+{name}`AbstractMeasure.map` applied to {name}`ContinuousMap.subtypeVal` of $`s`) extends a measure
+on $`s` to $`X`. Restriction is a left inverse of this extension, and extending the restriction of
+$`\mu` integrates $`f` to $`\mu(\chi_s \cdot f)`, where $`\chi_s` is the characteristic function of
+$`s`.
 
-Consequently a measure on `X` comes from a (necessarily unique) measure on `s` exactly when it
-kills every test function vanishing on `s`, and the measures on `X` split as the product of the
-measures on `s` and on its complement. These operations are what later restrict measures on
-`ℤ_p` to residue classes and to the units.
+Consequently a measure on $`X` comes from a (necessarily unique) measure on $`s` exactly when it
+kills every test function vanishing on $`s`, and the measures on $`X` split as the product of the
+measures on $`s` and on its complement. These operations are what later restrict measures on
+$`\mathbb{Z}_p` to residue classes and to the units.
 
-All statements allow measures with values in a topological `R`-module `E`. No topology or norm is
+All statements allow measures with values in a topological $`R`-module $`E`. No topology or norm is
 installed on the measure carrier.
 
 ## Main definitions
 
-* `AbstractMeasure.restrictClopen s`: the `R`-linear restriction `D(X, R) → D(s, R)`.
-* `AbstractMeasure.clopenDecomposition s`: the `R`-linear equivalence
-  `D(X, R) ≃ D(s, R) × D(sᶜ, R)` given by the two restrictions.
+* {forward}`AbstractMeasure.restrictClopen` of $`s`: the $`R`-linear restriction
+  $`D(X, R) \to D(s, R)`.
+* {forward}`AbstractMeasure.clopenDecomposition` of $`s`: the $`R`-linear equivalence
+  $`D(X, R) \simeq D(s, R) \times D(s^c, R)` given by the two restrictions.
 
 ## Main results
 
-* `AbstractMeasure.restrictClopen_map_subtype`: restriction after extension is the identity.
-* `AbstractMeasure.map_subtype_restrictClopen_apply`: extension after restriction is
+* {forward}`AbstractMeasure.restrictClopen_map_subtype`: restriction after extension is the
+  identity.
+* {forward}`AbstractMeasure.map_subtype_restrictClopen_apply`: extension after restriction is
   multiplication of test functions by the characteristic function.
-* `AbstractMeasure.restrictClopen_map_preimage`: restriction commutes with pushforward along `φ`
-  when the source clopen is the preimage of the target clopen.
-* `AbstractMeasure.existsUnique_map_subtype_iff`: a measure on `X` is the extension of a
-  unique measure on `s` if and only if it kills every test function vanishing on `s`.
+* {forward}`AbstractMeasure.restrictClopen_map_preimage`: restriction commutes with pushforward
+  along $`\varphi` when the source clopen is the preimage of the target clopen.
+* {forward}`AbstractMeasure.existsUnique_map_subtype_iff`: a measure on $`X` is the extension of a
+  unique measure on $`s` if and only if it kills every test function vanishing on $`s`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.2,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.2,
   Definitions 3.7–3.8, and §3.5.3, Remark 3.31.
 -/
 
@@ -59,21 +66,21 @@ variable {X Y R E : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
   [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E] [Module R E] [ContinuousSMul R E]
 
-/-- The restriction of a measure on `X` to a clopen subset `s`: it integrates a test function on
-`s` against the original measure after extending it by zero. -/
+/-- The restriction of a measure on {lean}`X` to a clopen subset {lean}`s`: it integrates a test
+function on {lean}`s` against the original measure after extending it by zero. -/
 noncomputable def restrictClopen (s : Clopens X) :
     AbstractMeasure X R E →ₗ[R] AbstractMeasure s R E where
   toFun μ := μ ∘L zeroExtendClopen R s
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- The restriction of `μ` integrates `f` to the integral of its extension by zero. -/
+/-- The restriction of {lean}`μ` integrates {lean}`f` to the integral of its extension by zero. -/
 @[simp]
 theorem restrictClopen_apply (s : Clopens X) (μ : AbstractMeasure X R E) (f : C(s, R)) :
     restrictClopen s μ f = μ (zeroExtendClopen R s f) :=
   (rfl)
 
-/-- Restricting the extension of a measure on `s` recovers that measure. -/
+/-- Restricting the extension of a measure on {lean}`s` recovers that measure. -/
 @[simp]
 theorem restrictClopen_map_subtype (s : Clopens X) (ν : AbstractMeasure s R E) :
     restrictClopen s (map (X := s) (subtypeVal (s : Set X)) ν) = ν := by
@@ -101,7 +108,8 @@ theorem restrictClopen_map_subtype_of_disjoint {s t : Clopens X} (hst : Disjoint
   rw [map_zero, _root_.zero_apply, coe_toCLMEquiv, restrictClopen_apply, map_apply,
     hzero, map_zero]
 
-/-- Extending the restriction of `μ` to `s` integrates `f` to `μ (χ_s * f)`. -/
+/-- Extending the restriction of {lean}`μ` to {lean}`s` integrates {lean}`f` to
+$`\mu(\chi_s \cdot f)`. -/
 theorem map_subtype_restrictClopen_apply (s : Clopens X) (μ : AbstractMeasure X R E)
     (f : C(X, R)) :
     map (subtypeVal (s : Set X)) (restrictClopen s μ) f =
@@ -111,22 +119,23 @@ theorem map_subtype_restrictClopen_apply (s : Clopens X) (μ : AbstractMeasure X
     rw [comp_apply, subtypeVal_apply, restrict_apply]
   rw [map_apply, restrictClopen_apply, hres, zeroExtendClopen_restrict]
 
-/-- The restriction of a Dirac measure at a point of `s` is the Dirac measure at that point. -/
+/-- The restriction of a Dirac measure at a point of {lean}`s` is the Dirac measure at that point.
+-/
 @[simp]
 theorem restrictClopen_dirac_mem (s : Clopens X) {x : X} (hx : x ∈ s) :
     restrictClopen s (dirac R x) = dirac R ⟨x, hx⟩ := by
   ext f
   simp [hx]
 
-/-- The restriction of a Dirac measure at a point outside `s` vanishes. -/
+/-- The restriction of a Dirac measure at a point outside {lean}`s` vanishes. -/
 @[simp]
 theorem restrictClopen_dirac_not_mem (s : Clopens X) {x : X} (hx : x ∉ s) :
     restrictClopen s (dirac R x) = 0 := by
   refine toCLMEquiv.injective (ContinuousLinearMap.ext fun f ↦ ?_)
   simp [hx]
 
-/-- Restriction commutes with pushforward along `φ` when the source clopen is the preimage of the
-target clopen. -/
+/-- Restriction commutes with pushforward along {lean}`φ` when the source clopen is the preimage of
+the target clopen. -/
 theorem restrictClopen_map_preimage (φ : C(X, Y)) {s : Clopens X} {t : Clopens Y}
     (hst : (s : Set X) = φ ⁻¹' t) (μ : AbstractMeasure X R E) :
     restrictClopen t (map φ μ) =
@@ -144,7 +153,7 @@ theorem restrictClopen_map_preimage (φ : C(X, Y)) {s : Clopens X} {t : Clopens 
   · have hφx : φ x ∉ t := fun h ↦ hx ((Set.ext_iff.1 hst x).2 h)
     rw [comp_apply, zeroExtendClopen_apply_not_mem t f hφx, zeroExtendClopen_apply_not_mem s _ hx]
 
-/-- A measure is the sum of the extensions of its restrictions to `s` and to `sᶜ`. -/
+/-- A measure is the sum of the extensions of its restrictions to {lean}`s` and to $`s^c`. -/
 theorem map_subtype_restrictClopen_add_compl (s : Clopens X) (μ : AbstractMeasure X R E) :
     map (subtypeVal (s : Set X)) (restrictClopen s μ) +
       map (subtypeVal ((sᶜ : Clopens X) : Set X)) (restrictClopen sᶜ μ) = μ := by
@@ -155,8 +164,8 @@ theorem map_subtype_restrictClopen_add_compl (s : Clopens X) (μ : AbstractMeasu
   rw [_root_.add_apply, map_apply, map_apply, restrictClopen_apply, restrictClopen_apply, hres,
     hres, ← map_add, zeroExtendClopen_restrict_add_compl]
 
-/-- Extending the restriction of `μ` to `s` recovers `μ` exactly when `μ` kills every test
-function vanishing on `s`. -/
+/-- Extending the restriction of {lean}`μ` to {lean}`s` recovers {lean}`μ` exactly when {lean}`μ`
+kills every test function vanishing on {lean}`s`. -/
 theorem map_subtype_restrictClopen_eq_self_iff (s : Clopens X) (μ : AbstractMeasure X R E) :
     map (subtypeVal (s : Set X)) (restrictClopen s μ) = μ ↔
       ∀ f : C(X, R), (∀ x : s, f x = 0) → μ f = 0 := by
@@ -176,15 +185,16 @@ theorem map_subtype_restrictClopen_eq_self_iff (s : Clopens X) (μ : AbstractMea
     have hsum := map_subtype_restrictClopen_add_compl s μ
     rwa [hcompl, add_zero] at hsum
 
-/-- A measure that is the extension of a measure on `s` is the extension of its restriction. -/
+/-- A measure that is the extension of a measure on {lean}`s` is the extension of its restriction.
+-/
 theorem eq_restrictClopen_of_map_subtype_eq {s : Clopens X} {μ : AbstractMeasure X R E}
     {ν : AbstractMeasure s R E} (h : map (subtypeVal (s : Set X)) ν = μ) :
     ν = restrictClopen s μ := by
   rw [← h, restrictClopen_map_subtype]
 
-/-- A measure on `X` is the extension of a unique measure on the clopen subset `s` if and only if
-it kills every test function vanishing on `s`; the measure on `s` is then `restrictClopen s μ`
-(`eq_restrictClopen_of_map_subtype_eq`). -/
+/-- A measure on {lean}`X` is the extension of a unique measure on the clopen subset {lean}`s` if
+and only if it kills every test function vanishing on {lean}`s`; the measure on {lean}`s` is then
+{lean}`restrictClopen s μ` ({name}`eq_restrictClopen_of_map_subtype_eq`). -/
 theorem existsUnique_map_subtype_iff (s : Clopens X) (μ : AbstractMeasure X R E) :
     (∃! ν : AbstractMeasure s R E, map (subtypeVal (s : Set X)) ν = μ) ↔
       ∀ f : C(X, R), (∀ x : s, f x = 0) → μ f = 0 := by
@@ -195,8 +205,8 @@ theorem existsUnique_map_subtype_iff (s : Clopens X) (μ : AbstractMeasure X R E
   · intro h
     exact ⟨restrictClopen s μ, h, fun ν hν ↦ eq_restrictClopen_of_map_subtype_eq hν⟩
 
-/-- The decomposition of measures on `X` into their restrictions to a clopen subset `s` and to its
-complement. The inverse recombines a pair by adding the two extensions. -/
+/-- The decomposition of measures on {lean}`X` into their restrictions to a clopen subset {lean}`s`
+and to its complement. The inverse recombines a pair by adding the two extensions. -/
 noncomputable def clopenDecomposition (s : Clopens X) :
     AbstractMeasure X R E ≃ₗ[R] AbstractMeasure s R E × AbstractMeasure ↥sᶜ R E :=
   LinearEquiv.ofLinearMap ((restrictClopen s).prod (restrictClopen sᶜ))
@@ -208,7 +218,7 @@ noncomputable def clopenDecomposition (s : Clopens X) :
         restrictClopen_map_subtype_of_disjoint disjoint_compl_left])
     (LinearMap.ext (map_subtype_restrictClopen_add_compl s))
 
-/-- The two components of the decomposition are the restrictions to `s` and to `sᶜ`. -/
+/-- The two components of the decomposition are the restrictions to {lean}`s` and to $`s^c`. -/
 @[simp]
 theorem clopenDecomposition_apply (s : Clopens X) (μ : AbstractMeasure X R E) :
     clopenDecomposition s μ = (restrictClopen s μ, restrictClopen sᶜ μ) :=
@@ -224,7 +234,7 @@ theorem clopenDecomposition_symm_apply (s : Clopens X)
 
 section Examples
 
-/-- The clopen `{0}` of the two-point space. -/
+/-- The clopen {lean}`({0} : Set (Fin 2))` of the two-point space. -/
 private def zeroClopen : Clopens (Fin 2) := ⟨{0}, isClopen_discrete {0}⟩
 
 private theorem zero_mem_zeroClopen : (0 : Fin 2) ∈ zeroClopen := rfl

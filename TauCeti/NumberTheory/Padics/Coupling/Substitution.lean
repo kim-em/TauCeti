@@ -10,51 +10,61 @@ public import TauCeti.RingTheory.MvPowerSeries.CopySubst
 import TauCeti.RingTheory.Derivation.Basic
 import TauCeti.RingTheory.MvPowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Exp.Subst
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coupling substitution of copies
 
-Fix an index set `ι`, a distinguished index `c₀` and scalars `δ : ι → R`. The coupling
-substitution replaces, in the factor `c` of a product `∏ c, F_c`, the variables `z` by
-`δ_(c₀) z' + z''` for `c = c₀` and by `δ_c z'` otherwise, in two copies `z'` (copy `0`) and `z''`
-(copy `1`) of the variables. It is the substitution of copies `copySubst (couplingSubst δ c₀ c)`
-with the coefficients `couplingSubst δ c₀ c = ![δ c, if c = c₀ then 1 else 0]`.
+Fix an index set $`\iota`, a distinguished index $`c_0` and scalars $`\delta : \iota \to R`. The
+coupling substitution replaces, in the factor $`c` of a product $`\prod_c F_c`, the variables $`z`
+by $`\delta_{c_0} z' + z''` for $`c = c_0` and by $`\delta_c z'` otherwise, in two copies $`z'`
+(copy $`0`) and $`z''` (copy $`1`) of the variables. It is the substitution of copies
+$`\operatorname{copySubst}(\operatorname{couplingSubst}(\delta, c_0, c))` with the coefficients
+$`\operatorname{couplingSubst}(\delta, c_0, c) = (\delta(c), \text{if } c = c_0 \text{ then } 1 \text{ else } 0)`.
 
-Only the factor `c₀` involves `z''`. So the derivative of the product in `z''_x` differentiates
-that factor alone: it is `(∂_x F_(c₀))(δ_(c₀) z' + z'')` times the other factors. If
-`∂_x F_(c₀) = L F_(c₀)`, this is `L(δ_(c₀) z' + z'')` times the whole product. Both hold for any
-set of variables, by the chain rule `MvPowerSeries.pderiv_copySubst`. If the `δ c` and `1` have
-norm at most `1`, so do the coefficients `couplingSubst δ c₀ c k`, which is the hypothesis of the
-coefficient selection `TauCeti.exists_le_prod_nnNorm_coeff_of_le_nnNorm_coeff_prod_copySubst`.
+Only the factor $`c_0` involves $`z''`. So the derivative of the product in $`z''_x` differentiates
+that factor alone: it is $`(\partial_x F_{c_0})(\delta_{c_0} z' + z'')` times the other factors. If
+$`\partial_x F_{c_0} = L F_{c_0}`, this is $`L(\delta_{c_0} z' + z'')` times the whole product. Both
+hold for any set of variables, by the chain rule {name}`MvPowerSeries.pderiv_copySubst`. If the
+$`\delta c` and $`1` have norm at most $`1`, so do the coefficients
+$`\operatorname{couplingSubst}(\delta, c_0, c, k)`, which is the hypothesis of the coefficient
+selection {name}`TauCeti.exists_le_prod_nnNorm_coeff_of_le_nnNorm_coeff_prod_copySubst`.
 
 In the proof of the Riemann hypothesis this substitution separates, along a family of couplings,
-the variable raised to a power of `p` from the one that occurs linearly.
+the variable raised to a power of $`p` from the one that occurs linearly.
 
 ## Main definitions and results
 
-* `TauCeti.couplingSubst`: the coefficients of the coupling substitution, with
-  `TauCeti.couplingSubst_def` and the simp lemmas `TauCeti.couplingSubst_zero` and
-  `TauCeti.couplingSubst_one` evaluating them.
-* `TauCeti.nnNorm_couplingSubst_le_one`: the coefficients have norm at most one when `δ c` and `1`
-  do.
-* `TauCeti.pderiv_prod_copySubst_couplingSubst`: the derivative in the copy `z''` of the product
-  differentiates the factor `c₀` alone.
-* `TauCeti.pderiv_prod_copySubst_couplingSubst_of_pderiv_eq_mul`: if `∂_x F_(c₀) = L F_(c₀)`, the
-  derivative is `L(δ_(c₀) z' + z'')` times the product.
-* `MvPowerSeries.prod_copySubst_couplingSubst_factor` factors an indexed product when
-  its distinguished factor has the form `F i₀ = W exp(c Z)`.
+* {forward}`TauCeti.couplingSubst`: the coefficients of the coupling substitution, with
+  {forward}`TauCeti.couplingSubst_def` and the simp lemmas {forward}`TauCeti.couplingSubst_zero` and
+  {forward}`TauCeti.couplingSubst_one` evaluating them.
+* {forward}`TauCeti.nnNorm_couplingSubst_le_one`: the coefficients have norm at most one when
+  $`\delta c` and $`1` do.
+* {forward}`TauCeti.pderiv_prod_copySubst_couplingSubst`: the derivative in the copy $`z''` of the
+  product differentiates the factor $`c_0` alone.
+* {forward}`TauCeti.pderiv_prod_copySubst_couplingSubst_of_pderiv_eq_mul`: if
+  $`\partial_x F_{c_0} = L F_{c_0}`, the derivative is $`L(\delta_{c_0} z' + z'')` times the
+  product.
+* {forward}`MvPowerSeries.prod_copySubst_couplingSubst_factor` factors an indexed product when
+  its distinguished factor has the form $`F i_0 = W \exp(c Z)`.
 
 ## References
 
-* `TauCeti.couplingSubst`, `TauCeti.nnNorm_couplingSubst_le_one` and
-  `TauCeti.pderiv_prod_copySubst_couplingSubst_of_pderiv_eq_mul` adapt `New.couplingSubst`,
-  `New.norm_couplingSubst_le_one` and `New.pderiv_prod_copySubst_couplingSubst` in
-  `src/New/Derivatives/Sharpness/Couplings.lean` of
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709>. There the index
-  type is `Fin (n + 1)` with `c₀ = 0` and `δ 0 = 1`, the scalars lie in `ℂ_[p]`, the variables are
-  finite and every factor is the same series. Here the index set, the distinguished index and the
-  factors are arbitrary, any set of variables is allowed, and the norm bound holds in every
-  seminormed ring. The factor-isolation rule `TauCeti.pderiv_prod_copySubst_couplingSubst` is new.
+* {forward}`TauCeti.couplingSubst`, {forward}`TauCeti.nnNorm_couplingSubst_le_one` and
+  {forward}`TauCeti.pderiv_prod_copySubst_couplingSubst_of_pderiv_eq_mul` adapt the source's
+  New.couplingSubst, the source's norm bound on the coupling coefficients and the source's
+  derivative rule for the coupled product in
+  [src/New/Derivatives/Sharpness/Couplings.lean][Couplings] of
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709`. There the
+  index type is {forward_lean}`Fin (n + 1)` with $`c_0 = 0` and $`\delta 0 = 1`, the scalars lie in
+  $`\mathbb{C}_p`, the variables are finite and every factor is the same series. Here the index set,
+  the distinguished index and the factors are arbitrary, any set of variables is allowed, and the
+  norm bound holds in every seminormed ring. The factor-isolation rule
+  {forward}`TauCeti.pderiv_prod_copySubst_couplingSubst` is new.
+
+[Couplings]: https://github.com/leanprover-community/riemann-hypothesis/blob/3ad0b4b58709ee1275b7020c90ba97eb1eabd6e5/src/New/Derivatives/Sharpness/Couplings.lean
 -/
 
 public section
@@ -63,13 +73,17 @@ namespace TauCeti
 
 open MvPowerSeries Finset
 
-/-- The coefficients of the coupling substitution `z_(c₀) = δ_(c₀) z' + z''`, `z_c = δ_c z'` for
-`c ≠ c₀`, in two copies `z'` (copy `0`) and `z''` (copy `1`) of the variables: the copy `0` has
-coefficient `δ c`, and the copy `1` has coefficient `1` for `c = c₀` and `0` otherwise.
+/-- The coefficients of the coupling substitution $`z_{c_0} = \delta_{c_0} z' + z''`,
+$`z_c = \delta_c z'` for $`c \ne c_0`, in two copies $`z'` (copy $`0`) and $`z''` (copy $`1`) of the
+variables: the copy $`0` has coefficient {lean}`δ c`, and the copy $`1` has coefficient $`1` for
+$`c = c_0` and $`0` otherwise.
 
-This is `New.couplingSubst` in `src/New/Derivatives/Sharpness/Couplings.lean` of
-<https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709>, there for the
-index type `Fin (n + 1)` with `c₀ = 0`. -/
+This is the source's New.couplingSubst in [src/New/Derivatives/Sharpness/Couplings.lean][Couplings]
+of {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709`, there for
+the index type {forward_lean}`Fin (n + 1)` with $`c_0 = 0`.
+
+[Couplings]: https://github.com/leanprover-community/riemann-hypothesis/blob/3ad0b4b58709ee1275b7020c90ba97eb1eabd6e5/src/New/Derivatives/Sharpness/Couplings.lean
+-/
 def couplingSubst {ι R : Type*} [DecidableEq ι] [Zero R] [One R] (δ : ι → R) (c₀ c : ι) :
     Fin 2 → R :=
   ![δ c, if c = c₀ then 1 else 0]
@@ -82,29 +96,36 @@ section ZeroOne
 
 variable [Zero R] [One R] (δ : ι → R) (c₀ c : ι)
 
-/-- The coefficient family `couplingSubst δ c₀ c` is `![δ c, if c = c₀ then 1 else 0]`. -/
+/-- The coefficient family {lean}`couplingSubst δ c₀ c` is {lean}`![δ c, if c = c₀ then 1 else 0]`.
+-/
 theorem couplingSubst_def : couplingSubst δ c₀ c = ![δ c, if c = c₀ then 1 else 0] := by
   rfl
 
-/-- The copy `0` of `couplingSubst δ c₀ c` has coefficient `δ c`. -/
+/-- The copy $`0` of {lean}`couplingSubst δ c₀ c` has coefficient {lean}`δ c`. -/
 @[simp]
 theorem couplingSubst_zero : couplingSubst δ c₀ c 0 = δ c := by
   simp [couplingSubst_def]
 
-/-- The copy `1` of `couplingSubst δ c₀ c` has coefficient `1` for `c = c₀` and `0` otherwise. -/
+/-- The copy $`1` of {lean}`couplingSubst δ c₀ c` has coefficient $`1` for $`c = c_0` and $`0`
+otherwise. -/
 @[simp]
 theorem couplingSubst_one : couplingSubst δ c₀ c 1 = if c = c₀ then 1 else 0 := by
   simp [couplingSubst_def]
 
 end ZeroOne
 
-/-- **The coupling coefficients have norm at most one.** In a seminormed ring, if `‖δ c‖₊ ≤ 1` and
-`‖1‖₊ ≤ 1`, then every coefficient of `couplingSubst δ c₀ c` has norm at most `1`. This is the
-hypothesis `ha` of `TauCeti.exists_le_prod_nnNorm_coeff_of_le_nnNorm_coeff_prod_copySubst`.
+/-- *The coupling coefficients have norm at most one.* In a seminormed ring, if {lean}`‖δ c‖₊ ≤ 1`
+and {lean}`‖(1 : R)‖₊ ≤ 1`, then every coefficient of {lean}`couplingSubst δ c₀ c` has norm at most
+$`1`. This is the hypothesis ha of
+{name}`TauCeti.exists_le_prod_nnNorm_coeff_of_le_nnNorm_coeff_prod_copySubst`.
 
-This adapts `New.norm_couplingSubst_le_one` in `src/New/Derivatives/Sharpness/Couplings.lean` of
-<https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709>, there over
-`ℂ_[p]`. -/
+This adapts the source's norm bound on the coupling coefficients in
+[src/New/Derivatives/Sharpness/Couplings.lean][Couplings] of
+{url}`https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709`, there over
+$`\mathbb{C}_p`.
+
+[Couplings]: https://github.com/leanprover-community/riemann-hypothesis/blob/3ad0b4b58709ee1275b7020c90ba97eb1eabd6e5/src/New/Derivatives/Sharpness/Couplings.lean
+-/
 theorem nnNorm_couplingSubst_le_one [SeminormedRing R] {δ : ι → R} {c : ι} (hδ : ‖δ c‖₊ ≤ 1)
     (h_one : ‖(1 : R)‖₊ ≤ 1) (c₀ : ι) (k : Fin 2) : ‖couplingSubst δ c₀ c k‖₊ ≤ 1 := by
   match k with
@@ -122,9 +143,10 @@ end Coefficients
 
 variable {σ R ι : Type*} [CommRing R] [DecidableEq ι]
 
-/-- **Only the factor `c₀` involves the copy `z''`.** With `c₀ ∈ s`, the derivative of
-`∏ c ∈ s, (F c) (couplingSubst δ c₀ c)` in `z''_x` is `(∂_x F_(c₀))(δ_(c₀) z' + z'')` times the
-product of the other factors. Any set of variables is allowed. -/
+/-- *Only the factor {lean}`c₀` involves the copy $`z''`.* With $`c_0 \in s`, the derivative of
+{lean}`∏ c ∈ s, copySubst (couplingSubst δ c₀ c) (F c)` in $`z''_x` is
+$`(\partial_x F_{c_0})(\delta_{c_0} z' + z'')` times the product of the other factors. Any set of
+variables is allowed. -/
 theorem pderiv_prod_copySubst_couplingSubst (δ : ι → R) {c₀ : ι} {s : Finset ι} (hc₀ : c₀ ∈ s)
     (F : ι → MvPowerSeries σ R) (x : σ) :
     pderiv (x, 1) (∏ c ∈ s, copySubst (couplingSubst δ c₀ c) (F c)) =
@@ -138,16 +160,20 @@ theorem pderiv_prod_copySubst_couplingSubst (δ : ι → R) {c₀ : ι} {s : Fin
   rw [Derivation.leibniz_prod, sum_eq_single_of_mem c₀ hc₀ h_rest]
   simp [pderiv_copySubst, smul_eq_mul, mul_comm]
 
-/-- **The derivative in the copy `z''` after a coupling substitution.** Let `c₀ ∈ s` and
-`∂_x F_(c₀) = L F_(c₀)`. Then the derivative of `G = ∏ c ∈ s, (F c) (couplingSubst δ c₀ c)`, that
-is, of `G(z', z'') = F_(c₀)(δ_(c₀) z' + z'') ∏_(c ∈ s, c ≠ c₀) F_c(δ_c z')`, in `z''_x` is
-`L(δ_(c₀) z' + z'') G`. Any set of variables is allowed.
+/-- *The derivative in the copy $`z''` after a coupling substitution.* Let $`c_0 \in s` and
+$`\partial_x F_{c_0} = L F_{c_0}`. Then the derivative of $`G` =
+{lean}`∏ c ∈ s, copySubst (couplingSubst δ c₀ c) (F c)`, that is, of
+$`G(z', z'') = F_{c_0}(\delta_{c_0} z' + z'') \prod_{c \in s, c \ne c_0} F_c(\delta_c z')`, in
+$`z''_x` is $`L(\delta_{c_0} z' + z'') G`. Any set of variables is allowed.
 
-This adapts `New.pderiv_prod_copySubst_couplingSubst` in
-`src/New/Derivatives/Sharpness/Couplings.lean` of
-<https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709>, there over
-`Fin (n + 1)` with `c₀ = 0`, `δ 0 = 1`, finitely many variables and one series `F` in every
-factor. -/
+This adapts the source's derivative rule for the coupled product in
+[src/New/Derivatives/Sharpness/Couplings.lean][Couplings] of
+{url}`https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709`, there over
+{forward_lean}`Fin (n + 1)` with $`c_0 = 0`, $`\delta 0 = 1`, finitely many variables and one series
+{lean}`F` in every factor.
+
+[Couplings]: https://github.com/leanprover-community/riemann-hypothesis/blob/3ad0b4b58709ee1275b7020c90ba97eb1eabd6e5/src/New/Derivatives/Sharpness/Couplings.lean
+-/
 theorem pderiv_prod_copySubst_couplingSubst_of_pderiv_eq_mul (δ : ι → R) {c₀ : ι}
     {s : Finset ι} (hc₀ : c₀ ∈ s) {F : ι → MvPowerSeries σ R} {L : MvPowerSeries σ R} {x : σ}
     (hF : pderiv x (F c₀) = L * F c₀) :
@@ -162,11 +188,12 @@ namespace MvPowerSeries
 
 open Finset TauCeti
 
-/-- Suppose the distinguished factor has the form `F i₀ = W exp(c Z)`, where `W` has inverse
-`Winv` and `Z` has zero constant term. The product of the coupling substitutions factors as
-the exponential of `c` times the difference of the two translated copies of `Z`, times three
-factors. These are the copy `![1, 0]` of the product `U` of the rescaled series, the translated
-copy `![δ i₀, 1]` of `W`, and the copy `![δ i₀, 0]` of `Winv`. -/
+/-- Suppose the distinguished factor has the form $`F i_0 = W \exp(c Z)`, where {lean}`W` has
+inverse {lean}`Winv` and {lean}`Z` has zero constant term. The product of the coupling substitutions
+factors as the exponential of {lean}`c` times the difference of the two translated copies of
+{lean}`Z`, times three factors. These are the copy {lean}`![1, 0]` of the product {lean}`U` of the
+rescaled series, the translated copy {lean}`![δ i₀, 1]` of {lean}`W`, and the copy
+{lean}`![δ i₀, 0]` of {lean}`Winv`. -/
 theorem prod_copySubst_couplingSubst_factor {X K I : Type*} [CommRing K] [Algebra ℚ K]
     [Fintype I] [DecidableEq I]
     (F : I → MvPowerSeries X K) (U W Winv Z : MvPowerSeries X K) (c : K) (δ : I → K) (i₀ : I)

@@ -7,22 +7,27 @@ module
 
 public import Mathlib.Algebra.Polynomial.Module.Basic
 public import TauCeti.NumberTheory.Padics.Distribution.AnalyticStage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial coefficients in an analytic stage
 
-At level `h`, the coefficient vectors vanishing above degree `k` form the submodule
-`polynomialSubmodule S k`. When `p^h ≠ 0`, restricting to the indices
-`ZMod (p^h) × Fin (k+1)` identifies it isometrically with the finite product of coefficient
-modules. Degree truncation is always a contractive projection onto this submodule and converges
-in norm to the original coefficient vector. The union over all degrees is dense.
+At level $`h`, the coefficient vectors vanishing above degree $`k` form the submodule
+{forward (full := TauCeti.AnalyticStage.polynomialSubmodule)}`polynomialSubmodule` over scalars
+$`S`. When $`p^h \ne 0`, restricting to the indices
+{forward_lean}`ZMod (p^h) × Fin (k+1)` identifies it isometrically with the finite product of
+coefficient modules. Degree truncation is always a contractive projection onto this submodule and
+converges in norm to the original coefficient vector. The union over all degrees is dense.
 
-For coefficients in a complete ultrametric `ℤ_p`-module, these vectors evaluate on each
-disc to a polynomial in the normalized coordinate `w = (x-a)/p^h`. The polynomial on a
-disc uses Mathlib's `PolynomialModule`; its monomials are `w^j`, without extra powers of
-`p^h`. The evaluated functions form `locallyPolynomialSubmodule S k`, the image under
-analytic-stage evaluation. The coefficient model is kept distinct from this image:
-no injectivity of evaluation is assumed.
+For coefficients in a complete ultrametric $`\mathbb{Z}_p`-module, these vectors evaluate on each
+disc to a polynomial in the normalized coordinate $`w = (x-a)/p^h`. The polynomial on a
+disc uses Mathlib's {name}`PolynomialModule`; its monomials are $`w^j`, without extra powers of
+$`p^h`. The evaluated functions form
+{forward (full := TauCeti.AnalyticStage.locallyPolynomialSubmodule)}`locallyPolynomialSubmodule`
+(over $`S`, in degree $`k`), the image under analytic-stage evaluation. The coefficient model is
+kept distinct from this image: no injectivity of evaluation is assumed.
 
 Raising the analytic level preserves the degree bound on coefficients, so the evaluated
 polynomial submodules increase with the level as well as with the degree.
@@ -41,7 +46,7 @@ section Coefficients
 
 variable (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E]
 
-/-- The additive subgroup of coefficient vectors vanishing above degree `k`. -/
+/-- The additive subgroup of coefficient vectors vanishing above degree {lean}`k`. -/
 def polynomialAddSubgroup (k : ℕ) : AddSubgroup (AnalyticStage p h E) where
   carrier := {c | ∀ a n, k < n → c (a, n) = 0}
   zero_mem' := by simp
@@ -53,7 +58,7 @@ def polynomialAddSubgroup (k : ℕ) : AddSubgroup (AnalyticStage p h E) where
 theorem mem_polynomialAddSubgroup (c : AnalyticStage p h E) :
     c ∈ polynomialAddSubgroup k ↔ ∀ a n, k < n → c (a, n) = 0 := Iff.rfl
 
-/-- Coefficient vectors of discwise polynomials of degree at most `k` in the normalized
+/-- Coefficient vectors of discwise polynomials of degree at most {lean}`k` in the normalized
 disc coordinate. -/
 def polynomialSubmodule (k : ℕ) : Submodule S (AnalyticStage p h E) where
   __ := (polynomialAddSubgroup (p := p) (h := h) (E := E) k).toAddSubmonoid
@@ -77,7 +82,8 @@ theorem norm_coe_polynomialSubmodule
     (c : polynomialSubmodule (p := p) (h := h) (E := E) S k) :
     ‖(c : AnalyticStage p h E)‖ = ‖c‖ := (rfl)
 
-/-- A coefficient vector has degree at most `k` precisely when its higher coefficients vanish. -/
+/-- A coefficient vector has degree at most {lean}`k` precisely when its higher coefficients vanish.
+-/
 @[simp]
 theorem mem_polynomialSubmodule (c : AnalyticStage p h E) :
     c ∈ polynomialSubmodule S k ↔ ∀ a n, k < n → c (a, n) = 0 := Iff.rfl
@@ -87,7 +93,7 @@ theorem polynomialSubmodule_mono {l : ℕ} (hkl : k ≤ l) :
     polynomialSubmodule (p := p) (h := h) (E := E) S k ≤ polynomialSubmodule S l :=
   fun _ hc a n hn ↦ hc a n (hkl.trans_lt hn)
 
-/-- A normalized disc monomial of degree at most `k` is a polynomial coefficient vector. -/
+/-- A normalized disc monomial of degree at most {lean}`k` is a polynomial coefficient vector. -/
 theorem single_mem_polynomialSubmodule (a : ZMod (p ^ h)) {n : ℕ} (hn : n ≤ k) (e : E) :
     ZeroAtInftyContinuousMap.single (a, n) e ∈ polynomialSubmodule S k := by
   intro b m hm
@@ -96,11 +102,11 @@ theorem single_mem_polynomialSubmodule (a : ZMod (p ^ h)) {n : ℕ} (hn : n ≤ 
   have hmn : m = n := congrArg Prod.snd heq
   exact hm.not_ge (hmn.symm ▸ hn)
 
-/-- Truncation of every disc expansion after degree `k`. -/
+/-- Truncation of every disc expansion after degree {lean}`k`. -/
 noncomputable def polynomialTruncation (k : ℕ) : AnalyticStage p h E →L[S] AnalyticStage p h E :=
   ZeroAtInftyContinuousMap.indicatorCLM S {i | i.2 ≤ k}
 
-/-- Truncation keeps exactly the coefficients of degree at most `k`. -/
+/-- Truncation keeps exactly the coefficients of degree at most {lean}`k`. -/
 @[simp]
 theorem polynomialTruncation_apply (c : AnalyticStage p h E) (i : ZMod (p ^ h) × ℕ) :
     polynomialTruncation S k c i = if i.2 ≤ k then c i else 0 := by
@@ -113,7 +119,7 @@ theorem polynomialTruncation_mem (c : AnalyticStage p h E) :
   intro a n hn
   simp only [polynomialTruncation_apply, not_le_of_gt hn, ite_false]
 
-/-- A vector is fixed by degree truncation exactly when its degree is at most `k`. -/
+/-- A vector is fixed by degree truncation exactly when its degree is at most {lean}`k`. -/
 @[simp]
 theorem polynomialTruncation_eq_self_iff (c : AnalyticStage p h E) :
     polynomialTruncation S k c = c ↔ c ∈ polynomialSubmodule S k := by
@@ -164,7 +170,7 @@ private theorem ofPolynomialCoeffs_apply (v : ZMod (p ^ h) × Fin (k + 1) → E)
   congrFun (ZeroAtInftyContinuousMap.coe_mkOfDiscrete _ _) i
 
 /-- Polynomial coefficient vectors are the finite product with one coordinate for each disc
-and each degree `0, …, k`. The product has its native maximum norm. -/
+and each degree $`0, \ldots, k`. The product has its native maximum norm. -/
 noncomputable def polynomialEquiv (k : ℕ) :
     polynomialSubmodule (p := p) (h := h) (E := E) S k ≃ₗᵢ[S]
       (ZMod (p ^ h) × Fin (k + 1) → E) where
@@ -309,8 +315,8 @@ theorem eval_eq_discPolynomial
   · intro n _
     exact smul_zero _
 
-/-- Continuous functions represented by degree-at-most-`k` polynomials in the normalized
-coordinate on every level-`h` disc. This is the image of the coefficient submodule. -/
+/-- Continuous functions represented by degree-at-most-{lean}`k` polynomials in the normalized
+coordinate on every level-{lean}`h` disc. This is the image of the coefficient submodule. -/
 noncomputable def locallyPolynomialSubmodule (k : ℕ) : Submodule S C(ℤ_[p], E) :=
   (polynomialSubmodule (p := p) (h := h) (E := E) S k).map (eval S).toLinearMap
 
@@ -322,7 +328,8 @@ theorem mem_locallyPolynomialSubmodule (f : C(ℤ_[p], E)) :
       ∃ c ∈ polynomialSubmodule (p := p) (h := h) (E := E) S k, eval S c = f :=
   Submodule.mem_map
 
-/-- A function polynomial on level-`h` discs is polynomial of the same degree on finer discs. -/
+/-- A function polynomial on level-{lean}`h` discs is polynomial of the same degree on finer discs.
+-/
 theorem locallyPolynomialSubmodule_mono_level {l : ℕ} (hhl : h ≤ l) :
     locallyPolynomialSubmodule (p := p) (h := h) (E := E) S k ≤
       locallyPolynomialSubmodule (p := p) (h := l) (E := E) S k := by

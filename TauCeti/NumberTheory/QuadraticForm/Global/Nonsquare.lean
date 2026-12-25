@@ -11,6 +11,8 @@ import TauCeti.NumberTheory.LocalField.Squares
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.Algebra.Group.Units.Basic
 
+set_option doc.verso true
+
 /-!
 # A global nonsquare at prescribed places
 
@@ -19,15 +21,15 @@ in every corresponding completion. At a finite place its valuation is prescribed
 at a real place its image is negative. At every other real place it is positive, hence a square.
 The simultaneous choice uses weak approximation.
 
-This supplies the radicand in the unprescribed form of Hilbert sign prescription: at each
-selected place the associated quadratic extension is a field rather than a split algebra. With
-no real place selected, it supplies the radicand `β` of the correction planes `⟨1, -β⟩` and
-`⟨α, -αβ⟩` in the construction of a form with prescribed local behavior, which must be a square
-at every archimedean place.
+This supplies the radicand in the unprescribed form of Hilbert sign prescription: at each selected
+place the associated quadratic extension is a field rather than a split algebra. With no real place
+selected, it supplies the radicand $`\beta` of the correction planes $`\langle1, -\beta\rangle` and
+$`\langle\alpha, -\alpha\beta\rangle` in the construction of a form with prescribed local behavior,
+which must be a square at every archimedean place.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 71:19 and 72:1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 71:19 and 72:1.
 -/
 
 public section

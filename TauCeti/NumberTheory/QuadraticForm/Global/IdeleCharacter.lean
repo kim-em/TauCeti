@@ -10,85 +10,91 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.ArchimedeanSymbol
 import TauCeti.NumberTheory.HilbertSymbol.ExtensionNorm
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Bimultiplicativity
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hilbert character of the idele group
 
-For `b ∈ Kˣ` in a number field `K`, the **idele Hilbert character** of `b` is the homomorphism
+For $`b \in K^x` in a number field $`K`, the *idele Hilbert character* of $`b` is the homomorphism
 
-`φ_b : 𝕀_K →* {±1},   φ_b(x) = ∏_v (x_v, b)_v,`
+the homomorphism $`\varphi_b \colon \mathbb{I}_K \to \{\pm 1\}`,
+$`\varphi_b(x) = \prod_v (x_v, b)_v`,
 
-where `v` runs over all places of `K`, `x_v` is the coordinate of the idele `x` at `v`, and
-`(·, ·)_v` is the norm-equation Hilbert symbol `TauCeti.hilbertSymbol` read over the completion
-`K_v`. The product is a finite one: at a finite place not above `2` at which both `x_v` and `b` are
-local units the symbol is `1`, and almost every finite place is of this kind. It is multiplicative
-because the Hilbert symbol is multiplicative in its first argument over every nonarchimedean local
-field, and over `ℝ` and `ℂ`.
+where $`v` runs over all places of $`K`, $`x_v` is the coordinate of the idele $`x` at $`v`, and
+$`(\cdot, \cdot)_v` is the norm-equation Hilbert symbol {name}`TauCeti.hilbertSymbol` read over the
+completion $`K_v`. The product is a finite one: at a finite place not above $`2` at which both
+$`x_v` and $`b` are local units the symbol is $`1`, and almost every finite place is of this kind.
+It is multiplicative because the Hilbert symbol is multiplicative in its first argument over every
+nonarchimedean local field, and over $`\mathbb{R}` and $`\mathbb{C}`.
 
-By the norm-equation definition of the symbol, `(x_v, b)_v = 1` says that `x_v` is a norm from
-`K_v(√b)`, so an idele lies in the kernel of `φ_b` exactly when it is a local non-norm at an even
-number of places. This is the character used in the proof of Hilbert sign prescription
-(O'Meara 71:19a) to describe the subgroup `Kˣ · N_{K(√b)/K}(𝕀_{K(√b)})` of `𝕀_K` as the kernel of
-`φ_b`. That description also needs the product formula for the Hilbert symbol and the norm index
-theorem, neither of which is proved here.
+By the norm-equation definition of the symbol, $`(x_v, b)_v = 1` says that $`x_v` is a norm from
+$`K_v(\sqrt{b})`, so an idele lies in the kernel of $`\varphi_b` exactly when it is a local non-norm
+at an even number of places. This is the character used in the proof of Hilbert sign prescription
+(O'Meara 71:19a) to describe the subgroup $`K^x \cdot N_{K(\sqrt{b})/K}(\mathbb{I}_{K(\sqrt{b})})`
+of $`\mathbb{I}_K` as the kernel of $`\varphi_b`. That description also needs the product formula
+for the Hilbert symbol and the norm index theorem, neither of which is proved here.
 
-This file constructs `φ_b`, computes it on the ideles concentrated at one place, and proves that it
-is onto `{±1}` exactly when `b` is a nonsquare at some finite or real place, in which case its
-kernel has index two. A complex place contributes nothing, since every element of `ℂ` is a square.
-It also proves that the idele norms from any number field `L ⊇ K` in which `b` is a square, for
-instance `L = K(√b)`, lie in the kernel of `φ_b`: at a place `v` of `K` the coordinate of such a
-norm is a product of norms from completions `L_w` containing a square root of `b`, hence a norm
-from `K_v(√b)`.
+This file constructs $`\varphi_b`, computes it on the ideles concentrated at one place, and proves
+that it is onto $`\{\pm 1\}` exactly when $`b` is a nonsquare at some finite or real place, in which
+case its kernel has index two. A complex place contributes nothing, since every element of
+$`\mathbb{C}` is a square. It also proves that the idele norms from any number field
+$`L \supseteq K` in which $`b` is a square, for instance $`L = K(\sqrt{b})`, lie in the kernel of
+$`\varphi_b`: at a place $`v` of $`K` the coordinate of such a norm is a product of norms from
+completions $`L_w` containing a square root of $`b`, hence a norm from $`K_v(\sqrt{b})`.
 
-Finally, it proves the two statements about ideles that turn the description of the kernel into
-sign prescription. For a finite set of finite places at which `b` is a nonsquare and a finite set
-of real places at which `b` is negative, some idele has local symbol `-1` with `b` exactly at those
-places, and its image under `φ_b` is `-1` to the number of places. If an idele lies in
-`Kˣ · N_{L/K}(𝕀_L)` for such an `L`, then some `a ∈ Kˣ` has the same local symbols with `b` as the
-idele at every place. So once that idele, for an even number of places, is known to lie in
-`Kˣ · N_{K(√b)/K}(𝕀_{K(√b)})`, an element `a` with the prescribed symbols follows.
+Finally, it proves the two statements about ideles that turn the description of the kernel into sign
+prescription. For a finite set of finite places at which $`b` is a nonsquare and a finite set of
+real places at which $`b` is negative, some idele has local symbol $`-1` with $`b` exactly at those
+places, and its image under $`\varphi_b` is $`-1` to the number of places. If an idele lies in
+$`K^x \cdot N_{L/K}(\mathbb{I}_L)` for such an $`L`, then some $`a \in K^x` has the same local
+symbols with $`b` as the idele at every place. So once that idele, for an even number of places, is
+known to lie in $`K^x \cdot N_{K(\sqrt{b})/K}(\mathbb{I}_{K(\sqrt{b})})`, an element $`a` with the
+prescribed symbols follows.
 
 ## Main definitions
 
-* `TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter`: the idele Hilbert character `φ_b`.
+* {forward}`TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter`: the idele Hilbert character
+  $`\varphi_b`.
 
 ## Main results
 
-* `TauCeti.NumberField.QuadraticForm.hasFiniteMulSupport_hilbertSymbol_ideleFiniteCoord`: the
-  local symbols `(x_v, b)_v` at the finite places have finite support.
-* `TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_apply`: the product formula defining
-  `φ_b`.
-* `TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_ofAdicCompletion`,
-  `TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_ofCompletion`: on an idele
-  concentrated at one place, `φ_b` is the local symbol at that place.
-* `TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_ofCompletion_of_isReal`: at a real
-  place that local symbol is the real symbol, read through the real embedding.
-* `TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_unitEmbedding`: on the principal idele
-  of `a ∈ Kˣ`, `φ_b` is the product of the global symbols `(a, b)_v` over the finite and real
-  places, the product that Hilbert's product formula says is `1`.
-* `TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_eq_one_iff`: `φ_b` is trivial exactly
-  when `b` is a square at every finite place and positive at every real place.
-* `TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_surjective_iff`,
-  `TauCeti.NumberField.QuadraticForm.index_ker_ideleHilbertCharacter`: otherwise `φ_b` is onto
-  `{±1}`, and its kernel has index two.
-* `TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_ideleNormMap`,
-  `TauCeti.NumberField.QuadraticForm.range_ideleNormMap_le_ker_ideleHilbertCharacter`: if `b` is a
-  square in `L`, then `φ_b` is trivial on `N_{L/K}(𝕀_L)`.
-* `TauCeti.NumberField.QuadraticForm.hilbertSymbol_ideleFiniteCoord_ideleNormMap`,
-  `TauCeti.NumberField.QuadraticForm.hilbertSymbol_ideleInfiniteCoord_ideleNormMap`: more
-  precisely, every local symbol of such an idele norm with `b` is `1`.
-* `QuadraticForm.hilbertSymbol_ideleInfiniteCoord_unitEmbedding_mul_ideleNormMap`: at an infinite
-  place, `a · N_{L/K}(y)` has the local symbols of `a`.
-* `TauCeti.NumberField.QuadraticForm.exists_hilbertSymbol_eq_of_mem_sup_range_ideleNormMap`: an
-  idele in `Kˣ · N_{L/K}(𝕀_L)` has the local symbols of a global element.
-* `TauCeti.NumberField.QuadraticForm.exists_idele_hilbertSymbol_eq_ite`: an idele with local
-  symbol `-1` exactly at prescribed finite places where `b` is a nonsquare and real places where
-  `b` is negative.
+* {forward}`TauCeti.NumberField.QuadraticForm.hasFiniteMulSupport_hilbertSymbol_ideleFiniteCoord`:
+  the local symbols $`(x_v, b)_v` at the finite places have finite support.
+* {forward}`TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_apply`: the product formula
+  defining $`\varphi_b`.
+* {forward}`TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_ofAdicCompletion`,
+  {forward}`TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_ofCompletion`: on an idele
+  concentrated at one place, $`\varphi_b` is the local symbol at that place.
+* {forward}`TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_ofCompletion_of_isReal`: at a
+  real place that local symbol is the real symbol, read through the real embedding.
+* {forward}`TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_unitEmbedding`: on the principal
+  idele of $`a \in K^x`, $`\varphi_b` is the product of the global symbols $`(a, b)_v` over the
+  finite and real places, the product that Hilbert's product formula says is $`1`.
+* {forward}`TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_eq_one_iff`: $`\varphi_b` is
+  trivial exactly when $`b` is a square at every finite place and positive at every real place.
+* {forward}`TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_surjective_iff`,
+  {forward}`TauCeti.NumberField.QuadraticForm.index_ker_ideleHilbertCharacter`: otherwise
+  $`\varphi_b` is onto $`\{\pm 1\}`, and its kernel has index two.
+* {forward}`TauCeti.NumberField.QuadraticForm.ideleHilbertCharacter_ideleNormMap`,
+  {forward}`TauCeti.NumberField.QuadraticForm.range_ideleNormMap_le_ker_ideleHilbertCharacter`: if
+  $`b` is a square in $`L`, then $`\varphi_b` is trivial on $`N_{L/K}(\mathbb{I}_L)`.
+* {forward}`TauCeti.NumberField.QuadraticForm.hilbertSymbol_ideleFiniteCoord_ideleNormMap`,
+  {forward}`TauCeti.NumberField.QuadraticForm.hilbertSymbol_ideleInfiniteCoord_ideleNormMap`: more
+  precisely, every local symbol of such an idele norm with $`b` is $`1`.
+* {forward (full := TauCeti.NumberField.QuadraticForm.hilbertSymbol_ideleInfiniteCoord_unitEmbedding_mul_ideleNormMap)}`QuadraticForm.hilbertSymbol_ideleInfiniteCoord_unitEmbedding_mul_ideleNormMap`:
+  at an infinite place, $`a \cdot N_{L/K}(y)` has the local symbols of $`a`.
+* {forward}`TauCeti.NumberField.QuadraticForm.exists_hilbertSymbol_eq_of_mem_sup_range_ideleNormMap`:
+  an idele in $`K^x \cdot N_{L/K}(\mathbb{I}_L)` has the local symbols of a global element.
+* {forward}`TauCeti.NumberField.QuadraticForm.exists_idele_hilbertSymbol_eq_ite`: an idele with
+  local symbol $`-1` exactly at prescribed finite places where $`b` is a nonsquare and real places
+  where $`b` is negative.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 71:19 and 71:19a.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §2.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 71:19 and 71:19a.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §2.
 -/
 
 public section
@@ -102,9 +108,9 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### The local symbols -/
 
-/-- **Finite support of the local symbols of an idele.** For an idele `x` and `b ∈ Kˣ`, the
-Hilbert symbol `(x_v, b)_v` over the completion `K_v` is `1` at all but finitely many finite
-places `v`. -/
+/-- *Finite support of the local symbols of an idele.* For an idele {lean}`x` and $`b \in K^x`, the
+Hilbert symbol $`(x_v, b)_v` over the completion $`K_v` is $`1` at all but finitely many finite
+places $`v`. -/
 theorem hasFiniteMulSupport_hilbertSymbol_ideleFiniteCoord (x : IdeleGroup (𝓞 K) K) (b : Kˣ) :
     Function.HasFiniteMulSupport fun v : HeightOneSpectrum (𝓞 K) ↦
       hilbertSymbol (v.ideleFiniteCoord x) (v.unitAtFinitePlace b) := by
@@ -117,10 +123,10 @@ theorem hasFiniteMulSupport_hilbertSymbol_ideleFiniteCoord (x : IdeleGroup (𝓞
 
 /-! ### The character -/
 
-/-- **The idele Hilbert character** `φ_b(x) = ∏_v (x_v, b)_v` of `b ∈ Kˣ`: the product over all
-places `v` of `K` of the Hilbert symbol, over the completion `K_v`, of the coordinate `x_v` of the
-idele `x` and the image of `b`. The product over the finite places is a finite one by
-`hasFiniteMulSupport_hilbertSymbol_ideleFiniteCoord`. -/
+/-- *The idele Hilbert character* $`\varphi_b(x) = \prod_v (x_v, b)_v` of $`b \in K^x`: the product
+over all places $`v` of {lean}`K` of the Hilbert symbol, over the completion $`K_v`, of the
+coordinate $`x_v` of the idele $`x` and the image of {lean}`b`. The product over the finite places
+is a finite one by {name}`hasFiniteMulSupport_hilbertSymbol_ideleFiniteCoord`. -/
 def ideleHilbertCharacter (b : Kˣ) : IdeleGroup (𝓞 K) K →* ℤˣ where
   toFun x := (∏ w : InfinitePlace K, hilbertSymbol (w.ideleInfiniteCoord x)
       (Units.map (algebraMap K w.Completion).toMonoidHom b)) *
@@ -140,8 +146,8 @@ theorem ideleHilbertCharacter_apply (b : Kˣ) (x : IdeleGroup (𝓞 K) K) :
     ∏ᶠ v : HeightOneSpectrum (𝓞 K), hilbertSymbol (v.ideleFiniteCoord x) (v.unitAtFinitePlace b) :=
   (rfl)
 
-/-- On an idele concentrated at a finite place `v`, the idele Hilbert character of `b` is the
-Hilbert symbol over `K_v` of the coordinate at `v` and the image of `b`. -/
+/-- On an idele concentrated at a finite place {lean}`v`, the idele Hilbert character of {lean}`b`
+is the Hilbert symbol over $`K_v` of the coordinate at {lean}`v` and the image of {lean}`b`. -/
 @[simp]
 theorem ideleHilbertCharacter_ofAdicCompletion (b : Kˣ) (v : HeightOneSpectrum (𝓞 K))
     (u : (v.adicCompletion K)ˣ) :
@@ -151,8 +157,9 @@ theorem ideleHilbertCharacter_ofAdicCompletion (b : Kˣ) (v : HeightOneSpectrum 
       rw [ideleFiniteCoord_ofAdicCompletion_of_ne v' hv', hilbertSymbol_one_left]]
   simp
 
-/-- On an idele concentrated at an infinite place `w`, the idele Hilbert character of `b` is the
-Hilbert symbol over the completion `K_w` of the coordinate at `w` and the image of `b`. -/
+/-- On an idele concentrated at an infinite place {lean}`w`, the idele Hilbert character of
+{lean}`b` is the Hilbert symbol over the completion $`K_w` of the coordinate at {lean}`w` and the
+image of {lean}`b`. -/
 @[simp]
 theorem ideleHilbertCharacter_ofCompletion (b : Kˣ) (w : InfinitePlace K) (u : w.Completionˣ) :
     ideleHilbertCharacter b (IdeleGroup.ofCompletion (𝓞 K) K w u) =
@@ -162,9 +169,9 @@ theorem ideleHilbertCharacter_ofCompletion (b : Kˣ) (w : InfinitePlace K) (u : 
       (by simp)]
   simp
 
-/-- On an idele concentrated at a real place `w`, the idele Hilbert character of `b` is the real
-Hilbert symbol of the coordinate at `w`, read in `ℝ`, and the image of `b` under the real
-embedding at `w`. -/
+/-- On an idele concentrated at a real place {lean}`w`, the idele Hilbert character of {lean}`b` is
+the real Hilbert symbol of the coordinate at {lean}`w`, read in $`\mathbb{R}`, and the image of
+{lean}`b` under the real embedding at {lean}`w`. -/
 theorem ideleHilbertCharacter_ofCompletion_of_isReal (b : Kˣ)
     (w : {w : InfinitePlace K // w.IsReal}) (u : w.val.Completionˣ) :
     ideleHilbertCharacter b (IdeleGroup.ofCompletion (𝓞 K) K w.val u) =
@@ -175,9 +182,10 @@ theorem ideleHilbertCharacter_ofCompletion_of_isReal (b : Kˣ)
     hilbertSymbol_units_map_ringEquiv]
 
 open scoped Classical in
-/-- **The idele Hilbert character on a principal idele.** For `a, b ∈ Kˣ`, the image under `φ_b`
-of the principal idele of `a` is the product of the Hilbert symbols `(a_v, b_v)_v` over the finite
-places, read in the completions `K_v`, and over the real places, read in `ℝ`. -/
+/-- *The idele Hilbert character on a principal idele.* For $`a, b \in K^x`, the image under
+$`\varphi_b` of the principal idele of {lean}`a` is the product of the Hilbert symbols
+$`(a_v, b_v)_v` over the finite places, read in the completions $`K_v`, and over the real places,
+read in $`\mathbb{R}`. -/
 theorem ideleHilbertCharacter_unitEmbedding (a b : Kˣ) :
     ideleHilbertCharacter b (IdeleGroup.unitEmbedding (𝓞 K) K a) =
       (∏ᶠ v : HeightOneSpectrum (𝓞 K),
@@ -199,8 +207,8 @@ theorem ideleHilbertCharacter_unitEmbedding (a b : Kˣ) :
 
 /-! ### Triviality and surjectivity -/
 
-/-- **Triviality of the idele Hilbert character.** `φ_b` is trivial exactly when `b` is a square
-in the completion at every finite place and positive at every real place. -/
+/-- *Triviality of the idele Hilbert character.* $`\varphi_b` is trivial exactly when {lean}`b` is a
+square in the completion at every finite place and positive at every real place. -/
 theorem ideleHilbertCharacter_eq_one_iff (b : Kˣ) :
     ideleHilbertCharacter b = 1 ↔
       (∀ v : HeightOneSpectrum (𝓞 K), IsSquare (v.unitAtFinitePlace b)) ∧
@@ -238,8 +246,8 @@ theorem ideleHilbertCharacter_eq_one_iff (b : Kˣ) :
         ((isSquare_unitAtRealPlace_iff ⟨w, hw⟩ b).mpr (hreal ⟨w, hw⟩))
     · exact hilbertSymbol_completion_eq_one_of_isComplex hw _ _
 
-/-- **Surjectivity of the idele Hilbert character.** `φ_b` is onto `{±1}` exactly when `b` is a
-nonsquare in the completion at some finite place or negative at some real place. -/
+/-- *Surjectivity of the idele Hilbert character.* $`\varphi_b` is onto $`\{\pm 1\}` exactly when
+{lean}`b` is a nonsquare in the completion at some finite place or negative at some real place. -/
 theorem ideleHilbertCharacter_surjective_iff (b : Kˣ) :
     Function.Surjective (ideleHilbertCharacter b) ↔
       (∃ v : HeightOneSpectrum (𝓞 K), ¬IsSquare (v.unitAtFinitePlace b)) ∨
@@ -255,7 +263,7 @@ theorem ideleHilbertCharacter_surjective_iff (b : Kˣ) :
   refine or_congr Iff.rfl (exists_congr fun w ↦ ?_)
   rw [← isSquare_unitAtRealPlace_iff, not_isSquare_unitAtRealPlace_iff]
 
-/-- **The kernel of the idele Hilbert character has index two** when `b` is a nonsquare in the
+/-- *The kernel of the idele Hilbert character has index two* when {lean}`b` is a nonsquare in the
 completion at some finite place or negative at some real place. -/
 theorem index_ker_ideleHilbertCharacter {b : Kˣ}
     (hb : (∃ v : HeightOneSpectrum (𝓞 K), ¬IsSquare (v.unitAtFinitePlace b)) ∨
@@ -273,10 +281,11 @@ variable {L : Type*} [Field L] [NumberField L] [Algebra K L] {b : Kˣ}
 
 open scoped AdicCompletionExtension in
 attribute [local instance] AbsoluteValue.Completion.algebraOfLiesOver in
-/-- **The finite coordinates of an idele norm are local norms.** If `b ∈ Kˣ` is a square in a
-number field `L` over `K`, then at every finite place `v` of `K` the coordinate of an idele norm
-from `L` has Hilbert symbol `1` with `b`. It is a product of norms from completions `L_w` in which
-`b` is a square, so it is a norm from `K_v(√b)`. -/
+/-- *The finite coordinates of an idele norm are local norms.* If $`b \in K^x` is a square in a
+number field {lean}`L` over {lean}`K`, then at every finite place {lean}`v` of {lean}`K` the
+coordinate of an idele norm from {lean}`L` has Hilbert symbol $`1` with {lean}`b`. It is a product
+of norms from completions $`L_w` in which {lean}`b` is a square, so it is a norm from
+$`K_v(\sqrt{b})`. -/
 @[simp↓] theorem hilbertSymbol_ideleFiniteCoord_ideleNormMap (hb : IsSquare (algebraMap K L b))
     (x : IdeleGroup (𝓞 L) L) (v : HeightOneSpectrum (𝓞 K)) :
     hilbertSymbol (v.ideleFiniteCoord (GlobalNumberFields.ideleNormMap K L x))
@@ -294,9 +303,9 @@ from `L` has Hilbert symbol `1` with `b`. It is a product of norms from completi
   exact hb.map _
 
 attribute [local instance] AbsoluteValue.Completion.algebraOfLiesOver in
-/-- **The infinite coordinates of an idele norm are local norms.** If `b ∈ Kˣ` is a square in a
-number field `L` over `K`, then at every infinite place `v` of `K` the coordinate of an idele norm
-from `L` has Hilbert symbol `1` with `b`. -/
+/-- *The infinite coordinates of an idele norm are local norms.* If $`b \in K^x` is a square in a
+number field {lean}`L` over {lean}`K`, then at every infinite place {lean}`v` of {lean}`K` the
+coordinate of an idele norm from {lean}`L` has Hilbert symbol $`1` with {lean}`b`. -/
 @[simp↓] theorem hilbertSymbol_ideleInfiniteCoord_ideleNormMap (hb : IsSquare (algebraMap K L b))
     (x : IdeleGroup (𝓞 L) L) (v : InfinitePlace K) :
     hilbertSymbol (v.ideleInfiniteCoord (GlobalNumberFields.ideleNormMap K L x))
@@ -315,9 +324,9 @@ from `L` has Hilbert symbol `1` with `b`. -/
     ← IsScalarTower.algebraMap_apply, IsScalarTower.algebraMap_apply K L]
   exact hb.map _
 
-/-- **Idele norms lie in the kernel of the idele Hilbert character.** If `b ∈ Kˣ` is a square in a
-number field `L` over `K`, then `φ_b` is trivial on the idele norms `N_{L/K}(𝕀_L)`: every local
-symbol of an idele norm is `1`. -/
+/-- *Idele norms lie in the kernel of the idele Hilbert character.* If $`b \in K^x` is a square in a
+number field {lean}`L` over {lean}`K`, then $`\varphi_b` is trivial on the idele norms
+$`N_{L/K}(\mathbb{I}_L)`: every local symbol of an idele norm is $`1`. -/
 @[simp]
 theorem ideleHilbertCharacter_ideleNormMap (hb : IsSquare (algebraMap K L b))
     (x : IdeleGroup (𝓞 L) L) :
@@ -326,16 +335,18 @@ theorem ideleHilbertCharacter_ideleNormMap (hb : IsSquare (algebraMap K L b))
     finprod_eq_one_of_forall_eq_one (hilbertSymbol_ideleFiniteCoord_ideleNormMap hb x), mul_one]
   exact Finset.prod_eq_one fun v _ ↦ hilbertSymbol_ideleInfiniteCoord_ideleNormMap hb x v
 
-/-- **The idele norm group lies in the kernel of the idele Hilbert character.** If `b ∈ Kˣ` is a
-square in a number field `L` over `K`, then `N_{L/K}(𝕀_L) ≤ ker φ_b`. -/
+/-- *The idele norm group lies in the kernel of the idele Hilbert character.* If $`b \in K^x` is a
+square in a number field {lean}`L` over {lean}`K`, then $`N_{L/K}(\mathbb{I}_L) \le \ker \varphi_b`.
+-/
 theorem range_ideleNormMap_le_ker_ideleHilbertCharacter (hb : IsSquare (algebraMap K L b)) :
     (GlobalNumberFields.ideleNormMap K L).range ≤ (ideleHilbertCharacter b).ker := by
   rintro _ ⟨x, rfl⟩
   exact ideleHilbertCharacter_ideleNormMap hb x
 
-/-- **Infinite local symbols of `a · N_{L/K}(y)`.** If `b ∈ Kˣ` is a square in a number field `L`
-over `K`, then at every infinite place `w` of `K` the idele `a · N_{L/K}(y)` has the same Hilbert
-symbol with `b` as `a ∈ Kˣ`: the coordinate of the idele norm `N_{L/K}(y)` is a local norm. -/
+/-- *Infinite local symbols of $`a \cdot N_{L/K}(y)`.* If $`b \in K^x` is a square in a number field
+{lean}`L` over {lean}`K`, then at every infinite place {lean}`w` of {lean}`K` the idele
+$`a \cdot N_{L/K}(y)` has the same Hilbert symbol with {lean}`b` as $`a \in K^x`: the coordinate of
+the idele norm $`N_{L/K}(y)` is a local norm. -/
 theorem hilbertSymbol_ideleInfiniteCoord_unitEmbedding_mul_ideleNormMap
     (hb : IsSquare (algebraMap K L b)) (a : Kˣ) (y : IdeleGroup (𝓞 L) L) (w : InfinitePlace K) :
     hilbertSymbol (w.ideleInfiniteCoord
@@ -346,11 +357,12 @@ theorem hilbertSymbol_ideleInfiniteCoord_unitEmbedding_mul_ideleNormMap
   rw [map_mul, hilbertSymbol_completion_mul_left,
     hilbertSymbol_ideleInfiniteCoord_ideleNormMap hb, mul_one, w.ideleInfiniteCoord_unitEmbedding]
 
-/-- **Local symbols on `Kˣ · N_{L/K}(𝕀_L)`.** Let `b ∈ Kˣ` be a square in a number field `L` over
-`K`. If an idele `x` lies in the subgroup `Kˣ · N_{L/K}(𝕀_L)` generated by the principal ideles
-and the idele norms, then some `a ∈ Kˣ` has the same Hilbert symbol with `b` as `x` at every finite
-and every infinite place: writing `x = a · N(y)`, the coordinates of `x` and `a` differ by those of
-the idele norm `N(y)`, which are local norms. -/
+/-- *Local symbols on $`K^x \cdot N_{L/K}(\mathbb{I}_L)`.* Let $`b \in K^x` be a square in a number
+field {lean}`L` over {lean}`K`. If an idele {lean}`x` lies in the subgroup
+$`K^x \cdot N_{L/K}(\mathbb{I}_L)` generated by the principal ideles and the idele norms, then some
+$`a \in K^x` has the same Hilbert symbol with {lean}`b` as {lean}`x` at every finite and every
+infinite place: writing $`x = a \cdot N(y)`, the coordinates of {lean}`x` and $`a` differ by those
+of the idele norm $`N(y)`, which are local norms. -/
 theorem exists_hilbertSymbol_eq_of_mem_sup_range_ideleNormMap (hb : IsSquare (algebraMap K L b))
     {x : IdeleGroup (𝓞 K) K}
     (hx : x ∈ (IdeleGroup.unitEmbedding (𝓞 K) K).range ⊔
@@ -378,10 +390,11 @@ end IdeleNorm
 /-! ### Ideles with prescribed local symbols -/
 
 open scoped Classical in
-/-- **An idele with prescribed local symbols.** Let `S` be a finite set of finite places at which
-`b ∈ Kˣ` is a nonsquare, and `T` a finite set of real places at which `b` is negative. There is an
-idele `x` whose Hilbert symbol with `b` is `-1` at the places of `S` and of `T`, and `1` at every
-other finite and real place; its image under `φ_b` is `(-1)^(#S + #T)`. -/
+/-- *An idele with prescribed local symbols.* Let {lean}`S` be a finite set of finite places at
+which $`b \in K^x` is a nonsquare, and {lean}`T` a finite set of real places at which {lean}`b` is
+negative. There is an idele $`x` whose Hilbert symbol with {lean}`b` is $`-1` at the places of
+{lean}`S` and of {lean}`T`, and $`1` at every other finite and real place; its image under
+$`\varphi_b` is $`(-1)^{\#S + \#T}`. -/
 theorem exists_idele_hilbertSymbol_eq_ite (b : Kˣ) (S : Finset (HeightOneSpectrum (𝓞 K)))
     (T : Finset {w : InfinitePlace K // w.IsReal})
     (hS : ∀ v ∈ S, ¬IsSquare (v.unitAtFinitePlace b))

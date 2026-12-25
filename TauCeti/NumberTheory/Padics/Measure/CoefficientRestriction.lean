@@ -9,24 +9,28 @@ public import Mathlib.NumberTheory.Padics.Measure.Basic
 public import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.Algebra.Algebra
 import Mathlib.Topology.Homeomorph.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of measure coefficients along an embedding
 
 If a ring homomorphism embeds one topological coefficient ring into another, a measure restricts
 along it whenever the integral of every transported test lies in the coefficient image.
-This criterion is `AbstractMeasure.exists_apply_comp_eq_of_apply_comp_mem_range`.
+This criterion is {forward}`AbstractMeasure.exists_apply_comp_eq_of_apply_comp_mem_range`.
 
-Over a nontrivially normed field `K`, for an embedding `j` onto its closed unit ball and compact
-`X`, `AbstractMeasure.exists_apply_comp_eq_of_norm_le_one` restricts any `K`-valued measure of
-operator norm at most `1`. The converse and uniqueness are recorded in
-`AbstractMeasure.existsUnique_apply_comp_eq_iff_norm_le_one`. These statements require neither
-completeness nor an ultrametric norm on `K`, nor separation or total disconnectedness of `X`.
+Over a nontrivially normed field $`K`, for an embedding $`j` onto its closed unit ball and compact
+$`X`, {forward}`AbstractMeasure.exists_apply_comp_eq_of_norm_le_one` restricts any $`K`-valued
+measure of operator norm at most $`1`. The converse and uniqueness are recorded in
+{forward}`AbstractMeasure.existsUnique_apply_comp_eq_iff_norm_le_one`. These statements require
+neither completeness nor an ultrametric norm on $`K`, nor separation or total disconnectedness of
+$`X`.
 
 ## References
 
-J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
-Essential Number Theory **4** (2025), no. 1, 101–216, Remark 3.28.
+J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
+Essential Number Theory *4* (2025), no. 1, 101–216, Remark 3.28.
 -/
 
 public section
@@ -87,7 +91,7 @@ variable (hj : ∀ a, ‖j a‖ ≤ 1)
 
 omit [IsTopologicalRing O] in
 include hj in
-/-- A measure of operator norm at most `1` takes values of norm at most `1` on tests transported
+/-- A measure of operator norm at most $`1` takes values of norm at most $`1` on tests transported
 by a coefficient map into the closed unit ball. -/
 theorem norm_apply_comp_le_one (hjc : Continuous j) {ν : D(X, K)} (hν : ‖toCLMEquiv ν‖ ≤ 1)
     (f : C(X, O)) : ‖ν ((⟨j, hjc⟩ : C(O, K)).comp f)‖ ≤ 1 := by
@@ -97,9 +101,10 @@ theorem norm_apply_comp_le_one (hjc : Continuous j) {ν : D(X, K)} (hν : ‖toC
   simpa only [one_mul] using (toCLMEquiv ν).le_of_opNorm_le_of_le hν hf
 
 include hj in
-/-- If `j` is a topological embedding onto the closed unit ball of `K`, a `K`-valued measure `ν` of
-norm at most `1` sends the test functions `j ∘ f` into the image of `j`, and the preimages form an
-`O`-valued measure `μ` with `ν (j ∘ f) = j (μ f)`. -/
+/-- If {lean}`j` is a topological embedding onto the closed unit ball of {lean}`K`, a
+{lean}`K`-valued measure {lean}`ν` of norm at most $`1` sends the test functions $`j \circ f` into
+the image of {lean}`j`, and the preimages form an {lean}`O`-valued measure $`\mu` with
+$`\nu(j \circ f) = j(\mu(f))`. -/
 theorem exists_apply_comp_eq_of_norm_le_one (hje : Topology.IsEmbedding j)
     (hjr : Metric.closedBall 0 1 ⊆ Set.range j) {ν : D(X, K)} (hν : ‖toCLMEquiv ν‖ ≤ 1) :
     ∃ μ : D(X, O), ∀ f : C(X, O), ν ((⟨j, hje.continuous⟩ : C(O, K)).comp f) = j (μ f) :=
@@ -107,9 +112,9 @@ theorem exists_apply_comp_eq_of_norm_le_one (hje : Topology.IsEmbedding j)
     hjr (mem_closedBall_zero_iff.mpr (norm_apply_comp_le_one hj hje.continuous hν f))
 
 include hj in
-/-- If `j` is a topological embedding onto the closed unit ball of `K`, a `K`-valued measure `ν`
-has operator norm at most `1` exactly when there is a unique `O`-valued measure `μ` with
-`ν (j ∘ f) = j (μ f)` for every `f ∈ C(X, O)`. -/
+/-- If {lean}`j` is a topological embedding onto the closed unit ball of {lean}`K`, a
+{lean}`K`-valued measure {lean}`ν` has operator norm at most $`1` exactly when there is a unique
+{lean}`O`-valued measure $`\mu` with $`\nu(j \circ f) = j(\mu(f))` for every $`f \in C(X, O)`. -/
 theorem existsUnique_apply_comp_eq_iff_norm_le_one (hje : Topology.IsEmbedding j)
     (hjr : Metric.closedBall 0 1 ⊆ Set.range j) (ν : D(X, K)) :
     (∃! μ : D(X, O), ∀ f : C(X, O), ν ((⟨j, hje.continuous⟩ : C(O, K)).comp f) = j (μ f)) ↔

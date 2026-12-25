@@ -9,24 +9,28 @@ public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import TauCeti.RingTheory.Valuation.PValuation.Kochen
 import TauCeti.NumberTheory.Padics.FermatLittle
 import TauCeti.NumberTheory.Padics.PadicNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Kochen operator on `ℚ_[p]`
+# The Kochen operator on $`\mathbb{Q}_p`
 
-The p-adic Kochen operator of type `(1, 1)`,
-`γ(x) = p⁻¹ * ((x ^ p - x) - (x ^ p - x)⁻¹)⁻¹`, has no pole on `ℚ_[p]` and maps `ℚ_[p]` into
-`ℤ_[p]`. This is the integrality criterion `Valuation.forall_kochenOperator_le_one_iff` for the
-`p`-adic valuation: every `t` with `‖t‖ < 1` has `‖t‖ ≤ ‖p‖`, and every `p`-adic integer `x`
-satisfies `x ^ p ≡ x` modulo `p`, by Fermat's little theorem `Padic.norm_pow_sub_self_le`.
+The p-adic Kochen operator of type $`(1, 1)`,
+$`\gamma(x) = p^{-1} \cdot ((x^p - x) - (x^p - x)^{-1})^{-1}`, has no pole on $`\mathbb{Q}_p` and
+maps $`\mathbb{Q}_p` into $`\mathbb{Z}_p`. This is the integrality criterion
+{name}`Valuation.forall_kochenOperator_le_one_iff` for the $`p`-adic valuation: every $`t` with
+$`\|t\| < 1` has $`\|t\| \le \|p\|`, and every $`p`-adic integer $`x` satisfies $`x^p \equiv x`
+modulo $`p`, by Fermat's little theorem {name}`Padic.norm_pow_sub_self_le`.
 
 ## Main results
 
-* `Padic.pow_sub_self_sq_ne_one`: `(x ^ p - x) ^ 2 ≠ 1` for every `x : ℚ_[p]`.
-* `Padic.norm_kochenOperator_le_one`: `‖γ(x)‖ ≤ 1` for every `x : ℚ_[p]`.
+* {forward}`Padic.pow_sub_self_sq_ne_one`: $`(x^p - x)^2 \ne 1` for every $`x : \mathbb{Q}_p`.
+* {forward}`Padic.norm_kochenOperator_le_one`: $`\|\gamma(x)\| \le 1` for every $`x : \mathbb{Q}_p`.
 
 ## References
 
-* A. Prestel and P. Roquette, *Formally p-adic Fields*, Lecture Notes in Mathematics 1050,
+* A. Prestel and P. Roquette, _Formally p-adic Fields_, Lecture Notes in Mathematics 1050,
   Springer, 1984, §6 (Lemma 6.1 and Theorem 6.15).
 -/
 
@@ -38,7 +42,7 @@ open TauCeti
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
-/-- The Kochen operator of type `(1, 1)` has no pole on `ℚ_[p]` and is integral. -/
+/-- The Kochen operator of type $`(1, 1)` has no pole on $`\mathbb{Q}_p` and is integral. -/
 private theorem pow_sub_self_sq_ne_one_and_mulValuation_kochenOperator_le_one (x : ℚ_[p]) :
     (x ^ p - x) ^ 2 ≠ 1 ∧ mulValuation (kochenOperator (p : ℚ_[p]) 1 p x) ≤ 1 := by
   have hlt_one : ∀ y : ℚ_[p], mulValuation y < 1 ↔ ‖y‖ < 1 := fun y ↦ by
@@ -55,13 +59,13 @@ private theorem pow_sub_self_sq_ne_one_and_mulValuation_kochenOperator_le_one (x
     rw [hlt_one]
     exact (norm_pow_sub_self_le hy).trans_lt (by simpa only [norm_p] using norm_p_lt_one (p := p))
 
-/-- The p-adic Kochen operator of type `(1, 1)` has no pole on `ℚ_[p]`:
-`(x ^ p - x) ^ 2 ≠ 1` for every `x`. -/
+/-- The p-adic Kochen operator of type $`(1, 1)` has no pole on $`\mathbb{Q}_p`:
+$`(x^p - x)^2 \ne 1` for every {lean}`x`. -/
 theorem pow_sub_self_sq_ne_one (x : ℚ_[p]) : (x ^ p - x) ^ 2 ≠ 1 :=
   (pow_sub_self_sq_ne_one_and_mulValuation_kochenOperator_le_one x).1
 
-/-- The p-adic Kochen operator of type `(1, 1)` maps `ℚ_[p]` into `ℤ_[p]`:
-`‖p⁻¹ * ((x ^ p - x) - (x ^ p - x)⁻¹)⁻¹‖ ≤ 1` for every `x`. -/
+/-- The p-adic Kochen operator of type $`(1, 1)` maps $`\mathbb{Q}_p` into $`\mathbb{Z}_p`:
+$`\|p^{-1} \cdot ((x^p - x) - (x^p - x)^{-1})^{-1}\| \le 1` for every {lean}`x`. -/
 theorem norm_kochenOperator_le_one (x : ℚ_[p]) : ‖kochenOperator (p : ℚ_[p]) 1 p x‖ ≤ 1 := by
   rw [← mulValuation_le_one_iff]
   exact (pow_sub_self_sq_ne_one_and_mulValuation_kochenOperator_le_one x).2

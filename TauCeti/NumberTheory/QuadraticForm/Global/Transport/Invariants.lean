@@ -12,57 +12,71 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.Transport.Predicates
 import TauCeti.LinearAlgebra.Basis.Semilinear
 import TauCeti.NumberTheory.LocalField.QuadraticForm.Hasse
 import TauCeti.NumberTheory.QuadraticForm.Global.Transport.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting systems of local invariants along field isomorphisms
 
-A ring isomorphism `e : K ≃+* L` of number fields identifies the finite places of `K` with those
-of `L`, `v ↦ σ v` with `σ = HeightOneSpectrum.equivOfRingEquiv (RingOfIntegers.mapRingEquiv e)`,
-and the real places of `K` with those of `L`, `w ↦ ρ w` with
-`ρ = NumberField.InfinitePlace.realEquivOfRingEquiv e`. A system of local invariants
-`I : GlobalFormInvariants K` is carried to the system `GlobalFormInvariants.mapRingEquiv e I` over
-`L`: it has the same rank, its global discriminant is the image of that of `I` under `e`, and its
-Hasse sign at `σ v` and positive index at `ρ w` are those of `I` at `v` and `w`.
+A ring isomorphism $`e : K \simeq_{+*} L` of number fields identifies the finite places of $`K` with
+those of $`L`, $`v \mapsto \sigma v` with $`\sigma` equal to
+{name}`IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv` applied to
+{name}`NumberField.RingOfIntegers.mapRingEquiv` of $`e`, and the real places of $`K` with those of
+$`L`, $`w \mapsto \rho w` with $`\rho` equal to
+{name}`NumberField.InfinitePlace.realEquivOfRingEquiv` applied to $`e`. A system of local invariants
+$`I`, a term of {name}`TauCeti.NumberField.QuadraticForm.GlobalFormInvariants` over $`K`, is carried
+to the system
+{forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.mapRingEquiv)}`GlobalFormInvariants.mapRingEquiv`
+applied to $`e` and $`I` over $`L`: it has the same rank, its global discriminant is the image of
+that of $`I` under $`e`, and its Hasse sign at $`\sigma v` and positive index at $`\rho w` are those
+of $`I` at $`v` and $`w`.
 
-The reindexing must follow `e`: for complex conjugation on `ℚ(i)`, which exchanges the primes
-`(2 + i)` and `(2 - i)`, a reindexing that kept each place fixed would read the Hasse sign of a
-form at the wrong one of the two primes above `5`.
+The reindexing must follow $`e`: for complex conjugation on $`\mathbb{Q}(i)`, which exchanges the
+primes $`(2 + i)` and $`(2 - i)`, a reindexing that kept each place fixed would read the Hasse sign
+of a form at the wrong one of the two primes above $`5`.
 
-This file proves that the reindexed system is admissible exactly when `I` is, that the system of
-the form `Q.transport f` transported along an `e`-semilinear equivalence `f` is the reindexed
-system of `Q`, and that a family of local forms realizing `I` transports to a family realizing the
-reindexed system: at a finite place `w` of `L` the transported form is the form at the
-corresponding place of `K`, with coefficients moved by `adicCompletionCongr`, and at a real place
-of `L` it is the real form at the corresponding real place of `K`.
+This file proves that the reindexed system is admissible exactly when $`I` is, that the system of
+the form {name}`QuadraticMap.transport` of $`Q` along an $`e`-semilinear equivalence $`f` is the
+reindexed system of $`Q`, and that a family of local forms realizing $`I` transports to a family
+realizing the reindexed system: at a finite place $`w` of $`L` the transported form is the form at
+the corresponding place of $`K`, with coefficients moved by
+{name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionCongr`, and at a real place of $`L` it is
+the real form at the corresponding real place of $`K`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.mapRingEquiv`: the bijection between
-  the systems of local invariants over `K` and over `L` induced by `e : K ≃+* L`.
+* {forward}`TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.mapRingEquiv`: the bijection
+  between the systems of local invariants over $`K` and over $`L` induced by $`e : K \simeq_{+*} L`.
 
 ## Main results
 
-* `GlobalFormInvariants.mapRingEquiv_symm`, `GlobalFormInvariants.mapRingEquiv_trans`: the
-  reindexing is functorial in `e`.
-* `GlobalFormInvariants.discrAtFinitePlace_mapRingEquiv`,
-  `GlobalFormInvariants.discrAtRealPlace_mapRingEquiv`: the local discriminant of the reindexed
-  system at a finite place of `L` is that of `I` at a finite place of `K` whose valuation `e`
-  carries to it, moved by `adicCompletionCongr`, and at `ρ w` it is that of `I` at `w`;
-  `GlobalFormInvariants.discrAtFinitePlace_eq_squareClassMap_symm` reads the finite-place
-  statement backwards.
-* `GlobalFormInvariants.hasseProduct_mapRingEquiv`: reindexing preserves the Hasse product.
-* `GlobalFormInvariants.isAdmissible_mapRingEquiv_iff`: reindexing preserves admissibility.
-* `QuadraticForm.equivalent_atRealPlace_transport`, `QuadraticForm.realSignature_transport`: at
-  `ρ w` the localization of a transported form is isometric to the localization of the form at
-  `w`, so the two have the same signature.
-* `QuadraticForm.globalInvariants_transport`: the system of a transported form is the reindexed
-  system of the form.
-* `GlobalFormInvariants.IsLocalRealization.mapRingEquiv`: a family of local forms realizing `I`
-  transports to a family realizing the reindexed system.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.mapRingEquiv_symm)}`GlobalFormInvariants.mapRingEquiv_symm`,
+  {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.mapRingEquiv_trans)}`GlobalFormInvariants.mapRingEquiv_trans`:
+  the reindexing is functorial in $`e`.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.discrAtFinitePlace_mapRingEquiv)}`GlobalFormInvariants.discrAtFinitePlace_mapRingEquiv`,
+  {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.discrAtRealPlace_mapRingEquiv)}`GlobalFormInvariants.discrAtRealPlace_mapRingEquiv`:
+  the local discriminant of the reindexed system at a finite place of $`L` is that of $`I` at a
+  finite place of $`K` whose valuation $`e` carries to it, moved by
+  {name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionCongr`, and at $`\rho w` it is that of
+  $`I` at $`w`;
+  {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.discrAtFinitePlace_eq_squareClassMap_symm)}`GlobalFormInvariants.discrAtFinitePlace_eq_squareClassMap_symm`
+  reads the finite-place statement backwards.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.hasseProduct_mapRingEquiv)}`GlobalFormInvariants.hasseProduct_mapRingEquiv`:
+  reindexing preserves the Hasse product.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.isAdmissible_mapRingEquiv_iff)}`GlobalFormInvariants.isAdmissible_mapRingEquiv_iff`:
+  reindexing preserves admissibility.
+* {forward}`QuadraticForm.equivalent_atRealPlace_transport`,
+  {forward}`QuadraticForm.realSignature_transport`: at $`\rho w` the localization of a transported
+  form is isometric to the localization of the form at $`w`, so the two have the same signature.
+* {forward}`QuadraticForm.globalInvariants_transport`: the system of a transported form is the
+  reindexed system of the form.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsLocalRealization.mapRingEquiv)}`GlobalFormInvariants.IsLocalRealization.mapRingEquiv`:
+  a family of local forms realizing $`I` transports to a family realizing the reindexed system.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), §63 and §66 for the local
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), §63 and §66 for the local
   invariants of a global form.
 -/
 
@@ -79,13 +93,15 @@ namespace TauCeti.NumberField.QuadraticForm.GlobalFormInvariants
 variable {K L M : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Field M]
   [NumberField M]
 
-/-- **Reindexing a system of local invariants along a field isomorphism.** A ring isomorphism
-`e : K ≃+* L` of number fields carries a system `I` over `K` to the system over `L` with the same
-rank, the image under `e` of the global discriminant, the Hasse sign of `I` at the corresponding
-finite place of `K` and the positive index of `I` at the corresponding real place of `K`.
+/-- *Reindexing a system of local invariants along a field isomorphism.* A ring isomorphism
+{lean}`e : K ≃+* L` of number fields carries a system $`I` over {lean}`K` to the system over
+{lean}`L` with the same rank, the image under {lean}`e` of the global discriminant, the Hasse sign
+of $`I` at the corresponding finite place of {lean}`K` and the positive index of $`I` at the
+corresponding real place of {lean}`K`.
 
-The definition is exposed so that the reindexed system has rank `I.rank` definitionally: a family
-of local forms realizing it lives on the coordinate space of the rank of `I`. -/
+The definition is exposed so that the reindexed system has rank
+{name}`TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.rank` of $`I` definitionally: a family
+of local forms realizing it lives on the coordinate space of the rank of $`I`. -/
 @[expose]
 def mapRingEquiv (e : K ≃+* L) : GlobalFormInvariants K ≃ GlobalFormInvariants L where
   toFun I :=
@@ -120,20 +136,20 @@ variable (e : K ≃+* L) (I : GlobalFormInvariants K)
 theorem rank_mapRingEquiv : (mapRingEquiv e I).rank = I.rank :=
   (rfl)
 
-/-- The discriminant of the reindexed system is the image of the discriminant under `e`. -/
+/-- The discriminant of the reindexed system is the image of the discriminant under {lean}`e`. -/
 @[simp]
 theorem discr_mapRingEquiv : (mapRingEquiv e I).discr = (e : K →+* L).squareClassMap I.discr :=
   (rfl)
 
-/-- The Hasse sign of the reindexed system at a finite place `w` of `L` is the Hasse sign of the
-system at the corresponding finite place of `K`. -/
+/-- The Hasse sign of the reindexed system at a finite place {lean}`w` of {lean}`L` is the Hasse
+sign of the system at the corresponding finite place of {lean}`K`. -/
 theorem finiteHasse_mapRingEquiv_def (w : HeightOneSpectrum (𝓞 L)) :
     (mapRingEquiv e I).finiteHasse w =
       I.finiteHasse ((HeightOneSpectrum.equivOfRingEquiv (RingOfIntegers.mapRingEquiv e)).symm w) :=
   (rfl)
 
-/-- The positive index of the reindexed system at a real place `w` of `L` is the positive index of
-the system at the corresponding real place of `K`. -/
+/-- The positive index of the reindexed system at a real place {lean}`w` of {lean}`L` is the
+positive index of the system at the corresponding real place of {lean}`K`. -/
 theorem realPositiveIndex_mapRingEquiv_def (w : {w : InfinitePlace L // w.IsReal}) :
     (mapRingEquiv e I).realPositiveIndex w =
       I.realPositiveIndex ((realEquivOfRingEquiv e).symm w) :=
@@ -141,8 +157,8 @@ theorem realPositiveIndex_mapRingEquiv_def (w : {w : InfinitePlace L // w.IsReal
 
 -- `@[simp↓]`, not `@[simp]`: the simp lemma `HeightOneSpectrum.equivOfRingEquiv_apply` rewrites
 -- the place on the left-hand side before a post-order lemma could match it.
-/-- The Hasse sign of the reindexed system at the finite place corresponding to `v` is the Hasse
-sign of the system at `v`. -/
+/-- The Hasse sign of the reindexed system at the finite place corresponding to {lean}`v` is the
+Hasse sign of the system at {lean}`v`. -/
 @[simp↓]
 theorem finiteHasse_mapRingEquiv (v : HeightOneSpectrum (𝓞 K)) :
     (mapRingEquiv e I).finiteHasse
@@ -150,24 +166,24 @@ theorem finiteHasse_mapRingEquiv (v : HeightOneSpectrum (𝓞 K)) :
       I.finiteHasse v := by
   rw [finiteHasse_mapRingEquiv_def, Equiv.symm_apply_apply]
 
-/-- The positive index of the reindexed system at the real place corresponding to `w` is the
-positive index of the system at `w`. -/
+/-- The positive index of the reindexed system at the real place corresponding to {lean}`w` is the
+positive index of the system at {lean}`w`. -/
 @[simp]
 theorem realPositiveIndex_mapRingEquiv (w : {w : InfinitePlace K // w.IsReal}) :
     (mapRingEquiv e I).realPositiveIndex (realEquivOfRingEquiv e w) = I.realPositiveIndex w := by
   rw [realPositiveIndex_mapRingEquiv_def, Equiv.symm_apply_apply]
 
 -- Not `@[simp]`: simp proves it from `realNegativeIndex_def` and `realPositiveIndex_mapRingEquiv`.
-/-- The negative index of the reindexed system at the real place corresponding to `w` is the
-negative index of the system at `w`. -/
+/-- The negative index of the reindexed system at the real place corresponding to {lean}`w` is the
+negative index of the system at {lean}`w`. -/
 theorem realNegativeIndex_mapRingEquiv (w : {w : InfinitePlace K // w.IsReal}) :
     (mapRingEquiv e I).realNegativeIndex (realEquivOfRingEquiv e w) = I.realNegativeIndex w := by
   rw [realNegativeIndex_def, realNegativeIndex_def, rank_mapRingEquiv,
     realPositiveIndex_mapRingEquiv]
 
 -- Not `@[simp]`: simp proves it from `realHasse_def` and `realPositiveIndex_mapRingEquiv`.
-/-- The real Hasse sign of the reindexed system at the real place corresponding to `w` is the real
-Hasse sign of the system at `w`. -/
+/-- The real Hasse sign of the reindexed system at the real place corresponding to {lean}`w` is the
+real Hasse sign of the system at {lean}`w`. -/
 theorem realHasse_mapRingEquiv (w : {w : InfinitePlace K // w.IsReal}) :
     (mapRingEquiv e I).realHasse (realEquivOfRingEquiv e w) = I.realHasse w := by
   simp only [realHasse_def, realNegativeIndex_mapRingEquiv]
@@ -197,16 +213,17 @@ theorem mapRingEquiv_trans (e' : L ≃+* M) :
     simp only [Equiv.trans_apply, realPositiveIndex_mapRingEquiv_def, realEquivOfRingEquiv_trans,
       Equiv.symm_trans_apply]
 
-/-- Reindexing along `e.symm` inverts reindexing along `e`. -/
+/-- Reindexing along {lean}`e.symm` inverts reindexing along {lean}`e`. -/
 @[simp]
 theorem mapRingEquiv_symm : (mapRingEquiv e).symm = mapRingEquiv e.symm :=
   Equiv.ext fun J ↦ by
     rw [Equiv.symm_apply_eq, ← Equiv.trans_apply, ← mapRingEquiv_trans, RingEquiv.symm_trans_self,
       mapRingEquiv_refl, Equiv.refl_apply]
 
-/-- The discriminant of the reindexed system at a finite place `w` of `L` is the discriminant of
-the system at a finite place `v` of `K` whose valuation `e` carries to that of `w`, moved to `L_w`
-by the isomorphism of completions extending `e`. -/
+/-- The discriminant of the reindexed system at a finite place {lean}`w` of {lean}`L` is the
+discriminant of the system at a finite place {lean}`v` of {lean}`K` whose valuation {lean}`e`
+carries to that of {lean}`w`, moved to $`L_w` by the isomorphism of completions extending {lean}`e`.
+-/
 theorem discrAtFinitePlace_mapRingEquiv {v : HeightOneSpectrum (𝓞 K)}
     {w : HeightOneSpectrum (𝓞 L)} (he : ∀ x, w.valuation L (e x) = v.valuation K x) :
     (mapRingEquiv e I).discrAtFinitePlace w =
@@ -217,9 +234,10 @@ theorem discrAtFinitePlace_mapRingEquiv {v : HeightOneSpectrum (𝓞 K)}
   congr 2
   exact RingHom.ext fun x ↦ (adicCompletionCongr_algebraMap he x).symm
 
-/-- The discriminant of the system at a finite place `v` of `K` is the discriminant of the
-reindexed system at a finite place `w` of `L` whose valuation `e` carries to that of `v`, moved back
-to `K_v` by the inverse of the isomorphism of completions extending `e`. -/
+/-- The discriminant of the system at a finite place {lean}`v` of {lean}`K` is the discriminant of
+the reindexed system at a finite place {lean}`w` of {lean}`L` whose valuation {lean}`e` carries to
+that of {lean}`v`, moved back to $`K_v` by the inverse of the isomorphism of completions extending
+{lean}`e`. -/
 theorem discrAtFinitePlace_eq_squareClassMap_symm {v : HeightOneSpectrum (𝓞 K)}
     {w : HeightOneSpectrum (𝓞 L)} (he : ∀ x, w.valuation L (e x) = v.valuation K x) :
     I.discrAtFinitePlace v =
@@ -230,8 +248,8 @@ theorem discrAtFinitePlace_eq_squareClassMap_symm {v : HeightOneSpectrum (𝓞 K
 
 -- Not `@[simp]`: simp proves it by unfolding `discrAtRealPlace_def` and composing the square-class
 -- maps.
-/-- The discriminant of the reindexed system at the real place corresponding to `w` is the
-discriminant of the system at `w`. -/
+/-- The discriminant of the reindexed system at the real place corresponding to {lean}`w` is the
+discriminant of the system at {lean}`w`. -/
 theorem discrAtRealPlace_mapRingEquiv (w : {w : InfinitePlace K // w.IsReal}) :
     (mapRingEquiv e I).discrAtRealPlace (realEquivOfRingEquiv e w) = I.discrAtRealPlace w := by
   rw [discrAtRealPlace_def, discrAtRealPlace_def, discr_mapRingEquiv, ← LinearMap.comp_apply,
@@ -272,7 +290,7 @@ theorem IsAdmissible.mapRingEquiv {I : GlobalFormInvariants K} (hI : I.IsAdmissi
   · rw [hasseProduct_mapRingEquiv]
     exact hI.hasseProduct_eq_one
 
-/-- **Reindexing preserves admissibility.** The reindexed system is admissible exactly when the
+/-- *Reindexing preserves admissibility.* The reindexed system is admissible exactly when the
 system is. -/
 @[simp]
 theorem isAdmissible_mapRingEquiv_iff : (mapRingEquiv e I).IsAdmissible ↔ I.IsAdmissible := by
@@ -296,8 +314,8 @@ theorem equivalent_atRealPlace_transport (Q : _root_.QuadraticForm K V) {e : K �
   rw [atRealPlace_transport]
   exact ⟨(QuadraticMap.IsometryEquiv.mk _ (QuadraticMap.transport_apply_apply _ _)).symm⟩
 
-/-- The positive index of a transported form at the real place corresponding to `w` is the
-positive index of the form at `w`. -/
+/-- The positive index of a transported form at the real place corresponding to {lean}`w` is the
+positive index of the form at {lean}`w`. -/
 @[simp]
 theorem realPositiveIndex_transport (Q : _root_.QuadraticForm K V) {e : K ≃+* L}
     (f : V ≃ₛₗ[(e : K →+* L)] V') (w : {w : InfinitePlace K // w.IsReal}) :
@@ -305,8 +323,8 @@ theorem realPositiveIndex_transport (Q : _root_.QuadraticForm K V) {e : K ≃+* 
   rw [realPositiveIndex_eq_sigPos, realPositiveIndex_eq_sigPos,
     (equivalent_atRealPlace_transport Q f w).sigPos_eq]
 
-/-- The negative index of a transported form at the real place corresponding to `w` is the
-negative index of the form at `w`. -/
+/-- The negative index of a transported form at the real place corresponding to {lean}`w` is the
+negative index of the form at {lean}`w`. -/
 @[simp]
 theorem realNegativeIndex_transport (Q : _root_.QuadraticForm K V) {e : K ≃+* L}
     (f : V ≃ₛₗ[(e : K →+* L)] V') (w : {w : InfinitePlace K // w.IsReal}) :
@@ -314,8 +332,8 @@ theorem realNegativeIndex_transport (Q : _root_.QuadraticForm K V) {e : K ≃+* 
   rw [realNegativeIndex_eq_sigNeg, realNegativeIndex_eq_sigNeg,
     (equivalent_atRealPlace_transport Q f w).sigNeg_eq]
 
-/-- The real signature of a transported form at the real place corresponding to `w` is the real
-signature of the form at `w`. -/
+/-- The real signature of a transported form at the real place corresponding to {lean}`w` is the
+real signature of the form at {lean}`w`. -/
 @[simp]
 theorem realSignature_transport (Q : _root_.QuadraticForm K V) {e : K ≃+* L}
     (f : V ≃ₛₗ[(e : K →+* L)] V') (w : {w : InfinitePlace K // w.IsReal}) :
@@ -326,9 +344,9 @@ theorem realSignature_transport (Q : _root_.QuadraticForm K V) {e : K ≃+* L}
 
 variable [NumberField K] [NumberField L] [FiniteDimensional K V] [FiniteDimensional L V']
 
-/-- **The system of a transported form.** The system of local invariants of the form
-`Q.transport f`, transported along an `e`-semilinear equivalence `f`, is the system of `Q`
-reindexed along `e`. -/
+/-- *The system of a transported form.* The system of local invariants of the form
+{lean}`Q.transport f`, transported along an {lean}`e`-semilinear equivalence {lean}`f`, is the
+system of {lean}`Q` reindexed along {lean}`e`. -/
 theorem globalInvariants_transport (Q : _root_.QuadraticForm K V) {e : K ≃+* L}
     (f : V ≃ₛₗ[(e : K →+* L)] V') (h : (Q.transport f).Nondegenerate) :
     (Q.transport f).globalInvariants h =
@@ -360,11 +378,13 @@ namespace TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsLocalRealizat
 
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
 
-/-- **Transport of a local realization.** A family `(U, R)` of local forms realizing `I`
-transports along `e : K ≃+* L` to a family realizing the reindexed system: at a finite place `w`
-of `L` the form `U v` at the corresponding place `v` of `K`, with coefficients moved by the
-isomorphism `adicCompletionCongr : K_v ≃+* L_w` extending `e`, and at a real place of `L` the real
-form at the corresponding real place of `K`. -/
+/-- *Transport of a local realization.* A family $`(U, R)` of local forms realizing {lean}`I`
+transports along {lean}`e : K ≃+* L` to a family realizing the reindexed system: at a finite place
+$`w` of {lean}`L` the form $`U(v)` at the corresponding place $`v` of {lean}`K`, with coefficients
+moved by the ring isomorphism
+{name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionCongr` $`K_v \simeq_{+*} L_w` extending
+{lean}`e`, and at a real place of {lean}`L` the real form at the corresponding real place of
+{lean}`K`. -/
 theorem mapRingEquiv {I : GlobalFormInvariants K}
     {U : ∀ v : HeightOneSpectrum (𝓞 K),
       _root_.QuadraticForm (v.adicCompletion K) (Fin I.rank → v.adicCompletion K)}

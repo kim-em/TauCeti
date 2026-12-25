@@ -10,13 +10,16 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.BaseChange
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Projection
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Proper
 import Mathlib.NumberTheory.Padics.ProperSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral Spin subgroups
 
-For a basis of a quadratic space over `ℚ_[p]`, the integral Spin subgroup consists of Spin
+For a basis of a quadratic space over $`\mathbb{Q}_p`, the integral Spin subgroup consists of Spin
 points whose orthogonal actions are integral in that basis, in both directions. It is the
-preimage of `TauCeti.QuadraticMap.integralOrthogonalSubgroup`, not a condition on coordinates
+preimage of {name}`TauCeti.QuadraticMap.integralOrthogonalSubgroup`, not a condition on coordinates
 of the Clifford element itself.
 
 This subgroup is open in the canonical Clifford topology. For a nondegenerate form it is also
@@ -28,24 +31,25 @@ family, without an additional integrality hypothesis on the rational Spin points
 Membership and transport statements do not require nondegeneracy. The construction includes
 the zero-dimensional case, where Mathlib's Spin group is trivial.
 
-The integral family lives in `TauCeti.CliffordAlgebra`; its ambient group and projection are
-`spinGroup` and `CliffordAlgebra.spinToOrthogonal`.
+The integral family lives in the TauCeti.CliffordAlgebra namespace; its ambient group and projection
+are {name}`spinGroup` and {name}`CliffordAlgebra.spinToOrthogonal`.
 
 ## Main results
 
-* `TauCeti.CliffordAlgebra.isOpen_integralSpinSubgroup` and
-  `TauCeti.CliffordAlgebra.isCompact_integralSpinSubgroup` give the local topological properties.
-* `TauCeti.CliffordAlgebra.mem_integralSpinSubgroup_spinGroupEquiv` transports the subgroup
+* {forward}`TauCeti.CliffordAlgebra.isOpen_integralSpinSubgroup` and
+  {forward}`TauCeti.CliffordAlgebra.isCompact_integralSpinSubgroup` give the local topological
+  properties.
+* {forward}`TauCeti.CliffordAlgebra.mem_integralSpinSubgroup_spinGroupEquiv` transports the subgroup
   when the basis is transported along an isometry.
-* `TauCeti.CliffordAlgebra.eventually_mem_integralSpinSubgroup` gives rational integrality.
+* {forward}`TauCeti.CliffordAlgebra.eventually_mem_integralSpinSubgroup` gives rational integrality.
 
 The construction uses the existing integral orthogonal family. Compactness of its full preimage
 follows from properness of the local Spin projection, via
-`CliffordAlgebra.isCompact_preimage_spinToOrthogonal`.
+{name}`CliffordAlgebra.isCompact_preimage_spinToOrthogonal`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
 -/
 
 public section
@@ -62,7 +66,7 @@ variable {p : ℕ} [Fact p.Prime] {V ι : Type*}
   [AddCommGroup V] [Module ℚ_[p] V] [Fintype ι] [DecidableEq ι]
   (Q : QuadraticForm ℚ_[p] V) (b : Basis ι ℚ_[p] V)
 
-/-- Spin points whose orthogonal actions and inverse actions are integral in the basis `b`.
+/-- Spin points whose orthogonal actions and inverse actions are integral in the basis {lean}`b`.
 This is the full preimage of the integral orthogonal subgroup under the Spin projection. -/
 def integralSpinSubgroup : Subgroup (spinGroup Q) :=
   (integralOrthogonalSubgroup Q b).comap (spinToOrthogonal Q)

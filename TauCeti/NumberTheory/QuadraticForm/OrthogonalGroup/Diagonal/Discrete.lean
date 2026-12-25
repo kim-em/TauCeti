@@ -10,49 +10,58 @@ public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.Integral.Eventu
 import TauCeti.LinearAlgebra.QuadraticForm.SpecialOrthogonal.LowRank
 import TauCeti.NumberTheory.Padics.RatCast
 import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational orthogonal and Spin points are discrete in the full adeles
 
-Let `Q` be a nondegenerate quadratic form on a finite-dimensional rational vector space `V`,
-and let `U` be any compatible compact-open reference data. Compactness and eventual membership
-of rational reflections imply that the reference subgroups are eventually integral in any
-rational basis. This file proves that the rational points `O(V)(ℚ)`, `SO(V)(ℚ)` and `Spin(V)(ℚ)`
-form discrete subgroups of the full adelic groups `O(V)(𝔸)`, `SO(V)(𝔸)` and `Spin(V)(𝔸)`
-built from `U`.
+Let $`Q` be a nondegenerate quadratic form on a finite-dimensional rational vector space $`V`, and
+let $`U` be any compatible compact-open reference data. Compactness and eventual membership of
+rational reflections imply that the reference subgroups are eventually integral in any rational
+basis. This file proves that the rational points $`O(V)(\mathbb{Q})`,
+$`\operatorname{SO}(V)(\mathbb{Q})` and $`\operatorname{Spin}(V)(\mathbb{Q})` form discrete
+subgroups of the full adelic groups $`O(V)(\mathbb{A})`, $`\operatorname{SO}(V)(\mathbb{A})` and
+$`\operatorname{Spin}(V)(\mathbb{A})` built from $`U`.
 
-For `O` the argument is the classical one. In the neighbourhood of the identity consisting of the
-adelic isometries whose real component has matrix entries of absolute value less than `2` in `b`,
-and whose `p`-adic components are integral in `b` at every prime, a rational isometry has a matrix
-whose entries are `p`-adic integers at every prime, hence integers, and of absolute value less
-than `2`. Only finitely many rational isometries qualify, so the identity is isolated in the
+For $`O` the argument is the classical one. In the neighbourhood of the identity consisting of the
+adelic isometries whose real component has matrix entries of absolute value less than $`2` in $`b`,
+and whose $`p`-adic components are integral in $`b` at every prime, a rational isometry has a matrix
+whose entries are $`p`-adic integers at every prime, hence integers, and of absolute value less
+than $`2`. Only finitely many rational isometries qualify, so the identity is isolated in the
 diagonal image. The real factor is what bounds the size of these integer entries.
 
-For `SO` the neighbourhood is pulled back along the injective inclusion `SO → O`, and for `Spin`
-along `Spin → SO`, whose rational fibres have at most two points for a nondegenerate form.
+For $`\operatorname{SO}` the neighbourhood is pulled back along the injective inclusion
+$`\operatorname{SO} \to O`, and for $`\operatorname{Spin}` along
+$`\operatorname{Spin} \to \operatorname{SO}`, whose rational fibres have at most two points for a
+nondegenerate form.
 
-The same argument applies to degenerate forms for `O` and `SO` whenever eventual containment
-in an integral family is supplied explicitly.
+The same argument applies to degenerate forms for $`O` and $`\operatorname{SO}` whenever eventual
+containment in an integral family is supplied explicitly.
 
-In rank at most one, `SO(V)(ℚ)` is trivial even for a degenerate form, so its full adelic
-diagonal is discrete without either nondegeneracy or an eventual-integrality hypothesis.
-The corresponding `O` and `Spin` results below retain their nondegeneracy hypothesis.
+In rank at most one, $`\operatorname{SO}(V)(\mathbb{Q})` is trivial even for a degenerate form, so
+its full adelic diagonal is discrete without either nondegeneracy or an eventual-integrality
+hypothesis. The corresponding $`O` and $`\operatorname{Spin}` results below retain their
+nondegeneracy hypothesis.
 
 ## Main results
 
-* `OrthogonalCompactOpens.discreteTopology_range_fullAdelicOrthogonalDiagonal`,
-  `OrthogonalCompactOpens.discreteTopology_range_fullAdelicSpecialOrthogonalDiagonal`,
-  `OrthogonalCompactOpens.discreteTopology_range_fullAdelicSpinDiagonal`: the rational points
-  are discrete in the full adelic groups.
-* The `O` and `SO` criteria with suffix `_of_eventually_integral` also
-  apply to degenerate forms.
-* `discreteTopology_range_fullAdelicSpecialOrthogonalDiagonal_of_finrank_le_one` removes the
-  nondegeneracy hypothesis for `SO` in rank at most one.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.discreteTopology_range_fullAdelicOrthogonalDiagonal)}`OrthogonalCompactOpens.discreteTopology_range_fullAdelicOrthogonalDiagonal`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.discreteTopology_range_fullAdelicSpecialOrthogonalDiagonal)}`OrthogonalCompactOpens.discreteTopology_range_fullAdelicSpecialOrthogonalDiagonal`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.discreteTopology_range_fullAdelicSpinDiagonal)}`OrthogonalCompactOpens.discreteTopology_range_fullAdelicSpinDiagonal`:
+  the rational points are discrete in the full adelic groups.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.discreteTopology_range_fullAdelicOrthogonalDiagonal_of_eventually_integral)}`discreteTopology_range_fullAdelicOrthogonalDiagonal_of_eventually_integral`
+  and
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.discreteTopology_range_fullAdelicSpecialOrthogonalDiagonal_of_eventually_integral)}`discreteTopology_range_fullAdelicSpecialOrthogonalDiagonal_of_eventually_integral`,
+  the $`O` and $`\operatorname{SO}` criteria, also apply to degenerate forms.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.discreteTopology_range_fullAdelicSpecialOrthogonalDiagonal_of_finrank_le_one)}`discreteTopology_range_fullAdelicSpecialOrthogonalDiagonal_of_finrank_le_one`
+  removes the nondegeneracy hypothesis for $`\operatorname{SO}` in rank at most one.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
-* V. Platonov, A. Rapinchuk, *Algebraic Groups and Number Theory* (1994), §5.1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
+* V. Platonov, A. Rapinchuk, _Algebraic Groups and Number Theory_ (1994), §5.1.
 -/
 
 public section
@@ -71,7 +80,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V] [FiniteDimensional ℚ V]
   {Q : QuadraticForm ℚ V} (U : OrthogonalCompactOpens Q)
   {ι : Type*} [Fintype ι] [DecidableEq ι] {b : Basis ι ℚ V}
 
-/-- Some neighbourhood of the identity in full adelic `O` contains the diagonal images of only
+/-- Some neighbourhood of the identity in full adelic $`O` contains the diagonal images of only
 finitely many rational isometries. -/
 private theorem exists_mem_nhds_finite_preimage_fullAdelicOrthogonalDiagonal
     (hU : ∀ᶠ p : Nat.Primes in cofinite,
@@ -128,8 +137,8 @@ private theorem exists_mem_nhds_finite_preimage_fullAdelicOrthogonalDiagonal
       exact_mod_cast hreal
     exact ⟨q.num, abs_lt.mp hq, Rat.intCast_num_of_den_eq_one hden⟩
 
-/-- Some neighbourhood of the identity in full adelic `SO` contains the diagonal images of only
-finitely many rational proper isometries. -/
+/-- Some neighbourhood of the identity in full adelic $`\operatorname{SO}` contains the diagonal
+images of only finitely many rational proper isometries. -/
 private theorem exists_mem_nhds_finite_preimage_fullAdelicSpecialOrthogonalDiagonal
     (hU : ∀ᶠ p : Nat.Primes in cofinite,
       U.orthogonal p ≤ integralOrthogonalSubgroup (Q.baseChange ℚ_[p]) (b.baseChange ℚ_[p])) :
@@ -144,8 +153,8 @@ private theorem exists_mem_nhds_finite_preimage_fullAdelicSpecialOrthogonalDiago
     MonoidHom.coe_comp, Set.preimage_comp]
   exact hfin.preimage specialOrthogonalToOrthogonal_injective.injOn
 
-/-- Some neighbourhood of the identity in full adelic `Spin` contains the diagonal images of only
-finitely many rational Spin points. -/
+/-- Some neighbourhood of the identity in full adelic $`\operatorname{Spin}` contains the diagonal
+images of only finitely many rational Spin points. -/
 private theorem exists_mem_nhds_finite_preimage_fullAdelicSpinDiagonal (hQ : Q.Nondegenerate)
     (hU : ∀ᶠ p : Nat.Primes in cofinite,
       U.orthogonal p ≤ integralOrthogonalSubgroup (Q.baseChange ℚ_[p]) (b.baseChange ℚ_[p])) :
@@ -172,9 +181,9 @@ private theorem exists_mem_nhds_finite_preimage_fullAdelicSpinDiagonal (hQ : Q.N
     exact CliffordAlgebra.eq_or_eq_negOne_mul_of_spinToSpecialOrthogonal_eq Q hQ z x
       (hz.trans hx.symm)
 
-/-- **Rational isometries are discrete in the full adeles.** If the orthogonal reference
-subgroups of `U` are, at almost every prime, integral in a rational basis `b`, then the diagonal
-image of `O(V)(ℚ)` is a discrete subgroup of `O(V)(𝔸)`. -/
+/-- *Rational isometries are discrete in the full adeles.* If the orthogonal reference subgroups of
+{lean}`U` are, at almost every prime, integral in a rational basis {lean}`b`, then the diagonal
+image of $`O(V)(\mathbb{Q})` is a discrete subgroup of $`O(V)(\mathbb{A})`. -/
 theorem discreteTopology_range_fullAdelicOrthogonalDiagonal_of_eventually_integral
     (hU : ∀ᶠ p : Nat.Primes in cofinite,
       U.orthogonal p ≤ integralOrthogonalSubgroup (Q.baseChange ℚ_[p]) (b.baseChange ℚ_[p])) :
@@ -182,9 +191,10 @@ theorem discreteTopology_range_fullAdelicOrthogonalDiagonal_of_eventually_integr
   obtain ⟨W, hW, hfin⟩ := U.exists_mem_nhds_finite_preimage_fullAdelicOrthogonalDiagonal hU
   exact MonoidHom.discreteTopology_range_of_finite_preimage _ hW hfin
 
-/-- **Rational proper isometries are discrete in the full adeles.** If the orthogonal reference
-subgroups of `U` are, at almost every prime, integral in a rational basis `b`, then the diagonal
-image of `SO(V)(ℚ)` is a discrete subgroup of `SO(V)(𝔸)`. -/
+/-- *Rational proper isometries are discrete in the full adeles.* If the orthogonal reference
+subgroups of {lean}`U` are, at almost every prime, integral in a rational basis {lean}`b`, then the
+diagonal image of $`\operatorname{SO}(V)(\mathbb{Q})` is a discrete subgroup of
+$`\operatorname{SO}(V)(\mathbb{A})`. -/
 theorem discreteTopology_range_fullAdelicSpecialOrthogonalDiagonal_of_eventually_integral
     (hU : ∀ᶠ p : Nat.Primes in cofinite,
       U.orthogonal p ≤ integralOrthogonalSubgroup (Q.baseChange ℚ_[p]) (b.baseChange ℚ_[p])) :
@@ -193,7 +203,7 @@ theorem discreteTopology_range_fullAdelicSpecialOrthogonalDiagonal_of_eventually
     U.exists_mem_nhds_finite_preimage_fullAdelicSpecialOrthogonalDiagonal hU
   exact MonoidHom.discreteTopology_range_of_finite_preimage _ hW hfin
 
-/-- **Low-rank rational proper isometries are discrete in the full adeles.** In rank at most one,
+/-- *Low-rank rational proper isometries are discrete in the full adeles.* In rank at most one,
 the rational special orthogonal group is trivial, so neither nondegeneracy nor an integrality
 hypothesis on the compatible compact-open tuple is needed. -/
 theorem discreteTopology_range_fullAdelicSpecialOrthogonalDiagonal_of_finrank_le_one

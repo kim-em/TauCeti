@@ -7,53 +7,61 @@ module
 
 public import TauCeti.NumberTheory.Padics.UnitsCharacter
 public import TauCeti.RingTheory.Norm.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The character `N_{K/ℚ_p} |N_{K/ℚ_p}|`
+# The character $`N_{K/\mathbb{Q}_p} |N_{K/\mathbb{Q}_p}|`
 
-Let `K` be a finite extension of `ℚ_p` and `E` a `ℚ_p`-algebra of coefficients. Composing the norm
-`N_{K/ℚ_p} : Kˣ → ℚ_pˣ` (`TauCeti.Algebra.normUnits`) with Colmez's character `x ↦ x |x|` of `ℚ_pˣ`
-(`TauCeti.padicUnitPart`) gives the character
+Let $`K` be a finite extension of $`\mathbb{Q}_p` and $`E` a $`\mathbb{Q}_p`-algebra of
+coefficients. Composing the norm $`N_{K/\mathbb{Q}_p} : K^x \to \mathbb{Q}_p^x`
+({name}`TauCeti.Algebra.normUnits`) with Colmez's character $`x \mapsto x |x|` of $`\mathbb{Q}_p^x`
+({name}`TauCeti.padicUnitPart`) gives the character
 
-```text
+```
 ε : Kˣ → Eˣ,    ε(x) = N_{K/ℚ_p}(x) |N_{K/ℚ_p}(x)|      (`TauCeti.normUnitPartCharacter p K E`).
 ```
 
-Under local class field theory normalized by geometric Frobenius it corresponds to the
-cyclotomic character of `G_K`; its rank-one `(φ, Γ)`-module is the Tate line. It is the second
-exceptional character in the cohomology of rank-one `(φ, Γ)`-modules, and the genericity and
-regularity conditions on trianguline parameters exclude ratios equal to `ε` times an algebraic
-character.
+Under local class field theory normalized by geometric Frobenius it corresponds to the cyclotomic
+character of $`G_K`; its rank-one $`(\varphi, \Gamma)`-module is the Tate line. It is the second
+exceptional character in the cohomology of rank-one $`(\varphi, \Gamma)`-modules, and the genericity
+and regularity conditions on trianguline parameters exclude ratios equal to $`\varepsilon` times an
+algebraic character.
 
-Over `K = ℚ_p` the norm is the identity, so `ε` is `x|x|` itself: it sends `p` to `1` and is the
-identity on `ℤ_pˣ`.
+Over $`K = \mathbb{Q}_p` the norm is the identity, so $`\varepsilon` is $`x|x|` itself: it sends
+$`p` to $`1` and is the identity on $`\mathbb{Z}_p^x`.
 
-Dividing `ε` by the norm leaves its second factor, the absolute value
-`|x|_K = |N_{K/ℚ_p}(x)|_p = p ^ (-v_p(N_{K/ℚ_p}(x)))`. For a finite extension `K` of `ℚ_p` this is
-the normalized absolute value of `K`, the unramified character sending a uniformizer to
-`p ^ (-f)`, `f` the residue degree, and `ε = N_{K/ℚ_p} · |·|_K`.
+Dividing $`\varepsilon` by the norm leaves its second factor, the absolute value
+$`|x|_K = |N_{K/\mathbb{Q}_p}(x)|_p = p^{-v_p(N_{K/\mathbb{Q}_p}(x))}`. For a finite extension $`K`
+of $`\mathbb{Q}_p` this is the normalized absolute value of $`K`, the unramified character sending a
+uniformizer to $`p^{-f}`, $`f` the residue degree, and
+$`\varepsilon = N_{K/\mathbb{Q}_p} \cdot |\cdot|_K`.
 
 ## Main definitions
 
-* `TauCeti.normUnitPartCharacter p K E`: the character `x ↦ N(x) |N(x)|` of `Kˣ` with values
-  in `Eˣ`.
-* `TauCeti.normAbsCharacter p K E`: the character `x ↦ |N(x)|` of `Kˣ` with values in `Eˣ`.
+* {forward}`TauCeti.normUnitPartCharacter` applied to $`p`, $`K` and $`E`: the character
+  $`x \mapsto N(x) |N(x)|` of $`K^x` with values in $`E^x`.
+* {forward}`TauCeti.normAbsCharacter` applied to $`p`, $`K` and $`E`: the character
+  $`x \mapsto |N(x)|` of $`K^x` with values in $`E^x`.
 
 ## Main results
 
-* `TauCeti.coe_normUnitPartCharacter_apply`: `ε(x) = N(x) p ^ (-v(N(x)))`.
-* `TauCeti.coe_normAbsCharacter_apply`: `|x|_K = p ^ (-v(N(x)))`.
-* `TauCeti.normUnitPartCharacter_eq_mul_normAbsCharacter`: `ε = N · |·|_K`.
-* `TauCeti.normUnitPartCharacter_self`: over `ℚ_p`, `ε` is `x|x|` followed by `ℤ_pˣ → Eˣ`.
-* `TauCeti.normUnitPartCharacter_self_padicPrimeUnit`,
-  `TauCeti.coe_normUnitPartCharacter_self_padicIntUnitsInclusion`,
-  `TauCeti.normUnitPartCharacter_self_padicIntUnitsInclusion`: over `ℚ_p`, `ε(p) = 1` and
-  `ε(u) = u` for `u ∈ ℤ_pˣ`.
+* {forward}`TauCeti.coe_normUnitPartCharacter_apply`: $`\varepsilon(x) = N(x) p^{-v(N(x))}`.
+* {forward}`TauCeti.coe_normAbsCharacter_apply`: $`|x|_K = p^{-v(N(x))}`.
+* {forward}`TauCeti.normUnitPartCharacter_eq_mul_normAbsCharacter`:
+  $`\varepsilon = N \cdot |\cdot|_K`.
+* {forward}`TauCeti.normUnitPartCharacter_self`: over $`\mathbb{Q}_p`, $`\varepsilon` is $`x|x|`
+  followed by $`\mathbb{Z}_p^x \to E^x`.
+* {forward}`TauCeti.normUnitPartCharacter_self_padicPrimeUnit`,
+  {forward}`TauCeti.coe_normUnitPartCharacter_self_padicIntUnitsInclusion`,
+  {forward}`TauCeti.normUnitPartCharacter_self_padicIntUnitsInclusion`: over $`\mathbb{Q}_p`,
+  $`\varepsilon(p) = 1` and $`\varepsilon(u) = u` for $`u \in \mathbb{Z}_p^x`.
 
 ## References
 
 * K. S. Kedlaya, J. Pottharst and L. Xiao, *Cohomology of arithmetic families of
-  `(φ, Γ)`-modules*, J. Amer. Math. Soc. 27 (2014), Example 6.2.6.
+  $`(\varphi, \Gamma)`-modules*, J. Amer. Math. Soc. 27 (2014), Example 6.2.6.
 * C. Breuil, E. Hellmann and B. Schraen, *A local model for the trianguline variety and
   applications*, Publ. Math. IHÉS 130 (2019), §3.4.
 -/
@@ -67,8 +75,9 @@ namespace TauCeti
 variable (p : ℕ) [Fact p.Prime] (K E : Type*) [Ring K] [Algebra ℚ_[p] K] [CommRing E]
   [Algebra ℚ_[p] E]
 
-/-- The character `ε(x) = N_{K/ℚ_p}(x) |N_{K/ℚ_p}(x)|` of `Kˣ` with values in `Eˣ`: Colmez's
-character `x ↦ x |x|` of `ℚ_pˣ` composed with the norm of `K` over `ℚ_p`. -/
+/-- The character $`\varepsilon(x) = N_{K/\mathbb{Q}_p}(x) |N_{K/\mathbb{Q}_p}(x)|` of $`K^x` with
+values in $`E^x`: Colmez's character $`x \mapsto x |x|` of $`\mathbb{Q}_p^x` composed with the norm
+of {lean}`K` over $`\mathbb{Q}_p`. -/
 def normUnitPartCharacter : Kˣ →* Eˣ :=
   (Units.map (algebraMap ℚ_[p] E : ℚ_[p] →* E)).comp
     ((((padicIntUnitsInclusion p).comp (padicUnitPart p) : ℚ_[p]ˣ →ₜ* ℚ_[p]ˣ) :
@@ -76,7 +85,7 @@ def normUnitPartCharacter : Kˣ →* Eˣ :=
 
 variable {p K E}
 
-/-- `ε(x) = N(x) p ^ (-v(N(x)))`, where `N = N_{K/ℚ_p}`. -/
+/-- $`\varepsilon(x) = N(x) p^{-v(N(x))}`, where $`N = N_{K/\mathbb{Q}_p}`. -/
 theorem coe_normUnitPartCharacter_apply (x : Kˣ) :
     (normUnitPartCharacter p K E x : E) =
       algebraMap ℚ_[p] E (Algebra.norm ℚ_[p] (x : K) *
@@ -84,16 +93,16 @@ theorem coe_normUnitPartCharacter_apply (x : Kˣ) :
   simp [normUnitPartCharacter]
 
 variable (p K E) in
-/-- The absolute value `|x|_K = |N_{K/ℚ_p}(x)|_p` of `Kˣ`, with values in `Eˣ`: the quotient of
-`ε = N_{K/ℚ_p} |N_{K/ℚ_p}|` by the norm. For a finite extension `K` of `ℚ_p` it is the normalized
-absolute value of `K`. -/
+/-- The absolute value $`|x|_K = |N_{K/\mathbb{Q}_p}(x)|_p` of $`K^x`, with values in $`E^x`: the
+quotient of $`\varepsilon = N_{K/\mathbb{Q}_p} |N_{K/\mathbb{Q}_p}|` by the norm. For a finite
+extension {lean}`K` of $`\mathbb{Q}_p` it is the normalized absolute value of {lean}`K`. -/
 def normAbsCharacter : Kˣ →* Eˣ :=
   normUnitPartCharacter p K E / (Units.map (algebraMap ℚ_[p] E : ℚ_[p] →* E)).comp
     (Algebra.normUnits ℚ_[p])
 
 variable (p K E) in
-/-- **`ε = N · |·|_K`**: the character `ε` is the norm `N_{K/ℚ_p}`, read in `E`, times the
-absolute value `|·|_K`. -/
+/-- *$`\varepsilon = N \cdot |\cdot|_K`*: the character $`\varepsilon` is the norm
+$`N_{K/\mathbb{Q}_p}`, read in {lean}`E`, times the absolute value $`|\cdot|_K`. -/
 theorem normUnitPartCharacter_eq_mul_normAbsCharacter :
     normUnitPartCharacter p K E =
       (Units.map (algebraMap ℚ_[p] E : ℚ_[p] →* E)).comp (Algebra.normUnits ℚ_[p]) *
@@ -102,7 +111,7 @@ theorem normUnitPartCharacter_eq_mul_normAbsCharacter :
   (mul_div_cancel ((Units.map (algebraMap ℚ_[p] E : ℚ_[p] →* E)).comp (Algebra.normUnits ℚ_[p]))
     (normUnitPartCharacter p K E)).symm
 
-/-- `|x|_K = p ^ (-v(N(x)))`, where `N = N_{K/ℚ_p}`. -/
+/-- $`|x|_K = p^{-v(N(x))}`, where $`N = N_{K/\mathbb{Q}_p}`. -/
 theorem coe_normAbsCharacter_apply (x : Kˣ) :
     (normAbsCharacter p K E x : E) =
       algebraMap ℚ_[p] E ((p : ℚ_[p]) ^ (-(Algebra.norm ℚ_[p] (x : K)).valuation)) := by
@@ -115,8 +124,9 @@ theorem coe_normAbsCharacter_apply (x : Kˣ) :
   simpa using h
 
 variable (p E) in
-/-- **`ε` over `ℚ_p`.** For `K = ℚ_p` the norm is the identity, so `ε` is Colmez's character
-`x ↦ x |x|` followed by the inclusion `ℤ_pˣ → ℚ_pˣ` and the coefficient map to `Eˣ`. -/
+/-- *$`\varepsilon` over $`\mathbb{Q}_p`.* For $`K = \mathbb{Q}_p` the norm is the identity, so
+$`\varepsilon` is Colmez's character $`x \mapsto x |x|` followed by the inclusion
+$`\mathbb{Z}_p^x \to \mathbb{Q}_p^x` and the coefficient map to $`E^x`. -/
 theorem normUnitPartCharacter_self :
     normUnitPartCharacter p ℚ_[p] E =
       (Units.map (algebraMap ℚ_[p] E : ℚ_[p] →* E)).comp
@@ -127,20 +137,21 @@ theorem normUnitPartCharacter_self :
   simp [normUnitPartCharacter, hx]
 
 variable (p E) in
-/-- Over `ℚ_p`, `ε(p) = 1`. -/
+/-- Over $`\mathbb{Q}_p`, $`\varepsilon(p) = 1`. -/
 @[simp]
 theorem normUnitPartCharacter_self_padicPrimeUnit :
     normUnitPartCharacter p ℚ_[p] E (padicPrimeUnit p) = 1 := by
   simp [normUnitPartCharacter_self]
 
-/-- Over `ℚ_p`, `ε(u) = u` for every `u ∈ ℤ_pˣ`. -/
+/-- Over $`\mathbb{Q}_p`, $`\varepsilon(u) = u` for every $`u \in \mathbb{Z}_p^x`. -/
 @[simp]
 theorem coe_normUnitPartCharacter_self_padicIntUnitsInclusion (u : ℤ_[p]ˣ) :
     (normUnitPartCharacter p ℚ_[p] E (padicIntUnitsInclusion p u) : E) =
       algebraMap ℚ_[p] E ((u : ℤ_[p]) : ℚ_[p]) := by
   simp [normUnitPartCharacter_self]
 
-/-- Over `K = E = ℚ_p`, `ε(u) = u` in `ℚ_pˣ` for every `u ∈ ℤ_pˣ`. -/
+/-- Over $`K = E = \mathbb{Q}_p`, $`\varepsilon(u) = u` in $`\mathbb{Q}_p^x` for every
+$`u \in \mathbb{Z}_p^x`. -/
 @[simp]
 theorem normUnitPartCharacter_self_padicIntUnitsInclusion (u : ℤ_[p]ˣ) :
     normUnitPartCharacter p ℚ_[p] ℚ_[p] (padicIntUnitsInclusion p u) =

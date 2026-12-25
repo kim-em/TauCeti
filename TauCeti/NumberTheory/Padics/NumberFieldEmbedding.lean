@@ -13,35 +13,43 @@ import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.Padics.HeightOneSpectrum
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Embeddings of number fields into `ℚ_[p]`
+# Embeddings of number fields into $`\mathbb{Q}_p`
 
-A ring embedding `φ : K →+* ℚ_[p]` of a number field carries the ring of integers `𝓞 K` into
-`ℤ_[p]`, because `ℤ_[p]` is integrally closed in `ℚ_[p]`. Reducing modulo `p` then gives a
-surjection `𝓞 K → 𝔽_p`, whose kernel is the prime `φ.padicPrime p` of `φ`, the integers `x` with
-`‖φ x‖ < 1` (`RingHom.mem_padicPrime_iff`). So this prime of `𝓞 K` above `p` has residue field
-`𝔽_p`, that is residue degree one. This is how an embedding into `ℚ_[p]` is seen by the Frobenius
-at `p`: at a prime unramified in a Galois closure, a residue-degree-one prime is the same as a
-Frobenius element fixing the corresponding coset.
+A ring embedding $`\varphi`, a ring homomorphism from $`K` to $`\mathbb{Q}_p` of a number field
+carries the ring of integers $`\mathcal{O} K` into $`\mathbb{Z}_p`, because $`\mathbb{Z}_p` is
+integrally closed in $`\mathbb{Q}_p`. Reducing modulo $`p` then gives a surjection
+$`\mathcal{O} K \to \mathbb{F}_p`, whose kernel is the prime {name}`RingHom.padicPrime` of
+$`\varphi`, the integers $`x` with $`\|\varphi x\| < 1` ({name}`RingHom.mem_padicPrime_iff`).
+So this prime of
+$`\mathcal{O} K` above $`p` has residue field $`\mathbb{F}_p`, that is residue degree one. This is
+how an embedding into $`\mathbb{Q}_p` is seen by the Frobenius at $`p`: at a prime unramified in a
+Galois closure, a residue-degree-one prime is the same as a Frobenius element fixing the
+corresponding coset.
 
 The converse, for a prime of ramification index and residue degree one, whose completion is
-`ℚ_[p]`, is not proved here. Residue degree one alone does not suffice: `2` is totally ramified in
-`ℚ(∛2)`, so the prime above it has residue degree one, but `ℚ(∛2)` does not embed in `ℚ_[2]`.
+$`\mathbb{Q}_p`, is not proved here. Residue degree one alone does not suffice: $`2` is totally
+ramified in $`\mathbb{Q}(\sqrt[3]{2})`, so the prime above it has residue degree one, but
+$`\mathbb{Q}(\sqrt[3]{2})` does not embed in {lean}`ℚ_[2]`.
 
 ## Main results
 
-* `RingHom.inertiaDeg_padicPrime`: the prime of an embedding of a number field into `ℚ_[p]` has
-  residue degree one over the prime of `𝓞 ℚ` above `p`.
+* {forward}`RingHom.inertiaDeg_padicPrime`: the prime of an embedding of a number field into
+  $`\mathbb{Q}_p` has residue degree one over the prime of $`\mathcal{O} \mathbb{Q}` above $`p`.
 -/
 
 public section
 
 open NumberField IsDedekindDomain
 
-/-- **An embedding into `ℚ_[p]` gives a prime of residue degree one.** If a number field `K` embeds
-into `ℚ_[p]` by `φ`, then the prime `φ.padicPrime p` of `𝓞 K`, which lies over the prime of `𝓞 ℚ`
-above `p` (`RingHom.liesOver_padicPrime`), has residue degree one over it. -/
+/-- *An embedding into $`\mathbb{Q}_p` gives a prime of residue degree one.* If a number field
+{lean}`K` embeds into $`\mathbb{Q}_p` by {lean}`φ`, then the prime {lean}`φ.padicPrime p` of
+{lean}`𝓞 K`, which lies over the prime of {lean}`𝓞 ℚ` above {lean}`p`
+({name}`RingHom.liesOver_padicPrime`), has residue degree one over it. -/
 theorem RingHom.inertiaDeg_padicPrime {K : Type*} [Field K] [NumberField K] {p : ℕ}
     [hp : Fact p.Prime] (φ : K →+* ℚ_[p]) : (φ.padicPrime p).asIdeal.inertiaDeg (𝓞 ℚ) = 1 := by
   -- `φ` maps `𝓞 K` into `ℤ_[p]`; reducing modulo `p` gives a surjection `ψ : 𝓞 K → 𝔽_p`.

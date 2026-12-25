@@ -10,63 +10,72 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import TauCeti.Algebra.Module.Lattice
 public import TauCeti.NumberTheory.Padics.RatCast
 import Mathlib.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattices in a rational vector space are determined by their localizations
 
-Let `V` be a vector space over `ℚ` and `N` a `ℤ`-submodule of `V`. At a prime `p` its
-**localization** is the `ℤ_p`-submodule `N_p` of the completed space `V_p = ℚ_p ⊗[ℚ] V` spanned
-by the vectors `1 ⊗ v`, `v ∈ N`. When `N` is a full lattice, that is, finitely generated and
-spanning `V`, then `N_p` is a full `ℤ_p`-lattice in `V_p`.
+Let $`V` be a vector space over $`\mathbb{Q}` and $`N` a $`\mathbb{Z}`-submodule of $`V`. At a prime
+$`p` its *localization* is the $`\mathbb{Z}_p`-submodule $`N_p` of the completed space
+$`V_p = \mathbb{Q}_p \otimes_{\mathbb{Q}} V` spanned by the vectors $`1 \otimes v`, $`v \in N`. When
+$`N` is a full lattice, that is, finitely generated and spanning $`V`, then $`N_p` is a full
+$`\mathbb{Z}_p`-lattice in $`V_p`.
 
 This file proves the local–global principle for lattices: a full lattice is determined by its
 localizations, and any family of local lattices which is the family of localizations of a fixed
 lattice at almost every prime is the family of localizations of exactly one lattice.
 
-* A vector `v ∈ V` lies in the full lattice `N` exactly when `1 ⊗ v ∈ N_p` at every prime `p`
-  (`Submodule.mem_iff_forall_one_tmul_mem_padicLocalization`). In the rational basis of a basis of
-  `N`, both sides say that the coordinates of `v` are integers, respectively `p`-adic integers at
-  every prime. In particular `M ≤ N` exactly when `M_p ≤ N_p` for every `p`.
+* A vector $`v \in V` lies in the full lattice $`N` exactly when $`1 \otimes v \in N_p` at every
+  prime $`p` ({forward}`Submodule.mem_iff_forall_one_tmul_mem_padicLocalization`). In the rational
+  basis of a basis of $`N`, both sides say that the coordinates of $`v` are integers, respectively
+  $`p`-adic integers at every prime. In particular $`M \le N` exactly when $`M_p \le N_p` for every
+  $`p`.
 * Two full lattices have the same localization at almost every prime
-  (`Submodule.eventually_padicLocalization_eq`): a nonzero integer `d` multiplies each into the
-  other, and `d` is a `p`-adic unit at almost every prime.
-* Given a full lattice `N` and full `ℤ_p`-lattices `X_p ⊆ V_p` with `X_p = N_p` for almost every
-  `p`, the lattice `M = {v ∈ V | 1 ⊗ v ∈ X_p for every p}` is the unique full lattice with
-  `M_p = X_p` at every prime (`Submodule.existsUnique_isFullLattice_padicLocalization_eq`).
+  ({forward}`Submodule.eventually_padicLocalization_eq`): a nonzero integer $`d` multiplies each
+  into the other, and $`d` is a $`p`-adic unit at almost every prime.
+* Given a full lattice $`N` and full $`\mathbb{Z}_p`-lattices $`X_p \subseteq V_p` with $`X_p = N_p`
+  for almost every $`p`, the lattice
+  $`M = \{v \in V \mid 1 \otimes v \in X_p \text{ for every } p\}` is the unique full lattice with
+  $`M_p = X_p` at every prime
+  ({forward}`Submodule.existsUnique_isFullLattice_padicLocalization_eq`).
 
-The last statement is what turns a finite adelic point `g = (g_p)` of the orthogonal group of
-`V` into a lattice `g L` with `(g L)_p = g_p L_p`, on which the description of the classes in the
+The last statement is what turns a finite adelic point $`g = (g_p)` of the orthogonal group of
+$`V` into a lattice $`g L` with $`(g L)_p = g_p L_p`, on which the description of the classes in the
 genus of an integral lattice by finite adelic double cosets rests.
 
 ## Main definitions
 
-* `Submodule.padicLocalization`: the localization `N_p ⊆ ℚ_p ⊗[ℚ] V` of a `ℤ`-submodule `N`.
+* {forward}`Submodule.padicLocalization`: the localization
+  $`N_p \subseteq \mathbb{Q}_p \otimes_{\mathbb{Q}} V` of a $`\mathbb{Z}`-submodule $`N`.
 
 ## Main results
 
-* `Submodule.padicLocalization_le_iff`: `N_p` is the least `ℤ_p`-submodule containing every
-  `1 ⊗ v`, `v ∈ N`.
-* `Submodule.isFullLattice_padicLocalization`: the localization of a full lattice is a full
-  `ℤ_p`-lattice.
-* `Submodule.mem_padicLocalization_iff_repr_mem`: in the scalar extension of the rational basis
-  of a basis of `N`, the localization `N_p` consists of the vectors with `p`-adic integral
+* {forward}`Submodule.padicLocalization_le_iff`: $`N_p` is the least $`\mathbb{Z}_p`-submodule
+  containing every $`1 \otimes v`, $`v \in N`.
+* {forward}`Submodule.isFullLattice_padicLocalization`: the localization of a full lattice is a full
+  $`\mathbb{Z}_p`-lattice.
+* {forward}`Submodule.mem_padicLocalization_iff_repr_mem`: in the scalar extension of the rational
+  basis of a basis of $`N`, the localization $`N_p` consists of the vectors with $`p`-adic integral
   coordinates.
-* `Submodule.mem_iff_forall_one_tmul_mem_padicLocalization`,
-  `Submodule.le_iff_forall_padicLocalization_le`, `Submodule.eq_iff_forall_padicLocalization_eq`:
-  a full lattice is determined by its localizations.
-* `Submodule.eventually_padicLocalization_eq`: two full lattices have equal localizations at
-  almost every prime.
-* `Submodule.exists_eq_one_tmul_add_pow_smul`: `N` is dense in `N_p`.
-* `Submodule.IsFullLattice.exists_forall_pow_smul_mem`: a power of `p` multiplies a finitely
-  generated `ℤ_p`-submodule into a full `ℤ_p`-lattice.
-* `Submodule.existsUnique_isFullLattice_padicLocalization_eq`: a family of full local lattices
-  agreeing almost everywhere with the localizations of a full lattice is the family of
+* {forward}`Submodule.mem_iff_forall_one_tmul_mem_padicLocalization`,
+  {forward}`Submodule.le_iff_forall_padicLocalization_le`,
+  {forward}`Submodule.eq_iff_forall_padicLocalization_eq`: a full lattice is determined by its
+  localizations.
+* {forward}`Submodule.eventually_padicLocalization_eq`: two full lattices have equal localizations
+  at almost every prime.
+* {forward}`Submodule.exists_eq_one_tmul_add_pow_smul`: $`N` is dense in $`N_p`.
+* {forward}`Submodule.IsFullLattice.exists_forall_pow_smul_mem`: a power of $`p` multiplies a
+  finitely generated $`\mathbb{Z}_p`-submodule into a full $`\mathbb{Z}_p`-lattice.
+* {forward}`Submodule.existsUnique_isFullLattice_padicLocalization_eq`: a family of full local
+  lattices agreeing almost everywhere with the localizations of a full lattice is the family of
   localizations of a unique full lattice.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §81E, Theorems 81:14 and 81:18.
-* M. Kneser, *Quadratische Formen* (2002), §21.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §81E, Theorems 81:14 and 81:18.
+* M. Kneser, _Quadratische Formen_ (2002), §21.
 -/
 
 public section
@@ -81,38 +90,40 @@ section Localization
 
 variable (N : Submodule ℤ V) (p : ℕ) [Fact p.Prime]
 
-/-- The **localization** `N_p` of a `ℤ`-submodule `N` of a rational vector space `V` at a prime
-`p`: the `ℤ_p`-submodule of the completed space `ℚ_p ⊗[ℚ] V` spanned by the vectors `1 ⊗ v` with
-`v ∈ N`. -/
+/-- The *localization* $`N_p` of a $`\mathbb{Z}`-submodule {lean}`N` of a rational vector space
+{lean}`V` at a prime {lean}`p`: the $`\mathbb{Z}_p`-submodule of the completed space
+$`\mathbb{Q}_p \otimes_{\mathbb{Q}} V` spanned by the vectors $`1 \otimes v` with $`v \in N`. -/
 noncomputable def padicLocalization : Submodule ℤ_[p] (ℚ_[p] ⊗[ℚ] V) :=
   span ℤ_[p] ((fun v : V ↦ (1 : ℚ_[p]) ⊗ₜ[ℚ] v) '' N)
 
-/-- The localization `N_p` is the `ℤ_p`-span of the vectors `1 ⊗ v` with `v ∈ N`. -/
+/-- The localization $`N_p` is the $`\mathbb{Z}_p`-span of the vectors $`1 \otimes v` with
+$`v \in N`. -/
 theorem padicLocalization_def :
     N.padicLocalization p = span ℤ_[p] ((fun v : V ↦ (1 : ℚ_[p]) ⊗ₜ[ℚ] v) '' N) :=
   (rfl)
 
 variable {N p}
 
-/-- For `v ∈ N`, the vector `1 ⊗ v` lies in the localization `N_p`. -/
+/-- For $`v \in N`, the vector $`1 \otimes v` lies in the localization $`N_p`. -/
 theorem one_tmul_mem_padicLocalization {v : V} (hv : v ∈ N) :
     (1 : ℚ_[p]) ⊗ₜ[ℚ] v ∈ N.padicLocalization p :=
   subset_span ⟨v, hv, rfl⟩
 
-/-- **Universal property of the localization.** `N_p` is contained in a `ℤ_p`-submodule `X` of
-`ℚ_p ⊗[ℚ] V` exactly when `X` contains `1 ⊗ v` for every `v ∈ N`. -/
+/-- *Universal property of the localization.* $`N_p` is contained in a $`\mathbb{Z}_p`-submodule
+{lean}`X` of $`\mathbb{Q}_p \otimes_{\mathbb{Q}} V` exactly when {lean}`X` contains $`1 \otimes v`
+for every $`v \in N`. -/
 theorem padicLocalization_le_iff {X : Submodule ℤ_[p] (ℚ_[p] ⊗[ℚ] V)} :
     N.padicLocalization p ≤ X ↔ ∀ v ∈ N, (1 : ℚ_[p]) ⊗ₜ[ℚ] v ∈ X := by
   rw [padicLocalization, span_le, Set.image_subset_iff]
   rfl
 
-/-- Localization is monotone: `M ≤ N` gives `M_p ≤ N_p`. -/
+/-- Localization is monotone: $`M \le N` gives $`M_p \le N_p`. -/
 theorem padicLocalization_mono {M : Submodule ℤ V} (h : M ≤ N) :
     M.padicLocalization p ≤ N.padicLocalization p :=
   span_mono (Set.image_mono h)
 
-/-- The localization of the span of a set `s` is the `ℤ_p`-span of the vectors `1 ⊗ v`,
-`v ∈ s`. -/
+/-- The localization of the span of a set {lean}`s` is the $`\mathbb{Z}_p`-span of the vectors
+$`1 \otimes v`, $`v \in s`. -/
 theorem padicLocalization_span (s : Set V) :
     (span ℤ s).padicLocalization p = span ℤ_[p] ((fun v : V ↦ (1 : ℚ_[p]) ⊗ₜ[ℚ] v) '' s) := by
   have h : (fun v : V ↦ (1 : ℚ_[p]) ⊗ₜ[ℚ] v) '' span ℤ s =
@@ -122,7 +133,8 @@ theorem padicLocalization_span (s : Set V) :
   rw [padicLocalization, h, span_span_of_tower]
 
 variable (N p) in
-/-- The localization of a full lattice is a full `ℤ_p`-lattice in `ℚ_p ⊗[ℚ] V`. -/
+/-- The localization of a full lattice is a full $`\mathbb{Z}_p`-lattice in
+$`\mathbb{Q}_p \otimes_{\mathbb{Q}} V`. -/
 instance isFullLattice_padicLocalization [N.IsFullLattice ℚ] :
     (N.padicLocalization p).IsFullLattice ℚ_[p] where
   toIsLattice := IsLattice.of_fg ℚ_[p] (by
@@ -148,8 +160,8 @@ section Coordinates
 
 variable [N.IsFullLattice ℚ] {ι : Type*} (e : Basis ι ℤ N)
 
-/-- The localization of a full lattice `N` is the `ℤ_p`-span of the scalar extension of the
-rational basis of a basis of `N`. -/
+/-- The localization of a full lattice {lean}`N` is the $`\mathbb{Z}_p`-span of the scalar extension
+of the rational basis of a basis of {lean}`N`. -/
 theorem padicLocalization_eq_span_range :
     N.padicLocalization p =
       span ℤ_[p] (Set.range ((e.extendOfIsFullLattice ℚ).baseChange ℚ_[p])) := by
@@ -159,9 +171,9 @@ theorem padicLocalization_eq_span_range :
   ext i
   simp
 
-/-- **The localization in coordinates.** In the scalar extension of the rational basis of a basis
-`e` of a full lattice `N`, the localization `N_p` consists of the vectors whose coordinates are
-`p`-adic integers. -/
+/-- *The localization in coordinates.* In the scalar extension of the rational basis of a basis
+{lean}`e` of a full lattice {lean}`N`, the localization $`N_p` consists of the vectors whose
+coordinates are {lean}`p`-adic integers. -/
 theorem mem_padicLocalization_iff_repr_mem (x : ℚ_[p] ⊗[ℚ] V) :
     x ∈ N.padicLocalization p ↔
       ∀ i, ‖((e.extendOfIsFullLattice ℚ).baseChange ℚ_[p]).repr x i‖ ≤ 1 := by
@@ -179,8 +191,8 @@ section LocalGlobal
 
 variable {N : Submodule ℤ V} [N.IsFullLattice ℚ]
 
-/-- **A full lattice is determined by its localizations.** A vector `v` lies in a full lattice `N`
-exactly when `1 ⊗ v` lies in the localization `N_p` at every prime `p`. -/
+/-- *A full lattice is determined by its localizations.* A vector {lean}`v` lies in a full lattice
+{lean}`N` exactly when $`1 \otimes v` lies in the localization $`N_p` at every prime $`p`. -/
 theorem mem_iff_forall_one_tmul_mem_padicLocalization (v : V) :
     v ∈ N ↔ ∀ p : Nat.Primes, (1 : ℚ_[p]) ⊗ₜ[ℚ] v ∈ N.padicLocalization p := by
   have := IsLattice.free ℚ N
@@ -201,8 +213,8 @@ theorem mem_iff_forall_one_tmul_mem_padicLocalization (v : V) :
   simp only [hglob, hloc, forall_comm (α := Nat.Primes),
     Padic.forall_norm_rat_le_one_iff_den_eq_one]
 
-/-- A submodule `M` is contained in a full lattice `N` exactly when every localization of `M` is
-contained in the corresponding localization of `N`. -/
+/-- A submodule {lean}`M` is contained in a full lattice {lean}`N` exactly when every localization
+of {lean}`M` is contained in the corresponding localization of {lean}`N`. -/
 theorem le_iff_forall_padicLocalization_le (M : Submodule ℤ V) :
     M ≤ N ↔ ∀ p : Nat.Primes, M.padicLocalization p ≤ N.padicLocalization p :=
   ⟨fun h _ ↦ padicLocalization_mono h, fun h v hv ↦
@@ -216,9 +228,9 @@ theorem eq_iff_forall_padicLocalization_eq (M : Submodule ℤ V) [M.IsFullLattic
     ((le_iff_forall_padicLocalization_le M).mpr fun p ↦ (h p).le)
     ((le_iff_forall_padicLocalization_le N).mpr fun p ↦ (h p).ge)⟩
 
-/-- If `M` is finitely generated and `N` is a full lattice, then `M_p ≤ N_p` at almost every
-prime: a nonzero integer `r` multiplies `M` into `N`, and `r` is a `p`-adic unit at almost every
-prime. -/
+/-- If {lean}`M` is finitely generated and {lean}`N` is a full lattice, then $`M_p \le N_p` at
+almost every prime: a nonzero integer $`r` multiplies {lean}`M` into {lean}`N`, and $`r` is a
+$`p`-adic unit at almost every prime. -/
 theorem eventually_padicLocalization_le {M : Submodule ℤ V} (hM : M.FG) :
     ∀ᶠ p : Nat.Primes in cofinite, M.padicLocalization p ≤ N.padicLocalization p := by
   obtain ⟨r, hr0, hr⟩ :=
@@ -233,7 +245,7 @@ theorem eventually_padicLocalization_le {M : Submodule ℤ V} (hM : M.FG) :
   rw [tmul_smul, ← Int.cast_smul_eq_zsmul ℤ_[p]] at h
   exact (smul_mem_iff_of_isUnit _ hu).mp h
 
-/-- **Two full lattices have the same localization at almost every prime.** -/
+/-- *Two full lattices have the same localization at almost every prime.* -/
 theorem eventually_padicLocalization_eq (M : Submodule ℤ V) [M.IsFullLattice ℚ] :
     ∀ᶠ p : Nat.Primes in cofinite, M.padicLocalization p = N.padicLocalization p := by
   filter_upwards [eventually_padicLocalization_le (N := N) (IsLattice.fg (A := ℚ) (M := M)),
@@ -246,8 +258,8 @@ section Density
 
 variable {N : Submodule ℤ V} {p : ℕ} [Fact p.Prime]
 
-/-- **`N` is dense in its localization.** Every vector of `N_p` is congruent to a vector `1 ⊗ w`,
-`w ∈ N`, modulo `p ^ m • N_p`. -/
+/-- *{lean}`N` is dense in its localization.* Every vector of $`N_p` is congruent to a vector
+$`1 \otimes w`, $`w \in N`, modulo $`p^m \cdot N_p`. -/
 theorem exists_eq_one_tmul_add_pow_smul {x : ℚ_[p] ⊗[ℚ] V} (hx : x ∈ N.padicLocalization p)
     (m : ℕ) : ∃ w ∈ N, ∃ t ∈ N.padicLocalization p,
       x = (1 : ℚ_[p]) ⊗ₜ[ℚ] w + (p : ℤ_[p]) ^ m • t := by
@@ -276,8 +288,8 @@ end Density
 
 section Existence
 
-/-- **Commensurability over `ℤ_p`.** A power of `p` multiplies a finitely generated
-`ℤ_p`-submodule of a `ℚ_p`-vector space into a full `ℤ_p`-lattice. -/
+/-- *Commensurability over $`\mathbb{Z}_p`.* A power of {lean}`p` multiplies a finitely generated
+$`\mathbb{Z}_p`-submodule of a $`\mathbb{Q}_p`-vector space into a full $`\mathbb{Z}_p`-lattice. -/
 theorem IsFullLattice.exists_forall_pow_smul_mem (p : ℕ) [Fact p.Prime] {W : Type*} [AddCommGroup W]
     [Module ℚ_[p] W] [Module ℤ_[p] W] [IsScalarTower ℤ_[p] ℚ_[p] W] (Z : Submodule ℤ_[p] W)
     [Z.IsFullLattice ℚ_[p]] {Y : Submodule ℤ_[p] W} (hY : Y.FG) :
@@ -289,8 +301,8 @@ theorem IsFullLattice.exists_forall_pow_smul_mem (p : ℕ) [Fact p.Prime] {W : T
 
 variable {N : Submodule ℤ V} [N.IsFullLattice ℚ]
 
-/-- At each prime a power `p ^ k p` multiplies `X p` into `N_p` and `N_p` into `X p`, and `k p`
-vanishes at almost every prime. -/
+/-- At each prime a power $`p^k p` multiplies $`X(p)` into $`N_p` and $`N_p` into $`X(p)`, and
+$`k(p)` vanishes at almost every prime. -/
 private theorem exists_pow_smul_mem_padicLocalization
     (X : ∀ p : Nat.Primes, Submodule ℤ_[p] (ℚ_[p] ⊗[ℚ] V)) [∀ p, (X p).IsFullLattice ℚ_[p]]
     (hX : ∀ᶠ p : Nat.Primes in cofinite, X p = N.padicLocalization p) :
@@ -314,8 +326,9 @@ private theorem exists_pow_smul_mem_padicLocalization
       exact smul_mem _ _ (hk₂ p x hx)
 
 omit [N.IsFullLattice ℚ] in
-/-- Away from `p`, the rational number `r = D' p / p ^ k p` is `q ^ k q` times a `q`-adic integer,
-so `r • w` stays in `X q` for `w ∈ N`; at `p` it lies in `X p` by hypothesis. -/
+/-- Away from {lean}`p`, the rational number {lean}`r = D' p / p ^ k p` is $`q^k q` times a
+{lean}`q`-adic integer, so $`r \cdot w` stays in {lean}`X q` for $`w \in N`; at {lean}`p` it lies in
+{lean}`X p` by hypothesis. -/
 private theorem one_tmul_smul_mem {X : ∀ p : Nat.Primes, Submodule ℤ_[p] (ℚ_[p] ⊗[ℚ] V)}
     {k D' : Nat.Primes → ℕ}
     (hkN : ∀ (p : Nat.Primes) {x}, x ∈ N.padicLocalization p → (p : ℤ_[p]) ^ k p • x ∈ X p)
@@ -347,9 +360,9 @@ private theorem one_tmul_smul_mem {X : ∀ p : Nat.Primes, Submodule ℤ_[p] (�
     exact hkN q (smul_mem _ _ (one_tmul_mem_padicLocalization hw))
 
 omit [N.IsFullLattice ℚ] in
-/-- The local step of `exists_isFullLattice_padicLocalization_eq`: every `y ∈ X p` has `D' p • y` of
-the form `1 ⊗ v + D' p • p ^ k p • t` with `t ∈ N_p` and `v ∈ V` such that `1 ⊗ v ∈ X q` at
-every prime `q`. -/
+/-- The local step of {forward}`Submodule.exists_isFullLattice_padicLocalization_eq`: every
+{lean}`y ∈ X p` has {lean}`D' p • y` of the form $`1 \otimes v + D' p \cdot p^k p \cdot t` with
+$`t \in N_p` and $`v \in V` such that $`1 \otimes v \in X q` at every prime $`q`. -/
 private theorem exists_forall_one_tmul_mem_add
     {X : ∀ p : Nat.Primes, Submodule ℤ_[p] (ℚ_[p] ⊗[ℚ] V)} {k D' : Nat.Primes → ℕ}
     (hkX : ∀ (p : Nat.Primes) {x}, x ∈ X p → (p : ℤ_[p]) ^ k p • x ∈ N.padicLocalization p)
@@ -376,8 +389,9 @@ private theorem exists_forall_one_tmul_mem_add
   exact sub_mem (smul_mem _ _ hy) (smul_mem _ _ (hkN p ht))
 
 open scoped Pointwise in
-/-- The existence half of `Submodule.existsUnique_isFullLattice_padicLocalization_eq`: the lattice
-`M = {v ∈ V | 1 ⊗ v ∈ X p for every p}` has `M_p = X p` at every prime. -/
+/-- The existence half of {forward}`Submodule.existsUnique_isFullLattice_padicLocalization_eq`: the
+lattice $`M = \{v \in V \mid 1 \otimes v \in X(p) \text{ for every } p\}` has $`M_p = X p` at every
+prime. -/
 private theorem exists_isFullLattice_padicLocalization_eq
     (X : ∀ p : Nat.Primes, Submodule ℤ_[p] (ℚ_[p] ⊗[ℚ] V)) [∀ p, (X p).IsFullLattice ℚ_[p]]
     (hX : ∀ᶠ p : Nat.Primes in cofinite, X p = N.padicLocalization p) :
@@ -418,9 +432,10 @@ private theorem exists_isFullLattice_padicLocalization_eq
   rw [hy']
   exact add_mem (one_tmul_mem_padicLocalization (N := M) hv) (smul_mem _ _ (hNMp ht))
 
-/-- **The local–global correspondence for lattices.** Let `N` be a full lattice in `V` and, for
-every prime `p`, let `X p` be a full `ℤ_p`-lattice in `ℚ_p ⊗[ℚ] V`, with `X p = N_p` at almost
-every prime. Then exactly one full lattice `M` has `M_p = X p` at every prime. -/
+/-- *The local–global correspondence for lattices.* Let {lean}`N` be a full lattice in {lean}`V`
+and, for every prime $`p`, let $`X(p)` be a full $`\mathbb{Z}_p`-lattice in
+$`\mathbb{Q}_p \otimes_{\mathbb{Q}} V`, with $`X p = N_p` at almost every prime. Then exactly one
+full lattice $`M` has $`M_p = X p` at every prime. -/
 theorem existsUnique_isFullLattice_padicLocalization_eq
     (X : ∀ p : Nat.Primes, Submodule ℤ_[p] (ℚ_[p] ⊗[ℚ] V)) [∀ p, (X p).IsFullLattice ℚ_[p]]
     (hX : ∀ᶠ p : Nat.Primes in cofinite, X p = N.padicLocalization p) :

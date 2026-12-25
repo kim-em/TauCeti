@@ -8,12 +8,15 @@ module
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.Diagonal.Finite
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.FullAdelic
 
+set_option doc.verso true
+
 /-!
 # Rational diagonal points in the full adelic orthogonal groups
 
-The rational diagonal in the full adelic point group retains both the real scalar extension
-and the finite adelic diagonal. This file constructs those embeddings for `O`, `SO`, and `Spin`,
-with their coordinate formulas, injectivity, and compatibility with `Spin → SO → O`.
+The rational diagonal in the full adelic point group retains both the real scalar extension and the
+finite adelic diagonal. This file constructs those embeddings for $`O`, $`\operatorname{SO}`, and
+$`\operatorname{Spin}`, with their coordinate formulas, injectivity, and compatibility with
+$`\operatorname{Spin} \to \operatorname{SO} \to O`.
 
 The finite projection recovers the existing finite diagonal. In particular, adding the real
 place does not change the finite-place integrality conditions. No nondegeneracy or nonzero
@@ -21,13 +24,13 @@ rank assumption is needed. These are the embeddings whose images are studied whe
 discreteness of rational points in the full adeles; no discreteness in the finite adeles is
 asserted here.
 
-The construction uses `MonoidHom.prod` and the finite diagonals assembled by
-`TauCeti.rationalDiagonal`.
+The construction uses {name}`MonoidHom.prod` and the finite diagonals assembled by
+{name}`TauCeti.rationalDiagonal`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
-* A. Weil, *Adeles and Algebraic Groups* (1982), Chapter I.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
+* A. Weil, _Adeles and Algebraic Groups_ (1982), Chapter I.
 -/
 
 public section
@@ -43,7 +46,7 @@ noncomputable section
 variable {V : Type*} [AddCommGroup V] [Module ℚ V]
   {Q : QuadraticForm ℚ V} (U : OrthogonalCompactOpens Q)
 
-/-- The rational diagonal in full adelic `O`, extending scalars at the real place and at
+/-- The rational diagonal in full adelic $`O`, extending scalars at the real place and at
 all finite places. -/
 def fullAdelicOrthogonalDiagonal : orthogonalGroup Q →* U.fullAdelicOrthogonal :=
   (orthogonalGroupBaseChange (A := ℝ) Q).prod U.finiteAdelicOrthogonalDiagonal
@@ -70,8 +73,8 @@ theorem fullAdelicOrthogonalDiagonal_injective :
   apply U.finiteAdelicOrthogonalDiagonal_injective
   exact congrArg Prod.snd hgh
 
-/-- The rational diagonal in full adelic `Spin`, with no integrality condition at the real
-place. -/
+/-- The rational diagonal in full adelic $`\operatorname{Spin}`, with no integrality condition at
+the real place. -/
 def fullAdelicSpinDiagonal : spinGroup Q →* U.fullAdelicSpin :=
   (CliffordAlgebra.spinGroupBaseChange (A := ℝ) Q).prod U.finiteAdelicSpinDiagonal
 
@@ -98,8 +101,8 @@ theorem fullAdelicSpinDiagonal_injective :
 
 variable [FiniteDimensional ℚ V]
 
-/-- The rational diagonal in full adelic `SO`. The finite-place integrality condition is
-derived from that for `O`. -/
+/-- The rational diagonal in full adelic $`\operatorname{SO}`. The finite-place integrality
+condition is derived from that for $`O`. -/
 def fullAdelicSpecialOrthogonalDiagonal :
     specialOrthogonalGroup Q →* U.fullAdelicSpecialOrthogonal :=
   (specialOrthogonalGroupBaseChange (A := ℝ) Q).prod U.finiteAdelicSpecialOrthogonalDiagonal
@@ -127,8 +130,8 @@ theorem fullAdelicSpecialOrthogonalDiagonal_injective :
   apply U.finiteAdelicSpecialOrthogonalDiagonal_injective
   exact congrArg Prod.snd hgh
 
-/-- The two routes from rational `Spin` to full adelic `SO`, through the rational projection
-or through the full adelic projection, agree. -/
+/-- The two routes from rational $`\operatorname{Spin}` to full adelic $`\operatorname{SO}`, through
+the rational projection or through the full adelic projection, agree. -/
 theorem fullAdelicSpinToSpecialOrthogonal_comp_fullAdelicSpinDiagonal :
     U.fullAdelicSpinToSpecialOrthogonal.comp U.fullAdelicSpinDiagonal =
       U.fullAdelicSpecialOrthogonalDiagonal.comp (CliffordAlgebra.spinToSpecialOrthogonal Q) := by
@@ -140,7 +143,7 @@ theorem fullAdelicSpinToSpecialOrthogonal_comp_fullAdelicSpinDiagonal :
   · exact (CliffordAlgebra.spinToSpecialOrthogonal_baseChange (A := ℝ) Q x).symm
   · rfl
 
-/-- The full adelic inclusion `SO → O` commutes with the rational diagonals. -/
+/-- The full adelic inclusion $`\operatorname{SO} \to O` commutes with the rational diagonals. -/
 theorem fullAdelicSpecialOrthogonalToOrthogonal_comp_fullAdelicSpecialOrthogonalDiagonal :
     U.fullAdelicSpecialOrthogonalToOrthogonal.comp U.fullAdelicSpecialOrthogonalDiagonal =
       U.fullAdelicOrthogonalDiagonal.comp (specialOrthogonalToOrthogonal Q) := by

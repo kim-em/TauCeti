@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Maximal
 public import TauCeti.NumberTheory.QuadraticOrder.Field
 
+set_option doc.verso true
+
 /-!
 # Invertible fractional ideals of a maximal quadratic order
 

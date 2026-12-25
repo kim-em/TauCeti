@@ -8,69 +8,92 @@ module
 public import TauCeti.NumberTheory.Padics.Distribution.AnalyticStage
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Bilinear.Discrete
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Matrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-variable addition re-expansion on analytic stages
 
-Additive convolution of locally analytic distributions on `ℤ_p` dualises addition
-`+ : ℤ_p × ℤ_p → ℤ_p` on locally analytic test functions. On a product of level-`h` discs
-`(a + pʰℤ_p) × (b + pʰℤ_p)` with local coordinates `(u, v) ∈ ℤ_p × ℤ_p`, addition lands in the
-disc `(a + b) + pʰℤ_p` with local coordinate `q + u + v`, where
-`q = ⌊(a.val + b.val) / pʰ⌋ ∈ {0, 1}` is the carry from adding the natural representatives of
-`a` and `b`. Expanding `(q + u + v)ᵏ` in powers of `u` and `v` turns a single-variable coefficient
-vector `c ∈ LA_h(E)` into a null two-variable coefficient family on
-`(ZMod (pʰ) × ℕ) × (ZMod (pʰ) × ℕ)`:
+Additive convolution of locally analytic distributions on $`\mathbb{Z}_p` dualises addition
+$`+ : \mathbb{Z}_p \times \mathbb{Z}_p \to \mathbb{Z}_p` on locally analytic test functions. On a
+product of level-$`h` discs $`(a + p^h\mathbb{Z}_p) \times (b + p^h\mathbb{Z}_p)` with local
+coordinates $`(u, v) \in \mathbb{Z}_p \times \mathbb{Z}_p`, addition lands in the disc
+$`(a + b) + p^h\mathbb{Z}_p` with local coordinate $`q + u + v`, where
+$`q = \lfloor (\operatorname{val}(a) + \operatorname{val}(b)) / p^h \rfloor \in \{0, 1\}` is the
+carry from adding the natural representatives of $`a` and $`b`. Expanding $`(q + u + v)^k` in powers
+of $`u` and $`v` turns a single-variable coefficient vector $`c \in \mathrm{LA}_h(E)` into a null
+two-variable coefficient family on
+$`(\operatorname{ZMod}(p^h) \times \mathbb{N}) \times (\operatorname{ZMod}(p^h) \times \mathbb{N})`:
 
-`(comul S c)((a, i), (b, j)) =`
-`  ∑_{k ≥ i + j} ((i + j) choose i) (k choose (i + j)) q^(k - i - j) • c(a + b, k)`.
+$`(\operatorname{comul}(S, c))((a, i), (b, j)) =`
+$`\quad \sum_{k \ge i + j} \binom{i + j}{i} \binom{k}{i + j} q^{k - i - j} \bullet c(a + b, k)`.
 
-Because `ZMod (pʰ)` is finite and `k choose (i + j) = 0` for `i + j > k`, each column of the
-defining `ℤ_p`-matrix has finite support and entries of norm at most `1`, so
-`Matrix.toZeroAtInftySMulCLM` produces `TauCeti.AnalyticStage.comul` for every complete ultrametric
-`ℤ_p`-module `E` with contractive action. Evaluating at `(b, j) = (0, 0)` recovers `c(a, i)`, making
-`comul` an exact linear isometry (`norm_comul`).
+Because $`\operatorname{ZMod}(p^h)` is finite and $`\binom{k}{i + j} = 0` for $`i + j > k`, each
+column of the defining $`\mathbb{Z}_p`-matrix has finite support and entries of norm at most $`1`,
+so {name}`Matrix.toZeroAtInftySMulCLM` produces {forward}`TauCeti.AnalyticStage.comul` for every
+complete ultrametric $`\mathbb{Z}_p`-module $`E` with contractive action. Evaluating at
+$`(b, j) = (0, 0)` recovers $`c(a, i)`, making
+{forward (full := TauCeti.AnalyticStage.comul)}`comul` an exact linear isometry
+({forward (full := TauCeti.AnalyticStage.norm_comul)}`norm_comul`).
 
-Currying identifies the codomain with the iterated analytic stage `LA_h(LA_h(E))`
-(`TauCeti.AnalyticStage.comulCurried`), on which iterated stage evaluation satisfies
-`eval (eval (comulCurried c) x) y = eval c (x + y)` (`eval_eval_comulCurried`). Over `ℤ_p`,
-multiplication by `p` is injective, so iterated `eval_injective` transfers compatibility with level
-transitions (`transition_compLeft_transition_comulCurried`) and coassociativity
-(`comulCurried_comulCurried`) directly from `eval_transition` and `add_assoc`; coefficient
-functoriality along `r ↦ r • e` then extends both identities to arbitrary coefficient modules,
-including torsion modules.
+Currying identifies the codomain with the iterated analytic stage $`\mathrm{LA}_h(\mathrm{LA}_h(E))`
+({forward}`TauCeti.AnalyticStage.comulCurried`), on which iterated stage evaluation satisfies
+$`\operatorname{eval}(\operatorname{eval}(\operatorname{comulCurried}(c), x), y) = \operatorname{eval}(c, x + y)`
+({forward (full := TauCeti.AnalyticStage.eval_eval_comulCurried)}`eval_eval_comulCurried`). Over
+$`\mathbb{Z}_p`, multiplication by $`p` is injective, so iterated
+{name (full := TauCeti.AnalyticStage.eval_injective)}`eval_injective` transfers compatibility with
+level transitions
+({forward (full := TauCeti.AnalyticStage.transition_compLeft_transition_comulCurried)}`transition_compLeft_transition_comulCurried`)
+and coassociativity
+({forward (full := TauCeti.AnalyticStage.comulCurried_comulCurried)}`comulCurried_comulCurried`)
+directly from {name (full := TauCeti.AnalyticStage.eval_transition)}`eval_transition` and
+{name}`add_assoc`; coefficient functoriality along $`r \mapsto r \cdot e` then extends both
+identities to arbitrary coefficient modules, including torsion modules.
 
 ## Main definitions
 
-* `TauCeti.AnalyticStage.comul`: two-variable addition re-expansion
-  `LA_h(E) →L[S] C₀((ZMod (pʰ) × ℕ) × (ZMod (pʰ) × ℕ), E)`.
-* `TauCeti.AnalyticStage.comulCurried`: the curried form `LA_h(E) →L[S] LA_h(LA_h(E))`.
-* `TauCeti.AnalyticStage.translate S x`: isometric translation `LA_h(E) ≃ₗᵢ[S] LA_h(E)` by `x`.
+* {forward}`TauCeti.AnalyticStage.comul`: two-variable addition re-expansion a continuous
+  $`S`-linear map from $`\mathrm{LA}_h(E)` to
+  $`C_0((\operatorname{ZMod}(p^h) \times \mathbb{N}) \times (\operatorname{ZMod}(p^h) \times \mathbb{N}), E)`.
+* {forward}`TauCeti.AnalyticStage.comulCurried`: the curried form a continuous $`S`-linear map from
+  $`\mathrm{LA}_h(E)` to $`\mathrm{LA}_h(\mathrm{LA}_h(E))`.
+* {forward}`TauCeti.AnalyticStage.translate` applied to $`S` and $`x`: isometric translation of
+  $`\mathrm{LA}_h(E)` onto itself over $`S` by $`x`.
 
 ## Main results
 
-* `TauCeti.AnalyticStage.comul_apply`: the explicit carry-binomial series for `comul`.
-* `TauCeti.AnalyticStage.comul_apply_zero_right`, `TauCeti.AnalyticStage.comul_apply_zero_left`:
-  counit identities at `(0, 0)`.
-* `TauCeti.AnalyticStage.norm_comul`: `‖comul S c‖ = ‖c‖`.
-* `TauCeti.AnalyticStage.congrLeft_prodComm_comul`: cocommutativity under `Homeomorph.prodComm`.
-* `TauCeti.AnalyticStage.eval_eval_comulCurried`: compatibility with addition `(x, y) ↦ x + y`.
-* `TauCeti.AnalyticStage.eval_curryEquiv_prodMul`: stage evaluation of a curried outer product.
-* `TauCeti.AnalyticStage.transition_compLeft_transition_comulCurried`: compatibility with
-  `transition`.
-* `TauCeti.AnalyticStage.comulCurried_comulCurried`: coassociativity of `comulCurried`.
-* `TauCeti.AnalyticStage.translate_eq_eval_comulCurried`,
-  `TauCeti.AnalyticStage.eval_comulCurried_apply`, `TauCeti.AnalyticStage.eval_translate`,
-  `TauCeti.AnalyticStage.translate_zero`, `TauCeti.AnalyticStage.translate_add`,
-  `TauCeti.AnalyticStage.translate_symm`, `TauCeti.AnalyticStage.translate_eq_translate_padicInt`,
-  `TauCeti.AnalyticStage.translate_compLeft`, `TauCeti.AnalyticStage.transition_translate`,
-  `TauCeti.AnalyticStage.transitionLE_translate`: evaluation, group law, scalar independence,
-  naturality, and transition compatibility of stage translation.
+* {forward}`TauCeti.AnalyticStage.comul_apply`: the explicit carry-binomial series for
+  {forward (full := TauCeti.AnalyticStage.comul)}`comul`.
+* {forward}`TauCeti.AnalyticStage.comul_apply_zero_right`,
+  {forward}`TauCeti.AnalyticStage.comul_apply_zero_left`: counit identities at $`(0, 0)`.
+* {forward}`TauCeti.AnalyticStage.norm_comul`:
+  $`\lVert \operatorname{comul}(S, c) \rVert = \lVert c \rVert`.
+* {forward}`TauCeti.AnalyticStage.congrLeft_prodComm_comul`: cocommutativity under
+  {name}`Homeomorph.prodComm`.
+* {forward}`TauCeti.AnalyticStage.eval_eval_comulCurried`: compatibility with addition
+  $`(x, y) \mapsto x + y`.
+* {forward}`TauCeti.AnalyticStage.eval_curryEquiv_prodMul`: stage evaluation of a curried outer
+  product.
+* {forward}`TauCeti.AnalyticStage.transition_compLeft_transition_comulCurried`: compatibility with
+  {name (full := TauCeti.AnalyticStage.transition)}`transition`.
+* {forward}`TauCeti.AnalyticStage.comulCurried_comulCurried`: coassociativity of
+  {forward (full := TauCeti.AnalyticStage.comulCurried)}`comulCurried`.
+* {forward}`TauCeti.AnalyticStage.translate_eq_eval_comulCurried`,
+  {forward}`TauCeti.AnalyticStage.eval_comulCurried_apply`,
+  {forward}`TauCeti.AnalyticStage.eval_translate`, {forward}`TauCeti.AnalyticStage.translate_zero`,
+  {forward}`TauCeti.AnalyticStage.translate_add`, {forward}`TauCeti.AnalyticStage.translate_symm`,
+  {forward}`TauCeti.AnalyticStage.translate_eq_translate_padicInt`,
+  {forward}`TauCeti.AnalyticStage.translate_compLeft`,
+  {forward}`TauCeti.AnalyticStage.transition_translate`,
+  {forward}`TauCeti.AnalyticStage.transitionLE_translate`: evaluation, group law, scalar
+  independence, naturality, and transition compatibility of stage translation.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964), 117–180.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4 and §II.2.
-* P. Schneider and J. Teitelbaum, *p-adic Fourier theory*, Documenta Math. 6 (2001), 447–481.
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964), 117–180.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4 and §II.2.
+* P. Schneider and J. Teitelbaum, _p-adic Fourier theory_, Documenta Math. 6 (2001), 447–481.
 -/
 
 public section
@@ -84,7 +107,7 @@ namespace TauCeti.AnalyticStage
 
 /-! ### Carry-binomial coefficients and the addition matrix -/
 
-/-- The coefficient of `uⁱ vʲ` in `(q + u + v)ᵏ`. -/
+/-- The coefficient of $`u^i v^j` in $`(q + u + v)^k`. -/
 private noncomputable def comulScalar (q : ℤ_[p]) (i j k : ℕ) : ℤ_[p] :=
   ((i + j).choose i : ℤ_[p]) * (k.choose (i + j) : ℤ_[p]) * q ^ (k - (i + j))
 
@@ -92,7 +115,7 @@ private theorem comulScalar_eq_zero_of_lt {q : ℤ_[p]} {i j k : ℕ} (hk : k < 
     comulScalar q i j k = 0 := by
   simp [comulScalar, Nat.choose_eq_zero_of_lt hk]
 
-/-- Trinomial expansion of `(q + u + v)ᵏ` as a finite double sum in `uⁱ vʲ`. -/
+/-- Trinomial expansion of $`(q + u + v)^k` as a finite double sum in $`u^i v^j`. -/
 private theorem add_add_pow_eq_sum_comulScalar (q u v : ℤ_[p]) (k : ℕ) :
     (q + u + v) ^ k =
       ∑ i ∈ Finset.range (k + 1), ∑ j ∈ Finset.range (k + 1),
@@ -135,7 +158,7 @@ private theorem add_add_pow_eq_sum_comulScalar (q u v : ℤ_[p]) (k : ℕ) :
   exact hlhs.trans hrhs.symm
 
 variable (p) in
-/-- The `ℤ_p`-matrix of two-variable addition re-expansion at analytic level `h`. -/
+/-- The $`\mathbb{Z}_p`-matrix of two-variable addition re-expansion at analytic level {lean}`h`. -/
 private noncomputable def comulMatrix (h : ℕ) :
     Matrix ((ZMod (p ^ h) × ℕ) × (ZMod (p ^ h) × ℕ)) (ZMod (p ^ h) × ℕ) ℤ_[p] :=
   Matrix.of fun ⟨⟨a, i⟩, ⟨b, j⟩⟩ ⟨d, k⟩ ↦
@@ -173,33 +196,35 @@ section Semiring
 
 variable (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- **Two-variable addition re-expansion on the analytic stage `LA_h(E)`.** Sends a single-variable
-coefficient vector `c` on the discs of level `h` to the two-variable coefficient family expanding
-`eval c (x + y)` on products `(a + pʰℤ_p) × (b + pʰℤ_p)` of level-`h` discs. -/
+/-- *Two-variable addition re-expansion on the analytic stage $`\mathrm{LA}_h(E)`.* Sends a
+single-variable coefficient vector $`c` on the discs of level {lean}`h` to the two-variable
+coefficient family expanding $`\operatorname{eval}(c, x + y)` on products
+$`(a + p^h\mathbb{Z}_p) \times (b + p^h\mathbb{Z}_p)` of level-{lean}`h` discs. -/
 noncomputable def comul :
     AnalyticStage p h E →L[S] C₀((ZMod (p ^ h) × ℕ) × (ZMod (p ^ h) × ℕ), E) :=
   (comulMatrix p h).toZeroAtInftySMulCLM S
     (comulMatrix_tendsto_cofinite h) ⟨1, comulMatrix_norm_le_one h⟩
 
-/-- **Curried stage comultiplication** `LA_h(E) →L[S] LA_h(LA_h(E))`, identifying the two-variable
-model space with the iterated analytic stage via `ZeroAtInftyContinuousMap.curryEquiv`. -/
+/-- *Curried stage comultiplication* a continuous $`S`-linear map from $`\mathrm{LA}_h(E)` to
+$`\mathrm{LA}_h(\mathrm{LA}_h(E))`, identifying the two-variable model space with the iterated
+analytic stage via {name}`ZeroAtInftyContinuousMap.curryEquiv`. -/
 noncomputable def comulCurried :
     AnalyticStage p h E →L[S] AnalyticStage p h (AnalyticStage p h E) :=
   (curryEquiv (X := ZMod (p ^ h) × ℕ) (Y := ZMod (p ^ h) × ℕ) S E)
     |>.toLinearIsometry.toContinuousLinearMap.comp (comul S)
 
-/-- Currying `comul` gives `comulCurried`. -/
+/-- Currying {name}`comul` gives {name}`comulCurried`. -/
 @[simp]
 theorem curryEquiv_comul (c : AnalyticStage p h E) :
     curryEquiv S E (comul S c) = comulCurried S c := (rfl)
 
-/-- Curried stage comultiplication applies `curryEquiv` to `comul`. -/
+/-- Curried stage comultiplication applies {name}`curryEquiv` to {name}`comul`. -/
 @[simp]
 theorem comulCurried_apply_apply (c : AnalyticStage p h E) (x y : ZMod (p ^ h) × ℕ) :
     comulCurried S c x y = comul S c (x, y) := by
   rw [← curryEquiv_comul, curryEquiv_apply_apply]
 
-/-- The carry-binomial coordinate formula for `comul`. -/
+/-- The carry-binomial coordinate formula for {name}`comul`. -/
 theorem comul_apply (c : AnalyticStage p h E) (a b : ZMod (p ^ h)) (i j : ℕ) :
     comul S c ((a, i), (b, j)) =
       ∑' k, (((i + j).choose i : ℤ_[p]) * (k.choose (i + j) : ℤ_[p]) *
@@ -215,19 +240,21 @@ theorem comul_apply (c : AnalyticStage p h E) (a b : ZMod (p ^ h)) (i j : ℕ) :
     · exfalso
       exact hd (by simp [comulMatrix, hab])
 
-/-- The underlying family of `comul S c` does not depend on the auxiliary scalar ring `S`. -/
+/-- The underlying family of {lean}`comul S c` does not depend on the auxiliary scalar ring
+{lean}`S`. -/
 theorem comul_eq_comul_padicInt (c : AnalyticStage p h E) :
     comul S c = comul ℤ_[p] c := by
   ext ⟨⟨a, i⟩, ⟨b, j⟩⟩
   rw [comul_apply, comul_apply]
 
-/-- The underlying family of `comulCurried S c` does not depend on `S`. -/
+/-- The underlying family of {lean}`comulCurried S c` does not depend on {lean}`S`. -/
 theorem comulCurried_eq_comulCurried_padicInt (c : AnalyticStage p h E) :
     comulCurried S c = comulCurried ℤ_[p] c := by
   ext x y
   simp [comul_eq_comul_padicInt S c]
 
-/-- **Right counit of `comul`.** Setting the second disc and degree to `(0, 0)` recovers `c`. -/
+/-- *Right counit of {name}`comul`.* Setting the second disc and degree to $`(0, 0)` recovers
+{lean}`c`. -/
 @[simp]
 theorem comul_apply_zero_right (c : AnalyticStage p h E) (x : ZMod (p ^ h) × ℕ) :
     comul S c (x, (0, 0)) = c x := by
@@ -241,8 +268,8 @@ theorem comul_apply_zero_right (c : AnalyticStage p h E) (x : ZMod (p ^ h) × �
     · have hsub : k - i ≠ 0 := by omega
       simp [Nat.div_eq_of_lt (ZMod.val_lt a), zero_pow hsub]
 
-/-- **Cocommutativity of `comul`.** Swapping the two disc-and-degree factors leaves `comul S c`
-unchanged, reflecting commutativity of addition on `ℤ_p`. -/
+/-- *Cocommutativity of {name}`comul`.* Swapping the two disc-and-degree factors leaves
+{lean}`comul S c` unchanged, reflecting commutativity of addition on $`\mathbb{Z}_p`. -/
 @[simp]
 theorem congrLeft_prodComm_comul (c : AnalyticStage p h E) :
     congrLeft S E (Homeomorph.prodComm (ZMod (p ^ h) × ℕ) (ZMod (p ^ h) × ℕ)) (comul S c) =
@@ -253,7 +280,8 @@ theorem congrLeft_prodComm_comul (c : AnalyticStage p h E) :
   refine tsum_congr fun k ↦ ?_
   rw [add_comm b a, add_comm b.val a.val, add_comm j i, Nat.choose_symm_add]
 
-/-- **Left counit of `comul`.** Setting the first disc and degree to `(0, 0)` recovers `c`. -/
+/-- *Left counit of {name}`comul`.* Setting the first disc and degree to $`(0, 0)` recovers
+{lean}`c`. -/
 @[simp]
 theorem comul_apply_zero_left (c : AnalyticStage p h E) (x : ZMod (p ^ h) × ℕ) :
     comul S c ((0, 0), x) = c x := by
@@ -266,14 +294,14 @@ theorem comul_apply_zero_left (c : AnalyticStage p h E) (x : ZMod (p ^ h) × ℕ
         Prod.swap_prod_mk]
     _ = c x := comul_apply_zero_right S c x
 
-/-- Evaluating `comulCurried S c` at `(0, 0)` recovers `c`. -/
+/-- Evaluating {lean}`comulCurried S c` at $`(0, 0)` recovers {lean}`c`. -/
 @[simp]
 theorem comulCurried_apply_zero (c : AnalyticStage p h E) :
     comulCurried S c (0, 0) = c := by
   ext x
   simp
 
-/-- Stage comultiplication preserves norms: `‖comul S c‖ = ‖c‖`. -/
+/-- Stage comultiplication preserves norms: {lean}`‖comul S c‖ = ‖c‖`. -/
 @[simp]
 theorem norm_comul (c : AnalyticStage p h E) : ‖comul S c‖ = ‖c‖ := by
   apply le_antisymm
@@ -291,18 +319,19 @@ theorem norm_comulCurried (c : AnalyticStage p h E) : ‖comulCurried S c‖ = �
   rw [← curryEquiv_comul S, LinearIsometryEquiv.norm_map, norm_comul]
 
 /-- Curried stage comultiplication is uniformly bounded, in the form required by
-`ZeroAtInftyContinuousMap.compLeft`. -/
+{name}`ZeroAtInftyContinuousMap.compLeft`. -/
 theorem exists_norm_comulCurried_le :
     ∃ C, ∀ c : AnalyticStage p h E, ‖comulCurried S c‖ ≤ C * ‖c‖ :=
   ⟨1, fun c ↦ by simpa only [one_mul] using (norm_comulCurried S c).le⟩
 
-/-- Over a nontrivially normed field, `comul` has operator norm at most `1`. -/
+/-- Over a nontrivially normed field, {name}`comul` has operator norm at most $`1`. -/
 theorem opNorm_comul_le_one {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E]
     [SMulCommClass ℤ_[p] 𝕜 E] : ‖comul (p := p) (h := h) (E := E) 𝕜‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun c ↦ by simp
 
-/-- On a degree-`k` coordinate vector `single (d, k) e`, all rows of `comulCurried` above degree `k`
-vanish, truncating the outer stage evaluation to `Finset.range (k + 1)`. -/
+/-- On a degree-{lean}`k` coordinate vector {lean}`single (d, k) e`, all rows of
+{name}`comulCurried` above degree {lean}`k` vanish, truncating the outer stage evaluation to
+{lean}`Finset.range (k + 1)`. -/
 private theorem eval_comulCurried_single_eq_sum (d a : ZMod (p ^ h)) (k : ℕ) (e : E) (u : ℤ_[p]) :
     eval ℤ_[p] (comulCurried ℤ_[p] (single (d, k) e)) (PadicInt.discHomeomorph p h (a, u)) =
       ∑ i ∈ Finset.range (k + 1), u ^ i • comulCurried ℤ_[p] (single (d, k) e) (a, i) := by
@@ -316,8 +345,8 @@ private theorem eval_comulCurried_single_eq_sum (d a : ZMod (p ^ h)) (k : ℕ) (
     simp [comulMatrix, comulScalar_eq_zero_of_lt hkij]
   simp [hrow]
 
-/-- Each row of `comulCurried ℤ_[p] (single (d, k) e)` vanishes above degree `k`, truncating the
-inner stage evaluation to `Finset.range (k + 1)`. -/
+/-- Each row of {lean}`comulCurried ℤ_[p] (single (d, k) e)` vanishes above degree {lean}`k`,
+truncating the inner stage evaluation to {lean}`Finset.range (k + 1)`. -/
 private theorem eval_comulCurried_single_apply_eq_sum (d a b : ZMod (p ^ h)) (k i : ℕ) (e : E)
     (v : ℤ_[p]) :
     eval ℤ_[p] (comulCurried ℤ_[p] (single (d, k) e) (a, i))
@@ -352,8 +381,8 @@ private theorem eval_eval_comulCurried_single (d : ZMod (p ^ h)) (k : ℕ) (e : 
     ring
   · simp [comulMatrix, hab, single_apply]
 
-/-- **Compatibility of `comulCurried` with addition on `ℤ_p`.** Iterated stage evaluation of
-`comulCurried S c` at `(x, y)` equals `eval S c (x + y)`. -/
+/-- *Compatibility of {name}`comulCurried` with addition on $`\mathbb{Z}_p`.* Iterated stage
+evaluation of {lean}`comulCurried S c` at $`(x, y)` equals {lean}`eval S c (x + y)`. -/
 @[simp]
 theorem eval_eval_comulCurried (c : AnalyticStage p h E) (x y : ℤ_[p]) :
     eval S (eval S (comulCurried S c) x) y = eval S c (x + y) := by
@@ -383,7 +412,7 @@ variable [NormedAddCommGroup F] [Module ℤ_[p] F] [IsBoundedSMul ℤ_[p] F]
   [LinearMap.CompatibleSMul E F ℤ_[p] S]
 
 /-- Stage comultiplication commutes with any uniformly bounded coefficient map compatible with
-`ℤ_p`. -/
+$`\mathbb{Z}_p`. -/
 theorem comul_compLeft (φ : E →L[S] F) (hφ : ∃ C, ∀ e, ‖φ e‖ ≤ C * ‖e‖)
     (c : AnalyticStage p h E) :
     comul S (compLeft φ hφ c) = compLeft φ hφ (comul S c) := by
@@ -396,7 +425,7 @@ theorem comul_compLeft (φ : E →L[S] F) (hφ : ∃ C, ∀ e, ‖φ e‖ ≤ C 
       (comulMatrix_tendsto_cofinite h) ⟨1, comulMatrix_norm_le_one h⟩ c r).mapL φ
 
 /-- Curried stage comultiplication commutes with any uniformly bounded coefficient map compatible
-with `ℤ_p`. -/
+with $`\mathbb{Z}_p`. -/
 theorem comulCurried_compLeft (φ : E →L[S] F) (hφ : ∃ C, ∀ e, ‖φ e‖ ≤ C * ‖e‖)
     (c : AnalyticStage p h E) :
     comulCurried S (compLeft φ hφ c) =
@@ -421,7 +450,7 @@ private theorem comulCurried_transition_padicInt (c : AnalyticStage p h ℤ_[p])
   refine ContinuousMap.ext fun y ↦ ?_
   simp [eval_compLeft]
 
-/-- **Curried stage comultiplication commutes with level transitions.** -/
+/-- *Curried stage comultiplication commutes with level transitions.* -/
 theorem transition_compLeft_transition_comulCurried (c : AnalyticStage p h E) :
     transition S (compLeft (transition S) (exists_norm_transition_le S) (comulCurried S c)) =
       comulCurried S (transition S c) := by
@@ -466,9 +495,9 @@ private theorem comulCurried_comulCurried_padicInt (c : AnalyticStage p h ℤ_[p
   refine ContinuousMap.ext fun z ↦ ?_
   simp [eval_compLeft, add_assoc]
 
-/-- **Coassociativity of curried stage comultiplication.** Re-expanding twice in the outer slot
+/-- *Coassociativity of curried stage comultiplication.* Re-expanding twice in the outer slot
 equals re-expanding in the inner slot after re-expanding once; holds for every complete ultrametric
-`ℤ_p`-module `E`, including torsion modules. -/
+$`\mathbb{Z}_p`-module {lean}`E`, including torsion modules. -/
 theorem comulCurried_comulCurried (c : AnalyticStage p h E) :
     comulCurried S (comulCurried S c) =
       compLeft (comulCurried S) (exists_norm_comulCurried_le S) (comulCurried S c) := by
@@ -495,8 +524,8 @@ end Structural
 
 end Comul
 
-/-- Stage evaluation of a curried outer product `curryEquiv R R (prodMul a b)` at `x` scales the
-second factor `b` by `eval R a x`. -/
+/-- Stage evaluation of a curried outer product {lean}`curryEquiv R R (prodMul a b)` at {lean}`x`
+scales the second factor {lean}`b` by {lean}`eval R a x`. -/
 @[simp]
 theorem eval_curryEquiv_prodMul {h : ℕ} {R : Type*} [NormedRing R] [Algebra ℤ_[p] R]
     [IsBoundedSMul ℤ_[p] R] [IsUltrametricDist R] [CompleteSpace R]
@@ -545,8 +574,9 @@ private theorem translateCLM_add (x y : ℤ_[p]) (c : AnalyticStage p h E) :
     eval_compLeft ℤ_[p] (comulCurried (p := p) (h := h) (E := E) ℤ_[p])
       (exists_norm_comulCurried_le ℤ_[p]) (comulCurried ℤ_[p] c) y]
 
-/-- **Translation on an analytic stage.** Translating the argument by `x : ℤ_p` defines a linear
-isometry equivalence `LA_h(E) ≃ₗᵢ[S] LA_h(E)` with `eval (translate S x c) y = eval c (x + y)`. -/
+/-- *Translation on an analytic stage.* Translating the argument by $`x : \mathbb{Z}_p` defines a
+linear isometry equivalence of $`\mathrm{LA}_h(E)` onto itself over $`S` with
+$`\operatorname{eval}(\operatorname{translate}(S, x, c), y) = \operatorname{eval}(c, x + y)`. -/
 noncomputable def translate (x : ℤ_[p]) : AnalyticStage p h E ≃ₗᵢ[S] AnalyticStage p h E :=
   LinearIsometryEquiv.ofBounds
     { toFun := translateCLM S x
@@ -557,18 +587,19 @@ noncomputable def translate (x : ℤ_[p]) : AnalyticStage p h E ≃ₗᵢ[S] Ana
       right_inv c := by rw [← translateCLM_add, add_neg_cancel, translateCLM_zero] }
     (norm_translateCLM_le S x) (norm_translateCLM_le S (-x))
 
-/-- Translation of `c` by `x` is the evaluation of `comulCurried S c` at `x`. -/
+/-- Translation of {lean}`c` by {lean}`x` is the evaluation of {lean}`comulCurried S c` at
+{lean}`x`. -/
 theorem translate_eq_eval_comulCurried (x : ℤ_[p]) (c : AnalyticStage p h E) :
     translate S x c = eval S (comulCurried S c) x :=
   (rfl)
 
-/-- Stage translation does not depend on the choice of auxiliary scalar ring `S`. -/
+/-- Stage translation does not depend on the choice of auxiliary scalar ring {lean}`S`. -/
 theorem translate_eq_translate_padicInt (x : ℤ_[p]) (c : AnalyticStage p h E) :
     translate S x c = translate ℤ_[p] x c :=
   translateCLM_eq_translateCLM_padicInt S x c
 
-/-- Evaluating the `i`-th inner slice `comulCurried S c i` at `x` gives the `i`-th coordinate of
-`translate S x c`. -/
+/-- Evaluating the {lean}`i`-th inner slice {lean}`comulCurried S c i` at {lean}`x` gives the
+{lean}`i`-th coordinate of {lean}`translate S x c`. -/
 @[simp]
 theorem eval_comulCurried_apply (c : AnalyticStage p h E) (i : ZMod (p ^ h) × ℕ) (x : ℤ_[p]) :
     eval S (comulCurried S c i) x = translate S x c i := by
@@ -584,13 +615,14 @@ theorem eval_comulCurried_apply (c : AnalyticStage p h E) (i : ZMod (p ^ h) × �
       Homeomorph.prodComm_symm, Homeomorph.coe_prodComm, Prod.swap_prod_mk]
   rw [← hrow, eval_compLeft ℤ_[p], evalCLM_apply]
 
-/-- Evaluating the translate of `c` by `x` at `y` gives `eval S c (x + y)`. -/
+/-- Evaluating the translate of {lean}`c` by {lean}`x` at {lean}`y` gives {lean}`eval S c (x + y)`.
+-/
 @[simp]
 theorem eval_translate (x : ℤ_[p]) (c : AnalyticStage p h E) (y : ℤ_[p]) :
     eval S (translate S x c) y = eval S c (x + y) := by
   rw [translate_eq_eval_comulCurried, eval_eval_comulCurried]
 
-/-- Translating by `0` is the identity. -/
+/-- Translating by $`0` is the identity. -/
 @[simp]
 theorem translate_zero (c : AnalyticStage p h E) : translate S 0 c = c :=
   translateCLM_zero S c
@@ -600,7 +632,7 @@ theorem translate_add (x y : ℤ_[p]) (c : AnalyticStage p h E) :
     translate S (x + y) c = translate S x (translate S y c) :=
   translateCLM_add S x y c
 
-/-- The inverse of translation by `x` is translation by `-x`. -/
+/-- The inverse of translation by {lean}`x` is translation by $`-x`. -/
 @[simp]
 theorem translate_symm (x : ℤ_[p]) :
     (translate (p := p) (h := h) (E := E) S x).symm = translate S (-x) := by
@@ -608,7 +640,7 @@ theorem translate_symm (x : ℤ_[p]) :
   rw [LinearIsometryEquiv.symm_apply_eq, ← translate_add, add_neg_cancel, translate_zero]
 
 /-- Translation commutes with the coordinatewise action of a bounded continuous linear map
-compatible with the `ℤ_p`-action. -/
+compatible with the $`\mathbb{Z}_p`-action. -/
 theorem translate_compLeft {F R : Type*} [NormedAddCommGroup F] [Module ℤ_[p] F]
     [IsBoundedSMul ℤ_[p] F] [IsUltrametricDist F] [CompleteSpace F]
     (S' : Type*) [Semiring S'] [Module S' F] [ContinuousConstSMul S' F] [SMulCommClass ℤ_[p] S' F]

@@ -7,19 +7,21 @@ module
 
 public import Mathlib.NumberTheory.Pell
 
+set_option doc.verso true
+
 /-!
 # Basic results about Pell equations
 
 This module records the action of norm-one Pell solutions on generalized Pell equations,
-using the multiplicativity of the norm in `Zsqrtd`.
+using the multiplicativity of the norm in {name}`Zsqrtd`.
 -/
 
 public section
 
 namespace Pell.Solution₁
 
-/-- Multiplication by a norm-one Pell solution `a` preserves the equation
-`X ^ 2 - m * Y ^ 2 = N` (Keith Conrad, *Pell’s Equation II*, §3). -/
+/-- Multiplication by a norm-one Pell solution {lean}`a` preserves the equation
+$`X^2 - m \cdot Y^2 = N` (Keith Conrad, _Pell’s Equation II_, §3). -/
 theorem mul_generalizedSolution {m N X Y : ℤ} (a : _root_.Pell.Solution₁ m)
     (h : X ^ 2 - m * Y ^ 2 = N) :
     (a.x * X + m * a.y * Y) ^ 2 - m * (a.y * X + a.x * Y) ^ 2 = N := by

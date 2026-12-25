@@ -8,43 +8,50 @@ module
 public import TauCeti.NumberTheory.Padics.Distribution.Amice.Convolution
 public import TauCeti.NumberTheory.Padics.Distribution.Topology
 public import TauCeti.RingTheory.PowerSeries.OpenDisc.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Amice transform is an isomorphism of Fréchet algebras
 
-Let `K` be a complete ultrametric normed `ℚ_p`-algebra which is a field, with contractive
-`ℤ_p`-action. By Amice's theorem the Amice transform `μ ↦ ∑ₙ μ((x choose n)) Tⁿ` is a `K`-algebra
-isomorphism `TauCeti.LocallyAnalyticDistribution.amiceTransformAlgEquiv` from the locally analytic
-distributions on `ℤ_p` under convolution onto the power series converging on the open unit disc.
-This file shows that it is also a homeomorphism, for the projective-limit topology of the stage
-seminorms on distributions (`TauCeti.NumberTheory.Padics.Distribution.Topology`) and the topology
-of the Gauss norms at all radii below `1` on series
-(`TauCeti.RingTheory.PowerSeries.OpenDisc.Topology`).
+Let $`K` be a complete ultrametric normed $`\mathbb{Q}_p`-algebra which is a field, with contractive
+$`\mathbb{Z}_p`-action. By Amice's theorem the Amice transform
+$`\mu \mapsto \sum_n \mu\left(\binom{x}{n}\right) T^n` is a $`K`-algebra isomorphism
+{name}`TauCeti.LocallyAnalyticDistribution.amiceTransformAlgEquiv` from the locally analytic
+distributions on $`\mathbb{Z}_p` under convolution onto the power series converging on the open unit
+disc. This file shows that it is also a homeomorphism, for the projective-limit topology of the
+stage seminorms on distributions ({module}`TauCeti.NumberTheory.Padics.Distribution.Topology`) and
+the topology of the Gauss norms at all radii below $`1` on series
+({module}`TauCeti.RingTheory.PowerSeries.OpenDisc.Topology`).
 
 Both topologies are given by countable families of norms, and the Amice transform matches the
-two families up to a shift of index. With `r_h = p ^ (-1 / ((p - 1) pʰ))` and `S_h` the Gauss norm
-at `r_h`,
+two families up to a shift of index. With $`r_h = p^{-1 / ((p - 1) p^h)}` and $`S_h` the Gauss norm
+at $`r_h`,
 
-`S_h(Aμ) ≤ ‖μ‖_h ≤ p S_{h+1}(Aμ)`
+$`S_h(A\mu) \le \|\mu\|_h \le p \, S_{h+1}(A\mu)`
 
-(`gaussNorm_amiceRadius_le_stageSeminorm` and `stageSeminorm_le_mul_gaussNorm_amiceRadius_succ`).
-Since the radii `r_h` increase to `1`, the Gauss norms at the `r_h` already define the topology on
-the series side, so the first inequality gives the continuity of the Amice transform and the second
-that of its inverse.
+({name (full := TauCeti.LocallyAnalyticDistribution.gaussNorm_amiceRadius_le_stageSeminorm)}`gaussNorm_amiceRadius_le_stageSeminorm`
+and
+{name (full := TauCeti.LocallyAnalyticDistribution.stageSeminorm_le_mul_gaussNorm_amiceRadius_succ)}`stageSeminorm_le_mul_gaussNorm_amiceRadius_succ`).
+Since the radii $`r_h` increase to $`1`, the Gauss norms at the $`r_h` already define the topology
+on the series side, so the first inequality gives the continuity of the Amice transform and the
+second that of its inverse.
 
 ## Main results
 
-* `TauCeti.LocallyAnalyticDistribution.continuous_amiceTransformEquiv`,
-  `TauCeti.LocallyAnalyticDistribution.continuous_amiceTransformEquiv_symm`: the Amice transform
-  and its inverse are continuous.
-* `TauCeti.LocallyAnalyticDistribution.amiceTransformContinuousAlgEquiv`: the Amice transform as
-  an isomorphism of topological `K`-algebras onto `PowerSeries.OnOpenDisc.subring K 1`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.continuous_amiceTransformEquiv`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.continuous_amiceTransformEquiv_symm`: the Amice
+  transform and its inverse are continuous.
+* {forward}`TauCeti.LocallyAnalyticDistribution.amiceTransformContinuousAlgEquiv`: the Amice
+  transform as an isomorphism of topological $`K`-algebras onto
+  {name}`PowerSeries.OnOpenDisc.subring` at $`K` and radius $`1`.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964), 117–180.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4 and §II.2.
-* P. Schneider and J. Teitelbaum, *p-adic Fourier theory*, Documenta Math. 6 (2001), 447–481.
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964), 117–180.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4 and §II.2.
+* P. Schneider and J. Teitelbaum, _p-adic Fourier theory_, Documenta Math. 6 (2001), 447–481.
 -/
 
 public section
@@ -61,11 +68,11 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*} [NontriviallyNormedField K] [Algeb
 local instance (r : Set.Ioo (0 : ℝ) 1) : Fact (0 < (r : ℝ)) := ⟨r.property.1⟩
 
 variable (p) in
-/-- The radius `r_h` as a point of `(0, 1)`. -/
+/-- The radius $`r_h` as a point of $`(0, 1)`. -/
 private noncomputable def amiceRadiusIoo (h : ℕ) : Set.Ioo (0 : ℝ) 1 :=
   ⟨amiceRadius p h, amiceRadius_pos (p := p) h, amiceRadius_lt_one (p := p) h⟩
 
-/-- **The Amice transform is continuous** from distributions with the projective-limit topology to
+/-- *The Amice transform is continuous* from distributions with the projective-limit topology to
 series on the open unit disc with the topology of the Gauss norms. -/
 @[fun_prop]
 theorem continuous_amiceTransformEquiv :
@@ -83,7 +90,7 @@ theorem continuous_amiceTransformEquiv :
   have hs := (continuous_stageSeminorm (p := p) (K := K) h).tendsto 0
   rwa [map_zero] at hs
 
-/-- **The inverse Amice transform is continuous** from series on the open unit disc with the
+/-- *The inverse Amice transform is continuous* from series on the open unit disc with the
 topology of the Gauss norms to distributions with the projective-limit topology. -/
 @[fun_prop]
 theorem continuous_amiceTransformEquiv_symm :
@@ -104,11 +111,11 @@ theorem continuous_amiceTransformEquiv_symm :
     (amiceRadiusIoo p (h + 1))).continuous.norm.tendsto 0
   simpa using hr.const_mul (p : ℝ)
 
-/-- **The Amice transform is an isomorphism of Fréchet algebras.** When `K` is a complete
-ultrametric normed `ℚ_p`-algebra, the Amice transform is an isomorphism of topological `K`-algebras
-from the locally analytic distributions on `ℤ_p` under convolution, with the projective-limit
-topology of the stage seminorms, onto the power series converging on the open unit disc, with the
-topology of the Gauss norms at all radii below `1`. -/
+/-- *The Amice transform is an isomorphism of Fréchet algebras.* When {lean}`K` is a complete
+ultrametric normed $`\mathbb{Q}_p`-algebra, the Amice transform is an isomorphism of topological
+{lean}`K`-algebras from the locally analytic distributions on $`\mathbb{Z}_p` under convolution,
+with the projective-limit topology of the stage seminorms, onto the power series converging on the
+open unit disc, with the topology of the Gauss norms at all radii below $`1`. -/
 noncomputable def amiceTransformContinuousAlgEquiv :
     LocallyAnalyticDistribution p K ≃A[K] _root_.PowerSeries.OnOpenDisc.subring K 1 where
   toAlgEquiv := amiceTransformAlgEquiv
@@ -126,26 +133,27 @@ noncomputable def amiceTransformContinuousAlgEquiv :
       amiceTransformAlgEquiv_toLinearEquiv]
     exact continuous_amiceTransformEquiv_symm
 
-/-- The underlying power series of `amiceTransformContinuousAlgEquiv μ` is `amiceTransform μ`. -/
+/-- The underlying power series of {lean}`amiceTransformContinuousAlgEquiv μ` is
+{lean}`amiceTransform μ`. -/
 @[simp]
 theorem coe_amiceTransformContinuousAlgEquiv (μ : LocallyAnalyticDistribution p K) :
     (amiceTransformContinuousAlgEquiv μ : _root_.PowerSeries K) = amiceTransform μ :=
   coe_amiceTransformAlgEquiv μ
 
-/-- Forgetting the topology recovers `amiceTransformAlgEquiv`. -/
+/-- Forgetting the topology recovers {name}`amiceTransformAlgEquiv`. -/
 @[simp]
 theorem amiceTransformContinuousAlgEquiv_toAlgEquiv :
     (amiceTransformContinuousAlgEquiv (p := p) (K := K)).toAlgEquiv = amiceTransformAlgEquiv :=
   (rfl)
 
-/-- Forgetting the multiplication recovers `amiceTransformEquiv`. -/
+/-- Forgetting the multiplication recovers {name}`amiceTransformEquiv`. -/
 @[simp]
 theorem amiceTransformContinuousAlgEquiv_toContinuousLinearEquiv_toLinearEquiv :
     (amiceTransformContinuousAlgEquiv (p := p) (K := K)).toContinuousLinearEquiv.toLinearEquiv =
       amiceTransformEquiv :=
   amiceTransformAlgEquiv_toLinearEquiv
 
-/-- The inverse of `amiceTransformContinuousAlgEquiv` is `ofOnOpenDisc`. -/
+/-- The inverse of {name}`amiceTransformContinuousAlgEquiv` is {name}`ofOnOpenDisc`. -/
 @[simp]
 theorem amiceTransformContinuousAlgEquiv_symm_apply
     (F : _root_.PowerSeries.OnOpenDisc.subring K 1) :

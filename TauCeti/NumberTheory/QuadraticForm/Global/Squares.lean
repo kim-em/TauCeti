@@ -14,50 +14,53 @@ import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Surjective
 import TauCeti.NumberTheory.NumberField.QuadraticAlgebra
 import TauCeti.NumberTheory.QuadraticForm.Global.Transport.Basic
 import TauCeti.RingTheory.Norm.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global square theorem over a number field
 
-A unit `a ∈ Kˣ` of a number field `K` that becomes a square in the completion `K_v` at every finite
-place `v` outside a finite set `S` is already a square in `K` (O'Meara 65:15; Milne, Chapter VIII,
-Theorem 1.1 for `n = 2`). No archimedean condition is assumed: local squareness at almost all finite
-places forces global squareness, and hence positivity at every real place as well.
+A unit $`a \in K^x` of a number field $`K` that becomes a square in the completion $`K_v` at every
+finite place $`v` outside a finite set $`S` is already a square in $`K` (O'Meara 65:15; Milne,
+Chapter VIII, Theorem 1.1 for $`n = 2`). No archimedean condition is assumed: local squareness at
+almost all finite places forces global squareness, and hence positivity at every real place as well.
 
-This local-to-global principle has three immediate consequences over a number field `K` in any
+This local-to-global principle has three immediate consequences over a number field $`K` in any
 universe:
-* a global unit (or arbitrary field element) is a nonsquare in `K` if and only if it is a nonsquare
-  in infinitely many finite completions `K_v`;
-* a global field element `x : K` is a square in `K` if and only if its image in `K_v` is a square
+* a global unit (or arbitrary field element) is a nonsquare in $`K` if and only if it is a nonsquare
+  in infinitely many finite completions $`K_v`;
+* a global field element $`x : K` is a square in $`K` if and only if its image in $`K_v` is a square
   outside finitely many finite places (or at every finite place);
-* two classes in `SquareClassGroup K` agree whenever their images in `SquareClassGroup K_v` agree
-  outside a finite set of finite places; in particular, the global-to-local map on square-class
-  groups across all finite places is injective. This upgrades local discriminant agreement of
-  quadratic forms to equality of global discriminants and yields the low-rank cases of the
-  Hasse–Minkowski theorem.
+* two classes in {name}`TauCeti.SquareClassGroup` $`K` agree whenever their images in
+  {name}`TauCeti.SquareClassGroup` $`K_v` agree outside a finite set of finite places; in
+  particular, the global-to-local map on square-class groups across all finite places is injective.
+  This upgrades local discriminant agreement of quadratic forms to equality of global discriminants
+  and yields the low-rank cases of the Hasse–Minkowski theorem.
 
 ## Main results
 
-* `Units.isSquare_of_isSquare_unitAtFinitePlace_of_notMem`: the global square theorem for `Kˣ`
-  with a finite exceptional set `S` of finite places.
-* `Units.isSquare_iff_forall_isSquare_unitAtFinitePlace`: a unit of `K` is a square iff its
-  localization at every finite place is a square.
-* `Units.infinite_setOfPred_not_isSquare_unitAtFinitePlace_iff`: a unit of `K` is a nonsquare iff it
-  is a nonsquare at infinitely many finite places.
-* `TauCeti.isSquare_of_isSquare_algebraMap_adicCompletion_of_notMem`,
-  `TauCeti.isSquare_iff_forall_isSquare_algebraMap_adicCompletion`,
-  `TauCeti.infinite_setOfPred_not_isSquare_algebraMap_adicCompletion_iff`: the corresponding
-  statements for arbitrary elements of `K`.
-* `TauCeti.eq_zero_of_squareClassMap_adicCompletion_eq_zero_of_notMem`,
-  `TauCeti.eq_of_squareClassMap_adicCompletion_eq_of_notMem`,
-  `TauCeti.forall_squareClassMap_adicCompletion_eq_zero_iff`,
-  `TauCeti.forall_squareClassMap_adicCompletion_eq_iff`,
-  `TauCeti.squareClassMap_adicCompletion_injective`: local-to-global triviality, equality, and
-  injectivity on `SquareClassGroup K`.
+* {forward}`Units.isSquare_of_isSquare_unitAtFinitePlace_of_notMem`: the global square theorem for
+  $`K^x` with a finite exceptional set $`S` of finite places.
+* {forward}`Units.isSquare_iff_forall_isSquare_unitAtFinitePlace`: a unit of $`K` is a square iff
+  its localization at every finite place is a square.
+* {forward}`Units.infinite_setOfPred_not_isSquare_unitAtFinitePlace_iff`: a unit of $`K` is a
+  nonsquare iff it is a nonsquare at infinitely many finite places.
+* {forward}`TauCeti.isSquare_of_isSquare_algebraMap_adicCompletion_of_notMem`,
+  {forward}`TauCeti.isSquare_iff_forall_isSquare_algebraMap_adicCompletion`,
+  {forward}`TauCeti.infinite_setOfPred_not_isSquare_algebraMap_adicCompletion_iff`: the
+  corresponding statements for arbitrary elements of $`K`.
+* {forward}`TauCeti.eq_zero_of_squareClassMap_adicCompletion_eq_zero_of_notMem`,
+  {forward}`TauCeti.eq_of_squareClassMap_adicCompletion_eq_of_notMem`,
+  {forward}`TauCeti.forall_squareClassMap_adicCompletion_eq_zero_iff`,
+  {forward}`TauCeti.forall_squareClassMap_adicCompletion_eq_iff`,
+  {forward}`TauCeti.squareClassMap_adicCompletion_injective`: local-to-global triviality, equality,
+  and injectivity on {name}`TauCeti.SquareClassGroup` $`K`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 65:15.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VIII, Theorem 1.1, p. 229.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 65:15.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VIII, Theorem 1.1, p. 229.
 -/
 
 /- In `Type`, the theorem is proved by contradiction through the idele-class norm index. If `a` were
@@ -79,8 +82,8 @@ universe u
 
 namespace Units
 
-/-- The global square theorem for number fields in `Type`: a unit that is a square in `K_v` at
-every finite place outside `S` is a square in `K`. -/
+/-- The global square theorem for number fields in {lean}`Type`: a unit that is a square in $`K_v`
+at every finite place outside {lean}`S` is a square in $`K`. -/
 private theorem isSquare_of_isSquare_unitAtFinitePlace_of_notMem_zero
     {K₀ : Type} [Field K₀] [NumberField K₀]
     (a : K₀ˣ) (S : Finset (HeightOneSpectrum (𝓞 K₀)))
@@ -116,9 +119,9 @@ private theorem isSquare_of_isSquare_unitAtFinitePlace_of_notMem_zero
 
 variable {K : Type u} [Field K] [NumberField K]
 
-/-- **The global square theorem** (O'Meara 65:15). A unit of a number field that is a square in the
-completion at all but finitely many finite places is a square in `K`. No archimedean hypothesis is
-needed. -/
+/-- *The global square theorem* (O'Meara 65:15). A unit of a number field that is a square in the
+completion at all but finitely many finite places is a square in {lean}`K`. No archimedean
+hypothesis is needed. -/
 theorem isSquare_of_isSquare_unitAtFinitePlace_of_notMem
     (a : Kˣ) (S : Finset (HeightOneSpectrum (𝓞 K)))
     (h : ∀ v : HeightOneSpectrum (𝓞 K), v ∉ S → IsSquare (v.unitAtFinitePlace a)) :
@@ -167,7 +170,7 @@ variable {K : Type u} [Field K] [NumberField K]
 /-! ### Field elements -/
 
 /-- An element of a number field that becomes a square in the completion at all but finitely many
-finite places is a square in `K`. -/
+finite places is a square in {lean}`K`. -/
 theorem isSquare_of_isSquare_algebraMap_adicCompletion_of_notMem
     (x : K) (S : Finset (HeightOneSpectrum (𝓞 K)))
     (h : ∀ v : HeightOneSpectrum (𝓞 K), v ∉ S → IsSquare (algebraMap K (v.adicCompletion K) x)) :
@@ -187,7 +190,7 @@ theorem isSquare_iff_forall_isSquare_algebraMap_adicCompletion (x : K) :
     fun h ↦ isSquare_of_isSquare_algebraMap_adicCompletion_of_notMem x ∅ fun v _ ↦ h v⟩
 
 /-- An element of a number field fails to be a square in infinitely many finite completions if and
-only if it is not a square in `K`. -/
+only if it is not a square in {lean}`K`. -/
 @[simp]
 theorem infinite_setOfPred_not_isSquare_algebraMap_adicCompletion_iff (x : K) :
     {v : HeightOneSpectrum (𝓞 K) | ¬IsSquare (algebraMap K (v.adicCompletion K) x)}.Infinite ↔
@@ -201,8 +204,9 @@ theorem infinite_setOfPred_not_isSquare_algebraMap_adicCompletion_iff (x : K) :
 
 /-! ### The square-class group -/
 
-/-- A global square class that maps to zero in `SquareClassGroup (v.adicCompletion K)` at every
-finite place outside a finite set `S` is zero. -/
+/-- A global square class that maps to zero in
+$`\operatorname{SquareClassGroup}(\operatorname{adicCompletion}_v(K))` at every finite place outside
+a finite set {lean}`S` is zero. -/
 theorem eq_zero_of_squareClassMap_adicCompletion_eq_zero_of_notMem
     {c : SquareClassGroup K} (S : Finset (HeightOneSpectrum (𝓞 K)))
     (h : ∀ v : HeightOneSpectrum (𝓞 K), v ∉ S →
@@ -215,8 +219,9 @@ theorem eq_zero_of_squareClassMap_adicCompletion_eq_zero_of_notMem
   rw [← squareClass_eq_zero_iff, v.squareClass_unitAtFinitePlace, ha]
   exact h v hv
 
-/-- Two global square classes whose images in `SquareClassGroup (v.adicCompletion K)` agree at every
-finite place outside a finite set `S` are equal. -/
+/-- Two global square classes whose images in
+$`\operatorname{SquareClassGroup}(\operatorname{adicCompletion}_v(K))` agree at every finite place
+outside a finite set {lean}`S` are equal. -/
 theorem eq_of_squareClassMap_adicCompletion_eq_of_notMem
     {c₁ c₂ : SquareClassGroup K} (S : Finset (HeightOneSpectrum (𝓞 K)))
     (h : ∀ v : HeightOneSpectrum (𝓞 K), v ∉ S →
@@ -247,7 +252,7 @@ theorem forall_squareClassMap_adicCompletion_eq_iff {c₁ c₂ : SquareClassGrou
   ⟨fun h ↦ eq_of_squareClassMap_adicCompletion_eq_of_notMem ∅ fun v _ ↦ h v,
     fun h _ ↦ h ▸ rfl⟩
 
-/-- The global-to-local map from `SquareClassGroup K` to the product of the local square-class
+/-- The global-to-local map from {lean}`SquareClassGroup K` to the product of the local square-class
 groups across all finite places is injective. -/
 theorem squareClassMap_adicCompletion_injective :
     Function.Injective

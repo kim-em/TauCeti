@@ -9,33 +9,40 @@ public import Mathlib.NumberTheory.Padics.ProperSpace
 public import Mathlib.NumberTheory.Padics.RingHoms
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Instances.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The disc decomposition of `ℤ_p`
+# The disc decomposition of $`\mathbb{Z}_p`
 
-For `h : ℕ`, the residue classes `a ∈ ZMod (p ^ h)` cut `ℤ_p` into the discs `a + pʰℤ_p`, where
-`a` is represented by its natural representative `a.val < pʰ`. On the disc of `a` the coordinate
-`w = (x - a.val) / pʰ` runs through `ℤ_p`.
+For $`h : \mathbb{N}`, the residue classes $`a \in \operatorname{ZMod}(p^h)` cut $`\mathbb{Z}_p`
+into the discs $`a + p^h\mathbb{Z}_p`, where $`a` is represented by its natural representative
+$`\operatorname{val}(a) < p^h`. On the disc of $`a` the coordinate
+$`w = (x - \operatorname{val}(a)) / p^h` runs through $`\mathbb{Z}_p`.
 
 ## Main definitions
 
-* `PadicInt.discHomeomorph p h`: the homeomorphism `ZMod (pʰ) × ℤ_p ≃ₜ ℤ_p`,
-  `(a, w) ↦ a.val + pʰ w`.
+* {forward}`PadicInt.discHomeomorph` applied to $`p` and $`h`: the homeomorphism
+  $`\operatorname{ZMod}(p^h) \times \mathbb{Z}_p \simeq_t \mathbb{Z}_p`,
+  $`(a, w) \mapsto \operatorname{val}(a) + p^h w`.
 
 ## Main results
 
-* `PadicInt.toZModPow_natCast_val_add_mul`: the point `a.val + pʰ w` reduces to `a` modulo `pʰ`.
-* `PadicInt.fst_discHomeomorph_symm`: the disc of `x` is its residue class modulo `pʰ`.
-* `PadicInt.natCast_val_toZModPow_add_mul_snd_discHomeomorph_symm`: `x` is the natural
-  representative of its residue class plus `pʰ` times its disc coordinate.
-* `PadicInt.isUnit_natCast_val_toZModPow`: the natural representative of the residue class of a
-  unit modulo `pʰ`, `h ≠ 0`, is a unit.
-* `PadicInt.discHomeomorph_symm_natCast_val_add_mul`: the inverse decomposition of `a.val + pʰ w`
-  is `(a, w)`.
-* `PadicInt.discHomeomorph_symm_cast_add_mul`: the same statement in simp normal form.
-* `PadicInt.natCast_eq_natCast_val_add_mul`: a natural number is the natural representative of its
-  class modulo `pʰ` plus `pʰ` times a quotient.
-* `PadicInt.discHomeomorph_add`: carry decomposition of `x + y` in level-`h` disc coordinates.
+* {forward}`PadicInt.toZModPow_natCast_val_add_mul`: the point $`\operatorname{val}(a) + p^h w`
+  reduces to $`a` modulo $`p^h`.
+* {forward}`PadicInt.fst_discHomeomorph_symm`: the disc of $`x` is its residue class modulo $`p^h`.
+* {forward}`PadicInt.natCast_val_toZModPow_add_mul_snd_discHomeomorph_symm`: $`x` is the natural
+  representative of its residue class plus $`p^h` times its disc coordinate.
+* {forward}`PadicInt.isUnit_natCast_val_toZModPow`: the natural representative of the residue class
+  of a unit modulo $`p^h`, $`h \ne 0`, is a unit.
+* {forward}`PadicInt.discHomeomorph_symm_natCast_val_add_mul`: the inverse decomposition of
+  $`\operatorname{val}(a) + p^h w` is $`(a, w)`.
+* {forward}`PadicInt.discHomeomorph_symm_cast_add_mul`: the same statement in simp normal form.
+* {forward}`PadicInt.natCast_eq_natCast_val_add_mul`: a natural number is the natural representative
+  of its class modulo $`p^h` plus $`p^h` times a quotient.
+* {forward}`PadicInt.discHomeomorph_add`: carry decomposition of $`x + y` in level-$`h` disc
+  coordinates.
 -/
 
 public section
@@ -44,7 +51,8 @@ namespace PadicInt
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
-/-- The point `a.val + pʰ w` of the disc of `a` reduces to `a` modulo `pʰ`. -/
+/-- The point $`\operatorname{val}(a) + p^h w` of the disc of {lean}`a` reduces to {lean}`a` modulo
+$`p^h`. -/
 theorem toZModPow_natCast_val_add_mul (h : ℕ) (a : ZMod (p ^ h)) (w : ℤ_[p]) :
     toZModPow h ((a.val : ℤ_[p]) + (p : ℤ_[p]) ^ h * w) = a := by
   simp [← Nat.cast_pow]
@@ -66,10 +74,12 @@ private theorem bijective_discMap (h : ℕ) :
     exact ⟨(a, w), by simp [← hw]⟩
 
 variable (p) in
-/-- The decomposition of `ℤ_p` into the discs `a + pʰℤ_p`, `a ∈ ZMod (pʰ)`: the homeomorphism
-`ZMod (pʰ) × ℤ_p ≃ₜ ℤ_p` sending `(a, w)` to `a.val + pʰ w`, where `a.val < pʰ` is the natural
-representative of `a`. Its inverse sends `x` to its residue class modulo `pʰ` and to the disc
-coordinate `w = (x - a.val) / pʰ`. -/
+/-- The decomposition of $`\mathbb{Z}_p` into the discs $`a + p^h\mathbb{Z}_p`,
+$`a \in \operatorname{ZMod}(p^h)`: the homeomorphism
+$`\operatorname{ZMod}(p^h) \times \mathbb{Z}_p \simeq_t \mathbb{Z}_p` sending $`(a, w)` to
+$`\operatorname{val}(a) + p^h w`, where $`\operatorname{val}(a) < p^h` is the natural representative
+of $`a`. Its inverse sends $`x` to its residue class modulo $`p^h` and to the disc coordinate
+$`w = (x - \operatorname{val}(a)) / p^h`. -/
 noncomputable def discHomeomorph (h : ℕ) : ZMod (p ^ h) × ℤ_[p] ≃ₜ ℤ_[p] :=
   Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective _ (bijective_discMap h)) <|
     continuous_prod_of_discrete_left.mpr fun _ ↦ by
@@ -82,22 +92,22 @@ theorem discHomeomorph_apply (h : ℕ) (y : ZMod (p ^ h) × ℤ_[p]) :
   simp only [discHomeomorph, Continuous.homeoOfEquivCompactToT2, Homeomorph.homeomorph_mk_coe,
     Equiv.ofBijective_apply]
 
-/-- The first component of the inverse disc decomposition is reduction modulo `pʰ`. -/
+/-- The first component of the inverse disc decomposition is reduction modulo $`p^h`. -/
 @[simp]
 theorem fst_discHomeomorph_symm (h : ℕ) (x : ℤ_[p]) :
     ((discHomeomorph p h).symm x).1 = toZModPow h x := by
   conv_rhs => rw [← (discHomeomorph p h).apply_symm_apply x, discHomeomorph_apply]
   rw [toZModPow_natCast_val_add_mul]
 
-/-- The second component of the inverse disc decomposition is the disc coordinate: `x` is the
-natural representative of its residue class modulo `pʰ` plus `pʰ` times it. -/
+/-- The second component of the inverse disc decomposition is the disc coordinate: {lean}`x` is the
+natural representative of its residue class modulo $`p^h` plus $`p^h` times it. -/
 theorem natCast_val_toZModPow_add_mul_snd_discHomeomorph_symm (h : ℕ) (x : ℤ_[p]) :
     ((toZModPow h x).val : ℤ_[p]) + (p : ℤ_[p]) ^ h * ((discHomeomorph p h).symm x).2 = x := by
   conv_rhs => rw [← (discHomeomorph p h).apply_symm_apply x]
   rw [discHomeomorph_apply, fst_discHomeomorph_symm]
 
-/-- For `h ≠ 0`, the natural representative of the residue class modulo `pʰ` of a unit of `ℤ_p` is
-again a unit: it differs from the unit by the non-unit `pʰ w`. -/
+/-- For $`h \ne 0`, the natural representative of the residue class modulo $`p^h` of a unit of
+$`\mathbb{Z}_p` is again a unit: it differs from the unit by the non-unit $`p^h w`. -/
 theorem isUnit_natCast_val_toZModPow {h : ℕ} (hh : h ≠ 0) (x : ℤ_[p]ˣ) :
     IsUnit ((toZModPow h (x : ℤ_[p])).val : ℤ_[p]) := by
   have hx := natCast_val_toZModPow_add_mul_snd_discHomeomorph_symm h (x : ℤ_[p])
@@ -106,30 +116,33 @@ theorem isUnit_natCast_val_toZModPow {h : ℕ} (hh : h ≠ 0) (x : ℤ_[p]ˣ) :
   refine (IsLocalRing.isUnit_or_isUnit_of_isUnit_add (by rw [hx]; exact x.isUnit)).resolve_right ?_
   exact not_isUnit_iff.mpr ((norm_lt_one_iff_dvd _).mpr ((dvd_pow_self _ hh).mul_right _))
 
-/-- The inverse disc decomposition of `a.val + pʰ w` is `(a, w)`. -/
+/-- The inverse disc decomposition of $`\operatorname{val}(a) + p^h w` is $`(a, w)`. -/
 theorem discHomeomorph_symm_natCast_val_add_mul (h : ℕ) (a : ZMod (p ^ h)) (w : ℤ_[p]) :
     (discHomeomorph p h).symm ((a.val : ℤ_[p]) + (p : ℤ_[p]) ^ h * w) = (a, w) :=
   (discHomeomorph p h).symm_apply_eq.mpr (discHomeomorph_apply h (a, w)).symm
 
-/-- The inverse disc decomposition of `a + pʰ w` is `(a, w)`, with `a` cast to `ℤ_p` through its
-natural representative. This is the simp normal form of
-`discHomeomorph_symm_natCast_val_add_mul`, since `ZMod.natCast_val` rewrites `a.val` to `a.cast`. -/
+/-- The inverse disc decomposition of $`a + p^h w` is $`(a, w)`, with {lean}`a` cast to
+$`\mathbb{Z}_p` through its natural representative. This is the simp normal form of
+{name}`discHomeomorph_symm_natCast_val_add_mul`, since {name}`ZMod.natCast_val` rewrites
+{lean}`a.val` to {lean}`(a.cast : ℤ_[p])`. -/
 @[simp]
 theorem discHomeomorph_symm_cast_add_mul (h : ℕ) (a : ZMod (p ^ h)) (w : ℤ_[p]) :
     (discHomeomorph p h).symm ((a.cast : ℤ_[p]) + (p : ℤ_[p]) ^ h * w) = (a, w) := by
   rw [← ZMod.natCast_val, discHomeomorph_symm_natCast_val_add_mul]
 
-/-- A natural number `n` is the natural representative of its class modulo `pʰ` plus `pʰ` times
-the quotient `n / pʰ`. Applied to `n = a.val` for `a : ZMod (pᵏ)` with `h ≤ k`, this places the
-disc of `a` of level `k` inside the disc of level `h` below it. -/
+/-- A natural number {lean}`n` is the natural representative of its class modulo $`p^h` plus $`p^h`
+times the quotient $`n / p^h`. Applied to $`n = \operatorname{val}(a)` for
+$`a : \operatorname{ZMod}(p^k)` with $`h \le k`, this places the disc of $`a` of level $`k` inside
+the disc of level {lean}`h` below it. -/
 theorem natCast_eq_natCast_val_add_mul (h n : ℕ) :
     (n : ℤ_[p]) =
       ((n : ZMod (p ^ h)).val : ℤ_[p]) + (p : ℤ_[p]) ^ h * ((n / p ^ h : ℕ) : ℤ_[p]) := by
   rw [ZMod.val_natCast]
   exact_mod_cast (Nat.mod_add_div n (p ^ h)).symm
 
-/-- Carry decomposition of `x + y` in level-`h` disc coordinates: adding `a.val + pʰ u` and
-`b.val + pʰ v` lands in the disc of `a + b` with coordinate `⌊(a.val + b.val) / pʰ⌋ + u + v`. -/
+/-- Carry decomposition of $`x + y` in level-{lean}`h` disc coordinates: adding
+$`\operatorname{val}(a) + p^h u` and $`\operatorname{val}(b) + p^h v` lands in the disc of $`a + b`
+with coordinate $`\lfloor (\operatorname{val}(a) + \operatorname{val}(b)) / p^h \rfloor + u + v`. -/
 theorem discHomeomorph_add (h : ℕ) (a b : ZMod (p ^ h)) (u v : ℤ_[p]) :
     discHomeomorph p h (a, u) + discHomeomorph p h (b, v) =
       discHomeomorph p h (a + b, (((a.val + b.val) / p ^ h : ℕ) : ℤ_[p]) + u + v) := by

@@ -11,6 +11,8 @@ public import Mathlib.Topology.MetricSpace.Ultra.Basic
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Dirac measures and the norm topology
 
@@ -20,12 +22,12 @@ Over any nontrivially normed field, their distance is at least one, so on an inf
 domain the closed unit ball of the continuous dual is not norm compact. This distinguishes the
 strong topology on bounded measures from the weak topology used for integral measures.
 
-All norms below are taken on the continuous dual through `AbstractMeasure.toCLMEquiv`;
+All norms below are taken on the continuous dual through {name}`AbstractMeasure.toCLMEquiv`;
 no norm or topology is installed on the abstract measure carrier.
 
 ## References
 
-J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
+J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
 Definitions 3.5 and 3.8, Example 3.10, and Remark 3.28(3).
 The measure carrier, Dirac measures, and the two topologies are Mathlib's.
 -/

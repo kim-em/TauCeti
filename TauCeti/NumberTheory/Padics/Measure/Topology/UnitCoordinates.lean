@@ -8,24 +8,25 @@ module
 public import TauCeti.NumberTheory.Padics.Measure.Topology.TowerCoordinates
 public import TauCeti.NumberTheory.Padics.Measure.UnitCoordinates
 
+set_option doc.verso true
+
 /-!
 # The weak topology in finite unit coordinates
 
 The imported tower-coordinate topology results, specialized to
-`TauCeti.FiniteQuotientTower.unitTower`, embed integral measures on the p-adic units as a closed
-subspace of their finite unit coordinates and give continuous reconstruction from compatible
-families via `AbstractMeasure.towerCoordinatesEquiv`. Reducing each coordinate
-modulo every power of the prime gives another closed embedding, into a product of finite
-discrete rings. Consequently weak convergence is equivalent to eventual equality of each
-joint finite projection.
+{name}`TauCeti.FiniteQuotientTower.unitTower`, embed integral measures on the p-adic units as a
+closed subspace of their finite unit coordinates and give continuous reconstruction from compatible
+families via {name}`AbstractMeasure.towerCoordinatesEquiv`. Reducing each coordinate modulo every
+power of the prime gives another closed embedding, into a product of finite discrete rings.
+Consequently weak convergence is equivalent to eventual equality of each joint finite projection.
 
 Compactness is supplied by the existing comparison with the completed group algebra,
-`AbstractMeasure.compactSpace_integralMeasures_weak`. No topology instance is installed on
-measures: every occurrence below explicitly selects `AbstractMeasure.WeakTopology`.
+{name}`AbstractMeasure.compactSpace_integralMeasures_weak`. No topology instance is installed on
+measures: every occurrence below explicitly selects {name}`AbstractMeasure.WeakTopology`.
 
 ## References
 
-J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Definition 3.5,
+J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Definition 3.5,
 Remark 3.11, Proposition 3.16 and Remark 3.18.
 -/
 

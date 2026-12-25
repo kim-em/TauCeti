@@ -13,23 +13,25 @@ import TauCeti.Algebra.Lie.GeneralLinear.Finrank
 import TauCeti.LinearAlgebra.Matrix.Determinant.OneAddSmul
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Lift
 
+set_option doc.verso true
+
 /-!
 # Successive congruence quotients of the p-adic special linear group
 
-For a prime `p` and `k ≥ 1`, reduction of `(g - 1) / p^k` modulo `p` identifies
-the successive congruence quotient `G_k / G_(k+1)` of `SL_n(ℤ_p)` with the additive
-group of trace-zero matrices over `𝔽_p`. The group commutator induces the matrix Lie
-bracket on these quotients. At odd primes the first quotient computes the dimension
-of the uniform group `G₁` used in Fu's computation of the Lie lattice for `SL₂`.
+For a prime $`p` and $`k \ge 1`, reduction of $`(g - 1) / p^k` modulo $`p` identifies the successive
+congruence quotient $`G_k / G_{k+1}` of $`\operatorname{SL}_n(\mathbb{Z}_p)` with the additive group
+of trace-zero matrices over $`\mathbb{F}_p`. The group commutator induces the matrix Lie bracket on
+these quotients. At odd primes the first quotient computes the dimension of the uniform group $`G_1`
+used in Fu's computation of the Lie lattice for $`\operatorname{SL}_2`.
 
-The first-order determinant formula `Matrix.exists_det_one_add_smul_eq` gives the
+The first-order determinant formula {name}`Matrix.exists_det_one_add_smul_eq` gives the
 trace condition. Conversely, a trace-zero residue matrix produces a determinant-one
 matrix modulo the next level, which lifts by
-`Matrix.SpecialLinearGroup.exists_map_eq_of_map_eq`.
+{name}`Matrix.SpecialLinearGroup.exists_map_eq_of_map_eq`.
 
 ## References
 
-* W. Fu, *Sharp bounds for multiplicities of Bianchi modular forms*, Ann. of Math. (2)
+* W. Fu, _Sharp bounds for multiplicities of Bianchi modular forms_, Ann. of Math. (2)
   200 (2024), 123–152, Lemma 5.6.
 -/
 
@@ -43,7 +45,7 @@ namespace TauCeti
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {p : ℕ} [Fact p.Prime]
 
-/-- The unique coefficient of `p^(k+1)` in a congruence matrix minus the identity. -/
+/-- The unique coefficient of $`p^{k+1}` in a congruence matrix minus the identity. -/
 private noncomputable def congruenceCoefficient (k : ℕ)
     (g : congruenceSubgroup n p (k + 1)) : Matrix n n ℤ_[p] :=
   (mem_congruenceSubgroup_iff_exists.mp g.property).choose
@@ -62,7 +64,7 @@ private theorem congruenceCoefficient_eq (k : ℕ) (g : congruenceSubgroup n p (
   apply smul_right_injective _ (pow_ne_zero (k + 1) hp)
   exact add_left_cancel ((coe_eq_one_add_smul_congruenceCoefficient k g).symm.trans hA)
 
-/-- The leading coefficient of a matrix at congruence level `p^(k+1)`, reduced modulo `p`.
+/-- The leading coefficient of a matrix at congruence level $`p^{k+1}`, reduced modulo {lean}`p`.
 The target uses multiplicative notation for addition of trace-zero matrices. -/
 noncomputable def congruenceSymbol (k : ℕ) :
     congruenceSubgroup n p (k + 1) →* Multiplicative (sl n (ZMod p)) where
@@ -100,7 +102,7 @@ noncomputable def congruenceSymbol (k : ℕ) :
         ext i j
         simp [pow_succ]
 
-/-- On a matrix `1 + p^(k+1) A`, the congruence symbol is the entrywise reduction of `A`. -/
+/-- On a matrix $`1 + p^{k+1} A`, the congruence symbol is the entrywise reduction of {lean}`A`. -/
 theorem coe_congruenceSymbol_apply_of_eq_one_add_smul (k : ℕ)
     (g : congruenceSubgroup n p (k + 1)) {A : Matrix n n ℤ_[p]}
     (hA : ((g : SpecialLinearGroup n ℤ_[p]) : Matrix n n ℤ_[p]) =

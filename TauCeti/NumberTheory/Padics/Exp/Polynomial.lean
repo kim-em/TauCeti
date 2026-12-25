@@ -11,6 +11,9 @@ public import TauCeti.RingTheory.PowerSeries.Exp.Padic.Interpolation
 import Mathlib.Analysis.Normed.Algebra.Ultra
 import TauCeti.NumberTheory.Padics.Exp.Disc
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolation of p-adic exponential polynomials on integer grids
@@ -18,62 +21,64 @@ import TauCeti.NumberTheory.Padics.PadicInt.Basic
 The auxiliary function of the p-adic method of linear forms in logarithms is an exponential
 polynomial
 
-```text
+```
 Φ(z) = ∑ᵢ aᵢ exp(z xᵢ),
 ```
 
-where, for units `α₁, …, αₙ` close enough to `1` that `exp (log αⱼ) = αⱼ` and integers `λᵢⱼ`,
-the frequencies are `xᵢ = ∑ⱼ λᵢⱼ log αⱼ` and `exp(b xᵢ) = ∏ⱼ αⱼ ^ (λᵢⱼ b)` at integers `b`. Over a
-complete normed field `K ⊇ ℚ_p`, if every `‖xᵢ‖ c` lies below the radius `p ^ (-1 / (p - 1))` of
-the exponential disc for some `c ≥ 1`, then `Φ` is the value of the exponential polynomial
-`∑ᵢ aᵢ exp(xᵢX)`, which is restricted at `c` with Gauss norm at most `max ‖aᵢ‖`. Its divided
-derivatives are `Φ⁽ᵏ⁾(z) / k! = ∑ᵢ aᵢ (xᵢ ^ k / k!) exp(z xᵢ)`.
+where, for units $`\alpha_1, \ldots, \alpha_n` close enough to $`1` that
+$`\exp(\log \alpha_j) = \alpha_j` and integers $`\lambda_{ij}`, the frequencies are
+$`x_i = \sum_j \lambda_{ij} \log \alpha_j` and $`\exp(b x_i) = \prod_j \alpha_j^{\lambda_{ij} b}` at
+integers $`b`. Over a complete normed field $`K \supseteq \mathbb{Q}_p`, if every $`\|x_i\| c` lies
+below the radius $`p^{-1 / (p - 1)}` of the exponential disc for some $`c \ge 1`, then $`\Phi` is
+the value of the exponential polynomial $`\sum_i a_i \exp(x_i X)`, which is restricted at $`c` with
+Gauss norm at most $`\max \|a_i\|`. Its divided derivatives are
+$`\Phi^{(k)}(z) / k! = \sum_i a_i (x_i^k / k!) \exp(z x_i)`.
 
-Suppose `Φ` vanishes to order `T` on a finite set of `p`-adic integers, that is,
-`∑ᵢ aᵢ xᵢ ^ t exp(b xᵢ) = 0` for `t < T` at each grid point `b`. The Schwarz lemma on grids of
-`p`-adic integers then bounds every divided derivative at every `p`-adic integer `z`:
+Suppose $`\Phi` vanishes to order $`T` on a finite set of $`p`-adic integers, that is,
+$`\sum_i a_i x_i^t \exp(b x_i) = 0` for $`t < T` at each grid point $`b`. The Schwarz lemma on grids
+of $`p`-adic integers then bounds every divided derivative at every $`p`-adic integer $`z`:
 
-```text
+```
 ‖Φ⁽ᵏ⁾(z) / k!‖ ≤ c⁻ᵏ * max ‖aᵢ‖ * (‖∏_{b} (z - b)‖ / c ^ #grid) ^ (T - k).
 ```
 
-Here `T - k` is natural-number subtraction, truncated at zero.
+Here $`T - k` is natural-number subtraction, truncated at zero.
 
-On Yu's grid of the integers `0 ≤ j < N` not divisible by an auxiliary positive integer `q`
-prime to `p`, the norm `‖∏_{b} (z - b)‖` of the grid product in the numerator is at most
-`‖⌊N / q⌋!‖ ^ (q - 1)`; the radius power `c ^ #grid` remains the denominator. These are the
-analytic upper bounds that the extrapolation steps of the method compare with Liouville-type lower
-bounds for nonzero algebraic values.
+On Yu's grid of the integers $`0 \le j < N` not divisible by an auxiliary positive integer $`q`
+prime to $`p`, the norm $`\|\prod_b (z - b)\|` of the grid product in the numerator is at most
+$`\|\lfloor N / q\rfloor!\|^{q - 1}`; the radius power $`c^{\#\mathrm{grid}}` remains the
+denominator. These are the analytic upper bounds that the extrapolation steps of the method compare
+with Liouville-type lower bounds for nonzero algebraic values.
 
-For units `αⱼ` with `‖αⱼ - 1‖ c < p ^ (-1 / (p - 1))` and `c ≥ 1`, every frequency
-`x_l = ∑ⱼ lⱼ log αⱼ` with integer exponents `lⱼ` satisfies the radius condition, and
-`exp(b x_l) = ∏ⱼ αⱼ ^ (lⱼ b)` at integers `b`. The interpolation bounds therefore apply to the
-sums of products of integer powers
+For units $`\alpha_j` with $`\|\alpha_j - 1\| c < p^{-1 / (p - 1)}` and $`c \ge 1`, every frequency
+$`x_l = \sum_j l_j \log \alpha_j` with integer exponents $`l_j` satisfies the radius condition, and
+$`\exp(b x_l) = \prod_j \alpha_j^{l_j b}` at integers $`b`. The interpolation bounds therefore apply
+to the sums of products of integer powers
 
-```text
+```
 Φ(z) = ∑_l a_l ∏ⱼ αⱼ ^ (lⱼ z),    Φ⁽ᵏ⁾(z) / k! = ∑_l a_l (x_l ^ k / k!) ∏ⱼ αⱼ ^ (lⱼ z)
 ```
 
-at integers `z`, with vanishing hypotheses and conclusions stated through the units alone.
+at integers $`z`, with vanishing hypotheses and conclusions stated through the units alone.
 
 ## Main results
 
-* `TauCeti.norm_sum_mul_exp_le_mul_norm_prod`: the interpolation bound on a finite set of
-  `p`-adic integers.
-* `TauCeti.norm_sum_mul_exp_le_mul_norm_factorial_pow`: its explicit form on the integers
-  `0 ≤ j < N` not divisible by `q`.
-* `TauCeti.norm_sum_mul_prod_zpow_le_mul_norm_prod`,
-  `TauCeti.norm_sum_mul_prod_zpow_le_mul_norm_factorial_pow`: the same bounds for sums of
-  products of integer powers of units close to `1`, on a finite set of integers and on the
-  integers `0 ≤ j < N` not divisible by `q`.
+* {forward}`TauCeti.norm_sum_mul_exp_le_mul_norm_prod`: the interpolation bound on a finite set of
+  $`p`-adic integers.
+* {forward}`TauCeti.norm_sum_mul_exp_le_mul_norm_factorial_pow`: its explicit form on the integers
+  $`0 \le j < N` not divisible by $`q`.
+* {forward}`TauCeti.norm_sum_mul_prod_zpow_le_mul_norm_prod`,
+  {forward}`TauCeti.norm_sum_mul_prod_zpow_le_mul_norm_factorial_pow`: the same bounds for sums of
+  products of integer powers of units close to $`1`, on a finite set of integers and on the
+  integers $`0 \le j < N` not divisible by $`q`.
 
-The evaluation of the Hasse derivatives of `∑ᵢ aᵢ exp(xᵢX)` is
-`TauCeti.evalAt_hasseDeriv_sum_smul_rescale_exp`, and the bound on a general closed disc, with
-arbitrary grid points and multiplicities, is `TauCeti.norm_sum_mul_exp_le_mul_prod_pow`.
+The evaluation of the Hasse derivatives of $`\sum_i a_i \exp(x_i X)` is
+{name}`TauCeti.evalAt_hasseDeriv_sum_smul_rescale_exp`, and the bound on a general closed disc, with
+arbitrary grid points and multiplicities, is {name}`TauCeti.norm_sum_mul_exp_le_mul_prod_pow`.
 
 ## References
 
-* K. Yu, *Linear forms in p-adic logarithms. II*, Compositio Math. 74 (1990), 15–113, §1.
+* K. Yu, _Linear forms in p-adic logarithms. II_, Compositio Math. 74 (1990), 15–113, §1.
 -/
 
 public section
@@ -88,18 +93,19 @@ open PowerSeries
 
 namespace TauCeti
 
-/-- **Interpolation of a p-adic exponential polynomial on a grid of `p`-adic integers.** Let `K`
-be a complete normed field extension of `ℚ_p`, `c ≥ 1` a radius with `‖xᵢ‖ c < p ^ (-1 / (p - 1))`
-for every frequency `xᵢ`, and `A ≥ 0` a bound for the coefficients `‖aᵢ‖`. If
-`Φ(z) = ∑ᵢ aᵢ exp(z xᵢ)` vanishes to order `T` at every point `b` of a finite set `g` of `p`-adic
-integers, `∑ᵢ aᵢ xᵢ ^ t exp(b xᵢ) = 0` for `t < T`, then for every `k` and every `p`-adic integer
-`z` the divided derivative `Φ⁽ᵏ⁾(z) / k!` satisfies
+/-- *Interpolation of a p-adic exponential polynomial on a grid of {lean}`p`-adic integers.* Let
+{lean}`K` be a complete normed field extension of $`\mathbb{Q}_p`, $`c \ge 1` a radius with
+$`\|x_i\| c < p^{-1 / (p - 1)}` for every frequency $`x_i`, and $`A \ge 0` a bound for the
+coefficients $`\|a_i\|`. If $`\Phi(z) = \sum_i a_i \exp(z x_i)` vanishes to order {lean}`T` at every
+point $`b` of a finite set {lean}`g` of {lean}`p`-adic integers, $`\sum_i a_i x_i^t \exp(b x_i) = 0`
+for $`t < T`, then for every {lean}`k` and every {lean}`p`-adic integer {lean}`z` the divided
+derivative $`\Phi^{(k)}(z) / k!` satisfies
 
-```text
+```
 ‖∑ᵢ aᵢ (xᵢ ^ k / k!) exp(z xᵢ)‖ ≤ c⁻ᵏ * A * (‖∏_{b ∈ g} (z - b)‖ / c ^ #g) ^ (T - k).
 ```
 
-Here `T - k` is natural-number subtraction, truncated at zero. -/
+Here $`T - k` is natural-number subtraction, truncated at zero. -/
 theorem norm_sum_mul_exp_le_mul_norm_prod (hc : 1 ≤ c)
     (hxc : ∀ i ∈ s, ‖x i‖ * c < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) {A : ℝ} (hA : 0 ≤ A)
     (ha : ∀ i ∈ s, ‖a i‖ ≤ A) {g : Finset ℤ_[p]} {T : ℕ}
@@ -123,19 +129,19 @@ theorem norm_sum_mul_exp_le_mul_norm_prod (hc : 1 ≤ c)
   simp only [hdist]
   rw [prod_pow, prod_div_distrib, prod_const, ← norm_prod]
 
-/-- **Interpolation of a p-adic exponential polynomial on the integers not divisible by `q`.**
-Let `K` be a complete normed field extension of `ℚ_p`, `c ≥ 1` a radius with
-`‖xᵢ‖ c < p ^ (-1 / (p - 1))` for every frequency `xᵢ`, `A ≥ 0` a bound for the coefficients
-`‖aᵢ‖`, and `q` a positive integer prime to `p`. If `Φ(z) = ∑ᵢ aᵢ exp(z xᵢ)` vanishes to order
-`T` at every
-integer `0 ≤ j < N` not divisible by `q`, a grid of `S` points, then for every `k` and every
-`p`-adic integer `z`
+/-- *Interpolation of a p-adic exponential polynomial on the integers not divisible by {lean}`q`.*
+Let {lean}`K` be a complete normed field extension of $`\mathbb{Q}_p`, $`c \ge 1` a radius with
+$`\|x_i\| c < p^{-1 / (p - 1)}` for every frequency $`x_i`, $`A \ge 0` a bound for the coefficients
+$`\|a_i\|`, and {lean}`q` a positive integer prime to {lean}`p`. If
+$`\Phi(z) = \sum_i a_i \exp(z x_i)` vanishes to order {lean}`T` at every integer $`0 \le j < N` not
+divisible by {lean}`q`, a grid of $`S` points, then for every {lean}`k` and every {lean}`p`-adic
+integer {lean}`z`
 
-```text
+```
 ‖∑ᵢ aᵢ (xᵢ ^ k / k!) exp(z xᵢ)‖ ≤ c⁻ᵏ * A * (‖⌊N / q⌋!‖ ^ (q - 1) / c ^ S) ^ (T - k).
 ```
 
-Here `T - k` is natural-number subtraction, truncated at zero. -/
+Here $`T - k` is natural-number subtraction, truncated at zero. -/
 theorem norm_sum_mul_exp_le_mul_norm_factorial_pow (hc : 1 ≤ c)
     (hxc : ∀ i ∈ s, ‖x i‖ * c < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) {A : ℝ} (hA : 0 ≤ A)
     (ha : ∀ i ∈ s, ‖a i‖ ≤ A) {q : ℕ} (hq : p.Coprime q) {N T : ℕ}
@@ -165,15 +171,15 @@ section UnitPowers
 variable {κ : Type*} {t : Finset κ} {α : κ → K}
 
 omit [Fact p.Prime] [NormedAlgebra ℚ_[p] K] [CompleteSpace K] in
-/-- A unit with `‖y - 1‖ c < p ^ (-1 / (p - 1))` for a radius `c ≥ 1` lies in the disc about `1`
-on which the exponential inverts the logarithm, `exp (log y) = y`. -/
+/-- A unit with $`\|y - 1\| c < p^{-1 / (p - 1)}` for a radius $`c \ge 1` lies in the disc about
+$`1` on which the exponential inverts the logarithm, $`\exp(\log y) = y`. -/
 private theorem norm_sub_one_lt_amiceRadius_zero (hc : 1 ≤ c) {y : K}
     (hy : ‖y - 1‖ * c < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) : ‖y - 1‖ < amiceRadius p 0 := by
   rw [amiceRadius_def]
   simpa using (le_mul_of_one_le_right (norm_nonneg _) hc).trans_lt hy
 
-/-- The frequency `∑ⱼ lⱼ log αⱼ` of units with `‖αⱼ - 1‖ c < p ^ (-1 / (p - 1))` and `c ≥ 1`
-satisfies the same radius condition. -/
+/-- The frequency $`\sum_j l_j \log \alpha_j` of units with $`\|\alpha_j - 1\| c < p^{-1 / (p - 1)}`
+and $`c \ge 1` satisfies the same radius condition. -/
 private theorem norm_sum_intCast_mul_log_mul_lt (hc : 1 ≤ c)
     (hα : ∀ j ∈ t, ‖α j - 1‖ * c < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) (l : κ → ℤ) :
     ‖∑ j ∈ t, (l j : K) * NormedSpace.log (α j)‖ * c < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹) := by
@@ -187,8 +193,8 @@ private theorem norm_sum_intCast_mul_log_mul_lt (hc : 1 ≤ c)
   rw [amiceRadius_def]
   simpa using div_le_self hP.le hc
 
-/-- At an integer `b`, the exponential of `b` times the frequency `∑ⱼ lⱼ log αⱼ` is the
-product of integer powers `∏ⱼ αⱼ ^ (lⱼ b)`. -/
+/-- At an integer {lean}`b`, the exponential of {lean}`b` times the frequency
+$`\sum_j l_j \log \alpha_j` is the product of integer powers $`\prod_j \alpha_j^{l_j b}`. -/
 private theorem exp_intCast_mul_sum_intCast_mul_log
     (hα : ∀ j ∈ t, ‖α j - 1‖ < amiceRadius p 0) (l : κ → ℤ) (b : ℤ) :
     NormedSpace.exp ((b : K) * ∑ j ∈ t, (l j : K) * NormedSpace.log (α j)) =
@@ -198,24 +204,25 @@ private theorem exp_intCast_mul_sum_intCast_mul_log
   push_cast
   ring
 
-/-- **Interpolation of sums of products of unit powers on a finite set of integers.** Let `K` be
-a complete normed field extension of `ℚ_p`, `c ≥ 1` a radius and `αⱼ` (`j ∈ t`) units with
-`‖αⱼ - 1‖ c < p ^ (-1 / (p - 1))`. For a finite set `Λ` of integer exponent vectors, `A ≥ 0`
-and coefficients with `‖a_l‖ ≤ A`, put `x_l = ∑ⱼ lⱼ log αⱼ`. If
+/-- *Interpolation of sums of products of unit powers on a finite set of integers.* Let {lean}`K` be
+a complete normed field extension of $`\mathbb{Q}_p`, $`c \ge 1` a radius and $`\alpha_j`
+($`j \in t`) units with $`\|\alpha_j - 1\| c < p^{-1 / (p - 1)}`. For a finite set {lean}`Λ` of
+integer exponent vectors, $`A \ge 0` and coefficients with $`\|a_l\| \le A`, put
+$`x_l = \sum_j l_j \log \alpha_j`. If
 
-```text
+```
 ∑_l a_l x_l ^ τ ∏ⱼ αⱼ ^ (lⱼ b) = 0
 ```
 
-for every `τ < T` and every `b` in a finite set `g` of integers, then for every `k` and every
-integer `z`
+for every $`\tau < T` and every $`b` in a finite set {lean}`g` of integers, then for every {lean}`k`
+and every integer {lean}`z`
 
-```text
+```
 ‖∑_l a_l (x_l ^ k / k!) ∏ⱼ αⱼ ^ (lⱼ z)‖ ≤ c⁻ᵏ * A * (‖∏_{b ∈ g} (z - b)‖ / c ^ #g) ^ (T - k),
 ```
 
-where `‖∏_{b ∈ g} (z - b)‖` is the `p`-adic norm of the integer product and `T - k` is
-natural-number subtraction, truncated at zero. -/
+where $`\|\prod_{b \in g} (z - b)\|` is the {lean}`p`-adic norm of the integer product and $`T - k`
+is natural-number subtraction, truncated at zero. -/
 theorem norm_sum_mul_prod_zpow_le_mul_norm_prod (hc : 1 ≤ c)
     (hα : ∀ j ∈ t, ‖α j - 1‖ * c < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) {Λ : Finset (κ → ℤ)}
     {a : (κ → ℤ) → K} {A : ℝ} (hA : 0 ≤ A) (ha : ∀ l ∈ Λ, ‖a l‖ ≤ A) {g : Finset ℤ} {T : ℕ}
@@ -240,18 +247,20 @@ theorem norm_sum_mul_prod_zpow_le_mul_norm_prod (hc : 1 ≤ c)
   push_cast
   exact h
 
-/-- **Interpolation of sums of products of unit powers on the integers not divisible by `q`.**
-Let `K` be a complete normed field extension of `ℚ_p`, `c ≥ 1` a radius and `αⱼ` (`j ∈ t`)
-units with `‖αⱼ - 1‖ c < p ^ (-1 / (p - 1))`. For a finite set `Λ` of integer exponent vectors,
-`A ≥ 0` and coefficients with `‖a_l‖ ≤ A`, put `x_l = ∑ⱼ lⱼ log αⱼ`, and let `q` be a positive
-integer prime to `p`. If `∑_l a_l x_l ^ τ ∏ⱼ αⱼ ^ (lⱼ b) = 0` for every `τ < T` and every integer
-`0 ≤ b < N` not divisible by `q`, a grid of `S` points, then for every `k` and every integer `z`
+/-- *Interpolation of sums of products of unit powers on the integers not divisible by {lean}`q`.*
+Let {lean}`K` be a complete normed field extension of $`\mathbb{Q}_p`, $`c \ge 1` a radius and
+$`\alpha_j` ($`j \in t`) units with $`\|\alpha_j - 1\| c < p^{-1 / (p - 1)}`. For a finite set
+{lean}`Λ` of integer exponent vectors, $`A \ge 0` and coefficients with $`\|a_l\| \le A`, put
+$`x_l = \sum_j l_j \log \alpha_j`, and let {lean}`q` be a positive integer prime to {lean}`p`. If
+$`\sum_l a_l x_l^{\tau} \prod_j \alpha_j^{l_j b} = 0` for every $`\tau < T` and every integer
+$`0 \le b < N` not divisible by {lean}`q`, a grid of $`S` points, then for every {lean}`k` and every
+integer {lean}`z`
 
-```text
+```
 ‖∑_l a_l (x_l ^ k / k!) ∏ⱼ αⱼ ^ (lⱼ z)‖ ≤ c⁻ᵏ * A * (‖⌊N / q⌋!‖ ^ (q - 1) / c ^ S) ^ (T - k).
 ```
 
-Here `T - k` is natural-number subtraction, truncated at zero. -/
+Here $`T - k` is natural-number subtraction, truncated at zero. -/
 theorem norm_sum_mul_prod_zpow_le_mul_norm_factorial_pow (hc : 1 ≤ c)
     (hα : ∀ j ∈ t, ‖α j - 1‖ * c < (p : ℝ) ^ (-(p - 1 : ℝ)⁻¹)) {Λ : Finset (κ → ℤ)}
     {a : (κ → ℤ) → K} {A : ℝ} (hA : 0 ≤ A) (ha : ∀ l ∈ Λ, ‖a l‖ ≤ A) {q : ℕ}

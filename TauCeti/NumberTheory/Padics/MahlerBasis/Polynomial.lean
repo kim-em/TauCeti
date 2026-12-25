@@ -8,27 +8,30 @@ module
 public import TauCeti.NumberTheory.Padics.MahlerBasis.Basic
 public import TauCeti.Topology.ContinuousMap.Polynomial
 public import Mathlib.Combinatorics.Enumerative.Stirling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial functions in Mahler coordinates
 
-The Mahler coefficient of `x ↦ x ^ k` at index `n` is `n! S(k,n)`, where `S` is the
+The Mahler coefficient of $`x \mapsto x^k` at index $`n` is $`n! \, S(k,n)`, where $`S` is the
 Stirling number of the second kind. Consequently polynomial functions have finite Mahler
 expansions, and their continuous sup norm can be computed as a finite maximum of explicit
 linear combinations of their monomial coefficients. This maximum need not be the monomial
 Gauss norm.
 
-The monomial formula also holds for `x ↦ x ^ k • a` with values in any complete ultrametric
-module with contractive `ℤ_p` action, including torsion modules. No division by factorials is
-used. We use Mathlib's `Nat.pow_eq_sum_stirlingSecond_mul_descFactorial` for the change from
-powers to descending factorials, and `PadicInt.mahlerEquiv` for the coefficient isometry.
+The monomial formula also holds for $`x \mapsto x^k \cdot a` with values in any complete ultrametric
+module with contractive $`\mathbb{Z}_p` action, including torsion modules. No division by factorials
+is used. We use Mathlib's {name}`Nat.pow_eq_sum_stirlingSecond_mul_descFactorial` for the change
+from powers to descending factorials, and {name}`PadicInt.mahlerEquiv` for the coefficient isometry.
 
-For a normed `ℤ_p`-module `E`, the `E`-valued polynomial functions
-`TauCeti.ContinuousMap.polynomialFunctions ℤ_[p] E` on `ℤ_p`, spanned by the monomials
-`x ↦ xᵏ • a`, have only finitely many nonzero Mahler coefficients. When `E` is moreover a
-`ℚ_p`-vector space the converse holds, since `x ↦ (x choose n) • a` is the polynomial function
-`x ↦ x (x - 1) ⋯ (x - n + 1) • (n!⁻¹ • a)`
-(`TauCeti.PadicInt.mem_polynomialFunctions_iff_eventually_mahlerEquiv_eq_zero`).
+For a normed $`\mathbb{Z}_p`-module $`E`, the $`E`-valued polynomial functions
+$`\operatorname{polynomialFunctions}(\mathbb{Z}_p, E)` on $`\mathbb{Z}_p`, spanned by the monomials
+$`x \mapsto x^k \cdot a`, have only finitely many nonzero Mahler coefficients. When $`E` is moreover
+a $`\mathbb{Q}_p`-vector space the converse holds, since $`x \mapsto \binom{x}{n} \cdot a` is the
+polynomial function $`x \mapsto x (x - 1) \cdots (x - n + 1) \cdot (n!^{-1} \cdot a)`
+({forward}`TauCeti.PadicInt.mem_polynomialFunctions_iff_eventually_mahlerEquiv_eq_zero`).
 -/
 
 public section
@@ -75,7 +78,7 @@ theorem pow_smul_eq_sum_mahlerTerm (k : ℕ) (a : E) :
 variable [IsUltrametricDist E] [CompleteSpace E]
 
 /-- The Mahler coordinates of a module-valued monomial are the Stirling coefficients,
-acting on its value `a`. This includes coordinates beyond the degree, where `S(k,n) = 0`. -/
+acting on its value {lean}`a`. This includes coordinates beyond the degree, where $`S(k,n) = 0`. -/
 @[simp]
 theorem mahlerEquiv_pow_smul_apply (k n : ℕ) (a : E) :
     mahlerEquiv E ((ContinuousMap.id ℤ_[p]) ^ k • ContinuousMap.const ℤ_[p] a) n =
@@ -86,7 +89,7 @@ theorem mahlerEquiv_pow_smul_apply (k n : ℕ) (a : E) :
   · simp [hn]
   · simp [hn, Nat.stirlingSecond_eq_zero_of_lt (by omega : k < n)]
 
-/-- The Mahler coefficient of the scalar monomial `x ^ k` is `n! S(k,n)`. -/
+/-- The Mahler coefficient of the scalar monomial $`x^k` is $`n! \, S(k,n)`. -/
 @[simp]
 theorem mahlerEquiv_id_pow_apply (k n : ℕ) :
     mahlerEquiv ℤ_[p] ((ContinuousMap.id ℤ_[p]) ^ k) n =
@@ -137,7 +140,7 @@ theorem nnnorm_toContinuousMap_eq_sup_stirlingSecond (P : ℤ_[p][X]) :
 
 end Polynomial
 
-/-! ### Polynomial functions in Mahler coordinates -/
+/-! ## Polynomial functions in Mahler coordinates -/
 
 namespace TauCeti.PadicInt
 
@@ -147,8 +150,8 @@ section PolynomialFunctions
 
 variable {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E]
 
-/-- The Mahler term `x ↦ (x choose n) • a` is a polynomial function when `E` is a `ℚ_p`-module:
-it is `x ↦ x (x - 1) ⋯ (x - n + 1) • (n!⁻¹ • a)`. -/
+/-- The Mahler term $`x \mapsto \binom{x}{n} \cdot a` is a polynomial function when {lean}`E` is a
+$`\mathbb{Q}_p`-module: it is $`x \mapsto x (x - 1) \cdots (x - n + 1) \cdot (n!^{-1} \cdot a)`. -/
 theorem mahlerTerm_mem_polynomialFunctions [Module ℚ_[p] E] (a : E) (n : ℕ) :
     mahlerTerm a n ∈ ContinuousMap.polynomialFunctions ℤ_[p] E := by
   have ha : n.factorial • (((n.factorial : ℚ_[p]))⁻¹ • a) = a := by
@@ -182,9 +185,9 @@ theorem eventually_mahlerEquiv_eq_zero_of_mem_polynomialFunctions {f : C(ℤ_[p]
     filter_upwards [hf] with n hn
     simp [hn]
 
-/-- **Polynomial functions in Mahler coordinates.** For a `ℚ_p`-module `E`, a continuous function
-`f : ℤ_p → E` is a polynomial function exactly when only finitely many of its Mahler coefficients
-are nonzero. -/
+/-- *Polynomial functions in Mahler coordinates.* For a $`\mathbb{Q}_p`-module {lean}`E`, a
+continuous function $`f : \mathbb{Z}_p \to E` is a polynomial function exactly when only finitely
+many of its Mahler coefficients are nonzero. -/
 theorem mem_polynomialFunctions_iff_eventually_mahlerEquiv_eq_zero [Module ℚ_[p] E]
     {f : C(ℤ_[p], E)} :
     f ∈ ContinuousMap.polynomialFunctions ℤ_[p] E ↔ ∀ᶠ n in atTop, mahlerEquiv E f n = 0 := by

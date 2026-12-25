@@ -9,52 +9,56 @@ public import Mathlib.FieldTheory.IsRealClosed.Real
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Signature
 public import TauCeti.NumberTheory.LocalField.QuadraticForm.Witt.Basic
 public import TauCeti.NumberTheory.QuadraticForm.Global.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt classes of the localizations of a quadratic form
 
-Let `Q` and `R` be regular quadratic forms over a number field `K`. This file gives invariant
-criteria for the localizations `Q_v` and `R_v` to have the same Witt class, place by place, in
+Let $`Q` and $`R` be regular quadratic forms over a number field $`K`. This file gives invariant
+criteria for the localizations $`Q_v` and $`R_v` to have the same Witt class, place by place, in
 terms of invariants of the global forms.
 
-* At a finite place `v`, the Witt class of a regular form over the nonarchimedean local field
-  `K_v` is determined by its rank modulo two, its signed discriminant `d±` and its Clifford
-  invariant `c` (`TauCeti.wittClass_eq_iff_rank_modEq_and_signedDiscr_eq_and_cliffordInvariant_eq`).
-  The rank of `Q_v` is the rank of `Q`, and both `d±` and `c` commute with scalar extension. So
-  `Q_v` and `R_v` have the same Witt class exactly when the ranks of `Q` and `R` have the same
-  parity and the images in `K_v` of the global invariants `d±(Q), d±(R) ∈ Kˣ/(Kˣ)²` and
-  `c(Q), c(R) ∈ Br(K)` agree.
-* At a real place `w`, the signature `W(ℝ) → ℤ` is an isomorphism, so `Q_w` and `R_w` have the
-  same Witt class exactly when the integer signatures `p_w - q_w` agree.
+* At a finite place $`v`, the Witt class of a regular form over the nonarchimedean local field
+  $`K_v` is determined by its rank modulo two, its signed discriminant $`d\pm` and its Clifford
+  invariant $`c`
+  ({name}`TauCeti.wittClass_eq_iff_rank_modEq_and_signedDiscr_eq_and_cliffordInvariant_eq`). The
+  rank of $`Q_v` is the rank of $`Q`, and both $`d\pm` and $`c` commute with scalar extension. So
+  $`Q_v` and $`R_v` have the same Witt class exactly when the ranks of $`Q` and $`R` have the same
+  parity and the images in $`K_v` of the global invariants $`d\pm(Q), d\pm(R) \in K^x/(K^x)^2` and
+  $`c(Q), c(R) \in \operatorname{Br}(K)` agree.
+* At a real place $`w`, the signature $`W(\mathbb{R}) \to \mathbb{Z}` is an isomorphism, so $`Q_w`
+  and $`R_w` have the same Witt class exactly when the integer signatures $`p_w - q_w` agree.
 
 Unlike the isometry criterion at a finite place
-(`QuadraticForm.equivalent_atFinitePlace_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq`), the
+({name}`QuadraticForm.equivalent_atFinitePlace_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq`), the
 ranks need not be equal: the invariants used here do not change when a hyperbolic plane is
 added. The criteria use the images of the global signed discriminants at every finite place; that
 two forms whose signed discriminants agree at every finite place have the same global signed
 discriminant is the global square theorem.
 
-Complex places are omitted: over `ℂ` the Witt class of a regular form is determined by its rank
-modulo two, which the finite places already detect.
+Complex places are omitted: over $`\mathbb{C}` the Witt class of a regular form is determined by its
+rank modulo two, which the finite places already detect.
 
 ## Main results
 
-* `QuadraticForm.wittClass_formClass_atFinitePlace_eq_iff`: the localizations at a finite place
-  have the same Witt class exactly when the ranks have the same parity and the signed
-  discriminants and Clifford invariants agree in `K_v`.
-* `QuadraticForm.wittClass_formClass_atRealPlace_eq_iff`: the localizations at a real place have
-  the same Witt class exactly when their signatures agree.
-* `QuadraticForm.locally_wittClass_formClass_eq_iff`: the localizations have the same Witt class
-  at every finite and every real place exactly when the ranks have the same parity, the signed
+* {forward}`QuadraticForm.wittClass_formClass_atFinitePlace_eq_iff`: the localizations at a finite
+  place have the same Witt class exactly when the ranks have the same parity and the signed
+  discriminants and Clifford invariants agree in $`K_v`.
+* {forward}`QuadraticForm.wittClass_formClass_atRealPlace_eq_iff`: the localizations at a real place
+  have the same Witt class exactly when their signatures agree.
+* {forward}`QuadraticForm.locally_wittClass_formClass_eq_iff`: the localizations have the same Witt
+  class at every finite and every real place exactly when the ranks have the same parity, the signed
   discriminants and Clifford invariants agree at every finite place, and the signatures agree at
   every real place.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Graduate Studies in Mathematics 67,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Graduate Studies in Mathematics 67,
   American Mathematical Society (2005), Chapter II, §3, for the signature, and Chapter V, §3, for
   the signed discriminant and the Clifford invariant.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 63:20 for the local
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 63:20 for the local
   classification and §66 for the local invariants of a global form.
 -/
 
@@ -70,8 +74,8 @@ variable {K : Type u} [Field K]
 variable {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 variable {W : Type w} [AddCommGroup W] [Module K W] [FiniteDimensional K W]
 
-/-- **Witt classes at a real place.** The localizations of two regular forms at a real place `w`
-have the same Witt class exactly when their signatures `p_w - q_w` agree. -/
+/-- *Witt classes at a real place.* The localizations of two regular forms at a real place {lean}`w`
+have the same Witt class exactly when their signatures $`p_w - q_w` agree. -/
 theorem wittClass_formClass_atRealPlace_eq_iff (Q : _root_.QuadraticForm K V)
     (hQ : Q.Nondegenerate) (R : _root_.QuadraticForm K W) (hR : R.Nondegenerate)
     (w : {w : InfinitePlace K // w.IsReal}) :
@@ -84,10 +88,10 @@ theorem wittClass_formClass_atRealPlace_eq_iff (Q : _root_.QuadraticForm K V)
 
 variable [NumberField K]
 
-/-- **Witt classes at a finite place.** The localizations of two regular forms `Q` and `R` at a
-finite place `v` have the same Witt class exactly when the ranks of `Q` and `R` have the same
-parity, the images in `K_vˣ/(K_vˣ)²` of their signed discriminants agree, and the images in the
-Brauer group of `K_v` of their Clifford invariants agree. -/
+/-- *Witt classes at a finite place.* The localizations of two regular forms {lean}`Q` and {lean}`R`
+at a finite place {lean}`v` have the same Witt class exactly when the ranks of {lean}`Q` and
+{lean}`R` have the same parity, the images in $`K_v^x/(K_v^x)^2` of their signed discriminants
+agree, and the images in the Brauer group of $`K_v` of their Clifford invariants agree. -/
 theorem wittClass_formClass_atFinitePlace_eq_iff (Q : _root_.QuadraticForm K V)
     (hQ : Q.Nondegenerate) (R : _root_.QuadraticForm K W) (hR : R.Nondegenerate)
     (v : HeightOneSpectrum (𝓞 K)) :
@@ -106,7 +110,7 @@ theorem wittClass_formClass_atFinitePlace_eq_iff (Q : _root_.QuadraticForm K V)
     formClass_atFinitePlace Q hQ, formClass_atFinitePlace R hR]
   simp
 
-/-- **Witt classes at every place.** The localizations of two regular forms over a number field
+/-- *Witt classes at every place.* The localizations of two regular forms over a number field
 have the same Witt class at every finite and every real place exactly when their ranks have the
 same parity, the images of their signed discriminants and of their Clifford invariants agree at
 every finite place, and their signatures agree at every real place. -/

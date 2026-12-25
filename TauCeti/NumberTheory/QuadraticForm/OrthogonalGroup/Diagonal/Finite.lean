@@ -9,49 +9,62 @@ public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.AdelicSpinorNor
 public import TauCeti.FieldTheory.SquareClassGroup.Multiplicative
 public import TauCeti.Topology.Algebra.RestrictedProduct.Diagonal
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational points on the diagonal of the finite adelic orthogonal groups
 
-Let `Q` be a quadratic form on a finite-dimensional rational vector space `V`, and let `U` be
-compatible compact-open reference data (`TauCeti.QuadraticMap.OrthogonalCompactOpens`). Extending
-scalars to `ℚ_p` sends a rational point of `O(V)`, `SO(V)` or `Spin(V)` to a local point at every
-prime, and the integrality conditions recorded in `U` put it in the reference subgroup at almost
-every prime. These local images therefore assemble into diagonal homomorphisms
+Let $`Q` be a quadratic form on a finite-dimensional rational vector space $`V`, and let $`U` be
+compatible compact-open reference data ({name}`TauCeti.QuadraticMap.OrthogonalCompactOpens`).
+Extending scalars to $`\mathbb{Q}_p` sends a rational point of $`O(V)`, $`\operatorname{SO}(V)` or
+$`\operatorname{Spin}(V)` to a local point at every prime, and the integrality conditions recorded
+in $`U` put it in the reference subgroup at almost every prime. These local images therefore
+assemble into diagonal homomorphisms
 
-  `O(V)(ℚ) → O(V)(𝔸_f)`, `SO(V)(ℚ) → SO(V)(𝔸_f)`, `Spin(V)(ℚ) → Spin(V)(𝔸_f)`,
+  $`O(V)(\mathbb{Q}) \to O(V)(\mathbb{A}_f)`,
+  $`\operatorname{SO}(V)(\mathbb{Q}) \to \operatorname{SO}(V)(\mathbb{A}_f)`,
+  $`\operatorname{Spin}(V)(\mathbb{Q}) \to \operatorname{Spin}(V)(\mathbb{A}_f)`,
 
-built with `TauCeti.rationalDiagonal`. For `SO` the integrality comes from that of `O`, through
-`OrthogonalCompactOpens.eventually_specialOrthogonal`, rather than from a further hypothesis.
+built with {name}`TauCeti.rationalDiagonal`. For $`\operatorname{SO}` the integrality comes from
+that of $`O`, through
+{name (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.eventually_specialOrthogonal)}`OrthogonalCompactOpens.eventually_specialOrthogonal`,
+rather than from a further hypothesis.
 
-Each diagonal is injective, since already the extension of scalars to a single `ℚ_p` is. The
-diagonals commute with the componentwise natural maps `Spin(V)(𝔸_f) → SO(V)(𝔸_f) → O(V)(𝔸_f)`
-(the Spin-to-SO map and the SO-to-O inclusion). In particular the two routes from `Spin(V)(ℚ)`
-to `SO(V)(𝔸_f)`, through `Spin(V)(𝔸_f)` or through `SO(V)(ℚ)`, agree, so the image of the
-rational Spin points in adelic `SO` is unambiguous. Finally the finite adelic spinor norm of a
-rational proper isometry is, at every prime, the image of its rational spinor norm in the local
-square classes; so rational proper isometries with trivial spinor norm lie in the adelic spinor
-kernel.
+Each diagonal is injective, since already the extension of scalars to a single $`\mathbb{Q}_p` is.
+The diagonals commute with the componentwise natural maps
+$`\operatorname{Spin}(V)(\mathbb{A}_f) \to \operatorname{SO}(V)(\mathbb{A}_f) \to O(V)(\mathbb{A}_f)`
+(the Spin-to-SO map and the SO-to-O inclusion). In particular the two routes from
+$`\operatorname{Spin}(V)(\mathbb{Q})` to $`\operatorname{SO}(V)(\mathbb{A}_f)`, through
+$`\operatorname{Spin}(V)(\mathbb{A}_f)` or through $`\operatorname{SO}(V)(\mathbb{Q})`, agree, so
+the image of the rational Spin points in adelic $`\operatorname{SO}` is unambiguous. Finally the
+finite adelic spinor norm of a rational proper isometry is, at every prime, the image of its
+rational spinor norm in the local square classes; so rational proper isometries with trivial spinor
+norm lie in the adelic spinor kernel.
 
 ## Main definitions
 
-* `OrthogonalCompactOpens.finiteAdelicOrthogonalDiagonal`,
-  `OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalDiagonal`,
-  `OrthogonalCompactOpens.finiteAdelicSpinDiagonal`: the three diagonal homomorphisms.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicOrthogonalDiagonal)}`OrthogonalCompactOpens.finiteAdelicOrthogonalDiagonal`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalDiagonal)}`OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalDiagonal`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpinDiagonal)}`OrthogonalCompactOpens.finiteAdelicSpinDiagonal`:
+  the three diagonal homomorphisms.
 
 ## Main results
 
-* `OrthogonalCompactOpens.finiteAdelicSpinToSpecialOrthogonal_comp_finiteAdelicSpinDiagonal`:
-  the square from `Spin(V)(ℚ)` to `SO(V)(𝔸_f)` commutes.
-* `finiteAdelicSpecialOrthogonalToOrthogonal_comp_finiteAdelicSpecialOrthogonalDiagonal`, in the
-  namespace `OrthogonalCompactOpens`: the square from `SO(V)(ℚ)` to `O(V)(𝔸_f)` commutes.
-* `OrthogonalCompactOpens.adelicSpinorNorm_finiteAdelicSpecialOrthogonalDiagonal_apply`: the
-  adelic spinor norm of a rational point is the localization of its rational spinor norm.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpinToSpecialOrthogonal_comp_finiteAdelicSpinDiagonal)}`OrthogonalCompactOpens.finiteAdelicSpinToSpecialOrthogonal_comp_finiteAdelicSpinDiagonal`:
+  the square from $`\operatorname{Spin}(V)(\mathbb{Q})` to $`\operatorname{SO}(V)(\mathbb{A}_f)`
+  commutes.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpecialOrthogonalToOrthogonal_comp_finiteAdelicSpecialOrthogonalDiagonal)}`finiteAdelicSpecialOrthogonalToOrthogonal_comp_finiteAdelicSpecialOrthogonalDiagonal`,
+  in the namespace {name}`TauCeti.QuadraticMap.OrthogonalCompactOpens`: the square from
+  $`\operatorname{SO}(V)(\mathbb{Q})` to $`O(V)(\mathbb{A}_f)` commutes.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.adelicSpinorNorm_finiteAdelicSpecialOrthogonalDiagonal_apply)}`OrthogonalCompactOpens.adelicSpinorNorm_finiteAdelicSpecialOrthogonalDiagonal_apply`:
+  the adelic spinor norm of a rational point is the localization of its rational spinor norm.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
-* A. Weil, *Adeles and Algebraic Groups* (1982), Chapter I.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
+* A. Weil, _Adeles and Algebraic Groups_ (1982), Chapter I.
 -/
 
 public section
@@ -70,14 +83,14 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V]
 
 /-! ### The three diagonals -/
 
-/-- The diagonal embedding `O(V)(ℚ) → O(V)(𝔸_f)`, extending the scalars of a rational isometry to
-`ℚ_p` at every prime. -/
+/-- The diagonal embedding $`O(V)(\mathbb{Q}) \to O(V)(\mathbb{A}_f)`, extending the scalars of a
+rational isometry to $`\mathbb{Q}_p` at every prime. -/
 def finiteAdelicOrthogonalDiagonal : orthogonalGroup Q →* U.finiteAdelicOrthogonal :=
   rationalDiagonal (fun p : Nat.Primes ↦ orthogonalGroupBaseChange (A := ℚ_[p]) Q) U.orthogonal
     U.eventually_orthogonal
 
-/-- The `p`-component of the diagonal image of a rational isometry is its extension of scalars
-to `ℚ_p`. -/
+/-- The {lean}`p`-component of the diagonal image of a rational isometry is its extension of scalars
+to $`\mathbb{Q}_p`. -/
 @[simp]
 theorem finiteAdelicOrthogonalDiagonal_apply (g : orthogonalGroup Q) (p : Nat.Primes) :
     U.finiteAdelicOrthogonalDiagonal g p = orthogonalGroupBaseChange (A := ℚ_[p]) Q g :=
@@ -88,14 +101,15 @@ theorem finiteAdelicOrthogonalDiagonal_injective :
     Function.Injective U.finiteAdelicOrthogonalDiagonal :=
   injective_rationalDiagonal _ _ _ ⟨⟨2, Nat.prime_two⟩, orthogonalGroupBaseChange_injective Q⟩
 
-/-- The diagonal embedding `Spin(V)(ℚ) → Spin(V)(𝔸_f)`, extending the scalars of a rational Spin
-element to `ℚ_p` at every prime. -/
+/-- The diagonal embedding
+$`\operatorname{Spin}(V)(\mathbb{Q}) \to \operatorname{Spin}(V)(\mathbb{A}_f)`, extending the
+scalars of a rational Spin element to $`\mathbb{Q}_p` at every prime. -/
 def finiteAdelicSpinDiagonal : spinGroup Q →* U.finiteAdelicSpin :=
   rationalDiagonal (fun p : Nat.Primes ↦ CliffordAlgebra.spinGroupBaseChange (A := ℚ_[p]) Q)
     U.spin U.eventually_spin
 
-/-- The `p`-component of the diagonal image of a rational Spin element is its extension of
-scalars to `ℚ_p`. -/
+/-- The {lean}`p`-component of the diagonal image of a rational Spin element is its extension of
+scalars to $`\mathbb{Q}_p`. -/
 @[simp]
 theorem finiteAdelicSpinDiagonal_apply (x : spinGroup Q) (p : Nat.Primes) :
     U.finiteAdelicSpinDiagonal x p = CliffordAlgebra.spinGroupBaseChange (A := ℚ_[p]) Q x :=
@@ -109,15 +123,16 @@ theorem finiteAdelicSpinDiagonal_injective :
 
 variable [FiniteDimensional ℚ V]
 
-/-- The diagonal embedding `SO(V)(ℚ) → SO(V)(𝔸_f)`. Its integrality at almost every prime is
-derived from that of the orthogonal reference subgroups. -/
+/-- The diagonal embedding
+$`\operatorname{SO}(V)(\mathbb{Q}) \to \operatorname{SO}(V)(\mathbb{A}_f)`. Its integrality at
+almost every prime is derived from that of the orthogonal reference subgroups. -/
 def finiteAdelicSpecialOrthogonalDiagonal :
     specialOrthogonalGroup Q →* U.finiteAdelicSpecialOrthogonal :=
   rationalDiagonal (fun p : Nat.Primes ↦ specialOrthogonalGroupBaseChange (A := ℚ_[p]) Q)
     U.specialOrthogonal U.eventually_specialOrthogonal
 
-/-- The `p`-component of the diagonal image of a rational proper isometry is its extension of
-scalars to `ℚ_p`. -/
+/-- The {lean}`p`-component of the diagonal image of a rational proper isometry is its extension of
+scalars to $`\mathbb{Q}_p`. -/
 @[simp]
 theorem finiteAdelicSpecialOrthogonalDiagonal_apply (g : specialOrthogonalGroup Q)
     (p : Nat.Primes) :
@@ -133,8 +148,10 @@ theorem finiteAdelicSpecialOrthogonalDiagonal_injective :
 
 /-! ### Compatibility with the componentwise natural maps -/
 
-/-- The diagonal commutes with the projections `Spin → SO`: mapping `Spin(V)(ℚ)` to
-`SO(V)(𝔸_f)` through `Spin(V)(𝔸_f)` or through `SO(V)(ℚ)` gives the same homomorphism. -/
+/-- The diagonal commutes with the projections $`\operatorname{Spin} \to \operatorname{SO}`: mapping
+$`\operatorname{Spin}(V)(\mathbb{Q})` to $`\operatorname{SO}(V)(\mathbb{A}_f)` through
+$`\operatorname{Spin}(V)(\mathbb{A}_f)` or through $`\operatorname{SO}(V)(\mathbb{Q})` gives the
+same homomorphism. -/
 theorem finiteAdelicSpinToSpecialOrthogonal_comp_finiteAdelicSpinDiagonal :
     U.finiteAdelicSpinToSpecialOrthogonal.comp U.finiteAdelicSpinDiagonal =
       U.finiteAdelicSpecialOrthogonalDiagonal.comp (CliffordAlgebra.spinToSpecialOrthogonal Q) := by
@@ -143,14 +160,14 @@ theorem finiteAdelicSpinToSpecialOrthogonal_comp_finiteAdelicSpinDiagonal :
     finiteAdelicSpinDiagonal_apply, finiteAdelicSpecialOrthogonalDiagonal_apply,
     CliffordAlgebra.spinToSpecialOrthogonal_baseChange]
 
-/-- Pointwise form of `finiteAdelicSpinToSpecialOrthogonal_comp_finiteAdelicSpinDiagonal`. -/
+/-- Pointwise form of {name}`finiteAdelicSpinToSpecialOrthogonal_comp_finiteAdelicSpinDiagonal`. -/
 @[simp]
 theorem finiteAdelicSpinToSpecialOrthogonal_finiteAdelicSpinDiagonal (x : spinGroup Q) :
     U.finiteAdelicSpinToSpecialOrthogonal (U.finiteAdelicSpinDiagonal x) =
       U.finiteAdelicSpecialOrthogonalDiagonal (CliffordAlgebra.spinToSpecialOrthogonal Q x) :=
   DFunLike.congr_fun U.finiteAdelicSpinToSpecialOrthogonal_comp_finiteAdelicSpinDiagonal x
 
-/-- The diagonal commutes with the inclusions `SO → O`. -/
+/-- The diagonal commutes with the inclusions $`\operatorname{SO} \to O`. -/
 theorem finiteAdelicSpecialOrthogonalToOrthogonal_comp_finiteAdelicSpecialOrthogonalDiagonal :
     U.finiteAdelicSpecialOrthogonalToOrthogonal.comp U.finiteAdelicSpecialOrthogonalDiagonal =
       U.finiteAdelicOrthogonalDiagonal.comp (specialOrthogonalToOrthogonal Q) := by
@@ -160,7 +177,7 @@ theorem finiteAdelicSpecialOrthogonalToOrthogonal_comp_finiteAdelicSpecialOrthog
     specialOrthogonalToOrthogonal_specialOrthogonalGroupBaseChange]
 
 /-- Pointwise form of
-`finiteAdelicSpecialOrthogonalToOrthogonal_comp_finiteAdelicSpecialOrthogonalDiagonal`. -/
+{name}`finiteAdelicSpecialOrthogonalToOrthogonal_comp_finiteAdelicSpecialOrthogonalDiagonal`. -/
 @[simp]
 theorem finiteAdelicSpecialOrthogonalToOrthogonal_finiteAdelicSpecialOrthogonalDiagonal
     (g : specialOrthogonalGroup Q) :
@@ -173,8 +190,8 @@ theorem finiteAdelicSpecialOrthogonalToOrthogonal_finiteAdelicSpecialOrthogonalD
 
 variable (hQ : Q.Nondegenerate)
 
-/-- The `p`-component of the finite adelic spinor norm of a rational proper isometry is the image
-of its rational spinor norm in the local square classes. -/
+/-- The {lean}`p`-component of the finite adelic spinor norm of a rational proper isometry is the
+image of its rational spinor norm in the local square classes. -/
 theorem adelicSpinorNorm_finiteAdelicSpecialOrthogonalDiagonal_apply
     (g : specialOrthogonalGroup Q) (p : Nat.Primes) :
     U.adelicSpinorNorm hQ (U.finiteAdelicSpecialOrthogonalDiagonal g) p =

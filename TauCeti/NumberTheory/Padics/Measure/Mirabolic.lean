@@ -8,36 +8,45 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.Affine.Topology
 public import TauCeti.NumberTheory.Padics.MirabolicPsiModule
 public import TauCeti.NumberTheory.Padics.Measure.PhiPsi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Measures on `ℤ_p` as a `(P(ℤ_p), ψ)`-module
+# Measures on $`\mathbb{Z}_p` as a $`(P(\mathbb{Z}_p), \psi)`-module
 
-The mirabolic group `P(ℤ_p) = ℤ_p ⋊ ℤ_pˣ`, realised as `TauCeti.AffineGroup ℤ_[p]`, acts on
-`ℤ_p` by the affine maps `x ↦ b + a x`, hence on measures on `ℤ_p` by pushforward. Together with
-the operator `ψ` (restriction to `pℤ_p` followed by `p x ↦ x`), this makes the measures on `ℤ_p`
-a `(P(ℤ_p), ψ)`-module: pushing forward along `x ↦ p b + a x` and then applying `ψ` is the same
-as applying `ψ` and then pushing forward along `x ↦ b + a x`. This is the basic example of
-Colmez's construction `M ⊠ ℚ_p`, which for this module plays the role of the measures on `ℚ_p`:
-the Dirac measure at `x ∈ ℚ_p` has coordinates the Dirac measures at `p^n x` (or `0` when
-`p^n x ∉ ℤ_p`), and `P(ℚ_p)` acts on these through its affine action on `ℚ_p`.
+The mirabolic group $`P(\mathbb{Z}_p) = \mathbb{Z}_p \rtimes \mathbb{Z}_p^x`, realised as
+{name}`TauCeti.AffineGroup` of $`\mathbb{Z}_p`, acts on $`\mathbb{Z}_p` by the affine maps
+$`x \mapsto b + a x`, hence on measures on $`\mathbb{Z}_p` by pushforward. Together with the
+operator $`\psi` (restriction to
+$`p\mathbb{Z}_p` followed by $`p x \mapsto x`), this makes the measures on $`\mathbb{Z}_p` a
+$`(P(\mathbb{Z}_p), \psi)`-module: pushing forward along $`x \mapsto p b + a x` and then applying
+$`\psi` is the same as applying $`\psi` and then pushing forward along $`x \mapsto b + a x`. This is
+the basic example of Colmez's construction $`M \boxtimes \mathbb{Q}_p`, which for this module plays
+the role of the measures on $`\mathbb{Q}_p`: the Dirac measure at $`x \in \mathbb{Q}_p` has
+coordinates the Dirac measures at $`p^n x` (or $`0` when $`p^n x \notin \mathbb{Z}_p`), and
+$`P(\mathbb{Q}_p)` acts on these through its affine action on $`\mathbb{Q}_p`.
 
 ## Main definitions
 
-* `AbstractMeasure.affineRep`: the representation of `P(ℤ_p)` on measures by pushforward.
-* `AbstractMeasure.mirabolicPsiModule`: measures on `ℤ_p` as a `(P(ℤ_p), ψ)`-module.
-* `AbstractMeasure.diracQp`: the Dirac measure at a point of `ℚ_p`, as an element of
-  `D(ℤ_p) ⊠ ℚ_p`.
+* {forward}`AbstractMeasure.affineRep`: the representation of $`P(\mathbb{Z}_p)` on measures by
+  pushforward.
+* {forward}`AbstractMeasure.mirabolicPsiModule`: measures on $`\mathbb{Z}_p` as a
+  $`(P(\mathbb{Z}_p), \psi)`-module.
+* {forward}`AbstractMeasure.diracQp`: the Dirac measure at a point of $`\mathbb{Q}_p`, as an element
+  of $`D(\mathbb{Z}_p) \boxtimes \mathbb{Q}_p`.
 
 ## Main results
 
-* `AbstractMeasure.psiMeasure_comp_affineRep`: `ψ ∘ (p b, a) = (b, a) ∘ ψ` on measures.
-* `AbstractMeasure.boxtimesRep_diracQp`: `g ∈ P(ℚ_p)` sends the Dirac measure at `x` to the
-  Dirac measure at `g • x`.
+* {forward}`AbstractMeasure.psiMeasure_comp_affineRep`: $`\psi \circ (p b, a) = (b, a) \circ \psi`
+  on measures.
+* {forward}`AbstractMeasure.boxtimesRep_diracQp`: $`g \in P(\mathbb{Q}_p)` sends the Dirac measure
+  at $`x` to the Dirac measure at $`g \cdot x`.
 
 ## References
 
-* P. Colmez, *Représentations de `GL₂(ℚ_p)` et `(φ, Γ)`-modules*, Astérisque 330 (2010),
-  Introduction §5 and §I.3.3.
+* P. Colmez, _Représentations de $`\operatorname{GL}_2(\mathbb{Q}_p)` et
+  $`(\varphi, \Gamma)`-modules_, Astérisque 330 (2010), Introduction §5 and §I.3.3.
 -/
 
 public noncomputable section
@@ -52,8 +61,8 @@ namespace AbstractMeasure
 variable {R : Type*} [NormedCommRing R]
 
 variable (p R) in
-/-- The representation of `P(ℤ_p)` on measures on `ℤ_p` by pushforward along the affine maps
-`x ↦ b + a x`. -/
+/-- The representation of $`P(\mathbb{Z}_p)` on measures on $`\mathbb{Z}_p` by pushforward along the
+affine maps $`x \mapsto b + a x`. -/
 def affineRep : Representation R (AffineGroup ℤ_[p]) D(ℤ_[p], R) where
   toFun g := map (g.toContinuousMap)
   map_one' := by
@@ -69,12 +78,13 @@ def affineRep : Representation R (AffineGroup ℤ_[p]) D(ℤ_[p], R) where
     ext x
     simp [mul_smul]
 
-/-- `(b, a) ∈ P(ℤ_p)` sends `μ` to its pushforward along `x ↦ b + a x`. -/
+/-- $`(b, a) \in P(\mathbb{Z}_p)` sends {lean}`μ` to its pushforward along $`x \mapsto b + a x`. -/
 theorem affineRep_apply (g : AffineGroup ℤ_[p]) (μ : D(ℤ_[p], R)) :
     affineRep p R g μ = map (g.toContinuousMap) μ :=
   (rfl)
 
-/-- `(b, a) ∈ P(ℤ_p)` sends the Dirac measure at `x` to the Dirac measure at `b + a x`. -/
+/-- $`(b, a) \in P(\mathbb{Z}_p)` sends the Dirac measure at {lean}`x` to the Dirac measure at
+$`b + a x`. -/
 @[simp]
 theorem affineRep_dirac (g : AffineGroup ℤ_[p]) (x : ℤ_[p]) :
     affineRep p R g (dirac R x) = dirac R (g • x) := by
@@ -83,9 +93,9 @@ theorem affineRep_dirac (g : AffineGroup ℤ_[p]) (x : ℤ_[p]) :
 local instance : ContinuousMul C(ℤ_[p], R) :=
   ContinuousMap.instContinuousMulOfLocallyCompactSpace
 
-/-- **`ψ ∘ (p b, a) = (b, a) ∘ ψ` on measures**: restricting the pushforward along
-`x ↦ p b + a x` to `pℤ_p` and transporting by `p x ↦ x` is the pushforward along `x ↦ b + a x`
-of `ψ μ`. -/
+/-- *$`\psi \circ (p b, a) = (b, a) \circ \psi` on measures*: restricting the pushforward along
+$`x \mapsto p b + a x` to $`p\mathbb{Z}_p` and transporting by $`p x \mapsto x` is the pushforward
+along $`x \mapsto b + a x` of $`\psi \mu`. -/
 theorem psiMeasure_comp_affineRep (b : ℤ_[p]) (a : ℤ_[p]ˣ) :
     psiMeasure ∘ₗ affineRep p R ⟨.ofAdd ((p : ℤ_[p]) * b), a⟩ =
       affineRep p R ⟨.ofAdd b, a⟩ ∘ₗ psiMeasure := by
@@ -106,8 +116,8 @@ theorem psiMeasure_comp_affineRep (b : ℤ_[p]) (a : ℤ_[p]ˣ) :
     rw [pMultiplesIndicator_eq_zero hx, pMultiplesIndicator_eq_zero hx', zero_mul, zero_mul]
 
 variable (p R) in
-/-- Measures on `ℤ_p`, with the affine pushforward action of `P(ℤ_p)` and the operator `ψ`, form
-a `(P(ℤ_p), ψ)`-module. -/
+/-- Measures on $`\mathbb{Z}_p`, with the affine pushforward action of $`P(\mathbb{Z}_p)` and the
+operator $`\psi`, form a $`(P(\mathbb{Z}_p), \psi)`-module. -/
 def mirabolicPsiModule : MirabolicPsiModule p R D(ℤ_[p], R) where
   ρ := affineRep p R
   ψ := psiMeasure
@@ -121,11 +131,11 @@ theorem mirabolicPsiModule_ρ : (mirabolicPsiModule p R).ρ = affineRep p R :=
 theorem mirabolicPsiModule_ψ : (mirabolicPsiModule p R).ψ = psiMeasure :=
   (rfl)
 
-/-! ### Dirac measures on `ℚ_p` -/
+/-! ### Dirac measures on $`\mathbb{Q}_p` -/
 
 variable (R) in
-/-- The coordinates of the Dirac measure at `x ∈ ℚ_p`: the `n`-th is the Dirac measure at
-`p^n x` if `p^n x ∈ ℤ_p`, and `0` otherwise. -/
+/-- The coordinates of the Dirac measure at $`x \in \mathbb{Q}_p`: the {lean}`n`-th is the Dirac
+measure at $`p^n x` if $`p^n x \in \mathbb{Z}_p`, and $`0` otherwise. -/
 private def diracSeq (x : ℚ_[p]) (n : ℕ) : D(ℤ_[p], R) :=
   if h : ‖(p : ℚ_[p]) ^ n * x‖ ≤ 1 then dirac R (Padic.lift _ h) else 0
 
@@ -169,23 +179,26 @@ private theorem diracSeq_mem_boxtimesQp (x : ℚ_[p]) :
     · rw [diracSeq_of_not_norm_le_one h1, map_zero]
 
 variable (R) in
-/-- The Dirac measure at `x ∈ ℚ_p`, as an element of `D(ℤ_p) ⊠ ℚ_p`. -/
+/-- The Dirac measure at $`x \in \mathbb{Q}_p`, as an element of
+$`D(\mathbb{Z}_p) \boxtimes \mathbb{Q}_p`. -/
 def diracQp (x : ℚ_[p]) : (mirabolicPsiModule p R).boxtimesQp :=
   ⟨diracSeq R x, diracSeq_mem_boxtimesQp x⟩
 
-/-- If `p^n x ∈ ℤ_p`, the `n`-th coordinate of the Dirac measure at `x ∈ ℚ_p` is the Dirac
-measure at `p^n x ∈ ℤ_p`. -/
+/-- If $`p^n x \in \mathbb{Z}_p`, the {lean}`n`-th coordinate of the Dirac measure at
+$`x \in \mathbb{Q}_p` is the Dirac measure at $`p^n x \in \mathbb{Z}_p`. -/
 theorem coe_diracQp_of_norm_le_one {x : ℚ_[p]} {n : ℕ} (h : ‖(p : ℚ_[p]) ^ n * x‖ ≤ 1) :
     (diracQp R x : ℕ → D(ℤ_[p], R)) n = dirac R (Padic.lift _ h) :=
   diracSeq_of_norm_le_one h
 
-/-- If `p^n x ∉ ℤ_p`, the `n`-th coordinate of the Dirac measure at `x ∈ ℚ_p` vanishes. -/
+/-- If $`p^n x \notin \mathbb{Z}_p`, the {lean}`n`-th coordinate of the Dirac measure at
+$`x \in \mathbb{Q}_p` vanishes. -/
 theorem coe_diracQp_of_not_norm_le_one {x : ℚ_[p]} {n : ℕ} (h : ¬‖(p : ℚ_[p]) ^ n * x‖ ≤ 1) :
     (diracQp R x : ℕ → D(ℤ_[p], R)) n = 0 :=
   diracSeq_of_not_norm_le_one h
 
-/-- **`P(ℚ_p)` acts on Dirac measures through its affine action on `ℚ_p`**: `(a b; 0 1)` sends
-the Dirac measure at `x` to the Dirac measure at `a x + b`. -/
+/-- *$`P(\mathbb{Q}_p)` acts on Dirac measures through its affine action on $`\mathbb{Q}_p`*:
+$`\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}` sends the Dirac measure at {lean}`x` to the Dirac
+measure at $`a x + b`. -/
 theorem boxtimesRep_diracQp (g : AffineGroup ℚ_[p]) (x : ℚ_[p]) :
     (mirabolicPsiModule p R).boxtimesRep g (diracQp R x) = diracQp R (g • x) := by
   refine Subtype.ext (funext fun n ↦ ?_)

@@ -9,33 +9,40 @@ public import Mathlib.NumberTheory.Padics.RingHoms
 import TauCeti.GroupTheory.Index.NSmul
 import TauCeti.GroupTheory.Index.PrimaryComponent
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The index of `n G` in a group containing `ℤ_p` with finite index
+# The index of $`nG` in a group containing $`\mathbb{Z}_p` with finite index
 
-Let `G` be a commutative group with a subgroup `U` of finite index that is isomorphic to the
-additive group of `ℤ_p`. For a natural number `n ≠ 0` the `n`-torsion `G[n]` is finite, `n G` has
-finite index, and
+Let $`G` be a commutative group with a subgroup $`U` of finite index that is isomorphic to the
+additive group of $`\mathbb{Z}_p`. For a natural number $`n \ne 0` the $`n`-torsion $`G[n]` is
+finite, $`nG` has finite index, and
 
-`#(G ⧸ n G) = #G[n] · p ^ v_p(n)`,
+$`\#(G / nG) = \#G[n] \cdot p^{v_p(n)}`,
 
-where `v_p(n) = multiplicity p n` is the `p`-adic valuation of `n`.
+where $`v_p(n) = \operatorname{multiplicity}(p, n)` is the $`p`-adic valuation of $`n`.
 
-The factor `p ^ v_p(n) = #(ℤ_p ⧸ n ℤ_p)` is the inverse of the `p`-adic absolute value `|n|_p`;
-for `n = 2` it is `1` for odd `p` and `2` for `p = 2`. The point is that the ratio
-`#(G ⧸ n G) / #G[n]` does not change on passing to a subgroup of finite index
-(`AddSubgroup.index_range_nsmul_add_card_ker`), and on `ℤ_p` it is `#(ℤ_p ⧸ n ℤ_p) / 1`, because
-`ℤ_p` has no torsion. Only the abstract group structure enters.
+The factor $`p^{v_p(n)} = \#(\mathbb{Z}_p / n\mathbb{Z}_p)` is the inverse of the $`p`-adic absolute
+value $`|n|_p`; for $`n = 2` it is $`1` for odd $`p` and $`2` for $`p = 2`. The point is that the
+ratio $`\#(G / nG) / \#G[n]` does not change on passing to a subgroup of finite index
+({name}`AddSubgroup.index_range_nsmul_add_card_ker`), and on $`\mathbb{Z}_p` it is
+$`\#(\mathbb{Z}_p / n\mathbb{Z}_p) / 1`, because $`\mathbb{Z}_p` has no torsion. Only the abstract
+group structure enters.
 
-For example, the points of an elliptic curve over `ℚ_p` contain a subgroup of finite index
-isomorphic to `ℤ_p`, and the ratio `#(E(ℚ_p) ⧸ 2 E(ℚ_p)) / #E(ℚ_p)[2]` is the local factor at `p`
-of the average size of the `2`-Selmer group of elliptic curves.
+For example, the points of an elliptic curve over $`\mathbb{Q}_p` contain a subgroup of finite index
+isomorphic to $`\mathbb{Z}_p`, and the ratio
+$`\#(E(\mathbb{Q}_p) / 2E(\mathbb{Q}_p)) / \#E(\mathbb{Q}_p)[2]` is the local factor at $`p` of the
+average size of the $`2`-Selmer group of elliptic curves.
 
 ## Main results
 
-* `AddSubgroup.finite_ker_nsmulAddMonoidHom_of_addEquiv_padicInt`: `G[n]` is finite.
-* `AddSubgroup.index_range_nsmul_of_addEquiv_padicInt`: `#(G ⧸ n G) = #G[n] · p ^ v_p(n)`.
-* `AddSubgroup.finiteIndex_range_nsmul_of_addEquiv_padicInt`: `n G` has finite index in `G`.
+* {forward}`AddSubgroup.finite_ker_nsmulAddMonoidHom_of_addEquiv_padicInt`: $`G[n]` is finite.
+* {forward}`AddSubgroup.index_range_nsmul_of_addEquiv_padicInt`:
+  $`\#(G / nG) = \#G[n] \cdot p^{v_p(n)}`.
+* {forward}`AddSubgroup.finiteIndex_range_nsmul_of_addEquiv_padicInt`: $`nG` has finite index in
+  $`G`.
 
 ## References
 
@@ -51,7 +58,7 @@ variable {G : Type*} [AddCommGroup G] (U : AddSubgroup G) {p : ℕ} [Fact p.Prim
   {n : ℕ}
 
 include e in
-/-- Multiplication by `n ≠ 0` is injective on a subgroup isomorphic to `ℤ_p`. -/
+/-- Multiplication by $`n \ne 0` is injective on a subgroup isomorphic to $`\mathbb{Z}_p`. -/
 private theorem injective_nsmul_of_addEquiv_padicInt (hn : n ≠ 0) :
     Function.Injective (fun x : U ↦ n • x) := fun x y h ↦
   e.injective (nsmul_right_injective hn (by simpa [map_nsmul] using congrArg e h))
@@ -59,7 +66,8 @@ private theorem injective_nsmul_of_addEquiv_padicInt (hn : n ≠ 0) :
 variable [U.FiniteIndex]
 
 include e in
-/-- **The `n`-torsion of a group containing `ℤ_p` with finite index is finite** for `n ≠ 0`. -/
+/-- *The {lean}`n`-torsion of a group containing $`\mathbb{Z}_p` with finite index is finite* for
+$`n \ne 0`. -/
 theorem finite_ker_nsmulAddMonoidHom_of_addEquiv_padicInt (hn : n ≠ 0) :
     Finite (nsmulAddMonoidHom (α := G) n).ker := by
   -- `G[n]` lies in the `n`-primary component `G[n^∞]`, which is finite
@@ -69,12 +77,14 @@ theorem finite_ker_nsmulAddMonoidHom_of_addEquiv_padicInt (hn : n ≠ 0) :
   exact Finite.of_injective _ (inclusion_injective hle)
 
 include e in
-/-- **The index of `n G` in a group `G` containing `ℤ_p` with finite index**: for `n ≠ 0`,
+/-- *The index of $`nG` in a group {lean}`G` containing $`\mathbb{Z}_p` with finite index*: for
+$`n \ne 0`,
 
-`#(G ⧸ n G) = #G[n] · p ^ v_p(n)`,
+$`\#(G / nG) = \#G[n] \cdot p^{v_p(n)}`,
 
-where the last factor is the inverse of the `p`-adic absolute value of `n`. For `n = 2` it reads
-`#(G ⧸ 2 G) = #G[2]` for odd `p` and `#(G ⧸ 2 G) = 2 · #G[2]` for `p = 2`. -/
+where the last factor is the inverse of the {lean}`p`-adic absolute value of {lean}`n`. For $`n = 2`
+it reads $`\#(G / 2G) = \#G[2]` for odd {lean}`p` and $`\#(G / 2G) = 2 \cdot \#G[2]` for $`p = 2`.
+-/
 theorem index_range_nsmul_of_addEquiv_padicInt (hn : n ≠ 0) :
     (nsmulAddMonoidHom (α := G) n).range.index =
       Nat.card (nsmulAddMonoidHom (α := G) n).ker * p ^ multiplicity p n := by
@@ -85,7 +95,8 @@ theorem index_range_nsmul_of_addEquiv_padicInt (hn : n ≠ 0) :
   exact h
 
 include e in
-/-- **`n G` has finite index** in a group `G` containing `ℤ_p` with finite index, for `n ≠ 0`. -/
+/-- *$`nG` has finite index* in a group {lean}`G` containing $`\mathbb{Z}_p` with finite index, for
+$`n \ne 0`. -/
 theorem finiteIndex_range_nsmul_of_addEquiv_padicInt (hn : n ≠ 0) :
     (nsmulAddMonoidHom (α := G) n).range.FiniteIndex := by
   have := finite_ker_nsmulAddMonoidHom_of_addEquiv_padicInt U e hn

@@ -14,41 +14,47 @@ import Mathlib.RingTheory.Localization.Integral
 import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.NumberTheory.Padics.Polynomial
 import TauCeti.RingTheory.Polynomial.Factors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Monic `ℓ`-adic polynomials are determined by the norms of root products
+# Monic $`\mathcal{l}`-adic polynomials are determined by the norms of root products
 
-Let `ℓ` be a prime and let `P, Q ∈ ℚ_ℓ[X]` be monic polynomials which split in a normed extension
-field `L` of `ℚ_ℓ` (for instance `PadicAlgCl ℓ`), with roots `aᵢ` and `bⱼ` in `L` counted with
-multiplicity. If `|∏ᵢ F(aᵢ)| = |∏ⱼ F(bⱼ)|` for every integral test polynomial `F ∈ ℤ[X]`, then
-`P = Q`. This is the step which identifies the characteristic polynomial of an endomorphism of an
-abelian variety with that of its action on the `ℓ`-adic Tate module: there the two sides of the
-hypothesis are the `ℓ`-adic absolute values of the degree of `F(α)` and of the determinant of
-`F(α)` on the Tate module.
+Let $`\mathcal{l}` be a prime and let $`P, Q \in \mathbb{Q}_{\mathcal{l}}[X]` be monic polynomials
+which split in a normed extension field $`L` of $`\mathbb{Q}_{\mathcal{l}}` (for instance
+$`\operatorname{PadicAlgCl}(\mathcal{l})`), with roots $`a_i` and $`b_j` in $`L` counted with
+multiplicity. If $`\left|\prod_i F(a_i)\right| = \left|\prod_j F(b_j)\right|` for every integral
+test polynomial $`F \in \mathbb{Z}[X]`, then $`P = Q`. This is the step which identifies the
+characteristic polynomial of an endomorphism of an abelian variety with that of its action on the
+$`\mathcal{l}`-adic Tate module: there the two sides of the hypothesis are the $`\mathcal{l}`-adic
+absolute values of the degree of $`F(\alpha)` and of the determinant of $`F(\alpha)` on the Tate
+module.
 
-The test polynomials extend from `ℤ[X]` to every `G ∈ ℚ_ℓ[X]`
-(`Polynomial.norm_prod_aroots_aeval_eq_of_forall_int`): the constant test `ℓ` shows that `P` and
-`Q` have equally many roots, so the identity is invariant under scaling `G` by a nonzero
-`b ∈ ℤ_ℓ`. For suitable `b` the polynomial `b G` has coefficients in `ℤ_ℓ`, so it is a
-coefficientwise limit of integral polynomials
-(`Polynomial.exists_seq_int_tendsto_aeval_map_coe`). Then for a monic irreducible `f` and large
-`k` the test polynomial `f + ℓᵏ` has values of norm `ℓ⁻ᵏ` at the roots of `f` and unchanged norms
-elsewhere, so comparing `k` with `k + 1` shows that `P` and `Q` have equally many roots at which
-`f` vanishes. By
-`Polynomial.Monic.eq_of_forall_card_filter_aroots_eq` this determines the multiplicity of every
-irreducible factor. The argument uses the Galois orbits of the roots, the root sets of the
+The test polynomials extend from $`\mathbb{Z}[X]` to every $`G \in \mathbb{Q}_{\mathcal{l}}[X]`
+({forward}`Polynomial.norm_prod_aroots_aeval_eq_of_forall_int`): the constant test $`\mathcal{l}`
+shows that $`P` and $`Q` have equally many roots, so the identity is invariant under scaling $`G` by
+a nonzero $`b \in \mathbb{Z}_{\mathcal{l}}`. For suitable $`b` the polynomial $`b G` has
+coefficients in $`\mathbb{Z}_{\mathcal{l}}`, so it is a coefficientwise limit of integral
+polynomials ({name}`Polynomial.exists_seq_int_tendsto_aeval_map_coe`). Then for a monic irreducible
+$`f` and large $`k` the test polynomial $`f + \mathcal{l}^k` has values of norm $`\mathcal{l}^{-k}`
+at the roots of $`f` and unchanged norms elsewhere, so comparing $`k` with $`k + 1` shows that $`P`
+and $`Q` have equally many roots at which $`f` vanishes. By
+{name}`Polynomial.Monic.eq_of_forall_card_filter_aroots_eq` this determines the multiplicity of
+every irreducible factor. The argument uses the Galois orbits of the roots, the root sets of the
 irreducible factors, rather than the rationality of individual roots.
 
 ## Main results
 
-* `Polynomial.norm_prod_aroots_aeval_eq_of_forall_int`: equal norms of root products for every
-  integral test polynomial give equal norms for every `ℓ`-adic test polynomial.
-* `Polynomial.Monic.eq_of_forall_norm_prod_aroots_aeval_eq`: monic polynomials over `ℚ_ℓ` which
-  split in `L` and have equal norms of root products for every integral test polynomial are equal.
+* {forward}`Polynomial.norm_prod_aroots_aeval_eq_of_forall_int`: equal norms of root products for
+  every integral test polynomial give equal norms for every $`\mathcal{l}`-adic test polynomial.
+* {forward}`Polynomial.Monic.eq_of_forall_norm_prod_aroots_aeval_eq`: monic polynomials over
+  $`\mathbb{Q}_{\mathcal{l}}` which split in $`L` and have equal norms of root products for every
+  integral test polynomial are equal.
 
 ## References
 
-* J. S. Milne, *Abelian varieties*, version 2.0, 2008, Lemma 10.21.
+* J. S. Milne, _Abelian varieties_, version 2.0, 2008, Lemma 10.21.
 -/
 
 public section
@@ -61,9 +67,10 @@ section Padic
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {L : Type*} [NormedField L] [NormedAlgebra ℚ_[ℓ] L]
 
-/-- **Extension to `ℓ`-adic test polynomials.** Suppose that the roots `aᵢ` of `P` and `bⱼ` of `Q`
-in a normed extension field `L` of `ℚ_ℓ` satisfy `|∏ᵢ F(aᵢ)| = |∏ⱼ F(bⱼ)|` for every
-`F ∈ ℤ[X]`. Then the same holds for every `G ∈ ℚ_ℓ[X]`. -/
+/-- *Extension to {lean}`ℓ`-adic test polynomials.* Suppose that the roots $`a_i` of {lean}`P` and
+$`b_j` of {lean}`Q` in a normed extension field {lean}`L` of $`\mathbb{Q}_{\mathcal{l}}` satisfy
+$`\left|\prod_i F(a_i)\right| = \left|\prod_j F(b_j)\right|` for every $`F \in \mathbb{Z}[X]`. Then
+the same holds for every $`G \in \mathbb{Q}_{\mathcal{l}}[X]`. -/
 theorem norm_prod_aroots_aeval_eq_of_forall_int {P Q : ℚ_[ℓ][X]}
     (h : ∀ F : ℤ[X], ‖((P.aroots L).map fun a ↦ aeval a F).prod‖ =
       ‖((Q.aroots L).map fun a ↦ aeval a F).prod‖) (G : ℚ_[ℓ][X]) :
@@ -100,8 +107,9 @@ theorem norm_prod_aroots_aeval_eq_of_forall_int {P Q : ℚ_[ℓ][X]}
   rw [hcard] at this
   exact mul_left_cancel₀ (pow_pos (norm_pos_iff.2 hc) _).ne' this
 
-/-- For `k` large, so that `ℓ⁻ᵏ < |f(a)|` whenever `f(a) ≠ 0`, the value of `f + ℓᵏ` at `a` has
-norm `ℓ⁻ᵏ` if `f(a) = 0` and `|f(a)|` otherwise. -/
+/-- For {lean}`k` large, so that $`\mathcal{l}^{-k} < |f(a)|` whenever $`f(a) \ne 0`, the value of
+$`f + \mathcal{l}^k` at {lean}`a` has norm $`\mathcal{l}^{-k}` if $`f(a) = 0` and $`|f(a)|`
+otherwise. -/
 private lemma norm_aeval_add_C_pow [DecidableEq L] {f : ℚ_[ℓ][X]} {a : L} {k : ℕ}
     (hk : aeval a f ≠ 0 → ‖(ℓ : ℚ_[ℓ])‖ ^ k < ‖aeval a f‖) :
     ‖aeval a (f + C ((ℓ : ℚ_[ℓ]) ^ k))‖ =
@@ -114,9 +122,9 @@ private lemma norm_aeval_add_C_pow [DecidableEq L] {f : ℚ_[ℓ][X]} {a : L} {k
     rw [sub_add_cancel_left, norm_neg, norm_algebraMap', norm_pow]
     exact hk h0
 
-/-- For `k` large, the product over a multiset `A` of the norms of the values of `f + ℓᵏ` is
-`ℓ^{-k c}` times the product of the nonzero `|f(a)|`, where `c` is the number of points of `A` at
-which `f` vanishes. -/
+/-- For {lean}`k` large, the product over a multiset {lean}`A` of the norms of the values of
+$`f + \mathcal{l}^k` is $`\mathcal{l}^{-k c}` times the product of the nonzero $`|f(a)|`, where $`c`
+is the number of points of {lean}`A` at which {lean}`f` vanishes. -/
 private lemma prod_norm_aeval_add_C_pow [DecidableEq L] (A : Multiset L) {f : ℚ_[ℓ][X]} {k : ℕ}
     (hk : ∀ a ∈ A, aeval a f ≠ 0 → ‖(ℓ : ℚ_[ℓ])‖ ^ k < ‖aeval a f‖) :
     ‖(A.map fun a ↦ aeval a (f + C ((ℓ : ℚ_[ℓ]) ^ k))).prod‖ =
@@ -133,10 +141,12 @@ private lemma prod_norm_aeval_add_C_pow [DecidableEq L] (A : Multiset L) {f : �
   · -- Away from the zeros of `f` every factor is `|f(a)|`.
     exact congrArg _ (Multiset.map_congr rfl fun a ha ↦ ite_eq_right (Multiset.mem_filter.1 ha).2)
 
-/-- **Milne, Lemma 10.21.** Let `P` and `Q` be monic polynomials over `ℚ_ℓ` which split in a
-normed extension field `L` of `ℚ_ℓ`, with roots `aᵢ` and `bⱼ` in `L` counted with
-multiplicity. If `|∏ᵢ F(aᵢ)| = |∏ⱼ F(bⱼ)|` for every integral test polynomial `F ∈ ℤ[X]`, then
-`P = Q`. -/
+/-- *Milne, Lemma 10.21.* Let {lean}`P` and {lean}`Q` be monic polynomials over
+$`\mathbb{Q}_{\mathcal{l}}` which split in a normed extension field {lean}`L` of
+$`\mathbb{Q}_{\mathcal{l}}`, with roots $`a_i` and $`b_j` in {lean}`L` counted with multiplicity. If
+$`\left|\prod_i F(a_i)\right| = \left|\prod_j F(b_j)\right|` for every integral test polynomial
+$`F \in \mathbb{Z}[X]`, then $`P = Q`.
+-/
 theorem Monic.eq_of_forall_norm_prod_aroots_aeval_eq {P Q : ℚ_[ℓ][X]} (hP : P.Monic)
     (hQ : Q.Monic)
     (hPs : (P.map (algebraMap ℚ_[ℓ] L)).Splits) (hQs : (Q.map (algebraMap ℚ_[ℓ] L)).Splits)

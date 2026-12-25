@@ -24,11 +24,12 @@ $`X + X^{p^2} + X^{p^4} + \cdots` in prime characteristic $`p`. Each term is ind
 smaller of two Frobenius indices and their odd difference. This is the monomial
 expansion used for the exponent of a CM theta function at an inert prime.
 
-The expansion generalizes `New.primePowerSeries_even_pow` and
-`New.hasSum_primePowerSeries_odd_mul_even` in
+The expansion generalizes the source's lemma on even powers of the prime power series
+(New.primePowerSeries\_even\_pow) and the source's summation lemma for the prime power series at
+odd-times-even exponents (New.hasSum\_primePowerSeries\_odd\_mul\_even) in
 [grh/src/Lib/General/Algebra/SeriesCongruences.lean][SeriesCongruences] of
 [lsernau/grh-lean][reference] (Apache 2.0, Copyright 2026 Anthropic, PBC). These are used by
-`New.CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert` in
+[New.CMLattice.exists\_eq\_exponentSeries\_dvd\_sub\_tsum\_of\_inert][Exponent-624] in
 [grh/src/New/Derivatives/FormalGroup/Exponent.lean][Exponent]. We use Mathlib's coefficientwise
 summation and binomial identity in prime characteristic and Tau Ceti's
 {forward_lean (ns := TauCeti)}`oddGapEquiv` and
@@ -38,6 +39,7 @@ summation and binomial identity in prime characteristic and Tau Ceti's
 
 [SeriesCongruences]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/SeriesCongruences.lean
 [Exponent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean
+[Exponent-624]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean#L624
 -/
 
 public section

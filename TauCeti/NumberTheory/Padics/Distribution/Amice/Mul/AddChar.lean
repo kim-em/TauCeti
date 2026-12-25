@@ -8,43 +8,46 @@ module
 public import TauCeti.NumberTheory.Padics.Distribution.Amice.AddChar
 public import TauCeti.NumberTheory.Padics.Distribution.Mul.AddChar
 import TauCeti.NumberTheory.Padics.AddChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Amice transform of a character twist
 
-Let `K` be a complete ultrametric normed `ℚ_p`-algebra and field, `t ∈ K` with `‖t‖ < 1`, and
-`χ_t(x) = (1 + t) ^ x`. Twisting a locally analytic distribution `μ` on `ℤ_p` by `χ_t`
-(`TauCeti.LocallyAnalyticDistribution.mulAddChar`) substitutes `(1 + t)(1 + T) - 1` into its
-Amice transform:
+Let $`K` be a complete ultrametric normed $`\mathbb{Q}_p`-algebra and field, $`t \in K` with
+$`\|t\| < 1`, and $`\chi_t(x) = (1 + t)^x`. Twisting a locally analytic distribution $`\mu` on
+$`\mathbb{Z}_p` by $`\chi_t` ({name}`TauCeti.LocallyAnalyticDistribution.mulAddChar`) substitutes
+$`(1 + t)(1 + T) - 1` into its Amice transform:
 
-`A_{χ_t μ}(T) = A_μ((1 + t)(1 + T) - 1)`.
+$`A_{\chi_t \mu}(T) = A_{\mu}((1 + t)(1 + T) - 1)`.
 
-The substituted series has constant term `t`, which need not vanish, so this is not a formal
+The substituted series has constant term $`t`, which need not vanish, so this is not a formal
 substitution of power series. It holds in two forms.
 
-* Coefficientwise, as a convergent series: since
-  `((1 + t)(1 + T) - 1) ^ m = (t + (1 + t) T) ^ m` has coefficient
-  `(m choose n) (1 + t) ^ n t ^ (m - n)` at `Tⁿ`, the `n`-th moment of `χ_t μ` is
-  `∑ₘ bₘ (m choose n) (1 + t) ^ n t ^ (m - n)`, where `bₘ` are the moments of `μ`
-  (`hasSum_coeff_amiceTransform_mulAddChar`). Indeed `μ` takes on every locally analytic function
-  the value `∑ₘ bₘ aₘ`, where `aₘ` are its Mahler coefficients, and those of
-  `x ↦ (x choose n) (1 + t) ^ x` are `(m choose n) (1 + t) ^ n t ^ (m - n)`
-  (`PadicInt.mahlerEquiv_eq_choose_smul_of_coe_eq_mahler_smul`).
-* By evaluation on the open unit disc: for `‖w‖ < 1`, the value of `A_{χ_t μ}` at `w` is that of
-  `A_μ` at `(1 + t)(1 + w) - 1`, again a point of the open unit disc
-  (`evalAt_amiceTransform_mulAddChar`). Both values are integrals of characters, and
-  `χ_t χ_w = χ_{(1 + t)(1 + w) - 1}`.
+* Coefficientwise, as a convergent series: since $`((1 + t)(1 + T) - 1)^m = (t + (1 + t) T)^m` has
+  coefficient $`\binom{m}{n} (1 + t)^n t^{m - n}` at $`T^n`, the $`n`-th moment of $`\chi_t \mu` is
+  $`\sum_m b_m \binom{m}{n} (1 + t)^n t^{m - n}`, where $`b_m` are the moments of $`\mu`
+  ({forward (full := TauCeti.LocallyAnalyticDistribution.hasSum_coeff_amiceTransform_mulAddChar)}`hasSum_coeff_amiceTransform_mulAddChar`).
+  Indeed $`\mu` takes on every locally analytic function the value $`\sum_m b_m a_m`, where $`a_m`
+  are its Mahler coefficients, and those of $`x \mapsto \binom{x}{n} (1 + t)^x` are
+  $`\binom{m}{n} (1 + t)^n t^{m - n}`
+  ({name}`PadicInt.mahlerEquiv_eq_choose_smul_of_coe_eq_mahler_smul`).
+* By evaluation on the open unit disc: for $`\|w\| < 1`, the value of $`A_{\chi_t \mu}` at $`w` is
+  that of $`A_{\mu}` at $`(1 + t)(1 + w) - 1`, again a point of the open unit disc
+  ({forward (full := TauCeti.LocallyAnalyticDistribution.evalAt_amiceTransform_mulAddChar)}`evalAt_amiceTransform_mulAddChar`).
+  Both values are integrals of characters, and $`\chi_t \chi_w = \chi_{(1 + t)(1 + w) - 1}`.
 
 ## Main results
 
-* `TauCeti.LocallyAnalyticDistribution.hasSum_coeff_amiceTransform_mulAddChar`: the moments of
-  `χ_t μ` as convergent series in those of `μ`.
-* `TauCeti.LocallyAnalyticDistribution.evalAt_amiceTransform_mulAddChar`:
-  `A_{χ_t μ}(w) = A_μ((1 + t)(1 + w) - 1)` for `‖w‖ < 1`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.hasSum_coeff_amiceTransform_mulAddChar`: the moments
+  of $`\chi_t \mu` as convergent series in those of $`\mu`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.evalAt_amiceTransform_mulAddChar`:
+  $`A_{\chi_t \mu}(w) = A_{\mu}((1 + t)(1 + w) - 1)` for $`\|w\| < 1`.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §II.4.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §II.4.
 -/
 
 public section
@@ -62,9 +65,10 @@ open AnalyticStage LocallyAnalytic
 variable {K : Type*} [NontriviallyNormedField K] [Algebra ℤ_[p] K] [IsBoundedSMul ℤ_[p] K]
   [Module ℚ_[p] K] [IsBoundedSMul ℚ_[p] K] [IsUltrametricDist K] [CompleteSpace K]
 
-/-- **The moments of a character twist.** For `‖t‖ < 1`, the `n`-th moment of `χ_t μ` is the
-convergent series `∑ₘ bₘ (m choose n) (1 + t) ^ n t ^ (m - n)` in the moments `bₘ` of `μ`: the
-coefficient of `Tⁿ` in `A_μ((1 + t)(1 + T) - 1) = ∑ₘ bₘ (t + (1 + t) T) ^ m`. -/
+/-- *The moments of a character twist.* For $`\|t\| < 1`, the {lean}`n`-th moment of $`\chi_t \mu`
+is the convergent series $`\sum_m b_m \binom{m}{n} (1 + t)^n t^{m - n}` in the moments $`b_m` of
+{lean}`μ`: the coefficient of $`T^n` in $`A_\mu((1 + t)(1 + T) - 1) = \sum_m b_m (t + (1 + t) T)^m`.
+-/
 theorem hasSum_coeff_amiceTransform_mulAddChar {t : K} (ht : ‖t‖ < 1)
     (μ : LocallyAnalyticDistribution p K) (n : ℕ) :
     HasSum (fun m ↦ (amiceTransform μ).coeff m * m.choose n • ((1 + t) ^ n * t ^ (m - n)))
@@ -76,9 +80,9 @@ theorem hasSum_coeff_amiceTransform_mulAddChar {t : K} (ht : ‖t‖ < 1)
   rw [LocallyAnalytic.eval_mulAddChar, eval_mahlerTerm, PadicInt.mahlerTerm_apply,
     mul_smul_comm, mul_one]
 
-/-- **The Amice transform of a character twist, on the open unit disc.** For `‖t‖, ‖w‖ < 1`, the
-Amice transform of `χ_t μ` takes at `w` the value of the Amice transform of `μ` at
-`(1 + t)(1 + w) - 1`. -/
+/-- *The Amice transform of a character twist, on the open unit disc.* For $`\|t\|, \|w\| < 1`, the
+Amice transform of $`\chi_t \mu` takes at {lean}`w` the value of the Amice transform of {lean}`μ` at
+$`(1 + t)(1 + w) - 1`. -/
 theorem evalAt_amiceTransform_mulAddChar {t : K} (ht : ‖t‖ < 1)
     (μ : LocallyAnalyticDistribution p K) {w : K} (hw : ‖w‖ < 1) :
     (amiceTransform (mulAddChar t ht μ)).evalAt w =

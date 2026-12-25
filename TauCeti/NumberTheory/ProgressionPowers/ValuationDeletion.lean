@@ -8,20 +8,23 @@ module
 public import TauCeti.NumberTheory.ProgressionPowers.SignedFactorization
 import Mathlib.Algebra.BigOperators.Associated
 import TauCeti.Data.Nat.Factorial.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal-valuation deletion in a primitive progression
 
-Let `A i` be positive divisors of the absolute terms of a primitive progression of length
-`k`, supported on primes strictly below `k`. From any set of indices `J`, remove for each
-prime occurring in these coefficients the first index where its valuation is maximal.
-The remaining set `valuationDeletion A J k` loses at most one index per prime below `k`,
-and its coefficient product divides `(k - 1)!`.
+Let $`A(i)` be positive divisors of the absolute terms of a primitive progression of length $`k`,
+supported on primes strictly below $`k`. From any set of indices $`J`, remove for each prime
+occurring in these coefficients the first index where its valuation is maximal. The remaining set
+{forward_lean (ns := TauCeti.ProgressionPowers.IsSignedFactorization)}`valuationDeletion A J k`
+loses at most one index per prime below $`k`, and its coefficient product divides $`(k - 1)!`.
 
-For each prime `p`, the removed index `j` can be different. The full `p`-part of each
-surviving coefficient `A i` divides both terms at `i` and `j`, so it divides the distance
-between these indices. The product of all distances to `j`, excluding `j` itself, is
-`j! (k - 1 - j)!` by `Nat.prod_erase_abs_natCast_sub`.
+For each prime $`p`, the removed index $`j` can be different. The full $`p`-part of each
+surviving coefficient $`A(i)` divides both terms at $`i` and $`j`, so it divides the distance
+between these indices. The product of all distances to $`j`, excluding $`j` itself, is
+$`j!\,(k - 1 - j)!` by {name}`Nat.prod_erase_abs_natCast_sub`.
 
 This bounds the product of the small-prime coefficients in a signed factorization, and also
 applies to powerfree coefficients in products of consecutive integers.
@@ -31,7 +34,7 @@ applies to powerfree coefficients in products of consecutive integers.
 * M. A. Bennett and S. Siksek, *A conjecture of Erdős, supersingular primes and short
   character sums*, Ann. of Math. (2) 191 (2020), proof of Proposition 9.1, p. 384,
   and A. Granville's addendum, §12.
-* P. Erdős and J. L. Selfridge, *The product of consecutive integers is never a power*,
+* P. Erdős and J. L. Selfridge, _The product of consecutive integers is never a power_,
   Illinois J. Math. 19 (1975), Lemma 2.
 -/
 
@@ -41,8 +44,8 @@ namespace TauCeti.ProgressionPowers
 
 open Finset
 
-/-- The least index in `J` maximizing the `p`-adic valuation of `A i`, or zero for empty
-`J`. Zero coefficients participate with the default valuation of `padicValNat`. -/
+/-- The least index in {lean}`J` maximizing the {lean}`p`-adic valuation of $`A(i)`, or zero for
+empty {lean}`J`. Zero coefficients participate with the default valuation of {name}`padicValNat`. -/
 def leastMaxValuationIndex (A : ℕ → ℕ) (J : Finset ℕ) (p : ℕ) : ℕ :=
   if hJ : J.Nonempty then
     (J.filter fun i ↦ ∀ j ∈ J, padicValNat p (A j) ≤ padicValNat p (A i)).min' (by
@@ -76,7 +79,7 @@ theorem isLeast_leastMaxValuationIndex (hJ : J.Nonempty) :
 theorem leastMaxValuationIndex_mem (hJ : J.Nonempty) : leastMaxValuationIndex A J p ∈ J :=
   (isLeast_leastMaxValuationIndex hJ).1.1
 
-/-- The valuation at the selected index dominates every valuation on `J`. -/
+/-- The valuation at the selected index dominates every valuation on {lean}`J`. -/
 theorem padicValNat_le_padicValNat_leastMaxValuationIndex (hi : i ∈ J) :
     padicValNat p (A i) ≤ padicValNat p (A (leastMaxValuationIndex A J p)) :=
   (isLeast_leastMaxValuationIndex ⟨i, hi⟩).1.2 i hi
@@ -92,8 +95,8 @@ theorem leastMaxValuationIndex_le_of_le (hi : i ∈ J)
     leastMaxValuationIndex A {i} p = i :=
   mem_singleton.mp (leastMaxValuationIndex_mem (singleton_nonempty i))
 
-/-- Indices left after deleting, for every prime below `k` dividing some coefficient on `J`,
-the least index where that prime's valuation is maximal. -/
+/-- Indices left after deleting, for every prime below {lean}`k` dividing some coefficient on
+{lean}`J`, the least index where that prime's valuation is maximal. -/
 def valuationDeletion (A : ℕ → ℕ) (J : Finset ℕ) (k : ℕ) : Finset ℕ :=
   J \ (k.primesBelow.filter fun p ↦ ∃ j ∈ J, p ∣ A j).image (leastMaxValuationIndex A J)
 
@@ -114,7 +117,7 @@ theorem valuationDeletion_subset : valuationDeletion A J k ⊆ J :=
     valuationDeletion A ∅ k = ∅ :=
   subset_empty.mp valuationDeletion_subset
 
-/-- No index is deleted when all the coefficients on `J` are one. -/
+/-- No index is deleted when all the coefficients on {lean}`J` are one. -/
 theorem valuationDeletion_eq_self_of_eq_one (hA : ∀ i ∈ J, A i = 1) :
     valuationDeletion A J k = J := by
   refine Subset.antisymm valuationDeletion_subset fun i hi ↦ mem_valuationDeletion.mpr ⟨hi, ?_⟩
@@ -131,7 +134,7 @@ theorem le_card_valuationDeletion :
 
 variable {n d : ℤ}
 
-/-- The power of `p` contributed by a coefficient divides the distance to the chosen
+/-- The power of {lean}`p` contributed by a coefficient divides the distance to the chosen
 maximizer. This step works for composite bases as well. -/
 theorem pow_multiplicity_dvd_dist_leastMaxValuationIndex (h : n.gcd d = 1)
     (hd : ∀ i ∈ J, A i ∣ (n.progressionTerm d i).natAbs) (hi : i ∈ J) :
@@ -146,9 +149,9 @@ theorem pow_multiplicity_dvd_dist_leastMaxValuationIndex (h : n.gcd d = 1)
   exact (Int.dvd_gcd (Int.ofNat_dvd_left.mpr hdj) (Int.ofNat_dvd_left.mpr hdi)).trans
     (Int.gcd_progressionTerm_dvd_dist h j i)
 
-/-- **Maximal-valuation deletion.** For smooth divisors of terms of a primitive progression,
+/-- *Maximal-valuation deletion.* For smooth divisors of terms of a primitive progression,
 the product remaining after deletion divides the factorial of the length minus one.
-Only coefficients at indices in `J` are constrained. -/
+Only coefficients at indices in {lean}`J` are constrained. -/
 theorem prod_valuationDeletion_dvd_factorial (h : n.gcd d = 1) (hJ : J ⊆ range k)
     (hs : ∀ i ∈ J, A i ∈ k.smoothNumbers)
     (hd : ∀ i ∈ J, A i ∣ (n.progressionTerm d i).natAbs) :
@@ -199,7 +202,7 @@ theorem exists_subset_card_eq_prod_dvd_factorial (h : n.gcd d = 1) (hJ : J ⊆ r
     (prod_dvd_prod_of_subset _ _ _ hS).trans (prod_valuationDeletion_dvd_factorial h hJ hs hd)⟩
 
 /-- In a signed factorization of a primitive progression, one can retain exactly
-`#T - #k.primesBelow` indices in `T` with coefficient product dividing `(k - 1)!`. -/
+{lean}`#T - #k.primesBelow` indices in {lean}`T` with coefficient product dividing $`(k - 1)!`. -/
 theorem IsSignedFactorization.exists_subset_card_eq_prod_dvd_factorial
     {ℓ : ℕ} {B : Fin k → ℕ} {z : Fin k → ℤ} (hf : IsSignedFactorization n d k ℓ B z)
     (h : n.gcd d = 1) (T : Finset (Fin k)) :

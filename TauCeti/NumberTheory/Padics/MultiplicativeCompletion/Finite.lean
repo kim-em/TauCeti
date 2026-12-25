@@ -10,44 +10,49 @@ public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Basic
 import Mathlib.NumberTheory.Padics.ProperSpace
 import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite generation of the p-adic completion of units
 
-For a prime `p` and a field `L`, the completed multiplicative module
-`A(L) = lim_m Lˣ/(Lˣ)^(p^m)` is a finitely generated `ℤ_p`-module as soon as `Lˣ/(Lˣ)^p` is
-finite. In particular, for a nonarchimedean local field `L` in which `p ≠ 0`, such as a finite
-extension of `ℚ_p`, the module `A(L)` is finitely generated over `ℤ_p`, and hence over the group
-algebra `ℤ_p[Gal(L/K)]` for any field `K` below `L`. This is the finiteness hypothesis under which
-the integral cancellation theorems for `ℤ_p[G]`-modules apply to `A(L)`.
+For a prime $`p` and a field $`L`, the completed multiplicative module
+$`A(L) = \lim_m L^x/(L^x)^{p^m}` is a finitely generated $`\mathbb{Z}_p`-module as soon as
+$`L^x/(L^x)^p` is finite. In particular, for a nonarchimedean local field $`L` in which $`p \ne 0`,
+such as a finite extension of $`\mathbb{Q}_p`, the module $`A(L)` is finitely generated over
+$`\mathbb{Z}_p`, and hence over the group algebra $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]` for any
+field $`K` below $`L`. This is the finiteness hypothesis under which the integral cancellation
+theorems for $`\mathbb{Z}_p[G]`-modules apply to $`A(L)`.
 
 ## Implementation notes
 
-The generators are the classes in `A(L)` of representatives of `Lˣ/(Lˣ)^p`. Every unit is, in
-`A(L)`, a `ℤ_p`-combination of them plus a `p^m`-multiple, so every element of `A(L)` is matched
-at each level `m` by some combination. Since the level-`m` coordinate of a combination depends on
-the coefficients only modulo `p^m`, the coefficient vectors matching a given element at level `m`
-form a decreasing sequence of nonempty closed subsets of the compact space of coefficient vectors,
-and a vector in their intersection represents the element exactly.
+The generators are the classes in $`A(L)` of representatives of $`L^x/(L^x)^p`. Every unit is, in
+$`A(L)`, a $`\mathbb{Z}_p`-combination of them plus a $`p^m`-multiple, so every element of $`A(L)`
+is matched at each level $`m` by some combination. Since the level-$`m` coordinate of a combination
+depends on the coefficients only modulo $`p^m`, the coefficient vectors matching a given element at
+level $`m` form a decreasing sequence of nonempty closed subsets of the compact space of coefficient
+vectors, and a vector in their intersection represents the element exactly.
 
 ## Main results
 
-* `TauCeti.module_finite_padicCompletionUnits_of_finiteIndex`: `A(L)` is a finitely generated
-  `ℤ_p`-module when `(Lˣ)^p` has finite index in `Lˣ`.
-* `TauCeti.span_range_padicCompletionUnitsOf_eq_top`: under the same hypothesis, the classes of
-  the units of `L` span `A(L)` over `ℤ_p`.
-* `TauCeti.exists_eq_padicCompletionUnitsOf_add_pow_smul`: under the same hypothesis, every
-  element of `A(L)` is the class of a unit plus a `p ^ m`-multiple, for every `m`.
-* `TauCeti.module_finite_padicCompletionUnits_padicInt`: `A(L)` is a finitely generated
-  `ℤ_p`-module for a nonarchimedean local field `L` with `(p : L) ≠ 0`.
-* `TauCeti.module_finite_padicCompletionUnits_monoidAlgebra_of_finiteIndex`: `A(L)` is a
-  finitely generated `ℤ_p[Gal(L/K)]`-module when `(Lˣ)^p` has finite index in `Lˣ`.
-* `TauCeti.padicCompletionUnits_module_finite`: for a nonarchimedean local field `L` with
-  `(p : L) ≠ 0`, `A(L)` is a finitely generated `ℤ_p[Gal(L/K)]`-module.
+* {forward}`TauCeti.module_finite_padicCompletionUnits_of_finiteIndex`: $`A(L)` is a finitely
+  generated $`\mathbb{Z}_p`-module when $`(L^x)^p` has finite index in $`L^x`.
+* {forward}`TauCeti.span_range_padicCompletionUnitsOf_eq_top`: under the same hypothesis, the
+  classes of the units of $`L` span $`A(L)` over $`\mathbb{Z}_p`.
+* {forward}`TauCeti.exists_eq_padicCompletionUnitsOf_add_pow_smul`: under the same hypothesis, every
+  element of $`A(L)` is the class of a unit plus a $`p^m`-multiple, for every $`m`.
+* {forward}`TauCeti.module_finite_padicCompletionUnits_padicInt`: $`A(L)` is a finitely generated
+  $`\mathbb{Z}_p`-module for a nonarchimedean local field $`L` with $`(p : L) \ne 0`.
+* {forward}`TauCeti.module_finite_padicCompletionUnits_monoidAlgebra_of_finiteIndex`: $`A(L)` is a
+  finitely generated $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-module when $`(L^x)^p` has finite
+  index in $`L^x`.
+* {forward}`TauCeti.padicCompletionUnits_module_finite`: for a nonarchimedean local field $`L` with
+  $`(p : L) \ne 0`, $`A(L)` is a finitely generated $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-module.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, §VII.4.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, §VII.4.
 -/
 
 public section
@@ -56,8 +61,8 @@ namespace TauCeti
 
 variable (p : ℕ) [Fact p.Prime] (L : Type*) [Field L]
 
-/-- Modulo `p ^ m`-multiples, the class in `A(L)` of every unit is a `ℤ_p`-combination of the
-classes of representatives of `Lˣ/(Lˣ)^p`. -/
+/-- Modulo $`p^m`-multiples, the class in $`A(L)` of every unit is a $`\mathbb{Z}_p`-combination of
+the classes of representatives of $`L^x/(L^x)^p`. -/
 private theorem exists_mem_span_add_pow_smul (m : ℕ) (u : Lˣ) :
     ∃ y ∈ Submodule.span ℤ_[p] (Set.range fun c : Lˣ ⧸ (powMonoidHom p : Lˣ →* Lˣ).range ↦
         Additive.ofMul (padicCompletionUnitsOf p L c.out)),
@@ -85,8 +90,8 @@ private theorem exists_mem_span_add_pow_smul (m : ℕ) (u : Lˣ) :
     rw [hw, hwz, hprod]
     module
 
-/-- The level-`m` coordinate of a `ℤ_p`-combination of a finite family in `A(L)` is a locally
-constant function of the coefficients: it only depends on them modulo `p ^ m`. -/
+/-- The level-{lean}`m` coordinate of a $`\mathbb{Z}_p`-combination of a finite family in $`A(L)` is
+a locally constant function of the coefficients: it only depends on them modulo $`p^m`. -/
 private theorem isLocallyConstant_linearCombination_apply {ι : Type*} [Fintype ι]
     (x : ι → Additive ↑(padicCompletionUnits p L)) (m : ℕ) :
     IsLocallyConstant fun c : ι → ℤ_[p] ↦ (Fintype.linearCombination ℤ_[p] x c).toMul.val m := by
@@ -106,8 +111,8 @@ private theorem isLocallyConstant_linearCombination_apply {ι : Type*} [Fintype 
   rw [hc'd, map_add, map_smul]
   exact padicCompletionUnits_add_pow_smul_apply p L m _ _
 
-/-- If `Lˣ/(Lˣ)^p` is finite, every element of `A(L)` is a `ℤ_p`-combination of the classes of
-representatives of `Lˣ/(Lˣ)^p`. -/
+/-- If $`L^x/(L^x)^p` is finite, every element of $`A(L)` is a $`\mathbb{Z}_p`-combination of the
+classes of representatives of $`L^x/(L^x)^p`. -/
 private theorem surjective_linearCombination_padicCompletionUnitsOf_out
     [Fintype (Lˣ ⧸ (powMonoidHom p : Lˣ →* Lˣ).range)] :
     Function.Surjective (Fintype.linearCombination ℤ_[p]
@@ -143,17 +148,17 @@ private theorem surjective_linearCombination_padicCompletionUnitsOf_out
   refine ⟨c, Additive.toMul.injective (Subtype.ext (funext fun m ↦ ?_))⟩
   exact Set.mem_iInter.1 hc m
 
-/-- **Finite generation of `A(L)`.** If the subgroup `(Lˣ)^p` of `p`-th powers has finite index
-in `Lˣ`, then the `p`-adic completion `A(L) = lim_m Lˣ/(Lˣ)^(p^m)` is a finitely generated
-`ℤ_p`-module. -/
+/-- *Finite generation of $`A(L)`.* If the subgroup $`(L^x)^p` of {lean}`p`-th powers has finite
+index in $`L^x`, then the {lean}`p`-adic completion $`A(L) = \lim_m L^x/(L^x)^{p^m}` is a finitely
+generated $`\mathbb{Z}_p`-module. -/
 theorem module_finite_padicCompletionUnits_of_finiteIndex
     [(powMonoidHom p : Lˣ →* Lˣ).range.FiniteIndex] :
     Module.Finite ℤ_[p] (Additive ↑(padicCompletionUnits p L)) :=
   let _ : Fintype (Lˣ ⧸ (powMonoidHom p : Lˣ →* Lˣ).range) := Fintype.ofFinite _
   .of_surjective _ (surjective_linearCombination_padicCompletionUnitsOf_out p L)
 
-/-- If `(Lˣ)^p` has finite index in `Lˣ`, the classes of the units of `L` span `A(L)` as a
-`ℤ_p`-module. -/
+/-- If $`(L^x)^p` has finite index in $`L^x`, the classes of the units of {lean}`L` span $`A(L)` as
+a $`\mathbb{Z}_p`-module. -/
 theorem span_range_padicCompletionUnitsOf_eq_top
     [(powMonoidHom p : Lˣ →* Lˣ).range.FiniteIndex] :
     Submodule.span ℤ_[p] (Set.range fun u : Lˣ ↦ Additive.ofMul (padicCompletionUnitsOf p L u)) =
@@ -163,8 +168,8 @@ theorem span_range_padicCompletionUnitsOf_eq_top
     (surjective_linearCombination_padicCompletionUnitsOf_out p L), Fintype.range_linearCombination]
   exact Submodule.span_mono (Set.range_subset_iff.2 fun c ↦ ⟨c.out, rfl⟩)
 
-/-- If `(Lˣ)^p` has finite index in `Lˣ`, then for every `m` each element of `A(L)` is the class of
-a unit of `L` plus a `p ^ m`-multiple. -/
+/-- If $`(L^x)^p` has finite index in $`L^x`, then for every {lean}`m` each element of $`A(L)` is
+the class of a unit of {lean}`L` plus a $`p^m`-multiple. -/
 theorem exists_eq_padicCompletionUnitsOf_add_pow_smul
     [(powMonoidHom p : Lˣ →* Lˣ).range.FiniteIndex] (m : ℕ)
     (x : Additive ↑(padicCompletionUnits p L)) :
@@ -192,8 +197,8 @@ theorem exists_eq_padicCompletionUnitsOf_add_pow_smul
     rw [map_pow, ofMul_pow, ← padicCompletionUnits_natCast_smul, ha]
     module
 
-/-- When `(Lˣ)^p` has finite index, `A(L)` is finite over the group algebra of any field
-automorphism group `Gal(L/K)`. -/
+/-- When $`(L^x)^p` has finite index, $`A(L)` is finite over the group algebra of any field
+automorphism group $`\operatorname{Gal}(L/K)`. -/
 theorem module_finite_padicCompletionUnits_monoidAlgebra_of_finiteIndex
     [(powMonoidHom p : Lˣ →* Lˣ).range.FiniteIndex] (K : Type*) [Field K] [Algebra K L] :
     Module.Finite (MonoidAlgebra ℤ_[p] (L ≃ₐ[K] L)) (Additive ↑(padicCompletionUnits p L)) :=
@@ -204,16 +209,18 @@ section LocalField
 
 variable [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
 
-/-- For a nonarchimedean local field `L` in which `p ≠ 0`, for instance a finite extension of
-`ℚ_p`, the completed multiplicative module `A(L)` is a finitely generated `ℤ_p`-module. -/
+/-- For a nonarchimedean local field {lean}`L` in which $`p \ne 0`, for instance a finite extension
+of $`\mathbb{Q}_p`, the completed multiplicative module $`A(L)` is a finitely generated
+$`\mathbb{Z}_p`-module. -/
 theorem module_finite_padicCompletionUnits_padicInt (hpL : (p : L) ≠ 0) :
     Module.Finite ℤ_[p] (Additive ↑(padicCompletionUnits p L)) :=
   have := finiteIndex_range_powMonoidHom hpL
   module_finite_padicCompletionUnits_of_finiteIndex p L
 
-/-- **`A(L)` is a finitely generated `ℤ_p[Gal(L/K)]`-module.** For a nonarchimedean local field
-`L` in which `p ≠ 0` and any field `K` below `L`, the completed multiplicative module `A(L)` is
-finitely generated over the integral group algebra `ℤ_p[Gal(L/K)]`. -/
+/-- *$`A(L)` is a finitely generated $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-module.* For a
+nonarchimedean local field {lean}`L` in which $`p \ne 0` and any field {lean}`K` below {lean}`L`,
+the completed multiplicative module $`A(L)` is finitely generated over the integral group algebra
+$`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`. -/
 theorem padicCompletionUnits_module_finite (hpL : (p : L) ≠ 0) (K : Type*) [Field K]
     [Algebra K L] :
     Module.Finite (MonoidAlgebra ℤ_[p] (L ≃ₐ[K] L)) (Additive ↑(padicCompletionUnits p L)) :=

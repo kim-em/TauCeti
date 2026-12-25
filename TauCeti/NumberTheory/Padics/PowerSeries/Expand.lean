@@ -9,20 +9,23 @@ public import Mathlib.NumberTheory.Padics.RingHoms
 public import Mathlib.RingTheory.PowerSeries.Expand
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.RingTheory.PowerSeries.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Expanding a rational power series congruent to `1` modulo `p`
+# Expanding a rational power series congruent to $`1` modulo $`p`
 
-Let `S` be a rational power series with a `p`-integral lift `T ∈ ℤ_[p]⟦X⟧` reducing to `1`
-modulo `p`. Then `S(X ^ p)` lifts to `T(X ^ p)`, which also reduces to `1`, so every coefficient
-of `S(X ^ p) - S` is divisible by `p`. This is the divisibility behind the Fricke image of the
-level-`p` form `V₁ f - p ^ k · V_p f` attached to a level-one form `f` congruent to `1`
-(`TauCeti/NumberTheory/ModularForms/LevelOne/FrickeCongruence.lean`).
+Let $`S` be a rational power series with a $`p`-integral lift $`T \in \mathbb{Z}_p[[X]]` reducing to
+$`1` modulo $`p`. Then $`S(X^p)` lifts to $`T(X^p)`, which also reduces to $`1`, so every
+coefficient of $`S(X^p) - S` is divisible by $`p`. This is the divisibility behind the Fricke image
+of the level-$`p` form $`V_1 f - p^k \cdot V_p f` attached to a level-one form $`f` congruent to
+$`1` ({module -checked}`TauCeti.NumberTheory.ModularForms.LevelOne.FrickeCongruence`).
 
 ## Main results
 
-* `PowerSeries.norm_coeff_C_zpow_mul_expand_sub_le`: every coefficient of
-  `p ^ j · (S(X ^ p) - S)` has `p`-adic norm at most `p ^ (-(j + 1))`.
+* {forward}`PowerSeries.norm_coeff_C_zpow_mul_expand_sub_le`: every coefficient of
+  $`p^j \cdot (S(X^p) - S)` has $`p`-adic norm at most $`p^{-(j + 1)}`.
 -/
 
 public section
@@ -31,9 +34,9 @@ namespace PowerSeries
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- If the rational power series `S` has a `p`-integral lift `T` reducing to `1`, every
-coefficient of `p ^ j · (S(X ^ p) - S)` has `p`-adic norm at most `p ^ (-(j + 1))`: the difference
-`S(X ^ p) - S` lifts to `T(X ^ p) - T`, which reduces to `1 - 1 = 0`. -/
+/-- If the rational power series {lean}`S` has a {lean}`p`-integral lift {lean}`T` reducing to $`1`,
+every coefficient of $`p^j \cdot (S(X^p) - S)` has {lean}`p`-adic norm at most $`p^{-(j + 1)}`: the
+difference $`S(X^p) - S` lifts to $`T(X^p) - T`, which reduces to $`1 - 1 = 0`. -/
 theorem norm_coeff_C_zpow_mul_expand_sub_le {S : ℚ⟦X⟧} {T : ℤ_[p]⟦X⟧}
     (hT : S.map (Rat.castHom ℚ_[p]) = T.map (algebraMap ℤ_[p] ℚ_[p]))
     (h1 : T.map PadicInt.toZMod = 1) (j : ℤ) (n : ℕ) :

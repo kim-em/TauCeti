@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.Integral.Compac
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalBasis
 import TauCeti.NumberTheory.Padics.RatCast
 
+set_option doc.verso true
+
 /-!
 # Eventual integrality of compatible orthogonal reference families
 
@@ -24,7 +26,7 @@ This supplies the integrality bound used to isolate rational diagonal points in 
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §43 and §101.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §43 and §101.
 -/
 
 public section

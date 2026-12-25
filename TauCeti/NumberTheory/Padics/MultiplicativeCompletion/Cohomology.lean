@@ -10,40 +10,44 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.GroupCohom
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.NumberTheory.ClassFieldTheory.Local.CohomologicalDimension.Strict
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Sylow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The low-degree cohomology of `A(L)`
+# The low-degree cohomology of $`A(L)`
 
-Let `L/K` be a finite Galois extension of `p`-adic fields with group `G = Gal(L/K)`, and let
-`A(L) = lim_m Lˣ/(Lˣ)^(p^m)` be the `p`-adic completion of `Lˣ`, a `ℤ_p`-representation of `G`.
-Through local reciprocity (`TauCeti.padicCompletionUnitsEquivAbelianizationProP`), `A(L)` is the
-class module `V^ab(p)` of `G_K ⧸ V ≃ G`, where `V = G_L`, equivariantly
-(`TauCeti.padicCompletionUnitsEquivAbelianizationProP_smul`). As `scd_p G_K = 2` (NSW (7.2.5)),
-NSW (3.6.4) computes the low-degree cohomology of the class module, and this file reads it on
-`A(L)`:
+Let $`L/K` be a finite Galois extension of $`p`-adic fields with group
+$`G = \operatorname{Gal}(L/K)`, and let $`A(L) = \lim_m L^x/(L^x)^{p^m}` be the $`p`-adic completion
+of $`L^x`, a $`\mathbb{Z}_p`-representation of $`G`. Through local reciprocity
+({name}`TauCeti.padicCompletionUnitsEquivAbelianizationProP`), $`A(L)` is the class module
+$`V^{\mathrm{ab}}(p)` of $`G_K / V \simeq G`, where $`V = G_L`, equivariantly
+({name}`TauCeti.padicCompletionUnitsEquivAbelianizationProP_smul`). As
+$`\operatorname{scd}_p G_K = 2` (NSW (7.2.5)), NSW (3.6.4) computes the low-degree cohomology of the
+class module, and this file reads it on $`A(L)`:
 
-* for every subgroup `S` of `G`, `H¹(S, A(L)) = 0` and `H²(S, A(L))` is cyclic of order the
-  `p`-part of `#S`; in particular `H²(S, A(L))` has order `#S` when `S` is a `p`-group;
-* `H²(G, A(L))` is cyclic of order the `p`-part of `#G`, and one class generates after
+* for every subgroup $`S` of $`G`, $`H^1(S, A(L)) = 0` and $`H^2(S, A(L))` is cyclic of order the
+  $`p`-part of $`\#S`; in particular $`H^2(S, A(L))` has order $`\#S` when $`S` is a $`p`-group;
+* $`H^2(G, A(L))` is cyclic of order the $`p`-part of $`\#G`, and one class generates after
   restriction to every subgroup.
 
-These are the inputs of Tate's theorem for `A(L)` on the `p`-subgroups of `G`.
+These are the inputs of Tate's theorem for $`A(L)` on the $`p`-subgroups of $`G`.
 
 ## Main statements
 
-* `TauCeti.isZero_groupCohomology_one_res_padicCompletionUnits`: `H¹(S, A(L)) = 0`.
-* `TauCeti.exists_zmultiples_eq_top_groupCohomology_two_res_padicCompletionUnits`: `H²(S, A(L))`
-  is cyclic of order `p ^ v_p(#S)`.
-* `TauCeti.exists_zmultiples_eq_top_restriction_groupCohomology_two_padicCompletionUnits`:
+* {forward}`TauCeti.isZero_groupCohomology_one_res_padicCompletionUnits`: $`H^1(S, A(L)) = 0`.
+* {forward}`TauCeti.exists_zmultiples_eq_top_groupCohomology_two_res_padicCompletionUnits`:
+  $`H^2(S, A(L))` is cyclic of order $`p^{v_p(\#S)}`.
+* {forward}`TauCeti.exists_zmultiples_eq_top_restriction_groupCohomology_two_padicCompletionUnits`:
   one class restricts to a generator on every subgroup.
-* `TauCeti.natCard_groupCohomology_two_res_padicCompletionUnits`: `#H²(S, A(L)) = #S` for a
-  `p`-subgroup `S`.
-* `TauCeti.exists_zmultiples_eq_top_groupCohomology_two_padicCompletionUnits`: `H²(G, A(L))` is
-  cyclic of order `p ^ v_p(#G)`.
+* {forward}`TauCeti.natCard_groupCohomology_two_res_padicCompletionUnits`: $`\#H^2(S, A(L)) = \#S`
+  for a $`p`-subgroup $`S`.
+* {forward}`TauCeti.exists_zmultiples_eq_top_groupCohomology_two_padicCompletionUnits`:
+  $`H^2(G, A(L))` is cyclic of order $`p^{v_p(\#G)}`.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.6.4) and
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.6.4) and
   (7.2.5).
 -/
 
@@ -60,13 +64,14 @@ section ClassModule
 variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L] [CharZero L]
 
-/-- Local reciprocity for `A(L)`, as an additive isomorphism from the class module `V^ab(p)`. -/
+/-- Local reciprocity for $`A(L)`, as an additive isomorphism from the class module
+$`V^{\mathrm{ab}}(p)`. -/
 private noncomputable def classModuleAddEquiv (ι : L →ₐ[K] SeparableClosure K) :
     Additive (abelianizationProP p (AbsoluteGaloisGroup K) (galoisSubgroup K L ι).toSubgroup) ≃+
       Rep.of (padicCompletionUnitsRepresentation p L K) :=
   (padicCompletionUnitsEquivAbelianizationProP p K L ι).symm.toMulEquiv.toAdditive
 
-/-- `classModuleAddEquiv` is the inverse of local reciprocity, read additively. -/
+/-- {name}`classModuleAddEquiv` is the inverse of local reciprocity, read additively. -/
 private theorem classModuleAddEquiv_apply (ι : L →ₐ[K] SeparableClosure K)
     (m : Additive (abelianizationProP p (AbsoluteGaloisGroup K)
       (galoisSubgroup K L ι).toSubgroup)) :
@@ -76,8 +81,9 @@ private theorem classModuleAddEquiv_apply (ι : L →ₐ[K] SeparableClosure K)
 
 variable [IsGalois K L] [Algebra ℚ_[p] K] [Algebra ℚ_[p] L] [IsScalarTower ℚ_[p] K L]
   [Module.Finite ℚ_[p] L] [ValuativeExtension ℚ_[p] L] in
-/-- `classModuleAddEquiv` intertwines the action of `G_K ⧸ V` on `V^ab(p)` with the action of
-`Gal(L/K)` on `A(L)`, along `G_K ⧸ V ≃ Gal(L/K)`. -/
+/-- {name}`classModuleAddEquiv` intertwines the action of $`G_K / V` on $`V^{\mathrm{ab}}(p)` with
+the action of $`\operatorname{Gal}(L/K)` on $`A(L)`, along
+$`G_K / V \simeq \operatorname{Gal}(L/K)`. -/
 private theorem classModuleAddEquiv_smul (ι : L →ₐ[K] SeparableClosure K)
     (q : AbsoluteGaloisGroup K ⧸ (galoisSubgroup K L ι).toSubgroup)
     (m : Additive (abelianizationProP p (AbsoluteGaloisGroup K)
@@ -100,10 +106,11 @@ section BaseField
 variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [CharZero K]
 
-/-- The low-degree cohomology of a representation `B` of a group `H`, matched with `V^ab(p)` on
-`W.map (mk' V) ≤ G_K ⧸ V` for an open `W ⊇ V` compatibly with the actions, read off from the class
-module of `G_K` (NSW (3.6.4)): `H¹(H, B) = 0`, and `H²(H, B)` is cyclic of order the `p`-part of
-`#H`. -/
+/-- The low-degree cohomology of a representation {lean}`B` of a group {lean}`H`, matched with
+$`V^{\mathrm{ab}}(p)` on the image $`W / V \le G_K / V` of $`W` under the quotient map
+{name}`QuotientGroup.mk'` for an open $`W \supseteq V` compatibly with the actions, read off from
+the class module of $`G_K` (NSW (3.6.4)): $`H^1(H, B) = 0`, and $`H^2(H, B)` is cyclic of order the
+{lean}`p`-part of $`\#H`. -/
 private theorem groupCohomology_of_le {V W : Subgroup (AbsoluteGaloisGroup K)} [V.Normal]
     (hV : IsOpen (V : Set (AbsoluteGaloisGroup K))) (hVW : V ≤ W) {H : Type} [Group H]
     {B : Rep ℤ_[p] H} (φ : W.map (QuotientGroup.mk' V) ≃* H)
@@ -172,8 +179,8 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] [IsGalois K L]
   [Module.Finite ℚ_[p] L] [ValuativeExtension ℚ_[p] L]
   [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- Both statements on a subgroup `S`, through the pair `V ◁ W` with `W` the preimage of `S` in
-`G_K`. -/
+/-- Both statements on a subgroup {lean}`S`, through the pair $`V \trianglelefteq W` with $`W` the
+preimage of {lean}`S` in $`G_K`. -/
 private theorem groupCohomology_res_padicCompletionUnits (S : Subgroup (L ≃ₐ[K] L)) :
     Subsingleton (groupCohomology
         (Rep.res S.subtype (Rep.of (padicCompletionUnitsRepresentation p L K))) 1) ∧
@@ -201,17 +208,18 @@ private theorem groupCohomology_res_padicCompletionUnits (S : Subgroup (L ≃ₐ
     (((MulEquiv.subgroupCongr hmap).trans (e.subgroupMap T)).trans (MulEquiv.subgroupCongr hTS))
     (classModuleAddEquiv p K L ι) fun t m ↦ classModuleAddEquiv_smul p K L ι t m
 
-/-- **`H¹` of `A(L)` vanishes on every subgroup** (NSW (3.6.4), read through local reciprocity):
-`H¹(S, A(L)) = 0` for every subgroup `S` of `Gal(L/K)`. -/
+/-- *$`H^1` of $`A(L)` vanishes on every subgroup* (NSW (3.6.4), read through local reciprocity):
+$`H^1(S, A(L)) = 0` for every subgroup {lean}`S` of $`\operatorname{Gal}(L/K)`. -/
 theorem isZero_groupCohomology_one_res_padicCompletionUnits (S : Subgroup (L ≃ₐ[K] L)) :
     IsZero (groupCohomology
       (Rep.res S.subtype (Rep.of (padicCompletionUnitsRepresentation p L K))) 1) :=
   have := (groupCohomology_res_padicCompletionUnits p K L S).1
   ModuleCat.isZero_of_subsingleton _
 
-/-- **`H²` of `A(L)` on a subgroup is cyclic of order the `p`-part of the subgroup** (NSW (3.6.4),
-read through local reciprocity): for every subgroup `S` of `Gal(L/K)`, some class `u` generates
-`H²(S, A(L))`, and this group has order `p ^ v_p(#S)`. -/
+/-- *$`H^2` of $`A(L)` on a subgroup is cyclic of order the {lean}`p`-part of the subgroup* (NSW
+(3.6.4), read through local reciprocity): for every subgroup {lean}`S` of
+$`\operatorname{Gal}(L/K)`, some class $`u` generates $`H^2(S, A(L))`, and this group has order
+$`p^{v_p(\#S)}`. -/
 theorem exists_zmultiples_eq_top_groupCohomology_two_res_padicCompletionUnits
     (S : Subgroup (L ≃ₐ[K] L)) :
     ∃ u : groupCohomology
@@ -222,7 +230,7 @@ theorem exists_zmultiples_eq_top_groupCohomology_two_res_padicCompletionUnits
           p ^ padicValNat p (Nat.card S) := by
   exact (groupCohomology_res_padicCompletionUnits p K L S).2
 
-/-- **One class of `A(L)` generates after every restriction** (NSW (3.6.4)). Unlike choosing
+/-- *One class of $`A(L)` generates after every restriction* (NSW (3.6.4)). Unlike choosing
 separate generators for the subgroups, this supplies the compatible class required by the
 Tate splitting-module construction. The class is transported from the class module through
 local reciprocity. -/
@@ -241,8 +249,9 @@ theorem exists_zmultiples_eq_top_restriction_groupCohomology_two_padicCompletion
     (quotientGaloisSubgroupEquiv K L ι).toMulEquiv (classModuleAddEquiv p K L ι)
     (classModuleAddEquiv_smul p K L ι)
 
-/-- **`H²` of `A(L)` on a `p`-subgroup has the order of the subgroup** (NSW (3.6.4), read through
-local reciprocity): `#H²(S, A(L)) = #S` for every `p`-subgroup `S` of `Gal(L/K)`. -/
+/-- *$`H^2` of $`A(L)` on a {lean}`p`-subgroup has the order of the subgroup* (NSW (3.6.4), read
+through local reciprocity): $`\#H^2(S, A(L)) = \#S` for every {lean}`p`-subgroup {lean}`S` of
+$`\operatorname{Gal}(L/K)`. -/
 theorem natCard_groupCohomology_two_res_padicCompletionUnits
     (S : Subgroup (L ≃ₐ[K] L)) (hS : IsPGroup p S) :
     Nat.card (groupCohomology
@@ -255,10 +264,11 @@ theorem natCard_groupCohomology_two_res_padicCompletionUnits
   obtain ⟨n, hn⟩ := IsPGroup.iff_card.mp hS
   rw [hcard, hn, Nat.padicValNat_def, Nat.multiplicity_prime_pow]
 
-/-- **`H²(Gal(L/K), A(L))` is cyclic of order the `p`-part of `[L : K]`** (NSW (3.6.4), read
-through local reciprocity): some class `u` generates `H²(Gal(L/K), A(L))`, and this group has
-order `p ^ v_p(#Gal(L/K))`. The generator is the image of the class `u_{G_K/V}(p)` of the class
-module. -/
+/-- *$`H^2(\operatorname{Gal}(L/K), A(L))` is cyclic of order the {lean}`p`-part of $`[L : K]`* (NSW
+(3.6.4), read through local reciprocity): some class $`u` generates
+$`H^2(\operatorname{Gal}(L/K), A(L))`, and this group has order
+$`p^{v_p(\#\operatorname{Gal}(L/K))}`. The generator is the image of the class $`u_{G_K/V}(p)` of
+the class module. -/
 theorem exists_zmultiples_eq_top_groupCohomology_two_padicCompletionUnits :
     ∃ u : groupCohomology (Rep.of (padicCompletionUnitsRepresentation p L K)) 2,
       AddSubgroup.zmultiples u = ⊤ ∧

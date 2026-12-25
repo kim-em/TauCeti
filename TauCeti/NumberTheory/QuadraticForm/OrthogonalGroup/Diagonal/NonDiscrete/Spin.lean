@@ -11,13 +11,16 @@ import TauCeti.Topology.Discrete
 import TauCeti.Topology.Algebra.RestrictedProduct.ContinuousRng
 import TauCeti.NumberTheory.Padics.Factorial
 
+set_option doc.verso true
+
 /-!
 # Rational Spin points accumulate in the finite adeles
 
 Factorial powers of a canonical rational Spin transvection lift converge to the identity in the
-finite adelic Spin group. At each prime this follows from the explicit lift `1 + ι w * ι u` and
-continuity in the parameter. All powers are integral on the same cofinite set of primes, so
-coordinatewise convergence takes place in one principal restricted-product stage.
+finite adelic Spin group. At each prime this follows from the explicit lift
+$`1 + \iota(w) \cdot \iota(u)` and continuity in the parameter. All powers are integral on the same
+cofinite set of primes, so coordinatewise convergence takes place in one principal
+restricted-product stage.
 
 For a nondegenerate isotropic rational quadratic space of dimension at least three, these
 powers are nonidentity: their projections are the nonidentity Eichler transvections. Thus the
@@ -26,8 +29,8 @@ adeles holds for Spin as well as for the orthogonal and special orthogonal group
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
-* M. Eichler, *Quadratische Formen und orthogonale Gruppen* (1952).
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
+* M. Eichler, _Quadratische Formen und orthogonale Gruppen_ (1952).
 -/
 
 public section

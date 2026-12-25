@@ -9,18 +9,22 @@ public import TauCeti.Data.Int.SmoothPart
 public import TauCeti.NumberTheory.ProgressionPowers.Basic
 import Mathlib.Basic.Sign.Basic
 
+set_option doc.verso true
+
 /-!
 # Signed factorization of a progression with perfect-power product
 
-For an odd exponent, nonzero terms whose valuations at primes at least the length are divisible
-by the exponent split uniquely as positive smooth coefficients times signed powers. A primitive
-solution with odd prime exponent supplies these hypotheses. The coefficients keep all powers of
-the primes strictly below the length. If the length is prime and divides a term, it divides
-that term's root. The coefficients enter the generalized Fermat equations
-`Aᵢ zᵢ^ℓ + Aₕ zₕ^ℓ = Aⱼ zⱼ^ℓ + Aₘ zₘ^ℓ` obtained from index pairs with equal sums, in particular
-`Aᵢ zᵢ^ℓ - 2 Aⱼ zⱼ^ℓ + Aₕ zₕ^ℓ = 0` from triples of progression terms, and
-`A_{j₁} A_{j₂} (z_{j₁} z_{j₂})^ℓ - A_{i₁} A_{i₂} (z_{i₁} z_{i₂})^ℓ = κ d²` from the outer and
-inner products of an equal-sum quadruple.
+For an odd exponent, nonzero terms whose valuations at primes at least the length are divisible by
+the exponent split uniquely as positive smooth coefficients times signed powers. A primitive
+solution with odd prime exponent supplies these hypotheses. The coefficients keep all powers of the
+primes strictly below the length. If the length is prime and divides a term, it divides that term's
+root. The coefficients enter the generalized Fermat equations
+$`A_i z_i^{\mathcal{l}} + A_h z_h^{\mathcal{l}} = A_j z_j^{\mathcal{l}} + A_m z_m^{\mathcal{l}}`
+obtained from index pairs with equal sums, in particular
+$`A_i z_i^{\mathcal{l}} - 2 A_j z_j^{\mathcal{l}} + A_h z_h^{\mathcal{l}} = 0` from triples of
+progression terms, and
+$`A_{j_1} A_{j_2} (z_{j_1} z_{j_2})^{\mathcal{l}} - A_{i_1} A_{i_2} (z_{i_1} z_{i_2})^{\mathcal{l}} = \kappa d^2`
+from the outer and inner products of an equal-sum quadruple.
 
 See M. Bennett and S. Siksek, *A conjecture of Erdős, supersingular primes and short character
 sums*, §3, equation (6).
@@ -30,8 +34,8 @@ public section
 
 namespace TauCeti.ProgressionPowers
 
-/-- The signed factorizations `n + i*d = Aᵢ zᵢ^ℓ` with positive `k`-smooth coefficients
-and nonzero roots supported on primes at least `k`. -/
+/-- The signed factorizations $`n + i\cdot d = A_i(z_i)^{\mathcal{l}}` with positive
+{lean}`k`-smooth coefficients and nonzero roots supported on primes at least {lean}`k`. -/
 structure IsSignedFactorization (n d : ℤ) (k ℓ : ℕ) (A : Fin k → ℕ) (z : Fin k → ℤ) : Prop where
   smooth : ∀ i, A i ∈ k.smoothNumbers
   root_ne_zero : ∀ i, z i ≠ 0
@@ -75,8 +79,8 @@ theorem IsSignedFactorization.le_of_prime_dvd_natAbs_root
   h.le_of_mem_primeFactors_root i p (Nat.mem_primeFactors.mpr ⟨hp, hd, Int.natAbs_ne_zero.mpr
     (h.root_ne_zero i)⟩)
 
-/-- **The generalized Fermat relation of a signed factorization.** Index pairs with equal sums
-give `Aᵢ zᵢ^ℓ + Aₕ zₕ^ℓ = Aⱼ zⱼ^ℓ + Aₘ zₘ^ℓ`. -/
+/-- *The generalized Fermat relation of a signed factorization.* Index pairs with equal sums give
+$`A_i z_i^{\mathcal{l}} + A_h z_h^{\mathcal{l}} = A_j z_j^{\mathcal{l}} + A_m z_m^{\mathcal{l}}`. -/
 theorem IsSignedFactorization.coeff_mul_pow_add_coeff_mul_pow
     (h : IsSignedFactorization n d k ℓ A z) {i₁ i₂ j₁ j₂ : Fin k}
     (hs : (i₁ : ℕ) + i₂ = j₁ + j₂) :
@@ -84,18 +88,19 @@ theorem IsSignedFactorization.coeff_mul_pow_add_coeff_mul_pow
   rw [← h.term_eq, ← h.term_eq, ← h.term_eq, ← h.term_eq]
   exact n.progressionTerm_add_progressionTerm_of_add_eq d hs
 
-/-- **The generalized Fermat equation of a progression triple.** For three indices in
-progression, `i + m = 2 j`, the signed factorization gives
-`Aᵢ zᵢ^ℓ - 2 Aⱼ zⱼ^ℓ + Aₘ zₘ^ℓ = 0`. -/
+/-- *The generalized Fermat equation of a progression triple.* For three indices in
+progression, {lean}`(i : ℕ) + m = 2 * j`, the signed factorization gives
+$`A_i z_i^{\mathcal{l}} - 2 A_j z_j^{\mathcal{l}} + A_m z_m^{\mathcal{l}} = 0`. -/
 theorem IsSignedFactorization.coeff_mul_pow_sub_two_mul_coeff_mul_pow_add_coeff_mul_pow_eq_zero
     (h : IsSignedFactorization n d k ℓ A z) {i j m : Fin k} (hs : (i : ℕ) + m = 2 * j) :
     (A i : ℤ) * z i ^ ℓ - 2 * (A j * z j ^ ℓ) + A m * z m ^ ℓ = 0 := by
   rw [← h.term_eq, ← h.term_eq, ← h.term_eq, sub_add_eq_add_sub,
     n.progressionTerm_add_progressionTerm_of_add_eq_two_mul d hs, sub_self]
 
-/-- **The generalized Fermat equation of an equal-sum quadruple.** For a signed factorization
-`t_r = A_r z_r^ℓ` and index pairs with equal sums,
-`A_{j₁} A_{j₂} (z_{j₁} z_{j₂})^ℓ - A_{i₁} A_{i₂} (z_{i₁} z_{i₂})^ℓ = κ d²`. -/
+/-- *The generalized Fermat equation of an equal-sum quadruple.* For a signed factorization
+$`t_r = A_r z_r^{\mathcal{l}}` and index pairs with equal sums,
+$`A_{j_1} A_{j_2} (z_{j_1} z_{j_2})^{\mathcal{l}} - A_{i_1} A_{i_2} (z_{i_1} z_{i_2})^{\mathcal{l}} = \kappa d^2`.
+-/
 theorem IsSignedFactorization.coeff_mul_coeff_mul_pow_sub_coeff_mul_coeff_mul_pow
     {A : Fin k → ℕ} {z : Fin k → ℤ} (h : IsSignedFactorization n d k ℓ A z)
     {j₁ i₁ i₂ j₂ : Fin k} (hs : (i₁ : ℕ) + i₂ = j₁ + j₂) :
@@ -162,8 +167,9 @@ theorem IsSignedFactorization.unique (h : IsSignedFactorization n d k ℓ A z)
   have ha : (A i : ℤ) ≠ 0 := by exact_mod_cast (h.coeff_pos i).ne'
   exact mul_left_cancel₀ ha ((h.term_eq i).symm.trans (h'.term_eq i))
 
-/-- Nonzero terms with `ℓ`-divisible large-prime valuations admit a unique signed factorization
-for every odd `ℓ`. No product equation is needed once the valuations are known. -/
+/-- Nonzero terms with {lean}`ℓ`-divisible large-prime valuations admit a unique signed
+factorization for every odd {lean}`ℓ`. No product equation is needed once the valuations are known.
+-/
 theorem existsUnique_isSignedFactorization (hℓ : Odd ℓ)
     (hne : ∀ i : Fin k, n.progressionTerm d i ≠ 0)
     (hval : ∀ (i : Fin k) (p : ℕ), p.Prime → k ≤ p → ℓ ∣ padicValInt p (n.progressionTerm d i)) :

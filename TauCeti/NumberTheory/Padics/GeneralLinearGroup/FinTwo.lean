@@ -10,51 +10,65 @@ public import TauCeti.NumberTheory.Padics.GeneralLinearGroup.Integral
 -- `TauCeti.GL2Mirabolic`, `TauCeti.GL2Borel.mk` and `TauCeti.GL2WeylElement` occur in the
 -- statements below.
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Mirabolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The mirabolic monoid `P⁺` of `GL₂(ℚ_p)`
+# The mirabolic monoid $`P^+` of $`\operatorname{GL}_2(\mathbb{Q}_p)`
 
-Colmez's construction of the `p`-adic local Langlands correspondence for `GL₂(ℚ_p)` starts from
-the observation that an étale `(φ, Γ)`-module is a module over the submonoid
+Colmez's construction of the $`p`-adic local Langlands correspondence for
+$`\operatorname{GL}_2(\mathbb{Q}_p)` starts from the observation that an étale
+$`(\varphi, \Gamma)`-module is a module over the submonoid
 
-`P⁺ = {!![a, b; 0, 1] : a ∈ ℤ_p ∖ {0}, b ∈ ℤ_p}`
+$`P^+ = \left\{\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix} : a \in \mathbb{Z}_p \setminus \{0\}, b \in \mathbb{Z}_p\right\}`
 
-of the mirabolic subgroup `P(ℚ_p)`: the unipotent matrix `!![1, 1; 0, 1]` acts as multiplication
-by `1 + T`, the matrix `φ = !![p, 0; 0, 1]` acts as the Frobenius `φ`, and `!![a, 0; 0, 1]` for
-`a ∈ ℤ_p×` acts as the element of `Γ` with cyclotomic character `a`. The module `D ⊠ ℚ_p` is then
-obtained by inverting `φ`, since `P(ℚ_p)` is generated as a monoid by `P⁺` and `φ⁻¹`.
+of the mirabolic subgroup $`P(\mathbb{Q}_p)`: the unipotent matrix {lean}`!![1, 1; 0, 1]` acts as
+multiplication by $`1 + T`, the matrix {forward_lean}`φ = !![p, 0; 0, 1]` acts as the Frobenius
+$`\varphi`, and {forward_lean}`!![a, 0; 0, 1]` for $`a \in \mathbb{Z}_p\times` acts as the element
+of $`\Gamma` with cyclotomic character $`a`. The module $`D \boxtimes \mathbb{Q}_p` is then obtained
+by inverting $`\varphi`, since $`P(\mathbb{Q}_p)` is generated as a monoid by $`P^+` and
+$`\varphi^{-1}`.
 
-This file defines `P⁺`, characterizes its elements by the norms of their two upper entries,
-identifies its group of invertible elements with `P(ℤ_p) = P ∩ GL₂(ℤ_p)`, and proves the
-generation statement. It also records which upper-triangular matrices lie in `K = GL₂(ℤ_p)`.
+This file defines $`P^+`, characterizes its elements by the norms of their two upper entries,
+identifies its group of invertible elements with
+$`P(\mathbb{Z}_p) = P \cap \operatorname{GL}_2(\mathbb{Z}_p)`, and proves the generation statement.
+It also records which upper-triangular matrices lie in $`K = \operatorname{GL}_2(\mathbb{Z}_p)`.
 
 ## Main definitions
 
-* `TauCeti.GL2MirabolicPlus p`: the submonoid `P⁺` of `GL (Fin 2) ℚ_[p]`.
-* `TauCeti.GL2MirabolicPlus.frobenius p`: the matrix `φ = !![p, 0; 0, 1]`.
-* `TauCeti.GL2MirabolicPadicInt p`: the subgroup `P(ℤ_p) = P ∩ GL₂(ℤ_p)`.
+* {forward}`TauCeti.GL2MirabolicPlus` applied to $`p`: the submonoid $`P^+` of
+  $`\operatorname{GL}(\operatorname{Fin}(2), \mathbb{Q}_p)`.
+* {forward}`TauCeti.GL2MirabolicPlus.frobenius` applied to $`p`: the matrix
+  {forward_lean}`φ = !![p, 0; 0, 1]`.
+* {forward}`TauCeti.GL2MirabolicPadicInt` applied to $`p`: the subgroup
+  $`P(\mathbb{Z}_p) = P \cap \operatorname{GL}_2(\mathbb{Z}_p)`.
 
 ## Main results
 
-* `TauCeti.GL2Borel.mk_mem_glPadicInt_iff`: `!![a, b; 0, d]` lies in `GL₂(ℤ_p)` exactly when `a`
-  and `d` are units of `ℤ_p` and `b ∈ ℤ_p`.
-* `TauCeti.GL2MirabolicPlus.mk_mem_iff`: `!![a, b; 0, 1] ∈ P⁺` exactly when `a, b ∈ ℤ_p`.
-* `TauCeti.GL2MirabolicPlus.mem_and_inv_mem_iff`: the elements of `P⁺` whose inverse lies in `P⁺`
-  are exactly the elements of `P(ℤ_p) = P ∩ GL₂(ℤ_p)`.
-* `TauCeti.GL2MirabolicPlus.frobenius_notMem_glPadicInt`: the integral matrix `φ` does not lie in
-  `GL₂(ℤ_p)`, so entrywise integrality alone does not characterise `GL₂(ℤ_p)`.
-* `TauCeti.GL2MirabolicPadicInt.mem_iff`: `P(ℤ_p)` consists of the mirabolic matrices whose
-  upper-left entry is a `p`-adic unit and whose upper-right entry is integral.
-* `TauCeti.GL2MirabolicPlus.exists_frobenius_pow_mul_mem`: every element of `P(ℚ_p)` is moved
-  into `P⁺` by a power of `φ`.
-* `TauCeti.GL2MirabolicPlus.closure_insert_frobenius_inv_eq_gl2Mirabolic`: `P(ℚ_p)` is generated
-  as a monoid by `P⁺` and `φ⁻¹`.
+* {forward}`TauCeti.GL2Borel.mk_mem_glPadicInt_iff`: {forward_lean}`!![a, b; 0, d]` lies in
+  $`\operatorname{GL}_2(\mathbb{Z}_p)` exactly when $`a` and $`d` are units of $`\mathbb{Z}_p` and
+  $`b \in \mathbb{Z}_p`.
+* {forward}`TauCeti.GL2MirabolicPlus.mk_mem_iff`:
+  $`\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix} \in P^+` exactly when $`a, b \in \mathbb{Z}_p`.
+* {forward}`TauCeti.GL2MirabolicPlus.mem_and_inv_mem_iff`: the elements of $`P^+` whose inverse lies
+  in $`P^+` are exactly the elements of
+  $`P(\mathbb{Z}_p) = P \cap \operatorname{GL}_2(\mathbb{Z}_p)`.
+* {forward}`TauCeti.GL2MirabolicPlus.frobenius_notMem_glPadicInt`: the integral matrix $`\varphi`
+  does not lie in $`\operatorname{GL}_2(\mathbb{Z}_p)`, so entrywise integrality alone does not
+  characterise $`\operatorname{GL}_2(\mathbb{Z}_p)`.
+* {forward}`TauCeti.GL2MirabolicPadicInt.mem_iff`: $`P(\mathbb{Z}_p)` consists of the mirabolic
+  matrices whose upper-left entry is a $`p`-adic unit and whose upper-right entry is integral.
+* {forward}`TauCeti.GL2MirabolicPlus.exists_frobenius_pow_mul_mem`: every element of
+  $`P(\mathbb{Q}_p)` is moved into $`P^+` by a power of $`\varphi`.
+* {forward}`TauCeti.GL2MirabolicPlus.closure_insert_frobenius_inv_eq_gl2Mirabolic`:
+  $`P(\mathbb{Q}_p)` is generated as a monoid by $`P^+` and $`\varphi^{-1}`.
 
 ## References
 
-* P. Colmez, *Représentations de `GL₂(ℚ_p)` et `(φ, Γ)`-modules*, Astérisque 330 (2010),
-  Introduction §4 (Remarque 0.4) and §III.1.1.
-* V. Paškūnas, *The image of Colmez's Montreal functor*, Publ. Math. IHÉS 118 (2013), §1.
+* P. Colmez, _Représentations de $`\operatorname{GL}_2(\mathbb{Q}_p)` et
+  $`(\varphi, \Gamma)`-modules_, Astérisque 330 (2010), Introduction §4 (Remarque 0.4) and §III.1.1.
+* V. Paškūnas, _The image of Colmez's Montreal functor_, Publ. Math. IHÉS 118 (2013), §1.
 -/
 
 public section
@@ -65,8 +79,9 @@ open Matrix
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- An upper-triangular matrix `!![a, b; 0, d]` over `ℚ_p` lies in `GL₂(ℤ_p)` exactly when its
-diagonal entries are units of `ℤ_p` and its upper-right entry lies in `ℤ_p`. -/
+/-- An upper-triangular matrix {forward_lean}`!![a, b; 0, d]` over $`\mathbb{Q}_p` lies in
+$`\operatorname{GL}_2(\mathbb{Z}_p)` exactly when its diagonal entries are units of $`\mathbb{Z}_p`
+and its upper-right entry lies in $`\mathbb{Z}_p`. -/
 @[simp]
 theorem GL2Borel.mk_mem_glPadicInt_iff (a d : ℚ_[p]ˣ) (b : ℚ_[p]) :
     GL2Borel.mk a d b ∈ GLPadicInt (Fin 2) p ↔
@@ -81,14 +96,15 @@ theorem GL2Borel.mk_mem_glPadicInt_iff (a d : ℚ_[p]ˣ) (b : ℚ_[p]) :
   · rintro ⟨ha, hd, hb⟩
     simp [ha, hd, hb]
 
-/-- The Weyl element `!![0, 1; 1, 0]` lies in `GL₂(ℤ_p)`. -/
+/-- The Weyl element {lean}`!![0, 1; 1, 0]` lies in $`\operatorname{GL}_2(\mathbb{Z}_p)`. -/
 theorem gl2WeylElement_mem_glPadicInt : GL2WeylElement ℚ_[p] ∈ GLPadicInt (Fin 2) p := by
   rw [GLPadicInt.mem_iff, coe_gl2WeylElement, Matrix.det_fin_two_of]
   refine ⟨fun i j ↦ ?_, by simp⟩
   fin_cases i <;> fin_cases j <;> simp
 
-/-- Colmez's **mirabolic monoid** `P⁺`: the matrices `!![a, b; 0, 1]` of `GL₂(ℚ_p)` with
-`a, b ∈ ℤ_p`. Since such a matrix is invertible, `a` is automatically nonzero. -/
+/-- Colmez's *mirabolic monoid* $`P^+`: the matrices {forward_lean}`!![a, b; 0, 1]` of
+$`\operatorname{GL}_2(\mathbb{Q}_p)` with $`a, b \in \mathbb{Z}_p`. Since such a matrix is
+invertible, $`a` is automatically nonzero. -/
 def GL2MirabolicPlus : Submonoid (GL (Fin 2) ℚ_[p]) where
   carrier := {g | g ∈ GL2Mirabolic ℚ_[p] ∧ ‖(g : Matrix (Fin 2) (Fin 2) ℚ_[p]) 0 0‖ ≤ 1 ∧
     ‖(g : Matrix (Fin 2) (Fin 2) ℚ_[p]) 0 1‖ ≤ 1}
@@ -109,38 +125,41 @@ namespace GL2MirabolicPlus
 
 variable {p}
 
-/-- Membership in `P⁺`: a mirabolic matrix whose two upper entries lie in `ℤ_p`. -/
+/-- Membership in $`P^+`: a mirabolic matrix whose two upper entries lie in $`\mathbb{Z}_p`. -/
 theorem mem_iff {g : GL (Fin 2) ℚ_[p]} :
     g ∈ GL2MirabolicPlus p ↔ g ∈ GL2Mirabolic ℚ_[p] ∧
       ‖(g : Matrix (Fin 2) (Fin 2) ℚ_[p]) 0 0‖ ≤ 1 ∧ ‖(g : Matrix (Fin 2) (Fin 2) ℚ_[p]) 0 1‖ ≤ 1 :=
   Iff.rfl
 
 variable (p) in
-/-- `P⁺` is a submonoid of the mirabolic subgroup. -/
+/-- $`P^+` is a submonoid of the mirabolic subgroup. -/
 theorem le_gl2Mirabolic : GL2MirabolicPlus p ≤ (GL2Mirabolic ℚ_[p]).toSubmonoid :=
   fun _ hg ↦ hg.1
 
-/-- The mirabolic matrix `!![a, b; 0, 1]` lies in `P⁺` exactly when `a, b ∈ ℤ_p`. -/
+/-- The mirabolic matrix {forward_lean}`!![a, b; 0, 1]` lies in $`P^+` exactly when
+$`a, b \in \mathbb{Z}_p`. -/
 @[simp]
 theorem mk_mem_iff (a : ℚ_[p]ˣ) (b : ℚ_[p]) :
     GL2Borel.mk a 1 b ∈ GL2MirabolicPlus p ↔ ‖(a : ℚ_[p])‖ ≤ 1 ∧ ‖b‖ ≤ 1 := by
   simp [mem_iff]
 
-/-- The unipotent matrix `!![1, b; 0, 1]` lies in `P⁺` exactly when `b ∈ ℤ_p`. -/
+/-- The unipotent matrix {lean}`!![1, b; 0, 1]` lies in $`P^+` exactly when $`b \in \mathbb{Z}_p`.
+-/
 -- Not a simp lemma: `simp` unfolds `Matrix.GeneralLinearGroup.upperRightHom b` to its matrix.
 theorem upperRightHom_mem_iff (b : ℚ_[p]) :
     GeneralLinearGroup.upperRightHom b ∈ GL2MirabolicPlus p ↔ ‖b‖ ≤ 1 := by
   simp only [mem_iff, GL2Mirabolic.upperRightHom_mem, true_and]
   simp [GeneralLinearGroup.upperRightHom]
 
-/-- The determinant `a` of an element `!![a, b; 0, 1]` of `P⁺` lies in `ℤ_p`. -/
+/-- The determinant $`a` of an element {forward_lean}`!![a, b; 0, 1]` of $`P^+` lies in
+$`\mathbb{Z}_p`. -/
 theorem norm_det_le_one {g : GL (Fin 2) ℚ_[p]} (hg : g ∈ GL2MirabolicPlus p) :
     ‖(g : Matrix (Fin 2) (Fin 2) ℚ_[p]).det‖ ≤ 1 := by
   rw [GL2Mirabolic.det_eq hg.1]
   exact (mem_iff.mp hg).2.1
 
-/-- **The invertible elements of `P⁺` form `P(ℤ_p)`.** An element of `P⁺` has its inverse in `P⁺`
-exactly when it lies in `P ∩ GL₂(ℤ_p)`. -/
+/-- *The invertible elements of $`P^+` form $`P(\mathbb{Z}_p)`.* An element of $`P^+` has its
+inverse in $`P^+` exactly when it lies in $`P \cap \operatorname{GL}_2(\mathbb{Z}_p)`. -/
 theorem mem_and_inv_mem_iff {g : GL (Fin 2) ℚ_[p]} :
     g ∈ GL2MirabolicPlus p ∧ g⁻¹ ∈ GL2MirabolicPlus p ↔
       g ∈ GL2Mirabolic ℚ_[p] ⊓ GLPadicInt (Fin 2) p := by
@@ -165,17 +184,18 @@ theorem mem_and_inv_mem_iff {g : GL (Fin 2) ℚ_[p]} :
     exact fun hg ↦ ⟨key g hg, key g⁻¹ (inv_mem hg)⟩
 
 variable (p) in
-/-- `P(ℤ_p) = P ∩ GL₂(ℤ_p)` is contained in `P⁺`. -/
+/-- $`P(\mathbb{Z}_p) = P \cap \operatorname{GL}_2(\mathbb{Z}_p)` is contained in $`P^+`. -/
 theorem inf_glPadicInt_le :
     (GL2Mirabolic ℚ_[p] ⊓ GLPadicInt (Fin 2) p).toSubmonoid ≤ GL2MirabolicPlus p :=
   fun _ hg ↦ (mem_and_inv_mem_iff.mpr hg).1
 
 variable (p) in
-/-- The matrix `φ = !![p, 0; 0, 1]`, which acts on an étale `(φ, Γ)`-module as its Frobenius. -/
+/-- The matrix {forward_lean}`φ = !![p, 0; 0, 1]`, which acts on an étale
+$`(\varphi, \Gamma)`-module as its Frobenius. -/
 noncomputable def frobenius : GL (Fin 2) ℚ_[p] :=
   GL2Borel.mk (Units.mk0 (p : ℚ_[p]) (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero)) 1 0
 
-/-- The powers of `φ` are the diagonal matrices `!![p ^ k, 0; 0, 1]`. -/
+/-- The powers of $`\varphi` are the diagonal matrices {lean}`!![p ^ k, 0; 0, 1]`. -/
 -- Not a simp lemma: `simp` first rewrites the coercion of a power by `Units.val_pow_eq_pow_val`.
 theorem coe_frobenius_pow (k : ℕ) :
     ((frobenius p ^ k : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) =
@@ -186,14 +206,14 @@ theorem coe_frobenius_pow (k : ℕ) :
     rw [pow_succ, Units.val_mul, ih, frobenius, GL2Borel.coe_mk, Matrix.mul_fin_two]
     simp [pow_succ]
 
-/-- The underlying matrix of `φ` is `!![p, 0; 0, 1]`. -/
+/-- The underlying matrix of $`\varphi` is {lean}`!![p, 0; 0, 1]`. -/
 @[simp]
 theorem coe_frobenius :
     ((frobenius p : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) =
       !![(p : ℚ_[p]), 0; 0, 1] := by
   simpa using coe_frobenius_pow (p := p) 1
 
-/-- The underlying matrix of `φ⁻¹` is `!![p⁻¹, 0; 0, 1]`. -/
+/-- The underlying matrix of $`\varphi^{-1}` is {lean}`!![(p : ℚ_[p])⁻¹, 0; 0, 1]`. -/
 -- Not a simp lemma: `simp` first rewrites the coercion of an inverse by `Matrix.coe_units_inv`.
 theorem coe_frobenius_inv :
     (((frobenius p)⁻¹ : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) =
@@ -203,14 +223,15 @@ theorem coe_frobenius_inv :
   simp
 
 variable (p) in
-/-- `φ = !![p, 0; 0, 1]` lies in `P⁺`. -/
+/-- {forward_lean}`φ = !![p, 0; 0, 1]` lies in $`P^+`. -/
 theorem frobenius_mem : frobenius p ∈ GL2MirabolicPlus p := by
   rw [frobenius, mk_mem_iff]
   simpa using (Padic.norm_p_lt_one (p := p)).le
 
 variable (p) in
-/-- The integral matrix `φ = !![p, 0; 0, 1]` does not lie in `GL₂(ℤ_p)`, its determinant `p` not
-being a unit of `ℤ_p`: entrywise integrality alone does not characterise `GL₂(ℤ_p)`. -/
+/-- The integral matrix {forward_lean}`φ = !![p, 0; 0, 1]` does not lie in
+$`\operatorname{GL}_2(\mathbb{Z}_p)`, its determinant {lean}`p` not being a unit of $`\mathbb{Z}_p`:
+entrywise integrality alone does not characterise $`\operatorname{GL}_2(\mathbb{Z}_p)`. -/
 theorem frobenius_notMem_glPadicInt : frobenius p ∉ GLPadicInt (Fin 2) p := fun h ↦ by
   have hdet := (GLPadicInt.mem_iff.mp h).2
   rw [coe_frobenius, Matrix.det_fin_two_of] at hdet
@@ -218,14 +239,15 @@ theorem frobenius_notMem_glPadicInt : frobenius p ∉ GLPadicInt (Fin 2) p := fu
   exact (Padic.norm_p_lt_one (p := p)).ne hdet
 
 variable (p) in
-/-- `φ⁻¹ = !![p⁻¹, 0; 0, 1]` does not lie in `P⁺`: otherwise `φ` would lie in `GL₂(ℤ_p)`, but its
-determinant `p` is not a unit of `ℤ_p`. -/
+/-- $`\varphi^{-1} = \begin{pmatrix} p^{-1} & 0 \\ 0 & 1 \end{pmatrix}` does not lie in $`P^+`:
+otherwise $`\varphi` would lie in $`\operatorname{GL}_2(\mathbb{Z}_p)`, but its determinant
+{lean}`p` is not a unit of $`\mathbb{Z}_p`. -/
 theorem frobenius_inv_notMem : (frobenius p)⁻¹ ∉ GL2MirabolicPlus p := fun h ↦
   frobenius_notMem_glPadicInt p (mem_and_inv_mem_iff.mp ⟨frobenius_mem p, h⟩).2
 
-/-- **Every element of `P(ℚ_p)` is moved into `P⁺` by a power of `φ`**: multiplying
-`!![a, b; 0, 1]` on the left by `φ ^ k` multiplies `a` and `b` by `p ^ k`, which makes them
-integral for `k` large. -/
+/-- *Every element of $`P(\mathbb{Q}_p)` is moved into $`P^+` by a power of $`\varphi`*: multiplying
+{forward_lean}`!![a, b; 0, 1]` on the left by $`\varphi^k` multiplies $`a` and $`b` by $`p^k`, which
+makes them integral for $`k` large. -/
 theorem exists_frobenius_pow_mul_mem {g : GL (Fin 2) ℚ_[p]} (hg : g ∈ GL2Mirabolic ℚ_[p]) :
     ∃ k : ℕ, frobenius p ^ k * g ∈ GL2MirabolicPlus p := by
   have hp : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
@@ -242,7 +264,7 @@ theorem exists_frobenius_pow_mul_mem {g : GL (Fin 2) ℚ_[p]} (hg : g ∈ GL2Mir
   exacts [key _ ((le_max_left _ _).trans_lt hk), key _ ((le_max_right _ _).trans_lt hk)]
 
 variable (p) in
-/-- **`P(ℚ_p)` is generated as a monoid by `P⁺` and `φ⁻¹`.** -/
+/-- *$`P(\mathbb{Q}_p)` is generated as a monoid by $`P^+` and $`\varphi^{-1}`.* -/
 theorem closure_insert_frobenius_inv_eq_gl2Mirabolic :
     Submonoid.closure (insert (frobenius p)⁻¹ (GL2MirabolicPlus p : Set (GL (Fin 2) ℚ_[p]))) =
       (GL2Mirabolic ℚ_[p]).toSubmonoid := by
@@ -258,29 +280,32 @@ theorem closure_insert_frobenius_inv_eq_gl2Mirabolic :
 
 end GL2MirabolicPlus
 
-/-- The integral mirabolic subgroup `P(ℤ_p) = P ∩ GL₂(ℤ_p)`: the matrices `!![a, b; 0, 1]` with
-`a ∈ ℤ_p^×` and `b ∈ ℤ_p`. -/
+/-- The integral mirabolic subgroup $`P(\mathbb{Z}_p) = P \cap \operatorname{GL}_2(\mathbb{Z}_p)`:
+the matrices {forward_lean}`!![a, b; 0, 1]` with $`a \in \mathbb{Z}_p^\times` and
+$`b \in \mathbb{Z}_p`. -/
 noncomputable def GL2MirabolicPadicInt : Subgroup (GL (Fin 2) ℚ_[p]) :=
   GL2Mirabolic ℚ_[p] ⊓ GLPadicInt (Fin 2) p
 
 namespace GL2MirabolicPadicInt
 
-/-- `P(ℤ_p)` is the intersection of the mirabolic subgroup with `GL₂(ℤ_p)`. -/
+/-- $`P(\mathbb{Z}_p)` is the intersection of the mirabolic subgroup with
+$`\operatorname{GL}_2(\mathbb{Z}_p)`. -/
 theorem eq_inf : GL2MirabolicPadicInt p = GL2Mirabolic ℚ_[p] ⊓ GLPadicInt (Fin 2) p :=
   (rfl)
 
-/-- `P(ℤ_p) ⊆ P`. -/
+/-- $`P(\mathbb{Z}_p) \subseteq P`. -/
 theorem le_gl2Mirabolic : GL2MirabolicPadicInt p ≤ GL2Mirabolic ℚ_[p] :=
   inf_le_left
 
-/-- `P(ℤ_p) ⊆ GL₂(ℤ_p)`. -/
+/-- $`P(\mathbb{Z}_p) \subseteq \operatorname{GL}_2(\mathbb{Z}_p)`. -/
 theorem le_glPadicInt : GL2MirabolicPadicInt p ≤ GLPadicInt (Fin 2) p :=
   inf_le_right
 
 variable {p}
 
-/-- **Membership in `P(ℤ_p)`**: a mirabolic matrix `!![a, b; 0, 1]` lies in `GL₂(ℤ_p)` exactly when
-`a` is a `p`-adic unit and `b` is integral. -/
+/-- *Membership in $`P(\mathbb{Z}_p)`*: a mirabolic matrix {forward_lean}`!![a, b; 0, 1]` lies in
+$`\operatorname{GL}_2(\mathbb{Z}_p)` exactly when $`a` is a {lean}`p`-adic unit and $`b` is
+integral. -/
 theorem mem_iff {g : GL (Fin 2) ℚ_[p]} :
     g ∈ GL2MirabolicPadicInt p ↔ g ∈ GL2Mirabolic ℚ_[p] ∧
       ‖(g : Matrix (Fin 2) (Fin 2) ℚ_[p]) 0 0‖ = 1 ∧
@@ -292,15 +317,15 @@ theorem mem_iff {g : GL (Fin 2) ℚ_[p]} :
   refine ⟨fun h ↦ ⟨h.2, h.1 0 1⟩, fun h ↦ ⟨fun i j ↦ ?_, h.1⟩⟩
   fin_cases i <;> fin_cases j <;> simp [h.1.le, h.2, hg₀, hg₁]
 
-/-- **Membership in `P(ℤ_p)`**: the mirabolic matrix `!![a, b; 0, 1]` lies in `P(ℤ_p)` exactly
-when `a` is a `p`-adic unit and `b` is integral. -/
+/-- *Membership in $`P(\mathbb{Z}_p)`*: the mirabolic matrix {forward_lean}`!![a, b; 0, 1]` lies in
+$`P(\mathbb{Z}_p)` exactly when {lean}`a` is a {lean}`p`-adic unit and {lean}`b` is integral. -/
 @[simp]
 theorem mk_mem_iff (a : ℚ_[p]ˣ) (b : ℚ_[p]) :
     GL2Borel.mk a 1 b ∈ GL2MirabolicPadicInt p ↔ ‖(a : ℚ_[p])‖ = 1 ∧ ‖b‖ ≤ 1 := by
   simp [mem_iff]
 
 variable (p) in
-/-- `P(ℤ_p) ⊆ P⁺`. -/
+/-- $`P(\mathbb{Z}_p) \subseteq P^+`. -/
 theorem le_gl2MirabolicPlus : (GL2MirabolicPadicInt p).toSubmonoid ≤ GL2MirabolicPlus p :=
   GL2MirabolicPlus.inf_glPadicInt_le p
 

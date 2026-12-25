@@ -9,19 +9,22 @@ public import Mathlib.Data.Nat.Log
 public import TauCeti.NumberTheory.Padics.RingHoms
 import Mathlib.Order.SuccPred.ENat
 
+set_option doc.verso true
+
 /-!
 # Exceptional twists for a family of p-adic centres
 
-For `1 ≤ e ≤ Z`, a centre `s` is close enough to make `e` exceptional if
-`vₚ(e - s) > ⌊logₚ Z⌋`. The exceptional exponents are exactly the positive truncations of the
-centres modulo `p ^ (⌊logₚ Z⌋ + 1)` that are at most `Z`. Thus each centre accounts for at most
-one exception. For `1 ≤ e ≤ Z` off the exceptional set, each `vₚ(e - sᵢ)` is at most
-`⌊logₚ Z⌋`, so the offset sum `∑ᵢ (c + vₚ(e - sᵢ))` is at most `#ι * (c + ⌊logₚ Z⌋)`.
+For $`1 \le e \le Z`, a centre $`s` is close enough to make $`e` exceptional if
+$`v_p(e - s) > \lfloor\log_p Z\rfloor`. The exceptional exponents are exactly the positive
+truncations of the centres modulo $`p^{\lfloor\log_p Z\rfloor + 1}` that are at most $`Z`. Thus each
+centre accounts for at most one exception. For $`1 \le e \le Z` off the exceptional set, each
+$`v_p(e - s_i)` is at most $`\lfloor\log_p Z\rfloor`, so the offset sum $`\sum_i (c + v_p(e - s_i))`
+is at most $`\#\iota \cdot (c + \lfloor\log_p Z\rfloor)`.
 
-The residue criterion is `PadicInt.appr_eq_iff_le_addVal_sub`: for `k < p ^ n`, the truncation
-of `a` modulo `p ^ n` is `k` exactly when `n ≤ vₚ(k - a)`.
+The residue criterion is {name}`PadicInt.appr_eq_iff_le_addVal_sub`: for $`k < p^n`, the truncation
+of $`a` modulo $`p^n` is $`k` exactly when $`n \le v_p(k - a)`.
 
-The exceptional-set argument is due to Levent Alpöge, `UpperTheory.V.Win.exc` in
+The exceptional-set argument is due to Levent Alpöge, the source's exceptional-set lemma in
 [`Exc.lean`][exceptions].
 
 [exceptions]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Exc.lean
@@ -37,8 +40,8 @@ open PadicInt
 
 variable {p : ℕ} [Fact p.Prime] {ι : Type*} [Fintype ι]
 
-/-- The exceptional positive twist exponents up to `Z`, as the distinct least residues of the
-centres modulo `p ^ (Nat.log p Z + 1)`, restricted to `[1, Z]`. -/
+/-- The exceptional positive twist exponents up to {lean}`Z`, as the distinct least residues of the
+centres modulo {lean}`p ^ (Nat.log p Z + 1)`, restricted to $`[1, Z]`. -/
 noncomputable def twistExceptions (s : ι → ℤ_[p]) (Z : ℕ) : Finset ℕ :=
   (univ.image fun i ↦ (s i).appr (Nat.log p Z + 1)) ∩ Icc 1 Z
 

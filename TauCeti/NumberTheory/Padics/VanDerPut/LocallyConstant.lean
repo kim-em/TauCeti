@@ -8,12 +8,14 @@ module
 public import TauCeti.NumberTheory.Padics.VanDerPut.Basic
 public import TauCeti.NumberTheory.Padics.QuotientTower
 
+set_option doc.verso true
+
 /-!
 # Finite van der Put expansions
 
-A continuous function on `ℤ_p` is constant on residue classes modulo `p ^ h` exactly when its
-van der Put coefficients vanish at every index `n ≥ p ^ h`. At that level its expansion is the
-finite sum over `n < p ^ h`. Consequently locally constant functions are exactly the continuous
+A continuous function on $`\mathbb{Z}_p` is constant on residue classes modulo $`p^h` exactly when
+its van der Put coefficients vanish at every index $`n \ge p^h`. At that level its expansion is the
+finite sum over $`n < p^h`. Consequently locally constant functions are exactly the continuous
 functions with finitely supported van der Put coefficients.
 
 These statements need only a Hausdorff target with an additive commutative group structure.
@@ -22,8 +24,8 @@ finite expansion follows from the telescoping identity and continuity along p-ad
 
 ## References
 
-* W. H. Schikhof, *Ultrametric Calculus*, Cambridge University Press, 1984, §62.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.3.
+* W. H. Schikhof, _Ultrametric Calculus_, Cambridge University Press, 1984, §62.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.3.
 -/
 
 public section
@@ -34,8 +36,8 @@ namespace PadicInt
 
 variable {p : ℕ} [hp : Fact p.Prime] {E : Type*} [AddCommGroup E] [TopologicalSpace E]
 
-/-- If all van der Put coefficients beyond level `h` vanish, the expansion is the finite sum
-of the terms indexed by `n < p ^ h`. -/
+/-- If all van der Put coefficients beyond level {lean}`h` vanish, the expansion is the finite sum
+of the terms indexed by $`n < p^h`. -/
 theorem sum_vanDerPutTerm_eq_of_vanDerPutCoeff_eq_zero [T2Space E]
     (f : C(ℤ_[p], E)) (h : ℕ) (hf : ∀ n, p ^ h ≤ n → vanDerPutCoeff f n = 0)
     (x : ℤ_[p]) :
@@ -50,8 +52,8 @@ theorem sum_vanDerPutTerm_eq_of_vanDerPutCoeff_eq_zero [T2Space E]
   exact tendsto_nhds_unique tendsto_const_nhds
     ((f.continuous.continuousAt.tendsto.comp (tendsto_appr x)).congr' heq)
 
-/-- A continuous function is constant on the residue classes modulo `p ^ h` exactly when its
-van der Put coefficients vanish at every index `n ≥ p ^ h`. At `h = 0`, this says that only the
+/-- A continuous function is constant on the residue classes modulo $`p^h` exactly when its
+van der Put coefficients vanish at every index $`n \ge p^h`. At $`h = 0`, this says that only the
 constant term can remain. -/
 theorem vanDerPutCoeff_eq_zero_iff_eq_appr [T2Space E] (f : C(ℤ_[p], E)) (h : ℕ) :
     (∀ n, p ^ h ≤ n → vanDerPutCoeff f n = 0) ↔ ∀ x, f (x.appr h) = f x := by
@@ -65,8 +67,9 @@ theorem vanDerPutCoeff_eq_zero_iff_eq_appr [T2Space E] (f : C(ℤ_[p], E)) (h : 
     rw [vanDerPutCoeff_of_ne_zero f hn0, ← hf n, ← hf (n % p ^ Nat.log p n : ℕ)]
     simp only [appr_natCast, Nat.mod_mod_of_dvd _ (pow_dvd_pow p hlog), sub_self]
 
-/-- A continuous function on `ℤ_p` is locally constant exactly when its van der Put coefficients
-have finite support. This includes the zero function and arbitrary Hausdorff additive targets. -/
+/-- A continuous function on $`\mathbb{Z}_p` is locally constant exactly when its van der Put
+coefficients have finite support. This includes the zero function and arbitrary Hausdorff additive
+targets. -/
 theorem isLocallyConstant_iff_finite_support_vanDerPutCoeff [T2Space E] (f : C(ℤ_[p], E)) :
     IsLocallyConstant f ↔ (Function.support (vanDerPutCoeff f)).Finite := by
   constructor

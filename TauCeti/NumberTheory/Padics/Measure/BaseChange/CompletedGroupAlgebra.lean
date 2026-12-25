@@ -10,52 +10,66 @@ public import TauCeti.NumberTheory.Padics.Measure.CompletedGroupAlgebra.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.BaseChange
 import Mathlib.Topology.Algebra.Module.Compact
 import TauCeti.Topology.Algebra.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite free `O`-valued measures and completed group algebras
+# Finite free $`O`-valued measures and completed group algebras
 
-For a compact, locally compact group `Γ` and a finite free Hausdorff topological `R`-algebra `O`
-over a compact commutative ring `R` with continuous `R`-action (`ContinuousSMul R O`), the
-comparison homomorphism `AbstractMeasure.toCompletedGroupAlgebra : D(Γ, ·) →ₐ[·] ·[[Γ]]` intertwines
-scalar retraction `AbstractMeasure.mapScalars`, scalar extension `AbstractMeasure.extendScalars`,
-and finite free measure base change `AbstractMeasure.baseChangeAlgEquiv` with the corresponding maps
-`completedGroupAlgebra.mapAddMonoidHom`, `completedGroupAlgebra.mapRingHom`, and
-`completedGroupAlgebra.baseChangeEquiv` on the completed group algebra.
+For a compact, locally compact group $`\Gamma` and a finite free Hausdorff topological $`R`-algebra
+$`O` over a compact commutative ring $`R` with continuous $`R`-action ({name}`ContinuousSMul`), the
+comparison homomorphism {name}`AbstractMeasure.toCompletedGroupAlgebra`, an algebra homomorphism
+$`D(\Gamma, O) \to O[[\Gamma]]` over the coefficient ring, intertwines scalar retraction
+{name}`AbstractMeasure.mapScalars`, scalar extension {name}`AbstractMeasure.extendScalars`, and
+finite free measure base change {name}`AbstractMeasure.baseChangeAlgEquiv` with the maps
+{name (full := TauCeti.completedGroupAlgebra.mapAddMonoidHom)}`completedGroupAlgebra.mapAddMonoidHom`,
+{name (full := TauCeti.completedGroupAlgebra.mapRingHom)}`completedGroupAlgebra.mapRingHom`, and
+{name (full := TauCeti.completedGroupAlgebra.baseChangeEquiv)}`completedGroupAlgebra.baseChangeEquiv`
+corresponding to them on the completed group algebra.
 
-When `Γ` is a profinite group and `R = ℤ_p`, combining `AbstractMeasure.baseChangeAlgEquiv O` with
-`completedGroupAlgebra.baseChangeEquiv ℤ_[p] O Γ` and the integral-measure isomorphism
-`AbstractMeasure.completedGroupAlgebraEquiv : D(Γ, ℤ_[p]) ≃ₐ[ℤ_[p]] ℤ_[p][[Γ]]` proves that
-`toCompletedGroupAlgebra : D(Γ, O) →ₐ[O] O[[Γ]]` is an isomorphism of `O`-algebras
-(`AbstractMeasure.completedGroupAlgebraEquivOfFreeOfFinite`, Rodrigues Jacinto–Williams,
-Proposition 3.16). When `O` is moreover a normed commutative ring, this isomorphism is a
-homeomorphism from the weak topology on `D(Γ, O)` to the inverse-limit topology on `O[[Γ]]`,
-making `(D(Γ, O), WeakTopology)` a compact topological ring.
+When $`\Gamma` is a profinite group and $`R = \mathbb{Z}_p`, combining
+{name}`AbstractMeasure.baseChangeAlgEquiv` applied to $`O` with
+{name (full := TauCeti.completedGroupAlgebra.baseChangeEquiv)}`completedGroupAlgebra.baseChangeEquiv`
+applied to $`\mathbb{Z}_p`, $`O` and $`\Gamma` and the integral-measure isomorphism
+{name}`AbstractMeasure.completedGroupAlgebraEquiv`, a $`\mathbb{Z}_p`-algebra isomorphism
+$`D(\Gamma, \mathbb{Z}_p) \simeq \mathbb{Z}_p[[\Gamma]]`, proves that the $`O`-algebra homomorphism
+{name}`AbstractMeasure.toCompletedGroupAlgebra` from $`D(\Gamma, O)` to $`O[[\Gamma]]` is an
+isomorphism of $`O`-algebras ({forward}`AbstractMeasure.completedGroupAlgebraEquivOfFreeOfFinite`,
+Rodrigues Jacinto–Williams, Proposition 3.16). When $`O` is moreover a normed commutative ring,
+this isomorphism is a homeomorphism from the weak topology on $`D(\Gamma, O)` to the inverse-limit
+topology on $`O[[\Gamma]]`, making $`D(\Gamma, O)` with its weak topology
+{name (full := AbstractMeasure.WeakTopology)}`WeakTopology` a compact topological ring.
 
 ## Main definitions
 
-* `AbstractMeasure.completedGroupAlgebraEquivOfFreeOfFinite p O`: the `O`-algebra isomorphism
-  `D(Γ, O) ≃ₐ[O] completedGroupAlgebra O Γ` for a profinite group `Γ` and a finite free Hausdorff
-  topological `ℤ_p`-algebra `O` with continuous `ℤ_p`-action (`ContinuousSMul ℤ_[p] O`).
+* {forward}`AbstractMeasure.completedGroupAlgebraEquivOfFreeOfFinite` applied to $`p` and $`O`: the
+  $`O`-algebra isomorphism from $`D(\Gamma, O)` to
+  {name (full := TauCeti.completedGroupAlgebra)}`completedGroupAlgebra` $`O` $`\Gamma` for a
+  profinite group $`\Gamma` and a finite free Hausdorff topological $`\mathbb{Z}_p`-algebra $`O`
+  with continuous $`\mathbb{Z}_p`-action (the instance {name}`ContinuousSMul` for $`\mathbb{Z}_p`
+  acting on $`O`).
 
 ## Main results
 
-* `AbstractMeasure.toCompletedGroupAlgebra_mapScalars`,
-  `AbstractMeasure.toCompletedGroupAlgebra_extendScalars`,
-  `AbstractMeasure.toCompletedGroupAlgebra_baseChangeAlgEquiv`: compatibility of
-  `toCompletedGroupAlgebra` with scalar retraction, scalar extension, and finite free base change.
-* `AbstractMeasure.toCompletedGroupAlgebra_surjective_of_free_of_finite`,
-  `AbstractMeasure.completedGroupAlgebraEquivOfFreeOfFinite_symm_of`,
-  `AbstractMeasure.completedGroupAlgebraEquivOfFreeOfFinite_symm_mapRingHom`,
-  `AbstractMeasure.completedGroupAlgebraEquivOfFreeOfFinite_symm_apply`.
-* `AbstractMeasure.isHomeomorph_toCompletedGroupAlgebra_weak_of_free_of_finite`,
-  `AbstractMeasure.isTopologicalRing_weak_of_free_of_finite`,
-  `AbstractMeasure.compactSpace_weak_of_free_of_finite`.
+* {forward}`AbstractMeasure.toCompletedGroupAlgebra_mapScalars`,
+  {forward}`AbstractMeasure.toCompletedGroupAlgebra_extendScalars`,
+  {forward}`AbstractMeasure.toCompletedGroupAlgebra_baseChangeAlgEquiv`: compatibility of
+  {name (full := AbstractMeasure.toCompletedGroupAlgebra)}`toCompletedGroupAlgebra` with scalar
+  retraction, scalar extension, and finite free base change.
+* {forward}`AbstractMeasure.toCompletedGroupAlgebra_surjective_of_free_of_finite`,
+  {forward}`AbstractMeasure.completedGroupAlgebraEquivOfFreeOfFinite_symm_of`,
+  {forward}`AbstractMeasure.completedGroupAlgebraEquivOfFreeOfFinite_symm_mapRingHom`,
+  {forward}`AbstractMeasure.completedGroupAlgebraEquivOfFreeOfFinite_symm_apply`.
+* {forward}`AbstractMeasure.isHomeomorph_toCompletedGroupAlgebra_weak_of_free_of_finite`,
+  {forward}`AbstractMeasure.isTopologicalRing_weak_of_free_of_finite`,
+  {forward}`AbstractMeasure.compactSpace_weak_of_free_of_finite`.
 
 ## References
 
 * J. Rodrigues Jacinto and C. Williams,
-  [*An introduction to p-adic L-functions*](https://doi.org/10.2140/ent.2025.4.101),
-  Essential Number Theory **4** (2025), no. 1, 101–216, §3.3, Proposition 3.16.
+  [_An introduction to p-adic L-functions_](https://doi.org/10.2140/ent.2025.4.101),
+  Essential Number Theory *4* (2025), no. 1, 101–216, §3.3, Proposition 3.16.
 -/
 
 public noncomputable section
@@ -75,8 +89,8 @@ variable {R O : Type*} [ContinuousMul Γ] [LocallyCompactSpace Γ]
   [Algebra R O] [ContinuousSMul R O] [Module.Free R O] [Module.Finite R O]
 
 omit [Module.Free R O] in
-/-- `toCompletedGroupAlgebra` intertwines `mapScalars l` on measures with
-`completedGroupAlgebra.mapAddMonoidHom` along `l.toAddMonoidHom`. -/
+/-- {name}`toCompletedGroupAlgebra` intertwines $`\operatorname{mapScalars}(l)` on measures with
+{name}`completedGroupAlgebra.mapAddMonoidHom` along {lean}`l.toAddMonoidHom`. -/
 @[simp]
 theorem toCompletedGroupAlgebra_mapScalars (l : O →ₗ[R] R) (ν : D(Γ, O)) :
     toCompletedGroupAlgebra (mapScalars l ν) =
@@ -87,8 +101,8 @@ theorem toCompletedGroupAlgebra_mapScalars (l : O →ₗ[R] R) (ν : D(Γ, O)) :
     ContinuousMonoidHom.finiteProjectionAlgHom_coeff, finiteProjection_mapScalars,
     Finsupp.mapRange_apply, LinearMap.toAddMonoidHom_coe]
 
-/-- `toCompletedGroupAlgebra` intertwines `extendScalars O` on measures with
-`completedGroupAlgebra.mapRingHom` along `algebraMap R O`. -/
+/-- {name}`toCompletedGroupAlgebra` intertwines $`\operatorname{extendScalars}(O)` on measures with
+{name}`completedGroupAlgebra.mapRingHom` along {lean}`algebraMap R O`. -/
 @[simp]
 theorem toCompletedGroupAlgebra_extendScalars (μ : D(Γ, R)) :
     toCompletedGroupAlgebra (extendScalars O μ) =
@@ -99,8 +113,9 @@ theorem toCompletedGroupAlgebra_extendScalars (μ : D(Γ, R)) :
     ContinuousMonoidHom.finiteProjectionAlgHom_coeff, finiteProjection_extendScalars,
     Finsupp.mapRange_apply]
 
-/-- `toCompletedGroupAlgebra` intertwines `baseChangeAlgEquiv O` on `O ⊗[R] D(Γ, R)` with
-`completedGroupAlgebra.baseChangeEquiv R O Γ` on `O ⊗[R] R[[Γ]]`. -/
+/-- {name}`toCompletedGroupAlgebra` intertwines $`\operatorname{baseChangeAlgEquiv}(O)` on
+$`O \otimes_{R} D(\Gamma, R)` with {lean}`completedGroupAlgebra.baseChangeEquiv R O Γ` on
+$`O \otimes_{R} R[[\Gamma]]`. -/
 theorem toCompletedGroupAlgebra_baseChangeAlgEquiv (z : O ⊗[R] D(Γ, R)) :
     toCompletedGroupAlgebra (baseChangeAlgEquiv O z) =
       completedGroupAlgebra.baseChangeEquiv R O Γ
@@ -116,10 +131,11 @@ section ProfinitePadicInt
 
 variable [IsTopologicalGroup Γ] [TotallyDisconnectedSpace Γ]
 
-/-- **Surjectivity of `toCompletedGroupAlgebra` for finite free Hausdorff `ℤ_p`-algebras.** For a
-profinite group `Γ` and a Hausdorff topological commutative `ℤ_p`-algebra `O` that is finite and
-free over `ℤ_p` with continuous `ℤ_p`-action (`ContinuousSMul ℤ_[p] O`), every element of `O[[Γ]]`
-arises from an `O`-valued measure on `Γ`. -/
+/-- *Surjectivity of {name}`toCompletedGroupAlgebra` for finite free Hausdorff
+$`\mathbb{Z}_p`-algebras.* For a profinite group {lean}`Γ` and a Hausdorff topological commutative
+$`\mathbb{Z}_p`-algebra {lean}`O` that is finite and free over $`\mathbb{Z}_p` with continuous
+$`\mathbb{Z}_p`-action ({lean}`ContinuousSMul ℤ_[p] O`), every element of $`O[[\Gamma]]` arises from
+an {lean}`O`-valued measure on {lean}`Γ`. -/
 theorem toCompletedGroupAlgebra_surjective_of_free_of_finite (p : ℕ) [Fact p.Prime]
     (O : Type*) [CommRing O] [TopologicalSpace O] [IsTopologicalRing O] [T2Space O]
     [Algebra ℤ_[p] O] [ContinuousSMul ℤ_[p] O] [Module.Free ℤ_[p] O] [Module.Finite ℤ_[p] O] :
@@ -135,10 +151,11 @@ theorem toCompletedGroupAlgebra_surjective_of_free_of_finite (p : ℕ) [Fact p.P
     ← AlgEquiv.refl_toAlgHom, ← Algebra.TensorProduct.congr_apply, e.apply_symm_apply,
     AlgEquiv.apply_symm_apply]
 
-/-- **`O`-valued measures are the completed group algebra (Rodrigues Jacinto–Williams,
-Proposition 3.16).** For a profinite group `Γ` and a Hausdorff topological commutative
-`ℤ_p`-algebra `O` that is finite and free over `ℤ_p` with continuous `ℤ_p`-action, `D(Γ, O)` is
-canonically isomorphic as an `O`-algebra to `O[[Γ]]`. -/
+/-- *{lean}`O`-valued measures are the completed group algebra (Rodrigues Jacinto–Williams,
+Proposition 3.16).* For a profinite group {lean}`Γ` and a Hausdorff topological commutative
+$`\mathbb{Z}_p`-algebra {lean}`O` that is finite and free over $`\mathbb{Z}_p` with continuous
+$`\mathbb{Z}_p`-action, $`D(\Gamma, O)` is canonically isomorphic as an {lean}`O`-algebra to
+$`O[[\Gamma]]`. -/
 def completedGroupAlgebraEquivOfFreeOfFinite (p : ℕ) [Fact p.Prime]
     (O : Type*) [CommRing O] [TopologicalSpace O] [IsTopologicalRing O] [T2Space O]
     [Algebra ℤ_[p] O] [ContinuousSMul ℤ_[p] O] [Module.Free ℤ_[p] O] [Module.Finite ℤ_[p] O] :
@@ -146,8 +163,8 @@ def completedGroupAlgebraEquivOfFreeOfFinite (p : ℕ) [Fact p.Prime]
   AlgEquiv.ofBijective toCompletedGroupAlgebra
     ⟨toCompletedGroupAlgebra_injective, toCompletedGroupAlgebra_surjective_of_free_of_finite p O⟩
 
-/-- The forward map of `completedGroupAlgebraEquivOfFreeOfFinite p O` is
-`toCompletedGroupAlgebra`. -/
+/-- The forward map of {name}`completedGroupAlgebraEquivOfFreeOfFinite` applied to $`p` and $`O` is
+{name}`toCompletedGroupAlgebra`. -/
 @[simp]
 theorem coe_completedGroupAlgebraEquivOfFreeOfFinite {p : ℕ} [Fact p.Prime]
     {O : Type*} [CommRing O] [TopologicalSpace O] [IsTopologicalRing O] [T2Space O]
@@ -155,8 +172,8 @@ theorem coe_completedGroupAlgebraEquivOfFreeOfFinite {p : ℕ} [Fact p.Prime]
     ⇑(completedGroupAlgebraEquivOfFreeOfFinite (Γ := Γ) p O) = toCompletedGroupAlgebra :=
   funext <| AlgEquiv.ofBijective_apply _ _
 
-/-- Forgetting invertibility of `completedGroupAlgebraEquivOfFreeOfFinite p O` gives
-`toCompletedGroupAlgebra`. -/
+/-- Forgetting invertibility of {name}`completedGroupAlgebraEquivOfFreeOfFinite` applied to $`p` and
+$`O` gives {name}`toCompletedGroupAlgebra`. -/
 @[simp]
 theorem toAlgHom_completedGroupAlgebraEquivOfFreeOfFinite {p : ℕ} [Fact p.Prime]
     {O : Type*} [CommRing O] [TopologicalSpace O] [IsTopologicalRing O] [T2Space O]
@@ -164,8 +181,8 @@ theorem toAlgHom_completedGroupAlgebraEquivOfFreeOfFinite {p : ℕ} [Fact p.Prim
     (completedGroupAlgebraEquivOfFreeOfFinite (Γ := Γ) p O).toAlgHom = toCompletedGroupAlgebra :=
   AlgEquiv.toAlgHom_ofBijective _ _
 
-/-- `(completedGroupAlgebraEquivOfFreeOfFinite p O).symm` is a left inverse to
-`toCompletedGroupAlgebra`. -/
+/-- the inverse of {name}`completedGroupAlgebraEquivOfFreeOfFinite` applied to $`p` and $`O` is a
+left inverse to {name}`toCompletedGroupAlgebra`. -/
 @[simp]
 theorem completedGroupAlgebraEquivOfFreeOfFinite_symm_toCompletedGroupAlgebra
     {p : ℕ} [Fact p.Prime]
@@ -175,8 +192,8 @@ theorem completedGroupAlgebraEquivOfFreeOfFinite_symm_toCompletedGroupAlgebra
     (completedGroupAlgebraEquivOfFreeOfFinite p O).symm (toCompletedGroupAlgebra ν) = ν :=
   (completedGroupAlgebraEquivOfFreeOfFinite p O).symm_apply_apply ν
 
-/-- `toCompletedGroupAlgebra` is a right inverse to
-`(completedGroupAlgebraEquivOfFreeOfFinite p O).symm`. -/
+/-- {name}`toCompletedGroupAlgebra` is a right inverse to
+{lean}`(completedGroupAlgebraEquivOfFreeOfFinite (Γ := Γ) p O).symm`. -/
 @[simp]
 theorem toCompletedGroupAlgebra_completedGroupAlgebraEquivOfFreeOfFinite_symm
     {p : ℕ} [Fact p.Prime]
@@ -186,8 +203,8 @@ theorem toCompletedGroupAlgebra_completedGroupAlgebraEquivOfFreeOfFinite_symm
     toCompletedGroupAlgebra ((completedGroupAlgebraEquivOfFreeOfFinite p O).symm y) = y :=
   (completedGroupAlgebraEquivOfFreeOfFinite p O).apply_symm_apply y
 
-/-- `(completedGroupAlgebraEquivOfFreeOfFinite p O).symm` sends the group element `γ` in `O[[Γ]]`
-to `dirac O γ`. -/
+/-- the inverse of {name}`completedGroupAlgebraEquivOfFreeOfFinite` applied to $`p` and $`O` sends
+the group element {lean}`γ` in $`O[[\Gamma]]` to {lean}`dirac O γ`. -/
 @[simp]
 theorem completedGroupAlgebraEquivOfFreeOfFinite_symm_of {p : ℕ} [Fact p.Prime]
     {O : Type*} [CommRing O] [TopologicalSpace O] [IsTopologicalRing O] [T2Space O]
@@ -198,8 +215,9 @@ theorem completedGroupAlgebraEquivOfFreeOfFinite_symm_of {p : ℕ} [Fact p.Prime
   rw [← toCompletedGroupAlgebra_dirac,
     completedGroupAlgebraEquivOfFreeOfFinite_symm_toCompletedGroupAlgebra]
 
-/-- `(completedGroupAlgebraEquivOfFreeOfFinite p O).symm` intertwines coefficient extension along
-`algebraMap ℤ_[p] O` on `ℤ_p[[Γ]]` with `extendScalars O ∘ completedGroupAlgebraEquiv.symm`. -/
+/-- the inverse of {name}`completedGroupAlgebraEquivOfFreeOfFinite` applied to $`p` and $`O`
+intertwines coefficient extension along {lean}`algebraMap ℤ_[p] O` on $`\mathbb{Z}_p[[\Gamma]]` with
+{lean}`extendScalars O ∘ (completedGroupAlgebraEquiv (p := p) (Γ := Γ)).symm`. -/
 @[simp]
 theorem completedGroupAlgebraEquivOfFreeOfFinite_symm_mapRingHom {p : ℕ} [Fact p.Prime]
     {O : Type*} [CommRing O] [TopologicalSpace O] [IsTopologicalRing O] [T2Space O]
@@ -211,9 +229,10 @@ theorem completedGroupAlgebraEquivOfFreeOfFinite_symm_mapRingHom {p : ℕ} [Fact
   apply (completedGroupAlgebraEquivOfFreeOfFinite p O).injective
   simp
 
-/-- In any finite `ℤ_p`-basis `b` of `O`, `(completedGroupAlgebraEquivOfFreeOfFinite p O).symm`
-extracts each scalar coordinate in `ℤ_p[[Γ]]`, converts it to an integral measure, and recombines
-in `D(Γ, O)`. -/
+/-- In any finite $`\mathbb{Z}_p`-basis {lean}`b` of {lean}`O`,
+{lean}`(completedGroupAlgebraEquivOfFreeOfFinite (Γ := Γ) p O).symm` extracts each scalar
+coordinate in $`\mathbb{Z}_p[[\Gamma]]`, converts it to an integral measure, and recombines in
+$`D(\Gamma, O)`. -/
 theorem completedGroupAlgebraEquivOfFreeOfFinite_symm_apply {p : ℕ} [Fact p.Prime]
     {O : Type*} [CommRing O] [TopologicalSpace O] [IsTopologicalRing O] [T2Space O]
     [Algebra ℤ_[p] O] [ContinuousSMul ℤ_[p] O] [Module.Free ℤ_[p] O] [Module.Finite ℤ_[p] O]
@@ -238,11 +257,11 @@ theorem completedGroupAlgebraEquivOfFreeOfFinite_symm_apply {p : ℕ} [Fact p.Pr
     AlgEquiv.apply_symm_apply]
 
 open Topology in
-/-- **Weak-topology homeomorphism for finite free normed `ℤ_p`-algebras.** For a profinite group
-`Γ` and a normed commutative `ℤ_p`-algebra `O` that is finite and free over `ℤ_p` with continuous
-`ℤ_p`-action (`ContinuousSMul ℤ_[p] O`), `toCompletedGroupAlgebra : D(Γ, O) →ₐ[O] O[[Γ]]` is a
-homeomorphism from the weak topology on measures to the inverse-limit topology on the completed
-group algebra. -/
+/-- *Weak-topology homeomorphism for finite free normed $`\mathbb{Z}_p`-algebras.* For a profinite
+group {lean}`Γ` and a normed commutative $`\mathbb{Z}_p`-algebra {lean}`O` that is finite and free
+over $`\mathbb{Z}_p` with continuous $`\mathbb{Z}_p`-action ({lean}`ContinuousSMul ℤ_[p] O`),
+{lean}`(toCompletedGroupAlgebra : D(Γ, O) →ₐ[O] completedGroupAlgebra O Γ)` is a homeomorphism
+from the weak topology on measures to the inverse-limit topology on the completed group algebra. -/
 theorem isHomeomorph_toCompletedGroupAlgebra_weak_of_free_of_finite (p : ℕ) [Fact p.Prime]
     (O : Type*) [NormedCommRing O] [Algebra ℤ_[p] O] [ContinuousSMul ℤ_[p] O]
     [Module.Free ℤ_[p] O] [Module.Finite ℤ_[p] O] :
@@ -290,8 +309,9 @@ theorem isHomeomorph_toCompletedGroupAlgebra_weak_of_free_of_finite (p : ℕ) [F
     ⟨by rw [hO_coe]; exact continuous_toCompletedGroupAlgebra, hsymm_cont⟩
 
 open Topology in
-/-- For a profinite group `Γ` and a finite free normed `ℤ_p`-algebra `O` with continuous
-`ℤ_p`-action, `D(Γ, O)` is a topological ring for convolution and the weak topology. -/
+/-- For a profinite group {lean}`Γ` and a finite free normed $`\mathbb{Z}_p`-algebra {lean}`O` with
+continuous $`\mathbb{Z}_p`-action, $`D(\Gamma, O)` is a topological ring for convolution and the
+weak topology. -/
 theorem isTopologicalRing_weak_of_free_of_finite (p : ℕ) [Fact p.Prime]
     (O : Type*) [NormedCommRing O] [Algebra ℤ_[p] O] [ContinuousSMul ℤ_[p] O]
     [Module.Free ℤ_[p] O] [Module.Finite ℤ_[p] O] :
@@ -300,8 +320,9 @@ theorem isTopologicalRing_weak_of_free_of_finite (p : ℕ) [Fact p.Prime]
   exact (isHomeomorph_toCompletedGroupAlgebra_weak_of_free_of_finite (Γ := Γ) p O)
     |>.isInducing.isTopologicalRing (toCompletedGroupAlgebra (Γ := Γ) (R := O))
 
-/-- **Weak compactness of `O`-valued measures.** For a profinite group `Γ` and a finite free normed
-`ℤ_p`-algebra `O` with continuous `ℤ_p`-action, `D(Γ, O)` is compact for the weak topology. -/
+/-- *Weak compactness of {lean}`O`-valued measures.* For a profinite group {lean}`Γ` and a finite
+free normed $`\mathbb{Z}_p`-algebra {lean}`O` with continuous $`\mathbb{Z}_p`-action,
+$`D(\Gamma, O)` is compact for the weak topology. -/
 theorem compactSpace_weak_of_free_of_finite (p : ℕ) [Fact p.Prime]
     (O : Type*) [NormedCommRing O] [Algebra ℤ_[p] O] [ContinuousSMul ℤ_[p] O]
     [Module.Free ℤ_[p] O] [Module.Finite ℤ_[p] O] :
@@ -319,8 +340,10 @@ variable {p : ℕ} [Fact p.Prime] [IsTopologicalGroup Γ] [TotallyDisconnectedSp
   (O : Type*) [NormedCommRing O] [Algebra ℤ_[p] O] [ContinuousSMul ℤ_[p] O]
   [Module.Free ℤ_[p] O] [Module.Finite ℤ_[p] O]
 
-/-! Sanity check: `completedGroupAlgebraEquivOfFreeOfFinite p O` identifies `a • dirac O γ` with
-`a • completedGroupAlgebra.of O Γ γ`. -/
+/-! Sanity check: {name}`completedGroupAlgebraEquivOfFreeOfFinite` applied to $`p` and $`O`
+identifies $`a \cdot \operatorname{dirac}(O, \gamma)` with $`a` times
+{name (full := TauCeti.completedGroupAlgebra.of)}`completedGroupAlgebra.of` applied to $`O`,
+$`\Gamma` and $`\gamma`. -/
 
 example (a : O) (γ : Γ) :
     completedGroupAlgebraEquivOfFreeOfFinite p O (a • dirac O γ) =

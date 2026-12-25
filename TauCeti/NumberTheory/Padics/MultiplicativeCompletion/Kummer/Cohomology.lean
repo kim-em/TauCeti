@@ -17,24 +17,28 @@ import all TauCeti.Algebra.Category.ModuleCat.Tower.Basic
 import all TauCeti.Algebra.Category.ModuleCat.Tower.AddCommGroup
 import all TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
 import all TauCeti.RepresentationTheory.Homological.ContCohomology.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous p-adic Kummer theory
 
-For a field in which `p` is invertible, continuous degree-one cohomology of the compact
-Tate twist is the p-adic completion of `Kˣ`. The comparison uses finite-level Kummer classes
+For a field in which $`p` is invertible, continuous degree-one cohomology of the compact
+Tate twist is the p-adic completion of $`K^x`. The comparison uses finite-level Kummer classes
 and Tate's inverse-limit theorem; it needs no finite-generation hypothesis on the units.
 
-`padicKummerCohomologyEquiv` composes the compact coefficient comparison
-`compactTateCoeffLimitIso`, the Milnor isomorphism `kummerH1CohomologyLimitEquiv` and the
-limit Kummer isomorphism `padicKummerEquiv`. The standard
-`ContCohomology.explicitH1IsoContinuousCohomology` compares the canonical and discrete
-finite-level groups. The result is `ℤ_p`-linear, with a coefficient-projection formula for
-its inverse on any specified power-class representative.
+{forward (full := TauCeti.padicKummerCohomologyEquiv)}`padicKummerCohomologyEquiv` composes the
+compact coefficient comparison {forward_lean (ns := TauCeti)}`compactTateCoeffLimitIso`, the Milnor
+isomorphism {forward_lean (ns := TauCeti)}`kummerH1CohomologyLimitEquiv` and the limit Kummer
+isomorphism {forward_lean (ns := TauCeti)}`padicKummerEquiv`. The standard
+{name (full := TauCeti.ContCohomology.explicitH1IsoContinuousCohomology)}`ContCohomology.explicitH1IsoContinuousCohomology`
+compares the canonical and discrete finite-level groups. The result is $`\mathbb{Z}_p`-linear, with
+a coefficient-projection formula for its inverse on any specified power-class representative.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Chapter I, §2, Example 2.1, and Appendix B, Proposition 2.3.
+* K. Rubin, _Euler Systems_, Chapter I, §2, Example 2.1, and Appendix B, Proposition 2.3.
 -/
 
 public section
@@ -78,7 +82,7 @@ private def kummerH1TowerComparison :
       exact kummerH1LevelComparison_transition p K m x
   exact NatIso.ofComponents (fun m ↦ e m.unop) (fun f' ↦ f.naturality f')
 
-/-- The limit of canonical continuous `H¹` groups is the existing limit of discrete
+/-- The limit of canonical continuous $`H^1` groups is the existing limit of discrete
 Kummer cohomology groups, via the standard degree-one comparison in each coordinate. -/
 def kummerH1CanonicalLimitEquiv :
     (ContinuousCohomology.cohomologyTower (kummerCoeffTower p K) 1).lim ≃+
@@ -126,7 +130,7 @@ private theorem coeffMap_compactTateH1CoeffLimitEquiv (m : ℕ)
         (congrArg (fun f ↦ ContinuousCohomology.coeffMap f 1)
           (compactTateCoeffLimitIso_hom_π p K m)))
 
-/-- Continuous `H¹` of the compact Tate representation is the limit of the finite-level
+/-- Continuous $`H^1` of the compact Tate representation is the limit of the finite-level
 Kummer cohomology groups. -/
 private def compactTateH1LimitAddEquiv (hp : IsUnit (p : K)) :
     continuousCohomology 1 (compactTateCoefficients p K) ≃+ kummerH1Limit p K :=
@@ -204,7 +208,7 @@ private theorem compactTateH1LimitAddEquiv_smul (hp : IsUnit (p : K)) (a : ℤ_[
     ((compactTateH1Proj_smul p K m a x).trans
       (congrArg (a.appr m • ·) (compactTateH1LimitAddEquiv_apply p K hp m x).symm))
 
-/-- Continuous `H¹` of the compact Tate representation is p-adic linearly equivalent to
+/-- Continuous $`H^1` of the compact Tate representation is p-adic linearly equivalent to
 the limit of the finite-level Kummer cohomology groups. -/
 def compactTateH1LimitEquiv (hp : IsUnit (p : K)) :
     continuousCohomology 1 (compactTateCoefficients p K) ≃ₗ[ℤ_[p]] kummerH1Limit p K :=
@@ -290,8 +294,8 @@ theorem compactTateH1LimitContinuousLinearEquiv_symm_apply (hp : IsUnit (p : K))
       (compactTateH1LimitEquiv p K hp).symm y :=
   (rfl)
 
-/-- **p-adic Kummer theory:** continuous `H¹(G_K, ℤ_p(1))` is the p-adic completion of
-`Kˣ`, for every field in which `p` is invertible. -/
+/-- *p-adic Kummer theory:* continuous $`H^1(G_K, \mathbb{Z}_p(1))` is the p-adic completion of
+$`K^x`, for every field in which {lean}`p` is invertible. -/
 def padicKummerCohomologyEquiv (hp : IsUnit (p : K)) :
     continuousCohomology 1 (compactTateCoefficients p K) ≃ₗ[ℤ_[p]]
       Additive (padicCompletionUnits p K) :=

@@ -11,29 +11,36 @@ import TauCeti.Analysis.Normed.Field.RootsOfUnity
 import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.NumberTheory.Padics.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eliminating a logarithm in Yu's auxiliary function
 
-Write `x j = log (α j)` and distinguish the index `none`. Replacing the frequency
-`∑ j, λ j * x j` by `∑ j, (λ (some j) - b (some j) / b none * λ none) * x (some j)`
-changes it by `λ none / b none * ∑ j, b j * x j`. On the open p-adic exponential disc,
-the exponential preserves this error exactly. For integral exponents and an integral argument,
-the error is therefore at most `‖∏ j, α j ^ b j - 1‖ / ‖b none‖`.
+Write $`x(j) = \log(\alpha(j))` and distinguish the index {name}`none`. Replacing the frequency
+$`\sum_j \lambda(j) x(j)` by
+$`\sum_j \left(\lambda(\operatorname{some}(j)) - \frac{b(\operatorname{some}(j))}{b(\operatorname{none})} \lambda(\operatorname{none})\right) x(\operatorname{some}(j))`
+changes it by $`\frac{\lambda(\operatorname{none})}{b(\operatorname{none})} \sum_j b(j) x(j)`. On
+the open p-adic exponential disc, the exponential preserves this error exactly. For integral
+exponents and an integral argument, the error is therefore at most
+$`\left\|\prod_j \alpha(j)^{b(j)} - 1\right\| / \|b(\operatorname{none})\|`.
 
-The finite-sum estimate allows arbitrary coefficients bounded by `C`, including coefficients
+The finite-sum estimate allows arbitrary coefficients bounded by $`C`, including coefficients
 containing the binomial-polynomial factors and roots of unity in Yu's auxiliary functions.
 There is no cardinality factor in this estimate. It supplies the exponential comparison in
 Yu's Lemma 2.2; bounds on the polynomial factors are separate inputs.
 
-In Yu's setting `α j = β j ^ N ζ ^ r j` for a root of unity `ζ` that moves `β j ^ N` into the
-exponential disc. Then `‖∏ j, α j ^ b j - 1‖ ≤ ‖Θ‖` for `Θ = ∏ j, β j ^ b j - 1`
-(`Finset.norm_prod_pow_mul_pow_zpow_sub_one_le`): if `Θ` is in that disc, then so is the root of
-unity `ζ ^ (∑ j, r j b j)`, which is therefore `1`.
+In Yu's setting $`\alpha j = \beta j^N \zeta^r j` for a root of unity $`\zeta` that moves
+$`\beta j^N` into the exponential disc. Then
+$`\left\|\prod_j \alpha(j)^{b(j)} - 1\right\| \le \|\Theta\|` for
+$`\Theta = \prod_j \beta(j)^{b(j)} - 1` ({forward}`Finset.norm_prod_pow_mul_pow_zpow_sub_one_le`):
+if $`\Theta` is in that disc, then so is the root of unity $`\zeta^{\sum_j r(j) b(j)}`, which is
+therefore $`1`.
 
 ## References
 
-* K. Yu, *Linear forms in p-adic logarithms. II*, Compositio Math. 74 (1990), 15–113,
+* K. Yu, _Linear forms in p-adic logarithms. II_, Compositio Math. 74 (1990), 15–113,
   §2.4, Lemma 2.2.
 -/
 
@@ -47,11 +54,12 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime] {K : Type*} [NormedField K] [NormedAlgebra ℚ_[p] K]
 
-/-- **Removing Yu's roots of unity.** Let `ζ` be a root of unity such that the numbers
-`β j ^ N ζ ^ r j` lie in the exponential disc about `1`. Then
-`‖∏ j, (β j ^ N ζ ^ r j) ^ b j - 1‖ ≤ ‖∏ j, β j ^ b j - 1‖`. When the right side is smaller than
-the exponential radius, the root of unity `ζ ^ (∑ j, r j b j)` lies in the exponential disc, so it
-is `1`; otherwise the left side is already smaller than that radius. -/
+/-- *Removing Yu's roots of unity.* Let {lean}`ζ` be a root of unity such that the numbers
+$`\beta j^N \zeta^r j` lie in the exponential disc about $`1`. Then
+$`\left\|\prod_j \left(\beta(j)^N \zeta^{r(j)}\right)^{b(j)} - 1\right\| \le \left\|\prod_j \beta(j)^{b(j)} - 1\right\|`.
+When the right side is smaller than the exponential radius, the root of unity
+$`\zeta^{\sum_j r(j) b(j)}` lies in the exponential disc, so it is $`1`; otherwise the left side is
+already smaller than that radius. -/
 theorem _root_.Finset.norm_prod_pow_mul_pow_zpow_sub_one_le {ι : Type*} (s : Finset ι)
     {β : ι → K} {ζ : K} (hζ : IsOfFinOrder ζ) (N : ℕ) (r : ι → ℕ) (b : ι → ℤ)
     (hα : ∀ j ∈ s, ‖β j ^ N * ζ ^ r j - 1‖ < amiceRadius p 0) :
@@ -104,11 +112,11 @@ theorem _root_.Finset.norm_prod_pow_mul_pow_zpow_sub_one_le {ι : Type*} (s : Fi
 
 variable [CompleteSpace K] {ι : Type u} [Fintype ι]
 
-/-- **Exact error from eliminating the distinguished frequency.** Suppose `x j` are in the
-open p-adic exponential disc, `‖b (some j)‖ ≤ ‖b none‖ ≠ 0`, the exponents `l j` are integers,
-and `‖y‖ ≤ 1`. The two exponentials differ in norm by exactly
-`‖y‖ * ‖l none‖ / ‖b none‖ * ‖∑ j, b j * x j‖`. The integral-ratio condition ensures that the
-reduced frequency is still in the exponential disc, including at `p = 2`. -/
+/-- *Exact error from eliminating the distinguished frequency.* Suppose $`x(j)` are in the open
+p-adic exponential disc, $`\|b(\operatorname{some}(j))\| \le \|b(\operatorname{none})\| \ne 0`, the
+exponents $`l(j)` are integers, and $`\|y\| \le 1`. The two exponentials differ in norm by exactly
+{lean}`‖y‖ * ‖l none‖ / ‖b none‖ * ‖∑ j, b j * x j‖`. The integral-ratio condition ensures that the
+reduced frequency is still in the exponential disc, including at $`p = 2`. -/
 theorem norm_exp_sub_exp_eliminate {x b : Option ι → K}
     (hx : ∀ j, ‖x j‖ < amiceRadius p 0) (hb : b none ≠ 0)
     (hb_le : ∀ j : ι, ‖b (some j)‖ ≤ ‖b none‖) (l : Option ι → ℤ)
@@ -155,10 +163,10 @@ theorem norm_exp_sub_exp_eliminate {x b : Option ι → K}
   rw [hdiff, norm_mul, norm_mul, norm_div]
   ring
 
-/-- **Yu's exponential comparison.** For units `α j` in the exponential disc about `1`,
-replacing `log (α none)` using the integer relation `b` changes each exponential monomial by
-at most `‖∏ j, α j ^ b j - 1‖ / ‖b none‖`. The distinguished coefficient has maximal p-adic norm.
-The argument `y` may be any element of the closed unit ball. -/
+/-- *Yu's exponential comparison.* For units $`\alpha j` in the exponential disc about $`1`,
+replacing {lean}`log (α none)` using the integer relation {lean}`b` changes each exponential
+monomial by at most {lean}`‖∏ j, α j ^ b j - 1‖ / ‖b none‖`. The distinguished coefficient has
+maximal p-adic norm. The argument {lean}`y` may be any element of the closed unit ball. -/
 theorem norm_exp_sub_exp_eliminate_log_le {α : Option ι → K}
     (hα : ∀ j, ‖α j - 1‖ < amiceRadius p 0) (b : Option ι → ℤ)
     (hb : (b none : K) ≠ 0) (hb_le : ∀ j : ι, ‖(b (some j) : K)‖ ≤ ‖(b none : K)‖)
@@ -184,9 +192,9 @@ theorem norm_exp_sub_exp_eliminate_log_le {α : Option ι → K}
         (IsUltrametricDist.norm_intCast_le_one K _)
     _ = _ := by ring
 
-/-- **Finite-sum comparison for Yu's auxiliary functions.** If the coefficients have norms
-at most `C ≥ 0`, eliminating the distinguished logarithm changes the auxiliary value by at most
-`C * ‖∏ j, α j ^ b j - 1‖ / ‖b none‖`. The coefficients can depend on the argument and on a
+/-- *Finite-sum comparison for Yu's auxiliary functions.* If the coefficients have norms
+at most $`C \ge 0`, eliminating the distinguished logarithm changes the auxiliary value by at most
+{lean}`C * ‖∏ j, α j ^ b j - 1‖ / ‖b none‖`. The coefficients can depend on the argument and on a
 chosen derivative order: this estimate applies after fixing those parameters. -/
 theorem _root_.Finset.norm_sum_mul_exp_sub_sum_mul_exp_eliminate_log_le
     {κ : Type*} (s : Finset κ)

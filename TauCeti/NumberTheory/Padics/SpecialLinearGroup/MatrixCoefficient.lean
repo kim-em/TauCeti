@@ -18,67 +18,85 @@ import TauCeti.Algebra.MvPolynomial.Degrees
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Lift
 import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.MatrixCoefficient
 import TauCeti.RingTheory.SimpleRing.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Matrix coefficients of `Symᵏ(K²)` and the graded algebraic functions on `SL₂(ℤ_p)`
+# Matrix coefficients of $`\operatorname{Sym}^k(K^2)` and the graded algebraic functions on
+$`\operatorname{SL}_2(\mathbb{Z}_p)`
 
-Let `G` be a subgroup of `SL_n(ℤ_p)` acting on `W = Symᵏ(Kⁿ)` through `SL_n(ℤ_p) → GL_n(K)`
-(`TauCeti.symPowerSubgroupRep`), for a topological field `K` over `ℚ_p`. An endomorphism `A` of `W`
-gives the continuous matrix coefficient `g ↦ tr(A ∘ Symᵏ(g))` on `G`
-(`TauCeti.symPowerMatrixCoeff`); identifying `End_K(W) = W ⊗ W^*`, it sends `w ⊗ φ` to
-`g ↦ φ(g · w)`. Translating a matrix coefficient on both sides, `f ↦ (g ↦ f (g₁ * g * g₂))`,
-multiplies `A` on both sides, `A ↦ Symᵏ(g₂) ∘ A ∘ Symᵏ(g₁)`. The matrix coefficients are algebraic
-of degree at most `k`: the entries of the matrix of `Symᵏ(g)` are the coefficients of the forms
-`Xᵗ(g)`, of degree `k` in the entries of `g`.
+Let $`G` be a subgroup of $`\operatorname{SL}_n(\mathbb{Z}_p)` acting on
+$`W = \operatorname{Sym}^k(K^n)` through
+$`\operatorname{SL}_n(\mathbb{Z}_p) \to \operatorname{GL}_n(K)`
+({name}`TauCeti.symPowerSubgroupRep`), for a topological field $`K` over $`\mathbb{Q}_p`. An
+endomorphism $`A` of $`W` gives the continuous matrix coefficient
+$`g \mapsto tr(A \circ \operatorname{Sym}^k(g))` on $`G` ({forward}`TauCeti.symPowerMatrixCoeff`);
+identifying $`\operatorname{End}_K(W) = W \otimes W^*`, it sends $`w \otimes \varphi` to
+$`g \mapsto \varphi(g \cdot w)`. Translating a matrix coefficient on both sides,
+$`f \mapsto (g \mapsto f(g_1 g g_2))`, multiplies $`A` on both sides,
+$`A \mapsto \operatorname{Sym}^k(g_2) \circ A \circ \operatorname{Sym}^k(g_1)`. The matrix
+coefficients are algebraic of degree at most $`k`: the entries of the matrix of
+$`\operatorname{Sym}^k(g)` are the coefficients of the forms $`X^t(g)`, of degree $`k` in the
+entries of $`g`.
 
-For `n = 2` and `G` open, this file shows that for `k = m + 1` the matrix coefficients map
-isomorphically onto the graded piece `C^alg_{≤m+1} / C^alg_{≤m}` of the degree filtration of the
-algebraic functions (`TauCeti.symPowerMatrixCoeffEquiv`), with `W = Sym^{m+1}(K²)`. The isomorphism
-intertwines `A ↦ Sym(g₂) ∘ A ∘ Sym(g₁)` with the translation `f ↦ (g ↦ f (g₁ * g * g₂))`. These
-maps are not an action of `G × G`, since they reverse the order in `g₁`; with `g₁⁻¹` in place of
-`g₁` they become the actions `A ↦ Sym(g₂) ∘ A ∘ Sym(g₁)⁻¹` and `f ↦ (g ↦ f (g₁⁻¹ * g * g₂))` of
-`G × G`, so the graded pieces are `W ⊗ W^*` as representations of `G × G`: the graded form of the
-algebraic Peter–Weyl theorem for `G`.
+For $`n = 2` and $`G` open, this file shows that for $`k = m + 1` the matrix coefficients map
+isomorphically onto the graded piece $`C^{alg}_{\le m+1} / C^{alg}_{\le m}` of the degree filtration
+of the algebraic functions ({forward}`TauCeti.symPowerMatrixCoeffEquiv`), with
+$`W = \operatorname{Sym}^{m+1}(K^2)`. The isomorphism intertwines
+$`A \mapsto \operatorname{Sym}(g_2) \circ A \circ \operatorname{Sym}(g_1)` with the translation
+$`f \mapsto (g \mapsto f(g_1 g g_2))`. These maps are not an action of $`G \times G`, since they
+reverse the order in $`g_1`; with $`g_1^{-1}` in place of $`g_1` they become the actions
+$`A \mapsto \operatorname{Sym}(g_2) \circ A \circ \operatorname{Sym}(g_1)^{-1}` and
+$`f \mapsto (g \mapsto f(g_1^{-1} g g_2))` of $`G \times G`, so the graded pieces are
+$`W \otimes W^*` as representations of $`G \times G`: the graded form of the algebraic Peter–Weyl
+theorem for $`G`.
 
-The argument uses no weights. The `K`-subspace of those `A` whose matrix coefficient lies in a
-translation-stable subspace of `C(G, K)` is stable under multiplication on both sides by the
-operators `Symᵏ(g)`, `g ∈ G`. These span `End_K(W)`, because `W` is absolutely irreducible on the
-open subgroup `G` (`TauCeti.span_range_symPowerSubgroupRep_eq_top`), so the
-subspace is a two-sided ideal of the simple algebra `End_K(W)`, hence `0` or everything. The
-matrix coefficient of the endomorphism `w ↦ w(1, 0) · xᵏ` (with `w` read as a binary form) is
-`g ↦ g₀₀ᵏ`; it is nonzero and, for `G` open, not of degree `k - 1`, because an open subgroup is
-Zariski dense (`TauCeti.ker_polynomialRestriction_fin_two`). Injectivity onto the graded piece and
-the dimension count `(m + 2)²` of `TauCeti.finrank_algebraicFunctionsDegreeLE_quotient` give the
-isomorphism.
+The argument uses no weights. The $`K`-subspace of those $`A` whose matrix coefficient lies in a
+translation-stable subspace of $`C(G, K)` is stable under multiplication on both sides by the
+operators $`\operatorname{Sym}^k(g)`, $`g \in G`. These span $`\operatorname{End}_K(W)`, because
+$`W` is absolutely irreducible on the open subgroup $`G`
+({name}`TauCeti.span_range_symPowerSubgroupRep_eq_top`), so the subspace is a two-sided ideal of the
+simple algebra $`\operatorname{End}_K(W)`, hence $`0` or everything. The matrix coefficient of the
+endomorphism $`w \mapsto w(1, 0) \cdot x^k` (with $`w` read as a binary form) is
+$`g \mapsto g_{00}^k`; it is nonzero and, for $`G` open, not of degree $`k - 1`, because an open
+subgroup is Zariski dense ({name}`TauCeti.ker_polynomialRestriction_fin_two`). Injectivity onto the
+graded piece and the dimension count $`(m + 2)^2` of
+{name}`TauCeti.finrank_algebraicFunctionsDegreeLE_quotient` give the isomorphism.
 
 ## Main definitions
 
-* `TauCeti.symPowerMatrixCoeff`: the matrix coefficients `End_K(Symᵏ(Kⁿ)) → C(G, K)`.
-* `TauCeti.symPowerMatrixCoeffEquiv`: for open `G ≤ SL₂(ℤ_p)`, the isomorphism
-  `End_K(Sym^{m+1}(K²)) ≃ C^alg_{≤m+1} / C^alg_{≤m}`.
+* {forward}`TauCeti.symPowerMatrixCoeff`: the matrix coefficients
+  $`\operatorname{End}_K(\operatorname{Sym}^k(K^n)) \to C(G, K)`.
+* {forward}`TauCeti.symPowerMatrixCoeffEquiv`: for open $`G \le \operatorname{SL}_2(\mathbb{Z}_p)`,
+  the isomorphism
+  $`\operatorname{End}_K(\operatorname{Sym}^{m+1}(K^2)) \simeq C^{alg}_{\le m+1} / C^{alg}_{\le m}`.
 
 ## Main results
 
-* `TauCeti.symPowerMatrixCoeff_comp_mul_mul`: translating a matrix coefficient on both sides
-  multiplies the endomorphism on both sides.
-* `TauCeti.symPowerMatrixCoeff_mem_algebraicFunctionsDegreeLE`: the matrix coefficients of
-  `Symᵏ(Kⁿ)` are algebraic of degree at most `k`.
-* `TauCeti.comap_symPowerMatrixCoeff_eq_bot_or_eq_top`: on an open subgroup of `SL₂(ℤ_p)`,
-  `End_K(Symᵏ(K²)) = W ⊗ W^*` is irreducible under two-sided translation: the endomorphisms whose
-  matrix coefficients lie in a translation-stable subspace of `C(G, K)` are `0` or everything.
-* `TauCeti.symPowerMatrixCoeff_injective`: on an open subgroup of `SL₂(ℤ_p)`, the matrix
-  coefficients of `Symᵏ(K²)` are linearly independent.
-* `TauCeti.symPowerMatrixCoeff_succ_mem_algebraicFunctionsDegreeLE_iff_eq_zero`: on an open
-  subgroup of `SL₂(ℤ_p)`, a matrix coefficient of `Sym^{m+1}(K²)` has degree at most `m` only if
-  it is zero.
-* `TauCeti.symPowerMatrixCoeffEquiv_mul_mul`: the isomorphism with the graded piece intertwines
-  multiplication on both sides with two-sided translation.
+* {forward}`TauCeti.symPowerMatrixCoeff_comp_mul_mul`: translating a matrix coefficient on both
+  sides multiplies the endomorphism on both sides.
+* {forward}`TauCeti.symPowerMatrixCoeff_mem_algebraicFunctionsDegreeLE`: the matrix coefficients of
+  $`\operatorname{Sym}^k(K^n)` are algebraic of degree at most $`k`.
+* {forward}`TauCeti.comap_symPowerMatrixCoeff_eq_bot_or_eq_top`: on an open subgroup of
+  $`\operatorname{SL}_2(\mathbb{Z}_p)`,
+  $`\operatorname{End}_K(\operatorname{Sym}^k(K^2)) = W \otimes W^*` is irreducible under two-sided
+  translation: the endomorphisms whose matrix coefficients lie in a translation-stable subspace of
+  $`C(G, K)` are $`0` or everything.
+* {forward}`TauCeti.symPowerMatrixCoeff_injective`: on an open subgroup of
+  $`\operatorname{SL}_2(\mathbb{Z}_p)`, the matrix coefficients of $`\operatorname{Sym}^k(K^2)` are
+  linearly independent.
+* {forward}`TauCeti.symPowerMatrixCoeff_succ_mem_algebraicFunctionsDegreeLE_iff_eq_zero`: on an open
+  subgroup of $`\operatorname{SL}_2(\mathbb{Z}_p)`, a matrix coefficient of
+  $`\operatorname{Sym}^{m+1}(K^2)` has degree at most $`m` only if it is zero.
+* {forward}`TauCeti.symPowerMatrixCoeffEquiv_mul_mul`: the isomorphism with the graded piece
+  intertwines multiplication on both sides with two-sided translation.
 
 ## References
 
-* W. Fu, *Sharp bounds for multiplicities of Bianchi modular forms*, Ann. of Math. (2) 200
-  (2024), 123–152, §6, the description of `C^alg_{≤k} / C^alg_{≤k-1}`.
-* K. Ardakov and S. Wadsley, *On irreducible representations of compact `p`-adic analytic
+* W. Fu, _Sharp bounds for multiplicities of Bianchi modular forms_, Ann. of Math. (2) 200
+  (2024), 123–152, §6, the description of $`C^{alg}_{\le k} / C^{alg}_{\le k-1}`.
+* K. Ardakov and S. Wadsley, *On irreducible representations of compact $`p`-adic analytic
   groups*, Ann. of Math. (2) 178 (2013), 453–557, §11.2.
 -/
 
@@ -98,9 +116,9 @@ section MatrixCoeff
 variable (K : Type) [Field K] [Algebra ℚ_[p] K] [TopologicalSpace K] [IsTopologicalRing K]
   [ContinuousSMul ℚ_[p] K] {n : ℕ} (G : Subgroup (SpecialLinearGroup (Fin n) ℤ_[p])) (k : ℕ)
 
-/-- The trace of `A ∘ Symᵏ(g)` depends continuously on `g`: in the basis of pure symmetric tensors
-of standard basis vectors, the matrix of `Symᵏ(g)` is the image of a continuous matrix over
-`ℤ_p`. -/
+/-- The trace of $`A \circ \operatorname{Sym}^k(g)` depends continuously on $`g`: in the basis of
+pure symmetric tensors of standard basis vectors, the matrix of $`\operatorname{Sym}^k(g)` is the
+image of a continuous matrix over $`\mathbb{Z}_p`. -/
 private theorem continuous_trace_mul_symPowerSubgroupRep
     (A : Module.End K (Sym[K]^k(Fin n → K))) :
     Continuous fun g : G ↦ LinearMap.trace K _ (A * symPowerSubgroupRep K G k g) := by
@@ -112,9 +130,13 @@ private theorem continuous_trace_mul_symPowerSubgroupRep
   exact (continuous_const.matrix_mul ((continuous_toMatrix_symPowerRep.comp
     (SpecialLinearGroup.continuous_toGL.comp continuous_subtypeVal)).matrix_map hι)).matrix_trace
 
-/-- **Matrix coefficients of `Symᵏ(Kⁿ)`.** An endomorphism `A` of `Symᵏ(Kⁿ)` gives the continuous
-function `g ↦ tr(A ∘ Symᵏ(g))` on a subgroup `G` of `SL_n(ℤ_p)`, which acts through
-`SL_n(ℤ_p) → GL_n(K)`. Identifying `End_K(W) = W ⊗ W^*`, it sends `w ⊗ φ` to `g ↦ φ(g · w)`. -/
+/-- *Matrix coefficients of $`\operatorname{Sym}^k(K^n)`.* An endomorphism $`A` of
+$`\operatorname{Sym}^k(K^n)` gives the continuous function
+$`g \mapsto tr(A \circ \operatorname{Sym}^k(g))` on a subgroup {lean}`G` of
+$`\operatorname{SL}_n(\mathbb{Z}_p)`, which acts through
+$`\operatorname{SL}_n(\mathbb{Z}_p) \to \operatorname{GL}_n(K)`. Identifying
+$`\operatorname{End}_K(W) = W \otimes W^*`, it sends $`w \otimes \varphi` to
+$`g \mapsto \varphi(g \cdot w)`. -/
 noncomputable def symPowerMatrixCoeff : Module.End K (Sym[K]^k(Fin n → K)) →ₗ[K] C(G, K) where
   toFun A := ⟨_, continuous_trace_mul_symPowerSubgroupRep K G k A⟩
   map_add' A B := by
@@ -124,14 +146,16 @@ noncomputable def symPowerMatrixCoeff : Module.End K (Sym[K]^k(Fin n → K)) →
     ext g
     simp
 
-/-- The matrix coefficient of `A` takes at `g` the value `tr(A ∘ Symᵏ(g))`. -/
+/-- The matrix coefficient of {lean}`A` takes at {lean}`g` the value
+$`tr(A \circ \operatorname{Sym}^k(g))`. -/
 @[simp]
 theorem symPowerMatrixCoeff_apply (A : Module.End K (Sym[K]^k(Fin n → K))) (g : G) :
     symPowerMatrixCoeff K G k A g = LinearMap.trace K _ (A * symPowerSubgroupRep K G k g) :=
   (rfl)
 
-/-- **Matrix coefficients are equivariant.** Translating the matrix coefficient of `A` on both
-sides, `g ↦ f (g₁ * g * g₂)`, gives the matrix coefficient of `Symᵏ(g₂) ∘ A ∘ Symᵏ(g₁)`. -/
+/-- *Matrix coefficients are equivariant.* Translating the matrix coefficient of {lean}`A` on both
+sides, $`g \mapsto f(g_1 g g_2)`, gives the matrix coefficient of
+$`\operatorname{Sym}^k(g_2) \circ A \circ \operatorname{Sym}^k(g_1)`. -/
 theorem symPowerMatrixCoeff_comp_mul_mul (g₁ g₂ : G) (A : Module.End K (Sym[K]^k(Fin n → K))) :
     (symPowerMatrixCoeff K G k A).comp
         ⟨fun g ↦ g₁ * g * g₂, (continuous_const.mul continuous_id).mul continuous_const⟩ =
@@ -143,8 +167,8 @@ theorem symPowerMatrixCoeff_comp_mul_mul (g₁ g₂ : G) (A : Module.End K (Sym[
   rw [← mul_assoc, ← mul_assoc, LinearMap.trace_mul_comm]
   simp only [mul_assoc]
 
-/-- The coefficients of `∏_{i ∈ s} (∑ⱼ gⱼᵢ Xⱼ)`, a polynomial whose coefficients are functions of
-`g ∈ G`, are algebraic of degree at most the number of factors. -/
+/-- The coefficients of $`\prod_{i \in s} (\sum_j g_{ji} X_j)`, a polynomial whose coefficients are
+functions of $`g \in G`, are algebraic of degree at most the number of factors. -/
 private theorem coeff_prod_map_mem_algebraicFunctionsDegreeLE (s : Multiset (Fin n))
     (u : Fin n →₀ ℕ) :
     (s.map fun i ↦ ∑ j, C (entryFunction K G j i) * X j :
@@ -168,9 +192,10 @@ private theorem coeff_prod_map_mem_algebraicFunctionsDegreeLE (s : Multiset (Fin
     · rw [mul_zero]
       exact zero_mem _
 
-/-- **Matrix coefficients are algebraic.** Every matrix coefficient of `Symᵏ(Kⁿ)` on a subgroup
-`G` of `SL_n(ℤ_p)` is algebraic of degree at most `k`: the entries of the matrix of `Symᵏ(g)` are
-coefficients of the forms `Xᵗ(g)`, of degree `k` in the entries of `g`. -/
+/-- *Matrix coefficients are algebraic.* Every matrix coefficient of $`\operatorname{Sym}^k(K^n)` on
+a subgroup {lean}`G` of $`\operatorname{SL}_n(\mathbb{Z}_p)` is algebraic of degree at most
+{lean}`k`: the entries of the matrix of $`\operatorname{Sym}^k(g)` are coefficients of the forms
+$`X^t(g)`, of degree {lean}`k` in the entries of $`g`. -/
 theorem symPowerMatrixCoeff_mem_algebraicFunctionsDegreeLE
     (A : Module.End K (Sym[K]^k(Fin n → K))) :
     symPowerMatrixCoeff K G k A ∈ algebraicFunctionsDegreeLE K G k := by
@@ -211,7 +236,7 @@ theorem symPowerMatrixCoeff_mem_algebraicFunctionsDegreeLE
 
 end MatrixCoeff
 
-/-! ### Open subgroups of `SL₂(ℤ_p)` -/
+/-! ### Open subgroups of $`\operatorname{SL}_2(\mathbb{Z}_p)` -/
 
 section FinTwo
 
@@ -219,17 +244,17 @@ variable (K : Type) [Field K] [Algebra ℚ_[p] K] [TopologicalSpace K] [IsTopolo
   [ContinuousSMul ℚ_[p] K] {G : Subgroup (SpecialLinearGroup (Fin 2) ℤ_[p])}
 
 omit [Algebra ℚ_[p] K] [TopologicalSpace K] [IsTopologicalRing K] [ContinuousSMul ℚ_[p] K] in
-/-- The endomorphism `w ↦ w(1, 0) · xᵏ` of `Symᵏ(K²)`, where `w` is read as a binary form of
-degree `k` and `xᵏ` is the `k`-th power of the first standard basis vector. Its matrix coefficient
-is `g ↦ g₀₀ᵏ`. -/
+/-- The endomorphism $`w \mapsto w(1, 0) \cdot x^k` of $`\operatorname{Sym}^k(K^2)`, where $`w` is
+read as a binary form of degree {lean}`k` and $`x^k` is the {lean}`k`-th power of the first standard
+basis vector. Its matrix coefficient is $`g \mapsto g_{00}^k`. -/
 private noncomputable def firstEntryPowEnd (k : ℕ) : Module.End K (Sym[K]^k(Fin 2 → K)) :=
   (((aeval (Pi.single 0 1 : Fin 2 → K)).toLinearMap ∘ₗ
       (homogeneousSubmodule (Fin 2) K k).subtype) ∘ₗ
     (symPowerRepEquivPolynomialRep K 2 k).toLinearEquiv.toLinearMap).smulRight
     (⨂ₛ[K] _ : Fin k, (Pi.single 0 1 : Fin 2 → K))
 
-/-- The matrix coefficient of `firstEntryPowEnd` is the restriction of `x ^ k`, the `k`-th power
-of the upper left entry. -/
+/-- The matrix coefficient of {name}`firstEntryPowEnd` is the restriction of $`x^k`, the
+{lean}`k`-th power of the upper left entry. -/
 private theorem symPowerMatrixCoeff_firstEntryPowEnd (k : ℕ) :
     symPowerMatrixCoeff K G k (firstEntryPowEnd K k) =
       polynomialRestriction K G (X (0, 0) ^ k) := by
@@ -241,10 +266,11 @@ private theorem symPowerMatrixCoeff_firstEntryPowEnd (k : ℕ) :
     coe_symPowerRepEquivPolynomialRep_tprod, Fin.sum_univ_two,
     SpecialLinearGroup.coe_GL_coe_matrix, SpecialLinearGroup.map_apply_coe]
 
-/-- On an open subgroup of `SL₂(ℤ_p)`, the function `g ↦ g₀₀ ^ (m + 1)` is not algebraic of
-degree at most `m`. A polynomial `Q` of degree at most `m` restricting to it would make
-`x ^ (m + 1) - Q` a multiple of `xw - yz - 1`; substituting the curve `!![t, 1; -1, 0]` of
-determinant one gives `t ^ (m + 1) = Q(t, 1, -1, 0)`, which has degree at most `m`. -/
+/-- On an open subgroup of $`\operatorname{SL}_2(\mathbb{Z}_p)`, the function
+$`g \mapsto g_{00}^{m + 1}` is not algebraic of degree at most {lean}`m`. A polynomial $`Q` of
+degree at most {lean}`m` restricting to it would make $`x^{m + 1} - Q` a multiple of $`xw - yz - 1`;
+substituting the curve {forward_lean}`!![t, 1; -1, 0]` of determinant one gives
+$`t^{m + 1} = Q(t, 1, -1, 0)`, which has degree at most {lean}`m`. -/
 private theorem polynomialRestriction_X_pow_not_mem
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p]))) (m : ℕ) :
     polynomialRestriction K G (X (0, 0) ^ (m + 1)) ∉ algebraicFunctionsDegreeLE K G m := by
@@ -268,17 +294,19 @@ private theorem polynomialRestriction_X_pow_not_mem
   rw [← heq, totalDegree_X_pow] at hdeg
   omega
 
-/-- The matrix coefficient of `firstEntryPowEnd` is nonzero: it takes the value `1` at `1`. -/
+/-- The matrix coefficient of {name}`firstEntryPowEnd` is nonzero: it takes the value $`1` at $`1`.
+-/
 private theorem symPowerMatrixCoeff_firstEntryPowEnd_ne_zero (k : ℕ) :
     symPowerMatrixCoeff K G k (firstEntryPowEnd K k) ≠ 0 := by
   rw [symPowerMatrixCoeff_firstEntryPowEnd]
   intro h
   simpa using congr($h 1)
 
-/-- **`W ⊗ W^*` is irreducible under two-sided translation.** On an open subgroup `G` of
-`SL₂(ℤ_p)`, the endomorphisms of `W = Symᵏ(K²)` whose matrix coefficients lie in a `K`-subspace of
-`C(G, K)` stable under two-sided translation form `0` or everything: they form a two-sided ideal of
-the simple algebra `End_K(W)`, which `G` spans. -/
+/-- *$`W \otimes W^*` is irreducible under two-sided translation.* On an open subgroup {lean}`G` of
+$`\operatorname{SL}_2(\mathbb{Z}_p)`, the endomorphisms of $`W = \operatorname{Sym}^k(K^2)` whose
+matrix coefficients lie in a {lean}`K`-subspace of $`C(G, K)` stable under two-sided translation
+form $`0` or everything: they form a two-sided ideal of the simple algebra
+$`\operatorname{End}_K(W)`, which {lean}`G` spans. -/
 theorem comap_symPowerMatrixCoeff_eq_bot_or_eq_top
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p]))) (k : ℕ) (P : Submodule K C(G, K))
     (hP : ∀ g₁ g₂ : G, ∀ f ∈ P, f.comp
@@ -296,9 +324,9 @@ theorem comap_symPowerMatrixCoeff_eq_bot_or_eq_top
   rw [symPowerMatrixCoeff_comp_mul_mul] at h
   exact h
 
-/-- **Matrix coefficients are linearly independent.** On an open subgroup `G` of `SL₂(ℤ_p)`, an
-endomorphism of `Symᵏ(K²)` is determined by its matrix coefficient: `End_K(W) = W ⊗ W^*` embeds
-in `C(G, K)`. -/
+/-- *Matrix coefficients are linearly independent.* On an open subgroup {lean}`G` of
+$`\operatorname{SL}_2(\mathbb{Z}_p)`, an endomorphism of $`\operatorname{Sym}^k(K^2)` is determined
+by its matrix coefficient: $`\operatorname{End}_K(W) = W \otimes W^*` embeds in $`C(G, K)`. -/
 theorem symPowerMatrixCoeff_injective (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p])))
     (k : ℕ) : Function.Injective (symPowerMatrixCoeff K G k) := by
   rw [injective_iff_map_eq_zero]
@@ -312,9 +340,9 @@ theorem symPowerMatrixCoeff_injective (hG : IsOpen (G : Set (SpecialLinearGroup 
         (symPowerMatrixCoeff K G k) := h ▸ Submodule.mem_top
     exact (symPowerMatrixCoeff_firstEntryPowEnd_ne_zero K k (by simpa using hmem)).elim
 
-/-- **Matrix coefficients of `Sym^{m+1}(K²)` have exact degree `m + 1`.** On an open subgroup `G`
-of `SL₂(ℤ_p)`, a matrix coefficient of `Sym^{m+1}(K²)` is algebraic of degree at most `m` only if
-it is zero. -/
+/-- *Matrix coefficients of $`\operatorname{Sym}^{m+1}(K^2)` have exact degree $`m + 1`.* On an open
+subgroup {lean}`G` of $`\operatorname{SL}_2(\mathbb{Z}_p)`, a matrix coefficient of
+$`\operatorname{Sym}^{m+1}(K^2)` is algebraic of degree at most {lean}`m` only if it is zero. -/
 theorem symPowerMatrixCoeff_succ_mem_algebraicFunctionsDegreeLE_iff_eq_zero
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p]))) {m : ℕ}
     (A : Module.End K (Sym[K]^(m + 1)(Fin 2 → K))) :
@@ -327,8 +355,8 @@ theorem symPowerMatrixCoeff_succ_mem_algebraicFunctionsDegreeLE_iff_eq_zero
     exact Submodule.mem_top
 
 variable (G) in
-/-- The matrix coefficients of `Sym^{m+1}(K²)` followed by the projection to the graded piece
-`C^alg_{≤m+1} / C^alg_{≤m}`. -/
+/-- The matrix coefficients of $`\operatorname{Sym}^{m+1}(K^2)` followed by the projection to the
+graded piece $`C^{alg}_{\le m+1} / C^{alg}_{\le m}`. -/
 private noncomputable def symPowerMatrixCoeffGraded (m : ℕ) :
     Module.End K (Sym[K]^(m + 1)(Fin 2 → K)) →ₗ[K]
       algebraicFunctionsDegreeLE K G (m + 1) ⧸
@@ -351,8 +379,8 @@ private theorem finrank_end_symPower (m : ℕ) :
   rw [Module.finrank_linearMap, SymmetricPower.finrank_eq_choose, Module.finrank_fin_fun,
     show 2 + (m + 1) - 1 = m + 1 + 1 by omega, Nat.choose_succ_self_right, sq]
 
-/-- Matrix coefficients map `End_K(Sym^{m+1}(K²))` bijectively onto the graded piece: they are
-injective, and both sides have dimension `(m + 2)²`. -/
+/-- Matrix coefficients map $`\operatorname{End}_K(\operatorname{Sym}^{m+1}(K^2))` bijectively onto
+the graded piece: they are injective, and both sides have dimension $`(m + 2)^2`. -/
 private theorem symPowerMatrixCoeffGraded_bijective
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p]))) (m : ℕ) :
     Function.Bijective (symPowerMatrixCoeffGraded K G m) := by
@@ -365,11 +393,14 @@ private theorem symPowerMatrixCoeffGraded_bijective
     ((finrank_end_symPower K m).trans (finrank_algebraicFunctionsDegreeLE_quotient K hG m).symm)).mp
     (symPowerMatrixCoeffGraded_injective K hG m)
 
-/-- **The graded algebraic functions on an open subgroup of `SL₂(ℤ_p)` are `W ⊗ W^*`.** On an open
-subgroup `G` of `SL₂(ℤ_p)`, the matrix coefficients identify `End_K(Sym^{m+1}(K²))`, that is
-`W ⊗ W^*` for `W = Sym^{m+1}(K²)`, with the graded piece `C^alg_{≤m+1} / C^alg_{≤m}` of the degree
-filtration of the algebraic functions. It intertwines `A ↦ Sym^{m+1}(g₂) ∘ A ∘ Sym^{m+1}(g₁)` with
-the translation `f ↦ (g ↦ f (g₁ * g * g₂))` (`TauCeti.symPowerMatrixCoeffEquiv_mul_mul`). -/
+/-- *The graded algebraic functions on an open subgroup of $`\operatorname{SL}_2(\mathbb{Z}_p)` are
+$`W \otimes W^*`.* On an open subgroup {lean}`G` of $`\operatorname{SL}_2(\mathbb{Z}_p)`, the matrix
+coefficients identify $`\operatorname{End}_K(\operatorname{Sym}^{m+1}(K^2))`, that is
+$`W \otimes W^*` for $`W = \operatorname{Sym}^{m+1}(K^2)`, with the graded piece
+$`C^{alg}_{\le m+1} / C^{alg}_{\le m}` of the degree filtration of the algebraic functions. It
+intertwines $`A \mapsto \operatorname{Sym}^{m+1}(g_2) \circ A \circ \operatorname{Sym}^{m+1}(g_1)`
+with the translation $`f \mapsto (g \mapsto f(g_1 g g_2))`
+({forward}`TauCeti.symPowerMatrixCoeffEquiv_mul_mul`). -/
 noncomputable def symPowerMatrixCoeffEquiv
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p]))) (m : ℕ) :
     Module.End K (Sym[K]^(m + 1)(Fin 2 → K)) ≃ₗ[K]
@@ -378,7 +409,7 @@ noncomputable def symPowerMatrixCoeffEquiv
   LinearEquiv.ofBijective (symPowerMatrixCoeffGraded K G m)
     (symPowerMatrixCoeffGraded_bijective K hG m)
 
-/-- `symPowerMatrixCoeffEquiv` sends `A` to the class of its matrix coefficient. -/
+/-- {name}`symPowerMatrixCoeffEquiv` sends {lean}`A` to the class of its matrix coefficient. -/
 @[simp]
 theorem symPowerMatrixCoeffEquiv_apply (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p])))
     (m : ℕ) (A : Module.End K (Sym[K]^(m + 1)(Fin 2 → K))) :
@@ -387,10 +418,11 @@ theorem symPowerMatrixCoeffEquiv_apply (hG : IsOpen (G : Set (SpecialLinearGroup
         symPowerMatrixCoeff_mem_algebraicFunctionsDegreeLE K G (m + 1) A⟩ :=
   (rfl)
 
-/-- **`symPowerMatrixCoeffEquiv` intertwines two-sided multiplication with two-sided
-translation.** Multiplying `A` on both sides,
-`A ↦ Sym^{m+1}(g₂) ∘ A ∘ Sym^{m+1}(g₁)`, corresponds to translating the class of its matrix
-coefficient `f` to the class of `g ↦ f (g₁ * g * g₂)`. -/
+/-- *{name}`symPowerMatrixCoeffEquiv` intertwines two-sided multiplication with two-sided
+translation.* Multiplying {lean}`A` on both sides,
+$`A \mapsto \operatorname{Sym}^{m+1}(g_2) \circ A \circ \operatorname{Sym}^{m+1}(g_1)`, corresponds
+to translating the class of its matrix coefficient $`f` to the class of $`g \mapsto f(g_1 g g_2)`.
+-/
 theorem symPowerMatrixCoeffEquiv_mul_mul
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p]))) (m : ℕ) (g₁ g₂ : G)
     (A : Module.End K (Sym[K]^(m + 1)(Fin 2 → K))) :

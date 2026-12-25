@@ -17,39 +17,48 @@ import TauCeti.NumberTheory.Padics.PadicInt.TensorProduct
 import TauCeti.RingTheory.AdicCompletion.Basic
 import TauCeti.RingTheory.AdicCompletion.Finite
 import TauCeti.RingTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `p`-adic extensions of maps that detect divisibility by `p`
+# $`p`-adic extensions of maps that detect divisibility by $`p`
 
-Let `φ : M →ₗ[ℤ] T` be a `ℤ`-linear map from an abelian group to a `ℤ_[p]`-module, and let
-`φ.liftBaseChange ℤ_[p] : ℤ_[p] ⊗[ℤ] M →ₗ[ℤ_[p]] T` be its `ℤ_[p]`-linear extension. Say that
-`φ` *detects divisibility by `p ^ m`* when `φ x ∈ p ^ m • T` forces `x ∈ p ^ m • M`.
+Let $`\varphi : M \to T` be a $`\mathbb{Z}`-linear map from an abelian group to a
+$`\mathbb{Z}_p`-module, and let $`\varphi`'s {name}`LinearMap.liftBaseChange` to $`\mathbb{Z}_p`, a
+map from $`\mathbb{Z}_p \otimes_{\mathbb{Z}} M` to $`T`, be its $`\mathbb{Z}_p`-linear extension.
+Say that $`\varphi` _detects divisibility by $`p^m`_ when $`\varphi x \in p^m \cdot T` forces
+$`x \in p^m \cdot M`.
 
-* If `M` is a free `ℤ`-module and `φ` detects divisibility by every power of `p`, the
-  extension is injective (`LinearMap.injective_liftBaseChange_padicInt`).
-* If `φ` detects divisibility by `p` and the `p`-torsion of `T` lies in the image of the
-  extension (for instance, `T` has no `p`-torsion), the image of the extension is saturated: the
-  cokernel is a torsion-free `ℤ_[p]`-module
-  (`LinearMap.isTorsionFree_quotient_range_liftBaseChange_padicInt`).
-* If `M` has no `p`-torsion and the extension is injective with torsion-free cokernel, then `T`
-  has no `p`-torsion and `φ` detects divisibility by `p`
-  (`LinearMap.isSMulRegular_and_exists_eq_smul_of_injective_liftBaseChange_padicInt`). For free
-  `M` the converse holds as well
-  (`LinearMap.injective_liftBaseChange_padicInt_and_isTorsionFree_quotient_range_iff`).
+* If $`M` is a free $`\mathbb{Z}`-module and $`\varphi` detects divisibility by every power of $`p`,
+  the extension is injective ({forward}`LinearMap.injective_liftBaseChange_padicInt`).
+* If $`\varphi` detects divisibility by $`p` and the $`p`-torsion of $`T` lies in the image of the
+  extension (for instance, $`T` has no $`p`-torsion), the image of the extension is saturated: the
+  cokernel is a torsion-free $`\mathbb{Z}_p`-module
+  ({forward}`LinearMap.isTorsionFree_quotient_range_liftBaseChange_padicInt`).
+* If $`M` has no $`p`-torsion and the extension is injective with torsion-free cokernel, then $`T`
+  has no $`p`-torsion and $`\varphi` detects divisibility by $`p`
+  ({forward}`LinearMap.isSMulRegular_and_exists_eq_smul_of_injective_liftBaseChange_padicInt`). For
+  free $`M` the converse holds as well
+  ({forward}`LinearMap.injective_liftBaseChange_padicInt_and_isTorsionFree_quotient_range_iff`).
 
-The proofs rest on the density of `M` in `ℤ_[p] ⊗[ℤ] M`
-(`PadicInt.exists_eq_one_tmul_add_pow_smul`) and on the separation of `ℤ_[p] ⊗[ℤ] M` for the
-`p`-adic topology when `M` is free (`IsHausdorff.of_free`).
+The proofs rest on the density of $`M` in $`\mathbb{Z}_p \otimes_{\mathbb{Z}} M`
+({name}`PadicInt.exists_eq_one_tmul_add_pow_smul`) and on the separation of
+$`\mathbb{Z}_p \otimes_{\mathbb{Z}} M` for the $`p`-adic topology when $`M` is free
+({name}`IsHausdorff.of_free`).
 
-For abelian varieties `A` and `B` over a field and a prime `ℓ` invertible in it, the Tate
-realization `Hom(A, B) → Hom_{ℤ_ℓ}(T_ℓ A, T_ℓ B)` detects divisibility by every power of `ℓ`
-(Milne, Lemma 10.16). Once `Hom(A, B)` is known to be free, these results therefore give the
-embedding of `ℤ_ℓ ⊗ Hom(A, B)` into `Hom_{ℤ_ℓ}(T_ℓ A, T_ℓ B)` with torsion-free cokernel
-(Milne, Theorem 10.15).
+For abelian varieties $`A` and $`B` over a field and a prime $`\mathcal{l}` invertible in it, the
+Tate realization
+$`\operatorname{Hom}(A, B) \to \operatorname{Hom}_{\mathbb{Z}_{\mathcal{l}}}(T_{\mathcal{l}} A, T_{\mathcal{l}} B)`
+detects divisibility by every power of $`\mathcal{l}` (Milne, Lemma 10.16). Once
+$`\operatorname{Hom}(A, B)` is known to be free, these results therefore give the embedding of
+$`\mathbb{Z}_{\mathcal{l}} \otimes \operatorname{Hom}(A, B)` into
+$`\operatorname{Hom}_{\mathbb{Z}_{\mathcal{l}}}(T_{\mathcal{l}} A, T_{\mathcal{l}} B)` with
+torsion-free cokernel (Milne, Theorem 10.15).
 
 ## References
 
-* J. S. Milne, *Abelian Varieties* (2008), Lemma 10.16 and Theorem 10.15 with its proof.
+* J. S. Milne, _Abelian Varieties_ (2008), Lemma 10.16 and Theorem 10.15 with its proof.
 -/
 
 public section
@@ -61,9 +70,9 @@ namespace LinearMap
 variable {p : ℕ} [Fact p.Prime] {M T : Type*} [AddCommGroup M] [AddCommGroup T] [Module ℤ_[p] T]
   (φ : M →ₗ[ℤ] T)
 
-/-- **Injectivity of the `p`-adic extension.** For a free `ℤ`-module `M`, if `φ` detects
-divisibility by every power of `p`, its `ℤ_[p]`-linear extension to `ℤ_[p] ⊗[ℤ] M` is
-injective. -/
+/-- *Injectivity of the {lean}`p`-adic extension.* For a free $`\mathbb{Z}`-module {lean}`M`, if
+{lean}`φ` detects divisibility by every power of {lean}`p`, its $`\mathbb{Z}_p`-linear extension to
+$`\mathbb{Z}_p \otimes_{\mathbb{Z}} M` is injective. -/
 theorem injective_liftBaseChange_padicInt [Module.Free ℤ M]
     (h : ∀ (m : ℕ) (x : M) (t : T), φ x = (p : ℤ_[p]) ^ m • t → ∃ y, x = (p : ℤ) ^ m • y) :
     Function.Injective (φ.liftBaseChange ℤ_[p]) := by
@@ -77,10 +86,10 @@ theorem injective_liftBaseChange_padicInt [Module.Free ℤ M]
   obtain ⟨y, rfl⟩ := h m w _ hx
   exact ⟨1 ⊗ₜ y + t, by simp [smul_add, tmul_smul, ← Int.cast_smul_eq_zsmul ℤ_[p]]⟩
 
-/-- **Saturation of the image of the `p`-adic extension.** If `φ` detects divisibility by `p` and
-every element of `T` killed by `p` lies in the image of the `ℤ_[p]`-linear extension of `φ` (for
-instance, `T` has no `p`-torsion), then an element of `T` lies in that image as soon as some
-nonzero multiple of it does. -/
+/-- *Saturation of the image of the {lean}`p`-adic extension.* If {lean}`φ` detects divisibility by
+{lean}`p` and every element of {lean}`T` killed by {lean}`p` lies in the image of the
+$`\mathbb{Z}_p`-linear extension of {lean}`φ` (for instance, {lean}`T` has no {lean}`p`-torsion),
+then an element of {lean}`T` lies in that image as soon as some nonzero multiple of it does. -/
 theorem mem_range_liftBaseChange_padicInt_of_smul_mem
     (hT : ∀ t : T, (p : ℤ_[p]) • t = 0 → t ∈ range (φ.liftBaseChange ℤ_[p]))
     (h : ∀ (x : M) (t : T), φ x = (p : ℤ_[p]) • t → ∃ y, x = (p : ℤ) • y) {r : ℤ_[p]}
@@ -101,10 +110,10 @@ theorem mem_range_liftBaseChange_padicInt_of_smul_mem
     rw [map_add, liftBaseChange_one_tmul, smul_sub, hx', sub_self])
   exact (Submodule.sub_mem_iff_left _ (mem_range_self _ _)).1 hu
 
-/-- **Torsion-freeness of the cokernel of the `p`-adic extension.** If `φ` detects divisibility
-by `p` and every element of `T` killed by `p` lies in the image of the `ℤ_[p]`-linear extension of
-`φ` (for instance, `T` has no `p`-torsion), the cokernel of the extension is a torsion-free
-`ℤ_[p]`-module. -/
+/-- *Torsion-freeness of the cokernel of the {lean}`p`-adic extension.* If {lean}`φ` detects
+divisibility by {lean}`p` and every element of {lean}`T` killed by {lean}`p` lies in the image of
+the $`\mathbb{Z}_p`-linear extension of {lean}`φ` (for instance, {lean}`T` has no
+{lean}`p`-torsion), the cokernel of the extension is a torsion-free $`\mathbb{Z}_p`-module. -/
 theorem isTorsionFree_quotient_range_liftBaseChange_padicInt
     (hT : ∀ t : T, (p : ℤ_[p]) • t = 0 → t ∈ range (φ.liftBaseChange ℤ_[p]))
     (h : ∀ (x : M) (t : T), φ x = (p : ℤ_[p]) • t → ∃ y, x = (p : ℤ) • y) :
@@ -112,9 +121,9 @@ theorem isTorsionFree_quotient_range_liftBaseChange_padicInt
   Submodule.isTorsionFree_quotient_iff.2 fun _ _ hr ht ↦
     φ.mem_range_liftBaseChange_padicInt_of_smul_mem hT h hr.ne_zero ht
 
-/-- **Necessary conditions for a saturated embedding.** If `M` has no `p`-torsion and the
-`ℤ_[p]`-linear extension of `φ` is injective with torsion-free cokernel, then `T` has no
-`p`-torsion and `φ` detects divisibility by `p`. -/
+/-- *Necessary conditions for a saturated embedding.* If {lean}`M` has no {lean}`p`-torsion and the
+$`\mathbb{Z}_p`-linear extension of {lean}`φ` is injective with torsion-free cokernel, then
+{lean}`T` has no {lean}`p`-torsion and {lean}`φ` detects divisibility by {lean}`p`. -/
 theorem isSMulRegular_and_exists_eq_smul_of_injective_liftBaseChange_padicInt
     (hM : IsSMulRegular M (p : ℤ)) (hinj : Function.Injective (φ.liftBaseChange ℤ_[p]))
     (htf : Module.IsTorsionFree ℤ_[p] (T ⧸ range (φ.liftBaseChange ℤ_[p]))) :
@@ -137,9 +146,9 @@ theorem isSMulRegular_and_exists_eq_smul_of_injective_liftBaseChange_padicInt
     rw [← liftBaseChange_one_tmul ℤ_[p], ← map_smul] at hx
     exact PadicInt.exists_eq_smul_of_one_tmul_eq_smul (hinj hx)
 
-/-- **Characterization of the `p`-adic extension.** For a free `ℤ`-module `M`, the
-`ℤ_[p]`-linear extension of `φ` is injective with torsion-free cokernel exactly when `T` has no
-`p`-torsion and `φ` detects divisibility by `p`. -/
+/-- *Characterization of the {lean}`p`-adic extension.* For a free $`\mathbb{Z}`-module {lean}`M`,
+the $`\mathbb{Z}_p`-linear extension of {lean}`φ` is injective with torsion-free cokernel exactly
+when {lean}`T` has no {lean}`p`-torsion and {lean}`φ` detects divisibility by {lean}`p`. -/
 theorem injective_liftBaseChange_padicInt_and_isTorsionFree_quotient_range_iff
     [Module.Free ℤ M] :
     Function.Injective (φ.liftBaseChange ℤ_[p]) ∧

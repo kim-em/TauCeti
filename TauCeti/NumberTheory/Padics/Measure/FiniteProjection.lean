@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.Padics.Measure.Topology
 public import Mathlib.LinearAlgebra.Finsupp.Pi
 public import TauCeti.Topology.ContinuousMap.FiberIndicator
 
+set_option doc.verso true
+
 /-!
 # Finite projections of abstract measures
 
@@ -18,7 +20,7 @@ identifies measures on a finite discrete space with finitely supported coefficie
 proves that binary projections already determine a measure on a profinite space.
 
 The construction follows the finite-coefficient description in Rodrigues Jacinto and Williams,
-*An introduction to p-adic L-functions*, Sections 3.2--3.3.
+_An introduction to p-adic L-functions_, Sections 3.2--3.3.
 -/
 
 public noncomputable section
@@ -33,7 +35,7 @@ section TopologicalRing
 
 variable [TopologicalSpace R] [CommRing R] [IsTopologicalRing R]
 
-/-- The finite projection of a measure records its values on all fibres of `q`. -/
+/-- The finite projection of a measure records its values on all fibres of {lean}`q`. -/
 def finiteProjection [Finite A] [DiscreteTopology A] (q : C(X, A)) :
     D(X, R) →ₗ[R] A →₀ R :=
   let coefficients : D(X, R) →ₗ[R] (A → R) :=
@@ -72,7 +74,7 @@ theorem finiteProjection_dirac [Finite A] [DiscreteTopology A]
   simp only [finiteProjection_apply, dirac_apply, fiberIndicator_apply, Finsupp.single_apply]
   exact if_congr eq_comm rfl rfl
 
-/-- A fibre of `q` that is empty carries no mass. -/
+/-- A fibre of {lean}`q` that is empty carries no mass. -/
 theorem finiteProjection_apply_of_notMem_range [Finite A] [DiscreteTopology A] {q : C(X, A)}
     (μ : D(X, R)) {a : A} (ha : a ∉ Set.range q) : finiteProjection q μ a = 0 := by
   rw [finiteProjection_apply, fiberIndicator_eq_zero_of_notMem_range ha, map_zero]
@@ -114,7 +116,7 @@ theorem sum_finiteProjection [Finite A] [DiscreteTopology A]
   rw [Finsupp.sum_fintype _ _ fun _ ↦ rfl, ← h1, apply_comp_eq_sum_finiteProjection]
   simp
 
-/-- A finitely supported coefficient function on `A` defines the corresponding finite linear
+/-- A finitely supported coefficient function on {lean}`A` defines the corresponding finite linear
 combination of Dirac measures. -/
 def ofFiniteCoefficients :
     (A →₀ R) →ₗ[R] D(A, R) :=

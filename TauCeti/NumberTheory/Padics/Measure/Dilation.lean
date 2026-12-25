@@ -7,28 +7,31 @@ module
 
 public import TauCeti.NumberTheory.Padics.BinomialSeries
 public import TauCeti.NumberTheory.Padics.Measure.AmiceOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilation and unit-supported Mahler primitives
 
-Pushforward of a measure by multiplication by a p-adic integer `a` substitutes
-`binomialSeries R a - 1` into its Amice transform. The substitution depends continuously on `a`
-for the coefficientwise topology, even when `a` is zero or a nonunit.
+Pushforward of a measure by multiplication by a p-adic integer $`a` substitutes
+$`\operatorname{binomialSeries}(R, a) - 1` into its Amice transform. The substitution depends
+continuously on $`a` for the coefficientwise topology, even when $`a` is zero or a nonunit.
 
-For a unit `a`, the inverse Mahler operator satisfies
-`H(F((1 + X)^a - 1)) = a⁻¹ • (H F)((1 + X)^a - 1)`.
+For a unit $`a`, the inverse Mahler operator satisfies
+$`H(F((1 + X)^a - 1)) = a^{-1} \cdot (H F)((1 + X)^a - 1)`.
 This transports the covariance of division by the coordinate on unit-supported measures to
 formal power series. Unit dilation also preserves the kernel of psi; dilation by a nonunit
 need not do so, since it can move a unit atom off the units. All primes, including two, are allowed.
 
 Applied to a Dirac measure, the dilation formula gives the Mahler expansion
-`PadicInt.mahler_mul` of `x ↦ (a x choose n)`.
+{forward}`PadicInt.mahler_mul` of $`x \mapsto \binom{a x}{n}`.
 
 ## References
 
-J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.5.5 and
+J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.5.5 and
 Proposition 12.5. We use Mathlib's Amice transform and the existing measure-theoretic
-`AbstractMeasure.inverseWeight_map_mulLeft_unit`.
+{name}`AbstractMeasure.inverseWeight_map_mulLeft_unit`.
 -/
 
 public section
@@ -65,10 +68,10 @@ end AbstractMeasure
 
 namespace PadicInt
 
-/-- **Mahler functions of a dilation.** For `a ∈ ℤ_p`, the function `x ↦ (a x choose n)` is the
-integral combination `∑_{k ≤ n} c_{n,k} (x choose k)`, where `c_{n,k}` is the coefficient of `Tⁿ`
-in `((1 + T) ^ a - 1) ^ k`. This is the coefficientwise form of
-`(1 + T) ^ (a x) = ((1 + T) ^ a) ^ x = ∑ₖ (x choose k) ((1 + T) ^ a - 1) ^ k`. -/
+/-- *Mahler functions of a dilation.* For $`a \in \mathbb{Z}_p`, the function
+$`x \mapsto \binom{a x}{n}` is the integral combination $`\sum_{k \le n} c_{n,k} \binom{x}{k}`,
+where $`c_{n,k}` is the coefficient of $`T^n` in $`((1 + T)^a - 1)^k`. This is the coefficientwise
+form of $`(1 + T)^{a x} = ((1 + T)^a)^x = \sum_k \binom{x}{k} ((1 + T)^a - 1)^k`. -/
 theorem mahler_mul (a x : ℤ_[p]) (n : ℕ) :
     mahler n (a * x) = ∑ k ∈ Finset.range (n + 1),
       coeff n ((binomialSeries ℤ_[p] a - 1) ^ k) * mahler k x := by

@@ -9,22 +9,24 @@ public import TauCeti.NumberTheory.Padics.Measure.RootAveraging.Polynomial
 public import TauCeti.NumberTheory.Padics.Measure.RootTranslation
 import TauCeti.NumberTheory.Padics.Measure.Topology.Amice
 
+set_option doc.verso true
+
 /-!
 # Integral root averaging and descent
 
-The sum of the `p` root translates of an integral power series is `p` times its
-Frobenius-after-psi projection, after embedding the coefficients into the integers of `ℂ_p`.
-The root translates are topological evaluations: their arguments may have nonzero constant
-terms. All series carry the coefficientwise p-adic topology.
+The sum of the $`p` root translates of an integral power series is $`p` times its
+Frobenius-after-psi projection, after embedding the coefficients into the integers of
+$`\mathbb{C}_p`. The root translates are topological evaluations: their arguments may have nonzero
+constant terms. All series carry the coefficientwise p-adic topology.
 
-The average descends uniquely to an integral series before Frobenius, namely `psiSeries p F`.
-Thus neither division by `p` in the receiving integer ring nor an inverse substitution is
-needed to recover psi. The identity follows from polynomial root averaging by continuity and
-density of polynomials.
+The average descends uniquely to an integral series before Frobenius, namely
+$`\operatorname{psiSeries}(p, F)`. Thus neither division by $`p` in the receiving integer ring nor
+an inverse substitution is needed to recover psi. The identity follows from polynomial root
+averaging by continuity and density of polynomials.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
   §3.5.3–3.5.5, equations (3-5), (3-6), and (3-9).
 -/
 
@@ -38,7 +40,7 @@ namespace IsPrimitiveRoot
 
 variable {p : ℕ} [Fact p.Prime] {ζ : 𝓞_ℂ_[p]}
 
-/-- The integral root-average identity for every integral power series. The factor `p`
+/-- The integral root-average identity for every integral power series. The factor {lean}`p`
 remains on the integral side, including at the prime two. -/
 theorem sum_rootTranslation (hζ : IsPrimitiveRoot ζ p) (F : ℤ_[p]⟦X⟧) :
     ∑ i : Fin p, rootTranslation p ζ hζ.pow_eq_one (i : ℕ) F =

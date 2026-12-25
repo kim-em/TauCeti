@@ -16,30 +16,38 @@ import TauCeti.FieldTheory.IntermediateField.ScalarTower
 import TauCeti.Algebra.Polynomial.Eval.Nonarchimedean
 import TauCeti.Analysis.Normed.Ring.UnitBall
 import TauCeti.NumberTheory.Padics.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norms on the integers of an intermediate field over `ℚ_p`
+# Norms on the integers of an intermediate field over $`\mathbb{Q}_p`
 
-Let `Ω` be a normed field which is a normed `ℚ_p`-algebra, with a compatible `ℤ_p`-algebra
-structure, and let `ℚ_p ⊆ K ⊆ Ω` be an intermediate field, for instance a level of the local
-cyclotomic tower. Its ring of integers `integralClosure ℤ_p K` carries the norm inherited from
-`Ω`. Such a norm is ultrametric, because it is bounded on the natural numbers.
+Let $`\Omega` be a normed field which is a normed $`\mathbb{Q}_p`-algebra, with a compatible
+$`\mathbb{Z}_p`-algebra structure, and let $`\mathbb{Q}_p \subseteq K \subseteq \Omega` be an
+intermediate field, for instance a level of the local cyclotomic tower. Its ring of integers
+$`\operatorname{integralClosure}(\mathbb{Z}_p, K)` carries the norm inherited from $`\Omega`. Such a
+norm is ultrametric, because it is bounded on the natural numbers.
 
-This file records the basic metric structure of `integralClosure ℤ_p K`:
+This file records the basic metric structure of $`\operatorname{integralClosure}(\mathbb{Z}_p, K)`:
 
-* the scalar map `ℤ_p → integralClosure ℤ_p K` preserves norms, so it is an isometry and
-  `integralClosure ℤ_p K` is a topological `ℤ_p`-module;
+* the scalar map $`\mathbb{Z}_p \to \operatorname{integralClosure}(\mathbb{Z}_p, K)` preserves
+  norms, so it is an isometry and $`\operatorname{integralClosure}(\mathbb{Z}_p, K)` is a
+  topological $`\mathbb{Z}_p`-module;
 * every element has norm at most one, so every unit has norm one;
 * the norm topology is linear: the open balls about zero are ideals.
 
 ## Main results
 
-* `TauCeti.norm_algebraMap_integralClosure`: `‖(a : integralClosure ℤ_p K)‖ = ‖a‖` for
-  `a : ℤ_p`.
-* `TauCeti.norm_integralClosure_le_one`: `‖x‖ ≤ 1` for `x : integralClosure ℤ_p K`.
-* `TauCeti.norm_integralClosure_eq_one_of_isUnit`: units of `integralClosure ℤ_p K` have norm one.
-* The instances `ContinuousSMul ℤ_p (integralClosure ℤ_p K)` and
-  `IsLinearTopology (integralClosure ℤ_p K) (integralClosure ℤ_p K)`.
+* {forward}`TauCeti.norm_algebraMap_integralClosure`:
+  $`\|(a : \operatorname{integralClosure}(\mathbb{Z}_p, K))\| = \|a\|` for $`a : \mathbb{Z}_p`.
+* {forward}`TauCeti.norm_integralClosure_le_one`: $`\|x\| \le 1` for
+  $`x : \operatorname{integralClosure}(\mathbb{Z}_p, K)`.
+* {forward}`TauCeti.norm_integralClosure_eq_one_of_isUnit`: units of
+  $`\operatorname{integralClosure}(\mathbb{Z}_p, K)` have norm one.
+* The instances the instance {name}`ContinuousSMul` of $`\mathbb{Z}_p` on {name}`integralClosure`
+  $`(\mathbb{Z}_p, K)` and
+  $`\operatorname{IsLinearTopology}(\operatorname{integralClosure}(\mathbb{Z}_p, K), \operatorname{integralClosure}(\mathbb{Z}_p, K))`.
 -/
 
 public section
@@ -49,26 +57,28 @@ namespace TauCeti
 variable (p : ℕ) [Fact p.Prime] (Ω : Type*) [NormedField Ω] [NormedAlgebra ℚ_[p] Ω]
   [Algebra ℤ_[p] Ω] [IsScalarTower ℤ_[p] ℚ_[p] Ω]
 
-/-- The norm of a `p`-adic integer in the integers of an intermediate field `ℚ_p ⊆ K ⊆ Ω` is its
-`p`-adic norm. -/
+/-- The norm of a {lean}`p`-adic integer in the integers of an intermediate field
+$`\mathbb{Q}_p \subseteq K \subseteq \Omega` is its {lean}`p`-adic norm. -/
 theorem norm_algebraMap_integralClosure (K : IntermediateField ℚ_[p] Ω) (a : ℤ_[p]) :
     ‖algebraMap ℤ_[p] (integralClosure ℤ_[p] K) a‖ = ‖a‖ := by
   have h : ((algebraMap ℤ_[p] (integralClosure ℤ_[p] K) a : K) : Ω) = algebraMap ℤ_[p] Ω a := by
     simp [IsScalarTower.algebraMap_apply ℤ_[p] K Ω]
   rw [AddSubgroupClass.coe_norm, AddSubgroupClass.coe_norm, h, PadicInt.norm_algebraMap]
 
-/-- The scalar map `ℤ_p → integralClosure ℤ_p K` into the integers of an intermediate field
-`ℚ_p ⊆ K ⊆ Ω` is an isometry. -/
+/-- The scalar map $`\mathbb{Z}_p \to \operatorname{integralClosure}(\mathbb{Z}_p, K)` into the
+integers of an intermediate field $`\mathbb{Q}_p \subseteq K \subseteq \Omega` is an isometry. -/
 theorem isometry_algebraMap_integralClosure (K : IntermediateField ℚ_[p] Ω) :
     Isometry (algebraMap ℤ_[p] (integralClosure ℤ_[p] K)) :=
   AddMonoidHomClass.isometry_of_norm _ (norm_algebraMap_integralClosure p Ω K)
 
-/-- The integers of an intermediate field `ℚ_p ⊆ K ⊆ Ω` are a topological `ℤ_p`-module. -/
+/-- The integers of an intermediate field $`\mathbb{Q}_p \subseteq K \subseteq \Omega` are a
+topological $`\mathbb{Z}_p`-module. -/
 instance continuousSMul_integralClosure (K : IntermediateField ℚ_[p] Ω) :
     ContinuousSMul ℤ_[p] (integralClosure ℤ_[p] K) :=
   continuousSMul_of_algebraMap _ _ (isometry_algebraMap_integralClosure p Ω K).continuous
 
-/-- Every element of the integers of an intermediate field `ℚ_p ⊆ K ⊆ Ω` has norm at most one. -/
+/-- Every element of the integers of an intermediate field
+$`\mathbb{Q}_p \subseteq K \subseteq \Omega` has norm at most one. -/
 theorem norm_integralClosure_le_one {K : IntermediateField ℚ_[p] Ω}
     (x : integralClosure ℤ_[p] K) : ‖x‖ ≤ 1 := by
   have := IsUltrametricDist.of_normedAlgebra ℚ_[p] (L := Ω)
@@ -78,14 +88,16 @@ theorem norm_integralClosure_le_one {K : IntermediateField ℚ_[p] Ω}
     norm_nonneg norm_mul_le (fun x n _ ↦ norm_pow x n)
     (fun a ↦ (PadicInt.norm_algebraMap a).trans_le (PadicInt.norm_le_one a)) hx
 
-/-- Every unit of the integers of an intermediate field `ℚ_p ⊆ K ⊆ Ω` has norm one. -/
+/-- Every unit of the integers of an intermediate field $`\mathbb{Q}_p \subseteq K \subseteq \Omega`
+has norm one. -/
 theorem norm_integralClosure_eq_one_of_isUnit {K : IntermediateField ℚ_[p] Ω}
     {x : integralClosure ℤ_[p] K} (hx : IsUnit x) : ‖x‖ = 1 :=
   norm_map_eq_one_of_isUnit (φ := (integralClosure ℤ_[p] _).val.toRingHom)
     (norm_integralClosure_le_one p Ω) hx
 
-/-- The norm topology on the integers of an intermediate field `ℚ_p ⊆ K ⊆ Ω` is linear: the open
-balls about zero are ideals, since every element has norm at most one. -/
+/-- The norm topology on the integers of an intermediate field
+$`\mathbb{Q}_p \subseteq K \subseteq \Omega` is linear: the open balls about zero are ideals, since
+every element has norm at most one. -/
 instance isLinearTopology_integralClosure (K : IntermediateField ℚ_[p] Ω) :
     IsLinearTopology (integralClosure ℤ_[p] K) (integralClosure ℤ_[p] K) :=
   have := IsUltrametricDist.of_normedAlgebra ℚ_[p] (L := Ω)

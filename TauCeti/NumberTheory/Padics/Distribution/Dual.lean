@@ -9,61 +9,75 @@ public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.NumberTheory.Padics.Measure.Basic
 public import TauCeti.NumberTheory.Padics.Distribution.LocallyAnalytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Locally analytic distributions on `ℤ_p`
+# Locally analytic distributions on $`\mathbb{Z}_p`
 
-Let `K` be a complete nontrivially normed field which is a `ℤ_p`-algebra with contractive
-`ℤ_p`-action, such as a complete normed extension of `ℚ_p`. The locally analytic functions on
-`ℤ_p` with values in `K` are the algebraic direct limit `TauCeti.LocallyAnalytic p K K` of the
-analytic stages `LA_h(K)`. A *locally analytic distribution* is a `K`-linear functional on this
-direct limit whose restriction to every stage `LA_h(K)` is bounded. These functionals form the
-submodule `TauCeti.LocallyAnalyticDistribution p K` of the algebraic dual.
+Let $`K` be a complete nontrivially normed field which is a $`\mathbb{Z}_p`-algebra with contractive
+$`\mathbb{Z}_p`-action, such as a complete normed extension of $`\mathbb{Q}_p`. The locally analytic
+functions on $`\mathbb{Z}_p` with values in $`K` are the algebraic direct limit
+{name}`TauCeti.LocallyAnalytic` applied to $`p`, $`K` and $`K` of the analytic stages
+$`\operatorname{LA}_h(K)`. A _locally analytic distribution_ is a $`K`-linear functional on this
+direct limit whose restriction to every stage $`\operatorname{LA}_h(K)` is bounded. These
+functionals form the submodule {forward}`TauCeti.LocallyAnalyticDistribution` of $`p` and $`K` of
+the algebraic dual.
 
-Equivalently, a distribution is a family of continuous linear functionals `μ_h` on the stages
-that is compatible with re-expansion, `μ_{h+1} ∘ transition = μ_h`. The restriction to the stage
-of level `h` is the linear map `LocallyAnalyticDistribution.stage h`, and
-`LocallyAnalyticDistribution.stagesEquiv` identifies distributions with compatible families. The
-operator norms of the restrictions are the stage seminorms
-`LocallyAnalyticDistribution.stageSeminorm h`. They increase with `h`, since re-expansion does
-not increase norms, and together they separate distributions. The projective-limit topology they
-define is in `TauCeti.NumberTheory.Padics.Distribution.Topology`.
+Equivalently, a distribution is a family of continuous linear functionals $`\mu_h` on the stages
+that is compatible with re-expansion, $`\mu_{h+1} \circ \operatorname{transition} = \mu_h`. The
+restriction to the stage of level $`h` is the linear map
+{forward (full := TauCeti.LocallyAnalyticDistribution.stage)}`LocallyAnalyticDistribution.stage` at
+$`h`, and
+{forward (full := TauCeti.LocallyAnalyticDistribution.stagesEquiv)}`LocallyAnalyticDistribution.stagesEquiv`
+identifies distributions with compatible families. The operator norms of the restrictions are the
+stage seminorms
+{forward (full := TauCeti.LocallyAnalyticDistribution.stageSeminorm)}`LocallyAnalyticDistribution.stageSeminorm`
+at $`h`. They increase with $`h`, since re-expansion does not increase norms, and together they
+separate distributions. The projective-limit topology they define is in
+{module -checked}`TauCeti.NumberTheory.Padics.Distribution.Topology`.
 
-A measure, a continuous linear functional on `C(ℤ_p, K)`, defines a distribution by integrating
-evaluated coefficient vectors (`LocallyAnalyticDistribution.ofMeasure`). Its stage seminorms are
-bounded by the norm of the measure, and a measure is determined by the distribution it defines,
-since locally analytic functions are dense in `C(ℤ_p, K)`.
+A measure, a continuous linear functional on $`C(\mathbb{Z}_p, K)`, defines a distribution by
+integrating evaluated coefficient vectors
+({forward (full := TauCeti.LocallyAnalyticDistribution.ofMeasure)}`LocallyAnalyticDistribution.ofMeasure`).
+Its stage seminorms are bounded by the norm of the measure, and a measure is determined by the
+distribution it defines, since locally analytic functions are dense in $`C(\mathbb{Z}_p, K)`.
 
 ## Main definitions
 
-* `TauCeti.LocallyAnalyticDistribution p K`: the `K`-linear functionals on `LA(ℤ_p, K)` that are
-  bounded on every analytic stage.
-* `TauCeti.LocallyAnalyticDistribution.stage h`: restriction to the stage `LA_h(K)`.
-* `TauCeti.LocallyAnalyticDistribution.compatibleStageFunctionals p K`: the families of
-  continuous linear functionals on the stages compatible with re-expansion.
-* `TauCeti.LocallyAnalyticDistribution.stagesEquiv`: distributions are compatible families.
-* `TauCeti.LocallyAnalyticDistribution.stageSeminorm h`: the operator norm on `LA_h(K)`.
-* `TauCeti.LocallyAnalyticDistribution.dualMap T T' hT`: the transpose `μ ↦ μ ∘ T` of an
-  endomorphism `T` of `LA(ℤ_p, K)` computed on every stage `LA_h(K)` by a continuous linear map
-  `T_h` into a stage `LA_{k h}(K)`.
-* `TauCeti.LocallyAnalyticDistribution.ofMeasure`: measures as distributions.
+* {forward}`TauCeti.LocallyAnalyticDistribution` of $`p` and $`K`: the $`K`-linear functionals on
+  $`\operatorname{LA}(\mathbb{Z}_p, K)` that are bounded on every analytic stage.
+* {forward}`TauCeti.LocallyAnalyticDistribution.stage` at $`h`: restriction to the stage
+  $`\operatorname{LA}_h(K)`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.compatibleStageFunctionals` of $`p` and $`K`: the
+  families of continuous linear functionals on the stages compatible with re-expansion.
+* {forward}`TauCeti.LocallyAnalyticDistribution.stagesEquiv`: distributions are compatible families.
+* {forward}`TauCeti.LocallyAnalyticDistribution.stageSeminorm` at $`h`: the operator norm on
+  $`\operatorname{LA}_h(K)`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.dualMap` of $`T`, the stage maps $`T_h` and their
+  compatibility: the transpose $`\mu \mapsto \mu \circ T` of an endomorphism $`T` of
+  $`\operatorname{LA}(\mathbb{Z}_p, K)` computed on every stage $`\operatorname{LA}_h(K)` by a
+  continuous linear map $`T_h` into a stage $`\operatorname{LA}_{k h}(K)`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.ofMeasure`: measures as distributions.
 
 ## Main results
 
-* `TauCeti.LocallyAnalyticDistribution.ext`: a distribution is determined by its restrictions.
-* `TauCeti.LocallyAnalyticDistribution.stageSeminorm_mono`: the stage seminorms increase with
-  the level.
-* `TauCeti.LocallyAnalyticDistribution.eq_zero_of_forall_stageSeminorm_eq_zero`: the stage
+* {forward}`TauCeti.LocallyAnalyticDistribution.ext`: a distribution is determined by its
+  restrictions.
+* {forward}`TauCeti.LocallyAnalyticDistribution.stageSeminorm_mono`: the stage seminorms increase
+  with the level.
+* {forward}`TauCeti.LocallyAnalyticDistribution.eq_zero_of_forall_stageSeminorm_eq_zero`: the stage
   seminorms separate distributions.
-* `TauCeti.LocallyAnalyticDistribution.stageSeminorm_ofMeasure_le`: the stage seminorms of a
-  measure are bounded by its norm.
-* `TauCeti.LocallyAnalyticDistribution.ofMeasure_injective`: a measure is determined by its
+* {forward}`TauCeti.LocallyAnalyticDistribution.stageSeminorm_ofMeasure_le`: the stage seminorms of
+  a measure are bounded by its norm.
+* {forward}`TauCeti.LocallyAnalyticDistribution.ofMeasure_injective`: a measure is determined by its
   restriction to locally analytic functions.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4 and §II.2.
-* P. Schneider and J. Teitelbaum, *p-adic Fourier theory*, Documenta Math. 6 (2001), 447–481.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4 and §II.2.
+* P. Schneider and J. Teitelbaum, _p-adic Fourier theory_, Documenta Math. 6 (2001), 447–481.
 -/
 
 public section
@@ -76,9 +90,10 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*} [NontriviallyNormedField K] [Algeb
 open AnalyticStage LocallyAnalytic
 
 variable (p K) in
-/-- The locally analytic distributions on `ℤ_p` with values in `K`: the `K`-linear functionals
-on the locally analytic functions `LA(ℤ_p, K)` whose restriction to every analytic stage
-`LA_h(K)` is continuous, that is, bounded for the Gauss norm. -/
+/-- The locally analytic distributions on $`\mathbb{Z}_p` with values in {lean}`K`: the
+{lean}`K`-linear functionals on the locally analytic functions $`\operatorname{LA}(\mathbb{Z}_p, K)`
+whose restriction to every analytic stage $`\operatorname{LA}_h(K)` is continuous, that is, bounded
+for the Gauss norm. -/
 def LocallyAnalyticDistribution : Submodule K (Module.Dual K (LocallyAnalytic p K K)) where
   carrier := {μ | ∀ h, Continuous (μ ∘ₗ ofStage K h)}
   add_mem' {μ ν} hμ hν h := by
@@ -96,7 +111,7 @@ theorem mem_iff {μ : Module.Dual K (LocallyAnalytic p K K)} :
     μ ∈ LocallyAnalyticDistribution p K ↔ ∀ h, Continuous (μ ∘ₗ ofStage K h) :=
   Iff.rfl
 
-/-- The restriction of a distribution to the analytic stage `LA_h(K)`. -/
+/-- The restriction of a distribution to the analytic stage $`\operatorname{LA}_h(K)`. -/
 noncomputable def stage (h : ℕ) :
     LocallyAnalyticDistribution p K →ₗ[K] AnalyticStage p h K →L[K] K where
   toFun μ := ⟨(μ : Module.Dual K (LocallyAnalytic p K K)) ∘ₗ ofStage K h, μ.property h⟩
@@ -129,7 +144,7 @@ theorem ext {μ ν : LocallyAnalyticDistribution p K} (H : ∀ h, stage h μ = s
 
 variable (p K) in
 /-- The families of continuous linear functionals on the analytic stages that are compatible with
-re-expansion, `μ_{h+1} ∘ transition = μ_h`. -/
+re-expansion, $`\mu_{h+1} \circ \operatorname{transition} = \mu_h`. -/
 def compatibleStageFunctionals : Submodule K (∀ h : ℕ, AnalyticStage p h K →L[K] K) where
   carrier := {μ | ∀ h, μ (h + 1) ∘L transition K = μ h}
   add_mem' {μ ν} hμ hν h := by
@@ -206,8 +221,8 @@ theorem coe_stagesEquiv_symm_apply_ofStage (μ : compatibleStageFunctionals p K)
     (stagesEquiv.symm μ : Module.Dual K (LocallyAnalytic p K K)) (ofStage K h c) = μ.val h c := by
   rw [← stage_apply, stage_stagesEquiv_symm]
 
-/-- The stage seminorm of level `h`: the operator norm of the restriction of a distribution to
-the analytic stage `LA_h(K)`. -/
+/-- The stage seminorm of level {lean}`h`: the operator norm of the restriction of a distribution to
+the analytic stage $`\operatorname{LA}_h(K)`. -/
 noncomputable def stageSeminorm (h : ℕ) : Seminorm K (LocallyAnalyticDistribution p K) :=
   (normSeminorm K (AnalyticStage p h K →L[K] K)).comp (stage h)
 
@@ -234,10 +249,12 @@ theorem eq_zero_of_forall_stageSeminorm_eq_zero {μ : LocallyAnalyticDistributio
     rw [map_zero]
     exact (ContinuousLinearMap.opNorm_zero_iff _).mp (hμ h)
 
-/-- The transpose `μ ↦ μ ∘ T` of a linear endomorphism `T` of `LA(ℤ_p, K)` that sends every stage
-continuously into a stage: for a level map `k`, `T (ofStage h c) = ofStage (k h) (T_h c)` with
-`T_h : LA_h(K) →L LA_{k h}(K)` continuous. The restriction of `μ ∘ T` to the stage of level `h` is
-`μ_{k h} ∘ T_h`, so it is again a distribution. -/
+/-- The transpose $`\mu \mapsto \mu \circ T` of a linear endomorphism {lean}`T` of
+$`\operatorname{LA}(\mathbb{Z}_p, K)` that sends every stage continuously into a stage: for a level
+map {lean}`k`, $`T(\operatorname{ofStage}(h, c)) = \operatorname{ofStage}(k(h), T_h(c))` with
+$`T_h \colon \operatorname{LA}_h(K) \to \operatorname{LA}_{k(h)}(K)` continuous linear. The
+restriction of $`\mu \circ T` to the stage of level $`h` is $`\mu_{k h} \circ T_h`, so it is again a
+distribution. -/
 noncomputable def dualMap (T : LocallyAnalytic p K K →ₗ[K] LocallyAnalytic p K K) {k : ℕ → ℕ}
     (T' : ∀ h, AnalyticStage p h K →L[K] AnalyticStage p (k h) K)
     (hT : ∀ h c, T (ofStage K h c) = ofStage K (k h) (T' h c)) :
@@ -253,23 +270,23 @@ variable {T : LocallyAnalytic p K K →ₗ[K] LocallyAnalytic p K K} {k : ℕ �
   {T' : ∀ h, AnalyticStage p h K →L[K] AnalyticStage p (k h) K}
   {hT : ∀ h c, T (ofStage K h c) = ofStage K (k h) (T' h c)}
 
-/-- The transpose of `T` takes the value `μ(T f)` on `f`. -/
+/-- The transpose of {lean}`T` takes the value $`\mu(T f)` on {lean}`f`. -/
 @[simp]
 theorem coe_dualMap_apply (μ : LocallyAnalyticDistribution p K) (f : LocallyAnalytic p K K) :
     (dualMap T T' hT μ : Module.Dual K (LocallyAnalytic p K K)) f =
       (μ : Module.Dual K (LocallyAnalytic p K K)) (T f) := by
   rw [dualMap, LinearMap.coe_restrict_apply, LinearMap.dualMap_apply]
 
-/-- The restriction of the transpose of `T` to the stage of level `h` is the restriction of `μ` to
-the stage of level `k h` composed with `T_h`. -/
+/-- The restriction of the transpose of {lean}`T` to the stage of level {lean}`h` is the restriction
+of {lean}`μ` to the stage of level {lean}`k h` composed with $`T_h`. -/
 @[simp]
 theorem stage_dualMap (h : ℕ) (μ : LocallyAnalyticDistribution p K) :
     stage h (dualMap T T' hT μ) = stage (k h) μ ∘L T' h := by
   ext c
   simp [hT]
 
-/-- The transpose of `T` bounds the stage seminorm of level `h` by `‖T_h‖` times the stage
-seminorm of level `k h`. -/
+/-- The transpose of {lean}`T` bounds the stage seminorm of level {lean}`h` by $`\|T_h\|` times the
+stage seminorm of level {lean}`k h`. -/
 theorem stageSeminorm_dualMap_le (h : ℕ) (μ : LocallyAnalyticDistribution p K) :
     stageSeminorm h (dualMap T T' hT μ) ≤ ‖T' h‖ * stageSeminorm (k h) μ := by
   rw [stageSeminorm_apply, stageSeminorm_apply, stage_dualMap, mul_comm]
@@ -277,8 +294,8 @@ theorem stageSeminorm_dualMap_le (h : ℕ) (μ : LocallyAnalyticDistribution p K
 
 end DualMap
 
-/-- A measure on `ℤ_p` with values in `K` defines a locally analytic distribution, integrating the
-continuous function obtained by evaluating a locally analytic coefficient vector. -/
+/-- A measure on $`\mathbb{Z}_p` with values in {lean}`K` defines a locally analytic distribution,
+integrating the continuous function obtained by evaluating a locally analytic coefficient vector. -/
 noncomputable def ofMeasure : AbstractMeasure ℤ_[p] K K →ₗ[K] LocallyAnalyticDistribution p K where
   toFun μ := ⟨(AbstractMeasure.toCLMEquiv μ : C(ℤ_[p], K) →ₗ[K] K) ∘ₗ LocallyAnalytic.eval K,
     fun h ↦ by

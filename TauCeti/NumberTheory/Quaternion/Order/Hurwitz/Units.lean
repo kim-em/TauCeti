@@ -17,49 +17,56 @@ import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ZMod.Three
 import TauCeti.RepresentationTheory.SU2.BinaryTetrahedral
 import Mathlib.Data.Rat.Floor
 import Mathlib.Algebra.Field.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit group of the Hurwitz order
 
-The unit group `O_Hˣ` of the Hurwitz order `O_H ⊂ ℍ[ℚ,-1,-1]` consists of the `24` quaternions
+The unit group $`O_H^x` of the Hurwitz order $`O_H \subset \mathbb{H}[\mathbb{Q},-1,-1]` consists of
+the $`24` quaternions
 
-```text
+```
 ± 1, ± i, ± j, ± k, (± 1 ± i ± j ± k) / 2,
 ```
 
-the elements `⟨A/2, B/2, C/2, D/2⟩` with `A² + B² + C² + D² = 4`. Every unit has reduced norm `1`,
-as the reduced norm of the definite algebra `ℍ[ℚ,-1,-1]` is positive.
+the elements $`\langle A/2, B/2, C/2, D/2\rangle` with $`A^2 + B^2 + C^2 + D^2 = 4`. Every unit has
+reduced norm $`1`, as the reduced norm of the definite algebra $`\mathbb{H}[\mathbb{Q},-1,-1]` is
+positive.
 
-Writing a Hurwitz quaternion as `⟨A/2, B/2, C/2, D/2⟩` with integers `A, B, C, D`, the assignment
-`⟨A/2, B/2, C/2, D/2⟩ ↦ ⅟2 • ⟨A, B, C, D⟩` is a ring homomorphism `O_H →+* ℍ[R,-1,-1]` for every
-commutative ring `R` in which `2` is invertible (`TauCeti.QuaternionAlgebra.hurwitzOrderHom`). It
-carries the reduced norm to the norm form, so it maps `O_Hˣ` to the norm-one group
-`unitary ℍ[R,-1,-1]`. For `R = 𝔽₃` this reduction modulo `3` is injective on units: a unit
-`γ ≡ 1` has doubled coordinates `A ≡ 2` and `B ≡ C ≡ D ≡ 0` modulo `3`, and
-`A² + B² + C² + D² = 4` leaves only `γ = 1`. Both groups have `24` elements, so
-`O_Hˣ ≃* unitary ℍ[𝔽₃,-1,-1]`. Since `-1 = 1² + 1²` in `𝔽₃`, the algebra `ℍ[𝔽₃,-1,-1]` is split,
-and its norm-one group is `SL₂(𝔽₃)`; hence `O_Hˣ ≃* SL₂(𝔽₃)`.
+Writing a Hurwitz quaternion as $`\langle A/2, B/2, C/2, D/2\rangle` with integers $`A, B, C, D`,
+the assignment `⟨A/2, B/2, C/2, D/2⟩ ↦ ⅟2 • ⟨A, B, C, D⟩` is a ring homomorphism
+`O_H →+* ℍ[R,-1,-1]` for every commutative ring $`R` in which $`2` is invertible
+({name}`TauCeti.QuaternionAlgebra.hurwitzOrderHom`). It carries the reduced norm to the norm form,
+so it maps $`O_H^x` to the norm-one group `unitary ℍ[R,-1,-1]`. For $`R = \mathbb{F}_3` this
+reduction modulo $`3` is injective on units: a unit $`\gamma \equiv 1` has doubled coordinates
+$`A \equiv 2` and $`B \equiv C \equiv D \equiv 0` modulo $`3`, and $`A^2 + B^2 + C^2 + D^2 = 4`
+leaves only $`\gamma = 1`. Both groups have $`24` elements, so `O_Hˣ ≃* unitary ℍ[𝔽₃,-1,-1]`. Since
+$`-1 = 1^2 + 1^2` in $`\mathbb{F}_3`, the algebra $`\mathbb{H}[\mathbb{F}_3,-1,-1]` is split, and
+its norm-one group is $`\operatorname{SL}_2(\mathbb{F}_3)`; hence `O_Hˣ ≃* SL₂(𝔽₃)`.
 
 ## Main definitions
 
 * `TauCeti.QuaternionAlgebra.unitsHurwitzOrderHom R`: the restriction
   `O_Hˣ →* unitary ℍ[R,-1,-1]` of `TauCeti.QuaternionAlgebra.hurwitzOrderHom R` to units.
-* `TauCeti.QuaternionAlgebra.unitsHurwitzOrderMulEquiv`: reduction modulo `3`,
+* {forward}`TauCeti.QuaternionAlgebra.unitsHurwitzOrderMulEquiv`: reduction modulo $`3`,
   `O_Hˣ ≃* unitary ℍ[ZMod 3,-1,-1]`.
 
 ## Main results
 
-* `TauCeti.QuaternionAlgebra.normOne_hurwitzOrder`: `O_H¹ = O_Hˣ`.
-* `TauCeti.QuaternionAlgebra.mem_units_hurwitzOrder_iff`: the units of `O_H` are the quaternions
-  `⟨A/2, B/2, C/2, D/2⟩` with `A² + B² + C² + D² = 4`.
-* `TauCeti.QuaternionAlgebra.card_units_hurwitzOrder`: `O_Hˣ` has `24` elements.
-* `TauCeti.QuaternionAlgebra.nonempty_algEquiv_matrix_zmod_three`: `ℍ[𝔽₃,-1,-1]` is split.
-* `TauCeti.QuaternionAlgebra.nonempty_units_hurwitzOrder_mulEquiv_specialLinearGroup`:
+* {forward}`TauCeti.QuaternionAlgebra.normOne_hurwitzOrder`: $`O_H^1 = O_H^x`.
+* {forward}`TauCeti.QuaternionAlgebra.mem_units_hurwitzOrder_iff`: the units of $`O_H` are the
+  quaternions $`\langle A/2, B/2, C/2, D/2\rangle` with $`A^2 + B^2 + C^2 + D^2 = 4`.
+* {forward}`TauCeti.QuaternionAlgebra.card_units_hurwitzOrder`: $`O_H^x` has $`24` elements.
+* {forward}`TauCeti.QuaternionAlgebra.nonempty_algEquiv_matrix_zmod_three`:
+  $`\mathbb{H}[\mathbb{F}_3,-1,-1]` is split.
+* {forward}`TauCeti.QuaternionAlgebra.nonempty_units_hurwitzOrder_mulEquiv_specialLinearGroup`:
   `O_Hˣ ≃* SL₂(𝔽₃)`.
 
 ## References
 
-* J. Voight, *Quaternion algebras*, Graduate Texts in Mathematics 288 (2021), Section 11.2, in
+* J. Voight, _Quaternion algebras_, Graduate Texts in Mathematics 288 (2021), Section 11.2, in
   particular Lemma 11.2.1 and the sequence (11.2.3).
 -/
 
@@ -73,22 +80,22 @@ namespace TauCeti.QuaternionAlgebra
 
 /-! ### The units of the Hurwitz order -/
 
-/-- **Every unit of the Hurwitz order has reduced norm `1`:** `O_H¹ = O_Hˣ`, since the reduced
-norm of the definite algebra `ℍ[ℚ,-1,-1]` is positive. -/
+/-- *Every unit of the Hurwitz order has reduced norm $`1`:* $`O_H^1 = O_H^x`, since the reduced
+norm of the definite algebra $`\mathbb{H}[\mathbb{Q},-1,-1]` is positive. -/
 theorem normOne_hurwitzOrder : normOne hurwitzOrder = hurwitzOrder.toSubmonoid.units :=
   isOrder_hurwitzOrder.normOne_eq_units_of_nonneg fun x _ =>
     (posDef_normForm_of_neg (by norm_num) (by norm_num)).nonneg x
 
-/-- A unit of `ℍ[ℚ,-1,-1]` is a unit of the Hurwitz order exactly when it lies in the Hurwitz
-order and has reduced norm `1`. -/
+/-- A unit of $`\mathbb{H}[\mathbb{Q},-1,-1]` is a unit of the Hurwitz order exactly when it lies in
+the Hurwitz order and has reduced norm $`1`. -/
 theorem mem_units_hurwitzOrder_iff_normForm {γ : ℍ[ℚ,-1,-1]ˣ} :
     γ ∈ hurwitzOrder.toSubmonoid.units ↔
       (γ : ℍ[ℚ,-1,-1]) ∈ hurwitzOrder ∧ normForm (-1 : ℚ) 0 (-1) (γ : ℍ[ℚ,-1,-1]) = 1 := by
   rw [← normOne_hurwitzOrder, isOrder_hurwitzOrder.mem_normOne_iff]
 
-/-- **The units of the Hurwitz order** are the quaternions `⟨A/2, B/2, C/2, D/2⟩` with
-`A² + B² + C² + D² = 4`: the eight quaternions `± 1, ± i, ± j, ± k` and the sixteen quaternions
-`(± 1 ± i ± j ± k) / 2`. -/
+/-- *The units of the Hurwitz order* are the quaternions $`\langle A/2, B/2, C/2, D/2\rangle` with
+$`A^2 + B^2 + C^2 + D^2 = 4`: the eight quaternions $`\pm 1, \pm i, \pm j, \pm k` and the sixteen
+quaternions $`(\pm 1 \pm i \pm j \pm k) / 2`. -/
 theorem mem_units_hurwitzOrder_iff {γ : ℍ[ℚ,-1,-1]ˣ} :
     γ ∈ hurwitzOrder.toSubmonoid.units ↔
       ∃ A B C D : ℤ, A ^ 2 + B ^ 2 + C ^ 2 + D ^ 2 = 4 ∧
@@ -104,7 +111,7 @@ theorem mem_units_hurwitzOrder_iff {γ : ℍ[ℚ,-1,-1]ˣ} :
       div_eq_one_iff_eq four_ne_zero]
     exact ⟨mem_hurwitzOrder_iff_exists_div_two.2 ⟨A, B, C, D, by rw [h], rfl⟩, by exact_mod_cast h⟩
 
-/-- **The Hurwitz order has `24` units.** -/
+/-- *The Hurwitz order has $`24` units.* -/
 theorem card_units_hurwitzOrder : Nat.card hurwitzOrder.toSubmonoid.units = 24 := by
   -- the doubled coordinates identify `O_Hˣ` with the integer points of the sphere of radius `2`,
   -- which are the doubled coordinates of the binary tetrahedral group
@@ -142,21 +149,21 @@ theorem card_units_hurwitzOrder : Nat.card hurwitzOrder.toSubmonoid.units = 24 :
   rw [← Nat.card_range_of_injective hinj, hrange, Nat.card_coe_set_eq, Set.ncard_coe_finset,
     SU2.card_binaryTetrahedralCoords]
 
-/-! ### The restriction of `hurwitzOrderHom` to units -/
+/-! ### The restriction of {name}`hurwitzOrderHom` to units -/
 
 section Hom
 
 variable (R : Type*) [CommRing R] [Invertible (2 : R)]
 
-/-- The units of the Hurwitz order have reduced norm `1`, as integers. -/
+/-- The units of the Hurwitz order have reduced norm $`1`, as integers. -/
 private theorem reducedNorm_units_hurwitzOrder (γ : hurwitzOrder.toSubmonoid.units) :
     isOrder_hurwitzOrder.reducedNorm ⟨(γ : ℍ[ℚ,-1,-1]ˣ), γ.property.1⟩ = 1 := by
   have h := isOrder_hurwitzOrder.algebraMap_reducedNorm ⟨(γ : ℍ[ℚ,-1,-1]ˣ), γ.property.1⟩
   rw [eq_intCast] at h
   exact_mod_cast h.trans (mem_units_hurwitzOrder_iff_normForm.1 γ.property).2
 
-/-- The restriction of `hurwitzOrderHom` to units, `O_Hˣ →* unitary ℍ[R,-1,-1]`: the units of the
-Hurwitz order have reduced norm `1`, so their images lie in the norm-one group. -/
+/-- The restriction of {name}`hurwitzOrderHom` to units, `O_Hˣ →* unitary ℍ[R,-1,-1]`: the units of
+the Hurwitz order have reduced norm $`1`, so their images lie in the norm-one group. -/
 noncomputable def unitsHurwitzOrderHom :
     hurwitzOrder.toSubmonoid.units →* unitary ℍ[R,-1,-1] where
   toFun γ := ⟨hurwitzOrderHom R ⟨(γ : ℍ[ℚ,-1,-1]ˣ), γ.property.1⟩, by
@@ -166,7 +173,7 @@ noncomputable def unitsHurwitzOrderHom :
   map_mul' γ δ := Subtype.ext <|
     (congrArg (hurwitzOrderHom R) (Subtype.ext (by simp))).trans (map_mul _ _ _)
 
-/-- `unitsHurwitzOrderHom` evaluates `hurwitzOrderHom`. -/
+/-- {name}`unitsHurwitzOrderHom` evaluates {name}`hurwitzOrderHom`. -/
 @[simp]
 theorem coe_unitsHurwitzOrderHom_apply (γ : hurwitzOrder.toSubmonoid.units) :
     (unitsHurwitzOrderHom R γ : ℍ[R,-1,-1]) =
@@ -175,18 +182,19 @@ theorem coe_unitsHurwitzOrderHom_apply (γ : hurwitzOrder.toSubmonoid.units) :
 
 end Hom
 
-/-! ### Reduction modulo `3` -/
+/-! ### Reduction modulo $`3` -/
 
 section ZModThree
 
-/-- **`ℍ[𝔽₃,-1,-1]` is split**, as `-1 = 1² + 1²` in `𝔽₃`. -/
+/-- *$`\mathbb{H}[\mathbb{F}_3,-1,-1]` is split*, as $`-1 = 1^2 + 1^2` in $`\mathbb{F}_3`. -/
 theorem nonempty_algEquiv_matrix_zmod_three :
     Nonempty (ℍ[ZMod 3,-1,-1] ≃ₐ[ZMod 3] Matrix (Fin 2) (Fin 2) (ZMod 3)) := by
   simpa using (nonempty_algEquiv_matrix_iff_exists_eq_sq_sub_mul_sq (K := ZMod 3) (-1) (-1)).2
     ⟨1, 1, by decide⟩
 
-/-- **Reduction modulo `3` is injective on `O_Hˣ`.** A unit `γ ≡ 1` has doubled coordinates
-`A ≡ 2` and `B ≡ C ≡ D ≡ 0` modulo `3`, and `A² + B² + C² + D² = 4` then forces `γ = 1`. -/
+/-- *Reduction modulo $`3` is injective on $`O_H^x`.* A unit $`\gamma \equiv 1` has doubled
+coordinates $`A \equiv 2` and $`B \equiv C \equiv D \equiv 0` modulo $`3`, and
+$`A^2 + B^2 + C^2 + D^2 = 4` then forces $`\gamma = 1`. -/
 private theorem unitsHurwitzOrderHom_zmod_three_injective :
     Function.Injective (unitsHurwitzOrderHom (ZMod 3)) := by
   refine (injective_iff_map_eq_one _).2 fun γ hγ => ?_
@@ -224,8 +232,8 @@ private theorem unitsHurwitzOrderHom_zmod_three_injective :
     ⟨congrFun hv₁ 0, congrFun hv₁ 1, congrFun hv₁ 2, congrFun hv₁ 3⟩
   exact Subtype.ext (Units.ext (hγA.trans (by ext <;> norm_num)))
 
-/-- **Reduction modulo `3` identifies `O_Hˣ` with the norm-one group of `ℍ[𝔽₃,-1,-1]`.** It is
-injective, and both groups have `24` elements. -/
+/-- *Reduction modulo $`3` identifies $`O_H^x` with the norm-one group of
+$`\mathbb{H}[\mathbb{F}_3,-1,-1]`.* It is injective, and both groups have $`24` elements. -/
 noncomputable def unitsHurwitzOrderMulEquiv :
     hurwitzOrder.toSubmonoid.units ≃* unitary ℍ[ZMod 3,-1,-1] :=
   MulEquiv.ofBijective (unitsHurwitzOrderHom (ZMod 3)) <| by
@@ -236,8 +244,8 @@ noncomputable def unitsHurwitzOrderMulEquiv :
     exact unitsHurwitzOrderHom_zmod_three_injective.bijective_of_nat_card_le
       (by rw [hcard, card_units_hurwitzOrder])
 
-/-- `unitsHurwitzOrderMulEquiv` in doubled coordinates: as `⅟2 = -1` in `𝔽₃`, it sends a unit
-`⟨A/2, B/2, C/2, D/2⟩` to `⟨-A, -B, -C, -D⟩`. -/
+/-- {name}`unitsHurwitzOrderMulEquiv` in doubled coordinates: as `⅟2 = -1` in $`\mathbb{F}_3`, it
+sends a unit $`\langle A/2, B/2, C/2, D/2\rangle` to $`\langle-A, -B, -C, -D\rangle`. -/
 theorem coe_unitsHurwitzOrderMulEquiv_apply {γ : hurwitzOrder.toSubmonoid.units} {A B C D : ℤ}
     (hγ : ((γ : ℍ[ℚ,-1,-1]ˣ) : ℍ[ℚ,-1,-1]) = ⟨A / 2, B / 2, C / 2, D / 2⟩) :
     (unitsHurwitzOrderMulEquiv γ : ℍ[ZMod 3,-1,-1]) = ⟨-A, -B, -C, -D⟩ := by
@@ -246,9 +254,10 @@ theorem coe_unitsHurwitzOrderMulEquiv_apply {γ : hurwitzOrder.toSubmonoid.units
     hurwitzOrderHom_apply (ZMod 3) (x := ⟨(γ : ℍ[ℚ,-1,-1]ˣ), γ.property.1⟩) hγ, h2]
   ext <;> simp
 
-/-- **The unit group of the Hurwitz order is `SL₂(𝔽₃)`.** The algebra `ℍ[𝔽₃,-1,-1]` is split, as
-`-1 = 1² + 1²` in `𝔽₃`, and a splitting identifies its norm-one group with `SL₂(𝔽₃)`; composing
-with reduction modulo `3` gives `O_Hˣ ≃* SL₂(𝔽₃)`. -/
+/-- *The unit group of the Hurwitz order is $`\operatorname{SL}_2(\mathbb{F}_3)`.* The algebra
+$`\mathbb{H}[\mathbb{F}_3,-1,-1]` is split, as $`-1 = 1^2 + 1^2` in $`\mathbb{F}_3`, and a splitting
+identifies its norm-one group with $`\operatorname{SL}_2(\mathbb{F}_3)`; composing with reduction
+modulo $`3` gives `O_Hˣ ≃* SL₂(𝔽₃)`. -/
 theorem nonempty_units_hurwitzOrder_mulEquiv_specialLinearGroup :
     Nonempty (hurwitzOrder.toSubmonoid.units ≃* Matrix.SpecialLinearGroup (Fin 2) (ZMod 3)) := by
   obtain ⟨e⟩ := nonempty_algEquiv_matrix_zmod_three

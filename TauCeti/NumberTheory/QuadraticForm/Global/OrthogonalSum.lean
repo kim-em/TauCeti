@@ -9,58 +9,63 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.FormInvariants
 import TauCeti.NumberTheory.NumberField.Units.Signature.Integer
 import TauCeti.NumberTheory.QuadraticForm.Global.ArchimedeanSymbol
 import TauCeti.NumberTheory.QuadraticForm.Global.ProductFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal sums of systems of local invariants
 
-The local invariants of an orthogonal sum `Q ⊥ R` of regular quadratic forms over a number field
-`K` are determined by those of `Q` and `R`: ranks and real positive indices add, discriminants
-multiply, and at a finite place `v` the Hasse signs satisfy
+The local invariants of an orthogonal sum $`Q \bot R` of regular quadratic forms over a number field
+$`K` are determined by those of $`Q` and $`R`: ranks and real positive indices add, discriminants
+multiply, and at a finite place $`v` the Hasse signs satisfy
 
-```text
+```
 s_v(Q ⊥ R) = s_v(Q) · s_v(R) · (d_v(Q), d_v(R))_v.
 ```
 
-This file defines the corresponding operation `GlobalFormInvariants.prod` on abstract systems of
-local invariants, and proves that `QuadraticForm.globalInvariants` carries orthogonal sums of
-forms to it.
+This file defines the corresponding operation
+{forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.prod)}`GlobalFormInvariants.prod`
+on abstract systems of local invariants, and proves that {name}`QuadraticForm.globalInvariants`
+carries orthogonal sums of forms to it.
 
-It then splits a line off an admissible system. Let `I` be an admissible system of rank
-`n ≥ 4` and `c ∈ Kˣ` a unit which is positive only at real places where the positive index of `I`
-is positive, and negative only at real places where its negative index is positive. Then `I` is
-the sum of the system of the line `⟨c⟩` and an admissible system `J` of rank `n - 1`. The Hasse
-signs of `J` are `s_v(I) · (c, d c)_v`, where `d` represents the discriminant of `I`; the
-real Hasse signs change by the real symbols `(c, d c)_w`, so the product relation for `J` is that
-of `I` multiplied by Hilbert's product formula for `c` and `d c`. The two small-rank exceptions of
-admissibility cannot occur for `J`, because its rank is at least three. A suitable `c` exists for
-every admissible `I` of rank at least four, since every pattern of signs at the real places is
-realized by a unit of `K`.
+It then splits a line off an admissible system. Let $`I` be an admissible system of rank $`n \ge 4`
+and $`c \in K^x` a unit which is positive only at real places where the positive index of $`I` is
+positive, and negative only at real places where its negative index is positive. Then $`I` is the
+sum of the system of the line $`\langle c\rangle` and an admissible system $`J` of rank $`n - 1`.
+The Hasse signs of $`J` are $`s_v(I) \cdot (c, d c)_v`, where $`d` represents the discriminant of
+$`I`; the real Hasse signs change by the real symbols $`(c, d c)_w`, so the product relation for
+$`J` is that of $`I` multiplied by Hilbert's product formula for $`c` and $`d c`. The two small-rank
+exceptions of admissibility cannot occur for $`J`, because its rank is at least three. A suitable
+$`c` exists for every admissible $`I` of rank at least four, since every pattern of signs at the
+real places is realized by a unit of $`K`.
 
-Consequently, if `J` is the system of a regular form `T`, then `I` is the system of `⟨c⟩ ⊥ T`,
-by `QuadraticForm.globalInvariants_prod`. By induction on the rank, realizing every admissible
-system of rank at least three by a global form reduces to realizing those of rank three.
+Consequently, if $`J` is the system of a regular form $`T`, then $`I` is the system of
+$`\langle c\rangle \bot T`, by {forward}`QuadraticForm.globalInvariants_prod`. By induction on the
+rank, realizing every admissible system of rank at least three by a global form reduces to realizing
+those of rank three.
 
 ## Main definitions
 
-* `TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.prod`: the orthogonal sum of two
+* {forward}`TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.prod`: the orthogonal sum of two
   systems of local invariants.
 
 ## Main results
 
-* `QuadraticForm.globalInvariants_prod`: the system of an orthogonal sum of regular forms is the
-  sum of their systems.
-* `GlobalFormInvariants.IsAdmissible.exists_isAdmissible_eq_prod_iff`: an admissible system of
-  rank at least four splits as the system of `⟨c⟩` plus an admissible system exactly when the
-  real signs of `c` are compatible with its real signature.
-* `GlobalFormInvariants.IsAdmissible.exists_eq_prod`: every admissible system of rank at least
-  four splits off the system of some line.
+* {forward}`QuadraticForm.globalInvariants_prod`: the system of an orthogonal sum of regular forms
+  is the sum of their systems.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsAdmissible.exists_isAdmissible_eq_prod_iff)}`GlobalFormInvariants.IsAdmissible.exists_isAdmissible_eq_prod_iff`:
+  an admissible system of rank at least four splits as the system of $`\langle c\rangle` plus an
+  admissible system exactly when the real signs of $`c` are compatible with its real signature.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsAdmissible.exists_eq_prod)}`GlobalFormInvariants.IsAdmissible.exists_eq_prod`:
+  every admissible system of rank at least four splits off the system of some line.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Springer (1973), Chapter IV, §3.3, Proposition 7: the
-  case `n ≥ 4` of the existence of a rational form with prescribed invariants, which splits off
-  a line `⟨a⟩` with prescribed real signs in the same way.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 72:1, the existence of a
+* J.-P. Serre, _A Course in Arithmetic_, Springer (1973), Chapter IV, §3.3, Proposition 7: the
+  case $`n \ge 4` of the existence of a rational form with prescribed invariants, which splits off
+  a line $`\langle a\rangle` with prescribed real signs in the same way.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 72:1, the existence of a
   global form with prescribed local behavior over a number field.
 -/
 
@@ -76,9 +81,9 @@ namespace TauCeti.NumberField.QuadraticForm.GlobalFormInvariants
 
 variable {K : Type u} [Field K] [NumberField K]
 
-/-- **The orthogonal sum of two systems of local invariants**, modelled on the invariants of an
+/-- *The orthogonal sum of two systems of local invariants*, modelled on the invariants of an
 orthogonal sum of forms: ranks, discriminants and real positive indices add, and the Hasse sign at
-a finite place `v` is `s_v(I) · s_v(J) · (d_v(I), d_v(J))_v`. -/
+a finite place $`v` is $`s_v(I) \cdot s_v(J) \cdot (d_v(I), d_v(J))_v`. -/
 def prod (I J : GlobalFormInvariants K) : GlobalFormInvariants K where
   rank := I.rank + J.rank
   discr := I.discr + J.discr
@@ -129,8 +134,8 @@ variable {K : Type u} [Field K] [NumberField K]
 variable {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 variable {W : Type w} [AddCommGroup W] [Module K W] [FiniteDimensional K W]
 
-/-- **The local invariants of an orthogonal sum.** The system of local invariants of `Q ⊥ R` is
-the orthogonal sum of the systems of `Q` and `R`. -/
+/-- *The local invariants of an orthogonal sum.* The system of local invariants of $`Q \bot R` is
+the orthogonal sum of the systems of {lean}`Q` and {lean}`R`. -/
 theorem globalInvariants_prod (Q : _root_.QuadraticForm K V) (hQ : Q.Nondegenerate)
     (R : _root_.QuadraticForm K W) (hR : R.Nondegenerate) :
     globalInvariants (Q.prod R) (hQ.prod hR) =
@@ -153,9 +158,10 @@ namespace TauCeti.NumberField.QuadraticForm.GlobalFormInvariants
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The system obtained from `I` by removing a line `⟨c⟩`, computed with a representative `δ` of the
-discriminant of `I`: rank `n - 1`, discriminant `δ c`, Hasse signs `s_v(I) · (c, δ c)_v`, and the
-positive index at a real place lowered by one where `c` is positive. -/
+/-- The system obtained from {lean}`I` by removing a line $`\langle c\rangle`, computed with a
+representative {lean}`δ` of the discriminant of {lean}`I`: rank $`n - 1`, discriminant $`\delta c`,
+Hasse signs $`s_v(I) \cdot (c, \delta c)_v`, and the positive index at a real place lowered by one
+where {lean}`c` is positive. -/
 private def residual (I : GlobalFormInvariants K) (c δ : Kˣ) : GlobalFormInvariants K where
   rank := I.rank - 1
   discr := squareClass (δ * c)
@@ -167,8 +173,8 @@ private def residual (I : GlobalFormInvariants K) (c δ : Kˣ) : GlobalFormInvar
 variable {I : GlobalFormInvariants K}
 
 open _root_.QuadraticForm in
-/-- Removing a line `⟨c⟩` and adding it back recovers the system, provided `c` is positive only
-where the positive index is. -/
+/-- Removing a line $`\langle c\rangle` and adding it back recovers the system, provided {lean}`c`
+is positive only where the positive index is. -/
 private theorem eq_prod_residual (hn : 1 ≤ I.rank) {c δ : Kˣ} (hδ : squareClass δ = I.discr)
     (h : (QuadraticMap.weightedSumSquares K ![(c : K)]).Nondegenerate)
     (hpos : ∀ w, 0 < embedding_of_isReal w.property (c : K) → 0 < I.realPositiveIndex w) :
@@ -193,7 +199,7 @@ private theorem eq_prod_residual (hn : 1 ≤ I.rank) {c δ : Kˣ} (hδ : squareC
     · omega
 
 /-- At a real place the residual system satisfies the discriminant condition of admissibility: its
-discriminant is the class of `(-1)^q` for its negative index `q`. -/
+discriminant is the class of $`(-1)^q` for its negative index $`q`. -/
 private theorem discrAtRealPlace_residual (hI : I.IsAdmissible) {c δ : Kˣ}
     (hδ : squareClass δ = I.discr)
     (hneg : ∀ w, embedding_of_isReal w.property (c : K) < 0 → 0 < I.realNegativeIndex w)
@@ -231,8 +237,8 @@ private theorem discrAtRealPlace_residual (hI : I.IsAdmissible) {c δ : Kˣ}
     -- As above, `add_zero` must be stated at the explicit square class to match the goal's zero.
     exact add_zero ((I.rank - I.realPositiveIndex w) • squareClass (-1 : ℝˣ))
 
-/-- The real Hasse sign of the residual system differs from that of `I` by the real symbol
-`(c, δ c)_w`. -/
+/-- The real Hasse sign of the residual system differs from that of {lean}`I` by the real symbol
+$`(c, \delta c)_w`. -/
 private theorem realHasse_residual (hI : I.IsAdmissible) {c δ : Kˣ} (hδ : squareClass δ = I.discr)
     (hneg : ∀ w, embedding_of_isReal w.property (c : K) < 0 → 0 < I.realNegativeIndex w)
     (hpos : ∀ w, 0 < embedding_of_isReal w.property (c : K) → 0 < I.realPositiveIndex w)
@@ -274,10 +280,10 @@ namespace IsAdmissible
 
 open _root_.QuadraticForm
 
-/-- **Splitting a line off an admissible system.** Let `I` be an admissible system of rank at least
-four and `c ∈ Kˣ` a unit that is positive only at real places where the positive index of `I` is
-positive, and negative only where its negative index is positive. Then `I` is the orthogonal sum
-of the system of the line `⟨c⟩` and an admissible system. -/
+/-- *Splitting a line off an admissible system.* Let {lean}`I` be an admissible system of rank at
+least four and $`c \in K^x` a unit that is positive only at real places where the positive index of
+{lean}`I` is positive, and negative only where its negative index is positive. Then {lean}`I` is the
+orthogonal sum of the system of the line $`\langle c\rangle` and an admissible system. -/
 theorem exists_isAdmissible_eq_prod (hI : I.IsAdmissible) (hn : 4 ≤ I.rank) (c : Kˣ)
     (h : (QuadraticMap.weightedSumSquares K ![(c : K)]).Nondegenerate)
     (hpos : ∀ w, 0 < embedding_of_isReal w.property (c : K) → 0 < I.realPositiveIndex w)
@@ -314,10 +320,10 @@ theorem exists_isAdmissible_eq_prod (hI : I.IsAdmissible) (hn : 4 ≤ I.rank) (c
     rw [mul_mul_mul_comm, ← hasseProduct_def, hI.hasseProduct_eq_one, one_mul]
     exact hilbertSymbol_productFormula c (δ * c)
 
-/-- **Lines that split off an admissible system.** For an admissible system `I` of rank at least
-four, the system of the line `⟨c⟩` is a summand of `I` with admissible complement exactly when `c`
-is positive only at real places where the positive index of `I` is positive, and negative only
-where its negative index is positive. -/
+/-- *Lines that split off an admissible system.* For an admissible system {lean}`I` of rank at least
+four, the system of the line $`\langle c\rangle` is a summand of {lean}`I` with admissible
+complement exactly when {lean}`c` is positive only at real places where the positive index of
+{lean}`I` is positive, and negative only where its negative index is positive. -/
 theorem exists_isAdmissible_eq_prod_iff (hI : I.IsAdmissible) (hn : 4 ≤ I.rank) (c : Kˣ)
     (h : (QuadraticMap.weightedSumSquares K ![(c : K)]).Nondegenerate) :
     (∃ J : GlobalFormInvariants K, J.IsAdmissible ∧
@@ -337,8 +343,8 @@ theorem exists_isAdmissible_eq_prod_iff (hI : I.IsAdmissible) (hn : 4 ≤ I.rank
     simp only [hc.not_gt, ↓reduceIte]
     omega
 
-/-- **Every admissible system of rank at least four splits off a line**: it is the orthogonal
-sum of the system of a line `⟨c⟩` and an admissible system of rank one less. -/
+/-- *Every admissible system of rank at least four splits off a line*: it is the orthogonal
+sum of the system of a line $`\langle c\rangle` and an admissible system of rank one less. -/
 theorem exists_eq_prod (hI : I.IsAdmissible) (hn : 4 ≤ I.rank) :
     ∃ (c : Kˣ) (h : (QuadraticMap.weightedSumSquares K ![(c : K)]).Nondegenerate)
       (J : GlobalFormInvariants K), J.IsAdmissible ∧ J.rank + 1 = I.rank ∧

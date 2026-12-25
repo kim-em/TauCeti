@@ -10,35 +10,40 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.Signature
 import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import TauCeti.LinearAlgebra.QuadraticForm.Transport
 import TauCeti.NumberTheory.QuadraticForm.Global.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hasse–Minkowski theorem over `ℚ`
+# The Hasse–Minkowski theorem over $`\mathbb{Q}`
 
-Over a general number field `K`, the Hasse–Minkowski theorem
-(`QuadraticForm.LocallyEquivalent.equivalent`) compares quadratic forms through their
-localizations at the finite places `v` of `K`, over the abstract completions `K_v`, and at the
-real places, through the real embeddings. Over `ℚ` both kinds of local data have classical
-descriptions. The completion of `ℚ` at the finite place of a prime `p` is identified with `ℚ_p`
-by a `ℚ`-algebra isomorphism (`Rat.HeightOneSpectrum.adicCompletion.padicEquiv`), so the
-finite-place condition becomes isometry over every `ℚ_p`. The only real place of `ℚ` is the
-inclusion `ℚ → ℝ`, which preserves signs, so the indices of a rational form at the real place
-are its own positive and negative indices `sigPos` and `sigNeg` over the ordered field `ℚ`.
+Over a general number field $`K`, the Hasse–Minkowski theorem
+({name}`QuadraticForm.LocallyEquivalent.equivalent`) compares quadratic forms through their
+localizations at the finite places $`v` of $`K`, over the abstract completions $`K_v`, and at the
+real places, through the real embeddings. Over $`\mathbb{Q}` both kinds of local data have classical
+descriptions. The completion of $`\mathbb{Q}` at the finite place of a prime $`p` is identified with
+$`\mathbb{Q}_p` by a $`\mathbb{Q}`-algebra isomorphism
+({name}`Rat.HeightOneSpectrum.adicCompletion.padicEquiv`), so the finite-place condition becomes
+isometry over every $`\mathbb{Q}_p`. The only real place of $`\mathbb{Q}` is the inclusion
+$`\mathbb{Q} \to \mathbb{R}`, which preserves signs, so the indices of a rational form at the real
+place are its own positive and negative indices {name}`sigPos` and {name}`sigNeg` over the ordered
+field $`\mathbb{Q}`.
 
 This gives the theorem in its classical form: a regular rational quadratic form on a
-finite-dimensional space is isometric over `ℚ` to another such form exactly when the two are
-isometric over every `ℚ_p` and have the same signature.
+finite-dimensional space is isometric over $`\mathbb{Q}` to another such form exactly when the two
+are isometric over every $`\mathbb{Q}_p` and have the same signature.
 
 ## Main results
 
-* `QuadraticForm.realPositiveIndex_eq_sigPos_rat`,
-  `QuadraticForm.realNegativeIndex_eq_sigNeg_rat`: the indices of a rational form at the real
-  place are its positive and negative indices over `ℚ`.
-* `QuadraticForm.equivalent_iff_forall_padic_and_sigPos_eq_and_sigNeg_eq`: **the
-  Hasse–Minkowski theorem over `ℚ`**.
+* {forward}`QuadraticForm.realPositiveIndex_eq_sigPos_rat`,
+  {forward}`QuadraticForm.realNegativeIndex_eq_sigNeg_rat`: the indices of a rational form at the
+  real place are its positive and negative indices over $`\mathbb{Q}`.
+* {forward}`QuadraticForm.equivalent_iff_forall_padic_and_sigPos_eq_and_sigNeg_eq`: *the
+  Hasse–Minkowski theorem over $`\mathbb{Q}`*.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Springer (1973), Chapter IV, §3.3, Theorem 9.
+* J.-P. Serre, _A Course in Arithmetic_, Springer (1973), Chapter IV, §3.3, Theorem 9.
 -/
 
 public section
@@ -49,9 +54,9 @@ namespace QuadraticForm
 
 variable {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module ℚ W]
 
-/-- The positive index of a rational quadratic form at the real place of `ℚ` is its positive
-index over `ℚ`: the real embedding of `ℚ` preserves the signs of the coefficients of a diagonal
-form. -/
+/-- The positive index of a rational quadratic form at the real place of $`\mathbb{Q}` is its
+positive index over $`\mathbb{Q}`: the real embedding of $`\mathbb{Q}` preserves the signs of the
+coefficients of a diagonal form. -/
 @[simp]
 theorem realPositiveIndex_eq_sigPos_rat [FiniteDimensional ℚ V] (Q : QuadraticForm ℚ V)
     (w : {w : InfinitePlace ℚ // w.IsReal}) : Q.realPositiveIndex w = sigPos Q := by
@@ -60,8 +65,8 @@ theorem realPositiveIndex_eq_sigPos_rat [FiniteDimensional ℚ V] (Q : Quadratic
     sigPos_weightedSumSquares]
   simp only [eq_ratCast, Rat.cast_pos]
 
-/-- The negative index of a rational quadratic form at the real place of `ℚ` is its negative
-index over `ℚ`. -/
+/-- The negative index of a rational quadratic form at the real place of $`\mathbb{Q}` is its
+negative index over $`\mathbb{Q}`. -/
 @[simp]
 theorem realNegativeIndex_eq_sigNeg_rat [FiniteDimensional ℚ V] (Q : QuadraticForm ℚ V)
     (w : {w : InfinitePlace ℚ // w.IsReal}) : Q.realNegativeIndex w = sigNeg Q := by
@@ -70,10 +75,10 @@ theorem realNegativeIndex_eq_sigNeg_rat [FiniteDimensional ℚ V] (Q : Quadratic
     sigNeg_weightedSumSquares]
   simp only [eq_ratCast, Rat.cast_lt_zero]
 
-/-- **The Hasse–Minkowski theorem over `ℚ`** (Serre, IV.3.3, Theorem 9). A regular quadratic
-form on a finite-dimensional rational vector space is isometric over `ℚ` to a form on another
-finite-dimensional space exactly when the two are isometric over `ℚ_p` for every prime `p` and
-have the same positive and negative indices. -/
+/-- *The Hasse–Minkowski theorem over $`\mathbb{Q}`* (Serre, IV.3.3, Theorem 9). A regular quadratic
+form on a finite-dimensional rational vector space is isometric over $`\mathbb{Q}` to a form on
+another finite-dimensional space exactly when the two are isometric over $`\mathbb{Q}_p` for every
+prime $`p` and have the same positive and negative indices. -/
 theorem equivalent_iff_forall_padic_and_sigPos_eq_and_sigNeg_eq [FiniteDimensional ℚ V]
     [FiniteDimensional ℚ W] {Q : QuadraticForm ℚ V} {R : QuadraticForm ℚ W}
     (hQ : Q.Nondegenerate) :

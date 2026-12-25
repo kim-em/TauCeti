@@ -10,24 +10,29 @@ import Mathlib.Algebra.CharP.Frobenius
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 import TauCeti.RingTheory.MvPowerSeries.Basic
 import TauCeti.RingTheory.MvPowerSeries.Dvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Couplings from a resolution of the identity
 
-In characteristic `p`, the Frobenius powers of a linear form are sums of powers of individual
+In characteristic $`p`, the Frobenius powers of a linear form are sums of powers of individual
 variables. If the powered coefficients are those of the dual frame at the partner coordinates,
 the resolution of the identity contracts the resulting sum to the coupling. Reduction modulo
-a divisor of `p` gives the corresponding congruence of integral power series, including the
+a divisor of $`p` gives the corresponding congruence of integral power series, including the
 higher Frobenius powers that occur in the exponent of a product of theta functions.
 
-The congruence comes from `New.Parameters.piPrimeInt_dvd_sum_linearSeries_sub_coupling` in
-`grh/src/New/Derivatives/FormalGroup/ThetaProducts.lean` of lsernau/grh-lean at `72fead1`.
+The congruence comes from the source's congruence lemma for linear series and the coupling
+(namespace New.Parameters) in
+[grh/src/New/Derivatives/FormalGroup/ThetaProducts.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/FormalGroup/ThetaProducts.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 
-Summing over the exponents of a theta product, `TauCeti.C_dvd_sum_subst_sub_couplingSum`
-shows that the weighted sum of a one-variable exponent `G`, substituted along the linear forms of
-the resolution, is congruent modulo `π` to the coupling sum. This needs `G` to agree with the
-one-variable coupling exponent modulo `π`, and the resolution identity and Frobenius partner
-congruences to hold modulo `π`. It is `New.dvd_sum_subst_sub_couplingSum` in the same file, and
+Summing over the exponents of a theta product, {forward}`TauCeti.C_dvd_sum_subst_sub_couplingSum`
+shows that the weighted sum of a one-variable exponent $`G`, substituted along the linear forms of
+the resolution, is congruent modulo $`\pi` to the coupling sum. This needs $`G` to agree with the
+one-variable coupling exponent modulo $`\pi`, and the resolution identity and Frobenius partner
+congruences to hold modulo $`\pi`. It is the source's corresponding lemma in the same file, and
 is adapted from Tau Ceti PR #48930 by sqrt-of-2.
 -/
 
@@ -37,10 +42,10 @@ namespace MvPowerSeries
 
 variable {Φ c ι : Type*} [Fintype Φ] [Fintype c] [Fintype ι] [DecidableEq (Φ × c)]
 
-/-- In exponential characteristic `p`, a weighted resolution of the identity whose dual
+/-- In exponential characteristic {lean}`p`, a weighted resolution of the identity whose dual
 coefficients are Frobenius partners turns the weighted sum of powers of the linear forms into a
-coupling power. Here `a` consists of coefficients of the forms, `b` of the dual vectors, and `m`
-of their multiplicities. -/
+coupling power. Here {lean}`a` consists of coefficients of the forms, {lean}`b` of the dual vectors,
+and {lean}`m` of their multiplicities. -/
 theorem sum_natCast_mul_linearForm_pow_eq_coupling_pow {R : Type*} [CommRing R] {p : ℕ}
     [ExpChar R p] {pr : ℕ → Φ → Φ} {e : ℕ} (j : ℕ)
     {a b : ι → Φ × c → R} {m : ι → ℕ}
@@ -71,9 +76,9 @@ theorem sum_natCast_mul_linearForm_pow_eq_coupling_pow {R : Type*} [CommRing R] 
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [map_mul, map_natCast, iterateFrobenius_def]
 
-/-- A weighted resolution with Frobenius partners modulo a divisor `π` of `p` gives the
-coupling congruence modulo `π` in every coefficient. The identity only needs to be resolved
-modulo `π`; no reduction modulo the maximal ideal is used. -/
+/-- A weighted resolution with Frobenius partners modulo a divisor {lean}`π` of {lean}`p` gives the
+coupling congruence modulo {lean}`π` in every coefficient. The identity only needs to be resolved
+modulo {lean}`π`; no reduction modulo the maximal ideal is used. -/
 theorem C_dvd_sum_sub_coupling_pow {R : Type*} [CommRing R] {p : ℕ} (hp : p.Prime)
     {π : R} (hπ : π ∣ (p : R)) {pr : ℕ → Φ → Φ} {e : ℕ} (j : ℕ)
     {a b : ι → Φ × c → R} {m : ι → ℕ}
@@ -104,10 +109,10 @@ namespace TauCeti
 
 open _root_.MvPowerSeries
 
-/-- The weighted sum of exponents substituted along a resolution is congruent to the coupling
-sum. It suffices that the resolution identity and the Frobenius partner congruences hold modulo
-`π`, where `π` divides the prime `p`. The input exponent `G` need only agree with the
-one-variable coupling exponent modulo `π`. -/
+/-- The weighted sum of exponents substituted along a resolution is congruent to the coupling sum.
+It suffices that the resolution identity and the Frobenius partner congruences hold modulo
+{lean}`π`, where {lean}`π` divides the prime {lean}`p`. The input exponent {lean}`G` need only agree
+with the one-variable coupling exponent modulo {lean}`π`. -/
 theorem C_dvd_sum_subst_sub_couplingSum {R : Type*} [CommRing R] [TopologicalSpace R] [T2Space R]
     {Φ c ι : Type*} [Fintype Φ] [Fintype c] [Fintype ι] [DecidableEq (Φ × c)]
     {p : ℕ} (hp : p.Prime) {π : R} (hπ : π ∣ (p : R)) {S : Set ℕ} {pr : ℕ → Φ → Φ}

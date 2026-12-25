@@ -10,31 +10,39 @@ public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 public import TauCeti.Data.ZMod.Quotient.Ring
 public import TauCeti.RingTheory.AdicCompletion.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-adic integers are the `p`-adic completion of `ℤ`
+# The $`p`-adic integers are the $`p`-adic completion of $`\mathbb{Z}`
 
-The ring `ℤ_[p]` is the `(p)`-adic completion `AdicCompletion (Ideal.span {(p : ℤ)}) ℤ` of the
-integers: both are the inverse limit of the rings `ℤ ⧸ (p ^ n) = ZMod (p ^ n)`. The ring
-equivalence `PadicInt.adicCompletionRingEquiv` is assembled from the universal properties of the
-two sides, Mathlib's `PadicInt.lift` and `AdicCompletion.liftRingHom`. Combined with Mathlib's
-`AdicCompletion.ofTensorProductEquivOfFiniteNoetherian`, it identifies the `p`-adic completion of
-a finitely generated abelian group `M` with `ℤ_[p] ⊗ M` (`PadicInt.tensorAdicCompletionEquiv`).
+The ring $`\mathbb{Z}_p` is the $`(p)`-adic completion
+{forward_lean}`AdicCompletion (Ideal.span {(p : ℤ)}) ℤ` of the integers: both are the inverse limit
+of the rings $`\mathbb{Z} / (p^n) = \operatorname{ZMod}(p^n)`. The ring equivalence
+{forward}`PadicInt.adicCompletionRingEquiv` is assembled from the universal properties of the two
+sides, Mathlib's {name}`PadicInt.lift` and {name}`AdicCompletion.liftRingHom`. Combined with
+Mathlib's {name}`AdicCompletion.ofTensorProductEquivOfFiniteNoetherian`, it identifies the $`p`-adic
+completion of a finitely generated abelian group $`M` with $`\mathbb{Z}_p \otimes M`
+({forward}`PadicInt.tensorAdicCompletionEquiv`).
 
 ## Main definitions
 
-* `PadicInt.adicCompletionRingEquiv p`: `ℤ_[p] ≃+* AdicCompletion (Ideal.span {(p : ℤ)}) ℤ`.
-* `PadicInt.tensorAdicCompletionEquiv p M`: `ℤ_[p] ⊗[ℤ] M ≃ₗ[ℤ] AdicCompletion (p) M` for a
-  finitely generated abelian group `M`.
+* {forward}`PadicInt.adicCompletionRingEquiv` $`p`:
+  $`\mathbb{Z}_p \simeq_{+*} \operatorname{AdicCompletion}((p), \mathbb{Z})`.
+* {forward}`PadicInt.tensorAdicCompletionEquiv` $`p` $`M`: a $`\mathbb{Z}`-linear equivalence
+  $`\mathbb{Z}_p \otimes_{\mathbb{Z}} M \simeq \operatorname{AdicCompletion}((p), M)` for a finitely
+  generated abelian group $`M`.
 
 ## Main results
 
-* `PadicInt.evalₐ_adicCompletionRingEquiv`: the residue of the image of `x` modulo `p ^ n` is
-  `PadicInt.toZModPow n x`.
-* `PadicInt.tensorAdicCompletionEquiv_tmul`: `x ⊗ₜ m` is sent to
-  `adicCompletionRingEquiv p x • of _ M m`.
-* `PadicInt.tensorAdicCompletionEquiv_smul`: the equivalence intertwines multiplication by
-  `a ∈ ℤ_[p]` on the left factor with multiplication by `adicCompletionRingEquiv p a`.
+* {forward}`PadicInt.evalₐ_adicCompletionRingEquiv`: the residue of the image of $`x` modulo $`p^n`
+  is {name}`PadicInt.toZModPow` $`n` applied to $`x`.
+* {forward}`PadicInt.tensorAdicCompletionEquiv_tmul`: $`x \otimes m` is sent to
+  $`\operatorname{adicCompletionRingEquiv}(p, x) \cdot \operatorname{of}(M, m)`.
+* {forward}`PadicInt.tensorAdicCompletionEquiv_smul`: the equivalence intertwines multiplication by
+  $`a \in \mathbb{Z}_p` on the left factor with multiplication by
+  {forward}`PadicInt.adicCompletionRingEquiv` $`p` applied to $`a`.
 -/
 
 public section
@@ -47,8 +55,8 @@ open AdicCompletion
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The reductions `ℤ_[p] → ZMod (p ^ n) ≃ ℤ ⧸ (p) ^ n` are compatible with the transition maps
-`ℤ ⧸ (p) ^ n → ℤ ⧸ (p) ^ m`. -/
+/-- The reductions $`\mathbb{Z}_p \to \operatorname{ZMod}(p^n) \simeq \mathbb{Z} / (p)^n` are
+compatible with the transition maps $`\mathbb{Z} / (p)^n \to \mathbb{Z} / (p)^m`. -/
 private theorem factorPow_comp_toZModPow {m n : ℕ} (hle : m ≤ n) :
     (Ideal.Quotient.factorPow (Ideal.span {(p : ℤ)}) hle).comp
         (((Int.quotientSpanNatPowEquivZMod p n).symm : ZMod (p ^ n) →+* _).comp (toZModPow n)) =
@@ -56,14 +64,16 @@ private theorem factorPow_comp_toZModPow {m n : ℕ} (hle : m ≤ n) :
   rw [← zmod_cast_comp_toZModPow m n hle, ← RingHom.comp_assoc, ← RingHom.comp_assoc]
   exact congrArg (fun g : ZMod (p ^ n) →+* _ ↦ g.comp (toZModPow n)) (Subsingleton.elim _ _)
 
-/-- The map `ℤ_[p] → AdicCompletion (p) ℤ`, from the compatible reductions
-`ℤ_[p] → ZMod (p ^ n) ≃ ℤ ⧸ (p) ^ n`. -/
+/-- The map $`\mathbb{Z}_p \to \operatorname{AdicCompletion}((p), \mathbb{Z})`, from the compatible
+reductions $`\mathbb{Z}_p \to \operatorname{ZMod}(p^n) \simeq \mathbb{Z} / (p)^n`. -/
 private noncomputable def toAdicCompletion : ℤ_[p] →+* AdicCompletion (Ideal.span {(p : ℤ)}) ℤ :=
   liftRingHom _ (fun n ↦ ((Int.quotientSpanNatPowEquivZMod p n).symm : ZMod (p ^ n) →+* _).comp
       (toZModPow n)) (factorPow_comp_toZModPow p)
 
-/-- The map `AdicCompletion (p) ℤ → ℤ_[p]`, from the compatible projections
-`AdicCompletion (p) ℤ → ℤ ⧸ (p) ^ n ≃ ZMod (p ^ n)`. -/
+/-- The map $`\operatorname{AdicCompletion}((p), \mathbb{Z}) \to \mathbb{Z}_p`, from the compatible
+projections
+$`\operatorname{AdicCompletion}((p), \mathbb{Z}) \to \mathbb{Z} / (p)^n \simeq \operatorname{ZMod}(p^n)`.
+-/
 private noncomputable def ofAdicCompletion : AdicCompletion (Ideal.span {(p : ℤ)}) ℤ →+* ℤ_[p] :=
   lift (f := fun n ↦ (Int.quotientSpanNatPowEquivZMod p n : _ →+* ZMod (p ^ n)).comp
       (evalₐ (Ideal.span {(p : ℤ)}) n).toRingHom)
@@ -84,7 +94,7 @@ private theorem toZModPow_ofAdicCompletion (n : ℕ) (x : AdicCompletion (Ideal.
   rw [← RingHom.comp_apply, ofAdicCompletion, lift_spec]
   simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply]
 
-/-- **`ℤ_[p]` is the `p`-adic completion of `ℤ`.** -/
+/-- *$`\mathbb{Z}_p` is the {lean}`p`-adic completion of $`\mathbb{Z}`.* -/
 noncomputable def adicCompletionRingEquiv : ℤ_[p] ≃+* AdicCompletion (Ideal.span {(p : ℤ)}) ℤ :=
   RingEquiv.ofRingHom (toAdicCompletion p) (ofAdicCompletion p)
     (RingHom.ext fun x ↦ ext_evalₐ fun n ↦ by
@@ -92,17 +102,17 @@ noncomputable def adicCompletionRingEquiv : ℤ_[p] ≃+* AdicCompletion (Ideal.
     (RingHom.ext fun x ↦ ext_of_toZModPow.1 fun n ↦ by
       simp [evalₐ_toAdicCompletion, toZModPow_ofAdicCompletion])
 
-/-- The residue modulo `(p) ^ n` of the image of `x` in the `p`-adic completion of `ℤ` is the
-residue `toZModPow n x`. -/
+/-- The residue modulo $`(p)^n` of the image of {lean}`x` in the {lean}`p`-adic completion of
+$`\mathbb{Z}` is the residue {lean}`toZModPow n x`. -/
 @[simp]
 theorem evalₐ_adicCompletionRingEquiv (n : ℕ) (x : ℤ_[p]) :
     evalₐ _ n (adicCompletionRingEquiv p x) =
       (Int.quotientSpanNatPowEquivZMod p n).symm (toZModPow n x) :=
   evalₐ_toAdicCompletion p n x
 
-/-- The residue `toZModPow n` of the preimage in `ℤ_[p]` of an element `x` of the `p`-adic
-completion of `ℤ` is the image under `ℤ ⧸ (p) ^ n ≃ ZMod (p ^ n)` of its residue modulo
-`(p) ^ n`. -/
+/-- The residue $`\operatorname{toZModPow}(n)` of the preimage in $`\mathbb{Z}_p` of an element
+{lean}`x` of the {lean}`p`-adic completion of $`\mathbb{Z}` is the image under
+$`\mathbb{Z} / (p)^n \simeq \operatorname{ZMod}(p^n)` of its residue modulo $`(p)^n`. -/
 @[simp]
 theorem toZModPow_adicCompletionRingEquiv_symm (n : ℕ)
     (x : AdicCompletion (Ideal.span {(p : ℤ)}) ℤ) :
@@ -110,7 +120,8 @@ theorem toZModPow_adicCompletionRingEquiv_symm (n : ℕ)
       Int.quotientSpanNatPowEquivZMod p n (evalₐ _ n x) :=
   toZModPow_ofAdicCompletion p n x
 
-/-- **The `p`-adic completion of a finitely generated abelian group `M` is `ℤ_[p] ⊗ M`.** -/
+/-- *The {lean}`p`-adic completion of a finitely generated abelian group {lean}`M` is
+$`\mathbb{Z}_p \otimes M`.* -/
 noncomputable def tensorAdicCompletionEquiv (M : Type) [AddCommGroup M] [Module.Finite ℤ M] :
     ℤ_[p] ⊗[ℤ] M ≃ₗ[ℤ] AdicCompletion (Ideal.span {(p : ℤ)}) M :=
   -- Composing as additive equivalences and converting once with `toIntLinearEquiv` gives both
@@ -119,16 +130,17 @@ noncomputable def tensorAdicCompletionEquiv (M : Type) [AddCommGroup M] [Module.
     (ofTensorProductEquivOfFiniteNoetherian (Ideal.span {(p : ℤ)}) M).toAddEquiv
     |>.toIntLinearEquiv
 
-/-- `tensorAdicCompletionEquiv p M` sends `x ⊗ₜ m` to the image of `x` in the `p`-adic
-completion of `ℤ` acting on the image of `m` in the `p`-adic completion of `M`. -/
+/-- {lean}`tensorAdicCompletionEquiv p M` sends $`x \otimes m` to the image of {lean}`x` in the
+{lean}`p`-adic completion of $`\mathbb{Z}` acting on the image of {lean}`m` in the {lean}`p`-adic
+completion of {lean}`M`. -/
 @[simp]
 theorem tensorAdicCompletionEquiv_tmul (M : Type) [AddCommGroup M] [Module.Finite ℤ M]
     (x : ℤ_[p]) (m : M) :
     tensorAdicCompletionEquiv p M (x ⊗ₜ m) = adicCompletionRingEquiv p x • of _ M m := by
   simp [tensorAdicCompletionEquiv, ofTensorProduct_tmul]
 
-/-- `tensorAdicCompletionEquiv p M` is semilinear along `adicCompletionRingEquiv p`: it sends
-`a • t` to `adicCompletionRingEquiv p a • tensorAdicCompletionEquiv p M t`. -/
+/-- {lean}`tensorAdicCompletionEquiv p M` is semilinear along {lean}`adicCompletionRingEquiv p`: it
+sends $`a \cdot t` to {lean}`adicCompletionRingEquiv p a • tensorAdicCompletionEquiv p M t`. -/
 @[simp]
 theorem tensorAdicCompletionEquiv_smul (M : Type) [AddCommGroup M] [Module.Finite ℤ M]
     (a : ℤ_[p]) (t : ℤ_[p] ⊗[ℤ] M) :

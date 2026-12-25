@@ -10,15 +10,18 @@ public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.Integral.Spin
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.Integral.SpinorNorm
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalBasis
 import TauCeti.NumberTheory.Padics.RatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral compact-open reference family of a basis
 
-Let `Q` be a nondegenerate quadratic form on a finite-dimensional rational vector space `V` and
-let `b` be a basis of `V`. At every prime `p`, the isometries of `V ⊗ ℚ_p` that are integral in
-the scalar extension of `b`, in both directions, form a compact-open subgroup of the local
-orthogonal group, and the Spin points acting through such isometries form a compact-open subgroup
-of the local Spin group. Together they are compatible compact-open reference data for the
+Let $`Q` be a nondegenerate quadratic form on a finite-dimensional rational vector space $`V` and
+let $`b` be a basis of $`V`. At every prime $`p`, the isometries of $`V \otimes \mathbb{Q}_p` that
+are integral in the scalar extension of $`b`, in both directions, form a compact-open subgroup of
+the local orthogonal group, and the Spin points acting through such isometries form a compact-open
+subgroup of the local Spin group. Together they are compatible compact-open reference data for the
 restricted products of the local orthogonal, special orthogonal and Spin groups.
 
 For this family the reference subgroups of the local square-class groups are computed at almost
@@ -29,24 +32,24 @@ almost every prime.
 
 In dimension one the special orthogonal group is trivial, so the reference images are trivial and
 the dimension hypothesis cannot be dropped
-(`TauCeti.QuadraticMap.exists_localSpinorNormImage_ne_unitSquareClasses`).
+({name (scope := "TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.LowRank")}`TauCeti.QuadraticMap.exists_localSpinorNormImage_ne_unitSquareClasses`).
 
 ## Main definitions
 
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.integral`: the integral compact-open reference
-  family of a basis.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.integral`: the integral compact-open
+  reference family of a basis.
 
 ## Main results
 
-* `OrthogonalCompactOpens.eventually_localSpinorNormImage_eq_unitSquareClasses`: for a family
-  whose orthogonal reference subgroups are eventually integral in a rational basis, the local
-  spinor-norm images are the unit square classes at almost every prime.
-* `OrthogonalCompactOpens.eventually_localSpinorNormImage_integral_eq_unitSquareClasses`: the
-  same statement for the integral family of a basis.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.eventually_localSpinorNormImage_eq_unitSquareClasses)}`OrthogonalCompactOpens.eventually_localSpinorNormImage_eq_unitSquareClasses`:
+  for a family whose orthogonal reference subgroups are eventually integral in a rational basis, the
+  local spinor-norm images are the unit square classes at almost every prime.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.eventually_localSpinorNormImage_integral_eq_unitSquareClasses)}`OrthogonalCompactOpens.eventually_localSpinorNormImage_integral_eq_unitSquareClasses`:
+  the same statement for the integral family of a basis.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §92 and §101–102.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §92 and §101–102.
 -/
 
 public section
@@ -65,9 +68,9 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V]
 
 namespace OrthogonalCompactOpens
 
-/-- The integral compact-open reference family of a basis `b`: at every prime `p`, the isometries
-integral in the scalar extension of `b` in both directions, and the Spin points acting through
-them. Nondegeneracy is used for compactness of the Spin subgroups. -/
+/-- The integral compact-open reference family of a basis {lean}`b`: at every prime $`p`, the
+isometries integral in the scalar extension of {lean}`b` in both directions, and the Spin points
+acting through them. Nondegeneracy is used for compactness of the Spin subgroups. -/
 def integral (Q : QuadraticForm ℚ V) (hQ : Q.Nondegenerate) (b : Basis ι ℚ V) :
     OrthogonalCompactOpens Q where
   orthogonal p := integralOrthogonalSubgroup (Q.baseChange ℚ_[p]) (b.baseChange ℚ_[p])
@@ -113,11 +116,11 @@ theorem mem_integral_spin (Q : QuadraticForm ℚ V) (hQ : Q.Nondegenerate) (b : 
   rw [integral_spin, CliffordAlgebra.mem_integralSpinSubgroup_iff]
 
 variable [FiniteDimensional ℚ V] in
-/-- **The local spinor-norm images are eventually the unit square classes.** Let `U` be
-compatible compact-open reference data for a nondegenerate rational quadratic space of dimension
-at least two, whose orthogonal reference subgroups are integral in a rational basis `b` at almost
-every prime. Then at almost every prime the image of the special orthogonal reference subgroup
-under the local spinor norm is the group of square classes of `p`-adic units. -/
+/-- *The local spinor-norm images are eventually the unit square classes.* Let {lean}`U` be
+compatible compact-open reference data for a nondegenerate rational quadratic space of dimension at
+least two, whose orthogonal reference subgroups are integral in a rational basis {lean}`b` at almost
+every prime. Then at almost every prime the image of the special orthogonal reference subgroup under
+the local spinor norm is the group of square classes of $`p`-adic units. -/
 theorem eventually_localSpinorNormImage_eq_unitSquareClasses {Q : QuadraticForm ℚ V}
     (U : OrthogonalCompactOpens Q) (hQ : Q.Nondegenerate) (b : Basis ι ℚ V)
     (hU : ∀ᶠ p : Nat.Primes in cofinite,

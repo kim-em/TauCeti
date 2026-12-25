@@ -10,53 +10,61 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.Invariants
 public import TauCeti.NumberTheory.QuadraticForm.Global.RealHasse
 import Mathlib.Algebra.FiniteSupport.Basic
 import TauCeti.NumberTheory.QuadraticForm.Global.HilbertSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The system of local invariants of a global quadratic form
 
-A regular quadratic form `Q` of rank `n` over a number field `K` determines a system of local
-invariants `Q.globalInvariants hQ : GlobalFormInvariants K`: its rank `n`, its plain discriminant
-`d(Q) ∈ Kˣ/(Kˣ)²`, its Hasse sign `s_v(Q)` at every finite place `v`, and its positive index
-`p_w(Q)` at every real place `w`. Isometric forms have the same system.
+A regular quadratic form $`Q` of rank $`n` over a number field $`K` determines a system of local
+invariants, {forward}`QuadraticForm.globalInvariants` of $`Q`, a term of
+{name (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants)}`GlobalFormInvariants`
+$`K`: its rank $`n`, its plain discriminant
+$`d(Q) \in K^x/(K^x)^2`, its Hasse sign $`s_v(Q)` at every finite place $`v`, and its positive index
+$`p_w(Q)` at every real place $`w`. Isometric forms have the same system.
 
 Apart from the positivity of the rank and the product relation, every condition of
-`GlobalFormInvariants.IsAdmissible` holds for such a system:
+{name (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsAdmissible)}`GlobalFormInvariants.IsAdmissible`
+holds for such a system:
 
-* at a real place `p_w ≤ n`, and the image of `d(Q)` is `(-1)^(n - p_w)`, by the determinant-sign
-  formula;
+* at a real place $`p_w \le n`, and the image of $`d(Q)` is $`(-1)^{n - p_w}`, by the
+  determinant-sign formula;
 * the finite Hasse signs are trivial at almost every place;
-* in rank one every finite Hasse sign is trivial, and in rank two `s_v(Q) = 1` wherever the image
-  of `d(Q)` in `K_v` is the class of `-1`, since the localization is then a hyperbolic plane.
+* in rank one every finite Hasse sign is trivial, and in rank two $`s_v(Q) = 1` wherever the image
+  of $`d(Q)` in $`K_v` is the class of $`-1`, since the localization is then a hyperbolic plane.
 
-So the system of a form of positive rank is admissible exactly when its Hasse product is one. For
-a diagonalization `Q ≅ ⟨a₁, …, aₙ⟩` over `K`, the Hasse product is
-`∏_{i<j} (∏_v (aᵢ, aⱼ)_v · ∏_w (aᵢ, aⱼ)_w)` over the finite places `v` and real places `w`, so
-the product relation follows from the product formula for the Hilbert symbol applied to each pair
-of coefficients.
+So the system of a form of positive rank is admissible exactly when its Hasse product is one. For a
+diagonalization $`Q \cong \langle a_1, \ldots, a_n\rangle` over $`K`, the Hasse product is
+$`\prod_{i<j} (\prod_v (a_i, a_j)_v \cdot \prod_w (a_i, a_j)_w)` over the finite places $`v` and
+real places $`w`, so the product relation follows from the product formula for the Hilbert symbol
+applied to each pair of coefficients.
 
 ## Main definitions
 
-* `QuadraticForm.globalInvariants`: the system of local invariants of a regular global form.
+* {forward}`QuadraticForm.globalInvariants`: the system of local invariants of a regular global
+  form.
 
 ## Main results
 
-* `QuadraticMap.Equivalent.globalInvariants_eq`: isometric forms have the same system.
-* `QuadraticForm.globalInvariants_realHasse_eq_prod_hilbertSymbol`: the real Hasse sign of the
-  system is `∏_{i<j} (aᵢ, aⱼ)_w` for any diagonalization.
-* `QuadraticForm.globalInvariants_hasseProduct_eq_prod`: the Hasse product of the system as a
-  product over the pairs of coefficients of a diagonalization.
-* `QuadraticForm.isAdmissible_globalInvariants_iff`: the system is admissible exactly when the rank
-  is positive and the Hasse product is one.
-* `QuadraticForm.globalInvariants_weightedSumSquares_fin_one`: the system of the line `⟨c⟩`.
-* `TauCeti.NumberField.QuadraticForm.globalInvariants_weightedSumSquares_one_self_neg`: the system
-  of `⟨1, a, -a⟩` does not depend on `a`.
+* {forward}`QuadraticMap.Equivalent.globalInvariants_eq`: isometric forms have the same system.
+* {forward}`QuadraticForm.globalInvariants_realHasse_eq_prod_hilbertSymbol`: the real Hasse sign of
+  the system is $`\prod_{i<j} (a_i, a_j)_w` for any diagonalization.
+* {forward}`QuadraticForm.globalInvariants_hasseProduct_eq_prod`: the Hasse product of the system as
+  a product over the pairs of coefficients of a diagonalization.
+* {forward}`QuadraticForm.isAdmissible_globalInvariants_iff`: the system is admissible exactly when
+  the rank is positive and the Hasse product is one.
+* {forward}`QuadraticForm.globalInvariants_weightedSumSquares_fin_one`: the system of the line
+  $`\langle c\rangle`.
+* {forward}`TauCeti.NumberField.QuadraticForm.globalInvariants_weightedSumSquares_one_self_neg`: the
+  system of $`\langle1, a, -a\rangle` does not depend on $`a`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 63:20–23 and 66:5–6 for the
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 63:20–23 and 66:5–6 for the
   local invariants and their finite support, and 72:1 for the conditions they satisfy.
-* J.-P. Serre, *A Course in Arithmetic*, Springer (1973), Chapter IV, §3.1 and §3.3, the same
-  invariants and conditions over `ℚ`.
+* J.-P. Serre, _A Course in Arithmetic_, Springer (1973), Chapter IV, §3.1 and §3.3, the same
+  invariants and conditions over $`\mathbb{Q}`.
 -/
 
 public section
@@ -72,8 +80,8 @@ namespace QuadraticForm
 variable {K : Type u} [Field K] [NumberField K]
 variable {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- **The system of local invariants of a regular quadratic form** `Q` over a number field: its
-rank, its plain discriminant `d(Q) ∈ Kˣ/(Kˣ)²`, its Hasse sign at every finite place and its
+/-- *The system of local invariants of a regular quadratic form* {lean}`Q` over a number field: its
+rank, its plain discriminant $`d(Q) \in K^x/(K^x)^2`, its Hasse sign at every finite place and its
 positive index at every real place. -/
 def globalInvariants (Q : _root_.QuadraticForm K V) (hQ : Q.Nondegenerate) :
     GlobalFormInvariants K :=
@@ -108,8 +116,8 @@ theorem globalInvariants_realPositiveIndex :
     (Q.globalInvariants hQ).realPositiveIndex = Q.realPositiveIndex :=
   (rfl)
 
-/-- The discriminant of the system of a form at a finite place `v` is the discriminant of the
-localization of the form at `v`. -/
+/-- The discriminant of the system of a form at a finite place {lean}`v` is the discriminant of the
+localization of the form at {lean}`v`. -/
 theorem globalInvariants_discrAtFinitePlace (v : HeightOneSpectrum (𝓞 K)) :
     letI : Invertible (2 : v.adicCompletion K) :=
       (Invertible.map (algebraMap K (v.adicCompletion K)) 2).copy 2 (map_ofNat _ _).symm
@@ -125,9 +133,10 @@ theorem globalInvariants_realNegativeIndex (w : {w : InfinitePlace K // w.IsReal
     globalInvariants_realPositiveIndex, ← realPositiveIndex_add_realNegativeIndex_eq_finrank hQ w,
     Nat.add_sub_cancel_left]
 
-/-- **The real Hasse sign of the system of a form.** If `Q ≅ ⟨a₁, …, aₙ⟩` over `K`, the real
-Hasse sign of the system of `Q` at a real place `w` is `∏_{i<j} (aᵢ, aⱼ)_w`, the product of the
-real Hilbert symbols of the images of the coefficients. -/
+/-- *The real Hasse sign of the system of a form.* If $`Q \cong \langle a_1, \ldots, a_n\rangle`
+over {lean}`K`, the real Hasse sign of the system of {lean}`Q` at a real place {lean}`w` is
+$`\prod_{i<j} (a_i, a_j)_w`, the product of the real Hilbert symbols of the images of the
+coefficients. -/
 theorem globalInvariants_realHasse_eq_prod_hilbertSymbol {n : ℕ} {a : Fin n → Kˣ}
     (h : Q.Equivalent (QuadraticMap.weightedSumSquares K fun i => (a i : K)))
     (w : {w : InfinitePlace K // w.IsReal}) :
@@ -140,10 +149,10 @@ theorem globalInvariants_realHasse_eq_prod_hilbertSymbol {n : ℕ} {a : Fin n �
   rw [← prod_filter, filter_lt_eq_Ioi]
 
 open scoped Classical in
-/-- **The Hasse product of the system of a form**, computed on a diagonalization
-`Q ≅ ⟨a₁, …, aₙ⟩` over `K`: it is the product over the pairs `i < j` of the products
-`∏_v (aᵢ, aⱼ)_v · ∏_w (aᵢ, aⱼ)_w` of the Hilbert symbols of `aᵢ` and `aⱼ` over all finite places
-`v` and all real places `w`. -/
+/-- *The Hasse product of the system of a form*, computed on a diagonalization
+$`Q \cong \langle a_1, \ldots, a_n\rangle` over {lean}`K`: it is the product over the pairs $`i < j`
+of the products $`\prod_v (a_i, a_j)_v \cdot \prod_w (a_i, a_j)_w` of the Hilbert symbols of $`a_i`
+and $`a_j` over all finite places $`v` and all real places $`w`. -/
 theorem globalInvariants_hasseProduct_eq_prod {n : ℕ} {a : Fin n → Kˣ}
     (h : Q.Equivalent (QuadraticMap.weightedSumSquares K fun i => (a i : K))) :
     (Q.globalInvariants hQ).hasseProduct =
@@ -159,7 +168,7 @@ theorem globalInvariants_hasseProduct_eq_prod {n : ℕ} {a : Fin n → Kˣ}
   refine prod_congr rfl fun i _ => ?_
   rw [finprod_prod_comm _ _ fun j _ => by fun_prop, prod_comm, ← prod_mul_distrib]
 
-/-- **Admissibility of the system of a form.** The system of local invariants of a regular form
+/-- *Admissibility of the system of a form.* The system of local invariants of a regular form
 satisfies every admissibility condition except possibly the positivity of the rank and the
 product relation, so it is admissible exactly when the rank is positive and the Hasse product is
 one. -/
@@ -182,9 +191,9 @@ theorem isAdmissible_globalInvariants_iff :
     rw [globalInvariants_finiteHasse]
     exact finiteHasse_eq_one_of_finrank_eq_two Q hQ h2 hd
 
-/-- **The local invariants of a line** `⟨c⟩`: rank one, discriminant the class of `c`, trivial
-Hasse sign at every finite place, and positive index `1` or `0` at a real place according to the
-sign of `c` there. -/
+/-- *The local invariants of a line* $`\langle c\rangle`: rank one, discriminant the class of
+{lean}`c`, trivial Hasse sign at every finite place, and positive index $`1` or $`0` at a real place
+according to the sign of {lean}`c` there. -/
 theorem globalInvariants_weightedSumSquares_fin_one (c : Kˣ)
     (h : (QuadraticMap.weightedSumSquares K ![(c : K)]).Nondegenerate) :
     globalInvariants (QuadraticMap.weightedSumSquares K ![(c : K)]) h =
@@ -242,7 +251,7 @@ variable {K : Type u} [Field K] [NumberField K]
 variable {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
 /-- A system realized by a regular form on some finite-dimensional space is realized by a
-regular form on the coordinate space `Fin I.rank → K`. -/
+regular form on the coordinate space {lean}`Fin I.rank → K`. -/
 theorem exists_globalForm_of_globalInvariants_eq {Q : _root_.QuadraticForm K V}
     (hQ : Q.Nondegenerate) {I : GlobalFormInvariants K} (hQI : Q.globalInvariants hQ = I) :
     ∃ (Q' : _root_.QuadraticForm K (Fin I.rank → K)) (hQ' : Q'.Nondegenerate),
@@ -263,9 +272,10 @@ open QuadraticMap
 
 namespace TauCeti.NumberField.QuadraticForm
 
-/-- **The local invariants of `⟨1⟩ ⊥ ⟨a, -a⟩`.** Over a number field the system of local
-invariants of `⟨1, a, -a⟩` does not depend on `a`: rank `3`, discriminant the class of `-1`,
-trivial Hasse sign at every finite place, and positive index `2` at every real place. -/
+/-- *The local invariants of $`\langle1\rangle \bot \langle a, -a\rangle`.* Over a number field the
+system of local invariants of $`\langle1, a, -a\rangle` does not depend on {lean}`a`: rank $`3`,
+discriminant the class of $`-1`, trivial Hasse sign at every finite place, and positive index $`2`
+at every real place. -/
 theorem globalInvariants_weightedSumSquares_one_self_neg {K : Type*} [Field K] [NumberField K]
     (a : Kˣ) :
     _root_.QuadraticForm.globalInvariants (weightedSumSquares K ![1, (a : K), -(a : K)])

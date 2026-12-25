@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.AdelicSpinorNorm.Basic
 public import TauCeti.Topology.Algebra.RestrictedProduct.Congr.Basic
 
+set_option doc.verso true
+
 /-!
 # Isometric transport of the adelic spinor norm
 
@@ -22,12 +24,13 @@ apply to scalar extensions of a rational isometry and to changing finitely many 
 subgroups. They do not assert that the everywhere-integral subgroups are preserved at the
 exceptional primes.
 
-The constructions use `TauCeti.restrictedProductCongrRight`, `TauCeti.restrictedProductCongr`
-and `TauCeti.Subgroup.congrOfMapEq`, together with the local spinor-norm isometry theorem.
+The constructions use {name}`TauCeti.restrictedProductCongrRight`,
+{name}`TauCeti.restrictedProductCongr` and {name}`TauCeti.Subgroup.congrOfMapEq`, together with the
+local spinor-norm isometry theorem.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
 -/
 
 public section

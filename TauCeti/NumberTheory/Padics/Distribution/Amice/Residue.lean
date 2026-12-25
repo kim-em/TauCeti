@@ -10,46 +10,56 @@ public import TauCeti.NumberTheory.Padics.Distribution.Amice.Mul.AddChar
 public import TauCeti.NumberTheory.Padics.Distribution.Residue
 import TauCeti.NumberTheory.Padics.AddChar.Basic
 import TauCeti.RingTheory.RootsOfUnity.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier formula for restriction to residue classes
 
-Let `K` be a complete ultrametric normed field over `ℚ_p` containing a primitive `pⁿ`-th root of
-unity `ζ`, so that the `pⁿ`-th roots of unity in `K` are the `η = ζ ^ j` for `j < pⁿ`. Each of them
-defines the character `χ_{η - 1}(x) = η ^ x` of `ℤ_p`, which factors through `ℤ/pⁿ`
-(`PadicInt.addChar_of_value_at_one_sub_one_apply`) and lies in the open unit disc
-(`TauCeti.norm_pow_sub_one_lt_one_of_pow_eq_one`). By the orthogonality of the characters of
-`ℤ/pⁿ`, the indicator of a residue class `b + pⁿℤ_p` is their average
+Let $`K` be a complete ultrametric normed field over $`\mathbb{Q}_p` containing a primitive
+$`p^n`-th root of unity $`\zeta`, so that the $`p^n`-th roots of unity in $`K` are the
+$`\eta = \zeta^j` for $`j < p^n`. Each of them defines the character $`\chi_{\eta - 1}(x) = \eta^x`
+of $`\mathbb{Z}_p`, which factors through $`\mathbb{Z}/p^n`
+({name}`PadicInt.addChar_of_value_at_one_sub_one_apply`) and lies in the open unit disc
+({name}`TauCeti.norm_pow_sub_one_lt_one_of_pow_eq_one`). By the orthogonality of the characters of
+$`\mathbb{Z}/p^n`, the indicator of a residue class $`b + p^n\mathbb{Z}_p` is their average
 
-`1_{b + pⁿℤ_p}(x) = p⁻ⁿ ∑_{η ^ pⁿ = 1} η ^ (-b) η ^ x`.
+$`\mathbf{1}_{b + p^n\mathbb{Z}_p}(x) = p^{-n} \sum_{\eta^{p^n} = 1} \eta^{-b} \eta^{x}`.
 
-So restriction to `b + pⁿℤ_p` is the corresponding average of the twists by these characters,
-for locally analytic functions and dually for locally analytic distributions
-(`restrictResidue_eq_sum_mulAddChar`). As twisting by `χ_{η - 1}` substitutes `η(1 + T) - 1` into
-the Amice transform (`TauCeti.LocallyAnalyticDistribution.evalAt_amiceTransform_mulAddChar`), this
-gives the Amice transform of the restriction of `μ` to `b + pⁿℤ_p`:
+So restriction to $`b + p^n\mathbb{Z}_p` is the corresponding average of the twists by these
+characters, for locally analytic functions and dually for locally analytic distributions
+({forward}`TauCeti.LocallyAnalyticDistribution.restrictResidue_eq_sum_mulAddChar`). As twisting by
+$`\chi_{\eta - 1}` substitutes $`\eta(1 + T) - 1` into the Amice transform
+({name}`TauCeti.LocallyAnalyticDistribution.evalAt_amiceTransform_mulAddChar`), this gives the Amice
+transform of the restriction of $`\mu` to $`b + p^n\mathbb{Z}_p`:
 
-`A_{Res_b μ}(T) = p⁻ⁿ ∑_{η ^ pⁿ = 1} η ^ (-b) A_μ(η(1 + T) - 1)`.
+$`A_{\operatorname{Res}_b \mu}(T) = p^{-n} \sum_{\eta^{p^n} = 1} \eta^{-b} A_{\mu}(\eta(1 + T) - 1)`.
 
-The substituted series have nonzero constant terms, so the identity holds by evaluation on the
-open unit disc (`evalAt_amiceTransform_restrictResidue`), and coefficientwise as convergent series
-in the moments of `μ` (`hasSum_coeff_amiceTransform_restrictResidue`). The class is named by an
-integer `b`; the right-hand side depends only on `b` modulo `pⁿ`, since `η ^ pⁿ = 1`, and it
-lies in `K` because the left-hand side does.
+The substituted series have nonzero constant terms, so the identity holds by evaluation on the open
+unit disc
+({forward (full := TauCeti.LocallyAnalyticDistribution.evalAt_amiceTransform_restrictResidue)}`evalAt_amiceTransform_restrictResidue`),
+and coefficientwise as convergent series in the moments of $`\mu`
+({forward (full := TauCeti.LocallyAnalyticDistribution.hasSum_coeff_amiceTransform_restrictResidue)}`hasSum_coeff_amiceTransform_restrictResidue`).
+The class is named by an integer $`b`; the right-hand side depends only on $`b` modulo $`p^n`, since
+$`\eta^{p^n} = 1`, and it lies in $`K` because the left-hand side does.
 
 ## Main results
 
-* `TauCeti.LocallyAnalytic.restrictResidue_eq_sum_mulAddChar`,
-  `TauCeti.LocallyAnalyticDistribution.restrictResidue_eq_sum_mulAddChar`: restriction to
-  `b + pⁿℤ_p` is the average `p⁻ⁿ ∑ⱼ ζ ^ (-j b) χ_{ζ ^ j - 1}` of character twists.
-* `TauCeti.LocallyAnalyticDistribution.evalAt_amiceTransform_restrictResidue`: the Fourier
-  formula `A_{Res_b μ}(w) = p⁻ⁿ ∑ⱼ ζ ^ (-j b) A_μ(ζ ^ j (1 + w) - 1)` for `‖w‖ < 1`.
-* `TauCeti.LocallyAnalyticDistribution.hasSum_coeff_amiceTransform_restrictResidue`: the moments
-  of `Res_b μ` as convergent series in those of `μ`.
+* {forward}`TauCeti.LocallyAnalytic.restrictResidue_eq_sum_mulAddChar`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.restrictResidue_eq_sum_mulAddChar`: restriction to
+  $`b + p^n\mathbb{Z}_p` is the average $`p^{-n} \sum_j \zeta^{-j b} \chi_{\zeta^j - 1}` of
+  character twists.
+* {forward}`TauCeti.LocallyAnalyticDistribution.evalAt_amiceTransform_restrictResidue`: the Fourier
+  formula
+  $`A_{\operatorname{Res}_b \mu}(w) = p^{-n} \sum_j \zeta^{-j b} A_{\mu}(\zeta^j (1 + w) - 1)` for
+  $`\|w\| < 1`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.hasSum_coeff_amiceTransform_restrictResidue`: the
+  moments of $`\operatorname{Res}_b \mu` as convergent series in those of $`\mu`.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §II.4.3 and
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §II.4.3 and
   Proposition II.4.1.
 -/
 
@@ -67,10 +77,11 @@ variable {K : Type*} [NormedField K] [Algebra ℤ_[p] K] [IsBoundedSMul ℤ_[p] 
   [Module ℚ_[p] K] [IsBoundedSMul ℚ_[p] K] [IsUltrametricDist K] [CompleteSpace K]
   {ζ : K} {n : ℕ}
 
-/-- **Restriction to a residue class is an average of character twists.** For a primitive
-`pⁿ`-th root of unity `ζ` and an integer `b`, multiplying a locally analytic function by the
-indicator of `b + pⁿℤ_p` is `f ↦ p⁻ⁿ ∑_{j < pⁿ} (ζ ^ j) ^ (-b) χ_{ζ ^ j - 1} f`, where
-`χ_{ζ ^ j - 1}(x) = (ζ ^ j) ^ x`. -/
+/-- *Restriction to a residue class is an average of character twists.* For a primitive $`p^n`-th
+root of unity {lean}`ζ` and an integer {lean}`b`, multiplying a locally analytic function by the
+indicator of $`b + p^n\mathbb{Z}_p` is
+$`f \mapsto p^{-n} \sum_{j < p^n} (\zeta^j)^{-b} \chi_{\zeta^j - 1} f`, where
+$`\chi_{\zeta^j - 1}(x) = (\zeta^j)^x`. -/
 theorem restrictResidue_eq_sum_mulAddChar (hζ : IsPrimitiveRoot ζ (p ^ n)) (b : ℤ)
     (f : LocallyAnalytic p K K) :
     restrictResidue K n (b : ZMod (p ^ n)) f = (p ^ n : K)⁻¹ • ∑ j : Fin (p ^ n),
@@ -114,10 +125,10 @@ variable {K : Type*} [NontriviallyNormedField K] [Algebra ℤ_[p] K] [IsBoundedS
   [Module ℚ_[p] K] [IsBoundedSMul ℚ_[p] K] [IsUltrametricDist K] [CompleteSpace K]
   {ζ : K} {n : ℕ}
 
-/-- **Restriction to a residue class is an average of character twists.** For a primitive
-`pⁿ`-th root of unity `ζ` and an integer `b`, the restriction of a locally analytic distribution
-to `b + pⁿℤ_p` is `p⁻ⁿ ∑_{j < pⁿ} (ζ ^ j) ^ (-b) χ_{ζ ^ j - 1} μ`, where
-`χ_{ζ ^ j - 1}(x) = (ζ ^ j) ^ x`. -/
+/-- *Restriction to a residue class is an average of character twists.* For a primitive $`p^n`-th
+root of unity {lean}`ζ` and an integer {lean}`b`, the restriction of a locally analytic distribution
+to $`b + p^n\mathbb{Z}_p` is $`p^{-n} \sum_{j < p^n} (\zeta^j)^{-b} \chi_{\zeta^j - 1} \mu`, where
+$`\chi_{\zeta^j - 1}(x) = (\zeta^j)^x`. -/
 theorem restrictResidue_eq_sum_mulAddChar (hζ : IsPrimitiveRoot ζ (p ^ n)) (b : ℤ)
     (μ : LocallyAnalyticDistribution p K) :
     restrictResidue n (b : ZMod (p ^ n)) μ = (p ^ n : K)⁻¹ • ∑ j : Fin (p ^ n),
@@ -126,10 +137,10 @@ theorem restrictResidue_eq_sum_mulAddChar (hζ : IsPrimitiveRoot ζ (p ^ n)) (b 
   Subtype.ext <| LinearMap.ext fun f ↦ by
     simp [LocallyAnalytic.restrictResidue_eq_sum_mulAddChar hζ b, Finset.mul_sum]
 
-/-- **The Fourier formula for restriction to a residue class.** For a primitive `pⁿ`-th root of
-unity `ζ`, an integer `b` and `‖w‖ < 1`, the Amice transform of the restriction of `μ` to
-`b + pⁿℤ_p` takes at `w` the value
-`p⁻ⁿ ∑_{j < pⁿ} (ζ ^ j) ^ (-b) A_μ(ζ ^ j (1 + w) - 1)`. -/
+/-- *The Fourier formula for restriction to a residue class.* For a primitive $`p^n`-th root of
+unity {lean}`ζ`, an integer {lean}`b` and $`\|w\| < 1`, the Amice transform of the restriction of
+{lean}`μ` to $`b + p^n\mathbb{Z}_p` takes at {lean}`w` the value
+$`p^{-n} \sum_{j < p^n} (\zeta^j)^{-b} A_{\mu}(\zeta^j (1 + w) - 1)`. -/
 theorem evalAt_amiceTransform_restrictResidue (hζ : IsPrimitiveRoot ζ (p ^ n)) (b : ℤ)
     (μ : LocallyAnalyticDistribution p K) {w : K} (hw : ‖w‖ < 1) :
     (amiceTransform (restrictResidue n (b : ZMod (p ^ n)) μ)).evalAt w =
@@ -143,11 +154,12 @@ theorem evalAt_amiceTransform_restrictResidue (hζ : IsPrimitiveRoot ζ (p ^ n))
   rw [map_smul, smul_apply, stage_addCharExpansion, evalAt_amiceTransform_mulAddChar _ _ hw,
     add_sub_cancel, smul_eq_mul]
 
-/-- **The moments of a restriction to a residue class.** For a primitive `pⁿ`-th root of unity
-`ζ` and an integer `b`, the `m`-th moment of the restriction of `μ` to `b + pⁿℤ_p` is the
-convergent series
-`∑ₖ p⁻ⁿ ∑_{j < pⁿ} (ζ ^ j) ^ (-b) bₖ (k choose m) (ζ ^ j) ^ m (ζ ^ j - 1) ^ (k - m)` in the moments
-`bₖ` of `μ`: the coefficient of `Tᵐ` in `p⁻ⁿ ∑_{j < pⁿ} (ζ ^ j) ^ (-b) A_μ(ζ ^ j (1 + T) - 1)`. -/
+/-- *The moments of a restriction to a residue class.* For a primitive $`p^n`-th root of unity
+{lean}`ζ` and an integer {lean}`b`, the {lean}`m`-th moment of the restriction of {lean}`μ` to
+$`b + p^n\mathbb{Z}_p` is the convergent series
+$`\sum_k p^{-n} \sum_{j < p^n} (\zeta^j)^{-b} b_k \binom{k}{m} (\zeta^j)^m (\zeta^j - 1)^{k - m}` in
+the moments $`b_k` of {lean}`μ`: the coefficient of $`T^m` in
+$`p^{-n} \sum_{j < p^n} (\zeta^j)^{-b} A_{\mu}(\zeta^j (1 + T) - 1)`. -/
 theorem hasSum_coeff_amiceTransform_restrictResidue (hζ : IsPrimitiveRoot ζ (p ^ n)) (b : ℤ)
     (μ : LocallyAnalyticDistribution p K) (m : ℕ) :
     HasSum (fun k ↦ (p ^ n : K)⁻¹ * ∑ j : Fin (p ^ n), (ζ ^ (j : ℕ)) ^ (-b) *

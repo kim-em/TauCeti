@@ -16,43 +16,51 @@ import TauCeti.NumberTheory.LocalField.IntegerRing.Basic
 import TauCeti.NumberTheory.LocalField.MultiplicativeGroup
 import TauCeti.NumberTheory.LocalField.PowerSubgroup.Basic
 import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free quotient of the p-adic completion of units
 
-For a finite extension `L` of `ℚ_[p]`, the `p`-adic completion `A(L) = lim_m Lˣ/(Lˣ)^(p^m)` of
-`TauCeti.padicCompletionUnits` is, modulo its `ℤ_p`-torsion, a free `ℤ_p`-module of rank
-`[L : ℚ_p] + 1`. The `[L : ℚ_p]` comes from the principal units and the `1` from the valuation.
-Together with the computation of the torsion (`TauCeti.torsion_padicCompletionUnits`), this
-determines `A(L)` as a `ℤ_p`-module.
+For a finite extension $`L` of $`\mathbb{Q}_p`, the $`p`-adic completion
+$`A(L) = \lim_m L^x/(L^x)^{p^m}` of {name}`TauCeti.padicCompletionUnits` is, modulo its
+$`\mathbb{Z}_p`-torsion, a free $`\mathbb{Z}_p`-module of rank $`[L : \mathbb{Q}_p] + 1`. The
+$`[L : \mathbb{Q}_p]` comes from the principal units and the $`1` from the valuation. Together with
+the computation of the torsion
+({name (scope := "TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Torsion")}`TauCeti.torsion_padicCompletionUnits`),
+this determines $`A(L)` as a $`\mathbb{Z}_p`-module.
 
-The free part is exhibited by an explicit lattice of finite index. Choose a depth `i` beyond the
+The free part is exhibited by an explicit lattice of finite index. Choose a depth $`i` beyond the
 convergence radius of the logarithm, so that the exponential identifies the additive group
-`𝓂[L] ^ i` with the deep units `U(L,i)` (`TauCeti.deepUnitExpLogEquiv`). Let `b` be a basis of
-the ring of integers `𝒪[L]` over that of `ℚ_[p]`, which is `ℤ_[p]`. The classes in `A(L)` of `p`
-and of the deep units `exp (p ^ i * b_k)` define a `ℤ_p`-linear map
-`ℤ_p ^ ([L : ℚ_p] + 1) → A(L)`, using that the class of `exp (c • x)` is `c` times the class of
-`exp x` for `c ∈ ℤ_p`. This map is injective: a relation in `A(L)` is, at each finite level, an
-equation `p ^ a * exp x = y ^ (p ^ m)` in `Lˣ`, and a fixed power `y ^ M` lies in
-`U(L,i) · p ^ ℤ` (`TauCeti.exists_forall_pow_eq_mem_unitFiltration_mul_zpow`), so comparing
-valuations and logarithms forces the coefficients to be divisible by arbitrarily large powers of
-`p`. Conversely, the same power `M` times `p ^ i` carries the class of every unit, hence all of
-`A(L)`, into its image. The algebraic conclusion is
-`TauCeti.nonempty_quotient_torsion_linearEquiv_of_injective_of_smul_mem_range`.
+$`\mathcal{m}[L]^i` with the deep units $`U(L,i)` ({name}`TauCeti.deepUnitExpLogEquiv`). Let $`b` be
+a basis of the ring of integers $`\mathcal{O}[L]` over that of $`\mathbb{Q}_p`, which is
+$`\mathbb{Z}_p`. The classes in $`A(L)` of $`p` and of the deep units $`\exp (p^i \cdot b_k)` define
+a $`\mathbb{Z}_p`-linear map $`\mathbb{Z}_p^{[L : \mathbb{Q}_p] + 1} \to A(L)`, using that the class
+of $`\exp (c \cdot x)` is $`c` times the class of $`\exp x` for $`c \in \mathbb{Z}_p`. This map is
+injective: a relation in $`A(L)` is, at each finite level, an equation $`p^a \cdot \exp x = y^{p^m}`
+in $`L^x`, and a fixed power $`y^M` lies in $`U(L,i) \cdot p^{\mathbb{Z}}`
+({name}`TauCeti.exists_forall_pow_eq_mem_unitFiltration_mul_zpow`), so comparing valuations and
+logarithms forces the coefficients to be divisible by arbitrarily large powers of $`p`. Conversely,
+the same power $`M` times $`p^i` carries the class of every unit, hence all of $`A(L)`, into its
+image. The algebraic conclusion is
+{name}`TauCeti.nonempty_quotient_torsion_linearEquiv_of_injective_of_smul_mem_range`.
 
 ## Main results
 
-* `TauCeti.padicCompletionUnits_quotient_torsion_linearEquiv`: for a finite extension `L` of
-  `ℚ_[p]`, `A(L)` modulo its `ℤ_p`-torsion is `ℤ_p`-linearly isomorphic to
-  `ℤ_p ^ ([L : ℚ_p] + 1)`.
-* `TauCeti.finrank_padicCompletionUnits`: consequently `A(L)` has `ℤ_p`-rank `[L : ℚ_p] + 1`.
-* `TauCeti.linearIndependent_padicCompletionUnitsOf`: the classes in `A(L)` of `p` and of deep
-  units whose logarithms are linearly independent over `ℚ_p` are linearly independent over `ℤ_p`.
+* {forward}`TauCeti.padicCompletionUnits_quotient_torsion_linearEquiv`: for a finite extension $`L`
+  of $`\mathbb{Q}_p`, $`A(L)` modulo its $`\mathbb{Z}_p`-torsion is $`\mathbb{Z}_p`-linearly
+  isomorphic to $`\mathbb{Z}_p^{[L : \mathbb{Q}_p] + 1}`.
+* {forward}`TauCeti.finrank_padicCompletionUnits`: consequently $`A(L)` has $`\mathbb{Z}_p`-rank
+  $`[L : \mathbb{Q}_p] + 1`.
+* {forward}`TauCeti.linearIndependent_padicCompletionUnitsOf`: the classes in $`A(L)` of $`p` and of
+  deep units whose logarithms are linearly independent over $`\mathbb{Q}_p` are linearly independent
+  over $`\mathbb{Z}_p`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Proposition (5.7).
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, §VII.4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Proposition (5.7).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, §VII.4.
 -/
 
 open ValuativeRel IsNonarchimedeanLocalField
@@ -62,14 +70,14 @@ namespace TauCeti
 variable {p : ℕ} [Fact p.Prime] {L : Type*} [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [FinitePadicExtension L p] {i : ℕ}
 
-/-! ### The deep exponential, read in `A(L)` -/
+/-! ### The deep exponential, read in $`A(L)` -/
 
 section DeepExp
 
 variable (hi : absoluteRamificationIndex L p < (p - 1) * i)
 
 variable (p) in
-/-- The exponential of a deep element, as a unit of `L`. -/
+/-- The exponential of a deep element, as a unit of {lean}`L`. -/
 private noncomputable def deepExp (x : (𝓂[L] ^ i : Ideal 𝒪[L])) : Lˣ :=
   (deepUnitExpLogEquiv L hi).symm (Multiplicative.ofAdd x)
 
@@ -95,7 +103,7 @@ private theorem normalizedValuation_deepExp (x : (𝓂[L] ^ i : Ideal 𝒪[L])) 
     ((deepUnitExpLogEquiv L hi).symm (Multiplicative.ofAdd x)).property
 
 variable (p) in
-/-- The class in `A(L)` of the exponential of a deep element. -/
+/-- The class in $`A(L)` of the exponential of a deep element. -/
 private noncomputable def deepExpClass :
     (𝓂[L] ^ i : Ideal 𝒪[L]) →+ Additive ↑(padicCompletionUnits p L) where
   toFun x := Additive.ofMul (padicCompletionUnitsOf p L (deepExp p hi x))
@@ -106,8 +114,9 @@ private theorem deepExpClass_apply (x : (𝓂[L] ^ i : Ideal 𝒪[L])) :
     deepExpClass p hi x = Additive.ofMul (padicCompletionUnitsOf p L (deepExp p hi x)) :=
   (rfl)
 
-/-- The class of `exp (d • x)` is `d` times the class of `exp x`, for `d ∈ 𝒪[ℚ_[p]] = ℤ_[p]`: at
-level `m` both are the class of `exp x ^ (d mod p ^ m)`. -/
+/-- The class of $`\exp (d \cdot x)` is {lean}`d` times the class of $`\exp x`, for
+$`d \in \mathcal{O}[\mathbb{Q}_p] = \mathbb{Z}_p`: at level $`m` both are the class of
+$`\exp(x)^{d \bmod p^m}`. -/
 private theorem deepExpClass_smul (d : 𝒪[ℚ_[p]]) (x : (𝓂[L] ^ i : Ideal 𝒪[L])) :
     deepExpClass p hi (d • x) = Padic.integerRingEquiv p d • deepExpClass p hi x := by
   apply Additive.toMul.injective
@@ -139,7 +148,7 @@ end DeepExp
 /-! ### Relations at a finite level -/
 
 variable (p L) in
-/-- The residue prime `p`, as a unit of `L`. -/
+/-- The residue prime {lean}`p`, as a unit of {lean}`L`. -/
 private noncomputable abbrev primeUnit : Lˣ :=
   Units.mk0 (p : L) (by
     have := FinitePadicExtension.charZero L p
@@ -155,8 +164,9 @@ private theorem normalizedValuation_primeUnit_ne_one :
   rw [normalizedValuation_primeUnit, Ne, ofAdd_eq_one, Nat.cast_eq_zero]
   exact (absoluteRamificationIndex_pos L p).ne'
 
-/-- If `y ^ (p ^ m) = p ^ a * exp x` in `Lˣ` and every `u ^ M` lies in `U(L,i) · p ^ ℤ`, then
-`p ^ m` divides `M * a` and `M • x` is `p ^ m` times a deep element. -/
+/-- If $`y^{p^m} = p^a \cdot \exp x` in $`L^x` and every $`u^M` lies in
+$`U(L,i) \cdot p^{\mathbb{Z}}`, then $`p^m` divides $`M \cdot a` and $`M \cdot x` is $`p^m` times a
+deep element. -/
 private theorem dvd_and_exists_of_pow_eq (hi : absoluteRamificationIndex L p < (p - 1) * i)
     {M : ℕ} (hM : ∀ u : Lˣ, ∃ w ∈ unitFiltration L i, ∃ k : ℤ, u ^ M = w * primeUnit p L ^ k)
     {m a : ℕ} {x : (𝓂[L] ^ i : Ideal 𝒪[L])} {y : Lˣ}
@@ -182,14 +192,15 @@ private theorem dvd_and_exists_of_pow_eq (hi : absoluteRamificationIndex L p < (
 /-! ### The lattice map -/
 
 variable (p L) in
-/-- A basis of `𝒪[L]` over the ring of integers of `ℚ_[p]`, indexed by `Fin [L : ℚ_[p]]`. -/
+/-- A basis of $`\mathcal{O}[L]` over the ring of integers of $`\mathbb{Q}_p`, indexed by
+$`\operatorname{Fin}([L : \mathbb{Q}_p])`. -/
 private noncomputable abbrev integerBasis :
     Module.Basis (Fin (Module.finrank ℚ_[p] L)) 𝒪[ℚ_[p]] 𝒪[L] :=
   -- Instance search for `Nontrivial 𝒪[ℚ_[p]]` is slow; the domain structure provides it.
   letI : StrongRankCondition 𝒪[ℚ_[p]] := @commRing_strongRankCondition _ _ IsDomain.toNontrivial
   Module.finBasisOfFinrankEq 𝒪[ℚ_[p]] 𝒪[L] (finrank_integerRing ℚ_[p] L)
 
-/-- The deep lattice vectors `p ^ i * b_k`. -/
+/-- The deep lattice vectors $`p^i \cdot b_k`. -/
 private noncomputable def deepLatticeVector (i : ℕ) (k : Fin (Module.finrank ℚ_[p] L)) :
     (𝓂[L] ^ i : Ideal 𝒪[L]) :=
   ⟨(p : 𝒪[L]) ^ i * integerBasis p L k,
@@ -213,7 +224,8 @@ private theorem integerBasis_repr_deepLatticeVector (k : Fin (Module.finrank ℚ
     rw [Algebra.smul_def, map_pow, map_natCast, coe_deepLatticeVector]
   rw [this, map_smul, Module.Basis.repr_self, Finsupp.smul_single_one]
 
-/-- `p ^ i • z` is the combination of the deep lattice vectors with the coordinates of `z`. -/
+/-- $`p^i \cdot z` is the combination of the deep lattice vectors with the coordinates of {lean}`z`.
+-/
 private theorem pow_smul_eq_sum_repr_smul_deepLatticeVector (z : (𝓂[L] ^ i : Ideal 𝒪[L])) :
     p ^ i • z = ∑ k, (integerBasis p L).repr z k • deepLatticeVector i k := by
   apply Subtype.ext
@@ -225,8 +237,8 @@ section LatticeMap
 variable (hi : absoluteRamificationIndex L p < (p - 1) * i)
 
 variable (p L) in
-/-- The `ℤ_p`-linear map `ℤ_p ^ ([L : ℚ_p] + 1) → A(L)` sending the basis vectors to the classes
-of `p` and of the deep units `exp (p ^ i * b_k)`. -/
+/-- The $`\mathbb{Z}_p`-linear map $`\mathbb{Z}_p^{[L : \mathbb{Q}_p] + 1} \to A(L)` sending the
+basis vectors to the classes of {lean}`p` and of the deep units $`\exp (p^i \cdot b_k)`. -/
 private noncomputable def latticeMap :
     (Fin (Module.finrank ℚ_[p] L + 1) → ℤ_[p]) →ₗ[ℤ_[p]] Additive ↑(padicCompletionUnits p L) :=
   Fintype.linearCombination ℤ_[p]
@@ -244,8 +256,8 @@ private theorem latticeMap_natCast (N : Fin (Module.finrank ℚ_[p] L + 1) → �
     simp [map_sum, map_nsmul]
   rw [h, deepExpClass_apply, map_mul, map_pow, ofMul_mul, ofMul_pow]
 
-/-- At level `m`, the image of `c` is the class of a unit built from the approximations
-`(c j).appr m`. -/
+/-- At level {lean}`m`, the image of {lean}`c` is the class of a unit built from the approximations
+{lean}`fun j => (c j).appr m`. -/
 private theorem latticeMap_apply_level (c : Fin (Module.finrank ℚ_[p] L + 1) → ℤ_[p]) (m : ℕ) :
     (latticeMap p L hi c).toMul.val m =
       (QuotientGroup.mk (primeUnit p L ^ (c 0).appr m *
@@ -340,8 +352,8 @@ end LatticeMap
 
 /-! ### Deep units with independent logarithms -/
 
-/-- `p ^ i` times the class of `exp z` is the image under the lattice map of the coordinates of
-`z` in the integral basis. -/
+/-- $`p^i` times the class of $`\exp z` is the image under the lattice map of the coordinates of
+{lean}`z` in the integral basis. -/
 private theorem pow_smul_deepExpClass (hi : absoluteRamificationIndex L p < (p - 1) * i)
     (z : (𝓂[L] ^ i : Ideal 𝒪[L])) :
     p ^ i • deepExpClass p hi z = latticeMap p L hi
@@ -351,10 +363,10 @@ private theorem pow_smul_deepExpClass (hi : absoluteRamificationIndex L p < (p -
     ← pow_smul_eq_sum_repr_smul_deepLatticeVector, map_nsmul]
 
 variable (p) in
-/-- **Deep units with independent logarithms are independent in `A(L)`.** Let `u` be a finite
-family of deep units of `L`, in `U(L,i)` with `e(L/ℚ_p) < (p - 1) * i`, whose logarithms are
-linearly independent over `ℚ_p`. Then the classes in `A(L)` of `p` and of the `u j` are linearly
-independent over `ℤ_p`. -/
+/-- *Deep units with independent logarithms are independent in $`A(L)`.* Let {lean}`u` be a finite
+family of deep units of {lean}`L`, in $`U(L,i)` with $`e(L/\mathbb{Q}_p) < (p - 1) \cdot i`, whose
+logarithms are linearly independent over $`\mathbb{Q}_p`. Then the classes in $`A(L)` of {lean}`p`
+and of the $`u(j)` are linearly independent over $`\mathbb{Z}_p`. -/
 public theorem linearIndependent_padicCompletionUnitsOf
     (hi : absoluteRamificationIndex L p < (p - 1) * i) {ι : Type*} [Finite ι] {u : ι → Lˣ}
     (hu : ∀ j, u j ∈ unitFiltration L i)
@@ -426,9 +438,9 @@ private theorem nonempty_quotient_torsion_linearEquiv_of_finitePadicExtension :
     (latticeMap_injective hi) (Nat.cast_ne_zero.mpr hM0) hM
 
 variable (p) in
-/-- **The free quotient of `A(L)`.** For a finite extension `L` of `ℚ_[p]`, the `p`-adic
-completion `A(L) = lim_m Lˣ/(Lˣ)^(p^m)` of its multiplicative group is, modulo its `ℤ_p`-torsion,
-a free `ℤ_p`-module of rank `[L : ℚ_p] + 1`. -/
+/-- *The free quotient of $`A(L)`.* For a finite extension {lean}`L` of $`\mathbb{Q}_p`, the
+{lean}`p`-adic completion $`A(L) = \lim_m L^x/(L^x)^{p^m}` of its multiplicative group is, modulo
+its $`\mathbb{Z}_p`-torsion, a free $`\mathbb{Z}_p`-module of rank $`[L : \mathbb{Q}_p] + 1`. -/
 public theorem padicCompletionUnits_quotient_torsion_linearEquiv (L : Type*) [Field L]
     [Algebra ℚ_[p] L] [Module.Finite ℚ_[p] L] :
     Nonempty ((Additive ↑(padicCompletionUnits p L) ⧸
@@ -444,9 +456,9 @@ public theorem padicCompletionUnits_quotient_torsion_linearEquiv (L : Type*) [Fi
   exact nonempty_quotient_torsion_linearEquiv_of_finitePadicExtension p L
 
 variable (p) in
-/-- **The rank of `A(L)`.** For a finite extension `L` of `ℚ_[p]`, the completed multiplicative
-module `A(L)` has `ℤ_p`-rank `[L : ℚ_p] + 1`: its torsion does not contribute to the rank, and
-its free quotient has that rank. -/
+/-- *The rank of $`A(L)`.* For a finite extension {lean}`L` of $`\mathbb{Q}_p`, the completed
+multiplicative module $`A(L)` has $`\mathbb{Z}_p`-rank $`[L : \mathbb{Q}_p] + 1`: its torsion does
+not contribute to the rank, and its free quotient has that rank. -/
 public theorem finrank_padicCompletionUnits (L : Type*) [Field L] [Algebra ℚ_[p] L]
     [Module.Finite ℚ_[p] L] :
     Module.finrank ℤ_[p] (Additive ↑(padicCompletionUnits p L)) = Module.finrank ℚ_[p] L + 1 := by

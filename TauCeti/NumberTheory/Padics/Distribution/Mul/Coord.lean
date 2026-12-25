@@ -9,67 +9,81 @@ public import TauCeti.NumberTheory.Padics.Distribution.Derivative
 public import TauCeti.NumberTheory.Padics.Distribution.LocallyAnalytic.Residue
 public import TauCeti.NumberTheory.Padics.Distribution.Topology
 public import TauCeti.NumberTheory.Padics.Measure.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by the coordinate on locally analytic functions and distributions
 
-On the disc `a + pʰℤ_p` the coordinate is `x = a + pʰ w`, so multiplying the power series
-`∑ₙ c(a, n) wⁿ` by `x` gives the power series with coefficients
+On the disc $`a + p^h\mathbb{Z}_p` the coordinate is $`x = a + p^h w`, so multiplying the power
+series $`\sum_n c(a, n) w^n` by $`x` gives the power series with coefficients
 
-`a • c(a, n) + pʰ • c(a, n - 1)`,
+$`a \cdot c(a, n) + p^h \cdot c(a, n - 1)`,
 
-the second term being absent for `n = 0`. This is `TauCeti.AnalyticStage.mulCoord`, a continuous
-linear endomorphism of the analytic stage `LA_h(E)` which does not increase norms
-(`norm_mulCoord_le`). It evaluates to `x ↦ x • f(x)` (`eval_mulCoord`) and commutes with
-re-expansion to the smaller discs (`transition_mulCoord`): on the disc of `a' = a + pʰ b` the
-coordinate is `x = a' + p^(h+1) v`, and Pascal's rule matches the two re-expansions. Both
-identities are proved on coefficients, so no torsion-freeness of `E` is needed. Since it acts disc
-by disc, it commutes with the projection onto the discs of any set of classes
-(`mulCoord_indicatorCLM`).
+the second term being absent for $`n = 0`. This is {forward}`TauCeti.AnalyticStage.mulCoord`, a
+continuous linear endomorphism of the analytic stage $`\operatorname{LA}_h(E)` which does not
+increase norms ({forward (full := TauCeti.AnalyticStage.norm_mulCoord_le)}`norm_mulCoord_le`). It
+evaluates to $`x \mapsto x \cdot f(x)`
+({forward (full := TauCeti.AnalyticStage.eval_mulCoord)}`eval_mulCoord`) and commutes with
+re-expansion to the smaller discs
+({forward (full := TauCeti.AnalyticStage.transition_mulCoord)}`transition_mulCoord`): on the disc of
+$`a' = a + p^h b` the coordinate is $`x = a' + p^{h+1} v`, and Pascal's rule matches the two
+re-expansions. Both identities are proved on coefficients, so no torsion-freeness of $`E` is needed.
+Since it acts disc by disc, it commutes with the projection onto the discs of any set of classes
+({forward (full := TauCeti.AnalyticStage.mulCoord_indicatorCLM)}`mulCoord_indicatorCLM`).
 
-The stage operators therefore induce `TauCeti.LocallyAnalytic.mulCoord` on the algebraic direct
-limit `LA(ℤ_p, E)`.
+The stage operators therefore induce {forward}`TauCeti.LocallyAnalytic.mulCoord` on the algebraic
+direct limit $`\operatorname{LA}(\mathbb{Z}_p, E)`.
 
 The transpose is multiplication of a distribution by the coordinate,
-`TauCeti.LocallyAnalyticDistribution.mulCoord`, with `(x μ)(f) = μ(x f)`. It does not increase
-the stage seminorms. On the distribution of a measure it is the measure weighted by the coordinate
-(`mulCoord_ofMeasure`).
+{forward}`TauCeti.LocallyAnalyticDistribution.mulCoord`, with $`(x \mu)(f) = \mu(x f)`. It does not
+increase the stage seminorms. On the distribution of a measure it is the measure weighted by the
+coordinate
+({forward (full := TauCeti.LocallyAnalyticDistribution.mulCoord_ofMeasure)}`mulCoord_ofMeasure`).
 
 Multiplication by the coordinate and the derivative of
-`TauCeti.NumberTheory.Padics.Distribution.LocallyAnalytic.Derivative` satisfy the Leibniz rule
-`(x f)' = f + x f'` (`derivative_mulCoord`); on a stage it follows from the coefficient identity
-`d/dw (x f) = pʰ f + x (d f / d w)` (`discDerivative_mulCoord`). Its transpose is
-`x (d μ) = μ + d (x μ)` (`mulCoord_derivative`).
+{module}`TauCeti.NumberTheory.Padics.Distribution.LocallyAnalytic.Derivative` satisfy the Leibniz
+rule $`(x f)' = f + x f'`
+({forward (full := TauCeti.LocallyAnalytic.derivative_mulCoord)}`derivative_mulCoord`); on a stage
+it follows from the coefficient identity $`\frac{d}{dw}(x f) = p^h f + x \frac{df}{dw}`
+({forward (full := TauCeti.AnalyticStage.discDerivative_mulCoord)}`discDerivative_mulCoord`). Its
+transpose is $`x (d\mu) = \mu + d(x \mu)`
+({forward (full := TauCeti.LocallyAnalyticDistribution.mulCoord_derivative)}`mulCoord_derivative`).
 
-The Mahler recurrence for multiplication by the coordinate and the Amice transform of `x μ` are in
-`TauCeti.NumberTheory.Padics.Distribution.Amice.Mul.Coord`.
+The Mahler recurrence for multiplication by the coordinate and the Amice transform of $`x \mu` are
+in {module -checked}`TauCeti.NumberTheory.Padics.Distribution.Amice.Mul.Coord`.
 
 ## Main definitions
 
-* `TauCeti.AnalyticStage.mulCoord S`: multiplication by `x` on the analytic stage `LA_h(E)`.
-* `TauCeti.LocallyAnalytic.mulCoord S`: multiplication by `x` on `LA(ℤ_p, E)`.
-* `TauCeti.LocallyAnalyticDistribution.mulCoord`: multiplication of a distribution by `x`.
+* {forward}`TauCeti.AnalyticStage.mulCoord` over $`S`: multiplication by $`x` on the analytic stage
+  $`\operatorname{LA}_h(E)`.
+* {forward}`TauCeti.LocallyAnalytic.mulCoord` over $`S`: multiplication by $`x` on
+  $`\operatorname{LA}(\mathbb{Z}_p, E)`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.mulCoord`: multiplication of a distribution by $`x`.
 
 ## Main results
 
-* `TauCeti.AnalyticStage.eval_mulCoord`, `TauCeti.LocallyAnalytic.eval_mulCoord`: multiplication
-  by `x` evaluates to `x ↦ x • f(x)`.
-* `TauCeti.AnalyticStage.transition_mulCoord`: multiplication by `x` commutes with re-expansion.
-* `TauCeti.AnalyticStage.mulCoord_indicatorCLM`, `TauCeti.LocallyAnalytic.mulCoord_restrictResidue`:
-  multiplication by `x` commutes with restriction to residue classes.
-* `TauCeti.LocallyAnalyticDistribution.stageSeminorm_mulCoord_le`: multiplication by `x` does not
-  increase the stage seminorms.
-* `TauCeti.LocallyAnalyticDistribution.continuous_mulCoord`: multiplication by `x` is continuous
-  for the projective-limit topology.
-* `TauCeti.LocallyAnalyticDistribution.mulCoord_ofMeasure`: on measures, multiplication by `x`
-  is the weighted measure.
-* `TauCeti.AnalyticStage.derivative_mulCoord`, `TauCeti.LocallyAnalytic.derivative_mulCoord`: the
-  Leibniz rule `(x f)' = f + x f'`.
-* `TauCeti.LocallyAnalyticDistribution.mulCoord_derivative`: `x (d μ) = μ + d (x μ)`.
+* {forward}`TauCeti.AnalyticStage.eval_mulCoord`, {forward}`TauCeti.LocallyAnalytic.eval_mulCoord`:
+  multiplication by $`x` evaluates to $`x \mapsto x \cdot f(x)`.
+* {forward}`TauCeti.AnalyticStage.transition_mulCoord`: multiplication by $`x` commutes with
+  re-expansion.
+* {forward}`TauCeti.AnalyticStage.mulCoord_indicatorCLM`,
+  {forward}`TauCeti.LocallyAnalytic.mulCoord_restrictResidue`: multiplication by $`x` commutes with
+  restriction to residue classes.
+* {forward}`TauCeti.LocallyAnalyticDistribution.stageSeminorm_mulCoord_le`: multiplication by $`x`
+  does not increase the stage seminorms.
+* {forward}`TauCeti.LocallyAnalyticDistribution.continuous_mulCoord`: multiplication by $`x` is
+  continuous for the projective-limit topology.
+* {forward}`TauCeti.LocallyAnalyticDistribution.mulCoord_ofMeasure`: on measures, multiplication by
+  $`x` is the weighted measure.
+* {forward}`TauCeti.AnalyticStage.derivative_mulCoord`,
+  {forward}`TauCeti.LocallyAnalytic.derivative_mulCoord`: the Leibniz rule $`(x f)' = f + x f'`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.mulCoord_derivative`: $`x (d\mu) = \mu + d(x \mu)`.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §II.4.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §II.4.
 -/
 
 public section
@@ -86,7 +100,7 @@ namespace AnalyticStage
 variable {h : ℕ} {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E]
   [IsUltrametricDist E]
 
-/-- The coefficients of `x f` on the disc of `a`, where `x = a + pʰ w`. -/
+/-- The coefficients of $`x f` on the disc of $`a`, where $`x = a + p^h w`. -/
 private noncomputable def mulCoordCoeff (c : AnalyticStage p h E) : ZMod (p ^ h) × ℕ → E
   | (a, 0) => (a.val : ℤ_[p]) • c (a, 0)
   | (a, n + 1) => (a.val : ℤ_[p]) • c (a, n + 1) + (p : ℤ_[p]) ^ h • c (a, n)
@@ -119,9 +133,10 @@ private theorem tendsto_mulCoordCoeff (c : AnalyticStage p h E) :
 
 variable (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- Multiplication by the coordinate `x` on the analytic stage `LA_h(E)`. On the disc of `a`,
-where `x = a.val + pʰ w`, the coefficient of `wⁿ` in `x ∑ₖ c(a, k) wᵏ` is
-`a.val • c(a, n) + pʰ • c(a, n - 1)`, the second term being absent for `n = 0`. -/
+/-- Multiplication by the coordinate $`x` on the analytic stage $`\operatorname{LA}_h(E)`. On the
+disc of $`a`, where $`x = \operatorname{val}(a) + p^h w`, the coefficient of $`w^n` in
+$`x \sum_k c(a, k) w^k` is $`\operatorname{val}(a) \cdot c(a, n) + p^h \cdot c(a, n - 1)`, the
+second term being absent for $`n = 0`. -/
 noncomputable def mulCoord : AnalyticStage p h E →L[S] AnalyticStage p h E :=
   let L : AnalyticStage p h E →ₗ[S] AnalyticStage p h E :=
     { toFun c := ZeroAtInftyContinuousMap.mkOfDiscrete (mulCoordCoeff c) (tendsto_mulCoordCoeff c)
@@ -144,14 +159,15 @@ noncomputable def mulCoord : AnalyticStage p h E →L[S] AnalyticStage p h E :=
 private theorem coe_mulCoord (c : AnalyticStage p h E) : ⇑(mulCoord S c) = mulCoordCoeff c :=
   ZeroAtInftyContinuousMap.coe_mkOfDiscrete _ _
 
-/-- The constant coefficient of `x f` on the disc of `a` is `a.val` times that of `f`. -/
+/-- The constant coefficient of $`x f` on the disc of {lean}`a` is {lean}`a.val` times that of $`f`.
+-/
 @[simp]
 theorem mulCoord_apply_zero (c : AnalyticStage p h E) (a : ZMod (p ^ h)) :
     mulCoord S c (a, 0) = (a.val : ℤ_[p]) • c (a, 0) := by
   rw [coe_mulCoord, mulCoordCoeff]
 
-/-- The coefficient of `w^(n+1)` in `x f` on the disc of `a` is
-`a.val • c(a, n + 1) + pʰ • c(a, n)`. -/
+/-- The coefficient of $`w^{n+1}` in $`x f` on the disc of {lean}`a` is
+$`\operatorname{val}(a) \cdot c(a, n + 1) + p^h \cdot c(a, n)`. -/
 @[simp]
 theorem mulCoord_apply_succ (c : AnalyticStage p h E) (a : ZMod (p ^ h)) (n : ℕ) :
     mulCoord S c (a, n + 1) =
@@ -163,14 +179,14 @@ theorem norm_mulCoord_le (c : AnalyticStage p h E) : ‖mulCoord S c‖ ≤ ‖c
   (ZeroAtInftyContinuousMap.norm_le (norm_nonneg c)).mpr fun i ↦
     coe_mulCoord S c ▸ norm_mulCoordCoeff_le_norm c i
 
-/-- Multiplication by the coordinate has operator norm at most `1`. -/
+/-- Multiplication by the coordinate has operator norm at most $`1`. -/
 theorem opNorm_mulCoord_le_one {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E]
     [SMulCommClass ℤ_[p] 𝕜 E] : ‖mulCoord (p := p) (h := h) (E := E) 𝕜‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun c ↦ by
     simpa using norm_mulCoord_le 𝕜 c
 
 /-- Multiplication by the coordinate acts disc by disc, so it commutes with the projection onto
-the discs of any set of classes modulo `pʰ`. -/
+the discs of any set of classes modulo $`p^h`. -/
 theorem mulCoord_indicatorCLM (s : Set (ZMod (p ^ h))) (c : AnalyticStage p h E) :
     mulCoord S (ZeroAtInftyContinuousMap.indicatorCLM S (Prod.fst ⁻¹' s) c) =
       ZeroAtInftyContinuousMap.indicatorCLM S (Prod.fst ⁻¹' s) (mulCoord S c) := by
@@ -178,7 +194,7 @@ theorem mulCoord_indicatorCLM (s : Set (ZMod (p ^ h))) (c : AnalyticStage p h E)
 
 variable [CompleteSpace E]
 
-/-- Multiplication by the coordinate evaluates to `x ↦ x • f(x)`. -/
+/-- Multiplication by the coordinate evaluates to $`x \mapsto x \cdot f(x)`. -/
 @[simp]
 theorem eval_mulCoord (c : AnalyticStage p h E) (x : ℤ_[p]) :
     eval S (mulCoord S c) x = x • eval S c x := by
@@ -198,9 +214,9 @@ theorem eval_mulCoord (c : AnalyticStage p h E) (x : ℤ_[p]) :
   module
 
 omit [CompleteSpace E] in
-/-- Re-expanding `x f` on a disc `a + pʰ(b + p v)`: if the coefficient of `vʲ` (resp. `v^(j-1)`)
-in the re-expansion of `f` is `D` (resp. `Y`, or `0` when `j = 0`), then that of `x f` is
-`(a + pʰ b) D + p^(h+1) Y`. -/
+/-- Re-expanding $`x f` on a disc $`a + p^h(b + p v)`: if the coefficient of $`v^j` (resp.
+$`v^{j-1}`) in the re-expansion of $`f` is {lean}`D` (resp. {lean}`Y`, or $`0` when $`j = 0`), then
+that of $`x f` is $`(a + p^h b) D + p^{h+1} Y`. -/
 private theorem hasSum_choose_smul_mulCoord (c : AnalyticStage p h E) (a : ZMod (p ^ h))
     (b : ℤ_[p]) (j : ℕ) {D Y : E}
     (hD : HasSum (fun k ↦ reexpandScalar b p k j • c (a, k)) D)
@@ -248,8 +264,8 @@ theorem transitionLE_mulCoord {k : ℕ} (hhk : h ≤ k) (c : AnalyticStage p h E
 /-! ### The Leibniz rule for the derivative -/
 
 omit [CompleteSpace E] in
-/-- **The Leibniz rule for the coordinate.** Differentiating `x f = (a + pʰ w) f` in `w` gives
-`pʰ f + x (d f / d w)`. -/
+/-- *The Leibniz rule for the coordinate.* Differentiating $`x f = (a + p^h w) f` in $`w` gives
+$`p^h f + x \frac{df}{dw}`. -/
 theorem discDerivative_mulCoord (c : AnalyticStage p h E) :
     discDerivative S (mulCoord S c) = (p : ℤ_[p]) ^ h • c + mulCoord S (discDerivative S c) := by
   ext ⟨a, _ | n⟩ <;>
@@ -259,7 +275,7 @@ theorem discDerivative_mulCoord (c : AnalyticStage p h E) :
     module
 
 omit [CompleteSpace E] in
-/-- **The Leibniz rule for the coordinate**: `(x f)' = f + x f'`. -/
+/-- *The Leibniz rule for the coordinate*: $`(x f)' = f + x f'`. -/
 theorem derivative_mulCoord (𝕜 : Type*) [Field 𝕜] [Module 𝕜 E] [ContinuousConstSMul 𝕜 E]
     [NeZero (p : 𝕜)] [SMulCommClass ℤ_[p] 𝕜 E] (c : AnalyticStage p h E) :
     derivative 𝕜 (mulCoord 𝕜 c) = c + mulCoord 𝕜 (derivative 𝕜 c) := by
@@ -279,8 +295,8 @@ variable {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul �
   [IsUltrametricDist E] [CompleteSpace E]
   (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- Multiplication by the coordinate `x` on the locally analytic functions `LA(ℤ_p, E)`, induced
-by `AnalyticStage.mulCoord` on each stage. -/
+/-- Multiplication by the coordinate $`x` on the locally analytic functions
+$`\operatorname{LA}(\mathbb{Z}_p, E)`, induced by {name}`AnalyticStage.mulCoord` on each stage. -/
 noncomputable def mulCoord : LocallyAnalytic p S E →ₗ[S] LocallyAnalytic p S E :=
   Module.DirectLimit.map (fun _ ↦ (AnalyticStage.mulCoord S).toLinearMap)
     fun _ _ hhk ↦ LinearMap.ext fun c ↦ (transitionLE_mulCoord S hhk c).symm
@@ -291,14 +307,14 @@ theorem mulCoord_ofStage (h : ℕ) (c : AnalyticStage p h E) :
     mulCoord S (ofStage S h c) = ofStage S h (AnalyticStage.mulCoord S c) := by
   rw [mulCoord, ofStage_def, Module.DirectLimit.map_apply_of, ContinuousLinearMap.coe_coe]
 
-/-- Multiplication by the coordinate evaluates to `x ↦ x • f(x)`. -/
+/-- Multiplication by the coordinate evaluates to $`x \mapsto x \cdot f(x)`. -/
 @[simp]
 theorem eval_mulCoord (f : LocallyAnalytic p S E) (x : ℤ_[p]) :
     eval S (mulCoord S f) x = x • eval S f x := by
   obtain ⟨h, c, rfl⟩ := exists_ofStage S f
   simp
 
-/-- **The Leibniz rule for the coordinate**: `(x f)' = f + x f'`. -/
+/-- *The Leibniz rule for the coordinate*: $`(x f)' = f + x f'`. -/
 theorem derivative_mulCoord (𝕜 : Type*) [Field 𝕜] [NeZero (p : 𝕜)] [Module 𝕜 E]
     [ContinuousConstSMul 𝕜 E] [SMulCommClass ℤ_[p] 𝕜 E] (f : LocallyAnalytic p 𝕜 E) :
     derivative 𝕜 (mulCoord 𝕜 f) = f + mulCoord 𝕜 (derivative 𝕜 f) := by
@@ -321,21 +337,21 @@ open AnalyticStage LocallyAnalytic
 variable {K : Type*} [NontriviallyNormedField K] [Algebra ℤ_[p] K]
   [IsBoundedSMul ℤ_[p] K] [IsUltrametricDist K] [CompleteSpace K]
 
-/-- Multiplication of a locally analytic distribution by the coordinate `x`:
-`(x μ)(f) = μ(x f)`. -/
+/-- Multiplication of a locally analytic distribution by the coordinate $`x`:
+$`(x \mu)(f) = \mu(x f)`. -/
 noncomputable def mulCoord :
     LocallyAnalyticDistribution p K →ₗ[K] LocallyAnalyticDistribution p K :=
   dualMap (LocallyAnalytic.mulCoord K) (fun _ ↦ AnalyticStage.mulCoord K) (mulCoord_ofStage K)
 
-/-- The distribution `x μ` takes the value `μ(x f)` on `f`. -/
+/-- The distribution $`x \mu` takes the value $`\mu(x f)` on {lean}`f`. -/
 @[simp]
 theorem coe_mulCoord_apply (μ : LocallyAnalyticDistribution p K) (f : LocallyAnalytic p K K) :
     (mulCoord μ : Module.Dual K (LocallyAnalytic p K K)) f =
       (μ : Module.Dual K (LocallyAnalytic p K K)) (LocallyAnalytic.mulCoord K f) :=
   coe_dualMap_apply μ f
 
-/-- The restriction of `x μ` to a stage is the restriction of `μ` composed with multiplication by
-the coordinate on that stage. -/
+/-- The restriction of $`x \mu` to a stage is the restriction of {lean}`μ` composed with
+multiplication by the coordinate on that stage. -/
 @[simp]
 theorem stage_mulCoord (h : ℕ) (μ : LocallyAnalyticDistribution p K) :
     stage h (mulCoord μ) = stage h μ ∘L AnalyticStage.mulCoord K :=
@@ -364,7 +380,7 @@ theorem mulCoord_ofMeasure (μ : AbstractMeasure ℤ_[p] K K) :
   ext x
   simp [Algebra.smul_def]
 
-/-- **The Leibniz rule for distributions**: `x (d μ) = μ + d (x μ)`. -/
+/-- *The Leibniz rule for distributions*: $`x (d\mu) = \mu + d(x \mu)`. -/
 theorem mulCoord_derivative [NeZero (p : K)] (μ : LocallyAnalyticDistribution p K) :
     mulCoord (derivative μ) = μ + derivative (mulCoord μ) := by
   refine Subtype.ext <| LinearMap.ext fun f ↦ ?_

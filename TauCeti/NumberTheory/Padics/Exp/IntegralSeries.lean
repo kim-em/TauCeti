@@ -12,35 +12,39 @@ public import TauCeti.RingTheory.PowerSeries.EvalAt
 import Mathlib.Analysis.SpecificLimits.Normed
 import TauCeti.Analysis.Normed.Algebra.Logarithm.Basic
 import TauCeti.NumberTheory.Padics.Exp.Disc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-adic exponential and logarithm as integral series on `ℤ_p`
+# The $`p`-adic exponential and logarithm as integral series on $`\mathbb{Z}_p`
 
-Let `r₀ = p ^ (-1 / (p - 1))` be the radius of the `p`-adic exponential, and let `m` be a depth
-with `‖pᵐ‖ < r₀`, that is `1 < (p - 1) m`: any `m ≥ 1` for odd `p`, and `m ≥ 2` for `p = 2`. On
-the principal units `1 + pᵐℤ_p` the exponential and the logarithm are inverse to each other, and
-in the coordinates `w ↦ 1 + pᵐ w` and `s ↦ pᵐ s` both are integral analytic maps of `ℤ_p`:
+Let $`r_0 = p^{-1 / (p - 1)}` be the radius of the $`p`-adic exponential, and let $`m` be a depth
+with $`\|p^m\| < r_0`, that is $`1 < (p - 1) m`: any $`m \ge 1` for odd $`p`, and $`m \ge 2` for
+$`p = 2`. On the principal units $`1 + p^m\mathbb{Z}_p` the exponential and the logarithm are
+inverse to each other, and in the coordinates $`w \mapsto 1 + p^m w` and $`s \mapsto p^m s` both are
+integral analytic maps of $`\mathbb{Z}_p`:
 
-* `w ↦ log (1 + pᵐ w) / pᵐ = ∑_{n ≥ 1} (-1) ^ (n + 1) p ^ (m (n - 1)) wⁿ / n`
-  (`TauCeti.exists_isRestricted_pow_mul_evalAt_eq_log`);
-* `s ↦ (exp (pᵐ s) - 1) / pᵐ = ∑_{n ≥ 1} p ^ (m (n - 1)) sⁿ / n!`
-  (`TauCeti.exists_isRestricted_one_add_pow_mul_evalAt_eq_exp`).
+* $`w \mapsto \log(1 + p^m w) / p^m = \sum_{n \ge 1} (-1)^{n + 1} p^{m (n - 1)} w^n / n`
+  ({forward}`TauCeti.exists_isRestricted_pow_mul_evalAt_eq_log`);
+* $`s \mapsto (\exp(p^m s) - 1) / p^m = \sum_{n \ge 1} p^{m (n - 1)} s^n / n!`
+  ({forward}`TauCeti.exists_isRestricted_one_add_pow_mul_evalAt_eq_exp`).
 
-In both cases the coefficients lie in `ℤ_p` and tend to zero: the series are restricted at the
-unit radius over `ℤ_p`. The bound comes from the sharp factorial estimate behind the radius of the
-exponential: the `n`-th terms `xⁿ / n!` and `(-1) ^ (n + 1) xⁿ / n` have norm at most
-`‖x‖ (‖x‖ / r₀) ^ (n - 1)` (`TauCeti.norm_inv_factorial_smul_pow_le`,
-`TauCeti.norm_neg_one_pow_div_natCast_smul_pow_le`), so after division by `x = pᵐ` the
-coefficients are bounded by `(‖pᵐ‖ / r₀) ^ (n - 1)`, which tends to zero.
+In both cases the coefficients lie in $`\mathbb{Z}_p` and tend to zero: the series are restricted at
+the unit radius over $`\mathbb{Z}_p`. The bound comes from the sharp factorial estimate behind the
+radius of the exponential: the $`n`-th terms $`x^n / n!` and $`(-1)^{n + 1} x^n / n` have norm at
+most $`\|x\| (\|x\| / r_0)^{n - 1}` ({name}`TauCeti.norm_inv_factorial_smul_pow_le`,
+{name}`TauCeti.norm_neg_one_pow_div_natCast_smul_pow_le`), so after division by $`x = p^m` the
+coefficients are bounded by $`(\|p^m\| / r_0)^{n - 1}`, which tends to zero.
 
-These integral series change the coordinate on the disc `1 + pᵐℤ_p` between the multiplicative
-coordinate `w` and the logarithmic coordinate `s`; substituted into a restricted series they
-transport analyticity on discs between the two coordinates.
+These integral series change the coordinate on the disc $`1 + p^m\mathbb{Z}_p` between the
+multiplicative coordinate $`w` and the logarithmic coordinate $`s`; substituted into a restricted
+series they transport analyticity on discs between the two coordinates.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.6.
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, 2nd ed., Chapter IV, §1.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.6.
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, 2nd ed., Chapter IV, §1.
 -/
 
 public section
@@ -52,10 +56,11 @@ namespace TauCeti
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
-/-- A series whose terms `e n • xⁿ` obey the exponential-type bound `‖x‖ (‖x‖ / r₀) ^ (n - 1)`,
-for `0 < ‖x‖ < r₀`, becomes an integral series restricted at the unit radius after the constant
-term is dropped and the rest is divided by `x`: its value at `w ∈ ℤ_p`, times `x`, is the sum of
-`e n • (x w)ⁿ` minus the constant term `e 0`. -/
+/-- A series whose terms $`e n \cdot x^n` obey the exponential-type bound
+$`\|x\| (\|x\| / r_0)^{n - 1}`, for $`0 < \|x\| < r_0`, becomes an integral series restricted at the
+unit radius after the constant term is dropped and the rest is divided by {lean}`x`: its value at
+$`w \in \mathbb{Z}_p`, times {lean}`x`, is the sum of $`e n \cdot (x w)^n` minus the constant term
+{lean}`e 0`. -/
 private theorem exists_isRestricted_mul_evalAt_eq_sub {e : ℕ → ℚ_[p]} {x : ℚ_[p]} (hx0 : x ≠ 0)
     (hx : ‖x‖ < amiceRadius p 0)
     (he : ∀ n ≠ 0, ‖e n • x ^ n‖ ≤ ‖x‖ * (‖x‖ / amiceRadius p 0) ^ (n - 1)) :
@@ -93,9 +98,9 @@ private theorem exists_isRestricted_mul_evalAt_eq_sub {e : ℕ → ℚ_[p]} {x :
     field_simp
     ring
 
-/-- **The logarithm on `1 + pᵐℤ_p` as an integral series.** For `1 < (p - 1) m`, there is a power
-series `σ` over `ℤ_p`, restricted at the unit radius, with `pᵐ σ(w) = log (1 + pᵐ w)` for every
-`w ∈ ℤ_p`. -/
+/-- *The logarithm on $`1 + p^m\mathbb{Z}_p` as an integral series.* For $`1 < (p - 1) m`, there is
+a power series $`\sigma` over $`\mathbb{Z}_p`, restricted at the unit radius, with
+$`p^m \sigma(w) = \log(1 + p^m w)` for every $`w \in \mathbb{Z}_p`. -/
 theorem exists_isRestricted_pow_mul_evalAt_eq_log {m : ℕ} (hm : 1 < (p - 1) * m) :
     ∃ σ : ℤ_[p]⟦X⟧, σ.IsRestricted 1 ∧
       ∀ w : ℤ_[p],
@@ -111,9 +116,9 @@ theorem exists_isRestricted_pow_mul_evalAt_eq_log {m : ℕ} (hm : 1 < (p - 1) * 
     (by rwa [add_sub_cancel_left]) |>.congr_fun fun n ↦ by rw [add_sub_cancel_left])]
   simp
 
-/-- **The exponential on `pᵐℤ_p` as an integral series.** For `1 < (p - 1) m`, there is a power
-series `τ` over `ℤ_p`, restricted at the unit radius, with `1 + pᵐ τ(s) = exp (pᵐ s)` for every
-`s ∈ ℤ_p`. -/
+/-- *The exponential on $`p^m\mathbb{Z}_p` as an integral series.* For $`1 < (p - 1) m`, there is a
+power series $`\tau` over $`\mathbb{Z}_p`, restricted at the unit radius, with
+$`1 + p^m \tau(s) = \exp(p^m s)` for every $`s \in \mathbb{Z}_p`. -/
 theorem exists_isRestricted_one_add_pow_mul_evalAt_eq_exp {m : ℕ} (hm : 1 < (p - 1) * m) :
     ∃ τ : ℤ_[p]⟦X⟧, τ.IsRestricted 1 ∧
       ∀ s : ℤ_[p],

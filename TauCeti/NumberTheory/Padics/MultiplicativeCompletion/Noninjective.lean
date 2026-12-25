@@ -12,29 +12,33 @@ public import TauCeti.NumberTheory.LocalField.DeepUnits.Coordinates
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.TensorProduct.Nontrivial
 
+set_option doc.verso true
+
 /-!
 # Noninjectivity of the local multiplicative tensor comparison
 
-For a finite extension `K/ℚ_[ℓ]` and any prime `p`, the canonical map
-`ℤ_[p] ⊗[ℤ] Additive Kˣ → Additive (padicCompletionUnits p K)` is not injective.
-A deep principal-unit subgroup contains an additive copy of `ℤ_[ℓ]`, by the logarithm.
-When `ℓ = p`, if `f` is this embedding and `a` is irrational, the nonzero tensor
-`a ⊗ f(1) - 1 ⊗ f(a)` maps to zero. Flatness over `ℤ` preserves its nonvanishing.
-The argument includes the dyadic case by choosing a sufficiently deep unit subgroup.
-When `ℓ ≠ p`, multiplication by `p` is invertible on `ℤ_[ℓ]`, so its entire
-tensor image is killed by completion, although `1 ⊗ 1` is nonzero.
+For a finite extension $`K/\mathbb{Q}_{\ell}` and any prime $`p`, the canonical map
+$`\mathbb{Z}_p \otimes_{\mathbb{Z}} \operatorname{Additive}(K^\times) \to \operatorname{Additive}(\operatorname{padicCompletionUnits}(p, K))`
+is not injective. A deep principal-unit subgroup contains an additive copy of $`\mathbb{Z}_{\ell}`,
+by the logarithm. When $`\mathcal{l} = p`, if $`f` is this embedding and $`a` is irrational, the
+nonzero tensor $`a \otimes f(1) - 1 \otimes f(a)` maps to zero. Flatness over $`\mathbb{Z}`
+preserves its nonvanishing. The argument includes the dyadic case by choosing a sufficiently deep
+unit subgroup. When $`\mathcal{l} \ne p`, multiplication by $`p` is invertible on
+$`\mathbb{Z}_{\ell}`, so its entire tensor image is killed by completion, although $`1 \otimes 1` is
+nonzero.
 
-More generally any additive embedding of `ℤ_[p]` into the unit group supplies this
-obstruction. The completed image of an additive homomorphism from `ℤ_[p]` respects
-p-adic multiplication because its finite-level quotients are killed by powers of `p`.
+More generally any additive embedding of $`\mathbb{Z}_p` into the unit group supplies this
+obstruction. The completed image of an additive homomorphism from $`\mathbb{Z}_p` respects
+p-adic multiplication because its finite-level quotients are killed by powers of $`p`.
 No continuity assumption on that homomorphism is needed.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
   arXiv:2309.15692v2, §10.5, (10.8).
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Propositions (5.5) and (5.7),
-  for the logarithmic coordinates used in `nonempty_deepUnitEquivPiPadicInt`.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Propositions (5.5) and (5.7), for the
+  logarithmic coordinates used in
+  {name (full := TauCeti.nonempty_deepUnitEquivPiPadicInt)}`nonempty_deepUnitEquivPiPadicInt`.
 -/
 
 public section
@@ -49,7 +53,7 @@ variable {p : ℕ} [Fact p.Prime] {L : Type*} [CommMonoid L]
 
 open TauCeti
 
-/-- An additive copy of `ℤ_[p]` in the units gives a nonzero tensor killed by completion. -/
+/-- An additive copy of $`\mathbb{Z}_p` in the units gives a nonzero tensor killed by completion. -/
 theorem exists_ne_zero_mem_ker_padicCompletionUnitsOfTensorProduct
     (f : ℤ_[p] →+ Additive Lˣ) (hf : Function.Injective f) :
     ∃ z : ℤ_[p] ⊗[ℤ] Additive Lˣ, z ≠ 0 ∧
@@ -103,8 +107,8 @@ open _root_.ValuativeRel IsNonarchimedeanLocalField
 variable (p) (K : Type*) [Field K] [ValuativeRel K]
   [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- For every finite extension of `ℚ_[ℓ]` and every prime `p`, the algebraic tensor
-map to the multiplicative `p`-adic completion is not injective. -/
+/-- For every finite extension of {lean}`ℚ_[ℓ]` and every prime {lean}`p`, the algebraic tensor
+map to the multiplicative {lean}`p`-adic completion is not injective. -/
 theorem padicCompletionUnitsOfTensorProduct_not_injective (ℓ : ℕ) [Fact ℓ.Prime]
     [FinitePadicExtension K ℓ] :
     ¬ Function.Injective (padicCompletionUnitsOfTensorProduct p K) := by

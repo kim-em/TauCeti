@@ -8,15 +8,18 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.NumberTheory.PrimeCounting.WindowBudget
 
+set_option doc.verso true
+
 /-!
 # Power savings from a gap at the exceptional-zero cutoff
 
 For Jacobi averages in a prime progression, a surviving exceptional term is only large if its
 zero lies in a single common near-one window for all the refined moduli. Outside that window,
-the factor `U^(β - 1)` is small enough to pay for any prescribed power of the search scale.
+the factor $`U^{\beta - 1}` is small enough to pay for any prescribed power of the search scale.
 
 This comparison is used in L. Alpöge's formalization of Dirichlet GRH
-(<https://github.com/leanprover-community/riemann-hypothesis>), in the Jacobi prime-window argument.
+({url}`https://github.com/leanprover-community/riemann-hypothesis`), in the Jacobi prime-window
+argument.
 -/
 
 public section
@@ -25,10 +28,10 @@ open Filter Real
 
 namespace TauCeti
 
-/-- Suppose the search endpoint `U` satisfies logarithmic scale separation with base modulus
-`m`. For every common conductor bound `Q ≤ m * Y^A`, a real exponent at or below the cutoff
-`1 - c / log Q` gives a saving `U^(β - 1)`. It absorbs any fixed coefficient `K` at the
-prescribed power `Y^(-B)`, uniformly in `m`, `Q`, `U`, and `β`. -/
+/-- Suppose the search endpoint $`U` satisfies logarithmic scale separation with base modulus
+$`m`. For every common conductor bound $`Q \le m \cdot Y^A`, a real exponent at or below the cutoff
+$`1 - c / \log Q` gives a saving $`U^{\beta - 1}`. It absorbs any fixed coefficient {lean}`K` at the
+prescribed power $`Y^{-B}`, uniformly in $`m`, $`Q`, $`U`, and $`\beta`. -/
 theorem exists_eventually_mul_rpow_sub_one_le_mul_rpow_of_le_exceptional_cutoff
     {c η : ℝ} (hc : 0 < c) (hη : 0 < η) (A B K : ℝ) :
     ∃ C ≥ (1 : ℝ), ∀ᶠ Y : ℝ in atTop, ∀ (m : ℕ) (Q U β : ℝ),

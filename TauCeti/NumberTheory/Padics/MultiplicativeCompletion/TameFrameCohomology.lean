@@ -7,6 +7,9 @@ module
 
 public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Decomposition
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.ProjectiveKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of the tame-frame relation module
@@ -19,13 +22,13 @@ Galois group.
 
 ## Main result
 
-* `TauCeti.exists_relationModule_surjective_of_tameFrame_h2Iso_of_exact`: given projective
+* {forward}`TauCeti.exists_relationModule_surjective_of_tameFrame_h2Iso_of_exact`: given projective
   presentations of a Tate module, chooses the tame-frame relation-module surjection together with
   its kernel identification and the induced degree-two cohomology isomorphism.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., proof of
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., proof of
   (7.4.1).
 -/
 

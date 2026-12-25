@@ -14,42 +14,45 @@ import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.RingTheory.DedekindDomain.SelmerGroup
 import TauCeti.RingTheory.Henselian.Basic
 import TauCeti.RingTheory.Henselian.BinaryForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic forms of rank at least three are isotropic at almost every finite place
 
-Let `Q` be a quadratic form over a number field `K` on a space of dimension at least three. This
-file proves that `Q` is isotropic at all but finitely many finite places of `K`.
+Let $`Q` be a quadratic form over a number field $`K` on a space of dimension at least three. This
+file proves that $`Q` is isotropic at all but finitely many finite places of $`K`.
 
 Isotropic global forms are isotropic at every place, so only anisotropic, hence regular, forms need
-an argument. Such a form has a diagonalization `⟨a₁, …, aₙ⟩` with nonzero coefficients. At every
-finite place `v` not above `2` at which every `aᵢ` is a `v`-adic unit, the binary form `⟨a₁, a₂⟩`
-represents the unit `-a₃` over the ring of integers of the completion `K_v`, a Henselian local ring
-with finite residue field of odd characteristic; this gives an isotropic vector of `Q` over `K_v`.
-The remaining places are those dividing `2` or one of the finitely many nonzero coefficients.
-This argument uses neither local Hasse invariants nor a rank-by-rank local classification.
-In rank at least five a form is even isotropic at every finite place, by the local isotropy of
-regular forms of rank at least five.
+an argument. Such a form has a diagonalization $`\langle a_1, \ldots, a_n\rangle` with nonzero
+coefficients. At every finite place $`v` not above $`2` at which every $`a_i` is a $`v`-adic unit,
+the binary form $`\langle a_1, a_2\rangle` represents the unit $`-a_3` over the ring of integers of
+the completion $`K_v`, a Henselian local ring with finite residue field of odd characteristic; this
+gives an isotropic vector of $`Q` over $`K_v`. The remaining places are those dividing $`2` or one
+of the finitely many nonzero coefficients. This argument uses neither local Hasse invariants nor a
+rank-by-rank local classification. In rank at least five a form is even isotropic at every finite
+place, by the local isotropy of regular forms of rank at least five.
 
-The rank bound is necessary: the binary form `⟨1, 1⟩` over `ℚ` is anisotropic at every prime
-congruent to `3` modulo `4`. The finiteness of the anisotropic places of a form of rank at least
-three is what allows the weak-approximation step of the Hasse–Minkowski theorem in rank at least
-five, where it is applied to the complement of a binary summand.
+The rank bound is necessary: the binary form $`\langle1, 1\rangle` over $`\mathbb{Q}` is anisotropic
+at every prime congruent to $`3` modulo $`4`. The finiteness of the anisotropic places of a form of
+rank at least three is what allows the weak-approximation step of the Hasse–Minkowski theorem in
+rank at least five, where it is applied to the complement of a binary summand.
 
 ## Main results
 
-* `QuadraticForm.not_anisotropic_atFinitePlace_weightedSumSquares`: a diagonal form is isotropic
-  at every finite place at which `2` and three of its coefficients are units.
-* `QuadraticForm.finite_setOfPred_anisotropic_atFinitePlace`: a quadratic form on a space of
-  dimension at least three is anisotropic at only finitely many finite places.
-* `QuadraticForm.not_anisotropic_atFinitePlace_of_five_le_finrank`: a form of rank at least five
-  over a number field is isotropic at every finite place.
+* {forward}`QuadraticForm.not_anisotropic_atFinitePlace_weightedSumSquares`: a diagonal form is
+  isotropic at every finite place at which $`2` and three of its coefficients are units.
+* {forward}`QuadraticForm.finite_setOfPred_anisotropic_atFinitePlace`: a quadratic form on a space
+  of dimension at least three is anisotropic at only finitely many finite places.
+* {forward}`QuadraticForm.not_anisotropic_atFinitePlace_of_five_le_finrank`: a form of rank at least
+  five over a number field is isotropic at every finite place.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 66:1, the finiteness of the
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 66:1, the finiteness of the
   exceptional set in the case of dimension at least five.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter IV, §3.2, the proof of the Hasse–Minkowski
+* J.-P. Serre, _A Course in Arithmetic_, Chapter IV, §3.2, the proof of the Hasse–Minkowski
   theorem in dimension at least five.
 -/
 
@@ -61,8 +64,8 @@ namespace QuadraticForm
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Isotropy at a good place.** A diagonal form over a number field is isotropic at every finite
-place `v` at which `2` and three of its coefficients have valuation one. -/
+/-- *Isotropy at a good place.* A diagonal form over a number field is isotropic at every finite
+place {lean}`v` at which $`2` and three of its coefficients have valuation one. -/
 theorem not_anisotropic_atFinitePlace_weightedSumSquares {ι : Type*} [Fintype ι] (a : ι → K)
     {i j k : ι} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (v : HeightOneSpectrum (𝓞 K))
     (h2 : v.valuation K 2 = 1) (hi : v.valuation K (a i) = 1) (hj : v.valuation K (a j) = 1)
@@ -85,7 +88,7 @@ theorem not_anisotropic_atFinitePlace_weightedSumSquares {ι : Type*} [Fintype �
   apply not_anisotropic_weightedSumSquares_of_ternary_eq_zero _ hij hik hjk one_ne_zero
   simpa only [one_pow, mul_one, add_eq_zero_iff_eq_neg] using hxy'
 
-/-- **Almost-all isotropy.** A quadratic form over a number field on a space of dimension at
+/-- *Almost-all isotropy.* A quadratic form over a number field on a space of dimension at
 least three is isotropic at all but finitely many finite places. -/
 theorem finite_setOfPred_anisotropic_atFinitePlace {V : Type*} [AddCommGroup V] [Module K V]
     (Q : QuadraticForm K V) (hV : 3 ≤ Module.finrank K V) :

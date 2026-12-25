@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Meromorphic.Order
 public import TauCeti.NumberTheory.Padics.Measure.ExtendCoefficients.Pseudomeasure
 public import TauCeti.NumberTheory.Padics.WeightSpace.Measure
 
+set_option doc.verso true
+
 /-!
 # Pseudomeasures on weight discs
 
@@ -19,7 +21,7 @@ disc coordinate as clearing factor, so the only possible pole is simple and at t
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Remark 3.47.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Remark 3.47.
 -/
 
 public noncomputable section
@@ -42,7 +44,7 @@ variable [NormedField K] [CompleteSpace K] [IsUltrametricDist K]
   (j : O →+* K) (hj : ∀ a, ‖j a‖ ≤ 1)
 
 /-- The function of a pseudomeasure on nontrivial weights, obtained from scalar-valued character
-evaluation after extending coefficients along `j`. -/
+evaluation after extending coefficients along {lean}`j`. -/
 def pseudoMeasureFun : P →+ ({κ : WeightSpace p K // κ ≠ 1} → K) :=
   AddMonoidHom.pi fun κ ↦ κ.val.unitsVal.extendedPseudoCharacterEval j hj (FractionRing M)
     (unitsVal_eq_one.not.mpr κ.property)
@@ -137,7 +139,7 @@ theorem exists_analyticOnNhd_mul_pseudoMeasureFun (z : P) :
 
 /-- Each disc admits a meromorphic representative of the pseudomeasure function. It is analytic
 away from the origin, is analytic even at the origin on a nontrivial finite-character disc, and
-has order at least `-1` at the origin. -/
+has order at least $`-1` at the origin. -/
 theorem exists_meromorphicOn_pseudoMeasureFun (z : P)
     (η : (ZMod (p ^ padicUnitsDepth p))ˣ →* Kˣ) :
     ∃ f : K → K, MeromorphicOn f (Metric.ball 0 1) ∧

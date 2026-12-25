@@ -9,37 +9,41 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Representation
 public import TauCeti.NumberTheory.NumberField.Global.Approximation.Vector
 public import TauCeti.NumberTheory.QuadraticForm.Global.Continuity
 public import TauCeti.NumberTheory.QuadraticForm.Global.Predicates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximating a global value of one summand of an orthogonal sum
 
-Let `U` and `W` be quadratic forms over a number field `K`, with `W` regular. Suppose that `W` is
-anisotropic at only finitely many finite places, and that at every finite or real place `v` where
-`W_v` is anisotropic there are local vectors `x_v` of `U_v` and `y_v` of `W_v` with
-`U(x_v) = -W(y_v) ≠ 0`. Then there is one **global** vector `x` of `U` such that `b := U(x)` is
-nonzero and `-b` is represented by `W` at every finite and real place.
+Let $`U` and $`W` be quadratic forms over a number field $`K`, with $`W` regular. Suppose that $`W`
+is anisotropic at only finitely many finite places, and that at every finite or real place $`v`
+where $`W_v` is anisotropic there are local vectors $`x_v` of $`U_v` and $`y_v` of $`W_v` with
+$`U(x_v) = -W(y_v) \ne 0`. Then there is one *global* vector $`x` of $`U` such that $`b := U(x)` is
+nonzero and $`-b` is represented by $`W` at every finite and real place.
 
-The vector `x` is produced by weak approximation of vectors: near each `x_v` the value of `U` stays
-in the square class of `U(x_v)`, so `-b` differs from the local value `W(y_v)` by a square. At the
-remaining places `W_v` is regular and isotropic, hence universal. The scalar `b` is defined as the
-value of the approximating vector; it is not approximated directly. Consequently `b` is represented
-by `U` over `K` by construction, which is what makes the argument close up: if `W` satisfies the
-local-global principle for the representation of nonzero scalars, then `-b` is represented by `W`
-over `K`, and the two global vectors give a nonzero isotropic vector of `U ⊥ W`.
+The vector $`x` is produced by weak approximation of vectors: near each $`x_v` the value of $`U`
+stays in the square class of $`U(x_v)`, so $`-b` differs from the local value $`W(y_v)` by a square.
+At the remaining places $`W_v` is regular and isotropic, hence universal. The scalar $`b` is defined
+as the value of the approximating vector; it is not approximated directly. Consequently $`b` is
+represented by $`U` over $`K` by construction, which is what makes the argument close up: if $`W`
+satisfies the local-global principle for the representation of nonzero scalars, then $`-b` is
+represented by $`W` over $`K`, and the two global vectors give a nonzero isotropic vector of
+$`U \bot W`.
 
-This is the inductive step of the Hasse–Minkowski theorem in rank at least five, where `U` is a
-binary summand and `W` its complement of rank at least three.
+This is the inductive step of the Hasse–Minkowski theorem in rank at least five, where $`U` is a
+binary summand and $`W` its complement of rank at least three.
 
 ## Main results
 
-* `QuadraticForm.exists_apply_ne_zero_locallyRepresentsScalar_neg`: a global vector `x` with
-  `U x ≠ 0` whose negated value is locally represented by `W`.
-* `QuadraticForm.not_anisotropic_prod_of_forall_represents`: if `W` satisfies the local-global
-  principle for representing nonzero scalars, then `U ⊥ W` is isotropic over `K`.
+* {forward}`QuadraticForm.exists_apply_ne_zero_locallyRepresentsScalar_neg`: a global vector $`x`
+  with $`U x \ne 0` whose negated value is locally represented by $`W`.
+* {forward}`QuadraticForm.not_anisotropic_prod_of_forall_represents`: if $`W` satisfies the
+  local-global principle for representing nonzero scalars, then $`U \bot W` is isotropic over $`K`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1973), 66:1, the case of dimension at least
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1973), 66:1, the case of dimension at least
   five.
 -/
 
@@ -55,9 +59,9 @@ variable {K X Y : Type*} [Field K] [NumberField K]
   [AddCommGroup Y] [Module K Y] [FiniteDimensional K Y]
 
 omit [FiniteDimensional K X] [FiniteDimensional K Y] in
-/-- If `W` is regular, then `-U x` is represented at a finite place `v` as soon as, where `W_v` is
-anisotropic, the value `U_v (1 ⊗ x)` lies in the square class of a local value of `U_v` that is
-the negative of a local value of `W_v`. -/
+/-- If {lean}`W` is regular, then {lean}`-U x` is represented at a finite place {lean}`v` as soon
+as, where $`W_v` is anisotropic, the value $`U_v (1 \otimes x)` lies in the square class of a local
+value of $`U_v` that is the negative of a local value of $`W_v`. -/
 private theorem represents_atFinitePlace_neg_apply
     (U : QuadraticForm K X) (W : QuadraticForm K Y) (hW : W.Nondegenerate)
     (v : HeightOneSpectrum (𝓞 K)) (x : X)
@@ -72,9 +76,9 @@ private theorem represents_atFinitePlace_neg_apply
       exact ⟨_, y, hx₀, hxy, hsq⟩
 
 omit [FiniteDimensional K X] [FiniteDimensional K Y] in
-/-- If `W` is regular, then `-U x` is represented at a real place `w` as soon as, where `W_w` is
-anisotropic, the value `U_w (1 ⊗ x)` lies in the square class of a local value of `U_w` that is
-the negative of a local value of `W_w`. -/
+/-- If {lean}`W` is regular, then {lean}`-U x` is represented at a real place {lean}`w` as soon as,
+where $`W_w` is anisotropic, the value $`U_w (1 \otimes x)` lies in the square class of a local
+value of $`U_w` that is the negative of a local value of $`W_w`. -/
 private theorem represents_atRealPlace_neg_apply
     (U : QuadraticForm K X) (W : QuadraticForm K Y) (hW : W.Nondegenerate)
     (w : {w : InfinitePlace K // w.IsReal}) (x : X)
@@ -91,10 +95,11 @@ private theorem represents_atRealPlace_neg_apply
       exact ⟨_, y, hx₀, hxy, hsq⟩
 
 omit [FiniteDimensional K Y] in
-/-- Let `W` be a regular quadratic form over a number field that is anisotropic at only finitely
-many finite places. If at every finite or real place where `W` is anisotropic some nonzero local
-value of `U` is the negative of a local value of `W`, then there is a global vector `x` with
-`U x ≠ 0` such that `-U x` is represented by `W` at every finite and real place. -/
+/-- Let {lean}`W` be a regular quadratic form over a number field that is anisotropic at only
+finitely many finite places. If at every finite or real place where {lean}`W` is anisotropic some
+nonzero local value of {lean}`U` is the negative of a local value of {lean}`W`, then there is a
+global vector $`x` with $`U x \ne 0` such that $`-U(x)` is represented by {lean}`W` at every finite
+and real place. -/
 theorem exists_apply_ne_zero_locallyRepresentsScalar_neg
     (U : QuadraticForm K X) (W : QuadraticForm K Y) (hU : U ≠ 0) (hW : W.Nondegenerate)
     (hfin : {v : HeightOneSpectrum (𝓞 K) | (W.atFinitePlace v).Anisotropic}.Finite)
@@ -157,11 +162,11 @@ theorem exists_apply_ne_zero_locallyRepresentsScalar_neg
       (fun w => absurd w.property (by simp [hST.2]))⟩
 
 omit [FiniteDimensional K Y] in
-/-- Let `W` be a regular quadratic form over a number field that is anisotropic at only finitely
-many finite places, and suppose that at every finite or real place where `W` is anisotropic some
-nonzero local value of `U` is the negative of a local value of `W`. If `W` represents over `K`
-every nonzero scalar that it represents at every finite and real place, then the orthogonal sum
-`U ⊥ W` is isotropic over `K`. -/
+/-- Let {lean}`W` be a regular quadratic form over a number field that is anisotropic at only
+finitely many finite places, and suppose that at every finite or real place where {lean}`W` is
+anisotropic some nonzero local value of {lean}`U` is the negative of a local value of {lean}`W`. If
+{lean}`W` represents over {lean}`K` every nonzero scalar that it represents at every finite and real
+place, then the orthogonal sum $`U \bot W` is isotropic over {lean}`K`. -/
 theorem not_anisotropic_prod_of_forall_represents
     (U : QuadraticForm K X) (W : QuadraticForm K Y) (hU : U ≠ 0) (hW : W.Nondegenerate)
     (hfin : {v : HeightOneSpectrum (𝓞 K) | (W.atFinitePlace v).Anisotropic}.Finite)

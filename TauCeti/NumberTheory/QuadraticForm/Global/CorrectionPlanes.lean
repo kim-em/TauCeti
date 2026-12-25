@@ -9,49 +9,56 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.FiniteHasse
 public import TauCeti.NumberTheory.QuadraticForm.Global.FormInvariants
 import TauCeti.NumberTheory.HilbertSymbol.Binary
 import TauCeti.NumberTheory.QuadraticForm.Global.ArchimedeanSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The correction planes `⟨1, -β⟩` and `⟨α, -αβ⟩`
+# The correction planes $`\langle1, -\beta\rangle` and $`\langle\alpha, -\alpha\beta\rangle`
 
-For units `α, β` of a number field `K`, the binary forms
+For units $`\alpha, \beta` of a number field $`K`, the binary forms
 
-```text
+```
 P = ⟨1, -β⟩,        P' = ⟨α, -αβ⟩ = α P
 ```
 
-have the same dimension, and their discriminants `-β` and `-α²β` agree modulo squares. This file
-computes how they differ place by place. Their Hasse signs at a finite place `v` are
+have the same dimension, and their discriminants $`-\beta` and $`-\alpha^2\beta` agree modulo
+squares. This file computes how they differ place by place. Their Hasse signs at a finite place $`v`
+are
 
-```text
+```
 s_v(P) = (1, -β)_v = 1,        s_v(P') = (α, -αβ)_v = (α, β)_v,
 ```
 
-and at every finite place and every real place the two localizations are isometric exactly when
-the local Hilbert symbol `(α, β)` is trivial there. In particular, if `β` is positive at a real
-place then the two planes are isometric there.
+and at every finite place and every real place the two localizations are isometric exactly when the
+local Hilbert symbol $`(\alpha, \beta)` is trivial there. In particular, if $`\beta` is positive at
+a real place then the two planes are isometric there.
 
-Replacing `P` by `P'` therefore preserves dimension and discriminant and changes the local
-isometry class exactly at the places where `(α, β) = -1`. This is the substitution in O'Meara's
-construction of a global form with prescribed localizations: when `α` is chosen with `(α, β)_v = -1`
-exactly on a finite set `R` of places, swapping `P` for `P'` inside an orthogonal sum flips the
-finite Hasse sign exactly at the finite places of `R`.
+Replacing $`P` by $`P'` therefore preserves dimension and discriminant and changes the local
+isometry class exactly at the places where $`(\alpha, \beta) = -1`. This is the substitution in
+O'Meara's construction of a global form with prescribed localizations: when $`\alpha` is chosen with
+$`(\alpha, \beta)_v = -1` exactly on a finite set $`R` of places, swapping $`P` for $`P'` inside an
+orthogonal sum flips the finite Hasse sign exactly at the finite places of $`R`.
 
 ## Main results
 
-* `QuadraticForm.discr_formClass_weightedSumSquares_neg_self_mul`: they have the same
+* {forward}`QuadraticForm.discr_formClass_weightedSumSquares_neg_self_mul`: they have the same
   discriminant.
-* `QuadraticForm.finiteHasse_weightedSumSquares_one_neg`: `s_v(⟨1, -β⟩) = 1`.
-* `QuadraticForm.finiteHasse_weightedSumSquares_neg_self_mul`: `s_v(⟨α, -αβ⟩) = (α, β)_v`.
-* `QuadraticForm.equivalent_atFinitePlace_binary_one_neg_iff_hilbertSymbol_eq_one`: at a finite
-  place `v`, `⟨1, -β⟩ ≅ ⟨α, -αβ⟩` over `K_v` exactly when `(α, β)_v = 1`.
-* `QuadraticForm.equivalent_atRealPlace_binary_one_neg_iff_hilbertSymbol_eq_one`: the same at a
-  real place.
-* `QuadraticForm.equivalent_atRealPlace_binary_one_neg_of_pos`: the two planes are isometric at
-  every real place at which `β` is positive.
+* {forward}`QuadraticForm.finiteHasse_weightedSumSquares_one_neg`:
+  $`s_v(\langle1, -\beta\rangle) = 1`.
+* {forward}`QuadraticForm.finiteHasse_weightedSumSquares_neg_self_mul`:
+  $`s_v(\langle\alpha, -\alpha\beta\rangle) = (\alpha, \beta)_v`.
+* {forward}`QuadraticForm.equivalent_atFinitePlace_binary_one_neg_iff_hilbertSymbol_eq_one`: at a
+  finite place $`v`, $`\langle1, -\beta\rangle \cong \langle\alpha, -\alpha\beta\rangle` over $`K_v`
+  exactly when $`(\alpha, \beta)_v = 1`.
+* {forward}`QuadraticForm.equivalent_atRealPlace_binary_one_neg_iff_hilbertSymbol_eq_one`: the same
+  at a real place.
+* {forward}`QuadraticForm.equivalent_atRealPlace_binary_one_neg_of_pos`: the two planes are
+  isometric at every real place at which $`\beta` is positive.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 72:1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 72:1.
 -/
 
 public section
@@ -64,7 +71,8 @@ section Planes
 
 variable {K : Type*} [Field K] [Invertible (2 : K)]
 
-/-- The plain discriminant of the norm plane `⟨1, -β⟩` is the square class of `-β`. -/
+/-- The plain discriminant of the norm plane $`\langle1, -\beta\rangle` is the square class of
+$`-\beta`. -/
 @[simp]
 theorem discr_formClass_weightedSumSquares_one_neg (b : Kˣ) :
     RegularFormClass.discr
@@ -78,8 +86,8 @@ theorem discr_formClass_weightedSumSquares_one_neg (b : Kˣ) :
   rw [discr_formClass _ _ ⟨2, ![1, -b]⟩ hequiv, Fin.prod_univ_two]
   simp
 
-/-- The planes `⟨α, -αβ⟩` and `⟨1, -β⟩` have the same discriminant, since `-α²β` and `-β`
-differ by a square. -/
+/-- The planes $`\langle\alpha, -\alpha\beta\rangle` and $`\langle1, -\beta\rangle` have the same
+discriminant, since $`-\alpha^2\beta` and $`-\beta` differ by a square. -/
 theorem discr_formClass_weightedSumSquares_neg_self_mul (a b : Kˣ) :
     RegularFormClass.discr
         (formClass _ (nondegenerate_weightedSumSquares_neg_self_mul a b)) =
@@ -104,15 +112,16 @@ end Planes
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The finite Hasse sign of the norm plane `⟨1, -β⟩` is trivial at every finite place. -/
+/-- The finite Hasse sign of the norm plane $`\langle1, -\beta\rangle` is trivial at every finite
+place. -/
 @[simp]
 theorem finiteHasse_weightedSumSquares_one_neg (b : Kˣ)
     (h : (weightedSumSquares K ![1, -(b : K)]).Nondegenerate) (v : HeightOneSpectrum (𝓞 K)) :
     finiteHasse (weightedSumSquares K ![1, -(b : K)]) h v = 1 := by
   simpa using finiteHasse_weightedSumSquares_binary 1 (-b) (by simpa using h) v
 
-/-- The finite Hasse sign of the scaled norm plane `⟨α, -αβ⟩` at a finite place `v` is the
-Hilbert symbol `(α, β)_v`. -/
+/-- The finite Hasse sign of the scaled norm plane $`\langle\alpha, -\alpha\beta\rangle` at a finite
+place {lean}`v` is the Hilbert symbol $`(\alpha, \beta)_v`. -/
 @[simp]
 theorem finiteHasse_weightedSumSquares_neg_self_mul (a b : Kˣ)
     (h : (weightedSumSquares K ![(a : K), -(a * b : K)]).Nondegenerate)
@@ -126,8 +135,8 @@ theorem finiteHasse_weightedSumSquares_neg_self_mul (a b : Kˣ)
   rw [hneg, hilbertSymbol_neg_self_mul] at this
   simpa using this
 
-/-- The real Hasse sign of the scaled norm plane `⟨α, -αβ⟩` at a real place `w` is the
-Hilbert symbol `(α, β)_w`. -/
+/-- The real Hasse sign of the scaled norm plane $`\langle\alpha, -\alpha\beta\rangle` at a real
+place {lean}`w` is the Hilbert symbol $`(\alpha, \beta)_w`. -/
 theorem globalInvariants_realHasse_weightedSumSquares_neg_self_mul (a b : Kˣ)
     (h : (weightedSumSquares K ![(a : K), -(a * b : K)]).Nondegenerate)
     (w : {w : InfinitePlace K // w.IsReal}) :
@@ -149,8 +158,9 @@ theorem globalInvariants_realHasse_weightedSumSquares_neg_self_mul (a b : Kˣ)
     mul_one, Matrix.cons_val_zero, Matrix.cons_val_one, hneg, hilbertSymbol_real_mul_right,
     hilbertSymbol_neg_self, one_mul] using hhasse
 
-/-- **The correction planes at a finite place.** Over the completion `K_v`, the planes
-`⟨1, -β⟩` and `⟨α, -αβ⟩` are isometric exactly when the Hilbert symbol `(α, β)_v` is `1`. -/
+/-- *The correction planes at a finite place.* Over the completion $`K_v`, the planes
+$`\langle1, -\beta\rangle` and $`\langle\alpha, -\alpha\beta\rangle` are isometric exactly when the
+Hilbert symbol $`(\alpha, \beta)_v` is $`1`. -/
 theorem equivalent_atFinitePlace_binary_one_neg_iff_hilbertSymbol_eq_one (a b : Kˣ)
     (v : HeightOneSpectrum (𝓞 K)) :
     (atFinitePlace (weightedSumSquares K ![1, -(b : K)]) v).Equivalent
@@ -173,8 +183,9 @@ theorem equivalent_atFinitePlace_binary_one_neg_iff_hilbertSymbol_eq_one (a b : 
   exact ⟨fun h => h₁.symm.trans (h.trans h₂), fun h => h₁.trans (h.trans h₂.symm)⟩
 
 omit [NumberField K] in
-/-- **The correction planes at a real place.** Over `ℝ`, the planes `⟨1, -β⟩` and `⟨α, -αβ⟩`
-are isometric at the real place `w` exactly when the real Hilbert symbol `(α, β)_w` is `1`. -/
+/-- *The correction planes at a real place.* Over $`\mathbb{R}`, the planes
+$`\langle1, -\beta\rangle` and $`\langle\alpha, -\alpha\beta\rangle` are isometric at the real place
+{lean}`w` exactly when the real Hilbert symbol $`(\alpha, \beta)_w` is $`1`. -/
 theorem equivalent_atRealPlace_binary_one_neg_iff_hilbertSymbol_eq_one (a b : Kˣ)
     (w : {w : InfinitePlace K // w.IsReal}) :
     (atRealPlace (weightedSumSquares K ![1, -(b : K)]) w).Equivalent
@@ -197,8 +208,8 @@ theorem equivalent_atRealPlace_binary_one_neg_iff_hilbertSymbol_eq_one (a b : K�
   exact ⟨fun h => h₁.symm.trans (h.trans h₂), fun h => h₁.trans (h.trans h₂.symm)⟩
 
 omit [NumberField K] in
-/-- At a real place where `β` is positive, the planes `⟨1, -β⟩` and `⟨α, -αβ⟩` are isometric:
-both are hyperbolic there. -/
+/-- At a real place where $`\beta` is positive, the planes $`\langle1, -\beta\rangle` and
+$`\langle\alpha, -\alpha\beta\rangle` are isometric: both are hyperbolic there. -/
 theorem equivalent_atRealPlace_binary_one_neg_of_pos (a : Kˣ) {b : Kˣ}
     {w : {w : InfinitePlace K // w.IsReal}} (hb : 0 < embedding_of_isReal w.property (b : K)) :
     (atRealPlace (weightedSumSquares K ![1, -(b : K)]) w).Equivalent

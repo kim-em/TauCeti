@@ -8,19 +8,22 @@ module
 public import TauCeti.Analysis.Normed.Group.Quotient
 public import TauCeti.NumberTheory.Padics.Distribution.AnalyticStage
 import Mathlib.FieldTheory.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion and analytic-stage transitions
 
-For a coefficient vector with values in a complete ultrametric `ℤ_p`-module, raising the
-analytic level need not be injective. If `p • e = 0`, the level-zero coefficient vector
-`(X^p - X) • e` re-expands to zero on every level-one disc: its constant coefficient
-vanishes by Fermat's theorem, and its positive-degree coefficients contain a factor of `p`.
-The vector is nonzero whenever `e` is nonzero.
+For a coefficient vector with values in a complete ultrametric $`\mathbb{Z}_p`-module, raising the
+analytic level need not be injective. If $`p \cdot e = 0`, the level-zero coefficient vector
+$`(X^p - X) \cdot e` re-expands to zero on every level-one disc: its constant coefficient
+vanishes by Fermat's theorem, and its positive-degree coefficients contain a factor of $`p`.
+The vector is nonzero whenever $`e` is nonzero.
 
-The native quotient `ℤ_p / 𝔪` by the maximal ideal supplies a concrete example. It is the
-finite field `𝔽_p`, identified with `ZMod p` by `PadicInt.residueField`, equipped with its
-quotient norm and bounded quotient scalar action.
+The native quotient $`\mathbb{Z}_p / \mathfrak{m}` by the maximal ideal supplies a concrete example.
+It is the finite field $`\mathbb{F}_p`, identified with {forward_lean}`ZMod p` by
+{name}`PadicInt.residueField`, equipped with its quotient norm and bounded quotient scalar action.
 -/
 
 public section
@@ -31,12 +34,12 @@ namespace TauCeti.AnalyticStage
 
 variable {p : ℕ} {E : Type*} [NormedAddCommGroup E]
 
-/-- The level-zero coefficient vector `(X^p - X) • e`. -/
+/-- The level-zero coefficient vector $`(X^p - X) \cdot e`. -/
 noncomputable def frobeniusSubIdCoeffs (e : E) : AnalyticStage p 0 E :=
   ZeroAtInftyContinuousMap.single (0, p) e - ZeroAtInftyContinuousMap.single (0, 1) e
 
-/-- The coefficients of `(X^p - X) • e` are the difference of the indicator contributions
-in degree `p` and degree one. These contributions cancel when `p = 1`. -/
+/-- The coefficients of $`(X^p - X) \cdot e` are the difference of the indicator contributions
+in degree {lean}`p` and degree one. These contributions cancel when $`p = 1`. -/
 -- Apply before simp normalizes the dependent index p^0 in the function coercion.
 @[simp↓]
 theorem frobeniusSubIdCoeffs_apply (e : E) (i : ZMod (p ^ 0) × ℕ) :
@@ -47,7 +50,8 @@ theorem frobeniusSubIdCoeffs_apply (e : E) (i : ZMod (p ^ 0) × ℕ) :
   simp only [frobeniusSubIdCoeffs, _root_.sub_apply,
     ZeroAtInftyContinuousMap.single_apply, Prod.mk.injEq, Subsingleton.elim a 0, true_and]
 
-/-- For `p ≠ 1`, the coefficient vector `(X^p - X) • e` vanishes exactly when `e` vanishes. -/
+/-- For $`p \ne 1`, the coefficient vector $`(X^p - X) \cdot e` vanishes exactly when {lean}`e`
+vanishes. -/
 @[simp]
 theorem frobeniusSubIdCoeffs_eq_zero (hp : p ≠ 1) (e : E) :
     frobeniusSubIdCoeffs (p := p) e = 0 ↔ e = 0 := by
@@ -59,7 +63,7 @@ theorem frobeniusSubIdCoeffs_eq_zero (hp : p ≠ 1) (e : E) :
   · rintro rfl
     simp only [frobeniusSubIdCoeffs, ZeroAtInftyContinuousMap.single_zero, sub_self]
 
-/-- For `p ≠ 1`, the coefficient vector `(X^p - X) • e` has Gauss norm `‖e‖`. -/
+/-- For $`p \ne 1`, the coefficient vector $`(X^p - X) \cdot e` has Gauss norm $`\|e\|`. -/
 @[simp]
 theorem norm_frobeniusSubIdCoeffs (hp : p ≠ 1) (e : E) :
     ‖frobeniusSubIdCoeffs (p := p) e‖ = ‖e‖ := by
@@ -78,7 +82,8 @@ variable [hp : Fact p.Prime]
 variable [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E] [IsUltrametricDist E] [CompleteSpace E]
   (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- The coefficient vector `(X^p - X) • e` re-expands to zero if `p` annihilates `e`. -/
+/-- The coefficient vector $`(X^p - X) \cdot e` re-expands to zero if {lean}`p` annihilates
+{lean}`e`. -/
 @[simp]
 theorem transition_frobeniusSubIdCoeffs (e : E) (he : (p : ℤ_[p]) • e = 0) :
     transition S (frobeniusSubIdCoeffs (p := p) e) = 0 := by
@@ -112,7 +117,8 @@ theorem transition_frobeniusSubIdCoeffs (e : E) (he : (p : ℤ_[p]) • e = 0) :
   · obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hj
     simp [pow_succ, mul_smul, he]
 
-/-- The level-zero transition with coefficients in `𝔽_p = ℤ_p / 𝔪` is not injective. -/
+/-- The level-zero transition with coefficients in $`\mathbb{F}_p = \mathbb{Z}_p / \mathfrak{m}` is
+not injective. -/
 theorem not_injective_transition_residueField :
     ¬ Function.Injective (transition (p := p) (h := 0) ℤ_[p]
       (E := ℤ_[p] ⧸ IsLocalRing.maximalIdeal ℤ_[p])) := by

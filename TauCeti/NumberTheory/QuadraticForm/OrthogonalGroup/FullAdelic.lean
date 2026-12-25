@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.FiniteAdelic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full adelic orthogonal, special orthogonal, and Spin groups
@@ -17,43 +20,47 @@ topologies and the restricted-product topology at the finite places.
 
 The real factor is retained for the study of rational diagonal points in the full adeles.
 
-This file constructs all three full adelic groups and the continuous maps `Spin → SO → O`.
-Their projections to finite adeles commute with these maps. Membership in the image of `SO → O`
-is characterized by properness at every place; for a nondegenerate form on a finite-dimensional
-space, the kernel of `Spin → SO` is characterized by scalar `±1` at every place. On a nonzero
-space the signs are independent; on the zero space the Spin group is trivial.
+This file constructs all three full adelic groups and the continuous maps
+$`\operatorname{Spin} \to \operatorname{SO} \to O`. Their projections to finite adeles commute with
+these maps. Membership in the image of $`\operatorname{SO} \to O` is characterized by properness at
+every place; for a nondegenerate form on a finite-dimensional space, the kernel of
+$`\operatorname{Spin} \to \operatorname{SO}` is characterized by scalar $`\pm1` at every place. On a
+nonzero space the signs are independent; on the zero space the Spin group is trivial.
 
-Local isometries `Q ⊗ ℝ ≃ Q' ⊗ ℝ` and `Q ⊗ ℚ_p ≃ Q' ⊗ ℚ_p` which carry the reference subgroups
-onto one another at almost every prime give isomorphisms of topological groups between the full
-adelic groups of `Q` and `Q'`, compatible with the maps `Spin → SO → O`. The finite component of
-each is `TauCeti.restrictedProductCongrRight`, so forgetting the real place recovers the finite
-adelic transport.
+Local isometries $`Q \otimes \mathbb{R} \simeq Q' \otimes \mathbb{R}` and
+$`Q \otimes \mathbb{Q}_p \simeq Q' \otimes \mathbb{Q}_p` which carry the reference subgroups onto
+one another at almost every prime give isomorphisms of topological groups between the full adelic
+groups of $`Q` and $`Q'`, compatible with the maps
+$`\operatorname{Spin} \to \operatorname{SO} \to O`. The finite component of each is
+{name}`TauCeti.restrictedProductCongrRight`, so forgetting the real place recovers the finite adelic
+transport.
 
-The real coordinate of a full adelic point `x` is `x.1`, and its finite coordinates are `x.2 p`.
+The real coordinate of a full adelic point $`x` is $`x_1`, and its finite coordinates are $`x_2(p)`.
 The product and restricted-product extensionality lemmas therefore apply directly. All carriers
 and maps are defined without nondegeneracy or a positive-dimension hypothesis.
 
 ## Main definitions
 
-* `OrthogonalCompactOpens.fullAdelicOrthogonalCongr`,
-  `OrthogonalCompactOpens.fullAdelicSpecialOrthogonalCongr`,
-  `OrthogonalCompactOpens.fullAdelicSpinCongr`: transport of full adelic points along local
-  isometries.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.fullAdelicOrthogonalCongr)}`OrthogonalCompactOpens.fullAdelicOrthogonalCongr`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.fullAdelicSpecialOrthogonalCongr)}`OrthogonalCompactOpens.fullAdelicSpecialOrthogonalCongr`,
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.fullAdelicSpinCongr)}`OrthogonalCompactOpens.fullAdelicSpinCongr`:
+  transport of full adelic points along local isometries.
 
 ## Main results
 
-* `fullAdelicSpecialOrthogonalCongr_comp_fullAdelicSpinToSpecialOrthogonal` and
-  `fullAdelicSpecialOrthogonalToOrthogonal_comp_fullAdelicSpecialOrthogonalCongr`, in the
-  namespace `TauCeti.QuadraticMap.OrthogonalCompactOpens`: the transports intertwine the maps
-  `Spin → SO → O`.
-* `fullAdelicOrthogonalToFinite_comp_fullAdelicOrthogonalCongr` and its special orthogonal and
-  Spin analogues: forgetting the real place turns each full adelic transport into the
-  corresponding finite adelic transport.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.fullAdelicSpecialOrthogonalCongr_comp_fullAdelicSpinToSpecialOrthogonal)}`fullAdelicSpecialOrthogonalCongr_comp_fullAdelicSpinToSpecialOrthogonal`
+  and
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.fullAdelicSpecialOrthogonalToOrthogonal_comp_fullAdelicSpecialOrthogonalCongr)}`fullAdelicSpecialOrthogonalToOrthogonal_comp_fullAdelicSpecialOrthogonalCongr`,
+  in the namespace {name}`TauCeti.QuadraticMap.OrthogonalCompactOpens`: the transports intertwine
+  the maps $`\operatorname{Spin} \to \operatorname{SO} \to O`.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.fullAdelicOrthogonalToFinite_comp_fullAdelicOrthogonalCongr)}`fullAdelicOrthogonalToFinite_comp_fullAdelicOrthogonalCongr`
+  and its special orthogonal and Spin analogues: forgetting the real place turns each full adelic
+  transport into the corresponding finite adelic transport.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
-* A. Weil, *Adeles and Algebraic Groups* (1982), Chapter I.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
+* A. Weil, _Adeles and Algebraic Groups_ (1982), Chapter I.
 -/
 
 public section
@@ -70,15 +77,17 @@ noncomputable section
 variable {V : Type*} [AddCommGroup V] [Module ℚ V]
 variable {Q : QuadraticForm ℚ V} (U : OrthogonalCompactOpens Q)
 
-/-- The full adelic orthogonal group `O(V)(𝔸)`, with its unrestricted real factor. -/
+/-- The full adelic orthogonal group $`O(V)(\mathbb{A})`, with its unrestricted real factor. -/
 abbrev fullAdelicOrthogonal : Type _ :=
   RestrictedProductGroupWithFactor (orthogonalGroup (Q.baseChange ℝ)) U.orthogonal
 
-/-- The full adelic special orthogonal group `SO(V)(𝔸)`, with its unrestricted real factor. -/
+/-- The full adelic special orthogonal group $`\operatorname{SO}(V)(\mathbb{A})`, with its
+unrestricted real factor. -/
 abbrev fullAdelicSpecialOrthogonal : Type _ :=
   RestrictedProductGroupWithFactor (specialOrthogonalGroup (Q.baseChange ℝ)) U.specialOrthogonal
 
-/-- The full adelic Spin group `Spin(V)(𝔸)`, with its unrestricted real factor. -/
+/-- The full adelic Spin group $`\operatorname{Spin}(V)(\mathbb{A})`, with its unrestricted real
+factor. -/
 abbrev fullAdelicSpin : Type _ :=
   RestrictedProductGroupWithFactor (spinGroup (Q.baseChange ℝ)) U.spin
 
@@ -193,15 +202,15 @@ theorem fullAdelicOrthogonalToFinite_comp_fullAdelicSpecialOrthogonalToOrthogona
   ext x p
   simp
 
-/-- The full adelic inclusion `SO → O` is injective. -/
+/-- The full adelic inclusion $`\operatorname{SO} \to O` is injective. -/
 theorem fullAdelicSpecialOrthogonalToOrthogonal_injective :
     Function.Injective U.fullAdelicSpecialOrthogonalToOrthogonal :=
   Prod.map_injective.mpr
     ⟨specialOrthogonalToOrthogonal_injective,
       U.finiteAdelicSpecialOrthogonalToOrthogonal_injective⟩
 
-/-- A full adelic isometry comes from adelic `SO` exactly when it is proper at the real place
-and at every finite place. -/
+/-- A full adelic isometry comes from adelic $`\operatorname{SO}` exactly when it is proper at the
+real place and at every finite place. -/
 theorem mem_range_fullAdelicSpecialOrthogonalToOrthogonal_iff (x : U.fullAdelicOrthogonal) :
     x ∈ U.fullAdelicSpecialOrthogonalToOrthogonal.range ↔
       x.1 ∈ specialOrthogonalWithin (Q.baseChange ℝ) ∧
@@ -211,7 +220,7 @@ theorem mem_range_fullAdelicSpecialOrthogonalToOrthogonal_iff (x : U.fullAdelicO
     U.mem_range_finiteAdelicSpecialOrthogonalToOrthogonal_iff]
 
 /-- For a nondegenerate form, a full adelic Spin element lies in the kernel exactly when each
-component is `1` or `-1` in its local Clifford algebra. -/
+component is $`1` or $`-1` in its local Clifford algebra. -/
 theorem mem_ker_fullAdelicSpinToSpecialOrthogonal_iff [FiniteDimensional ℚ V]
     (hQ : Q.Nondegenerate) (x : U.fullAdelicSpin) :
     x ∈ U.fullAdelicSpinToSpecialOrthogonal.ker ↔
@@ -385,7 +394,8 @@ theorem fullAdelicSpecialOrthogonalCongr_comp_fullAdelicSpinToSpecialOrthogonal
   ext x : 1
   simp [hs]
 
-/-- Full adelic transport intertwines the full adelic inclusions of `SO` into `O`. -/
+/-- Full adelic transport intertwines the full adelic inclusions of $`\operatorname{SO}` into $`O`.
+-/
 theorem fullAdelicSpecialOrthogonalToOrthogonal_comp_fullAdelicSpecialOrthogonalCongr
     (he : ∀ᶠ p in cofinite, Set.BijOn (e p).orthogonalGroupCongr
       (U.orthogonal p) (U'.orthogonal p))

@@ -7,32 +7,37 @@ module
 
 public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Reciprocity
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.RelationModule.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relation-module maps on arithmetic extension kernels
 
-Let `L/K` be a finite extension of local fields of characteristic zero, `g` a finite generating
-family of `Gal(L/K)`, and `R` the kernel of the resulting free profinite presentation. An
-algebraic `ℤ_p[Gal(L/K)]`-linear map `β : relationModule → A(L)` defines a continuous
-homomorphism `R^ab(p) → V^ab(p)`, where `V` is the subgroup of `G_K` fixing `L`.
+Let $`L/K` be a finite extension of local fields of characteristic zero, $`g` a finite generating
+family of $`\operatorname{Gal}(L/K)`, and $`R` the kernel of the resulting free profinite
+presentation. An algebraic $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-linear map
+$`\beta : \operatorname{relationModule} \to A(L)` defines a continuous homomorphism
+$`R^{\mathrm{ab}}(p) \to V^{\mathrm{ab}}(p)`, where $`V` is the subgroup of $`G_K` fixing $`L`.
 
-The map is exactly `β` read through Lyndon's isomorphism and local reciprocity. It preserves
-surjectivity, and for normal `L/K` it is equivariant for the quotient actions when `K` and `L`
-have compatible `ℚ_[p]`-algebra structures forming a scalar tower, `L` is finite over `ℚ_[p]`,
-and `ValuativeExtension ℚ_[p] L` holds. Thus the integral relation-module surjection can be used
-as a map of kernels of profinite group extensions.
+The map is exactly $`\beta` read through Lyndon's isomorphism and local reciprocity. It preserves
+surjectivity, and for normal $`L/K` it is equivariant for the quotient actions when $`K` and $`L`
+have compatible $`\mathbb{Q}_p`-algebra structures forming a scalar tower, $`L` is finite over
+$`\mathbb{Q}_p`, and {name}`ValuativeExtension` holds for $`\mathbb{Q}_p` and $`L`. Thus the
+integral relation-module surjection can be used as a map of kernels of profinite group extensions.
 No compatibility of extension classes is asserted here.
 
 ## Main declarations
 
-* `TauCeti.relationModuleToAbelianizationProP`: the continuous transport of a relation-module map.
-* `TauCeti.relationModuleToAbelianizationProP_surjective_iff`: surjectivity is preserved and
-  reflected.
-* `TauCeti.relationModuleToAbelianizationProP_smul`: the transport is equivariant.
+* {forward}`TauCeti.relationModuleToAbelianizationProP`: the continuous transport of a
+  relation-module map.
+* {forward}`TauCeti.relationModuleToAbelianizationProP_surjective_iff`: surjectivity is preserved
+  and reflected.
+* {forward}`TauCeti.relationModuleToAbelianizationProP_smul`: the transport is equivariant.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   proof of (7.4.1).
 -/
 
@@ -54,8 +59,8 @@ variable (p : ℕ) [Fact p.Prime] (K L : Type) [Field K] [Field L] [Algebra K L]
   (j : L →ₐ[K] SeparableClosure K)
 
 /-- Read an algebraic relation-module map as a continuous homomorphism between the abelian
-pro-`p` kernels of the free profinite presentation and the arithmetic extension, using Lyndon's
-isomorphism and local reciprocity. -/
+pro-{lean}`p` kernels of the free profinite presentation and the arithmetic extension, using
+Lyndon's isomorphism and local reciprocity. -/
 def relationModuleToAbelianizationProP :
     abelianizationProP p (freeProfiniteGroup ι)
         (freeProfiniteGroup.lift g : freeProfiniteGroup ι →* L ≃ₐ[K] L).ker →ₜ*
@@ -69,7 +74,8 @@ def relationModuleToAbelianizationProP :
         ((freeProfiniteGroup.continuous_comp_abelianizationProPEquivRelationModule p hg
           (β.restrictScalars ℤ_[p])).comp continuous_ofMul) }
 
-/-- The transported map is `β` between Lyndon's coordinates and the reciprocity coordinates. -/
+/-- The transported map is {lean}`β` between Lyndon's coordinates and the reciprocity coordinates.
+-/
 @[simp]
 theorem relationModuleToAbelianizationProP_apply
     (x : abelianizationProP p (freeProfiniteGroup ι)
@@ -103,7 +109,7 @@ variable [Normal K L] [Algebra ℚ_[p] K] [Algebra ℚ_[p] L] [IsScalarTower ℚ
   [Module.Finite ℚ_[p] L] [ValuativeExtension ℚ_[p] L]
 
 /-- The transported relation-module map intertwines the quotient conjugation actions whenever
-`f ∈ F` and `s ∈ G_K` induce the same automorphism of `L`. -/
+$`f \in F` and $`s \in G_K` induce the same automorphism of {lean}`L`. -/
 theorem relationModuleToAbelianizationProP_smul
     (f : freeProfiniteGroup ι) (s : AbsoluteGaloisGroup K)
     (hfs : freeProfiniteGroup.lift g f = j.restrictNormalHom s)

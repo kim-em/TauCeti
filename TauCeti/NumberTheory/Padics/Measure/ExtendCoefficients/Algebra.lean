@@ -7,34 +7,38 @@ module
 
 public import TauCeti.NumberTheory.Padics.Measure.ExtendCoefficients.Basic
 public import TauCeti.NumberTheory.Padics.Measure.CharacterIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient extension and convolution
 
 Extension of coefficients along a uniformly bounded map respects the right-handed convolution of
 measures on a profinite topological monoid. The ring homomorphism
-`AbstractMeasure.extendCoefficientsRingHom` makes the extension available to ring-theoretic
+{forward}`AbstractMeasure.extendCoefficientsRingHom` makes the extension available to ring-theoretic
 constructions, without requiring the monoid to be commutative or the
 source coefficient ring to be normed or complete. The target can be any complete ultrametric
 normed commutative ring. Continuity of the coefficient homomorphism is
 needed only for the comparison formulas on arbitrary source-valued continuous test functions.
 
 Composing this extension with character integration gives
-`ContinuousMonoidHom.extendedCharacterRingHom`, the scalar map used to evaluate
+{forward}`ContinuousMonoidHom.extendedCharacterRingHom`, the scalar map used to evaluate
 pseudomeasures after clearing a character-dependent denominator. Its values
 on source-valued characters agree with the original integrals after applying the coefficient map.
 No map on a total quotient ring is asserted.
 
-Use `AbstractMeasure.extendCoefficientsRingHom j hj` for coefficient extension and
-`χ.extendedCharacterRingHom j hj` for evaluation at a scalar-valued character.
+Use {forward}`AbstractMeasure.extendCoefficientsRingHom` applied to j and hj for coefficient
+extension and $`\operatorname{extendedCharacterRingHom}(\chi, j, hj)` for evaluation at a
+scalar-valued character.
 
-The extension is `AbstractMeasure.extendCoefficients`, and convolution and character integration
-are the existing `AbstractMeasure` and `ContinuousMonoidHom` constructions. No topology or norm
-instance on measures is introduced.
+The extension is {name}`AbstractMeasure.extendCoefficients`, and convolution and character
+integration are the existing {name}`AbstractMeasure` and {name}`ContinuousMonoidHom` constructions.
+No topology or norm instance on measures is introduced.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Sections 3.3
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Sections 3.3
   and 3.6, Proposition 3.16 and Definition 3.34.
 -/
 
@@ -91,7 +95,7 @@ theorem extendCoefficients_mul (μ ν : D(G, O)) :
     extendCoefficients_apply_locallyConstant, gO, hO]
 
 omit [ContinuousMul G] in
-/-- The convolution identity, the Dirac measure at `1`, is preserved by coefficient extension. -/
+/-- The convolution identity, the Dirac measure at $`1`, is preserved by coefficient extension. -/
 @[simp]
 theorem extendCoefficients_one : extendCoefficients j hj (1 : D(G, O)) = 1 := by
   simp [one_def]
@@ -131,8 +135,8 @@ theorem extendedCharacterRingHom_dirac (x : G) :
   simp
 
 include hjc in
-/-- If a scalar-valued character is obtained by applying `j` to an `O`-valued character, its
-extended integral is `j` applied to the original character integral. -/
+/-- If a scalar-valued character is obtained by applying {lean}`j` to an {lean}`O`-valued character,
+its extended integral is {lean}`j` applied to the original character integral. -/
 theorem extendedCharacterRingHom_apply_eq_characterIntegralAlgHom (κ : G →ₜ* O)
     (hχ : ∀ x, χ x = j (κ x)) (μ : D(G, O)) :
     extendedCharacterRingHom χ j hj μ = j (κ.characterIntegralAlgHom μ) := by

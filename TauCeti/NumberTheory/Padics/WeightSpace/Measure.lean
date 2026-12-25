@@ -12,17 +12,19 @@ public import TauCeti.NumberTheory.Padics.Measure.Weight
 public import TauCeti.NumberTheory.Padics.WeightSpace.Basic
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Units
 
+set_option doc.verso true
+
 /-!
 # Amice expansions of measure functions on weight discs
 
-Twist a measure on the p-adic units by a finite character and push it to `ℤ_p` along the
+Twist a measure on the p-adic units by a finite character and push it to $`\mathbb{Z}_p` along the
 principal-unit coordinate. Its Amice coefficients give the expansion of the character integral
 on the disc indexed by that finite character. This construction uses the same unit decomposition
 at odd primes and at two.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Remark 3.47.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Remark 3.47.
 -/
 
 public noncomputable section
@@ -48,9 +50,9 @@ private def finiteCharacterTest (η : (ZMod (p ^ padicUnitsDepth p))ˣ →* Kˣ)
     Units.continuous_val.comp <|
       continuous_of_discreteTopology.comp (padicIntUnitsEquivZModUnitsProd p).continuous.fst⟩
 
-/-- The linear map that twists a measure by the finite character `η` and pushes it to `ℤ_p`
-along the principal-unit coordinate. The resulting Amice transform expands the character
-integral on the weight disc with finite character `η`. -/
+/-- The linear map that twists a measure by the finite character {lean}`η` and pushes it to
+$`\mathbb{Z}_p` along the principal-unit coordinate. The resulting Amice transform expands the
+character integral on the weight disc with finite character {lean}`η`. -/
 def weightDiscMeasure (η : (ZMod (p ^ padicUnitsDepth p))ˣ →* Kˣ) :
     D(ℤ_[p]ˣ, K) →ₗ[K] D(ℤ_[p], K) :=
   (map (principalCoordinate p)).comp (weight (finiteCharacterTest η))
@@ -87,8 +89,8 @@ section Amice
 variable [NormedCommRing K] [Algebra ℤ_[p] K] [IsBoundedSMul ℤ_[p] K]
   [IsUltrametricDist K] [CompleteSpace K]
 
-/-- The character integral at coordinate `t` is the sum of the Amice series of the twisted
-principal-coordinate measure at `t`. -/
+/-- The character integral at coordinate {lean}`t` is the sum of the Amice series of the twisted
+principal-coordinate measure at {lean}`t`. -/
 theorem hasSum_weightDiscMeasure_amiceTransform (μ : D(ℤ_[p]ˣ, K))
     (η : (ZMod (p ^ padicUnitsDepth p))ˣ →* Kˣ) {t : K}
     (ht : Tendsto (t ^ ·) atTop (𝓝 0)) :

@@ -12,61 +12,72 @@ public import TauCeti.NumberTheory.Padics.Measure.Units.Moments
 public import TauCeti.NumberTheory.Padics.WeightSpace.Basic
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Units
 import Mathlib.NumberTheory.Padics.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrating weights against measures on `ℤ_pˣ`
+# Integrating weights against measures on $`\mathbb{Z}_p^x`
 
-Let `K` be a complete ultrametric normed commutative `ℚ_p`-algebra, such as `ℂ_p`. Integrating a
-weight `κ : ℤ_pˣ → Kˣ` against a measure `μ ∈ D(ℤ_pˣ, K)` gives the *measure pairing*
+Let $`K` be a complete ultrametric normed commutative $`\mathbb{Q}_p`-algebra, such as
+$`\mathbb{C}_p`. Integrating a weight $`\kappa : \mathbb{Z}_p^x \to K^x` against a measure
+$`\mu \in D(\mathbb{Z}_p^x, K)` gives the _measure pairing_
 
-`TauCeti.measurePairing K μ κ = ∫ κ(x) dμ(x)`,
+$`\operatorname{measurePairing}(K, \mu, \kappa) = \int \kappa(x)\, d\mu(x)`,
 
-a `K`-algebra homomorphism from the convolution algebra of `K`-valued measures to the algebra of
-`K`-valued functions on weights. The weights separate `K`-valued measures
-(`TauCeti.measurePairing_injective`), at every prime `p`. The power weights `x ↦ x ^ k` already
-suffice: their integrals are the positive moments of `μ`, and a measure on `ℤ_pˣ` whose positive
-moments vanish is zero (`AbstractMeasure.units_eq_zero_of_positive_moments`), because its
-pushforward to `ℤ_p` then has constant Amice transform.
+a $`K`-algebra homomorphism from the convolution algebra of $`K`-valued measures to the algebra of
+$`K`-valued functions on weights. The weights separate $`K`-valued measures
+({forward}`TauCeti.measurePairing_injective`), at every prime $`p`. The power weights
+$`x \mapsto x^k` already suffice: their integrals are the positive moments of $`\mu`, and a measure
+on $`\mathbb{Z}_p^x` whose positive moments vanish is zero
+({name}`AbstractMeasure.units_eq_zero_of_positive_moments`), because its pushforward to
+$`\mathbb{Z}_p` then has constant Amice transform.
 
-For a complete normed field `K` over `ℚ_p`, an integral measure `ν ∈ D(ℤ_pˣ, ℤ_p)` extends to a
-`K`-valued measure of norm at most one, and pairing it with weights gives the *measure function*
+For a complete normed field $`K` over $`\mathbb{Q}_p`, an integral measure
+$`\nu \in D(\mathbb{Z}_p^x, \mathbb{Z}_p)` extends to a $`K`-valued measure of norm at most one, and
+pairing it with weights gives the _measure function_
 
-`TauCeti.measureFun K ν κ = ∫ κ(x) dν(x)`
+$`\operatorname{measureFun}(K, \nu, \kappa) = \int \kappa(x)\, d\nu(x)`
 
-(`TauCeti.measurePairing_extendCoefficients`). It is a bounded function on the set of `K`-valued
-weights; this is how an integral measure on `ℤ_pˣ`, such as a `p`-adic `L`-function, is evaluated
-at weights. No topology on the set of weights or on measures is involved.
+({forward}`TauCeti.measurePairing_extendCoefficients`). It is a bounded function on the set of
+$`K`-valued weights; this is how an integral measure on $`\mathbb{Z}_p^x`, such as a $`p`-adic
+$`L`-function, is evaluated at weights. No topology on the set of weights or on measures is
+involved.
 
-A field-valued weight takes values of norm one, because `ℤ_pˣ` is compact, so
-`|measureFun K ν κ|` is at most the norm of the extended measure, which is at most one
-(`TauCeti.norm_measureFun_le`, `TauCeti.norm_measureFun_le_one`). Every Dirac measure attains this
-bound. Integration against a character is multiplicative for convolution, so `measureFun K` is a
-ring homomorphism from the convolution ring of integral measures to the ring of `K`-valued
-functions on weights. Since coefficient extension is injective, the weights also separate integral
-measures (`TauCeti.measureFun_injective`).
+A field-valued weight takes values of norm one, because $`\mathbb{Z}_p^x` is compact, so
+$`|\operatorname{measureFun}(K, \nu, \kappa)|` is at most the norm of the extended measure, which is
+at most one ({forward}`TauCeti.norm_measureFun_le`, {forward}`TauCeti.norm_measureFun_le_one`).
+Every Dirac measure attains this bound. Integration against a character is multiplicative for
+convolution, so {forward}`TauCeti.measureFun` $`K` is a ring homomorphism from the convolution ring
+of integral measures to the ring of $`K`-valued functions on weights. Since coefficient extension is
+injective, the weights also separate integral measures ({forward}`TauCeti.measureFun_injective`).
 
 ## Main definitions
 
-* `TauCeti.measurePairing K`: the `K`-algebra homomorphism `μ ↦ (κ ↦ ∫ κ dμ)` on `K`-valued
-  measures.
-* `TauCeti.measureFun K`: the ring homomorphism `ν ↦ (κ ↦ ∫ κ dν)` on integral measures.
+* {forward}`TauCeti.measurePairing` $`K`: the $`K`-algebra homomorphism
+  $`\mu \mapsto (\kappa \mapsto \int \kappa\, d\mu)` on $`K`-valued measures.
+* {forward}`TauCeti.measureFun` $`K`: the ring homomorphism
+  $`\nu \mapsto (\kappa \mapsto \int \kappa\, d\nu)` on integral measures.
 
 ## Main results
 
-* `TauCeti.measurePairing_dirac`: `measurePairing K δ_x κ = κ(x)`.
-* `TauCeti.measurePairing_injective`: weights separate `K`-valued measures.
-* `TauCeti.measurePairing_extendCoefficients`: the measure function is the measure pairing of the
-  extended measure.
-* `TauCeti.measureFun_dirac`: `measureFun K δ_x κ = κ(x)`.
-* `TauCeti.measureFun_inclusion_pow`: the integral of the power weight `x ↦ x ^ k` is the
-  image in `K` of the moment `ν(x ↦ x ^ k)`.
-* `TauCeti.norm_measureFun_le`, `TauCeti.norm_measureFun_le_one`: the bound
-  `|measureFun K ν κ| ≤ ‖ν_K‖ ≤ 1`, attained by Dirac measures (`TauCeti.norm_measureFun_dirac`).
-* `TauCeti.measureFun_injective`: weights separate integral measures.
+* {forward}`TauCeti.measurePairing_dirac`:
+  $`\operatorname{measurePairing}(K, \delta_x, \kappa) = \kappa(x)`.
+* {forward}`TauCeti.measurePairing_injective`: weights separate $`K`-valued measures.
+* {forward}`TauCeti.measurePairing_extendCoefficients`: the measure function is the measure pairing
+  of the extended measure.
+* {forward}`TauCeti.measureFun_dirac`:
+  $`\operatorname{measureFun}(K, \delta_x, \kappa) = \kappa(x)`.
+* {forward}`TauCeti.measureFun_inclusion_pow`: the integral of the power weight $`x \mapsto x^k` is
+  the image in $`K` of the moment $`\nu(x \mapsto x^k)`.
+* {forward}`TauCeti.norm_measureFun_le`, {forward}`TauCeti.norm_measureFun_le_one`: the bound
+  $`|\operatorname{measureFun}(K, \nu, \kappa)| \le \|\nu_K\| \le 1`, attained by Dirac measures
+  ({forward}`TauCeti.norm_measureFun_dirac`).
+* {forward}`TauCeti.measureFun_injective`: weights separate integral measures.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §§3.6 and 4,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §§3.6 and 4,
   Definition 3.34, Lemma 3.36, Proposition 3.16 and Remark 3.47.
 -/
 
@@ -83,9 +94,10 @@ section MeasurePairing
 
 variable (K : Type*) [CommRing K] [TopologicalSpace K] [IsTopologicalRing K]
 
-/-- The *measure pairing* of `K`-valued measures on `ℤ_pˣ` with `K`-valued weights: a measure
-`μ ∈ D(ℤ_pˣ, K)` goes to the function `κ ↦ ∫ κ dμ` on weights. It is a `K`-algebra homomorphism
-for the convolution product of measures. -/
+/-- The _measure pairing_ of {lean}`K`-valued measures on $`\mathbb{Z}_p^x` with {lean}`K`-valued
+weights: a measure $`\mu \in D(\mathbb{Z}_p^x, K)` goes to the function
+$`\kappa \mapsto \int \kappa\, d\mu` on weights. It is a {lean}`K`-algebra homomorphism for the
+convolution product of measures. -/
 noncomputable def measurePairing : D(ℤ_[p]ˣ, K) →ₐ[K] (WeightSpace p K → K) :=
   AlgHom.pi fun κ ↦ κ.unitsVal.characterIntegralAlgHom
 
@@ -109,9 +121,10 @@ section Separation
 variable (K : Type*) [NormedCommRing K] [NormedAlgebra ℚ_[p] K] [IsUltrametricDist K]
   [CompleteSpace K]
 
-/-- **Weights separate measures on `ℤ_pˣ`**: a measure on `ℤ_pˣ` with values in a complete
-ultrametric normed commutative `ℚ_p`-algebra `K`, such as `ℂ_p`, is determined by its integrals
-against the `K`-valued weights. The power weights `x ↦ x ^ k` already suffice. -/
+/-- *Weights separate measures on $`\mathbb{Z}_p^x`*: a measure on $`\mathbb{Z}_p^x` with values in
+a complete ultrametric normed commutative $`\mathbb{Q}_p`-algebra {lean}`K`, such as
+$`\mathbb{C}_p`, is determined by its integrals against the {lean}`K`-valued weights. The power
+weights $`x \mapsto x^k` already suffice. -/
 theorem measurePairing_injective : Function.Injective (measurePairing (p := p) K) := by
   -- The `ℤ_p`-algebra structure of `K` through `ℚ_p`, and its absence of additive torsion.
   let : Algebra ℤ_[p] K := Algebra.compHom K (algebraMap ℤ_[p] ℚ_[p])
@@ -133,10 +146,12 @@ section MeasureFun
 variable (K : Type*) [NormedField K] [NormedAlgebra ℚ_[p] K] [IsUltrametricDist K]
   [CompleteSpace K]
 
-/-- The *measure function* of integral measures on `ℤ_pˣ` with values in a complete normed
-`ℚ_p`-algebra `K`: a measure `ν ∈ D(ℤ_pˣ, ℤ_p)` goes to the function `κ ↦ ∫ κ dν_K` on
-`K`-valued weights, where `ν_K` is the coefficient extension of `ν` to `K`. It is a ring
-homomorphism for the convolution product of measures. -/
+/-- The _measure function_ of integral measures on $`\mathbb{Z}_p^x` with values in a complete
+normed $`\mathbb{Q}_p`-algebra {lean}`K`: a measure $`\nu \in D(\mathbb{Z}_p^x, \mathbb{Z}_p)` goes
+to the function $`\kappa \mapsto \int \kappa\, d\nu_K` on {lean}`K`-valued weights, where $`\nu_K`
+is the coefficient extension of $`\nu` to {lean}`K`. It is a ring homomorphism for the convolution
+product of measures.
+-/
 noncomputable def measureFun : D(ℤ_[p]ˣ, ℤ_[p]) →+* (WeightSpace p K → K) :=
   RingHom.pi fun κ ↦
     κ.unitsVal.extendedCharacterRingHom (padicIntAlgebraMap p K)
@@ -165,8 +180,8 @@ theorem measureFun_dirac (x : ℤ_[p]ˣ) (κ : WeightSpace p K) :
     measureFun K (dirac ℤ_[p] x) κ = κ x :=
   (extendedCharacterRingHom_dirac _ _ _ x).trans (κ.unitsVal_apply x)
 
-/-- The integral of the power weight `x ↦ x ^ k` is the image in `K` of the moment
-`ν(x ↦ x ^ k)`. -/
+/-- The integral of the power weight $`x \mapsto x^k` is the image in {lean}`K` of the moment
+$`\nu(x \mapsto x^k)`. -/
 theorem measureFun_inclusion_pow (ν : D(ℤ_[p]ˣ, ℤ_[p])) (k : ℕ) :
     measureFun K ν (WeightSpace.inclusion K ^ k) =
       padicIntAlgebraMap p K (ν (PadicInt.unitsPowCharacter p k).toContinuousMap) := by
@@ -175,14 +190,15 @@ theorem measureFun_inclusion_pow (ν : D(ℤ_[p]ˣ, ℤ_[p])) (k : ℕ) :
     (continuous_padicIntAlgebraMap (continuous_algebraMap ℚ_[p] K)) _
     (fun x ↦ by simp [pow_apply]) ν
 
-/-- Dirac measures attain the bound `norm_measureFun_le_one` at every weight. -/
+/-- Dirac measures attain the bound {forward}`norm_measureFun_le_one` at every weight. -/
 theorem norm_measureFun_dirac (x : ℤ_[p]ˣ) (κ : WeightSpace p K) :
     ‖measureFun K (dirac ℤ_[p] x) κ‖ = 1 := by
   simpa using norm_apply_eq_one_of_compactSpace κ x
 
 variable (K) in
-/-- **Weights separate integral measures**: an integral measure on `ℤ_pˣ` is determined by its
-integrals against the `K`-valued weights. The power weights `x ↦ x ^ k` already suffice. -/
+/-- *Weights separate integral measures*: an integral measure on $`\mathbb{Z}_p^x` is determined by
+its integrals against the {lean}`K`-valued weights. The power weights $`x \mapsto x^k` already
+suffice. -/
 theorem measureFun_injective : Function.Injective (measureFun (p := p) K) := fun ν ν' h ↦
   extendCoefficients_injective _ (norm_padicIntAlgebraMap_le_one norm_one.le)
     padicIntAlgebraMap_injective <| measurePairing_injective K <| by
@@ -215,9 +231,9 @@ theorem norm_measureFun_le_one (ν : D(ℤ_[p]ˣ, ℤ_[p])) (κ : WeightSpace p 
 
 end Norm
 
-/-! The measure function is additive on sums and multiplicative on convolutions of Dirac
-measures, and `δ_a - δ_b` vanishes at the trivial weight but not at the weight `x ↦ x`. Over
-`ℂ_p` the weights separate bounded measures at every prime. -/
+/-! The measure function is additive on sums and multiplicative on convolutions of Dirac measures,
+and $`\delta_a - \delta_b` vanishes at the trivial weight but not at the weight $`x \mapsto x`. Over
+$`\mathbb{C}_p` the weights separate bounded measures at every prime. -/
 
 section Examples
 

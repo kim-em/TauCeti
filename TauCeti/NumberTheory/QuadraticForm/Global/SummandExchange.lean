@@ -8,48 +8,53 @@ module
 public import TauCeti.NumberTheory.QuadraticForm.Global.Classification
 public import TauCeti.NumberTheory.QuadraticForm.Global.Operations
 import TauCeti.LinearAlgebra.QuadraticForm.Witt.Cancellation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchanging orthogonal summands at a place
 
-Let `P`, `P'` and `W` be regular quadratic forms over a number field `K`, where `P` and `P'` have
-the same rank and the same discriminant at a finite place `v`. At `v` there are at most two
-isometry classes with a given rank and discriminant, distinguished by the local Hasse invariant.
-So if `P_v ≄ P'_v`, and `U` is a regular form over `K_v` with the rank and discriminant of `W_v`
-but `W_v ≄ U`, the Hasse invariants change twice and
+Let $`P`, $`P'` and $`W` be regular quadratic forms over a number field $`K`, where $`P` and $`P'`
+have the same rank and the same discriminant at a finite place $`v`. At $`v` there are at most two
+isometry classes with a given rank and discriminant, distinguished by the local Hasse invariant. So
+if $`P_v \not\cong P'_v`, and $`U` is a regular form over $`K_v` with the rank and discriminant of
+$`W_v` but $`W_v \not\cong U`, the Hasse invariants change twice and
 
-```text
+```
 (P ⊥ W)_v ≅ P'_v ⊥ U.
 ```
 
-In particular `P'_v` is represented by `(P ⊥ W)_v`, with orthogonal complement `U`.
+In particular $`P'_v` is represented by $`(P \bot W)_v`, with orthogonal complement $`U`.
 
-Now let `V` be a regular form with `P' ⊥ V ≅ P ⊥ W` over `K`. Witt cancellation identifies the
-localizations of `V`:
+Now let $`V` be a regular form with $`P' \bot V \cong P \bot W` over $`K`. Witt cancellation
+identifies the localizations of $`V`:
 
-* where `P` and `P'` are isometric, at a finite or a real place, `V` is isometric to `W`;
-* at a finite place `v` where `P_v ≄ P'_v`, `V_v` is isometric to every regular form `U` of the
-  rank and discriminant of `W_v` with `W_v ≄ U`.
+* where $`P` and $`P'` are isometric, at a finite or a real place, $`V` is isometric to $`W`;
+* at a finite place $`v` where $`P_v \not\cong P'_v`, $`V_v` is isometric to every regular form $`U`
+  of the rank and discriminant of $`W_v` with $`W_v \not\cong U`.
 
 This is the local half of O'Meara's construction of a global form with prescribed localizations.
-There `W` matches the prescribed local forms `U_v` except at a finite set `R` of finite places, and
-the correction planes `P = ⟨1, -β⟩` and `P' = ⟨α, -αβ⟩` are chosen to be nonisometric exactly at the
-places of `R`. A global representation of `P'` by `P ⊥ W` then has an orthogonal complement `V`
-with `V_v ≅ U_v` at every place.
+There $`W` matches the prescribed local forms $`U_v` except at a finite set $`R` of finite places,
+and the correction planes $`P = \langle1, -\beta\rangle` and
+$`P' = \langle\alpha, -\alpha\beta\rangle` are chosen to be nonisometric exactly at the places of
+$`R`. A global representation of $`P'` by $`P \bot W` then has an orthogonal complement $`V` with
+$`V_v \cong U_v` at every place.
 
 ## Main results
 
-* `QuadraticForm.atFinitePlace_prod_equivalent_prod_of_not_equivalent`: the local exchange
-  `(P ⊥ W)_v ≅ P'_v ⊥ U`.
-* `QuadraticForm.atFinitePlace_equivalent_of_prod_equivalent_prod_of_equivalent`,
-  `QuadraticForm.atRealPlace_equivalent_of_prod_equivalent_prod_of_equivalent`: if
-  `P' ⊥ V ≅ P ⊥ W` and `P` and `P'` are isometric at a place, so are `V` and `W`.
-* `QuadraticForm.atFinitePlace_equivalent_of_prod_equivalent_prod_of_not_equivalent`: if
-  `P' ⊥ V ≅ P ⊥ W` and `P_v ≄ P'_v`, then `V_v ≅ U` for every `U` as above.
+* {forward}`QuadraticForm.atFinitePlace_prod_equivalent_prod_of_not_equivalent`: the local exchange
+  $`(P \bot W)_v \cong P'_v \bot U`.
+* {forward}`QuadraticForm.atFinitePlace_equivalent_of_prod_equivalent_prod_of_equivalent`,
+  {forward}`QuadraticForm.atRealPlace_equivalent_of_prod_equivalent_prod_of_equivalent`: if
+  $`P' \bot V \cong P \bot W` and $`P` and $`P'` are isometric at a place, so are $`V` and $`W`.
+* {forward}`QuadraticForm.atFinitePlace_equivalent_of_prod_equivalent_prod_of_not_equivalent`: if
+  $`P' \bot V \cong P \bot W` and $`P_v \not\cong P'_v`, then $`V_v \cong U` for every $`U` as
+  above.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 63:20 and 72:1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 63:20 and 72:1.
 -/
 
 public section
@@ -66,9 +71,10 @@ variable {V₁ V₂ V₃ V₄ : Type*} [AddCommGroup V₁] [Module K V₁] [AddC
 variable {P : _root_.QuadraticForm K V₁} {P' : _root_.QuadraticForm K V₂}
   {W : _root_.QuadraticForm K V₃} {V : _root_.QuadraticForm K V₄}
 
-/-- **Exchanging summands at a finite place.** Suppose `P` and `P'` have the same rank and the same
-discriminant at `v` but `P_v ≄ P'_v`, and `U` is a regular form over `K_v` with the rank and
-discriminant of `W_v` but `W_v ≄ U`. Then `(P ⊥ W)_v ≅ P'_v ⊥ U`. -/
+/-- *Exchanging summands at a finite place.* Suppose {lean}`P` and {lean}`P'` have the same rank and
+the same discriminant at {lean}`v` but $`P_v \not\cong P'_v`, and {lean}`U` is a regular form over
+$`K_v` with the rank and discriminant of $`W_v` but $`W_v \not\cong U`. Then
+$`(P \bot W)_v \cong P'_v \bot U`. -/
 theorem atFinitePlace_prod_equivalent_prod_of_not_equivalent [NumberField K]
     [FiniteDimensional K V₁] [FiniteDimensional K V₂] [FiniteDimensional K V₃]
     (hP : P.Nondegenerate) (hP' : P'.Nondegenerate) (hW : W.Nondegenerate)
@@ -103,7 +109,8 @@ theorem atFinitePlace_prod_equivalent_prod_of_not_equivalent [NumberField K]
       ((P.atFinitePlace v).prod (W.atFinitePlace v)) := ⟨atFinitePlaceProd P W v⟩
   exact hprod.trans key
 
-/-- If `P' ⊥ V ≅ P ⊥ W` over `K` and `P_v ≅ P'_v` at a finite place `v`, then `V_v ≅ W_v`. -/
+/-- If $`P' \bot V \cong P \bot W` over {lean}`K` and $`P_v \cong P'_v` at a finite place {lean}`v`,
+then $`V_v \cong W_v`. -/
 theorem atFinitePlace_equivalent_of_prod_equivalent_prod_of_equivalent [NumberField K]
     [FiniteDimensional K V₂] (hP' : P'.Nondegenerate) (h : (P'.prod V).Equivalent (P.prod W))
     {v : HeightOneSpectrum (𝓞 K)} (hPP' : (P.atFinitePlace v).Equivalent (P'.atFinitePlace v)) :
@@ -115,7 +122,8 @@ theorem atFinitePlace_equivalent_of_prod_equivalent_prod_of_equivalent [NumberFi
   exact equivalent_of_equivalent_prod (Nondegenerate.atFinitePlace hP' v)
     (h₁.trans ((h.atFinitePlace v).trans (h₂.trans (hPP'.prod (.refl _)))))
 
-/-- If `P' ⊥ V ≅ P ⊥ W` over `K` and `P_w ≅ P'_w` at a real place `w`, then `V_w ≅ W_w`. -/
+/-- If $`P' \bot V \cong P \bot W` over {lean}`K` and $`P_w \cong P'_w` at a real place {lean}`w`,
+then $`V_w \cong W_w`. -/
 theorem atRealPlace_equivalent_of_prod_equivalent_prod_of_equivalent [FiniteDimensional K V₂]
     (hP' : P'.Nondegenerate) (h : (P'.prod V).Equivalent (P.prod W))
     {w : {w : InfinitePlace K // w.IsReal}}
@@ -128,10 +136,10 @@ theorem atRealPlace_equivalent_of_prod_equivalent_prod_of_equivalent [FiniteDime
   exact equivalent_of_equivalent_prod (Nondegenerate.atRealPlace hP' w)
     (h₁.trans ((h.atRealPlace w).trans (h₂.trans (hPP'.prod (.refl _)))))
 
-/-- **The local complement after an exchange.** Suppose `P' ⊥ V ≅ P ⊥ W` over `K`, where `P` and
-`P'` have the same rank and the same discriminant at a finite place `v` but `P_v ≄ P'_v`. Then
-`V_v` is isometric to every regular form `U` over `K_v` with the rank and discriminant of `W_v`
-and `W_v ≄ U`. -/
+/-- *The local complement after an exchange.* Suppose $`P' \bot V \cong P \bot W` over {lean}`K`,
+where {lean}`P` and {lean}`P'` have the same rank and the same discriminant at a finite place
+{lean}`v` but $`P_v \not\cong P'_v`. Then $`V_v` is isometric to every regular form {lean}`U` over
+$`K_v` with the rank and discriminant of $`W_v` and $`W_v \not\cong U`. -/
 theorem atFinitePlace_equivalent_of_prod_equivalent_prod_of_not_equivalent [NumberField K]
     [FiniteDimensional K V₁] [FiniteDimensional K V₂] [FiniteDimensional K V₃]
     (hP : P.Nondegenerate) (hP' : P'.Nondegenerate) (hW : W.Nondegenerate)

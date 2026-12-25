@@ -8,30 +8,34 @@ module
 public import TauCeti.NumberTheory.Padics.Basic
 import Mathlib.Analysis.Normed.Ring.Ultra
 import TauCeti.NumberTheory.Padics.Factorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm bounds for Weyl normal-ordering coefficients
 
-For the relation `∂x = x∂ + c` with central `c`, the normal ordering of `∂^m x^n`
-has a term `x^(n - k) ∂^(m - k)` with coefficient `(m.choose k) (n.choose k) k! c^k`
-for each `k ≤ min m n`. The binomial factors are integral, so growth is controlled by
-the factorial and the scale `c`.
+For the relation $`\partial x = x\partial + c` with central $`c`, the normal ordering of
+$`\partial^m x^n` has a term $`x^{n - k} \partial^{m - k}` with coefficient
+$`\binom{m}{k} \binom{n}{k} k! \, c^k` for each $`k \le \min m n`. The binomial factors are
+integral, so growth is controlled by the factorial and the scale $`c`.
 
-`TauCeti.norm_choose_mul_choose_mul_factorial_mul_pow_le` bounds these coefficients linearly in
-`k` in a seminormed `ℚ_[p]`-algebra with `‖1‖ = 1` when `‖c‖^(p - 1) ≤ p`. It uses
-`Padic.norm_factorial_le_rpow_log_add_one_sub_div` and `norm_mul_le_of_le`. The linear bound lets
-exponential decay absorb the normal-ordering coefficients in products of overconvergent series.
+{forward}`TauCeti.norm_choose_mul_choose_mul_factorial_mul_pow_le` bounds these coefficients
+linearly in $`k` in a seminormed $`\mathbb{Q}_p`-algebra with $`\|1\| = 1` when
+$`\|c\|^{p - 1} \le p`. It uses {name}`Padic.norm_factorial_le_rpow_log_add_one_sub_div` and
+{name}`norm_mul_le_of_le`. The linear bound lets exponential decay absorb the normal-ordering
+coefficients in products of overconvergent series.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- In a seminormed `ℚ_[p]`-algebra with `‖1‖ = 1`, the Weyl normal-ordering coefficient
-`(m.choose k) (n.choose k) k! c^k` has norm at most `p * (k + 1)` if `‖c‖^(p - 1) ≤ p`.
-In particular this scale condition holds for `c = π⁻¹` in a normed field extension of `ℚ_[p]`
-with `π^(p - 1) = -p`.
-See Kedlaya, *Fourier transforms and p-adic 'Weil II'*, Proposition 4.1.3. -/
+/-- In a seminormed $`\mathbb{Q}_p`-algebra with $`\|1\| = 1`, the Weyl normal-ordering coefficient
+$`\binom{m}{k} \binom{n}{k} k! \, c^k` has norm at most $`p \cdot (k + 1)` if
+$`\|c\|^{p - 1} \le p`. In particular this scale condition holds for $`c = \pi^{-1}` in a normed
+field extension of $`\mathbb{Q}_p` with $`\pi^{p - 1} = -p`. See Kedlaya, _Fourier transforms and
+p-adic 'Weil II'_, Proposition 4.1.3. -/
 theorem norm_choose_mul_choose_mul_factorial_mul_pow_le {p : ℕ} [Fact p.Prime] {K : Type*}
     [SeminormedRing K] [NormOneClass K] [NormedAlgebra ℚ_[p] K]
     {c : K} (hc : ‖c‖ ^ (p - 1) ≤ (p : ℝ)) (m n k : ℕ) :

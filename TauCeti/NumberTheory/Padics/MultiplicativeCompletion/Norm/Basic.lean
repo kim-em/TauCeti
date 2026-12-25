@@ -11,16 +11,18 @@ public import TauCeti.RingTheory.Norm.Units
 public import Mathlib.RepresentationTheory.Coinvariants
 import Mathlib.RingTheory.Norm.Basic
 
+set_option doc.verso true
+
 /-!
 # Norms on completed multiplicative modules
 
-For a finite extension `L/K`, the field norm induces a `ℤ_p`-linear map `A(L) → A(K)` on
-the inverse limits of the `p`-power class groups. Its value on the canonical class of a unit
-is the canonical class of its norm.
+For a finite extension $`L/K`, the field norm induces a $`\mathbb{Z}_p`-linear map $`A(L) \to A(K)`
+on the inverse limits of the $`p`-power class groups. Its value on the canonical class of a unit is
+the canonical class of its norm.
 
-The completed norm is invariant under every `K`-automorphism of `L`, including on elements
-of `A(L)` that do not come from individual units. It therefore factors through Mathlib's
-coinvariants of the representation `padicCompletionUnitsRepresentation p L K`. This is the
+The completed norm is invariant under every $`K`-automorphism of $`L`, including on elements of
+$`A(L)` that do not come from individual units. It therefore factors through Mathlib's coinvariants
+of the representation $`\operatorname{padicCompletionUnitsRepresentation}(p, L, K)`. This is the
 norm map whose cokernel enters the reciprocity description of a finite Galois layer.
 
 The construction uses the algebraic inverse-limit carrier; it requires neither a topology
@@ -28,7 +30,7 @@ on the fields nor a Galois hypothesis.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., VII §4,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., VII §4,
   especially (7.4.4).
 -/
 
@@ -43,7 +45,7 @@ variable (p : ℕ) [Fact p.Prime] (K L : Type*) [Field K] [Field L] [Algebra K L
 -- `powerSubgroup` has an unexposed body in the imported module, so its equality with the
 -- raw power-hom range cannot be used definitionally here. Transport `powerClassMap` along
 -- the public subgroup equality to obtain the completion's coordinate types.
-/-- The field norm on `p^m`-power classes for a finite extension `L/K`.
+/-- The field norm on $`p^m`-power classes for a finite extension $`L/K`.
 Finiteness excludes the constant-one norm on infinite extensions. -/
 def padicCompletionPowerClassNorm [_hfin : FiniteDimensional K L] (m : ℕ) :
     (Lˣ ⧸ (powMonoidHom (p ^ m) : Lˣ →* Lˣ).range) →*
@@ -87,8 +89,8 @@ private theorem padicCompletionUnitsNormHom_apply (x : ↑(padicCompletionUnits 
       padicCompletionPowerClassNorm p K L m (x.val m) := by
   simp only [padicCompletionUnitsNormHom, padicCompletionUnitsLift_apply]
 
-/-- The `ℤ_p`-linear norm `A(L) → A(K)` induced by the field norm at every finite level.
-Finiteness excludes the constant-one value of Mathlib's total norm on infinite extensions. -/
+/-- The $`\mathbb{Z}_p`-linear norm $`A(L) \to A(K)` induced by the field norm at every finite
+level. Finiteness excludes the constant-one value of Mathlib's total norm on infinite extensions. -/
 def padicCompletionUnitsNorm :
     Additive ↑(padicCompletionUnits p L) →ₗ[ℤ_[p]]
       Additive ↑(padicCompletionUnits p K) where
@@ -145,7 +147,7 @@ theorem padicCompletionUnitsOf_norm_algEquiv (σ : L ≃ₐ[K] L) (x : Lˣ) :
   congr 1
   exact Units.ext (by simp [Algebra.norm_eq_of_algEquiv σ])
 
-/-- The completed norm is invariant under the full `K`-automorphism action on `A(L)`. -/
+/-- The completed norm is invariant under the full {lean}`K`-automorphism action on $`A(L)`. -/
 @[simp]
 theorem padicCompletionUnitsNorm_aut (σ : L ≃ₐ[K] L)
     (x : ↑(padicCompletionUnits p L)) :
@@ -177,7 +179,7 @@ theorem padicCompletionUnitsNorm_smul
     conv_lhs => rw [← ofMul_toMul x, padicCompletionUnits_single_smul]
     simp
 
-/-- The completed norm descends to the coinvariants of the Galois representation on `A(L)`. -/
+/-- The completed norm descends to the coinvariants of the Galois representation on $`A(L)`. -/
 def padicCompletionUnitsCoinvariantsNorm :
     (padicCompletionUnitsRepresentation p L K).Coinvariants →ₗ[ℤ_[p]]
       Additive ↑(padicCompletionUnits p K) :=

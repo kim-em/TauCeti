@@ -11,30 +11,37 @@ public import TauCeti.NumberTheory.Quaternion.Order.Units
 import TauCeti.Algebra.Quaternion.Basic
 import Mathlib.Data.Rat.Floor
 import Mathlib.Tactic.Qify
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hurwitz order in `ℍ[R,-1,-1]`
+# The Hurwitz order in $`\mathbb{H}[R,-1,-1]`
 
-Writing a Hurwitz quaternion as `⟨A/2, B/2, C/2, D/2⟩` with integers `A, B, C, D`, the assignment
-`⟨A/2, B/2, C/2, D/2⟩ ↦ ⅟2 • ⟨A, B, C, D⟩` is a ring homomorphism `O_H →+* ℍ[R,-1,-1]` for every
-commutative ring `R` in which `2` is invertible: the doubled coordinates of a product are integer
-polynomials in the doubled coordinates of its factors. For `R = ZMod n` with `n` odd it is
-reduction modulo `n`. It carries the reduced norm of `O_H` to the norm form of `ℍ[R,-1,-1]`.
+Writing a Hurwitz quaternion as $`\langle A/2, B/2, C/2, D/2\rangle` with integers $`A, B, C, D`,
+the assignment $`\langle A/2, B/2, C/2, D/2\rangle \mapsto 2^{-1} \cdot \langle A, B, C, D\rangle` is a ring homomorphism
+from $`O_H` to $`\mathbb{H}[R,-1,-1]` for every commutative ring $`R` in which $`2` is invertible: the doubled
+coordinates of a product are integer polynomials in the doubled coordinates of its factors. For
+{forward_lean}`R = ZMod n` with $`n` odd it is reduction modulo $`n`. It carries the reduced norm of
+$`O_H` to the norm form of $`\mathbb{H}[R,-1,-1]`.
 
 ## Main definitions
 
-* `TauCeti.QuaternionAlgebra.hurwitzOrderHom R`: the ring homomorphism `O_H →+* ℍ[R,-1,-1]`,
-  for `R` a commutative ring with `2` invertible.
+* {forward}`TauCeti.QuaternionAlgebra.hurwitzOrderHom` $`R`: the ring homomorphism from $`O_H` to $`\mathbb{H}[R,-1,-1]`,
+  for $`R` a commutative ring with $`2` invertible.
 
 ## Main results
 
-* `TauCeti.QuaternionAlgebra.hurwitzOrderHom_apply`: `hurwitzOrderHom` in doubled coordinates.
-* `TauCeti.QuaternionAlgebra.normForm_hurwitzOrderHom`: `hurwitzOrderHom` carries the reduced norm
-  of `O_H` to the norm form of `ℍ[R,-1,-1]`.
+* {forward}`TauCeti.QuaternionAlgebra.hurwitzOrderHom_apply`:
+  {forward (full := TauCeti.QuaternionAlgebra.hurwitzOrderHom)}`hurwitzOrderHom` in doubled
+  coordinates.
+* {forward}`TauCeti.QuaternionAlgebra.normForm_hurwitzOrderHom`:
+  {forward (full := TauCeti.QuaternionAlgebra.hurwitzOrderHom)}`hurwitzOrderHom` carries the reduced
+  norm of $`O_H` to the norm form of $`\mathbb{H}[R,-1,-1]`.
 
 ## References
 
-* J. Voight, *Quaternion algebras*, Graduate Texts in Mathematics 288 (2021), Section 11.2.
+* J. Voight, _Quaternion algebras_, Graduate Texts in Mathematics 288 (2021), Section 11.2.
 -/
 
 public section
@@ -47,10 +54,10 @@ namespace TauCeti.QuaternionAlgebra
 
 variable (R : Type*) [CommRing R] [Invertible (2 : R)]
 
-/-- The ring homomorphism from the Hurwitz order to `ℍ[R,-1,-1]`, for a commutative ring `R` in
-which `2` is invertible: it sends `⟨A/2, B/2, C/2, D/2⟩` to `⅟2 • ⟨A, B, C, D⟩`
-(`TauCeti.QuaternionAlgebra.hurwitzOrderHom_apply`). For `R = ZMod n` with `n` odd it is reduction
-modulo `n`. -/
+/-- The ring homomorphism from the Hurwitz order to $`\mathbb{H}[R,-1,-1]`, for a commutative ring
+{lean}`R` in which $`2` is invertible: it sends $`\langle A/2, B/2, C/2, D/2\rangle` to
+$`2^{-1} \cdot \langle A, B, C, D\rangle` ({forward}`TauCeti.QuaternionAlgebra.hurwitzOrderHom_apply`). For
+{forward_lean}`R = ZMod n` with $`n` odd it is reduction modulo $`n`. -/
 noncomputable def hurwitzOrderHom : hurwitzOrder →+* ℍ[R,-1,-1] where
   toFun x := ⟨⅟2 * (⌊2 * (x : ℍ[ℚ,-1,-1]).re⌋ : R), ⅟2 * (⌊2 * (x : ℍ[ℚ,-1,-1]).imI⌋ : R),
     ⅟2 * (⌊2 * (x : ℍ[ℚ,-1,-1]).imJ⌋ : R), ⅟2 * (⌊2 * (x : ℍ[ℚ,-1,-1]).imK⌋ : R)⟩
@@ -96,15 +103,16 @@ noncomputable def hurwitzOrderHom : hurwitzOrder →+* ℍ[R,-1,-1] where
     ext <;> simp only [hx, hy, hxy, mul_div_cancel₀ _ (two_ne_zero (α := ℚ)), Int.floor_intCast] <;>
       simp <;> ring
 
-/-- `hurwitzOrderHom` in doubled coordinates: it sends `⟨A/2, B/2, C/2, D/2⟩` to
-`⟨⅟2 A, ⅟2 B, ⅟2 C, ⅟2 D⟩`. -/
+/-- {name}`hurwitzOrderHom` in doubled coordinates: it sends $`\langle A/2, B/2, C/2, D/2\rangle` to
+{lean}`(⟨⅟2 * A, ⅟2 * B, ⅟2 * C, ⅟2 * D⟩ : ℍ[R,-1,-1])`. -/
 theorem hurwitzOrderHom_apply {x : hurwitzOrder} {A B C D : ℤ}
     (hx : (x : ℍ[ℚ,-1,-1]) = ⟨A / 2, B / 2, C / 2, D / 2⟩) :
     hurwitzOrderHom R x = ⟨⅟2 * A, ⅟2 * B, ⅟2 * C, ⅟2 * D⟩ := by
   simp [hurwitzOrderHom, hx, mul_div_cancel₀]
 
-/-- **`hurwitzOrderHom` carries the reduced norm to the norm form:** the norm form of the image of
-`x ∈ O_H` in `ℍ[R,-1,-1]` is the image of the reduced norm `nrd x ∈ ℤ`. -/
+/-- *{name}`hurwitzOrderHom` carries the reduced norm to the norm form:* the norm form of the image
+of $`x \in O_H` in $`\mathbb{H}[R,-1,-1]` is the image of the reduced norm
+$`\operatorname{nrd}(x) \in \mathbb{Z}`. -/
 @[simp]
 theorem normForm_hurwitzOrderHom (x : hurwitzOrder) :
     normForm (-1 : R) 0 (-1) (hurwitzOrderHom R x) = isOrder_hurwitzOrder.reducedNorm x := by

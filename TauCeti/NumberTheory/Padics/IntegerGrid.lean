@@ -11,54 +11,61 @@ import Mathlib.Analysis.Normed.Algebra.Ultra
 import Mathlib.NumberTheory.Padics.MahlerBasis
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.RingTheory.PowerSeries.HasseDeriv.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolation on grids of p-adic integers
 
-In the `p`-adic method of linear forms in logarithms, an auxiliary function `f` analytic on a
-closed disc of radius `c ≥ 1` over a field `K ⊇ ℚ_p` vanishes to order `T` at the points of a grid
-of `p`-adic integers, typically rational integers. The Schwarz lemma for restricted series bounds
-`f` at every other `p`-adic integer `x` by the interpolation denominator `∏_{b} (x - b)`:
+In the $`p`-adic method of linear forms in logarithms, an auxiliary function $`f` analytic on a
+closed disc of radius $`c \ge 1` over a field $`K \supseteq \mathbb{Q}_p` vanishes to order $`T` at
+the points of a grid of $`p`-adic integers, typically rational integers. The Schwarz lemma for
+restricted series bounds $`f` at every other $`p`-adic integer $`x` by the interpolation denominator
+$`\prod_b (x - b)`:
 
-```text
+```
 ‖f(x)‖ ≤ ‖f‖_c * (‖∏_{b ∈ s} (x - b)‖ / c ^ #s) ^ T.
 ```
 
 This file makes the denominators explicit for the grids of the method.
 
-* For an arithmetic progression `a, a + d, …, a + (n - 1) d` with unit step `d`, rescaling by `d`
-  turns the denominator into a value `y (y - 1) ⋯ (y - n + 1)` of the descending Pochhammer
-  polynomial on `ℤ_p`, which Mathlib bounds by `‖n!‖` (`PadicInt.norm_ascPochhammer_le`). Hence
-  `‖∏_{j < n} (x - (a + j d))‖ ≤ ‖n!‖`, whatever the position of `x`.
-* For the integers `0 ≤ j < N` not divisible by an auxiliary integer `q` prime to `p`, the grid
-  contains the `q - 1` progressions `r + q m`, `1 ≤ r < q`, `m < ⌊N / q⌋`, each with unit step
-  `q`. Hence the denominator has norm at most `‖⌊N / q⌋!‖ ^ (q - 1)`.
+* For an arithmetic progression $`a, a + d, \ldots, a + (n - 1) d` with unit step $`d`, rescaling by
+  $`d` turns the denominator into a value $`y (y - 1) \cdots (y - n + 1)` of the descending
+  Pochhammer polynomial on $`\mathbb{Z}_p`, which Mathlib bounds by $`\|n!\|`
+  ({name}`PadicInt.norm_ascPochhammer_le`). Hence $`\|\prod_{j < n} (x - (a + j d))\| \le \|n!\|`,
+  whatever the position of $`x`.
+* For the integers $`0 \le j < N` not divisible by an auxiliary integer $`q` prime to $`p`, the grid
+  contains the $`q - 1` progressions $`r + q m`, $`1 \le r < q`, $`m < \lfloor N / q\rfloor`, each
+  with unit step $`q`. Hence the denominator has norm at most $`\|\lfloor N / q\rfloor!\|^{q - 1}`.
 
-The extrapolation steps of the method also need the Hasse derivatives of `f` at new points. Since
-`D⁽ᵏ⁾ f` vanishes to order `T - k` on the grid and `‖D⁽ᵏ⁾ f‖_c ≤ c⁻ᵏ ‖f‖_c`, each bound holds for
-`D⁽ᵏ⁾ f` with the exponent `T - k` and an extra factor `c⁻ᵏ`:
+The extrapolation steps of the method also need the Hasse derivatives of $`f` at new points. Since
+$`D^{(k)} f` vanishes to order $`T - k` on the grid and $`\|D^{(k)} f\|_c \le c^{-k} \|f\|_c`, each
+bound holds for $`D^{(k)} f` with the exponent $`T - k` and an extra factor $`c^{-k}`:
 
-```text
+```
 ‖(D⁽ᵏ⁾ f)(x)‖ ≤ c⁻ᵏ * ‖f‖_c * (‖∏_{b ∈ s} (x - b)‖ / c ^ #s) ^ (T - k).
 ```
 
 ## Main results
 
-* `PadicInt.norm_prod_range_sub_add_mul_le`: the factorial bound for a progression with unit step.
-* `PadicInt.norm_prod_filter_not_dvd_sub_le`: the bound for the integers not divisible by `q`.
-* `PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_norm_prod`: the Schwarz lemma on a grid
-  of `p`-adic integers, with the interpolation denominator.
-* `PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_norm_factorial`,
-  `PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_norm_factorial_pow`: its explicit
-  forms on a progression and on the integers not divisible by `q`.
-* `PowerSeries.IsRestricted.norm_evalAt_hasseDeriv_le_gaussNorm_mul_norm_prod`,
-  `PowerSeries.IsRestricted.norm_evalAt_hasseDeriv_le_gaussNorm_mul_norm_factorial`,
-  `PowerSeries.IsRestricted.norm_evalAt_hasseDeriv_le_gaussNorm_mul_norm_factorial_pow`: the same
-  three bounds for the Hasse derivatives `D⁽ᵏ⁾ f`.
+* {forward}`PadicInt.norm_prod_range_sub_add_mul_le`: the factorial bound for a progression with
+  unit step.
+* {forward}`PadicInt.norm_prod_filter_not_dvd_sub_le`: the bound for the integers not divisible by
+  $`q`.
+* {forward}`PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_norm_prod`: the Schwarz lemma on a
+  grid of $`p`-adic integers, with the interpolation denominator.
+* {forward}`PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_norm_factorial`,
+  {forward}`PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_norm_factorial_pow`: its explicit
+  forms on a progression and on the integers not divisible by $`q`.
+* {forward}`PowerSeries.IsRestricted.norm_evalAt_hasseDeriv_le_gaussNorm_mul_norm_prod`,
+  {forward}`PowerSeries.IsRestricted.norm_evalAt_hasseDeriv_le_gaussNorm_mul_norm_factorial`,
+  {forward}`PowerSeries.IsRestricted.norm_evalAt_hasseDeriv_le_gaussNorm_mul_norm_factorial_pow`:
+  the same three bounds for the Hasse derivatives $`D^{(k)} f`.
 
 ## References
 
-* K. Yu, *Linear forms in p-adic logarithms. II*, Compositio Math. 74 (1990), 15–113, §1.
+* K. Yu, _Linear forms in p-adic logarithms. II_, Compositio Math. 74 (1990), 15–113, §1.
 -/
 
 public section
@@ -69,9 +76,9 @@ namespace PadicInt
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- **Interpolation denominators on a progression.** For `p`-adic integers `x` and `a` and a unit
-step `d`, the product of the distances from `x` to the `n` points `a + j d`, `j < n`, has norm at
-most `‖n!‖`. -/
+/-- *Interpolation denominators on a progression.* For {lean}`p`-adic integers {lean}`x` and
+{lean}`a` and a unit step {lean}`d`, the product of the distances from {lean}`x` to the {lean}`n`
+points $`a + j d`, $`j < n`, has norm at most $`\|n!\|`. -/
 theorem norm_prod_range_sub_add_mul_le (x a : ℤ_[p]) {d : ℤ_[p]} (hd : IsUnit d) (n : ℕ) :
     ‖∏ j ∈ range n, (x - (a + j * d))‖ ≤ ‖(n.factorial : ℤ_[p])‖ := by
   obtain ⟨u, rfl⟩ := hd
@@ -89,9 +96,10 @@ theorem norm_prod_range_sub_add_mul_le (x a : ℤ_[p]) {d : ℤ_[p]} (hd : IsUni
     descPochhammer_eval_eq_ascPochhammer]
   exact norm_ascPochhammer_le n _
 
-/-- **Interpolation denominators on the integers not divisible by `q`.** Let `q` be prime to
-`p`. For a `p`-adic integer `x`, the product of the distances from `x` to the integers
-`0 ≤ j < N` not divisible by `q` has norm at most `‖⌊N / q⌋!‖ ^ (q - 1)`. -/
+/-- *Interpolation denominators on the integers not divisible by {lean}`q`.* Let {lean}`q` be prime
+to {lean}`p`. For a {lean}`p`-adic integer {lean}`x`, the product of the distances from {lean}`x` to
+the integers $`0 \le j < N` not divisible by {lean}`q` has norm at most
+$`\|\lfloor N / q\rfloor!\|^{q - 1}`. -/
 theorem norm_prod_filter_not_dvd_sub_le (x : ℤ_[p]) {q : ℕ} (hq : p.Coprime q) (N : ℕ) :
     ‖∏ j ∈ (range N).filter (¬q ∣ ·), (x - j)‖ ≤ ‖((N / q).factorial : ℤ_[p])‖ ^ (q - 1) := by
   have hq0 : q ≠ 0 := by
@@ -133,12 +141,13 @@ namespace PowerSeries
 variable {p : ℕ} [Fact p.Prime] {K : Type*} [NormedField K] [NormedAlgebra ℚ_[p] K]
   [CompleteSpace K] {c : ℝ} {f : PowerSeries K}
 
-/-- **The Schwarz lemma on a grid of `p`-adic integers.** Let `K` be a complete normed field
-extension of `ℚ_p` and `f` a power series over `K` restricted at a radius `c ≥ 1`. If the Hasse
-derivatives `(D⁽ᵗ⁾ f)(b)` vanish for `t < T` at every point `b` of a finite set `s` of `p`-adic
-integers, then at every `p`-adic integer `x`
+/-- *The Schwarz lemma on a grid of {lean}`p`-adic integers.* Let {lean}`K` be a complete normed
+field extension of $`\mathbb{Q}_p` and {lean}`f` a power series over {lean}`K` restricted at a
+radius $`c \ge 1`. If the Hasse derivatives $`(D^{(t)} f)(b)` vanish for $`t < T` at every point
+$`b` of a finite set {lean}`s` of {lean}`p`-adic integers, then at every {lean}`p`-adic integer
+{lean}`x`
 
-```text
+```
 ‖f(x)‖ ≤ ‖f‖_c * (‖∏_{b ∈ s} (x - b)‖ / c ^ #s) ^ T.
 ``` -/
 theorem IsRestricted.norm_evalAt_le_gaussNorm_mul_norm_prod (hf : f.IsRestricted c)
@@ -164,12 +173,13 @@ theorem IsRestricted.norm_evalAt_le_gaussNorm_mul_norm_prod (hf : f.IsRestricted
   simp only [Algebra.algebraMap_self, RingHom.id_apply, hdist]
   rw [prod_pow, prod_div_distrib, prod_const, ← norm_prod]
 
-/-- **The Schwarz lemma on a progression of `p`-adic integers.** Let `K` be a complete normed field
-extension of `ℚ_p` and `f` a power series over `K` restricted at a radius `c ≥ 1`. If the Hasse
-derivatives `(D⁽ᵗ⁾ f)(a + j d)` vanish for `t < T` and `j < n`, where `d` is a unit of `ℤ_p`, then
-at every `p`-adic integer `x`
+/-- *The Schwarz lemma on a progression of {lean}`p`-adic integers.* Let {lean}`K` be a complete
+normed field extension of $`\mathbb{Q}_p` and {lean}`f` a power series over {lean}`K` restricted at
+a radius $`c \ge 1`. If the Hasse derivatives $`(D^{(t)} f)(a + j d)` vanish for $`t < T` and
+$`j < n`, where {lean}`d` is a unit of $`\mathbb{Z}_p`, then at every {lean}`p`-adic integer
+{lean}`x`
 
-```text
+```
 ‖f(x)‖ ≤ ‖f‖_c * (‖n!‖ / c ^ n) ^ T.
 ``` -/
 theorem IsRestricted.norm_evalAt_le_gaussNorm_mul_norm_factorial (hf : f.IsRestricted c)
@@ -190,12 +200,13 @@ theorem IsRestricted.norm_evalAt_le_gaussNorm_mul_norm_factorial (hf : f.IsRestr
   gcongr
   exact PadicInt.norm_prod_range_sub_add_mul_le x a hd n
 
-/-- **The Schwarz lemma on the integers not divisible by `q`.** Let `K` be a complete normed field
-extension of `ℚ_p`, `f` a power series over `K` restricted at a radius `c ≥ 1`, and `q` an integer
-prime to `p`. If the Hasse derivatives `(D⁽ᵗ⁾ f)(j)` vanish for `t < T` at every integer
-`0 ≤ j < N` not divisible by `q`, a grid of `S` points, then at every `p`-adic integer `x`
+/-- *The Schwarz lemma on the integers not divisible by {lean}`q`.* Let {lean}`K` be a complete
+normed field extension of $`\mathbb{Q}_p`, {lean}`f` a power series over {lean}`K` restricted at a
+radius $`c \ge 1`, and {lean}`q` an integer prime to {lean}`p`. If the Hasse derivatives
+$`(D^{(t)} f)(j)` vanish for $`t < T` at every integer $`0 \le j < N` not divisible by {lean}`q`, a
+grid of $`S` points, then at every {lean}`p`-adic integer {lean}`x`
 
-```text
+```
 ‖f(x)‖ ≤ ‖f‖_c * (‖⌊N / q⌋!‖ ^ (q - 1) / c ^ S) ^ T.
 ``` -/
 theorem IsRestricted.norm_evalAt_le_gaussNorm_mul_norm_factorial_pow (hf : f.IsRestricted c)
@@ -218,12 +229,13 @@ theorem IsRestricted.norm_evalAt_le_gaussNorm_mul_norm_factorial_pow (hf : f.IsR
   gcongr
   exact PadicInt.norm_prod_filter_not_dvd_sub_le x hq N
 
-/-- **The Schwarz lemma for Hasse derivatives on a grid of `p`-adic integers.** Let `K` be a
-complete normed field extension of `ℚ_p` and `f` a power series over `K` restricted at a radius
-`c ≥ 1`. If the Hasse derivatives `(D⁽ᵗ⁾ f)(b)` vanish for `t < T` at every point `b` of a finite
-set `s` of `p`-adic integers, then for every `k` and every `p`-adic integer `x`
+/-- *The Schwarz lemma for Hasse derivatives on a grid of {lean}`p`-adic integers.* Let {lean}`K` be
+a complete normed field extension of $`\mathbb{Q}_p` and {lean}`f` a power series over {lean}`K`
+restricted at a radius $`c \ge 1`. If the Hasse derivatives $`(D^{(t)} f)(b)` vanish for $`t < T` at
+every point $`b` of a finite set {lean}`s` of {lean}`p`-adic integers, then for every {lean}`k` and
+every {lean}`p`-adic integer {lean}`x`
 
-```text
+```
 ‖(D⁽ᵏ⁾ f)(x)‖ ≤ c⁻ᵏ * ‖f‖_c * (‖∏_{b ∈ s} (x - b)‖ / c ^ #s) ^ (T - k).
 ``` -/
 theorem IsRestricted.norm_evalAt_hasseDeriv_le_gaussNorm_mul_norm_prod (hf : f.IsRestricted c)
@@ -243,12 +255,13 @@ theorem IsRestricted.norm_evalAt_hasseDeriv_le_gaussNorm_mul_norm_prod (hf : f.I
   exact h.trans <| mul_le_mul_of_nonneg_right hk <|
     pow_nonneg (div_nonneg (norm_nonneg _) (pow_nonneg (zero_le_one.trans hc) _)) _
 
-/-- **The Schwarz lemma for Hasse derivatives on a progression of `p`-adic integers.** Let `K` be
-a complete normed field extension of `ℚ_p` and `f` a power series over `K` restricted at a radius
-`c ≥ 1`. If the Hasse derivatives `(D⁽ᵗ⁾ f)(a + j d)` vanish for `t < T` and `j < n`, where `d` is
-a unit of `ℤ_p`, then for every `k` and every `p`-adic integer `x`
+/-- *The Schwarz lemma for Hasse derivatives on a progression of {lean}`p`-adic integers.* Let
+{lean}`K` be a complete normed field extension of $`\mathbb{Q}_p` and {lean}`f` a power series over
+{lean}`K` restricted at a radius $`c \ge 1`. If the Hasse derivatives $`(D^{(t)} f)(a + j d)` vanish
+for $`t < T` and $`j < n`, where {lean}`d` is a unit of $`\mathbb{Z}_p`, then for every {lean}`k`
+and every {lean}`p`-adic integer {lean}`x`
 
-```text
+```
 ‖(D⁽ᵏ⁾ f)(x)‖ ≤ c⁻ᵏ * ‖f‖_c * (‖n!‖ / c ^ n) ^ (T - k).
 ``` -/
 theorem IsRestricted.norm_evalAt_hasseDeriv_le_gaussNorm_mul_norm_factorial
@@ -269,13 +282,14 @@ theorem IsRestricted.norm_evalAt_hasseDeriv_le_gaussNorm_mul_norm_factorial
   exact h.trans <| mul_le_mul_of_nonneg_right hk <|
     pow_nonneg (div_nonneg (norm_nonneg _) (pow_nonneg (zero_le_one.trans hc) _)) _
 
-/-- **The Schwarz lemma for Hasse derivatives on the integers not divisible by `q`.** Let `K` be a
-complete normed field extension of `ℚ_p`, `f` a power series over `K` restricted at a radius
-`c ≥ 1`, and `q` an integer prime to `p`. If the Hasse derivatives `(D⁽ᵗ⁾ f)(j)` vanish for `t < T`
-at every integer `0 ≤ j < N` not divisible by `q`, a grid of `S` points, then for every `k` and
-every `p`-adic integer `x`
+/-- *The Schwarz lemma for Hasse derivatives on the integers not divisible by {lean}`q`.* Let
+{lean}`K` be a complete normed field extension of $`\mathbb{Q}_p`, {lean}`f` a power series over
+{lean}`K` restricted at a radius $`c \ge 1`, and {lean}`q` an integer prime to {lean}`p`. If the
+Hasse derivatives $`(D^{(t)} f)(j)` vanish for $`t < T` at every integer $`0 \le j < N` not
+divisible by {lean}`q`, a grid of $`S` points, then for every {lean}`k` and every {lean}`p`-adic
+integer {lean}`x`
 
-```text
+```
 ‖(D⁽ᵏ⁾ f)(x)‖ ≤ c⁻ᵏ * ‖f‖_c * (‖⌊N / q⌋!‖ ^ (q - 1) / c ^ S) ^ (T - k).
 ``` -/
 theorem IsRestricted.norm_evalAt_hasseDeriv_le_gaussNorm_mul_norm_factorial_pow

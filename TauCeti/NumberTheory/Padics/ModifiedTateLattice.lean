@@ -13,61 +13,71 @@ import Mathlib.Data.Nat.Prime.Factorial
 import Mathlib.RingTheory.Ideal.Colon
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.RingTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordinary and modified Tate lattices
 
-Fix a prime `p` and a weight `r ≥ 0`, and write `a = ⌊r / (p - 1)⌋`. In the Fontaine–Messing
-fundamental exact sequence of `p`-adic period rings, the kernel of `1 - φ / p ^ r` on `F^r A_cris`
-is not the Tate lattice `ℤ_p(r) = ℤ_p t ^ r` itself but the larger *modified Tate lattice*
-`(p ^ a a!)⁻¹ ℤ_p(r)`. Colmez and Nizioł instead record the lattice `p ^ (-a) ℤ_p(r)`. The
-syntomic period maps of Ertl and Nizioł in weight `r` take values in the modified lattice, so
-comparing error exponents between these sources requires comparing the two lattices.
+Fix a prime $`p` and a weight $`r \ge 0`, and write $`a = \lfloor r / (p - 1)\rfloor`. In the
+Fontaine–Messing fundamental exact sequence of $`p`-adic period rings, the kernel of
+$`1 - \varphi / p^r` on $`F^r A_{\mathrm{cris}}` is not the Tate lattice
+$`\mathbb{Z}_p(r) = \mathbb{Z}_p t^r` itself but the larger _modified Tate lattice_
+$`(p^a a!)^{-1} \mathbb{Z}_p(r)`. Colmez and Nizioł instead record the lattice
+$`p^{-a} \mathbb{Z}_p(r)`. The syntomic period maps of Ertl and Nizioł in weight $`r` take values in
+the modified lattice, so comparing error exponents between these sources requires comparing the two
+lattices.
 
-All of these lattices are scalar multiples of one rank-one `ℚ_p`-line, so after choosing a generator
-`t ^ r` of `ℤ_p(r)` they are realized as `ℤ_p`-submodules of `ℚ_p`:
+All of these lattices are scalar multiples of one rank-one $`\mathbb{Q}_p`-line, so after choosing a
+generator $`t^r` of $`\mathbb{Z}_p(r)` they are realized as $`\mathbb{Z}_p`-submodules of
+$`\mathbb{Q}_p`:
 
-* `TauCeti.invPowLattice p a = p ^ (-a) ℤ_p`, for every exponent `a`;
-* `TauCeti.modifiedTateLattice p r = (p ^ a a!)⁻¹ ℤ_p`, spanned by
-  `TauCeti.modifiedTateGenerator p r`.
+* $`\operatorname{invPowLattice}(p, a) = p^{-a} \mathbb{Z}_p`, for every exponent $`a`;
+* $`\operatorname{modifiedTateLattice}(p, r) = (p^a a!)^{-1} \mathbb{Z}_p`, spanned by
+  {forward}`TauCeti.modifiedTateGenerator` $`p` $`r`.
 
-Their reductions modulo `p ^ n` are the quotients `L ⧸ p ^ n L`, written `QuotSMulTop (p ^ n) L`,
-not subgroups of `ℤ/p ^ n` obtained by dividing elements.
+Their reductions modulo $`p^n` are the quotients $`L / p^n L`, written {name}`QuotSMulTop` $`(p^n)`
+$`L`, not subgroups of $`\mathbb{Z}/p^n` obtained by dividing elements.
 
 ## Main results
 
-* `TauCeti.mem_invPowLattice_iff`: `x ∈ p ^ (-a) ℤ_p` exactly when `‖x‖ ≤ p ^ a`.
-* `TauCeti.invPowLattice_le_invPowLattice_iff`, `TauCeti.invPowLattice_mul_invPowLattice`:
-  these lattices are ordered by their exponents and multiply by adding exponents. In particular
-  the floor exponents `⌊r / (p - 1)⌋` are superadditive, so the lattices `p ^ (-⌊r / (p - 1)⌋) ℤ_p`
-  are closed under products of weights (`TauCeti.invPowLattice_div_mul_invPowLattice_div_le`).
-* `TauCeti.pow_sub_mem_annihilator_range_inclusion`: for `a ≤ b`, the inclusion
-  `p ^ (-a) ℤ_p ⊆ p ^ (-b) ℤ_p` has cokernel killed by `p ^ (b - a)`; so do the kernel and cokernel
-  of its reduction modulo `p ^ n`, by `QuotSMulTop.mem_annihilator_ker_map`.
-* `TauCeti.injective_quotSMulTop_map_inclusion_iff`: that reduction modulo `p ^ n`, `n ≥ 1`, is
-  injective only when the two lattices coincide.
-* `TauCeti.modifiedTateLattice_eq_invPowLattice`: the modified lattice is
-  `p ^ (-(a + v_p(a!))) ℤ_p`. Hence it contains `p ^ (-a) ℤ_p` with cokernel killed by
-  `p ^ v_p(a!)` (`TauCeti.pow_multiplicity_factorial_mem_annihilator_range_inclusion`), with
-  equality exactly when `a < p`, i.e. when `a!` is a `p`-adic unit
-  (`TauCeti.modifiedTateLattice_eq_invPowLattice_iff`), and it is `ℤ_p` exactly in the weights
-  `r < p - 1` (`TauCeti.modifiedTateLattice_eq_one_iff`).
-* `TauCeti.factorial_smul_modifiedTateGenerator`,
-  `TauCeti.pow_mul_factorial_smul_modifiedTateGenerator`: in the coordinate of the modified
-  generator, the generator `p ^ (-a)` has coordinate `a!` and the ordinary generator `1` has
-  coordinate `p ^ a a!`.
-* `TauCeti.modifiedTateLattice_mul_modifiedTateLattice_le`: multiplication of Tate lines restricts
-  to the modified lattices, `L(r) L(s) ⊆ L(r + s)`.
+* {forward}`TauCeti.mem_invPowLattice_iff`: $`x \in p^{-a} \mathbb{Z}_p` exactly when
+  $`\|x\| \le p^a`.
+* {forward}`TauCeti.invPowLattice_le_invPowLattice_iff`,
+  {forward}`TauCeti.invPowLattice_mul_invPowLattice`: these lattices are ordered by their exponents
+  and multiply by adding exponents. In particular the floor exponents $`\lfloor r / (p - 1)\rfloor`
+  are superadditive, so the lattices $`p^{-\lfloor r / (p - 1)\rfloor} \mathbb{Z}_p` are closed
+  under products of weights ({forward}`TauCeti.invPowLattice_div_mul_invPowLattice_div_le`).
+* {forward}`TauCeti.pow_sub_mem_annihilator_range_inclusion`: for $`a \le b`, the inclusion
+  $`p^{-a} \mathbb{Z}_p \subseteq p^{-b} \mathbb{Z}_p` has cokernel killed by $`p^{b - a}`; so do
+  the kernel and cokernel of its reduction modulo $`p^n`, by
+  {name}`QuotSMulTop.mem_annihilator_ker_map`.
+* {forward}`TauCeti.injective_quotSMulTop_map_inclusion_iff`: that reduction modulo $`p^n`,
+  $`n \ge 1`, is injective only when the two lattices coincide.
+* {forward}`TauCeti.modifiedTateLattice_eq_invPowLattice`: the modified lattice is
+  $`p^{-(a + v_p(a!))} \mathbb{Z}_p`. Hence it contains $`p^{-a} \mathbb{Z}_p` with cokernel killed
+  by $`p^v_p(a!)` ({forward}`TauCeti.pow_multiplicity_factorial_mem_annihilator_range_inclusion`),
+  with equality exactly when $`a < p`, i.e. when $`a!` is a $`p`-adic unit
+  ({forward}`TauCeti.modifiedTateLattice_eq_invPowLattice_iff`), and it is $`\mathbb{Z}_p` exactly
+  in the weights $`r < p - 1` ({forward}`TauCeti.modifiedTateLattice_eq_one_iff`).
+* {forward}`TauCeti.factorial_smul_modifiedTateGenerator`,
+  {forward}`TauCeti.pow_mul_factorial_smul_modifiedTateGenerator`: in the coordinate of the modified
+  generator, the generator $`p^{-a}` has coordinate $`a!` and the ordinary generator $`1` has
+  coordinate $`p^a a!`.
+* {forward}`TauCeti.modifiedTateLattice_mul_modifiedTateLattice_le`: multiplication of Tate lines
+  restricts to the modified lattices, $`L(r) L(s) \subseteq L(r + s)`.
 
-For example, at `p = 2` and `r = 2` the modified lattice `(1/8) ℤ_2` strictly contains
-`(1/4) ℤ_2`, and the reduction modulo `2` of the inclusion is zero although both quotients are
-`𝔽_2`; at `p = 3` and `r = 4` both lattices are `(1/9) ℤ_3`, because `2` is a `3`-adic unit.
+For example, at $`p = 2` and $`r = 2` the modified lattice $`(1/8) \mathbb{Z}_2` strictly contains
+$`(1/4) \mathbb{Z}_2`, and the reduction modulo $`2` of the inclusion is zero although both
+quotients are $`\mathbb{F}_2`; at $`p = 3` and $`r = 4` both lattices are $`(1/9) \mathbb{Z}_3`,
+because $`2` is a $`3`-adic unit.
 
 ## References
 
-* V. Ertl and W. Nizioł, *Syntomic cohomology and p-adic motivic cohomology*,
+* V. Ertl and W. Nizioł, _Syntomic cohomology and p-adic motivic cohomology_,
   Algebraic Geometry 6 (2019), §2.2.
-* P. Colmez and W. Nizioł, *Syntomic complexes and p-adic nearby cycles*, Invent. Math. 208
+* P. Colmez and W. Nizioł, _Syntomic complexes and p-adic nearby cycles_, Invent. Math. 208
   (2017), §§1.1.1, 2.4.3.
 * J. Nekovář and W. Nizioł, *Syntomic cohomology and p-adic regulators for varieties over p-adic
   fields*, Algebra Number Theory 10 (2016), §4.1.
@@ -84,19 +94,22 @@ noncomputable section
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- The lattice `p ^ (-a) ℤ_p` in `ℚ_p`. At the floor exponent `a = ⌊r / (p - 1)⌋` it is the
-coordinate form of Colmez–Nizioł's lattice `p ^ (-a) ℤ_p(r)`. -/
+/-- The lattice $`p^{-a} \mathbb{Z}_p` in $`\mathbb{Q}_p`. At the floor exponent
+$`a = \lfloor r / (p - 1)\rfloor` it is the coordinate form of Colmez–Nizioł's lattice
+$`p^{-a} \mathbb{Z}_p(r)`. -/
 def invPowLattice (a : ℕ) : Submodule ℤ_[p] ℚ_[p] :=
   ℤ_[p] ∙ ((p : ℚ_[p]) ^ a)⁻¹
 
-/-- The generator `(p ^ a a!)⁻¹`, with `a = ⌊r / (p - 1)⌋`, of the modified Tate lattice of
-weight `r`, in the coordinate in which the ordinary Tate lattice is spanned by `1`. -/
+/-- The generator $`(p^a a!)^{-1}`, with $`a = \lfloor r / (p - 1)\rfloor`, of the modified Tate
+lattice of weight {lean}`r`, in the coordinate in which the ordinary Tate lattice is spanned by
+$`1`. -/
 def modifiedTateGenerator (r : ℕ) : ℚ_[p] :=
   ((p : ℚ_[p]) ^ (r / (p - 1)) * ((r / (p - 1))! : ℚ_[p]))⁻¹
 
-/-- The modified Tate lattice `(p ^ a a!)⁻¹ ℤ_p` of weight `r`, with `a = ⌊r / (p - 1)⌋`: the
-kernel lattice of the Fontaine–Messing fundamental exact sequence in weight `r`, in the coordinate
-in which the ordinary Tate lattice `ℤ_p(r)` is `ℤ_p`. -/
+/-- The modified Tate lattice $`(p^a a!)^{-1} \mathbb{Z}_p` of weight {lean}`r`, with
+$`a = \lfloor r / (p - 1)\rfloor`: the kernel lattice of the Fontaine–Messing fundamental exact
+sequence in weight {lean}`r`, in the coordinate in which the ordinary Tate lattice
+$`\mathbb{Z}_p(r)` is $`\mathbb{Z}_p`. -/
 def modifiedTateLattice (r : ℕ) : Submodule ℤ_[p] ℚ_[p] :=
   ℤ_[p] ∙ modifiedTateGenerator p r
 
@@ -113,9 +126,9 @@ theorem modifiedTateGenerator_mem_modifiedTateLattice (r : ℕ) :
     modifiedTateGenerator p r ∈ modifiedTateLattice p r :=
   mem_span_singleton_self _
 
-/-! ### The lattices `p ^ (-a) ℤ_p` -/
+/-! ### The lattices $`p^{-a} \mathbb{Z}_p` -/
 
-/-- `p ^ (-a) ℤ_p` is the closed ball of radius `p ^ a` in `ℚ_p`. -/
+/-- $`p^{-a} \mathbb{Z}_p` is the closed ball of radius $`p^a` in $`\mathbb{Q}_p`. -/
 theorem mem_invPowLattice_iff {a : ℕ} {x : ℚ_[p]} : x ∈ invPowLattice p a ↔ ‖x‖ ≤ (p : ℝ) ^ a := by
   rw [invPowLattice_def, PadicInt.mem_span_singleton_iff_norm_le]
   simp
@@ -139,7 +152,8 @@ theorem invPowLattice_mono : Monotone (invPowLattice p) :=
 theorem invPowLattice_inj {a b : ℕ} : invPowLattice p a = invPowLattice p b ↔ a = b :=
   invPowLattice_strictMono.injective.eq_iff
 
-/-- At exponent zero the lattice is `ℤ_p` itself, the unit of multiplication of submodules. -/
+/-- At exponent zero the lattice is $`\mathbb{Z}_p` itself, the unit of multiplication of
+submodules. -/
 @[simp]
 theorem invPowLattice_zero : invPowLattice p 0 = 1 := by
   rw [invPowLattice_def, pow_zero, inv_one, one_eq_span]
@@ -151,7 +165,7 @@ theorem invPowLattice_eq_one_iff {a : ℕ} : invPowLattice p a = 1 ↔ a = 0 := 
 theorem one_le_invPowLattice (a : ℕ) : 1 ≤ invPowLattice p a :=
   invPowLattice_zero (p := p) ▸ invPowLattice_mono a.zero_le
 
-/-- The simp-normal form of `TauCeti.one_le_invPowLattice`, by `Submodule.one_le`. -/
+/-- The simp-normal form of {name}`TauCeti.one_le_invPowLattice`, by {name}`Submodule.one_le`. -/
 @[simp]
 theorem one_mem_invPowLattice (a : ℕ) : (1 : ℚ_[p]) ∈ invPowLattice p a :=
   one_le.mp (one_le_invPowLattice a)
@@ -165,17 +179,19 @@ theorem invPowLattice_mul_invPowLattice (a b : ℕ) :
   rw [invPowLattice_def, invPowLattice_def, invPowLattice_def, span_mul_span,
     Set.singleton_mul_singleton, pow_add, mul_inv]
 
-/-- The lattices `p ^ (-⌊r / (p - 1)⌋) ℤ_p` are closed under products of weights, because the floor
-exponents are superadditive. An exponent smaller than `⌊(r + s) / (p - 1)⌋` in weight `r + s` can
-fail this: by `TauCeti.invPowLattice_mul_invPowLattice` and
-`TauCeti.invPowLattice_le_invPowLattice_iff`, `p ^ (-1) ℤ_p p ^ (-1) ℤ_p ⊄ p ^ (-1) ℤ_p`. -/
+/-- The lattices $`p^{-\lfloor r / (p - 1)\rfloor} \mathbb{Z}_p` are closed under products of
+weights, because the floor exponents are superadditive. An exponent smaller than
+$`\lfloor(r + s) / (p - 1)\rfloor` in weight $`r + s` can fail this: by
+{name}`TauCeti.invPowLattice_mul_invPowLattice` and
+{name}`TauCeti.invPowLattice_le_invPowLattice_iff`,
+$`p^{-1} \mathbb{Z}_p \, p^{-1} \mathbb{Z}_p \not\subseteq p^{-1} \mathbb{Z}_p`. -/
 theorem invPowLattice_div_mul_invPowLattice_div_le (r s : ℕ) :
     invPowLattice p (r / (p - 1)) * invPowLattice p (s / (p - 1)) ≤
       invPowLattice p ((r + s) / (p - 1)) := by
   rw [invPowLattice_mul_invPowLattice, invPowLattice_le_invPowLattice_iff]
   exact Nat.div_add_div_le_add_div
 
-/-- Multiplication by `p ^ c` carries `p ^ (-(a + c)) ℤ_p` into `p ^ (-a) ℤ_p`. -/
+/-- Multiplication by $`p^c` carries $`p^{-(a + c)} \mathbb{Z}_p` into $`p^{-a} \mathbb{Z}_p`. -/
 theorem pow_smul_mem_invPowLattice {a c : ℕ} {x : ℚ_[p]} (hx : x ∈ invPowLattice p (a + c)) :
     (p : ℤ_[p]) ^ c • x ∈ invPowLattice p a := by
   have hp0 : (p : ℚ_[p]) ≠ 0 := Nat.cast_ne_zero.mpr hp.out.ne_zero
@@ -185,9 +201,10 @@ theorem pow_smul_mem_invPowLattice {a c : ℕ} {x : ℚ_[p]} (hx : x ∈ invPowL
   field_simp
   ring
 
-/-- For `a ≤ b`, the inclusion `p ^ (-a) ℤ_p ⊆ p ^ (-b) ℤ_p` has cokernel killed by
-`p ^ (b - a)`. By `QuotSMulTop.mem_annihilator_ker_map` and `QuotSMulTop.mem_annihilator_range_map`
-the same power kills the kernel and the cokernel of its reduction modulo every `p ^ n`. -/
+/-- For $`a \le b`, the inclusion $`p^{-a} \mathbb{Z}_p \subseteq p^{-b} \mathbb{Z}_p` has cokernel
+killed by $`p^{b - a}`. By {name}`QuotSMulTop.mem_annihilator_ker_map` and
+{name}`QuotSMulTop.mem_annihilator_range_map` the same power kills the kernel and the cokernel of
+its reduction modulo every $`p^n`. -/
 theorem pow_sub_mem_annihilator_range_inclusion {a b : ℕ} (hab : a ≤ b) :
     (p : ℤ_[p]) ^ (b - a) ∈
       Module.annihilator ℤ_[p] (invPowLattice p b ⧸ LinearMap.range
@@ -197,9 +214,10 @@ theorem pow_sub_mem_annihilator_range_inclusion {a b : ℕ} (hab : a ≤ b) :
   rw [← Nat.add_sub_cancel' hab] at hy
   exact ⟨⟨_, pow_smul_mem_invPowLattice hy⟩, rfl⟩
 
-/-- The reduction modulo `p ^ n`, `n ≥ 1`, of the inclusion `p ^ (-a) ℤ_p ⊆ p ^ (-b) ℤ_p` is
-injective only when the lattices coincide. For `a < b` it kills the class of `p ^ (n - 1) p ^ (-a)`,
-which is nonzero in `p ^ (-a) ℤ_p ⧸ p ^ n`. -/
+/-- The reduction modulo $`p^n`, $`n \ge 1`, of the inclusion
+$`p^{-a} \mathbb{Z}_p \subseteq p^{-b} \mathbb{Z}_p` is injective only when the lattices coincide.
+For $`a < b` it kills the class of $`p^{n - 1} p^{-a}`, which is nonzero in
+$`p^{-a} \mathbb{Z}_p / p^n`. -/
 theorem injective_quotSMulTop_map_inclusion_iff {a b n : ℕ} (hab : a ≤ b) (hn : n ≠ 0) :
     Function.Injective (QuotSMulTop.map ((p : ℤ_[p]) ^ n) (inclusion (invPowLattice_mono hab))) ↔
       a = b := by
@@ -247,7 +265,7 @@ theorem injective_quotSMulTop_map_inclusion_iff {a b n : ℕ} (hab : a ≤ b) (h
 
 /-! ### The modified Tate lattice -/
 
-/-- The modified generator `(p ^ a a!)⁻¹` has norm `p ^ (a + v_p(a!))`. -/
+/-- The modified generator $`(p^a a!)^{-1}` has norm $`p^{a + v_p(a!)}`. -/
 theorem norm_modifiedTateGenerator (r : ℕ) :
     ‖modifiedTateGenerator p r‖ = (p : ℝ) ^ (r / (p - 1) + multiplicity p (r / (p - 1))!) := by
   rw [modifiedTateGenerator]
@@ -255,8 +273,8 @@ theorem norm_modifiedTateGenerator (r : ℕ) :
   simp [Padic.norm_natCast_eq_zpow a.factorial_ne_zero, Nat.padicValNat_def, zpow_neg]
   ring
 
-/-- The modified Tate lattice of weight `r` is `p ^ (-(a + v_p(a!))) ℤ_p`, where
-`a = ⌊r / (p - 1)⌋`. -/
+/-- The modified Tate lattice of weight {lean}`r` is $`p^{-(a + v_p(a!))} \mathbb{Z}_p`, where
+$`a = \lfloor r / (p - 1)\rfloor`. -/
 theorem modifiedTateLattice_eq_invPowLattice (r : ℕ) :
     modifiedTateLattice p r =
       invPowLattice p (r / (p - 1) + multiplicity p (r / (p - 1))!) := by
@@ -265,13 +283,15 @@ theorem modifiedTateLattice_eq_invPowLattice (r : ℕ) :
   generalize r / (p - 1) + _ = n
   simp
 
-/-- The modified Tate lattice of weight `r` is the closed ball of radius `p ^ (a + v_p(a!))`. -/
+/-- The modified Tate lattice of weight {lean}`r` is the closed ball of radius $`p^{a + v_p(a!)}`.
+-/
 theorem mem_modifiedTateLattice_iff {r : ℕ} {x : ℚ_[p]} :
     x ∈ modifiedTateLattice p r ↔
       ‖x‖ ≤ (p : ℝ) ^ (r / (p - 1) + multiplicity p (r / (p - 1))!) := by
   rw [modifiedTateLattice_eq_invPowLattice, mem_invPowLattice_iff]
 
-/-- The modified Tate lattice is `ℤ_p` exactly in the weights `r < p - 1`, where `a = 0`. -/
+/-- The modified Tate lattice is $`\mathbb{Z}_p` exactly in the weights $`r < p - 1`, where
+$`a = 0`. -/
 @[simp]
 theorem modifiedTateLattice_eq_one_iff {r : ℕ} : modifiedTateLattice p r = 1 ↔ r < p - 1 := by
   rw [modifiedTateLattice_eq_invPowLattice, invPowLattice_eq_one_iff, Nat.add_eq_zero_iff,
@@ -289,25 +309,26 @@ theorem modifiedTateLattice_eq_one_iff {r : ℕ} : modifiedTateLattice p r = 1 �
 theorem modifiedTateLattice_zero : modifiedTateLattice p 0 = 1 :=
   modifiedTateLattice_eq_one_iff.mpr (by have := hp.out.two_le; omega)
 
-/-- The ordinary Tate lattice `ℤ_p(r)`, spanned by `1`, is contained in the modified Tate
+/-- The ordinary Tate lattice $`\mathbb{Z}_p(r)`, spanned by $`1`, is contained in the modified Tate
 lattice. -/
 theorem one_le_modifiedTateLattice (r : ℕ) : 1 ≤ modifiedTateLattice p r := by
   rw [modifiedTateLattice_eq_invPowLattice]
   exact one_le_invPowLattice _
 
-/-- The simp-normal form of `TauCeti.one_le_modifiedTateLattice`, by `Submodule.one_le`. -/
+/-- The simp-normal form of {name}`TauCeti.one_le_modifiedTateLattice`, by {name}`Submodule.one_le`.
+-/
 @[simp]
 theorem one_mem_modifiedTateLattice (r : ℕ) : (1 : ℚ_[p]) ∈ modifiedTateLattice p r :=
   one_le.mp (one_le_modifiedTateLattice r)
 
-/-- Colmez–Nizioł's lattice `p ^ (-a) ℤ_p` is contained in the modified Tate lattice. -/
+/-- Colmez–Nizioł's lattice $`p^{-a} \mathbb{Z}_p` is contained in the modified Tate lattice. -/
 theorem invPowLattice_le_modifiedTateLattice (r : ℕ) :
     invPowLattice p (r / (p - 1)) ≤ modifiedTateLattice p r := by
   rw [modifiedTateLattice_eq_invPowLattice, invPowLattice_le_invPowLattice_iff]
   exact Nat.le_add_right _ _
 
-/-- The inclusion of `p ^ (-a) ℤ_p` in the modified Tate lattice `(p ^ a a!)⁻¹ ℤ_p` has cokernel
-killed by `p ^ v_p(a!)`. -/
+/-- The inclusion of $`p^{-a} \mathbb{Z}_p` in the modified Tate lattice
+$`(p^a a!)^{-1} \mathbb{Z}_p` has cokernel killed by $`p^v_p(a!)`. -/
 theorem pow_multiplicity_factorial_mem_annihilator_range_inclusion (r : ℕ) :
     (p : ℤ_[p]) ^ multiplicity p (r / (p - 1))! ∈
       Module.annihilator ℤ_[p] (modifiedTateLattice p r ⧸ LinearMap.range
@@ -322,22 +343,22 @@ theorem pow_multiplicity_factorial_mem_annihilator_range_inclusion (r : ℕ) :
     simpa using pow_sub_mem_annihilator_range_inclusion (p := p) (Nat.le_add_right _ _)
   exact key _ (modifiedTateLattice_eq_invPowLattice r) _
 
-/-- The modified Tate lattice agrees with `p ^ (-a) ℤ_p` exactly when `a < p`, i.e. when `a!` is a
-`p`-adic unit. -/
+/-- The modified Tate lattice agrees with $`p^{-a} \mathbb{Z}_p` exactly when $`a < p`, i.e. when
+$`a!` is a {lean}`p`-adic unit. -/
 theorem modifiedTateLattice_eq_invPowLattice_iff {r : ℕ} :
     modifiedTateLattice p r = invPowLattice p (r / (p - 1)) ↔ r / (p - 1) < p := by
   rw [modifiedTateLattice_eq_invPowLattice, invPowLattice_inj, Nat.add_eq_left,
     Nat.multiplicity_eq_zero_iff, hp.out.dvd_factorial]
   simp [hp.out.ne_one, Nat.factorial_ne_zero]
 
-/-- The generator `p ^ (-a)` of `p ^ (-a) ℤ_p` is `a!` times the modified generator. -/
+/-- The generator $`p^{-a}` of $`p^{-a} \mathbb{Z}_p` is $`a!` times the modified generator. -/
 theorem factorial_smul_modifiedTateGenerator (r : ℕ) :
     ((r / (p - 1))! : ℤ_[p]) • modifiedTateGenerator p r = ((p : ℚ_[p]) ^ (r / (p - 1)))⁻¹ := by
   have : ((r / (p - 1))! : ℚ_[p]) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
   rw [modifiedTateGenerator, Algebra.smul_def, map_natCast, mul_inv, mul_comm,
     mul_assoc, inv_mul_cancel₀ this, mul_one]
 
-/-- The ordinary generator `1` of `ℤ_p(r)` is `p ^ a a!` times the modified generator. -/
+/-- The ordinary generator $`1` of $`\mathbb{Z}_p(r)` is $`p^a a!` times the modified generator. -/
 theorem pow_mul_factorial_smul_modifiedTateGenerator (r : ℕ) :
     ((p : ℤ_[p]) ^ (r / (p - 1)) * (r / (p - 1))!) • modifiedTateGenerator p r = 1 := by
   have hp0 : (p : ℚ_[p]) ≠ 0 := Nat.cast_ne_zero.mpr hp.out.ne_zero
@@ -347,7 +368,7 @@ theorem pow_mul_factorial_smul_modifiedTateGenerator (r : ℕ) :
     mul_inv_cancel₀ this]
 
 /-- Multiplication of Tate lines restricts to the modified lattices:
-`L(r) L(s) ⊆ L(r + s)`. -/
+$`L(r) L(s) \subseteq L(r + s)`. -/
 theorem modifiedTateLattice_mul_modifiedTateLattice_le (r s : ℕ) :
     modifiedTateLattice p r * modifiedTateLattice p s ≤ modifiedTateLattice p (r + s) := by
   rw [modifiedTateLattice_eq_invPowLattice, modifiedTateLattice_eq_invPowLattice,

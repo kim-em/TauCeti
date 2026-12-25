@@ -13,50 +13,61 @@ public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Pow
 import TauCeti.NumberTheory.Padics.Measure.Moments
 import TauCeti.NumberTheory.Padics.Measure.Pushforward
 import TauCeti.NumberTheory.Padics.Measure.Topology.Amice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Amice transform in the completed group algebra
 
-An integral measure `μ` on `ℤ_p` has two descriptions as a power series. Its Amice transform
-`A_μ = ∑ₙ μ(x ↦ (x choose n)) Tⁿ` is Mathlib's `AbstractMeasure.amiceTransform`, an isomorphism
-`D(ℤ_p, ℤ_p) ≃ ℤ_p⟦T⟧` of `ℤ_p`-modules. Its image in the completed group algebra
-`ℤ_p[[ℤ_p]]`, read in the power-series coordinate `T ↦ [γ] - 1` at the topological generator
-`γ = 1` of `ℤ_p`, is a second one. This file shows that they agree: formally
-`∫ [a] dμ(a) = ∫ (1 + T) ^ a dμ(a)`, since `[a] = [γ] ^ a = (1 + T) ^ a`.
+An integral measure $`\mu` on $`\mathbb{Z}_p` has two descriptions as a power series. Its Amice
+transform $`A_{\mu} = \sum_n \mu\left(x \mapsto \binom{x}{n}\right) T^n` is Mathlib's
+{name}`AbstractMeasure.amiceTransform`, an isomorphism
+$`D(\mathbb{Z}_p, \mathbb{Z}_p) \simeq \mathbb{Z}_p[[T]]` of $`\mathbb{Z}_p`-modules. Its image in
+the completed group algebra $`\mathbb{Z}_p[[\mathbb{Z}_p]]`, read in the power-series coordinate
+$`T \mapsto [\gamma] - 1` at the topological generator $`\gamma = 1` of $`\mathbb{Z}_p`, is a second
+one. This file shows that they agree: formally $`\int [a] \, d\mu(a) = \int (1 + T)^a \, d\mu(a)`,
+since $`[a] = [\gamma]^a = (1 + T)^a`.
 
-The comparison is proved for an arbitrary continuous homomorphism `φ : ℤ_p → Γ` into a commutative
-profinite group `Γ`. The element `[φ 1] - 1` of `ℤ_p[[Γ]]` is topologically nilpotent
-(`TauCeti.completedGroupAlgebra.isTopologicallyNilpotent_of_map`, as `ℤ_p` is pro-`p`), so power
-series over `ℤ_p` can be evaluated at it, and the image of the pushforward of `μ` along `φ` is the
-value of `A_μ` there (`AbstractMeasure.toCompletedGroupAlgebra_map_eq_aeval_amiceTransform`):
+The comparison is proved for an arbitrary continuous homomorphism
+$`\varphi : \mathbb{Z}_p \to \Gamma` into a commutative profinite group $`\Gamma`. The element
+$`[\varphi 1] - 1` of $`\mathbb{Z}_p[[\Gamma]]` is topologically nilpotent
+({name}`TauCeti.completedGroupAlgebra.isTopologicallyNilpotent_of_map`, as $`\mathbb{Z}_p` is
+pro-$`p`), so power series over $`\mathbb{Z}_p` can be evaluated at it, and the image of the
+pushforward of $`\mu` along $`\varphi` is the value of $`A_{\mu}` there
+({forward}`AbstractMeasure.toCompletedGroupAlgebra_map_eq_aeval_amiceTransform`):
 
-`∫ [φ a] dμ(a) = A_μ([φ 1] - 1)`.
+$`\int [\varphi(a)] \, d\mu(a) = A_{\mu}([\varphi(1)] - 1)`.
 
-Both sides are continuous in `A_μ`, for the weak topology on measures, which the Amice transform
-identifies with the coefficientwise topology on series, and for the inverse-limit topology on
-`ℤ_p[[Γ]]`. They agree on the polynomials, because a polynomial is a combination of the powers
-`(1 + T) ^ k`, the transforms of the Dirac measures at `k ∈ ℕ`, whose images are both `[φ 1] ^ k`.
-As the polynomials are dense, the two sides agree everywhere.
+Both sides are continuous in $`A_{\mu}`, for the weak topology on measures, which the Amice
+transform identifies with the coefficientwise topology on series, and for the inverse-limit topology
+on $`\mathbb{Z}_p[[\Gamma]]`. They agree on the polynomials, because a polynomial is a combination
+of the powers $`(1 + T)^k`, the transforms of the Dirac measures at $`k \in \mathbb{N}`, whose
+images are both $`[\varphi 1]^k`. As the polynomials are dense, the two sides agree everywhere.
 
-Read through the power-series coordinate `TauCeti.completedGroupAlgebra.powerSeriesCoordinate`
-`T ↦ [γ] - 1` of the completed group algebra of an infinite procyclic pro-`p` group `Γ` with
-topological generator `γ`, this says that the coordinate of `A_μ` is the completed-group-algebra
-element of the pushforward of `μ` along any `φ` with `φ 1 = γ`
-(`AbstractMeasure.powerSeriesCoordinate_amiceTransformEquiv_of_apply`). Two cases are recorded:
+Read through the power-series coordinate {name}`TauCeti.completedGroupAlgebra.powerSeriesCoordinate`
+$`T \mapsto [\gamma] - 1` of the completed group algebra of an infinite procyclic pro-$`p` group
+$`\Gamma` with topological generator $`\gamma`, this says that the coordinate of $`A_{\mu}` is the
+completed-group-algebra element of the pushforward of $`\mu` along any $`\varphi` with
+$`\varphi 1 = \gamma`
+({forward}`AbstractMeasure.powerSeriesCoordinate_amiceTransformEquiv_of_apply`). Two cases are
+recorded:
 
-* `AbstractMeasure.powerSeriesCoordinate_amiceTransformEquiv`: for `Γ = ℤ_p` and `γ = 1`, the
-  power-series coordinate of `A_μ` is the completed-group-algebra element of `μ`; so the Dirac
-  measure `δ_a` goes to `[a] = [γ ^ a]`, and `T` to `[γ] - 1`;
-* `AbstractMeasure.powerSeriesCoordinate_unitsPrincipal_amiceTransformEquiv`: the same identity
-  transported to the principal units `1 + qℤ_p` of `ℤ_pˣ`, `q = p ^ TauCeti.padicUnitsDepth p`,
-  along `a ↦ γ ^ a = exp (q a)` for the generator `γ = exp q` (`TauCeti.padicUnitsGenerator`),
-  which topologically generates them (`TauCeti.topologicallyGenerates_padicUnitsGenerator`).
+* {forward}`AbstractMeasure.powerSeriesCoordinate_amiceTransformEquiv`: for $`\Gamma = \mathbb{Z}_p`
+  and $`\gamma = 1`, the power-series coordinate of $`A_{\mu}` is the completed-group-algebra
+  element of $`\mu`; so the Dirac measure $`\delta_a` goes to $`[a] = [\gamma^a]`, and $`T` to
+  $`[\gamma] - 1`;
+* {forward}`AbstractMeasure.powerSeriesCoordinate_unitsPrincipal_amiceTransformEquiv`: the same
+  identity transported to the principal units $`1 + q\mathbb{Z}_p` of $`\mathbb{Z}_p^x`,
+  {forward_lean}`q = p ^ TauCeti.padicUnitsDepth p`, along $`a \mapsto \gamma^a = \exp(q a)` for the
+  generator $`\gamma = \exp q` ({name}`TauCeti.padicUnitsGenerator`), which topologically generates
+  them ({name}`TauCeti.topologicallyGenerates_padicUnitsGenerator`).
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, the diagram (3.4)
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, the diagram (3.4)
   with Proposition 3.16 and Theorem 3.25.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §II.2.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §II.2.
 -/
 
 public section
@@ -73,13 +84,13 @@ namespace TauCeti.completedGroupAlgebra
 variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [CompactSpace Γ]
   [TotallyDisconnectedSpace Γ] [IsMulCommutative Γ]
 
-/-- The continuous map `a ↦ φ a` from `ℤ_p` underlying a continuous homomorphism
-`φ : Multiplicative ℤ_[p] →ₜ* Γ`. -/
+/-- The continuous map $`a \mapsto \varphi a` from $`\mathbb{Z}_p` underlying a continuous
+homomorphism {lean}`φ : Multiplicative ℤ_[p] →ₜ* Γ`. -/
 private abbrev padicIntMap (φ : Multiplicative ℤ_[p] →ₜ* Γ) : C(ℤ_[p], Γ) :=
   φ.toContinuousMap.comp ⟨Multiplicative.ofAdd, continuous_ofAdd⟩
 
-/-- The image in `ℤ_p[[Γ]]` of the pushforward along `φ` of the measure with Amice transform `F`,
-as a `ℤ_p`-linear map of `F`. -/
+/-- The image in $`\mathbb{Z}_p[[\Gamma]]` of the pushforward along {lean}`φ` of the measure with
+Amice transform $`F`, as a $`\mathbb{Z}_p`-linear map of $`F`. -/
 private def amiceIntegral (φ : Multiplicative ℤ_[p] →ₜ* Γ) :
     ℤ_[p]⟦X⟧ →ₗ[ℤ_[p]] completedGroupAlgebra ℤ_[p] Γ :=
   AbstractMeasure.toCompletedGroupAlgebra.toLinearMap ∘ₗ
@@ -101,8 +112,8 @@ private theorem continuous_amiceIntegral (φ : Multiplicative ℤ_[p] →ₜ* Γ
     (((padicIntMap φ).continuous_abstractMeasure_map_weak (R := ℤ_[p]) (E := ℤ_[p])).comp hA.2)
 
 omit [TotallyDisconnectedSpace Γ] in
-/-- On the series `(1 + T) ^ k`, the transform of the Dirac measure at `k`, the comparison gives
-`[φ 1] ^ k`. -/
+/-- On the series $`(1 + T)^k`, the transform of the Dirac measure at {lean}`k`, the comparison
+gives $`[\varphi 1]^k`. -/
 private theorem amiceIntegral_one_add_X_pow (φ : Multiplicative ℤ_[p] →ₜ* Γ) (k : ℕ) :
     amiceIntegral φ ((1 + X) ^ k) = of ℤ_[p] Γ (φ (.ofAdd 1)) ^ k := by
   have hδ : AbstractMeasure.amiceTransformEquiv.symm ((1 + X : ℤ_[p]⟦X⟧) ^ k) =
@@ -114,7 +125,7 @@ private theorem amiceIntegral_one_add_X_pow (φ : Multiplicative ℤ_[p] →ₜ*
   simp [← ofAdd_nsmul]
 
 omit [TotallyDisconnectedSpace Γ] in
-/-- On polynomials the comparison is evaluation at `[φ 1] - 1`. -/
+/-- On polynomials the comparison is evaluation at $`[\varphi 1] - 1`. -/
 private theorem amiceIntegral_coe (φ : Multiplicative ℤ_[p] →ₜ* Γ) (P : Polynomial ℤ_[p]) :
     amiceIntegral φ P = Polynomial.aeval (of ℤ_[p] Γ (φ (.ofAdd 1)) - 1) P := by
   -- Write `P` as a polynomial in `1 + T`.
@@ -141,10 +152,11 @@ section General
 variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [CompactSpace Γ]
   [TotallyDisconnectedSpace Γ] [IsMulCommutative Γ]
 
-/-- **The completed-group-algebra element of a pushforward is the Amice transform evaluated at
-`[φ 1] - 1`.** For a continuous homomorphism `φ : ℤ_p → Γ` into a commutative profinite group and an
-integral measure `μ` on `ℤ_p`, the pushforward of `μ` along `φ` has image `A_μ([φ 1] - 1)` in
-`ℤ_p[[Γ]]`: formally, `∫ [φ a] dμ(a) = ∫ (1 + ([φ 1] - 1)) ^ a dμ(a)`. -/
+/-- *The completed-group-algebra element of a pushforward is the Amice transform evaluated at
+$`[\varphi 1] - 1`.* For a continuous homomorphism $`\varphi : \mathbb{Z}_p \to \Gamma` into a
+commutative profinite group and an integral measure {lean}`μ` on $`\mathbb{Z}_p`, the pushforward of
+{lean}`μ` along {lean}`φ` has image $`A_{\mu}([\varphi 1] - 1)` in $`\mathbb{Z}_p[[\Gamma]]`:
+formally, $`\int [\varphi(a)] \, d\mu(a) = \int (1 + ([\varphi(1)] - 1))^a \, d\mu(a)`. -/
 theorem toCompletedGroupAlgebra_map_eq_aeval_amiceTransform (φ : Multiplicative ℤ_[p] →ₜ* Γ)
     (μ : D(ℤ_[p], ℤ_[p])) :
     toCompletedGroupAlgebra
@@ -161,10 +173,12 @@ theorem toCompletedGroupAlgebra_map_eq_aeval_amiceTransform (φ : Multiplicative
 
 variable [Infinite Γ]
 
-/-- **The Amice coordinate along a homomorphism `ℤ_p → Γ`.** Let `γ` topologically generate the
-infinite commutative pro-`p` group `Γ`, and let `φ : ℤ_p → Γ` be a continuous homomorphism with
-`φ 1 = γ`. Then the power-series coordinate `T ↦ [γ] - 1` of `ℤ_p[[Γ]]` sends the Amice transform
-of `μ` to the completed-group-algebra element of the pushforward of `μ` along `φ`. -/
+/-- *The Amice coordinate along a homomorphism $`\mathbb{Z}_p \to \Gamma`.* Let {lean}`γ`
+topologically generate the infinite commutative pro-{lean}`p` group {lean}`Γ`, and let
+$`\varphi : \mathbb{Z}_p \to \Gamma` be a continuous homomorphism with {lean}`φ 1 = γ`. Then the
+power-series coordinate $`T \mapsto [\gamma] - 1` of $`\mathbb{Z}_p[[\Gamma]]` sends the Amice
+transform of {lean}`μ` to the completed-group-algebra element of the pushforward of {lean}`μ` along
+{lean}`φ`. -/
 theorem powerSeriesCoordinate_amiceTransformEquiv_of_apply (hΓ : IsProP p Γ) {γ : Γ}
     (hγ : (Subgroup.closure ({γ} : Set Γ)).topologicalClosure = ⊤)
     (φ : Multiplicative ℤ_[p] →ₜ* Γ) (hφ : φ (.ofAdd 1) = γ) (μ : D(ℤ_[p], ℤ_[p])) :
@@ -178,10 +192,12 @@ theorem powerSeriesCoordinate_amiceTransformEquiv_of_apply (hΓ : IsProP p Γ) {
 
 end General
 
-/-- **The Amice coordinate is the completed-group-algebra coordinate.** For an integral measure `μ`
-on `ℤ_p`, the power-series coordinate `T ↦ [γ] - 1` of `ℤ_p[[ℤ_p]]`, at the topological generator
-`γ = 1` of `ℤ_p`, sends the Amice transform of `μ` to the completed-group-algebra element of `μ`.
-In particular the Dirac measure `δ_a`, with transform `(1 + T) ^ a`, goes to `[a] = [γ ^ a]`. -/
+/-- *The Amice coordinate is the completed-group-algebra coordinate.* For an integral measure
+{lean}`μ` on $`\mathbb{Z}_p`, the power-series coordinate $`T \mapsto [\gamma] - 1` of
+$`\mathbb{Z}_p[[\mathbb{Z}_p]]`, at the topological generator $`\gamma = 1` of $`\mathbb{Z}_p`,
+sends the Amice transform of {lean}`μ` to the completed-group-algebra element of {lean}`μ`. In
+particular the Dirac measure $`\delta_a`, with transform $`(1 + T)^a`, goes to $`[a] = [\gamma^a]`.
+-/
 theorem powerSeriesCoordinate_amiceTransformEquiv (μ : D(ℤ_[p], ℤ_[p])) :
     powerSeriesCoordinate (isProP_multiplicative_padicInt p)
         (topologicallyGenerates_ofAdd_one_padicInt p) (amiceTransformEquiv μ) =
@@ -191,11 +207,12 @@ theorem powerSeriesCoordinate_amiceTransformEquiv (μ : D(ℤ_[p], ℤ_[p])) :
   ext
   simp
 
-/-- **The Amice coordinate on the principal units.** Transport of
-`powerSeriesCoordinate_amiceTransformEquiv` to the principal units `1 + qℤ_p` of `ℤ_pˣ`, where
-`q = p ^ padicUnitsDepth p`, along the isomorphism `a ↦ γ ^ a = exp (q a)` from `ℤ_p`: the
-power-series coordinate `T ↦ [γ] - 1` at the generator `γ = exp q` sends the Amice transform of
-`μ` to the completed-group-algebra element of the pushforward of `μ`. -/
+/-- *The Amice coordinate on the principal units.* Transport of
+{name}`powerSeriesCoordinate_amiceTransformEquiv` to the principal units $`1 + q\mathbb{Z}_p` of
+$`\mathbb{Z}_p^x`, where {forward_lean}`q = p ^ padicUnitsDepth p`, along the isomorphism
+$`a \mapsto \gamma^a = \exp(q a)` from $`\mathbb{Z}_p`: the power-series coordinate
+$`T \mapsto [\gamma] - 1` at the generator $`\gamma = \exp q` sends the Amice transform of {lean}`μ`
+to the completed-group-algebra element of the pushforward of {lean}`μ`. -/
 theorem powerSeriesCoordinate_unitsPrincipal_amiceTransformEquiv (μ : D(ℤ_[p], ℤ_[p])) :
     powerSeriesCoordinate (isProP_unitsPrincipal p (padicUnitsDepth_pos p))
         topologicallyGenerates_padicUnitsGenerator (amiceTransformEquiv μ) =

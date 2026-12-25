@@ -8,39 +8,46 @@ module
 public import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 public import Mathlib.Data.Nat.Totient
 import TauCeti.Analysis.SpecialFunctions.Log.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Error budgets for square-root prime windows
 
-A Gallagher-style estimate for primes in a progression modulo `M`, evaluated at `V`, has relative
-error factor `exp (-(c * log V / log M)) + exp (-(c * √(log V)))`. This file shows that this factor
-is at most any prescribed multiple of `Y^(-B)` once `log V` dominates `log Y * max (log M) (log Y)`
-by a large constant. In particular this holds at both endpoints `U` and `√U` of a square-root
-window under the scale separation `log U ≥ C log Y (log m + log Y)`, even for refined moduli as
-large as `m * Y^A`. The lower endpoint contributes a negligible main term even against a lower
-bound for the window count which has lost a factor of `m`.
+A Gallagher-style estimate for primes in a progression modulo $`M`, evaluated at $`V`, has relative
+error factor $`\exp (-(c \cdot \log V / \log M)) + \exp (-(c \cdot \sqrt{\log V}))`. This file shows
+that this factor is at most any prescribed multiple of $`Y^{-B}` once $`\log V` dominates
+$`\log Y \cdot \max(\log M, \log Y)` by a large constant. In particular this holds at both endpoints
+$`U` and $`\sqrt{U}` of a square-root window under the scale separation
+$`\log U \ge C \log Y (\log m + \log Y)`, even for refined moduli as large as $`m \cdot Y^A`. The
+lower endpoint contributes a negligible main term even against a lower bound for the window count
+which has lost a factor of $`m`.
 
 ## Main results
 
-* `TauCeti.exists_eventually_exp_neg_mul_log_div_add_exp_neg_mul_sqrt_log_le_mul_rpow_of_le_log`:
-  the error factor is at most `η * Y^(-B)` once `C * log Y * max (log M) (log Y) ≤ log V`.
-* `TauCeti.mul_log_mul_max_log_le_log`: the square-root window scale and the refinement
-  `M ≤ m * Y^A` give that hypothesis at every evaluation point `V ≥ √U`.
-* `TauCeti.exists_eventually_exp_neg_mul_log_div_add_exp_neg_mul_sqrt_log_le_mul_rpow`:
+* {forward}`TauCeti.exists_eventually_exp_neg_mul_log_div_add_exp_neg_mul_sqrt_log_le_mul_rpow_of_le_log`:
+  the error factor is at most $`\eta \cdot Y^{-B}` once
+  $`C \cdot \log Y \cdot \max(\log M, \log Y) \le \log V`.
+* {forward}`TauCeti.mul_log_mul_max_log_le_log`: the square-root window scale and the refinement
+  $`M \le m \cdot Y^A` give that hypothesis at every evaluation point $`V \ge \sqrt{U}`.
+* {forward}`TauCeti.exists_eventually_exp_neg_mul_log_div_add_exp_neg_mul_sqrt_log_le_mul_rpow`:
   the error factor bound uniformly over a square-root window and its refined moduli.
-* `TauCeti.eventually_rpow_le_mul_div_mul_totient_mul_log`: for every `c > 0` and `γ < 1`, a
-  depleted count of size `c * U / (m * φ(m) * log U)` is at least `U^γ` for large `Y`, under the
-  scale separation `log Y * (log m + log Y) ≤ log U`.
-* `TauCeti.eventually_logIntegral_sqrt_div_totient_le`: `Li(√U) / φ(m)` is negligible against the
-  depleted count scale for large `Y`, under the same scale separation.
+* {forward}`TauCeti.eventually_rpow_le_mul_div_mul_totient_mul_log`: for every $`c > 0` and
+  $`\gamma < 1`, a depleted count of size $`c \cdot U / (m \cdot \varphi(m) \cdot \log U)` is at
+  least $`U^{\gamma}` for large $`Y`, under the scale separation
+  $`\log Y \cdot (\log m + \log Y) \le \log U`.
+* {forward}`TauCeti.eventually_logIntegral_sqrt_div_totient_le`:
+  $`\operatorname{Li}(\sqrt{U}) / \varphi(m)` is negligible against the depleted count scale for
+  large $`Y`, under the same scale separation.
 
 ## References
 
 The error factor is the shape of the relative error in the prime number theorem in progressions
-of P. X. Gallagher, *A large sieve density estimate near σ = 1*, Invent. Math. 11 (1970),
+of P. X. Gallagher, _A large sieve density estimate near σ = 1_, Invent. Math. 11 (1970),
 329–339. The square-root window application to Jacobi symbols follows the method of Levent
 Alpöge's formalization of the Riemann hypothesis
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -49,9 +56,9 @@ open Filter Real
 
 namespace TauCeti
 
-/-- Both terms of a Gallagher-style relative error factor at the point `V` for the modulus `M`
-are bounded by any prescribed multiple of `Y^(-B)` once `log V` dominates
-`log Y * max (log M) (log Y)` by a suitable constant `C`. -/
+/-- Both terms of a Gallagher-style relative error factor at the point $`V` for the modulus $`M`
+are bounded by any prescribed multiple of $`Y^{-B}` once $`\log V` dominates
+{forward_lean}`log Y * max (log M) (log Y)` by a suitable constant $`C`. -/
 theorem exists_eventually_exp_neg_mul_log_div_add_exp_neg_mul_sqrt_log_le_mul_rpow_of_le_log
     {c η : ℝ} (hc : 0 < c) (hη : 0 < η) (B : ℝ) :
     ∃ C ≥ (1 : ℝ), ∀ᶠ Y : ℝ in atTop, ∀ M V : ℝ, 1 < M →
@@ -95,9 +102,9 @@ theorem exists_eventually_exp_neg_mul_log_div_add_exp_neg_mul_sqrt_log_le_mul_rp
       gcongr
       exact (div_le_comm₀ hY₀ hη).mpr ((le_max_right ..).trans hY)
 
-/-- In a square-root window, the scale separation `2 * max 1 A * C * log Y * (log m + log Y) ≤
-log U` and the refinement `M ≤ m * Y^A` give `C * log Y * max (log M) (log Y) ≤ log V` at every
-evaluation point `V ≥ √U`. -/
+/-- In a square-root window, the scale separation
+{lean}`2 * max 1 A * C * log Y * (log m + log Y) ≤ log U` and the refinement $`M \le m \cdot Y^A`
+give {lean}`C * log Y * max (log M) (log Y) ≤ log V` at every evaluation point $`V \ge \sqrt{U}`. -/
 theorem mul_log_mul_max_log_le_log {A C Y : ℝ} {m : ℕ} {M U V : ℝ} (hC : 0 ≤ C) (hY : 1 ≤ Y)
     (hM : 0 < M) (hMY : M ≤ m * Y ^ A) (hU : 0 < U) (hV : √U ≤ V)
     (hsize : 2 * max 1 A * C * log Y * (log m + log Y) ≤ log U) :
@@ -128,9 +135,9 @@ theorem mul_log_mul_max_log_le_log {A C Y : ℝ} {m : ℕ} {M U V : ℝ} (hC : 0
     _ ≤ log U / 2 := by gcongr
     _ ≤ log V := hscale
 
-/-- Both terms of the relative prime-counting error are bounded by any prescribed multiple
-of `Y^(-B)` in a square-root window. The threshold and scale constant are uniform over the
-base modulus `m`, the refined modulus `M ≤ m * Y^A`, and evaluation points `V ≥ √U`. -/
+/-- Both terms of the relative prime-counting error are bounded by any prescribed multiple of
+$`Y^{-B}` in a square-root window. The threshold and scale constant are uniform over the base
+modulus $`m`, the refined modulus $`M \le m \cdot Y^A`, and evaluation points $`V \ge \sqrt{U}`. -/
 theorem exists_eventually_exp_neg_mul_log_div_add_exp_neg_mul_sqrt_log_le_mul_rpow {c η : ℝ}
     (hc : 0 < c) (hη : 0 < η) (A B : ℝ) :
     ∃ C ≥ (1 : ℝ), ∀ᶠ Y : ℝ in atTop, ∀ (m : ℕ) (M U V : ℝ),
@@ -145,10 +152,10 @@ theorem exists_eventually_exp_neg_mul_log_div_add_exp_neg_mul_sqrt_log_le_mul_rp
   exact hY M V hM <|
     mul_log_mul_max_log_le_log (zero_le_one.trans hC) hY₁ (zero_lt_one.trans hM) hMY hU hV hsize
 
-/-- A depleted lower bound of size `c * U / (m * φ(m) * log U)` for a prime window
-still implies a lower bound of `U^γ` for any fixed `γ < 1`. The bound holds eventually in `Y`,
-uniformly over all `m > 0` and `U > 0` satisfying the scale separation
-`log Y * (log m + log Y) ≤ log U`. -/
+/-- A depleted lower bound of size $`c \cdot U / (m \cdot \varphi(m) \cdot \log U)` for a prime
+window still implies a lower bound of $`U^{\gamma}` for any fixed $`\gamma < 1`. The bound holds
+eventually in $`Y`, uniformly over all $`m > 0` and $`U > 0` satisfying the scale separation
+$`\log Y \cdot (\log m + \log Y) \le \log U`. -/
 theorem eventually_rpow_le_mul_div_mul_totient_mul_log {c γ : ℝ} (hc : 0 < c) (hγ : γ < 1) :
     ∀ᶠ Y : ℝ in atTop, ∀ (m : ℕ) (U : ℝ), 0 < m → 0 < U →
       log Y * (log m + log Y) ≤ log U →
@@ -179,9 +186,10 @@ theorem eventually_rpow_le_mul_div_mul_totient_mul_log {c γ : ℝ} (hc : 0 < c)
       ring
     _ = c * U := by rw [hγδ, rpow_one]
 
-/-- The lower-end logarithmic integral divided by the totient is negligible even compared to
-the depleted size `U / (m * φ(m) * log U)`. The bound holds eventually in `Y`, uniformly over all
-`m` and `U > 0` satisfying the scale separation `log Y * (log m + log Y) ≤ log U`. -/
+/-- The lower-end logarithmic integral divided by the totient is negligible even compared to the
+depleted size $`U / (m \cdot \varphi(m) \cdot \log U)`. The bound holds eventually in $`Y`,
+uniformly over all $`m` and $`U > 0` satisfying the scale separation
+$`\log Y \cdot (\log m + \log Y) \le \log U`. -/
 theorem eventually_logIntegral_sqrt_div_totient_le {η : ℝ} (hη : 0 < η) (B : ℝ) :
     ∀ᶠ Y : ℝ in atTop, ∀ (m : ℕ) (U : ℝ), 0 < U →
       log Y * (log m + log Y) ≤ log U →

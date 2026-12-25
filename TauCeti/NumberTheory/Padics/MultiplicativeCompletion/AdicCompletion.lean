@@ -8,24 +8,28 @@ module
 public import TauCeti.Algebra.Group.PowerClassGroup.QuotSMulTop
 public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Basic
 public import TauCeti.NumberTheory.Padics.PadicInt.AdicCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative completion as adic completion
 
-For a commutative monoid `L`, the multiplicative completion
-`lim_m Lˣ/(Lˣ)^(p^m)` is the `(p)`-adic completion of the abelian group `Lˣ`,
-viewed additively as a `ℤ`-module. No finiteness assumption on the unit group is needed.
+For a commutative monoid $`L`, the multiplicative completion
+$`\lim_m L^x/(L^x)^{p^m}` is the $`(p)`-adic completion of the abelian group $`L^x`,
+viewed additively as a $`\mathbb{Z}`-module. No finiteness assumption on the unit group is needed.
 
-`padicCompletionUnitsAdicEquiv` identifies the existing multiplicative completion with
-Mathlib's `AdicCompletion`. The comparison is characterized in each quotient coordinate
-and carries the class of a unit to its image under `AdicCompletion.of`.
-For prime `p` it intertwines the intrinsic `ℤ_p`-action with the completed-ring action,
-using `PadicInt.adicCompletionRingEquiv` to identify the scalar rings.
-This allows adic-completion results to be used for multiplicative groups without
-introducing another completion carrier.
+{forward (full := TauCeti.padicCompletionUnitsAdicEquiv)}`padicCompletionUnitsAdicEquiv` identifies
+the existing multiplicative completion with Mathlib's {name}`AdicCompletion`. The comparison is
+characterized in each quotient coordinate and carries the class of a unit to its image under
+{name}`AdicCompletion.of`. For prime $`p` it intertwines the intrinsic $`\mathbb{Z}_p`-action with
+the completed-ring action, using {name}`PadicInt.adicCompletionRingEquiv` to identify the scalar
+rings. This allows adic-completion results to be used for multiplicative groups without introducing
+another completion carrier.
 
-At finite level the construction uses `quotIdealPowSMulTopPowerClassEquiv`, which reuses
-`quotSMulTopPowerClassEquiv` after rewriting `(p)^m` as multiplication by `p^m`.
+At finite level the construction uses {name}`TauCeti.quotIdealPowSMulTopPowerClassEquiv`, which
+reuses {name}`TauCeti.quotSMulTopPowerClassEquiv` after rewriting $`(p)^m` as multiplication by
+$`p^m`.
 -/
 
 public section
@@ -95,9 +99,9 @@ private theorem adicToUnits_bijective : Function.Bijective (adicToUnits p L) := 
       exact congrArg Additive.toMul
         ((quotIdealPowSMulTopPowerClassEquiv (G := Lˣ) p m).apply_symm_apply _)
 
-/-- The multiplicative `p`-adic completion is Mathlib's `(p)`-adic completion of the additive
+/-- The multiplicative {lean}`p`-adic completion is Mathlib's $`(p)`-adic completion of the additive
 unit group. This comparison works for any commutative monoid, without a finite-generation
-hypothesis or a primality hypothesis on `p`. -/
+hypothesis or a primality hypothesis on {lean}`p`. -/
 def padicCompletionUnitsAdicEquiv :
     Additive (padicCompletionUnits p L) ≃ₗ[ℤ]
       AdicCompletion (Ideal.span {(p : ℤ)}) (Additive Lˣ) :=
@@ -144,8 +148,8 @@ theorem padicCompletionUnitsAdicEquiv_symm_of (u : Lˣ) :
       Additive.ofMul (padicCompletionUnitsOf p L u) := by
   rw [LinearEquiv.symm_apply_eq, padicCompletionUnitsAdicEquiv_of]
 
-/-- The comparison preserves the intrinsic `ℤ_p`-action after identifying `ℤ_p` with the
-adic completion of `ℤ`. -/
+/-- The comparison preserves the intrinsic $`\mathbb{Z}_p`-action after identifying $`\mathbb{Z}_p`
+with the adic completion of $`\mathbb{Z}`. -/
 @[simp]
 theorem padicCompletionUnitsAdicEquiv_smul [Fact p.Prime] (a : ℤ_[p])
     (x : Additive (padicCompletionUnits p L)) :

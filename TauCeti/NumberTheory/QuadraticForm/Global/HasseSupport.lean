@@ -9,6 +9,9 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.FiniteHasse
 import Mathlib.Algebra.FiniteSupport.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Basic
 import TauCeti.NumberTheory.QuadraticForm.Global.HilbertSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite support of global Hasse signs
@@ -20,10 +23,10 @@ trivial away from the dyadic places and the primes supporting the two coefficien
 
 ## Main result
 
-* `QuadraticForm.hasFiniteMulSupport_finiteHasse`: the finite-place Hasse signs of a regular
-  global form have finite multiplicative support.
+* {forward}`QuadraticForm.hasFiniteMulSupport_finiteHasse`: the finite-place Hasse signs of a
+  regular global form have finite multiplicative support.
 
-The good-place calculation follows O'Meara, *Introduction to Quadratic Forms*, 66:6, using the
+The good-place calculation follows O'Meara, _Introduction to Quadratic Forms_, 66:6, using the
 unramified norm-equation calculation for each pair of coefficients.
 -/
 
@@ -35,7 +38,7 @@ open TauCeti
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Almost-all triviality of the finite Hasse sign.** The Hasse sign of a regular quadratic
+/-- *Almost-all triviality of the finite Hasse sign.* The Hasse sign of a regular quadratic
 form over a number field is one at all but finitely many finite places. -/
 @[fun_prop]
 theorem hasFiniteMulSupport_finiteHasse

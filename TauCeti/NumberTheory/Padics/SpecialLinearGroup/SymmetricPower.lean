@@ -14,50 +14,65 @@ import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
 import TauCeti.LinearAlgebra.PiTensorProduct.Hom
 import TauCeti.NumberTheory.Padics.SpecialLinearGroup.FirstCongruence
 import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Unitriangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Symmetric powers of `K²` are absolutely irreducible on open subgroups of `SL₂(ℤ_p)`
+# Symmetric powers of $`K^2` are absolutely irreducible on open subgroups of
+$`\operatorname{SL}_2(\mathbb{Z}_p)`
 
-Let `K` be a field of characteristic zero receiving a ring homomorphism from `ℤ_p`, for instance a
-finite extension of `ℚ_p`. An open subgroup `G` of `SL₂(ℤ_p)` acts on `Symᵏ(K²)` through
-`SL₂(ℤ_p) → SL₂(K)`, and this file shows that the operators by which `G` acts span all of
-`End_K(Symᵏ(K²))`: the representation is absolutely irreducible. The same holds for an open
-subgroup of `SL₂(ℤ_p)^ι`, `ι` finite, acting on `W_k = ⨂ᵢ Sym^{kᵢ}(K²)` factor by factor; the first
-congruence subgroups `G₁ ≤ SL₂(ℤ_p)` and `G₁^ι` are the examples that matter.
+Let $`K` be a field of characteristic zero receiving a ring homomorphism from $`\mathbb{Z}_p`, for
+instance a finite extension of $`\mathbb{Q}_p`. An open subgroup $`G` of
+$`\operatorname{SL}_2(\mathbb{Z}_p)` acts on $`\operatorname{Sym}^k(K^2)` through
+$`\operatorname{SL}_2(\mathbb{Z}_p) \to \operatorname{SL}_2(K)`, and this file shows that the
+operators by which $`G` acts span all of $`\operatorname{End}_K(\operatorname{Sym}^k(K^2))`: the
+representation is absolutely irreducible. The same holds for an open subgroup of
+$`\operatorname{SL}_2(\mathbb{Z}_p)^{\iota}`, $`\iota` finite, acting on
+$`W_k = \bigotimes_i \operatorname{Sym}^{k_i}(K^2)` factor by factor; the first congruence subgroups
+$`G_1 \le \operatorname{SL}_2(\mathbb{Z}_p)` and $`G_1^{\iota}` are the examples that matter.
 
-Consequently every `K`-algebra homomorphism from `K ⊗_{ℤ_p} ℤ_p[[G]]` to `End_K(W_k)` through
-which the group elements act by this representation is surjective, so that
-`K[[G]] / Ann(W_k) ≅ End_K(W_k)`. This is the surjectivity half of the algebraic Peter–Weyl theorem
-for `G₁^m` of Fu and of Ardakov–Wadsley, which computes the maximal `W_k`-quotient of `K[[G]]`.
+Consequently every $`K`-algebra homomorphism from $`K \otimes_{\mathbb{Z}_p} \mathbb{Z}_p[[G]]` to
+$`\operatorname{End}_K(W_k)` through which the group elements act by this representation is
+surjective, so that $`K[[G]] / \operatorname{Ann}(W_k) \cong \operatorname{End}_K(W_k)`. This is the
+surjectivity half of the algebraic Peter–Weyl theorem for $`G_1^m` of Fu and of Ardakov–Wadsley,
+which computes the maximal $`W_k`-quotient of $`K[[G]]`.
 
-No hypothesis on `p` is needed. An open subgroup of `SL₂(ℤ_p)` contains every matrix congruent to
-`1` modulo some `p ^ m`, hence the transvections `!![1, p ^ m * i; 0, 1]` and
-`!![1, 0; p ^ m * i, 1]` for `i = 0, …, k`, whose parameters are distinct in `K`. So the criterion
-`TauCeti.span_range_symPowerRep_comp_eq_top` applies. For the product, an open subgroup of
-`SL₂(ℤ_p)^ι` contains the product of the open subgroups of `SL₂(ℤ_p)` it meets in each factor,
-and the factorwise operators then span by `PiTensorProduct.span_range_map_eq_top`.
+No hypothesis on $`p` is needed. An open subgroup of $`\operatorname{SL}_2(\mathbb{Z}_p)` contains
+every matrix congruent to $`1` modulo some $`p^m`, hence the transvections
+{forward_lean}`!![1, p ^ m * i; 0, 1]` and {forward_lean}`!![1, 0; p ^ m * i, 1]` for
+$`i = 0, \ldots, k`, whose parameters are distinct in $`K`. So the criterion
+{name}`TauCeti.span_range_symPowerRep_comp_eq_top` applies. For the product, an open subgroup of
+$`\operatorname{SL}_2(\mathbb{Z}_p)^{\iota}` contains the product of the open subgroups of
+$`\operatorname{SL}_2(\mathbb{Z}_p)` it meets in each factor, and the factorwise operators then span
+by {name}`PiTensorProduct.span_range_map_eq_top`.
 
 ## Main definitions
 
-* `TauCeti.symPowerSubgroupRep`: the representation `g ↦ Symᵏ(g)` of a subgroup `G` of
-  `SL_n(ℤ_p)` on `Symᵏ(Kⁿ)`, for a field `K` over `ℚ_p`.
+* {forward}`TauCeti.symPowerSubgroupRep`: the representation $`g \mapsto \operatorname{Sym}^k(g)` of
+  a subgroup $`G` of $`\operatorname{SL}_n(\mathbb{Z}_p)` on $`\operatorname{Sym}^k(K^n)`, for a
+  field $`K` over $`\mathbb{Q}_p`.
 
 ## Main results
 
-* `TauCeti.span_range_symPowerRep_specialLinearGroupMap_eq_top`: an open subgroup of `SL₂(ℤ_p)`
-  acts on `Symᵏ(K²)` with image spanning `End_K(Symᵏ(K²))`.
-* `TauCeti.span_range_symPowerSubgroupRep_eq_top`: the same for `symPowerSubgroupRep`, over a
-  field `K` over `ℚ_p`.
-* `TauCeti.span_range_piTensorProduct_map_symPowerRep_eq_top`: an open subgroup of `SL₂(ℤ_p)^ι`
-  acts on `⨂ᵢ Sym^{kᵢ}(K²)` with image spanning its endomorphisms.
-* `TauCeti.surjective_of_apply_one_tmul_of_eq_piTensorProduct_map`: so a `K`-algebra map
-  `K ⊗_{ℤ_p} ℤ_p[[G]] → End_K(⨂ᵢ Sym^{kᵢ}(K²))` extending this action is surjective.
+* {forward}`TauCeti.span_range_symPowerRep_specialLinearGroupMap_eq_top`: an open subgroup of
+  $`\operatorname{SL}_2(\mathbb{Z}_p)` acts on $`\operatorname{Sym}^k(K^2)` with image spanning
+  $`\operatorname{End}_K(\operatorname{Sym}^k(K^2))`.
+* {forward}`TauCeti.span_range_symPowerSubgroupRep_eq_top`: the same for
+  {forward (full := TauCeti.symPowerSubgroupRep)}`symPowerSubgroupRep`, over a field $`K` over
+  $`\mathbb{Q}_p`.
+* {forward}`TauCeti.span_range_piTensorProduct_map_symPowerRep_eq_top`: an open subgroup of
+  $`\operatorname{SL}_2(\mathbb{Z}_p)^{\iota}` acts on $`\bigotimes_i \operatorname{Sym}^{k_i}(K^2)`
+  with image spanning its endomorphisms.
+* {forward}`TauCeti.surjective_of_apply_one_tmul_of_eq_piTensorProduct_map`: so a $`K`-algebra map
+  $`K \otimes_{\mathbb{Z}_p} \mathbb{Z}_p[[G]] \to \operatorname{End}_K(\bigotimes_i \operatorname{Sym}^{k_i}(K^2))`
+  extending this action is surjective.
 
 ## References
 
-* W. Fu, *Sharp bounds for multiplicities of Bianchi modular forms*, Ann. of Math. (2) 200
+* W. Fu, _Sharp bounds for multiplicities of Bianchi modular forms_, Ann. of Math. (2) 200
   (2024), 123–152, §6, (32).
-* K. Ardakov and S. Wadsley, *On irreducible representations of compact `p`-adic analytic
+* K. Ardakov and S. Wadsley, *On irreducible representations of compact $`p`-adic analytic
   groups*, Ann. of Math. (2) 178 (2013), 453–557, §§11.2–11.3.
 -/
 
@@ -74,10 +89,12 @@ section
 
 variable {K : Type} [Field K] [CharZero K] [Algebra ℤ_[p] K]
 
-/-- **`Symᵏ(K²)` is absolutely irreducible on an open subgroup of `SL₂(ℤ_p)`.** For a field `K` of
-characteristic zero with a ring homomorphism `ℤ_p → K` and an open subgroup `H` of `SL₂(ℤ_p)`, the
-operators by which `H` acts on `Symᵏ(K²)` through `SL₂(ℤ_p) → GL₂(K)` span all `K`-linear
-endomorphisms. -/
+/-- *$`\operatorname{Sym}^k(K^2)` is absolutely irreducible on an open subgroup of
+$`\operatorname{SL}_2(\mathbb{Z}_p)`.* For a field {lean}`K` of characteristic zero with a ring
+homomorphism $`\mathbb{Z}_p \to K` and an open subgroup {lean}`H` of
+$`\operatorname{SL}_2(\mathbb{Z}_p)`, the operators by which {lean}`H` acts on
+$`\operatorname{Sym}^k(K^2)` through $`\operatorname{SL}_2(\mathbb{Z}_p) \to \operatorname{GL}_2(K)`
+span all {lean}`K`-linear endomorphisms. -/
 theorem span_range_symPowerRep_specialLinearGroupMap_eq_top
     {H : Subgroup (SpecialLinearGroup (Fin 2) ℤ_[p])}
     (hH : IsOpen (H : Set (SpecialLinearGroup (Fin 2) ℤ_[p]))) (k : ℕ) :
@@ -105,10 +122,12 @@ theorem span_range_symPowerRep_specialLinearGroupMap_eq_top
     (fun n hn ↦ Nat.cast_ne_zero.mpr (Nat.choose_pos hn).ne') hx
     (fun i ↦ ⟨_, hφ (by decide) i⟩) (fun i ↦ ⟨_, hφ (by decide) i⟩)
 
-/-- **`W_k = ⨂ᵢ Sym^{kᵢ}(K²)` is absolutely irreducible on an open subgroup of `SL₂(ℤ_p)^ι`.** For
-a finite `ι`, a field `K` of characteristic zero with a ring homomorphism `ℤ_p → K` and an open
-subgroup `H` of `SL₂(ℤ_p)^ι`, the operators `⨂ᵢ Sym^{kᵢ}(hᵢ)`, `h ∈ H`, span all `K`-linear
-endomorphisms of `⨂ᵢ Sym^{kᵢ}(K²)`. -/
+/-- *$`W_k = \bigotimes_i \operatorname{Sym}^{k_i}(K^2)` is absolutely irreducible on an open
+subgroup of $`\operatorname{SL}_2(\mathbb{Z}_p)^{\iota}`.* For a finite {lean}`ι`, a field {lean}`K`
+of characteristic zero with a ring homomorphism $`\mathbb{Z}_p \to K` and an open subgroup {lean}`H`
+of $`\operatorname{SL}_2(\mathbb{Z}_p)^{\iota}`, the operators
+$`\bigotimes_i \operatorname{Sym}^{k_i}(h_i)`, $`h \in H`, span all {lean}`K`-linear endomorphisms
+of $`\bigotimes_i \operatorname{Sym}^{k_i}(K^2)`. -/
 theorem span_range_piTensorProduct_map_symPowerRep_eq_top {ι : Type*} [Finite ι]
     {H : Subgroup (ι → SpecialLinearGroup (Fin 2) ℤ_[p])}
     (hH : IsOpen (H : Set (ι → SpecialLinearGroup (Fin 2) ℤ_[p]))) (k : ι → ℕ) :
@@ -130,11 +149,14 @@ theorem span_range_piTensorProduct_map_symPowerRep_eq_top {ι : Type*} [Finite �
   rintro _ ⟨h, rfl⟩
   exact ⟨⟨fun i ↦ h i, hpi fun i _ ↦ (h i).property⟩, rfl⟩
 
-/-- **The Iwasawa algebra of an open subgroup of `SL₂(ℤ_p)^ι` maps onto `End_K(W_k)`.** Let `H`
-be an open subgroup of `SL₂(ℤ_p)^ι`, `ι` finite, and `W_k = ⨂ᵢ Sym^{kᵢ}(K²)` for a field `K` of
-characteristic zero with a ring homomorphism `ℤ_p → K`. Every `K`-algebra homomorphism
-`Φ : K ⊗_{ℤ_p} ℤ_p[[H]] → End_K(W_k)` through which each `h ∈ H` acts by `⨂ᵢ Sym^{kᵢ}(hᵢ)` is
-surjective, so `K[[H]]` modulo the annihilator `ker Φ` of `W_k` is `End_K(W_k)`. -/
+/-- *The Iwasawa algebra of an open subgroup of $`\operatorname{SL}_2(\mathbb{Z}_p)^{\iota}` maps
+onto $`\operatorname{End}_K(W_k)`.* Let {lean}`H` be an open subgroup of
+$`\operatorname{SL}_2(\mathbb{Z}_p)^{\iota}`, {lean}`ι` finite, and
+$`W_k = \bigotimes_i \operatorname{Sym}^{k_i}(K^2)` for a field {lean}`K` of characteristic zero
+with a ring homomorphism $`\mathbb{Z}_p \to K`. Every {lean}`K`-algebra homomorphism
+$`\Phi : K \otimes_{\mathbb{Z}_p} \mathbb{Z}_p[[H]] \to \operatorname{End}_K(W_k)` through which
+each $`h \in H` acts by $`\bigotimes_i \operatorname{Sym}^{k_i}(h_i)` is surjective, so $`K[[H]]`
+modulo the annihilator $`\ker \Phi` of $`W_k` is $`\operatorname{End}_K(W_k)`. -/
 theorem surjective_of_apply_one_tmul_of_eq_piTensorProduct_map {ι : Type*} [Finite ι]
     {H : Subgroup (ι → SpecialLinearGroup (Fin 2) ℤ_[p])}
     (hH : IsOpen (H : Set (ι → SpecialLinearGroup (Fin 2) ℤ_[p]))) (k : ι → ℕ)
@@ -151,20 +173,23 @@ theorem surjective_of_apply_one_tmul_of_eq_piTensorProduct_map {ι : Type*} [Fin
 
 end
 
-/-! ### The representation of a subgroup of `SL_n(ℤ_p)` on `Symᵏ(Kⁿ)` -/
+/-! ### The representation of a subgroup of $`\operatorname{SL}_n(\mathbb{Z}_p)` on
+$`\operatorname{Sym}^k(K^n)` -/
 
 section SubgroupRep
 
 variable (K : Type) [Field K] [Algebra ℚ_[p] K]
 
-/-- The representation `g ↦ Symᵏ(g)` of a subgroup `G` of `SL_n(ℤ_p)` on `Symᵏ(Kⁿ)`, through
-`SL_n(ℤ_p) → GL_n(K)`. -/
+/-- The representation $`g \mapsto \operatorname{Sym}^k(g)` of a subgroup {lean}`G` of
+$`\operatorname{SL}_n(\mathbb{Z}_p)` on $`\operatorname{Sym}^k(K^n)`, through
+$`\operatorname{SL}_n(\mathbb{Z}_p) \to \operatorname{GL}_n(K)`. -/
 noncomputable def symPowerSubgroupRep {n : ℕ} (G : Subgroup (SpecialLinearGroup (Fin n) ℤ_[p]))
     (k : ℕ) : Representation K G (Sym[K]^k(Fin n → K)) :=
   (symPowerRep K n k).comp (SpecialLinearGroup.toGL.comp
     ((SpecialLinearGroup.map ((algebraMap ℚ_[p] K).comp PadicInt.Coe.ringHom)).comp G.subtype))
 
-/-- `g ∈ G` acts on `Symᵏ(Kⁿ)` by `Symᵏ` of its image in `GL_n(K)`. -/
+/-- $`g \in G` acts on $`\operatorname{Sym}^k(K^n)` by $`\operatorname{Sym}^k` of its image in
+$`\operatorname{GL}_n(K)`. -/
 @[simp]
 theorem symPowerSubgroupRep_apply {n : ℕ} (G : Subgroup (SpecialLinearGroup (Fin n) ℤ_[p]))
     (k : ℕ) (g : G) :
@@ -173,8 +198,9 @@ theorem symPowerSubgroupRep_apply {n : ℕ} (G : Subgroup (SpecialLinearGroup (F
         (g : SpecialLinearGroup (Fin n) ℤ_[p]))) :=
   (rfl)
 
-/-- **`Symᵏ(K²)` is absolutely irreducible on an open subgroup.** On an open subgroup `G` of
-`SL₂(ℤ_p)`, the operators `Symᵏ(g)`, `g ∈ G`, span `End_K(Symᵏ(K²))`. -/
+/-- *$`\operatorname{Sym}^k(K^2)` is absolutely irreducible on an open subgroup.* On an open
+subgroup {lean}`G` of $`\operatorname{SL}_2(\mathbb{Z}_p)`, the operators
+$`\operatorname{Sym}^k(g)`, $`g \in G`, span $`\operatorname{End}_K(\operatorname{Sym}^k(K^2))`. -/
 theorem span_range_symPowerSubgroupRep_eq_top {G : Subgroup (SpecialLinearGroup (Fin 2) ℤ_[p])}
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p]))) (k : ℕ) :
     Submodule.span K (Set.range (symPowerSubgroupRep K G k)) = ⊤ := by

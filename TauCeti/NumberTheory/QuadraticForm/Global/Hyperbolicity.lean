@@ -9,50 +9,53 @@ public import Mathlib.FieldTheory.IsRealClosed.Real
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Signature
 public import TauCeti.NumberTheory.QuadraticForm.Global.Classification
 import TauCeti.NumberTheory.QuadraticForm.Global.WittLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolicity of quadratic forms over a number field
 
-A regular quadratic form is hyperbolic when its isometry class is a sum `m • ℍ` of hyperbolic
-planes. This file characterizes hyperbolicity of the localizations of a regular form `Q` over a
-number field `K` by the invariants of `Q`.
+A regular quadratic form is hyperbolic when its isometry class is a sum $`m \cdot \mathbb{H}` of
+hyperbolic planes. This file characterizes hyperbolicity of the localizations of a regular form $`Q`
+over a number field $`K` by the invariants of $`Q`.
 
-* At a finite place `v`, the localization `Q_v` is `m • ℍ` exactly when `Q` has rank `2m`, the image
-  of its discriminant in `K_vˣ/(K_vˣ)²` is `m · [-1]`, and its finite Hasse sign at `v` is
-  `(-1, -1)_v^{m(m-1)/2}`, the Hasse sign of `m` hyperbolic planes. This is the local
-  classification by rank, discriminant and Hasse invariant.
-* At a real place `w`, the localization `Q_w` is `m • ℍ` exactly when `Q` has rank `2m` and
-  positive index `m` at `w`. This is Sylvester's law of inertia.
+* At a finite place $`v`, the localization $`Q_v` is $`m \cdot \mathbb{H}` exactly when $`Q` has
+  rank $`2m`, the image of its discriminant in $`K_v^x/(K_v^x)^2` is $`m \cdot [-1]`, and its finite
+  Hasse sign at $`v` is $`(-1, -1)_v^{m(m-1)/2}`, the Hasse sign of $`m` hyperbolic planes. This is
+  the local classification by rank, discriminant and Hasse invariant.
+* At a real place $`w`, the localization $`Q_w` is $`m \cdot \mathbb{H}` exactly when $`Q` has rank
+  $`2m` and positive index $`m` at $`w`. This is Sylvester's law of inertia.
 
-Together, `Q` is hyperbolic at every finite and every real place exactly when it has rank `2m`,
-the discriminant `m · [-1]` at every finite place, the Hasse sign `(-1, -1)_v^{m(m-1)/2}` at every
-finite place `v`, and the positive index `m` at every real place.
+Together, $`Q` is hyperbolic at every finite and every real place exactly when it has rank $`2m`,
+the discriminant $`m \cdot [-1]` at every finite place, the Hasse sign $`(-1, -1)_v^{m(m-1)/2}` at
+every finite place $`v`, and the positive index $`m` at every real place.
 
-A form that is hyperbolic over `K` is hyperbolic at every place. Conversely, a form that is
-hyperbolic at every finite and every real place is hyperbolic over `K`: its Witt class vanishes at
-every place, hence over `K` by the injectivity of the global-to-local map of Witt rings
-(`TauCeti.WittRing.globalToLocal_injective`), and a regular form with trivial Witt class is a sum
-of hyperbolic planes. So the conditions above also characterize hyperbolicity over `K`.
+A form that is hyperbolic over $`K` is hyperbolic at every place. Conversely, a form that is
+hyperbolic at every finite and every real place is hyperbolic over $`K`: its Witt class vanishes at
+every place, hence over $`K` by the injectivity of the global-to-local map of Witt rings
+({name}`TauCeti.WittRing.globalToLocal_injective`), and a regular form with trivial Witt class is a
+sum of hyperbolic planes. So the conditions above also characterize hyperbolicity over $`K`.
 
 ## Main results
 
-* `QuadraticForm.formClass_atFinitePlace_eq_nsmul_hyperbolicClass_iff`: hyperbolicity at a finite
-  place by rank, discriminant and finite Hasse sign.
-* `QuadraticForm.formClass_atRealPlace_eq_nsmul_hyperbolicClass_iff`: hyperbolicity at a real
-  place by rank and positive index.
-* `QuadraticForm.locally_formClass_eq_nsmul_hyperbolicClass_iff`: hyperbolicity at every finite
-  and every real place by the local invariants.
-* `QuadraticForm.formClass_eq_nsmul_hyperbolicClass_iff_locally`: a regular form is hyperbolic
-  over `K` exactly when it is hyperbolic at every finite and every real place.
-* `QuadraticForm.formClass_atFinitePlace_eq_nsmul_hyperbolicClass`,
-  `QuadraticForm.formClass_atRealPlace_eq_nsmul_hyperbolicClass`: a form hyperbolic over `K` is
-  hyperbolic at every finite and every real place.
+* {forward}`QuadraticForm.formClass_atFinitePlace_eq_nsmul_hyperbolicClass_iff`: hyperbolicity at a
+  finite place by rank, discriminant and finite Hasse sign.
+* {forward}`QuadraticForm.formClass_atRealPlace_eq_nsmul_hyperbolicClass_iff`: hyperbolicity at a
+  real place by rank and positive index.
+* {forward}`QuadraticForm.locally_formClass_eq_nsmul_hyperbolicClass_iff`: hyperbolicity at every
+  finite and every real place by the local invariants.
+* {forward}`QuadraticForm.formClass_eq_nsmul_hyperbolicClass_iff_locally`: a regular form is
+  hyperbolic over $`K` exactly when it is hyperbolic at every finite and every real place.
+* {forward}`QuadraticForm.formClass_atFinitePlace_eq_nsmul_hyperbolicClass`,
+  {forward}`QuadraticForm.formClass_atRealPlace_eq_nsmul_hyperbolicClass`: a form hyperbolic over
+  $`K` is hyperbolic at every finite and every real place.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 63:20 and 66:4.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, AMS (2005), Chapter VI, §3.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VIII, Theorem 6.3, p. 252.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 63:20 and 66:4.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, AMS (2005), Chapter VI, §3.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VIII, Theorem 6.3, p. 252.
 -/
 
 public section
@@ -68,8 +71,9 @@ section RealPlace
 variable {K : Type u} [Field K]
 variable {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- **Hyperbolicity at a real place.** The localization of a regular form `Q` at a real place `w`
-is the sum of `m` hyperbolic planes exactly when `Q` has rank `2m` and positive index `m` at `w`. -/
+/-- *Hyperbolicity at a real place.* The localization of a regular form {lean}`Q` at a real place
+{lean}`w` is the sum of {lean}`m` hyperbolic planes exactly when {lean}`Q` has rank $`2m` and
+positive index {lean}`m` at {lean}`w`. -/
 theorem formClass_atRealPlace_eq_nsmul_hyperbolicClass_iff {Q : _root_.QuadraticForm K V}
     (hQ : Q.Nondegenerate) (w : {w : InfinitePlace K // w.IsReal}) (m : ℕ) :
     formClass (Q.atRealPlace w) (Nondegenerate.atRealPlace hQ w) = m • hyperbolicClass ℝ ↔
@@ -81,8 +85,8 @@ theorem formClass_atRealPlace_eq_nsmul_hyperbolicClass_iff {Q : _root_.Quadratic
     rank_hyperbolicClass, realPositiveIndex_eq_sigPos, realNegativeIndex_eq_sigNeg] at hpq ⊢
   omega
 
-/-- A regular form that is the sum of `m` hyperbolic planes over `K` is the sum of `m` hyperbolic
-planes at every real place. -/
+/-- A regular form that is the sum of {lean}`m` hyperbolic planes over {lean}`K` is the sum of
+{lean}`m` hyperbolic planes at every real place. -/
 theorem formClass_atRealPlace_eq_nsmul_hyperbolicClass [Invertible (2 : K)]
     {Q : _root_.QuadraticForm K V} {hQ : Q.Nondegenerate} {m : ℕ}
     (h : formClass Q hQ = m • hyperbolicClass K) (w : {w : InfinitePlace K // w.IsReal}) :
@@ -96,10 +100,10 @@ end RealPlace
 variable {K : Type u} [Field K] [NumberField K]
 variable {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- **Hyperbolicity at a finite place.** The localization of a regular form `Q` at a finite place
-`v` is the sum of `m` hyperbolic planes exactly when `Q` has rank `2m`, the image of its
-discriminant in `K_vˣ/(K_vˣ)²` is `m · [-1]`, and its finite Hasse sign at `v` is
-`(-1, -1)_v^{m(m-1)/2}`. -/
+/-- *Hyperbolicity at a finite place.* The localization of a regular form {lean}`Q` at a finite
+place {lean}`v` is the sum of {lean}`m` hyperbolic planes exactly when {lean}`Q` has rank $`2m`, the
+image of its discriminant in $`K_v^x/(K_v^x)^2` is $`m \cdot [-1]`, and its finite Hasse sign at
+{lean}`v` is $`(-1, -1)_v^{m(m-1)/2}`. -/
 theorem formClass_atFinitePlace_eq_nsmul_hyperbolicClass_iff (Q : _root_.QuadraticForm K V)
     (hQ : Q.Nondegenerate) (v : HeightOneSpectrum (𝓞 K)) (m : ℕ) :
     formClass (Q.atFinitePlace v) (Nondegenerate.atFinitePlace hQ v) =
@@ -116,10 +120,10 @@ theorem formClass_atFinitePlace_eq_nsmul_hyperbolicClass_iff (Q : _root_.Quadrat
   rw [RegularFormClass.eq_nsmul_hyperbolicClass_iff, rank_formClass, Module.finrank_baseChange,
     hd, ← finiteHasse_def]
 
-/-- **Local hyperbolicity by invariants.** A regular form `Q` is the sum of `m` hyperbolic planes
-at every finite and every real place exactly when it has rank `2m`, the image of its discriminant
-at every finite place is `m · [-1]`, its finite Hasse sign at every finite place `v` is
-`(-1, -1)_v^{m(m-1)/2}`, and its positive index at every real place is `m`. -/
+/-- *Local hyperbolicity by invariants.* A regular form {lean}`Q` is the sum of {lean}`m` hyperbolic
+planes at every finite and every real place exactly when it has rank $`2m`, the image of its
+discriminant at every finite place is $`m \cdot [-1]`, its finite Hasse sign at every finite place
+$`v` is $`(-1, -1)_v^{m(m-1)/2}`, and its positive index at every real place is {lean}`m`. -/
 theorem locally_formClass_eq_nsmul_hyperbolicClass_iff (Q : _root_.QuadraticForm K V)
     (hQ : Q.Nondegenerate) (m : ℕ) :
     ((∀ v : HeightOneSpectrum (𝓞 K), formClass (Q.atFinitePlace v)
@@ -141,8 +145,8 @@ theorem locally_formClass_eq_nsmul_hyperbolicClass_iff (Q : _root_.QuadraticForm
   exact ⟨(hv' v).1, fun v => (hv' v).2.1, fun v => (hv' v).2.2,
     fun w => ((formClass_atRealPlace_eq_nsmul_hyperbolicClass_iff hQ w m).mp (hw w)).2⟩
 
-/-- A regular form that is the sum of `m` hyperbolic planes over `K` is the sum of `m` hyperbolic
-planes at every finite place. -/
+/-- A regular form that is the sum of {lean}`m` hyperbolic planes over {lean}`K` is the sum of
+{lean}`m` hyperbolic planes at every finite place. -/
 theorem formClass_atFinitePlace_eq_nsmul_hyperbolicClass {Q : _root_.QuadraticForm K V}
     {hQ : Q.Nondegenerate} {m : ℕ} (h : formClass Q hQ = m • hyperbolicClass K)
     (v : HeightOneSpectrum (𝓞 K)) :
@@ -151,8 +155,8 @@ theorem formClass_atFinitePlace_eq_nsmul_hyperbolicClass {Q : _root_.QuadraticFo
   have hb := formClass_atFinitePlace Q hQ v
   rwa [h, RegularFormClass.baseChange_nsmul, RegularFormClass.baseChange_hyperbolicClass] at hb
 
-/-- **Global hyperbolicity** (the Hasse–Minkowski theorem for hyperbolic forms). A regular form
-over a number field is the sum of `m` hyperbolic planes exactly when it is the sum of `m`
+/-- *Global hyperbolicity* (the Hasse–Minkowski theorem for hyperbolic forms). A regular form over a
+number field is the sum of {lean}`m` hyperbolic planes exactly when it is the sum of {lean}`m`
 hyperbolic planes at every finite and every real place. -/
 theorem formClass_eq_nsmul_hyperbolicClass_iff_locally (Q : _root_.QuadraticForm K V)
     (hQ : Q.Nondegenerate) (m : ℕ) :

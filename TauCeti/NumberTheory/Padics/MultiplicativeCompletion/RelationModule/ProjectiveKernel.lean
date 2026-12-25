@@ -12,44 +12,51 @@ import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Corestriction
 import TauCeti.RepresentationTheory.Homological.TateCohomology.Projective.Kernel
 import TauCeti.RepresentationTheory.Homological.TateCohomology.RelationModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Relation-module surjections onto `A(L)` that are onto on `H²`
+# Relation-module surjections onto $`A(L)` that are onto on $`H^2`
 
-Let `L/K` be a finite Galois extension of `p`-adic fields with group `G = Gal(L/K)`, let
-`A(L) = lim_m Lˣ/(Lˣ)^(p^m)` be the `p`-adic completion of `Lˣ`, and let `R` be the relation module
-over `ℤ_p` of a family `g` generating `G`. If a surjection `β : R → A(L)` of `ℤ_p[G]`-modules is
-onto on `H²(G, -)`, then its kernel is a projective `ℤ_p[G]`-module; if moreover `g` has
-`[K : ℚ_p] + 2` members, the kernel is free of rank one.
+Let $`L/K` be a finite Galois extension of $`p`-adic fields with group
+$`G = \operatorname{Gal}(L/K)`, let $`A(L) = \lim_m L^x/(L^x)^{p^m}` be the $`p`-adic completion of
+$`L^x`, and let $`R` be the relation module over $`\mathbb{Z}_p` of a family $`g` generating $`G`.
+If a surjection $`\beta : R \to A(L)` of $`\mathbb{Z}_p[G]`-modules is onto on $`H^2(G, -)`, then
+its kernel is a projective $`\mathbb{Z}_p[G]`-module; if moreover $`g` has $`[K : \mathbb{Q}_p] + 2`
+members, the kernel is free of rank one.
 
-On every `p`-subgroup `S` of `G` both modules have the low-degree cohomology of a class module:
-`H¹(S, A(L)) = 0` and `H²(S, A(L))` has order `#S` (NSW (3.6.4), read through local reciprocity),
-while `H-hat^3(S, R) = 0` and `H-hat^2(S, R) ≅ ℤ_p ⧸ #S` by the dimension shift along Lyndon's
-sequence. Some class of `A(L)` restricts to a generator of `H²(S, A(L))` on every subgroup, so a
-map onto `H²(G, A(L))` is onto `H²(S, A(L))`, and then bijective by counting. On `ℓ`-subgroups
-for `ℓ ≠ p` all positive-degree cohomology of `ℤ_p`-modules vanishes. Tate's isomorphism criterion
-and the theorem of Nakayama and Rim then make the kernel of `β` projective
-(`TauCeti.TateCohomology.projective_X₁_of_forall_isPGroup`). For `[K : ℚ_p] + 2` generators the
-rational dimension count and Swan's theorem identify it with `ℤ_p[G]`
-(`TauCeti.nonempty_ker_linearEquiv_of_relationModule_surjective`).
+On every $`p`-subgroup $`S` of $`G` both modules have the low-degree cohomology of a class module:
+$`H^1(S, A(L)) = 0` and $`H^2(S, A(L))` has order $`\#S` (NSW (3.6.4), read through local
+reciprocity), while $`\hat{H}^3(S, R) = 0` and $`\hat{H}^2(S, R) \cong \mathbb{Z}_p / \#S` by the
+dimension shift along Lyndon's sequence. Some class of $`A(L)` restricts to a generator of
+$`H^2(S, A(L))` on every subgroup, so a map onto $`H^2(G, A(L))` is onto $`H^2(S, A(L))`, and then
+bijective by counting. On $`\mathcal{l}`-subgroups for $`\mathcal{l} \ne p` all positive-degree
+cohomology of $`\mathbb{Z}_p`-modules vanishes. Tate's isomorphism criterion and the theorem of
+Nakayama and Rim then make the kernel of $`\beta` projective
+({name}`TauCeti.TateCohomology.projective_X₁_of_forall_isPGroup`). For $`[K : \mathbb{Q}_p] + 2`
+generators the rational dimension count and Swan's theorem identify it with $`\mathbb{Z}_p[G]`
+({name}`TauCeti.nonempty_ker_linearEquiv_of_relationModule_surjective`).
 
-This is a converse of `TauCeti.groupCohomology.isIso_map_of_surjective_of_projective_ker`. It
-identifies the kernel from degree-two information alone, the form in which a relation-module
-surjection `R^ab(p) ↠ A(L)` induced by a free presentation of the absolute Galois group of `K` is
-controlled, through its effect on extension classes.
+This is a converse of
+{name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.ProjectiveKernel")}`TauCeti.groupCohomology.isIso_map_of_surjective_of_projective_ker`.
+It identifies the kernel from degree-two information alone, the form in which a relation-module
+surjection $`R^{\mathrm{ab}}(p) \twoheadrightarrow A(L)` induced by a free presentation of the
+absolute Galois group of $`K` is controlled, through its effect on extension classes.
 
 ## Main statements
 
-* `TauCeti.projective_ker_of_relationModule_surjective_of_h2_surjective`: a surjection from the
-  relation module onto `A(L)` which is onto on `H²` has projective kernel.
-* `TauCeti.nonempty_ker_linearEquiv_of_relationModule_surjective_of_h2_surjective`: for a
-  generating family with `[K : ℚ_p] + 2` members, that kernel is isomorphic to `ℤ_p[G]`.
+* {forward}`TauCeti.projective_ker_of_relationModule_surjective_of_h2_surjective`: a surjection from
+  the relation module onto $`A(L)` which is onto on $`H^2` has projective kernel.
+* {forward}`TauCeti.nonempty_ker_linearEquiv_of_relationModule_surjective_of_h2_surjective`: for a
+  generating family with $`[K : \mathbb{Q}_p] + 2` members, that kernel is isomorphic to
+  $`\mathbb{Z}_p[G]`.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.1.4),
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.1.4),
   (3.6.4), (5.6.6) and the proof of (7.4.2).
-* J.-P. Serre, *Local Fields*, Chapter IX, §§5–6.
+* J.-P. Serre, _Local Fields_, Chapter IX, §§5–6.
 -/
 
 public section
@@ -70,9 +77,9 @@ variable {K L : Type} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] 
   [Algebra ℚ_[p] K] [Algebra ℚ_[p] L] [IsScalarTower ℚ_[p] K L] [Module.Finite ℚ_[p] L]
   [ValuativeExtension ℚ_[p] L]
 
-/-- A map from the relation module to `A(L)` which is onto on `H²(G, -)` is bijective on
-`H-hat^2(S, -)` for every `p`-subgroup `S`: a class of `A(L)` restricting to a generator on every
-subgroup lies in its image, and both groups have `#S` elements. -/
+/-- A map from the relation module to $`A(L)` which is onto on $`H^2(G, -)` is bijective on
+$`\hat{H}^2(S, -)` for every {lean}`p`-subgroup {lean}`S`: a class of $`A(L)` restricting to a
+generator on every subgroup lies in its image, and both groups have $`\#S` elements. -/
 private theorem bijective_tateCohomology_two_res_of_surjective {ι : Type} [Fintype ι]
     {g : ι → L ≃ₐ[K] L} (hg : Subgroup.closure (Set.range g) = ⊤)
     (f : ofModuleMonoidAlgebra.obj (ModuleCat.of (MonoidAlgebra ℤ_[p] (L ≃ₐ[K] L))
@@ -123,11 +130,12 @@ private theorem bijective_tateCohomology_two_res_of_surjective {ι : Type} [Fint
 
 end LocalField
 
-/-- **A relation-module surjection onto `A(L)` which is onto on `H²` has projective kernel.** Let
-`L/K` be a finite Galois extension of finite extensions of `ℚ_p`, `g` a family generating
-`G = Gal(L/K)`, and `β` a surjection of `ℤ_p[G]`-modules from the relation module of `g` onto the
-`p`-adic completion `A(L)` of `Lˣ`. If `β` induces a surjection `H²(G, R) → H²(G, A(L))`, then the
-kernel of `β` is a projective `ℤ_p[G]`-module. -/
+/-- *A relation-module surjection onto $`A(L)` which is onto on $`H^2` has projective kernel.* Let
+$`L/K` be a finite Galois extension of finite extensions of $`\mathbb{Q}_p`, {lean}`g` a family
+generating $`G = \operatorname{Gal}(L/K)`, and {lean}`β` a surjection of $`\mathbb{Z}_p[G]`-modules
+from the relation module of {lean}`g` onto the {lean}`p`-adic completion $`A(L)` of $`L^x`. If
+{lean}`β` induces a surjection $`H^2(G, R) \to H^2(G, A(L))`, then the kernel of {lean}`β` is a
+projective $`\mathbb{Z}_p[G]`-module. -/
 theorem projective_ker_of_relationModule_surjective_of_h2_surjective {L K : Type} [Field L]
     [Field K] [Algebra K L] [Algebra ℚ_[p] L] [Module.Finite ℚ_[p] L] [Algebra ℚ_[p] K]
     [IsScalarTower ℚ_[p] K L] [IsGalois K L] {ι : Type} [Fintype ι] {g : ι → L ≃ₐ[K] L}
@@ -199,11 +207,13 @@ theorem projective_ker_of_relationModule_surjective_of_h2_surjective {L K : Type
           @Function.surjective_to_subsingleton _ _ _ h₃ _⟩
   exact .of_equiv e₁
 
-/-- **A relation-module surjection onto `A(L)` which is onto on `H²` has kernel `ℤ_p[G]`.** Let
-`L/K` be a finite Galois extension of finite extensions of `ℚ_p`, `g` a family of
-`[K : ℚ_p] + 2` elements generating `G = Gal(L/K)`, and `β` a surjection of `ℤ_p[G]`-modules from
-the relation module of `g` onto the `p`-adic completion `A(L)` of `Lˣ`. If `β` induces a
-surjection `H²(G, R) → H²(G, A(L))`, then the kernel of `β` is isomorphic to `ℤ_p[G]`. -/
+/-- *A relation-module surjection onto $`A(L)` which is onto on $`H^2` has kernel
+$`\mathbb{Z}_p[G]`.* Let $`L/K` be a finite Galois extension of finite extensions of
+$`\mathbb{Q}_p`, {lean}`g` a family of $`[K : \mathbb{Q}_p] + 2` elements generating
+$`G = \operatorname{Gal}(L/K)`, and {lean}`β` a surjection of $`\mathbb{Z}_p[G]`-modules from the
+relation module of {lean}`g` onto the {lean}`p`-adic completion $`A(L)` of $`L^x`. If {lean}`β`
+induces a surjection $`H^2(G, R) \to H^2(G, A(L))`, then the kernel of {lean}`β` is isomorphic to
+$`\mathbb{Z}_p[G]`. -/
 theorem nonempty_ker_linearEquiv_of_relationModule_surjective_of_h2_surjective {L K : Type}
     [Field L] [Field K] [Algebra K L] [Algebra ℚ_[p] L] [Module.Finite ℚ_[p] L] [Algebra ℚ_[p] K]
     [IsScalarTower ℚ_[p] K L] [IsGalois K L] {ι : Type} [Fintype ι] {g : ι → L ≃ₐ[K] L}

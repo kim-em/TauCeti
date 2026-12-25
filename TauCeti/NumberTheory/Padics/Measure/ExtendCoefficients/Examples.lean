@@ -11,6 +11,8 @@ import TauCeti.NumberTheory.Padics.Measure.ExtendCoefficients.Clopen
 import TauCeti.NumberTheory.Padics.Measure.IntegralUnitBall
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 
+set_option doc.verso true
+
 /-!
 # Arithmetic examples of coefficient extension
 
@@ -18,14 +20,14 @@ These examples compute extensions of integral Dirac measures and their restricti
 space, exhibit a rational unit measure outside the integral range, and compute coefficient
 extension, character evaluation, and the Amice transform of pure tensors.
 
-For the Amice-transform identity, use `ext n <;> simp` to simplify each power series coefficient.
-This uses `AbstractMeasure.amiceTransform_extendScalars` and
-`AbstractMeasure.amiceTransform_extendCoefficients_of_finite`. The source coefficient ring is
-finite free over `ℤ_[p]`, the target is a complete ultrametric normed field, and both actions of
-`ℤ_[p]` are continuous. The coefficient map is a `ℤ_[p]`-algebra map with image in the closed
-unit ball. For the coefficient map `algebraMap O L`, the same calculation uses the compatible
-scalar tower `ℤ_[p] → O → L` and
-`AbstractMeasure.amiceTransform_extendCoefficients_algebraMap`.
+For the Amice-transform identity, use {tactic}`ext n <;> simp` to simplify each power series
+coefficient. This uses {name}`AbstractMeasure.amiceTransform_extendScalars` and
+{name}`AbstractMeasure.amiceTransform_extendCoefficients_of_finite`. The source coefficient ring is
+finite free over $`\mathbb{Z}_p`, the target is a complete ultrametric normed field, and both
+actions of $`\mathbb{Z}_p` are continuous. The coefficient map is a $`\mathbb{Z}_p`-algebra map with
+image in the closed unit ball. For the coefficient map {name}`algebraMap` from $`O` to $`L`, the
+same calculation uses the compatible scalar tower $`\mathbb{Z}_p \to O \to L` and
+{name}`AbstractMeasure.amiceTransform_extendCoefficients_algebraMap`.
 -/
 
 noncomputable section

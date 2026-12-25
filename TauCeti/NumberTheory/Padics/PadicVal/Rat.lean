@@ -6,37 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Vanishing and denominators of the `p`-adic valuation of a rational number
+# Vanishing and denominators of the $`p`-adic valuation of a rational number
 
-This file characterises when the `p`-adic valuation of a nonzero rational number vanishes,
-compares the valuations of two rational numbers with sum `1`, and reads the multiplicity of `p` in
+This file characterises when the $`p`-adic valuation of a nonzero rational number vanishes,
+compares the valuations of two rational numbers with sum $`1`, and reads the multiplicity of $`p` in
 the denominator of a rational number off its valuation.
 
 ## Main results
 
-* `padicValRat.eq_zero_iff`: a nonzero rational number has `p`-adic valuation zero
-  exactly when `p` divides neither its numerator nor its denominator.
-* `padicValRat.prime_pow_eq_zero`: a power of a prime `q` has valuation zero at every prime
-  `p ≠ q`.
-* `padicValRat.eq_zero_of_add_eq_one_of_pos` and `padicValRat.eq_of_add_eq_one_of_neg`: if
-  `x + y = 1`, then `v_p(x) > 0` forces `v_p(y) = 0`, and `v_p(x) < 0` forces `v_p(y) = v_p(x)`.
-* `padicValRat.max_natAbs_eq_of_add_eq_one`: if `x + y = 1`, then `x` and `y` have the common
-  denominator `w = x.den`, and `max(|v_p(x)|, |v_p(y)|)` is the largest of the valuations of the
-  three terms of `x.num + y.num = w`.
-* `padicValRat.toNat_neg`: the multiplicity of `p` in the denominator of `q` is the negative part
-  of `v_p(q)`.
-* `Rat.multiplicity_den_add_of_lt`: if `p` divides the denominator of `r` to a higher power than
-  that of `q`, then it divides the denominator of `q + r` to the same power as that of `r`.
+* {forward}`padicValRat.eq_zero_iff`: a nonzero rational number has $`p`-adic valuation zero
+  exactly when $`p` divides neither its numerator nor its denominator.
+* {forward}`padicValRat.prime_pow_eq_zero`: a power of a prime $`q` has valuation zero at every
+  prime $`p \ne q`.
+* {forward}`padicValRat.eq_zero_of_add_eq_one_of_pos` and
+  {forward}`padicValRat.eq_of_add_eq_one_of_neg`: if $`x + y = 1`, then $`v_p(x) > 0` forces
+  $`v_p(y) = 0`, and $`v_p(x) < 0` forces $`v_p(y) = v_p(x)`.
+* {forward}`padicValRat.max_natAbs_eq_of_add_eq_one`: if $`x + y = 1`, then $`x` and $`y` have the
+  common denominator {forward_lean (ns := padicValRat)}`(w : ℕ) = (x : ℚ).den`, and
+  $`\max(|v_p(x)|, |v_p(y)|)` is the largest of the valuations of the three terms of
+  {forward_lean (ns := padicValRat)}`(x : ℚ).num + (y : ℚ).num = (w : ℤ)`.
+* {forward}`padicValRat.toNat_neg`: the multiplicity of $`p` in the denominator of $`q` is the
+  negative part of $`v_p(q)`.
+* {forward}`Rat.multiplicity_den_add_of_lt`: if $`p` divides the denominator of $`r` to a higher
+  power than that of $`q`, then it divides the denominator of $`q + r` to the same power as that of
+  $`r`.
 -/
 
 public section
 
 namespace padicValRat
 
-/-- A nonzero rational number has `p`-adic valuation zero exactly when the prime `p` divides
-neither its numerator nor its denominator. -/
+/-- A nonzero rational number has {lean}`p`-adic valuation zero exactly when the prime {lean}`p`
+divides neither its numerator nor its denominator. -/
 theorem eq_zero_iff {p : ℕ} [hp : Fact p.Prime] {q : ℚ} (hq : q ≠ 0) :
     padicValRat p q = 0 ↔ ¬ p ∣ q.num.natAbs ∧ ¬ p ∣ q.den := by
   have hnum : padicValInt p q.num = 0 ↔ ¬ p ∣ q.num.natAbs := by
@@ -47,14 +53,14 @@ theorem eq_zero_iff {p : ℕ} [hp : Fact p.Prime] {q : ℚ} (hq : q ≠ 0) :
   rw [padicValRat_def, ← hnum, ← hden]
   rcases Rat.num_or_den_zero_padicVal q hp.out with h | h <;> simp [h, hp.out.ne_one, hq]
 
-/-- A power of a prime `q` has `p`-adic valuation zero at every prime `p ≠ q`. -/
+/-- A power of a prime {lean}`q` has {lean}`p`-adic valuation zero at every prime $`p \ne q`. -/
 theorem prime_pow_eq_zero {p q : ℕ} [Fact p.Prime] (hq : q.Prime) (hpq : p ≠ q) (m : ℕ) :
     padicValRat p (q ^ m) = 0 := by
   have := Fact.mk hq
   rw [← Nat.cast_pow, padicValRat.of_nat, multiplicity_prime_prime_pow m hpq, Nat.cast_zero]
 
-/-- If `x + y = 1` and `x` has positive `p`-adic valuation, then `y` has `p`-adic valuation
-zero. -/
+/-- If $`x + y = 1` and {lean}`x` has positive {lean}`p`-adic valuation, then {lean}`y` has
+{lean}`p`-adic valuation zero. -/
 theorem eq_zero_of_add_eq_one_of_pos {p : ℕ} [Fact p.Prime] {x y : ℚ} (hxy : x + y = 1)
     (hx : 0 < padicValRat p x) : padicValRat p y = 0 := by
   rcases eq_or_ne y 0 with rfl | hy
@@ -65,8 +71,8 @@ theorem eq_zero_of_add_eq_one_of_pos {p : ℕ} [Fact p.Prime] {x y : ℚ} (hxy :
     (neg_ne_zero.2 hx0) (by rwa [padicValRat.one, padicValRat.neg])
   rwa [padicValRat.one, hy'] at h
 
-/-- If `x + y = 1` and `x` has negative `p`-adic valuation, then `y` has the same `p`-adic
-valuation as `x`. -/
+/-- If $`x + y = 1` and {lean}`x` has negative {lean}`p`-adic valuation, then {lean}`y` has the same
+{lean}`p`-adic valuation as {lean}`x`. -/
 theorem eq_of_add_eq_one_of_neg {p : ℕ} [Fact p.Prime] {x y : ℚ} (hxy : x + y = 1)
     (hx : padicValRat p x < 0) : padicValRat p y = padicValRat p x := by
   have hx0 : x ≠ 0 := by rintro rfl; simp at hx
@@ -76,9 +82,11 @@ theorem eq_of_add_eq_one_of_neg {p : ℕ} [Fact p.Prime] {x y : ℚ} (hxy : x + 
     one_ne_zero (by rwa [padicValRat.one, padicValRat.neg])
   rwa [padicValRat.neg, hy'] at h
 
-/-- If `x + y = 1`, write `x = u / w` and `y = v / w` in lowest terms, with `u = x.num`,
-`v = y.num` and the common denominator `w = x.den`, so that `u + v = w`. Then at every prime `p`
-the larger of `|v_p(x)|` and `|v_p(y)|` is the largest of `v_p(u)`, `v_p(v)` and `v_p(w)`. -/
+/-- If $`x + y = 1`, write $`x = u / w` and $`y = v / w` in lowest terms, with $`u` = {lean}`x.num`,
+$`v` = {lean}`y.num` and the common denominator
+{forward_lean (ns := padicValRat)}`(w : ℕ) = (x : ℚ).den`, so that $`u + v = w`. Then at every prime
+{lean}`p` the larger of $`|v_p(x)|` and $`|v_p(y)|` is the largest of $`v_p(u)`, $`v_p(v)` and
+$`v_p(w)`. -/
 theorem max_natAbs_eq_of_add_eq_one {p : ℕ} [hp : Fact p.Prime] {x y : ℚ} (hxy : x + y = 1) :
     max (padicValRat p x).natAbs (padicValRat p y).natAbs =
       max (padicValInt p x.num) (max (padicValInt p y.num) (padicValNat p x.den)) := by
@@ -91,15 +99,15 @@ theorem max_natAbs_eq_of_add_eq_one {p : ℕ} [hp : Fact p.Prime] {x y : ℚ} (h
   simp only [padicValRat_def, hden, Nat.padicValNat_def] at h₁ h₂ hx hy ⊢
   omega
 
-/-- The `p`-adic valuation of a rational number is at least minus the multiplicity of `p` in its
-denominator. -/
+/-- The {lean}`p`-adic valuation of a rational number is at least minus the multiplicity of
+{lean}`p` in its denominator. -/
 theorem neg_multiplicity_den_le (p : ℕ) (q : ℚ) :
     -(multiplicity p q.den : ℤ) ≤ padicValRat p q := by
   rw [padicValRat_def]
   omega
 
-/-- At a prime `p`, the multiplicity of `p` in the denominator of a rational number is the
-negative part of its `p`-adic valuation. -/
+/-- At a prime {lean}`p`, the multiplicity of {lean}`p` in the denominator of a rational number is
+the negative part of its {lean}`p`-adic valuation. -/
 theorem toNat_neg {p : ℕ} [hp : Fact p.Prime] (q : ℚ) :
     (-padicValRat p q).toNat = multiplicity p q.den := by
   rw [padicValRat_def]
@@ -109,9 +117,9 @@ end padicValRat
 
 namespace Rat
 
-/-- **Ultrametric property of the denominator.** If `p` divides the denominator of `r` to a higher
-power than that of `q`, then it divides the denominator of `q + r` to exactly the same power as
-that of `r`. -/
+/-- *Ultrametric property of the denominator.* If {lean}`p` divides the denominator of {lean}`r` to
+a higher power than that of {lean}`q`, then it divides the denominator of $`q + r` to exactly the
+same power as that of {lean}`r`. -/
 theorem multiplicity_den_add_of_lt {p : ℕ} [Fact p.Prime] {q r : ℚ}
     (h : multiplicity p q.den < multiplicity p r.den) :
     multiplicity p (q + r).den = multiplicity p r.den := by

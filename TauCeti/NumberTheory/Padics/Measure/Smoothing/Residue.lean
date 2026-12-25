@@ -12,56 +12,65 @@ public import TauCeti.NumberTheory.Padics.Measure.Translation
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.ZMod.FinEquiv
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue masses of the smoothed Bernoulli measure
 
-Let `a` be a natural number prime to `p`, and let `μ_a` be the smoothed Bernoulli measure on
-`ℤ_p`, the integral measure whose Amice transform `F_a` satisfies `T f_a F_a = f_a - a` for the
-cyclotomic series `f_a = ∑_{i < a} (1 + T) ^ i`. This file computes the mass `c_m(r)` that `μ_a`
-gives to each residue class `r` modulo `q = p ^ m`:
+Let $`a` be a natural number prime to $`p`, and let $`\mu_a` be the smoothed Bernoulli measure on
+$`\mathbb{Z}_p`, the integral measure whose Amice transform $`F_a` satisfies $`T f_a F_a = f_a - a`
+for the cyclotomic series $`f_a = \sum_{i < a} (1 + T)^i`. This file computes the mass $`c_m(r)`
+that $`\mu_a` gives to each residue class $`r` modulo $`q = p^m`:
 
-`c_m(r) = (a - 1) / 2 + (r.val - a v_r) / q`, where `v_r = (a⁻¹ r).val`.
+$`c_m(r) = (a - 1) / 2 + (\operatorname{val}(r) - a v_r) / q`, where
+$`v_r = \operatorname{val}(a^{-1} r)`.
 
-Here `r.val` is the least nonnegative representative of `r`, and the inverse of `a` is taken in
-`ZMod q`. These are the finite projections of `μ_a`: over all depths they determine it, and they
-are the finite data through which the twists of `μ_a` by characters of `p`-power level are
-computed.
+Here {name}`ZMod.val` of $`r` is the least nonnegative representative of $`r`, and the inverse of
+$`a` is taken in {forward_lean}`ZMod q`. These are the finite projections of $`\mu_a`: over all
+depths they determine it, and they are the finite data through which the twists of $`\mu_a` by
+characters of $`p`-power level are computed.
 
-Since `(1 + T) ^ a - 1 = T f_a`, the equation for `F_a` says that translating `μ_a` by `a` changes
-it by `∑_{i < a} δ_i - a δ_0`. Projecting to `ZMod q` gives the recurrence
+Since $`(1 + T)^a - 1 = T f_a`, the equation for $`F_a` says that translating $`\mu_a` by $`a`
+changes it by $`\sum_{i < a} \delta_i - a \delta_0`. Projecting to {forward_lean}`ZMod q` gives the
+recurrence
 
-`c_m(r - a) - c_m(r) = #{i < a | i ≡ r} - a [r = 0]`.
+$`c_m(r - a) - c_m(r) = \#\{i < a \mid i \equiv r\} - a [r = 0]`.
 
 The candidate satisfies the same recurrence, because of the two least-residue carries
-`(r - a).val = r.val - a + q #{i < a | i ≡ r}` (`ZMod.val_sub_natCast`) and
-`1 + (v - 1).val = if v = 0 then q else v.val` (`ZMod.one_add_val_sub_one`). Both families also
-have total mass `(a - 1) / 2`. Since `a` is a unit modulo `q`, a function on `ZMod q` with values in
-a torsion-free additive group, such as `ℚ_p`, is determined by its differences along `a` and its sum
-(`ZMod.eq_of_apply_add_sub_eq_of_sum_eq`), so the masses equal the candidate. The modulus
-`q = p ^ m` is inverted in `ℚ`; depth `m = 0` is allowed, and gives the single mass `(a - 1) / 2`.
+$`\operatorname{val}(r - a) = \operatorname{val}(r) - a + q \#\{i < a \mid i \equiv r\}`
+({name}`ZMod.val_sub_natCast`) and
+$`1 + \operatorname{val}(v - 1) = \begin{cases} q & \text{if } v = 0 \\ \operatorname{val}(v) & \text{otherwise} \end{cases}`
+({name}`ZMod.one_add_val_sub_one`). Both families also have total mass $`(a - 1) / 2`. Since $`a` is
+a unit modulo $`q`, a function on {forward_lean}`ZMod q` with values in a torsion-free additive
+group, such as $`\mathbb{Q}_p`, is determined by its differences along $`a` and its sum
+({name}`ZMod.eq_of_apply_add_sub_eq_of_sum_eq`), so the masses equal the candidate. The modulus
+$`q = p^m` is inverted in $`\mathbb{Q}`; depth $`m = 0` is allowed, and gives the single mass
+$`(a - 1) / 2`.
 
 ## Main definitions
 
-* `TauCeti.smoothingResidueCandidate a q r`: the rational number
-  `(a - 1) / 2 + (r.val - a (a⁻¹ r).val) / q`.
+* {forward_lean}`TauCeti.smoothingResidueCandidate a q r`: the rational number
+  $`(a - 1) / 2 + (\operatorname{val}(r) - a \operatorname{val}(a^{-1} r)) / q`.
 
 ## Main results
 
-* `AbstractMeasure.map_addRight_natCast_sub_self_of_smoothing`: translating `μ_a` by `a` changes
-  it by `∑_{i < a} δ_i - a δ_0`.
-* `AbstractMeasure.finiteProjection_sub_natCast_sub_of_smoothing`: the recurrence for the residue
-  masses of `μ_a`.
-* `TauCeti.smoothingResidueCandidate_sub_natCast_sub`: the same recurrence for the candidate.
-* `TauCeti.sum_smoothingResidueCandidate`: the candidate masses sum to `(a - 1) / 2`.
-* `AbstractMeasure.finiteProjection_eq_smoothingResidueCandidate`: the residue masses of `μ_a` are
-  the candidate masses.
-* `TauCeti.smoothingResidueCandidate_eq_sum`: the candidate mass of a residue class modulo `p ^ m`
-  is the sum of the candidate masses of its lifts modulo `p ^ n`, `m ≤ n`.
+* {forward}`AbstractMeasure.map_addRight_natCast_sub_self_of_smoothing`: translating $`\mu_a` by
+  $`a` changes it by $`\sum_{i < a} \delta_i - a \delta_0`.
+* {forward}`AbstractMeasure.finiteProjection_sub_natCast_sub_of_smoothing`: the recurrence for the
+  residue masses of $`\mu_a`.
+* {forward}`TauCeti.smoothingResidueCandidate_sub_natCast_sub`: the same recurrence for the
+  candidate.
+* {forward}`TauCeti.sum_smoothingResidueCandidate`: the candidate masses sum to $`(a - 1) / 2`.
+* {forward}`AbstractMeasure.finiteProjection_eq_smoothingResidueCandidate`: the residue masses of
+  $`\mu_a` are the candidate masses.
+* {forward}`TauCeti.smoothingResidueCandidate_eq_sum`: the candidate mass of a residue class modulo
+  $`p^m` is the sum of the candidate masses of its lifts modulo $`p^n`, $`m \le n`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Essential Number
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Essential Number
   Theory 4 (2025), Proposition 3.16 and Propositions 4.4–4.6.
 -/
 
@@ -72,10 +81,11 @@ open scoped AbstractMeasure
 
 namespace TauCeti
 
-/-- The candidate mass `(a - 1) / 2 + (r.val - a (a⁻¹ r).val) / q` of the residue class `r` modulo
-`q` under the smoothed Bernoulli measure `μ_a`; the inverse of `a` is taken in `ZMod q`. When `a`
-is prime to `p` and `q = p ^ m`, it is the mass that `μ_a` gives to `r`
-(`AbstractMeasure.finiteProjection_eq_smoothingResidueCandidate`). -/
+/-- The candidate mass $`(a - 1) / 2 + (\operatorname{val}(r) - a \operatorname{val}(a^{-1} r)) / q`
+of the residue class {lean}`r` modulo {lean}`q` under the smoothed Bernoulli measure $`\mu_a`; the
+inverse of {lean}`a` is taken in {lean}`ZMod q`. When {lean}`a` is prime to $`p` and $`q = p^m`, it
+is the mass that $`\mu_a` gives to {lean}`r`
+({forward}`AbstractMeasure.finiteProjection_eq_smoothingResidueCandidate`). -/
 def smoothingResidueCandidate (a q : ℕ) (r : ZMod q) : ℚ :=
   ((a : ℚ) - 1) / 2 + ((r.val : ℚ) - a * (((a : ZMod q)⁻¹ * r).val : ℚ)) / q
 
@@ -83,14 +93,14 @@ theorem smoothingResidueCandidate_def (a q : ℕ) (r : ZMod q) :
     smoothingResidueCandidate a q r =
       ((a : ℚ) - 1) / 2 + ((r.val : ℚ) - a * (((a : ZMod q)⁻¹ * r).val : ℚ)) / q := (rfl)
 
-/-- The trivial smoothing `a = 1` gives every residue class mass zero. -/
+/-- The trivial smoothing $`a = 1` gives every residue class mass zero. -/
 @[simp]
 theorem smoothingResidueCandidate_one_left (q : ℕ) (r : ZMod q) :
     smoothingResidueCandidate 1 q r = 0 := by
   simp [smoothingResidueCandidate_def, ZMod.inv_one]
 
-/-- **The residue recurrence for the candidate masses**: for `a` a unit modulo `q`,
-`c(r - a) - c(r) = #{i < a | i ≡ r} - a [r = 0]`. -/
+/-- *The residue recurrence for the candidate masses*: for {lean}`a` a unit modulo {lean}`q`,
+$`c(r - a) - c(r) = \#\{i < a \mid i \equiv r\} - a [r = 0]`. -/
 theorem smoothingResidueCandidate_sub_natCast_sub {a q : ℕ} [NeZero q] (ha : IsUnit (a : ZMod q))
     (r : ZMod q) :
     smoothingResidueCandidate a q (r - a) - smoothingResidueCandidate a q r =
@@ -121,8 +131,8 @@ theorem smoothingResidueCandidate_sub_natCast_sub {a q : ℕ} [NeZero q] (ha : I
   · simp only [hr, ↓reduceIte] at h₂ ⊢
     linear_combination -(a : ℚ) * h₂
 
-/-- The candidate masses modulo `q` sum to the total mass `(a - 1) / 2`, for `a` a unit modulo
-`q`. -/
+/-- The candidate masses modulo {lean}`q` sum to the total mass $`(a - 1) / 2`, for {lean}`a` a unit
+modulo {lean}`q`. -/
 theorem sum_smoothingResidueCandidate {a q : ℕ} [NeZero q] (ha : IsUnit (a : ZMod q)) :
     ∑ r : ZMod q, smoothingResidueCandidate a q r = ((a : ℚ) - 1) / 2 := by
   -- multiplication by the unit `a⁻¹` permutes the residues
@@ -154,9 +164,10 @@ section Normed
 variable {R : Type*} [NormedCommRing R] [Algebra ℤ_[p] R] [IsUltrametricDist R] [CompleteSpace R]
   [IsBoundedSMul ℤ_[p] R]
 
-/-- **Translating the smoothed Bernoulli measure**: if the Amice transform `A` of `μ` satisfies
-`T f_a A = f_a - a`, then translating `μ` by `a` changes it by `∑_{i < a} δ_i - a δ_0`. This is the
-equation for `A` read through `(1 + T) ^ a - 1 = T f_a`. -/
+/-- *Translating the smoothed Bernoulli measure*: if the Amice transform $`A` of {lean}`μ` satisfies
+$`T f_a A = f_a - a`, then translating {lean}`μ` by {lean}`a` changes it by
+$`\sum_{i < a} \delta_i - a \delta_0`. This is the equation for $`A` read through
+$`(1 + T)^a - 1 = T f_a`. -/
 theorem map_addRight_natCast_sub_self_of_smoothing (μ : D(ℤ_[p], R)) {a : ℕ}
     (hμ : X * cyclotomicSeries a * μ.amiceTransform = cyclotomicSeries a - C (a : R)) :
     map (ContinuousMap.addRight (a : ℤ_[p])) μ - μ =
@@ -167,9 +178,9 @@ theorem map_addRight_natCast_sub_self_of_smoothing (μ : D(ℤ_[p], R)) {a : ℕ
   simp only [amiceTransform_dirac, binomialSeries_nat, binomialSeries_zero, ← cyclotomicSeries_def,
     nsmul_eq_mul, mul_one, map_natCast]
 
-/-- **The residue recurrence for the smoothed Bernoulli measure**: if the Amice transform `A` of `μ`
-satisfies `T f_a A = f_a - a`, then the masses `c(r)` of `μ` on the residue classes modulo `p ^ m`
-satisfy `c(r - a) - c(r) = #{i < a | i ≡ r} - a [r = 0]`. -/
+/-- *The residue recurrence for the smoothed Bernoulli measure*: if the Amice transform $`A` of
+{lean}`μ` satisfies $`T f_a A = f_a - a`, then the masses $`c(r)` of {lean}`μ` on the residue
+classes modulo $`p^m` satisfy $`c(r - a) - c(r) = \#\{i < a \mid i \equiv r\} - a [r = 0]`. -/
 theorem finiteProjection_sub_natCast_sub_of_smoothing (μ : D(ℤ_[p], R)) {a : ℕ}
     (hμ : X * cyclotomicSeries a * μ.amiceTransform = cyclotomicSeries a - C (a : R)) (m : ℕ)
     (r : ZMod (p ^ m)) :
@@ -196,10 +207,11 @@ theorem finiteProjection_sub_natCast_sub_of_smoothing (μ : D(ℤ_[p], R)) {a : 
 
 end Normed
 
-/-- **The residue masses of the smoothed Bernoulli measure**: if the Amice transform `A` of a
-`ℤ_p`-valued measure `μ` on `ℤ_p` satisfies `T f_a A = f_a - a`, with `a` prime to `p`, then, in
-`ℚ_p`, the mass of `μ` on the residue class `r` modulo `q = p ^ m` is
-`(a - 1) / 2 + (r.val - a (a⁻¹ r).val) / q`. -/
+/-- *The residue masses of the smoothed Bernoulli measure*: if the Amice transform $`A` of a
+$`\mathbb{Z}_p`-valued measure {lean}`μ` on $`\mathbb{Z}_p` satisfies $`T f_a A = f_a - a`, with
+{lean}`a` prime to {lean}`p`, then, in $`\mathbb{Q}_p`, the mass of {lean}`μ` on the residue class
+{lean}`r` modulo $`q = p^m` is
+$`(a - 1) / 2 + (\operatorname{val}(r) - a \operatorname{val}(a^{-1} r)) / q`. -/
 theorem finiteProjection_eq_smoothingResidueCandidate (μ : D(ℤ_[p], ℤ_[p])) {a : ℕ}
     (ha : IsUnit (a : ℤ_[p]))
     (hμ : X * cyclotomicSeries a * μ.amiceTransform = cyclotomicSeries a - C (a : ℤ_[p]))
@@ -232,9 +244,9 @@ namespace TauCeti
 
 open AbstractMeasure
 
-/-- **Refining the candidate masses**: for `a` prime to `p` and `m ≤ n`, the candidate mass of a
-residue class modulo `p ^ m` is the sum of the candidate masses of the residue classes modulo
-`p ^ n` above it. Both sides are masses of the smoothed Bernoulli measure. -/
+/-- *Refining the candidate masses*: for {lean}`a` prime to {lean}`p` and $`m \le n`, the candidate
+mass of a residue class modulo $`p^m` is the sum of the candidate masses of the residue classes
+modulo $`p^n` above it. Both sides are masses of the smoothed Bernoulli measure. -/
 theorem smoothingResidueCandidate_eq_sum {p : ℕ} [Fact p.Prime] {a : ℕ} (ha : ¬p ∣ a)
     {m n : ℕ} (hmn : m ≤ n) (r : ZMod (p ^ m)) :
     smoothingResidueCandidate a (p ^ m) r =

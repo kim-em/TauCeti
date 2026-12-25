@@ -10,44 +10,55 @@ public import TauCeti.Algebra.MonoidAlgebra.Augmentation.Basic
 public import TauCeti.GroupTheory.QuotientGroup.Map
 public import TauCeti.GroupTheory.QuotientGroup.PowMonoidHom
 public import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The p-adic completion of a multiplicative group
 
-For a prime `p` and a commutative monoid `L`, this file constructs the inverse limit
+For a prime $`p` and a commutative monoid $`L`, this file constructs the inverse limit
 
-`A(L) = lim_m Lˣ / (Lˣ)^(p^m)`.
+$`A(L) = \lim_m L^x / (L^x)^{p^m}`.
 
 The carrier is the subgroup of the product of the power-class groups consisting of compatible
-families.  Its `ℤ_p`-module structure is intrinsic: at level `m`, a `p`-adic integer acts
-through its residue modulo `p^m`.  For a commutative semiring algebra, algebra automorphisms
+families. Its $`\mathbb{Z}_p`-module structure is intrinsic: at level $`m`, a $`p`-adic integer acts
+through its residue modulo $`p^m`. For a commutative semiring algebra, algebra automorphisms
 preserve power subgroups and therefore act on the whole inverse limit.
 
-For a finite extension `L` of `ℚ_p`, this completed multiplicative module is the one used in
-local reciprocity and in the Galois-module theory of local units, where it is finitely generated
-over `ℤ_p`. This file imposes no such hypothesis and proves no finiteness statement: it supplies
-the carrier, its `ℤ_p`-module structure, its functoriality in monoid homomorphisms, and its
-Galois action. Finite generation is proved in
-`TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Finite`.
+For a finite extension $`L` of $`\mathbb{Q}_p`, this completed multiplicative module is the one used
+in local reciprocity and in the Galois-module theory of local units, where it is finitely generated
+over $`\mathbb{Z}_p`. This file imposes no such hypothesis and proves no finiteness statement: it
+supplies the carrier, its $`\mathbb{Z}_p`-module structure, its functoriality in monoid
+homomorphisms, and its Galois action. Finite generation is proved in
+{module -checked}`TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Finite`.
 
 ## Main declarations
 
-* `padicCompletionUnits`: the inverse-limit carrier `A(L)`.
-* `padicCompletionUnitsPadicModule`: its intrinsic `ℤ_p`-module structure.
-* `padicCompletionUnitsMap`: the map of completions induced by a monoid homomorphism.
-* `padicCompletionUnitsAut`: the coordinatewise Galois action.
-* `padicCompletionUnitsRepresentation`: the `ℤ_p`-linear Galois representation on `A(L)`.
-* `padicCompletionUnitsCongr`: the isomorphism `A(L) ≃* A(L')` induced by `L ≃* L'`.
-* `padicCompletionUnitsModule`: the integral `ℤ_p[Gal(L/K)]`-module structure on `A(L)`, namely
-  Mathlib's `Representation.asModule` structure of `padicCompletionUnitsRepresentation`.
-* `MonoidAlgebra.smul_padicCompletionUnitsOf`: a group-algebra element acts on the class of a unit
-  through the classes of its conjugates.
-* `MonoidAlgebra.smul_padicCompletionUnitsOf_of_forall_eq`: on the class of a unit fixed by every
-  automorphism, the group algebra acts through the augmentation.
+* {forward (full := TauCeti.padicCompletionUnits)}`padicCompletionUnits`: the inverse-limit carrier
+  $`A(L)`.
+* {forward (full := TauCeti.padicCompletionUnitsPadicModule)}`padicCompletionUnitsPadicModule`: its
+  intrinsic $`\mathbb{Z}_p`-module structure.
+* {forward (full := TauCeti.padicCompletionUnitsMap)}`padicCompletionUnitsMap`: the map of
+  completions induced by a monoid homomorphism.
+* {forward (full := TauCeti.padicCompletionUnitsAut)}`padicCompletionUnitsAut`: the coordinatewise
+  Galois action.
+* {forward (full := TauCeti.padicCompletionUnitsRepresentation)}`padicCompletionUnitsRepresentation`:
+  the $`\mathbb{Z}_p`-linear Galois representation on $`A(L)`.
+* {forward (full := TauCeti.padicCompletionUnitsCongr)}`padicCompletionUnitsCongr`: the isomorphism
+  $`A(L) \simeq_{*} A(L')` induced by $`L \simeq_{*} L'`.
+* {forward (full := TauCeti.padicCompletionUnitsModule)}`padicCompletionUnitsModule`: the integral
+  $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-module structure on $`A(L)`, namely Mathlib's
+  {name}`Representation.asModule` structure of
+  {forward (full := TauCeti.padicCompletionUnitsRepresentation)}`padicCompletionUnitsRepresentation`.
+* {forward}`MonoidAlgebra.smul_padicCompletionUnitsOf`: a group-algebra element acts on the class of
+  a unit through the classes of its conjugates.
+* {forward}`MonoidAlgebra.smul_padicCompletionUnitsOf_of_forall_eq`: on the class of a unit fixed by
+  every automorphism, the group algebra acts through the augmentation.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, §VII.4.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, §VII.4.
 -/
 
 public section
@@ -62,7 +73,7 @@ section CommMonoid
 
 variable [CommMonoid L]
 
-/-- The transition map from `p^(m+1)`-power classes to `p^m`-power classes. -/
+/-- The transition map from $`p^{m+1}`-power classes to $`p^m`-power classes. -/
 def padicCompletionTransition (m : ℕ) :
     (Lˣ ⧸ (powMonoidHom (p ^ (m + 1)) : Lˣ →* Lˣ).range) →*
       (Lˣ ⧸ (powMonoidHom (p ^ m) : Lˣ →* Lˣ).range) :=
@@ -78,7 +89,7 @@ theorem padicCompletionTransition_mk (m : ℕ) (x : Lˣ) :
       (x : Lˣ ⧸ (powMonoidHom (p ^ m) : Lˣ →* Lˣ).range) :=
   QuotientGroup.mapOfLE_mk _ x
 
-/-- `A(L) = lim_m Lˣ/(Lˣ)^(p^m)`, realized as the subgroup of compatible families in the
+/-- $`A(L) = \lim_m L^x/(L^x)^{p^m}`, realized as the subgroup of compatible families in the
 product of the power-class groups. -/
 def padicCompletionUnits :
     Subgroup (∀ m : ℕ, Lˣ ⧸ (powMonoidHom (p ^ m) : Lˣ →* Lˣ).range) :=
@@ -89,8 +100,8 @@ def padicCompletionUnits :
 -- Recorded directly: deriving this structure through the product of the power-class groups is
 -- slow enough to defeat instance searches built on top of it, such as the one for the quotient
 -- of `Additive A(L)` by a submodule.
-/-- `A(L)` is a commutative group, with the pointwise group structure of compatible families of
-power classes inherited from the product `∏ₘ Lˣ/(Lˣ)^(p^m)`. -/
+/-- $`A(L)` is a commutative group, with the pointwise group structure of compatible families of
+power classes inherited from the product $`\prod_m L^\times/(L^\times)^{p^m}`. -/
 instance : CommGroup ↑(padicCompletionUnits p L) := inferInstance
 
 /-- A compatible family is characterized by the transition equation at every level. -/
@@ -102,12 +113,12 @@ theorem mem_padicCompletionUnits_iff
   rw [padicCompletionUnits, Subgroup.mem_iInf]
   rfl
 
-/-- The canonical homomorphism from `Lˣ` to its `p`-adic completion. -/
+/-- The canonical homomorphism from $`L^x` to its {lean}`p`-adic completion. -/
 def padicCompletionUnitsOf : Lˣ →* ↑(padicCompletionUnits p L) :=
   MonoidHom.codRestrict (MonoidHom.pi fun _ ↦ QuotientGroup.mk' _) _ (by
     simp)
 
-/-- The `m`-th coordinate of the canonical map is the power-class quotient map. -/
+/-- The {lean}`m`-th coordinate of the canonical map is the power-class quotient map. -/
 @[simp]
 theorem padicCompletionUnitsOf_apply (x : Lˣ) (m : ℕ) :
     (padicCompletionUnitsOf p L x).val m =
@@ -146,8 +157,8 @@ section PadicModule
 
 variable [Fact p.Prime]
 
-/-- A `p`-adic integer acts on `A(L)` by truncated exponentiation: at level `m` it acts through
-its residue modulo `p^m`. -/
+/-- A {lean}`p`-adic integer acts on $`A(L)` by truncated exponentiation: at level $`m` it acts
+through its residue modulo $`p^m`. -/
 instance padicCompletionUnitsSMul : SMul ℤ_[p] (Additive ↑(padicCompletionUnits p L)) where
   smul a x := Additive.ofMul ⟨fun m ↦ x.toMul.val m ^ a.appr m, by
       rw [mem_padicCompletionUnits_iff]
@@ -164,7 +175,7 @@ theorem padicCompletionUnits_smul_apply (a : ℤ_[p])
     (a • x).toMul.val m = x.toMul.val m ^ a.appr m :=
   (rfl)
 
-/-- The intrinsic `ℤ_p`-module structure on the completed multiplicative group. -/
+/-- The intrinsic $`\mathbb{Z}_p`-module structure on the completed multiplicative group. -/
 instance padicCompletionUnitsPadicModule :
     Module ℤ_[p] (Additive ↑(padicCompletionUnits p L)) where
   one_smul x := by
@@ -198,14 +209,14 @@ instance padicCompletionUnitsPadicModule :
       pow_eq_pow_of_modEq (PadicInt.appr_natCast_modEq 0 m)
         (QuotientGroup.pow_eq_one_quotient_range_powMonoidHom _ (x.toMul.val m))
 
-/-- The `ℤ_p`-action extends the intrinsic natural-number action on the completion. -/
+/-- The $`\mathbb{Z}_p`-action extends the intrinsic natural-number action on the completion. -/
 @[simp]
 theorem padicCompletionUnits_natCast_smul (n : ℕ)
     (x : Additive ↑(padicCompletionUnits p L)) :
     (n : ℤ_[p]) • x = n • x :=
   Nat.cast_smul_eq_nsmul ℤ_[p] n x
 
-/-- Adding a `p ^ m`-multiple in `A(L)` does not change the level-`m` coordinate. -/
+/-- Adding a $`p^m`-multiple in $`A(L)` does not change the level-{lean}`m` coordinate. -/
 theorem padicCompletionUnits_add_pow_smul_apply (m : ℕ)
     (y z : Additive ↑(padicCompletionUnits p L)) :
     (y + (p : ℤ_[p]) ^ m • z).toMul.val m = y.toMul.val m := by
@@ -221,8 +232,8 @@ namespace AddMonoidHom
 
 variable {p : ℕ} {L : Type*} [CommMonoid L]
 
-/-- If `p` is invertible in the source semiring, its image in the multiplicative
-`p`-adic completion vanishes. -/
+/-- If {lean}`p` is invertible in the source semiring, its image in the multiplicative
+{lean}`p`-adic completion vanishes. -/
 @[simp]
 theorem padicCompletionUnitsOf_eq_zero_of_isUnit {R : Type*} [Semiring R]
     (f : R →+ Additive Lˣ) (hp : IsUnit (p : R)) (b : R) :
@@ -236,7 +247,7 @@ theorem padicCompletionUnitsOf_eq_zero_of_isUnit {R : Type*} [Semiring R]
 
 variable [Fact p.Prime]
 
-/-- The completed image of an additive map from `ℤ_[p]` respects p-adic multiplication. -/
+/-- The completed image of an additive map from $`\mathbb{Z}_p` respects p-adic multiplication. -/
 @[simp]
 theorem padicCompletionUnitsOf_mul (f : ℤ_[p] →+ Additive Lˣ) (a b : ℤ_[p]) :
     Additive.ofMul (TauCeti.padicCompletionUnitsOf p L (f (a * b)).toMul) =
@@ -265,8 +276,8 @@ section Functoriality
 
 variable {K L : Type*} [CommMonoid K] [CommMonoid L] (f : K →* L)
 
-/-- The homomorphism on `p^m`-power classes of units induced by a monoid homomorphism
-`K →* L`. -/
+/-- The homomorphism on $`p^m`-power classes of units induced by a monoid homomorphism
+{lean}`K →* L`. -/
 def padicCompletionPowerClassMap (m : ℕ) :
     (Kˣ ⧸ (powMonoidHom (p ^ m) : Kˣ →* Kˣ).range) →*
       (Lˣ ⧸ (powMonoidHom (p ^ m) : Lˣ →* Lˣ).range) :=
@@ -282,7 +293,7 @@ theorem padicCompletionPowerClassMap_mk (m : ℕ) (a : Kˣ) :
   (rfl)
 
 /-- The homomorphism on completed multiplicative groups induced by a monoid homomorphism.
-Its `m`-th coordinate is the map on `p^m`-power classes induced by `Kˣ → Lˣ`. -/
+Its $`m`-th coordinate is the map on $`p^m`-power classes induced by $`K^x \to L^x`. -/
 def padicCompletionUnitsMap :
     ↑(padicCompletionUnits p K) →* ↑(padicCompletionUnits p L) :=
   padicCompletionUnitsLift p K L
@@ -473,7 +484,7 @@ theorem padicCompletionUnitsAut_toMonoidHom (σ : L ≃ₐ[K] L) :
       padicCompletionUnitsMap p σ.toRingEquiv.toMonoidHom :=
   (rfl)
 
-/-- The Galois action on `A(L)` is induced coordinatewise from the action on `Lˣ`. -/
+/-- The Galois action on $`A(L)` is induced coordinatewise from the action on $`L^x`. -/
 @[simp]
 theorem padicCompletionUnitsAut_apply (σ : L ≃ₐ[K] L)
     (x : ↑(padicCompletionUnits p L)) (m : ℕ) :
@@ -491,13 +502,13 @@ theorem padicCompletionUnitsAut_of (σ : L ≃ₐ[K] L) (x : Lˣ) :
 
 variable [Fact p.Prime]
 
-/-- The Galois action regarded as a `ℤ_p`-linear endomorphism. -/
+/-- The Galois action regarded as a $`\mathbb{Z}_p`-linear endomorphism. -/
 def padicCompletionUnitsLinearMap (σ : L ≃ₐ[K] L) :
     Additive ↑(padicCompletionUnits p L) →ₗ[ℤ_[p]]
       Additive ↑(padicCompletionUnits p L) :=
   padicCompletionUnitsMapLinear p σ.toRingEquiv.toMonoidHom
 
-/-- The `ℤ_p`-linear Galois action is the multiplicative Galois action. -/
+/-- The $`\mathbb{Z}_p`-linear Galois action is the multiplicative Galois action. -/
 @[simp]
 theorem padicCompletionUnitsLinearMap_apply (σ : L ≃ₐ[K] L)
     (x : Additive ↑(padicCompletionUnits p L)) :
@@ -505,21 +516,21 @@ theorem padicCompletionUnitsLinearMap_apply (σ : L ≃ₐ[K] L)
       Additive.ofMul (padicCompletionUnitsAut p L K σ x.toMul) :=
   (rfl)
 
-/-- The linear representation underlying the integral Galois module `A(L)`. -/
+/-- The linear representation underlying the integral Galois module $`A(L)`. -/
 def padicCompletionUnitsRepresentation :
     Representation ℤ_[p] (L ≃ₐ[K] L) (Additive ↑(padicCompletionUnits p L)) where
   toFun σ := padicCompletionUnitsLinearMap p L K σ
   map_one' := LinearMap.ext fun x ↦ by simp
   map_mul' σ τ := LinearMap.ext fun x ↦ by simp
 
-/-- The representation acts on `A(L)` through the `ℤ_p`-linear Galois action. -/
+/-- The representation acts on $`A(L)` through the $`\mathbb{Z}_p`-linear Galois action. -/
 @[simp]
 theorem padicCompletionUnitsRepresentation_apply (σ : L ≃ₐ[K] L) :
     padicCompletionUnitsRepresentation p L K σ = padicCompletionUnitsLinearMap p L K σ :=
   (rfl)
 
-/-- The integral `ℤ_p[Gal(L/K)]`-module structure on `A(L)`: the `Representation.asModule`
-structure of the Galois representation, placed on `A(L)` itself. -/
+/-- The integral $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-module structure on $`A(L)`: the
+{name}`Representation.asModule` structure of the Galois representation, placed on $`A(L)` itself. -/
 instance padicCompletionUnitsModule :
     Module (MonoidAlgebra ℤ_[p] (L ≃ₐ[K] L)) (Additive ↑(padicCompletionUnits p L)) :=
   inferInstanceAs (Module _ (padicCompletionUnitsRepresentation p L K).asModule)
@@ -533,15 +544,17 @@ theorem padicCompletionUnits_single_smul (σ : L ≃ₐ[K] L) (a : ℤ_[p])
       a • Additive.ofMul (padicCompletionUnitsAut p L K σ x) :=
   (padicCompletionUnitsRepresentation p L K).single_smul a σ (Additive.ofMul x)
 
-/-- Restriction of the group-algebra action recovers the intrinsic `ℤ_p`-action on `A(L)`. -/
+/-- Restriction of the group-algebra action recovers the intrinsic $`\mathbb{Z}_p`-action on
+$`A(L)`. -/
 instance padicCompletionUnits_isScalarTower :
     IsScalarTower ℤ_[p] (MonoidAlgebra ℤ_[p] (L ≃ₐ[K] L))
       (Additive ↑(padicCompletionUnits p L)) :=
   inferInstanceAs (IsScalarTower ℤ_[p] _ (padicCompletionUnitsRepresentation p L K).asModule)
 
 variable {L K} in
-/-- For a finite automorphism group, an element `x = ∑ σ, x_σ σ` of the group algebra acts on the
-class of a unit `u` as the combination `∑ σ, x_σ [σ u]` of the classes of its conjugates. -/
+/-- For a finite automorphism group, an element $`x = \sum_\sigma x_\sigma \sigma` of the group
+algebra acts on the class of a unit {lean}`u` as the combination $`\sum_\sigma x_\sigma [\sigma u]`
+of the classes of its conjugates. -/
 theorem _root_.MonoidAlgebra.smul_padicCompletionUnitsOf [Fintype (L ≃ₐ[K] L)]
     (x : MonoidAlgebra ℤ_[p] (L ≃ₐ[K] L)) (u : Lˣ) :
     x • Additive.ofMul (padicCompletionUnitsOf p L u) =
@@ -575,8 +588,8 @@ section Congr
 
 variable {L} [CommMonoid L] {L' : Type*} [CommMonoid L']
 
-/-- A multiplicative equivalence `L ≃* L'` induces
-`A(L) ≃* A(L')`, coordinatewise on the power-class groups. -/
+/-- A multiplicative equivalence {lean}`L ≃* L'` induces
+$`A(L) \simeq_{*} A(L')`, coordinatewise on the power-class groups. -/
 def padicCompletionUnitsCongr (e : L ≃* L') :
     ↑(padicCompletionUnits p L) ≃* ↑(padicCompletionUnits p L') where
   toFun := padicCompletionUnitsMap p e.toMonoidHom
@@ -597,7 +610,7 @@ theorem padicCompletionUnitsCongr_toMonoidHom (e : L ≃* L') :
       padicCompletionUnitsMap p e.toMonoidHom :=
   (rfl)
 
-/-- `padicCompletionUnitsCongr` is computed coordinatewise. -/
+/-- {name}`padicCompletionUnitsCongr` is computed coordinatewise. -/
 @[simp]
 theorem padicCompletionUnitsCongr_apply (e : L ≃* L') (x : ↑(padicCompletionUnits p L)) (m : ℕ) :
     (padicCompletionUnitsCongr p e x).val m =
@@ -610,7 +623,7 @@ theorem padicCompletionUnitsCongr_apply (e : L ≃* L') (x : ↑(padicCompletion
     simp only [padicCompletionPowerClassMap_mk, QuotientGroup.congrRangePowMonoidHom_mk]
     exact congrArg QuotientGroup.mk (Units.ext (by simp))
 
-/-- `padicCompletionUnitsCongr` is `ℤ_p`-linear. -/
+/-- {name}`padicCompletionUnitsCongr` is $`\mathbb{Z}_p`-linear. -/
 theorem padicCompletionUnitsCongr_smul [Fact p.Prime] (e : L ≃* L') (a : ℤ_[p])
     (x : Additive ↑(padicCompletionUnits p L)) :
     Additive.ofMul (padicCompletionUnitsCongr p e (a • x).toMul) =
@@ -625,8 +638,8 @@ variable {L} [CommSemiring L] {L' : Type*} [CommSemiring L']
 variable (K : Type*) [CommSemiring K] [Algebra K L]
 variable {K' : Type*} [CommSemiring K'] [Algebra K' L']
 
-/-- `padicCompletionUnitsCongr` intertwines the actions of automorphisms `σ` of `L` and `σ'` of
-`L'` that correspond under the isomorphism. -/
+/-- {name}`padicCompletionUnitsCongr` intertwines the actions of automorphisms {lean}`σ` of
+{lean}`L` and {lean}`σ'` of {lean}`L'` that correspond under the isomorphism. -/
 theorem padicCompletionUnitsCongr_aut (e : L ≃* L') (σ : L ≃ₐ[K] L) (σ' : L' ≃ₐ[K'] L')
     (hσ : ∀ y, σ' (e y) = e (σ y)) (x : ↑(padicCompletionUnits p L)) :
     padicCompletionUnitsCongr p e (padicCompletionUnitsAut p L K σ x) =

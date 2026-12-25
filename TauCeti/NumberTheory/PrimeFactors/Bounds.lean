@@ -12,60 +12,70 @@ public import Mathlib.NumberTheory.PrimeCounting
 import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.NumberTheory.Chebyshev.Mertens.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for products and logarithmic sums over prime divisors
 
-For every fixed `C ≥ 1` and `ε > 0`, the product `C ^ ω(n)` is at most `A n ^ ε`, with `A`
-independent of the positive integer `n`, where `ω(n)` counts distinct prime divisors. This controls
-finite Euler corrections whose local factors are uniformly bounded; the elementary argument
-separates the finitely many primes for which `p ^ ε < C`. On `Re s ≥ -d`, each Euler factor
-`1 - a(p) p⁻ˢ` with `|a(p)| ≤ 1` at a prime divisor `p ∣ N` has norm at most `p ^ (d + 1)`,
-giving the polynomial bound `‖∏_{p ∣ N} (1 - a(p) p⁻ˢ)‖ ≤ N ^ (d + 1)` for `N ≠ 0`; the case
-`d = 0` is the linear bound `‖∏_{p ∣ N} (1 - p⁻ˢ)‖ ≤ N`.
+For every fixed $`C \ge 1` and $`\varepsilon > 0`, the product $`C^{\omega}(n)` is at most
+$`A n^{\varepsilon}`, with $`A` independent of the positive integer $`n`, where $`\omega(n)` counts
+distinct prime divisors. This controls finite Euler corrections whose local factors are uniformly
+bounded; the elementary argument separates the finitely many primes for which
+$`p^{\varepsilon} < C`. On $`\operatorname{Re} s \ge -d`, each Euler factor $`1 - a(p) p^{-s}` with
+$`|a(p)| \le 1` at a prime divisor $`p \mid N` has norm at most $`p^{d + 1}`, giving the polynomial
+bound $`\|\prod_{p \mid N} (1 - a(p) p^{-s})\| \le N^{d + 1}` for $`N \ne 0`; the case $`d = 0` is
+the linear bound $`\|\prod_{p \mid N} (1 - p^{-s})\| \le N`.
 
-On the logarithmic side, since `∏_{p ∣ n} p ≤ n` for `n ≠ 0`, the unweighted prime-divisor sum
-satisfies `∑_{p ∣ n} log p ≤ log n`. Splitting the primes dividing `n` at the threshold `log n`
-and bounding the primes below `log n` by Mertens' first theorem yields the explicit bound
+On the logarithmic side, since $`\prod_{p \mid n} p \le n` for $`n \ne 0`, the unweighted
+prime-divisor sum satisfies $`\sum_{p \mid n} \log p \le \log n`. Splitting the primes dividing $`n`
+at the threshold $`\log n` and bounding the primes below $`\log n` by Mertens' first theorem yields
+the explicit bound
 
-`∑_{p ∣ n} log p / p ≤ log (log n) + (log 4 + 5)`
+$`\sum_{p \mid n} \log p / p \le \log(\log n) + (\log 4 + 5)`
 
-for all `n : ℕ` (with `n = 0, 1` holding via `n.primeFactors = ∅` and `Real.log 0 = 0`), where
-only the `log (log n)` order of growth is asymptotically sharp. This controls the deleted-prime
-contribution to logarithmic derivatives `-L'/L(s, χ)` of imprimitive Dirichlet `L`-functions.
+for all $`n : \mathbb{N}` (with $`n = 0, 1` holding via
+{forward_lean (ns := TauCeti)}`(n : ℕ).primeFactors = ∅` and {lean}`Real.log 0 = 0`), where only the
+$`\log(\log n)` order of growth is asymptotically sharp. This controls the deleted-prime
+contribution to logarithmic derivatives $`-L'/L(s, \chi)` of imprimitive Dirichlet $`L`-functions.
 
-The same splitting at a real cutoff `y` bounds the Euler factors `(1 - p⁻¹)⁻¹` of the prime
-divisors of `n`: those with `p ≤ y` by the full Euler product over the primes up to `y`, and
-those with `p > y`, of which there are at most `log n / log y` when `y > 1`, by
-`exp (2 log n / (y log y))`.
+The same splitting at a real cutoff $`y` bounds the Euler factors $`(1 - p^{-1})^{-1}` of the prime
+divisors of $`n`: those with $`p \le y` by the full Euler product over the primes up to $`y`, and
+those with $`p > y`, of which there are at most $`\log n / \log y` when $`y > 1`, by
+$`\exp(2 \log n / (y \log y))`.
 
 ## Main results
 
-* `TauCeti.exists_pow_card_primeFactors_le_mul_rpow`: `C ^ ω(n) ≤ A n ^ ε` for `n ≠ 0`.
-* `TauCeti.norm_prod_primeFactors_one_sub_mul_cpow_neg_le_pow`:
-  `‖∏_{p ∣ N} (1 - a(p) p⁻ˢ)‖ ≤ N ^ (d + 1)` for `N ≠ 0`, `|a| ≤ 1` and `Re s ≥ -d`.
-* `TauCeti.norm_prod_primeFactors_one_sub_cpow_neg_le`: `‖∏_{p ∣ N} (1 - p⁻ˢ)‖ ≤ N` for `N ≠ 0` and
-  `Re s ≥ 0`.
-* `Nat.sum_primeFactors_log_le`, `Nat.sum_primeFactors_log_div_le`: elementary bounds
-  `∑_{p ∣ n} log p ≤ log n` and `∑_{p ∣ n} log p / p ≤ log n / 2`.
-* `Nat.card_primeFactors_mul_log_two_le`: `ω(n) * log 2 ≤ log n`.
-* `Nat.sum_primeFactors_filter_ge_log_div_le`, `Nat.sum_primeFactors_filter_lt_log_div_le`:
-  bounds above and below a threshold `X`.
-* `Nat.card_primeFactors_filter_gt_mul_log_le`: `#{p ∣ n : y < p} * log y ≤ log n` for `y ≥ 0`,
-  so `n` has at most `log n / log y` prime divisors `p > y` when `y > 1`.
-* `Nat.card_primeFactors_filter_gt_le_of_le_two_pow_mul_pow`: if `n ≤ 2 ^ c * r ^ D` with `r ≥ 0`,
-  then `n` has at most `c + D` prime divisors `p > r`.
-* `Nat.prod_primeFactors_filter_le_one_sub_inv_inv_le`,
-  `Nat.prod_primeFactors_filter_gt_one_sub_inv_inv_le`: the Euler factors `(1 - p⁻¹)⁻¹` of the
-  prime divisors `p ≤ y` of `n` multiply to at most `∏_{p ≤ y} (1 - p⁻¹)⁻¹`, and those of the
-  prime divisors `p > y` to at most `exp (2 log n / (y log y))`, for `y > 1`.
-* `Nat.sum_primeFactors_log_div_le_log_log_add`:
-  `∑_{p ∣ n} log p / p ≤ log (log n) + (log 4 + 5)` for every `n : ℕ`.
+* {forward}`TauCeti.exists_pow_card_primeFactors_le_mul_rpow`:
+  $`C^{\omega}(n) \le A n^{\varepsilon}` for $`n \ne 0`.
+* {forward}`TauCeti.norm_prod_primeFactors_one_sub_mul_cpow_neg_le_pow`:
+  $`\|\prod_{p \mid N} (1 - a(p) p^{-s})\| \le N^{d + 1}` for $`N \ne 0`, $`|a| \le 1` and
+  $`\operatorname{Re} s \ge -d`.
+* {forward}`TauCeti.norm_prod_primeFactors_one_sub_cpow_neg_le`:
+  $`\|\prod_{p \mid N} (1 - p^{-s})\| \le N` for $`N \ne 0` and $`\operatorname{Re} s \ge 0`.
+* {forward}`Nat.sum_primeFactors_log_le`, {forward}`Nat.sum_primeFactors_log_div_le`: elementary
+  bounds $`\sum_{p \mid n} \log p \le \log n` and $`\sum_{p \mid n} \log p / p \le \log n / 2`.
+* {forward}`Nat.card_primeFactors_mul_log_two_le`: $`\omega(n) \cdot \log 2 \le \log n`.
+* {forward}`Nat.sum_primeFactors_filter_ge_log_div_le`,
+  {forward}`Nat.sum_primeFactors_filter_lt_log_div_le`: bounds above and below a threshold $`X`.
+* {forward}`Nat.card_primeFactors_filter_gt_mul_log_le`:
+  $`\#\{p \mid n : y < p\} \cdot \log y \le \log n` for $`y \ge 0`, so $`n` has at most
+  $`\log n / \log y` prime divisors $`p > y` when $`y > 1`.
+* {forward}`Nat.card_primeFactors_filter_gt_le_of_le_two_pow_mul_pow`: if $`n \le 2^c \cdot r^D`
+  with $`r \ge 0`, then $`n` has at most $`c + D` prime divisors $`p > r`.
+* {forward}`Nat.prod_primeFactors_filter_le_one_sub_inv_inv_le`,
+  {forward}`Nat.prod_primeFactors_filter_gt_one_sub_inv_inv_le`: the Euler factors
+  $`(1 - p^{-1})^{-1}` of the prime divisors $`p \le y` of $`n` multiply to at most
+  $`\prod_{p \le y} (1 - p^{-1})^{-1}`, and those of the prime divisors $`p > y` to at most
+  $`\exp(2 \log n / (y \log y))`, for $`y > 1`.
+* {forward}`Nat.sum_primeFactors_log_div_le_log_log_add`:
+  $`\sum_{p \mid n} \log p / p \le \log(\log n) + (\log 4 + 5)` for every $`n : \mathbb{N}`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, elementary divisor and imprimitive-character bounds.
-* D. Koukoulopoulos, *The Distribution of Prime Numbers*, Theorem 3.4(a).
+* H. Davenport, _Multiplicative Number Theory_, elementary divisor and imprimitive-character bounds.
+* D. Koukoulopoulos, _The Distribution of Prime Numbers_, Theorem 3.4(a).
 -/
 
 public section
@@ -105,10 +115,10 @@ theorem exists_pow_card_primeFactors_le_mul_rpow {C ε : ℝ} (hC : 1 ≤ C) (h�
       exact fun _ _ ↦ Nat.cast_nonneg _
     _ ≤ C ^ P * (n : ℝ) ^ ε := by gcongr
 
-/-- On `Re s ≥ -d`, a finite Euler-factor product `∏ p ∈ N.primeFactors, (1 - a p * p⁻ˢ)` with
-coefficients of norm at most `1` has norm at most `N ^ (d + 1)`, since each factor at a prime
-`p ∣ N` has norm at most `1 + p ^ d ≤ p ^ (d + 1)`. The coefficients may be the values of an
-arbitrary Dirichlet character, of any level. -/
+/-- On $`\operatorname{Re} s \ge -d`, a finite Euler-factor product
+$`\prod_{p \mid N} (1 - a(p) p^{-s})` with coefficients of norm at most $`1` has norm at most
+$`N^{d + 1}`, since each factor at a prime $`p \mid N` has norm at most $`1 + p^d \le p^{d + 1}`.
+The coefficients may be the values of an arbitrary Dirichlet character, of any level. -/
 theorem norm_prod_primeFactors_one_sub_mul_cpow_neg_le_pow {N : ℕ} [NeZero N] (a : ℕ → ℂ)
     (ha : ∀ p, ‖a p‖ ≤ 1) (d : ℕ) {s : ℂ} (hs : -(d : ℝ) ≤ s.re) :
     ‖∏ p ∈ N.primeFactors, (1 - a p * (p : ℂ) ^ (-s))‖ ≤ (N : ℝ) ^ (d + 1) := by
@@ -137,9 +147,9 @@ theorem norm_prod_primeFactors_one_sub_mul_cpow_neg_le_pow {N : ℕ} [NeZero N] 
       gcongr
       exact_mod_cast Nat.le_of_dvd (NeZero.pos N) (Nat.prod_primeFactors_dvd N)
 
-/-- On the closed right half-plane `Re s ≥ 0`, the finite Euler-factor product
-`∏ p ∈ N.primeFactors, (1 - p⁻ˢ)` for `N ≠ 0` has norm at most `N`. This is the case `a = 1`,
-`d = 0` of `TauCeti.norm_prod_primeFactors_one_sub_mul_cpow_neg_le_pow`. -/
+/-- On the closed right half-plane $`\operatorname{Re} s \ge 0`, the finite Euler-factor product
+$`\prod_{p \mid N} (1 - p^{-s})` for $`N \ne 0` has norm at most {lean}`N`. This is the case
+$`a = 1`, $`d = 0` of {name}`TauCeti.norm_prod_primeFactors_one_sub_mul_cpow_neg_le_pow`. -/
 theorem norm_prod_primeFactors_one_sub_cpow_neg_le {N : ℕ} [NeZero N] {s : ℂ} (hs : 0 ≤ s.re) :
     ‖∏ p ∈ N.primeFactors, (1 - (p : ℂ) ^ (-s))‖ ≤ N := by
   simpa using norm_prod_primeFactors_one_sub_mul_cpow_neg_le_pow (N := N) (fun _ ↦ 1)
@@ -149,7 +159,7 @@ end TauCeti
 
 namespace Nat
 
-/-- The sum of `log p` over the distinct prime divisors of `n` is at most `log n`. -/
+/-- The sum of $`\log p` over the distinct prime divisors of {lean}`n` is at most {lean}`log n`. -/
 theorem sum_primeFactors_log_le (n : ℕ) :
     ∑ p ∈ n.primeFactors, Real.log p ≤ Real.log n := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -162,8 +172,8 @@ theorem sum_primeFactors_log_le (n : ℕ) :
     rw [← Real.log_prod fun p hp ↦ mod_cast (prime_of_mem_primeFactors hp).ne_zero]
     exact Real.log_le_log hpos hprod
 
-/-- Since every prime divisor is at least `2`, `n` has at most `log n / log 2` distinct prime
-divisors: `#n.primeFactors * log 2 ≤ log n`. -/
+/-- Since every prime divisor is at least $`2`, {lean}`n` has at most {lean}`log n / log 2` distinct
+prime divisors: {lean}`#n.primeFactors * log 2 ≤ log n`. -/
 theorem card_primeFactors_mul_log_two_le (n : ℕ) :
     (#n.primeFactors : ℝ) * Real.log 2 ≤ Real.log n := calc
   _ = ∑ _p ∈ n.primeFactors, Real.log 2 := by rw [sum_const, nsmul_eq_mul]
@@ -171,8 +181,8 @@ theorem card_primeFactors_mul_log_two_le (n : ℕ) :
     Real.log_le_log zero_lt_two (mod_cast (prime_of_mem_primeFactors hp).two_le)
   _ ≤ _ := sum_primeFactors_log_le n
 
-/-- Prime divisors `p ≥ X` of `n` contribute at most `log n / X` to `∑_{p ∣ n} log p / p` for
-`X > 0`. -/
+/-- Prime divisors $`p \ge X` of {lean}`n` contribute at most $`\log n / X` to
+$`\sum_{p \mid n} \log p / p` for $`X > 0`. -/
 theorem sum_primeFactors_filter_ge_log_div_le (n : ℕ) {X : ℝ} (hX : 0 < X) :
     ∑ p ∈ n.primeFactors.filter (fun p : ℕ ↦ X ≤ (p : ℝ)), Real.log p / p ≤ Real.log n / X := by
   calc ∑ p ∈ n.primeFactors.filter (fun p : ℕ ↦ X ≤ (p : ℝ)), Real.log p / p
@@ -187,10 +197,10 @@ theorem sum_primeFactors_filter_ge_log_div_le (n : ℕ) {X : ℝ} (hX : 0 < X) :
     _ = (∑ p ∈ n.primeFactors, Real.log p) / X := (sum_div _ _ _).symm
     _ ≤ Real.log n / X := div_le_div_of_nonneg_right (sum_primeFactors_log_le n) hX.le
 
-/-- For every real `y ≥ 0`, the prime divisors `p > y` of `n` satisfy
-`#{p ∣ n : y < p} * log y ≤ log n`: for `n ≠ 0` their product is at most `n`, and each of them
-exceeds `y`. For `y > 1` this bounds their number by `log n / log y`; for `y ≤ 1` the left side is
-nonpositive. -/
+/-- For every real $`y \ge 0`, the prime divisors $`p > y` of {lean}`n` satisfy
+$`\#\{p \mid n : y < p\} \cdot \log y \le \log n`: for $`n \ne 0` their product is at most
+{lean}`n`, and each of them exceeds {lean}`y`. For $`y > 1` this bounds their number by
+$`\log n / \log y`; for $`y \le 1` the left side is nonpositive. -/
 theorem card_primeFactors_filter_gt_mul_log_le (n : ℕ) {y : ℝ} (hy : 0 ≤ y) :
     (#(n.primeFactors.filter fun p : ℕ ↦ y < p) : ℝ) * Real.log y ≤ Real.log n := by
   rcases hy.eq_or_lt with rfl | hy
@@ -204,9 +214,10 @@ theorem card_primeFactors_filter_gt_mul_log_le (n : ℕ) {y : ℝ} (hy : 0 ≤ y
         sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun p _ _ ↦ Real.log_natCast_nonneg p
     _ ≤ Real.log n := sum_primeFactors_log_le n
 
-/-- If `n ≤ 2 ^ c * r ^ D` with `r ≥ 0`, then `n` has at most `c + D` prime divisors `p > r`. For
-`n ≠ 0` their product is at most `n`, and each of them is at least `max r 2`. So a nonzero value of
-size `O(r ^ D)` has boundedly many prime divisors beyond `r`, uniformly in `r`. -/
+/-- If $`n \le 2^c \cdot r^D` with $`r \ge 0`, then {lean}`n` has at most $`c + D` prime divisors
+$`p > r`. For $`n \ne 0` their product is at most {lean}`n`, and each of them is at least
+{lean}`max r 2`. So a nonzero value of size $`O(r^D)` has boundedly many prime divisors beyond
+{lean}`r`, uniformly in {lean}`r`. -/
 theorem card_primeFactors_filter_gt_le_of_le_two_pow_mul_pow (n : ℕ) {r : ℝ} (hr : 0 ≤ r)
     {c D : ℕ} (hn : (n : ℝ) ≤ 2 ^ c * r ^ D) :
     #(n.primeFactors.filter fun p : ℕ ↦ r < p) ≤ c + D := by
@@ -243,8 +254,8 @@ theorem card_primeFactors_filter_gt_le_of_le_two_pow_mul_pow (n : ℕ) {r : ℝ}
       nlinarith [mul_le_mul_of_nonneg_left hlr (Nat.cast_nonneg (α := ℝ) D)]
     exact_mod_cast le_of_mul_le_mul_right h' hl2
 
-/-- The Euler factors of the prime divisors `p ≤ y` of `n` are bounded by the full Euler product
-over the primes `p ≤ y`. -/
+/-- The Euler factors of the prime divisors $`p \le y` of {lean}`n` are bounded by the full Euler
+product over the primes $`p \le y`. -/
 theorem prod_primeFactors_filter_le_one_sub_inv_inv_le (n : ℕ) (y : ℝ) :
     ∏ p ∈ n.primeFactors.filter (fun p : ℕ ↦ (p : ℝ) ≤ y), (1 - (p : ℝ)⁻¹)⁻¹ ≤
       ∏ p ∈ primesLE ⌊y⌋₊, (1 - (p : ℝ)⁻¹)⁻¹ := by
@@ -256,8 +267,8 @@ theorem prod_primeFactors_filter_le_one_sub_inv_inv_le (n : ℕ) (y : ℝ) :
   · exact (inv_pos.2 (hpos p (prime_of_mem_primeFactors (mem_filter.1 hp).1))).le
   · exact (one_le_inv₀ (hpos p (prime_of_mem_primesLE hp))).2 (sub_le_self 1 (by positivity))
 
-/-- The Euler factors of the prime divisors `p > y` of `n` multiply to at most
-`exp (2 log n / (y log y))`, for every real `y > 1`. -/
+/-- The Euler factors of the prime divisors $`p > y` of {lean}`n` multiply to at most
+$`\exp(2 \log n / (y \log y))`, for every real $`y > 1`. -/
 theorem prod_primeFactors_filter_gt_one_sub_inv_inv_le (n : ℕ) {y : ℝ} (hy : 1 < y) :
     ∏ p ∈ n.primeFactors.filter (fun p : ℕ ↦ y < p), (1 - (p : ℝ)⁻¹)⁻¹ ≤
       Real.exp (2 * Real.log n / (y * Real.log y)) := by
@@ -292,16 +303,16 @@ theorem prod_primeFactors_filter_gt_one_sub_inv_inv_le (n : ℕ) {y : ℝ} (hy :
         rw [prod_const, ← Real.exp_natCast_mul]
     _ ≤ Real.exp (2 * Real.log n / (y * Real.log y)) := Real.exp_le_exp.2 hcard
 
-/-- Elementary bound `∑_{p ∣ n} log p / p ≤ log n / 2` for every `n : ℕ`, using `p ≥ 2` on prime
-divisors. -/
+/-- Elementary bound $`\sum_{p \mid n} \log p / p \le \log n / 2` for every $`n : \mathbb{N}`, using
+$`p \ge 2` on prime divisors. -/
 theorem sum_primeFactors_log_div_le (n : ℕ) :
     ∑ p ∈ n.primeFactors, Real.log p / p ≤ Real.log n / 2 := by
   have hfilt : n.primeFactors.filter (fun p : ℕ ↦ (2 : ℝ) ≤ (p : ℝ)) = n.primeFactors :=
     filter_eq_self.mpr fun p hp ↦ mod_cast (prime_of_mem_primeFactors hp).two_le
   simpa only [hfilt] using sum_primeFactors_filter_ge_log_div_le n zero_lt_two
 
-/-- Prime divisors `p < X` of `n` contribute at most `log X + (log 4 + 4)` to `∑_{p ∣ n} log p / p`
-for `X ≥ 1`, by Mertens' first theorem. -/
+/-- Prime divisors $`p < X` of {lean}`n` contribute at most $`\log X + (\log 4 + 4)` to
+$`\sum_{p \mid n} \log p / p` for $`X \ge 1`, by Mertens' first theorem. -/
 theorem sum_primeFactors_filter_lt_log_div_le (n : ℕ) {X : ℝ} (hX : 1 ≤ X) :
     ∑ p ∈ n.primeFactors.filter (fun p : ℕ ↦ (p : ℝ) < X), Real.log p / p ≤
       Real.log X + (Real.log 4 + 4) := by
@@ -317,9 +328,9 @@ theorem sum_primeFactors_filter_lt_log_div_le (n : ℕ) {X : ℝ} (hX : 1 ≤ X)
   exact div_nonneg (Real.log_nonneg (mod_cast
     (prime_of_mem_primesLE (mem_filter.mp hp).1).one_lt.le)) (cast_nonneg p)
 
-/-- **Logarithmic prime-divisor bound.** For every `n : ℕ`,
-`∑_{p ∣ n} log p / p ≤ log (log n) + (log 4 + 5)` (holding for `n = 0, 1` via `n.primeFactors = ∅`
-and `Real.log 0 = 0`). -/
+/-- *Logarithmic prime-divisor bound.* For every $`n : \mathbb{N}`,
+$`\sum_{p \mid n} \log p / p \le \log(\log n) + (\log 4 + 5)` (holding for $`n = 0, 1` via
+{lean}`n.primeFactors = ∅` and {lean}`Real.log 0 = 0`). -/
 theorem sum_primeFactors_log_div_le_log_log_add (n : ℕ) :
     ∑ p ∈ n.primeFactors, Real.log p / p ≤ Real.log (Real.log n) + (Real.log 4 + 5) := by
   rcases lt_or_ge n 3 with hn | hn

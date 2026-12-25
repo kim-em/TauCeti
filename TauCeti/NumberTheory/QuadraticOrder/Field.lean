@@ -9,23 +9,29 @@ public import TauCeti.NumberTheory.NumberField.QuadraticAlgebra
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Discriminant
 import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 public import Mathlib.NumberTheory.FundamentalDiscriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonsquare quadratic orders
 
-For a nonsquare integer `D ≡ 0, 1 mod 4`, the rational quadratic algebra is a number field.
-The subalgebra `ℤ[(D + √D)/2]` constructed in `QuadraticOrder/Basic` is therefore an actual
-`GlobalNumberFields.NumberFieldOrder`, of discriminant `D`.
+For a nonsquare integer $`D \equiv 0, 1 \pmod 4`, the rational quadratic algebra is a number field.
+The subalgebra $`\mathbb{Z}[(D + \sqrt{D})/2]` constructed in
+{module}`TauCeti.NumberTheory.QuadraticOrder.Basic` is therefore an actual
+{name (full := TauCeti.GlobalNumberFields.NumberFieldOrder)}`GlobalNumberFields.NumberFieldOrder`,
+of discriminant $`D`.
 
-This order is maximal — equivalently, the field discriminant of `QuadraticAlgebra ℚ D 0` equals
-`D` (`QuadraticAlgebra.discr_eq_iff_isFundamentalDiscr`) — exactly when `D` is a fundamental
+This order is maximal — equivalently, the field discriminant of
+{forward_lean}`QuadraticAlgebra ℚ D 0` equals $`D`
+({forward}`QuadraticAlgebra.discr_eq_iff_isFundamentalDiscr`) — exactly when $`D` is a fundamental
 discriminant. This is the integral-closure criterion
-`TauCeti.QuadraticOrder.toSubalgebra_eq_integralClosure_iff`, which transports Mathlib's
-`QuadraticAlgebra.Int.isIntegralClosure_iff` to the order.
+{name}`TauCeti.QuadraticOrder.toSubalgebra_eq_integralClosure_iff`, which transports Mathlib's
+{name}`QuadraticAlgebra.Int.isIntegralClosure_iff` to the order.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7.
 -/
 
 public section
@@ -62,8 +68,8 @@ noncomputable def numberFieldOrder (D : ℤ) (hD : D % 4 = 0 ∨ D % 4 = 1)
     ← GlobalNumberFields.maximalNumberFieldOrder_toSubalgebra]
   exact ⟨congrArg _, GlobalNumberFields.NumberFieldOrder.ext⟩
 
-/-- For a nonsquare integer `D`, the field discriminant of `QuadraticAlgebra ℚ D 0` equals `D` if
-and only if `D` is a fundamental discriminant. -/
+/-- For a nonsquare integer {lean}`D`, the field discriminant of {lean}`QuadraticAlgebra ℚ D 0`
+equals {lean}`D` if and only if {lean}`D` is a fundamental discriminant. -/
 theorem _root_.QuadraticAlgebra.discr_eq_iff_isFundamentalDiscr {D : ℤ} [Fact (¬ IsSquare D)] :
     NumberField.discr (QuadraticAlgebra ℚ (D : ℚ) 0) = D ↔ Int.IsFundamentalDiscr D := by
   constructor

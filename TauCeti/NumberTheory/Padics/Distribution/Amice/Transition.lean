@@ -9,21 +9,24 @@ public import TauCeti.NumberTheory.Padics.Distribution.Amice.Basis
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Matrix.Basic
 import TauCeti.NumberTheory.Padics.Factorial
 
+set_option doc.verso true
+
 /-!
 # Diagonal transitions in Amice coordinates
 
-Raising the analytic level from `h` to `h + 1` multiplies the `n`-th Amice coordinate by
-`⌊n / pʰ⌋! / ⌊n / p^(h+1)⌋!`. This quotient is an integer, so the transition identity works
-for complete ultrametric modules with contractive `ℤ_p` action, including torsion modules.
-It is an identity intertwining the existing Amice maps, without assuming their surjectivity.
+Raising the analytic level from $`h` to $`h + 1` multiplies the $`n`-th Amice coordinate by
+$`\lfloor n / p^h\rfloor! / \lfloor n / p^{h+1}\rfloor!`. This quotient is an integer, so the
+transition identity works for complete ultrametric modules with contractive $`\mathbb{Z}_p` action,
+including torsion modules. It is an identity intertwining the existing Amice maps, without assuming
+their surjectivity.
 
-The multiplier has norm exactly `‖p‖ ^ ⌊n / p^(h+1)⌋` and hence tends to zero. These are the
-diagonal decay estimates used to compare analytic stages and their bounded duals.
+The multiplier has norm exactly $`\|p\|^{\lfloor n / p^{h+1} \rfloor}` and hence tends to zero.
+These are the diagonal decay estimates used to compare analytic stages and their bounded duals.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964), 117–180.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964), 117–180.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
 -/
 
 public section
@@ -35,7 +38,8 @@ namespace TauCeti
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- The integral multiplier `⌊n / pʰ⌋! / ⌊n / p^(h+1)⌋!` for raising the Amice level. -/
+/-- The integral multiplier $`\lfloor n / p^h\rfloor! / \lfloor n / p^{h+1}\rfloor!` for raising the
+Amice level. -/
 noncomputable def amiceTransitionCoeff (h n : ℕ) : ℤ_[p] :=
   ((n / p ^ h).factorial / (n / p ^ (h + 1)).factorial : ℕ)
 
@@ -133,8 +137,8 @@ private theorem diagonal_amiceTransitionCoeff_bound (h : ℕ) :
   · simp [Matrix.diagonal, hij]
 
 variable (p) in
-/-- The diagonal map on coefficient sequences that raises the Amice level from `h` to `h + 1`.
-Its entries are integral and tend to zero. -/
+/-- The diagonal map on coefficient sequences that raises the Amice level from {lean}`h` to
+$`h + 1`. Its entries are integral and tend to zero. -/
 noncomputable def amiceTransition (h : ℕ) : C₀(ℕ, E) →L[S] C₀(ℕ, E) :=
   (Matrix.diagonal (amiceTransitionCoeff p h)).toZeroAtInftySMulCLM S
     (diagonal_amiceTransitionCoeff_tendsto h) ⟨1, diagonal_amiceTransitionCoeff_bound h⟩

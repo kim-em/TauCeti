@@ -9,24 +9,26 @@ public import Mathlib.NumberTheory.Padics.Measure.Basic
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.Topology.ContinuousMap.Compact
 
+set_option doc.verso true
+
 /-!
 # Clearing denominators of rational p-adic tests
 
-A continuous `ℚ_[p]`-valued function on a compact space becomes `ℤ_[p]`-valued after
-multiplication by one power of `p`, uniformly on its domain. Thus a rational-valued measure
+A continuous $`\mathbb{Q}_p`-valued function on a compact space becomes $`\mathbb{Z}_p`-valued after
+multiplication by one power of $`p`, uniformly on its domain. Thus a rational-valued measure
 is determined by its values on integral tests, and integration of a rational test can be
 recovered from integration of its integral scaling. These facts are useful for uniqueness
 of extensions of coefficients from integral to rational measures.
 
-The integral tests are included using `ContinuousMap.subtypeVal`. The statements about measures
-only use that a measure commutes with scalar multiplication, so they are stated for every
-`ℚ_[p]`-equivariant map out of `C(X, ℚ_[p])`. This covers Mathlib's `AbstractMeasure` carrier, on
-which no topology or norm is installed, as well as linear and continuous linear maps, for instance
-elements of the operator-norm dual.
+The integral tests are included using {name}`ContinuousMap.subtypeVal`. The statements about
+measures only use that a measure commutes with scalar multiplication, so they are stated for every
+$`\mathbb{Q}_p`-equivariant map out of $`C(X, \mathbb{Q}_p)`. This covers Mathlib's
+{name}`AbstractMeasure` carrier, on which no topology or norm is installed, as well as linear and
+continuous linear maps, for instance elements of the operator-norm dual.
 
 ## References
 
-* Rodrigues Jacinto and Williams, *An introduction to p-adic L-functions*, §3.2,
+* Rodrigues Jacinto and Williams, _An introduction to p-adic L-functions_, §3.2,
   Definitions 3.7–3.8, and Remark 3.28(1–2).
 -/
 
@@ -38,7 +40,7 @@ open scoped AbstractMeasure
 
 variable (p : ℕ) [Fact p.Prime] {X : Type*} [TopologicalSpace X]
 
-/-- One power of `p` clears the denominators of a continuous rational p-adic test on a
+/-- One power of {lean}`p` clears the denominators of a continuous rational p-adic test on a
 compact space. The power is uniform in the point of the domain. -/
 theorem exists_prime_pow_smul_eq_padicInt_test [CompactSpace X] (f : C(X, ℚ_[p])) :
     ∃ n : ℕ, ∃ g : C(X, ℤ_[p]),
@@ -67,8 +69,8 @@ section Measures
 variable {E F : Type*} [MulAction ℚ_[p] E] [FunLike F C(X, ℚ_[p]) E]
   [MulActionHomClass F ℚ_[p] C(X, ℚ_[p]) E]
 
-/-- Integration of a rational p-adic test is recovered from integration of any integral
-prime-power scaling. This holds for every `ℚ_[p]`-equivariant map `μ`, in particular for
+/-- Integration of a rational p-adic test is recovered from integration of any integral prime-power
+scaling. This holds for every $`\mathbb{Q}_p`-equivariant map {lean}`μ`, in particular for
 module-valued measures. -/
 theorem measure_apply_eq_inv_prime_pow_smul
     (μ : F) (f : C(X, ℚ_[p])) (n : ℕ) (g : C(X, ℤ_[p]))
@@ -78,8 +80,8 @@ theorem measure_apply_eq_inv_prime_pow_smul
   exact pow_ne_zero _ (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero)
 
 /-- On a compact space, rational p-adic measures agreeing on all integral tests agree
-on every continuous test. More generally this holds for any two `ℚ_[p]`-equivariant maps out
-of `C(X, ℚ_[p])`, for instance linear maps that are not continuous. No disconnectedness or
+on every continuous test. More generally this holds for any two $`\mathbb{Q}_p`-equivariant maps out
+of $`C(X, \mathbb{Q}_p)`, for instance linear maps that are not continuous. No disconnectedness or
 separation hypothesis is needed. -/
 theorem measure_ext_of_padicInt_tests [CompactSpace X] {μ ν : F}
     (h : ∀ g : C(X, ℤ_[p]),

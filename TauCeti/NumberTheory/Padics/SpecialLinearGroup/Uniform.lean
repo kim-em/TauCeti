@@ -13,55 +13,58 @@ import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 import TauCeti.Algebra.Ring.GeomSum
 import TauCeti.Algebra.Ring.SubOnePow
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.FiniteGeneration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The first congruence subgroup of `SL_n(ℤ_p)` is uniform
+# The first congruence subgroup of $`\operatorname{SL}_n(\mathbb{Z}_p)` is uniform
 
-Let `G₁ = ker(SL_n(ℤ_p) → SL_n(𝔽_p))` be the first congruence subgroup
-(`TauCeti.firstCongruenceSubgroup`). This file proves that `G₁` is a uniform pro-`p` group for
-every odd prime `p`: it is pro-`p`, topologically finitely generated, torsion-free and powerful.
-Uniform groups are the groups to which Lazard's theory attaches an integral Lie algebra, and `G₁`
-for `n = 2` is the group whose Iwasawa algebra is microlocalised by Ardakov and Wadsley and whose
-Lie lattice is `p · sl₂(ℤ_p)`.
+Let $`G_1 = \ker(\operatorname{SL}_n(\mathbb{Z}_p) \to \operatorname{SL}_n(\mathbb{F}_p))` be the
+first congruence subgroup ({name}`TauCeti.firstCongruenceSubgroup`). This file proves that $`G_1` is
+a uniform pro-$`p` group for every odd prime $`p`: it is pro-$`p`, topologically finitely generated,
+torsion-free and powerful. Uniform groups are the groups to which Lazard's theory attaches an
+integral Lie algebra, and $`G_1` for $`n = 2` is the group whose Iwasawa algebra is microlocalised
+by Ardakov and Wadsley and whose Lie lattice is $`p \cdot sl_2(\mathbb{Z}_p)`.
 
-Everything comes from the congruence filtration `G_k = ker(SL_n(ℤ_p) → SL_n(ℤ/p^k))`, `k ≥ 1`
-(`TauCeti.congruenceSubgroup`), whose members are the determinant-one matrices `1 + p^k A`. The
-binomial theorem gives, for `k ≥ 1` and `p` odd
-(`TauCeti.exists_one_add_prime_pow_succ_nsmul_pow_eq`),
+Everything comes from the congruence filtration
+$`G_k = \ker(\operatorname{SL}_n(\mathbb{Z}_p) \to \operatorname{SL}_n(\mathbb{Z}/p^k))`, $`k \ge 1`
+({name}`TauCeti.congruenceSubgroup`), whose members are the determinant-one matrices $`1 + p^k A`.
+The binomial theorem gives, for $`k \ge 1` and $`p` odd
+({name}`TauCeti.exists_one_add_prime_pow_succ_nsmul_pow_eq`),
 
-  `(1 + p^k A)^p ≡ 1 + p^(k+1) A  (mod p^(k+2))`.
+  $`(1 + p^k A)^p \equiv 1 + p^{k+1} A \pmod{p^{k+2}}`.
 
-Hence the `p`-th power map sends `G_k` into `G_(k+1)`, which makes `G₁` pro-`p`; it is injective
-on the graded pieces, which makes `G₁` torsion-free; and it is onto `G_(k+1)` modulo `G_(k+2)`,
-by surjectivity of the congruence symbol in level `k` and its compatibility with taking
-`p`-th powers.
-Successive approximation then puts `G₂` inside the closed power subgroup `G₁ᵖ`, while the
-commutator `(1 + pA, 1 + pB)` lies in `G₂`, so `G₁` is powerful; and `G₁ᵖ` being open makes `G₁`
-topologically finitely generated. At `p = 2` the congruence above holds only from `k = 2` on,
-which still gives finite generation; but `G₁ ≤ SL₂(ℤ₂)` contains `-1`, so it is neither
-torsion-free nor uniform.
+Hence the $`p`-th power map sends $`G_k` into $`G_{k+1}`, which makes $`G_1` pro-$`p`; it is
+injective on the graded pieces, which makes $`G_1` torsion-free; and it is onto $`G_{k+1}` modulo
+$`G_{k+2}`, by surjectivity of the congruence symbol in level $`k` and its compatibility with taking
+$`p`-th powers. Successive approximation then puts $`G_2` inside the closed power subgroup $`G_1^p`,
+while the commutator $`(1 + pA, 1 + pB)` lies in $`G_2`, so $`G_1` is powerful; and $`G_1^p` being
+open makes $`G_1` topologically finitely generated. At $`p = 2` the congruence above holds only from
+$`k = 2` on, which still gives finite generation; but $`G_1 \le \operatorname{SL}_2(\mathbb{Z}_2)`
+contains $`-1`, so it is neither torsion-free nor uniform.
 
 ## Main results
 
-* `TauCeti.isProP_firstCongruenceSubgroup`: `G₁` is pro-`p`.
-* `TauCeti.isTopologicallyFinitelyGenerated_firstCongruenceSubgroup`: `G₁` is topologically
-  finitely generated.
-* `TauCeti.isMulTorsionFree_firstCongruenceSubgroup`: for `p` odd, `G₁` is torsion-free.
-* `TauCeti.closedPowerSubgroup_firstCongruenceSubgroup`: for `p` odd, the closed power subgroup
-  `G₁ᵖ` is the second congruence subgroup `G₂` (`TauCeti.congruenceSubgroup`).
-* `TauCeti.isPowerful_firstCongruenceSubgroup`: for `p` odd, `G₁` is powerful.
-* `TauCeti.isUniform_firstCongruenceSubgroup`: for `p` odd, `G₁` is uniform.
-* `TauCeti.topologicalGeneratorRankNat_firstCongruenceSubgroup`: its dimension at odd primes is
-  the dimension of the trace-zero matrices over the residue field.
-* `TauCeti.not_isUniform_firstCongruenceSubgroup_fin_two_two`: the first congruence subgroup of
-  `SL₂(ℤ₂)` is not uniform.
+* {forward}`TauCeti.isProP_firstCongruenceSubgroup`: $`G_1` is pro-$`p`.
+* {forward}`TauCeti.isTopologicallyFinitelyGenerated_firstCongruenceSubgroup`: $`G_1` is
+  topologically finitely generated.
+* {forward}`TauCeti.isMulTorsionFree_firstCongruenceSubgroup`: for $`p` odd, $`G_1` is torsion-free.
+* {forward}`TauCeti.closedPowerSubgroup_firstCongruenceSubgroup`: for $`p` odd, the closed power
+  subgroup $`G_1^p` is the second congruence subgroup $`G_2` ({name}`TauCeti.congruenceSubgroup`).
+* {forward}`TauCeti.isPowerful_firstCongruenceSubgroup`: for $`p` odd, $`G_1` is powerful.
+* {forward}`TauCeti.isUniform_firstCongruenceSubgroup`: for $`p` odd, $`G_1` is uniform.
+* {forward}`TauCeti.topologicalGeneratorRankNat_firstCongruenceSubgroup`: its dimension at odd
+  primes is the dimension of the trace-zero matrices over the residue field.
+* {forward}`TauCeti.not_isUniform_firstCongruenceSubgroup_fin_two_two`: the first congruence
+  subgroup of $`\operatorname{SL}_2(\mathbb{Z}_2)` is not uniform.
 
 ## References
 
-* J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, *Analytic pro-`p` groups*, second
+* J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, _Analytic pro-$`p` groups_, second
   edition, Cambridge Stud. Adv. Math. 61 (1999), Theorem 5.2 (the congruence subgroups of
-  `GL_d(ℤ_p)` are uniform).
-* W. Fu, *Sharp bounds for multiplicities of Bianchi modular forms*, Ann. of Math. (2) 200
+  $`\operatorname{GL}_d(\mathbb{Z}_p)` are uniform).
+* W. Fu, _Sharp bounds for multiplicities of Bianchi modular forms_, Ann. of Math. (2) 200
   (2024), 123–152, Lemma 5.6.
 -/
 
@@ -76,7 +79,7 @@ namespace TauCeti
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {p : ℕ} [Fact p.Prime]
 
-/-- The congruence subgroups form a basis of neighbourhoods of `1` in `G₁`. -/
+/-- The congruence subgroups form a basis of neighbourhoods of $`1` in $`G_1`. -/
 private theorem exists_congruenceSubgroup_subset {W : Set (firstCongruenceSubgroup n p)}
     (hW : W ∈ 𝓝 (1 : firstCongruenceSubgroup n p)) :
     ∃ m, ∀ z : firstCongruenceSubgroup n p,
@@ -87,7 +90,7 @@ private theorem exists_congruenceSubgroup_subset {W : Set (firstCongruenceSubgro
   obtain ⟨w, hw, hwz⟩ := hm hz
   exact Subtype.ext hwz ▸ hw
 
-/-- Modulo `p ^ (k + 2)`, the `m`-th power of `1 + p ^ (k + 1) A` is `1 + p ^ (k + 1) m A`. -/
+/-- Modulo $`p^{k + 2}`, the {lean}`m`-th power of $`1 + p^{k + 1} A` is $`1 + p^{k + 1} m A`. -/
 private theorem exists_one_add_smul_pow (k m : ℕ) (A : Matrix n n ℤ_[p]) :
     ∃ B : Matrix n n ℤ_[p], (1 + (p : ℤ_[p]) ^ (k + 1) • A) ^ m =
       1 + (p : ℤ_[p]) ^ (k + 1) • ((m : ℤ_[p]) • A + (p : ℤ_[p]) • B) := by
@@ -96,7 +99,7 @@ private theorem exists_one_add_smul_pow (k m : ℕ) (A : Matrix n n ℤ_[p]) :
   rw [hv, ← nsmul_eq_mul, ← Nat.cast_smul_eq_nsmul ℤ_[p], smul_pow, smul_mul_assoc]
   module
 
-/-- The `p`-th power of an element of `G_(k+1)` lies in `G_(k+2)`. -/
+/-- The {lean}`p`-th power of an element of $`G_{k+1}` lies in $`G_{k+2}`. -/
 theorem pow_mem_congruenceSubgroup_succ {k : ℕ} {g : SpecialLinearGroup n ℤ_[p]}
     (hg : g ∈ congruenceSubgroup n p (k + 1)) : g ^ p ∈ congruenceSubgroup n p (k + 2) := by
   obtain ⟨A, hA⟩ := mem_congruenceSubgroup_iff_exists.mp hg
@@ -104,7 +107,8 @@ theorem pow_mem_congruenceSubgroup_succ {k : ℕ} {g : SpecialLinearGroup n ℤ_
   refine mem_congruenceSubgroup_iff_exists.mpr ⟨A + B, ?_⟩
   rw [SpecialLinearGroup.coe_pow, hA, hB, ← smul_add, smul_smul, ← pow_succ]
 
-/-- For `p` odd or `k ≥ 1`, `(1 + p ^ (k + 1) A) ^ p ≡ 1 + p ^ (k + 2) A` modulo `p ^ (k + 3)`. -/
+/-- For {lean}`p` odd or $`k \ge 1`, $`(1 + p^{k + 1} A)^p \equiv 1 + p^{k + 2} A` modulo
+$`p^{k + 3}`. -/
 private theorem exists_one_add_smul_pow_prime {k : ℕ} (hpk : p ≠ 2 ∨ k ≠ 0)
     (A : Matrix n n ℤ_[p]) : ∃ B : Matrix n n ℤ_[p], (1 + (p : ℤ_[p]) ^ (k + 1) • A) ^ p =
       1 + (p : ℤ_[p]) ^ (k + 2) • (A + (p : ℤ_[p]) • B) := by
@@ -121,8 +125,8 @@ private theorem pow_pow_mem_congruenceSubgroup {g : SpecialLinearGroup n ℤ_[p]
 
 /-! ### Torsion -/
 
-/-- For `p` odd, the `p`-th power of `1 + p ^ (k + 1) A` with `A ≢ 0 (mod p)` is
-`1 + p ^ (k + 2) A'` with `A' ≢ 0 (mod p)`. -/
+/-- For {lean}`p` odd, the {lean}`p`-th power of $`1 + p^{k + 1} A` with $`A \not\equiv 0 \pmod{p}`
+is $`1 + p^{k + 2} A'` with $`A' \not\equiv 0 \pmod{p}`. -/
 private theorem exists_pow_prime_of_not_dvd (hp : p ≠ 2) {k : ℕ}
     {g : SpecialLinearGroup n ℤ_[p]} {A : Matrix n n ℤ_[p]}
     (hg : (g : Matrix n n ℤ_[p]) = 1 + (p : ℤ_[p]) ^ (k + 1) • A)
@@ -134,8 +138,8 @@ private theorem exists_pow_prime_of_not_dvd (hp : p ≠ 2) {k : ℕ}
     fun ⟨B, hB⟩ ↦ hA ⟨B - b, ?_⟩⟩
   rw [smul_sub, ← hB, add_sub_cancel_right]
 
-/-- For `m` prime to `p`, the `m`-th power of `1 + p ^ (k + 1) A` with `A ≢ 0 (mod p)` is
-`1 + p ^ (k + 1) A'` with `A' ≢ 0 (mod p)`. -/
+/-- For {lean}`m` prime to {lean}`p`, the {lean}`m`-th power of $`1 + p^{k + 1} A` with
+$`A \not\equiv 0 \pmod{p}` is $`1 + p^{k + 1} A'` with $`A' \not\equiv 0 \pmod{p}`. -/
 private theorem exists_pow_coprime_of_not_dvd {k m : ℕ} (hm : ¬p ∣ m)
     {g : SpecialLinearGroup n ℤ_[p]} {A : Matrix n n ℤ_[p]}
     (hg : (g : Matrix n n ℤ_[p]) = 1 + (p : ℤ_[p]) ^ (k + 1) • A)
@@ -149,8 +153,8 @@ private theorem exists_pow_coprime_of_not_dvd {k m : ℕ} (hm : ¬p ∣ m)
     fun ⟨B, hB⟩ ↦ hA ⟨(↑u⁻¹ : ℤ_[p]) • (B - b), ?_⟩⟩
   simp [smul_comm (p : ℤ_[p]), smul_sub, ← hB, ← hu, smul_smul]
 
-/-- For `p` odd, the `p ^ e`-th power of `1 + p ^ (k + 1) A` with `A ≢ 0 (mod p)` is
-`1 + p ^ (k + e + 1) A'` with `A' ≢ 0 (mod p)`. -/
+/-- For {lean}`p` odd, the $`p^e`-th power of $`1 + p^{k + 1} A` with $`A \not\equiv 0 \pmod{p}` is
+$`1 + p^{k + e + 1} A'` with $`A' \not\equiv 0 \pmod{p}`. -/
 private theorem exists_pow_prime_pow_of_not_dvd (hp : p ≠ 2) {k : ℕ}
     {g : SpecialLinearGroup n ℤ_[p]} {A : Matrix n n ℤ_[p]}
     (hg : (g : Matrix n n ℤ_[p]) = 1 + (p : ℤ_[p]) ^ (k + 1) • A)
@@ -164,7 +168,7 @@ private theorem exists_pow_prime_pow_of_not_dvd (hp : p ≠ 2) {k : ℕ}
     rw [pow_succ, pow_mul, show k + (e + 1) + 1 = k + e + 2 by omega]
     exact exists_pow_prime_of_not_dvd hp hA' hndvd
 
-/-- For `p` odd, an element of `G₁` of finite order is `1`. -/
+/-- For {lean}`p` odd, an element of $`G_1` of finite order is $`1`. -/
 private theorem eq_one_of_pow_eq_one (hp : p ≠ 2) {g : SpecialLinearGroup n ℤ_[p]}
     (hg : g ∈ firstCongruenceSubgroup n p) {m : ℕ} (hm : m ≠ 0) (hgm : g ^ m = 1) : g = 1 := by
   obtain ⟨e, b, hb, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hm p (Fact.out : p.Prime).ne_one
@@ -188,8 +192,8 @@ private theorem eq_one_of_pow_eq_one (hp : p ≠ 2) {g : SpecialLinearGroup n �
 
 /-! ### Powers and commutators -/
 
-/-- For `p` odd or `k ≥ 1`, taking a `p`-th power preserves the congruence symbol as the
-level increases from `p^(k+1)` to `p^(k+2)`. -/
+/-- For {lean}`p` odd or $`k \ge 1`, taking a {lean}`p`-th power preserves the congruence symbol as
+the level increases from $`p^{k+1}` to $`p^{k+2}`. -/
 theorem congruenceSymbol_pow {k : ℕ} (hpk : p ≠ 2 ∨ k ≠ 0)
     (g : congruenceSubgroup n p (k + 1)) :
     congruenceSymbol (k + 1)
@@ -207,8 +211,8 @@ theorem congruenceSymbol_pow {k : ℕ} (hpk : p ≠ 2 ∨ k ≠ 0)
   ext i j
   simp
 
-/-- **Lifting a `p`-th root modulo the next level.** For `p` odd or `j ≥ 1`, every
-`y ∈ G_(j+2)` agrees with the `p`-th power of some `x ∈ G_(j+1)` modulo `G_(j+3)`. -/
+/-- *Lifting a {lean}`p`-th root modulo the next level.* For {lean}`p` odd or $`j \ge 1`, every
+$`y \in G_{j+2}` agrees with the {lean}`p`-th power of some $`x \in G_{j+1}` modulo $`G_{j+3}`. -/
 private theorem exists_pow_inv_mul_mem_congruenceSubgroup {j : ℕ} (hpj : p ≠ 2 ∨ j ≠ 0)
     {y : SpecialLinearGroup n ℤ_[p]} (hy : y ∈ congruenceSubgroup n p (j + 2)) :
     ∃ x ∈ congruenceSubgroup n p (j + 1), (x ^ p)⁻¹ * y ∈ congruenceSubgroup n p (j + 3) := by
@@ -223,10 +227,10 @@ private theorem exists_pow_inv_mul_mem_congruenceSubgroup {j : ℕ} (hpj : p ≠
   rw [ker_congruenceSymbol, Subgroup.mem_subgroupOf] at hker
   exact ⟨x, x.property, hker⟩
 
-/-! ### The closed power subgroup of `G₁` -/
+/-! ### The closed power subgroup of $`G_1` -/
 
-/-- For `p` odd or `J ≥ 1`, the congruence subgroup `G_(J+2)` lies in the closed power subgroup
-`G₁ᵖ`: successive approximation by products of `p`-th powers. -/
+/-- For {lean}`p` odd or $`J \ge 1`, the congruence subgroup $`G_{J+2}` lies in the closed power
+subgroup $`G_1^p`: successive approximation by products of {lean}`p`-th powers. -/
 private theorem congruenceSubgroup_le_closedPowerSubgroup {J : ℕ} (hpJ : p ≠ 2 ∨ J ≠ 0) :
     (congruenceSubgroup n p (J + 2)).comap (firstCongruenceSubgroup n p).subtype ≤
       closedPowerSubgroup p (firstCongruenceSubgroup n p) := by
@@ -263,8 +267,8 @@ private theorem congruenceSubgroup_le_closedPowerSubgroup {J : ℕ} (hpJ : p ≠
     exact inv_mem (congruenceSubgroup_antitone n p (by omega) hsy))
   simpa using this
 
-/-- For `p` odd, the closed power subgroup `G₁ᵖ` of the first congruence subgroup is the second
-congruence subgroup `G₂`, viewed inside `G₁`. -/
+/-- For {lean}`p` odd, the closed power subgroup $`G_1^p` of the first congruence subgroup is the
+second congruence subgroup $`G_2`, viewed inside $`G_1`. -/
 theorem closedPowerSubgroup_firstCongruenceSubgroup (hp : p ≠ 2) :
     closedPowerSubgroup p (firstCongruenceSubgroup n p) =
       (congruenceSubgroup n p 2).comap (firstCongruenceSubgroup n p).subtype := by
@@ -279,8 +283,8 @@ theorem closedPowerSubgroup_firstCongruenceSubgroup (hp : p ≠ 2) :
 
 variable (n p)
 
-/-- **The first congruence subgroup is pro-`p`**: every quotient of `G₁` by an open normal
-subgroup is a `p`-group. -/
+/-- *The first congruence subgroup is pro-{lean}`p`*: every quotient of $`G_1` by an open normal
+subgroup is a {lean}`p`-group. -/
 theorem isProP_firstCongruenceSubgroup : IsProP p (firstCongruenceSubgroup n p) := by
   refine isProP_iff.mpr fun U g ↦ ?_
   induction g using QuotientGroup.induction_on with | H z => ?_
@@ -292,8 +296,8 @@ theorem isProP_firstCongruenceSubgroup : IsProP p (firstCongruenceSubgroup n p) 
   exact congruenceSubgroup_antitone n p (Nat.le_succ m)
     (pow_pow_mem_congruenceSubgroup z.property m)
 
-/-- **The first congruence subgroup is topologically finitely generated**: its Frattini subgroup
-contains the open congruence subgroup `G₃`. -/
+/-- *The first congruence subgroup is topologically finitely generated*: its Frattini subgroup
+contains the open congruence subgroup $`G_3`. -/
 theorem isTopologicallyFinitelyGenerated_firstCongruenceSubgroup :
     IsTopologicallyFinitelyGenerated (firstCongruenceSubgroup n p) := by
   have hopen : IsOpen (((congruenceSubgroup n p 3).comap (firstCongruenceSubgroup n p).subtype :
@@ -307,8 +311,9 @@ theorem isTopologicallyFinitelyGenerated_firstCongruenceSubgroup :
 
 variable {n p}
 
-/-- **The first congruence subgroup is torsion-free** for an odd prime `p`. For `p = 2` this fails
-already for `SL₂` (`TauCeti.not_isMulTorsionFree_firstCongruenceSubgroup_fin_two_two`). -/
+/-- *The first congruence subgroup is torsion-free* for an odd prime {lean}`p`. For $`p = 2` this
+fails already for $`\operatorname{SL}_2`
+({forward}`TauCeti.not_isMulTorsionFree_firstCongruenceSubgroup_fin_two_two`). -/
 theorem isMulTorsionFree_firstCongruenceSubgroup (hp : p ≠ 2) :
     IsMulTorsionFree (firstCongruenceSubgroup n p) := by
   refine isMulTorsionFree_iff_not_isOfFinOrder.mpr fun g hg hfin ↦ hg ?_
@@ -316,8 +321,8 @@ theorem isMulTorsionFree_firstCongruenceSubgroup (hp : p ≠ 2) :
   exact Subtype.ext <| eq_one_of_pow_eq_one hp g.property hm.ne' (by
     rw [← Subgroup.coe_pow, hgm, Subgroup.coe_one])
 
-/-- **The first congruence subgroup is powerful** for an odd prime `p`: its commutators lie in
-`G₂`, which is the closed power subgroup `G₁ᵖ`. -/
+/-- *The first congruence subgroup is powerful* for an odd prime {lean}`p`: its commutators lie in
+$`G_2`, which is the closed power subgroup $`G_1^p`. -/
 theorem isPowerful_firstCongruenceSubgroup (hp : p ≠ 2) :
     IsPowerful p (firstCongruenceSubgroup n p) := by
   rw [isPowerful_iff_of_ne_two hp, commutator_def, Subgroup.commutator_le,
@@ -328,9 +333,10 @@ theorem isPowerful_firstCongruenceSubgroup (hp : p ≠ 2) :
     ⟨x, (congruenceSubgroup_one n p).ge x.property⟩
     ⟨y, (congruenceSubgroup_one n p).ge y.property⟩
 
-/-- **The first congruence subgroup of `SL_n(ℤ_p)` is uniform** for an odd prime `p`. For `n = 2`
-this is the uniform group `G₁` of Ardakov–Wadsley and Fu; for `p = 2` and `n = 2` it fails
-(`TauCeti.not_isUniform_firstCongruenceSubgroup_fin_two_two`). -/
+/-- *The first congruence subgroup of $`\operatorname{SL}_n(\mathbb{Z}_p)` is uniform* for an odd
+prime {lean}`p`. For $`n = 2` this is the uniform group $`G_1` of Ardakov–Wadsley and Fu; for
+$`p = 2` and $`n = 2` it fails
+({forward}`TauCeti.not_isUniform_firstCongruenceSubgroup_fin_two_two`). -/
 theorem isUniform_firstCongruenceSubgroup (hp : p ≠ 2) :
     IsUniform p (firstCongruenceSubgroup n p) where
   isProP := isProP_firstCongruenceSubgroup n p
@@ -338,8 +344,8 @@ theorem isUniform_firstCongruenceSubgroup (hp : p ≠ 2) :
   isMulTorsionFree := isMulTorsionFree_firstCongruenceSubgroup hp
   isPowerful := isPowerful_firstCongruenceSubgroup hp
 
-/-- The first congruence subgroup of `SL_n(ℤ_p)` for odd `p` has uniform dimension
-`(card n)^2 - 1`, which is three for `SL₂`. -/
+/-- The first congruence subgroup of $`\operatorname{SL}_n(\mathbb{Z}_p)` for odd {lean}`p` has
+uniform dimension $`(\operatorname{card} n)^2 - 1`, which is three for $`\operatorname{SL}_2`. -/
 theorem topologicalGeneratorRankNat_firstCongruenceSubgroup (hp : p ≠ 2) :
     topologicalGeneratorRankNat (firstCongruenceSubgroup n p)
       (isTopologicallyFinitelyGenerated_firstCongruenceSubgroup n p) = Fintype.card n ^ 2 - 1 := by
@@ -354,8 +360,8 @@ theorem topologicalGeneratorRankNat_firstCongruenceSubgroup (hp : p ≠ 2) :
     (isUniform_firstCongruenceSubgroup (n := n) hp)).trans
       ((congrArg (Nat.log p) hidx).trans (Nat.log_pow (Fact.out : p.Prime).one_lt _))
 
-/-- The first congruence subgroup of `SL₂(ℤ₂)` is not torsion-free: it contains `-1`
-(`TauCeti.neg_one_mem_firstCongruenceSubgroup_iff`), which has order two. -/
+/-- The first congruence subgroup of $`\operatorname{SL}_2(\mathbb{Z}_2)` is not torsion-free: it
+contains $`-1` ({name}`TauCeti.neg_one_mem_firstCongruenceSubgroup_iff`), which has order two. -/
 theorem not_isMulTorsionFree_firstCongruenceSubgroup_fin_two_two :
     ¬IsMulTorsionFree (firstCongruenceSubgroup (Fin 2) 2) := by
   rw [not_isMulTorsionFree_iff_isOfFinOrder]
@@ -365,8 +371,9 @@ theorem not_isMulTorsionFree_firstCongruenceSubgroup_fin_two_two :
     ((g : SpecialLinearGroup (Fin 2) ℤ_[2]) : Matrix (Fin 2) (Fin 2) ℤ_[2]) 0 0) h
   norm_num at h00
 
-/-- The first congruence subgroup of `SL₂(ℤ₂)` is not uniform, as it has torsion; so the
-hypothesis `p ≠ 2` of `TauCeti.isUniform_firstCongruenceSubgroup` cannot be dropped. -/
+/-- The first congruence subgroup of $`\operatorname{SL}_2(\mathbb{Z}_2)` is not uniform, as it has
+torsion; so the hypothesis $`p \ne 2` of {name}`TauCeti.isUniform_firstCongruenceSubgroup` cannot be
+dropped. -/
 theorem not_isUniform_firstCongruenceSubgroup_fin_two_two :
     ¬IsUniform 2 (firstCongruenceSubgroup (Fin 2) 2) :=
   fun h ↦ not_isMulTorsionFree_firstCongruenceSubgroup_fin_two_two h.isMulTorsionFree

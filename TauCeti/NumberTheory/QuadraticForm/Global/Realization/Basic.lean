@@ -13,42 +13,46 @@ import TauCeti.NumberTheory.QuadraticForm.Global.ProductFormula
 import TauCeti.NumberTheory.QuadraticForm.Global.Rank.One
 import TauCeti.NumberTheory.QuadraticForm.Global.Rank.Two
 import TauCeti.NumberTheory.QuadraticForm.Global.Rank.Three
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realization of admissible global invariant systems
 
-Every admissible system of local invariants over a number field `K` in any universe is the system
-of a regular global quadratic form: a rank `n ≥ 1`, a global discriminant, finite Hasse signs and
+Every admissible system of local invariants over a number field $`K` in any universe is the system
+of a regular global quadratic form: a rank $`n \ge 1`, a global discriminant, finite Hasse signs and
 real positive indices satisfying the admissibility conditions are realized by a regular form on
-`Kⁿ`. Conversely the system of a regular form of positive rank is admissible, so admissibility
+$`K^n`. Conversely the system of a regular form of positive rank is admissible, so admissibility
 characterizes the systems that arise from forms. Such a form is isometric, at every finite and
 real place, to any prescribed family of local forms realizing the system.
 
-Ranks one, two and three are realized directly. In rank `n + 1 ≥ 4`, let `d` represent the
-discriminant and choose `c ∈ Kˣ` negative exactly at the real places of positive index zero. If
-`Q'` has rank `n`, discriminant `c d`, finite Hasse signs `s_v · (c, c d)_v` and positive index
-`p_w` lowered by one at the real places where `c` is positive, then `⟨c⟩ ⊥ Q'` has the system
-`I`, by the orthogonal-sum formula for Hasse signs. This complementary system
-satisfies the real conditions by the choice of signs of `c`, the small-rank conditions because
-`n ≥ 3`, and the product relation by the product formula for `(c, c d)`. So it is admissible and,
-by induction, realized by a form `Q'`. The construction uses neither a local-global principle for
-isotropy or representation nor O'Meara's correction planes.
+Ranks one, two and three are realized directly. In rank $`n + 1 \ge 4`, let $`d` represent the
+discriminant and choose $`c \in K^x` negative exactly at the real places of positive index zero. If
+$`Q'` has rank $`n`, discriminant $`c d`, finite Hasse signs $`s_v \cdot (c, c d)_v` and positive
+index $`p_w` lowered by one at the real places where $`c` is positive, then
+$`\langle c\rangle \bot Q'` has the system $`I`, by the orthogonal-sum formula for Hasse signs. This
+complementary system satisfies the real conditions by the choice of signs of $`c`, the small-rank
+conditions because $`n \ge 3`, and the product relation by the product formula for $`(c, c d)`. So
+it is admissible and, by induction, realized by a form $`Q'`. The construction uses neither a
+local-global principle for isotropy or representation nor O'Meara's correction planes.
 
 ## Main results
 
-* `GlobalFormInvariants.IsAdmissible.exists_globalForm`: every admissible system is the system of
-  a regular form on `Fin I.rank → K`.
-* `GlobalFormInvariants.isAdmissible_iff_exists_globalForm`: a system is admissible exactly when
-  its rank is positive and it is the system of a regular form.
-* `GlobalFormInvariants.IsAdmissible.exists_globalForm_equivalent_at_places`: the realizing form
-  can be taken isometric at every finite and real place to any prescribed local realization of
-  the system.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsAdmissible.exists_globalForm)}`GlobalFormInvariants.IsAdmissible.exists_globalForm`:
+  every admissible system is the system of a regular form on
+  $`\operatorname{Fin}(\operatorname{rank}(I)) \to K`.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.isAdmissible_iff_exists_globalForm)}`GlobalFormInvariants.isAdmissible_iff_exists_globalForm`:
+  a system is admissible exactly when its rank is positive and it is the system of a regular form.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsAdmissible.exists_globalForm_equivalent_at_places)}`GlobalFormInvariants.IsAdmissible.exists_globalForm_equivalent_at_places`:
+  the realizing form can be taken isometric at every finite and real place to any prescribed local
+  realization of the system.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 72:1.
-* J.-P. Serre, *A Course in Arithmetic*, Springer (1973), Chapter IV, §3.3, the same existence
-  theorem over `ℚ`, proved by induction on the rank.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 72:1.
+* J.-P. Serre, _A Course in Arithmetic_, Springer (1973), Chapter IV, §3.3, the same existence
+  theorem over $`\mathbb{Q}`, proved by induction on the rank.
 -/
 
 public section
@@ -59,9 +63,10 @@ namespace TauCeti.NumberField.QuadraticForm.GlobalFormInvariants
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The system complementary to the line `⟨c⟩` in a system `I` whose discriminant is the class
-of `d`: rank `n - 1`, discriminant the class of `c d`, finite Hasse signs `s_v · (c, c d)_v`, and
-positive indices lowered by one at the real places where `c` is positive. -/
+/-- The system complementary to the line $`\langle c\rangle` in a system {lean}`I` whose
+discriminant is the class of {lean}`d`: rank $`n - 1`, discriminant the class of $`c d`, finite
+Hasse signs $`s_v \cdot (c, c d)_v`, and positive indices lowered by one at the real places where
+{lean}`c` is positive. -/
 private noncomputable def complementLine (I : GlobalFormInvariants K) (c d : Kˣ) :
     GlobalFormInvariants K where
   rank := I.rank - 1
@@ -81,19 +86,20 @@ variable (hc : ∀ w : {w : InfinitePlace K // w.IsReal},
     embedding_of_isReal w.property (c : K) < 0 ↔ I.realPositiveIndex w = 0)
 include hc
 
-/-- Where `c` is positive the positive index of `I` is nonzero. -/
+/-- Where {lean}`c` is positive the positive index of {lean}`I` is nonzero. -/
 private theorem realPositiveIndex_ne_zero_of_pos {w : {w : InfinitePlace K // w.IsReal}}
     (hw : 0 < embedding_of_isReal w.property (c : K)) : I.realPositiveIndex w ≠ 0 :=
   fun h => hw.not_gt ((hc w).mpr h)
 
-/-- Where `c` is not positive the positive index of `I` is zero. -/
+/-- Where {lean}`c` is not positive the positive index of {lean}`I` is zero. -/
 private theorem realPositiveIndex_eq_zero_of_not_pos {w : {w : InfinitePlace K // w.IsReal}}
     (hw : ¬0 < embedding_of_isReal w.property (c : K)) : I.realPositiveIndex w = 0 := by
   refine (hc w).mp (lt_of_le_of_ne (not_lt.mp hw) ?_)
   rw [← unitAtRealPlace_apply]
   exact (unitAtRealPlace w c).ne_zero
 
-/-- Where `c` is not positive the negative index of `I` is its rank, which is a successor. -/
+/-- Where {lean}`c` is not positive the negative index of {lean}`I` is its rank, which is a
+successor. -/
 private theorem exists_realNegativeIndex_eq_add_one_of_not_pos (hI : I.IsAdmissible)
     {w : {w : InfinitePlace K // w.IsReal}} (hw : ¬0 < embedding_of_isReal w.property (c : K)) :
     ∃ m, I.realNegativeIndex w = m + 1 := by
@@ -102,8 +108,8 @@ private theorem exists_realNegativeIndex_eq_add_one_of_not_pos (hI : I.IsAdmissi
   simp only [realNegativeIndex_def, realPositiveIndex_eq_zero_of_not_pos hc hw]
   omega
 
-/-- The negative index of the complementary system is that of `I` where `c` is positive, and
-one less where `c` is negative. -/
+/-- The negative index of the complementary system is that of {lean}`I` where {lean}`c` is positive,
+and one less where {lean}`c` is negative. -/
 private theorem realNegativeIndex_complementLine (hI : I.IsAdmissible)
     (w : {w : InfinitePlace K // w.IsReal}) :
     (complementLine I c d).realNegativeIndex w =
@@ -116,7 +122,7 @@ private theorem realNegativeIndex_complementLine (hI : I.IsAdmissible)
     omega
   · omega
 
-/-- The real Hasse sign of the complementary system is `h_w(I) · (c, c d)_w`. -/
+/-- The real Hasse sign of the complementary system is $`h_w(I) \cdot (c, c d)_w`. -/
 private theorem realHasse_complementLine (hI : I.IsAdmissible) (hd : squareClass d = I.discr)
     (w : {w : InfinitePlace K // w.IsReal}) :
     (complementLine I c d).realHasse w =
@@ -173,7 +179,7 @@ private theorem discrAtRealPlace_complementLine (hI : I.IsAdmissible)
       exact ⟨(-1) ^ (m + 1), Units.ext (by push_cast; ring)⟩
     rw [hc1, hm, Nat.add_sub_cancel, h2]
 
-/-- **The complementary system is admissible.** -/
+/-- *The complementary system is admissible.* -/
 private theorem isAdmissible_complementLine (hI : I.IsAdmissible) (hd : squareClass d = I.discr)
     (hn : 4 ≤ I.rank) : (complementLine I c d).IsAdmissible := by
   classical
@@ -206,8 +212,8 @@ private theorem isAdmissible_complementLine (hI : I.IsAdmissible) (hd : squareCl
 
 end complementLine
 
-/-- **Splitting off a line.** If `Q'` realizes the system complementary to `⟨c⟩` in `I`, then
-`⟨c⟩ ⊥ Q'` realizes `I`. -/
+/-- *Splitting off a line.* If {lean}`Q'` realizes the system complementary to $`\langle c\rangle`
+in {lean}`I`, then $`\langle c\rangle \bot Q'` realizes {lean}`I`. -/
 private theorem globalInvariants_prod_complementLine (hd : squareClass d = I.discr)
     (hn : 1 ≤ I.rank) (hc : ∀ w : {w : InfinitePlace K // w.IsReal},
       embedding_of_isReal w.property (c : K) < 0 ↔ I.realPositiveIndex w = 0)
@@ -259,9 +265,9 @@ private theorem globalInvariants_prod_complementLine (hd : squareClass d = I.dis
       omega
     · simp only [hpos, Set.ofPred_false, Set.ncard_empty, zero_add]
 
-/-- Admissible systems of rank `n + 3` are realized, by induction on `n`: the rank-three case
-is the ternary construction, and a system of higher rank is `⟨c⟩` plus its complementary
-system. -/
+/-- Admissible systems of rank $`n + 3` are realized, by induction on {lean}`n`: the rank-three case
+is the ternary construction, and a system of higher rank is $`\langle c\rangle` plus its
+complementary system. -/
 private theorem exists_globalForm_of_rank_eq_add_three :
     ∀ (n : ℕ) {I : GlobalFormInvariants K}, I.IsAdmissible → I.rank = n + 3 →
       ∃ (Q : _root_.QuadraticForm K (Fin I.rank → K)) (hQ : Q.Nondegenerate),
@@ -284,8 +290,8 @@ private theorem exists_globalForm_of_rank_eq_add_three :
     exact exists_globalForm_of_globalInvariants_eq ((nondegenerate_presentedForm _).prod hQ')
       (globalInvariants_prod_complementLine hd (by omega) hc hQ' hQI')
 
-/-- **Realization of admissible systems.** Every admissible system of local invariants over a
-number field is the system of a regular global form on `Fin I.rank → K`. -/
+/-- *Realization of admissible systems.* Every admissible system of local invariants over a
+number field is the system of a regular global form on {lean}`Fin I.rank → K`. -/
 theorem IsAdmissible.exists_globalForm (hI : I.IsAdmissible) :
     ∃ (Q : _root_.QuadraticForm K (Fin I.rank → K)) (hQ : Q.Nondegenerate),
       Q.globalInvariants hQ = I := by
@@ -300,9 +306,9 @@ theorem IsAdmissible.exists_globalForm (hI : I.IsAdmissible) :
     exact exists_globalForm_of_globalInvariants_eq hQ hQI
   · exact exists_globalForm_of_rank_eq_add_three n hI h
 
-/-- **Admissibility characterizes the systems of regular forms.** A system of local invariants
+/-- *Admissibility characterizes the systems of regular forms.* A system of local invariants
 over a number field is admissible exactly when its rank is positive and it is the system of a
-regular global form on `Fin I.rank → K`. -/
+regular global form on {lean}`Fin I.rank → K`. -/
 theorem isAdmissible_iff_exists_globalForm (I : GlobalFormInvariants K) :
     I.IsAdmissible ↔ 1 ≤ I.rank ∧
       ∃ (Q : _root_.QuadraticForm K (Fin I.rank → K)) (hQ : Q.Nondegenerate),
@@ -312,8 +318,8 @@ theorem isAdmissible_iff_exists_globalForm (I : GlobalFormInvariants K) :
   rw [← hQI]
   exact Q.isAdmissible_globalInvariants hQ (by simpa using hn)
 
-/-- **Existence with prescribed local behavior for admissible systems.** An admissible system
-has a regular global realization on `Fin I.rank → K` that is isometric at every finite and real
+/-- *Existence with prescribed local behavior for admissible systems.* An admissible system has a
+regular global realization on {lean}`Fin I.rank → K` that is isometric at every finite and real
 place to any prescribed local realization of the system. -/
 theorem IsAdmissible.exists_globalForm_equivalent_at_places (hI : I.IsAdmissible)
     {U : ∀ v : HeightOneSpectrum (𝓞 K),

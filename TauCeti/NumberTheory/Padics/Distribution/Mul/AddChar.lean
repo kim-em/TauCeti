@@ -9,53 +9,63 @@ public import TauCeti.NumberTheory.Padics.Distribution.Amice.Character
 public import TauCeti.NumberTheory.Padics.Distribution.Convolution
 public import TauCeti.NumberTheory.Padics.Measure.Weight
 import TauCeti.NumberTheory.Padics.AddChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting locally analytic functions and distributions by additive characters
 
-For `t` with `‖t‖ < 1` in a complete ultrametric normed `ℚ_p`-algebra, the additive character
-`χ_t(x) = (1 + t) ^ x` of `ℤ_p` is locally analytic: for `‖t‖ < r_h` it is the evaluation of the
-coefficient vector `TauCeti.AnalyticStage.addCharExpansion p h t` of the analytic stage `LA_h`,
-and `r_h → 1`. This file multiplies locally analytic functions by `χ_t`, and dually twists
-locally analytic distributions by `χ_t`: `(χ_t μ)(f) = μ(χ_t f)`.
+For $`t` with $`\|t\| < 1` in a complete ultrametric normed $`\mathbb{Q}_p`-algebra, the additive
+character $`\chi_t(x) = (1 + t)^x` of $`\mathbb{Z}_p` is locally analytic: for $`\|t\| < r_h` it is
+the evaluation of the coefficient vector {name}`TauCeti.AnalyticStage.addCharExpansion` applied to
+$`p`, $`h` and $`t` of the analytic stage $`\operatorname{LA}_h`, and $`r_h \to 1`. This file
+multiplies locally analytic functions by $`\chi_t`, and dually twists locally analytic distributions
+by $`\chi_t`: $`(\chi_t \mu)(f) = \mu(\chi_t f)`.
 
-Multiplying by the expansion of `χ_t` at a level `k` where `χ_t` is analytic (the stage product
-`TauCeti.AnalyticStage.smulLeft`, by Cauchy products on each disc), after re-expanding a vector of
-level `h ≤ k` to level `k`, gives multiplication by `χ_t` on the locally analytic
-functions, `TauCeti.LocallyAnalytic.mulAddChar t ht`. Its values do not depend on the chosen
-level (`mulAddChar_ofStage`), since a locally analytic function with coefficients in a
-`ℚ_p`-module is determined by its evaluation.
+Multiplying by the expansion of $`\chi_t` at a level $`k` where $`\chi_t` is analytic (the stage
+product {name}`TauCeti.AnalyticStage.smulLeft`, by Cauchy products on each disc), after re-expanding
+a vector of level $`h \le k` to level $`k`, gives multiplication by $`\chi_t` on the locally
+analytic functions, {forward}`TauCeti.LocallyAnalytic.mulAddChar` applied to $`t` and its bound
+$`\|t\| < 1`. Its values do not depend on the chosen level
+({forward (full := TauCeti.LocallyAnalytic.mulAddChar_ofStage)}`mulAddChar_ofStage`),
+since a locally analytic function with coefficients in a $`\mathbb{Q}_p`-module is determined by its
+evaluation.
 
-Its transpose is the twist `TauCeti.LocallyAnalyticDistribution.mulAddChar t ht` of
-distributions. On a stage, it is the restriction of `μ` to a level `k` where `χ_t` is analytic
-composed with the multiplication by the expansion of `χ_t`, so it bounds the stage seminorm of
-level `h` by that of level `k`. It extends the measure weighted by `χ_t`
-(`mulAddChar_ofMeasure`), and it multiplies the point mass `δ_x` by `χ_t(x)`. Its effect on Amice
-transforms is in `TauCeti.NumberTheory.Padics.Distribution.Amice.Mul.AddChar`.
+Its transpose is the twist {forward}`TauCeti.LocallyAnalyticDistribution.mulAddChar` applied to $`t`
+and its bound ht of distributions. On a stage, it is the restriction of $`\mu` to a level $`k` where
+$`\chi_t` is analytic composed with the multiplication by the expansion of $`\chi_t`, so it bounds
+the stage seminorm of level $`h` by that of level $`k`. It extends the measure weighted by $`\chi_t`
+({forward (full := TauCeti.LocallyAnalyticDistribution.mulAddChar_ofMeasure)}`mulAddChar_ofMeasure`),
+and it multiplies the point mass $`\delta_x` by $`\chi_t(x)`. Its effect on Amice transforms is in
+{module -checked}`TauCeti.NumberTheory.Padics.Distribution.Amice.Mul.AddChar`.
 
 ## Main definitions
 
-* `TauCeti.LocallyAnalytic.mulAddChar t ht`: multiplication by `χ_t` on `LA(ℤ_p, R)`.
-* `TauCeti.LocallyAnalyticDistribution.mulAddChar t ht`: the twist `μ ↦ χ_t μ` of distributions.
+* {forward}`TauCeti.LocallyAnalytic.mulAddChar` applied to $`t` and its bound ht: multiplication by
+  $`\chi_t` on $`\operatorname{LA}(\mathbb{Z}_p, R)`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.mulAddChar` applied to $`t` and its bound ht: the
+  twist $`\mu \mapsto \chi_t \mu` of distributions.
 
 ## Main results
 
-* `TauCeti.LocallyAnalytic.eval_mulAddChar`: `χ_t f` evaluates to `x ↦ χ_t(x) f(x)`.
-* `TauCeti.LocallyAnalytic.mulAddChar_ofStage`: `χ_t f` is computed on every stage where `χ_t`
-  is analytic.
-* `TauCeti.LocallyAnalytic.mulAddChar_mulAddChar`,
-  `TauCeti.LocallyAnalyticDistribution.mulAddChar_mulAddChar`: twisting by `χ_t` after `χ_w` is
-  twisting by `χ_t χ_w = χ_{(1 + t)(1 + w) - 1}`.
-* `TauCeti.LocallyAnalyticDistribution.stage_mulAddChar`,
-  `TauCeti.LocallyAnalyticDistribution.stageSeminorm_mulAddChar_le`: the stages and stage
+* {forward}`TauCeti.LocallyAnalytic.eval_mulAddChar`: $`\chi_t f` evaluates to
+  $`x \mapsto \chi_t(x) f(x)`.
+* {forward}`TauCeti.LocallyAnalytic.mulAddChar_ofStage`: $`\chi_t f` is computed on every stage
+  where $`\chi_t` is analytic.
+* {forward}`TauCeti.LocallyAnalytic.mulAddChar_mulAddChar`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.mulAddChar_mulAddChar`: twisting by $`\chi_t` after
+  $`\chi_w` is twisting by $`\chi_t \chi_w = \chi_{(1 + t)(1 + w) - 1}`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.stage_mulAddChar`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.stageSeminorm_mulAddChar_le`: the stages and stage
   seminorms of a twist.
-* `TauCeti.LocallyAnalyticDistribution.mulAddChar_ofMeasure`,
-  `TauCeti.LocallyAnalyticDistribution.mulAddChar_dirac`: compatibility with measures and point
-  masses.
+* {forward}`TauCeti.LocallyAnalyticDistribution.mulAddChar_ofMeasure`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.mulAddChar_dirac`: compatibility with measures and
+  point masses.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §II.4.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §II.4.
 -/
 
 public section
@@ -73,7 +83,7 @@ namespace LocallyAnalytic
 
 open AnalyticStage
 
-/-- A chosen level `k` with `r < r_k`, used to define `mulAddChar`. -/
+/-- A chosen level $`k` with $`r < r_k`, used to define {forward}`mulAddChar`. -/
 private noncomputable def addCharLevel {r : ℝ} (hr : r < 1) : ℕ :=
   (exists_lt_amiceRadius (p := p) hr).choose
 
@@ -85,9 +95,9 @@ private theorem lt_amiceRadius_max {r : ℝ} (hr : r < 1) (h : ℕ) :
 variable {R : Type*} [NormedCommRing R] [Algebra ℤ_[p] R] [IsBoundedSMul ℤ_[p] R]
   [Module ℚ_[p] R] [IsBoundedSMul ℚ_[p] R] [IsUltrametricDist R] [CompleteSpace R]
 
-/-- Multiplication by `χ_t` from the stage of level `h` to a stage of level `k ≥ h` at which
-`χ_t` is analytic: re-expansion to level `k` followed by multiplication by the expansion of
-`χ_t`. -/
+/-- Multiplication by $`\chi_t` from the stage of level {lean}`h` to a stage of level $`k \ge h` at
+which $`\chi_t` is analytic: re-expansion to level {lean}`k` followed by multiplication by the
+expansion of $`\chi_t`. -/
 private noncomputable def stageMulAddChar {t : R} {h k : ℕ} (hhk : h ≤ k)
     (hk : ‖t‖ < amiceRadius p k) : AnalyticStage p h R →L[R] AnalyticStage p k R :=
   smulLeft R (addCharExpansion p k t hk) ∘L transitionLE R hhk
@@ -100,9 +110,9 @@ private theorem eval_stageMulAddChar {t : R} (ht : ‖t‖ < 1) {h k : ℕ} (hhk
   rw [stageMulAddChar, ContinuousLinearMap.comp_apply, eval_smulLeft, eval_transitionLE,
     eval_addCharExpansion ℤ_[p] hk (tendsto_pow_atTop_nhds_zero_of_norm_lt_one ht), smul_eq_mul]
 
-/-- **Multiplication by the character `χ_t(x) = (1 + t) ^ x`** on the locally analytic functions
-`LA(ℤ_p, R)`, for `‖t‖ < 1`. A vector of level `h` is re-expanded to a level at which `χ_t` is
-analytic and multiplied there by the expansion of `χ_t`. -/
+/-- *Multiplication by the character $`\chi_t(x) = (1 + t)^x`* on the locally analytic functions
+$`\operatorname{LA}(\mathbb{Z}_p, R)`, for $`\|t\| < 1`. A vector of level $`h` is re-expanded to a
+level at which $`\chi_t` is analytic and multiplied there by the expansion of $`\chi_t`. -/
 noncomputable def mulAddChar (t : R) (ht : ‖t‖ < 1) :
     LocallyAnalytic p R R →ₗ[R] LocallyAnalytic p R R :=
   Module.DirectLimit.lift R ℕ _ _
@@ -118,7 +128,7 @@ private theorem mulAddChar_ofStage_max (t : R) (ht : ‖t‖ < 1) (h : ℕ) (c :
       (stageMulAddChar (le_max_left h _) (lt_amiceRadius_max ht h) c) :=
   lift_ofStage R _ _ h c
 
-/-- **Multiplication by `χ_t` evaluates to the pointwise product** `x ↦ χ_t(x) f(x)`. -/
+/-- *Multiplication by $`\chi_t` evaluates to the pointwise product* $`x \mapsto \chi_t(x) f(x)`. -/
 @[simp]
 theorem eval_mulAddChar {t : R} (ht : ‖t‖ < 1) (f : LocallyAnalytic p R R) (x : ℤ_[p]) :
     eval R (mulAddChar t ht f) x =
@@ -127,9 +137,10 @@ theorem eval_mulAddChar {t : R} (ht : ‖t‖ < 1) (f : LocallyAnalytic p R R) (
   obtain ⟨h, c, rfl⟩ := exists_ofStage R f
   rw [mulAddChar_ofStage_max, eval_ofStage, eval_ofStage, eval_stageMulAddChar ht]
 
-/-- **Multiplication by `χ_t` is computed on every stage where `χ_t` is analytic:** for a vector
-`c` of level `h` and a level `k ≥ h` with `‖t‖ < r_k`, `χ_t c` is the class of the expansion of
-`χ_t` at level `k` times the re-expansion of `c` to level `k`. -/
+/-- *Multiplication by $`\chi_t` is computed on every stage where $`\chi_t` is analytic:* for a
+vector {lean}`c` of level {lean}`h` and a level $`k \ge h` with $`\|t\| < r_k`, $`\chi_t c` is the
+class of the expansion of $`\chi_t` at level {lean}`k` times the re-expansion of {lean}`c` to level
+{lean}`k`. -/
 theorem mulAddChar_ofStage {t : R} (ht : ‖t‖ < 1) {h k : ℕ} (hhk : h ≤ k)
     (hk : ‖t‖ < amiceRadius p k) (c : AnalyticStage p h R) :
     mulAddChar t ht (ofStage R h c) =
@@ -138,7 +149,7 @@ theorem mulAddChar_ofStage {t : R} (ht : ‖t‖ < 1) {h k : ℕ} (hhk : h ≤ k
     rw [eval_mulAddChar ht, eval_ofStage, eval_ofStage, eval_smulLeft, eval_transitionLE,
       eval_addCharExpansion ℤ_[p] hk (tendsto_pow_atTop_nhds_zero_of_norm_lt_one ht), smul_eq_mul]
 
-/-- Multiplication by the trivial character `χ_0 = 1` is the identity. -/
+/-- Multiplication by the trivial character $`\chi_0 = 1` is the identity. -/
 @[simp]
 theorem mulAddChar_zero (f : LocallyAnalytic p R R) :
     mulAddChar (0 : R) (by simp) f = f := by
@@ -148,8 +159,8 @@ theorem mulAddChar_zero (f : LocallyAnalytic p R R) :
     (by simp)]
   simp
 
-/-- **Twisting twice is twisting by the product character:**
-`χ_t (χ_w f) = χ_{(1 + t)(1 + w) - 1} f`. -/
+/-- *Twisting twice is twisting by the product character:*
+$`\chi_t (\chi_w f) = \chi_{(1 + t)(1 + w) - 1} f`. -/
 theorem mulAddChar_mulAddChar {t w : R} (ht : ‖t‖ < 1) (hw : ‖w‖ < 1)
     (f : LocallyAnalytic p R R) :
     mulAddChar t ht (mulAddChar w hw f) = mulAddChar ((1 + t) * (1 + w) - 1)
@@ -170,8 +181,8 @@ open AnalyticStage LocallyAnalytic
 variable {K : Type*} [NontriviallyNormedField K] [Algebra ℤ_[p] K] [IsBoundedSMul ℤ_[p] K]
   [Module ℚ_[p] K] [IsBoundedSMul ℚ_[p] K] [IsUltrametricDist K] [CompleteSpace K]
 
-/-- **The twist of a locally analytic distribution by the character** `χ_t(x) = (1 + t) ^ x`,
-for `‖t‖ < 1`: `(χ_t μ)(f) = μ(χ_t f)`. -/
+/-- *The twist of a locally analytic distribution by the character* $`\chi_t(x) = (1 + t)^x`,
+for $`\|t\| < 1`: $`(\chi_t \mu)(f) = \mu(\chi_t f)`. -/
 noncomputable def mulAddChar (t : K) (ht : ‖t‖ < 1) :
     LocallyAnalyticDistribution p K →ₗ[K] LocallyAnalyticDistribution p K :=
   dualMap (LocallyAnalytic.mulAddChar t ht) (k := fun h ↦ max h (addCharLevel (p := p) ht))
@@ -179,7 +190,7 @@ noncomputable def mulAddChar (t : K) (ht : ‖t‖ < 1) :
       transitionLE K (le_max_left h _))
     fun _ c ↦ LocallyAnalytic.mulAddChar_ofStage ht _ _ c
 
-/-- The distribution `χ_t μ` takes the value `μ(χ_t f)` on `f`. -/
+/-- The distribution $`\chi_t \mu` takes the value $`\mu(\chi_t f)` on {lean}`f`. -/
 @[simp]
 theorem coe_mulAddChar_apply {t : K} (ht : ‖t‖ < 1) (μ : LocallyAnalyticDistribution p K)
     (f : LocallyAnalytic p K K) :
@@ -187,9 +198,9 @@ theorem coe_mulAddChar_apply {t : K} (ht : ‖t‖ < 1) (μ : LocallyAnalyticDis
       (μ : Module.Dual K (LocallyAnalytic p K K)) (LocallyAnalytic.mulAddChar t ht f) :=
   coe_dualMap_apply μ f
 
-/-- The restriction of `χ_t μ` to the stage of level `h` is the restriction of `μ` to any level
-`k ≥ h` with `‖t‖ < r_k`, composed with re-expansion to level `k` and multiplication by the
-expansion of `χ_t`. -/
+/-- The restriction of $`\chi_t \mu` to the stage of level {lean}`h` is the restriction of {lean}`μ`
+to any level $`k \ge h` with $`\|t\| < r_k`, composed with re-expansion to level {lean}`k` and
+multiplication by the expansion of $`\chi_t`. -/
 theorem stage_mulAddChar {t : K} (ht : ‖t‖ < 1) {h k : ℕ} (hhk : h ≤ k)
     (hk : ‖t‖ < amiceRadius p k) (μ : LocallyAnalyticDistribution p K) :
     stage h (mulAddChar t ht μ) =
@@ -197,8 +208,8 @@ theorem stage_mulAddChar {t : K} (ht : ‖t‖ < 1) {h k : ℕ} (hhk : h ≤ k)
   ext c
   simp [stage_apply, LocallyAnalytic.mulAddChar_ofStage ht hhk hk]
 
-/-- The twist by `χ_t` bounds the stage seminorm of level `h` by the stage seminorm of any level
-`k ≥ h` with `‖t‖ < r_k`. -/
+/-- The twist by $`\chi_t` bounds the stage seminorm of level {lean}`h` by the stage seminorm of any
+level $`k \ge h` with $`\|t\| < r_k`. -/
 theorem stageSeminorm_mulAddChar_le {t : K} (ht : ‖t‖ < 1) {h k : ℕ} (hhk : h ≤ k)
     (hk : ‖t‖ < amiceRadius p k) (μ : LocallyAnalyticDistribution p K) :
     stageSeminorm h (mulAddChar t ht μ) ≤ stageSeminorm k μ := by
@@ -208,14 +219,14 @@ theorem stageSeminorm_mulAddChar_le {t : K} (ht : ‖t‖ < 1) {h k : ℕ} (hhk 
   exact (mul_le_mul ((opNorm_smulLeft_le _).trans (norm_addCharExpansion_le hk))
     (opNorm_transitionLE_le_one hhk) (by positivity) zero_le_one).trans_eq (one_mul 1)
 
-/-- The twist by the trivial character `χ_0 = 1` is the identity. -/
+/-- The twist by the trivial character $`\chi_0 = 1` is the identity. -/
 @[simp]
 theorem mulAddChar_zero (μ : LocallyAnalyticDistribution p K) :
     mulAddChar (0 : K) (by simp) μ = μ :=
   Subtype.ext <| LinearMap.ext fun f ↦ by simp
 
-/-- **Twisting twice is twisting by the product character:**
-`χ_t (χ_w μ) = χ_{(1 + t)(1 + w) - 1} μ`. -/
+/-- *Twisting twice is twisting by the product character:*
+$`\chi_t (\chi_w \mu) = \chi_{(1 + t)(1 + w) - 1} \mu`. -/
 theorem mulAddChar_mulAddChar {t w : K} (ht : ‖t‖ < 1) (hw : ‖w‖ < 1)
     (μ : LocallyAnalyticDistribution p K) :
     mulAddChar t ht (mulAddChar w hw μ) = mulAddChar ((1 + t) * (1 + w) - 1)
@@ -223,7 +234,8 @@ theorem mulAddChar_mulAddChar {t w : K} (ht : ‖t‖ < 1) (hw : ‖w‖ < 1)
   refine Subtype.ext <| LinearMap.ext fun f ↦ ?_
   simp only [coe_mulAddChar_apply, LocallyAnalytic.mulAddChar_mulAddChar, mul_comm (1 + w)]
 
-/-- On the distribution of a measure, the twist by `χ_t` is the measure weighted by `χ_t`. -/
+/-- On the distribution of a measure, the twist by $`\chi_t` is the measure weighted by $`\chi_t`.
+-/
 @[simp]
 theorem mulAddChar_ofMeasure {t : K} (ht : ‖t‖ < 1) (μ : AbstractMeasure ℤ_[p] K K) :
     mulAddChar t ht (ofMeasure μ) = ofMeasure (AbstractMeasure.weight
@@ -235,7 +247,7 @@ theorem mulAddChar_ofMeasure {t : K} (ht : ‖t‖ < 1) (μ : AbstractMeasure �
   ext x
   simp [eval_mulAddChar ht]
 
-/-- The twist by `χ_t` multiplies the point mass `δ_x` by `χ_t(x)`. -/
+/-- The twist by $`\chi_t` multiplies the point mass $`\delta_x` by $`\chi_t(x)`. -/
 @[simp]
 theorem mulAddChar_dirac {t : K} (ht : ‖t‖ < 1) (x : ℤ_[p]) :
     mulAddChar t ht (dirac x) =

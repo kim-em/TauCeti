@@ -9,23 +9,28 @@ public import TauCeti.NumberTheory.LocalField.PowerSubgroup.Open
 public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Finite
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Product
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of the p-adic completion of a local multiplicative group
 
-For a mixed-characteristic nonarchimedean local field `L`, this file proves that
-`padicCompletionUnits p L` is a profinite pro-`p` group.  Its topology is the subspace topology
-from the product of the finite discrete power-class groups.  The canonical map from `Lˣ` has
-dense range: a compatible family can be matched on any finite collection of coordinates by a
-representative of its largest coordinate.
+For a mixed-characteristic nonarchimedean local field $`L`, this file proves that
+$`\operatorname{padicCompletionUnits}(p, L)` is a profinite pro-$`p` group. Its topology is the
+subspace topology from the product of the finite discrete power-class groups. The canonical map from
+$`L^x` has dense range: a compatible family can be matched on any finite collection of coordinates
+by a representative of its largest coordinate.
 
 ## Main results
 
-* `TauCeti.padicCompletionUnitsCompactSpace`: `A(L)` is compact.
-* `TauCeti.isProP_padicCompletionUnits`: `A(L)` is pro-`p`.
-* `TauCeti.continuous_padicCompletionUnitsAut`: field automorphisms act continuously on `A(L)`.
-* `TauCeti.padicCompletionUnitsContinuousSMul`: the intrinsic `ℤ_p`-action is jointly continuous.
-* `TauCeti.denseRange_padicCompletionUnitsOf`: `Lˣ` is dense in `A(L)`.
+* {forward}`TauCeti.padicCompletionUnitsCompactSpace`: $`A(L)` is compact.
+* {forward}`TauCeti.isProP_padicCompletionUnits`: $`A(L)` is pro-$`p`.
+* {forward}`TauCeti.continuous_padicCompletionUnitsAut`: field automorphisms act continuously on
+  $`A(L)`.
+* {forward}`TauCeti.padicCompletionUnitsContinuousSMul`: the intrinsic $`\mathbb{Z}_p`-action is
+  jointly continuous.
+* {forward}`TauCeti.denseRange_padicCompletionUnitsOf`: $`L^x` is dense in $`A(L)`.
 -/
 
 public section
@@ -35,8 +40,8 @@ namespace TauCeti
 variable (p : ℕ) [Fact p.Prime] (L : Type*) [Field L] [ValuativeRel L]
   [TopologicalSpace L] [IsNonarchimedeanLocalField L] [CharZero L]
 
-/-- The intrinsic `ℤ_p`-module action on the completed multiplicative group is jointly
-continuous: at level `m` it depends only on the scalar modulo `p^m` and the level-`m` coordinate.
+/-- The intrinsic $`\mathbb{Z}_p`-module action on the completed multiplicative group is jointly
+continuous: at level $`m` it depends only on the scalar modulo $`p^m` and the level-$`m` coordinate.
 The local-field hypotheses make the power-class groups discrete in their quotient topology. -/
 instance padicCompletionUnitsContinuousSMul :
     ContinuousSMul ℤ_[p] (Additive ↑(padicCompletionUnits p L)) := by
@@ -52,8 +57,8 @@ instance padicCompletionUnitsContinuousSMul :
   exact (hpow.comp hc).congr fun y ↦ by
     simp only [Function.comp_apply, PadicInt.val_toZModPow_eq_appr]
 
-/-- The coordinatewise action of a field automorphism on the multiplicative `p`-adic completion
-is continuous. -/
+/-- The coordinatewise action of a field automorphism on the multiplicative {lean}`p`-adic
+completion is continuous. -/
 theorem continuous_padicCompletionUnitsAut (K : Type*) [Field K] [Algebra K L]
     (σ : L ≃ₐ[K] L) : Continuous (padicCompletionUnitsAut p L K σ) := by
   apply Continuous.subtype_mk
@@ -83,8 +88,8 @@ closed subset of a product of finite discrete groups. -/
 instance padicCompletionUnitsCompactSpace : CompactSpace ↑(padicCompletionUnits p L) :=
   isCompact_iff_compactSpace.mp (isClosed_padicCompletionUnits p L).isCompact
 
-/-- The completed multiplicative group of a mixed-characteristic local field is pro-`p`: each
-power-class group `Lˣ/(Lˣ)^(p^m)` is a `p`-group. -/
+/-- The completed multiplicative group of a mixed-characteristic local field is pro-{lean}`p`: each
+power-class group $`L^x/(L^x)^{p^m}` is a {lean}`p`-group. -/
 theorem isProP_padicCompletionUnits : IsProP p ↑(padicCompletionUnits p L) :=
   (IsProP.pi fun m ↦ IsPGroup.isProP (isPGroup_iff_pow_pow_eq_one.2 fun x ↦
     ⟨m, QuotientGroup.pow_eq_one_quotient_range_powMonoidHom _ x⟩)).subgroup
@@ -103,7 +108,7 @@ private theorem padicCompletionUnits_apply_eq_mk_of_le
       exact padicCompletionTransition_mk p L m u
 
 omit [Fact p.Prime] [ValuativeRel L] [IsNonarchimedeanLocalField L] [CharZero L] in
-/-- The canonical map `Lˣ → A(L)` has dense range. -/
+/-- The canonical map $`L^x \to A(L)` has dense range. -/
 theorem denseRange_padicCompletionUnitsOf : DenseRange (padicCompletionUnitsOf p L) := by
   rw [DenseRange, dense_iff_inter_open]
   rintro U ⟨s, hs, hsU⟩ ⟨x, hx⟩

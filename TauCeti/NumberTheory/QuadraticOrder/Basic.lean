@@ -10,35 +10,41 @@ public import Mathlib.Algebra.QuadraticAlgebra.Int
 import Mathlib.RingTheory.Localization.Module
 import TauCeti.Algebra.QuadraticAlgebra.Basic
 import TauCeti.Data.Int.DivMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral orders in rational quadratic algebras
 
-Write `√D` for the formal generator of `QuadraticAlgebra ℚ D 0`, so that `(√D)² = D`.
-For an integer `D ≡ 0, 1 mod 4`, the element `g = (D + √D)/2` satisfies
-`g² = (D - D²)/4 + Dg`. The order `ℤ[g]` has integral basis `1, g` with trace-pairing
-discriminant `D` and spans the rational quadratic algebra. This includes the split algebra
-for nonzero squares and the dual numbers for `D = 0`.
+Write $`\sqrt{D}` for the formal generator of {forward_lean}`QuadraticAlgebra ℚ D 0`, so that
+$`(\sqrt{D})^2 = D`. For an integer $`D \equiv 0, 1 \pmod 4`, the element $`g = (D + \sqrt{D})/2`
+satisfies $`g^2 = (D - D^2)/4 + Dg`. The order $`\mathbb{Z}[g]` has integral basis $`1, g` with
+trace-pairing discriminant $`D` and spans the rational quadratic algebra. This includes the split
+algebra for nonzero squares and the dual numbers for $`D = 0`.
 
-The embedding `lift` factors the integral model `QuadraticAlgebra ℤ ((D - D²)/4) D` through its
-base change to `ℚ` (`QuadraticAlgebra.baseChange`) followed by the rational change of generator
-`ω ↦ (D + √D)/2` (`QuadraticAlgebra.changeGeneratorEquiv`,
-`Mathlib.Algebra.QuadraticAlgebra.Basic`). The range description characterizes every order element
-by its two integral coefficients.
+The embedding {forward (full := TauCeti.QuadraticOrder.lift)}`lift` factors the integral model
+$`\operatorname{QuadraticAlgebra}(\mathbb{Z}, (D - D^2)/4, D)` through its base change to
+$`\mathbb{Q}` ({name}`QuadraticAlgebra.baseChange`) followed by the rational change of generator
+$`\omega \mapsto (D + \sqrt{D})/2` ({name}`QuadraticAlgebra.changeGeneratorEquiv`,
+{module}`Mathlib.Algebra.QuadraticAlgebra.Basic`). The range description characterizes every order
+element by its two integral coefficients.
 
-Transporting Mathlib's integral-closure criterion `QuadraticAlgebra.Int.isIntegralClosure_iff`
-(X. Roblot, `Mathlib.Algebra.QuadraticAlgebra.Int`) along this change of generator shows that the
-order is the integral closure of `ℤ` exactly when `D` is a fundamental discriminant.
+Transporting Mathlib's integral-closure criterion {name}`QuadraticAlgebra.Int.isIntegralClosure_iff`
+(X. Roblot, {module}`Mathlib.Algebra.QuadraticAlgebra.Int`) along this change of generator shows
+that the order is the integral closure of $`\mathbb{Z}` exactly when $`D` is a fundamental
+discriminant.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7.
-* Mathlib, `Mathlib.Algebra.QuadraticAlgebra.Basic`, for `QuadraticAlgebra.changeGeneratorEquiv`
-  and `QuadraticAlgebra.baseChange`.
-* Mathlib, `Mathlib.Algebra.QuadraticAlgebra.Int`, for the integral-closure criterion of
-  `QuadraticAlgebra ℤ a b`.
-* The transport of that criterion along a change of generator, via the factorization of `lift`
-  through base change, follows the earlier formalization by fzaiser in Tau Ceti PR #49136.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7.
+* Mathlib, {module}`Mathlib.Algebra.QuadraticAlgebra.Basic`, for
+  {name}`QuadraticAlgebra.changeGeneratorEquiv` and {name}`QuadraticAlgebra.baseChange`.
+* Mathlib, {module}`Mathlib.Algebra.QuadraticAlgebra.Int`, for the integral-closure criterion of
+  {forward_lean}`QuadraticAlgebra ℤ a b`.
+* The transport of that criterion along a change of generator, via the factorization of
+  {forward (full := TauCeti.QuadraticOrder.lift)}`lift` through base change, follows the earlier
+  formalization by fzaiser in Tau Ceti PR #49136.
 -/
 
 public section
@@ -47,7 +53,7 @@ open QuadraticAlgebra
 
 namespace TauCeti.QuadraticOrder
 
-/-- The integral generator `(D + √D)/2` in the rational quadratic algebra. -/
+/-- The integral generator $`(D + \sqrt{D})/2` in the rational quadratic algebra. -/
 def generator (D : ℤ) : QuadraticAlgebra ℚ (D : ℚ) 0 :=
   ⟨(D : ℚ) / 2, 1 / 2⟩
 
@@ -62,15 +68,16 @@ section
 variable (D : ℤ) (hD : D % 4 = 0 ∨ D % 4 = 1)
 include hD
 
-/-- The integral parameter has quadratic discriminant `D` for a valid discriminant. -/
+/-- The integral parameter has quadratic discriminant {lean}`D` for a valid discriminant. -/
 theorem parameter_discr : QuadraticAlgebra.discr ((D - D ^ 2) / 4) D = D := by
   rw [QuadraticAlgebra.discr_def, Int.mul_ediv_cancel' ((Int.four_dvd_sub_sq_iff D).mpr hD)]
   ring
 
 /-- The rational change of generator from the rational ambient algebra
-`QuadraticAlgebra ℚ ((D - D²)/4) D` of the integral model to the square-root model
-`QuadraticAlgebra ℚ D 0`, sending `ω` to `(D + √D)/2`, constructed via Mathlib's
-`QuadraticAlgebra.changeGeneratorEquiv` (`Mathlib.Algebra.QuadraticAlgebra.Basic`). -/
+$`\operatorname{QuadraticAlgebra}(\mathbb{Q}, (D - D^2)/4, D)` of the integral model to the
+square-root model {lean}`QuadraticAlgebra ℚ D 0`, sending $`\omega` to $`(D + \sqrt{D})/2`,
+constructed via Mathlib's {name}`QuadraticAlgebra.changeGeneratorEquiv`
+({module}`Mathlib.Algebra.QuadraticAlgebra.Basic`). -/
 private def integralModelToSquareRootModelAlgEquiv :
     QuadraticAlgebra ℚ (((D - D ^ 2) / 4 : ℤ) : ℚ) (D : ℚ) ≃ₐ[ℚ]
       QuadraticAlgebra ℚ (D : ℚ) 0 :=
@@ -83,7 +90,7 @@ private def integralModelToSquareRootModelAlgEquiv :
       ring)
     (by ring)
 
-/-- Embedding the integral quadratic algebra generated by `(D + √D)/2`. -/
+/-- Embedding the integral quadratic algebra generated by $`(D + \sqrt{D})/2`. -/
 def lift : QuadraticAlgebra ℤ ((D - D ^ 2) / 4) D →ₐ[ℤ] QuadraticAlgebra ℚ (D : ℚ) 0 :=
   -- Composing uses the definitional equality `algebraMap ℤ ℚ = Int.cast` on the parameters;
   -- `Int.cast` is kept on the equiv domain so Mathlib's `QuadraticAlgebra.Int` instances match.
@@ -123,7 +130,7 @@ theorem generator_mul_generator :
   simpa using congrArg (lift D hD)
     (QuadraticAlgebra.omega_mul_omega_eq_add (R := ℤ) (a := (D - D ^ 2) / 4) (b := D))
 
-/-- The integral-model embedding `lift D hD` is injective. -/
+/-- The integral-model embedding {lean}`lift D hD` is injective. -/
 theorem lift_injective : Function.Injective (lift D hD) :=
   (integralModelToSquareRootModelAlgEquiv D hD).injective.comp
     (QuadraticAlgebra.baseChange_injective ℚ ((D - D ^ 2) / 4) D)
@@ -131,19 +138,19 @@ theorem lift_injective : Function.Injective (lift D hD) :=
 /-- The actual integral order as a subalgebra of the quadratic algebra. -/
 def toSubalgebra : Subalgebra ℤ (QuadraticAlgebra ℚ (D : ℚ) 0) := (lift D hD).range
 
-/-- Every element of the order has two integral coefficients in the basis `1, (D + √D)/2`. -/
+/-- Every element of the order has two integral coefficients in the basis $`1, (D + \sqrt{D})/2`. -/
 theorem mem_toSubalgebra_iff (z : QuadraticAlgebra ℚ (D : ℚ) 0) :
     z ∈ toSubalgebra D hD ↔ ∃ m n : ℤ, z = m • 1 + n • generator D := by
   rw [toSubalgebra, AlgHom.mem_range]
   exact ⟨fun ⟨w, hw⟩ ↦ ⟨w.re, w.im, hw ▸ lift_apply D hD w⟩,
     fun ⟨m, n, hz⟩ ↦ ⟨⟨m, n⟩, hz ▸ lift_apply D hD ⟨m, n⟩⟩⟩
 
-/-- The half-integral generator `(D + √D)/2` lies in the order. -/
+/-- The half-integral generator $`(D + \sqrt{D})/2` lies in the order. -/
 @[simp] theorem generator_mem_toSubalgebra : generator D ∈ toSubalgebra D hD := by
   rw [toSubalgebra, AlgHom.mem_range]
   exact ⟨ω, lift_omega D hD⟩
 
-/-- The order is generated by `(D + √D)/2`. -/
+/-- The order is generated by $`(D + \sqrt{D})/2`. -/
 theorem toSubalgebra_eq_adjoin : toSubalgebra D hD = Algebra.adjoin ℤ {generator D} := by
   rw [toSubalgebra, ← Algebra.map_top, ← QuadraticAlgebra.adjoin_omega_eq_top,
     AlgHom.map_adjoin_singleton, lift_omega]
@@ -158,7 +165,7 @@ noncomputable def equivToSubalgebra :
     (equivToSubalgebra D hD z : QuadraticAlgebra ℚ (D : ℚ) 0) = lift D hD z :=
   AlgEquiv.ofInjective_apply (lift D hD) (lift_injective D hD) z
 
-/-- The integral basis `1, (D + √D)/2` of the order. -/
+/-- The integral basis $`1, (D + \sqrt{D})/2` of the order. -/
 noncomputable def basis : Module.Basis (Fin 2) ℤ (toSubalgebra D hD) :=
   (QuadraticAlgebra.basis ((D - D ^ 2) / 4) D).map (equivToSubalgebra D hD).toLinearEquiv
 
@@ -183,7 +190,7 @@ theorem isIntegral (z : toSubalgebra D hD) :
     IsIntegral ℤ (z : QuadraticAlgebra ℚ (D : ℚ) 0) :=
   (IsIntegral.of_finite ℤ z).map (toSubalgebra D hD).val
 
-/-- The trace-pairing discriminant of the order basis is `D`. -/
+/-- The trace-pairing discriminant of the order basis is {lean}`D`. -/
 theorem discr_basis : Algebra.discr ℤ (basis D hD) = D := by
   calc
     Algebra.discr ℤ (basis D hD) =
@@ -209,10 +216,11 @@ theorem span_toSubalgebra_eq_top :
     hspan, Submodule.map_top, LinearMap.range_eq_top]
   exact e.surjective
 
-/-- **The order `ℤ[(D + √D)/2]` is the integral closure of `ℤ` exactly when `D` is fundamental.**
-For every `D ≡ 0, 1 mod 4`, square or not, the subalgebra
-`TauCeti.QuadraticOrder.toSubalgebra D hD` of `QuadraticAlgebra ℚ D 0` is the integral closure of
-`ℤ` in `QuadraticAlgebra ℚ D 0` if and only if `D` is a fundamental discriminant. -/
+/-- *The order $`\mathbb{Z}[(D + \sqrt{D})/2]` is the integral closure of $`\mathbb{Z}` exactly when
+{lean}`D` is fundamental.* For every $`D \equiv 0, 1 \pmod 4`, square or not, the subalgebra
+{lean}`TauCeti.QuadraticOrder.toSubalgebra D hD` of {lean}`QuadraticAlgebra ℚ D 0` is the integral
+closure of $`\mathbb{Z}` in {lean}`QuadraticAlgebra ℚ D 0` if and only if {lean}`D` is a fundamental
+discriminant. -/
 theorem toSubalgebra_eq_integralClosure_iff :
     toSubalgebra D hD = integralClosure ℤ (QuadraticAlgebra ℚ (D : ℚ) 0) ↔
       Int.IsFundamentalDiscr D := by

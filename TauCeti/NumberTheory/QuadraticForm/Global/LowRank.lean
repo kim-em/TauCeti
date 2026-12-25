@@ -9,43 +9,47 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.Predicates
 import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.LowRank
 import TauCeti.NumberTheory.QuadraticForm.Global.Discriminant
 import TauCeti.NumberTheory.QuadraticForm.Global.Squares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local-to-global isotropy for quadratic forms of dimension at most two
 
-Over a field in which `2` is invertible, an anisotropic quadratic form is automatically regular
-(`QuadraticMap.Anisotropic.nondegenerate`), and regular quadratic forms of rank at most two have
-purely discriminant-governed isotropy:
+Over a field in which $`2` is invertible, an anisotropic quadratic form is automatically regular
+({name}`QuadraticMap.Anisotropic.nondegenerate`), and regular quadratic forms of rank at most two
+have purely discriminant-governed isotropy:
 * in rank zero or one every regular form is anisotropic
-  (`QuadraticForm.anisotropic_of_finrank_le_one`);
+  ({name}`QuadraticForm.anisotropic_of_finrank_le_one`);
 * in rank two a regular form is isotropic precisely when its discriminant is the square class of
-  `-1` (`QuadraticForm.not_anisotropic_iff_discr_eq_neg_one_of_finrank_eq_two`).
+  $`-1` ({name}`QuadraticForm.not_anisotropic_iff_discr_eq_neg_one_of_finrank_eq_two`).
 
 Combining these algebraic criteria with the global square theorem
-(`Units.isSquare_of_isSquare_unitAtFinitePlace_of_notMem`) yields the low-rank case of the
-Hasse–Minkowski isotropy theorem over a number field `K` in any universe, in a sharpened
-finite-place form with no archimedean or nondegeneracy hypothesis (O'Meara 66:1; Milne,
-Chapter VIII, Theorem 3.5(b) for `n = 2`): a quadratic form of dimension `≤ 2` that is isotropic
-at all but finitely many finite places is isotropic over `K`. Consequently, a quadratic form of
-dimension `≤ 2` is isotropic if and only if it is locally isotropic
-(`QuadraticForm.IsLocallyIsotropic`), and is anisotropic over `K` if and only if it is anisotropic
-at infinitely many finite places (in sharp contrast to
-`QuadraticForm.finite_setOfPred_anisotropic_atFinitePlace` in dimension `≥ 3`).
+({name}`Units.isSquare_of_isSquare_unitAtFinitePlace_of_notMem`) yields the low-rank case of the
+Hasse–Minkowski isotropy theorem over a number field $`K` in any universe, in a sharpened
+finite-place form with no archimedean or nondegeneracy hypothesis (O'Meara 66:1; Milne, Chapter
+VIII, Theorem 3.5(b) for $`n = 2`): a quadratic form of dimension $`\le 2` that is isotropic at all
+but finitely many finite places is isotropic over $`K`. Consequently, a quadratic form of dimension
+$`\le 2` is isotropic if and only if it is locally isotropic
+({name}`QuadraticForm.IsLocallyIsotropic`), and is anisotropic over $`K` if and only if it is
+anisotropic at infinitely many finite places (in sharp contrast to
+{name (scope := "TauCeti.NumberTheory.QuadraticForm.Global.AnisotropicPlaces")}`QuadraticForm.finite_setOfPred_anisotropic_atFinitePlace`
+in dimension $`\ge 3`).
 
 ## Main results
 
-* `QuadraticForm.not_anisotropic_of_not_anisotropic_atFinitePlace_of_notMem_of_finrank_le_two`:
-  local-to-global isotropy in dimension `≤ 2` away from a finite set of finite places.
-* `QuadraticForm.not_anisotropic_iff_isLocallyIsotropic_of_finrank_le_two`: Hasse–Minkowski for
-  isotropy in dimension `≤ 2`.
-* `QuadraticForm.infinite_setOfPred_anisotropic_atFinitePlace_iff_of_finrank_le_two`: a quadratic
-  form of dimension `≤ 2` is anisotropic over `K` iff it is anisotropic at infinitely many finite
-  places.
+* {forward}`QuadraticForm.not_anisotropic_of_not_anisotropic_atFinitePlace_of_notMem_of_finrank_le_two`:
+  local-to-global isotropy in dimension $`\le 2` away from a finite set of finite places.
+* {forward}`QuadraticForm.not_anisotropic_iff_isLocallyIsotropic_of_finrank_le_two`: Hasse–Minkowski
+  for isotropy in dimension $`\le 2`.
+* {forward}`QuadraticForm.infinite_setOfPred_anisotropic_atFinitePlace_iff_of_finrank_le_two`: a
+  quadratic form of dimension $`\le 2` is anisotropic over $`K` iff it is anisotropic at infinitely
+  many finite places.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 66:1.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VIII, Theorem 3.5(b) and Proposition 3.7(b),
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 66:1.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VIII, Theorem 3.5(b) and Proposition 3.7(b),
   pp. 236–237.
 -/
 
@@ -60,9 +64,9 @@ namespace QuadraticForm
 variable {K : Type u} [Field K] [NumberField K]
 variable {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- **Hasse–Minkowski for isotropy in dimension at most two, away from a finite set of finite
-places.** A quadratic form of dimension `≤ 2` over a number field that is isotropic at all but
-finitely many finite places is isotropic over `K`. Neither nondegeneracy nor an archimedean
+/-- *Hasse–Minkowski for isotropy in dimension at most two, away from a finite set of finite
+places.* A quadratic form of dimension $`\le 2` over a number field that is isotropic at all but
+finitely many finite places is isotropic over {lean}`K`. Neither nondegeneracy nor an archimedean
 hypothesis is needed. -/
 theorem not_anisotropic_of_not_anisotropic_atFinitePlace_of_notMem_of_finrank_le_two
     (Q : _root_.QuadraticForm K V) (hV : Module.finrank K V ≤ 2)
@@ -89,9 +93,9 @@ theorem not_anisotropic_of_not_anisotropic_atFinitePlace_of_notMem_of_finrank_le
     rw [← discr_atFinitePlace Q hQ v, hiso, ← v.squareClass_unitAtFinitePlace (-1 : Kˣ)]
     exact congrArg squareClass (Units.ext (by simp))
 
-/-- **Hasse–Minkowski for isotropy in dimension at most two** (O'Meara 66:1; Milne, VIII, Theorem
-3.5(b) for `n = 2`). A quadratic form of dimension `≤ 2` over a number field is isotropic over `K`
-if and only if it is isotropic at every finite and every real place. -/
+/-- *Hasse–Minkowski for isotropy in dimension at most two* (O'Meara 66:1; Milne, VIII, Theorem
+3.5(b) for $`n = 2`). A quadratic form of dimension $`\le 2` over a number field is isotropic over
+{lean}`K` if and only if it is isotropic at every finite and every real place. -/
 theorem not_anisotropic_iff_isLocallyIsotropic_of_finrank_le_two
     (Q : _root_.QuadraticForm K V) (hV : Module.finrank K V ≤ 2) :
     ¬Q.Anisotropic ↔ Q.IsLocallyIsotropic :=
@@ -99,8 +103,8 @@ theorem not_anisotropic_iff_isLocallyIsotropic_of_finrank_le_two
     fun h ↦ not_anisotropic_of_not_anisotropic_atFinitePlace_of_notMem_of_finrank_le_two Q hV ∅
       fun v _ ↦ ((isLocallyIsotropic_iff Q).mp h).1 v⟩
 
-/-- A quadratic form of dimension `≤ 2` over a number field is anisotropic at infinitely many finite
-places if and only if it is anisotropic over `K`. -/
+/-- A quadratic form of dimension $`\le 2` over a number field is anisotropic at infinitely many
+finite places if and only if it is anisotropic over {lean}`K`. -/
 theorem infinite_setOfPred_anisotropic_atFinitePlace_iff_of_finrank_le_two
     (Q : _root_.QuadraticForm K V) (hV : Module.finrank K V ≤ 2) :
     {v : HeightOneSpectrum (𝓞 K) | (Q.atFinitePlace v).Anisotropic}.Infinite ↔ Q.Anisotropic := by

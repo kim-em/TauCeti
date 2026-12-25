@@ -13,18 +13,23 @@ public import TauCeti.Algebra.QuadraticAlgebra.UnitMatrix
 import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import TauCeti.Algebra.Group.Subgroup.ZPowers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic multiplication matrices at level three
 
-Over `(a, b) = (0, 0)` in `ZMod 3` — the ramified reduction occurring when `3` divides both `a`
-and `b` — the three lower-triangular unipotent matrices `!![1, 0; s, 1]` (`s : ZMod 3`) of
-`unipotentPeriodMatrixHom (ZMod 3)` form a subgroup isomorphic to `Multiplicative (ZMod 3)` that
-projects bijectively onto the cosets modulo `{±I}` (`unipotentPeriodMatrixQuotientEquivZModThree`).
+Over $`(a, b) = (0, 0)` in {lean}`ZMod 3` — the ramified reduction occurring when $`3` divides both
+$`a` and $`b` — the three lower-triangular unipotent matrices {forward_lean}`!![1, 0; s, 1]` ($`s`
+in {lean}`ZMod 3`) of {forward_lean (ns := QuadraticAlgebra)}`unipotentPeriodMatrixHom (ZMod 3)`
+form a subgroup isomorphic to {lean}`Multiplicative (ZMod 3)` that projects bijectively onto the
+cosets modulo $`\{\pm I\}`
+({forward (full := QuadraticAlgebra.unipotentPeriodMatrixQuotientEquivZModThree)}`unipotentPeriodMatrixQuotientEquivZModThree`).
 
 ## References
 
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §§2, 4.
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §§2, 4.
 -/
 
 public noncomputable section
@@ -33,7 +38,9 @@ open Matrix
 
 namespace QuadraticAlgebra
 
-/-- Injectivity of the composite `Multiplicative (ZMod 3) →* periodMatrixGroup 0 0 ⧸ {±I}`. -/
+/-- Injectivity of the composite monoid homomorphism from {lean}`Multiplicative (ZMod 3)` to
+{lean}`periodMatrixGroup (0 : ZMod 3) (0 : ZMod 3) ⧸ Subgroup.zpowers (-1 : periodMatrixGroup (0 : ZMod 3) (0 : ZMod 3))`.
+-/
 private theorem unipotentPeriodMatrixHom_mk_injective :
     Function.Injective
       ((QuotientGroup.mk'
@@ -58,7 +65,9 @@ private theorem unipotentPeriodMatrixHom_mk_injective :
       Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), neg_zero] at him
     exact Multiplicative.toAdd.injective him
 
-/-- Surjectivity of the composite `Multiplicative (ZMod 3) →* periodMatrixGroup 0 0 ⧸ {±I}`. -/
+/-- Surjectivity of the composite monoid homomorphism from {lean}`Multiplicative (ZMod 3)` to
+{lean}`periodMatrixGroup (0 : ZMod 3) (0 : ZMod 3) ⧸ Subgroup.zpowers (-1 : periodMatrixGroup (0 : ZMod 3) (0 : ZMod 3))`.
+-/
 private theorem unipotentPeriodMatrixHom_mk_surjective :
     Function.Surjective
       ((QuotientGroup.mk'
@@ -85,9 +94,9 @@ private theorem unipotentPeriodMatrixHom_mk_surjective :
       Subgroup.mem_zpowers_iff]
     exact ⟨1, by rw [zpow_one, eq_inv_mul_iff_mul_eq]; simp⟩
 
-/-- Over `ZMod 3` with `(a, b) = (0, 0)`, the three lower-triangular unipotent matrices
-`!![1, 0; s, 1]` (`s : ZMod 3`) form a complete, irredundant set of coset representatives for
-`periodMatrixGroup (0 : ZMod 3) (0 : ZMod 3) ⧸ Subgroup.zpowers (-1)`. -/
+/-- Over {lean}`ZMod 3` with $`(a, b) = (0, 0)`, the three lower-triangular unipotent matrices
+{forward_lean}`!![1, 0; s, 1]` ($`s` in {lean}`ZMod 3`) form a complete, irredundant set of coset
+representatives for {lean}`periodMatrixGroup (0 : ZMod 3) (0 : ZMod 3) ⧸ Subgroup.zpowers (-1)`. -/
 def unipotentPeriodMatrixQuotientEquivZModThree :
     Multiplicative (ZMod 3) ≃*
       periodMatrixGroup (0 : ZMod 3) (0 : ZMod 3) ⧸
@@ -95,8 +104,8 @@ def unipotentPeriodMatrixQuotientEquivZModThree :
   MulEquiv.ofBijective ((QuotientGroup.mk' _).comp (unipotentPeriodMatrixHom (ZMod 3)))
     ⟨unipotentPeriodMatrixHom_mk_injective, unipotentPeriodMatrixHom_mk_surjective⟩
 
-/-- `unipotentPeriodMatrixQuotientEquivZModThree` sends `Multiplicative.ofAdd s` to the coset of
-`unipotentPeriodMatrixHom (ZMod 3) (Multiplicative.ofAdd s)`. -/
+/-- {name}`unipotentPeriodMatrixQuotientEquivZModThree` sends {lean}`Multiplicative.ofAdd s` to the
+coset of {lean}`unipotentPeriodMatrixHom (ZMod 3) (Multiplicative.ofAdd s)`. -/
 @[simp]
 theorem unipotentPeriodMatrixQuotientEquivZModThree_ofAdd (s : ZMod 3) :
     unipotentPeriodMatrixQuotientEquivZModThree (Multiplicative.ofAdd s) =

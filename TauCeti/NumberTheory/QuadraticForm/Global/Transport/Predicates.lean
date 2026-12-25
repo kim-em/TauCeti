@@ -9,39 +9,47 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Transport
 public import TauCeti.NumberTheory.NumberField.FinitePlace.Transport
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Transport
 public import TauCeti.NumberTheory.QuadraticForm.Global.Predicates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting localizations and local predicates of quadratic forms along field isomorphisms
 
-Let `e : K ≃+* L` be a ring isomorphism of number fields, and let `f : V ≃ₛₗ[e] V'` be an
-`e`-semilinear equivalence from a `K`-vector space to an `L`-vector space. A quadratic form `Q`
-over `K` on `V` transports to the form `Q.transport f` over `L` on `V'`; taking for `V'` the group
-`V` with `L` acting through `e⁻¹` recovers the form `e ∘ Q`.
+Let $`e \colon K \simeq_{+*} L` be a ring isomorphism of number fields, and let
+$`f \colon V \simeq_{\mathrm{s}\ell[e]} V'` be an $`e`-semilinear equivalence from a $`K`-vector
+space to an $`L`-vector space. A quadratic form $`Q` over $`K` on $`V` transports to the form
+$`\operatorname{transport}(Q, f)` over $`L` on $`V'`; taking for $`V'` the group $`V` with $`L`
+acting through $`e^{-1}` recovers the form $`e \circ Q`.
 
-This file compares the localizations of `Q.transport f` with those of `Q`. At a finite place `v`
-of `K` and the corresponding place `w` of `L`, the isomorphism `adicCompletionCongr : K_v ≃+* L_w`
-extending `e` identifies the localization of `Q.transport f` at `w` with the transport of the
-localization of `Q` at `v` along the semilinear scalar extension `K_v ⊗[K] V ≃ L_w ⊗[L] V'` of `f`.
-At a real place `w` of `K` and the corresponding real place of `L`, the two real embeddings agree
-along `e`, and the localizations are identified by an `ℝ`-linear transport.
+This file compares the localizations of $`\operatorname{transport}(Q, f)` with those of $`Q`. At a
+finite place $`v` of $`K` and the corresponding place $`w` of $`L`, the isomorphism
+{name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionCongr)}`adicCompletionCongr`
+$`\colon K_v \simeq_{+*} L_w` extending $`e` identifies the localization of
+$`\operatorname{transport}(Q, f)` at $`w` with the transport of the localization of $`Q` at $`v`
+along the semilinear scalar extension $`K_v \otimes_{K} V \simeq L_w \otimes_{L} V'` of $`f`. At a
+real place $`w` of $`K` and the corresponding real place of $`L`, the two real embeddings agree
+along $`e`, and the localizations are identified by an $`\mathbb{R}`-linear transport.
 
 Since transport preserves anisotropy, representation of scalars, injective representation and
 isometry, each of the four local predicates holds for transported forms exactly when it holds for
-the original forms, after reindexing the places along `e`. This carries statements about local
+the original forms, after reindexing the places along $`e`. This carries statements about local
 behaviour of quadratic forms over one number field to an isomorphic copy, for instance to a copy
 in another universe.
 
 ## Main results
 
-* `QuadraticForm.atFinitePlace_transport`, `QuadraticForm.atRealPlace_transport`: the localization
-  of a transported form at the place corresponding to `v` (resp. `w`) is the transport of the
-  localization at `v` (resp. `w`); both specialize `QuadraticForm.baseChange_transport`.
-* `QuadraticForm.isLocallyIsotropic_transport_iff`: local isotropy is invariant under transport.
-* `QuadraticForm.locallyRepresentsScalar_transport_iff`: `Q.transport f` locally represents `e a`
-  exactly when `Q` locally represents `a`.
-* `QuadraticForm.locallyRepresents_transport_iff`,
-  `QuadraticForm.locallyEquivalent_transport_iff`: local representation and local equivalence of
-  two forms are invariant under transporting both.
+* {forward}`QuadraticForm.atFinitePlace_transport`, {forward}`QuadraticForm.atRealPlace_transport`:
+  the localization of a transported form at the place corresponding to $`v` (resp. $`w`) is the
+  transport of the localization at $`v` (resp. $`w`); both specialize
+  {name}`QuadraticForm.baseChange_transport`.
+* {forward}`QuadraticForm.isLocallyIsotropic_transport_iff`: local isotropy is invariant under
+  transport.
+* {forward}`QuadraticForm.locallyRepresentsScalar_transport_iff`: $`\operatorname{transport}(Q, f)`
+  locally represents $`e(a)` exactly when $`Q` locally represents $`a`.
+* {forward}`QuadraticForm.locallyRepresents_transport_iff`,
+  {forward}`QuadraticForm.locallyEquivalent_transport_iff`: local representation and local
+  equivalence of two forms are invariant under transporting both.
 -/
 
 public section
@@ -60,10 +68,12 @@ variable {V V' : Type*} [AddCommGroup V] [Module K V] [AddCommGroup V'] [Module 
 
 section Localization
 
-/-- Localization commutes with transport at a finite place: if `e : K ≃+* L` carries the
-`v`-adic valuation to the `w`-adic valuation, the localization at `w` of `Q.transport f` is the
-transport of the localization at `v` of `Q` along the scalar extension of `f` by the isomorphism
-`adicCompletionCongr : K_v ≃+* L_w` extending `e`. -/
+/-- Localization commutes with transport at a finite place: if {lean}`e : K ≃+* L` carries the
+{lean}`v`-adic valuation to the {lean}`w`-adic valuation, the localization at {lean}`w` of
+{lean}`Q.transport f` is the transport of the localization at {lean}`v` of {lean}`Q` along the
+scalar extension of {lean}`f` by the isomorphism
+{name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionCongr)}`adicCompletionCongr`
+$`\colon K_v \simeq_{+*} L_w` extending {lean}`e`. -/
 theorem atFinitePlace_transport [NumberField K] [NumberField L] (Q : _root_.QuadraticForm K V)
     {e : K ≃+* L} (f : V ≃ₛₗ[(e : K →+* L)] V') {v : HeightOneSpectrum (𝓞 K)}
     {w : HeightOneSpectrum (𝓞 L)} (he : ∀ x, w.valuation L (e x) = v.valuation K x) :
@@ -75,9 +85,10 @@ theorem atFinitePlace_transport [NumberField K] [NumberField L] (Q : _root_.Quad
   rw [atFinitePlace_def, atFinitePlace_def]
   exact baseChange_transport Q f _
 
-/-- Localization commutes with transport at a real place: the localization of `Q.transport f` at
-the real place of `L` corresponding to `w` is the transport of the localization of `Q` at `w`
-along the `ℝ`-linear scalar extension of `f`, since the two real embeddings agree along `e`. -/
+/-- Localization commutes with transport at a real place: the localization of {lean}`Q.transport f`
+at the real place of {lean}`L` corresponding to {lean}`w` is the transport of the localization of
+{lean}`Q` at {lean}`w` along the $`\mathbb{R}`-linear scalar extension of {lean}`f`, since the two
+real embeddings agree along {lean}`e`. -/
 theorem atRealPlace_transport (Q : _root_.QuadraticForm K V) {e : K ≃+* L}
     (f : V ≃ₛₗ[(e : K →+* L)] V') (w : {w : InfinitePlace K // w.IsReal}) :
     let _ : Algebra K ℝ := (embedding_of_isReal w.property).toAlgebra
@@ -97,9 +108,9 @@ section Predicates
 
 variable [NumberField K] [NumberField L]
 
-/-! These comparisons are not `@[simp]`: the simp lemmas `isLocallyIsotropic_iff`,
-`locallyRepresentsScalar_iff`, `locallyRepresents_iff` and `locallyEquivalent_iff` already
-unfold their left-hand sides into finite-place and real-place clauses, so the simpNF linter
+/-! These comparisons are not {attr}`@[simp]`: the simp lemmas {name}`isLocallyIsotropic_iff`,
+{name}`locallyRepresentsScalar_iff`, {name}`locallyRepresents_iff` and {name}`locallyEquivalent_iff`
+already unfold their left-hand sides into finite-place and real-place clauses, so the simpNF linter
 rejects them. -/
 
 /-- A transported quadratic form is locally isotropic exactly when the original form is. -/
@@ -114,8 +125,8 @@ theorem isLocallyIsotropic_transport_iff (Q : _root_.QuadraticForm K V) {e : K �
   · refine ((realEquivOfRingEquiv e).forall_congr fun w ↦ ?_).symm
     rw [atRealPlace_transport, QuadraticMap.anisotropic_transport_iff]
 
-/-- A transported quadratic form `Q.transport f` locally represents `e a` exactly when `Q` locally
-represents `a`. -/
+/-- A transported quadratic form {lean}`Q.transport f` locally represents {lean}`e a` exactly when
+{lean}`Q` locally represents {lean}`a`. -/
 theorem locallyRepresentsScalar_transport_iff (Q : _root_.QuadraticForm K V) {e : K ≃+* L}
     (f : V ≃ₛₗ[(e : K →+* L)] V') (a : K) :
     (Q.transport f).LocallyRepresentsScalar (e a) ↔ Q.LocallyRepresentsScalar a := by

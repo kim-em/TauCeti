@@ -8,13 +8,15 @@ module
 public import TauCeti.NumberTheory.Padics.Measure.Units.Basic
 public import TauCeti.NumberTheory.Padics.Measure.Clopen.Topology
 
+set_option doc.verso true
+
 /-!
 # Topologies on measures on the p-adic units
 
-The identification of measures on `ℤ_pˣ` with the kernel of psi on measures on `ℤ_p` is a
-homeomorphism for both the weak and strong topologies. Intrinsic restriction to the units is
-continuous in either topology. For field coefficients it contracts the continuous-dual norm,
-and inclusion along `Units.val` preserves that norm exactly.
+The identification of measures on $`\mathbb{Z}_p^x` with the kernel of psi on measures on
+$`\mathbb{Z}_p` is a homeomorphism for both the weak and strong topologies. Intrinsic restriction to
+the units is continuous in either topology. For field coefficients it contracts the continuous-dual
+norm, and inclusion along {name}`Units.val` preserves that norm exactly.
 
 Thus a unit-supported ambient measure and its intrinsic unit-group measure have the same
 convergence properties and operator norm. The weak results allow arbitrary normed commutative
@@ -22,12 +24,12 @@ coefficient rings; the strong results require a nontrivially normed field, with 
 or ultrametricity assumption. Both topologies are selected explicitly, with the kernel carrying
 the induced subtype topology. No global topology or norm instance on measures is introduced.
 
-The proofs use the clopen restriction API and `PadicInt.unitsHomeomorphIsUnit` to transport
+The proofs use the clopen restriction API and {name}`PadicInt.unitsHomeomorphIsUnit` to transport
 between the unit locus and the existing unit group.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
   Definitions 3.5 and 3.8, Remark 3.31, Corollary 3.32 and Remark 3.33.
 -/
 

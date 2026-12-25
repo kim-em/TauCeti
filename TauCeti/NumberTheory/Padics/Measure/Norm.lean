@@ -8,29 +8,32 @@ module
 public import Mathlib.NumberTheory.Padics.Measure.Basic
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.Topology.ContinuousMap.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integral measures are `1`-Lipschitz
+# Integral measures are $`1`-Lipschitz
 
-A `ℤ_p`-valued measure `μ` on a topological space sends a test function whose values all have norm
-at most `p⁻ᵏ` to an element of norm at most `p⁻ᵏ`
-(`AbstractMeasure.norm_apply_le_of_forall_norm_le`): such a test function is `pᵏ` times a test
-function, so its integral is divisible by `pᵏ`. On a compact space this gives
-`‖μ f‖ ≤ ‖f‖` for the supremum norm (`AbstractMeasure.norm_apply_le`). This is the uniform bound
-that makes the integral measures behave like a dual unit ball.
+A $`\mathbb{Z}_p`-valued measure $`\mu` on a topological space sends a test function whose values
+all have norm at most $`p^{-k}` to an element of norm at most $`p^{-k}`
+({forward}`AbstractMeasure.norm_apply_le_of_forall_norm_le`): such a test function is $`p^k` times a
+test function, so its integral is divisible by $`p^k`. On a compact space this gives
+$`\|\mu f\| \le \|f\|` for the supremum norm ({forward}`AbstractMeasure.norm_apply_le`). This is the
+uniform bound that makes the integral measures behave like a dual unit ball.
 
 ## Main results
 
-* `AbstractMeasure.norm_apply_le_of_forall_norm_le`: a pointwise bound `‖f x‖ ≤ p⁻ᵏ` on a test
-  function bounds its integral by `p⁻ᵏ`.
-* `AbstractMeasure.norm_apply_le`: on a compact space, every `ℤ_p`-valued measure is `1`-Lipschitz
-  for the supremum norm.
+* {forward}`AbstractMeasure.norm_apply_le_of_forall_norm_le`: a pointwise bound
+  $`\|f x\| \le p^{-k}` on a test function bounds its integral by $`p^{-k}`.
+* {forward}`AbstractMeasure.norm_apply_le`: on a compact space, every $`\mathbb{Z}_p`-valued measure
+  is $`1`-Lipschitz for the supremum norm.
 
 ## References
 
 * J. Rodrigues Jacinto and C. Williams,
-  [*An introduction to p-adic L-functions*](https://doi.org/10.2140/ent.2025.4.101),
-  Essential Number Theory **4** (2025), no. 1, 101–216, §3.
+  [_An introduction to p-adic L-functions_](https://doi.org/10.2140/ent.2025.4.101),
+  Essential Number Theory *4* (2025), no. 1, 101–216, §3.
 -/
 
 public section
@@ -43,8 +46,8 @@ namespace AbstractMeasure
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- A test function whose values all have norm at most `p⁻ᵏ` is `pᵏ` times a `ℤ_p`-valued test
-function, so its integral has norm at most `p⁻ᵏ`. -/
+/-- A test function whose values all have norm at most $`p^{-k}` is $`p^k` times a
+$`\mathbb{Z}_p`-valued test function, so its integral has norm at most $`p^{-k}`. -/
 theorem norm_apply_le_of_forall_norm_le (μ : D(X, ℤ_[p])) {f : C(X, ℤ_[p])} {k : ℕ}
     (hf : ∀ x, ‖f x‖ ≤ (p : ℝ) ^ (-k : ℤ)) : ‖μ f‖ ≤ (p : ℝ) ^ (-k : ℤ) := by
   have hp : (0 : ℝ) < p := mod_cast (Fact.out : p.Prime).pos
@@ -63,8 +66,8 @@ theorem norm_apply_le_of_forall_norm_le (μ : D(X, ℤ_[p])) {f : C(X, ℤ_[p])}
   rw [hfg, map_smul, smul_eq_mul, norm_mul, PadicInt.norm_p_pow]
   exact mul_le_of_le_one_right (zpow_nonneg hp.le _) (PadicInt.norm_le_one _)
 
-/-- **Integral measures are `1`-Lipschitz.** On a compact space, every `ℤ_p`-valued measure
-satisfies `‖μ f‖ ≤ ‖f‖` for the supremum norm on test functions. -/
+/-- *Integral measures are $`1`-Lipschitz.* On a compact space, every $`\mathbb{Z}_p`-valued measure
+satisfies {lean}`‖μ f‖ ≤ ‖f‖` for the supremum norm on test functions. -/
 theorem norm_apply_le [CompactSpace X] (μ : D(X, ℤ_[p])) (f : C(X, ℤ_[p])) : ‖μ f‖ ≤ ‖f‖ := by
   by_contra! h
   have hμf : μ f ≠ 0 := by

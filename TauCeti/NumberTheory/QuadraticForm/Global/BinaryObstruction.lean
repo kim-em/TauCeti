@@ -11,21 +11,23 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.Localization
 public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 
+set_option doc.verso true
+
 /-!
 # Infinitely many anisotropic places of a binary quadratic form
 
-The binary form `⟨1, 1⟩` over `ℚ` is anisotropic at every finite place above a prime
-`p ≢ 1 (mod 4)`, that is `p = 2` or `p ≡ 3 (mod 4)`, and there are infinitely many such
-places. It is also anisotropic at all real places. Thus a binary complement in a
-four-dimensional quadratic form can have infinitely many anisotropic places; the
+The binary form $`\langle1, 1\rangle` over $`\mathbb{Q}` is anisotropic at every finite place above
+a prime $`p \not\equiv 1 \pmod{4}`, that is $`p = 2` or $`p \equiv 3 (\operatorname{mod}(4))`, and
+there are infinitely many such places. It is also anisotropic at all real places. Thus a binary
+complement in a four-dimensional quadratic form can have infinitely many anisotropic places; the
 finite-exceptional-set argument for dimensions at least five cannot be applied to it.
 
-The finite-place calculation transfers the nonsquareness of `-1` in `ℚ_[p]` through
-Mathlib's isomorphism between `ℚ_[p]` and the canonical finite completion of `ℚ`.
+The finite-place calculation transfers the nonsquareness of $`-1` in $`\mathbb{Q}_p` through
+Mathlib's isomorphism between $`\mathbb{Q}_p` and the canonical finite completion of $`\mathbb{Q}`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §66, on the separate treatment of
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §66, on the separate treatment of
   quaternary forms.
 * Dirichlet's theorem on primes in arithmetic progressions, as formalized in Mathlib.
 -/
@@ -37,19 +39,19 @@ open IsDedekindDomain NumberField QuadraticMap
 
 namespace TauCeti.NumberField.QuadraticForm
 
-/-- The binary form `⟨1, 1⟩` over `ℚ`, used to exhibit infinitely many anisotropic
-finite places of a binary complement. -/
+/-- The binary form $`\langle1, 1\rangle` over $`\mathbb{Q}`, used to exhibit infinitely many
+anisotropic finite places of a binary complement. -/
 noncomputable def sumTwoSquares : _root_.QuadraticForm ℚ (Fin 2 → ℚ) :=
   weightedSumSquares ℚ ![1, 1]
 
-/-- The value of `⟨1, 1⟩` at `(x, y)` is `x² + y²`. -/
+/-- The value of $`\langle1, 1\rangle` at $`(x, y)` is $`x^2 + y^2`. -/
 @[simp]
 theorem sumTwoSquares_apply (x : Fin 2 → ℚ) :
     sumTwoSquares x = x 0 ^ 2 + x 1 ^ 2 := by
   simp [sumTwoSquares, weightedSumSquares_apply, Fin.sum_univ_two, pow_two]
 
-/-- The form `⟨1, 1⟩` over `ℚ` is anisotropic at a finite place whose rational prime is not
-congruent to `1` modulo `4`. -/
+/-- The form $`\langle1, 1\rangle` over $`\mathbb{Q}` is anisotropic at a finite place whose
+rational prime is not congruent to $`1` modulo $`4`. -/
 theorem anisotropic_sumTwoSquares_atFinitePlace
     (v : HeightOneSpectrum (𝓞 ℚ))
     (hv : (Rat.HeightOneSpectrum.primesEquiv v).val % 4 ≠ 1) :
@@ -76,7 +78,8 @@ theorem anisotropic_sumTwoSquares_atFinitePlace
     fin_cases i <;> simp
   exact (QuadraticMap.Equivalent.anisotropic_iff ⟨he⟩).mpr hani
 
-/-- There are infinitely many finite places of `ℚ` at which `⟨1, 1⟩` is anisotropic. -/
+/-- There are infinitely many finite places of $`\mathbb{Q}` at which $`\langle1, 1\rangle` is
+anisotropic. -/
 theorem infinite_anisotropic_sumTwoSquares_atFinitePlace :
     Set.Infinite {v : HeightOneSpectrum (𝓞 ℚ) |
       (sumTwoSquares.atFinitePlace v).Anisotropic} := by
@@ -106,7 +109,7 @@ theorem infinite_anisotropic_sumTwoSquares_atFinitePlace :
   exact Set.infinite_of_injOn_mapsTo hinj.injOn hmaps
     (Set.infinite_univ_iff.mpr hInfS)
 
-/-- The form `⟨1, 1⟩` remains anisotropic at every real place of `ℚ`. -/
+/-- The form $`\langle1, 1\rangle` remains anisotropic at every real place of $`\mathbb{Q}`. -/
 theorem anisotropic_sumTwoSquares_atRealPlace
     (w : {w : InfinitePlace ℚ // w.IsReal}) :
     let : Algebra ℚ ℝ := (InfinitePlace.embedding_of_isReal w.property).toAlgebra

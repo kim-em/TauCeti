@@ -10,41 +10,47 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.Predicates
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
 import TauCeti.NumberTheory.QuadraticForm.Global.NormForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ternary case of the Hasse–Minkowski theorem
 
-Let `Q` be a ternary quadratic form over a number field `K`. This file proves that `Q` is isotropic
-over `K` as soon as it is isotropic at every finite and every real place of `K`.
+Let $`Q` be a ternary quadratic form over a number field $`K`. This file proves that $`Q` is
+isotropic over $`K` as soon as it is isotropic at every finite and every real place of $`K`.
 
-For a normalized diagonal ternary form `⟨1, -a, -b⟩` with `a, b ∈ Kˣ`, isotropy over any field of
-characteristic different from two is equivalent to positivity of the Hilbert symbol `(a, b)`
-(`TauCeti.hilbertSymbol_eq_one_iff_not_anisotropic_weightedSumSquares`), which in turn expresses
-representation of `b` by the binary norm plane `⟨1, -a⟩`. Because the canonical diagonal
-localizations identify `(⟨1, -a, -b⟩)_v` and `(⟨1, -a, -b⟩)_w` with the corresponding ternary
-forms over `K_v` and `ℝ`, local isotropy of `⟨1, -a, -b⟩` translates place by place into local
-positivity of `(a, b)`, and `TauCeti.hilbertSymbol_eq_one_iff_forall_places` closes the
-local-to-global equivalence.
+For a normalized diagonal ternary form $`\langle1, -a, -b\rangle` with $`a, b \in K^x`, isotropy
+over any field of characteristic different from two is equivalent to positivity of the Hilbert
+symbol $`(a, b)` ({name}`TauCeti.hilbertSymbol_eq_one_iff_not_anisotropic_weightedSumSquares`),
+which in turn expresses representation of $`b` by the binary norm plane $`\langle1, -a\rangle`.
+Because the canonical diagonal localizations identify $`(\langle1, -a, -b\rangle)_v` and
+$`(\langle1, -a, -b\rangle)_w` with the corresponding ternary forms over $`K_v` and $`\mathbb{R}`,
+local isotropy of $`\langle1, -a, -b\rangle` translates place by place into local positivity of
+$`(a, b)`, and {name}`TauCeti.hilbertSymbol_eq_one_iff_forall_places` closes the local-to-global
+equivalence.
 
-An arbitrary three-dimensional form `Q` over `K` that is anisotropic is automatically nondegenerate
-(since `2 ≠ 0` in a number field), hence diagonalizes via `TauCeti.exists_presentedForm_equivalent`
-as `⟨w 0, w 1, w 2⟩` with unit weights and rescales by `(w 0)⁻¹` to `⟨1, -a, -b⟩` where
-`a = -(w 0)⁻¹ * w 1` and `b = -(w 0)⁻¹ * w 2`; both global anisotropy and
-`QuadraticForm.IsLocallyIsotropic` are invariant under isometry and nonzero global scaling.
+An arbitrary three-dimensional form $`Q` over $`K` that is anisotropic is automatically
+nondegenerate (since $`2 \ne 0` in a number field), hence diagonalizes via
+{name}`TauCeti.exists_presentedForm_equivalent` as $`\langle w 0, w 1, w 2\rangle` with unit weights
+and rescales by $`(w 0)^{-1}` to $`\langle1, -a, -b\rangle` where $`a = -(w 0)^{-1} \cdot w 1` and
+$`b = -(w 0)^{-1} \cdot w 2`; both global anisotropy and {name}`QuadraticForm.IsLocallyIsotropic`
+are invariant under isometry and nonzero global scaling.
 
 ## Main results
 
-* `QuadraticForm.not_anisotropic_weightedSumSquares_one_neg_neg_iff_isLocallyIsotropic`: the
-  local-to-global isotropy equivalence for `⟨1, -a, -b⟩` with `a, b ∈ Kˣ`.
-* `QuadraticForm.not_anisotropic_of_isLocallyIsotropic_ternary`: the Hasse–Minkowski isotropy
-  theorem for arbitrary three-dimensional quadratic forms over a number field. The rank-independent
-  equivalence is `QuadraticForm.not_anisotropic_iff_isLocallyIsotropic`.
+* {forward}`QuadraticForm.not_anisotropic_weightedSumSquares_one_neg_neg_iff_isLocallyIsotropic`:
+  the local-to-global isotropy equivalence for $`\langle1, -a, -b\rangle` with $`a, b \in K^x`.
+* {forward}`QuadraticForm.not_anisotropic_of_isLocallyIsotropic_ternary`: the Hasse–Minkowski
+  isotropy theorem for arbitrary three-dimensional quadratic forms over a number field. The
+  rank-independent equivalence is
+  {name (scope := "TauCeti.NumberTheory.QuadraticForm.Global.Isotropy")}`QuadraticForm.not_anisotropic_iff_isLocallyIsotropic`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 66:1, the case of dimension
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 66:1, the case of dimension
   three.
-* J.-P. Serre, *A Course in Arithmetic*, Springer (1973), Chapter III, §1.1, Proposition 2, and
+* J.-P. Serre, _A Course in Arithmetic_, Springer (1973), Chapter III, §1.1, Proposition 2, and
   Chapter IV, §3.2, Theorem 8.
 -/
 
@@ -62,8 +68,8 @@ section Ternary
 variable {K : Type u} [Field K] [NumberField K]
 variable {V : Type v} [AddCommGroup V] [Module K V]
 
-/-- At a finite place `v`, the localization of `⟨1, -a, -b⟩` is isotropic if and only if the local
-Hilbert symbol `(a_v, b_v)_v` is `1`. -/
+/-- At a finite place {lean}`v`, the localization of $`\langle1, -a, -b\rangle` is isotropic if and
+only if the local Hilbert symbol $`(a_v, b_v)_v` is $`1`. -/
 theorem not_anisotropic_atFinitePlace_weightedSumSquares_one_neg_neg_iff_hilbertSymbol_eq_one
     (v : HeightOneSpectrum (𝓞 K)) (a b : Kˣ) :
     ¬ (atFinitePlace (weightedSumSquares K ![1, -(a : K), -(b : K)]) v).Anisotropic ↔
@@ -82,8 +88,8 @@ theorem not_anisotropic_atFinitePlace_weightedSumSquares_one_neg_neg_iff_hilbert
   rw [hcoeff, ← TauCeti.hilbertSymbol_eq_one_iff_not_anisotropic_weightedSumSquares]
 
 omit [NumberField K] in
-/-- At a real place `w`, the localization of `⟨1, -a, -b⟩` is isotropic if and only if the real
-Hilbert symbol `(a_w, b_w)_w` is `1`. -/
+/-- At a real place {lean}`w`, the localization of $`\langle1, -a, -b\rangle` is isotropic if and
+only if the real Hilbert symbol $`(a_w, b_w)_w` is $`1`. -/
 theorem not_anisotropic_atRealPlace_weightedSumSquares_one_neg_neg_iff_hilbertSymbol_eq_one
     (w : {w : InfinitePlace K // w.IsReal}) (a b : Kˣ) :
     ¬ (atRealPlace (weightedSumSquares K ![1, -(a : K), -(b : K)]) w).Anisotropic ↔
@@ -99,9 +105,9 @@ theorem not_anisotropic_atRealPlace_weightedSumSquares_one_neg_neg_iff_hilbertSy
     fin_cases i <;> simp [TauCeti.unitAtRealPlace_apply]
   rw [hcoeff, ← TauCeti.hilbertSymbol_eq_one_iff_not_anisotropic_weightedSumSquares]
 
-/-- **The ternary Hasse–Minkowski theorem for `⟨1, -a, -b⟩`.** For units `a, b ∈ Kˣ` of a number
-field `K`, the diagonal ternary form `⟨1, -a, -b⟩` is isotropic over `K` if and only if it is
-isotropic at every finite and every real place. -/
+/-- *The ternary Hasse–Minkowski theorem for $`\langle1, -a, -b\rangle`.* For units $`a, b \in K^x`
+of a number field {lean}`K`, the diagonal ternary form $`\langle1, -a, -b\rangle` is isotropic over
+{lean}`K` if and only if it is isotropic at every finite and every real place. -/
 theorem not_anisotropic_weightedSumSquares_one_neg_neg_iff_isLocallyIsotropic (a b : Kˣ) :
     ¬ (weightedSumSquares K ![1, -(a : K), -(b : K)]).Anisotropic ↔
       IsLocallyIsotropic (weightedSumSquares K ![1, -(a : K), -(b : K)]) := by
@@ -116,8 +122,9 @@ theorem not_anisotropic_weightedSumSquares_one_neg_neg_iff_isLocallyIsotropic (a
       (not_anisotropic_atRealPlace_weightedSumSquares_one_neg_neg_iff_hilbertSymbol_eq_one
         w a b).symm)
 
-/-- **The ternary case of the Hasse–Minkowski theorem.** A three-dimensional quadratic form over a
-number field `K` that is isotropic at every finite and every real place is isotropic over `K`. -/
+/-- *The ternary case of the Hasse–Minkowski theorem.* A three-dimensional quadratic form over a
+number field {lean}`K` that is isotropic at every finite and every real place is isotropic over
+{lean}`K`. -/
 theorem not_anisotropic_of_isLocallyIsotropic_ternary
     {Q : _root_.QuadraticForm K V} (hrank : Module.finrank K V = 3)
     (hloc : Q.IsLocallyIsotropic) : ¬ Q.Anisotropic := by
@@ -145,7 +152,7 @@ end Ternary
 
 section Examples
 
-/-- **Worked example.** Over `ℚ`, the ternary form `⟨1, 1, -2⟩` (`x² + y² - 2 z²`) is both
+/-- *Worked example.* Over `ℚ`, the ternary form `⟨1, 1, -2⟩` (`x² + y² - 2 z²`) is both
 globally isotropic (at `(1, 1, 1)`) and locally isotropic everywhere. -/
 example : ¬ (weightedSumSquares ℚ ![(1 : ℚ), 1, -2]).Anisotropic ∧
     IsLocallyIsotropic (weightedSumSquares ℚ ![(1 : ℚ), 1, -2]) := by

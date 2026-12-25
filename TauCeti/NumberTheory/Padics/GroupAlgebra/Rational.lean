@@ -20,43 +20,51 @@ import TauCeti.NumberTheory.Padics.GroupAlgebra.Projective
 import TauCeti.RingTheory.Jacobson.Semiprimary
 import TauCeti.RingTheory.Noetherian.LinearMap
 import TauCeti.RingTheory.Semisimple.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Projective `ℤ_p[G]`-modules with isomorphic rationalizations
+# Projective $`\mathbb{Z}_p[G]`-modules with isomorphic rationalizations
 
-Let `G` be a finite group. Swan's theorem (NSW (5.6.10)(ii)) says that a finitely generated
-projective `ℤ_p[G]`-module `P` is determined up to isomorphism by its rationalization
-`P ⊗ ℚ_p`. This file proves the comparison of hom counts that relates rationalizations to
-reductions modulo `p`, and deduces Swan's theorem when `p` does not divide `|G|`.
+Let $`G` be a finite group. Swan's theorem (NSW (5.6.10)(ii)) says that a finitely generated
+projective $`\mathbb{Z}_p[G]`-module $`P` is determined up to isomorphism by its rationalization
+$`P \otimes \mathbb{Q}_p`. This file proves the comparison of hom counts that relates
+rationalizations to reductions modulo $`p`, and deduces Swan's theorem when $`p` does not divide
+$`|G|`.
 
-For lattices `M` and `N` (finitely generated `ℤ_p[G]`-modules, torsion-free over `ℤ_p`) with
-isomorphic rationalizations, clearing denominators gives injective `ℤ_p[G]`-linear maps `M → N`
-and `N → M`. Hence the free `ℤ_p`-modules `Hom(P, M)` and `Hom(P, N)` have the same rank for
-every finitely generated `P`. When `P` is projective, the maps from `P` into `M ⧸ p • M` are the
-reductions modulo `p` of `Hom(P, M)`. Therefore `P` has as many maps into `M ⧸ p • M` as into
-`N ⧸ p • N`: the number of maps from a projective module into the reduction of a lattice depends
-only on the rationalization of the lattice (compare Serre's identity `⟨P, d(E)⟩ = ⟨P ⊗ ℚ_p, E⟩`
-between the Cartan and decomposition maps, which also computes this number).
+For lattices $`M` and $`N` (finitely generated $`\mathbb{Z}_p[G]`-modules, torsion-free over
+$`\mathbb{Z}_p`) with isomorphic rationalizations, clearing denominators gives injective
+$`\mathbb{Z}_p[G]`-linear maps $`M \to N` and $`N \to M`. Hence the free $`\mathbb{Z}_p`-modules
+$`\operatorname{Hom}(P, M)` and $`\operatorname{Hom}(P, N)` have the same rank for every finitely
+generated $`P`. When $`P` is projective, the maps from $`P` into $`M / p \cdot M` are the reductions
+modulo $`p` of $`\operatorname{Hom}(P, M)`. Therefore $`P` has as many maps into $`M / p \cdot M` as
+into $`N / p \cdot N`: the number of maps from a projective module into the reduction of a lattice
+depends only on the rationalization of the lattice (compare Serre's identity
+$`\langle P, d(E)\rangle = \langle P \otimes \mathbb{Q}_p, E\rangle` between the Cartan and
+decomposition maps, which also computes this number).
 
-When `p ∤ |G|`, the ideal `(p)` is the Jacobson radical of `ℤ_p[G]`, so the reductions of `M` and
-`N` are semisimple. Comparing the numbers of maps between these finite semisimple modules
-identifies them, and projective covers lift the identification to `M ≃ N`. For general `G` the
-reduction `M ⧸ p • M` need not be semisimple, and this last step does not apply.
+When $`p \nmid |G|`, the ideal $`(p)` is the Jacobson radical of $`\mathbb{Z}_p[G]`, so the
+reductions of $`M` and $`N` are semisimple. Comparing the numbers of maps between these finite
+semisimple modules identifies them, and projective covers lift the identification to $`M \simeq N`.
+For general $`G` the reduction $`M / p \cdot M` need not be semisimple, and this last step does not
+apply.
 
 ## Main results
 
-* `TauCeti.natCard_linearMap_quotient_eq_of_tensorRat`: a finitely generated projective
-  `ℤ_p[G]`-module has equally many maps into the reductions modulo `p` of two lattices with
-  isomorphic rationalizations.
-* `TauCeti.nonempty_linearEquiv_of_projective_of_tensorRat_of_not_dvd`: for `p ∤ |G|`, finitely
-  generated projective `ℤ_p[G]`-modules with isomorphic rationalizations are isomorphic.
+* {forward}`TauCeti.natCard_linearMap_quotient_eq_of_tensorRat`: a finitely generated projective
+  $`\mathbb{Z}_p[G]`-module has equally many maps into the reductions modulo $`p` of two lattices
+  with isomorphic rationalizations.
+* {forward}`TauCeti.nonempty_linearEquiv_of_projective_of_tensorRat_of_not_dvd`: for $`p \nmid |G|`,
+  finitely generated projective $`\mathbb{Z}_p[G]`-modules with isomorphic rationalizations are
+  isomorphic.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   Proposition (5.6.10).
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §15–16 (the `cde` triangle).
-* R. G. Swan, *Induced representations and projective modules*, Ann. of Math. 71 (1960).
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §15–16 (the $`cde` triangle).
+* R. G. Swan, _Induced representations and projective modules_, Ann. of Math. 71 (1960).
 -/
 
 public section
@@ -73,15 +81,17 @@ variable {p : ℕ} [Fact p.Prime] {G : Type u} [Monoid G] [Finite G]
 
 local notation "A" => MonoidAlgebra ℤ_[p] G
 
-/-- **Maps from a projective module into reductions of rationally isomorphic lattices.** Let `P`
-be a finitely generated projective `ℤ_p[G]`-module and `M`, `N` finitely generated
-`ℤ_p[G]`-modules, torsion-free over `ℤ_p`, with `ℤ_p[G]`-isomorphic rationalizations
-`M ⊗ ℚ_p ≃ N ⊗ ℚ_p`. Then there are as many `ℤ_p[G]`-linear maps from `P` to `M ⧸ p • M` as to
-`N ⧸ p • N`.
+/-- *Maps from a projective module into reductions of rationally isomorphic lattices.* Let {lean}`P`
+be a finitely generated projective $`\mathbb{Z}_p[G]`-module and {lean}`M`, {lean}`N` finitely
+generated $`\mathbb{Z}_p[G]`-modules, torsion-free over $`\mathbb{Z}_p`, with
+$`\mathbb{Z}_p[G]`-isomorphic rationalizations
+$`M \otimes \mathbb{Q}_p \simeq N \otimes \mathbb{Q}_p`. Then there are as many
+$`\mathbb{Z}_p[G]`-linear maps from {lean}`P` to $`M / p \cdot M` as to $`N / p \cdot N`.
 
-The rational isomorphism gives injective maps `M → N` and `N → M`, so the free `ℤ_p`-modules
-`Hom(P, M)` and `Hom(P, N)` have the same rank; the maps from `P` into a reduction are the
-reductions modulo `p` of these modules. -/
+The rational isomorphism gives injective maps $`M \to N` and $`N \to M`, so the free
+$`\mathbb{Z}_p`-modules $`\operatorname{Hom}(P, M)` and $`\operatorname{Hom}(P, N)` have the same
+rank; the maps from {lean}`P` into a reduction are the reductions modulo {lean}`p` of these modules.
+-/
 theorem natCard_linearMap_quotient_eq_of_tensorRat (P : Type v) [AddCommGroup P] [Module A P]
     [Module.Finite A P] [Module.Projective A P]
     (M : Type w) [AddCommGroup M] [Module ℤ_[p] M] [Module A M] [IsScalarTower ℤ_[p] A M]
@@ -121,14 +131,17 @@ variable (p : ℕ) [Fact p.Prime] {G : Type u} [Group G] [Finite G]
 
 local notation "A" => MonoidAlgebra ℤ_[p] G
 
-/-- **Projective `ℤ_p[G]`-modules are detected rationally when `p ∤ |G|`** (Swan's theorem
-NSW (5.6.10)(ii) for a finite group of order prime to `p`). Two finitely generated projective
-`ℤ_p[G]`-modules with `ℤ_p[G]`-isomorphic rationalizations are isomorphic.
+/-- *Projective $`\mathbb{Z}_p[G]`-modules are detected rationally when $`p \nmid |G|`* (Swan's
+theorem NSW (5.6.10)(ii) for a finite group of order prime to {lean}`p`). Two finitely generated
+projective $`\mathbb{Z}_p[G]`-modules with $`\mathbb{Z}_p[G]`-isomorphic rationalizations are
+isomorphic.
 
-The reductions `M ⧸ p • M` and `N ⧸ p • N` are semisimple, because `p` generates the Jacobson
-radical of `ℤ_p[G]`, and by `TauCeti.natCard_linearMap_quotient_eq_of_tensorRat` there are as many
-maps from `M` (or from `N`) into either reduction. Finite semisimple modules with these counts are
-isomorphic, and the isomorphism of reductions lifts to `M ≃ N` because `M` and `N` are projective.
+The reductions $`M / p \cdot M` and $`N / p \cdot N` are semisimple, because {lean}`p` generates the
+Jacobson radical of $`\mathbb{Z}_p[G]`, and by
+{name}`TauCeti.natCard_linearMap_quotient_eq_of_tensorRat` there are as many maps from {lean}`M` (or
+from {lean}`N`) into either reduction. Finite semisimple modules with these counts are isomorphic,
+and the isomorphism of reductions lifts to $`M \simeq N` because {lean}`M` and {lean}`N` are
+projective.
 -/
 theorem nonempty_linearEquiv_of_projective_of_tensorRat_of_not_dvd (hG : ¬p ∣ Nat.card G)
     (M : Type v) (N : Type w) [AddCommGroup M] [Module ℤ_[p] M] [Module A M]

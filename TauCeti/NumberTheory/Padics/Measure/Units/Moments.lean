@@ -8,47 +8,53 @@ module
 public import TauCeti.NumberTheory.Padics.Measure.CharacterIntegral
 public import TauCeti.NumberTheory.Padics.Measure.Moments
 public import TauCeti.NumberTheory.Padics.Measure.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Positive moments and regular elements of the measure algebra of `ℤ_pˣ`
+# Positive moments and regular elements of the measure algebra of $`\mathbb{Z}_p^x`
 
-Let `M = D(ℤ_pˣ, ℤ_p)` be the convolution algebra of `ℤ_p`-valued measures on the unit group.
-The power characters `t_k : u ↦ u ^ k` (`PadicInt.unitsPowCharacter p k`) are continuous
-characters, so `μ ↦ μ (t_k)` is a ring homomorphism `M → ℤ_p`. This file proves that the positive
-moments `μ (t_k)`, `k > 0`, determine a measure on the units: pushed forward to `ℤ_p`, a measure
-with vanishing positive moments has constant Amice transform, hence is a multiple of the Dirac
-measure at `0`, and a measure supported on the units can only be such a multiple if it vanishes.
-The argument works for measures with values in any complete ultrametric normed commutative
-`ℤ_p`-algebra `R` with contractive action and without additive torsion, such as `ℤ_p` itself; the
-moments are then the integrals of the `R`-valued functions `u ↦ u ^ k`. A complete ultrametric
-normed commutative `ℚ_p`-algebra, such as `ℂ_p`, takes its `ℤ_p`-structure through `ℚ_p`; this
-case is `TauCeti.measurePairing_injective`.
+Let $`M = D(\mathbb{Z}_p^x, \mathbb{Z}_p)` be the convolution algebra of $`\mathbb{Z}_p`-valued
+measures on the unit group. The power characters $`t_k : u \mapsto u^k`
+({name}`PadicInt.unitsPowCharacter` applied to $`p` and $`k`) are continuous characters, so
+$`\mu \mapsto \mu (t_k)` is a ring homomorphism $`M \to \mathbb{Z}_p`. This file proves that the
+positive moments $`\mu (t_k)`, $`k > 0`, determine a measure on the units: pushed forward to
+$`\mathbb{Z}_p`, a measure with vanishing positive moments has constant Amice transform, hence is a
+multiple of the Dirac measure at $`0`, and a measure supported on the units can only be such a
+multiple if it vanishes. The argument works for measures with values in any complete ultrametric
+normed commutative $`\mathbb{Z}_p`-algebra $`R` with contractive action and without additive
+torsion, such as $`\mathbb{Z}_p` itself; the moments are then the integrals of the $`R`-valued
+functions $`u \mapsto u^k`. A complete ultrametric normed commutative $`\mathbb{Q}_p`-algebra, such
+as $`\mathbb{C}_p`, takes its $`\mathbb{Z}_p`-structure through $`\mathbb{Q}_p`; this case is
+{name (scope := "TauCeti.NumberTheory.Padics.Measure.Units.WeightIntegral")}`TauCeti.measurePairing_injective`.
 
-Since `ℤ_p` is a domain, it follows that a measure all of whose positive moments are nonzero is a
-non-zero-divisor of `M`. In particular `δ_a - 1` is a non-zero-divisor exactly when the unit `a`
-has infinite order, for instance when `a = 1 + p`. These are the clearing factors used to evaluate
-pseudo-measures on `ℤ_pˣ`: they become units in the total quotient ring of `M`. As a first
-consequence, the total mass `μ ↦ μ 1` does not extend to a ring homomorphism from the total
-quotient ring of `M` to `ℤ_p`, since it kills the regular element `δ_{1+p} - 1`.
+Since $`\mathbb{Z}_p` is a domain, it follows that a measure all of whose positive moments are
+nonzero is a non-zero-divisor of $`M`. In particular $`\delta_a - 1` is a non-zero-divisor exactly
+when the unit $`a` has infinite order, for instance when $`a = 1 + p`. These are the clearing
+factors used to evaluate pseudo-measures on $`\mathbb{Z}_p^x`: they become units in the total
+quotient ring of $`M`. As a first consequence, the total mass $`\mu \mapsto \mu 1` does not extend
+to a ring homomorphism from the total quotient ring of $`M` to $`\mathbb{Z}_p`, since it kills the
+regular element $`\delta_{1+p} - 1`.
 
 ## Main results
 
-* `AbstractMeasure.units_eq_zero_of_positive_moments`: a measure on `ℤ_pˣ` with vanishing positive
-  moments is zero.
-* `AbstractMeasure.units_mem_nonZeroDivisors_of_positive_moments`: a measure on `ℤ_pˣ` with
-  nonvanishing positive moments is a non-zero-divisor.
-* `AbstractMeasure.dirac_sub_one_mem_nonZeroDivisors_iff`: `δ_a - 1` is a non-zero-divisor if and
-  only if `a` has infinite order.
-* `AbstractMeasure.dirac_sub_one_mem_nonZeroDivisors_of_val_eq_natCast`: `δ_a - 1` is a
-  non-zero-divisor when the value of `a` is a natural number `n ≥ 2`, such as `1 + p`.
-* `AbstractMeasure.exists_val_eq_one_add_dirac_sub_one_mem_nonZeroDivisors`: the unit `a = 1 + p`
-  gives the regular element `δ_a - 1`.
-* `AbstractMeasure.no_totalMass_fraction_extension`: no ring homomorphism from the total quotient
-  ring of `M` to `ℤ_p` restricts to the total mass on `M`.
+* {forward}`AbstractMeasure.units_eq_zero_of_positive_moments`: a measure on $`\mathbb{Z}_p^x` with
+  vanishing positive moments is zero.
+* {forward}`AbstractMeasure.units_mem_nonZeroDivisors_of_positive_moments`: a measure on
+  $`\mathbb{Z}_p^x` with nonvanishing positive moments is a non-zero-divisor.
+* {forward}`AbstractMeasure.dirac_sub_one_mem_nonZeroDivisors_iff`: $`\delta_a - 1` is a
+  non-zero-divisor if and only if $`a` has infinite order.
+* {forward}`AbstractMeasure.dirac_sub_one_mem_nonZeroDivisors_of_val_eq_natCast`: $`\delta_a - 1` is
+  a non-zero-divisor when the value of $`a` is a natural number $`n \ge 2`, such as $`1 + p`.
+* {forward}`AbstractMeasure.exists_val_eq_one_add_dirac_sub_one_mem_nonZeroDivisors`: the unit
+  $`a = 1 + p` gives the regular element $`\delta_a - 1`.
+* {forward}`AbstractMeasure.no_totalMass_fraction_extension`: no ring homomorphism from the total
+  quotient ring of $`M` to $`\mathbb{Z}_p` restricts to the total mass on $`M`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.6,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.6,
   Definition 3.34, Remark 3.35 and Lemma 3.36.
 -/
 
@@ -62,9 +68,9 @@ namespace AbstractMeasure
 
 open ContinuousMonoidHom PadicInt
 
-/-- A measure on `ℤ_pˣ` with values in a complete ultrametric normed commutative `ℤ_p`-algebra
-with contractive `ℤ_p`-action and without additive torsion, whose positive moments
-`μ (u ↦ u ^ k)`, `k > 0`, all vanish, is zero. -/
+/-- A measure on $`\mathbb{Z}_p^x` with values in a complete ultrametric normed commutative
+$`\mathbb{Z}_p`-algebra with contractive $`\mathbb{Z}_p`-action and without additive torsion, whose
+positive moments $`\mu (u \mapsto u^k)`, $`k > 0`, all vanish, is zero. -/
 theorem units_eq_zero_of_positive_moments {R : Type*} [NormedCommRing R] [Algebra ℤ_[p] R]
     [IsBoundedSMul ℤ_[p] R] [IsUltrametricDist R] [CompleteSpace R] [IsAddTorsionFree R]
     (μ : D(ℤ_[p]ˣ, R))
@@ -89,8 +95,8 @@ theorem units_eq_zero_of_positive_moments {R : Type*} [NormedCommRing R] [Algebr
   rw [← restrictUnits_map_unitsVal μ, ← hν_def, hδ, map_smul,
     restrictUnits_dirac_of_not_isUnit not_isUnit_zero, smul_zero]
 
-/-- A `ℤ_p`-valued measure on `ℤ_pˣ` none of whose positive moments `μ (u ↦ u ^ k)`, `k > 0`,
-vanishes is a non-zero-divisor of the convolution algebra. -/
+/-- A $`\mathbb{Z}_p`-valued measure on $`\mathbb{Z}_p^x` none of whose positive moments
+$`\mu (u \mapsto u^k)`, $`k > 0`, vanishes is a non-zero-divisor of the convolution algebra. -/
 theorem units_mem_nonZeroDivisors_of_positive_moments (μ : D(ℤ_[p]ˣ, ℤ_[p]))
     (hμ : ∀ k, 0 < k → μ (unitsPowCharacter p k).toContinuousMap ≠ 0) : μ ∈ D(ℤ_[p]ˣ, ℤ_[p])⁰ := by
   refine mem_nonZeroDivisors_iff_right.2 fun ν hν => units_eq_zero_of_positive_moments ν
@@ -99,8 +105,8 @@ theorem units_mem_nonZeroDivisors_of_positive_moments (μ : D(ℤ_[p]ˣ, ℤ_[p]
   rw [map_mul, map_zero, characterIntegralAlgHom_apply, characterIntegralAlgHom_apply] at h
   simpa using (mul_eq_zero.1 h).resolve_right (hμ k hk)
 
-/-- For a unit `a` of `ℤ_p`, the measure `δ_a - 1` is a non-zero-divisor of the convolution algebra
-of `ℤ_pˣ` if and only if `a` has infinite order. -/
+/-- For a unit {lean}`a` of $`\mathbb{Z}_p`, the measure $`\delta_a - 1` is a non-zero-divisor of
+the convolution algebra of $`\mathbb{Z}_p^x` if and only if {lean}`a` has infinite order. -/
 theorem dirac_sub_one_mem_nonZeroDivisors_iff (a : ℤ_[p]ˣ) :
     dirac ℤ_[p] a - 1 ∈ D(ℤ_[p]ˣ, ℤ_[p])⁰ ↔ ¬IsOfFinOrder a := by
   refine ⟨fun h hfin => ?_, fun ha => units_mem_nonZeroDivisors_of_positive_moments _
@@ -116,8 +122,9 @@ theorem dirac_sub_one_mem_nonZeroDivisors_iff (a : ℤ_[p]ˣ) :
   · rw [← characterIntegralAlgHom_apply, map_sub, characterIntegralAlgHom_dirac, map_one] at hzero
     exact isOfFinOrder_iff_pow_eq_one.2 ⟨k, hk, Units.ext (by simpa [sub_eq_zero] using hzero)⟩
 
-/-- If the value of a unit `a` of `ℤ_p` is a natural number `n ≥ 2`, for instance `1 + p`, then
-`δ_a - 1` is a non-zero-divisor of the convolution algebra of `ℤ_pˣ`. -/
+/-- If the value of a unit {lean}`a` of $`\mathbb{Z}_p` is a natural number $`n \ge 2`, for instance
+$`1 + p`, then $`\delta_a - 1` is a non-zero-divisor of the convolution algebra of
+$`\mathbb{Z}_p^x`. -/
 theorem dirac_sub_one_mem_nonZeroDivisors_of_val_eq_natCast {a : ℤ_[p]ˣ} {n : ℕ} (hn : 2 ≤ n)
     (ha : (a : ℤ_[p]) = n) : dirac ℤ_[p] a - 1 ∈ D(ℤ_[p]ˣ, ℤ_[p])⁰ := by
   refine (dirac_sub_one_mem_nonZeroDivisors_iff a).2 fun hfin => ?_
@@ -126,16 +133,17 @@ theorem dirac_sub_one_mem_nonZeroDivisors_of_val_eq_natCast {a : ℤ_[p]ˣ} {n :
   rw [Units.val_pow_eq_pow_val, ha, Units.val_one, ← Nat.cast_pow, Nat.cast_eq_one] at h
   exact (Nat.one_lt_pow hk.ne' (by omega)).ne' h
 
-/-- There is a unit `a` of `ℤ_p` with value `1 + p`, and for it `δ_a - 1` is a non-zero-divisor of
-the convolution algebra of `ℤ_pˣ`. -/
+/-- There is a unit $`a` of $`\mathbb{Z}_p` with value $`1 + p`, and for it $`\delta_a - 1` is a
+non-zero-divisor of the convolution algebra of $`\mathbb{Z}_p^x`. -/
 theorem exists_val_eq_one_add_dirac_sub_one_mem_nonZeroDivisors :
     ∃ a : ℤ_[p]ˣ, (a : ℤ_[p]) = 1 + p ∧ dirac ℤ_[p] a - 1 ∈ D(ℤ_[p]ˣ, ℤ_[p])⁰ := by
   obtain ⟨a, ha⟩ := isUnit_one_add_of_dvd (dvd_refl (p : ℤ_[p]))
   exact ⟨a, ha, dirac_sub_one_mem_nonZeroDivisors_of_val_eq_natCast (n := 1 + p)
     (by have := (Fact.out : p.Prime).two_le; omega) (by rw [ha]; push_cast; rfl)⟩
 
-/-- The total mass `μ ↦ μ 1` on `D(ℤ_pˣ, ℤ_p)` does not extend to a ring homomorphism from the total
-quotient ring to `ℤ_p`: it kills `δ_{1+p} - 1`, which becomes a unit there. -/
+/-- The total mass $`\mu \mapsto \mu 1` on $`D(\mathbb{Z}_p^x, \mathbb{Z}_p)` does not extend to a
+ring homomorphism from the total quotient ring to $`\mathbb{Z}_p`: it kills $`\delta_{1+p} - 1`,
+which becomes a unit there. -/
 theorem no_totalMass_fraction_extension :
     ¬∃ φ : FractionRing D(ℤ_[p]ˣ, ℤ_[p]) →+* ℤ_[p],
       ∀ μ, φ (algebraMap D(ℤ_[p]ˣ, ℤ_[p]) (FractionRing D(ℤ_[p]ˣ, ℤ_[p])) μ) = μ 1 := by

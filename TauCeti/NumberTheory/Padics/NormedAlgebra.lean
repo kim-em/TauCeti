@@ -10,53 +10,65 @@ public import Mathlib.FieldTheory.Minpoly.Field
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 import TauCeti.Analysis.Normed.Unbundled.SpectralNorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norms in finite extensions of `ℚ_[p]`
+# Norms in finite extensions of $`\mathbb{Q}_p`
 
-Let `K` be a normed field extension of `ℚ_[p]` of finite degree `n`. The norm of `K` is the
-spectral norm, so an element `x` whose minimal polynomial has degree `d` and constant coefficient
-`a₀` satisfies `‖x‖ ^ d = ‖a₀‖`. Since `d` divides `n` and `‖a₀‖` is an integer power of `p`, the
-`n`-th power of the norm of every nonzero element of `K` is an integer power of `p`. In particular,
-any algebraic element `x` over `ℚ_[p]` with `‖x‖ < 1` satisfies `‖x‖ ^ d ≤ p⁻¹`.
+Let $`K` be a normed field extension of $`\mathbb{Q}_p` of finite degree $`n`. The norm of $`K` is
+the spectral norm, so an element $`x` whose minimal polynomial has degree $`d` and constant
+coefficient $`a_0` satisfies $`\|x\|^d = \|a_0\|`. Since $`d` divides $`n` and $`\|a_0\|` is an
+integer power of $`p`, the $`n`-th power of the norm of every nonzero element of $`K` is an integer
+power of $`p`. In particular, any algebraic element $`x` over $`\mathbb{Q}_p` with $`\|x\| < 1`
+satisfies $`\|x\|^d \le p^{-1}`.
 
-In any normed field extension of `ℚ_[p]`, an element `π` with `‖π‖ ^ e = ‖p‖` behaves like a
-uniformizer: the nonzero terms `aᵢ πⁱ`, `i < e`, have pairwise distinct norms. More generally, in
-any normed field with `‖π‖ ^ (d * e) = c⁻¹` for some `c > 1`, the terms `bᵢ πⁱ`, `i < e`, have
-pairwise distinct norms when every `‖bᵢ‖ ^ d` lies in `c ^ ℤ`; this applies to coefficients in a
-subfield of degree `d` over `ℚ_[p]`, a relative expansion.
+In any normed field extension of $`\mathbb{Q}_p`, an element $`\pi` with $`\|\pi\|^e = \|p\|`
+behaves like a uniformizer: the nonzero terms $`a_i \pi^i`, $`i < e`, have pairwise distinct norms.
+More generally, in any normed field with $`\|\pi\|^{d \cdot e} = c^{-1}` for some $`c > 1`, the
+terms $`b_i \pi^i`, $`i < e`, have pairwise distinct norms when every $`\|b_i\|^d` lies in
+$`c^{\mathbb{Z}}`; this applies to coefficients in a subfield of degree $`d` over $`\mathbb{Q}_p`, a
+relative expansion.
 
 ## Main results
 
-* `TauCeti.exists_norm_pow_finrank_eq_zpow`: in an extension of `ℚ_[p]` of degree `n`, the `n`-th
-  powers of the nonzero norms lie in `p ^ ℤ`.
-* `TauCeti.norm_pow_natDegree_minpoly_le`: an algebraic element `x` over `ℚ_[p]` with `‖x‖ < 1`
-  satisfies `‖x‖ ^ (minpoly ℚ_[p] x).natDegree ≤ (p : ℝ)⁻¹`.
-* `TauCeti.pairwise_norm_mul_pow_ne`: if `‖π‖ ^ (d * e) = c⁻¹` with `c > 1` and every
-  `‖bᵢ‖ ^ d` lies in `c ^ ℤ`, the terms `bᵢ πⁱ` (`i < e`) have pairwise distinct norms.
-* `TauCeti.pairwise_norm_smul_pow_ne`: if `‖π‖ ^ e = p⁻¹`, the nonzero terms `aᵢ πⁱ`
-  (`aᵢ ∈ ℚ_[p]`, `i < e`) have pairwise distinct norms.
+* {forward}`TauCeti.exists_norm_pow_finrank_eq_zpow`: in an extension of $`\mathbb{Q}_p` of degree
+  $`n`, the $`n`-th powers of the nonzero norms lie in $`p^{\mathbb{Z}}`.
+* {forward}`TauCeti.norm_pow_natDegree_minpoly_le`: an algebraic element $`x` over $`\mathbb{Q}_p`
+  with $`\|x\| < 1` satisfies $`\|x\|^{\deg(\operatorname{minpoly}_{\mathbb{Q}_p}(x))} \le p^{-1}`.
+* {forward}`TauCeti.pairwise_norm_mul_pow_ne`: if $`\|\pi\|^{d \cdot e} = c^{-1}` with $`c > 1` and
+  every $`\|b_i\|^d` lies in $`c^{\mathbb{Z}}`, the terms $`b_i \pi^i` ($`i < e`) have pairwise
+  distinct norms.
+* {forward}`TauCeti.pairwise_norm_smul_pow_ne`: if $`\|\pi\|^e = p^{-1}`, the nonzero terms
+  $`a_i \pi^i` ($`a_i \in \mathbb{Q}_p`, $`i < e`) have pairwise distinct norms.
 
 ## Provenance
 
-`TauCeti.norm_pow_natDegree_minpoly_le` is adapted from `New.Selmer.norm_pow_natDegree_minpoly_le`
-in `grh/src/Lib/General/NumberTheory/LargeResidueField.lean` of `lsernau/grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from `PadicAlgCl p` to arbitrary normed
-field extensions of `ℚ_[p]`.
+{forward}`TauCeti.norm_pow_natDegree_minpoly_le` is adapted from
+[New.Selmer.norm\_pow\_natDegree\_minpoly\_le][LargeResidueField-28] in
+[grh/src/Lib/General/NumberTheory/LargeResidueField.lean][LargeResidueField] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from {name (scope := "Mathlib.NumberTheory.Padics.Complex")}`PadicAlgCl` $`p` to
+arbitrary normed field extensions of $`\mathbb{Q}_p`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Grundlehren 322, Springer, 1999, Chapter II, §4.
+* J. Neukirch, _Algebraic Number Theory_, Grundlehren 322, Springer, 1999, Chapter II, §4.
+
+[LargeResidueField]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/LargeResidueField.lean
+[LargeResidueField-28]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/LargeResidueField.lean#L28
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Norms in a finite extension of `ℚ_[p]`.** If `K` is a normed field extension of `ℚ_[p]` of
-finite degree `n`, then the `n`-th power of the norm of every nonzero element of `K` is an integer
-power of `p`. -/
+/-- *Norms in a finite extension of $`\mathbb{Q}_p`.* If {lean}`K` is a normed field extension of
+$`\mathbb{Q}_p` of finite degree $`n`, then the $`n`-th power of the norm of every nonzero element
+of {lean}`K` is an integer power of {lean}`p`. -/
 theorem exists_norm_pow_finrank_eq_zpow {p : ℕ} [Fact p.Prime] {K : Type*} [NormedField K]
     [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K] {x : K} (hx : x ≠ 0) :
     ∃ m : ℤ, ‖x‖ ^ Module.finrank ℚ_[p] K = (p : ℝ) ^ m := by
@@ -68,9 +80,9 @@ theorem exists_norm_pow_finrank_eq_zpow {p : ℕ} [Fact p.Prime] {K : Type*} [No
     Padic.norm_eq_zpow_neg_valuation (minpoly.coeff_zero_ne_zero hint hx), zpow_mul,
     zpow_natCast]
 
-/-- **Norm bound for topologically nilpotent algebraic elements over `ℚ_[p]`.** If `K` is a normed
-field extension of `ℚ_[p]` and `x : K` is algebraic over `ℚ_[p]` with `‖x‖ < 1`, then
-`‖x‖ ^ (minpoly ℚ_[p] x).natDegree ≤ (p : ℝ)⁻¹`. -/
+/-- *Norm bound for topologically nilpotent algebraic elements over $`\mathbb{Q}_p`.* If {lean}`K`
+is a normed field extension of $`\mathbb{Q}_p` and $`x : K` is algebraic over $`\mathbb{Q}_p` with
+$`\|x\| < 1`, then {lean}`‖x‖ ^ (minpoly ℚ_[p] x).natDegree ≤ (p : ℝ)⁻¹`. -/
 theorem norm_pow_natDegree_minpoly_le {p : ℕ} [Fact p.Prime] {K : Type*} [NormedField K]
     [NormedAlgebra ℚ_[p] K] {x : K} (hx : IsAlgebraic ℚ_[p] x) (hnorm : ‖x‖ < 1) :
     ‖x‖ ^ (minpoly ℚ_[p] x).natDegree ≤ (p : ℝ)⁻¹ := by
@@ -82,11 +94,11 @@ theorem norm_pow_natDegree_minpoly_le {p : ℕ} [Fact p.Prime] {K : Type*} [Norm
     simpa [← hcoeff] using pow_lt_one₀ (norm_nonneg x) hnorm hpos
   simpa [hcoeff] using (Padic.norm_lt_pow_iff_norm_le_pow_sub_one _ 0).mp hlt
 
-/-- **Distinct norms of the terms of a relative `π`-adic expansion.** In a normed field, let
-`c > 1` and `‖π‖ ^ (d * e) = c⁻¹`. If the coefficients `bᵢ`, `i < e`, satisfy
-`‖bᵢ‖ ^ d ∈ c ^ ℤ`, then the terms `bᵢ πⁱ` have pairwise distinct norms: the `d e`-th power of
-the norm of `bᵢ πⁱ` is `c⁻¹ ^ (e (-kᵢ) + i)` when `‖bᵢ‖ ^ d = c ^ kᵢ`, and these exponents differ
-modulo `e`. -/
+/-- *Distinct norms of the terms of a relative {lean}`π`-adic expansion.* In a normed field, let
+$`c > 1` and $`\|\pi\|^{d \cdot e} = c^{-1}`. If the coefficients $`b_i`, $`i < e`, satisfy
+$`\|b_i\|^d \in c^{\mathbb{Z}}`, then the terms $`b_i \pi^i` have pairwise distinct norms: the
+{lean}`d * e`-th power of the norm of $`b_i \pi^i` is $`{c^{-1}}^{e (-k_i) + i}` when
+$`\|b_i\|^d = c^k_i`, and these exponents differ modulo {lean}`e`. -/
 theorem pairwise_norm_mul_pow_ne {L : Type*} [NormedField L] {c : ℝ} (hc : 1 < c) {π : L}
     {d e : ℕ} (hπ : ‖π‖ ^ (d * e) = c⁻¹) {b : ℕ → L} {s : Finset ℕ}
     (hs : ∀ i ∈ s, i < e ∧ ∃ k : ℤ, ‖b i‖ ^ d = c ^ k) :
@@ -110,10 +122,10 @@ theorem pairwise_norm_mul_pow_ne {L : Type*} [NormedField L] {c : ℝ} (hc : 1 <
     Int.emod_eq_of_lt (by positivity) (by exact_mod_cast hje)] at h_mod
   exact hij (by exact_mod_cast h_mod)
 
-/-- **Distinct norms of the terms of a `π`-adic expansion.** In a normed field extension of
-`ℚ_[p]`, if `‖π‖ ^ e = p⁻¹`, the nonzero terms `aᵢ πⁱ`, `i < e`, of a `ℚ_p`-combination of
-powers of `π` have pairwise distinct norms: the norm of `aᵢ πⁱ` is `‖π‖ ^ (e v(aᵢ) + i)`, and
-these exponents differ modulo `e`. -/
+/-- *Distinct norms of the terms of a {lean}`π`-adic expansion.* In a normed field extension of
+$`\mathbb{Q}_p`, if $`\|\pi\|^e = p^{-1}`, the nonzero terms $`a_i \pi^i`, $`i < e`, of a
+$`\mathbb{Q}_p`-combination of powers of {lean}`π` have pairwise distinct norms: the norm of
+$`a_i \pi^i` is $`\|\pi\|^{e v(a_i) + i}`, and these exponents differ modulo {lean}`e`. -/
 theorem pairwise_norm_smul_pow_ne {p : ℕ} [Fact p.Prime] {K : Type*} [NormedField K]
     [NormedAlgebra ℚ_[p] K] {π : K} {e : ℕ} {a : ℕ → ℚ_[p]} {s : Finset ℕ}
     (hπe : ‖π‖ ^ e = (p : ℝ)⁻¹) (hs : ∀ i ∈ s, i < e ∧ a i ≠ 0) :

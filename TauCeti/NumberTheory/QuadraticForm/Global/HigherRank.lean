@@ -9,28 +9,33 @@ public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Basic
 public import TauCeti.NumberTheory.QuadraticForm.Global.ApproximateValue
 public import TauCeti.NumberTheory.QuadraticForm.Global.LocalValues
 import TauCeti.NumberTheory.QuadraticForm.Global.AnisotropicPlaces
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hasse–Minkowski induction step in rank at least five
 
-Let `Q` be a regular quadratic form over a number field `K` of rank `n ≥ 5` which is isotropic at
-every finite and real place. This file shows that `Q` is isotropic over `K` as soon as every
-locally isotropic regular form of rank `n - 1` is isotropic over `K`. Together with the cases of
+Let $`Q` be a regular quadratic form over a number field $`K` of rank $`n \ge 5` which is isotropic
+at every finite and real place. This file shows that $`Q` is isotropic over $`K` as soon as every
+locally isotropic regular form of rank $`n - 1` is isotropic over $`K`. Together with the cases of
 rank two, three and four, this is the inductive structure of the Hasse–Minkowski theorem.
 
 ## Main results
 
-* `QuadraticForm.not_anisotropic_prod_of_isLocallyIsotropic`: if `U ⊥ W` is locally isotropic,
-  with `U` regular on a nonzero space and `W` regular of rank at least three, and every locally
-  isotropic form `⟨c⟩ ⊥ W` is isotropic over `K`, then `U ⊥ W` is isotropic over `K`.
-* `QuadraticForm.not_anisotropic_of_isLocallyIsotropic_of_five_le_finrank`: the induction step
-  from rank `n - 1` to rank `n ≥ 5`, with the induction hypothesis stated for diagonal forms.
+* {forward}`QuadraticForm.not_anisotropic_prod_of_isLocallyIsotropic`: if $`U \bot W` is locally
+  isotropic, with $`U` regular on a nonzero space and $`W` regular of rank at least three, and every
+  locally isotropic form $`\langle c\rangle \bot W` is isotropic over $`K`, then $`U \bot W` is
+  isotropic over $`K`.
+* {forward}`QuadraticForm.not_anisotropic_of_isLocallyIsotropic_of_five_le_finrank`: the induction
+  step from rank $`n - 1` to rank $`n \ge 5`, with the induction hypothesis stated for diagonal
+  forms.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1973), 66:1, the case of dimension at least
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1973), 66:1, the case of dimension at least
   five.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter IV, §3.2, Theorem 8, the case `n ≥ 5`.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter IV, §3.2, Theorem 8, the case $`n \ge 5`.
 -/
 
 /- Write `Q ≅ U ⊥ W` with `U` binary and `W` of rank `n - 2 ≥ 3`. The form `W` is anisotropic
@@ -56,10 +61,10 @@ variable {K : Type*} [Field K] [NumberField K]
 variable [FiniteDimensional K X] [FiniteDimensional K Y]
 
 omit [FiniteDimensional K Y] in
-/-- Let `U` be a regular quadratic form on a nonzero space and `W` a regular quadratic form of rank
-at least three over a number field, such that `U ⊥ W` is isotropic at every finite and real place.
-If every form `⟨c⟩ ⊥ W` with `c ≠ 0` that is isotropic at every finite and real place is isotropic
-over `K`, then `U ⊥ W` is isotropic over `K`. -/
+/-- Let {lean}`U` be a regular quadratic form on a nonzero space and {lean}`W` a regular quadratic
+form of rank at least three over a number field, such that $`U \bot W` is isotropic at every finite
+and real place. If every form $`\langle c\rangle \bot W` with $`c \ne 0` that is isotropic at every
+finite and real place is isotropic over {lean}`K`, then $`U \bot W` is isotropic over {lean}`K`. -/
 theorem not_anisotropic_prod_of_isLocallyIsotropic [Nontrivial X]
     {U : QuadraticForm K X} {W : QuadraticForm K Y} (hU : U.Nondegenerate)
     (hW : W.Nondegenerate) (hY : 3 ≤ Module.finrank K Y)
@@ -81,10 +86,10 @@ theorem not_anisotropic_prod_of_isLocallyIsotropic [Nontrivial X]
   exact mem_unitValueSet.mp
     ((mem_unitValueSet_iff_not_anisotropic_prod W hW (Units.mk0 b hb)).mpr hiso)
 
-/-- **The Hasse–Minkowski induction step in rank at least five.** Let `Q` be a regular quadratic
-form of rank `n ≥ 5` over a number field that is isotropic at every finite and real place. If every
-diagonal regular form of rank `n - 1` that is isotropic at every finite and real place is isotropic
-over `K`, then `Q` is isotropic over `K`. -/
+/-- *The Hasse–Minkowski induction step in rank at least five.* Let {lean}`Q` be a regular quadratic
+form of rank $`n \ge 5` over a number field that is isotropic at every finite and real place. If
+every diagonal regular form of rank $`n - 1` that is isotropic at every finite and real place is
+isotropic over {lean}`K`, then {lean}`Q` is isotropic over {lean}`K`. -/
 theorem not_anisotropic_of_isLocallyIsotropic_of_five_le_finrank
     {Q : QuadraticForm K X} (hQ : Q.Nondegenerate) (hX : 5 ≤ Module.finrank K X)
     (hloc : Q.IsLocallyIsotropic)

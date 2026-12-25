@@ -9,19 +9,21 @@ public import TauCeti.NumberTheory.QuadraticOrder.Product
 public import TauCeti.Algebra.QuadraticAlgebra.Split
 import TauCeti.Data.Int.MulPred
 
+set_option doc.verso true
+
 /-!
 # Square-discriminant quadratic orders
 
-For a nonzero integer `s`, the canonical order of discriminant `s²` is isomorphic to
-`{(x, y) : ℤ × ℤ | s ∣ x - y}`. The isomorphism agrees with the rational splitting
-at the two roots `s` and `-s`, so it identifies the actual embedded orders.
+For a nonzero integer $`s`, the canonical order of discriminant $`s^2` is isomorphic to
+{forward_lean}`{(x, y) : ℤ × ℤ | s ∣ x - y}`. The isomorphism agrees with the rational splitting
+at the two roots $`s` and $`-s`, so it identifies the actual embedded orders.
 
 This transfers the congruence product order's unit count to the canonical order.
 At discriminant one the order is the full integer product, with four units.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7.
 -/
 
 public section
@@ -119,7 +121,7 @@ theorem map_toSubalgebra_of_sq (s : ℤ) (hs : s ≠ 0) :
     rw [← hvz]
     exact equivProductOfSq_commutes s hs z
 
-/-- The unit group of the square-discriminant order has cardinality four when `s ∣ 2`,
+/-- The unit group of the square-discriminant order has cardinality four when $`s \mid 2`,
 and two otherwise. -/
 theorem card_units_toSubalgebra_sq (s : ℤ) (hs : s ≠ 0) :
     Nat.card (Units (toSubalgebra (s ^ 2) (by rw [Int.sq_emod_four]; omega))) =

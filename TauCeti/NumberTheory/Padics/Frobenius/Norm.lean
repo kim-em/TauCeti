@@ -12,19 +12,22 @@ import Mathlib.Analysis.Normed.Algebra.Ultra
 import Mathlib.FieldTheory.Finite.Basic
 import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.NumberTheory.Padics.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius congruences after clearing denominators
 
-If `c * x = a` and `c * y = b` with `a`, `b` integral in a field `E` and `c` a natural number
-prime to `p`, then a congruence `p ∣ a ^ (p ^ n) - b` in `𝓞 E` gives
-`‖f x ^ (p ^ n) - f y‖ ≤ p⁻¹` for every ring hom `f` from `E` to a normed field over `ℚ_[p]`
-(`RingHom.norm_pow_sub_le_of_natCast_dvd`). The denominator contributes no loss: its norm is one
-and its `p ^ n`th power is congruent to itself modulo `p`.
+If $`c \cdot x = a` and $`c \cdot y = b` with $`a`, $`b` integral in a field $`E` and $`c` a natural
+number prime to $`p`, then a congruence $`p \mid a^{p^n} - b` in $`\mathcal{O} E` gives
+$`\|f x^{p^n} - f y\| \le p^{-1}` for every ring hom $`f` from $`E` to a normed field over
+$`\mathbb{Q}_p` ({forward}`RingHom.norm_pow_sub_le_of_natCast_dvd`). The denominator contributes no
+loss: its norm is one and its $`p^n`th power is congruent to itself modulo $`p`.
 
-The denominator clearing follows `New.Parameters.norm_pow_sub_conj_partner_le` in
-`New/Derivatives/FormalGroup/ThetaProducts.lean` of lsernau/grh-lean (commit `72fead1`).
-Adapted from Tau Ceti PR #48652 by sqrt-of-2.
+The denominator clearing follows the source's auxiliary lemma in
+[New/Derivatives/FormalGroup/ThetaProducts.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Derivatives/FormalGroup/ThetaProducts.lean)
+of lsernau/grh-lean (commit 72fead1). Adapted from Tau Ceti PR #48652 by sqrt-of-2.
 -/
 
 public section
@@ -33,9 +36,10 @@ open NumberField
 
 namespace RingHom
 
-/-- If `c * x = a` and `c * y = b` with `a`, `b` integral and `c` a natural number prime to `p`,
-and `p ∣ a ^ (p ^ n) - b` in `𝓞 E`, then `‖f x ^ (p ^ n) - f y‖ ≤ p⁻¹` for every ring hom `f`
-from `E` to a normed field over `ℚ_[p]` (which is automatically ultrametric). -/
+/-- If $`c \cdot x = a` and $`c \cdot y = b` with {lean}`a`, {lean}`b` integral and {lean}`c` a
+natural number prime to {lean}`p`, and $`p \mid a^{p^n} - b` in {lean}`𝓞 E`, then
+$`\|f x^{p^n} - f y\| \le p^{-1}` for every ring hom {lean}`f` from {lean}`E` to a normed field over
+$`\mathbb{Q}_p` (which is automatically ultrametric). -/
 theorem norm_pow_sub_le_of_natCast_dvd {E F : Type*} [Field E] [NormedField F]
     {p n c : ℕ} [Fact p.Prime] [NormedAlgebra ℚ_[p] F]
     (f : E →+* F) {x y : E} {a b : 𝓞 E}

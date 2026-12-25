@@ -10,39 +10,45 @@ public import TauCeti.NumberTheory.LocalField.WorkedExamples.UnramifiedQuadratic
 public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Torsion
 import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
 import TauCeti.NumberTheory.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sharp exponents for a tame frame
 
-Let `L/K` be an extension of fields with finite automorphism group `G = Aut_K(L)`, and suppose
-that `L` has finitely many `p`-power roots of unity, forming the cyclic group `μ_{p^∞}(L)` of
-order `q(L) = p^k`. Let `σ, τ` generate `G`, with `τ` of order prime to `p` (a *tame frame*, as
-supplied by a Frobenius lift and a generator of tame inertia on a tamely ramified layer).
+Let $`L/K` be an extension of fields with finite automorphism group $`G = \operatorname{Aut}_K(L)`,
+and suppose that $`L` has finitely many $`p`-power roots of unity, forming the cyclic group
+$`\mu_{p^{\infty}}(L)` of order $`q(L) = p^k`. Let $`\sigma, \tau` generate $`G`, with $`\tau` of
+order prime to $`p` (a _tame frame_, as supplied by a Frobenius lift and a generator of tame inertia
+on a tamely ramified layer).
 
-This file proves the existence of **sharp exponents** (the exact sequence `(∗)` in the proof of
-NSW (7.4.1)): natural numbers `a, b` through which `σ, τ` act on `μ_{p^∞}(L)`, such that the
-left ideal `J = ℤ_p[G]·(σ - a) + ℤ_p[G]·(τ - b)` is exactly the annihilator of `μ_{p^∞}(L)`. In
-other words the left `ℤ_p[G]`-module `ℤ_p[G] ⧸ J` has order `q(L)`, and it is isomorphic to the
-`p`-power torsion of the `p`-adic completion `A(L)` of `Lˣ`, which is `μ_{p^∞}(L)` with its Galois
-action.
+This file proves the existence of *sharp exponents* (the exact sequence $`(\ast)` in the proof of
+NSW (7.4.1)): natural numbers $`a, b` through which $`\sigma, \tau` act on $`\mu_{p^{\infty}}(L)`,
+such that the left ideal $`J = \mathbb{Z}_p[G]\cdot(\sigma - a) + \mathbb{Z}_p[G]\cdot(\tau - b)` is
+exactly the annihilator of $`\mu_{p^{\infty}}(L)`. In other words the left $`\mathbb{Z}_p[G]`-module
+$`\mathbb{Z}_p[G] / J` has order $`q(L)`, and it is isomorphic to the $`p`-power torsion of the
+$`p`-adic completion $`A(L)` of $`L^x`, which is $`\mu_{p^{\infty}}(L)` with its Galois action.
 
-The exponents are sharp in that `b` is chosen so that `b ^ orderOf τ - 1` has `p`-adic valuation
-exactly that of `q(L)`; this bounds `ℤ_p[G] ⧸ J`, a cyclic `ℤ_p`-module, by `q(L)`. Not every lift
-works: for `a = b = 1` the quotient is `ℤ_p[G] ⧸ I_G ≅ ℤ_p`, which is infinite.
+The exponents are sharp in that $`b` is chosen so that $`b^{\operatorname{orderOf}(\tau)} - 1` has
+$`p`-adic valuation exactly that of $`q(L)`; this bounds $`\mathbb{Z}_p[G] / J`, a cyclic
+$`\mathbb{Z}_p`-module, by $`q(L)`. Not every lift works: for $`a = b = 1` the quotient is
+$`\mathbb{Z}_p[G] / I_G \cong \mathbb{Z}_p`, which is infinite.
 
 ## Main statements
 
-* `TauCeti.nonempty_quotient_tameFrameExponents_linearEquiv`: supplied sharp exponents identify
-  their quotient with the torsion of `A(L)`.
-* `TauCeti.exists_tameFrame_exponents`: the existence of sharp exponents for a tame frame.
-* `TauCeti.finite_and_natCard_le_of_pow_orderOf_sub_one`: `ℤ_p[G] ⧸ J` has at most `p ^ k`
-  elements when `b ^ orderOf τ - 1` is `p ^ k` times a `p`-adic unit.
-* `TauCeti.not_exists_tameFrame_exponents_one_one`: when `q(L) = 2` and the automorphism group is
-  nontrivial, the identity pair cannot have sharp exponents.
+* {forward}`TauCeti.nonempty_quotient_tameFrameExponents_linearEquiv`: supplied sharp exponents
+  identify their quotient with the torsion of $`A(L)`.
+* {forward}`TauCeti.exists_tameFrame_exponents`: the existence of sharp exponents for a tame frame.
+* {forward}`TauCeti.finite_and_natCard_le_of_pow_orderOf_sub_one`: $`\mathbb{Z}_p[G] / J` has at
+  most $`p^k` elements when $`b^{\operatorname{orderOf}(\tau)} - 1` is $`p^k` times a $`p`-adic
+  unit.
+* {forward}`TauCeti.not_exists_tameFrame_exponents_one_one`: when $`q(L) = 2` and the automorphism
+  group is nontrivial, the identity pair cannot have sharp exponents.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, proof of (7.4.1).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, proof of (7.4.1).
 -/
 
 public section
@@ -54,7 +60,7 @@ open _root_.MonoidAlgebra
 variable {p : ℕ} [Fact p.Prime]
 
 omit [Fact p.Prime] in
-/-- A finite group of `p`-power roots of unity has a primitive generator of its order: every
+/-- A finite group of {lean}`p`-power roots of unity has a primitive generator of its order: every
 element is a natural power of it. -/
 private theorem exists_generator_pPowerRootsOfUnity (L : Type*) [Field L]
     (h : Finite (pPowerRootsOfUnity p L)) :
@@ -71,8 +77,8 @@ private theorem exists_generator_pPowerRootsOfUnity (L : Type*) [Field L]
   exact ⟨j, hj⟩
 
 omit [Fact p.Prime] in
-/-- A field automorphism acts on a finite group of `p`-power roots of unity as a power map, through
-Mathlib's modular cyclotomic character. -/
+/-- A field automorphism acts on a finite group of {lean}`p`-power roots of unity as a power map,
+through Mathlib's modular cyclotomic character. -/
 private theorem exists_units_map_eq_pow {L : Type*} [Field L] {K : Type*} [Field K] [Algebra K L]
     (h : Finite (pPowerRootsOfUnity p L)) (g : L ≃ₐ[K] L) :
     ∃ c : ℕ, ∀ ξ ∈ pPowerRootsOfUnity p L, Units.map (g : L →* L) ξ = ξ ^ c := by
@@ -82,9 +88,10 @@ private theorem exists_units_map_eq_pow {L : Type*} [Field L] {K : Type*} [Field
   rw [pPowerRootsOfUnity_eq_rootsOfUnity_order p L h] at hξ
   simpa using modularCyclotomicCharacter.toFun_spec' (g : L ≃+* L) hξ
 
-/-- If `σ, τ` generate the monoid `G` and `b ^ orderOf τ - 1 = p ^ k * c` with `c` a unit of
-`ℤ_p`, then `ℤ_p[G] ⧸ ℤ_p[G]·(σ - a, τ - b)` is finite with at most `p ^ k` elements: it is a
-cyclic `ℤ_p`-module killed by `p ^ k`. -/
+/-- If $`\sigma, \tau` generate the monoid {lean}`G` and {lean}`b ^ orderOf τ - 1 = p ^ k * c` with
+{lean}`c` a unit of $`\mathbb{Z}_p`, then
+$`\mathbb{Z}_p[G] / \mathbb{Z}_p[G]\cdot(\sigma - a, \tau - b)` is finite with at most $`p^k`
+elements: it is a cyclic $`\mathbb{Z}_p`-module killed by $`p^k`. -/
 theorem finite_and_natCard_le_of_pow_orderOf_sub_one {G : Type*} [Monoid G]
     {σ τ : G} (hgen : Submonoid.closure {σ, τ} = ⊤) {a b c : ℤ_[p]} {k : ℕ} (hc : IsUnit c)
     (hbc : b ^ orderOf τ - 1 = (p : ℤ_[p]) ^ k * c) :
@@ -119,9 +126,10 @@ theorem finite_and_natCard_le_of_pow_orderOf_sub_one {G : Type*} [Monoid G]
   exact ⟨Finite.of_surjective _ hsurj,
     (Nat.card_le_card_of_surjective _ hsurj).trans (Nat.card_zmod _).le⟩
 
-/-- If `ζ` generates the `p`-power roots of unity of `L` and `σ, τ` act on them through `a, b`, then
-`ℤ_p[G] ⧸ ℤ_p[G]·(σ - a, τ - b)` maps onto the `p`-power torsion of `A(L)`, sending the class of
-`x` to `x` applied to the class of `ζ`. -/
+/-- If {lean}`ζ` generates the {lean}`p`-power roots of unity of {lean}`L` and $`\sigma, \tau` act
+on them through $`a, b`, then $`\mathbb{Z}_p[G] / \mathbb{Z}_p[G]\cdot(\sigma - a, \tau - b)` maps
+onto the {lean}`p`-power torsion of $`A(L)`, sending the class of $`x` to $`x` applied to the class
+of {lean}`ζ`. -/
 private theorem exists_surjective_pPowerTorsion_padicCompletionUnits {L : Type*} [Field L]
     {K : Type*} [Field K] [Algebra K L] {ζ : Lˣ} (hζμ : ζ ∈ pPowerRootsOfUnity p L)
     (hgenζ : ∀ ξ ∈ pPowerRootsOfUnity p L, ∃ j : ℕ, ζ ^ j = ξ) {σ τ : L ≃ₐ[K] L} {a b : ℕ}
@@ -177,8 +185,8 @@ private theorem exists_surjective_pPowerTorsion_padicCompletionUnits {L : Type*}
   rw [LinearMap.codRestrict_apply, hφ₀, Nat.cast_smul_eq_nsmul, toMul_nsmul, toMul_ofMul, ← hξx,
     map_pow]
 
-/-- Supplied sharp tame-frame exponents identify their quotient with the `p`-power torsion of the
-`p`-adic completion `A(L)`. -/
+/-- Supplied sharp tame-frame exponents identify their quotient with the {lean}`p`-power torsion of
+the {lean}`p`-adic completion $`A(L)`. -/
 theorem nonempty_quotient_tameFrameExponents_linearEquiv {L : Type*} [Field L]
     {K : Type*} [Field K] [Algebra K L]
     (h : Finite (pPowerRootsOfUnity p L)) (σ τ : L ≃ₐ[K] L) (a b : ℕ)
@@ -202,16 +210,18 @@ theorem nonempty_quotient_tameFrameExponents_linearEquiv {L : Type*} [Field L]
   exact ⟨LinearEquiv.ofBijective f
     (hf.bijective_of_nat_card_le (hcard.le.trans hcardT.ge))⟩
 
-/-- **Sharp exponents for a tame frame** (the exact sequence `(∗)` in the proof of NSW (7.4.1)).
-Let `σ, τ` generate the finite automorphism group `G` of `L/K`, with `τ` of order prime to `p`, and
-suppose `L` has finitely many `p`-power roots of unity. Then there are natural numbers `a, b`
-through which `σ, τ` act on `μ_{p^∞}(L)` such that the left ideal `J = (σ - a, τ - b)` of
-`ℤ_p[G]` is the annihilator of `μ_{p^∞}(L)`: the quotient `ℤ_p[G] ⧸ J` has order
-`q(L) = #μ_{p^∞}(L)`, and it is isomorphic as a left `ℤ_p[G]`-module to the `p`-power torsion of
-the `p`-adic completion `A(L)` of `Lˣ`, which is `μ_{p^∞}(L)` with its Galois action.
+/-- *Sharp exponents for a tame frame* (the exact sequence $`(\ast)` in the proof of NSW (7.4.1)).
+Let $`\sigma, \tau` generate the finite automorphism group $`G` of $`L/K`, with {lean}`τ` of order
+prime to {lean}`p`, and suppose {lean}`L` has finitely many {lean}`p`-power roots of unity. Then
+there are natural numbers $`a, b` through which $`\sigma, \tau` act on $`\mu_{p^{\infty}}(L)` such
+that the left ideal $`J = (\sigma - a, \tau - b)` of $`\mathbb{Z}_p[G]` is the annihilator of
+$`\mu_{p^{\infty}}(L)`: the quotient $`\mathbb{Z}_p[G] / J` has order
+$`q(L) = \#\mu_{p^{\infty}}(L)`, and it is isomorphic as a left $`\mathbb{Z}_p[G]`-module to the
+{lean}`p`-power torsion of the {lean}`p`-adic completion $`A(L)` of $`L^x`, which is
+$`\mu_{p^{\infty}}(L)` with its Galois action.
 
-Generation is needed: when `σ, τ` generate a proper subgroup `H` of `G` and `q(L) > 1`, the
-quotient has order at least `q(L) ^ [G : H]`. -/
+Generation is needed: when $`\sigma, \tau` generate a proper subgroup $`H` of $`G` and $`q(L) > 1`,
+the quotient has order at least $`q(L)^{[G : H]}`. -/
 theorem exists_tameFrame_exponents {L : Type*} [Field L] {K : Type*} [Field K] [Algebra K L]
     [Finite (L ≃ₐ[K] L)] (h : Finite (pPowerRootsOfUnity p L)) (σ τ : L ≃ₐ[K] L)
     (hgen : Subgroup.closure {σ, τ} = ⊤) (hτ : ¬ p ∣ orderOf τ) :
@@ -267,15 +277,15 @@ theorem exists_tameFrame_exponents {L : Type*} [Field L] {K : Type*} [Field K] [
 
 /-! ### The generating hypothesis is necessary -/
 
-/-- **The identity pair does not have sharp tame-frame exponents.** Suppose the finite group of
-`2`-power roots of unity of `L` has order two and `Aut_K(L)` is finite and nontrivial. There are
-no exponents through which the identity pair acts on those roots for which the corresponding
-two-generator quotient of `ℤ_2[Aut_K(L)]` also has order two.
+/-- *The identity pair does not have sharp tame-frame exponents.* Suppose the finite group of
+$`2`-power roots of unity of {lean}`L` has order two and $`\operatorname{Aut}_K(L)` is finite and
+nontrivial. There are no exponents through which the identity pair acts on those roots for which the
+corresponding two-generator quotient of $`\mathbb{Z}_2[\operatorname{Aut}_K(L)]` also has order two.
 
-Indeed, the action equations on `-1` force both exponents to be odd. Reduction modulo two then
-makes both relations vanish, so the quotient surjects onto `𝔽₂[Aut_K(L)]`, which has at least
-four elements. This shows that the generating hypothesis of `exists_tameFrame_exponents` cannot
-be omitted. -/
+Indeed, the action equations on $`-1` force both exponents to be odd. Reduction modulo two then
+makes both relations vanish, so the quotient surjects onto $`\mathbb{F}_2[\operatorname{Aut}_K(L)]`,
+which has at least four elements. This shows that the generating hypothesis of
+{name}`exists_tameFrame_exponents` cannot be omitted. -/
 theorem not_exists_tameFrame_exponents_one_one (L : Type*) [Field L]
     (K : Type*) [Field K] [Algebra K L] [Finite (L ≃ₐ[K] L)] [Nontrivial (L ≃ₐ[K] L)]
     (hchar : (2 : L) ≠ 0) (hfinite : Finite (pPowerRootsOfUnity 2 L))
@@ -307,9 +317,9 @@ theorem not_exists_tameFrame_exponents_one_one (L : Type*) [Field L]
   exact MonoidAlgebra.natCard_quotient_span_one_sub_natCast_ne_two haodd hbodd
     (hcard.trans hq)
 
-/-- The identity pair on the unramified quadratic extension `ℚ₂(ζ₃)/ℚ₂` does not admit sharp
-tame-frame exponents. This is the concrete rejection test showing that the generating hypothesis
-of `exists_tameFrame_exponents` cannot be removed. -/
+/-- The identity pair on the unramified quadratic extension $`\mathbb{Q}_2(\zeta_3)/\mathbb{Q}_2`
+does not admit sharp tame-frame exponents. This is the concrete rejection test showing that the
+generating hypothesis of {name}`exists_tameFrame_exponents` cannot be removed. -/
 theorem not_exists_tameFrame_exponents_one_one_unramifiedQuadratic :
     ¬ ∃ a b : ℕ,
       (∀ ζ ∈ pPowerRootsOfUnity 2 UnramifiedQuadratic,

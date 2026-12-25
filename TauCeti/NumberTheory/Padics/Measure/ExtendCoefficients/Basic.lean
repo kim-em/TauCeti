@@ -10,70 +10,81 @@ public import TauCeti.NumberTheory.Padics.Measure.CoefficientRestriction
 public import TauCeti.NumberTheory.Padics.Measure.FiniteProjection
 import TauCeti.Analysis.Normed.Operator.Extend
 import TauCeti.Topology.DiscreteQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of coefficients of measures along bounded homomorphisms
 
-Let `X` be a profinite space, `O` a topological commutative ring, `K` a complete ultrametric
-normed commutative ring and `j : O →+* K` a ring homomorphism with `‖j a‖ ≤ B` for every `a`.
-The extension of an `O`-valued measure `μ ∈ D(X, O)` is the `K`-valued measure
-`ι_j(μ) = extendCoefficients j hj μ ∈ D(X, K)`.
+Let $`X` be a profinite space, $`O` a topological commutative ring, $`K` a complete ultrametric
+normed commutative ring and $`j` from $`O` to $`K` a ring homomorphism with $`\|j a\| \le B` for
+every $`a`. The extension of an $`O`-valued measure $`\mu \in D(X, O)` is the $`K`-valued measure
+$`\iota_j(\mu) = \operatorname{extendCoefficients}(j, hj, \mu) \in D(X, K)`.
 
-On a locally constant function `Σ_i c_i 1_{U_i}` attached to a finite clopen partition the
-extension is `Σ_i c_i j(μ(1_{U_i}))`. This is independent of the partition. The ultrametric
-inequality bounds it by `B * max_i ‖c_i‖`, so it extends by density and completeness of `K` to
-all of `C(X, K)`. The resulting measure is characterised by its finite projections. Along every
-continuous map `q : X → A` to a finite discrete space, the coefficients of `ι_j(μ)` are the
-images under `j` of those of `μ`. When `j` is continuous, `ι_j(μ)(j ∘ f) = j(μ(f))` for every
-`f ∈ C(X, O)`, and this property determines `ι_j(μ)`. If `K` is a nontrivially normed field
-and `j` is a topological embedding onto its closed unit ball, the measures `ι_j(μ)` are exactly
-the `K`-valued measures of operator norm at most `1`: such a measure sends test functions
-`j ∘ f` into the closed unit ball, hence into the image of `j`.
+On a locally constant function $`\Sigma_i c_i 1_{U_i}` attached to a finite clopen partition the
+extension is $`\Sigma_i c_i j(\mu(1_{U_i}))`. This is independent of the partition. The ultrametric
+inequality bounds it by $`B \cdot \max_i \|c_i\|`, so it extends by density and completeness of $`K`
+to all of $`C(X, K)`. The resulting measure is characterised by its finite projections. Along every
+continuous map $`q : X \to A` to a finite discrete space, the coefficients of $`\iota_j(\mu)` are
+the images under $`j` of those of $`\mu`. When $`j` is continuous,
+$`\iota_j(\mu)(j \circ f) = j(\mu(f))` for every $`f \in C(X, O)`, and this property determines
+$`\iota_j(\mu)`. If $`K` is a nontrivially normed field and $`j` is a topological embedding onto its
+closed unit ball, the measures $`\iota_j(\mu)` are exactly the $`K`-valued measures of operator norm
+at most $`1`: such a measure sends test functions $`j \circ f` into the closed unit ball, hence into
+the image of $`j`.
 
-A uniform bound on `‖j a‖` is needed. Give `O = ℚ_p` the norm `max(1, |a|_p)` for `a ≠ 0`, so
-that its topology is discrete. For each continuous test `f`, choose `n` so that `f` factors
-through `ℤ/p^nℤ`. The Haar average `p^{-n} Σ_{a mod p^n} f(a)` is unchanged on further refinement
-because every summand is repeated equally often and the normalizing factor compensates.
-This defines an `O`-valued measure on `ℤ_p` with `μ(1_{p^n ℤ_p}) = p^{-n}`. For `j = id` into the
-usual `ℚ_p`, no continuous extension exists, since `p^n 1_{p^n ℤ_p} → 0` would have integral `1`.
+A uniform bound on $`\|j a\|` is needed. Give $`O = \mathbb{Q}_p` the norm $`\max(1, |a|_p)` for
+$`a \ne 0`, so that its topology is discrete. For each continuous test $`f`, choose $`n` so that
+$`f` factors through $`\mathbb{Z}/p^n\mathbb{Z}`. The Haar average $`p^{-n} \sum_{a \bmod p^n} f(a)`
+is unchanged on further refinement because every summand is repeated equally often and the
+normalizing factor compensates. This defines an $`O`-valued measure on $`\mathbb{Z}_p` with
+$`\mu(1_{p^n \mathbb{Z}_p}) = p^{-n}`. For $`j = \operatorname{id}` into the usual $`\mathbb{Q}_p`,
+no continuous extension exists, since $`p^n 1_{p^n \mathbb{Z}_p} \to 0` would have integral $`1`.
 
-The extension applies `LinearMap.extendOfBound`, built on Mathlib’s `ContinuousLinearMap.extend`,
-to the integral on locally constant functions.
+The extension applies {name}`LinearMap.extendOfBound`, built on Mathlib’s
+{name}`ContinuousLinearMap.extend`, to the integral on locally constant functions.
 
 ## Main definitions
 
-* `AbstractMeasure.extendCoefficients j hj`: the additive map `D(X, O) → D(X, K)`.
+* {forward}`AbstractMeasure.extendCoefficients` applied to $`j` and $`hj`: the additive map
+  $`D(X, O) \to D(X, K)`.
 
 ## Main results
 
-* `AbstractMeasure.finiteProjection_extendCoefficients`: the finite projections of
-  `extendCoefficients j hj μ` are those of `μ` with `j` applied to the coefficients.
-* `AbstractMeasure.extendCoefficients_apply_comp_eq_sum`: integration of a function factoring
-  through a finite discrete quotient.
-* `AbstractMeasure.extendCoefficients_apply_locallyConstant`: agreement with `j` on
-  locally constant source-valued tests, without assuming continuity of `j`.
-* `AbstractMeasure.norm_extendCoefficients_apply_le`: the evaluation is bounded by `B` times the
-  supremum norm of the test function.
-* `AbstractMeasure.norm_toCLMEquiv_extendCoefficients_le`: over a nontrivially normed field, the
-  extension has operator norm at most `B`.
-* `AbstractMeasure.extendCoefficients_apply_comp`: `ι_j(μ)(j ∘ f) = j(μ(f))` for continuous `j`.
-* `AbstractMeasure.eq_extendCoefficients_of_apply_comp`: this property characterises `ι_j(μ)`.
-* `AbstractMeasure.mem_range_extendCoefficients_iff_apply_comp_mem_range`: a measure belongs to
-  the range exactly when the integrals of transported tests lie in the coefficient image.
-* `AbstractMeasure.mem_range_extendCoefficients_iff`: over a nontrivially normed field `K`,
-  for an embedding `j` onto its closed unit ball, the extensions of coefficients form the
-  closed unit ball of `D(X, K)`.
-* `AbstractMeasure.extendCoefficients_comp`: coefficient extension in two stages agrees with
-  coefficient extension along the composite.
-* `AbstractMeasure.extendCoefficients_smul`, `AbstractMeasure.extendCoefficients_dirac`,
-  `AbstractMeasure.extendCoefficients_map`, `AbstractMeasure.extendCoefficients_injective` and
-  `AbstractMeasure.extendCoefficients_surjective`.
+* {forward}`AbstractMeasure.finiteProjection_extendCoefficients`: the finite projections of
+  $`\operatorname{extendCoefficients}(j, hj, \mu)` are those of $`\mu` with $`j` applied to the
+  coefficients.
+* {forward}`AbstractMeasure.extendCoefficients_apply_comp_eq_sum`: integration of a function
+  factoring through a finite discrete quotient.
+* {forward}`AbstractMeasure.extendCoefficients_apply_locallyConstant`: agreement with $`j` on
+  locally constant source-valued tests, without assuming continuity of $`j`.
+* {forward}`AbstractMeasure.norm_extendCoefficients_apply_le`: the evaluation is bounded by $`B`
+  times the supremum norm of the test function.
+* {forward}`AbstractMeasure.norm_toCLMEquiv_extendCoefficients_le`: over a nontrivially normed
+  field, the extension has operator norm at most $`B`.
+* {forward}`AbstractMeasure.extendCoefficients_apply_comp`: $`\iota_j(\mu)(j \circ f) = j(\mu(f))`
+  for continuous $`j`.
+* {forward}`AbstractMeasure.eq_extendCoefficients_of_apply_comp`: this property characterises
+  $`\iota_j(\mu)`.
+* {forward}`AbstractMeasure.mem_range_extendCoefficients_iff_apply_comp_mem_range`: a measure
+  belongs to the range exactly when the integrals of transported tests lie in the coefficient image.
+* {forward}`AbstractMeasure.mem_range_extendCoefficients_iff`: over a nontrivially normed field
+  $`K`, for an embedding $`j` onto its closed unit ball, the extensions of coefficients form the
+  closed unit ball of $`D(X, K)`.
+* {forward}`AbstractMeasure.extendCoefficients_comp`: coefficient extension in two stages agrees
+  with coefficient extension along the composite.
+* {forward}`AbstractMeasure.extendCoefficients_smul`,
+  {forward}`AbstractMeasure.extendCoefficients_dirac`,
+  {forward}`AbstractMeasure.extendCoefficients_map`,
+  {forward}`AbstractMeasure.extendCoefficients_injective` and
+  {forward}`AbstractMeasure.extendCoefficients_surjective`.
 
 ## References
 
 * J. Rodrigues Jacinto and C. Williams,
-  [*An introduction to p-adic L-functions*](https://doi.org/10.2140/ent.2025.4.101),
-  Essential Number Theory **4** (2025), no. 1, 101–216, Proposition 3.16 and Remark 3.28.
+  [_An introduction to p-adic L-functions_](https://doi.org/10.2140/ent.2025.4.101),
+  Essential Number Theory *4* (2025), no. 1, 101–216, Proposition 3.16 and Remark 3.28.
 -/
 
 public noncomputable section
@@ -94,12 +105,12 @@ section Cylinder
 variable {A B : Type*} [TopologicalSpace A] [DiscreteTopology A] [Fintype A]
   [TopologicalSpace B] [DiscreteTopology B] [Fintype B]
 
-/-- The integral of the function `g ∘ q` against the coefficients of `μ` along `q`, transported to
-`K` by `j`. -/
+/-- The integral of the function $`g \circ q` against the coefficients of {lean}`μ` along {lean}`q`,
+transported to {lean}`K` by {lean}`j`. -/
 private def cylinderSum (q : C(X, A)) (g : A → K) : K :=
   ∑ a, g a * j (finiteProjection q μ a)
 
-/-- Refining the finite quotient along `t` does not change `cylinderSum`. -/
+/-- Refining the finite quotient along {lean}`t` does not change {name}`cylinderSum`. -/
 private theorem cylinderSum_comp (r : C(X, B)) (t : C(B, A)) (g : A → K) :
     cylinderSum j μ (t.comp r) g = cylinderSum j μ r (g ∘ t) := by
   classical
@@ -108,7 +119,7 @@ private theorem cylinderSum_comp (r : C(X, B)) (t : C(B, A)) (g : A → K) :
     ← Finsupp.sum_fintype _ (fun b c ↦ (g ∘ t) b * j c) (fun _ ↦ by simp)]
   exact Finsupp.sum_mapDomain_index (fun _ ↦ by simp) (fun _ _ _ ↦ by rw [map_add, mul_add])
 
-/-- `cylinderSum` depends only on the function `g ∘ q`. -/
+/-- {name}`cylinderSum` depends only on the function $`g \circ q`. -/
 private theorem cylinderSum_eq_of_comp_eq (q : C(X, A)) (q' : C(X, B)) (g : A → K)
     (g' : B → K) (h : ∀ x, g (q x) = g' (q' x)) :
     cylinderSum j μ q g = cylinderSum j μ q' g' := by
@@ -135,7 +146,8 @@ private theorem cylinderSum_smul (q : C(X, A)) (c : K) (g : A → K) :
     cylinderSum j μ q (c • g) = c * cylinderSum j μ q g := by
   simp [cylinderSum, Finset.mul_sum, mul_assoc]
 
-/-- On a fibre indicator, `cylinderSum` is `j` applied to the corresponding coefficient. -/
+/-- On a fibre indicator, {name}`cylinderSum` is {lean}`j` applied to the corresponding coefficient.
+-/
 private theorem cylinderSum_ite [DecidableEq A] (q : C(X, A)) (a : A) :
     cylinderSum j μ q (fun b ↦ if b = a then 1 else 0) = j (finiteProjection q μ a) := by
   simp [cylinderSum]
@@ -147,7 +159,7 @@ variable [CompactSpace X]
 private instance {Y : Type*} (φ : LocallyConstant X Y) : Fintype φ.discreteQuotient :=
   Fintype.ofFinite _
 
-/-- The extension of `μ` evaluated on a locally constant function, through the finite quotient
+/-- The extension of {lean}`μ` evaluated on a locally constant function, through the finite quotient
 attached to it. -/
 private def locallyConstantSum (φ : LocallyConstant X K) : K :=
   cylinderSum j μ φ.discreteQuotient.projContinuousMap φ.lift
@@ -157,7 +169,7 @@ private theorem locallyConstantSum_eq {A : Type*} [TopologicalSpace A] [Discrete
     locallyConstantSum j μ φ = cylinderSum j μ q g :=
   cylinderSum_eq_of_comp_eq j μ _ _ _ _ fun x ↦ by simpa using (h x).symm
 
-/-- The extension of `μ` on locally constant functions, as a `K`-linear map. -/
+/-- The extension of {lean}`μ` on locally constant functions, as a {lean}`K`-linear map. -/
 private def locallyConstantIntegral : LocallyConstant X K →ₗ[K] K where
   toFun := locallyConstantSum j μ
   map_add' φ ψ := by
@@ -199,7 +211,7 @@ private theorem norm_locallyConstantIntegral_le (hj : ∀ a, ‖j a‖ ≤ B)
 
 variable [T2Space X] [TotallyDisconnectedSpace X] [CompleteSpace K]
 
-/-- The extension of `μ` as a continuous linear functional on `C(X, K)`. -/
+/-- The extension of {lean}`μ` as a continuous linear functional on $`C(X, K)`. -/
 private def extendCoefficientsCLM (hj : ∀ a, ‖j a‖ ≤ B) : C(X, K) →L[K] K :=
   (locallyConstantIntegral j μ).extendOfBound (LocallyConstant.toContinuousMapLinearMap K)
     B (norm_locallyConstantIntegral_le j μ hj)
@@ -235,13 +247,14 @@ private theorem finiteProjection_extendCoefficientsCLM (hj : ∀ a, ‖j a‖ �
   rw [finiteProjection_apply, coe_symm_toCLMEquiv, hfib, extendCoefficientsCLM_apply_comp j μ hj,
     cylinderSum_ite, Finsupp.mapRange_apply]
 
-/-- **Extension of coefficients along a bounded homomorphism.** If `j : O →+* K` is uniformly
-bounded and `K` is a complete ultrametric normed commutative ring, then `extendCoefficients j hj μ`
-is the `K`-valued measure on the profinite space `X` whose coefficient on each fibre of a
-continuous map to a finite discrete space is the image under `j` of the coefficient of `μ`
-(`finiteProjection_extendCoefficients`). When `j` is continuous it is the unique `K`-valued measure
-with `ι_j(μ)(j ∘ f) = j(μ(f))` for all `f ∈ C(X, O)` (`extendCoefficients_apply_comp`,
-`eq_extendCoefficients_of_apply_comp`). -/
+/-- *Extension of coefficients along a bounded homomorphism.* If {lean}`j : O →+* K` is uniformly
+bounded and {lean}`K` is a complete ultrametric normed commutative ring, then
+$`\operatorname{extendCoefficients}(j, hj, \mu)` is the {lean}`K`-valued measure on the profinite
+space {lean}`X` whose coefficient on each fibre of a continuous map to a finite discrete space is
+the image under {lean}`j` of the coefficient of $`\mu`
+({forward}`finiteProjection_extendCoefficients`). When {lean}`j` is continuous it is the unique
+{lean}`K`-valued measure with $`\iota_j(\mu)(j \circ f) = j(\mu(f))` for all $`f \in C(X, O)`
+({forward}`extendCoefficients_apply_comp`, {forward}`eq_extendCoefficients_of_apply_comp`). -/
 def extendCoefficients (hj : ∀ a, ‖j a‖ ≤ B) : D(X, O) →+ D(X, K) where
   toFun μ := toCLMEquiv.symm (extendCoefficientsCLM j μ hj)
   map_zero' := finiteProjection_ext _ _ fun q ↦ by
@@ -258,8 +271,8 @@ private theorem toCLMEquiv_extendCoefficients :
     toCLMEquiv (extendCoefficients j hj μ) = extendCoefficientsCLM j μ hj :=
   toCLMEquiv.apply_symm_apply _
 
-/-- The finite projections of `extendCoefficients j hj μ` are those of `μ`, with `j` applied to
-the coefficients. -/
+/-- The finite projections of {lean}`extendCoefficients j hj μ` are those of {lean}`μ`, with
+{lean}`j` applied to the coefficients. -/
 @[simp]
 theorem finiteProjection_extendCoefficients {A : Type*} [TopologicalSpace A] [DiscreteTopology A]
     [Finite A] (q : C(X, A)) :
@@ -267,7 +280,7 @@ theorem finiteProjection_extendCoefficients {A : Type*} [TopologicalSpace A] [Di
       (finiteProjection q μ).mapRange j (map_zero j) :=
   finiteProjection_extendCoefficientsCLM j μ hj q
 
-/-- The coefficient extension depends only on `j`. A choice of uniform bound gives the same
+/-- The coefficient extension depends only on {lean}`j`. A choice of uniform bound gives the same
 additive map for every valid bound. -/
 theorem extendCoefficients_eq_of_bound {B' : ℝ} (hj' : ∀ a, ‖j a‖ ≤ B') :
     extendCoefficients (X := X) j hj = extendCoefficients j hj' := by
@@ -280,8 +293,8 @@ theorem extendCoefficients_eq_of_bound {B' : ℝ} (hj' : ∀ a, ‖j a‖ ≤ B'
     (norm_locallyConstantIntegral_le j μ hj) (norm_locallyConstantIntegral_le j μ hj')
 
 /-- Integrating a function that factors through a finite discrete quotient against
-`extendCoefficients j hj μ` is the finite sum of its values against the coefficients of `μ`
-transported by `j`. -/
+{lean}`extendCoefficients j hj μ` is the finite sum of its values against the coefficients of
+{lean}`μ` transported by {lean}`j`. -/
 theorem extendCoefficients_apply_comp_eq_sum {A : Type*} [TopologicalSpace A]
     [DiscreteTopology A] [Fintype A] (q : C(X, A)) (g : A → K) :
     extendCoefficients j hj μ ((equivFnOfDiscrete.symm g).comp q) =
@@ -317,7 +330,7 @@ theorem extendCoefficients_apply_locallyConstant
     apply_comp_eq_sum_finiteProjection, map_sum]
   simp
 
-/-- Extension of coefficients is semilinear along `j`. -/
+/-- Extension of coefficients is semilinear along {lean}`j`. -/
 @[simp]
 theorem extendCoefficients_smul (a : O) :
     extendCoefficients j hj (a • μ) = j a • extendCoefficients j hj μ :=
@@ -341,8 +354,8 @@ theorem extendCoefficients_map {Y : Type*} [TopologicalSpace Y] [CompactSpace Y]
   finiteProjection_ext _ _ fun q ↦ by
     simp
 
-/-- For continuous `j`, the extension of coefficients of `μ` integrates `j ∘ f` to `j (μ f)` for
-every `f ∈ C(X, O)`. -/
+/-- For continuous {lean}`j`, the extension of coefficients of {lean}`μ` integrates $`j \circ f` to
+{lean}`j (μ f)` for every $`f \in C(X, O)`. -/
 @[simp↓]
 theorem extendCoefficients_apply_comp (hjc : Continuous j) (f : C(X, O)) :
     extendCoefficients j hj μ ((⟨j, hjc⟩ : C(O, K)).comp f) = j (μ f) := by
@@ -358,8 +371,8 @@ theorem extendCoefficients_apply_comp (hjc : Continuous j) (f : C(X, O)) :
   simpa only [Function.comp_apply, hjφ] using
     extendCoefficients_apply_locallyConstant j μ hj φ
 
-/-- A `K`-valued measure taking the value `j (μ f)` on every test function `j ∘ f` is the extension
-of coefficients of `μ`. -/
+/-- A {lean}`K`-valued measure taking the value $`j(\mu(f))` on every test function $`j \circ f` is
+the extension of coefficients of {lean}`μ`. -/
 theorem eq_extendCoefficients_of_apply_comp (hjc : Continuous j) {ν : D(X, K)}
     (hν : ∀ f : C(X, O), ν ((⟨j, hjc⟩ : C(O, K)).comp f) = j (μ f)) :
     ν = extendCoefficients j hj μ :=
@@ -372,7 +385,7 @@ theorem eq_extendCoefficients_of_apply_comp (hjc : Continuous j) {ν : D(X, K)}
     classical
     by_cases hx : q x = a <;> simp [fiberIndicator_apply, hx]
 
-/-- Extension of coefficients along an injective `j` is injective. -/
+/-- Extension of coefficients along an injective {lean}`j` is injective. -/
 theorem extendCoefficients_injective [T2Space O] (hinj : Function.Injective j) :
     Function.Injective (extendCoefficients (X := X) j hj) := fun μ ν h ↦
   finiteProjection_ext _ _ fun q ↦ by
@@ -393,7 +406,7 @@ theorem mem_range_extendCoefficients_iff_apply_comp_mem_range (hje : Topology.Is
     obtain ⟨μ, hμ⟩ := exists_apply_comp_eq_of_apply_comp_mem_range j hje ν hν
     exact ⟨μ, (eq_extendCoefficients_of_apply_comp j μ hj hje.continuous hμ).symm⟩
 
-/-- Extension of coefficients is surjective when `j` is a surjective topological embedding. -/
+/-- Extension of coefficients is surjective when {lean}`j` is a surjective topological embedding. -/
 theorem extendCoefficients_surjective (hje : Topology.IsEmbedding j)
     (hsurj : Function.Surjective j) : Function.Surjective (extendCoefficients (X := X) j hj) := by
   intro ν
@@ -409,7 +422,7 @@ theorem extendCoefficients_id (ν : D(X, K)) (h : ∀ a : K, ‖a‖ ≤ B) :
   simp
 
 /-- Extending coefficients successively agrees with extending along the composite with the bound
-inherited from the second map. Use `extendCoefficients_eq_of_bound` to change that bound.
+inherited from the second map. Use {name}`extendCoefficients_eq_of_bound` to change that bound.
 The identity rule takes precedence when the second map is the identity. Evaluation rules on
 transported tests run before composition so they can still act on the intermediate measure. -/
 @[simp low]
@@ -444,9 +457,9 @@ theorem norm_toCLMEquiv_extendCoefficients_le {B : ℝ} (hj : ∀ a, ‖j a‖ �
 variable (hj : ∀ a, ‖j a‖ ≤ 1)
 variable {j}
 
-/-- **The dual unit ball.** If `j` is a topological embedding onto the closed unit ball of `K`,
-the extensions of coefficients of `O`-valued measures are exactly the `K`-valued measures of
-operator norm at most `1`. -/
+/-- *The dual unit ball.* If {lean}`j` is a topological embedding onto the closed unit ball of
+{lean}`K`, the extensions of coefficients of {lean}`O`-valued measures are exactly the
+{lean}`K`-valued measures of operator norm at most $`1`. -/
 theorem mem_range_extendCoefficients_iff (hje : Topology.IsEmbedding j)
     (hjr : Metric.closedBall 0 1 ⊆ Set.range j) {ν : D(X, K)} :
     ν ∈ (extendCoefficients j hj).range ↔ ‖toCLMEquiv ν‖ ≤ 1 := by

@@ -8,17 +8,20 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Finite
 
+set_option doc.verso true
+
 /-!
 # The algebraic tensor map to the multiplicative p-adic completion
 
-The canonical map from `Lˣ` to `A(L) = lim_m Lˣ/(Lˣ)^(p^m)` extends uniquely by
-`ℤ_p`-linearity to `ℤ_p ⊗[ℤ] Additive Lˣ`. On a pure tensor `a ⊗ u` its coordinate
-at level `m` is the power class of `u ^ a.appr m`.
+The canonical map from $`L^x` to $`A(L) = \lim_m L^x/(L^x)^{p^m}` extends uniquely by
+$`\mathbb{Z}_p`-linearity to $`\mathbb{Z}_p \otimes_{\mathbb{Z}} \operatorname{Additive}(L^x)`. On a
+pure tensor $`a \otimes u` its coordinate at level $`m` is the power class of
+$`u^{\operatorname{appr}(a, m)}`, with {name}`PadicInt.appr`.
 
-If the subgroup of `p`-th powers has finite index in `Lˣ`, the extended map is
-surjective: the classes of units span the completion over `ℤ_p`. In particular this
-applies to every nonarchimedean local field in which `p` is nonzero, including when
-the residue characteristic differs from `p`.
+If the subgroup of $`p`-th powers has finite index in $`L^x`, the extended map is
+surjective: the classes of units span the completion over $`\mathbb{Z}_p`. In particular this
+applies to every nonarchimedean local field in which $`p` is nonzero, including when
+the residue characteristic differs from $`p`.
 
 Surjectivity concerns this algebraic tensor map; it does not identify its source
 with the completion or assert injectivity. The distinction matters when expressing
@@ -26,7 +29,7 @@ local Kummer cohomology in terms of multiplicative groups.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
   arXiv:2309.15692v2, §10.5, (10.8).
 -/
 
@@ -44,8 +47,8 @@ section CommMonoid
 
 variable [CommMonoid L]
 
-/-- The canonical `ℤ_p`-linear map from the algebraic tensor product of `Lˣ` with
-`ℤ_p` to its multiplicative `p`-adic completion. -/
+/-- The canonical $`\mathbb{Z}_p`-linear map from the algebraic tensor product of $`L^x` with
+$`\mathbb{Z}_p` to its multiplicative {lean}`p`-adic completion. -/
 def padicCompletionUnitsOfTensorProduct :
     ℤ_[p] ⊗[ℤ] Additive Lˣ →ₗ[ℤ_[p]] Additive ↑(padicCompletionUnits p L) :=
   ((padicCompletionUnitsOf p L).toAdditive.toIntLinearMap).liftBaseChange ℤ_[p]
@@ -70,8 +73,8 @@ section Field
 
 variable [Field L]
 
-/-- If `p`-th powers have finite index, the algebraic tensor map onto the
-multiplicative `p`-adic completion is surjective. -/
+/-- If {lean}`p`-th powers have finite index, the algebraic tensor map onto the
+multiplicative {lean}`p`-adic completion is surjective. -/
 theorem padicCompletionUnitsOfTensorProduct_surjective_of_finiteIndex
     [(powMonoidHom p : Lˣ →* Lˣ).range.FiniteIndex] :
     Function.Surjective (padicCompletionUnitsOfTensorProduct p L) := by
@@ -80,8 +83,8 @@ theorem padicCompletionUnitsOfTensorProduct_surjective_of_finiteIndex
   rintro _ ⟨u, rfl⟩
   exact ⟨1 ⊗ₜ Additive.ofMul u, by simp⟩
 
-/-- For a nonarchimedean local field in which `p` is nonzero, the canonical
-algebraic tensor map to the multiplicative `p`-adic completion is surjective. -/
+/-- For a nonarchimedean local field in which {lean}`p` is nonzero, the canonical
+algebraic tensor map to the multiplicative {lean}`p`-adic completion is surjective. -/
 theorem padicCompletionUnitsOfTensorProduct_surjective
     [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
     (hpL : (p : L) ≠ 0) :
@@ -99,7 +102,7 @@ open TauCeti
 
 variable {p : ℕ} [Fact p.Prime] {L : Type*} [CommMonoid L]
 
-/-- When `p` is invertible in the source ring, its entire algebraic tensor
+/-- When {lean}`p` is invertible in the source ring, its entire algebraic tensor
 image is killed by multiplicative p-adic completion. -/
 @[simp]
 theorem padicCompletionUnitsOfTensorProduct_lTensor_eq_zero_of_isUnit

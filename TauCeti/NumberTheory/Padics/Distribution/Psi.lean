@@ -10,63 +10,74 @@ public import TauCeti.NumberTheory.Padics.Distribution.Residue
 public import TauCeti.NumberTheory.Padics.Measure.PhiPsi
 import TauCeti.Data.ZMod.MulCastHom
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The operator `ψ` on locally analytic distributions on `ℤ_p`
+# The operator $`\psi` on locally analytic distributions on $`\mathbb{Z}_p`
 
-The operator `ψ` restricts a locally analytic distribution `μ` on `ℤ_p` to `pℤ_p` and transports
-it back along `p x ↦ x`:
+The operator $`\psi` restricts a locally analytic distribution $`\mu` on $`\mathbb{Z}_p` to
+$`p\mathbb{Z}_p` and transports it back along $`p x \mapsto x`:
 
-`(ψ μ)(f) = μ(x ↦ if p ∣ x then f (x / p) else 0)`.
+$`(\psi \mu)(f) = \mu(x \mapsto \text{if } p \mid x \text{ then } f(x / p) \text{ else } 0)`.
 
-It is the transpose of the operator on locally analytic functions sending `f` to the function
-`x ↦ f (x / p)` on `pℤ_p`, extended by zero to `ℤ_p`. On the analytic stages this operator is a
-relabelling of coefficients: the disc `a + pʰℤ_p` of level `h` is carried by `x ↦ p x` onto the
-disc of the class `p a` of level `h + 1`, with the same disc coordinate, since
-`p (a.val + pʰ w) = p a.val + p ^ (h + 1) w`. So the coefficient vector of the new function is
-`c(p a, n) = c(a, n)` on the discs of the classes divisible by `p`, and zero on the others
-(`TauCeti.AnalyticStage.compDivP`). It does not increase norms, and it commutes with
-re-expansion, so it induces `TauCeti.LocallyAnalytic.compDivP` on the locally analytic functions.
+It is the transpose of the operator on locally analytic functions sending $`f` to the function
+$`x \mapsto f (x / p)` on $`p\mathbb{Z}_p`, extended by zero to $`\mathbb{Z}_p`. On the analytic
+stages this operator is a relabelling of coefficients: the disc $`a + p^h\mathbb{Z}_p` of level $`h`
+is carried by $`x \mapsto p x` onto the disc of the class $`p a` of level $`h + 1`, with the same
+disc coordinate, since $`p(\operatorname{val}(a) + p^h w) = p \operatorname{val}(a) + p^{h + 1} w`.
+So the coefficient vector of the new function is $`c(p a, n) = c(a, n)` on the discs of the classes
+divisible by $`p`, and zero on the others ({forward}`TauCeti.AnalyticStage.compDivP`). It does not
+increase norms, and it commutes with re-expansion, so it induces
+{forward}`TauCeti.LocallyAnalytic.compDivP` on the locally analytic functions.
 
-With the Frobenius operator `φ = p_*` of `TauCeti.NumberTheory.Padics.Distribution.Dilation`,
-`ψ` gives the Cartier decomposition of distributions: `ψ φ = 1`, `φ ψ` is the restriction to
-`pℤ_p`, and `1 - φ ψ` is the restriction to `ℤ_pˣ`, the sum of the restrictions to the nonzero
-residue classes modulo `p`. Thus `ψ μ = 0` exactly when `μ` is supported on `ℤ_pˣ`. On Amice
-transforms, `A_{ψ μ}((1 + T) ^ p - 1)` is the Amice transform of the restriction of `μ` to
-`pℤ_p`. These identities are proved on coefficient vectors, so no torsion-freeness of the
-coefficients is needed. On the distribution of a measure, `ψ` is the operator
-`AbstractMeasure.psiMeasure` of `TauCeti.NumberTheory.Padics.Measure.PhiPsi`.
+With the Frobenius operator $`\varphi = p_*` of
+{module}`TauCeti.NumberTheory.Padics.Distribution.Dilation`, $`\psi` gives the Cartier decomposition
+of distributions: $`\psi \varphi = 1`, $`\varphi \psi` is the restriction to $`p\mathbb{Z}_p`, and
+$`1 - \varphi \psi` is the restriction to $`\mathbb{Z}_p^x`, the sum of the restrictions to the
+nonzero residue classes modulo $`p`. Thus $`\psi \mu = 0` exactly when $`\mu` is supported on
+$`\mathbb{Z}_p^x`. On Amice transforms, $`A_{\psi \mu}((1 + T)^p - 1)` is the Amice transform of the
+restriction of $`\mu` to $`p\mathbb{Z}_p`. These identities are proved on coefficient vectors, so no
+torsion-freeness of the coefficients is needed. On the distribution of a measure, $`\psi` is the
+operator {name}`AbstractMeasure.psiMeasure` of {module}`TauCeti.NumberTheory.Padics.Measure.PhiPsi`.
 
 ## Main definitions
 
-* `TauCeti.AnalyticStage.compDivP S`: the operator `LA_h(E) →L[S] LA_{h+1}(E)` sending `f` to
-  `x ↦ f (x / p)` on `pℤ_p`, extended by zero.
-* `TauCeti.LocallyAnalytic.compDivP S`: the same operator on locally analytic functions.
-* `TauCeti.LocallyAnalyticDistribution.psi p K`: the operator `ψ` on locally analytic
-  distributions.
+* {forward}`TauCeti.AnalyticStage.compDivP` $`S`: the operator a continuous $`S`-linear map from
+  $`LA_h(E)` to $`LA_{h+1}(E)` sending $`f` to $`x \mapsto f (x / p)` on $`p\mathbb{Z}_p`, extended
+  by zero.
+* {forward}`TauCeti.LocallyAnalytic.compDivP` $`S`: the same operator on locally analytic functions.
+* {forward}`TauCeti.LocallyAnalyticDistribution.psi` $`p` $`K`: the operator $`\psi` on locally
+  analytic distributions.
 
 ## Main results
 
-* `TauCeti.LocallyAnalytic.eval_compDivP_mul`, `TauCeti.LocallyAnalytic.eval_compDivP_of_not_dvd`:
-  the values of `compDivP f` at `p x` and off `pℤ_p`.
-* `TauCeti.LocallyAnalytic.compMulLeft_compDivP`,
-  `TauCeti.LocallyAnalytic.compDivP_compMulLeft`: composing with `x ↦ p x` in either order.
-* `TauCeti.LocallyAnalyticDistribution.stageSeminorm_psi_le`: `ψ` bounds the stage seminorm of
-  level `h` by the stage seminorm of level `h + 1`.
-* `TauCeti.LocallyAnalyticDistribution.psi_phi`: `ψ φ = 1`.
-* `TauCeti.LocallyAnalyticDistribution.phi_psi`: `φ ψ` is the restriction to `pℤ_p`.
-* `TauCeti.LocallyAnalyticDistribution.sub_phi_psi`: `μ - φ ψ μ` is the restriction of `μ` to
-  `ℤ_pˣ`.
-* `TauCeti.LocallyAnalyticDistribution.psi_eq_zero_iff`: `ψ μ = 0` exactly when the restriction
-  of `μ` to `pℤ_p` vanishes.
-* `TauCeti.LocallyAnalyticDistribution.subst_amiceTransform_psi`: the Amice transform of `ψ μ`
-  composed with `(1 + T) ^ p - 1` is the Amice transform of the restriction of `μ` to `pℤ_p`.
-* `TauCeti.LocallyAnalyticDistribution.psi_ofMeasure`: compatibility with `ψ` on measures.
+* {forward}`TauCeti.LocallyAnalytic.eval_compDivP_mul`,
+  {forward}`TauCeti.LocallyAnalytic.eval_compDivP_of_not_dvd`: the values of
+  $`\operatorname{compDivP}(f)` at $`p x` and off $`p\mathbb{Z}_p`.
+* {forward}`TauCeti.LocallyAnalytic.compMulLeft_compDivP`,
+  {forward}`TauCeti.LocallyAnalytic.compDivP_compMulLeft`: composing with $`x \mapsto p x` in either
+  order.
+* {forward}`TauCeti.LocallyAnalyticDistribution.stageSeminorm_psi_le`: $`\psi` bounds the stage
+  seminorm of level $`h` by the stage seminorm of level $`h + 1`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.psi_phi`: $`\psi \varphi = 1`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.phi_psi`: $`\varphi \psi` is the restriction to
+  $`p\mathbb{Z}_p`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.sub_phi_psi`: $`\mu - \varphi \psi \mu` is the
+  restriction of $`\mu` to $`\mathbb{Z}_p^x`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.psi_eq_zero_iff`: $`\psi \mu = 0` exactly when the
+  restriction of $`\mu` to $`p\mathbb{Z}_p` vanishes.
+* {forward}`TauCeti.LocallyAnalyticDistribution.subst_amiceTransform_psi`: the Amice transform of
+  $`\psi \mu` composed with $`(1 + T)^p - 1` is the Amice transform of the restriction of $`\mu` to
+  $`p\mathbb{Z}_p`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.psi_ofMeasure`: compatibility with $`\psi` on
+  measures.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §II.4.5.
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.5.5.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §II.4.5.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.5.5.
 -/
 
 public section
@@ -87,39 +98,41 @@ variable {h : ℕ} {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoun
   [IsUltrametricDist E] [CompleteSpace E]
   (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- The coefficient vector of `x ↦ f (x / p)` on `pℤ_p`, extended by zero, for `f` analytic on the
-discs of level `h`. The map `x ↦ p x` carries the disc of `a` of level `h` onto the disc of the
-class `b` of level `h + 1` with `b.val = p a.val`, with the same disc coordinate, so the
-coefficients on the disc of `b` are those of `f` on the disc of `a`; on the discs of the classes not
-divisible by `p` they are zero. -/
+/-- The coefficient vector of $`x \mapsto f (x / p)` on $`p\mathbb{Z}_p`, extended by zero, for $`f`
+analytic on the discs of level {lean}`h`. The map $`x \mapsto p x` carries the disc of $`a` of level
+{lean}`h` onto the disc of the class $`b` of level $`h + 1` with
+$`\operatorname{val}(b) = p \operatorname{val}(a)`, with the same disc coordinate, so the
+coefficients on the disc of $`b` are those of $`f` on the disc of $`a`; on the discs of the classes
+not divisible by {lean}`p` they are zero. -/
 noncomputable def compDivP : AnalyticStage p h E →L[S] AnalyticStage p (h + 1) E :=
   indicatorCLM S (Prod.fst ⁻¹' {b : ZMod (p ^ (h + 1)) | p ∣ b.val}) ∘L
     reexpandMap S (fun b ↦ ((b.val / p : ℕ) : ZMod (p ^ h))) (fun _ ↦ 0) fun _ ↦ 1
 
-/-- The coefficients of `compDivP S c` on the disc of `b` are those of `c` on the disc of the class
-of `b.val / p` when `p` divides `b.val`, and zero otherwise. -/
+/-- The coefficients of {lean}`compDivP S c` on the disc of {lean}`b` are those of {lean}`c` on the
+disc of the class of {lean}`b.val / p` when {lean}`p` divides {lean}`b.val`, and zero otherwise. -/
 theorem compDivP_apply (c : AnalyticStage p h E) (b : ZMod (p ^ (h + 1))) (j : ℕ) :
     compDivP S c (b, j) = if p ∣ b.val then c (((b.val / p : ℕ) : ZMod (p ^ h)), j) else 0 := by
   by_cases hb : p ∣ b.val <;> simp [compDivP, coe_indicatorCLM, hb]
 
-/-- On the disc of the class `p a`, the coefficients of `compDivP S c` are those of `c` on the disc
-of `a`. -/
+/-- On the disc of the class $`p a`, the coefficients of {lean}`compDivP S c` are those of {lean}`c`
+on the disc of {lean}`a`. -/
 theorem compDivP_apply_natCast_mul_val (c : AnalyticStage p h E) (a : ZMod (p ^ h)) (j : ℕ) :
     compDivP S c (((p * a.val : ℕ) : ZMod (p ^ (h + 1))), j) = c (a, j) := by
   rw [compDivP_apply, ZMod.val_natCast_mul_val (pow_succ p h), ite_eq_left (dvd_mul_right p _),
     Nat.mul_div_cancel_left _ hp.out.pos, ZMod.natCast_zmod_val]
 
-/-- `compDivP` does not increase norms. -/
+/-- {name}`compDivP` does not increase norms. -/
 theorem norm_compDivP_le (c : AnalyticStage p h E) : ‖compDivP S c‖ ≤ ‖c‖ :=
   (norm_indicatorCLM_apply_le _ _).trans (norm_reexpandMap_le S _ _ _ c)
 
-/-- `compDivP` has operator norm at most `1`. -/
+/-- {name}`compDivP` has operator norm at most $`1`. -/
 theorem opNorm_compDivP_le_one {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E]
     [SMulCommClass ℤ_[p] 𝕜 E] : ‖compDivP (p := p) (h := h) (E := E) 𝕜‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun c ↦ by
     simpa using norm_compDivP_le 𝕜 c
 
-/-- `compDivP S c` takes the value `f x` at `p x`, where `f` is the function of `c`. -/
+/-- {lean}`compDivP S c` takes the value $`f(x)` at $`p x`, where $`f` is the function of {lean}`c`.
+-/
 @[simp]
 theorem eval_compDivP_mul (c : AnalyticStage p h E) (x : ℤ_[p]) :
     eval S (compDivP S c) ((p : ℤ_[p]) * x) = eval S c x := by
@@ -132,7 +145,7 @@ theorem eval_compDivP_mul (c : AnalyticStage p h E) (x : ℤ_[p]) :
   rw [PadicInt.discHomeomorph_apply, hx, eval_natCast_val_add_mul, eval_natCast_val_add_mul]
   simp only [compDivP_apply_natCast_mul_val]
 
-/-- `compDivP S c` vanishes off `pℤ_p`. -/
+/-- {lean}`compDivP S c` vanishes off $`p\mathbb{Z}_p`. -/
 theorem eval_compDivP_of_not_dvd (c : AnalyticStage p h E) {x : ℤ_[p]}
     (hx : ¬(p : ℤ_[p]) ∣ x) : eval S (compDivP S c) x = 0 := by
   obtain ⟨⟨b, w⟩, rfl⟩ := (PadicInt.discHomeomorph p (h + 1)).surjective x
@@ -142,7 +155,7 @@ theorem eval_compDivP_of_not_dvd (c : AnalyticStage p h E) {x : ℤ_[p]}
   rw [eval_natCast_val_add_mul]
   simp [compDivP_apply, hb]
 
-/-- `compDivP` commutes with re-expansion to the discs of the next level. -/
+/-- {name}`compDivP` commutes with re-expansion to the discs of the next level. -/
 theorem transition_compDivP (c : AnalyticStage p h E) :
     transition S (compDivP S c) = compDivP S (transition S c) := by
   ext ⟨b, j⟩
@@ -169,7 +182,7 @@ theorem transition_compDivP (c : AnalyticStage p h E) :
   · simp only [hpv, ↓reduceIte]
     exact reexpand_zero _ _ j
 
-/-- `compDivP` commutes with re-expansion between any two levels. -/
+/-- {name}`compDivP` commutes with re-expansion between any two levels. -/
 theorem transitionLE_compDivP {k : ℕ} (hhk : h ≤ k) (c : AnalyticStage p h E) :
     transitionLE S (Nat.succ_le_succ hhk) (compDivP S c) = compDivP S (transitionLE S hhk c) := by
   induction k, hhk using Nat.le_induction with
@@ -177,7 +190,8 @@ theorem transitionLE_compDivP {k : ℕ} (hhk : h ≤ k) (c : AnalyticStage p h E
   | succ k hhk ih =>
     rw [← transition_transitionLE S hhk, ← transition_compDivP, ← ih, transition_transitionLE]
 
-/-- Composing `compDivP S c` with `x ↦ p x` recovers `c`, re-expanded to the next level. -/
+/-- Composing {lean}`compDivP S c` with $`x \mapsto p x` recovers {lean}`c`, re-expanded to the next
+level. -/
 theorem compMulLeft_compDivP (c : AnalyticStage p h E) :
     compMulLeft S (p : ℤ_[p]) (compDivP S c) = transition S c := by
   ext ⟨b, j⟩
@@ -195,8 +209,8 @@ theorem compMulLeft_compDivP (c : AnalyticStage p h E) :
   rw [compMulLeft_apply, hy, transition_apply]
   simp only [compDivP_apply_natCast_mul_val]
 
-/-- On a stage of level `h ≥ 1`, composing with `x ↦ p x` and then applying `compDivP` projects
-onto the discs in `pℤ_p` and re-expands to the next level. -/
+/-- On a stage of level $`h \ge 1`, composing with $`x \mapsto p x` and then applying
+{name}`compDivP` projects onto the discs in $`p\mathbb{Z}_p` and re-expands to the next level. -/
 private theorem compDivP_compMulLeft (hh : 1 ≤ h) (c : AnalyticStage p h E) :
     compDivP S (compMulLeft S (p : ℤ_[p]) c) =
       transition S
@@ -245,8 +259,9 @@ variable {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul �
   [IsUltrametricDist E] [CompleteSpace E]
   (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- The operator sending a locally analytic function `f` to `x ↦ f (x / p)` on `pℤ_p`, extended by
-zero to `ℤ_p`, induced by `AnalyticStage.compDivP` on each stage. -/
+/-- The operator sending a locally analytic function $`f` to $`x \mapsto f (x / p)` on
+$`p\mathbb{Z}_p`, extended by zero to $`\mathbb{Z}_p`, induced by {name}`AnalyticStage.compDivP` on
+each stage. -/
 noncomputable def compDivP : LocallyAnalytic p S E →ₗ[S] LocallyAnalytic p S E :=
   Module.DirectLimit.lift S ℕ _ _
     (fun h ↦ ofStage S (h + 1) ∘ₗ (AnalyticStage.compDivP S).toLinearMap)
@@ -254,26 +269,26 @@ noncomputable def compDivP : LocallyAnalytic p S E →ₗ[S] LocallyAnalytic p S
       simp only [LinearMap.coe_comp, ContinuousLinearMap.coe_coe, Function.comp_apply]
       rw [← transitionLE_compDivP S hhk, ofStage_transitionLE]
 
-/-- `compDivP` is computed on any stage, raising the level by one. -/
+/-- {name}`compDivP` is computed on any stage, raising the level by one. -/
 @[simp]
 theorem compDivP_ofStage (h : ℕ) (c : AnalyticStage p h E) :
     compDivP S (ofStage S h c) = ofStage S (h + 1) (AnalyticStage.compDivP S c) :=
   lift_ofStage S _ _ h c
 
-/-- `compDivP f` takes the value `f x` at `p x`. -/
+/-- $`\operatorname{compDivP}(f)` takes the value $`f(x)` at $`p x`. -/
 @[simp]
 theorem eval_compDivP_mul (f : LocallyAnalytic p S E) (x : ℤ_[p]) :
     eval S (compDivP S f) ((p : ℤ_[p]) * x) = eval S f x := by
   obtain ⟨h, c, rfl⟩ := exists_ofStage S f
   rw [compDivP_ofStage, eval_ofStage, eval_ofStage, AnalyticStage.eval_compDivP_mul]
 
-/-- `compDivP f` vanishes off `pℤ_p`. -/
+/-- $`\operatorname{compDivP}(f)` vanishes off $`p\mathbb{Z}_p`. -/
 theorem eval_compDivP_of_not_dvd (f : LocallyAnalytic p S E) {x : ℤ_[p]}
     (hx : ¬(p : ℤ_[p]) ∣ x) : eval S (compDivP S f) x = 0 := by
   obtain ⟨h, c, rfl⟩ := exists_ofStage S f
   rw [compDivP_ofStage, eval_ofStage, AnalyticStage.eval_compDivP_of_not_dvd S c hx]
 
-/-- Composing `compDivP f` with `x ↦ p x` recovers `f`. -/
+/-- Composing $`\operatorname{compDivP}(f)` with $`x \mapsto p x` recovers {lean}`f`. -/
 @[simp]
 theorem compMulLeft_compDivP (f : LocallyAnalytic p S E) :
     compMulLeft S (p : ℤ_[p]) (compDivP S f) = f := by
@@ -281,7 +296,8 @@ theorem compMulLeft_compDivP (f : LocallyAnalytic p S E) :
   rw [compDivP_ofStage, compMulLeft_ofStage, AnalyticStage.compMulLeft_compDivP,
     ofStage_transition]
 
-/-- Applying `compDivP` to `x ↦ f (p x)` gives the restriction of `f` to `pℤ_p`. -/
+/-- Applying {name}`compDivP` to $`x \mapsto f(p x)` gives the restriction of {lean}`f` to
+$`p\mathbb{Z}_p`. -/
 @[simp]
 theorem compDivP_compMulLeft (f : LocallyAnalytic p S E) :
     compDivP S (compMulLeft S (p : ℤ_[p]) f) = restrictResidue S 1 0 f := by
@@ -289,7 +305,8 @@ theorem compDivP_compMulLeft (f : LocallyAnalytic p S E) :
   rw [compMulLeft_ofStage, compDivP_ofStage, AnalyticStage.compDivP_compMulLeft S hh,
     ofStage_transition, restrictResidue_ofStage_of_le S 1 0 hh]
 
-/-- `compDivP f` is supported on `pℤ_p`: restricting it to `pℤ_p` does not change it. -/
+/-- $`\operatorname{compDivP}(f)` is supported on $`p\mathbb{Z}_p`: restricting it to
+$`p\mathbb{Z}_p` does not change it. -/
 @[simp]
 theorem restrictResidue_compDivP (f : LocallyAnalytic p S E) :
     restrictResidue S 1 0 (compDivP S f) = compDivP S f := by
@@ -297,7 +314,7 @@ theorem restrictResidue_compDivP (f : LocallyAnalytic p S E) :
 
 end LocallyAnalytic
 
-/-! ### The operator `ψ` on distributions -/
+/-! ### The operator $`\psi` on distributions -/
 
 namespace LocallyAnalyticDistribution
 
@@ -307,81 +324,83 @@ variable {K : Type*} [NontriviallyNormedField K] [Algebra ℤ_[p] K]
   [IsBoundedSMul ℤ_[p] K] [IsUltrametricDist K] [CompleteSpace K]
 
 variable (p K) in
-/-- The operator `ψ` on locally analytic distributions on `ℤ_p`: restriction to `pℤ_p` followed by
-transport along `p x ↦ x`, so that `(ψ μ)(f) = μ(x ↦ if p ∣ x then f (x / p) else 0)`. -/
+/-- The operator $`\psi` on locally analytic distributions on $`\mathbb{Z}_p`: restriction to
+$`p\mathbb{Z}_p` followed by transport along $`p x \mapsto x`, so that
+$`(\psi \mu)(f) = \mu(x \mapsto \text{if } p \mid x \text{ then } f(x / p) \text{ else } 0)`. -/
 noncomputable def psi : LocallyAnalyticDistribution p K →ₗ[K] LocallyAnalyticDistribution p K :=
   dualMap (LocallyAnalytic.compDivP K) (k := fun h ↦ h + 1)
     (fun _ ↦ AnalyticStage.compDivP K) (compDivP_ofStage K)
 
-/-- The distribution `ψ μ` takes the value `μ(x ↦ if p ∣ x then f (x / p) else 0)` on `f`. -/
+/-- The distribution $`\psi \mu` takes the value
+$`\mu(x \mapsto \text{if } p \mid x \text{ then } f(x / p) \text{ else } 0)` on {lean}`f`. -/
 @[simp]
 theorem coe_psi_apply (μ : LocallyAnalyticDistribution p K) (f : LocallyAnalytic p K K) :
     (psi p K μ : Module.Dual K (LocallyAnalytic p K K)) f =
       (μ : Module.Dual K (LocallyAnalytic p K K)) (LocallyAnalytic.compDivP K f) :=
   coe_dualMap_apply μ f
 
-/-- The restriction of `ψ μ` to the stage of level `h` is the restriction of `μ` to the stage of
-level `h + 1` composed with `AnalyticStage.compDivP`. -/
+/-- The restriction of $`\psi \mu` to the stage of level {lean}`h` is the restriction of {lean}`μ`
+to the stage of level $`h + 1` composed with {name}`AnalyticStage.compDivP`. -/
 @[simp]
 theorem stage_psi (h : ℕ) (μ : LocallyAnalyticDistribution p K) :
     stage h (psi p K μ) = stage (h + 1) μ ∘L AnalyticStage.compDivP K :=
   stage_dualMap h μ
 
-/-- `ψ` bounds the stage seminorm of level `h` by the stage seminorm of level `h + 1`. -/
+/-- $`\psi` bounds the stage seminorm of level {lean}`h` by the stage seminorm of level $`h + 1`. -/
 theorem stageSeminorm_psi_le (h : ℕ) (μ : LocallyAnalyticDistribution p K) :
     stageSeminorm h (psi p K μ) ≤ stageSeminorm (h + 1) μ :=
   (stageSeminorm_dualMap_le h μ).trans
     (mul_le_of_le_one_left (apply_nonneg _ _) opNorm_compDivP_le_one)
 
-/-- `ψ` is a left inverse of `φ`. -/
+/-- $`\psi` is a left inverse of $`\varphi`. -/
 @[simp]
 theorem psi_phi (μ : LocallyAnalyticDistribution p K) : psi p K (phi p K μ) = μ :=
   Subtype.ext <| LinearMap.ext fun f ↦ by simp [phi_eq_mapMulLeft]
 
-/-- `φ ψ` is the restriction to `pℤ_p`. -/
+/-- $`\varphi \psi` is the restriction to $`p\mathbb{Z}_p`. -/
 @[simp]
 theorem phi_psi (μ : LocallyAnalyticDistribution p K) :
     phi p K (psi p K μ) = restrictResidue 1 0 μ :=
   Subtype.ext <| LinearMap.ext fun f ↦ by simp [phi_eq_mapMulLeft]
 
-/-- `ψ` only sees the restriction to `pℤ_p`. -/
+/-- $`\psi` only sees the restriction to $`p\mathbb{Z}_p`. -/
 @[simp]
 theorem psi_restrictResidue (μ : LocallyAnalyticDistribution p K) :
     psi p K (restrictResidue 1 0 μ) = psi p K μ := by
   rw [← phi_psi, psi_phi]
 
-/-- `φ` is injective. -/
+/-- $`\varphi` is injective. -/
 theorem phi_injective : Function.Injective (phi p K) :=
   Function.LeftInverse.injective psi_phi
 
-/-- `ψ` is surjective. -/
+/-- $`\psi` is surjective. -/
 theorem psi_surjective : Function.Surjective (psi p K) :=
   Function.LeftInverse.surjective psi_phi
 
-/-- `1 - φ ψ` is the restriction to `ℤ_pˣ`: `μ - φ ψ μ` is the sum of the restrictions of `μ` to
-the nonzero residue classes modulo `p`. -/
+/-- $`1 - \varphi \psi` is the restriction to $`\mathbb{Z}_p^x`: $`\mu - \varphi \psi \mu` is the
+sum of the restrictions of {lean}`μ` to the nonzero residue classes modulo {lean}`p`. -/
 theorem sub_phi_psi (μ : LocallyAnalyticDistribution p K) :
     μ - phi p K (psi p K μ) = ∑ a ∈ Finset.univ.erase 0, restrictResidue 1 a μ := by
   rw [phi_psi, sub_eq_iff_eq_add',
     Finset.add_sum_erase _ (fun a ↦ restrictResidue 1 a μ) (Finset.mem_univ 0),
     sum_restrictResidue]
 
-/-- `ψ μ` vanishes exactly when `μ` is supported on `ℤ_pˣ`, that is, when its restriction to
-`pℤ_p` vanishes. -/
+/-- $`\psi \mu` vanishes exactly when {lean}`μ` is supported on $`\mathbb{Z}_p^x`, that is, when its
+restriction to $`p\mathbb{Z}_p` vanishes. -/
 theorem psi_eq_zero_iff (μ : LocallyAnalyticDistribution p K) :
     psi p K μ = 0 ↔ restrictResidue 1 0 μ = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · rw [← phi_psi, h, map_zero]
   · rw [← psi_restrictResidue, h, map_zero]
 
-/-- **The Amice transform of `ψ μ`.** Substituting `(1 + T) ^ p - 1` into the Amice transform of
-`ψ μ` gives the Amice transform of the restriction of `μ` to `pℤ_p`. -/
+/-- *The Amice transform of $`\psi \mu`.* Substituting $`(1 + T)^p - 1` into the Amice transform of
+$`\psi \mu` gives the Amice transform of the restriction of {lean}`μ` to $`p\mathbb{Z}_p`. -/
 theorem subst_amiceTransform_psi (μ : LocallyAnalyticDistribution p K) :
     (amiceTransform (psi p K μ)).subst ((1 + PowerSeries.X : PowerSeries K) ^ p - 1) =
       amiceTransform (restrictResidue 1 0 μ) := by
   rw [← amiceTransform_phi, phi_psi]
 
-/-- On the distribution of a measure, `ψ` is the operator `ψ` on measures. -/
+/-- On the distribution of a measure, $`\psi` is the operator $`\psi` on measures. -/
 @[simp]
 theorem psi_ofMeasure (μ : AbstractMeasure ℤ_[p] K K) :
     psi p K (ofMeasure μ) = ofMeasure (AbstractMeasure.psiMeasure μ) := by
@@ -394,12 +413,12 @@ theorem psi_ofMeasure (μ : AbstractMeasure ℤ_[p] K K) :
     simp [AbstractMeasure.pMultiplesIndicator_eq_one (dvd_mul_right (p : ℤ_[p]) y)]
   · simp [eval_compDivP_of_not_dvd K f hx, AbstractMeasure.pMultiplesIndicator_eq_zero hx]
 
-/-- `ψ` sends the point mass at `p x` to the point mass at `x`. -/
+/-- $`\psi` sends the point mass at $`p x` to the point mass at {lean}`x`. -/
 @[simp]
 theorem psi_dirac_mul (x : ℤ_[p]) : psi p K (dirac ((p : ℤ_[p]) * x)) = dirac x := by
   rw [← ofMeasure_dirac, psi_ofMeasure, AbstractMeasure.psiMeasure_dirac_mul, ofMeasure_dirac]
 
-/-- `ψ` kills the point mass at a unit of `ℤ_p`. -/
+/-- $`\psi` kills the point mass at a unit of $`\mathbb{Z}_p`. -/
 @[simp]
 theorem psi_dirac_of_not_dvd {x : ℤ_[p]} (hx : ¬(p : ℤ_[p]) ∣ x) : psi p K (dirac x) = 0 := by
   rw [← ofMeasure_dirac, psi_ofMeasure, AbstractMeasure.psiMeasure_dirac_of_not_dvd hx, map_zero]

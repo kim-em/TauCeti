@@ -8,22 +8,26 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.BaseChange
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.BaseChange
 public import TauCeti.NumberTheory.NumberField.Global.Places.ScalarExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization of quadratic forms over number fields
 
 This file defines scalar extension of a quadratic form from a number field to its canonical
 finite completions and to the real or complex field selected by an infinite place.  The
-definitions use `QuadraticForm.baseChange`; in particular, their underlying spaces are genuine
+definitions use {name}`QuadraticForm.baseChange`; in particular, their underlying spaces are genuine
 tensor products over the global field rather than independently chosen local spaces.
 
 The evaluation, nondegeneracy, isometry-transport, localization of diagonal forms, and
 algebraic-compatibility lemmas make the local forms usable without unfolding the localization
-definitions. They are the common input for local isotropy, representation, and invariant
-comparisons over number fields. The class of the localization of a regular form at a real place
-is the scalar extension of its class (`QuadraticForm.formClass_atRealPlace`).
-On square classes of global units the place maps are computed by the localized units
-`v.unitAtFinitePlace a` and `TauCeti.unitAtRealPlace w a`.
+definitions. They are the common input for local isotropy, representation, and invariant comparisons
+over number fields. The class of the localization of a regular form at a real place is the scalar
+extension of its class ({forward}`QuadraticForm.formClass_atRealPlace`). On square classes of global
+units the place maps are computed by the localized units
+{name}`IsDedekindDomain.HeightOneSpectrum.unitAtFinitePlace` of $`v` applied to $`a` and
+$`\operatorname{unitAtRealPlace}(w, a)`.
 
 -/
 
@@ -51,13 +55,13 @@ theorem unitAtFinitePlace_apply [NumberField K] (v : HeightOneSpectrum (𝓞 K))
       algebraMap K (v.adicCompletion K) (a : K) := by
   rfl
 
-/-- The valuation of a localized unit is the `v`-adic valuation of the global element. -/
+/-- The valuation of a localized unit is the {lean}`v`-adic valuation of the global element. -/
 theorem valued_unitAtFinitePlace [NumberField K] (v : HeightOneSpectrum (𝓞 K)) (a : Kˣ) :
     Valued.v (unitAtFinitePlace v a : v.adicCompletion K) = v.valuation K (a : K) := by
   rw [unitAtFinitePlace_apply, algebraMap_adicCompletion, Function.comp_apply,
     Algebra.algebraMap_self_apply, valuedAdicCompletion_eq_valuation']
 
-/-- The image in `K_vˣ/(K_vˣ)²` of the square class of a global unit is the square class of its
+/-- The image in $`K_v^x/(K_v^x)^2` of the square class of a global unit is the square class of its
 localization. -/
 theorem squareClass_unitAtFinitePlace [NumberField K] (v : HeightOneSpectrum (𝓞 K)) (a : Kˣ) :
     TauCeti.squareClass (unitAtFinitePlace v a) =
@@ -81,8 +85,8 @@ theorem unitAtRealPlace_apply (w : {w : InfinitePlace K // w.IsReal}) (a : Kˣ) 
     (unitAtRealPlace w a : ℝ) = embedding_of_isReal w.property (a : K) := by
   rfl
 
-/-- The image in `ℝˣ/(ℝˣ)²` of the square class of a global unit under a real place is the square
-class of its image at that place. -/
+/-- The image in $`\mathbb{R}^x/(\mathbb{R}^x)^2` of the square class of a global unit under a real
+place is the square class of its image at that place. -/
 theorem squareClass_unitAtRealPlace (w : {w : InfinitePlace K // w.IsReal}) (a : Kˣ) :
     squareClass (unitAtRealPlace w a) =
       (embedding_of_isReal w.property).squareClassMap (squareClass a) := by

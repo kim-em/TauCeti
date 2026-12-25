@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Action.Basic
 public import TauCeti.NumberTheory.Padics.Coupling.SelectedExponents
 
+set_option doc.verso true
+
 /-!
 # Theta couplings from short orbit steps
 
@@ -16,9 +18,13 @@ iteration of a group element. At the target of a selected short coupling, its st
 unique shortest admissible one from the selected sources. This is the hypothesis that
 isolates the lowest source degree at a given partner degree.
 
-This is the orbit argument in `New.Data.isCouplingFamily_of_isNearPair` in
-`grh/src/New/Derivatives/Sharpness/Cases.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-at commit `72fead1`.
+This is the orbit argument in
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.NearPairs.Couplings")}`New.Data.isCouplingFamily_of_isNearPair`
+in [grh/src/New/Derivatives/Sharpness/Cases.lean][Cases] of
+[grh-lean](https://github.com/lsernau/grh-lean) at commit [72fead1][grhlean-72fead1].
+
+[Cases]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/Cases.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -27,9 +33,10 @@ namespace TauCeti
 
 variable {G X : Type*} [Group G] [MulAction G X]
 
-/-- If each point of `B` has at most one positive return time below `L` to `B`, a chosen
-step from each source in `A ⊆ B` to a target in `B` is the unique shortest admissible step
-from `A` to that target. The step lengths are taken from a set of positive integers. -/
+/-- If each point of {lean}`B` has at most one positive return time below {lean}`L` to {lean}`B`, a
+chosen step from each source in $`A \subseteq B` to a target in {lean}`B` is the unique shortest
+admissible step from {lean}`A` to that target. The step lengths are taken from a set of positive
+integers. -/
 theorem isCouplingFamily_of_short_returns {B A : Set X} {L : ℕ} (g : G) {S : Set ℕ}
     (hS : 0 ∉ S) (e : A → ℕ) (hA : A ⊆ B) (he : ∀ x, e x ∈ S)
     (hlt : ∀ x, e x < L) (hend : ∀ x, g ^ e x • (x : X) ∈ B)

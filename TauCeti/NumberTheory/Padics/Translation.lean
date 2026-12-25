@@ -12,6 +12,8 @@ public import Mathlib.NumberTheory.Padics.RingHoms
 import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.NumberTheory.Padics.RingHoms
 
+set_option doc.verso true
+
 /-!
 # Translating a bounded function modulo the open unit ball
 
@@ -68,8 +70,8 @@ theorem finiteIndex_residualStabilizer : (residualStabilizer f).FiniteIndex := b
   obtain ⟨e⟩ := exists_embedding f hf hw ht
   exact Subgroup.finiteIndex_iff_finite_quotient.mpr (Finite.of_injective _ e.injective)
 
-/-- If all left translates of an integral-valued `f` lie in `W`, the residual stabilizer
-of `f` has index at most `p ^ finrank ℚ_[p] W`. -/
+/-- If all left translates of an integral-valued {lean}`f` lie in {lean}`W`, the residual stabilizer
+of {lean}`f` has index at most {lean}`p ^ finrank ℚ_[p] W`. -/
 theorem index_residualStabilizer_le :
     (residualStabilizer f).index ≤ p ^ finrank ℚ_[p] W := by
   obtain ⟨s, hs, ht⟩ := W.exists_finset_norm_lt_one

@@ -16,65 +16,70 @@ import TauCeti.Data.ZMod.MulCastHom.Sum
 import TauCeti.InformationTheory.Coding.CharacterSum
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Quadric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss sums of quadratic forms in even rank
 
-Let `A` be a symmetric matrix indexed by a type with `2k` elements. This file evaluates the Gauss
-sum of the quadratic form `x ↦ xᵀ A x` in two settings, both in terms of the quadratic character of
-the signed determinant `(-1)^k det A`.
+Let $`A` be a symmetric matrix indexed by a type with $`2k` elements. This file evaluates the Gauss
+sum of the quadratic form $`x \mapsto x^T A x` in two settings, both in terms of the quadratic
+character of the signed determinant $`(-1)^k \det A`.
 
-Over a finite field `F` of odd characteristic with `q` elements, for `det A ≠ 0` and a primitive
-additive character `ψ` of `F`,
+Over a finite field $`F` of odd characteristic with $`q` elements, for $`\det A \ne 0` and a
+primitive additive character $`\psi` of $`F`,
 
-`∑_x ψ(xᵀ A x) = χ((-1)^k det A) q^k`,
+$`\sum_x \psi(x^T A x) = \chi((-1)^k \det A) q^k`,
 
-where `χ` is the quadratic character of `F`. Group the terms by the value `c = xᵀ A x`. For
-`k > 0` the number of solutions of `xᵀ A x = c` is `q^{2k-1} + χ((-1)^k det A) q^{k-1} ν(c)`, with
-`ν(0) = q - 1` and `ν(c) = -1` otherwise
-(`Matrix.IsSymm.card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_two`), and `ψ` sums to zero over
-`F`.
+where $`\chi` is the quadratic character of $`F`. Group the terms by the value $`c = x^T A x`. For
+$`k > 0` the number of solutions of $`x^T A x = c` is
+$`q^{2k-1} + \chi((-1)^k \det A) q^{k-1} \nu(c)`, with $`\nu(0) = q - 1` and $`\nu(c) = -1`
+otherwise ({name}`Matrix.IsSymm.card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_two`), and $`\psi`
+sums to zero over $`F`.
 
-For an integer matrix `A`, an odd modulus `a` prime to `det A`, and `e(t) = exp (2πi t)`,
+For an integer matrix $`A`, an odd modulus $`a` prime to $`\det A`, and $`e(t) = \exp(2\pi i t)`,
 
-`∑_{x ∈ (ℤ/a)^{2k}} e(xᵀ A x / a) = ((-1)^k det A / a) a^k`,
+$`\sum_{x \in (\mathbb{Z}/a)^{2k}} e(x^T A x / a) = ((-1)^k \det A / a) a^k`,
 
 with the Jacobi symbol on the right. The sign of the classical quadratic Gauss sum never enters.
 The proof reduces to prime moduli in two steps.
 
-* **Coprime moduli.** If `u n + v m = 1`, then `1 / (m n) = u / m + v / n`, and the Chinese
-  remainder theorem splits the sum modulo `m n` into the sums of `u A` modulo `m` and of `v A`
-  modulo `n`. Since `det (u A) = u^{2k} det A`, this does not change the Jacobi symbols.
-* **Removing a square.** If `N = p² M` with `p` odd and prime to `det A`, the sum modulo `N` is
-  `p^{2k}` times the sum modulo `M`. Translating `x` by `c z` with `c = p M` changes `xᵀ A x` by
-  `2c (A x) ⬝ᵥ z`, because `c² ≡ 0 (mod N)`; averaging over `z` kills every `x` with `c x ≠ 0`,
-  since `c x = 0` exactly when `x ≡ 0 (mod p)` and `2A` is invertible modulo `p`. The surviving
-  `x` are the multiples `p w` of the classes `w ∈ ℤ/pM`, and on them
-  `e(p² wᵀ A w / N) = e(wᵀ A w / M)`.
+* *Coprime moduli.* If $`u n + v m = 1`, then $`1 / (m n) = u / m + v / n`, and the Chinese
+  remainder theorem splits the sum modulo $`m n` into the sums of $`u A` modulo $`m` and of $`v A`
+  modulo $`n`. Since $`\det(u A) = u^{2k} \det A`, this does not change the Jacobi symbols.
+* *Removing a square.* If $`N = p^2 M` with $`p` odd and prime to $`\det A`, the sum modulo $`N` is
+  $`p^{2k}` times the sum modulo $`M`. Translating $`x` by $`c z` with $`c = p M` changes $`x^T A x`
+  by $`2c (A x) \cdot z`, because $`c^2 \equiv 0 (\operatorname{mod}(N))`; averaging over $`z` kills
+  every $`x` with $`c x \ne 0`, since $`c x = 0` exactly when $`x \equiv 0 (\operatorname{mod}(p))`
+  and $`2A` is invertible modulo $`p`. The surviving $`x` are the multiples $`p w` of the classes
+  $`w \in \mathbb{Z}/pM`, and on them $`e(p^2 w^T A w / N) = e(w^T A w / M)`.
 
-At a prime `p` the sum is the Gauss sum over the field `ZMod p` with the standard character.
+At a prime $`p` the sum is the Gauss sum over the field {forward_lean}`ZMod p` with the standard
+character.
 
-Since `2` is invertible modulo an odd `a`, the integral quadratic form `x ↦ xᵀ B x / 2` of an even
-symmetric matrix `B` is `x ↦ xᵀ A x` modulo `a` for an integer matrix `A ≡ B / 2`, so the second
-evaluation covers the Gauss sums of integral quadratic forms that are unimodular modulo `a`. These
-are the sums that arise when theta series of even lattices are transformed under `Γ₀(N)`.
+Since $`2` is invertible modulo an odd $`a`, the integral quadratic form $`x \mapsto x^T B x / 2` of
+an even symmetric matrix $`B` is $`x \mapsto x^T A x` modulo $`a` for an integer matrix
+$`A \equiv B / 2`, so the second evaluation covers the Gauss sums of integral quadratic forms that
+are unimodular modulo $`a`. These are the sums that arise when theta series of even lattices are
+transformed under $`\Gamma_0(N)`.
 
 ## Main statements
 
-* `Matrix.IsSymm.sum_addChar_dotProduct_mulVec_of_card_eq_two_mul`: the Gauss sum of a
+* {forward}`Matrix.IsSymm.sum_addChar_dotProduct_mulVec_of_card_eq_two_mul`: the Gauss sum of a
   nondegenerate quadratic form of even rank over a finite field of odd characteristic.
-* `Matrix.sum_stdAddChar_dotProduct_mulVec_mul`: the Gauss sums modulo coprime `m` and `n`
-  multiply.
-* `Matrix.IsSymm.sum_stdAddChar_dotProduct_mulVec_of_eq_sq_mul`: the Gauss sum modulo `p² M` is
-  `p^{#ι}` times the Gauss sum modulo `M`.
-* `Matrix.IsSymm.sum_stdAddChar_dotProduct_mulVec_eq_jacobiSym`: the evaluation modulo an odd
-  `a` prime to `det A`.
+* {forward}`Matrix.sum_stdAddChar_dotProduct_mulVec_mul`: the Gauss sums modulo coprime $`m` and
+  $`n` multiply.
+* {forward}`Matrix.IsSymm.sum_stdAddChar_dotProduct_mulVec_of_eq_sq_mul`: the Gauss sum modulo
+  $`p^2 M` is $`p^{\#\iota}` times the Gauss sum modulo $`M`.
+* {forward}`Matrix.IsSymm.sum_stdAddChar_dotProduct_mulVec_eq_jacobiSym`: the evaluation modulo an
+  odd $`a` prime to $`\det A`.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields*, Encyclopedia of Mathematics and its Applications
+* R. Lidl and H. Niederreiter, _Finite Fields_, Encyclopedia of Mathematics and its Applications
   20, Cambridge University Press (1997), Chapter 6, §2.
-* B. Schoeneberg, *Elliptic Modular Functions*, Springer (1974), Chapter IX.
+* B. Schoeneberg, _Elliptic Modular Functions_, Springer (1974), Chapter IX.
 -/
 
 public section
@@ -90,10 +95,11 @@ section FiniteField
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F] {ι : Type*} [Fintype ι] [DecidableEq ι]
   {A : Matrix ι ι F}
 
-/-- **The Gauss sum of a nondegenerate quadratic form of even rank** over a finite field `F` of
-odd characteristic with `q` elements: if `A` is a symmetric matrix with `det A ≠ 0` indexed by a
-type with `2k` elements and `ψ` is a primitive additive character of `F`, then
-`∑_x ψ(xᵀ A x) = χ((-1)^k det A) q^k`, where `χ` is the quadratic character of `F`. -/
+/-- *The Gauss sum of a nondegenerate quadratic form of even rank* over a finite field {lean}`F` of
+odd characteristic with $`q` elements: if {lean}`A` is a symmetric matrix with {lean}`det A ≠ 0`
+indexed by a type with $`2k` elements and {lean}`ψ` is a primitive additive character of {lean}`F`,
+then $`\sum_x \psi(x^T A x) = \chi((-1)^k \det A) q^k`, where $`\chi` is the quadratic character of
+{lean}`F`. -/
 theorem IsSymm.sum_addChar_dotProduct_mulVec_of_card_eq_two_mul (hA : A.IsSymm)
     (hF : ringChar F ≠ 2) (hdet : A.det ≠ 0) {k : ℕ} (hι : Fintype.card ι = 2 * k) {R : Type*}
     [CommRing R] [IsDomain R] {ψ : AddChar F R} (hψ : ψ.IsPrimitive) :
@@ -127,10 +133,10 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 variable {A : Matrix ι ι ℤ}
 
-/-- **Averaging over translates.** If `c ∈ ZMod N` has `c * c = 0` and `2c A x = 0` forces
-`c • x = 0`, then only the classes `x` with `c • x = 0` contribute to the Gauss sum modulo `N`.
-Translating by `c • z` changes `xᵀ A x` by `(2c A x) ⬝ᵥ z`, and the sum over `z` of this character
-vanishes unless `2c A x = 0`, that is unless `c • x = 0`. -/
+/-- *Averaging over translates.* If {lean}`(c : ZMod N)` has $`c \cdot c = 0` and $`2c A x = 0`
+forces $`c \cdot x = 0`, then only the classes $`x` with $`c \cdot x = 0` contribute to the Gauss
+sum modulo {lean}`N`. Translating by $`c \cdot z` changes $`x^T A x` by $`(2c A x) \cdot z`, and the
+sum over $`z` of this character vanishes unless $`2c A x = 0`, that is unless $`c \cdot x = 0`. -/
 private theorem IsSymm.sum_stdAddChar_eq_sum_ite_smul_eq_zero (hA : A.IsSymm) {N : ℕ} [NeZero N]
     {c : ZMod N} (hc2 : c * c = 0)
     (hcond : ∀ x : ι → ZMod N, (2 * c) • (A.map (Int.cast : ℤ → ZMod N) *ᵥ x) = 0 → c • x = 0) :
@@ -168,9 +174,11 @@ private theorem IsSymm.sum_stdAddChar_eq_sum_ite_smul_eq_zero (hA : A.IsSymm) {N
           mul_sum, mul_ite, mul_zero]
         exact sum_congr rfl fun x _ ↦ by split_ifs <;> ring
 
-/-- **Removing a square from the modulus.** Let `A` be a symmetric integer matrix, `p` an odd
-natural number prime to `det A`, and `N = p ^ 2 * M`. With `e(t) = exp (2πi t)`, the Gauss sum
-`∑_{x ∈ (ℤ/N)^ι} e(xᵀ A x / N)` is `p ^ #ι` times the Gauss sum `∑_{y ∈ (ℤ/M)^ι} e(yᵀ A y / M)`. -/
+/-- *Removing a square from the modulus.* Let {lean}`A` be a symmetric integer matrix, {lean}`p` an
+odd natural number prime to {lean}`det A`, and $`N = p^2 \cdot M`. With $`e(t) = \exp(2\pi i t)`,
+the Gauss sum $`\sum_{x \in (\mathbb{Z}/N)^{\iota}} e(x^T A x / N)` is
+{lean}`(p : ℂ) ^ Fintype.card ι` times the Gauss sum
+$`\sum_{y \in (\mathbb{Z}/M)^{\iota}} e(y^T A y / M)`. -/
 theorem IsSymm.sum_stdAddChar_dotProduct_mulVec_of_eq_sq_mul (hA : A.IsSymm) {N M p : ℕ}
     [NeZero N] [NeZero M] (hN : N = p ^ 2 * M) (hodd : Odd p) (hdet : IsCoprime A.det p) :
     ∑ x : ι → ZMod N, stdAddChar (x ⬝ᵥ A.map (Int.cast : ℤ → ZMod N) *ᵥ x) =
@@ -214,9 +222,10 @@ theorem IsSymm.sum_stdAddChar_dotProduct_mulVec_of_eq_sq_mul (hA : A.IsSymm) {N 
   push_cast at h
   exact h
 
-/-- **Coprime moduli.** For natural numbers `m`, `n` and integers `u`, `v` with `u n + v m = 1`, the
-Gauss sum `∑_{x ∈ (ℤ/mn)^ι} e(xᵀ A x / (m n))`, with `e(t) = exp (2πi t)`, is the product of the
-Gauss sums of `u A` modulo `m` and of `v A` modulo `n`. -/
+/-- *Coprime moduli.* For natural numbers {lean}`m`, {lean}`n` and integers {lean}`u`, {lean}`v`
+with $`u n + v m = 1`, the Gauss sum $`\sum_{x \in (\mathbb{Z}/mn)^{\iota}} e(x^T A x / (m n))`,
+with $`e(t) = \exp(2\pi i t)`, is the product of the Gauss sums of $`u A` modulo {lean}`m` and of
+$`v A` modulo {lean}`n`. -/
 theorem sum_stdAddChar_dotProduct_mulVec_mul (A : Matrix ι ι ℤ) {m n : ℕ} [NeZero m]
     [NeZero n] {u v : ℤ} (huv : u * n + v * m = 1) :
     ∑ x : ι → ZMod (m * n), stdAddChar (x ⬝ᵥ A.map (Int.cast : ℤ → ZMod (m * n)) *ᵥ x) =
@@ -238,11 +247,12 @@ theorem sum_stdAddChar_dotProduct_mulVec_mul (A : Matrix ι ι ℤ) {m n : ℕ} 
   simp only [intCast_dotProduct_mulVec, smul_mulVec, dotProduct_smul, smul_eq_mul]
   exact ZMod.stdAddChar_intCast_eq_mul_of_add_eq_one huv _
 
-/-- **The Gauss sum modulo an odd prime power.** Let `A` be a symmetric integer matrix indexed by
-a type with `2k` elements, and `p ^ e` an odd prime power prime to `det A`. With
-`e(t) = exp (2πi t)`, the Gauss sum `∑_{x ∈ (ℤ/p ^ e)^ι} e(xᵀ A x / p ^ e)` equals
-`((-1) ^ k * det A / p ^ e) * (p ^ e) ^ k`, where `(· / ·)` is the Jacobi symbol. This is the
-prime-power case of `Matrix.IsSymm.sum_stdAddChar_dotProduct_mulVec_eq_jacobiSym`. -/
+/-- *The Gauss sum modulo an odd prime power.* Let {lean}`A` be a symmetric integer matrix indexed
+by a type with $`2k` elements, and $`p^e` an odd prime power prime to {lean}`det A`. With
+$`e(t) = \exp(2\pi i t)`, the Gauss sum $`\sum_{x \in (\mathbb{Z}/p^e)^{\iota}} e(x^T A x / p^e)`
+equals {lean}`((-1) ^ k * det A / p ^ e) * (p ^ e) ^ k`, where $`(\cdot / \cdot)` is the Jacobi
+symbol. This is the prime-power case of
+{forward}`Matrix.IsSymm.sum_stdAddChar_dotProduct_mulVec_eq_jacobiSym`. -/
 private theorem IsSymm.sum_stdAddChar_dotProduct_mulVec_eq_jacobiSym_of_prime_pow
     (hA : A.IsSymm) {k : ℕ} (hι : Fintype.card ι = 2 * k) {p : ℕ} (hp : p.Prime) (e : ℕ) :
     Odd (p ^ e) → IsCoprime A.det ↑(p ^ e) → ∀ [NeZero (p ^ e)],
@@ -291,10 +301,11 @@ private theorem IsSymm.sum_stdAddChar_dotProduct_mulVec_eq_jacobiSym_of_prime_po
     push_cast
     ring
 
-/-- **The Gauss sum of a quadratic form modulo an odd integer.** Let `A` be a symmetric integer
-matrix indexed by a type with `2k` elements, and `a` an odd modulus prime to `det A`. With
-`e(t) = exp (2πi t)`,
-`∑_{x ∈ (ℤ/a)^ι} e(xᵀ A x / a) = ((-1)^k det A / a) a^k`, with the Jacobi symbol `(· / a)`. -/
+/-- *The Gauss sum of a quadratic form modulo an odd integer.* Let {lean}`A` be a symmetric integer
+matrix indexed by a type with $`2k` elements, and {lean}`a` an odd modulus prime to {lean}`det A`.
+With $`e(t) = \exp(2\pi i t)`,
+$`\sum_{x \in (\mathbb{Z}/a)^{\iota}} e(x^T A x / a) = ((-1)^k \det A / a) a^k`, with the Jacobi
+symbol $`(\cdot / a)`. -/
 theorem IsSymm.sum_stdAddChar_dotProduct_mulVec_eq_jacobiSym (hA : A.IsSymm) {k : ℕ}
     (hι : Fintype.card ι = 2 * k) {a : ℕ} [NeZero a] (ha : Odd a) (hdet : IsCoprime A.det a) :
     ∑ x : ι → ZMod a, stdAddChar (x ⬝ᵥ A.map (Int.cast : ℤ → ZMod a) *ᵥ x) =

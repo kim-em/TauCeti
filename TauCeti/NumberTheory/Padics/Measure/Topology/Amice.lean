@@ -10,26 +10,29 @@ public import Mathlib.RingTheory.PowerSeries.PiTopology
 import TauCeti.NumberTheory.Padics.Measure.Norm
 import Mathlib.Topology.UniformSpace.UniformApproximation
 
+set_option doc.verso true
+
 /-!
 # The weak topology in Amice coordinates
 
-The integral Amice equivalence identifies weak convergence of measures on `ℤ_p` with
+The integral Amice equivalence identifies weak convergence of measures on $`\mathbb{Z}_p` with
 coefficientwise p-adic convergence of power series. The topology on measures is selected
-explicitly as `AbstractMeasure.WeakTopology`; the series topology is
-`PowerSeries.WithPiTopology`, not a supremum norm on coefficients.
+explicitly as {name}`AbstractMeasure.WeakTopology`; the series topology is
+{name}`PowerSeries.WithPiTopology.instTopologicalSpace`,
+not a supremum norm on coefficients.
 
-For the inverse, the density of the Mahler span and the uniform bound `‖μ f‖ ≤ ‖f‖`
+For the inverse, the density of the Mahler span and the uniform bound $`\|\mu f\| \le \|f\|`
 pass continuity from finite Mahler combinations to every continuous test. Consequently
-psi and the projector onto `pℤ_p`, transported to power series, are continuous in these
+psi and the projector onto $`p\mathbb{Z}_p`, transported to power series, are continuous in these
 coordinates. This permits identities on polynomials to pass to integral power series.
 
 ## References
 
-* Rodrigues Jacinto and Williams, *An introduction to p-adic L-functions*,
+* Rodrigues Jacinto and Williams, _An introduction to p-adic L-functions_,
   Definitions 3.5 and 3.8, Theorem 3.25 and §3.5.3–5.
 
-The construction uses Mathlib's `AbstractMeasure.amiceTransformEquiv` and
-`PadicInt.dense_span_mahler`.
+The construction uses Mathlib's {name}`AbstractMeasure.amiceTransformEquiv` and
+{name}`PadicInt.dense_span_mahler`.
 -/
 
 public section
@@ -113,7 +116,7 @@ theorem continuous_psiSeries : Continuous (psiSeries p) := by
   exact (h.1.comp (continuous_psiMeasure_weak.comp h.2)).congr
     fun F ↦ by simp only [Function.comp_apply, amiceTransformEquiv_apply, psiSeries_apply]
 
-/-- Frobenius after psi, the projector onto the multiples of `p`, is continuous for
+/-- Frobenius after psi, the projector onto the multiples of {lean}`p`, is continuous for
 the coefficientwise p-adic topology. -/
 theorem continuous_subst_psiSeries :
     Continuous fun F : ℤ_[p]⟦X⟧ ↦ (psiSeries p F).subst ((1 + X : ℤ_[p]⟦X⟧) ^ p - 1) := by

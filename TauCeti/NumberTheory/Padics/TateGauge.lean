@@ -8,11 +8,13 @@ module
 public import TauCeti.RingTheory.Huber.TateGauge.UnitBall
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 
+set_option doc.verso true
+
 /-!
 # Unit-ball Tate gauges on the p-adic numbers
 
-For every prime `p`, the gauge of `ℤ_[p]` with unit `p` and base `p` is the p-adic norm.
-With unit `p²` and the same base it instead takes values `1` and `p⁻¹` at `p` and `p²`,
+For every prime $`p`, the gauge of $`\mathbb{Z}_p` with unit $`p` and base $`p` is the p-adic norm.
+With unit $`p^2` and the same base it instead takes values $`1` and $`p^{-1}` at $`p` and $`p^2`,
 respectively, so is not multiplicative. These results distinguish a norm from its discrete
 rounding, at every prime including two.
 -/
@@ -50,8 +52,8 @@ theorem tateGauge_subring_eq_norm (x : ℚ_[p]) :
   simpa [primeUniformizer, Padic.norm_p, ← hball] using
     (tateGauge_unitClosedBall_eq_norm_iff (primeUniformizer p) x).2 hdiscrete
 
-/-- With generator `p²` and base `p`, the gauge takes values `1` and `p⁻¹` at `p` and `p²`,
-respectively, and is not multiplicative. -/
+/-- With generator $`p^2` and base {lean}`p`, the gauge takes values $`1` and $`p^{-1}` at {lean}`p`
+and $`p^2`, respectively, and is not multiplicative. -/
 theorem tateGauge_subring_sq_values_and_not_mul :
     let g := tateGauge (PadicInt.subring p)
       ((Units.mk0 (p : ℚ_[p]) (by exact_mod_cast hp.out.ne_zero)) ^ 2) (p : ℝ)

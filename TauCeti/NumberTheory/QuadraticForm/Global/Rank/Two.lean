@@ -10,22 +10,23 @@ import TauCeti.NumberTheory.QuadraticForm.Global.CorrectionPlanes
 import TauCeti.NumberTheory.QuadraticForm.Global.ProductFormula
 import TauCeti.NumberTheory.QuadraticForm.Global.SignPrescription
 
+set_option doc.verso true
+
 /-!
 # Realization of binary global invariant systems
 
-Every admissible rank-two system over a number field in any universe is realized by a regular
-binary form.
-For a representative `d` of its plain discriminant, Hilbert sign prescription supplies `a`
-and the form is `⟨a, ad⟩`, written as the scaled norm plane `⟨a, -ab⟩` with `b = -d`.
-The binary local realization exception ensures that `b` is nonsquare at each finite place
-where a negative Hasse sign is prescribed. At real places the discriminant and the Hasse
-sign distinguish the three possible signatures.
+Every admissible rank-two system over a number field in any universe is realized by a regular binary
+form. For a representative $`d` of its plain discriminant, Hilbert sign prescription supplies $`a`
+and the form is $`\langle a, ad\rangle`, written as the scaled norm plane $`\langle a, -ab\rangle`
+with $`b = -d`. The binary local realization exception ensures that $`b` is nonsquare at each finite
+place where a negative Hasse sign is prescribed. At real places the discriminant and the Hasse sign
+distinguish the three possible signatures.
 
 This construction does not use a local-global theorem for isotropy or representation.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 71:19a and 72:1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 71:19a and 72:1.
 -/
 
 public section

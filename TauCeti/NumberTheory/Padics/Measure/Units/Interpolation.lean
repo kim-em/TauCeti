@@ -10,6 +10,8 @@ public import TauCeti.Topology.Algebra.Group.Compact.FiniteOrderCharacter
 import Mathlib.NumberTheory.Padics.Complex
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of interpolation at finite-order weights
 
@@ -19,7 +21,7 @@ In particular, an integral measure defining a p-adic L-function is uniquely dete
 by its values at finite-order weights over the completed algebraic closure, including
 at the prime two.
 
-See J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
+See J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
 §3, especially Remark 3.47 on weight space.
 -/
 

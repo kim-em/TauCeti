@@ -6,52 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.Padics.Distribution.Comul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stage-level right convolution on analytic stages
 
-Let `K` be a complete nontrivially normed field with contractive `ℤ_p`-action. Postcomposing the
-curried stage comultiplication `TauCeti.AnalyticStage.comulCurried K` coordinatewise with a
-continuous linear functional `φ : LA_h(K) →L[K] K` produces the stage-level right convolution
-operator
-`TauCeti.LocallyAnalyticDistribution.convolveFunRightStage φ : LA_h(K) →L[K] LA_h(K)`, sending
-`c` to the coefficient vector of `x ↦ φ (translate K x c)`.
+Let $`K` be a complete nontrivially normed field with contractive $`\mathbb{Z}_p`-action.
+Postcomposing the curried stage comultiplication {name}`TauCeti.AnalyticStage.comulCurried` of $`K`
+coordinatewise with a continuous linear functional $`\varphi`, a continuous $`K`-linear map from
+$`LA_h(K)` to $`K` produces the stage-level right convolution operator
+$`\operatorname{convolveFunRightStage}(\varphi)`, a continuous $`K`-linear map from $`LA_h(K)` to
+itself, sending $`c` to the coefficient vector of
+$`x \mapsto \varphi(\operatorname{translate}(K, x, c))`.
 
-This file develops the stage-only theory of `convolveFunRightStage` over
-`TauCeti.NumberTheory.Padics.Distribution.Comul`, without importing the locally analytic direct
-limit, the distribution space, or measure convolution.
+This file develops the stage-only theory of
+{forward (full := TauCeti.LocallyAnalyticDistribution.convolveFunRightStage)}`convolveFunRightStage`
+over {module}`TauCeti.NumberTheory.Padics.Distribution.Comul`, without importing the locally
+analytic direct limit, the distribution space, or measure convolution.
 
 ## Main definitions
 
-* `TauCeti.LocallyAnalyticDistribution.convolveFunRightStage`: stage-level right convolution
-  `(LA_h(K) →L[K] K) →ₗ[K] (LA_h(K) →L[K] LA_h(K))`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRightStage`: stage-level right
+  convolution a $`K`-linear map from continuous $`K`-linear maps from $`LA_h(K)` to $`K` to
+  continuous $`K`-linear maps from $`LA_h(K)` to $`LA_h(K)`.
 
 ## Main results
 
-* `TauCeti.LocallyAnalyticDistribution.convolveFunRightStage_def`: defining composition
-  `(compLeft φ _).comp (comulCurried K)`.
-* `TauCeti.LocallyAnalyticDistribution.opNorm_convolveFunRightStage_le`: operator norm bound
-  `‖convolveFunRightStage φ‖ ≤ ‖φ‖`.
-* `TauCeti.LocallyAnalyticDistribution.continuous_convolveFunRightStage`: `convolveFunRightStage`
+* {forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRightStage_def`: defining composition
+  $`\operatorname{compLeft}(\varphi, \_) \circ \operatorname{comulCurried}(K)`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.opNorm_convolveFunRightStage_le`: operator norm
+  bound $`\|\operatorname{convolveFunRightStage}(\varphi)\| \le \|\varphi\|`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.continuous_convolveFunRightStage`:
+  {forward (full := TauCeti.LocallyAnalyticDistribution.convolveFunRightStage)}`convolveFunRightStage`
   is continuous in the functional.
-* `TauCeti.LocallyAnalyticDistribution.eval_convolveFunRightStage`: evaluation gives
-  `φ (AnalyticStage.translate K x c)`.
-* `TauCeti.LocallyAnalyticDistribution.eval_convolveFunRightStage_zero`,
-  `TauCeti.LocallyAnalyticDistribution.convolveFunRightStage_injective`: zero-evaluation recovery
-  and faithfulness of `convolveFunRightStage`.
-* `TauCeti.LocallyAnalyticDistribution.convolveFunRightStage_transition`,
-  `TauCeti.LocallyAnalyticDistribution.convolveFunRightStage_transitionLE`: compatibility with
-  stage transitions.
-* `TauCeti.LocallyAnalyticDistribution.compLeft_convolveFunRightStage_comp_comulCurried`,
-  `TauCeti.LocallyAnalyticDistribution.convolveFunRightStage_comp`,
-  `TauCeti.LocallyAnalyticDistribution.convolveFunRightStage_evalCLM_comp_eval`,
-  `TauCeti.LocallyAnalyticDistribution.convolveFunRightStage_evalCLM_zero`: intertwining with
-  `comulCurried`, associativity, point-evaluation translation law, and unit law.
+* {forward}`TauCeti.LocallyAnalyticDistribution.eval_convolveFunRightStage`: evaluation gives
+  $`\varphi(\operatorname{translate}(K, x, c))`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.eval_convolveFunRightStage_zero`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRightStage_injective`: zero-evaluation
+  recovery and faithfulness of
+  {forward (full := TauCeti.LocallyAnalyticDistribution.convolveFunRightStage)}`convolveFunRightStage`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRightStage_transition`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRightStage_transitionLE`: compatibility
+  with stage transitions.
+* {forward}`TauCeti.LocallyAnalyticDistribution.compLeft_convolveFunRightStage_comp_comulCurried`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRightStage_comp`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRightStage_evalCLM_comp_eval`,
+  {forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRightStage_evalCLM_zero`: intertwining
+  with {name}`TauCeti.AnalyticStage.comulCurried`, associativity, point-evaluation translation law,
+  and unit law.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4 and §II.2.
-* P. Schneider and J. Teitelbaum, *p-adic Fourier theory*, Documenta Math. 6 (2001), 447–481.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4 and §II.2.
+* P. Schneider and J. Teitelbaum, _p-adic Fourier theory_, Documenta Math. 6 (2001), 447–481.
 -/
 
 public section
@@ -66,9 +75,10 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*} [NontriviallyNormedField K] [Algeb
 
 open AnalyticStage
 
-/-- The stage-level right convolution operator of a continuous functional `φ : LA_h(K) →L[K] K`:
-postcomposing `AnalyticStage.comulCurried K` coordinatewise with `φ` sends `c` to the
-coefficient vector of `x ↦ φ (y ↦ c (x + y))`. -/
+/-- The stage-level right convolution operator of a continuous functional $`\varphi`, a continuous
+$`K`-linear map from $`LA_h(K)` to $`K`: postcomposing {name}`AnalyticStage.comulCurried` of $`K`
+coordinatewise with $`\varphi` sends $`c` to the coefficient vector of
+$`x \mapsto \varphi (y \mapsto c (x + y))`. -/
 noncomputable def convolveFunRightStage {h : ℕ} :
     (AnalyticStage p h K →L[K] K) →ₗ[K] (AnalyticStage p h K →L[K] AnalyticStage p h K) where
   toFun φ := (compLeft φ (φ.bound.imp fun _ hb ↦ hb.2)).comp (comulCurried K)
@@ -79,33 +89,34 @@ noncomputable def convolveFunRightStage {h : ℕ} :
     rw [compLeft_smul a φ (φ.bound.imp fun _ hb ↦ hb.2), ContinuousLinearMap.smul_comp,
       RingHom.id_apply]
 
-/-- Stage-level right convolution of `φ` is `compLeft φ ∘ comulCurried K`. -/
+/-- Stage-level right convolution of {lean}`φ` is
+$`\operatorname{compLeft}(\varphi) \circ \operatorname{comulCurried}(K)`. -/
 theorem convolveFunRightStage_def {h : ℕ} (φ : AnalyticStage p h K →L[K] K) :
     convolveFunRightStage φ =
       (compLeft φ (φ.bound.imp fun _ hb ↦ hb.2)).comp (comulCurried K) :=
   (rfl)
 
-/-- Coordinatewise formula for `convolveFunRightStage φ`. -/
+/-- Coordinatewise formula for {lean}`convolveFunRightStage φ`. -/
 @[simp]
 theorem convolveFunRightStage_apply {h : ℕ} (φ : AnalyticStage p h K →L[K] K)
     (c : AnalyticStage p h K) (i : ZMod (p ^ h) × ℕ) :
     convolveFunRightStage φ c i = φ (comulCurried K c i) := by
   simp [convolveFunRightStage]
 
-/-- `convolveFunRightStage φ` is bounded by `‖φ‖`. -/
+/-- {lean}`convolveFunRightStage φ` is bounded by $`\|\varphi\|`. -/
 theorem norm_convolveFunRightStage_apply_le {h : ℕ} (φ : AnalyticStage p h K →L[K] K)
     (c : AnalyticStage p h K) :
     ‖convolveFunRightStage φ c‖ ≤ ‖φ‖ * ‖c‖ := by
   rw [convolveFunRightStage_def, ContinuousLinearMap.comp_apply]
   exact (norm_compLeft_apply_le φ φ.le_opNorm _).trans (by rw [norm_comulCurried])
 
-/-- The operator norm of `convolveFunRightStage φ` is at most `‖φ‖`. -/
+/-- The operator norm of {lean}`convolveFunRightStage φ` is at most $`\|\varphi\|`. -/
 theorem opNorm_convolveFunRightStage_le {h : ℕ} (φ : AnalyticStage p h K →L[K] K) :
     ‖convolveFunRightStage φ‖ ≤ ‖φ‖ :=
   ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg φ) (norm_convolveFunRightStage_apply_le φ)
 
 /-- Stage-level right convolution depends continuously on the functional: it is a linear map
-bounded by `‖convolveFunRightStage φ‖ ≤ ‖φ‖`. -/
+bounded by $`\|\operatorname{convolveFunRightStage}(\varphi)\| \le \|\varphi\|`. -/
 @[fun_prop]
 theorem continuous_convolveFunRightStage {h : ℕ} :
     Continuous (convolveFunRightStage (p := p) (K := K) (h := h)) :=
@@ -113,7 +124,8 @@ theorem continuous_convolveFunRightStage {h : ℕ} :
     fun φ ↦ by
       simpa only [one_mul] using opNorm_convolveFunRightStage_le φ
 
-/-- Evaluating `convolveFunRightStage φ c` at `x` applies `φ` to the translate of `c` by `x`. -/
+/-- Evaluating {lean}`convolveFunRightStage φ c` at {lean}`x` applies {lean}`φ` to the translate of
+{lean}`c` by {lean}`x`. -/
 @[simp]
 theorem eval_convolveFunRightStage {h : ℕ} (φ : AnalyticStage p h K →L[K] K)
     (c : AnalyticStage p h K) (x : ℤ_[p]) :
@@ -121,13 +133,13 @@ theorem eval_convolveFunRightStage {h : ℕ} (φ : AnalyticStage p h K →L[K] K
   rw [convolveFunRightStage_def, ContinuousLinearMap.comp_apply, eval_compLeft K,
     translate_eq_eval_comulCurried]
 
-/-- Evaluating `convolveFunRightStage φ c` at `0` recovers `φ c`. -/
+/-- Evaluating {lean}`convolveFunRightStage φ c` at $`0` recovers {lean}`φ c`. -/
 theorem eval_convolveFunRightStage_zero {h : ℕ} (φ : AnalyticStage p h K →L[K] K)
     (c : AnalyticStage p h K) :
     AnalyticStage.eval K (convolveFunRightStage φ c) 0 = φ c := by
   simp
 
-/-- The stage-level right convolution action `convolveFunRightStage` is injective. -/
+/-- The stage-level right convolution action {name}`convolveFunRightStage` is injective. -/
 theorem convolveFunRightStage_injective {h : ℕ} :
     Function.Injective (convolveFunRightStage (p := p) (K := K) (h := h)) := by
   intro φ ψ hφψ
@@ -135,8 +147,8 @@ theorem convolveFunRightStage_injective {h : ℕ} :
   simpa only [eval_convolveFunRightStage_zero] using
     congrArg (fun T ↦ AnalyticStage.eval K (T c) 0) hφψ
 
-/-- Stage-level right convolution commutes with adjacent stage transitions: applying `ψ` after
-refining equals refining after applying `ψ ∘ transition`. -/
+/-- Stage-level right convolution commutes with adjacent stage transitions: applying {lean}`ψ` after
+refining equals refining after applying {lean}`ψ.comp (transition K)`. -/
 theorem convolveFunRightStage_transition {h : ℕ} (ψ : AnalyticStage p (h + 1) K →L[K] K)
     (c : AnalyticStage p h K) :
     convolveFunRightStage ψ (transition K c) =
@@ -158,8 +170,8 @@ theorem convolveFunRightStage_transitionLE {h k : ℕ} (hhk : h ≤ k)
     rw [transitionLE_succ K hhk, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
       convolveFunRightStage_transition, ih, ← ContinuousLinearMap.comp_assoc]
 
-/-- Postcomposing `comulCurried K` coordinatewise with `convolveFunRightStage ψ` intertwines with
-`comulCurried K`. -/
+/-- Postcomposing $`\operatorname{comulCurried}(K)` coordinatewise with
+{lean}`convolveFunRightStage ψ` intertwines with $`\operatorname{comulCurried}(K)`. -/
 theorem compLeft_convolveFunRightStage_comp_comulCurried {h : ℕ}
     (ψ : AnalyticStage p h K →L[K] K) :
     (compLeft (convolveFunRightStage ψ)
@@ -182,7 +194,8 @@ theorem convolveFunRightStage_comp {h : ℕ} (φ ψ : AnalyticStage p h K →L[K
     ContinuousLinearMap.comp_assoc, compLeft_convolveFunRightStage_comp_comulCurried,
     ← ContinuousLinearMap.comp_assoc]
 
-/-- Stage-level right convolution with point evaluation at `x` is stage translation by `x`. -/
+/-- Stage-level right convolution with point evaluation at {lean}`x` is stage translation by
+{lean}`x`. -/
 @[simp]
 theorem convolveFunRightStage_evalCLM_comp_eval (h : ℕ) (x : ℤ_[p]) :
     convolveFunRightStage
@@ -191,7 +204,7 @@ theorem convolveFunRightStage_evalCLM_comp_eval (h : ℕ) (x : ℤ_[p]) :
   ext c i
   simp [eval_comulCurried_apply]
 
-/-- Stage-level right convolution with coordinate evaluation at `(0, 0)` is the identity
+/-- Stage-level right convolution with coordinate evaluation at $`(0, 0)` is the identity
 operator. -/
 @[simp]
 theorem convolveFunRightStage_evalCLM_zero (h : ℕ) :

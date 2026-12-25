@@ -8,46 +8,55 @@ module
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import TauCeti.NumberTheory.Padics.Basic
 public import TauCeti.Algebra.MonoidAlgebra.CyclicTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dyadic group ring `ℤ₂[C₂]` and its splitting over `ℚ₂`
+# The dyadic group ring $`\mathbb{Z}_2[C_2]` and its splitting over $`\mathbb{Q}_2`
 
-For `C₂ = Multiplicative (ZMod 2)` with generator `σ`, the group ring `ℚ₂[C₂]` splits as
-`ℚ₂ × ℚ₂` through the idempotents `(1 ± σ)/2`, the two eigenspaces of the involution `σ`. Over
-`ℤ₂` those idempotents are not available, because `2` is not a unit of `ℤ₂`, and there is no
-integral splitting: the only idempotents of `ℤ₂[C₂]` are `0` and `1`.
+For {forward_lean}`C₂ = Multiplicative (ZMod 2)` with generator $`\sigma`, the group ring
+$`\mathbb{Q}_2[C_2]` splits as $`\mathbb{Q}_2 \times \mathbb{Q}_2` through the idempotents
+$`(1 \pm \sigma)/2`, the two eigenspaces of the involution $`\sigma`. Over $`\mathbb{Z}_2` those
+idempotents are not available, because $`2` is not a unit of $`\mathbb{Z}_2`, and there is no
+integral splitting: the only idempotents of $`\mathbb{Z}_2[C_2]` are $`0` and $`1`.
 
-The ring `ℤ₂[C₂]` is the coefficient ring of the completed group algebra
-`ℤ₂[[C₂ × ℤ₂]] ≅ ℤ₂[C₂][[T]]` of the orientation image `{±1} × U^(f)`, the setting of Labute's
-treatment of the even-rank Demushkin groups with `q = 2`. Labute works integrally, over `ℤ₂`;
-the two facts recorded here describe that coefficient ring: it decomposes as a direct product
-only after `2` is inverted, so an argument that reads `ℤ₂[C₂]`-coefficients in the two
-`ℚ₂`-eigenspaces must clear the resulting denominators afterwards, and no direct-product
-decomposition is available over `ℤ₂` itself.
+The ring $`\mathbb{Z}_2[C_2]` is the coefficient ring of the completed group algebra
+$`\mathbb{Z}_2[[C_2 \times \mathbb{Z}_2]] \cong \mathbb{Z}_2[C_2][[T]]` of the orientation image
+$`\{\pm 1\} \times U^{(f)}`, the setting of Labute's treatment of the even-rank Demushkin groups
+with $`q = 2`. Labute works integrally, over $`\mathbb{Z}_2`; the two facts recorded here describe
+that coefficient ring: it decomposes as a direct product only after $`2` is inverted, so an argument
+that reads $`\mathbb{Z}_2[C_2]`-coefficients in the two $`\mathbb{Q}_2`-eigenspaces must clear the
+resulting denominators afterwards, and no direct-product decomposition is available over
+$`\mathbb{Z}_2` itself.
 
 ## Main declarations
 
-* `TauCeti.monoidAlgebraRatPadicCyclicTwoEquiv`: `ℚ₂[C₂] ≃ₐ[ℚ₂] ℚ₂ × ℚ₂`.
-* `TauCeti.monoidAlgebraPadicIntCyclicTwo_isIdempotentElem_iff`: the idempotents of `ℤ₂[C₂]`
-  are exactly `0` and `1`.
+* {forward}`TauCeti.monoidAlgebraRatPadicCyclicTwoEquiv`:
+  $`\mathbb{Q}_2[C_2] \simeq_{\mathbb{Q}_2\text{-alg}} \mathbb{Q}_2 \times \mathbb{Q}_2`.
+* {forward}`TauCeti.monoidAlgebraPadicIntCyclicTwo_isIdempotentElem_iff`: the idempotents of
+  $`\mathbb{Z}_2[C_2]` are exactly $`0` and $`1`.
 
 ## References
 
-J. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), §4, p. 122.
+J. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), §4, p. 122.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Over `ℚ₂`, the idempotents `(1 ± σ)/2` split the group ring of `C₂` into the two eigenspaces
-of `σ`: `ℚ₂[C₂] ≃ₐ[ℚ₂] ℚ₂ × ℚ₂`. This is `MonoidAlgebra.cyclicTwoEquivProd` for the
-field `ℚ₂`, in which `2` is invertible. -/
+/-- Over $`\mathbb{Q}_2`, the idempotents $`(1 \pm \sigma)/2` split the group ring of $`C_2` into
+the two eigenspaces of $`\sigma`:
+$`\mathbb{Q}_2[C_2] \simeq_{\mathbb{Q}_2\text{-alg}} \mathbb{Q}_2 \times \mathbb{Q}_2`. This is
+{name}`MonoidAlgebra.cyclicTwoEquivProd` for the field $`\mathbb{Q}_2`, in which $`2` is invertible.
+-/
 noncomputable def monoidAlgebraRatPadicCyclicTwoEquiv :
     MonoidAlgebra ℚ_[2] (Multiplicative (ZMod 2)) ≃ₐ[ℚ_[2]] ℚ_[2] × ℚ_[2] :=
   MonoidAlgebra.cyclicTwoEquivProd ℚ_[2]
 
-/-- The dyadic splitting sends the monomial `r·g` to `(r, r · sign g)`. -/
+/-- The dyadic splitting sends the monomial $`r\cdot g` to $`(r, r \cdot \operatorname{sign}(g))`.
+-/
 @[simp]
 theorem monoidAlgebraRatPadicCyclicTwoEquiv_single (g : Multiplicative (ZMod 2)) (r : ℚ_[2]) :
     monoidAlgebraRatPadicCyclicTwoEquiv (MonoidAlgebra.single g r) =
@@ -55,8 +64,8 @@ theorem monoidAlgebraRatPadicCyclicTwoEquiv_single (g : Multiplicative (ZMod 2))
   unfold monoidAlgebraRatPadicCyclicTwoEquiv
   rw [MonoidAlgebra.cyclicTwoEquivProd_apply, MonoidAlgebra.cyclicTwoToProd_single]
 
-/-- The dyadic splitting sends `a + bσ` to `(a + b, a - b)`, where `a` and `b` are the
-coefficients at `1` and at the generator `σ`. -/
+/-- The dyadic splitting sends $`a + b\sigma` to $`(a + b, a - b)`, where $`a` and $`b` are the
+coefficients at $`1` and at the generator $`\sigma`. -/
 -- Not a simp lemma: it would rewrite the left-hand side of the simp rule
 -- `monoidAlgebraRatPadicCyclicTwoEquiv_single` into conditional coefficients of `single`.
 theorem monoidAlgebraRatPadicCyclicTwoEquiv_apply
@@ -67,7 +76,7 @@ theorem monoidAlgebraRatPadicCyclicTwoEquiv_apply
   unfold monoidAlgebraRatPadicCyclicTwoEquiv
   rw [MonoidAlgebra.cyclicTwoEquivProd_apply, MonoidAlgebra.cyclicTwoToProd_apply]
 
-/-- The inverse dyadic splitting sends `(x, y)` to `(x + y)/2 + ((x - y)/2) σ`. -/
+/-- The inverse dyadic splitting sends $`(x, y)` to $`(x + y)/2 + ((x - y)/2) \sigma`. -/
 @[simp]
 theorem monoidAlgebraRatPadicCyclicTwoEquiv_symm_apply (z : ℚ_[2] × ℚ_[2]) :
     monoidAlgebraRatPadicCyclicTwoEquiv.symm z =
@@ -77,8 +86,9 @@ theorem monoidAlgebraRatPadicCyclicTwoEquiv_symm_apply (z : ℚ_[2] × ℚ_[2]) 
   rw [MonoidAlgebra.cyclicTwoEquivProd_symm_apply]
   simp only [invOf_eq_inv, div_eq_mul_inv, mul_comm]
 
-/-- There is no integral splitting of `ℤ₂[C₂]`: since `2` is not a unit of `ℤ₂`, the idempotents
-`(1 ± σ)/2` are not available, and the only idempotents of `ℤ₂[C₂]` are `0` and `1`. -/
+/-- There is no integral splitting of $`\mathbb{Z}_2[C_2]`: since $`2` is not a unit of
+$`\mathbb{Z}_2`, the idempotents $`(1 \pm \sigma)/2` are not available, and the only idempotents of
+$`\mathbb{Z}_2[C_2]` are $`0` and $`1`. -/
 @[simp]
 theorem monoidAlgebraPadicIntCyclicTwo_isIdempotentElem_iff
     {e : MonoidAlgebra ℤ_[2] (Multiplicative (ZMod 2))} : IsIdempotentElem e ↔ e = 0 ∨ e = 1 :=

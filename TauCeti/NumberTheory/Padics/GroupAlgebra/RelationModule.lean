@@ -12,47 +12,54 @@ import TauCeti.Algebra.MonoidAlgebra.RelationModule.FractionRing
 import TauCeti.NumberTheory.Padics.GroupAlgebra.Swan
 import TauCeti.RingTheory.Flat.FractionRing
 import TauCeti.RingTheory.KrullSchmidt.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Surjections from relation modules over `ℤ_p[G]`
+# Surjections from relation modules over $`\mathbb{Z}_p[G]`
 
-Let `G` be a finite group, `Λ = ℤ_p[G]` and `I_G ⊆ Λ` the augmentation ideal. Let
-`0 → A → Y → I_G → 0` be an exact sequence of `Λ`-modules, and `φ : Λ^ι → Y` a surjection from a
-free module of finite rank. For every generating family `g : ι → G` of the same size, the relation
-module `relationModule ℤ_[p] G g`, the kernel of `Λ^ι → I_G`, `e_i ↦ g_i - 1`, maps onto `A` with
-kernel isomorphic to the kernel of `φ`.
+Let $`G` be a finite group, $`\Lambda = \mathbb{Z}_p[G]` and $`I_G \subseteq \Lambda` the
+augmentation ideal. Let $`0 \to A \to Y \to I_G \to 0` be an exact sequence of $`\Lambda`-modules,
+and $`\varphi : \Lambda^{\iota} \to Y` a surjection from a free module of finite rank. For every
+generating family $`g : \iota \to G` of the same size, the relation module
+$`\operatorname{relationModule}(\mathbb{Z}_p, G, g)`, the kernel of $`\Lambda^{\iota} \to I_G`,
+$`e_i \mapsto g_i - 1`, maps onto $`A` with kernel isomorphic to the kernel of $`\varphi`.
 
-This is how an integral description of `Y` becomes a description of `A` by relation modules: the
-two surjections `Λ^ι → I_G`, through `φ` and through `g`, have isomorphic kernels by Schanuel's
-lemma and Krull–Schmidt cancellation over `ℤ_p[G]`
-(`TauCeti.nonempty_ker_linearEquiv_of_range_eq`), and `φ` carries the first kernel onto `A`.
-For `A` the `p`-adic completion of `Lˣ` of a finite Galois layer `L/K` of `p`-adic fields and `Y`
-the Tate module of the layer, this gives the surjection `R^ab(p) ↠ A(L)` with kernel `ℤ_p[G]` in
-the proof of NSW (7.4.1).
+This is how an integral description of $`Y` becomes a description of $`A` by relation modules: the
+two surjections $`\Lambda^{\iota} \to I_G`, through $`\varphi` and through $`g`, have isomorphic
+kernels by Schanuel's lemma and Krull–Schmidt cancellation over $`\mathbb{Z}_p[G]`
+({name}`TauCeti.nonempty_ker_linearEquiv_of_range_eq`), and $`\varphi` carries the first kernel onto
+$`A`. For $`A` the $`p`-adic completion of $`L^x` of a finite Galois layer $`L/K` of $`p`-adic
+fields and $`Y` the Tate module of the layer, this gives the surjection
+$`R^{ab}(p) \twoheadrightarrow A(L)` with kernel $`\mathbb{Z}_p[G]` in the proof of NSW (7.4.1).
 
-Conversely, a surjection `β` from the relation module of a generating family of size `n + 2` onto a
-module `A` with `A ⊗ ℚ_p ≃ ℚ_p[G]^n ⊕ ℚ_p` has a kernel whose rationalization is `ℚ_p[G]`: the
-rationalized relation module is `ℚ_p[G]^(n + 1) ⊕ ℚ_p`
-(`TauCeti.MonoidAlgebra.nonempty_relationModule_tensor_linearEquiv`), and rational
+Conversely, a surjection $`\beta` from the relation module of a generating family of size $`n + 2`
+onto a module $`A` with $`A \otimes \mathbb{Q}_p \simeq \mathbb{Q}_p[G]^n \oplus \mathbb{Q}_p` has a
+kernel whose rationalization is $`\mathbb{Q}_p[G]`: the rationalized relation module is
+$`\mathbb{Q}_p[G]^{n + 1} \oplus \mathbb{Q}_p`
+({name}`TauCeti.MonoidAlgebra.nonempty_relationModule_tensor_linearEquiv`), and rational
 representations cancel. If that kernel is projective, Swan's theorem
-(`TauCeti.nonempty_linearEquiv_of_projective_of_tensorRat`) identifies it with `ℤ_p[G]`. For
-`n = [K : ℚ_p]` and `A` the `p`-adic completion of `Lˣ`, whose rationalization is
-`ℚ_p[G]^n ⊕ ℚ_p` (`TauCeti.nonempty_padicCompletionUnits_tensorRat_linearEquiv`), this is the
-step of NSW (7.4.2)(i) that identifies the kernel of `R^ab(p) ↠ A(L)` with `ℤ_p[G]` once it is
-known to be projective.
+({name}`TauCeti.nonempty_linearEquiv_of_projective_of_tensorRat`) identifies it with
+$`\mathbb{Z}_p[G]`. For $`n = [K : \mathbb{Q}_p]` and $`A` the $`p`-adic completion of $`L^x`, whose
+rationalization is $`\mathbb{Q}_p[G]^n \oplus \mathbb{Q}_p`
+({name (scope := "TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Rational")}`TauCeti.nonempty_padicCompletionUnits_tensorRat_linearEquiv`),
+this is the step of NSW (7.4.2)(i) that identifies the kernel of
+$`R^{ab}(p) \twoheadrightarrow A(L)` with $`\mathbb{Z}_p[G]` once it is known to be projective.
 
 ## Main results
 
-* `TauCeti.exists_relationModule_surjective_of_exact`: the relation module of a generating family
-  maps onto the kernel `A` of an extension `0 → A → Y → I_G → 0`, with kernel isomorphic to that of
-  a given surjection `Λ^ι → Y`.
-* `TauCeti.nonempty_ker_linearEquiv_of_relationModule_surjective`: a surjection from the relation
-  module of `n + 2` generators onto a module with rationalization `ℚ_p[G]^n ⊕ ℚ_p` and projective
-  kernel has kernel isomorphic to `ℤ_p[G]`.
+* {forward}`TauCeti.exists_relationModule_surjective_of_exact`: the relation module of a generating
+  family maps onto the kernel $`A` of an extension $`0 \to A \to Y \to I_G \to 0`, with kernel
+  isomorphic to that of a given surjection $`\Lambda^{\iota} \to Y`.
+* {forward}`TauCeti.nonempty_ker_linearEquiv_of_relationModule_surjective`: a surjection from the
+  relation module of $`n + 2` generators onto a module with rationalization
+  $`\mathbb{Q}_p[G]^n \oplus \mathbb{Q}_p` and projective kernel has kernel isomorphic to
+  $`\mathbb{Z}_p[G]`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition, (5.6.6),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition, (5.6.6),
   (5.6.10)(ii), and the proofs of (7.4.1) and (7.4.2).
 -/
 
@@ -68,11 +75,11 @@ variable {p : ℕ} [Fact p.Prime] {G : Type*} [Group G] [Finite G] {ι : Type*} 
 
 local notation "Λ" => _root_.MonoidAlgebra ℤ_[p] G
 
-/-- **The relation module maps onto the kernel of an extension of the augmentation ideal.** Let
-`0 → A → Y → I_G → 0` be an exact sequence of `ℤ_p[G]`-modules, for `I_G` the augmentation ideal of
-`ℤ_p[G]`, and let `φ : ℤ_p[G]^ι → Y` be onto. For every generating family `g : ι → G`, there is a
-surjection from the relation module of `g` onto `A` whose kernel is isomorphic to the kernel of
-`φ`. -/
+/-- *The relation module maps onto the kernel of an extension of the augmentation ideal.* Let
+$`0 \to A \to Y \to I_G \to 0` be an exact sequence of $`\mathbb{Z}_p[G]`-modules, for $`I_G` the
+augmentation ideal of $`\mathbb{Z}_p[G]`, and let $`\varphi : \mathbb{Z}_p[G]^{\iota} \to Y` be
+onto. For every generating family $`g : \iota \to G`, there is a surjection from the relation module
+of {lean}`g` onto {lean}`A` whose kernel is isomorphic to the kernel of {lean}`φ`. -/
 theorem exists_relationModule_surjective_of_exact {A Y : Type*} [AddCommGroup A] [Module Λ A]
     [AddCommGroup Y] [Module Λ Y] {i : A →ₗ[Λ] Y} {π : Y →ₗ[Λ] RingHom.ker (augmentation ℤ_[p] G)}
     (hiπ : Function.Exact i π) (hi : Function.Injective i) (hπ : Function.Surjective π)
@@ -113,11 +120,12 @@ theorem exists_relationModule_surjective_of_exact {A Y : Type*} [AddCommGroup A]
       Submodule.map_comap_eq_of_surjective E.surjective]) ≪≫ₗ .ofEq _ _ hkerβ₀ ≪≫ₗ
       Submodule.comapSubtypeEquivOfLe (LinearMap.ker_le_ker_comp φ π)⟩
 
-/-- **A projective kernel of a relation-module surjection is free of rank one.** Let `G` be a finite
-group, `g` a generating family of `G` with `n + 2` members, and `β` a surjection from the relation
-module of `g` onto a `ℤ_p[G]`-module `A` whose rationalization is
-`(ℤ_p[G]^n × ℤ_p[G] ⧸ I_G) ⊗ ℚ_p`, that is, `ℚ_p[G]^n ⊕ ℚ_p`. If the kernel of `β` is projective,
-then it is isomorphic to `ℤ_p[G]`. -/
+/-- *A projective kernel of a relation-module surjection is free of rank one.* Let {lean}`G` be a
+finite group, {lean}`g` a generating family of {lean}`G` with $`n + 2` members, and {lean}`β` a
+surjection from the relation module of {lean}`g` onto a $`\mathbb{Z}_p[G]`-module {lean}`A` whose
+rationalization is $`(\mathbb{Z}_p[G]^n \times \mathbb{Z}_p[G] / I_G) \otimes \mathbb{Q}_p`, that
+is, $`\mathbb{Q}_p[G]^n \oplus \mathbb{Q}_p`. If the kernel of {lean}`β` is projective, then it is
+isomorphic to $`\mathbb{Z}_p[G]`. -/
 theorem nonempty_ker_linearEquiv_of_relationModule_surjective {A : Type*} [AddCommGroup A]
     [Module ℤ_[p] A] [Module Λ A] [IsScalarTower ℤ_[p] Λ A] {g : ι → G}
     (hg : Subgroup.closure (Set.range g) = ⊤) {n : ℕ} (hι : Fintype.card ι = n + 2)

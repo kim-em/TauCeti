@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.Diagonal.Finite
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.Diagonal.Full
 public import TauCeti.Topology.Algebra.RestrictedProduct.Congr.Basic
 
+set_option doc.verso true
+
 /-!
 # Isometric transport of rational adelic diagonals
 
@@ -20,14 +22,14 @@ at almost every prime, they identify the finite adelic groups and carry the rati
 subgroups onto one another. This is the left-subgroup compatibility needed to transport adelic
 double-coset spaces. Adding the real place, the full adelic transports built from the scalar
 extensions of the rational isometry carry the full adelic diagonal subgroups onto one another in
-the same way, and so do the transports away from a set `S` of primes, built from the scalar
-extensions at the primes outside `S`. The assertions hold for orthogonal, special orthogonal and
+the same way, and so do the transports away from a set $`S` of primes, built from the scalar
+extensions at the primes outside $`S`. The assertions hold for orthogonal, special orthogonal and
 Spin points, without nondegeneracy assumptions on the quadratic forms.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
-* A. Weil, *Adeles and Algebraic Groups* (1982), Chapter I.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
+* A. Weil, _Adeles and Algebraic Groups_ (1982), Chapter I.
 -/
 
 public section
@@ -237,7 +239,7 @@ section Away
 
 variable (S : Set Nat.Primes)
 
-/-- Transport away from `S` by a rational isometry commutes with the orthogonal diagonal. -/
+/-- Transport away from {lean}`S` by a rational isometry commutes with the orthogonal diagonal. -/
 theorem awayAdelicOrthogonalCongr_comp_awayAdelicOrthogonalDiagonal
     (he : ∀ᶠ p : {p : Nat.Primes // p ∉ S} in cofinite,
       Set.BijOn (e.baseChange ℚ_[p.val]).orthogonalGroupCongr
@@ -251,7 +253,7 @@ theorem awayAdelicOrthogonalCongr_comp_awayAdelicOrthogonalDiagonal
     awayAdelicOrthogonalDiagonal_apply]
   exact (e.orthogonalGroupBaseChange_congr (A := ℚ_[p.val]) g).symm
 
-/-- Transport away from `S` by a rational isometry carries the rational orthogonal diagonal
+/-- Transport away from {lean}`S` by a rational isometry carries the rational orthogonal diagonal
 subgroup onto the target rational diagonal subgroup. -/
 theorem map_range_awayAdelicOrthogonalDiagonal_of_isometry
     (he : ∀ᶠ p : {p : Nat.Primes // p ∉ S} in cofinite,
@@ -266,7 +268,7 @@ theorem map_range_awayAdelicOrthogonalDiagonal_of_isometry
     MonoidHom.range_comp, MonoidHom.range_eq_top.mpr e.orthogonalGroupCongr.surjective,
     ← MonoidHom.range_eq_map]
 
-/-- Transport away from `S` by a rational isometry commutes with the Spin diagonal. -/
+/-- Transport away from {lean}`S` by a rational isometry commutes with the Spin diagonal. -/
 theorem awayAdelicSpinCongr_comp_awayAdelicSpinDiagonal
     (hs : ∀ᶠ p : {p : Nat.Primes // p ∉ S} in cofinite,
       Set.BijOn (e.baseChange ℚ_[p.val]).spinGroupEquiv (U.spin p.val) (U'.spin p.val)) :
@@ -278,7 +280,7 @@ theorem awayAdelicSpinCongr_comp_awayAdelicSpinDiagonal
     awayAdelicSpinDiagonal_apply]
   exact (e.spinGroupBaseChange_spinGroupEquiv (A := ℚ_[p.val]) x).symm
 
-/-- Transport away from `S` by a rational isometry carries the rational Spin diagonal subgroup
+/-- Transport away from {lean}`S` by a rational isometry carries the rational Spin diagonal subgroup
 onto the target rational diagonal subgroup. -/
 theorem map_range_awayAdelicSpinDiagonal_of_isometry
     (hs : ∀ᶠ p : {p : Nat.Primes // p ∉ S} in cofinite,
@@ -293,7 +295,7 @@ theorem map_range_awayAdelicSpinDiagonal_of_isometry
 
 variable [FiniteDimensional ℚ V] [FiniteDimensional ℚ W]
 
-/-- Transport away from `S` by a rational isometry commutes with the special orthogonal
+/-- Transport away from {lean}`S` by a rational isometry commutes with the special orthogonal
 diagonal. -/
 theorem awayAdelicSpecialOrthogonalCongr_comp_awayAdelicSpecialOrthogonalDiagonal
     (hso : ∀ᶠ p : {p : Nat.Primes // p ∉ S} in cofinite,
@@ -308,7 +310,7 @@ theorem awayAdelicSpecialOrthogonalCongr_comp_awayAdelicSpecialOrthogonalDiagona
     awayAdelicSpecialOrthogonalDiagonal_apply]
   exact (e.specialOrthogonalGroupBaseChange_congr (A := ℚ_[p.val]) g).symm
 
-/-- Transport away from `S` by a rational isometry carries the rational special orthogonal
+/-- Transport away from {lean}`S` by a rational isometry carries the rational special orthogonal
 diagonal subgroup onto the target rational diagonal subgroup. -/
 theorem map_range_awayAdelicSpecialOrthogonalDiagonal_of_isometry
     (hso : ∀ᶠ p : {p : Nat.Primes // p ∉ S} in cofinite,

@@ -10,6 +10,8 @@ public import TauCeti.Algebra.QuadraticAlgebra.CoordinateSet
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 
+set_option doc.verso true
+
 /-!
 # Reduction of coordinate rectangles
 
@@ -28,7 +30,7 @@ namespace QuadraticAlgebra
 variable (a b : ℤ) (m : ℕ)
 
 /-- At positive modulus, a rectangle with injectively reduced coordinates has at most
-`m²` elements. The positivity hypothesis is essential for this finite ambient bound. -/
+$`m^2` elements. The positivity hypothesis is essential for this finite ambient bound. -/
 theorem ncard_setOf_re_mem_im_mem_le_sq [NeZero m] {U V : Set ℤ}
     (hU : Set.InjOn (Int.cast : ℤ → ZMod m) U)
     (hV : Set.InjOn (Int.cast : ℤ → ZMod m) V) :
@@ -52,7 +54,7 @@ theorem injOn_mapRingHom_setOf_re_mem_Ico_im_mem_Ico [NeZero m]
     ((CharP.intCast_injOn_Ico_iff (ZMod m) m s t).mpr hst)
     ((CharP.intCast_injOn_Ico_iff (ZMod m) m u v).mpr huv)
 
-/-- The endpoint-removed closed intervals `[s, s + m - 1]` and `[t, t + m - 1]`
+/-- The endpoint-removed closed intervals $`[s, s + m - 1]` and $`[t, t + m - 1]`
 give an injectively reduced coordinate rectangle. -/
 theorem injOn_mapRingHom_setOf_re_mem_Icc_im_mem_Icc [NeZero m] (s t : ℤ) :
     Set.InjOn (mapRingHom (Int.castRingHom (ZMod m)) a b)

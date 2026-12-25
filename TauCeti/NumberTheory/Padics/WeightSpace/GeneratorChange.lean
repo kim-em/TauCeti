@@ -6,28 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.Padics.WeightSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the principal generator of weight coordinates
 
-For a unit `u : ℤ_pˣ`, the generator `γ ^ u = exp(q u)` is the image of `u` under
-`unitsPrincipalLogEquiv.symm`. Evaluating a weight at this generator changes its coordinate by
-`T ↦ (1 + T) ^ u - 1`. Here the power is Mathlib's actual continuous binomial character
-`PadicInt.addChar_of_value_at_one`, whose Mahler series has coefficients `T ^ n`.
+For a unit $`u : \mathbb{Z}_p^x`, the generator $`\gamma^u = \exp(q u)` is the image of $`u` under
+the inverse of {name (full := TauCeti.unitsPrincipalLogEquiv)}`unitsPrincipalLogEquiv`.
+Evaluating a weight at this generator changes its coordinate by
+$`T \mapsto (1 + T)^u - 1`. Here the power is Mathlib's actual continuous binomial character
+{name}`PadicInt.addChar_of_value_at_one`, whose Mahler series has coefficients $`T^n`.
 
-`weightCoordChangeEquiv` packages this change on topologically nilpotent elements of an arbitrary
-complete ultrametric normed `ℤ_p`-algebra with contractive scalar action. Its inverse uses `u⁻¹`;
-commutativity and a multiplicative norm are not required. `WeightSpace.coordAt` is the coordinate
-of an actual weight at the new generator.
-`WeightSpace.coordAt_eq_weightCoordChangeEquiv` identifies the two.
+{forward (full := TauCeti.weightCoordChangeEquiv)}`weightCoordChangeEquiv` packages this change on
+topologically nilpotent elements of an arbitrary complete ultrametric normed $`\mathbb{Z}_p`-algebra
+with contractive scalar action. Its inverse uses $`u^{-1}`; commutativity and a multiplicative norm
+are not required. {forward (full := TauCeti.WeightSpace.coordAt)}`WeightSpace.coordAt` is the
+coordinate of an actual weight at the new generator.
+{forward (full := TauCeti.WeightSpace.coordAt_eq_weightCoordChangeEquiv)}`WeightSpace.coordAt_eq_weightCoordChangeEquiv`
+identifies the two.
 
 The construction transports precomposition of additive characters through Mathlib's
-`PadicInt.continuousAddCharEquiv`, rather than defining another binomial power operation.
+{name}`PadicInt.continuousAddCharEquiv`, rather than defining another binomial power operation.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.3.
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §§3–4.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.3.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §§3–4.
 -/
 
 public section
@@ -40,8 +46,8 @@ variable (p : ℕ) [Fact p.Prime]
 variable (R : Type*) [NormedRing R] [Algebra ℤ_[p] R] [IsBoundedSMul ℤ_[p] R]
   [IsUltrametricDist R] [CompleteSpace R]
 
-/-- Changing the principal generator by `γ ↦ γ ^ u` changes a topologically nilpotent
-coordinate by `T ↦ (1 + T) ^ u - 1`. The inverse changes the generator by `u⁻¹`. -/
+/-- Changing the principal generator by $`\gamma \mapsto \gamma^u` changes a topologically nilpotent
+coordinate by $`T \mapsto (1 + T)^u - 1`. The inverse changes the generator by $`u^{-1}`. -/
 noncomputable def weightCoordChangeEquiv (u : ℤ_[p]ˣ) :
     {t : R // Tendsto (t ^ ·) atTop (𝓝 0)} ≃ {t : R // Tendsto (t ^ ·) atTop (𝓝 0)} :=
   let e : {κ : AddChar ℤ_[p] R // Continuous κ} ≃
@@ -57,7 +63,7 @@ noncomputable def weightCoordChangeEquiv (u : ℤ_[p]ˣ) :
 
 variable {p R}
 
-/-- The generator change is evaluation of the native binomial character at `u`, minus one. -/
+/-- The generator change is evaluation of the native binomial character at {lean}`u`, minus one. -/
 theorem coe_weightCoordChangeEquiv_apply (u : ℤ_[p]ˣ)
     (t : {t : R // Tendsto (t ^ ·) atTop (𝓝 0)}) :
     (weightCoordChangeEquiv p R u t : R) =
@@ -65,7 +71,7 @@ theorem coe_weightCoordChangeEquiv_apply (u : ℤ_[p]ˣ)
   rcases t with ⟨t, ht⟩
   simp [weightCoordChangeEquiv, PadicInt.continuousAddCharEquiv_apply]
 
-/-- The binomial character in the new coordinate is the original one evaluated at `u * s`. -/
+/-- The binomial character in the new coordinate is the original one evaluated at $`u \cdot s`. -/
 theorem addChar_of_value_at_one_weightCoordChangeEquiv (u : ℤ_[p]ˣ)
     (t : {t : R // Tendsto (t ^ ·) atTop (𝓝 0)}) (s : ℤ_[p]) :
     PadicInt.addChar_of_value_at_one (weightCoordChangeEquiv p R u t).val
@@ -92,7 +98,7 @@ theorem weightCoordChangeEquiv_one : weightCoordChangeEquiv p R 1 = Equiv.refl _
   ext t
   simp [coe_weightCoordChangeEquiv_apply]
 
-/-- Successive changes of generator multiply their `p`-adic exponents. -/
+/-- Successive changes of generator multiply their {lean}`p`-adic exponents. -/
 theorem weightCoordChangeEquiv_mul_apply (u v : ℤ_[p]ˣ)
     (t : {t : R // Tendsto (t ^ ·) atTop (𝓝 0)}) :
     weightCoordChangeEquiv p R (u * v) t =
@@ -122,7 +128,8 @@ section Ring
 
 variable {S : Type*} [Ring S] [TopologicalSpace S]
 
-/-- The coordinate `κ(γ ^ u) - 1` obtained from the principal generator `γ ^ u = exp(q u)`. -/
+/-- The coordinate $`\kappa(\gamma^u) - 1` obtained from the principal generator
+$`\gamma^u = \exp(q u)`. -/
 noncomputable def coordAt (κ : WeightSpace p S) (u : ℤ_[p]ˣ) : S :=
   κ ((unitsPrincipalLogEquiv p).symm (.ofAdd (u : ℤ_[p]))) - 1
 
@@ -145,8 +152,8 @@ theorem tendsto_coordAt_pow (κ : WeightSpace p R) (u : ℤ_[p]ˣ) :
   simpa [χ, coordAt_eq_principalChar_sub_one] using χ.tendsto_eval_one_sub_pow
     (κ.continuous_principalChar.comp (continuous_const.mul continuous_id))
 
-/-- **Change of principal generator for a weight.** Its new coordinate is
-`(1 + T_κ) ^ u - 1`, using the continuous binomial character. -/
+/-- *Change of principal generator for a weight.* Its new coordinate is
+$`(1 + T_{\kappa})^u - 1`, using the continuous binomial character. -/
 theorem coordAt_eq_weightCoordChangeEquiv (κ : WeightSpace p R) (u : ℤ_[p]ˣ) :
     κ.coordAt u = (weightCoordChangeEquiv p R u ⟨κ.coord, κ.tendsto_coord_pow⟩ : R) := by
   rw [coordAt_eq_principalChar_sub_one, coe_weightCoordChangeEquiv_apply,

@@ -10,43 +10,53 @@ import TauCeti.Analysis.InnerProductSpace.Gram.ChangeOfFamily
 public import TauCeti.Algebra.QuadraticAlgebra.Basic
 public import TauCeti.Analysis.InnerProductSpace.Euclidean.Weighted
 public import TauCeti.NumberTheory.NumberField.Quadratic.EmbeddingBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Euclidean realizations and integer Gram matrices for `ℤ[√d]`-families
+# Euclidean realizations and integer Gram matrices for $`\mathbb{Z}[\sqrt{d}]`-families
 
-A tuple `v : κ → QuadraticAlgebra ℤ d 0` maps `ℤ`-linearly into `EuclideanSpace ℝ (κ × Fin 2)`
-via `QuadraticAlgebra.famToLp d κ`, defined as the composition of integer coordinate extraction
-`QuadraticAlgebra.famCoords d 0 κ` with `TauCeti.weightedToLp (QuadraticAlgebra.famWeight d κ)`
-(scaling the real part by `√2` and the imaginary part by `√(2 * |d|)`). This map is injective for
-an arbitrary index type `κ` whenever `d ≠ 0` (`QuadraticAlgebra.famToLp_injective`). When `κ` is
-finite (`[Fintype κ]`), its real inner product recovers the weighted Euclidean integer Gram pairing
-`QuadraticAlgebra.intGram d v i j =`
-`∑ k, 2 * ((v i k).re * (v j k).re + |d| * (v i k).im * (v j k).im)`, and its squared Euclidean
-norm equals the sum over `k` of `‖σ₊ (v k)‖ ^ 2 + ‖σ₋ (v k)‖ ^ 2`, where
-`σ₊ = QuadraticAlgebra.sqrtEmbedding (d : ℚ)` and `σ₋ = QuadraticAlgebra.negSqrtEmbedding (d : ℚ)`
-evaluated via `algebraMap (QuadraticAlgebra ℤ d 0) (QuadraticAlgebra ℚ d ((0 : ℤ) : ℚ))`. For a
-family `v : ι → κ → QuadraticAlgebra ℤ d 0` of finite `κ`-tuples, `QuadraticAlgebra.intGram d v` is
-defined without requiring the matrix index type `ι` to be finite.
+A tuple {forward_lean}`v : κ → QuadraticAlgebra ℤ d 0` maps $`\mathbb{Z}`-linearly into
+{forward_lean}`EuclideanSpace ℝ (κ × Fin 2)` via {forward_lean}`QuadraticAlgebra.famToLp d κ`,
+defined as the composition of integer coordinate extraction
+{forward_lean}`QuadraticAlgebra.famCoords d 0 κ` with {name}`TauCeti.weightedToLp` applied to
+{forward_lean}`QuadraticAlgebra.famWeight d κ` (scaling the real part by $`\sqrt{2}` and the
+imaginary part by $`\sqrt{2 \cdot |d|}`). This map is injective for an arbitrary index type
+$`\kappa` whenever $`d \ne 0` ({forward}`QuadraticAlgebra.famToLp_injective`). When $`\kappa` is
+finite ({forward_lean}`[Fintype κ]`), its real inner product recovers the weighted Euclidean integer
+Gram pairing {forward_lean}`QuadraticAlgebra.intGram d v i j` =
+$`\sum_k 2 \left(\operatorname{re}(v(i, k)) \operatorname{re}(v(j, k)) + |d| \operatorname{im}(v(i, k)) \operatorname{im}(v(j, k))\right)`,
+and its squared Euclidean norm equals the sum over $`k` of
+$`\|\sigma_+ (v k)\|^2 + \|\sigma_- (v k)\|^2`, where $`\sigma_+` =
+{forward_lean}`QuadraticAlgebra.sqrtEmbedding (d : ℚ)` and $`\sigma_-` =
+{forward_lean}`QuadraticAlgebra.negSqrtEmbedding (d : ℚ)` evaluated via
+{forward_lean}`algebraMap (QuadraticAlgebra ℤ d 0) (QuadraticAlgebra ℚ d ((0 : ℤ) : ℚ))`. For a
+family {forward_lean}`v : ι → κ → QuadraticAlgebra ℤ d 0` of finite $`\kappa`-tuples,
+{forward}`QuadraticAlgebra.intGram` of $`d` and $`v` is defined without requiring the matrix index
+type $`\iota` to be finite.
 
 ## Main results
 
-* `QuadraticAlgebra.famWeight`: real coordinate weights `2` and `2 * |d|`.
-* `QuadraticAlgebra.famWeight_pos`: positivity of `QuadraticAlgebra.famWeight` when `d ≠ 0`.
-* `QuadraticAlgebra.famToLp`: bundled `ℤ`-linear Euclidean realization
-  `(κ → QuadraticAlgebra ℤ d 0) →ₗ[ℤ] EuclideanSpace ℝ (κ × Fin 2)`.
-* `QuadraticAlgebra.famToLp_injective`: injectivity of `QuadraticAlgebra.famToLp` when `d ≠ 0`
-  (for arbitrary `κ`).
-* `QuadraticAlgebra.famToLp_apply`: pointwise evaluation via `TauCeti.weightedToLp`.
-* `QuadraticAlgebra.famToLp_ofLp_zero`, `QuadraticAlgebra.famToLp_ofLp_one`: coordinate
-  evaluations.
-* `QuadraticAlgebra.inner_famToLp`, `QuadraticAlgebra.norm_sq_famToLp`: inner product and
-  squared norm formulas when `[Fintype κ]`.
-* `QuadraticAlgebra.intGram`, `QuadraticAlgebra.mul_dvd_intGram`,
-  `QuadraticAlgebra.map_intGram_eq_gram`: integer Gram matrix of a family
-  `ι → κ → QuadraticAlgebra ℤ d 0` of finite `κ`-tuples (`[Fintype κ]`, arbitrary `ι`), entry
-  divisibility from pointwise scalar divisors, and agreement with `Matrix.gram ℝ`.
-* `QuadraticAlgebra.intGram_sum_smul`: the change-of-family law
-  `intGram d (fun i ↦ ∑ j, U i j • v j) = U * intGram d v * Uᵀ`.
+* {forward}`QuadraticAlgebra.famWeight`: real coordinate weights $`2` and $`2 \cdot |d|`.
+* {forward}`QuadraticAlgebra.famWeight_pos`: positivity of {forward}`QuadraticAlgebra.famWeight`
+  when $`d \ne 0`.
+* {forward}`QuadraticAlgebra.famToLp`: bundled $`\mathbb{Z}`-linear Euclidean realization
+  {forward_lean}`(κ → QuadraticAlgebra ℤ d 0) →ₗ[ℤ] EuclideanSpace ℝ (κ × Fin 2)`.
+* {forward}`QuadraticAlgebra.famToLp_injective`: injectivity of {forward}`QuadraticAlgebra.famToLp`
+  when $`d \ne 0` (for arbitrary $`\kappa`).
+* {forward}`QuadraticAlgebra.famToLp_apply`: pointwise evaluation via {name}`TauCeti.weightedToLp`.
+* {forward}`QuadraticAlgebra.famToLp_ofLp_zero`, {forward}`QuadraticAlgebra.famToLp_ofLp_one`:
+  coordinate evaluations.
+* {forward}`QuadraticAlgebra.inner_famToLp`, {forward}`QuadraticAlgebra.norm_sq_famToLp`: inner
+  product and squared norm formulas when {forward_lean}`[Fintype κ]`.
+* {forward}`QuadraticAlgebra.intGram`, {forward}`QuadraticAlgebra.mul_dvd_intGram`,
+  {forward}`QuadraticAlgebra.map_intGram_eq_gram`: integer Gram matrix of a family
+  {forward_lean}`ι → κ → QuadraticAlgebra ℤ d 0` of finite $`\kappa`-tuples
+  ({forward_lean}`[Fintype κ]`, arbitrary $`\iota`), entry divisibility from pointwise scalar
+  divisors, and agreement with {name}`Matrix.gram` over $`\mathbb{R}`.
+* {forward}`QuadraticAlgebra.intGram_sum_smul`: the change-of-family law
+  $`\operatorname{intGram}(d, i \mapsto \sum_j U_{ij} \cdot v_j) = U \cdot \operatorname{intGram}(d, v) \cdot U^\top`.
 -/
 
 public section
@@ -55,17 +65,17 @@ open scoped InnerProductSpace
 
 namespace QuadraticAlgebra
 
-/-- Real coordinate weights for `QuadraticAlgebra.famToLp`: `2` on real-part coordinates `(k, 0)`
-and `2 * |d|` on imaginary-part coordinates `(k, 1)`. -/
+/-- Real coordinate weights for {forward}`QuadraticAlgebra.famToLp`: $`2` on real-part coordinates
+$`(k, 0)` and $`2 \cdot |d|` on imaginary-part coordinates $`(k, 1)`. -/
 def famWeight (d : ℤ) (κ : Type*) (p : κ × Fin 2) : ℝ :=
   if p.2 = 0 then 2 else 2 * d.natAbs
 
-/-- Nonnegativity of `QuadraticAlgebra.famWeight`. -/
+/-- Nonnegativity of {name}`QuadraticAlgebra.famWeight`. -/
 theorem famWeight_nonneg (d : ℤ) (κ : Type*) (p : κ × Fin 2) : 0 ≤ famWeight d κ p := by
   dsimp [famWeight]
   split_ifs <;> positivity
 
-/-- Positivity of `QuadraticAlgebra.famWeight` whenever `d ≠ 0`. -/
+/-- Positivity of {name}`QuadraticAlgebra.famWeight` whenever $`d \ne 0`. -/
 theorem famWeight_pos {d : ℤ} (hd : d ≠ 0) (κ : Type*) (p : κ × Fin 2) :
     0 < famWeight d κ p := by
   dsimp [famWeight]
@@ -74,33 +84,36 @@ theorem famWeight_pos {d : ℤ} (hd : d ≠ 0) (κ : Type*) (p : κ × Fin 2) :
   · have : (0 : ℝ) < d.natAbs := Nat.cast_pos.mpr (Int.natAbs_pos.mpr hd)
     positivity
 
-/-- Weight `2` on real-part coordinates `(k, 0)` in `QuadraticAlgebra.famWeight`. -/
+/-- Weight $`2` on real-part coordinates $`(k, 0)` in {name}`QuadraticAlgebra.famWeight`. -/
 @[simp]
 theorem famWeight_zero (d : ℤ) {κ : Type*} (k : κ) : famWeight d κ (k, 0) = 2 := by
   simp [famWeight]
 
-/-- Weight `2 * |d|` on imaginary-part coordinates `(k, 1)` in `QuadraticAlgebra.famWeight`. -/
+/-- Weight $`2 \cdot |d|` on imaginary-part coordinates $`(k, 1)` in
+{name}`QuadraticAlgebra.famWeight`. -/
 @[simp]
 theorem famWeight_one (d : ℤ) {κ : Type*} (k : κ) :
     famWeight d κ (k, 1) = 2 * d.natAbs := by
   simp [famWeight]
 
-/-- Bundled `ℤ`-linear Euclidean realization of a tuple in `(QuadraticAlgebra ℤ d 0) ^ κ`. When
-`κ` is finite (`[Fintype κ]`), its real inner product recovers the weighted Euclidean pairing
-`∑ k, 2 * (re₁ * re₂ + |d| * im₁ * im₂)`. -/
+/-- Bundled $`\mathbb{Z}`-linear Euclidean realization of a tuple in
+{lean}`κ → QuadraticAlgebra ℤ d 0`. When {lean}`κ` is finite ({lean}`[Fintype κ]`), its real inner
+product recovers the weighted Euclidean pairing
+$`\sum_k 2 (\operatorname{re}_1 \operatorname{re}_2 + |d| \operatorname{im}_1 \operatorname{im}_2)`.
+-/
 noncomputable def famToLp (d : ℤ) (κ : Type*) :
     (κ → QuadraticAlgebra ℤ d 0) →ₗ[ℤ] EuclideanSpace ℝ (κ × Fin 2) :=
   ((TauCeti.weightedToLp (famWeight d κ)).restrictScalars ℤ).comp
     (((Int.castRingHom ℝ).toAddMonoidHom.toIntLinearMap.compLeft (κ × Fin 2)).comp
       (famCoords d 0 κ).toLinearMap)
 
-/-- Applying `QuadraticAlgebra.famToLp` evaluates `TauCeti.weightedToLp` on
-`QuadraticAlgebra.famCoords` cast to `ℝ`. -/
+/-- Applying {name}`QuadraticAlgebra.famToLp` evaluates {name}`TauCeti.weightedToLp` on
+{name}`QuadraticAlgebra.famCoords` cast to $`\mathbb{R}`. -/
 theorem famToLp_apply (d : ℤ) {κ : Type*} (v : κ → QuadraticAlgebra ℤ d 0) :
     famToLp d κ v = TauCeti.weightedToLp (famWeight d κ) (fun p ↦ (famCoords d 0 κ v p : ℝ)) := by
   rfl
 
-/-- `QuadraticAlgebra.famToLp d κ` is injective whenever `d ≠ 0`. -/
+/-- {lean}`QuadraticAlgebra.famToLp d κ` is injective whenever $`d \ne 0`. -/
 theorem famToLp_injective {d : ℤ} (hd : d ≠ 0) (κ : Type*) :
     Function.Injective (famToLp d κ) := by
   intro v w h
@@ -108,20 +121,20 @@ theorem famToLp_injective {d : ℤ} (hd : d ≠ 0) (κ : Type*) :
   exact (famCoords d 0 κ).injective <|
     Int.cast_injective.comp_left ((TauCeti.weightedToLp_injective (famWeight_pos hd κ)) h)
 
-/-- Real-part coordinate evaluation of `QuadraticAlgebra.famToLp`. -/
+/-- Real-part coordinate evaluation of {name}`QuadraticAlgebra.famToLp`. -/
 @[simp]
 theorem famToLp_ofLp_zero (d : ℤ) {κ : Type*} (v : κ → QuadraticAlgebra ℤ d 0) (k : κ) :
     (famToLp d κ v).ofLp (k, 0) = Real.sqrt 2 * (v k).re := by
   simp [famToLp_apply]
 
-/-- Imaginary-part coordinate evaluation of `QuadraticAlgebra.famToLp`. -/
+/-- Imaginary-part coordinate evaluation of {name}`QuadraticAlgebra.famToLp`. -/
 @[simp]
 theorem famToLp_ofLp_one (d : ℤ) {κ : Type*} (v : κ → QuadraticAlgebra ℤ d 0) (k : κ) :
     (famToLp d κ v).ofLp (k, 1) = Real.sqrt (2 * d.natAbs) * (v k).im := by
   simp [famToLp_apply]
 
-/-- Inner product of two `QuadraticAlgebra ℤ d 0`-tuple realizations over a finite coordinate type
-`κ` in terms of coordinates. -/
+/-- Inner product of two {lean}`QuadraticAlgebra ℤ d 0`-tuple realizations over a finite coordinate
+type {lean}`κ` in terms of coordinates. -/
 theorem inner_famToLp (d : ℤ) {κ : Type*} [Fintype κ] (v w : κ → QuadraticAlgebra ℤ d 0) :
     ⟪famToLp d κ v, famToLp d κ w⟫_ℝ =
       ((∑ k : κ, 2 * ((v k).re * (w k).re + (d.natAbs : ℤ) * (v k).im * (w k).im) : ℤ) : ℝ) := by
@@ -134,8 +147,9 @@ theorem inner_famToLp (d : ℤ) {κ : Type*} [Fintype κ] (v w : κ → Quadrati
     Int.cast_abs, RCLike.ofReal_real_eq_id, id_eq, RCLike.inner_apply, conj_trivial]
   ring
 
-/-- Squared norm of a `QuadraticAlgebra ℤ d 0`-tuple realization over a finite coordinate type
-`κ` in terms of `QuadraticAlgebra.sqrtEmbedding` and `QuadraticAlgebra.negSqrtEmbedding`. -/
+/-- Squared norm of a {lean}`QuadraticAlgebra ℤ d 0`-tuple realization over a finite coordinate type
+{lean}`κ` in terms of {name}`QuadraticAlgebra.sqrtEmbedding` and
+{name}`QuadraticAlgebra.negSqrtEmbedding`. -/
 theorem norm_sq_famToLp (d : ℤ) {κ : Type*} [Fintype κ] (v : κ → QuadraticAlgebra ℤ d 0) :
     ‖famToLp d κ v‖ ^ 2 =
       ∑ k : κ,
@@ -157,15 +171,17 @@ theorem norm_sq_famToLp (d : ℤ) {κ : Type*} [Fintype κ] (v : κ → Quadrati
   push_cast
   ring
 
-/-- Integer Gram matrix of a family `v : ι → κ → QuadraticAlgebra ℤ d 0` of finite `κ`-tuples
-(`[Fintype κ]`, with arbitrary index type `ι`) with respect to the weighted Euclidean pairing
-`∑ k, 2 * (re₁ * re₂ + |d| * im₁ * im₂)`. -/
+/-- Integer Gram matrix of a family {lean}`v : ι → κ → QuadraticAlgebra ℤ d 0` of finite
+{lean}`κ`-tuples ({lean}`[Fintype κ]`, with arbitrary index type {lean}`ι`) with respect to the
+weighted Euclidean pairing
+$`\sum_k 2 (\operatorname{re}_1 \operatorname{re}_2 + |d| \operatorname{im}_1 \operatorname{im}_2)`.
+-/
 def intGram (d : ℤ) {κ ι : Type*} [Fintype κ] (v : ι → κ → QuadraticAlgebra ℤ d 0) :
     Matrix ι ι ℤ :=
   Matrix.of fun i j ↦
     ∑ k : κ, 2 * ((v i k).re * (v j k).re + (d.natAbs : ℤ) * (v i k).im * (v j k).im)
 
-/-- Entry evaluation of `QuadraticAlgebra.intGram`. -/
+/-- Entry evaluation of {name}`QuadraticAlgebra.intGram`. -/
 @[simp]
 theorem intGram_apply (d : ℤ) {κ ι : Type*} [Fintype κ] (v : ι → κ → QuadraticAlgebra ℤ d 0)
     (i j : ι) :
@@ -173,8 +189,9 @@ theorem intGram_apply (d : ℤ) {κ ι : Type*} [Fintype κ] (v : ι → κ → 
       ∑ k : κ, 2 * ((v i k).re * (v j k).re + (d.natAbs : ℤ) * (v i k).im * (v j k).im) := by
   rfl
 
-/-- If integers `m` and `n` divide every entry of `v i` and `v j` in `QuadraticAlgebra ℤ d 0`,
-respectively, then `m * n` divides the `(i, j)` entry of `QuadraticAlgebra.intGram d v`. -/
+/-- If integers {lean}`m` and {lean}`n` divide every entry of {lean}`v i` and {lean}`v j` in
+{lean}`QuadraticAlgebra ℤ d 0`, respectively, then $`m \cdot n` divides the $`(i, j)` entry of
+{lean}`QuadraticAlgebra.intGram d v`. -/
 theorem mul_dvd_intGram (d : ℤ) {κ ι : Type*} [Fintype κ]
     {v : ι → κ → QuadraticAlgebra ℤ d 0} {i j : ι} {m n : ℤ}
     (hm : ∀ k, (m : QuadraticAlgebra ℤ d 0) ∣ v i k)
@@ -193,16 +210,17 @@ theorem mul_dvd_intGram (d : ℤ) {κ ι : Type*} [Fintype κ]
   exact dvd_add (mul_dvd_mul hm_re hn_re)
     (mul_dvd_mul (dvd_mul_of_dvd_right hm_im _) hn_im)
 
-/-- Coercing `QuadraticAlgebra.intGram d v` to `ℝ` produces the Euclidean Gram matrix of
-`famToLp d κ ∘ v`. -/
+/-- Coercing {lean}`QuadraticAlgebra.intGram d v` to $`\mathbb{R}` produces the Euclidean Gram
+matrix of {lean}`famToLp d κ ∘ v`. -/
 theorem map_intGram_eq_gram (d : ℤ) {κ ι : Type*} [Fintype κ]
     (v : ι → κ → QuadraticAlgebra ℤ d 0) :
     (intGram d v).map (Int.castRingHom ℝ) = Matrix.gram ℝ (fun i ↦ famToLp d κ (v i)) := by
   ext i j
   simp [Matrix.gram_apply, inner_famToLp]
 
-/-- **The integer Gram matrix under an integral change of family.** For
-`w i = ∑ j, U i j • v j`, `intGram d w = U * intGram d v * Uᵀ`. -/
+/-- *The integer Gram matrix under an integral change of family.* For
+$`w(i) = \sum_j U_{ij} \cdot v_j`,
+$`\operatorname{intGram}(d, w) = U \cdot \operatorname{intGram}(d, v) \cdot U^\top`. -/
 theorem intGram_sum_smul (d : ℤ) {κ ι μ : Type*} [Fintype κ] [Fintype ι] (U : Matrix μ ι ℤ)
     (v : ι → κ → QuadraticAlgebra ℤ d 0) :
     intGram d (fun i ↦ ∑ j, U i j • v j) = U * intGram d v * U.transpose := by

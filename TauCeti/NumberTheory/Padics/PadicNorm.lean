@@ -7,24 +7,28 @@ module
 
 public import Mathlib.NumberTheory.Chebyshev
 public import Mathlib.NumberTheory.Padics.PadicNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-adic norm of rational numbers
+# The $`p`-adic norm of rational numbers
 
 The norms of the reduced numerator and denominator are the truncated norm and
 the reciprocal local height respectively. These formulas translate conditions on
 a reduced fraction into separate conditions on its numerator and denominator.
 
-For a product of distinct primes with integer exponents, the norm at `p` reads off
-only the exponent at `p`, even when the product has a denominator.
+For a product of distinct primes with integer exponents, the norm at $`p` reads off
+only the exponent at $`p`, even when the product has a denominator.
 
-`Rat.min_one_norm_sub_le` compares the truncated distance to a `p`-adic target with the
+{forward}`Rat.min_one_norm_sub_le` compares the truncated distance to a $`p`-adic target with the
 distance after clearing the rational denominator.
 
-The `p`-part of `lcm(1, …, k)` is the largest power of `p` that is at most `k`, so
-`‖lcm(1, …, k)‖ ≥ k⁻¹` in `ℚ_[p]` (`Padic.inv_natCast_le_norm_lcmUpto`). This bounds the
-`p`-adic size of numbers whose denominators divide a power of `lcm(1, …, k)`, such as the divided
-derivatives of binomial polynomials.
+The $`p`-part of $`\operatorname{lcm}(1, \ldots, k)` is the largest power of $`p` that is at most
+$`k`, so $`\|\operatorname{lcm}(1, \ldots, k)\| \ge k^{-1}` in $`\mathbb{Q}_p`
+({forward}`Padic.inv_natCast_le_norm_lcmUpto`). This bounds the $`p`-adic size of numbers whose
+denominators divide a power of $`\operatorname{lcm}(1, \ldots, k)`, such as the divided derivatives
+of binomial polynomials.
 -/
 
 public section
@@ -34,7 +38,7 @@ namespace padicNorm
 variable {p : ℕ} [hp : Fact p.Prime]
 
 /-- A prime cannot divide both terms of a reduced fraction, so at least one of their
-p-adic norms is `1`. -/
+p-adic norms is $`1`. -/
 theorem num_eq_one_or_den_eq_one (x : ℚ) :
     padicNorm p x.num = 1 ∨ padicNorm p x.den = 1 := by
   rw [int_eq_one_iff, nat_eq_one_iff, Int.natCast_dvd]
@@ -61,8 +65,8 @@ end padicNorm
 
 namespace Nat.Primes
 
-/-- The `p`-adic norm of a finite product of prime powers is `p` raised to the negative
-of its exponent in the product, and is `1` if `p` is not among the factors. -/
+/-- The {lean}`p`-adic norm of a finite product of prime powers is {lean}`p` raised to the negative
+of its exponent in the product, and is $`1` if {lean}`p` is not among the factors. -/
 theorem padicNorm_prod_prime_zpow (p : Nat.Primes) (S : Finset Nat.Primes) (e : Nat.Primes → ℤ) :
     padicNorm (p : ℕ) (∏ q ∈ S, (q.val : ℚ) ^ e q) =
       if p ∈ S then (p.val : ℚ) ^ (-e p) else 1 := by
@@ -89,8 +93,9 @@ end Nat.Primes
 
 namespace Rat
 
-/-- The truncated `p`-adic distance from a rational number `x` to `γ` is at most
-`max 1 ‖γ‖ ‖x.den‖ ‖x - γ‖`, that is, `max 1 ‖γ‖ ‖x.num - x.den γ‖`. -/
+/-- The truncated {lean}`p`-adic distance from a rational number {lean}`x` to {lean}`γ` is at most
+{lean}`max 1 ‖γ‖ * (‖(x.den : ℚ_[p])‖ * ‖(x : ℚ_[p]) - γ‖)`, that is,
+{lean}`max 1 ‖γ‖ * ‖(x.num : ℚ_[p]) - x.den * γ‖`. -/
 theorem min_one_norm_sub_le {p : ℕ} [Fact p.Prime] (x : ℚ) (γ : ℚ_[p]) :
     min 1 ‖(x : ℚ_[p]) - γ‖ ≤ max 1 ‖γ‖ * (‖(x.den : ℚ_[p])‖ * ‖(x : ℚ_[p]) - γ‖) := by
   set D := ‖(x.den : ℚ_[p])‖
@@ -128,8 +133,9 @@ namespace Padic
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- The `p`-adic norm of `lcm(1, …, k)` is the reciprocal of its `p`-part,
-`p ^ ⌊log_p k⌋`. This also holds for `k = 0`, when `Nat.lcmUpto 0 = 1`. -/
+/-- The {lean}`p`-adic norm of $`\operatorname{lcm}(1, \ldots, k)` is the reciprocal of its
+{lean}`p`-part, $`p^{\lfloor \log_p k \rfloor}`. This also holds for $`k = 0`, when
+{lean}`Nat.lcmUpto 0 = 1`. -/
 theorem norm_lcmUpto (k : ℕ) :
     ‖(Nat.lcmUpto k : ℚ_[p])‖ = ((p : ℝ) ^ Nat.log p k)⁻¹ := by
   have hp : p.Prime := Fact.out
@@ -139,8 +145,9 @@ theorem norm_lcmUpto (k : ℕ) :
   rw [← Nat.ordProj_mul_ordCompl_eq_self (Nat.lcmUpto k) p, Nat.cast_mul, norm_mul, hcompl,
     mul_one, Nat.factorization_lcmUpto k hp, Nat.cast_pow, norm_pow, Padic.norm_p, inv_pow]
 
-/-- The `p`-part of `lcm(1, …, k)` is `p ^ ⌊log_p k⌋ ≤ k`, so its `p`-adic norm is at least
-`k⁻¹`. For `k = 0` both sides are trivial: `0⁻¹ = 0` and `lcm(1, …, 0) = 1`. -/
+/-- The {lean}`p`-part of $`\operatorname{lcm}(1, \ldots, k)` is
+$`p^{\lfloor \log_p k \rfloor} \le k`, so its {lean}`p`-adic norm is at least $`k^{-1}`. For
+$`k = 0` both sides are trivial: $`0^{-1} = 0` and $`\operatorname{lcm}(1, \ldots, 0) = 1`. -/
 theorem inv_natCast_le_norm_lcmUpto (k : ℕ) : (k : ℝ)⁻¹ ≤ ‖(Nat.lcmUpto k : ℚ_[p])‖ := by
   rcases eq_or_ne k 0 with rfl | hk
   · simp

@@ -14,52 +14,60 @@ import TauCeti.NumberTheory.LocalField.QuadraticForm.OddResidue.Padic
 import TauCeti.NumberTheory.QuadraticForm.Global.ArchimedeanSymbol
 import TauCeti.NumberTheory.QuadraticForm.Global.HilbertSymbol
 import TauCeti.NumberTheory.QuadraticForm.Global.Squares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local-to-global representation by the norm plane `⟨1, -d⟩`
+# Local-to-global representation by the norm plane $`\langle1, -d\rangle`
 
-For an element `d` of a number field `K`, the binary norm plane `⟨1, -d⟩`, written in
-coordinates as `x² - d y²`, represents a scalar `a ∈ K` over `K` if and only if it represents `a`
-at every finite and every real place (`QuadraticForm.LocallyRepresentsScalar`).
+For an element $`d` of a number field $`K`, the binary norm plane $`\langle1, -d\rangle`, written in
+coordinates as $`x^2 - d y^2`, represents a scalar $`a \in K` over $`K` if and only if it represents
+$`a` at every finite and every real place ({name}`QuadraticForm.LocallyRepresentsScalar`).
 
-When `d` is not a square in `K` and `a` is nonzero, `⟨1, -d⟩` is the norm form of the quadratic
-field extension `K(√d) / K`, and the arithmetic core is Hasse's norm theorem in coordinates
-(`TauCeti.ClassFieldTheory.exists_sq_sub_mul_sq_iff_forall_completion`). At each finite place the
-canonical diagonal localization identifies local scalar representation with solvability of
-`a = x² - d y²` in `K_v`; at each infinite place the archimedean Hilbert symbol identifies
-solvability in `w.Completion` with the real-place Hilbert symbol when `w` is real
-(`TauCeti.hilbertSymbol_completion_eq_unitAtRealPlace`) and makes it automatic when `w` is complex
-(`TauCeti.hilbertSymbol_completion_eq_one_of_isComplex`). When `d` is a nonzero square in `K`, the
-plane `⟨1, -d⟩` is regular and isotropic over `K`, so it already represents every scalar globally.
-When `d = 0`, the plane `⟨1, 0⟩` represents exactly the squares, and the global square theorem
-(`TauCeti.isSquare_iff_forall_isSquare_algebraMap_adicCompletion`) gives the principle.
+When $`d` is not a square in $`K` and $`a` is nonzero, $`\langle1, -d\rangle` is the norm form of
+the quadratic field extension $`K(\sqrt{d}) / K`, and the arithmetic core is Hasse's norm theorem in
+coordinates ({name}`TauCeti.ClassFieldTheory.exists_sq_sub_mul_sq_iff_forall_completion`). At each
+finite place the canonical diagonal localization identifies local scalar representation with
+solvability of $`a = x^2 - d y^2` in $`K_v`; at each infinite place the archimedean Hilbert symbol
+identifies solvability in {name}`NumberField.InfinitePlace.Completion` of $`w` with the real-place
+Hilbert symbol when $`w` is real ({name}`TauCeti.hilbertSymbol_completion_eq_unitAtRealPlace`) and
+makes it automatic when $`w` is complex
+({name}`TauCeti.hilbertSymbol_completion_eq_one_of_isComplex`). When $`d` is a nonzero square in
+$`K`, the plane $`\langle1, -d\rangle` is regular and isotropic over $`K`, so it already represents
+every scalar globally. When $`d = 0`, the plane $`\langle1, 0\rangle` represents exactly the
+squares, and the global square theorem
+({name}`TauCeti.isSquare_iff_forall_isSquare_algebraMap_adicCompletion`) gives the principle.
 
-Reading unit representation of `⟨1, -d⟩` through the norm-equation Hilbert symbol
-(`TauCeti.mem_unitValueSet_binary_one_neg_iff_hilbertSymbol_eq_one`) yields the local-to-global
-triviality criterion for `TauCeti.hilbertSymbol` over number fields.
+Reading unit representation of $`\langle1, -d\rangle` through the norm-equation Hilbert symbol
+({name}`TauCeti.mem_unitValueSet_binary_one_neg_iff_hilbertSymbol_eq_one`) yields the
+local-to-global triviality criterion for {name}`TauCeti.hilbertSymbol` over number fields.
 
 ## Main results
 
-* `QuadraticForm.represents_atFinitePlace_weightedSumSquares_one_neg_iff` and
-  `QuadraticForm.represents_atRealPlace_weightedSumSquares_one_neg_iff`: local representation of a
-  global scalar by `⟨1, -d⟩` as solvability of `a = x² - d y²` in `K_v` or `ℝ`.
-* `QuadraticForm.represents_atFinitePlace_weightedSumSquares_one_neg_iff_hilbertSymbol_eq_one` and
-  `QuadraticForm.represents_atRealPlace_weightedSumSquares_one_neg_iff_hilbertSymbol_eq_one`:
-  local representation of a global unit by `⟨1, -d⟩` as positivity of the localized Hilbert symbol.
-* `QuadraticForm.represents_weightedSumSquares_one_neg_iff_locallyRepresentsScalar`: the
-  local-to-global principle for scalar representation by `⟨1, -d⟩` for any `d ∈ K`.
-* `TauCeti.hilbertSymbol_eq_one_iff_forall_places` and
-  `TauCeti.hilbertSymbol_eq_neg_one_iff_exists_place`: global triviality and nontriviality of the
-  Hilbert symbol detected by finite and real places.
+* {forward}`QuadraticForm.represents_atFinitePlace_weightedSumSquares_one_neg_iff` and
+  {forward}`QuadraticForm.represents_atRealPlace_weightedSumSquares_one_neg_iff`: local
+  representation of a global scalar by $`\langle1, -d\rangle` as solvability of $`a = x^2 - d y^2`
+  in $`K_v` or $`\mathbb{R}`.
+* {forward}`QuadraticForm.represents_atFinitePlace_weightedSumSquares_one_neg_iff_hilbertSymbol_eq_one`
+  and
+  {forward}`QuadraticForm.represents_atRealPlace_weightedSumSquares_one_neg_iff_hilbertSymbol_eq_one`:
+  local representation of a global unit by $`\langle1, -d\rangle` as positivity of the localized
+  Hilbert symbol.
+* {forward}`QuadraticForm.represents_weightedSumSquares_one_neg_iff_locallyRepresentsScalar`: the
+  local-to-global principle for scalar representation by $`\langle1, -d\rangle` for any $`d \in K`.
+* {forward}`TauCeti.hilbertSymbol_eq_one_iff_forall_places` and
+  {forward}`TauCeti.hilbertSymbol_eq_neg_one_iff_exists_place`: global triviality and nontriviality
+  of the Hilbert symbol detected by finite and real places.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Springer (1999), Chapter VI, §4 (the cyclic Hasse norm
+* J. Neukirch, _Algebraic Number Theory_, Springer (1999), Chapter VI, §4 (the cyclic Hasse norm
   theorem).
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 65:23.
-* J.-P. Serre, *A Course in Arithmetic*, Springer (1973), Chapter III, §1.1, Proposition 1 (the
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 65:23.
+* J.-P. Serre, _A Course in Arithmetic_, Springer (1973), Chapter III, §1.1, Proposition 1 (the
   norm-form characterization of the Hilbert symbol), Chapter III, §1.2, Theorem 1 (used in the
-  `ℚ₃` worked example), and Chapter IV, §3.2, Theorem 8.
+  $`\mathbb{Q}_3` worked example), and Chapter IV, §3.2, Theorem 8.
 -/
 
 public section
@@ -75,8 +83,8 @@ section NormPlane
 
 variable {K : Type u} [Field K] [NumberField K]
 
-/-- At a finite place `v`, the localization of `⟨1, -d⟩` represents the image of `a` if and only
-if `a = x² - d y²` is solvable in `K_v`. -/
+/-- At a finite place {lean}`v`, the localization of $`\langle1, -d\rangle` represents the image of
+{lean}`a` if and only if $`a = x^2 - d y^2` is solvable in $`K_v`. -/
 theorem represents_atFinitePlace_weightedSumSquares_one_neg_iff
     (v : HeightOneSpectrum (𝓞 K)) (d a : K) :
     Represents (atFinitePlace (weightedSumSquares K ![1, -d]) v)
@@ -92,8 +100,9 @@ theorem represents_atFinitePlace_weightedSumSquares_one_neg_iff
   rw [hcoeff, TauCeti.represents_binary_one_neg_iff]
 
 omit [NumberField K] in
-/-- At a real place `w`, the localization of `⟨1, -d⟩` represents the real image of `a` if and
-only if `a = x² - d y²` is solvable in `ℝ` along the real embedding of `w`. -/
+/-- At a real place {lean}`w`, the localization of $`\langle1, -d\rangle` represents the real image
+of {lean}`a` if and only if $`a = x^2 - d y^2` is solvable in $`\mathbb{R}` along the real embedding
+of {lean}`w`. -/
 theorem represents_atRealPlace_weightedSumSquares_one_neg_iff
     (w : {w : InfinitePlace K // w.IsReal}) (d a : K) :
     Represents (atRealPlace (weightedSumSquares K ![1, -d]) w) (embedding_of_isReal w.property a) ↔
@@ -106,8 +115,8 @@ theorem represents_atRealPlace_weightedSumSquares_one_neg_iff
     fin_cases i <;> simp
   rw [hcoeff, TauCeti.represents_binary_one_neg_iff]
 
-/-- At a finite place `v`, the localization of `⟨1, -d⟩` represents the unit `a` if and only if
-the local Hilbert symbol `(d_v, a_v)_v` is `1`. -/
+/-- At a finite place {lean}`v`, the localization of $`\langle1, -d\rangle` represents the unit
+{lean}`a` if and only if the local Hilbert symbol $`(d_v, a_v)_v` is $`1`. -/
 theorem represents_atFinitePlace_weightedSumSquares_one_neg_iff_hilbertSymbol_eq_one
     (v : HeightOneSpectrum (𝓞 K)) (d a : Kˣ) :
     Represents (atFinitePlace (weightedSumSquares K ![1, -(d : K)]) v)
@@ -117,8 +126,8 @@ theorem represents_atFinitePlace_weightedSumSquares_one_neg_iff_hilbertSymbol_eq
   simp [unitAtFinitePlace_apply]
 
 omit [NumberField K] in
-/-- At a real place `w`, the localization of `⟨1, -d⟩` represents the unit `a` if and only if the
-real Hilbert symbol `(d_w, a_w)_w` is `1`. -/
+/-- At a real place {lean}`w`, the localization of $`\langle1, -d\rangle` represents the unit
+{lean}`a` if and only if the real Hilbert symbol $`(d_w, a_w)_w` is $`1`. -/
 theorem represents_atRealPlace_weightedSumSquares_one_neg_iff_hilbertSymbol_eq_one
     (w : {w : InfinitePlace K // w.IsReal}) (d a : Kˣ) :
     Represents (atRealPlace (weightedSumSquares K ![1, -(d : K)]) w)
@@ -127,9 +136,10 @@ theorem represents_atRealPlace_weightedSumSquares_one_neg_iff_hilbertSymbol_eq_o
   rw [represents_atRealPlace_weightedSumSquares_one_neg_iff, TauCeti.hilbertSymbol_eq_one_iff]
   simp [TauCeti.unitAtRealPlace_apply]
 
-/-- **Local-to-global scalar representation for `⟨1, -d⟩`.** For any elements `d` and `a` of a
-number field `K`, the form `⟨1, -d⟩` represents `a` over `K` if and only if it represents `a` at
-every finite and every real place. For `d = 0` this is the global square theorem. -/
+/-- *Local-to-global scalar representation for $`\langle1, -d\rangle`.* For any elements {lean}`d`
+and {lean}`a` of a number field {lean}`K`, the form $`\langle1, -d\rangle` represents {lean}`a` over
+{lean}`K` if and only if it represents {lean}`a` at every finite and every real place. For $`d = 0`
+this is the global square theorem. -/
 theorem represents_weightedSumSquares_one_neg_iff_locallyRepresentsScalar {d : K} (a : K) :
     Represents (weightedSumSquares K ![1, -d]) a ↔
       LocallyRepresentsScalar (weightedSumSquares K ![1, -d]) a := by
@@ -191,9 +201,9 @@ section HilbertSymbol
 
 variable {K : Type u} [Field K] [NumberField K]
 
-/-- **Local-to-global triviality of the Hilbert symbol.** Over a number field `K`, the Hilbert
-symbol `(d, a)` of two global units is `1` if and only if its localizations at every finite place
-and every real place are `1`. -/
+/-- *Local-to-global triviality of the Hilbert symbol.* Over a number field {lean}`K`, the Hilbert
+symbol $`(d, a)` of two global units is $`1` if and only if its localizations at every finite place
+and every real place are $`1`. -/
 theorem hilbertSymbol_eq_one_iff_forall_places (d a : Kˣ) :
     hilbertSymbol d a = 1 ↔
       (∀ v : HeightOneSpectrum (𝓞 K),
@@ -209,8 +219,8 @@ theorem hilbertSymbol_eq_one_iff_forall_places (d a : Kˣ) :
     (forall_congr' fun w =>
       represents_atRealPlace_weightedSumSquares_one_neg_iff_hilbertSymbol_eq_one w d a)
 
-/-- Over a number field `K`, the Hilbert symbol `(d, a)` is `-1` if and only if it is `-1` at some
-finite place or at some real place. -/
+/-- Over a number field {lean}`K`, the Hilbert symbol $`(d, a)` is $`-1` if and only if it is $`-1`
+at some finite place or at some real place. -/
 theorem hilbertSymbol_eq_neg_one_iff_exists_place (d a : Kˣ) :
     hilbertSymbol d a = -1 ↔
       (∃ v : HeightOneSpectrum (𝓞 K),
@@ -224,7 +234,7 @@ end HilbertSymbol
 
 section Examples
 
-/-- **Worked example.** Over `ℚ`, the sum-of-two-squares plane `⟨1, 1⟩` represents `5 = 1² + 2²`,
+/-- *Worked example.* Over `ℚ`, the sum-of-two-squares plane `⟨1, 1⟩` represents `5 = 1² + 2²`,
 hence represents `5` at every finite and real place. -/
 example : LocallyRepresentsScalar (weightedSumSquares ℚ ![(1 : ℚ), 1]) 5 := by
   refine LocallyRepresentsScalar.of_represents ?_
@@ -232,7 +242,7 @@ example : LocallyRepresentsScalar (weightedSumSquares ℚ ![(1 : ℚ), 1]) 5 := 
   refine ⟨![1, 2], ?_⟩
   norm_num [weightedSumSquares_apply, Fin.sum_univ_two]
 
-/-- **Worked example.** Over `ℚ`, `⟨1, 1⟩` neither locally nor globally represents `3`: at the
+/-- *Worked example.* Over `ℚ`, `⟨1, 1⟩` neither locally nor globally represents `3`: at the
 3-adic place, `(-1, 3)_{ℚ₃} = -1` obstructs local representation, and hence global representation
 over `ℚ` fails by base change (`LocallyRepresentsScalar.of_represents`). -/
 example : ¬ LocallyRepresentsScalar (weightedSumSquares ℚ ![(1 : ℚ), 1]) 3 ∧

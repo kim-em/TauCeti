@@ -8,22 +8,26 @@ module
 public import Mathlib.NumberTheory.Padics.Measure.Topology
 public import Mathlib.Topology.ContinuousMap.Compact
 
+set_option doc.verso true
+
 /-!
 # Continuity and bounds for pushforward of abstract measures
 
-Pushforward is continuous for the weak topology of test-function evaluations and for the
-strong topology on arbitrary source and target spaces. Strong continuity comes from
-precomposition by `f.compCLM`. On compact spaces the strong topology is the continuous-dual
-operator-norm topology, and pushforward contracts this norm. These facts allow restrictions
-and inclusions of measure spaces to be compared in either topology. All statements allow
-module-valued measures.
+Pushforward is continuous for the weak topology of test-function evaluations and for the strong
+topology on arbitrary source and target spaces. Strong continuity comes from precomposition by
+{name}`ContinuousMap.compCLM` of $`f`. On compact spaces the strong topology is the continuous-dual
+operator-norm topology, and pushforward contracts this norm. These facts allow restrictions and
+inclusions of measure spaces to be compared in either topology. All statements allow module-valued
+measures.
 
-We use Mathlib's `AbstractMeasure.map` and `AbstractMeasure.toCLMEquiv`, and select its
-`WeakTopology` and `StrongTopology` explicitly without installing global instances.
+We use Mathlib's {name}`AbstractMeasure.map` and {name}`AbstractMeasure.toCLMEquiv`, and select its
+{name (full := AbstractMeasure.WeakTopology)}`WeakTopology` and
+{name (full := AbstractMeasure.StrongTopology)}`StrongTopology` explicitly without installing global
+instances.
 
 ## References
 
-Rodrigues Jacinto and Williams, *An introduction to p-adic L-functions*, Definition 3.5,
+Rodrigues Jacinto and Williams, _An introduction to p-adic L-functions_, Definition 3.5,
 Definitions 3.7–3.8 and Remark 3.31.
 -/
 

@@ -10,33 +10,38 @@ import TauCeti.NumberTheory.LocalField.ClassModule.Basic
 import TauCeti.NumberTheory.LocalField.Generation.Presentation
 import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.RelationModule.Cohomology
 import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.RelationModule.ProjectiveKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relation-module surjections for arbitrary finite local Galois layers
 
-Let `L/K` be a finite Galois extension of finite extensions of `ℚ_p`, and put
-`N = [K : ℚ_p]`. For every generating family of `Gal(L/K)` with at least `N + 2` members, its
-relation module over `ℤ_p` surjects onto the completed multiplicative group `A(L)`.
-There is no tame-ramification hypothesis and no free presentation supplied as input.
+Let $`L/K` be a finite Galois extension of finite extensions of $`\mathbb{Q}_p`, and put
+$`N = [K : \mathbb{Q}_p]`. For every generating family of $`\operatorname{Gal}(L/K)` with at least
+$`N + 2` members, its relation module over $`\mathbb{Z}_p` surjects onto the completed
+multiplicative group $`A(L)`. There is no tame-ramification hypothesis and no free presentation
+supplied as input.
 
-Gaschütz's lemma lifts the prescribed family to topological generators of `G_K`, giving
+Gaschütz's lemma lifts the prescribed family to topological generators of $`G_K`, giving
 a compatible surjection from the free profinite group on the same index type. Lyndon's
 isomorphism and local reciprocity then give the relation-module surjection.
 
-When the family has exactly `N + 2` members, the map induced by the lifted presentation is
+When the family has exactly $`N + 2` members, the map induced by the lifted presentation is
 surjective on second cohomology. Its kernel is therefore the regular
-`ℤ_p[Gal(L/K)]`-module, giving the exact sequence in NSW (7.4.2)(i).
+$`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-module, giving the exact sequence in NSW (7.4.2)(i).
 
 ## Main results
 
-* `TauCeti.exists_relationModule_surjective_of_card_le`: every generating family of size at least
-  `[K : ℚ_p] + 2` gives an equivariant surjection from its relation module onto `A(L)`.
-* `TauCeti.exists_relationModule_surjective`: for a generating family of size exactly
-  `[K : ℚ_p] + 2`, the surjection has kernel `ℤ_p[Gal(L/K)]`.
+* {forward}`TauCeti.exists_relationModule_surjective_of_card_le`: every generating family of size at
+  least $`[K : \mathbb{Q}_p] + 2` gives an equivariant surjection from its relation module onto
+  $`A(L)`.
+* {forward}`TauCeti.exists_relationModule_surjective`: for a generating family of size exactly
+  $`[K : \mathbb{Q}_p] + 2`, the surjection has kernel $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (5.6.6) and the proof of (7.4.2)(i).
 -/
 
@@ -44,10 +49,11 @@ public section
 
 namespace TauCeti
 
-/-- For a finite Galois extension `L/K` of finite extensions of `ℚ_p`, the relation module
-of every generating family of `Gal(L/K)` with at least `[K : ℚ_p] + 2` members admits a
-`ℤ_p[Gal(L/K)]`-linear surjection onto the completed multiplicative group `A(L)`.
-No ramification hypothesis or choice of presentation of the absolute Galois group is needed. -/
+/-- For a finite Galois extension $`L/K` of finite extensions of $`\mathbb{Q}_p`, the relation
+module of every generating family of $`\operatorname{Gal}(L/K)` with at least
+$`[K : \mathbb{Q}_p] + 2` members admits a $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-linear
+surjection onto the completed multiplicative group $`A(L)`. No ramification hypothesis or choice of
+presentation of the absolute Galois group is needed. -/
 theorem exists_relationModule_surjective_of_card_le (p : ℕ) [Fact p.Prime]
     (K L : Type) [Field K] [Field L] [Algebra K L] [Algebra ℚ_[p] K]
     [Algebra ℚ_[p] L] [IsScalarTower ℚ_[p] K L] [Module.Finite ℚ_[p] L]
@@ -107,8 +113,8 @@ private abbrev IsRelationModuleMapOfPresentation
             MonoidHom.mem_ker, hφ]
           exact MonoidHom.mem_ker.mp r.property⟩
 
-/-- On the relation module, the equivariant map induced by `β` is the map of abelianizations
-induced by `φ`. -/
+/-- On the relation module, the equivariant map induced by {lean}`β` is the map of abelianizations
+induced by {lean}`φ`. -/
 private lemma relationModuleToAbelianizationProPEquivariant_toMonoidHom
     (β : MonoidAlgebra.relationModule ℤ_[p] (L ≃ₐ[K] L) g
       →ₗ[MonoidAlgebra ℤ_[p] (L ≃ₐ[K] L)] Additive ↑(padicCompletionUnits p L))
@@ -281,10 +287,10 @@ private theorem exists_relationModule_surjective_h2_surjective_of_presentation
 
 end Presentation
 
-/-- For a finite Galois extension `L/K` of finite extensions of `ℚ_p`, the relation module
-of every generating family of `Gal(L/K)` with exactly `[K : ℚ_p] + 2` members surjects onto
-the completed multiplicative group `A(L)`, with kernel isomorphic to the regular
-`ℤ_p[Gal(L/K)]`-module. -/
+/-- For a finite Galois extension $`L/K` of finite extensions of $`\mathbb{Q}_p`, the relation
+module of every generating family of $`\operatorname{Gal}(L/K)` with exactly
+$`[K : \mathbb{Q}_p] + 2` members surjects onto the completed multiplicative group $`A(L)`, with
+kernel isomorphic to the regular $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-module. -/
 theorem exists_relationModule_surjective (p : ℕ) [Fact p.Prime]
     (K L : Type) [Field K] [Field L] [Algebra K L] [Algebra ℚ_[p] K]
     [Algebra ℚ_[p] L] [IsScalarTower ℚ_[p] K L] [Module.Finite ℚ_[p] L]

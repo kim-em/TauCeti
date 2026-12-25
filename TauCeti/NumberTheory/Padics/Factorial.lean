@@ -14,53 +14,64 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Nat.Digits.Lemmas
 import TauCeti.Data.Nat.Factorial.Basic
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorials in p-adic fields
 
-The integers `n!` converge to zero at every finite place, although none is zero. This provides
+The integers $`n!` converge to zero at every finite place, although none is zero. This provides
 one sequence of rational parameters that simultaneously contracts every local unipotent
 one-parameter subgroup. Divisibility by each fixed prime power suffices for the convergence.
 
 ## Main results
 
-* `TauCeti.tendsto_padic_natCast_factorial`: the factorials tend to zero in `ℚ_[p]`.
-* `TauCeti.padicValNat_factorial_eq_add_sum`: Legendre's formula truncated at level `h`,
-  `v_p(n!) = v_p(⌊n / pʰ⌋!) + ∑_{k = 1}^{h} ⌊n / pᵏ⌋`.
-* `TauCeti.sub_one_mul_padicValNat_factorial_pow`: Legendre's formula for `(pᵏ)!`,
-  `(p - 1) v_p((pᵏ)!) = pᵏ - 1`, and its real form `TauCeti.cast_multiplicity_factorial_pow`.
-* `TauCeti.multiplicity_factorial_lt_div`, `TauCeti.multiplicity_factorial_le_div`: Legendre's
-  bound `v_p(n!) < n / (p - 1)` for `n ≠ 0`, and its non-strict form for every `n`.
-* `TauCeti.norm_factorial_eq_norm_factorial_div_mul_pow`,
-  `TauCeti.factorial_dvd_factorial_div_mul_pow`: its consequence that `n!` has the norm of, and
-  divides, `⌊n / pʰ⌋! p ^ (∑_{k = 1}^{h} ⌊n / pᵏ⌋)` in `ℤ_[p]`.
-* `TauCeti.div_sub_log_le_multiplicity_factorial`: Legendre's lower bound with the number of
-  base-`p` digits, `v_p(n!) ≥ n / (p - 1) - (⌊log_p n⌋ + 1)`, and its form in `ℕ`,
-  `TauCeti.le_sub_one_mul_multiplicity_factorial_add_log`.
-* `TauCeti.div_sub_ceil_logb_le_multiplicity_factorial`: the ceiling-log lower bound for
-  `multiplicity p n!`, alongside `TauCeti.multiplicity_factorial_le_div`.
-* `TauCeti.div_sub_log_le_multiplicity_prod_factorial`,
-  `TauCeti.div_sub_logb_le_multiplicity_prod_factorial`: its form for a multi-index `κ`,
-  `v_p(∏ᵢ κᵢ!) ≥ |κ| / (p - 1) - #supp(κ) (⌊log_p |κ|⌋ + 1)`, and the weaker form with
-  `log_p max(|κ|, 1) + 1`.
-* `Padic.norm_factorial_mul`: `‖(p k)!‖ = p ^ (-k) ‖k!‖` in `ℚ_[p]`, by Legendre's formula.
-* `Padic.rpow_neg_div_le_norm_factorial`: `p ^ (-n / (p - 1)) ≤ ‖n!‖` in `ℚ_[p]`.
-* `Padic.norm_factorial_le_rpow_log_add_one_sub_div`: the upper bound
-  `‖n!‖ ≤ p ^ (Nat.log p n + 1 - n / (p - 1))` in `ℚ_[p]`, from
-  `TauCeti.div_sub_log_le_multiplicity_factorial` and `Padic.norm_natCast_eq_rpow`.
+* {forward}`TauCeti.tendsto_padic_natCast_factorial`: the factorials tend to zero in
+  $`\mathbb{Q}_p`.
+* {forward}`TauCeti.padicValNat_factorial_eq_add_sum`: Legendre's formula truncated at level $`h`,
+  $`v_p(n!) = v_p(\lfloor n / p^h\rfloor!) + \sum_{k = 1}^h \lfloor n / p^k\rfloor`.
+* {forward}`TauCeti.sub_one_mul_padicValNat_factorial_pow`: Legendre's formula for $`(p^k)!`,
+  $`(p - 1) v_p((p^k)!) = p^k - 1`, and its real form
+  {forward}`TauCeti.cast_multiplicity_factorial_pow`.
+* {forward}`TauCeti.multiplicity_factorial_lt_div`,
+  {forward}`TauCeti.multiplicity_factorial_le_div`: Legendre's bound $`v_p(n!) < n / (p - 1)` for
+  $`n \ne 0`, and its non-strict form for every $`n`.
+* {forward}`TauCeti.norm_factorial_eq_norm_factorial_div_mul_pow`,
+  {forward}`TauCeti.factorial_dvd_factorial_div_mul_pow`: its consequence that $`n!` has the norm
+  of, and divides, $`\lfloor n / p^h\rfloor! p^{\sum_{k = 1}^h \lfloor n / p^k\rfloor}` in
+  $`\mathbb{Z}_p`.
+* {forward}`TauCeti.div_sub_log_le_multiplicity_factorial`: Legendre's lower bound with the number
+  of base-$`p` digits, $`v_p(n!) \ge n / (p - 1) - (\lfloor\log_p n\rfloor + 1)`, and its form in
+  $`\mathbb{N}`, {forward}`TauCeti.le_sub_one_mul_multiplicity_factorial_add_log`.
+* {forward}`TauCeti.div_sub_ceil_logb_le_multiplicity_factorial`: the ceiling-log lower bound for
+  $`\operatorname{multiplicity}(p, n!)`, alongside {forward}`TauCeti.multiplicity_factorial_le_div`.
+* {forward}`TauCeti.div_sub_log_le_multiplicity_prod_factorial`,
+  {forward}`TauCeti.div_sub_logb_le_multiplicity_prod_factorial`: its form for a multi-index
+  $`\kappa`,
+  $`v_p(\prod_i \kappa_i!) \ge |\kappa| / (p - 1) - \#\operatorname{supp}(\kappa) (\lfloor\log_p |\kappa|\rfloor + 1)`,
+  and the weaker form with $`\log_p \max(|\kappa|, 1) + 1`.
+* {forward}`Padic.norm_factorial_mul`: $`\|(p k)!\| = p^{-k} \|k!\|` in $`\mathbb{Q}_p`, by
+  Legendre's formula.
+* {forward}`Padic.rpow_neg_div_le_norm_factorial`: $`p^{-n / (p - 1)} \le \|n!\|` in
+  $`\mathbb{Q}_p`.
+* {forward}`Padic.norm_factorial_le_rpow_log_add_one_sub_div`: the upper bound
+  $`\|n!\| \le p^{\lfloor\log_p n\rfloor + 1 - n / (p - 1)}` in $`\mathbb{Q}_p`, from
+  {forward}`TauCeti.div_sub_log_le_multiplicity_factorial` and {name}`Padic.norm_natCast_eq_rpow`.
 
 ## Provenance
 
-`TauCeti.le_sub_one_mul_multiplicity_factorial_add_log` and
-`TauCeti.div_sub_log_le_multiplicity_factorial` are adapted from the lower half of
-`New.padicValNat_factorial_mem_Icc` (file `src/Lib/General/Algebra/IntegralPowerSeries.lean`) in
-grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), which
-states it for `n < p ^ K` with `K` in place of `⌊log_p n⌋ + 1`; the forms for a multi-index are new
-here.
+{forward}`TauCeti.le_sub_one_mul_multiplicity_factorial_add_log` and
+{forward}`TauCeti.div_sub_log_le_multiplicity_factorial` are adapted from the lower half of the
+source's lemma New.padicValNat\_factorial\_mem\_Icc (file
+[src/Lib/General/Algebra/IntegralPowerSeries.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/General/Algebra/IntegralPowerSeries.lean))
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), which
+states it for $`n < p^K` with $`K` in place of $`\lfloor\log_p n\rfloor + 1`; the forms for a
+multi-index are new here.
 
 ## References
 
-* A.-M. Legendre, *Essai sur la théorie des nombres*, 2nd ed., Courcier, Paris, 1808.
+* A.-M. Legendre, _Essai sur la théorie des nombres_, 2nd ed., Courcier, Paris, 1808.
 -/
 
 public section
@@ -84,8 +95,8 @@ theorem tendsto_padic_natCast_factorial (p : ℕ) [hp : Fact p.Prime] :
   simp only [Int.cast_natCast, _root_.zpow_neg, zpow_natCast, ← inv_pow] at hnorm
   simpa only [dist_zero_right] using hnorm.trans_lt hk
 
-/-- **Legendre's formula, truncated at level `h`.** The `p`-adic valuation of `n!` exceeds that of
-`⌊n / pʰ⌋!` by `∑_{k = 1}^{h} ⌊n / pᵏ⌋`. -/
+/-- *Legendre's formula, truncated at level {lean}`h`.* The {lean}`p`-adic valuation of $`n!`
+exceeds that of $`\lfloor n / p^h\rfloor!` by $`\sum_{k = 1}^h \lfloor n / p^k\rfloor`. -/
 theorem padicValNat_factorial_eq_add_sum (p : ℕ) [Fact p.Prime] (n h : ℕ) :
     padicValNat p n.factorial =
       padicValNat p (n / p ^ h).factorial + ∑ k ∈ Finset.range h, n / p ^ (k + 1) := by
@@ -97,15 +108,15 @@ theorem padicValNat_factorial_eq_add_sum (p : ℕ) [Fact p.Prime] (n h : ℕ) :
       _root_.multiplicity_factorial_mul, Nat.div_div_eq_div_mul, ← pow_succ]
     ring
 
-/-- **Legendre's formula for `(pᵏ)!`.** Since `pᵏ` has base-`p` digit sum one,
-`(p - 1) v_p((pᵏ)!) = pᵏ - 1`. -/
+/-- *Legendre's formula for $`(p^k)!`.* Since $`p^k` has base-{lean}`p` digit sum one,
+$`(p - 1) v_p((p^k)!) = p^k - 1`. -/
 theorem sub_one_mul_padicValNat_factorial_pow (p : ℕ) [hp : Fact p.Prime] (k : ℕ) :
     (p - 1) * padicValNat p (p ^ k).factorial = p ^ k - 1 := by
   rw [Nat.padicValNat_def, Nat.Prime.sub_one_mul_multiplicity_factorial hp.out, ← mul_one (p ^ k),
     Nat.digits_base_pow_mul hp.out.one_lt one_pos, Nat.digits_of_lt p 1 one_ne_zero hp.out.one_lt]
   simp
 
-/-- **Legendre's formula for `(pᵏ)!`, in `ℝ`.** `v_p((pᵏ)!) = (pᵏ - 1) / (p - 1)`. -/
+/-- *Legendre's formula for $`(p^k)!`, in $`\mathbb{R}`.* $`v_p((p^k)!) = (p^k - 1) / (p - 1)`. -/
 theorem cast_multiplicity_factorial_pow (p : ℕ) [hp : Fact p.Prime] (k : ℕ) :
     (multiplicity p (p ^ k).factorial : ℝ) = ((p : ℝ) ^ k - 1) / ((p : ℝ) - 1) := by
   have h : (((p - 1) * multiplicity p (p ^ k).factorial : ℕ) : ℝ) = ((p ^ k - 1 : ℕ) : ℝ) := by
@@ -114,8 +125,8 @@ theorem cast_multiplicity_factorial_pow (p : ℕ) [hp : Fact p.Prime] (k : ℕ) 
   rw [eq_div_iff (sub_pos.mpr (by exact_mod_cast hp.out.one_lt : (1 : ℝ) < p)).ne']
   linarith
 
-/-- **Legendre's bound.** `v_p(n!) < n / (p - 1)` for `n ≠ 0`, since the base-`p` digit sum of
-`n` is positive. -/
+/-- *Legendre's bound.* $`v_p(n!) < n / (p - 1)` for $`n \ne 0`, since the base-{lean}`p` digit sum
+of {lean}`n` is positive. -/
 theorem multiplicity_factorial_lt_div (p : ℕ) [hp : Fact p.Prime] {n : ℕ} (hn : n ≠ 0) :
     (multiplicity p n.factorial : ℝ) < n / ((p : ℝ) - 1) := by
   have h : (((p - 1) * multiplicity p n.factorial : ℕ) : ℝ) < n := by
@@ -124,15 +135,16 @@ theorem multiplicity_factorial_lt_div (p : ℕ) [hp : Fact p.Prime] {n : ℕ} (h
   rw [lt_div_iff₀ (sub_pos.mpr (by exact_mod_cast hp.out.one_lt : (1 : ℝ) < p))]
   linarith
 
-/-- **Legendre's bound**, non-strict form: `v_p(n!) ≤ n / (p - 1)` for every `n`. -/
+/-- *Legendre's bound*, non-strict form: $`v_p(n!) \le n / (p - 1)` for every {lean}`n`. -/
 theorem multiplicity_factorial_le_div (p : ℕ) [Fact p.Prime] (n : ℕ) :
     (multiplicity p n.factorial : ℝ) ≤ n / ((p : ℝ) - 1) := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
   · exact (multiplicity_factorial_lt_div p hn).le
 
-/-- **Legendre's bound with the number of digits**, in `ℕ`: `n ≤ (p - 1) (v_p(n!) + ⌊log_p n⌋ + 1)`,
-since `n - (p - 1) v_p(n!)` is the sum of the at most `⌊log_p n⌋ + 1` base-`p` digits of `n`. -/
+/-- *Legendre's bound with the number of digits*, in $`\mathbb{N}`:
+$`n \le (p - 1) (v_p(n!) + \lfloor\log_p n\rfloor + 1)`, since $`n - (p - 1) v_p(n!)` is the sum of
+the at most $`\lfloor\log_p n\rfloor + 1` base-{lean}`p` digits of {lean}`n`. -/
 theorem le_sub_one_mul_multiplicity_factorial_add_log (p : ℕ) [hp : Fact p.Prime] (n : ℕ) :
     n ≤ (p - 1) * (multiplicity p n.factorial + (Nat.log p n + 1)) := by
   have hp1 := hp.out.one_lt
@@ -146,8 +158,9 @@ theorem le_sub_one_mul_multiplicity_factorial_add_log (p : ℕ) [hp : Fact p.Pri
   rw [Nat.mul_add, mul_comm (p - 1) (Nat.log p n + 1)]
   omega
 
-/-- **Legendre's bound with the number of digits.** `v_p(n!) ≥ n / (p - 1) - (⌊log_p n⌋ + 1)`:
-the base-`p` digit sum of `n` is at most `p - 1` times its number of digits. -/
+/-- *Legendre's bound with the number of digits.*
+$`v_p(n!) \ge n / (p - 1) - (\lfloor\log_p n\rfloor + 1)`: the base-{lean}`p` digit sum of {lean}`n`
+is at most $`p - 1` times its number of digits. -/
 theorem div_sub_log_le_multiplicity_factorial (p : ℕ) [hp : Fact p.Prime] (n : ℕ) :
     (n : ℝ) / ((p : ℝ) - 1) - (Nat.log p n + 1) ≤ multiplicity p n.factorial := by
   have hp1 : (0 : ℝ) < (p : ℝ) - 1 := sub_pos.mpr (by exact_mod_cast hp.out.one_lt)
@@ -157,10 +170,10 @@ theorem div_sub_log_le_multiplicity_factorial (p : ℕ) [hp : Fact p.Prime] (n :
   rw [sub_le_iff_le_add, div_le_iff₀ hp1]
   linarith
 
-/-- For prime `p`, the valuation `multiplicity p n!` falls short of `n / (p - 1)` by at most
-`⌈log_p(n + 1)⌉`, including for `n = 0`. The corresponding upper bound is
-`multiplicity_factorial_le_div`; together these give the two-sided bound.
-Cf. Kedlaya, *Fourier transforms and p-adic Weil II*, Lemma 4.1.1. -/
+/-- For prime {lean}`p`, the valuation $`\operatorname{multiplicity}(p, n!)` falls short of
+$`n / (p - 1)` by at most $`\lceil\log_p(n + 1)\rceil`, including for $`n = 0`. The corresponding
+upper bound is {name}`multiplicity_factorial_le_div`; together these give the two-sided bound. Cf.
+Kedlaya, _Fourier transforms and p-adic Weil II_, Lemma 4.1.1. -/
 theorem div_sub_ceil_logb_le_multiplicity_factorial (p : ℕ) [Fact p.Prime] (n : ℕ) :
     (n : ℝ) / ((p : ℝ) - 1) - (⌈Real.logb p (↑(n + 1) : ℝ)⌉ : ℝ) ≤
       multiplicity p n.factorial := by
@@ -175,7 +188,7 @@ theorem div_sub_ceil_logb_le_multiplicity_factorial (p : ℕ) [Fact p.Prime] (n 
     exact_mod_cast hdigits
   exact (sub_le_sub_left hceil _).trans (div_sub_log_le_multiplicity_factorial p n)
 
-/-- The `p`-adic valuation of `∏ᵢ κᵢ!` is the sum of those of the `κᵢ!`. -/
+/-- The {lean}`p`-adic valuation of $`\prod_i \kappa_i!` is the sum of those of the $`\kappa_i!`. -/
 private theorem multiplicity_prod_factorial (p : ℕ) [Fact p.Prime] {ι : Type*} (κ : ι →₀ ℕ) :
     multiplicity p (κ.prod fun _ k ↦ k.factorial) =
       ∑ i ∈ κ.support, multiplicity p (κ i).factorial := by
@@ -188,10 +201,10 @@ private theorem multiplicity_prod_factorial (p : ℕ) [Fact p.Prime] {ι : Type*
       Nat.multiplicity_mul (Nat.factorial_ne_zero _)
         (Finset.prod_ne_zero_iff.2 fun _ _ ↦ Nat.factorial_ne_zero _), ih]
 
-/-- **Legendre's bound with the number of digits, for a multi-index.** For `κ : ι →₀ ℕ`,
-`v_p(∏ᵢ κᵢ!) ≥ |κ| / (p - 1) - #supp(κ) (⌊log_p |κ|⌋ + 1)`, where `|κ|` is the total degree.
-Only the coordinates with `κᵢ ≠ 0` contribute, so for finite `ι` the same holds with `#ι` in place
-of `#supp(κ)`. -/
+/-- *Legendre's bound with the number of digits, for a multi-index.* For {lean}`κ : ι →₀ ℕ`,
+$`v_p(\prod_i \kappa_i!) \ge |\kappa| / (p - 1) - \#\operatorname{supp}(\kappa) (\lfloor\log_p |\kappa|\rfloor + 1)`,
+where $`|\kappa|` is the total degree. Only the coordinates with $`\kappa_i \ne 0` contribute, so
+for finite {lean}`ι` the same holds with $`\#\iota` in place of $`\#\operatorname{supp}(\kappa)`. -/
 theorem div_sub_log_le_multiplicity_prod_factorial (p : ℕ) [hp : Fact p.Prime] {ι : Type*}
     (κ : ι →₀ ℕ) :
     (κ.degree : ℝ) / ((p : ℝ) - 1) - κ.support.card * (Nat.log p κ.degree + 1) ≤
@@ -211,9 +224,9 @@ theorem div_sub_log_le_multiplicity_prod_factorial (p : ℕ) [hp : Fact p.Prime]
       exact Finset.single_le_sum (f := κ) (fun _ _ ↦ Nat.zero_le _) hi
     _ = _ := by rw [multiplicity_prod_factorial, Nat.cast_sum]
 
-/-- **Legendre's bound for a multi-index, with a real logarithm.** For `κ : ι →₀ ℕ`,
-`v_p(∏ᵢ κᵢ!) ≥ |κ| / (p - 1) - #supp(κ) (log_p max(|κ|, 1) + 1)`, a weakening of
-`TauCeti.div_sub_log_le_multiplicity_prod_factorial`. -/
+/-- *Legendre's bound for a multi-index, with a real logarithm.* For {lean}`κ : ι →₀ ℕ`,
+$`v_p(\prod_i \kappa_i!) \ge |\kappa| / (p - 1) - \#\operatorname{supp}(\kappa) (\log_p \max(|\kappa|, 1) + 1)`,
+a weakening of {name}`TauCeti.div_sub_log_le_multiplicity_prod_factorial`. -/
 theorem div_sub_logb_le_multiplicity_prod_factorial (p : ℕ) [hp : Fact p.Prime] {ι : Type*}
     (κ : ι →₀ ℕ) :
     (κ.degree : ℝ) / ((p : ℝ) - 1) - κ.support.card * (Real.logb p (max κ.degree 1) + 1) ≤
@@ -227,8 +240,9 @@ theorem div_sub_logb_le_multiplicity_prod_factorial (p : ℕ) [hp : Fact p.Prime
       (le_max_left _ _)
 
 open Nat in
-/-- In `ℤ_p`, `n!` has the norm of `⌊n / pʰ⌋! p ^ (∑_{k = 1}^{h} ⌊n / pᵏ⌋)`: by Legendre's formula
-both have valuation `v_p(n!)`. -/
+/-- In $`\mathbb{Z}_p`, $`n!` has the norm of
+$`\lfloor n / p^h\rfloor! p^{\sum_{k = 1}^h \lfloor n / p^k\rfloor}`: by Legendre's formula both
+have valuation $`v_p(n!)`. -/
 theorem norm_factorial_eq_norm_factorial_div_mul_pow {p : ℕ} [hp : Fact p.Prime] (h n : ℕ) :
     ‖(n ! : ℤ_[p])‖ =
       ‖((n / p ^ h)! : ℤ_[p])‖ * ‖(p : ℤ_[p])‖ ^ ∑ k ∈ Finset.range h, n / p ^ (k + 1) := by
@@ -238,8 +252,9 @@ theorem norm_factorial_eq_norm_factorial_div_mul_pow {p : ℕ} [hp : Fact p.Prim
     hp.out.ne_zero, mul_comm]
 
 open Nat in
-/-- In `ℤ_p`, `n!` divides `⌊n / pʰ⌋! p ^ (∑_{k = 1}^{h} ⌊n / pᵏ⌋)`: by Legendre's formula both
-have valuation `v_p(n!)`. -/
+/-- In $`\mathbb{Z}_p`, $`n!` divides
+$`\lfloor n / p^h\rfloor! p^{\sum_{k = 1}^h \lfloor n / p^k\rfloor}`: by Legendre's formula both
+have valuation $`v_p(n!)`. -/
 theorem factorial_dvd_factorial_div_mul_pow {p : ℕ} [hp : Fact p.Prime] (h n : ℕ) :
     (n ! : ℤ_[p]) ∣
       ((n / p ^ h)! : ℤ_[p]) * (p : ℤ_[p]) ^ ∑ k ∈ Finset.range h, n / p ^ (k + 1) :=
@@ -255,7 +270,7 @@ open Nat
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- The norm of `n!` in `ℚ_[p]` is bounded below by `p ^ (-n / (p - 1))`, by Legendre's
+/-- The norm of $`n!` in $`\mathbb{Q}_p` is bounded below by $`p^{-n / (p - 1)}`, by Legendre's
 formula. This gives the factorial denominator bound for the p-adic exponential. -/
 theorem rpow_neg_div_le_norm_factorial (n : ℕ) :
     (p : ℝ) ^ (-((n : ℝ) / ((p : ℝ) - 1))) ≤ ‖(n ! : ℚ_[p])‖ := by
@@ -263,17 +278,17 @@ theorem rpow_neg_div_le_norm_factorial (n : ℕ) :
   exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (Fact.out : p.Prime).one_le)
     (neg_le_neg (TauCeti.multiplicity_factorial_le_div p n))
 
-/-- The norm of `n!` in `ℚ_[p]` is bounded above by `p ^ (Nat.log p n + 1 - n / (p - 1))`,
-by Legendre's bound with the number of base-`p` digits. This includes `n = 0`, since
-`Nat.log p 0 = 0`. -/
+/-- The norm of $`n!` in $`\mathbb{Q}_p` is bounded above by
+{lean}`p ^ (Nat.log p n + 1 - n / (p - 1))`, by Legendre's bound with the number of base-{lean}`p`
+digits. This includes $`n = 0`, since {lean}`Nat.log p 0 = 0`. -/
 theorem norm_factorial_le_rpow_log_add_one_sub_div (n : ℕ) :
     ‖(n ! : ℚ_[p])‖ ≤ (p : ℝ) ^ ((Nat.log p n + 1 : ℝ) - (n : ℝ) / ((p : ℝ) - 1)) := by
   rw [norm_natCast_eq_rpow (factorial_ne_zero _), Nat.padicValNat_def]
   refine Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast (Fact.out : p.Prime).one_le) ?_
   linarith [TauCeti.div_sub_log_le_multiplicity_factorial p n]
 
-/-- The factorial of `p k` has `p`-adic norm `p ^ (-k) ‖k!‖`: by Legendre's formula, passing from
-`k!` to `(p k)!` raises the valuation by `k`. -/
+/-- The factorial of {lean}`p * k` has {lean}`p`-adic norm $`p^{-k} \|k!\|`: by Legendre's formula,
+passing from $`k!` to {lean}`(p * k)!` raises the valuation by {lean}`k`. -/
 theorem norm_factorial_mul (k : ℕ) :
     ‖((p * k)! : ℚ_[p])‖ = (p : ℝ) ^ (-(k : ℤ)) * ‖(k ! : ℚ_[p])‖ := by
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero

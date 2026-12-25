@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.Padics.Measure.Clopen.Basic
 public import TauCeti.NumberTheory.Padics.Measure.Pushforward
 
+set_option doc.verso true
+
 /-!
 # Topologies on clopen measure decompositions
 
@@ -24,7 +26,7 @@ no global topology or norm instance on measures is introduced.
 
 ## References
 
-Rodrigues Jacinto and Williams, *An introduction to p-adic L-functions*, Definitions 3.5,
+Rodrigues Jacinto and Williams, _An introduction to p-adic L-functions_, Definitions 3.5,
 3.7–3.8, Remark 3.31 and Corollary 3.32.
 -/
 
@@ -54,7 +56,7 @@ theorem continuous_restrictClopen_weak (s : Clopens X) :
 
 /-- Inclusion of measures from a clopen subset is a closed embedding for the weak topologies.
 Its image consists of the measures annihilating tests vanishing on that subset, as characterized
-by `AbstractMeasure.existsUnique_map_subtype_iff`. -/
+by {name}`AbstractMeasure.existsUnique_map_subtype_iff`. -/
 theorem isClosedEmbedding_map_subtype_weak (s : Clopens X) :
     @IsClosedEmbedding _ _ (WeakTopology (X := s) (R := R) (E := E))
       (WeakTopology (X := X) (R := R) (E := E)) (map (subtypeVal (s : Set X))) := by

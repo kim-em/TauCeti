@@ -11,39 +11,48 @@ public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.ProfiniteComp
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.GroupCohomologyIso.Basic
 public import Mathlib.NumberTheory.Padics.LocalField
 public import Mathlib.RepresentationTheory.Rep.Iso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local reciprocity for the multiplicative p-adic completion
 
-Let `L/K` be a finite extension, `L` a nonarchimedean local field of characteristic zero, and let
-`V ≤ G_K` be the open subgroup fixing the copy `ι(L)` of `L` in a separable closure of `K`. Local
-reciprocity identifies the multiplicative `p`-adic completion `A(L) = lim_m Lˣ/(Lˣ)^(p^m)` with
-`V^ab(p)`, the maximal pro-`p` quotient of the topological abelianization of `V ≃ G_L`. The
-construction identifies `A(L)` with the maximal pro-`p` quotient of the profinite completion of
-`Lˣ`, applies the profinite-completion form of local reciprocity
-`ClassFieldTheory.profiniteCompletionArtinEquiv`, and transports the result along `G_L ≃ V`.
+Let $`L/K` be a finite extension, $`L` a nonarchimedean local field of characteristic zero, and let
+$`V \le G_K` be the open subgroup fixing the copy $`\iota(L)` of $`L` in a separable closure of
+$`K`. Local reciprocity identifies the multiplicative $`p`-adic completion
+$`A(L) = \lim_m L^x/(L^x)^{p^m}` with $`V^{\mathrm{ab}}(p)`, the maximal pro-$`p` quotient of the
+topological abelianization of $`V \simeq G_L`. The construction identifies $`A(L)` with the maximal
+pro-$`p` quotient of the profinite completion of $`L^x`, applies the profinite-completion form of
+local reciprocity
+{name (full := TauCeti.ClassFieldTheory.profiniteCompletionArtinEquiv)}`ClassFieldTheory.profiniteCompletionArtinEquiv`,
+and transports the result along $`G_L \simeq V`.
 
-When `L/K` is normal, `G_K ⧸ V ≃ Gal(L/K)` acts on both sides, and the identification is
-equivariant. This is what lets statements about the class module `V^ab(p)` of the pair `V ◁ G_K`
-be read as statements about the `Gal(L/K)`-module `A(L)`. Equivariance reduces, by density of
-`Lˣ` in `A(L)`, to the naturality of the Artin map under the field automorphisms of `L`
-(`ClassFieldTheory.artinMap_congr`).
+When $`L/K` is normal, $`G_K / V \simeq \operatorname{Gal}(L/K)` acts on both sides, and the
+identification is equivariant. This is what lets statements about the class module
+$`V^{\mathrm{ab}}(p)` of the pair $`V \trianglelefteq G_K` be read as statements about the
+$`\operatorname{Gal}(L/K)`-module $`A(L)`. Equivariance reduces, by density of $`L^x` in $`A(L)`, to
+the naturality of the Artin map under the field automorphisms of $`L`
+({name (full := TauCeti.ClassFieldTheory.artinMap_congr)}`ClassFieldTheory.artinMap_congr`).
 
 Second cohomology with this conjugation action is identified with second cohomology of the
-completed-units representation by `explicitH2EquivPadicCompletionUnits`; its cocycle formula
-retains the reciprocity coordinates when comparing coefficient maps.
+completed-units representation by
+{forward (full := TauCeti.explicitH2EquivPadicCompletionUnits)}`explicitH2EquivPadicCompletionUnits`;
+its cocycle formula retains the reciprocity coordinates when comparing coefficient maps.
 
 ## Main declarations
 
-* `TauCeti.padicCompletionUnitsEquivAbsoluteGaloisGroupAbelianizationProP`: the isomorphism
-  `A(L) ≃ₜ* G_L^ab(p)`, for Mathlib's absolute Galois group of `L`.
-* `TauCeti.padicCompletionUnitsEquivAbelianizationProP`: the isomorphism `A(L) ≃ₜ* V^ab(p)`.
-* `TauCeti.padicCompletionUnitsEquivAbelianizationProP_smul`: for normal `L/K`, it is equivariant
-  for `Gal(L/K) ≃ G_K ⧸ V`.
+* {forward}`TauCeti.padicCompletionUnitsEquivAbsoluteGaloisGroupAbelianizationProP`: the isomorphism
+  $`A(L) \simeq_{\mathrm{t}*} G_L^{\mathrm{ab}}(p)` of topological groups, for Mathlib's absolute
+  Galois group of $`L`.
+* {forward}`TauCeti.padicCompletionUnitsEquivAbelianizationProP`: the isomorphism
+  $`A(L) \simeq_{\mathrm{t}*} V^{\mathrm{ab}}(p)` of topological groups.
+* {forward}`TauCeti.padicCompletionUnitsEquivAbelianizationProP_smul`: for normal $`L/K`, it is
+  equivariant for $`\operatorname{Gal}(L/K) \simeq G_K / V`.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., proof of
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., proof of
   (7.4.1).
 -/
 
@@ -57,15 +66,17 @@ open ClassFieldTheory
 
 variable (p : ℕ) [Fact p.Prime] (K L : Type) [Field K] [Field L] [Algebra K L]
 
-/-! ### Conjugating by an element of `G_K` -/
+/-! ### Conjugating by an element of $`G_K` -/
 
 section Conj
 
 variable [CharZero L]
 
-/-- The automorphism `s⁻¹ ∘ g ∘ s` of `Lˢ`, where `s : Lˢ ≃ Kˢ` is the identification of
-separable closures attached to `ι` and `g ∈ G_K`, read on `AlgebraicClosure L`, which is `Lˢ`
-in characteristic zero. It extends `ι.restrictNormalHom g` (`conjAlgebraicClosure_algebraMap`). -/
+/-- The automorphism $`s^{-1} \circ g \circ s` of $`L^s`, where $`s : L^s \simeq K^s` is the
+identification of separable closures attached to {lean}`ι` and $`g \in G_K`, read on
+{lean}`AlgebraicClosure L`, which is $`L^s` in characteristic zero. When $`L/K` is normal, it
+extends the restriction {name}`AlgHom.restrictNormalHom` of {lean}`g` along {lean}`ι`
+({forward}`TauCeti.conjAlgebraicClosure_algebraMap`). -/
 private def conjAlgebraicClosure (ι : L →ₐ[K] SeparableClosure K) (g : AbsoluteGaloisGroup K) :
     AlgebraicClosure L ≃+* AlgebraicClosure L :=
   let a : SeparableClosure L ≃+* AlgebraicClosure L :=
@@ -98,8 +109,9 @@ private theorem conjAlgebraicClosure_algebraMap (ι : L →ₐ[K] SeparableClosu
     ← AlgHom.restrictNormalHom_commutes, separableClosureRingEquiv_symm_apply_eq_algebraMap, hc]
 
 variable [FiniteDimensional K L] in
-/-- If `σ' ∈ G_L` is the conjugate of `σ ∈ G_L` by `conjAlgebraicClosure K L ι g`, then their
-images in `V = galoisSubgroup K L ι` are conjugate by `g`. -/
+/-- If $`\sigma' \in G_L` is the conjugate of $`\sigma \in G_L` by
+{lean}`conjAlgebraicClosure K L ι g`, then their images in
+$`V = \operatorname{galoisSubgroup}(K, L, \iota)` are conjugate by {lean}`g`. -/
 private theorem galoisSubgroupEquiv_eq_conjNormal (ι : L →ₐ[K] SeparableClosure K)
     (g : AbsoluteGaloisGroup K) (σ σ' : Field.absoluteGaloisGroup L)
     (h : ∀ y, conjAlgebraicClosure K L ι g (σ.toRingEquiv y) =
@@ -126,17 +138,19 @@ end Conj
 variable [FiniteDimensional K L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [CharZero L]
 
-/-- **Local reciprocity for `A(L)`, absolute form.** The multiplicative `p`-adic completion
-`A(L)` is the maximal pro-`p` quotient of the abelianized absolute Galois group `G_L^ab` of `L`:
-it is the maximal pro-`p` quotient of the profinite completion of `Lˣ`, which local reciprocity
-identifies with `G_L^ab` (`ClassFieldTheory.profiniteCompletionArtinEquiv`). -/
+/-- *Local reciprocity for $`A(L)`, absolute form.* The multiplicative {lean}`p`-adic completion
+$`A(L)` is the maximal pro-{lean}`p` quotient of the abelianized absolute Galois group
+$`G_L^{\mathrm{ab}}` of {lean}`L`: it is the maximal pro-{lean}`p` quotient of the profinite
+completion of $`L^x`, which local reciprocity identifies with $`G_L^{\mathrm{ab}}`
+({name}`ClassFieldTheory.profiniteCompletionArtinEquiv`).
+-/
 def padicCompletionUnitsEquivAbsoluteGaloisGroupAbelianizationProP :
     ↑(padicCompletionUnits p L) ≃ₜ*
       maximalProPQuotient p (Field.absoluteGaloisGroupAbelianization L) :=
   (maximalProPQuotientProfiniteCompletionEquivPadicCompletionUnits p L).symm.trans
     (maximalProPQuotient.congr (profiniteCompletionArtinEquiv L))
 
-/-- The absolute form of local reciprocity for `A(L)` sends the class of a unit to the class of
+/-- The absolute form of local reciprocity for $`A(L)` sends the class of a unit to the class of
 its absolute Artin symbol. -/
 @[simp]
 theorem padicCompletionUnitsEquivAbsoluteGaloisGroupAbelianizationProP_of (x : Lˣ) :
@@ -145,28 +159,28 @@ theorem padicCompletionUnitsEquivAbsoluteGaloisGroupAbelianizationProP_of (x : L
       (artinMap L x : maximalProPQuotient p (Field.absoluteGaloisGroupAbelianization L)) := by
   simp [padicCompletionUnitsEquivAbsoluteGaloisGroupAbelianizationProP]
 
-/-- The identification `G_L^ab ≃ₜ* V^ab` of topological abelianizations, where `V ≤ G_K` is the
-subgroup fixing `ι(L)`, induced by `absoluteGaloisGroupRestrictEquiv L` and
-`galoisSubgroupEquiv K L ι`. -/
+/-- The identification $`G_L^{\mathrm{ab}} \simeq_{\mathrm{t}*} V^{\mathrm{ab}}` of topological
+abelianizations, where $`V \le G_K` is the subgroup fixing $`\iota(L)`, induced by
+{lean}`absoluteGaloisGroupRestrictEquiv L` and {lean}`galoisSubgroupEquiv K L ι`. -/
 private def absoluteGaloisGroupAbelianizationEquiv (ι : L →ₐ[K] SeparableClosure K) :
     Field.absoluteGaloisGroupAbelianization L ≃ₜ*
       TopologicalAbelianization (galoisSubgroup K L ι).toSubgroup :=
   ((absoluteGaloisGroupRestrictEquiv L).trans
     (galoisSubgroupEquiv K L ι)).topologicalAbelianizationCongr
 
-/-- **Local reciprocity for `A(L)`.** If `V ≤ G_K` is the subgroup fixing the image of a finite
-extension `L/K` under `ι : L →ₐ[K] Kˢ`, then the multiplicative `p`-adic completion `A(L)` of
-`Lˣ` is canonically isomorphic to `V^ab(p)`, the maximal pro-`p` quotient of the topological
-abelianization of `V`. -/
+/-- *Local reciprocity for $`A(L)`.* If $`V \le G_K` is the subgroup fixing the image of a finite
+extension $`L/K` under $`\iota`, a $`K`-algebra map from $`L` to $`K^s`, then the multiplicative
+{lean}`p`-adic completion $`A(L)` of $`L^x` is canonically isomorphic to $`V^{\mathrm{ab}}(p)`, the
+maximal pro-{lean}`p` quotient of the topological abelianization of $`V`. -/
 def padicCompletionUnitsEquivAbelianizationProP (ι : L →ₐ[K] SeparableClosure K) :
     ↑(padicCompletionUnits p L) ≃ₜ*
       abelianizationProP p (AbsoluteGaloisGroup K) (galoisSubgroup K L ι).toSubgroup :=
   (padicCompletionUnitsEquivAbsoluteGaloisGroupAbelianizationProP p L).trans
     (maximalProPQuotient.congr (absoluteGaloisGroupAbelianizationEquiv K L ι))
 
-/-- On the dense image of `Lˣ`, local reciprocity for `A(L)` sends the class of a unit `x` to the
-class of `σ_V`, where `σ ∈ G_L` represents the absolute Artin symbol of `x` and `σ_V ∈ V` is its
-image under `G_L ≃ V`. -/
+/-- On the dense image of $`L^x`, local reciprocity for $`A(L)` sends the class of a unit {lean}`x`
+to the class of $`\sigma_V`, where $`\sigma \in G_L` represents the absolute Artin symbol of
+{lean}`x` and $`\sigma_V \in V` is its image under $`G_L \simeq V`. -/
 theorem padicCompletionUnitsEquivAbelianizationProP_of (ι : L →ₐ[K] SeparableClosure K)
     (x : Lˣ) (σ : Field.absoluteGaloisGroup L)
     (hσ : (σ : Field.absoluteGaloisGroupAbelianization L) = artinMap L x) :
@@ -216,11 +230,13 @@ private theorem padicCompletionUnitsEquivAbelianizationProP_of_smul
     padicCompletionUnitsEquivAbelianizationProP_of p K L ι x σ hσ, abelianizationProPMk_conj,
     galoisSubgroupEquiv_eq_conjNormal K L ι g σ σ' hσσ']
 
-/-- **Equivariance of local reciprocity for `A(L)`.** Let `L/K` be a finite normal extension of
-`p`-adic fields and `V ≤ G_K` the subgroup fixing `ι(L)`. For `g ∈ G_K`, the action of its
-restriction `ι.restrictNormalHom g ∈ Gal(L/K)` on `A(L)` corresponds to the conjugation action of
-the class of `g` in `G_K ⧸ V` on `V^ab(p)`. As `quotientFixingSubgroupFieldRangeEquiv K L ι`
-sends the class of `g` to `ι.restrictNormalHom g`, this is equivariance for `Gal(L/K) ≃ G_K ⧸ V`.
+/-- *Equivariance of local reciprocity for $`A(L)`.* Let $`L/K` be a finite normal extension of
+{lean}`p`-adic fields and $`V \le G_K` the subgroup fixing $`\iota(L)`. For $`g \in G_K`, the action
+of its restriction {lean}`ι.restrictNormalHom g` $`\in \operatorname{Gal}(L/K)` on $`A(L)`
+corresponds to the conjugation action of the class of {lean}`g` in $`G_K / V` on
+$`V^{\mathrm{ab}}(p)`. As {lean}`quotientFixingSubgroupFieldRangeEquiv K L ι` sends the class of
+{lean}`g` to {lean}`ι.restrictNormalHom g`, this is equivariance for
+$`\operatorname{Gal}(L/K) \simeq G_K / V`.
 -/
 theorem padicCompletionUnitsEquivAbelianizationProP_smul
     (ι : L →ₐ[K] SeparableClosure K) (g : AbsoluteGaloisGroup K)
@@ -245,7 +261,7 @@ theorem padicCompletionUnitsEquivAbelianizationProP_smul
   exact congrFun heq z
 
 /-- Reciprocity intertwines the finite Galois group's action on the completed units with
-its transported conjugation action on the arithmetic pro-`p` class module. -/
+its transported conjugation action on the arithmetic pro-{lean}`p` class module. -/
 theorem padicCompletionUnitsEquivAbelianizationProP_galois_smul
     (j : L →ₐ[K] SeparableClosure K) (t : L ≃ₐ[K] L) (z : ↑(padicCompletionUnits p L))
     [Algebra ℚ_[p] K] [Algebra ℚ_[p] L] [IsScalarTower ℚ_[p] K L]
@@ -278,7 +294,7 @@ theorem padicCompletionUnitsEquivAbelianizationProP_symm_galois_smul
   rw [e.apply_symm_apply] at h
   exact e.injective ((e.apply_symm_apply _).trans h.symm)
 
-/-- Inverse reciprocity intertwines the Galois action on the pro-`p` class module with the
+/-- Inverse reciprocity intertwines the Galois action on the pro-{lean}`p` class module with the
 group-algebra action on the completed units, after reading the latter additively. -/
 theorem ofMul_padicCompletionUnitsEquivAbelianizationProP_symm_galois_smul
     (j : L →ₐ[K] SeparableClosure K) (t : L ≃ₐ[K] L)
@@ -298,7 +314,7 @@ theorem ofMul_padicCompletionUnitsEquivAbelianizationProP_symm_galois_smul
     (padicCompletionUnitsEquivAbelianizationProP_symm_galois_smul p K L j t x.toMul)
 
 open CategoryTheory ContCohomology _root_.Rep in
-/-- Explicit second cohomology of the arithmetic pro-`p` class module, with the finite
+/-- Explicit second cohomology of the arithmetic pro-{lean}`p` class module, with the finite
 Galois group's conjugation action, is second cohomology of the completed-units representation.
 The comparison reads coefficient values through the inverse of local reciprocity. -/
 def explicitH2EquivPadicCompletionUnits

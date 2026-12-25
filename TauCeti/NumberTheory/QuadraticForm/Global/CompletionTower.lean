@@ -8,33 +8,38 @@ module
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.Completion
 public import TauCeti.NumberTheory.QuadraticForm.Global.Predicates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic forms in towers of number-field completions
 
-For an extension of number fields `L/K` and finite places `w` above `v`, localization commutes
-with scalar extension from `K` to `L`.  The comparison uses the canonical completion map
-`K_v → L_w`, and identifies both iterated tensor-product spaces with `L_w ⊗[K] V`.
+For an extension of number fields $`L/K` and finite places $`w` above $`v`, localization commutes
+with scalar extension from $`K` to $`L`.  The comparison uses the canonical completion map
+$`K_v \to L_w`, and identifies both iterated tensor-product spaces with $`L_w \otimes_{K} V`.
 
-At a real place `w` of `L`, the restriction of `w` to `K` is again real and its embedding is the
-restriction of the embedding of `w`, so the localization at `w` of the scalar extension to `L` is
+At a real place $`w` of $`L`, the restriction of $`w` to $`K` is again real and its embedding is the
+restriction of the embedding of $`w`, so the localization at $`w` of the scalar extension to $`L` is
 isometric to the localization of the original form at the restricted place.
 
 This compatibility is the bridge needed to transfer local properties of a quadratic form over
-`K` to the completions of a field extension.  In particular, it allows an isotropic vector over
-`K_v` to be extended to every `L_w` above it, so a form which is isotropic at every finite and
-real place of `K` stays so at every finite and real place of `L`.
+$`K` to the completions of a field extension.  In particular, it allows an isotropic vector over
+$`K_v` to be extended to every $`L_w` above it, so a form which is isotropic at every finite and
+real place of $`K` stays so at every finite and real place of $`L`.
 
 ## Main results
 
-* `QuadraticForm.atFinitePlaceBaseChange`: the finite-place comparison `(Q_L)_w ≃ (Q_v)_{L_w}`.
-* `QuadraticForm.atRealPlaceBaseChange`: the real-place comparison `(Q_L)_w ≃ Q_{w|K}`.
-* `QuadraticForm.IsLocallyIsotropic.baseChange`: local isotropy survives scalar extension to
-  a finite extension of number fields.
+* {forward}`QuadraticForm.atFinitePlaceBaseChange`: the finite-place comparison
+  $`(Q_L)_w \simeq (Q_v)_{L_w}`.
+* {forward}`QuadraticForm.atRealPlaceBaseChange`: the real-place comparison
+  $`(Q_L)_w \simeq Q_{w|K}`.
+* {forward}`QuadraticForm.IsLocallyIsotropic.baseChange`: local isotropy survives scalar extension
+  to a finite extension of number fields.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter II, §6.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter II, §6.
 -/
 
 public section
@@ -51,8 +56,8 @@ variable {K : Type uK} [Field K] [NumberField K]
 variable {L : Type uL} [Field L] [NumberField L] [Algebra K L]
 variable {V : Type uV} [AddCommGroup V] [Module K V]
 
-/-- Localization after extending a quadratic form from `K` to `L` is canonically isometric to
-extending its localization along the completion map `K_v → L_w`. -/
+/-- Localization after extending a quadratic form from {lean}`K` to {lean}`L` is canonically
+isometric to extending its localization along the completion map $`K_v \to L_w`. -/
 def atFinitePlaceBaseChange (Q : _root_.QuadraticForm K V)
     (v : HeightOneSpectrum (NumberField.RingOfIntegers K))
     (w : HeightOneSpectrum (NumberField.RingOfIntegers L))
@@ -80,7 +85,7 @@ def atFinitePlaceBaseChange (Q : _root_.QuadraticForm K V)
         exact e.map_app x }
 
 /-- The localization/base-change isometry is the composite of the two canonical tensor-product
-cancellations through `L_w ⊗[K] V`. -/
+cancellations through $`L_w \otimes_{K} V`. -/
 @[simp]
 theorem atFinitePlaceBaseChange_toLinearEquiv (Q : _root_.QuadraticForm K V)
     (v : HeightOneSpectrum (NumberField.RingOfIntegers K))
@@ -100,7 +105,7 @@ theorem atFinitePlaceBaseChange_toLinearEquiv (Q : _root_.QuadraticForm K V)
     LinearEquiv.symm_symm]
 
 /-- The localization/base-change comparison sends a twice-pure tensor to the same global vector,
-with the intermediate scalar transported along `K_v → L_w`. -/
+with the intermediate scalar transported along $`K_v \to L_w`. -/
 @[simp]
 theorem atFinitePlaceBaseChange_tmul (Q : _root_.QuadraticForm K V)
     (v : HeightOneSpectrum (NumberField.RingOfIntegers K))
@@ -120,7 +125,7 @@ theorem atFinitePlaceBaseChange_tmul (Q : _root_.QuadraticForm K V)
     TensorProduct.AlgebraTensorModule.cancelBaseChange_symm_tmul, Algebra.smul_def] using h
 
 /-- The inverse localization/base-change comparison multiplies a completion scalar by the image
-of its intermediate `K_v`-scalar. -/
+of its intermediate $`K_v`-scalar. -/
 @[simp]
 theorem atFinitePlaceBaseChange_symm_tmul (Q : _root_.QuadraticForm K V)
     (v : HeightOneSpectrum (NumberField.RingOfIntegers K))
@@ -144,8 +149,9 @@ theorem atFinitePlaceBaseChange_symm_tmul (Q : _root_.QuadraticForm K V)
         (TensorProduct.smul_tmul' a (1 : v.adicCompletion K) x)
 
 omit [NumberField L] in
-/-- Localization at a real place `w` after extending a quadratic form from `K` to `L` is
-canonically isometric to the localization at the restriction of `w` to `K`. -/
+/-- Localization at a real place {lean}`w` after extending a quadratic form from {lean}`K` to
+{lean}`L` is canonically isometric to the localization at the restriction of {lean}`w` to {lean}`K`.
+-/
 def atRealPlaceBaseChange (Q : _root_.QuadraticForm K V)
     (w : {w : InfinitePlace L // w.IsReal}) :
     (atRealPlace (Q.baseChange L) w).IsometryEquiv
@@ -169,7 +175,7 @@ def atRealPlaceBaseChange (Q : _root_.QuadraticForm K V)
 
 omit [NumberField L] in
 /-- The real-place localization/base-change isometry is Mathlib's canonical tensor-product
-cancellation `ℝ ⊗[L] (L ⊗[K] V) ≃ ℝ ⊗[K] V`. -/
+cancellation $`\mathbb{R} \otimes_{L} (L \otimes_{K} V) \simeq \mathbb{R} \otimes_{K} V`. -/
 @[simp]
 theorem atRealPlaceBaseChange_toLinearEquiv (Q : _root_.QuadraticForm K V)
     (w : {w : InfinitePlace L // w.IsReal}) :
@@ -201,7 +207,7 @@ theorem atRealPlaceBaseChange_tmul (Q : _root_.QuadraticForm K V)
   exact h
 
 omit [NumberField L] in
-/-- The inverse real-place localization/base-change comparison inserts the unit of `L` as the
+/-- The inverse real-place localization/base-change comparison inserts the unit of {lean}`L` as the
 intermediate scalar. -/
 @[simp]
 theorem atRealPlaceBaseChange_symm_tmul (Q : _root_.QuadraticForm K V)
@@ -212,8 +218,8 @@ theorem atRealPlaceBaseChange_symm_tmul (Q : _root_.QuadraticForm K V)
   apply (atRealPlaceBaseChange Q w).symm_apply_eq.mpr
   rw [atRealPlaceBaseChange_tmul, map_one, one_mul]
 
-/-- A quadratic form which is isotropic at every finite and real place of `K` stays isotropic at
-every finite and real place of a finite extension `L` of `K`. -/
+/-- A quadratic form which is isotropic at every finite and real place of {lean}`K` stays isotropic
+at every finite and real place of a finite extension {lean}`L` of {lean}`K`. -/
 theorem IsLocallyIsotropic.baseChange {Q : _root_.QuadraticForm K V}
     (hQ : Q.IsLocallyIsotropic) : (Q.baseChange L).IsLocallyIsotropic := by
   obtain ⟨hfin, hreal⟩ := (isLocallyIsotropic_iff Q).mp hQ

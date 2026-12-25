@@ -11,6 +11,9 @@ public import TauCeti.NumberTheory.Padics.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Isometry
 import Mathlib.NumberTheory.Padics.LocalField
 import TauCeti.NumberTheory.LocalField.PowerSubgroup.Open
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spinor-norm images of compact-open subgroups
@@ -30,14 +33,14 @@ image, allowing these reference families to be compared across quadratic coordin
 
 ## Main definitions
 
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.localSpinorNorm`: the spinor norm restricted to the
-  derived local special orthogonal reference subgroup.
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.localSpinorNormImage`: its range in the local
-  square-class group.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.localSpinorNorm`: the spinor norm restricted
+  to the derived local special orthogonal reference subgroup.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.localSpinorNormImage`: its range in the
+  local square-class group.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
 -/
 
 public section

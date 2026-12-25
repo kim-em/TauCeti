@@ -8,19 +8,26 @@ module
 public import Mathlib.RingTheory.PowerSeries.PiTopology
 import TauCeti.Topology.Algebra.InfiniteSum.Sigma
 
+set_option doc.verso true
+
 /-!
 # The ramified Frobenius coupling expansion
 
-Write `Y = ∑ⱼ X^(p^j)`. The square of `Y` counts each pair of distinct Frobenius indices twice,
-and each diagonal pair once. Subtracting half of `X²` modifies only the pair `(0, 0)`. At a
-ramified prime this gives the couplings of the reduced exponent of a CM theta function, indexed
-by the gap and the smaller of the two Frobenius indices.
+Write $`Y = \sum_j X^{p^j}`. The square of $`Y` counts each pair of distinct Frobenius indices
+twice, and each diagonal pair once. Subtracting half of $`X^2` modifies only the pair $`(0, 0)`. At
+a ramified prime this gives the couplings of the reduced exponent of a CM theta function, indexed by
+the gap and the smaller of the two Frobenius indices.
 
-The expansion generalizes `New.coeff_primePowerSeries_univ_sq` and
-`New.hasSum_primePowerSeries_univ_sq_sub` in `grh/src/Lib/General/Algebra/SeriesCongruences.lean`.
-The ramified exponent is the one in `New.CMLattice.exists_exponentSeries_tsum_of_ramified` in
-`grh/src/New/Derivatives/FormalGroup/Exponent.lean` of
+The expansion generalizes the source's lemma on the coefficients of the square of the prime power
+series over all indices and the source's lemma giving the sum for the square of the prime power
+series minus a correction term in
+[grh/src/Lib/General/Algebra/SeriesCongruences.lean][SeriesCongruences]. The ramified exponent is
+the one in the source's lemma giving the exponent series of a CM lattice as a sum at a ramified
+prime in [grh/src/New/Derivatives/FormalGroup/Exponent.lean][Exponent] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+
+[SeriesCongruences]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/SeriesCongruences.lean
+[Exponent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean
 -/
 
 public section
@@ -65,12 +72,16 @@ private theorem hasSum_pow_add_pow_of_hasSum {R : Type*} [Semiring R] [Topologic
     (fun ij _ hij ↦ hzero ij (fun hmem ↦ hij (hs hmem)))
     (fun ij _ hij ↦ hzero ij (fun hmem ↦ hij (hsub hmem))) (fun _ _ _ ↦ rfl)
 
-/-- Squaring `Y = ∑ⱼ X^(p^j)` gives monomials of degree `(p^e + 1) * p^j`, with multiplicity
-one for gap `e = 0` and two for positive gaps. This is a coefficientwise sum, and the identity
-holds without assumptions about the characteristic of the coefficient semiring. The
-coefficient multiplicities generalize `New.coeff_primePowerSeries_univ_sq` in
-`grh/src/Lib/General/Algebra/SeriesCongruences.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207). -/
+/-- Squaring $`Y = \sum_j X^{p^j}` gives monomials of degree $`(p^e + 1) \cdot p^j`, with
+multiplicity one for gap $`e = 0` and two for positive gaps. This is a coefficientwise sum, and the
+identity holds without assumptions about the characteristic of the coefficient semiring. The
+coefficient multiplicities generalize the source's lemma on the coefficients of the square of the
+prime power series over all indices in
+[grh/src/Lib/General/Algebra/SeriesCongruences.lean][SeriesCongruences] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+
+[SeriesCongruences]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/SeriesCongruences.lean
+-/
 theorem hasSum_couplings_sq {R : Type*} [Semiring R] [TopologicalSpace R]
     [IsTopologicalSemiring R] {p : ℕ} (hp : 1 < p) {Y : R⟦X⟧}
     (hY : HasSum (fun j : ℕ ↦ (X : R⟦X⟧) ^ p ^ j) Y) :
@@ -84,9 +95,9 @@ theorem hasSum_couplings_sq {R : Type*} [Semiring R] [TopologicalSpace R]
   · simp [he, two_mul]
   · simp [he, hdeg, add_comm (p ^ (j + e)), two_mul]
 
-/-- Ramified exponent expansion. In the sum of couplings for `c * (Y² - X²/2)`, the summand
-at `(0, 0)` has scalar `c/2`, the other diagonal scalars are `c`, and the off-diagonal scalars
-are `2c`. The fraction is written using the inverse of two in the coefficient ring. -/
+/-- Ramified exponent expansion. In the sum of couplings for $`c \cdot (Y^2 - X^2/2)`, the summand
+at $`(0, 0)` has scalar $`c/2`, the other diagonal scalars are {lean}`c`, and the off-diagonal
+scalars are $`2c`. The fraction is written using the inverse of two in the coefficient ring. -/
 theorem hasSum_ramified_couplings {R : Type*} [Ring R] [TopologicalSpace R]
     [IsTopologicalRing R] [Invertible (2 : R)] {p : ℕ} (hp : 1 < p) {Y : R⟦X⟧}
     (hY : HasSum (fun j : ℕ ↦ (X : R⟦X⟧) ^ p ^ j) Y) (c : R) :

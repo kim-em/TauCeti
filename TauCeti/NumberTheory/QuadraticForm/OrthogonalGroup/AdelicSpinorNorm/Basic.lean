@@ -8,38 +8,48 @@ module
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.FiniteAdelic
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.SpinorNormImage
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.SpinorNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite adelic spinor norm
 
-For a nondegenerate rational quadratic space and compatible compact-open data `U`, the local
-spinor norms assemble into a continuous homomorphism on the finite adelic special orthogonal
-group. Its codomain is the restricted product of local square-class groups relative to the
-images of `U.specialOrthogonal p` under the local spinor norms. These reference subgroups are
-derived from `U`, rather than independently chosen: this ensures that every reference point
+For a nondegenerate rational quadratic space and compatible compact-open data $`U`, the local spinor
+norms assemble into a continuous homomorphism on the finite adelic special orthogonal group. Its
+codomain is the restricted product of local square-class groups relative to the images of
+$`\operatorname{specialOrthogonal}(U, p)` under the local spinor norms. These reference subgroups
+are derived from $`U`, rather than independently chosen: this ensures that every reference point
 maps into the reference subgroup at every prime.
 
 The adelic spinor kernel consists exactly of the adelic proper isometries with trivial spinor
 norm at every prime. The finite adelic Spin projection lands in this kernel. In dimension at
 most one the spinor norm is trivial on the entire finite adelic special orthogonal group.
 
-The construction uses `restrictedProductMapOfForall` and its continuity theorem, the local
-reference images from `SpinorNormImage`, and `CliffordAlgebra.continuous_spinorNorm`.
+The construction uses
+{name (full := TauCeti.restrictedProductMapOfForall)}`restrictedProductMapOfForall` and its
+continuity theorem, the local reference images from
+{module}`TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.SpinorNormImage`, and
+{name}`CliffordAlgebra.continuous_spinorNorm`.
 
 ## Main definitions and results
 
-* `OrthogonalCompactOpens.finiteAdelicSquareClasses`: the square-class restricted product with
-  the spinor-norm reference images.
-* `OrthogonalCompactOpens.adelicSpinorNorm` and `OrthogonalCompactOpens.adelicSpinorNorm_apply`:
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSquareClasses)}`OrthogonalCompactOpens.finiteAdelicSquareClasses`:
+  the square-class restricted product with the spinor-norm reference images.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.adelicSpinorNorm)}`OrthogonalCompactOpens.adelicSpinorNorm`
+  and
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.adelicSpinorNorm_apply)}`OrthogonalCompactOpens.adelicSpinorNorm_apply`:
   the adelic spinor norm and its coordinate evaluation rule.
-* `OrthogonalCompactOpens.adelicSpinorKernel` and
-  `OrthogonalCompactOpens.mem_adelicSpinorKernel_iff`: the kernel and its local characterization.
-* `OrthogonalCompactOpens.finiteAdelicSpinToSpinorKernel`: the adelic Spin projection with
-  codomain restricted to the adelic spinor kernel.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.adelicSpinorKernel)}`OrthogonalCompactOpens.adelicSpinorKernel`
+  and
+  {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.mem_adelicSpinorKernel_iff)}`OrthogonalCompactOpens.mem_adelicSpinorKernel_iff`:
+  the kernel and its local characterization.
+* {forward (full := TauCeti.QuadraticMap.OrthogonalCompactOpens.finiteAdelicSpinToSpinorKernel)}`OrthogonalCompactOpens.finiteAdelicSpinToSpinorKernel`:
+  the adelic Spin projection with codomain restricted to the adelic spinor kernel.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
 -/
 
 public section
@@ -121,7 +131,8 @@ def finiteAdelicSpinToSpinorKernel : U.finiteAdelicSpin →* U.adelicSpinorKerne
   U.finiteAdelicSpinToSpecialOrthogonal.codRestrict _ fun x ↦
     MonoidHom.mem_ker.mpr (U.adelicSpinorNorm_finiteAdelicSpinToSpecialOrthogonal hQ x)
 
-/-- The corestricted adelic Spin projection agrees with the projection into adelic `SO`. -/
+/-- The corestricted adelic Spin projection agrees with the projection into adelic
+$`\operatorname{SO}`. -/
 @[simp]
 theorem coe_finiteAdelicSpinToSpinorKernel_apply (x : U.finiteAdelicSpin) :
     (U.finiteAdelicSpinToSpinorKernel hQ x : U.finiteAdelicSpecialOrthogonal) =

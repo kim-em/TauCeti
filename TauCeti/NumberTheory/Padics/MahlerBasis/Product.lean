@@ -7,24 +7,28 @@ module
 
 public import TauCeti.NumberTheory.Padics.MahlerBasis.Basic
 import TauCeti.Algebra.Group.ForwardDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products in Mahler coordinates
 
 The Mahler coefficients of a pointwise product are not the pointwise products of the
 coefficient sequences. The discrete Leibniz rule gives a finite triangular formula: the
-coefficient of order `n` uses only coefficients of orders at most `n` in both inputs.
+coefficient of order $`n` uses only coefficients of orders at most $`n` in both inputs.
 The same formula applies to a scalar-valued function acting on a module-valued function.
 
-`ZeroAtInftyContinuousMap.mahlerProduct` transports pointwise multiplication through Mathlib's
-`PadicInt.mahlerEquiv`. Thus it preserves cofinite decay, is associative and distributive,
-and satisfies the submultiplicative sup-norm estimate. Its unit is `single 0 1`, not the
-constant sequence. No new multiplication instance on `C₀` is installed: that space already
-has a different, pointwise multiplication.
+{forward}`ZeroAtInftyContinuousMap.mahlerProduct` transports pointwise multiplication through
+Mathlib's {name}`PadicInt.mahlerEquiv`. Thus it preserves cofinite decay, is associative and
+distributive, and satisfies the submultiplicative sup-norm estimate. Its unit is
+{forward_lean (ns := ZeroAtInftyContinuousMap)}`single 0 1`, not the constant sequence. No new
+multiplication instance on $`C_0` is installed: that space already has a different, pointwise
+multiplication.
 
 The construction uses Mathlib's Mahler isometry and Gregory–Newton formula
-`shift_eq_sum_fwdDiff_iter`. For background on Mahler expansions and the algebra of continuous
-functions, see P. Colmez, *Fonctions d'une variable p-adique*, §I.3.
+{name}`shift_eq_sum_fwdDiff_iter`. For background on Mahler expansions and the algebra of continuous
+functions, see P. Colmez, _Fonctions d'une variable p-adique_, §I.3.
 -/
 
 public section
@@ -37,7 +41,7 @@ variable {p : ℕ} [Fact p.Prime]
 namespace ContinuousMap
 
 /-- Mahler coefficients of a scalar product, expressed entirely in the coefficients of its
-inputs. Both coefficient indices on the right are at most `n`. -/
+inputs. Both coefficient indices on the right are at most {lean}`n`. -/
 theorem mahlerEquiv_smul_apply {R E : Type*} [NormedRing R] [Module ℤ_[p] R]
     [IsBoundedSMul ℤ_[p] R] [IsUltrametricDist R] [CompleteSpace R]
     [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E]
@@ -70,7 +74,7 @@ variable {R : Type*} [NormedRing R] [Module ℤ_[p] R] [IsBoundedSMul ℤ_[p] R]
 
 variable (p) in
 /-- Multiplication of Mahler coefficient sequences, corresponding to pointwise multiplication
-of continuous functions on `ℤ_p`. This is not pointwise multiplication of sequences. -/
+of continuous functions on $`\mathbb{Z}_p`. This is not pointwise multiplication of sequences. -/
 noncomputable def mahlerProduct (a b : C₀(ℕ, R)) : C₀(ℕ, R) :=
   PadicInt.mahlerEquiv (p := p) R
     ((PadicInt.mahlerEquiv (p := p) R).symm a * (PadicInt.mahlerEquiv (p := p) R).symm b)

@@ -13,6 +13,8 @@ import Mathlib.Algebra.QuadraticAlgebra.Int
 import Mathlib.RingTheory.Norm.Basic
 import TauCeti.Algebra.QuadraticAlgebra.Discriminant
 
+set_option doc.verso true
+
 /-!
 # Norm-one units of quadratic orders
 
@@ -28,7 +30,7 @@ calculation leaves exactly the diagonal units one and minus one.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, Sections 2 and 7.
+* D. A. Cox, _Primes of the Form x² + ny²_, Sections 2 and 7.
 -/
 
 public section
@@ -225,8 +227,8 @@ private theorem neg_negThreeUnitary (i : Fin 6) :
     -negThreeUnitary i = negThreeUnitary (![1, 0, 4, 5, 2, 3] i) := by
   fin_cases i <;> exact Subtype.ext (by ext <;> simp [negThreeUnitary, Unitary.coe_neg])
 
-/-- Every unitary element of `QuadraticAlgebra ℤ (-3) (-3)` with imaginary part `1` lies in the
-range of `negThreeUnitary`. -/
+/-- Every unitary element of {lean}`QuadraticAlgebra ℤ (-3) (-3)` with imaginary part $`1` lies in
+the range of {name}`negThreeUnitary`. -/
 private theorem exists_negThreeUnitary_eq_of_im_eq_one
     (z : unitary (QuadraticAlgebra ℤ (-3) (-3))) (h : z.val.im = 1) :
     ∃ i, negThreeUnitary i = z := by
@@ -388,7 +390,7 @@ private def pellToUnitary :
 noncomputable def pellToNormOneUnits : Pell.Solution₁ D →* normOneUnits D hD :=
   (normOneUnitsEquivUnitary D hD).symm.toMonoidHom.comp (pellToUnitary D hD)
 
-/-- The embedded unit attached to `(x, y)` is exactly `x + y√D`. -/
+/-- The embedded unit attached to $`(x, y)` is exactly $`x + y\sqrt{D}`. -/
 @[simp] theorem coe_pellToNormOneUnits (a : Pell.Solution₁ D) :
     (((pellToNormOneUnits D hD a : (toSubalgebra D hD)ˣ) : toSubalgebra D hD) :
       QuadraticAlgebra ℚ (D : ℚ) 0) = ⟨(a.x : ℚ), (a.y : ℚ)⟩ := by

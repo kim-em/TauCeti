@@ -11,25 +11,26 @@ public import Mathlib.Data.Int.GCD
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Explicit lattices over the split product order
 
-The lattice `sℤ × 0 + ℤ(c, 1)` is a module over the actual congruence product order.
-When `s`, `c`, and `d` are jointly coprime, multiplication of the modules with coefficients
-`c` and `d` gives the module with coefficient `c * d`.
-Equality is exactly congruence of the coefficients modulo `s`, and coprime coefficients
-give invertible modules.
+The lattice $`s\mathbb{Z} \times 0 + \mathbb{Z}(c, 1)` is a module over the actual congruence
+product order. When $`s`, $`c`, and $`d` are jointly coprime, multiplication of the modules with
+coefficients $`c` and $`d` gives the module with coefficient $`c \cdot d`. Equality is exactly
+congruence of the coefficients modulo $`s`, and coprime coefficients give invertible modules.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7 (order-module conventions).
+* D. A. Cox, _Primes of the Form x² + ny²_, §7 (order-module conventions).
 -/
 
 public section
 
 namespace TauCeti.QuadraticOrder
 
-/-- The module spanned over the integers by `(s, 0)` and `(c, 1)`, over the actual
+/-- The module spanned over the integers by $`(s, 0)` and $`(c, 1)`, over the actual
 split congruence product order. -/
 def splitModule (s c : ℤ) : Submodule (productSubalgebra s) (ℤ × ℤ) where
   carrier := {z | s ∣ z.1 - c * z.2}

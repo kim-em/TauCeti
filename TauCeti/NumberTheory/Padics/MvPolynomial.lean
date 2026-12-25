@@ -16,6 +16,8 @@ import Mathlib.Topology.Baire.CompleteMetrizable
 import TauCeti.Algebra.MvPolynomial.Funext
 import TauCeti.Topology.Algebra.MvPolynomial.AlgebraicIndependent
 
+set_option doc.verso true
+
 /-!
 # Injective evaluation of integer polynomials in the p-adic integers
 

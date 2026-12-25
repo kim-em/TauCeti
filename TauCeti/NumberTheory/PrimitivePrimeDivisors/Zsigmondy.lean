@@ -11,73 +11,82 @@ import TauCeti.NumberTheory.PrimitivePrimeDivisors.Cyclotomic
 import TauCeti.NumberTheory.PrimitivePrimeDivisors.Estimates
 import TauCeti.NumberTheory.PrimitivePrimeDivisors.SmallExponents
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bang–Zsigmondy theorem and its multiplicative-order corollaries
 
-For coprime natural numbers `a > b > 0` and `n ≥ 2`, a primitive prime divisor of `a ^ n - b ^ n`
-is a prime dividing `a ^ n - b ^ n` and none of the numbers `a ^ k - b ^ k` for `0 < k < n`. The
+For coprime natural numbers $`a > b > 0` and $`n \ge 2`, a primitive prime divisor of $`a^n - b^n`
+is a prime dividing $`a^n - b^n` and none of the numbers $`a^k - b^k` for $`0 < k < n`. The
 Bang–Zsigmondy theorem asserts that such a prime exists except in two cases:
 
-* `n = 2` and `a + b` is a power of two;
-* `(a, b, n) = (2, 1, 6)`, where `2 ^ 6 - 1 = 63 = 3 ^ 2 * 7` with `3 ∣ 2 ^ 2 - 1` and
-  `7 ∣ 2 ^ 3 - 1`.
+* $`n = 2` and $`a + b` is a power of two;
+* $`(a, b, n) = (2, 1, 6)`, where $`2^6 - 1 = 63 = 3^2 \cdot 7` with $`3 \mid 2^2 - 1` and
+  $`7 \mid 2^3 - 1`.
 
-At `n = 2` the theorem reduces to the existence of an odd prime factor of `a + b`. For `n ≥ 3`, if
-`a ^ n - b ^ n` had no primitive prime divisor, then `Φ_n(a, b)` (`TauCeti.homogeneousCyclotomic`)
-would equal `1` or the largest prime factor `p` of `n`. The size estimates rule out both values:
-`Φ_n(a, b) > 1` for every `n ≥ 2`, while writing `n = p ^ (e + 1) * m` with `p ∤ m` gives
-`m ∣ p - 1` and splits `Φ_n(a, b) > p` into `e ≥ 1` (where `a ^ p ^ e - b ^ p ^ e ≥ 2`),
-`(e, m) = (0, 1)` (the geometric sum `Φ_p(a, b) > p`), and `e = 0`, `m ≥ 2` (where
-`Φ_{p m}(a, b) > ((a ^ p - b ^ p) / (a + b)) ^ φ(m) > p` except at `(a, b, p) = (2, 1, 3)`, which
-forces `m = 2` and `n = 6`).
+At $`n = 2` the theorem reduces to the existence of an odd prime factor of $`a + b`. For $`n \ge 3`,
+if $`a^n - b^n` had no primitive prime divisor, then $`\Phi_n(a, b)`
+({name}`TauCeti.homogeneousCyclotomic`) would equal $`1` or the largest prime factor $`p` of $`n`.
+The size estimates rule out both values: $`\Phi_n(a, b) > 1` for every $`n \ge 2`, while writing
+$`n = p^{e + 1} \cdot m` with $`p \nmid m` gives $`m \mid p - 1` and splits $`\Phi_n(a, b) > p` into
+$`e \ge 1` (where $`a^{p^e} - b^{p^e} \ge 2`), $`(e, m) = (0, 1)` (the geometric sum
+$`\Phi_p(a, b) > p`), and $`e = 0`, $`m \ge 2` (where
+$`\Phi_{p m}(a, b) > ((a^p - b^p) / (a + b))^{\varphi}(m) > p` except at $`(a, b, p) = (2, 1, 3)`,
+which forces $`m = 2` and $`n = 6`).
 
-Conversely, for integers `0 < b < a` (without coprimality) and `n ≥ 2`, `n < Φ_n(a, b)` fails only
-at `(a, b, n) = (2, 1, 6)`, and for a prime `p ∣ n ≠ 0`, `p < Φ_n(a, b)` fails only at
-`(a, b, n, p) = (2, 1, 6, 3)`: `n = 2` (`Φ_2(a, b) = a + b`) and non-coprime multiples
-`(2 * g, g, 6)` (`Φ_6(2 * g, g) = 3 * g ^ 2`, `g ≥ 2`) hold directly, while in every other `n ≥ 3`
-case a primitive prime divisor `q` of the reduced difference of powers exceeds `n` and divides
-`Φ_n`.
+Conversely, for integers $`0 < b < a` (without coprimality) and $`n \ge 2`, $`n < \Phi_n(a, b)`
+fails only at $`(a, b, n) = (2, 1, 6)`, and for a prime $`p \mid n \ne 0`, $`p < \Phi_n(a, b)` fails
+only at $`(a, b, n, p) = (2, 1, 6, 3)`: $`n = 2` ($`\Phi_2(a, b) = a + b`) and non-coprime multiples
+$`(2 \cdot g, g, 6)` ($`\Phi_6(2 \cdot g, g) = 3 \cdot g^2`, $`g \ge 2`) hold directly, while in
+every other $`n \ge 3` case a primitive prime divisor $`q` of the reduced difference of powers
+exceeds $`n` and divides $`\Phi_n`.
 
-Translating primitivity into the multiplicative order of `a / b` in `ZMod p` yields primes at which
-`a / b` (or `a` at `b = 1`, and in particular `2` for `n ≠ 1, 6` or any `a ≥ 3` for `n ≥ 3`) has
-prescribed order `n`, and applying the theorem at exponent `2 * n` yields primes dividing
-`a ^ n + b ^ n` and none of `a ^ k - b ^ k` for `0 < k < 2 * n`.
+Translating primitivity into the multiplicative order of $`a / b` in {forward_lean}`ZMod p` yields
+primes at which $`a / b` (or $`a` at $`b = 1`, and in particular $`2` for $`n \ne 1, 6` or any
+$`a \ge 3` for $`n \ge 3`) has prescribed order $`n`, and applying the theorem at exponent
+$`2 \cdot n` yields primes dividing $`a^n + b^n` and none of $`a^k - b^k` for $`0 < k < 2 \cdot n`.
 
 ## Main results
 
-* `TauCeti.exists_prime_dvd_pow_sub_pow`, `TauCeti.exists_prime_dvd_pow_sub_pow_iff`: the
-  Bang–Zsigmondy theorem and exact characterization for `a ^ n - b ^ n`.
-* `TauCeti.natCast_lt_homogeneousCyclotomic_iff`,
-  `Nat.Prime.natCast_lt_homogeneousCyclotomic_iff`: for integers `0 < b < a`, `n < Φ_n(a, b)`
-  (`n ≥ 2`) and `p < Φ_n(a, b)` (`p ∣ n ≠ 0`), with the sole exceptions `(2, 1, 6)` and
-  `(2, 1, 6, 3)`.
-* `TauCeti.exists_prime_orderOf_div_eq`, `TauCeti.exists_prime_orderOf_div_eq_iff`: existence and
-  characterization of a prime `p ∤ a * b` with `orderOf ((a : ZMod p) * (b : ZMod p)⁻¹) = n`.
-* `TauCeti.exists_prime_orderOf_eq_iff`, `TauCeti.exists_prime_orderOf_eq`,
-  `TauCeti.exists_prime_orderOf_two_eq_iff`, `TauCeti.exists_prime_orderOf_two_eq`: primes at which
-  `a : ZMod p` or `2 : ZMod p` has multiplicative order `n`.
-* `TauCeti.exists_prime_dvd_pow_add_pow`, `TauCeti.exists_prime_dvd_pow_add_pow_iff`: existence and
-  characterization of a prime dividing `a ^ n + b ^ n` and no `a ^ k - b ^ k` with `0 < k < 2 * n`.
+* {forward}`TauCeti.exists_prime_dvd_pow_sub_pow`,
+  {forward}`TauCeti.exists_prime_dvd_pow_sub_pow_iff`: the Bang–Zsigmondy theorem and exact
+  characterization for $`a^n - b^n`.
+* {forward}`TauCeti.natCast_lt_homogeneousCyclotomic_iff`,
+  {forward}`Nat.Prime.natCast_lt_homogeneousCyclotomic_iff`: for integers $`0 < b < a`,
+  $`n < \Phi_n(a, b)` ($`n \ge 2`) and $`p < \Phi_n(a, b)` ($`p \mid n \ne 0`), with the sole
+  exceptions $`(2, 1, 6)` and $`(2, 1, 6, 3)`.
+* {forward}`TauCeti.exists_prime_orderOf_div_eq`,
+  {forward}`TauCeti.exists_prime_orderOf_div_eq_iff`: existence and characterization of a prime
+  $`p \nmid a \cdot b` with {forward_lean}`orderOf ((a : ZMod p) * (b : ZMod p)⁻¹) = n`.
+* {forward}`TauCeti.exists_prime_orderOf_eq_iff`, {forward}`TauCeti.exists_prime_orderOf_eq`,
+  {forward}`TauCeti.exists_prime_orderOf_two_eq_iff`,
+  {forward}`TauCeti.exists_prime_orderOf_two_eq`: primes at which
+  {forward_lean (ns := TauCeti)}`(a : ZMod p)` or {forward_lean}`(2 : ZMod p)` has multiplicative
+  order $`n`.
+* {forward}`TauCeti.exists_prime_dvd_pow_add_pow`,
+  {forward}`TauCeti.exists_prime_dvd_pow_add_pow_iff`: existence and characterization of a prime
+  dividing $`a^n + b^n` and no $`a^k - b^k` with $`0 < k < 2 \cdot n`.
 
 ## References
 
-* [K. Zsigmondy, *Zur Theorie der Potenzreste*, Monatsh. Math. Phys. 3 (1892), 265–284], p. 283.
-* [G. D. Birkhoff and H. S. Vandiver, *On the integral divisors of `a ^ n - b ^ n`*, Ann. of Math.
-  (2) 5 (1904), 173–180], Theorem V, pp. 178–179.
-* [M. Roitman, *On Zsigmondy primes*, Proc. Amer. Math. Soc. 125 (1997), 1913–1919], Lemma 1 and
+* \[K. Zsigmondy, _Zur Theorie der Potenzreste_, Monatsh. Math. Phys. 3 (1892), 265–284\], p. 283.
+* \[G. D. Birkhoff and H. S. Vandiver, _On the integral divisors of $`a^n - b^n`_, Ann. of Math.
+  (2) 5 (1904), 173–180\], Theorem V, pp. 178–179.
+* \[M. Roitman, _On Zsigmondy primes_, Proc. Amer. Math. Soc. 125 (1997), 1913–1919\], Lemma 1 and
   Theorem 3, pp. 1913–1915.
-* [Ö. Avcı, *Large Zsigmondy primes*, arXiv:2011.06136v2 (2023)], p. 1.
+* \[Ö. Avcı, _Large Zsigmondy primes_, arXiv:2011.06136v2 (2023)\], p. 1.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **The Bang–Zsigmondy theorem.** For coprime natural numbers `a > b > 0` and `n ≥ 2`, there is a
-prime dividing `a ^ n - b ^ n` and none of `a ^ k - b ^ k` for `0 < k < n`, unless `n = 2` and
-`a + b` is a power of two, or `(a, b, n) = (2, 1, 6)`. All standing hypotheses are sharp:
-`(a, b, n) = (1, 0, 3)`, `(1, 1, 3)`, `(4, 2, 6)` and `(2, 1, 1)` have no primitive prime
+/-- *The Bang–Zsigmondy theorem.* For coprime natural numbers $`a > b > 0` and $`n \ge 2`, there is
+a prime dividing $`a^n - b^n` and none of $`a^k - b^k` for $`0 < k < n`, unless $`n = 2` and
+$`a + b` is a power of two, or $`(a, b, n) = (2, 1, 6)`. All standing hypotheses are sharp:
+$`(a, b, n) = (1, 0, 3)`, $`(1, 1, 3)`, $`(4, 2, 6)` and $`(2, 1, 1)` have no primitive prime
 divisor. -/
 theorem exists_prime_dvd_pow_sub_pow {a b n : ℕ}
     (hb : 0 < b) (hba : b < a) (hab : a.Coprime b) (hn : 2 ≤ n)
@@ -135,9 +144,9 @@ theorem exists_prime_dvd_pow_sub_pow {a b n : ℕ}
       simpa using hreal
   · exact hp.natCast_lt_homogeneousCyclotomic_prime_pow_mul he hm_pos.ne' hbZ hbaZ
 
-/-- **Exact characterization of primitive prime divisors.** For coprime natural numbers
-`a > b > 0` and `n ≥ 2`, `a ^ n - b ^ n` has a primitive prime divisor if and only if neither
-`n = 2` with `a + b` a power of two nor `(a, b, n) = (2, 1, 6)` holds. -/
+/-- *Exact characterization of primitive prime divisors.* For coprime natural numbers
+$`a > b > 0` and $`n \ge 2`, $`a^n - b^n` has a primitive prime divisor if and only if neither
+$`n = 2` with $`a + b` a power of two nor $`(a, b, n) = (2, 1, 6)` holds. -/
 theorem exists_prime_dvd_pow_sub_pow_iff {a b n : ℕ}
     (hb : 0 < b) (hba : b < a) (hab : a.Coprime b) (hn : 2 ≤ n) :
     (∃ p : ℕ, p.Prime ∧ p ∣ a ^ n - b ^ n ∧
@@ -157,10 +166,10 @@ theorem exists_prime_dvd_pow_sub_pow_iff {a b n : ℕ}
     by_contra! h
     exact h₆ ⟨h.1, h.2, hn6⟩
 
-/-- **Index lower bound for homogeneous cyclotomic values.** For integers `0 < b < a` and
-`n ≥ 2` (without assuming `a` and `b` coprime), `n < Φ_n(a, b)` except at `(a, b, n) = (2, 1, 6)`,
-where `Φ_6(2, 1) = 3`. At `n = 1` this fails for `(a, b) = (2, 1)`, and at `b = 0` for
-`a = 1`. -/
+/-- *Index lower bound for homogeneous cyclotomic values.* For integers $`0 < b < a` and $`n \ge 2`
+(without assuming {lean}`a` and {lean}`b` coprime), $`n < \Phi_n(a, b)` except at
+$`(a, b, n) = (2, 1, 6)`, where $`\Phi_6(2, 1) = 3`. At $`n = 1` this fails for $`(a, b) = (2, 1)`,
+and at $`b = 0` for $`a = 1`. -/
 theorem natCast_lt_homogeneousCyclotomic_iff {a b : ℤ} {n : ℕ} (hb : 0 < b) (hba : b < a)
     (hn : 2 ≤ n) :
     (n : ℤ) < homogeneousCyclotomic n a b ↔ ¬(a = 2 ∧ b = 1 ∧ n = 6) := by
@@ -216,10 +225,10 @@ end TauCeti
 
 namespace Nat.Prime
 
-/-- **Prime-divisor lower bound for homogeneous cyclotomic values.** For a prime `p` dividing
-`n ≠ 0` and integers `0 < b < a`, `p < Φ_n(a, b)` except at `(a, b, n, p) = (2, 1, 6, 3)`,
-where `Φ_6(2, 1) = 3` equals the largest prime factor of `6` (while `2 < Φ_6(2, 1)` still holds).
-No coprimality assumption on `a` and `b` is needed. -/
+/-- *Prime-divisor lower bound for homogeneous cyclotomic values.* For a prime {lean}`p` dividing
+$`n \ne 0` and integers $`0 < b < a`, $`p < \Phi_n(a, b)` except at $`(a, b, n, p) = (2, 1, 6, 3)`,
+where $`\Phi_6(2, 1) = 3` equals the largest prime factor of $`6` (while $`2 < \Phi_6(2, 1)` still
+holds). No coprimality assumption on {lean}`a` and {lean}`b` is needed. -/
 theorem natCast_lt_homogeneousCyclotomic_iff {p : ℕ} (hp : p.Prime) {a b : ℤ} {n : ℕ}
     (hpn : p ∣ n) (hn : n ≠ 0) (hb : 0 < b) (hba : b < a) :
     (p : ℤ) < TauCeti.homogeneousCyclotomic n a b ↔
@@ -250,11 +259,13 @@ namespace TauCeti
 
 /-! ### Multiplicative orders and sums of powers -/
 
-/-- **Two-variable multiplicative-order characterization.** For coprime natural numbers `a > b > 0`
-and `n ≥ 2`, there is a prime `p` not dividing `a * b` at which `a / b` (`a * b⁻¹` in `ZMod p`) has
-multiplicative order `n` iff neither `n = 2` with `a + b` a power of two nor `(a, b, n) = (2, 1, 6)`
-holds. Coprimality is sharp: `(a, b, n) = (9, 3, 2)` and `(4, 2, 6)` have no such prime. For any
-such `p`, `n ∣ p - 1` (`Nat.Prime.orderOf_ratio_dvd_sub_one`) and `n < p` (`ZMod.orderOf_lt`). -/
+/-- *Two-variable multiplicative-order characterization.* For coprime natural numbers $`a > b > 0`
+and $`n \ge 2`, there is a prime $`p` not dividing $`a \cdot b` at which $`a / b` ($`a \cdot b^{-1}`
+in {forward_lean}`ZMod p`) has multiplicative order {lean}`n` iff neither $`n = 2` with $`a + b` a
+power of two nor $`(a, b, n) = (2, 1, 6)` holds. Coprimality is sharp: $`(a, b, n) = (9, 3, 2)` and
+$`(4, 2, 6)` have no such prime. For any such $`p`, $`n \mid p - 1`
+({name}`Nat.Prime.orderOf_ratio_dvd_sub_one`) and $`n < p`
+({name (scope := "Mathlib.RingTheory.Fintype")}`ZMod.orderOf_lt`). -/
 theorem exists_prime_orderOf_div_eq_iff {a b n : ℕ}
     (hb : 0 < b) (hba : b < a) (hab : a.Coprime b) (hn : 2 ≤ n) :
     (∃ p : ℕ, p.Prime ∧ ¬p ∣ a * b ∧ orderOf ((a : ZMod p) * (b : ZMod p)⁻¹) = n) ↔
@@ -264,10 +275,10 @@ theorem exists_prime_orderOf_div_eq_iff {a b n : ℕ}
   exact exists_congr fun p => and_congr_right fun hp =>
     (hp.primitive_divisor_iff_orderOf_eq hab hba.le (by omega)).symm
 
-/-- **Two-variable multiplicative-order form of the Bang–Zsigmondy theorem.** For coprime natural
-numbers `a > b > 0` and `n ≥ 2` outside the two exceptional cases, there is a prime `p` not
-dividing `a * b` at which `a / b` has multiplicative order `n` in `ZMod p` (Roitman 1997,
-p. 1913). -/
+/-- *Two-variable multiplicative-order form of the Bang–Zsigmondy theorem.* For coprime natural
+numbers $`a > b > 0` and $`n \ge 2` outside the two exceptional cases, there is a prime $`p` not
+dividing $`a \cdot b` at which $`a / b` has multiplicative order {lean}`n` in {forward_lean}`ZMod p`
+(Roitman 1997, p. 1913). -/
 theorem exists_prime_orderOf_div_eq {a b n : ℕ}
     (hb : 0 < b) (hba : b < a) (hab : a.Coprime b) (hn : 2 ≤ n)
     (h₂ : n = 2 → ¬∃ k : ℕ, a + b = 2 ^ k)
@@ -277,10 +288,11 @@ theorem exists_prime_orderOf_div_eq {a b n : ℕ}
   rintro ⟨rfl, rfl, rfl⟩
   rcases h₆ rfl with ha | hb0 <;> exact absurd rfl ‹_›
 
-/-- **Base-one multiplicative-order characterization.** For `a ≥ 2` and `n ≥ 2`, there is a prime
-`p` at which `a` has multiplicative order `n` in `ZMod p` iff neither `n = 2` with `a + 1` a power
-of two nor `(a, n) = (2, 6)` holds (Roitman 1997, Theorem 3, p. 1914). Both lower bounds are sharp:
-`a = 1` has order `1` modulo every prime, and at `n = 1` no prime divides `2 - 1`. -/
+/-- *Base-one multiplicative-order characterization.* For $`a \ge 2` and $`n \ge 2`, there is a
+prime $`p` at which {lean}`a` has multiplicative order {lean}`n` in {forward_lean}`ZMod p` iff
+neither $`n = 2` with $`a + 1` a power of two nor $`(a, n) = (2, 6)` holds (Roitman 1997, Theorem 3,
+p. 1914). Both lower bounds are sharp: $`a = 1` has order $`1` modulo every prime, and at $`n = 1`
+no prime divides $`2 - 1`. -/
 theorem exists_prime_orderOf_eq_iff {a n : ℕ} (ha : 2 ≤ a) (hn : 2 ≤ n) :
     (∃ p : ℕ, p.Prime ∧ orderOf (a : ZMod p) = n) ↔
       ¬(n = 2 ∧ ∃ k : ℕ, a + 1 = 2 ^ k) ∧ ¬(a = 2 ∧ n = 6) := by
@@ -295,16 +307,18 @@ theorem exists_prime_orderOf_eq_iff {a n : ℕ} (ha : 2 ≤ a) (hn : 2 ≤ n) :
   rw [hiff, exists_prime_orderOf_div_eq_iff Nat.one_pos ha (Nat.coprime_one_right a) hn]
   simp
 
-/-- For `a ≥ 3` and `n ≥ 3`, there is a prime `p` at which `a` has multiplicative order `n` in
-`ZMod p` (Roitman 1997, Theorem 3, p. 1914). Both bounds are sharp: `(a, n) = (2, 6)` and
-`(a, n) = (3, 2)` have no such prime. -/
+/-- For $`a \ge 3` and $`n \ge 3`, there is a prime $`p` at which {lean}`a` has multiplicative order
+{lean}`n` in {forward_lean}`ZMod p` (Roitman 1997, Theorem 3, p. 1914). Both bounds are sharp:
+$`(a, n) = (2, 6)` and $`(a, n) = (3, 2)` have no such prime. -/
 theorem exists_prime_orderOf_eq {a n : ℕ} (ha : 3 ≤ a) (hn : 3 ≤ n) :
     ∃ p : ℕ, p.Prime ∧ orderOf (a : ZMod p) = n :=
   (exists_prime_orderOf_eq_iff (by omega) (by omega)).2 ⟨by omega, by omega⟩
 
-/-- Modulo some prime `p`, the residue `2 : ZMod p` achieves multiplicative order `n` iff `n ≠ 1`
-and `n ≠ 6`: order `0` is realized at `p = 2` (where `(2 : ZMod 2) = 0`), order
-`1` would force `p ∣ 2 - 1`, and order `6` fails because `2 ^ 6 - 1 = 63 = 3 ^ 2 * 7`. -/
+/-- Modulo some prime $`p`, the residue {forward_lean}`(2 : ZMod p)` achieves multiplicative order
+{lean}`n` iff $`n \ne 1` and $`n \ne 6`: order $`0` is realized at $`p = 2` (where
+{lean}`(2 : ZMod 2) = 0`), order $`1` would force $`p \mid 2 - 1`, and order $`6` fails because
+$`2^6 - 1 = 63 = 3^2 \cdot 7`.
+-/
 theorem exists_prime_orderOf_two_eq_iff {n : ℕ} :
     (∃ p : ℕ, p.Prime ∧ orderOf (2 : ZMod p) = n) ↔ n ≠ 1 ∧ n ≠ 6 := by
   rcases n with _ | _ | n
@@ -331,19 +345,20 @@ theorem exists_prime_orderOf_two_eq_iff {n : ℕ} :
     · rintro ⟨_, h⟩
       exact h6 h
 
-/-- For `n ≥ 2` with `n ≠ 6`, there is a prime `p` at which `2` has multiplicative order `n` in
-`ZMod p` (Roitman 1997, Theorem 3, p. 1914, at `a = 2`). -/
+/-- For $`n \ge 2` with $`n \ne 6`, there is a prime $`p` at which $`2` has multiplicative order
+{lean}`n` in {forward_lean}`ZMod p` (Roitman 1997, Theorem 3, p. 1914, at $`a = 2`). -/
 theorem exists_prime_orderOf_two_eq {n : ℕ} (hn : 2 ≤ n) (h₆ : n ≠ 6) :
     ∃ p : ℕ, p.Prime ∧ orderOf (2 : ZMod p) = n :=
   exists_prime_orderOf_two_eq_iff.2 ⟨by omega, h₆⟩
 
-/-- **Primitive prime divisors for sums of powers.** For coprime natural numbers `a > b > 0` and
-any `n : ℕ`, there is a prime dividing `a ^ n + b ^ n` and none of `a ^ k - b ^ k` with
-`0 < k < 2 * n` iff neither `n = 1` with `a + b` a power of two nor `(a, b, n) = (2, 1, 3)` holds.
-At `n = 0`, `a ^ 0 + b ^ 0 = 2` is divisible by `2` and the range `0 < k < 0` is empty; for
-`n ≥ 1`, any such prime has `a / b` of multiplicative order `2 * n` modulo `p`
-(`Nat.Prime.dvd_pow_add_pow_and_not_dvd_iff_orderOf_eq`). The hypotheses `0 < b`, `b < a` and
-`a.Coprime b` are sharp: `(1, 0, 2)`, `(1, 1, 2)` and `(4, 2, 3)` have no such prime. -/
+/-- *Primitive prime divisors for sums of powers.* For coprime natural numbers $`a > b > 0` and any
+$`n : \mathbb{N}`, there is a prime dividing $`a^n + b^n` and none of $`a^k - b^k` with
+$`0 < k < 2 \cdot n` iff neither $`n = 1` with $`a + b` a power of two nor $`(a, b, n) = (2, 1, 3)`
+holds. At $`n = 0`, $`a^0 + b^0 = 2` is divisible by $`2` and the range $`0 < k < 0` is empty; for
+$`n \ge 1`, any such prime has $`a / b` of multiplicative order $`2 \cdot n` modulo $`p`
+({name}`Nat.Prime.dvd_pow_add_pow_and_not_dvd_iff_orderOf_eq`). The hypotheses $`0 < b`, $`b < a`
+and {lean}`a.Coprime b` are sharp: $`(1, 0, 2)`, $`(1, 1, 2)` and $`(4, 2, 3)` have no such prime.
+-/
 theorem exists_prime_dvd_pow_add_pow_iff {a b n : ℕ}
     (hb : 0 < b) (hba : b < a) (hab : a.Coprime b) :
     (∃ p : ℕ, p.Prime ∧ p ∣ a ^ n + b ^ n ∧
@@ -364,9 +379,9 @@ theorem exists_prime_dvd_pow_add_pow_iff {a b n : ℕ}
   · rintro ⟨h2n, hk⟩; exact h1 ⟨by omega, hk⟩
   · rintro ⟨rfl, rfl, h2n⟩; exact h3 ⟨rfl, rfl, by omega⟩
 
-/-- For coprime natural numbers `a > b > 0` and any `n : ℕ`, unless `n = 1` with `a + b` a power of
-two or `(a, b, n) = (2, 1, 3)`, there is a prime dividing `a ^ n + b ^ n` and none of
-`a ^ k - b ^ k` for `0 < k < 2 * n`. -/
+/-- For coprime natural numbers $`a > b > 0` and any $`n : \mathbb{N}`, unless $`n = 1` with
+$`a + b` a power of two or $`(a, b, n) = (2, 1, 3)`, there is a prime dividing $`a^n + b^n` and none
+of $`a^k - b^k` for $`0 < k < 2 \cdot n`. -/
 theorem exists_prime_dvd_pow_add_pow {a b n : ℕ}
     (hb : 0 < b) (hba : b < a) (hab : a.Coprime b)
     (h₁ : n = 1 → ¬∃ k : ℕ, a + b = 2 ^ k)

@@ -8,28 +8,30 @@ module
 public import TauCeti.NumberTheory.Multiplicity
 public import TauCeti.NumberTheory.PrimitivePrimeDivisors.Order
 
+set_option doc.verso true
+
 /-!
 # Valuations along the multiplicative-order tower
 
-Let `p` be a prime not dividing `a * b`, and let `d` be the order of `a / b` modulo `p`.
-For odd `p`, the valuation of `a ^ k - b ^ k` vanishes unless `d ∣ k`; at a positive
-multiple of `d` it is the valuation at exponent `d` plus the valuation of `k`.
+Let $`p` be a prime not dividing $`a \cdot b`, and let $`d` be the order of $`a / b` modulo $`p`.
+For odd $`p`, the valuation of $`a^k - b^k` vanishes unless $`d \mid k`; at a positive
+multiple of $`d` it is the valuation at exponent $`d` plus the valuation of $`k`.
 
-For any positive multiple `k` of `d`, the quotient from exponent `k` to `p * k`
-has valuation one, except when `p = 2` and `k` is odd, when it has valuation `v₂(a + b)`.
-In the tower `d * p ^ e`, only the first dyadic quotient is exceptional.
+For any positive multiple $`k` of $`d`, the quotient from exponent $`k` to $`p \cdot k`
+has valuation one, except when $`p = 2` and $`k` is odd, when it has valuation $`v_2(a + b)`.
+In the tower $`d \cdot p^e`, only the first dyadic quotient is exceptional.
 This is the valuation increment used to isolate a nonprimitive prime divisor in a
 homogeneous cyclotomic factor. The statements need neither coprimality of the bases
-nor positivity of the smaller base, only `b < a` and nonvanishing modulo `p`.
+nor positivity of the smaller base, only $`b < a` and nonvanishing modulo $`p`.
 
-Valuations on naturals use Mathlib's `multiplicity`, the replacement for `padicValNat`.
-All subtractions and quotients in the statements are in `ℕ`.
+Valuations on naturals use Mathlib's {name}`multiplicity`, the replacement for {name}`padicValNat`.
+All subtractions and quotients in the statements are in $`\mathbb{N}`.
 
 ## References
 
-* G. D. Birkhoff and H. S. Vandiver, *On the integral divisors of aⁿ − bⁿ*,
+* G. D. Birkhoff and H. S. Vandiver, _On the integral divisors of aⁿ − bⁿ_,
   Annals of Mathematics (2) 5 (1904), 173–180, Theorems III–IV, pp. 175–177.
-* Ö. Avcı, *Large Zsigmondy primes*, arXiv:2011.06136v2 (2023), Lemmas 2.2 and 3.1.
+* Ö. Avcı, _Large Zsigmondy primes_, arXiv:2011.06136v2 (2023), Lemmas 2.2 and 3.1.
 -/
 
 public section
@@ -56,9 +58,9 @@ theorem multiplicity_pow_sub_pow_eq_ite_orderOf_dvd {p : ℕ} (hp : p.Prime)
   · exact multiplicity_eq_zero_of_not_dvd
       (fun h => hd ((hp.dvd_pow_sub_pow_iff_orderOf_dvd hba.le hb k).mp h))
 
-/-- For a nonzero multiple `k` of the order of the ratio modulo `p`, the quotient from
-exponent `k` to `p * k` has valuation one. At `p = 2` and odd `k`, its valuation is
-instead `v₂(a + b)`. In particular, along the tower `d * p ^ e` only the first dyadic
+/-- For a nonzero multiple {lean}`k` of the order of the ratio modulo {lean}`p`, the quotient from
+exponent {lean}`k` to $`p \cdot k` has valuation one. At $`p = 2` and odd {lean}`k`, its valuation
+is instead $`v_2(a + b)`. In particular, along the tower $`d \cdot p^e` only the first dyadic
 quotient is exceptional. -/
 theorem multiplicity_pow_sub_pow_div_pow_sub_pow_eq_ite {p : ℕ} (hp : p.Prime)
     {a b k : ℕ} (hba : b < a) (hab : ¬ p ∣ a * b) (hk : k ≠ 0)

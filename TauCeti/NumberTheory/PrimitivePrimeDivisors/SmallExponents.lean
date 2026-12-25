@@ -6,50 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Nat.Factors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive prime divisors at small exponents
 
-A primitive prime divisor of `a ^ n - b ^ n` is a prime `p` dividing `a ^ n - b ^ n` and none of
-the `a ^ k - b ^ k` with `0 < k < n`. The Bang–Zsigmondy theorem asserts that for coprime
-`a > b > 0` and `n ≥ 2` such a prime exists, with exactly two exceptions: `n = 2` with `a + b` a
-power of two, and `(a, b, n) = (2, 1, 6)`. This file settles the cases that need no cyclotomic
-input: the exponents `n = 1` and `n = 2`, completely, and the nonexistence at `(2, 1, 6)`.
+A primitive prime divisor of $`a^n - b^n` is a prime $`p` dividing $`a^n - b^n` and none of the
+$`a^k - b^k` with $`0 < k < n`. The Bang–Zsigmondy theorem asserts that for coprime $`a > b > 0` and
+$`n \ge 2` such a prime exists, with exactly two exceptions: $`n = 2` with $`a + b` a power of two,
+and $`(a, b, n) = (2, 1, 6)`. This file settles the cases that need no cyclotomic input: the
+exponents $`n = 1` and $`n = 2`, completely, and the nonexistence at $`(2, 1, 6)`.
 
-At `n = 2` the factorization `a ^ 2 - b ^ 2 = (a + b) * (a - b)` decides everything: for coprime
-`a` and `b`, the greatest common divisor of `a + b` and `a - b` divides `2`, so an odd prime
-factor of `a + b` is primitive, while if `a + b` is a power of two every prime divisor of
-`a ^ 2 - b ^ 2` already divides `a - b`.
+At $`n = 2` the factorization $`a^2 - b^2 = (a + b) \cdot (a - b)` decides everything: for coprime
+$`a` and $`b`, the greatest common divisor of $`a + b` and $`a - b` divides $`2`, so an odd prime
+factor of $`a + b` is primitive, while if $`a + b` is a power of two every prime divisor of
+$`a^2 - b^2` already divides $`a - b`.
 
 Primitivity is written out as
-`p.Prime ∧ p ∣ a ^ n - b ^ n ∧ ∀ k, 0 < k → k < n → ¬ p ∣ a ^ k - b ^ k` rather than through a
-predicate, and subtraction is natural subtraction.
+$`p \text{ prime} \land p \mid a^n - b^n \land \forall k,\ 0 < k \to k < n \to p \nmid a^k - b^k`
+rather than through a predicate, and subtraction is natural subtraction.
 
 ## Main results
 
-* `TauCeti.exists_prime_dvd_sub_iff`: `a - b` has a primitive prime divisor iff `1 < a - b`.
-* `Nat.Prime.dvd_sub_of_dvd_sq_sub_sq_of_add_eq_two_pow`: if `a + b` is a power of two, every
-  prime divisor of `a ^ 2 - b ^ 2` divides `a - b`.
-* `TauCeti.exists_prime_dvd_sq_sub_sq_iff`: for coprime `b ≤ a`, `a ^ 2 - b ^ 2` has a primitive
-  prime divisor iff `a + b` is not a power of two.
-* `TauCeti.exists_prime_dvd_sq_sub_sq_iff_exists_odd_prime_dvd`: equivalently, iff `a + b` has
-  an odd prime factor.
-* `TauCeti.not_exists_prime_dvd_two_pow_six_sub_one_pow_six`: `2 ^ 6 - 1 ^ 6 = 63` has no
+* {forward}`TauCeti.exists_prime_dvd_sub_iff`: $`a - b` has a primitive prime divisor iff
+  $`1 < a - b`.
+* {forward}`Nat.Prime.dvd_sub_of_dvd_sq_sub_sq_of_add_eq_two_pow`: if $`a + b` is a power of two,
+  every prime divisor of $`a^2 - b^2` divides $`a - b`.
+* {forward}`TauCeti.exists_prime_dvd_sq_sub_sq_iff`: for coprime $`b \le a`, $`a^2 - b^2` has a
+  primitive prime divisor iff $`a + b` is not a power of two.
+* {forward}`TauCeti.exists_prime_dvd_sq_sub_sq_iff_exists_odd_prime_dvd`: equivalently, iff $`a + b`
+  has an odd prime factor.
+* {forward}`TauCeti.not_exists_prime_dvd_two_pow_six_sub_one_pow_six`: $`2^6 - 1^6 = 63` has no
   primitive prime divisor.
 
 ## References
 
-* K. Zsigmondy, *Zur Theorie der Potenzreste*, Monatsh. Math. Phys. 3 (1892), 265–284, p. 283.
-* G. D. Birkhoff and H. S. Vandiver, *On the integral divisors of `a ^ n - b ^ n`*, Ann. of
+* K. Zsigmondy, _Zur Theorie der Potenzreste_, Monatsh. Math. Phys. 3 (1892), 265–284, p. 283.
+* G. D. Birkhoff and H. S. Vandiver, _On the integral divisors of $`a^n - b^n`_, Ann. of
   Math. (2) 5 (1904), 173–180, Theorem V.
-* M. Roitman, *On Zsigmondy primes*, Proc. Amer. Math. Soc. 125 (1997), 1913–1919, Theorem 3
+* M. Roitman, _On Zsigmondy primes_, Proc. Amer. Math. Soc. 125 (1997), 1913–1919, Theorem 3
   and p. 1916.
 -/
 
 public section
 
-/-- If `a + b` is a power of two, then every prime divisor of `a ^ 2 - b ^ 2` divides `a - b`,
-so `a ^ 2 - b ^ 2` has no primitive prime divisor. -/
+/-- If $`a + b` is a power of two, then every prime divisor of $`a^2 - b^2` divides $`a - b`,
+so $`a^2 - b^2` has no primitive prime divisor. -/
 theorem Nat.Prime.dvd_sub_of_dvd_sq_sub_sq_of_add_eq_two_pow {p a b k : ℕ} (hp : p.Prime)
     (hk : a + b = 2 ^ k) (hdvd : p ∣ a ^ 2 - b ^ 2) : p ∣ a - b := by
   rw [Nat.pow_two_sub_pow_two] at hdvd
@@ -67,8 +71,8 @@ theorem Nat.Prime.dvd_sub_of_dvd_sq_sub_sq_of_add_eq_two_pow {p a b k : ℕ} (hp
 
 namespace TauCeti
 
-/-- Exponent one: for `b < a`, the number `a - b` has a primitive prime divisor (the condition on
-the exponents `0 < k < 1` being vacuous) if and only if `1 < a - b`. -/
+/-- Exponent one: for $`b < a`, the number $`a - b` has a primitive prime divisor (the condition on
+the exponents $`0 < k < 1` being vacuous) if and only if $`1 < a - b`. -/
 theorem exists_prime_dvd_sub_iff {a b : ℕ} (hba : b < a) :
     (∃ p : ℕ, p.Prime ∧ p ∣ a - b ∧ ∀ k : ℕ, 0 < k → k < 1 → ¬ p ∣ a ^ k - b ^ k) ↔
       1 < a - b := by
@@ -79,8 +83,8 @@ theorem exists_prime_dvd_sub_iff {a b : ℕ} (hba : b < a) :
     obtain ⟨p, hp, hdvd⟩ := Nat.exists_prime_and_dvd h.ne'
     exact ⟨p, hp, hdvd, fun k hk hk1 => absurd hk1 (by omega)⟩
 
-/-- Exponent two: for coprime `b ≤ a`, the number `a ^ 2 - b ^ 2` has a primitive prime divisor
-if and only if `a + b` has an odd prime factor. -/
+/-- Exponent two: for coprime $`b \le a`, the number $`a^2 - b^2` has a primitive prime divisor
+if and only if $`a + b` has an odd prime factor. -/
 theorem exists_prime_dvd_sq_sub_sq_iff_exists_odd_prime_dvd {a b : ℕ} (hba : b ≤ a)
     (hab : a.Coprime b) :
     (∃ p : ℕ, p.Prime ∧ p ∣ a ^ 2 - b ^ 2 ∧ ∀ k : ℕ, 0 < k → k < 2 → ¬ p ∣ a ^ k - b ^ k) ↔
@@ -105,8 +109,8 @@ theorem exists_prime_dvd_sq_sub_sq_iff_exists_odd_prime_dvd {a b : ℕ} (hba : b
     have hb : p ∣ b := (Nat.dvd_add_right ha).1 hpab
     exact hp.one_lt.ne' (Nat.eq_one_of_dvd_coprimes hab ha hb)
 
-/-- Exponent two: for coprime `b ≤ a`, the number `a ^ 2 - b ^ 2` has a primitive prime divisor
-if and only if `a + b` is not a power of two. This is the Bang–Zsigmondy theorem at `n = 2`
+/-- Exponent two: for coprime $`b \le a`, the number $`a^2 - b^2` has a primitive prime divisor
+if and only if $`a + b` is not a power of two. This is the Bang–Zsigmondy theorem at $`n = 2`
 together with its exceptional case. -/
 theorem exists_prime_dvd_sq_sub_sq_iff {a b : ℕ} (hba : b ≤ a) (hab : a.Coprime b) :
     (∃ p : ℕ, p.Prime ∧ p ∣ a ^ 2 - b ^ 2 ∧ ∀ k : ℕ, 0 < k → k < 2 → ¬ p ∣ a ^ k - b ^ k) ↔
@@ -119,9 +123,9 @@ theorem exists_prime_dvd_sq_sub_sq_iff {a b : ℕ} (hba : b ≤ a) (hab : a.Copr
     exact Nat.not_even_iff_odd.2 hodd even_two
   · exact (a + b).eq_two_pow_or_exists_odd_prime_and_dvd.resolve_left
 
-/-- The exceptional case `(a, b, n) = (2, 1, 6)` of the Bang–Zsigmondy theorem: every prime
-divisor of `2 ^ 6 - 1 ^ 6 = 63 = 3 ^ 2 * 7` divides an earlier `2 ^ k - 1 ^ k`, namely
-`3 ∣ 2 ^ 2 - 1` and `7 ∣ 2 ^ 3 - 1`. -/
+/-- The exceptional case $`(a, b, n) = (2, 1, 6)` of the Bang–Zsigmondy theorem: every prime
+divisor of $`2^6 - 1^6 = 63 = 3^2 \cdot 7` divides an earlier $`2^k - 1^k`, namely
+$`3 \mid 2^2 - 1` and $`7 \mid 2^3 - 1`. -/
 theorem not_exists_prime_dvd_two_pow_six_sub_one_pow_six :
     ¬ ∃ p : ℕ, p.Prime ∧ p ∣ 2 ^ 6 - 1 ^ 6 ∧
       ∀ k : ℕ, 0 < k → k < 6 → ¬ p ∣ 2 ^ k - 1 ^ k := by

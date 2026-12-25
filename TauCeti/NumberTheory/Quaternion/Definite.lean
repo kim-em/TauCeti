@@ -10,33 +10,47 @@ public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 public import TauCeti.Algebra.Quaternion.Definite
 public import TauCeti.NumberTheory.Quaternion.Ramification.Discriminant
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally definite quaternion algebras
 
-`IsTotallyDefinite` requires Mathlib’s `NumberField.IsTotallyReal`, existence of a real
-embedding, and `IsHamiltonAtAllRealEmbeddings`.
-The results `isDomain_of_isTotallyDefinite` and `divisionRingOfIsTotallyDefinite`
+{forward (full := TauCeti.QuaternionAlgebra.IsTotallyDefinite)}`IsTotallyDefinite` requires
+Mathlib’s {name}`NumberField.IsTotallyReal`, existence of a real embedding, and
+{name (full := TauCeti.QuaternionAlgebra.IsHamiltonAtAllRealEmbeddings)}`IsHamiltonAtAllRealEmbeddings`.
+The results
+{forward (full := TauCeti.QuaternionAlgebra.isDomain_of_isTotallyDefinite)}`isDomain_of_isTotallyDefinite`
+and
+{forward (full := TauCeti.QuaternionAlgebra.divisionRingOfIsTotallyDefinite)}`divisionRingOfIsTotallyDefinite`
 give the domain and division-ring consequences. Through
-`IsTotallyDefinite.isHamiltonAtAllRealEmbeddings`, `IsHamiltonAtAllRealEmbeddings.posDef_normForm`
-and `IsHamiltonAtAllRealEmbeddings.normForm_pos` say that the reduced norm of a totally definite
-symbol algebra is positive definite at every real embedding.
+{forward (full := TauCeti.QuaternionAlgebra.IsTotallyDefinite.isHamiltonAtAllRealEmbeddings)}`IsTotallyDefinite.isHamiltonAtAllRealEmbeddings`,
+{name (full := TauCeti.QuaternionAlgebra.IsHamiltonAtAllRealEmbeddings.posDef_normForm)}`IsHamiltonAtAllRealEmbeddings.posDef_normForm`
+and
+{name (full := TauCeti.QuaternionAlgebra.IsHamiltonAtAllRealEmbeddings.normForm_pos)}`IsHamiltonAtAllRealEmbeddings.normForm_pos`
+say that the reduced norm of a totally definite symbol algebra is positive definite at every real
+embedding.
 
-For a symbol algebra `B = ℍ[F,a,b]` over a number field `F`, total definiteness says that `F` is
-totally real and `B` is ramified at every real place
-(`isTotallyDefinite_iff_forall_isRamifiedAtReal`). A number field with a complex place therefore
-carries no totally definite quaternion algebra (`not_isTotallyDefinite_of_isComplex`); every
-quaternion algebra over it is indefinite.
+For a symbol algebra $`B = \mathbb{H}[F,a,b]` over a number field $`F`, total definiteness says that
+$`F` is totally real and $`B` is ramified at every real place
+({forward (full := TauCeti.QuaternionAlgebra.isTotallyDefinite_iff_forall_isRamifiedAtReal)}`isTotallyDefinite_iff_forall_isRamifiedAtReal`).
+A number field with a complex place therefore carries no totally definite quaternion algebra
+({forward (full := TauCeti.QuaternionAlgebra.not_isTotallyDefinite_of_isComplex)}`not_isTotallyDefinite_of_isComplex`);
+every quaternion algebra over it is indefinite.
 
-Over `ℚ`, whose only infinite place is real, `ℍ[ℚ,a,b]` is definite exactly when `a < 0` and
-`b < 0` (`isTotallyDefinite_rat_iff`). By Hilbert's product formula the number of ramified places
-is even, so `ℍ[ℚ,a,b]` is definite exactly when its discriminant `D` has an odd number of prime
-factors (`isTotallyDefinite_iff_odd_card_primeFactors_discNat`), and indefinite exactly when that
-number is even (`not_isTotallyDefinite_iff_even_card_primeFactors_discNat`).
+Over $`\mathbb{Q}`, whose only infinite place is real, $`\mathbb{H}[\mathbb{Q},a,b]` is definite
+exactly when $`a < 0` and $`b < 0`
+({forward (full := TauCeti.QuaternionAlgebra.isTotallyDefinite_rat_iff)}`isTotallyDefinite_rat_iff`).
+By Hilbert's product formula the number of ramified places is even, so $`\mathbb{H}[\mathbb{Q},a,b]`
+is definite exactly when its discriminant $`D` has an odd number of prime factors
+({forward (full := TauCeti.QuaternionAlgebra.isTotallyDefinite_iff_odd_card_primeFactors_discNat)}`isTotallyDefinite_iff_odd_card_primeFactors_discNat`),
+and indefinite exactly when that number is even
+({forward (full := TauCeti.QuaternionAlgebra.not_isTotallyDefinite_iff_even_card_primeFactors_discNat)}`not_isTotallyDefinite_iff_even_card_primeFactors_discNat`).
 
 ## References
 
-* J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288, Springer (2021),
+* J. Voight, _Quaternion Algebras_, Graduate Texts in Mathematics 288, Springer (2021),
   §14.5.
 -/
 
@@ -97,9 +111,9 @@ section NumberField
 
 variable {F : Type*} [Field F] [NumberField F] {a b : Fˣ}
 
-/-- **Total definiteness through ramification.** A symbol algebra `ℍ[F,a,b]` over a number field
-is totally definite exactly when `F` is totally real and `ℍ[F,a,b]` is ramified at every real
-place. -/
+/-- *Total definiteness through ramification.* A symbol algebra $`\mathbb{H}[F,a,b]` over a number
+field is totally definite exactly when {lean}`F` is totally real and $`\mathbb{H}[F,a,b]` is
+ramified at every real place. -/
 theorem isTotallyDefinite_iff_forall_isRamifiedAtReal :
     IsTotallyDefinite (a : F) 0 (b : F) ↔
       IsTotallyReal F ∧ ∀ w : {w : InfinitePlace F // w.IsReal}, IsRamifiedAtReal a b w := by
@@ -120,12 +134,12 @@ theorem IsTotallyDefinite.ramifiedRealPlaces_eq_univ (h : IsTotallyDefinite (a :
 
 end NumberField
 
-/-! ### Symbol algebras over `ℚ` -/
+/-! ### Symbol algebras over $`\mathbb{Q}` -/
 
 section Rat
 
-/-- **Definite quaternion algebras over `ℚ`.** `ℍ[ℚ,a,b]` is definite exactly when `a` and `b` are
-both negative. -/
+/-- *Definite quaternion algebras over $`\mathbb{Q}`.* $`\mathbb{H}[\mathbb{Q},a,b]` is definite
+exactly when {lean}`a` and {lean}`b` are both negative. -/
 theorem isTotallyDefinite_rat_iff {a b : ℚ} : IsTotallyDefinite a 0 b ↔ a < 0 ∧ b < 0 := by
   simp only [isTotallyDefinite_iff, isHamiltonAtAllRealEmbeddings_iff_forall_neg, eq_ratCast,
     Rat.cast_lt_zero]
@@ -133,7 +147,8 @@ theorem isTotallyDefinite_rat_iff {a b : ℚ} : IsTotallyDefinite a 0 b ↔ a < 
 
 variable {a b : ℚˣ}
 
-/-- `ℍ[ℚ,a,b]` is definite exactly when it is ramified at the real place of `ℚ`. -/
+/-- $`\mathbb{H}[\mathbb{Q},a,b]` is definite exactly when it is ramified at the real place of
+$`\mathbb{Q}`. -/
 theorem isTotallyDefinite_rat_iff_isRamifiedAtReal (w : {w : InfinitePlace ℚ // w.IsReal}) :
     IsTotallyDefinite (a : ℚ) 0 (b : ℚ) ↔ IsRamifiedAtReal a b w := by
   rw [isTotallyDefinite_iff_forall_isRamifiedAtReal,
@@ -142,8 +157,8 @@ theorem isTotallyDefinite_rat_iff_isRamifiedAtReal (w : {w : InfinitePlace ℚ /
   obtain rfl : w = w' := Subtype.ext (Subsingleton.elim _ _)
   exact h
 
-/-- **The parity of the discriminant.** `ℍ[ℚ,a,b]` is definite exactly when it is ramified at an
-odd number of primes. -/
+/-- *The parity of the discriminant.* $`\mathbb{H}[\mathbb{Q},a,b]` is definite exactly when it is
+ramified at an odd number of primes. -/
 theorem isTotallyDefinite_rat_iff_odd_card_ramifiedFinitePlaces :
     IsTotallyDefinite (a : ℚ) 0 (b : ℚ) ↔ Odd (ramifiedFinitePlaces a b).card := by
   -- `ℚ` has exactly one real place `w₀`, which is ramified exactly when `ℍ[ℚ,a,b]` is definite.
@@ -160,13 +175,14 @@ theorem isTotallyDefinite_rat_iff_odd_card_ramifiedFinitePlaces :
     rw [hreal, Finset.card_empty, add_zero] at hparity
     exact iff_of_false h (Nat.not_odd_iff_even.mpr hparity)
 
-/-- `ℍ[ℚ,a,b]` is definite exactly when its discriminant `D` has an odd number of prime factors. -/
+/-- $`\mathbb{H}[\mathbb{Q},a,b]` is definite exactly when its discriminant $`D` has an odd number
+of prime factors. -/
 theorem isTotallyDefinite_iff_odd_card_primeFactors_discNat :
     IsTotallyDefinite (a : ℚ) 0 (b : ℚ) ↔ Odd (discNat a b).primeFactors.card := by
   rw [card_primeFactors_discNat, isTotallyDefinite_rat_iff_odd_card_ramifiedFinitePlaces]
 
-/-- `ℍ[ℚ,a,b]` is indefinite exactly when its discriminant `D` has an even number of prime
-factors. -/
+/-- $`\mathbb{H}[\mathbb{Q},a,b]` is indefinite exactly when its discriminant $`D` has an even
+number of prime factors. -/
 theorem not_isTotallyDefinite_iff_even_card_primeFactors_discNat :
     ¬IsTotallyDefinite (a : ℚ) 0 (b : ℚ) ↔ Even (discNat a b).primeFactors.card := by
   rw [isTotallyDefinite_iff_odd_card_primeFactors_discNat, Nat.not_odd_iff_even]

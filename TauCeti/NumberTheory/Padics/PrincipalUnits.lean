@@ -18,84 +18,99 @@ import Mathlib.NumberTheory.Padics.ProperSpace
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Principal unit groups `1 + p^f ℤ_p`, their closed subgroups, and pro-`p` subgroups of `ℤ_pˣ`
+# Principal unit groups $`1 + p^f \mathbb{Z}_p`, their closed subgroups, and pro-$`p` subgroups of
+$`\mathbb{Z}_p^x`
 
-For a prime `p` and `f : ℕ`, the **principal unit group of level `f`** is
-`U^(f) = 1 + p^f ℤ_p ≤ ℤ_pˣ`, the kernel of reduction modulo `p ^ f` on units. The groups
-`U^(f)` are open, closed, decreasing, with trivial intersection, and they form a neighbourhood
-basis of `1` in `ℤ_pˣ`; the index of `U^(f)` in `ℤ_pˣ` is Euler's totient `φ(p ^ f)`.
+For a prime $`p` and $`f : \mathbb{N}`, the *principal unit group of level $`f`* is
+$`U^f = 1 + p^f \mathbb{Z}_p \le \mathbb{Z}_p^x`, the kernel of reduction modulo $`p^f` on units.
+The groups $`U^f` are open, closed, decreasing, with trivial intersection, and they form a
+neighbourhood basis of $`1` in $`\mathbb{Z}_p^x`; the index of $`U^f` in $`\mathbb{Z}_p^x` is
+Euler's totient $`\varphi(p^f)`.
 
-The main results are about the structure of these groups as topological groups. Raising to
-the `p ^ k`-th power moves an element of exact level `f` (in `U^(f)` but not in `U^(f+1)`) to
-exact level `f + k`, provided `f ≥ 1`, and `f ≥ 2` when `p = 2` (the *lifting-the-exponent*
-step, read off from Mathlib's expansion `(1 + p^f x)^(p^k) = 1 + p^(f+k) (x + p y)`,
-`ZMod.exists_one_add_mul_pow_prime_pow_eq`; for `p = 2` and `f = 1` it fails, since
-`(-1)^2 = 1`). Hence an element of exact level `f` generates each finite quotient
-`U^(f) / U^(f+k)`, which is cyclic of order `p ^ k`, so the closed subgroup it generates is all
-of `U^(f)`: the groups `U^(f)` are **procyclic**.
-Consequently every nontrivial closed subgroup of `1 + pℤ_p` (of `1 + 4ℤ_2` when `p = 2`) is
-one of the `U^(f)`, and `f` is determined by the subgroup through its index.
+The main results are about the structure of these groups as topological groups. Raising to the
+$`p^k`-th power moves an element of exact level $`f` (in $`U^f` but not in $`U^{f+1}`) to exact
+level $`f + k`, provided $`f \ge 1`, and $`f \ge 2` when $`p = 2` (the _lifting-the-exponent_ step,
+read off from Mathlib's expansion $`(1 + p^f x)^{p^k} = 1 + p^{f+k} (x + p y)`,
+{name}`ZMod.exists_one_add_mul_pow_prime_pow_eq`; for $`p = 2` and $`f = 1` it fails, since
+$`(-1)^2 = 1`). Hence an element of exact level $`f` generates each finite quotient
+$`U^f / U^{f+k}`, which is cyclic of order $`p^k`, so the closed subgroup it generates is all of
+$`U^f`: the groups $`U^f` are *procyclic*. Consequently every nontrivial closed subgroup of
+$`1 + p\mathbb{Z}_p` (of $`1 + 4\mathbb{Z}_2` when $`p = 2`) is one of the $`U^f`, and $`f` is
+determined by the subgroup through its index.
 
-The case `p = 2` is the input to the description of all closed subgroups of `ℤ_2ˣ`, which are
-sorted by how they sit over `{±1}` inside `ℤ_2ˣ = {±1} × (1 + 4ℤ_2)`.
+The case $`p = 2` is the input to the description of all closed subgroups of $`\mathbb{Z}_2^x`,
+which are sorted by how they sit over $`\{\pm 1\}` inside
+$`\mathbb{Z}_2^x = \{\pm 1\} \times (1 + 4\mathbb{Z}_2)`.
 
-The filtration also identifies the pro-`p` subgroups of the profinite group `ℤ_pˣ`: they are
-exactly the subgroups of `1 + pℤ_p`. Every `U^(f)` with `f ≥ 1` is pro-`p`, because its finite
-quotients `U^(f) / U^(f+k)` have order `p ^ k`, and a pro-`p` subgroup has trivial image in the
-quotient `ℤ_pˣ / (1 + pℤ_p)` of order `p - 1`. For `p = 2` the principal unit group `1 + 2ℤ_2`
-is all of `ℤ_2ˣ`, so every subgroup of `ℤ_2ˣ` is pro-`2`.
+The filtration also identifies the pro-$`p` subgroups of the profinite group $`\mathbb{Z}_p^x`: they
+are exactly the subgroups of $`1 + p\mathbb{Z}_p`. Every $`U^f` with $`f \ge 1` is pro-$`p`, because
+its finite quotients $`U^f / U^{f+k}` have order $`p^k`, and a pro-$`p` subgroup has trivial image
+in the quotient $`\mathbb{Z}_p^x / (1 + p\mathbb{Z}_p)` of order $`p - 1`. For $`p = 2` the
+principal unit group $`1 + 2\mathbb{Z}_2` is all of $`\mathbb{Z}_2^x`, so every subgroup of
+$`\mathbb{Z}_2^x` is pro-$`2`.
 
 ## Main declarations
 
-* `TauCeti.unitsPrincipal p f`: the principal unit group `U^(f) = 1 + p^f ℤ_p`, with
-  `TauCeti.mem_unitsPrincipal_iff` (`u ∈ U^(f) ↔ p ^ f ∣ u - 1`) and its norm form; at level
-  one, `TauCeti.mem_unitsPrincipal_one_iff_toZMod` and `TauCeti.mem_unitsPrincipal_one_iff_residue`
-  read the condition in `ℤ/pℤ` and in the residue field, and
-  `TauCeti.unitsPrincipal_one_eq_ker_unitsMap_residue` identifies `U^(1)` with the kernel of
+* {forward}`TauCeti.unitsPrincipal` $`p` $`f`: the principal unit group
+  $`U^f = 1 + p^f \mathbb{Z}_p`, with {forward}`TauCeti.mem_unitsPrincipal_iff`
+  ($`u \in U^f \leftrightarrow p^f \mid u - 1`) and its norm form; at level one,
+  {forward}`TauCeti.mem_unitsPrincipal_one_iff_toZMod` and
+  {forward}`TauCeti.mem_unitsPrincipal_one_iff_residue` read the condition in
+  $`\mathbb{Z}/p\mathbb{Z}` and in the residue field, and
+  {forward}`TauCeti.unitsPrincipal_one_eq_ker_unitsMap_residue` identifies $`U^1` with the kernel of
   reduction on units.
-* `TauCeti.unitsPrincipalMk`: the element of `U^(f)` with a prescribed value `v ≡ 1 mod p ^ f`.
-* `TauCeti.isOpen_unitsPrincipal`, `TauCeti.isClosed_unitsPrincipal`,
-  `TauCeti.unitsPrincipal_antitone`, `TauCeti.iInf_unitsPrincipal_eq_bot`,
-  `TauCeti.hasBasis_nhds_one_unitsPrincipal`: the topology of the filtration;
-  `TauCeti.exists_unitsPrincipal_le_of_isOpen`: every open subgroup contains some `U^(f)`.
-* `TauCeti.ker_unitsToZModPow`, `TauCeti.unitsToZModPow_eq_one_iff`: `U^(f)` is the kernel of
-  the truncation `PadicInt.unitsToZModPow f`.
-* `TauCeti.index_unitsPrincipal`: `[ℤ_pˣ : U^(f)] = φ(p ^ f)`, so `p ^ (f - 1) * (p - 1)`
-  for `f ≥ 1`, and `2 ^ (f - 1)` for `p = 2`; `TauCeti.relIndex_unitsPrincipal`:
-  `[U^(f) : U^(f+k)] = p ^ k` for `f ≥ 1`.
-* `TauCeti.exists_mem_unitsPrincipal_and_notMem_succ`: every unit other than `1` has an exact
-  level.
-* `TauCeti.neg_one_notMem_unitsPrincipal`: `-1 ∉ U^(f)` once `p ^ f > 2`.
-* `TauCeti.neg_one_mem_unitsPrincipal_two_iff`, `TauCeti.neg_mem_unitsPrincipal_two_two_iff`:
-  in `ℤ_2ˣ`, `-1 ∉ U^(f)` for `f ≥ 2`, and `u ≡ ±1 mod 4` with exactly one sign;
-  `TauCeti.inv_mul_mem_unitsPrincipal_two_succ`: two dyadic units of the same exact level are
-  congruent modulo the next level.
-* `TauCeti.pow_pow_mem_unitsPrincipal`, `TauCeti.pow_pow_notMem_unitsPrincipal`: the `p ^ k`-th
-  power of an element of exact level `f` has exact level `f + k`.
-* `TauCeti.infinite_unitsPrincipal`: every `U^(f)` (and `ℤ_pˣ = U^(0)`) is infinite.
-* `TauCeti.topologicalClosure_zpowers_eq_unitsPrincipal`: an element of exact level `f`
-  topologically generates `U^(f)`; `TauCeti.exists_topologicalClosure_zpowers_eq_unitsPrincipal`:
-  `U^(f)` is procyclic.
-* `TauCeti.map_powMonoidHom_unitsPrincipal`: `(U^(f))^p = U^(f+1)`, the subgroup of `p`-th powers
-  of `U^(f)`; `TauCeti.relIndex_map_powMonoidHom_unitsPrincipal`: `(U^(f) : (U^(f))^p) = p`.
-* `TauCeti.exists_eq_unitsPrincipal_of_isClosed`: a nontrivial closed subgroup of `U^(f₀)` is
-  some `U^(f)` with `f ≥ f₀`; `TauCeti.unitsPrincipal_inj`, `TauCeti.unitsPrincipal_injective`:
-  the level is unique, at every level when `p` is odd;
-  `TauCeti.exists_topologicalClosure_zpowers_eq_of_isClosed_of_le_unitsPrincipal`: every closed
-  subgroup of `U^(f₀)` is procyclic.
-* `TauCeti.eq_top_of_isClosed_of_map_unitsToZModPow_eq_top`: a closed subgroup of `ℤ_pˣ`
-  surjecting onto `(ℤ/p^f)ˣ` is everything, for `f ≥ 2` (`f ≥ 3` when `p = 2`).
-* `TauCeti.isProP_unitsPrincipal`: `1 + p^f ℤ_p` is pro-`p` for `f ≥ 1`.
-* `TauCeti.IsProP.le_unitsPrincipal_one`, `TauCeti.isProP_iff_le_unitsPrincipal_one`: a subgroup
-  of `ℤ_pˣ` is pro-`p` exactly when it lies in `1 + pℤ_p`.
-* `TauCeti.isProP_two_subgroup_units`: every subgroup of `ℤ_2ˣ` is pro-`2`.
+* {forward}`TauCeti.unitsPrincipalMk`: the element of $`U^f` with a prescribed value
+  $`v \equiv 1 \pmod{p^f}`.
+* {forward}`TauCeti.isOpen_unitsPrincipal`, {forward}`TauCeti.isClosed_unitsPrincipal`,
+  {forward}`TauCeti.unitsPrincipal_antitone`, {forward}`TauCeti.iInf_unitsPrincipal_eq_bot`,
+  {forward}`TauCeti.hasBasis_nhds_one_unitsPrincipal`: the topology of the filtration;
+  {forward}`TauCeti.exists_unitsPrincipal_le_of_isOpen`: every open subgroup contains some $`U^f`.
+* {forward}`TauCeti.ker_unitsToZModPow`, {forward}`TauCeti.unitsToZModPow_eq_one_iff`: $`U^f` is the
+  kernel of the truncation {name}`PadicInt.unitsToZModPow` at level $`f`.
+* {forward}`TauCeti.index_unitsPrincipal`: $`[\mathbb{Z}_p^x : U^f] = \varphi(p^f)`, so
+  $`p^{f - 1} \cdot (p - 1)` for $`f \ge 1`, and $`2^{f - 1}` for $`p = 2`;
+  {forward}`TauCeti.relIndex_unitsPrincipal`: $`[U^f : U^{f+k}] = p^k` for $`f \ge 1`.
+* {forward}`TauCeti.exists_mem_unitsPrincipal_and_notMem_succ`: every unit other than $`1` has an
+  exact level.
+* {forward}`TauCeti.neg_one_notMem_unitsPrincipal`: $`-1 \notin U^f` once $`p^f > 2`.
+* {forward}`TauCeti.neg_one_mem_unitsPrincipal_two_iff`,
+  {forward}`TauCeti.neg_mem_unitsPrincipal_two_two_iff`: in $`\mathbb{Z}_2^x`, $`-1 \notin U^f` for
+  $`f \ge 2`, and $`u \equiv \pm 1 \pmod{4}` with exactly one sign;
+  {forward}`TauCeti.inv_mul_mem_unitsPrincipal_two_succ`: two dyadic units of the same exact level
+  are congruent modulo the next level.
+* {forward}`TauCeti.pow_pow_mem_unitsPrincipal`, {forward}`TauCeti.pow_pow_notMem_unitsPrincipal`:
+  the $`p^k`-th power of an element of exact level $`f` has exact level $`f + k`.
+* {forward}`TauCeti.infinite_unitsPrincipal`: every $`U^f` (and $`\mathbb{Z}_p^x = U^0`) is
+  infinite.
+* {forward}`TauCeti.topologicalClosure_zpowers_eq_unitsPrincipal`: an element of exact level $`f`
+  topologically generates $`U^f`;
+  {forward}`TauCeti.exists_topologicalClosure_zpowers_eq_unitsPrincipal`: $`U^f` is procyclic.
+* {forward}`TauCeti.map_powMonoidHom_unitsPrincipal`: $`(U^f)^p = U^{f+1}`, the subgroup of $`p`-th
+  powers of $`U^f`; {forward}`TauCeti.relIndex_map_powMonoidHom_unitsPrincipal`:
+  $`(U^f : (U^f)^p) = p`.
+* {forward}`TauCeti.exists_eq_unitsPrincipal_of_isClosed`: a nontrivial closed subgroup of
+  $`U^{f_0}` is some $`U^f` with $`f \ge f_0`; {forward}`TauCeti.unitsPrincipal_inj`,
+  {forward}`TauCeti.unitsPrincipal_injective`: the level is unique, at every level when $`p` is odd;
+  {forward}`TauCeti.exists_topologicalClosure_zpowers_eq_of_isClosed_of_le_unitsPrincipal`: every
+  closed subgroup of $`U^{f_0}` is procyclic.
+* {forward}`TauCeti.eq_top_of_isClosed_of_map_unitsToZModPow_eq_top`: a closed subgroup of
+  $`\mathbb{Z}_p^x` surjecting onto $`(\mathbb{Z}/p^f)^x` is everything, for $`f \ge 2` ($`f \ge 3`
+  when $`p = 2`).
+* {forward}`TauCeti.isProP_unitsPrincipal`: $`1 + p^f \mathbb{Z}_p` is pro-$`p` for $`f \ge 1`.
+* {forward}`TauCeti.IsProP.le_unitsPrincipal_one`,
+  {forward}`TauCeti.isProP_iff_le_unitsPrincipal_one`: a subgroup of $`\mathbb{Z}_p^x` is pro-$`p`
+  exactly when it lies in $`1 + p\mathbb{Z}_p`.
+* {forward}`TauCeti.isProP_two_subgroup_units`: every subgroup of $`\mathbb{Z}_2^x` is pro-$`2`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Proposition 5.7.
-* J. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), the remark
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Proposition 5.7.
+* J. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), the remark
   following the corollary to Theorem 4.
 -/
 
@@ -108,45 +123,46 @@ namespace TauCeti
 variable {p : ℕ} [hp : Fact p.Prime]
 
 variable (p) in
-/-- The **principal unit group of level `f`**, `U^(f) = 1 + p^f ℤ_p`: the kernel of reduction
-modulo `p ^ f` on the units of `ℤ_p`. At `f = 0` it is all of `ℤ_pˣ`. -/
+/-- The *principal unit group of level {lean}`f`*, $`U^f = 1 + p^f \mathbb{Z}_p`: the kernel of
+reduction modulo $`p^f` on the units of $`\mathbb{Z}_p`. At $`f = 0` it is all of $`\mathbb{Z}_p^x`.
+-/
 noncomputable def unitsPrincipal (f : ℕ) : Subgroup ℤ_[p]ˣ :=
   (Units.map (PadicInt.toZModPow (p := p) f).toMonoidHom).ker
 
-/-- A unit lies in `U^(f)` iff it reduces to `1` modulo `p ^ f`. -/
+/-- A unit lies in $`U^f` iff it reduces to $`1` modulo $`p^f`. -/
 @[simp]
 theorem mem_unitsPrincipal_iff_toZModPow {f : ℕ} {u : ℤ_[p]ˣ} :
     u ∈ unitsPrincipal p f ↔ PadicInt.toZModPow f (u : ℤ_[p]) = 1 := by
   rw [unitsPrincipal, MonoidHom.mem_ker, Units.ext_iff, Units.coe_map,
     RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, Units.val_one]
 
-/-- `u ∈ U^(f)` iff `u ≡ 1 mod p ^ f`. -/
+/-- $`u \in U^f` iff $`u \equiv 1 \pmod{p^f}`. -/
 theorem mem_unitsPrincipal_iff {f : ℕ} {u : ℤ_[p]ˣ} :
     u ∈ unitsPrincipal p f ↔ (p : ℤ_[p]) ^ f ∣ (u : ℤ_[p]) - 1 := by
   rw [← Ideal.mem_span_singleton, ← PadicInt.ker_toZModPow, RingHom.mem_ker, map_sub, map_one,
     sub_eq_zero, mem_unitsPrincipal_iff_toZModPow]
 
-/-- `u ∈ U^(f)` iff `‖u - 1‖ ≤ p ^ (-f)`. -/
+/-- $`u \in U^f` iff $`\|u - 1\| \le p^{-f}`. -/
 theorem mem_unitsPrincipal_iff_norm {f : ℕ} {u : ℤ_[p]ˣ} :
     u ∈ unitsPrincipal p f ↔ ‖(u : ℤ_[p]) - 1‖ ≤ (p : ℝ) ^ (-(f : ℤ)) := by
   rw [mem_unitsPrincipal_iff, PadicInt.norm_le_pow_iff_mem_span_pow, Ideal.mem_span_singleton]
 
-/-- `u ∈ U^(1)` iff `u ≡ 1 mod p`, read in `ℤ/pℤ`. -/
+/-- $`u \in U^1` iff $`u \equiv 1 \pmod{p}`, read in $`\mathbb{Z}/p\mathbb{Z}`. -/
 theorem mem_unitsPrincipal_one_iff_toZMod {u : ℤ_[p]ˣ} :
     u ∈ unitsPrincipal p 1 ↔ PadicInt.toZMod (u : ℤ_[p]) = 1 := by
   rw [mem_unitsPrincipal_iff, pow_one, ← Ideal.mem_span_singleton,
     ← PadicInt.maximalIdeal_eq_span_p, ← PadicInt.ker_toZMod, RingHom.mem_ker, map_sub, map_one,
     sub_eq_zero]
 
-/-- `u ∈ U^(1)` iff `u` reduces to `1` in the residue field of `ℤ_p`. -/
+/-- $`u \in U^1` iff {lean}`u` reduces to $`1` in the residue field of $`\mathbb{Z}_p`. -/
 theorem mem_unitsPrincipal_one_iff_residue {u : ℤ_[p]ˣ} :
     u ∈ unitsPrincipal p 1 ↔ IsLocalRing.residue ℤ_[p] (u : ℤ_[p]) = 1 := by
   rw [mem_unitsPrincipal_iff, pow_one, ← Ideal.mem_span_singleton,
     ← PadicInt.maximalIdeal_eq_span_p, ← IsLocalRing.residue_eq_zero_iff, map_sub, map_one,
     sub_eq_zero]
 
-/-- **The principal unit of level `f ≠ 0` with a prescribed value**: for `v ≡ 1 mod p ^ f`, the
-unit `v` of `ℤ_p`, as an element of `U^(f)`. -/
+/-- *The principal unit of level $`f \ne 0` with a prescribed value*: for $`v \equiv 1 \pmod{p^f}`,
+the unit {lean}`v` of $`\mathbb{Z}_p`, as an element of $`U^f`. -/
 noncomputable def unitsPrincipalMk {f : ℕ} (hf : f ≠ 0) {v : ℤ_[p]}
     (hv : (p : ℤ_[p]) ^ f ∣ v - 1) : unitsPrincipal p f :=
   ⟨(PadicInt.isUnit_one_add_of_dvd ((dvd_pow_self _ hf).trans hv)).unit, by
@@ -159,7 +175,7 @@ theorem coe_unitsPrincipalMk {f : ℕ} (hf : f ≠ 0) {v : ℤ_[p]} (hv : (p : �
   rw [unitsPrincipalMk, Subgroup.coe_mk, IsUnit.unit_spec, add_sub_cancel]
 
 variable (p) in
-/-- The principal unit group `1 + pℤ_p` is the kernel of reduction on units. -/
+/-- The principal unit group $`1 + p\mathbb{Z}_p` is the kernel of reduction on units. -/
 theorem unitsPrincipal_one_eq_ker_unitsMap_residue :
     unitsPrincipal p 1 =
       (Units.map (IsLocalRing.residue ℤ_[p] : ℤ_[p] →* IsLocalRing.ResidueField ℤ_[p])).ker := by
@@ -179,8 +195,8 @@ theorem unitsPrincipal_antitone : Antitone (unitsPrincipal p) := fun _ _ hfg _ h
   mem_unitsPrincipal_iff.mpr <| (pow_dvd_pow _ hfg).trans (mem_unitsPrincipal_iff.mp hu)
 
 variable (p) in
-/-- No principal unit group is trivial: `1 + p ^ max f 1` is an element of `U^(f)` other than
-`1`. -/
+/-- No principal unit group is trivial: {lean}`1 + p ^ max f 1` is an element of $`U^f` other than
+$`1`. -/
 theorem unitsPrincipal_ne_bot (f : ℕ) : unitsPrincipal p f ≠ ⊥ := by
   intro h
   have hunit : IsUnit (1 + (p : ℤ_[p]) ^ max f 1) :=
@@ -205,12 +221,12 @@ theorem isClosed_unitsPrincipal (f : ℕ) : IsClosed (unitsPrincipal p f : Set �
   rw [unitsPrincipal, MonoidHom.coe_ker]
   exact isClosed_singleton.preimage ((PadicInt.continuous_toZModPow f).units_map _)
 
-/-- The principal unit groups are compact, being closed in the compact group `ℤ_pˣ`. -/
+/-- The principal unit groups are compact, being closed in the compact group $`\mathbb{Z}_p^x`. -/
 instance compactSpace_unitsPrincipal (f : ℕ) : CompactSpace (unitsPrincipal p f) :=
   isCompact_iff_compactSpace.mp (isClosed_unitsPrincipal p f).isCompact
 
 variable (p) in
-/-- The principal unit groups have trivial intersection: `U^(∞) = {1}`. -/
+/-- The principal unit groups have trivial intersection: $`U^{\infty} = \{1\}`. -/
 @[simp]
 theorem iInf_unitsPrincipal_eq_bot : ⨅ f, unitsPrincipal p f = ⊥ := by
   refine (eq_bot_iff).mpr fun u hu ↦ ?_
@@ -221,8 +237,8 @@ theorem iInf_unitsPrincipal_eq_bot : ⨅ f, unitsPrincipal p f = ⊥ := by
   rw [map_zero, ← RingHom.mem_ker, PadicInt.ker_toZModPow, Ideal.mem_span_singleton]
   exact mem_unitsPrincipal_iff.mp (hu f)
 
-/-- Every unit `u ≠ 1` has an **exact level**: a `f` with `u ∈ U^(f)` but `u ∉ U^(f+1)`, namely
-the `p`-adic valuation of `u - 1`. -/
+/-- Every unit $`u \ne 1` has an *exact level*: a $`f` with $`u \in U^f` but $`u \notin U^{f+1}`,
+namely the {lean}`p`-adic valuation of $`u - 1`. -/
 theorem exists_mem_unitsPrincipal_and_notMem_succ {u : ℤ_[p]ˣ} (hu : u ≠ 1) :
     ∃ f, u ∈ unitsPrincipal p f ∧ u ∉ unitsPrincipal p (f + 1) := by
   classical
@@ -242,7 +258,7 @@ theorem exists_mem_unitsPrincipal_and_notMem_succ {u : ℤ_[p]ˣ} (hu : u ≠ 1)
     rwa [not_not, Nat.sub_add_cancel (by omega : 1 ≤ Nat.find hex)] at this
 
 variable (p) in
-/-- The principal unit groups form a neighbourhood basis of `1` in `ℤ_pˣ`. -/
+/-- The principal unit groups form a neighbourhood basis of $`1` in $`\mathbb{Z}_p^x`. -/
 theorem hasBasis_nhds_one_unitsPrincipal :
     (𝓝 (1 : ℤ_[p]ˣ)).HasBasis (fun _ ↦ True) fun f ↦ (unitsPrincipal p f : Set ℤ_[p]ˣ) := by
   refine hasBasis_iff.mpr fun t ↦ ⟨fun ht ↦ ?_, fun ⟨f, _, hf⟩ ↦
@@ -255,20 +271,20 @@ theorem hasBasis_nhds_one_unitsPrincipal :
   rw [Metric.mem_ball, dist_eq_norm]
   exact (mem_unitsPrincipal_iff_norm.mp hu).trans_lt hf
 
-/-- Every open subgroup of `ℤ_pˣ` contains some principal unit group `U^(f)`. -/
+/-- Every open subgroup of $`\mathbb{Z}_p^x` contains some principal unit group $`U^f`. -/
 theorem exists_unitsPrincipal_le_of_isOpen {H : Subgroup ℤ_[p]ˣ}
     (hH : IsOpen (H : Set ℤ_[p]ˣ)) : ∃ f, unitsPrincipal p f ≤ H := by
   obtain ⟨f, -, hf⟩ := (hasBasis_nhds_one_unitsPrincipal p).mem_iff.mp (hH.mem_nhds H.one_mem)
   exact ⟨f, hf⟩
 
 variable (p) in
-/-- `U^(f)` is the kernel of truncation modulo `p ^ f` on units. -/
+/-- $`U^f` is the kernel of truncation modulo $`p^f` on units. -/
 theorem ker_unitsToZModPow (f : ℕ) :
     (PadicInt.unitsToZModPow (p := p) f).toMonoidHom.ker = unitsPrincipal p f := by
   ext u
   simp [mem_unitsPrincipal_iff_toZModPow, Units.ext_iff]
 
-/-- A unit truncates to `1` modulo `p ^ f` exactly when it lies in `U^(f)`. -/
+/-- A unit truncates to $`1` modulo $`p^f` exactly when it lies in $`U^f`. -/
 @[simp]
 theorem unitsToZModPow_eq_one_iff {f : ℕ} {u : ℤ_[p]ˣ} :
     PadicInt.unitsToZModPow f u = 1 ↔ u ∈ unitsPrincipal p f := by
@@ -277,7 +293,7 @@ theorem unitsToZModPow_eq_one_iff {f : ℕ} {u : ℤ_[p]ˣ} :
 /-! ### Indices -/
 
 variable (p) in
-/-- `[ℤ_pˣ : U^(f)] = φ(p ^ f)`: reduction modulo `p ^ f` is surjective on units. -/
+/-- $`[\mathbb{Z}_p^x : U^f] = \varphi(p^f)`: reduction modulo $`p^f` is surjective on units. -/
 @[simp]
 theorem index_unitsPrincipal (f : ℕ) : (unitsPrincipal p f).index = Nat.totient (p ^ f) := by
   rw [← ker_unitsToZModPow, Subgroup.index_ker,
@@ -285,24 +301,27 @@ theorem index_unitsPrincipal (f : ℕ) : (unitsPrincipal p f).index = Nat.totien
     Subgroup.card_top, Nat.card_eq_fintype_card, ZMod.card_units_eq_totient]
 
 variable (p) in
-/-- `[ℤ_pˣ : U^(f)] = p ^ (f - 1) * (p - 1)` for `f ≥ 1`. -/
+/-- $`[\mathbb{Z}_p^x : U^f] = p^{f - 1} \cdot (p - 1)` for $`f \ge 1`. -/
 theorem index_unitsPrincipal_of_pos {f : ℕ} (hf : 0 < f) :
     (unitsPrincipal p f).index = p ^ (f - 1) * (p - 1) := by
   rw [index_unitsPrincipal, Nat.totient_prime_pow hp.out hf]
 
-/-- `[ℤ_2ˣ : U^(f)] = 2 ^ (f - 1)`, including the degenerate levels `f = 0, 1` of index `1`. -/
+/-- $`[\mathbb{Z}_2^x : U^f] = 2^{f - 1}`, including the degenerate levels $`f = 0, 1` of index
+$`1`. -/
 theorem index_unitsPrincipal_two (f : ℕ) : (unitsPrincipal 2 f).index = 2 ^ (f - 1) := by
   rcases f with - | f
   · simp
   · rw [index_unitsPrincipal_of_pos 2 f.succ_pos]
     simp
 
-/-- The dyadic filtration starts at level `2`: `U^(1) = 1 + 2ℤ_2` is all of `ℤ_2ˣ`. -/
+/-- The dyadic filtration starts at level $`2`: $`U^1 = 1 + 2\mathbb{Z}_2` is all of
+$`\mathbb{Z}_2^x`. -/
 @[simp]
 theorem unitsPrincipal_two_one : unitsPrincipal 2 1 = ⊤ :=
   Subgroup.index_eq_one.mp ((index_unitsPrincipal_two 1).trans (pow_zero 2))
 
-/-- `-1 ∈ U^(f)` in `ℤ_2ˣ` iff `f ≤ 1`: `-1 ≡ 1 mod 2 ^ f` iff `2 ^ f ∣ 2`. -/
+/-- $`-1 \in U^f` in $`\mathbb{Z}_2^x` iff $`f \le 1`: $`-1 \equiv 1 \pmod{2^f}` iff $`2^f \mid 2`.
+-/
 theorem neg_one_mem_unitsPrincipal_two_iff {f : ℕ} :
     (-1 : ℤ_[2]ˣ) ∈ unitsPrincipal 2 f ↔ f ≤ 1 := by
   rw [mem_unitsPrincipal_iff, Units.val_neg, Units.val_one, Nat.cast_ofNat, ← neg_add',
@@ -310,22 +329,23 @@ theorem neg_one_mem_unitsPrincipal_two_iff {f : ℕ} :
     ← pow_dvd_pow_iff (by norm_num : (2 : ℤ_[2]) ≠ 0) PadicInt.p_nonunit (n := f) (m := 1),
     pow_one]
 
-/-- `-1 ∉ U^(f)` once `p ^ f > 2`: then `-1 ≢ 1 mod p ^ f`. -/
+/-- $`-1 \notin U^f` once $`p^f > 2`: then $`-1 \not\equiv 1 \pmod{p^f}`. -/
 theorem neg_one_notMem_unitsPrincipal {f : ℕ} (h : 2 < p ^ f) :
     (-1 : ℤ_[p]ˣ) ∉ unitsPrincipal p f := by
   have : Fact (2 < p ^ f) := ⟨h⟩
   rw [mem_unitsPrincipal_iff_toZModPow, Units.val_neg, Units.val_one, map_neg, map_one]
   exact ZMod.neg_one_ne_one
 
-/-- `U^(2) = 1 + 4ℤ_2` has index `2` in `ℤ_2ˣ` and does not contain `-1`, so a dyadic unit `u`
-lies outside `1 + 4ℤ_2` iff `-u` lies inside: `u ≡ 1` or `u ≡ -1 mod 4`, and not both. -/
+/-- $`U^2 = 1 + 4\mathbb{Z}_2` has index $`2` in $`\mathbb{Z}_2^x` and does not contain $`-1`, so a
+dyadic unit {lean}`u` lies outside $`1 + 4\mathbb{Z}_2` iff $`-u` lies inside: $`u \equiv 1` or
+$`u \equiv -1 \pmod{4}`, and not both. -/
 theorem neg_mem_unitsPrincipal_two_two_iff {u : ℤ_[2]ˣ} :
     -u ∈ unitsPrincipal 2 2 ↔ u ∉ unitsPrincipal 2 2 := by
   rw [← neg_one_mul, Subgroup.mul_mem_iff_of_index_two (index_unitsPrincipal_two 2),
     neg_one_mem_unitsPrincipal_two_iff]
   simp
 
-/-- For `f ≥ 2`, a dyadic unit and its negative are never both in `U^(f)`. -/
+/-- For $`f \ge 2`, a dyadic unit and its negative are never both in $`U^f`. -/
 theorem notMem_unitsPrincipal_two_of_neg_mem {f : ℕ} (hf : 2 ≤ f) {u : ℤ_[2]ˣ}
     (hu : -u ∈ unitsPrincipal 2 f) : u ∉ unitsPrincipal 2 f := fun h ↦
   neg_mem_unitsPrincipal_two_two_iff.mp (unitsPrincipal_antitone 2 hf hu)
@@ -335,7 +355,7 @@ instance (f : ℕ) : (unitsPrincipal p f).FiniteIndex :=
   ⟨by rw [index_unitsPrincipal]; exact (Nat.totient_pos.mpr (pow_pos hp.out.pos f)).ne'⟩
 
 variable (p) in
-/-- `[U^(f) : U^(f+k)] = p ^ k` for `f ≥ 1`. -/
+/-- $`[U^f : U^{f+k}] = p^k` for $`f \ge 1`. -/
 theorem relIndex_unitsPrincipal {f : ℕ} (hf : 0 < f) (k : ℕ) :
     (unitsPrincipal p (f + k)).relIndex (unitsPrincipal p f) = p ^ k := by
   have h := Subgroup.relIndex_mul_index (unitsPrincipal_antitone p (Nat.le_add_right f k))
@@ -344,9 +364,9 @@ theorem relIndex_unitsPrincipal {f : ℕ} (hf : 0 < f) (k : ℕ) :
   exact mul_right_cancel₀ (Nat.mul_ne_zero (pow_pos hp.out.pos _).ne'
     (Nat.sub_ne_zero_of_lt hp.out.one_lt)) h
 
-/-- At `p = 2`, two elements of exact level `f` are congruent modulo `U^(f+1)`: for `f ≥ 1` the
-quotient `U^(f) / U^(f+1)` has order `2`; for `f = 0` the hypotheses are unsatisfiable, since
-`U^(1) = ⊤`. -/
+/-- At $`p = 2`, two elements of exact level {lean}`f` are congruent modulo $`U^{f+1}`: for
+$`f \ge 1` the quotient $`U^f / U^{f+1}` has order $`2`; for $`f = 0` the hypotheses are
+unsatisfiable, since $`U^1 = \top`. -/
 theorem inv_mul_mem_unitsPrincipal_two_succ {f : ℕ} {u x : ℤ_[2]ˣ}
     (hu : u ∈ unitsPrincipal 2 f) (hu' : u ∉ unitsPrincipal 2 (f + 1))
     (hx : x ∈ unitsPrincipal 2 f) (hx' : x ∉ unitsPrincipal 2 (f + 1)) :
@@ -363,7 +383,7 @@ theorem inv_mul_mem_unitsPrincipal_two_succ {f : ℕ} {u x : ℤ_[2]ˣ}
 
 /-! ### Lifting the exponent -/
 
-/-- For `u ≡ 1 mod p^f` with `f ≥ 1`, `u ^ (p ^ k) ≡ 1 mod p^(f+k)`. -/
+/-- For $`u \equiv 1 \pmod{p^f}` with $`f \ge 1`, $`u^{p^k} \equiv 1 \pmod{p^{f+k}}`. -/
 theorem pow_pow_mem_unitsPrincipal {f : ℕ} (hf : 0 < f) {u : ℤ_[p]ˣ}
     (hu : u ∈ unitsPrincipal p f) (k : ℕ) : u ^ p ^ k ∈ unitsPrincipal p (f + k) := by
   rw [mem_unitsPrincipal_iff] at hu ⊢
@@ -375,10 +395,12 @@ theorem pow_pow_mem_unitsPrincipal {f : ℕ} (hf : 0 < f) {u : ℤ_[p]ˣ}
   rw [Units.val_pow_eq_pow_val, sub_eq_iff_eq_add'.mp hx, hy, add_sub_cancel_left]
   exact Dvd.intro (x + y) (by rw [pow_add]; ring)
 
-/-- For `u` of exact level `f`, that is `u ≡ 1 mod p^f` but `u ≢ 1 mod p^(f+1)`, the power
-`u ^ (p ^ k)` is not `≡ 1 mod p^(f+k+1)`, provided `f ≥ 1`, and `f ≥ 2` when `p = 2`; together
-with `pow_pow_mem_unitsPrincipal`, it has exact level `f + k`. This is where the level
-restriction enters: `(1 + p^f x)^(p^k) = 1 + p^(f+k) (x + p y)` needs `p^(f+2) ∣ p^(fp)`. -/
+/-- For {lean}`u` of exact level {lean}`f`, that is $`u \equiv 1 \pmod{p^f}` but
+$`u \not\equiv 1 \pmod{p^{f+1}}`, the power $`u^{p^k}` is not $`\equiv 1 \pmod{p^{f+k+1}}`, provided
+$`f \ge 1`, and $`f \ge 2` when $`p = 2`; together with {name}`pow_pow_mem_unitsPrincipal`, it has
+exact level $`f + k`. This is where the level restriction enters:
+$`(1 + p^f x)^{p^k} = 1 + p^{f+k} (x + p y)` needs $`p^{f+2} \mid p^{fp}`.
+-/
 theorem pow_pow_notMem_unitsPrincipal {f : ℕ} (hf : 0 < f) (hf₂ : p = 2 → 2 ≤ f) {u : ℤ_[p]ˣ}
     (hu : u ∈ unitsPrincipal p f) (hu' : u ∉ unitsPrincipal p (f + 1)) (k : ℕ) :
     u ^ p ^ k ∉ unitsPrincipal p (f + k + 1) := by
@@ -404,10 +426,10 @@ theorem pow_pow_notMem_unitsPrincipal {f : ℕ} (hf : 0 < f) (hf₂ : p = 2 → 
 
 /-! ### Procyclicity -/
 
-/-- An element `u` of exact level `f` generates `U^(f)` modulo every `U^(f+k)`: each
-`x ∈ U^(f)` is congruent to a power of `u` modulo `U^(f+k)`. This is the finite-level form of
-the procyclicity of `U^(f)`; the quotient `U^(f) / U^(f+k)` is cyclic of order `p ^ k`
-generated by the class of `u`. -/
+/-- An element {lean}`u` of exact level {lean}`f` generates $`U^f` modulo every $`U^{f+k}`: each
+$`x \in U^f` is congruent to a power of {lean}`u` modulo $`U^{f+k}`. This is the finite-level form
+of the procyclicity of $`U^f`; the quotient $`U^f / U^{f+k}` is cyclic of order $`p^k` generated by
+the class of {lean}`u`. -/
 theorem exists_zpow_inv_mul_mem_unitsPrincipal {f : ℕ} (hf : 0 < f) (hf₂ : p = 2 → 2 ≤ f)
     {u : ℤ_[p]ˣ} (hu : u ∈ unitsPrincipal p f) (hu' : u ∉ unitsPrincipal p (f + 1))
     {x : ℤ_[p]ˣ} (hx : x ∈ unitsPrincipal p f) (k : ℕ) :
@@ -440,8 +462,8 @@ theorem exists_zpow_inv_mul_mem_unitsPrincipal {f : ℕ} (hf : 0 < f) (hf₂ : p
   rw [← QuotientGroup.mk_zpow, QuotientGroup.eq, Subgroup.mem_subgroupOf] at hn
   simpa using hn
 
-/-- An element of exact level `f` **topologically generates** `U^(f)`, provided `f ≥ 1`, and
-`f ≥ 2` when `p = 2`. -/
+/-- An element of exact level {lean}`f` *topologically generates* $`U^f`, provided $`f \ge 1`, and
+$`f \ge 2` when $`p = 2`. -/
 theorem topologicalClosure_zpowers_eq_unitsPrincipal {f : ℕ} (hf : 0 < f) (hf₂ : p = 2 → 2 ≤ f)
     {u : ℤ_[p]ˣ} (hu : u ∈ unitsPrincipal p f) (hu' : u ∉ unitsPrincipal p (f + 1)) :
     (Subgroup.zpowers u).topologicalClosure = unitsPrincipal p f := by
@@ -459,7 +481,7 @@ theorem topologicalClosure_zpowers_eq_unitsPrincipal {f : ℕ} (hf : 0 < f) (hf�
   simpa using this
 
 variable (p) in
-/-- Every positive level `f` is the exact level of some unit, namely `1 + p ^ f`. -/
+/-- Every positive level {lean}`f` is the exact level of some unit, namely $`1 + p^f`. -/
 theorem exists_mem_unitsPrincipal_and_notMem_succ_of_pos {f : ℕ} (hf : 0 < f) :
     ∃ u : ℤ_[p]ˣ, u ∈ unitsPrincipal p f ∧ u ∉ unitsPrincipal p (f + 1) := by
   have hunit : IsUnit (1 + (p : ℤ_[p]) ^ f) :=
@@ -471,8 +493,8 @@ theorem exists_mem_unitsPrincipal_and_notMem_succ_of_pos {f : ℕ} (hf : 0 < f) 
     omega
 
 variable (p) in
-/-- Every principal unit group `U^(f)` is **infinite**: for each `k`, it contains a unit of exact
-level `f + k + 1`, and units of distinct exact levels are distinct. -/
+/-- Every principal unit group $`U^f` is *infinite*: for each $`k`, it contains a unit of exact
+level $`f + k + 1`, and units of distinct exact levels are distinct. -/
 theorem infinite_unitsPrincipal (f : ℕ) : (unitsPrincipal p f : Set ℤ_[p]ˣ).Infinite := by
   choose u hu hu' using fun k : ℕ ↦
     exists_mem_unitsPrincipal_and_notMem_succ_of_pos p (by omega : 0 < f + k + 1)
@@ -484,23 +506,24 @@ theorem infinite_unitsPrincipal (f : ℕ) : (unitsPrincipal p f : Set ℤ_[p]ˣ)
   · exact hu' k (hkk' ▸ unitsPrincipal_antitone p (by omega) (hu k'))
   · exact hu' k' (hkk' ▸ unitsPrincipal_antitone p (by omega) (hu k))
 
-/-- The principal unit groups are infinite, as a type (`infinite_unitsPrincipal`). -/
+/-- The principal unit groups are infinite, as a type ({name}`infinite_unitsPrincipal`). -/
 instance (f : ℕ) : Infinite (unitsPrincipal p f) :=
   (infinite_unitsPrincipal p f).to_subtype
 
-/-- The `p`-adic unit group `ℤ_[p]ˣ` is infinite (`unitsPrincipal p 0 = ⊤`). -/
+/-- The {lean}`p`-adic unit group $`\mathbb{Z}_p^x` is infinite ({lean}`unitsPrincipal p 0 = ⊤`). -/
 instance : Infinite ℤ_[p]ˣ :=
   Set.infinite_univ_iff.mp (by simpa [unitsPrincipal_zero] using infinite_unitsPrincipal p 0)
 
-/-- The principal unit group `U^(f)` is **procyclic** for `f ≥ 1`, and `f ≥ 2` when `p = 2`:
-it is the closed subgroup generated by `1 + p ^ f`. -/
+/-- The principal unit group $`U^f` is *procyclic* for $`f \ge 1`, and $`f \ge 2` when $`p = 2`:
+it is the closed subgroup generated by $`1 + p^f`. -/
 theorem exists_topologicalClosure_zpowers_eq_unitsPrincipal {f : ℕ} (hf : 0 < f)
     (hf₂ : p = 2 → 2 ≤ f) :
     ∃ u : ℤ_[p]ˣ, (Subgroup.zpowers u).topologicalClosure = unitsPrincipal p f := by
   obtain ⟨u, hu, hu'⟩ := exists_mem_unitsPrincipal_and_notMem_succ_of_pos p hf
   exact ⟨u, topologicalClosure_zpowers_eq_unitsPrincipal hf hf₂ hu hu'⟩
 
-/-- A principal unit `u ≠ 1` of level `f ≥ 1`, with `f ≥ 2` when `p = 2`, has infinite order. -/
+/-- A principal unit $`u \ne 1` of level $`f \ge 1`, with $`f \ge 2` when $`p = 2`, has infinite
+order. -/
 theorem not_isOfFinOrder_of_mem_unitsPrincipal {f : ℕ} (hf : 0 < f) (hf₂ : p = 2 → 2 ≤ f)
     {u : ℤ_[p]ˣ} (hu : u ∈ unitsPrincipal p f) (hu1 : u ≠ 1) : ¬ IsOfFinOrder u := by
   intro hfin
@@ -515,10 +538,10 @@ theorem not_isOfFinOrder_of_mem_unitsPrincipal {f : ℕ} (hf : 0 < f) (hf₂ : p
   rw [hclos] at this
   exact not_finite_iff_infinite.mpr (infinite_unitsPrincipal p g).to_subtype this
 
-/-! ### The subgroup of `p`-th powers -/
+/-! ### The subgroup of $`p`-th powers -/
 
-/-- `(U^(f))^p = U^(f+1)`: the `p`-th powers of the principal units of level `f` are exactly the
-principal units of level `f + 1`, for `f ≥ 1`, and `f ≥ 2` when `p = 2`. -/
+/-- $`(U^f)^p = U^{f+1}`: the {lean}`p`-th powers of the principal units of level {lean}`f` are
+exactly the principal units of level $`f + 1`, for $`f \ge 1`, and $`f \ge 2` when $`p = 2`. -/
 @[simp]
 theorem map_powMonoidHom_unitsPrincipal {f : ℕ} (hf : 0 < f) (hf₂ : p = 2 → 2 ≤ f) :
     (unitsPrincipal p f).map (powMonoidHom p) = unitsPrincipal p (f + 1) := by
@@ -531,16 +554,16 @@ theorem map_powMonoidHom_unitsPrincipal {f : ℕ} (hf : 0 < f) (hf₂ : p = 2 �
     (by simpa only [pow_one] using pow_pow_mem_unitsPrincipal hf hu 1)
     (by simpa only [pow_one] using pow_pow_notMem_unitsPrincipal hf hf₂ hu hu' 1)
 
-/-- `(U^(f) : (U^(f))^p) = p`, for `f ≥ 1`, and `f ≥ 2` when `p = 2`. -/
+/-- $`(U^f : (U^f)^p) = p`, for $`f \ge 1`, and $`f \ge 2` when $`p = 2`. -/
 theorem relIndex_map_powMonoidHom_unitsPrincipal {f : ℕ} (hf : 0 < f) (hf₂ : p = 2 → 2 ≤ f) :
     ((unitsPrincipal p f).map (powMonoidHom p)).relIndex (unitsPrincipal p f) = p := by
   rw [map_powMonoidHom_unitsPrincipal hf hf₂]
   simpa only [pow_one] using relIndex_unitsPrincipal p hf 1
 
-/-! ### The closed subgroups of `1 + p ℤ_p` -/
+/-! ### The closed subgroups of $`1 + p \mathbb{Z}_p` -/
 
 /-- The level of a principal unit group is determined by the group, through its index, once the
-level is positive (at `p = 2` the levels `0` and `1` both give all of `ℤ_2ˣ`). -/
+level is positive (at $`p = 2` the levels $`0` and $`1` both give all of $`\mathbb{Z}_2^x`). -/
 theorem unitsPrincipal_inj {f g : ℕ} (hf : 0 < f) (hg : 0 < g) :
     unitsPrincipal p f = unitsPrincipal p g ↔ f = g := by
   refine ⟨fun hfg ↦ ?_, fun h ↦ h ▸ rfl⟩
@@ -550,8 +573,8 @@ theorem unitsPrincipal_inj {f g : ℕ} (hf : 0 < f) (hg : 0 < g) :
     (mul_right_cancel₀ (Nat.sub_ne_zero_of_lt hp.out.one_lt) h)
   omega
 
-/-- For odd `p` the level is determined by the group at every level, including `0`: the index
-of `U^(f)` is `1` for `f = 0` and `p ^ (f - 1) * (p - 1) ≥ 2` for `f ≥ 1`. -/
+/-- For odd {lean}`p` the level is determined by the group at every level, including $`0`: the index
+of $`U^f` is $`1` for $`f = 0` and $`p^{f - 1} \cdot (p - 1) \ge 2` for $`f \ge 1`. -/
 theorem unitsPrincipal_injective (hp₂ : p ≠ 2) : Function.Injective (unitsPrincipal p) := by
   have key {f g : ℕ} (hfg : unitsPrincipal p f = unitsPrincipal p g) (hf : f = 0) : g = 0 := by
     by_contra hg
@@ -568,9 +591,10 @@ theorem unitsPrincipal_injective (hp₂ : p ≠ 2) : Function.Injective (unitsPr
   · rw [hg, key hfg.symm hg]
   exact (unitsPrincipal_inj hf hg).mp hfg
 
-/-- Every nontrivial closed subgroup of `U^(f₀)` is a principal unit group `U^(f)` with
-`f ≥ f₀`, provided `f₀ ≥ 1`, and `f₀ ≥ 2` when `p = 2`. In particular the nontrivial closed
-subgroups of `1 + pℤ_p` for odd `p`, and of `1 + 4ℤ_2`, are exactly the `1 + p^f ℤ_p`. -/
+/-- Every nontrivial closed subgroup of $`U^{f_0}` is a principal unit group $`U^f` with
+$`f \ge f_0`, provided $`f_0 \ge 1`, and $`f_0 \ge 2` when $`p = 2`. In particular the nontrivial
+closed subgroups of $`1 + p\mathbb{Z}_p` for odd {lean}`p`, and of $`1 + 4\mathbb{Z}_2`, are exactly
+the $`1 + p^f \mathbb{Z}_p`. -/
 theorem exists_eq_unitsPrincipal_of_isClosed {f₀ : ℕ} (hf₀ : 0 < f₀) (hf₀₂ : p = 2 → 2 ≤ f₀)
     {A : Subgroup ℤ_[p]ˣ} (hA : IsClosed (A : Set ℤ_[p]ˣ)) (hle : A ≤ unitsPrincipal p f₀)
     (hA' : A ≠ ⊥) : ∃ f, f₀ ≤ f ∧ A = unitsPrincipal p f := by
@@ -604,8 +628,8 @@ theorem exists_eq_unitsPrincipal_of_isClosed {f₀ : ℕ} (hf₀ : 0 < f₀) (hf
     (fun h2 ↦ by have := hf₀₂ h2; omega) (hAle hbA) hb]
   exact Subgroup.topologicalClosure_minimal _ (Subgroup.zpowers_le.mpr hbA) hA
 
-/-- Every closed subgroup of `U^(f₀)` is **procyclic**, provided `f₀ ≥ 1`, and `f₀ ≥ 2` when
-`p = 2`: it is trivial or a principal unit group `U^(f)`, each topologically generated by one
+/-- Every closed subgroup of $`U^{f_0}` is *procyclic*, provided $`f_0 \ge 1`, and $`f_0 \ge 2` when
+$`p = 2`: it is trivial or a principal unit group $`U^f`, each topologically generated by one
 element. -/
 theorem exists_topologicalClosure_zpowers_eq_of_isClosed_of_le_unitsPrincipal {f₀ : ℕ}
     (hf₀ : 0 < f₀) (hf₀₂ : p = 2 → 2 ≤ f₀) {A : Subgroup ℤ_[p]ˣ} (hA : IsClosed (A : Set ℤ_[p]ˣ))
@@ -618,9 +642,10 @@ theorem exists_topologicalClosure_zpowers_eq_of_isClosed_of_le_unitsPrincipal {f
   · obtain ⟨f, hf, rfl⟩ := exists_eq_unitsPrincipal_of_isClosed hf₀ hf₀₂ hA hle hA'
     exact exists_topologicalClosure_zpowers_eq_unitsPrincipal (by omega) fun h ↦ (hf₀₂ h).trans hf
 
-/-- A closed subgroup of `ℤ_pˣ` that surjects onto `(ℤ/p^f)ˣ` is all of `ℤ_pˣ`, provided `f ≥ 2`,
-and `f ≥ 3` when `p = 2`: it contains an element of exact level `1` (`2` when `p = 2`), which
-topologically generates `U^(1)` (`U^(2)`), and it meets every coset of `U^(f)`. -/
+/-- A closed subgroup of $`\mathbb{Z}_p^x` that surjects onto $`(\mathbb{Z}/p^f)^x` is all of
+$`\mathbb{Z}_p^x`, provided $`f \ge 2`, and $`f \ge 3` when $`p = 2`: it contains an element of
+exact level $`1` ($`2` when $`p = 2`), which topologically generates $`U^1` ($`U^2`), and it meets
+every coset of $`U^f`. -/
 theorem eq_top_of_isClosed_of_map_unitsToZModPow_eq_top {f : ℕ} (hf : 2 ≤ f)
     (hf₂ : p = 2 → 3 ≤ f) {A : Subgroup ℤ_[p]ˣ} (hA : IsClosed (A : Set ℤ_[p]ˣ))
     (hmap : A.map (PadicInt.unitsToZModPow f).toMonoidHom = ⊤) : A = ⊤ := by
@@ -649,10 +674,11 @@ theorem eq_top_of_isClosed_of_map_unitsToZModPow_eq_top {f : ℕ} (hf : 2 ≤ f)
   obtain ⟨a, ha, hav⟩ := hcong v
   simpa using mul_mem ha (hUA (hUk (hUf hav)))
 
-/-! ### The pro-`p` subgroups of `ℤ_pˣ` -/
+/-! ### The pro-$`p` subgroups of $`\mathbb{Z}_p^x` -/
 
 variable (p) in
-/-- **The principal unit groups are pro-`p`**: for `f ≥ 1`, `1 + p^f ℤ_p` is a pro-`p` group. -/
+/-- *The principal unit groups are pro-{lean}`p`*: for $`f \ge 1`, $`1 + p^f \mathbb{Z}_p` is a
+pro-{lean}`p` group. -/
 theorem isProP_unitsPrincipal {f : ℕ} (hf : 0 < f) : IsProP p (unitsPrincipal p f) := by
   rw [Subgroup.isProP_iff_isPGroup_map_mk']
   intro U g
@@ -666,8 +692,9 @@ theorem isProP_unitsPrincipal {f : ℕ} (hf : 0 < f) : IsProP p (unitsPrincipal 
     QuotientGroup.eq_one_iff]
   exact hk (unitsPrincipal_antitone p (Nat.le_add_left k f) (pow_pow_mem_unitsPrincipal hf hu k))
 
-/-- **A pro-`p` subgroup of `ℤ_pˣ` consists of principal units.** Its image in the quotient
-`ℤ_pˣ / (1 + pℤ_p)`, a group of order `p - 1`, is a `p`-group, hence trivial. -/
+/-- *A pro-{lean}`p` subgroup of $`\mathbb{Z}_p^x` consists of principal units.* Its image in the
+quotient $`\mathbb{Z}_p^x / (1 + p\mathbb{Z}_p)`, a group of order $`p - 1`, is a {lean}`p`-group,
+hence trivial. -/
 theorem IsProP.le_unitsPrincipal_one {A : Subgroup ℤ_[p]ˣ} (hA : IsProP p A) :
     A ≤ unitsPrincipal p 1 := by
   have hU : IsPGroup p (A.map (QuotientGroup.mk' (unitsPrincipal p 1))) :=
@@ -687,12 +714,14 @@ theorem IsProP.le_unitsPrincipal_one {A : Subgroup ℤ_[p]ˣ} (hA : IsProP p A) 
     QuotientGroup.ker_mk'] at hn
   exact hn
 
-/-- **The pro-`p` subgroups of `ℤ_pˣ`** are exactly the subgroups of `1 + pℤ_p`. -/
+/-- *The pro-{lean}`p` subgroups of $`\mathbb{Z}_p^x`* are exactly the subgroups of
+$`1 + p\mathbb{Z}_p`. -/
 theorem isProP_iff_le_unitsPrincipal_one (A : Subgroup ℤ_[p]ˣ) :
     IsProP p A ↔ A ≤ unitsPrincipal p 1 :=
   ⟨IsProP.le_unitsPrincipal_one, fun h ↦ (isProP_unitsPrincipal p one_pos).mono h⟩
 
-/-- Every subgroup of `ℤ_2ˣ` is pro-`2`, because `1 + 2ℤ_2 = ℤ_2ˣ`. -/
+/-- Every subgroup of $`\mathbb{Z}_2^x` is pro-$`2`, because $`1 + 2\mathbb{Z}_2 = \mathbb{Z}_2^x`.
+-/
 theorem isProP_two_subgroup_units (A : Subgroup ℤ_[2]ˣ) : IsProP 2 A :=
   (isProP_iff_le_unitsPrincipal_one A).mpr (by rw [unitsPrincipal_two_one]; exact le_top)
 

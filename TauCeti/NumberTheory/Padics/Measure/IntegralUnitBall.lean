@@ -10,39 +10,47 @@ public import TauCeti.NumberTheory.Padics.Measure.MahlerDuality
 public import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 import TauCeti.NumberTheory.Padics.Measure.Dirac
 import TauCeti.Topology.Algebra.Module.AutomaticContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integral measures on `ℤ_p` and the dual unit ball
+# Integral measures on $`\mathbb{Z}_p` and the dual unit ball
 
-A `ℚ_p`-valued measure `ν` on `ℤ_p` is integral when it is the extension of coefficients of a
-`ℤ_p`-valued measure `μ`, that is, when `ν (f) = μ (f)` for every `ℤ_p`-valued test function `f`.
-This file identifies the integral measures with the closed unit ball for the operator norm, and
-describes that ball on the side of the Amice transform:
+A $`\mathbb{Q}_p`-valued measure $`\nu` on $`\mathbb{Z}_p` is integral when it is the extension of
+coefficients of a $`\mathbb{Z}_p`-valued measure $`\mu`, that is, when $`\nu (f) = \mu (f)` for
+every $`\mathbb{Z}_p`-valued test function $`f`. This file identifies the integral measures with the
+closed unit ball for the operator norm, and describes that ball on the side of the Amice transform:
 
-* extension of coefficients along a continuous `ℤ_[p]`-algebra map `j` applies `j` to the
-  coefficients of the Amice transform (`AbstractMeasure.amiceTransform_extendCoefficients`). When
-  the source ring `O` is Hausdorff and finitely generated as a `ℤ_[p]`-module, every `ℤ_[p]`-algebra
-  map `j : O →ₐ[ℤ_[p]] K` is automatically continuous, so no separate continuity hypothesis is
-  needed (`AbstractMeasure.amiceTransform_extendCoefficients_of_finite`,
-  `AbstractMeasure.amiceTransform_extendCoefficients_algebraMap`). For `ℤ_p ⊆ ℚ_p` this is the
-  compatibility of Mathlib's integral Amice equivalence `AbstractMeasure.amiceTransformEquiv` with
-  extension to `ℚ_p` (`AbstractMeasure.amiceTransform_extendCoefficients_coe_ringHom`);
-* a `ℚ_p`-valued measure has operator norm at most `1` exactly when it is the unique extension of
-  a `ℤ_p`-valued measure (`AbstractMeasure.existsUnique_integral_iff_norm_le_one`), and exactly when
-  its Amice transform has coefficients in `ℤ_p`
-  (`AbstractMeasure.norm_toCLMEquiv_le_one_iff_exists_amiceTransform_eq_map`).
+* extension of coefficients along a continuous $`\mathbb{Z}_p`-algebra map $`j` applies $`j` to the
+  coefficients of the Amice transform
+  ({forward}`AbstractMeasure.amiceTransform_extendCoefficients`). When the source ring $`O` is
+  Hausdorff and finitely generated as a $`\mathbb{Z}_p`-module, every $`\mathbb{Z}_p`-algebra map
+  $`j`, an algebra homomorphism from $`O` to $`K` over $`\mathbb{Z}_p`, is automatically continuous,
+  so no separate continuity hypothesis is needed
+  ({forward}`AbstractMeasure.amiceTransform_extendCoefficients_of_finite`,
+  {forward}`AbstractMeasure.amiceTransform_extendCoefficients_algebraMap`). For
+  $`\mathbb{Z}_p \subseteq \mathbb{Q}_p` this is the compatibility of Mathlib's integral Amice
+  equivalence {name}`AbstractMeasure.amiceTransformEquiv` with extension to $`\mathbb{Q}_p`
+  ({forward}`AbstractMeasure.amiceTransform_extendCoefficients_coe_ringHom`);
+* a $`\mathbb{Q}_p`-valued measure has operator norm at most $`1` exactly when it is the unique
+  extension of a $`\mathbb{Z}_p`-valued measure
+  ({forward}`AbstractMeasure.existsUnique_integral_iff_norm_le_one`), and exactly when its Amice
+  transform has coefficients in $`\mathbb{Z}_p`
+  ({forward}`AbstractMeasure.norm_toCLMEquiv_le_one_iff_exists_amiceTransform_eq_map`).
 
-The first characterisation is the case `j : ℤ_[p] → ℚ_[p]` of
-`AbstractMeasure.existsUnique_apply_comp_eq_iff_norm_le_one`: a measure of norm at most `1` sends
-`ℤ_p`-valued test functions, of norm at most `1`, into `ℤ_p`. The second combines it with Mahler
-duality, which computes the operator norm as the supremum of the norms of the moments.
+The first characterisation is the case $`j : \mathbb{Z}_p \to \mathbb{Q}_p` of
+{name}`AbstractMeasure.existsUnique_apply_comp_eq_iff_norm_le_one`: a measure of norm at most $`1`
+sends $`\mathbb{Z}_p`-valued test functions, of norm at most $`1`, into $`\mathbb{Z}_p`. The second
+combines it with Mahler duality, which computes the operator norm as the supremum of the norms of
+the moments.
 
 ## References
 
 * J. Rodrigues Jacinto and C. Williams,
-  [*An introduction to p-adic L-functions*](https://doi.org/10.2140/ent.2025.4.101),
-  Essential Number Theory **4** (2025), no. 1, 101–216, §3, Remark 3.28.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.3 and §II.2.
+  [_An introduction to p-adic L-functions_](https://doi.org/10.2140/ent.2025.4.101),
+  Essential Number Theory *4* (2025), no. 1, 101–216, §3, Remark 3.28.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.3 and §II.2.
 -/
 
 public section
@@ -53,8 +61,8 @@ variable {p : ℕ} [Fact p.Prime]
 
 namespace AbstractMeasure
 
-/-- Extension of coefficients along a continuous `ℤ_[p]`-algebra map `j` into the closed unit ball
-applies `j` to the coefficients of the Amice transform. -/
+/-- Extension of coefficients along a continuous $`\mathbb{Z}_p`-algebra map {lean}`j` into the
+closed unit ball applies {lean}`j` to the coefficients of the Amice transform. -/
 @[simp]
 theorem amiceTransform_extendCoefficients {O K : Type*} [CommRing O] [TopologicalSpace O]
     [IsTopologicalRing O] [Algebra ℤ_[p] O] [ContinuousSMul ℤ_[p] O] [NormedField K]
@@ -69,11 +77,13 @@ theorem amiceTransform_extendCoefficients {O K : Type*} [CommRing O] [Topologica
   ext x
   simp
 
-/-- For a finite Hausdorff topological `ℤ_p`-algebra `O` with continuous `ℤ_p`-action and a
-`ℤ_p`-algebra homomorphism `j : O →ₐ[ℤ_[p]] K` into the closed unit ball of a complete ultrametric
-`ℤ_p`-field `K` with `[ContinuousSMul ℤ_[p] K]`, extending `ν ∈ D(ℤ_[p], O)` along `j` maps its
-Amice transform by `PowerSeries.map j`; no separate `Continuous j` hypothesis is needed because
-`ℤ_p`-linearity and `[ContinuousSMul ℤ_[p] K]` make `j` automatically continuous. -/
+/-- For a finite Hausdorff topological $`\mathbb{Z}_p`-algebra {lean}`O` with continuous
+$`\mathbb{Z}_p`-action and a $`\mathbb{Z}_p`-algebra homomorphism {lean}`j : O →ₐ[ℤ_[p]] K` into the
+closed unit ball of a complete ultrametric $`\mathbb{Z}_p`-field {lean}`K` with
+{lean}`[ContinuousSMul ℤ_[p] K]`, extending $`\nu \in D(\mathbb{Z}_p, O)` along {lean}`j` maps its
+Amice transform by {lean}`PowerSeries.map (j : O →+* K)`; no separate {lean}`Continuous j`
+hypothesis is needed because $`\mathbb{Z}_p`-linearity and {lean}`[ContinuousSMul ℤ_[p] K]` make
+{lean}`j` automatically continuous. -/
 @[simp]
 theorem amiceTransform_extendCoefficients_of_finite {O K : Type*}
     [CommRing O] [TopologicalSpace O] [IsTopologicalRing O] [T2Space O]
@@ -85,10 +95,11 @@ theorem amiceTransform_extendCoefficients_of_finite {O K : Type*}
       PowerSeries.map (j : O →+* K) ν.amiceTransform :=
   amiceTransform_extendCoefficients j j.toLinearMap.continuous_of_finite_of_compactSpace hj ν
 
-/-- For a finite Hausdorff topological `ℤ_p`-algebra `O` with continuous `ℤ_p`-action in a scalar
-tower `ℤ_p → O → K` over a complete ultrametric `ℤ_p`-field `K` with `[ContinuousSMul ℤ_[p] K]`,
-extending `ν ∈ D(ℤ_[p], O)` along `algebraMap O K` into the closed unit ball maps its Amice
-transform by `PowerSeries.map (algebraMap O K)`. -/
+/-- For a finite Hausdorff topological $`\mathbb{Z}_p`-algebra {lean}`O` with continuous
+$`\mathbb{Z}_p`-action in a scalar tower $`\mathbb{Z}_p \to O \to K` over a complete ultrametric
+$`\mathbb{Z}_p`-field {lean}`K` with {lean}`[ContinuousSMul ℤ_[p] K]`, extending
+$`\nu \in D(\mathbb{Z}_p, O)` along {lean}`algebraMap O K` into the closed unit ball maps its Amice
+transform by {lean}`PowerSeries.map (algebraMap O K)`. -/
 @[simp]
 theorem amiceTransform_extendCoefficients_algebraMap {O K : Type*}
     [CommRing O] [TopologicalSpace O] [IsTopologicalRing O] [T2Space O]
@@ -100,8 +111,8 @@ theorem amiceTransform_extendCoefficients_algebraMap {O K : Type*}
       PowerSeries.map (algebraMap O K) ν.amiceTransform :=
   amiceTransform_extendCoefficients_of_finite (IsScalarTower.toAlgHom ℤ_[p] O K) hj ν
 
-/-- Extension of coefficients from `ℤ_p` to `ℚ_p` applies the inclusion to the coefficients of the
-Amice transform. -/
+/-- Extension of coefficients from $`\mathbb{Z}_p` to $`\mathbb{Q}_p` applies the inclusion to the
+coefficients of the Amice transform. -/
 @[simp]
 theorem amiceTransform_extendCoefficients_coe_ringHom (μ : D(ℤ_[p], ℤ_[p])) :
     (extendCoefficients PadicInt.Coe.ringHom PadicInt.norm_coe_ringHom_le_one μ).amiceTransform =
@@ -113,9 +124,9 @@ theorem amiceTransform_extendCoefficients_coe_ringHom (μ : D(ℤ_[p], ℤ_[p]))
     amiceTransform_extendCoefficients (Algebra.ofId ℤ_[p] ℚ_[p]) hjc
       (by simpa using PadicInt.norm_le_one) μ
 
-/-- **The integral dual unit ball.** A `ℚ_p`-valued measure on `ℤ_p` has operator norm at most `1`
-exactly when there is a unique `ℤ_p`-valued measure `μ` with `ν (f) = μ (f)` for every
-`ℤ_p`-valued test function `f`. -/
+/-- *The integral dual unit ball.* A $`\mathbb{Q}_p`-valued measure on $`\mathbb{Z}_p` has operator
+norm at most $`1` exactly when there is a unique $`\mathbb{Z}_p`-valued measure $`\mu` with
+$`\nu (f) = \mu (f)` for every $`\mathbb{Z}_p`-valued test function $`f`. -/
 theorem existsUnique_integral_iff_norm_le_one (ν : D(ℤ_[p], ℚ_[p])) :
     (∃! μ : D(ℤ_[p], ℤ_[p]), ∀ f : C(ℤ_[p], ℤ_[p]),
       ν ((⟨fun x : ℤ_[p] ↦ (x : ℚ_[p]), continuous_subtypeVal⟩ : C(ℤ_[p], ℚ_[p])).comp f) =
@@ -124,8 +135,8 @@ theorem existsUnique_integral_iff_norm_le_one (ν : D(ℤ_[p], ℚ_[p])) :
   existsUnique_apply_comp_eq_iff_norm_le_one PadicInt.norm_coe_ringHom_le_one
     PadicInt.isEmbedding_coe_ringHom TauCeti.range_padicInt_coe_ringHom.superset ν
 
-/-- A `ℚ_p`-valued measure on `ℤ_p` has operator norm at most `1` exactly when its Amice transform
-has coefficients in `ℤ_p`. -/
+/-- A $`\mathbb{Q}_p`-valued measure on $`\mathbb{Z}_p` has operator norm at most $`1` exactly when
+its Amice transform has coefficients in $`\mathbb{Z}_p`. -/
 theorem norm_toCLMEquiv_le_one_iff_exists_amiceTransform_eq_map (ν : D(ℤ_[p], ℚ_[p])) :
     ‖toCLMEquiv ν‖ ≤ 1 ↔
       ∃ F : ℤ_[p]⟦X⟧, ν.amiceTransform = PowerSeries.map PadicInt.Coe.ringHom F := by
@@ -138,7 +149,7 @@ theorem norm_toCLMEquiv_le_one_iff_exists_amiceTransform_eq_map (ν : D(ℤ_[p],
     simpa using (F.coeff n).norm_le_one
 
 /-! The checks of the integral dual unit ball: the zero measure and the Dirac measures are integral,
-while `p⁻¹ δ₀` is not. -/
+while $`p^{-1} \delta_0` is not. -/
 
 example : ‖toCLMEquiv (0 : D(ℤ_[p], ℚ_[p]))‖ ≤ 1 := by
   simp

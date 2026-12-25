@@ -16,36 +16,42 @@ import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RatCast
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Matrices over the `p`-adic integers and the `p`-adic numbers
+# Matrices over the $`p`-adic integers and the $`p`-adic numbers
 
-A matrix over `𝔽_p` with nonzero determinant, lifted entrywise to `ℤ_p`, has a unit determinant,
-because its reduction modulo `p` has nonzero determinant. A matrix over `ℚ_p` becomes integral
-after multiplication by a suitable power of `p`, and a rational matrix with `p`-power denominators
-whose entries are `p`-adic integers has integer entries. A matrix over `ℤ_p` reduces to `0` modulo
-`p` exactly when it is `p` times a matrix over `ℤ_p`.
+A matrix over $`\mathbb{F}_p` with nonzero determinant, lifted entrywise to $`\mathbb{Z}_p`, has a
+unit determinant, because its reduction modulo $`p` has nonzero determinant. A matrix over
+$`\mathbb{Q}_p` becomes integral after multiplication by a suitable power of $`p`, and a rational
+matrix with $`p`-power denominators whose entries are $`p`-adic integers has integer entries. A
+matrix over $`\mathbb{Z}_p` reduces to $`0` modulo $`p` exactly when it is $`p` times a matrix over
+$`\mathbb{Z}_p`.
 
-Expanding `det (1 + m X) = 1 + m tr X + m² (⋯)` to first order shows that `X` has trace zero modulo
-`p` whenever `1 + m X` has determinant `1` for a nonzero multiple `m` of `p`. Matrices congruent to
-`g` modulo ever higher powers of `p` converge to `g`, since `‖p‖ < 1`.
+Expanding $`\det (1 + m X) = 1 + m \operatorname{tr} X + m^2 (\cdots)` to first order shows that
+$`X` has trace zero modulo $`p` whenever $`1 + m X` has determinant $`1` for a nonzero multiple $`m`
+of $`p`. Matrices congruent to $`g` modulo ever higher powers of $`p` converge to $`g`, since
+$`\|p\| < 1`.
 
 ## Main results
 
-* `Matrix.isUnit_det_transpose_map_cast`: the transpose of the entrywise lift to `ℤ_p` of a matrix
-  over `𝔽_p` with nonzero determinant has a unit determinant.
-* `Matrix.exists_map_padicInt_eq_pow_smul`: some `p ^ k M` of a matrix `M` over `ℚ_p` has entries
-  in `ℤ_p`.
-* `Matrix.exists_map_intCast_eq_of_pow_smul_eq`: a rational matrix `M` such that `p ^ k M` has
-  integer entries, and whose entries are `p`-adic integers, has integer entries.
-* `Matrix.map_toZMod_nsmul_eq_zero`, `Matrix.exists_eq_nsmul_of_map_toZMod_eq_zero`: a matrix over
-  `ℤ_p` reduces to `0` modulo `p` exactly when it is `p` times a matrix over `ℤ_p`.
-* `Matrix.map_toZMod_add_nsmul`: adding `m • W` with `p ∣ m` does not change the reduction modulo
-  `p`.
-* `Matrix.trace_map_toZMod_eq_zero_of_det_one_add_nsmul`: if `p ∣ m`, `m ≠ 0` and
-  `det (1 + m • X) = 1`, then `X` has trace zero modulo `p`.
-* `Matrix.tendsto_of_eq_add_pow_nsmul`: if `g = h k + p ^ (k + 1) • Z k` for every `k`, then
-  `h k → g`.
+* {forward}`Matrix.isUnit_det_transpose_map_cast`: the transpose of the entrywise lift to
+  $`\mathbb{Z}_p` of a matrix over $`\mathbb{F}_p` with nonzero determinant has a unit determinant.
+* {forward}`Matrix.exists_map_padicInt_eq_pow_smul`: some $`p^k M` of a matrix $`M` over
+  $`\mathbb{Q}_p` has entries in $`\mathbb{Z}_p`.
+* {forward}`Matrix.exists_map_intCast_eq_of_pow_smul_eq`: a rational matrix $`M` such that $`p^k M`
+  has integer entries, and whose entries are $`p`-adic integers, has integer entries.
+* {forward}`Matrix.map_toZMod_nsmul_eq_zero`,
+  {forward}`Matrix.exists_eq_nsmul_of_map_toZMod_eq_zero`: a matrix over $`\mathbb{Z}_p` reduces to
+  $`0` modulo $`p` exactly when it is $`p` times a matrix over $`\mathbb{Z}_p`.
+* {forward}`Matrix.map_toZMod_add_nsmul`: adding $`m \cdot W` with $`p \mid m` does not change the
+  reduction modulo $`p`.
+* {forward}`Matrix.trace_map_toZMod_eq_zero_of_det_one_add_nsmul`: if $`p \mid m`, $`m \ne 0` and
+  $`\det (1 + m \cdot X) = 1`, then $`X` has trace zero modulo $`p`.
+* {forward}`Matrix.tendsto_of_eq_add_pow_nsmul`: if $`g = h k + p^{k + 1} \cdot Z k` for every $`k`,
+  then $`h k \to g`.
 -/
 
 public section
@@ -54,9 +60,9 @@ variable {p : ℕ} [Fact p.Prime]
 
 namespace Matrix
 
-/-- **The lifted degree-one matrix of a nondegenerate form has unit determinant.** The matrix
-over `𝔽_p` with nonzero determinant, lifted entrywise to `ℤ_p` and transposed, has a unit
-determinant, since its reduction modulo `p` has nonzero determinant. -/
+/-- *The lifted degree-one matrix of a nondegenerate form has unit determinant.* The matrix over
+$`\mathbb{F}_p` with nonzero determinant, lifted entrywise to $`\mathbb{Z}_p` and transposed, has a
+unit determinant, since its reduction modulo {lean}`p` has nonzero determinant. -/
 theorem isUnit_det_transpose_map_cast {ι : Type*} [Fintype ι] [DecidableEq ι]
     (B : Matrix ι ι (ZMod p)) (hB : B.det ≠ 0) :
     IsUnit (B.map (ZMod.cast : ZMod p → ℤ_[p]))ᵀ.det := by
@@ -67,16 +73,17 @@ theorem isUnit_det_transpose_map_cast {ι : Type*} [Fintype ι] [DecidableEq ι]
     h1, Matrix.det_transpose]
   exact hB
 
-/-- **Clearing denominators in a `p`-adic matrix**: some `p ^ k M` is the entrywise image of a
-matrix over `ℤ_[p]`. -/
+/-- *Clearing denominators in a {lean}`p`-adic matrix*: some $`p^k M` is the entrywise image of a
+matrix over $`\mathbb{Z}_p`. -/
 theorem exists_map_padicInt_eq_pow_smul {m n : Type*} [Finite m] [Finite n]
     (M : Matrix m n ℚ_[p]) :
     ∃ (k : ℕ) (A : Matrix m n ℤ_[p]), A.map ((↑) : ℤ_[p] → ℚ_[p]) = (p : ℚ_[p]) ^ k • M := by
   obtain ⟨k, hk⟩ := Padic.exists_forall_norm_pow_mul_le_one fun ij : m × n ↦ M ij.1 ij.2
   exact ⟨k, of fun i j ↦ ⟨_, hk (i, j)⟩, by ext; rfl⟩
 
-/-- **Integrality of a rational matrix with `p`-power denominators**: if `p ^ k M` has integer
-entries and every entry of `M` is a `p`-adic integer, then `M` has integer entries. -/
+/-- *Integrality of a rational matrix with {lean}`p`-power denominators*: if $`p^k M` has integer
+entries and every entry of {lean}`M` is a {lean}`p`-adic integer, then {lean}`M` has integer
+entries. -/
 theorem exists_map_intCast_eq_of_pow_smul_eq {m n : Type*} {M : Matrix m n ℚ} {k : ℕ}
     {A : Matrix m n ℤ} (hA : A.map ((↑) : ℤ → ℚ) = (p : ℚ) ^ k • M)
     (hM : ∀ i j, ‖(M i j : ℚ_[p])‖ ≤ 1) :
@@ -86,13 +93,15 @@ theorem exists_map_intCast_eq_of_pow_smul_eq {m n : Type*} {M : Matrix m n ℚ} 
     simpa using (congrFun (congrFun hA i) j).symm
   exact (Rat.den_eq_one_iff _).mp (Padic.den_eq_one_of_pow_mul_eq_of_norm_rat_le_one hn (hM i j))
 
-/-- A multiple `m • X` of a matrix over `ℤ_p` with `p ∣ m` reduces to `0` modulo `p`. -/
+/-- A multiple $`m \cdot X` of a matrix over $`\mathbb{Z}_p` with $`p \mid m` reduces to $`0` modulo
+{lean}`p`. -/
 theorem map_toZMod_nsmul_eq_zero {m n : Type*} {k : ℕ} (hk : p ∣ k) (X : Matrix m n ℤ_[p]) :
     (k • X).map PadicInt.toZMod = 0 := by
   ext i j
   simp [(ZMod.natCast_eq_zero_iff k p).2 hk]
 
-/-- A matrix over `ℤ_p` that reduces to `0` modulo `p` is `p` times a matrix over `ℤ_p`. -/
+/-- A matrix over $`\mathbb{Z}_p` that reduces to $`0` modulo {lean}`p` is {lean}`p` times a matrix
+over $`\mathbb{Z}_p`. -/
 theorem exists_eq_nsmul_of_map_toZMod_eq_zero {m n : Type*} {X : Matrix m n ℤ_[p]}
     (hX : X.map PadicInt.toZMod = 0) : ∃ Y : Matrix m n ℤ_[p], X = p • Y := by
   have h : ∀ i j, (p : ℤ_[p]) ∣ X i j := fun i j ↦
@@ -100,13 +109,15 @@ theorem exists_eq_nsmul_of_map_toZMod_eq_zero {m n : Type*} {X : Matrix m n ℤ_
   choose Y hY using h
   exact ⟨of Y, by ext i j; simp [hY i j, nsmul_eq_mul]⟩
 
-/-- Adding `k • W` with `p ∣ k` to a matrix over `ℤ_p` does not change its reduction modulo `p`. -/
+/-- Adding $`k \cdot W` with $`p \mid k` to a matrix over $`\mathbb{Z}_p` does not change its
+reduction modulo {lean}`p`. -/
 theorem map_toZMod_add_nsmul {m n : Type*} {k : ℕ} (hk : p ∣ k) (X W : Matrix m n ℤ_[p]) :
     (X + k • W).map PadicInt.toZMod = X.map PadicInt.toZMod := by
   rw [Matrix.map_add _ (map_add _), map_toZMod_nsmul_eq_zero hk, add_zero]
 
-/-- If `1 + m • X` has determinant `1` for a nonzero multiple `m` of `p`, the reduction of `X`
-modulo `p` has trace zero: `det (1 + m • X) = 1 + m tr X + m² e` gives `tr X = -m e`. -/
+/-- If $`1 + m \cdot X` has determinant $`1` for a nonzero multiple {lean}`m` of {lean}`p`, the
+reduction of {lean}`X` modulo {lean}`p` has trace zero: $`\det (1 + m \cdot X) = 1 + m tr X + m^2 e`
+gives $`\operatorname{tr} X = -m e`. -/
 theorem trace_map_toZMod_eq_zero_of_det_one_add_nsmul {n : Type*} [Fintype n] [DecidableEq n]
     {m : ℕ} (hm : p ∣ m) (hm0 : m ≠ 0) {X : Matrix n n ℤ_[p]} (hX : (1 + m • X).det = 1) :
     (X.map PadicInt.toZMod).trace = 0 := by
@@ -119,7 +130,8 @@ theorem trace_map_toZMod_eq_zero_of_det_one_add_nsmul {n : Type*} [Fintype n] [D
   simp [(ZMod.natCast_eq_zero_iff m p).2 hm]
 
 open Filter Topology in
-/-- Matrices `h k` over `ℤ_p` congruent to `g` modulo `p ^ (k + 1)` converge to `g`. -/
+/-- Matrices $`h(k)` over $`\mathbb{Z}_p` congruent to {lean}`g` modulo $`p^{k + 1}` converge to
+{lean}`g`. -/
 theorem tendsto_of_eq_add_pow_nsmul {m n : Type*} {g : Matrix m n ℤ_[p]}
     {h Z : ℕ → Matrix m n ℤ_[p]} (hZ : ∀ k, g = h k + p ^ (k + 1) • Z k) :
     Tendsto h atTop (𝓝 g) := by

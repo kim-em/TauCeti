@@ -7,36 +7,50 @@ module
 
 public import Mathlib.Algebra.Colimit.Module
 public import TauCeti.NumberTheory.Padics.Distribution.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebraic direct limit of analytic stages
 
-`TauCeti.LocallyAnalytic p S E` is Mathlib's native `Module.DirectLimit` of the analytic
-coefficient stages along `AnalyticStage.transitionLE S`. Its canonical maps `ofStage S h`
-identify a vector with each of its re-expansions. Every element has a stage representative
-(`exists_ofStage`, from Mathlib's `Module.DirectLimit.exists_of`), and by re-expansion one of
-level at least any prescribed `n` (`exists_ofStage_ge`). Compatible linear maps extend
-uniquely by `Module.DirectLimit.lift` and `Module.DirectLimit.hom_ext`; `lift_ofStage` reads the
-extension on the named stage maps.
-The equation `ofStage_def` connects the named stage maps with this native API without
-unfolding their bodies.
+{forward}`TauCeti.LocallyAnalytic` $`p` $`S` $`E` is Mathlib's native {name}`Module.DirectLimit` of
+the analytic coefficient stages along {name}`TauCeti.AnalyticStage.transitionLE` $`S`. Its canonical
+maps {forward}`TauCeti.LocallyAnalytic.ofStage` $`S` $`h` identify a vector with each of its
+re-expansions. Every element has a stage representative
+({forward (full := TauCeti.LocallyAnalytic.exists_ofStage)}`exists_ofStage`, from Mathlib's
+{name}`Module.DirectLimit.exists_of`), and by re-expansion one of level at least any prescribed $`n`
+({forward (full := TauCeti.LocallyAnalytic.exists_ofStage_ge)}`exists_ofStage_ge`). Compatible
+linear maps extend uniquely by {name}`Module.DirectLimit.lift` and
+{name}`Module.DirectLimit.hom_ext`;
+{forward (full := TauCeti.LocallyAnalytic.lift_ofStage)}`lift_ofStage` reads the extension on the
+named stage maps. The equation {forward (full := TauCeti.LocallyAnalytic.ofStage_def)}`ofStage_def`
+connects the named stage maps with this native API without unfolding their bodies.
 
-When multiplication by `p` on `E` is injective, `ofStage_injective` makes each stage a
-submodule of this direct limit. The carrier and universal property also make sense for
-torsion coefficients, where distinct vectors can become equal after re-expansion.
+When multiplication by $`p` on $`E` is injective,
+{forward (full := TauCeti.LocallyAnalytic.ofStage_injective)}`ofStage_injective` makes each stage a
+submodule of this direct limit. The carrier and universal property also make sense for torsion
+coefficients, where distinct vectors can become equal after re-expansion.
 
-Evaluation descends to a linear map into continuous functions, with range equal to the
-union of the stage evaluation images. For p-regular coefficients, `eval_injective` makes this
-a linear identification with that union. The equivalence is the native
-`LinearEquiv.ofInjective (eval S) (eval_injective S hpE)`, whose target is the range submodule
-described by `range_eval_eq_iSup`. Its stage formulas are `ofInjective_eval_ofStage` and
-`ofInjective_eval_symm_apply`. No topology is put on the algebraic direct limit here.
+Evaluation descends to a linear map into continuous functions, with range equal to the union of the
+stage evaluation images. For p-regular coefficients,
+{forward (full := TauCeti.LocallyAnalytic.eval_injective)}`eval_injective` makes this a linear
+identification with that union. The equivalence is the native {name}`LinearEquiv.ofInjective`
+applied to {forward}`TauCeti.LocallyAnalytic.eval` $`S` and to
+{forward}`TauCeti.LocallyAnalytic.eval_injective` $`S` with the hypothesis hpE, whose target is the
+range submodule described by
+{forward (full := TauCeti.LocallyAnalytic.range_eval_eq_iSup)}`range_eval_eq_iSup`. Its stage
+formulas are
+{forward (full := TauCeti.LocallyAnalytic.ofInjective_eval_ofStage)}`ofInjective_eval_ofStage` and
+{forward (full := TauCeti.LocallyAnalytic.ofInjective_eval_symm_apply)}`ofInjective_eval_symm_apply`.
+No topology is put on the algebraic direct limit here.
 
-The evaluated functions are dense in `C(ℤ_p, E)` (`denseRange_eval`): by uniform continuity, a
-continuous function is uniformly close to the function equal to its value at `a` on each disc
-`a + pʰℤ_p` of a small enough radius, and that step function is the evaluation of a coefficient
-vector of degree zero at level `h`. Hence a continuous linear functional on `C(ℤ_p, E)` is
-determined by its values on locally analytic functions.
+The evaluated functions are dense in $`C(\mathbb{Z}_p, E)`
+({forward (full := TauCeti.LocallyAnalytic.denseRange_eval)}`denseRange_eval`): by uniform
+continuity, a continuous function is uniformly close to the function equal to its value at $`a` on
+each disc $`a + p^h\mathbb{Z}_p` of a small enough radius, and that step function is the evaluation
+of a coefficient vector of degree zero at level $`h`. Hence a continuous linear functional on
+$`C(\mathbb{Z}_p, E)` is determined by its values on locally analytic functions.
 -/
 
 public section
@@ -92,7 +106,7 @@ theorem ofStage_transitionLE {h k : ℕ} (hhk : h ≤ k) (c : AnalyticStage p h 
     ofStage S k (AnalyticStage.transitionLE S hhk c) = ofStage S h c :=
   Module.DirectLimit.of_f
 
-/-- Every locally analytic function comes from a vector of a stage of level at least `n`. -/
+/-- Every locally analytic function comes from a vector of a stage of level at least {lean}`n`. -/
 theorem exists_ofStage_ge (n : ℕ) (f : LocallyAnalytic p S E) :
     ∃ h, n ≤ h ∧ ∃ c : AnalyticStage p h E, ofStage S h c = f := by
   obtain ⟨h, c, rfl⟩ := exists_ofStage S f
@@ -125,7 +139,7 @@ theorem eval_ofStage (h : ℕ) (c : AnalyticStage p h E) :
     (fun k ↦ (AnalyticStage.eval (p := p) (h := k) (E := E) S).toLinearMap)
     (fun _ _ hhk c ↦ AnalyticStage.eval_transitionLE S hhk c) c
 
-/-- Evaluation of the algebraic direct limit is injective when multiplication by `p` on
+/-- Evaluation of the algebraic direct limit is injective when multiplication by {lean}`p` on
 the coefficient module is injective. -/
 theorem eval_injective (hpE : IsSMulRegular E (p : ℤ_[p])) :
     Function.Injective (eval (p := p) (E := E) S) :=
@@ -180,8 +194,9 @@ theorem range_eval_eq_iSup :
     range_eval (p := p) (E := E) S
 
 /-- Locally analytic functions are dense in the continuous functions. A continuous function is
-uniformly approximated by the function equal to its value at `a.val` on each disc `a + pʰℤ_p`,
-which is the evaluation of a coefficient vector of degree zero at level `h`. -/
+uniformly approximated by the function equal to its value at $`\operatorname{val}(a)` on each disc
+$`a + p^h\mathbb{Z}_p`, which is the evaluation of a coefficient vector of degree zero at level
+$`h`. -/
 theorem denseRange_eval : DenseRange (eval (p := p) (E := E) S) := by
   refine Metric.denseRange_iff.mpr fun f ε hε ↦ ?_
   obtain ⟨δ, hδ, hf⟩ := f.uniform_continuity ε hε

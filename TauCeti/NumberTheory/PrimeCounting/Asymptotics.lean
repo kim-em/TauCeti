@@ -10,34 +10,40 @@ import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.SpecialFunctions.Log.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 import TauCeti.NumberTheory.PrimeCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime counts in fixed multiplicative intervals
 
-For fixed nonnegative `a` and `b`, the difference between the prime counts up to `b * x` and
-`a * x`, normalized by `x / log x`, tends to `b - a`. The difference is taken in `ℝ`, so reversed
-endpoints are allowed. Zero and equal endpoints are included. The proof uses the qualitative
-prime number theorem at both endpoints and the stability of logarithmic asymptotics under scaling.
+For fixed nonnegative $`a` and $`b`, the difference between the prime counts up to $`b \cdot x` and
+$`a \cdot x`, normalized by $`x / \log x`, tends to $`b - a`. The difference is taken in
+$`\mathbb{R}`, so reversed endpoints are allowed. Zero and equal endpoints are included. The proof
+uses the qualitative prime number theorem at both endpoints and the stability of logarithmic
+asymptotics under scaling.
 
-In particular, the number of primes in `(x, 3 * x]` eventually lies between
-`4 + x / log x` and `3 * (x / log x)`. The finite set in this statement uses a strict real lower
-cutoff and the inclusive natural floor of the upper cutoff, so prime endpoints are counted on
-the correct side.
+In particular, the number of primes in $`(x, 3 \cdot x]` eventually lies between $`4 + x / \log x`
+and $`3 \cdot (x / \log x)`. The finite set in this statement uses a strict real lower cutoff and
+the inclusive natural floor of the upper cutoff, so prime endpoints are counted on the correct side.
 
 ## Main results
 
-* `TauCeti.isEquivalent_primeCounting_floor_const_mul`: prime counts at a nonnegative fixed scale.
-* `TauCeti.tendsto_primeCounting_mul_sub_mul_div`: the normalized difference at two fixed scales.
-* `TauCeti.eventually_card_primesLE_filter_gt_three_mul_bounds`: the two-sided interval bound.
+* {forward}`TauCeti.isEquivalent_primeCounting_floor_const_mul`: prime counts at a nonnegative fixed
+  scale.
+* {forward}`TauCeti.tendsto_primeCounting_mul_sub_mul_div`: the normalized difference at two fixed
+  scales.
+* {forward}`TauCeti.eventually_card_primesLE_filter_gt_three_mul_bounds`: the two-sided interval
+  bound.
 
 ## References and provenance
 
 * L. Bary-Soroker, D. Koukoulopoulos and G. Kozma,
-  [*Irreducibility of random polynomials: general measures*](https://arxiv.org/abs/2007.14567),
+  [_Irreducibility of random polynomials: general measures_](https://arxiv.org/abs/2007.14567),
   §3.5, proof of Theorem 2, p.25, for the two-sided interval count.
 
-The scaling argument adapts the interval-prime proof `tendsto_by_squeeze` in
-PrimeNumberTheoremAnd/Consequences.lean at commit `24e6efd3`, lines 438–471,
+The scaling argument adapts the interval-prime proof the source's auxiliary lemma on tending to a
+limit by squeezing in PrimeNumberTheoremAnd/Consequences.lean at commit 24e6efd3, lines 438–471,
 whose contributors include Matteo Cipollina. The PNT itself is supplied by Mathlib.
 -/
 
@@ -49,7 +55,7 @@ open scoped Topology
 namespace TauCeti
 
 
-/-- Prime counts at a fixed nonnegative scale are asymptotic to `c * (x / log x)`. -/
+/-- Prime counts at a fixed nonnegative scale are asymptotic to $`c \cdot (x / \log x)`. -/
 theorem isEquivalent_primeCounting_floor_const_mul {c : ℝ} (hc : 0 ≤ c) :
     (fun x : ℝ ↦ (primeCounting ⌊c * x⌋₊ : ℝ)) ~[atTop]
       (fun x : ℝ ↦ c * (x / Real.log x)) := by
@@ -73,8 +79,9 @@ theorem isEquivalent_primeCounting_floor_const_mul {c : ℝ} (hc : 0 ≤ c) :
   exact (Nat.isEquivalent_primeCounting.comp_tendsto
     (tendsto_id.const_mul_atTop hc)).trans hscale
 
-/-- The difference of prime counts at two nonnegative fixed scales, normalized by `x / log x`,
-tends to the difference of the scales. Subtraction is in `ℝ`; the scales need not be ordered. -/
+/-- The difference of prime counts at two nonnegative fixed scales, normalized by $`x / \log x`,
+tends to the difference of the scales. Subtraction is in $`\mathbb{R}`; the scales need not be
+ordered. -/
 theorem tendsto_primeCounting_mul_sub_mul_div {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     Tendsto (fun x : ℝ ↦ ((primeCounting ⌊b * x⌋₊ : ℝ) - primeCounting ⌊a * x⌋₊) /
       (x / Real.log x)) atTop (𝓝 (b - a)) := by
@@ -86,8 +93,8 @@ theorem tendsto_primeCounting_mul_sub_mul_div {a b : ℝ} (ha : 0 ≤ a) (hb : 0
         (isBigO_const_mul_self c _ _))
   exact ((hratio b hb).sub (hratio a ha)).congr fun x ↦ (sub_div _ _ _).symm
 
-/-- Eventually, the number of primes in `(x, 3 * x]` is between `4 + x / log x` and
-`3 * (x / log x)`. The lower endpoint is strict and the upper endpoint is inclusive. -/
+/-- Eventually, the number of primes in $`(x, 3 \cdot x]` is between $`4 + x / \log x` and
+$`3 \cdot (x / \log x)`. The lower endpoint is strict and the upper endpoint is inclusive. -/
 theorem eventually_card_primesLE_filter_gt_three_mul_bounds :
     ∀ᶠ x : ℝ in atTop,
       4 + x / Real.log x ≤ (((Nat.primesLE ⌊3 * x⌋₊).filter (fun p : ℕ ↦ x < (p : ℝ))).card : ℝ) ∧

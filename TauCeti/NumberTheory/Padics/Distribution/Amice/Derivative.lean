@@ -6,37 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.Padics.Distribution.Amice.Mul.Coord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Amice transform of the transpose derivative
 
-The transpose derivative `(d μ)(f) = μ(f')` of a locally analytic distribution
-(`TauCeti.LocallyAnalyticDistribution.derivative`) acts on Amice transforms, over a complete
-field `K` of characteristic zero, as multiplication by `log (1 + T)`
-(`amiceTransform_derivative`):
+The transpose derivative $`(d \mu)(f) = \mu(f')` of a locally analytic distribution
+({name}`TauCeti.LocallyAnalyticDistribution.derivative`) acts on Amice transforms, over a complete
+field $`K` of characteristic zero, as multiplication by $`\log (1 + T)`
+({forward (full := TauCeti.LocallyAnalyticDistribution.amiceTransform_derivative)}`amiceTransform_derivative`):
 
-`A_{d μ} = log (1 + T) · A_μ`.
+$`A_{d \mu} = \log (1 + T) \cdot A_{\mu}`.
 
-Two standalone facts enter: the derivative kills the constants, which are the Mahler terms of
-degree `0` (`LocallyAnalytic.derivative_mahlerTerm_zero`), and the transpose derivative and
-multiplication by the coordinate satisfy the commutator relation `x (d μ) = μ + d (x μ)`
-(`LocallyAnalyticDistribution.mulCoord_derivative`).
+Two standalone facts enter: the derivative kills the constants, which are the Mahler terms of degree
+$`0`
+({forward (full := TauCeti.LocallyAnalytic.derivative_mahlerTerm_zero)}`LocallyAnalytic.derivative_mahlerTerm_zero`),
+and the transpose derivative and multiplication by the coordinate satisfy the commutator relation
+$`x(d(\mu)) = \mu + d(x(\mu))`
+({name (full := TauCeti.LocallyAnalyticDistribution.mulCoord_derivative)}`LocallyAnalyticDistribution.mulCoord_derivative`).
 
-As `log (1 + T)` is not a zero divisor, the transpose derivative is injective. Its interaction with
-convolution is in `TauCeti.NumberTheory.Padics.Distribution.Amice.Derivative.Convolution`.
+As $`\log (1 + T)` is not a zero divisor, the transpose derivative is injective. Its interaction
+with convolution is in
+{module -checked}`TauCeti.NumberTheory.Padics.Distribution.Amice.Derivative.Convolution`.
 
 ## Main results
 
-* `TauCeti.LocallyAnalytic.derivative_mahlerTerm_zero`: the derivative of a constant is zero.
-* `TauCeti.LocallyAnalyticDistribution.amiceTransform_derivative`: `A_{d μ} = log (1 + T) · A_μ`.
-* `TauCeti.LocallyAnalyticDistribution.amiceTransform_iterate_derivative`:
-  `A_{dᵏ μ} = log (1 + T)ᵏ · A_μ`.
-* `TauCeti.LocallyAnalyticDistribution.derivative_injective`: the transpose derivative is
+* {forward}`TauCeti.LocallyAnalytic.derivative_mahlerTerm_zero`: the derivative of a constant is
+  zero.
+* {forward}`TauCeti.LocallyAnalyticDistribution.amiceTransform_derivative`:
+  $`A_{d \mu} = \log (1 + T) \cdot A_{\mu}`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.amiceTransform_iterate_derivative`:
+  $`A_{d^k \mu} = \log (1 + T)^k \cdot A_{\mu}`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.derivative_injective`: the transpose derivative is
   injective.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §II.4.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §II.4.
 -/
 
 public section
@@ -54,7 +62,8 @@ variable {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul �
   (𝕜 : Type*) [Field 𝕜] [NeZero (p : 𝕜)] [Module 𝕜 E] [ContinuousConstSMul 𝕜 E]
   [SMulCommClass ℤ_[p] 𝕜 E]
 
-/-- **The derivative of a constant is zero**: `mahlerTerm p 𝕜 e 0` is the constant function `e`. -/
+/-- *The derivative of a constant is zero*: {lean}`mahlerTerm p 𝕜 e 0` is the constant function
+{lean}`e`. -/
 @[simp]
 theorem derivative_mahlerTerm_zero (e : E) : derivative 𝕜 (mahlerTerm p 𝕜 e 0) = 0 := by
   rw [mahlerTerm_def]
@@ -70,8 +79,8 @@ open AnalyticStage LocallyAnalytic
 variable {K : Type*} [NontriviallyNormedField K] [Algebra ℤ_[p] K]
   [IsBoundedSMul ℤ_[p] K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K]
 
-/-- **The Amice transform of the transpose derivative.** With the convention `(d μ)(f) = μ(f')`,
-the Amice transform of `d μ` is `log (1 + T)` times the Amice transform of `μ`. -/
+/-- *The Amice transform of the transpose derivative.* With the convention $`(d \mu)(f) = \mu(f')`,
+the Amice transform of $`d \mu` is $`\log (1 + T)` times the Amice transform of {lean}`μ`. -/
 @[simp]
 theorem amiceTransform_derivative (μ : LocallyAnalyticDistribution p K) :
     amiceTransform (derivative μ) = PowerSeries.log K * amiceTransform μ := by
@@ -105,14 +114,14 @@ theorem amiceTransform_derivative (μ : LocallyAnalyticDistribution p K) :
     refine mul_left_cancel₀ (Nat.cast_add_one_ne_zero n : ((n : K) + 1) ≠ 0) ?_
     linear_combination hn
 
-/-- Iterating, the transpose derivative `dᵏ` acts on the Amice transform as multiplication by
-`log (1 + T) ^ k`. -/
+/-- Iterating, the transpose derivative $`d^k` acts on the Amice transform as multiplication by
+$`\log (1 + T)^k`. -/
 theorem amiceTransform_iterate_derivative (μ : LocallyAnalyticDistribution p K) (k : ℕ) :
     amiceTransform (derivative^[k] μ) = PowerSeries.log K ^ k * amiceTransform μ := by
   rw [Function.Semiconj.iterate_right (f := amiceTransform) (gb := (PowerSeries.log K * ·))
     amiceTransform_derivative k μ, mul_left_iterate_apply]
 
-/-- The transpose derivative is injective: `log (1 + T)` is not a zero divisor of `K⟦T⟧`. -/
+/-- The transpose derivative is injective: $`\log (1 + T)` is not a zero divisor of $`K[[T]]`. -/
 theorem derivative_injective :
     Function.Injective (derivative (p := p) (K := K)) := by
   have hL : PowerSeries.log K ≠ 0 := fun hL ↦ by

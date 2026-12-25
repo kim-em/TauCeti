@@ -7,30 +7,41 @@ module
 
 public import TauCeti.NumberTheory.Padics.AlgebraicClosure.RootsOfUnity
 public import TauCeti.NumberTheory.Padics.CupOrthogonality.TameType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tame types from roots of unity in `PadicAlgCl p`
+# Tame types from roots of unity in {name}`PadicAlgCl` $`p`
 
-When `PadicAlgCl p` is a compatible `O`-algebra (`IsScalarTower ℤ_[p] O (PadicAlgCl p)`), any
-predicate `K` on `O[X]` that holds whenever a polynomial vanishes on a finite set `S` of at most
-`N` roots of unity of orders `p ^ a - 1` (`1 ≤ a ≤ r`) is a tame type for `(p, r, N * r)`
-(`TauCeti.Padics.CupOrthogonality.isTameType_of_roots`).
+When {name}`PadicAlgCl` $`p` is a compatible $`O`-algebra ({name}`IsScalarTower` for
+$`\mathbb{Z}_p`, $`O` and {name}`PadicAlgCl` $`p`), any predicate $`K` on $`O[X]` that holds
+whenever a polynomial vanishes on a finite set $`S` of at most $`N` roots of unity of orders
+$`p^a - 1` ($`1 \le a \le r`) is a tame type for $`(p, r, N \cdot r)`
+({forward}`TauCeti.Padics.CupOrthogonality.isTameType_of_roots`).
 
-For the definitions `lcmPowSubOne` and `IsTameType` and their basic API without importing
-`PadicAlgCl`, see `TauCeti/NumberTheory/Padics/CupOrthogonality/TameType.lean`.
+For the definitions {forward_lean (ns := TauCeti.Padics.CupOrthogonality)}`lcmPowSubOne` and
+{forward_lean (ns := TauCeti.Padics.CupOrthogonality)}`IsTameType` and their basic API without
+importing {name}`PadicAlgCl`, see {module}`TauCeti.NumberTheory.Padics.CupOrthogonality.TameType`.
 
 ## Main results
 
-* `TauCeti.Padics.CupOrthogonality.isTameType_of_roots`: any polynomial predicate holding on all
-  polynomials vanishing on a finite set `S` (`S.card ≤ N`) of `(p ^ a - 1)`-th roots of unity
-  (`1 ≤ a ≤ r`) in `PadicAlgCl p` is a tame type for `(p, r, N * r)`.
+* {forward}`TauCeti.Padics.CupOrthogonality.isTameType_of_roots`: any polynomial predicate holding
+  on all polynomials vanishing on a finite set $`S` ($`|S| \le N`) of $`(p^a - 1)`-th roots of unity
+  ($`1 \le a \le r`) in {name}`PadicAlgCl` $`p` is a tame type for $`(p, r, N \cdot r)`.
 
 ## Provenance
 
-`isTameType_of_roots` is adapted from `New.Selmer.isTameType_of_roots` in
-`grh/src/New/Congruences/LocalLoss/LocalLattices.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-proved directly via `minpoly ℤ_[p] ζ` and `IsIntegrallyClosed` without auxiliary Witt vectors.
+{forward (full := TauCeti.Padics.CupOrthogonality.isTameType_of_roots)}`isTameType_of_roots` is
+adapted from the source's theorem of the same name in
+[grh/src/New/Congruences/LocalLoss/LocalLattices.lean][LocalLattices] of
+[grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC), proved directly via
+$`\operatorname{minpoly}(\mathbb{Z}_p, \zeta)` and {name}`IsIntegrallyClosed`
+without auxiliary Witt vectors.
+
+[LocalLattices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/LocalLoss/LocalLattices.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -41,11 +52,12 @@ open scoped Polynomial
 
 namespace TauCeti.Padics.CupOrthogonality
 
-/-- **Tame types from roots of unity.** Let `O` be a commutative `ℤ_[p]`-algebra such that
-`PadicAlgCl p` is an `O`-algebra compatible with `ℤ_[p]` (`IsScalarTower ℤ_[p] O (PadicAlgCl p)`),
-and let `S` be a finite set of at most `N` elements of `PadicAlgCl p`, each satisfying
-`y ^ (p ^ a - 1) = 1` for some `1 ≤ a ≤ r`. Any predicate `K` on `O[X]` that holds for every
-polynomial vanishing on `S` is a tame type for `(p, r, N * r)`. -/
+/-- *Tame types from roots of unity.* Let {lean}`O` be a commutative $`\mathbb{Z}_p`-algebra such
+that {lean}`PadicAlgCl p` is an {lean}`O`-algebra compatible with $`\mathbb{Z}_p`
+({lean}`IsScalarTower ℤ_[p] O (PadicAlgCl p)`), and let {lean}`S` be a finite set of at most
+{lean}`N` elements of {lean}`PadicAlgCl p`, each satisfying $`y^{p^a - 1} = 1` for some
+$`1 \le a \le r`. Any predicate {lean}`K` on $`O[X]` that holds for every polynomial vanishing on
+{lean}`S` is a tame type for $`(p, r, N \cdot r)`. -/
 theorem isTameType_of_roots {p : ℕ} [Fact p.Prime] {O : Type*} [CommRing O] [Algebra ℤ_[p] O]
     [Algebra O (PadicAlgCl p)] [IsScalarTower ℤ_[p] O (PadicAlgCl p)]
     {r N : ℕ} (S : Finset (PadicAlgCl p)) (hcard : S.card ≤ N)

@@ -9,18 +9,21 @@ public import Mathlib.NumberTheory.Padics.Hensel
 import Mathlib.Algebra.Polynomial.Taylor
 import TauCeti.Algebra.Polynomial.AlgebraMap
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact distances in Hensel's lemma
 
-For a polynomial evaluated on the p-adic integers, `Polynomial.norm_aeval_sub_eq_of_lt` gives
-the exact change in its value when the step is smaller than the norm of the derivative.
-Using Mathlib's `hensels_lemma`, `Polynomial.hensels_lemma_with_dist` then recovers the distance
-to the unique root from the residual at any point in the Hensel disc. At an integer point `a` of
-an integer polynomial `F`, the Hensel hypothesis `‖F(a)‖ < ‖F′(a)‖²` is a finite check on the two
-integers `F(a)` and `F′(a)` (`Polynomial.norm_aeval_intCast_lt_sq_iff`).
+For a polynomial evaluated on the p-adic integers, {forward}`Polynomial.norm_aeval_sub_eq_of_lt`
+gives the exact change in its value when the step is smaller than the norm of the derivative. Using
+Mathlib's {name}`hensels_lemma`, {forward}`Polynomial.hensels_lemma_with_dist` then recovers the
+distance to the unique root from the residual at any point in the Hensel disc. At an integer point
+$`a` of an integer polynomial $`F`, the Hensel hypothesis $`\|F(a)\| < \|F'(a)\|^2` is a finite
+check on the two integers $`F(a)` and $`F'(a)` ({forward}`Polynomial.norm_aeval_intCast_lt_sq_iff`).
 
-See B. M. M. de Weger, *Algorithms for Diophantine Equations* (1989), §2.5.
+See B. M. M. de Weger, _Algorithms for Diophantine Equations_ (1989), §2.5.
 -/
 
 public section
@@ -30,8 +33,8 @@ namespace Polynomial
 
 variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommSemiring R] [Algebra R ℤ_[p]]
 
-/-- For a step of norm strictly less than the derivative norm at `a`, the change in the value of
-`F` has norm exactly the derivative norm times the step size. -/
+/-- For a step of norm strictly less than the derivative norm at {lean}`a`, the change in the value
+of {lean}`F` has norm exactly the derivative norm times the step size. -/
 theorem norm_aeval_sub_eq_of_lt (F : R[X]) {a b : ℤ_[p]}
     (h : ‖b - a‖ < ‖F.derivative.aeval a‖) :
     ‖F.aeval b - F.aeval a‖ = ‖F.derivative.aeval a‖ * ‖b - a‖ := by
@@ -48,10 +51,10 @@ theorem norm_aeval_sub_eq_of_lt (F : R[X]) {a b : ℤ_[p]}
       _ ≤ ‖b - a‖ := mul_le_of_le_one_left (norm_nonneg _) (PadicInt.norm_le_one _)).trans_lt h
   rw [hfactor, norm_mul, PadicInt.norm_add_eq_max_of_ne hsmall.ne, max_eq_right hsmall.le]
 
-/-- Under the Hensel hypothesis at `a`, the derivative has constant norm throughout the open
-Hensel disc, and the distance from each point `b` in the disc to its unique root is the norm of
-the residual at `b` divided by the derivative norm at `a`. In particular, comparing this
-quotient to a power of `p⁻¹` gives a precision bound even when the residual is zero. -/
+/-- Under the Hensel hypothesis at {lean}`a`, the derivative has constant norm throughout the open
+Hensel disc, and the distance from each point $`b` in the disc to its unique root is the norm of
+the residual at $`b` divided by the derivative norm at {lean}`a`. In particular, comparing this
+quotient to a power of $`p^{-1}` gives a precision bound even when the residual is zero. -/
 theorem hensels_lemma_with_dist (F : R[X]) {a : ℤ_[p]}
     (h : ‖F.aeval a‖ < ‖F.derivative.aeval a‖ ^ 2) :
     ∃ z : ℤ_[p], F.aeval z = 0 ∧ ‖z - a‖ < ‖F.derivative.aeval a‖ ∧
@@ -81,10 +84,10 @@ theorem hensels_lemma_with_dist (F : R[X]) {a : ℤ_[p]}
     have hpos : 0 < ‖F.derivative.aeval a‖ := (norm_nonneg _).trans_lt hza
     rw [norm_sub_rev z b, eq_div_iff hpos.ne', mul_comm, ← heq]
 
-/-- **The Hensel check at an integer.** For an integer polynomial `F` and an integer `a`, the
-hypothesis `‖F(a)‖ < ‖F′(a)‖²` of Hensel's lemma in `ℤ_[p]` holds exactly when `F′(a) ≠ 0` and
-either `F(a) = 0` or `2 · v_p(F′(a)) < v_p(F(a))`. The case `F(a) = 0` is separate because
-Mathlib's totalized `padicValInt p 0` is `0`. -/
+/-- *The Hensel check at an integer.* For an integer polynomial {lean}`F` and an integer {lean}`a`,
+the hypothesis $`\|F(a)\| < \|F'(a)\|^2` of Hensel's lemma in $`\mathbb{Z}_p` holds exactly when
+$`F'(a) \ne 0` and either $`F(a) = 0` or $`2 \cdot v_p(F'(a)) < v_p(F(a))`. The case $`F(a) = 0` is
+separate because Mathlib's totalized {lean}`padicValInt p 0` is $`0`. -/
 theorem norm_aeval_intCast_lt_sq_iff (F : ℤ[X]) (a : ℤ) :
     ‖aeval (a : ℤ_[p]) F‖ < ‖aeval (a : ℤ_[p]) F.derivative‖ ^ 2 ↔
       F.derivative.eval a ≠ 0 ∧

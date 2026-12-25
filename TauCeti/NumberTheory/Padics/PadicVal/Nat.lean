@@ -12,40 +12,47 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sublinear growth of the `p`-adic valuation of natural numbers
+# Sublinear growth of the $`p`-adic valuation of natural numbers
 
-Since `p ^ padicValNat p n ∣ n`, the valuation `padicValNat p n` is at most logarithmic in `n`.
-This file records the consequence that any fixed multiple of it, shifted by any constant, is
-eventually below `n`:
+Since {forward_lean}`p ^ padicValNat p n ∣ n`, the valuation {forward_lean}`padicValNat p n` is at
+most logarithmic in $`n`. This file records the consequence that any fixed multiple of it, shifted
+by any constant, is eventually below $`n`:
 
-`∀ᶠ n in atTop, M + c * padicValNat p n ≤ n`,
+{forward_lean (ns := Filter)}`∀ᶠ n in atTop, M + c * padicValNat p n ≤ n`,
 
-together with the uniform form `c * padicValNat p n ≤ n + C` for some constant `C`, and the sharp
-bound `e * padicValNat p n < i * (n - 1)` for `n ≥ 2` whenever `e < (p - 1) * i`.
+together with the uniform form {forward_lean}`c * padicValNat p n ≤ n + C` for some constant $`C`,
+and the sharp bound {forward_lean}`e * padicValNat p n < i * (n - 1)` for $`n \ge 2` whenever
+$`e < (p - 1) \cdot i`.
 
-These are the estimates that make a power series with coefficients `1 / n` converge on the open
-unit disc of a `p`-adic field, for instance the logarithm series, and make its nonlinear terms
+These are the estimates that make a power series with coefficients $`1 / n` converge on the open
+unit disc of a $`p`-adic field, for instance the logarithm series, and make its nonlinear terms
 strictly smaller than the linear one on sufficiently deep inputs.
 
-The logarithmic form of the bound, `padicValNat p n * log p ≤ log n` (so in particular
-`padicValNat p n ≤ log n / log 2`), bounds the exponents of an
-integer composed of finitely many primes by its logarithm, as needed for gaps between such
-integers and for exponential Diophantine equations.
+The logarithmic form of the bound, $`\operatorname{padicValNat}(p, n) \cdot \log p \le \log n` (so
+in particular $`\operatorname{padicValNat}(p, n) \le \log n / \log 2`), bounds the exponents of an
+integer composed of finitely many primes by its logarithm, as needed for gaps between such integers
+and for exponential Diophantine equations.
 
-Refining `multiplicity_le_nat_log`, for `m ≤ H` the multiplicity `multiplicity p m` is at most
-the number of `i < Nat.log p H` with `p ^ (i + 1) ∣ m`
-(`TauCeti.multiplicity_le_card_filter_pow_dvd`); summing over `m` turns this into Legendre-type
-bounds.
+Refining {name}`multiplicity_le_nat_log`, for $`m \le H` the multiplicity
+$`\operatorname{multiplicity}(p, m)` is at most the number of {forward_lean}`i < Nat.log p H` with
+$`p^{i + 1} \mid m` ({forward}`TauCeti.multiplicity_le_card_filter_pow_dvd`); summing over $`m`
+turns this into Legendre-type bounds.
 
 ## Provenance
 
-`TauCeti.multiplicity_le_card_filter_pow_dvd` isolates a step of the argument for
-`New.Lift.sum_padicValInt_Icc_le` in `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic,
-PBC), `grh/src/New/Congruences/Lifting/SidePoints.lean`,
-generalized to arbitrary `p : ℕ`.
+{forward}`TauCeti.multiplicity_le_card_filter_pow_dvd` isolates a step of the argument for the
+source's lemma bounding a sum of $`p`-adic valuations over an interval in {lit}`grh-lean`
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), [grh/src/New/Congruences/Lifting/SidePoints.lean][SidePoints], generalized to
+arbitrary $`p : \mathbb{N}`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SidePoints]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Lifting/SidePoints.lean
 -/
 
 public section
@@ -54,8 +61,8 @@ open Filter
 
 namespace TauCeti
 
-/-- The `p`-adic valuation of natural numbers grows sublinearly: for all constants `M` and `c`,
-eventually `M + c * padicValNat p n ≤ n`. -/
+/-- The {lean}`p`-adic valuation of natural numbers grows sublinearly: for all constants {lean}`M`
+and {lean}`c`, eventually {forward_lean}`M + c * padicValNat p n ≤ n`. -/
 theorem eventually_add_mul_padicValNat_le (p M c : ℕ) :
     ∀ᶠ n in atTop, M + c * padicValNat p n ≤ n := by
   simp only [Nat.padicValNat_def]
@@ -79,8 +86,9 @@ theorem eventually_add_mul_padicValNat_le (p M c : ℕ) :
     rw [hj] at hkK ⊢
     nlinarith
 
-/-- Scaled by any constant `c`, the `p`-adic valuation of natural numbers is bounded by `n` up to
-an additive constant: for some `C`, `c * padicValNat p n ≤ n + C` for all `n`. -/
+/-- Scaled by any constant {lean}`c`, the {lean}`p`-adic valuation of natural numbers is bounded by
+$`n` up to an additive constant: for some $`C`, {forward_lean}`c * padicValNat p n ≤ n + C` for all
+$`n`. -/
 theorem exists_mul_padicValNat_le_add (p c : ℕ) : ∃ C, ∀ n, c * padicValNat p n ≤ n + C := by
   obtain ⟨N, hN⟩ := eventually_atTop.1 (eventually_add_mul_padicValNat_le p 0 c)
   refine ⟨c * N, fun n => ?_⟩
@@ -91,7 +99,8 @@ theorem exists_mul_padicValNat_le_add (p c : ℕ) : ∃ C, ∀ n, c * padicValNa
       ((Nat.padicValNat_def.trans_le (Nat.multiplicity_le_self (p := p) n)).trans hn)
     omega
 
-/-- If `e < (p - 1) * i`, then `e * padicValNat p n < i * (n - 1)` for every `n ≥ 2`. -/
+/-- If $`e < (p - 1) \cdot i`, then {lean}`e * padicValNat p n < i * (n - 1)` for every $`n \ge 2`.
+-/
 theorem mul_padicValNat_lt_mul_sub_one {p e i n : ℕ} (hi : e < (p - 1) * i)
     (hn : 2 ≤ n) : e * padicValNat p n < i * (n - 1) := by
   rw [Nat.padicValNat_def]
@@ -109,8 +118,8 @@ theorem mul_padicValNat_lt_mul_sub_one {p e i n : ℕ} (hi : e < (p - 1) * i)
     _ < (p - 1) * i * (n - 1) := Nat.mul_lt_mul_of_pos_right hi (by omega)
     _ = (p - 1) * (i * (n - 1)) := by ring
 
-/-- The `p`-adic valuation of `n` is at most logarithmic in `n`:
-`padicValNat p n * log p ≤ log n`. -/
+/-- The {lean}`p`-adic valuation of {lean}`n` is at most logarithmic in {lean}`n`:
+$`\operatorname{padicValNat}(p, n) \cdot \log p \le \log n`. -/
 theorem padicValNat_mul_log_le_log (p n : ℕ) : padicValNat p n * Real.log p ≤ Real.log n := by
   rw [Nat.padicValNat_def]
   rcases n.eq_zero_or_pos with rfl | hn
@@ -120,7 +129,7 @@ theorem padicValNat_mul_log_le_log (p n : ℕ) : padicValNat p n * Real.log p �
   rw [← Real.log_pow]
   exact Real.log_le_log (by positivity) (mod_cast Nat.le_of_dvd hn (pow_multiplicity_dvd p n))
 
-/-- The `p`-adic valuation of `n` is at most `log n / log 2`. -/
+/-- The {lean}`p`-adic valuation of {lean}`n` is at most $`\log n / \log 2`. -/
 theorem padicValNat_le_log_div_log_two (p n : ℕ) :
     (padicValNat p n : ℝ) ≤ Real.log n / Real.log 2 := by
   rw [le_div_iff₀ (Real.log_pos one_lt_two)]
@@ -133,8 +142,8 @@ theorem padicValNat_le_log_div_log_two (p n : ℕ) :
   exact_mod_cast hp
 
 open Finset in
-/-- For any `p : ℕ` and natural number `m ≤ H`, `multiplicity p m` is at most the number of
-`i < p.log H` such that `p ^ (i + 1) ∣ m`. -/
+/-- For any $`p : \mathbb{N}` and natural number $`m \le H`, {lean}`multiplicity p m` is at most the
+number of $`i` less than {lean}`p.log H` such that $`p^{i + 1} \mid m`. -/
 theorem multiplicity_le_card_filter_pow_dvd {p H m : ℕ} (hm : m ≤ H) :
     multiplicity p m ≤ #{i ∈ Finset.range (p.log H) | p ^ (i + 1) ∣ m} := by
   have h_log : multiplicity p m ≤ p.log H :=

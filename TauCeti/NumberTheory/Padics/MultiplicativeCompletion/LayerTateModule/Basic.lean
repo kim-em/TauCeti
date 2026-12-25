@@ -15,51 +15,59 @@ import TauCeti.LinearAlgebra.LinearEquiv.Basic
 import TauCeti.NumberTheory.LocalField.FiniteExtension.Basic
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate module of a finite layer
 
-Let `L/K` be a finite Galois extension of `p`-adic fields with group `G = Gal(L/K)`, and let
-`A(L) = lim_m Lˣ/(Lˣ)^(p^m)` be the `p`-adic completion of `Lˣ`, a `ℤ_p[G]`-module. The module
-`Y = I_{G_K} / I_{G_L} I_{G_K}` of NSW (5.6.5) is a finitely generated `ℤ_p[G]`-module of
-projective dimension at most one which is an extension
+Let $`L/K` be a finite Galois extension of $`p`-adic fields with group
+$`G = \operatorname{Gal}(L/K)`, and let $`A(L) = \lim_m L^x/(L^x)^{p^m}` be the $`p`-adic completion
+of $`L^x`, a $`\mathbb{Z}_p[G]`-module. The module $`Y = I_{G_K} / I_{G_L} I_{G_K}` of NSW (5.6.5)
+is a finitely generated $`\mathbb{Z}_p[G]`-module of projective dimension at most one which is an
+extension
 
-`0 → A(L) → Y → I_G → 0`
+$`0 \to A(L) \to Y \to I_G \to 0`
 
-of the augmentation ideal `I_G` of `ℤ_p[G]` by `A(L)`. The integral decomposition
-`Y ≃ M₀ ⊕ ℤ_p[G]^N` of the proof of NSW (7.4.1)
-(`TauCeti.nonempty_linearEquiv_tameFrameModule_prod`) uses only these properties, so a **Tate
-module** of the layer, `TauCeti.LayerTateModule`, is any module with exactly them; it is not
-identified here with the quotient `I_{G_K} / I_{G_L} I_{G_K}`. (The name `TauCeti.TateModule` is
-the `p`-adic Tate module `lim_n A[p^n]` of an abelian group.)
+of the augmentation ideal $`I_G` of $`\mathbb{Z}_p[G]` by $`A(L)`. The integral decomposition
+$`Y \simeq M_0 \oplus \mathbb{Z}_p[G]^N` of the proof of NSW (7.4.1)
+({name (scope := "TauCeti.NumberTheory.Padics.MultiplicativeCompletion.LayerTateModule.Decomposition")}`TauCeti.nonempty_linearEquiv_tameFrameModule_prod`)
+uses only these properties, so a *Tate module* of the layer, {forward}`TauCeti.LayerTateModule`, is
+any module with exactly them; it is not identified here with the quotient
+$`I_{G_K} / I_{G_L} I_{G_K}`. (The name
+{name (scope := "TauCeti.Algebra.Module.Torsion.TateModule")}`TauCeti.TateModule` is the $`p`-adic
+Tate module $`\lim_n A[p^n]` of an abelian group.)
 
 Projective dimension at most one is the theorem of Nakayama and Rim
-(`Rep.projective_ker_of_isZero_res`): a cohomologically trivial representation has a projective
-resolution of length one. So any cohomologically trivial extension of `I_G` by `A(L)` is a Tate
-module of the layer (`TauCeti.LayerTateModule.nonempty_of_isZero`). The splitting module of a
-class `u ∈ H²(G, A(L))` is such an extension once `u` satisfies Tate's hypotheses on the
-`p`-subgroups of `G` (`TauCeti.LayerTateModule.nonempty_of_tateHypotheses`); the class of the
-layer, carried to `A(L)` along local reciprocity, is one.
+({name}`Rep.projective_ker_of_isZero_res`): a cohomologically trivial representation has a
+projective resolution of length one. So any cohomologically trivial extension of $`I_G` by $`A(L)`
+is a Tate module of the layer ({forward}`TauCeti.LayerTateModule.nonempty_of_isZero`). The splitting
+module of a class $`u \in H^2(G, A(L))` is such an extension once $`u` satisfies Tate's hypotheses
+on the $`p`-subgroups of $`G` ({forward}`TauCeti.LayerTateModule.nonempty_of_tateHypotheses`); the
+class of the layer, carried to $`A(L)` along local reciprocity, is one.
 
 ## Main definitions
 
-* `TauCeti.LayerTateModule`: a finitely generated `ℤ_p[Gal(L/K)]`-module of projective dimension
-  at most one which is an extension of the augmentation ideal by `A(L)`.
+* {forward}`TauCeti.LayerTateModule`: a finitely generated
+  $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-module of projective dimension at most one which is an
+  extension of the augmentation ideal by $`A(L)`.
 
 ## Main results
 
-* `TauCeti.LayerTateModule.nonempty_of_isZero`: a cohomologically trivial extension of the
-  augmentation ideal by `A(L)` is a Tate module of the layer.
-* `TauCeti.LayerTateModule.nonempty_of_tateHypotheses`: a class in `H²(Gal(L/K), A(L))`
-  satisfying Tate's hypotheses on the `p`-subgroups gives a Tate module of the layer.
-* `TauCeti.LayerTateModule.nonempty_of_equiv`: a Tate module transports along an isomorphism of
-  layers.
+* {forward}`TauCeti.LayerTateModule.nonempty_of_isZero`: a cohomologically trivial extension of the
+  augmentation ideal by $`A(L)` is a Tate module of the layer.
+* {forward}`TauCeti.LayerTateModule.nonempty_of_tateHypotheses`: a class in
+  $`H^2(\operatorname{Gal}(L/K), A(L))` satisfying Tate's hypotheses on the $`p`-subgroups gives a
+  Tate module of the layer.
+* {forward}`TauCeti.LayerTateModule.nonempty_of_equiv`: a Tate module transports along an
+  isomorphism of layers.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (5.6.5) and the
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (5.6.5) and the
   proof of (7.4.1).
-* D. S. Rim, *Modules over finite groups*, Ann. of Math. 69 (1959).
+* D. S. Rim, _Modules over finite groups_, Ann. of Math. 69 (1959).
 -/
 
 public section
@@ -72,17 +80,18 @@ namespace TauCeti
 
 variable (p : ℕ) [Fact p.Prime] (L : Type u) [Field L] (K : Type u) [Field K] [Algebra K L]
 
-/-- **A Tate module of a layer** `L/K`: the properties of the module `Y = I_{G_K}/I_{G_L} I_{G_K}`
+/-- *A Tate module of a layer* $`L/K`: the properties of the module $`Y = I_{G_K}/I_{G_L} I_{G_K}`
 of NSW (5.6.5) that the integral decomposition in the proof of (7.4.1) consumes, without an
-identification with that quotient. It is a finitely generated `ℤ_p[Gal(L/K)]`-module of
-projective dimension at most one, together with an extension `0 → A(L) → Y → I_G → 0` of the
-augmentation ideal `I_G` by the `p`-adic completion `A(L)` of `Lˣ`. -/
+identification with that quotient. It is a finitely generated
+$`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-module of projective dimension at most one, together with
+an extension $`0 \to A(L) \to Y \to I_G \to 0` of the augmentation ideal $`I_G` by the
+{lean}`p`-adic completion $`A(L)` of $`L^x`. -/
 structure LayerTateModule where
-  /-- The carrier `Y`. -/
+  /-- The carrier $`Y`. -/
   carrier : Type u
   [addCommGroup : AddCommGroup carrier]
   [module : Module (MonoidAlgebra ℤ_[p] (L ≃ₐ[K] L)) carrier]
-  /-- The inclusion of `A(L)`. -/
+  /-- The inclusion of $`A(L)`. -/
   ι : Additive ↑(padicCompletionUnits p L) →ₗ[MonoidAlgebra ℤ_[p] (L ≃ₐ[K] L)] carrier
   /-- The projection onto the augmentation ideal. -/
   π : carrier →ₗ[MonoidAlgebra ℤ_[p] (L ≃ₐ[K] L)]
@@ -102,15 +111,16 @@ namespace LayerTateModule
 
 variable {p L K}
 
-/-- The inclusion of `A(L)` and the projection onto `I_G` form an exact sequence. -/
+/-- The inclusion of $`A(L)` and the projection onto $`I_G` form an exact sequence. -/
 theorem exact_ι_π (Y : LayerTateModule p L K) : Function.Exact Y.ι Y.π :=
   LinearMap.exact_iff.mpr Y.exact
 
-/-- **A cohomologically trivial extension of `I_G` by `A(L)` is a Tate module.** Let `L` be a
-finite extension of `ℚ_p` and `K` a subfield with `Gal(L/K)` finite. Let `Y` be a representation
-of `Gal(L/K)` over `ℤ_p` whose Tate cohomology vanishes on every subgroup in every degree, and
-`0 → A(L) → Y → I_G → 0` an exact sequence of `ℤ_p[Gal(L/K)]`-modules. Then `Y` is finitely
-generated, and by the theorem of Nakayama and Rim (`Rep.projective_ker_of_isZero_res`) it has
+/-- *A cohomologically trivial extension of $`I_G` by $`A(L)` is a Tate module.* Let {lean}`L` be a
+finite extension of $`\mathbb{Q}_p` and {lean}`K` a subfield with $`\operatorname{Gal}(L/K)` finite.
+Let {lean}`Y` be a representation of $`\operatorname{Gal}(L/K)` over $`\mathbb{Z}_p` whose Tate
+cohomology vanishes on every subgroup in every degree, and $`0 \to A(L) \to Y \to I_G \to 0` an
+exact sequence of $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-modules. Then {lean}`Y` is finitely
+generated, and by the theorem of Nakayama and Rim ({name}`Rep.projective_ker_of_isZero_res`) it has
 projective dimension at most one, so it is a Tate module of the layer. -/
 theorem nonempty_of_isZero {L K : Type} [Field L] [Field K] [Algebra K L]
     [Algebra ℚ_[p] L] [Module.Finite ℚ_[p] L] [Finite (L ≃ₐ[K] L)]
@@ -151,10 +161,10 @@ theorem nonempty_of_isZero {L K : Type} [Field L] [Field K] [Algebra K L]
     finite := hfin
     projdim := ⟨n, f, hf, hker⟩ }⟩
 
-/-- **The splitting module of a class satisfying Tate's hypotheses is cohomologically trivial.**
+/-- *The splitting module of a class satisfying Tate's hypotheses is cohomologically trivial.*
 On every subgroup its Tate cohomology vanishes in every degree; this is the input of
-`TauCeti.LayerTateModule.nonempty_of_isZero` in
-`TauCeti.LayerTateModule.nonempty_of_tateHypotheses`. -/
+{name}`TauCeti.LayerTateModule.nonempty_of_isZero` in
+{forward}`TauCeti.LayerTateModule.nonempty_of_tateHypotheses`. -/
 private theorem isZero_res_splittingModule_of_tateHypotheses {L K : Type} [CommSemiring L]
     [CommSemiring K] [Algebra K L] [Finite (L ≃ₐ[K] L)]
     (u : groupCohomology (Rep.of (padicCompletionUnitsRepresentation p L K)) 2)
@@ -202,9 +212,10 @@ private theorem isZero_res_splittingModule_of_tateHypotheses {L K : Type} [CommS
         exact (Nat.card_unique).symm)
   exact hY
 
-/-- The splitting module of a degree-two class `u` of `A(L)` is an extension
-`0 → A(L) → Y → I_G → 0` of `ℤ_p[Gal(L/K)]`-modules: the inclusion `ι` is injective, the projection
-`π` to the augmentation ideal is surjective, and the sequence is exact. -/
+/-- The splitting module of a degree-two class {lean}`u` of $`A(L)` is an extension
+$`0 \to A(L) \to Y \to I_G \to 0` of $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]`-modules: the inclusion
+{name}`ι` is injective, the projection {name}`π` to the augmentation ideal is surjective, and the
+sequence is exact. -/
 private theorem exists_exact_splittingModule {L K : Type} [CommSemiring L] [CommSemiring K]
     [Algebra K L] (u : groupCohomology (Rep.of (padicCompletionUnitsRepresentation p L K)) 2) :
     ∃ (ι : Additive ↑(padicCompletionUnits p L) →ₗ[MonoidAlgebra ℤ_[p] (L ≃ₐ[K] L)]
@@ -252,15 +263,15 @@ private theorem exists_exact_splittingModule {L K : Type} [CommSemiring L] [Comm
     exact (Rep.exact_iff_function_exact _).1 hse.exact y
   exact ⟨ι, π, hι, hπ, hιπ⟩
 
-/-- **A degree-two class of `A(L)` satisfying Tate's hypotheses gives a Tate module.** Let `L` be
-a finite extension of `ℚ_p` and `K` a subfield with `Gal(L/K)` finite, and let
-`u ∈ H²(Gal(L/K), A(L))`. Suppose that for every `p`-subgroup `S` of `Gal(L/K)`,
-`H¹(S, A(L)) = 0`, the restriction of `u` generates `H²(S, A(L))` as a `ℤ_p`-module, and
-`H²(S, A(L))` has order `#S`. Then the splitting module of `u`, an extension
-`0 → A(L) → Y → I_G → 0`, is cohomologically trivial
-(`TauCeti.TateCohomology.isZero_res_splittingModule`; on `ℓ`-subgroups for `ℓ ≠ p` all
-positive-degree group cohomology of a `ℤ_p`-module vanishes), so it is a Tate module of the
-layer. -/
+/-- *A degree-two class of $`A(L)` satisfying Tate's hypotheses gives a Tate module.* Let {lean}`L`
+be a finite extension of $`\mathbb{Q}_p` and {lean}`K` a subfield with $`\operatorname{Gal}(L/K)`
+finite, and let $`u \in H^2(\operatorname{Gal}(L/K), A(L))`. Suppose that for every
+{lean}`p`-subgroup $`S` of $`\operatorname{Gal}(L/K)`, $`H^1(S, A(L)) = 0`, the restriction of
+{lean}`u` generates $`H^2(S, A(L))` as a $`\mathbb{Z}_p`-module, and $`H^2(S, A(L))` has order
+$`\#S`. Then the splitting module of {lean}`u`, an extension $`0 \to A(L) \to Y \to I_G \to 0`, is
+cohomologically trivial ({name}`TauCeti.TateCohomology.isZero_res_splittingModule`; on
+$`\mathcal{l}`-subgroups for $`\mathcal{l} \ne p` all positive-degree group cohomology of a
+$`\mathbb{Z}_p`-module vanishes), so it is a Tate module of the layer. -/
 theorem nonempty_of_tateHypotheses {L K : Type} [Field L] [Field K] [Algebra K L]
     [Algebra ℚ_[p] L] [Module.Finite ℚ_[p] L] [Finite (L ≃ₐ[K] L)]
     (u : groupCohomology (Rep.of (padicCompletionUnitsRepresentation p L K)) 2)
@@ -281,8 +292,9 @@ theorem nonempty_of_tateHypotheses {L K : Type} [Field L] [Field K] [Algebra K L
   exact nonempty_of_isZero _ (isZero_res_splittingModule_of_tateHypotheses u h1 hgen hcard) hι hπ
     hιπ
 
-/-- The isomorphism `A(L) ≃ A(L')` of `nonempty_of_equiv` is semilinear over the induced
-isomorphism of group algebras `ℤ_p[Gal(L/K)] ≃ ℤ_p[Gal(L'/K')]`. -/
+/-- The isomorphism $`A(L) \simeq A(L')` of {forward}`nonempty_of_equiv` is semilinear over the
+induced isomorphism of group algebras
+$`\mathbb{Z}_p[\operatorname{Gal}(L/K)] \simeq \mathbb{Z}_p[\operatorname{Gal}(L'/K')]`. -/
 private theorem smul_toMul_mapDomainRingEquiv {p : ℕ} [Fact p.Prime] {L K : Type u} [Field L]
     [Field K] [Algebra K L]
     {L' K' : Type} [Field L'] [Field K'] [Algebra K' L']
@@ -304,11 +316,12 @@ private theorem smul_toMul_mapDomainRingEquiv {p : ℕ} [Fact p.Prime] {L K : Ty
     rw [MonoidAlgebra.mapDomainRingEquiv_single, padicCompletionUnits_single_smul, hsmul,
       toMul_ofMul, toMul_ofMul, haut, padicCompletionUnits_single_smul]
 
-/-- **Transport of the Tate module along an isomorphism of layers.** Let `L/K` and `L'/K'` be
-layers, `L', K'` in `Type`, with an isomorphism `φ` of their automorphism groups and a
-`ℤ_p`-linear isomorphism `A(L) ≃ A(L')` intertwining the actions of `σ` and `φ σ`. Then a Tate
-module of `L'/K'` gives one of `L/K`: its carrier, lifted to the universe of `L`, is a module over
-`ℤ_p[Gal(L/K)]` through the induced isomorphism of group algebras. -/
+/-- *Transport of the Tate module along an isomorphism of layers.* Let $`L/K` and $`L'/K'` be
+layers, $`L', K'` in {lean}`Type`, with an isomorphism {lean}`φ` of their automorphism groups and a
+$`\mathbb{Z}_p`-linear isomorphism $`A(L) \simeq A(L')` intertwining the actions of $`\sigma` and
+$`\varphi \sigma`. Then a Tate module of $`L'/K'` gives one of $`L/K`: its carrier, lifted to the
+universe of {lean}`L`, is a module over $`\mathbb{Z}_p[\operatorname{Gal}(L/K)]` through the induced
+isomorphism of group algebras. -/
 theorem nonempty_of_equiv {L K : Type u} [Field L] [Field K] [Algebra K L]
     {L' K' : Type} [Field L'] [Field K'] [Algebra K' L']
     (φ : (L ≃ₐ[K] L) ≃* (L' ≃ₐ[K'] L'))

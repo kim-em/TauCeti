@@ -9,6 +9,9 @@ public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.RelationModul
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.RelationModule.Cohomology
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.ProjectiveKernel
 import TauCeti.RepresentationTheory.Homological.ContCohomology.GroupCohomologyIso.CoeffMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second cohomology of transported arithmetic relation-module maps
@@ -19,13 +22,14 @@ with projective kernel gives a bijection on explicit continuous second cohomolog
 this with the tame-frame relation-module surjection supplies the cohomology input needed to
 lift the transported map to a surjection of profinite group extensions.
 
-The two coordinate comparisons are `freeProfiniteGroup.explicitH2EquivRelationModule` and
-`explicitH2EquivPadicCompletionUnits`; the transported map is
-`relationModuleToAbelianizationProPEquivariant`.
+The two coordinate comparisons are
+{name (full := TauCeti.freeProfiniteGroup.explicitH2EquivRelationModule)}`freeProfiniteGroup.explicitH2EquivRelationModule`
+and {forward_lean (ns := TauCeti)}`explicitH2EquivPadicCompletionUnits`; the transported map is
+{forward_lean (ns := TauCeti)}`relationModuleToAbelianizationProPEquivariant`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   proof of (7.4.1).
 -/
 

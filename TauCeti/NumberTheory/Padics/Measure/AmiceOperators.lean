@@ -8,30 +8,35 @@ module
 public import TauCeti.NumberTheory.Padics.Measure.PhiPsi
 public import TauCeti.NumberTheory.Padics.Measure.InverseWeight
 public import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-supported Mahler primitives
 
 Transporting division by the coordinate on integral measures through Mathlib's
-`amiceTransformEquiv` gives the inverse Mahler operator `inverseMahler` on `ℤ_p⟦X⟧`.
-It takes values in the kernel of `psiSeries`, the series psi operator from
-`TauCeti.NumberTheory.Padics.Measure.PhiPsi`. This kernel consists of the Amice transforms of
-unit-supported measures.
+{name}`AbstractMeasure.amiceTransformEquiv` gives the inverse Mahler operator
+{forward (full := TauCeti.inverseMahler)}`inverseMahler` on $`\mathbb{Z}_p[\![X]\!]`. It takes
+values in the kernel of {forward_lean (ns := TauCeti)}`psiSeries`, the series psi operator from
+{module}`TauCeti.NumberTheory.Padics.Measure.PhiPsi`. This kernel consists of the Amice transforms
+of unit-supported measures.
 
-For the Mahler derivation `∂ = (1 + X) d/dX` and `H = inverseMahler p`, both `∂ H` and `H ∂`
-are the unit projector
-`F ↦ F - (psiSeries p F).subst ((1 + X) ^ p - 1)`. Consequently every series killed by psi has a
-unique primitive killed by psi. This support condition is essential: `∂` kills constants, whereas
-psi fixes them. All primes, including two, are allowed. No topology on measures is installed.
+For the Mahler derivation $`\partial = (1 + X) \frac{d}{dX}` and
+$`H = \operatorname{inverseMahler}(p)`, both $`\partial H` and $`H \partial` are the unit projector
+$`F \mapsto F - \operatorname{psiSeries}(p, F)\bigl((1 + X)^p - 1\bigr)`. Consequently every series
+killed by psi has a unique primitive killed by psi. This support condition is essential: $`\partial`
+kills constants, whereas psi fixes them. All primes, including two, are allowed. No topology on
+measures is installed.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.5.5,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.5.5,
   equation (4-3), and Proposition 12.5, equation (12-3).
-* P. Colmez, *Fonctions d'une variable p-adique*, §II.2.
+* P. Colmez, _Fonctions d'une variable p-adique_, §II.2.
 
-The constructions use Mathlib's Amice equivalence and `LinearEquiv.conj`, and the measure
-operators `AbstractMeasure.psiMeasure` and `AbstractMeasure.inverseWeight`.
+The constructions use Mathlib's Amice equivalence and {name}`LinearEquiv.conj`, and the measure
+operators {name}`AbstractMeasure.psiMeasure` and {name}`AbstractMeasure.inverseWeight`.
 -/
 
 public noncomputable section
@@ -77,14 +82,15 @@ theorem inverseMahler_binomialSeries_unit (u : ℤ_[p]ˣ) :
   rw [← amiceTransform_dirac, inverseMahler_amiceTransform, inverseWeight_dirac_unit,
     map_smul, Algebra.algebraMap_self_apply]
 
-/-- The inverse Mahler operator kills binomial series with exponent in `pℤ_p`. -/
+/-- The inverse Mahler operator kills binomial series with exponent in $`p\mathbb{Z}_p`. -/
 @[simp]
 theorem inverseMahler_binomialSeries_of_dvd {x : ℤ_[p]} (hx : (p : ℤ_[p]) ∣ x) :
     inverseMahler p (binomialSeries ℤ_[p] x) = 0 := by
   rw [← amiceTransform_dirac, inverseMahler_amiceTransform, inverseWeight_dirac_of_dvd hx,
     map_zero]
 
-/-- `ψ` kills division by the coordinate, which lands in the measures supported on `ℤ_pˣ`. -/
+/-- $`\psi` kills division by the coordinate, which lands in the measures supported on
+$`\mathbb{Z}_p^x`. -/
 @[simp]
 theorem _root_.AbstractMeasure.psiMeasure_inverseWeight {R : Type*} [NormedCommRing R]
     [Algebra ℤ_[p] R] [ContinuousSMul ℤ_[p] R] (μ : D(ℤ_[p], R)) :
@@ -99,7 +105,7 @@ theorem psiSeries_inverseMahler (F : ℤ_[p]⟦X⟧) :
   rw [amiceTransformEquiv_apply, inverseMahler_amiceTransform, psiSeries_amiceTransform,
     psiMeasure_inverseWeight, map_zero]
 
-/-- The Mahler derivative of `H F` is the unit projection of `F`. -/
+/-- The Mahler derivative of $`H(F)` is the unit projection of {lean}`F`. -/
 theorem mahlerDerivation_inverseMahler (F : ℤ_[p]⟦X⟧) :
     mahlerDerivation ℤ_[p] (inverseMahler p F) =
       F - (psiSeries p F).subst ((1 + X) ^ p - 1) := by
@@ -108,7 +114,7 @@ theorem mahlerDerivation_inverseMahler (F : ℤ_[p]⟦X⟧) :
     ← amiceTransform_weight_id_smul_one, weight_id_smul_one_inverseWeight,
     amiceTransform_unitRestriction]
 
-/-- Applying `H` after the Mahler derivative also gives the unit projection. -/
+/-- Applying $`H` after the Mahler derivative also gives the unit projection. -/
 theorem inverseMahler_mahlerDerivation (F : ℤ_[p]⟦X⟧) :
     inverseMahler p (mahlerDerivation ℤ_[p] F) =
       F - (psiSeries p F).subst ((1 + X) ^ p - 1) := by
@@ -118,7 +124,7 @@ theorem inverseMahler_mahlerDerivation (F : ℤ_[p]⟦X⟧) :
     amiceTransform_unitRestriction]
 
 /-- An integral series killed by psi has a unique Mahler primitive killed by psi,
-namely its image under `inverseMahler`. -/
+namely its image under {name}`inverseMahler`. -/
 theorem existsUnique_unitSupported_mahlerPrimitive (F : ℤ_[p]⟦X⟧)
     (hF : psiSeries p F = 0) :
     ∃! G : ℤ_[p]⟦X⟧, psiSeries p G = 0 ∧ mahlerDerivation ℤ_[p] G = F := by
@@ -133,7 +139,7 @@ theorem inverseMahler_one : inverseMahler p 1 = 0 := by
   simpa only [binomialSeries_zero] using
     inverseMahler_binomialSeries_of_dvd (p := p) (dvd_zero _)
 
-/-- The inverse Mahler operator fixes `1 + X`. -/
+/-- The inverse Mahler operator fixes $`1 + X`. -/
 @[simp]
 theorem inverseMahler_one_add_X : inverseMahler p (1 + X) = 1 + X := by
   have h := inverseMahler_mahlerDerivation (p := p) (1 + X)

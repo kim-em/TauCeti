@@ -7,35 +7,39 @@ module
 
 public import TauCeti.NumberTheory.Padics.Measure.PhiPsi
 public import TauCeti.RingTheory.PowerSeries.ResiduePsi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduction of series psi modulo `p`
+# Reduction of series psi modulo $`p`
 
-Reducing the coefficients of an integral power series modulo `p` turns the series psi operator
-`TauCeti.psiSeries` on `ℤ_p⟦X⟧` into the residue averaging operator
-`TauCeti.IwasawaResidue.residuePsi` on `𝔽_p⟦X⟧`, the alternating sum of the `p` Cartier
-components:
-`ρ (ψ F) = ψ₀ (ρ F)`, where `ρ` is coefficientwise reduction along `PadicInt.toZMod`.
+Reducing the coefficients of an integral power series modulo $`p` turns the series psi operator
+{name}`TauCeti.psiSeries` on $`\mathbb{Z}_p[[X]]` into the residue averaging operator
+{name}`TauCeti.IwasawaResidue.residuePsi` on $`\mathbb{F}_p[[X]]`, the alternating sum of the $`p`
+Cartier components: $`\rho(\psi(F)) = \psi_0(\rho(F))`, where $`\rho` is coefficientwise reduction
+along {name}`PadicInt.toZMod`.
 
 ## Main results
 
-* `AbstractMeasure.toZMod_apply_eq_zero`: an integral measure sends a test function that vanishes
-  modulo `p` to a multiple of `p`.
-* `TauCeti.map_toZMod_psiSeries`: reduction modulo `p` intertwines series psi with residue
+* {forward}`AbstractMeasure.toZMod_apply_eq_zero`: an integral measure sends a test function that
+  vanishes modulo $`p` to a multiple of $`p`.
+* {forward}`TauCeti.map_toZMod_psiSeries`: reduction modulo $`p` intertwines series psi with residue
   averaging.
 
 ## Implementation notes
 
-Writing `F` as the Amice transform of a measure `μ`, the `n`-th coefficients of the two sides are
-the reductions of `μ (χ · (mahler n ∘ (· / p)))` and of `μ (∑_{i < p} (-1) ^ i mahler (p n + i))`,
-where `χ` is the characteristic function of `pℤ_p`. The two test functions are congruent modulo
-`p`: on natural numbers this is the identity for the Dirac measures, where both operators send
-`(1 + X) ^ m` to `(1 + X) ^ (m / p)` or to `0`, and it extends to `ℤ_p` by density since both sides
-are locally constant. An integral measure respects congruences of test functions modulo `p`.
+Writing $`F` as the Amice transform of a measure $`\mu`, the $`n`-th coefficients of the two sides
+are the reductions of $`\mu(\chi \cdot (\operatorname{mahler}(n) \circ (\cdot / p)))` and of
+$`\mu\left(\sum_{i < p} (-1)^i \operatorname{mahler}(p n + i)\right)`, where $`\chi` is the
+characteristic function of $`p\mathbb{Z}_p`. The two test functions are congruent modulo $`p`: on
+natural numbers this is the identity for the Dirac measures, where both operators send $`(1 + X)^m`
+to $`(1 + X)^{m / p}` or to $`0`, and it extends to $`\mathbb{Z}_p` by density since both sides are
+locally constant. An integral measure respects congruences of test functions modulo $`p`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.5.3–5 and
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.5.3–5 and
   Lemma 12.13.
 -/
 
@@ -48,7 +52,8 @@ variable {p : ℕ} [Fact p.Prime]
 
 namespace AbstractMeasure
 
-/-- An integral measure sends a test function that vanishes modulo `p` to a multiple of `p`. -/
+/-- An integral measure sends a test function that vanishes modulo {lean}`p` to a multiple of
+{lean}`p`. -/
 theorem toZMod_apply_eq_zero {X : Type*} [TopologicalSpace X] (μ : D(X, ℤ_[p]))
     {f : C(X, ℤ_[p])} (hf : ∀ x, PadicInt.toZMod (f x) = 0) : PadicInt.toZMod (μ f) = 0 := by
   have hf' : f = (p : ℤ_[p]) • (PadicInt.divideByP p).comp f := by
@@ -74,8 +79,8 @@ private theorem exists_coeff_eq_toZMod_apply (n : ℕ) :
   · simp [coeff_amiceTransform]
   · simp [coeff_amiceTransform, map_sum]
 
-/-- **Reduction of series psi modulo `p`.** Reducing coefficients modulo `p` intertwines series
-psi on `ℤ_p⟦X⟧` with residue averaging on `𝔽_p⟦X⟧`. -/
+/-- *Reduction of series psi modulo {lean}`p`.* Reducing coefficients modulo {lean}`p` intertwines
+series psi on $`\mathbb{Z}_p[[X]]` with residue averaging on $`\mathbb{F}_p[[X]]`. -/
 theorem map_toZMod_psiSeries (F : ℤ_[p]⟦X⟧) :
     map PadicInt.toZMod (psiSeries p F) = residuePsi p (map PadicInt.toZMod F) := by
   obtain ⟨μ, rfl⟩ := amiceTransformEquiv.surjective F

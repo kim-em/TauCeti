@@ -7,33 +7,36 @@ module
 
 public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Kummer.Basic
 public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Norm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and norms in the limit Kummer isomorphism
 
-For an extension `L/K` embedded in a separable closure of `K`, restriction on the inverse
+For an extension $`L/K` embedded in a separable closure of $`K`, restriction on the inverse
 limit of Kummer cohomology corresponds to inclusion on the completed multiplicative groups.
 For finite extensions, corestriction corresponds to the completed field norm.
 
-The cohomology maps are induced coordinatewise by `kummerRes` and `kummerCor`, transported to
-the `DiscreteH1` coordinates of the tower through `discreteH1Equiv`, rather than being defined
-by conjugation through the limit Kummer isomorphism. Compatibility with the
-power transitions follows from naturality in the coefficients, in every characteristic.
-The resulting
-maps are linear for the intrinsic p-adic scalar actions. The restriction square needs no
-finiteness assumption on the extension.
+The cohomology maps are induced coordinatewise by {forward_lean (ns := TauCeti)}`kummerRes` and
+{forward_lean (ns := TauCeti)}`kummerCor`, transported to the
+{name}`TauCeti.ContCohomology.DiscreteH1` coordinates of the tower through
+{name}`TauCeti.ContCohomology.discreteH1Equiv`, rather than being defined by conjugation through the
+limit Kummer isomorphism. Compatibility with the power transitions follows from naturality in the
+coefficients, in every characteristic. The resulting maps are linear for the intrinsic p-adic scalar
+actions. The restriction square needs no finiteness assumption on the extension.
 
-Corestriction after restriction is multiplication by the extension degree, in every
-characteristic. The corresponding norm-after-inclusion identity
-`padicCompletionUnitsNorm_map_algebraMap` is proved in
-`TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Norm.Basic`.
-All statements use algebraic inverse limits; no finiteness of the
-power-class groups or local-field topology is assumed.
+Corestriction after restriction is multiplication by the extension degree, in every characteristic.
+The corresponding norm-after-inclusion identity
+{name (full := TauCeti.padicCompletionUnitsNorm_map_algebraMap)}`padicCompletionUnitsNorm_map_algebraMap`
+is proved in {module}`TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Norm.Basic`. All
+statements use algebraic inverse limits; no finiteness of the power-class groups or local-field
+topology is assumed.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Appendix B, §4, Proposition 4.2 and Corollary 4.4.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (6.2.1)
+* K. Rubin, _Euler Systems_, Appendix B, §4, Proposition 4.2 and Corollary 4.4.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (6.2.1)
   and the restriction and norm squares following it.
 -/
 
@@ -255,7 +258,7 @@ theorem padicKummerEquiv_symm_kummerH1LimitCor (hp : (p : K) ≠ 0) (y : kummerH
 
 omit [Fact p.Prime] in
 /-- Corestriction after restriction on the Kummer limit is multiplication by the degree,
-in every characteristic and for any natural number `p`. -/
+in every characteristic and for any natural number {lean}`p`. -/
 @[simp]
 theorem kummerH1LimitCor_kummerH1LimitRes (y : kummerH1Limit p K) :
     kummerH1LimitCor p K L σ (kummerH1LimitRes p K L σ y) =

@@ -11,10 +11,12 @@ import TauCeti.RingTheory.Ideal.PrincipalUnitGroup
 import TauCeti.RingTheory.Length.PrimePower
 import TauCeti.RingTheory.Length.SMulTop
 
+set_option doc.verso true
+
 /-!
 # Uniform cokernel length bounds for cyclotomic twists
 
-For an integral endomorphism that is unipotent modulo `p`, the p-adic centres for a
+For an integral endomorphism that is unipotent modulo $`p`, the p-adic centres for a
 single layer control the lengths of the twisted cokernels at every layer. The same
 finite exceptional set therefore works across the tower for each twist cutoff.
 
@@ -32,9 +34,9 @@ namespace Module.End
 
 variable {p : ℕ} [Fact p.Prime] {ι M : Type*} [Fintype ι] [AddCommGroup M] [Module ℤ_[p] M]
 
-/-- The centres chosen at a layer `k ≥ logₚ(#ι) + 2` bound the cokernel length at every
-layer `m`, including `m < k`. Here `#ι` is the number of generators in the given free
-presentation and `g` is unipotent modulo `p`. -/
+/-- The centres chosen at a layer $`k \ge \log_p(\#\iota) + 2` bound the cokernel length at every
+layer $`m`, including $`m < k`. Here {lean}`Fintype.card ι` is the number of generators in the given
+free presentation and {lean}`g` is unipotent modulo {lean}`p`. -/
 theorem exists_twist_centers_length_quotient_range_le_all_layers (g : End ℤ_[p] M)
     (π : (ι → ℤ_[p]) →ₗ[ℤ_[p]] M) (hπ : Function.Surjective π)
     (hg : ∃ n : ℕ, LinearMap.range ((g - 1) ^ n) ≤ maximalIdeal ℤ_[p] • ⊤)
@@ -60,9 +62,9 @@ theorem exists_twist_centers_length_quotient_range_le_all_layers (g : End ℤ_[p
     nsmul_eq_mul]
   ring
 
-/-- For a fixed twist cutoff `Z`, at most `#ι` positive exponents up to `Z` are exceptional.
-Away from them, the length bound is logarithmic in `Z` with the same exceptional set at every
-layer. The valuation `c` of `u - 1` is finite in this estimate. -/
+/-- For a fixed twist cutoff $`Z`, at most {lean}`Fintype.card ι` positive exponents up to $`Z` are
+exceptional. Away from them, the length bound is logarithmic in $`Z` with the same exceptional set
+at every layer. The valuation {lean}`c` of $`u - 1` is finite in this estimate. -/
 theorem exists_twistExceptions_length_quotient_range_le (g : End ℤ_[p] M)
     (π : (ι → ℤ_[p]) →ₗ[ℤ_[p]] M) (hπ : Function.Surjective π)
     (hg : ∃ n : ℕ, LinearMap.range ((g - 1) ^ n) ≤ maximalIdeal ℤ_[p] • ⊤)

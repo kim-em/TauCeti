@@ -9,54 +9,63 @@ public import TauCeti.NumberTheory.Padics.Exp.Disc
 public import TauCeti.NumberTheory.Padics.WeightSpace.Basic
 import TauCeti.Analysis.Normed.Algebra.Logarithm.Naturality
 import TauCeti.Analysis.Normed.Ring.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic extension of a weight
 
-Let `A` be a complete ultrametric normed `ℚ_p`-algebra, put `q = p ^ k` with
-`k = TauCeti.padicUnitsDepth p`, and let `κ : ℤ_pˣ → Aˣ` be a weight. Fix a level `h`, put
-`m = h + k`, and let `t = κ(exp (pᵐ)) - 1`, where `exp (pᵐ) = γ ^ (p ^ h)` for the generator
-`γ = exp q` of `1 + qℤ_p` (`TauCeti.coe_padicUnitsGenerator_pow_prime_pow`). When `‖t‖ < r₀`, for
-the radius `r₀ = p ^ (-1 / (p - 1))` of the exponential series, the formula
+Let $`A` be a complete ultrametric normed $`\mathbb{Q}_p`-algebra, put $`q = p^k` with
+{forward_lean}`k = TauCeti.padicUnitsDepth p`, and let $`\kappa : \mathbb{Z}_p^x \to A^x` be a
+weight. Fix a level $`h`, put $`m = h + k`, and let $`t = \kappa(\exp (p^m)) - 1`, where
+$`\exp (p^m) = \gamma^{p^h}` for the generator $`\gamma = \exp q` of $`1 + q\mathbb{Z}_p`
+({name}`TauCeti.coe_padicUnitsGenerator_pow_prime_pow`). When $`\|t\| < r_0`, for the radius
+$`r_0 = p^{-1 / (p - 1)}` of the exponential series, the formula
 
-`κ'(y) = exp ((log y / pᵐ) · log (1 + t))`
+$`\kappa'(y) = \exp ((\log y / p^m) \cdot \log (1 + t))`
 
-(`TauCeti.WeightSpace.analyticExtension`) extends `κ` from the principal units `1 + pᵐℤ_p` to the
-disc `‖y - 1‖ ≤ ‖pᵐ‖` of `A`, the group `1 + pᵐ𝒪_K` when `A = K` is a complete normed field:
+({forward}`TauCeti.WeightSpace.analyticExtension`) extends $`\kappa` from the principal units
+$`1 + p^m\mathbb{Z}_p` to the disc $`\|y - 1\| \le \|p^m\|` of $`A`, the group
+$`1 + p^m\mathcal{O}_K` when $`A = K` is a complete normed field:
 
-* `κ'` agrees with `κ` on `1 + pᵐℤ_p`
-  (`TauCeti.WeightSpace.analyticExtension_padicIntAlgebraMap`). A unit `x ≡ 1 mod pᵐ` is
-  `exp (pᵐ s)` with `s = log x / pᵐ ∈ ℤ_p`, and `κ(x) = (1 + t) ^ s` is the binomial character,
-  which is `exp (s log (1 + t))` on the disc of radius `r₀`
-  (`TauCeti.WeightSpace.principalChar_pow_mul_eq_exp`).
-* For commutative `A`, `κ'` is multiplicative on the disc
-  (`TauCeti.WeightSpace.analyticExtension_mul`), with values in the disc `‖κ'(y) - 1‖ ≤ ‖t‖`
-  (`TauCeti.WeightSpace.norm_analyticExtension_sub_one_le_of_norm_sub_one_le`).
-* For commutative `A`, the product `κ(x) κ'(y)`, for `x ∈ ℤ_pˣ` and `y` in the disc, depends only
-  on `x y` (`TauCeti.WeightSpace.apply_mul_analyticExtension_eq_of_mul_eq`). So `κ` extends
-  multiplicatively to the group `ℤ_pˣ (1 + pᵐ𝒪_K)`, by `x y ↦ κ(x) κ'(y)`.
+* $`\kappa'` agrees with $`\kappa` on $`1 + p^m\mathbb{Z}_p`
+  ({forward}`TauCeti.WeightSpace.analyticExtension_padicIntAlgebraMap`). A unit
+  $`x \equiv 1 \bmod p^m` is $`\exp(p^m(s))` with $`s = \log x / p^m \in \mathbb{Z}_p`, and
+  $`\kappa(x) = (1 + t)^s` is the binomial character, which is $`\exp(s \log(1 + t))` on the disc of
+  radius $`r_0` ({forward}`TauCeti.WeightSpace.principalChar_pow_mul_eq_exp`).
+* For commutative $`A`, $`\kappa'` is multiplicative on the disc
+  ({forward}`TauCeti.WeightSpace.analyticExtension_mul`), with values in the disc
+  $`\|\kappa'(y) - 1\| \le \|t\|`
+  ({forward}`TauCeti.WeightSpace.norm_analyticExtension_sub_one_le_of_norm_sub_one_le`).
+* For commutative $`A`, the product $`\kappa(x) \kappa'(y)`, for $`x \in \mathbb{Z}_p^x` and $`y` in
+  the disc, depends only on $`x y`
+  ({forward}`TauCeti.WeightSpace.apply_mul_analyticExtension_eq_of_mul_eq`). So $`\kappa` extends
+  multiplicatively to the group $`\mathbb{Z}_p^x (1 + p^m\mathcal{O}_K)`, by
+  $`x y \mapsto \kappa(x) \kappa'(y)`.
 
-The exponent `(log y / pᵐ) · log (1 + t)` stays in the disc of convergence of the exponential as
-long as `‖y - 1‖ < r₀` and `‖y - 1‖ ‖t‖ < ‖pᵐ‖ r₀`; then
-`‖κ'(y) - 1‖ ≤ ‖y - 1‖ ‖t‖ / ‖pᵐ‖` (`TauCeti.WeightSpace.norm_analyticExtension_sub_one_le`), with
-equality when the norm of `A` is multiplicative
-(`TauCeti.WeightSpace.norm_analyticExtension_sub_one`). These conditions let `y` leave the disc
-`‖y - 1‖ ≤ ‖pᵐ‖`, as in expansions of the automorphy factor `κ(c z + d)` on discs of radius
-larger than one.
+The exponent $`(\log y / p^m) \cdot \log (1 + t)` stays in the disc of convergence of the
+exponential as long as $`\|y - 1\| < r_0` and $`\|y - 1\| \|t\| < \|p^m\| r_0`; then
+$`\|\kappa'(y) - 1\| \le \|y - 1\| \|t\| / \|p^m\|`
+({forward}`TauCeti.WeightSpace.norm_analyticExtension_sub_one_le`), with equality when the norm of
+$`A` is multiplicative ({forward}`TauCeti.WeightSpace.norm_analyticExtension_sub_one`). These
+conditions let $`y` leave the disc $`\|y - 1\| \le \|p^m\|`, as in expansions of the automorphy
+factor $`\kappa(c z + d)` on discs of radius larger than one.
 
-The level must be a unit level `m ≥ k`: then `‖pᵐ‖ < r₀`, so `exp (pᵐ)` converges; at `p = 2`,
-`exp 2` diverges. Over a complete normed field, `‖t‖ < r₀` is equivalent to `‖T_κ‖ < r_h` for
-the coordinate `T_κ = κ(γ) - 1`
-(`TauCeti.WeightSpace.norm_apply_padicUnitsGenerator_pow_sub_one_lt_iff`), that is, to `κ` being
-analytic on the cosets of `1 + pᵐℤ_p` (`TauCeti.WeightSpace.exists_eval_eq_weight_iff`).
+The level must be a unit level $`m \ge k`: then $`\|p^m\| < r_0`, so $`\exp (p^m)` converges; at
+$`p = 2`, $`\exp 2` diverges. Over a complete normed field, $`\|t\| < r_0` is equivalent to
+$`\|T_{\kappa}\| < r_h` for the coordinate $`T_{\kappa} = \kappa(\gamma) - 1`
+({name (scope := "TauCeti.NumberTheory.Padics.WeightSpace.AnalyticLevel")}`TauCeti.WeightSpace.norm_apply_padicUnitsGenerator_pow_sub_one_lt_iff`),
+that is, to $`\kappa` being analytic on the cosets of $`1 + p^m\mathbb{Z}_p`
+({name (scope := "TauCeti.NumberTheory.Padics.WeightSpace.AnalyticLevel")}`TauCeti.WeightSpace.exists_eval_eq_weight_iff`).
 
-For the algebraic weights `x ↦ xⁿ`, the extension is `y ↦ yⁿ`
-(`TauCeti.WeightSpace.analyticExtension_inclusion_pow`).
+For the algebraic weights $`x \mapsto x^n`, the extension is $`y \mapsto y^n`
+({forward}`TauCeti.WeightSpace.analyticExtension_inclusion_pow`).
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.6.
-* R. Liu, D. Wan and L. Xiao, *The eigencurve over the boundary of weight space*, Duke Math. J.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.6.
+* R. Liu, D. Wan and L. Xiao, _The eigencurve over the boundary of weight space_, Duke Math. J.
   166 (2017), proof of Proposition 3.14.
 -/
 
@@ -72,10 +81,11 @@ section NormedRing
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℚ_[p] A]
 
-/-- **The analytic extension of a weight** at the unit level `m = h + k`, where
-`q = p ^ k`: the function `y ↦ exp ((log y / pᵐ) · log κ(γ ^ (p ^ h)))`, where `γ = exp q`, so that
-`γ ^ (p ^ h) = exp (pᵐ)`. When `‖κ(exp (pᵐ)) - 1‖ < r₀`, it agrees with `κ` on `1 + pᵐℤ_p` and
-extends it to the disc `‖y - 1‖ ≤ ‖pᵐ‖`. -/
+/-- *The analytic extension of a weight* at the unit level $`m = h + k`, where $`q = p^k`: the
+function $`y \mapsto \exp ((\log y / p^m) \cdot \log \kappa(\gamma^{p^h}))`, where
+$`\gamma = \exp q`, so that $`\gamma^{p^h} = \exp (p^m)`. When $`\|\kappa(\exp (p^m)) - 1\| < r_0`,
+it agrees with {lean}`κ` on $`1 + p^m\mathbb{Z}_p` and extends it to the disc
+$`\|y - 1\| \le \|p^m\|`. -/
 noncomputable def analyticExtension (κ : WeightSpace p A) (h : ℕ) (y : A) : A :=
   exp (((p : ℚ_[p]) ^ (h + padicUnitsDepth p))⁻¹ • log y *
     log (κ (padicUnitsGenerator p ^ p ^ h) : A))
@@ -95,9 +105,10 @@ private theorem norm_pow_add_padicUnitsDepth_pos (h : ℕ) :
     0 < ‖(p : ℚ_[p]) ^ (h + padicUnitsDepth p)‖ :=
   norm_pos_iff.mpr (pow_ne_zero _ (by exact_mod_cast hp.out.ne_zero))
 
-/-- **The principal part of a weight as an exponential.** If `‖κ(γ ^ (p ^ h)) - 1‖ < r₀`, then
-`κ(exp (q pʰ s)) = exp (s log κ(γ ^ (p ^ h)))` for every `s ∈ ℤ_p`: the character
-`s ↦ κ(exp (q pʰ s))` is the binomial character of `κ(γ ^ (p ^ h)) - 1`. -/
+/-- *The principal part of a weight as an exponential.* If $`\|\kappa(\gamma^{p^h}) - 1\| < r_0`,
+then $`\kappa(\exp(q p^h s)) = \exp(s \log \kappa(\gamma^{p^h}))` for every $`s \in \mathbb{Z}_p`:
+the character $`s \mapsto \kappa(\exp(q p^h s))` is the binomial character of
+$`\kappa(\gamma^{p^h}) - 1`. -/
 theorem principalChar_pow_mul_eq_exp (κ : WeightSpace p A) {h : ℕ}
     (ht : ‖(κ (padicUnitsGenerator p ^ p ^ h) : A) - 1‖ < amiceRadius p 0) (s : ℤ_[p]) :
     κ.principalChar ((p : ℤ_[p]) ^ h * s) =
@@ -108,8 +119,8 @@ theorem principalChar_pow_mul_eq_exp (κ : WeightSpace p A) {h : ℕ}
   rw [principalChar_pow_mul_eq_addChar_of_value_at_one, addChar_of_value_at_one_eq_exp_smul_log ht,
     add_sub_cancel]
 
-/-- **The analytic extension agrees with the weight** on the principal units `1 + pᵐℤ_p`, at the
-unit level `m = h + k`, where `q = p ^ k`, provided `‖κ(exp (pᵐ)) - 1‖ < r₀`. -/
+/-- *The analytic extension agrees with the weight* on the principal units $`1 + p^m\mathbb{Z}_p`,
+at the unit level $`m = h + k`, where $`q = p^k`, provided $`\|\kappa(\exp (p^m)) - 1\| < r_0`. -/
 theorem analyticExtension_padicIntAlgebraMap (κ : WeightSpace p A) {h : ℕ}
     (ht : ‖(κ (padicUnitsGenerator p ^ p ^ h) : A) - 1‖ < amiceRadius p 0) {x : ℤ_[p]ˣ}
     (hx : x ∈ unitsPrincipal p (h + padicUnitsDepth p)) :
@@ -148,7 +159,7 @@ theorem analyticExtension_padicIntAlgebraMap (κ : WeightSpace p A) {h : ℕ}
   congr 1
   rw [hs, div_eq_inv_mul, Algebra.smul_def, Algebra.smul_def, map_mul]
 
-/-- The exponent of the analytic extension is bounded by `‖y - 1‖ ‖t‖ / ‖pᵐ‖`. -/
+/-- The exponent of the analytic extension is bounded by $`\|y - 1\| \|t\| / \|p^m\|`. -/
 private theorem norm_exponent_le (κ : WeightSpace p A) {h : ℕ}
     (ht : ‖(κ (padicUnitsGenerator p ^ p ^ h) : A) - 1‖ < amiceRadius p 0) {y : A}
     (hy : ‖y - 1‖ < amiceRadius p 0) :
@@ -160,7 +171,7 @@ private theorem norm_exponent_le (κ : WeightSpace p A) {h : ℕ}
   rw [norm_smul, norm_log_of_norm_sub_one_lt hy, norm_log_of_norm_sub_one_lt ht, norm_inv]
   ring
 
-/-- For a multiplicative norm, the bound of `norm_exponent_le` is an equality. -/
+/-- For a multiplicative norm, the bound of {name}`norm_exponent_le` is an equality. -/
 private theorem norm_exponent_eq [NormMulClass A] (κ : WeightSpace p A) {h : ℕ}
     (ht : ‖(κ (padicUnitsGenerator p ^ p ^ h) : A) - 1‖ < amiceRadius p 0) {y : A}
     (hy : ‖y - 1‖ < amiceRadius p 0) :
@@ -171,8 +182,9 @@ private theorem norm_exponent_eq [NormMulClass A] (κ : WeightSpace p A) {h : �
   rw [norm_mul, norm_smul, norm_log_of_norm_sub_one_lt hy, norm_log_of_norm_sub_one_lt ht, norm_inv]
   ring
 
-/-- **The analytic extension stays near `1`.** If `‖κ(exp (pᵐ)) - 1‖ = ‖t‖ < r₀`,
-`‖y - 1‖ < r₀` and `‖y - 1‖ ‖t‖ < ‖pᵐ‖ r₀`, then `‖κ'(y) - 1‖ ≤ ‖y - 1‖ ‖t‖ / ‖pᵐ‖`. -/
+/-- *The analytic extension stays near $`1`.* If $`\|\kappa(\exp (p^m)) - 1\| = \|t\| < r_0`,
+$`\|y - 1\| < r_0` and $`\|y - 1\| \|t\| < \|p^m\| r_0`, then
+$`\|\kappa'(y) - 1\| \le \|y - 1\| \|t\| / \|p^m\|`. -/
 theorem norm_analyticExtension_sub_one_le (κ : WeightSpace p A) {h : ℕ}
     (ht : ‖(κ (padicUnitsGenerator p ^ p ^ h) : A) - 1‖ < amiceRadius p 0) {y : A}
     (hy : ‖y - 1‖ < amiceRadius p 0)
@@ -186,8 +198,8 @@ theorem norm_analyticExtension_sub_one_le (κ : WeightSpace p A) {h : ℕ}
     (hE.trans_lt ((div_lt_iff₀' (norm_pow_add_padicUnitsDepth_pos h)).mpr hyt))]
   exact hE
 
-/-- On the disc `‖y - 1‖ ≤ ‖pᵐ‖`, the exponent of the analytic extension is bounded by
-`‖κ(exp (pᵐ)) - 1‖`. -/
+/-- On the disc $`\|y - 1\| \le \|p^m\|`, the exponent of the analytic extension is bounded by
+$`\|\kappa(\exp (p^m)) - 1\|`. -/
 private theorem norm_exponent_le_of_norm_sub_one_le (κ : WeightSpace p A) {h : ℕ}
     (ht : ‖(κ (padicUnitsGenerator p ^ p ^ h) : A) - 1‖ < amiceRadius p 0) {y : A}
     (hy : ‖y - 1‖ ≤ ‖(p : ℚ_[p]) ^ (h + padicUnitsDepth p)‖) :
@@ -199,8 +211,8 @@ private theorem norm_exponent_le_of_norm_sub_one_le (κ : WeightSpace p A) {h : 
   rw [div_le_iff₀ (norm_pow_add_padicUnitsDepth_pos h), mul_comm]
   exact mul_le_mul_of_nonneg_left hy (norm_nonneg _)
 
-/-- On the disc `‖y - 1‖ ≤ ‖pᵐ‖`, the analytic extension takes values in the disc
-`‖κ'(y) - 1‖ ≤ ‖κ(exp (pᵐ)) - 1‖` about `1`. -/
+/-- On the disc $`\|y - 1\| \le \|p^m\|`, the analytic extension takes values in the disc
+$`\|\kappa'(y) - 1\| \le \|\kappa(\exp (p^m)) - 1\|` about $`1`. -/
 theorem norm_analyticExtension_sub_one_le_of_norm_sub_one_le (κ : WeightSpace p A) {h : ℕ}
     (ht : ‖(κ (padicUnitsGenerator p ^ p ^ h) : A) - 1‖ < amiceRadius p 0) {y : A}
     (hy : ‖y - 1‖ ≤ ‖(p : ℚ_[p]) ^ (h + padicUnitsDepth p)‖) :
@@ -210,8 +222,8 @@ theorem norm_analyticExtension_sub_one_le_of_norm_sub_one_le (κ : WeightSpace p
   exact hE
 
 /-- For a multiplicative norm, the bound of
-`TauCeti.WeightSpace.norm_analyticExtension_sub_one_le` is an equality:
-`‖κ'(y) - 1‖ = ‖y - 1‖ ‖t‖ / ‖pᵐ‖`. -/
+{name}`TauCeti.WeightSpace.norm_analyticExtension_sub_one_le` is an equality:
+$`\|\kappa'(y) - 1\| = \|y - 1\| \|t\| / \|p^m\|`. -/
 theorem norm_analyticExtension_sub_one [NormMulClass A] (κ : WeightSpace p A) {h : ℕ}
     (ht : ‖(κ (padicUnitsGenerator p ^ p ^ h) : A) - 1‖ < amiceRadius p 0) {y : A}
     (hy : ‖y - 1‖ < amiceRadius p 0)
@@ -231,8 +243,8 @@ section NormedCommRing
 variable {A : Type*} [NormedCommRing A] [NormedAlgebra ℚ_[p] A] [CompleteSpace A]
   [IsUltrametricDist A]
 
-/-- **The analytic extension is multiplicative** on the disc `‖y - 1‖ ≤ ‖pᵐ‖`, provided
-`‖κ(exp (pᵐ)) - 1‖ < r₀`. -/
+/-- *The analytic extension is multiplicative* on the disc $`\|y - 1\| \le \|p^m\|`, provided
+$`\|\kappa(\exp (p^m)) - 1\| < r_0`. -/
 theorem analyticExtension_mul (κ : WeightSpace p A) {h : ℕ}
     (ht : ‖(κ (padicUnitsGenerator p ^ p ^ h) : A) - 1‖ < amiceRadius p 0) {y z : A}
     (hy : ‖y - 1‖ ≤ ‖(p : ℚ_[p]) ^ (h + padicUnitsDepth p)‖)
@@ -244,10 +256,11 @@ theorem analyticExtension_mul (κ : WeightSpace p A) {h : ℕ}
     exp_add_of_norm_lt ((norm_exponent_le_of_norm_sub_one_le κ ht hy).trans_lt ht)
       ((norm_exponent_le_of_norm_sub_one_le κ ht hz).trans_lt ht)]
 
-/-- **The multiplicative extension of a weight is well defined.** If `x y = x' y'` with units
-`x, x'` of `ℤ_p` and `y, y'` in the disc `‖· - 1‖ ≤ ‖pᵐ‖`, then `κ(x) κ'(y) = κ(x') κ'(y')`,
-provided `‖κ(exp (pᵐ)) - 1‖ < r₀`. So `x y ↦ κ(x) κ'(y)` extends `κ` multiplicatively to the
-product of `ℤ_pˣ` with the disc. -/
+/-- *The multiplicative extension of a weight is well defined.* If $`x y = x' y'` with units
+$`x, x'` of $`\mathbb{Z}_p` and $`y, y'` in the disc $`\|\cdot - 1\| \le \|p^m\|`, then
+$`\kappa(x) \kappa'(y) = \kappa(x') \kappa'(y')`, provided $`\|\kappa(\exp (p^m)) - 1\| < r_0`. So
+$`x y \mapsto \kappa(x) \kappa'(y)` extends {lean}`κ` multiplicatively to the product of
+$`\mathbb{Z}_p^x` with the disc. -/
 theorem apply_mul_analyticExtension_eq_of_mul_eq (κ : WeightSpace p A) {h : ℕ}
     (ht : ‖(κ (padicUnitsGenerator p ^ p ^ h) : A) - 1‖ < amiceRadius p 0) {x x' : ℤ_[p]ˣ}
     {y y' : A} (hy : ‖y - 1‖ ≤ ‖(p : ℚ_[p]) ^ (h + padicUnitsDepth p)‖)
@@ -286,8 +299,8 @@ theorem apply_mul_analyticExtension_eq_of_mul_eq (κ : WeightSpace p A) {h : ℕ
         rw [← analyticExtension_padicIntAlgebraMap κ ht hw, ← analyticExtension_mul κ ht hnorm hy,
           ha]
 
-/-- **The analytic extension of an algebraic weight.** For the weight `x ↦ xⁿ`, the analytic
-extension at every unit level `m` is `y ↦ yⁿ` on the disc `‖y - 1‖ ≤ ‖pᵐ‖`. -/
+/-- *The analytic extension of an algebraic weight.* For the weight $`x \mapsto x^n`, the analytic
+extension at every unit level $`m` is $`y \mapsto y^n` on the disc $`\|y - 1\| \le \|p^m\|`. -/
 theorem analyticExtension_inclusion_pow (n h : ℕ) {y : A}
     (hy : ‖y - 1‖ ≤ ‖(p : ℚ_[p]) ^ (h + padicUnitsDepth p)‖) :
     (inclusion (p := p) A ^ n).analyticExtension h y = y ^ n := by

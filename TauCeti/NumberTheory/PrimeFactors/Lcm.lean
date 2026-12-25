@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.PrimeFactors.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime support of least common multiples with powers
 
-The prime support of `lcm (p^(n+1)) f` is contained in that of `p*f`, so increasing the
-power does not increase the bound on the sum of the logarithms of the distinct primes.
+The prime support of {forward_lean (ns := Nat)}`lcm (p^(n+1)) f` is contained in that of
+$`p\cdot f`, so increasing the power does not increase the bound on the sum of the logarithms of the
+distinct primes.
 -/
 
 public section
 
 namespace Nat
 
-/-- The sum of the logarithms of the prime divisors of `lcm (p^(n+1)) f` is at most
-`log (p*f)`. The base `p` need not itself be prime. -/
+/-- The sum of the logarithms of the prime divisors of {lean}`lcm (p^(n+1)) f` is at most
+{lean}`log (p*f)`. The base {lean}`p` need not itself be prime. -/
 theorem sum_log_primeFactors_lcm_pow_succ_le (p n f : ℕ) :
     (∑ ℓ ∈ ((p ^ (n + 1)).lcm f).primeFactors, Real.log ℓ) ≤ Real.log ((p * f : ℕ) : ℝ) := by
   rcases eq_or_ne f 0 with rfl | hf

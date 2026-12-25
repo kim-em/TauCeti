@@ -16,53 +16,61 @@ import TauCeti.NumberTheory.ClassFieldTheory.Global.Kummer.Index
 import TauCeti.NumberTheory.QuadraticForm.Global.Nonsquare
 import TauCeti.NumberTheory.QuadraticForm.Global.ProductFormula
 import TauCeti.NumberTheory.QuadraticForm.Global.Transport.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert sign prescription
 
-Let `K` be a number field. **Hilbert sign prescription** (O'Meara 71:19a) says: if `S` is a finite
-set of finite places and `T` a finite set of real places of `K` with `#S + #T` even, and `b ∈ Kˣ`
-is a nonsquare in `K_v` for every `v ∈ S` and negative at every `w ∈ T`, then some `a ∈ Kˣ` has
+Let $`K` be a number field. *Hilbert sign prescription* (O'Meara 71:19a) says: if $`S` is a finite
+set of finite places and $`T` a finite set of real places of $`K` with $`\#S + \#T` even, and
+$`b \in K^x` is a nonsquare in $`K_v` for every $`v \in S` and negative at every $`w \in T`, then
+some $`a \in K^x` has
 
-`(a_v, b_v)_v = -1` for `v ∈ S ∪ T`,   `(a_v, b_v)_v = 1` at every other finite and real place.
+$`(a_v, b_v)_v = -1` for $`v \in S \cup T`, $`(a_v, b_v)_v = 1` at every other finite and real
+place.
 
-Hilbert's product formula only says that the sign pattern of a given pair has even support; it
-does not construct a pair with a prescribed pattern. The existence comes from the idele Hilbert
-character `φ_b(x) = ∏_v (x_v, b)_v` and the norm index theorem. For a number field `L ⊇ K` in which
-`b` is a square, `φ_b` vanishes on the principal ideles by the product formula, and on the idele
-norms `N_{L/K}(𝕀_L)` because every coordinate of an idele norm is a local norm. If `b` is a
-nonsquare somewhere then `ker φ_b` has index two, and if `N_{L/K}(C_L)` has index dividing two in
-`C_K`, as the norm index theorem `[C_K : N_{L/K}(C_L)] = [L : K]` gives for `L = K(√b)`, then
+Hilbert's product formula only says that the sign pattern of a given pair has even support; it does
+not construct a pair with a prescribed pattern. The existence comes from the idele Hilbert character
+$`\varphi_b(x) = \prod_v (x_v, b)_v` and the norm index theorem. For a number field $`L \supseteq K`
+in which $`b` is a square, $`\varphi_b` vanishes on the principal ideles by the product formula, and
+on the idele norms $`N_{L/K}(\mathbb{I}_L)` because every coordinate of an idele norm is a local
+norm. If $`b` is a nonsquare somewhere then $`\ker \varphi_b` has index two, and if $`N_{L/K}(C_L)`
+has index dividing two in $`C_K`, as the norm index theorem $`[C_K : N_{L/K}(C_L)] = [L : K]` gives
+for $`L = K(\sqrt{b})`, then
 
-`ker φ_b = Kˣ · N_{L/K}(𝕀_L)`.
+$`\ker \varphi_b = K^x \cdot N_{L/K}(\mathbb{I}_L)`.
 
-An idele that is a local non-norm exactly at the places of `S ∪ T` lies in `ker φ_b`, because
-`#S + #T` is even, so it is `a · N(y)` for some `a ∈ Kˣ`; this `a` has the prescribed symbols.
+An idele that is a local non-norm exactly at the places of $`S \cup T` lies in $`\ker \varphi_b`,
+because $`\#S + \#T` is even, so it is $`a \cdot N(y)` for some $`a \in K^x`; this $`a` has the
+prescribed symbols.
 
 This file proves the kernel description and sign prescription from Hilbert reciprocity
-(`hilbertSymbol_productFormula`) and the index bound for one `L`. The index bound is the Kummer
-case of the second fundamental inequality, the bound `[C_F : N_{L/F}(C_L)] ≤ p` for Galois
-extensions `L/F` of prime degree `p` with `μ_p ⊆ F`: at `p = 2`, together with the first
-inequality, it gives the norm index of `K(√b)/K` in `Type`, and `Shrink.ringEquiv K` transports
-sign prescription to number fields in any universe. Finally, choosing `b` by weak approximation
-gives the version in which `b` is not prescribed (O'Meara 71:19).
+({name (full := TauCeti.hilbertSymbol_productFormula)}`hilbertSymbol_productFormula`) and the index
+bound for one $`L`. The index bound is the Kummer case of the second fundamental inequality, the
+bound $`[C_F : N_{L/F}(C_L)] \le p` for Galois extensions $`L/F` of prime degree $`p` with
+$`\mu_p \subseteq F`: at $`p = 2`, together with the first inequality, it gives the norm index of
+$`K(\sqrt{b})/K` in {lean}`Type`, and {name}`Shrink.ringEquiv` applied to $`K` transports sign
+prescription to number fields in any universe. Finally, choosing $`b` by weak approximation gives
+the version in which $`b` is not prescribed (O'Meara 71:19).
 
 ## Main results
 
-* `TauCeti.NumberField.QuadraticForm.sup_range_ideleNormMap_eq_ker_ideleHilbertCharacter`:
-  `Kˣ · N_{L/K}(𝕀_L) = ker φ_b`, from the index bound.
-* `TauCeti.NumberField.QuadraticForm.exists_hilbertSymbol_eq_ite_of_index_dvd_two`: sign
+* {forward}`TauCeti.NumberField.QuadraticForm.sup_range_ideleNormMap_eq_ker_ideleHilbertCharacter`:
+  $`K^x \cdot N_{L/K}(\mathbb{I}_L) = \ker \varphi_b`, from the index bound.
+* {forward}`TauCeti.NumberField.QuadraticForm.exists_hilbertSymbol_eq_ite_of_index_dvd_two`: sign
   prescription from the index bound.
-* `TauCeti.NumberField.QuadraticForm.exists_hilbertSymbol_eq_ite`: sign prescription over every
-  number field.
-* `TauCeti.NumberField.QuadraticForm.exists_pair_hilbertSymbol_eq_ite`: a pair `a, b` with
+* {forward}`TauCeti.NumberField.QuadraticForm.exists_hilbertSymbol_eq_ite`: sign prescription over
+  every number field.
+* {forward}`TauCeti.NumberField.QuadraticForm.exists_pair_hilbertSymbol_eq_ite`: a pair $`a, b` with
   prescribed symbols at an even number of places.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 71:19 and 71:19a, with 65:21
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 71:19 and 71:19a, with 65:21
   for the norm index.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, §5 and §6.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, §5 and §6.
 -/
 
 public section
@@ -76,7 +84,7 @@ namespace TauCeti.NumberField.QuadraticForm
 variable {K : Type*} [Field K] [NumberField K]
 
 open scoped Classical in
-/-- With no place prescribed, `a = 1` has the prescribed symbols. -/
+/-- With no place prescribed, $`a = 1` has the prescribed symbols. -/
 private theorem exists_hilbertSymbol_eq_ite_empty (b : Kˣ) :
     ∃ a : Kˣ,
       (∀ v : HeightOneSpectrum (𝓞 K),
@@ -92,11 +100,12 @@ section Kernel
 variable {L : Type*} [Field L] [NumberField L] [Algebra K L] {b : Kˣ}
 
 open scoped Classical in
-/-- **The kernel of the idele Hilbert character.** Let `b ∈ Kˣ` be a nonsquare at some finite place
-or negative at some real place, and let `L` be a number field over `K` in which `b` is a square.
-Suppose that the idele-class norm group `N_{L/K}(C_L)` has index dividing two in `C_K`, as the norm
-index theorem gives for `L = K(√b)`. Then the kernel of `φ_b` is `Kˣ · N_{L/K}(𝕀_L)`, the
-subgroup of `𝕀_K` generated by the principal ideles and the idele norms. -/
+/-- *The kernel of the idele Hilbert character.* Let $`b \in K^x` be a nonsquare at some finite
+place or negative at some real place, and let {lean}`L` be a number field over {lean}`K` in which
+{lean}`b` is a square. Suppose that the idele-class norm group $`N_{L/K}(C_L)` has index dividing
+two in $`C_K`, as the norm index theorem gives for $`L = K(\sqrt{b})`. Then the kernel of
+$`\varphi_b` is $`K^x \cdot N_{L/K}(\mathbb{I}_L)`, the subgroup of $`\mathbb{I}_K` generated by the
+principal ideles and the idele norms. -/
 theorem sup_range_ideleNormMap_eq_ker_ideleHilbertCharacter (hb : IsSquare (algebraMap K L b))
     (hidx : (GlobalNumberFields.ideleClassNormMap K L).range.index ∣ 2)
     (hns : (∃ v : HeightOneSpectrum (𝓞 K), ¬IsSquare (v.unitAtFinitePlace b)) ∨
@@ -112,11 +121,12 @@ theorem sup_range_ideleNormMap_eq_ker_ideleHilbertCharacter (hb : IsSquare (alge
   · rwa [hker, ← GlobalNumberFields.index_range_ideleClassNormMap]
 
 open scoped Classical in
-/-- **Hilbert sign prescription from the norm index.** Let `L` be a number field over `K` in which
-`b ∈ Kˣ` is a square, such that `N_{L/K}(C_L)` has index dividing two in `C_K`. Let `S` be a finite
-set of finite places at which `b` is a nonsquare and `T` a finite set of real places at which `b` is
-negative, with `#S + #T` even. Then some `a ∈ Kˣ` has Hilbert symbol `(a, b)_v = -1` at the places
-of `S` and of `T`, and `1` at every other finite and real place. -/
+/-- *Hilbert sign prescription from the norm index.* Let {lean}`L` be a number field over {lean}`K`
+in which $`b \in K^x` is a square, such that $`N_{L/K}(C_L)` has index dividing two in $`C_K`. Let
+{lean}`S` be a finite set of finite places at which {lean}`b` is a nonsquare and {lean}`T` a finite
+set of real places at which {lean}`b` is negative, with $`\#S + \#T` even. Then some $`a \in K^x`
+has Hilbert symbol $`(a, b)_v = -1` at the places of {lean}`S` and of {lean}`T`, and $`1` at every
+other finite and real place. -/
 theorem exists_hilbertSymbol_eq_ite_of_index_dvd_two (hb : IsSquare (algebraMap K L b))
     (hidx : (GlobalNumberFields.ideleClassNormMap K L).range.index ∣ 2)
     (S : Finset (HeightOneSpectrum (𝓞 K))) (T : Finset {w : InfinitePlace K // w.IsReal})
@@ -151,7 +161,8 @@ end Kernel
 section Prescription
 
 open scoped Classical in
-/-- Hilbert sign prescription in `Type`, where the Kummer case of the second inequality applies. -/
+/-- Hilbert sign prescription in {lean}`Type`, where the Kummer case of the second inequality
+applies. -/
 private theorem exists_hilbertSymbol_eq_ite_zero {K₀ : Type} [Field K₀] [NumberField K₀] (b : K₀ˣ)
     (S : Finset (HeightOneSpectrum (𝓞 K₀))) (T : Finset {w : InfinitePlace K₀ // w.IsReal})
     (hS : ∀ v ∈ S, ¬IsSquare (v.unitAtFinitePlace b))
@@ -181,10 +192,10 @@ private theorem exists_hilbertSymbol_eq_ite_zero {K₀ : Type} [Field K₀] [Num
   exact exists_hilbertSymbol_eq_ite_of_index_dvd_two hb (hidx ▸ dvd_rfl) S T hS hT hST
 
 open scoped Classical in
-/-- **Hilbert sign prescription** (O'Meara 71:19a). Let `S` be a finite set of finite places at
-which `b ∈ Kˣ` is a nonsquare and `T` a finite set of real places at which `b` is negative, with
-`#S + #T` even. Then some `a ∈ Kˣ` has Hilbert symbol `(a, b)_v = -1` at the places of `S` and of
-`T`, and `1` at every other finite and real place. -/
+/-- *Hilbert sign prescription* (O'Meara 71:19a). Let {lean}`S` be a finite set of finite places at
+which $`b \in K^x` is a nonsquare and {lean}`T` a finite set of real places at which {lean}`b` is
+negative, with $`\#S + \#T` even. Then some $`a \in K^x` has Hilbert symbol $`(a, b)_v = -1` at the
+places of {lean}`S` and of {lean}`T`, and $`1` at every other finite and real place. -/
 theorem exists_hilbertSymbol_eq_ite (b : Kˣ)
     (S : Finset (HeightOneSpectrum (𝓞 K))) (T : Finset {w : InfinitePlace K // w.IsReal})
     (hS : ∀ v ∈ S, ¬IsSquare (v.unitAtFinitePlace b))
@@ -222,10 +233,10 @@ theorem exists_hilbertSymbol_eq_ite (b : Kˣ)
     simp [T₀, ew]
 
 open scoped Classical in
-/-- **Hilbert sign prescription with a free second argument** (O'Meara 71:19). For a finite set
-`S` of finite places and a finite set `T` of real places with `#S + #T` even, some `a, b ∈ Kˣ` have
-Hilbert symbol `(a, b)_v = -1` at the places of `S` and of `T`, and `1` at every other finite and
-real place. -/
+/-- *Hilbert sign prescription with a free second argument* (O'Meara 71:19). For a finite set
+{lean}`S` of finite places and a finite set {lean}`T` of real places with $`\#S + \#T` even, some
+$`a, b \in K^x` have Hilbert symbol $`(a, b)_v = -1` at the places of {lean}`S` and of {lean}`T`,
+and $`1` at every other finite and real place. -/
 theorem exists_pair_hilbertSymbol_eq_ite
     (S : Finset (HeightOneSpectrum (𝓞 K))) (T : Finset {w : InfinitePlace K // w.IsReal})
     (hST : Even (S.card + T.card)) :

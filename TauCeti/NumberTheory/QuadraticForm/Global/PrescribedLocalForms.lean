@@ -15,49 +15,54 @@ import TauCeti.NumberTheory.QuadraticForm.Global.Discrepancy
 import TauCeti.NumberTheory.QuadraticForm.Global.HasseSupport
 import TauCeti.NumberTheory.QuadraticForm.Global.Nonsquare
 import TauCeti.NumberTheory.QuadraticForm.Global.ProductFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global forms with prescribed local behavior, up to one representation
 
-Let `I` be an admissible system of local invariants of rank `n` over a number field `K`, and let
-`U_v` (at the finite places) and `R_w` (at the real places) be regular local forms realizing `I`.
-O'Meara's existence theorem 72:1 produces a regular global form isometric to `U_v` and `R_w` at
+Let $`I` be an admissible system of local invariants of rank $`n` over a number field $`K`, and let
+$`U_v` (at the finite places) and $`R_w` (at the real places) be regular local forms realizing $`I`.
+O'Meara's existence theorem 72:1 produces a regular global form isometric to $`U_v` and $`R_w` at
 every place. This file carries out its construction up to the one step that needs the local-global
 principle for representations.
 
-1. A regular global form `W` of rank `n` with the global discriminant of `I` is chosen isometric to
-   `R_w` at every real place, by approximating diagonal coefficients.
-2. The finite places where `W_v` and `U_v` are not isometric are those where their Hasse signs
+1. A regular global form $`W` of rank $`n` with the global discriminant of $`I` is chosen isometric
+   to $`R_w` at every real place, by approximating diagonal coefficients.
+2. The finite places where $`W_v` and $`U_v` are not isometric are those where their Hasse signs
    differ. There are finitely many of them, and an even number, because both Hasse products are
    one and the real Hasse signs agree.
-3. Weak approximation gives `β ∈ Kˣ` positive at every real place and a nonsquare at each of these
-   places, and Hilbert sign prescription gives `α ∈ Kˣ` with `(α, β)_v = -1` exactly there.
+3. Weak approximation gives $`\beta \in K^x` positive at every real place and a nonsquare at each of
+   these places, and Hilbert sign prescription gives $`\alpha \in K^x` with
+   $`(\alpha, \beta)_v = -1` exactly there.
 
-So `W_v ≅ U_v` exactly when `(α, β)_v = 1`. With the correction planes `P = ⟨1, -β⟩` and
-`P' = ⟨α, -αβ⟩`, the plane `P'` is then represented by `P ⊥ W` at every finite and real place, and
-any representation of `P'` by `P ⊥ W` over `K` yields a regular global form whose system of local
-invariants is `I`.
+So $`W_v \cong U_v` exactly when $`(\alpha, \beta)_v = 1`. With the correction planes
+$`P = \langle1, -\beta\rangle` and $`P' = \langle\alpha, -\alpha\beta\rangle`, the plane $`P'` is
+then represented by $`P \bot W` at every finite and real place, and any representation of $`P'` by
+$`P \bot W` over $`K` yields a regular global form whose system of local invariants is $`I`.
 
-The Hasse product formula for `W` is Hilbert reciprocity
-(`QuadraticForm.globalInvariants_hasseProduct_eq_one`), and the choice of `α` is Hilbert sign
-prescription (`TauCeti.NumberField.QuadraticForm.exists_hilbertSymbol_eq_ite`), so both steps hold
-over every number field.
+The Hasse product formula for $`W` is Hilbert reciprocity
+({name}`QuadraticForm.globalInvariants_hasseProduct_eq_one`), and the choice of $`\alpha` is Hilbert
+sign prescription ({name}`TauCeti.NumberField.QuadraticForm.exists_hilbertSymbol_eq_ite`), so both
+steps hold over every number field.
 
 ## Main results
 
-Both results are in the namespace `TauCeti.NumberField.QuadraticForm.GlobalFormInvariants`.
+Both results are in the namespace {name}`TauCeti.NumberField.QuadraticForm.GlobalFormInvariants`.
 
-* `IsLocalRealization.exists_atFinitePlace_equivalent_iff_hilbertSymbol_eq_one`:
-  a first global approximation `W` and elements `α, β` with `W_v ≅ U_v ↔ (α, β)_v = 1` at every
-  finite place, `W_w ≅ R_w` at every real place and `β` positive at every real place.
-* `IsLocalRealization.exists_locallyRepresents_prod`:
-  `⟨α, -αβ⟩` is locally represented by `⟨1, -β⟩ ⊥ W`, and a global representation gives a regular
-  global form whose system of local invariants is `I`.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsLocalRealization.exists_atFinitePlace_equivalent_iff_hilbertSymbol_eq_one)}`IsLocalRealization.exists_atFinitePlace_equivalent_iff_hilbertSymbol_eq_one`:
+  a first global approximation $`W` and elements $`\alpha, \beta` with
+  $`W_v \cong U_v \leftrightarrow (\alpha, \beta)_v = 1` at every finite place, $`W_w \cong R_w` at
+  every real place and $`\beta` positive at every real place.
+* {forward (full := TauCeti.NumberField.QuadraticForm.GlobalFormInvariants.IsLocalRealization.exists_locallyRepresents_prod)}`IsLocalRealization.exists_locallyRepresents_prod`:
+  $`\langle\alpha, -\alpha\beta\rangle` is locally represented by $`\langle1, -\beta\rangle \bot W`,
+  and a global representation gives a regular global form whose system of local invariants is $`I`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 72:1, with 71:19a for the
-  choice of `α`.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 72:1, with 71:19a for the
+  choice of $`\alpha`.
 -/
 
 public section
@@ -71,11 +76,11 @@ variable {K : Type*} [Field K] [NumberField K] {I : GlobalFormInvariants K}
     _root_.QuadraticForm (v.adicCompletion K) (Fin I.rank → v.adicCompletion K)}
   {R : {w : InfinitePlace K // w.IsReal} → _root_.QuadraticForm ℝ (Fin I.rank → ℝ)}
 
-/-- **The approximation and correction data of O'Meara 72:1.** Let `U_v` and `R_w` be local forms
-realizing an admissible system `I`. Then there are a regular global form `W` of rank `I.rank` with
-the global discriminant of `I`, isometric to `R_w` at every real place, and `α, β ∈ Kˣ`, with `β`
-positive at every real place, such that `W_v ≅ U_v` exactly when `(α, β)_v = 1`, at every finite
-place `v`. -/
+/-- *The approximation and correction data of O'Meara 72:1.* Let $`U_v` and $`R_w` be local forms
+realizing an admissible system {lean}`I`. Then there are a regular global form $`W` of rank
+{lean}`I.rank` with the global discriminant of {lean}`I`, isometric to $`R_w` at every real place,
+and $`\alpha, \beta \in K^x`, with $`\beta` positive at every real place, such that $`W_v \cong U_v`
+exactly when $`(\alpha, \beta)_v = 1`, at every finite place $`v`. -/
 theorem exists_atFinitePlace_equivalent_iff_hilbertSymbol_eq_one
     (hI : I.IsAdmissible) (hL : I.IsLocalRealization U R) :
     ∃ (W : _root_.QuadraticForm K (Fin I.rank → K)) (hW : W.Nondegenerate) (a b : Kˣ),
@@ -132,11 +137,13 @@ theorem exists_atFinitePlace_equivalent_iff_hilbertSymbol_eq_one
   · simp [hv, (hmemT v).mp hv]
   · simpa [hv] using not_not.mp ((hmemT v).not.mp hv)
 
-/-- **O'Meara 72:1 up to one global representation.** Let `U_v` and `R_w` be local forms realizing
-an admissible system `I`. Then there are a regular global form `W` of rank `I.rank` and
-`α, β ∈ Kˣ` such that `⟨α, -αβ⟩` is represented by `⟨1, -β⟩ ⊥ W` at every finite and real place,
-and such that, if `⟨α, -αβ⟩` is represented by `⟨1, -β⟩ ⊥ W` over `K`, some regular global form on
-`K ^ I.rank` has `I` as its system of local invariants. -/
+/-- *O'Meara 72:1 up to one global representation.* Let $`U_v` and $`R_w` be local forms realizing
+an admissible system {lean}`I`. Then there are a regular global form $`W` of rank {lean}`I.rank` and
+$`\alpha, \beta \in K^x` such that $`\langle\alpha, -\alpha\beta\rangle` is represented by
+$`\langle1, -\beta\rangle \bot W` at every finite and real place, and such that, if
+$`\langle\alpha, -\alpha\beta\rangle` is represented by $`\langle1, -\beta\rangle \bot W` over
+{lean}`K`, some regular global form on {lean}`Fin I.rank → K` has {lean}`I` as its system of local
+invariants. -/
 theorem exists_locallyRepresents_prod
     (hI : I.IsAdmissible) (hL : I.IsLocalRealization U R) :
     ∃ (W : _root_.QuadraticForm K (Fin I.rank → K)) (_ : W.Nondegenerate) (a b : Kˣ),

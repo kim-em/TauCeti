@@ -12,6 +12,9 @@ public import TauCeti.Topology.Algebra.QuadraticForm.OrthogonalGroup.Congr
 public import TauCeti.Topology.Algebra.QuadraticForm.OrthogonalGroup.SpecialOrthogonal
 public import Mathlib.NumberTheory.Padics.ProperSpace
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible compact-open subgroups for orthogonal and Spin groups
@@ -19,8 +22,8 @@ import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Projection
 A restricted product of the local orthogonal, special orthogonal, and Spin groups needs compatible
 reference subgroups at every prime. The independent data are a compact-open subgroup of the local
 orthogonal group and one of the local Spin group. The special orthogonal subgroup is derived by
-intersecting the orthogonal subgroup with `SO`, and compatibility asks that the local Spin
-projection land in this intersection.
+intersecting the orthogonal subgroup with $`\operatorname{SO}`, and compatibility asks that the
+local Spin projection land in this intersection.
 
 This file packages the independent families, their compactness and openness, the almost-everywhere
 integrality of rational points, and the compatibility condition. It derives the special orthogonal
@@ -29,48 +32,48 @@ and almost-everywhere integrality for rational special orthogonal points. In par
 separately chosen special orthogonal family can drift away from the orthogonal family.
 
 New tuples are obtained from old ones by shrinking: intersecting the orthogonal reference
-subgroups with open subgroups `W p` that contain them at almost every prime, and the Spin ones
-with the preimages of the `W p`, gives a compatible tuple agreeing with the original at almost
+subgroups with open subgroups $`W(p)` that contain them at almost every prime, and the Spin ones
+with the preimages of the $`W(p)`, gives a compatible tuple agreeing with the original at almost
 every prime. This is how tuples differing at finitely many primes, such as level structures at a
 single prime, arise.
 
-Tuples are also functorial in the quadratic space: a rational isometry `e : Q ≃ Q'` carries a tuple
-for `Q` to one for `Q'` by applying the local isometries `e ⊗ ℚ_p` at every prime. The local
-isometries are homeomorphisms of the local point groups, so compactness and openness are
-preserved, and they carry the derived special orthogonal family of one tuple to that of the other.
-At every prime they restrict to bijections of all three reference subgroups, which is the hypothesis
-under which a rational isometry identifies the finite adelic groups and class sets of the two
-tuples.
+Tuples are also functorial in the quadratic space: a rational isometry $`e : Q \simeq Q'` carries a
+tuple for $`Q` to one for $`Q'` by applying the local isometries $`e \otimes \mathbb{Q}_p` at every
+prime. The local isometries are homeomorphisms of the local point groups, so compactness and
+openness are preserved, and they carry the derived special orthogonal family of one tuple to that of
+the other. At every prime they restrict to bijections of all three reference subgroups, which is the
+hypothesis under which a rational isometry identifies the finite adelic groups and class sets of the
+two tuples.
 
 The topology on every group is the canonical one inherited from the ambient finite-dimensional
 algebra; the package stores no topology of its own.
 
 ## Main definitions
 
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens`: compatible orthogonal and Spin compact-open
-  reference families for a rational quadratic space.
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.specialOrthogonal`: the derived local special
-  orthogonal family.
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.spinToSpecialOrthogonal`: the local Spin projection
-  restricted to the reference subgroups.
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.infOpenSubgroup`: the shrinking of a tuple by a
-  family of open subgroups of the local orthogonal groups.
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.map`: the transport of a tuple along a rational
-  isometry.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens`: compatible orthogonal and Spin
+  compact-open reference families for a rational quadratic space.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.specialOrthogonal`: the derived local
+  special orthogonal family.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.spinToSpecialOrthogonal`: the local Spin
+  projection restricted to the reference subgroups.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.infOpenSubgroup`: the shrinking of a tuple
+  by a family of open subgroups of the local orthogonal groups.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.map`: the transport of a tuple along a
+  rational isometry.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.map_specialOrthogonal`: transport carries the
-  derived special orthogonal family along.
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.bijOn_map_orthogonal`, and its Spin and special
-  orthogonal versions: the local isometries match the reference subgroups of a tuple with those of
-  its transport at every prime.
-* `TauCeti.QuadraticMap.OrthogonalCompactOpens.map_refl` and
-  `TauCeti.QuadraticMap.OrthogonalCompactOpens.map_trans`: transport is functorial.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.map_specialOrthogonal`: transport carries
+  the derived special orthogonal family along.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.bijOn_map_orthogonal`, and its Spin and
+  special orthogonal versions: the local isometries match the reference subgroups of a tuple with
+  those of its transport at every prime.
+* {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.map_refl` and
+  {forward}`TauCeti.QuadraticMap.OrthogonalCompactOpens.map_trans`: transport is functorial.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
 -/
 
 public section
@@ -90,9 +93,10 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V]
 rational quadratic space.
 
 The special orthogonal reference subgroup is deliberately not a field: it is recovered as the
-preimage of `orthogonal p` under `SO(Q_p) → O(Q_p)`. The compatibility field is phrased using
-the Spin-to-special-orthogonal projection, so it supplies the restricted map needed by adelic
-special orthogonal points rather than merely a map into the full orthogonal group. -/
+preimage of $`\operatorname{orthogonal}(p)` under $`\operatorname{SO}(Q_p) \to O(Q_p)`. The
+compatibility field is phrased using the Spin-to-special-orthogonal projection, so it supplies the
+restricted map needed by adelic special orthogonal points rather than merely a map into the full
+orthogonal group. -/
 @[ext]
 structure OrthogonalCompactOpens (Q : QuadraticForm ℚ V) where
   /-- The compact-open reference subgroup of the local orthogonal group. -/
@@ -144,14 +148,14 @@ theorem mem_specialOrthogonal_iff (p : Nat.Primes)
   Iff.rfl
 
 /-- The derived special orthogonal reference subgroup is open, being the preimage of an open
-subgroup under the continuous inclusion `SO(Q_p) → O(Q_p)`. -/
+subgroup under the continuous inclusion $`\operatorname{SO}(Q_p) \to O(Q_p)`. -/
 theorem isOpen_specialOrthogonal (p : Nat.Primes) :
     IsOpen (U.specialOrthogonal p : Set (specialOrthogonalGroup (Q.baseChange ℚ_[p]))) :=
   (U.isOpen_orthogonal p).preimage
     (_root_.QuadraticMap.continuous_specialOrthogonalToOrthogonal (Q.baseChange ℚ_[p]))
 
 /-- The derived special orthogonal reference subgroup is compact, being the preimage of a compact
-subgroup under the closed embedding `SO(Q_p) → O(Q_p)`. -/
+subgroup under the closed embedding $`\operatorname{SO}(Q_p) \to O(Q_p)`. -/
 theorem isCompact_specialOrthogonal (p : Nat.Primes) :
     IsCompact (U.specialOrthogonal p : Set (specialOrthogonalGroup (Q.baseChange ℚ_[p]))) :=
   (_root_.QuadraticMap.isClosedEmbedding_specialOrthogonalToOrthogonal
@@ -217,11 +221,12 @@ section InfOpenSubgroup
 
 variable [FiniteDimensional ℚ V]
 
-/-- Intersect the orthogonal reference subgroups of `U` with open subgroups `W p` of the local
-orthogonal groups, and the Spin reference subgroups with the preimages of the `W p`. When
-`U.orthogonal p ≤ W p` at almost every prime, as for a family `W` that is `⊤` away from finitely
-many primes, the result is again a compatible compact-open tuple. It agrees with `U` at almost
-every prime and is contained in `U` at every prime. -/
+/-- Intersect the orthogonal reference subgroups of {lean}`U` with open subgroups $`W(p)` of the
+local orthogonal groups, and the Spin reference subgroups with the preimages of the $`W(p)`. When
+$`\operatorname{orthogonal}(U, p) \le W(p)` at almost every prime, as for a family {lean}`W` that is
+{lean}`(⊤ : OpenSubgroup (orthogonalGroup (Q.baseChange ℚ_[2])))` away from finitely many primes,
+the result is again a compatible compact-open tuple. It agrees with {lean}`U` at almost every prime
+and is contained in {lean}`U` at every prime. -/
 def infOpenSubgroup (W : ∀ p : Nat.Primes, OpenSubgroup (orthogonalGroup (Q.baseChange ℚ_[p])))
     (hW : ∀ᶠ p in cofinite, U.orthogonal p ≤ W p) : OrthogonalCompactOpens Q where
   orthogonal p := U.orthogonal p ⊓ W p
@@ -248,13 +253,14 @@ def infOpenSubgroup (W : ∀ p : Nat.Primes, OpenSubgroup (orthogonalGroup (Q.ba
 variable (W : ∀ p : Nat.Primes, OpenSubgroup (orthogonalGroup (Q.baseChange ℚ_[p])))
   (hW : ∀ᶠ p in cofinite, U.orthogonal p ≤ W p)
 
-/-- The orthogonal reference subgroups of the shrunken tuple are the intersections with `W`. -/
+/-- The orthogonal reference subgroups of the shrunken tuple are the intersections with {lean}`W`.
+-/
 @[simp]
 theorem infOpenSubgroup_orthogonal (p : Nat.Primes) :
     (U.infOpenSubgroup W hW).orthogonal p = U.orthogonal p ⊓ W p :=
   (rfl)
 
-/-- The Spin reference subgroups of the shrunken tuple are cut out by the preimages of `W`. -/
+/-- The Spin reference subgroups of the shrunken tuple are cut out by the preimages of {lean}`W`. -/
 @[simp]
 theorem infOpenSubgroup_spin (p : Nat.Primes) :
     (U.infOpenSubgroup W hW).spin p =
@@ -262,22 +268,22 @@ theorem infOpenSubgroup_spin (p : Nat.Primes) :
         (CliffordAlgebra.spinToOrthogonal (Q.baseChange ℚ_[p])) :=
   (rfl)
 
-/-- The shrunken orthogonal reference subgroups are contained in those of `U`. -/
+/-- The shrunken orthogonal reference subgroups are contained in those of {lean}`U`. -/
 theorem infOpenSubgroup_orthogonal_le (p : Nat.Primes) :
     (U.infOpenSubgroup W hW).orthogonal p ≤ U.orthogonal p :=
   inf_le_left
 
-/-- The shrunken Spin reference subgroups are contained in those of `U`. -/
+/-- The shrunken Spin reference subgroups are contained in those of {lean}`U`. -/
 theorem infOpenSubgroup_spin_le (p : Nat.Primes) :
     (U.infOpenSubgroup W hW).spin p ≤ U.spin p :=
   inf_le_left
 
-/-- The shrunken tuple has the orthogonal reference subgroups of `U` at almost every prime. -/
+/-- The shrunken tuple has the orthogonal reference subgroups of {lean}`U` at almost every prime. -/
 theorem eventually_infOpenSubgroup_orthogonal_eq :
     ∀ᶠ p in cofinite, (U.infOpenSubgroup W hW).orthogonal p = U.orthogonal p :=
   hW.mono fun _ hp ↦ inf_eq_left.mpr hp
 
-/-- The shrunken tuple has the Spin reference subgroups of `U` at almost every prime. -/
+/-- The shrunken tuple has the Spin reference subgroups of {lean}`U` at almost every prime. -/
 theorem eventually_infOpenSubgroup_spin_eq :
     ∀ᶠ p in cofinite, (U.infOpenSubgroup W hW).spin p = U.spin p := by
   filter_upwards [hW] with p hp
@@ -292,11 +298,12 @@ section Isometry
 variable {V' : Type*} [AddCommGroup V'] [Module ℚ V'] {Q' : QuadraticForm ℚ V'}
   (e : Q.IsometryEquiv Q')
 
-/-- Transport a compatible compact-open tuple along a rational isometry `e : Q ≃ Q'`: at every
-prime the orthogonal and Spin reference subgroups are carried to those of `Q'` by the local
-isometry `e ⊗ ℚ_p`. The derived special orthogonal family is carried along as well
-(`map_specialOrthogonal`), so the local isometries restrict to bijections of all three families of
-reference subgroups (`bijOn_map_orthogonal` and its Spin and special orthogonal versions). -/
+/-- Transport a compatible compact-open tuple along a rational isometry $`e : Q \simeq Q'`: at every
+prime the orthogonal and Spin reference subgroups are carried to those of {lean}`Q'` by the local
+isometry $`e \otimes \mathbb{Q}_p`. The derived special orthogonal family is carried along as well
+({forward}`map_specialOrthogonal`), so the local isometries restrict to bijections of all three
+families of reference subgroups ({forward}`bijOn_map_orthogonal` and its Spin and special orthogonal
+versions). -/
 def map : OrthogonalCompactOpens Q' where
   orthogonal p := (U.orthogonal p).map ((e.baseChange ℚ_[p]).orthogonalGroupCongr : _ →* _)
   spin p := (U.spin p).map ((e.baseChange ℚ_[p]).spinGroupEquiv : _ →* _)
@@ -358,23 +365,23 @@ theorem map_specialOrthogonal (p : Nat.Primes) :
     _root_.QuadraticMap.IsometryEquiv.specialOrthogonalGroupCongr_symm,
     _root_.QuadraticMap.IsometryEquiv.orthogonalGroupCongr_symm]
 
-/-- The local isometry `e ⊗ ℚ_p` restricts to a bijection between the orthogonal reference
-subgroups of a tuple and of its transport. -/
+/-- The local isometry $`e \otimes \mathbb{Q}_p` restricts to a bijection between the orthogonal
+reference subgroups of a tuple and of its transport. -/
 theorem bijOn_map_orthogonal (p : Nat.Primes) :
     Set.BijOn (e.baseChange ℚ_[p]).orthogonalGroupCongr (U.orthogonal p)
       ((U.map e).orthogonal p) := by
   rw [map_orthogonal, Subgroup.coe_map, MonoidHom.coe_ofClass]
   exact (e.baseChange ℚ_[p]).orthogonalGroupCongr.injective.injOn.bijOn_image
 
-/-- The local Spin equivalence induced by `e ⊗ ℚ_p` restricts to a bijection between the Spin
-reference subgroups of a tuple and of its transport. -/
+/-- The local Spin equivalence induced by $`e \otimes \mathbb{Q}_p` restricts to a bijection between
+the Spin reference subgroups of a tuple and of its transport. -/
 theorem bijOn_map_spin (p : Nat.Primes) :
     Set.BijOn (e.baseChange ℚ_[p]).spinGroupEquiv (U.spin p) ((U.map e).spin p) := by
   rw [map_spin, Subgroup.coe_map, MonoidHom.coe_ofClass]
   exact (e.baseChange ℚ_[p]).spinGroupEquiv.injective.injOn.bijOn_image
 
-/-- The local isometry `e ⊗ ℚ_p` restricts to a bijection between the derived special orthogonal
-reference subgroups of a tuple and of its transport. -/
+/-- The local isometry $`e \otimes \mathbb{Q}_p` restricts to a bijection between the derived
+special orthogonal reference subgroups of a tuple and of its transport. -/
 theorem bijOn_map_specialOrthogonal (p : Nat.Primes) :
     Set.BijOn (e.baseChange ℚ_[p]).specialOrthogonalGroupCongr (U.specialOrthogonal p)
       ((U.map e).specialOrthogonal p) := by

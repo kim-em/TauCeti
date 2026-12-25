@@ -13,38 +13,44 @@ import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.Normed.Ring.UnitBall
 import TauCeti.RingTheory.PowerSeries.Dvd
 import TauCeti.RingTheory.PowerSeries.UnitBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic correction in a ramified theta exponent
 
-Let `K` be an ultrametric normed field and `π ∈ K` with `π ≠ 0` and `‖π‖ < 1`, as for a
-ramified multiplier with `π² = -p`. The normalized rescaling difference
-`F(X) - F(πX) / (-π²)` multiplies the coefficient of `Xⁿ` by `1 + π ^ (n - 2)` for `n ≥ 2`: by
-`2` in degree two and by a unit congruent to `1` modulo `π` in higher degrees, while in degrees
-`0` and `1` the multiplier has norm greater than one. Thus, when `2` has an inverse in the closed
-unit ball and `Y` is normalized (`π` divides its constant term and the quadratic coefficient of
-`Y²` is congruent to `1`), an approximation of this difference by `l Y²` modulo `π` recovers the
-exponent `F` modulo `π`, with a correction in degree two.
+Let $`K` be an ultrametric normed field and $`\pi \in K` with $`\pi \ne 0` and $`\|\pi\| < 1`, as
+for a ramified multiplier with $`\pi^2 = -p`. The normalized rescaling difference
+$`F(X) - F(\pi X) / (-\pi^2)` multiplies the coefficient of $`X^n` by $`1 + \pi^{n - 2}` for
+$`n \ge 2`: by $`2` in degree two and by a unit congruent to $`1` modulo $`\pi` in higher degrees,
+while in degrees $`0` and $`1` the multiplier has norm greater than one. Thus, when $`2` has an
+inverse in the closed unit ball and $`Y` is normalized ($`\pi` divides its constant term and the
+quadratic coefficient of $`Y^2` is congruent to $`1`), an approximation of this difference by
+$`l Y^2` modulo $`\pi` recovers the exponent $`F` modulo $`\pi`, with a correction in degree two.
 
 ## Main results
 
-* `TauCeti.exists_map_eq_and_C_dvd_sub_ramified_exponent`: under these conditions, `F` lifts to
-  a power series `G` over the closed unit ball with `C π ∣ G - l (Y² - X²/2)`.
+* {forward}`TauCeti.exists_map_eq_and_C_dvd_sub_ramified_exponent`: under these conditions, $`F`
+  lifts to a power series $`G` over the closed unit ball with $`C \pi \mid G - l (Y^2 - X^2/2)`.
 
-The lifting step, `TauCeti.exists_map_eq_and_C_dvd_sub_of_norm_coeff_le`, is in
-`TauCeti.RingTheory.PowerSeries.UnitBall`. The norm bounds on the coefficient multipliers,
-`TauCeti.norm_one_add_pow_eq_one` and `TauCeti.one_le_norm_one_add_inv_pow_mul_pow`, are in
-`TauCeti.Analysis.Normed.Ring.Ultra`.
+The lifting step, {name}`TauCeti.exists_map_eq_and_C_dvd_sub_of_norm_coeff_le`, is in
+{module}`TauCeti.RingTheory.PowerSeries.UnitBall`. The norm bounds on the coefficient multipliers,
+{name}`TauCeti.norm_one_add_pow_eq_one` and {name}`TauCeti.one_le_norm_one_add_inv_pow_mul_pow`, are
+in {module}`TauCeti.Analysis.Normed.Ring.Ultra`.
 
 ## Provenance
 
 * This is the coefficient calculation of
-  `New.CMLattice.exists_seriesToCp_eq_exponentSeries_of_ramified` in
-  `grh/src/New/Derivatives/FormalGroup/Exponent.lean` of
+  [New.CMLattice.exists\_seriesToCp\_eq\_exponentSeries\_of\_ramified][Exponent-446] in
+  [grh/src/New/Derivatives/FormalGroup/Exponent.lean][Exponent] of
   [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207)
   (Apache 2.0, Copyright 2026 Anthropic, PBC).
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #49061](https://github.com/TauCetiProject/TauCeti/pull/49061).
+
+[Exponent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean
+[Exponent-446]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean#L446
 -/
 
 public section
@@ -53,15 +59,15 @@ open PowerSeries IsUltrametricDist
 
 namespace TauCeti
 
-/-- The normalized rescaling difference multiplies the coefficient of `Xⁿ` by
-`1 + (π ^ 2)⁻¹ * π ^ n`. -/
+/-- The normalized rescaling difference multiplies the coefficient of $`X^n` by
+$`1 + (\pi^2)^{-1} \cdot \pi^n`. -/
 private theorem coeff_sub_smul_rescale {K : Type*} [Field K] (π : K) (F : K⟦X⟧) (n : ℕ) :
     coeff n (F - (-(π ^ 2))⁻¹ • rescale π F) = (1 + (π ^ 2)⁻¹ * π ^ n) * coeff n F := by
   simp only [map_sub, coeff_smul, coeff_rescale, smul_eq_mul, inv_neg]
   ring
 
-/-- The model `l (a - 2⁻¹ [m = 0])` reproduces `l a` after multiplication by `1 + π ^ m`, up to
-an error of norm at most `‖π‖`. -/
+/-- The model $`l (a - 2^{-1} [m = 0])` reproduces {lean}`l * a` after multiplication by
+$`1 + \pi^m`, up to an error of norm at most $`\|\pi\|`. -/
 private theorem norm_ramified_model_error {K : Type*} [NormedField K]
     {π l a : K} (hπ : ‖π‖ ≤ 1) (hl : ‖l‖ ≤ 1) (ha : ‖a‖ ≤ 1) (m : ℕ)
     (hquad : m = 0 → ‖a - 1‖ ≤ ‖π‖) (h₂ : (2 : K) ≠ 0) :
@@ -82,8 +88,8 @@ private theorem norm_ramified_model_error {K : Type*} [NormedField K]
     exact norm_mul_le_of_norm_le_one_right
       ((norm_mul_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _) hl).trans ha)) π
 
-/-- The coefficientwise form of the main theorem over `K`: every coefficient of
-`F - l (Y² - X²/2)` has norm at most `‖π‖`. -/
+/-- The coefficientwise form of the main theorem over {lean}`K`: every coefficient of
+$`F - l (Y^2 - X^2/2)` has norm at most $`\|\pi\|`. -/
 private theorem norm_coeff_ramified_exponent_sub_le {K : Type*} [NormedField K]
     [IsUltrametricDist K] {π l : K} {F Y : K⟦X⟧} (hπ₀ : π ≠ 0) (hπ : ‖π‖ < 1) (h₂ : ‖(2 : K)‖ = 1)
     (hl : ‖l‖ ≤ 1) (hY₀ : ∀ n < 2, ‖coeff n (Y ^ 2)‖ ≤ ‖π‖)
@@ -121,13 +127,14 @@ private theorem norm_coeff_ramified_exponent_sub_le {K : Type*} [NormedField K]
   rw [sub_sub_sub_cancel_right, ← mul_sub, norm_mul, norm_one_add_pow_eq_one h₂ hπ, one_mul] at he
   simpa only [hidx] using he
 
-/-- **Recovering an integral exponent from its ramified rescaling congruence.** Let `K` be an
-ultrametric normed field and `π` an element of its closed unit ball with `π ≠ 0` and `‖π‖ < 1`
-(so `0 < ‖π‖ < 1`), and suppose `2` has an inverse `half` in the closed unit ball. Let `Y` be a
-power series over the closed unit ball with `π ∣ Y(0)` and with quadratic coefficient of `Y²`
-congruent to `1` modulo `π`. If the normalized rescaling difference `F(X) - F(πX) / (-π²)`
-differs from `l Y²` by coefficients of norm at most `‖π‖`, then `F` lifts to a power series `G`
-over the closed unit ball with `G ≡ l (Y² - half X²)` modulo the constant series `C π`. -/
+/-- *Recovering an integral exponent from its ramified rescaling congruence.* Let {lean}`K` be an
+ultrametric normed field and {lean}`π` an element of its closed unit ball with $`\pi \ne 0` and
+$`\|\pi\| < 1` (so $`0 < \|\pi\| < 1`), and suppose $`2` has an inverse {lean}`half` in the closed
+unit ball. Let {lean}`Y` be a power series over the closed unit ball with $`\pi \mid Y(0)` and with
+quadratic coefficient of $`Y^2` congruent to $`1` modulo {lean}`π`. If the normalized rescaling
+difference $`F(X) - F(\pi X) / (-\pi^2)` differs from $`l Y^2` by coefficients of norm at most
+$`\|\pi\|`, then {lean}`F` lifts to a power series $`G` over the closed unit ball with
+$`G \equiv l(Y^2 - \operatorname{half}(X^2))` modulo the constant series {lean}`C π`. -/
 theorem exists_map_eq_and_C_dvd_sub_ramified_exponent {K : Type*} [NormedField K]
     [IsUltrametricDist K] {π l half : Subring.unitClosedBall K} {Y : (Subring.unitClosedBall K)⟦X⟧}
     {F : K⟦X⟧} (hπ₀ : π ≠ 0) (hπ : ‖(π : K)‖ < 1) (hhalf : 2 * half = 1)

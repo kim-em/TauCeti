@@ -10,20 +10,24 @@ public import TauCeti.Analysis.Submultiplicative
 public import TauCeti.NumberTheory.Padics.Basic
 import TauCeti.NumberTheory.Padics.Distribution.Amice.Norm
 
+set_option doc.verso true
+
 /-!
 # Derivative norm bounds from prime-power coefficients
 
-For a formal parameter `T`, a unit coefficient of `T(ϖ X) / ϖ` in each degree `p ^ (f * j)`
-forces a lower bound on the derivative norms at those degrees. The factorial in the derivative
-contributes the radius `p ^ (-1 / (p - 1))`. A submultiplicative sequence dominating these norms
-then satisfies the resulting exponential lower bound in every degree. Such lower bounds on norms
-are used to show sharpness of divisibility estimates for derivatives on formal groups.
+For a formal parameter $`T`, a unit coefficient of $`T(\varpi X) / \varpi` in each degree
+$`p^{f \cdot j}` forces a lower bound on the derivative norms at those degrees. The factorial in the
+derivative contributes the radius $`p^{-1 / (p - 1)}`. A submultiplicative sequence dominating these
+norms then satisfies the resulting exponential lower bound in every degree. Such lower bounds on
+norms are used to show sharpness of divisibility estimates for derivatives on formal groups.
 
-This is the prime-power step and the passage to arbitrary degrees in
-`New.CMLattice.katz_divisibility_limit` of [lsernau/grh-lean][one-curve], using the mathematical
-input of `New.CMLattice.pow_le_maxDerivNorm_of_eq_primeNorm_pow` in the same file.
+This is the prime-power step and the passage to arbitrary degrees in the source's Katz divisibility
+limit theorem of [lsernau/grh-lean][one-curve], using the mathematical input of
+[New.CMLattice.pow\_le\_maxDerivNorm\_of\_eq\_primeNorm\_pow][OneCurve-313] in the same
+file.
 
 [one-curve]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Sharpness/OneCurve.lean
+[OneCurve-313]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/OneCurve.lean#L313
 -/
 
 public section
@@ -32,10 +36,10 @@ open Filter TauCeti
 
 namespace Submultiplicative
 
-/-- For a parameter whose rescaling divided by `ϖ` has coefficient norm at least one in the
-Frobenius degrees `p ^ (f * j)`, a submultiplicative sequence dominating its
+/-- For a parameter whose rescaling divided by {lean}`ϖ` has coefficient norm at least one in the
+Frobenius degrees $`p^{f \cdot j}`, a submultiplicative sequence dominating its
 factorial-weighted coefficient norms at these degrees is bounded below by
-`(p ^ (-1 / (p - 1)) / ‖ϖ‖) ^ n` in every degree `n`. -/
+$`(p^{-1 / (p - 1)} / \|\varpi\|)^n` in every degree {lean}`n`. -/
 theorem pow_le_of_padic_rescale_coeff {u : ℕ → ℝ} (hu : Submultiplicative u)
     (p : ℕ) [Fact p.Prime] {K : Type*} [NormedField K]
     [NormedAlgebra ℚ_[p] K] (T : PowerSeries K) {ϖ : K} (hϖ : ϖ ≠ 0) {f : ℕ} (hf : 0 < f)

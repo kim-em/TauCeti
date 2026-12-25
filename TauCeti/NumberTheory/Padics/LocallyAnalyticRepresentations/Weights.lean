@@ -12,44 +12,51 @@ public import TauCeti.RingTheory.AlgebraicCharacter
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Order.Interval.Finset.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weights and twists of the locally analytic principal series of `GL_n`
+# Weights and twists of the locally analytic principal series of $`\operatorname{GL}_n`
 
-Let `L` be a finite extension of `ℚ_p` and `E` a coefficient field receiving all `[L : ℚ_p]`
-embeddings `σ : L → E`. Ding's description of the locally analytic principal series of
-`GL_n(L)` attached to smooth characters `φ = (φ_i)` of `Lˣ` and Hodge–Tate–Sen weights
-`h = (h_{i,σ})` uses the following weights and characters of the diagonal torus `T(L) = (Lˣ)ⁿ`,
-indexed here from `0`:
+Let $`L` be a finite extension of $`\mathbb{Q}_p` and $`E` a coefficient field receiving all
+$`[L : \mathbb{Q}_p]` embeddings $`\sigma : L \to E`. Ding's description of the locally analytic
+principal series of $`\operatorname{GL}_n(L)` attached to smooth characters $`\varphi = (\varphi_i)`
+of $`L^x` and Hodge–Tate–Sen weights $`h = (h_{i,\sigma})` uses the following weights and characters
+of the diagonal torus $`T(L) = (L^x)^n`, indexed here from $`0`:
 
-* the shift `θ = (0, -1, …, 1 - n)` (`TauCeti.weightShift`), and for a standard parabolic `P`
-  with Levi blocks of sizes `n_1, …, n_r` the shift `θ^P`, constant on each block and equal to
-  `-(n_1 + ⋯ + n_{k-1})` on the `k`-th one (`TauCeti.blockShift`); `θ^B = θ`;
-* the weight `λ = h - θ`, `λ_{i,σ} = h_{i,σ} + i` (`TauCeti.shiftedWeight`), which is dominant
-  exactly when `h` is strictly dominant, since the weights are integers;
-* the twist `η = 1 ⊠ |·|_L ⊠ ⋯ ⊠ |·|_L^{n-1} = |·|_L⁻¹ ∘ θ` (`TauCeti.principalSeriesTwist`),
-  where `|·|_L = |N_{L/ℚ_p}(·)|_p` is `TauCeti.normAbsCharacter`.
+* the shift $`\theta = (0, -1, \ldots, 1 - n)` ({forward}`TauCeti.weightShift`), and for a standard
+  parabolic $`P` with Levi blocks of sizes $`n_1, \ldots, n_r` the shift $`\theta^P`, constant on
+  each block and equal to $`-(n_1 + \cdots + n_{k-1})` on the $`k`-th one
+  ({forward}`TauCeti.blockShift`); $`\theta^B = \theta`;
+* the weight $`\lambda = h - \theta`, $`\lambda_{i,\sigma} = h_{i,\sigma} + i`
+  ({forward}`TauCeti.shiftedWeight`), which is dominant exactly when $`h` is strictly dominant,
+  since the weights are integers;
+* the twist
+  $`\eta = 1 \boxtimes |\cdot|_L \boxtimes \cdots \boxtimes |\cdot|_L^{n-1} = |\cdot|_L^{-1} \circ \theta`
+  ({forward}`TauCeti.principalSeriesTwist`), where $`|\cdot|_L = |N_{L/\mathbb{Q}_p}(\cdot)|_p` is
+  {name}`TauCeti.normAbsCharacter`.
 
-The algebraic character `z^μ` of `T(L)` is the tuple of the algebraic characters
-`x ↦ ∏_σ σ(x) ^ μ_{i,σ}` of `Lˣ` (`TauCeti.algebraicCharacter`). The main result is the identity
-of characters of `T(L)`
+The algebraic character $`z^{\mu}` of $`T(L)` is the tuple of the algebraic characters
+$`x \mapsto \prod_{\sigma} \sigma(x)^{\mu}_{i,\sigma}` of $`L^x`
+({name}`TauCeti.algebraicCharacter`). The main result is the identity of characters of $`T(L)`
 
-```text
+```
 η z^λ = z^h (ε⁻¹ ∘ θ),       ε = N_{L/ℚ_p} · |·|_L,
 ```
 
-(`TauCeti.principalSeriesTwist_mul_algebraicCharacter_shiftedWeight`), which rewrites the
-inducing character `φ η z^λ` of the principal series in terms of the Hodge–Tate–Sen weights `h`
-and the cyclotomic character `ε` (`TauCeti.normUnitPartCharacter`). It rests on the norm being
-the algebraic character with exponent `1` at every embedding (`TauCeti.algebraicCharacter_one`),
-which needs `E` to receive all embeddings of `L`. Its coordinatewise form,
-`(|·|_L⁻¹) ^ c z^{k - c} = z^k (ε⁻¹) ^ c` for an integer `c`
-(`TauCeti.inv_normAbsCharacter_zpow_mul_algebraicCharacter_sub`), also gives the block twists
-`ε⁻¹ ∘ θ^P`.
+({forward}`TauCeti.principalSeriesTwist_mul_algebraicCharacter_shiftedWeight`), which rewrites the
+inducing character $`\varphi \eta z^\lambda` of the principal series in terms of the Hodge–Tate–Sen
+weights $`h` and the cyclotomic character $`\varepsilon` ({name}`TauCeti.normUnitPartCharacter`). It
+rests on the norm being the algebraic character with exponent $`1` at every embedding
+({name}`TauCeti.algebraicCharacter_one`), which needs $`E` to receive all embeddings of $`L`. Its
+coordinatewise form, $`(|\cdot|_L^{-1})^c z^{k - c} = z^k (\varepsilon^{-1})^c` for an integer $`c`
+({forward}`TauCeti.inv_normAbsCharacter_zpow_mul_algebraicCharacter_sub`), also gives the block
+twists $`\varepsilon^{-1} \circ \theta^P`.
 
 ## References
 
-* Y. Ding, *p-adic Hodge parameters in the crystabelline representations of `GL_n`*,
+* Y. Ding, _p-adic Hodge parameters in the crystabelline representations of $`\operatorname{GL}_n`_,
   Publ. Math. IHÉS 142 (2025), §2.1 and §3.1.1–3.1.2.
 -/
 
@@ -63,25 +70,25 @@ section Shift
 
 variable {ι κ : Type*} [Fintype ι] [Preorder κ] [DecidableLT κ]
 
-/-- The shift `θ^P` of a parabolic with blocks given by `b : ι → κ`: its value at `i` is minus the
-number of indices in blocks strictly before the block of `i`, the strict rank
-`TauCeti.strictRank b i`. For the standard parabolic of
-`GL_n` with Levi blocks of sizes `n_1, …, n_r`, read through the monotone block map, it is
-`-(n_1 + ⋯ + n_{k-1})` on the `k`-th block. -/
+/-- The shift $`\theta^P` of a parabolic with blocks given by $`b : \iota \to \kappa`: its value at
+{lean}`i` is minus the number of indices in blocks strictly before the block of {lean}`i`, the
+strict rank {lean}`TauCeti.strictRank b i`. For the standard parabolic of $`\operatorname{GL}_n`
+with Levi blocks of sizes $`n_1, \ldots, n_r`, read through the monotone block map, it is
+$`-(n_1 + \cdots + n_{k-1})` on the $`k`-th block. -/
 def blockShift (b : ι → κ) (i : ι) : ℤ :=
   -(strictRank b i : ℤ)
 
-/-- The value of `θ^P` at `i` is minus the number of indices in earlier blocks. -/
+/-- The value of $`\theta^P` at {lean}`i` is minus the number of indices in earlier blocks. -/
 theorem blockShift_apply (b : ι → κ) (i : ι) :
     blockShift b i = -(strictRank b i : ℤ) :=
   (rfl)
 
-/-- `θ^P` is constant on each block. -/
+/-- $`\theta^P` is constant on each block. -/
 theorem blockShift_eq_of_eq {b : ι → κ} {i j : ι} (h : b i = b j) :
     blockShift b i = blockShift b j := by
   simp only [blockShift_apply, strictRank_def, h]
 
-/-- For a single block, the parabolic of `G` itself, `θ^G = 0`. -/
+/-- For a single block, the parabolic of $`G` itself, $`\theta^G = 0`. -/
 @[simp]
 theorem blockShift_of_subsingleton [Subsingleton κ] (b : ι → κ) : blockShift b = 0 := by
   ext i
@@ -93,16 +100,18 @@ section WeightShift
 
 variable {n : ℕ}
 
-/-- Ding's shift `θ = (0, -1, …, 1 - n)` for `GL_n`, indexed from `0`: `θ_i = -i`. -/
+/-- Ding's shift $`\theta = (0, -1, \ldots, 1 - n)` for $`\operatorname{GL}_n`, indexed from $`0`:
+$`\theta_i = -i`. -/
 def weightShift (n : ℕ) (i : Fin n) : ℤ :=
   -(i : ℤ)
 
-/-- `θ_i = -i`. -/
+/-- $`\theta_i = -i`. -/
 @[simp]
 theorem weightShift_apply (i : Fin n) : weightShift n i = -(i : ℤ) :=
   (rfl)
 
-/-- The shift `θ^B` of the Borel subgroup, whose blocks are the single positions, is `θ`. -/
+/-- The shift $`\theta^B` of the Borel subgroup, whose blocks are the single positions, is
+$`\theta`. -/
 @[simp]
 theorem blockShift_id : blockShift (id : Fin n → Fin n) = weightShift n := by
   ext i
@@ -110,7 +119,7 @@ theorem blockShift_id : blockShift (id : Fin n → Fin n) = weightShift n := by
   simp only [id_eq]
   rw [Finset.filter_gt_eq_Iio, Fin.card_Iio]
 
-/-- The entries of `θ` add up to `-n(n-1)/2`. -/
+/-- The entries of $`\theta` add up to $`-n(n-1)/2`. -/
 theorem sum_weightShift (n : ℕ) : ∑ i, weightShift n i = -(n.choose 2 : ℤ) := by
   simp only [weightShift_apply, Finset.sum_neg_distrib, neg_inj]
   rw [Fin.sum_univ_eq_sum_range (fun i ↦ (i : ℤ)) n, ← Nat.cast_sum, Finset.sum_range_id,
@@ -122,22 +131,25 @@ section ShiftedWeight
 
 variable {n : ℕ} {ι : Type*}
 
-/-- The weight `λ = h - θ` attached to the Hodge–Tate–Sen weights `h = (h_{i,σ})`:
-`λ_{i,σ} = h_{i,σ} - θ_i`, the highest weight of the algebraic representation in the locally
-algebraic representation attached to `h`. -/
+/-- The weight $`\lambda = h - \theta` attached to the Hodge–Tate–Sen weights $`h = (h_{i,\sigma})`:
+$`\lambda_{i,\sigma} = h_{i,\sigma} - \theta_i`, the highest weight of the algebraic representation
+in the locally algebraic representation attached to {lean}`h`. -/
 def shiftedWeight (h : Fin n → ι → ℤ) (i : Fin n) (σ : ι) : ℤ :=
   h i σ - weightShift n i
 
-/-- `λ_{i,σ} = h_{i,σ} + i`. -/
+/-- $`\lambda_{i,\sigma} = h_{i,\sigma} + i`. -/
 @[simp]
 theorem shiftedWeight_apply (h : Fin n → ι → ℤ) (i : Fin n) (σ : ι) :
     shiftedWeight h i σ = h i σ + i := by
   rw [shiftedWeight, weightShift_apply, sub_neg_eq_add]
 
-/-- **`λ = h - θ` is dominant exactly when `h` is strictly dominant.** At each embedding `σ`,
-`λ_{·,σ}` is antitone if and only if `h_{·,σ}` is strictly antitone: for integers,
-`h_{i+1,σ} < h_{i,σ}` means `h_{i+1,σ} + (i + 1) ≤ h_{i,σ} + i`. Read backwards, `h = λ + θ`
-is the sequence `TauCeti.DominantWeight.rhoShift` of the dominant weight `λ`. -/
+/-- *$`\lambda = h - \theta` is dominant exactly when {lean}`h` is strictly dominant.* At each
+embedding {lean}`σ`, $`\lambda_{\cdot,\sigma}` is antitone if and only if $`h_{\cdot,\sigma}` is
+strictly antitone: for integers, $`h_{i+1,\sigma} < h_{i,\sigma}` means
+$`h_{i+1,\sigma} + (i + 1) \le h_{i,\sigma} + i`. Read backwards, $`h = \lambda + \theta` is the
+sequence
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.DominantWeight")}`TauCeti.DominantWeight.rhoShift`
+of the dominant weight $`\lambda`. -/
 theorem antitone_shiftedWeight_iff {h : Fin n → ι → ℤ} {σ : ι} :
     Antitone (fun i ↦ shiftedWeight h i σ) ↔ StrictAnti fun i ↦ h i σ := by
   rcases n with _ | n
@@ -148,7 +160,8 @@ theorem antitone_shiftedWeight_iff {h : Fin n → ι → ℤ} {σ : ι} :
   push_cast
   omega
 
-/-- At each embedding the entries of `λ = h - θ` add up to those of `h` plus `n(n-1)/2`. -/
+/-- At each embedding the entries of $`\lambda = h - \theta` add up to those of {lean}`h` plus
+$`n(n-1)/2`. -/
 theorem sum_shiftedWeight (h : Fin n → ι → ℤ) (σ : ι) :
     ∑ i, shiftedWeight h i σ = ∑ i, h i σ + (n.choose 2 : ℤ) := by
   simp only [shiftedWeight, Finset.sum_sub_distrib, sum_weightShift, sub_neg_eq_add]
@@ -160,21 +173,22 @@ section Twist
 variable (p : ℕ) [Fact p.Prime] (L E : Type*) [Ring L] [Algebra ℚ_[p] L] [CommRing E]
   [Algebra ℚ_[p] E]
 
-/-- The twist `η = 1 ⊠ |·|_L ⊠ ⋯ ⊠ |·|_L^{n-1}` of the diagonal torus of `GL_n(L)`, indexed from
-`0`, with `|·|_L = |N_{L/ℚ_p}(·)|_p`. It is `|·|_L⁻¹ ∘ θ`
-(`TauCeti.principalSeriesTwist_eq_zpow_weightShift`). -/
+/-- The twist $`\eta = 1 \boxtimes |\cdot|_L \boxtimes \cdots \boxtimes |\cdot|_L^{n-1}` of the
+diagonal torus of $`\operatorname{GL}_n(L)`, indexed from $`0`, with
+$`|\cdot|_L = |N_{L/\mathbb{Q}_p}(\cdot)|_p`. It is $`|\cdot|_L^{-1} \circ \theta`
+({forward}`TauCeti.principalSeriesTwist_eq_zpow_weightShift`). -/
 def principalSeriesTwist (n : ℕ) (i : Fin n) : Lˣ →* Eˣ :=
   normAbsCharacter p L E ^ (i : ℕ)
 
 variable {p L E}
 
-/-- `η_i = |·|_L ^ i`. -/
+/-- $`\eta_i = |\cdot|_L^i`. -/
 @[simp]
 theorem principalSeriesTwist_apply {n : ℕ} (i : Fin n) :
     principalSeriesTwist p L E n i = normAbsCharacter p L E ^ (i : ℕ) :=
   (rfl)
 
-/-- `η = |·|_L⁻¹ ∘ θ`: `η_i = (|·|_L⁻¹) ^ θ_i`. -/
+/-- $`\eta = |\cdot|_L^{-1} \circ \theta`: $`\eta_i = (|\cdot|_L^{-1})^{\theta_i}`. -/
 theorem principalSeriesTwist_eq_zpow_weightShift {n : ℕ} (i : Fin n) :
     principalSeriesTwist p L E n i = (normAbsCharacter p L E)⁻¹ ^ weightShift n i := by
   refine MonoidHom.ext fun x ↦ ?_
@@ -187,9 +201,11 @@ section Characters
 variable {p : ℕ} [Fact p.Prime] {L E : Type*} [Field L] [Algebra ℚ_[p] L] [Field E]
   [Algebra ℚ_[p] E] [FiniteDimensional ℚ_[p] L] [Fintype (L →ₐ[ℚ_[p]] E)]
 
-/-- **The norm twist of an algebraic character.** If `E` receives all `[L : ℚ_p]` embeddings of
-`L`, then for exponents `k` and an integer `c`, `(|·|_L⁻¹) ^ c z^{k - c} = z^k (ε⁻¹) ^ c`, where
-`ε = N_{L/ℚ_p} · |·|_L`: the norm is the algebraic character with every exponent `1`. -/
+/-- *The norm twist of an algebraic character.* If {lean}`E` receives all $`[L : \mathbb{Q}_p]`
+embeddings of {lean}`L`, then for exponents {lean}`k` and an integer {lean}`c`,
+$`(|\cdot|_L^{-1})^c z^{k - c} = z^k (\varepsilon^{-1})^c`, where
+$`\varepsilon = N_{L/\mathbb{Q}_p} \cdot |\cdot|_L`: the norm is the algebraic character with every
+exponent $`1`. -/
 theorem inv_normAbsCharacter_zpow_mul_algebraicCharacter_sub
     (hE : Fintype.card (L →ₐ[ℚ_[p]] E) = Module.finrank ℚ_[p] L)
     (k : (L →ₐ[ℚ_[p]] E) → ℤ) (c : ℤ) :
@@ -200,10 +216,12 @@ theorem inv_normAbsCharacter_zpow_mul_algebraicCharacter_sub
   simp [algebraicCharacter_apply, zpow_sub, mul_zpow, Finset.prod_mul_distrib, Finset.prod_zpow]
   ring
 
-/-- **`η z^λ = z^h (ε⁻¹ ∘ θ)`.** If `E` receives all `[L : ℚ_p]` embeddings of `L`, then for
-Hodge–Tate–Sen weights `h` and `λ = h - θ`, the characters `η z^λ` and `z^h (ε⁻¹ ∘ θ)` of the
-diagonal torus of `GL_n(L)` agree at every coordinate `i`:
-`η_i z^{λ_i} = z^{h_i} (ε⁻¹) ^ θ_i`, with `ε = N_{L/ℚ_p} · |·|_L`. -/
+/-- *$`\eta z^\lambda = z^h (\varepsilon^{-1} \circ \theta)`.* If {lean}`E` receives all
+$`[L : \mathbb{Q}_p]` embeddings of {lean}`L`, then for Hodge–Tate–Sen weights {lean}`h` and
+$`\lambda = h - \theta`, the characters $`\eta z^\lambda` and $`z^h (\varepsilon^{-1} \circ \theta)`
+of the diagonal torus of $`\operatorname{GL}_n(L)` agree at every coordinate {lean}`i`:
+$`\eta_i z^{\lambda_i} = z^{h_i} (\varepsilon^{-1})^{\theta_i}`, with
+$`\varepsilon = N_{L/\mathbb{Q}_p} \cdot |\cdot|_L`. -/
 theorem principalSeriesTwist_mul_algebraicCharacter_shiftedWeight
     (hE : Fintype.card (L →ₐ[ℚ_[p]] E) = Module.finrank ℚ_[p] L) {n : ℕ}
     (h : Fin n → (L →ₐ[ℚ_[p]] E) → ℤ) (i : Fin n) :

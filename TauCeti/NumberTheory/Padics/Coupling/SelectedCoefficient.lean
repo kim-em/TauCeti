@@ -13,22 +13,25 @@ public import TauCeti.Analysis.Normed.Ring.UnitBall
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import TauCeti.Data.Finsupp.Single
 
+set_option doc.verso true
+
 /-!
 # Leading coefficients of products of coupling derivatives
 
-Each selected coupling must have the unique lowest admissible exponent among all couplings
-from the selected source set into its partner. Assume `1 < p`, `‖(p : K)‖ < 1` and positive
-admissible exponents. Differentiate the coupling series at the selected partners, multiply
-the derivatives with arbitrary multiplicities, and multiply by an integral series. At
-`couplingSourceDegree`, reduction to the residue field gives the product of the selected
-coefficients raised to their multiplicities and the constant term of the integral series.
+Each selected coupling must have the unique lowest admissible exponent among all couplings from the
+selected source set into its partner. Assume $`1 < p`, $`\|(p : K)\| < 1` and positive admissible
+exponents. Differentiate the coupling series at the selected partners, multiply the derivatives with
+arbitrary multiplicities, and multiply by an integral series. At
+{forward}`TauCeti.couplingSourceDegree`, reduction to the residue field gives the product of the
+selected coefficients raised to their multiplicities and the constant term of the integral series.
 This coefficient is a unit exactly when all factors occurring in this product are units.
 
-The derivative calculation and its product form adapt
-`New.IsCouplingFamily.isLowestTerm_pderiv_couplingSum` and
-`New.IsCouplingFamily.norm_coeff_powerDegree` from
+The derivative calculation and its product form adapt the source's lemma on the lowest term of the
+partial derivative of the coupling sum and the source's lemma on the norm of the coefficient at the
+power degree from
 [`Couplings.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/Couplings.lean#L194-L270)
-in `grh-lean` (Apache 2.0, copyright 2026 Anthropic, PBC).
+in [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, copyright 2026 Anthropic,
+PBC).
 -/
 
 public section
@@ -39,10 +42,10 @@ namespace TauCeti.IsCouplingFamily
 variable {K Φ c : Type*} [NormedField K] [IsUltrametricDist K] [Fintype Φ] [Fintype c]
   {p : ℕ} {S : Set ℕ} {pr : ℕ → Φ → Φ} {l : ℕ → ℕ → Subring.unitClosedBall K}
 
-/-- After setting the unselected source variables to zero and reducing modulo the maximal
-ideal, the derivative at a selected partner has the selected pure power, with the residue of
-`l (e i) 0` as its coefficient, as a lowest-term witness. This is a genuine leading term exactly
-when that residue is nonzero. -/
+/-- After setting the unselected source variables to zero and reducing modulo the maximal ideal, the
+derivative at a selected partner has the selected pure power, with the residue of {lean}`l (e i) 0`
+as its coefficient, as a lowest-term witness. This is a genuine leading term exactly when that
+residue is nonzero. -/
 theorem isLowestTerm_rescale_map_pderiv_couplingSum
     (hp : 1 < p) (hpK : ‖(p : K)‖ < 1) (hS : 0 ∉ S)
     (s : Finset Φ) {e : s → ℕ}

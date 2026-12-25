@@ -9,46 +9,60 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.FreyCurve.Basic
 public import TauCeti.NumberTheory.ProgressionPowers.Basic
 import TauCeti.Data.Nat.Prime.Basic
 import TauCeti.NumberTheory.Padics.PadicVal.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frey curve of a progression triple
 
-Write `t_r = n + r d`. Three terms `tᵢ, tⱼ, tₕ` of a progression with `i + h = 2 j` satisfy
-`tᵢ - 2 tⱼ + tₕ = 0`. Dividing by `g = gcd(tᵢ, 2 tⱼ, tₕ)` gives integers
+Write $`t_r = n + r d`. Three terms $`t_i, t_j, t_h` of a progression with
+{forward_lean (ns := TauCeti.ProgressionPowers)}`i + h = 2 * j` satisfy $`t_i - 2 t_j + t_h = 0`.
+Dividing by $`g = \gcd(t_i, 2 t_j, t_h)` gives integers
 
-  `a = tᵢ / g`,  `b = -2 tⱼ / g`,  `c = tₕ / g`
+  $`a = t_i / g`,  $`b = -2 t_j / g`,  $`c = t_h / g`
 
-with `a + b + c = 0`, pairwise coprime when the three terms are not all zero. The Frey curve of
-the triple is the Frey–Hellegouarch curve `Y² = X (X - a) (X + c)` over `ℚ`, that is
-`TauCeti.freyCurve a c`. Its discriminant and `c₄` are
+with $`a + b + c = 0`, pairwise coprime when the three terms are not all zero. The Frey curve of
+the triple is the Frey–Hellegouarch curve $`Y^2 = X (X - a) (X + c)` over $`\mathbb{Q}`, that is
+{name}`TauCeti.freyCurve` applied to $`a` and $`c`. Its discriminant and $`c_4` are
 
-  `Δ = 16 (a b c)² = 64 tᵢ² tⱼ² tₕ² / g⁶`,  `c₄ = 16 (a² - b c)`,
+  $`\Delta = 16 (a b c)^2 = 64 t_i^2 t_j^2 t_h^2 / g^6`,  $`c_4 = 16 (a^2 - b c)`,
 
 so it is elliptic when the three terms are nonzero, in particular for a triple of terms of a
-nontrivial primitive solution of `∏ (n + i d) = y^ℓ`. For such a solution the gcd `g` is prime to
-every prime `p` at least the length, so `ℓ` divides the valuation of `Δ` at `p`.
+nontrivial primitive solution of $`\prod (n + i d) = y^{\ell}`. For such a solution the gcd $`g` is
+prime to every prime $`p` at least the length, so $`\mathcal{l}` divides the valuation of $`\Delta`
+at $`p`.
 
 ## Main definitions
 
-* `TauCeti.ProgressionPowers.tripleGcd`: the normalizing gcd `g = gcd(tᵢ, 2 tⱼ, tₕ)`.
-* `TauCeti.ProgressionPowers.tripleCoeffA`, `tripleCoeffB`, `tripleCoeffC`: the normalized
-  coefficients `a`, `b`, `c`.
-* `TauCeti.ProgressionPowers.progressionFreyCurve`: the Frey curve `Y² = X (X - a) (X + c)`.
+* {forward}`TauCeti.ProgressionPowers.tripleGcd`: the normalizing gcd $`g = \gcd(t_i, 2 t_j, t_h)`.
+* {forward}`TauCeti.ProgressionPowers.tripleCoeffA`,
+  {forward (full := TauCeti.ProgressionPowers.tripleCoeffB)}`tripleCoeffB`,
+  {forward (full := TauCeti.ProgressionPowers.tripleCoeffC)}`tripleCoeffC`: the normalized
+  coefficients $`a`, $`b`, $`c`.
+* {forward}`TauCeti.ProgressionPowers.progressionFreyCurve`: the Frey curve
+  $`Y^2 = X (X - a) (X + c)`.
 
 ## Main results
 
-* `tripleCoeffA_add_tripleCoeffB_add_tripleCoeffC`: `a + b + c = 0` when `i + h = 2 j`.
-* `isCoprime_tripleCoeffA_tripleCoeffB`, `isCoprime_tripleCoeffA_tripleCoeffC`,
-  `isCoprime_tripleCoeffB_tripleCoeffC`: the normalized coefficients are pairwise coprime.
-* `progressionFreyCurve_Δ`, `progressionFreyCurve_Δ_eq_div`, `progressionFreyCurve_c₄`: the
-  discriminant and `c₄`.
-* `PrimitiveSolution.isElliptic_progressionFreyCurve`: the Frey curve of a progression triple of a
-  primitive solution is elliptic.
-* `PrimitiveSolution.tripleGcd_pos`: the normalizing gcd of such a triple is positive.
-* `padicValRat_progressionFreyCurve_Δ`: at an odd prime, when `a b c ≠ 0`,
-  `v_p(Δ) = 2 (v_p(a) + v_p(b) + v_p(c))`.
-* `dvd_padicValRat_progressionFreyCurve_Δ`: at a prime at least the length, `ℓ` divides the
-  valuation of the discriminant.
+* {forward (full := TauCeti.ProgressionPowers.tripleCoeffA_add_tripleCoeffB_add_tripleCoeffC)}`tripleCoeffA_add_tripleCoeffB_add_tripleCoeffC`:
+  $`a + b + c = 0` when {forward_lean (ns := TauCeti.ProgressionPowers)}`i + h = 2 * j`.
+* {forward (full := TauCeti.ProgressionPowers.isCoprime_tripleCoeffA_tripleCoeffB)}`isCoprime_tripleCoeffA_tripleCoeffB`,
+  {forward (full := TauCeti.ProgressionPowers.isCoprime_tripleCoeffA_tripleCoeffC)}`isCoprime_tripleCoeffA_tripleCoeffC`,
+  {forward (full := TauCeti.ProgressionPowers.isCoprime_tripleCoeffB_tripleCoeffC)}`isCoprime_tripleCoeffB_tripleCoeffC`:
+  the normalized coefficients are pairwise coprime.
+* {forward (full := TauCeti.ProgressionPowers.progressionFreyCurve_Δ)}`progressionFreyCurve_Δ`,
+  {forward (full := TauCeti.ProgressionPowers.progressionFreyCurve_Δ_eq_div)}`progressionFreyCurve_Δ_eq_div`,
+  {forward (full := TauCeti.ProgressionPowers.progressionFreyCurve_c₄)}`progressionFreyCurve_c₄`:
+  the discriminant and $`c_4`.
+* {forward (full := TauCeti.ProgressionPowers.PrimitiveSolution.isElliptic_progressionFreyCurve)}`PrimitiveSolution.isElliptic_progressionFreyCurve`:
+  the Frey curve of a progression triple of a primitive solution is elliptic.
+* {forward (full := TauCeti.ProgressionPowers.PrimitiveSolution.tripleGcd_pos)}`PrimitiveSolution.tripleGcd_pos`:
+  the normalizing gcd of such a triple is positive.
+* {forward (full := TauCeti.ProgressionPowers.padicValRat_progressionFreyCurve_Δ)}`padicValRat_progressionFreyCurve_Δ`:
+  at an odd prime, when $`a b c \ne 0`, $`v_p(\Delta) = 2 (v_p(a) + v_p(b) + v_p(c))`.
+* {forward (full := TauCeti.ProgressionPowers.dvd_padicValRat_progressionFreyCurve_Δ)}`dvd_padicValRat_progressionFreyCurve_Δ`:
+  at a prime at least the length, $`\mathcal{l}` divides the valuation of the discriminant.
 
 ## References
 
@@ -64,22 +78,22 @@ open WeierstrassCurve
 
 variable (n d : ℤ) (i j h : ℕ)
 
-/-- The gcd `g = gcd(tᵢ, 2 tⱼ, tₕ)` normalizing the progression triple `(i, j, h)`, where
-`t_r = n + r d`. -/
+/-- The gcd $`g = \gcd(t_i, 2 t_j, t_h)` normalizing the progression triple $`(i, j, h)`, where
+$`t_r = n + r d`. -/
 def tripleGcd : ℕ :=
   (n.progressionTerm d i).gcd ((2 * n.progressionTerm d j).gcd (n.progressionTerm d h))
 
-/-- The first normalized coefficient `a = tᵢ / g` of the progression triple `(i, j, h)`. -/
+/-- The first normalized coefficient $`a = t_i / g` of the progression triple $`(i, j, h)`. -/
 def tripleCoeffA : ℤ := n.progressionTerm d i / tripleGcd n d i j h
 
-/-- The middle normalized coefficient `b = -2 tⱼ / g` of the progression triple `(i, j, h)`. -/
+/-- The middle normalized coefficient $`b = -2 t_j / g` of the progression triple $`(i, j, h)`. -/
 def tripleCoeffB : ℤ := -(2 * n.progressionTerm d j) / tripleGcd n d i j h
 
-/-- The last normalized coefficient `c = tₕ / g` of the progression triple `(i, j, h)`. -/
+/-- The last normalized coefficient $`c = t_h / g` of the progression triple $`(i, j, h)`. -/
 def tripleCoeffC : ℤ := n.progressionTerm d h / tripleGcd n d i j h
 
-/-- The Frey curve `Y² = X (X - a) (X + c)` over `ℚ` of the progression triple `(i, j, h)`,
-where `a = tᵢ / g` and `c = tₕ / g` are the normalized outer terms. -/
+/-- The Frey curve $`Y^2 = X (X - a) (X + c)` over $`\mathbb{Q}` of the progression triple
+$`(i, j, h)`, where $`a = t_i / g` and $`c = t_h / g` are the normalized outer terms. -/
 def progressionFreyCurve : WeierstrassCurve ℚ :=
   freyCurve (tripleCoeffA n d i j h : ℚ) (tripleCoeffC n d i j h)
 
@@ -101,7 +115,7 @@ theorem progressionFreyCurve_def : progressionFreyCurve n d i j h =
     freyCurve (tripleCoeffA n d i j h : ℚ) (tripleCoeffC n d i j h) :=
   (rfl)
 
-/-- The Frey curve of a progression triple is the base change to `ℚ` of the integral Frey
+/-- The Frey curve of a progression triple is the base change to $`\mathbb{Q}` of the integral Frey
 curve of the normalized coefficients. -/
 theorem progressionFreyCurve_eq_baseChange :
     progressionFreyCurve n d i j h =
@@ -161,7 +175,7 @@ theorem tripleCoeffC_eq_zero_iff : tripleCoeffC n d i j h = 0 ↔ n.progressionT
 
 variable {n d i j h}
 
-/-- **The normalized coefficients of a progression triple sum to zero.** -/
+/-- *The normalized coefficients of a progression triple sum to zero.* -/
 theorem tripleCoeffA_add_tripleCoeffB_add_tripleCoeffC (hs : i + h = 2 * j) :
     tripleCoeffA n d i j h + tripleCoeffB n d i j h + tripleCoeffC n d i j h = 0 := by
   rcases eq_or_ne (tripleGcd n d i j h) 0 with hg | hg
@@ -177,7 +191,7 @@ theorem tripleCoeffB_eq_neg_add (hs : i + h = 2 * j) :
     tripleCoeffB n d i j h = -(tripleCoeffA n d i j h + tripleCoeffC n d i j h) := by
   linear_combination tripleCoeffA_add_tripleCoeffB_add_tripleCoeffC (n := n) (d := d) hs
 
-/-- A common divisor of `tᵢ`, `2 tⱼ` and `tₕ` divides the normalizing gcd. -/
+/-- A common divisor of $`t_i`, $`2 t_j` and $`t_h` divides the normalizing gcd. -/
 theorem dvd_tripleGcd {e : ℤ} (hi : e ∣ n.progressionTerm d i)
     (hj : e ∣ 2 * n.progressionTerm d j) (hh : e ∣ n.progressionTerm d h) :
     e ∣ tripleGcd n d i j h :=
@@ -228,7 +242,7 @@ theorem isCoprime_tripleCoeffB_tripleCoeffC (hs : i + h = 2 * j)
 
 /-! ### Invariants of the Frey curve -/
 
-/-- **The discriminant of the Frey curve of a progression triple is `16 (a b c)²`.** -/
+/-- *The discriminant of the Frey curve of a progression triple is $`16 (a b c)^2`.* -/
 theorem progressionFreyCurve_Δ (hs : i + h = 2 * j) :
     (progressionFreyCurve n d i j h).Δ =
       16 * ((tripleCoeffA n d i j h * tripleCoeffB n d i j h * tripleCoeffC n d i j h : ℤ) :
@@ -238,7 +252,7 @@ theorem progressionFreyCurve_Δ (hs : i + h = 2 * j) :
   ring
 
 /-- The discriminant of the Frey curve of a progression triple in terms of the progression:
-`Δ = 64 tᵢ² tⱼ² tₕ² / g⁶`. -/
+$`\Delta = 64 t_i^2 t_j^2 t_h^2 / g^6`. -/
 theorem progressionFreyCurve_Δ_eq_div (hs : i + h = 2 * j) :
     (progressionFreyCurve n d i j h).Δ =
       64 * (n.progressionTerm d i : ℚ) ^ 2 * (n.progressionTerm d j : ℚ) ^ 2 *
@@ -259,7 +273,7 @@ theorem progressionFreyCurve_Δ_eq_div (hs : i + h = 2 * j) :
     push_cast
     ring
 
-/-- The `c₄` of the Frey curve of a progression triple is `16 (a² - b c)`. -/
+/-- The {name}`c₄` of the Frey curve of a progression triple is $`16 (a^2 - b c)`. -/
 theorem progressionFreyCurve_c₄ (hs : i + h = 2 * j) :
     (progressionFreyCurve n d i j h).c₄ =
       16 * ((tripleCoeffA n d i j h ^ 2 - tripleCoeffB n d i j h * tripleCoeffC n d i j h : ℤ) :
@@ -268,7 +282,7 @@ theorem progressionFreyCurve_c₄ (hs : i + h = 2 * j) :
   push_cast
   ring
 
-/-- **The Frey curve of a progression triple of nonzero terms is elliptic.** -/
+/-- *The Frey curve of a progression triple of nonzero terms is elliptic.* -/
 theorem isElliptic_progressionFreyCurve (hs : i + h = 2 * j) (hi : n.progressionTerm d i ≠ 0)
     (hj : n.progressionTerm d j ≠ 0) (hh : n.progressionTerm d h ≠ 0) :
     (progressionFreyCurve n d i j h).IsElliptic := by
@@ -280,7 +294,7 @@ theorem isElliptic_progressionFreyCurve (hs : i + h = 2 * j) (hi : n.progression
 
 variable {k ℓ : ℕ} {y : ℤ}
 
-/-- **The Frey curve of a progression triple of a primitive solution is elliptic.** -/
+/-- *The Frey curve of a progression triple of a primitive solution is elliptic.* -/
 theorem PrimitiveSolution.isElliptic_progressionFreyCurve (hS : PrimitiveSolution n d k y ℓ)
     (hm : (i, j, h) ∈ progressionTriples k) : (progressionFreyCurve n d i j h).IsElliptic := by
   rw [mem_progressionTriples] at hm
@@ -296,7 +310,7 @@ theorem PrimitiveSolution.tripleGcd_pos (hS : PrimitiveSolution n d k y ℓ)
 
 /-! ### Valuations of the discriminant at large primes -/
 
-/-- At an odd prime, when `a b c ≠ 0`, the valuation of the discriminant of the Frey curve of a
+/-- At an odd prime, when $`a b c \ne 0`, the valuation of the discriminant of the Frey curve of a
 progression triple is twice the sum of the valuations of the normalized coefficients. -/
 theorem padicValRat_progressionFreyCurve_Δ (hs : i + h = 2 * j) {p : ℕ} [Fact p.Prime]
     (hp2 : p ≠ 2)
@@ -322,8 +336,8 @@ theorem not_dvd_tripleGcd (hgcd : n.gcd d = 1) (hm : (i, j, h) ∈ progressionTr
     (hp.trans (tripleGcd_dvd_progressionTerm_right ..))
   omega
 
-/-- **At a prime at least the length, the exponent of a primitive progression power divides the
-valuation of the discriminant of the Frey curve of each progression triple.** -/
+/-- *At a prime at least the length, the exponent of a primitive progression power divides the
+valuation of the discriminant of the Frey curve of each progression triple.* -/
 theorem dvd_padicValRat_progressionFreyCurve_Δ (hgcd : n.gcd d = 1)
     (hprod : ∏ r ∈ Finset.range k, n.progressionTerm d r = y ^ ℓ)
     (hm : (i, j, h) ∈ progressionTriples k) {p : ℕ} (hp : p.Prime) (hk : k ≤ p) :

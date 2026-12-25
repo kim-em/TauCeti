@@ -19,14 +19,16 @@ import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.RingTheory.Length.Determinant
 import TauCeti.RingTheory.Valuation.AddValuation
 
+set_option doc.verso true
+
 /-!
 # Centres for the cokernel lengths of cyclotomic twists
 
-For a `p`-adic integral endomorphism, the length of a twisted cokernel can be large only
-when the twist exponent approaches one of finitely many `p`-adic centres. A presentation
+For a $`p`-adic integral endomorphism, the length of a twisted cokernel can be large only
+when the twist exponent approaches one of finitely many $`p`-adic centres. A presentation
 by a finite free module bounds the cokernel length by the valuation of a determinant.
 Each characteristic root of the lifted matrix contributes one centre, obtained by minimizing
-its distance to the compact image of a `p`-adic power character.
+its distance to the compact image of a $`p`-adic power character.
 
 This is the bound of Levent Alpöge's [`UpperTheory.V.PropA.exists_centres_level`][centres].
 Here the scalar estimate uses the binomial character and compact minimization.
@@ -44,8 +46,8 @@ open Polynomial
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- For a scalar `z`, the norm of `u^(e * p^j) * z - 1` bounds the distance of `e` from
-one `p`-adic centre, scaled by the distance of `u` from `1` and by `p⁻ʲ`. -/
+/-- For a scalar {lean}`z`, the norm of $`u^{e \cdot p^j} \cdot z - 1` bounds the distance of $`e`
+from one {lean}`p`-adic centre, scaled by the distance of {lean}`u` from $`1` and by $`p^{-j}`. -/
 private theorem exists_scalar_twist_center {u : ℚ_[p]} (hu : ‖u - 1‖ < amiceRadius p 0)
     (j : ℕ) (z : ℂ_[p]) : ∃ s : ℤ_[p], ∀ e : ℕ,
       ‖(p : ℤ_[p]) ^ j‖ * ‖(e : ℤ_[p]) - s‖ * ‖u - 1‖ ≤
@@ -97,8 +99,9 @@ private theorem exists_scalar_twist_center {u : ℚ_[p]} (hu : ‖u - 1‖ < ami
           IsUltrametricDist.norm_add_le_max (f e) (-(f s))
       _ ≤ _ := le_max_right _ _
 
-/-- One centre per row of a `p`-adic integral matrix bounds the determinant of every cyclotomic
-twist at level `j`, in divisibility form. The same centres work for all natural exponents. -/
+/-- One centre per row of a {lean}`p`-adic integral matrix bounds the determinant of every
+cyclotomic twist at level {lean}`j`, in divisibility form. The same centres work for all natural
+exponents. -/
 theorem _root_.Matrix.exists_twist_centers_det_dvd {ι : Type*} [Fintype ι] [DecidableEq ι]
     (A : Matrix ι ι ℤ_[p]) {u : ℤ_[p]} (hu : ‖u - 1‖ < amiceRadius p 0) (j : ℕ) :
     ∃ s : ι → ℤ_[p], ∀ e : ℕ, ((u ^ (e * p ^ j)) • A ^ (p ^ j) - 1).det ∣
@@ -135,10 +138,11 @@ theorem _root_.Matrix.exists_twist_centers_det_dvd {ι : Type*} [Fintype ι] [De
   simpa only [norm_mul, q, eval_sub, eval_mul, eval_C, eval_pow, eval_X, eval_one, w, φ,
     RingHom.comp_apply, PadicInt.Coe.ringHom_apply, hnorm] using hs i e
 
-/-- Given a surjection from `ℤ_p^ι` onto `M`, there are `#ι` centres that bound the length of
-the cokernel of `u^(e * p^j) • g^(p^j) - 1` simultaneously for all natural exponents `e`.
-The valuations are extended natural numbers, so a centre equal to `e` gives an infinite bound.
-The disc condition holds if `vₚ(u - 1) ≥ 1` at an odd prime or `v₂(u - 1) ≥ 2` at `p = 2`. -/
+/-- Given a surjection from $`\mathbb{Z}_p^{\iota}` onto {lean}`M`, there are {lean}`Fintype.card ι`
+centres that bound the length of the cokernel of $`u^{e \cdot p^j} \cdot g^{p^j} - 1` simultaneously
+for all natural exponents $`e`. The valuations are extended natural numbers, so a centre equal to
+$`e` gives an infinite bound. The disc condition holds if $`v_p(u - 1) \ge 1` at an odd prime or
+$`v_2(u - 1) \ge 2` at $`p = 2`. -/
 theorem _root_.LinearMap.exists_twist_centers_length_quotient_range_le {ι M : Type*} [Fintype ι]
     [AddCommGroup M] [Module ℤ_[p] M] (g : Module.End ℤ_[p] M)
     (π : (ι → ℤ_[p]) →ₗ[ℤ_[p]] M) (hπ : Function.Surjective π)

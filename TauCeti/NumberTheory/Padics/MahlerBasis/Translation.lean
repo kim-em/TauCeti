@@ -6,29 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.Padics.TranslationDifference.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation in Mahler coordinates
 
-For a continuous function with Mahler coefficients `a n`, translation by `z : ℤ_[p]` has
-coefficients `∑' k, mahler k z • a (n + k)`. The sum converges for every `n`: it is the Mahler
-expansion of the `n`-th forward difference evaluated at `z`.
+For a continuous function with Mahler coefficients $`a(n)`, translation by $`z : \mathbb{Z}_p` has
+coefficients $`\sum_{k} \operatorname{mahler}(k)(z) \cdot a(n + k)`. The sum converges for every
+$`n`: it is the Mahler expansion of the $`n`-th forward difference evaluated at $`z`.
 
-`PadicInt.mahlerTranslate` realizes this upper triangular coefficient operation as a linear
-isometry of the native null-sequence space. Its inverse is translation by `-z`, and composing
+{forward}`PadicInt.mahlerTranslate` realizes this upper triangular coefficient operation as a linear
+isometry of the native null-sequence space. Its inverse is translation by $`-z`, and composing
 translations adds their parameters. Scalars may be any semiring acting continuously on the
-coefficient module, as in `PadicInt.mahlerLinearIsometryEquiv`.
+coefficient module, as in {name}`PadicInt.mahlerLinearIsometryEquiv`.
 
-Use `ContinuousMap.hasSum_mahlerEquiv_comp_add` to obtain both convergence and the value of
-each translated coefficient. For operations on null sequences, use `PadicInt.mahlerTranslate`
-and `PadicInt.hasSum_mahlerTranslate`. Natural translations admit the finite binomial formula
-`PadicInt.mahlerTranslate_natCast_apply`.
+Use {forward}`ContinuousMap.hasSum_mahlerEquiv_comp_add` to obtain both convergence and the value of
+each translated coefficient. For operations on null sequences, use
+{forward}`PadicInt.mahlerTranslate` and {forward}`PadicInt.hasSum_mahlerTranslate`. Natural
+translations admit the finite binomial formula {forward}`PadicInt.mahlerTranslate_natCast_apply`.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Mahler expansions.
-* Formal sources: Mathlib's `PadicInt.hasSum_mahler` and `fwdDiff_iter_comp_add`, and
-  `PadicInt.mahlerLinearIsometryEquiv` from `TauCeti.NumberTheory.Padics.MahlerBasis.Basic`.
+* P. Colmez, _Fonctions d'une variable p-adique_, Mahler expansions.
+* Formal sources: Mathlib's {name}`PadicInt.hasSum_mahler` and {name}`fwdDiff_iter_comp_add`, and
+  {name}`PadicInt.mahlerLinearIsometryEquiv` from
+  {module}`TauCeti.NumberTheory.Padics.MahlerBasis.Basic`.
 -/
 
 public section
@@ -65,7 +69,7 @@ theorem hasSum_mahlerEquiv_comp_add (f : C(ℤ_[p], E)) (z : ℤ_[p]) (n : ℕ) 
   simp_rw [hcoeff] at h
   simpa only [ContinuousMap.coe_iterate_fwdDiffCLM] using h
 
-/-- Translation by `z` acts on Mahler coefficients by a binomial-weighted tail sum. -/
+/-- Translation by {lean}`z` acts on Mahler coefficients by a binomial-weighted tail sum. -/
 theorem mahlerEquiv_comp_add (f : C(ℤ_[p], E)) (z : ℤ_[p]) (n : ℕ) :
     mahlerEquiv E (f.comp ⟨fun x ↦ x + z, continuous_id.add continuous_const⟩) n =
       ∑' k, mahler k z • mahlerEquiv E f (n + k) :=
@@ -81,7 +85,7 @@ variable (S E : Type*) [Semiring S] [NormedAddCommGroup E] [Module ℤ_[p] E]
   [Module S E] [ContinuousConstSMul S E]
 
 /-- Translation on the p-adic integers, transported through Mahler's isometry to the space of
-null coefficient sequences. Its coordinates are given by `mahlerTranslate_apply`. -/
+null coefficient sequences. Its coordinates are given by {forward}`mahlerTranslate_apply`. -/
 noncomputable def mahlerTranslate (z : ℤ_[p]) : C₀(ℕ, E) ≃ₗᵢ[S] C₀(ℕ, E) where
   toFun a := mahlerLinearIsometryEquiv (p := p) S E
     (((mahlerLinearIsometryEquiv (p := p) S E).symm a).comp
@@ -143,8 +147,8 @@ theorem mahlerTranslate_natCast_apply (m : ℕ) (a : C₀(ℕ, E)) (n : ℕ) :
     have hmk : m < k := by simpa using hk
     simp [mahler_natCast_eq, Nat.choose_eq_zero_of_lt hmk]
 
-/-- The columns of Mahler translation are finite: a coordinate vector at `j` has output
-`binom(z, j - n) • v` for `n ≤ j` and zero for `j < n`. -/
+/-- The columns of Mahler translation are finite: a coordinate vector at {lean}`j` has output
+$`\operatorname{binom}(z, j - n) \cdot v` for $`n \le j` and zero for $`j < n`. -/
 @[simp]
 theorem mahlerTranslate_single_apply (z : ℤ_[p]) (j n : ℕ) (v : E) :
     mahlerTranslate S E z (ZeroAtInftyContinuousMap.single j v) n =

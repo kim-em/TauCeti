@@ -6,36 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.Padics.Measure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighting measures by continuous functions
 
-For a continuous function `g : C(X, R)` and a measure `μ` on `X` (Mathlib's `AbstractMeasure`,
-an `R`-linear functional on `C(X, R)`), the *weighted measure* `weight g μ` integrates `f` to
-`μ (g * f)`; informally, `d(weight g μ) = g dμ`. This is an operator on the existing measure
-carrier, not a new kind of measure. Weighting by the coordinate function `x` on `ℤ_p` is the
-operation whose Amice transform is the Mahler derivation, and weighting by the characteristic
+For a continuous function $`g : C(X, R)` and a measure $`\mu` on $`X` (Mathlib's
+{name}`AbstractMeasure`, an $`R`-linear functional on $`C(X, R)`), the _weighted measure_
+$`\operatorname{weight}(g, \mu)` integrates $`f` to $`\mu(g \cdot f)`; informally,
+$`d(\operatorname{weight}(g, \mu)) = g \, d\mu`. This is an operator on the existing measure
+carrier, not a new kind of measure. Weighting by the coordinate function $`x` on $`\mathbb{Z}_p` is
+the operation whose Amice transform is the Mahler derivation, and weighting by the characteristic
 function of a clopen set is restriction to that set followed by extension by zero.
 
-Weighting needs multiplication on `C(X, R)` to be continuous for the compact-open topology, which
-the hypothesis `[ContinuousMul C(X, R)]` records; instance search supplies it when `X` is locally
-compact and `R` is a topological ring, and also when `X` is compact and `R` is a normed ring.
+Weighting needs multiplication on $`C(X, R)` to be continuous for the compact-open topology, which
+the hypothesis {name}`ContinuousMul` on $`C(X, R)` records; instance search supplies it when $`X` is
+locally compact and $`R` is a topological ring, and also when $`X` is compact and $`R` is a normed
+ring.
 
 ## Main definitions
 
-* `AbstractMeasure.weight g`: the `R`-linear operator `μ ↦ (f ↦ μ (g * f))`.
+* {forward}`AbstractMeasure.weight` applied to $`g`: the $`R`-linear operator
+  $`\mu \mapsto (f \mapsto \mu(g \cdot f))`.
 
 ## Main results
 
-* `AbstractMeasure.weight_mul`: `weight (g * h) = weight g ∘ weight h`.
-* `AbstractMeasure.weight_dirac`: `weight g δ_x = g x • δ_x`.
-* `AbstractMeasure.map_weight`: weighting is natural for pushforward.
-* `AbstractMeasure.iterate_weight_apply`: the `k`-th iterate of `weight g` integrates `f` to
-  `μ (g ^ k * f)`.
+* {forward}`AbstractMeasure.weight_mul`:
+  $`\operatorname{weight}(g \cdot h) = \operatorname{weight}(g) \circ \operatorname{weight}(h)`.
+* {forward}`AbstractMeasure.weight_dirac`:
+  $`\operatorname{weight}(g, \delta_x) = g(x) \bullet \delta_x`.
+* {forward}`AbstractMeasure.map_weight`: weighting is natural for pushforward.
+* {forward}`AbstractMeasure.iterate_weight_apply`: the $`k`-th iterate of
+  {forward}`AbstractMeasure.weight` applied to $`g` integrates $`f` to $`\mu(g^k \cdot f)`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.5.2.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.5.2.
 -/
 
 public noncomputable section
@@ -49,8 +57,8 @@ variable {X Y R E : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E] [Module R E] [ContinuousSMul R E]
   [ContinuousMul C(X, R)]
 
-/-- The measure `μ` weighted by the continuous function `g`, which integrates `f` to
-`μ (g * f)`. -/
+/-- The measure $`\mu` weighted by the continuous function {lean}`g`, which integrates $`f` to
+$`\mu(g \cdot f)`. -/
 def weight (g : C(X, R)) : AbstractMeasure X R E →ₗ[R] AbstractMeasure X R E where
   toFun μ := μ ∘L
     { toLinearMap := LinearMap.mulLeft R g, cont := continuous_const.mul continuous_id }
@@ -89,7 +97,7 @@ theorem weight_zero (μ : AbstractMeasure X R E) : weight 0 μ = 0 := by
 theorem weight_dirac (g : C(X, R)) (x : X) : weight g (dirac R x) = g x • dirac R x := by
   ext f; simp
 
-/-- The `k`-th iterate of weighting by `g` is weighting by `g ^ k`, evaluated on test
+/-- The {lean}`k`-th iterate of weighting by {lean}`g` is weighting by $`g^k`, evaluated on test
 functions. -/
 theorem iterate_weight_apply (g : C(X, R)) (k : ℕ) (μ : AbstractMeasure X R E) (f : C(X, R)) :
     ((weight g)^[k] μ) f = μ (g ^ k * f) := by
@@ -97,8 +105,8 @@ theorem iterate_weight_apply (g : C(X, R)) (k : ℕ) (μ : AbstractMeasure X R E
   | zero => simp
   | succ k ih => rw [Function.iterate_succ_apply, ih, weight_apply, pow_succ', mul_assoc]
 
-/-- Weighting is natural for pushforward: pushing forward `μ` weighted by `g ∘ h` along `h` is
-the pushforward of `μ` weighted by `g`. -/
+/-- Weighting is natural for pushforward: pushing forward {lean}`μ` weighted by $`g \circ h` along
+{lean}`h` is the pushforward of {lean}`μ` weighted by {lean}`g`. -/
 theorem map_weight [ContinuousMul C(Y, R)] (h : C(X, Y)) (g : C(Y, R))
     (μ : AbstractMeasure X R E) :
     map h (weight (g.comp h) μ) = weight g (map h μ) := by

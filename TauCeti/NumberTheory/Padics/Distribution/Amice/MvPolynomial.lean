@@ -8,39 +8,44 @@ module
 public import TauCeti.NumberTheory.Padics.Distribution.Amice.Polynomial
 public import TauCeti.NumberTheory.Padics.Distribution.MvAnalyticStage
 public import TauCeti.Topology.ContinuousMap.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Density of polynomial functions in the analytic stages of `ℤ_pⁿ`
+# Density of polynomial functions in the analytic stages of $`\mathbb{Z}_p^n`
 
-For a finite set of variables `ι` and `h : ℕ`, the analytic stage
-`LA_h(ℤ_pᶥ, E) = C₀((ZMod (pʰ))ᶥ × ℕᶥ, E)`, `TauCeti.MvAnalyticStage p ι h E`, consists of the
-coefficient vectors of the functions on `ℤ_pᶥ` analytic on every polydisc `a + pʰℤ_pᶥ`, normed by
-the largest coefficient.
+For a finite set of variables $`\iota` and $`h : \mathbb{N}`, the analytic stage
+$`LA_h(\mathbb{Z}_p^\iota, E) = C_0((\operatorname{ZMod}(p^h))^\iota \times \mathbb{N}^\iota, E)`,
+{name}`TauCeti.MvAnalyticStage`, consists of the coefficient vectors of the functions on
+$`\mathbb{Z}_p^\iota` analytic on every polydisc $`a + p^h\mathbb{Z}_p^\iota`, normed by the largest
+coefficient.
 
-The main result is that the polynomial functions on `ℤ_pᶥ`, in the sense of
-`TauCeti.ContinuousMap.mvPolynomialFunctions`, are dense in every stage for its Gauss norm, when
-`E` is a `ℚ_p`-Banach space: this is Amice's density theorem in several variables. Every
-polynomial function is analytic on the polydiscs of every level, so the stage contains them.
+The main result is that the polynomial functions on $`\mathbb{Z}_p^\iota`, in the sense of
+{name}`TauCeti.ContinuousMap.mvPolynomialFunctions`, are dense in every stage for its Gauss norm,
+when $`E` is a $`\mathbb{Q}_p`-Banach space: this is Amice's density theorem in several variables.
+Every polynomial function is analytic on the polydiscs of every level, so the stage contains them.
 
 The proof reduces to one variable. A coordinate vector of the stage is the product
-`TauCeti.MvAnalyticStage.prodSMul` of one-variable coordinate vectors
-(`TauCeti.MvAnalyticStage.prodSMul_single`). Approximating each factor by polynomials, which is
-Amice's theorem in one variable (`TauCeti.AnalyticStage.dense_setOf_eval_mem_polynomialFunctions`),
-and using continuity of the product, approximates every coordinate vector by coefficient vectors
-of products of one-variable polynomials (`TauCeti.MvAnalyticStage.eval_prodSMul`), which are
-polynomials in several variables. The coordinate vectors span a dense subspace.
+{name}`TauCeti.MvAnalyticStage.prodSMul` of one-variable coordinate vectors
+({name}`TauCeti.MvAnalyticStage.prodSMul_single`). Approximating each factor by polynomials, which
+is Amice's theorem in one variable
+({name}`TauCeti.AnalyticStage.dense_setOf_eval_mem_polynomialFunctions`), and using continuity of
+the product, approximates every coordinate vector by coefficient vectors of products of one-variable
+polynomials ({name}`TauCeti.MvAnalyticStage.eval_prodSMul`), which are polynomials in several
+variables. The coordinate vectors span a dense subspace.
 
 ## Main results
 
-* `TauCeti.MvAnalyticStage.mvPolynomialFunctions_subset_range_eval`: every polynomial function on
-  `ℤ_pᶥ` is analytic on the polydiscs of every level.
-* `TauCeti.MvAnalyticStage.dense_setOf_eval_mem_mvPolynomialFunctions`: the coefficient vectors
-  of polynomial functions are dense in every analytic stage.
+* {forward}`TauCeti.MvAnalyticStage.mvPolynomialFunctions_subset_range_eval`: every polynomial
+  function on $`\mathbb{Z}_p^\iota` is analytic on the polydiscs of every level.
+* {forward}`TauCeti.MvAnalyticStage.dense_setOf_eval_mem_mvPolynomialFunctions`: the coefficient
+  vectors of polynomial functions are dense in every analytic stage.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964), 117–180.
-* G. Dospinescu, V. Paškūnas, B. Schraen, *Infinitesimal characters in arithmetic families*,
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964), 117–180.
+* G. Dospinescu, V. Paškūnas, B. Schraen, _Infinitesimal characters in arithmetic families_,
   arXiv:2012.01041 (2020), §7, proof of Theorem 7.4.
 -/
 
@@ -65,8 +70,8 @@ variable [Fintype ι] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℚ_[p] E]
   [IsBoundedSMul ℤ_[p] E] [IsScalarTower ℤ_[p] ℚ_[p] E] [IsUltrametricDist E] [CompleteSpace E]
   (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- Every polynomial function on `ℤ_pᶥ` is analytic on the polydiscs of every level `h`: it is
-the evaluation of a coefficient vector in `LA_h(ℤ_pᶥ, E)`. -/
+/-- Every polynomial function on $`\mathbb{Z}_p^\iota` is analytic on the polydiscs of every level
+{lean}`h`: it is the evaluation of a coefficient vector in $`LA_h(\mathbb{Z}_p^\iota, E)`. -/
 theorem mvPolynomialFunctions_subset_range_eval :
     (ContinuousMap.mvPolynomialFunctions ℤ_[p] ι E : Set C(ι → ℤ_[p], E)) ⊆
       Set.range (eval (p := p) (ι := ι) (h := h) S) := by
@@ -88,9 +93,9 @@ theorem mvPolynomialFunctions_subset_range_eval :
   simp [Finsupp.prod_fintype n _ fun _ ↦ pow_zero _, algebra_compatible_smul ℚ_[p] (_ : ℤ_[p]) a,
     Algebra.smul_def]
 
-/-- A coordinate vector `single (a, n) e` lies in the closure of the coefficient vectors of
-polynomial functions: it is the product of one-variable coordinate vectors, each a limit of
-coefficient vectors of polynomials by Amice's theorem, and products are continuous in their
+/-- A coordinate vector $`\operatorname{single}((a, n), e)` lies in the closure of the coefficient
+vectors of polynomial functions: it is the product of one-variable coordinate vectors, each a limit
+of coefficient vectors of polynomials by Amice's theorem, and products are continuous in their
 factors. -/
 private theorem single_mem_closure (x : (ι → ZMod (p ^ h)) × (ι → ℕ)) (e : E) :
     ZeroAtInftyContinuousMap.single x e ∈ closure {c : MvAnalyticStage p ι h E |
@@ -106,9 +111,10 @@ private theorem single_mem_closure (x : (ι → ZMod (p ^ h)) × (ι → ℕ)) (
     simp only [Set.mem_ofPred_eq, eval_prodSMul]
     exact ContinuousMap.prod_comp_eval_smul_const_mem_mvPolynomialFunctions hc e
 
-/-- **Density of polynomials in an analytic stage of `ℤ_pᶥ`** (Amice's theorem in several
-variables). The coefficient vectors in `LA_h(ℤ_pᶥ, E)` of the polynomial functions on `ℤ_pᶥ` are
-dense in `LA_h(ℤ_pᶥ, E)` for its Gauss norm. -/
+/-- *Density of polynomials in an analytic stage of $`\mathbb{Z}_p^\iota`* (Amice's theorem in
+several variables). The coefficient vectors in $`LA_h(\mathbb{Z}_p^\iota, E)` of the polynomial
+functions on $`\mathbb{Z}_p^\iota` are dense in $`LA_h(\mathbb{Z}_p^\iota, E)` for its Gauss norm.
+-/
 theorem dense_setOf_eval_mem_mvPolynomialFunctions :
     Dense {c : MvAnalyticStage p ι h E |
       eval S c ∈ ContinuousMap.mvPolynomialFunctions ℤ_[p] ι E} := by

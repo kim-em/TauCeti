@@ -13,6 +13,8 @@ import TauCeti.Topology.Algebra.QuadraticForm.Transvection
 import TauCeti.NumberTheory.Padics.Factorial
 import TauCeti.Topology.Algebra.RestrictedProduct.ContinuousRng
 
+set_option doc.verso true
+
 /-!
 # Rational transvections accumulate in the finite adeles
 
@@ -23,15 +25,16 @@ transvection does. The sequence therefore lies in one principal restricted-produ
 where coordinatewise convergence implies convergence in the restricted-product topology.
 
 If the transvection parameter is nonzero modulo the isotropic line and that line is not in the
-radical, none of these factorial powers is the identity. Consequently the rational diagonal
-in finite adelic `SO` is not discrete. Its image under the continuous injective inclusion
-`SO → O` shows that the rational orthogonal diagonal is also not discrete. This contrasts with
-the full adeles, where the real component prevents this sequence from converging to the identity.
+radical, none of these factorial powers is the identity. Consequently the rational diagonal in
+finite adelic $`\operatorname{SO}` is not discrete. Its image under the continuous injective
+inclusion $`\operatorname{SO} \to O` shows that the rational orthogonal diagonal is also not
+discrete. This contrasts with the full adeles, where the real component prevents this sequence from
+converging to the identity.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §101.
-* M. Eichler, *Quadratische Formen und orthogonale Gruppen* (1952).
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §101.
+* M. Eichler, _Quadratische Formen und orthogonale Gruppen_ (1952).
 -/
 
 public section
@@ -49,7 +52,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V] [FiniteDimensional ℚ V]
   {Q : QuadraticForm ℚ V} (U : OrthogonalCompactOpens Q) {u w : V}
 
 /-- Factorial powers of a rational Eichler transvection tend to the identity in finite adelic
-`SO`, for every compatible compact-open reference family. -/
+$`\operatorname{SO}`, for every compatible compact-open reference family. -/
 theorem tendsto_finiteAdelicSpecialOrthogonalDiagonal_transvection_factorial
     (hu : Q u = 0) (huw : polar Q u w = 0) :
     Tendsto (fun n : ℕ ↦ U.finiteAdelicSpecialOrthogonalDiagonal
@@ -101,7 +104,8 @@ theorem tendsto_finiteAdelicSpecialOrthogonalDiagonal_transvection_factorial
     using hlocal
 
 /-- A nontrivial rational Eichler root subgroup prevents the rational diagonal in finite adelic
-`SO` from being discrete. The hypotheses ensure that the parameter is nonzero modulo `ℚ ∙ u`. -/
+$`\operatorname{SO}` from being discrete. The hypotheses ensure that the parameter is nonzero modulo
+$`\mathbb{Q} \cdot u`. -/
 theorem not_discreteTopology_range_finiteAdelicSpecialOrthogonalDiagonal_of_transvection
     (hu : Q u = 0) (huw : polar Q u w = 0) (hu₀ : Q.polarBilin u ≠ 0)
     (hw : w ∉ ℚ ∙ u) : ¬ DiscreteTopology U.finiteAdelicSpecialOrthogonalDiagonal.range := by
@@ -124,8 +128,8 @@ theorem not_discreteTopology_range_finiteAdelicSpecialOrthogonalDiagonal_of_tran
     (Frequently.of_forall fun n ↦
       (map_ne_one_iff _ U.finiteAdelicSpecialOrthogonalDiagonal_injective).mpr (hne n)) ⟨hD⟩
 
-/-- For a nondegenerate isotropic rational quadratic space of dimension at least three, the
-rational diagonal is not discrete in finite adelic `SO`. In dimension two the transvection
+/-- For a nondegenerate isotropic rational quadratic space of dimension at least three, the rational
+diagonal is not discrete in finite adelic $`\operatorname{SO}`. In dimension two the transvection
 parameter quotient is zero, so the dimension hypothesis is essential to this argument. -/
 theorem not_discreteTopology_range_finiteAdelicSpecialOrthogonalDiagonal
     (hQ : Q.Nondegenerate) (hdim : 3 ≤ Module.finrank ℚ V)
@@ -137,8 +141,8 @@ theorem not_discreteTopology_range_finiteAdelicSpecialOrthogonalDiagonal
   exact U.not_discreteTopology_range_finiteAdelicSpecialOrthogonalDiagonal_of_transvection
     hu huw hpolar hw
 
-/-- Non-discreteness of the rational diagonal in finite adelic `SO` implies non-discreteness
-of the rational diagonal in finite adelic `O`. -/
+/-- Non-discreteness of the rational diagonal in finite adelic $`\operatorname{SO}` implies
+non-discreteness of the rational diagonal in finite adelic $`O`. -/
 theorem not_discreteTopology_range_finiteAdelicOrthogonalDiagonal_of_specialOrthogonal
     (hSO : ¬ DiscreteTopology U.finiteAdelicSpecialOrthogonalDiagonal.range) :
     ¬ DiscreteTopology U.finiteAdelicOrthogonalDiagonal.range := by
@@ -161,7 +165,7 @@ theorem not_discreteTopology_range_finiteAdelicOrthogonalDiagonal_of_specialOrth
   exact hSO (DiscreteTopology.of_continuous_injective hf hinj)
 
 /-- For a nondegenerate isotropic rational quadratic space of dimension at least three, the
-rational diagonal is not discrete in finite adelic `O`. -/
+rational diagonal is not discrete in finite adelic $`O`. -/
 theorem not_discreteTopology_range_finiteAdelicOrthogonalDiagonal
     (hQ : Q.Nondegenerate) (hdim : 3 ≤ Module.finrank ℚ V)
     (hiso : ∃ u : V, u ≠ 0 ∧ Q u = 0) :

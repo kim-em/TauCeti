@@ -8,47 +8,52 @@ module
 public import Mathlib.Algebra.Order.WithTop.Untop0
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import TauCeti.Analysis.Normed.Ring.LogGauge.Rational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The logarithmic gauge on `ℚ_[p]`
+# The logarithmic gauge on $`\mathbb{Q}_p`
 
-On the `p`-adic field the norm is multiplicative and ultrametric with `‖p‖ = p⁻¹`. For a
-multiplicative pseudo-uniformiser `ϖ` of norm `p⁻¹`, for instance `p` itself through
-`TauCeti.padicPseudoUniformizer` (`TauCeti.NormedRing.PseudoUniformizer.ofAlgebraMap` and
-`Padic.norm_p_lt_one`), the logarithmic gauge `v_ϖ(x) = log ‖x‖ / log ‖ϖ‖` is the `p`-adic
-valuation: it agrees with Mathlib's integer-valued `Padic.addValuation` after viewing its integer
-values as reals. Thus `TauCeti.padicRealValuation p :=
-(TauCeti.padicPseudoUniformizer p).addValuation`, with values in `WithTop ℝ`, is the real form of
-the `p`-adic valuation normalised by `v(p) = 1`.
+On the $`p`-adic field the norm is multiplicative and ultrametric with $`\|p\| = p^{-1}`. For a
+multiplicative pseudo-uniformiser $`\varpi` of norm $`p^{-1}`, for instance $`p` itself through
+{forward}`TauCeti.padicPseudoUniformizer` ({name}`TauCeti.NormedRing.PseudoUniformizer.ofAlgebraMap`
+and {name}`Padic.norm_p_lt_one`), the logarithmic gauge
+$`v_{\varpi}(x) = \log \|x\| / \log \|\varpi\|` is the $`p`-adic valuation: it agrees with Mathlib's
+integer-valued {name}`Padic.addValuation` after viewing its integer values as reals. Thus
+{forward}`TauCeti.padicRealValuation` $`p` is defined as
+{forward_lean}`(TauCeti.padicPseudoUniformizer p).addValuation`, with values in {lean}`WithTop ℝ`,
+is the real form of the $`p`-adic valuation normalised by $`v(p) = 1`.
 
-Every nonzero norm on `ℚ_[p]` is an integer power of `p`, so the norm is commensurable with every
-multiplicative pseudo-uniformiser, and the rational-valued additive valuation of a
-pseudo-uniformiser of norm `p⁻¹` is `Padic.addValuation` with its integer values viewed as
+Every nonzero norm on $`\mathbb{Q}_p` is an integer power of $`p`, so the norm is commensurable with
+every multiplicative pseudo-uniformiser, and the rational-valued additive valuation of a
+pseudo-uniformiser of norm $`p^{-1}` is {name}`Padic.addValuation` with its integer values viewed as
 rationals.
 
 ## Main definitions
 
-* `TauCeti.padicPseudoUniformizer`: the canonical multiplicative pseudo-uniformiser `p` of `ℚ_[p]`,
-  of norm `p⁻¹`.
-* `TauCeti.padicRealValuation`: the real `p`-adic additive valuation on `ℚ_[p]` normalised by
-  `v(p) = 1`.
+* {forward}`TauCeti.padicPseudoUniformizer`: the canonical multiplicative pseudo-uniformiser $`p` of
+  $`\mathbb{Q}_p`, of norm $`p^{-1}`.
+* {forward}`TauCeti.padicRealValuation`: the real $`p`-adic additive valuation on $`\mathbb{Q}_p`
+  normalised by $`v(p) = 1`.
 
 ## Main results
 
-* `TauCeti.NormedRing.PseudoUniformizer.logGauge_eq_map_padicAddValuation` and
-  `TauCeti.NormedRing.PseudoUniformizer.addValuation_eq_map_padicAddValuation`: the logarithmic
-  gauge and additive valuation of a multiplicative pseudo-uniformiser of norm `p⁻¹` agree with
-  `Padic.addValuation` cast to `ℝ`.
-* `TauCeti.padicRealValuation_eq_map`, `TauCeti.padicRealValuation_p`,
-  `TauCeti.norm_eq_rpow_neg_padicRealValuation`, and `TauCeti.exists_int_padicRealValuation`:
-  comparison with `Padic.addValuation`, normalisation at `p`, norm recovery, and integrality on
-  nonzero elements.
-* `TauCeti.one_le_padicRealValuation_natCast`: a natural number divisible by `p` has valuation at
-  least one, as used to read off Eisenstein Newton polygons over `ℚ_[p]`.
-* `TauCeti.NormedRing.PseudoUniformizer.isCommensurable_padic`: the norm of `ℚ_[p]` is
-  commensurable with every multiplicative pseudo-uniformiser.
-* `TauCeti.NormedRing.PseudoUniformizer.ratAddValuation_eq_map_padicAddValuation`: the rational
-  valuation of a multiplicative pseudo-uniformiser of norm `p⁻¹` is `Padic.addValuation`.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.logGauge_eq_map_padicAddValuation` and
+  {forward}`TauCeti.NormedRing.PseudoUniformizer.addValuation_eq_map_padicAddValuation`: the
+  logarithmic gauge and additive valuation of a multiplicative pseudo-uniformiser of norm $`p^{-1}`
+  agree with {name}`Padic.addValuation` cast to $`\mathbb{R}`.
+* {forward}`TauCeti.padicRealValuation_eq_map`, {forward}`TauCeti.padicRealValuation_p`,
+  {forward}`TauCeti.norm_eq_rpow_neg_padicRealValuation`, and
+  {forward}`TauCeti.exists_int_padicRealValuation`: comparison with {name}`Padic.addValuation`,
+  normalisation at $`p`, norm recovery, and integrality on nonzero elements.
+* {forward}`TauCeti.one_le_padicRealValuation_natCast`: a natural number divisible by $`p` has
+  valuation at least one, as used to read off Eisenstein Newton polygons over $`\mathbb{Q}_p`.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.isCommensurable_padic`: the norm of $`\mathbb{Q}_p`
+  is commensurable with every multiplicative pseudo-uniformiser.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.ratAddValuation_eq_map_padicAddValuation`: the
+  rational valuation of a multiplicative pseudo-uniformiser of norm $`p^{-1}` is
+  {name}`Padic.addValuation`.
 -/
 
 public section
@@ -57,8 +62,9 @@ namespace TauCeti.NormedRing.PseudoUniformizer
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- On `ℚ_[p]`, the logarithmic gauge of a multiplicative pseudo-uniformiser of norm `p⁻¹` is the
-`p`-adic additive valuation `Padic.addValuation`, with its integer values viewed as reals. -/
+/-- On $`\mathbb{Q}_p`, the logarithmic gauge of a multiplicative pseudo-uniformiser of norm
+$`p^{-1}` is the {lean}`p`-adic additive valuation {name}`Padic.addValuation`, with its integer
+values viewed as reals. -/
 theorem logGauge_eq_map_padicAddValuation (ϖ : PseudoUniformizer ℚ_[p])
     (hϖ : ‖(ϖ.unit : ℚ_[p])‖ = (p : ℝ)⁻¹) (x : ℚ_[p]) :
     ϖ.logGauge x = (Padic.addValuation x).map ((↑) : ℤ → ℝ) := by
@@ -69,21 +75,21 @@ theorem logGauge_eq_map_padicAddValuation (ϖ : PseudoUniformizer ℚ_[p])
     Padic.norm_eq_zpow_neg_valuation hx, Real.inv_rpow hp.le, ← Real.rpow_neg hp.le,
     ← Real.rpow_intCast, Int.cast_neg]
 
-/-- On `ℚ_[p]`, the additive valuation attached to a multiplicative pseudo-uniformiser of norm
-`p⁻¹` is `Padic.addValuation`, with its integer values viewed as reals. -/
+/-- On $`\mathbb{Q}_p`, the additive valuation attached to a multiplicative pseudo-uniformiser of
+norm $`p^{-1}` is {name}`Padic.addValuation`, with its integer values viewed as reals. -/
 theorem addValuation_eq_map_padicAddValuation (ϖ : PseudoUniformizer ℚ_[p])
     (hϖ : ‖(ϖ.unit : ℚ_[p])‖ = (p : ℝ)⁻¹) (x : ℚ_[p]) :
     ϖ.addValuation x = (Padic.addValuation x).map ((↑) : ℤ → ℝ) := by
   rw [addValuation_apply, logGauge_eq_map_padicAddValuation ϖ hϖ]
 
-/-- On `ℚ_[p]`, a nonzero element has norm `‖ϖ‖ ^ v_p(x)` for a multiplicative
-pseudo-uniformiser `ϖ` of norm `p⁻¹`. -/
+/-- On $`\mathbb{Q}_p`, a nonzero element has norm $`\|\varpi\|^{v_p(x)}` for a multiplicative
+pseudo-uniformiser {lean}`ϖ` of norm $`p^{-1}`. -/
 private theorem norm_eq_zpow_valuation (ϖ : PseudoUniformizer ℚ_[p])
     (hϖ : ‖(ϖ.unit : ℚ_[p])‖ = (p : ℝ)⁻¹) {x : ℚ_[p]} (hx : x ≠ 0) :
     ‖x‖ = ‖(ϖ.unit : ℚ_[p])‖ ^ x.valuation := by
   rw [hϖ, Padic.norm_eq_zpow_neg_valuation hx, inv_zpow, zpow_neg]
 
-/-- The norm of `ℚ_[p]` is commensurable with every multiplicative pseudo-uniformiser. -/
+/-- The norm of $`\mathbb{Q}_p` is commensurable with every multiplicative pseudo-uniformiser. -/
 theorem isCommensurable_padic (ϖ : PseudoUniformizer ℚ_[p]) : ϖ.IsCommensurable := by
   have hp : (p : ℚ_[p]) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   let ϖ₀ : PseudoUniformizer ℚ_[p] := ofAlgebraMap hp Padic.norm_p_lt_one
@@ -93,9 +99,9 @@ theorem isCommensurable_padic (ϖ : PseudoUniformizer ℚ_[p]) : ϖ.IsCommensura
     (isCommensurable_of_forall_exists_zpow fun x hx ↦ ⟨x.valuation, ?_⟩)
   exact norm_eq_zpow_valuation ϖ₀ hϖ₀ (norm_ne_zero_iff.1 hx)
 
-/-- On `ℚ_[p]`, the rational valuation of a multiplicative pseudo-uniformiser of norm `p⁻¹` is
-the `p`-adic additive valuation `Padic.addValuation`, with its integer values viewed as
-rationals. -/
+/-- On $`\mathbb{Q}_p`, the rational valuation of a multiplicative pseudo-uniformiser of norm
+$`p^{-1}` is the {lean}`p`-adic additive valuation {name}`Padic.addValuation`, with its integer
+values viewed as rationals. -/
 theorem ratAddValuation_eq_map_padicAddValuation (ϖ : PseudoUniformizer ℚ_[p])
     (hϖ : ‖(ϖ.unit : ℚ_[p])‖ = (p : ℝ)⁻¹) (hc : ϖ.IsCommensurable) (x : ℚ_[p]) :
     ϖ.ratAddValuation hc x = (Padic.addValuation x).map ((↑) : ℤ → ℚ) := by
@@ -110,49 +116,53 @@ namespace TauCeti
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The canonical multiplicative pseudo-uniformiser `p` of `ℚ_[p]`, of norm `p⁻¹`. -/
+/-- The canonical multiplicative pseudo-uniformiser {lean}`p` of $`\mathbb{Q}_p`, of norm $`p^{-1}`.
+-/
 noncomputable def padicPseudoUniformizer : NormedRing.PseudoUniformizer ℚ_[p] :=
   NormedRing.PseudoUniformizer.ofAlgebraMap (K := ℚ_[p]) (A := ℚ_[p])
     (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero) Padic.norm_p_lt_one
 
-/-- The real `p`-adic additive valuation on `ℚ_[p]` normalised by `v(p) = 1`. -/
+/-- The real {lean}`p`-adic additive valuation on $`\mathbb{Q}_p` normalised by $`v(p) = 1`. -/
 noncomputable def padicRealValuation : AddValuation ℚ_[p] (WithTop ℝ) :=
   (padicPseudoUniformizer p).addValuation
 
 variable {p}
 
-/-- The underlying unit of `padicPseudoUniformizer p` has `p`-adic norm `p⁻¹`. -/
+/-- The underlying unit of {lean}`padicPseudoUniformizer p` has {lean}`p`-adic norm $`p^{-1}`. -/
 @[simp]
 theorem norm_unit_padicPseudoUniformizer :
     ‖((padicPseudoUniformizer p).unit : ℚ_[p])‖ = (p : ℝ)⁻¹ := by
   simp [padicPseudoUniformizer, Padic.norm_p]
 
-/-- `padicRealValuation p` agrees with `Padic.addValuation` after casting integer values to `ℝ`. -/
+/-- {lean}`padicRealValuation p` agrees with {name}`Padic.addValuation` after casting integer values
+to $`\mathbb{R}`. -/
 theorem padicRealValuation_eq_map (x : ℚ_[p]) :
     padicRealValuation p x = (Padic.addValuation x).map ((↑) : ℤ → ℝ) :=
   (padicPseudoUniformizer p).addValuation_eq_map_padicAddValuation
     norm_unit_padicPseudoUniformizer x
 
-/-- The uniformiser `p` has valuation `1` under `padicRealValuation p`. -/
+/-- The uniformiser {lean}`p` has valuation $`1` under {lean}`padicRealValuation p`. -/
 @[simp]
 theorem padicRealValuation_p : padicRealValuation p (p : ℚ_[p]) = 1 := by
   have h := (padicPseudoUniformizer p).logGauge_unit
   simpa [padicPseudoUniformizer, padicRealValuation] using h
 
-/-- On `ℚ_[p]`, every nonzero element has norm `p ^ (-(padicRealValuation p x).untop₀)`. -/
+/-- On $`\mathbb{Q}_p`, every nonzero element has norm
+{lean}`(p : ℝ) ^ (-(padicRealValuation p x).untop₀)`. -/
 theorem norm_eq_rpow_neg_padicRealValuation {x : ℚ_[p]} (hx : x ≠ 0) :
     ‖x‖ = (p : ℝ) ^ (-(padicRealValuation p x).untop₀) := by
   have hp0 : (0 : ℝ) < p := Nat.cast_pos.mpr (Fact.out : p.Prime).pos
   rw [padicRealValuation_eq_map, Padic.addValuation.apply hx, WithTop.map_coe, WithTop.untop₀_coe,
     Padic.norm_eq_zpow_neg_valuation hx, Real.rpow_neg hp0.le, Real.rpow_intCast, zpow_neg]
 
-/-- On `ℚ_[p]`, `padicRealValuation p` takes integer values on nonzero elements. -/
+/-- On $`\mathbb{Q}_p`, {lean}`padicRealValuation p` takes integer values on nonzero elements. -/
 theorem exists_int_padicRealValuation {x : ℚ_[p]} (hx : x ≠ 0) :
     ∃ n : ℤ, padicRealValuation p x = ((n : ℝ) : WithTop ℝ) :=
   ⟨Padic.valuation x, by rw [padicRealValuation_eq_map, Padic.addValuation.apply hx,
     WithTop.map_coe]⟩
 
-/-- On `ℚ_[p]`, a natural number divisible by `p` has `padicRealValuation p` at least one. -/
+/-- On $`\mathbb{Q}_p`, a natural number divisible by {lean}`p` has {lean}`padicRealValuation p` at
+least one. -/
 theorem one_le_padicRealValuation_natCast {n : ℕ} (hn : p ∣ n) :
     1 ≤ padicRealValuation p (n : ℚ_[p]) := by
   obtain ⟨k, rfl⟩ := hn

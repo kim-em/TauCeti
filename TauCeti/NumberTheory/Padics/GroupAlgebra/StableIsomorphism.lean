@@ -10,29 +10,38 @@ public import TauCeti.NumberTheory.Padics.GroupAlgebra.Swan
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 import Mathlib.RingTheory.Finiteness.Prod
 import TauCeti.RingTheory.KrullSchmidt.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# From a stable isomorphism to an isomorphism over `ℤ_p[G]`
+# From a stable isomorphism to an isomorphism over $`\mathbb{Z}_p[G]`
 
-Let `G` be a finite group. If two `ℤ_p[G]`-modules become isomorphic after adding finitely
-generated projective modules, `M ⊕ P ≃ N ⊕ Q`, and their rationalizations differ by the
-rationalization of a finitely generated projective module `F`, `M ⊗ ℚ_p ≃ (N ⊕ F) ⊗ ℚ_p`, then
-already `M ≃ N ⊕ F` (NSW (5.6.11)). For `F = ℤ_p[G]^m` this turns a stable isomorphism into an
-isomorphism `M ≃ N ⊕ ℤ_p[G]^m` once the rational representations are known.
+Let $`G` be a finite group. If two $`\mathbb{Z}_p[G]`-modules become isomorphic after adding
+finitely generated projective modules, $`M \oplus P \simeq N \oplus Q`, and their rationalizations
+differ by the rationalization of a finitely generated projective module $`F`,
+$`M \otimes \mathbb{Q}_p \simeq (N \oplus F) \otimes \mathbb{Q}_p`, then already
+$`M \simeq N \oplus F` (NSW (5.6.11)). For $`F = \mathbb{Z}_p[G]^m` this turns a stable isomorphism
+into an isomorphism $`M \simeq N \oplus \mathbb{Z}_p[G]^m` once the rational representations are
+known.
 
 The proof has three steps. Rationalizing the stable isomorphism and cancelling the rational
-representation `N ⊗ ℚ_p` gives `(F ⊕ P) ⊗ ℚ_p ≃ Q ⊗ ℚ_p`. Swan's theorem then gives
-`F ⊕ P ≃ Q`, since both are finitely generated projective. Finally `M ⊕ P ≃ N ⊕ F ⊕ P`, and
-Krull-Schmidt cancellation of `P` over `ℤ_p[G]` gives `M ≃ N ⊕ F`.
+representation $`N \otimes \mathbb{Q}_p` gives
+$`(F \oplus P) \otimes \mathbb{Q}_p \simeq Q \otimes \mathbb{Q}_p`. Swan's theorem then gives
+$`F \oplus P \simeq Q`, since both are finitely generated projective. Finally
+$`M \oplus P \simeq N \oplus F \oplus P`, and Krull-Schmidt cancellation of $`P` over
+$`\mathbb{Z}_p[G]` gives $`M \simeq N \oplus F`.
 
 ## Main results
 
-* `TauCeti.nonempty_linearEquiv_prod_of_stable`: a stable isomorphism `M ⊕ P ≃ N ⊕ Q` together with
-  `M ⊗ ℚ_p ≃ (N ⊕ F) ⊗ ℚ_p` for a finitely generated projective `F` gives `M ≃ N ⊕ F`.
+* {forward}`TauCeti.nonempty_linearEquiv_prod_of_stable`: a stable isomorphism
+  $`M \oplus P \simeq N \oplus Q` together with
+  $`M \otimes \mathbb{Q}_p \simeq (N \oplus F) \otimes \mathbb{Q}_p` for a finitely generated
+  projective $`F` gives $`M \simeq N \oplus F`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   Proposition (5.6.11).
 -/
 
@@ -46,11 +55,13 @@ variable (p : ℕ) [Fact p.Prime] {G : Type*} [Group G] [Finite G]
 
 local notation "A" => MonoidAlgebra ℤ_[p] G
 
-/-- **From a stable isomorphism to an isomorphism** (NSW (5.6.11)). Let `G` be a finite group and
-let `M`, `N` be `ℤ_p[G]`-modules with `N` finitely generated over `ℤ_p`. Suppose that
-`M ⊕ P ≃ N ⊕ Q` for finitely generated projective `ℤ_p[G]`-modules `P` and `Q`, and that
-`M ⊗ ℚ_p ≃ (N ⊕ F) ⊗ ℚ_p` for a finitely generated projective `ℤ_p[G]`-module `F`. Then
-`M ≃ N ⊕ F` as `ℤ_p[G]`-modules. The case of interest is the free module `F = ℤ_p[G]^m`. -/
+/-- *From a stable isomorphism to an isomorphism* (NSW (5.6.11)). Let {lean}`G` be a finite group
+and let {lean}`M`, {lean}`N` be $`\mathbb{Z}_p[G]`-modules with {lean}`N` finitely generated over
+$`\mathbb{Z}_p`. Suppose that $`M \oplus P \simeq N \oplus Q` for finitely generated projective
+$`\mathbb{Z}_p[G]`-modules {lean}`P` and {lean}`Q`, and that
+$`M \otimes \mathbb{Q}_p \simeq (N \oplus F) \otimes \mathbb{Q}_p` for a finitely generated
+projective $`\mathbb{Z}_p[G]`-module {lean}`F`. Then $`M \simeq N \oplus F` as
+$`\mathbb{Z}_p[G]`-modules. The case of interest is the free module $`F = \mathbb{Z}_p[G]^m`. -/
 theorem nonempty_linearEquiv_prod_of_stable
     {M N F P Q : Type*}
     [AddCommGroup M] [Module ℤ_[p] M] [Module A M] [IsScalarTower ℤ_[p] A M]

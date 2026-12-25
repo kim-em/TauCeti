@@ -22,80 +22,117 @@ import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Lift
 import TauCeti.NumberTheory.Padics.Matrix
 import TauCeti.NumberTheory.Padics.PrincipalUnits
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Serre's lifting lemma for `SL₂(ℤ_ℓ)` and `GL₂(ℤ_ℓ)`
+# Serre's lifting lemma for $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` and
+$`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`
 
-For a prime `ℓ ≥ 5`, a closed subgroup `H` of `SL₂(ℤ_ℓ)` whose reduction modulo `ℓ` is all of
-`SL₂(𝔽_ℓ)` is all of `SL₂(ℤ_ℓ)`. This is the group-theoretic input of Serre's open image theorem:
-an `ℓ`-adic Galois image is controlled by its residual image.
+For a prime $`\mathcal{l} \ge 5`, a closed subgroup $`H` of
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` whose reduction modulo $`\mathcal{l}` is all of
+$`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})` is all of
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`. This is the group-theoretic input of Serre's open
+image theorem: an $`\mathcal{l}`-adic Galois image is controlled by its residual image.
 
-In the `GL₂` form, a closed subgroup `H` of `GL₂(ℤ_ℓ)` whose reduction modulo `ℓ` contains
-`SL₂(𝔽_ℓ)` contains `SL₂(ℤ_ℓ)`: the closure of its commutator subgroup is a closed subgroup of
-`SL₂(ℤ_ℓ)` reducing onto the perfect group `SL₂(𝔽_ℓ)`. So `H` is the full preimage of its image
-under the determinant, and `H = GL₂(ℤ_ℓ)` exactly when `det H = ℤ_ℓˣ`. The residual condition alone
-does not decide this: `ℤ_ℓˣ = μ_{ℓ - 1} × (1 + ℓ ℤ_ℓ)`, and the second factor is invisible modulo
-`ℓ`.
+In the $`\operatorname{GL}_2` form, a closed subgroup $`H` of
+$`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` whose reduction modulo $`\mathcal{l}` contains
+$`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})` contains
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`: the closure of its commutator subgroup is a closed
+subgroup of $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` reducing onto the perfect group
+$`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})`. So $`H` is the full preimage of its image under
+the determinant, and $`H = \operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` exactly when
+$`\det H = \mathbb{Z}_{\mathcal{l}}^x`. The residual condition alone does not decide this:
+$`\mathbb{Z}_{\mathcal{l}}^x = \mu_{\mathcal{l} - 1} \times (1 + \mathcal{l} \mathbb{Z}_{\mathcal{l}})`,
+and the second factor is invisible modulo $`\mathcal{l}`.
 
-For `ℓ = 3` the residual statement is false, because `SL₂(ℤ/9) → SL₂(𝔽₃)` has a section; the
-correct threshold is `9`. For every odd prime `ℓ`, a closed subgroup of `SL₂(ℤ_ℓ)` that surjects
-onto `SL₂(ℤ/ℓ²)` is all of `SL₂(ℤ_ℓ)`, and a closed subgroup of `GL₂(ℤ_ℓ)` that surjects onto
-`GL₂(ℤ/ℓ²)` is all of `GL₂(ℤ_ℓ)`. In the `GL₂` case the determinant needs no separate hypothesis:
-modulo `ℓ²` the determinant image contains a unit of exact level `1`, which topologically generates
-`1 + ℓ ℤ_ℓ`.
+For $`\mathcal{l} = 3` the residual statement is false, because
+$`\operatorname{SL}_2(\mathbb{Z}/9) \to \operatorname{SL}_2(\mathbb{F}_3)` has a section; the
+correct threshold is $`9`. For every odd prime $`\mathcal{l}`, a closed subgroup of
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` that surjects onto
+$`\operatorname{SL}_2(\mathbb{Z}/\mathcal{l}^2)` is all of
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`, and a closed subgroup of
+$`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` that surjects onto
+$`\operatorname{GL}_2(\mathbb{Z}/\mathcal{l}^2)` is all of
+$`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`. In the $`\operatorname{GL}_2` case the determinant
+needs no separate hypothesis: modulo $`\mathcal{l}^2` the determinant image contains a unit of exact
+level $`1`, which topologically generates $`1 + \mathcal{l} \mathbb{Z}_{\mathcal{l}}`.
 
 ## The proof
 
-For `k ≥ 1` let `L_k ⊆ M₂(𝔽_ℓ)` be the set of reductions modulo `ℓ` of the matrices `X` with
-`1 + ℓᵏ X ∈ H`, the `k`-th layer of `H`. Since `(1 + ℓᵏ X)(1 + ℓᵏ Y) ≡ 1 + ℓᵏ (X + Y)` modulo
-`ℓᵏ⁺¹`, each `L_k` is an `𝔽_ℓ`-subspace; the determinant condition makes it trace-zero, and
-conjugating by elements of `H` lifting `SL₂(𝔽_ℓ)` makes it stable under conjugation by
-`SL₂(𝔽_ℓ)`. The adjoint representation `𝔰𝔩₂(𝔽_ℓ)` being irreducible for odd `ℓ`
-(`TauCeti.eq_ker_traceLinearMap_of_conj_mem`), each `L_k` is `0` or all of `𝔰𝔩₂(𝔽_ℓ)`.
+For $`k \ge 1` let $`L_k \subseteq M_2(\mathbb{F}_{\mathcal{l}})` be the set of reductions modulo
+$`\mathcal{l}` of the matrices $`X` with $`1 + \mathcal{l}^k X \in H`, the $`k`-th layer of $`H`.
+Since $`(1 + \mathcal{l}^k X)(1 + \mathcal{l}^k Y) \equiv 1 + \mathcal{l}^k (X + Y)` modulo
+$`\mathcal{l}^{k+1}`, each $`L_k` is an $`\mathbb{F}_{\mathcal{l}}`-subspace; the determinant
+condition makes it trace-zero, and conjugating by elements of $`H` lifting
+$`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})` makes it stable under conjugation by
+$`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})`. The adjoint representation
+$`\mathfrak{sl}_2(\mathbb{F}_{\mathcal{l}})` being irreducible for odd $`\mathcal{l}`
+({name}`TauCeti.eq_ker_traceLinearMap_of_conj_mem`), each $`L_k` is $`0` or all of
+$`\mathfrak{sl}_2(\mathbb{F}_{\mathcal{l}})`.
 
-* `L_1 ≠ 0`: take `x ∈ H` lifting `u = [[1, 1], [0, 1]]` and write `x = 1 + A`, so that `ℓ ∣ A²`.
-  Expanding `(1 + A)ˡ` to third order, the binomial coefficients `C(ℓ, 2)` and `C(ℓ, 3)` are
-  divisible by `ℓ` when `ℓ ≥ 5`, so `xˡ = 1 + ℓ A` modulo `ℓ²`, and `xˡ ∈ H` puts the reduction
-  `[[0, 1], [0, 0]]` of `A` into `L_1`. At `ℓ = 3` this fails, since `C(3, 3) = 1`. If instead
-  `H` surjects onto `SL₂(ℤ/ℓ²)`, some element of `H` is congruent to `[[1, ℓ], [0, 1]]` modulo
-  `ℓ²`, which again puts `[[0, 1], [0, 0]]` into `L_1`, for every odd `ℓ`.
-* `L_k ⊆ L_{k+1}` for odd `ℓ`: the `ℓ`-th power of `1 + ℓᵏ X` is `1 + ℓᵏ⁺¹ X` modulo `ℓᵏ⁺²`.
+* $`L_1 \ne 0`: take $`x \in H` lifting $`u = [[1, 1], [0, 1]]` and write $`x = 1 + A`, so that
+  $`\mathcal{l} \mid A^2`. Expanding $`(1 + A)^l` to third order, the binomial coefficients
+  $`C(\mathcal{l}, 2)` and $`C(\mathcal{l}, 3)` are divisible by $`\mathcal{l}` when
+  $`\mathcal{l} \ge 5`, so $`x^l = 1 + \mathcal{l} A` modulo $`\mathcal{l}^2`, and $`x^l \in H` puts
+  the reduction $`[[0, 1], [0, 0]]` of $`A` into $`L_1`. At $`\mathcal{l} = 3` this fails, since
+  $`C(3, 3) = 1`. If instead $`H` surjects onto $`\operatorname{SL}_2(\mathbb{Z}/\mathcal{l}^2)`,
+  some element of $`H` is congruent to $`[[1, \mathcal{l}], [0, 1]]` modulo $`\mathcal{l}^2`, which
+  again puts $`[[0, 1], [0, 0]]` into $`L_1`, for every odd $`\mathcal{l}`.
+* $`L_k \subseteq L_{k+1}` for odd $`\mathcal{l}`: the $`\mathcal{l}`-th power of
+  $`1 + \mathcal{l}^k X` is $`1 + \mathcal{l}^{k+1} X` modulo $`\mathcal{l}^{k+2}`.
 
-Hence `L_k = 𝔰𝔩₂(𝔽_ℓ)` for every `k ≥ 1`. By induction on `k`, every `g ∈ SL₂(ℤ_ℓ)` is then
-congruent modulo `ℓᵏ` to an element of `H`: the error term of an approximation modulo `ℓᵏ` has
-trace zero modulo `ℓ`, so it is absorbed by an element of `H` from the layer `L_k`. So `H` is dense,
-and being closed it is everything. This approximation and density step is stated separately, from
-an arbitrary starting level `ℓ ^ (k₀ + 1)`: the version modulo `ℓ²` runs it from `k₀ = 1`.
+Hence $`L_k = \mathfrak{sl}_2(\mathbb{F}_{\mathcal{l}})` for every $`k \ge 1`. By induction on $`k`,
+every $`g \in \operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` is then congruent modulo
+$`\mathcal{l}^k` to an element of $`H`: the error term of an approximation modulo $`\mathcal{l}^k`
+has trace zero modulo $`\mathcal{l}`, so it is absorbed by an element of $`H` from the layer $`L_k`.
+So $`H` is dense, and being closed it is everything. This approximation and density step is stated
+separately, from an arbitrary starting level $`\mathcal{l}^{k_0 + 1}`: the version modulo
+$`\mathcal{l}^2` runs it from $`k_0 = 1`.
 
-The `GL₂` forms apply the `SL₂` statements to the determinant-one part of the closure of `⁅H, H⁆`.
-Modulo `ℓ` its reduction is onto because `SL₂(𝔽_ℓ)` is perfect for `ℓ ≥ 5`; modulo `ℓ²` because the
-commutator subgroup of `GL₂(ℤ/ℓ²)` is `SL₂(ℤ/ℓ²)` for odd `ℓ`
-(`Matrix.GeneralLinearGroup.commutator_eq_ker_det_fin_two_of_isLocalRing`).
+The $`\operatorname{GL}_2` forms apply the $`\operatorname{SL}_2` statements to the determinant-one
+part of the closure of $`[H, H]`. Modulo $`\mathcal{l}` its reduction is onto because
+$`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})` is perfect for $`\mathcal{l} \ge 5`; modulo
+$`\mathcal{l}^2` because the commutator subgroup of $`\operatorname{GL}_2(\mathbb{Z}/\mathcal{l}^2)`
+is $`\operatorname{SL}_2(\mathbb{Z}/\mathcal{l}^2)` for odd $`\mathcal{l}`
+({name}`Matrix.GeneralLinearGroup.commutator_eq_ker_det_fin_two_of_isLocalRing`).
 
 ## Main results
 
-* `TauCeti.eq_top_of_isClosed_of_map_toZMod_eq_top`: for a prime `ℓ ≥ 5`, a closed subgroup of
-  `SL₂(ℤ_ℓ)` that surjects onto `SL₂(𝔽_ℓ)` is all of `SL₂(ℤ_ℓ)`.
-* `TauCeti.exists_mem_eq_add_pow_smul_of_le` and
-  `TauCeti.eq_top_of_isClosed_of_exists_mem_eq_add_pow_smul`: if every element of `SL₂(ℤ_ℓ)` is
-  approximated modulo `ℓ ^ (k₀ + 1)` by elements of `H`, and every layer from `L_{k₀+1}` on is all
-  of `𝔰𝔩₂(𝔽_ℓ)`, then every element is approximated modulo every `ℓ ^ (k + 1)`, `k ≥ k₀`; so a
-  closed such `H` is all of `SL₂(ℤ_ℓ)`.
-* `TauCeti.eq_comap_map_det_of_isClosed`: for a prime `ℓ ≥ 5`, a closed subgroup of `GL₂(ℤ_ℓ)`
-  whose reduction contains `SL₂(𝔽_ℓ)` is the preimage of its determinant image.
-* `TauCeti.eq_top_of_isClosed_of_map_det_eq_top`: if moreover its determinant is surjective, it is
-  all of `GL₂(ℤ_ℓ)`.
-* `TauCeti.exists_mem_eq_add_pow_smul_of_map_eq_top`: if `H` surjects onto `SL₂(R)` along a ring
-  homomorphism `ℤ_ℓ →+* R` with kernel inside `ℓⁿ ℤ_ℓ`, every element of `SL₂(ℤ_ℓ)` is congruent
-  modulo `ℓⁿ` to an element of `H`.
-* `TauCeti.eq_top_of_isClosed_of_map_toZModPow_two_eq_top`: for an odd prime `ℓ`, a closed subgroup
-  of `SL₂(ℤ_ℓ)` that surjects onto `SL₂(ℤ/ℓ²)` is all of `SL₂(ℤ_ℓ)`.
-* `TauCeti.eq_top_of_isClosed_of_map_generalLinearGroupMap_toZModPow_two_eq_top`: for an odd prime
-  `ℓ`, a closed subgroup of `GL₂(ℤ_ℓ)` that surjects onto `GL₂(ℤ/ℓ²)` is all of `GL₂(ℤ_ℓ)`.
+* {forward}`TauCeti.eq_top_of_isClosed_of_map_toZMod_eq_top`: for a prime $`\mathcal{l} \ge 5`, a
+  closed subgroup of $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` that surjects onto
+  $`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})` is all of
+  $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`.
+* {forward}`TauCeti.exists_mem_eq_add_pow_smul_of_le` and
+  {forward}`TauCeti.eq_top_of_isClosed_of_exists_mem_eq_add_pow_smul`: if every element of
+  $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` is approximated modulo $`\mathcal{l}^{k_0 + 1}`
+  by elements of $`H`, and every layer from $`L_{k_0+1}` on is all of
+  $`\mathfrak{sl}_2(\mathbb{F}_{\mathcal{l}})`, then every element is approximated modulo every
+  $`\mathcal{l}^{k + 1}`, $`k \ge k_0`; so a closed such $`H` is all of
+  $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`.
+* {forward}`TauCeti.eq_comap_map_det_of_isClosed`: for a prime $`\mathcal{l} \ge 5`, a closed
+  subgroup of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` whose reduction contains
+  $`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})` is the preimage of its determinant image.
+* {forward}`TauCeti.eq_top_of_isClosed_of_map_det_eq_top`: if moreover its determinant is
+  surjective, it is all of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`.
+* {forward}`TauCeti.exists_mem_eq_add_pow_smul_of_map_eq_top`: if $`H` surjects onto
+  $`\operatorname{SL}_2(R)` along a ring homomorphism from $`\mathbb{Z}_{\mathcal{l}}` to $`R` with
+  kernel inside $`\mathcal{l}^n \mathbb{Z}_{\mathcal{l}}`, every element of
+  $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` is congruent modulo $`\mathcal{l}^n` to an
+  element of $`H`.
+* {forward}`TauCeti.eq_top_of_isClosed_of_map_toZModPow_two_eq_top`: for an odd prime
+  $`\mathcal{l}`, a closed subgroup of $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` that
+  surjects onto $`\operatorname{SL}_2(\mathbb{Z}/\mathcal{l}^2)` is all of
+  $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`.
+* {forward}`TauCeti.eq_top_of_isClosed_of_map_generalLinearGroupMap_toZModPow_two_eq_top`: for an
+  odd prime $`\mathcal{l}`, a closed subgroup of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`
+  that surjects onto $`\operatorname{GL}_2(\mathbb{Z}/\mathcal{l}^2)` is all of
+  $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`.
 
 ## References
 
-* J.-P. Serre, *Abelian ℓ-adic representations and elliptic curves*, W. A. Benjamin, 1968,
+* J.-P. Serre, _Abelian ℓ-adic representations and elliptic curves_, W. A. Benjamin, 1968,
   IV-23, Lemma 3.
 -/
 
@@ -109,10 +146,10 @@ open scoped MatrixGroups commutatorElement
 
 variable {ℓ : ℕ} [hℓ : Fact ℓ.Prime]
 
-/-! ### The layers of a subgroup of `SL₂(ℤ_ℓ)` -/
+/-! ### The layers of a subgroup of $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` -/
 
-/-- The reductions modulo `ℓ` of the matrices `X` with `1 + ℓ ^ (k + 1) X ∈ H`, as an additive
-submonoid of `M₂(𝔽_ℓ)`. -/
+/-- The reductions modulo {lean}`ℓ` of the matrices $`X` with $`1 + \mathcal{l}^{k + 1} X \in H`, as
+an additive submonoid of $`M_2(\mathbb{F}_{\mathcal{l}})`. -/
 private def layerAddSubmonoid (H : Subgroup SL(2, ℤ_[ℓ])) (k : ℕ) :
     AddSubmonoid (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) where
   carrier := {Y | ∃ X, X.map toZMod = Y ∧
@@ -128,8 +165,9 @@ private def layerAddSubmonoid (H : Subgroup SL(2, ℤ_[ℓ])) (k : ℕ) :
         smul_smul]
       abel
 
-/-- The `k + 1`-st layer of `H`: the reductions modulo `ℓ` of the matrices `X` with
-`1 + ℓ ^ (k + 1) X ∈ H`, an `𝔽_ℓ`-subspace of `M₂(𝔽_ℓ)`. -/
+/-- The $`k + 1`-st layer of {lean}`H`: the reductions modulo {lean}`ℓ` of the matrices $`X` with
+$`1 + \mathcal{l}^{k + 1} X \in H`, an $`\mathbb{F}_{\mathcal{l}}`-subspace of
+$`M_2(\mathbb{F}_{\mathcal{l}})`. -/
 private def layer (H : Subgroup SL(2, ℤ_[ℓ])) (k : ℕ) :
     Submodule (ZMod ℓ) (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) where
   __ := layerAddSubmonoid H k
@@ -145,7 +183,8 @@ private theorem layer_le_ker_trace (H : Subgroup SL(2, ℤ_[ℓ])) (k : ℕ) :
   exact trace_map_toZMod_eq_zero_of_det_one_add_nsmul (dvd_pow_self ℓ k.succ_ne_zero)
     (pow_ne_zero _ hℓ.out.ne_zero) (e ▸ h.prop)
 
-/-- If `H` surjects onto `SL₂(𝔽_ℓ)`, its layers are stable under conjugation by `SL₂(𝔽_ℓ)`. -/
+/-- If {lean}`H` surjects onto $`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})`, its layers are
+stable under conjugation by $`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})`. -/
 private theorem conj_mem_layer {H : Subgroup SL(2, ℤ_[ℓ])}
     (hmap : H.map (SpecialLinearGroup.map (toZMod (p := ℓ))) = ⊤) (k : ℕ)
     (g : SL(2, ZMod ℓ)) (Y : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (hY : Y ∈ layer H k) :
@@ -159,7 +198,7 @@ private theorem conj_mem_layer {H : Subgroup SL(2, ℤ_[ℓ])}
   · rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul, e, mul_add, mul_one, add_mul,
       SpecialLinearGroup.coe_mul_coe_inv, mul_smul_comm, smul_mul_assoc]
 
-/-- For odd `ℓ`, the `ℓ`-th power map sends each layer into the next one. -/
+/-- For odd {lean}`ℓ`, the {lean}`ℓ`-th power map sends each layer into the next one. -/
 private theorem layer_le_layer_succ (hℓ2 : ℓ ≠ 2) (H : Subgroup SL(2, ℤ_[ℓ])) (k : ℕ) :
     layer H k ≤ layer H (k + 1) := by
   rintro _ ⟨X, rfl, h, hh, e⟩
@@ -167,9 +206,10 @@ private theorem layer_le_layer_succ (hℓ2 : ℓ ≠ 2) (H : Subgroup SL(2, ℤ_
   refine ⟨X + ℓ • W, map_toZMod_add_nsmul dvd_rfl X W, h ^ ℓ, H.pow_mem hh ℓ, ?_⟩
   rw [SpecialLinearGroup.coe_pow, e, hW]
 
-/-- If `H` surjects onto `SL₂(𝔽_ℓ)` and `ℓ ≥ 5`, the first layer of `H` is nonzero: the `ℓ`-th
-power of a lift in `H` of `[[1, 1], [0, 1]]` is `1 + ℓ A` with `A` reducing to
-`[[0, 1], [0, 0]]`. -/
+/-- If {lean}`H` surjects onto $`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})` and
+$`\mathcal{l} \ge 5`, the first layer of {lean}`H` is nonzero: the {lean}`ℓ`-th power of a lift in
+{lean}`H` of $`[[1, 1], [0, 1]]` is $`1 + \mathcal{l} A` with $`A` reducing to $`[[0, 1], [0, 0]]`.
+-/
 private theorem layer_zero_ne_bot (hℓ5 : 5 ≤ ℓ) {H : Subgroup SL(2, ℤ_[ℓ])}
     (hmap : H.map (SpecialLinearGroup.map (toZMod (p := ℓ))) = ⊤) : layer H 0 ≠ ⊥ := by
   let u : SL(2, ZMod ℓ) := ⟨!![1, 1; 0, 1], by simp [det_fin_two]⟩
@@ -196,8 +236,9 @@ private theorem layer_zero_ne_bot (hℓ5 : 5 ≤ ℓ) {H : Subgroup SL(2, ℤ_[�
     intro h
     simpa using congrFun (congrFun h 0) 1
 
-/-- If `ℓ` is odd, `H` surjects onto `SL₂(𝔽_ℓ)` and the first layer of `H` is nonzero, every layer
-of `H` is all of `𝔰𝔩₂(𝔽_ℓ)`. -/
+/-- If {lean}`ℓ` is odd, {lean}`H` surjects onto $`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})`
+and the first layer of {lean}`H` is nonzero, every layer of {lean}`H` is all of
+$`\mathfrak{sl}_2(\mathbb{F}_{\mathcal{l}})`. -/
 private theorem layer_eq_ker_trace (hℓ2 : ℓ ≠ 2) {H : Subgroup SL(2, ℤ_[ℓ])}
     (hmap : H.map (SpecialLinearGroup.map (toZMod (p := ℓ))) = ⊤) (h0 : layer H 0 ≠ ⊥) (k : ℕ) :
     layer H k = LinearMap.ker (traceLinearMap (Fin 2) (ZMod ℓ) (ZMod ℓ)) := by
@@ -212,9 +253,11 @@ private theorem layer_eq_ker_trace (hℓ2 : ℓ ≠ 2) {H : Subgroup SL(2, ℤ_[
 
 /-! ### Approximation and density -/
 
-/-- Let `f : ℤ_ℓ →+* R` be a ring homomorphism whose kernel consists of multiples of `ℓ ^ n`, such
-as reduction modulo `ℓ` (`n = 1`) or truncation modulo `ℓ ^ n`. If `H` surjects onto `SL₂(R)`
-along `f`, every element of `SL₂(ℤ_ℓ)` is congruent modulo `ℓ ^ n` to an element of `H`. -/
+/-- Let $`f` from $`\mathbb{Z}_{\mathcal{l}}` to $`R` be a ring homomorphism whose kernel consists
+of multiples of $`\mathcal{l}^n`, such as reduction modulo {lean}`ℓ` ($`n = 1`) or truncation modulo
+$`\mathcal{l}^n`. If {lean}`H` surjects onto $`\operatorname{SL}_2(R)` along {lean}`f`, every
+element of $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` is congruent modulo $`\mathcal{l}^n` to
+an element of {lean}`H`. -/
 theorem exists_mem_eq_add_pow_smul_of_map_eq_top {R : Type*} [CommRing R] (f : ℤ_[ℓ] →+* R)
     {n : ℕ} (hf : ∀ x, f x = 0 → (ℓ : ℤ_[ℓ]) ^ n ∣ x) {H : Subgroup SL(2, ℤ_[ℓ])}
     (hmap : H.map (SpecialLinearGroup.map f) = ⊤) (g : SL(2, ℤ_[ℓ])) :
@@ -231,8 +274,9 @@ theorem exists_mem_eq_add_pow_smul_of_map_eq_top {R : Type*} [CommRing R] (f : �
   ext i j
   simp [← hZ i j, nsmul_eq_mul]
 
-/-- If every element of `SL₂(ℤ_ℓ)` is congruent modulo `ℓ ^ (k + 1)` to an element of `H`, then `H`
-surjects onto `SL₂(𝔽_ℓ)`. -/
+/-- If every element of $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` is congruent modulo
+$`\mathcal{l}^{k + 1}` to an element of {lean}`H`, then {lean}`H` surjects onto
+$`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})`. -/
 private theorem map_toZMod_eq_top_of_forall_exists_mem {H : Subgroup SL(2, ℤ_[ℓ])} {k : ℕ}
     (hbase : ∀ g : SL(2, ℤ_[ℓ]), ∃ h ∈ H, ∃ Z,
       (g : Matrix (Fin 2) (Fin 2) ℤ_[ℓ]) = h + ℓ ^ (k + 1) • Z) :
@@ -244,8 +288,9 @@ private theorem map_toZMod_eq_top_of_forall_exists_mem {H : Subgroup SL(2, ℤ_[
   simp only [SpecialLinearGroup.map_apply_coe, hZ,
     map_toZMod_add_nsmul (dvd_pow_self ℓ k.succ_ne_zero)]
 
-/-- If every element of `SL₂(ℤ_ℓ)` is congruent modulo `ℓ²` to an element of `H`, the first layer
-of `H` is nonzero: it contains the reduction of `[[0, 1], [0, 0]]`, from `[[1, ℓ], [0, 1]]`. -/
+/-- If every element of $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` is congruent modulo
+$`\mathcal{l}^2` to an element of {lean}`H`, the first layer of {lean}`H` is nonzero: it contains
+the reduction of $`[[0, 1], [0, 0]]`, from $`[[1, \mathcal{l}], [0, 1]]`. -/
 private theorem layer_zero_ne_bot_of_forall_exists_mem {H : Subgroup SL(2, ℤ_[ℓ])}
     (hbase : ∀ g : SL(2, ℤ_[ℓ]), ∃ h ∈ H, ∃ Z,
       (g : Matrix (Fin 2) (Fin 2) ℤ_[ℓ]) = h + ℓ ^ (1 + 1) • Z) :
@@ -262,11 +307,13 @@ private theorem layer_zero_ne_bot_of_forall_exists_mem {H : Subgroup SL(2, ℤ_[
   · intro h
     simpa [N] using congrFun (congrFun h 0) 1
 
-/-- The approximation step of Serre's lifting lemma, from level `ℓ ^ (k₀ + 1)` on. Suppose every
-element of `SL₂(ℤ_ℓ)` is congruent modulo `ℓ ^ (k₀ + 1)` to an element of `H`, and for every
-`k ≥ k₀` each trace-zero `Y ∈ M₂(𝔽_ℓ)` is the reduction of some `X` with `1 + ℓ ^ (k + 1) X ∈ H`.
-Then every element of `SL₂(ℤ_ℓ)` is congruent modulo `ℓ ^ (k + 1)` to an element of `H`, for
-every `k ≥ k₀`. -/
+/-- The approximation step of Serre's lifting lemma, from level $`\mathcal{l}^{k_0 + 1}` on. Suppose
+every element of $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` is congruent modulo
+$`\mathcal{l}^{k_0 + 1}` to an element of {lean}`H`, and for every $`k \ge k_0` each trace-zero
+$`Y \in M_2(\mathbb{F}_{\mathcal{l}})` is the reduction of some $`X` with
+$`1 + \mathcal{l}^{k + 1} X \in H`. Then every element of
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` is congruent modulo $`\mathcal{l}^{k + 1}` to an
+element of {lean}`H`, for every $`k \ge k_0`. -/
 theorem exists_mem_eq_add_pow_smul_of_le {H : Subgroup SL(2, ℤ_[ℓ])} {k₀ : ℕ}
     (hbase : ∀ g : SL(2, ℤ_[ℓ]), ∃ h ∈ H, ∃ Z,
       (g : Matrix (Fin 2) (Fin 2) ℤ_[ℓ]) = h + ℓ ^ (k₀ + 1) • Z)
@@ -304,10 +351,12 @@ theorem exists_mem_eq_add_pow_smul_of_le {H : Subgroup SL(2, ℤ_[ℓ])} {k₀ :
       _ = ((h * h' : SL(2, ℤ_[ℓ])) : Matrix (Fin 2) (Fin 2) ℤ_[ℓ]) + ℓ ^ (k + 1 + 1) • (h * W) := by
         rw [SpecialLinearGroup.coe_mul, e']
 
-/-- The density step of Serre's lifting lemma, from level `ℓ ^ (k₀ + 1)` on. Suppose every
-element of `SL₂(ℤ_ℓ)` is congruent modulo `ℓ ^ (k₀ + 1)` to an element of the closed subgroup `H`,
-and for every `k ≥ k₀` each trace-zero `Y ∈ M₂(𝔽_ℓ)` is the reduction of some `X` with
-`1 + ℓ ^ (k + 1) X ∈ H`. Then `H` is all of `SL₂(ℤ_ℓ)`. -/
+/-- The density step of Serre's lifting lemma, from level $`\mathcal{l}^{k_0 + 1}` on. Suppose every
+element of $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` is congruent modulo
+$`\mathcal{l}^{k_0 + 1}` to an element of the closed subgroup {lean}`H`, and for every $`k \ge k_0`
+each trace-zero $`Y \in M_2(\mathbb{F}_{\mathcal{l}})` is the reduction of some $`X` with
+$`1 + \mathcal{l}^{k + 1} X \in H`. Then {lean}`H` is all of
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`. -/
 theorem eq_top_of_isClosed_of_exists_mem_eq_add_pow_smul {H : Subgroup SL(2, ℤ_[ℓ])}
     (hH : IsClosed (H : Set SL(2, ℤ_[ℓ]))) {k₀ : ℕ}
     (hbase : ∀ g : SL(2, ℤ_[ℓ]), ∃ h ∈ H, ∃ Z,
@@ -326,8 +375,10 @@ theorem eq_top_of_isClosed_of_exists_mem_eq_add_pow_smul {H : Subgroup SL(2, ℤ
     (SpecialLinearGroup.isClosedEmbedding_val.isInducing.tendsto_nhds_iff.2
       (tendsto_of_eq_add_pow_nsmul hZ')) (Eventually.of_forall hh)
 
-/-- **Serre's lifting lemma.** For a prime `ℓ ≥ 5`, a closed subgroup of `SL₂(ℤ_ℓ)` whose
-reduction modulo `ℓ` is all of `SL₂(𝔽_ℓ)` is all of `SL₂(ℤ_ℓ)`. -/
+/-- *Serre's lifting lemma.* For a prime $`\mathcal{l} \ge 5`, a closed subgroup of
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` whose reduction modulo {lean}`ℓ` is all of
+$`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})` is all of
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`. -/
 theorem eq_top_of_isClosed_of_map_toZMod_eq_top (hℓ5 : 5 ≤ ℓ) {H : Subgroup SL(2, ℤ_[ℓ])}
     (hH : IsClosed (H : Set SL(2, ℤ_[ℓ])))
     (hmap : H.map (SpecialLinearGroup.map (toZMod (p := ℓ))) = ⊤) : H = ⊤ :=
@@ -337,10 +388,13 @@ theorem eq_top_of_isClosed_of_map_toZMod_eq_top (hℓ5 : 5 ≤ ℓ) {H : Subgrou
     fun k _ Y hY ↦ (layer_eq_ker_trace (by omega) hmap (layer_zero_ne_bot hℓ5 hmap) k).ge <| by
       rwa [LinearMap.mem_ker, traceLinearMap_apply]
 
-/-- **The lifting lemma modulo `ℓ²`.** For an odd prime `ℓ`, a closed subgroup of `SL₂(ℤ_ℓ)` whose
-truncation modulo `ℓ²` is all of `SL₂(ℤ/ℓ²)` is all of `SL₂(ℤ_ℓ)`. For `ℓ ≥ 5` this is weaker than
-`TauCeti.eq_top_of_isClosed_of_map_toZMod_eq_top`; for `ℓ = 3` it is the correct statement, since
-`SL₂(ℤ/9) → SL₂(𝔽₃)` has a section, so surjectivity modulo `3` alone does not suffice. -/
+/-- *The lifting lemma modulo $`\mathcal{l}^2`.* For an odd prime {lean}`ℓ`, a closed subgroup of
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` whose truncation modulo $`\mathcal{l}^2` is all of
+$`\operatorname{SL}_2(\mathbb{Z}/\mathcal{l}^2)` is all of
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`. For $`\mathcal{l} \ge 5` this is weaker than
+{name}`TauCeti.eq_top_of_isClosed_of_map_toZMod_eq_top`; for $`\mathcal{l} = 3` it is the correct
+statement, since $`\operatorname{SL}_2(\mathbb{Z}/9) \to \operatorname{SL}_2(\mathbb{F}_3)` has a
+section, so surjectivity modulo $`3` alone does not suffice. -/
 theorem eq_top_of_isClosed_of_map_toZModPow_two_eq_top (hℓ2 : ℓ ≠ 2)
     {H : Subgroup SL(2, ℤ_[ℓ])} (hH : IsClosed (H : Set SL(2, ℤ_[ℓ])))
     (hmap : H.map (SpecialLinearGroup.map (toZModPow (p := ℓ) 2)) = ⊤) : H = ⊤ := by
@@ -352,11 +406,11 @@ theorem eq_top_of_isClosed_of_map_toZModPow_two_eq_top (hℓ2 : ℓ ≠ 2)
       (layer_zero_ne_bot_of_forall_exists_mem hbase) k).ge <| by
       rwa [LinearMap.mem_ker, traceLinearMap_apply]
 
-/-! ### The `GL₂` form -/
+/-! ### The $`\operatorname{GL}_2` form -/
 
-/-- An element `s ∈ SL₂(R)` whose image in `GL₂(R)` is a commutator of the image of `H` along a
-ring homomorphism `f : ℤ_ℓ →+* R` lifts along `f` to the determinant-one part of the closure of
-`⁅H, H⁆`. -/
+/-- An element $`s \in \operatorname{SL}_2(R)` whose image in $`\operatorname{GL}_2(R)` is a
+commutator of the image of {lean}`H` along a ring homomorphism $`f` from $`\mathbb{Z}_{\mathcal{l}}`
+to $`R` lifts along {lean}`f` to the determinant-one part of the closure of {lean}`⁅H, H⁆`. -/
 private theorem mem_map_comap_toGL_topologicalClosure_commutator {R : Type*} [CommRing R]
     (f : ℤ_[ℓ] →+* R) (H : Subgroup (GL (Fin 2) ℤ_[ℓ])) {s : SL(2, R)}
     (hs : SpecialLinearGroup.toGL s ∈
@@ -372,8 +426,9 @@ private theorem mem_map_comap_toGL_topologicalClosure_commutator {R : Type*} [Co
   refine ⟨k, Subgroup.le_topologicalClosure _ hc, SpecialLinearGroup.toGL_injective ?_⟩
   rw [SpecialLinearGroup.toGL_map, hcs]
 
-/-- A closed subgroup `H` of `GL₂(ℤ_ℓ)` contains `SL₂(ℤ_ℓ)` as soon as the determinant-one part of
-the closure of `⁅H, H⁆` is all of `SL₂(ℤ_ℓ)`. -/
+/-- A closed subgroup {lean}`H` of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` contains
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` as soon as the determinant-one part of the closure
+of {lean}`⁅H, H⁆` is all of $`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`. -/
 private theorem range_toGL_le_of_comap_toGL_eq_top {H : Subgroup (GL (Fin 2) ℤ_[ℓ])}
     (hH : IsClosed (H : Set (GL (Fin 2) ℤ_[ℓ])))
     (hK : ⁅H, H⁆.topologicalClosure.comap SpecialLinearGroup.toGL = ⊤) :
@@ -382,15 +437,18 @@ private theorem range_toGL_le_of_comap_toGL_eq_top {H : Subgroup (GL (Fin 2) ℤ
   have hs : s ∈ ⁅H, H⁆.topologicalClosure.comap SpecialLinearGroup.toGL := hK ▸ Subgroup.mem_top s
   exact Subgroup.topologicalClosure_minimal _ H.commutator_le_self hH hs
 
-/-- The determinant-one part of the closure of `⁅H, H⁆` is closed in `SL₂(ℤ_ℓ)`. -/
+/-- The determinant-one part of the closure of {lean}`⁅H, H⁆` is closed in
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`. -/
 private theorem isClosed_comap_toGL_topologicalClosure (H : Subgroup (GL (Fin 2) ℤ_[ℓ])) :
     IsClosed ((⁅H, H⁆.topologicalClosure.comap SpecialLinearGroup.toGL : Subgroup SL(2, ℤ_[ℓ])) :
       Set SL(2, ℤ_[ℓ])) :=
   (Subgroup.isClosed_topologicalClosure ⁅H, H⁆).preimage SpecialLinearGroup.continuous_toGL
 
-/-- **Serre's lifting lemma, the `GL₂` form.** For a prime `ℓ ≥ 5`, a closed subgroup `H` of
-`GL₂(ℤ_ℓ)` whose reduction modulo `ℓ` contains `SL₂(𝔽_ℓ)` contains `SL₂(ℤ_ℓ)`, so it is the full
-preimage of its image under the determinant. -/
+/-- *Serre's lifting lemma, the $`\operatorname{GL}_2` form.* For a prime $`\mathcal{l} \ge 5`, a
+closed subgroup {lean}`H` of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` whose reduction modulo
+{lean}`ℓ` contains $`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})` contains
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})`, so it is the full preimage of its image under the
+determinant. -/
 theorem eq_comap_map_det_of_isClosed (hℓ5 : 5 ≤ ℓ) {H : Subgroup (GL (Fin 2) ℤ_[ℓ])}
     (hH : IsClosed (H : Set (GL (Fin 2) ℤ_[ℓ])))
     (hsl : (SpecialLinearGroup.toGL : SL(2, ZMod ℓ) →* GL (Fin 2) (ZMod ℓ)).range ≤
@@ -417,8 +475,10 @@ theorem eq_comap_map_det_of_isClosed (hℓ5 : 5 ≤ ℓ) {H : Subgroup (GL (Fin 
   exact range_toGL_le_of_comap_toGL_eq_top hH (eq_top_of_isClosed_of_map_toZMod_eq_top hℓ5
     (isClosed_comap_toGL_topologicalClosure H) hKmap)
 
-/-- For a prime `ℓ ≥ 5`, a closed subgroup of `GL₂(ℤ_ℓ)` whose reduction modulo `ℓ` contains
-`SL₂(𝔽_ℓ)` and whose determinant is surjective onto `ℤ_ℓˣ` is all of `GL₂(ℤ_ℓ)`. -/
+/-- For a prime $`\mathcal{l} \ge 5`, a closed subgroup of
+$`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` whose reduction modulo {lean}`ℓ` contains
+$`\operatorname{SL}_2(\mathbb{F}_{\mathcal{l}})` and whose determinant is surjective onto
+$`\mathbb{Z}_{\mathcal{l}}^x` is all of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`. -/
 theorem eq_top_of_isClosed_of_map_det_eq_top (hℓ5 : 5 ≤ ℓ) {H : Subgroup (GL (Fin 2) ℤ_[ℓ])}
     (hH : IsClosed (H : Set (GL (Fin 2) ℤ_[ℓ])))
     (hsl : (SpecialLinearGroup.toGL : SL(2, ZMod ℓ) →* GL (Fin 2) (ZMod ℓ)).range ≤
@@ -426,10 +486,11 @@ theorem eq_top_of_isClosed_of_map_det_eq_top (hℓ5 : 5 ≤ ℓ) {H : Subgroup (
     (hdet : H.map GeneralLinearGroup.det = ⊤) : H = ⊤ := by
   rw [eq_comap_map_det_of_isClosed hℓ5 hH hsl, hdet, Subgroup.comap_top]
 
-/-! ### The `GL₂` form modulo `ℓ²` -/
+/-! ### The $`\operatorname{GL}_2` form modulo $`\mathcal{l}^2` -/
 
-/-- If `H` surjects onto `GL₂(ℤ/ℓ²)`, every unit of `ℤ_ℓ` is congruent modulo `ℓ²` to the
-determinant of an element of `H`. -/
+/-- If {lean}`H` surjects onto $`\operatorname{GL}_2(\mathbb{Z}/\mathcal{l}^2)`, every unit of
+$`\mathbb{Z}_{\mathcal{l}}` is congruent modulo $`\mathcal{l}^2` to the determinant of an element of
+{lean}`H`. -/
 private theorem exists_mem_inv_det_mul_mem_unitsPrincipal {H : Subgroup (GL (Fin 2) ℤ_[ℓ])}
     (hmap : H.map (GeneralLinearGroup.map (toZModPow (p := ℓ) 2)) = ⊤) (v : ℤ_[ℓ]ˣ) :
     ∃ h ∈ H, (GeneralLinearGroup.det h)⁻¹ * v ∈ unitsPrincipal ℓ 2 := by
@@ -442,8 +503,11 @@ private theorem exists_mem_inv_det_mul_mem_unitsPrincipal {H : Subgroup (GL (Fin
   rw [mem_unitsPrincipal_iff_toZModPow, Units.val_mul, map_mul, ← hdet, ← map_mul,
     Units.inv_mul, map_one]
 
-/-- For an odd prime `ℓ`, a closed subgroup `H` of `GL₂(ℤ_ℓ)` that contains `SL₂(ℤ_ℓ)` and surjects
-onto `GL₂(ℤ/ℓ²)` is all of `GL₂(ℤ_ℓ)`. -/
+/-- For an odd prime {lean}`ℓ`, a closed subgroup {lean}`H` of
+$`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` that contains
+$`\operatorname{SL}_2(\mathbb{Z}_{\mathcal{l}})` and surjects onto
+$`\operatorname{GL}_2(\mathbb{Z}/\mathcal{l}^2)` is all of
+$`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`. -/
 private theorem eq_top_of_range_toGL_le (hℓ2 : ℓ ≠ 2) {H : Subgroup (GL (Fin 2) ℤ_[ℓ])}
     (hH : IsClosed (H : Set (GL (Fin 2) ℤ_[ℓ])))
     (hmap : H.map (GeneralLinearGroup.map (toZModPow (p := ℓ) 2)) = ⊤)
@@ -472,11 +536,14 @@ private theorem eq_top_of_range_toGL_le (hℓ2 : ℓ ≠ 2) {H : Subgroup (GL (F
   have hg : GeneralLinearGroup.det g ∈ H.comap δ := hDtop ▸ Subgroup.mem_top _
   simpa using H.mul_mem hg (hSL' g)
 
-/-- **The lifting lemma modulo `ℓ²`, the `GL₂` form.** For an odd prime `ℓ`, a closed subgroup of
-`GL₂(ℤ_ℓ)` whose truncation modulo `ℓ²` is all of `GL₂(ℤ/ℓ²)` is all of `GL₂(ℤ_ℓ)`. Unlike the
-residual criterion `TauCeti.eq_top_of_isClosed_of_map_det_eq_top`, no hypothesis on the determinant
-is needed: a closed subgroup of `ℤ_ℓˣ` surjecting onto `(ℤ/ℓ²)ˣ` is all of `ℤ_ℓˣ`
-(`TauCeti.eq_top_of_isClosed_of_map_unitsToZModPow_eq_top`). -/
+/-- *The lifting lemma modulo $`\mathcal{l}^2`, the $`\operatorname{GL}_2` form.* For an odd prime
+{lean}`ℓ`, a closed subgroup of $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})` whose truncation
+modulo $`\mathcal{l}^2` is all of $`\operatorname{GL}_2(\mathbb{Z}/\mathcal{l}^2)` is all of
+$`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`. Unlike the residual criterion
+{name}`TauCeti.eq_top_of_isClosed_of_map_det_eq_top`, no hypothesis on the determinant is needed: a
+closed subgroup of $`\mathbb{Z}_{\mathcal{l}}^x` surjecting onto $`(\mathbb{Z}/\mathcal{l}^2)^x` is
+all of $`\mathbb{Z}_{\mathcal{l}}^x`
+({name}`TauCeti.eq_top_of_isClosed_of_map_unitsToZModPow_eq_top`). -/
 theorem eq_top_of_isClosed_of_map_generalLinearGroupMap_toZModPow_two_eq_top (hℓ2 : ℓ ≠ 2)
     {H : Subgroup (GL (Fin 2) ℤ_[ℓ])} (hH : IsClosed (H : Set (GL (Fin 2) ℤ_[ℓ])))
     (hmap : H.map (GeneralLinearGroup.map (toZModPow (p := ℓ) 2)) = ⊤) : H = ⊤ := by

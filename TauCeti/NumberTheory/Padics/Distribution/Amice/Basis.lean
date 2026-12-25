@@ -11,78 +11,93 @@ public import TauCeti.Topology.MetricSpace.Ultra.ContinuousMaps
 import Mathlib.Algebra.CharZero.Infinite
 import TauCeti.NumberTheory.Padics.Factorial
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Amice's polynomials on the discs of level `h`
+# Amice's polynomials on the discs of level $`h`
 
-For `h, n : ℕ` put `m_h(n) = ⌊n / pʰ⌋!`. Amice's basis of the analytic stage `LA_h` consists of
-the polynomials
+For $`h, n : \mathbb{N}` put $`m_h(n) = \lfloor n / p^h\rfloor!`. Amice's basis of the analytic
+stage $`\mathrm{LA}_h` consists of the polynomials
 
-`e_{h,n}(x) = m_h(n) (x choose n)`.
+$`e_{h,n}(x) = m_h(n) \binom{x}{n}`.
 
-On the disc `a + pʰℤ_p`, in the coordinate `w = (x - a) / pʰ`, the polynomial `e_{h,n}` is a
-polynomial in `w`. Its coefficients lie in `ℤ_p`
-(`TauCeti.exists_natDegree_le_and_eval_eq_factorial_mul_choose`). This is stronger than
-`e_{h,n}` taking integral values, which already holds for `x choose n`, and it needs the factor
-`m_h(n)`: the coefficient of `w` in `(pʰ w choose n)` is `(-1) ^ (n - 1) pʰ / n`, which is
-`± p⁻¹` for `n = p ^ (h + 1)`. The proof factors
-`n! (a + pʰ w choose n) = ∏_{i < n} (a - i + pʰ w)`. The factor of index `i` is divisible by
-`p ^ min(v_p(a - i), h)`, and among `n` consecutive elements of `ℤ_p` at least `⌊n / pᵏ⌋` are
-divisible by `pᵏ`, so the product is divisible by `p ^ (∑_{k = 1}^{h} ⌊n / pᵏ⌋)`. By Legendre's
-formula this exponent is `v_p(n!) - v_p(m_h(n))`.
+On the disc $`a + p^h\mathbb{Z}_p`, in the coordinate $`w = (x - a) / p^h`, the polynomial
+$`e_{h,n}` is a polynomial in $`w`. Its coefficients lie in $`\mathbb{Z}_p`
+({forward}`TauCeti.exists_natDegree_le_and_eval_eq_factorial_mul_choose`). This is stronger than
+$`e_{h,n}` taking integral values, which already holds for $`\binom{x}{n}`, and it needs the factor
+$`m_h(n)`: the coefficient of $`w` in $`\binom{p^h w}{n}` is $`(-1)^{n - 1} p^h / n`, which is
+$`\pm p^{-1}` for $`n = p^{h + 1}`. The proof factors
+$`n! \binom{a + p^h w}{n} = \prod_{i < n} (a - i + p^h w)`. The factor of index $`i` is divisible by
+$`p^{\min(v_p(a - i), h)}`, and among $`n` consecutive elements of $`\mathbb{Z}_p` at least
+$`\lfloor n / p^k\rfloor` are divisible by $`p^k`, so the product is divisible by
+$`p^{\sum_{k = 1}^h \lfloor n / p^k\rfloor}`. By Legendre's formula this exponent is
+$`v_p(n!) - v_p(m_h(n))`.
 
-Hence `e_{h,n}` has an expansion in `LA_h(ℤ_p)`, and more generally `e_{h,n} • e` has one in
-`LA_h(E)` for every normed `ℤ_p`-module `E`, of norm at most `‖e‖` when the action is
-contractive. For complete ultrametric `E`, summing these vectors gives a continuous linear map
+Hence $`e_{h,n}` has an expansion in $`\mathrm{LA}_h(\mathbb{Z}_p)`, and more generally
+$`e_{h,n} \cdot e` has one in $`\mathrm{LA}_h(E)` for every normed $`\mathbb{Z}_p`-module $`E`, of
+norm at most $`\|e\|` when the action is contractive. For complete ultrametric $`E`, summing these
+vectors gives a continuous linear map
 
-`TauCeti.AnalyticStage.amiceMap : C₀(ℕ, E) → LA_h(E)`,  `(cₙ) ↦ ∑ₙ e_{h,n} • cₙ`,
+{forward}`TauCeti.AnalyticStage.amiceMap` $`: C_0(\mathbb{N}, E) \to \mathrm{LA}_h(E)`,
+$`(c_n) \mapsto \sum_n e_{h,n} \cdot c_n`,
 
-which does not increase norms. Followed by evaluation, it is the Mahler series with
-coefficients `m_h(n) • cₙ` (`TauCeti.AnalyticStage.eval_amiceMap`). Amice's theorem, that
-`amiceMap` is an isometric isomorphism, is `TauCeti.AnalyticStage.amiceEquiv` in
-`TauCeti.NumberTheory.Padics.Distribution.Amice.Isometry`.
+which does not increase norms. Followed by evaluation, it is the Mahler series with coefficients
+$`m_h(n) \cdot c_n` ({forward}`TauCeti.AnalyticStage.eval_amiceMap`). Amice's theorem, that
+{forward (full := TauCeti.AnalyticStage.amiceMap)}`amiceMap` is an isometric isomorphism, is
+{name (scope := "TauCeti.NumberTheory.Padics.Distribution.Amice.Isometry")}`TauCeti.AnalyticStage.amiceEquiv`
+in {module -checked}`TauCeti.NumberTheory.Padics.Distribution.Amice.Isometry`.
 
-Its arithmetic input is the reduction of Amice's polynomials modulo `p`. Write `n = pʰ q + r`
-with `r < pʰ`, and let `a` be a natural number. In `∏_{i < n} (a - i + pʰ w)`, the factors with
-`i ≡ a mod pʰ` are `pʰ` times a monic linear polynomial, and each other factor is `a - i` times a
-polynomial congruent to `1` modulo `p`. Hence Amice's polynomial on the disc of `a` is `c F`, where
-`F` is congruent modulo `p` to a monic polynomial of degree `#{i < n | i ≡ a mod pʰ}`, which is
-`q` or `q + 1`, and, by Legendre's formula, `v_p(c)` is the number of `k ∈ [1, h]` with
-`a mod pᵏ < n mod pᵏ`. Consequently, modulo `p`, the expansion of `e_{h,n}` has degree at most
-`q` on every disc, vanishes on the discs with `a mod pʰ < r`, and has a unit coefficient of `w^q`
-on the disc of `r`. Ordering the coordinates `(a, j)` of `LA_h` by `j` and then by decreasing `a`,
-and matching `n` with the coordinate `(r, q)`, the matrix of `amiceMap` is thus congruent modulo
-`p` to an upper triangular matrix with unit diagonal.
+Its arithmetic input is the reduction of Amice's polynomials modulo $`p`. Write $`n = p^h q + r`
+with $`r < p^h`, and let $`a` be a natural number. In $`\prod_{i < n} (a - i + p^h w)`, the factors
+with $`i \equiv a \bmod p^h` are $`p^h` times a monic linear polynomial, and each other factor is
+$`a - i` times a polynomial congruent to $`1` modulo $`p`. Hence Amice's polynomial on the disc of
+$`a` is $`c F`, where $`F` is congruent modulo $`p` to a monic polynomial of degree
+$`\#\{i < n \mid i \equiv a \bmod p^h\}`, which is $`q` or $`q + 1`, and, by Legendre's formula,
+$`v_p(c)` is the number of $`k \in [1, h]` with $`a \bmod p^k < n \bmod p^k`. Consequently, modulo
+$`p`, the expansion of $`e_{h,n}` has degree at most $`q` on every disc, vanishes on the discs with
+$`a \bmod p^h < r`, and has a unit coefficient of $`w^q` on the disc of $`r`. Ordering the
+coordinates $`(a, j)` of $`\mathrm{LA}_h` by $`j` and then by decreasing $`a`, and matching $`n`
+with the coordinate $`(r, q)`, the matrix of
+{forward (full := TauCeti.AnalyticStage.amiceMap)}`amiceMap` is thus congruent modulo $`p` to an
+upper triangular matrix with unit diagonal.
 
 ## Main definitions
 
-* `TauCeti.amicePolynomial p h n a`: the polynomial `w ↦ m_h(n) (a + pʰ w choose n)` over
-  `ℤ_p`.
-* `TauCeti.AnalyticStage.amiceTerm p h n e`: the expansion of `e_{h,n} • e` in `LA_h(E)`.
-* `TauCeti.AnalyticStage.amiceMap p h S`: the map `C₀(ℕ, E) →L[S] LA_h(E)`, `c ↦ ∑ₙ e_{h,n} • cₙ`.
+* {forward}`TauCeti.amicePolynomial` applied to $`p`, $`h`, $`n`, $`a`: the polynomial
+  $`w \mapsto m_h(n) \binom{a + p^h w}{n}` over $`\mathbb{Z}_p`.
+* {forward}`TauCeti.AnalyticStage.amiceTerm` applied to $`p`, $`h`, $`n`, $`e`: the expansion of
+  $`e_{h,n} \cdot e` in $`\mathrm{LA}_h(E)`.
+* {forward}`TauCeti.AnalyticStage.amiceMap` applied to $`p`, $`h`, $`S`: the map
+  $`C_0(\mathbb{N}, E) \to \mathrm{LA}_h(E)`, continuous and $`S`-linear,
+  $`c \mapsto \sum_n e_{h,n} \cdot c_n`.
 
 ## Main results
 
-* `TauCeti.exists_natDegree_le_and_eval_eq_factorial_mul_choose`: Amice's polynomials have
+* {forward}`TauCeti.exists_natDegree_le_and_eval_eq_factorial_mul_choose`: Amice's polynomials have
   integral coefficients on every disc.
-* `TauCeti.eval_amicePolynomial`, `TauCeti.eq_amicePolynomial_of_eval`: `amicePolynomial` is the
-  unique polynomial with these values.
-* `TauCeti.AnalyticStage.eval_amiceTerm`, `TauCeti.AnalyticStage.compLeft_amiceTerm`: `amiceTerm`
-  evaluates to the Mahler term of `m_h(n) • e` and commutes with bounded coefficient maps.
-* `TauCeti.norm_coeff_amicePolynomial_lt_one_of_div_lt`: modulo `p`, Amice's polynomial on every
-  disc has degree at most `⌊n / pʰ⌋`.
-* `TauCeti.norm_coeff_amicePolynomial_lt_one_of_mod_lt`: modulo `p`, it vanishes on the disc of `a`
-  when `a mod pʰ < n mod pʰ`.
-* `TauCeti.norm_coeff_amicePolynomial_div_of_mod_le`: the norm of its coefficient of
-  `w ^ ⌊n / pʰ⌋` on the other discs.
-* `TauCeti.norm_coeff_amicePolynomial_mod_div`: that coefficient is a unit on the disc of
-  `n mod pʰ`.
-* `TauCeti.AnalyticStage.norm_amiceMap_le`, `TauCeti.AnalyticStage.eval_amiceMap`.
+* {forward}`TauCeti.eval_amicePolynomial`, {forward}`TauCeti.eq_amicePolynomial_of_eval`:
+  {forward (full := TauCeti.amicePolynomial)}`amicePolynomial` is the unique polynomial with these
+  values.
+* {forward}`TauCeti.AnalyticStage.eval_amiceTerm`,
+  {forward}`TauCeti.AnalyticStage.compLeft_amiceTerm`:
+  {forward (full := TauCeti.AnalyticStage.amiceTerm)}`amiceTerm` evaluates to the Mahler term of
+  $`m_h(n) \cdot e` and commutes with bounded coefficient maps.
+* {forward}`TauCeti.norm_coeff_amicePolynomial_lt_one_of_div_lt`: modulo $`p`, Amice's polynomial on
+  every disc has degree at most $`\lfloor n / p^h\rfloor`.
+* {forward}`TauCeti.norm_coeff_amicePolynomial_lt_one_of_mod_lt`: modulo $`p`, it vanishes on the
+  disc of $`a` when $`a \bmod p^h < n \bmod p^h`.
+* {forward}`TauCeti.norm_coeff_amicePolynomial_div_of_mod_le`: the norm of its coefficient of
+  $`w^{\lfloor n / p^h\rfloor}` on the other discs.
+* {forward}`TauCeti.norm_coeff_amicePolynomial_mod_div`: that coefficient is a unit on the disc of
+  $`n \bmod p^h`.
+* {forward}`TauCeti.AnalyticStage.norm_amiceMap_le`, {forward}`TauCeti.AnalyticStage.eval_amiceMap`.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964), 117–180.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964), 117–180.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
 -/
 
 public section
@@ -100,7 +115,8 @@ section Integrality
 
 open PadicInt
 
-/-- The product `∏_{i < n} (a - i + pʰ X)`, whose value at `w` is `n! (a + pʰ w choose n)`. -/
+/-- The product $`\prod_{i < n} (a - i + p^h X)`, whose value at $`w` is $`n! \binom{a + p^h w}{n}`.
+-/
 private noncomputable def discProd (h n : ℕ) (a : ℤ_[p]) : ℤ_[p][X] :=
   ∏ i ∈ Finset.range n, (C (a - i) + C ((p : ℤ_[p]) ^ h) * X)
 
@@ -122,14 +138,14 @@ private theorem natDegree_discProd_le (h n : ℕ) (a : ℤ_[p]) : (discProd h n 
     ((natDegree_C_mul_le _ _).trans natDegree_X_le)
 
 open scoped Classical in
-/-- The constant factored out of the term `a - i + pʰ X` of `discProd`: `pʰ` if `pʰ ∣ a - i`,
-and `a - i` otherwise. -/
+/-- The constant factored out of the term $`a - i + p^h X` of {name}`discProd`: $`p^h` if
+$`p^h \mid a - i`, and $`a - i` otherwise. -/
 private noncomputable def discFactor (h : ℕ) (z : ℤ_[p]) : ℤ_[p] :=
   if (p : ℤ_[p]) ^ h ∣ z then (p : ℤ_[p]) ^ h else z
 
 open scoped Classical in
-/-- Modulo `p`, the term `z + pʰ X` is `discFactor h z` times a monic polynomial, of degree one
-if `pʰ ∣ z` and of degree zero otherwise. -/
+/-- Modulo {lean}`p`, the term $`z + p^h X` is {lean}`discFactor h z` times a monic polynomial, of
+degree one if $`p^h \mid z` and of degree zero otherwise. -/
 private theorem exists_C_add_eq_C_discFactor_mul (h : ℕ) (z : ℤ_[p]) :
     ∃ F : ℤ_[p][X], C z + C ((p : ℤ_[p]) ^ h) * X = C (discFactor h z) * F ∧
       (F.map toZMod).Monic ∧
@@ -162,8 +178,8 @@ private theorem exists_C_add_eq_C_discFactor_mul (h : ℕ) (z : ℤ_[p]) :
     · simp [hz]
 
 open scoped Classical in
-/-- `discProd` is the product of the constants `discFactor` and of a polynomial whose reduction
-modulo `p` is monic of degree `#{i < n | pʰ ∣ a - i}`. -/
+/-- {name}`discProd` is the product of the constants {name}`discFactor` and of a polynomial whose
+reduction modulo {lean}`p` is monic of degree $`\#\{i < n \mid p^h \mid a - i\}`. -/
 private theorem exists_discProd_eq (h n : ℕ) (a : ℤ_[p]) :
     ∃ F : ℤ_[p][X],
       discProd h n a = C (∏ i ∈ Finset.range n, discFactor h (a - ((i : ℕ) : ℤ_[p]))) * F ∧
@@ -183,8 +199,8 @@ private theorem exists_discProd_eq (h n : ℕ) (a : ℤ_[p]) :
     simp
 
 open scoped Classical in
-/-- The norm of `discFactor h z` is `‖p‖ ^ min(v_p(z), h)`, written as the number of `k < h`
-with `pᵏ⁺¹ ∣ z`. -/
+/-- The norm of {lean}`discFactor h z` is $`\|p\|^{\min(v_p(z), h)}`, written as the number of
+$`k < h` with $`p^{k+1} \mid z`. -/
 private theorem norm_discFactor (h : ℕ) (z : ℤ_[p]) :
     ‖discFactor h z‖ = ‖(p : ℤ_[p])‖ ^ #{k ∈ Finset.range h | (p : ℤ_[p]) ^ (k + 1) ∣ z} := by
   classical
@@ -206,8 +222,9 @@ private theorem norm_discFactor (h : ℕ) (z : ℤ_[p]) :
     rw [hrange, Finset.card_range]
 
 open scoped Classical in
-/-- The product of the constants `discFactor` has norm `‖p‖ ^ ∑_{k < h} #{i < n | pᵏ⁺¹ ∣ a - i}`,
-counting the pairs `(k, i)` with `pᵏ⁺¹ ∣ a - i` by `i` and then by `k`. -/
+/-- The product of the constants {name}`discFactor` has norm
+$`\|p\|^{\sum_{k < h} \#\{i < n \mid p^{k+1} \mid a - i\}}`, counting the pairs $`(k, i)` with
+$`p^{k+1} \mid a - i` by $`i` and then by $`k`. -/
 private theorem norm_prod_discFactor (h n : ℕ) (a : ℤ_[p]) :
     ‖∏ i ∈ Finset.range n, discFactor h (a - ((i : ℕ) : ℤ_[p]))‖ =
       ‖(p : ℤ_[p])‖ ^ ∑ k ∈ Finset.range h,
@@ -220,7 +237,8 @@ private theorem norm_prod_discFactor (h n : ℕ) (a : ℤ_[p]) :
   simp only [Finset.card_filter]
   exact Finset.sum_comm
 
-/-- The product `∏_{i < n} (a - i + pʰ X)` is divisible by `p ^ (∑_{k = 1}^{h} ⌊n / pᵏ⌋)`. -/
+/-- The product $`\prod_{i < n} (a - i + p^h X)` is divisible by
+$`p^{\sum_{k = 1}^h \lfloor n / p^k\rfloor}`. -/
 private theorem C_pow_dvd_discProd (h n : ℕ) (a : ℤ_[p]) :
     C ((p : ℤ_[p]) ^ ∑ k ∈ Finset.range h, n / p ^ (k + 1)) ∣ discProd h n a := by
   obtain ⟨F, hF, -, -⟩ := exists_discProd_eq h n a
@@ -230,9 +248,10 @@ private theorem C_pow_dvd_discProd (h n : ℕ) (a : ℤ_[p]) :
   exact pow_le_pow_of_le_one (norm_nonneg _) (norm_le_one _)
     (Finset.sum_le_sum fun k _ ↦ a.div_pow_le_card_filter_dvd n (k + 1))
 
-/-- **Integrality of Amice's polynomials on discs.** For every centre `a ∈ ℤ_p`, the polynomial
-`w ↦ ⌊n / pʰ⌋! (a + pʰ w choose n)` has coefficients in `ℤ_p`: it is the evaluation of a
-polynomial over `ℤ_p` of degree at most `n`. -/
+/-- *Integrality of Amice's polynomials on discs.* For every centre $`a \in \mathbb{Z}_p`, the
+polynomial $`w \mapsto \lfloor n / p^h\rfloor! \binom{a + p^h w}{n}` has coefficients in
+$`\mathbb{Z}_p`: it is the evaluation of a polynomial over $`\mathbb{Z}_p` of degree at most
+{lean}`n`. -/
 theorem exists_natDegree_le_and_eval_eq_factorial_mul_choose (h n : ℕ) (a : ℤ_[p]) :
     ∃ P : ℤ_[p][X], P.natDegree ≤ n ∧ ∀ w : ℤ_[p],
       P.eval w = ((n / p ^ h)! : ℤ_[p]) * Ring.choose (a + (p : ℤ_[p]) ^ h * w) n := by
@@ -251,40 +270,42 @@ theorem exists_natDegree_le_and_eval_eq_factorial_mul_choose (h n : ℕ) (a : �
     ring
 
 variable (p) in
-/-- **Amice's polynomial on the disc of centre `a`.** The polynomial over `ℤ_p` whose value at
-`w` is `⌊n / pʰ⌋! (a + pʰ w choose n)`: the expansion of Amice's basis polynomial
-`e_{h,n}(x) = ⌊n / pʰ⌋! (x choose n)` in the coordinate `w = (x - a) / pʰ` of the disc
-`a + pʰℤ_p`. -/
+/-- *Amice's polynomial on the disc of centre {lean}`a`.* The polynomial over $`\mathbb{Z}_p` whose
+value at $`w` is $`\lfloor n / p^h\rfloor! \binom{a + p^h w}{n}`: the expansion of Amice's basis
+polynomial $`e_{h,n}(x) = \lfloor n / p^h\rfloor! \binom{x}{n}` in the coordinate
+$`w = (x - a) / p^h` of the disc $`a + p^h\mathbb{Z}_p`. -/
 noncomputable def amicePolynomial (h n : ℕ) (a : ℤ_[p]) : ℤ_[p][X] :=
   (exists_natDegree_le_and_eval_eq_factorial_mul_choose h n a).choose
 
-/-- Amice's polynomial on a disc has degree at most `n`. -/
+/-- Amice's polynomial on a disc has degree at most {lean}`n`. -/
 theorem natDegree_amicePolynomial_le (h n : ℕ) (a : ℤ_[p]) :
     (amicePolynomial p h n a).natDegree ≤ n :=
   (exists_natDegree_le_and_eval_eq_factorial_mul_choose h n a).choose_spec.1
 
-/-- The value of Amice's polynomial on the disc of centre `a` at `w` is
-`⌊n / pʰ⌋! (a + pʰ w choose n)`. -/
+/-- The value of Amice's polynomial on the disc of centre {lean}`a` at {lean}`w` is
+$`\lfloor n / p^h\rfloor! \binom{a + p^h w}{n}`. -/
 @[simp]
 theorem eval_amicePolynomial (h n : ℕ) (a w : ℤ_[p]) :
     (amicePolynomial p h n a).eval w =
       ((n / p ^ h)! : ℤ_[p]) * Ring.choose (a + (p : ℤ_[p]) ^ h * w) n :=
   (exists_natDegree_le_and_eval_eq_factorial_mul_choose h n a).choose_spec.2 w
 
-/-- `amicePolynomial p h n a` is the only polynomial with values `⌊n / pʰ⌋! (a + pʰ w choose n)`.
+/-- {lean}`amicePolynomial p h n a` is the only polynomial with values
+$`\lfloor n / p^h\rfloor! \binom{a + p^h w}{n}`.
 -/
 theorem eq_amicePolynomial_of_eval {h n : ℕ} {a : ℤ_[p]} {P : ℤ_[p][X]}
     (hP : ∀ w, P.eval w = ((n / p ^ h)! : ℤ_[p]) * Ring.choose (a + (p : ℤ_[p]) ^ h * w) n) :
     P = amicePolynomial p h n a :=
   Polynomial.funext fun w ↦ by rw [hP, eval_amicePolynomial]
 
-/-- The coefficients of Amice's polynomial vanish above degree `n`. -/
+/-- The coefficients of Amice's polynomial vanish above degree {lean}`n`. -/
 theorem coeff_amicePolynomial_eq_zero {h n k : ℕ} (a : ℤ_[p]) (hk : n < k) :
     (amicePolynomial p h n a).coeff k = 0 :=
   coeff_eq_zero_of_natDegree_lt ((natDegree_amicePolynomial_le h n a).trans_lt hk)
 
-/-- The disc expansion of Amice's polynomial: `∑_{k ≤ n} cₖ wᵏ = ⌊n / pʰ⌋! (a + pʰ w choose n)`,
-where `cₖ` are the coefficients of `amicePolynomial p h n a`. -/
+/-- The disc expansion of Amice's polynomial:
+$`\sum_{k \le n} c_k w^k = \lfloor n / p^h\rfloor! \binom{a + p^h w}{n}`, where $`c_k` are the
+coefficients of {lean}`amicePolynomial p h n a`. -/
 theorem sum_range_coeff_amicePolynomial_mul_pow (h n : ℕ) (a w : ℤ_[p]) :
     ∑ k ∈ Finset.range (n + 1), (amicePolynomial p h n a).coeff k * w ^ k =
       ((n / p ^ h)! : ℤ_[p]) * Ring.choose (a + (p : ℤ_[p]) ^ h * w) n := by
@@ -293,15 +314,16 @@ theorem sum_range_coeff_amicePolynomial_mul_pow (h n : ℕ) (a w : ℤ_[p]) :
 
 end Integrality
 
-/-! ### Reduction modulo `p` -/
+/-! ### Reduction modulo $`p` -/
 
 section Reduction
 
 open PadicInt
 
-/-- **Amice's polynomial modulo `p`.** On the disc of `a`, Amice's polynomial is `C c * F`, where
-`F` is congruent modulo `p` to a monic polynomial of degree `N = ⌊n / pʰ⌋ + [a mod pʰ < n mod pʰ]`,
-and `‖c‖` is `‖p‖ ^ e` with `e` the number of `k ∈ [1, h]` such that `a mod pᵏ < n mod pᵏ`. -/
+/-- *Amice's polynomial modulo {lean}`p`.* On the disc of {lean}`a`, Amice's polynomial is
+$`C(c) \cdot F`, where $`F` is congruent modulo {lean}`p` to a monic polynomial of degree
+$`N = \lfloor n / p^h\rfloor + [a \bmod p^h < n \bmod p^h]`, and $`\|c\|` is $`\|p\|^e` with $`e`
+the number of $`k \in [1, h]` such that $`a \bmod p^k < n \bmod p^k`. -/
 private theorem exists_amicePolynomial_eq_C_mul (h n a : ℕ) :
     ∃ (c : ℤ_[p]) (F : ℤ_[p][X]), amicePolynomial p h n a = C c * F ∧
       ‖F.coeff (n / p ^ h + if a % p ^ h < n % p ^ h then 1 else 0)‖ = 1 ∧
@@ -348,8 +370,8 @@ private theorem exists_amicePolynomial_eq_C_mul (h n a : ℕ) :
   have hp0 : ‖(p : ℤ_[p])‖ ≠ 0 := norm_ne_zero_iff.mpr (Nat.cast_ne_zero.mpr hp.out.ne_zero)
   simpa using mul_left_cancel₀ (pow_ne_zero _ hp0) (mul_left_cancel₀ hq hnorm)
 
-/-- If `a mod pʰ < n mod pʰ`, the level `k = h` contributes to the exponent `e` of
-`exists_amicePolynomial_eq_C_mul`, so the constant `c` there has norm less than one. -/
+/-- If $`a \bmod p^h < n \bmod p^h`, the level $`k = h` contributes to the exponent $`e` of
+{name}`exists_amicePolynomial_eq_C_mul`, so the constant {lean}`c` there has norm less than one. -/
 private theorem norm_lt_one_of_mod_lt {h n a : ℕ} {c : ℤ_[p]} (ha : a % p ^ h < n % p ^ h)
     (hc : ‖c‖ = ‖(p : ℤ_[p])‖ ^ #{k ∈ Finset.range h | a % p ^ (k + 1) < n % p ^ (k + 1)}) :
     ‖c‖ < 1 := by
@@ -359,17 +381,19 @@ private theorem norm_lt_one_of_mod_lt {h n a : ℕ} {c : ℤ_[p]} (ha : a % p ^ 
   exact pow_lt_one₀ (norm_nonneg _) (mem_nonunits.mp p_nonunit)
     (Finset.card_ne_zero.mpr ⟨h, by simpa using ha⟩)
 
-/-- **Amice's polynomials modulo `p`: vanishing on earlier discs.** If `a mod pʰ < n mod pʰ`,
-every coefficient of `⌊n / pʰ⌋! (a + pʰ w choose n)` as a polynomial in `w` lies in `pℤ_p`. -/
+/-- *Amice's polynomials modulo {lean}`p`: vanishing on earlier discs.* If
+$`a \bmod p^h < n \bmod p^h`, every coefficient of $`\lfloor n / p^h\rfloor! \binom{a + p^h w}{n}`
+as a polynomial in $`w` lies in $`p\mathbb{Z}_p`. -/
 theorem norm_coeff_amicePolynomial_lt_one_of_mod_lt {h n a : ℕ} (ha : a % p ^ h < n % p ^ h)
     (j : ℕ) : ‖(amicePolynomial p h n a).coeff j‖ < 1 := by
   obtain ⟨c, F, hA, -, -, hc⟩ := exists_amicePolynomial_eq_C_mul (p := p) h n a
   rw [hA, coeff_C_mul, mul_comm]
   exact norm_lt_one_mul (norm_lt_one_of_mod_lt ha hc)
 
-/-- **Amice's polynomials modulo `p`: degree bound.** On every disc `a + pʰℤ_p`, the coefficients
-of `wʲ` in `⌊n / pʰ⌋! (a + pʰ w choose n)` with `j > ⌊n / pʰ⌋` lie in `pℤ_p`: modulo `p`, Amice's
-polynomial has degree at most `⌊n / pʰ⌋`. -/
+/-- *Amice's polynomials modulo {lean}`p`: degree bound.* On every disc $`a + p^h\mathbb{Z}_p`, the
+coefficients of $`w^j` in $`\lfloor n / p^h\rfloor! \binom{a + p^h w}{n}` with
+$`j > \lfloor n / p^h\rfloor` lie in $`p\mathbb{Z}_p`: modulo {lean}`p`, Amice's polynomial has
+degree at most $`\lfloor n / p^h\rfloor`. -/
 theorem norm_coeff_amicePolynomial_lt_one_of_div_lt {h n j : ℕ} (a : ℕ) (hj : n / p ^ h < j) :
     ‖(amicePolynomial p h n a).coeff j‖ < 1 := by
   by_cases ha : a % p ^ h < n % p ^ h
@@ -378,9 +402,10 @@ theorem norm_coeff_amicePolynomial_lt_one_of_div_lt {h n j : ℕ} (a : ℕ) (hj 
   rw [hA, coeff_C_mul]
   exact norm_lt_one_mul (hhigh j (by rwa [ite_eq_right ha, add_zero]))
 
-/-- **Amice's polynomials modulo `p`: the coefficient of `w ^ ⌊n / pʰ⌋`.** If
-`n mod pʰ ≤ a mod pʰ`, the coefficient of `w ^ ⌊n / pʰ⌋` in `⌊n / pʰ⌋! (a + pʰ w choose n)` has
-norm `‖p‖ ^ e`, where `e` is the number of `k ∈ [1, h]` with `a mod pᵏ < n mod pᵏ`. -/
+/-- *Amice's polynomials modulo {lean}`p`: the coefficient of $`w^{\lfloor n / p^h\rfloor}`.* If
+$`n \bmod p^h \le a \bmod p^h`, the coefficient of $`w^{\lfloor n / p^h\rfloor}` in
+$`\lfloor n / p^h\rfloor! \binom{a + p^h w}{n}` has norm $`\|p\|^e`, where $`e` is the number of
+$`k \in [1, h]` with $`a \bmod p^k < n \bmod p^k`. -/
 theorem norm_coeff_amicePolynomial_div_of_mod_le {h n a : ℕ} (ha : n % p ^ h ≤ a % p ^ h) :
     ‖(amicePolynomial p h n a).coeff (n / p ^ h)‖ =
       ‖(p : ℤ_[p])‖ ^ #{k ∈ Finset.range h | a % p ^ (k + 1) < n % p ^ (k + 1)} := by
@@ -388,8 +413,9 @@ theorem norm_coeff_amicePolynomial_div_of_mod_le {h n a : ℕ} (ha : n % p ^ h �
   rw [ite_eq_right ha.not_gt, add_zero] at hlead
   rw [hA, coeff_C_mul, norm_mul, hc, hlead, mul_one]
 
-/-- **Amice's polynomials modulo `p`: the diagonal coefficient.** On the disc of `n mod pʰ`, the
-coefficient of `w ^ ⌊n / pʰ⌋` in `⌊n / pʰ⌋! (n mod pʰ + pʰ w choose n)` is a unit of `ℤ_p`. -/
+/-- *Amice's polynomials modulo {lean}`p`: the diagonal coefficient.* On the disc of $`n \bmod p^h`,
+the coefficient of $`w^{\lfloor n / p^h\rfloor}` in
+$`\lfloor n / p^h\rfloor! \binom{n \bmod p^h + p^h w}{n}` is a unit of $`\mathbb{Z}_p`. -/
 @[simp]
 theorem norm_coeff_amicePolynomial_mod_div (h n : ℕ) :
     ‖(amicePolynomial p h n (n % p ^ h : ℕ)).coeff (n / p ^ h)‖ = 1 := by
@@ -406,7 +432,8 @@ namespace AnalyticStage
 
 variable {h : ℕ} {E : Type*} [NormedAddCommGroup E] [Module ℤ_[p] E]
 
-/-- The coefficients of `e_{h,n} • e` vanish outside the finitely many indices of degree `≤ n`. -/
+/-- The coefficients of $`e_{h,n} \cdot e` vanish outside the finitely many indices of degree
+$`\le n`. -/
 private theorem tendsto_amiceCoeff (n : ℕ) (e : E) :
     Tendsto (fun i : ZMod (p ^ h) × ℕ ↦ (amicePolynomial p h n (i.1.val : ℤ_[p])).coeff i.2 • e)
       cofinite (𝓝 0) := by
@@ -418,24 +445,25 @@ private theorem tendsto_amiceCoeff (n : ℕ) (e : E) :
   simp [coeff_amicePolynomial_eq_zero _ hi]
 
 variable (p h) in
-/-- **Amice's vector** `e_{h,n} • e` in `LA_h(E)`: on the disc of `a ∈ ZMod (pʰ)` its coefficient
-of `wᵏ` is the `k`-th coefficient of `amicePolynomial p h n a.val`, times `e`. -/
+/-- *Amice's vector* $`e_{h,n} \cdot e` in $`\mathrm{LA}_h(E)`: on the disc of
+$`a \in \operatorname{ZMod}(p^h)` its coefficient of $`w^k` is the $`k`-th coefficient of
+{lean}`amicePolynomial p h n` at $`\operatorname{val}(a)`, times {lean}`e`. -/
 noncomputable def amiceTerm (n : ℕ) (e : E) : AnalyticStage p h E :=
   ZeroAtInftyContinuousMap.mkOfDiscrete _ (tendsto_amiceCoeff n e)
 
-/-- The coefficients of Amice's vector `e_{h,n} • e`. -/
+/-- The coefficients of Amice's vector $`e_{h,n} \cdot e`. -/
 @[simp]
 theorem amiceTerm_apply (n : ℕ) (e : E) (i : ZMod (p ^ h) × ℕ) :
     amiceTerm p h n e i = (amicePolynomial p h n (i.1.val : ℤ_[p])).coeff i.2 • e :=
   congrFun (ZeroAtInftyContinuousMap.coe_mkOfDiscrete _ (tendsto_amiceCoeff n e)) i
 
-/-- Amice's vector of `0` is `0`. -/
+/-- Amice's vector of $`0` is $`0`. -/
 @[simp]
 theorem amiceTerm_zero (n : ℕ) : amiceTerm p h n (0 : E) = 0 := by
   ext i
   simp
 
-/-- Amice's vector `e_{h,n} • e` is additive in `e`. -/
+/-- Amice's vector $`e_{h,n} \cdot e` is additive in {lean}`e`. -/
 theorem amiceTerm_add (n : ℕ) (e f : E) :
     amiceTerm p h n (e + f) = amiceTerm p h n e + amiceTerm p h n f := by
   ext i
@@ -445,7 +473,8 @@ section Scalars
 
 variable {S : Type*} [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- Amice's vector `e_{h,n} • e` commutes with scalars acting on `E` compatibly with `ℤ_p`. -/
+/-- Amice's vector $`e_{h,n} \cdot e` commutes with scalars acting on {lean}`E` compatibly with
+$`\mathbb{Z}_p`. -/
 theorem amiceTerm_smul (n : ℕ) (s : S) (e : E) :
     amiceTerm p h n (s • e) = s • amiceTerm p h n e := by
   ext i
@@ -453,8 +482,8 @@ theorem amiceTerm_smul (n : ℕ) (s : S) (e : E) :
 
 end Scalars
 
-/-- Applying a bounded continuous linear map compatible with the `ℤ_p`-action coordinatewise sends
-Amice's vector `e_{h,n} • e` to `e_{h,n} • u e`. -/
+/-- Applying a bounded continuous linear map compatible with the $`\mathbb{Z}_p`-action
+coordinatewise sends Amice's vector $`e_{h,n} \cdot e` to $`e_{h,n} \cdot u e`. -/
 @[simp]
 theorem compLeft_amiceTerm {F R : Type*} [NormedAddCommGroup F] [Module ℤ_[p] F]
     [Semiring R] [Module R E] [ContinuousConstSMul R E] [Module R F] [ContinuousConstSMul R F]
@@ -466,7 +495,8 @@ theorem compLeft_amiceTerm {F R : Type*} [NormedAddCommGroup F] [Module ℤ_[p] 
 
 variable [IsBoundedSMul ℤ_[p] E]
 
-/-- Amice's vectors have norm at most `‖e‖`: their coefficients are integral multiples of `e`. -/
+/-- Amice's vectors have norm at most $`\|e\|`: their coefficients are integral multiples of
+{lean}`e`. -/
 theorem norm_amiceTerm_le (n : ℕ) (e : E) : ‖amiceTerm p h n e‖ ≤ ‖e‖ :=
   (ZeroAtInftyContinuousMap.norm_le (norm_nonneg e)).mpr fun i ↦ by
     rw [amiceTerm_apply]
@@ -475,7 +505,8 @@ theorem norm_amiceTerm_le (n : ℕ) (e : E) : ‖amiceTerm p h n e‖ ≤ ‖e�
 variable [IsUltrametricDist E] [CompleteSpace E]
   (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass ℤ_[p] S E]
 
-/-- Amice's vector `e_{h,n} • e` evaluates to the Mahler term `x ↦ (x choose n) • ⌊n / pʰ⌋! • e`.
+/-- Amice's vector $`e_{h,n} \cdot e` evaluates to the Mahler term
+$`x \mapsto \binom{x}{n} \cdot \lfloor n / p^h\rfloor! \cdot e`.
 -/
 @[simp]
 theorem eval_amiceTerm (n : ℕ) (e : E) :
@@ -500,9 +531,10 @@ private theorem norm_tsum_amiceTerm_le (c : C₀(ℕ, E)) : ‖∑' n, amiceTerm
     (norm_amiceTerm_le n (c n)).trans (c.norm_coe_le_norm n)
 
 variable (p h) in
-/-- **Amice's map** `C₀(ℕ, E) → LA_h(E)`, `(cₙ) ↦ ∑ₙ e_{h,n} • cₙ`, sending a null sequence to
-the expansion on the discs of level `h` of the series of Amice's polynomials
-`e_{h,n}(x) = ⌊n / pʰ⌋! (x choose n)` with coefficients `cₙ`. -/
+/-- *Amice's map* $`C_0(\mathbb{N}, E) \to \mathrm{LA}_h(E)`,
+$`(c_n) \mapsto \sum_n e_{h,n} \cdot c_n`, sending a null sequence to the expansion on the discs of
+level {lean}`h` of the series of Amice's polynomials
+$`e_{h,n}(x) = \lfloor n / p^h\rfloor! \binom{x}{n}` with coefficients $`c_n`. -/
 noncomputable def amiceMap : C₀(ℕ, E) →L[S] AnalyticStage p h E :=
   let L : C₀(ℕ, E) →ₗ[S] AnalyticStage p h E :=
     { toFun c := ∑' n, amiceTerm p h n (c n)
@@ -518,24 +550,26 @@ noncomputable def amiceMap : C₀(ℕ, E) →L[S] AnalyticStage p h E :=
       rw [one_mul]
       exact norm_tsum_amiceTerm_le c }
 
-/-- Amice's map is the sum of Amice's vectors `e_{h,n} • cₙ`. -/
+/-- Amice's map is the sum of Amice's vectors $`e_{h,n} \cdot c_n`. -/
 theorem hasSum_amiceMap (c : C₀(ℕ, E)) :
     HasSum (fun n ↦ amiceTerm p h n (c n)) (amiceMap p h S c) :=
   (summable_amiceTerm c).hasSum
 
-/-- The coordinates of Amice's map: on the disc of `a`, the coefficient of `wᵏ` in `amiceMap c` is
-the sum over `n` of the `k`-th coefficient of `amicePolynomial p h n a.val`, times `cₙ`. -/
+/-- The coordinates of Amice's map: on the disc of $`a`, the coefficient of $`w^k` in
+{lean}`amiceMap p h S c` is the sum over $`n` of the $`k`-th coefficient of
+{name}`amicePolynomial` at $`p`, $`h`, $`n` and $`\operatorname{val}(a)`, times $`c_n`. -/
 theorem hasSum_amiceMap_apply (c : C₀(ℕ, E)) (i : ZMod (p ^ h) × ℕ) :
     HasSum (fun n ↦ (amicePolynomial p h n (i.1.val : ℤ_[p])).coeff i.2 • c n)
       (amiceMap p h S c i) := by
   simpa using (hasSum_amiceMap S c).mapL (ZeroAtInftyContinuousMap.evalCLM ℤ_[p] i)
 
-/-- The coefficient of `wᵏ` on the disc of `a` in `amiceMap c`. -/
+/-- The coefficient of $`w^k` on the disc of $`a` in {lean}`amiceMap p h S c`. -/
 theorem amiceMap_apply (c : C₀(ℕ, E)) (i : ZMod (p ^ h) × ℕ) :
     amiceMap p h S c i = ∑' n, (amicePolynomial p h n (i.1.val : ℤ_[p])).coeff i.2 • c n :=
   (hasSum_amiceMap_apply S c i).tsum_eq.symm
 
-/-- Amice's map sends the coordinate vector `single n e` to Amice's vector `e_{h,n} • e`. -/
+/-- Amice's map sends the coordinate vector {lean}`ZeroAtInftyContinuousMap.single n e` to Amice's
+vector $`e_{h,n} \cdot e`. -/
 @[simp]
 theorem amiceMap_single (n : ℕ) (e : E) :
     amiceMap p h S (ZeroAtInftyContinuousMap.single n e) = amiceTerm p h n e := by
@@ -549,7 +583,8 @@ theorem amiceMap_single (n : ℕ) (e : E) :
 theorem norm_amiceMap_le (c : C₀(ℕ, E)) : ‖amiceMap p h S c‖ ≤ ‖c‖ :=
   norm_tsum_amiceTerm_le c
 
-/-- Amice's map followed by evaluation is the Mahler series `x ↦ ∑ₙ (x choose n) • ⌊n / pʰ⌋! • cₙ`.
+/-- Amice's map followed by evaluation is the Mahler series
+$`x \mapsto \sum_n \binom{x}{n} \cdot \lfloor n / p^h\rfloor! \cdot c_n`.
 -/
 theorem eval_amiceMap (c : C₀(ℕ, E)) :
     eval S (amiceMap p h S c) = PadicInt.mahlerSeries fun n ↦ (n / p ^ h)! • c n := by

@@ -17,60 +17,69 @@ import TauCeti.Analysis.Normed.Operator.Extend
 import TauCeti.NumberTheory.Padics.Measure.Norm
 import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.Topology.ContinuousMap.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures on a compact group in its completed group algebra
 
-For a compact, locally compact group `Γ` with continuous multiplication (in particular, a compact
-topological group) and a topological commutative ring `R`, every open normal subgroup `U` of `Γ`
-gives a finite discrete quotient `Γ ⧸ U`, and pushing a measure forward along
-`Γ → Γ ⧸ U` gives its finite algebra projection in the group algebra `R[Γ ⧸ U]`. These projections
-are compatible under the quotient maps `Γ ⧸ U → Γ ⧸ V` for `U ≤ V`, so they assemble, through the
-universal property of the inverse limit, into an `R`-algebra homomorphism
-`toCompletedGroupAlgebra : D(Γ, R) →ₐ[R] R[[Γ]]` from the convolution algebra of measures to the
-completed group algebra. It sends the Dirac measure at `γ` to the group element `γ`.
+For a compact, locally compact group $`\Gamma` with continuous multiplication (in particular, a
+compact topological group) and a topological commutative ring $`R`, every open normal subgroup $`U`
+of $`\Gamma` gives a finite discrete quotient $`\Gamma / U`, and pushing a measure forward along
+$`\Gamma \to \Gamma / U` gives its finite algebra projection in the group algebra $`R[\Gamma / U]`.
+These projections are compatible under the quotient maps $`\Gamma / U \to \Gamma / V` for
+$`U \le V`, so they assemble, through the universal property of the inverse limit, into an
+$`R`-algebra homomorphism {forward}`AbstractMeasure.toCompletedGroupAlgebra` from the convolution
+algebra $`D(\Gamma, R)` of measures to the completed group algebra $`R[[\Gamma]]`. It sends the
+Dirac measure at $`\gamma` to the group element $`\gamma`.
 
-The coefficients of the projection of `toCompletedGroupAlgebra μ` at level `U` are the measures of
-the cosets of `U`, so integrating a function that factors through `Γ ⧸ U` is a finite sum against
-them. When `Γ` is profinite such cylinder functions are dense, and hence the comparison map is
-injective over every Hausdorff coefficient ring. For normed coefficients it is continuous from
-the weak topology on measures to the inverse-limit topology on the completed group algebra.
+The coefficients of the projection of $`\operatorname{toCompletedGroupAlgebra}(\mu)` at level $`U`
+are the measures of the cosets of $`U`, so integrating a function that factors through $`\Gamma / U`
+is a finite sum against them. When $`\Gamma` is profinite such cylinder functions are dense, and
+hence the comparison map is injective over every Hausdorff coefficient ring. For normed coefficients
+it is continuous from the weak topology on measures to the inverse-limit topology on the completed
+group algebra.
 
-For `ℤ_p` coefficients the comparison is moreover a homeomorphism. Integration against a cylinder
-function is a finite combination of coordinates in the completed group algebra, and every
-integral measure is `1`-Lipschitz, so integration against an arbitrary test function is a uniform
-limit of such combinations. Hence the weak topology is the one induced by the comparison, and
-the integral measures on a profinite group are weakly compact because `ℤ_p[[Γ]]` is compact.
+For $`\mathbb{Z}_p` coefficients the comparison is moreover a homeomorphism. Integration against a
+cylinder function is a finite combination of coordinates in the completed group algebra, and every
+integral measure is $`1`-Lipschitz, so integration against an arbitrary test function is a uniform
+limit of such combinations. Hence the weak topology is the one induced by the comparison, and the
+integral measures on a profinite group are weakly compact because $`\mathbb{Z}_p[[\Gamma]]` is
+compact.
 
 ## Main definitions
 
-* `AbstractMeasure.toCompletedGroupAlgebra`: the `R`-algebra homomorphism
-  `D(Γ, R) →ₐ[R] TauCeti.completedGroupAlgebra R Γ` whose projection to every level `R[Γ ⧸ U]` is
-  the finite algebra projection along `Γ → Γ ⧸ U`.
+* {forward}`AbstractMeasure.toCompletedGroupAlgebra`: the $`R`-algebra homomorphism from
+  $`D(\Gamma, R)` to {name}`TauCeti.completedGroupAlgebra` of $`R` and $`\Gamma` whose projection to
+  every level $`R[\Gamma / U]` is the finite algebra projection along $`\Gamma \to \Gamma / U`.
 
 ## Main results
 
-* `AbstractMeasure.toCompletedGroupAlgebra_dirac`: the Dirac measure at `γ` goes to `γ`.
-* `AbstractMeasure.apply_eq_sum_coeff_proj_toCompletedGroupAlgebra`: integration of a function
-  factoring through `Γ ⧸ U` is the finite sum of its values against the coefficients at level `U`.
-* `AbstractMeasure.toCompletedGroupAlgebra_injective`: for profinite `Γ` and Hausdorff `R`, a
-  measure is determined by its image in the completed group algebra.
-* `AbstractMeasure.toCompletedGroupAlgebra_surjective`: every element of `ℤ_p[[Γ]]` is the image
-  of a unique integral measure.
-* `AbstractMeasure.completedGroupAlgebraEquiv`: the resulting `ℤ_p`-algebra equivalence between
-  integral measures and the completed group algebra.
-* `AbstractMeasure.continuous_toCompletedGroupAlgebra`: for normed `R`, the comparison map is
-  continuous for the weak topology on measures.
-* `AbstractMeasure.isHomeomorph_toCompletedGroupAlgebra_weak`: for `ℤ_p` coefficients, the
-  comparison is a homeomorphism from the weak topology to the inverse-limit topology.
-* `AbstractMeasure.isTopologicalRing_integralMeasures_weak`: integral measures form a
+* {forward}`AbstractMeasure.toCompletedGroupAlgebra_dirac`: the Dirac measure at $`\gamma` goes to
+  $`\gamma`.
+* {forward}`AbstractMeasure.apply_eq_sum_coeff_proj_toCompletedGroupAlgebra`: integration of a
+  function factoring through $`\Gamma / U` is the finite sum of its values against the coefficients
+  at level $`U`.
+* {forward}`AbstractMeasure.toCompletedGroupAlgebra_injective`: for profinite $`\Gamma` and
+  Hausdorff $`R`, a measure is determined by its image in the completed group algebra.
+* {forward}`AbstractMeasure.toCompletedGroupAlgebra_surjective`: every element of
+  $`\mathbb{Z}_p[[\Gamma]]` is the image of a unique integral measure.
+* {forward}`AbstractMeasure.completedGroupAlgebraEquiv`: the resulting $`\mathbb{Z}_p`-algebra
+  equivalence between integral measures and the completed group algebra.
+* {forward}`AbstractMeasure.continuous_toCompletedGroupAlgebra`: for normed $`R`, the comparison map
+  is continuous for the weak topology on measures.
+* {forward}`AbstractMeasure.isHomeomorph_toCompletedGroupAlgebra_weak`: for $`\mathbb{Z}_p`
+  coefficients, the comparison is a homeomorphism from the weak topology to the inverse-limit
+  topology.
+* {forward}`TauCeti.isTopologicalRing_integralMeasures_weak`: integral measures form a
   topological ring for convolution and the weak topology.
-* `AbstractMeasure.compactSpace_integralMeasures_weak`: integral measures on a profinite group
-  are compact for the weak topology.
+* {forward}`AbstractMeasure.compactSpace_integralMeasures_weak`: integral measures on a profinite
+  group are compact for the weak topology.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.3,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.3,
   Proposition 3.16 and Remark 3.18.
 -/
 
@@ -90,9 +99,9 @@ section TopologicalRing
 
 variable [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
 
-/-- The finite algebra projections of a measure along the quotient maps `Γ → Γ ⧸ U` are
-compatible: for `U ≤ V`, pushing the projection at `U` forward along `Γ ⧸ U → Γ ⧸ V` gives the
-projection at `V`. -/
+/-- The finite algebra projections of a measure along the quotient maps $`\Gamma \to \Gamma / U` are
+compatible: for $`U \le V`, pushing the projection at {lean}`U` forward along
+$`\Gamma / U \to \Gamma / V` gives the projection at {lean}`V`. -/
 theorem mapDomain_finiteProjectionAlgHom_quotientMk {U V : OpenNormalSubgroup Γ} (hUV : U ≤ V)
     (μ : D(Γ, R)) :
     MonoidAlgebra.mapDomain (QuotientGroup.mapOfLE hUV)
@@ -111,33 +120,34 @@ theorem mapDomain_finiteProjectionAlgHom_quotientMk {U V : OpenNormalSubgroup Γ
     MonoidAlgebra.coeff_ofCoeff, hq, finiteProjection_comp]
   rfl
 
-/-- **Measures in the completed group algebra.** The `R`-algebra homomorphism from measures on a
-compact group `Γ` to its completed group algebra `R[[Γ]]` whose projection to every level
-`R[Γ ⧸ U]` is the finite algebra projection along the quotient map `Γ → Γ ⧸ U`
-(`proj_toCompletedGroupAlgebra`). -/
+/-- *Measures in the completed group algebra.* The {lean}`R`-algebra homomorphism from measures on a
+compact group {lean}`Γ` to its completed group algebra $`R[[\Gamma]]` whose projection to every
+level $`R[\Gamma / U]` is the finite algebra projection along the quotient map
+$`\Gamma \to \Gamma / U` ({forward}`proj_toCompletedGroupAlgebra`). -/
 def toCompletedGroupAlgebra : D(Γ, R) →ₐ[R] completedGroupAlgebra R Γ :=
   completedGroupAlgebra.lift R Γ
     (fun U ↦ U.toSubgroup.quotientMkContinuousMonoidHom.finiteProjectionAlgHom)
     fun _ _ hUV μ ↦ mapDomain_finiteProjectionAlgHom_quotientMk hUV μ
 
-/-- The projection of `toCompletedGroupAlgebra μ` to the level `R[Γ ⧸ U]` is the finite algebra
-projection of `μ` along the quotient map. -/
+/-- The projection of {lean}`toCompletedGroupAlgebra μ` to the level $`R[\Gamma / U]` is the finite
+algebra projection of {lean}`μ` along the quotient map. -/
 @[simp]
 theorem proj_toCompletedGroupAlgebra (U : OpenNormalSubgroup Γ) (μ : D(Γ, R)) :
     completedGroupAlgebra.proj R Γ U (toCompletedGroupAlgebra μ) =
       U.toSubgroup.quotientMkContinuousMonoidHom.finiteProjectionAlgHom μ :=
   completedGroupAlgebra.proj_lift ..
 
-/-- The Dirac measure at `γ` goes to the group element `γ` of the completed group algebra. -/
+/-- The Dirac measure at {lean}`γ` goes to the group element {lean}`γ` of the completed group
+algebra. -/
 @[simp]
 theorem toCompletedGroupAlgebra_dirac (γ : Γ) :
     toCompletedGroupAlgebra (dirac R γ) = completedGroupAlgebra.of R Γ γ := by
   ext U
   simp
 
-/-- Integrating a function that factors through `Γ ⧸ U` as `g` is the finite sum of the values
-of `g` against the coefficients of the projection of `toCompletedGroupAlgebra μ` at level `U`,
-which are the measures of the cosets of `U`. -/
+/-- Integrating a function that factors through $`\Gamma / U` as {lean}`g` is the finite sum of the
+values of {lean}`g` against the coefficients of the projection of {lean}`toCompletedGroupAlgebra μ`
+at level {lean}`U`, which are the measures of the cosets of {lean}`U`. -/
 theorem apply_eq_sum_coeff_proj_toCompletedGroupAlgebra {U : OpenNormalSubgroup Γ}
     [Fintype (Γ ⧸ U.toSubgroup)] (μ : D(Γ, R)) {F : C(Γ, R)} {g : Γ ⧸ U.toSubgroup → R}
     (hF : g ∘ (↑) = ⇑F) :
@@ -186,7 +196,7 @@ section TopologicalRing
 
 variable [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
 
-/-- **Injectivity of the comparison.** Over a Hausdorff coefficient ring, a measure on a
+/-- *Injectivity of the comparison.* Over a Hausdorff coefficient ring, a measure on a
 profinite group is determined by its image in the completed group algebra. -/
 theorem toCompletedGroupAlgebra_injective [T2Space R] [TotallyDisconnectedSpace Γ] :
     Function.Injective (toCompletedGroupAlgebra : D(Γ, R) →ₐ[R] completedGroupAlgebra R Γ) := by
@@ -390,8 +400,8 @@ private theorem proj_toCompletedGroupAlgebra_ofCompletedGroupAlgebra
       · simp
     _ = (completedGroupAlgebra.proj ℤ_[p] Γ U x).coeff a := by simp
 
-/-- **Surjectivity of the measure comparison.** Every element of the completed group algebra
-`ℤ_p[[Γ]]` of a profinite group is represented by an integral measure. -/
+/-- *Surjectivity of the measure comparison.* Every element of the completed group algebra
+$`\mathbb{Z}_p[[\Gamma]]` of a profinite group is represented by an integral measure. -/
 theorem toCompletedGroupAlgebra_surjective :
     Function.Surjective
       (toCompletedGroupAlgebra : D(Γ, ℤ_[p]) →ₐ[ℤ_[p]] completedGroupAlgebra ℤ_[p] Γ) := by
@@ -401,49 +411,52 @@ theorem toCompletedGroupAlgebra_surjective :
   intro U
   exact proj_toCompletedGroupAlgebra_ofCompletedGroupAlgebra x U
 
-/-- **Integral measures are the completed group algebra.** The canonical algebra equivalence
+/-- *Integral measures are the completed group algebra.* The canonical algebra equivalence
 between integral measures on a profinite group and its completed group algebra. -/
 noncomputable def completedGroupAlgebraEquiv :
     D(Γ, ℤ_[p]) ≃ₐ[ℤ_[p]] completedGroupAlgebra ℤ_[p] Γ :=
   AlgEquiv.ofBijective toCompletedGroupAlgebra
     ⟨toCompletedGroupAlgebra_injective, toCompletedGroupAlgebra_surjective⟩
 
-/-- The integral-measure equivalence has `toCompletedGroupAlgebra` as its forward map. -/
+/-- The integral-measure equivalence has {name}`toCompletedGroupAlgebra` as its forward map. -/
 @[simp]
 theorem completedGroupAlgebraEquiv_apply (μ : D(Γ, ℤ_[p])) :
     completedGroupAlgebraEquiv μ = toCompletedGroupAlgebra μ :=
   AlgEquiv.ofBijective_apply _ _ _
 
-/-- Forgetting invertibility of `completedGroupAlgebraEquiv` gives `toCompletedGroupAlgebra`. -/
+/-- Forgetting invertibility of {name}`completedGroupAlgebraEquiv` gives
+{name}`toCompletedGroupAlgebra`. -/
 @[simp]
 theorem toAlgHom_completedGroupAlgebraEquiv :
     (completedGroupAlgebraEquiv (Γ := Γ) (p := p)).toAlgHom = toCompletedGroupAlgebra :=
   AlgEquiv.toAlgHom_ofBijective _ _
 
-/-- `completedGroupAlgebraEquiv.symm` is a left inverse to `toCompletedGroupAlgebra`. -/
+/-- {name}`AlgEquiv.symm` of {name}`completedGroupAlgebraEquiv` is a left inverse to
+{name}`toCompletedGroupAlgebra`. -/
 @[simp]
 theorem completedGroupAlgebraEquiv_symm_toCompletedGroupAlgebra (μ : D(Γ, ℤ_[p])) :
     completedGroupAlgebraEquiv.symm (toCompletedGroupAlgebra μ) = μ :=
   completedGroupAlgebraEquiv.symm_apply_apply μ
 
-/-- `toCompletedGroupAlgebra` is a right inverse to `completedGroupAlgebraEquiv.symm`. -/
+/-- {name}`toCompletedGroupAlgebra` is a right inverse to {name}`AlgEquiv.symm` of
+{name}`completedGroupAlgebraEquiv`. -/
 @[simp]
 theorem toCompletedGroupAlgebra_completedGroupAlgebraEquiv_symm
     (x : completedGroupAlgebra ℤ_[p] Γ) :
     toCompletedGroupAlgebra (completedGroupAlgebraEquiv.symm x) = x :=
   completedGroupAlgebraEquiv.apply_symm_apply x
 
-/-- `completedGroupAlgebraEquiv.symm` sends the group element `γ` in `ℤ_p[[Γ]]` to
-`dirac ℤ_[p] γ`. -/
+/-- {name}`AlgEquiv.symm` of {name}`completedGroupAlgebraEquiv` sends the group element {lean}`γ` in
+$`\mathbb{Z}_p[[\Gamma]]` to {lean}`dirac ℤ_[p] γ`. -/
 @[simp]
 theorem completedGroupAlgebraEquiv_symm_of (γ : Γ) :
     completedGroupAlgebraEquiv.symm (completedGroupAlgebra.of ℤ_[p] Γ γ) = dirac ℤ_[p] γ := by
   rw [← toCompletedGroupAlgebra_dirac, completedGroupAlgebraEquiv_symm_toCompletedGroupAlgebra]
 
 open Topology in
-/-- **The comparison is a homeomorphism.** For a profinite group `Γ`, the comparison of integral
-measures with the completed group algebra `ℤ_p[[Γ]]` is a homeomorphism from the weak topology on
-measures to the inverse-limit topology. -/
+/-- *The comparison is a homeomorphism.* For a profinite group {lean}`Γ`, the comparison of integral
+measures with the completed group algebra $`\mathbb{Z}_p[[\Gamma]]` is a homeomorphism from the weak
+topology on measures to the inverse-limit topology. -/
 theorem isHomeomorph_toCompletedGroupAlgebra_weak :
     @IsHomeomorph _ _ (WeakTopology (X := Γ) (R := ℤ_[p]) (E := ℤ_[p])) _
       (toCompletedGroupAlgebra : D(Γ, ℤ_[p]) →ₐ[ℤ_[p]] completedGroupAlgebra ℤ_[p] Γ) := by
@@ -494,7 +507,7 @@ theorem _root_.TauCeti.isTopologicalRing_integralMeasures_weak :
       continuous_mul := continuous_mul
       continuous_neg := continuous_neg }
 
-/-- **Weak compactness of integral measures.** The integral measures on a profinite group are
+/-- *Weak compactness of integral measures.* The integral measures on a profinite group are
 compact for the weak topology, being homeomorphic to the compact completed group algebra. -/
 theorem compactSpace_integralMeasures_weak :
     @CompactSpace D(Γ, ℤ_[p]) (WeakTopology (X := Γ) (R := ℤ_[p]) (E := ℤ_[p])) :=

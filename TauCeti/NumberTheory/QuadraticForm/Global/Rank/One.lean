@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.ComplexPlaces
 public import TauCeti.NumberTheory.QuadraticForm.Global.Discriminant
 import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.LowRank
 
+set_option doc.verso true
+
 /-!
 # Prescribed local behavior in rank one
 
@@ -31,7 +33,7 @@ discriminants with scalar extension.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 72:1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 72:1.
 -/
 
 public section
@@ -43,9 +45,9 @@ namespace TauCeti.NumberField.QuadraticForm
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Existence with prescribed local behavior for regular lines.** If every prescribed finite
-and real local line has the image of one global discriminant class `d`, then a global line of
-discriminant `d` localizes to those lines and to any prescribed regular complex line. -/
+/-- *Existence with prescribed local behavior for regular lines.* If every prescribed finite
+and real local line has the image of one global discriminant class {lean}`d`, then a global line of
+discriminant {lean}`d` localizes to those lines and to any prescribed regular complex line. -/
 theorem exists_rankOne_form_equivalent_at_places (d : SquareClassGroup K)
     (U : ∀ v : HeightOneSpectrum (𝓞 K),
       _root_.QuadraticForm (v.adicCompletion K) (Fin 1 → v.adicCompletion K))

@@ -8,16 +8,19 @@ module
 public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.RelationModule.Basic
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.ClassModule
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.RelationModule.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant relation-module maps over a common Galois quotient
 
-An algebraic relation-module map to the completed multiplicative group of a finite normal
-extension of `p`-adic fields gives a continuous homomorphism between the free and arithmetic
-pro-`p` class-module kernels via `relationModuleToAbelianizationProP`. Here that homomorphism
-is bundled as equivariant for `Gal(L/K)`.
-The source uses the action of the presented group on its relation group, and the target uses
-the arithmetic conjugation action transported through the Galois correspondence.
+An algebraic relation-module map to the completed multiplicative group of a finite normal extension
+of $`p`-adic fields gives a continuous homomorphism between the free and arithmetic pro-$`p`
+class-module kernels via {forward_lean (ns := TauCeti)}`relationModuleToAbelianizationProP`. Here
+that homomorphism is bundled as equivariant for $`\operatorname{Gal}(L/K)`. The source uses the
+action of the presented group on its relation group, and the target uses the arithmetic conjugation
+action transported through the Galois correspondence.
 
 Thus the map has the coefficient-map type required to lift a surjection between kernels to
 a surjection of profinite extensions. Continuity and surjectivity agree with the existing
@@ -26,7 +29,7 @@ classes is imposed or proved here.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   proof of (7.4.1).
 -/
 
@@ -46,7 +49,8 @@ variable (p : ℕ) [Fact p.Prime] (K L : Type) [Field K] [Field L] [Algebra K L]
   (j : L →ₐ[K] SeparableClosure K)
 
 /-- A relation-module map, transported through Lyndon and reciprocity, as an equivariant
-homomorphism for the common quotient `Gal(L/K)` of the free and arithmetic extensions. -/
+homomorphism for the common quotient $`\operatorname{Gal}(L/K)` of the free and arithmetic
+extensions. -/
 def relationModuleToAbelianizationProPEquivariant :
     letI := freeProfiniteGroup.presentationClassModuleAction p (g := g)
       (by rw [hg, Subgroup.coe_top]; exact dense_univ)

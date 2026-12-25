@@ -21,8 +21,8 @@ set_option doc.verso true
 Frobenius expands a substituted coupling into contractions of powered and partner columns.
 If all contractions vanish modulo a divisor of a prime, so does the substituted coupling.
 
-The expansion and pairing criterion adapt the source's lemma on divisibility under substitution coupling in
-[grh/src/New/Derivatives/Divisibility/Count.lean][Count] of
+The expansion and pairing criterion adapt the source's lemma on divisibility under substitution
+coupling in [grh/src/New/Derivatives/Divisibility/Count.lean][Count] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
 
 [Count]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/Count.lean

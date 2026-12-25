@@ -8,32 +8,37 @@ module
 public import TauCeti.NumberTheory.Padics.Measure.RootAveraging.Integral
 public import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.Analysis.Normed.Ring.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root averaging for integral rational series
 
-An integral series represented by `P / Q`, with `Q(0)` a unit, remains a rational function
+An integral series represented by $`P / Q`, with $`Q(0)` a unit, remains a rational function
 under every root translation. Its integral root average therefore becomes a finite sum of
-rational functions in the fraction field of `ℂ_p⟦X⟧`. This identifies the bounded psi
+rational functions in the fraction field of $`\mathbb{C}_p[[X]]`. This identifies the bounded psi
 operator on these series without substituting an arbitrary rational function into a formal
 series with nonzero constant term.
 
-The identity descends to any coefficient domain `R` containing a primitive `p`-th root of
-unity and embedded in `ℂ_p` compatibly with `ℤ_p`, for example a cyclotomic extension of `ℚ_p`
-or its ring of integers. There the translated denominators are still nonzero, and the average
-is computed in the fraction field of `R⟦X⟧`, so no coefficients beyond `R` are needed.
+The identity descends to any coefficient domain $`R` containing a primitive $`p`-th root of unity
+and embedded in $`\mathbb{C}_p` compatibly with $`\mathbb{Z}_p`, for example a cyclotomic extension
+of $`\mathbb{Q}_p` or its ring of integers. There the translated denominators are still nonzero, and
+the average is computed in the fraction field of $`R[[X]]`, so no coefficients beyond $`R` are
+needed.
 
 ## Main results
 
-* `IsPrimitiveRoot.mul_map_subst_psiSeries_eq_sum_div`: rational root averaging over `ℂ_p`.
-* `TauCeti.IwasawaAveraging.eval₂_mul_one_add_X_sub_one_ne_zero`: the translated denominators
-  over a coefficient ring mapping to `ℂ_p` are nonzero.
-* `IsPrimitiveRoot.mul_map_subst_psiSeries_eq_sum_div_of_injective`: rational root averaging
-  over a coefficient domain embedded in `ℂ_p`.
+* {forward}`IsPrimitiveRoot.mul_map_subst_psiSeries_eq_sum_div`: rational root averaging over
+  $`\mathbb{C}_p`.
+* {forward}`TauCeti.IwasawaAveraging.eval₂_mul_one_add_X_sub_one_ne_zero`: the translated
+  denominators over a coefficient ring mapping to $`\mathbb{C}_p` are nonzero.
+* {forward}`IsPrimitiveRoot.mul_map_subst_psiSeries_eq_sum_div_of_injective`: rational root
+  averaging over a coefficient domain embedded in $`\mathbb{C}_p`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
   §3.5.3–3.5.5, equations (3-5), (3-6), and (3-9).
 -/
 
@@ -50,7 +55,7 @@ local notation "ι" => algebraMap (PowerSeries ℂ_[p]) (FractionRing (PowerSeri
 namespace TauCeti.IwasawaAveraging
 
 /-- An integral rational series translates to the quotient of its translated numerator
-and denominator in the fraction field of `ℂ_p⟦X⟧`. -/
+and denominator in the fraction field of $`\mathbb{C}_p[[X]]`. -/
 theorem rootTranslation_eq_div (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1) (i : ℕ)
     (P Q : Polynomial ℤ_[p]) (hQ : IsUnit (Q.coeff 0))
     (F : PowerSeries ℤ_[p]) (hF : (Q : PowerSeries ℤ_[p]) * F = P) :
@@ -62,8 +67,9 @@ theorem rootTranslation_eq_div (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1) (i : ℕ)
     (fun S ↦ ι (PowerSeries.map (𝓞_ℂ_[p]).subtype (rootTranslation p ζ hζ i S))) hF
   simpa only [map_mul, map_rootTranslation_coe, mul_comm] using h
 
-/-- Extending coefficients along a map `e : R → ℂ_p` compatible with the inclusions of `ℤ_p`
-sends a translated polynomial over `R` to the translated polynomial over `ℂ_p`. -/
+/-- Extending coefficients along a map $`e : R \to \mathbb{C}_p` compatible with the inclusions of
+$`\mathbb{Z}_p` sends a translated polynomial over {lean}`R` to the translated polynomial over
+$`\mathbb{C}_p`. -/
 private theorem map_eval₂_mul_one_add_X_sub_one {R : Type*} [CommRing R] (ζ : R) (i : ℕ)
     (j : ℤ_[p] →+* R) (e : R →+* ℂ_[p])
     (hj : e.comp j = (algebraMap ℚ_[p] ℂ_[p]).comp PadicInt.Coe.ringHom)
@@ -76,10 +82,10 @@ private theorem map_eval₂_mul_one_add_X_sub_one {R : Type*} [CommRing R] (ζ :
   rw [Polynomial.hom_eval₂, hcoeff]
   simp
 
-/-- Descent of the nonvanishing of translated denominators: if a ring `R` maps to `ℂ_p`
-compatibly with the coefficient maps from `ℤ_p`, then a polynomial with unit constant term
-remains nonzero after translation by a `p`-th root of unity of `R` and extension of
-coefficients to `R`. -/
+/-- Descent of the nonvanishing of translated denominators: if a ring {lean}`R` maps to
+$`\mathbb{C}_p` compatibly with the coefficient maps from $`\mathbb{Z}_p`, then a polynomial with
+unit constant term remains nonzero after translation by a {lean}`p`-th root of unity of {lean}`R`
+and extension of coefficients to {lean}`R`. -/
 theorem eval₂_mul_one_add_X_sub_one_ne_zero {R : Type*} [CommRing R] {ζ : R} (hζ : ζ ^ p = 1)
     (i : ℕ) (j : ℤ_[p] →+* R) (e : R →+* ℂ_[p])
     (hj : e.comp j = (algebraMap ℚ_[p] ℂ_[p]).comp PadicInt.Coe.ringHom)
@@ -99,8 +105,8 @@ end TauCeti.IwasawaAveraging
 
 namespace IsPrimitiveRoot
 
-/-- For every primitive `p`-th root in `ℂ_p`, the bounded psi projection of an integral
-rational series is its finite root average, expressed as rational functions. -/
+/-- For every primitive {lean}`p`-th root in $`\mathbb{C}_p`, the bounded psi projection of an
+integral rational series is its finite root average, expressed as rational functions. -/
 theorem mul_map_subst_psiSeries_eq_sum_div {ζ : ℂ_[p]} (hζ : IsPrimitiveRoot ζ p)
     (P Q : Polynomial ℤ_[p]) (hQ : IsUnit (Q.coeff 0))
     (F : PowerSeries ℤ_[p]) (hF : (Q : PowerSeries ℤ_[p]) * F = P) :
@@ -123,11 +129,11 @@ theorem mul_map_subst_psiSeries_eq_sum_div {ζ : ℂ_[p]} (hζ : IsPrimitiveRoot
   ext n
   simp
 
-/-- Rational root averaging over a coefficient domain `R` containing a primitive `p`-th root
-of unity, such as a cyclotomic extension of `ℚ_p` or its ring of integers. Given a ring map
-`j : ℤ_p → R` and an embedding `e : R → ℂ_p` compatible with the inclusion of `ℤ_p`, the
-bounded psi projection of an integral rational series `P / Q`, with `Q(0)` a unit, is its
-finite root average, computed in the fraction field of `R⟦X⟧`. -/
+/-- Rational root averaging over a coefficient domain {lean}`R` containing a primitive {lean}`p`-th
+root of unity, such as a cyclotomic extension of $`\mathbb{Q}_p` or its ring of integers. Given a
+ring map $`j : \mathbb{Z}_p \to R` and an embedding $`e : R \to \mathbb{C}_p` compatible with the
+inclusion of $`\mathbb{Z}_p`, the bounded psi projection of an integral rational series $`P / Q`,
+with $`Q(0)` a unit, is its finite root average, computed in the fraction field of {lean}`R⟦X⟧`. -/
 theorem mul_map_subst_psiSeries_eq_sum_div_of_injective {R : Type*} [CommRing R] [IsDomain R]
     {ζ : R} (hζ : IsPrimitiveRoot ζ p) (j : ℤ_[p] →+* R) {e : R →+* ℂ_[p]}
     (he : Function.Injective e)

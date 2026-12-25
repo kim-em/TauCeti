@@ -10,11 +10,13 @@ import Mathlib.NumberTheory.Padics.ProperSpace
 import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.NumberTheory.SumFourSquares
 
+set_option doc.verso true
+
 /-!
 # Four squares in the p-adic integers
 
-Lagrange's four-square theorem extends to `ℤ_[p]` by compactness and density. In particular,
-representing `-1` gives a tuple of integral scaling factors with first factor `1` and with
+Lagrange's four-square theorem extends to $`\mathbb{Z}_p` by compactness and density. In particular,
+representing $`-1` gives a tuple of integral scaling factors with first factor $`1` and with
 zero sum of squares, for cancelling quadratic terms under rescaling.
 -/
 
@@ -22,7 +24,7 @@ public section
 
 namespace PadicInt
 
-/-- Every p-adic integer is a sum of four squared p-adic integers, including at `p = 2`. -/
+/-- Every p-adic integer is a sum of four squared p-adic integers, including at $`p = 2`. -/
 theorem sum_four_squares {p : ℕ} [Fact p.Prime] (x : ℤ_[p]) :
     ∃ a b c d : ℤ_[p], a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = x := by
   let f (v : ℤ_[p] × ℤ_[p] × ℤ_[p] × ℤ_[p]) := v.1 ^ 2 + v.2.1 ^ 2 + v.2.2.1 ^ 2 + v.2.2.2 ^ 2

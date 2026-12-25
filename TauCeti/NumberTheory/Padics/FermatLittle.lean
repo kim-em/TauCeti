@@ -8,21 +8,26 @@ module
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.FieldTheory.Finite.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fermat's little theorem in `ℤ_p`
+# Fermat's little theorem in $`\mathbb{Z}_p`
 
-Every `p`-adic integer `x` satisfies `x ^ p ≡ x` modulo `p`, because its reduction lies in the
-residue field `𝔽_p`, where Fermat's little theorem `ZMod.pow_card` holds. Equivalently,
-`‖x ^ p - x‖ ≤ p⁻¹` for every `x` in the closed unit disc of `ℚ_p`.
+Every $`p`-adic integer $`x` satisfies $`x^p \equiv x` modulo $`p`, because its reduction lies in
+the residue field $`\mathbb{F}_p`, where Fermat's little theorem {name}`ZMod.pow_card` holds.
+Equivalently, $`\|x^p - x\| \le p^{-1}` for every $`x` in the closed unit disc of $`\mathbb{Q}_p`.
 
-The case `p = 2` is `PadicInt.two_dvd_sq_sub_self`, proved without the finite-field import closure.
+The case $`p = 2` is {name}`PadicInt.two_dvd_sq_sub_self`, proved without the finite-field import
+closure.
 
 ## Main results
 
-* `PadicInt.dvd_pow_sub_self`: `p` divides `x ^ p - x` in `ℤ_p`.
-* `PadicInt.norm_pow_sub_self_le`: so `‖x ^ p - x‖ ≤ p⁻¹` in `ℤ_p`.
-* `Padic.norm_pow_sub_self_le`: the same bound for `x ∈ ℚ_p` with `‖x‖ ≤ 1`.
+* {forward}`PadicInt.dvd_pow_sub_self`: $`p` divides $`x^p - x` in $`\mathbb{Z}_p`.
+* {forward}`PadicInt.norm_pow_sub_self_le`: so $`\|x^p - x\| \le p^{-1}` in $`\mathbb{Z}_p`.
+* {forward}`Padic.norm_pow_sub_self_le`: the same bound for $`x \in \mathbb{Q}_p` with
+  $`\|x\| \le 1`.
 -/
 
 public section
@@ -31,12 +36,12 @@ variable {p : ℕ} [Fact p.Prime]
 
 namespace PadicInt
 
-/-- **Fermat's little theorem in `ℤ_p`**: `p` divides `x ^ p - x`, since the reduction of `x`
-modulo `p` lies in `𝔽_p`. -/
+/-- *Fermat's little theorem in $`\mathbb{Z}_p`*: {lean}`p` divides $`x^p - x`, since the reduction
+of {lean}`x` modulo {lean}`p` lies in $`\mathbb{F}_p`. -/
 theorem dvd_pow_sub_self (x : ℤ_[p]) : (p : ℤ_[p]) ∣ x ^ p - x := by
   rw [← toZMod_eq_zero_iff_dvd, map_sub, map_pow, ZMod.pow_card, sub_self]
 
-/-- Every `p`-adic integer `x` satisfies `‖x ^ p - x‖ ≤ p⁻¹`. -/
+/-- Every {lean}`p`-adic integer {lean}`x` satisfies $`\|x^p - x\| \le p^{-1}`. -/
 theorem norm_pow_sub_self_le (x : ℤ_[p]) : ‖x ^ p - x‖ ≤ (p : ℝ)⁻¹ := by
   obtain ⟨y, hy⟩ := dvd_pow_sub_self x
   rw [hy, norm_mul, norm_p]
@@ -46,7 +51,8 @@ end PadicInt
 
 namespace Padic
 
-/-- Every `x` in the closed unit disc of `ℚ_p` satisfies `‖x ^ p - x‖ ≤ p⁻¹`. -/
+/-- Every {lean}`x` in the closed unit disc of $`\mathbb{Q}_p` satisfies $`\|x^p - x\| \le p^{-1}`.
+-/
 theorem norm_pow_sub_self_le {x : ℚ_[p]} (hx : ‖x‖ ≤ 1) : ‖x ^ p - x‖ ≤ (p : ℝ)⁻¹ := by
   obtain ⟨y, rfl⟩ : ∃ y : ℤ_[p], (y : ℚ_[p]) = x := ⟨lift x hx, PadicInt.coe_lift hx⟩
   rw [← PadicInt.coe_pow, ← PadicInt.coe_sub, ← PadicInt.norm_def]

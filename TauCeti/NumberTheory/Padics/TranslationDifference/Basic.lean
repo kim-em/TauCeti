@@ -8,24 +8,26 @@ module
 public import TauCeti.NumberTheory.Padics.MahlerBasis.Basic
 public import Mathlib.Algebra.Exact.Basic
 
+set_option doc.verso true
+
 /-!
 # The forward-difference exact sequence on the p-adic integers
 
-The continuous linear operator `fwdDiffCLM E` sends `f` to `x ↦ f (x + 1) - f x`.
-Its kernel consists precisely of the constant functions. For complete ultrametric normed
-`ℤ_[p]`-modules it is surjective, with an isometric linear right inverse `mahlerPrimitive E`:
-prepend a zero to the Mahler coefficients. This primitive is uniquely specified by its
-vanishing at zero and its prescribed translation difference.
+The continuous linear operator $`\operatorname{fwdDiffCLM}(E)` sends $`f` to
+$`x \mapsto f (x + 1) - f x`. Its kernel consists precisely of the constant functions. For complete
+ultrametric normed $`\mathbb{Z}_p`-modules it is surjective, with an isometric linear right inverse
+$`\operatorname{mahlerPrimitive}(E)`: prepend a zero to the Mahler coefficients. This primitive is
+uniquely specified by its vanishing at zero and its prescribed translation difference.
 
-Thus the sequence `0 → E → C(ℤ_[p], E) → C(ℤ_[p], E) → 0`, with the constant inclusion and
-translation difference, is split exact as a sequence of continuous `ℤ_[p]`-linear maps.
-The splitting uses translation by **+1**; no choice of a generator of a multiplicative
-p-adic group is implicit in it.
+Thus the sequence $`0 \to E \to C(\mathbb{Z}_p, E) \to C(\mathbb{Z}_p, E) \to 0`, with the constant
+inclusion and translation difference, is split exact as a sequence of continuous
+$`\mathbb{Z}_p`-linear maps. The splitting uses translation by *+1*; no choice of a generator of a
+multiplicative p-adic group is implicit in it.
 
-The construction uses Mathlib's `PadicInt.mahlerEquiv`, whose coefficients are iterated
-forward differences, and its binomial basis `mahler`. The coefficient shift is the elementary
+The construction uses Mathlib's {name}`PadicInt.mahlerEquiv`, whose coefficients are iterated
+forward differences, and its binomial basis {name}`mahler`. The coefficient shift is the elementary
 translation-difference calculation used in Douglas–Francis–Henriques–Hill (eds.),
-*Topological Modular Forms*, Chapter 6.
+_Topological Modular Forms_, Chapter 6.
 -/
 
 public section
@@ -39,7 +41,7 @@ open PadicInt
 variable {p : ℕ} [Fact p.Prime]
 variable (E : Type*) [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E]
 
-/-- Translation by `+1` minus the identity, on continuous functions on the p-adic integers. -/
+/-- Translation by $`+1` minus the identity, on continuous functions on the p-adic integers. -/
 noncomputable def fwdDiffCLM : C(ℤ_[p], E) →L[ℤ_[p]] C(ℤ_[p], E) :=
   ContinuousMap.compCLM ℤ_[p] E ⟨fun x ↦ x + 1, continuous_id.add continuous_const⟩ -
     ContinuousLinearMap.id ℤ_[p] _
@@ -67,7 +69,7 @@ theorem fwdDiffCLM_const (c : E) :
   ext x
   simp
 
-/-- A continuous function with zero translation difference is constant, with value `f 0`.
+/-- A continuous function with zero translation difference is constant, with value {lean}`f 0`.
 This only uses density of the natural numbers, not completeness or the ultrametric inequality. -/
 theorem fwdDiffCLM_eq_zero_iff (f : C(ℤ_[p], E)) :
     fwdDiffCLM E f = 0 ↔ f = ContinuousMap.const ℤ_[p] (f 0) := by
@@ -213,7 +215,8 @@ theorem fwdDiffCLM_mahlerTerm_zero (a : E) :
   ext x
   simp [mahlerTerm_apply, mahler_apply]
 
-/-- Pascal's identity: the difference of the `(n+1)`st binomial basis function is the `n`th. -/
+/-- Pascal's identity: the difference of the $`(n+1)`st binomial basis function is the {lean}`n`th.
+-/
 @[simp]
 theorem fwdDiffCLM_mahler_succ (n : ℕ) :
     fwdDiffCLM ℤ_[p] (mahler (n + 1)) = mahler n := by

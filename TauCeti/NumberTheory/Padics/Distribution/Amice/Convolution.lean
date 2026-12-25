@@ -10,57 +10,74 @@ public import TauCeti.NumberTheory.Padics.Distribution.Amice.Transform
 public import TauCeti.NumberTheory.Padics.Distribution.Convolution
 public import TauCeti.NumberTheory.Padics.Measure.Moments
 import TauCeti.Data.Finset.NatAntidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Amice transform as a `K`-algebra homomorphism and equivalence
+# The Amice transform as a $`K`-algebra homomorphism and equivalence
 
-Let `K` be a complete nontrivially normed field with contractive `ℤ_p`-action. In
-`TauCeti.NumberTheory.Padics.Distribution.Convolution`, the space
-`TauCeti.LocallyAnalyticDistribution p K` of locally analytic distributions on `ℤ_p` is equipped
-with point masses `dirac x` and with its stage-by-stage additive convolution `K`-algebra structure.
-This file shows that the Amice transform intertwines this intrinsic convolution with formal power
-series multiplication:
+Let $`K` be a complete nontrivially normed field with contractive $`\mathbb{Z}_p`-action. In
+{module}`TauCeti.NumberTheory.Padics.Distribution.Convolution`, the space
+{name}`TauCeti.LocallyAnalyticDistribution` $`p` $`K` of locally analytic distributions on
+$`\mathbb{Z}_p` is equipped with point masses $`\operatorname{dirac}(x)` and with its stage-by-stage
+additive convolution $`K`-algebra structure. This file shows that the Amice transform intertwines
+this intrinsic convolution with formal power series multiplication:
 
-* stage comultiplication in `TauCeti.NumberTheory.Padics.Distribution.Amice.Comultiplication`
-  expands Amice's polynomial `e_{h,n}` into the Vandermonde sum of outer products
-  `∑_{i + j = n} prodMul e_{h,i} e_{h,j}` for `n < p ^ h`
-  (`TauCeti.AnalyticStage.comul_amiceTerm_of_lt`);
+* stage comultiplication in
+  {module}`TauCeti.NumberTheory.Padics.Distribution.Amice.Comultiplication` expands Amice's
+  polynomial $`e_{h,n}` into the Vandermonde sum of outer products
+  $`\sum_{i + j = n} \operatorname{prodMul}(e_{h,i}, e_{h,j})` for $`n < p^h`
+  ({name}`TauCeti.AnalyticStage.comul_amiceTerm_of_lt`);
 * right convolution acts on locally analytic Mahler terms via the Vandermonde formula with the
-  moments of `ν` (`TauCeti.LocallyAnalyticDistribution.convolveFunRight_mahlerTerm`), proving
-  `amiceTransform (μ * ν) = amiceTransform μ * amiceTransform ν` over any such field `K`,
-  including in positive characteristic, and bundling `amiceTransform` into the injective
-  `K`-algebra homomorphism `amiceTransformAlgHom` (whence `LocallyAnalyticDistribution p K` is an
-  integral domain);
-* composing `amiceTransformAlgHom` with `ofMulMeasure` recovers Mathlib's measure-algebra Amice
-  transform `AbstractMeasure.amiceTransformₐ`;
-* when `K` is a normed `ℚ_p`-algebra, `amiceTransformEquiv` upgrades to the `K`-algebra
-  isomorphism `amiceTransformAlgEquiv` onto `PowerSeries.OnOpenDisc.subring K 1`, identifying
-  locally analytic distributions under convolution with formal power series converging on the open
-  unit disc under multiplication.
+  moments of $`\nu` ({forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRight_mahlerTerm`),
+  proving
+  $`\operatorname{amiceTransform}(\mu \cdot \nu) = \operatorname{amiceTransform}(\mu) \cdot \operatorname{amiceTransform}(\nu)`
+  over any such field $`K`, including in positive characteristic, and bundling
+  {name (full := TauCeti.LocallyAnalyticDistribution.amiceTransform)}`amiceTransform` into the
+  injective $`K`-algebra homomorphism
+  {forward (full := TauCeti.LocallyAnalyticDistribution.amiceTransformAlgHom)}`amiceTransformAlgHom`
+  (whence {name (full := TauCeti.LocallyAnalyticDistribution)}`LocallyAnalyticDistribution` $`p`
+  $`K` is an integral domain);
+* composing
+  {forward (full := TauCeti.LocallyAnalyticDistribution.amiceTransformAlgHom)}`amiceTransformAlgHom`
+  with {name (full := TauCeti.LocallyAnalyticDistribution.ofMulMeasure)}`ofMulMeasure` recovers
+  Mathlib's measure-algebra Amice transform {name}`AbstractMeasure.amiceTransformₐ`;
+* when $`K` is a normed $`\mathbb{Q}_p`-algebra,
+  {name (full := TauCeti.LocallyAnalyticDistribution.amiceTransformEquiv)}`amiceTransformEquiv`
+  upgrades to the $`K`-algebra isomorphism
+  {forward (full := TauCeti.LocallyAnalyticDistribution.amiceTransformAlgEquiv)}`amiceTransformAlgEquiv`
+  onto {name}`PowerSeries.OnOpenDisc.subring` of $`K` with radius $`1`, identifying locally analytic
+  distributions under convolution with formal power series converging on the open unit disc under
+  multiplication.
 
 ## Main definitions
 
-* `TauCeti.LocallyAnalyticDistribution.amiceTransformAlgHom`: the Amice transform as an injective
-  `K`-algebra homomorphism `LocallyAnalyticDistribution p K →ₐ[K] PowerSeries K`.
-* `TauCeti.LocallyAnalyticDistribution.amiceTransformAlgEquiv`: for `[NormedAlgebra ℚ_[p] K]`, the
-  Amice transform as a `K`-algebra isomorphism onto `PowerSeries.OnOpenDisc.subring K 1`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.amiceTransformAlgHom`: the Amice transform as an
+  injective $`K`-algebra homomorphism ({name}`AlgHom`) from
+  {name}`TauCeti.LocallyAnalyticDistribution` to {name}`PowerSeries` over $`K`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.amiceTransformAlgEquiv`: for
+  a {name}`NormedAlgebra` structure of $`\mathbb{Q}_p` on $`K`, the Amice transform as a
+  $`K`-algebra isomorphism onto
+  {name}`PowerSeries.OnOpenDisc.subring` of $`K` with radius $`1`.
 
 ## Main results
 
-* `TauCeti.LocallyAnalyticDistribution.convolveFunRight_mahlerTerm`: Vandermonde action of
-  `convolveFunRight` on locally analytic Mahler terms.
-* `TauCeti.LocallyAnalyticDistribution.amiceTransform_dirac`: the Amice transform of `dirac x` is
-  `PowerSeries.binomialSeries K x`.
-* `TauCeti.LocallyAnalyticDistribution.amiceTransform_mul`: the Amice transform sends distribution
-  convolution to power series multiplication.
-* `TauCeti.LocallyAnalyticDistribution.amiceTransformAlgHom_comp_ofMulMeasure`: compatibility with
-  `AbstractMeasure.amiceTransformₐ`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.convolveFunRight_mahlerTerm`: Vandermonde action of
+  {name (full := TauCeti.LocallyAnalyticDistribution.convolveFunRight)}`convolveFunRight` on locally
+  analytic Mahler terms.
+* {forward}`TauCeti.LocallyAnalyticDistribution.amiceTransform_dirac`: the Amice transform of
+  $`\operatorname{dirac}(x)` is {name}`PowerSeries.binomialSeries` $`K` $`x`.
+* {forward}`TauCeti.LocallyAnalyticDistribution.amiceTransform_mul`: the Amice transform sends
+  distribution convolution to power series multiplication.
+* {forward}`TauCeti.LocallyAnalyticDistribution.amiceTransformAlgHom_comp_ofMulMeasure`:
+  compatibility with {name}`AbstractMeasure.amiceTransformₐ`.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964), 117–180.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §II.2.
-* P. Schneider and J. Teitelbaum, *p-adic Fourier theory*, Documenta Math. 6 (2001), 447–481.
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964), 117–180.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §II.2.
+* P. Schneider and J. Teitelbaum, _p-adic Fourier theory_, Documenta Math. 6 (2001), 447–481.
 -/
 
 public section
@@ -80,7 +97,7 @@ variable {K : Type*} [NontriviallyNormedField K] [Algebra ℤ_[p] K]
   [IsBoundedSMul ℤ_[p] K] [IsUltrametricDist K] [CompleteSpace K]
 
 /-- Right convolution acts on locally analytic Mahler terms via the Vandermonde formula with the
-moments of `ν`. -/
+moments of {lean}`ν`. -/
 theorem convolveFunRight_mahlerTerm (ν : LocallyAnalyticDistribution p K) (n : ℕ) :
     convolveFunRight ν (mahlerTerm p K 1 n) =
       ∑ ij ∈ Finset.antidiagonal n, (amiceTransform ν).coeff ij.2 • mahlerTerm p K 1 ij.1 := by
@@ -99,21 +116,22 @@ theorem convolveFunRight_mahlerTerm (ν : LocallyAnalyticDistribution p K) (n : 
   obtain ⟨hi, -⟩ := Finset.Nat.div_eq_zero_of_mem_antidiagonal hlt hij
   simp [hi, ← mahlerTerm_smul]
 
-/-- The Amice transform of the point mass `dirac x` is the binomial series `(1 + X) ^ x`. -/
+/-- The Amice transform of the point mass $`\operatorname{dirac}(x)` is the binomial series
+$`(1 + X)^x`. -/
 @[simp]
 theorem amiceTransform_dirac (x : ℤ_[p]) :
     amiceTransform (dirac (p := p) (K := K) x) = PowerSeries.binomialSeries K x := by
   rw [← ofMeasure_dirac, amiceTransform_ofMeasure, AbstractMeasure.amiceTransform_dirac]
 
-/-- The Amice transform of the convolution unit `1 = dirac 0` is `1`. -/
+/-- The Amice transform of the convolution unit $`1 = \operatorname{dirac}(0)` is $`1`. -/
 @[simp]
 theorem amiceTransform_one :
     amiceTransform (1 : LocallyAnalyticDistribution p K) = 1 := by
   rw [one_def, amiceTransform_dirac, PowerSeries.binomialSeries_zero]
 
-/-- **The Amice transform sends distribution convolution to power series multiplication.** Holds
-over every complete ultrametric field `K` with contractive `ℤ_p`-action, including in positive
-characteristic. -/
+/-- *The Amice transform sends distribution convolution to power series multiplication.* Holds over
+every complete ultrametric field {lean}`K` with contractive $`\mathbb{Z}_p`-action, including in
+positive characteristic. -/
 @[simp]
 theorem amiceTransform_mul (μ ν : LocallyAnalyticDistribution p K) :
     amiceTransform (μ * ν) = amiceTransform μ * amiceTransform ν := by
@@ -123,17 +141,17 @@ theorem amiceTransform_mul (μ ν : LocallyAnalyticDistribution p K) :
   refine Finset.sum_congr rfl fun ij _ ↦ ?_
   simp [mul_comm]
 
-/-- **The Amice transform as a `K`-algebra homomorphism** from locally analytic distributions under
-additive convolution to formal power series. -/
+/-- *The Amice transform as a {lean}`K`-algebra homomorphism* from locally analytic distributions
+under additive convolution to formal power series. -/
 noncomputable def amiceTransformAlgHom :
     LocallyAnalyticDistribution p K →ₐ[K] PowerSeries K :=
   AlgHom.ofLinearMap amiceTransform amiceTransform_one amiceTransform_mul
 
-/-- The underlying function of `amiceTransformAlgHom` is `amiceTransform`. -/
+/-- The underlying function of {name}`amiceTransformAlgHom` is {name}`amiceTransform`. -/
 theorem coe_amiceTransformAlgHom :
     ⇑(amiceTransformAlgHom (p := p) (K := K)) = amiceTransform := (rfl)
 
-/-- Forgetting multiplication on `amiceTransformAlgHom` recovers `amiceTransform`. -/
+/-- Forgetting multiplication on {name}`amiceTransformAlgHom` recovers {name}`amiceTransform`. -/
 @[simp]
 theorem amiceTransformAlgHom_toLinearMap :
     (amiceTransformAlgHom (p := p) (K := K)).toLinearMap = amiceTransform := (rfl)
@@ -144,14 +162,16 @@ theorem amiceTransform_pow (μ : LocallyAnalyticDistribution p K) (n : ℕ) :
     amiceTransform (μ ^ n) = amiceTransform μ ^ n :=
   map_pow (amiceTransformAlgHom (p := p) (K := K)) μ n
 
-/-- The Amice transform sends scalar distributions `algebraMap K _ a` to constant series `C a`. -/
+/-- The Amice transform sends scalar distributions
+{lean}`algebraMap K (LocallyAnalyticDistribution p K) a` to constant series
+{lean}`PowerSeries.C a`. -/
 @[simp]
 theorem amiceTransform_algebraMap (a : K) :
     amiceTransform (algebraMap K (LocallyAnalyticDistribution p K) a) = PowerSeries.C a := by
   rw [Algebra.algebraMap_eq_smul_one, map_smul, amiceTransform_one,
     ← Algebra.algebraMap_eq_smul_one, PowerSeries.algebraMap_eq]
 
-/-- `amiceTransformAlgHom` is injective. -/
+/-- {name}`amiceTransformAlgHom` is injective. -/
 theorem amiceTransformAlgHom_injective :
     Function.Injective (amiceTransformAlgHom (p := p) (K := K)) :=
   amiceTransform_injective
@@ -159,8 +179,8 @@ theorem amiceTransformAlgHom_injective :
 instance : IsDomain (LocallyAnalyticDistribution p K) :=
   amiceTransformAlgHom_injective.isDomain (amiceTransformAlgHom (p := p) (K := K))
 
-/-- On a multiplicative `ℤ_p`-measure embedded via `ofMulMeasure`, the distribution Amice transform
-agrees with Mathlib's `AbstractMeasure.amiceTransformₐ`. -/
+/-- On a multiplicative $`\mathbb{Z}_p`-measure embedded via {name}`ofMulMeasure`, the distribution
+Amice transform agrees with Mathlib's {name}`AbstractMeasure.amiceTransformₐ`. -/
 @[simp]
 theorem amiceTransform_ofMulMeasure (μ : D(Multiplicative ℤ_[p], K)) :
     amiceTransform (ofMulMeasure (p := p) (K := K) μ) = AbstractMeasure.amiceTransformₐ μ := by
@@ -169,7 +189,8 @@ theorem amiceTransform_ofMulMeasure (μ : D(Multiplicative ℤ_[p], K)) :
     AbstractMeasure.coeff_amiceTransformₐ, AbstractMeasure.arrowCongrLeft_apply]
   exact congrArg μ (ContinuousMap.ext fun x ↦ by simp [AbstractMeasure.mulMahler_apply])
 
-/-- Composing `amiceTransformAlgHom` with `ofMulMeasure` recovers `AbstractMeasure.amiceTransformₐ`.
+/-- Composing {name}`amiceTransformAlgHom` with {name}`ofMulMeasure` recovers
+{name}`AbstractMeasure.amiceTransformₐ`.
 -/
 @[simp]
 theorem amiceTransformAlgHom_comp_ofMulMeasure :
@@ -181,7 +202,7 @@ section NormedAlgebra
 
 variable [NormedAlgebra ℚ_[p] K]
 
-/-- The inverse Amice transform sends `1` on the open unit disc to the unit distribution `1`. -/
+/-- The inverse Amice transform sends $`1` on the open unit disc to the unit distribution $`1`. -/
 @[simp]
 theorem ofOnOpenDisc_one :
     ofOnOpenDisc p (PowerSeries.onOpenDisc_one (R := K) (R₀ := 1)) = 1 :=
@@ -204,27 +225,28 @@ theorem ofOnOpenDisc_pow {F : PowerSeries K} (hF : F.OnOpenDisc 1) (n : ℕ) :
   amiceTransform_injective <| by
     rw [amiceTransform_ofOnOpenDisc, amiceTransform_pow, amiceTransform_ofOnOpenDisc]
 
-/-- **Amice's algebra isomorphism for locally analytic distributions.** When `K` is a complete
-ultrametric normed `ℚ_p`-algebra, the Amice transform is a `K`-algebra isomorphism from
-`LocallyAnalyticDistribution p K` under additive convolution onto the subring
-`PowerSeries.OnOpenDisc.subring K 1` of formal power series converging on the open unit disc. -/
+/-- *Amice's algebra isomorphism for locally analytic distributions.* When {lean}`K` is a complete
+ultrametric normed $`\mathbb{Q}_p`-algebra, the Amice transform is a {lean}`K`-algebra isomorphism
+from {lean}`LocallyAnalyticDistribution p K` under additive convolution onto the subring
+{lean}`PowerSeries.OnOpenDisc.subring K 1` of formal power series converging on the open unit disc.
+-/
 noncomputable def amiceTransformAlgEquiv :
     LocallyAnalyticDistribution p K ≃ₐ[K] PowerSeries.OnOpenDisc.subring K 1 :=
   AlgEquiv.ofLinearEquiv amiceTransformEquiv
     fun _ _ ↦ Subtype.ext <| by simp
 
-/-- The underlying power series of `amiceTransformAlgEquiv μ` is `amiceTransform μ`. -/
+/-- The underlying power series of {lean}`amiceTransformAlgEquiv μ` is {lean}`amiceTransform μ`. -/
 @[simp]
 theorem coe_amiceTransformAlgEquiv (μ : LocallyAnalyticDistribution p K) :
     (amiceTransformAlgEquiv μ : PowerSeries K) = amiceTransform μ :=
   coe_amiceTransformEquiv μ
 
-/-- Forgetting multiplication recovers `amiceTransformEquiv`. -/
+/-- Forgetting multiplication recovers {name}`amiceTransformEquiv`. -/
 @[simp]
 theorem amiceTransformAlgEquiv_toLinearEquiv :
     (amiceTransformAlgEquiv (p := p) (K := K)).toLinearEquiv = amiceTransformEquiv := (rfl)
 
-/-- The inverse of `amiceTransformAlgEquiv` is `ofOnOpenDisc`. -/
+/-- The inverse of {name}`amiceTransformAlgEquiv` is {name}`ofOnOpenDisc`. -/
 @[simp]
 theorem amiceTransformAlgEquiv_symm_apply (F : PowerSeries.OnOpenDisc.subring K 1) :
     amiceTransformAlgEquiv.symm F =

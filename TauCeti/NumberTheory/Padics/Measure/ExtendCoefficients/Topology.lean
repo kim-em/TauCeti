@@ -7,13 +7,16 @@ module
 
 public import TauCeti.NumberTheory.Padics.Measure.ExtendCoefficients.Basic
 public import TauCeti.NumberTheory.Padics.Measure.Topology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly closed ranges of coefficient extensions
 
-`AbstractMeasure.isClosed_range_extendCoefficients_weak` proves that extension along a bounded
-coefficient embedding with closed image has weakly closed range. The range is the intersection
-of the closed conditions obtained by evaluating on transported tests.
+{forward}`AbstractMeasure.isClosed_range_extendCoefficients_weak` proves that extension along a
+bounded coefficient embedding with closed image has weakly closed range. The range is the
+intersection of the closed conditions obtained by evaluating on transported tests.
 -/
 
 public section

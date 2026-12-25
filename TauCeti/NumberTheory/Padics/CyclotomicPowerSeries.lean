@@ -9,70 +9,85 @@ public import Mathlib.RingTheory.PowerSeries.Expand
 public import TauCeti.NumberTheory.Padics.BinomialSeries
 import TauCeti.RingTheory.PowerSeries.Binomial.Basic
 import TauCeti.RingTheory.PowerSeries.OneAddXPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cyclotomic operators `φ` and `γ_a` on `𝒪⟦π⟧`
+# The cyclotomic operators $`\varphi` and $`\gamma_a` on $`\mathcal{O}[\![\pi]\!]`
 
-Let `𝒪` be a `ℤ_p`-algebra, for instance the Witt vectors `W(k)` of a perfect field `k` of
-characteristic `p`, an algebra over `ℤ_p = W(𝔽_p)`. The power series ring `𝒪⟦π⟧` is the ring
-`A⁺` of `p`-adic Hodge theory and of the theory of `(φ, Γ)`-modules, the coordinate `π` standing
-for `[ε] - 1`. It carries two families of operators, both defined by substitution into the
-binomial series `(1 + π) ^ a = ∑ₙ (a choose n) πⁿ`, whose coefficients are integral since `ℤ_p`
-is a binomial ring:
+Let $`\mathcal{O}` be a $`\mathbb{Z}_p`-algebra, for instance the Witt vectors $`W(k)` of a perfect
+field $`k` of characteristic $`p`, an algebra over $`\mathbb{Z}_p = W(\mathbb{F}_p)`. The power
+series ring $`\mathcal{O}[\![\pi]\!]` is the ring $`A^+` of $`p`-adic Hodge theory and of the theory
+of $`(\varphi, \Gamma)`-modules, the coordinate $`\pi` standing for $`[\varepsilon] - 1`. It carries
+two families of operators, both defined by substitution into the binomial series
+$`(1 + \pi)^a = \sum_n \binom{a}{n} \pi^n`, whose coefficients are integral since $`\mathbb{Z}_p` is
+a binomial ring:
 
-* for `a ∈ ℤ_p`, the `𝒪`-algebra endomorphism `γ_a : f(π) ↦ f((1 + π) ^ a - 1)`
-  (`TauCeti.cyclotomicSubst`). The composition law `γ_a ∘ γ_b = γ_(a b)` makes `a ↦ γ_a` a
-  monoid homomorphism from the multiplicative monoid of `ℤ_p`, so the units `ℤ_pˣ`, the image of
-  the cyclotomic character, act by `𝒪`-algebra automorphisms (`TauCeti.cyclotomicGamma`). When
-  `a` is not a unit of `𝒪`, for instance `a = p` with `𝒪 = W(k)`, `γ_a` is not surjective.
-* for an `ℤ_p`-algebra endomorphism `σ` of `𝒪`, such as the Witt vector Frobenius, the Frobenius
-  `φ_σ(f)(π) = f^σ((1 + π) ^ p - 1)`, where `f^σ` applies `σ` to the coefficients
-  (`TauCeti.cyclotomicFrobenius p σ`). It is the composite `γ_p ∘ (f ↦ f^σ)`, so it commutes
-  with every `γ_a`. When `σ` lifts the `p`-th power map of a ring `k` of characteristic `p`,
-  `φ_σ` reduces to the `p`-th power map of `k⟦π⟧`.
+* for $`a \in \mathbb{Z}_p`, the $`\mathcal{O}`-algebra endomorphism
+  $`\gamma_a : f(\pi) \mapsto f((1 + \pi)^a - 1)` ({forward}`TauCeti.cyclotomicSubst`). The
+  composition law $`\gamma_a \circ \gamma_b = \gamma_{a b}` makes $`a \mapsto \gamma_a` a monoid
+  homomorphism from the multiplicative monoid of $`\mathbb{Z}_p`, so the units $`\mathbb{Z}_p^x`,
+  the image of the cyclotomic character, act by $`\mathcal{O}`-algebra automorphisms
+  ({forward}`TauCeti.cyclotomicGamma`). When $`a` is not a unit of $`\mathcal{O}`, for instance
+  $`a = p` with $`\mathcal{O} = W(k)`, $`\gamma_a` is not surjective.
+* for an $`\mathbb{Z}_p`-algebra endomorphism $`\sigma` of $`\mathcal{O}`, such as the Witt vector
+  Frobenius, the Frobenius $`\varphi_{\sigma}(f)(\pi) = f^{\sigma}((1 + \pi)^p - 1)`, where
+  $`f^{\sigma}` applies $`\sigma` to the coefficients ({forward}`TauCeti.cyclotomicFrobenius`
+  applied to $`p` and $`\sigma`). It is the composite $`\gamma_p \circ (f \mapsto f^{\sigma})`, so
+  it commutes with every $`\gamma_a`. When $`\sigma` lifts the $`p`-th power map of a ring $`k` of
+  characteristic $`p`, $`\varphi_{\sigma}` reduces to the $`p`-th power map of $`k[\![\pi]\!]`.
 
-The element `φ(π) = (1 + π) ^ p - 1` factors as `π q` with `q = ∑_{i < p} (1 + π) ^ i`, whose
-constant coefficient is `p`; in particular `π` is not in the image of `φ` when `p` is not a unit
-of `𝒪`.
+The element $`\varphi(\pi) = (1 + \pi)^p - 1` factors as $`\pi q` with
+$`q = \sum_{i < p} (1 + \pi)^i`, whose constant coefficient is $`p`; in particular $`\pi` is not in
+the image of $`\varphi` when $`p` is not a unit of $`\mathcal{O}`.
 
 ## Main definitions
 
-* `TauCeti.cyclotomicSubst 𝒪`: the monoid homomorphism `a ↦ γ_a` from `ℤ_p` to the
-  `𝒪`-algebra endomorphisms of `𝒪⟦X⟧`.
-* `TauCeti.cyclotomicGamma 𝒪`: its restriction `ℤ_pˣ →* (𝒪⟦X⟧ ≃ₐ[𝒪] 𝒪⟦X⟧)`.
-* `TauCeti.cyclotomicFrobenius p σ`: the `σ`-semilinear Frobenius `f ↦ f^σ((1 + X) ^ p - 1)`.
+* {forward}`TauCeti.cyclotomicSubst` applied to 𝒪: the monoid homomorphism $`a \mapsto \gamma_a`
+  from $`\mathbb{Z}_p` to the $`\mathcal{O}`-algebra endomorphisms of $`\mathcal{O}[\![X]\!]`.
+* {forward}`TauCeti.cyclotomicGamma` applied to 𝒪: its restriction to the units, a monoid
+  homomorphism from $`\mathbb{Z}_p^\times` to the $`\mathcal{O}`-algebra automorphisms of
+  $`\mathcal{O}[\![X]\!]`.
+* {forward}`TauCeti.cyclotomicFrobenius` applied to $`p` and $`\sigma`: the $`\sigma`-semilinear
+  Frobenius $`f \mapsto f^{\sigma}((1 + X)^p - 1)`.
 
 ## Main results
 
-* `TauCeti.cyclotomicSubst_X`, `TauCeti.cyclotomicSubst_binomialSeries`: `γ_a(X) = (1 + X) ^ a - 1`
-  and `γ_a((1 + X) ^ b) = (1 + X) ^ (a b)`.
-* `TauCeti.exists_cyclotomicSubst_X_eq`: for a unit `a`, `γ_a(X) = a X (1 + h_a)` with
-  `h_a ∈ X ℤ_p⟦X⟧`.
-* `TauCeti.one_add_X_mul_cyclotomicSubst_neg_one_X`: `γ_(-1)(X) = -X / (1 + X)`.
-* `TauCeti.coeff_one_cyclotomicSubst`: the linear coefficient of `γ_a(f)` is `a` times that of
-  `f`.
-* `TauCeti.X_notMem_range_cyclotomicSubst`: if `a` is not a unit of `𝒪`, then `X` is not in the
-  image of `γ_a`.
-* `TauCeti.cyclotomicSubst_injective`: `γ_a` is injective when `(1 + X) ^ a - 1 ≠ 0` and `𝒪` has
-  no zero divisors.
-* `TauCeti.continuous_cyclotomicSubst`: `(a, f) ↦ γ_a(f)` is jointly continuous.
-* `TauCeti.map_cyclotomicSubst`: `γ_a` commutes with `ℤ_p`-algebra maps on coefficients.
-* `TauCeti.cyclotomicFrobenius_X`, `TauCeti.cyclotomicFrobenius_C`,
-  `TauCeti.cyclotomicFrobenius_X_eq_X_mul`: the values of `φ` on `X` and on constants, and the
-  factorization `φ(X) = X q`.
-* `TauCeti.constantCoeff_cyclotomicFrobenius`: `φ` applies `σ` to constant coefficients.
-* `TauCeti.cyclotomicFrobenius_cyclotomicSubst`: `φ ∘ γ_a = γ_a ∘ φ`.
-* `TauCeti.cyclotomicFrobenius_injective`: `φ` is injective when `σ` is and `𝒪` has no zero
-  divisors.
-* `TauCeti.map_cyclotomicFrobenius`: `φ` reduces to the `p`-th power map modulo `p`.
-* `TauCeti.X_notMem_range_cyclotomicFrobenius`: `X` is not in the image of `φ` when `p` is not a
-  unit of `𝒪`.
+* {forward}`TauCeti.cyclotomicSubst_X`, {forward}`TauCeti.cyclotomicSubst_binomialSeries`:
+  $`\gamma_a(X) = (1 + X)^a - 1` and $`\gamma_a((1 + X)^b) = (1 + X)^{a b}`.
+* {forward}`TauCeti.exists_cyclotomicSubst_X_eq`: for a unit $`a`, $`\gamma_a(X) = a X (1 + h_a)`
+  with $`h_a \in X \mathbb{Z}_p[\![X]\!]`.
+* {forward}`TauCeti.one_add_X_mul_cyclotomicSubst_neg_one_X`: $`\gamma_{-1}(X) = -X / (1 + X)`.
+* {forward}`TauCeti.coeff_one_cyclotomicSubst`: the linear coefficient of $`\gamma_a(f)` is $`a`
+  times that of $`f`.
+* {forward}`TauCeti.X_notMem_range_cyclotomicSubst`: if $`a` is not a unit of $`\mathcal{O}`, then
+  $`X` is not in the image of $`\gamma_a`.
+* {forward}`TauCeti.cyclotomicSubst_injective`: $`\gamma_a` is injective when $`(1 + X)^a - 1 \ne 0`
+  and $`\mathcal{O}` has no zero divisors.
+* {forward}`TauCeti.continuous_cyclotomicSubst`: $`(a, f) \mapsto \gamma_a(f)` is jointly
+  continuous.
+* {forward}`TauCeti.map_cyclotomicSubst`: $`\gamma_a` commutes with $`\mathbb{Z}_p`-algebra maps on
+  coefficients.
+* {forward}`TauCeti.cyclotomicFrobenius_X`, {forward}`TauCeti.cyclotomicFrobenius_C`,
+  {forward}`TauCeti.cyclotomicFrobenius_X_eq_X_mul`: the values of $`\varphi` on $`X` and on
+  constants, and the factorization $`\varphi(X) = X q`.
+* {forward}`TauCeti.constantCoeff_cyclotomicFrobenius`: $`\varphi` applies $`\sigma` to constant
+  coefficients.
+* {forward}`TauCeti.cyclotomicFrobenius_cyclotomicSubst`:
+  $`\varphi \circ \gamma_a = \gamma_a \circ \varphi`.
+* {forward}`TauCeti.cyclotomicFrobenius_injective`: $`\varphi` is injective when $`\sigma` is and
+  $`\mathcal{O}` has no zero divisors.
+* {forward}`TauCeti.map_cyclotomicFrobenius`: $`\varphi` reduces to the $`p`-th power map modulo
+  $`p`.
+* {forward}`TauCeti.X_notMem_range_cyclotomicFrobenius`: $`X` is not in the image of $`\varphi` when
+  $`p` is not a unit of $`\mathcal{O}`.
 
 ## References
 
-* J.-M. Fontaine and Y. Ouyang, *Theory of p-adic Galois representations*, §4.3 (the operators
-  `φ` and `γ` on `A⁺`, (4.10)).
-* L. Berger, *Équations différentielles p-adiques et (φ, N)-modules filtrés*, Astérisque 319
+* J.-M. Fontaine and Y. Ouyang, _Theory of p-adic Galois representations_, §4.3 (the operators
+  $`\varphi` and $`\gamma` on $`A^+`, (4.10)).
+* L. Berger, _Équations différentielles p-adiques et (φ, N)-modules filtrés_, Astérisque 319
   (2008), §I.2.
 -/
 
@@ -85,9 +100,10 @@ namespace TauCeti
 
 variable {p : ℕ} [Fact p.Prime] (O : Type*) [CommRing O] [Algebra ℤ_[p] O]
 
-/-- The cyclotomic substitutions `γ_a : f(X) ↦ f((1 + X) ^ a - 1)` on `O⟦X⟧`, for `a ∈ ℤ_p`, as a
-monoid homomorphism from the multiplicative monoid of `ℤ_p` to the `O`-algebra endomorphisms of
-`O⟦X⟧`: `γ_1` is the identity and `γ_(a b) = γ_a ∘ γ_b`. -/
+/-- The cyclotomic substitutions $`\gamma_a : f(X) \mapsto f((1 + X)^a - 1)` on {lean}`O⟦X⟧`, for
+$`a \in \mathbb{Z}_p`, as a monoid homomorphism from the multiplicative monoid of $`\mathbb{Z}_p` to
+the {lean}`O`-algebra endomorphisms of {lean}`O⟦X⟧`: $`\gamma_1` is the identity and
+$`\gamma_{a b} = \gamma_a \circ \gamma_b`. -/
 noncomputable def cyclotomicSubst : ℤ_[p] →* (O⟦X⟧ →ₐ[O] O⟦X⟧) where
   toFun a := substAlgHom (hasSubst_binomialSeries_sub_one a)
   map_one' := AlgHom.ext fun f ↦ by
@@ -112,12 +128,12 @@ theorem cyclotomicSubst_X (a : ℤ_[p]) : cyclotomicSubst O a X = binomialSeries
 theorem cyclotomicSubst_C (a : ℤ_[p]) (c : O) : cyclotomicSubst O a (C c) = C c :=
   (cyclotomicSubst O a).commutes c
 
-/-- The cyclotomic substitutions commute: `γ_a ∘ γ_b = γ_b ∘ γ_a`. -/
+/-- The cyclotomic substitutions commute: $`\gamma_a \circ \gamma_b = \gamma_b \circ \gamma_a`. -/
 theorem cyclotomicSubst_comm (a b : ℤ_[p]) (f : O⟦X⟧) :
     cyclotomicSubst O a (cyclotomicSubst O b f) = cyclotomicSubst O b (cyclotomicSubst O a f) := by
   rw [← AlgHom.mul_apply, ← map_mul, mul_comm a b, map_mul, AlgHom.mul_apply]
 
-/-- `γ_a` sends the binomial series `(1 + X) ^ b` to `(1 + X) ^ (a b)`. -/
+/-- $`\gamma_a` sends the binomial series $`(1 + X)^b` to $`(1 + X)^{a b}`. -/
 @[simp]
 theorem cyclotomicSubst_binomialSeries (a b : ℤ_[p]) :
     cyclotomicSubst O a (binomialSeries O b) = binomialSeries O (a * b) := by
@@ -127,24 +143,25 @@ theorem cyclotomicSubst_one_add_X (a : ℤ_[p]) :
     cyclotomicSubst O a (1 + X) = binomialSeries O a := by
   simp
 
-/-- For a natural number `n`, `γ_n` is the substitution `X ↦ (1 + X) ^ n - 1`. -/
+/-- For a natural number {lean}`n`, $`\gamma_n` is the substitution $`X \mapsto (1 + X)^n - 1`. -/
 theorem cyclotomicSubst_natCast_apply (n : ℕ) (f : O⟦X⟧) :
     cyclotomicSubst O (n : ℤ_[p]) f = f.subst ((1 + X) ^ n - 1 : O⟦X⟧) := by
   rw [cyclotomicSubst_apply, binomialSeries_nat]
 
-/-- The linear coefficient of `γ_a(X)` is `a`. -/
+/-- The linear coefficient of $`\gamma_a(X)` is {lean}`a`. -/
 theorem coeff_one_cyclotomicSubst_X (a : ℤ_[p]) :
     coeff 1 (cyclotomicSubst O a X) = algebraMap ℤ_[p] O a := by
   simp [Algebra.smul_def]
 
-/-- The linear coefficient of `γ_a(f)` is `a` times that of `f`. -/
+/-- The linear coefficient of $`\gamma_a(f)` is {lean}`a` times that of {lean}`f`. -/
 theorem coeff_one_cyclotomicSubst (a : ℤ_[p]) (f : O⟦X⟧) :
     coeff 1 (cyclotomicSubst O a f) = algebraMap ℤ_[p] O a * coeff 1 f := by
   rw [cyclotomicSubst_apply, coeff_one_subst (by simp)]
   simp [Algebra.smul_def, mul_comm]
 
-/-- **The shape of `γ_a(X)` for a unit `a`.** For `a ∈ ℤ_pˣ`, `γ_a(X) = (1 + X) ^ a - 1` is
-`a X (1 + h_a)` for a series `h_a ∈ X ℤ_p⟦X⟧` with `p`-adic integer coefficients. -/
+/-- *The shape of $`\gamma_a(X)` for a unit {lean}`a`.* For $`a \in \mathbb{Z}_p^x`,
+$`\gamma_a(X) = (1 + X)^a - 1` is $`a X (1 + h_a)` for a series $`h_a \in X \mathbb{Z}_p[\![X]\!]`
+with {lean}`p`-adic integer coefficients. -/
 theorem exists_cyclotomicSubst_X_eq (a : ℤ_[p]ˣ) :
     ∃ h : ℤ_[p]⟦X⟧, constantCoeff h = 0 ∧
       cyclotomicSubst O (a : ℤ_[p]) X =
@@ -158,7 +175,7 @@ theorem exists_cyclotomicSubst_X_eq (a : ℤ_[p]ˣ) :
   · simp [Algebra.smul_def, ← coeff_zero_eq_constantCoeff_apply (map _ _), coeff_map]
   · simp [Algebra.smul_def, ← map_mul, ← mul_assoc]
 
-/-- `γ_(-1)(X) = -X / (1 + X)`, stated without division as `(1 + X) γ_(-1)(X) = -X`. -/
+/-- $`\gamma_{-1}(X) = -X / (1 + X)`, stated without division as $`(1 + X) \gamma_{-1}(X) = -X`. -/
 theorem one_add_X_mul_cyclotomicSubst_neg_one_X :
     (1 + X) * cyclotomicSubst O (-1 : ℤ_[p]) X = -X := by
   have h : (1 + X : O⟦X⟧) * binomialSeries O (-1 : ℤ_[p]) = 1 := by
@@ -167,8 +184,8 @@ theorem one_add_X_mul_cyclotomicSubst_neg_one_X :
   rw [cyclotomicSubst_X, mul_sub, h]
   ring
 
-/-- If `a` is not a unit of `O`, then `γ_a` is not surjective: `X` is not in its image, since the
-linear coefficient of `γ_a(f)` is `a` times that of `f`. -/
+/-- If {lean}`a` is not a unit of {lean}`O`, then $`\gamma_a` is not surjective: {name}`X` is not in
+its image, since the linear coefficient of $`\gamma_a(f)` is {lean}`a` times that of $`f`. -/
 theorem X_notMem_range_cyclotomicSubst {a : ℤ_[p]} (ha : ¬IsUnit (algebraMap ℤ_[p] O a)) :
     X ∉ Set.range (cyclotomicSubst O a) := by
   rintro ⟨f, hf⟩
@@ -176,14 +193,14 @@ theorem X_notMem_range_cyclotomicSubst {a : ℤ_[p]} (ha : ¬IsUnit (algebraMap 
   rw [coeff_one_cyclotomicSubst, coeff_one_X] at h
   exact ha (.of_mul_eq_one _ h)
 
-/-- `γ_a` is injective when `O` has no zero divisors and `(1 + X) ^ a - 1 ≠ 0`. -/
+/-- $`\gamma_a` is injective when {lean}`O` has no zero divisors and $`(1 + X)^a - 1 \ne 0`. -/
 theorem cyclotomicSubst_injective [NoZeroDivisors O] {a : ℤ_[p]}
     (ha : binomialSeries O a - 1 ≠ 0) : Function.Injective (cyclotomicSubst O a) :=
   substAlgHom_injective (hasSubst_binomialSeries_sub_one a) ha
 
 variable (O) in
-/-- The cyclotomic action of the units `ℤ_pˣ` on `O⟦X⟧` by the `O`-algebra automorphisms
-`γ_a : f(X) ↦ f((1 + X) ^ a - 1)`. -/
+/-- The cyclotomic action of the units $`\mathbb{Z}_p^x` on {lean}`O⟦X⟧` by the {lean}`O`-algebra
+automorphisms $`\gamma_a : f(X) \mapsto f((1 + X)^a - 1)`. -/
 noncomputable def cyclotomicGamma : ℤ_[p]ˣ →* (O⟦X⟧ ≃ₐ[O] O⟦X⟧) :=
   (AlgEquiv.algHomUnitsEquiv O O⟦X⟧).toMonoidHom.comp (Units.map (cyclotomicSubst O))
 
@@ -197,16 +214,16 @@ theorem cyclotomicGamma_symm_apply (a : ℤ_[p]ˣ) (f : O⟦X⟧) :
     (cyclotomicGamma O a).symm f = cyclotomicSubst O (↑a⁻¹ : ℤ_[p]) f := by
   rw [← cyclotomicGamma_apply, map_inv, AlgEquiv.aut_inv]
 
-/-- The cyclotomic substitution `(a, f) ↦ γ_a(f)` is jointly continuous in the exponent
-`a ∈ ℤ_p` and the series `f`, for the coefficientwise topology on `O⟦X⟧`. -/
+/-- The cyclotomic substitution $`(a, f) \mapsto \gamma_a(f)` is jointly continuous in the exponent
+$`a \in \mathbb{Z}_p` and the series $`f`, for the coefficientwise topology on {lean}`O⟦X⟧`. -/
 theorem continuous_cyclotomicSubst [TopologicalSpace O] [IsTopologicalRing O]
     [ContinuousSMul ℤ_[p] O] :
     Continuous fun x : ℤ_[p] × O⟦X⟧ ↦ cyclotomicSubst O x.1 x.2 := by
   simp only [cyclotomicSubst_apply]
   exact continuous_snd.powerSeries_subst_binomialSeries_sub_one continuous_fst
 
-/-- The cyclotomic substitutions commute with applying an `ℤ_p`-algebra map `σ : O → O'` to the
-coefficients: `γ_a(f)^σ = γ_a(f^σ)`. -/
+/-- The cyclotomic substitutions commute with applying an $`\mathbb{Z}_p`-algebra map
+$`\sigma : O \to O'` to the coefficients: $`\gamma_a(f)^{\sigma} = \gamma_a(f^{\sigma})`. -/
 theorem map_cyclotomicSubst {O' : Type*} [CommRing O'] [Algebra ℤ_[p] O'] (σ : O →ₐ[ℤ_[p]] O')
     (a : ℤ_[p]) (f : O⟦X⟧) :
     map (σ : O →+* O') (cyclotomicSubst O a f) = cyclotomicSubst O' a (map (σ : O →+* O') f) := by
@@ -219,9 +236,10 @@ theorem map_cyclotomicSubst {O' : Type*} [CommRing O'] [Algebra ℤ_[p] O'] (σ 
 section Frobenius
 
 variable (p) in
-/-- The cyclotomic Frobenius `φ_σ(f) = f^σ((1 + X) ^ p - 1)` on `O⟦X⟧`, for an `ℤ_p`-algebra
-endomorphism `σ` of `O`: apply `σ` to the coefficients, then substitute `(1 + X) ^ p - 1`. It is
-`σ`-semilinear: `φ_σ(C c) = C (σ c)`. -/
+/-- The cyclotomic Frobenius $`\varphi_{\sigma}(f) = f^{\sigma}((1 + X)^p - 1)` on {lean}`O⟦X⟧`, for
+an $`\mathbb{Z}_p`-algebra endomorphism {lean}`σ` of {lean}`O`: apply {lean}`σ` to the coefficients,
+then substitute $`(1 + X)^p - 1`. It is {lean}`σ`-semilinear:
+$`\varphi_{\sigma}(C(c)) = C(\sigma(c))`. -/
 noncomputable def cyclotomicFrobenius (σ : O →ₐ[ℤ_[p]] O) : O⟦X⟧ →+* O⟦X⟧ :=
   (cyclotomicSubst O (p : ℤ_[p])).toRingHom.comp (map (σ : O →+* O))
 
@@ -243,7 +261,7 @@ theorem cyclotomicFrobenius_X : cyclotomicFrobenius p σ X = (1 + X) ^ p - 1 := 
 theorem cyclotomicFrobenius_C (c : O) : cyclotomicFrobenius p σ (C c) = C (σ c) := by
   simp [cyclotomicFrobenius_eq_cyclotomicSubst]
 
-/-- `φ_σ` applies `σ` to constant coefficients. -/
+/-- $`\varphi_{\sigma}` applies {lean}`σ` to constant coefficients. -/
 @[simp]
 theorem constantCoeff_cyclotomicFrobenius (f : O⟦X⟧) :
     constantCoeff (cyclotomicFrobenius p σ f) = σ (constantCoeff f) := by
@@ -253,19 +271,22 @@ theorem constantCoeff_cyclotomicFrobenius (f : O⟦X⟧) :
   rw [Algebra.algebraMap_self, RingHom.id_apply, ← coeff_zero_eq_constantCoeff_apply, coeff_map,
     coeff_zero_eq_constantCoeff_apply, AlgHom.coe_toRingHom]
 
-/-- `φ(X) = X q` with `q = ∑_{i < p} (1 + X) ^ i`, a series with constant coefficient `p`. -/
+/-- $`\varphi(X) = X q` with $`q = \sum_{i < p} (1 + X)^i`, a series with constant coefficient
+{lean}`p`. -/
 theorem cyclotomicFrobenius_X_eq_X_mul :
     cyclotomicFrobenius p σ X = X * ∑ i ∈ Finset.range p, (1 + X) ^ i := by
   rw [cyclotomicFrobenius_X, ← mul_geom_sum, add_sub_cancel_left]
 
-/-- **The Frobenius commutes with the cyclotomic substitutions**: `φ ∘ γ_a = γ_a ∘ φ`. -/
+/-- *The Frobenius commutes with the cyclotomic substitutions*:
+$`\varphi \circ \gamma_a = \gamma_a \circ \varphi`. -/
 theorem cyclotomicFrobenius_cyclotomicSubst (a : ℤ_[p]) (f : O⟦X⟧) :
     cyclotomicFrobenius p σ (cyclotomicSubst O a f) =
       cyclotomicSubst O a (cyclotomicFrobenius p σ f) := by
   rw [cyclotomicFrobenius_eq_cyclotomicSubst, cyclotomicFrobenius_eq_cyclotomicSubst,
     map_cyclotomicSubst, cyclotomicSubst_comm]
 
-/-- The Frobenius `φ_σ` is injective when `σ` is injective and `O` has no zero divisors. -/
+/-- The Frobenius $`\varphi_{\sigma}` is injective when {lean}`σ` is injective and {lean}`O` has no
+zero divisors. -/
 theorem cyclotomicFrobenius_injective [NoZeroDivisors O] (hσ : Function.Injective σ) :
     Function.Injective (cyclotomicFrobenius p σ) := by
   nontriviality O
@@ -274,9 +295,9 @@ theorem cyclotomicFrobenius_injective [NoZeroDivisors O] (hσ : Function.Injecti
     exact one_add_X_pow_sub_one_ne_zero (Fact.out : p.Prime).ne_zero
   exact (cyclotomicSubst_injective hne).comp (map_injective _ hσ)
 
-/-- **Reduction of the Frobenius.** If `σ` lifts the `p`-th power map along a ring homomorphism
-`π : O → k` to a ring of characteristic `p`, then `φ_σ` reduces to the `p`-th power map:
-`π(φ_σ f) = (π f) ^ p` coefficientwise. -/
+/-- *Reduction of the Frobenius.* If {lean}`σ` lifts the {lean}`p`-th power map along a ring
+homomorphism $`\pi : O \to k` to a ring of characteristic {lean}`p`, then $`\varphi_{\sigma}`
+reduces to the {lean}`p`-th power map: $`\pi(\varphi_{\sigma} f) = (\pi f)^p` coefficientwise. -/
 theorem map_cyclotomicFrobenius {k : Type*} [CommRing k] [CharP k p] (π : O →+* k)
     (hσ : ∀ x, π (σ x) = π x ^ p) (f : O⟦X⟧) :
     map π (cyclotomicFrobenius p σ f) = map π f ^ p := by
@@ -294,8 +315,8 @@ theorem map_cyclotomicFrobenius {k : Type*} [CommRing k] [CharP k p] (π : O →
     exact PowerSeries.map_subst (hasSubst_binomialSeries_sub_one _) _
   rw [hs, hπσ, ← expand_apply p (Fact.out : p.Prime).ne_zero, ← map_expand, map_frobenius_expand]
 
-/-- `X` is not in the image of the Frobenius when `p` is not a unit of `O`: the linear coefficient
-of `φ(f)` is `p σ(f₁)`. -/
+/-- {name}`X` is not in the image of the Frobenius when {lean}`p` is not a unit of {lean}`O`: the
+linear coefficient of $`\varphi(f)` is $`p \sigma(f_1)`. -/
 theorem X_notMem_range_cyclotomicFrobenius (hp : ¬IsUnit (p : O)) :
     X ∉ Set.range (cyclotomicFrobenius p σ) := by
   rintro ⟨f, hf⟩

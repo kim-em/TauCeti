@@ -13,47 +13,58 @@ public import TauCeti.Algebra.QuadraticAlgebra.DualNumber
 public import TauCeti.Algebra.QuadraticAlgebra.Split
 public import TauCeti.NumberTheory.QuadraticOrder.PrimeIdeal
 public import TauCeti.NumberTheory.QuadraticOrder.Reduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index-two comparison of quadratic orders
 
-For `B = QuadraticAlgebra ℤ a b` of discriminant `d = b² + 4a`, the comparison
-`ι = QuadraticAlgebra.algHomOfDiscrZero : QuadraticAlgebra ℤ d 0 → B`, `ω ↦ 2ω - b` (defined
-over any commutative ring in `TauCeti.Algebra.QuadraticAlgebra.ChangeGenerator`), is injective
-with image `{x + yω | y even}` of index two. With `d ≡ 1 (mod 4)`, `a = (d - 1)/4` and `b = 1`,
-this is the inclusion of `ℤ[√d]` into `ℤ[(1 + √d)/2]`.
+For {forward_lean}`B = QuadraticAlgebra ℤ a b` of discriminant $`d = b^2 + 4a`, the comparison
+$`\iota` = {name}`QuadraticAlgebra.algHomOfDiscrZero` : {forward_lean}`QuadraticAlgebra ℤ d 0` →
+$`B`, $`\omega \mapsto 2\omega - b` (defined over any commutative ring in
+{module}`TauCeti.Algebra.QuadraticAlgebra.ChangeGenerator`), is injective with image
+$`\{x + y\omega \mid y \text{ even}\}` of index two. With $`d \equiv 1 (\operatorname{mod}(4))`,
+$`a = (d - 1)/4` and $`b = 1`, this is the inclusion of $`\mathbb{Z}[\sqrt{d}]` into
+$`\mathbb{Z}[(1 + \sqrt{d})/2]`.
 
-Modulo a natural number `m`, `ι` induces a ring map `ℤ[√d]/(m) → B/(m)` which is bijective
-exactly when `m` is odd. At `m = 2` it fails: the quotient `ℤ[√d]/(2)` is the ring of dual
-numbers over `ℤ/2`, while `B/(2)` is the field with four elements when `d ≡ 5 (mod 8)` and
-`ℤ/2 × ℤ/2` when `d ≡ 1 (mod 8)`.
+Modulo a natural number $`m`, $`\iota` induces a ring map $`\mathbb{Z}[\sqrt{d}]/(m) \to B/(m)`
+which is bijective exactly when $`m` is odd. At $`m = 2` it fails: the quotient
+$`\mathbb{Z}[\sqrt{d}]/(2)` is the ring of dual numbers over $`\mathbb{Z}/2`, while $`B/(2)` is the
+field with four elements when $`d \equiv 5 (\operatorname{mod}(8))` and
+$`\mathbb{Z}/2 \times \mathbb{Z}/2` when $`d \equiv 1 (\operatorname{mod}(8))`.
 
 ## Main definitions
 
-* `QuadraticAlgebra.quotientRingHomOfDiscrZero`: the induced ring map
-  `QuadraticAlgebra ℤ d e ⧸ (m) →+* QuadraticAlgebra ℤ a b ⧸ (m)`.
-* `QuadraticAlgebra.quotientRingEquivOfDiscrZero`: for odd `m`, the induced isomorphism.
-* `QuadraticAlgebra.quotientSpanTwoRingEquivDualNumber`: for odd `d` and even `e`,
-  `ℤ[√d]/(2) ≃+* (ℤ/2)[ε]`.
-* `QuadraticAlgebra.quotientSpanTwoRingEquivProd`: for even `a`,
-  `QuadraticAlgebra ℤ a 1 ⧸ (2) ≃+* ℤ/2 × ℤ/2`.
+* {forward}`QuadraticAlgebra.quotientRingHomOfDiscrZero`: the induced ring map from
+  $`\operatorname{QuadraticAlgebra}(\mathbb{Z}, d, e)/(m)` to
+  $`\operatorname{QuadraticAlgebra}(\mathbb{Z}, a, b)/(m)`.
+* {forward}`QuadraticAlgebra.quotientRingEquivOfDiscrZero`: for odd $`m`, the induced isomorphism.
+* {forward}`QuadraticAlgebra.quotientSpanTwoRingEquivDualNumber`: for odd $`d` and even $`e`,
+  $`\mathbb{Z}[\sqrt{d}]/(2) \simeq_{+*} (\mathbb{Z}/2)[\varepsilon]`.
+* {forward}`QuadraticAlgebra.quotientSpanTwoRingEquivProd`: for even $`a`,
+  {forward_lean}`QuadraticAlgebra ℤ a 1 ⧸ Ideal.span {(2 : QuadraticAlgebra ℤ a 1)} ≃+* ZMod 2 × ZMod 2`.
 
 ## Main results
 
-* `QuadraticAlgebra.index_range_algHomOfDiscrZero`: over `ℤ` the image of `ι` has index two.
-* `QuadraticAlgebra.bijective_quotientRingHomOfDiscrZero_iff`: the reduced map modulo `m` is
-  bijective exactly when `m` is odd.
-* `QuadraticAlgebra.not_injective_quotientRingHomOfDiscrZero_two`,
-  `not_surjective_quotientRingHomOfDiscrZero_two`: at `m = 2` it is neither.
-* `QuadraticAlgebra.not_isReduced_quotient_span_two`: for odd `d` and even `e`, `ℤ[√d]/(2)` is
-  not reduced.
-* `QuadraticAlgebra.isField_quotient_span_two_iff_discr_emod_eight`: the shape of
-  `QuadraticAlgebra ℤ a 1 ⧸ (2)` by `d mod 8`.
+* {forward}`QuadraticAlgebra.index_range_algHomOfDiscrZero`: over $`\mathbb{Z}` the image of
+  $`\iota` has index two.
+* {forward}`QuadraticAlgebra.bijective_quotientRingHomOfDiscrZero_iff`: the reduced map modulo $`m`
+  is bijective exactly when $`m` is odd.
+* {forward}`QuadraticAlgebra.not_injective_quotientRingHomOfDiscrZero_two`,
+  {forward (full := QuadraticAlgebra.not_surjective_quotientRingHomOfDiscrZero_two)}`not_surjective_quotientRingHomOfDiscrZero_two`:
+  at $`m = 2` it is neither.
+* {forward}`QuadraticAlgebra.not_isReduced_quotient_span_two`: for odd $`d` and even $`e`,
+  $`\mathbb{Z}[\sqrt{d}]/(2)` is not reduced.
+* {forward}`QuadraticAlgebra.isField_quotient_span_two_iff_discr_emod_eight`: the shape of
+  {forward_lean}`QuadraticAlgebra ℤ a 1 ⧸ Ideal.span {(2 : QuadraticAlgebra ℤ a 1)}` by
+  $`d \bmod 8`.
 
 ## References
 
-* J. S. Milne, *Algebraic Number Theory*, Example 2.41, for the integral basis
-  `1, (1 + √d)/2` of `ℚ(√d)` when `d` is squarefree and `d ≡ 1 (mod 4)`.
+* J. S. Milne, _Algebraic Number Theory_, Example 2.41, for the integral basis
+  $`1, (1 + \sqrt{d})/2` of $`\mathbb{Q}(\sqrt{d})` when $`d` is squarefree and
+  $`d \equiv 1 (\operatorname{mod}(4))`.
 -/
 
 public section
@@ -64,18 +75,19 @@ section Int
 
 variable {a b d e : ℤ}
 
-/-- Over `ℤ` the index-two comparison is injective. -/
+/-- Over $`\mathbb{Z}` the index-two comparison is injective. -/
 theorem algHomOfDiscrZero_injective (hd : d = discr a b) (he : e = 0) :
     Function.Injective (algHomOfDiscrZero a b hd he) :=
   (injective_algHomOfDiscrZero_iff hd he).mpr (IsRegular.of_ne_zero two_ne_zero)
 
-/-- Over `ℤ` the image of the index-two comparison is `{x + yω | y even}`. -/
+/-- Over $`\mathbb{Z}` the image of the index-two comparison is
+$`\{x + y\omega \mid y \text{ even}\}`. -/
 theorem mem_range_algHomOfDiscrZero_iff_even (hd : d = discr a b) (he : e = 0)
     {z : QuadraticAlgebra ℤ a b} :
     z ∈ (algHomOfDiscrZero a b hd he).range ↔ Even z.im := by
   rw [mem_range_algHomOfDiscrZero_iff, even_iff_two_dvd]
 
-/-- **Index two.** Over `ℤ` the image of the index-two comparison is an additive subgroup of
+/-- *Index two.* Over $`\mathbb{Z}` the image of the index-two comparison is an additive subgroup of
 index two. -/
 theorem index_range_algHomOfDiscrZero (hd : d = discr a b) (he : e = 0) :
     (algHomOfDiscrZero a b hd he).range.toSubring.toAddSubgroup.index = 2 := by
@@ -85,8 +97,10 @@ theorem index_range_algHomOfDiscrZero (hd : d = discr a b) (he : e = 0) :
   by_cases h : Even z.im <;> simp [h]
 
 variable (a b) in
-/-- **The index-two comparison modulo `m`.** The ring map
-`QuadraticAlgebra ℤ d e ⧸ (m) → QuadraticAlgebra ℤ a b ⧸ (m)` induced by `algHomOfDiscrZero`. -/
+/-- *The index-two comparison modulo {lean}`m`.* The ring map
+{lean}`QuadraticAlgebra ℤ d e ⧸ Ideal.span {(m : QuadraticAlgebra ℤ d e)} → QuadraticAlgebra ℤ a b ⧸ Ideal.span {(m : QuadraticAlgebra ℤ a b)}`
+induced by {name}`algHomOfDiscrZero`.
+-/
 def quotientRingHomOfDiscrZero (hd : d = discr a b) (he : e = 0) (m : ℕ) :
     QuadraticAlgebra ℤ d e ⧸ Ideal.span {(m : QuadraticAlgebra ℤ d e)} →+*
       QuadraticAlgebra ℤ a b ⧸ Ideal.span {(m : QuadraticAlgebra ℤ a b)} :=
@@ -100,8 +114,8 @@ theorem quotientRingHomOfDiscrZero_mk (hd : d = discr a b) (he : e = 0) (m : ℕ
       Ideal.Quotient.mk _ (algHomOfDiscrZero a b hd he z) :=
   Ideal.quotientMap_mk
 
-/-- Under the identifications `quotientSpanNatCastEquiv` of both quotients with quadratic
-algebras over `ℤ/m`, the reduced comparison is the comparison over `ℤ/m`. -/
+/-- Under the identifications {name}`quotientSpanNatCastEquiv` of both quotients with quadratic
+algebras over $`\mathbb{Z}/m`, the reduced comparison is the comparison over $`\mathbb{Z}/m`. -/
 theorem quotientSpanNatCastEquiv_quotientRingHomOfDiscrZero (hd : d = discr a b) (he : e = 0)
     (m : ℕ) (x : QuadraticAlgebra ℤ d e ⧸ Ideal.span {(m : QuadraticAlgebra ℤ d e)}) :
     quotientSpanNatCastEquiv a b m (quotientRingHomOfDiscrZero a b hd he m x) =
@@ -110,9 +124,9 @@ theorem quotientSpanNatCastEquiv_quotientRingHomOfDiscrZero (hd : d = discr a b)
   obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective x
   ext <;> simp
 
-/-- **The reduced comparison is an isomorphism exactly for odd `m`.** The map
-`QuadraticAlgebra ℤ d e ⧸ (m) → QuadraticAlgebra ℤ a b ⧸ (m)` induced by the index-two
-comparison is bijective exactly when `m` is odd. -/
+/-- *The reduced comparison is an isomorphism exactly for odd {lean}`m`.* The map
+{lean}`QuadraticAlgebra ℤ d e ⧸ Ideal.span {(m : QuadraticAlgebra ℤ d e)} → QuadraticAlgebra ℤ a b ⧸ Ideal.span {(m : QuadraticAlgebra ℤ a b)}`
+induced by the index-two comparison is bijective exactly when {lean}`m` is odd. -/
 theorem bijective_quotientRingHomOfDiscrZero_iff (hd : d = discr a b) (he : e = 0) {m : ℕ} :
     Function.Bijective (quotientRingHomOfDiscrZero a b hd he m) ↔ Odd m := by
   have h : ⇑(quotientRingHomOfDiscrZero a b hd he m) = (quotientSpanNatCastEquiv a b m).symm ∘
@@ -125,8 +139,9 @@ theorem bijective_quotientRingHomOfDiscrZero_iff (hd : d = discr a b) (he : e = 
   simpa [Nat.coprime_two_left] using ZMod.isUnit_iff_coprime 2 m
 
 variable (a b) in
-/-- For odd `m`, the index-two comparison induces a ring isomorphism
-`QuadraticAlgebra ℤ d e ⧸ (m) ≃+* QuadraticAlgebra ℤ a b ⧸ (m)`. -/
+/-- For odd {lean}`m`, the index-two comparison induces a ring isomorphism
+{lean}`QuadraticAlgebra ℤ d e ⧸ Ideal.span {(m : QuadraticAlgebra ℤ d e)} ≃+* QuadraticAlgebra ℤ a b ⧸ Ideal.span {(m : QuadraticAlgebra ℤ a b)}`.
+-/
 noncomputable def quotientRingEquivOfDiscrZero (hd : d = discr a b) (he : e = 0) {m : ℕ}
     (hm : Odd m) :
     QuadraticAlgebra ℤ d e ⧸ Ideal.span {(m : QuadraticAlgebra ℤ d e)} ≃+*
@@ -139,27 +154,27 @@ theorem quotientRingEquivOfDiscrZero_apply (hd : d = discr a b) (he : e = 0) {m 
     quotientRingEquivOfDiscrZero a b hd he hm x = quotientRingHomOfDiscrZero a b hd he m x :=
   RingEquiv.ofBijective_apply _ _ _
 
-/-- At `m = 2` the class of `b + ω` lies in the kernel of the reduced comparison:
-`algHomOfDiscrZero` sends `b + ω` to `2ω`. -/
+/-- At $`m = 2` the class of $`b + \omega` lies in the kernel of the reduced comparison:
+{name}`algHomOfDiscrZero` sends $`b + \omega` to $`2\omega`. -/
 theorem quotientRingHomOfDiscrZero_two_mk_eq_zero (hd : d = discr a b) (he : e = 0) :
     quotientRingHomOfDiscrZero a b hd he 2 (Ideal.Quotient.mk _ ⟨b, 1⟩) = 0 := by
   rw [quotientRingHomOfDiscrZero_mk, Ideal.Quotient.eq_zero_iff_mem, mem_span_natCast_iff]
   simp
 
-/-- The class modulo `2` of an element with odd `ω`-coordinate is nonzero. -/
+/-- The class modulo $`2` of an element with odd $`\omega`-coordinate is nonzero. -/
 theorem mk_span_two_ne_zero_of_odd_im {z : QuadraticAlgebra ℤ d e} (hz : Odd z.im) :
     Ideal.Quotient.mk (Ideal.span {((2 : ℕ) : QuadraticAlgebra ℤ d e)}) z ≠ 0 := by
   rw [Ne, Ideal.Quotient.eq_zero_iff_mem, mem_span_natCast_iff, Nat.cast_ofNat,
     ← even_iff_two_dvd, ← even_iff_two_dvd]
   exact fun h ↦ Int.not_even_iff_odd.mpr hz h.2
 
-/-- At `m = 2` the reduced comparison is not injective. -/
+/-- At $`m = 2` the reduced comparison is not injective. -/
 theorem not_injective_quotientRingHomOfDiscrZero_two (hd : d = discr a b) (he : e = 0) :
     ¬Function.Injective (quotientRingHomOfDiscrZero a b hd he 2) := fun h ↦
   mk_span_two_ne_zero_of_odd_im (z := ⟨b, 1⟩) odd_one <|
     (injective_iff_map_eq_zero _).mp h _ (quotientRingHomOfDiscrZero_two_mk_eq_zero hd he)
 
-/-- At `m = 2` the reduced comparison is not surjective, both quotients having four
+/-- At $`m = 2` the reduced comparison is not surjective, both quotients having four
 elements. -/
 theorem not_surjective_quotientRingHomOfDiscrZero_two (hd : d = discr a b) (he : e = 0) :
     ¬Function.Surjective (quotientRingHomOfDiscrZero a b hd he 2) := fun h ↦
@@ -168,8 +183,9 @@ theorem not_surjective_quotientRingHomOfDiscrZero_two (hd : d = discr a b) (he :
       (by rw [card_quotient_span_natCast, card_quotient_span_natCast])).1
 
 variable (d e) in
-/-- **`ℤ[√d]/(2)` has a repeated root.** For `d` odd and `e` even,
-`QuadraticAlgebra ℤ d e ⧸ (2)` is the ring of dual numbers over `ℤ/2`, with `ω ↦ 1 + ε`. -/
+/-- *$`\mathbb{Z}[\sqrt{d}]/(2)` has a repeated root.* For {lean}`d` odd and {lean}`e` even,
+{lean}`QuadraticAlgebra ℤ d e ⧸ Ideal.span {(2 : QuadraticAlgebra ℤ d e)}` is the ring of dual
+numbers over $`\mathbb{Z}/2`, with $`\omega \mapsto 1 + \varepsilon`. -/
 noncomputable def quotientSpanTwoRingEquivDualNumber (hd : Odd d) (he : Even e) :
     QuadraticAlgebra ℤ d e ⧸ Ideal.span {(2 : QuadraticAlgebra ℤ d e)} ≃+*
       DualNumber (ZMod 2) :=
@@ -197,15 +213,16 @@ theorem snd_quotientSpanTwoRingEquivDualNumber_mk (hd : Odd d) (he : Even e)
     Ideal.quotEquivOfEq_mk, quotientSpanNatCastEquiv_mk]
   simp
 
-/-- `quotientSpanTwoRingEquivDualNumber` sends the class of `ω` to `1 + ε`. -/
+/-- {name}`quotientSpanTwoRingEquivDualNumber` sends the class of $`\omega` to $`1 + \varepsilon`.
+-/
 theorem quotientSpanTwoRingEquivDualNumber_mk_omega (hd : Odd d) (he : Even e) :
     quotientSpanTwoRingEquivDualNumber d e hd he
         (Ideal.Quotient.mk (Ideal.span {(2 : QuadraticAlgebra ℤ d e)}) ω) =
       1 + DualNumber.eps := by
   ext <;> simp
 
-/-- The inverse of `quotientSpanTwoRingEquivDualNumber` sends `x + yε` to the class of
-`(x - y) + yω`. -/
+/-- The inverse of {name}`quotientSpanTwoRingEquivDualNumber` sends $`x + y\varepsilon` to the class
+of $`(x - y) + y\omega`. -/
 @[simp]
 theorem quotientSpanTwoRingEquivDualNumber_symm_apply (hd : Odd d) (he : Even e)
     (x : DualNumber (ZMod 2)) :
@@ -214,15 +231,17 @@ theorem quotientSpanTwoRingEquivDualNumber_symm_apply (hd : Odd d) (he : Even e)
   rw [RingEquiv.symm_apply_eq]
   ext <;> simp
 
-/-- For `d` odd and `e` even, `QuadraticAlgebra ℤ d e ⧸ (2)` is not reduced. -/
+/-- For {lean}`d` odd and {lean}`e` even,
+{lean}`QuadraticAlgebra ℤ d e ⧸ Ideal.span {(2 : QuadraticAlgebra ℤ d e)}` is not reduced. -/
 theorem not_isReduced_quotient_span_two (hd : Odd d) (he : Even e) :
     ¬IsReduced (QuadraticAlgebra ℤ d e ⧸ Ideal.span {(2 : QuadraticAlgebra ℤ d e)}) :=
   fun _ ↦ DualNumber.not_isReduced <| isReduced_of_injective
     (quotientSpanTwoRingEquivDualNumber d e hd he).symm (RingEquiv.injective _)
 
 variable (a) in
-/-- For `a` even, `QuadraticAlgebra ℤ a 1 ⧸ (2)` is `ℤ/2 × ℤ/2`, by evaluation at the roots
-`1` and `0` of `X² - X`. -/
+/-- For {lean}`a` even,
+{forward_lean}`QuadraticAlgebra ℤ a 1 ⧸ Ideal.span {(2 : QuadraticAlgebra ℤ a 1)}` is
+$`\mathbb{Z}/2 \times \mathbb{Z}/2`, by evaluation at the roots $`1` and $`0` of $`X^2 - X`. -/
 noncomputable def quotientSpanTwoRingEquivProd (ha : Even a) :
     QuadraticAlgebra ℤ a 1 ⧸ Ideal.span {(2 : QuadraticAlgebra ℤ a 1)} ≃+*
       ZMod 2 × ZMod 2 :=
@@ -230,7 +249,8 @@ noncomputable def quotientSpanTwoRingEquivProd (ha : Even a) :
     (algEquivProdOfRoots 1 0 (by simp)
       (by rw [mul_zero, neg_zero, ZMod.intCast_eq_zero_iff_even]; exact ha) (by simp)).toRingEquiv
 
-/-- `quotientSpanTwoRingEquivProd` evaluates the class of `x + yω` at `ω = 1` and `ω = 0`. -/
+/-- {name}`quotientSpanTwoRingEquivProd` evaluates the class of $`x + y\omega` at $`\omega = 1` and
+$`\omega = 0`. -/
 @[simp]
 theorem quotientSpanTwoRingEquivProd_mk (ha : Even a) (z : QuadraticAlgebra ℤ a 1) :
     quotientSpanTwoRingEquivProd a ha
@@ -240,8 +260,8 @@ theorem quotientSpanTwoRingEquivProd_mk (ha : Even a) (z : QuadraticAlgebra ℤ 
     Ideal.quotEquivOfEq_mk, quotientSpanNatCastEquiv_mk]
   simp
 
-/-- The inverse of `quotientSpanTwoRingEquivProd` sends `(s, t)` to the class of
-`t + (s - t)ω`. -/
+/-- The inverse of {name}`quotientSpanTwoRingEquivProd` sends $`(s, t)` to the class of
+$`t + (s - t)\omega`. -/
 @[simp]
 theorem quotientSpanTwoRingEquivProd_symm_apply (ha : Even a) (x : ZMod 2 × ZMod 2) :
     (quotientSpanTwoRingEquivProd a ha).symm x =
@@ -249,8 +269,8 @@ theorem quotientSpanTwoRingEquivProd_symm_apply (ha : Even a) (x : ZMod 2 × ZMo
   rw [RingEquiv.symm_apply_eq]
   ext <;> simp
 
-/-- `QuadraticAlgebra ℤ a 1 ⧸ (2)` is a field exactly when `a` is odd: then `X² - X - 1` has no
-root modulo `2`. -/
+/-- {forward_lean}`QuadraticAlgebra ℤ a 1 ⧸ Ideal.span {(2 : QuadraticAlgebra ℤ a 1)}` is a field
+exactly when {lean}`a` is odd: then $`X^2 - X - 1` has no root modulo $`2`. -/
 theorem isField_quotient_span_two_iff :
     IsField (QuadraticAlgebra ℤ a 1 ⧸ Ideal.span {(2 : QuadraticAlgebra ℤ a 1)}) ↔
       Odd a := by
@@ -264,24 +284,26 @@ theorem isField_quotient_span_two_iff :
       Int.even_sub] at hr
     exact Int.not_even_iff_odd.mpr ha (hr.mp (Int.even_mul_pred_self r))
 
-/-- **The shape of `B/(2)` by `d mod 8`.** For `d = discr a 1 = 1 + 4a`,
-`QuadraticAlgebra ℤ a 1 ⧸ (2)` is a field exactly when `d ≡ 5 (mod 8)`; otherwise
-`d ≡ 1 (mod 8)` and it is `ℤ/2 × ℤ/2` (`quotientSpanTwoRingEquivProd`). -/
+/-- *The shape of $`B/(2)` by $`d \bmod 8`.* For $`d = \operatorname{discr}(a, 1) = 1 + 4a`,
+{forward_lean}`QuadraticAlgebra ℤ a 1 ⧸ Ideal.span {(2 : QuadraticAlgebra ℤ a 1)}` is a field
+exactly when $`d \equiv 5 (\operatorname{mod}(8))`; otherwise $`d \equiv 1 (\operatorname{mod}(8))`
+and it is $`\mathbb{Z}/2 \times \mathbb{Z}/2` ({name}`quotientSpanTwoRingEquivProd`). -/
 theorem isField_quotient_span_two_iff_discr_emod_eight :
     IsField (QuadraticAlgebra ℤ a 1 ⧸ Ideal.span {(2 : QuadraticAlgebra ℤ a 1)}) ↔
       discr a 1 % 8 = 5 := by
   rw [isField_quotient_span_two_iff, discr_def, Int.odd_iff]
   omega
 
-/-- The split case of `quotientSpanTwoRingEquivProd`, read on `d = discr a 1 = 1 + 4a`: `a` is
-even exactly when `d ≡ 1 (mod 8)`. -/
+/-- The split case of {name}`quotientSpanTwoRingEquivProd`, read on
+$`d = \operatorname{discr}(a, 1) = 1 + 4a`: {lean}`a` is even exactly when
+$`d \equiv 1 (\operatorname{mod}(8))`. -/
 theorem even_iff_discr_emod_eight : Even a ↔ discr a 1 % 8 = 1 := by
   rw [discr_def, Int.even_iff]
   omega
 
 end Int
 
-/-! ### Checks: `d = 5`, `d = -3` and `d = 17` -/
+/-! ### Checks: $`d = 5`, $`d = -3` and $`d = 17` -/
 
 section Checks
 

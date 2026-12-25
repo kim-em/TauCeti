@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Representation
 public import TauCeti.NumberTheory.QuadraticForm.Global.Operations
 import Mathlib.RingTheory.Finiteness.Descent
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local properties of quadratic forms over number fields
@@ -18,21 +21,25 @@ finite and real place of a number field.  The predicates always use the canonica
 extensions of the global forms, so their witnesses compare actual localizations rather than an
 independently chosen family of local quadratic spaces.
 
-Global witnesses base-change to local witnesses.  The resulting API also records invariance
-under global equivalence, invariance of `IsLocallyIsotropic` under nonzero scalar multiplication,
-the `c⁻¹`-shift law for `LocallyRepresentsScalar` under nonzero scalar multiplication, and the
-rank constraints imposed by local equivalence and local representation; a form locally represented
-by a form on a finite-dimensional space is itself finite-dimensional.  These are the common
-hypotheses used in local-to-global statements for quadratic forms.
+Global witnesses base-change to local witnesses. The resulting API also records invariance under
+global equivalence, invariance of
+{forward (full := QuadraticForm.IsLocallyIsotropic)}`IsLocallyIsotropic` under nonzero scalar
+multiplication, the $`c^{-1}`-shift law for
+{forward (full := QuadraticForm.LocallyRepresentsScalar)}`LocallyRepresentsScalar` under nonzero
+scalar multiplication, and the rank constraints imposed by local equivalence and local
+representation; a form locally represented by a form on a finite-dimensional space is itself
+finite-dimensional. These are the common hypotheses used in local-to-global statements for quadratic
+forms.
 
-Complex places do not occur in the definitions: over `ℂ`, isotropy is automatic in dimension
-at least two, representation of regular forms is controlled only by dimension, and regular forms
-of equal dimension are equivalent.  `TauCeti.NumberTheory.QuadraticForm.Global.ComplexPlaces`
-makes this omission explicit.
+Complex places do not occur in the definitions: over $`\mathbb{C}`, isotropy is automatic in
+dimension at least two, representation of regular forms is controlled only by dimension, and regular
+forms of equal dimension are equivalent.
+{module -checked}`TauCeti.NumberTheory.QuadraticForm.Global.ComplexPlaces` makes this omission
+explicit.
 
-If a form locally represents a scalar `a`, adjoining `⟨-a⟩` makes it locally isotropic. Adjoining a
-zero orthogonal summand does not change which scalars a form locally represents, nor which regular
-forms it locally represents.
+If a form locally represents a scalar $`a`, adjoining $`\langle-a\rangle` makes it locally
+isotropic. Adjoining a zero orthogonal summand does not change which scalars a form locally
+represents, nor which regular forms it locally represents.
 
 -/
 
@@ -64,9 +71,9 @@ theorem isLocallyIsotropic_iff (Q : _root_.QuadraticForm K V) :
         ∀ w : {w : InfinitePlace K // w.IsReal}, ¬ (Q.atRealPlace w).Anisotropic :=
   Iff.rfl
 
-/-- Local representation of one quadratic form by another: `Q.LocallyRepresents R` holds when
-every finite and real localization of `Q` admits an injective isometry into the corresponding
-localization of `R`. -/
+/-- Local representation of one quadratic form by another: {lean}`Q.LocallyRepresents R` holds when
+every finite and real localization of {lean}`Q` admits an injective isometry into the corresponding
+localization of {lean}`R`. -/
 def LocallyRepresents (Q : _root_.QuadraticForm K V) (R : _root_.QuadraticForm K W) : Prop :=
   (∀ v : HeightOneSpectrum (𝓞 K),
       (Q.atFinitePlace v).IsRepresentedBy (R.atFinitePlace v)) ∧
@@ -201,8 +208,9 @@ theorem LocallyRepresentsScalar.of_represents {Q : _root_.QuadraticForm K V} {a 
     rw [QuadraticForm.atRealPlace_def]
     simpa only [RingHom.algebraMap_toAlgebra] using h.baseChange (A := ℝ)
 
-/-- Adjoining a zero orthogonal summand does not change local scalar representation: a form
-whose orthogonal sum with a zero form locally represents `a` already locally represents `a`. -/
+/-- Adjoining a zero orthogonal summand does not change local scalar representation: a form whose
+orthogonal sum with a zero form locally represents {lean}`a` already locally represents {lean}`a`.
+-/
 theorem LocallyRepresentsScalar.of_prod_zero {Q : _root_.QuadraticForm K V} {a : K}
     (h : LocallyRepresentsScalar (Q.prod (0 : _root_.QuadraticForm K W)) a) :
     Q.LocallyRepresentsScalar a := by
@@ -215,8 +223,8 @@ theorem LocallyRepresentsScalar.of_prod_zero {Q : _root_.QuadraticForm K V} {a :
     exact (QuadraticMap.represents_iff _ _).mpr ⟨x.1, by simpa using hx⟩
 
 /-- Adjoining a zero orthogonal summand does not change local representation of a regular form: a
-regular form locally represented by the orthogonal sum of `R` with a zero form is already locally
-represented by `R`. -/
+regular form locally represented by the orthogonal sum of {lean}`R` with a zero form is already
+locally represented by {lean}`R`. -/
 theorem LocallyRepresents.of_prod_zero {Q : _root_.QuadraticForm K V}
     {R : _root_.QuadraticForm K W} {X : Type*} [AddCommGroup X] [Module K X]
     (hQ : Q.Nondegenerate) (h : Q.LocallyRepresents (R.prod (0 : _root_.QuadraticForm K X))) :
@@ -329,8 +337,8 @@ theorem isLocallyIsotropic_smul_iff {c : K} (hc : c ≠ 0) (Q : _root_.Quadratic
   · rw [atRealPlace_smul]
     exact QuadraticMap.anisotropic_smul_iff (hc.isUnit.map _) _
 
-/-- Scaling a quadratic form by a nonzero global scalar `c` locally represents `a` if and only if
-the unscaled form locally represents `c⁻¹ * a`. -/
+/-- Scaling a quadratic form by a nonzero global scalar {lean}`c` locally represents {lean}`a` if
+and only if the unscaled form locally represents $`c^{-1} \cdot a`. -/
 theorem locallyRepresentsScalar_smul_iff {c : K} (hc : c ≠ 0)
     (Q : _root_.QuadraticForm K V) (a : K) :
     (c • Q).LocallyRepresentsScalar a ↔ Q.LocallyRepresentsScalar (c⁻¹ * a) := by

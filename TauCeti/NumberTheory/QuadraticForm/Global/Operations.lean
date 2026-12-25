@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.QuadraticForm.Global.Localization
 
+set_option doc.verso true
+
 /-!
 # Operations on localized quadratic forms
 

@@ -11,6 +11,8 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic.FinCases
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.BoundedConjugates
 
+set_option doc.verso true
+
 /-!
 # Discreteness of projective norm-one images
 
@@ -20,7 +22,7 @@ conjugates; at the other real places the norm-one equation bounds every quaterni
 
 ## References
 
-* J. Voight, *Quaternion Algebras*, Proposition 38.3.8.
+* J. Voight, _Quaternion Algebras_, Proposition 38.3.8.
 -/
 
 public noncomputable section

@@ -17,63 +17,79 @@ import TauCeti.Algebra.Quaternion.CentralSimple
 import TauCeti.Algebra.Quaternion.SpecialLinear
 import TauCeti.NumberTheory.HilbertSymbol.Archimedean
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real splittings of quaternion algebras
 
-Arithmetic Fuchsian groups come from quaternion algebras `B = ℍ[k,a,b]` over a totally real field
-`k` that split at exactly one real place of `k` and ramify at all the others. The image in
-`PSL(2, ℝ)` of the reduced-norm-one elements of an order of `B` is then read through a fixed
-homomorphism `B → M₂(ℝ)` over that place. This file packages these data as a `RealSplitting`:
-a ring homomorphism `place : k → ℝ`, the nonvanishing of `a` and `b`, the negativity of `σ a`
-and `σ b` at every other ring homomorphism `σ : k → ℝ`, and a ring homomorphism
-`splitting : ℍ[k,a,b] → M₂(ℝ)` sending each scalar `x` to the scalar matrix `place x`.
+Arithmetic Fuchsian groups come from quaternion algebras $`B = \mathbb{H}[k,a,b]` over a totally
+real field $`k` that split at exactly one real place of $`k` and ramify at all the others. The image
+in $`\operatorname{PSL}(2, \mathbb{R})` of the reduced-norm-one elements of an order of $`B` is then
+read through a fixed homomorphism $`B \to M_2(\mathbb{R})` over that place. This file packages these
+data as a {forward (full := TauCeti.RealSplitting)}`RealSplitting`: a ring homomorphism
+$`\operatorname{place} : k \to \mathbb{R}`, the nonvanishing of $`a` and $`b`, the negativity of
+$`\sigma a` and $`\sigma b` at every other ring homomorphism $`\sigma : k \to \mathbb{R}`, and a
+ring homomorphism $`\operatorname{splitting} : \mathbb{H}[k,a,b] \to M_2(\mathbb{R})` sending each
+scalar $`x` to the scalar matrix $`\operatorname{place}(x)`.
 
-The splitting extends `ℝ`-linearly along `place` to an isomorphism of real algebras
-`ℍ[ℝ, place a, place b] ≃ M₂(ℝ)`, `RealSplitting.realAlgEquiv`: it is injective because the real
-quaternion algebra is simple, and both sides have dimension four. Everything else here is read
-off from it.
+The splitting extends $`\mathbb{R}`-linearly along
+{forward (full := TauCeti.RealSplitting.place)}`place` to an isomorphism of real algebras
+$`\mathbb{H}[\mathbb{R}, \operatorname{place}(a), \operatorname{place}(b)] \simeq M_2(\mathbb{R})`,
+{forward (full := TauCeti.RealSplitting.realAlgEquiv)}`RealSplitting.realAlgEquiv`: it is injective
+because the real quaternion algebra is simple, and both sides have dimension four. Everything else
+here is read off from it.
 
-* The determinant of `splitting x` is the reduced norm of `x` read through `place`, so the
-  splitting carries the reduced-norm-one group `unitary ℍ[k,a,b]` into `SL(2, ℝ)`.
+* The determinant of $`\operatorname{splitting}(x)` is the reduced norm of $`x` read through
+  {forward (full := TauCeti.RealSplitting.place)}`place`, so the splitting carries the
+  reduced-norm-one group $`\operatorname{unitary}(\mathbb{H}[k,a,b])` into
+  $`\operatorname{SL}(2, \mathbb{R})`.
 * The commutant of the image of the splitting is the real scalars. By the Skolem–Noether theorem
-  over `ℝ`, two real splittings with the same place differ by conjugation by an element of
-  `GL(2, ℝ)`, and this element is unique up to a nonzero real scalar. The comparison is made over
-  `ℝ` and not over `k`: when `k` is a number field, `M₂(ℝ)` is infinite-dimensional over `k`.
-* `ℍ[k,a,b]` splits at `place`: `place a` and `place b` are not both negative, since otherwise
-  `ℍ[ℝ, place a, place b]` would be a definite, hence division, algebra.
-* `ℍ[k,a,b]` is a division algebra as soon as `k` has a real embedding other than `place`, where
-  it ramifies; this happens for every totally real number field of degree at least two.
-  Consequently a quaternion algebra over a totally real number field with a real splitting is
-  isomorphic to `M₂(k)` only when `k` has degree one over `ℚ`.
+  over $`\mathbb{R}`, two real splittings with the same place differ by conjugation by an element of
+  $`\operatorname{GL}(2, \mathbb{R})`, and this element is unique up to a nonzero real scalar. The
+  comparison is made over $`\mathbb{R}` and not over $`k`: when $`k` is a number field,
+  $`M_2(\mathbb{R})` is infinite-dimensional over $`k`.
+* $`\mathbb{H}[k,a,b]` splits at {forward (full := TauCeti.RealSplitting.place)}`place`:
+  $`\operatorname{place}(a)` and $`\operatorname{place}(b)` are not both negative, since otherwise
+  $`\mathbb{H}[\mathbb{R}, \operatorname{place}(a), \operatorname{place}(b)]` would be a definite,
+  hence division, algebra.
+* $`\mathbb{H}[k,a,b]` is a division algebra as soon as $`k` has a real embedding other than
+  {forward (full := TauCeti.RealSplitting.place)}`place`, where it ramifies; this happens for every
+  totally real number field of degree at least two. Consequently a quaternion algebra over a totally
+  real number field with a real splitting is isomorphic to $`M_2(k)` only when $`k` has degree one
+  over $`\mathbb{Q}`.
 
 ## Main definitions
 
-* `TauCeti.RealSplitting k a b`: a splitting of `ℍ[k,a,b]` at exactly one real place.
-* `TauCeti.RealSplitting.realAlgEquiv`: the induced isomorphism `ℍ[ℝ, place a, place b] ≃ M₂(ℝ)`.
-* `TauCeti.RealSplitting.unitaryToSpecialLinear`: the splitting on reduced-norm-one elements, with
-  values in `SL(2, ℝ)`.
+* {forward}`TauCeti.RealSplitting` applied to $`k`, $`a` and $`b`: a splitting of
+  $`\mathbb{H}[k,a,b]` at exactly one real place.
+* {forward}`TauCeti.RealSplitting.realAlgEquiv`: the induced isomorphism
+  $`\mathbb{H}[\mathbb{R}, \operatorname{place}(a), \operatorname{place}(b)] \simeq M_2(\mathbb{R})`.
+* {forward}`TauCeti.RealSplitting.unitaryToSpecialLinear`: the splitting on reduced-norm-one
+  elements, with values in $`\operatorname{SL}(2, \mathbb{R})`.
 
 ## Main results
 
-* `TauCeti.RealSplitting.det_splitting`: the determinant of the splitting is the reduced norm read
-  through `place`.
-* `TauCeti.RealSplitting.centralizer_range_splitting`: the matrices commuting with the image of the
-  splitting are the real scalars.
-* `TauCeti.RealSplitting.exists_conj_eq_of_place_eq` and
-  `TauCeti.RealSplitting.conj_splitting_eq_iff`: real splittings with the same place are conjugate
-  by an element of `GL(2, ℝ)`, unique up to `ℝ^×`.
-* `TauCeti.RealSplitting.place_a_pos_or_place_b_pos`: the algebra splits at `place`.
-* `TauCeti.RealSplitting.anisotropic_normForm_of_ne` and
-  `TauCeti.RealSplitting.anisotropic_normForm_of_one_lt_finrank`: the algebra is a division
-  algebra when `k` has another real embedding, in particular over a totally real number field of
+* {forward}`TauCeti.RealSplitting.det_splitting`: the determinant of the splitting is the reduced
+  norm read through {forward (full := TauCeti.RealSplitting.place)}`place`.
+* {forward}`TauCeti.RealSplitting.centralizer_range_splitting`: the matrices commuting with the
+  image of the splitting are the real scalars.
+* {forward}`TauCeti.RealSplitting.exists_conj_eq_of_place_eq` and
+  {forward}`TauCeti.RealSplitting.conj_splitting_eq_iff`: real splittings with the same place are
+  conjugate by an element of $`\operatorname{GL}(2, \mathbb{R})`, unique up to $`\mathbb{R}^\times`.
+* {forward}`TauCeti.RealSplitting.place_a_pos_or_place_b_pos`: the algebra splits at
+  {forward (full := TauCeti.RealSplitting.place)}`place`.
+* {forward}`TauCeti.RealSplitting.anisotropic_normForm_of_ne` and
+  {forward}`TauCeti.RealSplitting.anisotropic_normForm_of_one_lt_finrank`: the algebra is a division
+  algebra when $`k` has another real embedding, in particular over a totally real number field of
   degree at least two.
-* `TauCeti.RealSplitting.finrank_eq_one_of_algEquiv_matrix`: over a totally real number field, a
-  quaternion algebra with a real splitting is split only when the field has degree one.
+* {forward}`TauCeti.RealSplitting.finrank_eq_one_of_algEquiv_matrix`: over a totally real number
+  field, a quaternion algebra with a real splitting is split only when the field has degree one.
 
 ## References
 
-* J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288, Springer, 2021: §7.7 for
+* J. Voight, _Quaternion Algebras_, Graduate Texts in Mathematics 288, Springer, 2021: §7.7 for
   the Skolem–Noether theorem, and Chapter 38 for quaternion algebras over a totally real field
   split at exactly one real place and their arithmetic Fuchsian groups.
 -/
@@ -85,25 +101,29 @@ open scoped Quaternion MatrixGroups
 
 namespace TauCeti
 
-/-- A **real splitting** of the quaternion algebra `ℍ[k,a,b]` at exactly one real place: a ring
-homomorphism `place : k → ℝ`, the nonvanishing of `a` and `b`, the negativity of `a` and `b` at
-every other ring homomorphism `k → ℝ`, and a ring homomorphism `ℍ[k,a,b] → M₂(ℝ)` sending each
-scalar `x` to the scalar matrix `place x`. The splitting extends along `place` to an isomorphism
-`ℍ[ℝ, place a, place b] ≃ M₂(ℝ)` (`RealSplitting.realAlgEquiv`), so the algebra splits at `place`,
-while it ramifies at every other real place. -/
+/-- A *real splitting* of the quaternion algebra $`\mathbb{H}[k,a,b]` at exactly one real place: a
+ring homomorphism $`\operatorname{place} : k \to \mathbb{R}`, the nonvanishing of {lean}`a` and
+{lean}`b`, the negativity of {lean}`a` and {lean}`b` at every other ring homomorphism
+$`k \to \mathbb{R}`, and a ring homomorphism $`\mathbb{H}[k,a,b] \to M_2(\mathbb{R})` sending each
+scalar $`x` to the scalar matrix $`\operatorname{place}(x)`. The splitting extends along
+{forward (full := TauCeti.RealSplitting.place)}`place` to an isomorphism
+$`\mathbb{H}[\mathbb{R}, \operatorname{place}(a), \operatorname{place}(b)] \simeq M_2(\mathbb{R})`
+({forward}`RealSplitting.realAlgEquiv`), so the algebra splits at
+{forward (full := TauCeti.RealSplitting.place)}`place`, while it ramifies at every other real place.
+-/
 structure RealSplitting (k : Type*) [Field k] (a b : k) where
-  /-- The distinguished real place, given by a ring homomorphism `k → ℝ`. -/
+  /-- The distinguished real place, given by a ring homomorphism $`k \to \mathbb{R}`. -/
   place : k →+* ℝ
   /-- The first structure constant is nonzero. -/
   a_ne_zero : a ≠ 0
   /-- The second structure constant is nonzero. -/
   b_ne_zero : b ≠ 0
-  /-- At every other ring homomorphism `k → ℝ` both structure constants are negative, so the
-  algebra is ramified there. -/
+  /-- At every other ring homomorphism $`k \to \mathbb{R}` both structure constants are negative, so
+  the algebra is ramified there. -/
   ramified : ∀ σ : k →+* ℝ, σ ≠ place → σ a < 0 ∧ σ b < 0
   /-- The splitting homomorphism. -/
   splitting : ℍ[k,a,b] →+* Matrix (Fin 2) (Fin 2) ℝ
-  /-- The splitting sends each scalar `x` to the scalar matrix `place x`. -/
+  /-- The splitting sends each scalar {lean}`x` to the scalar matrix $`\operatorname{place}(x)`. -/
   splitting_coe (x : k) :
     splitting (x : ℍ[k,a,b]) = algebraMap ℝ (Matrix (Fin 2) (Fin 2) ℝ) (place x)
 
@@ -140,8 +160,9 @@ private theorem isSimpleRing : IsSimpleRing ℍ[ℝ,S.place a,S.place b] :=
 private theorem isCentral : Algebra.IsCentral ℝ ℍ[ℝ,S.place a,S.place b] :=
   QuaternionAlgebra.instIsCentral (S.place a) (Units.mk0 _ S.place_b_ne_zero)
 
-/-- The images of `i`, `j` and `k` under the splitting, as a quaternion basis of `M₂(ℝ)` for the
-real structure constants `place a` and `place b`. -/
+/-- The images of $`i`, $`j` and {lean}`k` under the splitting, as a quaternion basis of
+$`M_2(\mathbb{R})` for the real structure constants $`\operatorname{place}(a)` and
+$`\operatorname{place}(b)`. -/
 private def realBasis :
     _root_.QuaternionAlgebra.Basis (Matrix (Fin 2) (Fin 2) ℝ) (S.place a) 0 (S.place b) where
   i := S.splitting ⟨0, 1, 0, 0⟩
@@ -165,8 +186,8 @@ private def realBasis :
     congr 1
     ext <;> simp
 
-/-- The splitting is the real-linear extension of its values on `1, i, j, k`, applied to the
-coefficients read through `place`. -/
+/-- The splitting is the real-linear extension of its values on $`1, i, j, k`, applied to the
+coefficients read through {name}`place`. -/
 private theorem lift_realBasis_map (x : ℍ[k,a,b]) :
     _root_.QuaternionAlgebra.lift S.realBasis
       (QuaternionAlgebra.map a 0 b S.place rfl (map_zero _) rfl x) = S.splitting x := by
@@ -189,13 +210,14 @@ private theorem bijective_lift_realBasis :
     (f := (_root_.QuaternionAlgebra.lift S.realBasis).toLinearMap)
     (by simp [_root_.QuaternionAlgebra.finrank_eq_four, Module.finrank_matrix])).mp hinj
 
-/-- The isomorphism of real algebras `ℍ[ℝ, place a, place b] ≃ M₂(ℝ)` induced by a real splitting:
-the real-linear extension of the splitting along `place`. -/
+/-- The isomorphism of real algebras
+$`\mathbb{H}[\mathbb{R}, \operatorname{place}(a), \operatorname{place}(b)] \simeq M_2(\mathbb{R})`
+induced by a real splitting: the real-linear extension of the splitting along {name}`place`. -/
 def realAlgEquiv : ℍ[ℝ,S.place a,S.place b] ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℝ :=
   AlgEquiv.ofBijective (_root_.QuaternionAlgebra.lift S.realBasis) S.bijective_lift_realBasis
 
 /-- The induced real isomorphism is the real-linear extension of the values of the splitting on
-`i`, `j` and `k`. -/
+$`i`, $`j` and {lean}`k`. -/
 theorem realAlgEquiv_apply (y : ℍ[ℝ,S.place a,S.place b]) :
     S.realAlgEquiv y = algebraMap ℝ (Matrix (Fin 2) (Fin 2) ℝ) y.re +
       y.imI • S.splitting ⟨0, 1, 0, 0⟩ + y.imJ • S.splitting ⟨0, 0, 1, 0⟩ +
@@ -204,7 +226,7 @@ theorem realAlgEquiv_apply (y : ℍ[ℝ,S.place a,S.place b]) :
     _root_.QuaternionAlgebra.Basis.liftHom_apply, _root_.QuaternionAlgebra.Basis.lift, realBasis]
 
 /-- The induced real isomorphism extends the splitting: on the coefficientwise image of a
-quaternion of `ℍ[k,a,b]` under `place`, it is the splitting. -/
+quaternion of $`\mathbb{H}[k,a,b]` under {name}`place`, it is the splitting. -/
 @[simp]
 theorem realAlgEquiv_map (x : ℍ[k,a,b]) :
     S.realAlgEquiv (QuaternionAlgebra.map a 0 b S.place rfl (map_zero _) rfl x) =
@@ -225,8 +247,9 @@ theorem det_splitting (x : ℍ[k,a,b]) :
   rw [← S.realAlgEquiv_map, _root_.QuaternionAlgebra.det_apply_eq_normForm_of_algEquiv_matrix,
     QuaternionAlgebra.normForm_map]
 
-/-- The splitting on the reduced-norm-one group `unitary ℍ[k,a,b]`, which it carries into
-`SL(2, ℝ)` because its determinant is the reduced norm read through the place. -/
+/-- The splitting on the reduced-norm-one group {lean}`unitary ℍ[k,a,b]`, which it carries into
+$`\operatorname{SL}(2, \mathbb{R})` because its determinant is the reduced norm read through the
+place. -/
 def unitaryToSpecialLinear : unitary ℍ[k,a,b] →* SL(2, ℝ) where
   toFun x := ⟨S.splitting x, by
     rw [det_splitting,
@@ -242,8 +265,9 @@ theorem coe_unitaryToSpecialLinear_apply (x : unitary ℍ[k,a,b]) :
 theorem unitaryToSpecialLinear_injective : Function.Injective S.unitaryToSpecialLinear :=
   fun _ _ h ↦ Subtype.ext (S.splitting_injective (congrArg Subtype.val h))
 
-/-- **The commutant of a real splitting.** The matrices commuting with every matrix in the image of
-the splitting are exactly the real scalar matrices: the image spans `M₂(ℝ)` over `ℝ`. -/
+/-- *The commutant of a real splitting.* The matrices commuting with every matrix in the image of
+the splitting are exactly the real scalar matrices: the image spans $`M_2(\mathbb{R})` over
+$`\mathbb{R}`. -/
 theorem centralizer_range_splitting :
     Set.centralizer (Set.range S.splitting) =
       Set.range (algebraMap ℝ (Matrix (Fin 2) (Fin 2) ℝ)) := by
@@ -262,9 +286,11 @@ theorem centralizer_range_splitting :
   · rintro ⟨c, rfl⟩ x
     exact (Algebra.commutes c _).symm
 
-/-- **Real splittings with the same place are conjugate** by an element of `GL(2, ℝ)`. This is the
-Skolem–Noether theorem over `ℝ`, applied to the induced isomorphisms
-`ℍ[ℝ, place a, place b] ≃ M₂(ℝ)`. -/
+/-- *Real splittings with the same place are conjugate* by an element of
+$`\operatorname{GL}(2, \mathbb{R})`. This is the Skolem–Noether theorem over $`\mathbb{R}`, applied
+to the induced isomorphisms
+$`\mathbb{H}[\mathbb{R}, \operatorname{place}(a), \operatorname{place}(b)] \simeq M_2(\mathbb{R})`.
+-/
 theorem exists_conj_eq_of_place_eq (S T : RealSplitting k a b) (h : S.place = T.place) :
     ∃ u : GL (Fin 2) ℝ, ∀ x,
       T.splitting x =
@@ -280,8 +306,9 @@ theorem exists_conj_eq_of_place_eq (S T : RealSplitting k a b) (h : S.place = T.
   refine ⟨u, fun x ↦ ?_⟩
   simpa [T] using hu (QuaternionAlgebra.map a 0 b S.place rfl (map_zero _) rfl x)
 
-/-- **The conjugating matrix is unique up to a real scalar.** Two elements of `GL(2, ℝ)` conjugate
-a real splitting in the same way exactly when they differ by a nonzero real scalar. -/
+/-- *The conjugating matrix is unique up to a real scalar.* Two elements of
+$`\operatorname{GL}(2, \mathbb{R})` conjugate a real splitting in the same way exactly when they
+differ by a nonzero real scalar. -/
 theorem conj_splitting_eq_iff {u v : GL (Fin 2) ℝ} :
     (∀ x, (u : Matrix (Fin 2) (Fin 2) ℝ) * S.splitting x *
         ((u⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
@@ -311,20 +338,20 @@ theorem conj_splitting_eq_iff {u v : GL (Fin 2) ℝ} :
     rw [hinv, hc]
     simp [smul_smul]
 
-/-- **A quaternion algebra with a real splitting splits at the distinguished place**: the real
-structure constants `place a` and `place b` are not both negative. The splitting makes the real
-Hilbert symbol `(place a, place b)` trivial, and over `ℝ` that symbol is `-1` exactly when both
-entries are negative. -/
+/-- *A quaternion algebra with a real splitting splits at the distinguished place*: the real
+structure constants $`\operatorname{place}(a)` and $`\operatorname{place}(b)` are not both negative.
+The splitting makes the real Hilbert symbol $`(\operatorname{place}(a), \operatorname{place}(b))`
+trivial, and over $`\mathbb{R}` that symbol is $`-1` exactly when both entries are negative. -/
 theorem place_a_pos_or_place_b_pos : 0 < S.place a ∨ 0 < S.place b := by
   have : Invertible (2 : ℝ) := invertibleOfNonzero two_ne_zero
   exact (hilbertSymbol_real_eq_one_iff (Units.mk0 _ S.place_a_ne_zero)
     (Units.mk0 _ S.place_b_ne_zero)).mp
     ((hilbertSymbol_eq_one_iff_nonempty_algEquiv_matrix _ _).mpr ⟨S.realAlgEquiv⟩)
 
-/-- **A quaternion algebra with a real splitting is a division algebra when `k` has another real
-embedding**: if `σ` is a real embedding of `k` other than the place, then the ramification at `σ`
-required by the structure makes the norm form of `ℍ[k,a,b]` anisotropic, so that `ℍ[k,a,b]` is a
-division algebra. -/
+/-- *A quaternion algebra with a real splitting is a division algebra when {lean}`k` has another
+real embedding*: if {lean}`σ` is a real embedding of {lean}`k` other than the place, then the
+ramification at {lean}`σ` required by the structure makes the norm form of $`\mathbb{H}[k,a,b]`
+anisotropic, so that $`\mathbb{H}[k,a,b]` is a division algebra. -/
 theorem anisotropic_normForm_of_ne {σ : k →+* ℝ} (hσ : σ ≠ S.place) :
     (_root_.QuaternionAlgebra.normForm a 0 b).Anisotropic := by
   obtain ⟨ha, hb⟩ := S.ramified σ hσ
@@ -344,7 +371,7 @@ theorem anisotropic_normForm_of_one_lt_finrank [NumberField k] [NumberField.IsTo
 
 include S in
 /-- Over a totally real number field, a quaternion algebra with a real splitting is isomorphic to
-`M₂(k)` only when `k` has degree one over `ℚ`. -/
+$`M_2(k)` only when {lean}`k` has degree one over $`\mathbb{Q}`. -/
 theorem finrank_eq_one_of_algEquiv_matrix [NumberField k] [NumberField.IsTotallyReal k]
     (e : ℍ[k,a,b] ≃ₐ[k] Matrix (Fin 2) (Fin 2) k) : Module.finrank ℚ k = 1 := by
   have : Invertible (2 : k) := invertibleOfNonzero two_ne_zero

@@ -8,40 +8,48 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 public import TauCeti.NumberTheory.ProgressionPowers.Basic
 import TauCeti.NumberTheory.Padics.PadicVal.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frey curve of an equal-sum quadruple
 
-Write `t_r = n + r d`. For an equal-sum quadruple `(j₁, i₁, i₂, j₂)`, with outer product
-`A = t_{j₁} t_{j₂}`, inner product `B = t_{i₁} t_{i₂}` (both `progressionPairProduct`)
-and `κ = j₁ j₂ - i₁ i₂`, the equal-sum condition `i₁ + i₂ = j₁ + j₂` cancels the linear terms
-of the two products, so
+Write $`t_r = n + r d`. For an equal-sum quadruple $`(j_1, i_1, i_2, j_2)`, with outer product
+$`A = t_{j_1} t_{j_2}`, inner product $`B = t_{i_1} t_{i_2}` (both
+{forward_lean (ns := TauCeti.ProgressionPowers.PrimitiveSolution)}`progressionPairProduct`) and
+$`\kappa = j_1 j_2 - i_1 i_2`, the equal-sum condition $`i_1 + i_2 = j_1 + j_2` cancels the linear
+terms of the two products, so
 
-  `A - B = κ d²`.
+  $`A - B = \kappa d^2`.
 
-The Frey curve of the quadruple is `Y² = X (X² + 2 κ d X + κ A)` over `ℚ`. Its discriminant and
-`c₄` are
+The Frey curve of the quadruple is $`Y^2 = X(X^2 + 2 \kappa d X + \kappa A)` over $`\mathbb{Q}`. Its
+discriminant and $`c_4` are
 
-  `Δ = -64 κ³ A² B`,  `c₄ = 16 κ (4 κ d² - 3 A)`,
+  $`\Delta = -64 \kappa^3 A^2 B`,  $`c_4 = 16 \kappa (4 \kappa d^2 - 3 A)`,
 
-so it is elliptic when the four terms are nonzero and `κ ≠ 0`, in particular for an equal-sum
-quadruple of a nontrivial primitive solution of `∏ (n + i d) = y^ℓ`. For such a solution, at a
-prime `p` at least the length and not dividing `κ`, the exponent `ℓ` divides the valuation of `Δ`
-at `p`.
+so it is elliptic when the four terms are nonzero and $`\kappa \ne 0`, in particular for an
+equal-sum quadruple of a nontrivial primitive solution of $`\prod_i (n + i d) = y^\ell`. For such a
+solution, at a prime $`p` at least the length and not dividing $`\kappa`, the exponent
+$`\mathcal{l}` divides the valuation of $`\Delta` at $`p`.
 
 ## Main definitions
 
-* `TauCeti.ProgressionPowers.quadrupleFreyCurve`: the curve `Y² = X (X² + 2 κ d X + κ A)`.
+* {forward}`TauCeti.ProgressionPowers.quadrupleFreyCurve`: the curve
+  $`Y^2 = X(X^2 + 2 \kappa d X + \kappa A)`.
 
 ## Main results
 
-* `quadrupleFreyCurve_Δ`, `quadrupleFreyCurve_c₄`: the discriminant and `c₄`.
-* `PrimitiveSolution.isElliptic_quadrupleFreyCurve`: the Frey curve of an equal-sum quadruple of a
-  primitive solution is elliptic.
-* `padicValRat_quadrupleFreyCurve_Δ`: at an odd prime, when `Δ ≠ 0`,
-  `v_p(Δ) = 3 v_p(κ) + 2 v_p(A) + v_p(B)`.
-* `dvd_padicValRat_quadrupleFreyCurve_Δ`: at a prime at least the length and prime to `κ`, `ℓ`
-  divides the valuation of the discriminant.
+* {forward (full := TauCeti.ProgressionPowers.quadrupleFreyCurve_Δ)}`quadrupleFreyCurve_Δ`,
+  {forward (full := TauCeti.ProgressionPowers.quadrupleFreyCurve_c₄)}`quadrupleFreyCurve_c₄`: the
+  discriminant and $`c_4`.
+* {forward (full := TauCeti.ProgressionPowers.PrimitiveSolution.isElliptic_quadrupleFreyCurve)}`PrimitiveSolution.isElliptic_quadrupleFreyCurve`:
+  the Frey curve of an equal-sum quadruple of a primitive solution is elliptic.
+* {forward (full := TauCeti.ProgressionPowers.padicValRat_quadrupleFreyCurve_Δ)}`padicValRat_quadrupleFreyCurve_Δ`:
+  at an odd prime, when $`\Delta \ne 0`, $`v_p(\Delta) = 3 v_p(\kappa) + 2 v_p(A) + v_p(B)`.
+* {forward (full := TauCeti.ProgressionPowers.dvd_padicValRat_quadrupleFreyCurve_Δ)}`dvd_padicValRat_quadrupleFreyCurve_Δ`:
+  at a prime at least the length and prime to $`\kappa`, $`\mathcal{l}` divides the valuation of the
+  discriminant.
 
 ## References
 
@@ -57,8 +65,9 @@ open WeierstrassCurve
 
 variable (n d : ℤ) (j₁ i₁ i₂ j₂ : ℕ)
 
-/-- The Frey curve `Y² = X (X² + 2 κ d X + κ A)` over `ℚ` of the quadruple `(j₁, i₁, i₂, j₂)`, where
-`κ = j₁ j₂ - i₁ i₂` and `A = t_{j₁} t_{j₂}` is the product of the outer terms. -/
+/-- The Frey curve $`Y^2 = X(X^2 + 2 \kappa d X + \kappa A)` over $`\mathbb{Q}` of the quadruple
+$`(j_1, i_1, i_2, j_2)`, where $`\kappa = j_1 j_2 - i_1 i_2` and $`A = t_{j_1} t_{j_2}` is the
+product of the outer terms. -/
 def quadrupleFreyCurve : WeierstrassCurve ℚ where
   a₁ := 0
   a₂ := ((2 * quadrupleKappa j₁ i₁ i₂ j₂ * d : ℤ) : ℚ)
@@ -80,7 +89,7 @@ def quadrupleFreyCurve : WeierstrassCurve ℚ where
 
 variable {n d j₁ i₁ i₂ j₂}
 
-/-- **The discriminant of the Frey curve of an equal-sum quadruple is `-64 κ³ A² B`.** -/
+/-- *The discriminant of the Frey curve of an equal-sum quadruple is $`-64 \kappa^3 A^2 B`.* -/
 theorem quadrupleFreyCurve_Δ (hs : i₁ + i₂ = j₁ + j₂) :
     (quadrupleFreyCurve n d j₁ i₁ i₂ j₂).Δ =
       ((-64 * quadrupleKappa j₁ i₁ i₂ j₂ ^ 3 * progressionPairProduct n d j₁ j₂ ^ 2 *
@@ -95,7 +104,7 @@ theorem quadrupleFreyCurve_Δ (hs : i₁ + i₂ = j₁ + j₂) :
   linear_combination
     (-64 * (quadrupleKappa j₁ i₁ i₂ j₂ : ℚ) ^ 3 * (progressionPairProduct n d j₁ j₂ : ℚ) ^ 2) * key'
 
-/-- The `c₄` of the Frey curve of a quadruple is `16 κ (4 κ d² - 3 A)`. -/
+/-- The {name}`c₄` of the Frey curve of a quadruple is $`16 \kappa (4 \kappa d^2 - 3 A)`. -/
 theorem quadrupleFreyCurve_c₄ :
     (quadrupleFreyCurve n d j₁ i₁ i₂ j₂).c₄ =
       ((16 * quadrupleKappa j₁ i₁ i₂ j₂ * (4 * quadrupleKappa j₁ i₁ i₂ j₂ * d ^ 2 -
@@ -106,8 +115,8 @@ theorem quadrupleFreyCurve_c₄ :
   push_cast
   ring
 
-/-- **The Frey curve of an equal-sum quadruple with nonzero outer and inner products and `κ ≠ 0` is
-elliptic.** -/
+/-- *The Frey curve of an equal-sum quadruple with nonzero outer and inner products and
+$`\kappa \ne 0` is elliptic.* -/
 theorem isElliptic_quadrupleFreyCurve (hs : i₁ + i₂ = j₁ + j₂)
     (hκ : quadrupleKappa j₁ i₁ i₂ j₂ ≠ 0) (hA : progressionPairProduct n d j₁ j₂ ≠ 0)
     (hB : progressionPairProduct n d i₁ i₂ ≠ 0) :
@@ -117,7 +126,7 @@ theorem isElliptic_quadrupleFreyCurve (hs : i₁ + i₂ = j₁ + j₂)
 
 variable {k ℓ : ℕ} {y : ℤ}
 
-/-- **The Frey curve of an equal-sum quadruple of a primitive solution is elliptic.** -/
+/-- *The Frey curve of an equal-sum quadruple of a primitive solution is elliptic.* -/
 theorem PrimitiveSolution.isElliptic_quadrupleFreyCurve (hS : PrimitiveSolution n d k y ℓ)
     (hm : (j₁, i₁, i₂, j₂) ∈ equalSumQuadruples k) :
     (quadrupleFreyCurve n d j₁ i₁ i₂ j₂).IsElliptic := by
@@ -129,7 +138,7 @@ theorem PrimitiveSolution.isElliptic_quadrupleFreyCurve (hS : PrimitiveSolution 
 /-! ### Valuations of the discriminant -/
 
 /-- At an odd prime, when the discriminant of the Frey curve of an equal-sum quadruple is nonzero,
-its valuation is `3 v_p(κ) + 2 v_p(A) + v_p(B)`. -/
+its valuation is $`3 v_p(\kappa) + 2 v_p(A) + v_p(B)`. -/
 theorem padicValRat_quadrupleFreyCurve_Δ (hs : i₁ + i₂ = j₁ + j₂) {p : ℕ} [hp : Fact p.Prime]
     (hp2 : p ≠ 2) (hΔ : (quadrupleFreyCurve n d j₁ i₁ i₂ j₂).Δ ≠ 0) :
     padicValRat p (quadrupleFreyCurve n d j₁ i₁ i₂ j₂).Δ =
@@ -149,9 +158,9 @@ theorem padicValRat_quadrupleFreyCurve_Δ (hs : i₁ + i₂ = j₁ + j₂) {p : 
   push_cast
   simp [padicValRat.mul, h64, hκ, ha, hb]
 
-/-- **At a prime at least the length and prime to `κ`, the exponent of a primitive progression
+/-- *At a prime at least the length and prime to $`\kappa`, the exponent of a primitive progression
 power divides the valuation of the discriminant of the Frey curve of each equal-sum
-quadruple.** -/
+quadruple.* -/
 theorem dvd_padicValRat_quadrupleFreyCurve_Δ (hgcd : n.gcd d = 1)
     (hprod : ∏ r ∈ Finset.range k, n.progressionTerm d r = y ^ ℓ)
     (hm : (j₁, i₁, i₂, j₂) ∈ equalSumQuadruples k) {p : ℕ} (hp : p.Prime) (hk : k ≤ p)

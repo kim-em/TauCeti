@@ -8,17 +8,22 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.Complex
 public import TauCeti.LinearAlgebra.QuadraticForm.SepClosed
 public import TauCeti.NumberTheory.QuadraticForm.Global.Predicates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex places in local-to-global statements for quadratic forms
 
-The local predicates `QuadraticForm.IsLocallyIsotropic`, `QuadraticForm.LocallyRepresentsScalar`,
-`QuadraticForm.LocallyRepresents`, and `QuadraticForm.LocallyEquivalent` only quantify over the
-finite and real places of a number field.  This file proves that each of them already implies the
-corresponding statement after scalar extension along the complex embedding of every infinite
-place; for `LocallyRepresents` and `LocallyEquivalent`, the forms are finite-dimensional and
-nondegenerate.  Consequently, adjoining complex clauses under these hypotheses changes none of
-the local-to-global statements formulated with them.
+The local predicates {name}`QuadraticForm.IsLocallyIsotropic`,
+{name}`QuadraticForm.LocallyRepresentsScalar`, {name}`QuadraticForm.LocallyRepresents`, and
+{name}`QuadraticForm.LocallyEquivalent` only quantify over the finite and real places of a number
+field. This file proves that each of them already implies the corresponding statement after scalar
+extension along the complex embedding of every infinite place; for
+{name (full := QuadraticForm.LocallyRepresents)}`LocallyRepresents` and
+{name (full := QuadraticForm.LocallyEquivalent)}`LocallyEquivalent`, the forms are
+finite-dimensional and nondegenerate. Consequently, adjoining complex clauses under these hypotheses
+changes none of the local-to-global statements formulated with them.
 
 The complex clause is supplied by the classification of quadratic forms over an algebraically
 closed field: rank at least two forces isotropy, a nonzero form represents every scalar, and
@@ -30,20 +35,21 @@ is stated for regular forms, where dimension is the only complex invariant.
 
 The complex half of the archimedean classification is therefore stated here as well: through a
 complex embedding a regular form is classified by its rank alone, and it is isometric to the
-standard sum of squares on `Fin n` exactly when its rank is `n`.  The predicate results below are
-consequences.  The real half, which needs the real-signature theory, lives in
-`TauCeti.NumberTheory.QuadraticForm.Global.Signature`.
+standard sum of squares on {forward_lean}`Fin n` exactly when its rank is $`n`. The predicate
+results below are consequences. The real half, which needs the real-signature theory, lives in
+{module -checked}`TauCeti.NumberTheory.QuadraticForm.Global.Signature`.
 
 ## Main results
 
-* `QuadraticForm.equivalent_atComplexEmbedding_iff_finrank_eq`: through a complex embedding
+* {forward}`QuadraticForm.equivalent_atComplexEmbedding_iff_finrank_eq`: through a complex embedding
   regular forms are classified by their rank.
-* `QuadraticForm.equivalent_atComplexEmbedding_weightedSumSquares_one_iff_finrank_eq`: the
-  localization is the standard sum of squares on `Fin n` exactly when the rank is `n`.
-* `QuadraticForm.IsLocallyIsotropic.not_anisotropic_atComplexEmbedding`
-* `QuadraticForm.LocallyRepresentsScalar.represents_atComplexEmbedding`
-* `QuadraticForm.LocallyRepresents.isRepresentedBy_atComplexEmbedding`
-* `QuadraticForm.LocallyEquivalent.equivalent_atComplexEmbedding`
+* {forward}`QuadraticForm.equivalent_atComplexEmbedding_weightedSumSquares_one_iff_finrank_eq`: the
+  localization is the standard sum of squares on {forward_lean}`Fin n` exactly when the rank is
+  $`n`.
+* {forward}`QuadraticForm.IsLocallyIsotropic.not_anisotropic_atComplexEmbedding`
+* {forward}`QuadraticForm.LocallyRepresentsScalar.represents_atComplexEmbedding`
+* {forward}`QuadraticForm.LocallyRepresents.isRepresentedBy_atComplexEmbedding`
+* {forward}`QuadraticForm.LocallyEquivalent.equivalent_atComplexEmbedding`
 -/
 
 public section
@@ -75,7 +81,7 @@ theorem equivalent_atComplexEmbedding_iff_finrank_eq [FiniteDimensional K V]
 
 omit [NumberField K] in
 /-- Through a complex embedding a regular quadratic form is isometric to the standard sum of
-squares on `Fin n` exactly when its global rank is `n`. -/
+squares on {lean}`Fin n` exactly when its global rank is {lean}`n`. -/
 @[simp]
 theorem equivalent_atComplexEmbedding_weightedSumSquares_one_iff_finrank_eq
     [FiniteDimensional K V]

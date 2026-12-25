@@ -10,30 +10,34 @@ public import TauCeti.NumberTheory.PrimeCounting.MediumPrimeProducts.Basic
 import Mathlib.Analysis.SpecialFunctions.Choose
 import TauCeti.Analysis.SpecialFunctions.Log.Asymptotics
 import TauCeti.NumberTheory.PrimeCounting.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The number of products of `m` primes in `[x / 2, x]`
+# The number of products of $`m` primes in $`[x / 2, x]`
 
-Let `k(x)` be the number of primes in `[x / 2, x]`. It differs from `π(x) - π(x / 2)` by at most
-one (`TauCeti.primeCounting_le_card_mediumPrimes_add_primeCounting` and
-`TauCeti.card_mediumPrimes_add_primeCounting_le_primeCounting_add_one`), and the prime number
-theorem at the two scales `x` and `x / 2`, in the form
-`TauCeti.tendsto_primeCounting_mul_sub_mul_div`, gives `(π(x) - π(x / 2)) / (x / log x) → 1 / 2`.
-Hence `k(x) ∼ x / (2 log x)`.
+Let $`k(x)` be the number of primes in $`[x / 2, x]`. It differs from $`\pi(x) - \pi(x / 2)` by at
+most one ({name}`TauCeti.primeCounting_le_card_mediumPrimes_add_primeCounting` and
+{name}`TauCeti.card_mediumPrimes_add_primeCounting_le_primeCounting_add_one`), and the prime number
+theorem at the two scales $`x` and $`x / 2`, in the form
+{name}`TauCeti.tendsto_primeCounting_mul_sub_mul_div`, gives
+$`(\pi(x) - \pi(x / 2)) / (x / \log x) \to 1 / 2`. Hence $`k(x) \sim x / (2 \log x)`.
 
-The set `N_m(x)` of products of `m` distinct primes of `[x / 2, x]` has `k(x).choose m` elements
-(`TauCeti.card_mediumPrimeProducts`), and Mathlib's `isEquivalent_choose` gives
-`n.choose m ∼ n ^ m / m!` for fixed `m`. Composing with `k(x) → ∞`, it follows that
+The set $`N_m(x)` of products of $`m` distinct primes of $`[x / 2, x]` has $`\binom{k(x)}{m}`
+elements ({name}`TauCeti.card_mediumPrimeProducts`), and Mathlib's {name}`isEquivalent_choose` gives
+$`\binom{n}{m} \sim n^m / m!` for fixed $`m`. Composing with $`k(x) \to \infty`, it follows that
 
-  `#N_m(x) ∼ (x / log x) ^ m / (2 ^ m * m!)`
+  $`\# N_m(x) \sim (x / \log x)^m / (2^m \cdot m!)`
 
-as `x → ∞`, for each fixed `m`.
+as $`x \to \infty`, for each fixed $`m`.
 
 ## Main results
 
-* `TauCeti.isEquivalent_card_mediumPrimes`: `k(x) ∼ x / (2 log x)`.
-* `TauCeti.tendsto_card_mediumPrimes_atTop`: `k(x)` tends to infinity.
-* `TauCeti.isEquivalent_card_mediumPrimeProducts`: `#N_m(x) ∼ (x / log x) ^ m / (2 ^ m * m!)`.
+* {forward}`TauCeti.isEquivalent_card_mediumPrimes`: $`k(x) \sim x / (2 \log x)`.
+* {forward}`TauCeti.tendsto_card_mediumPrimes_atTop`: $`k(x)` tends to infinity.
+* {forward}`TauCeti.isEquivalent_card_mediumPrimeProducts`:
+  $`\# N_m(x) \sim (x / \log x)^m / (2^m \cdot m!)`.
 
 ## References
 
@@ -48,7 +52,7 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The number of primes in `[x / 2, x]`, divided by `x / log x`, tends to `1 / 2`. -/
+/-- The number of primes in $`[x / 2, x]`, divided by $`x / \log x`, tends to $`1 / 2`. -/
 private theorem tendsto_card_mediumPrimes_div_div_log :
     Tendsto (fun x : ℝ ↦ (#(mediumPrimes x) : ℝ) / (x / Real.log x)) atTop (𝓝 (1 / 2)) := by
   have hden : Tendsto (fun x : ℝ ↦ x / Real.log x) atTop atTop := TauCeti.Real.tendsto_div_log_atTop
@@ -72,8 +76,8 @@ private theorem tendsto_card_mediumPrimes_div_div_log :
     rw [← one_div, ← add_div]
     exact div_le_div_of_nonneg_right (by linarith) hx.le
 
-/-- **The prime number theorem in `[x / 2, x]`**: the number of primes in `[x / 2, x]` is
-asymptotic to `x / (2 log x)`. -/
+/-- *The prime number theorem in $`[x / 2, x]`*: the number of primes in $`[x / 2, x]` is
+asymptotic to $`x / (2 \log x)`. -/
 theorem isEquivalent_card_mediumPrimes :
     (fun x : ℝ ↦ (#(mediumPrimes x) : ℝ)) ~[atTop] fun x ↦ x / (2 * Real.log x) := by
   have h2 : Tendsto (fun x : ℝ ↦ 2 * ((#(mediumPrimes x) : ℝ) / (x / Real.log x))) atTop
@@ -83,7 +87,7 @@ theorem isEquivalent_card_mediumPrimes :
   simp only [Pi.div_apply, div_eq_mul_inv, mul_inv, inv_inv]
   ring
 
-/-- The number of primes in `[x / 2, x]` tends to infinity with `x`. -/
+/-- The number of primes in $`[x / 2, x]` tends to infinity with $`x`. -/
 theorem tendsto_card_mediumPrimes_atTop :
     Tendsto (fun x : ℝ ↦ #(mediumPrimes x)) atTop atTop := by
   have hden : Tendsto (fun x : ℝ ↦ x / (2 * Real.log x)) atTop atTop := by
@@ -92,8 +96,8 @@ theorem tendsto_card_mediumPrimes_atTop :
     rw [div_div, mul_comm]
   exact tendsto_natCast_atTop_iff.1 (isEquivalent_card_mediumPrimes.symm.tendsto_atTop hden)
 
-/-- For each fixed `m`, the number of products of `m` distinct primes in `[x / 2, x]` is
-asymptotic to `(x / log x) ^ m / (2 ^ m * m!)`. -/
+/-- For each fixed {lean}`m`, the number of products of {lean}`m` distinct primes in $`[x / 2, x]`
+is asymptotic to $`(x / \log x)^m / (2^m \cdot m!)`. -/
 theorem isEquivalent_card_mediumPrimeProducts (m : ℕ) :
     (fun x : ℝ ↦ (#(mediumPrimeProducts x m) : ℝ)) ~[atTop]
       fun x ↦ (x / Real.log x) ^ m / (2 ^ m * m.factorial) := by

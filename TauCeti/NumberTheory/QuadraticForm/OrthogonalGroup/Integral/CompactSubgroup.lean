@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.Integral.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.OrthogonalBasis
 import Mathlib.Topology.Order.Compact
 
+set_option doc.verso true
+
 /-!
 # Compact orthogonal subgroups containing coordinate reflections
 
@@ -23,7 +25,7 @@ of finitely many reflections, rather than imposed as an additional hypothesis.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §43 and §101.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §43 and §101.
 -/
 
 public section
@@ -39,9 +41,10 @@ variable {p : ℕ} [Fact p.Prime] {V ι : Type*}
   (Q : QuadraticForm ℚ_[p] V) (b : Basis ι ℚ_[p] V)
 
 omit [DecidableEq ι] in
-/-- If the coordinates of the images of the basis vectors under the elements of a subgroup `H`
-containing the coordinate reflections are bounded by `C`, with `C i` attained at `a i`, then
-the `(i, j)` matrix entries of any `g ∈ H` satisfy `‖g_{ij}‖ * C i ≤ C j`. -/
+/-- If the coordinates of the images of the basis vectors under the elements of a subgroup {lean}`H`
+containing the coordinate reflections are bounded by {lean}`C`, with {lean}`C i` attained at
+{lean}`a i`, then the $`(i, j)` matrix entries of any $`g \in H` satisfy
+$`\|g_{ij}\| \cdot C(i) \le C(j)`. -/
 private theorem norm_repr_apply_mul_le
     [∀ i, Invertible (Q (b i))] (hb : ∀ i j, i ≠ j → Q.IsOrtho (b i) (b j))
     (htwo : ‖(2 : ℚ_[p])‖ = 1) (H : Subgroup (orthogonalGroup Q))
@@ -73,9 +76,10 @@ private theorem norm_repr_apply_mul_le
     exact hk.trans (max_le h₁ h₂)
   simpa only [hproj, norm_smul, norm_mul, htwo, one_mul, F, hC] using hle
 
-/-- If the matrix entries of every element of a subgroup `H` satisfy `‖g_{ij}‖ * C i ≤ C j` for
-positive `C`, and orthogonality gives `‖g_{ij}‖ = ‖(g⁻¹)_{ji}‖`, then all entries of elements of
-`H` have norm at most `1`. -/
+/-- If the matrix entries of every element of a subgroup {lean}`H` satisfy
+$`\|g_{ij}\| \cdot C(i) \le C(j)` for positive {lean}`C`, and orthogonality gives
+$`\|g_{ij}\| = \|(g^{-1})_{ji}\|`, then all entries of elements of {lean}`H` have norm at most $`1`.
+-/
 private theorem norm_toMatrix_le_one
     (hb : ∀ i j, i ≠ j → Q.IsOrtho (b i) (b j)) (hunit : ∀ i, ‖Q (b i)‖ = 1)
     (htwo : ‖(2 : ℚ_[p])‖ = 1) (H : Subgroup (orthogonalGroup Q)) {C : ι → ℝ}

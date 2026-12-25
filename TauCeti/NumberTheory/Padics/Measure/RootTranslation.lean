@@ -10,11 +10,13 @@ public import Mathlib.RingTheory.PowerSeries.Evaluation
 public import Mathlib.RingTheory.MvPowerSeries.LinearTopology
 import Mathlib.RingTheory.PowerSeries.Inverse
 
+set_option doc.verso true
+
 /-!
 # Integral root translation of power series
 
-For a `p`-th root of unity `ζ` in the integers of `ℂ_p`, substitution at
-`ζ ^ i * (1 + X) - 1` is defined on every integral power series. Its constant term
+For a $`p`-th root of unity $`\zeta` in the integers of $`\mathbb{C}_p`, substitution at
+$`\zeta^i \cdot (1 + X) - 1` is defined on every integral power series. Its constant term
 is topologically nilpotent but need not be zero, so this is topological evaluation,
 not formal substitution. The resulting homomorphism is continuous for the
 coefficientwise topologies and is given by a convergent sum of translated monomials.
@@ -22,7 +24,7 @@ These translations are the summands in integral root-of-unity averaging.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
   §3.5.3–5, equations (3-5), (3-6), (3-9).
 -/
 
@@ -45,7 +47,7 @@ theorem hasEval_rootTranslation (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1) (i : ℕ)
     map_add, map_one, constantCoeff_X, add_zero, mul_one] using
     PadicComplex.isTopologicallyNilpotent_sub_one p (ζ ^ i) hi
 
-/-- Integral translation `F(X) ↦ F(ζ ^ i * (1 + X) - 1)`, by topological evaluation. -/
+/-- Integral translation $`F(X) \mapsto F(\zeta^i \cdot (1 + X) - 1)`, by topological evaluation. -/
 noncomputable def rootTranslation (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1) (i : ℕ) :
     PowerSeries ℤ_[p] →+* PowerSeries 𝓞_ℂ_[p] :=
   eval₂Hom (φ := C.comp (integralCoefficientMap p))
@@ -67,7 +69,7 @@ theorem continuous_rootTranslation (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1) (i : �
     (PowerSeries.WithPiTopology.continuous_C.comp
       (continuous_integralCoefficientMap p)) (hasEval_rootTranslation p ζ hζ i)
 
-/-- On polynomials, root translation is polynomial evaluation at `ζ ^ i * (1 + X) - 1`. -/
+/-- On polynomials, root translation is polynomial evaluation at $`\zeta^i \cdot (1 + X) - 1`. -/
 @[simp]
 theorem rootTranslation_coe (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1) (i : ℕ)
     (P : Polynomial ℤ_[p]) :
@@ -75,7 +77,7 @@ theorem rootTranslation_coe (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1) (i : ℕ)
       P.eval₂ (C.comp (integralCoefficientMap p)) (C (ζ ^ i) * (1 + X) - 1) := by
   rw [rootTranslation_apply, eval₂_coe]
 
-/-- On polynomials, extending a root translation to `ℂ_p` gives evaluation at the same
+/-- On polynomials, extending a root translation to $`\mathbb{C}_p` gives evaluation at the same
 translated variable with the canonical p-adic coefficient inclusion. -/
 -- Apply this before `rootTranslation_coe` normalizes the inner translation.
 @[simp↓]
@@ -90,8 +92,9 @@ theorem map_rootTranslation_coe (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1) (i : ℕ)
   ext a
   simp
 
-/-- A polynomial with unit constant term stays a unit after an integral root translation
-and extension of coefficients to `ℂ_p`. In particular the translated denominator is nonzero. -/
+/-- A polynomial with unit constant term stays a unit after an integral root translation and
+extension of coefficients to $`\mathbb{C}_p`. In particular the translated denominator is nonzero.
+-/
 theorem isUnit_eval₂_rootTranslation (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1) (i : ℕ)
     (Q : Polynomial ℤ_[p]) (hQ : IsUnit (Q.coeff 0)) :
     IsUnit (Q.eval₂ (C.comp ((algebraMap ℚ_[p] ℂ_[p]).comp PadicInt.Coe.ringHom))
@@ -101,7 +104,7 @@ theorem isUnit_eval₂_rootTranslation (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1) (i
   simpa only [map_rootTranslation_coe] using
     (hunit.map (rootTranslation p ζ hζ i)).map (PowerSeries.map (𝓞_ℂ_[p]).subtype)
 
-/-- Root translation sends `X` to the translated variable `ζ ^ i * (1 + X) - 1`. -/
+/-- Root translation sends {name}`X` to the translated variable $`\zeta^i \cdot (1 + X) - 1`. -/
 @[simp]
 theorem rootTranslation_X (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1) (i : ℕ) :
     rootTranslation p ζ hζ i X = C (ζ ^ i) * (1 + X) - 1 := by
@@ -113,7 +116,7 @@ theorem rootTranslation_C (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1) (i : ℕ) (a : 
     rootTranslation p ζ hζ i (C a) = C (integralCoefficientMap p a) := by
   rw [rootTranslation_apply, eval₂_C, RingHom.comp_apply]
 
-/-- Root translation sends `(1 + X) ^ n` to `(ζ ^ i * (1 + X)) ^ n`. -/
+/-- Root translation sends $`(1 + X)^n` to $`(\zeta^i \cdot (1 + X))^n`. -/
 @[simp]
 theorem rootTranslation_one_add_X_pow (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1) (i n : ℕ) :
     rootTranslation p ζ hζ i ((1 + X) ^ n) = (C (ζ ^ i) * (1 + X)) ^ n := by
@@ -148,7 +151,7 @@ theorem rootTranslation_zero_apply (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1)
     simp only [pow_zero, map_one, one_mul, add_sub_cancel_left]
     rw [← Polynomial.eval₂_map, Polynomial.eval₂_C_X_eq_coe, Polynomial.polynomial_map_coe]
 
-/-! Sanity checks: the zeroth translation fixes `X`; the dyadic first translation retains its
+/-! Sanity checks: the zeroth translation fixes {name}`X`; the dyadic first translation retains its
 nonzero constant term and its root-of-unity scalar. -/
 
 example (ζ : 𝓞_ℂ_[p]) (hζ : ζ ^ p = 1) :

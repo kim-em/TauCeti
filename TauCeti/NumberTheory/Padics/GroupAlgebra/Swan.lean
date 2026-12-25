@@ -22,31 +22,34 @@ import TauCeti.RepresentationTheory.OfModule
 import TauCeti.RingTheory.Ideal.Operations
 import TauCeti.RingTheory.Jacobson.Semiprimary
 import TauCeti.RingTheory.Semisimple.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Swan's theorem for `ℤ_p[G]`
+# Swan's theorem for $`\mathbb{Z}_p[G]`
 
-For a finite group `G`, two finitely generated projective `ℤ_p[G]`-modules are isomorphic when
-their rationalizations are isomorphic. This is Swan's theorem, NSW (5.6.10)(ii).
+For a finite group $`G`, two finitely generated projective $`\mathbb{Z}_p[G]`-modules are isomorphic
+when their rationalizations are isomorphic. This is Swan's theorem, NSW (5.6.10)(ii).
 
-The proof first detects the reductions modulo `p` by counting maps to every simple
-`𝔽_p[G]`-module. Those counts are dimensions of invariant spaces in conjugation
+The proof first detects the reductions modulo $`p` by counting maps to every simple
+$`\mathbb{F}_p[G]`-module. Those counts are dimensions of invariant spaces in conjugation
 representations. Projective lifts turn the dimensions into integral invariant ranks, which the
-character formula computes from traces. Traces at `p`-singular elements vanish for projective
-modules. For a `p`-regular element, restriction to its cyclic subgroup reduces trace equality to
-the prime-to-`p` case of Swan's theorem. The resulting equivalence modulo `p` lifts to an
+character formula computes from traces. Traces at $`p`-singular elements vanish for projective
+modules. For a $`p`-regular element, restriction to its cyclic subgroup reduces trace equality to
+the prime-to-$`p` case of Swan's theorem. The resulting equivalence modulo $`p` lifts to an
 integral equivalence because both modules are projective.
 
 ## Main result
 
-* `TauCeti.nonempty_linearEquiv_of_projective_of_tensorRat`: finitely generated projective
-  `ℤ_p[G]`-modules with isomorphic rationalizations are isomorphic.
+* {forward}`TauCeti.nonempty_linearEquiv_of_projective_of_tensorRat`: finitely generated projective
+  $`\mathbb{Z}_p[G]`-modules with isomorphic rationalizations are isomorphic.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   Proposition (5.6.10)(ii).
-* R. G. Swan, *Induced representations and projective modules*, Ann. of Math. 71 (1960).
+* R. G. Swan, _Induced representations and projective modules_, Ann. of Math. 71 (1960).
 -/
 
 open scoped TensorProduct Pointwise MonoidAlgebra
@@ -58,11 +61,11 @@ attribute [local instance] padicReductionModule
 
 section Helpers
 
-/-- **Swan's theorem for a subgroup of order prime to `p`, modulo `p`.** If the rationalizations of
-two finitely generated projective `ℤ_p[G]`-modules `M` and `N` are isomorphic, then on a subgroup
-`C` of order prime to `p` the reductions `M / pM` and `N / pN` are isomorphic as
-`𝔽_p`-representations: there is an `𝔽_p`-linear isomorphism that commutes with the action of
-every element of `C`. -/
+/-- *Swan's theorem for a subgroup of order prime to {lean}`p`, modulo {lean}`p`.* If the
+rationalizations of two finitely generated projective $`\mathbb{Z}_p[G]`-modules {lean}`M` and
+{lean}`N` are isomorphic, then on a subgroup {lean}`C` of order prime to {lean}`p` the reductions
+$`M / pM` and $`N / pN` are isomorphic as $`\mathbb{F}_p`-representations: there is an
+$`\mathbb{F}_p`-linear isomorphism that commutes with the action of every element of {lean}`C`. -/
 private theorem exists_linearEquiv_commute_reduction_of_not_dvd (p : ℕ) [Fact p.Prime]
     {G : Type u} [Group G] [Finite G] (C : Subgroup G) (hC : ¬p ∣ Nat.card C)
     (M : Type v) (N : Type w) [AddCommGroup M] [Module ℤ_[p] M]
@@ -124,10 +127,11 @@ private theorem exists_linearEquiv_commute_reduction_of_not_dvd (p : ℕ) [Fact 
     Representation.map_ofModule'_comp C.subtype (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) e.toLinearMap
       ⟨c, hc⟩ x⟩
 
-/-- **Counting maps to a finite module.** The reductions modulo `p` of two finitely generated
-projective `ℤ_p[G]`-modules with isomorphic rationalizations have the same number of `𝔽_p[G]`-maps
-to every finite `𝔽_p[G]`-module `S`. Projective lifts turn these counts into invariant ranks of
-conjugation representations, which the characters of the lifts determine. -/
+/-- *Counting maps to a finite module.* The reductions modulo {lean}`p` of two finitely generated
+projective $`\mathbb{Z}_p[G]`-modules with isomorphic rationalizations have the same number of
+$`\mathbb{F}_p[G]`-maps to every finite $`\mathbb{F}_p[G]`-module {lean}`S`. Projective lifts turn
+these counts into invariant ranks of conjugation representations, which the characters of the lifts
+determine. -/
 private theorem natCard_linearMap_reduction_eq_of_tensorRat (p : ℕ) [Fact p.Prime]
     {G : Type u} [Group G] [Finite G] (M : Type v) (N : Type w) [AddCommGroup M]
     [Module ℤ_[p] M] [Module (MonoidAlgebra ℤ_[p] G) M]
@@ -195,8 +199,8 @@ end Helpers
 
 public section
 
-/-- **Swan's theorem for `ℤ_p[G]`** (NSW (5.6.10)(ii)). Two finitely generated projective
-`ℤ_p[G]`-modules with isomorphic rationalizations are isomorphic. -/
+/-- *Swan's theorem for $`\mathbb{Z}_p[G]`* (NSW (5.6.10)(ii)). Two finitely generated projective
+$`\mathbb{Z}_p[G]`-modules with isomorphic rationalizations are isomorphic. -/
 theorem nonempty_linearEquiv_of_projective_of_tensorRat
     (p : ℕ) [Fact p.Prime] {G : Type u} [Group G] [Finite G]
     (M : Type v) (N : Type w) [AddCommGroup M] [Module ℤ_[p] M]

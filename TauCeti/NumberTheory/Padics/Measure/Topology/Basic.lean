@@ -7,6 +7,8 @@ module
 
 public import Mathlib.NumberTheory.Padics.Measure.Topology
 
+set_option doc.verso true
+
 /-!
 # Evaluation in the weak topology of measures
 

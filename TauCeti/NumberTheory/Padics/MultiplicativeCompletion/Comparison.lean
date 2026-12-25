@@ -8,16 +8,18 @@ module
 public import TauCeti.NumberTheory.Padics.Completion
 public import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.AdicCompletion
 
+set_option doc.verso true
+
 /-!
 # Topological comparison of the two unit completions
 
-The tower `TauCeti.padicCompletionUnits p L` has the subspace topology from the product
-of the power-class groups `Lˣ ⧸ (Lˣ)^(p^n)`. Each group has the quotient topology from
-`Lˣ`, whose topology is induced by `Units.embedProduct L`, the embedding
-`u ↦ (↑u, MulOpposite.op ↑u⁻¹)` into `L × Lᵐᵒᵖ`. The target of the comparison carries
-the inverse-limit topology from the scope `TauCeti.PadicCompletion`.
+The tower {name}`TauCeti.padicCompletionUnits` of $`p` and $`L` has the subspace topology from the
+product of the power-class groups $`L^x / (L^x)^{p^n}`. Each group has the quotient topology from
+$`L^x`, whose topology is induced by {name}`Units.embedProduct` for $`L`, the embedding
+$`u \mapsto (u, \operatorname{op}(u^{-1}))` into $`L \times L^{mop}`. The target of the comparison
+carries the inverse-limit topology from the scope {name}`TauCeti.PadicCompletion`.
 
-The inverse of `TauCeti.padicCompletionUnitsAdicEquiv` is continuous for any topology on
+The inverse of {name}`TauCeti.padicCompletionUnitsAdicEquiv` is continuous for any topology on
 the monoid. In the forward direction we need the power-class quotients to be discrete,
 as happens for a discrete monoid or for the multiplicative group of a mixed-characteristic
 local field. In this case the comparison is an isomorphism of topological p-adic modules.
@@ -34,7 +36,7 @@ open scoped PadicCompletion
 variable (p : ℕ) (L : Type*) [CommMonoid L] [TopologicalSpace L]
 
 /-- The inverse comparison is continuous from the adic topology to the subspace topology
-on the tower of power classes for any topology on `L`. -/
+on the tower of power classes for any topology on {lean}`L`. -/
 @[fun_prop]
 theorem continuous_padicCompletionUnitsAdicEquiv_symm :
     Continuous (padicCompletionUnitsAdicEquiv p L).symm := by

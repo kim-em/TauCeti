@@ -12,15 +12,16 @@ import TauCeti.Algebra.Group.Primary.Card
 import TauCeti.Algebra.Module.Submodule.Finite
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 
+set_option doc.verso true
+
 /-!
 # Relative indices of localized lattices
 
-For a full integer lattice `L` and a finitely generated `ℤ`-submodule `M` of the same
-rational vector space, the map
-`x ↦ 1 ⊗ x` identifies the `p`-primary component of `M / (L ∩ M)` with the quotient
-of `Mₚ` by `Lₚ ∩ Mₚ` inside the completed space. In particular the local relative
-index is exactly the `p`-part of the global one. Taking `M` to be a dual lattice
-then detects self-duality at each prime.
+For a full integer lattice $`L` and a finitely generated $`\mathbb{Z}`-submodule $`M` of the same
+rational vector space, the map $`x \mapsto 1 \otimes x` identifies the $`p`-primary component of
+$`M / (L \cap M)` with the quotient of $`M_p` by $`L_p \cap M_p` inside the completed space. In
+particular the local relative index is exactly the $`p`-part of the global one. Taking $`M` to be a
+dual lattice then detects self-duality at each prime.
 -/
 
 public section
@@ -52,8 +53,8 @@ theorem padicLocalizationQuotientMap_mk (x : M) :
 
 variable [L.IsFullLattice ℚ]
 
-/-- A vector whose `p`-power multiple belongs to the lattice is integral globally
-if it is integral at `p`. -/
+/-- A vector whose {lean}`p`-power multiple belongs to the lattice is integral globally
+if it is integral at {lean}`p`. -/
 theorem mem_of_one_tmul_mem_padicLocalization_of_pow_smul_mem {x : V} {k : ℕ}
     (hx : (1 : ℚ_[p]) ⊗ₜ[ℚ] x ∈ L.padicLocalization p) (hk : p ^ k • x ∈ L) :
     x ∈ L := by
@@ -67,7 +68,7 @@ theorem mem_of_one_tmul_mem_padicLocalization_of_pow_smul_mem {x : V} {k : ℕ}
   rw [TensorProduct.tmul_smul, ← Nat.cast_smul_eq_nsmul ℤ_[q], Nat.cast_pow] at hq
   exact (smul_mem_iff_of_isUnit _ (hu.pow k)).mp hq
 
-/-- Localization is injective on the `p`-primary component of the relative quotient. -/
+/-- Localization is injective on the {lean}`p`-primary component of the relative quotient. -/
 theorem padicLocalizationQuotientMap_comp_primaryComponent_injective :
     Function.Injective ((L.padicLocalizationQuotientMap M p).comp
       (AddCommGroup.primaryComponent _ p).subtype) := by
@@ -83,7 +84,7 @@ theorem padicLocalizationQuotientMap_comp_primaryComponent_injective :
 
 variable [M.IsLattice ℚ]
 
-/-- Every local quotient class lifts to a global `p`-primary class. -/
+/-- Every local quotient class lifts to a global {lean}`p`-primary class. -/
 theorem padicLocalizationQuotientMap_comp_primaryComponent_surjective :
     Function.Surjective ((L.padicLocalizationQuotientMap M p).comp
       (AddCommGroup.primaryComponent _ p).subtype) := by
@@ -106,7 +107,7 @@ theorem padicLocalizationQuotientMap_comp_primaryComponent_surjective :
         using hk y y.property)
   exact ⟨⟨z', hz'⟩, heq.trans hz⟩
 
-/-- Restricting the map to the `p`-primary component gives an isomorphism onto the
+/-- Restricting the map to the {lean}`p`-primary component gives an isomorphism onto the
 entire local quotient. Neither lattice has to contain the other. -/
 noncomputable def primaryComponentEquivPadicLocalizationQuotient :
     AddCommGroup.primaryComponent (M ⧸ (L.submoduleOf M).toAddSubgroup) p ≃+
@@ -123,7 +124,8 @@ theorem primaryComponentEquivPadicLocalizationQuotient_apply
       L.padicLocalizationQuotientMap M p x.val :=
   AddEquiv.ofBijective_apply _ _ _
 
-/-- The relative index in the completion is the `p`-part of the relative index over `ℤ`. -/
+/-- The relative index in the completion is the {lean}`p`-part of the relative index over
+$`\mathbb{Z}`. -/
 theorem relIndex_padicLocalization :
     (L.padicLocalization p).toAddSubgroup.relIndex (M.padicLocalization p).toAddSubgroup =
       p ^ (L.toAddSubgroup.relIndex M.toAddSubgroup).factorization p := by
@@ -132,7 +134,7 @@ theorem relIndex_padicLocalization :
     TauCeti.AddCommGroup.natCard_primaryComponent _ (Fact.out : p.Prime),
     natCard_quotient_submoduleOf]
 
-/-- Local containment is equivalent to the relative index being prime to `p`. -/
+/-- Local containment is equivalent to the relative index being prime to {lean}`p`. -/
 theorem padicLocalization_le_iff_not_dvd_relIndex :
     M.padicLocalization p ≤ L.padicLocalization p ↔
       ¬p ∣ L.toAddSubgroup.relIndex M.toAddSubgroup := by

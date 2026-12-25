@@ -8,29 +8,31 @@ module
 public import Mathlib.FieldTheory.Finite.Basic
 public import TauCeti.Data.Nat.Prime.Basic
 
+set_option doc.verso true
+
 /-!
 # Primitive prime divisors and multiplicative orders
 
 A prime not dividing the denominator divides a difference of powers exactly when the
 multiplicative order of the ratio of the bases divides the exponent. For coprime natural
 bases, a prime divisor is primitive exactly when that order equals the exponent. In
-particular, a primitive prime divisor at exponent `n` is congruent to `1` modulo `n`
-and is larger than `n`.
+particular, a primitive prime divisor at exponent $`n` is congruent to $`1` modulo $`n`
+and is larger than $`n`.
 
 The integer criterion needs no ordering of the bases. Its natural-number version assumes
-`b ≤ a`, so that subtraction does not truncate. Only the denominator must be nonzero
-modulo the prime for the criterion itself; the ratio has positive order modulo `p` iff neither
-base vanishes modulo `p`. Both divisibility criteria include exponent zero. At an even exponent
-`2 * n` (`0 < n`), `a ^ (2 * n) - b ^ (2 * n) = (a ^ n + b ^ n) * (a ^ n - b ^ n)` identifies
-primitive prime divisors of `a ^ (2 * n) - b ^ (2 * n)` with primes dividing `a ^ n + b ^ n` and
-no `a ^ k - b ^ k` for `0 < k < 2 * n`, and for `b ≤ a` (without coprimality) with primes not
-dividing `a * b` at which `a / b` has order `2 * n`.
+$`b \le a`, so that subtraction does not truncate. Only the denominator must be nonzero
+modulo the prime for the criterion itself; the ratio has positive order modulo $`p` iff neither
+base vanishes modulo $`p`. Both divisibility criteria include exponent zero. At an even exponent
+$`2 \cdot n` ($`0 < n`), $`a^{2 \cdot n} - b^{2 \cdot n} = (a^n + b^n) \cdot (a^n - b^n)` identifies
+primitive prime divisors of $`a^{2 \cdot n} - b^{2 \cdot n}` with primes dividing $`a^n + b^n` and
+no $`a^k - b^k` for $`0 < k < 2 \cdot n`, and for $`b \le a` (without coprimality) with primes not
+dividing $`a \cdot b` at which $`a / b` has order $`2 \cdot n`.
 
 ## References
 
-* G. D. Birkhoff and H. S. Vandiver, *On the integral divisors of aⁿ − bⁿ*,
+* G. D. Birkhoff and H. S. Vandiver, _On the integral divisors of aⁿ − bⁿ_,
   Annals of Mathematics (2) 5 (1904), 173–180, Theorem I.
-* M. Roitman, *On Zsigmondy primes*, Proceedings of the American Mathematical Society
+* M. Roitman, _On Zsigmondy primes_, Proceedings of the American Mathematical Society
   125 (1997), 1913–1919, p. 1913.
 -/
 
@@ -38,9 +40,9 @@ public section
 
 namespace Nat.Prime
 
-/-- For a prime `p` not dividing `b`, `p` divides `a ^ k - b ^ k` iff the order of
-`a * b⁻¹` in `ZMod p` divides `k`. No ordering of the integer bases is needed.
-The inverse in the conclusion is `ZMod.inv`, so the statement needs no primality instance. -/
+/-- For a prime {lean}`p` not dividing {lean}`b`, {lean}`p` divides $`a^k - b^k` iff the order of
+$`a \cdot b^{-1}` in {lean}`ZMod p` divides {lean}`k`. No ordering of the integer bases is needed.
+The inverse in the conclusion is {name}`ZMod.inv`, so the statement needs no primality instance. -/
 theorem int_dvd_pow_sub_pow_iff_orderOf_dvd {p : ℕ} (hp : p.Prime)
     {a b : ℤ} (hb : ¬ (p : ℤ) ∣ b) (k : ℕ) :
     (p : ℤ) ∣ a ^ k - b ^ k ↔
@@ -53,7 +55,7 @@ theorem int_dvd_pow_sub_pow_iff_orderOf_dvd {p : ℕ} (hp : p.Prime)
   simp [← div_eq_mul_inv, div_pow, div_eq_one_iff_eq (pow_ne_zero k hb0), sub_eq_zero]
 
 /-- A prime divides a natural difference of powers exactly at multiples of the order of
-the ratio modulo that prime. Only the denominator is required to be prime to `p`. -/
+the ratio modulo that prime. Only the denominator is required to be prime to {lean}`p`. -/
 theorem dvd_pow_sub_pow_iff_orderOf_dvd {p : ℕ} (hp : p.Prime)
     {a b : ℕ} (hba : b ≤ a) (hb : ¬ p ∣ b) (k : ℕ) :
     p ∣ a ^ k - b ^ k ↔
@@ -64,7 +66,7 @@ theorem dvd_pow_sub_pow_iff_orderOf_dvd {p : ℕ} (hp : p.Prime)
   simpa only [Int.cast_natCast] using
     hp.int_dvd_pow_sub_pow_iff_orderOf_dvd (a := (a : ℤ)) hb' k
 
-/-- The order of the ratio of two bases prime to `p` divides `p - 1`. -/
+/-- The order of the ratio of two bases prime to {lean}`p` divides $`p - 1`. -/
 theorem orderOf_ratio_dvd_sub_one {p : ℕ} (hp : p.Prime)
     {a b : ℕ} (hab : ¬ p ∣ a * b) :
     orderOf ((a : ZMod p) * (b : ZMod p)⁻¹) ∣ p - 1 := by
@@ -89,9 +91,9 @@ theorem orderOf_ratio_pos {p : ℕ} (hp : p.Prime)
   Nat.pos_of_dvd_of_pos (hp.orderOf_ratio_dvd_sub_one hab)
     (Nat.sub_pos_of_lt hp.one_lt)
 
-/-- Modulo a prime `p`, the ratio `a / b` has positive order iff `p` divides neither base. The
-hypothesis `p.Prime` is sharp: `p = 0`, `p = 1` and `p = 10` (at `a = 1`, `b = 4`) each fail one
-direction. -/
+/-- Modulo a prime {lean}`p`, the ratio $`a / b` has positive order iff {lean}`p` divides neither
+base. The hypothesis {lean}`p.Prime` is sharp: $`p = 0`, $`p = 1` and $`p = 10` (at $`a = 1`,
+$`b = 4`) each fail one direction. -/
 theorem orderOf_ratio_pos_iff {p : ℕ} (hp : p.Prime) {a b : ℕ} :
     0 < orderOf ((a : ZMod p) * (b : ZMod p)⁻¹) ↔ ¬ p ∣ a * b := by
   refine ⟨fun hpos hmul => hpos.ne' ?_, hp.orderOf_ratio_pos⟩
@@ -100,8 +102,8 @@ theorem orderOf_ratio_pos_iff {p : ℕ} (hp : p.Prime) {a b : ℕ} :
   · rw [(ZMod.natCast_eq_zero_iff a p).2 ha, zero_mul, orderOf_zero]
   · rw [(ZMod.natCast_eq_zero_iff b p).2 hb, inv_zero, mul_zero, orderOf_zero]
 
-/-- If a prime not dividing `b` is primitive at positive exponent `n`, then the ratio of
-bases has order `n` modulo that prime. The inequality prevents truncated subtraction. -/
+/-- If a prime not dividing {lean}`b` is primitive at positive exponent {lean}`n`, then the ratio of
+bases has order {lean}`n` modulo that prime. The inequality prevents truncated subtraction. -/
 theorem orderOf_ratio_eq_of_primitive {p : ℕ} (hp : p.Prime)
     {a b n : ℕ} (hba : b ≤ a) (hb : ¬ p ∣ b) (hn : 0 < n)
     (hdiv : p ∣ a ^ n - b ^ n)
@@ -115,9 +117,10 @@ theorem orderOf_ratio_eq_of_primitive {p : ℕ} (hp : p.Prime)
       ((hp.dvd_pow_sub_pow_iff_orderOf_dvd hba hb k).mpr
         (orderOf_dvd_of_pow_eq_one hpow))
 
-/-- If `a / b` has order `n` modulo a prime `p` and `b ≤ a`, then `p` divides `a ^ n - b ^ n` and
-none of `a ^ k - b ^ k` for `0 < k < n`. Neither coprimality nor `0 < n` is needed: at `n = 0`,
-`a ^ 0 - b ^ 0 = 0`, and for `0 < n` positivity of the order forces `¬ p ∣ a * b`. -/
+/-- If $`a / b` has order {lean}`n` modulo a prime {lean}`p` and $`b \le a`, then {lean}`p` divides
+$`a^n - b^n` and none of $`a^k - b^k` for $`0 < k < n`. Neither coprimality nor $`0 < n` is needed:
+at $`n = 0`, $`a^0 - b^0 = 0`, and for $`0 < n` positivity of the order forces
+$`\neg p \mid a \cdot b`. -/
 theorem primitive_divisor_of_orderOf_eq {p : ℕ} (hp : p.Prime)
     {a b n : ℕ} (hba : b ≤ a) (horder : orderOf ((a : ZMod p) * (b : ZMod p)⁻¹) = n) :
     p ∣ a ^ n - b ^ n ∧ ∀ k, 0 < k → k < n → ¬ p ∣ a ^ k - b ^ k := by
@@ -130,8 +133,8 @@ theorem primitive_divisor_of_orderOf_eq {p : ℕ} (hp : p.Prime)
   exact (not_le_of_gt hkn) (Nat.le_of_dvd hk
     (horder ▸ (hp.dvd_pow_sub_pow_iff_orderOf_dvd hba hb k).mp hdiv))
 
-/-- For coprime bases, a prime is primitive at exponent `n` exactly when the ratio of
-the bases has order `n` modulo that prime. Primitivity is stated directly, not as a predicate. -/
+/-- For coprime bases, a prime is primitive at exponent {lean}`n` exactly when the ratio of the
+bases has order {lean}`n` modulo that prime. Primitivity is stated directly, not as a predicate. -/
 theorem primitive_divisor_iff_orderOf_eq {p : ℕ} (hp : p.Prime)
     {a b n : ℕ} (hab : a.Coprime b) (hba : b ≤ a) (hn : 0 < n) :
     (p ∣ a ^ n - b ^ n ∧ ∀ k, 0 < k → k < n → ¬ p ∣ a ^ k - b ^ k) ↔
@@ -142,9 +145,9 @@ theorem primitive_divisor_iff_orderOf_eq {p : ℕ} (hp : p.Prime)
   have hb : ¬ p ∣ b := fun h => hprod (dvd_mul_of_dvd_right h a)
   exact ⟨hprod, hp.orderOf_ratio_eq_of_primitive hba hb hn hdiv hprev⟩
 
-/-- For bases `b ≤ a` and `2 ≤ n` (without coprimality), a prime `p` is primitive for
-`a ^ n - b ^ n` iff `p` divides neither base and `a / b` has order `n` modulo `p`. At `n = 1`
-coprimality is needed: `3` divides `6 - 3` and `6 * 3`. -/
+/-- For bases $`b \le a` and $`2 \le n` (without coprimality), a prime {lean}`p` is primitive for
+$`a^n - b^n` iff {lean}`p` divides neither base and $`a / b` has order {lean}`n` modulo {lean}`p`.
+At $`n = 1` coprimality is needed: $`3` divides $`6 - 3` and $`6 \cdot 3`. -/
 theorem primitive_divisor_iff_orderOf_eq_of_two_le {p : ℕ} (hp : p.Prime)
     {a b n : ℕ} (hba : b ≤ a) (hn : 2 ≤ n) :
     (p ∣ a ^ n - b ^ n ∧ ∀ k, 0 < k → k < n → ¬ p ∣ a ^ k - b ^ k) ↔
@@ -184,10 +187,10 @@ theorem exponent_lt_of_primitive {p : ℕ} (hp : p.Prime)
     (hp.dvd_sub_one_of_primitive hn hdiv hprev)
   omega
 
-/-- For a prime `p` and positive `n`, dividing `a ^ n + b ^ n` and no `a ^ k - b ^ k` with
-`0 < k < 2 * n` is equivalent to being a primitive prime divisor of `a ^ (2 * n) - b ^ (2 * n)`.
-At `n = 0` this fails for every odd prime `p`: `¬ p ∣ a ^ 0 + b ^ 0 = 2`, while
-`p ∣ a ^ 0 - b ^ 0 = 0`. -/
+/-- For a prime {lean}`p` and positive {lean}`n`, dividing $`a^n + b^n` and no $`a^k - b^k` with
+$`0 < k < 2 \cdot n` is equivalent to being a primitive prime divisor of
+$`a^{2 \cdot n} - b^{2 \cdot n}`. At $`n = 0` this fails for every odd prime {lean}`p`:
+$`\neg p \mid a^0 + b^0 = 2`, while $`p \mid a^0 - b^0 = 0`. -/
 theorem dvd_pow_add_pow_and_not_dvd_iff {p : ℕ} (hp : p.Prime) {a b n : ℕ} (hn : 0 < n) :
     (p ∣ a ^ n + b ^ n ∧ ∀ k, 0 < k → k < 2 * n → ¬ p ∣ a ^ k - b ^ k) ↔
       (p ∣ a ^ (2 * n) - b ^ (2 * n) ∧ ∀ k, 0 < k → k < 2 * n → ¬ p ∣ a ^ k - b ^ k) := by
@@ -197,10 +200,10 @@ theorem dvd_pow_add_pow_and_not_dvd_iff {p : ℕ} (hp : p.Prime) {a b n : ℕ} (
     fun ⟨hsub, hprev⟩ => ⟨?_, hprev⟩⟩
   exact (hp.dvd_mul.1 (hsq ▸ hsub)).resolve_right (hprev n hn (by omega))
 
-/-- For natural bases `b ≤ a` and `0 < n` (without coprimality), a prime `p` divides `a ^ n + b ^ n`
-and no `a ^ k - b ^ k` with `0 < k < 2 * n` iff `p` divides neither base and `a / b` has order
-`2 * n` modulo `p`. Divisibility of `a ^ n + b ^ n` alone does not force order `2 * n`:
-`3 ∣ 2 ^ 3 + 1`, while `2` has order `2` modulo `3`. -/
+/-- For natural bases $`b \le a` and $`0 < n` (without coprimality), a prime {lean}`p` divides
+$`a^n + b^n` and no $`a^k - b^k` with $`0 < k < 2 \cdot n` iff {lean}`p` divides neither base and
+$`a / b` has order $`2 \cdot n` modulo {lean}`p`. Divisibility of $`a^n + b^n` alone does not force
+order $`2 \cdot n`: $`3 \mid 2^3 + 1`, while $`2` has order $`2` modulo $`3`. -/
 theorem dvd_pow_add_pow_and_not_dvd_iff_orderOf_eq {p : ℕ} (hp : p.Prime)
     {a b n : ℕ} (hba : b ≤ a) (hn : 0 < n) :
     (p ∣ a ^ n + b ^ n ∧ ∀ k, 0 < k → k < 2 * n → ¬ p ∣ a ^ k - b ^ k) ↔

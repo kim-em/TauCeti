@@ -11,27 +11,32 @@ import Mathlib.Algebra.Group.Subgroup.Finite
 import TauCeti.GroupTheory.Perm.Subgroup
 import TauCeti.Logic.Equiv.Fin.Basic
 import TauCeti.Logic.Equiv.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endpoint families of refinements
 
-For refinements of rank `n + 1`, indexed by `Equiv.Perm (Fin (n + 1))`, `endFamily` and
-`startFamily` place the last parameter at the last and first positions, respectively.
-The theorem `smul_endFamily_eq_startFamily` identifies the start family as a left coset
-of the end family. Restriction to the first `n` positions identifies the end family with the
-permutations of `Fin n` (`endFamilyMulEquiv`), so both families have `n !` elements
-(`card_endFamily`, `ncard_startFamily`). The two families coincide exactly in rank one
-(`coe_endFamily_eq_startFamily_iff`) and are disjoint otherwise; in rank two they are the identity
-and the transposition of the two positions (`endFamily_one`, `startFamily_one`).
-The theorem `exists_mem_stabilizer_mul_mem_endFamily_union_startFamily` uses `Equiv.swap`
-to move that parameter to the endpoint in its block, as in Ding (2025), proof of Theorem 3.21,
-pp. 48–49.
+For refinements of rank $`n + 1`, indexed by {forward_lean}`Equiv.Perm (Fin (n + 1))`,
+{forward}`TauCeti.endFamily` and {forward}`TauCeti.startFamily` place the last parameter at the
+last and first positions, respectively. The theorem
+{forward}`TauCeti.smul_endFamily_eq_startFamily` identifies the start family as a left coset of the
+end family. Restriction to the first $`n` positions identifies the end family with the
+permutations of {forward_lean}`Fin n` ({forward}`TauCeti.endFamilyMulEquiv`), so both families
+have $`n!` elements ({forward}`TauCeti.card_endFamily`, {forward}`TauCeti.ncard_startFamily`). The
+two families coincide exactly in rank one ({forward}`TauCeti.coe_endFamily_eq_startFamily_iff`)
+and are disjoint otherwise; in rank two they are the identity and the transposition of the two
+positions ({forward}`TauCeti.endFamily_one`, {forward}`TauCeti.startFamily_one`). The theorem
+{forward}`TauCeti.exists_mem_stabilizer_mul_mem_endFamily_union_startFamily` uses
+{name}`Equiv.swap` to move that parameter to the endpoint in its block, as in Ding (2025), proof
+of Theorem 3.21, pp. 48–49.
 
 ## References
 
-* Yiwen Ding, *p-adic Hodge parameters in the crystabelline representations of GL_n*,
-  Publ. Math. IHÉS 142 (2025), 1–74, [DOI: 10.1007/s10240-025-00156-2](
-  https://doi.org/10.1007/s10240-025-00156-2).
+* Yiwen Ding, _p-adic Hodge parameters in the crystabelline representations of GL\_n_,
+  Publ. Math. IHÉS 142 (2025), 1–74,
+  [DOI: 10.1007/s10240-025-00156-2](https://doi.org/10.1007/s10240-025-00156-2).
 -/
 
 public section
@@ -40,26 +45,26 @@ open scoped Nat Pointwise
 
 namespace TauCeti
 
-/-- The point stabilizer of `Fin.last n` in the group of refinement permutations. -/
+/-- The point stabilizer of {lean}`Fin.last n` in the group of refinement permutations. -/
 def endFamily (n : ℕ) : Subgroup (Equiv.Perm (Fin (n + 1))) :=
   MulAction.stabilizer (Equiv.Perm (Fin (n + 1))) (Fin.last n)
 
-/-- The refinement permutations sending the last position `Fin.last n` to the first. -/
+/-- The refinement permutations sending the last position {lean}`Fin.last n` to the first. -/
 def startFamily (n : ℕ) : Set (Equiv.Perm (Fin (n + 1))) :=
   {w | w (Fin.last n) = 0}
 
-/-- Membership in `endFamily` means that the last position is fixed. -/
+/-- Membership in {name}`endFamily` means that the last position is fixed. -/
 @[simp] theorem mem_endFamily_iff {n : ℕ} {w : Equiv.Perm (Fin (n + 1))} :
     w ∈ endFamily n ↔ w (Fin.last n) = Fin.last n :=
   MulAction.mem_stabilizer_iff
 
-/-- Membership in `startFamily` means that the last position is sent to the first. -/
+/-- Membership in {name}`startFamily` means that the last position is sent to the first. -/
 @[simp] theorem mem_startFamily_iff {n : ℕ} {w : Equiv.Perm (Fin (n + 1))} :
     w ∈ startFamily n ↔ w (Fin.last n) = 0 :=
   Iff.rfl
 
-/-- Left translation by any permutation sending `Fin.last n` to `0` takes
-`endFamily` to `startFamily`. -/
+/-- Left translation by any permutation sending {lean}`Fin.last n` to $`0` takes
+{name}`endFamily` to {name}`startFamily`. -/
 @[simp] theorem smul_endFamily_eq_startFamily {n : ℕ} {c : Equiv.Perm (Fin (n + 1))}
     (hc : c (Fin.last n) = 0) :
     c • (↑(endFamily n) : Set (Equiv.Perm (Fin (n + 1)))) = startFamily n := by
@@ -69,7 +74,7 @@ def startFamily (n : ℕ) : Set (Equiv.Perm (Fin (n + 1))) :=
     mem_startFamily_iff, smul_eq_mul, Equiv.Perm.mul_apply, Equiv.Perm.inv_def]
   rw [c.symm_apply_eq, hc]
 
-/-- The families `endFamily` and `startFamily` are disjoint in rank at least two. -/
+/-- The families {name}`endFamily` and {name}`startFamily` are disjoint in rank at least two. -/
 theorem disjoint_endFamily_startFamily {n : ℕ} (hn : 0 < n) :
     Disjoint (↑(endFamily n) : Set (Equiv.Perm (Fin (n + 1)))) (startFamily n) := by
   refine Set.disjoint_left.mpr ?_
@@ -80,7 +85,7 @@ theorem disjoint_endFamily_startFamily {n : ℕ} (hn : 0 < n) :
     simpa only [Fin.val_last, Fin.val_zero] using congrArg Fin.val heq
   exact (Nat.ne_of_gt hn) hnzero
 
-/-- A permutation preserving the block below `j` can move the last image of `w` to the
+/-- A permutation preserving the block below {lean}`j` can move the last image of {lean}`w` to the
 endpoint in its block, as in Ding (2025), proof of Theorem 3.21, p. 49. -/
 theorem exists_mem_stabilizer_mul_mem_endFamily_union_startFamily {n : ℕ}
     (j : ℕ) (w : Equiv.Perm (Fin (n + 1))) :
@@ -103,26 +108,28 @@ theorem exists_mem_stabilizer_mul_mem_endFamily_union_startFamily {n : ℕ}
       simp only [σ, Equiv.Perm.mul_apply, Equiv.swap_apply_left]
     exact ⟨σ, Equiv.swap_mem_stabilizer.mpr hblock, Or.inl (mem_endFamily_iff.mpr heq)⟩
 
-/-- `endFamily n` is the stabilizer of the last position. -/
+/-- {lean}`endFamily n` is the stabilizer of the last position. -/
 theorem endFamily_eq_stabilizer (n : ℕ) :
     endFamily n = MulAction.stabilizer (Equiv.Perm (Fin (n + 1))) (Fin.last n) :=
   Subgroup.ext fun _ ↦ by rw [mem_endFamily_iff, Equiv.Perm.mem_stabilizer_iff]
 
-/-- Restriction to the first `n` positions identifies `endFamily n` with the permutations of
-`Fin n`: an element of `endFamily n` permutes the positions `Fin.castSucc i`, `i : Fin n`. -/
+/-- Restriction to the first {lean}`n` positions identifies {lean}`endFamily n` with the
+permutations of {lean}`Fin n`: an element of {lean}`endFamily n` permutes the positions
+{forward_lean}`Fin.castSucc i`, $`i` in {lean}`Fin n`. -/
 def endFamilyMulEquiv (n : ℕ) : endFamily n ≃* Equiv.Perm (Fin n) :=
   (MulEquiv.subgroupCongr (endFamily_eq_stabilizer n)).trans <|
     (Equiv.Perm.stabilizerMulEquiv (Fin.last n)).trans
       (Equiv.permCongrHom (finSuccAboveEquiv (Fin.last n)).symm)
 
-/-- `endFamilyMulEquiv` is the restriction of a permutation to the positions `Fin.castSucc i`. -/
+/-- {name}`endFamilyMulEquiv` is the restriction of a permutation to the positions
+{lean}`Fin.castSucc i`. -/
 @[simp]
 theorem castSucc_endFamilyMulEquiv_apply {n : ℕ} (w : endFamily n) (i : Fin n) :
     (endFamilyMulEquiv n w i).castSucc = (w : Equiv.Perm (Fin (n + 1))) i.castSucc := by
   simp [endFamilyMulEquiv, Equiv.permCongr_apply, finSuccAboveEquiv_symm_apply_last]
 
-/-- The inverse of `endFamilyMulEquiv` acts on the positions `Fin.castSucc i` as the given
-permutation of `Fin n`. -/
+/-- The inverse of {name}`endFamilyMulEquiv` acts on the positions {lean}`Fin.castSucc i` as the
+given permutation of {lean}`Fin n`. -/
 @[simp]
 theorem endFamilyMulEquiv_symm_apply_castSucc {n : ℕ} (f : Equiv.Perm (Fin n)) (i : Fin n) :
     ((endFamilyMulEquiv n).symm f : Equiv.Perm (Fin (n + 1))) i.castSucc = (f i).castSucc := by
@@ -133,24 +140,24 @@ theorem endFamilyMulEquiv_symm_apply_castSucc {n : ℕ} (f : Equiv.Perm (Fin n))
     Equiv.Perm.stabilizerMulEquiv_symm_apply_coe]
   simp [Equiv.permCongr_apply, finSuccAboveEquiv_symm_apply_last]
 
-/-- The inverse of `endFamilyMulEquiv` fixes the last position. -/
+/-- The inverse of {name}`endFamilyMulEquiv` fixes the last position. -/
 @[simp]
 theorem endFamilyMulEquiv_symm_apply_last {n : ℕ} (f : Equiv.Perm (Fin n)) :
     ((endFamilyMulEquiv n).symm f : Equiv.Perm (Fin (n + 1))) (Fin.last n) = Fin.last n :=
   mem_endFamily_iff.mp ((endFamilyMulEquiv n).symm f).property
 
-/-- The end family of permutations of `Fin (n + 1)` has `n !` elements. -/
+/-- The end family of permutations of {lean}`Fin (n + 1)` has {lean}`n !` elements. -/
 theorem card_endFamily (n : ℕ) : Nat.card (endFamily n) = n ! := by
   rw [Nat.card_congr (Equiv.subtypeEquivRight fun _ ↦ mem_endFamily_iff),
     Nat.card_subtype_equiv_apply_eq rfl, Nat.card_fin, Nat.add_sub_cancel]
 
-/-- The start family of permutations of `Fin (n + 1)` has `n !` elements. -/
+/-- The start family of permutations of {lean}`Fin (n + 1)` has {lean}`n !` elements. -/
 theorem ncard_startFamily (n : ℕ) : (startFamily n).ncard = n ! := by
   rw [← Nat.card_coe_set_eq, Nat.card_congr (Equiv.subtypeEquivRight fun _ ↦ mem_startFamily_iff),
     Nat.card_subtype_equiv_apply_eq rfl, Nat.card_fin, Nat.add_sub_cancel]
 
 /-- The end and start families coincide exactly in rank one, where both consist of the identity
-alone; in higher rank they are disjoint (`disjoint_endFamily_startFamily`). -/
+alone; in higher rank they are disjoint ({name}`disjoint_endFamily_startFamily`). -/
 theorem coe_endFamily_eq_startFamily_iff {n : ℕ} :
     (↑(endFamily n) : Set (Equiv.Perm (Fin (n + 1)))) = startFamily n ↔ n = 0 := by
   refine ⟨fun h ↦ ?_, ?_⟩

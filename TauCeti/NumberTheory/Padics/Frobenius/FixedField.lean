@@ -12,52 +12,59 @@ public import TauCeti.NumberTheory.Padics.Basic
 public import TauCeti.Topology.Algebra.Valued.DiscreteValuationRing
 import Mathlib.FieldTheory.Finite.GaloisField
 import TauCeti.Topology.Algebra.Valued.FrobeniusLift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The field fixed by a Frobenius lift on a `p`-adic field
+# The field fixed by a Frobenius lift on a $`p`-adic field
 
-Let `K` be a field of characteristic `0`, discretely valued with residue field of characteristic
-`p`, with its norm normalised by `‖p‖ = p⁻¹`. We encode this by asking that `K` be a normed
-`ℚ_[p]`-algebra whose valuation ring `𝒪[K]` is a discrete valuation ring. For `q > 1`, a
-`q`-Frobenius lift on `K` is a continuous ring endomorphism `σ` with `σ a ≡ a ^ q` modulo the
-maximal ideal for every `a ∈ 𝒪[K]`, that is, `‖σ a - a ^ q‖ < 1` whenever `‖a‖ ≤ 1`. It need not
-be surjective: when the residue field of `K` is imperfect it is not.
+Let $`K` be a field of characteristic $`0`, discretely valued with residue field of characteristic
+$`p`, with its norm normalised by $`\|p\| = p^{-1}`. We encode this by asking that $`K` be a normed
+$`\mathbb{Q}_p`-algebra whose valuation ring $`\mathcal{O}[K]` is a discrete valuation ring. For
+$`q > 1`, a $`q`-Frobenius lift on $`K` is a continuous ring endomorphism $`\sigma` with
+$`\sigma a \equiv a^q` modulo the maximal ideal for every $`a \in \mathcal{O}[K]`, that is,
+$`\|\sigma a - a^q\| < 1` whenever $`\|a\| \le 1`. It need not be surjective: when the residue field
+of $`K` is imperfect it is not.
 
-Frobenius structures over `K` are `σ`-semilinear, so their constants live in the fixed field
-`K^σ = {x | σ x = x}`. Being fixed by a continuous endomorphism, `ℚ_[p]` lies in `K^σ`, which is
-therefore an intermediate field `RingHom.padicFixedField σ p hσ` of `K / ℚ_[p]`. This file proves
-that `K^σ` is a complete discretely valued field whose residue field has at most `q` elements,
-hence a finite extension of `ℚ_[p]` (Tsuzuki, Lemma A.1(1)). For these results, completeness of
-`K` is used only for the completeness of `K^σ`.
+Frobenius structures over $`K` are $`\sigma`-semilinear, so their constants live in the fixed field
+$`K^{\sigma} = \{x \mid \sigma(x) = x\}`. Being fixed by a continuous endomorphism, $`\mathbb{Q}_p`
+lies in $`K^{\sigma}`, which is therefore an intermediate field of $`K / \mathbb{Q}_p`, namely
+{forward}`RingHom.padicFixedField` applied to $`\sigma`, $`p` and the continuity of $`\sigma`.
+This file proves that $`K^{\sigma}` is a complete discretely valued field whose residue field has
+at most $`q` elements, hence a finite extension of $`\mathbb{Q}_p` (Tsuzuki, Lemma A.1(1)).
+For these results, completeness of $`K` is used only for the completeness of $`K^{\sigma}`.
 
-When `K` is complete with algebraically closed residue field and `σ` preserves norms, the residue
-field of `K^σ` has exactly `q` elements: every root of `X ^ q - X` in the residue field of `K` lifts
-to `K^σ` (`RingHom.exists_apply_eq_self_and_residue_eq`), and these roots are distinct because a
-`q`-Frobenius lift forces `q = 0` in the residue field. In the same situation `K^σ` has the value
-group of `K` (`RingHom.exists_apply_eq_self_and_norm_eq`).
+When $`K` is complete with algebraically closed residue field and $`\sigma` preserves norms, the
+residue field of $`K^{\sigma}` has exactly $`q` elements: every root of $`X^q - X` in the residue
+field of $`K` lifts to $`K^{\sigma}` ({name}`RingHom.exists_apply_eq_self_and_residue_eq`), and
+these roots are distinct because a $`q`-Frobenius lift forces $`q = 0` in the residue field. In the
+same situation $`K^{\sigma}` has the value group of $`K`
+({name}`RingHom.exists_apply_eq_self_and_norm_eq`).
 
 ## Main definitions
 
-* `RingHom.padicFixedField σ p hσ`: the field fixed by a continuous ring endomorphism `σ` of a
-  normed `ℚ_[p]`-algebra, as an intermediate field over `ℚ_[p]`.
+* {forward}`RingHom.padicFixedField`: the field fixed by a continuous ring endomorphism $`\sigma`
+  of a normed $`\mathbb{Q}_p`-algebra, as an intermediate field over $`\mathbb{Q}_p`.
 
 ## Main results
 
-* `RingHom.completeSpace_padicFixedField`: the fixed field of a continuous endomorphism of a
-  complete field is complete.
-* `RingHom.isDiscreteValuationRing_integer_padicFixedField`: if `𝒪[K]` is a discrete valuation
-  ring, so is the valuation ring of the fixed field.
-* `RingHom.finite_residueField_padicFixedField` and
-  `RingHom.natCard_residueField_padicFixedField_le`: the residue field of the fixed field of a
-  `q`-Frobenius lift is finite with at most `q` elements.
-* `RingHom.finiteDimensional_padicFixedField`: the fixed field of a `q`-Frobenius lift on a
-  discretely valued `K` is a finite extension of `ℚ_[p]`.
-* `RingHom.natCard_residueField_padicFixedField`: if `K` is complete with algebraically closed
-  residue field and `σ` preserves norms, the residue field of `K^σ` has exactly `q` elements.
+* {forward}`RingHom.completeSpace_padicFixedField`: the fixed field of a continuous endomorphism of
+  a complete field is complete.
+* {forward}`RingHom.isDiscreteValuationRing_integer_padicFixedField`: if $`\mathcal{O}[K]` is a
+  discrete valuation ring, so is the valuation ring of the fixed field.
+* {forward}`RingHom.finite_residueField_padicFixedField` and
+  {forward}`RingHom.natCard_residueField_padicFixedField_le`: the residue field of the fixed field
+  of a $`q`-Frobenius lift is finite with at most $`q` elements.
+* {forward}`RingHom.finiteDimensional_padicFixedField`: the fixed field of a $`q`-Frobenius lift on
+  a discretely valued $`K` is a finite extension of $`\mathbb{Q}_p`.
+* {forward}`RingHom.natCard_residueField_padicFixedField`: if $`K` is complete with algebraically
+  closed residue field and $`\sigma` preserves norms, the residue field of $`K^{\sigma}` has exactly
+  $`q` elements.
 
 ## References
 
-* N. Tsuzuki, *Minimal slope conjecture of F-isocrystals*, Lemma A.1.
+* N. Tsuzuki, _Minimal slope conjecture of F-isocrystals_, Lemma A.1.
 -/
 
 public section
@@ -68,8 +75,8 @@ namespace RingHom
 
 variable {K : Type*} [NontriviallyNormedField K] (σ : K →+* K)
 
-/-- The field `K^σ` of elements fixed by a continuous ring endomorphism `σ` of a normed
-`ℚ_[p]`-algebra `K`, as an intermediate field of `K / ℚ_[p]`. -/
+/-- The field $`K^{\sigma}` of elements fixed by a continuous ring endomorphism {lean}`σ` of a
+normed $`\mathbb{Q}_p`-algebra {lean}`K`, as an intermediate field of $`K / \mathbb{Q}_p`. -/
 noncomputable def padicFixedField (p : ℕ) [Fact p.Prime] [NormedAlgebra ℚ_[p] K]
     (hσ : Continuous σ) : IntermediateField ℚ_[p] K :=
   (σ.eqLocusField (RingHom.id K)).toIntermediateField
@@ -79,11 +86,11 @@ noncomputable def padicFixedField (p : ℕ) [Fact p.Prime] [NormedAlgebra ℚ_[p
 
 variable {σ} {p : ℕ} [Fact p.Prime] [NormedAlgebra ℚ_[p] K] (hσ : Continuous σ)
 
-/-- An element lies in `K^σ` exactly when `σ` fixes it. -/
+/-- An element lies in $`K^{\sigma}` exactly when {lean}`σ` fixes it. -/
 @[simp]
 theorem mem_padicFixedField {x : K} : x ∈ σ.padicFixedField p hσ ↔ σ x = x := Iff.rfl
 
-/-- As a subfield, `K^σ` is the equalizer of `σ` and the identity. -/
+/-- As a subfield, $`K^{\sigma}` is the equalizer of {lean}`σ` and the identity. -/
 @[simp]
 theorem toSubfield_padicFixedField :
     (σ.padicFixedField p hσ).toSubfield = σ.eqLocusField (RingHom.id K) :=
@@ -98,8 +105,8 @@ instance completeSpace_padicFixedField [CompleteSpace K] :
 
 variable [IsUltrametricDist K]
 
-/-- If the valuation ring of `K` is a discrete valuation ring, so is the valuation ring of the
-field fixed by a continuous ring endomorphism: `K^σ` is a discretely valued field. -/
+/-- If the valuation ring of {lean}`K` is a discrete valuation ring, so is the valuation ring of the
+field fixed by a continuous ring endomorphism: $`K^{\sigma}` is a discretely valued field. -/
 instance isDiscreteValuationRing_integer_padicFixedField [IsDiscreteValuationRing 𝒪[K]] :
     IsDiscreteValuationRing 𝒪[σ.padicFixedField p hσ] :=
   (σ.padicFixedField p hσ).val.toRingHom.isDiscreteValuationRing_integer_of_norm_map_eq
@@ -109,35 +116,38 @@ variable {q : ℕ} (hq : 1 < q) (hσq : ∀ a : K, ‖a‖ ≤ 1 → ‖σ a - a
 include hq hσq
 
 omit [IsUltrametricDist K] hq in
-/-- An element of norm at most `1` fixed by a `q`-Frobenius lift is congruent to its `q`-th power
-modulo the maximal ideal. -/
+/-- An element of norm at most $`1` fixed by a {lean}`q`-Frobenius lift is congruent to its
+{lean}`q`-th power modulo the maximal ideal. -/
 private theorem norm_pow_sub_lt_one_of_mem_padicFixedField (a : σ.padicFixedField p hσ)
     (ha : ‖a‖ ≤ 1) : ‖a ^ q - a‖ < 1 := by
   -- The norm of `K^σ` is that of `K` through the coercion (`SubfieldClass.toNormedField`), and
   -- the coercion commutes with `^` and `-`, so `hσq` applies to `a` and closes the goal.
   simpa [norm_sub_rev, (mem_padicFixedField hσ).1 a.property] using hσq a ha
 
-/-- The residue field of the field fixed by a `q`-Frobenius lift is finite. -/
+/-- The residue field of the field fixed by a {lean}`q`-Frobenius lift is finite. -/
 theorem finite_residueField_padicFixedField : _root_.Finite 𝓀[σ.padicFixedField p hσ] :=
   Valued.integer.finite_residueField_of_norm_pow_sub_lt_one hq
     (norm_pow_sub_lt_one_of_mem_padicFixedField hσ hσq)
 
-/-- The residue field of the field fixed by a `q`-Frobenius lift has at most `q` elements. -/
+/-- The residue field of the field fixed by a {lean}`q`-Frobenius lift has at most {lean}`q`
+elements. -/
 theorem natCard_residueField_padicFixedField_le : Nat.card 𝓀[σ.padicFixedField p hσ] ≤ q :=
   Valued.integer.natCard_residueField_le_of_norm_pow_sub_lt_one hq
     (norm_pow_sub_lt_one_of_mem_padicFixedField hσ hσq)
 
-/-- **Tsuzuki, Lemma A.1(1)**: if the valuation ring of `K` is a discrete valuation ring, the field
-`K^σ` fixed by a `q`-Frobenius lift `σ` is a finite extension of `ℚ_[p]`. -/
+/-- *Tsuzuki, Lemma A.1(1)*: if the valuation ring of {lean}`K` is a discrete valuation ring, the
+field $`K^{\sigma}` fixed by a {lean}`q`-Frobenius lift {lean}`σ` is a finite extension of
+$`\mathbb{Q}_p`. -/
 theorem finiteDimensional_padicFixedField [IsDiscreteValuationRing 𝒪[K]] :
     FiniteDimensional ℚ_[p] (σ.padicFixedField p hσ) := by
   have := finite_residueField_padicFixedField (p := p) hσ hq hσq
   exact Valued.integer.finiteDimensional_of_finite_residueField (K := σ.padicFixedField p hσ) ℚ_[p]
 
 open Polynomial in
-/-- **Tsuzuki, Lemma A.1(2), residue field**: if `K` is complete with discrete valuation ring and
-algebraically closed residue field, the residue field of the field `K^σ` fixed by a
-norm-preserving `q`-Frobenius lift `σ` has exactly `q` elements; it is `𝔽_q`. -/
+/-- *Tsuzuki, Lemma A.1(2), residue field*: if {lean}`K` is complete with discrete valuation ring
+and algebraically closed residue field, the residue field of the field $`K^{\sigma}` fixed by a
+norm-preserving {lean}`q`-Frobenius lift {lean}`σ` has exactly {lean}`q` elements; it is
+$`\mathbb{F}_q`. -/
 theorem natCard_residueField_padicFixedField [CompleteSpace K] [IsDiscreteValuationRing 𝒪[K]]
     [IsAlgClosed 𝓀[K]] (hσn : ∀ a, ‖σ a‖ = ‖a‖) : Nat.card 𝓀[σ.padicFixedField p hσ] = q := by
   refine le_antisymm (natCard_residueField_padicFixedField_le hσ hq hσq) ?_

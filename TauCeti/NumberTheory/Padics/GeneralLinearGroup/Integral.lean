@@ -31,46 +31,59 @@ import TauCeti.NumberTheory.Padics.RingHoms
 -- Non-public: the surjectivity of `SLₙ(ℤ) → SLₙ(ℤ/p^N)`, used only in the proof of
 -- `PadicInt.exists_mapGL_inv_mul_mem_ker_toZModPow`.
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral subgroup `GLₙ(ℤ_p)` of `GLₙ(ℚ_p)`
+# The integral subgroup $`\operatorname{GL}_n(\mathbb{Z}_p)` of $`\operatorname{GL}_n(\mathbb{Q}_p)`
 
-The group `GLₙ(ℤ_p)` of invertible matrices over the `p`-adic integers is a subgroup of
-`GLₙ(ℚ_p)` through the entrywise inclusion `ℤ_p ⊆ ℚ_p`. For `n = 2` it is the maximal compact
-subgroup `K = GL₂(ℤ_p)` of `GL₂(ℚ_p)`, whose product `KZ` with the centre is the stabiliser of
-the standard vertex of the Bruhat–Tits tree, and from which the representations
-`c-Ind_{KZ}^G σ` of `GL₂(ℚ_p)` are compactly induced.
+The group $`\operatorname{GL}_n(\mathbb{Z}_p)` of invertible matrices over the $`p`-adic integers is
+a subgroup of $`\operatorname{GL}_n(\mathbb{Q}_p)` through the entrywise inclusion
+$`\mathbb{Z}_p \subseteq \mathbb{Q}_p`. For $`n = 2` it is the maximal compact subgroup
+$`K = \operatorname{GL}_2(\mathbb{Z}_p)` of $`\operatorname{GL}_2(\mathbb{Q}_p)`, whose product
+$`KZ` with the centre is the stabiliser of the standard vertex of the Bruhat–Tits tree, and from
+which the representations $`\operatorname{c-Ind}_{KZ}^G \sigma` of
+$`\operatorname{GL}_2(\mathbb{Q}_p)` are compactly induced.
 
-The subgroup is defined as the image of `Matrix.GeneralLinearGroup.map PadicInt.Coe.ringHom`; the
-main result describes it intrinsically. An invertible matrix over `ℚ_p` comes from `GLₙ(ℤ_p)`
-exactly when all of its entries have norm at most `1` and its determinant has norm `1`. Integrality
-of the entries alone is not enough: `!![p, 0; 0, 1]` has integral entries, but its inverse does not.
+The subgroup is defined as the image of {name}`Matrix.GeneralLinearGroup.map` applied to
+{name}`PadicInt.Coe.ringHom`; the main result describes it intrinsically. An invertible matrix over
+$`\mathbb{Q}_p` comes from $`\operatorname{GL}_n(\mathbb{Z}_p)` exactly when all of its entries have
+norm at most $`1` and its determinant has norm $`1`. Integrality of the entries alone is not enough:
+{forward_lean}`!![p, 0; 0, 1]` has integral entries, but its inverse does not.
 
 ## Main definitions
 
-* `TauCeti.GLPadicInt n p`: the subgroup `GLₙ(ℤ_p)` of `GL n ℚ_[p]`.
-* `TauCeti.GLPadicInt.mulEquiv`: the isomorphism `GL n ℤ_[p] ≃* GLPadicInt n p`.
-* `TauCeti.GLPadicInt.openSubgroup p`: the subgroup `GLₙ(ℤ_p)` of `GL n ℚ_[p]`, packaged
-  as an open subgroup, and `TauCeti.GLPadicInt.compactOpenSubgroup p`: the same subgroup
+* {forward}`TauCeti.GLPadicInt` applied to $`n` and $`p`: the subgroup
+  $`\operatorname{GL}_n(\mathbb{Z}_p)` of $`\operatorname{GL} n \mathbb{Q}_p`.
+* {forward}`TauCeti.GLPadicInt.mulEquiv`: the isomorphism
+  $`\operatorname{GL}(n, \mathbb{Z}_p) \simeq_{*} \operatorname{GLPadicInt}(n, p)`.
+* {forward}`TauCeti.GLPadicInt.openSubgroup` applied to $`p`: the subgroup
+  $`\operatorname{GL}_n(\mathbb{Z}_p)` of $`\operatorname{GL} n \mathbb{Q}_p`, packaged as an open
+  subgroup, and {forward}`TauCeti.GLPadicInt.compactOpenSubgroup` applied to $`p`: the same subgroup
   packaged as a compact open subgroup.
 
 ## Main results
 
-* `TauCeti.GLPadicInt.mem_iff`: `g ∈ GLₙ(ℤ_p)` if and only if every entry of `g` has norm at most
-  `1` and `‖det g‖ = 1`.
-* `TauCeti.GLPadicInt.mem_iff_inv`: `g ∈ GLₙ(ℤ_p)` if and only if `g` and `g⁻¹` have integral
-  entries.
-* `TauCeti.GLPadicInt.isOpen`, `TauCeti.GLPadicInt.isCompact`: `GLₙ(ℤ_p)` is open and compact.
-* `TauCeti.GLPadicInt.isCompact_openSubgroup`: the set underlying `openSubgroup p`
-  is compact.
-* `PadicInt.exists_eq_one_add_pow_smul_of_mem_ker`: an invertible matrix over `ℤ_p` that reduces
-  to `1` modulo `p ^ m` is `1 + p ^ m C` for a matrix `C` over `ℤ_p`.
-* `PadicInt.exists_mapGL_inv_mul_mem_ker_toZModPow`: strong approximation for `SLₙ`, every
-  element of `GLₙ(ℤ_p)` of determinant one is congruent modulo `p ^ N` to an element of `SLₙ(ℤ)`.
+* {forward}`TauCeti.GLPadicInt.mem_iff`: $`g \in \operatorname{GL}_n(\mathbb{Z}_p)` if and only if
+  every entry of $`g` has norm at most $`1` and $`\|\det g\| = 1`.
+* {forward}`TauCeti.GLPadicInt.mem_iff_inv`: $`g \in \operatorname{GL}_n(\mathbb{Z}_p)` if and only
+  if $`g` and $`g^{-1}` have integral entries.
+* {forward}`TauCeti.GLPadicInt.isOpen`, {forward}`TauCeti.GLPadicInt.isCompact`:
+  $`\operatorname{GL}_n(\mathbb{Z}_p)` is open and compact.
+* {forward}`TauCeti.GLPadicInt.isCompact_openSubgroup`: the set underlying
+  {forward}`TauCeti.GLPadicInt.openSubgroup` applied to $`p` is compact.
+* {forward}`PadicInt.exists_eq_one_add_pow_smul_of_mem_ker`: an invertible matrix over
+  $`\mathbb{Z}_p` that reduces to $`1` modulo $`p^m` is $`1 + p^m C` for a matrix $`C` over
+  $`\mathbb{Z}_p`.
+* {forward}`PadicInt.exists_mapGL_inv_mul_mem_ker_toZModPow`: strong approximation for
+  $`\operatorname{SL}_n`, every element of $`\operatorname{GL}_n(\mathbb{Z}_p)` of determinant one
+  is congruent modulo $`p^N` to an element of $`\operatorname{SL}_n(\mathbb{Z})`.
 
 ## References
 
-* P. Colmez, *Représentations de `GL₂(ℚ_p)` et `(φ, Γ)`-modules*, Astérisque 330 (2010), §III.1.1.
+* P. Colmez, _Représentations de $`\operatorname{GL}_2(\mathbb{Q}_p)` et
+  $`(\varphi, \Gamma)`-modules_, Astérisque 330 (2010), §III.1.1.
 -/
 
 universe u
@@ -83,8 +96,9 @@ open Matrix
 
 variable (n : Type*) [Fintype n] [DecidableEq n] (p : ℕ) [Fact p.Prime]
 
-/-- The subgroup `GLₙ(ℤ_p)` of `GLₙ(ℚ_p)`: the image of the invertible matrices over `ℤ_p` under
-the entrywise inclusion `ℤ_p ⊆ ℚ_p`. -/
+/-- The subgroup $`\operatorname{GL}_n(\mathbb{Z}_p)` of $`\operatorname{GL}_n(\mathbb{Q}_p)`: the
+image of the invertible matrices over $`\mathbb{Z}_p` under the entrywise inclusion
+$`\mathbb{Z}_p \subseteq \mathbb{Q}_p`. -/
 noncomputable def GLPadicInt : Subgroup (GL n ℚ_[p]) :=
   (GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := p))).range
 
@@ -92,18 +106,20 @@ namespace GLPadicInt
 
 variable {n p}
 
-/-- Membership in `GLₙ(ℤ_p)` is coming from an invertible matrix over `ℤ_p`. -/
+/-- Membership in $`\operatorname{GL}_n(\mathbb{Z}_p)` is coming from an invertible matrix over
+$`\mathbb{Z}_p`. -/
 theorem mem_iff_exists_map {g : GL n ℚ_[p]} :
     g ∈ GLPadicInt n p ↔ ∃ γ : GL n ℤ_[p], GeneralLinearGroup.map PadicInt.Coe.ringHom γ = g :=
   Iff.rfl
 
-/-- An invertible matrix over `ℤ_p` lies in `GLₙ(ℤ_p)`. -/
+/-- An invertible matrix over $`\mathbb{Z}_p` lies in $`\operatorname{GL}_n(\mathbb{Z}_p)`. -/
 theorem map_mem (γ : GL n ℤ_[p]) :
     GeneralLinearGroup.map PadicInt.Coe.ringHom γ ∈ GLPadicInt n p :=
   ⟨γ, rfl⟩
 
-/-- **The integral subgroup, intrinsically.** An invertible matrix over `ℚ_p` lies in `GLₙ(ℤ_p)`
-exactly when all of its entries have norm at most `1` and its determinant has norm `1`. -/
+/-- *The integral subgroup, intrinsically.* An invertible matrix over $`\mathbb{Q}_p` lies in
+$`\operatorname{GL}_n(\mathbb{Z}_p)` exactly when all of its entries have norm at most $`1` and its
+determinant has norm $`1`. -/
 theorem mem_iff {g : GL n ℚ_[p]} :
     g ∈ GLPadicInt n p ↔
       (∀ i j, ‖(g : Matrix n n ℚ_[p]) i j‖ ≤ 1) ∧ ‖(g : Matrix n n ℚ_[p]).det‖ = 1 := by
@@ -127,8 +143,9 @@ theorem mem_iff {g : GL n ℚ_[p]} :
     ext i j
     simp [A]
 
-/-- **`GLₙ(ℤ_p)` is the stabiliser of the standard lattice**: an element of `GLₙ(ℚ_p)` lies in
-`GLₙ(ℤ_p)` exactly when it and its inverse have integral entries. -/
+/-- *$`\operatorname{GL}_n(\mathbb{Z}_p)` is the stabiliser of the standard lattice*: an element of
+$`\operatorname{GL}_n(\mathbb{Q}_p)` lies in $`\operatorname{GL}_n(\mathbb{Z}_p)` exactly when it
+and its inverse have integral entries. -/
 theorem mem_iff_inv {g : GL n ℚ_[p]} :
     g ∈ GLPadicInt n p ↔ (∀ i j, ‖(g : Matrix n n ℚ_[p]) i j‖ ≤ 1) ∧
       ∀ i j, ‖((g⁻¹ : GL n ℚ_[p]) : Matrix n n ℚ_[p]) i j‖ ≤ 1 := by
@@ -147,7 +164,7 @@ theorem mem_iff_inv {g : GL n ℚ_[p]} :
     norm_nonneg (((g⁻¹ : GL n ℚ_[p]) : Matrix n n ℚ_[p]).det)]
 
 variable (n p) in
-/-- `GLₙ(ℤ_p)` is open in `GLₙ(ℚ_p)`. -/
+/-- $`\operatorname{GL}_n(\mathbb{Z}_p)` is open in $`\operatorname{GL}_n(\mathbb{Q}_p)`. -/
 theorem isOpen : IsOpen (GLPadicInt n p : Set (GL n ℚ_[p])) := by
   have hball : IsOpen (Metric.closedBall (0 : ℚ_[p]) 1) :=
     IsUltrametricDist.isOpen_closedBall _ one_ne_zero
@@ -168,7 +185,8 @@ theorem isOpen : IsOpen (GLPadicInt n p : Set (GL n ℚ_[p])) := by
   · exact (Units.continuous_val.comp continuous_inv).matrix_elem i j
 
 variable (n p) in
-/-- `GLₙ(ℤ_p)` is compact: it is the continuous image of the compact group `GLₙ(ℤ_p)`. -/
+/-- $`\operatorname{GL}_n(\mathbb{Z}_p)` is compact: it is the continuous image of the compact group
+$`\operatorname{GL}_n(\mathbb{Z}_p)`. -/
 theorem isCompact : IsCompact (GLPadicInt n p : Set (GL n ℚ_[p])) := by
   have hcont : Continuous
       (GeneralLinearGroup.map (n := n) (PadicInt.Coe.ringHom (p := p))) :=
@@ -179,8 +197,9 @@ theorem isCompact : IsCompact (GLPadicInt n p : Set (GL n ℚ_[p])) := by
   exact isCompact_range hcont
 
 variable (n p) in
-/-- `GLₙ(ℤ_p)` is isomorphic to its image in `GLₙ(ℚ_p)`: the entrywise inclusion `ℤ_p ⊆ ℚ_p` is
-injective. -/
+/-- $`\operatorname{GL}_n(\mathbb{Z}_p)` is isomorphic to its image in
+$`\operatorname{GL}_n(\mathbb{Q}_p)`: the entrywise inclusion $`\mathbb{Z}_p \subseteq \mathbb{Q}_p`
+is injective. -/
 noncomputable def mulEquiv : GL n ℤ_[p] ≃* GLPadicInt n p :=
   MonoidHom.ofInjective (GeneralLinearGroup.map_injective (f := PadicInt.Coe.ringHom (p := p))
     Subtype.val_injective)
@@ -201,36 +220,37 @@ namespace GLPadicInt
 
 open Matrix
 
-/-- The subgroup `GL n ℤ_[p]` of `GL n ℚ_[p]`, packaged as an open subgroup. -/
+/-- The subgroup {lean}`GL n ℤ_[p]` of {lean}`GL n ℚ_[p]`, packaged as an open subgroup. -/
 noncomputable def openSubgroup {n : Type u} [Fintype n] [DecidableEq n]
     (p : ℕ) [Fact p.Prime] : OpenSubgroup (GL n ℚ_[p]) where
   toSubgroup := TauCeti.GLPadicInt n p
   isOpen' := TauCeti.GLPadicInt.isOpen n p
 
-/-- The subgroup underlying `openSubgroup p` is `TauCeti.GLPadicInt n p`. -/
+/-- The subgroup underlying {lean}`openSubgroup (n := n) p` is {lean}`TauCeti.GLPadicInt n p`. -/
 theorem toSubgroup_openSubgroup {n : Type u} [Fintype n] [DecidableEq n]
     (p : ℕ) [Fact p.Prime] :
     (openSubgroup (n := n) p).toSubgroup = TauCeti.GLPadicInt n p := (rfl)
 
-/-- `GL n ℤ_[p]` as a compact open subgroup of `GL n ℚ_[p]`. -/
+/-- {lean}`GL n ℤ_[p]` as a compact open subgroup of {lean}`GL n ℚ_[p]`. -/
 noncomputable def compactOpenSubgroup {n : Type u} [Fintype n] [DecidableEq n]
     (p : ℕ) [Fact p.Prime] : TauCeti.CompactOpenSubgroup (GL n ℚ_[p]) where
   toOpenSubgroup := openSubgroup (n := n) p
   isCompact' := by exact TauCeti.GLPadicInt.isCompact n p
 
-/-- The open subgroup underlying `compactOpenSubgroup p` is `openSubgroup p`. -/
+/-- The open subgroup underlying {lean}`compactOpenSubgroup (n := n) p` is
+{lean}`openSubgroup (n := n) p`. -/
 @[simp]
 theorem toOpenSubgroup_compactOpenSubgroup {n : Type u} [Fintype n] [DecidableEq n]
     (p : ℕ) [Fact p.Prime] :
     (compactOpenSubgroup (n := n) p).toOpenSubgroup = openSubgroup p := (rfl)
 
-/-- The set underlying `openSubgroup p` is compact. -/
+/-- The set underlying {lean}`openSubgroup (n := n) p` is compact. -/
 theorem isCompact_openSubgroup {n : Type u} [Fintype n] [DecidableEq n]
     (p : ℕ) [Fact p.Prime] :
     IsCompact (openSubgroup (n := n) p : Set (GL n ℚ_[p])) :=
   (compactOpenSubgroup (n := n) p).isCompact
 
-/-- `GL n ℤ_[p]`, as the subtype of `openSubgroup p`, is a compact space. -/
+/-- {lean}`GL n ℤ_[p]`, as the subtype of {lean}`openSubgroup (n := n) p`, is a compact space. -/
 instance instCompactSpaceOpenSubgroup {n : Type u} [Fintype n]
     [DecidableEq n] (p : ℕ) [Fact p.Prime] :
     CompactSpace ↥(openSubgroup (n := n) p) :=
@@ -244,9 +264,9 @@ namespace PadicInt
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- An invertible matrix over `ℤ_[p]` that reduces to `1` modulo `p ^ m`, that is, an element of
-the principal congruence subgroup of level `p ^ m`, is `1 + p ^ m C` for a matrix `C` over
-`ℤ_[p]`. -/
+/-- An invertible matrix over $`\mathbb{Z}_p` that reduces to $`1` modulo $`p^m`, that is, an
+element of the principal congruence subgroup of level $`p^m`, is $`1 + p^m C` for a matrix $`C` over
+$`\mathbb{Z}_p`. -/
 theorem exists_eq_one_add_pow_smul_of_mem_ker {n : Type*} [Fintype n] [DecidableEq n] {m : ℕ}
     {γ : GL n ℤ_[p]} (hγ : γ ∈ (Matrix.GeneralLinearGroup.map (toZModPow (p := p) m)).ker) :
     ∃ C : Matrix n n ℤ_[p], (γ : Matrix n n ℤ_[p]) = 1 + (p : ℤ_[p]) ^ m • C := by
@@ -263,8 +283,9 @@ theorem exists_eq_one_add_pow_smul_of_mem_ker {n : Type*} [Fintype n] [Decidable
   ext i j
   rw [Matrix.add_apply, Matrix.smul_apply, Matrix.of_apply, smul_eq_mul, ← hC, add_sub_cancel]
 
-/-- **Strong approximation for `SLₙ`**: every element of `GLₙ(ℤ_p)` of determinant one is
-congruent modulo `p ^ N` to an element of `SLₙ(ℤ)`. -/
+/-- *Strong approximation for $`\operatorname{SL}_n`*: every element of
+$`\operatorname{GL}_n(\mathbb{Z}_p)` of determinant one is congruent modulo $`p^N` to an element of
+$`\operatorname{SL}_n(\mathbb{Z})`. -/
 theorem exists_mapGL_inv_mul_mem_ker_toZModPow {n : Type*} [Fintype n] [DecidableEq n]
     {V : GL n ℤ_[p]} (hV : Matrix.GeneralLinearGroup.det V = 1) (N : ℕ) :
     ∃ σ : Matrix.SpecialLinearGroup n ℤ, (Matrix.SpecialLinearGroup.mapGL ℤ_[p] σ)⁻¹ * V ∈

@@ -9,40 +9,45 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.NumberTheory.PrimeCounting
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The numerical inequality closing the Brun–Titchmarsh inequality for `y / k ≥ 2·10⁴`
+# The numerical inequality closing the Brun–Titchmarsh inequality for $`y / k \ge 2\cdot10^4`
 
-Montgomery and Vaughan's proof of the Brun–Titchmarsh inequality with constant `2` bounds the
-number of primes `p ≡ l (mod k)` in `(x, x + y]` by `(k / φ(k)) (1 / L + π(Q))`, where `L` is the
-weighted diagonal sum `∑_{q ≤ Q} μ²(q) / (φ(q) (N + (3/2) q Q))`, `N = ⌊y / k⌋ + 1` and `Q ≥ 2` is
-free. Partial summation against the bound `∑_{q ≤ u} μ²(q) / φ(q) ≥ log u + 1.07` for `u ≥ 6`
-gives, with `u = 9Q / N`,
+Montgomery and Vaughan's proof of the Brun–Titchmarsh inequality with constant $`2` bounds the
+number of primes $`p \equiv l(\operatorname{mod}(k))` in $`(x, x + y]` by
+$`(k / \varphi(k)) (1 / L + \pi(Q))`, where $`L` is the weighted diagonal sum
+$`\sum_{q \le Q} \mu^2(q) / (\varphi(q) (N + (3/2) q Q))`, $`N = \lfloor y / k\rfloor + 1` and
+$`Q \ge 2` is free. Partial summation against the bound
+$`\sum_{q \le u} \mu^2(q) / \varphi(q) \ge \log u + 1.07` for $`u \ge 6` gives, with $`u = 9Q / N`,
 
-`(log 6 + 1.07) / (1 + u) + log (1 + u) + log (Q / 12) ≤ N L`
+$`(\log 6 + 1.07) / (1 + u) + \log (1 + u) + \log (Q / 12) \le N L`
 
-whenever `6 ≤ Q` and `3 Q² ≤ 2 N`. This file proves the inequality that then remains for
-`y / k ≥ 2·10⁴`: if `N ≥ 20001` and `Q = ⌊√(2N / 3)⌋`, then `N` divided by the left side above,
-plus `π(Q)`, is at most `2(N - 1) / log (N - 1)`. Since `t ↦ 2t / log t` increases for `t ≥ e`,
-the right side is at most `2t / log t` for every `t ∈ [N - 1, N)`, that is, for every `t = y / k`
-with `⌊t⌋ + 1 = N`.
+whenever $`6 \le Q` and $`3 Q^2 \le 2 N`. This file proves the inequality that then remains for
+$`y / k \ge 2\cdot10^4`: if $`N \ge 20001` and $`Q = \lfloor\sqrt{2N / 3}\rfloor`, then $`N` divided
+by the left side above, plus $`\pi(Q)`, is at most $`2(N - 1) / \log (N - 1)`. Since
+$`t \mapsto 2t / \log t` increases for $`t \ge e`, the right side is at most $`2t / \log t` for
+every $`t \in [N - 1, N)`, that is, for every $`t = y / k` with $`\lfloor t\rfloor + 1 = N`.
 
-The left side above is at least `(log N) / 2 + 0.06`, from `1 / (1 + u) ≥ 1 - u`,
-`log (1 + u) ≥ u / (1 + u)`, `u ≤ 0.052` and `2 log (Q + 1) > log (2N / 3)`. Elementary counting
-modulo `6` gives `π(Q) ≤ Q / 3 + 3`. The inequality is then
-`(Q / 3 + 3) ℓ (ℓ + 0.12) + 2 (ℓ + 0.12) ≤ 0.24 N` with `ℓ = log N`, and the tangent bound
-`log r ≤ r - 1` at `r = √((Q + 1) / 116)` gives `ℓ < 6.12 + 4 r`, which makes both sides
-comparable to `r⁴`.
+The left side above is at least $`(\log N) / 2 + 0.06`, from $`1 / (1 + u) \ge 1 - u`,
+$`\log (1 + u) \ge u / (1 + u)`, $`u \le 0.052` and $`2 \log (Q + 1) > \log (2N / 3)`. Elementary
+counting modulo $`6` gives $`\pi(Q) \le Q / 3 + 3`. The inequality is then
+$`(Q / 3 + 3) \mathcal{l} (\mathcal{l} + 0.12) + 2 (\mathcal{l} + 0.12) \le 0.24 N` with
+$`\mathcal{l} = \log N`, and the tangent bound $`\log r \le r - 1` at
+{forward_lean}`r = √((Q + 1) / 116)` gives $`\mathcal{l} < 6.12 + 4 r`, which makes both sides
+comparable to $`r^4`.
 
 ## Main results
 
-* `TauCeti.div_add_primeCounting_le_two_mul_div_log`: the closing inequality.
+* {forward}`TauCeti.div_add_primeCounting_le_two_mul_div_log`: the closing inequality.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *The large sieve*, Mathematika **20** (1973), 119–134,
+* H. L. Montgomery and R. C. Vaughan, _The large sieve_, Mathematika *20* (1973), 119–134,
   Theorem 2 and Lemma 7.
-* H. L. Montgomery, *The analytic principle of the large sieve*, Bull. Amer. Math. Soc. **84**
+* H. L. Montgomery, _The analytic principle of the large sieve_, Bull. Amer. Math. Soc. *84*
   (1978), 547–567, §8.
 -/
 
@@ -53,8 +58,8 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- The quantity `(log 6 + 1.07) / (1 + u) + log (1 + u) + log (q / 12)` with `u = 9q / n` is at
-least `(log n) / 2 + 0.06` when `n ≥ 20001` and `3q² ≤ 2n < 3(q + 1)²`. -/
+/-- The quantity $`(\log 6 + 1.07) / (1 + u) + \log (1 + u) + \log (q / 12)` with $`u = 9q / n` is
+at least {lean}`(log n) / 2 + 0.06` when $`n \ge 20001` and $`3q^2 \le 2n < 3(q + 1)^2`. -/
 private theorem log_div_two_add_le {n q : ℝ} (hn : 20001 ≤ n) (hq : 115 ≤ q)
     (h₁ : 3 * q ^ 2 ≤ 2 * n) (h₂ : 2 * n < 3 * (q + 1) ^ 2) :
     log n / 2 + 0.06 ≤
@@ -109,7 +114,8 @@ private theorem log_div_two_add_le {n q : ℝ} (hn : 20001 ≤ n) (hq : 115 ≤ 
   rw [log_div hq0.ne' (by norm_num)]
   linarith
 
-/-- With `r = √((q + 1) / 116)`, `log n < 6.12 + 4r` when `2n < 3(q + 1)²` and `q ≥ 115`. -/
+/-- With {forward_lean}`r = √((q + 1) / 116)`, $`\log n < 6.12 + 4r` when $`2n < 3(q + 1)^2` and
+$`q \ge 115`. -/
 private theorem log_lt_add_four_mul_sqrt {n q : ℝ} (hn : 0 < n) (hq : 115 ≤ q)
     (h₂ : 2 * n < 3 * (q + 1) ^ 2) : log n < 6.12 + 4 * √((q + 1) / 116) := by
   set r := √((q + 1) / 116)
@@ -132,9 +138,10 @@ private theorem log_lt_add_four_mul_sqrt {n q : ℝ} (hn : 0 < n) (hq : 115 ≤ 
   have hr := log_le_sub_one_of_pos hr0
   linarith
 
-/-- `(q / 3 + 3) ℓ (ℓ + 0.12) + 2 (ℓ + 0.12) ≤ 0.24 n` with `ℓ = log n ≥ 0`, when `q ≥ 115` and
-`3q² ≤ 2n < 3(q + 1)²`: with `r = √((q + 1) / 116) ≥ 1`, the left side is at most a polynomial in
-`r` of degree `4` below `0.36 q² = 0.36 (116 r² - 1)²`. -/
+/-- $`(q / 3 + 3) \mathcal{l} (\mathcal{l} + 0.12) + 2 (\mathcal{l} + 0.12) \le 0.24 n` with
+$`\mathcal{l} = \log n \ge 0`, when $`q \ge 115` and $`3q^2 \le 2n < 3(q + 1)^2`: with
+$`r = \sqrt{(q + 1) / 116} \ge 1`, the left side is at most a polynomial in $`r` of degree $`4`
+below $`0.36 q^2 = 0.36 (116 r^2 - 1)^2`. -/
 private theorem add_mul_log_mul_le {n q : ℝ} (hn : 0 < n) (hq : 115 ≤ q)
     (h₁ : 3 * q ^ 2 ≤ 2 * n) (h₂ : 2 * n < 3 * (q + 1) ^ 2) (hℓ : 0 ≤ log n) :
     (q / 3 + 3) * log n * (log n + 0.12) + 2 * (log n + 0.12) ≤ 0.24 * n := by
@@ -154,14 +161,15 @@ private theorem add_mul_log_mul_le {n q : ℝ} (hn : 0 < n) (hq : 115 ≤ q)
         rw [hqr]; nlinarith [mul_nonneg (sub_nonneg.2 hr1) (sub_nonneg.2 hr1)]
     _ ≤ 0.24 * n := by linarith
 
-/-- **The closing inequality of the Brun–Titchmarsh inequality for `y / k ≥ 2·10⁴`.** If
-`N ≥ 20001` and `3Q² ≤ 2N < 3(Q + 1)²`, that is, `Q = ⌊√(2N / 3)⌋`, then with `u = 9Q / N`,
+/-- *The closing inequality of the Brun–Titchmarsh inequality for $`y / k \ge 2\cdot10^4`.* If
+$`N \ge 20001` and $`3Q^2 \le 2N < 3(Q + 1)^2`, that is, $`Q = \lfloor\sqrt{2N / 3}\rfloor`, then
+with $`u = 9Q / N`,
 
-`N / ((log 6 + 1.07) / (1 + u) + log (1 + u) + log (Q / 12)) + π(Q) ≤ 2(N - 1) / log (N - 1)`.
+$`N / ((\log 6 + 1.07) / (1 + u) + \log (1 + u) + \log (Q / 12)) + \pi(Q) \le 2(N - 1) / \log (N - 1)`.
 
-In Montgomery and Vaughan's proof the denominator is a lower bound for `N L`, where `L` is the
-weighted diagonal sum for `N` consecutive integers and moduli up to `Q`; for such `L` the
-inequality gives `1 / L + π(Q) ≤ 2(N - 1) / log (N - 1)`. -/
+In Montgomery and Vaughan's proof the denominator is a lower bound for $`N L`, where $`L` is the
+weighted diagonal sum for {lean}`N` consecutive integers and moduli up to {lean}`Q`; for such $`L`
+the inequality gives $`1 / L + \pi(Q) \le 2(N - 1) / \log (N - 1)`. -/
 theorem div_add_primeCounting_le_two_mul_div_log {N Q : ℕ} (hN : 20001 ≤ N)
     (h₁ : 3 * Q ^ 2 ≤ 2 * N) (h₂ : 2 * N < 3 * (Q + 1) ^ 2) :
     (N : ℝ) / ((log 6 + 1.07) / (1 + 9 * Q / N) + log (1 + 9 * Q / N) + log (Q / 12)) +

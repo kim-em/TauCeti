@@ -8,21 +8,23 @@ module
 public import TauCeti.NumberTheory.Padics.Distribution.Amice.Norm
 import TauCeti.NumberTheory.Padics.Factorial
 
+set_option doc.verso true
+
 /-!
 # Cauchy products in the dual Amice stage norms
 
-The factorial-weighted norm `amiceDualNorm p h` is submultiplicative on series with bounded
-weighted coefficients. The estimate holds at the same level `h`, without passing to a larger
-radius or another analytic stage. It supplies the moment-side estimate for additive convolution:
-the moments of a convolution are the Cauchy product of its two moment sequences.
+The factorial-weighted norm $`\operatorname{amiceDualNorm}(p, h)` is submultiplicative on series
+with bounded weighted coefficients. The estimate holds at the same level $`h`, without passing to a
+larger radius or another analytic stage. It supplies the moment-side estimate for additive
+convolution: the moments of a convolution are the Cauchy product of its two moment sequences.
 
 We first bound each weighted product coefficient by arbitrary uniform bounds on the two
 factors, then establish boundedness before taking real suprema. Only ultrametricity of the
-coefficient ring is required; neither completeness nor a scalar action by `ℚ_p` is needed.
+coefficient ring is required; neither completeness nor a scalar action by $`\mathbb{Q}_p` is needed.
 
 The factorial weights are submultiplicative because
-`⌊i / pʰ⌋! ⌊j / pʰ⌋!` divides `⌊(i + j) / pʰ⌋!` in the integers.
-The coefficient sum is Mathlib's `PowerSeries.coeff_mul`.
+$`\lfloor i / p^h\rfloor! \lfloor j / p^h\rfloor!` divides $`\lfloor(i + j) / p^h\rfloor!` in the
+integers. The coefficient sum is Mathlib's {name}`PowerSeries.coeff_mul`.
 -/
 
 public section

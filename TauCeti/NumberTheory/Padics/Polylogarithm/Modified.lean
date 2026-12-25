@@ -22,60 +22,73 @@ import TauCeti.NumberTheory.Padics.Basic
 import TauCeti.NumberTheory.Padics.PrimePowerDenominator
 import TauCeti.RingTheory.RootsOfUnity.Orthogonality
 import TauCeti.Topology.MetricSpace.Pseudo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The modified `p`-adic polylogarithm
+# The modified $`p`-adic polylogarithm
 
-Let `K` be a complete normed field extension of `ℚ_[p]` and let `k` be an integer. The modified
-polylogarithm of weight `k` is the series `ℓ_k(z) = ∑_{p ∤ b} z ^ b / b ^ k`, the usual
-polylogarithm series with the exponents divisible by `p` removed. It converges only for `‖z‖ < 1`,
-but the coefficients `b ^ (-k)` depend on `b` modulo `p ^ m` only up to an error of norm
-`p ^ (-m)`. Grouping the exponents modulo `p ^ m` therefore gives rational functions
+Let $`K` be a complete normed field extension of $`\mathbb{Q}_p` and let $`k` be an integer. The
+modified polylogarithm of weight $`k` is the series
+$`\mathcal{l}_k(z) = \sum_{p \nmid b} z^b / b^k`, the usual polylogarithm series with the exponents
+divisible by $`p` removed. It converges only for $`\|z\| < 1`, but the coefficients $`b^{-k}` depend
+on $`b` modulo $`p^m` only up to an error of norm $`p^{-m}`. Grouping the exponents modulo $`p^m`
+therefore gives rational functions
 
-`f_{k,m}(z) = (∑_{b < p ^ m, p ∤ b} b ^ (-k) * z ^ b) / (1 - z ^ p ^ m)`
+$`f_{k,m}(z) = (\sum_{b < p^m, p \nmid b} b^{-k} \cdot z^b) / (1 - z^{p^m})`
 
-which converge uniformly, with error at most `p ^ (-m)`, on the whole region `1 ≤ ‖z - 1‖`: the
-complement in `K` of the residue disc of `1`. The limit `TauCeti.modPolylogLimit p k` extends
-`ℓ_k` to that region and is bounded by `1` there.
+which converge uniformly, with error at most $`p^{-m}`, on the whole region $`1 \le \|z - 1\|`: the
+complement in $`K` of the residue disc of $`1`. The limit {forward}`TauCeti.modPolylogLimit` (at
+$`p` and $`k`) extends $`\mathcal{l}_k` to that region and is bounded by $`1` there.
 
-For `k ≥ 0` the Coleman polylogarithm `Li_k` satisfies `ℓ_k(z) = Li_k(z) - p ^ (-k) * Li_k(z ^ p)`.
-Let `k ≥ 1` and let `ζ ≠ 1` be a root of unity of order prime to `p`. This relation then determines
-`Li_k(ζ)` from the values of `ℓ_k` at the powers of `ζ`, and the case `m = 1` of the error bound
-computes `p ^ (-k) * Li_k(ζ)` modulo `p` as `-li_k(σ(ζ)) / (1 - ζ)`. Here `σ(ζ)` is the power of `ζ`
-with `σ(ζ) ^ p = ζ`, and `li_k(x) = ∑_{0 < b < p} x ^ b / b ^ k` is the finite polylogarithm.
+For $`k \ge 0` the Coleman polylogarithm $`\operatorname{Li}_k` satisfies
+$`\mathcal{l}_k(z) = \operatorname{Li}_k(z) - p^{-k} \operatorname{Li}_k(z^p)`. Let $`k \ge 1` and
+let $`\zeta \ne 1` be a root of unity of order prime to $`p`. This relation then determines
+$`\operatorname{Li}_k(\zeta)` from the values of $`\mathcal{l}_k` at the powers of $`\zeta`, and the
+case $`m = 1` of the error bound computes $`p^{-k} \operatorname{Li}_k(\zeta)` modulo $`p` as
+$`-li_k(\sigma(\zeta)) / (1 - \zeta)`. Here $`\sigma(\zeta)` is the power of $`\zeta` with
+$`\sigma(\zeta)^p = \zeta`, and $`li_k(x) = \sum_{0 < b < p} x^b / b^k` is the finite polylogarithm.
 
 ## Main definitions
 
-* `TauCeti.modPolylogApprox p k m`: the rational approximant `f_{k,m}`.
-* `TauCeti.modPolylogLimit p k`: the modified polylogarithm `ℓ_k`, the limit of the `f_{k,m}`.
+* {forward}`TauCeti.modPolylogApprox` (at $`p`, $`k` and $`m`): the rational approximant $`f_{k,m}`.
+* {forward}`TauCeti.modPolylogLimit` (at $`p` and $`k`): the modified polylogarithm
+  $`\mathcal{l}_k`, the limit of the $`f_{k,m}`.
 
 ## Main results
 
-All of these hold on the region `1 ≤ ‖z - 1‖`, unless another one is given.
+All of these hold on the region $`1 \le \|z - 1\|`, unless another one is given.
 
-* `TauCeti.norm_modPolylogLimit_sub_approx_le`: `‖ℓ_k(z) - f_{k,m}(z)‖ ≤ p ^ (-m)`.
-* `TauCeti.norm_modPolylogLimit_le_one`: `‖ℓ_k(z)‖ ≤ 1`.
-* `TauCeti.continuousOn_modPolylogLimit`: `ℓ_k` is continuous.
-* `TauCeti.hasSum_modPolylogLimit`, `TauCeti.modPolylogLimit_eq_tsum`:
-  `ℓ_k(z) = ∑_{p ∤ b} z ^ b / b ^ k` for `‖z‖ < 1`.
-* `TauCeti.norm_modPolylogApprox_inv_sub_le`: `f_{k,m}(z⁻¹)` and
-  `(-1) ^ (k + 1) * f_{k,m}(z)` differ by at most `p ^ (-m)`.
-* `TauCeti.modPolylogLimit_inv`: `ℓ_k(z⁻¹) = (-1) ^ (k + 1) * ℓ_k(z)`.
-* `TauCeti.tendsto_modPolylogLimit_cobounded`: `ℓ_k(z) → 0` as `‖z‖ → ∞`.
-* `TauCeti.modPolylogLimit_weight_zero`: `ℓ_0(z) = z / (1 - z) - z ^ p / (1 - z ^ p)`.
-* `TauCeti.hasDerivAt_modPolylogLimit`: `z * ℓ_{k+1}'(z) = ℓ_k(z)` for `z ≠ 0`.
-* `TauCeti.norm_modPolylogLimit_sub_div_le`: the reduction of `ℓ_k(z)` modulo `p`.
-* `TauCeti.sum_modPolylogLimit_pow_mul`: the distribution relation
-  `∑_{i < d} ℓ_k(ζ ^ i * z) = d ^ (1 - k) * ℓ_k(z ^ d)` for a primitive `d`-th root of unity `ζ`,
-  `p ∤ d`, where `1 ≤ ‖z ^ d - 1‖`.
+* {forward}`TauCeti.norm_modPolylogLimit_sub_approx_le`:
+  $`\|\mathcal{l}_k(z) - f_{k,m}(z)\| \le p^{-m}`.
+* {forward}`TauCeti.norm_modPolylogLimit_le_one`: $`\|\mathcal{l}_k(z)\| \le 1`.
+* {forward}`TauCeti.continuousOn_modPolylogLimit`: $`\mathcal{l}_k` is continuous.
+* {forward}`TauCeti.hasSum_modPolylogLimit`, {forward}`TauCeti.modPolylogLimit_eq_tsum`:
+  $`\mathcal{l}_k(z) = \sum_{p \nmid b} z^b / b^k` for $`\|z\| < 1`.
+* {forward}`TauCeti.norm_modPolylogApprox_inv_sub_le`: $`f_{k,m}(z^{-1})` and
+  $`(-1)^{k + 1} \cdot f_{k,m}(z)` differ by at most $`p^{-m}`.
+* {forward}`TauCeti.modPolylogLimit_inv`:
+  $`\mathcal{l}_k(z^{-1}) = (-1)^{k + 1} \cdot \mathcal{l}_k(z)`.
+* {forward}`TauCeti.tendsto_modPolylogLimit_cobounded`: $`\mathcal{l}_k(z) \to 0` as
+  $`\|z\| \to \infty`.
+* {forward}`TauCeti.modPolylogLimit_weight_zero`:
+  $`\mathcal{l}_0(z) = z / (1 - z) - z^p / (1 - z^p)`.
+* {forward}`TauCeti.hasDerivAt_modPolylogLimit`: $`z \cdot \mathcal{l}_{k+1}'(z) = \mathcal{l}_k(z)`
+  for $`z \ne 0`.
+* {forward}`TauCeti.norm_modPolylogLimit_sub_div_le`: the reduction of $`\mathcal{l}_k(z)` modulo
+  $`p`.
+* {forward}`TauCeti.sum_modPolylogLimit_pow_mul`: the distribution relation
+  $`\sum_{i < d} \mathcal{l}_k(\zeta^i \cdot z) = d^{1 - k} \cdot \mathcal{l}_k(z^d)` for a
+  primitive $`d`-th root of unity $`\zeta`, $`p \nmid d`, where $`1 \le \|z^d - 1\|`.
 
 ## References
 
-* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, _The Habiro ring of a number field_,
   [arXiv:2412.04241](https://arxiv.org/abs/2412.04241), §2.1, Lemma 2.1, for the approximation by
   rational functions.
-* R. Coleman, *Dilogarithms, regulators and p-adic L-functions*, Invent. Math. 69 (1982),
-  171-208, for the `p`-adic polylogarithms.
+* R. Coleman, _Dilogarithms, regulators and p-adic L-functions_, Invent. Math. 69 (1982),
+  171-208, for the $`p`-adic polylogarithms.
 -/
 
 public section
@@ -86,10 +99,10 @@ namespace TauCeti
 
 variable (p : ℕ) {K : Type*}
 
-/-- The level-`m` rational approximant
-`(∑_{b < p ^ m, p ∤ b} b ^ (-k) * z ^ b) / (1 - z ^ p ^ m)` to the modified `p`-adic polylogarithm
-of weight `k`. Where the denominator vanishes it has the value `0`, by the convention for division
-by zero. -/
+/-- The level-{lean}`m` rational approximant
+$`(\sum_{b < p^m, p \nmid b} b^{-k} \cdot z^b) / (1 - z^{p^m})` to the modified {lean}`p`-adic
+polylogarithm of weight {lean}`k`. Where the denominator vanishes it has the value $`0`, by the
+convention for division by zero. -/
 noncomputable def modPolylogApprox [Field K] (k : ℤ) (m : ℕ) (z : K) : K :=
   (∑ b ∈ range (p ^ m), if p ∣ b then 0 else (b : K) ^ (-k) * z ^ b) / (1 - z ^ p ^ m)
 
@@ -98,12 +111,12 @@ theorem modPolylogApprox_def [Field K] (k : ℤ) (m : ℕ) (z : K) :
       (∑ b ∈ range (p ^ m), if p ∣ b then 0 else (b : K) ^ (-k) * z ^ b) / (1 - z ^ p ^ m) :=
   (rfl)
 
-/-- The level-zero approximant is zero: its numerator has no exponent prime to `p`. -/
+/-- The level-zero approximant is zero: its numerator has no exponent prime to {lean}`p`. -/
 @[simp]
 theorem modPolylogApprox_level_zero [Field K] (k : ℤ) (z : K) : modPolylogApprox p k 0 z = 0 := by
   simp [modPolylogApprox_def]
 
-/-- The approximants vanish at `0`. -/
+/-- The approximants vanish at $`0`. -/
 @[simp]
 theorem modPolylogApprox_zero [Field K] (k : ℤ) (m : ℕ) : modPolylogApprox p k m (0 : K) = 0 := by
   rw [modPolylogApprox_def, sum_eq_zero, zero_div]
@@ -113,10 +126,11 @@ theorem modPolylogApprox_zero [Field K] (k : ℤ) (m : ℕ) : modPolylogApprox p
   · have hb₀ : b ≠ 0 := by rintro rfl; exact hb (dvd_zero p)
     simp [hb₀]
 
-/-- The modified `p`-adic polylogarithm of weight `k`, the limit of the rational approximants
-`TauCeti.modPolylogApprox p k m z`. When `p` is prime and `K` is a complete normed field extension
-of `ℚ_[p]`, the limit exists for `1 ≤ ‖z - 1‖` (`TauCeti.tendsto_modPolylogApprox`); where it does
-not exist the value is unspecified. -/
+/-- The modified {lean}`p`-adic polylogarithm of weight {lean}`k`, the limit of the rational
+approximants {name}`TauCeti.modPolylogApprox` evaluated at $`p`, $`k`, $`m` and $`z`. When {lean}`p`
+is prime and {lean}`K` is a complete normed field extension of $`\mathbb{Q}_p`, the limit exists for
+$`1 \le \|z - 1\|` ({forward}`TauCeti.tendsto_modPolylogApprox`); where it does not exist the value
+is unspecified. -/
 noncomputable def modPolylogLimit [NormedField K] (k : ℤ) (z : K) : K :=
   limUnder atTop fun m ↦ modPolylogApprox p k m z
 
@@ -124,7 +138,7 @@ theorem modPolylogLimit_def [NormedField K] (k : ℤ) (z : K) :
     modPolylogLimit p k z = limUnder atTop fun m ↦ modPolylogApprox p k m z :=
   (rfl)
 
-/-- The modified polylogarithm vanishes at `0`. -/
+/-- The modified polylogarithm vanishes at $`0`. -/
 @[simp]
 theorem modPolylogLimit_zero [NormedField K] (k : ℤ) : modPolylogLimit p k (0 : K) = 0 := by
   rw [modPolylogLimit_def]
@@ -134,11 +148,11 @@ theorem modPolylogLimit_zero [NormedField K] (k : ℤ) : modPolylogLimit p k (0 
 
 section Period
 
-/-- The coefficient of `z ^ b` in the modified polylogarithm of weight `k`. -/
+/-- The coefficient of $`z^b` in the modified polylogarithm of weight {lean}`k`. -/
 private noncomputable def coeffAux (K : Type*) [Field K] (k : ℤ) (b : ℕ) : K :=
   if p ∣ b then 0 else (b : K) ^ (-k)
 
-/-- The approximant obtained by treating the coefficients as periodic of period `N`. -/
+/-- The approximant obtained by treating the coefficients as periodic of period {lean}`N`. -/
 private noncomputable def periodApprox [Field K] (k : ℤ) (N : ℕ) (z : K) : K :=
   (∑ b ∈ range N, coeffAux p K k b * z ^ b) / (1 - z ^ N)
 
@@ -146,7 +160,7 @@ private theorem modPolylogApprox_eq_periodApprox [Field K] (k : ℤ) (m : ℕ) (
     modPolylogApprox p k m z = periodApprox p k (p ^ m) z := by
   simp only [modPolylogApprox_def, periodApprox, coeffAux, ite_mul, zero_mul]
 
-/-- The approximant of period `M`, written with the denominator of period `M * r`. -/
+/-- The approximant of period {lean}`M`, written with the denominator of period $`M \cdot r`. -/
 private theorem periodApprox_eq_mod [Field K] (k : ℤ) (z : K) (M r : ℕ)
     (h : 1 - z ^ (M * r) ≠ 0) :
     periodApprox p k M z =
@@ -165,7 +179,8 @@ private theorem periodApprox_eq_mod [Field K] (k : ℤ) (z : K) (M r : ℕ)
   rw [Nat.mul_add_mod, Nat.mod_eq_of_lt (mem_range.mp hb), pow_add, pow_mul]
   ring
 
-/-- Clearing negative powers in the approximant at `z⁻¹` reverses the order of the coefficients. -/
+/-- Clearing negative powers in the approximant at $`z^{-1}` reverses the order of the coefficients.
+-/
 private theorem periodApprox_inv [Field K] (k : ℤ) {z : K} (hz : z ≠ 0) {N : ℕ} (hN : p ∣ N) :
     periodApprox p k N z⁻¹ =
       -((∑ b ∈ range N, coeffAux p K k (N - b) * z ^ b) / (1 - z ^ N)) := by
@@ -214,7 +229,7 @@ private theorem norm_coeffAux_sub_le (k : ℤ) {a b m : ℕ} (h : a ≡ b [MOD p
   · simpa only [coeffAux, hb, hdvd, ite_false] using
       h.norm_natCast_zpow_sub_natCast_zpow_le (L := K) (hdvd.not.mpr hb) hb (-k)
 
-/-- The coefficients at `b` and `p ^ m - b` agree up to the sign `(-1) ^ k`, modulo `p ^ m`. -/
+/-- The coefficients at {lean}`b` and $`p^m - b` agree up to the sign $`(-1)^k`, modulo $`p^m`. -/
 private theorem norm_coeffAux_prime_pow_sub_sub_le (k : ℤ) {b m : ℕ} (hm : m ≠ 0)
     (hb : b ≤ p ^ m) :
     ‖coeffAux p K k (p ^ m - b) - (-1) ^ k * coeffAux p K k b‖ ≤ ((p : ℝ)⁻¹) ^ m := by
@@ -230,7 +245,7 @@ private theorem norm_coeffAux_prime_pow_sub_sub_le (k : ℤ) {b m : ℕ} (hm : m
     (by rw [norm_neg, norm_natCast_eq_one_of_not_dvd hpb]) _).trans ?_
   rw [sub_neg_eq_add, Nat.cast_sub hb, sub_add_cancel, Nat.cast_pow, norm_pow, norm_natCast_p]
 
-/-- Refining the period `p ^ m` to `d * p ^ n` changes the approximant by at most `p ^ (-m)`. -/
+/-- Refining the period $`p^m` to $`d \cdot p^n` changes the approximant by at most $`p^{-m}`. -/
 private theorem norm_periodApprox_sub_le (k : ℤ) {z : K} {d : ℕ} (hz : 1 ≤ ‖z ^ d - 1‖)
     {m n : ℕ} (hmn : m ≤ n) :
     ‖periodApprox p k (d * p ^ n) z - periodApprox p k (p ^ m) z‖ ≤ ((p : ℝ)⁻¹) ^ m := by
@@ -245,19 +260,19 @@ private theorem norm_periodApprox_sub_le (k : ℤ) {z : K} {d : ℕ} (hz : 1 ≤
     norm_coeffAux_sub_le p k (Nat.mod_modEq b (p ^ m)).symm
 
 /-- Two approximants agree to the precision of the lower level, uniformly off the residue disc
-of `1`. -/
+of $`1`. -/
 theorem norm_modPolylogApprox_sub_le (k : ℤ) {z : K} (hz : 1 ≤ ‖z - 1‖) {m n : ℕ} (hmn : m ≤ n) :
     ‖modPolylogApprox p k n z - modPolylogApprox p k m z‖ ≤ ((p : ℝ)⁻¹) ^ m := by
   simpa only [modPolylogApprox_eq_periodApprox, one_mul] using
     norm_periodApprox_sub_le p k (d := 1) (by simpa using hz) hmn
 
-/-- The approximants are bounded by `1` off the residue disc of `1`. -/
+/-- The approximants are bounded by $`1` off the residue disc of $`1`. -/
 theorem norm_modPolylogApprox_le_one (k : ℤ) (m : ℕ) {z : K} (hz : 1 ≤ ‖z - 1‖) :
     ‖modPolylogApprox p k m z‖ ≤ 1 := by
   simpa using norm_modPolylogApprox_sub_le p k hz (Nat.zero_le m)
 
-/-- The symmetry `z ↦ z⁻¹` of the approximants off the residue disc of `1`, to the precision of
-their level. -/
+/-- The symmetry $`z \mapsto z^{-1}` of the approximants off the residue disc of $`1`, to the
+precision of their level. -/
 theorem norm_modPolylogApprox_inv_sub_le (k : ℤ) (m : ℕ) {z : K} (hz : 1 ≤ ‖z - 1‖) :
     ‖modPolylogApprox p k m z⁻¹ - (-1) ^ (k + 1) * modPolylogApprox p k m z‖ ≤
       ((p : ℝ)⁻¹) ^ m := by
@@ -277,7 +292,7 @@ theorem norm_modPolylogApprox_inv_sub_le (k : ℤ) (m : ℕ) {z : K} (hz : 1 ≤
     fun b hb ↦ norm_coeffAux_prime_pow_sub_sub_le p k hm (by omega)
 
 omit [NormedAlgebra ℚ_[p] K] in
-/-- The distribution relation for the approximants of period `d * p ^ m`. -/
+/-- The distribution relation for the approximants of period $`d \cdot p^m`. -/
 private theorem sum_periodApprox_pow_mul [CharZero K] (k : ℤ) {d : ℕ} (hd : ¬ p ∣ d) {ζ : K}
     (hζ : IsPrimitiveRoot ζ d) (z : K) (m : ℕ) :
     ∑ i ∈ range d, periodApprox p k (d * p ^ m) (ζ ^ i * z) =
@@ -305,8 +320,8 @@ private theorem sum_periodApprox_pow_mul [CharZero K] (k : ℤ) {d : ℕ} (hd : 
 /-! ### The limit -/
 
 /-- In weight zero the modified polylogarithm is the rational function
-`z / (1 - z) - z ^ p / (1 - z ^ p)`. The approximants of positive level are all equal to it, so `K`
-need not be complete. -/
+$`z / (1 - z) - z^p / (1 - z^p)`. The approximants of positive level are all equal to it, so
+{lean}`K` need not be complete. -/
 theorem modPolylogLimit_weight_zero {z : K} (hz : 1 ≤ ‖z - 1‖) :
     modPolylogLimit p 0 z = z / (1 - z) - z ^ p / (1 - z ^ p) := by
   rw [modPolylogLimit_def]
@@ -334,7 +349,7 @@ theorem modPolylogLimit_weight_zero {z : K} (hz : 1 ≤ ‖z - 1‖) :
 
 variable [CompleteSpace K]
 
-/-- Off the residue disc of `1` the rational approximants converge to the modified
+/-- Off the residue disc of $`1` the rational approximants converge to the modified
 polylogarithm. -/
 theorem tendsto_modPolylogApprox (k : ℤ) {z : K} (hz : 1 ≤ ‖z - 1‖) :
     Tendsto (fun m ↦ modPolylogApprox p k m z) atTop (𝓝 (modPolylogLimit p k z)) := by
@@ -343,20 +358,20 @@ theorem tendsto_modPolylogApprox (k : ℤ) {z : K} (hz : 1 ≤ ‖z - 1‖) :
   rw [dist_comm, dist_eq_norm]
   exact norm_modPolylogApprox_sub_le p k hz hmn
 
-/-- Off the residue disc of `1` the level-`m` approximant differs from the modified polylogarithm
-by at most `p ^ (-m)`. -/
+/-- Off the residue disc of $`1` the level-{lean}`m` approximant differs from the modified
+polylogarithm by at most $`p^{-m}`. -/
 theorem norm_modPolylogLimit_sub_approx_le (k : ℤ) {z : K} (hz : 1 ≤ ‖z - 1‖) (m : ℕ) :
     ‖modPolylogLimit p k z - modPolylogApprox p k m z‖ ≤ ((p : ℝ)⁻¹) ^ m :=
   le_of_tendsto ((tendsto_modPolylogApprox p k hz).sub_const _).norm
     (eventually_atTop.2 ⟨m, fun _ hn ↦ norm_modPolylogApprox_sub_le p k hz hn⟩)
 
-/-- The modified polylogarithm is bounded by `1` off the residue disc of `1`. -/
+/-- The modified polylogarithm is bounded by $`1` off the residue disc of $`1`. -/
 theorem norm_modPolylogLimit_le_one (k : ℤ) {z : K} (hz : 1 ≤ ‖z - 1‖) :
     ‖modPolylogLimit p k z‖ ≤ 1 := by
   simpa using norm_modPolylogLimit_sub_approx_le p k hz 0
 
 /-- The approximants converge uniformly to the modified polylogarithm off the residue disc
-of `1`. -/
+of $`1`. -/
 theorem tendstoUniformlyOn_modPolylogApprox (k : ℤ) :
     TendstoUniformlyOn (fun m (z : K) ↦ modPolylogApprox p k m z) (modPolylogLimit p k) atTop
       {z | 1 ≤ ‖z - 1‖} := by
@@ -364,7 +379,7 @@ theorem tendstoUniformlyOn_modPolylogApprox (k : ℤ) :
   rw [dist_comm, dist_eq_norm]
   exact norm_modPolylogLimit_sub_approx_le p k hz m
 
-/-- The modified polylogarithm is continuous off the residue disc of `1`. -/
+/-- The modified polylogarithm is continuous off the residue disc of $`1`. -/
 theorem continuousOn_modPolylogLimit (k : ℤ) :
     ContinuousOn (modPolylogLimit p k : K → K) {z | 1 ≤ ‖z - 1‖} := by
   refine (tendstoUniformlyOn_modPolylogApprox p k).continuousOn (Frequently.of_forall fun m ↦ ?_)
@@ -373,7 +388,7 @@ theorem continuousOn_modPolylogLimit (k : ℤ) :
   · split_ifs <;> fun_prop
   · simpa using one_sub_pow_mul_prime_pow_ne_zero p (d := 1) (by simpa using hz) m
 
-/-- On the open unit disc the polylogarithm series with the exponents divisible by `p` removed
+/-- On the open unit disc the polylogarithm series with the exponents divisible by {lean}`p` removed
 converges to the modified polylogarithm. -/
 theorem hasSum_modPolylogLimit (k : ℤ) {z : K} (hz : ‖z‖ < 1) :
     HasSum (fun b : ℕ ↦ if p ∣ b then 0 else (b : K) ^ (-k) * z ^ b) (modPolylogLimit p k z) := by
@@ -391,13 +406,13 @@ theorem hasSum_modPolylogLimit (k : ℤ) {z : K} (hz : ‖z‖ < 1) :
   exact hsum.hasSum
 
 /-- On the open unit disc the modified polylogarithm is the polylogarithm series with the
-exponents divisible by `p` removed. -/
+exponents divisible by {lean}`p` removed. -/
 theorem modPolylogLimit_eq_tsum (k : ℤ) {z : K} (hz : ‖z‖ < 1) :
     modPolylogLimit p k z = ∑' b : ℕ, if p ∣ b then 0 else (b : K) ^ (-k) * z ^ b :=
   (hasSum_modPolylogLimit p k hz).tsum_eq.symm
 
-/-- **Inversion.** Off the residue disc of `1` the modified polylogarithm of weight `k` satisfies
-`ℓ_k(z⁻¹) = (-1) ^ (k + 1) * ℓ_k(z)`. -/
+/-- *Inversion.* Off the residue disc of $`1` the modified polylogarithm of weight {lean}`k`
+satisfies $`\mathcal{l}_k(z^{-1}) = (-1)^{k + 1} \cdot \mathcal{l}_k(z)`. -/
 theorem modPolylogLimit_inv (k : ℤ) {z : K} (hz : 1 ≤ ‖z - 1‖) :
     modPolylogLimit p k z⁻¹ = (-1) ^ (k + 1) * modPolylogLimit p k z := by
   have : IsUltrametricDist K := .of_normedAlgebra ℚ_[p]
@@ -407,7 +422,7 @@ theorem modPolylogLimit_inv (k : ℤ) {z : K} (hz : 1 ≤ ‖z - 1‖) :
   exact squeeze_zero_norm (fun m ↦ norm_modPolylogApprox_inv_sub_le p k m hz)
     (tendsto_inv_natCast_p_pow p)
 
-/-- The modified polylogarithm tends to `0` at infinity. -/
+/-- The modified polylogarithm tends to $`0` at infinity. -/
 theorem tendsto_modPolylogLimit_cobounded (k : ℤ) :
     Tendsto (modPolylogLimit p k : K → K) (Bornology.cobounded K) (𝓝 0) := by
   have : IsUltrametricDist K := .of_normedAlgebra ℚ_[p]
@@ -425,9 +440,9 @@ theorem tendsto_modPolylogLimit_cobounded (k : ℤ) :
     rw [norm_sub_rev, norm_one_sub_of_norm_lt_one (norm_inv_lt_one_of_one_lt_norm hz)]
   simpa using (modPolylogLimit_inv p k hz₁).symm
 
-/-- **Reduction modulo `p`.** Off the residue disc of `1` the modified polylogarithm of weight `k`
-is congruent modulo `p` to the finite polylogarithm `∑_{0 < b < p} b ^ (-k) * z ^ b` divided by
-`1 - z ^ p`. -/
+/-- *Reduction modulo {lean}`p`.* Off the residue disc of $`1` the modified polylogarithm of weight
+{lean}`k` is congruent modulo {lean}`p` to the finite polylogarithm
+$`\sum_{0 < b < p} b^{-k} \cdot z^b` divided by $`1 - z^p`. -/
 theorem norm_modPolylogLimit_sub_div_le (k : ℤ) {z : K} (hz : 1 ≤ ‖z - 1‖) :
     ‖modPolylogLimit p k z - (∑ b ∈ Ico 1 p, (b : K) ^ (-k) * z ^ b) / (1 - z ^ p)‖ ≤
       (p : ℝ)⁻¹ := by
@@ -440,9 +455,10 @@ theorem norm_modPolylogLimit_sub_div_le (k : ℤ) {z : K} (hz : 1 ≤ ‖z - 1�
     rw [ite_eq_right (Nat.not_dvd_of_pos_of_lt (mem_Ico.mp hb).1 (mem_Ico.mp hb).2)]
   rwa [modPolylogApprox_def, pow_one, pow_one, hsum] at h
 
-/-- **Distribution relation.** For a primitive `d`-th root of unity `ζ` with `p ∤ d`, the modified
-polylogarithm of weight `k` satisfies `∑_{i < d} ℓ_k(ζ ^ i * z) = d ^ (1 - k) * ℓ_k(z ^ d)` when
-`z ^ d` lies off the residue disc of `1`; all the arguments `ζ ^ i * z` then do too. -/
+/-- *Distribution relation.* For a primitive {lean}`d`-th root of unity {lean}`ζ` with $`p \nmid d`,
+the modified polylogarithm of weight {lean}`k` satisfies
+$`\sum_{i < d} \mathcal{l}_k(\zeta^i \cdot z) = d^{1 - k} \cdot \mathcal{l}_k(z^d)` when $`z^d` lies
+off the residue disc of $`1`; all the arguments $`\zeta^i \cdot z` then do too. -/
 theorem sum_modPolylogLimit_pow_mul (k : ℤ) {d : ℕ} (hd : ¬ p ∣ d) {ζ : K}
     (hζ : IsPrimitiveRoot ζ d) {z : K} (hz : 1 ≤ ‖z ^ d - 1‖) :
     ∑ i ∈ range d, modPolylogLimit p k (ζ ^ i * z) =
@@ -471,8 +487,8 @@ section Derivative
 
 variable [NontriviallyNormedField K] [NormedAlgebra ℚ_[p] K]
 
-/-- The numerators of the approximants of weights `k + 1` and `k` satisfy the differential recursion
-up to a quadratic error. -/
+/-- The numerators of the approximants of weights $`k + 1` and {lean}`k` satisfy the differential
+recursion up to a quadratic error. -/
 private theorem norm_mul_sum_sub_sum_sub_le [IsUltrametricDist K] (k : ℤ) (N : ℕ) {w z : K}
     (hw : ‖w‖ ≤ 1) (hz : ‖z‖ ≤ 1) :
     ‖z * (∑ b ∈ range N, coeffAux p K (k + 1) b * w ^ b -
@@ -499,9 +515,9 @@ private theorem norm_mul_sum_sub_sum_sub_le [IsUltrametricDist K] (k : ℤ) (N :
     (norm_mul_pow_sub_pow_sub_mul_le_sq (.all w z) hw hz b)
 
 /-- The scaled first-order remainder
-`z * (f_{k+1,m}(w) - f_{k+1,m}(z)) - f_{k,m}(z) * (w - z)` of the approximants is bounded by the
-larger of `‖w - z‖ ^ 2` and `p ^ (-m)` when `w` and `z` both lie in the closed unit ball outside the
-residue disc of `1`. -/
+$`z \cdot (f_{k+1,m}(w) - f_{k+1,m}(z)) - f_{k,m}(z) \cdot (w - z)` of the approximants is bounded
+by the larger of $`\|w - z\|^2` and $`p^{-m}` when {lean}`w` and {lean}`z` both lie in the closed
+unit ball outside the residue disc of $`1`. -/
 private theorem norm_mul_modPolylogApprox_sub_sub_le (k : ℤ) (m : ℕ) {w z : K} (hw : ‖w‖ ≤ 1)
     (hz : ‖z‖ ≤ 1) (hw₁ : 1 ≤ ‖w - 1‖) (hz₁ : 1 ≤ ‖z - 1‖) :
     ‖z * (modPolylogApprox p (k + 1) m w - modPolylogApprox p (k + 1) m z) -
@@ -575,8 +591,8 @@ private theorem hasDerivAt_modPolylogLimit_of_norm_le_one (k : ℤ) {z : K} (hz�
   rw [heq, norm_mul, norm_inv, norm_pow, norm_norm]
   gcongr
 
-/-- **The differential recursion.** Off the residue disc of `1` and away from `0`, the modified
-polylogarithms satisfy `z * ℓ_{k+1}'(z) = ℓ_k(z)`. -/
+/-- *The differential recursion.* Off the residue disc of $`1` and away from $`0`, the modified
+polylogarithms satisfy $`z \cdot \mathcal{l}_{k+1}'(z) = \mathcal{l}_k(z)`. -/
 theorem hasDerivAt_modPolylogLimit (k : ℤ) {z : K} (hz : 1 ≤ ‖z - 1‖) (hz₀ : z ≠ 0) :
     HasDerivAt (modPolylogLimit p (k + 1)) (modPolylogLimit p k z / z) z := by
   have : IsUltrametricDist K := .of_normedAlgebra ℚ_[p]

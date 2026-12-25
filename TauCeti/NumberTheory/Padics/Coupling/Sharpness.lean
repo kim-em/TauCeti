@@ -11,26 +11,30 @@ public import TauCeti.RingTheory.PowerSeries.Exp.Ultra.Coefficient
 import TauCeti.Data.Fin.VecNotation
 import TauCeti.RingTheory.MvPowerSeries.Rescale
 
+set_option doc.verso true
+
 /-!
 # The sharp coefficient of a coupling family
 
-Assume `1 < p`, `‖(p : K)‖ < 1` and positive admissible exponents. Each selected coupling
-must have the unique lowest admissible exponent among all couplings from the selected source
-set into its partner. For multiplicities `j`, the multidegree `couplingPairDegree` assigns
-`p ^ e i * j i` to source `i` in the first copy and `j i` to its partner in the second.
+Assume $`1 < p`, $`\|(p : K)\| < 1` and positive admissible exponents. Each selected coupling must
+have the unique lowest admissible exponent among all couplings from the selected source set into its
+partner. For multiplicities $`j`, the multidegree {name}`TauCeti.couplingPairDegree` assigns
+$`p^{e(i)} j(i)` to source $`i` in the first copy and $`j(i)` to its partner in the second.
 
-Write `F = W exp(κ Ξ)` with an integral unit `W`, `1 < ‖κ‖` and coupling series `Ξ` whose
-selected coefficients are units at positive multiplicities. Assume the product of rescalings
-of `F` is integral and the distinguished scale has norm one. Add the second copy of the
+Write $`F = W \exp(\kappa \Xi)` with an integral unit $`W`, $`1 < \|\kappa\|` and coupling series
+$`\Xi` whose selected coefficients are units at positive multiplicities. Assume the product of
+rescalings of $`F` is integral and the distinguished scale has norm one. Add the second copy of the
 variables to the rescaled variables in this distinguished factor. The norm of the selected
-coefficient of the new product, multiplied by the norm of the product of coordinate
-factorials of the partner multidegree, is `‖κ‖` to the total multiplicity. In additive
-valuations the answer is the total multiplicity times the valuation of `κ`, minus the
-valuation of the product of coordinate factorials.
+coefficient of the new product, multiplied by the norm of the product of coordinate factorials of
+the partner multidegree, is $`\|\kappa\|` to the total multiplicity. In additive valuations the
+answer is the total multiplicity times the valuation of $`\kappa`, minus the valuation of the
+product of coordinate factorials.
 
-The coefficient calculation adapts `New.IsCouplingFamily.norm_coeff_pairExponent` from
+The coefficient calculation adapts the source's lemma on the norm of the coefficient at the pair
+exponent from
 [`Couplings.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/Couplings.lean#L348-L407)
-in `grh-lean` (Apache 2.0, copyright 2026 Anthropic, PBC).
+in [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, copyright 2026 Anthropic,
+PBC).
 -/
 
 public section
@@ -41,12 +45,12 @@ variable {K Φ B I : Type*} [NormedField K] [IsUltrametricDist K] [CharZero K]
   [Fintype Φ] [Fintype B] [Fintype I] [DecidableEq I]
   {p : ℕ} {S : Set ℕ} {pr : ℕ → Φ → Φ} {l : ℕ → ℕ → Subring.unitClosedBall K}
 
-/-- Suppose `1 < p`, `‖(p : K)‖ < 1` and all admissible exponents are positive. For a
-lowest-exponent family, the norm of the selected coefficient in the distinguished
-two-copy substitution, multiplied by the norm of the product of coordinate factorials
-of the partner degree, is the norm of the exponential scale raised to the total multiplicity.
-This requires `F = W exp(κ Ξ)` with an integral unit `W`, `1 < ‖κ‖`, unit coefficients
-`l (e i) 0` at positive multiplicities `j i`, an integral product of rescalings of `F` and
+/-- Suppose $`1 < p`, $`\|(p : K)\| < 1` and all admissible exponents are positive. For a
+lowest-exponent family, the norm of the selected coefficient in the distinguished two-copy
+substitution, multiplied by the norm of the product of coordinate factorials of the partner degree,
+is the norm of the exponential scale raised to the total multiplicity. This requires
+$`F = W \exp(\kappa \Xi)` with an integral unit {lean}`W`, $`1 < \|\kappa\|`, unit coefficients
+$`l(e(i), 0)` at positive multiplicities $`j(i)`, an integral product of rescalings of {lean}`F` and
 a distinguished scale of norm one. -/
 theorem norm_prod_factorial_mul_norm_coeff_prod_copySubst_couplingSubst
     (hp : 1 < p) (hpK : ‖(p : K)‖ < 1) (hS : 0 ∉ S) (s : Finset Φ) {e : s → ℕ}

@@ -11,56 +11,67 @@ import TauCeti.Algebra.Group.PowerClassGroup.Card
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
 import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.Finite
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel of the completed norm
 
-Let `L/K` be a finite Galois extension of nonarchimedean local fields, let `p` be a prime with
-`p ≠ 0` in `K`, and let `A(K) = lim_m Kˣ/(Kˣ)^(p^m)` be the `p`-adic completion of `Kˣ`. The field
-norm induces the completed norm `N : A(L) → A(K)` (`TauCeti.padicCompletionUnitsNorm`). Its
-cokernel is the maximal `p`-quotient of `Gal(L/K)^ab`, read off from the norm residue isomorphism
-`Kˣ / N_{L/K}(Lˣ) ≃ Gal(L/K)^ab` (`TauCeti.ClassFieldTheory.normResidue`).
+Let $`L/K` be a finite Galois extension of nonarchimedean local fields, let $`p` be a prime with
+$`p \ne 0` in $`K`, and let $`A(K) = \lim_m K^x/(K^x)^{p^m}` be the $`p`-adic completion of $`K^x`.
+The field norm induces the completed norm $`N : A(L) \to A(K)`
+({name}`TauCeti.padicCompletionUnitsNorm`). Its cokernel is the maximal $`p`-quotient of
+$`\operatorname{Gal}(L/K)^{ab}`, read off from the norm residue isomorphism
+$`K^x / N_{L/K}(L^x) \simeq \operatorname{Gal}(L/K)^{ab}`
+({name}`TauCeti.ClassFieldTheory.normResidue`).
 
-Concretely, for every `m` the class of `x ∈ A(K)` at level `m` followed by the norm residue
-symbol modulo `p ^ m`-th powers is a surjective homomorphism
+Concretely, for every $`m` the class of $`x \in A(K)` at level $`m` followed by the norm residue
+symbol modulo $`p^m`-th powers is a surjective homomorphism
 
-`padicCompletionUnitsNormResidue p K L m : A(K) → Gal(L/K)^ab / (Gal(L/K)^ab)^(p^m)`,
+{forward}`TauCeti.padicCompletionUnitsNormResidue` applied to $`p`, $`K`, $`L`, $`m`, a map
+$`A(K) \to \operatorname{Gal}(L/K)^{ab} / (\operatorname{Gal}(L/K)^{ab})^{p^m}`,
 
-and once `p ^ m` contains the full power of `p` dividing `#Gal(L/K)^ab` its kernel is exactly the
-image of `N`. For such `m` the target is the maximal `p`-quotient of `Gal(L/K)^ab`, of order the
-full power of `p` dividing `#Gal(L/K)^ab = [Kˣ : N_{L/K}(Lˣ)]`, so `A(K) / N(A(L))` is the
-`p`-completion of `Kˣ / N_{L/K}(Lˣ)`.
+and once $`p^m` contains the full power of $`p` dividing $`\#\operatorname{Gal}(L/K)^{ab}` its
+kernel is exactly the image of $`N`. For such $`m` the target is the maximal $`p`-quotient of
+$`\operatorname{Gal}(L/K)^{ab}`, of order the full power of $`p` dividing
+$`\#\operatorname{Gal}(L/K)^{ab} = [K^x : N_{L/K}(L^x)]`, so $`A(K) / N(A(L))` is the
+$`p`-completion of $`K^x / N_{L/K}(L^x)`.
 
-The proof is algebraic. Every element of `A(K)` is the class of a unit up to a `p ^ m`-multiple
-(`TauCeti.exists_eq_padicCompletionUnitsOf_add_pow_smul`), and `n`-th powers of units being
-norms forces `n • A(K) ⊆ N(A(L))` (`TauCeti.nsmul_mem_range_padicCompletionUnitsNorm`), which
-for `n = #Gal(L/K)^ab` absorbs the `p ^ m`-multiples.
+The proof is algebraic. Every element of $`A(K)` is the class of a unit up to a $`p^m`-multiple
+({name}`TauCeti.exists_eq_padicCompletionUnitsOf_add_pow_smul`), and $`n`-th powers of units being
+norms forces $`n \cdot A(K) \subseteq N(A(L))`
+({forward}`TauCeti.nsmul_mem_range_padicCompletionUnitsNorm`), which for
+$`n = \#\operatorname{Gal}(L/K)^{ab}` absorbs the $`p^m`-multiples.
 
 ## Main definitions
 
-* `TauCeti.padicCompletionUnitsNormResidue p K L m`: the completed norm residue map
-  `A(K) → Gal(L/K)^ab / (Gal(L/K)^ab)^(p^m)`.
-* `TauCeti.padicCompletionUnitsNormCokernelEquiv`: the resulting isomorphism
-  `A(K) / N(A(L)) ≃ Gal(L/K)^ab / (Gal(L/K)^ab)^(p^m)`.
+* {forward}`TauCeti.padicCompletionUnitsNormResidue` applied to $`p`, $`K`, $`L`, $`m`: the
+  completed norm residue map
+  $`A(K) \to \operatorname{Gal}(L/K)^{ab} / (\operatorname{Gal}(L/K)^{ab})^{p^m}`.
+* {forward}`TauCeti.padicCompletionUnitsNormCokernelEquiv`: the resulting isomorphism
+  $`A(K) / N(A(L)) \simeq \operatorname{Gal}(L/K)^{ab} / (\operatorname{Gal}(L/K)^{ab})^{p^m}`.
 
 ## Main results
 
-* `TauCeti.nsmul_mem_range_padicCompletionUnitsNorm`: if every `n`-th power in `Kˣ` is a norm
-  from `L`, then `n` kills the cokernel of the completed norm.
-* `TauCeti.padicCompletionUnitsNormResidue_of`: on the class of a unit, the completed norm residue
-  map is its norm residue symbol.
-* `TauCeti.padicCompletionUnitsNormResidue_surjective`: the completed norm residue map is
+* {forward}`TauCeti.nsmul_mem_range_padicCompletionUnitsNorm`: if every $`n`-th power in $`K^x` is a
+  norm from $`L`, then $`n` kills the cokernel of the completed norm.
+* {forward}`TauCeti.padicCompletionUnitsNormResidue_of`: on the class of a unit, the completed norm
+  residue map is its norm residue symbol.
+* {forward}`TauCeti.padicCompletionUnitsNormResidue_surjective`: the completed norm residue map is
   surjective.
-* `TauCeti.padicCompletionUnitsNormResidue_padicCompletionUnitsNorm`: it kills completed norms.
-* `TauCeti.ker_padicCompletionUnitsNormResidue`: its kernel is the image of the completed norm.
-* `TauCeti.natCard_quotient_range_padicCompletionUnitsNorm`: the cokernel of the completed norm
-  has order the full power of `p` dividing `#Gal(L/K)^ab`.
+* {forward}`TauCeti.padicCompletionUnitsNormResidue_padicCompletionUnitsNorm`: it kills completed
+  norms.
+* {forward}`TauCeti.ker_padicCompletionUnitsNormResidue`: its kernel is the image of the completed
+  norm.
+* {forward}`TauCeti.natCard_quotient_range_padicCompletionUnitsNorm`: the cokernel of the completed
+  norm has order the full power of $`p` dividing $`\#\operatorname{Gal}(L/K)^{ab}`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., VII §4,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., VII §4,
   especially the proof of (7.4.4).
-* J.-P. Serre, *Local Fields*, Chapter XI, §3.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3.
 -/
 
 public section
@@ -76,10 +87,10 @@ section Multiple
 variable (p : ℕ) [Fact p.Prime] (K L : Type*) [Field K] [Field L] [Algebra K L]
   [FiniteDimensional K L]
 
-/-- **A bound on the cokernel of the completed norm.** If `(Kˣ)^p` has finite index in `Kˣ` and
-every `n`-th power in `Kˣ` is a norm from `L`, then `n • x` lies in the image of the completed norm
-`A(L) → A(K)` for every `x ∈ A(K)`. For instance `n = [L : K]` always works
-(`TauCeti.pow_finrank_mem_normGroup`). -/
+/-- *A bound on the cokernel of the completed norm.* If $`(K^x)^p` has finite index in $`K^x` and
+every {lean}`n`-th power in $`K^x` is a norm from {lean}`L`, then $`n \cdot x` lies in the image of
+the completed norm $`A(L) \to A(K)` for every $`x \in A(K)`. For instance $`n = [L : K]` always
+works ({name}`TauCeti.pow_finrank_mem_normGroup`). -/
 theorem nsmul_mem_range_padicCompletionUnitsNorm
     [(powMonoidHom p : Kˣ →* Kˣ).range.FiniteIndex] {n : ℕ}
     (hn : ∀ u : Kˣ, u ^ n ∈ normGroup K L) (x : Additive ↑(padicCompletionUnits p K)) :
@@ -104,9 +115,9 @@ variable (p : ℕ) (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] (L : Type*) [Field L] [Algebra K L] [FiniteDimensional K L]
   [IsGalois K L]
 
-/-- The **completed norm residue map** at level `m`: the class of an element of `A(K)` in
-`Kˣ / (Kˣ)^(p^m)`, followed by the norm residue isomorphism `Kˣ / N_{L/K}(Lˣ) ≃ Gal(L/K)^ab`
-modulo `p ^ m`-th powers. -/
+/-- The *completed norm residue map* at level {lean}`m`: the class of an element of $`A(K)` in
+$`K^x / (K^x)^{p^m}`, followed by the norm residue isomorphism
+$`K^x / N_{L/K}(L^x) \simeq \operatorname{Gal}(L/K)^{ab}` modulo $`p^m`-th powers. -/
 def padicCompletionUnitsNormResidue (m : ℕ) :
     Additive ↑(padicCompletionUnits p K) →+
       Additive (powerClassQuotient (Group.Abelianization Gal(L/K)) (p ^ m)) :=
@@ -117,8 +128,9 @@ def padicCompletionUnitsNormResidue (m : ℕ) :
       (powerSubgroup_eq_range_powMonoidHom Kˣ (p ^ m)).symm).toMonoidHom.comp <|
     (Pi.evalMonoidHom _ m).comp (padicCompletionUnits p K).subtype
 
-/-- The completed norm residue map at level `m` only depends on the level-`m` coordinate: if that
-coordinate is the class of `u ∈ Kˣ`, the value is the norm residue symbol of `u`. -/
+/-- The completed norm residue map at level {lean}`m` only depends on the level-{lean}`m`
+coordinate: if that coordinate is the class of $`u \in K^x`, the value is the norm residue symbol of
+{lean}`u`. -/
 theorem padicCompletionUnitsNormResidue_eq {m : ℕ} {x : Additive ↑(padicCompletionUnits p K)}
     {u : Kˣ} (hu : x.toMul.val m = QuotientGroup.mk u) :
     padicCompletionUnitsNormResidue p K L m x =
@@ -126,8 +138,8 @@ theorem padicCompletionUnitsNormResidue_eq {m : ℕ} {x : Additive ↑(padicComp
         powerClassQuotient (Group.Abelianization Gal(L/K)) (p ^ m)) := by
   simp [padicCompletionUnitsNormResidue, hu]
 
-/-- On the class of a unit `u ∈ Kˣ`, the completed norm residue map is the norm residue symbol of
-`u`, modulo `p ^ m`-th powers. -/
+/-- On the class of a unit $`u \in K^x`, the completed norm residue map is the norm residue symbol
+of {lean}`u`, modulo $`p^m`-th powers. -/
 @[simp]
 theorem padicCompletionUnitsNormResidue_of (m : ℕ) (u : Kˣ) :
     padicCompletionUnitsNormResidue p K L m (Additive.ofMul (padicCompletionUnitsOf p K u)) =
@@ -146,16 +158,16 @@ theorem padicCompletionUnitsNormResidue_surjective (m : ℕ) :
   exact ⟨Additive.ofMul (padicCompletionUnitsOf p K u),
     (padicCompletionUnitsNormResidue_of p K L m u).trans (by rw [hg, ofMul_toMul])⟩
 
-/-- The completed norm residue map at level `m` kills `p ^ m`-multiples, since its target has
-exponent dividing `p ^ m`. -/
+/-- The completed norm residue map at level {lean}`m` kills $`p^m`-multiples, since its target has
+exponent dividing $`p^m`. -/
 @[simp]
 theorem padicCompletionUnitsNormResidue_pow_smul [Fact p.Prime] (m : ℕ)
     (y : Additive ↑(padicCompletionUnits p K)) :
     padicCompletionUnitsNormResidue p K L m ((p : ℤ_[p]) ^ m • y) = 0 := by
   simp [← Nat.cast_pow, ← toMul_eq_one]
 
-/-- The completed norm residue map kills completed norms: the level-`m` coordinate of a completed
-norm is the class of a norm, whose norm residue symbol is trivial. -/
+/-- The completed norm residue map kills completed norms: the level-{lean}`m` coordinate of a
+completed norm is the class of a norm, whose norm residue symbol is trivial. -/
 @[simp]
 theorem padicCompletionUnitsNormResidue_padicCompletionUnitsNorm [Fact p.Prime] (m : ℕ)
     (y : Additive ↑(padicCompletionUnits p L)) :
@@ -166,8 +178,8 @@ theorem padicCompletionUnitsNormResidue_padicCompletionUnitsNorm [Fact p.Prime] 
     (normResidue_mk_eq_one_iff K L _).2 (normUnits_mem_normGroup K L v), QuotientGroup.mk_one,
     ofMul_one]
 
-/-- If `p ^ m` contains the full power of `p` dividing `#Gal(L/K)^ab`, then every
-`p ^ m`-multiple in `A(K)` is a completed norm. -/
+/-- If $`p^m` contains the full power of {lean}`p` dividing $`\#\operatorname{Gal}(L/K)^{ab}`, then
+every $`p^m`-multiple in $`A(K)` is a completed norm. -/
 private theorem pow_smul_mem_range_padicCompletionUnitsNorm [Fact p.Prime] (hpK : (p : K) ≠ 0)
     {m : ℕ}
     (hm : (Nat.card (Group.Abelianization Gal(L/K))).factorization p ≤ m)
@@ -189,10 +201,10 @@ private theorem pow_smul_mem_range_padicCompletionUnitsNorm [Fact p.Prime] (hpK 
   exact nsmul_mem_range_padicCompletionUnitsNorm p K L
     (pow_natCard_abelianization_mem_normGroup K L) _
 
-/-- **The kernel of the completed norm residue map is the image of the completed norm**, once
-`p ^ m` contains the full power of `p` dividing `#Gal(L/K)^ab`. Together with
-`TauCeti.padicCompletionUnitsNormResidue_surjective`, this identifies the cokernel of
-`A(L) → A(K)` with the maximal `p`-quotient of `Gal(L/K)^ab`. -/
+/-- *The kernel of the completed norm residue map is the image of the completed norm*, once $`p^m`
+contains the full power of {lean}`p` dividing $`\#\operatorname{Gal}(L/K)^{ab}`. Together with
+{name}`TauCeti.padicCompletionUnitsNormResidue_surjective`, this identifies the cokernel of
+$`A(L) \to A(K)` with the maximal {lean}`p`-quotient of $`\operatorname{Gal}(L/K)^{ab}`. -/
 theorem ker_padicCompletionUnitsNormResidue [Fact p.Prime] (hpK : (p : K) ≠ 0) {m : ℕ}
     (hm : (Nat.card (Group.Abelianization Gal(L/K))).factorization p ≤ m) :
     (padicCompletionUnitsNormResidue p K L m).ker =
@@ -220,10 +232,11 @@ theorem ker_padicCompletionUnitsNormResidue [Fact p.Prime] (hpK : (p : K) ≠ 0)
   · rintro ⟨y, rfl⟩
     exact padicCompletionUnitsNormResidue_padicCompletionUnitsNorm p K L m y
 
-/-- **The cokernel of the completed norm** `A(L) → A(K)` is `Gal(L/K)^ab / (Gal(L/K)^ab)^(p^m)`,
-the maximal `p`-quotient of `Gal(L/K)^ab`, once `p ^ m` contains the full power of `p` dividing
-`#Gal(L/K)^ab`. The isomorphism is induced by the completed norm residue map
-(`TauCeti.padicCompletionUnitsNormCokernelEquiv_mk`). -/
+/-- *The cokernel of the completed norm* $`A(L) \to A(K)` is
+$`\operatorname{Gal}(L/K)^{ab} / (\operatorname{Gal}(L/K)^{ab})^{p^m}`, the maximal
+{lean}`p`-quotient of $`\operatorname{Gal}(L/K)^{ab}`, once $`p^m` contains the full power of
+{lean}`p` dividing $`\#\operatorname{Gal}(L/K)^{ab}`. The isomorphism is induced by the completed
+norm residue map ({forward}`TauCeti.padicCompletionUnitsNormCokernelEquiv_mk`). -/
 def padicCompletionUnitsNormCokernelEquiv [Fact p.Prime] (hpK : (p : K) ≠ 0) {m : ℕ}
     (hm : (Nat.card (Group.Abelianization Gal(L/K))).factorization p ≤ m) :
     Additive ↑(padicCompletionUnits p K) ⧸
@@ -234,8 +247,8 @@ def padicCompletionUnitsNormCokernelEquiv [Fact p.Prime] (hpK : (p : K) ≠ 0) {
     (QuotientAddGroup.quotientKerEquivOfSurjective _
       (padicCompletionUnitsNormResidue_surjective p K L m))
 
-/-- The isomorphism `padicCompletionUnitsNormCokernelEquiv` sends the class of `x ∈ A(K)` to its
-completed norm residue. -/
+/-- The isomorphism {name}`padicCompletionUnitsNormCokernelEquiv` sends the class of $`x \in A(K)`
+to its completed norm residue. -/
 @[simp]
 theorem padicCompletionUnitsNormCokernelEquiv_mk [Fact p.Prime] (hpK : (p : K) ≠ 0) {m : ℕ}
     (hm : (Nat.card (Group.Abelianization Gal(L/K))).factorization p ≤ m)
@@ -246,8 +259,8 @@ theorem padicCompletionUnitsNormCokernelEquiv_mk [Fact p.Prime] (hpK : (p : K) �
     QuotientAddGroup.quotientAddEquivOfEq_mk,
     TauCeti.QuotientAddGroup.quotientKerEquivOfSurjective_apply_mk]
 
-/-- **The order of the cokernel of the completed norm** `A(L) → A(K)` is the full power of `p`
-dividing `#Gal(L/K)^ab = [Kˣ : N_{L/K}(Lˣ)]`. -/
+/-- *The order of the cokernel of the completed norm* $`A(L) \to A(K)` is the full power of
+{lean}`p` dividing $`\#\operatorname{Gal}(L/K)^{ab} = [K^x : N_{L/K}(L^x)]`. -/
 theorem natCard_quotient_range_padicCompletionUnitsNorm [Fact p.Prime] (hpK : (p : K) ≠ 0) :
     Nat.card (Additive ↑(padicCompletionUnits p K) ⧸
         (LinearMap.range (padicCompletionUnitsNorm p K L)).toAddSubgroup) =

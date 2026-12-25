@@ -11,75 +11,82 @@ import TauCeti.NumberTheory.Padics.Exp.IntegralSeries
 import TauCeti.NumberTheory.Padics.Exp.Disc
 import TauCeti.RingTheory.PowerSeries.Restricted.ModuleSubst
 import Mathlib.Analysis.Normed.Algebra.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic level of a weight
 
-Put `q = p ^ k` with `k = TauCeti.padicUnitsDepth p`, let `γ = exp q` be the generator of
-`1 + qℤ_p`, and let `r_j = p ^ (-1 / ((p - 1) pʲ))` be the radii `TauCeti.amiceRadius p j`, so that
-`r_0 = p ^ (-1 / (p - 1))` is the radius of convergence of the `p`-adic exponential. A weight
-`κ : ℤ_pˣ → Kˣ` has coordinate `T_κ = κ(γ) - 1`, and on `1 + qℤ_p` it is the binomial character
-`exp (q s) ↦ (1 + T_κ) ^ s` of the logarithmic coordinate `s ∈ ℤ_p`
-(`TauCeti.WeightSpace.principalChar`).
+Put $`q = p^k` with {forward_lean}`k = TauCeti.padicUnitsDepth p`, let $`\gamma = \exp q` be the
+generator of $`1 + q\mathbb{Z}_p`, and let $`r_j = p^{-1 / ((p - 1) p^j)}` be the radii
+{forward_lean}`TauCeti.amiceRadius p j`, so that $`r_0 = p^{-1 / (p - 1)}` is the radius of
+convergence of the $`p`-adic exponential. A weight $`\kappa : \mathbb{Z}_p^x \to K^x` has coordinate
+$`T_{\kappa} = \kappa(\gamma) - 1`, and on $`1 + q\mathbb{Z}_p` it is the binomial character
+$`\exp(q s) \mapsto (1 + T_{\kappa})^s` of the logarithmic coordinate $`s \in \mathbb{Z}_p`
+({name}`TauCeti.WeightSpace.principalChar`).
 
-For `h = k + j`, analyticity of `κ` on the discs of level `h` of `ℤ_pˣ` is governed by
-the condition `‖κ(exp (p ^ h)) - 1‖ < r_0`; this file studies that condition. Here
-`exp (p ^ h) = γ ^ (p ^ j)` (`TauCeti.coe_padicUnitsGenerator_pow_prime_pow`). For a
+For $`h = k + j`, analyticity of $`\kappa` on the discs of level $`h` of $`\mathbb{Z}_p^x` is
+governed by the condition $`\|\kappa(\exp (p^h)) - 1\| < r_0`; this file studies that condition.
+Here $`\exp (p^h) = \gamma^{p^j}` ({name}`TauCeti.coe_padicUnitsGenerator_pow_prime_pow`). For a
 multiplicative ultrametric norm the following are equivalent:
 
-* `‖κ(exp (p ^ h)) - 1‖ < r_0`;
-* `‖T_κ‖ < r_j = p ^ (-q / (pʰ (p - 1)))`
-  (`TauCeti.WeightSpace.norm_apply_padicUnitsGenerator_pow_sub_one_lt_iff`);
-* when the coefficients are complete, the character `s ↦ κ(exp (q s))` is analytic on the discs of
-  level `j` of the logarithmic coordinate `s ∈ ℤ_p`
-  (`TauCeti.WeightSpace.exists_eval_eq_principalChar_iff`);
-* when the coefficients are complete, `κ` itself is analytic on the unit discs of level `h`, the
-  cosets of `1 + pʰℤ_p` in `ℤ_pˣ`: it agrees on `ℤ_pˣ` with the evaluation of a vector of the
-  analytic stage `LA_h(K)` (`TauCeti.WeightSpace.exists_eval_eq_weight_iff`).
+* $`\|\kappa(\exp (p^h)) - 1\| < r_0`;
+* $`\|T_{\kappa}\| < r_j = p^{-q / (p^h (p - 1))}`
+  ({forward}`TauCeti.WeightSpace.norm_apply_padicUnitsGenerator_pow_sub_one_lt_iff`);
+* when the coefficients are complete, the character $`s \mapsto \kappa(\exp(q s))` is analytic on
+  the discs of level $`j` of the logarithmic coordinate $`s \in \mathbb{Z}_p`
+  ({forward}`TauCeti.WeightSpace.exists_eval_eq_principalChar_iff`);
+* when the coefficients are complete, $`\kappa` itself is analytic on the unit discs of level $`h`,
+  the cosets of $`1 + p^h\mathbb{Z}_p` in $`\mathbb{Z}_p^x`: it agrees on $`\mathbb{Z}_p^x` with the
+  evaluation of a vector of the analytic stage $`\operatorname{LA}_h(K)`
+  ({forward}`TauCeti.WeightSpace.exists_eval_eq_weight_iff`).
 
-The first equivalence is `TauCeti.norm_one_add_pow_sub_one_lt_iff` applied to `t = T_κ`, since
-`κ(γ ^ (p ^ j)) = (1 + T_κ) ^ (p ^ j)`; the second is Amice's criterion
-`TauCeti.AnalyticStage.exists_eval_eq_addChar_iff` for additive characters.
+The first equivalence is {name}`TauCeti.norm_one_add_pow_sub_one_lt_iff` applied to
+$`t = T_{\kappa}`, since $`\kappa(\gamma^{p^j}) = (1 + T_{\kappa})^{p^j}`; the second is Amice's
+criterion {name}`TauCeti.AnalyticStage.exists_eval_eq_addChar_iff` for additive characters.
 
-The third passes between the unit discs and the logarithmic coordinate. For any complete
-ultrametric normed `ℤ_p`-algebra, multiplicative or not, `κ` is analytic on the unit discs of
-level `h = k + j` exactly when its principal part at depth `j`, `s ↦ κ(exp (pʰ s))`, is analytic
-on all of `ℤ_p` (`TauCeti.WeightSpace.exists_eval_eq_iff_exists_eval_eq_principalChar_mul`). On the
-disc of a unit `a`, write `x = a (1 + pʰ v)`; then `κ(x) = κ(a) κ(exp (pʰ σ(v)))` with
-`σ(v) = log (1 + pʰ v) / pʰ`, and conversely `κ(exp (pʰ s)) = κ(1 + pʰ τ(s))` with
-`τ(s) = (exp (pʰ s) - 1) / pʰ`. Because `h ≥ k`, both changes of variable are restricted series
-with coefficients in `ℤ_p` (`TauCeti.exists_isRestricted_pow_mul_evalAt_eq_log`,
-`TauCeti.exists_isRestricted_one_add_pow_mul_evalAt_eq_exp`), and substituting such a series into
-a restricted series gives a restricted series (`PowerSeries.hasSum_pow_smul_substCoeff`). The
-principal part at depth `j` is the binomial character of `κ(γ ^ (p ^ j)) - 1`, so Amice's criterion
-at level `0` and the first equivalence finish the proof.
+The third passes between the unit discs and the logarithmic coordinate. For any complete ultrametric
+normed $`\mathbb{Z}_p`-algebra, multiplicative or not, $`\kappa` is analytic on the unit discs of
+level $`h = k + j` exactly when its principal part at depth $`j`, $`s \mapsto \kappa(\exp(p^h s))`,
+is analytic on all of $`\mathbb{Z}_p`
+({forward}`TauCeti.WeightSpace.exists_eval_eq_iff_exists_eval_eq_principalChar_mul`). On the disc of
+a unit $`a`, write $`x = a (1 + p^h v)`; then $`\kappa(x) = \kappa(a) \kappa(\exp (p^h \sigma(v)))`
+with $`\sigma(v) = \log(1 + p^h(v)) / p^h`, and conversely
+$`\kappa(\exp(p^h s)) = \kappa(1 + p^h \tau(s))` with $`\tau(s) = (\exp(p^h(s)) - 1) / p^h`. Because
+$`h \ge k`, both changes of variable are restricted series with coefficients in $`\mathbb{Z}_p`
+({name}`TauCeti.exists_isRestricted_pow_mul_evalAt_eq_log`,
+{name}`TauCeti.exists_isRestricted_one_add_pow_mul_evalAt_eq_exp`), and substituting such a series
+into a restricted series gives a restricted series ({name}`PowerSeries.hasSum_pow_smul_substCoeff`).
+The principal part at depth $`j` is the binomial character of $`\kappa(\gamma^{p^j}) - 1`, so
+Amice's criterion at level $`0` and the first equivalence finish the proof.
 
-The level must be a unit level `h ≥ k`: at `p = 2`, the sign weight `x ↦ ε(x mod 4)` has
-coordinate `0`, but it is not analytic on the single unit disc `1 + 2ℤ_2` of level `1`, since a
-restricted series that takes the value `1` at infinitely many points of `ℤ_2` is constant
-(Strassmann's theorem).
+The level must be a unit level $`h \ge k`: at $`p = 2`, the sign weight
+$`x \mapsto \varepsilon(x \bmod 4)` has coordinate $`0`, but it is not analytic on the single unit
+disc $`1 + 2\mathbb{Z}_2` of level $`1`, since a restricted series that takes the value $`1` at
+infinitely many points of $`\mathbb{Z}_2` is constant (Strassmann's theorem).
 
-For field-valued weights, `‖T_κ‖ < 1` and `r_j → 1`, so every weight satisfies these conditions at
-all large levels (`TauCeti.WeightSpace.eventually_norm_coord_lt_amiceRadius`). The same holds over
-every complete ultrametric normed `ℤ_p`-algebra with multiplicative norm that is also a normed
-`ℚ_p`-module (`‖r • x‖ = ‖r‖ ‖x‖`), so such a weight is analytic on the unit discs of all large
-levels
-(`TauCeti.WeightSpace.eventually_exists_eval_eq_weight`). For locally algebraic weights the level
-is controlled by the conductor:
+For field-valued weights, $`\|T_{\kappa}\| < 1` and $`r_j \to 1`, so every weight satisfies these
+conditions at all large levels
+({forward}`TauCeti.WeightSpace.eventually_norm_coord_lt_amiceRadius`). The same holds over every
+complete ultrametric normed $`\mathbb{Z}_p`-algebra with multiplicative norm that is also a normed
+$`\mathbb{Q}_p`-module ($`\|r \cdot x\| = \|r\| \|x\|`), so such a weight is analytic on the unit
+discs of all large levels ({forward}`TauCeti.WeightSpace.eventually_exists_eval_eq_weight`). For
+locally algebraic weights the level is controlled by the conductor:
 
-* if `ψ` is trivial on `1 + p ^ (k + j) ℤ_p`, then the weight `x ↦ x ^ m ψ(x)` satisfies the
-  condition at level `k + j`, for every `m ∈ ℤ`
-  (`TauCeti.WeightSpace.norm_coord_inclusion_zpow_mul_lt_amiceRadius`). This includes the trivial
-  finite-order character and the smallest level `h = k`;
-* if `κ` has exact conductor `p ^ (k + j + 1)`, then `‖T_κ‖ = r_j`
-  (`TauCeti.WeightSpace.norm_coord_eq_rpow`), so the condition holds at level `k + i`
-  exactly when `j < i` (`TauCeti.WeightSpace.norm_coord_lt_amiceRadius_iff`): the conductor bound
+* if $`\psi` is trivial on $`1 + p^{k + j} \mathbb{Z}_p`, then the weight $`x \mapsto x^m \psi(x)`
+  satisfies the condition at level $`k + j`, for every $`m \in \mathbb{Z}`
+  ({forward}`TauCeti.WeightSpace.norm_coord_inclusion_zpow_mul_lt_amiceRadius`). This includes the
+  trivial finite-order character and the smallest level $`h = k`;
+* if $`\kappa` has exact conductor $`p^{k + j + 1}`, then $`\|T_{\kappa}\| = r_j`
+  ({name}`TauCeti.WeightSpace.norm_coord_eq_rpow`), so the condition holds at level $`k + i` exactly
+  when $`j < i` ({forward}`TauCeti.WeightSpace.norm_coord_lt_amiceRadius_iff`): the conductor bound
   is sharp.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §§I.3–I.4 and §I.6.
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §§3–4.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §§I.3–I.4 and §I.6.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §§3–4.
 -/
 
 public section
@@ -94,7 +101,7 @@ variable {p : ℕ} [hp : Fact p.Prime]
 
 section UnitDiscs
 
-/-- The principal unit `exp (q pʲ s)` is `exp (p ^ (k + j) s)`, where `q = p ^ k`. -/
+/-- The principal unit $`\exp(q(p^j, s))` is $`\exp (p^{k + j} s)`, where $`q = p^k`. -/
 private theorem coe_unitsPrincipalLogEquiv_symm_pow_mul (j : ℕ) (s : ℤ_[p]) :
     ((((unitsPrincipalLogEquiv p).symm (.ofAdd ((p : ℤ_[p]) ^ j * s)) : ℤ_[p]ˣ) : ℤ_[p]) :
       ℚ_[p]) = NormedSpace.exp ((p : ℚ_[p]) ^ (padicUnitsDepth p + j) * s) := by
@@ -105,9 +112,10 @@ variable {K : Type*} [NormedRing K] [Algebra ℤ_[p] K] [IsBoundedSMul ℤ_[p] K
   [IsUltrametricDist K] [CompleteSpace K]
   (S : Type*) [Semiring S] [Module S K] [ContinuousConstSMul S K] [SMulCommClass ℤ_[p] S K]
 
-/-- If `κ` is analytic on the cosets of `1 + pᵐ ℤ_p`, `m = k + j`, then the principal part at depth
-`j` is analytic on `ℤ_p`: `κ(exp (pᵐ s)) = κ(1 + pᵐ τ(s))` is the expansion of `κ` on the disc of
-`1`, composed with the integral series `τ(s) = (exp (pᵐ s) - 1) / pᵐ`. -/
+/-- If {lean}`κ` is analytic on the cosets of $`1 + p^m \mathbb{Z}_p`, $`m = k + j`, then the
+principal part at depth {lean}`j` is analytic on $`\mathbb{Z}_p`:
+$`\kappa(\exp(p^m s)) = \kappa(1 + p^m \tau(s))` is the expansion of {lean}`κ` on the disc of $`1`,
+composed with the integral series $`\tau(s) = (\exp(p^m(s)) - 1) / p^m`. -/
 private theorem exists_eval_eq_principalChar_mul_of_eval_eq {κ : WeightSpace p K} {j m : ℕ}
     (hm_def : padicUnitsDepth p + j = m) (hm0 : m ≠ 0) {τ : PowerSeries ℤ_[p]}
     (hτ : τ.IsRestricted 1)
@@ -134,9 +142,9 @@ private theorem exists_eval_eq_principalChar_mul_of_eval_eq {κ : WeightSpace p 
   rw [principalChar_apply, ← hf, hX]
   exact (AnalyticStage.hasSum_eval_natCast_val_add_mul S f 1 _).tsum_eq
 
-/-- A point `U + pᵐ w` of the disc of a unit `U`, `m = k + j`, is `U (1 + pᵐ v)` with
-`v = U⁻¹ w`, and `1 + pᵐ v = exp (pᵐ σ(v))` is the principal unit with logarithmic coordinate
-`pʲ σ(v)`, where `pᵐ σ(v) = log (1 + pᵐ v)`. -/
+/-- A point $`U + p^m w` of the disc of a unit {lean}`U`, $`m = k + j`, is $`U (1 + p^m v)` with
+$`v = U^{-1} w`, and $`1 + p^m v = \exp (p^m \sigma(v))` is the principal unit with logarithmic
+coordinate $`p^j \sigma(v)`, where $`p^m \sigma(v) = \log(1 + p^m v)`. -/
 private theorem eq_mul_unitsPrincipalLogEquiv_symm {j m : ℕ} (hm_def : padicUnitsDepth p + j = m)
     (hm : 1 < (p - 1) * m) {σ : PowerSeries ℤ_[p]}
     (hσev : ∀ w : ℤ_[p],
@@ -157,10 +165,10 @@ private theorem eq_mul_unitsPrincipalLogEquiv_symm {j m : ℕ} (hm_def : padicUn
   rw [Units.val_mul, hY, ← hx]
   linear_combination (-((p : ℤ_[p]) ^ m * w)) * Units.mul_inv U
 
-/-- If the principal part of `κ` at depth `j` is analytic on `ℤ_p`, then `κ` is analytic on the
-cosets of `1 + pᵐ ℤ_p`, `m = k + j`: on the disc of a unit `a`,
-`κ(a (1 + pᵐ v)) = κ(a) κ(exp (pᵐ σ(v)))`, with the integral series
-`σ(v) = log (1 + pᵐ v) / pᵐ` and `v = a⁻¹ w`. -/
+/-- If the principal part of {lean}`κ` at depth {lean}`j` is analytic on $`\mathbb{Z}_p`, then
+{lean}`κ` is analytic on the cosets of $`1 + p^m \mathbb{Z}_p`, $`m = k + j`: on the disc of a unit
+$`a`, $`\kappa(a (1 + p^m v)) = \kappa(a) \kappa(\exp(p^m \sigma(v)))`, with the integral series
+$`\sigma(v) = \log(1 + p^m(v)) / p^m` and $`v = a^{-1} w`. -/
 private theorem exists_eval_eq_of_eval_eq_principalChar_mul {κ : WeightSpace p K} {j m : ℕ}
     (hm_def : padicUnitsDepth p + j = m) (hm : 1 < (p - 1) * m) {σ : PowerSeries ℤ_[p]}
     (hσ : σ.IsRestricted 1)
@@ -211,12 +219,13 @@ private theorem exists_eval_eq_of_eval_eq_principalChar_mul {κ : WeightSpace p 
   rw [hsum.unique (hev.congr_fun fun n ↦ ?_), hxUY, map_mul κ, Units.val_mul]
   rw [AnalyticStage.ofDiscs_apply, hdu a hu, hU, mul_smul_comm]
 
-/-- **Analyticity on the unit discs is analyticity in the logarithmic coordinate.** Let
-`q = p ^ k` with `k = padicUnitsDepth p`. A weight `κ` with values in a complete ultrametric
-normed `ℤ_p`-algebra agrees on `ℤ_pˣ` with the evaluation of a vector of the analytic stage
-`LA_{k+j}(K)`, that is, it is analytic on the cosets of `1 + p ^ (k + j) ℤ_p`, exactly when its
-principal part at depth `j`, `s ↦ κ(exp (p ^ (k + j) s))`, is the evaluation of a vector of
-`LA_0(K)`, that is, it is analytic on all of `ℤ_p`. The norm need not be multiplicative. -/
+/-- *Analyticity on the unit discs is analyticity in the logarithmic coordinate.* Let $`q = p^k`
+with {forward_lean}`k = padicUnitsDepth p`. A weight {lean}`κ` with values in a complete ultrametric
+normed $`\mathbb{Z}_p`-algebra agrees on $`\mathbb{Z}_p^x` with the evaluation of a vector of the
+analytic stage $`\operatorname{LA}_{k+j}(K)`, that is, it is analytic on the cosets of
+$`1 + p^{k + j} \mathbb{Z}_p`, exactly when its principal part at depth {lean}`j`,
+$`s \mapsto \kappa(\exp (p^{k + j} s))`, is the evaluation of a vector of $`\operatorname{LA}_0(K)`,
+that is, it is analytic on all of $`\mathbb{Z}_p`. The norm need not be multiplicative. -/
 theorem exists_eval_eq_iff_exists_eval_eq_principalChar_mul (κ : WeightSpace p K) (j : ℕ) :
     (∃ f : AnalyticStage p (padicUnitsDepth p + j) K,
         ∀ x : ℤ_[p]ˣ, AnalyticStage.eval S f x = κ x) ↔
@@ -240,9 +249,9 @@ section NormMulClass
 variable {K : Type*} [NormedRing K] [NormMulClass K] [NormOneClass K] [Module ℚ_[p] K]
   [NormSMulClass ℚ_[p] K] [IsUltrametricDist K]
 
-/-- **The analytic level of a weight in terms of its coordinate.** For a multiplicative
-ultrametric norm, `‖κ(γ ^ (p ^ j)) - 1‖ < r_0` exactly when `‖T_κ‖ < r_j`. Here
-`γ ^ (p ^ j) = exp (p ^ (k + j))`, where `q = p ^ k`, and `r_j = p ^ (-q / (p ^ (k + j) (p - 1)))`.
+/-- *The analytic level of a weight in terms of its coordinate.* For a multiplicative
+ultrametric norm, $`\|\kappa(\gamma^{p^j}) - 1\| < r_0` exactly when $`\|T_{\kappa}\| < r_j`. Here
+$`\gamma^{p^j} = \exp (p^{k + j})`, where $`q = p^k`, and $`r_j = p^{-q / (p^{k + j} (p - 1))}`.
 -/
 theorem norm_apply_padicUnitsGenerator_pow_sub_one_lt_iff (κ : WeightSpace p K) (j : ℕ) :
     ‖(κ (padicUnitsGenerator p ^ p ^ j) : K) - 1‖ < amiceRadius p 0 ↔
@@ -252,24 +261,26 @@ theorem norm_apply_padicUnitsGenerator_pow_sub_one_lt_iff (κ : WeightSpace p K)
 variable [Algebra ℤ_[p] K] [IsBoundedSMul ℤ_[p] K] [CompleteSpace K]
   (S : Type*) [Semiring S] [Module S K] [ContinuousConstSMul S K] [SMulCommClass ℤ_[p] S K]
 
-/-- **Analyticity of the principal part of a weight.** For complete coefficients with a
-multiplicative ultrametric norm, the character `s ↦ κ(exp (q s))` of `ℤ_p` is the evaluation of a
-coefficient vector in the analytic stage `LA_j(K)` exactly when `‖T_κ‖ < r_j`. -/
+/-- *Analyticity of the principal part of a weight.* For complete coefficients with a multiplicative
+ultrametric norm, the character $`s \mapsto \kappa(\exp(q s))` of $`\mathbb{Z}_p` is the evaluation
+of a coefficient vector in the analytic stage $`\operatorname{LA}_j(K)` exactly when
+$`\|T_{\kappa}\| < r_j`. -/
 theorem exists_eval_eq_principalChar_iff (κ : WeightSpace p K) {j : ℕ} :
     (∃ f : AnalyticStage p j K, ⇑(AnalyticStage.eval S f) = κ.principalChar) ↔
       ‖κ.coord‖ < amiceRadius p j := by
   rw [principalChar_eq_addChar_of_value_at_one]
   exact AnalyticStage.exists_eval_eq_addChar_iff S κ.tendsto_coord_pow
 
-/-- **The analytic level of a weight on the units.** Let `K` be a complete ultrametric normed
-`ℤ_p`-algebra with multiplicative norm that is also a normed `ℚ_p`-module
-(`‖r • x‖ = ‖r‖ ‖x‖`), such as a complete normed field over `ℚ_p`, let
-`q = p ^ k` with `k = padicUnitsDepth p`, and let `κ` be a `K`-valued weight. Then `κ` agrees on
-`ℤ_pˣ` with the evaluation of a vector of the analytic stage `LA_{h+k}(K)`, that is, `κ` is
-analytic on the cosets of `1 + p ^ (h + k) ℤ_p`, exactly when `‖T_κ‖ < r_h`, equivalently
-`‖κ(exp (p ^ (h + k))) - 1‖ < r_0`
-(`TauCeti.WeightSpace.norm_apply_padicUnitsGenerator_pow_sub_one_lt_iff`). The stage level is the
-unit level `h + k`, while the radius is that of the principal level `h`. -/
+/-- *The analytic level of a weight on the units.* Let {lean}`K` be a complete ultrametric normed
+$`\mathbb{Z}_p`-algebra with multiplicative norm that is also a normed $`\mathbb{Q}_p`-module
+($`\|r \cdot x\| = \|r\| \|x\|`), such as a complete normed field over $`\mathbb{Q}_p`, let
+$`q = p^k` with {forward_lean}`k = padicUnitsDepth p`, and let {lean}`κ` be a {lean}`K`-valued
+weight. Then {lean}`κ` agrees on $`\mathbb{Z}_p^x` with the evaluation of a vector of the analytic
+stage $`\operatorname{LA}_{h+k}(K)`, that is, {lean}`κ` is analytic on the cosets of
+$`1 + p^{h + k} \mathbb{Z}_p`, exactly when $`\|T_{\kappa}\| < r_h`, equivalently
+$`\|\kappa(\exp (p^{h + k})) - 1\| < r_0`
+({name}`TauCeti.WeightSpace.norm_apply_padicUnitsGenerator_pow_sub_one_lt_iff`). The stage level is
+the unit level $`h + k`, while the radius is that of the principal level {lean}`h`. -/
 theorem exists_eval_eq_weight_iff (h : ℕ) (κ : WeightSpace p K) :
     (∃ f : AnalyticStage p (h + padicUnitsDepth p) K,
         ∀ x : ℤ_[p]ˣ, AnalyticStage.eval S f x = κ x) ↔
@@ -291,8 +302,8 @@ theorem exists_eval_eq_weight_iff (h : ℕ) (κ : WeightSpace p K) :
       AnalyticStage.exists_eval_eq_addChar_iff S hr
     _ ↔ ‖κ.coord‖ < amiceRadius p h := norm_apply_padicUnitsGenerator_pow_sub_one_lt_iff κ h
 
-/-- **Every weight is analytic on the cosets of `1 + p ^ (h + k) ℤ_p` for all large `h`**, where
-`q = p ^ k`: its coordinate has norm less than one, and the radii `r_h` tend to one. -/
+/-- *Every weight is analytic on the cosets of $`1 + p^{h + k} \mathbb{Z}_p` for all large $`h`*,
+where $`q = p^k`: its coordinate has norm less than one, and the radii $`r_h` tend to one. -/
 theorem eventually_exists_eval_eq_weight (κ : WeightSpace p K) :
     ∀ᶠ h in atTop, ∃ f : AnalyticStage p (h + padicUnitsDepth p) K,
       ∀ x : ℤ_[p]ˣ, AnalyticStage.eval S f x = κ x := by
@@ -301,8 +312,8 @@ theorem eventually_exists_eval_eq_weight (κ : WeightSpace p K) :
 
 end NormMulClass
 
-/-- **Every field-valued weight has an analytic level.** Over a normed division ring that is a
-normed `ℚ_p`-algebra, `‖T_κ‖ < r_j` for all large `j`. -/
+/-- *Every field-valued weight has an analytic level.* Over a normed division ring that is a
+normed $`\mathbb{Q}_p`-algebra, $`\|T_{\kappa}\| < r_j` for all large $`j`. -/
 theorem eventually_norm_coord_lt_amiceRadius {K : Type*} [NormedDivisionRing K]
     [NormedAlgebra ℚ_[p] K] (κ : WeightSpace p K) :
     ∀ᶠ j in atTop, ‖κ.coord‖ < amiceRadius p j :=
@@ -312,10 +323,11 @@ section Field
 
 variable {K : Type*} [NormedField K] [NormedAlgebra ℚ_[p] K]
 
-/-- **The conductor bound for locally algebraic weights.** If `ψ` is trivial on
-`1 + p ^ (k + j) ℤ_p`, where `q = p ^ k`, then for every `m ∈ ℤ` the coordinate of the weight
-`x ↦ x ^ m ψ(x)` satisfies `‖T‖ < r_j`: the weight satisfies the analyticity condition at every
-level `h ≥ k` at which `ψ` is trivial on `1 + pʰℤ_p`. -/
+/-- *The conductor bound for locally algebraic weights.* If {lean}`ψ` is trivial on
+$`1 + p^{k + j} \mathbb{Z}_p`, where $`q = p^k`, then for every $`m \in \mathbb{Z}` the coordinate
+of the weight $`x \mapsto x^m \psi(x)` satisfies $`\|T\| < r_j`: the weight satisfies the
+analyticity condition at every level $`h \ge k` at which {lean}`ψ` is trivial on
+$`1 + p^h\mathbb{Z}_p`. -/
 theorem norm_coord_inclusion_zpow_mul_lt_amiceRadius (m : ℤ) {ψ : WeightSpace p K} {j : ℕ}
     (hψ : unitsPrincipal p (padicUnitsDepth p + j) ≤ ψ.toMonoidHom.ker) :
     ‖(inclusion K ^ m * ψ).coord‖ < amiceRadius p j := by
@@ -332,9 +344,9 @@ theorem norm_coord_inclusion_zpow_mul_lt_amiceRadius (m : ℤ) {ψ : WeightSpace
     (lt_of_le_of_lt ?_ (zpow_neg_lt_amiceRadius_zero one_lt_sub_one_mul_padicUnitsDepth))
   exact zpow_le_zpow_right₀ (by exact_mod_cast hp.out.one_le) (by omega)
 
-/-- **The analytic level of a weight of exact conductor `p ^ (k + j + 1)`**, where `q = p ^ k`:
-`‖T_κ‖ < r_i` exactly when `j < i`, so the weight satisfies the analyticity condition at level
-`k + i` exactly when `k + i` is at least the exponent `k + j + 1` of its conductor. -/
+/-- *The analytic level of a weight of exact conductor $`p^{k + j + 1}`*, where $`q = p^k`:
+$`\|T_{\kappa}\| < r_i` exactly when $`j < i`, so the weight satisfies the analyticity condition at
+level $`k + i` exactly when $`k + i` is at least the exponent $`k + j + 1` of its conductor. -/
 theorem norm_coord_lt_amiceRadius_iff (κ : WeightSpace p K) {i j : ℕ}
     (h : unitsPrincipal p (padicUnitsDepth p + j + 1) ≤ κ.toMonoidHom.ker)
     (h' : ¬unitsPrincipal p (padicUnitsDepth p + j) ≤ κ.toMonoidHom.ker) :

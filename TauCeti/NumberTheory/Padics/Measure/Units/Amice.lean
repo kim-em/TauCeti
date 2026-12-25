@@ -8,20 +8,22 @@ module
 public import TauCeti.NumberTheory.Padics.Measure.Topology.Amice
 public import TauCeti.NumberTheory.Padics.Measure.Units.Topology
 
+set_option doc.verso true
+
 /-!
 # Integral unit measures in Amice coordinates
 
-Integral measures on `ℤ_pˣ` identify linearly and topologically with the kernel of series
-psi. The forward map includes the measure in `ℤ_p` and takes its Amice transform; the
+Integral measures on $`\mathbb{Z}_p^x` identify linearly and topologically with the kernel of series
+psi. The forward map includes the measure in $`\mathbb{Z}_p` and takes its Amice transform; the
 inverse takes the inverse Amice transform and restricts to the units. The measure topology
 is weak, and the series kernel carries the coefficientwise p-adic subspace topology.
 
 This is not an algebra equivalence: convolution on the unit group is multiplicative,
-whereas the ambient Amice transform uses additive convolution on `ℤ_p`.
+whereas the ambient Amice transform uses additive convolution on $`\mathbb{Z}_p`.
 
 ## References
 
-* Rodrigues Jacinto and Williams, *An introduction to p-adic L-functions*,
+* Rodrigues Jacinto and Williams, _An introduction to p-adic L-functions_,
   Remark 3.31, Corollary 3.32 and Remark 3.33.
 -/
 

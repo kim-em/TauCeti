@@ -7,60 +7,78 @@ module
 
 public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.GroupTheory.SpecificGroups.Affine.Padic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `(P(ℤ_p), ψ)`-modules and the `P(ℚ_p)`-module `M ⊠ ℚ_p`
+# $`(P(\mathbb{Z}_p), \psi)`-modules and the $`P(\mathbb{Q}_p)`-module $`M \boxtimes \mathbb{Q}_p`
 
-Write `P(R) = {(a b; 0 1)}` for the mirabolic group over a ring `R`, realised as the affine group
-`TauCeti.AffineGroup R`: the element `(b, a)` is the matrix `(a b; 0 1)`, acting on `R` by
-`x ↦ b + a x`. Put `φ = diag(p, 1)`, the dilation `x ↦ p x` of `ℚ_p`
-(`TauCeti.AffineGroup.padicPhi`).
+Write $`P(R) = \left\{\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}\right\}` for the mirabolic group
+over a ring $`R`, realised as the affine group {name}`TauCeti.AffineGroup` $`R`: the element
+$`(b, a)` is the matrix $`\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}`, acting on $`R` by
+$`x \mapsto b + a x`. Put $`\varphi = \operatorname{diag}(p, 1)`, the dilation $`x \mapsto p x` of
+$`\mathbb{Q}_p` ({name}`TauCeti.AffineGroup.padicPhi`).
 
-Following Colmez, a `(P(ℤ_p), ψ)`-module is an `R`-module `M` with an action of `P(ℤ_p)` and an
-operator `ψ` satisfying `ψ ∘ (p b, a) = (b, a) ∘ ψ`: `ψ` commutes with the diagonal units and
-`ψ (u(p b) z) = u(b) ψ(z)` for the unipotent `u(b) = (1 b; 0 1)`. The relation says that
-`ψ` intertwines the action of `h ∈ P(ℤ_p)` with that of `φ h φ⁻¹`, and is the abstract form of
-the operator `ψ` on measures on `ℤ_p` (restriction to `pℤ_p` followed by `p x ↦ x`), and on
-étale `(φ, Γ)`-modules.
+Following Colmez, a $`(P(\mathbb{Z}_p), \psi)`-module is an $`R`-module $`M` with an action of
+$`P(\mathbb{Z}_p)` and an operator {forward (full := TauCeti.MirabolicPsiModule.ψ)}`ψ` satisfying
+$`\psi \circ (p b, a) = (b, a) \circ \psi`: {forward (full := TauCeti.MirabolicPsiModule.ψ)}`ψ`
+commutes with the diagonal units and $`\psi (u(p b) z) = u(b) \psi(z)` for the unipotent
+$`u(b) = \begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}`. The relation says that
+{forward (full := TauCeti.MirabolicPsiModule.ψ)}`ψ` intertwines the action of
+$`h \in P(\mathbb{Z}_p)` with that of $`\varphi h \varphi^{-1}`, and is the abstract form of the
+operator {forward (full := TauCeti.MirabolicPsiModule.ψ)}`ψ` on measures on $`\mathbb{Z}_p`
+(restriction to $`p\mathbb{Z}_p` followed by $`p x \mapsto x`), and on étale
+$`(\varphi, \Gamma)`-modules.
 
-The module `M ⊠ ℚ_p` consists of the `ψ`-compatible sequences `(x_n)_{n ≥ 0}`, those with
-`ψ (x_{n + 1}) = x_n`. For measures, `x_n` is the restriction of a measure on `ℚ_p` to
-`p^{-n} ℤ_p`, transported to `ℤ_p` by `x ↦ p^n x`. This module carries an action of `P(ℚ_p)` in
-which the diagonal units act coordinatewise, `diag(p^k, 1)` acts by the shift `x_n ↦ x_{n + k}`
-and `u(b)` by `x_n ↦ u(p^n b) x_n` once `p^n b ∈ ℤ_p`. In general,
-if `φ^m g φ^{-l} = h` lies in `P(ℤ_p)`, then the `m`-th coordinate of `g x` is `h x_l`, and the
-coordinates of index `n ≤ m` are recovered by applying `ψ^(m - n)`
-(`TauCeti.MirabolicPsiModule.boxtimesRep_apply_coe`).
+The module $`M \boxtimes \mathbb{Q}_p` consists of the
+{forward (full := TauCeti.MirabolicPsiModule.ψ)}`ψ`-compatible sequences $`(x_n)_{n \ge 0}`, those
+with $`\psi (x_{n + 1}) = x_n`. For measures, $`x_n` is the restriction of a measure on
+$`\mathbb{Q}_p` to $`p^{-n} \mathbb{Z}_p`, transported to $`\mathbb{Z}_p` by $`x \mapsto p^n x`.
+This module carries an action of $`P(\mathbb{Q}_p)` in which the diagonal units act coordinatewise,
+$`\operatorname{diag}(p^k, 1)` acts by the shift $`x_n \mapsto x_{n + k}` and $`u(b)` by
+$`x_n \mapsto u(p^n b) x_n` once $`p^n b \in \mathbb{Z}_p`. In general, if
+$`\varphi^m g \varphi^{-l} = h` lies in $`P(\mathbb{Z}_p)`, then the $`m`-th coordinate of $`g x` is
+$`h x_l`, and the coordinates of index $`n \le m` are recovered by applying $`\psi^{m - n}`
+({forward}`TauCeti.MirabolicPsiModule.boxtimesRep_apply_coe`).
 
 We work with an arbitrary commutative semiring of coefficients and do not impose Colmez's
-topological hypotheses or the surjectivity of `ψ` in the definition; they are hypotheses of the
-statements that use them.
+topological hypotheses or the surjectivity of {forward (full := TauCeti.MirabolicPsiModule.ψ)}`ψ` in
+the definition; they are hypotheses of the statements that use them.
 
 ## Main definitions
 
-* `TauCeti.MirabolicPsiModule`: a `P(ℤ_p)`-representation with an operator `ψ` satisfying
-  `ψ ∘ (p b, a) = (b, a) ∘ ψ`.
-* `TauCeti.MirabolicPsiModule.boxtimesQp`: the module `M ⊠ ℚ_p` of `ψ`-compatible sequences.
-* `TauCeti.MirabolicPsiModule.boxtimesRep`: the representation of `P(ℚ_p)` on `M ⊠ ℚ_p`.
+* {forward}`TauCeti.MirabolicPsiModule`: a $`P(\mathbb{Z}_p)`-representation with an operator
+  {forward (full := TauCeti.MirabolicPsiModule.ψ)}`ψ` satisfying
+  $`\psi \circ (p b, a) = (b, a) \circ \psi`.
+* {forward}`TauCeti.MirabolicPsiModule.boxtimesQp`: the module $`M \boxtimes \mathbb{Q}_p` of
+  {forward (full := TauCeti.MirabolicPsiModule.ψ)}`ψ`-compatible sequences.
+* {forward}`TauCeti.MirabolicPsiModule.boxtimesRep`: the representation of $`P(\mathbb{Q}_p)` on
+  $`M \boxtimes \mathbb{Q}_p`.
 
 ## Main results
 
-* `TauCeti.MirabolicPsiModule.boxtimesRep_apply_coe`: the coordinates of `g x`.
-* `TauCeti.MirabolicPsiModule.boxtimesRep_padicPhi_pow_apply_coe`: `diag(p^k, 1)` is the shift.
-* `TauCeti.MirabolicPsiModule.boxtimesRep_padicPhi_inv_apply_coe_zero`: the zeroth coordinate
-  of `diag(p⁻¹, 1) x` is `ψ (x_0)`.
-* `TauCeti.MirabolicPsiModule.boxtimesRep_map_apply_coe`: `h ∈ P(ℤ_p)` acts on `x_n` through
-  `φ^n h φ^{-n}`; in particular the zeroth coordinate is `P(ℤ_p)`-equivariant.
-* `TauCeti.MirabolicPsiModule.boxtimesQp_coe_zero_surjective`: if `ψ` is surjective, every
-  element of `M` is the zeroth coordinate of an element of `M ⊠ ℚ_p`.
-* `TauCeti.MirabolicPsiModule.continuous_boxtimesRep`: for continuous `ψ` and a continuous
-  `P(ℤ_p)`-action, each element of `P(ℚ_p)` acts continuously on `M ⊠ ℚ_p` with the inverse-limit
-  topology.
+* {forward}`TauCeti.MirabolicPsiModule.boxtimesRep_apply_coe`: the coordinates of $`g x`.
+* {forward}`TauCeti.MirabolicPsiModule.boxtimesRep_padicPhi_pow_apply_coe`:
+  $`\operatorname{diag}(p^k, 1)` is the shift.
+* {forward}`TauCeti.MirabolicPsiModule.boxtimesRep_padicPhi_inv_apply_coe_zero`: the zeroth
+  coordinate of $`\operatorname{diag}(p^{-1}, 1) x` is $`\psi (x_0)`.
+* {forward}`TauCeti.MirabolicPsiModule.boxtimesRep_map_apply_coe`: $`h \in P(\mathbb{Z}_p)` acts on
+  $`x_n` through $`\varphi^n h \varphi^{-n}`; in particular the zeroth coordinate is
+  $`P(\mathbb{Z}_p)`-equivariant.
+* {forward}`TauCeti.MirabolicPsiModule.boxtimesQp_coe_zero_surjective`: if
+  {forward (full := TauCeti.MirabolicPsiModule.ψ)}`ψ` is surjective, every element of $`M` is the
+  zeroth coordinate of an element of $`M \boxtimes \mathbb{Q}_p`.
+* {forward}`TauCeti.MirabolicPsiModule.continuous_boxtimesRep`: for continuous
+  {forward (full := TauCeti.MirabolicPsiModule.ψ)}`ψ` and a continuous $`P(\mathbb{Z}_p)`-action,
+  each element of $`P(\mathbb{Q}_p)` acts continuously on $`M \boxtimes \mathbb{Q}_p` with the
+  inverse-limit topology.
 
 ## References
 
-* P. Colmez, *Représentations de `GL₂(ℚ_p)` et `(φ, Γ)`-modules*, Astérisque 330 (2010),
-  Introduction §5 (Proposition 0.5) and §I.3.3.
+* P. Colmez, _Représentations de $`\operatorname{GL}_2(\mathbb{Q}_p)` et
+  $`(\varphi, \Gamma)`-modules_, Astérisque 330 (2010), Introduction §5 (Proposition 0.5) and
+  §I.3.3.
 -/
 
 public noncomputable section
@@ -71,17 +89,19 @@ open AffineGroup
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- A `(P(ℤ_p), ψ)`-module in the sense of Colmez, without topology: a representation `ρ` of
-`P(ℤ_p)` on an `R`-module `M` and an `R`-linear operator `ψ` on `M` with
-`ψ ∘ (p b, a) = (b, a) ∘ ψ`, i.e. `ψ` commutes with the diagonal units and
-`ψ (u(p b) z) = u(b) ψ(z)`. -/
+/-- A $`(P(\mathbb{Z}_p), \psi)`-module in the sense of Colmez, without topology: a representation
+{forward (full := TauCeti.MirabolicPsiModule.ρ)}`ρ` of $`P(\mathbb{Z}_p)` on an {lean}`R`-module
+{lean}`M` and an {lean}`R`-linear operator {forward (full := TauCeti.MirabolicPsiModule.ψ)}`ψ` on
+{lean}`M` with $`\psi \circ (p b, a) = (b, a) \circ \psi`, i.e.
+{forward (full := TauCeti.MirabolicPsiModule.ψ)}`ψ` commutes with the diagonal units and
+$`\psi (u(p b) z) = u(b) \psi(z)`. -/
 @[ext]
 structure MirabolicPsiModule (R M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M] where
-  /-- The action of `P(ℤ_p)`. -/
+  /-- The action of $`P(\mathbb{Z}_p)`. -/
   ρ : Representation R (AffineGroup ℤ_[p]) M
-  /-- The operator `ψ`. -/
+  /-- The operator {forward (full := TauCeti.MirabolicPsiModule.ψ)}`ψ`. -/
   ψ : M →ₗ[R] M
-  /-- `ψ ∘ (p b, a) = (b, a) ∘ ψ`. -/
+  /-- $`\psi \circ (p b, a) = (b, a) \circ \psi`. -/
   ψ_comp_ρ (b : ℤ_[p]) (a : ℤ_[p]ˣ) :
     ψ ∘ₗ ρ ⟨.ofAdd ((p : ℤ_[p]) * b), a⟩ = ρ ⟨.ofAdd b, a⟩ ∘ₗ ψ
 
@@ -90,13 +110,13 @@ namespace MirabolicPsiModule
 variable {p} {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable (D : MirabolicPsiModule p R M)
 
-/-- `ψ (ρ(p b, a) z) = ρ(b, a) (ψ z)`. -/
+/-- $`\psi (\rho(p b, a) z) = \rho(b, a) (\psi z)`. -/
 theorem ψ_ρ_apply (b : ℤ_[p]) (a : ℤ_[p]ˣ) (z : M) :
     D.ψ (D.ρ ⟨.ofAdd ((p : ℤ_[p]) * b), a⟩ z) = D.ρ ⟨.ofAdd b, a⟩ (D.ψ z) :=
   LinearMap.congr_fun (D.ψ_comp_ρ b a) z
 
-/-- The module `M ⊠ ℚ_p` of `ψ`-compatible sequences `(x_n)_{n ≥ 0}`, those with
-`ψ (x_{n + 1}) = x_n`. -/
+/-- The module $`M \boxtimes \mathbb{Q}_p` of {name}`ψ`-compatible sequences $`(x_n)_{n \ge 0}`,
+those with $`\psi (x_{n + 1}) = x_n`. -/
 def boxtimesQp : Submodule R (ℕ → M) where
   carrier := {x | ∀ n, D.ψ (x (n + 1)) = x n}
   add_mem' hx hy n := by simp [hx n, hy n]
@@ -109,47 +129,47 @@ theorem mem_boxtimesQp {x : ℕ → M} : x ∈ D.boxtimesQp ↔ ∀ n, D.ψ (x (
 
 variable {D}
 
-/-- The coordinates of an element of `M ⊠ ℚ_p` are `ψ`-compatible. -/
+/-- The coordinates of an element of $`M \boxtimes \mathbb{Q}_p` are {name}`ψ`-compatible. -/
 @[simp]
 theorem ψ_boxtimesQp_coe_succ (x : D.boxtimesQp) (n : ℕ) :
     D.ψ ((x : ℕ → M) (n + 1)) = (x : ℕ → M) n :=
   x.property n
 
-/-- `ψ^k (x_{n + k}) = x_n` for `x ∈ M ⊠ ℚ_p`. -/
+/-- $`\psi^k (x_{n + k}) = x_n` for $`x \in M \boxtimes \mathbb{Q}_p`. -/
 theorem ψ_pow_boxtimesQp_coe_add (x : D.boxtimesQp) (n k : ℕ) :
     (D.ψ ^ k) ((x : ℕ → M) (n + k)) = (x : ℕ → M) n := by
   induction k with
   | zero => simp
   | succ k ih => rw [pow_succ, mul_apply_eq_comp, ← add_assoc, ψ_boxtimesQp_coe_succ, ih]
 
-/-- `ψ^(m - n) (x_m) = x_n` for `n ≤ m`. -/
+/-- $`\psi^{m - n} (x_m) = x_n` for $`n \le m`. -/
 theorem ψ_pow_sub_boxtimesQp_coe (x : D.boxtimesQp) {n m : ℕ} (hnm : n ≤ m) :
     (D.ψ ^ (m - n)) ((x : ℕ → M) m) = (x : ℕ → M) n := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hnm
   simpa using ψ_pow_boxtimesQp_coe_add x n k
 
-/-- An element of `M ⊠ ℚ_p` is determined by its coordinates of large index. -/
+/-- An element of $`M \boxtimes \mathbb{Q}_p` is determined by its coordinates of large index. -/
 theorem boxtimesQp_ext {x y : D.boxtimesQp} (N : ℕ)
     (h : ∀ n, N ≤ n → (x : ℕ → M) n = (y : ℕ → M) n) : x = y := by
   refine Subtype.ext (funext fun n ↦ ?_)
   rw [← ψ_pow_boxtimesQp_coe_add x n N, ← ψ_pow_boxtimesQp_coe_add y n N, h _ (by omega)]
 
-/-- If `ψ` is surjective, every element of `M` is the zeroth coordinate of an element of
-`M ⊠ ℚ_p`. -/
+/-- If {name}`ψ` is surjective, every element of {lean}`M` is the zeroth coordinate of an element of
+$`M \boxtimes \mathbb{Q}_p`. -/
 theorem boxtimesQp_coe_zero_surjective (hψ : Function.Surjective D.ψ) :
     Function.Surjective fun x : D.boxtimesQp ↦ (x : ℕ → M) 0 := by
   intro z
   refine ⟨⟨fun n ↦ (Function.surjInv hψ)^[n] z, fun n ↦ ?_⟩, rfl⟩
   simp only [Function.iterate_succ_apply', Function.surjInv_eq hψ]
 
-/-! ### The action of `P(ℚ_p)` -/
+/-! ### The action of $`P(\mathbb{Q}_p)` -/
 
-/-- Raising the level: if `φ^m g φ^{-l}` is `h = (b, a)`, then `φ^(m + 1) g φ^(-(l + 1))` is
-`(p b, a)`. -/
+/-- Raising the level: if $`\varphi^m g \varphi^{-l}` is $`h = (b, a)`, then
+$`\varphi^{m + 1} g \varphi^{-(l + 1)}` is $`(p b, a)`. -/
 private def raise (h : AffineGroup ℤ_[p]) : AffineGroup ℤ_[p] :=
   ⟨.ofAdd ((p : ℤ_[p]) * h.left.toAdd), h.right⟩
 
-/-- Raising the level is conjugation by `φ`. -/
+/-- Raising the level is conjugation by $`\varphi`. -/
 private theorem map_raise (h : AffineGroup ℤ_[p]) :
     map PadicInt.Coe.ringHom (raise h) =
       padicPhi p * map PadicInt.Coe.ringHom h * (padicPhi p)⁻¹ := by
@@ -164,8 +184,8 @@ private theorem map_raise_iterate (h : AffineGroup ℤ_[p]) (k : ℕ) :
     rw [Function.iterate_succ_apply', map_raise, ih]
     group
 
-/-- Raising the level `k` times turns `φ^m g φ^{-l} = h` into
-`φ^(m + k) g φ^(-(l + k)) = raise^[k] h`. -/
+/-- Raising the level {lean}`k` times turns $`\varphi^m g \varphi^{-l} = h` into
+$`\varphi^{m + k} g \varphi^{-(l + k)} =` {lean}`raise^[k] h`. -/
 private theorem map_raise_iterate_of_eq {g : AffineGroup ℚ_[p]} {m l : ℕ}
     {h : AffineGroup ℤ_[p]}
     (hh : map PadicInt.Coe.ringHom h = padicPhi p ^ m * g * (padicPhi p ^ l)⁻¹) (k : ℕ) :
@@ -178,8 +198,8 @@ private theorem ψ_ρ_raise_apply (h : AffineGroup ℤ_[p]) (z : M) :
     D.ψ (D.ρ (raise h) z) = D.ρ h (D.ψ z) :=
   D.ψ_ρ_apply h.left.toAdd h.right z
 
-/-- The candidate `n`-th coordinate of `g x` computed at the level `(m, l)` with
-`φ^m g φ^{-l} = h`. -/
+/-- The candidate {lean}`n`-th coordinate of $`g x` computed at the level $`(m, l)` with
+$`\varphi^m g \varphi^{-l} = h`. -/
 private def coordAt (x : ℕ → M) (n m l : ℕ) (h : AffineGroup ℤ_[p]) : M :=
   (D.ψ ^ (m - n)) (D.ρ h (x l))
 
@@ -193,7 +213,7 @@ private theorem coordAt_raise_iterate (x : D.boxtimesQp) {n m : ℕ} (hnm : n �
       mul_apply_eq_comp, Function.iterate_succ_apply', ψ_ρ_raise_apply, ← add_assoc,
       ψ_boxtimesQp_coe_succ]
 
-/-- The level `l` and the integral element at a given level `m` are unique. -/
+/-- The level {lean}`l` and the integral element at a given level {lean}`m` are unique. -/
 private theorem eq_of_map_eq {g : AffineGroup ℚ_[p]} {m l l' : ℕ} {h h' : AffineGroup ℤ_[p]}
     (hh : map PadicInt.Coe.ringHom h = padicPhi p ^ m * g * (padicPhi p ^ l)⁻¹)
     (hh' : map PadicInt.Coe.ringHom h' = padicPhi p ^ m * g * (padicPhi p ^ l')⁻¹) :
@@ -217,7 +237,7 @@ private theorem coordAt_eq (x : D.boxtimesQp) {g : AffineGroup ℚ_[p]} {n m l m
   obtain ⟨hl, hh⟩ := eq_of_map_eq (map_raise_iterate_of_eq hh m') h₂
   rw [hl, hh, add_comm m m']
 
-/-- A choice of admissible level for `g` at least `n`. -/
+/-- A choice of admissible level for {lean}`g` at least {lean}`n`. -/
 private def level (g : AffineGroup ℚ_[p]) (n : ℕ) : ℕ × ℕ × AffineGroup ℤ_[p] :=
   let e := exists_map_eq_padicPhi_pow_mul_mul_inv_pow g n
   (e.choose, e.choose_spec.choose, e.choose_spec.choose_spec.choose)
@@ -227,7 +247,7 @@ private theorem level_spec (g : AffineGroup ℚ_[p]) (n : ℕ) :
       padicPhi p ^ (level g n).1 * g * (padicPhi p ^ (level g n).2.1)⁻¹ :=
   (exists_map_eq_padicPhi_pow_mul_mul_inv_pow g n).choose_spec.choose_spec.choose_spec
 
-/-- The sequence `g x`, computed at the chosen levels. -/
+/-- The sequence $`g x`, computed at the chosen levels. -/
 private def actSeq (g : AffineGroup ℚ_[p]) (x : D.boxtimesQp) (n : ℕ) : M :=
   coordAt (D := D) x n (level g n).1 (level g n).2.1 (level g n).2.2
 
@@ -250,7 +270,7 @@ private theorem actSeq_mem (g : AffineGroup ℚ_[p]) (x : D.boxtimesQp) :
   rw [actSeq_eq g x hnm hh, actSeq_eq g x (by omega : n ≤ m) hh, ← mul_apply_eq_comp,
     ← pow_succ', show m - (n + 1) + 1 = m - n by omega]
 
-/-- The action of `g ∈ P(ℚ_p)` on `M ⊠ ℚ_p` as a linear map. -/
+/-- The action of $`g \in P(\mathbb{Q}_p)` on $`M \boxtimes \mathbb{Q}_p` as a linear map. -/
 private def actLinear (g : AffineGroup ℚ_[p]) : D.boxtimesQp →ₗ[R] D.boxtimesQp where
   toFun x := ⟨actSeq g x, actSeq_mem g x⟩
   map_add' x y := Subtype.ext <| funext fun n ↦ by
@@ -285,30 +305,32 @@ private theorem actLinear_mul (g g' : AffineGroup ℚ_[p]) :
     coe_actLinear, actSeq_eq_of_eq g' x hg', map_mul, mul_apply_eq_comp]
 
 variable (D) in
-/-- The representation of `P(ℚ_p)` on `M ⊠ ℚ_p`: if `φ^m g φ^{-l} = h` lies in `P(ℤ_p)`, the
-`m`-th coordinate of `g x` is `h x_l` (`TauCeti.MirabolicPsiModule.boxtimesRep_apply_coe`). -/
+/-- The representation of $`P(\mathbb{Q}_p)` on $`M \boxtimes \mathbb{Q}_p`: if
+$`\varphi^m g \varphi^{-l} = h` lies in $`P(\mathbb{Z}_p)`, the $`m`-th coordinate of $`g x` is
+$`h x_l` ({forward}`TauCeti.MirabolicPsiModule.boxtimesRep_apply_coe`). -/
 def boxtimesRep : Representation R (AffineGroup ℚ_[p]) D.boxtimesQp where
   toFun := actLinear
   map_one' := actLinear_one
   map_mul' := actLinear_mul
 
-/-- **The coordinates of `g x`**: if `φ^m g φ^{-l} = h` for some `h ∈ P(ℤ_p)`, then the `n`-th
-coordinate of `g x`, for `n ≤ m`, is `ψ^(m - n) (h x_l)`. -/
+/-- *The coordinates of $`g x`*: if $`\varphi^m g \varphi^{-l} = h` for some
+$`h \in P(\mathbb{Z}_p)`, then the {lean}`n`-th coordinate of $`g x`, for $`n \le m`, is
+$`\psi^{m - n} (h x_l)`. -/
 theorem boxtimesRep_apply_coe (g : AffineGroup ℚ_[p]) (x : D.boxtimesQp) {n m l : ℕ}
     {h : AffineGroup ℤ_[p]} (hnm : n ≤ m)
     (hh : map PadicInt.Coe.ringHom h = padicPhi p ^ m * g * (padicPhi p ^ l)⁻¹) :
     (D.boxtimesRep g x : ℕ → M) n = (D.ψ ^ (m - n)) (D.ρ h ((x : ℕ → M) l)) :=
   actSeq_eq g x hnm hh
 
-/-- If `φ^n g φ^{-l} = h` for some `h ∈ P(ℤ_p)`, then the `n`-th coordinate of `g x` is
-`h x_l`. -/
+/-- If $`\varphi^n g \varphi^{-l} = h` for some $`h \in P(\mathbb{Z}_p)`, then the {lean}`n`-th
+coordinate of $`g x` is $`h x_l`. -/
 theorem boxtimesRep_apply_coe_of_eq (g : AffineGroup ℚ_[p]) (x : D.boxtimesQp) {n l : ℕ}
     {h : AffineGroup ℤ_[p]}
     (hh : map PadicInt.Coe.ringHom h = padicPhi p ^ n * g * (padicPhi p ^ l)⁻¹) :
     (D.boxtimesRep g x : ℕ → M) n = D.ρ h ((x : ℕ → M) l) :=
   actSeq_eq_of_eq g x hh
 
-/-- **`diag(p^k, 1)` acts by the shift** `x_n ↦ x_{n + k}`. -/
+/-- *$`\operatorname{diag}(p^k, 1)` acts by the shift* $`x_n \mapsto x_{n + k}`. -/
 @[simp]
 theorem boxtimesRep_padicPhi_pow_apply_coe (k : ℕ) (x : D.boxtimesQp) (n : ℕ) :
     ((D.boxtimesRep (padicPhi p) ^ k) x : ℕ → M) n = (x : ℕ → M) (n + k) := by
@@ -316,29 +338,29 @@ theorem boxtimesRep_padicPhi_pow_apply_coe (k : ℕ) (x : D.boxtimesQp) (n : ℕ
     boxtimesRep_apply_coe_of_eq _ x (h := 1) (l := n + k) (by rw [pow_add]; group; simp), map_one,
     one_apply_eq_self]
 
-/-- `diag(p, 1)` acts by the shift `x_n ↦ x_{n + 1}`. -/
+/-- $`\operatorname{diag}(p, 1)` acts by the shift $`x_n \mapsto x_{n + 1}`. -/
 @[simp]
 theorem boxtimesRep_padicPhi_apply_coe (x : D.boxtimesQp) (n : ℕ) :
     (D.boxtimesRep (padicPhi p) x : ℕ → M) n = (x : ℕ → M) (n + 1) := by
   simpa using boxtimesRep_padicPhi_pow_apply_coe 1 x n
 
-/-- `diag(p⁻¹, 1)` shifts the coordinates of positive index: the `(n + 1)`-st coordinate of
-`φ⁻¹ x` is `x_n`. -/
+/-- $`\operatorname{diag}(p^{-1}, 1)` shifts the coordinates of positive index: the $`(n + 1)`-st
+coordinate of $`\varphi^{-1} x` is $`x_n`. -/
 @[simp]
 theorem boxtimesRep_padicPhi_inv_apply_coe_succ (x : D.boxtimesQp) (n : ℕ) :
     (D.boxtimesRep (padicPhi p)⁻¹ x : ℕ → M) (n + 1) = (x : ℕ → M) n := by
   rw [boxtimesRep_apply_coe_of_eq _ x (h := 1) (l := n) (by rw [pow_succ]; group; simp), map_one,
     one_apply_eq_self]
 
-/-- The zeroth coordinate of `diag(p⁻¹, 1) x` is `ψ (x_0)`. -/
+/-- The zeroth coordinate of $`\operatorname{diag}(p^{-1}, 1) x` is $`\psi (x_0)`. -/
 @[simp]
 theorem boxtimesRep_padicPhi_inv_apply_coe_zero (x : D.boxtimesQp) :
     (D.boxtimesRep (padicPhi p)⁻¹ x : ℕ → M) 0 = D.ψ ((x : ℕ → M) 0) := by
   rw [boxtimesRep_apply_coe _ x (Nat.zero_le 1) (h := 1) (l := 0) (by group; simp), map_one]
   simp
 
-/-- **`h ∈ P(ℤ_p)` acts on `x_n` through `φ^n h φ^{-n}`**: for `h = (b, a)`, the `n`-th
-coordinate of `h x` is `(p^n b, a) x_n`. -/
+/-- *$`h \in P(\mathbb{Z}_p)` acts on $`x_n` through $`\varphi^n h \varphi^{-n}`*: for
+$`h = (b, a)`, the {lean}`n`-th coordinate of $`h x` is $`(p^n b, a) x_n`. -/
 theorem boxtimesRep_map_apply_coe (b : ℤ_[p]) (a : ℤ_[p]ˣ) (x : D.boxtimesQp) (n : ℕ) :
     (D.boxtimesRep (map PadicInt.Coe.ringHom ⟨.ofAdd b, a⟩) x : ℕ → M) n =
       D.ρ ⟨.ofAdd ((p : ℤ_[p]) ^ n * b), a⟩ ((x : ℕ → M) n) := by
@@ -351,14 +373,14 @@ theorem boxtimesRep_map_apply_coe (b : ℤ_[p]) (a : ℤ_[p]ˣ) (x : D.boxtimesQ
       simp [pow_succ', mul_assoc]
   rw [boxtimesRep_apply_coe_of_eq _ x (map_raise_iterate _ n), hraise]
 
-/-- The zeroth coordinate `M ⊠ ℚ_p → M` is `P(ℤ_p)`-equivariant. -/
+/-- The zeroth coordinate $`M \boxtimes \mathbb{Q}_p \to M` is $`P(\mathbb{Z}_p)`-equivariant. -/
 @[simp]
 theorem boxtimesRep_map_apply_coe_zero (h : AffineGroup ℤ_[p]) (x : D.boxtimesQp) :
     (D.boxtimesRep (map PadicInt.Coe.ringHom h) x : ℕ → M) 0 = D.ρ h ((x : ℕ → M) 0) := by
   simpa using boxtimesRep_map_apply_coe (D := D) h.left.toAdd h.right x 0
 
-/-- The translation `u(b) = (1 b; 0 1)` with `p^n b ∈ ℤ_p` acts on `x_n` through
-`u(p^n b)`. -/
+/-- The translation $`u(b) = \begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}` with
+$`p^n b \in \mathbb{Z}_p` acts on $`x_n` through $`u(p^n b)`. -/
 theorem boxtimesRep_inl_apply_coe (b : ℚ_[p]) (x : D.boxtimesQp) (n : ℕ) (c : ℤ_[p])
     (hc : (c : ℚ_[p]) = (p : ℚ_[p]) ^ n * b) :
     (D.boxtimesRep (SemidirectProduct.inl (.ofAdd b)) x : ℕ → M) n =
@@ -372,8 +394,9 @@ theorem boxtimesRep_inl_apply_coe (b : ℚ_[p]) (x : D.boxtimesQp) (n : ℕ) (c 
       simp [(Fact.out : p.Prime).ne_zero]
   exact boxtimesRep_apply_coe_of_eq _ x hh
 
-/-- If `ψ` and the action of `P(ℤ_p)` are continuous, every element of `P(ℚ_p)` acts continuously
-on `M ⊠ ℚ_p`, with the topology induced from the product topology on sequences. -/
+/-- If {name}`ψ` and the action of $`P(\mathbb{Z}_p)` are continuous, every element of
+$`P(\mathbb{Q}_p)` acts continuously on $`M \boxtimes \mathbb{Q}_p`, with the topology induced from
+the product topology on sequences. -/
 theorem continuous_boxtimesRep [TopologicalSpace M] (hψ : Continuous D.ψ)
     (hρ : ∀ h, Continuous (D.ρ h)) (g : AffineGroup ℚ_[p]) :
     Continuous (D.boxtimesRep g) := by

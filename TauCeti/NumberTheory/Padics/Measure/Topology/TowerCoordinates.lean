@@ -7,21 +7,23 @@ module
 
 public import TauCeti.NumberTheory.Padics.Measure.TowerCoordinates
 
+set_option doc.verso true
+
 /-!
 # The weak topology in tower coordinates
 
 For a compact group presented by a tower of finite quotients, integral measures embed as a
 closed subspace of the product of their finite coefficients. The image consists exactly of
-compatible families, and the inverse of `AbstractMeasure.towerCoordinatesEquiv` is continuous
+compatible families, and the inverse of {name}`AbstractMeasure.towerCoordinatesEquiv` is continuous
 for the product topology on coefficients and the weak topology on measures.
 
 The tower supplies the topological group structure and total disconnectedness needed for
-`AbstractMeasure.compactSpace_integralMeasures_weak`. No topology instance is installed on
+{name}`AbstractMeasure.compactSpace_integralMeasures_weak`. No topology instance is installed on
 measures or compatible families: the weak and induced product topologies are selected explicitly.
 
 ## References
 
-J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Definition 3.5,
+J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Definition 3.5,
 Remark 3.11, Proposition 3.16 and Remark 3.18.
 -/
 

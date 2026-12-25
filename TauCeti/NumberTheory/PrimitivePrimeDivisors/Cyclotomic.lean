@@ -9,53 +9,61 @@ public import TauCeti.Data.Nat.Factorization.Basic
 public import TauCeti.NumberTheory.PrimitivePrimeDivisors.Valuation
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Homogeneous
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime divisors of homogeneous cyclotomic values
 
-Let `p` be a prime not dividing `b` and let `n ≠ 0`. Then `p` divides the homogeneous cyclotomic
-value `Φ_n(a, b)` (`TauCeti.homogeneousCyclotomic`) exactly when the order of `a / b` modulo `p` is
-the `p`-free part `ordCompl[p] n` of `n`: reducing modulo `p`, `a / b` is a root of the cyclotomic
-polynomial `Φ_n` over `ZMod p`, and in characteristic `p` the roots of `Φ_{p ^ e m}` with
-`p ∤ m` are the primitive `m`-th roots of unity.
+Let $`p` be a prime not dividing $`b` and let $`n \ne 0`. Then $`p` divides the homogeneous
+cyclotomic value $`\Phi_n(a, b)` ({name}`TauCeti.homogeneousCyclotomic`) exactly when the order of
+$`a / b` modulo $`p` is the $`p`-free part {forward_lean}`ordCompl[p] n` of $`n`: reducing modulo
+$`p`, $`a / b` is a root of the cyclotomic polynomial $`\Phi_n` over {forward_lean}`ZMod p`, and in
+characteristic $`p` the roots of $`\Phi_{p^e m}` with $`p \nmid m` are the primitive $`m`-th roots
+of unity.
 
-Consequently every prime divisor `p` of `Φ_n(a, b)` with `p ∤ b` is at least every prime factor
-of `n`. For coprime natural bases `b ≤ a` and `0 < n`, the primitive prime divisors of
-`a ^ n - b ^ n` are exactly the prime divisors of `Φ_n(a, b)` that do not divide `n`. For coprime
-natural bases `b < a` and `n ≠ 2`, a nonprimitive prime divisor `p` of `Φ_n(a, b)` therefore
-divides `n`, is its largest prime factor, and divides `Φ_n(a, b)` exactly once. This is the
-dichotomy behind the Bang–Zsigmondy theorem: for coprime natural bases `b < a` and `n ≠ 2`, if
-`a ^ n - b ^ n` has no primitive prime divisor, then `Φ_n(a, b)` is `1` or the largest prime
-factor of `n`.
+Consequently every prime divisor $`p` of $`\Phi_n(a, b)` with $`p \nmid b` is at least every prime
+factor of $`n`. For coprime natural bases $`b \le a` and $`0 < n`, the primitive prime divisors of
+$`a^n - b^n` are exactly the prime divisors of $`\Phi_n(a, b)` that do not divide $`n`. For coprime
+natural bases $`b < a` and $`n \ne 2`, a nonprimitive prime divisor $`p` of $`\Phi_n(a, b)`
+therefore divides $`n`, is its largest prime factor, and divides $`\Phi_n(a, b)` exactly once. This
+is the dichotomy behind the Bang–Zsigmondy theorem: for coprime natural bases $`b < a` and
+$`n \ne 2`, if $`a^n - b^n` has no primitive prime divisor, then $`\Phi_n(a, b)` is $`1` or the
+largest prime factor of $`n`.
 
 ## Main results
 
-* `Nat.Prime.dvd_homogeneousCyclotomic_iff_orderOf_eq`: for `p ∤ b` and `n ≠ 0`,
-  `p ∣ Φ_n(a, b)` iff the order of `a / b` in `ZMod p` is `ordCompl[p] n`.
-* `Nat.Prime.ordCompl_dvd_sub_one_of_dvd_homogeneousCyclotomic`,
-  `Nat.Prime.le_of_dvd_homogeneousCyclotomic_of_prime_of_dvd`: for `p ∤ b` dividing
-  `Φ_n(a, b)`, `ordCompl[p] n ∣ p - 1` and every prime factor of `n` is at most `p`.
-* `Nat.Coprime.not_dvd_mul_of_dvd_homogeneousCyclotomic`: for coprime natural bases, a prime
-  divisor of `Φ_n(a, b)` divides neither base.
-* `Nat.Prime.primitive_divisor_iff_dvd_homogeneousCyclotomic`: for coprime natural bases
-  `b ≤ a` and `0 < n`, `p` is a primitive prime divisor of `a ^ n - b ^ n` iff `p ∣ Φ_n(a, b)`
-  and `p ∤ n`.
-* `Nat.Prime.multiplicity_homogeneousCyclotomic_eq_one`: for natural bases `b < a`, `p ∤ b`,
-  `p ∣ n` and `n ≠ 2`, a prime divisor `p` of `Φ_n(a, b)` divides it exactly once.
-* `Nat.Prime.multiplicity_homogeneousCyclotomic_of_not_primitive`: for coprime natural bases
-  `b < a` and `n ≠ 2`, a prime divisor `p` of `Φ_n(a, b)` dividing some `a ^ k - b ^ k` with
-  `0 < k < n` divides `n`, is its largest prime factor, and divides `Φ_n(a, b)` exactly once.
-* `Nat.Coprime.homogeneousCyclotomic_eq_one_or_eq_prime_of_not_exists_prime_dvd_pow_sub_pow`: for
-  coprime natural bases `b < a` and `n ≠ 2`, if `a ^ n - b ^ n` has no primitive prime divisor,
-  then `Φ_n(a, b)` is `1` or the largest prime factor of `n`.
+* {forward}`Nat.Prime.dvd_homogeneousCyclotomic_iff_orderOf_eq`: for $`p \nmid b` and $`n \ne 0`,
+  $`p \mid \Phi_n(a, b)` iff the order of $`a / b` in {forward_lean}`ZMod p` is
+  {forward_lean}`ordCompl[p] n`.
+* {forward}`Nat.Prime.ordCompl_dvd_sub_one_of_dvd_homogeneousCyclotomic`,
+  {forward}`Nat.Prime.le_of_dvd_homogeneousCyclotomic_of_prime_of_dvd`: for $`p \nmid b` dividing
+  $`\Phi_n(a, b)`, {forward_lean}`ordCompl[p] n ∣ p - 1` and every prime factor of $`n` is at most
+  $`p`.
+* {forward}`Nat.Coprime.not_dvd_mul_of_dvd_homogeneousCyclotomic`: for coprime natural bases, a
+  prime divisor of $`\Phi_n(a, b)` divides neither base.
+* {forward}`Nat.Prime.primitive_divisor_iff_dvd_homogeneousCyclotomic`: for coprime natural bases
+  $`b \le a` and $`0 < n`, $`p` is a primitive prime divisor of $`a^n - b^n` iff
+  $`p \mid \Phi_n(a, b)` and $`p \nmid n`.
+* {forward}`Nat.Prime.multiplicity_homogeneousCyclotomic_eq_one`: for natural bases $`b < a`,
+  $`p \nmid b`, $`p \mid n` and $`n \ne 2`, a prime divisor $`p` of $`\Phi_n(a, b)` divides it
+  exactly once.
+* {forward}`Nat.Prime.multiplicity_homogeneousCyclotomic_of_not_primitive`: for coprime natural
+  bases $`b < a` and $`n \ne 2`, a prime divisor $`p` of $`\Phi_n(a, b)` dividing some $`a^k - b^k`
+  with $`0 < k < n` divides $`n`, is its largest prime factor, and divides $`\Phi_n(a, b)` exactly
+  once.
+* {forward}`Nat.Coprime.homogeneousCyclotomic_eq_one_or_eq_prime_of_not_exists_prime_dvd_pow_sub_pow`:
+  for coprime natural bases $`b < a` and $`n \ne 2`, if $`a^n - b^n` has no primitive prime divisor,
+  then $`\Phi_n(a, b)` is $`1` or the largest prime factor of $`n`.
 
 ## References
 
-* [G. D. Birkhoff and H. S. Vandiver, *On the integral divisors of `a ^ n - b ^ n`*,
-  Ann. of Math. (2) 5 (1904), 173–180], Theorem IV, p. 177.
-* [M. Roitman, *On Zsigmondy primes*, Proc. Amer. Math. Soc. 125 (1997), 1913–1919],
+* \[G. D. Birkhoff and H. S. Vandiver, _On the integral divisors of $`a^n - b^n`_,
+  Ann. of Math. (2) 5 (1904), 173–180\], Theorem IV, p. 177.
+* \[M. Roitman, _On Zsigmondy primes_, Proc. Amer. Math. Soc. 125 (1997), 1913–1919\],
   Proposition 2, p. 1914.
-* [Ö. Avcı, *Large Zsigmondy primes*, arXiv:2011.06136v2 (2023)], Lemmas 2.11 and 3.1.
+* \[Ö. Avcı, _Large Zsigmondy primes_, arXiv:2011.06136v2 (2023)\], Lemmas 2.11 and 3.1.
 -/
 
 public section
@@ -66,9 +74,9 @@ namespace Nat.Prime
 
 variable {p : ℕ}
 
-/-- **Prime divisors of a homogeneous cyclotomic value.** For a prime `p ∤ b` and `n ≠ 0`, `p`
-divides `Φ_n(a, b)` iff the order of `a / b` in `ZMod p` is the `p`-free part of `n`. The inverse
-is `ZMod.inv`, so the statement needs no primality instance. -/
+/-- *Prime divisors of a homogeneous cyclotomic value.* For a prime $`p \nmid b` and $`n \ne 0`,
+{lean}`p` divides $`\Phi_n(a, b)` iff the order of $`a / b` in {lean}`ZMod p` is the {lean}`p`-free
+part of {lean}`n`. The inverse is {name}`ZMod.inv`, so the statement needs no primality instance. -/
 theorem dvd_homogeneousCyclotomic_iff_orderOf_eq (hp : p.Prime) {a b : ℤ}
     (hb : ¬(p : ℤ) ∣ b) {n : ℕ} (hn : n ≠ 0) :
     (p : ℤ) ∣ homogeneousCyclotomic n a b ↔
@@ -83,7 +91,8 @@ theorem dvd_homogeneousCyclotomic_iff_orderOf_eq (hp : p.Prime) {a b : ℤ}
     ← isRoot_cyclotomic_prime_pow_mul_iff_of_charP (k := n.factorization p),
     Nat.ordProj_mul_ordCompl_eq_self, IsRoot.def]
 
-/-- For a prime `p ∤ b` dividing `Φ_n(a, b)`, the `p`-free part of `n` divides `p - 1`. -/
+/-- For a prime $`p \nmid b` dividing $`\Phi_n(a, b)`, the {lean}`p`-free part of {lean}`n` divides
+$`p - 1`. -/
 theorem ordCompl_dvd_sub_one_of_dvd_homogeneousCyclotomic (hp : p.Prime) {a b : ℤ}
     (hb : ¬(p : ℤ) ∣ b) {n : ℕ} (h : (p : ℤ) ∣ homogeneousCyclotomic n a b) :
     ordCompl[p] n ∣ p - 1 := by
@@ -95,7 +104,8 @@ theorem ordCompl_dvd_sub_one_of_dvd_homogeneousCyclotomic (hp : p.Prime) {a b : 
   refine ZMod.orderOf_dvd_card_sub_one fun h0 => (Nat.ordCompl_pos p hn).ne' ?_
   rw [← h, h0, orderOf_zero]
 
-/-- Every prime factor `q` of `n` is at most any prime divisor `p ∤ b` of `Φ_n(a, b)`. -/
+/-- Every prime factor {lean}`q` of {lean}`n` is at most any prime divisor $`p \nmid b` of
+$`\Phi_n(a, b)`. -/
 theorem le_of_dvd_homogeneousCyclotomic_of_prime_of_dvd (hp : p.Prime) {a b : ℤ}
     (hb : ¬(p : ℤ) ∣ b) {n q : ℕ} (h : (p : ℤ) ∣ homogeneousCyclotomic n a b) (hq : q.Prime)
     (hqn : q ∣ n) : q ≤ p := by
@@ -110,7 +120,7 @@ theorem le_of_dvd_homogeneousCyclotomic_of_prime_of_dvd (hp : p.Prime) {a b : �
 
 end Nat.Prime
 
-/-- A prime divisor of `Φ_n(a, b)` for coprime natural bases divides neither base. -/
+/-- A prime divisor of $`\Phi_n(a, b)` for coprime natural bases divides neither base. -/
 theorem Nat.Coprime.not_dvd_mul_of_dvd_homogeneousCyclotomic {a b n p : ℕ} (hab : a.Coprime b)
     (hp : p.Prime) (h : (p : ℤ) ∣ homogeneousCyclotomic n (a : ℤ) b) : ¬p ∣ a * b := by
   have hn := ne_zero_of_dvd_homogeneousCyclotomic (Nat.prime_iff_prime_int.1 hp).not_isUnit h
@@ -130,9 +140,9 @@ namespace Nat.Prime
 
 variable {p : ℕ}
 
-/-- **Primitive prime divisors via cyclotomic values.** For coprime natural bases `b ≤ a` and
-`0 < n`, a prime `p` is a primitive prime divisor of `a ^ n - b ^ n` iff `p ∣ Φ_n(a, b)` and
-`p ∤ n`. -/
+/-- *Primitive prime divisors via cyclotomic values.* For coprime natural bases $`b \le a` and
+$`0 < n`, a prime {lean}`p` is a primitive prime divisor of $`a^n - b^n` iff $`p \mid \Phi_n(a, b)`
+and $`p \nmid n`. -/
 theorem primitive_divisor_iff_dvd_homogeneousCyclotomic (hp : p.Prime) {a b n : ℕ}
     (hab : a.Coprime b) (hba : b ≤ a) (hn : 0 < n) :
     (p ∣ a ^ n - b ^ n ∧ ∀ k, 0 < k → k < n → ¬p ∣ a ^ k - b ^ k) ↔
@@ -155,8 +165,8 @@ theorem primitive_divisor_iff_dvd_homogeneousCyclotomic (hp : p.Prime) {a b n : 
     rw [(Nat.ordCompl_eq_self_iff_zero_or_not_dvd n hp).2 (Or.inr hpn)] at hord
     simpa using hord
 
-/-- If a prime `p ∤ b` divides `Φ_{p k}(a, b)`, then `a ^ (p k) - b ^ (p k)` is
-`Φ_{p k}(a, b) X (a ^ k - b ^ k)` for some `X` prime to `p`. -/
+/-- If a prime $`p \nmid b` divides $`\Phi_{p k}(a, b)`, then $`a^{p k} - b^{p k}` is
+$`\Phi_{p k}(a, b) X (a^k - b^k)` for some {name}`X` prime to {lean}`p`. -/
 private theorem exists_pow_sub_pow_eq_homogeneousCyclotomic_mul (hp : p.Prime) {a b : ℤ}
     (hb : ¬(p : ℤ) ∣ b) {k : ℕ} (hk : k ≠ 0) (h : (p : ℤ) ∣ homogeneousCyclotomic (p * k) a b) :
     ∃ X : ℤ, ¬(p : ℤ) ∣ X ∧
@@ -189,9 +199,9 @@ private theorem exists_pow_sub_pow_eq_homogeneousCyclotomic_mul (hp : p.Prime) {
       pow_sub_pow_mul_prod_homogeneousCyclotomic_eq_pow_sub_pow_of_dvd (dvd_mul_left k p)
         (Nat.pos_of_ne_zero hn)]
 
-/-- **Nonprimitive prime divisors divide a cyclotomic value once.** For natural bases `b < a`, a
-prime `p ∤ b` dividing both `n` and `Φ_n(a, b)` divides `Φ_n(a, b)` exactly once, unless
-`n = 2`, where `Φ_2(a, b) = a + b` may be a higher power of `2`. -/
+/-- *Nonprimitive prime divisors divide a cyclotomic value once.* For natural bases $`b < a`, a
+prime $`p \nmid b` dividing both {lean}`n` and $`\Phi_n(a, b)` divides $`\Phi_n(a, b)` exactly once,
+unless $`n = 2`, where $`\Phi_2(a, b) = a + b` may be a higher power of $`2`. -/
 theorem multiplicity_homogeneousCyclotomic_eq_one (hp : p.Prime) {a b n : ℕ} (hba : b < a)
     (hb : ¬p ∣ b) (hpn : p ∣ n) (hn2 : n ≠ 2) (h : (p : ℤ) ∣ homogeneousCyclotomic n (a : ℤ) b) :
     multiplicity (p : ℤ) (homogeneousCyclotomic n (a : ℤ) b) = 1 := by
@@ -242,9 +252,10 @@ theorem multiplicity_homogeneousCyclotomic_eq_one (hp : p.Prime) {a b n : ℕ} (
     _root_.multiplicity_mul (Nat.prime_iff_prime_int.1 hp) hfin,
     multiplicity_eq_zero_of_not_dvd hX, add_zero] at hval
 
-/-- **Nonprimitive prime divisors of a cyclotomic value.** For coprime natural bases `b < a` and
-`n ≠ 2`, a prime `p` dividing `Φ_n(a, b)` and some `a ^ k - b ^ k` with `0 < k < n` divides `n`,
-is at least every prime factor of `n`, and divides `Φ_n(a, b)` exactly once. -/
+/-- *Nonprimitive prime divisors of a cyclotomic value.* For coprime natural bases $`b < a` and
+$`n \ne 2`, a prime {lean}`p` dividing $`\Phi_n(a, b)` and some $`a^k - b^k` with $`0 < k < n`
+divides {lean}`n`, is at least every prime factor of {lean}`n`, and divides $`\Phi_n(a, b)` exactly
+once. -/
 theorem multiplicity_homogeneousCyclotomic_of_not_primitive (hp : p.Prime) {a b n : ℕ}
     (hab : a.Coprime b) (hba : b < a) (hn2 : n ≠ 2)
     (h : (p : ℤ) ∣ homogeneousCyclotomic n (a : ℤ) b)
@@ -267,10 +278,10 @@ end Nat.Prime
 
 namespace Nat.Coprime
 
-/-- **Cyclotomic values without primitive prime divisors.** For coprime natural bases `b < a` and
-`n ≠ 2`, if `a ^ n - b ^ n` has no primitive prime divisor, then `Φ_n(a, b)` is `1` or a prime
-`p` dividing `n` that is at least every prime factor of `n`. At `n = 2` this fails:
-`Φ_2(3, 1) = 4`. -/
+/-- *Cyclotomic values without primitive prime divisors.* For coprime natural bases $`b < a` and
+$`n \ne 2`, if $`a^n - b^n` has no primitive prime divisor, then $`\Phi_n(a, b)` is $`1` or a prime
+$`p` dividing {lean}`n` that is at least every prime factor of {lean}`n`. At $`n = 2` this fails:
+$`\Phi_2(3, 1) = 4`. -/
 theorem homogeneousCyclotomic_eq_one_or_eq_prime_of_not_exists_prime_dvd_pow_sub_pow {a b n : ℕ}
     (hab : a.Coprime b) (hba : b < a) (hn2 : n ≠ 2)
     (h : ¬∃ p : ℕ, p.Prime ∧ p ∣ a ^ n - b ^ n ∧ ∀ k, 0 < k → k < n → ¬p ∣ a ^ k - b ^ k) :

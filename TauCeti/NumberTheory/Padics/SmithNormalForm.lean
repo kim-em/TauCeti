@@ -12,24 +12,27 @@ import TauCeti.Topology.Algebra.Module.AutomaticContinuity
 import Mathlib.Topology.Algebra.Module.Compact
 import Mathlib.NumberTheory.Padics.ProperSpace
 import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smith coordinates and quotients over the p-adic integers
 
-The cyclic quotient factors of a normalized Smith form over `ℤ_[p]` have cardinalities
-`p ^ a i` by `PadicInt.natCard_quotient_span`. Closed additive subgroups correspond to
-submodules by `ClosedAddSubgroup.toPadicIntSubmodule`. The normalized Smith form comes from
-`Submodule.exists_smith_normal_form_pow`. The coordinate and quotient equivalences are
-continuous by `TauCeti.isModuleTopology_of_finite_of_compactSpace`, using
-`Module.Basis.SmithNormalForm.quotientEquiv` for the algebraic quotient.
+The cyclic quotient factors of a normalized Smith form over $`\mathbb{Z}_p` have cardinalities
+$`p^a i` by {name}`PadicInt.natCard_quotient_span`. Closed additive subgroups correspond to
+submodules by {name}`ClosedAddSubgroup.toPadicIntSubmodule`. The normalized Smith form comes from
+{name}`Submodule.exists_smith_normal_form_pow`. The coordinate and quotient equivalences are
+continuous by {name}`TauCeti.isModuleTopology_of_finite_of_compactSpace`, using
+{name}`Module.Basis.SmithNormalForm.quotientEquiv` for the algebraic quotient.
 
 ## Main results
 
-* `ClosedAddSubgroup.exists_padicInt_smith_coordinates`: simultaneous continuous linear
+* {forward}`ClosedAddSubgroup.exists_padicInt_smith_coordinates`: simultaneous continuous linear
   coordinates for a closed subgroup and the ambient product.
-* `Module.Basis.SmithNormalForm.nonempty_continuousLinearEquiv_quotient_padicInt`: the
+* {forward}`Module.Basis.SmithNormalForm.nonempty_continuousLinearEquiv_quotient_padicInt`: the
   continuous linear quotient decomposition into cyclic factors and a free factor.
-* `Module.Basis.SmithNormalForm.natCard_torsion_quotient_padicInt`: the order of the
+* {forward}`Module.Basis.SmithNormalForm.natCard_torsion_quotient_padicInt`: the order of the
   torsion submodule.
 -/
 
@@ -41,7 +44,7 @@ variable {p : ℕ} [Fact p.Prime] {M ι : Type*} [AddCommGroup M] [Module ℤ_[p
   {N : Submodule ℤ_[p] M} {r : ℕ}
 
 /-- The torsion subgroup of the quotient by a normalized Smith submodule of a free p-adic
-module has order `p ^ (∑ i, a i)`. In particular it is finite, including when the subgroup
+module has order {lean}`p ^ (∑ i, a i)`. In particular it is finite, including when the subgroup
 does not have full rank. -/
 theorem natCard_torsion_quotient_padicInt (snf : Basis.SmithNormalForm N ι r)
     (a : Fin r → ℕ) (ha : ∀ i, snf.a i = (p : ℤ_[p]) ^ a i) :
@@ -61,10 +64,10 @@ open Module
 
 variable {p : ℕ} [Fact p.Prime] {ι : Type*} [Finite ι]
 
-/-- **Simultaneous Smith coordinates of a closed subgroup of a finite p-adic product.**
-There are continuous linear coordinates on the ambient product and on the submodule
-defined by the subgroup, in which inclusion sends the `i`-th coordinate to its multiple
-by `p ^ a i` in the coordinate `snf.f i`; all unused ambient coordinates are zero. -/
+/-- *Simultaneous Smith coordinates of a closed subgroup of a finite p-adic product.* There are
+continuous linear coordinates on the ambient product and on the submodule defined by the subgroup,
+in which inclusion sends the $`i`-th coordinate to its multiple by $`p^a i` in the coordinate
+{name}`Basis.SmithNormalForm.f` of $`snf` at $`i`; all unused ambient coordinates are zero. -/
 theorem exists_padicInt_smith_coordinates (H : ClosedAddSubgroup (ι → ℤ_[p])) :
     ∃ (r : ℕ) (snf : Basis.SmithNormalForm (H.toPadicIntSubmodule p).toSubmodule ι r)
       (a : Fin r → ℕ) (eM : (ι → ℤ_[p]) ≃L[ℤ_[p]] (ι → ℤ_[p]))
@@ -104,7 +107,7 @@ variable {p : ℕ} [Fact p.Prime] {M ι : Type*} [AddCommGroup M] [Module ℤ_[p
   {N : Submodule ℤ_[p] M} {r : ℕ}
 
 /-- The quotient by a submodule in normalized Smith form is topologically a product of the
-cyclic modules `ℤ_[p] / (p ^ a i)` and a free module of rank `Nat.card ι - r`. -/
+cyclic modules $`\mathbb{Z}_p / (p^a i)` and a free module of rank {lean}`Nat.card ι - r`. -/
 theorem nonempty_continuousLinearEquiv_quotient_padicInt [Finite ι]
     [TopologicalSpace M] [T2Space M] [ContinuousAdd M] [ContinuousSMul ℤ_[p] M]
     (snf : Basis.SmithNormalForm N ι r) (a : Fin r → ℕ)

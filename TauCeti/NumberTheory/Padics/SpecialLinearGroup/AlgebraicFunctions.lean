@@ -26,62 +26,75 @@ import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Basic
 import TauCeti.LinearAlgebra.Matrix.MvPolynomial.Subst
 import TauCeti.NumberTheory.Padics.SpecialLinearGroup.FirstCongruence
 import TauCeti.RingTheory.MvPolynomial.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Algebraic functions on an open subgroup of `SL₂(ℤ_p)`
+# Algebraic functions on an open subgroup of $`\operatorname{SL}_2(\mathbb{Z}_p)`
 
-Let `G` be a subgroup of `SL_n(ℤ_p)` and `K` a topological commutative ring over `ℚ_p`, typically
-a finite extension of `ℚ_p`. A polynomial in the `n²` matrix entries with coefficients in `K`
-restricts to a continuous function on `G` (`TauCeti.polynomialRestriction`); the image is the
-algebra `C^alg(G, K)` of **algebraic functions** (`TauCeti.algebraicFunctions`), filtered by the
-images `C^alg_{≤m}` of the polynomials of total degree at most `m`
-(`TauCeti.algebraicFunctionsDegreeLE`). The filtration is exhaustive and multiplicative, and each
-`C^alg_{≤m}` is stable under the two-sided translation action `f ↦ (g ↦ f (g₁ * g * g₂))` of
-`G × G`.
+Let $`G` be a subgroup of $`\operatorname{SL}_n(\mathbb{Z}_p)` and $`K` a topological commutative
+ring over $`\mathbb{Q}_p`, typically a finite extension of $`\mathbb{Q}_p`. A polynomial in the
+$`n^2` matrix entries with coefficients in $`K` restricts to a continuous function on $`G`
+({forward}`TauCeti.polynomialRestriction`); the image is the algebra $`C^{\mathrm{alg}}(G, K)` of
+*algebraic functions* ({forward}`TauCeti.algebraicFunctions`), filtered by the images
+$`C^{\mathrm{alg}}_{\le m}` of the polynomials of total degree at most $`m`
+({forward}`TauCeti.algebraicFunctionsDegreeLE`). The filtration is exhaustive and multiplicative,
+and each $`C^{\mathrm{alg}}_{\le m}` is stable under the two-sided translation action
+$`f \mapsto (g \mapsto f(g_1 g g_2))` of $`G \times G`.
 
-For `n = 2`, `K` an integral domain and `G` open, restriction identifies `C^alg(G, K)` with the
-coordinate ring `K[SL₂] = K[x, y, z, w] / (xw - yz - 1)`
-(`TauCeti.ker_polynomialRestriction_fin_two`, `TauCeti.algebraicFunctionsEquiv`): an open subgroup
-is Zariski dense in `SL₂`. Since a nonzero multiple of `xw - yz - 1` has degree two more than its
-cofactor, for `K` a field the filtration is then computed degree by degree:
-`dim C^alg_{≤m} = C(m + 4, 4) - C(m + 2, 4)` (`TauCeti.finrank_algebraicFunctionsDegreeLE`),
-and the graded pieces have dimension
-`dim C^alg_{≤m+1} / C^alg_{≤m} = C(m + 4, 3) - C(m + 2, 3) = (m + 2)²`
-(`TauCeti.finrank_algebraicFunctionsDegreeLE_quotient`). This is the dimension of `W ⊗ W^*` for
-`W = Sym^{m+1}(K²)`, the count behind the algebraic Peter–Weyl theorem for open subgroups of
-`SL₂(ℤ_p)`, in which the graded pieces are identified with these representations.
+For $`n = 2`, $`K` an integral domain and $`G` open, restriction identifies
+$`C^{\mathrm{alg}}(G, K)` with the coordinate ring
+$`K[\operatorname{SL}_2] = K[x, y, z, w] / (xw - yz - 1)`
+({forward}`TauCeti.ker_polynomialRestriction_fin_two`, {forward}`TauCeti.algebraicFunctionsEquiv`):
+an open subgroup is Zariski dense in $`\operatorname{SL}_2`. Since a nonzero multiple of
+$`xw - yz - 1` has degree two more than its cofactor, for $`K` a field the filtration is then
+computed degree by degree: $`\dim C^{\mathrm{alg}}_{\le m} = C(m + 4, 4) - C(m + 2, 4)`
+({forward}`TauCeti.finrank_algebraicFunctionsDegreeLE`), and the graded pieces have dimension
+$`\dim C^{\mathrm{alg}}_{\le m+1} / C^{\mathrm{alg}}_{\le m} = C(m + 4, 3) - C(m + 2, 3) = (m + 2)^2`
+({forward}`TauCeti.finrank_algebraicFunctionsDegreeLE_quotient`). This is the dimension of
+$`W \otimes W^*` for $`W = \operatorname{Sym}^{m+1}(K^2)`, the count behind the algebraic Peter–Weyl
+theorem for open subgroups of $`\operatorname{SL}_2(\mathbb{Z}_p)`, in which the graded pieces are
+identified with these representations.
 
 ## Main definitions
 
-* `TauCeti.entryFunction`: the matrix entry `g ↦ gᵢⱼ` as a continuous function on `G`.
-* `TauCeti.polynomialRestriction`: restriction `K[Xᵢⱼ] → C(G, K)` of polynomials in the entries.
-* `TauCeti.algebraicFunctions`: the algebraic functions `C^alg(G, K) ≤ C(G, K)`.
-* `TauCeti.algebraicFunctionsDegreeLE`: the degree filtration `C^alg_{≤m}`.
-* `TauCeti.algebraicFunctionsEquiv`: for open `G ≤ SL₂(ℤ_p)`, `K[SL₂] ≃ₐ[K] C^alg(G, K)`.
+* {forward}`TauCeti.entryFunction`: the matrix entry $`g \mapsto g_{ij}` as a continuous function on
+  $`G`.
+* {forward}`TauCeti.polynomialRestriction`: restriction $`K[X_{ij}] \to C(G, K)` of polynomials in
+  the entries.
+* {forward}`TauCeti.algebraicFunctions`: the algebraic functions
+  $`C^{\mathrm{alg}}(G, K) \le C(G, K)`.
+* {forward}`TauCeti.algebraicFunctionsDegreeLE`: the degree filtration $`C^{\mathrm{alg}}_{\le m}`.
+* {forward}`TauCeti.algebraicFunctionsEquiv`: for open $`G \le \operatorname{SL}_2(\mathbb{Z}_p)`,
+  $`K[\operatorname{SL}_2] \simeq_{K} C^{\mathrm{alg}}(G, K)` as $`K`-algebras.
 
 ## Main results
 
-* `TauCeti.comp_mul_mul_mem_algebraicFunctionsDegreeLE`: `C^alg_{≤m}` is stable under
-  `f ↦ (g ↦ f (g₁ * g * g₂))` for `g₁, g₂ ∈ G`.
-* `TauCeti.ker_polynomialRestriction_fin_two`: for open `G ≤ SL₂(ℤ_p)`, the kernel of restriction
-  is the ideal generated by `det - 1`.
-* `TauCeti.finrank_algebraicFunctionsDegreeLE`: `dim C^alg_{≤m} = C(m + 4, 4) - C(m + 2, 4)`.
-* `TauCeti.finrank_algebraicFunctionsDegreeLE_quotient`: `dim C^alg_{≤m+1} / C^alg_{≤m}` is
-  `(m + 2)²`.
+* {forward}`TauCeti.comp_mul_mul_mem_algebraicFunctionsDegreeLE`: $`C^{\mathrm{alg}}_{\le m}` is
+  stable under $`f \mapsto (g \mapsto f(g_1 g g_2))` for $`g_1, g_2 \in G`.
+* {forward}`TauCeti.ker_polynomialRestriction_fin_two`: for open
+  $`G \le \operatorname{SL}_2(\mathbb{Z}_p)`, the kernel of restriction is the ideal generated by
+  $`\det - 1`.
+* {forward}`TauCeti.finrank_algebraicFunctionsDegreeLE`:
+  $`\dim C^{\mathrm{alg}}_{\le m} = C(m + 4, 4) - C(m + 2, 4)`.
+* {forward}`TauCeti.finrank_algebraicFunctionsDegreeLE_quotient`:
+  $`\dim C^{\mathrm{alg}}_{\le m+1} / C^{\mathrm{alg}}_{\le m}` is $`(m + 2)^2`.
 
 ## Implementation notes
 
-The kernel of restriction is computed by eliminating `w` with `xw = 1 + yz`: for every polynomial
-`f`, some `x ^ N * f` is congruent modulo `xw - yz - 1` to a polynomial `r` in `x, y, z` alone. On
-`G` the entries `(x, y, z)` take every value in a box `(1 + p^m ℤ_p) × p^m ℤ_p × p^m ℤ_p`, since `G`
-contains a congruence neighbourhood (`TauCeti.exists_setOf_pow_dvd_sub_one_subset`), so `r`
-vanishes there and is zero; and `x` is a nonzerodivisor modulo `xw - yz - 1`, being prime and not
-dividing `xw - yz - 1`.
+The kernel of restriction is computed by eliminating $`w` with $`xw = 1 + yz`: for every polynomial
+$`f`, some $`x^N \cdot f` is congruent modulo $`xw - yz - 1` to a polynomial $`r` in $`x, y, z`
+alone. On $`G` the entries $`(x, y, z)` take every value in a box
+$`(1 + p^m \mathbb{Z}_p) \times p^m \mathbb{Z}_p \times p^m \mathbb{Z}_p`, since $`G` contains a
+congruence neighbourhood ({name}`TauCeti.exists_setOf_pow_dvd_sub_one_subset`), so $`r` vanishes
+there and is zero; and $`x` is a nonzerodivisor modulo $`xw - yz - 1`, being prime and not dividing
+$`xw - yz - 1`.
 
 ## References
 
-* W. Fu, *Sharp bounds for multiplicities of Bianchi modular forms*, Ann. of Math. (2) 200
-  (2024), §6, the definition of `C^alg(G, K)` and its degree filtration, pp. 21–22.
+* W. Fu, _Sharp bounds for multiplicities of Bianchi modular forms_, Ann. of Math. (2) 200
+  (2024), §6, the definition of $`C^{\mathrm{alg}}(G, K)` and its degree filtration, pp. 21–22.
 -/
 
 public section
@@ -101,8 +114,9 @@ variable (K : Type*) [CommRing K] [Algebra ℚ_[p] K] [TopologicalSpace K] [IsTo
   (G : Subgroup (SpecialLinearGroup n ℤ_[p]))
 
 omit [IsTopologicalRing K] in
-/-- The matrix entry `g ↦ gᵢⱼ` on a subgroup `G` of `SL_n(ℤ_p)`, as a continuous function with
-values in a topological ring `K` over `ℚ_p`. -/
+/-- The matrix entry $`g \mapsto g_{ij}` on a subgroup {lean}`G` of
+$`\operatorname{SL}_n(\mathbb{Z}_p)`, as a continuous function with values in a topological ring
+{lean}`K` over $`\mathbb{Q}_p`. -/
 noncomputable def entryFunction (i j : n) : C(G, K) where
   toFun g := algebraMap ℚ_[p] K ((g : SpecialLinearGroup n ℤ_[p]) i j : ℚ_[p])
   continuous_toFun := by
@@ -112,24 +126,27 @@ noncomputable def entryFunction (i j : n) : C(G, K) where
       (continuous_apply j).comp <| (continuous_apply i).comp h
 
 omit [IsTopologicalRing K] in
-/-- The value of `entryFunction K G i j` at `g` is the entry `gᵢⱼ`, mapped to `K`. -/
+/-- The value of {lean}`entryFunction K G i j` at {lean}`g` is the entry $`g_{ij}`, mapped to
+{lean}`K`. -/
 @[simp]
 theorem entryFunction_apply (i j : n) (g : G) :
     entryFunction K G i j g = algebraMap ℚ_[p] K ((g : SpecialLinearGroup n ℤ_[p]) i j : ℚ_[p]) :=
   (rfl)
 
-/-- Restriction of polynomials in the matrix entries to continuous functions on a subgroup `G` of
-`SL_n(ℤ_p)`: the variable `Xᵢⱼ` goes to the entry `g ↦ gᵢⱼ`. -/
+/-- Restriction of polynomials in the matrix entries to continuous functions on a subgroup {lean}`G`
+of $`\operatorname{SL}_n(\mathbb{Z}_p)`: the variable $`X_{ij}` goes to the entry
+$`g \mapsto g_{ij}`. -/
 noncomputable def polynomialRestriction : MvPolynomial (n × n) K →ₐ[K] C(G, K) :=
   aeval fun ij ↦ entryFunction K G ij.1 ij.2
 
-/-- The variable `Xᵢⱼ` restricts to the matrix entry `g ↦ gᵢⱼ`. -/
+/-- The variable $`X_{ij}` restricts to the matrix entry $`g \mapsto g_{ij}`. -/
 @[simp]
 theorem polynomialRestriction_X (i j : n) :
     polynomialRestriction K G (X (i, j)) = entryFunction K G i j :=
   aeval_X _ _
 
-/-- The restriction of `f` takes at `g` the value of `f` at the entries of `g`. -/
+/-- The restriction of {lean}`f` takes at {lean}`g` the value of {lean}`f` at the entries of
+{lean}`g`. -/
 @[simp]
 theorem polynomialRestriction_apply (f : MvPolynomial (n × n) K) (g : G) :
     polynomialRestriction K G f g =
@@ -139,14 +156,16 @@ theorem polynomialRestriction_apply (f : MvPolynomial (n × n) K) (g : G) :
     (ContinuousMap.evalAlgHom K K g)) f)
   simpa [polynomialRestriction, coe_aeval_eq_eval] using h
 
-/-- The restriction of `f` takes at `g` the value of `f` at the entries of the image of `g` under
-the ring homomorphism `ℤ_p → ℚ_p → K`, applied entrywise. -/
+/-- The restriction of {lean}`f` takes at {lean}`g` the value of {lean}`f` at the entries of the
+image of {lean}`g` under the ring homomorphism $`\mathbb{Z}_p \to \mathbb{Q}_p \to K`, applied
+entrywise. -/
 theorem polynomialRestriction_apply_eq_eval_mapMatrix (f : MvPolynomial (n × n) K) (g : G) :
     polynomialRestriction K G f g = eval (fun ij ↦ ((algebraMap ℚ_[p] K).comp
       PadicInt.Coe.ringHom).mapMatrix (g : SpecialLinearGroup n ℤ_[p]) ij.1 ij.2) f := by
   simp [RingHom.mapMatrix_apply, Matrix.map_apply]
 
-/-- The generic determinant minus one restricts to zero on every subgroup of `SL_n(ℤ_p)`. -/
+/-- The generic determinant minus one restricts to zero on every subgroup of
+$`\operatorname{SL}_n(\mathbb{Z}_p)`. -/
 @[simp]
 theorem polynomialRestriction_det_sub_one :
     polynomialRestriction K G ((mvPolynomialX n n K).det - 1) = 0 := by
@@ -155,7 +174,7 @@ theorem polynomialRestriction_det_sub_one :
     mvPolynomialX_mapMatrix_eval, ← RingHom.map_det]
   simp
 
-/-- The ideal generated by `det - 1` lies in the kernel of restriction. -/
+/-- The ideal generated by $`\det - 1` lies in the kernel of restriction. -/
 theorem span_det_sub_one_le_ker_polynomialRestriction :
     Ideal.span {(mvPolynomialX n n K).det - 1} ≤
       RingHom.ker (polynomialRestriction K G : MvPolynomial (n × n) K →+* C(G, K)) := by
@@ -164,8 +183,9 @@ theorem span_det_sub_one_le_ker_polynomialRestriction :
 
 /-! ### Algebraic functions and the degree filtration -/
 
-/-- The algebra `C^alg(G, K)` of algebraic functions on a subgroup `G` of `SL_n(ℤ_p)`: the
-restrictions to `G` of polynomials in the matrix entries. -/
+/-- The algebra $`C^{\mathrm{alg}}(G, K)` of algebraic functions on a subgroup {lean}`G` of
+$`\operatorname{SL}_n(\mathbb{Z}_p)`: the restrictions to {lean}`G` of polynomials in the matrix
+entries. -/
 noncomputable def algebraicFunctions : Subalgebra K C(G, K) :=
   (polynomialRestriction K G).range
 
@@ -174,8 +194,8 @@ theorem mem_algebraicFunctions_iff {f : C(G, K)} :
     f ∈ algebraicFunctions K G ↔ ∃ P, polynomialRestriction K G P = f :=
   AlgHom.mem_range _
 
-/-- The degree filtration `C^alg_{≤m}` of the algebraic functions: the restrictions of the
-polynomials of total degree at most `m`. -/
+/-- The degree filtration $`C^{\mathrm{alg}}_{\le m}` of the algebraic functions: the restrictions
+of the polynomials of total degree at most {lean}`m`. -/
 noncomputable def algebraicFunctionsDegreeLE (m : ℕ) : Submodule K C(G, K) :=
   (restrictTotalDegree (n × n) K m).map (polynomialRestriction K G).toLinearMap
 
@@ -204,8 +224,8 @@ theorem polynomialRestriction_apply_eq_eval_entryCoord (P : MvPolynomial (n × n
     polynomialRestriction K G P g = eval (entryCoord K G g) P := by
   rw [polynomialRestriction_apply_eq_eval_mapMatrix, entryCoord_eq_mapMatrix]
 
-/-- The algebraic functions of degree at most `m` form the preimage of
-`polynomialsDegLEVia (entryCoord K G) m` under the inclusion of continuous functions
+/-- The algebraic functions of degree at most {lean}`m` form the preimage of
+{lean}`polynomialsDegLEVia (entryCoord K G) m` under the inclusion of continuous functions
 into all functions. -/
 theorem algebraicFunctionsDegreeLE_eq_comap (m : ℕ) :
     algebraicFunctionsDegreeLE K G m =
@@ -216,8 +236,8 @@ theorem algebraicFunctionsDegreeLE_eq_comap (m : ℕ) :
     AlgHom.toLinearMap_apply, ContinuousMap.ext_iff, polynomialRestriction_apply_eq_eval_entryCoord,
     FunLike.coeLinearMap_apply]
 
-/-- A continuous function lies in `C^alg_{≤m}` exactly when it is the restriction of a
-polynomial of total degree at most `m`. -/
+/-- A continuous function lies in $`C^{\mathrm{alg}}_{\le m}` exactly when it is the restriction of
+a polynomial of total degree at most {lean}`m`. -/
 theorem mem_algebraicFunctionsDegreeLE_iff {m : ℕ} {f : C(G, K)} :
     f ∈ algebraicFunctionsDegreeLE K G m ↔
       ∃ P : MvPolynomial (n × n) K, P.totalDegree ≤ m ∧ polynomialRestriction K G P = f := by
@@ -231,7 +251,7 @@ theorem algebraicFunctionsDegreeLE_mono : Monotone (algebraicFunctionsDegreeLE K
     rw [algebraicFunctionsDegreeLE_eq_comap, algebraicFunctionsDegreeLE_eq_comap]
     exact Submodule.comap_mono (polynomialsDegLEVia_mono _ h)
 
-/-- The degree filtration is exhaustive: its union is `C^alg(G, K)`. -/
+/-- The degree filtration is exhaustive: its union is $`C^{\mathrm{alg}}(G, K)`. -/
 theorem iSup_algebraicFunctionsDegreeLE :
     ⨆ m, algebraicFunctionsDegreeLE K G m = Subalgebra.toSubmodule (algebraicFunctions K G) := by
   refine le_antisymm (iSup_le fun m f hf ↦ ?_) fun f hf ↦ ?_
@@ -248,8 +268,8 @@ theorem mul_mem_algebraicFunctionsDegreeLE {a b : ℕ} {f₁ f₂ : C(G, K)}
   rw [algebraicFunctionsDegreeLE_eq_comap, Submodule.mem_comap] at h₁ h₂ ⊢
   exact mul_mem_polynomialsDegLEVia h₁ h₂
 
-/-- Each step `C^alg_{≤m}` of the degree filtration is stable under the two-sided translation
-action `f ↦ (g ↦ f (g₁ * g * g₂))` of `G × G`. -/
+/-- Each step $`C^{\mathrm{alg}}_{\le m}` of the degree filtration is stable under the two-sided
+translation action $`f \mapsto (g \mapsto f(g_1 g g_2))` of $`G \times G`. -/
 theorem comp_mul_mul_mem_algebraicFunctionsDegreeLE (g₁ g₂ : G) {m : ℕ} {f : C(G, K)}
     (hf : f ∈ algebraicFunctionsDegreeLE K G m) :
     f.comp ⟨fun g ↦ g₁ * g * g₂, (continuous_const.mul continuous_id).mul continuous_const⟩ ∈
@@ -269,7 +289,7 @@ theorem comp_mul_mul_mem_algebraicFunctionsDegreeLE (g₁ g₂ : G) {m : ℕ} {f
       exact congrArg (fun M : Matrix n n K ↦ M ij.1 ij.2) hm
   simpa using comp_mem_polynomialsDegLEVia hf (fun g ↦ g₁ * g * g₂) hlin
 
-/-- `C^alg(G, K)` is stable under the two-sided translation action of `G × G`. -/
+/-- $`C^{\mathrm{alg}}(G, K)` is stable under the two-sided translation action of $`G \times G`. -/
 theorem comp_mul_mul_mem_algebraicFunctions (g₁ g₂ : G) {f : C(G, K)}
     (hf : f ∈ algebraicFunctions K G) :
     f.comp ⟨fun g ↦ g₁ * g * g₂, (continuous_const.mul continuous_id).mul continuous_const⟩ ∈
@@ -282,7 +302,7 @@ theorem comp_mul_mul_mem_algebraicFunctions (g₁ g₂ : G) {f : C(G, K)}
 
 end Restriction
 
-/-! ### The kernel of restriction to an open subgroup of `SL₂(ℤ_p)` -/
+/-! ### The kernel of restriction to an open subgroup of $`\operatorname{SL}_2(\mathbb{Z}_p)` -/
 
 section FinTwo
 
@@ -290,8 +310,8 @@ variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ_[p] K] [TopologicalS
   [IsTopologicalRing K] [ContinuousSMul ℚ_[p] K]
 
 omit [TopologicalSpace K] [IsTopologicalRing K] [ContinuousSMul ℚ_[p] K] in
-/-- Modulo `xw - yz - 1`, the relation `xw = 1 + yz` eliminates `w`: some `x ^ N * f` is congruent
-to a polynomial in `x, y, z` alone. -/
+/-- Modulo $`xw - yz - 1`, the relation $`xw = 1 + yz` eliminates $`w`: some $`x^N \cdot f` is
+congruent to a polynomial in $`x, y, z` alone. -/
 private theorem exists_X_pow_mul_sub_mem (f : MvPolynomial (Fin 2 × Fin 2) K) :
     ∃ N : ℕ, ∃ r ∈ supported K {(0, 0), (0, 1), (1, 0)},
       X (0, 0) ^ N * f - r ∈ Ideal.span {(mvPolynomialX (Fin 2) (Fin 2) K).det - 1} := by
@@ -326,7 +346,8 @@ private theorem exists_X_pow_mul_sub_mem (f : MvPolynomial (Fin 2 × Fin 2) K) :
         ring
 
 omit [TopologicalSpace K] [IsTopologicalRing K] [ContinuousSMul ℚ_[p] K] in
-/-- `x` is a nonzerodivisor modulo `xw - yz - 1`: it is prime and does not divide `xw - yz - 1`. -/
+/-- $`x` is a nonzerodivisor modulo $`xw - yz - 1`: it is prime and does not divide $`xw - yz - 1`.
+-/
 private theorem mem_span_of_X_mul_mem {h : MvPolynomial (Fin 2 × Fin 2) K}
     (hh : X (0, 0) * h ∈ Ideal.span {(mvPolynomialX (Fin 2) (Fin 2) K).det - 1}) :
     h ∈ Ideal.span {(mvPolynomialX (Fin 2) (Fin 2) K).det - 1} := by
@@ -347,9 +368,9 @@ private theorem mem_span_of_X_pow_mul_mem {h : MvPolynomial (Fin 2 × Fin 2) K} 
   | zero => simpa using hh
   | succ N ih => exact ih (mem_span_of_X_mul_mem (by rwa [pow_succ', mul_assoc] at hh))
 
-/-- For every `m` and `s, t, u ∈ ℤ_p`, some matrix of `SL₂(ℤ_p)` congruent to the identity modulo
-`p ^ (m + 1)` has first row `(1 + p ^ (m + 1) s, p ^ (m + 1) t)` and lower left entry
-`p ^ (m + 1) u`. -/
+/-- For every {lean}`m` and $`s, t, u \in \mathbb{Z}_p`, some matrix of
+$`\operatorname{SL}_2(\mathbb{Z}_p)` congruent to the identity modulo $`p^{m + 1}` has first row
+$`(1 + p^{m + 1} s, p^{m + 1} t)` and lower left entry $`p^{m + 1} u`. -/
 private theorem exists_specialLinearGroup_fin_two (m : ℕ) (s t u : ℤ_[p]) :
     ∃ g : SpecialLinearGroup (Fin 2) ℤ_[p],
       g 0 0 = 1 + (p : ℤ_[p]) ^ (m + 1) * s ∧ g 0 1 = (p : ℤ_[p]) ^ (m + 1) * t ∧
@@ -372,9 +393,10 @@ private theorem exists_specialLinearGroup_fin_two (m : ℕ) (s t u : ℤ_[p]) :
     linear_combination hvi - (↑v⁻¹ : ℤ_[p]) * hv
 
 variable (K) in
-/-- **Algebraic functions on an open subgroup of `SL₂(ℤ_p)`.** A polynomial in the four matrix
-entries vanishes on an open subgroup `G` of `SL₂(ℤ_p)` exactly when it lies in the ideal generated
-by `det - 1 = xw - yz - 1`: open subgroups are Zariski dense in `SL₂`. -/
+/-- *Algebraic functions on an open subgroup of $`\operatorname{SL}_2(\mathbb{Z}_p)`.* A polynomial
+in the four matrix entries vanishes on an open subgroup {lean}`G` of
+$`\operatorname{SL}_2(\mathbb{Z}_p)` exactly when it lies in the ideal generated by
+$`\det - 1 = xw - yz - 1`: open subgroups are Zariski dense in $`\operatorname{SL}_2`. -/
 theorem ker_polynomialRestriction_fin_two {G : Subgroup (SpecialLinearGroup (Fin 2) ℤ_[p])}
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p]))) :
     RingHom.ker (polynomialRestriction K G : MvPolynomial (Fin 2 × Fin 2) K →+* C(G, K)) =
@@ -426,8 +448,9 @@ theorem ker_polynomialRestriction_fin_two {G : Subgroup (SpecialLinearGroup (Fin
   · rw [← hu, hιg hg₁₀]
 
 variable (K) in
-/-- **The coordinate ring of `SL₂` as algebraic functions.** Restriction to an open subgroup `G` of
-`SL₂(ℤ_p)` identifies `K[SL₂] = K[x, y, z, w] / (xw - yz - 1)` with `C^alg(G, K)`. -/
+/-- *The coordinate ring of $`\operatorname{SL}_2` as algebraic functions.* Restriction to an open
+subgroup {lean}`G` of $`\operatorname{SL}_2(\mathbb{Z}_p)` identifies
+$`K[\operatorname{SL}_2] = K[x, y, z, w] / (xw - yz - 1)` with $`C^{\mathrm{alg}}(G, K)`. -/
 noncomputable def algebraicFunctionsEquiv {G : Subgroup (SpecialLinearGroup (Fin 2) ℤ_[p])}
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p]))) :
     (MvPolynomial (Fin 2 × Fin 2) K ⧸
@@ -435,7 +458,7 @@ noncomputable def algebraicFunctionsEquiv {G : Subgroup (SpecialLinearGroup (Fin
   (Ideal.quotientEquivAlgOfEq K (ker_polynomialRestriction_fin_two K hG).symm).trans
     (Ideal.quotientKerEquivRange (polynomialRestriction K G))
 
-/-- `algebraicFunctionsEquiv` sends the class of a polynomial to its restriction. -/
+/-- {name}`algebraicFunctionsEquiv` sends the class of a polynomial to its restriction. -/
 @[simp]
 theorem coe_algebraicFunctionsEquiv_mk {G : Subgroup (SpecialLinearGroup (Fin 2) ℤ_[p])}
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p])))
@@ -456,8 +479,8 @@ section Finrank
 variable {K : Type*} [Field K] [Algebra ℚ_[p] K] [TopologicalSpace K] [IsTopologicalRing K]
   [ContinuousSMul ℚ_[p] K]
 
-/-- A polynomial vanishing on an open subgroup of `SL₂(ℤ_p)` is `(det - 1) * q` with `q = 0` or
-of total degree two less. -/
+/-- A polynomial vanishing on an open subgroup of $`\operatorname{SL}_2(\mathbb{Z}_p)` is
+$`(\det - 1) \cdot q` with $`q = 0` or of total degree two less. -/
 private theorem exists_eq_det_sub_one_mul {G : Subgroup (SpecialLinearGroup (Fin 2) ℤ_[p])}
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p])))
     {x : MvPolynomial (Fin 2 × Fin 2) K} (hx : polynomialRestriction K G x = 0) :
@@ -470,8 +493,9 @@ private theorem exists_eq_det_sub_one_mul {G : Subgroup (SpecialLinearGroup (Fin
   rw [totalDegree_mul_of_isDomain hq (det_mvPolynomialX_sub_one_ne_zero (by simp)),
     totalDegree_det_mvPolynomialX_sub_one (n := Fin 2) (by simp), Fintype.card_fin]
 
-/-- The polynomials of total degree at most `m` vanishing on an open subgroup of `SL₂(ℤ_p)` are
-`(det - 1)` times those of total degree at most `m - 2`, a space of dimension `C(m + 2, 4)`. -/
+/-- The polynomials of total degree at most {lean}`m` vanishing on an open subgroup of
+$`\operatorname{SL}_2(\mathbb{Z}_p)` are $`(\det - 1)` times those of total degree at most $`m - 2`,
+a space of dimension $`C(m + 2, 4)`. -/
 private theorem finrank_restrictTotalDegree_inf_ker
     {G : Subgroup (SpecialLinearGroup (Fin 2) ℤ_[p])}
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p]))) (m : ℕ) :
@@ -514,7 +538,7 @@ private theorem finrank_restrictTotalDegree_inf_ker
       finrank_restrictTotalDegree]
     simp
 
-/-- Rank–nullity for restriction on the polynomials of total degree at most `m`. -/
+/-- Rank–nullity for restriction on the polynomials of total degree at most {lean}`m`. -/
 private theorem finrank_algebraicFunctionsDegreeLE_add
     {G : Subgroup (SpecialLinearGroup (Fin 2) ℤ_[p])}
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p]))) (m : ℕ) :
@@ -535,10 +559,10 @@ private theorem finrank_algebraicFunctionsDegreeLE_add
   convert h using 2 <;> simp
 
 variable (K) in
-/-- **The dimension of the degree filtration.** On an open subgroup `G` of `SL₂(ℤ_p)`, the
-algebraic functions of degree at most `m` form a space of dimension `C(m + 4, 4) - C(m + 2, 4)`:
-the polynomials of degree at most `m` in four variables, modulo `(xw - yz - 1)` times those of
-degree at most `m - 2`. -/
+/-- *The dimension of the degree filtration.* On an open subgroup {lean}`G` of
+$`\operatorname{SL}_2(\mathbb{Z}_p)`, the algebraic functions of degree at most {lean}`m` form a
+space of dimension $`C(m + 4, 4) - C(m + 2, 4)`: the polynomials of degree at most {lean}`m` in four
+variables, modulo $`(xw - yz - 1)` times those of degree at most $`m - 2`. -/
 theorem finrank_algebraicFunctionsDegreeLE {G : Subgroup (SpecialLinearGroup (Fin 2) ℤ_[p])}
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p]))) (m : ℕ) :
     Module.finrank K (algebraicFunctionsDegreeLE K G m) =
@@ -547,9 +571,11 @@ theorem finrank_algebraicFunctionsDegreeLE {G : Subgroup (SpecialLinearGroup (Fi
   omega
 
 variable (K) in
-/-- **The graded pieces of the degree filtration.** On an open subgroup `G` of `SL₂(ℤ_p)`,
-`dim C^alg_{≤m+1} / C^alg_{≤m} = C(m + 4, 3) - C(m + 2, 3) = (m + 2)²`, the dimension of
-`W ⊗ W^*` for the irreducible algebraic representation `W = Sym^{m+1}(K²)` of dimension `m + 2`. -/
+/-- *The graded pieces of the degree filtration.* On an open subgroup {lean}`G` of
+$`\operatorname{SL}_2(\mathbb{Z}_p)`,
+$`\dim C^{\mathrm{alg}}_{\le m+1} / C^{\mathrm{alg}}_{\le m} = C(m + 4, 3) - C(m + 2, 3) = (m + 2)^2`,
+the dimension of $`W \otimes W^*` for the irreducible algebraic representation
+$`W = \operatorname{Sym}^{m+1}(K^2)` of dimension $`m + 2`. -/
 theorem finrank_algebraicFunctionsDegreeLE_quotient
     {G : Subgroup (SpecialLinearGroup (Fin 2) ℤ_[p])}
     (hG : IsOpen (G : Set (SpecialLinearGroup (Fin 2) ℤ_[p]))) (m : ℕ) :

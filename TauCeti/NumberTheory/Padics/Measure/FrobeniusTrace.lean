@@ -11,27 +11,30 @@ public import TauCeti.RingTheory.PowerSeries.Frobenius.Trace
 import Mathlib.Algebra.Polynomial.Taylor
 import TauCeti.NumberTheory.Padics.Measure.Topology.Amice
 import TauCeti.RingTheory.PowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius trace and bounded averaging
 
-On integral `p`-adic power series, the algebra trace for Frobenius substitution is
-`p` times `TauCeti.psiSeries`, the averaging operator transported from measures by the
-Amice transform. In particular the zeroth coordinate in `PowerSeries.frobeniusBasis`
-recovers bounded averaging without inverting `p`. Both operators take values in the base
+On integral $`p`-adic power series, the algebra trace for Frobenius substitution is
+$`p` times {name}`TauCeti.psiSeries`, the averaging operator transported from measures by the
+Amice transform. In particular the zeroth coordinate in {name}`PowerSeries.frobeniusBasis`
+recovers bounded averaging without inverting $`p`. Both operators take values in the base
 power series ring, before applying Frobenius substitution.
 
-The comparison on polynomials uses the powers of `1 + X`, as in the polynomial root
-average `IsPrimitiveRoot.sum_eval₂_mul_one_add_X_sub_one`. Continuity for the coefficient
+The comparison on polynomials uses the powers of $`1 + X`, as in the polynomial root
+average {name}`IsPrimitiveRoot.sum_eval₂_mul_one_add_X_sub_one`. Continuity for the coefficient
 topology then gives the identity on all series. Since the trace is linear over Frobenius
-substitution, so is `TauCeti.psiSeries`: this is the projection formula
-`TauCeti.psiSeries_phi_mul`. After applying Frobenius and extending
-coefficients to the integers of `ℂ_p`, the trace becomes a sum of root translates by
-`IsPrimitiveRoot.sum_rootTranslation`.
+substitution, so is {name}`TauCeti.psiSeries`: this is the projection formula
+{forward}`TauCeti.psiSeries_phi_mul`. After applying Frobenius and extending
+coefficients to the integers of $`\mathbb{C}_p`, the trace becomes a sum of root translates by
+{name}`IsPrimitiveRoot.sum_rootTranslation`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*,
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_,
   §3.5.5, equation (3-9), and the discussion following Lemma 10.8.
 -/
 
@@ -44,7 +47,7 @@ variable {p : ℕ} [Fact p.Prime]
 
 local notation "τ" => @Algebra.trace ℤ_[p]⟦X⟧ ℤ_[p]⟦X⟧ _ _ (frobeniusAlgebra ℤ_[p] p)
 
-/-- On polynomials the integral Frobenius trace is `p` times bounded averaging. -/
+/-- On polynomials the integral Frobenius trace is {lean}`p` times bounded averaging. -/
 theorem Polynomial.trace_frobeniusAlgebra_coe_eq_mul_psiSeries (P : Polynomial ℤ_[p]) :
     τ P = p * psiSeries p P := by
   -- Taylor expansion about -1 writes the polynomial in powers of 1 + X.
@@ -61,8 +64,8 @@ theorem Polynomial.trace_frobeniusAlgebra_coe_eq_mul_psiSeries (P : Polynomial �
 
 namespace PowerSeries
 
-/-- The trace of multiplication in the Frobenius algebra equals `p` times the integral
-measure operator `psiSeries` for every prime `p`. -/
+/-- The trace of multiplication in the Frobenius algebra equals {lean}`p` times the integral
+measure operator {name}`psiSeries` for every prime {lean}`p`. -/
 theorem trace_frobeniusAlgebra_eq_mul_psiSeries (f : ℤ_[p]⟦X⟧) :
     τ f = p * psiSeries p f := by
   have hτ := continuous_trace_frobeniusAlgebra p
@@ -81,8 +84,8 @@ theorem frobeniusBasis_repr_zero_eq_psiSeries (f : ℤ_[p]⟦X⟧) :
 
 end PowerSeries
 
-/-- **Projection formula for `ψ`**: `ψ` is linear over Frobenius substitution,
-`ψ (G((1 + T) ^ p - 1) F) = G ψ F`. -/
+/-- *Projection formula for $`\psi`*: $`\psi` is linear over Frobenius substitution,
+$`\psi (G((1 + T)^p - 1) F) = G \psi F`. -/
 theorem TauCeti.psiSeries_phi_mul (G F : ℤ_[p]⟦X⟧) :
     psiSeries p (G.subst ((1 + X : ℤ_[p]⟦X⟧) ^ p - 1) * F) = G * psiSeries p F := by
   have h := trace_frobeniusAlgebra_frobeniusSubst_mul (R := ℤ_[p]) p G F
@@ -93,8 +96,8 @@ theorem TauCeti.psiSeries_phi_mul (G F : ℤ_[p]⟦X⟧) :
 open TauCeti.IwasawaAveraging
 open PadicComplex (integralCoefficientMap)
 
-/-- After Frobenius substitution and extension to the integers of `ℂ_p`, the trace
-equals the sum of the `p` convergent root translates. -/
+/-- After Frobenius substitution and extension to the integers of $`\mathbb{C}_p`, the trace
+equals the sum of the {lean}`p` convergent root translates. -/
 theorem IsPrimitiveRoot.map_frobeniusSubst_trace_eq_sum_rootTranslation
     {ζ : 𝓞_ℂ_[p]} (hζ : IsPrimitiveRoot ζ p) (f : ℤ_[p]⟦X⟧) :
     PowerSeries.map (integralCoefficientMap p) (frobeniusSubst ℤ_[p] p (τ f)) =

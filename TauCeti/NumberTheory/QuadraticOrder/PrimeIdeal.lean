@@ -12,48 +12,61 @@ public import Mathlib.RingTheory.Ideal.Operations
 public import TauCeti.NumberTheory.QuadraticOrder.CyclicQuotient
 public import TauCeti.NumberTheory.QuadraticOrder.Reduction
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primes above a rational prime in an integral quadratic algebra
 
-Let `ℤ[ω] = QuadraticAlgebra ℤ a b`, so `ω² = a + b ω`: the quadratic orders `ℤ[√d]` and
-`ℤ[(1 + √d)/2]` are of this shape. Here `f = X² - b X - a` denotes the minimal polynomial of `ω`
-and `p` a rational prime. This file describes the ideals of `ℤ[ω]` above `p` by explicit
-generators, following the Dedekind–Kummer recipe:
+Let $`\mathbb{Z}[\omega]` = {forward_lean (ns := QuadraticAlgebra)}`QuadraticAlgebra ℤ a b`, so
+$`\omega^2 = a + b \omega`: the quadratic orders $`\mathbb{Z}[\sqrt{d}]` and
+$`\mathbb{Z}[(1 + \sqrt{d})/2]` are of this shape. Here $`f = X^2 - b X - a` denotes the minimal
+polynomial of $`\omega` and $`p` a rational prime. This file describes the ideals of
+$`\mathbb{Z}[\omega]` above $`p` by explicit generators, following the Dedekind–Kummer recipe:
 
-* if `r` is a root of `f` modulo `p`, then `𝔭_r = (p, ω - r)` is the kernel of the evaluation
-  `ℤ[ω] → ℤ/p` sending `ω ↦ r`. It is a maximal ideal with residue field of size `p`
-  (`isMaximal_span_natCast_omega_sub`, `card_quotient_span_natCast_omega_sub`), and
-  `x ∈ 𝔭_r ↔ p ∣ x.re + x.im r`;
-* the second root is `b - r`, and the product formula
-  `(p, ω - r) (p, ω - (b - r)) = (p)` holds exactly when `p` does not divide both `f'(r) = 2r - b`
-  and `f(r) / p` (`span_natCast_omega_sub_mul_span_natCast_omega_sub_eq_iff`). This is the
-  quadratic case of Dedekind's criterion, stated as an identity of ideals of the order `ℤ[ω]`
-  itself, maximal or not. In the maximal order of a quadratic field it holds at every prime; in
-  `ℤ[√d]` with `d ≡ 1 (mod 4)`, an order of conductor `2`, it fails at `p = 2`
-  (`span_two_omega_sub_one_sq_ne_span_two`);
-* every prime of `ℤ[ω]` containing `p` is `𝔭_r` or `𝔭_(b - r)` (`eq_or_eq_of_natCast_mem`),
-  whether or not the criterion holds; the two coincide exactly when `p ∣ 2r - b`, that is, when
-  `p` divides the discriminant `b² + 4a` of `f`
-  (`span_natCast_omega_sub_eq_span_natCast_omega_sub_iff`);
-* if `f` has no root modulo `p`, then `(p)` itself is maximal, so `p` is inert
-  (`isMaximal_span_natCast_iff`), and conversely; in `ℤ[√r]` this says that `r` is not a square
-  modulo `p` (`isMaximal_span_natCast_iff_not_isSquare`);
-* together, the primes of `ℤ[ω]` above `p` are exactly `(p)` when `f` has no root modulo `p`, and
-  the ideals `𝔭_r` otherwise (`isPrime_and_natCast_mem_iff`).
+* if $`r` is a root of $`f` modulo $`p`, then $`\mathfrak{p}_r = (p, \omega - r)` is the kernel of
+  the evaluation $`\mathbb{Z}[\omega] \to \mathbb{Z}/p` sending $`\omega \mapsto r`. It is a maximal
+  ideal with residue field of size $`p`
+  ({forward (full := QuadraticAlgebra.isMaximal_span_natCast_omega_sub)}`isMaximal_span_natCast_omega_sub`,
+  {name (full := QuadraticAlgebra.card_quotient_span_natCast_omega_sub)}`card_quotient_span_natCast_omega_sub`),
+  and $`x \in \mathfrak{p}_r \iff p \mid \operatorname{re}(x) + \operatorname{im}(x) r`;
+* the second root is $`b - r`, and the product formula
+  $`(p, \omega - r) (p, \omega - (b - r)) = (p)` holds exactly when $`p` does not divide both
+  $`f'(r) = 2r - b` and $`f(r) / p`
+  ({forward (full := QuadraticAlgebra.span_natCast_omega_sub_mul_span_natCast_omega_sub_eq_iff)}`span_natCast_omega_sub_mul_span_natCast_omega_sub_eq_iff`).
+  This is the quadratic case of Dedekind's criterion, stated as an identity of ideals of the order
+  $`\mathbb{Z}[\omega]` itself, maximal or not. In the maximal order of a quadratic field it holds
+  at every prime; in $`\mathbb{Z}[\sqrt{d}]` with $`d \equiv 1 (\operatorname{mod}(4))`, an order of
+  conductor $`2`, it fails at $`p = 2`
+  ({forward (full := QuadraticAlgebra.span_two_omega_sub_one_sq_ne_span_two)}`span_two_omega_sub_one_sq_ne_span_two`);
+* every prime of $`\mathbb{Z}[\omega]` containing $`p` is $`\mathfrak{p}_r` or
+  $`\mathfrak{p}_{b - r}`
+  ({forward (full := QuadraticAlgebra.eq_or_eq_of_natCast_mem)}`eq_or_eq_of_natCast_mem`), whether
+  or not the criterion holds; the two coincide exactly when $`p \mid 2r - b`, that is, when $`p`
+  divides the discriminant $`b^2 + 4a` of $`f`
+  ({forward (full := QuadraticAlgebra.span_natCast_omega_sub_eq_span_natCast_omega_sub_iff)}`span_natCast_omega_sub_eq_span_natCast_omega_sub_iff`);
+* if $`f` has no root modulo $`p`, then $`(p)` itself is maximal, so $`p` is inert
+  ({forward (full := QuadraticAlgebra.isMaximal_span_natCast_iff)}`isMaximal_span_natCast_iff`), and
+  conversely; in $`\mathbb{Z}[\sqrt{r}]` this says that $`r` is not a square modulo $`p`
+  ({forward (full := QuadraticAlgebra.isMaximal_span_natCast_iff_not_isSquare)}`isMaximal_span_natCast_iff_not_isSquare`);
+* together, the primes of $`\mathbb{Z}[\omega]` above $`p` are exactly $`(p)` when $`f` has no root
+  modulo $`p`, and the ideals $`\mathfrak{p}_r` otherwise
+  ({forward (full := QuadraticAlgebra.isPrime_and_natCast_mem_iff)}`isPrime_and_natCast_mem_iff`).
 
 For a monogenic order inside a number field, Mathlib's Kummer–Dedekind theorem
-(`KummerDedekind.normalizedFactorsMapEquivNormalizedFactorsMinPolyMk`) describes the primes of
-the ring of integers above a prime not dividing the conductor, and
-`TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_index_iff` decides when that hypothesis
-holds. The statements here need neither a Dedekind domain nor an ambient field. The facts about
-`(p, ω - r)` that hold for every modulus, such as its membership criterion and its residue ring
-`ℤ/p`, are in `TauCeti.NumberTheory.QuadraticOrder.CyclicQuotient`.
+({name (scope := "Mathlib.NumberTheory.KummerDedekind")}`KummerDedekind.normalizedFactorsMapEquivNormalizedFactorsMinPolyMk`)
+describes the primes of the ring of integers above a prime not dividing the conductor, and
+{name (scope := "TauCeti.NumberTheory.NumberField.Index.DedekindCriterion")}`TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_index_iff`
+decides when that hypothesis holds. The statements here need neither a Dedekind domain nor an
+ambient field. The facts about $`(p, \omega - r)` that hold for every modulus, such as its
+membership criterion and its residue ring $`\mathbb{Z}/p`, are in
+{module}`TauCeti.NumberTheory.QuadraticOrder.CyclicQuotient`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §5.B and §7.D.
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, Proposition 8.3.
+* D. A. Cox, _Primes of the Form x² + ny²_, §5.B and §7.D.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, Proposition 8.3.
 -/
 
 public section
@@ -62,8 +75,8 @@ namespace QuadraticAlgebra
 
 variable {a b : ℤ} {p : ℕ} {r : ℤ}
 
-/-- The second root: `(ω - r) (ω - (b - r)) = -(r² - b r - a)` in `ℤ[ω]`, written as `-p m` when
-`r² - b r - a = p m`. -/
+/-- The second root: $`(\omega - r) (\omega - (b - r)) = -(r^2 - b r - a)` in $`\mathbb{Z}[\omega]`,
+written as {lean}`-((p : ℤ) * m)` when $`r^2 - b r - a = p m`. -/
 private theorem omega_sub_mul_omega_sub {m : ℤ} (hm : r ^ 2 - b * r - a = p * m) :
     (ω - (r : QuadraticAlgebra ℤ a b)) * (ω - ((b - r : ℤ) : QuadraticAlgebra ℤ a b)) =
       -((p : QuadraticAlgebra ℤ a b) * (m : QuadraticAlgebra ℤ a b)) := by
@@ -72,7 +85,8 @@ private theorem omega_sub_mul_omega_sub {m : ℤ} (hm : r ^ 2 - b * r - a = p * 
   rw [← h]
   ext <;> simp [sq] <;> ring
 
-/-- `(p : ℤ[ω])` is cancellable: `p z = p` forces `z = 1`. -/
+/-- $`(p : \mathbb{Z}[\omega])` is cancellable: {lean}`(p : QuadraticAlgebra ℤ a b) * z = p` forces
+$`z = 1`. -/
 private theorem eq_one_of_natCast_mul_eq (hp : p ≠ 0) {z : QuadraticAlgebra ℤ a b}
     (h : (p : QuadraticAlgebra ℤ a b) * z = p) : z = 1 := by
   have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast hp
@@ -85,16 +99,17 @@ private theorem eq_one_of_natCast_mul_eq (hp : p ≠ 0) {z : QuadraticAlgebra �
 
 variable [Fact p.Prime]
 
-/-- **The prime `(p, ω - r)`.** For a root `r` of `X² - b X - a` modulo `p`, the ideal
-`(p, ω - r)` of `ℤ[ω]` is maximal. -/
+/-- *The prime $`(p, \omega - r)`.* For a root {lean}`r` of $`X^2 - b X - a` modulo {lean}`p`, the
+ideal $`(p, \omega - r)` of $`\mathbb{Z}[\omega]` is maximal. -/
 theorem isMaximal_span_natCast_omega_sub (hr : (p : ℤ) ∣ r ^ 2 - b * r - a) :
     (Ideal.span {(p : QuadraticAlgebra ℤ a b), ω - (r : QuadraticAlgebra ℤ a b)}).IsMaximal := by
   rw [← ker_lift_eq_span (intCast_mul_self_eq_iff_dvd.mpr hr) rfl]
   exact RingHom.ker_isMaximal_of_surjective _ (ZMod.ringHom_surjective _)
 
 omit [Fact p.Prime] in
-/-- The product of the two ideals `(p, ω - r)` and `(p, ω - (b - r))` is contained in `(p)`: the
-only product of generators not visibly a multiple of `p` is `(ω - r)(ω - (b - r)) = -p m`. -/
+/-- The product of the two ideals $`(p, \omega - r)` and $`(p, \omega - (b - r))` is contained in
+$`(p)`: the only product of generators not visibly a multiple of {lean}`p` is
+$`(\omega - r)(\omega - (b - r)) = -p m`. -/
 private theorem span_mul_span_le_span_natCast {m : ℤ} (hm : r ^ 2 - b * r - a = p * m) :
     Ideal.span {(p : QuadraticAlgebra ℤ a b), ω - (r : QuadraticAlgebra ℤ a b)} *
         Ideal.span {(p : QuadraticAlgebra ℤ a b), ω - ((b - r : ℤ) : QuadraticAlgebra ℤ a b)} ≤
@@ -106,9 +121,9 @@ private theorem span_mul_span_le_span_natCast {m : ℤ} (hm : r ^ 2 - b * r - a 
   rw [omega_sub_mul_omega_sub hm]
   exact neg_mem (Ideal.mul_mem_right _ _ hP)
 
-/-- If `p ∣ 2r - b` and `p ∣ m`, then `(p, ω - r) = (p, ω - (b - r))` and
-`(p, ω - r)² ≤ p (p, ω - r)`, which cannot contain `p`; so the product of the two primes is not
-`(p)`. -/
+/-- If $`p \mid 2r - b` and $`p \mid m`, then $`(p, \omega - r) = (p, \omega - (b - r))` and
+$`(p, \omega - r)^2 \le p (p, \omega - r)`, which cannot contain {lean}`p`; so the product of the
+two primes is not $`(p)`. -/
 private theorem span_mul_span_ne_span_natCast {m t : ℤ}
     (hm : r ^ 2 - b * r - a = p * m) (ht : 2 * r - b = p * t) (hmp : (p : ℤ) ∣ m) :
     Ideal.span {(p : QuadraticAlgebra ℤ a b), ω - (r : QuadraticAlgebra ℤ a b)} *
@@ -150,9 +165,9 @@ private theorem span_mul_span_ne_span_natCast {m t : ℤ}
     ((Ideal.eq_top_iff_one _).mpr
       (eq_one_of_natCast_mul_eq (Fact.out : p.Prime).ne_zero hPz ▸ hz))
 
-/-- If `2r - b` or `m` is coprime to `p`, a Bézout relation writes `p` as a combination of
-products of the generators of `(p, ω - r)` and `(p, ω - (b - r))`, so `p` lies in their
-product. -/
+/-- If $`2r - b` or {lean}`m` is coprime to {lean}`p`, a Bézout relation writes {lean}`p` as a
+combination of products of the generators of $`(p, \omega - r)` and $`(p, \omega - (b - r))`, so
+{lean}`p` lies in their product. -/
 private theorem natCast_mem_span_mul_span {m : ℤ}
     (hm : r ^ 2 - b * r - a = p * m) (h : ¬ ((p : ℤ) ∣ 2 * r - b ∧ (p : ℤ) ∣ m)) :
     (p : QuadraticAlgebra ℤ a b) ∈
@@ -195,10 +210,11 @@ private theorem natCast_mem_span_mul_span {m : ℤ}
     exact sub_mem (Ideal.mul_mem_left _ _ (Ideal.mul_mem_mul hP𝔭 hP𝔮))
       (Ideal.mul_mem_left _ _ (Ideal.mul_mem_mul hω𝔭 hω𝔮))
 
-/-- **Dedekind's criterion for a quadratic order.** Let `r` be a root of `X² - b X - a` modulo
-`p`, so that `b - r` is the second root. Then `p` factors as `(p) = (p, ω - r) (p, ω - (b - r))`
-in `ℤ[ω]` if and only if `p` does not divide both the derivative `2r - b` and the quotient
-`(r² - b r - a)/p`, that is, unless `p ∣ 2r - b` and `p² ∣ r² - b r - a`. -/
+/-- *Dedekind's criterion for a quadratic order.* Let {lean}`r` be a root of $`X^2 - b X - a` modulo
+{lean}`p`, so that $`b - r` is the second root. Then {lean}`p` factors as
+$`(p) = (p, \omega - r) (p, \omega - (b - r))` in $`\mathbb{Z}[\omega]` if and only if {lean}`p`
+does not divide both the derivative $`2r - b` and the quotient $`(r^2 - b r - a)/p`, that is, unless
+$`p \mid 2r - b` and $`p^2 \mid r^2 - b r - a`. -/
 theorem span_natCast_omega_sub_mul_span_natCast_omega_sub_eq_iff
     (hr : (p : ℤ) ∣ r ^ 2 - b * r - a) :
     Ideal.span {(p : QuadraticAlgebra ℤ a b), ω - (r : QuadraticAlgebra ℤ a b)} *
@@ -216,9 +232,9 @@ theorem span_natCast_omega_sub_mul_span_natCast_omega_sub_eq_iff
   · exact fun h => le_antisymm (span_mul_span_le_span_natCast hm)
       ((Ideal.span_singleton_le_iff_mem _).mpr (natCast_mem_span_mul_span hm h))
 
-/-- **The ramified case of Dedekind's criterion.** If `r` is a double root of `X² - b X - a`
-modulo `p` (that is, `p ∣ 2r - b`), then `(p) = (p, ω - r)²` exactly when
-`p² ∤ r² - b r - a`. -/
+/-- *The ramified case of Dedekind's criterion.* If {lean}`r` is a double root of $`X^2 - b X - a`
+modulo {lean}`p` (that is, $`p \mid 2r - b`), then $`(p) = (p, \omega - r)^2` exactly when
+$`p^2 \nmid r^2 - b r - a`. -/
 theorem span_natCast_omega_sub_sq_eq_iff (hr : (p : ℤ) ∣ r ^ 2 - b * r - a)
     (hs : (p : ℤ) ∣ 2 * r - b) :
     Ideal.span {(p : QuadraticAlgebra ℤ a b), ω - (r : QuadraticAlgebra ℤ a b)} ^ 2 =
@@ -232,9 +248,10 @@ theorem span_natCast_omega_sub_sq_eq_iff (hr : (p : ℤ) ∣ r ^ 2 - b * r - a)
   rw [sq, h]
   simp [hs]
 
-/-- **Dedekind's criterion fails at the conductor.** For `d ≡ 1 (mod 4)`, the order `ℤ[√d]` has
-conductor `2` in `ℤ[(1 + √d)/2]`, and Dedekind's criterion fails at `2`: the maximal ideal
-`(2, √d - 1)` above `2` satisfies `(2, √d - 1)² ≠ (2)`. -/
+/-- *Dedekind's criterion fails at the conductor.* For $`d \equiv 1 (\operatorname{mod}(4))`, the
+order $`\mathbb{Z}[\sqrt{d}]` has conductor $`2` in $`\mathbb{Z}[(1 + \sqrt{d})/2]`, and Dedekind's
+criterion fails at $`2`: the maximal ideal $`(2, \sqrt{d} - 1)` above $`2` satisfies
+$`(2, \sqrt{d} - 1)^2 \ne (2)`. -/
 theorem span_two_omega_sub_one_sq_ne_span_two {d : ℤ} (hd4 : d % 4 = 1) :
     Ideal.span {(2 : QuadraticAlgebra ℤ d 0), ω - 1} ^ 2 ≠ Ideal.span {2} := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -245,9 +262,10 @@ theorem span_two_omega_sub_one_sq_ne_span_two {d : ℤ} (hd4 : d % 4 = 1) :
   norm_num
   omega
 
-/-- **The primes above a split or ramified `p`.** If `r` is a root of `X² - b X - a` modulo `p`,
-every prime ideal of `ℤ[ω]` containing `p` is `(p, ω - r)` or `(p, ω - (b - r))`. This needs no
-Dedekind criterion, so it also holds at primes dividing the conductor of a nonmaximal order. -/
+/-- *The primes above a split or ramified {lean}`p`.* If {lean}`r` is a root of $`X^2 - b X - a`
+modulo {lean}`p`, every prime ideal of $`\mathbb{Z}[\omega]` containing {lean}`p` is
+$`(p, \omega - r)` or $`(p, \omega - (b - r))`. This needs no Dedekind criterion, so it also holds
+at primes dividing the conductor of a nonmaximal order. -/
 theorem eq_or_eq_of_natCast_mem (hr : (p : ℤ) ∣ r ^ 2 - b * r - a)
     {P : Ideal (QuadraticAlgebra ℤ a b)} [P.IsPrime] (hP : (p : QuadraticAlgebra ℤ a b) ∈ P) :
     P = Ideal.span {(p : QuadraticAlgebra ℤ a b), ω - (r : QuadraticAlgebra ℤ a b)} ∨
@@ -272,8 +290,8 @@ theorem eq_or_eq_of_natCast_mem (hr : (p : ℤ) ∣ r ^ 2 - b * r - a)
   · exact Or.inr ((isMaximal_span_natCast_omega_sub hr').eq_of_le Ideal.IsPrime.ne_top'
       (hle _ h)).symm
 
-/-- **The inert case.** The ideal `(p)` of `ℤ[ω]` is maximal, that is, `p` is inert, exactly when
-`X² - b X - a` has no root modulo `p`. -/
+/-- *The inert case.* The ideal $`(p)` of $`\mathbb{Z}[\omega]` is maximal, that is, {lean}`p` is
+inert, exactly when $`X^2 - b X - a` has no root modulo {lean}`p`. -/
 theorem isMaximal_span_natCast_iff :
     (Ideal.span {(p : QuadraticAlgebra ℤ a b)}).IsMaximal ↔
       ∀ r : ℤ, ¬ (p : ℤ) ∣ r ^ 2 - b * r - a := by
@@ -300,8 +318,9 @@ theorem isMaximal_span_natCast_iff :
     rw [← ker_mapRingHom_intCastRingHom]
     exact RingHom.ker_isMaximal_of_surjective _ (mapRingHom_intCastRingHom_surjective a b p)
 
-/-- **The inert case in `ℤ[√r]`.** The ideal `(p)` of `ℤ[√r] = QuadraticAlgebra ℤ r 0` is maximal
-exactly when `r` is not a square modulo `p`. This is `isMaximal_span_natCast_iff` at `X² - r`. -/
+/-- *The inert case in $`\mathbb{Z}[\sqrt{r}]`.* The ideal $`(p)` of $`\mathbb{Z}[\sqrt{r}]` =
+{lean}`QuadraticAlgebra ℤ r 0` is maximal exactly when {lean}`r` is not a square modulo {lean}`p`.
+This is {name}`isMaximal_span_natCast_iff` at $`X^2 - r`. -/
 theorem isMaximal_span_natCast_iff_not_isSquare :
     (Ideal.span {(p : QuadraticAlgebra ℤ r 0)}).IsMaximal ↔ ¬IsSquare (r : ZMod p) := by
   rw [isMaximal_span_natCast_iff, not_iff_not.symm, not_forall]
@@ -317,9 +336,9 @@ theorem isMaximal_span_natCast_iff_not_isSquare :
     push_cast
     rw [ht, sq, sub_self]
 
-/-- **When the two primes above `p` coincide.** For a root `r` of `X² - b X - a` modulo `p`, the
-ideals `(p, ω - r)` and `(p, ω - (b - r))` coincide exactly when `p` divides the discriminant
-`b² + 4a` of `X² - b X - a`. -/
+/-- *When the two primes above {lean}`p` coincide.* For a root {lean}`r` of $`X^2 - b X - a` modulo
+{lean}`p`, the ideals $`(p, \omega - r)` and $`(p, \omega - (b - r))` coincide exactly when
+{lean}`p` divides the discriminant $`b^2 + 4a` of $`X^2 - b X - a`. -/
 theorem span_natCast_omega_sub_eq_span_natCast_omega_sub_iff
     (hr : (p : ℤ) ∣ r ^ 2 - b * r - a) :
     Ideal.span {(p : QuadraticAlgebra ℤ a b), ω - (r : QuadraticAlgebra ℤ a b)} =
@@ -336,10 +355,11 @@ theorem span_natCast_omega_sub_eq_span_natCast_omega_sub_iff
   · intro h
     exact hp.dvd_of_dvd_pow (n := 2) (by simpa using dvd_add h4 h)
 
-/-- **The primes above `p`.** A prime ideal `P` of `ℤ[ω]` contains the rational prime `p` exactly
-when either `X² - b X - a` has no root modulo `p` and `P = (p)`, or `P = (p, ω - r)` for a root
-`r` of `X² - b X - a` modulo `p`. This lists every prime of `ℤ[ω]` above `p`, including at primes
-dividing the conductor of a nonmaximal order. -/
+/-- *The primes above {lean}`p`.* A prime ideal {lean}`P` of $`\mathbb{Z}[\omega]` contains the
+rational prime {lean}`p` exactly when either $`X^2 - b X - a` has no root modulo {lean}`p` and
+$`P = (p)`, or $`P = (p, \omega - r)` for a root $`r` of $`X^2 - b X - a` modulo {lean}`p`. This
+lists every prime of $`\mathbb{Z}[\omega]` above {lean}`p`, including at primes dividing the
+conductor of a nonmaximal order. -/
 theorem isPrime_and_natCast_mem_iff {P : Ideal (QuadraticAlgebra ℤ a b)} :
     P.IsPrime ∧ (p : QuadraticAlgebra ℤ a b) ∈ P ↔
       (P = Ideal.span {(p : QuadraticAlgebra ℤ a b)} ∧

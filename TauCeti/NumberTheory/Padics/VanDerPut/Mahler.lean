@@ -8,31 +8,33 @@ module
 public import TauCeti.NumberTheory.Padics.VanDerPut.Basic
 public import TauCeti.NumberTheory.Padics.MahlerBasis.Basic
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Matrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing between Mahler and van der Put coordinates
 
-`PadicInt.mahlerToVanDerPut` changes coordinates on the native null-sequence space. It is an
-isometry, linear over any additional continuous scalar action on the coefficient module.
-Its inverse changes van der Put coordinates to Mahler coordinates.
+{forward}`PadicInt.mahlerToVanDerPut` changes coordinates on the native null-sequence space. It is
+an isometry, linear over any additional continuous scalar action on the coefficient module. Its
+inverse changes van der Put coordinates to Mahler coordinates.
 
-The images of coordinate vectors are computed explicitly in both directions. In the
-output-first matrix convention, columns are null by
-`ContinuousLinearMap.tendsto_matrixCoeff_cofinite`. For the `ℤ_[p]`-valued matrices, every entry
-has norm at most one by `PadicInt.norm_le_one`. The matrix action is an unconditionally
-convergent sum, also for module coefficients.
-Neither change of coordinates is asserted to preserve finite support: a polynomial can have
-infinitely many nonzero van der Put coefficients, and a locally constant function can have
-infinitely many nonzero Mahler coefficients.
+The images of coordinate vectors are computed explicitly in both directions. In the output-first
+matrix convention, columns are null by {name}`ContinuousLinearMap.tendsto_matrixCoeff_cofinite`. For
+the $`\mathbb{Z}_p`-valued matrices, every entry has norm at most one by
+{name}`PadicInt.norm_le_one`. The matrix action is an unconditionally convergent sum, also for
+module coefficients. Neither change of coordinates is asserted to preserve finite support: a
+polynomial can have infinitely many nonzero van der Put coefficients, and a locally constant
+function can have infinitely many nonzero Mahler coefficients.
 
-The construction uses `PadicInt.mahlerLinearIsometryEquiv` and `PadicInt.vanDerPutEquiv`.
-The inverse-column formula is Mathlib's `fwdDiff_iter_eq_sum_shift` applied to a clopen-ball
-indicator.
+The construction uses {name}`PadicInt.mahlerLinearIsometryEquiv` and
+{name}`PadicInt.vanDerPutEquiv`. The inverse-column formula is Mathlib's
+{name}`fwdDiff_iter_eq_sum_shift` applied to a clopen-ball indicator.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, §I.3.
-* W. H. Schikhof, *Ultrametric Calculus*, §62.
+* P. Colmez, _Fonctions d'une variable p-adique_, §I.3.
+* W. H. Schikhof, _Ultrametric Calculus_, §62.
 -/
 
 public section
@@ -69,9 +71,9 @@ theorem mahlerToVanDerPut_symm_apply (a : C₀(ℕ, E)) :
       mahlerEquiv E ((vanDerPutEquiv (p := p) S E).symm a) := by
   simp [mahlerToVanDerPut]
 
-/-- The forward column at `j`: row `0` is `a` if `j = 0`, and `0` otherwise. For `i ≠ 0`,
-it is the difference of binomial coefficients at `i` and at `i` with its leading base-`p`
-digit deleted, acting on `a`. -/
+/-- The forward column at {lean}`j`: row $`0` is {lean}`a` if $`j = 0`, and $`0` otherwise. For
+$`i \ne 0`, it is the difference of binomial coefficients at {lean}`i` and at {lean}`i` with its
+leading base-{lean}`p` digit deleted, acting on {lean}`a`. -/
 theorem mahlerToVanDerPut_single_apply (j : ℕ) (a : E) (i : ℕ) :
     mahlerToVanDerPut p S E (single j a) i =
       if i = 0 then (if j = 0 then a else 0)
@@ -82,8 +84,8 @@ theorem mahlerToVanDerPut_single_apply (j : ℕ) (a : E) (i : ℕ) :
   · simp [vanDerPutCoeff_of_ne_zero _ hi, hi, mahlerTerm_apply, mahler_natCast_eq,
       Nat.cast_smul_eq_nsmul]
 
-/-- The inverse column at `j`: finite differences of the indicator of the `j`-th van der Put
-ball. -/
+/-- The inverse column at {lean}`j`: finite differences of the indicator of the {lean}`j`-th van der
+Put ball. -/
 theorem mahlerToVanDerPut_symm_single_apply (j : ℕ) (a : E) (i : ℕ) :
     (mahlerToVanDerPut p S E).symm (single j a) i =
       ∑ k ∈ Finset.range (i + 1), ((-1 : ℤ) ^ (i - k) * i.choose k) •

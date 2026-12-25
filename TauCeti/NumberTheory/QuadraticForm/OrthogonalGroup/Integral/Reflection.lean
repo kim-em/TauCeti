@@ -7,41 +7,45 @@ module
 
 public import TauCeti.NumberTheory.QuadraticForm.OrthogonalGroup.Integral.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflections in integral orthogonal subgroups
 
-Let `b` be a basis of a quadratic space `(V, Q)` over `ℚ_[p]`, and let `Λ` be the `ℤ_[p]`-span of
-`b`. The reflection in a vector `v` with `Q v ≠ 0` is `x ↦ x - (polar Q v x / Q v) • v`. If `v`
-lies in `Λ` and `‖polar Q v (b i)‖ ≤ ‖Q v‖` for every basis vector, then the coefficient
-`polar Q v x / Q v` is a `p`-adic integer for every `x ∈ Λ`, so the reflection preserves `Λ` and
-lies in the integral orthogonal subgroup of `b`
-(`TauCeti.QuadraticMap.reflectionOrthogonal_mem_integralOrthogonalSubgroup_of_norm_polar_le`).
+Let $`b` be a basis of a quadratic space $`(V, Q)` over $`\mathbb{Q}_p`, and let $`\Lambda` be the
+$`\mathbb{Z}_p`-span of $`b`. The reflection in a vector $`v` with $`Q v \ne 0` is
+$`x \mapsto x - (\operatorname{polar}(Q, v, x) / Q(v)) \cdot v`. If $`v` lies in $`\Lambda` and
+$`\|\operatorname{polar}(Q, v, b(i))\| \le \|Q(v)\|` for every basis vector, then the coefficient
+$`\operatorname{polar}(Q, v, x) / Q(v)` is a $`p`-adic integer for every $`x \in \Lambda`, so the
+reflection preserves $`\Lambda` and lies in the integral orthogonal subgroup of $`b`
+({forward}`TauCeti.QuadraticMap.reflectionOrthogonal_mem_integralOrthogonalSubgroup_of_norm_polar_le`).
 
-Such a vector exists for every nonzero form, at every prime, `p = 2` included. Among the
-finitely many vectors `b i` and `b i + b j`, take one, `v`, whose norm has the largest absolute
-value `‖Q v‖`.
-The identity `polar Q x y = Q (x + y) - Q x - Q y` and the ultrametric inequality bound every
-`polar Q (b i) (b j)`, hence every `polar Q v (b k)`, by `‖Q v‖`; and `Q v ≠ 0`, since otherwise
-the polar form, and with it `Q`, would vanish. In the language of lattices, `Q v` generates the
-norm ideal of `Λ`, which contains twice its scale ideal. Since a reflection has determinant `-1`,
-the integral orthogonal subgroup of a nonzero form always contains an improper isometry. This
-needs no hypothesis that some integral vector has unit norm, which fails for instance for `⟨4⟩`
-over `ℤ_[2]`, where the reflection in the basis vector is `-1`.
+Such a vector exists for every nonzero form, at every prime, $`p = 2` included. Among the finitely
+many vectors $`b(i)` and $`b(i) + b(j)`, take one, $`v`, whose norm has the largest absolute value
+$`\|Q v\|`. The identity $`\operatorname{polar}(Q, x, y) = Q(x + y) - Q(x) - Q(y)` and the
+ultrametric inequality bound every $`\operatorname{polar}(Q, b(i), b(j))`, hence every
+$`\operatorname{polar}(Q, v, b(k))`, by $`\|Q v\|`; and $`Q v \ne 0`, since otherwise the polar
+form, and with it $`Q`, would vanish. In the language of lattices, $`Q(v)` generates the norm ideal
+of $`\Lambda`, which contains twice its scale ideal. Since a reflection has determinant $`-1`, the
+integral orthogonal subgroup of a nonzero form always contains an improper isometry. This needs no
+hypothesis that some integral vector has unit norm, which fails for instance for $`\langle4\rangle`
+over {lean}`ℤ_[2]`, where the reflection in the basis vector is $`-1`.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.reflectionOrthogonal_mem_integralOrthogonalSubgroup_of_norm_polar_le`:
-  the reflection in an integral vector `v` with `‖polar Q v (b i)‖ ≤ ‖Q v‖` for all `i` is an
-  integral isometry.
-* `TauCeti.QuadraticMap.exists_reflectionOrthogonal_mem_integralOrthogonalSubgroup`: for a nonzero
-  form the integral orthogonal subgroup contains the reflection in some integral vector.
-* `TauCeti.QuadraticMap.exists_mem_integralOrthogonalSubgroup_orthogonalDet_eq_neg_one`: for a
-  nonzero form the integral orthogonal subgroup contains an isometry of determinant `-1`.
+* {forward}`TauCeti.QuadraticMap.reflectionOrthogonal_mem_integralOrthogonalSubgroup_of_norm_polar_le`:
+  the reflection in an integral vector $`v` with
+  $`\|\operatorname{polar}(Q, v, b(i))\| \le \|Q(v)\|` for all $`i` is an integral isometry.
+* {forward}`TauCeti.QuadraticMap.exists_reflectionOrthogonal_mem_integralOrthogonalSubgroup`: for a
+  nonzero form the integral orthogonal subgroup contains the reflection in some integral vector.
+* {forward}`TauCeti.QuadraticMap.exists_mem_integralOrthogonalSubgroup_orthogonalDet_eq_neg_one`:
+  for a nonzero form the integral orthogonal subgroup contains an isometry of determinant $`-1`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §82E for the scale and norm ideals
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §82E for the scale and norm ideals
   and §102A for the stabilizers of a lattice.
 -/
 
@@ -55,9 +59,9 @@ open _root_.QuadraticMap Module
 variable {p : ℕ} [Fact p.Prime] {V ι : Type*} [AddCommGroup V] [Module ℚ_[p] V]
   {Q : QuadraticForm ℚ_[p] V} {b : Basis ι ℚ_[p] V}
 
-/-- For a nonzero form, some vector `v` of the `ℤ_[p]`-span of `b` has `Q v ≠ 0` and
-`‖polar Q v (b i)‖ ≤ ‖Q v‖` for every `i`: among the vectors `b i` and `b i + b j`, take one whose
-norm has the largest absolute value. -/
+/-- For a nonzero form, some vector $`v` of the $`\mathbb{Z}_p`-span of {lean}`b` has $`Q v \ne 0`
+and $`\|\operatorname{polar}(Q, v, b(i))\| \le \|Q(v)\|` for every $`i`: among the vectors $`b(i)`
+and $`b(i) + b(j)`, take one whose norm has the largest absolute value. -/
 private theorem exists_mem_span_ne_zero_norm_polar_le [Finite ι] (hQ : Q ≠ 0) :
     ∃ v ∈ Submodule.span (PadicInt.subring p) (Set.range b), Q v ≠ 0 ∧
       ∀ i, ‖polar Q v (b i)‖ ≤ ‖Q v‖ := by
@@ -100,8 +104,9 @@ private theorem exists_mem_span_ne_zero_norm_polar_le [Finite ι] (hQ : Q ≠ 0)
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- **Integral reflections.** The reflection in a vector `v` of the `ℤ_[p]`-span of `b` lies in
-the integral orthogonal subgroup of `b` as soon as `‖polar Q v (b i)‖ ≤ ‖Q v‖` for every `i`. -/
+/-- *Integral reflections.* The reflection in a vector {lean}`v` of the $`\mathbb{Z}_p`-span of
+{lean}`b` lies in the integral orthogonal subgroup of {lean}`b` as soon as
+$`\|\operatorname{polar}(Q, v, b(i))\| \le \|Q(v)\|` for every $`i`. -/
 theorem reflectionOrthogonal_mem_integralOrthogonalSubgroup_of_norm_polar_le {v : V}
     [Invertible (Q v)] (hv : v ∈ Submodule.span (PadicInt.subring p) (Set.range b))
     (hpolar : ∀ i, ‖polar Q v (b i)‖ ≤ ‖Q v‖) :
@@ -120,9 +125,9 @@ theorem reflectionOrthogonal_mem_integralOrthogonalSubgroup_of_norm_polar_le {v 
     coe_reflectionOrthogonal]
   exact ⟨hmem, hmem⟩
 
-/-- **A reflection in an integral vector.** For a nonzero quadratic form over `ℚ_[p]`, at every
-prime `p`, the integral orthogonal subgroup of a basis `b` contains the reflection in some vector
-of the `ℤ_[p]`-span of `b`. -/
+/-- *A reflection in an integral vector.* For a nonzero quadratic form over $`\mathbb{Q}_p`, at
+every prime {lean}`p`, the integral orthogonal subgroup of a basis {lean}`b` contains the reflection
+in some vector of the $`\mathbb{Z}_p`-span of {lean}`b`. -/
 theorem exists_reflectionOrthogonal_mem_integralOrthogonalSubgroup (hQ : Q ≠ 0) :
     ∃ (v : V) (_ : Invertible (Q v)), v ∈ Submodule.span (PadicInt.subring p) (Set.range b) ∧
       reflectionOrthogonal Q v ∈ integralOrthogonalSubgroup Q b := by
@@ -131,8 +136,9 @@ theorem exists_reflectionOrthogonal_mem_integralOrthogonalSubgroup (hQ : Q ≠ 0
   exact ⟨v, inferInstance, hv,
     reflectionOrthogonal_mem_integralOrthogonalSubgroup_of_norm_polar_le hv hpolar⟩
 
-/-- **An improper integral isometry.** For a nonzero quadratic form over `ℚ_[p]`, at every prime
-`p`, the integral orthogonal subgroup of a basis contains an isometry of determinant `-1`. -/
+/-- *An improper integral isometry.* For a nonzero quadratic form over $`\mathbb{Q}_p`, at every
+prime {lean}`p`, the integral orthogonal subgroup of a basis contains an isometry of determinant
+$`-1`. -/
 theorem exists_mem_integralOrthogonalSubgroup_orthogonalDet_eq_neg_one (hQ : Q ≠ 0) :
     ∃ g ∈ integralOrthogonalSubgroup Q b, orthogonalDet Q g = -1 := by
   obtain ⟨v, _, -, hmem⟩ := exists_reflectionOrthogonal_mem_integralOrthogonalSubgroup (b := b) hQ
