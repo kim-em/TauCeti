@@ -11,41 +11,49 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Complexification
 import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.CliffordGroup
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real powers of positive Spin elements
 
-Let `Q` be a nondegenerate quadratic form on a finite-dimensional space over `𝕜 = ℝ` or `ℂ`, and
-fix a basis `B` of its Clifford algebra. For a Clifford element `a` whose left multiplication
-matrix `M` is positive semidefinite, the real power `Algebra.leftMulMatrixRpow B a t` is the
-Clifford element with matrix `M ^ t`. If `a` lies in the Spin group, then so does every real
-power `a ^ t`.
+Let $`Q` be a nondegenerate quadratic form on a finite-dimensional space over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, and fix a basis $`B` of its Clifford algebra. For a
+Clifford element $`a` whose left multiplication matrix $`M` is positive semidefinite, the real power
+{name}`Algebra.leftMulMatrixRpow` applied to $`B`, $`a` and $`t` is the Clifford element with matrix
+$`M^t`. If $`a` lies in the Spin group, then so does every real power $`a^t`.
 
-The Spin group consists of the even elements `x` with `star x * x = 1`, `x * star x = 1` and
-`involute x * v * star x` a vector for every vector `v`. The real power of an even element is
-even, being a polynomial in it. The other conditions are bilinear identities `Φ (x, x) = d`, since
-`star` is linear. The natural powers `a ^ n` are Spin elements, so they satisfy these identities,
-and `Algebra.bilin_leftMulMatrixRpow_eq_of_forall_pow` extends the identities to all real powers.
+The Spin group consists of the even elements $`x` with {forward_lean}`star x * x = 1`,
+{forward_lean}`x * star x = 1` and
+$`\operatorname{involute}(x) \cdot v \cdot \operatorname{star}(x)` a vector for every vector $`v`.
+The real power of an even element is even, being a polynomial in it. The other conditions are
+bilinear identities $`\Phi (x, x) = d`, since {name}`star` is linear. The natural powers $`a^n` are
+Spin elements, so they satisfy these identities, and
+{name}`Algebra.bilin_leftMulMatrixRpow_eq_of_forall_pow` extends the identities to all real powers.
 
-For a real form `Q` with a real orthonormal basis, the ordered-product basis `e_s` of the
-complexified Clifford algebra `Cℓ(ℂ ⊗ V, Q_ℂ)` is orthonormal for the positive-form trace pairing.
-For a Spin element `g`, the matrix of `g† * g` is positive definite, where
-`g† = complexConj (reverse g)` is the positive-form adjoint
-(`CliffordAlgebra.posDef_toMatrix_mulLeft_complexConj_reverse_mul_self`). Also, `g† * g` is again
-a Spin element (`CliffordAlgebra.complexConj_reverse_mem_spinGroup`). So all the real powers
-`(g† g) ^ t` lie in the Spin group. They are the positive factors of the polar decomposition
-`g = (g (g† g) ^ (-1/2)) (g† g) ^ (1/2)` of complex Spin elements.
+For a real form $`Q` with a real orthonormal basis, the ordered-product basis $`e_s` of the
+complexified Clifford algebra $`C\ell(\mathbb{C} \otimes V, Q_{\mathbb{C}})` is orthonormal for the
+positive-form trace pairing. For a Spin element $`g`, the matrix of $`g^\dagger * g` is positive
+definite, where $`g^\dagger = \operatorname{complexConj}(\operatorname{reverse}(g))` is the
+positive-form adjoint
+({name}`CliffordAlgebra.posDef_toMatrix_mulLeft_complexConj_reverse_mul_self`). Also,
+$`g^\dagger * g` is again a Spin element
+({name}`CliffordAlgebra.complexConj_reverse_mem_spinGroup`). So all the real powers
+$`(g^\dagger g)^t` lie in the Spin group. They are the positive factors of the polar decomposition
+$`g = (g (g^\dagger g)^{-1/2}) (g^\dagger g)^{1/2}` of complex Spin elements.
 
 ## Main results
 
-* `CliffordAlgebra.leftMulMatrixRpow_mem_spinGroup`: for a nondegenerate form, the real powers of
-  a Spin element with positive semidefinite matrix are Spin elements.
-* `CliffordAlgebra.leftMulMatrixRpow_complexConj_reverse_mul_self_mem_spinGroup`: for a real
-  orthonormal basis, the real powers of `g† * g` are Spin elements for every Spin element `g`.
+* {forward}`CliffordAlgebra.leftMulMatrixRpow_mem_spinGroup`: for a nondegenerate form, the real
+  powers of a Spin element with positive semidefinite matrix are Spin elements.
+* {forward}`CliffordAlgebra.leftMulMatrixRpow_complexConj_reverse_mul_self_mem_spinGroup`: for a
+  real orthonormal basis, the real powers of $`g^\dagger * g` are Spin elements for every Spin
+  element $`g`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2 and §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2 and §5.
 -/
 
 public section
@@ -54,10 +62,11 @@ open scoped MatrixOrder ComplexOrder
 
 namespace CliffordAlgebra
 
-/-- **Real powers of positive Spin elements are Spin elements.** Let `Q` be a nondegenerate
-quadratic form on a finite-dimensional space over `𝕜 = ℝ` or `ℂ`, and `B` a basis of its Clifford
-algebra. If `a` lies in the Spin group and its left multiplication matrix is positive
-semidefinite, then every real power `Algebra.leftMulMatrixRpow B a t` lies in the Spin group. -/
+/-- *Real powers of positive Spin elements are Spin elements.* Let {lean}`Q` be a nondegenerate
+quadratic form on a finite-dimensional space over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, and
+{lean}`B` a basis of its Clifford algebra. If {lean}`a` lies in the Spin group and its left
+multiplication matrix is positive semidefinite, then every real power
+{lean}`Algebra.leftMulMatrixRpow B a t` lies in the Spin group. -/
 theorem leftMulMatrixRpow_mem_spinGroup {𝕜 W J : Type*} [RCLike 𝕜] [AddCommGroup W] [Module 𝕜 W]
     [FiniteDimensional 𝕜 W] [Fintype J] [DecidableEq J] {Q : QuadraticForm 𝕜 W}
     (hQ : Q.Nondegenerate) (B : Module.Basis J 𝕜 (CliffordAlgebra Q)) {a : CliffordAlgebra Q}
@@ -101,11 +110,13 @@ theorem leftMulMatrixRpow_mem_spinGroup {𝕜 W J : Type*} [RCLike 𝕜] [AddCom
     rw [involute_eq_of_mem_even heven]
     simpa [hstarL, Submodule.Quotient.mk_eq_zero] using key
 
-/-- **The real powers of `g† g` are Spin elements.** Let `Q` be a real quadratic form with a real
-orthonormal basis `b`, and `e_s` the ordered-product basis of `Cℓ(ℂ ⊗ V, Q_ℂ)` for `1 ⊗ b`. For
-every Spin element `g` of `Q_ℂ`, every real power `(g† g) ^ t`, taken through the matrix of
-`g† * g` in the basis `e_s`, lies in the Spin group. Here `g† = complexConj (reverse g)` is the
-positive-form adjoint, and the matrix of `g† * g` is positive definite. -/
+/-- *The real powers of $`g^\dagger g` are Spin elements.* Let {lean}`Q` be a real quadratic form
+with a real orthonormal basis {lean}`b`, and $`e_s` the ordered-product basis of
+$`C\ell(\mathbb{C} \otimes V, Q_{\mathbb{C}})` for $`1 \otimes b`. For every Spin element {lean}`g`
+of $`Q_{\mathbb{C}}`, every real power $`(g^\dagger g)^t`, taken through the matrix of
+$`g^\dagger * g` in the basis $`e_s`, lies in the Spin group. Here
+$`g^\dagger = \operatorname{complexConj}(\operatorname{reverse}(g))` is the positive-form adjoint,
+and the matrix of $`g^\dagger * g` is positive definite. -/
 theorem leftMulMatrixRpow_complexConj_reverse_mul_self_mem_spinGroup {V I : Type*}
     [AddCommGroup V] [Module ℝ V] [LinearOrder I] [Fintype I] {Q : QuadraticForm ℝ V}
     {b : Module.Basis I ℝ V} (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)

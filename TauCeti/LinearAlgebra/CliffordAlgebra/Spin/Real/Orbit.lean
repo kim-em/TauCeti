@@ -8,15 +8,17 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.SpecialOrthogonal.Orbit
 
+set_option doc.verso true
+
 /-!
 # Orbits of compact real Spin groups
 
-For `n ≥ 2`, the compact real Spin group acts transitively on the unit level set of its
+For $`n \ge 2`, the compact real Spin group acts transitively on the unit level set of its
 positive-definite quadratic form. This is the algebraic input for its continuous sphere orbit.
 
 The transitivity result identifies the unit level as a homogeneous space for the compact Spin
 action, providing the algebraic boundary needed for the subsequent sphere-orbit construction.
-The underlying compact Spin geometry is discussed in Lawson--Michelsohn, *Spin Geometry*,
+The underlying compact Spin geometry is discussed in Lawson--Michelsohn, _Spin Geometry_,
 Chapter I, Section 2.
 -/
 
@@ -61,7 +63,9 @@ theorem exists_spinVectorAction_eq_of_posDef (Q : QuadraticForm ℝ V) (hQ : Q.P
   rw [← coe_spinToSpecialOrthogonal_apply]
   simpa only [hs] using hg
 
-/-- The compact real Spin group `Spin(n)` acts transitively on the unit level set when `n ≥ 2`. -/
+/-- The compact real Spin group {lean}`realCliffordSpinGroupZero n`, written
+$`\operatorname{Spin}(n)`, acts transitively on the unit level set when $`n \ge 2`.
+-/
 theorem exists_realCliffordSpinGroupZero_spinVectorAction_eq (n : ℕ) (hn : 2 ≤ n)
     {x y : Fin n → ℝ} (hx : realCliffordForm n 0 x = 1)
     (hy : realCliffordForm n 0 y = 1) :

@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the Pin action
 
-For a positive-dimensional finite nondegenerate quadratic space over a field where `2` is
+For a positive-dimensional finite nondegenerate quadratic space over a field where $`2` is
 invertible, the kernel of the Pin action is canonically the cyclic group of order two. The proof
 identifies a Pin element acting trivially with an even element, then reuses the Spin-kernel
 classification.
 
 ## Main results
 
-* `CliffordAlgebra.zmodTwoMulEquivKerPinToOrthogonal`: the kernel is canonically
-  equivalent to `Multiplicative (ZMod 2)`.
-* `CliffordAlgebra.zmodTwoMulEquivKerPinToOrthogonal_apply_ofAdd_one`: the chosen
-  generator maps to the scalar `-1` inside the Pin group.
-* `CliffordAlgebra.zmodTwoMulEquivKerPinToOrthogonal_symm_apply_negOne`: the inverse
-  sends the scalar `-1` to the chosen generator.
+* {forward}`CliffordAlgebra.zmodTwoMulEquivKerPinToOrthogonal`: the kernel is canonically
+  equivalent to {lean}`Multiplicative (ZMod 2)`.
+* {forward}`CliffordAlgebra.zmodTwoMulEquivKerPinToOrthogonal_apply_ofAdd_one`: the chosen
+  generator maps to the scalar $`-1` inside the Pin group.
+* {forward}`CliffordAlgebra.zmodTwoMulEquivKerPinToOrthogonal_symm_apply_negOne`: the inverse
+  sends the scalar $`-1` to the chosen generator.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -84,8 +87,8 @@ private theorem kerSpinToSpecialOrthogonalEquivKerPinToOrthogonal_apply
   rfl
 
 /-- The kernel of the Pin action on a positive-dimensional nondegenerate quadratic space over a
-field in which `2` is invertible is canonically the cyclic group of order two, with its generator
-sent to the scalar `-1`. -/
+field in which $`2` is invertible is canonically the cyclic group of order two, with its generator
+sent to the scalar $`-1`. -/
 noncomputable def zmodTwoMulEquivKerPinToOrthogonal [Nontrivial M]
     (Q : QuadraticForm K M) [Invertible (2 : K)]
     (hQ : Q.Nondegenerate) :
@@ -93,7 +96,7 @@ noncomputable def zmodTwoMulEquivKerPinToOrthogonal [Nontrivial M]
   (zmodTwoMulEquivKerSpinToSpecialOrthogonal Q hQ).trans
     (kerSpinToSpecialOrthogonalEquivKerPinToOrthogonal Q)
 
-/-- The chosen generator of `Multiplicative (ZMod 2)` maps to the scalar `-1` in the Pin
+/-- The chosen generator of {lean}`Multiplicative (ZMod 2)` maps to the scalar $`-1` in the Pin
 kernel. -/
 @[simp]
 theorem zmodTwoMulEquivKerPinToOrthogonal_apply_ofAdd_one [Nontrivial M]
@@ -109,8 +112,8 @@ theorem zmodTwoMulEquivKerPinToOrthogonal_apply_ofAdd_one [Nontrivial M]
   exact congrArg (spinToPin Q) <| congrArg Subtype.val
     (zmodTwoMulEquivKerSpinToSpecialOrthogonal_apply_ofAdd_one Q hQ)
 
-/-- The inverse kernel equivalence sends the scalar `-1` to the chosen generator of
-`Multiplicative (ZMod 2)`. -/
+/-- The inverse kernel equivalence sends the scalar $`-1` to the chosen generator of
+{lean}`Multiplicative (ZMod 2)`. -/
 @[simp]
 theorem zmodTwoMulEquivKerPinToOrthogonal_symm_apply_negOne [Nontrivial M]
     (Q : QuadraticForm K M) [Invertible (2 : K)]

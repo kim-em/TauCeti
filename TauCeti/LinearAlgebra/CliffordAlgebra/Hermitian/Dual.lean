@@ -9,25 +9,29 @@ public import TauCeti.Analysis.InnerProductSpace.Dual
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Dual
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Hermitian.Complex
 
+set_option doc.verso true
+
 /-!
 # The positive metric on the reverse-dual Clifford module
 
-The algebraic reverse-dual action is `(a · φ)(s) = φ (ρ (reverse a) s)`. For a
-finite-dimensional Hermitian Clifford module, its dual carries the positive Hermitian form
-`InnerProductSpace.dualMetric`. This file proves that this action is compatible with that
-form and the conjugate-linear Clifford adjoint `CliffordAlgebra.conjStar`.
+The algebraic reverse-dual action is
+$`(a \cdot \varphi)(s) = \varphi(\rho(\operatorname{reverse}(a), s))`. For a finite-dimensional
+Hermitian Clifford module, its dual carries the positive Hermitian form
+{name}`InnerProductSpace.dualMetric`. This file proves that this action is compatible with that form
+and the conjugate-linear Clifford adjoint {name}`CliffordAlgebra.conjStar`.
 
-Riesz duality identifies the transpose action with the adjoint of `ρ (reverse a)`, not
-with the adjoint of `ρ a`. Thus algebraic reverse duality and Hermitian adjunction remain
-distinct. On real vectors, the dual action is skew-Hermitian, just as the original action.
-The statements include the zero module and do not require irreducibility or a nonzero rank.
+Riesz duality identifies the transpose action with the adjoint of
+$`\rho(\operatorname{reverse}(a))`, not with the adjoint of $`\rho a`. Thus algebraic reverse
+duality and Hermitian adjunction remain distinct. On real vectors, the dual action is
+skew-Hermitian, just as the original action. The statements include the zero module and do not
+require irreducibility or a nonzero rank.
 
 The metric is the Riesz-transported positive dual metric, with no choice of a basis and no
 new global inner product or star instance.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section

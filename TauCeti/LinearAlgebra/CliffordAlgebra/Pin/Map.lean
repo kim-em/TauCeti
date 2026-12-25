@@ -7,47 +7,50 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Pin.Action
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of Pin groups
 
-A quadratic isometry `f : Q₁ →qᵢ Q₂` induces the Clifford algebra homomorphism
-`CliffordAlgebra.map f`. It preserves the Lipschitz group and commutes with the Clifford star, so
-it maps the Pin group of `Q₁`, the unitary part of the Lipschitz group, into the Pin group of
-`Q₂`. This file packages that restriction as a group homomorphism and, for an isometry
+A quadratic isometry $`f : Q_1 \to q_i Q_2` induces the Clifford algebra homomorphism
+{name}`CliffordAlgebra.map` of $`f`. It preserves the Lipschitz group and commutes with the Clifford
+star, so it maps the Pin group of $`Q_1`, the unitary part of the Lipschitz group, into the Pin
+group of $`Q_2`. This file packages that restriction as a group homomorphism and, for an isometry
 equivalence, as a group equivalence.
 
 These maps are compatible with the inclusion of the Spin group and with the inclusion into the
-Lipschitz group, and they send the Pin element of a vector of norm `-1` to the Pin element of
-its image. The twisted-conjugation action `CliffordAlgebra.pinToOrthogonal` is natural for them:
-transporting the orthogonal transformation of a Pin element along an isometry equivalence `e`
-with `orthogonalGroupCongr` gives the orthogonal transformation of the transported Pin element.
-The Spin and Lipschitz versions of this naturality are
-`QuadraticMap.IsometryEquiv.specialOrthogonalGroupCongr_spinToSpecialOrthogonal` and
-`QuadraticMap.IsometryEquiv.orthogonalGroupCongr_lipschitzToOrthogonal`.
+Lipschitz group, and they send the Pin element of a vector of norm $`-1` to the Pin element of its
+image. The twisted-conjugation action {name}`CliffordAlgebra.pinToOrthogonal` is natural for them:
+transporting the orthogonal transformation of a Pin element along an isometry equivalence $`e` with
+{name}`QuadraticMap.IsometryEquiv.orthogonalGroupCongr` gives the orthogonal transformation of the
+transported Pin element. The Spin and Lipschitz versions of this naturality are
+{name}`QuadraticMap.IsometryEquiv.specialOrthogonalGroupCongr_spinToSpecialOrthogonal` and
+{name}`QuadraticMap.IsometryEquiv.orthogonalGroupCongr_lipschitzToOrthogonal`.
 
 ## Main definitions
 
-* `QuadraticMap.Isometry.pinGroupMap` is the homomorphism of Pin groups induced by a quadratic
-  isometry.
-* `QuadraticMap.IsometryEquiv.pinGroupEquiv` is the group equivalence induced by a quadratic
-  isometry equivalence.
+* {forward}`QuadraticMap.Isometry.pinGroupMap` is the homomorphism of Pin groups induced by a
+  quadratic isometry.
+* {forward}`QuadraticMap.IsometryEquiv.pinGroupEquiv` is the group equivalence induced by a
+  quadratic isometry equivalence.
 
 ## Main results
 
-* `QuadraticMap.Isometry.pinGroupMap_ι`: a vector of norm `-1` is sent to its image.
-* `QuadraticMap.Isometry.pinGroupMap_spinToPin` and
-  `QuadraticMap.Isometry.pinToLipschitz_pinGroupMap`: compatibility with the Spin-group map and
-  the Lipschitz-group map.
-* `QuadraticMap.Isometry.pinToOrthogonal_pinGroupMap_apply`: naturality of the
+* {forward}`QuadraticMap.Isometry.pinGroupMap_ι`: a vector of norm $`-1` is sent to its image.
+* {forward}`QuadraticMap.Isometry.pinGroupMap_spinToPin` and
+  {forward}`QuadraticMap.Isometry.pinToLipschitz_pinGroupMap`: compatibility with the Spin-group map
+  and the Lipschitz-group map.
+* {forward}`QuadraticMap.Isometry.pinToOrthogonal_pinGroupMap_apply`: naturality of the
   twisted-conjugation action under a quadratic isometry.
-* `QuadraticMap.IsometryEquiv.orthogonalGroupCongr_pinToOrthogonal`: the same naturality as an
-  equality in the orthogonal group.
+* {forward}`QuadraticMap.IsometryEquiv.orthogonalGroupCongr_pinToOrthogonal`: the same naturality as
+  an equality in the orthogonal group.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Columbia (1954), Chapter II.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Columbia (1954), Chapter II.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -119,7 +122,7 @@ theorem pinGroupMap_injective_of_leftInverse (f : Q₁ →qᵢ Q₂) (g : Q₂ �
     (h : Function.LeftInverse g f) : Function.Injective f.pinGroupMap :=
   f.pinGroupMap_injective (CliffordAlgebra.leftInverse_map_of_leftInverse f g h).injective
 
-/-- The Pin element of a vector of norm `-1` is sent to the Pin element of its image. -/
+/-- The Pin element of a vector of norm $`-1` is sent to the Pin element of its image. -/
 @[simp]
 theorem pinGroupMap_ι (f : Q₁ →qᵢ Q₂) {v : M₁} (hv : Q₁ v = -1) :
     f.pinGroupMap ⟨CliffordAlgebra.ι Q₁ v, CliffordAlgebra.ι_mem_pinGroup hv⟩ =

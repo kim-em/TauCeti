@@ -10,42 +10,47 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.RootWeights
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Vector
 import TauCeti.LinearAlgebra.CliffordAlgebra.Annihilation
 import TauCeti.LinearAlgebra.CliffordAlgebra.PBW
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The highest weight vector of weight `ρ` in Kostant's module
+# The highest weight vector of weight $`\rho` in Kostant's module
 
-Let `L` be a Killing-semisimple Lie algebra with Cartan subalgebra `H`, and fix a base of its root
-system, with positive nilradical `n⁺`, which is totally isotropic for the Killing form. This file
-proves that in Kostant's left-regular module, every nonzero element `c` annihilated by the
-generators `ι y`, `y ∈ n⁺`, is a highest weight vector of weight the half-sum `ρ` of the positive
-roots.
+Let $`L` be a Killing-semisimple Lie algebra with Cartan subalgebra $`H`, and fix a base of its root
+system, with positive nilradical $`n^+`, which is totally isotropic for the Killing form. This file
+proves that in Kostant's left-regular module, every nonzero element $`c` annihilated by the
+generators $`\iota y`, $`y \in n^+`, is a highest weight vector of weight the half-sum $`\rho` of
+the positive roots.
 
-Such elements exist: choosing a root vector `e α` for each positive root `α`, the ordered product
-`e⁺ = ∏_{α > 0} ι (e α)` is one. In particular `ρ` occurs as a highest weight of Kostant's module,
-whereas Kostant's theorem says that it is the only one.
+Such elements exist: choosing a root vector $`e \alpha` for each positive root $`\alpha`, the
+ordered product $`e^+ = \prod_{\alpha > 0} \iota(e(\alpha))` is one. In particular $`\rho` occurs as
+a highest weight of Kostant's module, whereas Kostant's theorem says that it is the only one.
 
-The computation runs through the root-space form of the quadratic lift. On an element annihilated
-by `ι y`, a bivector involving `y` acts by a scalar read off from the Killing form. So the lift of a
-positive root vector acts on `c` by a sum of Killing pairings of vectors whose weights do not add up
-to zero, which vanish; and the lift of `h ∈ H` acts by `1 / 2 • ∑_{α > 0} α h • tr π_α`, where the
-trace of the projection `π_α` onto the line `L_α` is one.
+The computation runs through the root-space form of the quadratic lift. On an element annihilated by
+$`\iota y`, a bivector involving $`y` acts by a scalar read off from the Killing form. So the lift
+of a positive root vector acts on $`c` by a sum of Killing pairings of vectors whose weights do not
+add up to zero, which vanish; and the lift of $`h \in H` acts by
+$`1 / 2 \cdot \sum_{\alpha > 0} \alpha h \cdot tr \pi_{\alpha}`, where the trace of the projection
+$`\pi_{\alpha}` onto the line $`L_{\alpha}` is one.
 
 ## Main results
 
-* `CliffordAlgebra.isHighestWeightVector_weylVector_kostant_of_forall_ι_mul_eq_zero`: a nonzero
-  element annihilated by the generators of `n⁺` is a highest weight vector of weight `ρ`.
-* `CliffordAlgebra.ι_mul_prod_map_ι_rootVector_eq_zero`: the generators of `n⁺` annihilate the
-  product of the generators of positive root vectors.
-* `CliffordAlgebra.isHighestWeightVector_weylVector_prod_map_ι_rootVector`: that product is a
-  highest weight vector of weight `ρ`.
-* `CliffordAlgebra.exists_isHighestWeightVector_weylVector_kostant`: Kostant's module has a highest
-  weight vector of weight `ρ`.
+* {forward}`CliffordAlgebra.isHighestWeightVector_weylVector_kostant_of_forall_ι_mul_eq_zero`: a
+  nonzero element annihilated by the generators of $`n^+` is a highest weight vector of weight
+  $`\rho`.
+* {forward}`CliffordAlgebra.ι_mul_prod_map_ι_rootVector_eq_zero`: the generators of $`n^+`
+  annihilate the product of the generators of positive root vectors.
+* {forward}`CliffordAlgebra.isHighestWeightVector_weylVector_prod_map_ι_rootVector`: that product is
+  a highest weight vector of weight $`\rho`.
+* {forward}`CliffordAlgebra.exists_isHighestWeightVector_weylVector_kostant`: Kostant's module has a
+  highest weight vector of weight $`\rho`.
 
 ## References
 
-* B. Kostant, *Clifford algebra analogue of the Hopf--Koszul--Samelson theorem*, Adv. Math. 125
+* B. Kostant, _Clifford algebra analogue of the Hopf--Koszul--Samelson theorem_, Adv. Math. 125
   (1997), 275--350.
-* E. Meinrenken, *Clifford Algebras and Lie Theory*, Springer Ergebnisse 58 (2013), Chapters
+* E. Meinrenken, _Clifford Algebras and Lie Theory_, Springer Ergebnisse 58 (2013), Chapters
   5--10.
 -/
 
@@ -93,7 +98,8 @@ variable [CharZero K]
 
 /-! ### The action of the quadratic lift -/
 
-/-- The Cartan subalgebra acts through `ρ` on an element annihilated by the generators of `n⁺`. -/
+/-- The Cartan subalgebra acts through $`\rho` on an element annihilated by the generators of
+$`n^+`. -/
 private theorem adjointCliffordHom_cartan_mul_eq_smul
     (hc : ∀ y ∈ positiveNilradical H base, ι (killingQuadraticForm K L) y * c = 0) (h : H) :
     adjointCliffordHom K L (h : L) * c = weylVector (IsKilling.rootSystem H) base h • c := by
@@ -120,8 +126,8 @@ private theorem adjointCliffordHom_cartan_mul_eq_smul
   rw [hsum, hscalar, mul_smul, Finset.sum_smul]
 
 /-- A bivector in the root-space form of the lift of a positive root vector kills an element
-annihilated by the generators of `n⁺`: its two vectors are Killing-orthogonal, and one of them lies
-in `n⁺`. -/
+annihilated by the generators of $`n^+`: its two vectors are Killing-orthogonal, and one of them
+lies in $`n^+`. -/
 private theorem bivector_lie_mul_eq_zero
     (hc : ∀ y ∈ positiveNilradical H base, ι (killingQuadraticForm K L) y * c = 0)
     {α : H.root} (hα : α ∈ posRoots (IsKilling.rootSystem H) base) {x : L}
@@ -156,7 +162,7 @@ private theorem bivector_lie_mul_eq_zero
     exact neg_mem (lie_mem_positiveNilradical_of_mem_borelSubalgebra H base hub hxn)
   rw [bivector_mul_eq_killingForm_smul_left (hc _ hmem), hkilling, zero_smul]
 
-/-- The positive root spaces act by zero on an element annihilated by the generators of `n⁺`. -/
+/-- The positive root spaces act by zero on an element annihilated by the generators of $`n^+`. -/
 private theorem adjointCliffordHom_mul_eq_zero_of_mem_rootSpace
     (hc : ∀ y ∈ positiveNilradical H base, ι (killingQuadraticForm K L) y * c = 0)
     {α : H.root} (hα : α ∈ posRoots (IsKilling.rootSystem H) base) {x : L}
@@ -172,8 +178,8 @@ private theorem adjointCliffordHom_mul_eq_zero_of_mem_rootSpace
   exact bivector_lie_mul_eq_zero hc hα hx χ (genWeightSpaceProjection_apply_mem _ _)
     (genWeightSpaceProjection_apply_mem _ _)
 
-/-- **An element annihilated by the generators of `n⁺` is a highest weight vector of weight `ρ`** in
-Kostant's left-regular module, if it is nonzero. -/
+/-- *An element annihilated by the generators of $`n^+` is a highest weight vector of weight
+$`\rho`* in Kostant's left-regular module, if it is nonzero. -/
 theorem isHighestWeightVector_weylVector_kostant_of_forall_ι_mul_eq_zero (hc0 : c ≠ 0)
     (hc : ∀ y ∈ positiveNilradical H base, ι (killingQuadraticForm K L) y * c = 0) :
     IsHighestWeightVector base (weylVector (IsKilling.rootSystem H) base) c :=
@@ -193,7 +199,7 @@ variable (e : H.root → L) (he : ∀ α ∈ posRoots (IsKilling.rootSystem H) b
 
 include he he0 hmem in
 omit [Invertible (2 : K)] in
-/-- **The generators of `n⁺` annihilate the product of the generators of positive root vectors**:
+/-- *The generators of $`n^+` annihilate the product of the generators of positive root vectors*:
 each root space is the line through its root vector, and each root vector is an isotropic factor
 orthogonal to the others. -/
 theorem ι_mul_prod_map_ι_rootVector_eq_zero {y : L} (hy : y ∈ positiveNilradical H base) :
@@ -219,8 +225,9 @@ theorem ι_mul_prod_map_ι_rootVector_eq_zero {y : L} (hy : y ∈ positiveNilrad
     (List.mem_map_of_mem ((hmem α).mpr hα)) hself hortho, smul_zero]
 
 include he he0 hmem in
-/-- **The ordered product `e⁺ = ∏_{α > 0} ι (e α)` is a highest weight vector of weight `ρ`** in
-Kostant's left-regular module, for any choice of root vectors and any order of the positive roots.
+/-- *The ordered product $`e^+ = \prod_{\alpha > 0} \iota(e(\alpha))` is a highest weight vector of
+weight $`\rho`* in Kostant's left-regular module, for any choice of root vectors and any order of
+the positive roots.
 -/
 theorem isHighestWeightVector_weylVector_prod_map_ι_rootVector (hl : l.Nodup) :
     IsHighestWeightVector base (weylVector (IsKilling.rootSystem H) base)
@@ -244,7 +251,7 @@ theorem isHighestWeightVector_weylVector_prod_map_ι_rootVector (hl : l.Nodup) :
 end RootVectors
 
 variable (base) in
-/-- **Kostant's module has a highest weight vector of weight `ρ`.** -/
+/-- *Kostant's module has a highest weight vector of weight $`\rho`.* -/
 theorem exists_isHighestWeightVector_weylVector_kostant :
     ∃ c : CliffordAlgebra (killingQuadraticForm K L),
       IsHighestWeightVector base (weylVector (IsKilling.rootSystem H) base) c := by

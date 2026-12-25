@@ -10,6 +10,9 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.DoubleCover
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.One
 import Mathlib.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact real Spin groups
@@ -17,33 +20,34 @@ import Mathlib.Analysis.Real.Sqrt
 For a positive-definite real quadratic form, every norm is a square. The spinor norm on the
 orthogonal group is therefore trivial, so the Spin action is surjective.
 
-This file applies that argument to the positive-definite signature form `realCliffordForm n 0` and
-packages its Spin double cover. Topology, connectedness, and the universal-cover theorem remain
-separate.
+This file applies that argument to the positive-definite signature form
+$`\operatorname{realCliffordForm}(n, 0)` and packages its Spin double cover. Topology,
+connectedness, and the universal-cover theorem remain separate.
 
 ## Main definitions and results
 
-* `CliffordAlgebra.orthogonalSpinorNorm_eq_one_of_posDef` shows that the orthogonal spinor norm is
-  trivial for a positive-definite real form.
-* `CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_posDef` proves surjectivity for any
-  finite-dimensional positive-definite real form.
-* `QuadraticMap.IsometryEquiv.exists_spinVectorAction_eq_iff_det_eq_one`: two isometry
+* {forward}`CliffordAlgebra.orthogonalSpinorNorm_eq_one_of_posDef` shows that the orthogonal spinor
+  norm is trivial for a positive-definite real form.
+* {forward}`CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_posDef` proves surjectivity for
+  any finite-dimensional positive-definite real form.
+* {forward}`QuadraticMap.IsometryEquiv.exists_spinVectorAction_eq_iff_det_eq_one`: two isometry
   equivalences into such a form differ by the vector action of a Spin element exactly when the
   transition between them has determinant one.
-* `CliffordAlgebra.realCliffordSpinGroup` names the real Spin groups by signature.
-* `CliffordAlgebra.realCliffordSpinGroupZero` names the compact real Spin group.
-* `CliffordAlgebra.realCliffordSpinDoubleCoverZero` packages its double cover in positive dimension.
-* `CliffordAlgebra.card_fiber_realCliffordSpinDoubleCoverZero_rightHom` proves that every fiber
-  of the double cover contains exactly two points.
-* `CliffordAlgebra.realCliffordSpinDoubleCoverZero_inl_commute` and
-  `CliffordAlgebra.realCliffordSpinDoubleCoverZero_inl_mem_center`: the kernel `{1, -1}` of the
-  double cover is central.
-* `CliffordAlgebra.finite_realCliffordSpinGroupZero_one` shows that `Spin(1) = {1, -1}` is
-  finite.
+* {forward}`CliffordAlgebra.realCliffordSpinGroup` names the real Spin groups by signature.
+* {forward}`CliffordAlgebra.realCliffordSpinGroupZero` names the compact real Spin group.
+* {forward}`CliffordAlgebra.realCliffordSpinDoubleCoverZero` packages its double cover in positive
+  dimension.
+* {forward}`CliffordAlgebra.card_fiber_realCliffordSpinDoubleCoverZero_rightHom` proves that every
+  fiber of the double cover contains exactly two points.
+* {forward}`CliffordAlgebra.realCliffordSpinDoubleCoverZero_inl_commute` and
+  {forward}`CliffordAlgebra.realCliffordSpinDoubleCoverZero_inl_mem_center`: the kernel $`\{1, -1\}`
+  of the double cover is central.
+* {forward}`CliffordAlgebra.finite_realCliffordSpinGroupZero_one` shows that
+  $`\operatorname{Spin}(1) = \{1, -1\}` is finite.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -76,9 +80,9 @@ theorem spinToSpecialOrthogonal_surjective_of_posDef
   exact spinToSpecialOrthogonal_surjective_of_isSquare_apply Q hQ.anisotropic.nondegenerate
     fun v => Real.isSquare_iff.2 (hQ.nonneg v)
 
-/-- Two isometry equivalences `e` and `e'` into a finite-dimensional positive-definite real form `Q`
-differ by the vector action of a Spin element exactly when the transition `e.symm.trans e'` has
-determinant one. -/
+/-- Two isometry equivalences {lean}`e` and {lean}`e'` into a finite-dimensional positive-definite
+real form {lean}`Q` differ by the vector action of a Spin element exactly when the transition
+{lean}`e.symm.trans e'` has determinant one. -/
 theorem _root_.QuadraticMap.IsometryEquiv.exists_spinVectorAction_eq_iff_det_eq_one
     {M : Type*} [AddCommGroup M] [Module ℝ M] {P : QuadraticForm ℝ M} {Q : QuadraticForm ℝ V}
     (hQ : Q.PosDef) (e e' : P.IsometryEquiv Q) :
@@ -98,14 +102,14 @@ theorem _root_.QuadraticMap.IsometryEquiv.exists_spinVectorAction_eq_iff_det_eq_
     rw [← coe_spinToSpecialOrthogonal_apply, hs]
     simp
 
-/-- The real Spin group of signature `(p, q)`. -/
+/-- The real Spin group of signature $`(p, q)`. -/
 abbrev realCliffordSpinGroup (p q : ℕ) := spinGroup (realCliffordForm p q)
 
-/-- The compact real Spin group `Spin(n)`. -/
+/-- The compact real Spin group $`\operatorname{Spin}(n)`. -/
 abbrev realCliffordSpinGroupZero (n : ℕ) := realCliffordSpinGroup n 0
 
-/-- The algebraic double cover from `Spin(n)` to the special orthogonal group in positive
-dimension. -/
+/-- The algebraic double cover from $`\operatorname{Spin}(n)` to the special orthogonal group in
+positive dimension. -/
 noncomputable def realCliffordSpinDoubleCoverZero (n : ℕ) [NeZero n] :
     GroupExtension (Multiplicative (ZMod 2)) (realCliffordSpinGroupZero n)
       (QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)) :=
@@ -114,7 +118,7 @@ noncomputable def realCliffordSpinDoubleCoverZero (n : ℕ) [NeZero n] :
     (spinToSpecialOrthogonal_surjective_of_posDef _ (posDef_realCliffordForm_zero n))
 
 /-- The inclusion in the compact real Spin double cover sends the generator to the distinguished
-element `-1` of the Spin group. -/
+element $`-1` of the Spin group. -/
 @[simp]
 theorem realCliffordSpinDoubleCoverZero_inl_ofAdd_one (n : ℕ) [NeZero n] :
     (realCliffordSpinDoubleCoverZero n).inl (Multiplicative.ofAdd 1) =
@@ -128,7 +132,8 @@ theorem realCliffordSpinDoubleCoverZero_rightHom (n : ℕ) [NeZero n] :
       spinToSpecialOrthogonal (realCliffordForm n 0) := by
   rw [realCliffordSpinDoubleCoverZero, spinDoubleCoverOfSurjective_rightHom]
 
-/-- The signs of `Spin(n)` act trivially on `ℝⁿ`: they lie in the kernel of `Spin(n) → SO(n)`. -/
+/-- The signs of $`\operatorname{Spin}(n)` act trivially on $`\mathbb{R}^n`: they lie in the kernel
+of $`\operatorname{Spin}(n) \to \operatorname{SO}(n)`. -/
 @[simp]
 theorem spinToSpecialOrthogonal_realCliffordSpinDoubleCoverZero_inl (n : ℕ) [NeZero n]
     (ε : Multiplicative (ZMod 2)) :
@@ -136,8 +141,9 @@ theorem spinToSpecialOrthogonal_realCliffordSpinDoubleCoverZero_inl (n : ℕ) [N
       1 := by
   rw [← realCliffordSpinDoubleCoverZero_rightHom, GroupExtension.rightHom_inl]
 
-/-- **The signs of `Spin(n)` commute with every element**: the image `{1, -1}` of the kernel
-`ℤ/2` of the double cover `Spin(n) → SO(n)` commutes with every `g ∈ Spin(n)`. -/
+/-- *The signs of $`\operatorname{Spin}(n)` commute with every element*: the image $`\{1, -1\}` of
+the kernel $`\mathbb{Z}/2` of the double cover $`\operatorname{Spin}(n) \to \operatorname{SO}(n)`
+commutes with every $`g \in \operatorname{Spin}(n)`. -/
 theorem realCliffordSpinDoubleCoverZero_inl_commute (n : ℕ) [NeZero n]
     (ε : Multiplicative (ZMod 2)) (g : realCliffordSpinGroupZero n) :
     Commute ((realCliffordSpinDoubleCoverZero n).inl ε) g := by
@@ -147,8 +153,9 @@ theorem realCliffordSpinDoubleCoverZero_inl_commute (n : ℕ) [NeZero n]
   · rw [realCliffordSpinDoubleCoverZero_inl_ofAdd_one]
     exact spinGroup.negOne_mul_comm _ _ g
 
-/-- **The signs of `Spin(n)` are central**: the image of the kernel `ℤ/2` of the double cover
-`Spin(n) → SO(n)`, namely `{1, -1}`, lies in the centre of `Spin(n)`. -/
+/-- *The signs of $`\operatorname{Spin}(n)` are central*: the image of the kernel $`\mathbb{Z}/2` of
+the double cover $`\operatorname{Spin}(n) \to \operatorname{SO}(n)`, namely $`\{1, -1\}`, lies in
+the centre of $`\operatorname{Spin}(n)`. -/
 theorem realCliffordSpinDoubleCoverZero_inl_mem_center (n : ℕ) [NeZero n]
     (ε : Multiplicative (ZMod 2)) :
     (realCliffordSpinDoubleCoverZero n).inl ε ∈ Subgroup.center (realCliffordSpinGroupZero n) :=
@@ -161,7 +168,7 @@ theorem card_fiber_realCliffordSpinDoubleCoverZero_rightHom
     Nat.card ((realCliffordSpinDoubleCoverZero n).rightHom ⁻¹' {g}) = 2 := by
   simpa using (realCliffordSpinDoubleCoverZero n).card_fiber_rightHom g
 
-/-- The compact Spin group `Spin(1) = {1, -1}` is finite. -/
+/-- The compact Spin group $`\operatorname{Spin}(1) = \{1, -1\}` is finite. -/
 instance finite_realCliffordSpinGroupZero_one : Finite (realCliffordSpinGroupZero 1) :=
   Finite.of_equiv _ (zmodTwoMulEquivSpinGroupOfFinrankEqOne (realCliffordForm 1 0)
     (nondegenerate_realCliffordForm 1 0) (Module.finrank_fin_fun ℝ)).toEquiv

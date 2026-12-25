@@ -7,47 +7,53 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.SpecialOrthogonal.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lower-rank subgroup of a compact real Spin group
 
-Splitting the last positive coordinate identifies the quadratic space of `Spin(n + 1)` with the
-orthogonal sum of the space of `Spin(n)` and a positive line. Functoriality of the Spin group gives
-an injective homomorphism `Spin(n) → Spin(n + 1)`. Its image fixes the last coordinate vector, so it
-canonically factors through that vector's stabilizer.
+Splitting the last positive coordinate identifies the quadratic space of
+$`\operatorname{Spin}(n + 1)` with the orthogonal sum of the space of $`\operatorname{Spin}(n)` and
+a positive line. Functoriality of the Spin group gives an injective homomorphism
+$`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1)`. Its image fixes the last coordinate
+vector, so it canonically factors through that vector's stabilizer.
 
 This is the algebraic half of the familiar stabilizer description
-`Spin(n + 1) / Spin(n) ≃ Sⁿ`. In positive rank the inclusion is exactly the full stabilizer: the
-special orthogonal stabilizer calculation lifts through the double cover, and its two possible
-lifts differ by the canonical `-1`, which is already in the image. The topology of the resulting
-homogeneous space is a separate result.
+$`\operatorname{Spin}(n + 1) / \operatorname{Spin}(n) \simeq S^n`. In positive rank the inclusion is
+exactly the full stabilizer: the special orthogonal stabilizer calculation lifts through the double
+cover, and its two possible lifts differ by the canonical $`-1`, which is already in the image. The
+topology of the resulting homogeneous space is a separate result.
 
 The split-coordinate action equation below compares the lower-rank inclusion with the Spin
-projection. When `n > 0`, the projection has kernel `{1, -1}`; since the inclusion preserves the
-canonical `-1` whenever its source form is nonzero, every element sharing a projection with an
+projection. When $`n > 0`, the projection has kernel $`\{1, -1\}`; since the inclusion preserves the
+canonical $`-1` whenever its source form is nonzero, every element sharing a projection with an
 included element is itself included. This is the residual kernel calculation needed by the
 converse stabilizer identification.
 
 ## Main results
 
-* `CliffordAlgebra.realCliffordSpinInclusionIsometry` is the quadratic isometry inducing the
-  lower-rank inclusion.
-* `CliffordAlgebra.realCliffordSpinInclusion` is the lower-rank Spin homomorphism.
-* `CliffordAlgebra.realCliffordSpinInclusionIsometry_map_injective` proves injectivity of the
-  induced Clifford-algebra map.
-* `CliffordAlgebra.realCliffordSpinLastStabilizer` is the stabilizer of the last unit vector.
-* `CliffordAlgebra.realCliffordSpinStabilizerInclusion` is the injective homomorphism into that
-  stabilizer.
-* `CliffordAlgebra.realCliffordSpinEquivLastStabilizer` identifies `Spin(n)` with the full
-  last-vector stabilizer for positive `n`.
-* `CliffordAlgebra.realCliffordSpinInclusion_spinVectorAction_split` computes the full vector
-  action of the inclusion in split coordinates.
-* `eq_or_eq_realCliffordSpinInclusion_negOne_mul_of_spinToSpecialOrthogonal_eq`
-  identifies the two possible lifts of the `spinToSpecialOrthogonal` image of an included element.
+* {forward}`CliffordAlgebra.realCliffordSpinInclusionIsometry` is the quadratic isometry inducing
+  the lower-rank inclusion.
+* {forward}`CliffordAlgebra.realCliffordSpinInclusion` is the lower-rank Spin homomorphism.
+* {forward}`CliffordAlgebra.realCliffordSpinInclusionIsometry_map_injective` proves injectivity of
+  the induced Clifford-algebra map.
+* {forward}`CliffordAlgebra.realCliffordSpinLastStabilizer` is the stabilizer of the last unit
+  vector.
+* {forward}`CliffordAlgebra.realCliffordSpinStabilizerInclusion` is the injective homomorphism into
+  that stabilizer.
+* {forward}`CliffordAlgebra.realCliffordSpinEquivLastStabilizer` identifies
+  $`\operatorname{Spin}(n)` with the full last-vector stabilizer for positive $`n`.
+* {forward}`CliffordAlgebra.realCliffordSpinInclusion_spinVectorAction_split` computes the full
+  vector action of the inclusion in split coordinates.
+* {forward (full := CliffordAlgebra.eq_or_eq_realCliffordSpinInclusion_negOne_mul_of_spinToSpecialOrthogonal_eq)}`eq_or_eq_realCliffordSpinInclusion_negOne_mul_of_spinToSpecialOrthogonal_eq`
+  identifies the two possible lifts of the {name}`CliffordAlgebra.spinToSpecialOrthogonal` image of
+  an included element.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -63,14 +69,16 @@ open TauCeti.QuadraticMap
 noncomputable section
 
 
-/-- The quadratic isometry inducing the lower-rank inclusion `Spin(n) → Spin(n + 1)`. -/
+/-- The quadratic isometry inducing the lower-rank inclusion
+$`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1)`. -/
 def realCliffordSpinInclusionIsometry (n : ℕ) :
     realCliffordForm n 0 →qᵢ realCliffordForm (n + 1) 0 :=
   (realCliffordPositiveSplitIsometry n 0).symm.toIsometry.comp
     (QuadraticMap.Isometry.inl (realCliffordForm n 0)
       (QuadraticMap.sq (R := ℝ) (A := ℝ)))
 
-/-- `realCliffordSpinInclusionIsometry` appends `0` in the last coordinate via `Fin.snoc`. -/
+/-- {name}`realCliffordSpinInclusionIsometry` appends $`0` in the last coordinate via
+{name}`Fin.snoc`. -/
 @[simp]
 theorem realCliffordSpinInclusionIsometry_apply (n : ℕ) (v : Fin n → ℝ) :
     realCliffordSpinInclusionIsometry n v = Fin.snoc v 0 := by
@@ -87,8 +95,8 @@ private def realCliffordSpinLastIsometry (n : ℕ) :
     (QuadraticMap.Isometry.inr (realCliffordForm n 0)
       (QuadraticMap.sq (R := ℝ) (A := ℝ)))
 
-/-- The homomorphism `Spin(n) → Spin(n + 1)` induced by including the first summand after splitting
-off the last positive coordinate. -/
+/-- The homomorphism $`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1)` induced by including
+the first summand after splitting off the last positive coordinate. -/
 def realCliffordSpinInclusion (n : ℕ) :
     realCliffordSpinGroupZero n →* realCliffordSpinGroupZero (n + 1) :=
   (realCliffordSpinInclusionIsometry n).spinGroupMap
@@ -151,13 +159,15 @@ theorem realCliffordSpinInclusionIsometry_map_injective (n : ℕ) :
     (CliffordAlgebra.map_inl_injective (realCliffordForm n 0)
       (QuadraticMap.sq (R := ℝ) (A := ℝ)))
 
-/-- The lower-rank homomorphism `Spin(n) → Spin(n + 1)` is injective. -/
+/-- The lower-rank homomorphism $`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1)` is
+injective. -/
 theorem realCliffordSpinInclusion_injective (n : ℕ) :
     Function.Injective (realCliffordSpinInclusion n) := by
   apply QuadraticMap.Isometry.spinGroupMap_injective
   exact realCliffordSpinInclusionIsometry_map_injective n
 
-/-- The subgroup of `Spin(n + 1)` fixing the last coordinate vector under the vector action. -/
+/-- The subgroup of $`\operatorname{Spin}(n + 1)` fixing the last coordinate vector under the vector
+action. -/
 def realCliffordSpinLastStabilizer (n : ℕ) :
     Subgroup (realCliffordSpinGroupZero (n + 1)) :=
   Subgroup.comap (spinToOrthogonal (realCliffordForm (n + 1) 0))
@@ -188,7 +198,8 @@ theorem realCliffordSpinInclusion_mem_lastStabilizer (n : ℕ)
   mem_realCliffordSpinLastStabilizer_iff.mpr
     (realCliffordSpinInclusion_fixed_last n x)
 
-/-- The injective homomorphism from `Spin(n)` to the last-vector stabilizer in `Spin(n + 1)`. -/
+/-- The injective homomorphism from $`\operatorname{Spin}(n)` to the last-vector stabilizer in
+$`\operatorname{Spin}(n + 1)`. -/
 def realCliffordSpinStabilizerInclusion (n : ℕ) :
     realCliffordSpinGroupZero n →* realCliffordSpinLastStabilizer n :=
   (realCliffordSpinInclusion n).codRestrict _
@@ -203,7 +214,7 @@ theorem coe_realCliffordSpinStabilizerInclusion_apply
       realCliffordSpinInclusion n x :=
   by simp only [realCliffordSpinStabilizerInclusion, MonoidHom.codRestrict_apply]
 
-/-- The homomorphism from `Spin(n)` to the last-vector stabilizer is injective. -/
+/-- The homomorphism from $`\operatorname{Spin}(n)` to the last-vector stabilizer is injective. -/
 theorem realCliffordSpinStabilizerInclusion_injective (n : ℕ) :
     Function.Injective (realCliffordSpinStabilizerInclusion n) :=
   (MonoidHom.injective_codRestrict _ _ _).mpr (realCliffordSpinInclusion_injective n)
@@ -220,8 +231,9 @@ theorem realCliffordSpinInclusion_negOne (n : ℕ) [NeZero n] :
   (realCliffordSpinInclusionIsometry n).spinGroupMap_negOne
     (nondegenerate_realCliffordForm n 0).ne_zero
 
-/-- An element of `Spin(n + 1)` over the projection of an included element of `Spin(n)` is that
-element or its translate by the canonical nontrivial kernel element. -/
+/-- An element of $`\operatorname{Spin}(n + 1)` over the projection of an included element of
+$`\operatorname{Spin}(n)` is that element or its translate by the canonical nontrivial kernel
+element. -/
 theorem eq_or_eq_realCliffordSpinInclusion_negOne_mul_of_spinToSpecialOrthogonal_eq
     (n : ℕ) [NeZero n] (x : realCliffordSpinGroupZero (n + 1))
     (y : realCliffordSpinGroupZero n)
@@ -259,8 +271,9 @@ private def realCliffordSpinLastStabilizerProjection (n : ℕ)
   rw [hx]
   exact (congrArg e hlast).symm.trans (e.apply_symm_apply (0, 1))
 
-/-- For positive `n`, every element of `Spin(n + 1)` fixing the last coordinate vector comes from
-the lower-rank inclusion `Spin(n) → Spin(n + 1)`. -/
+/-- For positive {lean}`n`, every element of $`\operatorname{Spin}(n + 1)` fixing the last
+coordinate vector comes from the lower-rank inclusion
+$`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1)`. -/
 theorem realCliffordSpinStabilizerInclusion_surjective (n : ℕ) [NeZero n] :
     Function.Surjective (realCliffordSpinStabilizerInclusion n) := by
   intro x
@@ -313,8 +326,9 @@ theorem realCliffordSpinStabilizerInclusion_surjective (n : ℕ) [NeZero n] :
       (nondegenerate_realCliffordForm n 0).ne_zero * y, ?_⟩
     exact Subtype.ext h.symm
 
-/-- For positive `n`, `Spin(n)` is multiplicatively equivalent to the full stabilizer of the last
-coordinate vector in `Spin(n + 1)`. The forward map is the lower-rank stabilizer inclusion. -/
+/-- For positive {lean}`n`, $`\operatorname{Spin}(n)` is multiplicatively equivalent to the full
+stabilizer of the last coordinate vector in $`\operatorname{Spin}(n + 1)`. The forward map is the
+lower-rank stabilizer inclusion. -/
 def realCliffordSpinEquivLastStabilizer (n : ℕ) [NeZero n] :
     realCliffordSpinGroupZero n ≃* realCliffordSpinLastStabilizer n :=
   MulEquiv.ofBijective (realCliffordSpinStabilizerInclusion n)

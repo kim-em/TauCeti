@@ -8,14 +8,18 @@ module
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Resultant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomials of polynomial evaluations
 
-`LinearMap.charpoly_aeval_eq_resultant_of_basis` transports
-`Matrix.charpoly_aeval_eq_resultant` along a finite basis. The basis-free formula
-`LinearMap.charpoly_aeval_eq_resultant` yields `LinearMap.charpoly_aeval_eq_of_charpoly_eq`
-for endomorphisms of finite free modules over the same commutative ring.
+{forward}`LinearMap.charpoly_aeval_eq_resultant_of_basis` transports
+{name}`Matrix.charpoly_aeval_eq_resultant` along a finite basis. The basis-free formula
+{forward}`LinearMap.charpoly_aeval_eq_resultant` yields
+{forward}`LinearMap.charpoly_aeval_eq_of_charpoly_eq` for endomorphisms of finite free modules over
+the same commutative ring.
 -/
 
 public section
@@ -24,8 +28,8 @@ open Polynomial
 
 namespace LinearMap
 
-/-- For a finite basis `b`, the characteristic polynomial of `aeval f p` is a resultant
-with degree bounds given by the size of `b` and an upper bound on `p.natDegree`. -/
+/-- For a finite basis {lean}`b`, the characteristic polynomial of {lean}`aeval f p` is a resultant
+with degree bounds given by the size of {lean}`b` and an upper bound on {lean}`p.natDegree`. -/
 theorem charpoly_aeval_eq_resultant_of_basis {R V ι : Type*} [CommRing R]
     [AddCommGroup V] [Module R V] [Module.Free R V] [Module.Finite R V] [Fintype ι]
     (f : V →ₗ[R] V) (b : Module.Basis ι R V) (p : R[X]) {m : ℕ} (hm : p.natDegree ≤ m) :
@@ -37,8 +41,8 @@ theorem charpoly_aeval_eq_resultant_of_basis {R V ι : Type*} [CommRing R]
     charpoly_toMatrix]
 
 /-- On a finite free module over a commutative ring, the characteristic polynomial of
-`aeval f p` is a resultant with degree bounds `f.charpoly.natDegree` and `m`, where
-`p.natDegree ≤ m`. -/
+{lean}`aeval f p` is a resultant with degree bounds {lean}`f.charpoly.natDegree` and {lean}`m`,
+where {lean}`p.natDegree ≤ m`. -/
 theorem charpoly_aeval_eq_resultant {R V : Type*} [CommRing R]
     [AddCommGroup V] [Module R V] [Module.Free R V] [Module.Finite R V]
     (f : V →ₗ[R] V) (p : R[X]) {m : ℕ} (hm : p.natDegree ≤ m) :
@@ -47,9 +51,9 @@ theorem charpoly_aeval_eq_resultant {R V : Type*} [CommRing R]
   rw [f.charpoly_aeval_eq_resultant_of_basis (Module.finBasis R V) p hm,
     charpoly_natDegree, Fintype.card_fin]
 
-/-- Endomorphisms `f` and `g` of finite free modules over the same commutative ring with
+/-- Endomorphisms {lean}`f` and {lean}`g` of finite free modules over the same commutative ring with
 equal characteristic polynomials still have equal characteristic polynomials after
-evaluating the same polynomial `p` in both. -/
+evaluating the same polynomial {lean}`p` in both. -/
 theorem charpoly_aeval_eq_of_charpoly_eq {R V W : Type*} [CommRing R]
     [AddCommGroup V] [Module R V] [Module.Free R V] [Module.Finite R V]
     [AddCommGroup W] [Module R W] [Module.Free R W] [Module.Finite R W]

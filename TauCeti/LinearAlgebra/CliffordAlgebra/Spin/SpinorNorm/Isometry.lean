@@ -11,6 +11,8 @@ import TauCeti.Algebra.Group.Subgroup.Ker
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.LinearAlgebra.QuadraticForm.CartanDieudonne.SpecialOrthogonal
 
+set_option doc.verso true
+
 /-!
 # Spinor norms under isometries
 
@@ -22,7 +24,7 @@ kernels also intertwines the corresponding Spin homomorphisms.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -99,7 +101,7 @@ noncomputable def spinorNormKernelCongr (e : Q.IsometryEquiv Q') (hQ : Q.Nondege
         (e.nondegenerate_iff.mp hQ)) :=
   TauCeti.Subgroup.congrOfMapEq e.specialOrthogonalGroupCongr (e.map_ker_spinorNorm hQ)
 
-/-- The underlying special-orthogonal element of `spinorNormKernelCongr` is obtained by
+/-- The underlying special-orthogonal element of {name}`spinorNormKernelCongr` is obtained by
 special-orthogonal transport. -/
 @[simp]
 theorem coe_spinorNormKernelCongr_apply (e : Q.IsometryEquiv Q') (hQ : Q.Nondegenerate)
@@ -110,7 +112,8 @@ theorem coe_spinorNormKernelCongr_apply (e : Q.IsometryEquiv Q') (hQ : Q.Nondege
       e.specialOrthogonalGroupCongr g := by
   rw [spinorNormKernelCongr, TauCeti.Subgroup.coe_congrOfMapEq_apply]
 
-/-- The inverse of `spinorNormKernelCongr` acts through inverse special-orthogonal transport. -/
+/-- The inverse of {name}`spinorNormKernelCongr` acts through inverse special-orthogonal transport.
+-/
 @[simp]
 theorem coe_spinorNormKernelCongr_symm_apply (e : Q.IsometryEquiv Q') (hQ : Q.Nondegenerate)
     (g : MonoidHom.ker

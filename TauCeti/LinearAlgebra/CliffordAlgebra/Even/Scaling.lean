@@ -9,21 +9,23 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Prod
 
+set_option doc.verso true
+
 /-!
 # Even Clifford algebras of scalar multiples
 
 Multiplying a quadratic form by a unit does not change its even Clifford algebra up to
 isomorphism. The equivalence sends a pair of generating vectors to the corresponding pair
-multiplied by the inverse scalar. This allows a represented unit to be normalized to `-1`
+multiplied by the inverse scalar. This allows a represented unit to be normalized to $`-1`
 before applying the dimension-shift equivalence for Clifford algebras. Scaling preserves
 reversal, and dimension reduction turns reversal into Clifford conjugation.
 
 The construction uses the universal property of the even subalgebra, following Mathlib's
-`CliffordAlgebra.evenToNeg` and `CliffordAlgebra.evenEquivEvenNeg` for negation.
+{name}`CliffordAlgebra.evenToNeg` and {name}`CliffordAlgebra.evenEquivEvenNeg` for negation.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter V, §2.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter V, §2.
 -/
 
 public section
@@ -119,8 +121,9 @@ private def normalizeLast (Q : QuadraticForm R M) (a : Rˣ) :
 private theorem normalizeLast_apply (Q : QuadraticForm R M) (a : Rˣ) (x : M × R) :
     normalizeLast Q a x = x := (rfl)
 
-/-- The even Clifford algebra of `q ⊥ ⟨a⟩` is the Clifford algebra of `-a⁻¹ • q`.
-This reduces the even algebra of a regular space to a Clifford algebra in one lower dimension. -/
+/-- The even Clifford algebra of $`q \bot \langle a\rangle` is the Clifford algebra of
+$`-a^{-1} \cdot q`. This reduces the even algebra of a regular space to a Clifford algebra in one
+lower dimension. -/
 noncomputable def evenProdSMulSqEquiv (Q : QuadraticForm R M) (a : Rˣ) :
     even (Q.prod ((a : R) • QuadraticMap.sq)) ≃ₐ[R]
       CliffordAlgebra (-(↑a⁻¹ : R) • Q) :=
@@ -129,8 +132,8 @@ noncomputable def evenProdSMulSqEquiv (Q : QuadraticForm R M) (a : Rˣ) :
   ((evenEquivEvenSMul _ (-a⁻¹)).trans (evenEquivOfIsometry (normalizeLast Q a))).trans
     (equivEven _).symm
 
-/-- On a pair of generators, the dimension-reduction equivalence is Mathlib's `ofEven`
-formula multiplied by `-a`. -/
+/-- On a pair of generators, the dimension-reduction equivalence is Mathlib's {name}`ofEven`
+formula multiplied by $`-a`. -/
 @[simp]
 theorem evenProdSMulSqEquiv_ι (Q : QuadraticForm R M) (a : Rˣ) (x y : M × R) :
     evenProdSMulSqEquiv Q a ((even.ι (Q.prod ((a : R) • QuadraticMap.sq))).bilin x y) =
@@ -143,7 +146,7 @@ theorem evenProdSMulSqEquiv_ι (Q : QuadraticForm R M) (a : Rˣ) (x y : M × R) 
   simp
 
 /-- The inverse dimension-reduction equivalence sends a vector to the last basis vector
-times that vector, multiplied by `-a⁻¹`. -/
+times that vector, multiplied by $`-a^{-1}`. -/
 @[simp]
 theorem evenProdSMulSqEquiv_symm_ι (Q : QuadraticForm R M) (a : Rˣ) (m : M) :
     (evenProdSMulSqEquiv Q a).symm (ι (-(↑a⁻¹ : R) • Q) m) =

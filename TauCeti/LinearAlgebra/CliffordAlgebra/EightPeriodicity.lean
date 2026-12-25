@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.NegativePlane
 
 import TauCeti.Algebra.CentralSimple.Quaternion
 import TauCeti.LinearAlgebra.Matrix.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eight-step periodicity for real Clifford algebras
@@ -18,12 +21,12 @@ tensoring by sixteen-by-sixteen real matrices.
 
 ## Main result
 
-* `nonempty_realCliffordEightPeriodicityEquiv` gives the eight-step equivalence for every real
-  signature.
+* {forward (full := TauCeti.nonempty_realCliffordEightPeriodicityEquiv)}`nonempty_realCliffordEightPeriodicityEquiv`
+  gives the eight-step equivalence for every real signature.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Chapter I.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Chapter I.
 -/
 
 public section

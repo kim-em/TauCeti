@@ -9,30 +9,37 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.BottPeriodicity
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Zero
 public import TauCeti.LinearAlgebra.Matrix.Pauli
 public import TauCeti.Algebra.Quaternion.ComplexMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pauli models of the real Clifford planes
 
 The positive plane has a real matrix model with ordered generators
-`X = !![0, 1; 1, 0]` and `Z = !![1, 0; 0, -1]`. The universal Clifford map is an
-isomorphism: every real two-by-two matrix is a unique combination of `1, X, Z, XZ`.
-`realCliffordTwoZeroEquivPauli_symm_apply` gives its inverse in these coordinates, and
-`ι_range_map_realCliffordTwoZeroEquivPauli` identifies the vectors with `span ℝ {X, Z}`.
-After complexifying its matrix entries, its vector formula agrees with the existing
-Pauli map. This is exactly the signature-switch classifier after removing its scalar tensor factor.
+{forward_lean}`X = !![0, 1; 1, 0]` and {forward_lean}`Z = !![1, 0; 0, -1]`. The universal Clifford
+map is an isomorphism: every real two-by-two matrix is a unique combination of $`1, X, Z, XZ`.
+{forward (full := TauCeti.realCliffordTwoZeroEquivPauli_symm_apply)}`realCliffordTwoZeroEquivPauli_symm_apply`
+gives its inverse in these coordinates, and
+{forward (full := TauCeti.ι_range_map_realCliffordTwoZeroEquivPauli)}`ι_range_map_realCliffordTwoZeroEquivPauli`
+identifies the vectors with
+{forward_lean}`Submodule.span ℝ ({X, Z} : Set (Matrix (Fin 2) (Fin 2) ℝ))`. After complexifying its
+matrix entries, its vector formula agrees with the existing Pauli map. This is exactly the
+signature-switch classifier after removing its scalar tensor factor.
 
 For the negative plane, the existing quaternion classifier followed by
-`Quaternion.toComplexMatrix` sends the ordered generators to `iZ, iY`, and their
-product to `iX`. Thus the two plane models use the same Pauli convention while
+{name}`Quaternion.toComplexMatrix` sends the ordered generators to $`iZ, iY`, and their
+product to $`iX`. Thus the two plane models use the same Pauli convention while
 retaining their different real algebras and signs.
 
-The positive model uses `TauCeti.realCliffordSignatureSwitchRecurrenceEquiv` and
-`CliffordAlgebra.equivOfSubsingleton`. The negative comparison uses
-`TauCeti.realCliffordZeroTwoEquivQuaternion`, `Quaternion.toComplexMatrix` and `TauCeti.pauli`.
+The positive model uses {name}`TauCeti.realCliffordSignatureSwitchRecurrenceEquiv` and
+{name}`CliffordAlgebra.equivOfSubsingleton`. The negative comparison uses
+{name}`TauCeti.realCliffordZeroTwoEquivQuaternion`, {name}`Quaternion.toComplexMatrix` and
+{name}`TauCeti.pauli`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §§1 and 4.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §§1 and 4.
 -/
 
 public section
@@ -44,8 +51,8 @@ namespace TauCeti
 local instance : Subsingleton (Fin (0 + 0) → ℝ) :=
   ⟨fun _ _ ↦ funext fun i ↦ Fin.elim0 i⟩
 
-/-- The real Pauli model of the positive Clifford plane, with generators `e₁ ↦ X`,
-`e₂ ↦ Z`. In particular the ordered bivector maps to `XZ = !![0, -1; 1, 0]`.
+/-- The real Pauli model of the positive Clifford plane, with generators $`e_1 \mapsto X`,
+$`e_2 \mapsto Z`. In particular the ordered bivector maps to $`XZ` = {lean}`!![(0 : ℝ), -1; 1, 0]`.
 This is the signature-switch model with its scalar tensor factor removed. -/
 noncomputable def realCliffordTwoZeroEquivPauli :
     CliffordAlgebra (realCliffordForm 2 0) ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℝ :=
@@ -56,7 +63,8 @@ noncomputable def realCliffordTwoZeroEquivPauli :
       (Algebra.TensorProduct.lid ℝ _))
 
 /-- The Pauli model agrees exactly with the signature-switch classifier, after the canonical
-identifications `Cl(0,0) ≃ ℝ` and `ℝ ⊗ M₂(ℝ) ≃ M₂(ℝ)`. -/
+identifications $`\operatorname{Cl}(0,0) \simeq \mathbb{R}` and
+$`\mathbb{R} \otimes M_2(\mathbb{R}) \simeq M_2(\mathbb{R})`. -/
 theorem realCliffordTwoZeroEquivPauli_eq_signatureSwitch
     (a : CliffordAlgebra (realCliffordForm 2 0)) :
     realCliffordTwoZeroEquivPauli a =
@@ -93,8 +101,8 @@ theorem realCliffordTwoZeroEquivPauli_ι (v : Fin 2 → ℝ) :
   simp only [realCliffordBottEquiv_ι, hb, hs]
   simp [hp0, hp1]
 
-/-- The Pauli model maps the vectors of `Cliff(2, 0)` onto the plane spanned by
-`X = !![0, 1; 1, 0]` and `Z = !![1, 0; 0, -1]`. -/
+/-- The Pauli model maps the vectors of $`\operatorname{Cliff}(2, 0)` onto the plane spanned by
+{forward_lean}`X = !![0, 1; 1, 0]` and {forward_lean}`Z = !![1, 0; 0, -1]`. -/
 theorem ι_range_map_realCliffordTwoZeroEquivPauli :
     (LinearMap.range (ι (realCliffordForm 2 0))).map
         realCliffordTwoZeroEquivPauli.toLinearMap =
@@ -112,7 +120,7 @@ theorem ι_range_map_realCliffordTwoZeroEquivPauli :
       ext i j
       fin_cases i <;> fin_cases j <;> simp
 
-/-- The inverse Pauli model expresses a matrix in the Clifford basis `1, e₁, e₂, e₁e₂`. -/
+/-- The inverse Pauli model expresses a matrix in the Clifford basis $`1, e_1, e_2, e_1e_2`. -/
 theorem realCliffordTwoZeroEquivPauli_symm_apply (A : Matrix (Fin 2) (Fin 2) ℝ) :
     realCliffordTwoZeroEquivPauli.symm A =
       ((A 0 0 + A 1 1) / 2) • 1 +
@@ -127,15 +135,16 @@ theorem realCliffordTwoZeroEquivPauli_symm_apply (A : Matrix (Fin 2) (Fin 2) ℝ
     simp <;> ring
 
 /-- Entrywise scalar extension of the positive-plane model gives the existing Pauli map
-on the `X,Z` coordinate plane. -/
+on the $`X,Z` coordinate plane. -/
 theorem map_realCliffordTwoZeroEquivPauli_ι (v : Fin 2 → ℝ) :
     (realCliffordTwoZeroEquivPauli (ι (realCliffordForm 2 0) v)).map
         (algebraMap ℝ ℂ) = pauli ![v 0, 0, v 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [pauli_apply]
 
-/-- The quaternion model of the negative plane has Pauli generators `e₁ ↦ iZ`, `e₂ ↦ iY`.
-The map is an embedding of real algebras, rather than an isomorphism onto all complex matrices. -/
+/-- The quaternion model of the negative plane has Pauli generators $`e_1 \mapsto iZ`,
+$`e_2 \mapsto iY`. The map is an embedding of real algebras, rather than an isomorphism onto all
+complex matrices. -/
 theorem toComplexMatrix_realCliffordZeroTwoEquivQuaternion_ι (v : Fin 2 → ℝ) :
     Quaternion.toComplexMatrix
         (realCliffordZeroTwoEquivQuaternion (ι (realCliffordForm 0 2) v)) =
@@ -144,7 +153,7 @@ theorem toComplexMatrix_realCliffordZeroTwoEquivQuaternion_ι (v : Fin 2 → ℝ
   ext i j
   fin_cases i <;> fin_cases j <;> simp [pauli_apply, Complex.ext_iff]
 
-/-- The ordered negative-plane bivector maps to `iX`, fixing the order of the Pauli triple. -/
+/-- The ordered negative-plane bivector maps to $`iX`, fixing the order of the Pauli triple. -/
 theorem toComplexMatrix_realCliffordZeroTwoEquivQuaternion_ι_mul_ι :
     Quaternion.toComplexMatrix (realCliffordZeroTwoEquivQuaternion
       (ι (realCliffordForm 0 2) (Pi.single 0 1) *

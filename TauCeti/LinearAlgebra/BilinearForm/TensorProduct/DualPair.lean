@@ -8,44 +8,51 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.TensorProduct
 public import TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup
 public import TauCeti.LinearAlgebra.TensorProduct.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal–symplectic dual pair
 
-Let `b` be a bilinear form on `V` and `ω` one on `W`, and give `V ⊗ W` the tensor product form
-`b ⊗ ω`, `(v ⊗ w, v' ⊗ w') ↦ b(v, v') ω(w, w')`. For symmetric `b` and alternating `ω` it is
-alternating (`LinearMap.BilinForm.IsSymm.tmul_isAlt`), and for nondegenerate `b`, `ω` on
-finite-dimensional vector spaces it is nondegenerate (`LinearMap.BilinForm.Nondegenerate.tmul`).
+Let $`b` be a bilinear form on $`V` and $`\omega` one on $`W`, and give $`V \otimes W` the tensor
+product form $`b \otimes \omega`, $`(v \otimes w, v' \otimes w') \mapsto b(v, v') \omega(w, w')`.
+For symmetric $`b` and alternating $`\omega` it is alternating
+({name}`LinearMap.BilinForm.IsSymm.tmul_isAlt`), and for nondegenerate $`b`, $`\omega` on
+finite-dimensional vector spaces it is nondegenerate
+({name}`LinearMap.BilinForm.Nondegenerate.tmul`).
 
-The tensor action `(g, h) ↦ g ⊗ h` maps the product of the isometry groups of `b` and `ω` into
-the isometry group of `b ⊗ ω` (`LinearMap.BilinForm.orthogonalSymplecticEmbedding`). For `b`
-symmetric and `ω` alternating, both nondegenerate on finite-dimensional vector spaces, this is
-the map `O(V) × Sp(W) → Sp(V ⊗ W)` of the orthogonal–symplectic dual pair. It is called an
-embedding by convention, but it is in general not injective. The images of the two factors
-commute. Over a field and for nonzero `V` and `W`, its kernel consists of the scalar pairs
-`(a, a⁻¹)` lying in both groups (`LinearMap.BilinForm.mem_ker_orthogonalSymplecticEmbedding_iff`),
-because `g ⊗ h = 1` forces `g` and `h` to be scalars (`TensorProduct.congr_eq_refl_iff`). In
-particular `(-1, -1)` acts trivially, and over a field with `(2 : K) ≠ 0` and for nonzero `V`
-and `W` it is a nontrivial element of the kernel.
+The tensor action $`(g, h) \mapsto g \otimes h` maps the product of the isometry groups of $`b` and
+$`\omega` into the isometry group of $`b \otimes \omega`
+({forward}`LinearMap.BilinForm.orthogonalSymplecticEmbedding`). For $`b` symmetric and $`\omega`
+alternating, both nondegenerate on finite-dimensional vector spaces, this is the map
+$`\operatorname{O}(V) \times \operatorname{Sp}(W) \to \operatorname{Sp}(V \otimes W)` of the
+orthogonal–symplectic dual pair. It is called an embedding by convention, but it is in general not
+injective. The images of the two factors commute. Over a field and for nonzero $`V` and $`W`, its
+kernel consists of the scalar pairs $`(a, a^{-1})` lying in both groups
+({forward}`LinearMap.BilinForm.mem_ker_orthogonalSymplecticEmbedding_iff`), because
+$`g \otimes h = 1` forces $`g` and $`h` to be scalars ({name}`TensorProduct.congr_eq_refl_iff`). In
+particular $`(-1, -1)` acts trivially, and over a field with $`(2 : K) \ne 0` and for nonzero $`V`
+and $`W` it is a nontrivial element of the kernel.
 
 Tensoring two alternating forms instead gives a symmetric form
-(`LinearMap.BilinForm.IsAlt.tmul_isSymm`), which need not be alternating
-(`LinearMap.BilinForm.tmul_apply_tmul_sub_tmul_self`).
+({name}`LinearMap.BilinForm.IsAlt.tmul_isSymm`), which need not be alternating
+({name}`LinearMap.BilinForm.tmul_apply_tmul_sub_tmul_self`).
 
 ## Main definitions
 
-* `LinearMap.BilinForm.orthogonalSymplecticEmbedding`: the tensor action of the product of the
-  isometry groups on `V ⊗ W`.
+* {forward}`LinearMap.BilinForm.orthogonalSymplecticEmbedding`: the tensor action of the product of
+  the isometry groups on $`V \otimes W`.
 
 ## Main results
 
-* `LinearMap.BilinForm.commute_orthogonalSymplecticEmbedding`: the two factors commute.
-* `LinearMap.BilinForm.mem_ker_orthogonalSymplecticEmbedding_iff`: the kernel is the scalar
-  pairs `(a, a⁻¹)`.
+* {forward}`LinearMap.BilinForm.commute_orthogonalSymplecticEmbedding`: the two factors commute.
+* {forward}`LinearMap.BilinForm.mem_ker_orthogonalSymplecticEmbedding_iff`: the kernel is the scalar
+  pairs $`(a, a^{-1})`.
 
 ## References
 
-* S. Kudla, *Notes on the local theta correspondence* (1996), II.1.
+* S. Kudla, _Notes on the local theta correspondence_ (1996), II.1.
 -/
 
 public section
@@ -71,12 +78,13 @@ theorem congr_mem_isometryGroup_tmul {g : V ≃ₗ[K] V} {h : W ≃ₗ[K] W}
       LinearMap.mem_isometryGroup_iff.mp hg, LinearMap.mem_isometryGroup_iff.mp hh]
   exact LinearMap.mem_isometryGroup_iff.mpr fun x y ↦ congr($this x y)
 
-/-- The **orthogonal–symplectic embedding**: the tensor action `(g, h) ↦ g ⊗ h` of the product of
-the isometry groups of `b` and `ω` on `V ⊗ W`, as a homomorphism into the isometry group of
-`b ⊗ ω`. For symmetric `b` and alternating `ω`, both nondegenerate on finite-dimensional vector
-spaces, this is `O(V) × Sp(W) → Sp(V ⊗ W)`. The name is conventional: the map is in general
-not injective: over a field with `(2 : K) ≠ 0` and for nonzero `V` and `W`, `(-1, -1)` is a
-nontrivial element of its kernel. -/
+/-- The *orthogonal–symplectic embedding*: the tensor action $`(g, h) \mapsto g \otimes h` of the
+product of the isometry groups of {lean}`b` and {lean}`ω` on $`V \otimes W`, as a homomorphism into
+the isometry group of $`b \otimes \omega`. For symmetric {lean}`b` and alternating {lean}`ω`, both
+nondegenerate on finite-dimensional vector spaces, this is
+$`\operatorname{O}(V) \times \operatorname{Sp}(W) \to \operatorname{Sp}(V \otimes W)`. The name is
+conventional: the map is in general not injective: over a field with $`(2 : K) \ne 0` and for
+nonzero {lean}`V` and {lean}`W`, $`(-1, -1)` is a nontrivial element of its kernel. -/
 noncomputable def orthogonalSymplecticEmbedding :
     b.isometryGroup × ω.isometryGroup →* (b.tmul ω).isometryGroup where
   toFun p :=
@@ -84,14 +92,15 @@ noncomputable def orthogonalSymplecticEmbedding :
   map_one' := Subtype.ext TensorProduct.congr_refl_refl
   map_mul' _ _ := Subtype.ext (TensorProduct.congr_mul ..)
 
-/-- The underlying automorphism of `orthogonalSymplecticEmbedding b ω p` is `p.1 ⊗ p.2`. -/
+/-- The underlying automorphism of {lean}`orthogonalSymplecticEmbedding b ω p` is
+{lean}`TensorProduct.congr (p.1 : V ≃ₗ[K] V) (p.2 : W ≃ₗ[K] W)`. -/
 @[simp]
 theorem coe_orthogonalSymplecticEmbedding (p : b.isometryGroup × ω.isometryGroup) :
     (orthogonalSymplecticEmbedding b ω p : V ⊗[K] W ≃ₗ[K] V ⊗[K] W) =
       TensorProduct.congr (p.1 : V ≃ₗ[K] V) (p.2 : W ≃ₗ[K] W) :=
   (rfl)
 
-/-- The tensor action on pure tensors: `(g, h)` sends `v ⊗ w` to `g v ⊗ h w`. -/
+/-- The tensor action on pure tensors: $`(g, h)` sends $`v \otimes w` to $`g v \otimes h w`. -/
 theorem orthogonalSymplecticEmbedding_apply_tmul (p : b.isometryGroup × ω.isometryGroup)
     (v : V) (w : W) :
     (orthogonalSymplecticEmbedding b ω p : V ⊗[K] W ≃ₗ[K] V ⊗[K] W) (v ⊗ₜ w) =
@@ -113,7 +122,7 @@ variable {K V W : Type*} [CommRing K] [AddCommGroup V] [Module K V] [AddCommGrou
 
 variable (b : BilinForm K V) (ω : BilinForm K W)
 
-/-- The pair `(-1, -1)` acts trivially on `V ⊗ W`. -/
+/-- The pair $`(-1, -1)` acts trivially on $`V \otimes W`. -/
 theorem neg_one_mem_ker_orthogonalSymplecticEmbedding :
     (⟨LinearEquiv.neg K, b.neg_mem_isometryGroup⟩, ⟨LinearEquiv.neg K, ω.neg_mem_isometryGroup⟩) ∈
       (orthogonalSymplecticEmbedding b ω).ker := by
@@ -128,8 +137,8 @@ section Field
 variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
   (b : BilinForm K V) (ω : BilinForm K W)
 
-/-- **Kernel of the dual pair.** For nonzero `V` and `W`, `(g, h)` acts trivially on `V ⊗ W`
-exactly when `g = a` and `h = a⁻¹` for a unit scalar `a`. -/
+/-- *Kernel of the dual pair.* For nonzero {lean}`V` and {lean}`W`, $`(g, h)` acts trivially on
+$`V \otimes W` exactly when $`g = a` and $`h = a^{-1}` for a unit scalar $`a`. -/
 theorem mem_ker_orthogonalSymplecticEmbedding_iff [Nontrivial V] [Nontrivial W]
     (p : b.isometryGroup × ω.isometryGroup) :
     p ∈ (orthogonalSymplecticEmbedding b ω).ker ↔

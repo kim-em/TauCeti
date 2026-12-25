@@ -14,12 +14,12 @@ set_option doc.verso true
 /-!
 # Positive-semidefinite bilinear forms
 
-This file records a pointwise characterization of positive semidefiniteness for symmetric
-bilinear forms. It converts `IsPosSemidef` into diagonal nonnegativity, the form consumed by
-quadratic-form signature criteria and other pointwise positivity arguments. Over an ordered ring,
-it also bounds the value of a form with nonnegative diagonal on a sum of $`k` vectors by $`k` times
-the sum of their values, the inequality `‖x₁ + ⋯ + xₖ‖² ≤ k (‖x₁‖² + ⋯ + ‖xₖ‖²)` of inner
-product spaces.
+This file records a pointwise characterization of positive semidefiniteness for symmetric bilinear
+forms. It converts {name}`LinearMap.BilinForm.IsPosSemidef` into diagonal nonnegativity, the form
+consumed by quadratic-form signature criteria and other pointwise positivity arguments. Over an
+ordered ring, it also bounds the value of a form with nonnegative diagonal on a sum of $`k` vectors
+by $`k` times the sum of their values, the inequality
+$`\|x_1 + \cdots + x_k\|^2 \le k (\|x_1\|^2 + \cdots + \|x_k\|^2)` of inner product spaces.
 
 ## Main results
 

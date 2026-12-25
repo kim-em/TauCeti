@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Norm
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Pin.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # The Clifford norm on the Pin group
 

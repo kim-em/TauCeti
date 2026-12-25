@@ -15,6 +15,8 @@ import TauCeti.LinearAlgebra.Eigenspace.Minpoly
 import TauCeti.LinearAlgebra.QuadraticForm.PosDef
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
 
+set_option doc.verso true
+
 /-!
 # The spectral theorem over a real closed field
 
@@ -22,8 +24,8 @@ A self-adjoint endomorphism for a positive definite symmetric bilinear form has 
 orthonormal eigenbasis. This gives orthogonal diagonalization of symmetric matrices even
 over nonarchimedean real closed fields.
 
-The eigenvalue argument uses `Polynomial.exists_sq_add_C_sq_dvd_of_forall_not_isRoot` and
-`Module.End.exists_ne_zero_aeval_apply_eq_zero_of_dvd_minpoly`. A rootless minimal
+The eigenvalue argument uses {name}`Polynomial.exists_sq_add_C_sq_dvd_of_forall_not_isRoot` and
+{name}`Module.End.exists_ne_zero_aeval_apply_eq_zero_of_dvd_minpoly`. A rootless minimal
 polynomial would give a nonzero vector killed by a sum of a self-adjoint square and a
 strictly positive scalar. Pairing with that vector rules this out.
 -/
@@ -107,7 +109,7 @@ private theorem exists_orthonormal_eigenvectors (n : ℕ) (hn : finrank R V = n)
       | zero => simpa using hx
       | succ i => simpa using congrArg Subtype.val (hd i)
 
-/-- **Spectral theorem over a real closed field.** An endomorphism self-adjoint for a
+/-- *Spectral theorem over a real closed field.* An endomorphism self-adjoint for a
 positive definite symmetric bilinear form admits an orthonormal basis of eigenvectors. -/
 theorem exists_orthonormal_eigenbasis (hf : B.IsSelfAdjoint f) (hs : B.IsSymm)
     (hp : B.toQuadraticMap.PosDef) {ι : Type*} [Fintype ι] [DecidableEq ι]

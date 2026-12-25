@@ -9,41 +9,45 @@ public import Mathlib.LinearAlgebra.SymplecticGroup
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.BaseChange
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.EvenUnitary
 import TauCeti.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even unitary carrier as a symplectic group
 
-An algebra isomorphism from the even Clifford algebra `C₀` to a matrix algebra of even size which
-carries reversal `σ` to the standard symplectic adjoint `X ↦ J⁻¹ Xᵀ J = -(J Xᵀ J)` identifies the
-reverse-unitary carrier `U(C₀, σ)` with Mathlib's `Matrix.symplecticGroup`. This is a
-specialisation of `CliffordAlgebra.evenUnitaryGroupEquivOfAlgEquiv`, valid over any commutative
-ring and with no assumption on the dimension.
+An algebra isomorphism from the even Clifford algebra $`C_0` to a matrix algebra of even size which
+carries reversal $`\sigma` to the standard symplectic adjoint $`X \mapsto J^{-1} X^T J = -(J X^T J)`
+identifies the reverse-unitary carrier $`U(C_0, \sigma)` with Mathlib's
+{name}`Matrix.symplecticGroup`. This is a specialisation of
+{name}`CliffordAlgebra.evenUnitaryGroupEquivOfAlgEquiv`, valid over any commutative ring and with no
+assumption on the dimension.
 
-When `C₀` only becomes a matrix algebra after extending scalars to an `R`-algebra `A`, the same
-transport is applied there: an isomorphism `C₀ ⊗ A ≃ M(A)` carrying the extended reversal to the
-symplectic adjoint maps `U(C₀, σ)` into the symplectic group over `A`. For a faithful flat
-extension this map is injective, and its image is exactly the set of symplectic matrices whose
-preimage in `C₀ ⊗ A` comes from `C₀`. This is how `U(C₀, σ)` is read as the group `Sp(C₀, σ)` of
-a twisted form of the symplectic group.
+When $`C_0` only becomes a matrix algebra after extending scalars to an $`R`-algebra $`A`, the same
+transport is applied there: an isomorphism $`C_0 \otimes A \simeq M(A)` carrying the extended
+reversal to the symplectic adjoint maps $`U(C_0, \sigma)` into the symplectic group over $`A`. For a
+faithful flat extension this map is injective, and its image is exactly the set of symplectic
+matrices whose preimage in $`C_0 \otimes A` comes from $`C_0`. This is how $`U(C_0, \sigma)` is read
+as the group $`\operatorname{Sp}(C_0, \sigma)` of a twisted form of the symplectic group.
 
 ## Main definitions
 
-* `CliffordAlgebra.evenUnitaryGroupEquivSymplecticGroup`: an algebra isomorphism from `C₀` to a
-  matrix algebra carrying `σ` to the symplectic adjoint identifies `U(C₀, σ)` with the symplectic
-  group.
-* `CliffordAlgebra.evenUnitaryGroupToSymplecticGroup`: the same after extension of scalars, a
-  homomorphism from `U(C₀, σ)` to the symplectic group over the extension.
+* {forward}`CliffordAlgebra.evenUnitaryGroupEquivSymplecticGroup`: an algebra isomorphism from
+  $`C_0` to a matrix algebra carrying $`\sigma` to the symplectic adjoint identifies
+  $`U(C_0, \sigma)` with the symplectic group.
+* {forward}`CliffordAlgebra.evenUnitaryGroupToSymplecticGroup`: the same after extension of scalars,
+  a homomorphism from $`U(C_0, \sigma)` to the symplectic group over the extension.
 
 ## Main results
 
-* `CliffordAlgebra.evenUnitaryGroupToSymplecticGroup_injective`: the map is injective for faithful
-  flat extensions.
-* `CliffordAlgebra.mem_range_evenUnitaryGroupToSymplecticGroup_iff`: its image consists of the
-  symplectic matrices whose preimage under the splitting is defined over `R`.
+* {forward}`CliffordAlgebra.evenUnitaryGroupToSymplecticGroup_injective`: the map is injective for
+  faithful flat extensions.
+* {forward}`CliffordAlgebra.mem_range_evenUnitaryGroupToSymplecticGroup_iff`: its image consists of
+  the symplectic matrices whose preimage under the splitting is defined over $`R`.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §8.D.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §8.D.
 -/
 
 public section
@@ -56,8 +60,8 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (Q : Quadratic
   {l : Type*} [Fintype l] [DecidableEq l]
 
 /-- An algebra isomorphism from the even Clifford algebra to a matrix algebra of even size which
-carries reversal to the symplectic adjoint `X ↦ -(J Xᵀ J)` identifies the even unitary carrier
-`U(C₀, σ)` with the symplectic group. -/
+carries reversal to the symplectic adjoint $`X \mapsto -(J X^T J)` identifies the even unitary
+carrier $`U(C_0, \sigma)` with the symplectic group. -/
 noncomputable def evenUnitaryGroupEquivSymplecticGroup
     (e : even Q ≃ₐ[R] Matrix (l ⊕ l) (l ⊕ l) R)
     (he : ∀ x, e (reverseEven Q x) = -(J l R * (e x)ᵀ * J l R)) :
@@ -94,11 +98,11 @@ section BaseChange
 
 variable {A : Type*} [CommRing A] [Algebra R A] [Invertible (2 : R)]
 
-/-- An algebra isomorphism from the scalar-extended even Clifford algebra `C₀ ⊗ A` to a matrix
-algebra of even size which carries reversal to the symplectic adjoint `X ↦ -(J Xᵀ J)` maps the
-even unitary carrier `U(C₀, σ)` into the symplectic group over `A`: extend scalars by
-`CliffordAlgebra.evenUnitaryGroupBaseChange`, then apply
-`CliffordAlgebra.evenUnitaryGroupEquivSymplecticGroup`. -/
+/-- An algebra isomorphism from the scalar-extended even Clifford algebra $`C_0 \otimes A` to a
+matrix algebra of even size which carries reversal to the symplectic adjoint $`X \mapsto -(J X^T J)`
+maps the even unitary carrier $`U(C_0, \sigma)` into the symplectic group over {lean}`A`: extend
+scalars by {name}`CliffordAlgebra.evenUnitaryGroupBaseChange`, then apply
+{name}`CliffordAlgebra.evenUnitaryGroupEquivSymplecticGroup`. -/
 noncomputable def evenUnitaryGroupToSymplecticGroup
     (e : even (Q.baseChange A) ≃ₐ[A] Matrix (l ⊕ l) (l ⊕ l) A)
     (he : ∀ x, e (reverseEven (Q.baseChange A) x) = -(J l A * (e x)ᵀ * J l A)) :
@@ -117,7 +121,7 @@ theorem coe_evenUnitaryGroupToSymplecticGroup_apply
       e (evenUnitaryGroupEvenPart (Q.baseChange A) (evenUnitaryGroupBaseChange Q x)) := by
   simp [evenUnitaryGroupToSymplecticGroup]
 
-/-- The map from `U(C₀, σ)` to the symplectic group over a faithful flat extension is
+/-- The map from $`U(C_0, \sigma)` to the symplectic group over a faithful flat extension is
 injective. -/
 theorem evenUnitaryGroupToSymplecticGroup_injective [FaithfulSMul R A]
     [Module.Flat R (CliffordAlgebra Q)]
@@ -127,9 +131,10 @@ theorem evenUnitaryGroupToSymplecticGroup_injective [FaithfulSMul R A]
   (evenUnitaryGroupEquivSymplecticGroup (Q.baseChange A) e he).injective.comp
     (evenUnitaryGroupBaseChange_injective Q)
 
-/-- **The image of `U(C₀, σ)` in the symplectic group over a splitting extension.** Over a
-faithful flat extension `A` splitting `(C₀, σ)` symplectically, a symplectic matrix `g` comes from
-an even unitary element exactly when its preimage in `C₀ ⊗ A` lies in the image of `C₀`. -/
+/-- *The image of $`U(C_0, \sigma)` in the symplectic group over a splitting extension.* Over a
+faithful flat extension {lean}`A` splitting $`(C_0, \sigma)` symplectically, a symplectic matrix
+{lean}`g` comes from an even unitary element exactly when its preimage in $`C_0 \otimes A` lies in
+the image of $`C_0`. -/
 theorem mem_range_evenUnitaryGroupToSymplecticGroup_iff [FaithfulSMul R A]
     [Module.Flat R (CliffordAlgebra Q)]
     (e : even (Q.baseChange A) ≃ₐ[A] Matrix (l ⊕ l) (l ⊕ l) A)

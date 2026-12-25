@@ -12,53 +12,64 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Split.BaseChange
 public import TauCeti.RepresentationTheory.Spin.Polarization.Split.Even
 import Mathlib.Tactic.FinCases
 import TauCeti.Algebra.Algebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even Clifford algebra of the split quaternary form
 
-Let `R` be a commutative ring and `q₄ = TauCeti.splitEvenForm R 2` the split quadratic form
-`(φ, x) ↦ φ x` on `(R²)* × R²`. Its even Clifford algebra is the product `M₂(R) × M₂(R)` of two
-matrix algebras. No hypothesis on `2` is needed, so this holds over `ℤ`.
+Let $`R` be a commutative ring and $`q_4 = \operatorname{splitEvenForm}(R, 2)` the split quadratic
+form $`(\varphi, x) \mapsto \varphi x` on $`(R^2)^* \times R^2`. Its even Clifford algebra is the
+product $`M_2(R) \times M_2(R)` of two matrix algebras. No hypothesis on $`2` is needed, so this
+holds over $`\mathbb{Z}`.
 
-Write `φ₀ = φ e₀`, `φ₁ = φ e₁` for the coordinates of `φ` on the standard basis `e₀, e₁` of `R²`,
-and set `B(φ, x) = !![φ₀, φ₁; -x₁, x₀]` and `C(φ, x) = !![x₀, -φ₁; x₁, φ₀]`, the adjugate of
-`B(φ, x)`. Both products `B C` and `C B` are `q₄(φ, x)` times the identity. In terms of the
-spinor module `⋀ R²`, on which `x` acts by exterior multiplication and `φ` by contraction, `C` is
-the action of a vector from the even part `⟨1, e₀ ∧ e₁⟩` to the odd part `⟨e₀, e₁⟩` and `B` the
-action from the odd part back to the even part. Hence `ι m₁ ι m₂ ↦ (B m₁ C m₂, C m₁ B m₂)` defines
-an algebra map from the even Clifford algebra to `M₂(R) × M₂(R)`, its action on the two halves of
-the spinor module.
+Write $`\varphi_0 = \varphi e_0`, $`\varphi_1 = \varphi e_1` for the coordinates of $`\varphi` on
+the standard basis $`e_0, e_1` of $`R^2`, and set
+$`B(\varphi, x) = \begin{pmatrix} \varphi_0 & \varphi_1 \\ -x_1 & x_0 \end{pmatrix}` and
+$`C(\varphi, x) = \begin{pmatrix} x_0 & -\varphi_1 \\ x_1 & \varphi_0 \end{pmatrix}`, the adjugate
+of $`B(\varphi, x)`. Both products $`B C` and $`C B` are $`q_4(\varphi, x)` times the identity. In
+terms of the spinor module $`\bigwedge R^2`, on which $`x` acts by exterior multiplication and
+$`\varphi` by contraction, $`C` is the action of a vector from the even part
+$`\langle1, e_0 \land e_1\rangle` to the odd part $`\langle e_0, e_1\rangle` and $`B` the action
+from the odd part back to the even part. Hence
+$`\iota m_1 \iota m_2 \mapsto (B m_1 C m_2, C m_1 B m_2)` defines an algebra map from the even
+Clifford algebra to $`M_2(R) \times M_2(R)`, its action on the two halves of the spinor module.
 
-For the inverse, write `aᵢ = ι (0, eᵢ)` and `bᵢ = ι (εᵢ, 0)`, so that `aᵢ² = bᵢ² = 0`, distinct
-generators anticommute, and `aᵢ bᵢ + bᵢ aᵢ = 1`. The even elements `b₀a₀b₁a₁`, `b₁b₀`, `a₀a₁`,
-`a₀b₀a₁b₁` form a system of matrix units for the first factor, and `a₀b₀b₁a₁`, `a₀b₁`, `a₁b₀`,
-`b₀a₀a₁b₁` one for the second factor, the two systems being orthogonal with total sum `1`.
-They define an algebra map from `M₂(R) × M₂(R)` back to the even Clifford algebra.
+For the inverse, write $`a_i = \iota (0, e_i)` and $`b_i = \iota (\varepsilon_i, 0)`, so that
+$`a_i^2 = b_i^2 = 0`, distinct generators anticommute, and $`a_i b_i + b_i a_i = 1`. The even
+elements $`b_0a_0b_1a_1`, $`b_1b_0`, $`a_0a_1`, $`a_0b_0a_1b_1` form a system of matrix units for
+the first factor, and $`a_0b_0b_1a_1`, $`a_0b_1`, $`a_1b_0`, $`b_0a_0a_1b_1` one for the second
+factor, the two systems being orthogonal with total sum $`1`. They define an algebra map from
+$`M_2(R) \times M_2(R)` back to the even Clifford algebra.
 
-The equivalence is natural in `R`: along an algebra `R → S`, the base change map
-`TauCeti.splitEvenEvenBaseChange` of even Clifford algebras, `ι m₁ ι m₂ ↦ ι m₁_S ι m₂_S`,
-corresponds to applying `R → S` to the matrix entries.
+The equivalence is natural in $`R`: along an algebra $`R \to S`, the base change map
+{name}`TauCeti.splitEvenEvenBaseChange` of even Clifford algebras,
+$`\iota m_1 \iota m_2 \mapsto \iota {m_1}_S \iota {m_2}_S`, corresponds to applying $`R \to S` to
+the matrix entries.
 
 ## Main definitions
 
-* `TauCeti.splitEvenTwoToMatrix`: the linear map `(φ, x) ↦ !![φ₀, φ₁; -x₁, x₀]`.
-* `TauCeti.splitEvenTwoToMatrixAdj`: the linear map `(φ, x) ↦ !![x₀, -φ₁; x₁, φ₀]`.
-* `TauCeti.splitEvenTwoEvenEquivMatrixProd`: the equivalence
-  `CliffordAlgebra.even (splitEvenForm R 2) ≃ₐ[R] M₂(R) × M₂(R)`.
+* {forward}`TauCeti.splitEvenTwoToMatrix`: the linear map
+  $`(\varphi, x) \mapsto \begin{pmatrix} \varphi_0 & \varphi_1 \\ -x_1 & x_0 \end{pmatrix}`.
+* {forward}`TauCeti.splitEvenTwoToMatrixAdj`: the linear map
+  $`(\varphi, x) \mapsto \begin{pmatrix} x_0 & -\varphi_1 \\ x_1 & \varphi_0 \end{pmatrix}`.
+* {forward}`TauCeti.splitEvenTwoEvenEquivMatrixProd`: the $`R`-algebra equivalence
+  $`\operatorname{even}(\operatorname{splitEvenForm}(R, 2)) \simeq_{a[R]} M_2(R) \times M_2(R)`.
 
 ## Main results
 
-* `TauCeti.splitEvenTwoEvenEquivMatrixProd_ι`: the equivalence sends the even element `ι m₁ ι m₂`
-  to the pair of matrices `(B m₁ C m₂, C m₁ B m₂)`.
-* `TauCeti.splitEvenTwoEvenEquivMatrixProd_comp_splitEvenEvenBaseChange`: naturality of the
-  equivalence in `R`, as an equality of algebra maps, and
-  `TauCeti.splitEvenTwoEvenEquivMatrixProd_splitEvenEvenBaseChange` its pointwise form.
+* {forward}`TauCeti.splitEvenTwoEvenEquivMatrixProd_ι`: the equivalence sends the even element
+  $`\iota m_1 \iota m_2` to the pair of matrices $`(B m_1 C m_2, C m_1 B m_2)`.
+* {forward}`TauCeti.splitEvenTwoEvenEquivMatrixProd_comp_splitEvenEvenBaseChange`: naturality of the
+  equivalence in $`R`, as an equality of algebra maps, and
+  {forward}`TauCeti.splitEvenTwoEvenEquivMatrixProd_splitEvenEvenBaseChange` its pointwise form.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
-* M.-A. Knus, *Quadratic and Hermitian Forms over Rings* (1991), Chapter IV.
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
+* M.-A. Knus, _Quadratic and Hermitian Forms over Rings_ (1991), Chapter IV.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §15.
 -/
 
 public section
@@ -71,9 +82,9 @@ open _root_.CliffordAlgebra
 
 variable (R : Type*) [CommRing R]
 
-/-- The matrix `!![φ₀, φ₁; -x₁, x₀]` of a vector `(φ, x)` of the split quaternary space, where
-`φᵢ = φ eᵢ`. It maps the odd half `⟨e₀, e₁⟩` of the spinor module to the even half
-`⟨1, e₀ ∧ e₁⟩`. -/
+/-- The matrix {forward_lean}`!![φ₀, φ₁; -x₁, x₀]` of a vector $`(\varphi, x)` of the split
+quaternary space, where $`\varphi_i = \varphi e_i`. It maps the odd half $`\langle e_0, e_1\rangle`
+of the spinor module to the even half $`\langle1, e_0 \land e_1\rangle`. -/
 noncomputable def splitEvenTwoToMatrix :
     SplitEvenSpace R 2 →ₗ[R] Matrix (Fin 2) (Fin 2) R where
   toFun m := !![m.1 (Pi.single 0 1), m.1 (Pi.single 1 1); -m.2 1, m.2 0]
@@ -84,15 +95,18 @@ noncomputable def splitEvenTwoToMatrix :
     ext i j
     fin_cases i <;> fin_cases j <;> simp
 
-/-- The matrix of `(φ, x)` is `!![φ e₀, φ e₁; -x₁, x₀]`. -/
+/-- The matrix of $`(\varphi, x)` is
+$`\begin{pmatrix} \varphi e_0 & \varphi e_1 \\ -x_1 & x_0 \end{pmatrix}`. -/
 @[simp]
 theorem splitEvenTwoToMatrix_apply (m : SplitEvenSpace R 2) :
     splitEvenTwoToMatrix R m = !![m.1 (Pi.single 0 1), m.1 (Pi.single 1 1); -m.2 1, m.2 0] :=
   (rfl)
 
-/-- The matrix `!![x₀, -φ₁; x₁, φ₀]` of a vector `(φ, x)` of the split quaternary space, the
-adjugate of `splitEvenTwoToMatrix R (φ, x)`. It maps the even half `⟨1, e₀ ∧ e₁⟩` of the spinor
-module to the odd half `⟨e₀, e₁⟩`. -/
+/-- The matrix {forward_lean}`!![x₀, -φ₁; x₁, φ₀]` of a vector $`(\varphi, x)` of the split
+quaternary space, the adjugate of $`\operatorname{splitEvenTwoToMatrix}(R, (\varphi, x))`. It maps
+the even half $`\langle1, e_0 \land e_1\rangle` of the spinor module to the odd half
+$`\langle e_0, e_1\rangle`.
+-/
 noncomputable def splitEvenTwoToMatrixAdj :
     SplitEvenSpace R 2 →ₗ[R] Matrix (Fin 2) (Fin 2) R where
   toFun m := !![m.2 0, -m.1 (Pi.single 1 1); m.2 1, m.1 (Pi.single 0 1)]
@@ -103,13 +117,14 @@ noncomputable def splitEvenTwoToMatrixAdj :
     ext i j
     fin_cases i <;> fin_cases j <;> simp
 
-/-- The adjugate matrix of `(φ, x)` is `!![x₀, -φ e₁; x₁, φ e₀]`. -/
+/-- The adjugate matrix of $`(\varphi, x)` is
+$`\begin{pmatrix} x_0 & -\varphi e_1 \\ x_1 & \varphi e_0 \end{pmatrix}`. -/
 @[simp]
 theorem splitEvenTwoToMatrixAdj_apply (m : SplitEvenSpace R 2) :
     splitEvenTwoToMatrixAdj R m = !![m.2 0, -m.1 (Pi.single 1 1); m.2 1, m.1 (Pi.single 0 1)] :=
   (rfl)
 
-/-- `splitEvenTwoToMatrixAdj` is the adjugate of `splitEvenTwoToMatrix`. -/
+/-- {name}`splitEvenTwoToMatrixAdj` is the adjugate of {name}`splitEvenTwoToMatrix`. -/
 theorem splitEvenTwoToMatrixAdj_eq_adjugate (m : SplitEvenSpace R 2) :
     splitEvenTwoToMatrixAdj R m = (splitEvenTwoToMatrix R m).adjugate := by
   rw [Matrix.adjugate_fin_two]
@@ -122,28 +137,28 @@ private theorem splitEvenForm_two_apply (m : SplitEvenSpace R 2) :
   conv_lhs => rw [pi_eq_sum_univ' m.2, Fin.sum_univ_two]
   simp [mul_comm]
 
-/-- The determinant of the matrix of `(φ, x)` is `q₄(φ, x) = φ x`. -/
+/-- The determinant of the matrix of $`(\varphi, x)` is $`q_4(\varphi, x) = \varphi x`. -/
 theorem det_splitEvenTwoToMatrix (m : SplitEvenSpace R 2) :
     (splitEvenTwoToMatrix R m).det = splitEvenForm R 2 m := by
   rw [splitEvenForm_two_apply, splitEvenTwoToMatrix_apply, Matrix.det_fin_two_of]
   ring
 
-/-- `B(m) C(m) = q₄(m) • 1`. -/
+/-- $`B(m) C(m) = q_4(m) \cdot 1`. -/
 theorem splitEvenTwoToMatrix_mul_splitEvenTwoToMatrixAdj (m : SplitEvenSpace R 2) :
     splitEvenTwoToMatrix R m * splitEvenTwoToMatrixAdj R m =
       algebraMap R _ (splitEvenForm R 2 m) := by
   rw [splitEvenTwoToMatrixAdj_eq_adjugate, Matrix.mul_adjugate, det_splitEvenTwoToMatrix,
     Algebra.algebraMap_eq_smul_one]
 
-/-- `C(m) B(m) = q₄(m) • 1`. -/
+/-- $`C(m) B(m) = q_4(m) \cdot 1`. -/
 theorem splitEvenTwoToMatrixAdj_mul_splitEvenTwoToMatrix (m : SplitEvenSpace R 2) :
     splitEvenTwoToMatrixAdj R m * splitEvenTwoToMatrix R m =
       algebraMap R _ (splitEvenForm R 2 m) := by
   rw [splitEvenTwoToMatrixAdj_eq_adjugate, Matrix.adjugate_mul, det_splitEvenTwoToMatrix,
     Algebra.algebraMap_eq_smul_one]
 
-/-- The bilinear map `(m₁, m₂) ↦ (B m₁ C m₂, C m₁ B m₂)`, which satisfies the relations of the
-even Clifford algebra. -/
+/-- The bilinear map $`(m_1, m_2) \mapsto (B m_1 C m_2, C m_1 B m_2)`, which satisfies the relations
+of the even Clifford algebra. -/
 private noncomputable def splitEvenTwoEvenHom :
     EvenHom (splitEvenForm R 2) (Matrix (Fin 2) (Fin 2) R × Matrix (Fin 2) (Fin 2) R) where
   bilin := LinearMap.mk₂ R
@@ -180,10 +195,11 @@ private theorem splitEvenTwoEvenToMatrixProd_ι (m₁ m₂ : SplitEvenSpace R 2)
 
 /-! ### Generators and their relations -/
 
-/-- The vector `aᵢ = (0, eᵢ)`. -/
+/-- The vector $`a_i = (0, e_i)`. -/
 private noncomputable def vecA (i : Fin 2) : SplitEvenSpace R 2 := (0, Pi.single i 1)
 
-/-- The vector `bᵢ = (εᵢ, 0)`, with `εᵢ` the `i`-th coordinate function. -/
+/-- The vector $`b_i = (\varepsilon_i, 0)`, with $`\varepsilon_i` the {lean}`i`-th coordinate
+function. -/
 private noncomputable def vecB (i : Fin 2) : SplitEvenSpace R 2 := (LinearMap.proj i, 0)
 
 private theorem eq_vec (m : SplitEvenSpace R 2) :
@@ -206,7 +222,7 @@ private theorem vecA_snd (i : Fin 2) : (vecA R i).2 = Pi.single i 1 := rfl
 private theorem vecB_fst (i : Fin 2) : (vecB R i).1 = LinearMap.proj i := rfl
 private theorem vecB_snd (i : Fin 2) : (vecB R i).2 = 0 := rfl
 
-/-- The vectors `aᵢ` and `bᵢ` span `SplitEvenSpace R 2`. -/
+/-- The vectors $`a_i` and $`b_i` span {lean}`SplitEvenSpace R 2`. -/
 private theorem span_range_vec :
     Submodule.span R (Set.range (Sum.elim (vecA R) (vecB R))) = ⊤ := by
   refine Submodule.eq_top_iff'.2 fun m ↦ ?_
@@ -218,9 +234,9 @@ private theorem span_range_vec :
     (Submodule.smul_mem _ _ (h (.inl 1)))) (Submodule.smul_mem _ _ (h (.inr 0))))
     (Submodule.smul_mem _ _ (h (.inr 1)))
 
-/-- The generator `aᵢ = ι (0, eᵢ)`. -/
+/-- The generator $`a_i = \iota (0, e_i)`. -/
 private noncomputable def cA (i : Fin 2) : CliffordAlgebra (splitEvenForm R 2) := ι _ (vecA R i)
-/-- The generator `bᵢ = ι (εᵢ, 0)`. -/
+/-- The generator $`b_i = \iota (\varepsilon_i, 0)`. -/
 private noncomputable def cB (i : Fin 2) : CliffordAlgebra (splitEvenForm R 2) := ι _ (vecB R i)
 
 private theorem ι_vecA (i : Fin 2) : ι (splitEvenForm R 2) (vecA R i) = cA R i := rfl
@@ -299,12 +315,13 @@ attribute [local simp] ι_vecA ι_vecB cA_mul_cA cB_mul_cB cA_one_mul_cA_zero
 
 /-! ### Matrix units -/
 
-/-- The even element `ι m₁ ι m₂`. -/
+/-- The even element $`\iota m_1 \iota m_2`. -/
 private noncomputable abbrev pair (m₁ m₂ : SplitEvenSpace R 2) : even (splitEvenForm R 2) :=
   (even.ι _).bilin m₁ m₂
 
-/-- The matrix units: `unit 0 i j` and `unit 1 i j` act as the matrix unit `Eᵢⱼ` on the even and
-odd halves of the spinor module respectively, and by zero on the other half. -/
+/-- The matrix units: $`\operatorname{unit}(0, i, j)` and $`\operatorname{unit}(1, i, j)` act as the
+matrix unit $`E_{ij}` on the even and odd halves of the spinor module respectively, and by zero on
+the other half. -/
 private noncomputable def unit : Fin 2 → Fin 2 → Fin 2 → even (splitEvenForm R 2)
   | 0, 0, 0 => pair R (vecB R 0) (vecA R 0) * pair R (vecB R 1) (vecA R 1)
   | 0, 0, 1 => pair R (vecB R 1) (vecB R 0)
@@ -326,8 +343,8 @@ private theorem sum_unit :
   apply Subtype.ext
   simp [unit, ← mul_assoc, sub_add, sub_sub]
 
-/-- The inverse map, sending the matrix units of the two factors to the matrix units `unit 0` and
-`unit 1`. -/
+/-- The inverse map, sending the matrix units of the two factors to the matrix units
+{lean}`unit R 0` and {lean}`unit R 1`. -/
 private noncomputable def splitEvenTwoMatrixProdToEven :
     Matrix (Fin 2) (Fin 2) R × Matrix (Fin 2) (Fin 2) R →ₐ[R] even (splitEvenForm R 2) :=
   AlgHom.ofLinearMap
@@ -380,17 +397,18 @@ private theorem inv_comp_splitEvenTwoEvenToMatrixProd :
     simp [splitEvenTwoMatrixProdToEven, unit, Fin.sum_univ_two, ← mul_assoc, sub_add, sub_sub,
       vecA_fst, vecA_snd, vecB_fst, vecB_snd]
 
-/-- **The even Clifford algebra of the split quaternary form is `M₂(R) × M₂(R)`**, over any
-commutative ring `R`. The equivalence sends `ι m₁ ι m₂` to `(B m₁ C m₂, C m₁ B m₂)`, where
-`B = splitEvenTwoToMatrix R` and `C = splitEvenTwoToMatrixAdj R`; its two components are the
-actions on the even and odd halves of the spinor module `⋀ R²`. -/
+/-- *The even Clifford algebra of the split quaternary form is $`M_2(R) \times M_2(R)`*, over any
+commutative ring {lean}`R`. The equivalence sends $`\iota m_1 \iota m_2` to
+$`(B m_1 C m_2, C m_1 B m_2)`, where $`B = \operatorname{splitEvenTwoToMatrix}(R)` and
+$`C = \operatorname{splitEvenTwoToMatrixAdj}(R)`; its two components are the actions on the even and
+odd halves of the spinor module $`\bigwedge R^2`. -/
 noncomputable def splitEvenTwoEvenEquivMatrixProd :
     even (splitEvenForm R 2) ≃ₐ[R] Matrix (Fin 2) (Fin 2) R × Matrix (Fin 2) (Fin 2) R :=
   AlgEquiv.ofAlgHom (splitEvenTwoEvenToMatrixProd R) (splitEvenTwoMatrixProdToEven R)
     (splitEvenTwoEvenToMatrixProd_comp_inv R) (inv_comp_splitEvenTwoEvenToMatrixProd R)
 
-/-- The equivalence `splitEvenTwoEvenEquivMatrixProd` sends `ι m₁ ι m₂` to
-`(B m₁ C m₂, C m₁ B m₂)`. -/
+/-- The equivalence {name}`splitEvenTwoEvenEquivMatrixProd` sends $`\iota m_1 \iota m_2` to
+$`(B m_1 C m_2, C m_1 B m_2)`. -/
 @[simp]
 theorem splitEvenTwoEvenEquivMatrixProd_ι (m₁ m₂ : SplitEvenSpace R 2) :
     splitEvenTwoEvenEquivMatrixProd R ((even.ι _).bilin m₁ m₂) =
@@ -404,23 +422,23 @@ section BaseChange
 
 variable (S : Type*) [CommRing S] [Algebra R S]
 
-/-- The matrix `B` of a base-changed vector is the entrywise image of the matrix `B`. -/
+/-- The matrix $`B` of a base-changed vector is the entrywise image of the matrix $`B`. -/
 theorem splitEvenTwoToMatrix_splitEvenSpaceBaseChange (m : SplitEvenSpace R 2) :
     splitEvenTwoToMatrix S (splitEvenSpaceBaseChange R S 2 m) =
       (splitEvenTwoToMatrix R m).map (algebraMap R S) := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- The matrix `C` of a base-changed vector is the entrywise image of the matrix `C`. -/
+/-- The matrix $`C` of a base-changed vector is the entrywise image of the matrix $`C`. -/
 theorem splitEvenTwoToMatrixAdj_splitEvenSpaceBaseChange (m : SplitEvenSpace R 2) :
     splitEvenTwoToMatrixAdj S (splitEvenSpaceBaseChange R S 2 m) =
       (splitEvenTwoToMatrixAdj R m).map (algebraMap R S) := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- **Naturality in the base ring**, as an equality of `R`-algebra maps: the equivalence
-`splitEvenTwoEvenEquivMatrixProd` intertwines the base change `splitEvenEvenBaseChange` along an
-algebra `R → S` with applying `R → S` entrywise to both matrix factors. -/
+/-- *Naturality in the base ring*, as an equality of {lean}`R`-algebra maps: the equivalence
+{name}`splitEvenTwoEvenEquivMatrixProd` intertwines the base change {name}`splitEvenEvenBaseChange`
+along an algebra $`R \to S` with applying $`R \to S` entrywise to both matrix factors. -/
 theorem splitEvenTwoEvenEquivMatrixProd_comp_splitEvenEvenBaseChange :
     ((splitEvenTwoEvenEquivMatrixProd S).toAlgHom.restrictScalars R).comp
         (splitEvenEvenBaseChange R S 2) =
@@ -434,8 +452,8 @@ theorem splitEvenTwoEvenEquivMatrixProd_comp_splitEvenEvenBaseChange :
     splitEvenTwoToMatrixAdj_splitEvenSpaceBaseChange, AlgHom.prodMap_apply,
     AlgHom.mapMatrix_apply, Matrix.map_mul, Algebra.coe_ofId]
 
-/-- **Naturality in the base ring**: the equivalence `splitEvenTwoEvenEquivMatrixProd` commutes
-with the base change `splitEvenEvenBaseChange` along an algebra `R → S`, acting on matrices
+/-- *Naturality in the base ring*: the equivalence {name}`splitEvenTwoEvenEquivMatrixProd` commutes
+with the base change {name}`splitEvenEvenBaseChange` along an algebra $`R \to S`, acting on matrices
 entrywise. -/
 theorem splitEvenTwoEvenEquivMatrixProd_splitEvenEvenBaseChange
     (x : even (splitEvenForm R 2)) :

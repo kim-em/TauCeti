@@ -8,44 +8,47 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Regular.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Complex
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthogonalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volume operators on real regular Clifford spinors
 
 The external opposite-sign action on a regular Clifford module is parity-twisted right
 multiplication. The ordered-product formulas in
-`TauCeti.LinearAlgebra.CliffordAlgebra.Regular.Basic` identify the action of an orthogonal
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.Regular.Basic` identify the action of an orthogonal
 product with right multiplication in even length, and parity followed by right multiplication
 in odd length. Here these formulas show that the positive external volume on negative regular
 spinors is right multiplication by the raw negative volume in even rank.
 
-In rank divisible by four, `CliffordAlgebra.volumeElement_mul_self` and
-`CliffordAlgebra.involute_eq_volumeElement_mul_mul` in
-`TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Oriented` show that the raw negative
+In rank divisible by four, {name}`CliffordAlgebra.volumeElement_mul_self` and
+{name}`CliffordAlgebra.involute_eq_volumeElement_mul_mul` in
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Oriented` show that the raw negative
 volume squares to one and its left and right multiplication recover the grade involution.
 Here we compare the external volume with complex chirality: in rank four chirality is minus
 the raw left volume, whereas in rank eight it is the raw left volume.
 
-The action is the existing `CliffordAlgebra.parityTwistedRightAction`; the volume
-is `CliffordAlgebra.volumeElement`, defined through the Clifford/exterior equivalence.
+The action is the existing {name}`CliffordAlgebra.parityTwistedRightAction`; the volume
+is {name}`CliffordAlgebra.volumeElement`, defined through the Clifford/exterior equivalence.
 No global norm, star or Clifford module instance is introduced.
 
 ## Main results
 
-* `CliffordAlgebra.parityTwistedRightAction_volumeElement`: the frame-independent
+* {forward}`CliffordAlgebra.parityTwistedRightAction_volumeElement`: the frame-independent
   formula for the external volume in every rank.
-* `CliffordAlgebra.parityTwistedRightAction_volumeElement_of_even`: in even rank, the
+* {forward}`CliffordAlgebra.parityTwistedRightAction_volumeElement_of_even`: in even rank, the
   external volume acts by ordinary right multiplication by the original volume.
-* `CliffordAlgebra.parityTwistedRightAction_volumeElement_of_involute_eq_self` and
-  `CliffordAlgebra.parityTwistedRightAction_volumeElement_of_involute_eq_neg`: the
+* {forward}`CliffordAlgebra.parityTwistedRightAction_volumeElement_of_involute_eq_self` and
+  {forward}`CliffordAlgebra.parityTwistedRightAction_volumeElement_of_involute_eq_neg`: the
   left-volume comparison on the two parity sectors in even rank.
-* `CliffordAlgebra.ofBaseChangeAux_parityTwistedRightAction_volumeElement_of_involute_eq_self`:
+* {forward}`CliffordAlgebra.ofBaseChangeAux_parityTwistedRightAction_volumeElement_of_involute_eq_self`:
   the complex chirality comparison, including its rank-four and rank-eight signs.
 
 ## References
 
-* M. F. Atiyah, R. Bott and A. Shapiro, *Clifford modules* (1964), §1.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* M. F. Atiyah, R. Bott and A. Shapiro, _Clifford modules_ (1964), §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section
@@ -102,8 +105,8 @@ theorem parityTwistedRightAction_volumeElement_of_involute_eq_neg
     volumeElement_mul_eq_involute_mul o hn, hs, neg_mul, neg_neg]
 
 /-- On even regular spinors in even rank, scalar extension identifies the external raw
-volume with `(-i)^((n+1)/2)` times left complex chirality. In rank four the coefficient
-is `-1`, and in rank eight it is `1`. -/
+volume with $`(-i)^{(n+1)/2}` times left complex chirality. In rank four the coefficient
+is $`-1`, and in rank eight it is $`1`. -/
 theorem ofBaseChangeAux_parityTwistedRightAction_volumeElement_of_involute_eq_self
     (hn : Even n) {s : CliffordAlgebra Q} (hs : involute s = s) :
     ofBaseChangeAux ℂ Q (parityTwistedRightAction Q (volumeElement (-Q) o) s) =

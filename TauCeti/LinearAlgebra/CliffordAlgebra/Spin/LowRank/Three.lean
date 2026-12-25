@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Quaternion
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Four
 
+set_option doc.verso true
+
 /-!
 # Ternary Spin groups and norm-one quaternions
 
@@ -19,14 +21,14 @@ forward and inverse equations; existence of a model requires no square-root or s
 hypothesis. This identifies Spin points; the description of the special orthogonal group by
 quaternion units modulo scalars is a separate comparison.
 
-The construction uses `CliffordAlgebra.exists_evenQuaternionEquiv_of_finrank_eq_three`, the
+The construction uses {name}`CliffordAlgebra.exists_evenQuaternionEquiv_of_finrank_eq_three`, the
 Spin/even-unitary comparison in dimension at most four, and
-`CliffordAlgebra.evenUnitaryGroupEquivUnitaryOfAlgEquiv`. The norm-one characterization is
-`QuaternionAlgebra.mem_unitary_iff_normForm_eq_one`.
+{name}`CliffordAlgebra.evenUnitaryGroupEquivUnitaryOfAlgEquiv`. The norm-one characterization is
+{name}`QuaternionAlgebra.mem_unitary_iff_normForm_eq_one`.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §15.
 -/
 
 public section

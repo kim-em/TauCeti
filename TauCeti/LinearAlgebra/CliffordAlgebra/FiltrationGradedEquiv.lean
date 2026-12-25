@@ -6,45 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.ExteriorFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree quotients of a Clifford filtration
 
-Mathlib's `CliffordAlgebra.equivExterior` identifies a Clifford algebra with its exterior-algebra
-model when `2` is invertible. This file proves that the equivalence respects the degree filtration,
-then transports the zero-form calculation of each successive quotient to an arbitrary quadratic
-form.
+Mathlib's {name}`CliffordAlgebra.equivExterior` identifies a Clifford algebra with its
+exterior-algebra model when $`2` is invertible. This file proves that the equivalence respects the
+degree filtration, then transports the zero-form calculation of each successive quotient to an
+arbitrary quadratic form.
 
 It also identifies the resulting quotient equivalences with the leading-term map built in
-`TauCeti.LinearAlgebra.CliffordAlgebra.Filtration`, which reaches them by a different route. It does
-not construct the total associated-graded algebra or prove multiplication compatibility.
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.Filtration`, which reaches them by a different route.
+It does not construct the total associated-graded algebra or prove multiplication compatibility.
 
 ## Main definitions
 
-* `CliffordAlgebra.equivExteriorFiltration`: `equivExterior` restricted to one filtration
-  step.
-* `CliffordAlgebra.filtrationGradedEquiv`: the corresponding degree-quotient equivalence
+* {forward}`CliffordAlgebra.equivExteriorFiltration`: {name}`CliffordAlgebra.equivExterior`
+  restricted to one filtration step.
+* {forward}`CliffordAlgebra.filtrationGradedEquiv`: the corresponding degree-quotient equivalence
   with the exterior power.
 
 ## Main results
 
-* `CliffordAlgebra.equivExterior_mem_zero_form_filtration` and
-  `CliffordAlgebra.equivExterior_symm_mem_filtration`: `equivExterior` and its inverse
-  carry each Clifford filtration step to the corresponding zero-form step and back.
-* `CliffordAlgebra.filtrationGradedEquiv_comp_filtrationLeadingTerm`: the graded
-  equivalence inverts `Filtration.lean`'s leading-term map, so the two independent routes to the
-  degree quotient are the same map, with
-  `CliffordAlgebra.filtrationLeadingTerm_eq_filtrationGradedEquiv_symm` the map-level form.
+* {forward}`CliffordAlgebra.equivExterior_mem_zero_form_filtration` and
+  {forward}`CliffordAlgebra.equivExterior_symm_mem_filtration`:
+  {name}`CliffordAlgebra.equivExterior` and its inverse carry each Clifford filtration step to the
+  corresponding zero-form step and back.
+* {forward}`CliffordAlgebra.filtrationGradedEquiv_comp_filtrationLeadingTerm`: the graded
+  equivalence inverts {module}`TauCeti.LinearAlgebra.CliffordAlgebra.Filtration`'s leading-term map,
+  so the two independent routes to the degree quotient are the same map, with
+  {forward}`CliffordAlgebra.filtrationLeadingTerm_eq_filtrationGradedEquiv_symm` the map-level form.
 ## References
 
 * The identification of the associated graded of the Clifford filtration with the exterior algebra
   is the Clifford-algebra analogue of the Poincaré-Birkhoff-Witt theorem; see C. Chevalley, *The
   Algebraic Theory of Spinors* (1954), Chapter II, and H. B. Lawson and M.-L. Michelsohn, *Spin
   Geometry* (1989), Proposition I.1.2.
-* The transport used here is Bourbaki's `λ_B`, Mathlib's `CliffordAlgebra.changeForm`: it is
-  triangular with identity leading term rather than an antisymmetrisation, which is why the two
-  routes agree on the nose with no scalar. See N. Bourbaki, *Algèbre* IX §9, and
-  [grinberg_clifford_2016] as cited by Mathlib's `Contraction.lean`.
+* The transport used here is Bourbaki's $`\lambda_B`, Mathlib's {name}`CliffordAlgebra.changeForm`:
+  it is triangular with identity leading term rather than an antisymmetrisation, which is why the
+  two routes agree on the nose with no scalar. See N. Bourbaki, _Algèbre_ IX §9, and
+  \[grinberg_clifford_2016\] as cited by Mathlib's
+  {module -checked}`TauCeti.LinearAlgebra.CliffordAlgebra.Contraction`.
 -/
 
 public section
@@ -59,13 +64,13 @@ open TauCeti.Algebra TauCeti.Algebra.wordFiltration
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
   (Q : QuadraticForm R M) [Invertible (2 : R)]
 
-/-- `equivExterior` restricted to a Clifford filtration step. -/
+/-- {name}`equivExterior` restricted to a Clifford filtration step. -/
 noncomputable def equivExteriorFiltration (k : ℕ) :
     filtration Q k ≃ₗ[R] filtration (0 : QuadraticForm R M) k :=
   (equivExterior Q).ofSubmodules _ _
     (changeFormEquiv_map_filtration Q changeForm.associated_neg_proof k)
 
-/-- Coercing the restricted exterior equivalence is the ambient `equivExterior` map. -/
+/-- Coercing the restricted exterior equivalence is the ambient {name}`equivExterior` map. -/
 @[simp]
 theorem coe_equivExteriorFiltration_apply (k : ℕ)
     (x : filtration Q k) :
@@ -101,14 +106,15 @@ private noncomputable def equivExteriorFiltrationQuotient (k : ℕ) :
   Submodule.Quotient.equiv _ _ (equivExteriorFiltration Q (k + 1))
     (equivExteriorFiltration_map_previous Q k)
 
-/-- `equivExterior` carries each Clifford filtration step into the corresponding zero-form step. -/
+/-- {name}`equivExterior` carries each Clifford filtration step into the corresponding zero-form
+step. -/
 theorem equivExterior_mem_zero_form_filtration
     {k : ℕ} {x : CliffordAlgebra Q} (hx : x ∈ filtration Q k) :
     equivExterior Q x ∈ filtration (0 : QuadraticForm R M) k := by
   simpa only [coe_equivExteriorFiltration_apply] using
     (equivExteriorFiltration Q k ⟨x, hx⟩).property
 
-/-- The inverse of `equivExterior` carries each zero-form filtration step back into the
+/-- The inverse of {name}`equivExterior` carries each zero-form filtration step back into the
 corresponding Clifford step. -/
 theorem equivExterior_symm_mem_filtration {k : ℕ}
     {x : ExteriorAlgebra R M} (hx : x ∈ filtration (0 : QuadraticForm R M) k) :
@@ -121,7 +127,8 @@ noncomputable def filtrationGradedEquiv (k : ℕ) :
     GradedPiece (ι Q) (k + 1) ≃ₗ[R] ⋀[R]^(k + 1) M :=
   (equivExteriorFiltrationQuotient Q k).trans (zeroFormFiltrationQuotientEquivExteriorPower k)
 
-/-- On quotient representatives, `filtrationGradedEquiv` first applies `equivExterior`. -/
+/-- On quotient representatives, {name}`filtrationGradedEquiv` first applies {name}`equivExterior`.
+-/
 @[simp]
 theorem filtrationGradedEquiv_apply_mk (k : ℕ)
     (x : filtration Q (k + 1)) :
@@ -137,7 +144,7 @@ theorem filtrationGradedEquiv_apply_mk (k : ℕ)
   exact Subtype.ext (coe_equivExteriorFiltration_apply Q (k + 1) x)
 
 /-- The inverse graded equivalence sends an exterior element to the quotient class of its
-preimage under `equivExterior`. -/
+preimage under {name}`equivExterior`. -/
 @[simp]
 theorem filtrationGradedEquiv_symm_apply (k : ℕ)
     (x : ⋀[R]^(k + 1) M) :
@@ -153,9 +160,10 @@ theorem filtrationGradedEquiv_symm_apply (k : ℕ)
   apply congrArg Submodule.Quotient.mk
   exact Subtype.ext (coe_equivExteriorFiltration_symm_apply Q (k + 1) _)
 
-/-- **The graded equivalence undoes the leading-term map.** Together with
-`filtrationLeadingTerm_surjective`, which holds over any `CommRing`, this identifies the two
-independent routes `Filtration.lean` and this file take to the degree-`k + 1` quotient. -/
+/-- *The graded equivalence undoes the leading-term map.* Together with
+{name}`filtrationLeadingTerm_surjective`, which holds over any {name}`CommRing`, this identifies the
+two independent routes {module}`TauCeti.LinearAlgebra.CliffordAlgebra.Filtration` and this file take
+to the degree-$`k + 1` quotient. -/
 theorem filtrationGradedEquiv_comp_filtrationLeadingTerm (k : ℕ) :
     (filtrationGradedEquiv Q k).toLinearMap ∘ₗ filtrationLeadingTerm Q k = LinearMap.id := by
   apply exteriorPower.linearMap_ext
@@ -174,14 +182,14 @@ theorem filtrationGradedEquiv_comp_filtrationLeadingTerm (k : ℕ) :
       (Q' := (0 : QuadraticForm R M)) changeForm.associated_neg_proof (List.ofFn v)
       (by simp)
 
-/-- The pointwise form, which is the one `simp` can use. -/
+/-- The pointwise form, which is the one {tactic}`simp` can use. -/
 @[simp]
 theorem filtrationGradedEquiv_filtrationLeadingTerm
     (k : ℕ) (x : ⋀[R]^(k + 1) M) :
     filtrationGradedEquiv Q k (filtrationLeadingTerm Q k x) = x :=
   LinearMap.congr_fun (filtrationGradedEquiv_comp_filtrationLeadingTerm Q k) x
 
-/-- The leading-term map is `filtrationGradedEquiv`'s inverse. -/
+/-- The leading-term map is {name}`filtrationGradedEquiv`'s inverse. -/
 theorem filtrationLeadingTerm_eq_filtrationGradedEquiv_symm (k : ℕ) :
     filtrationLeadingTerm Q k = (filtrationGradedEquiv Q k).symm.toLinearMap := by
   rw [← LinearMap.comp_id (filtrationGradedEquiv Q k).symm.toLinearMap]

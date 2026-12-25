@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
 
+set_option doc.verso true
+
 /-!
 # The Clifford vector normalizer
 
@@ -19,7 +21,7 @@ invertible Clifford vectors.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section

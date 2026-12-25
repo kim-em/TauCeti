@@ -24,91 +24,109 @@ import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 -- Private: `LinearMap.BilinMap.toQuadraticMap_surjective` writes `-Q` as the quadratic form of a
 -- bilinear form.
 import Mathlib.LinearAlgebra.QuadraticForm.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Freeness and dimension of a Clifford algebra
 
-The Clifford relation `ι Q m * ι Q m = Q m` does not preserve the number of generators in a
-product, so a Clifford algebra is not graded by degree; what it does do is leave the *size* of the
-algebra alone. Over a ring in which `2` is invertible this is Mathlib's
-`CliffordAlgebra.equivExterior`, a
-linear (not algebra) isomorphism `CliffordAlgebra Q ≃ₗ[R] ExteriorAlgebra R M` valid for every
+The Clifford relation $`\iota(Q, m) \cdot \iota(Q, m) = Q(m)` does not preserve the number of
+generators in a product, so a Clifford algebra is not graded by degree; what it does do is leave the
+_size_ of the algebra alone. Over a ring in which $`2` is invertible this is Mathlib's
+{name}`CliffordAlgebra.equivExterior`, a linear (not algebra) isomorphism an $`R`-linear equivalence
+from $`\operatorname{CliffordAlgebra}(Q)` to $`\operatorname{ExteriorAlgebra}(R, M)` valid for every
 quadratic form. Deforming the form therefore deforms the multiplication and nothing else, and the
-underlying module of `CliffordAlgebra Q` is as free, and as large, as the exterior algebra of `M`.
+underlying module of $`\operatorname{CliffordAlgebra}(Q)` is as free, and as large, as the exterior
+algebra of $`M`.
 
-This file records that. Over every commutative ring, `CliffordAlgebra Q` is a free `R`-module
-whenever `M` is free and a finite `R`-module whenever `M` is finite (`CliffordAlgebra.instFree`,
-`CliffordAlgebra.instFinite`), and it has rank `2 ^ finrank R M` whenever `R` is nontrivial and `M`
-is finite free: for free `M` the quadratic form `-Q` is that of a bilinear form, so
-`CliffordAlgebra.changeFormEquiv` identifies `CliffordAlgebra Q` linearly with the exterior algebra
-without dividing by `2`. Over a commutative ring in which `2` is invertible, there is moreover an
-explicit basis `CliffordAlgebra.basis Q b : Basis (Finset I) R (CliffordAlgebra Q)` attached to a
-basis `b` of `M` indexed by a linearly ordered `I`. The `2 ^ n` is `∑ₖ (n choose k)`
-(`finrank_eq_sum_choose`), the count that a degree-graded argument would produce one exterior power
-at a time; the basis, in contrast, is indexed by the finite subsets of a basis index set, because it
-is transported from Mathlib's basis `Module.Basis.ExteriorAlgebra` of the exterior algebra.
+This file records that. Over every commutative ring, $`\operatorname{CliffordAlgebra}(Q)` is a free
+$`R`-module whenever $`M` is free and a finite $`R`-module whenever $`M` is finite
+({forward}`CliffordAlgebra.instFree`, {forward}`CliffordAlgebra.instFinite`), and it has rank
+$`2^{\operatorname{finrank}(R, M)}` whenever $`R` is nontrivial and $`M` is finite free: for free
+$`M` the quadratic form $`-Q` is that of a bilinear form, so {name}`CliffordAlgebra.changeFormEquiv`
+identifies $`\operatorname{CliffordAlgebra}(Q)` linearly with the exterior algebra without dividing
+by $`2`. Over a commutative ring in which $`2` is invertible, there is moreover an explicit basis
+{forward}`CliffordAlgebra.basis` $`Q` $`b`, a {name}`Module.Basis` of {name}`CliffordAlgebra` $`Q`
+over $`R` indexed by {name}`Finset` $`I` attached to a basis $`b` of $`M` indexed by a linearly
+ordered $`I`. The $`2^n` is $`\sum_k \binom{n}{k}`
+({forward (full := CliffordAlgebra.finrank_eq_sum_choose)}`finrank_eq_sum_choose`), the count that a
+degree-graded argument would produce one exterior power at a time; the basis, in contrast, is
+indexed by the finite subsets of a basis index set, because it is transported from Mathlib's basis
+{name}`Module.Basis.ExteriorAlgebra` of the exterior algebra.
 
-A second section splits that count in half along Mathlib's `ℤ/2`-grading `evenOdd Q`. Over a field
-the two halves of the grading of the Clifford algebra of a nonzero space are isomorphic for *every*
-quadratic form, by the odd linear automorphism of
-`TauCeti/LinearAlgebra/CliffordAlgebra/ParitySwap.lean`, so over every field, where the count
-`2 ^ n` above is available, each has dimension `2 ^ (n - 1)`, as does the even subalgebra
-`CliffordAlgebra.even Q`.
+A second section splits that count in half along Mathlib's $`\mathbb{Z}/2`-grading
+$`\operatorname{evenOdd}(Q)`. Over a field the two halves of the grading of the Clifford algebra of
+a nonzero space are isomorphic for _every_ quadratic form, by the odd linear automorphism of
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.ParitySwap`, so over every field, where the count
+$`2^n` above is available, each has dimension $`2^{n - 1}`, as does the even subalgebra
+{name}`CliffordAlgebra.even` of $`Q`.
 
 These counts are what make the structure theory of Clifford algebras run: over an algebraically
-closed field a nondegenerate `Q` on a `2l`-dimensional space has
-`finrank (CliffordAlgebra Q) = 2 ^ (2 * l) = (2 ^ l) ^ 2`, matching `Module.End` of the
-`2 ^ l`-dimensional spin module, so a surjection between the two is forced to be an isomorphism,
-while `finrank (even Q) = 2 ^ (2 * l - 1) = 2 * (2 ^ (l - 1)) ^ 2` matches the product of two
-matrix algebras one size down, acting on the two half-spin summands.
+closed field a nondegenerate $`Q` on a $`2l`-dimensional space has
+$`\operatorname{finrank}(\operatorname{CliffordAlgebra}(Q)) = 2^{2l} = (2^l)^2`, matching
+{name}`Module.End` of the $`2^l`-dimensional spin module, so a surjection between the two is forced
+to be an isomorphism, while
+$`\operatorname{finrank}(\operatorname{even}(Q)) = 2^{2l - 1} = 2 \cdot (2^{l - 1})^2` matches the
+product of two matrix algebras one size down, acting on the two half-spin summands.
 
 ## Implementation notes
 
-`basis` transports Mathlib's `Module.Basis.ExteriorAlgebra` along `equivExterior`, so its elements
-are not by definition the products `ι Q (b i₁) * ⋯ * ι Q (b iₖ)` of generators: `equivExterior` is
-built from `CliffordAlgebra.changeForm`, which corrects a product of generators by lower-order
-terms. Nothing below needs the products, only their number. Identifying the two families is the
-Clifford analogue of a Poincaré-Birkhoff-Witt theorem, and is the content of the associated-graded
-isomorphism `gr (CliffordAlgebra Q) ≅ ExteriorAlgebra R M` for the degree filtration of
-`TauCeti/LinearAlgebra/CliffordAlgebra/Filtration.lean`; that isomorphism is
-`CliffordAlgebra.associatedGradedEquivExterior` in `TauCeti.LinearAlgebra.CliffordAlgebra.PBW`.
+{forward (full := CliffordAlgebra.basis)}`basis` transports Mathlib's
+{name}`Module.Basis.ExteriorAlgebra` along
+{name (full := CliffordAlgebra.equivExterior)}`equivExterior`, so its elements are not by definition
+the products $`\iota(Q, b(i_1)) \cdot \cdots \cdot \iota(Q, b(i_k))` of generators:
+{name (full := CliffordAlgebra.equivExterior)}`equivExterior` is built from
+{name}`CliffordAlgebra.changeForm`, which corrects a product of generators by lower-order terms.
+Nothing below needs the products, only their number. Identifying the two families is the Clifford
+analogue of a Poincaré-Birkhoff-Witt theorem, and is the content of the associated-graded
+isomorphism
+$`\operatorname{gr}(\operatorname{CliffordAlgebra}(Q)) \cong \operatorname{ExteriorAlgebra}(R, M)`
+for the degree filtration of {module -checked}`TauCeti.LinearAlgebra.CliffordAlgebra.Filtration`;
+that isomorphism is
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.PBW")}`CliffordAlgebra.associatedGradedEquivExterior`
+in {module -checked}`TauCeti.LinearAlgebra.CliffordAlgebra.PBW`.
 
 ## Main definitions
 
-* `CliffordAlgebra.basis`: the basis of `CliffordAlgebra Q` indexed by the finite subsets of
-  the index set of a basis of `M`, over a ring in which `2` is invertible.
+* {forward}`CliffordAlgebra.basis`: the basis of $`\operatorname{CliffordAlgebra}(Q)` indexed by the
+  finite subsets of the index set of a basis of $`M`, over a ring in which $`2` is invertible.
 
 ## Main results
 
-* `CliffordAlgebra.basis_empty` and `CliffordAlgebra.basis_singleton`: for every basis, the basis
-  vectors indexed by `∅` and by `{i}` are `1` and the generator `ι Q (b i)`.
-* `CliffordAlgebra.map_basis`: the basis is natural under isometric equivalences.
-* `CliffordAlgebra.rank_eq_rank_exteriorAlgebra` and
-  `CliffordAlgebra.finrank_eq_finrank_exteriorAlgebra`: the rank of `CliffordAlgebra Q`
-  is the rank of `ExteriorAlgebra R M`. The right-hand sides do not mention `Q`, so this is the
-  statement that the size of a Clifford algebra does not depend on the quadratic form.
-* `CliffordAlgebra.instFree` and `CliffordAlgebra.instFinite`: the Clifford algebra
-  of a free module is free, and of a finite module is finite.
-* `CliffordAlgebra.finrank_eq_two_pow`: `finrank R (CliffordAlgebra Q) = 2 ^ finrank R M` over
-  every commutative ring, with `CliffordAlgebra.finrank_eq_sum_choose` the same count as a sum of
-  binomial coefficients.
-* `CliffordAlgebra.two_mul_finrank_evenOdd`: over a field, each half of the grading of the Clifford
-  algebra of a nonzero space is exactly half of it, for every quadratic form, and
-  `CliffordAlgebra.finrank_evenOdd_of_finrank_eq_two_pow` reads that half off any count of the
-  whole algebra by a power of two.
-* `CliffordAlgebra.finrank_evenOdd` and `CliffordAlgebra.finrank_even`: over a field, each half of
-  the grading of the Clifford algebra of a nonzero finite-dimensional space has dimension
-  `2 ^ (finrank K V - 1)`, and the even subalgebra has dimension `2 ^ (finrank K V - 1)` for every
-  finite-dimensional space (including `V = 0`, where `2 ^ (0 - 1) = 1`).
-* `CliffordAlgebra.finrank_eq_two_pow_of_bijective_lsmul`: a module on which
-  the Clifford algebra of a `2l`-dimensional space acts as its whole endomorphism algebra has
-  dimension `2 ^ l`.
-* `CliffordAlgebra.even_finrank_of_algEquiv_end`: if a module's endomorphism algebra is
+* {forward}`CliffordAlgebra.basis_empty` and {forward}`CliffordAlgebra.basis_singleton`: for every
+  basis, the basis vectors indexed by $`\emptyset` and by $`\{i\}` are $`1` and the generator
+  $`\iota(Q, b(i))`.
+* {forward}`CliffordAlgebra.map_basis`: the basis is natural under isometric equivalences.
+* {forward}`CliffordAlgebra.rank_eq_rank_exteriorAlgebra` and
+  {forward}`CliffordAlgebra.finrank_eq_finrank_exteriorAlgebra`: the rank of
+  $`\operatorname{CliffordAlgebra}(Q)` is the rank of $`\operatorname{ExteriorAlgebra}(R, M)`. The
+  right-hand sides do not mention $`Q`, so this is the statement that the size of a Clifford algebra
+  does not depend on the quadratic form.
+* {forward}`CliffordAlgebra.instFree` and {forward}`CliffordAlgebra.instFinite`: the Clifford
+  algebra of a free module is free, and of a finite module is finite.
+* {forward}`CliffordAlgebra.finrank_eq_two_pow`:
+  $`\operatorname{finrank}(R, \operatorname{CliffordAlgebra}(Q)) = 2^{\operatorname{finrank}(R, M)}`
+  over every commutative ring, with {forward}`CliffordAlgebra.finrank_eq_sum_choose` the same count
+  as a sum of binomial coefficients.
+* {forward}`CliffordAlgebra.two_mul_finrank_evenOdd`: over a field, each half of the grading of the
+  Clifford algebra of a nonzero space is exactly half of it, for every quadratic form, and
+  {forward}`CliffordAlgebra.finrank_evenOdd_of_finrank_eq_two_pow` reads that half off any count of
+  the whole algebra by a power of two.
+* {forward}`CliffordAlgebra.finrank_evenOdd` and {forward}`CliffordAlgebra.finrank_even`: over a
+  field, each half of the grading of the Clifford algebra of a nonzero finite-dimensional space has
+  dimension $`2^{\operatorname{finrank}(K, V) - 1}`, and the even subalgebra has dimension
+  $`2^{\operatorname{finrank}(K, V) - 1}` for every finite-dimensional space (including $`V = 0`,
+  where $`2^{0 - 1} = 1`).
+* {forward}`CliffordAlgebra.finrank_eq_two_pow_of_bijective_lsmul`: a module on which
+  the Clifford algebra of a $`2l`-dimensional space acts as its whole endomorphism algebra has
+  dimension $`2^l`.
+* {forward}`CliffordAlgebra.even_finrank_of_algEquiv_end`: if a module's endomorphism algebra is
   isomorphic to the Clifford algebra, the underlying space has even dimension.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
 -/
 
 public section
@@ -143,7 +161,7 @@ instance instFinite [Module.Finite R M] : Module.Finite R (CliffordAlgebra Q) :=
   exact Module.Finite.of_surjective (map (Q₁ := Q.comp f) ⟨f, fun _ ↦ rfl⟩).toLinearMap
     (map_surjective _ hf)
 
-/-- The Clifford algebra of a finite free module of rank `n` has rank `2 ^ n`, for every quadratic
+/-- The Clifford algebra of a finite free module of rank $`n` has rank $`2^n`, for every quadratic
 form on it. -/
 theorem finrank_eq_two_pow [Nontrivial R] [Module.Free R M] [Module.Finite R M] :
     finrank R (CliffordAlgebra Q) = 2 ^ finrank R M := by
@@ -153,8 +171,9 @@ theorem finrank_eq_two_pow [Nontrivial R] [Module.Free R M] [Module.Finite R M] 
   exact (changeFormEquiv (hB.trans (zero_sub Q).symm)).finrank_eq.trans
     ExteriorAlgebra.finrank_eq_two_pow
 
-/-- The rank of a Clifford algebra as a sum of binomial coefficients: `2 ^ n = ∑ₖ (n choose k)`,
-the count that adding up the exterior powers `⋀[R]^k M`, of ranks `(n choose k)`, produces. -/
+/-- The rank of a Clifford algebra as a sum of binomial coefficients: $`2^n = \sum_k \binom{n}{k}`,
+the count that adding up the exterior powers $`\bigwedge_R^k M`, of ranks $`\binom{n}{k}`, produces.
+-/
 theorem finrank_eq_sum_choose [Nontrivial R] [Module.Free R M] [Module.Finite R M] :
     finrank R (CliffordAlgebra Q) =
       ∑ k ∈ Finset.range (finrank R M + 1), (finrank R M).choose k := by
@@ -173,14 +192,14 @@ section CommRing
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M] [Invertible (2 : R)]
   (Q : QuadraticForm R M)
 
-/-- The basis of `CliffordAlgebra Q` attached to a basis `b` of `M`, indexed by the finite subsets
-of the index set of `b`, obtained by transporting Mathlib's basis of `ExteriorAlgebra R M` along
-`CliffordAlgebra.equivExterior`.
+/-- The basis of {lean}`CliffordAlgebra Q` attached to a basis {lean}`b` of {lean}`M`, indexed by
+the finite subsets of the index set of {lean}`b`, obtained by transporting Mathlib's basis of
+{lean}`ExteriorAlgebra R M` along {name}`CliffordAlgebra.equivExterior`.
 
 Its elements are not products of generators by construction; see the implementation notes.
 
-`@[expose]` because the characteristic equation `basis_apply` below is a public theorem whose proof
-has to unfold this definition. -/
+{attr}`@[expose]` because the characteristic equation {forward}`basis_apply` below is a public
+theorem whose proof has to unfold this definition. -/
 @[expose] noncomputable def basis {I : Type w} [LinearOrder I] (b : Basis I R M) :
     Basis (Finset I) R (CliffordAlgebra Q) :=
   b.ExteriorAlgebra.map (equivExterior Q).symm
@@ -192,14 +211,14 @@ theorem basis_apply {I : Type w} [LinearOrder I] (b : Basis I R M) (s : Finset I
 
 variable {Q}
 
-/-- For every basis, the basis vector indexed by the empty set is `1`. -/
+/-- For every basis, the basis vector indexed by the empty set is $`1`. -/
 -- Reduce this index before the general `basis_apply` formula exposes the transported basis.
 @[simp high]
 theorem basis_empty {I : Type w} [LinearOrder I] (b : Basis I R M) : basis Q b ∅ = 1 := by
   rw [basis_apply, b.exteriorAlgebra_eq_prod_map_sort]
   simp
 
-/-- For every basis, the basis vector indexed by `{i}` is the generator `ι Q (b i)`. -/
+/-- For every basis, the basis vector indexed by $`\{i\}` is the generator {lean}`ι Q (b i)`. -/
 -- Reduce this index before the general `basis_apply` formula exposes the transported basis.
 @[simp high]
 theorem basis_singleton {I : Type w} [LinearOrder I] (b : Basis I R M) (i : I) :
@@ -209,19 +228,19 @@ theorem basis_singleton {I : Type w} [LinearOrder I] (b : Basis I R M) (i : I) :
 
 variable (Q)
 
-/-- `CliffordAlgebra.equivExterior` sends the basis element `basis Q b s` back to the exterior
-algebra basis element `b.ExteriorAlgebra s` it was transported from.
+/-- {name}`CliffordAlgebra.equivExterior` sends the basis element {lean}`basis Q b s` back to the
+exterior algebra basis element {lean}`b.ExteriorAlgebra s` it was transported from.
 
-Not a `simp` lemma: `simp` unfolds `CliffordAlgebra.equivExterior` to the underlying
-`CliffordAlgebra.changeForm`, so the left-hand side is not in normal form. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` unfolds {name}`CliffordAlgebra.equivExterior` to the
+underlying {name}`CliffordAlgebra.changeForm`, so the left-hand side is not in normal form. -/
 theorem equivExterior_basis {I : Type w} [LinearOrder I] (b : Basis I R M) (s : Finset I) :
     equivExterior Q (basis Q b s) = b.ExteriorAlgebra s := by
   rw [basis_apply, LinearEquiv.apply_symm_apply]
 
 variable {Q} in
-/-- **The basis is natural under isometric equivalences**: the algebra map induced by an isometric
-equivalence `e : Q ≃ Q'` sends the basis vector of `b` indexed by `s` to the basis vector of the
-transported basis `b.map e` indexed by `s`. -/
+/-- *The basis is natural under isometric equivalences*: the algebra map induced by an isometric
+equivalence $`e : Q \simeq Q'` sends the basis vector of {lean}`b` indexed by {lean}`s` to the basis
+vector of the transported basis {lean}`b.map e.toLinearEquiv` indexed by {lean}`s`. -/
 theorem map_basis {M' : Type*} [AddCommGroup M'] [Module R M'] {Q' : QuadraticForm R M'}
     (e : Q.IsometryEquiv Q') {I : Type w} [LinearOrder I] (b : Basis I R M) (s : Finset I) :
     map e.toIsometry (basis Q b s) = basis Q' (b.map e.toLinearEquiv) s := by
@@ -230,14 +249,14 @@ theorem map_basis {M' : Type*} [AddCommGroup M'] [Module R M'] {Q' : QuadraticFo
   exact b.map_exteriorAlgebra s e.toLinearEquiv
 
 /-- A Clifford algebra has the rank of the exterior algebra of the same module. The right-hand side
-does not mention `Q`: deforming the quadratic form deforms the multiplication and leaves the
+does not mention {lean}`Q`: deforming the quadratic form deforms the multiplication and leaves the
 underlying module alone. -/
 theorem rank_eq_rank_exteriorAlgebra :
     Module.rank R (CliffordAlgebra Q) = Module.rank R (ExteriorAlgebra R M) :=
   (equivExterior Q).rank_eq
 
 /-- A Clifford algebra has the finite rank of the exterior algebra of the same module; the
-finite-rank form of `rank_eq_rank_exteriorAlgebra`, again independent of `Q`. -/
+finite-rank form of {name}`rank_eq_rank_exteriorAlgebra`, again independent of {lean}`Q`. -/
 theorem finrank_eq_finrank_exteriorAlgebra :
     finrank R (CliffordAlgebra Q) = finrank R (ExteriorAlgebra R M) :=
   (equivExterior Q).finrank_eq
@@ -249,14 +268,15 @@ section Field
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V]
   (Q : QuadraticForm K V)
 
-/-- **Each half of the `ℤ/2`-grading is exactly half of the Clifford algebra**, over a field and
-for a nonzero space, whatever the quadratic form.
+/-- *Each half of the $`\mathbb{Z}/2`-grading is exactly half of the Clifford algebra*, over a field
+and for a nonzero space, whatever the quadratic form.
 
-The two halves are complementary (`CliffordAlgebra.evenOdd_isCompl`), so their dimensions add up to
-the whole; and they are equidimensional by `CliffordAlgebra.nonempty_evenOddEquivAddOne`, which
-produces an odd linear automorphism out of a vector and a linear functional rather than out of an
-anisotropic vector, so it covers the zero form — the exterior algebra — as well. The hypothesis
-`V ≠ 0` cannot be dropped: for `V = 0` the Clifford algebra is `K` and entirely even. -/
+The two halves are complementary ({name}`CliffordAlgebra.evenOdd_isCompl`), so their dimensions add
+up to the whole; and they are equidimensional by
+{name}`CliffordAlgebra.nonempty_evenOddEquivAddOne`, which produces an odd linear automorphism out
+of a vector and a linear functional rather than out of an anisotropic vector, so it covers the zero
+form — the exterior algebra — as well. The hypothesis $`V \ne 0` cannot be dropped: for $`V = 0` the
+Clifford algebra is {lean}`K` and entirely even. -/
 theorem two_mul_finrank_evenOdd [Nontrivial V] [Module.Finite K (CliffordAlgebra Q)] (i : ZMod 2) :
     2 * finrank K (evenOdd Q i) = finrank K (CliffordAlgebra Q) := by
   have hsum : finrank K (evenOdd Q 0) + finrank K (evenOdd Q 1) = finrank K (CliffordAlgebra Q) :=
@@ -271,12 +291,12 @@ theorem two_mul_finrank_evenOdd [Nontrivial V] [Module.Finite K (CliffordAlgebra
     exact f.finrank_eq
   rcases (by decide : ∀ c : ZMod 2, c = 0 ∨ c = 1) i with rfl | rfl <;> omega
 
-/-- **Half of a power of two is one power of two down.** Whenever the Clifford algebra is counted by
-a positive power of two, `CliffordAlgebra.two_mul_finrank_evenOdd` splits that count and each half
-of the `ℤ/2`-grading has dimension `2 ^ (n - 1)`.
+/-- *Half of a power of two is one power of two down.* Whenever the Clifford algebra is counted by a
+positive power of two, {name}`CliffordAlgebra.two_mul_finrank_evenOdd` splits that count and each
+half of the $`\mathbb{Z}/2`-grading has dimension $`2^{n - 1}`.
 
 The count of the whole algebra is left as a hypothesis: it is supplied by
-`CliffordAlgebra.finrank_eq_two_pow`. -/
+{name}`CliffordAlgebra.finrank_eq_two_pow`. -/
 theorem finrank_evenOdd_of_finrank_eq_two_pow {n : ℕ} (hn : 0 < n)
     (hQ : finrank K (CliffordAlgebra Q) = 2 ^ n) (i : ZMod 2) :
     finrank K (evenOdd Q i) = 2 ^ (n - 1) := by
@@ -293,20 +313,21 @@ theorem finrank_evenOdd_of_finrank_eq_two_pow {n : ℕ} (hn : 0 < n)
   have h2 : 2 * 2 ^ (n - 1) = 2 ^ n := by rw [← pow_succ', Nat.sub_add_cancel hn]
   omega
 
-/-- Over a field, each half of the `ℤ/2`-grading of the Clifford algebra of a nonzero
-finite-dimensional space has half the dimension of the whole: `2 ^ (n - 1)` for `n = finrank K V`.
-The whole algebra is counted by `CliffordAlgebra.finrank_eq_two_pow` and halved by
-`CliffordAlgebra.two_mul_finrank_evenOdd`; neither needs a hypothesis on the quadratic form, so this
-covers the zero form, the even and odd halves of an exterior algebra, as well. -/
+/-- Over a field, each half of the $`\mathbb{Z}/2`-grading of the Clifford algebra of a nonzero
+finite-dimensional space has half the dimension of the whole: $`2^{n - 1}` for
+$`n = \operatorname{finrank}(K, V)`. The whole algebra is counted by
+{name}`CliffordAlgebra.finrank_eq_two_pow` and halved by
+{name}`CliffordAlgebra.two_mul_finrank_evenOdd`; neither needs a hypothesis on the quadratic form,
+so this covers the zero form, the even and odd halves of an exterior algebra, as well. -/
 theorem finrank_evenOdd [Module.Finite K V] [Nontrivial V] (i : ZMod 2) :
     finrank K (evenOdd Q i) = 2 ^ (finrank K V - 1) :=
   finrank_evenOdd_of_finrank_eq_two_pow Q Module.finrank_pos (finrank_eq_two_pow Q) i
 
 /-- Over a field, the even Clifford algebra of any finite-dimensional space has dimension
-`2 ^ (n - 1)` for `n = finrank K V` (including `V = 0`, where `even Q = ⊤` has dimension
-`1 = 2 ^ (0 - 1)`). For nonzero `V` this is one power of two below the whole algebra, the dimension
-count behind the identification of the even subalgebra with a product of two matrix algebras one
-size down. -/
+$`2^{n - 1}` for $`n = \operatorname{finrank}(K, V)` (including $`V = 0`, where {lean}`even Q = ⊤`
+has dimension $`1 = 2^{0 - 1}`). For nonzero {lean}`V` this is one power of two below the whole
+algebra, the dimension count behind the identification of the even subalgebra with a product of two
+matrix algebras one size down. -/
 theorem finrank_even [Module.Finite K V] :
     finrank K (_root_.CliffordAlgebra.even Q) = 2 ^ (finrank K V - 1) := by
   by_cases hV : Nontrivial V
@@ -316,9 +337,9 @@ theorem finrank_even [Module.Finite K V] :
     rw [even_eq_top_of_subsingleton, Subalgebra.topEquiv.toLinearEquiv.finrank_eq,
       finrank_eq_two_pow, Module.finrank_zero_of_subsingleton]
 
-/-- **Only even-dimensional spaces have spinor modules.** If `CliffordAlgebra Q` is isomorphic to
-the endomorphism algebra of `S`, then `finrank K V` is even: comparing dimensions gives
-`2 ^ finrank K V = (finrank K S) ^ 2`. -/
+/-- *Only even-dimensional spaces have spinor modules.* If {lean}`CliffordAlgebra Q` is isomorphic
+to the endomorphism algebra of {lean}`S`, then {lean}`finrank K V` is even: comparing dimensions
+gives {lean}`2 ^ finrank K V = (finrank K S) ^ 2`. -/
 theorem even_finrank_of_algEquiv_end [Module.Finite K V] {S : Type*}
     [AddCommGroup S] [Module K S] (ρ : CliffordAlgebra Q ≃ₐ[K] Module.End K S) :
     Even (finrank K V) := by
@@ -329,10 +350,11 @@ theorem even_finrank_of_algEquiv_end [Module.Finite K V] {S : Type*}
   rw [hk, ← pow_add] at hdim
   exact ⟨k, Nat.pow_right_injective le_rfl hdim⟩
 
-/-- **The dimension of a spinor module.** If the Clifford algebra acts on a module `S` as the whole
-endomorphism algebra `End_K S`, then `S` is finite-dimensional, `n = finrank K V` is even
-(`CliffordAlgebra.even_finrank_of_algEquiv_end`) and `dim S = 2 ^ (n / 2)`: the algebra has
-dimension `2 ^ n` and `End_K S` has dimension `(dim S) ^ 2`. -/
+/-- *The dimension of a spinor module.* If the Clifford algebra acts on a module {lean}`S` as the
+whole endomorphism algebra $`\operatorname{End}_K S`, then {lean}`S` is finite-dimensional,
+$`n = \operatorname{finrank}(K, V)` is even ({name}`CliffordAlgebra.even_finrank_of_algEquiv_end`)
+and $`\dim S = 2^{n / 2}`: the algebra has dimension $`2^n` and $`\operatorname{End}_K S` has
+dimension $`(\dim S)^2`. -/
 theorem finrank_eq_two_pow_of_bijective_lsmul [Module.Finite K V]
     {S : Type*} [AddCommGroup S] [Module K S] [Module (CliffordAlgebra Q) S]
     [IsScalarTower K (CliffordAlgebra Q) S]

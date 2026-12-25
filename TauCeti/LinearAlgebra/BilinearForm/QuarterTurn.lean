@@ -6,27 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quarter turn of a pair of vectors
 
-For a bilinear form `B` on a module `M` and two vectors `q, p ∈ M`, the *quarter turn*
-`LinearMap.BilinForm.quarterTurn B q p` is the endomorphism `v ↦ B(q, v) p - B(p, v) q` of `M`.
-Its image lies in `span {q, p}`. When `B` is symmetric it is skew for `B`, and when `(q, p)` is
-`B`-orthonormal it sends `q ↦ p` and `p ↦ -q`, so it restricts to a complex structure on the plane
-`span {q, p}`. For the inner product of a Euclidean plane with an oriented orthonormal basis
-`(q, p)` it is the rotation by `π / 2`.
+For a bilinear form $`B` on a module $`M` and two vectors $`q, p \in M`, the _quarter turn_
+{forward}`LinearMap.BilinForm.quarterTurn` applied to $`B`, $`q` and $`p` is the endomorphism
+$`v \mapsto B(q, v) p - B(p, v) q` of $`M`. Its image lies in $`\operatorname{span}\{q, p\}`. When
+$`B` is symmetric it is skew for $`B`, and when $`(q, p)` is $`B`-orthonormal it sends
+$`q \mapsto p` and $`p \mapsto -q`, so it restricts to a complex structure on the plane
+$`\operatorname{span}\{q, p\}`. For the inner product of a Euclidean plane with an oriented
+orthonormal basis $`(q, p)` it is the rotation by $`\pi / 2`.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.quarterTurn B q p`: the endomorphism `v ↦ B(q, v) p - B(p, v) q`.
+* {forward}`LinearMap.BilinForm.quarterTurn` applied to $`B`, $`q` and $`p`: the endomorphism
+  $`v \mapsto B(q, v) p - B(p, v) q`.
 
 ## Main results
 
-* `LinearMap.BilinForm.quarterTurn_mem_span`: the quarter turn takes values in `span {q, p}`.
-* `LinearMap.BilinForm.apply_quarterTurn`: the quarter turn is skew for a symmetric form.
-* `LinearMap.BilinForm.quarterTurn_quarterTurn`: for a `B`-orthonormal pair, the quarter turn
-  squares to `-1` on `span {q, p}`.
+* {forward}`LinearMap.BilinForm.quarterTurn_mem_span`: the quarter turn takes values in
+  $`\operatorname{span}\{q, p\}`.
+* {forward}`LinearMap.BilinForm.apply_quarterTurn`: the quarter turn is skew for a symmetric form.
+* {forward}`LinearMap.BilinForm.quarterTurn_quarterTurn`: for a $`B`-orthonormal pair, the quarter
+  turn squares to $`-1` on $`\operatorname{span}\{q, p\}`.
 -/
 
 public section
@@ -37,8 +43,9 @@ open LinearMap (BilinForm)
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {B : BilinForm R M}
 
-/-- The quarter turn `v ↦ B(q, v) p - B(p, v) q` of a pair `(q, p)`. For a `B`-orthonormal pair it
-is a complex structure on the plane spanned by `q` and `p`. -/
+/-- The quarter turn $`v \mapsto B(q, v) p - B(p, v) q` of a pair $`(q, p)`. For a
+{lean}`B`-orthonormal pair it is a complex structure on the plane spanned by {lean}`q` and
+{lean}`p`. -/
 noncomputable def quarterTurn (B : BilinForm R M) (q p : M) : M →ₗ[R] M :=
   (B q).smulRight p - (B p).smulRight q
 
@@ -51,7 +58,7 @@ theorem quarterTurn_mem_span (q p v : M) : quarterTurn B q p v ∈ Submodule.spa
   Submodule.sub_mem _ (Submodule.smul_mem _ _ (Submodule.subset_span (by simp)))
     (Submodule.smul_mem _ _ (Submodule.subset_span (by simp)))
 
-/-- The quarter turn of a pair is skew for a symmetric `B`. -/
+/-- The quarter turn of a pair is skew for a symmetric {lean}`B`. -/
 theorem apply_quarterTurn (hB : B.IsSymm) (q p v w : M) :
     B (quarterTurn B q p v) w = -B v (quarterTurn B q p w) := by
   simp only [quarterTurn_apply, map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply,
@@ -67,7 +74,7 @@ theorem quarterTurn_apply_right {q p : M} (hqp : B q p = 0) (hpp : B p p = 1) :
     quarterTurn B q p p = -q := by
   simp [hqp, hpp]
 
-/-- The quarter turn of a `B`-orthonormal pair squares to `-1` on the plane of the pair. -/
+/-- The quarter turn of a {lean}`B`-orthonormal pair squares to $`-1` on the plane of the pair. -/
 theorem quarterTurn_quarterTurn {q p v : M} (hqq : B q q = 1) (hqp : B q p = 0)
     (hpq : B p q = 0) (hpp : B p p = 1) (hv : v ∈ Submodule.span R {q, p}) :
     quarterTurn B q p (quarterTurn B q p v) = -v := by

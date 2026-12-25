@@ -18,41 +18,48 @@ import TauCeti.Analysis.Normed.Module.QuadraticMap
 import TauCeti.Geometry.Symplectic.Complex.OrthonormalBasis
 import TauCeti.LinearAlgebra.CliffordAlgebra.Dimension
 import TauCeti.RepresentationTheory.Spin.Polarization.Fock.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible Hermitian metrics on spinor modules
 
-Let `V` be a Euclidean space and `Q v = -‖v‖²`, the geometric sign convention under which
-Clifford multiplication satisfies `c(v)² = -‖v‖²`. A spinor module of `V` is a complex vector space
-`S` with an algebra isomorphism `ρ : Cl_ℂ(V) ≃ End_ℂ(S)` from the complexified Clifford algebra;
-one exists only in even dimension, since comparing dimensions gives `2 ^ dim V = (dim S)²`. This
-file proves that `S` carries a **positive definite Hermitian form `H` for
-which `ρ` is a `*`-representation**:
+Let $`V` be a Euclidean space and $`Q(v) = -\|v\|^2`, the geometric sign convention under which
+Clifford multiplication satisfies $`c(v)^2 = -\|v\|^2`. A spinor module of $`V` is a complex vector
+space $`S` with an algebra isomorphism
+$`\rho : \operatorname{Cl}_{\mathbb{C}}(V) \simeq \operatorname{End}_{\mathbb{C}}(S)` from the
+complexified Clifford algebra; one exists only in even dimension, since comparing dimensions gives
+$`2^{\dim V} = (\dim S)^2`. This file proves that $`S` carries a *positive definite Hermitian form
+$`H` for which $`\rho` is a $`*`-representation*:
 
-  `H (ρ a x) y = H x (ρ (a^*) y)`,
+  $`H(\rho(a, x), y) = H(x, \rho(a^*, y))`,
 
-where `a^*` is the conjugate-linear Clifford involution `CliffordAlgebra.conjStar`. Equivalently,
-Clifford multiplication by a real vector is skew-Hermitian.
+where $`a^*` is the conjugate-linear Clifford involution {name}`CliffordAlgebra.conjStar`.
+Equivalently, Clifford multiplication by a real vector is skew-Hermitian.
 
-The metric is transported from the Fock model. An orthogonal complex structure `J` on `V` gives
-the normalized Fock action of the complexified Clifford algebra on `⋀ W`, which is an algebra
-isomorphism onto `End(⋀ W)` and a `*`-representation for the exterior Gram metric of an
-orthonormal basis of `W`. The composite `End(⋀ W) ≃ Cl_ℂ(V) ≃ End(S)` is an isomorphism of
-endomorphism algebras, hence conjugation by a linear isomorphism `T : ⋀ W ≃ S`, which therefore
-intertwines the two actions; `H` is the Fock metric read through `T⁻¹`.
+The metric is transported from the Fock model. An orthogonal complex structure $`J` on $`V` gives
+the normalized Fock action of the complexified Clifford algebra on $`\bigwedge W`, which is an
+algebra isomorphism onto $`\operatorname{End}(\bigwedge W)` and a $`*`-representation for the
+exterior Gram metric of an orthonormal basis of $`W`. The composite
+$`\operatorname{End}(\bigwedge W) \simeq \operatorname{Cl}_{\mathbb{C}}(V) \simeq \operatorname{End}(S)`
+is an isomorphism of endomorphism algebras, hence conjugation by a linear isomorphism
+$`T : \bigwedge W \simeq S`, which therefore intertwines the two actions; $`H` is the Fock metric
+read through $`T^{-1}`.
 
-By `CliffordAlgebra.existsUnique_pos_mul_of_surjective` the metric is unique up to a positive
-real scalar.
+By
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Hermitian.Complex")}`CliffordAlgebra.existsUnique_pos_mul_of_surjective`
+the metric is unique up to a positive real scalar.
 
 ## Main results
 
-* `CliffordAlgebra.exists_sesqForm_map_eq_map_conjStar`: every spinor module of an
+* {forward}`CliffordAlgebra.exists_sesqForm_map_eq_map_conjStar`: every spinor module of an
   even-dimensional Euclidean space carries a positive definite Hermitian form making it a
-  `*`-representation of the complexified Clifford algebra.
+  $`*`-representation of the complexified Clifford algebra.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section
@@ -66,15 +73,16 @@ variable {V S : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   {Q : QuadraticForm ℝ V} [AddCommGroup S] [Module ℂ S]
 
 open scoped ComplexOrder in
-/-- **Spinor modules carry compatible positive Hermitian metrics.** For a Euclidean space with
-`Q v = -‖v‖²` and an algebra isomorphism `ρ` from the complexified Clifford algebra onto the
-endomorphisms of `S`, there is a positive definite Hermitian form `H` on `S` with
-`H (ρ a x) y = H x (ρ (conjStar Q a) y)` for every `a`.
+/-- *Spinor modules carry compatible positive Hermitian metrics.* For a Euclidean space with
+$`Q(v) = -\|v\|^2` and an algebra isomorphism {lean}`ρ` from the complexified Clifford algebra onto
+the endomorphisms of {lean}`S`, there is a positive definite Hermitian form $`H` on {lean}`S` with
+$`H(\rho(a, x), y) = H(x, \rho(\operatorname{conjStar}(Q, a), y))` for every $`a`.
 
 The form is unique up to a positive real scalar
-(`CliffordAlgebra.existsUnique_pos_mul_of_surjective`). No parity hypothesis is needed: `ρ` forces
-`V` to have even dimension (`CliffordAlgebra.even_finrank_of_algEquiv_end`). Dimension zero, where
-`S` is a line, is included. -/
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Hermitian.Complex")}`CliffordAlgebra.existsUnique_pos_mul_of_surjective`).
+No parity hypothesis is needed: {lean}`ρ` forces {lean}`V` to have even dimension
+({name}`CliffordAlgebra.even_finrank_of_algEquiv_end`). Dimension zero, where {lean}`S` is a line,
+is included. -/
 theorem exists_sesqForm_map_eq_map_conjStar (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     (ρ : CliffordAlgebra (Q.baseChange ℂ) ≃ₐ[ℂ] Module.End ℂ S) :
     ∃ H : S →ₗ⋆[ℂ] S →ₗ[ℂ] ℂ, H.IsPosSemidef ∧ (∀ x, x ≠ 0 → H x x ≠ 0) ∧

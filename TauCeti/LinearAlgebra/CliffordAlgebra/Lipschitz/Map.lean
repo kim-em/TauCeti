@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Action
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Generators
 public import TauCeti.LinearAlgebra.QuadraticForm.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of Lipschitz groups
@@ -19,16 +22,19 @@ a homomorphism, and its action on vectors is natural with respect to that isomet
 
 ## Main results
 
-* `CliffordAlgebra.lipschitzGroupMapOf` restricts a generator-preserving Clifford ring homomorphism
-  to the Lipschitz groups.
-* `QuadraticMap.Isometry.lipschitzGroupMap` is the homomorphism induced on Lipschitz groups.
-* `QuadraticMap.IsometryEquiv.lipschitzGroupEquiv` is the equivalence induced on Lipschitz groups.
-* `QuadraticMap.Isometry.lipschitzGroupMap_unitι` and
-  `QuadraticMap.Isometry.lipschitzGroupMap_scalarUnits` show that the distinguished vector and
-  scalar units are natural under quadratic isometries.
-* `QuadraticMap.Isometry.map_lipschitzVectorAction` proves naturality of the Lipschitz action.
-* `QuadraticMap.IsometryEquiv.orthogonalGroupCongr_lipschitzToOrthogonal` packages that result as
-  an equality of orthogonal-group homomorphisms.
+* {forward}`CliffordAlgebra.lipschitzGroupMapOf` restricts a generator-preserving Clifford ring
+  homomorphism to the Lipschitz groups.
+* {forward}`QuadraticMap.Isometry.lipschitzGroupMap` is the homomorphism induced on Lipschitz
+  groups.
+* {forward}`QuadraticMap.IsometryEquiv.lipschitzGroupEquiv` is the equivalence induced on Lipschitz
+  groups.
+* {forward}`QuadraticMap.Isometry.lipschitzGroupMap_unitι` and
+  {forward}`QuadraticMap.Isometry.lipschitzGroupMap_scalarUnits` show that the distinguished vector
+  and scalar units are natural under quadratic isometries.
+* {forward}`QuadraticMap.Isometry.map_lipschitzVectorAction` proves naturality of the Lipschitz
+  action.
+* {forward}`QuadraticMap.IsometryEquiv.orthogonalGroupCongr_lipschitzToOrthogonal` packages that
+  result as an equality of orthogonal-group homomorphisms.
 -/
 
 public section
@@ -267,9 +273,9 @@ theorem lipschitzGroupEquiv_symm (e : Q₁.IsometryEquiv Q₂) :
 /-- The Lipschitz equivalence induced by an isometric equivalence preserves the distinguished
 vector units.
 
-This has high simplifier priority so it fires before `lipschitzGroupEquiv_apply`; after that
-general evaluation rule, the opaque `unitι` retains the spelling `e.toIsometry v` rather than
-the canonical `e v`. -/
+This has high simplifier priority so it fires before {name}`lipschitzGroupEquiv_apply`; after that
+general evaluation rule, the opaque {name (full := CliffordAlgebra.unitι)}`unitι` retains the
+spelling {lean}`e.toIsometry v` rather than the canonical {lean}`e v`. -/
 @[simp high]
 theorem lipschitzGroupEquiv_unitι (e : Q₁.IsometryEquiv Q₂) (v : M₁) [Invertible (Q₁ v)] :
     let _ : Invertible (Q₂ (e v)) := (e.map_app v).symm ▸ inferInstance

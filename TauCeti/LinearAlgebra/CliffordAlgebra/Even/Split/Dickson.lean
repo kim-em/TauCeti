@@ -10,57 +10,65 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.HyperbolicPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dickson invariant of the split even form
 
-Let `R` be a commutative ring, `n ≥ 1`, and `q = TauCeti.splitEvenForm R n` the standard split form
-of rank `2n`. The centre of the even Clifford algebra `C₀(q)` is `R (1 - z) ⊕ R z` for the central
-idempotent `z = TauCeti.splitEvenCentralIdempotent R n` (`TauCeti.splitEvenProdEquivCenterEven`).
-An orthogonal automorphism `g` of `q` acts on `C₀(q)` by `CliffordAlgebra.evenEquivOfIsometry`,
-hence on its centre, and
+Let $`R` be a commutative ring, $`n \ge 1`, and $`q = \operatorname{splitEvenForm}(R, n)` the
+standard split form of rank $`2n`. The centre of the even Clifford algebra $`C_0(q)` is
+$`R (1 - z) \oplus R z` for the central idempotent
+$`z = \operatorname{splitEvenCentralIdempotent}(R, n)`
+({name}`TauCeti.splitEvenProdEquivCenterEven`). An orthogonal automorphism $`g` of $`q` acts on
+$`C_0(q)` by {name}`CliffordAlgebra.evenEquivOfIsometry`, hence on its centre, and
 
-`g(z) = d (1 - z) + (1 - d) z`
+$`g(z) = d (1 - z) + (1 - d) z`
 
-for a unique idempotent `d : R`: over the locus `d = 1` the automorphism `g` exchanges the two
-central idempotents, and over `d = 0` it fixes them. This idempotent is the **Dickson invariant**
-`TauCeti.splitEvenDickson g`, the split case of Conrad's `D_q(g)`: on a connected base it is the
-element `0` or `1` of `ℤ/2ℤ` by which `g` acts on the étale algebra `Z(C₀(q))`. Nothing is assumed
-of `2`.
+for a unique idempotent $`d : R`: over the locus $`d = 1` the automorphism $`g` exchanges the two
+central idempotents, and over $`d = 0` it fixes them. This idempotent is the *Dickson invariant*
+{name}`TauCeti.splitEvenDickson` of $`g`, the split case of Conrad's $`D_q(g)`: on a connected base
+it is the element $`0` or $`1` of $`\mathbb{Z}/2\mathbb{Z}` by which $`g` acts on the étale algebra
+$`Z(C_0(q))`. Nothing is assumed of $`2`.
 
 Composing automorphisms composes their actions on the centre, so the Dickson invariant is additive
-in `ℤ/2ℤ`: `d(g h) = d(g) + d(h) - 2 d(g) d(h)`, the exclusive or of the two idempotents. It is
-compatible with base change. Write `eᵢ = (δᵢ*, 0)` and `fᵢ = (0, δᵢ)` for the hyperbolic basis of
-`M* × M`, `M = Rⁿ`. The orthogonal automorphism `sⱼ` exchanging `eⱼ` and `fⱼ` and fixing the other
-basis vectors has Dickson invariant `1`, and for an idempotent `ε` of `R` the orthogonal
-automorphism `(1 - ε) + ε sⱼ`, equal to `sⱼ` over `ε = 1` and to the identity over `ε = 0`, has
-Dickson invariant `ε`. So every idempotent is a Dickson invariant.
+in $`\mathbb{Z}/2\mathbb{Z}`: $`d(g h) = d(g) + d(h) - 2 d(g) d(h)`, the exclusive or of the two
+idempotents. It is compatible with base change. Write $`e_i = (\delta_i^*, 0)` and
+$`f_i = (0, \delta_i)` for the hyperbolic basis of $`M^* \times M`, $`M = R^n`. The orthogonal
+automorphism $`s_j` exchanging $`e_j` and $`f_j` and fixing the other basis vectors has Dickson
+invariant $`1`, and for an idempotent $`\varepsilon` of $`R` the orthogonal automorphism
+$`(1 - \varepsilon) + \varepsilon s_j`, equal to $`s_j` over $`\varepsilon = 1` and to the identity
+over $`\varepsilon = 0`, has Dickson invariant $`\varepsilon`. So every idempotent is a Dickson
+invariant.
 
 ## Main definitions
 
-* `TauCeti.splitEvenDickson`: the Dickson invariant of an orthogonal automorphism of `q`.
-* `TauCeti.splitEvenDicksonKernel`: the subgroup of orthogonal automorphisms with Dickson
-  invariant `0`, a normal subgroup (`TauCeti.normal_splitEvenDicksonKernel`).
+* {forward}`TauCeti.splitEvenDickson`: the Dickson invariant of an orthogonal automorphism of $`q`.
+* {forward}`TauCeti.splitEvenDicksonKernel`: the subgroup of orthogonal automorphisms with Dickson
+  invariant $`0`, a normal subgroup ({forward}`TauCeti.normal_splitEvenDicksonKernel`).
 
 ## Main results
 
-* `TauCeti.evenEquivOfIsometry_splitEvenCentralIdempotent`: `g(z) = d (1 - z) + (1 - d) z` in
-  `C₀(q)`, and `TauCeti.splitEvenDickson_eq_of_evenEquivOfIsometry`: this determines `d`.
-  `TauCeti.equivOfIsometry_splitEvenCentralIdempotent` is the same identity in `C(q)`.
-* `TauCeti.isIdempotentElem_splitEvenDickson`: the Dickson invariant is an idempotent.
-* `TauCeti.splitEvenDickson_mul` and `TauCeti.splitEvenDickson_one`: it is a homomorphism to
-  `ℤ/2ℤ`, written additively on idempotents.
-* `TauCeti.splitEvenDickson_of_splitEvenSpaceBaseChange`: compatibility with base change.
-* `TauCeti.splitEvenDickson_splitEvenSwap`: the swap `sⱼ` (`TauCeti.splitEvenSwap`) has Dickson
-  invariant `1`.
-* `TauCeti.splitEvenDickson_splitEvenMixedSwap`: the mixture `(1 - ε) + ε sⱼ`
-  (`TauCeti.splitEvenMixedSwap`) has Dickson invariant `ε`.
+* {forward}`TauCeti.evenEquivOfIsometry_splitEvenCentralIdempotent`: $`g(z) = d (1 - z) + (1 - d) z`
+  in $`C_0(q)`, and {forward}`TauCeti.splitEvenDickson_eq_of_evenEquivOfIsometry`: this determines
+  $`d`. {forward}`TauCeti.equivOfIsometry_splitEvenCentralIdempotent` is the same identity in
+  $`C(q)`.
+* {forward}`TauCeti.isIdempotentElem_splitEvenDickson`: the Dickson invariant is an idempotent.
+* {forward}`TauCeti.splitEvenDickson_mul` and {forward}`TauCeti.splitEvenDickson_one`: it is a
+  homomorphism to $`\mathbb{Z}/2\mathbb{Z}`, written additively on idempotents.
+* {forward}`TauCeti.splitEvenDickson_of_splitEvenSpaceBaseChange`: compatibility with base change.
+* {forward}`TauCeti.splitEvenDickson_splitEvenSwap`: the swap $`s_j` ({name}`TauCeti.splitEvenSwap`)
+  has Dickson invariant $`1`.
+* {forward}`TauCeti.splitEvenDickson_splitEvenMixedSwap`: the mixture
+  $`(1 - \varepsilon) + \varepsilon s_j` ({name}`TauCeti.splitEvenMixedSwap`) has Dickson invariant
+  $`\varepsilon`.
 
 ## References
 
-* B. Conrad, *Reductive group schemes*, Appendix C: Proposition C.2.2 (p. 309), the definition
-  (C.2.2) of `D_q` on p. 313, Proposition C.2.8 (p. 316), and Remark C.3.3 (p. 320), the swap has
-  Dickson invariant `1`.
+* B. Conrad, _Reductive group schemes_, Appendix C: Proposition C.2.2 (p. 309), the definition
+  (C.2.2) of $`D_q` on p. 313, Proposition C.2.8 (p. 316), and Remark C.3.3 (p. 320), the swap has
+  Dickson invariant $`1`.
 -/
 
 public section
@@ -79,7 +87,7 @@ local notation "z" => (splitEvenCentralIdempotent R n : CliffordAlgebra (splitEv
 
 /-! ### Elements of the centre and vectors -/
 
-/-- The anticommutator of `a (1 - z) + b z` with a vector `v` is `(a + b) v`. -/
+/-- The anticommutator of $`a (1 - z) + b z` with a vector {lean}`v` is $`(a + b) v`. -/
 private theorem smul_one_sub_add_smul_mul_ι_add (a b : R) (v : SplitEvenSpace R n) :
     (a • (1 - z) + b • z) * ι q v + ι q v * (a • (1 - z) + b • z) = (a + b) • ι q v := by
   simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm,
@@ -87,14 +95,14 @@ private theorem smul_one_sub_add_smul_mul_ι_add (a b : R) (v : SplitEvenSpace R
     one_mul]
   module
 
-/-- The image of `z` under the automorphism of an isometry `g` also satisfies
-`g(z) v + v g(z) = v` for every vector `v`. -/
+/-- The image of $`z` under the automorphism of an isometry {lean}`g` also satisfies
+$`g(z) v + v g(z) = v` for every vector {lean}`v`. -/
 private theorem equivOfIsometry_mul_ι_add (g : QuadraticMap.IsometryEquiv q q) (v : V) :
     equivOfIsometry g z * ι q v + ι q v * equivOfIsometry g z = ι q v := by
   have h := congrArg (equivOfIsometry g) (smul_one_sub_add_smul_mul_ι_add (0 : R) 1 (g.symm v))
   simpa using h
 
-/-- A scalar killing the isotropic vector `fᵢ = (0, δᵢ)` in the Clifford algebra is zero. -/
+/-- A scalar killing the isotropic vector $`f_i = (0, \delta_i)` in the Clifford algebra is zero. -/
 private theorem eq_zero_of_smul_ι_single_eq_zero {r : R} {i : Fin n}
     (h : r • ι q (0, Pi.single i 1) = 0) : r = 0 := by
   refine algebraMap_injective_of_free q (Eq.trans ?_ (map_zero _).symm)
@@ -107,26 +115,27 @@ private theorem eq_zero_of_smul_ι_single_eq_zero {r : R} {i : Fin n}
 
 variable [NeZero n]
 
-/-- The image `g(z)` of the central idempotent under an orthogonal automorphism `g`, as an element
-of the centre of the even Clifford algebra. -/
+/-- The image $`g(z)` of the central idempotent under an orthogonal automorphism {lean}`g`, as an
+element of the centre of the even Clifford algebra. -/
 private noncomputable def centralImage (g : QuadraticMap.orthogonalGroup (splitEvenForm R n)) :
     Subalgebra.center R (even q) :=
   ⟨evenEquivOfIsometry (QuadraticMap.orthogonalGroupEquivIsometryEquiv _ g)
       (splitEvenCentralIdempotent R n),
     MulEquivClass.apply_mem_center _ splitEvenCentralIdempotent_mem_center⟩
 
-/-- **The Dickson invariant** of an orthogonal automorphism `g` of the split even form
-`q = TauCeti.splitEvenForm R n`, for `n ≥ 1`. The automorphism `CliffordAlgebra.evenEquivOfIsometry`
-of `g` preserves the centre `R (1 - z) ⊕ R z` of the even Clifford algebra
-(`TauCeti.splitEvenProdEquivCenterEven`), and `g(z) = d (1 - z) + (1 - d) z`
-(`TauCeti.evenEquivOfIsometry_splitEvenCentralIdempotent`); the Dickson invariant is the
-coefficient `d`. It is an idempotent of `R`, the locus where `g` exchanges the two central
-idempotents (Conrad's `D_q(g) = 1`). -/
+/-- *The Dickson invariant* of an orthogonal automorphism {lean}`g` of the split even form
+$`q` = {lean}`TauCeti.splitEvenForm R n`, for $`n \ge 1`. The automorphism
+{name}`CliffordAlgebra.evenEquivOfIsometry` of {lean}`g` preserves the centre
+$`R (1 - z) \oplus R z` of the even Clifford algebra ({name}`TauCeti.splitEvenProdEquivCenterEven`),
+and $`g(z) = d (1 - z) + (1 - d) z`
+({forward}`TauCeti.evenEquivOfIsometry_splitEvenCentralIdempotent`); the Dickson invariant is the
+coefficient $`d`. It is an idempotent of {lean}`R`, the locus where {lean}`g` exchanges the two
+central idempotents (Conrad's $`D_q(g) = 1`). -/
 noncomputable def splitEvenDickson (g : QuadraticMap.orthogonalGroup (splitEvenForm R n)) : R :=
   ((splitEvenProdEquivCenterEven R n).symm (centralImage g)).1
 
-/-- **The Dickson invariant is determined by the image of `z`**: if `g(z) = a (1 - z) + b z`, then
-the Dickson invariant of `g` is `a`. -/
+/-- *The Dickson invariant is determined by the image of $`z`*: if $`g(z) = a (1 - z) + b z`, then
+the Dickson invariant of {lean}`g` is {lean}`a`. -/
 theorem splitEvenDickson_eq_of_evenEquivOfIsometry
     {g : QuadraticMap.orthogonalGroup (splitEvenForm R n)} {a b : R}
     (h : evenEquivOfIsometry (QuadraticMap.orthogonalGroupEquivIsometryEquiv _ g)
@@ -138,9 +147,9 @@ theorem splitEvenDickson_eq_of_evenEquivOfIsometry
     exact Subtype.ext (h.trans (coe_splitEvenProdEquivCenterEven_apply (a, b)).symm)
   rw [splitEvenDickson, hab]
 
-/-- **An orthogonal automorphism acts on the centre through its Dickson invariant**:
-`g(z) = d (1 - z) + (1 - d) z` in the even Clifford algebra, where `d` is the Dickson invariant
-of `g`. -/
+/-- *An orthogonal automorphism acts on the centre through its Dickson invariant*:
+$`g(z) = d (1 - z) + (1 - d) z` in the even Clifford algebra, where $`d` is the Dickson invariant
+of {lean}`g`. -/
 theorem evenEquivOfIsometry_splitEvenCentralIdempotent
     (g : QuadraticMap.orthogonalGroup (splitEvenForm R n)) :
     evenEquivOfIsometry (QuadraticMap.orthogonalGroupEquivIsometryEquiv _ g)
@@ -167,8 +176,8 @@ theorem evenEquivOfIsometry_splitEvenCentralIdempotent
     exact eq_zero_of_smul_ι_single_eq_zero (by rw [sub_smul, one_smul, hflip, sub_self])
   rw [hp, h2]
 
-/-- `TauCeti.evenEquivOfIsometry_splitEvenCentralIdempotent` in the full Clifford algebra:
-`g(z) = d (1 - z) + (1 - d) z` in `C(q)`, where `d` is the Dickson invariant of `g`. -/
+/-- {name}`TauCeti.evenEquivOfIsometry_splitEvenCentralIdempotent` in the full Clifford algebra:
+$`g(z) = d (1 - z) + (1 - d) z` in $`C(q)`, where $`d` is the Dickson invariant of {lean}`g`. -/
 theorem equivOfIsometry_splitEvenCentralIdempotent
     (g : QuadraticMap.orthogonalGroup (splitEvenForm R n)) :
     equivOfIsometry (QuadraticMap.orthogonalGroupEquivIsometryEquiv _ g)
@@ -188,8 +197,8 @@ theorem isIdempotentElem_splitEvenDickson
   rw [splitEvenDickson]
   exact (hz.map (splitEvenProdEquivCenterEven R n).symm).map (RingHom.fst R R)
 
-/-- **The Dickson invariant is a homomorphism to `ℤ/2ℤ`**: the Dickson invariant of a product is
-the exclusive or `d(g) + d(h) - 2 d(g) d(h)` of the Dickson invariants. -/
+/-- *The Dickson invariant is a homomorphism to $`\mathbb{Z}/2\mathbb{Z}`*: the Dickson invariant of
+a product is the exclusive or $`d(g) + d(h) - 2 d(g) d(h)` of the Dickson invariants. -/
 theorem splitEvenDickson_mul (g h : QuadraticMap.orthogonalGroup (splitEvenForm R n)) :
     splitEvenDickson (g * h) =
       splitEvenDickson g + splitEvenDickson h - 2 * splitEvenDickson g * splitEvenDickson h := by
@@ -201,17 +210,18 @@ theorem splitEvenDickson_mul (g h : QuadraticMap.orthogonalGroup (splitEvenForm 
     map_sub, map_one]
   module
 
-/-- The identity has Dickson invariant `0`. -/
+/-- The identity has Dickson invariant $`0`. -/
 @[simp]
 theorem splitEvenDickson_one : splitEvenDickson (1 : QuadraticMap.orthogonalGroup q) = 0 := by
   apply splitEvenDickson_eq_of_evenEquivOfIsometry (b := 1)
   simp
 
 variable (R n) in
-/-- **The kernel of the Dickson invariant**: the orthogonal automorphisms of the split form with
-Dickson invariant `0`, those fixing the central idempotent of the even Clifford algebra. These are
-the points of the special orthogonal group scheme `SO(q) = ker D_q`
-(`TauCeti.QuadraticOrthogonal.splitDicksonKernelPointsMulEquiv`). -/
+/-- *The kernel of the Dickson invariant*: the orthogonal automorphisms of the split form with
+Dickson invariant $`0`, those fixing the central idempotent of the even Clifford algebra. These are
+the points of the special orthogonal group scheme $`\operatorname{SO}(q) = \ker D_q`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.Dickson.Kernel")}`TauCeti.QuadraticOrthogonal.splitDicksonKernelPointsMulEquiv`).
+-/
 noncomputable def splitEvenDicksonKernel : Subgroup (QuadraticMap.orthogonalGroup q) where
   carrier := {g | splitEvenDickson g = 0}
   mul_mem' {g h} (hg : splitEvenDickson g = 0) (hh : splitEvenDickson h = 0) := by
@@ -225,7 +235,7 @@ noncomputable def splitEvenDicksonKernel : Subgroup (QuadraticMap.orthogonalGrou
     linear_combination -h
 
 /-- An orthogonal automorphism lies in the kernel of the Dickson invariant exactly when its
-Dickson invariant is `0`. -/
+Dickson invariant is $`0`. -/
 @[simp]
 theorem mem_splitEvenDicksonKernel {g : QuadraticMap.orthogonalGroup q} :
     g ∈ splitEvenDicksonKernel R n ↔ splitEvenDickson g = 0 :=
@@ -233,8 +243,8 @@ theorem mem_splitEvenDicksonKernel {g : QuadraticMap.orthogonalGroup q} :
 
 variable (R n) in
 /-- The kernel of the Dickson invariant is a normal subgroup: since the Dickson invariant is a
-homomorphism to `ℤ/2ℤ`, a conjugate `g h g⁻¹` has the Dickson invariant of `g g⁻¹ = 1` when `h` has
-Dickson invariant `0`. -/
+homomorphism to $`\mathbb{Z}/2\mathbb{Z}`, a conjugate $`g h g^{-1}` has the Dickson invariant of
+$`g g^{-1} = 1` when $`h` has Dickson invariant $`0`. -/
 instance normal_splitEvenDicksonKernel : (splitEvenDicksonKernel R n).Normal where
   conj_mem h (hh : splitEvenDickson h = 0) g := by
     have h1 := splitEvenDickson_mul g g⁻¹
@@ -244,10 +254,11 @@ instance normal_splitEvenDicksonKernel : (splitEvenDicksonKernel R n).Normal whe
 
 /-! ### Base change, swaps and mixtures -/
 
-/-- **The Dickson invariant is compatible with base change.** Let `S` be an `R`-algebra, `g` an
-orthogonal automorphism of the split form over `R` and `h` one over `S` such that
-`(g v)_S = h (v_S)` for every vector `v`, where `v ↦ v_S` is `TauCeti.splitEvenSpaceBaseChange`.
-Then the Dickson invariant of `h` is the image of that of `g`. -/
+/-- *The Dickson invariant is compatible with base change.* Let {lean}`S` be an {lean}`R`-algebra,
+{lean}`g` an orthogonal automorphism of the split form over {lean}`R` and {lean}`h` one over
+{lean}`S` such that $`(g v)_S = h (v_S)` for every vector $`v`, where $`v \mapsto v_S` is
+{name}`TauCeti.splitEvenSpaceBaseChange`. Then the Dickson invariant of {lean}`h` is the image of
+that of {lean}`g`. -/
 theorem splitEvenDickson_of_splitEvenSpaceBaseChange {S : Type*} [CommRing S] [Algebra R S]
     (g : QuadraticMap.orthogonalGroup (splitEvenForm R n))
     (h : QuadraticMap.orthogonalGroup (splitEvenForm S n))
@@ -273,8 +284,8 @@ theorem splitEvenDickson_of_splitEvenSpaceBaseChange {S : Type*} [CommRing S] [A
   rw [← hz, evenEquivOfIsometry_splitEvenCentralIdempotent]
   simp [sub_smul, splitEvenEvenBaseChange_splitEvenCentralIdempotent]
 
-/-- **The swap of a hyperbolic pair has Dickson invariant `1`**: it exchanges the central
-idempotents `z` and `1 - z` of the even Clifford algebra. -/
+/-- *The swap of a hyperbolic pair has Dickson invariant $`1`*: it exchanges the central
+idempotents $`z` and $`1 - z` of the even Clifford algebra. -/
 @[simp]
 theorem splitEvenDickson_splitEvenSwap (j : Fin n) :
     splitEvenDickson (splitEvenSwap R j) = 1 := by
@@ -293,7 +304,7 @@ theorem splitEvenDickson_splitEvenSwap (j : Fin n) :
   simp only [φ, AlgEquiv.coe_toAlgHom] at hz
   simp [hz]
 
-/-- **The mixture of the identity and a swap along `ε` has Dickson invariant `ε`.** -/
+/-- *The mixture of the identity and a swap along {lean}`ε` has Dickson invariant {lean}`ε`.* -/
 @[simp]
 theorem splitEvenDickson_splitEvenMixedSwap (j : Fin n) {ε : R} (hε : IsIdempotentElem ε) :
     splitEvenDickson (splitEvenMixedSwap j hε) = ε := by

@@ -15,39 +15,43 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
 -- those in the even subalgebra.
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even signed monomials of a Clifford algebra
 
 The grade involution of a Clifford algebra restricts to an automorphism
-`CliffordAlgebra.monomialGroupInvolute` of the group of signed monomials
-`CliffordAlgebra.monomialGroup Q v`. Every signed monomial is homogeneous
-(`CliffordAlgebra.involute_eq_or_eq_neg_of_mem_monomialGroup`), so the involution fixes or negates
-it; the fixed ones form the subgroup `CliffordAlgebra.monomialGroupEven Q v` of even signed
-monomials. Let `b` be an orthogonal basis whose generators square to `±1`, over a nontrivial ring
-in which `2` is invertible. Then these are the `±e_s` with `#s` even, and they span the even
-Clifford subalgebra. When `b` is moreover finite and nonempty, with `n` elements, they form a
-subgroup of index two and of order `2 ^ n`; for the empty basis every signed monomial is even.
+{name}`CliffordAlgebra.monomialGroupInvolute` of the group of signed monomials
+{name}`CliffordAlgebra.monomialGroup` of $`Q` and $`v`. Every signed monomial is homogeneous
+({name}`CliffordAlgebra.involute_eq_or_eq_neg_of_mem_monomialGroup`), so the involution fixes or
+negates it; the fixed ones form the subgroup
+{forward_lean}`CliffordAlgebra.monomialGroupEven Q v` of even signed monomials. Let $`b` be an
+orthogonal basis whose generators square to $`\pm1`, over a nontrivial ring in which $`2` is
+invertible. Then these are the $`\pm e_s` with $`\#s` even, and they span the even Clifford
+subalgebra. When $`b` is moreover finite and nonempty, with $`n` elements, they form a
+subgroup of index two and of order $`2^n`; for the empty basis every signed monomial is even.
 
 ## Main definitions
 
-* `CliffordAlgebra.monomialGroupEven`: the even signed monomials, the subgroup fixed by the grade
-  involution.
+* {forward}`CliffordAlgebra.monomialGroupEven`: the even signed monomials, the subgroup fixed by the
+  grade involution.
 
 ## Main results
 
-* `CliffordAlgebra.mem_monomialGroupEven_iff_mem_even` and
-  `CliffordAlgebra.monomialGroupEquiv_mem_monomialGroupEven_iff`: the even signed monomials are
-  those in the even Clifford subalgebra, the `±e_s` with `#s` even.
-* `CliffordAlgebra.index_monomialGroupEven` and `CliffordAlgebra.natCard_monomialGroupEven`: over
-  a nontrivial ring in which `2` is invertible, they form a subgroup of index two as soon as one
-  generator squares to a unit, and of order `2 ^ n` for a nonempty finite orthogonal basis of `n`
-  generators squaring to `±1`.
-* `CliffordAlgebra.span_monomialGroupEven_eq_even`: they span the even Clifford subalgebra.
+* {forward}`CliffordAlgebra.mem_monomialGroupEven_iff_mem_even` and
+  {forward}`CliffordAlgebra.monomialGroupEquiv_mem_monomialGroupEven_iff`: the even signed monomials
+  are those in the even Clifford subalgebra, the $`\pm e_s` with $`\#s` even.
+* {forward}`CliffordAlgebra.index_monomialGroupEven` and
+  {forward}`CliffordAlgebra.natCard_monomialGroupEven`: over a nontrivial ring in which $`2` is
+  invertible, they form a subgroup of index two as soon as one generator squares to a unit, and of
+  order $`2^n` for a nonempty finite orthogonal basis of $`n` generators squaring to $`\pm1`.
+* {forward}`CliffordAlgebra.span_monomialGroupEven_eq_even`: they span the even Clifford subalgebra.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §1.
 -/
 
 public section
@@ -59,11 +63,12 @@ variable {R M I : Type*} [CommRing R] [AddCommGroup M] [Module R M] {Q : Quadrat
 variable {v : I → M}
 
 variable (Q) in
-/-- **The even signed monomials**: the subgroup of the group of signed monomials fixed by the grade
-involution `CliffordAlgebra.monomialGroupInvolute`. Once `2` is invertible these are the signed
-monomials lying in the even Clifford subalgebra
-(`CliffordAlgebra.mem_monomialGroupEven_iff_mem_even`), and for an orthogonal basis they are the
-`±e_s` with `#s` even (`CliffordAlgebra.monomialGroupEquiv_mem_monomialGroupEven_iff`). -/
+/-- *The even signed monomials*: the subgroup of the group of signed monomials fixed by the grade
+involution {name}`CliffordAlgebra.monomialGroupInvolute`. Once $`2` is invertible these are the
+signed monomials lying in the even Clifford subalgebra
+({forward}`CliffordAlgebra.mem_monomialGroupEven_iff_mem_even`), and for an orthogonal basis they
+are the $`\pm e_s` with $`\#s` even
+({forward}`CliffordAlgebra.monomialGroupEquiv_mem_monomialGroupEven_iff`). -/
 noncomputable def monomialGroupEven (v : I → M) : Subgroup (monomialGroup Q v) :=
   (monomialGroupInvolute v).toMonoidHom.eqLocus (MonoidHom.id _)
 
@@ -76,7 +81,7 @@ theorem mem_monomialGroupEven_iff {g : monomialGroup Q v} :
   -- Membership in `MonoidHom.eqLocus f g` is the equation `f x = g x` by definition.
   exact Iff.rfl
 
-/-- The central element `ε = -1` is even. -/
+/-- The central element $`\varepsilon = -1` is even. -/
 @[simp]
 theorem monomialGroupEpsilon_mem_monomialGroupEven :
     monomialGroupEpsilon Q v ∈ monomialGroupEven Q v := by
@@ -84,7 +89,7 @@ theorem monomialGroupEpsilon_mem_monomialGroupEven :
 
 variable [Invertible (2 : R)]
 
-/-- **The even signed monomials are those in the even Clifford subalgebra**, once `2` is
+/-- *The even signed monomials are those in the even Clifford subalgebra*, once $`2` is
 invertible. -/
 theorem mem_monomialGroupEven_iff_mem_even {g : monomialGroup Q v} :
     g ∈ monomialGroupEven Q v ↔ ((g : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q) ∈ even Q := by
@@ -92,7 +97,7 @@ theorem mem_monomialGroupEven_iff_mem_even {g : monomialGroup Q v} :
     Subalgebra.mem_toSubmodule]
 
 /-- A signed monomial is not even exactly when the grade involution negates its value, over a
-nontrivial ring in which `2` is invertible. -/
+nontrivial ring in which $`2` is invertible. -/
 theorem notMem_monomialGroupEven_iff [Nontrivial R] {g : monomialGroup Q v} :
     g ∉ monomialGroupEven Q v ↔
       involute ((g : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q) =
@@ -106,8 +111,8 @@ theorem notMem_monomialGroupEven_iff [Nontrivial R] {g : monomialGroup Q v} :
     exact neg_add_cancel _
   exact two_ne_zero ((Units.mul_left_eq_zero _).mp h2)
 
-/-- **The even signed monomials have index two** as soon as one generator squares to a unit, over a
-nontrivial ring in which `2` is invertible: multiplying by that odd generator exchanges the even
+/-- *The even signed monomials have index two* as soon as one generator squares to a unit, over a
+nontrivial ring in which $`2` is invertible: multiplying by that odd generator exchanges the even
 and the odd signed monomials. -/
 theorem index_monomialGroupEven [Nontrivial R] {i : I} (hi : IsUnit (Q (v i))) :
     (monomialGroupEven Q v).index = 2 := by
@@ -132,8 +137,8 @@ theorem index_monomialGroupEven [Nontrivial R] {i : I} (hi : IsUnit (Q (v i))) :
 
 variable [LinearOrder I] {b : Module.Basis I R M}
 
-/-- **The even signed monomials are the `±e_s` with `#s` even**, for an orthogonal basis whose
-generators square to `±1` over a nontrivial ring in which `2` is invertible. -/
+/-- *The even signed monomials are the $`\pm e_s` with $`\#s` even*, for an orthogonal basis whose
+generators square to $`\pm1` over a nontrivial ring in which $`2` is invertible. -/
 @[simp]
 theorem monomialGroupEquiv_mem_monomialGroupEven_iff [Nontrivial R]
     (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (hQ : ∀ i, Q (b i) = 1 ∨ Q (b i) = -1)
@@ -150,9 +155,9 @@ theorem monomialGroupEquiv_mem_monomialGroupEven_iff [Nontrivial R]
   · refine iff_of_false (notMem_monomialGroupEven_iff.mpr ?_) (Nat.not_even_iff_odd.mpr h)
     rw [hinv, h.neg_one_pow, neg_one_smul]
 
-/-- **The even signed monomials span the even Clifford subalgebra**, for an orthogonal basis whose
-generators square to `±1`, once `2` is invertible: the even subalgebra has the `e_s` with `#s` even
-as a basis, and each of them is an even signed monomial. -/
+/-- *The even signed monomials span the even Clifford subalgebra*, for an orthogonal basis whose
+generators square to $`\pm1`, once $`2` is invertible: the even subalgebra has the $`e_s` with
+$`\#s` even as a basis, and each of them is an even signed monomial. -/
 theorem span_monomialGroupEven_eq_even (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
     (hQ : ∀ i, Q (b i) = 1 ∨ Q (b i) = -1) :
     Submodule.span R (Set.range fun g : monomialGroupEven Q b ↦
@@ -179,9 +184,9 @@ theorem span_monomialGroupEven_eq_even (hb : (QuadraticMap.associated Q).IsOrtho
     exact zero_mem _
 
 omit [LinearOrder I] in
-/-- **The order of the even signed monomials**: for a nonempty finite orthogonal basis of `n`
-generators squaring to `±1`, over a nontrivial ring in which `2` is invertible, there are
-`2 ^ n` of them, half of the group of signed monomials. -/
+/-- *The order of the even signed monomials*: for a nonempty finite orthogonal basis of $`n`
+generators squaring to $`\pm1`, over a nontrivial ring in which $`2` is invertible, there are
+$`2^n` of them, half of the group of signed monomials. -/
 theorem natCard_monomialGroupEven [Fintype I] [Nonempty I] [Nontrivial R]
     (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (hQ : ∀ i, Q (b i) = 1 ∨ Q (b i) = -1) :
     Nat.card (monomialGroupEven Q b) = 2 ^ Fintype.card I := by

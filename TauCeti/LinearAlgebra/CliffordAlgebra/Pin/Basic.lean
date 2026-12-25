@@ -7,20 +7,23 @@ module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pin group inside the Lipschitz group
 
 The Pin group is the subgroup of the Lipschitz group whose elements have unit Clifford norm.
-This file packages its inclusion into the Lipschitz group, the vector generators with norm `-1`,
+This file packages its inclusion into the Lipschitz group, the vector generators with norm $`-1`,
 and the Spin inclusion used when transporting norms and actions along those maps.
 
-`TauCeti.CliffordAlgebra.coe_inv_pinToLipschitz` identifies the inverse unit coordinate of a
-Pin element's image in the Lipschitz group with its Clifford star.
+{forward}`TauCeti.CliffordAlgebra.coe_inv_pinToLipschitz` identifies the inverse unit coordinate of
+a Pin element's image in the Lipschitz group with its Clifford star.
 
-Every Pin element is homogeneous for the `ℤ/2`-grading `CliffordAlgebra.evenOdd`, as an element of
-the Lipschitz group (`pinGroup.exists_mem_evenOdd`). This is what assigns a parity to a Pin element,
-the sign with which it acts on vectors through the grade involution.
+Every Pin element is homogeneous for the $`\mathbb{Z}/2`-grading {name}`CliffordAlgebra.evenOdd`, as
+an element of the Lipschitz group ({forward}`pinGroup.exists_mem_evenOdd`). This is what assigns a
+parity to a Pin element, the sign with which it acts on vectors through the grade involution.
 -/
 
 public section
@@ -34,8 +37,9 @@ variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 
 variable {Q}
 
-/-- A vector of norm `-1` lies in the Pin group. The sign is Mathlib's convention: `star` is the
-reversal composed with the grade involution, so the unitarity condition reads `-Q v = 1`. -/
+/-- A vector of norm $`-1` lies in the Pin group. The sign is Mathlib's convention: {name}`star` is
+the reversal composed with the grade involution, so the unitarity condition reads {lean}`-Q v = 1`.
+-/
 theorem ι_mem_pinGroup {v : M} (hv : Q v = -1) : ι Q v ∈ pinGroup Q := by
   let : Invertible (Q v) := ⟨-1, by rw [hv]; ring, by rw [hv]; ring⟩
   have hsq : ι Q v * ι Q v = -1 := by rw [ι_sq_scalar, hv, map_neg, map_one]
@@ -43,8 +47,8 @@ theorem ι_mem_pinGroup {v : M} (hv : Q v = -1) : ι Q v ∈ pinGroup Q := by
   · rw [star_ι, neg_mul, hsq, neg_neg]
   · rw [star_ι, mul_neg, hsq, neg_neg]
 
-/-- **Elements of the Pin group are homogeneous**: every element of the Pin group is even or odd
-for the `ℤ/2`-grading of the Clifford algebra. -/
+/-- *Elements of the Pin group are homogeneous*: every element of the Pin group is even or odd
+for the $`\mathbb{Z}/2`-grading of the Clifford algebra. -/
 theorem _root_.pinGroup.exists_mem_evenOdd {x : CliffordAlgebra Q} (hx : x ∈ pinGroup Q) :
     ∃ p : ZMod 2, x ∈ evenOdd Q p := by
   obtain ⟨u, hu, rfl⟩ := pinGroup.mem_lipschitzGroup hx

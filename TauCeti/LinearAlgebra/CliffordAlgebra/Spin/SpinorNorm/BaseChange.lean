@@ -10,36 +10,40 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.BaseChange
 public import TauCeti.FieldTheory.SquareClassGroup.Multiplicative
 import TauCeti.LinearAlgebra.QuadraticForm.CartanDieudonne.SpecialOrthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spinor norms under extension of scalars
 
-Let `L / K` be a field extension and `Q` a nondegenerate quadratic form on a finite-dimensional
-`K`-vector space `V`. Extending scalars carries an orthogonal automorphism `g` of `Q` to an
-orthogonal automorphism `g_L` of `Q.baseChange L`. This file proves that the spinor norm of `g_L`
-is the image of the spinor norm of `g` under the pushforward of square classes
-`Kˣ/(Kˣ)² → Lˣ/(Lˣ)²`.
+Let $`L / K` be a field extension and $`Q` a nondegenerate quadratic form on a finite-dimensional
+$`K`-vector space $`V`. Extending scalars carries an orthogonal automorphism $`g` of $`Q` to an
+orthogonal automorphism $`g_L` of $`\operatorname{baseChange}_L(Q)`. This file proves that the
+spinor norm of $`g_L` is the image of the spinor norm of $`g` under the pushforward of square
+classes $`K^x/(K^x)^2 \to L^x/(L^x)^2`.
 
-Extending scalars carries the reflection in `v` to the reflection in `1 ⊗ₜ v`, whose norm is the
-image of `Q v`. Since reflections generate the orthogonal group, the two homomorphisms agree
+Extending scalars carries the reflection in $`v` to the reflection in $`1 \otimes v`, whose norm is
+the image of $`Q(v)`. Since reflections generate the orthogonal group, the two homomorphisms agree
 everywhere. Restricting to determinant one gives the same compatibility for the spinor norm on the
 special orthogonal group. Applied to the completions of a number field, this compares a global
 spinor norm with its local ones.
 
 ## Main results
 
-* `CliffordAlgebra.orthogonalSpinorNorm_comp_orthogonalGroupBaseChange`: the spinor norm after
-  extension of scalars is the pushforward of the spinor norm, as an equality of homomorphisms.
-* `CliffordAlgebra.orthogonalSpinorNorm_orthogonalGroupBaseChange`: its pointwise form.
-* `CliffordAlgebra.spinorNorm_specialOrthogonalGroupBaseChange`: the same on `SO(Q)`.
-* `CliffordAlgebra.spinorNormKernelBaseChange`: scalar extension restricted to the kernel of the
-  spinor norm.
-* `CliffordAlgebra.spinorNormKernelBaseChange_spinToSpinorNormKernel`: scalar extension commutes
-  with the Spin map to the spinor-norm kernel.
+* {forward}`CliffordAlgebra.orthogonalSpinorNorm_comp_orthogonalGroupBaseChange`: the spinor norm
+  after extension of scalars is the pushforward of the spinor norm, as an equality of homomorphisms.
+* {forward}`CliffordAlgebra.orthogonalSpinorNorm_orthogonalGroupBaseChange`: its pointwise form.
+* {forward}`CliffordAlgebra.spinorNorm_specialOrthogonalGroupBaseChange`: the same on
+  $`\operatorname{SO}(Q)`.
+* {forward}`CliffordAlgebra.spinorNormKernelBaseChange`: scalar extension restricted to the kernel
+  of the spinor norm.
+* {forward}`CliffordAlgebra.spinorNormKernelBaseChange_spinToSpinorNormKernel`: scalar extension
+  commutes with the Spin map to the spinor-norm kernel.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §55.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §55.
 -/
 
 public section
@@ -55,8 +59,8 @@ universe u v w
 variable {K : Type u} {L : Type w} {V : Type v} [Field K] [Field L] [Algebra K L]
   [AddCommGroup V] [Module K V] [FiniteDimensional K V] [Invertible (2 : K)]
 
-/-- Extending scalars from `K` to `L` intertwines the spinor norms of `Q` and of
-`Q.baseChange L` with the pushforward of square classes along `K → L`. -/
+/-- Extending scalars from {lean}`K` to {lean}`L` intertwines the spinor norms of {lean}`Q` and of
+{lean}`Q.baseChange L` with the pushforward of square classes along $`K \to L`. -/
 theorem orthogonalSpinorNorm_comp_orthogonalGroupBaseChange (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) :
     letI : Invertible (2 : L) :=
@@ -74,8 +78,8 @@ theorem orthogonalSpinorNorm_comp_orthogonalGroupBaseChange (Q : QuadraticForm K
   simp only [squareClassHom_apply, RingHom.multiplicativeSquareClassMap_mk]
   exact congrArg QuotientGroup.mk (Units.ext (Q.baseChange_one_tmul v))
 
-/-- The spinor norm of an orthogonal automorphism after extending scalars from `K` to `L` is the
-image of its spinor norm under the pushforward of square classes. -/
+/-- The spinor norm of an orthogonal automorphism after extending scalars from {lean}`K` to
+{lean}`L` is the image of its spinor norm under the pushforward of square classes. -/
 @[simp]
 theorem orthogonalSpinorNorm_orthogonalGroupBaseChange (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (g : QuadraticMap.orthogonalGroup Q) :
@@ -86,8 +90,8 @@ theorem orthogonalSpinorNorm_orthogonalGroupBaseChange (Q : QuadraticForm K V)
       (algebraMap K L).multiplicativeSquareClassMap (orthogonalSpinorNorm Q hQ g) :=
   DFunLike.congr_fun (orthogonalSpinorNorm_comp_orthogonalGroupBaseChange Q hQ) g
 
-/-- The spinor norm of a special orthogonal automorphism after extending scalars from `K` to `L`
-is the image of its spinor norm under the pushforward of square classes. -/
+/-- The spinor norm of a special orthogonal automorphism after extending scalars from {lean}`K` to
+{lean}`L` is the image of its spinor norm under the pushforward of square classes. -/
 -- `spinorNorm_apply` already simplifies the left-hand side, so this is not a simp-normal form.
 theorem spinorNorm_specialOrthogonalGroupBaseChange (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (g : QuadraticMap.specialOrthogonalGroup Q) :

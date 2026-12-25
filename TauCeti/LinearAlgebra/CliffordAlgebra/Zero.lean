@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Equivs
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Even
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clifford algebras of zero-dimensional modules
@@ -16,20 +19,21 @@ canonical algebra equivalence with the coefficient ring and the resulting elemen
 the grading and reversal. These statements let low-dimensional Clifford-group calculations handle
 dimension zero without choosing a concrete model for the zero module.
 
-The equivalence generalizes Mathlib's `CliffordAlgebraRing.equiv` from its concrete zero quadratic
-form on `Unit` to any subsingleton module.
+The equivalence generalizes Mathlib's {name}`CliffordAlgebraRing.equiv` from its concrete zero
+quadratic form on {name}`Unit` to any subsingleton module.
 
 ## Main results
 
-* `CliffordAlgebra.equivOfSubsingleton` identifies a zero-dimensional Clifford algebra with its
-  coefficient ring.
-* `CliffordAlgebra.algebraMap_surjective_of_subsingleton` says that every element is a scalar.
-* `CliffordAlgebra.even_eq_top_of_subsingleton` says that every element is even.
-* `CliffordAlgebra.reverse_eq_self_of_subsingleton` says that reversal is the identity.
-* `CliffordAlgebra.unitsEquivOfSubsingleton` identifies Clifford units with scalar units.
-* `CliffordAlgebra.subsingleton_subalgebra_of_subsingleton`: a zero-dimensional Clifford algebra
-  has no proper subalgebras, so there is at most one `R`-algebra map out of it and at most one
-  `R`-algebra equivalence into or out of it.
+* {forward}`CliffordAlgebra.equivOfSubsingleton` identifies a zero-dimensional Clifford algebra with
+  its coefficient ring.
+* {forward}`CliffordAlgebra.algebraMap_surjective_of_subsingleton` says that every element is a
+  scalar.
+* {forward}`CliffordAlgebra.even_eq_top_of_subsingleton` says that every element is even.
+* {forward}`CliffordAlgebra.reverse_eq_self_of_subsingleton` says that reversal is the identity.
+* {forward}`CliffordAlgebra.unitsEquivOfSubsingleton` identifies Clifford units with scalar units.
+* {forward}`CliffordAlgebra.subsingleton_subalgebra_of_subsingleton`: a zero-dimensional Clifford
+  algebra has no proper subalgebras, so there is at most one $`R`-algebra map out of it and at most
+  one $`R`-algebra equivalence into or out of it.
 -/
 
 public section
@@ -67,9 +71,9 @@ theorem algebraMap_surjective_of_subsingleton [Subsingleton M] :
   ⟨equivOfSubsingleton Q x, by rw [← equivOfSubsingleton_symm_apply, AlgEquiv.symm_apply_apply]⟩
 
 /-- A zero-dimensional Clifford algebra has no proper subalgebras, since every element is a
-scalar. Through Mathlib's `AlgHom.subsingleton`, `AlgEquiv.subsingleton_left` and
-`AlgEquiv.subsingleton_right`, there is then at most one `R`-algebra map out of
-`CliffordAlgebra Q`, and at most one `R`-algebra equivalence into or out of it. -/
+scalar. Through Mathlib's {name}`AlgHom.subsingleton`, {name}`AlgEquiv.subsingleton_left` and
+{name}`AlgEquiv.subsingleton_right`, there is then at most one {lean}`R`-algebra map out of
+{lean}`CliffordAlgebra Q`, and at most one {lean}`R`-algebra equivalence into or out of it. -/
 instance subsingleton_subalgebra_of_subsingleton [Subsingleton M] :
     Subsingleton (Subalgebra R (CliffordAlgebra Q)) :=
   subsingleton_of_bot_eq_top

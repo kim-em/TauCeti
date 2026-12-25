@@ -6,24 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Even
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Even Clifford algebras along a change of base ring
 
-Let `R → S` be an algebra, `Q` a quadratic form over `R` on `M` and `Q'` a quadratic form over
-`S` on `N`, where `N` is also an `R`-module through `S`. An `R`-linear map `f : M → N` with
-`Q' (f m) = Q m` in `S` induces an `R`-algebra map `ι m₁ ι m₂ ↦ ι (f m₁) ι (f m₂)` between the even
-Clifford algebras. No hypothesis on `2` is needed, unlike for Mathlib's
-`CliffordAlgebra.ofBaseChange`, and `N` need not be the tensor product `S ⊗[R] M`.
+Let $`R \to S` be an algebra, $`Q` a quadratic form over $`R` on $`M` and $`Q'` a quadratic form
+over $`S` on $`N`, where $`N` is also an $`R`-module through $`S`. An $`R`-linear map $`f : M \to N`
+with $`Q'(f(m)) = Q(m)` in $`S` induces an $`R`-algebra map
+$`\iota(m_1)\, \iota(m_2) \mapsto \iota(f(m_1))\, \iota(f(m_2))` between the even Clifford algebras.
+No hypothesis on $`2` is needed, unlike for Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.BaseChange")}`CliffordAlgebra.ofBaseChange`,
+and $`N` need not be the tensor product $`S \otimes_{R} M`.
 
 ## Main definitions
 
-* `TauCeti.evenBaseChange`: the map `CliffordAlgebra.even Q →ₐ[R] CliffordAlgebra.even Q'`
-  induced by such an `f`.
+* {forward}`TauCeti.evenBaseChange`: the $`R`-algebra map from the even Clifford algebra of $`Q`
+  to the even Clifford algebra of $`Q'` induced by such an $`f`.
 
 ## Main results
 
-* `TauCeti.evenBaseChange_ι`: the map sends `ι m₁ ι m₂` to `ι (f m₁) ι (f m₂)`.
+* {forward}`TauCeti.evenBaseChange_ι`: the map sends $`\iota m_1 \iota m_2` to
+  $`\iota(f(m_1))\, \iota(f(m_2))`.
 -/
 
 public section
@@ -36,7 +42,7 @@ variable {R S M N : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
   {Q : QuadraticForm R M} {Q' : QuadraticForm S N}
 
-/-- The bilinear map `(m₁, m₂) ↦ ι (f m₁) ι (f m₂)`. -/
+/-- The bilinear map $`(m_1, m_2) \mapsto \iota(f(m_1))\, \iota(f(m_2))`. -/
 private noncomputable def evenBaseChangeHom (f : M →ₗ[R] N)
     (hf : ∀ m, Q' (f m) = algebraMap R S (Q m)) : EvenHom Q (even Q') where
   bilin := LinearMap.mk₂ R (fun m₁ m₂ ↦ (even.ι Q').bilin (f m₁) (f m₂))
@@ -51,14 +57,16 @@ private noncomputable def evenBaseChangeHom (f : M →ₗ[R] N)
     rw [LinearMap.mk₂_apply, LinearMap.mk₂_apply, LinearMap.mk₂_apply,
       (even.ι _).contract_mid, hf, algebraMap_smul]
 
-/-- The `R`-algebra map `CliffordAlgebra.even Q → CliffordAlgebra.even Q'` induced by an
-`R`-linear map `f : M → N` into an `S`-module with `Q' (f m) = algebraMap R S (Q m)`, sending
-`ι m₁ ι m₂` to `ι (f m₁) ι (f m₂)`. -/
+/-- The {lean}`R`-algebra map {lean}`CliffordAlgebra.even Q → CliffordAlgebra.even Q'` induced by an
+{lean}`R`-linear map $`f : M \to N` into an {lean}`S`-module with
+{lean}`∀ m, Q' (f m) = algebraMap R S (Q m)`, sending $`\iota m_1 \iota m_2` to
+$`\iota(f(m_1))\, \iota(f(m_2))`. -/
 noncomputable def evenBaseChange (f : M →ₗ[R] N) (hf : ∀ m, Q' (f m) = algebraMap R S (Q m)) :
     even Q →ₐ[R] even Q' :=
   even.lift Q (evenBaseChangeHom f hf)
 
-/-- The map `evenBaseChange f hf` sends `ι m₁ ι m₂` to `ι (f m₁) ι (f m₂)`. -/
+/-- The map {lean}`evenBaseChange f hf` sends $`\iota m_1 \iota m_2` to
+$`\iota(f(m_1))\, \iota(f(m_2))`. -/
 @[simp]
 theorem evenBaseChange_ι (f : M →ₗ[R] N) (hf : ∀ m, Q' (f m) = algebraMap R S (Q m))
     (m₁ m₂ : M) :

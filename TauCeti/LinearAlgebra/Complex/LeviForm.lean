@@ -13,58 +13,64 @@ public import TauCeti.LinearAlgebra.Complex.Module
 public import TauCeti.LinearAlgebra.Complex.Orientation
 public import TauCeti.LinearAlgebra.Dimension.Submodule
 public import TauCeti.LinearAlgebra.TotallyReal.QuadraticForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi form of a real bilinear form on a complex vector space
 
-Let `V` be a complex vector space and `B` a real bilinear form on its underlying real space.
-The **Levi form** of `B` is the sesquilinear form
+Let $`V` be a complex vector space and $`B` a real bilinear form on its underlying real space.
+The *Levi form* of $`B` is the sesquilinear form
 
-`B.leviForm v w = (B v w + B (I • v) (I • w) + I * (B (I • v) w - B v (I • w))) / 4`,
+{forward_lean (ns := LinearMap.BilinForm)}`∀ (B : LinearMap.BilinForm ℝ ℂ) (v w : ℂ), B.leviForm v w = (B v w + B (Complex.I • v) (Complex.I • w) + Complex.I * (B (Complex.I • v) w - B v (Complex.I • w))) / 4`,
 
-conjugate-linear in `v` and complex-linear in `w`. It is the `(1,1)`-part of `B`: on a coordinate
-basis `e_j` of `V`, with `I • e_j` the imaginary coordinate directions, write
-`B_{x_j y_k} = B (e_j) (I • e_k)` and similarly for the other entries. Then the entry
-`B.leviForm (e_j) (e_k)` is `(B_{x_j x_k} + B_{y_j y_k} + I (B_{y_j x_k} - B_{x_j y_k})) / 4`, so
-for the (symmetric) real Hessian `B` of a function `f` the entry `B.leviForm (e_k) (e_j)` is the
-Wirtinger derivative `∂²f / ∂z_j ∂(conj z_k)`. The real part of its diagonal is one quarter of
-`B v v + B (I • v) (I • v)`, and for symmetric `B` the diagonal is this real number.
+conjugate-linear in $`v` and complex-linear in $`w`. It is the $`(1,1)`-part of $`B`: on a
+coordinate basis $`e_j` of $`V`, with $`I \cdot e_j` the imaginary coordinate directions, write
+$`B_{x_j y_k} = B (e_j) (I \cdot e_k)` and similarly for the other entries. Then the entry
+$`\operatorname{leviForm}(B)(e_j, e_k)` is
+$`(B_{x_j x_k} + B_{y_j y_k} + I (B_{y_j x_k} - B_{x_j y_k})) / 4`, so for the (symmetric) real
+Hessian $`B` of a function $`f` the entry $`\operatorname{leviForm}(B)(e_k, e_j)` is the Wirtinger
+derivative $`\partial^2 f / \partial z_j \partial \operatorname{conj}(z_k)`. The real part of its
+diagonal is one quarter of $`B v v + B (I \cdot v) (I \cdot v)`, and for symmetric $`B` the diagonal
+is this real number.
 
-The Levi form forgets the part of `B` which anticommutes with multiplication by `I`. This is why
+The Levi form forgets the part of $`B` which anticommutes with multiplication by $`I`. This is why
 it transforms well under holomorphic maps: the second derivative of a holomorphic map is complex
 bilinear, and its contribution to a real Hessian is killed by the Levi form.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.leviForm`: the Levi form of a real bilinear form.
+* {forward}`LinearMap.BilinForm.leviForm`: the Levi form of a real bilinear form.
 
 ## Main results
 
-* `LinearMap.BilinForm.re_leviForm_apply`, `LinearMap.BilinForm.im_leviForm_apply`: the real
-  and imaginary parts of the Levi form.
-* `LinearMap.BilinForm.leviForm_apply_self`: for symmetric `B`, the diagonal value is the real
-  number `(B v v + B (I • v) (I • v)) / 4`.
-* `LinearMap.BilinForm.sum_re_leviForm_apply_self`: in a complex basis `b`, the real parts of the
-  diagonal of the Levi form sum to a quarter of the diagonal sum of `B` in the real basis
-  `b.complexToReal`.
-* `LinearMap.BilinForm.isSymm_leviForm`: the Levi form of a symmetric form is Hermitian.
-* `LinearMap.BilinForm.leviForm_add`, `LinearMap.BilinForm.leviForm_smul`: the Levi form is real
-  linear in `B`.
-* `LinearMap.BilinForm.leviForm_compl₁₂_apply`: pullback along a complex-linear map.
-* `LinearMap.BilinForm.leviForm_eq_zero_iff`: the Levi form vanishes exactly on the forms which
-  anticommute with multiplication by `I`, such as real parts of complex bilinear forms.
-* `LinearMap.BilinForm.finrank_add_finrank_le_of_re_leviForm_pos`: if the Levi form is positive
-  on a complex subspace `P`, every real subspace on which `B` is nonpositive has dimension at most
-  `dim_ℝ V - dim_ℂ P`.
-* `LinearMap.BilinForm.sigNeg_add_finrank_le_of_re_leviForm_pos`: if the Levi form of `B` is
-  positive definite on a complex subspace `P` of the `n`-dimensional space `V`, then the negative
-  index of inertia of `B` is at most `2n - dim_ℂ P`. In particular, if the Levi form has at least
-  `n - q` positive directions, the negative index of `B` is at most `n + q`.
+* {forward}`LinearMap.BilinForm.re_leviForm_apply`,
+  {forward}`LinearMap.BilinForm.im_leviForm_apply`: the real and imaginary parts of the Levi form.
+* {forward}`LinearMap.BilinForm.leviForm_apply_self`: for symmetric $`B`, the diagonal value is the
+  real number $`(B v v + B (I \cdot v) (I \cdot v)) / 4`.
+* {forward}`LinearMap.BilinForm.sum_re_leviForm_apply_self`: in a complex basis $`b`, the real parts
+  of the diagonal of the Levi form sum to a quarter of the diagonal sum of $`B` in the real basis
+  {name (scope := "TauCeti.LinearAlgebra.Complex.Orientation")}`Module.Basis.complexToReal` of $`b`.
+* {forward}`LinearMap.BilinForm.isSymm_leviForm`: the Levi form of a symmetric form is Hermitian.
+* {forward}`LinearMap.BilinForm.leviForm_add`, {forward}`LinearMap.BilinForm.leviForm_smul`: the
+  Levi form is real linear in $`B`.
+* {forward}`LinearMap.BilinForm.leviForm_compl₁₂_apply`: pullback along a complex-linear map.
+* {forward}`LinearMap.BilinForm.leviForm_eq_zero_iff`: the Levi form vanishes exactly on the forms
+  which anticommute with multiplication by $`I`, such as real parts of complex bilinear forms.
+* {forward}`LinearMap.BilinForm.finrank_add_finrank_le_of_re_leviForm_pos`: if the Levi form is
+  positive on a complex subspace $`P`, every real subspace on which $`B` is nonpositive has
+  dimension at most $`\dim_{\mathbb{R}} V - \dim_{\mathbb{C}} P`.
+* {forward}`LinearMap.BilinForm.sigNeg_add_finrank_le_of_re_leviForm_pos`: if the Levi form of $`B`
+  is positive definite on a complex subspace $`P` of the $`n`-dimensional space $`V`, then the
+  negative index of inertia of $`B` is at most $`2n - \dim_{\mathbb{C}} P`. In particular, if the
+  Levi form has at least $`n - q` positive directions, the negative index of $`B` is at most
+  $`n + q`.
 
 ## References
 
-* R. Hain, *Notes on the Morse theory of complex manifolds*.
-* L. Hörmander, *An introduction to complex analysis in several variables*, Chapter II.
+* R. Hain, _Notes on the Morse theory of complex manifolds_.
+* L. Hörmander, _An introduction to complex analysis in several variables_, Chapter II.
 -/
 
 public section
@@ -76,10 +82,10 @@ namespace LinearMap.BilinForm
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [Module ℂ V] [IsScalarTower ℝ ℂ V]
   [AddCommGroup W] [Module ℝ W] [Module ℂ W] [IsScalarTower ℝ ℂ W]
 
-/-- The **Levi form** of a real bilinear form `B` on a complex vector space: the sesquilinear form
-`(B v w + B (I • v) (I • w) + I * (B (I • v) w - B v (I • w))) / 4`, conjugate-linear in `v` and
-complex-linear in `w`. It is the `(1,1)`-part of `B`; for symmetric `B` its diagonal is one
-quarter of `B v v + B (I • v) (I • v)`. -/
+/-- The *Levi form* of a real bilinear form {lean}`B` on a complex vector space: the sesquilinear
+form $`(B(v, w) + B(I \cdot v, I \cdot w) + I \cdot (B(I \cdot v, w) - B(v, I \cdot w))) / 4`,
+conjugate-linear in $`v` and complex-linear in $`w`. It is the $`(1,1)`-part of {lean}`B`; for
+symmetric {lean}`B` its diagonal is one quarter of $`B v v + B (I \cdot v) (I \cdot v)`. -/
 noncomputable def leviForm (B : LinearMap.BilinForm ℝ V) : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ :=
   LinearMap.mk₂'ₛₗ (starRingEnd ℂ) (RingHom.id ℂ)
     (fun v w ↦ (4 : ℂ)⁻¹ *
@@ -108,7 +114,7 @@ theorem leviForm_apply (v w : V) :
       ((B v w + B (I • v) (I • w) : ℝ) + I * (B (I • v) w - B v (I • w) : ℝ)) :=
   (rfl)
 
-/-- The real part of the Levi form is the `I`-invariant part of `B`, divided by four. -/
+/-- The real part of the Levi form is the {name}`I`-invariant part of {lean}`B`, divided by four. -/
 @[simp]
 theorem re_leviForm_apply (v w : V) :
     (B.leviForm v w).re = (B v w + B (I • v) (I • w)) / 4 := by
@@ -131,15 +137,16 @@ theorem re_leviForm_smul_smul (c : ℝ) (v : V) :
   ring
 
 /-- The diagonal of the Levi form of a symmetric form is the real number
-`(B v v + B (I • v) (I • v)) / 4`. -/
+{lean}`(B v v + B (I • v) (I • v)) / 4`. -/
 theorem leviForm_apply_self {B : LinearMap.BilinForm ℝ V} (hB : IsSymm B) (v : V) :
     B.leviForm v v = ((B v v + B (I • v) (I • v)) / 4 : ℝ) := by
   apply Complex.ext
   · simp
   · simp [hB.eq (I • v) v]
 
-/-- The real parts of the diagonal entries of the Levi form in a complex basis `b` sum to a quarter
-of the sum of the diagonal entries of `B` in the underlying real basis `b.complexToReal`. -/
+/-- The real parts of the diagonal entries of the Levi form in a complex basis {lean}`b` sum to a
+quarter of the sum of the diagonal entries of {lean}`B` in the underlying real basis
+{lean}`b.complexToReal`. -/
 theorem sum_re_leviForm_apply_self {ι : Type*} [Fintype ι] (b : Module.Basis ι ℂ V) :
     ∑ j, (B.leviForm (b j) (b j)).re = (∑ k, B (b.complexToReal k) (b.complexToReal k)) / 4 := by
   rw [Fintype.sum_prod_type, div_eq_mul_inv, Finset.sum_mul]
@@ -180,16 +187,17 @@ theorem leviForm_smul (r : ℝ) : (r • B).leviForm = (r : ℂ) • B.leviForm 
   ext v w
   apply Complex.ext <;> simp <;> ring
 
-/-- **Pullback along a complex-linear map.** The Levi form of `B (g ·) (g ·)` is the Levi form of
-`B` evaluated on the images under `g`. -/
+/-- *Pullback along a complex-linear map.* The Levi form of $`B (g \cdot) (g \cdot)` is the Levi
+form of {lean}`B` evaluated on the images under {lean}`g`. -/
 @[simp]
 theorem leviForm_compl₁₂_apply (g : W →ₗ[ℂ] V) (v w : W) :
     leviForm (B.compl₁₂ (g.restrictScalars ℝ) (g.restrictScalars ℝ)) v w =
       B.leviForm (g v) (g w) := by
   simp [leviForm_apply]
 
-/-- The Levi form of `B` vanishes exactly when `B` anticommutes with multiplication by `I`, that
-is, when `B (I • v) (I • w) = -B v w`. Real parts of complex bilinear forms are of this kind. -/
+/-- The Levi form of {lean}`B` vanishes exactly when {lean}`B` anticommutes with multiplication by
+{name}`I`, that is, when $`B (I \cdot v) (I \cdot w) = -B v w`. Real parts of complex bilinear forms
+are of this kind. -/
 theorem leviForm_eq_zero_iff : B.leviForm = 0 ↔ ∀ v w, B (I • v) (I • w) = -B v w := by
   constructor
   · intro h v w
@@ -211,9 +219,9 @@ open Module
 
 variable [FiniteDimensional ℂ V]
 
-/-- **Real index bound from a complex positive subspace.** If the Levi form of `B` is positive
-definite on a complex subspace `P`, then every real subspace on which `B` is nonpositive
-has dimension at most `dim_ℝ V - dim_ℂ P`. -/
+/-- *Real index bound from a complex positive subspace.* If the Levi form of {lean}`B` is positive
+definite on a complex subspace {lean}`P`, then every real subspace on which {lean}`B` is nonpositive
+has dimension at most $`\dim_{\mathbb{R}} V - \dim_{\mathbb{C}} P`. -/
 theorem finrank_add_finrank_le_of_re_leviForm_pos {P : Submodule ℂ V}
     (hP : ∀ v ∈ P, v ≠ 0 → 0 < (B.leviForm v v).re) {W : Submodule ℝ V}
     (hW : ∀ v ∈ W, B v v ≤ 0) :
@@ -238,9 +246,9 @@ theorem finrank_add_finrank_le_of_re_leviForm_pos {P : Submodule ℂ V}
   have h₄ : finrank ℝ V = 2 * finrank ℂ V := TauCeti.finrank_real_eq_two_mul_finrank_complex
   omega
 
-/-- **Negative inertia bound from a complex positive subspace.** If the Levi form of `B` is
-positive definite on a complex subspace `P`, then the negative index of inertia of `B` is at most
-`dim_ℝ V - dim_ℂ P`. -/
+/-- *Negative inertia bound from a complex positive subspace.* If the Levi form of {lean}`B` is
+positive definite on a complex subspace {lean}`P`, then the negative index of inertia of {lean}`B`
+is at most $`\dim_{\mathbb{R}} V - \dim_{\mathbb{C}} P`. -/
 theorem sigNeg_add_finrank_le_of_re_leviForm_pos {P : Submodule ℂ V}
     (hP : ∀ v ∈ P, v ≠ 0 → 0 < (B.leviForm v v).re) :
     sigNeg B.toQuadraticMap + finrank ℂ P ≤ finrank ℝ V := by

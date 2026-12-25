@@ -9,28 +9,34 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Basic
 import TauCeti.GroupTheory.Perm.Inversion
 import TauCeti.Logic.Equiv.Fin.Basic
 import Mathlib.LinearAlgebra.Matrix.Permutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation signs of real Clifford coordinate permutations
 
 This module computes the determinants of coordinate-reindexing isometries on the positive-definite
-real forms `TauCeti.realCliffordForm n 0`, separating permutation-sign and permutation-matrix
-dependencies from `TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Basic`.
+real forms {forward_lean}`TauCeti.realCliffordForm n 0`, separating permutation-sign and
+permutation-matrix dependencies from {module}`TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Basic`.
 
 ## Main results
 
-* `TauCeti.det_realCliffordFormZeroReindex`: determinant of a coordinate permutation
-  `realCliffordFormZeroReindex σ` is the sign of `σ`.
-* `TauCeti.det_realCliffordFormZeroReindex_trans_congr`: determinant of a coordinate reindexing
-  `realCliffordFormZeroReindex e` followed by the rank cast `realCliffordFormCongr h rfl` is the
-  sign of the forward permutation `e.symm.trans (finCongr h)`.
-* `TauCeti.det_realCliffordBlockSwapIsometry` and
-  `TauCeti.det_realCliffordBlockSwapIsometry_self`: determinants of block swaps
-  `ℝ^(p + q) → ℝ^(q + p)` (identified back to `ℝ^(p + q)` by
-  `realCliffordFormCongr (add_comm q p) rfl`) and `ℝ^(k + k)`.
-* `TauCeti.det_realCliffordMiddleSwapIsometry`: determinant of the middle-block exchange
-  `realCliffordMiddleSwapIsometry p q` composed with the order-preserving coordinate cast
-  `realCliffordFormCongr (add_add_add_comm p p q q) rfl`.
+* {forward}`TauCeti.det_realCliffordFormZeroReindex`: determinant of a coordinate permutation
+  {forward_lean (ns := TauCeti)}`realCliffordFormZeroReindex σ` is the sign of $`\sigma`.
+* {forward}`TauCeti.det_realCliffordFormZeroReindex_trans_congr`: determinant of a coordinate
+  reindexing {forward_lean (ns := TauCeti)}`realCliffordFormZeroReindex e` followed by the rank cast
+  {forward_lean (ns := TauCeti)}`realCliffordFormCongr h rfl` is the sign of the forward permutation
+  {forward_lean (ns := TauCeti)}`Equiv.trans (Equiv.symm e) (finCongr h)`.
+* {forward}`TauCeti.det_realCliffordBlockSwapIsometry` and
+  {forward}`TauCeti.det_realCliffordBlockSwapIsometry_self`: determinants of block swaps
+  $`\mathbb{R}^{p + q} \to \mathbb{R}^{q + p}` (identified back to $`\mathbb{R}^{p + q}` by
+  {forward_lean (ns := TauCeti)}`realCliffordFormCongr (add_comm q p) rfl`) and
+  $`\mathbb{R}^{k + k}`.
+* {forward}`TauCeti.det_realCliffordMiddleSwapIsometry`: determinant of the middle-block exchange
+  {forward_lean (ns := TauCeti)}`realCliffordMiddleSwapIsometry p q` composed with the
+  order-preserving coordinate cast
+  {forward_lean (ns := TauCeti)}`realCliffordFormCongr (add_add_add_comm p p q q) rfl`.
 -/
 
 public section
@@ -39,8 +45,8 @@ open QuadraticMap
 
 namespace TauCeti
 
-/-- The determinant of the coordinate-permutation isometry `realCliffordFormZeroReindex σ` is the
-sign of the permutation `σ`. -/
+/-- The determinant of the coordinate-permutation isometry {lean}`realCliffordFormZeroReindex σ` is
+the sign of the permutation {lean}`σ`. -/
 theorem det_realCliffordFormZeroReindex (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     LinearMap.det (realCliffordFormZeroReindex σ).toLinearMap =
       ((Equiv.Perm.sign σ : ℤ) : ℝ) := by
@@ -52,9 +58,9 @@ theorem det_realCliffordFormZeroReindex (n : ℕ) (σ : Equiv.Perm (Fin n)) :
         Matrix.permMatrix_mulVec, Function.comp_apply]
   rw [hlin, Matrix.toLin'_apply', Matrix.det_mulVecLin, Matrix.det_permutation]
 
-/-- Composing a coordinate reindexing `realCliffordFormZeroReindex e` with the order-preserving
-rank cast `realCliffordFormCongr h rfl` has determinant equal to the sign of the forward permutation
-`e.symm.trans (finCongr h)`. -/
+/-- Composing a coordinate reindexing {lean}`realCliffordFormZeroReindex e` with the
+order-preserving rank cast {lean}`realCliffordFormCongr h rfl` has determinant equal to the sign of
+the forward permutation {lean}`e.symm.trans (finCongr h)`. -/
 theorem det_realCliffordFormZeroReindex_trans_congr {m n : ℕ} (e : Fin n ≃ Fin m)
     (h : n = m) :
     LinearMap.det ((realCliffordFormZeroReindex e).trans
@@ -72,10 +78,10 @@ theorem det_realCliffordFormZeroReindex_trans_congr {m n : ℕ} (e : Fin n ≃ F
     simp [σ, Equiv.Perm.inv_def, finCongr]
   rw [hσ, det_realCliffordFormZeroReindex, hinv, Equiv.Perm.sign_inv]
 
-/-- Swapping the first `p` and last `q` coordinates of `ℝ^(p + q)` via
-`realCliffordBlockSwapIsometry p q`, followed by identifying the target `ℝ^(q + p)` with
-`ℝ^(p + q)` via the order-preserving coordinate cast `realCliffordFormCongr (add_comm q p) rfl`,
-has determinant `(-1) ^ (p * q)`. -/
+/-- Swapping the first {lean}`p` and last {lean}`q` coordinates of $`\mathbb{R}^{p + q}` via
+{lean}`realCliffordBlockSwapIsometry p q`, followed by identifying the target $`\mathbb{R}^{q + p}`
+with $`\mathbb{R}^{p + q}` via the order-preserving coordinate cast
+{lean}`realCliffordFormCongr (add_comm q p) rfl`, has determinant $`(-1)^{p \cdot q}`. -/
 theorem det_realCliffordBlockSwapIsometry (p q : ℕ) :
     LinearMap.det ((realCliffordBlockSwapIsometry p q).trans
         (realCliffordFormCongr (add_comm q p) rfl)).toLinearMap =
@@ -88,7 +94,7 @@ theorem det_realCliffordBlockSwapIsometry (p q : ℕ) :
     finAddFlip_symm, sign_finAddFlip_trans_finCongr]
   simp
 
-/-- Swapping the two `k`-blocks of `ℝ^(k + k)` has determinant `(-1) ^ k`. -/
+/-- Swapping the two {lean}`k`-blocks of $`\mathbb{R}^{k + k}` has determinant $`(-1)^k`. -/
 theorem det_realCliffordBlockSwapIsometry_self (k : ℕ) :
     LinearMap.det (realCliffordBlockSwapIsometry k k).toLinearMap = (-1 : ℝ) ^ k := by
   have h : (realCliffordBlockSwapIsometry k k).trans
@@ -101,9 +107,10 @@ theorem det_realCliffordBlockSwapIsometry_self (k : ℕ) :
   · rw [(hk.mul_left k).neg_one_pow, hk.neg_one_pow]
   · rw [(hk.mul hk).neg_one_pow, hk.neg_one_pow]
 
-/-- **The determinant of the middle-block exchange `realCliffordMiddleSwapIsometry p q`**, composed
-with the order-preserving coordinate cast `realCliffordFormCongr (add_add_add_comm p p q q) rfl`
-identifying `ℝ^((p + p) + (q + q))` with `ℝ^((p + q) + (p + q))`, is `(-1) ^ (p * q)`. -/
+/-- *The determinant of the middle-block exchange {lean}`realCliffordMiddleSwapIsometry p q`*,
+composed with the order-preserving coordinate cast
+{lean}`realCliffordFormCongr (add_add_add_comm p p q q) rfl` identifying
+$`\mathbb{R}^{(p + p) + (q + q)}` with $`\mathbb{R}^{(p + q) + (p + q)}`, is $`(-1)^{p \cdot q}`. -/
 theorem det_realCliffordMiddleSwapIsometry (p q : ℕ) :
     LinearMap.det ((realCliffordMiddleSwapIsometry p q).trans
         (realCliffordFormCongr (add_add_add_comm p p q q) rfl)).toLinearMap =

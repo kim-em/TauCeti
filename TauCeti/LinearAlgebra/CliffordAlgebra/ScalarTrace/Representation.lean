@@ -12,6 +12,8 @@ public import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalBasis
 
+set_option doc.verso true
+
 /-!
 # Spinor traces and the Hilbert–Schmidt pairing
 
@@ -19,19 +21,19 @@ For a complex Clifford representation of an even-dimensional Euclidean space wit
 quadratic form, the ordinary trace is the dimension of the representation times the Clifford
 scalar trace. No irreducibility or metric on the representation is needed for this identity.
 Chirality implements the grade involution, which makes the ordinary trace grade invariant;
-`CliffordAlgebra.eq_smul_scalarTrace` then identifies this functional.
+{name}`CliffordAlgebra.eq_smul_scalarTrace` then identifies this functional.
 
 For a representation with skew-adjoint real generators, this identifies the scalar-trace
 pairing with the normalized Hilbert–Schmidt pairing. In orthonormal coordinates the pairing
 is the ordinary coefficient pairing of the ordered Clifford monomials. Thus the monomials
 are orthonormal for the normalized, not the unnormalized, Hilbert–Schmidt pairing on a
-nonzero representation. Through the native `CliffordAlgebra.equivExterior`, these identities
+nonzero representation. Through the native {name}`CliffordAlgebra.equivExterior`, these identities
 fix the metric normalization in comparisons of exterior forms with endomorphisms of spinors,
 including dimension zero.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section
@@ -55,7 +57,7 @@ variable {S : Type*} [AddCommGroup S] [Module ℂ S] [FiniteDimensional ℂ S]
   (ρ : CliffordAlgebra (Q.baseChange ℂ) →ₐ[ℂ] Module.End ℂ S)
 
 /-- On an even-dimensional negative-metric Clifford module, the trace of the action is
-`dim S` times the scalar trace. This holds for reducible and zero modules as well. -/
+$`\dim S` times the scalar trace. This holds for reducible and zero modules as well. -/
 theorem trace_map_eq_finrank_mul_scalarTrace (a : CliffordAlgebra (Q.baseChange ℂ)) :
     LinearMap.trace ℂ S (ρ a) = finrank ℂ S * scalarTrace (Q.baseChange ℂ) a := by
   let : Fact (finrank ℝ V = finrank ℝ V) := ⟨rfl⟩
@@ -85,7 +87,7 @@ variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
 
 include hρ
 
-/-- The Hilbert–Schmidt pairing of a Clifford action is `dim S` times the scalar-trace
+/-- The Hilbert–Schmidt pairing of a Clifford action is $`\dim S` times the scalar-trace
 pairing, when real Clifford multiplication is skew-adjoint. -/
 theorem trace_adjoint_map_mul (a b : CliffordAlgebra (Q.baseChange ℂ)) :
     LinearMap.trace ℂ S ((ρ a).adjoint * ρ b) =
@@ -94,7 +96,7 @@ theorem trace_adjoint_map_mul (a b : CliffordAlgebra (Q.baseChange ℂ)) :
     trace_map_eq_finrank_mul_scalarTrace hQ hn]
 
 /-- In an orthonormal frame the Hilbert–Schmidt pairing of Clifford operators is
-`dim S` times the coefficient pairing of their ordered monomials. -/
+$`\dim S` times the coefficient pairing of their ordered monomials. -/
 theorem trace_adjoint_map_mul_eq_sum {I : Type*} [Fintype I] [LinearOrder I]
     (e : OrthonormalBasis I ℝ V) (a b : CliffordAlgebra (Q.baseChange ℂ)) :
     LinearMap.trace ℂ S ((ρ a).adjoint * ρ b) = finrank ℂ S *
@@ -104,7 +106,7 @@ theorem trace_adjoint_map_mul_eq_sum {I : Type*} [Fintype I] [LinearOrder I]
   simp [hQ, e.orthonormal.1]
 
 /-- Ordered Clifford monomials from an orthonormal frame are pairwise Hilbert–Schmidt
-orthogonal, with squared Hilbert–Schmidt norm `dim S`. -/
+orthogonal, with squared Hilbert–Schmidt norm $`\dim S`. -/
 theorem trace_adjoint_map_basis_mul_basis {I : Type*} [Fintype I] [LinearOrder I]
     (e : OrthonormalBasis I ℝ V) (s t : Finset I) :
     LinearMap.trace ℂ S
@@ -116,7 +118,7 @@ theorem trace_adjoint_map_basis_mul_basis {I : Type*} [Fintype I] [LinearOrder I
   rw [Finsupp.sum_single_index (by simp)]
   simp [Finsupp.single_apply]
 
-/-- Under the inverse Chevalley map, the exterior Gram metric is carried to `1 / dim S`
+/-- Under the inverse Chevalley map, the exterior Gram metric is carried to $`1 / \dim S`
 times the Hilbert–Schmidt pairing. Here it is stated without division, so it also applies to
 the zero representation. The exterior metric is the supplied form making increasing wedges
 of a complexified real orthonormal frame orthonormal. -/
@@ -145,7 +147,7 @@ section Spinor
 variable {S : Type*} [AddCommGroup S] [Module ℂ S] [FiniteDimensional ℂ S]
   (ρ : CliffordAlgebra (Q.baseChange ℂ) ≃ₐ[ℂ] Module.End ℂ S)
 
-/-- In a full spinor representation the scalar trace is `2 ^ (-dim V / 2)` times the
+/-- In a full spinor representation the scalar trace is $`2^{-\dim V / 2}` times the
 ordinary trace. The factor is one in dimension zero. -/
 theorem scalarTrace_eq_inv_two_pow_mul_trace (a : CliffordAlgebra (Q.baseChange ℂ)) :
     scalarTrace (Q.baseChange ℂ) a =
@@ -180,10 +182,10 @@ variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
   [FiniteDimensional ℂ S]
   (ρ : CliffordAlgebra (Q.baseChange ℂ) ≃ₐ[ℂ] Module.End ℂ S)
 
-/-- **The normalized Hilbert–Schmidt comparison.** The inverse Chevalley map followed by a
-full spinor representation carries the exterior Gram metric to
-`2 ^ (-dim V / 2) * tr(A† B)`. In particular, the unnormalized Hilbert–Schmidt squared norm
-is `2 ^ (dim V / 2)` times the exterior squared norm. -/
+/-- *The normalized Hilbert–Schmidt comparison.* The inverse Chevalley map followed by a full spinor
+representation carries the exterior Gram metric to
+$`2^{-\dim V / 2} \operatorname{tr}(A^\dagger B)`. In particular, the unnormalized Hilbert–Schmidt
+squared norm is $`2^{\dim V / 2}` times the exterior squared norm. -/
 theorem inv_two_pow_mul_trace_adjoint_map_equivExterior_symm_mul
     (hρ : ∀ v : V, (ρ (ι (Q.baseChange ℂ) (1 ⊗ₜ v))).adjoint =
       -ρ (ι (Q.baseChange ℂ) (1 ⊗ₜ v)))

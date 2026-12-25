@@ -13,41 +13,48 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.LowRank.One
 import TauCeti.LinearAlgebra.CliffordAlgebra.LowRank.Two
 import TauCeti.LinearAlgebra.QuadraticForm.Hyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The general spin group in ranks zero, one and two
 
-This file computes the points of the general spin group `GSpin(Q)`
-(`CliffordAlgebra.specialCliffordGroup`) and of `Spin(Q) = ker ν`
-(`CliffordAlgebra.normOneSpinGroup`) in low rank, in every characteristic:
+This file computes the points of the general spin group $`\operatorname{GSpin}(Q)`
+({name}`CliffordAlgebra.specialCliffordGroup`) and of $`\operatorname{Spin}(Q) = \ker \nu`
+({name}`CliffordAlgebra.normOneSpinGroup`) in low rank, in every characteristic:
 
-* in rank `0`, over any commutative ring `R`, `GSpin(Q)` is the group of central scalars `Rˣ`, and
-  `Spin(Q)` is `μ₂(R)`, the units whose square is `1`; Mathlib's `spinGroup` is trivial in this
-  rank;
-* in rank `1`, over a field `K`, `GSpin(Q)` is again the group of central scalars `Kˣ` and
-  `Spin(Q)` is `μ₂(K)`;
-* in rank `2`, over a field `K`, for a hyperbolic pair `(e, f)` spanning the space, the torus
-  `(c, t) ↦ c u(t)`, `u(t) = t e f + f e`, is an isomorphism `Kˣ × Kˣ ≃* GSpin(Q)`: the even
-  Clifford algebra is spanned by `e f` and `f e`.
+* in rank $`0`, over any commutative ring $`R`, $`\operatorname{GSpin}(Q)` is the group of central
+  scalars $`R^x`, and $`\operatorname{Spin}(Q)` is $`\mu_2(R)`, the units whose square is $`1`;
+  Mathlib's {name}`spinGroup` is trivial in this rank;
+* in rank $`1`, over a field $`K`, $`\operatorname{GSpin}(Q)` is again the group of central scalars
+  $`K^x` and $`\operatorname{Spin}(Q)` is $`\mu_2(K)`;
+* in rank $`2`, over a field $`K`, for a hyperbolic pair $`(e, f)` spanning the space, the torus
+  $`(c, t) \mapsto c u(t)`, $`u(t) = t e f + f e`, is an isomorphism
+  $`K^\times \times K^\times \simeq_{*} \operatorname{GSpin}(Q)`: the even Clifford algebra is
+  spanned by $`e f` and $`f e`.
 
 ## Main declarations
 
-* `CliffordAlgebra.specialCliffordGroupEquivUnitsOfSubsingleton`: `GSpin(Q) ≃* Rˣ` in rank `0`.
-* `CliffordAlgebra.normOneSpinGroup_eq_map_rootsOfUnity_of_subsingleton`: `Spin(Q)` is `μ₂(R)` in
-  rank `0`.
-* `CliffordAlgebra.specialCliffordGroupEquivUnitsOfFinrankEqOne`: `GSpin(Q) ≃* Kˣ` in rank `1`.
-* `CliffordAlgebra.normOneSpinGroup_eq_map_rootsOfUnity_of_finrank_eq_one`: `Spin(Q)` is `μ₂(K)`
-  in rank `1`.
-* `CliffordAlgebra.hyperbolicPlaneTorus`, `CliffordAlgebra.hyperbolicPlaneTorus_bijective`,
-  `CliffordAlgebra.hyperbolicPlaneSpecialCliffordGroupEquiv`: `Kˣ × Kˣ ≃* GSpin(Q)` for a
-  hyperbolic plane.
-* `CliffordAlgebra.hyperbolicPlaneTorus_swap`, `CliffordAlgebra.hyperbolicPlaneTorus_smul`: the
-  torus of `f, e` at `(c, t)` is that of `e, f` at `(c t, t⁻¹)`, and the torus of `a e, a⁻¹ f` is
-  that of `e, f`.
+* {forward}`CliffordAlgebra.specialCliffordGroupEquivUnitsOfSubsingleton`:
+  $`\operatorname{GSpin}(Q) \simeq_{*} R^\times` in rank $`0`.
+* {forward}`CliffordAlgebra.normOneSpinGroup_eq_map_rootsOfUnity_of_subsingleton`:
+  $`\operatorname{Spin}(Q)` is $`\mu_2(R)` in rank $`0`.
+* {forward}`CliffordAlgebra.specialCliffordGroupEquivUnitsOfFinrankEqOne`:
+  $`\operatorname{GSpin}(Q) \simeq_{*} K^\times` in rank $`1`.
+* {forward}`CliffordAlgebra.normOneSpinGroup_eq_map_rootsOfUnity_of_finrank_eq_one`:
+  $`\operatorname{Spin}(Q)` is $`\mu_2(K)` in rank $`1`.
+* {forward}`CliffordAlgebra.hyperbolicPlaneTorus`,
+  {forward}`CliffordAlgebra.hyperbolicPlaneTorus_bijective`,
+  {forward}`CliffordAlgebra.hyperbolicPlaneSpecialCliffordGroupEquiv`:
+  $`K^\times \times K^\times \simeq_{*} \operatorname{GSpin}(Q)` for a hyperbolic plane.
+* {forward}`CliffordAlgebra.hyperbolicPlaneTorus_swap`,
+  {forward}`CliffordAlgebra.hyperbolicPlaneTorus_smul`: the torus of $`f, e` at $`(c, t)` is that of
+  $`e, f` at $`(c t, t^{-1})`, and the torus of $`a e, a^{-1} f` is that of $`e, f`.
 
 ## References
 
-* B. Conrad, *Reductive group schemes*, Appendix C, §C.4, for the Clifford and spin groups of a
+* B. Conrad, _Reductive group schemes_, Appendix C, §C.4, for the Clifford and spin groups of a
   quadratic space over a ring.
 -/
 
@@ -64,7 +71,7 @@ section Zero
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (Q : QuadraticForm R M)
   [Subsingleton M]
 
-/-- In rank `0` every Clifford unit lies in the general spin group. -/
+/-- In rank $`0` every Clifford unit lies in the general spin group. -/
 @[simp]
 theorem specialCliffordGroup_eq_top_of_subsingleton : specialCliffordGroup Q = ⊤ := by
   rw [eq_top_iff]
@@ -73,7 +80,7 @@ theorem specialCliffordGroup_eq_top_of_subsingleton : specialCliffordGroup Q = �
     even_eq_top_of_subsingleton]
   exact ⟨Subgroup.mem_top x, Algebra.mem_top⟩
 
-/-- In rank `0` the central scalars map bijectively onto the general spin group. -/
+/-- In rank $`0` the central scalars map bijectively onto the general spin group. -/
 theorem scalarSpecialCliffordGroup_bijective_of_subsingleton :
     Function.Bijective (scalarSpecialCliffordGroup Q) := by
   refine ⟨scalarSpecialCliffordGroup_injective (algebraMap_injective_of_free Q), fun x => ?_⟩
@@ -81,18 +88,21 @@ theorem scalarSpecialCliffordGroup_bijective_of_subsingleton :
   rw [coe_scalarSpecialCliffordGroup, coe_unitsEquivOfSubsingleton_apply,
     ← equivOfSubsingleton_symm_apply, AlgEquiv.symm_apply_apply]
 
-/-- **`GSpin₀ = 𝔾_m`**: in rank `0` the general spin group is the group of central scalars. -/
+/-- *$`\operatorname{GSpin}_0 = \mathbb{G}_m`*: in rank $`0` the general spin group is the group of
+central scalars. -/
 noncomputable def specialCliffordGroupEquivUnitsOfSubsingleton :
     specialCliffordGroup Q ≃* Rˣ :=
   (MulEquiv.ofBijective _ (scalarSpecialCliffordGroup_bijective_of_subsingleton Q)).symm
 
-/-- The rank-zero equivalence `Rˣ ≃* GSpin(Q)` is the central scalar map. -/
+/-- The rank-zero equivalence $`R^\times \simeq_{*} \operatorname{GSpin}(Q)` is the central scalar
+map. -/
 @[simp]
 theorem specialCliffordGroupEquivUnitsOfSubsingleton_symm_apply (c : Rˣ) :
     (specialCliffordGroupEquivUnitsOfSubsingleton Q).symm c = scalarSpecialCliffordGroup Q c :=
   (rfl)
 
-/-- The rank-zero equivalence `GSpin(Q) ≃* Rˣ` sends `g` to the scalar `g`. -/
+/-- The rank-zero equivalence $`\operatorname{GSpin}(Q) \simeq_{*} R^\times` sends {lean}`g` to the
+scalar {lean}`g`. -/
 @[simp]
 theorem algebraMap_specialCliffordGroupEquivUnitsOfSubsingleton (g : specialCliffordGroup Q) :
     algebraMap R (CliffordAlgebra Q) (specialCliffordGroupEquivUnitsOfSubsingleton Q g : R) =
@@ -100,8 +110,8 @@ theorem algebraMap_specialCliffordGroupEquivUnitsOfSubsingleton (g : specialClif
   conv_rhs => rw [← (specialCliffordGroupEquivUnitsOfSubsingleton Q).symm_apply_apply g]
   rw [specialCliffordGroupEquivUnitsOfSubsingleton_symm_apply, coe_scalarSpecialCliffordGroup]
 
-/-- **`Spin₀ = μ₂`**: in rank `0`, `Spin(Q)` consists of the scalars whose square is `1`.
-Mathlib's `spinGroup` is trivial in this rank. -/
+/-- *$`\operatorname{Spin}_0 = \mu_2`*: in rank $`0`, $`\operatorname{Spin}(Q)` consists of the
+scalars whose square is $`1`. Mathlib's {name}`spinGroup` is trivial in this rank. -/
 theorem normOneSpinGroup_eq_map_rootsOfUnity_of_subsingleton :
     normOneSpinGroup Q =
       (rootsOfUnity 2 R).map (Units.map (algebraMap R (CliffordAlgebra Q) : R →* _)) :=
@@ -116,7 +126,7 @@ section One
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] (Q : QuadraticForm K V)
 
-/-- In rank `1` the central scalars map bijectively onto the general spin group. -/
+/-- In rank $`1` the central scalars map bijectively onto the general spin group. -/
 theorem scalarSpecialCliffordGroup_bijective_of_finrank_eq_one (hV : Module.finrank K V = 1) :
     Function.Bijective (scalarSpecialCliffordGroup Q) := by
   refine ⟨scalarSpecialCliffordGroup_injective (algebraMap_injective_of_free Q), fun x => ?_⟩
@@ -125,20 +135,22 @@ theorem scalarSpecialCliffordGroup_bijective_of_finrank_eq_one (hV : Module.finr
   refine ⟨a, Subtype.ext (Units.ext ?_)⟩
   rw [coe_scalarSpecialCliffordGroup, ha, Units.coe_map, MonoidHom.coe_ofClass]
 
-/-- **`GSpin₁ = 𝔾_m`**: in rank `1`, over a field, the general spin group is the group of central
-scalars. -/
+/-- *$`\operatorname{GSpin}_1 = \mathbb{G}_m`*: in rank $`1`, over a field, the general spin group
+is the group of central scalars. -/
 noncomputable def specialCliffordGroupEquivUnitsOfFinrankEqOne (hV : Module.finrank K V = 1) :
     specialCliffordGroup Q ≃* Kˣ :=
   (MulEquiv.ofBijective _ (scalarSpecialCliffordGroup_bijective_of_finrank_eq_one Q hV)).symm
 
-/-- The rank-one equivalence `Kˣ ≃* GSpin(Q)` is the central scalar map. -/
+/-- The rank-one equivalence $`K^\times \simeq_{*} \operatorname{GSpin}(Q)` is the central scalar
+map. -/
 @[simp]
 theorem specialCliffordGroupEquivUnitsOfFinrankEqOne_symm_apply (hV : Module.finrank K V = 1)
     (c : Kˣ) :
     (specialCliffordGroupEquivUnitsOfFinrankEqOne Q hV).symm c = scalarSpecialCliffordGroup Q c :=
   (rfl)
 
-/-- The rank-one equivalence `GSpin(Q) ≃* Kˣ` sends `g` to the scalar `g`. -/
+/-- The rank-one equivalence $`\operatorname{GSpin}(Q) \simeq_{*} K^\times` sends {lean}`g` to the
+scalar {lean}`g`. -/
 @[simp]
 theorem algebraMap_specialCliffordGroupEquivUnitsOfFinrankEqOne (hV : Module.finrank K V = 1)
     (g : specialCliffordGroup Q) :
@@ -147,8 +159,8 @@ theorem algebraMap_specialCliffordGroupEquivUnitsOfFinrankEqOne (hV : Module.fin
   conv_rhs => rw [← (specialCliffordGroupEquivUnitsOfFinrankEqOne Q hV).symm_apply_apply g]
   rw [specialCliffordGroupEquivUnitsOfFinrankEqOne_symm_apply, coe_scalarSpecialCliffordGroup]
 
-/-- **`Spin₁ = μ₂`**: in rank `1`, over a field, `Spin(Q)` consists of the scalars whose square
-is `1`. -/
+/-- *$`\operatorname{Spin}_1 = \mu_2`*: in rank $`1`, over a field, $`\operatorname{Spin}(Q)`
+consists of the scalars whose square is $`1`. -/
 theorem normOneSpinGroup_eq_map_rootsOfUnity_of_finrank_eq_one (hV : Module.finrank K V = 1) :
     normOneSpinGroup Q =
       (rootsOfUnity 2 K).map (Units.map (algebraMap K (CliffordAlgebra Q) : K →* _)) :=
@@ -165,8 +177,8 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {Q : Quadratic
   {e f : M}
 
 variable (Q) in
-/-- **The torus of a hyperbolic plane** `(c, t) ↦ c u(t)`, `u(t) = t e f + f e`, as a
-homomorphism `Rˣ × Rˣ →* GSpin(Q)`. -/
+/-- *The torus of a hyperbolic plane* $`(c, t) \mapsto c u(t)`, $`u(t) = t e f + f e`, as a
+homomorphism $`R^\times \times R^\times \to_{*} \operatorname{GSpin}(Q)`. -/
 noncomputable def hyperbolicPlaneTorus (he : Q e = 0) (hf : Q f = 0) (hef : polar Q e f = 1) :
     Rˣ × Rˣ →* specialCliffordGroup Q :=
   MonoidHom.noncommCoprod (scalarSpecialCliffordGroup Q)
@@ -178,7 +190,7 @@ noncomputable def hyperbolicPlaneTorus (he : Q e = 0) (hf : Q f = 0) (hef : pola
         MonoidHom.codRestrict_apply]
       exact Algebra.commutes _ _
 
-/-- The torus of a hyperbolic plane sends `(c, t)` to `c (t e f + f e)`. -/
+/-- The torus of a hyperbolic plane sends $`(c, t)` to $`c (t e f + f e)`. -/
 @[simp]
 theorem coe_hyperbolicPlaneTorus (he : Q e = 0) (hf : Q f = 0) (hef : polar Q e f = 1)
     (x : Rˣ × Rˣ) :
@@ -187,7 +199,7 @@ theorem coe_hyperbolicPlaneTorus (he : Q e = 0) (hf : Q f = 0) (hef : polar Q e 
   rw [hyperbolicPlaneTorus, MonoidHom.noncommCoprod_apply, Subgroup.coe_mul, Units.val_mul,
     coe_scalarSpecialCliffordGroup, MonoidHom.codRestrict_apply, coe_hyperbolicPairUnitsHom]
 
-/-- The torus element `c (t e f + f e)` in the coordinates `e f`, `f e`. -/
+/-- The torus element $`c (t e f + f e)` in the coordinates $`e f`, $`f e`. -/
 theorem coe_hyperbolicPlaneTorus_eq_smul_add_smul (he : Q e = 0) (hf : Q f = 0)
     (hef : polar Q e f = 1) (x : Rˣ × Rˣ) :
     (((hyperbolicPlaneTorus Q he hf hef x : (CliffordAlgebra Q)ˣ)) : CliffordAlgebra Q) =
@@ -196,14 +208,14 @@ theorem coe_hyperbolicPlaneTorus_eq_smul_add_smul (he : Q e = 0) (hf : Q f = 0)
     smul_smul]
 
 /-- On its first factor, the torus of a hyperbolic plane is the central cocharacter
-`c ↦ c`. -/
+$`c \mapsto c`. -/
 @[simp]
 theorem hyperbolicPlaneTorus_comp_inl (he : Q e = 0) (hf : Q f = 0) (hef : polar Q e f = 1) :
     (hyperbolicPlaneTorus Q he hf hef).comp (MonoidHom.inl Rˣ Rˣ) = scalarSpecialCliffordGroup Q :=
   MonoidHom.noncommCoprod_comp_inl _ _ _
 
-/-- **Swapping a hyperbolic pair** changes the torus coordinates `(c, t)` to `(c t, t⁻¹)`:
-`c (t f e + e f) = c t (t⁻¹ e f + f e)`. -/
+/-- *Swapping a hyperbolic pair* changes the torus coordinates $`(c, t)` to $`(c t, t^{-1})`:
+$`c (t f e + e f) = c t (t^{-1} e f + f e)`. -/
 theorem hyperbolicPlaneTorus_swap (he : Q e = 0) (hf : Q f = 0) (hef : polar Q e f = 1)
     (hfe : polar Q f e = 1) (x : Rˣ × Rˣ) :
     hyperbolicPlaneTorus Q hf he hfe x = hyperbolicPlaneTorus Q he hf hef (x.1 * x.2, x.2⁻¹) := by
@@ -212,7 +224,7 @@ theorem hyperbolicPlaneTorus_swap (he : Q e = 0) (hf : Q f = 0) (hef : polar Q e
     mul_one]
   exact add_comm _ _
 
-/-- **Rescaling a hyperbolic pair** to `a e, a⁻¹ f` does not change the torus of its plane. -/
+/-- *Rescaling a hyperbolic pair* to $`a e, a^{-1} f` does not change the torus of its plane. -/
 theorem hyperbolicPlaneTorus_smul (he : Q e = 0) (hf : Q f = 0) (hef : polar Q e f = 1) (a : Rˣ)
     (he' : Q ((a : R) • e) = 0) (hf' : Q (((a⁻¹ : Rˣ) : R) • f) = 0)
     (hef' : polar Q ((a : R) • e) (((a⁻¹ : Rˣ) : R) • f) = 1) :
@@ -248,7 +260,7 @@ theorem hyperbolicPlaneTorus_injective (he : Q e = 0) (hf : Q f = 0) (hef : pola
   exact Prod.ext (Units.ext hc) (Units.ext (mul_left_cancel₀ y.1.ne_zero hct))
 
 /-- For a hyperbolic pair spanning a plane over a field, in every characteristic, every element
-of the general spin group is a torus element `c (t e f + f e)`. -/
+of the general spin group is a torus element $`c (t e f + f e)`. -/
 theorem hyperbolicPlaneTorus_surjective (hV : Module.finrank K V = 2) (he : Q e = 0)
     (hf : Q f = 0) (hef : polar Q e f = 1) :
     Function.Surjective (hyperbolicPlaneTorus Q he hf hef) := by
@@ -273,21 +285,24 @@ theorem hyperbolicPlaneTorus_surjective (hV : Module.finrank K V = 2) (he : Q e 
   simp only [Units.val_mk0, Units.val_div_eq_div_val]
   rw [mul_div_cancel₀ _ ha]
 
-/-- **`GSpin₂ = 𝔾_m × 𝔾_m`**: for a hyperbolic pair spanning a plane over a field, in every
-characteristic, the torus `(c, t) ↦ c (t e f + f e)` is a bijection onto the general spin group. -/
+/-- *$`\operatorname{GSpin}_2 = \mathbb{G}_m \times \mathbb{G}_m`*: for a hyperbolic pair spanning a
+plane over a field, in every characteristic, the torus $`(c, t) \mapsto c (t e f + f e)` is a
+bijection onto the general spin group. -/
 theorem hyperbolicPlaneTorus_bijective (hV : Module.finrank K V = 2) (he : Q e = 0)
     (hf : Q f = 0) (hef : polar Q e f = 1) :
     Function.Bijective (hyperbolicPlaneTorus Q he hf hef) :=
   ⟨hyperbolicPlaneTorus_injective he hf hef, hyperbolicPlaneTorus_surjective hV he hf hef⟩
 
-/-- **`GSpin₂ = 𝔾_m × 𝔾_m`** for a hyperbolic plane over a field, in every characteristic: the
-torus `(c, t) ↦ c (t e f + f e)` is an isomorphism `Kˣ × Kˣ ≃* GSpin(Q)`. -/
+/-- *$`\operatorname{GSpin}_2 = \mathbb{G}_m \times \mathbb{G}_m`* for a hyperbolic plane over a
+field, in every characteristic: the torus $`(c, t) \mapsto c (t e f + f e)` is an isomorphism
+$`K^\times \times K^\times \simeq_{*} \operatorname{GSpin}(Q)`. -/
 noncomputable def hyperbolicPlaneSpecialCliffordGroupEquiv (hV : Module.finrank K V = 2)
     (he : Q e = 0) (hf : Q f = 0) (hef : polar Q e f = 1) :
     Kˣ × Kˣ ≃* specialCliffordGroup Q :=
   MulEquiv.ofBijective _ (hyperbolicPlaneTorus_bijective hV he hf hef)
 
-/-- The isomorphism `Kˣ × Kˣ ≃* GSpin(Q)` of a hyperbolic plane is its torus. -/
+/-- The isomorphism $`K^\times \times K^\times \simeq_{*} \operatorname{GSpin}(Q)` of a hyperbolic
+plane is its torus. -/
 @[simp]
 theorem hyperbolicPlaneSpecialCliffordGroupEquiv_apply (hV : Module.finrank K V = 2)
     (he : Q e = 0) (hf : Q f = 0) (hef : polar Q e f = 1) (x : Kˣ × Kˣ) :

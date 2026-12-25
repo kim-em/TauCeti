@@ -12,49 +12,61 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.BaseChange.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Star
 public import TauCeti.LinearAlgebra.Complex.Conjugation
 import TauCeti.LinearAlgebra.CliffordAlgebra.Vectors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex conjugation on a complexified real Clifford algebra
 
-For a real quadratic form `Q`, the complexified Clifford algebra `Cℓ(ℂ ⊗ V, Q_ℂ)` carries two
-commuting involutions: Mathlib's complex-linear Clifford conjugation `star = reverse ∘ involute`,
-which negates every vector, and complex conjugation `CliffordAlgebra.complexConj` of the
-coefficients, which fixes the real vectors `ι (1 ⊗ₜ v)`. Their composite
-`CliffordAlgebra.conjStar` is the conjugate-linear anti-automorphism of the complexified
-algebra. For the negative-definite form `Q = -g` of a Euclidean space this is the involution
-with respect to which a representation on a Hermitian space is a `*`-representation, so that
-Clifford multiplication by a real vector is skew-Hermitian.
+For a real quadratic form $`Q`, the complexified Clifford algebra
+$`C\ell(\mathbb{C} \otimes V, Q_{\mathbb{C}})` carries two commuting involutions: Mathlib's
+complex-linear Clifford conjugation
+$`\operatorname{star} = \operatorname{reverse} \circ \operatorname{involute}`, which negates every
+vector, and complex conjugation {forward}`CliffordAlgebra.complexConj` of the coefficients, which
+fixes the real vectors $`\iota(1 \otimes v)`. Their composite {forward}`CliffordAlgebra.conjStar` is
+the conjugate-linear anti-automorphism of the complexified algebra. For the negative-definite form
+$`Q = -g` of a Euclidean space this is the involution with respect to which a representation on a
+Hermitian space is a $`*`-representation, so that Clifford multiplication by a real vector is
+skew-Hermitian.
 
-Under the identification `CliffordAlgebra.equivBaseChange` with the tensor carrier
-`ℂ ⊗[ℝ] Cℓ(V, Q)`, `CliffordAlgebra.complexConj` is `conj ⊗ id` and `CliffordAlgebra.conjStar`
-is the tensor-product `star`, that is `conj ⊗ star`. The latter uses the real `StarModule`
-structure `CliffordAlgebra.starModule_of_trivialStar`, enabled locally.
+Under the identification {name}`CliffordAlgebra.equivBaseChange` with the tensor carrier
+$`\mathbb{C} \otimes_{\mathbb{R}} C\ell(V, Q)`, {forward}`CliffordAlgebra.complexConj` is
+$`\operatorname{conj} \otimes \operatorname{id}` and {forward}`CliffordAlgebra.conjStar` is the
+tensor-product {name}`star`, that is $`\operatorname{conj} \otimes \operatorname{star}`. The latter
+uses the real {name}`StarModule` structure {name}`CliffordAlgebra.starModule_of_trivialStar`,
+enabled locally.
 
 ## Main definitions
 
-* `CliffordAlgebra.complexConj`: coefficientwise complex conjugation, a real algebra
-  automorphism of `Cℓ(ℂ ⊗ V, Q_ℂ)`.
-* `CliffordAlgebra.conjStar`: the conjugate-linear map `complexConj ∘ star`.
+* {forward}`CliffordAlgebra.complexConj`: coefficientwise complex conjugation, a real algebra
+  automorphism of $`C\ell(\mathbb{C} \otimes V, Q_{\mathbb{C}})`.
+* {forward}`CliffordAlgebra.conjStar`: the conjugate-linear map
+  $`\operatorname{complexConj} \circ \operatorname{star}`.
 
 ## Main results
 
-* `CliffordAlgebra.complexConj_smul`: `complexConj` is conjugate-linear.
-* `CliffordAlgebra.complexConj_unique`: `complexConj` is the unique conjugate-linear ring
+* {forward}`CliffordAlgebra.complexConj_smul`:
+  {forward (full := CliffordAlgebra.complexConj)}`complexConj` is conjugate-linear.
+* {forward}`CliffordAlgebra.complexConj_unique`:
+  {forward (full := CliffordAlgebra.complexConj)}`complexConj` is the unique conjugate-linear ring
   endomorphism fixing the real vectors.
-* `CliffordAlgebra.complexConj_complexConj`: `complexConj` is involutive.
-* `CliffordAlgebra.complexConj_eq_self_iff`: the elements fixed by `complexConj` are exactly the
-  real Clifford elements, the image of `CliffordAlgebra.ofBaseChangeAux`.
-* `CliffordAlgebra.ofBaseChangeAux_mem_range_ι_iff`: a real Clifford element is a vector exactly
-  when it is a vector of the complexification.
-* `CliffordAlgebra.conjStar_mul` and `CliffordAlgebra.conjStar_conjStar`: `conjStar` is an
-  involutive anti-automorphism.
-* `CliffordAlgebra.toBaseChange_conjStar`: on the tensor carrier `conjStar` is the tensor-product
-  `star`.
+* {forward}`CliffordAlgebra.complexConj_complexConj`:
+  {forward (full := CliffordAlgebra.complexConj)}`complexConj` is involutive.
+* {forward}`CliffordAlgebra.complexConj_eq_self_iff`: the elements fixed by
+  {forward (full := CliffordAlgebra.complexConj)}`complexConj` are exactly the real Clifford
+  elements, the image of {name}`CliffordAlgebra.ofBaseChangeAux`.
+* {forward}`CliffordAlgebra.ofBaseChangeAux_mem_range_ι_iff`: a real Clifford element is a vector
+  exactly when it is a vector of the complexification.
+* {forward}`CliffordAlgebra.conjStar_mul` and {forward}`CliffordAlgebra.conjStar_conjStar`:
+  {forward (full := CliffordAlgebra.conjStar)}`conjStar` is an involutive anti-automorphism.
+* {forward}`CliffordAlgebra.toBaseChange_conjStar`: on the tensor carrier
+  {forward (full := CliffordAlgebra.conjStar)}`conjStar` is the tensor-product {name}`star`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I.
-* L. Nicolaescu, *Lectures on the Geometry of Manifolds*, the chapter on Dirac operators.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I.
+* L. Nicolaescu, _Lectures on the Geometry of Manifolds_, the chapter on Dirac operators.
 -/
 
 public section
@@ -70,9 +82,10 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] (Q : QuadraticForm ℝ V)
 /-! ### Complex conjugation of coefficients -/
 
 /-- Complex conjugation of the coefficients of the complexified Clifford algebra: the ring
-automorphism of `Cℓ(ℂ ⊗ V, Q_ℂ)` conjugating scalars and fixing the real vectors
-`ι (1 ⊗ₜ v)`. It is `CliffordAlgebra.baseChangeCongr` for `Complex.conjAe`, stated as a ring
-equivalence since its conjugate-linearity is recorded by `CliffordAlgebra.complexConj_smul`. -/
+automorphism of $`C\ell(\mathbb{C} \otimes V, Q_{\mathbb{C}})` conjugating scalars and fixing the
+real vectors $`\iota(1 \otimes v)`. It is {name}`CliffordAlgebra.baseChangeCongr` for
+{name}`Complex.conjAe`, stated as a ring equivalence since its conjugate-linearity is recorded by
+{forward}`CliffordAlgebra.complexConj_smul`. -/
 noncomputable def complexConj :
     CliffordAlgebra (Q.baseChange ℂ) ≃+* CliffordAlgebra (Q.baseChange ℂ) :=
   (baseChangeCongr Complex.conjAe Q).toRingEquiv
@@ -81,7 +94,8 @@ theorem complexConj_apply (x : CliffordAlgebra (Q.baseChange ℂ)) :
     complexConj Q x = baseChangeCongr Complex.conjAe Q x :=
   (rfl)
 
-/-- On the tensor carrier `ℂ ⊗[ℝ] Cℓ(V, Q)`, `CliffordAlgebra.complexConj` is `conj ⊗ id`. -/
+/-- On the tensor carrier $`\mathbb{C} \otimes_{\mathbb{R}} C\ell(V, Q)`,
+{name}`CliffordAlgebra.complexConj` is $`\operatorname{conj} \otimes \operatorname{id}`. -/
 @[simp]
 theorem toBaseChange_complexConj (x : CliffordAlgebra (Q.baseChange ℂ)) :
     toBaseChange ℂ Q (complexConj Q x) =
@@ -98,20 +112,20 @@ theorem complexConj_ι_tmul (z : ℂ) (v : V) :
     complexConj Q (ι (Q.baseChange ℂ) (z ⊗ₜ v)) = ι (Q.baseChange ℂ) (conj z ⊗ₜ v) := by
   rw [complexConj_apply, baseChangeCongr_ι_tmul, Complex.conjAe_coe]
 
-/-- `CliffordAlgebra.complexConj` fixes the real Clifford algebra. -/
+/-- {name}`CliffordAlgebra.complexConj` fixes the real Clifford algebra. -/
 @[simp]
 theorem complexConj_ofBaseChangeAux (x : CliffordAlgebra Q) :
     complexConj Q (ofBaseChangeAux ℂ Q x) = ofBaseChangeAux ℂ Q x := by
   rw [complexConj_apply, baseChangeCongr_ofBaseChangeAux]
 
-/-- `CliffordAlgebra.complexConj` is conjugate-linear. -/
+/-- {name}`CliffordAlgebra.complexConj` is conjugate-linear. -/
 @[simp]
 theorem complexConj_smul (z : ℂ) (x : CliffordAlgebra (Q.baseChange ℂ)) :
     complexConj Q (z • x) = conj z • complexConj Q x := by
   rw [complexConj_apply, complexConj_apply, baseChangeCongr_smul, Complex.conjAe_coe]
 
-/-- `CliffordAlgebra.complexConj` is the unique conjugate-linear ring endomorphism of the
-complexified Clifford algebra fixing the real vectors `ι (1 ⊗ₜ v)`. -/
+/-- {name}`CliffordAlgebra.complexConj` is the unique conjugate-linear ring endomorphism of the
+complexified Clifford algebra fixing the real vectors $`\iota(1 \otimes v)`. -/
 theorem complexConj_unique
     (f : CliffordAlgebra (Q.baseChange ℂ) →+* CliffordAlgebra (Q.baseChange ℂ))
     (hsmul : ∀ (z : ℂ) x, f (z • x) = conj z • f x)
@@ -121,7 +135,7 @@ theorem complexConj_unique
     (fun z ↦ by simp [Algebra.algebraMap_eq_smul_one, hsmul])
     (fun v ↦ by simp [hι])
 
-/-- `CliffordAlgebra.complexConj` is involutive. -/
+/-- {name}`CliffordAlgebra.complexConj` is involutive. -/
 @[simp]
 theorem complexConj_complexConj (x : CliffordAlgebra (Q.baseChange ℂ)) :
     complexConj Q (complexConj Q x) = x := by
@@ -130,7 +144,7 @@ theorem complexConj_complexConj (x : CliffordAlgebra (Q.baseChange ℂ)) :
     simp
   simp [complexConj_apply, ← AlgEquiv.trans_apply, h]
 
-/-- `CliffordAlgebra.complexConj` is its own inverse. -/
+/-- {name}`CliffordAlgebra.complexConj` is its own inverse. -/
 @[simp]
 theorem complexConj_symm : (complexConj Q).symm = complexConj Q :=
   RingEquiv.ext fun x ↦ (complexConj Q).symm_apply_eq.mpr (complexConj_complexConj Q x).symm
@@ -150,8 +164,8 @@ theorem complexConj_star (x : CliffordAlgebra (Q.baseChange ℂ)) :
     complexConj Q (star x) = star (complexConj Q x) := by
   rw [complexConj_apply, complexConj_apply, baseChangeCongr_star]
 
-/-- `CliffordAlgebra.complexConj` acts on the generators through the conjugation
-`TauCeti.tmulConj V` of `ℂ ⊗[ℝ] V`. -/
+/-- {name}`CliffordAlgebra.complexConj` acts on the generators through the conjugation
+{lean}`TauCeti.tmulConj V` of $`\mathbb{C} \otimes_{\mathbb{R}} V`. -/
 theorem complexConj_ι (w : ℂ ⊗[ℝ] V) :
     complexConj Q (ι (Q.baseChange ℂ) w) = ι (Q.baseChange ℂ) (TauCeti.tmulConj V w) := by
   induction w using TensorProduct.inductionOn with
@@ -160,7 +174,7 @@ theorem complexConj_ι (w : ℂ ⊗[ℝ] V) :
 
 /-! ### The real elements -/
 
-/-- **The real elements of the complexified Clifford algebra.** An element is fixed by complex
+/-- *The real elements of the complexified Clifford algebra.* An element is fixed by complex
 conjugation of the coefficients exactly when it lies in the image of the real Clifford algebra. -/
 @[simp]
 theorem complexConj_eq_self_iff {x : CliffordAlgebra (Q.baseChange ℂ)} :
@@ -194,9 +208,10 @@ theorem ofBaseChangeAux_mem_range_ι_iff {x : CliffordAlgebra Q} :
 /-! ### The conjugate-linear Clifford involution -/
 
 /-- The conjugate-linear Clifford involution of the complexified Clifford algebra: Clifford
-conjugation `star = reverse ∘ involute` followed by complex conjugation of the coefficients. It
-is an involutive anti-automorphism (`CliffordAlgebra.conjStar_mul`,
-`CliffordAlgebra.conjStar_conjStar`) negating the real vectors. -/
+conjugation $`\operatorname{star} = \operatorname{reverse} \circ \operatorname{involute}` followed
+by complex conjugation of the coefficients. It is an involutive anti-automorphism
+({forward}`CliffordAlgebra.conjStar_mul`, {forward}`CliffordAlgebra.conjStar_conjStar`) negating the
+real vectors. -/
 noncomputable def conjStar :
     CliffordAlgebra (Q.baseChange ℂ) →ₗ⋆[ℂ] CliffordAlgebra (Q.baseChange ℂ) where
   toFun x := complexConj Q (star x)
@@ -211,7 +226,7 @@ theorem conjStar_apply' (x : CliffordAlgebra (Q.baseChange ℂ)) :
     conjStar Q x = star (complexConj Q x) :=
   (complexConj_star Q x)
 
-/-- `CliffordAlgebra.conjStar` reverses products. -/
+/-- {name}`CliffordAlgebra.conjStar` reverses products. -/
 @[simp]
 theorem conjStar_mul (x y : CliffordAlgebra (Q.baseChange ℂ)) :
     conjStar Q (x * y) = conjStar Q y * conjStar Q x := by
@@ -221,7 +236,7 @@ theorem conjStar_mul (x y : CliffordAlgebra (Q.baseChange ℂ)) :
 theorem conjStar_one : conjStar Q 1 = 1 := by
   simp [conjStar_apply]
 
-/-- `CliffordAlgebra.conjStar` is involutive. -/
+/-- {name}`CliffordAlgebra.conjStar` is involutive. -/
 @[simp]
 theorem conjStar_conjStar (x : CliffordAlgebra (Q.baseChange ℂ)) :
     conjStar Q (conjStar Q x) = x := by
@@ -232,29 +247,30 @@ theorem conjStar_algebraMap (z : ℂ) :
     conjStar Q (algebraMap ℂ _ z) = algebraMap ℂ _ (conj z) := by
   simp [conjStar_apply]
 
-/-- `CliffordAlgebra.conjStar` negates vectors and conjugates their coefficients; in particular
-it negates the real vectors `ι (1 ⊗ₜ v)`. -/
+/-- {name}`CliffordAlgebra.conjStar` negates vectors and conjugates their coefficients; in
+particular it negates the real vectors $`\iota(1 \otimes v)`. -/
 @[simp]
 theorem conjStar_ι_tmul (z : ℂ) (v : V) :
     conjStar Q (ι (Q.baseChange ℂ) (z ⊗ₜ v)) = -ι (Q.baseChange ℂ) (conj z ⊗ₜ v) := by
   simp [conjStar_apply]
 
-/-- `CliffordAlgebra.conjStar` sends the generator of a complex vector `w` to minus the generator
-of its conjugate `TauCeti.tmulConj V w`. -/
+/-- {name}`CliffordAlgebra.conjStar` sends the generator of a complex vector {lean}`w` to minus the
+generator of its conjugate {lean}`TauCeti.tmulConj V w`. -/
 theorem conjStar_ι (w : ℂ ⊗[ℝ] V) :
     conjStar Q (ι (Q.baseChange ℂ) w) = -ι (Q.baseChange ℂ) (TauCeti.tmulConj V w) := by
   induction w using TensorProduct.inductionOn with
   | tmul z v => rw [conjStar_ι_tmul, TauCeti.tmulConj_tmul]
   | add w w' hw hw' => rw [map_add, map_add, hw, hw', map_add, map_add, neg_add]
 
-/-- On the real Clifford algebra, `CliffordAlgebra.conjStar` is Clifford conjugation. -/
+/-- On the real Clifford algebra, {name}`CliffordAlgebra.conjStar` is Clifford conjugation. -/
 @[simp]
 theorem conjStar_ofBaseChangeAux (x : CliffordAlgebra Q) :
     conjStar Q (ofBaseChangeAux ℂ Q x) = ofBaseChangeAux ℂ Q (star x) := by
   rw [conjStar_apply, ← ofBaseChangeAux_star, complexConj_ofBaseChangeAux]
 
-/-- On the tensor carrier `ℂ ⊗[ℝ] Cℓ(V, Q)`, `CliffordAlgebra.conjStar` is the tensor-product
-`star`, acting by `z ⊗ₜ a ↦ conj z ⊗ₜ star a`. -/
+/-- On the tensor carrier $`\mathbb{C} \otimes_{\mathbb{R}} C\ell(V, Q)`,
+{name}`CliffordAlgebra.conjStar` is the tensor-product {name}`star`, acting by
+$`z \otimes a \mapsto \operatorname{conj}(z) \otimes \operatorname{star}(a)`. -/
 theorem toBaseChange_conjStar (x : CliffordAlgebra (Q.baseChange ℂ)) :
     toBaseChange ℂ Q (conjStar Q x) = star (toBaseChange ℂ Q x) := by
   induction x using CliffordAlgebra.induction with

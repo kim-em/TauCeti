@@ -7,35 +7,41 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.GSpin.CliffordGroup
 public import Mathlib.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central scalars in the general spin group
 
-Let `Q` be a quadratic form over a commutative ring `R`, in every characteristic. This file shows
-that a unit `c` of `R`, viewed as a central scalar, lies in the general spin group `GSpin(Q)`
-(`CliffordAlgebra.specialCliffordGroup`) with general spin norm `ν(c) = reverse(c) c = c²`. So the
-scalars with `c² = 1` lie in `Spin(Q) = ker ν` (`CliffordAlgebra.normOneSpinGroup`), and when the
-scalars embed in the Clifford algebra the scalars in `Spin(Q)` are exactly those with `c² = 1`. In
-particular `Spin(Q)` contains `μ₂(R)` in every rank, unlike Mathlib's `spinGroup`, which is
-trivial in rank `0`.
+Let $`Q` be a quadratic form over a commutative ring $`R`, in every characteristic. This file shows
+that a unit $`c` of $`R`, viewed as a central scalar, lies in the general spin group
+$`\operatorname{GSpin}(Q)` ({name}`CliffordAlgebra.specialCliffordGroup`) with general spin norm
+$`\nu(c) = \operatorname{reverse}(c) c = c^2`. So the scalars with $`c^2 = 1` lie in
+$`\operatorname{Spin}(Q) = \ker \nu` ({name}`CliffordAlgebra.normOneSpinGroup`), and when the
+scalars embed in the Clifford algebra the scalars in $`\operatorname{Spin}(Q)` are exactly those
+with $`c^2 = 1`. In particular $`\operatorname{Spin}(Q)` contains $`\mu_2(R)` in every rank, unlike
+Mathlib's {name}`spinGroup`, which is trivial in rank $`0`.
 
-When the scalars embed in the Clifford algebra and every element of `GSpin(Q)` is a scalar (as in
-ranks zero and one), `Spin(Q)` is exactly the group `μ₂(R)` of square roots of unity.
+When the scalars embed in the Clifford algebra and every element of $`\operatorname{GSpin}(Q)` is a
+scalar (as in ranks zero and one), $`\operatorname{Spin}(Q)` is exactly the group $`\mu_2(R)` of
+square roots of unity.
 
 ## Main declarations
 
-* `CliffordAlgebra.scalarSpecialCliffordGroup`: the central scalars `Rˣ →* GSpin(Q)`.
-* `CliffordAlgebra.specialCliffordGroupNorm_scalarSpecialCliffordGroup`: `ν(c) = c²`.
-* `CliffordAlgebra.scalarSpecialCliffordGroup_injective`: the central scalars embed in `GSpin(Q)`
-  when they embed in the Clifford algebra.
-* `CliffordAlgebra.unitsMap_algebraMap_mem_normOneSpinGroup_iff`: a scalar lies in `Spin(Q)`
-  exactly when its square is `1`, when the scalars embed.
-* `CliffordAlgebra.normOneSpinGroup_eq_map_rootsOfUnity`: `Spin(Q) = μ₂` when the central scalars
-  map bijectively onto `GSpin(Q)`.
+* {forward}`CliffordAlgebra.scalarSpecialCliffordGroup`: the central scalars a monoid homomorphism
+  from $`R^\times` to $`\operatorname{GSpin}(Q)`.
+* {forward}`CliffordAlgebra.specialCliffordGroupNorm_scalarSpecialCliffordGroup`: $`\nu(c) = c^2`.
+* {forward}`CliffordAlgebra.scalarSpecialCliffordGroup_injective`: the central scalars embed in
+  $`\operatorname{GSpin}(Q)` when they embed in the Clifford algebra.
+* {forward}`CliffordAlgebra.unitsMap_algebraMap_mem_normOneSpinGroup_iff`: a scalar lies in
+  $`\operatorname{Spin}(Q)` exactly when its square is $`1`, when the scalars embed.
+* {forward}`CliffordAlgebra.normOneSpinGroup_eq_map_rootsOfUnity`: $`\operatorname{Spin}(Q) = \mu_2`
+  when the central scalars map bijectively onto $`\operatorname{GSpin}(Q)`.
 
 ## References
 
-* B. Conrad, *Reductive group schemes*, Appendix C, §C.4, for the Clifford and spin groups of a
+* B. Conrad, _Reductive group schemes_, Appendix C, §C.4, for the Clifford and spin groups of a
   quadratic space over a ring.
 -/
 
@@ -69,12 +75,13 @@ theorem unitsMap_algebraMap_mem_specialCliffordGroup (c : Rˣ) :
     exact h.symm
 
 variable (Q) in
-/-- **The central scalars of the general spin group**, `Rˣ →* GSpin(Q)`. -/
+/-- *The central scalars of the general spin group*, a monoid homomorphism from $`R^\times` to
+$`\operatorname{GSpin}(Q)`. -/
 noncomputable def scalarSpecialCliffordGroup : Rˣ →* specialCliffordGroup Q :=
   (Units.map (algebraMap R (CliffordAlgebra Q) : R →* CliffordAlgebra Q)).codRestrict _
     (unitsMap_algebraMap_mem_specialCliffordGroup Q)
 
-/-- The central scalar `c` of the general spin group is `algebraMap R _ c`. -/
+/-- The central scalar {lean}`c` of the general spin group is $`\operatorname{algebraMap}(c)`. -/
 @[simp]
 theorem coe_scalarSpecialCliffordGroup (c : Rˣ) :
     (((scalarSpecialCliffordGroup Q c : (CliffordAlgebra Q)ˣ)) : CliffordAlgebra Q) =
@@ -82,21 +89,21 @@ theorem coe_scalarSpecialCliffordGroup (c : Rˣ) :
   (rfl)
 
 /-- The central scalars embed in the general spin group when they embed in the Clifford algebra
-(for instance for free `M`, by `CliffordAlgebra.algebraMap_injective_of_free`). -/
+(for instance for free {lean}`M`, by {name}`CliffordAlgebra.algebraMap_injective_of_free`). -/
 theorem scalarSpecialCliffordGroup_injective
     (hinj : Function.Injective (algebraMap R (CliffordAlgebra Q))) :
     Function.Injective (scalarSpecialCliffordGroup Q) := fun a b h =>
   Units.ext <| hinj <| by
     rw [← coe_scalarSpecialCliffordGroup, ← coe_scalarSpecialCliffordGroup, h]
 
-/-- **The general spin norm of a central scalar is its square**: `ν(c) = c²`. -/
+/-- *The general spin norm of a central scalar is its square*: $`\nu(c) = c^2`. -/
 theorem specialCliffordGroupNorm_scalarSpecialCliffordGroup (c : Rˣ) :
     (((specialCliffordGroupNorm Q (scalarSpecialCliffordGroup Q c) : (CliffordAlgebra Q)ˣ)) :
         CliffordAlgebra Q) = algebraMap R _ ((c : R) ^ 2) := by
   rw [coe_specialCliffordGroupNorm, coe_scalarSpecialCliffordGroup, reverse.commutes, ← map_mul,
     ← pow_two]
 
-/-- A central scalar whose square is `1` lies in `Spin(Q)`. -/
+/-- A central scalar whose square is $`1` lies in $`\operatorname{Spin}(Q)`. -/
 theorem unitsMap_algebraMap_mem_normOneSpinGroup {c : Rˣ} (hc : (c : R) ^ 2 = 1) :
     Units.map (algebraMap R (CliffordAlgebra Q) : R →* CliffordAlgebra Q) c ∈
       normOneSpinGroup Q := by
@@ -105,9 +112,10 @@ theorem unitsMap_algebraMap_mem_normOneSpinGroup {c : Rˣ} (hc : (c : R) ^ 2 = 1
   rw [coe_specialCliffordGroupNorm, hc, map_one] at h
   exact h
 
-/-- **The scalars in `Spin(Q)` are the square roots of unity**, when the scalars embed in the
-Clifford algebra (for instance for free `M`, by `CliffordAlgebra.algebraMap_injective_of_free`).
-In particular `Spin(Q)` contains `{±1}` in every rank. -/
+/-- *The scalars in $`\operatorname{Spin}(Q)` are the square roots of unity*, when the scalars embed
+in the Clifford algebra (for instance for free {lean}`M`, by
+{name}`CliffordAlgebra.algebraMap_injective_of_free`). In particular $`\operatorname{Spin}(Q)`
+contains $`\{\pm 1\}` in every rank. -/
 theorem unitsMap_algebraMap_mem_normOneSpinGroup_iff
     (hinj : Function.Injective (algebraMap R (CliffordAlgebra Q))) (c : Rˣ) :
     Units.map (algebraMap R (CliffordAlgebra Q) : R →* CliffordAlgebra Q) c ∈
@@ -118,8 +126,9 @@ theorem unitsMap_algebraMap_mem_normOneSpinGroup_iff
   rw [← h2, map_one]
   exact (mem_normOneSpinGroup_iff.mp h).2
 
-/-- **`Spin(Q) = μ₂`** when the scalars embed in the Clifford algebra and every element of the
-general spin group is a central scalar: `Spin(Q)` is the image of the square roots of unity. -/
+/-- *$`\operatorname{Spin}(Q) = \mu_2`* when the scalars embed in the Clifford algebra and every
+element of the general spin group is a central scalar: $`\operatorname{Spin}(Q)` is the image of the
+square roots of unity. -/
 theorem normOneSpinGroup_eq_map_rootsOfUnity
     (hinj : Function.Injective (algebraMap R (CliffordAlgebra Q)))
     (hsurj : Function.Surjective (scalarSpecialCliffordGroup Q)) :

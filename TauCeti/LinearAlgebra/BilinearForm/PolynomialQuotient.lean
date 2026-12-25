@@ -18,15 +18,16 @@ set_option doc.verso true
 # A nondegenerate multiplication pairing on a quotient of $`k[X]`
 
 A finite-dimensional quotient $`A = k[X] / I` of the polynomial ring over a field carries a linear
-form $`L` for which the pairing `(x, y) ↦ L (x * y)` on $`A` is nondegenerate
+form $`L` for which the pairing $`(x, y) \mapsto L(x \cdot y)` on $`A` is nondegenerate
 ({forward}`Ideal.exists_nondegenerate_mul_form`). Over the principal ideal domain $`k[X]`, some
 linear form on $`A` has the same annihilator as the whole dual of $`A`; such a form pairs
 nondegenerately.
 
 ## References
 
-* Adapted from `New.exists_nondegenerate_mul_form` of `src/Lib/LocalGL/Green/HallAlgebra.lean` in
-  grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC).
+* Adapted from the source's lemma New.exists\_nondegenerate\_mul\_form of the file
+  src/Lib/LocalGL/Green/HallAlgebra.lean in grh-lean (https://github.com/lsernau/grh-lean, Apache
+  2.0, Copyright 2026 Anthropic PBC).
 -/
 
 public section
@@ -38,7 +39,7 @@ namespace Ideal
 variable {k : Type*} [Field k]
 
 /-- A finite-dimensional quotient $`A` of $`k[X]` carries a linear form $`L` for which the pairing
-`(x, y) ↦ L (x * y)` is nondegenerate. -/
+$`(x, y) \mapsto L(x \cdot y)` is nondegenerate. -/
 theorem exists_nondegenerate_mul_form (I : Ideal k[X]) [Module.Finite k (k[X] ⧸ I)] :
     ∃ L : Dual k (k[X] ⧸ I),
       LinearMap.BilinForm.Nondegenerate ((LinearMap.mul k (k[X] ⧸ I)).compr₂ L) := by

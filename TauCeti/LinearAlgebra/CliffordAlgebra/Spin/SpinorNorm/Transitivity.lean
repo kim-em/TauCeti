@@ -8,20 +8,22 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Basic
 import TauCeti.Algebra.Group.Units.Basic
 
+set_option doc.verso true
+
 /-!
 # Spinor norm of explicit equal-norm transport
 
-`QuadraticMap.reflectionTransport` sends `x` to `y` by the reflection in `x - y` when that
-vector is anisotropic, and otherwise by the reflections in `x + y` and `y`. Its spinor norm is
-therefore the square class of `Q (x - y)` in the first branch. In the second branch it is trivial:
-the equal-norm identity gives `Q (x + y) = 4 * Q y`, so the product of the two reflection norms
-is `(2 * Q y)²`. This provides the spinor-norm information that an unspecified Witt isometry
+{name}`QuadraticMap.reflectionTransport` sends $`x` to $`y` by the reflection in $`x - y` when that
+vector is anisotropic, and otherwise by the reflections in $`x + y` and $`y`. Its spinor norm is
+therefore the square class of $`Q(x - y)` in the first branch. In the second branch it is trivial:
+the equal-norm identity gives $`Q(x + y) = 4 \cdot Q(y)`, so the product of the two reflection norms
+is $`(2 \cdot Q(y))^2`. This provides the spinor-norm information that an unspecified Witt isometry
 does not determine.
 
 ## References
 
-* E. Artin, *Geometric Algebra* (1957), Chapter III, for explicit reflection transport.
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §55,
+* E. Artin, _Geometric Algebra_ (1957), Chapter III, for explicit reflection transport.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §55,
   for the spinor norm of a product of reflections.
 -/
 
@@ -39,7 +41,7 @@ variable (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
 
 -- Branch normalization can erase the transport head before this spinor-norm equation matches.
 /-- When the difference has zero norm, the specified equal-norm transport has trivial spinor
-norm: its two reflection norms multiply to `(2 * Q y)²`. -/
+norm: its two reflection norms multiply to $`(2 \cdot Q(y))^2`. -/
 @[simp↓]
 theorem orthogonalSpinorNorm_reflectionTransport_of_sub_eq_zero (x y : V)
     (hxy : Q x = Q y) (hy : Q y ≠ 0) (hsub : Q (x - y) = 0) :

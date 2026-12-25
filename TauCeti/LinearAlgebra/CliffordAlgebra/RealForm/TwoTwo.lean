@@ -10,38 +10,46 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Scaling
 public import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 public import TauCeti.LinearAlgebra.Matrix.Adjugate.FinTwo
 public import TauCeti.RingTheory.TensorProduct.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split four-dimensional real even Clifford algebra
 
-The even Clifford algebra of the split real quadratic form of signature `(2,2)` is a product of
+The even Clifford algebra of the split real quadratic form of signature $`(2,2)` is a product of
 two real two-by-two matrix algebras. Under this identification, Clifford reversal is matrix
 adjugation in each factor, so the reverse norm-one equation is exactly the pair of determinant-one
 equations.
 
-The construction first uses hyperbolic Bott periodicity to identify `Cl(2,1)` with
-`Cl(1,0) ⊗ M₂(ℝ)`, and then uses the two characters of `Cl(1,0) ≃ ℝ × ℝ`. Even-algebra dimension
-reduction identifies `Cl⁺(2,2)` with `Cl(2,1)` and carries reversal to Clifford conjugation.
+The construction first uses hyperbolic Bott periodicity to identify $`\operatorname{Cl}(2,1)` with
+$`\operatorname{Cl}(1,0) \otimes M_2(\mathbb{R})`, and then uses the two characters of
+$`\operatorname{Cl}(1,0) \simeq \mathbb{R} \times \mathbb{R}`. Even-algebra dimension reduction
+identifies $`\operatorname{Cl}^+(2,2)` with $`\operatorname{Cl}(2,1)` and carries reversal to
+Clifford conjugation.
 
 ## Main definitions and results
 
-* `TauCeti.realCliffordTwoOneEquivMatrixProd` identifies `Cl(2,1)` with two matrix algebras.
-* `TauCeti.realCliffordTwoOneEquivMatrixProd_ι` gives its value on a Clifford generator.
-* `TauCeti.realCliffordTwoOneEquivMatrixProd_star` identifies Clifford conjugation with
+* {forward}`TauCeti.realCliffordTwoOneEquivMatrixProd` identifies $`\operatorname{Cl}(2,1)` with two
+  matrix algebras.
+* {forward}`TauCeti.realCliffordTwoOneEquivMatrixProd_ι` gives its value on a Clifford generator.
+* {forward}`TauCeti.realCliffordTwoOneEquivMatrixProd_star` identifies Clifford conjugation with
   componentwise adjugation.
-* `TauCeti.realCliffordTwoTwoEvenEquivMatrixProd` identifies `Cl⁺(2,2)` with the same product.
-* `TauCeti.realCliffordTwoTwoEvenEquivMatrixProd_ι` gives its value on a product of generators.
-* `TauCeti.realCliffordTwoTwoEvenEquivMatrixProd_reverseEven` identifies reversal with
+* {forward}`TauCeti.realCliffordTwoTwoEvenEquivMatrixProd` identifies $`\operatorname{Cl}^+(2,2)`
+  with the same product.
+* {forward}`TauCeti.realCliffordTwoTwoEvenEquivMatrixProd_ι` gives its value on a product of
+  generators.
+* {forward}`TauCeti.realCliffordTwoTwoEvenEquivMatrixProd_reverseEven` identifies reversal with
   componentwise adjugation.
-* `TauCeti.realCliffordTwoTwo_reverseEven_mul_self_eq_one_iff_det_eq_one` characterizes the
+* {forward}`TauCeti.realCliffordTwoTwo_reverseEven_mul_self_eq_one_iff_det_eq_one` characterizes the
   reverse-unitary carrier by two determinant-one equations.
-* `TauCeti.realCliffordTwoTwoVectorEquivMatrix` identifies the quadratic space with two-by-two
-  matrices, carrying the quadratic form to the determinant.
+* {forward}`TauCeti.realCliffordTwoTwoVectorEquivMatrix` identifies the quadratic space with
+  two-by-two matrices, carrying the quadratic form to the determinant.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §4.
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §8.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §4.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §8.
 -/
 
 public section
@@ -64,9 +72,9 @@ theorem realCliffordForm_two_two_apply (v : Fin 4 → ℝ) :
   simp only [one_mul, neg_one_mul]
   ring
 
-/-- The standard determinant model of the split quadratic space of signature `(2,2)`. The
-coordinate convention is chosen compatibly with `realCliffordTwoTwoEvenEquivMatrixProd`, so the
-two factors of the Spin group act by left and inverse-right multiplication. -/
+/-- The standard determinant model of the split quadratic space of signature $`(2,2)`. The
+coordinate convention is chosen compatibly with {forward}`realCliffordTwoTwoEvenEquivMatrixProd`, so
+the two factors of the Spin group act by left and inverse-right multiplication. -/
 noncomputable def realCliffordTwoTwoVectorEquivMatrix :
     (Fin 4 → ℝ) ≃ₗ[ℝ] Matrix (Fin 2) (Fin 2) ℝ where
   toFun v := !![-v 0 - v 2, -v 1 - v 3; v 1 - v 3, -v 0 + v 2]
@@ -127,7 +135,8 @@ private def prodTensorMatrixEquiv :
       (Algebra.TensorProduct.lid ℝ (Matrix (Fin 2) (Fin 2) ℝ))
       (Algebra.TensorProduct.lid ℝ (Matrix (Fin 2) (Fin 2) ℝ))
 
-/-- The split algebra model `Cl(2,1) ≃ M₂(ℝ) × M₂(ℝ)`. -/
+/-- The split algebra model $`\operatorname{Cl}(2,1) \simeq M_2(\mathbb{R}) \times M_2(\mathbb{R})`.
+-/
 noncomputable def realCliffordTwoOneEquivMatrixProd :
     CliffordAlgebra (realCliffordForm 2 1) ≃ₐ[ℝ]
       Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ :=
@@ -146,7 +155,7 @@ private theorem realBottSplitIsometry_one_zero_apply (v : Fin (2 + 1) → ℝ) :
     · simpa using realBottSplitIsometry_snd_zero 1 0 v
     · simpa using realBottSplitIsometry_snd_one 1 0 v
 
-/-- The matrix coordinates of a generator in the split model of `Cl(2,1)`. -/
+/-- The matrix coordinates of a generator in the split model of $`\operatorname{Cl}(2,1)`. -/
 @[simp]
 theorem realCliffordTwoOneEquivMatrixProd_ι (v : Fin (2 + 1) → ℝ) :
     realCliffordTwoOneEquivMatrixProd (CliffordAlgebra.ι _ v) =
@@ -165,8 +174,8 @@ private theorem realCliffordTwoOneEquivMatrixProd_ι_trace
       (realCliffordTwoOneEquivMatrixProd (CliffordAlgebra.ι _ v)).2.trace = 0 := by
   simp [Matrix.trace, Fin.sum_univ_two]
 
-/-- In the split matrix model of `Cl(2,1)`, Clifford conjugation is matrix adjugation in each
-factor. -/
+/-- In the split matrix model of $`\operatorname{Cl}(2,1)`, Clifford conjugation is matrix
+adjugation in each factor. -/
 @[simp]
 theorem realCliffordTwoOneEquivMatrixProd_star
     (x : CliffordAlgebra (realCliffordForm 2 1)) :
@@ -252,13 +261,15 @@ private theorem realCliffordTwoTwoEvenEquivTwoOne_reverseEven
     CliffordAlgebra.equivOfIsometry_apply, CliffordAlgebra.map_star]
   rfl
 
-/-- The split even-algebra model `Cl⁺(2,2) ≃ M₂(ℝ) × M₂(ℝ)`. -/
+/-- The split even-algebra model
+$`\operatorname{Cl}^+(2,2) \simeq M_2(\mathbb{R}) \times M_2(\mathbb{R})`. -/
 noncomputable def realCliffordTwoTwoEvenEquivMatrixProd :
     CliffordAlgebra.even (realCliffordForm 2 2) ≃ₐ[ℝ]
       Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ :=
   realCliffordTwoTwoEvenEquivTwoOne.trans realCliffordTwoOneEquivMatrixProd
 
-/-- The matrix coordinates of a product of two generators in the split model of `Cl⁺(2,2)`. -/
+/-- The matrix coordinates of a product of two generators in the split model of
+$`\operatorname{Cl}^+(2,2)`. -/
 @[simp]
 theorem realCliffordTwoTwoEvenEquivMatrixProd_ι (m n : Fin (2 + 2) → ℝ) :
     realCliffordTwoTwoEvenEquivMatrixProd
@@ -275,8 +286,8 @@ theorem realCliffordTwoTwoEvenEquivMatrixProd_ι (m n : Fin (2 + 2) → ℝ) :
   apply Prod.ext <;> ext i j <;> fin_cases i <;> fin_cases j <;>
     simp [Algebra.algebraMap_eq_smul_one, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- In the split matrix model of `Cl⁺(2,2)`, Clifford reversal is matrix adjugation in each
-factor. -/
+/-- In the split matrix model of $`\operatorname{Cl}^+(2,2)`, Clifford reversal is matrix adjugation
+in each factor. -/
 @[simp]
 theorem realCliffordTwoTwoEvenEquivMatrixProd_reverseEven
     (x : CliffordAlgebra.even (realCliffordForm 2 2)) :
@@ -289,8 +300,8 @@ theorem realCliffordTwoTwoEvenEquivMatrixProd_reverseEven
     realCliffordTwoOneEquivMatrixProd_star]
   rfl
 
-/-- In the split matrix model of `Cl⁺(2,2)`, the reverse norm-one equation is determinant one in
-both matrix factors. -/
+/-- In the split matrix model of $`\operatorname{Cl}^+(2,2)`, the reverse norm-one equation is
+determinant one in both matrix factors. -/
 -- Compute the matrix norm condition before generic one-sided-inverse rewrites.
 @[simp 1100]
 theorem realCliffordTwoTwo_reverseEven_mul_self_eq_one_iff_det_eq_one

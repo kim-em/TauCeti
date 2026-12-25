@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Generation
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflection-pair generation for positive-definite real Spin groups
@@ -20,12 +23,13 @@ component is the whole Spin group, it is enough to put every reflection-pair lif
 
 ## Main result
 
-* `CliffordAlgebra.closure_spin_reflection_pair_lifts_eq_top_of_posDef` gives reflection-pair
-  generation for every nonzero finite-dimensional positive-definite real quadratic space.
+* {forward}`CliffordAlgebra.closure_spin_reflection_pair_lifts_eq_top_of_posDef` gives
+  reflection-pair generation for every nonzero finite-dimensional positive-definite real quadratic
+  space.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
 -/
 
 public section

@@ -7,28 +7,30 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Transvection
 
+set_option doc.verso true
+
 /-!
 # Conjugation of Spin root subgroups
 
-The functoriality comparisons in `TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Map` show that
-the isometry induced by a Spin element `g` acts on its Clifford algebra by conjugation by `g`.
-Consequently its induced Spin automorphism is the inner automorphism `MulAut.conj g`.
-Equality of the orthogonal projections alone would not identify these automorphisms, because
+The functoriality comparisons in {module}`TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Map` show that
+the isometry induced by a Spin element $`g` acts on its Clifford algebra by conjugation by $`g`.
+Consequently its induced Spin automorphism is the inner automorphism {name}`MulAut.conj` applied to
+$`g`. Equality of the orthogonal projections alone would not identify these automorphisms, because
 the projection can have a nontrivial scalar kernel.
 
-For the canonical Eichler lifts `L_{u,w} = 1 + ι w * ι u`, this gives
-`g * L_{u,w} * g⁻¹ = L_{g u,g w}`. The same law holds for the whole homomorphism out of
-`u^⊥ / K ∙ u`, and conjugation carries its image onto the root subgroup attached to `g u`.
-These comparisons let one manipulate the lifted root subgroups inside Spin itself.
+For the canonical Eichler lifts $`L_{u,w} = 1 + \iota(w) \cdot \iota(u)`, this gives
+$`g \cdot L_{u,w} \cdot g^{-1} = L_{g u,g w}`. The same law holds for the whole homomorphism out of
+$`u^{\perp} / K \cdot u`, and conjugation carries its image onto the root subgroup attached to
+$`g u`. These comparisons let one manipulate the lifted root subgroups inside Spin itself.
 
-The canonical transvection lifts require a nondegenerate form over a field with `2` invertible;
+The canonical transvection lifts require a nondegenerate form over a field with $`2` invertible;
 finite dimensionality is not needed. The proofs use the existing isometric transport of
-`transvectionLiftHom`.
+{name}`CliffordAlgebra.transvectionLiftHom`.
 
 ## References
 
-* M. Eichler, *Quadratische Formen und orthogonale Gruppen*, Springer (1952).
-* C. Chevalley, *The Algebraic Theory of Spinors*, Columbia (1954), Chapter II.
+* M. Eichler, _Quadratische Formen und orthogonale Gruppen_, Springer (1952).
+* C. Chevalley, _The Algebraic Theory of Spinors_, Columbia (1954), Chapter II.
 -/
 
 public section

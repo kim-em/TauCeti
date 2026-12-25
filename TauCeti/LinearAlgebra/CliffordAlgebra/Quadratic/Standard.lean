@@ -8,44 +8,51 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Realization
 public import TauCeti.LinearAlgebra.CliffordAlgebra.StandardBivector
 public import TauCeti.LinearAlgebra.QuadraticForm.Standard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic realization in the coordinates of the standard form
 
 Two identifications of the orthogonal Lie algebra with the quadratic elements of a Clifford algebra
-are in the library. For the sum-of-squares form `Q₀ = QuadraticMap.weightedSumSquares K 1` on
-`Fin n → K`, `CliffordAlgebra.bivectorEquivSo` identifies the exterior square, with the bracket of
-quadratic Clifford elements, with Mathlib's matrix Lie algebra `LieAlgebra.Orthogonal.so (Fin n) K`.
-For an arbitrary nondegenerate form, `CliffordAlgebra.soEquivQuadratic` identifies the
-endomorphisms skew-adjoint for the polar form with the quadratic elements. Both are pinned by the
-same generator action: a skew endomorphism `f` corresponds to the quadratic element `q` with
-`⁅q, ι Q x⁆ = ι Q (f x)`, and the bivector of `u` and `v` acts by
-`x ↦ polar Q v x • u - polar Q u x • v`.
+are in the library. For the sum-of-squares form $`Q_0 = \operatorname{weightedSumSquares}(K, 1)` on
+{forward_lean}`Fin n → K`, {name}`CliffordAlgebra.bivectorEquivSo` identifies the exterior square,
+with the bracket of quadratic Clifford elements, with Mathlib's matrix Lie algebra
+{name}`LieAlgebra.Orthogonal.so` with index type {forward_lean}`Fin n` over $`K`. For an arbitrary
+nondegenerate form, {name}`CliffordAlgebra.soEquivQuadratic` identifies the endomorphisms
+skew-adjoint for the polar form with the quadratic elements. Both are pinned by the same generator
+action: a skew endomorphism $`f` corresponds to the quadratic element $`q` with
+$`[q, \iota_Q(x)] = \iota_Q(f(x))`, and the bivector of $`u` and $`v` acts by
+$`x \mapsto \operatorname{polar}(Q, v, x) \cdot u - \operatorname{polar}(Q, u, x) \cdot v`.
 
-This file proves that the two agree for the standard form, once a skew-adjoint endomorphism is
-read as its matrix through `TauCeti.QuadraticForm.standardSkewAdjointLieEquiv`. It then transports
-the comparison to an abstract nondegenerate quadratic space `(V, Q)` along a specified isometry
-`e : Q.IsometryEquiv Q₀`: the matrix Lie algebra is identified with the quadratic elements of
-`CliffordAlgebra Q` so that a matrix `A` acts on generators by `x ↦ e⁻¹ (A *ᵥ e x)` and the
-standard bivector matrix of `u ∧ v` becomes the Clifford bivector of `e⁻¹ u` and `e⁻¹ v`.
+This file proves that the two agree for the standard form, once a skew-adjoint endomorphism is read
+as its matrix through {name}`TauCeti.QuadraticForm.standardSkewAdjointLieEquiv`. It then transports
+the comparison to an abstract nondegenerate quadratic space $`(V, Q)` along a specified isometry
+$`e`, a {name}`QuadraticMap.IsometryEquiv` from $`Q` to $`Q_0`: the matrix Lie algebra is identified
+with the quadratic elements of {name}`CliffordAlgebra` $`Q` so that a matrix $`A` acts on generators
+by $`x \mapsto e^{-1}(A \mathbin{*_v} e(x))` and the standard bivector matrix of $`u \land v`
+becomes the Clifford bivector of $`e^{-1} u` and $`e^{-1} v`.
 
 ## Main definitions
 
-* `CliffordAlgebra.matrixSoEquivQuadratic`: the matrix orthogonal Lie algebra realized by quadratic
-  Clifford elements along a specified isometry with the standard form.
+* {forward}`CliffordAlgebra.matrixSoEquivQuadratic`: the matrix orthogonal Lie algebra realized by
+  quadratic Clifford elements along a specified isometry with the standard form.
 
 ## Main results
 
-* `CliffordAlgebra.bivectorEquivSo_eq_trans_soEquivQuadratic_symm`: for the standard form,
-  `bivectorEquivSo` factors through the abstract quadratic realization.
-* `CliffordAlgebra.matrixSoEquivQuadratic_lie_ι`: the generator action of the matrix realization.
-* `CliffordAlgebra.matrixSoEquivQuadratic_bivectorEquivSo` and
-  `CliffordAlgebra.matrixSoEquivQuadratic_bivectorEquivSo_ιMulti`: the matrix realization is the
-  transport of the standard bivector equivalence along the isometry.
+* {forward}`CliffordAlgebra.bivectorEquivSo_eq_trans_soEquivQuadratic_symm`: for the standard form,
+  {forward_lean (ns := CliffordAlgebra)}`bivectorEquivSo` factors through the abstract quadratic
+  realization.
+* {forward}`CliffordAlgebra.matrixSoEquivQuadratic_lie_ι`: the generator action of the matrix
+  realization.
+* {forward}`CliffordAlgebra.matrixSoEquivQuadratic_bivectorEquivSo` and
+  {forward}`CliffordAlgebra.matrixSoEquivQuadratic_bivectorEquivSo_ιMulti`: the matrix realization
+  is the transport of the standard bivector equivalence along the isometry.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 6.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 6.
 -/
 
 public section
@@ -82,10 +89,11 @@ private theorem soEquivQuadratic_standardSkewAdjointLieEquiv_symm_bivectorEquivS
     lieEquivMatrix'_symm_apply, Matrix.mulVecLin_apply, bivectorLieEquiv_apply]
   exact ι_bivectorEquivSo_mulVec n K z x
 
-/-- **The standard bivector equivalence is the quadratic realization in coordinates.** For the
-sum-of-squares form `Q` on `Fin n → K`, `bivectorEquivSo` is the composite of the exterior-square
-model `bivectorLieEquiv Q` of the quadratic elements, the inverse of the abstract quadratic
-realization `soEquivQuadratic`, and the matrix of a skew-adjoint endomorphism. -/
+/-- *The standard bivector equivalence is the quadratic realization in coordinates.* For the
+sum-of-squares form $`Q` on {lean}`Fin n → K`, {name}`bivectorEquivSo` is the composite of the
+exterior-square model $`\operatorname{bivectorLieEquiv}(Q)` of the quadratic elements, the inverse
+of the abstract quadratic realization {name}`soEquivQuadratic`, and the matrix of a skew-adjoint
+endomorphism. -/
 theorem bivectorEquivSo_eq_trans_soEquivQuadratic_symm
     (hQ : (QuadraticMap.weightedSumSquares K (1 : Fin n → K)).Nondegenerate) :
     let Q := QuadraticMap.weightedSumSquares K (1 : Fin n → K)
@@ -108,11 +116,12 @@ section Transport
 variable {κ : Type*} [Fintype κ] [DecidableEq κ] {K : Type u} [Field K] [Invertible (2 : K)]
   {V : Type v} [AddCommGroup V] [Module K V]
 
-/-- **The matrix orthogonal Lie algebra realized by quadratic Clifford elements.** A specified
-isometry `e` from a nondegenerate quadratic form `Q` to the sum-of-squares form on `κ → K`
-identifies `LieAlgebra.Orthogonal.so κ K` with the quadratic elements of `CliffordAlgebra Q`:
-a skew matrix is read as a skew-adjoint endomorphism of `κ → K`, conjugated back to `V` along
-`e`, and realized by `soEquivQuadratic`. The space `V` is finite-dimensional through `e`. -/
+/-- *The matrix orthogonal Lie algebra realized by quadratic Clifford elements.* A specified
+isometry {lean}`e` from a nondegenerate quadratic form {lean}`Q` to the sum-of-squares form on
+$`\kappa \to K` identifies {lean}`LieAlgebra.Orthogonal.so κ K` with the quadratic elements of
+{lean}`CliffordAlgebra Q`: a skew matrix is read as a skew-adjoint endomorphism of $`\kappa \to K`,
+conjugated back to {lean}`V` along {lean}`e`, and realized by {name}`soEquivQuadratic`. The space
+{lean}`V` is finite-dimensional through {lean}`e`. -/
 noncomputable def matrixSoEquivQuadratic (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     (e : Q.IsometryEquiv (QuadraticMap.weightedSumSquares K (1 : κ → K))) :
     LieAlgebra.Orthogonal.so κ K ≃ₗ⁅K⁆ quadraticLieSubalgebra Q :=
@@ -120,8 +129,8 @@ noncomputable def matrixSoEquivQuadratic (Q : QuadraticForm K V) (hQ : Q.Nondege
   ((QuadraticForm.standardSkewAdjointLieEquiv K κ).symm.trans
     e.symm.skewAdjointLieSubalgebraCongr).trans (soEquivQuadratic Q hQ)
 
-/-- The matrix realization of `A` acts on Clifford generators by the endomorphism
-`x ↦ e⁻¹ (A *ᵥ e x)`. -/
+/-- The matrix realization of {lean}`A` acts on Clifford generators by the endomorphism
+$`x \mapsto e^{-1}(A \mathbin{*_v} e(x))`. -/
 @[simp]
 theorem matrixSoEquivQuadratic_lie_ι (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     (e : Q.IsometryEquiv (QuadraticMap.weightedSumSquares K (1 : κ → K)))
@@ -134,9 +143,9 @@ theorem matrixSoEquivQuadratic_lie_ι (Q : QuadraticForm K V) (hQ : Q.Nondegener
     QuadraticForm.coe_standardSkewAdjointLieEquiv_symm_apply, lieEquivMatrix'_symm_apply,
     Matrix.mulVecLin_apply, QuadraticMap.IsometryEquiv.symm_symm]
 
-/-- **The matrix realization transports the standard bivector equivalence.** On the matrix of an
-exterior bivector of the standard form, the realization along `e` is the transport along `e⁻¹` of
-the corresponding quadratic element of the standard Clifford algebra. -/
+/-- *The matrix realization transports the standard bivector equivalence.* On the matrix of an
+exterior bivector of the standard form, the realization along {lean}`e` is the transport along
+$`e^{-1}` of the corresponding quadratic element of the standard Clifford algebra. -/
 theorem matrixSoEquivQuadratic_bivectorEquivSo {n : ℕ} (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (e : Q.IsometryEquiv (QuadraticMap.weightedSumSquares K (1 : Fin n → K)))
     (z : ⋀[K]^2 (Fin n → K)) :
@@ -151,8 +160,8 @@ theorem matrixSoEquivQuadratic_bivectorEquivSo {n : ℕ} (Q : QuadraticForm K V)
     soEquivQuadratic_skewAdjointLieSubalgebraCongr hQ₀ hQ,
     soEquivQuadratic_standardSkewAdjointLieEquiv_symm_bivectorEquivSo n K hQ₀ z]
 
-/-- The matrix realization along `e` of the standard bivector matrix `2 * (u vᵀ - v uᵀ)` is the
-Clifford bivector of `e⁻¹ u` and `e⁻¹ v`. -/
+/-- The matrix realization along {lean}`e` of the standard bivector matrix
+$`2 \cdot (u(v^T) - v(u^T))` is the Clifford bivector of $`e^{-1} u` and $`e^{-1} v`. -/
 @[simp]
 theorem matrixSoEquivQuadratic_bivectorEquivSo_ιMulti {n : ℕ} (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (e : Q.IsometryEquiv (QuadraticMap.weightedSumSquares K (1 : Fin n → K)))

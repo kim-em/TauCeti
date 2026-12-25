@@ -8,60 +8,69 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.BottPeriodicity
 import TauCeti.LinearAlgebra.CliffordAlgebra.QuaternionPlane
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative-plane recurrence for real Clifford algebras
 
 Adjoining a hyperbolic plane to a real quadratic module tensors its Clifford algebra with
-`M₂(ℝ)` and leaves the form alone (`CliffordAlgebra.hyperbolicEquivTensor`). This file proves the
-companion step for the **negative definite** plane: adjoining two generators which both square to
-`-1` tensors the Clifford algebra with `Cliff(0,2) ≅ ℍ` **and negates the form**,
+$`M_2(\mathbb{R})` and leaves the form alone ({name}`CliffordAlgebra.hyperbolicEquivTensor`). This
+file proves the companion step for the *negative definite* plane: adjoining two generators which
+both square to $`-1` tensors the Clifford algebra with $`\operatorname{Cliff}(0,2) \cong \mathbb{H}`
+*and negates the form*,
 
-`Cliff(Q ⊥ ⟨-1, -1⟩) ≅ Cliff(-Q) ⊗ᵣ ℍ`.
+$`\operatorname{Cliff}(Q \bot \langle -1, -1\rangle) \cong \operatorname{Cliff}(-Q) \otimes_{\mathbb{R}} \mathbb{H}`.
 
-The mechanism is the plane's volume element `ω = e₀e₁`. It squares to `-1` — rather than to `+1`,
-as the hyperbolic volume element does — and it commutes with the old generators while
-anticommuting with the two new ones, so `m ↦ ι m · ω` turns the old generators into generators
-for the *negated* form. On the standard signature forms this reads
+The mechanism is the plane's volume element $`\omega = e_0e_1`. It squares to $`-1` — rather than to
+$`+1`, as the hyperbolic volume element does — and it commutes with the old generators while
+anticommuting with the two new ones, so $`m \mapsto \iota m \cdot \omega` turns the old generators
+into generators for the _negated_ form. On the standard signature forms this reads
 
-`Cliff(p, q + 2) ≅ Cliff(q, p) ⊗ᵣ ℍ`,
+$`\operatorname{Cliff}(p, q + 2) \cong \operatorname{Cliff}(q, p) \otimes_{\mathbb{R}} \mathbb{H}`,
 
-the negative-plane companion of `TauCeti.realCliffordSignatureSwitchRecurrenceEquiv`
-(`Cliff(p + 2, q) ≅ Cliff(q, p) ⊗ᵣ M₂(ℝ)`). The two recurrences are what the eightfold
-periodicity table of the real Clifford algebras is assembled from; composing them across four
-negative generators already gives the signature-preserving four-step recurrence
+the negative-plane companion of {name}`TauCeti.realCliffordSignatureSwitchRecurrenceEquiv`
+($`\operatorname{Cliff}(p + 2, q) \cong \operatorname{Cliff}(q, p) \otimes_{\mathbb{R}} M_2(\mathbb{R})`).
+The two recurrences are what the eightfold periodicity table of the real Clifford algebras is
+assembled from; composing them across four negative generators already gives the
+signature-preserving four-step recurrence
 
-`Cliff(p, q + 4) ≅ Cliff(p, q) ⊗ᵣ M₂(ℝ) ⊗ᵣ ℍ`
+$`\operatorname{Cliff}(p, q + 4) \cong \operatorname{Cliff}(p, q) \otimes_{\mathbb{R}} M_2(\mathbb{R}) \otimes_{\mathbb{R}} \mathbb{H}`
 
 proved at the end of the file.
 
 ## Implementation notes
 
-The generic recurrence is the case `a = b = -1` of the quaternion-plane splitting
-`CliffordAlgebra.quaternionPlaneEquivTensor`, `C(⟨a, b⟩ ⊥ Q) ≅ ℍ[R, a, b] ⊗ C(-a⁻¹b⁻¹ · Q)`, whose
-rescaled form `-a⁻¹b⁻¹ · Q` is then `-Q`. `CliffordAlgebra.negativePlaneEquivQuaternion` moves the
-plane to the front along `TauCeti.realCliffordZeroTwoIsometry`, applies that splitting, and swaps
-the two tensor factors back; `CliffordAlgebra.negativePlaneEquivTensor` then reads the quaternion
-factor as `Cliff(0,2)` through `TauCeti.realCliffordZeroTwoEquivQuaternion`. The general splitting
-is stated for units, and its coefficients `((-1 : ℝˣ) : ℝ)` are definitionally the `-1` of `ℍ[ℝ]`.
+The generic recurrence is the case $`a = b = -1` of the quaternion-plane splitting
+{name}`CliffordAlgebra.quaternionPlaneEquivTensor`,
+$`C(\langle a, b\rangle \bot Q) \cong \mathbb{H}[R, a, b] \otimes C(-a^{-1}b^{-1} \cdot Q)`, whose
+rescaled form $`-a^{-1}b^{-1} \cdot Q` is then $`-Q`.
+{forward}`CliffordAlgebra.negativePlaneEquivQuaternion` moves the plane to the front along
+{name}`TauCeti.realCliffordZeroTwoIsometry`, applies that splitting, and swaps the two tensor
+factors back; {forward}`CliffordAlgebra.negativePlaneEquivTensor` then reads the quaternion factor
+as $`\operatorname{Cliff}(0,2)` through {name}`TauCeti.realCliffordZeroTwoEquivQuaternion`. The
+general splitting is stated for units, and its coefficients $`((-1 : \mathbb{R}^x) : \mathbb{R})`
+are definitionally the $`-1` of $`\mathbb{H}[\mathbb{R}]`.
 
 ## Main definitions
 
-* `TauCeti.realCliffordZeroTwoVolume`: the volume element `e₀e₁` of `Cliff(0,2)`, with its square
-  and its anticommutation with the generators;
-* `TauCeti.realCliffordNegativePlaneSplitIsometry`: the coordinate isometry separating the last
-  two negative coordinates of a standard signature form;
-* `CliffordAlgebra.negativePlaneEquivQuaternion`: `Cliff(Q ⊥ ⟨-1, -1⟩) ≅ Cliff(-Q) ⊗ᵣ ℍ` for an
-  arbitrary real quadratic module, and `CliffordAlgebra.negativePlaneEquivTensor` for its form
-  with `Cliff(0,2)` in place of `ℍ`;
-* `TauCeti.realCliffordQuaternionRecurrenceEquiv`: the standard-signature recurrence
-  `Cliff(p, q + 2) ≅ Cliff(q, p) ⊗ᵣ ℍ`;
-* `TauCeti.realCliffordFourNegativeRecurrenceEquiv`:
-  `Cliff(p, q + 4) ≅ Cliff(p, q) ⊗ᵣ M₂(ℝ) ⊗ᵣ ℍ`.
+* {forward}`TauCeti.realCliffordZeroTwoVolume`: the volume element $`e_0e_1` of
+  $`\operatorname{Cliff}(0,2)`, with its square and its anticommutation with the generators;
+* {forward}`TauCeti.realCliffordNegativePlaneSplitIsometry`: the coordinate isometry separating the
+  last two negative coordinates of a standard signature form;
+* {forward}`CliffordAlgebra.negativePlaneEquivQuaternion`:
+  $`\operatorname{Cliff}(Q \bot \langle -1, -1\rangle) \cong \operatorname{Cliff}(-Q) \otimes_{\mathbb{R}} \mathbb{H}`
+  for an arbitrary real quadratic module, and {forward}`CliffordAlgebra.negativePlaneEquivTensor`
+  for its form with $`\operatorname{Cliff}(0,2)` in place of $`\mathbb{H}`;
+* {forward}`TauCeti.realCliffordQuaternionRecurrenceEquiv`: the standard-signature recurrence
+  $`\operatorname{Cliff}(p, q + 2) \cong \operatorname{Cliff}(q, p) \otimes_{\mathbb{R}} \mathbb{H}`;
+* {forward}`TauCeti.realCliffordFourNegativeRecurrenceEquiv`:
+  $`\operatorname{Cliff}(p, q + 4) \cong \operatorname{Cliff}(p, q) \otimes_{\mathbb{R}} M_2(\mathbb{R}) \otimes_{\mathbb{R}} \mathbb{H}`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Proposition 4.2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Proposition 4.2.
 -/
 
 public section
@@ -74,21 +83,22 @@ namespace TauCeti
 
 /-! ### The volume element of the negative definite plane -/
 
-/-- The **volume element** of the negative definite plane: the product of the two coordinate
-generators of `Cliff(0,2)`. It squares to `-1` and anticommutes with every generator, which is
-what drives the negative-plane recurrence below. -/
+/-- The *volume element* of the negative definite plane: the product of the two coordinate
+generators of $`\operatorname{Cliff}(0,2)`. It squares to $`-1` and anticommutes with every
+generator, which is what drives the negative-plane recurrence below. -/
 noncomputable def realCliffordZeroTwoVolume : CliffordAlgebra (realCliffordForm 0 2) :=
   ι _ (Pi.single 0 1) * ι _ (Pi.single 1 1)
 
-/-- The defining equation of the volume element: it is the product of the two coordinate
-generators of `Cliff(0,2)`. This is deliberately not a `simp` lemma — the volume element is the
-normal form, and the lemmas below which mention it do so in that form. -/
+/-- The defining equation of the volume element: it is the product of the two coordinate generators
+of $`\operatorname{Cliff}(0,2)`. This is deliberately not a {tactic}`simp` lemma — the volume
+element is the normal form, and the lemmas below which mention it do so in that form. -/
 theorem realCliffordZeroTwoVolume_def :
     realCliffordZeroTwoVolume =
       ι (realCliffordForm 0 2) (Pi.single 0 1) *
         ι (realCliffordForm 0 2) (Pi.single 1 1) := (rfl)
 
-/-- Under `Cliff(0,2) ≅ ℍ` the volume element is the quaternion unit `k = ij`. -/
+/-- Under $`\operatorname{Cliff}(0,2) \cong \mathbb{H}` the volume element is the quaternion unit
+$`k = ij`. -/
 @[simp]
 theorem realCliffordZeroTwoEquivQuaternion_volume :
     realCliffordZeroTwoEquivQuaternion realCliffordZeroTwoVolume = ⟨0, 0, 0, 1⟩ := by
@@ -97,7 +107,7 @@ theorem realCliffordZeroTwoEquivQuaternion_volume :
     realCliffordZeroTwoEquivQuaternion_ι]
   exact h
 
-/-- The volume element of the negative definite plane squares to `-1`. -/
+/-- The volume element of the negative definite plane squares to $`-1`. -/
 @[simp]
 theorem realCliffordZeroTwoVolume_sq :
     realCliffordZeroTwoVolume * realCliffordZeroTwoVolume = -1 := by
@@ -127,7 +137,7 @@ def realCliffordNegativePlaneSplitIsometry (p q : ℕ) :
       ((realCliffordForm p q).prod (realCliffordForm 0 2)) :=
   realCliffordSplitIsometry p 0 q 2
 
-/-- The positive coordinates retained by `realCliffordNegativePlaneSplitIsometry`. -/
+/-- The positive coordinates retained by {name}`realCliffordNegativePlaneSplitIsometry`. -/
 @[simp]
 theorem realCliffordNegativePlaneSplitIsometry_fst_pos (p q : ℕ)
     (v : Fin (p + (q + 1 + 1)) → ℝ) (i : Fin p) :
@@ -138,7 +148,7 @@ theorem realCliffordNegativePlaneSplitIsometry_fst_pos (p q : ℕ)
   rw [realCliffordSplitIsometry_fst_pos]
   congr 1
 
-/-- The negative coordinates retained by `realCliffordNegativePlaneSplitIsometry`. -/
+/-- The negative coordinates retained by {name}`realCliffordNegativePlaneSplitIsometry`. -/
 @[simp]
 theorem realCliffordNegativePlaneSplitIsometry_fst_neg (p q : ℕ)
     (v : Fin (p + (q + 1 + 1)) → ℝ) (i : Fin q) :
@@ -150,7 +160,7 @@ theorem realCliffordNegativePlaneSplitIsometry_fst_neg (p q : ℕ)
   congr 1
 
 /-- The first of the two negative coordinates extracted by
-`realCliffordNegativePlaneSplitIsometry`. -/
+{name}`realCliffordNegativePlaneSplitIsometry`. -/
 @[simp]
 theorem realCliffordNegativePlaneSplitIsometry_snd_zero (p q : ℕ)
     (v : Fin (p + (q + 1 + 1)) → ℝ) :
@@ -160,7 +170,7 @@ theorem realCliffordNegativePlaneSplitIsometry_snd_zero (p q : ℕ)
     congr
 
 /-- The second of the two negative coordinates extracted by
-`realCliffordNegativePlaneSplitIsometry`. -/
+{name}`realCliffordNegativePlaneSplitIsometry`. -/
 @[simp]
 theorem realCliffordNegativePlaneSplitIsometry_snd_one (p q : ℕ)
     (v : Fin (p + (q + 1 + 1)) → ℝ) :
@@ -180,20 +190,20 @@ open TauCeti
 variable {M : Type*} [AddCommGroup M] [Module ℝ M]
 variable (Q : QuadraticForm ℝ M)
 
-/-! ### The negative plane as the quaternion plane `⟨-1, -1⟩` -/
+/-! ### The negative plane as the quaternion plane $`\langle-1, -1\rangle` -/
 
-/-- The coordinate isometry which moves the negative definite plane in front of `Q`, read in the
-coordinates of Mathlib's quaternion form `CliffordAlgebraQuaternion.Q (-1) (-1)`. The
-coefficients are spelled as the units `quaternionPlaneEquivTensor` is stated with. -/
+/-- The coordinate isometry which moves the negative definite plane in front of {lean}`Q`, read in
+the coordinates of Mathlib's quaternion form {lean}`CliffordAlgebraQuaternion.Q (-1) (-1)`. The
+coefficients are spelled as the units {name}`quaternionPlaneEquivTensor` is stated with. -/
 private def negativePlaneSwapIsometry :
     (Q.prod (realCliffordForm 0 2)).IsometryEquiv
       ((CliffordAlgebraQuaternion.Q (↑(-1 : ℝˣ) : ℝ) ↑(-1 : ℝˣ)).prod Q) :=
   (IsometryEquiv.prodComm Q _).trans (realCliffordZeroTwoIsometry.prod (IsometryEquiv.refl Q))
 
-/-- **The negative-plane recurrence, quaternionic form**: adjoining a negative definite plane
-tensors the Clifford algebra with the quaternions and negates the form. This is the splitting
-`CliffordAlgebra.quaternionPlaneEquivTensor` of the quaternion plane `⟨-1, -1⟩`, with the plane
-moved to the right on both sides. -/
+/-- *The negative-plane recurrence, quaternionic form*: adjoining a negative definite plane tensors
+the Clifford algebra with the quaternions and negates the form. This is the splitting
+{name}`CliffordAlgebra.quaternionPlaneEquivTensor` of the quaternion plane $`\langle-1, -1\rangle`,
+with the plane moved to the right on both sides. -/
 noncomputable def negativePlaneEquivQuaternion :
     CliffordAlgebra (Q.prod (realCliffordForm 0 2)) ≃ₐ[ℝ]
       (CliffordAlgebra (-Q) ⊗[ℝ] ℍ[ℝ]) :=
@@ -205,8 +215,9 @@ noncomputable def negativePlaneEquivQuaternion :
         Algebra.TensorProduct.congr (equivOfIsometry (IsometryEquiv.ofEq (by ext; simp)))
           AlgEquiv.refl
 
-/-- `negativePlaneEquivQuaternion` sends an old generator to `ι m ⊗ ω` and a new one to the
-imaginary quaternion `v 0 · i + v 1 · j`, both read through `Cliff(0,2) ≅ ℍ`. -/
+/-- {name}`negativePlaneEquivQuaternion` sends an old generator to $`\iota m \otimes \omega` and a
+new one to the imaginary quaternion $`v 0 \cdot i + v 1 \cdot j`, both read through
+$`\operatorname{Cliff}(0,2) \cong \mathbb{H}`. -/
 @[simp]
 theorem negativePlaneEquivQuaternion_ι (x : M × (Fin (0 + 2) → ℝ)) :
     negativePlaneEquivQuaternion Q (ι _ x) =
@@ -220,8 +231,8 @@ theorem negativePlaneEquivQuaternion_ι (x : M × (Fin (0 + 2) → ℝ)) :
     map_apply_ι, quaternionPlaneEquivTensor_ι]
   simp [negativePlaneSwapIsometry, add_comm]
 
-/-- The inverse of `negativePlaneEquivQuaternion` on the tensor representing an old generator:
-the quaternion factor is the unit `k`, the image of the plane's volume element. -/
+/-- The inverse of {name}`negativePlaneEquivQuaternion` on the tensor representing an old generator:
+the quaternion factor is the unit $`k`, the image of the plane's volume element. -/
 @[simp]
 theorem negativePlaneEquivQuaternion_symm_apply_ι_base (m : M) :
     (negativePlaneEquivQuaternion Q).symm
@@ -230,8 +241,8 @@ theorem negativePlaneEquivQuaternion_symm_apply_ι_base (m : M) :
   rw [AlgEquiv.symm_apply_eq, negativePlaneEquivQuaternion_ι]
   simp
 
-/-- The inverse of `negativePlaneEquivQuaternion` on the tensor representing a new generator:
-the quaternion factor is the imaginary quaternion `v 0 * i + v 1 * j`. -/
+/-- The inverse of {name}`negativePlaneEquivQuaternion` on the tensor representing a new generator:
+the quaternion factor is the imaginary quaternion $`v(0) \cdot i + v(1) \cdot j`. -/
 @[simp]
 theorem negativePlaneEquivQuaternion_symm_apply_ι_plane (v : Fin (0 + 2) → ℝ) :
     (negativePlaneEquivQuaternion Q).symm
@@ -240,8 +251,9 @@ theorem negativePlaneEquivQuaternion_symm_apply_ι_plane (v : Fin (0 + 2) → �
   rw [AlgEquiv.symm_apply_eq, negativePlaneEquivQuaternion_ι]
   simp
 
-/-- **The negative-plane recurrence.** Adjoining two generators which square to `-1` to a real
-quadratic module tensors its Clifford algebra with `Cliff(0,2)` and negates the form. -/
+/-- *The negative-plane recurrence.* Adjoining two generators which square to $`-1` to a real
+quadratic module tensors its Clifford algebra with $`\operatorname{Cliff}(0,2)` and negates the
+form. -/
 noncomputable def negativePlaneEquivTensor :
     CliffordAlgebra (Q.prod (realCliffordForm 0 2)) ≃ₐ[ℝ]
       (CliffordAlgebra (-Q) ⊗[ℝ]
@@ -249,7 +261,8 @@ noncomputable def negativePlaneEquivTensor :
   (negativePlaneEquivQuaternion Q).trans
     (Algebra.TensorProduct.congr AlgEquiv.refl realCliffordZeroTwoEquivQuaternion.symm)
 
-/-- `negativePlaneEquivTensor` sends an old generator to `ι m ⊗ ω` and a new one to `1 ⊗ ι v`. -/
+/-- {name}`negativePlaneEquivTensor` sends an old generator to $`\iota m \otimes \omega` and a new
+one to $`1 \otimes \iota v`. -/
 @[simp]
 theorem negativePlaneEquivTensor_ι (x : M × (Fin (0 + 2) → ℝ)) :
     negativePlaneEquivTensor Q (ι _ x) =
@@ -261,7 +274,7 @@ theorem negativePlaneEquivTensor_ι (x : M × (Fin (0 + 2) → ℝ)) :
     AlgEquiv.refl_toAlgHom, AlgHom.coe_id, id_eq, AlgEquiv.coe_toAlgHom,
     AlgEquiv.symm_apply_apply]
 
-/-- The inverse of `negativePlaneEquivTensor` on the tensor representing an old generator. -/
+/-- The inverse of {name}`negativePlaneEquivTensor` on the tensor representing an old generator. -/
 @[simp]
 theorem negativePlaneEquivTensor_symm_apply_ι_base (m : M) :
     (negativePlaneEquivTensor Q).symm
@@ -270,7 +283,7 @@ theorem negativePlaneEquivTensor_symm_apply_ι_base (m : M) :
   rw [AlgEquiv.symm_apply_eq, negativePlaneEquivTensor_ι]
   simp
 
-/-- The inverse of `negativePlaneEquivTensor` on the tensor representing a new generator. -/
+/-- The inverse of {name}`negativePlaneEquivTensor` on the tensor representing a new generator. -/
 @[simp]
 theorem negativePlaneEquivTensor_symm_apply_ι_plane (v : Fin (0 + 2) → ℝ) :
     (negativePlaneEquivTensor Q).symm
@@ -288,10 +301,11 @@ namespace TauCeti
 
 /-! ### Negative-plane recurrences on standard signatures -/
 
-/-- **The negative-plane signature recurrence** `Cliff(p, q + 2) ≅ Cliff(q, p) ⊗ ℍ`: two extra
-negative generators switch the signature and tensor with the quaternions. This is the companion
-of `TauCeti.realCliffordSignatureSwitchRecurrenceEquiv`, which does the same with two extra
-positive generators and a factor of `M₂(ℝ)`. -/
+/-- *The negative-plane signature recurrence*
+$`\operatorname{Cliff}(p, q + 2) \cong \operatorname{Cliff}(q, p) \otimes \mathbb{H}`: two extra
+negative generators switch the signature and tensor with the quaternions. This is the companion of
+{name}`TauCeti.realCliffordSignatureSwitchRecurrenceEquiv`, which does the same with two extra
+positive generators and a factor of $`M_2(\mathbb{R})`. -/
 noncomputable def realCliffordQuaternionRecurrenceEquiv (p q : ℕ) :
     CliffordAlgebra (realCliffordForm p (q + 1 + 1)) ≃ₐ[ℝ]
       CliffordAlgebra (realCliffordForm q p) ⊗[ℝ] ℍ[ℝ] :=
@@ -324,9 +338,10 @@ theorem realCliffordQuaternionRecurrenceEquiv_ι (p q : ℕ)
     AlgEquiv.refl_toAlgHom, AlgHom.coe_id, id_eq, AlgEquiv.coe_toAlgHom, map_one,
     IsometryEquiv.toIsometry_apply]
 
-/-- **The four-negative-generator recurrence** `Cliff(p, q + 4) ≅ Cliff(p, q) ⊗ M₂(ℝ) ⊗ ℍ`,
-obtained by composing the negative-plane recurrence with the positive-plane one: four extra
-negative generators restore the original signature. -/
+/-- *The four-negative-generator recurrence*
+$`\operatorname{Cliff}(p, q + 4) \cong \operatorname{Cliff}(p, q) \otimes M_2(\mathbb{R}) \otimes \mathbb{H}`,
+obtained by composing the negative-plane recurrence with the positive-plane one: four extra negative
+generators restore the original signature. -/
 noncomputable def realCliffordFourNegativeRecurrenceEquiv (p q : ℕ) :
     CliffordAlgebra (realCliffordForm p (q + 1 + 1 + 1 + 1)) ≃ₐ[ℝ]
       (CliffordAlgebra (realCliffordForm p q) ⊗[ℝ] Matrix (Fin 2) (Fin 2) ℝ) ⊗[ℝ] ℍ[ℝ] :=

@@ -7,33 +7,37 @@ module
 
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import TauCeti.LinearAlgebra.BilinearForm.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-adjoint endomorphisms of a symmetric bilinear form
 
-Let `B` be a symmetric bilinear form on a module `M`. An endomorphism `A` of `M` is self-adjoint
-for `B` exactly when the bilinear form `(x, y) ↦ B(A x, y)` is symmetric. When `B` is a
+Let $`B` be a symmetric bilinear form on a module $`M`. An endomorphism $`A` of $`M` is self-adjoint
+for $`B` exactly when the bilinear form $`(x, y) \mapsto B(A x, y)` is symmetric. When $`B` is a
 nondegenerate form on a finite-dimensional vector space, every bilinear form arises in this way
 from a unique endomorphism, so the self-adjoint endomorphisms correspond to the symmetric
-bilinear forms: on a space of dimension `n` they make up a space of dimension `n (n + 1) / 2`.
+bilinear forms: on a space of dimension $`n` they make up a space of dimension $`n(n + 1) / 2`.
 
-The file also records the self-adjoint endomorphisms built from vectors. For any bilinear form
-`B`, the endomorphism `x ↦ B(x, u) w` has the adjoint `x ↦ B(w, x) u`. So for symmetric `B` the
-endomorphism `x ↦ B(u, x) w + B(w, x) u` is self-adjoint. An equivalence `e` preserving `B`
-conjugates `x ↦ B(u, x) w` to `x ↦ B(e u, x) e w`.
+The file also records the self-adjoint endomorphisms built from vectors. For any bilinear form $`B`,
+the endomorphism $`x \mapsto B(x, u) w` has the adjoint $`x \mapsto B(w, x) u`. So for symmetric
+$`B` the endomorphism $`x \mapsto B(u, x) w + B(w, x) u` is self-adjoint. An equivalence $`e`
+preserving $`B` conjugates $`x \mapsto B(u, x) w` to $`x \mapsto B(e u, x) e w`.
 
 ## Main declarations
 
-* `LinearMap.BilinForm.IsSymm.isSymm_compLeft_iff`: `A` is self-adjoint exactly when
-  `(x, y) ↦ B(A x, y)` is symmetric.
-* `LinearMap.BilinForm.finrank_selfAdjointSubmodule`: for a nondegenerate symmetric form on a
-  space of dimension `n`, the self-adjoint endomorphisms make up a space of dimension
-  `n (n + 1) / 2`.
-* `LinearMap.BilinForm.isAdjointPair_smulRight_flip`: the adjoint of `x ↦ B(x, u) w`.
-* `LinearMap.BilinForm.IsSymm.isSelfAdjoint_smulRight_add_smulRight`: for symmetric `B`, the
-  endomorphism `x ↦ B(u, x) w + B(w, x) u` is self-adjoint.
-* `LinearMap.IsOrthogonal.conj_smulRight`: the conjugate of `x ↦ B(u, x) w` by an equivalence
-  preserving the form.
+* {forward}`LinearMap.BilinForm.IsSymm.isSymm_compLeft_iff`: $`A` is self-adjoint exactly when
+  $`(x, y) \mapsto B(A x, y)` is symmetric.
+* {forward}`LinearMap.BilinForm.finrank_selfAdjointSubmodule`: for a nondegenerate symmetric form on
+  a space of dimension $`n`, the self-adjoint endomorphisms make up a space of dimension
+  $`n(n + 1) / 2`.
+* {forward}`LinearMap.BilinForm.isAdjointPair_smulRight_flip`: the adjoint of
+  $`x \mapsto B(x, u) w`.
+* {forward}`LinearMap.BilinForm.IsSymm.isSelfAdjoint_smulRight_add_smulRight`: for symmetric $`B`,
+  the endomorphism $`x \mapsto B(u, x) w + B(w, x) u` is self-adjoint.
+* {forward}`LinearMap.IsOrthogonal.conj_smulRight`: the conjugate of $`x \mapsto B(u, x) w` by an
+  equivalence preserving the form.
 -/
 
 public section
@@ -49,8 +53,8 @@ section CommSemiring
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   {B : LinearMap.BilinForm R M} {A : Module.End R M}
 
-/-- For a symmetric bilinear form `B`, an endomorphism `A` is self-adjoint exactly when the
-bilinear form `(x, y) ↦ B(A x, y)` is symmetric. -/
+/-- For a symmetric bilinear form {lean}`B`, an endomorphism {lean}`A` is self-adjoint exactly when
+the bilinear form $`(x, y) \mapsto B(A x, y)` is symmetric. -/
 theorem IsSymm.isSymm_compLeft_iff (hB : B.IsSymm) :
     (B.compLeft A).IsSymm ↔ B.IsSelfAdjoint A := by
   refine ⟨fun h x y ↦ ?_, fun h ↦ ⟨fun x y ↦ ?_⟩⟩
@@ -58,22 +62,22 @@ theorem IsSymm.isSymm_compLeft_iff (hB : B.IsSymm) :
   · simpa only [compLeft_apply, hB.eq (A y) x] using h x y
 
 variable (B) in
-/-- For a bilinear form `B`, the endomorphism `x ↦ B(x, u) w` has the adjoint
-`x ↦ B(w, x) u`. -/
+/-- For a bilinear form {lean}`B`, the endomorphism $`x \mapsto B(x, u) w` has the adjoint
+$`x \mapsto B(w, x) u`. -/
 theorem isAdjointPair_smulRight_flip (u w : M) :
     IsAdjointPair B B ((B.flip u).smulRight w) ((B w).smulRight u) := fun x y ↦ by
   simp only [smulRight_apply, map_smul, LinearMap.smul_apply, smul_eq_mul, flip_apply]
   ring
 
-/-- For a symmetric bilinear form `B`, the endomorphism `x ↦ B(u, x) w` has the adjoint
-`x ↦ B(w, x) u`. -/
+/-- For a symmetric bilinear form {lean}`B`, the endomorphism $`x \mapsto B(u, x) w` has the adjoint
+$`x \mapsto B(w, x) u`. -/
 theorem IsSymm.isAdjointPair_smulRight (hB : B.IsSymm) (u w : M) :
     IsAdjointPair B B ((B u).smulRight w) ((B w).smulRight u) := by
   have h : B.flip u = B u := LinearMap.ext fun x ↦ hB.eq x u
   rw [← h]
   exact isAdjointPair_smulRight_flip B u w
 
-/-- For a symmetric bilinear form `B`, the endomorphism `x ↦ B(u, x) w + B(w, x) u` is
+/-- For a symmetric bilinear form {lean}`B`, the endomorphism $`x \mapsto B(u, x) w + B(w, x) u` is
 self-adjoint. -/
 theorem IsSymm.isSelfAdjoint_smulRight_add_smulRight (hB : B.IsSymm) (u w : M) :
     B.IsSelfAdjoint ((B u).smulRight w + (B w).smulRight u) := by
@@ -87,9 +91,9 @@ section Field
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   {B : LinearMap.BilinForm K V}
 
-/-- The endomorphisms self-adjoint for a nondegenerate symmetric bilinear form on a vector space
-of dimension `n` make up a space of dimension `n (n + 1) / 2`: the map `A ↦ B(A ·, ·)` carries
-them bijectively onto the symmetric bilinear forms. -/
+/-- The endomorphisms self-adjoint for a nondegenerate symmetric bilinear form on a vector space of
+dimension $`n` make up a space of dimension $`n(n + 1) / 2`: the map $`A \mapsto B(A \cdot, \cdot)`
+carries them bijectively onto the symmetric bilinear forms. -/
 theorem finrank_selfAdjointSubmodule (hB : B.IsSymm) (hB' : B.Nondegenerate) :
     finrank K B.selfAdjointSubmodule = finrank K V * (finrank K V + 1) / 2 := by
   -- The linear map `A ↦ B(A ·, ·)` from the endomorphisms to the bilinear forms is injective.
@@ -119,8 +123,8 @@ namespace IsOrthogonal
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   {B : LinearMap.BilinForm R M} {e : M ≃ₗ[R] M}
 
-/-- The conjugate of the endomorphism `x ↦ B(u, x) w` by an equivalence `e` preserving the
-bilinear form `B` is `x ↦ B(e u, x) e w`. -/
+/-- The conjugate of the endomorphism $`x \mapsto B(u, x) w` by an equivalence {lean}`e` preserving
+the bilinear form {lean}`B` is $`x \mapsto B(e u, x) e w`. -/
 theorem conj_smulRight (he : B.IsOrthogonal e) (u w : M) :
     e.conj ((B u).smulRight w) = (B (e u)).smulRight (e w) :=
   LinearMap.ext fun x ↦ by

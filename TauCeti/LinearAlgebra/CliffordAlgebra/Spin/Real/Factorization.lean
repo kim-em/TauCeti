@@ -11,32 +11,36 @@ import Mathlib.Analysis.Real.Sqrt
 import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Spin elements as products of unit vectors
 
-Over a field in which `2` is invertible, every element of a Spin group is a product of an even
-number of vectors of nonzero norm (`CliffordAlgebra.exists_even_length_list_of_spinGroup`). Over
-`ℝ` each of these vectors can be rescaled to norm `1` or `-1`. The positive scalar collected in
-front of the rescaled product is then forced to be `1`: the Clifford norm of the Spin element is
-`1`, while that of the rescaled product is the product `±1` of the rescaled norms. So every real
-Spin element is a product of an even number of vectors of norm `±1` whose norms multiply to `1`;
-in signature `(p, q)` these are products of unit vectors of the two kinds, with an even number of
-each.
+Over a field in which $`2` is invertible, every element of a Spin group is a product of an even
+number of vectors of nonzero norm ({name}`CliffordAlgebra.exists_even_length_list_of_spinGroup`).
+Over $`\mathbb{R}` each of these vectors can be rescaled to norm $`1` or $`-1`. The positive scalar
+collected in front of the rescaled product is then forced to be $`1`: the Clifford norm of the Spin
+element is $`1`, while that of the rescaled product is the product $`\pm1` of the rescaled norms. So
+every real Spin element is a product of an even number of vectors of norm $`\pm1` whose norms
+multiply to $`1`; in signature $`(p, q)` these are products of unit vectors of the two kinds, with
+an even number of each.
 
-Conversely every such product lies in the Spin group (`CliffordAlgebra.prod_map_ι_mem_spinGroup`).
-This description is the input for connectedness arguments, which move the factors of such a
-product independently inside the level sets `Q = 1` and `Q = -1`.
+Conversely every such product lies in the Spin group
+({name}`CliffordAlgebra.prod_map_ι_mem_spinGroup`). This description is the input for connectedness
+arguments, which move the factors of such a product independently inside the level sets $`Q = 1` and
+$`Q = -1`.
 
 ## Main results
 
-* `CliffordAlgebra.exists_normalized_list_of_spinGroup`: every element of the Spin group of a real
-  quadratic form is a product of an even number of vectors of norm `±1` whose norms multiply to
-  `1`.
+* {forward}`CliffordAlgebra.exists_normalized_list_of_spinGroup`: every element of the Spin group of
+  a real quadratic form is a product of an even number of vectors of norm $`\pm1` whose norms
+  multiply to $`1`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -45,9 +49,9 @@ namespace CliffordAlgebra
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {Q : QuadraticForm ℝ V}
 
-/-- **Real Spin elements are products of unit vectors.** Every element of the Spin group of a real
-quadratic form is the Clifford product of an even number of vectors of norm `1` or `-1` whose
-norms multiply to `1`. -/
+/-- *Real Spin elements are products of unit vectors.* Every element of the Spin group of a real
+quadratic form is the Clifford product of an even number of vectors of norm $`1` or $`-1` whose
+norms multiply to $`1`. -/
 theorem exists_normalized_list_of_spinGroup (x : spinGroup Q) :
     ∃ l : List V, (∀ v ∈ l, Q v = 1 ∨ Q v = -1) ∧ Even l.length ∧ (l.map Q).prod = 1 ∧
       (x : CliffordAlgebra Q) = (l.map (ι Q)).prod := by

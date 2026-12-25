@@ -12,6 +12,9 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 public import TauCeti.LinearAlgebra.QuadraticForm.SkewAdjoint
 import TauCeti.LinearAlgebra.CliffordAlgebra.Vectors
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic realization of a skew-adjoint Lie algebra
@@ -23,17 +26,18 @@ canonical bivector action rather than from a basis-dependent inverse.
 
 ## Main results
 
-* `CliffordAlgebra.soEquivQuadratic`: the quadratic realization Lie equivalence.
-* `CliffordAlgebra.soEquivQuadratic_lie_ι`: its defining generator-action equation.
-* `CliffordAlgebra.coe_soEquivQuadratic_symm_bivector_apply`: the inverse sends the bivector of `a`
-  and `b` to the infinitesimal rotation `x ↦ polar Q b x • a - polar Q a x • b`.
-* `CliffordAlgebra.soEquivQuadratic_skewAdjointLieSubalgebraCongr`: the realization is natural
-  for isometric equivalences.
-* `CliffordAlgebra.skewAdjointMatricesEquivQuadratic`: the same realization transported through a
-  basis whose Gram matrix is specified.
-* `CliffordAlgebra.quadraticLieSubalgebra_ext`: quadratic elements are
+* {forward}`CliffordAlgebra.soEquivQuadratic`: the quadratic realization Lie equivalence.
+* {forward}`CliffordAlgebra.soEquivQuadratic_lie_ι`: its defining generator-action equation.
+* {forward}`CliffordAlgebra.coe_soEquivQuadratic_symm_bivector_apply`: the inverse sends the
+  bivector of $`a` and $`b` to the infinitesimal rotation
+  $`x \mapsto \operatorname{polar}(Q, b, x) \cdot a - \operatorname{polar}(Q, a, x) \cdot b`.
+* {forward}`CliffordAlgebra.soEquivQuadratic_skewAdjointLieSubalgebraCongr`: the realization is
+  natural for isometric equivalences.
+* {forward}`CliffordAlgebra.skewAdjointMatricesEquivQuadratic`: the same realization transported
+  through a basis whose Gram matrix is specified.
+* {forward}`CliffordAlgebra.quadraticLieSubalgebra_ext`: quadratic elements are
   determined by their commutator action on Clifford generators.
-* `CliffordAlgebra.quadraticLieSubalgebra_eq_bivector_of_lie_ι`: the resulting recognition
+* {forward}`CliffordAlgebra.quadraticLieSubalgebra_eq_bivector_of_lie_ι`: the resulting recognition
   criterion, identifying a quadratic element with the Clifford bivector of two vectors from its
   commutator action on a basis.
 
@@ -188,9 +192,9 @@ theorem soEquivQuadratic_lie_ι (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
       CliffordAlgebra Q), ι Q x⁆ = _
   exact soToQuadraticLinearEquiv_lie_ι Q hQ f x
 
-/-- **The skew-adjoint endomorphism of a Clifford bivector.** The quadratic realization identifies
-the bivector of `a` and `b` with the infinitesimal rotation
-`x ↦ polar Q b x • a - polar Q a x • b`. -/
+/-- *The skew-adjoint endomorphism of a Clifford bivector.* The quadratic realization identifies
+the bivector of {lean}`a` and {lean}`b` with the infinitesimal rotation
+$`x \mapsto \operatorname{polar}(Q, b, x) \cdot a - \operatorname{polar}(Q, a, x) \cdot b`. -/
 @[simp]
 theorem coe_soEquivQuadratic_symm_bivector_apply (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     (a b x : V) :
@@ -238,15 +242,15 @@ theorem quadraticLieSubalgebra_ext (Q : QuadraticForm K V) (hQ : Q.Nondegenerate
   rw [e.apply_symm_apply] at ha hb
   exact ha.symm.trans ((h x).trans hb)
 
-/-- **Recognizing a quadratic Clifford element as the bivector of two vectors.** A quadratic
-element whose commutator action on the Clifford generators is an endomorphism `f` is the bivector
-of `x` and `y` as soon as `f` is the infinitesimal rotation
-`v ↦ polar Q y v • x - polar Q x v • y` on some basis.
+/-- *Recognizing a quadratic Clifford element as the bivector of two vectors.* A quadratic element
+whose commutator action on the Clifford generators is an endomorphism {lean}`f` is the bivector of
+{lean}`x` and {lean}`y` as soon as {lean}`f` is the infinitesimal rotation
+{lean}`fun v ↦ QuadraticMap.polar Q y v • x - QuadraticMap.polar Q x v • y` on some basis.
 
-This is the shared shell of every root-vector and Cartan-generator identification in a matrix
-model of an orthogonal Lie algebra: `f` is the matrix endomorphism supplied by
-`CliffordAlgebra.skewAdjointMatricesEquivQuadratic_lie_ι`, and only the matrix computation differs
-between the identifications. -/
+This is the shared shell of every root-vector and Cartan-generator identification in a matrix model
+of an orthogonal Lie algebra: {lean}`f` is the matrix endomorphism supplied by
+{name}`CliffordAlgebra.skewAdjointMatricesEquivQuadratic_lie_ι`, and only the matrix computation
+differs between the identifications. -/
 theorem quadraticLieSubalgebra_eq_bivector_of_lie_ι (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     (a : quadraticLieSubalgebra Q) (f : Module.End K V)
     (hf : ∀ v : V, ⁅(a : CliffordAlgebra Q), ι Q v⁆ = ι Q (f v))
@@ -268,10 +272,10 @@ theorem quadraticLieSubalgebra_eq_bivector_of_lie_ι (Q : QuadraticForm K V) (hQ
   rw [hlin]
   simp
 
-/-- **Naturality of the quadratic realization under isometries.** Conjugating a skew-adjoint
+/-- *Naturality of the quadratic realization under isometries.* Conjugating a skew-adjoint
 endomorphism by an isometric equivalence and then realizing it in the Clifford algebra of the
 target gives the transport of its realization in the Clifford algebra of the source. The target
-is finite-dimensional through `e`. -/
+is finite-dimensional through {lean}`e`. -/
 theorem soEquivQuadratic_skewAdjointLieSubalgebraCongr {V₂ : Type*} [AddCommGroup V₂]
     [Module K V₂] {Q₁ : QuadraticForm K V} {Q₂ : QuadraticForm K V₂}
     (hQ₁ : Q₁.Nondegenerate) (hQ₂ : Q₂.Nondegenerate) (e : Q₁.IsometryEquiv Q₂)

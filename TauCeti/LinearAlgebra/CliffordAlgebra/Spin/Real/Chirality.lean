@@ -13,59 +13,66 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Neg
 import Mathlib.RingTheory.SimpleRing.Basic
 import TauCeti.Algebra.Algebra.Prod
 import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The chirality labels of the two factors of compact `Spin(4)`
+# The chirality labels of the two factors of compact $`\operatorname{Spin}(4)`
 
 The compact Spin group in dimension four is built from the positive-definite coordinate form
-`realCliffordForm 4 0` and splits as a product of two unit-quaternion groups,
-`TauCeti.realSpinFourEquivQuaternionUnitaryProd : Spin(4) ≃ U(ℍ) × U(ℍ)`, or as
-`TauCeti.realSpinFourEquivSpecialUnitaryProd : Spin(4) ≃ SU(2) × SU(2)`. The spinor modules of an
-oriented four-dimensional real inner product space `V` instead use the negative-definite form
-`Q v = -‖v‖²` and split by the chirality element `Γ = -c(e₁) c(e₂) c(e₃) c(e₄)`
-(`CliffordAlgebra.chirality`) into the half-spinors `W⁺` and `W⁻`. This file determines which
-factor acts on which half.
+$`\operatorname{realCliffordForm}(4, 0)` and splits as a product of two unit-quaternion groups,
+{name}`TauCeti.realSpinFourEquivQuaternionUnitaryProd`, an equivalence
+$`\operatorname{Spin}(4) \simeq U(\mathbb{H}) \times U(\mathbb{H})`, or as
+{name}`TauCeti.realSpinFourEquivSpecialUnitaryProd`, an equivalence
+$`\operatorname{Spin}(4) \simeq \operatorname{SU}(2) \times \operatorname{SU}(2)`. The spinor
+modules of an oriented four-dimensional real inner product space $`V` instead use the
+negative-definite form $`Q(v) = -\|v\|^2` and split by the chirality element
+$`\Gamma = -c(e_1) c(e_2) c(e_3) c(e_4)` ({name}`CliffordAlgebra.chirality`) into the half-spinors
+$`W^+` and $`W^-`. This file determines which factor acts on which half.
 
 The half-spinors are compared with the coordinate model along a positively oriented orthonormal
-basis `b` of `V`, through the frame comparison `OrthonormalBasis.realSpinGroupEquiv` of the
-coordinate Spin group with `spinGroup Q` and its even Clifford algebra counterpart
-`OrthonormalBasis.realEvenCliffordEquiv`. The comparison depends on the frame; the results below
-hold for every positively oriented frame.
+basis $`b` of $`V`, through the frame comparison {name}`OrthonormalBasis.realSpinGroupEquiv` of the
+coordinate Spin group with $`\operatorname{spinGroup}(Q)` and its even Clifford algebra counterpart
+{name}`OrthonormalBasis.realEvenCliffordEquiv`. The comparison depends on the frame; the results
+below hold for every positively oriented frame.
 
-The computation is that `Γ` has quaternion-pair coordinates `(-1, 1)`
-(`CliffordAlgebra.chirality_eq_realEvenCliffordEquiv`): in the even Clifford algebra of the
-coordinate form, `Γ` is minus the product of the bivectors `e₀ e₁` and `e₂ e₃`, which have
-coordinates `(-k, -k)` and `(k, -k)`. Hence the central idempotent `(1 + Γ) / 2` projecting onto
-`W⁺` has coordinates `(0, 1)` and `(1 - Γ) / 2` has `(1, 0)`. Consequently:
+The computation is that $`\Gamma` has quaternion-pair coordinates $`(-1, 1)`
+({forward}`CliffordAlgebra.chirality_eq_realEvenCliffordEquiv`): in the even Clifford algebra of the
+coordinate form, $`\Gamma` is minus the product of the bivectors $`e_0 e_1` and $`e_2 e_3`, which
+have coordinates $`(-k, -k)` and $`(k, -k)`. Hence the central idempotent $`(1 + \Gamma) / 2`
+projecting onto $`W^+` has coordinates $`(0, 1)` and $`(1 - \Gamma) / 2` has $`(1, 0)`.
+Consequently:
 
-* the **second** quaternion factor acts on `W⁺` and the first acts trivially there: an element of
-  `Spin(4)` acts trivially on a nonzero `W⁺` exactly when its second quaternion is `1`
-  (`CliffordAlgebra.halfSpinRep_one_realSpinGroupEquiv_eq_one_iff`);
-* the **first** quaternion factor acts on `W⁻` and the second acts trivially there
-  (`CliffordAlgebra.halfSpinRep_neg_one_realSpinGroupEquiv_eq_one_iff`).
+* the *second* quaternion factor acts on $`W^+` and the first acts trivially there: an element of
+  $`\operatorname{Spin}(4)` acts trivially on a nonzero $`W^+` exactly when its second quaternion is
+  $`1` ({forward}`CliffordAlgebra.halfSpinRep_one_realSpinGroupEquiv_eq_one_iff`);
+* the *first* quaternion factor acts on $`W^-` and the second acts trivially there
+  ({forward}`CliffordAlgebra.halfSpinRep_neg_one_realSpinGroupEquiv_eq_one_iff`).
 
-The same holds for the two `SU(2)` factors of `TauCeti.realSpinFourEquivSpecialUnitaryProd`. So
-in the `Γ` convention of the Seiberg–Witten equations, `SU(2)₊` is the second factor and `SU(2)₋`
-the first; the factor order of the coordinate equivalence does not by itself say which half-spinor
-module a factor acts on. The nontriviality hypotheses on the half-spinors are necessary for the
-converse directions. They hold for the Fock model of an oriented four-space, where both halves
-have complex dimension two
-(`TauCeti.AlmostComplexStructure.finrank_positiveHalfSpinors_realFockAction`).
+The same holds for the two $`\operatorname{SU}(2)` factors of
+{name}`TauCeti.realSpinFourEquivSpecialUnitaryProd`. So in the $`\Gamma` convention of the
+Seiberg–Witten equations, $`\operatorname{SU}(2)_+` is the second factor and
+$`\operatorname{SU}(2)_-` the first; the factor order of the coordinate equivalence does not by
+itself say which half-spinor module a factor acts on. The nontriviality hypotheses on the
+half-spinors are necessary for the converse directions. They hold for the Fock model of an oriented
+four-space, where both halves have complex dimension two
+({name (scope := "TauCeti.RepresentationTheory.Spin.Polarization.Chirality")}`TauCeti.AlmostComplexStructure.finrank_positiveHalfSpinors_realFockAction`).
 
 ## Main results
 
-* `CliffordAlgebra.chirality_eq_realEvenCliffordEquiv`: for a positively oriented `b`, the
-  chirality element has quaternion-pair coordinates `(-1, 1)`.
-* `CliffordAlgebra.halfSpinRep_one_realSpinGroupEquiv_eq_one_iff`,
-  `CliffordAlgebra.halfSpinRep_neg_one_realSpinGroupEquiv_eq_one_iff`: the kernels of the
-  half-spin representations on `W⁺` and `W⁻` are the first and the second quaternion factor.
-* `CliffordAlgebra.halfSpinRep_one_realSpinGroupEquiv_eq_one_iff_specialUnitary`,
-  `CliffordAlgebra.halfSpinRep_neg_one_realSpinGroupEquiv_eq_one_iff_specialUnitary`: the same
-  for the two `SU(2)` factors.
+* {forward}`CliffordAlgebra.chirality_eq_realEvenCliffordEquiv`: for a positively oriented $`b`, the
+  chirality element has quaternion-pair coordinates $`(-1, 1)`.
+* {forward}`CliffordAlgebra.halfSpinRep_one_realSpinGroupEquiv_eq_one_iff`,
+  {forward}`CliffordAlgebra.halfSpinRep_neg_one_realSpinGroupEquiv_eq_one_iff`: the kernels of the
+  half-spin representations on $`W^+` and $`W^-` are the first and the second quaternion factor.
+* {forward}`CliffordAlgebra.halfSpinRep_one_realSpinGroupEquiv_eq_one_iff_specialUnitary`,
+  {forward}`CliffordAlgebra.halfSpinRep_neg_one_realSpinGroupEquiv_eq_one_iff_specialUnitary`: the
+  same for the two $`\operatorname{SU}(2)` factors.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §4 and §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §4 and §5.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
 -/
@@ -84,10 +91,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
   (b : OrthonormalBasis (Fin 4) ℝ V)
 
 include hQ in
-/-- **The chirality element has quaternion-pair coordinates `(-1, 1)`**: for every positively
-oriented orthonormal basis `b`, the frame comparison of even Clifford algebras sends the element
-with coordinates `(-1, 1)` under `TauCeti.realCliffordFourZeroEvenEquivQuaternionProd` to
-`Γ = -c(b₀) c(b₁) c(b₂) c(b₃)`. -/
+/-- *The chirality element has quaternion-pair coordinates $`(-1, 1)`*: for every positively
+oriented orthonormal basis {lean}`b`, the frame comparison of even Clifford algebras sends the
+element with coordinates $`(-1, 1)` under
+{name}`TauCeti.realCliffordFourZeroEvenEquivQuaternionProd` to
+$`\Gamma = -c(b_0) c(b_1) c(b_2) c(b_3)`. -/
 theorem chirality_eq_realEvenCliffordEquiv (hb : b.toBasis.orientation = o) :
     chirality Q o = b.realEvenCliffordEquiv hQ
       (realCliffordFourZeroEvenEquivQuaternionProd.symm (-1, 1)) := by
@@ -98,8 +106,9 @@ theorem chirality_eq_realEvenCliffordEquiv (hb : b.toBasis.orientation = o) :
 
 variable {W : Type*} [AddCommGroup W] [Module ℂ W] (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W)
 
-/-- The action of `ℍ × ℍ` on an eigenspace of `Γ`, through the quaternion-pair coordinates of the
-compact even Clifford algebra and the frame comparison along `b`. -/
+/-- The action of $`\mathbb{H} \times \mathbb{H}` on an eigenspace of $`\Gamma`, through the
+quaternion-pair coordinates of the compact even Clifford algebra and the frame comparison along
+{lean}`b`. -/
 private def quaternionProdAction (ε : ℂ) :
     ℍ[ℝ] × ℍ[ℝ] →ₐ[ℝ] Module.End ℂ (eigenspace (ρ (chirality Q o)) ε) :=
   (evenHalfSpinAction o ρ ε).comp
@@ -120,8 +129,8 @@ private theorem halfSpinRep_realSpinGroupEquiv (ε : ℂ) (s : spinGroup (realCl
   simp [quaternionProdAction]
 
 include hQ in
-/-- On the `ε`-eigenspace of `Γ`, the element with quaternion-pair coordinates `(-1, 1)` acts by
-`ε`. -/
+/-- On the {lean}`ε`-eigenspace of $`\Gamma`, the element with quaternion-pair coordinates
+$`(-1, 1)` acts by {lean}`ε`. -/
 private theorem quaternionProdAction_neg_one_one (hb : b.toBasis.orientation = o) (ε : ℂ) :
     quaternionProdAction o hQ b ρ ε (-1, 1) = algebraMap ℂ _ ε := by
   ext ψ
@@ -130,24 +139,25 @@ private theorem quaternionProdAction_neg_one_one (hb : b.toBasis.orientation = o
     mem_eigenspace_iff.1 ψ.property]
   simp [Algebra.algebraMap_eq_smul_one]
 
-/-- `(1, 0) = (1 - (-1, 1)) / 2` in `ℍ × ℍ`. -/
+/-- $`(1, 0) = (1 - (-1, 1)) / 2` in $`\mathbb{H} \times \mathbb{H}`. -/
 private theorem quaternionProd_one_zero :
     ((1, 0) : ℍ[ℝ] × ℍ[ℝ]) = (2 : ℝ)⁻¹ • (1 - (-1, 1)) := by
   ext <;> simp
   norm_num
 
-/-- `(0, 1) = (1 + (-1, 1)) / 2` in `ℍ × ℍ`. -/
+/-- $`(0, 1) = (1 + (-1, 1)) / 2` in $`\mathbb{H} \times \mathbb{H}`. -/
 private theorem quaternionProd_zero_one :
     ((0, 1) : ℍ[ℝ] × ℍ[ℝ]) = (2 : ℝ)⁻¹ • (1 + (-1, 1)) := by
   ext <;> simp
   norm_num
 
 include hQ in
-/-- **The second quaternion factor of compact `Spin(4)` acts on the positive half-spinors**: for a
-positively oriented orthonormal basis `b` and a Clifford module with nonzero `W⁺`, an element of
-`Spin(4)` acts trivially on `W⁺` exactly when its second unit quaternion is `1`. So the first
-factor of `TauCeti.realSpinFourEquivQuaternionUnitaryProd` is the kernel of the half-spin
-representation on `W⁺`. -/
+/-- *The second quaternion factor of compact $`\operatorname{Spin}(4)` acts on the positive
+half-spinors*: for a positively oriented orthonormal basis {lean}`b` and a Clifford module with
+nonzero $`W^+`, an element of $`\operatorname{Spin}(4)` acts trivially on $`W^+` exactly when its
+second unit quaternion is $`1`. So the first factor of
+{name}`TauCeti.realSpinFourEquivQuaternionUnitaryProd` is the kernel of the half-spin representation
+on $`W^+`. -/
 theorem halfSpinRep_one_realSpinGroupEquiv_eq_one_iff
     [Nontrivial (eigenspace (ρ (chirality Q o)) 1)] (hb : b.toBasis.orientation = o)
     (s : spinGroup (realCliffordForm 4 0)) :
@@ -173,11 +183,12 @@ theorem halfSpinRep_one_realSpinGroupEquiv_eq_one_iff
   exact OneMemClass.coe_eq_one
 
 include hQ in
-/-- **The first quaternion factor of compact `Spin(4)` acts on the negative half-spinors**: for a
-positively oriented orthonormal basis `b` and a Clifford module with nonzero `W⁻`, an element of
-`Spin(4)` acts trivially on `W⁻` exactly when its first unit quaternion is `1`. So the second
-factor of `TauCeti.realSpinFourEquivQuaternionUnitaryProd` is the kernel of the half-spin
-representation on `W⁻`. -/
+/-- *The first quaternion factor of compact $`\operatorname{Spin}(4)` acts on the negative
+half-spinors*: for a positively oriented orthonormal basis {lean}`b` and a Clifford module with
+nonzero $`W^-`, an element of $`\operatorname{Spin}(4)` acts trivially on $`W^-` exactly when its
+first unit quaternion is $`1`. So the second factor of
+{name}`TauCeti.realSpinFourEquivQuaternionUnitaryProd` is the kernel of the half-spin representation
+on $`W^-`. -/
 theorem halfSpinRep_neg_one_realSpinGroupEquiv_eq_one_iff
     [Nontrivial (eigenspace (ρ (chirality Q o)) (-1))] (hb : b.toBasis.orientation = o)
     (s : spinGroup (realCliffordForm 4 0)) :
@@ -195,9 +206,9 @@ theorem halfSpinRep_neg_one_realSpinGroupEquiv_eq_one_iff
   exact OneMemClass.coe_eq_one
 
 include hQ in
-/-- **The second `SU(2)` factor of compact `Spin(4)` acts on the positive half-spinors**: an
-element of `Spin(4)` acts trivially on a nonzero `W⁺` exactly when its second matrix under
-`TauCeti.realSpinFourEquivSpecialUnitaryProd` is `1`. -/
+/-- *The second $`\operatorname{SU}(2)` factor of compact $`\operatorname{Spin}(4)` acts on the
+positive half-spinors*: an element of $`\operatorname{Spin}(4)` acts trivially on a nonzero $`W^+`
+exactly when its second matrix under {name}`TauCeti.realSpinFourEquivSpecialUnitaryProd` is $`1`. -/
 theorem halfSpinRep_one_realSpinGroupEquiv_eq_one_iff_specialUnitary
     [Nontrivial (eigenspace (ρ (chirality Q o)) 1)] (hb : b.toBasis.orientation = o)
     (s : spinGroup (realCliffordForm 4 0)) :
@@ -211,9 +222,9 @@ theorem halfSpinRep_one_realSpinGroupEquiv_eq_one_iff_specialUnitary
     ← map_one Quaternion.toComplexMatrix, Quaternion.toComplexMatrix_injective.eq_iff]
 
 include hQ in
-/-- **The first `SU(2)` factor of compact `Spin(4)` acts on the negative half-spinors**: an
-element of `Spin(4)` acts trivially on a nonzero `W⁻` exactly when its first matrix under
-`TauCeti.realSpinFourEquivSpecialUnitaryProd` is `1`. -/
+/-- *The first $`\operatorname{SU}(2)` factor of compact $`\operatorname{Spin}(4)` acts on the
+negative half-spinors*: an element of $`\operatorname{Spin}(4)` acts trivially on a nonzero $`W^-`
+exactly when its first matrix under {name}`TauCeti.realSpinFourEquivSpecialUnitaryProd` is $`1`. -/
 theorem halfSpinRep_neg_one_realSpinGroupEquiv_eq_one_iff_specialUnitary
     [Nontrivial (eigenspace (ρ (chirality Q o)) (-1))] (hb : b.toBasis.orientation = o)
     (s : spinGroup (realCliffordForm 4 0)) :

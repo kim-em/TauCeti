@@ -11,51 +11,58 @@ public import TauCeti.LinearAlgebra.BilinearForm.Symmetric
 import Mathlib.Algebra.Ring.Int.Parity
 import Mathlib.LinearAlgebra.QuadraticForm.Basis
 import TauCeti.LinearAlgebra.BilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric bilinear forms modulo norms and the Wu class
 
-Let the group `C₂` act on the bilinear forms on a module `M` over a commutative ring `R` by
-`B ↦ B.flip`; this is the action on forms with values in `R` with the trivial involution. Its
-fixed points are the symmetric forms (`LinearMap.BilinForm.symmSubmodule`) and its norms are the
-forms `C + C.flip` (`LinearMap.BilinForm.symmNorm`), the *even* forms. The quotient of the former
-by the latter is the zeroth Tate cohomology group of `C₂` with coefficients in the bilinear forms.
-This file computes it for a projective module `M` through the diagonal modulo `2`,
-`B ↦ (x ↦ B x x mod 2)` (`LinearMap.BilinForm.symmDiagonal`), with values in `R ⧸ 2R`, the
-zeroth Tate cohomology of `C₂` acting trivially on `R`. This is Ranicki's Wu class `v₀` of a
-symmetric form, the obstruction to refining it to an even form.
+Let the group $`C_2` act on the bilinear forms on a module $`M` over a commutative ring $`R` by
+$`B \mapsto ((x, y) \mapsto B(y, x))`; this is the action on forms with values in $`R` with the
+trivial involution. Its fixed points are the symmetric forms
+({name}`LinearMap.BilinForm.symmSubmodule`) and its norms are the forms
+$`(x, y) \mapsto C(x, y) + C(y, x)` ({forward}`LinearMap.BilinForm.symmNorm`), the _even_ forms. The
+quotient of the former by the latter is the zeroth Tate cohomology group of $`C_2` with coefficients
+in the bilinear forms. This file computes it for a projective module $`M` through the diagonal
+modulo $`2`, $`B \mapsto (x \mapsto B(x, x) \bmod 2)` ({forward}`LinearMap.BilinForm.symmDiagonal`),
+with values in $`R / 2R`, the zeroth Tate cohomology of $`C_2` acting trivially on $`R`. This is
+Ranicki's Wu class $`v_0` of a symmetric form, the obstruction to refining it to an even form.
 
-The diagonal modulo `2` of a symmetric form is a quadratic map to `R ⧸ 2R` with zero polar form:
-an additive map `Q` with `Q (r • x) = r ^ 2 • Q x`. Equivalently, it is an `R`-linear map from `M`
-to `R ⧸ 2R`, on which `R` acts through `r ↦ r ^ 2`. The diagonal of a norm `C + C.flip` is
-`2 * C x x`, so it vanishes modulo `2`. For projective `M` both bounds are attained:
+The diagonal modulo $`2` of a symmetric form is a quadratic map to $`R / 2R` with zero polar form:
+an additive map $`Q` with $`Q (r \cdot x) = r^2 \cdot Q x`. Equivalently, it is an $`R`-linear map
+from $`M` to $`R / 2R`, on which $`R` acts through $`r \mapsto r^2`. The diagonal of a norm
+$`(x, y) \mapsto C(x, y) + C(y, x)` is $`2 \cdot C(x, x)`, so it vanishes modulo $`2`. For
+projective $`M` both bounds are attained:
 
-* `LinearMap.BilinForm.IsSymm.exists_add_flip_eq` (in `TauCeti.LinearAlgebra.BilinearForm.Basic`):
-  every symmetric form on a projective module whose diagonal values are even is a norm
-  `C + C.flip`.
-* `LinearMap.BilinForm.exact_symmNorm_symmDiagonal`: on a projective module, the symmetric forms
-  with vanishing Wu class are exactly the norms.
-* `LinearMap.BilinForm.mem_range_symmDiagonal`: on a projective module, the Wu classes of the
-  symmetric forms are exactly the quadratic maps to `R ⧸ 2R` with zero polar form. So the Wu class
-  identifies the symmetric forms modulo norms with these quadratic maps.
+* {name}`LinearMap.BilinForm.IsSymm.exists_add_flip_eq` (in
+  {module}`TauCeti.LinearAlgebra.BilinearForm.Basic`): every symmetric form on a projective module
+  whose diagonal values are even is a norm $`(x, y) \mapsto C(x, y) + C(y, x)`.
+* {forward}`LinearMap.BilinForm.exact_symmNorm_symmDiagonal`: on a projective module, the symmetric
+  forms with vanishing Wu class are exactly the norms.
+* {forward}`LinearMap.BilinForm.mem_range_symmDiagonal`: on a projective module, the Wu classes of
+  the symmetric forms are exactly the quadratic maps to $`R / 2R` with zero polar form. So the Wu
+  class identifies the symmetric forms modulo norms with these quadratic maps.
 
-None of this needs `2` to be invertible, and the Tate group need not vanish: for `a : R` that is
-not even, the symmetric form `(x, y) ↦ a * (x * y)` on `R` is not a norm
-(`LinearMap.BilinForm.add_flip_ne_smul_mul`). For instance the unit form `⟨1⟩` over `ℤ` or over
-`ZMod 2` is symmetric but not even; over `ℤ` its Wu class is reduction modulo `2`
-(`LinearMap.BilinForm.symmDiagonal_int_mul`).
+None of this needs $`2` to be invertible, and the Tate group need not vanish: for $`a : R` that is
+not even, the symmetric form $`(x, y) \mapsto a \cdot (x \cdot y)` on $`R` is not a norm
+({forward}`LinearMap.BilinForm.add_flip_ne_smul_mul`). For instance the unit form $`\langle1\rangle`
+over $`\mathbb{Z}` or over {lean}`ZMod 2` is symmetric but not even; over $`\mathbb{Z}` its Wu class
+is reduction modulo $`2` ({forward}`LinearMap.BilinForm.symmDiagonal_int_mul`).
 
-The skew-symmetric counterpart, for the involution `B ↦ -B.flip`, is
-`TauCeti.LinearAlgebra.BilinearForm.Tate.Skew`.
+The skew-symmetric counterpart, for the involution $`B \mapsto ((x, y) \mapsto -B(y, x))`, is
+{module -checked}`TauCeti.LinearAlgebra.BilinearForm.Tate.Skew`.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.symmNorm`: the norm `C ↦ C + C.flip`, valued in symmetric forms.
-* `LinearMap.BilinForm.symmDiagonal`: the Wu class `B ↦ (x ↦ B x x mod 2)` of a symmetric form.
+* {forward}`LinearMap.BilinForm.symmNorm`: the norm $`C \mapsto ((x, y) \mapsto C(x, y) + C(y, x))`,
+  valued in symmetric forms.
+* {forward}`LinearMap.BilinForm.symmDiagonal`: the Wu class $`B \mapsto (x \mapsto B(x, x) \bmod 2)`
+  of a symmetric form.
 
 ## References
 
-* A. Ranicki, *The algebraic theory of surgery I. Foundations*, Proc. London Math. Soc. (3) 40
+* A. Ranicki, _The algebraic theory of surgery I. Foundations_, Proc. London Math. Soc. (3) 40
   (1980), §1 (Wu classes) and §3 (even symmetric complexes).
 * B. Calmès, E. Dotto, Y. Harpaz, F. Hebestreit, M. Land, K. Moi, D. Nardin, T. Nikolaus,
   W. Steimle, *Hermitian K-theory for stable ∞-categories III: Grothendieck–Witt groups of
@@ -73,8 +80,9 @@ section CommSemiring
 
 variable (R M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- The norm `C ↦ C + C.flip` of the involution `B ↦ B.flip`, as a linear map into the
-symmetric bilinear forms. Its values are the even forms. -/
+/-- The norm $`C \mapsto ((x, y) \mapsto C(x, y) + C(y, x))` of the involution
+$`B \mapsto ((x, y) \mapsto B(y, x))`, as a linear map into the symmetric bilinear forms. Its values
+are the even forms. -/
 def symmNorm : BilinForm R M →ₗ[R] symmSubmodule R M where
   toFun C := ⟨C + C.flip, mem_symmSubmodule.2 (isSymm_add_flip C)⟩
   map_add' C₁ C₂ := Subtype.ext <| LinearMap.ext₂ fun x y => by simp; abel
@@ -87,9 +95,10 @@ theorem coe_symmNorm_apply (C : BilinForm R M) :
     (symmNorm R M C : BilinForm R M) = C + C.flip :=
   (rfl)
 
-/-- **The Tate group need not vanish.** For `a : R` that is not even, the symmetric form
-`(x, y) ↦ a * (x * y)` on `R` is not a norm `C + C.flip`, since its value at `(1, 1)` is not
-even. For `a = 1` this is the unit form `⟨1⟩`, for instance over `ℤ` or over `ZMod 2`. -/
+/-- *The Tate group need not vanish.* For $`a : R` that is not even, the symmetric form
+$`(x, y) \mapsto a \cdot (x \cdot y)` on {lean}`R` is not a norm {lean}`C + C.flip`, since its value
+at $`(1, 1)` is not even. For $`a = 1` this is the unit form $`\langle1\rangle`, for instance over
+$`\mathbb{Z}` or over {lean}`ZMod 2`. -/
 theorem add_flip_ne_smul_mul {a : R} (ha : ¬Even a) (C : BilinForm R R) :
     C + C.flip ≠ a • LinearMap.mul R R := by
   intro h
@@ -103,9 +112,9 @@ section AddCommMonoid
 
 variable (R) (M : Type*) [AddCommMonoid M] [Module R M]
 
-/-- The **Wu class** of a symmetric bilinear form: its diagonal `x ↦ B x x` modulo `2`, as a
-quadratic map with values in `R ⧸ 2R`, the zeroth Tate cohomology of `C₂` acting trivially
-on `R`. -/
+/-- The *Wu class* of a symmetric bilinear form: its diagonal $`x \mapsto B x x` modulo $`2`, as a
+quadratic map with values in $`R / 2R`, the zeroth Tate cohomology of $`C_2` acting trivially
+on {lean}`R`. -/
 def symmDiagonal : symmSubmodule R M →ₗ[R] QuadraticMap R M (R ⧸ Ideal.span {(2 : R)}) where
   toFun B := (Ideal.span {(2 : R)}).mkQ.compQuadraticMap (B : BilinForm R M).toQuadraticMap
   map_add' B₁ B₂ := by ext; simp
@@ -124,10 +133,10 @@ theorem symmDiagonal_eq_zero_iff {B : symmSubmodule R M} :
   simp [QuadraticMap.ext_iff, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton,
     even_iff_two_dvd]
 
-/-- **The Tate group of symmetric forms.** On a projective module, the symmetric forms whose Wu
-class vanishes are exactly the norms `C + C.flip`, the even forms. Together with
-`LinearMap.BilinForm.mem_range_symmDiagonal`, the Wu class identifies the symmetric forms modulo
-norms with the quadratic maps to `R ⧸ 2R` of zero polar form. -/
+/-- *The Tate group of symmetric forms.* On a projective module, the symmetric forms whose Wu class
+vanishes are exactly the norms $`(x, y) \mapsto C(x, y) + C(y, x)`, the even forms. Together with
+{forward}`LinearMap.BilinForm.mem_range_symmDiagonal`, the Wu class identifies the symmetric forms
+modulo norms with the quadratic maps to $`R / 2R` of zero polar form. -/
 theorem exact_symmNorm_symmDiagonal [Module.Projective R M] :
     Function.Exact (symmNorm R M) (symmDiagonal R M) := fun B => by
   rw [symmDiagonal_eq_zero_iff]
@@ -143,8 +152,8 @@ section AddCommGroup
 
 variable {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- The Wu class of a symmetric form has zero polar form: its polar form is `2 * B x y`
-modulo `2`. -/
+/-- The Wu class of a symmetric form has zero polar form: its polar form is $`2 \cdot B(x, y)`
+modulo $`2`. -/
 @[simp]
 theorem polarBilin_symmDiagonal (B : symmSubmodule R M) :
     polarBilin (symmDiagonal R M B) = 0 := by
@@ -156,7 +165,7 @@ theorem polarBilin_symmDiagonal (B : symmSubmodule R M) :
   ext x y
   simp [hB.eq y x, ← two_mul]
 
-/-- On a free module every quadratic map to `R ⧸ 2R` with zero polar form is the Wu class of a
+/-- On a free module every quadratic map to $`R / 2R` with zero polar form is the Wu class of a
 diagonal symmetric form, whose diagonal entries lift the values on a basis. -/
 private theorem exists_symmDiagonal_eq_of_free [Module.Free R M]
     {Q : QuadraticMap R M (R ⧸ Ideal.span {(2 : R)})} (hQ : polarBilin Q = 0) :
@@ -190,7 +199,7 @@ private theorem exists_symmDiagonal_eq_of_free [Module.Free R M]
   simp
 
 /-- On a projective module, the Wu classes of the symmetric bilinear forms are exactly the
-quadratic maps to `R ⧸ 2R` with zero polar form. -/
+quadratic maps to $`R / 2R` with zero polar form. -/
 theorem mem_range_symmDiagonal [Module.Projective R M]
     {Q : QuadraticMap R M (R ⧸ Ideal.span {(2 : R)})} :
     Q ∈ LinearMap.range (symmDiagonal R M) ↔ polarBilin Q = 0 := by
@@ -208,8 +217,8 @@ theorem mem_range_symmDiagonal [Module.Projective R M]
 
 end AddCommGroup
 
-/-- The Wu class of the integral unit form `⟨1⟩, (x, y) ↦ x * y`, is reduction modulo `2`, since
-`x * x ≡ x` modulo `2`. -/
+/-- The Wu class of the integral unit form $`\langle1\rangle, (x, y) \mapsto x \cdot y`, is
+reduction modulo $`2`, since $`x \cdot x \equiv x` modulo $`2`. -/
 theorem symmDiagonal_int_mul (x : ℤ) :
     symmDiagonal ℤ ℤ ⟨LinearMap.mul ℤ ℤ, mem_symmSubmodule.2 ⟨fun y z => mul_comm y z⟩⟩ x =
       Ideal.Quotient.mk (Ideal.span {(2 : ℤ)}) x := by

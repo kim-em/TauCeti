@@ -7,24 +7,30 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate reflections of the positive-definite real Clifford form
 
-The reflection of `ℝⁿ` in the `i`-th coordinate hyperplane negates the `i`-th coordinate and fixes
-the others. It is the quadratic reflection `QuadraticMap.reflection` in the coordinate vector
-`Pi.single i 1`, an isometry of the positive-definite form `realCliffordForm n 0`, and it has
-determinant `-1`.
+The reflection of $`\mathbb{R}^n` in the $`i`-th coordinate hyperplane negates the $`i`-th
+coordinate and fixes the others. It is the quadratic reflection
+{name (full := TauCeti.QuadraticMap.reflection)}`QuadraticMap.reflection` in the coordinate vector
+{forward_lean (ns := TauCeti)}`(Pi.single i 1 : Fin n → ℝ)`, an isometry of the positive-definite
+form {forward_lean (ns := TauCeti)}`realCliffordForm n 0`, and it has determinant $`-1`.
 
 ## Main definitions
 
-* `TauCeti.realCliffordCoordReflection`: the reflection of `ℝⁿ` in a coordinate hyperplane.
+* {forward}`TauCeti.realCliffordCoordReflection`: the reflection of $`\mathbb{R}^n` in a coordinate
+  hyperplane.
 
 ## Main results
 
-* `TauCeti.realCliffordCoordReflection_apply`: the reflection negates the `i`-th coordinate.
-* `TauCeti.realCliffordCoordReflection_involutive`: the reflection is an involution.
-* `TauCeti.det_realCliffordCoordReflection`: the reflection has determinant `-1`.
+* {forward}`TauCeti.realCliffordCoordReflection_apply`: the reflection negates the $`i`-th
+  coordinate.
+* {forward}`TauCeti.realCliffordCoordReflection_involutive`: the reflection is an involution.
+* {forward}`TauCeti.det_realCliffordCoordReflection`: the reflection has determinant $`-1`.
 -/
 
 public section
@@ -33,11 +39,12 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The **reflection of `ℝⁿ` in the `i`-th coordinate hyperplane**, negating the `i`-th
-coordinate (`TauCeti.realCliffordCoordReflection_apply`): the reflection
-`QuadraticMap.reflection` in the coordinate vector `Pi.single i 1`, as an isometry of the
-positive-definite form `realCliffordForm n 0`. Its determinant is `-1`
-(`TauCeti.det_realCliffordCoordReflection`), so it reverses orientation. -/
+/-- The *reflection of $`\mathbb{R}^n` in the {lean}`i`-th coordinate hyperplane*, negating the
+{lean}`i`-th coordinate ({forward}`TauCeti.realCliffordCoordReflection_apply`): the reflection
+{name}`QuadraticMap.reflection` in the coordinate vector
+{forward_lean (ns := TauCeti)}`(Pi.single i 1 : Fin n → ℝ)`, as an isometry of the positive-definite
+form {lean}`realCliffordForm n 0`. Its determinant is $`-1`
+({forward}`TauCeti.det_realCliffordCoordReflection`), so it reverses orientation. -/
 noncomputable def realCliffordCoordReflection (i : Fin n) :
     (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0) :=
   letI : Invertible (realCliffordForm n 0 (Pi.single i 1)) := invertibleOfNonzero (by simp)
@@ -52,8 +59,8 @@ theorem coe_realCliffordCoordReflection (i : Fin n) :
   simp only [realCliffordCoordReflection, QuadraticMap.coe_orthogonalGroupEquivIsometryEquiv,
     QuadraticMap.coe_reflectionOrthogonal]
 
-/-- The reflection in the `i`-th coordinate hyperplane negates the `i`-th coordinate and fixes
-the others. -/
+/-- The reflection in the {lean}`i`-th coordinate hyperplane negates the {lean}`i`-th coordinate and
+fixes the others. -/
 @[simp]
 theorem realCliffordCoordReflection_apply (i : Fin n) (v : Fin n → ℝ) :
     realCliffordCoordReflection i v = Function.update v i (-v i) := by
@@ -73,7 +80,7 @@ theorem realCliffordCoordReflection_involutive (i : Fin n) :
   ext j
   rcases eq_or_ne j i with rfl | hj <;> simp [*]
 
-/-- The reflection in a coordinate hyperplane has determinant `-1`. -/
+/-- The reflection in a coordinate hyperplane has determinant $`-1`. -/
 @[simp]
 theorem det_realCliffordCoordReflection (i : Fin n) :
     LinearMap.det ((realCliffordCoordReflection i).toLinearEquiv :

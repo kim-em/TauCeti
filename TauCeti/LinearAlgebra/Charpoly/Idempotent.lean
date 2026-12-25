@@ -8,35 +8,45 @@ module
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import TauCeti.LinearAlgebra.Matrix.Charpoly.Newton
 import TauCeti.LinearAlgebra.Trace.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomials on images of idempotents
 
-An operator `f` preserving the image of an idempotent `e` has trace there equal to the ambient
-trace of `e * f` (`TauCeti.LinearMap.trace_mul_eq_mul_trace_restrict_range`). In characteristic
-zero the traces of all powers, the zeroth power giving the rank, determine the characteristic
-polynomial (`LinearMap.charpoly_eq_of_trace_pow_eq`). So characteristic polynomials on images of
-idempotents can be compared through ambient traces, which are linear in the idempotent: when the
-idempotent is a sum `∑ i ∈ s, e i` (the summands need not be idempotent), it suffices to compare
-the traces summand by summand.
+An operator $`f` preserving the image of an idempotent $`e` has trace there equal to the ambient
+trace of $`e \cdot f` ({name}`TauCeti.LinearMap.trace_mul_eq_mul_trace_restrict_range`). In
+characteristic zero the traces of all powers, the zeroth power giving the rank, determine the
+characteristic polynomial ({name}`LinearMap.charpoly_eq_of_trace_pow_eq`). So characteristic
+polynomials on images of idempotents can be compared through ambient traces, which are linear in the
+idempotent: when the idempotent is a sum $`\sum_{i \in s} e(i)` (the summands need not be
+idempotent), it suffices to compare the traces summand by summand.
 
 ## Main results
 
-* `LinearMap.charpoly_restrict_range_eq_iff_trace_mul_pow_eq`: two operators have the same
-  characteristic polynomial on invariant images of idempotents `e` and `d` exactly when
-  `trace (e * f ^ n) = trace (d * g ^ n)` for all `n`.
-* `MonoidHom.charpoly_restrict_range_eq_iff_trace_mul_eq`: for two representations of a monoid,
-  the same comparison for every element, through the traces of `e * ρ a` and `d * σ a`.
-* `MonoidHom.charpoly_restrict_range_sum_eq_of_forall_trace_mul_eq`: on the images of two
+* {forward}`LinearMap.charpoly_restrict_range_eq_iff_trace_mul_pow_eq`: two operators have the same
+  characteristic polynomial on invariant images of idempotents $`e` and $`d` exactly when
+  {tactic}`trace (e * f ^ n) = trace (d * g ^ n)` for all $`n`.
+* {forward}`MonoidHom.charpoly_restrict_range_eq_iff_trace_mul_eq`: for two representations of a
+  monoid, the same comparison for every element, through the traces of $`e \cdot \rho(a)` and
+  $`d \cdot \sigma(a)`.
+* {forward}`MonoidHom.charpoly_restrict_range_sum_eq_of_forall_trace_mul_eq`: on the images of two
   idempotent sums, the characteristic polynomials agree when the traces agree for each pair of
   summands.
 
 ## Provenance
 
 This is the linear algebra of the comparison of Hecke operators on good forms,
-`New.Data.charpoly_heckeOnGood_eq` in `grh/src/New/Spanning/Multiplicities/EqualMultiplicities.lean`
-of [grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC). The code is ported from the closed TauCetiProject/TauCeti#48259 by sqrt-of-2.
+[New.Data.charpoly_heckeOnGood_eq][EqualMultiplicities-280] in
+[grh/src/New/Spanning/Multiplicities/EqualMultiplicities.lean][EqualMultiplicities] of
+[grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC). The code is ported from the closed TauCetiProject/TauCeti#48259 by
+sqrt-of-2.
+
+[EqualMultiplicities]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Multiplicities/EqualMultiplicities.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[EqualMultiplicities-280]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Multiplicities/EqualMultiplicities.lean#L280
 -/
 
 public section
@@ -49,9 +59,10 @@ variable {R V W : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Add
   [Module R V] [Module.Free R V] [Module.Finite R V] [AddCommGroup W] [Module R W]
   [Module.Free R W] [Module.Finite R W]
 
-/-- Two operators have the same characteristic polynomial on invariant images of idempotents `e`
-and `d` exactly when the ambient traces `trace (e * f ^ n)` and `trace (d * g ^ n)` agree for all
-`n`. The zeroth power compares the ranks of the images. -/
+/-- Two operators have the same characteristic polynomial on invariant images of idempotents
+{lean}`e` and {lean}`d` exactly when the ambient traces {tactic}`trace (e * f ^ n)` and
+{tactic}`trace (d * g ^ n)` agree for all $`n`. The zeroth power compares the ranks of the images.
+-/
 theorem charpoly_restrict_range_eq_iff_trace_mul_pow_eq [CharZero R] {e f : End R V}
     {d g : End R W} (he : IsIdempotentElem e) (hd : IsIdempotentElem d)
     (hf : ∀ x ∈ range e, f x ∈ range e) (hg : ∀ x ∈ range d, g x ∈ range d) :
@@ -79,9 +90,9 @@ variable {R A V W : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [M
 
 open LinearMap (trace charpoly_restrict_range_eq_iff_trace_mul_pow_eq)
 
-/-- Two representations of a monoid have the same characteristic polynomials on invariant images
-of idempotents `e` and `d`, element by element, exactly when the ambient traces of `e * ρ a` and
-`d * σ a` agree for every `a`. -/
+/-- Two representations of a monoid have the same characteristic polynomials on invariant images of
+idempotents {lean}`e` and {lean}`d`, element by element, exactly when the ambient traces of
+$`e \cdot \rho(a)` and $`d \cdot \sigma(a)` agree for every $`a`. -/
 theorem charpoly_restrict_range_eq_iff_trace_mul_eq [CharZero R] (ρ : A →* End R V)
     (σ : A →* End R W) {e : End R V} {d : End R W} (he : IsIdempotentElem e)
     (hd : IsIdempotentElem d) (hρ : ∀ a, ∀ x ∈ LinearMap.range e, ρ a x ∈ LinearMap.range e)
@@ -92,9 +103,9 @@ theorem charpoly_restrict_range_eq_iff_trace_mul_eq [CharZero R] (ρ : A →* En
   refine ⟨fun h a ↦ by simpa only [pow_one] using h a 1, fun h a n ↦ ?_⟩
   simpa only [map_pow] using h (a ^ n)
 
-/-- On the images of two idempotent sums `∑ i ∈ s, e i` and `∑ i ∈ s, d i`, two representations
-of a monoid have the same characteristic polynomials when the ambient traces agree for each pair
-of summands. The summands need not be idempotent or preserve the images. -/
+/-- On the images of two idempotent sums {lean}`∑ i ∈ s, e i` and {lean}`∑ i ∈ s, d i`, two
+representations of a monoid have the same characteristic polynomials when the ambient traces agree
+for each pair of summands. The summands need not be idempotent or preserve the images. -/
 theorem charpoly_restrict_range_sum_eq_of_forall_trace_mul_eq [CharZero R] (ρ : A →* End R V)
     (σ : A →* End R W) {ι : Type*} {s : Finset ι} {e : ι → End R V} {d : ι → End R W}
     (he : IsIdempotentElem (∑ i ∈ s, e i)) (hd : IsIdempotentElem (∑ i ∈ s, d i))

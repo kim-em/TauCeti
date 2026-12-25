@@ -10,38 +10,44 @@ public import Mathlib.RingTheory.Polynomial.Tower
 public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic roots of a polynomial in an endomorphism
 
-Let `f` be an endomorphism of a finite free module `M` over a commutative ring `R`, and let `p`
-be a polynomial over `R`. If the characteristic polynomial of `f` splits over a domain `S`, so
-that `f` has characteristic roots `α₁, …, α_d` in `S`, counted with algebraic multiplicity, then
-the characteristic roots of `p(f)` in `S` are `p(α₁), …, p(α_d)`, again with multiplicity. In
-particular the characteristic roots of `f ^ r` are the `α_i ^ r`. This is the basis-free form of
-the spectral mapping theorem `Matrix.charpoly_aeval_eq_prod_roots_charpoly_of_splits`, with the
-roots read in an arbitrary domain over `R`, such as an algebraic closure of a field of
-coefficients.
+Let $`f` be an endomorphism of a finite free module $`M` over a commutative ring $`R`, and let $`p`
+be a polynomial over $`R`. If the characteristic polynomial of $`f` splits over a domain $`S`, so
+that $`f` has characteristic roots $`\alpha_1, \ldots, \alpha_d` in $`S`, counted with algebraic
+multiplicity, then the characteristic roots of $`p(f)` in $`S` are
+$`p(\alpha_1), \ldots, p(\alpha_d)`, again with multiplicity. In particular the characteristic roots
+of $`f^r` are the $`\alpha_i^r`. This is the basis-free form of the spectral mapping theorem
+{name}`Matrix.charpoly_aeval_eq_prod_roots_charpoly_of_splits`, with the roots read in an arbitrary
+domain over $`R`, such as an algebraic closure of a field of coefficients.
 
 The splitting hypothesis in the multiplicity formulas cannot be dropped. A quarter turn on
-`ℚ²` has no rational characteristic roots, while its square has the double root `-1`.
+$`\mathbb{Q}^2` has no rational characteristic roots, while its square has the double root $`-1`.
 
-These are the statements used to read the eigenvalues of a power `F ^ r` of a Frobenius
-endomorphism, the geometric Frobenius over an extension of degree `r` of a finite field, from
-those of `F`.
+These are the statements used to read the eigenvalues of a power $`F^r` of a Frobenius
+endomorphism, the geometric Frobenius over an extension of degree $`r` of a finite field, from
+those of $`F`.
 
 ## Main results
 
-* `LinearMap.map_charpoly_aeval_eq_prod_aroots`: over `S`, the characteristic polynomial of `p(f)`
-  is `∏ (X - p(α))` over the characteristic roots `α` of `f` in `S`.
-* `LinearMap.aroots_charpoly_aeval`: the characteristic roots of `p(f)` in `S` are the `p(α)`.
-* `LinearMap.aroots_charpoly_pow`: the characteristic roots of `f ^ r` in `S` are the `α ^ r`.
-* `LinearMap.aeval_pow_finrank_eq_zero_of_splits`: if the characteristic polynomial splits over
-  the base domain and `p` vanishes on each eigenvalue, then `p(f)` raised to the rank is zero.
+* {forward}`LinearMap.map_charpoly_aeval_eq_prod_aroots`: over $`S`, the characteristic polynomial
+  of $`p(f)` is $`\prod (X - p(\alpha))` over the characteristic roots $`\alpha` of $`f` in $`S`.
+* {forward}`LinearMap.aroots_charpoly_aeval`: the characteristic roots of $`p(f)` in $`S` are the
+  $`p(\alpha)`.
+* {forward}`LinearMap.aroots_charpoly_pow`: the characteristic roots of $`f^r` in $`S` are the
+  $`\alpha^r`.
+* {forward}`LinearMap.aeval_pow_finrank_eq_zero_of_splits`: if the characteristic polynomial splits
+  over the base domain and $`p` vanishes on each eigenvalue, then $`p(f)` raised to the rank is
+  zero.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. I*, Publ. Math. IHÉS 43 (1974), (1.5.1).
+* P. Deligne, _La conjecture de Weil. I_, Publ. Math. IHÉS 43 (1974), (1.5.1).
 -/
 
 public section
@@ -53,10 +59,10 @@ namespace LinearMap
 variable {R M S : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M]
   [Module.Finite R M] [CommRing S] [IsDomain S] [Algebra R S]
 
-/-- **Spectral mapping for characteristic polynomials.** If the characteristic polynomial of an
-endomorphism `f` of a finite free module splits over a domain `S`, then over `S` the
-characteristic polynomial of `p(f)` is `∏ (X - p(α))` over the characteristic roots `α` of `f` in
-`S`, counted with algebraic multiplicity. -/
+/-- *Spectral mapping for characteristic polynomials.* If the characteristic polynomial of an
+endomorphism {lean}`f` of a finite free module splits over a domain {lean}`S`, then over {lean}`S`
+the characteristic polynomial of $`p(f)` is $`\prod (X - p(\alpha))` over the characteristic roots
+$`\alpha` of {lean}`f` in {lean}`S`, counted with algebraic multiplicity. -/
 theorem map_charpoly_aeval_eq_prod_aroots (f : Module.End R M)
     (hf : (f.charpoly.map (algebraMap R S)).Splits) (p : R[X]) :
     (aeval f p).charpoly.map (algebraMap R S) =
@@ -78,10 +84,10 @@ theorem map_charpoly_aeval_eq_prod_aroots (f : Module.End R M)
     Matrix.charpoly_aeval_eq_prod_roots_charpoly_of_splits (hfA ▸ hf), ← hfA]
   simp [aroots, eval_map_algebraMap]
 
-/-- **Spectral mapping for characteristic roots.** If the characteristic polynomial of an
-endomorphism `f` of a finite free module splits over a domain `S`, then the characteristic roots
-of `p(f)` in `S` are the values `p(α)` at the characteristic roots `α` of `f` in `S`, counted with
-algebraic multiplicity. -/
+/-- *Spectral mapping for characteristic roots.* If the characteristic polynomial of an endomorphism
+{lean}`f` of a finite free module splits over a domain {lean}`S`, then the characteristic roots of
+$`p(f)` in {lean}`S` are the values $`p(\alpha)` at the characteristic roots $`\alpha` of {lean}`f`
+in {lean}`S`, counted with algebraic multiplicity. -/
 theorem aroots_charpoly_aeval (f : Module.End R M) (hf : (f.charpoly.map (algebraMap R S)).Splits)
     (p : R[X]) :
     (aeval f p).charpoly.aroots S = (f.charpoly.aroots S).map fun α ↦ aeval α p := by
@@ -89,9 +95,9 @@ theorem aroots_charpoly_aeval (f : Module.End R M) (hf : (f.charpoly.map (algebr
   simpa [Multiset.map_map, Function.comp_def] using
     roots_multiset_prod_X_sub_C ((f.charpoly.aroots S).map fun α ↦ aeval α p)
 
-/-- If the characteristic polynomial of an endomorphism `f` of a finite free module splits over a
-domain `S`, then the characteristic roots of `f ^ r` in `S` are the `r`-th powers of those of `f`,
-counted with algebraic multiplicity. -/
+/-- If the characteristic polynomial of an endomorphism {lean}`f` of a finite free module splits
+over a domain {lean}`S`, then the characteristic roots of $`f^r` in {lean}`S` are the {lean}`r`-th
+powers of those of {lean}`f`, counted with algebraic multiplicity. -/
 theorem aroots_charpoly_pow (f : Module.End R M) (hf : (f.charpoly.map (algebraMap R S)).Splits)
     (r : ℕ) : (f ^ r).charpoly.aroots S = (f.charpoly.aroots S).map (· ^ r) := by
   simpa using aroots_charpoly_aeval f hf (X ^ r)
@@ -125,8 +131,8 @@ theorem aeval_eq_zero_of_mem_aroots_of_aeval_eq_zero (g : End R M)
   rw [hzero, LinearMap.zero_apply, eval_map_algebraMap] at hpv
   exact (smul_eq_zero.1 hpv.symm).resolve_right hv.2
 
-/-- If the characteristic polynomial of `f` splits and `p` vanishes on each eigenvalue of `f`,
-then raising `aeval f p` to the rank gives zero. -/
+/-- If the characteristic polynomial of {lean}`f` splits and {lean}`p` vanishes on each eigenvalue
+of {lean}`f`, then raising {lean}`aeval f p` to the rank gives zero. -/
 theorem aeval_pow_finrank_eq_zero_of_splits [IsDomain R]
     (f : End R M) (p : R[X]) (hf : f.charpoly.Splits)
     (hp : ∀ μ, f.HasEigenvalue μ → p.IsRoot μ) :

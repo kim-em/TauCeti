@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Bivector.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clifford elements annihilated by generators
 
-An isotropic vector `a` annihilates, under left multiplication by `ι Q a`, every ordered product of
-generators in which it occurs as a factor and to whose factors it is orthogonal. Since a product of
-linearly independent generators is nonzero (`CliffordAlgebra.prod_map_ι_ofFn_ne_zero`), this
-produces nonzero elements of a Clifford algebra annihilated by a whole totally isotropic subspace,
-from which highest weight vectors of Clifford modules are built.
+An isotropic vector $`a` annihilates, under left multiplication by $`\iota Q a`, every ordered
+product of generators in which it occurs as a factor and to whose factors it is orthogonal. Since a
+product of linearly independent generators is nonzero
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.PBW")}`CliffordAlgebra.prod_map_ι_ofFn_ne_zero`),
+this produces nonzero elements of a Clifford algebra annihilated by a whole totally isotropic
+subspace, from which highest weight vectors of Clifford modules are built.
 
 On an element annihilated by a generator, a bivector involving that generator acts by a scalar read
 off from the polar form.
 
 ## Main results
 
-* `CliffordAlgebra.ι_mul_prod_map_ι_eq_zero`: an isotropic factor orthogonal to the other factors
-  annihilates the product from the left.
-* `CliffordAlgebra.bivector_mul_eq_smul_of_ι_mul_eq_zero_left` and
-  `CliffordAlgebra.bivector_mul_eq_smul_of_ι_mul_eq_zero_right`: the action of a bivector on an
-  element annihilated by one of its two vectors.
+* {forward}`CliffordAlgebra.ι_mul_prod_map_ι_eq_zero`: an isotropic factor orthogonal to the other
+  factors annihilates the product from the left.
+* {forward}`CliffordAlgebra.bivector_mul_eq_smul_of_ι_mul_eq_zero_left` and
+  {forward}`CliffordAlgebra.bivector_mul_eq_smul_of_ι_mul_eq_zero_right`: the action of a bivector
+  on an element annihilated by one of its two vectors.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
 -/
 
 public section
@@ -41,9 +45,9 @@ namespace CliffordAlgebra
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
   {Q : QuadraticForm R M}
 
-/-- **An isotropic factor annihilates the product from the left**, provided that it is orthogonal to
+/-- *An isotropic factor annihilates the product from the left*, provided that it is orthogonal to
 every factor: it moves past the factors preceding its occurrence at the cost of a sign, and then
-squares to `Q a = 0`. -/
+squares to {lean}`Q a = 0`. -/
 theorem ι_mul_prod_map_ι_eq_zero {l : List M} {a : M} (ha : a ∈ l) (hQ : Q a = 0)
     (hortho : ∀ x ∈ l, Q.IsOrtho a x) : ι Q a * (l.map (ι Q)).prod = 0 := by
   induction l with
@@ -57,8 +61,9 @@ theorem ι_mul_prod_map_ι_eq_zero {l : List M} {a : M} (ha : a ∈ l) (hQ : Q a
 
 variable [Invertible (2 : R)]
 
-/-- On an element annihilated by `ι Q a`, the bivector of `a` and `b` acts through half their polar
-form: `ι Q a` moves to the right of `ι Q b`, leaving the polar form behind. -/
+/-- On an element annihilated by {lean}`ι Q a`, the bivector of {lean}`a` and {lean}`b` acts through
+half their polar form: {lean}`ι Q a` moves to the right of {lean}`ι Q b`, leaving the polar form
+behind. -/
 theorem bivector_mul_eq_smul_of_ι_mul_eq_zero_left {a : M} {c : CliffordAlgebra Q}
     (hc : ι Q a * c = 0) (b : M) :
     bivector Q a b * c = (⅟(2 : R) * QuadraticMap.polar Q a b) • c := by
@@ -68,8 +73,8 @@ theorem bivector_mul_eq_smul_of_ι_mul_eq_zero_left {a : M} {c : CliffordAlgebra
   rw [bivector_def, smul_mul_assoc, sub_mul, hab, sub_mul, hba]
   simp [mul_smul, Algebra.algebraMap_eq_smul_one]
 
-/-- On an element annihilated by `ι Q b`, the bivector of `a` and `b` acts through minus half their
-polar form. -/
+/-- On an element annihilated by {lean}`ι Q b`, the bivector of {lean}`a` and {lean}`b` acts through
+minus half their polar form. -/
 theorem bivector_mul_eq_smul_of_ι_mul_eq_zero_right (a : M) {b : M} {c : CliffordAlgebra Q}
     (hc : ι Q b * c = 0) :
     bivector Q a b * c = -(⅟(2 : R) * QuadraticMap.polar Q a b) • c := by

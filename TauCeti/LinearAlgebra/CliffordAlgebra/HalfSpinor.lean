@@ -21,78 +21,92 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Conjugation
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
 import TauCeti.LinearAlgebra.Eigenspace.Involution
 import TauCeti.LinearAlgebra.End.Adjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clifford multiplication and the even action on the half-spinors of an oriented four-space
 
-Let `V` be an oriented real inner product space of dimension four, `Q v = -‖v‖²`, and let `W` be
-a finite-dimensional complex vector space with a real algebra map
-`ρ : CliffordAlgebra Q → End_ℂ W`; write `c(v) = ρ (ι Q v)`. The chirality element `Γ`
-(`CliffordAlgebra.chirality`) splits `W` into its `±1` eigenspaces `W⁺` and `W⁻`.
+Let $`V` be an oriented real inner product space of dimension four, $`Q(v) = -\|v\|^2`, and let $`W`
+be a finite-dimensional complex vector space with a real algebra map
+$`\rho : \operatorname{CliffordAlgebra}(Q) \to \operatorname{End}_{\mathbb{C}}(W)`; write
+$`c(v) = \rho(\iota(Q, v))`. The chirality element $`\Gamma` ({name}`CliffordAlgebra.chirality`)
+splits $`W` into its $`\pm1` eigenspaces $`W^+` and $`W^-`.
 
-This file proves the facts about `Γ` and the generators that the linearized Seiberg–Witten
-equations use; they hold for every such Clifford module. Each generator `c(v)` exchanges the two
-eigenspaces, and is injective for `v ≠ 0` since `c(v)² = -‖v‖²`, so the eigenspaces have the same
-dimension. The main result: for a nonzero
-`ψ` in one eigenspace, Clifford multiplication `v ↦ c(v) ψ` is a real-linear isomorphism of `V`
-onto the other eigenspace when the eigenspaces have complex dimension two. It is injective
-because `c(v) ψ = 0` forces `‖v‖² ψ = 0`, and both sides have real dimension four.
+This file proves the facts about $`\Gamma` and the generators that the linearized Seiberg–Witten
+equations use; they hold for every such Clifford module. Each generator $`c(v)` exchanges the two
+eigenspaces, and is injective for $`v \ne 0` since $`c(v)^2 = -\|v\|^2`, so the eigenspaces have the
+same dimension. The main result: for a nonzero $`\psi` in one eigenspace, Clifford multiplication
+$`v \mapsto c(v) \psi` is a real-linear isomorphism of $`V` onto the other eigenspace when the
+eigenspaces have complex dimension two. It is injective because $`c(v) \psi = 0` forces
+$`\|v\|^2 \psi = 0`, and both sides have real dimension four.
 
-When `W` is moreover a Hermitian Clifford module, that is, a complex inner product space on which
-the generators act skew-adjointly, `c(v)* = -c(v)`, the chirality `Γ` acts self-adjointly. On a
-complex inner product space, for a nonzero `ψ` in a two-dimensional eigenspace, a spinor `χ` of
-the opposite eigenspace with `Re ⟪c(v) ψ, χ⟫ = 0` for every `v` vanishes. This is the pointwise
-step of the unique-continuation argument for the cokernel of the linearized Seiberg–Witten map:
-the variations `a ↦ c(a) ψ` of the Dirac term force such a cokernel element to vanish at every
-point where `ψ ≠ 0`.
+When $`W` is moreover a Hermitian Clifford module, that is, a complex inner product space on which
+the generators act skew-adjointly, $`c(v)^* = -c(v)`, the chirality $`\Gamma` acts self-adjointly.
+On a complex inner product space, for a nonzero $`\psi` in a two-dimensional eigenspace, a spinor
+$`\chi` of the opposite eigenspace with $`\operatorname{Re} \langle c(v) \psi, \chi \rangle = 0` for
+every $`v` vanishes. This is the pointwise step of the unique-continuation argument for the cokernel
+of the linearized Seiberg–Witten map: the variations $`a \mapsto c(a) \psi` of the Dirac term force
+such a cokernel element to vanish at every point where $`\psi \ne 0`.
 
-The eigenspaces are stated for an arbitrary eigenvalue `ε`: `c(v)` maps the `ε`-eigenspace to
-the `-ε`-eigenspace, and the case `ε = 1` is `W⁺ → W⁻`.
+The eigenspaces are stated for an arbitrary eigenvalue $`\varepsilon`: $`c(v)` maps the
+$`\varepsilon`-eigenspace to the $`-\varepsilon`-eigenspace, and the case $`\varepsilon = 1` is
+$`W^+ \to W^-`.
 
-Since `Γ` commutes with every even Clifford element, the even subalgebra acts on each eigenspace
-`W^ε`. When `W^ε` has complex dimension two, Clifford conjugation `star` acts on it as the
-adjugate: for an even element `x`, `ρ(x*) = tr(ρ x) - ρ x` on `W^ε`. This holds on the generators
-`c(u) c(v)`, whose trace on `W^ε` is `-2 ⟪u, v⟫`, and propagates because both sides reverse
-products. Consequently `ρ(x* x) = det(ρ x)` on `W^ε`.
+Since $`\Gamma` commutes with every even Clifford element, the even subalgebra acts on each
+eigenspace $`W^{\varepsilon}`. When $`W^{\varepsilon}` has complex dimension two, Clifford
+conjugation {name}`star` acts on it as the adjugate: for an even element $`x`,
+$`\rho(x^*) = tr(\rho x) - \rho x` on $`W^{\varepsilon}`. This holds on the generators $`c(u) c(v)`,
+whose trace on $`W^{\varepsilon}` is $`-2 \langle u, v \rangle`, and propagates because both sides
+reverse products. Consequently $`\rho(x^* x) = \det(\rho x)` on $`W^{\varepsilon}`.
 
 ## Main definitions
 
-* `CliffordAlgebra.cliffordMulEquiv`: for a nonzero `ψ` in a two-dimensional eigenspace of
-  `Γ`, the real-linear isomorphism `v ↦ c(v) ψ` from `V` onto the opposite eigenspace.
-* `CliffordAlgebra.evenHalfSpinAction o ρ ε`: the even Clifford subalgebra acting on the
-  `ε`-eigenspace of `Γ`.
-* `CliffordAlgebra.halfSpinCliffordMul o ρ ε`: Clifford multiplication `v ↦ c(v)` from the
-  `ε`-eigenspace of `Γ` to the `-ε`-eigenspace, the odd Clifford action `W^± → W^∓`.
-* `CliffordAlgebra.halfSpinCliffordMulEquiv`: for `Q v ≠ 0`, the complex-linear equivalence
-  between opposite chirality spaces, with inverse `c(v) / Q(v)`.
+* {forward}`CliffordAlgebra.cliffordMulEquiv`: for a nonzero $`\psi` in a two-dimensional eigenspace
+  of $`\Gamma`, the real-linear isomorphism $`v \mapsto c(v) \psi` from $`V` onto the opposite
+  eigenspace.
+* {forward}`CliffordAlgebra.evenHalfSpinAction`: for an orientation $`o`, a Clifford module
+  $`\rho` and $`\varepsilon \in \mathbb{C}`, the even Clifford subalgebra acting on the
+  $`\varepsilon`-eigenspace of $`\Gamma`.
+* {forward}`CliffordAlgebra.halfSpinCliffordMul`: for $`o`, $`\rho` and $`\varepsilon` as above,
+  Clifford multiplication $`v \mapsto c(v)` from the $`\varepsilon`-eigenspace of $`\Gamma` to
+  the $`-\varepsilon`-eigenspace, the odd Clifford action $`W^{\pm} \to W^{\mp}`.
+* {forward}`CliffordAlgebra.halfSpinCliffordMulEquiv`: for $`Q v \ne 0`, the complex-linear
+  equivalence between opposite chirality spaces, with inverse $`c(v) / Q(v)`.
 
 ## Main results
 
-* `CliffordAlgebra.isSelfAdjoint_map_chirality`: `Γ* = Γ`.
-* `CliffordAlgebra.trace_evenHalfSpinAction_ι_bilin`: `tr (c(u) c(v)) = -⟪u, v⟫ dim W^ε`.
-* `CliffordAlgebra.evenHalfSpinAction_reverseEven`: in complex dimension two, Clifford
-  conjugation (on the even subalgebra, `CliffordAlgebra.reverseEven`) acts on `W^ε` as the
-  adjugate, and `CliffordAlgebra.evenHalfSpinAction_reverseEven_mul_self`: `x* x` acts by
-  `det (ρ x)`; `CliffordAlgebra.map_star_apply_of_mem_even` and
-  `CliffordAlgebra.map_star_mul_self_apply_of_mem_even` state both on vectors.
-* `CliffordAlgebra.map_ι_apply_mem_eigenspace_chirality_neg`: `c(v)` maps the `ε`-eigenspace of
-  `Γ` into the `-ε`-eigenspace.
-* `Orientation.ι_apply_bivectorExterior_apply_of_hodgeStar_eq_self`:
-  `c(v) c₂(β) ψ = -2 c(v ⌟ β) ψ` for a positive half-spinor `ψ` and a self-dual `β`, where
-  `v ⌟ β` is `TauCeti.twoVectorContraction β v`.
-* `CliffordAlgebra.finrank_eigenspace_chirality_neg`: the two eigenspaces have the same
+* {forward}`CliffordAlgebra.isSelfAdjoint_map_chirality`: $`\Gamma^* = \Gamma`.
+* {forward}`CliffordAlgebra.trace_evenHalfSpinAction_ι_bilin`:
+  $`\operatorname{tr}(c(u) c(v)) = -\langle u, v \rangle \dim W^{\varepsilon}`.
+* {forward}`CliffordAlgebra.evenHalfSpinAction_reverseEven`: in complex dimension two, Clifford
+  conjugation (on the even subalgebra, {name}`CliffordAlgebra.reverseEven`) acts on
+  $`W^{\varepsilon}` as the adjugate, and
+  {forward}`CliffordAlgebra.evenHalfSpinAction_reverseEven_mul_self`: $`x^* x` acts by
+  $`\det(\rho(x))`; {forward}`CliffordAlgebra.map_star_apply_of_mem_even` and
+  {forward}`CliffordAlgebra.map_star_mul_self_apply_of_mem_even` state both on vectors.
+* {forward}`CliffordAlgebra.map_ι_apply_mem_eigenspace_chirality_neg`: $`c(v)` maps the
+  $`\varepsilon`-eigenspace of $`\Gamma` into the $`-\varepsilon`-eigenspace.
+* {forward}`Orientation.ι_apply_bivectorExterior_apply_of_hodgeStar_eq_self`:
+  $`c(v) c_2(\beta) \psi = -2 c(v \lrcorner \beta) \psi` for a positive half-spinor $`\psi` and a
+  self-dual $`\beta`, where $`v \lrcorner \beta` is
+  $`\operatorname{twoVectorContraction}(\beta, v)`.
+* {forward}`CliffordAlgebra.finrank_eigenspace_chirality_neg`: the two eigenspaces have the same
   dimension.
-* `CliffordAlgebra.exists_ne_zero_eigenspace_chirality`: every nontrivial complex Clifford module
-  has a nonzero vector in the `ε`-eigenspace of `Γ` for `ε ^ 2 = 1`.
-* `CliffordAlgebra.eq_zero_of_forall_re_inner_map_ι_apply_eq_zero`: if
-  `Re ⟪c(v) ψ, χ⟫ = 0` for all `v`, with `ψ ≠ 0` in a two-dimensional `ε`-eigenspace and `χ` in
-  the opposite eigenspace, then `χ = 0`.
+* {forward}`CliffordAlgebra.exists_ne_zero_eigenspace_chirality`: every nontrivial complex Clifford
+  module has a nonzero vector in the $`\varepsilon`-eigenspace of $`\Gamma` for
+  $`\varepsilon^2 = 1`.
+* {forward}`CliffordAlgebra.eq_zero_of_forall_re_inner_map_ι_apply_eq_zero`: if
+  $`\operatorname{Re} \langle c(v) \psi, \chi \rangle = 0` for all $`v`, with $`\psi \ne 0` in a
+  two-dimensional $`\varepsilon`-eigenspace and $`\chi` in the opposite eigenspace, then
+  $`\chi = 0`.
 
 ## References
 
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1 and §5.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section
@@ -107,10 +121,11 @@ open scoped InnerProductSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (finrank ℝ V = 4)]
   {Q : QuadraticForm ℝ V} (o : Orientation ℝ V (Fin 4))
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance : FiniteDimensional ℝ V := .of_fact_finrank_eq_succ 3
 
-/-- The chirality element acts self-adjointly on a Hermitian Clifford module: `Γ* = Γ`. -/
+/-- The chirality element acts self-adjointly on a Hermitian Clifford module: $`\Gamma^* = \Gamma`.
+-/
 theorem isSelfAdjoint_map_chirality {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W]
     [FiniteDimensional ℂ W] {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W}
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v)) :
@@ -125,14 +140,14 @@ open scoped RealInnerProductSpace
 variable {W : Type*} [AddCommGroup W] [Module ℂ W] (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W)
   (ε : ℂ)
 
-/-- Even Clifford elements preserve every eigenspace of `Γ`. -/
+/-- Even Clifford elements preserve every eigenspace of $`\Gamma`. -/
 theorem mapsTo_eigenspace_chirality_of_mem_even {x : CliffordAlgebra Q} (hx : x ∈ even Q) :
     Set.MapsTo (ρ x) (eigenspace (ρ (chirality Q o)) ε) (eigenspace (ρ (chirality Q o)) ε) :=
   fun _ hψ ↦ mapsTo_genEigenspace_of_comm ((commute_chirality_of_mem_even o hx).map ρ) ε 1 hψ
 
-/-- **The even Clifford subalgebra acting on an eigenspace of `Γ`**: an even element `x` acts
-on the `ε`-eigenspace `W^ε` by the restriction of `ρ x`. For `ε = ±1` this is the action on the
-half-spinors `W^±`. -/
+/-- *The even Clifford subalgebra acting on an eigenspace of $`\Gamma`*: an even element $`x` acts
+on the {lean}`ε`-eigenspace $`W^{\varepsilon}` by the restriction of $`\rho x`. For
+$`\varepsilon = \pm1` this is the action on the half-spinors $`W^{\pm}`. -/
 def evenHalfSpinAction : even Q →ₐ[ℝ] Module.End ℂ (eigenspace (ρ (chirality Q o)) ε) where
   toFun x := (ρ x).restrict fun _ hψ ↦ mapsTo_eigenspace_chirality_of_mem_even o ρ ε x.property hψ
   map_one' := by ext; simp
@@ -141,7 +156,7 @@ def evenHalfSpinAction : even Q →ₐ[ℝ] Module.End ℂ (eigenspace (ρ (chir
   map_add' x y := by ext; simp
   commutes' r := by ext; simp [Algebra.algebraMap_eq_smul_one]
 
-/-- `evenHalfSpinAction` is the restriction of the Clifford action. -/
+/-- {name}`evenHalfSpinAction` is the restriction of the Clifford action. -/
 @[simp]
 theorem coe_evenHalfSpinAction_apply (x : even Q) (ψ : eigenspace (ρ (chirality Q o)) ε) :
     (evenHalfSpinAction o ρ ε x ψ : W) = ρ x ψ :=
@@ -157,9 +172,10 @@ private theorem trace_evenHalfSpinAction_smul (r : ℝ) (x : even Q) :
       r * LinearMap.trace ℂ _ (evenHalfSpinAction o ρ ε x) := by
   simp [← Complex.coe_smul]
 
-/-- The trace of `c(u) c(v)` on an eigenspace of `Γ` is symmetric in `u` and `v`: writing
-`Q e c(u) c(v) = (c(u) c(e)) (c(e) c(v))` for a vector `e` orthogonal to `u` and `v`, cyclicity of
-the trace exchanges the two factors, and `e` anticommutes past `u` and `v`. -/
+/-- The trace of $`c(u) c(v)` on an eigenspace of $`\Gamma` is symmetric in {lean}`u` and {lean}`v`:
+writing $`Q(e) c(u) c(v) = (c(u) c(e)) (c(e) c(v))` for a vector $`e` orthogonal to {lean}`u` and
+{lean}`v`, cyclicity of the trace exchanges the two factors, and $`e` anticommutes past {lean}`u`
+and {lean}`v`. -/
 private theorem trace_evenHalfSpinAction_ι_bilin_comm (u v : V) :
     LinearMap.trace ℂ _ (evenHalfSpinAction o ρ ε ((even.ι Q).bilin u v)) =
       LinearMap.trace ℂ _ (evenHalfSpinAction o ρ ε ((even.ι Q).bilin v u)) := by
@@ -184,7 +200,9 @@ private theorem trace_evenHalfSpinAction_ι_bilin_comm (u v : V) :
     trace_evenHalfSpinAction_smul] at h
   exact mul_left_cancel₀ (by exact_mod_cast hQe) h
 
-/-- **The trace of `c(u) c(v)` on an eigenspace of `Γ`** is `-⟪u, v⟫` times its dimension. -/
+/-- *The trace of $`c(u) c(v)` on an eigenspace of $`\Gamma`* is {lean}`-⟪u, v⟫` times its
+dimension.
+-/
 theorem trace_evenHalfSpinAction_ι_bilin (u v : V) :
     LinearMap.trace ℂ _ (evenHalfSpinAction o ρ ε ((even.ι Q).bilin u v)) =
       -⟪u, v⟫ * finrank ℂ (eigenspace (ρ (chirality Q o)) ε) := by
@@ -203,8 +221,8 @@ theorem trace_evenHalfSpinAction_ι_bilin (u v : V) :
   push_cast at h
   linear_combination h / 2
 
-/-- In complex dimension two, `c(v) c(u)` acts on an eigenspace of `Γ` as the adjugate
-`tr T - T` of the action `T` of `c(u) c(v)`. -/
+/-- In complex dimension two, $`c(v) c(u)` acts on an eigenspace of $`\Gamma` as the adjugate
+$`\operatorname{tr} T - T` of the action $`T` of $`c(u) c(v)`. -/
 private theorem evenHalfSpinAction_ι_bilin_swap
     (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)) ε) = 2) (u v : V) :
     evenHalfSpinAction o ρ ε ((even.ι Q).bilin v u) =
@@ -218,10 +236,12 @@ private theorem evenHalfSpinAction_ι_bilin_swap
   push_cast
   ring_nf
 
-/-- **Clifford conjugation acts as the adjugate** on an eigenspace `W^ε` of `Γ` of complex
-dimension two: for an even element `x`, `ρ(x*) = tr (ρ x) - ρ x` on `W^ε`, where on the even
-subalgebra Clifford conjugation is the reversal `CliffordAlgebra.reverseEven`. Both sides reverse
-products, and they agree on the generators. -/
+/-- *Clifford conjugation acts as the adjugate* on an eigenspace $`W^{\varepsilon}` of $`\Gamma` of
+complex dimension two: for an even element {lean}`x`,
+$`\rho(x^*) = \operatorname{tr}(\rho(x)) - \rho(x)` on $`W^{\varepsilon}`, where on the even
+subalgebra Clifford conjugation is the reversal {name}`CliffordAlgebra.reverseEven`. Both sides
+reverse products, and they agree on the generators.
+-/
 theorem evenHalfSpinAction_reverseEven
     (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)) ε) = 2) (x : even Q) :
     evenHalfSpinAction o ρ ε (reverseEven Q x) =
@@ -252,17 +272,19 @@ theorem evenHalfSpinAction_reverseEven
       evenHalfSpinAction_ι_bilin_swap o ρ ε hQ h₂,
       LinearMap.trace_mul_smul_one_sub_mul_of_finrank_eq_two h₂]
 
-/-- Clifford conjugation acts as the adjugate on an eigenspace `W^ε` of `Γ` of complex dimension
-two, pointwise: for an even element `x` and `ψ ∈ W^ε`, `ρ(x*) ψ = tr (ρ x) ψ - ρ x ψ`, where the
-trace is that of `ρ x` on `W^ε`. -/
+/-- Clifford conjugation acts as the adjugate on an eigenspace $`W^{\varepsilon}` of $`\Gamma` of
+complex dimension two, pointwise: for an even element {lean}`x` and $`\psi \in W^{\varepsilon}`,
+$`\rho(x^*) \psi = \operatorname{tr}(\rho(x)) \psi - \rho(x) \psi`, where the trace is that of
+{lean}`ρ x` on $`W^{\varepsilon}`. -/
 theorem map_star_apply_of_mem_even (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)) ε) = 2)
     {x : CliffordAlgebra Q} (hx : x ∈ even Q) (ψ : eigenspace (ρ (chirality Q o)) ε) :
     ρ (star x) ψ = LinearMap.trace ℂ _ (evenHalfSpinAction o ρ ε ⟨x, hx⟩) • (ψ : W) - ρ x ψ := by
   rw [← reverse_eq_star_of_mem_even ⟨x, hx⟩]
   simpa using congrArg (fun T ↦ (T ψ : W)) (evenHalfSpinAction_reverseEven o ρ ε hQ h₂ ⟨x, hx⟩)
 
-/-- **The Clifford norm acts by the determinant** on an eigenspace `W^ε` of `Γ` of complex
-dimension two: for an even element `x`, `x* x` acts on `W^ε` as `det (ρ x)`. -/
+/-- *The Clifford norm acts by the determinant* on an eigenspace $`W^{\varepsilon}` of $`\Gamma` of
+complex dimension two: for an even element {lean}`x`, {lean}`x* x` acts on $`W^{\varepsilon}` as
+$`\det(\rho(x))`. -/
 theorem evenHalfSpinAction_reverseEven_mul_self
     (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)) ε) = 2) (x : even Q) :
     evenHalfSpinAction o ρ ε (reverseEven Q x * x) =
@@ -270,8 +292,9 @@ theorem evenHalfSpinAction_reverseEven_mul_self
   rw [← LinearMap.trace_smul_one_sub_mul_self_of_finrank_eq_two h₂,
     ← evenHalfSpinAction_reverseEven o ρ ε hQ h₂, ← map_mul]
 
-/-- The Clifford norm acts by the determinant on an eigenspace `W^ε` of `Γ` of complex dimension
-two, pointwise: for an even element `x` and `ψ ∈ W^ε`, `ρ(x* x) ψ = det (ρ x) ψ`. -/
+/-- The Clifford norm acts by the determinant on an eigenspace $`W^{\varepsilon}` of $`\Gamma` of
+complex dimension two, pointwise: for an even element {lean}`x` and $`\psi \in W^{\varepsilon}`,
+$`\rho(x^* x) \psi = \det(\rho(x)) \psi`. -/
 theorem map_star_mul_self_apply_of_mem_even
     (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)) ε) = 2) {x : CliffordAlgebra Q}
     (hx : x ∈ even Q) (ψ : eigenspace (ρ (chirality Q o)) ε) :
@@ -290,8 +313,9 @@ section Module
 variable {W : Type*} [AddCommGroup W] [Module ℂ W] {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W}
 
 omit hQ in
-/-- Clifford multiplication exchanges the eigenspaces of `Γ`: `c(v)` maps the `ε`-eigenspace into
-the `-ε`-eigenspace. In particular it maps `W⁺` to `W⁻` and `W⁻` to `W⁺`. -/
+/-- Clifford multiplication exchanges the eigenspaces of $`\Gamma`: $`c(v)` maps the
+{lean}`ε`-eigenspace into the $`-\varepsilon`-eigenspace. In particular it maps $`W^+` to $`W^-` and
+$`W^-` to $`W^+`. -/
 theorem map_ι_apply_mem_eigenspace_chirality_neg {ε : ℂ} {ψ : W}
     (hψ : ψ ∈ eigenspace (ρ (chirality Q o)) ε) (v : V) :
     ρ (ι Q v) ψ ∈ eigenspace (ρ (chirality Q o)) (-ε) := by
@@ -309,9 +333,10 @@ theorem map_ι_apply_map_ι_apply_mem_eigenspace_chirality {ε : ℂ} {ψ : W}
 
 variable (ρ) in
 omit hQ in
-/-- **Clifford multiplication between the eigenspaces of `Γ`**: `c(v)` restricted to the
-`ε`-eigenspace, as a complex-linear map to the `-ε`-eigenspace, depending real-linearly on `v`.
-For `ε = 1` this is the odd Clifford action `W⁺ → W⁻`, and for `ε = -1` it is `W⁻ → W⁺`. -/
+/-- *Clifford multiplication between the eigenspaces of $`\Gamma`*: $`c(v)` restricted to the
+{lean}`ε`-eigenspace, as a complex-linear map to the $`-\varepsilon`-eigenspace, depending
+real-linearly on $`v`. For $`\varepsilon = 1` this is the odd Clifford action $`W^+ \to W^-`, and
+for $`\varepsilon = -1` it is $`W^- \to W^+`. -/
 def halfSpinCliffordMul (ε : ℂ) :
     V →ₗ[ℝ] eigenspace (ρ (chirality Q o)) ε →ₗ[ℂ] eigenspace (ρ (chirality Q o)) (-ε) where
   toFun v := (ρ (ι Q v)).restrict fun _ hψ ↦ map_ι_apply_mem_eigenspace_chirality_neg o hψ v
@@ -319,17 +344,18 @@ def halfSpinCliffordMul (ε : ℂ) :
   map_smul' r v := by ext; simp
 
 omit hQ in
-/-- `halfSpinCliffordMul` is the restriction of Clifford multiplication. -/
+/-- {name}`halfSpinCliffordMul` is the restriction of Clifford multiplication. -/
 @[simp]
 theorem coe_halfSpinCliffordMul_apply_apply (ε : ℂ) (v : V)
     (ψ : eigenspace (ρ (chirality Q o)) ε) :
     (halfSpinCliffordMul o ρ ε v ψ : W) = ρ (ι Q v) ψ :=
   (rfl)
 
-/-- **Clifford multiplication by a vector after a self-dual two-form**: on a positive half-spinor
-`ψ`, `c(v) c₂(β) ψ = -2 c(v ⌟ β) ψ` for self-dual `β`. Indeed `c(v) ψ` is a negative half-spinor,
-which the self-dual `β` annihilates, and `⁅c₂(β), c(v)⁆ = 2 c(v ⌟ β)`
-(`TauCeti.bivectorExterior_lie_ι_of_eq_neg_norm_sq`). -/
+/-- *Clifford multiplication by a vector after a self-dual two-form*: on a positive half-spinor
+{lean}`ψ`, $`c(v) c_2(\beta) \psi = -2 c(v \lrcorner \beta) \psi` for self-dual {lean}`β`. Indeed
+$`c(v) \psi` is a negative half-spinor, which the self-dual {lean}`β` annihilates, and
+$`[c_2(\beta), c(v)] = 2 c(v \lrcorner \beta)`
+({name}`TauCeti.bivectorExterior_lie_ι_of_eq_neg_norm_sq`). -/
 theorem _root_.Orientation.ι_apply_bivectorExterior_apply_of_hodgeStar_eq_self
     (hkl : 2 + 2 = finrank ℝ V) {β : ⋀[ℝ]^2 V} (hβ : o.hodgeStar hkl β = β)
     (ψ : positiveHalfSpinors o ρ) (v : V) :
@@ -354,7 +380,7 @@ omit hQ
 variable (ρ) (ε : ℂ)
 
 /-- Clifford multiplication by a nonisotropic vector, as an equivalence between opposite
-chirality spaces. The inverse is Clifford multiplication divided by `Q v`. -/
+chirality spaces. The inverse is Clifford multiplication divided by {lean}`Q v`. -/
 def halfSpinCliffordMulEquiv {v : V} (hv : Q v ≠ 0) :
     eigenspace (ρ (chirality Q o)) ε ≃ₗ[ℂ] eigenspace (ρ (chirality Q o)) (-ε) where
   toLinearMap := halfSpinCliffordMul o ρ ε v
@@ -385,7 +411,7 @@ theorem coe_halfSpinCliffordMulEquiv_apply {v : V} (hv : Q v ≠ 0)
     (halfSpinCliffordMulEquiv o ρ ε hv ψ : W) = ρ (ι Q v) ψ :=
   coe_halfSpinCliffordMul_apply_apply o (ρ := ρ) ε v ψ
 
-/-- The inverse chiral symbol has opposite source and target and is `c(v) / Q(v)`. -/
+/-- The inverse chiral symbol has opposite source and target and is $`c(v) / Q(v)`. -/
 @[simp]
 theorem coe_halfSpinCliffordMulEquiv_symm_apply {v : V} (hv : Q v ≠ 0)
     (χ : eigenspace (ρ (chirality Q o)) (-ε)) :
@@ -393,7 +419,7 @@ theorem coe_halfSpinCliffordMulEquiv_symm_apply {v : V} (hv : Q v ≠ 0)
       (Q v : ℂ)⁻¹ • ρ (ι Q v) χ :=
   (rfl)
 
-/-- With the negative metric convention, the inverse chiral symbol is `-c(v) / ‖v‖²`. -/
+/-- With the negative metric convention, the inverse chiral symbol is $`-c(v) / \|v\|^2`. -/
 theorem coe_halfSpinCliffordMulEquiv_symm_apply_of_neg_norm_sq
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) {v : V} (hv : v ≠ 0)
     (χ : eigenspace (ρ (chirality Q o)) (-ε)) :
@@ -405,7 +431,7 @@ end ChiralEquiv
 
 variable (ρ) in
 omit hQ in
-/-- The two eigenspaces of `Γ` have the same dimension: `dim W⁻ = dim W⁺`. -/
+/-- The two eigenspaces of $`\Gamma` have the same dimension: $`\dim W^- = \dim W^+`. -/
 theorem finrank_eigenspace_chirality_neg (ε : ℂ) :
     finrank ℂ (eigenspace (ρ (chirality Q o)) (-ε)) =
       finrank ℂ (eigenspace (ρ (chirality Q o)) ε) := by
@@ -426,8 +452,8 @@ theorem finrank_eigenspace_chirality_neg (ε : ℂ) :
     exact (halfSpinCliffordMulEquiv o ρ ε hv).finrank_eq.symm
 
 variable (ρ) in
-/-- **Every nontrivial complex Clifford module has a nonzero half-spinor** in the `ε`-eigenspace
-of `Γ` for `ε = ±1` (`hε : ε ^ 2 = 1`), when `Q v = -‖v‖²`. -/
+/-- *Every nontrivial complex Clifford module has a nonzero half-spinor* in the {lean}`ε`-eigenspace
+of $`\Gamma` for $`\varepsilon = \pm1` ({lean}`hε : ε ^ 2 = 1`), when $`Q(v) = -\|v\|^2`. -/
 theorem exists_ne_zero_eigenspace_chirality [Nontrivial W] {ε : ℂ} (hε : ε ^ 2 = 1) :
     ∃ ψ : eigenspace (ρ (chirality Q o)) ε, (ψ : W) ≠ 0 := by
   have : Nontrivial V := Module.nontrivial_of_finrank_eq_succ (Fact.out : finrank ℝ V = 4)
@@ -447,10 +473,10 @@ theorem exists_ne_zero_eigenspace_chirality [Nontrivial W] {ε : ℂ} (hε : ε 
 
 variable [FiniteDimensional ℂ W]
 
-/-- **Clifford multiplication by a nonzero spinor is a real isomorphism.** For a nonzero `ψ` in
-the `ε`-eigenspace of `Γ`, when that eigenspace has complex dimension two, the real-linear map
-`v ↦ c(v) ψ` is an isomorphism from `V` onto the `-ε`-eigenspace. For `ε = 1` this identifies
-`V` with `W⁻`. -/
+/-- *Clifford multiplication by a nonzero spinor is a real isomorphism.* For a nonzero {lean}`ψ` in
+the {lean}`ε`-eigenspace of $`\Gamma`, when that eigenspace has complex dimension two, the
+real-linear map $`v \mapsto c(v) \psi` is an isomorphism from {lean}`V` onto the
+$`-\varepsilon`-eigenspace. For $`\varepsilon = 1` this identifies {lean}`V` with $`W^-`. -/
 def cliffordMulEquiv {ε : ℂ} {ψ : W} (hψ : ψ ∈ eigenspace (ρ (chirality Q o)) ε) (hψ₀ : ψ ≠ 0)
     (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)) ε) = 2) :
     V ≃ₗ[ℝ] eigenspace (ρ (chirality Q o)) (-ε) :=
@@ -463,7 +489,7 @@ def cliffordMulEquiv {ε : ℂ} {ψ : W} (hψ : ψ ∈ eigenspace (ρ (chirality
     (by rw [finrank_real_of_complex, finrank_eigenspace_chirality_neg o ρ, h₂,
       (Fact.out : finrank ℝ V = 4)])
 
-/-- `cliffordMulEquiv` is Clifford multiplication: it sends `v` to `c(v) ψ`. -/
+/-- {name}`cliffordMulEquiv` is Clifford multiplication: it sends {lean}`v` to $`c(v) \psi`. -/
 @[simp]
 theorem coe_cliffordMulEquiv_apply {ε : ℂ} {ψ : W} (hψ : ψ ∈ eigenspace (ρ (chirality Q o)) ε)
     (hψ₀ : ψ ≠ 0) (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)) ε) = 2) (v : V) :
@@ -493,10 +519,11 @@ end Topology
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
   {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W}
 
-/-- If a spinor `χ` in the `-ε`-eigenspace of `Γ` is real-orthogonal to every Clifford multiple
-`c(v) ψ` of a nonzero `ψ` in a two-dimensional `ε`-eigenspace, then `χ = 0`. For `ε = 1`: a
-negative spinor with `Re ⟪c(v) ψ, χ⟫ = 0` for all `v` vanishes when the positive spinor `ψ` is
-nonzero. -/
+/-- If a spinor {lean}`χ` in the $`-\varepsilon`-eigenspace of $`\Gamma` is real-orthogonal to every
+Clifford multiple $`c(v) \psi` of a nonzero {lean}`ψ` in a two-dimensional {lean}`ε`-eigenspace,
+then $`\chi = 0`. For $`\varepsilon = 1`: a negative spinor with
+$`\operatorname{Re} \langle c(v) \psi, \chi \rangle = 0` for all $`v` vanishes when the positive
+spinor {lean}`ψ` is nonzero. -/
 theorem eq_zero_of_forall_re_inner_map_ι_apply_eq_zero {ε : ℂ} {ψ χ : W}
     (hψ : ψ ∈ eigenspace (ρ (chirality Q o)) ε) (hψ₀ : ψ ≠ 0)
     (h₂ : finrank ℂ (eigenspace (ρ (chirality Q o)) ε) = 2)

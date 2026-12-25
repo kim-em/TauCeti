@@ -8,47 +8,58 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.GSpin.CliffordGroup
 public import TauCeti.LinearAlgebra.CliffordAlgebra.HyperbolicPair
 import TauCeti.LinearAlgebra.CliffordAlgebra.GSpin.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hyperbolic torus in the general spin group
 
-Let `Q` be a quadratic form over a commutative ring `R`, in every characteristic. This file shows
+Let $`Q` be a quadratic form over a commutative ring $`R`, in every characteristic. This file shows
 that the torus of a family of mutually orthogonal hyperbolic pairs lies in the general spin group
-`GSpin(Q)` (`CliffordAlgebra.specialCliffordGroup`), and computes its general spin norm
-`ν(g) = reverse(g) g`:
+$`\operatorname{GSpin}(Q)` ({name}`CliffordAlgebra.specialCliffordGroup`), and computes its general
+spin norm $`\nu(g) = \operatorname{reverse}(g)\, g`:
 
-* for a hyperbolic pair `(e, f)` (`Q e = Q f = 0`, `polar Q e f = 1`), the unit
-  `u(t) = t e f + f e` lies in `GSpin(Q)`, with `ν(u(t)) = t`, and when `ι` and the scalars embed
-  its vector action is the torus `diag(t, t⁻¹)` of the hyperbolic plane
-  (`TauCeti.QuadraticMap.hyperbolicPairTorus`);
-* for a family `(e_i, f_i)` of mutually orthogonal hyperbolic pairs, the homomorphism
-  `(c, a) ↦ c ∏ u_i(a_i)` (`CliffordAlgebra.hyperbolicTorus`) takes values in `GSpin(Q)`
-  (`CliffordAlgebra.specialHyperbolicTorus`), with `ν(c ∏ u_i(a_i)) = c² ∏ a_i`, and the
-  elements `s⁻¹ u_i(s²)` lie in `Spin(Q)` (`CliffordAlgebra.normOneSpinGroup`).
+* for a hyperbolic pair $`(e, f)` ($`Q(e) = Q(f) = 0`, $`\operatorname{polar}(Q, e, f) = 1`), the
+  unit $`u(t) = t e f + f e` lies in $`\operatorname{GSpin}(Q)`, with $`\nu(u(t)) = t`, and when
+  $`\iota` and the scalars embed its vector action is the torus $`\operatorname{diag}(t, t^{-1})` of
+  the hyperbolic plane ({name}`TauCeti.QuadraticMap.hyperbolicPairTorus`);
+* for a family $`(e_i, f_i)` of mutually orthogonal hyperbolic pairs, the homomorphism
+  $`(c, a) \mapsto c \prod u_i(a_i)` ({name}`CliffordAlgebra.hyperbolicTorus`) takes values in
+  $`\operatorname{GSpin}(Q)` ({forward}`CliffordAlgebra.specialHyperbolicTorus`), with
+  $`\nu(c \prod u_i(a_i)) = c^2 \prod a_i`, and the elements $`s^{-1} u_i(s^2)` lie in
+  $`\operatorname{Spin}(Q)` ({name}`CliffordAlgebra.normOneSpinGroup`).
 
-The central scalars `c`, with `ν(c) = c²`, are in
-`TauCeti.LinearAlgebra.CliffordAlgebra.GSpin.Scalar`.
+The central scalars $`c`, with $`\nu(c) = c^2`, are in
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.GSpin.Scalar`.
 
-For the standard split forms `TauCeti.splitEvenForm` and `TauCeti.splitOddForm`, whose coordinate
-hyperbolic pairs form such a family, this homomorphism is intended as the split torus of the
-general spin group, with `ν = 2ε₀ + ε₁ + ⋯ + ε_n` on it; for the odd split form,
-`s ↦ s⁻¹ u_n(s²)` is the cocharacter intended as the coroot of `ε_n`. This file proves neither
-that the homomorphism is a split maximal torus nor any root datum statement.
+For the standard split forms
+{name (scope := "TauCeti.RepresentationTheory.Spin.Polarization.Split.Even")}`TauCeti.splitEvenForm`
+and
+{name (scope := "TauCeti.RepresentationTheory.Spin.Polarization.Split.Odd")}`TauCeti.splitOddForm`,
+whose coordinate hyperbolic pairs form such a family, this homomorphism is intended as the split
+torus of the general spin group, with
+$`\nu = 2\varepsilon_0 + \varepsilon_1 + \cdots + \varepsilon_n` on it; for the odd split form,
+$`s \mapsto s^{-1} u_n(s^2)` is the cocharacter intended as the coroot of $`\varepsilon_n`. This
+file proves neither that the homomorphism is a split maximal torus nor any root datum statement.
 
 ## Main declarations
 
-* `CliffordAlgebra.hyperbolicPairUnitsHom_mem_specialCliffordGroup`: `u(t) ∈ GSpin(Q)`.
-* `CliffordAlgebra.cliffordGroupToOrthogonal_hyperbolicPairUnitsHom`: the vector action of `u(t)`
-  is `diag(t, t⁻¹)`.
-* `CliffordAlgebra.specialHyperbolicTorus`: the torus `(c, a) ↦ c ∏ u_i(a_i)` as a homomorphism to
-  `GSpin(Q)`.
-* `CliffordAlgebra.specialCliffordGroupNorm_specialHyperbolicTorus`: `ν(c ∏ u_i(a_i)) = c² ∏ a_i`.
-* `CliffordAlgebra.hyperbolicTorus_inv_mulSingle_sq_mem_normOneSpinGroup`: `s⁻¹ u_i(s²) ∈ Spin(Q)`.
+* {forward}`CliffordAlgebra.hyperbolicPairUnitsHom_mem_specialCliffordGroup`:
+  $`u(t) \in \operatorname{GSpin}(Q)`.
+* {forward}`CliffordAlgebra.cliffordGroupToOrthogonal_hyperbolicPairUnitsHom`: the vector action of
+  $`u(t)` is $`\operatorname{diag}(t, t^{-1})`.
+* {forward}`CliffordAlgebra.specialHyperbolicTorus`: the torus $`(c, a) \mapsto c \prod u_i(a_i)` as
+  a homomorphism to $`\operatorname{GSpin}(Q)`.
+* {forward}`CliffordAlgebra.specialCliffordGroupNorm_specialHyperbolicTorus`:
+  $`\nu(c \prod u_i(a_i)) = c^2 \prod a_i`.
+* {forward}`CliffordAlgebra.hyperbolicTorus_inv_mulSingle_sq_mem_normOneSpinGroup`:
+  $`s^{-1} u_i(s^2) \in \operatorname{Spin}(Q)`.
 
 ## References
 
-* B. Conrad, *Reductive group schemes*, Appendix C, §C.4.
-* M. Asgari, *Local L-functions for split spinor groups*, Canad. J. Math. 54 (2002), §2.
+* B. Conrad, _Reductive group schemes_, Appendix C, §C.4.
+* M. Asgari, _Local L-functions for split spinor groups_, Canad. J. Math. 54 (2002), §2.
 -/
 
 public section
@@ -65,21 +76,21 @@ section Pair
 
 variable {e f : M}
 
-/-- Conjugation by `u(t)` maps vectors to vectors. -/
+/-- Conjugation by $`u(t)` maps vectors to vectors. -/
 private theorem hyperbolicPairUnitsHom_mul_ι_mul_inv_mem_range (he : Q e = 0) (hf : Q f = 0)
     (hef : polar Q e f = 1) (t : Rˣ) (m : M) :
     ↑(hyperbolicPairUnitsHom he hef t) * ι Q m * ↑(hyperbolicPairUnitsHom he hef t)⁻¹ ∈
       LinearMap.range (ι Q) :=
   ⟨_, (hyperbolicPairUnitsHom_mul_ι_mul_inv he hf hef t m).symm⟩
 
-/-- The unit `u(t)` is even. -/
+/-- The unit $`u(t)` is even. -/
 private theorem coe_hyperbolicPairUnitsHom_mem_even (he : Q e = 0) (hef : polar Q e f = 1)
     (t : Rˣ) :
     ((hyperbolicPairUnitsHom he hef t : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q) ∈ even Q := by
   rw [coe_hyperbolicPairUnitsHom]
   exact hyperbolicPairScaling_mem_even _
 
-/-- **For a hyperbolic pair, `u(t) = t e f + f e` lies in the general spin group.** -/
+/-- *For a hyperbolic pair, $`u(t) = t e f + f e` lies in the general spin group.* -/
 theorem hyperbolicPairUnitsHom_mem_specialCliffordGroup (he : Q e = 0) (hf : Q f = 0)
     (hef : polar Q e f = 1) (t : Rˣ) :
     hyperbolicPairUnitsHom he hef t ∈ specialCliffordGroup Q := by
@@ -89,7 +100,7 @@ theorem hyperbolicPairUnitsHom_mem_specialCliffordGroup (he : Q e = 0) (hf : Q f
   rw [map_inv (hyperbolicPairUnitsHom he hef) t, inv_inv] at h
   exact h
 
-/-- The general spin norm of `u(t)` is `ν(u(t)) = t`. -/
+/-- The general spin norm of $`u(t)` is $`\nu(u(t)) = t`. -/
 theorem specialCliffordGroupNorm_hyperbolicPairUnitsHom (he : Q e = 0) (hf : Q f = 0)
     (hef : polar Q e f = 1) (t : Rˣ) :
     (((specialCliffordGroupNorm Q
@@ -99,8 +110,8 @@ theorem specialCliffordGroupNorm_hyperbolicPairUnitsHom (he : Q e = 0) (hf : Q f
   rw [coe_specialCliffordGroupNorm, coe_hyperbolicPairUnitsHom,
     reverse_hyperbolicPairScaling_mul_self he hef]
 
-/-- **The vector action of `u(t)` is the torus `diag(t, t⁻¹)` of the hyperbolic plane**, when `ι`
-and the scalars embed in the Clifford algebra. -/
+/-- *The vector action of $`u(t)` is the torus $`\operatorname{diag}(t, t^{-1})` of the hyperbolic
+plane*, when {name}`ι` and the scalars embed in the Clifford algebra. -/
 theorem cliffordGroupToOrthogonal_hyperbolicPairUnitsHom (hι : Function.Injective (ι Q))
     (hinj : Function.Injective (algebraMap R (CliffordAlgebra Q))) (he : Q e = 0) (hf : Q f = 0)
     (hef : polar Q e f = 1) (t : Rˣ) :
@@ -121,7 +132,7 @@ section Family
 
 variable {κ : Type*} [Fintype κ] {e f : κ → M}
 
-/-- **The torus `c ∏ u_i(a_i)` of a hyperbolic family lies in the general spin group.** -/
+/-- *The torus $`c \prod u_i(a_i)` of a hyperbolic family lies in the general spin group.* -/
 theorem hyperbolicTorus_mem_specialCliffordGroup (h : IsHyperbolicFamily Q e f)
     (x : Rˣ × (κ → Rˣ)) : hyperbolicTorus h x ∈ specialCliffordGroup Q := by
   classical
@@ -146,28 +157,32 @@ theorem hyperbolicTorus_mem_specialCliffordGroup (h : IsHyperbolicFamily Q e f)
   exact hyperbolicPairUnitsHom_mem_specialCliffordGroup (h.left_isotropic i)
     (h.right_isotropic i) (h.polar_left_right i) (a i)
 
-/-- **The torus of a hyperbolic family in the general spin group**: the homomorphism
-`(c, a) ↦ c ∏ u_i(a_i)` from `Rˣ × (κ → Rˣ)` to `GSpin(Q)`. For the standard split forms
-`TauCeti.splitEvenForm` and `TauCeti.splitOddForm` it is intended as the split torus of
-`GSpin(Q)`. -/
+/-- *The torus of a hyperbolic family in the general spin group*: the homomorphism
+$`(c, a) \mapsto c \prod u_i(a_i)` from $`R^x \times (\kappa \to R^x)` to
+$`\operatorname{GSpin}(Q)`. For the standard split forms
+{name (scope := "TauCeti.RepresentationTheory.Spin.Polarization.Split.Even")}`TauCeti.splitEvenForm`
+and
+{name (scope := "TauCeti.RepresentationTheory.Spin.Polarization.Split.Odd")}`TauCeti.splitOddForm`
+it is intended as the split torus of $`\operatorname{GSpin}(Q)`. -/
 noncomputable def specialHyperbolicTorus (h : IsHyperbolicFamily Q e f) :
     Rˣ × (κ → Rˣ) →* specialCliffordGroup Q :=
   (hyperbolicTorus h).codRestrict _ (hyperbolicTorus_mem_specialCliffordGroup h)
 
-/-- The torus of a hyperbolic family in `GSpin(Q)` is `CliffordAlgebra.hyperbolicTorus`. -/
+/-- The torus of a hyperbolic family in $`\operatorname{GSpin}(Q)` is
+{name}`CliffordAlgebra.hyperbolicTorus`. -/
 @[simp]
 theorem coe_specialHyperbolicTorus (h : IsHyperbolicFamily Q e f) (x : Rˣ × (κ → Rˣ)) :
     (specialHyperbolicTorus h x : (CliffordAlgebra Q)ˣ) = hyperbolicTorus h x :=
   (rfl)
 
-/-- **The general spin norm on the torus** is `ν(c ∏ u_i(a_i)) = c² ∏ a_i`. -/
+/-- *The general spin norm on the torus* is $`\nu(c \prod u_i(a_i)) = c^2 \prod a_i`. -/
 theorem specialCliffordGroupNorm_specialHyperbolicTorus (h : IsHyperbolicFamily Q e f) (c : Rˣ)
     (a : κ → Rˣ) :
     (((specialCliffordGroupNorm Q (specialHyperbolicTorus h (c, a)) : (CliffordAlgebra Q)ˣ)) :
         CliffordAlgebra Q) = algebraMap R _ ((c : R) ^ 2 * ∏ i, (a i : R)) := by
   rw [coe_specialCliffordGroupNorm, coe_specialHyperbolicTorus, reverse_hyperbolicTorus_mul_self]
 
-/-- **The cocharacter `s ↦ s⁻¹ u_i(s²)` lands in `Spin(Q)`.** -/
+/-- *The cocharacter $`s \mapsto s^{-1} u_i(s^2)` lands in $`\operatorname{Spin}(Q)`.* -/
 theorem hyperbolicTorus_inv_mulSingle_sq_mem_normOneSpinGroup [DecidableEq κ]
     (h : IsHyperbolicFamily Q e f) (i : κ) (s : Rˣ) :
     hyperbolicTorus h (s⁻¹, Pi.mulSingle i (s ^ 2)) ∈ normOneSpinGroup Q :=

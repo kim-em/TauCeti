@@ -14,6 +14,9 @@ import TauCeti.LinearAlgebra.Matrix.TensorProduct
 import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Four
 import TauCeti.LinearAlgebra.CliffordAlgebra.Zero
 import TauCeti.RingTheory.TensorProduct.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of real Clifford algebras
@@ -23,15 +26,20 @@ complex, quaternionic, or split matrix models.
 
 ## Main results
 
-* `realCliffordResidue` records `(q - p) mod 8` without integer coercions.
-* `IsRealCliffordClassified` states the exact algebra in each residue class.
-* `realClifford_classification` proves the classification for every signature.
+* {forward (full := TauCeti.realCliffordResidue)}`realCliffordResidue` records $`(q - p) \bmod 8`
+  without integer coercions.
+* {forward (full := TauCeti.IsRealCliffordClassified)}`IsRealCliffordClassified` states the exact
+  algebra in each residue class.
+* {forward (full := TauCeti.realClifford_classification)}`realClifford_classification` proves the
+  classification for every signature.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Chapter I, §4, Theorem 4.3 and Tables I and
-  II. Their `Cl(r, s)` is `CliffordAlgebra (realCliffordForm s r)` here.
+* C. Chevalley, _The Algebraic Theory of Spinors_.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Chapter I, §4, Theorem 4.3 and Tables I and
+  II. Their $`\operatorname{Cl}(r, s)` is
+  {forward_lean (ns := TauCeti.IsRealCliffordClassified)}`CliffordAlgebra (realCliffordForm s r)`
+  here.
 -/
 
 public section
@@ -40,13 +48,13 @@ open scoped Quaternion TensorProduct
 
 namespace TauCeti
 
-/-- The residue `q - p` modulo eight, represented as a natural number in `[0, 8)`. -/
+/-- The residue $`q - p` modulo eight, represented as a natural number in $`[0, 8)`. -/
 def realCliffordResidue (p q : ℕ) : ℕ :=
   (q + 8 - p % 8) % 8
 
-/-- The real Clifford residue of signature `(p, q)` is the natural-number representative
-`(q + 8 - p % 8) % 8` of `q - p` modulo eight, which selects the row of the classification table
-for that signature. -/
+/-- The real Clifford residue of signature $`(p, q)` is the natural-number representative
+{lean}`(q + 8 - p % 8) % 8` of $`q - p` modulo eight, which selects the row of the classification
+table for that signature. -/
 theorem realCliffordResidue_def (p q : ℕ) : realCliffordResidue p q = (q + 8 - p % 8) % 8 :=
   (rfl)
 
@@ -73,7 +81,7 @@ theorem realCliffordResidue_add_eight_right (p q : ℕ) :
   simp only [realCliffordResidue]
   omega
 
-/-- The exact real algebra classification of the standard Clifford algebra of signature `(p,q)`.
+/-- The exact real algebra classification of the standard Clifford algebra of signature $`(p,q)`.
 The matrix size is stated uniformly in terms of the total dimension. -/
 def IsRealCliffordClassified (p q : ℕ) : Prop :=
   match realCliffordResidue p q with
@@ -97,8 +105,9 @@ def IsRealCliffordClassified (p q : ℕ) : Prop :=
         Matrix (Fin (2 ^ ((p + q - 1) / 2))) (Fin (2 ^ ((p + q - 1) / 2))) ℝ)
   | _ => False
 
-/-- The carrier of `realCliffordForm 0 0` is `Fin 0 → ℝ`, but instance search does not see
-through `0 + 0`; this lets `CliffordAlgebra.equivOfSubsingleton` identify `Cl(0,0)` with `ℝ`. -/
+/-- The carrier of {lean}`realCliffordForm 0 0` is {lean}`Fin 0 → ℝ`, but instance search does not
+see through $`0 + 0`; this lets {name}`CliffordAlgebra.equivOfSubsingleton` identify
+$`\operatorname{Cl}(0,0)` with $`\mathbb{R}`. -/
 private local instance subsingleton_realCliffordForm_zero_zero_carrier :
     Subsingleton (Fin (0 + 0) → ℝ) :=
   inferInstanceAs (Subsingleton (Fin 0 → ℝ))
@@ -221,9 +230,10 @@ private noncomputable def realCliffordPositiveSevenEquiv :
   matrixModelTensorEquiv (realCliffordSignatureSwitchRecurrenceEquiv 5 0)
     realCliffordZeroFiveEquiv (matrixEquivTensor (Fin 2) ℝ ℂ).symm (by norm_num)
 
-/-- Tensoring every model of the table with a real matrix algebra `M_{2^k}(ℝ)`: if `(p, q)` is
-classified and `Cliff(p', q') ≃ Cliff(p, q) ⊗ M_{2^k}(ℝ)` with the same residue and `2k` more
-generators, then `(p', q')` is classified. -/
+/-- Tensoring every model of the table with a real matrix algebra $`M_{2^k}(\mathbb{R})`: if
+$`(p, q)` is classified and
+$`\operatorname{Cliff}(p', q') \simeq \operatorname{Cliff}(p, q) \otimes M_{2^k}(\mathbb{R})` with
+the same residue and $`2k` more generators, then $`(p', q')` is classified. -/
 private theorem IsRealCliffordClassified.of_tensor_matrix {p q p' q' : ℕ} (k : ℕ)
     (h : IsRealCliffordClassified p q)
     (step : _root_.CliffordAlgebra (realCliffordForm p' q') ≃ₐ[ℝ]
@@ -328,7 +338,7 @@ private theorem isRealCliffordClassified_add_add_right (p q n : ℕ)
     (by omega)
 
 /-- The real Clifford algebra of every finite signature is the full matrix algebra, complex
-matrix algebra, quaternionic matrix algebra, or split algebra prescribed by `(q - p) mod 8`. -/
+matrix algebra, quaternionic matrix algebra, or split algebra prescribed by $`(q - p) \bmod 8`. -/
 theorem realClifford_classification (p q : ℕ) :
     IsRealCliffordClassified p q := by
   rcases le_total p q with hpq | hqp

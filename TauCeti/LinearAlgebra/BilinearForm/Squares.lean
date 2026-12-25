@@ -9,49 +9,56 @@ public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 public import Mathlib.LinearAlgebra.TensorPower.Symmetric
 public import TauCeti.LinearAlgebra.BilinearMap.Multilinear
 import TauCeti.LinearAlgebra.SymmetricPower.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear forms from functionals on the second symmetric and exterior powers
 
-A functional on `Sym²V` becomes a bilinear form on `V` by composing with the universal multilinear
-map, and the form it produces is symmetric because the symmetric square does not see the order of
-its two arguments; a functional on `⋀²V` becomes a form in the same way, and that form is
-alternating because a repeated argument wedges to zero.  Both assignments are injective: the pure
-tensors span the symmetric square, and on the exterior side the passage from a functional to an
-alternating map is Mathlib's universal property, an equivalence.
+A functional on $`\operatorname{Sym}^2V` becomes a bilinear form on $`V` by composing with the
+universal multilinear map, and the form it produces is symmetric because the symmetric square does
+not see the order of its two arguments; a functional on $`\bigwedge^2 V` becomes a form in the same
+way, and that form is alternating because a repeated argument wedges to zero. Both assignments are
+injective: the pure tensors span the symmetric square, and on the exterior side the passage from a
+functional to an alternating map is Mathlib's universal property, an equivalence.
 
 Nothing here is representation theory: this is the dictionary that
-`TauCeti.RepresentationTheory.InvariantForm.Squares` runs the invariants of the two squares
-through to reach invariant forms.  The symmetric side is available over a commutative
+{module -checked}`TauCeti.RepresentationTheory.InvariantForm.Squares` runs the invariants of the two
+squares through to reach invariant forms. The symmetric side is available over a commutative
 semiring, the exterior side over a commutative ring, which is where Mathlib's exterior power lives.
 
 ## Main definitions
 
-* `TauCeti.BilinForm.ofSymmetricSquareDual` and `TauCeti.BilinForm.ofExteriorSquareDual`: a
-  functional on the second symmetric or exterior power, read as a bilinear form on `V`.
+* {forward}`TauCeti.BilinForm.ofSymmetricSquareDual` and
+  {forward}`TauCeti.BilinForm.ofExteriorSquareDual`: a functional on the second symmetric or
+  exterior power, read as a bilinear form on $`V`.
 
 ## Main results
 
-* `TauCeti.BilinForm.isSymm_ofSymmetricSquareDual` and
-  `TauCeti.BilinForm.isAlt_ofExteriorSquareDual`: the two forms are symmetric, respectively
+* {forward}`TauCeti.BilinForm.isSymm_ofSymmetricSquareDual` and
+  {forward}`TauCeti.BilinForm.isAlt_ofExteriorSquareDual`: the two forms are symmetric, respectively
   alternating.
-* `TauCeti.BilinForm.ofSymmetricSquareDual_injective` and
-  `TauCeti.BilinForm.ofExteriorSquareDual_injective`: a functional on either square is determined
-  by the form it gives.
-* `LinearMap.BilinForm.IsSymm.exists_ofSymmetricSquareDual_eq` and
-  `LinearMap.BilinForm.IsAlt.exists_ofExteriorSquareDual_eq`: every symmetric, respectively
+* {forward}`TauCeti.BilinForm.ofSymmetricSquareDual_injective` and
+  {forward}`TauCeti.BilinForm.ofExteriorSquareDual_injective`: a functional on either square is
+  determined by the form it gives.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_ofSymmetricSquareDual_eq` and
+  {forward}`LinearMap.BilinForm.IsAlt.exists_ofExteriorSquareDual_eq`: every symmetric, respectively
   alternating, form is the form of a functional on the corresponding square.
 
 ## Implementation notes
 
 The two maps are built as plain linear maps rather than as equivalences onto the symmetric and the
-alternating forms; the surjectivity statements are existence results.  On the exterior side the
-equivalence is available: `ofExteriorSquareDual` is `exteriorPower.alternatingMapLinearEquiv`, the
-universal property of the exterior power, followed by `MultilinearMap.toBilinMap`, and both its
-injectivity and its surjectivity onto the alternating forms come from that equivalence.  On the
-symmetric side Mathlib has no universal property of the symmetric power -- it is an explicit TODO of
-`Mathlib/LinearAlgebra/TensorPower/Symmetric.lean` -- so surjectivity onto the symmetric forms uses
-`SymmetricPower.lift` from this repository, and injectivity is read off the pure tensors spanning.
+alternating forms; the surjectivity statements are existence results. On the exterior side the
+equivalence is available:
+{forward (full := TauCeti.BilinForm.ofExteriorSquareDual)}`ofExteriorSquareDual` is
+{name}`exteriorPower.alternatingMapLinearEquiv`, the universal property of the exterior power,
+followed by {name}`MultilinearMap.toBilinMap`, and both its injectivity and its surjectivity onto
+the alternating forms come from that equivalence. On the symmetric side Mathlib has no universal
+property of the symmetric power -- it is an explicit TODO of
+{module}`Mathlib.LinearAlgebra.TensorPower.Symmetric` -- so surjectivity onto the symmetric forms
+uses {name}`SymmetricPower.lift` from this repository, and injectivity is read off the pure tensors
+spanning.
 -/
 
 public section
@@ -72,7 +79,8 @@ section CommSemiring
 is stated for a base ring in `Type`. -/
 variable {k : Type} [CommSemiring k] [AddCommMonoid V] [Module k V]
 
-/-- A functional on the second symmetric power of `V`, read as a bilinear form on `V`. -/
+/-- A functional on the second symmetric power of {lean}`V`, read as a bilinear form on {lean}`V`.
+-/
 noncomputable def ofSymmetricSquareDual :
     Module.Dual k (Sym[k]^2V) →ₗ[k] BilinForm k V where
   toFun ψ :=
@@ -95,9 +103,10 @@ theorem isSymm_ofSymmetricSquareDual (ψ : Module.Dual k (Sym[k]^2V)) :
     simp only [LinearMap.compMultilinearMap_apply, ← hswap]
     exact congrArg ψ (SymmetricPower.tprod_equiv (Equiv.swap (0 : Fin 2) 1) ![x, y])
 
-/-- **A functional on the symmetric square is determined by the form it gives.** The pure tensors
-`tprod ![x, y]` span the symmetric square, and the values of the form are exactly the values of the
-functional on those, so two functionals with the same form agree on a spanning set. -/
+/-- *A functional on the symmetric square is determined by the form it gives.* The pure tensors
+{name}`SymmetricPower.tprod` of $`x` and $`y` span the symmetric square, and the values of the form
+are exactly the values of the functional on those, so two functionals with the same form agree on a
+spanning set. -/
 theorem ofSymmetricSquareDual_injective :
     Function.Injective (ofSymmetricSquareDual (k := k) (V := V)) := by
   intro ψ φ hψφ
@@ -108,7 +117,7 @@ theorem ofSymmetricSquareDual_injective :
   rintro _ ⟨f, rfl⟩
   simpa using DFunLike.congr_fun h f
 
-/-- **Every symmetric form comes from a functional on the symmetric square.** -/
+/-- *Every symmetric form comes from a functional on the symmetric square.* -/
 theorem _root_.LinearMap.BilinForm.IsSymm.exists_ofSymmetricSquareDual_eq
     {B : BilinForm k V} (hB : B.IsSymm) :
     ∃ ψ : Module.Dual k (Sym[k]^2V), ofSymmetricSquareDual ψ = B := by
@@ -129,8 +138,9 @@ section CommRing
 
 variable {k : Type*} [CommRing k] [AddCommGroup V] [Module k V]
 
-/-- A functional on the second exterior power of `V`, read as a bilinear form on `V`.  It is the
-alternating map the universal property of `⋀[k]^2 V` attaches to the functional, read as a form. -/
+/-- A functional on the second exterior power of {lean}`V`, read as a bilinear form on {lean}`V`. It
+is the alternating map the universal property of {lean}`⋀[k]^2 V` attaches to the functional, read
+as a form. -/
 noncomputable def ofExteriorSquareDual :
     Module.Dual k (⋀[k]^2 V) →ₗ[k] BilinForm k V where
   toFun ψ :=
@@ -150,14 +160,14 @@ theorem isAlt_ofExteriorSquareDual (ψ : Module.Dual k (⋀[k]^2 V)) :
     (ofExteriorSquareDual ψ).IsAlt :=
   (exteriorPower.alternatingMapLinearEquiv.symm ψ).isAlt_toBilinMap
 
-/-- **A functional on the exterior square is determined by the form it gives.** A functional is
+/-- *A functional on the exterior square is determined by the form it gives.* A functional is
 the alternating map the universal property attaches to it, and that map is the form. -/
 theorem ofExteriorSquareDual_injective :
     Function.Injective (ofExteriorSquareDual (k := k) (V := V)) := fun _ _ hψφ =>
   exteriorPower.alternatingMapLinearEquiv.symm.injective
     (AlternatingMap.coe_multilinearMap_injective (MultilinearMap.toBilinMap_injective hψφ))
 
-/-- **Every alternating form comes from a functional on the exterior square.** -/
+/-- *Every alternating form comes from a functional on the exterior square.* -/
 theorem _root_.LinearMap.BilinForm.IsAlt.exists_ofExteriorSquareDual_eq
     {B : BilinForm k V} (hB : B.IsAlt) :
     ∃ ψ : Module.Dual k (⋀[k]^2 V), ofExteriorSquareDual ψ = B :=

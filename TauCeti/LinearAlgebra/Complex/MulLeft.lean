@@ -12,28 +12,33 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.Ring
 -- Non-public: a `2 × 2` matrix is scalar when its off-diagonal entries vanish, in the proofs only.
 import TauCeti.LinearAlgebra.Matrix.Commute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real matrix of multiplication by a complex number
 
-Multiplication by a complex number `α` is a real-linear endomorphism of `ℂ`. If `α` is not real,
-it acts on no nonzero vector by a real scalar, so its matrix in any `ℝ`-basis of `ℂ` has nonzero
-off-diagonal entries (`Complex.toMatrix_mulLeft_apply_ne_zero`).
+Multiplication by a complex number $`\alpha` is a real-linear endomorphism of $`\mathbb{C}`. If
+$`\alpha` is not real, it acts on no nonzero vector by a real scalar, so its matrix in any
+$`\mathbb{R}`-basis of $`\mathbb{C}` has nonzero off-diagonal entries
+({forward}`Complex.toMatrix_mulLeft_apply_ne_zero`).
 
-In any `ℝ`-basis of `ℂ`, the matrix `J` of multiplication by `I` squares to `-1`
-(`Complex.toMatrix_mulLeft_I_mul_self`), and the real matrices commuting with `J` are exactly the
-matrices of the `ℂ`-linear endomorphisms of `ℂ`, the multiplications by complex numbers
-(`Complex.eq_toMatrix_mulLeft_of_commute`). So if multiplication by a non-real complex number never
-has a rational matrix in the basis, every rational matrix commuting with `J` is scalar
-(`Complex.mem_range_scalar_of_commute`).
+In any $`\mathbb{R}`-basis of $`\mathbb{C}`, the matrix $`J` of multiplication by $`I` squares to
+$`-1` ({forward}`Complex.toMatrix_mulLeft_I_mul_self`), and the real matrices commuting with $`J`
+are exactly the matrices of the $`\mathbb{C}`-linear endomorphisms of $`\mathbb{C}`, the
+multiplications by complex numbers ({forward}`Complex.eq_toMatrix_mulLeft_of_commute`). So if
+multiplication by a non-real complex number never has a rational matrix in the basis, every rational
+matrix commuting with $`J` is scalar ({forward}`Complex.mem_range_scalar_of_commute`).
 -/
 
 public section
 
 namespace Complex
 
-/-- If `α` is not real, the off-diagonal entries of the matrix of multiplication by `α` in an
-`ℝ`-basis `b` of `ℂ` are nonzero: otherwise `α` would act on a basis vector by a real scalar. -/
+/-- If {lean}`α` is not real, the off-diagonal entries of the matrix of multiplication by {lean}`α`
+in an $`\mathbb{R}`-basis {lean}`b` of $`\mathbb{C}` are nonzero: otherwise {lean}`α` would act on a
+basis vector by a real scalar. -/
 theorem toMatrix_mulLeft_apply_ne_zero (b : Module.Basis (Fin 2) ℝ ℂ) {α : ℂ} (hα : α.im ≠ 0)
     {i j : Fin 2} (hij : i ≠ j) : LinearMap.toMatrix b b (LinearMap.mulLeft ℝ α) i j ≠ 0 := by
   intro h0
@@ -47,7 +52,8 @@ theorem toMatrix_mulLeft_apply_ne_zero (b : Module.Basis (Fin 2) ℝ ℂ) {α : 
       fin_cases i <;> fin_cases j <;> fin_cases l <;> simp
     rw [h0, zero_smul]
 
-/-- In any `ℝ`-basis of `ℂ`, the matrix of multiplication by `I` squares to `-1`. -/
+/-- In any $`\mathbb{R}`-basis of $`\mathbb{C}`, the matrix of multiplication by {name}`I` squares
+to $`-1`. -/
 theorem toMatrix_mulLeft_I_mul_self (b : Module.Basis (Fin 2) ℝ ℂ) :
     LinearMap.toMatrix b b (LinearMap.mulLeft ℝ I) *
         LinearMap.toMatrix b b (LinearMap.mulLeft ℝ I) = -1 := by
@@ -55,9 +61,9 @@ theorem toMatrix_mulLeft_I_mul_self (b : Module.Basis (Fin 2) ℝ ℂ) :
   ext i j
   simp [LinearMap.toMatrix_apply, Matrix.one_apply, Finsupp.single_apply]
 
-/-- A real matrix commuting with the matrix of multiplication by `I` in an `ℝ`-basis `b` of `ℂ` is
-the matrix of multiplication by a complex number: the matrix of a `ℂ`-linear endomorphism of
-`ℂ`. -/
+/-- A real matrix commuting with the matrix of multiplication by {name}`I` in an $`\mathbb{R}`-basis
+{lean}`b` of $`\mathbb{C}` is the matrix of multiplication by a complex number: the matrix of a
+$`\mathbb{C}`-linear endomorphism of $`\mathbb{C}`. -/
 theorem eq_toMatrix_mulLeft_of_commute (b : Module.Basis (Fin 2) ℝ ℂ)
     {A : Matrix (Fin 2) (Fin 2) ℝ}
     (hA : Commute A (LinearMap.toMatrix b b (LinearMap.mulLeft ℝ I))) :
@@ -80,10 +86,10 @@ theorem eq_toMatrix_mulLeft_of_commute (b : Module.Basis (Fin 2) ℝ ℂ)
     ring
   rw [← hTz, LinearMap.toMatrix_toLin]
 
-/-- **The rational commutant of `i` without complex multiplication.** Let `b` be an `ℝ`-basis of
-`ℂ` in which multiplication by a non-real complex number never has a rational matrix. Then a
-rational matrix commuting with the matrix of multiplication by `I` is scalar: it is the matrix of
-multiplication by a complex number, which is real by hypothesis. -/
+/-- *The rational commutant of $`i` without complex multiplication.* Let {lean}`b` be an
+$`\mathbb{R}`-basis of $`\mathbb{C}` in which multiplication by a non-real complex number never has
+a rational matrix. Then a rational matrix commuting with the matrix of multiplication by {name}`I`
+is scalar: it is the matrix of multiplication by a complex number, which is real by hypothesis. -/
 theorem mem_range_scalar_of_commute (b : Module.Basis (Fin 2) ℝ ℂ)
     (h : ∀ (α : ℂ) (A : Matrix (Fin 2) (Fin 2) ℚ),
       A.map (algebraMap ℚ ℝ) = LinearMap.toMatrix b b (LinearMap.mulLeft ℝ α) → α.im = 0)

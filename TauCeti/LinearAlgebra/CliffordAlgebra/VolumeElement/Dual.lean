@@ -11,50 +11,60 @@ public import TauCeti.LinearAlgebra.Dual.Annihilator
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Eigenspace
 import TauCeti.LinearAlgebra.Eigenspace.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chirality of the reverse-dual Clifford module
 
-Let `V` be an oriented real inner product space of dimension `n`, and let
-`ρ : Cℓ(ℂ ⊗ V, Q_ℂ) → End_ℂ S` be a module over the complexified Clifford algebra. Its reverse
-dual `S*` (`AlgHom.cliffordReverseDual`) is the action `(a · φ)(s) = φ (ρ (reverse a) s)`, under
-which each vector acts by the transpose of its action on `S`. Reversal multiplies the
-normalized complex volume element `Γ` (`CliffordAlgebra.complexVolume`) by `(-1) ^ ⌊n / 2⌋`, so
-`Γ` acts on the reverse dual by
+Let $`V` be an oriented real inner product space of dimension $`n`, and let
+$`\rho : C\ell(\mathbb{C} \otimes V, Q_{\mathbb{C}}) \to \operatorname{End}_{\mathbb{C}} S` be a
+module over the complexified Clifford algebra. Its reverse dual $`S^*`
+({name}`AlgHom.cliffordReverseDual`) is the action
+$`(a \cdot \varphi)(s) = \varphi(\rho(\operatorname{reverse}(a), s))`, under which each vector acts
+by the transpose of its action on $`S`. Reversal multiplies the normalized complex volume element
+$`\Gamma` ({name}`CliffordAlgebra.complexVolume`) by $`(-1)^{\lfloor n / 2 \rfloor}`, so $`\Gamma`
+acts on the reverse dual by
 
-  `Γ_(S*) = (-1) ^ ⌊n / 2⌋ Γ_Sᵀ`.
+  $`\Gamma_{S^*} = (-1)^{\lfloor n / 2 \rfloor} \Gamma_S^T`.
 
-In even dimension `n = 2ℓ` this is the chirality `(-1) ^ ℓ Γ_Sᵀ` of the reverse dual. It differs
-from the parity `Γ_Sᵀ` induced on `S*` by the grading of `S` exactly when `ℓ` is odd.
+In even dimension $`n = 2\mathcal{l}` this is the chirality $`(-1)^{\mathcal{l}} \Gamma_S^T` of the
+reverse dual. It differs from the parity $`\Gamma_S^T` induced on $`S^*` by the grading of $`S`
+exactly when $`\mathcal{l}` is odd.
 
-For `Q v = -‖v‖²` the element `Γ` is an involution, so a functional is a `μ`-eigenvector of
-`Γ_Sᵀ` exactly when it vanishes on the `-μ`-eigenspace of `Γ_S`. Hence the eigenspaces of `Γ` on
-the reverse dual are
+For $`Q(v) = -\|v\|^2` the element $`\Gamma` is an involution, so a functional is a
+$`\mu`-eigenvector of $`\Gamma_S^T` exactly when it vanishes on the $`-\mu`-eigenspace of
+$`\Gamma_S`. Hence the eigenspaces of $`\Gamma` on the reverse dual are
 
-  `(S*)^μ = (S^(-ε μ))^⊥ ≃ (S^(ε μ))*`,  `ε = (-1) ^ ⌊n / 2⌋`,
+  $`(S^*)^{\mu} = (S^{-\varepsilon \mu})^{\perp} \simeq (S^{\varepsilon \mu})^*`,
+  $`\varepsilon = (-1)^{\lfloor n / 2 \rfloor}`,
 
-for `μ = ±1`, the isomorphism being restriction of functionals. In even dimension `2ℓ` with `ℓ`
-even, the positive half-spinors of the reverse dual are the dual of the positive half-spinors of
-`S`; when `ℓ` is odd the two labels are exchanged. In odd dimension the same formula labels the
-two central factors of the reverse dual by the eigenvalue of `ω_ℂ`. Nothing is assumed of `S`:
-it need not be finite-dimensional or irreducible.
+for $`\mu = \pm1`, the isomorphism being restriction of functionals. In even dimension
+$`2\mathcal{l}` with $`\mathcal{l}` even, the positive half-spinors of the reverse dual are the dual
+of the positive half-spinors of $`S`; when $`\mathcal{l}` is odd the two labels are exchanged. In
+odd dimension the same formula labels the two central factors of the reverse dual by the eigenvalue
+of $`\omega_{\mathbb{C}}`. Nothing is assumed of $`S`: it need not be finite-dimensional or
+irreducible.
 
 ## Main results
 
-* `AlgHom.cliffordReverseDual_complexVolume`: `Γ` acts on the reverse dual by
-  `(-1) ^ ⌊n / 2⌋ Γ_Sᵀ`.
-* `AlgHom.eigenspace_cliffordReverseDual_complexVolume`: the `μ`-eigenspace of `Γ` on the
-  reverse dual is the annihilator of the `-(-1) ^ ⌊n / 2⌋ μ`-eigenspace of `Γ` on `S`.
-* `AlgHom.cliffordReverseDualComplexVolumeEigenspaceEquiv`: restriction identifies the
-  `μ`-eigenspace of `Γ` on the reverse dual with the dual of the `(-1) ^ ⌊n / 2⌋ μ`-eigenspace of
-  `Γ` on `S`, and `AlgHom.finrank_eigenspace_cliffordReverseDual_complexVolume` gives the
-  dimension count.
-* `AlgHom.cliffordReverseDual_complexVolume_eq_dualMap_iff`: for nontrivial `S` over
-  `Q v = -‖v‖²`, the reverse-dual chirality agrees with `(Γ_S)ᵀ` if and only if `n / 2` is even.
+* {forward}`AlgHom.cliffordReverseDual_complexVolume`: $`\Gamma` acts on the reverse dual by
+  $`(-1)^{\lfloor n / 2 \rfloor} \Gamma_S^T`.
+* {forward}`AlgHom.eigenspace_cliffordReverseDual_complexVolume`: the $`\mu`-eigenspace of $`\Gamma`
+  on the reverse dual is the annihilator of the $`-(-1)^{\lfloor n / 2 \rfloor} \mu`-eigenspace of
+  $`\Gamma` on $`S`.
+* {forward}`AlgHom.cliffordReverseDualComplexVolumeEigenspaceEquiv`: restriction identifies the
+  $`\mu`-eigenspace of $`\Gamma` on the reverse dual with the dual of the
+  $`(-1)^{\lfloor n / 2 \rfloor} \mu`-eigenspace of $`\Gamma` on $`S`, and
+  {forward}`AlgHom.finrank_eigenspace_cliffordReverseDual_complexVolume` gives the dimension count.
+* {forward}`AlgHom.cliffordReverseDual_complexVolume_eq_dualMap_iff`: for nontrivial $`S` over
+  $`Q(v) = -\|v\|^2`, the reverse-dual chirality agrees with $`(\Gamma_S)^T` if and only if $`n / 2`
+  is even.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section
@@ -70,9 +80,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 variable {S : Type*} [AddCommGroup S] [Module ℂ S]
   (ρ : CliffordAlgebra (Q.baseChange ℂ) →ₐ[ℂ] Module.End ℂ S) (o : Orientation ℝ V (Fin n))
 
-/-- **The chirality of the reverse dual**: the normalized complex volume element `Γ` acts on the
-reverse dual by `(-1) ^ ⌊n / 2⌋` times the transpose of its action on `S`. In dimension `2ℓ`
-this is `(-1) ^ ℓ Γ_Sᵀ`. -/
+/-- *The chirality of the reverse dual*: the normalized complex volume element $`\Gamma` acts on the
+reverse dual by $`(-1)^{\lfloor n / 2 \rfloor}` times the transpose of its action on {lean}`S`. In
+dimension $`2\mathcal{l}` this is $`(-1)^{\mathcal{l}} \Gamma_S^T`. -/
 @[simp]
 theorem cliffordReverseDual_complexVolume :
     cliffordReverseDual ρ (complexVolume Q o) =
@@ -85,7 +95,7 @@ section Form
 variable (hQ : ∀ v, Q v = -‖v‖ ^ 2)
 include hQ
 
-/-- The `±1`-eigenspaces of `Γ` on a module are complementary. -/
+/-- The $`\pm1`-eigenspaces of $`\Gamma` on a module are complementary. -/
 private theorem isCompl_eigenspace_complexVolume_neg {μ : ℂ} (hμ : μ = 1 ∨ μ = -1) :
     IsCompl ((ρ (complexVolume Q o)).eigenspace μ) ((ρ (complexVolume Q o)).eigenspace (-μ)) := by
   have h := ρ.isCompl_eigenspace_complexVolume o hQ
@@ -94,9 +104,9 @@ private theorem isCompl_eigenspace_complexVolume_neg {μ : ℂ} (hμ : μ = 1 �
   · rw [neg_neg]
     exact h.symm
 
-/-- **The chirality decomposition of the reverse dual**: for `μ = ±1`, the `μ`-eigenspace of
-`Γ` on the reverse dual consists of the functionals vanishing on the
-`-(-1) ^ ⌊n / 2⌋ μ`-eigenspace of `Γ` on `S`. -/
+/-- *The chirality decomposition of the reverse dual*: for $`\mu = \pm1`, the {lean}`μ`-eigenspace
+of $`\Gamma` on the reverse dual consists of the functionals vanishing on the
+$`-(-1)^{\lfloor n / 2 \rfloor} \mu`-eigenspace of $`\Gamma` on {lean}`S`. -/
 theorem eigenspace_cliffordReverseDual_complexVolume {μ : ℂ} (hμ : μ = 1 ∨ μ = -1) :
     (cliffordReverseDual ρ (complexVolume Q o)).eigenspace μ =
       ((ρ (complexVolume Q o)).eigenspace (-((-1) ^ (n / 2) * μ))).dualAnnihilator := by
@@ -115,11 +125,11 @@ theorem eigenspace_cliffordReverseDual_complexVolume {μ : ℂ} (hμ : μ = 1 �
     ext s
     simp [h, neg_eq_iff_eq_neg]
 
-/-- **The eigenspaces of `Γ` on the reverse dual**: for `μ = ±1`, restriction of functionals
-identifies the `μ`-eigenspace of `Γ` on the reverse dual with the dual of the
-`(-1) ^ ⌊n / 2⌋ μ`-eigenspace of `Γ` on `S`. In dimension `2ℓ` this identifies the half-spinors
-of the reverse dual with the duals of the half-spinors of `S`, exchanging the labels when `ℓ` is
-odd. -/
+/-- *The eigenspaces of $`\Gamma` on the reverse dual*: for $`\mu = \pm1`, restriction of
+functionals identifies the {lean}`μ`-eigenspace of $`\Gamma` on the reverse dual with the dual of
+the $`(-1)^{\lfloor n / 2 \rfloor} \mu`-eigenspace of $`\Gamma` on {lean}`S`. In dimension
+$`2\mathcal{l}` this identifies the half-spinors of the reverse dual with the duals of the
+half-spinors of {lean}`S`, exchanging the labels when $`\mathcal{l}` is odd. -/
 def cliffordReverseDualComplexVolumeEigenspaceEquiv {μ : ℂ} (hμ : μ = 1 ∨ μ = -1) :
     (cliffordReverseDual ρ (complexVolume Q o)).eigenspace μ ≃ₗ[ℂ]
       Dual ℂ ((ρ (complexVolume Q o)).eigenspace ((-1) ^ (n / 2) * μ)) :=
@@ -127,7 +137,7 @@ def cliffordReverseDualComplexVolumeEigenspaceEquiv {μ : ℂ} (hμ : μ = 1 ∨
     (Submodule.dualAnnihilatorEquivOfIsCompl _ _ (isCompl_eigenspace_complexVolume_neg ρ o hQ
       ((TauCeti.neg_one_pow_mul_eq_or_iff (n / 2)).2 hμ)))
 
-/-- The identification `AlgHom.cliffordReverseDualComplexVolumeEigenspaceEquiv` restricts a
+/-- The identification {name}`AlgHom.cliffordReverseDualComplexVolumeEigenspaceEquiv` restricts a
 functional. -/
 @[simp]
 theorem cliffordReverseDualComplexVolumeEigenspaceEquiv_apply {μ : ℂ} (hμ : μ = 1 ∨ μ = -1)
@@ -136,8 +146,8 @@ theorem cliffordReverseDualComplexVolumeEigenspaceEquiv_apply {μ : ℂ} (hμ : 
     cliffordReverseDualComplexVolumeEigenspaceEquiv ρ o hQ hμ φ s = (φ : Dual ℂ S) s := by
   simp [cliffordReverseDualComplexVolumeEigenspaceEquiv]
 
-/-- The inverse of `AlgHom.cliffordReverseDualComplexVolumeEigenspaceEquiv` agrees with the
-given functional on the `(-1) ^ ⌊n / 2⌋ μ`-eigenspace of `Γ` on `S`. -/
+/-- The inverse of {name}`AlgHom.cliffordReverseDualComplexVolumeEigenspaceEquiv` agrees with the
+given functional on the $`(-1)^{\lfloor n / 2 \rfloor} \mu`-eigenspace of $`\Gamma` on {lean}`S`. -/
 @[simp]
 theorem coe_cliffordReverseDualComplexVolumeEigenspaceEquiv_symm_apply_of_mem {μ : ℂ}
     (hμ : μ = 1 ∨ μ = -1)
@@ -148,8 +158,9 @@ theorem coe_cliffordReverseDualComplexVolumeEigenspaceEquiv_symm_apply_of_mem {�
   simpa [cliffordReverseDualComplexVolumeEigenspaceEquiv] using
     LinearMap.ofIsCompl_apply_left (φ := ψ) (ψ := 0) _ ⟨s, hs⟩
 
-/-- The inverse of `AlgHom.cliffordReverseDualComplexVolumeEigenspaceEquiv` vanishes on the
-`-(-1) ^ ⌊n / 2⌋ μ`-eigenspace of `Γ` on `S`: it extends a functional by zero. -/
+/-- The inverse of {name}`AlgHom.cliffordReverseDualComplexVolumeEigenspaceEquiv` vanishes on the
+$`-(-1)^{\lfloor n / 2 \rfloor} \mu`-eigenspace of $`\Gamma` on {lean}`S`: it extends a functional
+by zero. -/
 @[simp]
 theorem coe_cliffordReverseDualComplexVolumeEigenspaceEquiv_symm_apply_of_mem_neg {μ : ℂ}
     (hμ : μ = 1 ∨ μ = -1)
@@ -159,9 +170,9 @@ theorem coe_cliffordReverseDualComplexVolumeEigenspaceEquiv_symm_apply_of_mem_ne
   simpa [cliffordReverseDualComplexVolumeEigenspaceEquiv] using
     LinearMap.ofIsCompl_apply_right (φ := ψ) (ψ := 0) _ ⟨s, hs⟩
 
-/-- For `μ = ±1`, the `μ`-eigenspace of `Γ` on the reverse dual has the dimension of the
-`(-1) ^ ⌊n / 2⌋ μ`-eigenspace of `Γ` on `S`. As usual for `Module.finrank`, both sides are `0`
-when that eigenspace is infinite-dimensional. -/
+/-- For $`\mu = \pm1`, the {lean}`μ`-eigenspace of $`\Gamma` on the reverse dual has the dimension
+of the $`(-1)^{\lfloor n / 2 \rfloor} \mu`-eigenspace of $`\Gamma` on {lean}`S`. As usual for
+{name}`Module.finrank`, both sides are $`0` when that eigenspace is infinite-dimensional. -/
 theorem finrank_eigenspace_cliffordReverseDual_complexVolume {μ : ℂ}
     (hμ : μ = 1 ∨ μ = -1) :
     finrank ℂ ((cliffordReverseDual ρ (complexVolume Q o)).eigenspace μ) =
@@ -169,8 +180,8 @@ theorem finrank_eigenspace_cliffordReverseDual_complexVolume {μ : ℂ}
   rw [(cliffordReverseDualComplexVolumeEigenspaceEquiv ρ o hQ hμ).finrank_eq,
     Subspace.dual_finrank_eq]
 
-/-- For a nontrivial module over `Q v = -‖v‖²`, the chirality of the reverse dual agrees with the
-transpose `(ρ (complexVolume Q o)).dualMap` if and only if `n / 2` is even. -/
+/-- For a nontrivial module over $`Q(v) = -\|v\|^2`, the chirality of the reverse dual agrees with
+the transpose {lean}`(ρ (complexVolume Q o)).dualMap` if and only if $`n / 2` is even. -/
 theorem cliffordReverseDual_complexVolume_eq_dualMap_iff [Nontrivial S] :
     cliffordReverseDual ρ (complexVolume Q o) = (ρ (complexVolume Q o)).dualMap ↔
       Even (n / 2) := by

@@ -10,12 +10,15 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.SplitCenter
 
 import TauCeti.LinearAlgebra.CliffordAlgebra.OddSplitting
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternion factors of quaternary Spin groups with split center
 
-Let `Q` be a regular four-dimensional quadratic form over a field of characteristic different
-from two. If the center of its even Clifford algebra splits as `K × K`, then the even Clifford
+Let $`Q` be a regular four-dimensional quadratic form over a field of characteristic different
+from two. If the center of its even Clifford algebra splits as $`K \times K`, then the even Clifford
 algebra is a product of two copies of a quaternion algebra. Clifford reversal becomes quaternion
 conjugation in each factor, so the Spin group is the product of the corresponding two norm-one
 quaternion groups.
@@ -32,18 +35,18 @@ of two special linear groups.
 
 ## Main results
 
-* `CliffordAlgebra.exists_evenQuaternionProdEquiv_of_finrank_eq_four` gives a
+* {forward}`CliffordAlgebra.exists_evenQuaternionProdEquiv_of_finrank_eq_four` gives a
   reversal-preserving quaternion-product model for a regular quaternary form with split center.
-* `CliffordAlgebra.spinGroupEquivQuaternionUnitaryProd` transports a chosen model to Spin.
-* `CliffordAlgebra.normForm_fst_spinGroupEquivQuaternionUnitaryProd` and
-  `CliffordAlgebra.normForm_snd_spinGroupEquivQuaternionUnitaryProd` identify both factors as
-  norm-one quaternion groups.
-* `CliffordAlgebra.exists_spinGroupEquivQuaternionUnitaryProd_of_finrank_eq_four` packages the
-  resulting group equivalence existentially.
+* {forward}`CliffordAlgebra.spinGroupEquivQuaternionUnitaryProd` transports a chosen model to Spin.
+* {forward}`CliffordAlgebra.normForm_fst_spinGroupEquivQuaternionUnitaryProd` and
+  {forward}`CliffordAlgebra.normForm_snd_spinGroupEquivQuaternionUnitaryProd` identify both factors
+  as norm-one quaternion groups.
+* {forward}`CliffordAlgebra.exists_spinGroupEquivQuaternionUnitaryProd_of_finrank_eq_four` packages
+  the resulting group equivalence existentially.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §15.
 -/
 
 public section

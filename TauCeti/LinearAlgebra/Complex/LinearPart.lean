@@ -15,17 +15,21 @@ import Mathlib.LinearAlgebra.BilinearMap
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex-linear and complex-antilinear parts of a linear map
 
-Fix modules `V` and `W` over a scalar ring `R` (in the motivating case `R = ℝ`) equipped with
-almost complex structures, that is, linear endomorphisms `J : V →ₗ[R] V` and
-`J' : W →ₗ[R] W` with `J ∘ J = -1` and `J' ∘ J' = -1`. A linear map `F : V →ₗ[R] W` is
-**complex linear** (with respect to the pair `(J, J')`) when it commutes with the structures,
-`F ∘ J = J' ∘ F`, and **complex antilinear** when it anticommutes, `F ∘ J = -(J' ∘ F)`.
+Fix modules $`V` and $`W` over a scalar ring $`R` (in the motivating case $`R = \mathbb{R}`)
+equipped with almost complex structures, that is, linear endomorphisms `J : V →ₗ[R] V` and
+`J' : W →ₗ[R] W` with $`J \circ J = -1` and $`J' \circ J' = -1`. A linear map `F : V →ₗ[R] W` is
+*complex linear* (with respect to the pair $`(J, J')`) when it commutes with the structures,
+$`F \circ J = J' \circ F`, and *complex antilinear* when it anticommutes,
+$`F \circ J = -(J' \circ F)`.
 
-Over a field `𝕜` in which `2 ≠ 0`, every linear map splits canonically as the sum of a
+Over a field $`\mathbb{k}` in which $`2 \ne 0`, every linear map splits canonically as the sum of a
 complex-linear and a complex-antilinear map,
 ```
 F = complexLinearPart J J' F + complexAntilinearPart J J' F,
@@ -33,52 +37,54 @@ F = complexLinearPart J J' F + complexAntilinearPart J J' F,
 with `complexLinearPart J J' F = ½ (F - J' ∘ F ∘ J)` and
 `complexAntilinearPart J J' F = ½ (F + J' ∘ F ∘ J)`. This is the pointwise linearization at the
 heart of the holomorphic theory: a smooth map between almost complex manifolds is
-`J`-holomorphic exactly when its differential is complex linear, equivalently when its
+$`J`-holomorphic exactly when its differential is complex linear, equivalently when its
 complex-antilinear part `∂̄` vanishes. This file develops the linear-algebra layer of that
 statement, before any smoothness or bundle structure is introduced.
 
-The two predicates are stated over an arbitrary semiring `R` (complex antilinearity needs
-negation on the target `W`), the submodules over a commutative semiring, and the two parts over
-a field `𝕜`. The hypothesis `[NeZero (2 : 𝕜)]` is assumed only where `½ + ½ = 1` is used.
+The two predicates are stated over an arbitrary semiring $`R` (complex antilinearity needs
+negation on the target $`W`), the submodules over a commutative semiring, and the two parts over
+a field $`\mathbb{k}`. The hypothesis `[NeZero (2 : 𝕜)]` is assumed only where `½ + ½ = 1` is used.
 
 ## Main definitions
 
-* `TauCeti.IsComplexLinear J J' F`: the commutation condition `F ∘ J = J' ∘ F`.
-* `TauCeti.IsComplexAntilinear J J' F`: the anticommutation condition `F ∘ J = -(J' ∘ F)`.
+* `TauCeti.IsComplexLinear J J' F`: the commutation condition $`F \circ J = J' \circ F`.
+* `TauCeti.IsComplexAntilinear J J' F`: the anticommutation condition $`F \circ J = -(J' \circ F)`.
 * `TauCeti.complexLinearPart J J'`: the complex-linear part `F ↦ ½ (F - J' ∘ F ∘ J)` (the `∂`
   operator), as a linear operator on `V →ₗ[𝕜] W`.
 * `TauCeti.complexAntilinearPart J J'`: the complex-antilinear part `F ↦ ½ (F + J' ∘ F ∘ J)`
   (the `∂̄` operator), as a linear operator on `V →ₗ[𝕜] W`. These become genuine projections
-  only under `J ∘ J = -1` and `J' ∘ J' = -1`.
+  only under $`J \circ J = -1` and $`J' \circ J' = -1`.
 * `TauCeti.complexLinearMaps J J'` / `TauCeti.complexAntilinearMaps J J'`: the submodules of
   complex-linear and complex-antilinear maps.
 
 ## Main results
 
-* `TauCeti.complexLinearPart_add_complexAntilinearPart`: the decomposition `∂ + ∂̄ = id`.
-* `TauCeti.isComplexLinear_complexLinearPart` /
-  `TauCeti.isComplexAntilinear_complexAntilinearPart`: the two parts land in their named classes.
-* `TauCeti.isComplexLinear_iff_complexAntilinearPart_eq_zero`: `F` is complex linear iff its
-  complex-antilinear part vanishes (the `∂̄ F = 0` characterization).
-* `TauCeti.isCompl_complexLinearMaps_complexAntilinearMaps`: the complex-linear and
+* {forward}`TauCeti.complexLinearPart_add_complexAntilinearPart`: the decomposition `∂ + ∂̄ = id`.
+* {forward}`TauCeti.isComplexLinear_complexLinearPart` /
+  {forward}`TauCeti.isComplexAntilinear_complexAntilinearPart`: the two parts land in their named
+  classes.
+* {forward}`TauCeti.isComplexLinear_iff_complexAntilinearPart_eq_zero`: $`F` is complex linear iff
+  its complex-antilinear part vanishes (the `∂̄ F = 0` characterization).
+* {forward}`TauCeti.isCompl_complexLinearMaps_complexAntilinearMaps`: the complex-linear and
   complex-antilinear maps are complementary submodules of all linear maps.
-* `TauCeti.isComplexLinear_arrowCongr_iff`: complex-linearity is preserved and reflected by
+* {forward}`TauCeti.isComplexLinear_arrowCongr_iff`: complex-linearity is preserved and reflected by
   conjugating source, target, and map along linear equivalences.
-* `TauCeti.IsComplexLinear.symm`, `TauCeti.IsComplexAntilinear.symm`: the inverse of a
-  complex-linear (complex-antilinear) equivalence is complex linear (complex antilinear).
-* `TauCeti.add_apply_eq_zero_iff_eq_apply`: for `K` with `K² = -1`, the equation `a + K b = 0`
-  is `b = K a`; more generally `a + K b = c + K d` is `b - d = K (a - c)`
-  (`TauCeti.add_apply_eq_add_apply_iff_sub_eq_apply_sub`).
-* `TauCeti.injective_of_tames`: a linear map pulling a form back to a form tamed by `J` is
+* {forward}`TauCeti.IsComplexLinear.symm`, {forward}`TauCeti.IsComplexAntilinear.symm`: the inverse
+  of a complex-linear (complex-antilinear) equivalence is complex linear (complex antilinear).
+* {forward}`TauCeti.add_apply_eq_zero_iff_eq_apply`: for $`K` with $`K^2 = -1`, the equation
+  `a + K b = 0` is `b = K a`; more generally `a + K b = c + K d` is $`b - d = K(a - c)`
+  ({forward}`TauCeti.add_apply_eq_add_apply_iff_sub_eq_apply_sub`).
+* {forward}`TauCeti.injective_of_tames`: a linear map pulling a form back to a form tamed by $`J` is
   injective.
-* `TauCeti.injective_complexLinearPart_of_tames`,
-  `TauCeti.bijective_complexLinearPart_of_tames`: over an ordered field, if `L` pulls an
-  alternating form `β` back to a form tamed by `J`, and `K` is tamed by `β`, then the complex-linear
-  part of `L` from `J` to `K` is injective, and bijective when `L` is a surjection between
-  finite-dimensional spaces. This is how a symplectic identification of symplectic vector bundles
-  yields an isomorphism of complex vector bundles for tame complex structures.
+* {forward}`TauCeti.injective_complexLinearPart_of_tames`,
+  {forward}`TauCeti.bijective_complexLinearPart_of_tames`: over an ordered field, if $`L` pulls an
+  alternating form $`\beta` back to a form tamed by $`J`, and $`K` is tamed by $`\beta`, then the
+  complex-linear part of $`L` from $`J` to $`K` is injective, and bijective when $`L` is a
+  surjection between finite-dimensional spaces. This is how a symplectic identification of
+  symplectic vector bundles yields an isomorphism of complex vector bundles for tame complex
+  structures.
 
-The sign conventions follow McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
+The sign conventions follow McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
 2nd ed., Section 2.2, specialized to the pointwise linear setting.
 -/
 
@@ -93,24 +99,24 @@ variable {R V W U : Type*} [Semiring R]
   [AddCommMonoid W] [Module R W]
   [AddCommMonoid U] [Module R U]
 
-/-- A linear map `F : V →ₗ[R] W` is complex linear for the pair of almost complex
-structures `(J, J')` when it intertwines them: `F ∘ J = J' ∘ F`. -/
+/-- A linear map {lean}`F : V →ₗ[R] W` is complex linear for the pair of almost complex
+structures $`(J, J')` when it intertwines them: $`F \circ J = J' \circ F`. -/
 def IsComplexLinear (J : V →ₗ[R] V) (J' : W →ₗ[R] W) (F : V →ₗ[R] W) : Prop :=
   F ∘ₗ J = J' ∘ₗ F
 
 variable {J : V →ₗ[R] V} {J' : W →ₗ[R] W} {J'' : U →ₗ[R] U}
 
-/-- Complex linearity restated as its defining commutation equation `F ∘ J = J' ∘ F`. -/
+/-- Complex linearity restated as its defining commutation equation $`F \circ J = J' \circ F`. -/
 @[simp, grind =]
 theorem isComplexLinear_iff {F : V →ₗ[R] W} :
     IsComplexLinear J J' F ↔ F ∘ₗ J = J' ∘ₗ F := Iff.rfl
 
-/-- The pointwise form of complex linearity: `F (J v) = J' (F v)`. -/
+/-- The pointwise form of complex linearity: {lean}`F (J v) = J' (F v)`. -/
 theorem IsComplexLinear.apply {F : V →ₗ[R] W} (h : IsComplexLinear J J' F) (v : V) :
     F (J v) = J' (F v) :=
   LinearMap.congr_fun h v
 
-/-- A linear map intertwining `J` and `J'` pointwise is complex linear. -/
+/-- A linear map intertwining {lean}`J` and {lean}`J'` pointwise is complex linear. -/
 theorem isComplexLinear_of_apply {F : V →ₗ[R] W} (h : ∀ v, F (J v) = J' (F v)) :
     IsComplexLinear J J' F :=
   LinearMap.ext h
@@ -174,14 +180,14 @@ theorem IsComplexLinear.smul {F : V →ₗ[R] W} (c : R) (h : IsComplexLinear J 
   isComplexLinear_of_apply fun v => by
     simp only [LinearMap.smul_apply, map_smul, h.apply v]
 
-/-- The submodule of complex-linear maps `V →ₗ[R] W` for the pair `(J, J')`. -/
+/-- The submodule of complex-linear maps {lean}`V →ₗ[R] W` for the pair $`(J, J')`. -/
 def complexLinearMaps (J : V →ₗ[R] V) (J' : W →ₗ[R] W) : Submodule R (V →ₗ[R] W) where
   carrier := {F | IsComplexLinear J J' F}
   zero_mem' := isComplexLinear_zero
   add_mem' := IsComplexLinear.add
   smul_mem' c _ hF := hF.smul c
 
-/-- Membership in `complexLinearMaps J J'` is complex linearity. -/
+/-- Membership in {lean}`complexLinearMaps J J'` is complex linearity. -/
 @[simp, grind =]
 theorem mem_complexLinearMaps {F : V →ₗ[R] W} :
     F ∈ complexLinearMaps J J' ↔ IsComplexLinear J J' F := Iff.rfl
@@ -195,31 +201,31 @@ variable {R V W U : Type*} [Semiring R]
   [AddCommGroup W] [Module R W]
   [AddCommGroup U] [Module R U]
 
-/-- A linear map `F : V →ₗ[R] W` is complex antilinear for the pair of almost complex
-structures `(J, J')` when it anti-intertwines them: `F ∘ J = -(J' ∘ F)`. -/
+/-- A linear map {lean}`F : V →ₗ[R] W` is complex antilinear for the pair of almost complex
+structures $`(J, J')` when it anti-intertwines them: $`F \circ J = -(J' \circ F)`. -/
 def IsComplexAntilinear (J : V →ₗ[R] V) (J' : W →ₗ[R] W) (F : V →ₗ[R] W) : Prop :=
   F ∘ₗ J = -(J' ∘ₗ F)
 
 variable {J : V →ₗ[R] V} {J' : W →ₗ[R] W} {J'' : U →ₗ[R] U}
 
 /-- Complex antilinearity restated as its defining anticommutation equation
-`F ∘ J = -(J' ∘ F)`. -/
+$`F \circ J = -(J' \circ F)`. -/
 @[simp, grind =]
 theorem isComplexAntilinear_iff {F : V →ₗ[R] W} :
     IsComplexAntilinear J J' F ↔ F ∘ₗ J = -(J' ∘ₗ F) := Iff.rfl
 
-/-- The pointwise form of complex antilinearity: `F (J v) = -(J' (F v))`. -/
+/-- The pointwise form of complex antilinearity: {lean}`F (J v) = -(J' (F v))`. -/
 theorem IsComplexAntilinear.apply {F : V →ₗ[R] W} (h : IsComplexAntilinear J J' F) (v : V) :
     F (J v) = -(J' (F v)) :=
   LinearMap.congr_fun h v
 
-/-- A linear map anti-intertwining `J` and `J'` pointwise is complex antilinear. -/
+/-- A linear map anti-intertwining {lean}`J` and {lean}`J'` pointwise is complex antilinear. -/
 theorem isComplexAntilinear_of_apply {F : V →ₗ[R] W} (h : ∀ v, F (J v) = -(J' (F v))) :
     IsComplexAntilinear J J' F :=
   LinearMap.ext h
 
-/-- Pointwise anticommutation `F (J v) + J' (F v) = 0` is equivalent to `(J, J')`-complex
-antilinearity of `F`. -/
+/-- Pointwise anticommutation `F (J v) + J' (F v) = 0` is equivalent to $`(J, J')`-complex
+antilinearity of {lean}`F`. -/
 theorem isComplexAntilinear_iff_apply_add_apply_eq_zero {F : V →ₗ[R] W} :
     IsComplexAntilinear J J' F ↔ ∀ v, F (J v) + J' (F v) = 0 :=
   ⟨fun h v ↦ by rw [h.apply v, neg_add_cancel],
@@ -340,14 +346,14 @@ theorem IsComplexAntilinear.smul {F : V →ₗ[R] W} (c : R) (h : IsComplexAntil
   isComplexAntilinear_of_apply fun v => by
     simp only [LinearMap.smul_apply, map_smul, h.apply v, smul_neg]
 
-/-- The submodule of complex-antilinear maps `V →ₗ[R] W` for the pair `(J, J')`. -/
+/-- The submodule of complex-antilinear maps {lean}`V →ₗ[R] W` for the pair $`(J, J')`. -/
 def complexAntilinearMaps (J : V →ₗ[R] V) (J' : W →ₗ[R] W) : Submodule R (V →ₗ[R] W) where
   carrier := {F | IsComplexAntilinear J J' F}
   zero_mem' := isComplexAntilinear_zero
   add_mem' := IsComplexAntilinear.add
   smul_mem' c _ hF := hF.smul c
 
-/-- Membership in `complexAntilinearMaps J J'` is complex antilinearity. -/
+/-- Membership in {lean}`complexAntilinearMaps J J'` is complex antilinearity. -/
 @[simp, grind =]
 theorem mem_complexAntilinearMaps {F : V →ₗ[R] W} :
     F ∈ complexAntilinearMaps J J' ↔ IsComplexAntilinear J J' F := Iff.rfl
@@ -361,13 +367,13 @@ variable {𝕜 V W : Type*} [Field 𝕜]
   [AddCommGroup W] [Module 𝕜 W]
 
 /-- The complex-linear part `∂F = ½ (F - J' ∘ F ∘ J)` of a linear map, as a linear operator on
-`V →ₗ[𝕜] W`. -/
+{lean}`V →ₗ[𝕜] W`. -/
 noncomputable def complexLinearPart (J : V →ₗ[𝕜] V) (J' : W →ₗ[𝕜] W) :
     (V →ₗ[𝕜] W) →ₗ[𝕜] (V →ₗ[𝕜] W) :=
   (2⁻¹ : 𝕜) • (LinearMap.id - LinearMap.compRight 𝕜 J' ∘ₗ LinearMap.lcomp 𝕜 W J)
 
 /-- The complex-antilinear part `∂̄F = ½ (F + J' ∘ F ∘ J)` of a linear map, as a linear operator
-on `V →ₗ[𝕜] W`. -/
+on {lean}`V →ₗ[𝕜] W`. -/
 noncomputable def complexAntilinearPart (J : V →ₗ[𝕜] V) (J' : W →ₗ[𝕜] W) :
     (V →ₗ[𝕜] W) →ₗ[𝕜] (V →ₗ[𝕜] W) :=
   (2⁻¹ : 𝕜) • (LinearMap.id + LinearMap.compRight 𝕜 J' ∘ₗ LinearMap.lcomp 𝕜 W J)
@@ -411,8 +417,8 @@ theorem complexLinearPart_add_complexAntilinearPart_eq_id [NeZero (2 : 𝕜)]
     complexLinearPart J J' + complexAntilinearPart J J' = LinearMap.id :=
   LinearMap.ext (complexLinearPart_add_complexAntilinearPart J J')
 
-/-- For an additive endomorphism `K` with `K² = -1`, such as an almost complex structure, the
-equation `a + K b = 0` is equivalent to `b = K a`. -/
+/-- For an additive endomorphism {lean}`K` with $`K^2 = -1`, such as an almost complex structure,
+the equation {lean}`a + K b = 0` is equivalent to {lean}`b = K a`. -/
 theorem add_apply_eq_zero_iff_eq_apply {M F : Type*} [AddGroup M] [FunLike F M M]
     [AddMonoidHomClass F M M] {K : F} (hK : ∀ v, K (K v) = -v) (a b : M) :
     a + K b = 0 ↔ b = K a := by
@@ -424,10 +430,10 @@ theorem add_apply_eq_zero_iff_eq_apply {M F : Type*} [AddGroup M] [FunLike F M M
   · rintro rfl
     rw [hK, add_neg_cancel]
 
-/-- For an additive endomorphism `K` with `K² = -1`, the equation `a + K b = c + K d` is equivalent
-to `b - d = K (a - c)`. With `a = ∂ₛu`, `b = ∂ₜu`, `c = X 1` and `d = X i` this compares the form
-`∂ₛu + J ∂ₜu = X 1 + J (X i)` of the inhomogeneous Cauchy–Riemann equation with the form
-`∂ₜu - X i = J (∂ₛu - X 1)` of the Floer equation. -/
+/-- For an additive endomorphism {lean}`K` with $`K^2 = -1`, the equation {lean}`a + K b = c + K d`
+is equivalent to {lean}`b - d = K (a - c)`. With `a = ∂ₛu`, `b = ∂ₜu`, `c = X 1` and `d = X i` this
+compares the form `∂ₛu + J ∂ₜu = X 1 + J (X i)` of the inhomogeneous Cauchy–Riemann equation with
+the form `∂ₜu - X i = J (∂ₛu - X 1)` of the Floer equation. -/
 theorem add_apply_eq_add_apply_iff_sub_eq_apply_sub {M F : Type*} [AddCommGroup M] [FunLike F M M]
     [AddMonoidHomClass F M M] {K : F} (hK : ∀ v, K (K v) = -v) (a b c d : M) :
     a + K b = c + K d ↔ b - d = K (a - c) := by
@@ -450,7 +456,7 @@ theorem IsComplexAntilinear.complexLinearPart_eq_zero {F : V →ₗ[𝕜] W}
   simp [h.apply v, sq_apply hJ']
 
 /-- A linear map is complex linear exactly when its complex-antilinear part vanishes:
-the linear-algebra shadow of "`F` is `J`-holomorphic iff `∂̄F = 0`". -/
+the linear-algebra shadow of "{lean}`F` is {lean}`J`-holomorphic iff `∂̄F = 0`". -/
 theorem isComplexLinear_iff_complexAntilinearPart_eq_zero [NeZero (2 : 𝕜)]
     (hJ' : J' ∘ₗ J' = -LinearMap.id) (F : V →ₗ[𝕜] W) :
     IsComplexLinear J J' F ↔ complexAntilinearPart J J' F = 0 := by
@@ -484,8 +490,9 @@ theorem IsComplexAntilinear.complexAntilinearPart_eq [NeZero (2 : 𝕜)] {F : V 
   simpa [h.complexLinearPart_eq_zero hJ'] using
     complexLinearPart_add_complexAntilinearPart J J' F
 
-/-- Uniqueness of the complex-linear/antilinear decomposition: if `F = A + B` with `A` complex
-linear and `B` complex antilinear, then the canonical parts of `F` are `A` and `B`. -/
+/-- Uniqueness of the complex-linear/antilinear decomposition: if $`F = A + B` with {lean}`A`
+complex linear and {lean}`B` complex antilinear, then the canonical parts of {lean}`F` are {lean}`A`
+and {lean}`B`. -/
 theorem complexLinearPart_eq_and_complexAntilinearPart_eq_of_eq_add [NeZero (2 : 𝕜)]
     (hJ' : J' ∘ₗ J' = -LinearMap.id) {F A B : V →ₗ[𝕜] W}
     (hA : IsComplexLinear J J' A) (hB : IsComplexAntilinear J J' B) (hF : F = A + B) :
@@ -546,7 +553,8 @@ variable {𝕜 V W : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing
 
 omit [IsStrictOrderedRing 𝕜] in
 include hJ in
-/-- A linear map `L` pulling a form `β` back to a form tamed by `J` is injective. -/
+/-- A linear map {lean}`L` pulling a form {lean}`β` back to a form tamed by {lean}`J` is injective.
+-/
 theorem injective_of_tames : Function.Injective L := by
   refine (injective_iff_map_eq_zero _).2 fun v hv ↦ ?_
   by_contra hv₀
@@ -557,9 +565,10 @@ theorem injective_of_tames : Function.Injective L := by
 variable (hβ : β.IsAlt) (hK : ∀ w, w ≠ 0 → 0 < β w (K w))
 
 include hJ hβ hK in
-/-- If `L` pulls the alternating form `β` back to a form tamed by `J`, and `K` is tamed by `β`,
-then the complex-linear part `v ↦ (L v - K (L (J v))) / 2` of `L` is injective: if
-`L v = K (L (J v))`, then `β(L v, L (J v)) = -β(L (J v), K (L (J v))) ≤ 0`. -/
+/-- If {lean}`L` pulls the alternating form {lean}`β` back to a form tamed by {lean}`J`, and
+{lean}`K` is tamed by {lean}`β`, then the complex-linear part `v ↦ (L v - K (L (J v))) / 2` of
+{lean}`L` is injective: if `L v = K (L (J v))`, then
+`β(L v, L (J v)) = -β(L (J v), K (L (J v))) ≤ 0`. -/
 theorem injective_complexLinearPart_of_tames :
     Function.Injective (complexLinearPart J K L) := by
   refine (injective_iff_map_eq_zero _).2 fun v hv ↦ ?_
@@ -574,8 +583,9 @@ theorem injective_complexLinearPart_of_tames :
   · linarith [hK _ hb, LinearMap.IsAlt.neg hβ (L (J v)) (K (L (J v)))]
 
 include hJ hβ hK in
-/-- If moreover `L` is surjective between finite-dimensional spaces, the complex-linear part of
-`L` is bijective, since `L` is then an isomorphism and the two spaces have the same dimension. -/
+/-- If moreover {lean}`L` is surjective between finite-dimensional spaces, the complex-linear part
+of {lean}`L` is bijective, since {lean}`L` is then an isomorphism and the two spaces have the same
+dimension. -/
 theorem bijective_complexLinearPart_of_tames [FiniteDimensional 𝕜 V] [FiniteDimensional 𝕜 W]
     (hL : Function.Surjective L) : Function.Bijective (complexLinearPart J K L) := by
   have hdim := (LinearEquiv.ofBijective L ⟨injective_of_tames hJ, hL⟩).finrank_eq

@@ -13,56 +13,66 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.FullCover.Real.One
 import TauCeti.RingTheory.RootsOfUnity.Basic
 import Mathlib.GroupTheory.NoncommCoprod
 import TauCeti.Algebra.Order.Ring.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The real Spin group of signature `(1, 1)`
+# The real Spin group of signature $`(1, 1)`
 
-Let `e₁, e₂` be the coordinate generators of `Cliff(1, 1)`, so that `e₁² = 1`, `e₂² = -1` and
-`e₁ e₂ = -e₂ e₁`, and let `z = e₁ e₂` (`TauCeti.realCliffordOneOneVolume`). Then
+Let $`e_1, e_2` be the coordinate generators of $`\operatorname{Cliff}(1, 1)`, so that $`e_1^2 = 1`,
+$`e_2^2 = -1` and $`e_1 e_2 = -e_2 e_1`, and let $`z = e_1 e_2`
+({name}`TauCeti.realCliffordOneOneVolume`). Then
 
-`z² = 1`, `reverse z = -z`,
+$`z^2 = 1`, $`\operatorname{reverse}(z) = -z`,
 
-and the even Clifford algebra is the two-dimensional algebra spanned by `1` and `z`, as proved
-in `TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.OneOne`. This file computes the Spin group
-`Spin(1, 1) = CliffordAlgebra.realCliffordSpinGroup 1 1` explicitly: its
-elements are exactly the even elements `a + b z` with `a² - b² = 1`, that is, exactly the elements
-`± (cosh t + sinh t z)` for `t : ℝ`. Since `z² = 1`, the hyperbolic rotations
-`cosh t + sinh t z` multiply by adding their parameters, so they form a subgroup isomorphic to
-`(ℝ, +)`, and with the scalars `±1` they exhaust the group:
+and the even Clifford algebra is the two-dimensional algebra spanned by $`1` and $`z`, as proved in
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.OneOne`. This file computes the Spin group
+$`\operatorname{Spin}(1, 1) =` {lean}`CliffordAlgebra.realCliffordSpinGroup 1 1` explicitly: its
+elements are exactly the even elements $`a + b z` with $`a^2 - b^2 = 1`, that is, exactly the
+elements $`\pm (\operatorname{cosh}(t) + \operatorname{sinh}(t, z))` for $`t : \mathbb{R}`. Since
+$`z^2 = 1`, the hyperbolic rotations $`\operatorname{cosh}(t) + \operatorname{sinh}(t, z)` multiply
+by adding their parameters, so they form a subgroup isomorphic to $`(\mathbb{R}, +)`, and with the
+scalars $`\pm1` they exhaust the group:
 
-`Spin(1, 1) ≅ μ₂(ℝ) × ℝ`.
+$`\operatorname{Spin}(1, 1) \cong \mu_2(\mathbb{R}) \times \mathbb{R}`.
 
 This is the lowest-rank indefinite real Spin group. It is commutative, and it has two connected
 components, the hyperbolic rotations and their negatives
-(`TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.OneOne`).
+({module -checked}`TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.OneOne`).
 
-Everything is computed in the matrix model `TauCeti.realCliffordOneOneEquivMatrix` of `Cliff(1, 1)`,
-in which `a + b z` is the matrix `!![a, b; b, a]` and the even elements are exactly these matrices.
+Everything is computed in the matrix model {name}`TauCeti.realCliffordOneOneEquivMatrix` of
+$`\operatorname{Cliff}(1, 1)`, in which $`a + b z` is the matrix {forward_lean}`!![a, b; b, a]` and
+the even elements are exactly these matrices.
 
 ## Main definitions
 
-* `CliffordAlgebra.realCliffordSpinOneOneHyperbolicRotation`: the homomorphism
-  `t ↦ cosh t + sinh t z` from `(ℝ, +)` to `Spin(1, 1)`.
-* `CliffordAlgebra.realCliffordSpinOneOneEquiv`: the isomorphism `μ₂(ℝ) × ℝ ≃* Spin(1, 1)`,
-  `(ζ, t) ↦ ζ (cosh t + sinh t z)`.
-* `CliffordAlgebra.realCliffordSpinOneOneSign`: the sign `ζ` of `ζ (cosh t + sinh t z)`, a
-  homomorphism `Spin(1, 1) →* μ₂(ℝ)` whose kernel is the group of hyperbolic rotations
-  (`CliffordAlgebra.ker_realCliffordSpinOneOneSign`).
+* {forward}`CliffordAlgebra.realCliffordSpinOneOneHyperbolicRotation`: the homomorphism
+  $`t \mapsto \operatorname{cosh}(t) + \operatorname{sinh}(t) z` from $`(\mathbb{R}, +)` to
+  $`\operatorname{Spin}(1, 1)`.
+* {forward}`CliffordAlgebra.realCliffordSpinOneOneEquiv`: the isomorphism
+  $`\mu_2(\mathbb{R}) \times \mathbb{R} \simeq_{*} \operatorname{Spin}(1, 1)`,
+  $`(\zeta, t) \mapsto \zeta(\operatorname{cosh}(t) + \operatorname{sinh}(t) z)`.
+* {forward}`CliffordAlgebra.realCliffordSpinOneOneSign`: the sign $`\zeta` of
+  $`\zeta(\operatorname{cosh}(t) + \operatorname{sinh}(t, z))`, a homomorphism from
+  $`\operatorname{Spin}(1, 1)` to $`\mu_2(\mathbb{R})` whose kernel is the group of hyperbolic
+  rotations ({forward}`CliffordAlgebra.ker_realCliffordSpinOneOneSign`).
 
 ## Main results
 
-* `CliffordAlgebra.mem_realCliffordSpinGroup_one_one_iff`: `Spin(1, 1)` consists of the elements
-  `a + b z` with `a² - b² = 1`.
-* `CliffordAlgebra.mem_realCliffordSpinGroup_one_one_iff_exists_cosh_sinh`: `Spin(1, 1)` consists
-  of the elements `± (cosh t + sinh t z)`.
-* `CliffordAlgebra.negOrthogonal_notMem_range_spinToOrthogonal_realCliffordForm_one_one`: the
-  Spin group does not reach `-1 ∈ SO(1, 1)`, which the volume element `z` of the even full
-  Clifford cover realizes (`CliffordAlgebra.realCliffordOneOneVolumeFullCover`); `z` has reverse
-  norm `-1`, so it is not in the Spin group.
+* {forward}`CliffordAlgebra.mem_realCliffordSpinGroup_one_one_iff`: $`\operatorname{Spin}(1, 1)`
+  consists of the elements $`a + b z` with $`a^2 - b^2 = 1`.
+* {forward}`CliffordAlgebra.mem_realCliffordSpinGroup_one_one_iff_exists_cosh_sinh`:
+  $`\operatorname{Spin}(1, 1)` consists of the elements
+  $`\pm (\operatorname{cosh}(t) + \operatorname{sinh}(t, z))`.
+* {forward}`CliffordAlgebra.negOrthogonal_notMem_range_spinToOrthogonal_realCliffordForm_one_one`:
+  the Spin group does not reach $`-1 \in \operatorname{SO}(1, 1)`, which the volume element $`z` of
+  the even full Clifford cover realizes ({name}`CliffordAlgebra.realCliffordOneOneVolumeFullCover`);
+  $`z` has reverse norm $`-1`, so it is not in the Spin group.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -71,8 +81,8 @@ open TauCeti Real
 
 namespace CliffordAlgebra
 
-/-- **The elements of `Spin(1, 1)`.** They are the elements `a + b z` of `Cliff(1, 1)` with
-`a² - b² = 1`. -/
+/-- *The elements of $`\operatorname{Spin}(1, 1)`.* They are the elements $`a + b z` of
+$`\operatorname{Cliff}(1, 1)` with $`a^2 - b^2 = 1`. -/
 theorem mem_realCliffordSpinGroup_one_one_iff {x : CliffordAlgebra (realCliffordForm 1 1)} :
     x ∈ realCliffordSpinGroup 1 1 ↔
       ∃ a b : ℝ, a ^ 2 - b ^ 2 = 1 ∧ x = algebraMap ℝ _ a + b • realCliffordOneOneVolume := by
@@ -102,8 +112,8 @@ theorem mem_realCliffordSpinGroup_one_one_iff {x : CliffordAlgebra (realClifford
     exact ι_mul_ι_mem_spinGroup_of_norm_mul_norm_eq_one _ _
       (by simp; linear_combination hab)
 
-/-- **The elements of `Spin(1, 1)` as hyperbolic rotations.** They are the elements
-`± (cosh t + sinh t z)` for `t : ℝ`. -/
+/-- *The elements of $`\operatorname{Spin}(1, 1)` as hyperbolic rotations.* They are the elements
+$`\pm (\operatorname{cosh}(t) + \operatorname{sinh}(t, z))` for $`t : \mathbb{R}`. -/
 theorem mem_realCliffordSpinGroup_one_one_iff_exists_cosh_sinh
     {x : CliffordAlgebra (realCliffordForm 1 1)} :
     x ∈ realCliffordSpinGroup 1 1 ↔ ∃ t : ℝ,
@@ -126,8 +136,9 @@ theorem mem_realCliffordSpinGroup_one_one_iff_exists_cosh_sinh
     · refine ⟨-cosh t, -sinh t, by rw [neg_sq, neg_sq, cosh_sq_sub_sinh_sq], ?_⟩
       rw [map_neg, neg_smul, neg_add]
 
-/-- **The hyperbolic rotations in `Spin(1, 1)`**, `t ↦ cosh t + sinh t z`, a homomorphism from
-`(ℝ, +)` because `z² = 1`. -/
+/-- *The hyperbolic rotations in $`\operatorname{Spin}(1, 1)`*,
+$`t \mapsto \operatorname{cosh}(t) + \operatorname{sinh}(t) z`, a homomorphism from
+$`(\mathbb{R}, +)` because $`z^2 = 1`. -/
 noncomputable def realCliffordSpinOneOneHyperbolicRotation :
     Multiplicative ℝ →* realCliffordSpinGroup 1 1 where
   toFun t := ⟨algebraMap ℝ _ (cosh t.toAdd) + sinh t.toAdd • realCliffordOneOneVolume,
@@ -159,7 +170,8 @@ private theorem exists_isUnit_realCliffordForm_one_one :
     ∃ v, IsUnit (realCliffordForm 1 1 v) :=
   ⟨Pi.single 0 1, by simp⟩
 
-/-- The map `(ζ, t) ↦ ζ (cosh t + sinh t z)` from `μ₂(ℝ) × ℝ` to `Spin(1, 1)`. -/
+/-- The map $`(\zeta, t) \mapsto \zeta(\operatorname{cosh}(t) + \operatorname{sinh}(t) z)` from
+$`\mu_2(\mathbb{R}) \times \mathbb{R}` to $`\operatorname{Spin}(1, 1)`. -/
 private noncomputable def realCliffordSpinOneOneHom :
     rootsOfUnity 2 ℝ × Multiplicative ℝ →* realCliffordSpinGroup 1 1 :=
   (rootsOfUnityToSpin _ exists_isUnit_realCliffordForm_one_one).noncommCoprod
@@ -176,8 +188,8 @@ private theorem coe_realCliffordSpinOneOneHom_apply (p : rootsOfUnity 2 ℝ × M
     coe_rootsOfUnityToSpin_apply, coe_realCliffordSpinOneOneHyperbolicRotation_apply]
   simp [Algebra.smul_def, mul_add, mul_assoc]
 
-/-- Distinct pairs `(ζ, t)` give distinct elements: compare the coefficients of `1` and of `z`,
-using that `cosh` is positive and `sinh` is injective. -/
+/-- Distinct pairs $`(\zeta, t)` give distinct elements: compare the coefficients of $`1` and of
+$`z`, using that {name}`cosh` is positive and {name}`sinh` is injective. -/
 private theorem realCliffordSpinOneOneHom_injective :
     Function.Injective realCliffordSpinOneOneHom := by
   rintro ⟨ζ, s⟩ ⟨η, t⟩ h
@@ -210,8 +222,10 @@ private theorem realCliffordSpinOneOneHom_bijective :
     Function.Bijective realCliffordSpinOneOneHom :=
   ⟨realCliffordSpinOneOneHom_injective, realCliffordSpinOneOneHom_surjective⟩
 
-/-- **`Spin(1, 1) ≅ μ₂(ℝ) × ℝ`.** Every element of `Spin(1, 1)` is uniquely `ζ (cosh t + sinh t z)`
-with `ζ = ±1` and `t : ℝ`. -/
+/-- *$`\operatorname{Spin}(1, 1) \cong \mu_2(\mathbb{R}) \times \mathbb{R}`.* Every element of
+$`\operatorname{Spin}(1, 1)` is uniquely
+$`\zeta(\operatorname{cosh}(t) + \operatorname{sinh}(t, z))` with $`\zeta = \pm1` and
+$`t : \mathbb{R}`. -/
 noncomputable def realCliffordSpinOneOneEquiv :
     rootsOfUnity 2 ℝ × Multiplicative ℝ ≃* realCliffordSpinGroup 1 1 :=
   MulEquiv.ofBijective realCliffordSpinOneOneHom realCliffordSpinOneOneHom_bijective
@@ -223,13 +237,14 @@ theorem coe_realCliffordSpinOneOneEquiv_apply (p : rootsOfUnity 2 ℝ × Multipl
         (((p.1 : ℝˣ) : ℝ) * sinh p.2.toAdd) • realCliffordOneOneVolume := by
   rw [realCliffordSpinOneOneEquiv, MulEquiv.ofBijective_apply, coe_realCliffordSpinOneOneHom_apply]
 
-/-- On the second factor, `realCliffordSpinOneOneEquiv` is the hyperbolic rotation. -/
+/-- On the second factor, {name}`realCliffordSpinOneOneEquiv` is the hyperbolic rotation. -/
 @[simp]
 theorem realCliffordSpinOneOneEquiv_one_mk (t : Multiplicative ℝ) :
     realCliffordSpinOneOneEquiv (1, t) = realCliffordSpinOneOneHyperbolicRotation t :=
   Subtype.ext (by simp)
 
-/-- The sign `ζ = ±1` of an element `ζ (cosh t + sinh t z)` of `Spin(1, 1)`. -/
+/-- The sign $`\zeta = \pm1` of an element
+$`\zeta(\operatorname{cosh}(t) + \operatorname{sinh}(t, z))` of $`\operatorname{Spin}(1, 1)`. -/
 noncomputable def realCliffordSpinOneOneSign : realCliffordSpinGroup 1 1 →* rootsOfUnity 2 ℝ :=
   (MonoidHom.fst _ _).comp realCliffordSpinOneOneEquiv.symm.toMonoidHom
 
@@ -261,21 +276,23 @@ theorem ker_realCliffordSpinOneOneSign :
     realCliffordSpinOneOneEquiv.injective.eq_iff, Prod.ext_iff]
   exact ⟨fun h ↦ ⟨t, h.symm, rfl⟩, fun ⟨_, h, _⟩ ↦ h.symm⟩
 
-/-- Both signs occur in `Spin(1, 1)`. -/
+/-- Both signs occur in $`\operatorname{Spin}(1, 1)`. -/
 theorem realCliffordSpinOneOneSign_surjective : Function.Surjective realCliffordSpinOneOneSign :=
   fun ζ ↦ ⟨realCliffordSpinOneOneEquiv (ζ, 1), by simp⟩
 
 /-! ### The volume element in the full cover -/
 
-/-- The volume element of `Cliff(1, 1)` is not in the Spin group: its reverse norm is `-1`. -/
+/-- The volume element of $`\operatorname{Cliff}(1, 1)` is not in the Spin group: its reverse norm
+is $`-1`. -/
 theorem realCliffordOneOneVolumeFullCover_notMem_range_spinToCliffordFullCover :
     realCliffordOneOneVolumeFullCover ∉ (spinToCliffordFullCover (realCliffordForm 1 1)).range := by
   rw [mem_range_spinToCliffordFullCover_iff, cliffordNorm_realCliffordOneOneVolumeFullCover]
   exact fun h ↦ by norm_num [Units.ext_iff] at h
 
-/-- **The Spin group of `Cliff(1, 1)` does not reach `-1`.** The isometry `-1` of the split plane
-lies in `SO(1, 1)` and is the action of the volume element of the even full cover, but the only
-elements of the full cover acting by it are `±z`, of reverse norm `-1`. -/
+/-- *The Spin group of $`\operatorname{Cliff}(1, 1)` does not reach $`-1`.* The isometry $`-1` of
+the split plane lies in $`\operatorname{SO}(1, 1)` and is the action of the volume element of the
+even full cover, but the only elements of the full cover acting by it are $`\pm z`, of reverse norm
+$`-1`. -/
 theorem negOrthogonal_notMem_range_spinToOrthogonal_realCliffordForm_one_one :
     (realCliffordForm 1 1).negOrthogonal ∉ (spinToOrthogonal (realCliffordForm 1 1)).range := by
   rw [← cliffordFullCoverToOrthogonal_realCliffordOneOneVolumeFullCover, ← Subgroup.mem_comap,

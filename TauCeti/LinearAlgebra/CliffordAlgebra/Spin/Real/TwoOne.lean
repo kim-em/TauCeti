@@ -9,31 +9,36 @@ public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.TwoOne
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Four
 import TauCeti.LinearAlgebra.Matrix.Adjugate.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split real Spin group in dimension three
 
-The Spin group of the real quadratic form of signature `(2,1)` is `SL₂(ℝ)`. The equivalence is
-obtained from the explicit matrix model of `Cl⁺(2,1)`: Clifford reversal becomes matrix
-adjugation, and the reverse-unitary equation becomes determinant one.
+The Spin group of the real quadratic form of signature $`(2,1)` is
+$`\operatorname{SL}_2(\mathbb{R})`. The equivalence is obtained from the explicit matrix model of
+$`\operatorname{Cl}^+(2,1)`: Clifford reversal becomes matrix adjugation, and the reverse-unitary
+equation becomes determinant one.
 
 Under the symmetric-matrix model of the quadratic space, the vector action becomes matrix
-congruence `X ↦ A X Aᵀ`. This simultaneously records the group identification, the norm-one
+congruence $`X \mapsto A X A^T`. This simultaneously records the group identification, the norm-one
 carrier, and the standard double-cover action on the split real three-dimensional form.
 
 ## Main definitions and results
 
-* `TauCeti.realCliffordTwoOneEvenUnitaryEquivSpecialLinear` identifies the even reverse-unitary
-  carrier with `SL₂(ℝ)`.
-* `TauCeti.realSpinTwoOneEquivSpecialLinear` identifies `Spin(2,1)` with `SL₂(ℝ)`.
+* {forward}`TauCeti.realCliffordTwoOneEvenUnitaryEquivSpecialLinear` identifies the even
+  reverse-unitary carrier with $`\operatorname{SL}_2(\mathbb{R})`.
+* {forward}`TauCeti.realSpinTwoOneEquivSpecialLinear` identifies $`\operatorname{Spin}(2,1)` with
+  $`\operatorname{SL}_2(\mathbb{R})`.
 * The accompanying coercion theorems expose both equivalences through
-  `TauCeti.realCliffordTwoOneEvenEquivMatrix`.
-* `TauCeti.realSpinTwoOneEquivSpecialLinear_action` identifies the vector action with congruence
-  on symmetric matrices.
+  {name}`TauCeti.realCliffordTwoOneEvenEquivMatrix`.
+* {forward}`TauCeti.realSpinTwoOneEquivSpecialLinear_action` identifies the vector action with
+  congruence on symmetric matrices.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §4.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §4.
 -/
 
 public section
@@ -42,7 +47,8 @@ open scoped Matrix
 
 namespace TauCeti
 
-/-- The even reverse-unitary carrier of `Cl⁺(2,1)` is the real special linear group. -/
+/-- The even reverse-unitary carrier of $`\operatorname{Cl}^+(2,1)` is the real special linear
+group. -/
 noncomputable def realCliffordTwoOneEvenUnitaryEquivSpecialLinear :
     CliffordAlgebra.evenUnitaryGroup (realCliffordForm 2 1) ≃*
       Matrix.SpecialLinearGroup (Fin 2) ℝ :=
@@ -82,7 +88,9 @@ theorem realCliffordTwoOneEvenUnitaryEquivSpecialLinear_symm_apply_evenPart
     (fun _ _ => rfl) Matrix.SpecialLinearGroup.det_coe
     realCliffordTwoOne_reverseEven_mul_self_eq_one_iff_det_eq_one A
 
-/-- The split real three-dimensional Spin group `Spin(2,1)` is `SL₂(ℝ)`. -/
+/-- The split real three-dimensional Spin group $`\operatorname{Spin}(2,1)` is
+$`\operatorname{SL}_2(\mathbb{R})`.
+-/
 noncomputable def realSpinTwoOneEquivSpecialLinear :
     spinGroup (realCliffordForm 2 1) ≃* Matrix.SpecialLinearGroup (Fin 2) ℝ :=
   (CliffordAlgebra.spinGroupEquivEvenUnitaryOfFinrankLeFour
@@ -90,8 +98,8 @@ noncomputable def realSpinTwoOneEquivSpecialLinear :
     (by norm_num) (by norm_num)).trans
     realCliffordTwoOneEvenUnitaryEquivSpecialLinear
 
-/-- The split `Spin(2,1)` equivalence evaluates the even-Clifford matrix model on the underlying
-Spin element. -/
+/-- The split $`\operatorname{Spin}(2,1)` equivalence evaluates the even-Clifford matrix model on
+the underlying Spin element. -/
 @[simp]
 theorem coe_realSpinTwoOneEquivSpecialLinear_apply
     (s : spinGroup (realCliffordForm 2 1)) :
@@ -104,8 +112,8 @@ theorem coe_realSpinTwoOneEquivSpecialLinear_apply
     CliffordAlgebra.spinGroupEquivEvenUnitaryOfFinrankLeFour_apply]
   exact coe_realCliffordTwoOneEvenUnitaryEquivSpecialLinear_apply _
 
-/-- The inverse split `Spin(2,1)` equivalence recovers the Clifford value by the inverse matrix
-model. -/
+/-- The inverse split $`\operatorname{Spin}(2,1)` equivalence recovers the Clifford value by the
+inverse matrix model. -/
 @[simp]
 theorem coe_realSpinTwoOneEquivSpecialLinear_symm_apply
     (A : Matrix.SpecialLinearGroup (Fin 2) ℝ) :
@@ -257,8 +265,9 @@ private theorem realCliffordTwoOneVectorEven_spin_action
   exact CliffordAlgebra.rightIotaEven_spinGroup_smul realCliffordFormTwoOne
     realCliffordTwoOneLastVector realCliffordTwoOneLastVector_negOne s v
 
-/-- Under `Spin(2,1) ≃ SL₂(ℝ)` and the symmetric-matrix model of the quadratic space, the Spin
-vector action is matrix congruence `X ↦ A X Aᵀ`. -/
+/-- Under $`\operatorname{Spin}(2,1) \simeq_{*} \operatorname{SL}_2(\mathbb{R})` and the
+symmetric-matrix model of the quadratic space, the Spin vector action is matrix congruence
+$`X \mapsto A X A^T`. -/
 theorem realSpinTwoOneEquivSpecialLinear_action
     (s : spinGroup (realCliffordForm 2 1)) (v : Fin 3 → ℝ) :
     (realCliffordTwoOneVectorEquivSymmetric (s • v) : Matrix (Fin 2) (Fin 2) ℝ) =

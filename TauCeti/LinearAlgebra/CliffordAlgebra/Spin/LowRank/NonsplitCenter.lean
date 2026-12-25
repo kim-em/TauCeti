@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Even.NonsplitCenter
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Four
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spin groups from quaternion models over nonsplit quaternary Clifford centers
@@ -17,11 +20,12 @@ field-center quaternion model supplies such an identification existentially.
 
 ## Main results
 
-* `CliffordAlgebra.spinGroupEquivQuaternionUnitaryOverCenter` transports a chosen model to Spin.
-* `CliffordAlgebra.normForm_spinGroupEquivQuaternionUnitaryOverCenter` identifies its image as
-  norm-one quaternions.
-* `CliffordAlgebra.exists_spinGroupEquivQuaternionUnitaryOverCenter_of_finrank_eq_four` packages
-  the resulting group equivalence existentially.
+* {forward}`CliffordAlgebra.spinGroupEquivQuaternionUnitaryOverCenter` transports a chosen model to
+  Spin.
+* {forward}`CliffordAlgebra.normForm_spinGroupEquivQuaternionUnitaryOverCenter` identifies its image
+  as norm-one quaternions.
+* {forward}`CliffordAlgebra.exists_spinGroupEquivQuaternionUnitaryOverCenter_of_finrank_eq_four`
+  packages the resulting group equivalence existentially.
 -/
 
 public section

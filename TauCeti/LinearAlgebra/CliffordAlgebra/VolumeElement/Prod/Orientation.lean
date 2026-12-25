@@ -13,43 +13,50 @@ import TauCeti.Analysis.InnerProductSpace.QuadraticForm.OrthonormalBasis
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
 import TauCeti.LinearAlgebra.CliffordAlgebra.Prod.Neg
 import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation reversal and product orientations for graded Clifford tensor products
 
-Let `V` and `W` be real inner product spaces with `V` oriented of even dimension `n`,
-`Q₁ v = -‖v‖²`, `Q (v, w) = Q₁ v + Q₂ w` on `WithLp 2 (V × W)`, and let `E`, `F` be complex
-Clifford modules over `Q₁`, `Q₂`. Reversing `o₁` negates `Γ_V`, replacing `c(0, w) = Γ_V ⊗ c_W(w)`
-by `-Γ_V ⊗ c_W(w)` (equivalently twisting `ρ₂` by `CliffordAlgebra.involute`). For `W` of even
-dimension `m`, `1 ⊗ Γ_W` intertwines the two graded tensor products (and conjugates them when
-`Q₂ w = -‖w‖²`). This file also computes the normalized volume element of `V ⊕ W` on `E ⊗ F`
-first for concatenated orthonormal frames (`CliffordAlgebra.complexProdTensor_complexVolume` and
-`CliffordAlgebra.complexProdTensor_complexVolume_of_odd`), and then upgrades those formulas to the
-frame-free product orientation `Orientation.prod o₁ o₂` for all orientations (including
-`-positiveOrientation` in dimension zero).
+Let $`V` and $`W` be real inner product spaces with $`V` oriented of even dimension $`n`,
+$`Q_1(v) = -\|v\|^2`, $`Q (v, w) = Q_1 v + Q_2 w` on {forward_lean}`WithLp 2 (V × W)`, and let $`E`,
+$`F` be complex Clifford modules over $`Q_1`, $`Q_2`. Reversing $`o_1` negates $`\Gamma_V`,
+replacing $`c(0, w) = \Gamma_V \otimes c_W(w)` by $`-\Gamma_V \otimes c_W(w)` (equivalently twisting
+$`\rho_2` by {name}`CliffordAlgebra.involute`). For $`W` of even dimension $`m`,
+$`1 \otimes \Gamma_W` intertwines the two graded tensor products (and conjugates them when
+$`Q_2(w) = -\|w\|^2`). This file also computes the normalized volume element of $`V \oplus W` on
+$`E \otimes F` first for concatenated orthonormal frames
+({forward}`CliffordAlgebra.complexProdTensor_complexVolume` and
+{forward}`CliffordAlgebra.complexProdTensor_complexVolume_of_odd`), and then upgrades those formulas
+to the frame-free product orientation {name}`Orientation.prod` of o₁ and o₂ for all orientations
+(including the negation of {name}`positiveOrientation` in dimension zero).
 
 ## Main results
 
-* `CliffordAlgebra.complexProdTensor_neg_orientation_ι_one_tmul_toLp`: reversing `o₁` negates the
-  action of `(0, w)`.
-* `CliffordAlgebra.complexProdTensor_neg_orientation_eq_involute`: reversing `o₁` twists `ρ₂` by
-  `CliffordAlgebra.involute`.
-* `CliffordAlgebra.lTensor_complexVolume_mul_complexProdTensor`: `1 ⊗ Γ_W` intertwines the graded
-  tensor products for `o₁` and `-o₁`.
-* `CliffordAlgebra.complexProdTensor_neg_orientation`: the graded tensor product for `-o₁` is the
-  conjugate of that for `o₁` by `1 ⊗ Γ_W`.
-* `CliffordAlgebra.complexProdTensor_complexVolume` and
-  `CliffordAlgebra.complexProdTensor_complexVolume_of_odd`: ordered-frame product-volume formulas.
-* `CliffordAlgebra.complexProdTensor_complexVolume_of_map_prod` and
-  `CliffordAlgebra.complexProdTensor_complexVolume_of_odd_of_map_prod`: frame-free product-volume
-  formulas for `(o₁.prod o₂).map _ (WithLp.linearEquiv 2 ℝ (V × W)).symm`.
-* `CliffordAlgebra.complexProdTensor_neg_orientation_complexVolume_neg_of_map_prod`: reversing
-  `o₁` reverses the product orientation `o` and negates the product chirality.
+* {forward}`CliffordAlgebra.complexProdTensor_neg_orientation_ι_one_tmul_toLp`: reversing $`o_1`
+  negates the action of $`(0, w)`.
+* {forward}`CliffordAlgebra.complexProdTensor_neg_orientation_eq_involute`: reversing $`o_1` twists
+  $`\rho_2` by {name}`CliffordAlgebra.involute`.
+* {forward}`CliffordAlgebra.lTensor_complexVolume_mul_complexProdTensor`: $`1 \otimes \Gamma_W`
+  intertwines the graded tensor products for $`o_1` and $`-o_1`.
+* {forward}`CliffordAlgebra.complexProdTensor_neg_orientation`: the graded tensor product for
+  $`-o_1` is the conjugate of that for $`o_1` by $`1 \otimes \Gamma_W`.
+* {forward}`CliffordAlgebra.complexProdTensor_complexVolume` and
+  {forward}`CliffordAlgebra.complexProdTensor_complexVolume_of_odd`: ordered-frame product-volume
+  formulas.
+* {forward}`CliffordAlgebra.complexProdTensor_complexVolume_of_map_prod` and
+  {forward}`CliffordAlgebra.complexProdTensor_complexVolume_of_odd_of_map_prod`: frame-free
+  product-volume formulas for the product orientation {name}`Orientation.prod` of $`o_1` and
+  $`o_2`, carried along the inverse of {name}`WithLp.linearEquiv`.
+* {forward}`CliffordAlgebra.complexProdTensor_neg_orientation_complexVolume_neg_of_map_prod`:
+  reversing $`o_1` reverses the product orientation $`o` and negates the product chirality.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
-* L. Nicolaescu, *Lectures on the Geometry of Manifolds*, Chapter 2, §2.2, and Chapter 12, §12.1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
+* L. Nicolaescu, _Lectures on the Geometry of Manifolds_, Chapter 2, §2.2, and Chapter 12, §12.1.
 -/
 
 public section
@@ -73,16 +80,17 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-! ### Orientation reversal of the first summand -/
 
-/-- Reversing the orientation of `V` replaces `c(v, w) = c_V(v) ⊗ 1 + Γ_V ⊗ c_W(w)` by
-`c_V(v) ⊗ 1 - Γ_V ⊗ c_W(w)`. -/
+/-- Reversing the orientation of {lean}`V` replaces
+$`c(v, w) = c_V(v) \otimes 1 + \Gamma_V \otimes c_W(w)` by
+$`c_V(v) \otimes 1 - \Gamma_V \otimes c_W(w)`. -/
 theorem complexProdTensor_neg_orientation_ι_one_tmul_toLp (v : V) (w : W) :
     complexProdTensor hQ (-o₁) hQ₁ hn ρ₁ ρ₂ (ι (Q.baseChange ℂ) (1 ⊗ₜ WithLp.toLp 2 (v, w))) =
       (ρ₁ (ι (Q₁.baseChange ℂ) (1 ⊗ₜ v))).rTensor F -
         TensorProduct.map (ρ₁ (complexVolume Q₁ o₁)) (ρ₂ (ι (Q₂.baseChange ℂ) (1 ⊗ₜ w))) := by
   simp [TensorProduct.map_neg_left, sub_eq_add_neg]
 
-/-- Reversing the orientation of `V` in `complexProdTensor` is equivalent to twisting the second
-representation `ρ₂` by `CliffordAlgebra.involute`. -/
+/-- Reversing the orientation of {lean}`V` in {name}`complexProdTensor` is equivalent to twisting
+the second representation {lean}`ρ₂` by {name}`CliffordAlgebra.involute`. -/
 theorem complexProdTensor_neg_orientation_eq_involute :
     complexProdTensor hQ (-o₁) hQ₁ hn ρ₁ ρ₂ =
       complexProdTensor hQ o₁ hQ₁ hn ρ₁ (ρ₂.comp involute) := by
@@ -94,9 +102,9 @@ section SecondFactor
 
 variable [FiniteDimensional ℝ W] {m : ℕ} [Fact (finrank ℝ W = m)] (o₂ : Orientation ℝ W (Fin m))
 
-/-- **Reversing the orientation of `V`**: for `W` of even dimension, `1 ⊗ Γ_W` intertwines the
-graded tensor product for `o₁` with that for `-o₁`, on which a vector of `W` acts by
-`c(0, w) = -Γ_V ⊗ c_W(w)`. -/
+/-- *Reversing the orientation of {lean}`V`*: for {lean}`W` of even dimension, $`1 \otimes \Gamma_W`
+intertwines the graded tensor product for {lean}`o₁` with that for $`-o_1`, on which a vector of
+{lean}`W` acts by $`c(0, w) = -\Gamma_V \otimes c_W(w)`. -/
 theorem lTensor_complexVolume_mul_complexProdTensor (hm : Even m)
     (x : CliffordAlgebra (Q.baseChange ℂ)) :
     (ρ₂ (complexVolume Q₂ o₂)).lTensor E * complexProdTensor hQ o₁ hQ₁ hn ρ₁ ρ₂ x =
@@ -105,9 +113,9 @@ theorem lTensor_complexVolume_mul_complexProdTensor (hm : Even m)
   exact AlgHom.lTensor_mul_cliffordProdTensor_of_eq_neg _ _ _ _ _ _ _ ρ₂
     (map_complexVolume_mul_map_ι o₂ hm ρ₂) (by rw [complexVolume_neg_orientation, map_neg]) _
 
-/-- **Reversing the orientation of `V` is a conjugation**: for `W` of even dimension with
-`Q₂ w = -‖w‖²`, the graded tensor product for `-o₁` is the conjugate of that for `o₁` by the
-involution `1 ⊗ Γ_W`. -/
+/-- *Reversing the orientation of {lean}`V` is a conjugation*: for {lean}`W` of even dimension with
+$`Q_2(w) = -\|w\|^2`, the graded tensor product for $`-o_1` is the conjugate of that for {lean}`o₁`
+by the involution $`1 \otimes \Gamma_W`. -/
 theorem complexProdTensor_neg_orientation (hQ₂ : ∀ w, Q₂ w = -‖w‖ ^ 2) (hm : Even m)
     (x : CliffordAlgebra (Q.baseChange ℂ)) :
     complexProdTensor hQ (-o₁) hQ₁ hn ρ₁ ρ₂ x =
@@ -124,7 +132,8 @@ variable [Fact (finrank ℝ (WithLp 2 (V × W)) = n + m)]
   (o : Orientation ℝ (WithLp 2 (V × W)) (Fin (n + m)))
 
 omit [Fact (finrank ℝ W = m)] in
-/-- The ordered frame product of `V ⊕ W` acts by `c(e₁) ⋯ c(eₙ) Γ_V ^ m ⊗ c(f₁) ⋯ c(fₘ)`. -/
+/-- The ordered frame product of $`V \oplus W` acts by
+$`c(e_1) \cdots c(e_n) \Gamma_V^m \otimes c(f_1) \cdots c(f_m)`. -/
 private theorem complexProdTensor_complexVolume_eq_map (b₁ : OrthonormalBasis (Fin n) ℝ V)
     (hQb₁ : (QuadraticMap.associated Q₁).IsOrthoᵢ b₁.toBasis) (b₂ : OrthonormalBasis (Fin m) ℝ W)
     (hQb₂ : (QuadraticMap.associated Q₂).IsOrthoᵢ b₂.toBasis)
@@ -172,7 +181,7 @@ private theorem complexProdTensor_complexVolume_eq_map (b₁ : OrthonormalBasis 
   simp [List.map_map, Function.comp_def]
 
 include hQ₁ in
-/-- The normalized volume element of `V ⊕ W` acts by `Γ_V ^ (m + 1) ⊗ Γ_W`. -/
+/-- The normalized volume element of $`V \oplus W` acts by $`\Gamma_V^{m + 1} \otimes \Gamma_W`. -/
 private theorem complexProdTensor_complexVolume_eq_map_pow (b₁ : OrthonormalBasis (Fin n) ℝ V)
     (hb₁ : b₁.toBasis.orientation = o₁) (b₂ : OrthonormalBasis (Fin m) ℝ W)
     (hb₂ : b₂.toBasis.orientation = o₂) (hQb₂ : (QuadraticMap.associated Q₂).IsOrthoᵢ b₂.toBasis)
@@ -190,12 +199,13 @@ private theorem complexProdTensor_complexVolume_eq_map_pow (b₁ : OrthonormalBa
   obtain ⟨j, hj⟩ := hn
   omega
 
-/-- **Volume elements of `V ⊕ W` compare as a tensor product**: for `V` and `W` of even dimension
-with `Q₁ v = -‖v‖²`, and `V ⊕ W` oriented by the concatenation `(e₁, …, eₙ, f₁, …, fₘ)` of a
-positively oriented orthonormal frame of `V` and a positively oriented orthonormal frame of `W`
-orthogonal for `Q₂`, the normalized volume element of `V ⊕ W` acts on the graded tensor product
-`E ⊗ F` by `Γ_V ⊗ Γ_W`. When also `Q₂ w = -‖w‖²`, so that `Γ_W` is the chirality of `W`, this says
-the chirality of `V ⊕ W` is the tensor grading. -/
+/-- *Volume elements of $`V \oplus W` compare as a tensor product*: for {lean}`V` and {lean}`W` of
+even dimension with $`Q_1(v) = -\|v\|^2`, and $`V \oplus W` oriented by the concatenation
+$`(e_1, \ldots, e_n, f_1, \ldots, f_m)` of a positively oriented orthonormal frame of {lean}`V` and
+a positively oriented orthonormal frame of {lean}`W` orthogonal for {lean}`Q₂`, the normalized
+volume element of $`V \oplus W` acts on the graded tensor product $`E \otimes F` by
+$`\Gamma_V \otimes \Gamma_W`. When also $`Q_2(w) = -\|w\|^2`, so that $`\Gamma_W` is the chirality
+of {lean}`W`, this says the chirality of $`V \oplus W` is the tensor grading. -/
 theorem complexProdTensor_complexVolume (hm : Even m) (b₁ : OrthonormalBasis (Fin n) ℝ V)
     (hb₁ : b₁.toBasis.orientation = o₁) (b₂ : OrthonormalBasis (Fin m) ℝ W)
     (hb₂ : b₂.toBasis.orientation = o₂) (hQb₂ : (QuadraticMap.associated Q₂).IsOrthoᵢ b₂.toBasis)
@@ -205,9 +215,10 @@ theorem complexProdTensor_complexVolume (hm : Even m) (b₁ : OrthonormalBasis (
   rw [complexProdTensor_complexVolume_eq_map_pow hQ o₁ hQ₁ hn ρ₁ ρ₂ o₂ o b₁ hb₁ b₂ hb₂ hQb₂ ho,
     pow_succ, map_complexVolume_pow_of_even o₁ hQ₁ ρ₁ hm, one_mul]
 
-/-- **For odd `W` the volume element of `V ⊕ W` acts through `W` alone**: for `V` of even and `W`
-of odd dimension, with `Q₁ v = -‖v‖²` and the ordered product orientation, the normalized volume
-element of `V ⊕ W` acts on the graded tensor product `E ⊗ F` by `1 ⊗ ω_W`. -/
+/-- *For odd {lean}`W` the volume element of $`V \oplus W` acts through {lean}`W` alone*: for
+{lean}`V` of even and {lean}`W` of odd dimension, with $`Q_1(v) = -\|v\|^2` and the ordered product
+orientation, the normalized volume element of $`V \oplus W` acts on the graded tensor product
+$`E \otimes F` by $`1 \otimes \omega_W`. -/
 theorem complexProdTensor_complexVolume_of_odd (hm : Odd m) (b₁ : OrthonormalBasis (Fin n) ℝ V)
     (hb₁ : b₁.toBasis.orientation = o₁) (b₂ : OrthonormalBasis (Fin m) ℝ W)
     (hb₂ : b₂.toBasis.orientation = o₂) (hQb₂ : (QuadraticMap.associated Q₂).IsOrthoᵢ b₂.toBasis)
@@ -219,9 +230,10 @@ theorem complexProdTensor_complexVolume_of_odd (hm : Odd m) (b₁ : OrthonormalB
 
 /-! ### Frame-free product orientations -/
 
-/-- Reduction of frame-free product-volume formulas from arbitrary orientations `(o₁, o₂)` to
-the standard-basis orientations `(b₁.toBasis.orientation, b₂.toBasis.orientation)` via
-`orientation_eq_or_eq_neg`. -/
+/-- Reduction of frame-free product-volume formulas from arbitrary orientations $`(o_1, o_2)` to
+the standard-basis orientations $`(b_1, b_2)` (each {name}`Module.Basis.orientation` of the
+underlying basis of an orthonormal basis) via
+{name (full := Module.Basis.orientation_eq_or_eq_neg)}`orientation_eq_or_eq_neg`. -/
 private theorem complexProdTensor_complexVolume_of_map_prod_aux
     (Rhs : (CliffordAlgebra (Q₂.baseChange ℂ) →ₐ[ℂ] Module.End ℂ F) →
       Orientation ℝ V (Fin n) → Orientation ℝ W (Fin m) → Module.End ℂ (E ⊗[ℂ] F))
@@ -256,11 +268,12 @@ private theorem complexProdTensor_complexVolume_of_map_prod_aux
   · rw [Orientation.map_prod_neg_left, complexVolume_neg_orientation, map_neg,
       complexProdTensor_neg_orientation_eq_involute, hpos (ρ₂.comp involute) o₂, hneg_left]
 
-/-- **Frame-free product chirality**: for even `n` and `m`, `Q₁ v = -‖v‖²`, any quadratic form
-`Q₂` on `W`, and `V ⊕ W` oriented by transporting `o₁.prod o₂` along
-`(WithLp.linearEquiv 2 ℝ (V × W)).symm`, the normalized complex volume element of `V ⊕ W` acts on
-`E ⊗ F` by `Γ_V ⊗ Γ_W`. This holds for every pair of orientations `(o₁, o₂)`, including
-`-positiveOrientation` in dimension zero. -/
+/-- *Frame-free product chirality*: for even {lean}`n` and {lean}`m`, $`Q_1(v) = -\|v\|^2`, any
+quadratic form {lean}`Q₂` on {lean}`W`, and $`V \oplus W` oriented by transporting
+{lean}`o₁.prod o₂` along {lean}`(WithLp.linearEquiv 2 ℝ (V × W)).symm`, the normalized complex
+volume element of $`V \oplus W` acts on $`E \otimes F` by $`\Gamma_V \otimes \Gamma_W`. This holds
+for every pair of orientations $`(o_1, o_2)`, including the negation of {name}`positiveOrientation`
+in dimension zero. -/
 theorem complexProdTensor_complexVolume_of_map_prod (hm : Even m)
     (ho : (o₁.prod o₂ Fact.out Fact.out).map (Fin (n + m))
       (WithLp.linearEquiv 2 ℝ (V × W)).symm = o) :
@@ -275,9 +288,10 @@ theorem complexProdTensor_complexVolume_of_map_prod (hm : Even m)
     (fun ρ₂' o₁' o₂' ↦ by simp [hm.neg_one_pow])
     ho
 
-/-- **Frame-free odd product volume**: for even `n` and odd `m`, `Q₁ v = -‖v‖²`, any quadratic form
-`Q₂` on `W`, and `V ⊕ W` oriented by `o₁.prod o₂`, the normalized complex volume element of
-`V ⊕ W` acts on `E ⊗ F` by `1 ⊗ ω_W`, for every orientation `o₁` of `V` (including in rank zero). -/
+/-- *Frame-free odd product volume*: for even {lean}`n` and odd {lean}`m`, $`Q_1(v) = -\|v\|^2`, any
+quadratic form {lean}`Q₂` on {lean}`W`, and $`V \oplus W` oriented by {lean}`o₁.prod o₂`, the
+normalized complex volume element of $`V \oplus W` acts on $`E \otimes F` by $`1 \otimes \omega_W`,
+for every orientation {lean}`o₁` of {lean}`V` (including in rank zero). -/
 theorem complexProdTensor_complexVolume_of_odd_of_map_prod (hm : Odd m)
     (ho : (o₁.prod o₂ Fact.out Fact.out).map (Fin (n + m))
       (WithLp.linearEquiv 2 ℝ (V × W)).symm = o) :
@@ -292,9 +306,10 @@ theorem complexProdTensor_complexVolume_of_odd_of_map_prod (hm : Odd m)
     (fun ρ₂' _ o₂' ↦ by simp [hm.neg_one_pow])
     ho
 
-/-- **Product chirality under orientation reversal (frame-free)**: for even `n` and `m`, reversing
-`o₁` to `-o₁` reverses the product orientation `o` to `-o` (`Orientation.prod_neg_left`) and
-negates the action of the product chirality on `E ⊗ F`. -/
+/-- *Product chirality under orientation reversal (frame-free)*: for even {lean}`n` and {lean}`m`,
+reversing {lean}`o₁` to $`-o_1` reverses the product orientation {lean}`o` to $`-o`
+({name}`Orientation.prod_neg_left`) and negates the action of the product chirality on
+$`E \otimes F`. -/
 theorem complexProdTensor_neg_orientation_complexVolume_neg_of_map_prod (hm : Even m)
     (ho : (o₁.prod o₂ Fact.out Fact.out).map (Fin (n + m))
       (WithLp.linearEquiv 2 ℝ (V × W)).symm = o) :

@@ -7,30 +7,34 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.FullCover.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.LowRank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized full Clifford cover in rank one
 
-Over a field in which `-1` is not a square, the kernel of the full-cover action of a nondegenerate
-quadratic space of positive dimension is `{±1}`, a group of order two
-(`CliffordAlgebra.card_ker_cliffordFullCoverToOrthogonal`). When moreover every element is a square
-up to sign, as over `ℝ`, the full cover of a nondegenerate quadratic line is therefore an extension
-of `O(Q) = {±1}` by `{±1}`, a group of order four. It is cyclic exactly when some vector has norm
-`-1`: then that vector has order four, whereas if some vector has norm `1`, it gives together with
-`1` and `-1` three solutions of `x ^ 2 = 1`, which a cyclic group of order four cannot have.
+Over a field in which $`-1` is not a square, the kernel of the full-cover action of a nondegenerate
+quadratic space of positive dimension is $`\{\pm 1\}`, a group of order two
+({name}`CliffordAlgebra.card_ker_cliffordFullCoverToOrthogonal`). When moreover every element is a
+square up to sign, as over $`\mathbb{R}`, the full cover of a nondegenerate quadratic line is
+therefore an extension of $`\operatorname{O}(Q) = \{\pm 1\}` by $`\{\pm 1\}`, a group of order four.
+It is cyclic exactly when some vector has norm $`-1`: then that vector has order four, whereas if
+some vector has norm $`1`, it gives together with $`1` and $`-1` three solutions of $`x^2 = 1`,
+which a cyclic group of order four cannot have.
 
 ## Main results
 
-* `CliffordAlgebra.card_cliffordFullCover_of_finrank_eq_one` and
-  `CliffordAlgebra.isCyclic_cliffordFullCover_iff_of_finrank_eq_one`: when `-1` is not a square
-  but every element is a square up to sign, the full cover of a nondegenerate line has order four,
-  and it is cyclic exactly when some vector has norm `-1`
-  (`CliffordAlgebra.isCyclic_cliffordFullCover_of_finrank_eq_one`), not when some vector has
-  norm `1` (`CliffordAlgebra.not_isCyclic_cliffordFullCover_of_finrank_eq_one`).
+* {forward}`CliffordAlgebra.card_cliffordFullCover_of_finrank_eq_one` and
+  {forward}`CliffordAlgebra.isCyclic_cliffordFullCover_iff_of_finrank_eq_one`: when $`-1` is not a
+  square but every element is a square up to sign, the full cover of a nondegenerate line has order
+  four, and it is cyclic exactly when some vector has norm $`-1`
+  ({forward}`CliffordAlgebra.isCyclic_cliffordFullCover_of_finrank_eq_one`), not when some vector
+  has norm $`1` ({forward}`CliffordAlgebra.not_isCyclic_cliffordFullCover_of_finrank_eq_one`).
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -53,9 +57,9 @@ section RankOne
 variable (hQ : Q.Nondegenerate) (hV : Module.finrank K V = 1)
 include hQ hV
 
-/-- **The full cover in rank one has order four.** Over a field in which `-1` is not a square but
+/-- *The full cover in rank one has order four.* Over a field in which $`-1` is not a square but
 every element is a square up to sign, the full cover of a nondegenerate line is an extension of
-`O(Q) = {±1}` by the kernel `{±1}`. -/
+$`\operatorname{O}(Q) = \{\pm 1\}` by the kernel $`\{\pm 1\}`. -/
 theorem card_cliffordFullCover_of_finrank_eq_one (h : ¬IsSquare (-1 : K))
     (hK : ∀ a : K, IsSquare a ∨ IsSquare (-a)) :
     Nat.card (cliffordFullCover Q) = 4 := by
@@ -73,7 +77,7 @@ private theorem coe_cliffordFullCoverOfNorm_pow (v : V) [Invertible (Q v)]
   simp [coe_unitι]
 
 omit hQ [FiniteDimensional K V] in
-/-- In rank one the element of a vector of norm `±1` acts on the line by `-1`. -/
+/-- In rank one the element of a vector of norm $`\pm1` acts on the line by $`-1`. -/
 private theorem cliffordFullCoverToOrthogonal_cliffordFullCoverOfNorm (v : V) [Invertible (Q v)]
     (hv : Q v = 1 ∨ Q v = -1) :
     cliffordFullCoverToOrthogonal Q (cliffordFullCoverOfNorm v hv) = Q.negOrthogonal := by
@@ -81,7 +85,7 @@ private theorem cliffordFullCoverToOrthogonal_cliffordFullCoverOfNorm (v : V) [I
     QuadraticMap.reflectionOrthogonal_eq_negOrthogonal_of_finrank_eq_one Q v hV]
 
 omit hQ [FiniteDimensional K V] in
-/-- In rank one the element of a vector of norm `±1` does not act trivially. -/
+/-- In rank one the element of a vector of norm $`\pm1` does not act trivially. -/
 private theorem cliffordFullCoverOfNorm_notMem_ker (v : V) [Invertible (Q v)]
     (hv : Q v = 1 ∨ Q v = -1) :
     cliffordFullCoverOfNorm v hv ∉ (cliffordFullCoverToOrthogonal Q).ker := by
@@ -89,9 +93,9 @@ private theorem cliffordFullCoverOfNorm_notMem_ker (v : V) [Invertible (Q v)]
   rw [MonoidHom.mem_ker, cliffordFullCoverToOrthogonal_cliffordFullCoverOfNorm hV v hv]
   exact Q.negOrthogonal_ne_one
 
-/-- **A cyclic full cover in rank one.** Over a field in which `-1` is not a square but every
-element is a square up to sign, if some vector `e` of a nondegenerate line has norm `-1`, then
-`e ^ 2 = -1`, so `e` has order four and generates the full cover. -/
+/-- *A cyclic full cover in rank one.* Over a field in which $`-1` is not a square but every
+element is a square up to sign, if some vector $`e` of a nondegenerate line has norm $`-1`, then
+$`e^2 = -1`, so $`e` has order four and generates the full cover. -/
 theorem isCyclic_cliffordFullCover_of_finrank_eq_one (h : ¬IsSquare (-1 : K))
     (hK : ∀ a : K, IsSquare a ∨ IsSquare (-a)) {v : V} (hv : Q v = -1) :
     IsCyclic (cliffordFullCover Q) := by
@@ -109,10 +113,10 @@ theorem isCyclic_cliffordFullCover_of_finrank_eq_one (h : ¬IsSquare (-1 : K))
       pow_succ 2 1, pow_one, pow_mul, sq (ι Q v), ι_sq_scalar, hv]
     simp
 
-/-- **A non-cyclic full cover in rank one.** Over a field in which `-1` is not a square but every
-element is a square up to sign, if some vector `e` of a nondegenerate line has norm `1`, then `1`,
-`-1` and `e` are three solutions of `x ^ 2 = 1` in the full cover, which a cyclic group of order
-four cannot have. -/
+/-- *A non-cyclic full cover in rank one.* Over a field in which $`-1` is not a square but every
+element is a square up to sign, if some vector $`e` of a nondegenerate line has norm $`1`, then
+$`1`, $`-1` and $`e` are three solutions of $`x^2 = 1` in the full cover, which a cyclic group of
+order four cannot have. -/
 theorem not_isCyclic_cliffordFullCover_of_finrank_eq_one (h : ¬IsSquare (-1 : K))
     (hK : ∀ a : K, IsSquare a ∨ IsSquare (-a)) {v : V} (hv : Q v = 1) :
     ¬IsCyclic (cliffordFullCover Q) := by
@@ -148,9 +152,9 @@ theorem not_isCyclic_cliffordFullCover_of_finrank_eq_one (h : ¬IsSquare (-1 : K
     (IsCyclic.card_pow_eq_one_le (α := cliffordFullCover Q) two_pos)
   omega
 
-/-- **The cyclic full cover in rank one.** Over a field in which `-1` is not a square but every
+/-- *The cyclic full cover in rank one.* Over a field in which $`-1` is not a square but every
 element is a square up to sign, the full cover of a nondegenerate line, a group of order four, is
-cyclic exactly when some vector has norm `-1`. Otherwise some vector has norm `1`, obtained by
+cyclic exactly when some vector has norm $`-1`. Otherwise some vector has norm $`1`, obtained by
 rescaling a vector of nonzero norm by a square root of its norm. -/
 theorem isCyclic_cliffordFullCover_iff_of_finrank_eq_one (h : ¬IsSquare (-1 : K))
     (hK : ∀ a : K, IsSquare a ∨ IsSquare (-a)) :

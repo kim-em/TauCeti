@@ -7,26 +7,31 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Even.BaseChange
 public import TauCeti.RepresentationTheory.Spin.Polarization.Split.Even
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the even Clifford algebra of the standard split form
 
-Let `R → S` be an algebra and `q = TauCeti.splitEvenForm R n` the standard split quadratic form
-`(f, x) ↦ f x` on `(Rⁿ)* × Rⁿ`. The base change `TauCeti.splitEvenSpaceBaseChange` of the split
-space carries `q` to its image in `S`, so `TauCeti.evenBaseChange` gives an `R`-algebra map
-`ι m₁ ι m₂ ↦ ι m₁_S ι m₂_S` between the even Clifford algebras of `q` and of
-`TauCeti.splitEvenForm S n`. No hypothesis on `2` is needed, unlike for Mathlib's
-`CliffordAlgebra.ofBaseChange`.
+Let $`R \to S` be an algebra and $`q` = {forward_lean}`TauCeti.splitEvenForm R n` the standard split
+quadratic form $`(f, x) \mapsto f x` on $`(R^n)^* \times R^n`. The base change
+{name}`TauCeti.splitEvenSpaceBaseChange` of the split space carries $`q` to its image in $`S`, so
+{name}`TauCeti.evenBaseChange` gives an $`R`-algebra map
+$`\iota m_1 \iota m_2 \mapsto \iota {m_1}_S \iota {m_2}_S` between the even Clifford algebras of
+$`q` and of {name}`TauCeti.splitEvenForm` $`S` $`n`. No hypothesis on $`2` is needed, unlike for
+Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.BaseChange")}`CliffordAlgebra.ofBaseChange`.
 
 ## Main definitions
 
-* `TauCeti.splitEvenEvenBaseChange`: the base change map
-  `CliffordAlgebra.even (splitEvenForm R n) →ₐ[R] CliffordAlgebra.even (splitEvenForm S n)`.
+* {forward}`TauCeti.splitEvenEvenBaseChange`: the base change map
+  {forward_lean (ns := TauCeti)}`CliffordAlgebra.even (splitEvenForm R n) →ₐ[R] CliffordAlgebra.even (splitEvenForm S n)`.
 
 ## Main results
 
-* `TauCeti.splitEvenEvenBaseChange_ι`: the base change map sends `ι m₁ ι m₂` to
-  `ι m₁_S ι m₂_S`.
+* {forward}`TauCeti.splitEvenEvenBaseChange_ι`: the base change map sends $`\iota m_1 \iota m_2` to
+  $`\iota {m_1}_S \iota {m_2}_S`.
 -/
 
 public section
@@ -37,14 +42,15 @@ open _root_.CliffordAlgebra
 
 variable (R S : Type*) [CommRing R] [CommRing S] [Algebra R S] (n : ℕ)
 
-/-- The base change map `CliffordAlgebra.even (splitEvenForm R n) → CliffordAlgebra.even
-(splitEvenForm S n)` along an algebra `R → S`, sending `ι m₁ ι m₂` to `ι m₁_S ι m₂_S`: the
-instance of `evenBaseChange` at `splitEvenSpaceBaseChange`. -/
+/-- The base change map
+{lean}`CliffordAlgebra.even (splitEvenForm R n) → CliffordAlgebra.even (splitEvenForm S n)` along an
+algebra $`R \to S`, sending $`\iota m_1 \iota m_2` to $`\iota {m_1}_S \iota {m_2}_S`: the instance
+of {name}`evenBaseChange` at {name}`splitEvenSpaceBaseChange`. -/
 noncomputable def splitEvenEvenBaseChange :
     even (splitEvenForm R n) →ₐ[R] even (splitEvenForm S n) :=
   evenBaseChange (splitEvenSpaceBaseChange R S n) (splitEvenForm_splitEvenSpaceBaseChange R S n)
 
-/-- The base change map sends `ι m₁ ι m₂` to `ι m₁_S ι m₂_S`. -/
+/-- The base change map sends $`\iota m_1 \iota m_2` to $`\iota {m_1}_S \iota {m_2}_S`. -/
 @[simp]
 theorem splitEvenEvenBaseChange_ι (m₁ m₂ : SplitEvenSpace R n) :
     splitEvenEvenBaseChange R S n ((even.ι _).bilin m₁ m₂) =

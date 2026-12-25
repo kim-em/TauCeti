@@ -12,35 +12,38 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Vectors
 import TauCeti.LinearAlgebra.QuadraticForm.Standard
 public import Mathlib.Algebra.Lie.Classical
 public import TauCeti.LinearAlgebra.CliffordAlgebra.CliffordExteriorSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior bivectors and the standard orthogonal Lie algebra
 
-For the standard sum-of-squares quadratic form on `Fin n → R`, the second exterior power is
-canonically the matrix orthogonal Lie algebra. The forward map sends `u ∧ v` to the skew matrix
-with entries `2 * (u i * v j - v i * u j)`; the factor of two matches the polar form of the
-sum-of-squares quadratic form.
+For the standard sum-of-squares quadratic form on {forward_lean}`Fin n → R`, the second exterior
+power is canonically the matrix orthogonal Lie algebra. The forward map sends $`u \land v` to the
+skew matrix with entries $`2 \cdot (u(i) \cdot v(j) - v(i) \cdot u(j))`; the factor of two matches
+the polar form of the sum-of-squares quadratic form.
 
-The inverse reads `⅟ 2` times the upper-triangular entries of a skew matrix in the
+The inverse reads $`\frac{1}{2}` times the upper-triangular entries of a skew matrix in the
 standard exterior basis.
 Lie compatibility is proved through the faithful Clifford generators and the established
 commutator action of Clifford bivectors, rather than by expanding a matrix commutator.
 
 ## Main results
 
-* `CliffordAlgebra.bivectorEquivSo`: the standard exterior-bivector Lie equivalence.
-* `CliffordAlgebra.bivectorEquivSo_apply_ιMulti`: its value on a decomposable bivector.
-* `CliffordAlgebra.bivectorEquivSo_symm_repr_apply`: the coefficients of its inverse.
-* `CliffordAlgebra.bivectorEquivSo_symm_eq_sum`: its inverse as a sum over the standard
-  bivectors `e_l ∧ e_k`.
-* `CliffordAlgebra.ι_bivectorEquivSo_mulVec_of_polar`: its Clifford action for any form with
-  the standard polar pairing.
-* `CliffordAlgebra.ι_bivectorEquivSo_mulVec`: its Clifford action for the standard form.
-* `CliffordAlgebra.bivectorEquivSo_apply_ιMulti_mulVec`: its normalized action on a vector.
+* {forward}`CliffordAlgebra.bivectorEquivSo`: the standard exterior-bivector Lie equivalence.
+* {forward}`CliffordAlgebra.bivectorEquivSo_apply_ιMulti`: its value on a decomposable bivector.
+* {forward}`CliffordAlgebra.bivectorEquivSo_symm_repr_apply`: the coefficients of its inverse.
+* {forward}`CliffordAlgebra.bivectorEquivSo_symm_eq_sum`: its inverse as a sum over the standard
+  bivectors $`e_l \land e_k`.
+* {forward}`CliffordAlgebra.ι_bivectorEquivSo_mulVec_of_polar`: its Clifford action for any form
+  with the standard polar pairing.
+* {forward}`CliffordAlgebra.ι_bivectorEquivSo_mulVec`: its Clifford action for the standard form.
+* {forward}`CliffordAlgebra.bivectorEquivSo_apply_ιMulti_mulVec`: its normalized action on a vector.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
 -/
 
 public section
@@ -253,8 +256,8 @@ private theorem standardBivectorToSoLinear_mulVec (u v x : Fin n → R) :
   simp [dotProduct]
   ring
 
-/-- The generator case of `ι_standardBivectorToSoLinear_mulVec_of_polar`: the identity for a
-decomposable exterior square `u 0 ∧ u 1`. -/
+/-- The generator case of {forward}`CliffordAlgebra.ι_standardBivectorToSoLinear_mulVec_of_polar`:
+the identity for a decomposable exterior square $`u 0 \land u 1`. -/
 private theorem ι_standardBivectorToSoLinear_mulVec_ιMulti_of_polar
     (Q : QuadraticForm R (Fin n → R))
     (hpolar : ∀ a b, QuadraticMap.polar Q a b = 2 * ∑ i, a i * b i)
@@ -465,8 +468,8 @@ theorem ι_bivectorEquivSo_mulVec
     QuadraticForm.polarBilin_weightedSumSquares_one]
   simp [Matrix.toLinearMap₂'_apply, Matrix.one_apply]
 
-/-- On a decomposable bivector, `bivectorEquivSo` is the normalized skew matrix
-`2 * (u vᵀ - v uᵀ)`. -/
+/-- On a decomposable bivector, {name}`bivectorEquivSo` is the normalized skew matrix
+$`2 \cdot (u(v^T) - v(u^T))`. -/
 @[simp]
 theorem bivectorEquivSo_apply_ιMulti (u v : Fin n → R) :
     let Q := QuadraticMap.weightedSumSquares R (1 : Fin n → R)
@@ -478,8 +481,8 @@ theorem bivectorEquivSo_apply_ιMulti (u v : Fin n → R) :
   rw [bivectorEquivSo_apply]
   exact standardBivectorToSoLinear_apply_ιMulti n R u v
 
-/-- The inverse of `bivectorEquivSo` reads `⅟ 2` times an upper-triangular matrix entry as the
-corresponding coefficient in the standard exterior basis. -/
+/-- The inverse of {name}`bivectorEquivSo` reads {lean}`⅟ (2 : R)` times an upper-triangular matrix
+entry as the corresponding coefficient in the standard exterior basis. -/
 @[simp]
 theorem bivectorEquivSo_symm_repr_apply (A : LieAlgebra.Orthogonal.so (Fin n) R)
     (s : Set.powersetCard (Fin n) 2) :
@@ -508,8 +511,9 @@ theorem bivectorEquivSo_symm_repr_apply (A : LieAlgebra.Orthogonal.so (Fin n) R)
   rw [LinearEquiv.apply_symm_apply]
   rfl
 
-/-- The inverse of `bivectorEquivSo` on a skew matrix `A` is the double sum
-`∑ l k, (⅟ 2 * ⅟ 2 * A l k) • (e_l ∧ e_k)` over the standard basis vectors. -/
+/-- The inverse of {name}`bivectorEquivSo` on a skew matrix {lean}`A` is the double sum
+$`\sum_{l, k} \left(\tfrac{1}{2} \cdot \tfrac{1}{2} \cdot A(l, k)\right) \cdot (e_l \wedge e_k)`
+over the standard basis vectors. -/
 theorem bivectorEquivSo_symm_eq_sum (A : LieAlgebra.Orthogonal.so (Fin n) R) :
     let Q := QuadraticMap.weightedSumSquares R (1 : Fin n → R)
     letI := bivectorLieRing Q
@@ -536,7 +540,7 @@ theorem bivectorEquivSo_symm_eq_sum (A : LieAlgebra.Orthogonal.so (Fin n) R) :
         ring
     _ = _ := by simp [Pi.single_apply, mul_sub]
 
-/-- The standard exterior bivector `u ∧ v` acts on a vector by the polar-form-normalized
+/-- The standard exterior bivector $`u \land v` acts on a vector by the polar-form-normalized
 infinitesimal rotation. -/
 theorem bivectorEquivSo_apply_ιMulti_mulVec (u v x : Fin n → R) :
     let Q := QuadraticMap.weightedSumSquares R (1 : Fin n → R)

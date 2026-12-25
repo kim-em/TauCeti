@@ -10,6 +10,8 @@ import TauCeti.LinearAlgebra.Matrix.Adjugate.FinTwo
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Basic
 
+set_option doc.verso true
+
 /-!
 # Reversal in three-dimensional Clifford algebras
 
@@ -169,7 +171,7 @@ theorem reverseEven_mul_eq_one_iff_det_eq_one_of_finrank_eq_three
     apply e.injective
     rw [map_one, map_reverseEven_mul_eq_det_smul_one_of_finrank_eq_three Q hV e x, hdet, one_smul]
 
-/-- On the even Clifford subalgebra in dimension three, the Clifford `star`-norm equation is
+/-- On the even Clifford subalgebra in dimension three, the Clifford {name}`star`-norm equation is
 equivalent to determinant one in any two-by-two matrix model. -/
 theorem star_mul_self_eq_one_iff_det_eq_one_of_finrank_eq_three
     (hV : Module.finrank K V = 3)

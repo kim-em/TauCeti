@@ -14,6 +14,9 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.GradedAlgebra.AlgHom
 import TauCeti.LinearAlgebra.CliffordAlgebra.Vectors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of Clifford algebras
@@ -27,31 +30,37 @@ Clifford algebra is faithful.
 
 ## Main results
 
-* `CliffordAlgebra.map_involute` proves naturality of the grade involution, and
-  `ExteriorAlgebra.map_involute` is its exterior-algebra case.
-* `CliffordAlgebra.map_reverse` proves naturality of Clifford reversal.
-* `CliffordAlgebra.map_star` proves naturality of Clifford conjugation.
-* `CliffordAlgebra.map_mem_evenOdd` proves preservation of the `ℤ/2`-grading, and
-  `CliffordAlgebra.mapEvenOdd` packages the induced map as a homomorphism of graded algebras.
-* `CliffordAlgebra.map_mem_even` proves preservation of the even subalgebra.
-* `CliffordAlgebra.comp_eq_map_comp_of_forall_ιₛₗ`: a semilinear map of Clifford modules, whose
-  twist fixes the base scalars, intertwining the generators along a quadratic isometry `f`
-  intertwines every `a` with `map f a`; `CliffordAlgebra.comp_eq_map_comp_of_forall_ι` is the
-  linear case, and `CliffordAlgebra.map_apply_of_forall_ιₛₗ` is the pointwise form for `f = id`.
-* `CliffordAlgebra.map_app_of_forall_ι`: a nonzero map of real Clifford modules intertwining the
-  generators along a map `f` forces `f` to preserve the quadratic forms.
-* `CliffordAlgebra.mul_eq_map_involute_mul_of_forall_ι`: an element that moves past each
-  generator by an isometry `f` up to sign moves past every `a` by `map f ∘ involute`.
-* `CliffordAlgebra.equivOfIsometry_toAlgHom`: the algebra homomorphism underlying
-  `equivOfIsometry e` is `map e.toIsometry`.
-* `CliffordAlgebra.equivOfIsometry_injective`: when the generator map is injective, for instance
-  when `2` is invertible, different isometry equivalences induce different algebra equivalences.
-* `CliffordAlgebra.map_evenOdd_equivOfIsometry` proves that an isometry equivalence preserves the
-  `ℤ/2`-grading.
-* `CliffordAlgebra.evenEquivOfIsometry` restricts an isometry-induced equivalence to the even
-  subalgebras, with coercion and generator-level transport equations.
-* `CliffordAlgebra.map_inl_injective` and `CliffordAlgebra.map_inr_injective` prove injectivity for
-  left and right orthogonal summands.
+* {forward}`CliffordAlgebra.map_involute` proves naturality of the grade involution, and
+  {forward}`ExteriorAlgebra.map_involute` is its exterior-algebra case.
+* {forward}`CliffordAlgebra.map_reverse` proves naturality of Clifford reversal.
+* {forward}`CliffordAlgebra.map_star` proves naturality of Clifford conjugation.
+* {forward}`CliffordAlgebra.map_mem_evenOdd` proves preservation of the $`\mathbb{Z}/2`-grading, and
+  {forward}`CliffordAlgebra.mapEvenOdd` packages the induced map as a homomorphism of graded
+  algebras.
+* {forward}`CliffordAlgebra.map_mem_even` proves preservation of the even subalgebra.
+* {forward}`CliffordAlgebra.comp_eq_map_comp_of_forall_ιₛₗ`: a semilinear map of Clifford modules,
+  whose twist fixes the base scalars, intertwining the generators along a quadratic isometry $`f`
+  intertwines every $`a` with $`\operatorname{map}(f, a)`;
+  {forward}`CliffordAlgebra.comp_eq_map_comp_of_forall_ι` is the linear case, and
+  {forward}`CliffordAlgebra.map_apply_of_forall_ιₛₗ` is the pointwise form for
+  $`f = \operatorname{id}`.
+* {forward}`CliffordAlgebra.map_app_of_forall_ι`: a nonzero map of real Clifford modules
+  intertwining the generators along a map $`f` forces $`f` to preserve the quadratic forms.
+* {forward}`CliffordAlgebra.mul_eq_map_involute_mul_of_forall_ι`: an element that moves past each
+  generator by an isometry $`f` up to sign moves past every $`a` by
+  $`\operatorname{map}(f) \circ \operatorname{involute}`.
+* {forward}`CliffordAlgebra.equivOfIsometry_toAlgHom`: the algebra homomorphism underlying
+  $`\operatorname{equivOfIsometry}(e)` is {name}`CliffordAlgebra.map` applied to the isometry
+  {name}`QuadraticMap.IsometryEquiv.toIsometry` underlying $`e`.
+* {forward}`CliffordAlgebra.equivOfIsometry_injective`: when the generator map is injective, for
+  instance when $`2` is invertible, different isometry equivalences induce different algebra
+  equivalences.
+* {forward}`CliffordAlgebra.map_evenOdd_equivOfIsometry` proves that an isometry equivalence
+  preserves the $`\mathbb{Z}/2`-grading.
+* {forward}`CliffordAlgebra.evenEquivOfIsometry` restricts an isometry-induced equivalence to the
+  even subalgebras, with coercion and generator-level transport equations.
+* {forward}`CliffordAlgebra.map_inl_injective` and {forward}`CliffordAlgebra.map_inr_injective`
+  prove injectivity for left and right orthogonal summands.
 -/
 
 public section
@@ -96,8 +105,8 @@ theorem map_star (f : Q₁ →qᵢ Q₂) (x : CliffordAlgebra Q₁) :
     map f (star x) = star (map f x) := by
   simp only [star_def, map_reverse, map_involute]
 
-/-- A quadratic isometry maps each piece `evenOdd Q₁ i` of the `ℤ/2`-grading into
-`evenOdd Q₂ i`. -/
+/-- A quadratic isometry maps each piece {lean}`evenOdd Q₁ i` of the $`\mathbb{Z}/2`-grading into
+{lean}`evenOdd Q₂ i`. -/
 theorem map_evenOdd_le (f : Q₁ →qᵢ Q₂) (i : ZMod 2) :
     (evenOdd Q₁ i).map (map f).toLinearMap ≤ evenOdd Q₂ i := by
   rw [evenOdd, Submodule.map_iSup]
@@ -105,7 +114,7 @@ theorem map_evenOdd_le (f : Q₁ →qᵢ Q₂) (i : ZMod 2) :
   rw [Submodule.map_pow, ι_range_map_map]
   exact pow_le_pow_left (LinearMap.map_le_range) _
 
-/-- A quadratic isometry preserves the `ℤ/2`-grading. -/
+/-- A quadratic isometry preserves the $`\mathbb{Z}/2`-grading. -/
 theorem map_mem_evenOdd (f : Q₁ →qᵢ Q₂) {i : ZMod 2} {x : CliffordAlgebra Q₁}
     (hx : x ∈ evenOdd Q₁ i) : map f x ∈ evenOdd Q₂ i :=
   map_evenOdd_le f i (Submodule.mem_map_of_mem hx)
@@ -116,18 +125,19 @@ theorem map_mem_even (f : Q₁ →qᵢ Q₂) {x : CliffordAlgebra Q₁} (hx : x 
   rw [← Subalgebra.mem_toSubmodule, even_toSubmodule] at hx ⊢
   exact map_mem_evenOdd f hx
 
-/-- The algebra map induced by a quadratic isometry, as a homomorphism of `ℤ/2`-graded algebras
-for the gradings `evenOdd`. -/
+/-- The algebra map induced by a quadratic isometry, as a homomorphism of $`\mathbb{Z}/2`-graded
+algebras for the gradings {name}`evenOdd`. -/
 noncomputable def mapEvenOdd (f : Q₁ →qᵢ Q₂) : evenOdd Q₁ →ₐᵍ[R] evenOdd Q₂ where
   toAlgHom := map f
   map_mem := map_mem_evenOdd f
 
-/-- As a function, `CliffordAlgebra.mapEvenOdd f` is `CliffordAlgebra.map f`. -/
+/-- As a function, {lean}`CliffordAlgebra.mapEvenOdd f` is {lean}`CliffordAlgebra.map f`. -/
 @[simp]
 theorem coe_mapEvenOdd (f : Q₁ →qᵢ Q₂) : ⇑(mapEvenOdd f) = map f :=
   (rfl)
 
-/-- The algebra map underlying `CliffordAlgebra.mapEvenOdd f` is `CliffordAlgebra.map f`. -/
+/-- The algebra map underlying {lean}`CliffordAlgebra.mapEvenOdd f` is
+{lean}`CliffordAlgebra.map f`. -/
 @[simp]
 theorem mapEvenOdd_toAlgHom (f : Q₁ →qᵢ Q₂) : (mapEvenOdd f : CliffordAlgebra Q₁ →ₐ[R] _) = map f :=
   (rfl)
@@ -137,16 +147,17 @@ theorem mapEvenOdd_toAlgHom (f : Q₁ →qᵢ Q₂) : (mapEvenOdd f : CliffordAl
 theorem mapEvenOdd_id : mapEvenOdd (QuadraticMap.Isometry.id Q₁) = GradedAlgHom.id R (evenOdd Q₁) :=
   GradedAlgHom.ext fun x ↦ by simp [map_id]
 
-/-- `CliffordAlgebra.mapEvenOdd` respects composition of isometries. -/
+/-- {name}`CliffordAlgebra.mapEvenOdd` respects composition of isometries. -/
 theorem mapEvenOdd_comp {M₃ : Type*} [AddCommGroup M₃] [Module R M₃] {Q₃ : QuadraticForm R M₃}
     (g : Q₂ →qᵢ Q₃) (f : Q₁ →qᵢ Q₂) :
     mapEvenOdd (g.comp f) = (mapEvenOdd g).comp (mapEvenOdd f) :=
   GradedAlgHom.ext fun x ↦ by simp [← map_comp_map]
 
-/-- A semilinear map `U` of Clifford modules that intertwines the generators along a quadratic
-isometry `f`, `U c(m) = c(f m) U`, intertwines every Clifford element `a` with `map f a`, provided
-its twist `σ` fixes the scalars coming from the base ring. For complex Clifford modules of a real
-quadratic form, `σ` can be complex conjugation, as for charge conjugation of spinors. -/
+/-- A semilinear map {lean}`U` of Clifford modules that intertwines the generators along a quadratic
+isometry {lean}`f`, $`U c(m) = c(f(m)) U`, intertwines every Clifford element {lean}`a` with
+{lean}`map f a`, provided its twist {lean}`σ` fixes the scalars coming from the base ring. For
+complex Clifford modules of a real quadratic form, {lean}`σ` can be complex conjugation, as for
+charge conjugation of spinors. -/
 theorem comp_eq_map_comp_of_forall_ιₛₗ {S : Type*} [CommRing S] [Algebra R S]
     {W₁ W₂ : Type*} [AddCommGroup W₁] [Module S W₁] [Module R W₁] [IsScalarTower R S W₁]
     [AddCommGroup W₂] [Module S W₂] [Module R W₂] [IsScalarTower R S W₂]
@@ -168,9 +179,9 @@ theorem comp_eq_map_comp_of_forall_ιₛₗ {S : Type*} [CommRing S] [Algebra R 
     simp only [LinearMap.comp_assoc, hb]
   | add a b ha hb => simp only [map_add, LinearMap.comp_add, LinearMap.add_comp, ha, hb]
 
-/-- A semilinear map `U` of Clifford modules over the same quadratic space that commutes with the
-generators, `U (c(m) w) = c(m) (U w)`, commutes with every Clifford element,
-`U (a w) = a (U w)`, provided its twist `σ` fixes the scalars coming from the base ring. -/
+/-- A semilinear map {lean}`U` of Clifford modules over the same quadratic space that commutes with
+the generators, $`U(c(m)\, w) = c(m)(U(w))`, commutes with every Clifford element,
+$`U(a\, w) = a(U(w))`, provided its twist {lean}`σ` fixes the scalars coming from the base ring. -/
 theorem map_apply_of_forall_ιₛₗ {S : Type*} [CommRing S] [Algebra R S]
     {W₁ W₂ : Type*} [AddCommGroup W₁] [Module S W₁] [Module R W₁] [IsScalarTower R S W₁]
     [AddCommGroup W₂] [Module S W₂] [Module R W₂] [IsScalarTower R S W₂]
@@ -183,8 +194,9 @@ theorem map_apply_of_forall_ιₛₗ {S : Type*} [CommRing S] [Algebra R S]
     (fun m ↦ LinearMap.ext (hU m)) a
   simpa [map_id] using LinearMap.congr_fun h w
 
-/-- A linear map `U` of Clifford modules that intertwines the generators along a quadratic
-isometry `f`, `U c(m) = c(f m) U`, intertwines every Clifford element `a` with `map f a`. -/
+/-- A linear map {lean}`U` of Clifford modules that intertwines the generators along a quadratic
+isometry {lean}`f`, $`U c(m) = c(f(m)) U`, intertwines every Clifford element {lean}`a` with
+{lean}`map f a`. -/
 theorem comp_eq_map_comp_of_forall_ι {S : Type*} [CommRing S] [Algebra R S]
     {W₁ W₂ : Type*} [AddCommGroup W₁] [Module S W₁] [Module R W₁] [IsScalarTower R S W₁]
     [AddCommGroup W₂] [Module S W₂] [Module R W₂] [IsScalarTower R S W₂]
@@ -194,10 +206,10 @@ theorem comp_eq_map_comp_of_forall_ι {S : Type*} [CommRing S] [Algebra R S]
     U ∘ₗ ρ₁ a = ρ₂ (map f a) ∘ₗ U :=
   comp_eq_map_comp_of_forall_ιₛₗ (fun _ ↦ rfl) hU a
 
-/-- **A nonzero intertwiner forces an isometry**: if a map `U` of Clifford modules intertwines the
-generators along a map `f`, `U c(v) = c(f v) U`, and `U w ≠ 0` for some `w`, then
-`Q' (f v) = Q v` for every `v`, the condition `QuadraticMap.Isometry.map_app` for `f`. Indeed
-`c(f v)² U w = U c(v)² w`, that is `Q' (f v) • U w = Q v • U w`. -/
+/-- *A nonzero intertwiner forces an isometry*: if a map {lean}`U` of Clifford modules intertwines
+the generators along a map {lean}`f`, $`U c(v) = c(f(v)) U`, and {lean}`U w ≠ 0` for some {lean}`w`,
+then {lean}`Q' (f v) = Q v` for every {lean}`v`, the condition {name}`QuadraticMap.Isometry.map_app`
+for {lean}`f`. Indeed $`c(f v)^2 U w = U c(v)^2 w`, that is {lean}`Q' (f v) • U w = Q v • U w`. -/
 theorem map_app_of_forall_ι {K W W' V V' : Type*} [CommRing K] [Algebra ℝ K] [AddCommGroup W]
     [Module K W] [Module ℝ W] [IsScalarTower ℝ K W] [AddCommGroup W'] [Module K W'] [Module ℝ W']
     [IsScalarTower ℝ K W'] [AddCommGroup V] [Module ℝ V] [AddCommGroup V']
@@ -220,10 +232,11 @@ theorem map_app_of_forall_ι {K W W' V V' : Type*} [CommRing K] [Algebra ℝ K] 
   rw [smul_eq_zero, sub_eq_zero] at h'
   exact (h'.resolve_right hw).symm
 
-/-- If an element `u` of a Clifford algebra moves past every generator by a quadratic isometry `f`
-of the same form, up to sign, `u * ι m = -(ι (f m) * u)`, then it moves past every Clifford
-element `a` by the grade involution followed by `f`: `u * a = map f (involute a) * u`. The
-generator of an anisotropic vector does this with `f` the reflection in that vector. -/
+/-- If an element {lean}`u` of a Clifford algebra moves past every generator by a quadratic isometry
+{lean}`f` of the same form, up to sign, $`u \cdot \iota(m) = -(\iota(f(m)) \cdot u)`, then it moves
+past every Clifford element {lean}`a` by the grade involution followed by {lean}`f`:
+{lean}`u * a = map f (involute a) * u`. The generator of an anisotropic vector does this with
+{lean}`f` the reflection in that vector. -/
 theorem mul_eq_map_involute_mul_of_forall_ι (f : Q₁ →qᵢ Q₁) {u : CliffordAlgebra Q₁}
     (hu : ∀ m, u * ι Q₁ m = -(ι Q₁ (f m) * u)) (a : CliffordAlgebra Q₁) :
     u * a = map f (involute a) * u := by
@@ -233,8 +246,8 @@ theorem mul_eq_map_involute_mul_of_forall_ι (f : Q₁ →qᵢ Q₁) {u : Cliffo
   | mul a b ha hb => rw [← mul_assoc, ha, mul_assoc, hb, map_mul, map_mul, mul_assoc]
   | add a b ha hb => rw [mul_add, ha, hb, map_add, map_add, add_mul]
 
-/-- The algebra homomorphism underlying `CliffordAlgebra.equivOfIsometry e` is
-`CliffordAlgebra.map e.toIsometry`. -/
+/-- The algebra homomorphism underlying {lean}`CliffordAlgebra.equivOfIsometry e` is
+{lean}`CliffordAlgebra.map e.toIsometry`. -/
 @[simp]
 theorem equivOfIsometry_toAlgHom (e : Q₁.IsometryEquiv Q₂) :
     (equivOfIsometry e).toAlgHom = map e.toIsometry :=
@@ -250,16 +263,16 @@ theorem map_equivOfIsometry_even (e : Q₁.IsometryEquiv Q₂) :
     refine ⟨(equivOfIsometry e).symm y, map_mem_even e.symm.toIsometry hy, ?_⟩
     exact (equivOfIsometry e).apply_symm_apply y
 
-/-- An isometry equivalence maps the vectors of `Q₁` onto the vectors of `Q₂`. -/
+/-- An isometry equivalence maps the vectors of {lean}`Q₁` onto the vectors of {lean}`Q₂`. -/
 theorem ι_range_map_equivOfIsometry (e : Q₁.IsometryEquiv Q₂) :
     (LinearMap.range (ι Q₁)).map (equivOfIsometry e).toLinearMap = LinearMap.range (ι Q₂) :=
   (ι_range_map_map e.toIsometry).trans <|
     (congrArg _ (LinearEquiv.range e.toLinearEquiv)).trans (Submodule.map_top _)
 
-/-- **Different isometries induce different Clifford algebra equivalences**, when the generator
-map `ι Q₂` is injective, for instance when `2` is invertible (`CliffordAlgebra.ι_injective`) or
-for the zero form: an isometry is recovered from the algebra equivalence it induces on
-generators. -/
+/-- *Different isometries induce different Clifford algebra equivalences*, when the generator map
+{lean}`ι Q₂` is injective, for instance when $`2` is invertible
+({name}`CliffordAlgebra.ι_injective`) or for the zero form: an isometry is recovered from the
+algebra equivalence it induces on generators. -/
 theorem equivOfIsometry_injective (hι : Function.Injective (ι Q₂)) :
     Function.Injective (equivOfIsometry : Q₁.IsometryEquiv Q₂ → _) := fun e e' h ↦
   DFunLike.ext _ _ fun v ↦ hι <| by
@@ -267,14 +280,14 @@ theorem equivOfIsometry_injective (hι : Function.Injective (ι Q₂)) :
       DFunLike.congr_fun h (ι Q₁ v)
 
 /-- Two isometries induce the same Clifford algebra equivalence only if they are equal, when the
-generator map `ι Q₂` is injective, for instance when `2` is invertible. -/
+generator map {lean}`ι Q₂` is injective, for instance when $`2` is invertible. -/
 @[simp]
 theorem equivOfIsometry_inj (hι : Function.Injective (ι Q₂)) {e e' : Q₁.IsometryEquiv Q₂} :
     equivOfIsometry e = equivOfIsometry e' ↔ e = e' :=
   (equivOfIsometry_injective hι).eq_iff
 
-/-- An isometry equivalence preserves the `ℤ/2`-grading: it maps `evenOdd Q₁ i` onto
-`evenOdd Q₂ i`. -/
+/-- An isometry equivalence preserves the $`\mathbb{Z}/2`-grading: it maps {lean}`evenOdd Q₁ i` onto
+{lean}`evenOdd Q₂ i`. -/
 theorem map_evenOdd_equivOfIsometry (e : Q₁.IsometryEquiv Q₂) (i : ZMod 2) :
     (evenOdd Q₁ i).map (equivOfIsometry e).toLinearMap = evenOdd Q₂ i := by
   rw [evenOdd, evenOdd, Submodule.map_iSup]
@@ -283,23 +296,25 @@ theorem map_evenOdd_equivOfIsometry (e : Q₁.IsometryEquiv Q₂) (i : ZMod 2) :
   -- `AlgEquiv.toLinearMap` is an abbreviation for the linear map underlying the algebra map.
   exact Submodule.map_pow _ (equivOfIsometry e).toAlgHom j
 
-/-- An element lies in `evenOdd Q₂ i` after applying the equivalence induced by an isometry
-equivalence exactly when it lies in `evenOdd Q₁ i`. This is not a `simp` lemma, because `simp`
-rewrites `equivOfIsometry e x` to `map e.toIsometry x` by `equivOfIsometry_apply`. -/
+/-- An element lies in {lean}`evenOdd Q₂ i` after applying the equivalence induced by an isometry
+equivalence exactly when it lies in {lean}`evenOdd Q₁ i`. This is not a {tactic}`simp` lemma,
+because {tactic}`simp` rewrites {lean}`equivOfIsometry e x` to {lean}`map e.toIsometry x` by
+{name}`equivOfIsometry_apply`. -/
 theorem equivOfIsometry_mem_evenOdd_iff (e : Q₁.IsometryEquiv Q₂) {x : CliffordAlgebra Q₁}
     {i : ZMod 2} : equivOfIsometry e x ∈ evenOdd Q₂ i ↔ x ∈ evenOdd Q₁ i := by
   rw [← map_evenOdd_equivOfIsometry e i]
   exact ⟨fun ⟨y, hy, hxy⟩ ↦ (equivOfIsometry e).injective hxy ▸ hy, fun hx ↦ ⟨x, hx, rfl⟩⟩
 
-/-- The equivalence induced by an isometry equivalence sends the generator `ι Q₁ v` to
-`ι Q₂ (e v)`. This is not a `simp` lemma, because `simp` rewrites `equivOfIsometry e x` to
-`map e.toIsometry x` by `equivOfIsometry_apply`. -/
+/-- The equivalence induced by an isometry equivalence sends the generator {lean}`ι Q₁ v` to
+{lean}`ι Q₂ (e v)`. This is not a {tactic}`simp` lemma, because {tactic}`simp` rewrites
+$`\operatorname{equivOfIsometry}(e, x)` to $`\operatorname{map}(e.\mathrm{toIsometry}, x)`
+by {name}`equivOfIsometry_apply`. -/
 theorem equivOfIsometry_ι (e : Q₁.IsometryEquiv Q₂) (v : M₁) :
     equivOfIsometry e (ι Q₁ v) = ι Q₂ (e v) := by
   rw [equivOfIsometry_apply, map_apply_ι, IsometryEquiv.toIsometry_apply]
 
-/-- Mapping a unit along the equivalence induced by an isometry equivalence `e`, and back along
-the one induced by `e.symm`, gives it back. -/
+/-- Mapping a unit along the equivalence induced by an isometry equivalence {lean}`e`, and back
+along the one induced by {lean}`e.symm`, gives it back. -/
 @[simp]
 theorem units_map_equivOfIsometry_symm_units_map (e : Q₁.IsometryEquiv Q₂)
     (x : (CliffordAlgebra Q₁)ˣ) :
@@ -316,7 +331,8 @@ noncomputable def evenEquivOfIsometry (e : Q₁.IsometryEquiv Q₂) :
   ((equivOfIsometry e).subalgebraMap (even Q₁)).trans
     (Subalgebra.equivOfEq _ _ (map_equivOfIsometry_even e))
 
-/-- After coercion, `evenEquivOfIsometry` agrees with the full Clifford-algebra equivalence. -/
+/-- After coercion, {name}`evenEquivOfIsometry` agrees with the full Clifford-algebra equivalence.
+-/
 @[simp]
 theorem coe_evenEquivOfIsometry_apply (e : Q₁.IsometryEquiv Q₂) (x : even Q₁) :
     (evenEquivOfIsometry e x : CliffordAlgebra Q₂) =

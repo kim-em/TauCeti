@@ -10,57 +10,66 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
 import TauCeti.Analysis.InnerProductSpace.Conjugation
 import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quaternionic structure of a Hermitian Clifford module in dimension four
 
-Let `V` be a Euclidean space of dimension four, `Q v = -‖v‖²`, and let `W` be a
+Let $`V` be a Euclidean space of dimension four, $`Q(v) = -\|v\|^2`, and let $`W` be a
 finite-dimensional complex inner product space with a Clifford action
-`ρ : CliffordAlgebra Q →ₐ[ℝ] End_ℂ W` by skew-adjoint generators, such as the model spinor module
-of a `Spinᶜ` structure on a four-manifold. This file constructs a **quaternionic structure** of
-`W` commuting with Clifford multiplication: a conjugate-linear isometric equivalence `j` with
-`j (j w) = -w` and `j (c(v) w) = c(v) (j w)`
-(`CliffordAlgebra.exists_quaternionicStructure_map_ι_comm`,
-`CliffordAlgebra.quaternionicStructure`).
-On the half-spinors `ℂ² ≅ ℍ`, right multiplication by the quaternion `j` is such a structure. When
-`W` is irreducible, the one chosen here is unique up to a unit scalar (by Schur's lemma; not proved
-here). It is the input of
-charge conjugation of spinors `ψ ↦ j ψ`, which carries the Seiberg–Witten equations of a `Spinᶜ`
-structure to those of its conjugate: the model half-spinor map
-`Orientation.HalfSpinModel.conjEquiv`, the bundle map
-`TauCeti.SpinCStructure.halfSpinorBundleChargeConjEquiv` and its involutivity modulo `-1`
-(`TauCeti.SpinCStructure.chargeConjChargeConjEquiv_halfSpinorBundleChargeConjEquiv_eq_neg`) take
-such a `j` as a hypothesis.
+$`\rho : \operatorname{CliffordAlgebra}(Q) \to \operatorname{End}_{\mathbb{C}}(W)`, an
+$`\mathbb{R}`-algebra homomorphism, by skew-adjoint generators, such as the model spinor module of a
+$`\mathrm{Spin}^c` structure on a four-manifold. This file constructs a *quaternionic structure* of
+$`W` commuting with Clifford multiplication: a conjugate-linear isometric equivalence $`j` with
+$`j(j(w)) = -w` and $`j(c(v)(w)) = c(v)(j(w))`
+({forward}`CliffordAlgebra.exists_quaternionicStructure_map_ι_comm`,
+{forward}`CliffordAlgebra.quaternionicStructure`). On the half-spinors
+$`\mathbb{C}^2 \cong \mathbb{H}`, right multiplication by the quaternion $`j` is such a structure.
+When $`W` is irreducible, the one chosen here is unique up to a unit scalar (by Schur's lemma; not
+proved here). It is the input of charge conjugation of spinors $`\psi \mapsto j \psi`, which carries
+the Seiberg–Witten equations of a $`\mathrm{Spin}^c` structure to those of its conjugate: the model
+half-spinor map
+{name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.Spinor")}`Orientation.HalfSpinModel.conjEquiv`,
+the bundle map
+{name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.ChargeConjugation")}`TauCeti.SpinCStructure.halfSpinorBundleChargeConjEquiv`
+and its involutivity modulo $`-1`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.ChargeConjugation")}`TauCeti.SpinCStructure.chargeConjChargeConjEquiv_halfSpinorBundleChargeConjEquiv_eq_neg`)
+take such a $`j` as a hypothesis.
 
-The construction applies to any four pairwise anticommuting skew-adjoint operators `c₀, …, c₃`
-with `c_k² = -1` (`TauCeti.exists_quaternionicStructure_comm`), for instance Clifford
-multiplication by an orthonormal basis; `W` need not be irreducible. Let `E` be the subspace of
-the `y` with `c₂ y = -i c₀ y` and `c₃ y = i c₁ y`, on which `c₀ c₂ = i` and `c₁ c₃ = -i`. Then `W`
-is the orthogonal sum of `E`, `c₁ E`, `c₀ E` and `c₀ c₁ E`, four isometric copies of `E` told apart
-by the eigenvalues `±i` of `c₀ c₂` and `c₁ c₃`, and the projection onto `E` along the other three
-is `P = (1 - i c₀ c₂ - c₀ c₁ c₂ c₃ + i c₁ c₃) / 4`. With the coordinatewise conjugation `σ` of an
-orthonormal basis of `E` (`OrthonormalBasis.conjugation`) and `s = σ ∘ P`,
+The construction applies to any four pairwise anticommuting skew-adjoint operators
+$`c_0, \ldots, c_3` with $`c_k^2 = -1` ({forward}`TauCeti.exists_quaternionicStructure_comm`), for
+instance Clifford multiplication by an orthonormal basis; $`W` need not be irreducible. Let $`E` be
+the subspace of the $`y` with $`c_2 y = -i c_0 y` and $`c_3 y = i c_1 y`, on which $`c_0 c_2 = i`
+and $`c_1 c_3 = -i`. Then $`W` is the orthogonal sum of $`E`, $`c_1 E`, $`c_0 E` and $`c_0 c_1 E`,
+four isometric copies of $`E` told apart by the eigenvalues $`\pm i` of $`c_0 c_2` and $`c_1 c_3`,
+and the projection onto $`E` along the other three is
+$`P = (1 - i c_0 c_2 - c_0 c_1 c_2 c_3 + i c_1 c_3) / 4`. With the coordinatewise conjugation
+$`\sigma` of an orthonormal basis of $`E` ({name}`OrthonormalBasis.conjugation`) and
+$`s = \sigma \circ P`,
 
-`j w = -s (c₀ c₁ w) - c₁ s (c₀ w) + c₀ s (c₁ w) - c₀ c₁ s w`;
+$`j(w) = -s(c_0 c_1 w) - c_1 s(c_0 w) + c_0 s(c_1 w) - c_0 c_1 s(w)`;
 
-in the coordinates `w = x₁ + c₁ x₂ + c₀ x₃ + c₀ c₁ x₄` with `xᵢ ∈ E`, `j` sends `(x₁, x₂, x₃, x₄)`
-to `(σ x₄, σ x₃, -σ x₂, -σ x₁)`.
+in the coordinates $`w = x_1 + c_1 x_2 + c_0 x_3 + c_0 c_1 x_4` with $`x_i \in E`, $`j` sends
+$`(x_1, x_2, x_3, x_4)` to $`(\sigma x_4, \sigma x_3, -\sigma x_2, -\sigma x_1)`.
 
 ## Main results
 
-* `TauCeti.exists_quaternionicStructure_comm`: four pairwise anticommuting skew-adjoint operators
-  squaring to `-1` on a finite-dimensional complex inner product space commute with a
+* {forward}`TauCeti.exists_quaternionicStructure_comm`: four pairwise anticommuting skew-adjoint
+  operators squaring to $`-1` on a finite-dimensional complex inner product space commute with a
   quaternionic structure.
-* `CliffordAlgebra.exists_quaternionicStructure_map_ι_comm`: a Hermitian Clifford module of a
-  Euclidean four-space has a quaternionic structure commuting with Clifford multiplication.
-* `CliffordAlgebra.quaternionicStructure`: such a quaternionic structure, with
-  `CliffordAlgebra.quaternionicStructure_quaternionicStructure`,
-  `CliffordAlgebra.quaternionicStructure_symm_apply`, `CliffordAlgebra.quaternionicStructure_map_ι`
-  and its extension `CliffordAlgebra.quaternionicStructure_map` to all of the Clifford algebra.
+* {forward}`CliffordAlgebra.exists_quaternionicStructure_map_ι_comm`: a Hermitian Clifford module of
+  a Euclidean four-space has a quaternionic structure commuting with Clifford multiplication.
+* {forward}`CliffordAlgebra.quaternionicStructure`: such a quaternionic structure, with
+  {forward}`CliffordAlgebra.quaternionicStructure_quaternionicStructure`,
+  {forward}`CliffordAlgebra.quaternionicStructure_symm_apply`,
+  {forward}`CliffordAlgebra.quaternionicStructure_map_ι` and its extension
+  {forward}`CliffordAlgebra.quaternionicStructure_map` to all of the Clifford algebra.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter I, §4–§5 (the classification of Clifford algebras and modules).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996 (charge conjugation).
@@ -80,11 +89,12 @@ section Construction
 
 variable (c)
 
-/-- The common eigenspace `E = {y | c₂ y = -i c₀ y, c₃ y = i c₁ y}`. -/
+/-- The common eigenspace $`E = \{y \mid c_2 y = -i c_0 y,\ c_3 y = i c_1 y\}`. -/
 private def qEigenspace : Submodule ℂ W :=
   LinearMap.ker (c 2 + I • c 0) ⊓ LinearMap.ker (c 3 - I • c 1)
 
-/-- The projection `P = (1 - i c₀ c₂ - c₀ c₁ c₂ c₃ + i c₁ c₃) / 4` onto `qEigenspace c`. -/
+/-- The projection $`P = (1 - i c_0 c_2 - c_0 c_1 c_2 c_3 + i c_1 c_3) / 4` onto
+{lean}`qEigenspace c`. -/
 private noncomputable def qProj : W →ₗ[ℂ] W :=
   (4 : ℂ)⁻¹ • (1 - I • (c 0 * c 2) - c 0 * c 1 * c 2 * c 3 + I • (c 1 * c 3))
 
@@ -117,7 +127,8 @@ private theorem qProj_of_mem {y : W} (hy : y ∈ qEigenspace c) :
   · simp (disch := decide) only [qProj_apply, map_smul, map_neg, hsq, hlt, h2, h3]
     match_scalars; grind [I_sq]
 
-/-- The four pieces of `W`: `w = P w - c₁ P (c₁ w) - c₀ P (c₀ w) - c₀ c₁ P (c₀ c₁ w)`. -/
+/-- The four pieces of {lean}`W`: $`w = P(w) - c_1 P(c_1 w) - c_0 P(c_0 w) - c_0 c_1 P(c_0 c_1 w)`.
+-/
 private theorem qProj_decomp (w : W) :
     qProj c w - c 1 (qProj c (c 1 w)) - c 0 (qProj c (c 0 w)) -
       c 0 (c 1 (qProj c (c 0 (c 1 w)))) = w := by
@@ -125,7 +136,7 @@ private theorem qProj_decomp (w : W) :
   match_scalars <;> grind [I_sq]
 
 /-- Rewriting rules for the projection of the sorted Clifford words that are not among
-`w, c₀ w, c₁ w, c₀ c₁ w`. -/
+$`w, c_0 w, c_1 w, c_0 c_1 w`. -/
 private theorem qProj_word (x : W) :
     qProj c (c 2 x) = I • qProj c (c 0 x) ∧ qProj c (c 3 x) = (-I) • qProj c (c 1 x) ∧
       qProj c (c 0 (c 2 x)) = I • qProj c x ∧
@@ -145,8 +156,8 @@ section Conj
 variable [FiniteDimensional ℂ W]
 
 variable (c) in
-/-- The conjugate-linear map `s = σ ∘ P`, for the coordinatewise conjugation `σ` of an
-orthonormal basis of the eigenspace. -/
+/-- The conjugate-linear map $`s = \sigma \circ P`, for the coordinatewise conjugation $`\sigma` of
+an orthonormal basis of the eigenspace. -/
 private noncomputable def qConj : W →ₗ⋆[ℂ] W :=
   (qEigenspace c).subtype.comp
     ((stdOrthonormalBasis ℂ (qEigenspace c)).conjugation.toLinearEquiv.toLinearMap.comp
@@ -167,7 +178,8 @@ private theorem norm_qConj (w : W) : ‖qConj c hsq hlt w‖ = ‖qProj c w‖ :
   rw [qConj_apply, Submodule.norm_coe, LinearIsometryEquiv.norm_map]
   exact (Submodule.norm_coe _).symm
 
-/-- `s` only sees the projection: if `P x = a P y` then `s x = conj a • s y`. -/
+/-- $`s` only sees the projection: if $`P(x) = a P(y)` then
+$`s(x) = \operatorname{conj}(a) \cdot s(y)`. -/
 private theorem qConj_eq_smul {x y : W} {a : ℂ} (h : qProj c x = a • qProj c y) :
     qConj c hsq hlt x = starRingEnd ℂ a • qConj c hsq hlt y := by
   have he : (⟨qProj c x, qProj_mem hsq hlt x⟩ : qEigenspace c) =
@@ -177,7 +189,7 @@ private theorem qConj_eq_smul {x y : W} {a : ℂ} (h : qProj c x = a • qProj c
 private theorem qConj_eq_zero {x : W} (h : qProj c x = 0) : qConj c hsq hlt x = 0 := by
   rw [qConj_eq_smul hsq hlt (y := x) (a := 0) (by rw [h, zero_smul]), map_zero, zero_smul]
 
-/-- On the eigenspace `s` is an involution and kills the other three pieces. -/
+/-- On the eigenspace $`s` is an involution and kills the other three pieces. -/
 private theorem qConj_qConj (w : W) :
     qConj c hsq hlt (qConj c hsq hlt w) = qProj c w ∧
       qConj c hsq hlt (c 1 (qConj c hsq hlt w)) = 0 ∧
@@ -190,7 +202,7 @@ private theorem qConj_qConj (w : W) :
       σ ⟨qProj c w, qProj_mem hsq hlt w⟩ := Subtype.ext (h0.trans (qConj_apply hsq hlt w))
   rw [qConj_apply, he, OrthonormalBasis.conjugation_conjugation]
 
-/-- The rewriting rules of `qProj_word`, read through `s`. -/
+/-- The rewriting rules of {name}`qProj_word`, read through $`s`. -/
 private theorem qConj_word (x : W) :
     qConj c hsq hlt (c 2 x) = -(I • qConj c hsq hlt (c 0 x)) ∧
       qConj c hsq hlt (c 3 x) = I • qConj c hsq hlt (c 1 x) ∧
@@ -207,7 +219,8 @@ private theorem qConj_word (x : W) :
     by simpa using qConj_eq_smul hsq hlt h012, by simpa using qConj_eq_smul hsq hlt h013⟩
 
 variable (c) in
-/-- The quaternionic structure `j w = -s (c₀ c₁ w) - c₁ s (c₀ w) + c₀ s (c₁ w) - c₀ c₁ s w`. -/
+/-- The quaternionic structure $`j(w) = -s(c_0 c_1 w) - c_1 s(c_0 w) + c_0 s(c_1 w) - c_0 c_1 s(w)`.
+-/
 private noncomputable def qStruct : W →ₗ⋆[ℂ] W :=
   -(qConj c hsq hlt).comp (c 0 * c 1) - (c 1).comp ((qConj c hsq hlt).comp (c 0)) +
     (c 0).comp ((qConj c hsq hlt).comp (c 1)) - (c 0 * c 1).comp (qConj c hsq hlt)
@@ -249,8 +262,8 @@ private theorem norm_apply (k : Fin 4) (x : W) : ‖c k x‖ = ‖x‖ :=
 
 omit hsq in
 include hadj in
-/-- Eigenvectors of the skew-adjoint product `c_k c_l` with eigenvalues `a`, `b` such that
-`conj a + b ≠ 0` are orthogonal. -/
+/-- Eigenvectors of the skew-adjoint product $`c_k c_l` with eigenvalues {lean}`a`, {lean}`b` such
+that $`\operatorname{conj}(a) + b \ne 0` are orthogonal. -/
 private theorem inner_eq_zero_of_eigen {k l : Fin 4} (hkl : k < l) {x y : W} {a b : ℂ}
     (hab : starRingEnd ℂ a + b ≠ 0) (hx : c k (c l x) = a • x) (hy : c k (c l y) = b • y) :
     ⟪x, y⟫_ℂ = 0 := by
@@ -260,7 +273,7 @@ private theorem inner_eq_zero_of_eigen {k l : Fin 4} (hkl : k < l) {x y : W} {a 
   exact (mul_eq_zero.1 key).resolve_left hab
 
 include hadj in
-/-- The four pieces `E`, `c₁ E`, `c₀ E`, `c₀ c₁ E` are orthogonal copies of `E`. -/
+/-- The four pieces $`E`, $`c_1 E`, $`c_0 E`, $`c_0 c_1 E` are orthogonal copies of $`E`. -/
 private theorem norm_sq_add_pieces {z₁ z₂ z₃ z₄ : W} (h₁ : z₁ ∈ qEigenspace c)
     (h₂ : z₂ ∈ qEigenspace c) (h₃ : z₃ ∈ qEigenspace c) (h₄ : z₄ ∈ qEigenspace c) :
     ‖z₁ + c 1 z₂ + c 0 z₃ + c 0 (c 1 z₄)‖ ^ 2 =
@@ -332,11 +345,11 @@ end Conj
 
 end Construction
 
-/-- **A quaternionic structure commuting with four anticommuting operators.** Let
-`c₀, c₁, c₂, c₃` be skew-adjoint operators on a finite-dimensional complex inner product space
-with `c_k² = -1` that anticommute pairwise, for instance Clifford multiplication by an orthonormal
-basis of a Euclidean four-space. Then there is a conjugate-linear isometric equivalence `j` with
-`j² = -1` commuting with every `c_k`. -/
+/-- *A quaternionic structure commuting with four anticommuting operators.* Let
+$`c_0, c_1, c_2, c_3` be skew-adjoint operators on a finite-dimensional complex inner product space
+with $`c_k^2 = -1` that anticommute pairwise, for instance Clifford multiplication by an orthonormal
+basis of a Euclidean four-space. Then there is a conjugate-linear isometric equivalence $`j` with
+$`j^2 = -1` commuting with every $`c_k`. -/
 theorem exists_quaternionicStructure_comm [FiniteDimensional ℂ W] (hsq : ∀ k, c k * c k = -1)
     (hanti : ∀ k l, k ≠ l → c k * c l = -(c l * c k))
     (hadj : ∀ k, LinearMap.adjoint (c k) = -c k) :
@@ -369,10 +382,10 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
   (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
 
 include hQ hρ in
-/-- **The quaternionic structure of a Hermitian Clifford module in dimension four.** A complex
-inner product space `W` with a Clifford action `ρ` of a Euclidean four-space, for
-`Q v = -‖v‖²` and skew-adjoint generators, carries a conjugate-linear isometric equivalence `j`
-with `j² = -1` that commutes with Clifford multiplication. -/
+/-- *The quaternionic structure of a Hermitian Clifford module in dimension four.* A complex inner
+product space {lean}`W` with a Clifford action {lean}`ρ` of a Euclidean four-space, for
+$`Q(v) = -\|v\|^2` and skew-adjoint generators, carries a conjugate-linear isometric equivalence
+$`j` with $`j^2 = -1` that commutes with Clifford multiplication. -/
 theorem exists_quaternionicStructure_map_ι_comm :
     ∃ j : W ≃ₗᵢ⋆[ℂ] W, (∀ w, j (j w) = -w) ∧ ∀ v w, j (ρ (ι Q v) w) = ρ (ι Q v) (j w) := by
   have : FiniteDimensional ℝ V := .of_fact_finrank_eq_succ 3
@@ -385,12 +398,12 @@ theorem exists_quaternionicStructure_map_ι_comm :
   rw [e.map_ι_apply_eq_sum ρ v w, e.map_ι_apply_eq_sum ρ v (j w)]
   simp only [map_sum, map_real_smul j j.continuous, hj]
 
-/-- A quaternionic structure of the Hermitian Clifford module `W` commuting with Clifford
-multiplication, chosen by `exists_quaternionicStructure_map_ι_comm`. -/
+/-- A quaternionic structure of the Hermitian Clifford module {lean}`W` commuting with Clifford
+multiplication, chosen by {name}`exists_quaternionicStructure_map_ι_comm`. -/
 noncomputable def quaternionicStructure : W ≃ₗᵢ⋆[ℂ] W :=
   (exists_quaternionicStructure_map_ι_comm hQ ρ hρ).choose
 
-/-- The quaternionic structure squares to `-1`. -/
+/-- The quaternionic structure squares to $`-1`. -/
 @[simp]
 theorem quaternionicStructure_quaternionicStructure (w : W) :
     quaternionicStructure hQ ρ hρ (quaternionicStructure hQ ρ hρ w) = -w :=

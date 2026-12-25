@@ -7,29 +7,37 @@ module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Prod
 public import TauCeti.LinearAlgebra.QuadraticForm.WithLp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Graded tensor decomposition of Clifford algebras on `WithLp` products
+# Graded tensor decomposition of Clifford algebras on {name}`WithLp` products
 
-When a quadratic form `Q` on `WithLp p (M₁ × M₂)` decomposes as `Q x = Q₁ x.1 + Q₂ x.2`,
-extending scalars to an `R`-algebra `A` identifies `CliffordAlgebra (Q.baseChange A)` with the
-graded tensor product `evenOdd (Q₁.baseChange A) ᵍ⊗[A] evenOdd (Q₂.baseChange A)` via
-`QuadraticMap.IsometryEquiv.baseChangeProd` of `QuadraticMap.IsometryEquiv.withLpProd` and
-Mathlib's `CliffordAlgebra.prodEquiv` (`CliffordAlgebra.baseChangeWithLpProdEquiv`).
+When a quadratic form $`Q` on {forward_lean}`WithLp p (M₁ × M₂)` decomposes as
+$`Q(x) = Q_1(x_1) + Q_2(x_2)`, extending scalars to an $`R`-algebra $`A` identifies
+{name}`CliffordAlgebra` of {name}`QuadraticForm.baseChange` (of $`Q`, to $`A`) with the graded
+tensor product
+$`\operatorname{evenOdd}(\operatorname{baseChange}_A(Q_1)) \mathbin{\hat\otimes_A} \operatorname{evenOdd}(\operatorname{baseChange}_A(Q_2))`
+via {name}`QuadraticMap.IsometryEquiv.baseChangeProd` of
+{name}`QuadraticMap.IsometryEquiv.withLpProd` and Mathlib's {name}`CliffordAlgebra.prodEquiv`
+({forward}`CliffordAlgebra.baseChangeWithLpProdEquiv`).
 
 ## Main definitions and results
 
-* `CliffordAlgebra.baseChangeWithLpProdEquiv`: graded-algebra equivalence between
-  `CliffordAlgebra (Q.baseChange A)` and
-  `evenOdd (Q₁.baseChange A) ᵍ⊗[A] evenOdd (Q₂.baseChange A)`.
-* `CliffordAlgebra.baseChangeWithLpProdEquiv_apply` and
-  `CliffordAlgebra.baseChangeWithLpProdEquiv_symm_apply`: factorization of
-  `baseChangeWithLpProdEquiv` and its inverse through `equivOfIsometry`, `ofProd`, and `toProd`.
-* `CliffordAlgebra.baseChangeWithLpProdEquiv_ι_tmul_toLp`: action on
-  `ι (a ⊗ₜ WithLp.toLp p (v, w))`.
-* `CliffordAlgebra.baseChangeWithLpProdEquiv_symm_ι_tmul_one` and
-  `CliffordAlgebra.baseChangeWithLpProdEquiv_symm_one_tmul_ι`: inverse images of single-factor
-  generators.
+* {forward}`CliffordAlgebra.baseChangeWithLpProdEquiv`: graded-algebra equivalence between
+  {name}`CliffordAlgebra` of {name}`QuadraticForm.baseChange` (of $`Q`, to $`A`) and
+  $`\operatorname{evenOdd}(\operatorname{baseChange}_A(Q_1)) \mathbin{\hat\otimes_A} \operatorname{evenOdd}(\operatorname{baseChange}_A(Q_2))`.
+* {forward}`CliffordAlgebra.baseChangeWithLpProdEquiv_apply` and
+  {forward}`CliffordAlgebra.baseChangeWithLpProdEquiv_symm_apply`: factorization of
+  {forward (full := CliffordAlgebra.baseChangeWithLpProdEquiv)}`baseChangeWithLpProdEquiv` and its
+  inverse through {name}`CliffordAlgebra.equivOfIsometry`, {name}`CliffordAlgebra.ofProd`, and
+  {name}`CliffordAlgebra.toProd`.
+* {forward}`CliffordAlgebra.baseChangeWithLpProdEquiv_ι_tmul_toLp`: action on
+  $`\iota(a \otimes \operatorname{toLp}_p(v, w))`.
+* {forward}`CliffordAlgebra.baseChangeWithLpProdEquiv_symm_ι_tmul_one` and
+  {forward}`CliffordAlgebra.baseChangeWithLpProdEquiv_symm_one_tmul_ι`: inverse images of
+  single-factor generators.
 -/
 
 public section
@@ -47,25 +55,26 @@ variable {p : ℝ≥0∞} {R : Type*} (A : Type*) [CommRing R] [Invertible (2 : 
   (hQ : ∀ x, Q x = Q₁ (WithLp.ofLp x).1 + Q₂ (WithLp.ofLp x).2)
 
 include hQ in
-/-- After extending scalars to `A`, the Clifford algebra of an orthogonal-sum quadratic form on
-`WithLp p (M₁ × M₂)` is isomorphic to the graded tensor product
-`evenOdd (Q₁.baseChange A) ᵍ⊗[A] evenOdd (Q₂.baseChange A)`. -/
+/-- After extending scalars to {lean}`A`, the Clifford algebra of an orthogonal-sum quadratic form
+on {lean}`WithLp p (M₁ × M₂)` is isomorphic to the graded tensor product
+{lean}`evenOdd (Q₁.baseChange A) ᵍ⊗[A] evenOdd (Q₂.baseChange A)`. -/
 def baseChangeWithLpProdEquiv :
     CliffordAlgebra (Q.baseChange A) ≃ₐ[A]
       evenOdd (Q₁.baseChange A) ᵍ⊗[A] evenOdd (Q₂.baseChange A) :=
   (equivOfIsometry ((QuadraticMap.IsometryEquiv.withLpProd hQ).baseChangeProd A)).trans
     (prodEquiv (Q₁.baseChange A) (Q₂.baseChange A))
 
-/-- `baseChangeWithLpProdEquiv` factors as `equivOfIsometry` followed by Mathlib's
-`CliffordAlgebra.ofProd`. -/
+/-- {name}`baseChangeWithLpProdEquiv` factors as {name}`equivOfIsometry` followed by Mathlib's
+{name}`CliffordAlgebra.ofProd`. -/
 theorem baseChangeWithLpProdEquiv_apply (x : CliffordAlgebra (Q.baseChange A)) :
     baseChangeWithLpProdEquiv A hQ x =
       ofProd (Q₁.baseChange A) (Q₂.baseChange A)
         (equivOfIsometry ((QuadraticMap.IsometryEquiv.withLpProd hQ).baseChangeProd A) x) := by
   rw [baseChangeWithLpProdEquiv, AlgEquiv.trans_apply, prodEquiv_apply]
 
-/-- On a pure tensor `a ⊗ₜ (v, w)`, `baseChangeWithLpProdEquiv` sends `ι (a ⊗ₜ (v, w))` to
-`ι (a ⊗ₜ v) ᵍ⊗ 1 + 1 ᵍ⊗ ι (a ⊗ₜ w)`. -/
+/-- On a pure tensor {lean}`a ⊗ₜ[R] (v, w)`, {name}`baseChangeWithLpProdEquiv` sends
+$`\iota(a \otimes (v, w))` to
+$`\iota(a \otimes v) \mathbin{\hat\otimes} 1 + 1 \mathbin{\hat\otimes} \iota(a \otimes w)`. -/
 @[simp]
 theorem baseChangeWithLpProdEquiv_ι_tmul_toLp (a : A) (v : M₁) (w : M₂) :
     baseChangeWithLpProdEquiv A hQ (ι (Q.baseChange A) (a ⊗ₜ WithLp.toLp p (v, w))) =
@@ -73,8 +82,8 @@ theorem baseChangeWithLpProdEquiv_ι_tmul_toLp (a : A) (v : M₁) (w : M₂) :
   simp [baseChangeWithLpProdEquiv, equivOfIsometry_apply,
     QuadraticMap.IsometryEquiv.baseChangeProd_tmul]
 
-/-- The inverse of `baseChangeWithLpProdEquiv` factors as `toProd` followed by the inverse of
-`equivOfIsometry ((QuadraticMap.IsometryEquiv.withLpProd hQ).baseChangeProd A)`. -/
+/-- The inverse of {name}`baseChangeWithLpProdEquiv` factors as {name}`toProd` followed by the
+inverse of {lean}`equivOfIsometry ((QuadraticMap.IsometryEquiv.withLpProd hQ).baseChangeProd A)`. -/
 theorem baseChangeWithLpProdEquiv_symm_apply
     (x : evenOdd (Q₁.baseChange A) ᵍ⊗[A] evenOdd (Q₂.baseChange A)) :
     (baseChangeWithLpProdEquiv A hQ).symm x =
@@ -82,16 +91,16 @@ theorem baseChangeWithLpProdEquiv_symm_apply
         (toProd (Q₁.baseChange A) (Q₂.baseChange A) x) := by
   rw [baseChangeWithLpProdEquiv, AlgEquiv.symm_trans_apply, prodEquiv_symm_apply]
 
-/-- The inverse of `baseChangeWithLpProdEquiv` sends `ι (a ⊗ₜ v) ᵍ⊗ 1` to the left-summand
-vector. -/
+/-- The inverse of {name}`baseChangeWithLpProdEquiv` sends
+$`\iota(a \otimes v) \mathbin{\hat\otimes} 1` to the left-summand vector. -/
 @[simp]
 theorem baseChangeWithLpProdEquiv_symm_ι_tmul_one (a : A) (v : M₁) :
     (baseChangeWithLpProdEquiv A hQ).symm (ι (Q₁.baseChange A) (a ⊗ₜ v) ᵍ⊗ₜ 1) =
       ι (Q.baseChange A) (a ⊗ₜ WithLp.toLp p (v, 0)) :=
   (baseChangeWithLpProdEquiv A hQ).injective (by simp)
 
-/-- The inverse of `baseChangeWithLpProdEquiv` sends `1 ᵍ⊗ ι (a ⊗ₜ w)` to the right-summand
-vector. -/
+/-- The inverse of {name}`baseChangeWithLpProdEquiv` sends
+$`1 \mathbin{\hat\otimes} \iota(a \otimes w)` to the right-summand vector. -/
 @[simp]
 theorem baseChangeWithLpProdEquiv_symm_one_tmul_ι (a : A) (w : M₂) :
     (baseChangeWithLpProdEquiv A hQ).symm (1 ᵍ⊗ₜ ι (Q₂.baseChange A) (a ⊗ₜ w)) =

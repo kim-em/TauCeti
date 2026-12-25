@@ -11,46 +11,53 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import TauCeti.Data.ZMod.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic polynomial of a cyclic block endomorphism
 
-Let `F` be an endomorphism of `M = ⨁ i : ZMod f, V i` which maps each summand `V i` into the next
-one, `V (i + 1)`, through maps `A i : V i → V (i + 1)`. Then `F ^ f` preserves every summand, and
-on `V 0` it is the return map `A (f - 1) ∘ ⋯ ∘ A 0`. When the summands have equal rank,
+Let $`F` be an endomorphism of $`M = \bigoplus_{i : \operatorname{ZMod} f} V i` which maps each
+summand $`V i` into the next one, $`V(i + 1)`, through maps $`A i : V i \to V (i + 1)`. Then $`F^f`
+preserves every summand, and on $`V 0` it is the return map $`A (f - 1) \circ \cdots \circ A 0`.
+When the summands have equal rank,
 
-  `charpoly F = (charpoly (F ^ f restricted to V a)).comp (X ^ f)`,
+  $`\operatorname{charpoly}(F) = \operatorname{charpoly}(F^f|_{V a}) \circ X^f`,
 
-that is `det (X - F) = det (X ^ f - A (f - 1) ⋯ A 0)`, for any starting summand `a`
-(`LinearMap.charpoly_eq_expand_charpoly_restrict_pow`). In particular, the characteristic polynomial
-of the return map does not depend on the starting summand (`LinearMap.charpoly_restrict_pow_eq`).
-The formula substitutes `X ^ f` into a single polynomial rather than multiplying `f` copies of it:
-for `f = 2` and the identity return map on a line, it gives `X ^ 2 - 1`, not `(X - 1) ^ 2`.
+that is $`\det (X - F) = \det (X^f - A (f - 1) \cdots A 0)`, for any starting summand $`a`
+({forward}`LinearMap.charpoly_eq_expand_charpoly_restrict_pow`). In particular, the characteristic
+polynomial of the return map does not depend on the starting summand
+({forward}`LinearMap.charpoly_restrict_pow_eq`). The formula substitutes $`X^f` into a single
+polynomial rather than multiplying $`f` copies of it: for $`f = 2` and the identity return map on a
+line, it gives $`X^2 - 1`, not $`(X - 1)^2`.
 
 This is the linear algebra behind the local characteristic polynomial of an induced representation:
 a Frobenius element permutes the summands of the induced module in cycles, one for each place above
 a given place, of length the residue degree, so that the characteristic polynomial of the induced
-action is a product of polynomials `P (X ^ f)`.
+action is a product of polynomials $`P (X^f)`.
 
-Without the equal-rank hypothesis the identity holds after multiplying both sides by powers of `X`,
-in the same way as `LinearMap.X_pow_finrank_mul_charpoly_comp_comm`. All statements hold over an
-arbitrary commutative ring.
+Without the equal-rank hypothesis the identity holds after multiplying both sides by powers of $`X`,
+in the same way as
+{name (scope := "TauCeti.LinearAlgebra.Charpoly.Comp")}`LinearMap.X_pow_finrank_mul_charpoly_comp_comm`.
+All statements hold over an arbitrary commutative ring.
 
-For `f = 2` and a product `M₁ × M₂`, the endomorphism `(v₁, v₂) ↦ (B v₂, C v₁)` with block matrix
-`[[0, B], [C, 0]]` has characteristic polynomial `det (X ^ 2 - B C)`, up to powers of `X`
-(`LinearMap.X_pow_finrank_mul_charpoly_prod_comp_snd_comp_fst`).
+For $`f = 2` and a product $`M_1 \times M_2`, the endomorphism $`(v_1, v_2) \mapsto (B v_2, C v_1)`
+with block matrix $`[[0, B], [C, 0]]` has characteristic polynomial $`\det(X^2 - B(C))`, up to
+powers of $`X` ({forward}`LinearMap.X_pow_finrank_mul_charpoly_prod_comp_snd_comp_fst`).
 
 ## Main results
 
-* `Matrix.X_pow_mul_charpoly_eq_X_pow_mul_expand`: the matrix form, for `M` mapping the block
-  `b ⁻¹' {j}` into `b ⁻¹' {j + 1}`.
-* `Matrix.X_pow_mul_charpoly_fromBlocks_zero₁₁_zero₂₂`: the two-block matrix form.
-* `LinearMap.X_pow_mul_charpoly_eq_X_pow_mul_expand`: the form for an internal direct sum.
-* `LinearMap.charpoly_eq_expand_charpoly_restrict_pow`: the equal-rank form.
-* `LinearMap.charpoly_restrict_pow_eq`: independence of the starting summand.
-* `LinearMap.X_pow_finrank_mul_charpoly_prod_comp_snd_comp_fst`,
-  `LinearMap.charpoly_prod_comp_snd_comp_fst`: the two-block form on a product.
-* `Matrix.expand_charpoly`: substituting `X ^ k` into `charpoly M` gives `det (X ^ k - M)`.
+* {forward}`Matrix.X_pow_mul_charpoly_eq_X_pow_mul_expand`: the matrix form, for $`M` mapping the
+  block {forward_lean}`b ⁻¹' {j}` into {forward_lean}`b ⁻¹' {j + 1}`.
+* {forward}`Matrix.X_pow_mul_charpoly_fromBlocks_zero₁₁_zero₂₂`: the two-block matrix form.
+* {forward}`LinearMap.X_pow_mul_charpoly_eq_X_pow_mul_expand`: the form for an internal direct sum.
+* {forward}`LinearMap.charpoly_eq_expand_charpoly_restrict_pow`: the equal-rank form.
+* {forward}`LinearMap.charpoly_restrict_pow_eq`: independence of the starting summand.
+* {forward}`LinearMap.X_pow_finrank_mul_charpoly_prod_comp_snd_comp_fst`,
+  {forward}`LinearMap.charpoly_prod_comp_snd_comp_fst`: the two-block form on a product.
+* {forward}`Matrix.expand_charpoly`: substituting $`X^k` into $`\operatorname{charpoly}(M)` gives
+  $`\det (X^k - M)`.
 -/
 
 public section
@@ -61,8 +68,9 @@ namespace Matrix
 
 variable {R ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- If `M` maps the block `b ⁻¹' {j}` into the block `b ⁻¹' {j + 1}` for every `j`, then `M ^ k`
-maps `b ⁻¹' {j}` into `b ⁻¹' {j + k}`. -/
+/-- If {lean}`M` maps the block {forward_lean}`b ⁻¹' {j}` into the block
+{forward_lean}`b ⁻¹' {j + 1}` for every $`j`, then $`M^k` maps {forward_lean}`b ⁻¹' {j}` into
+$`b^{-1}(\{j + k\})`. -/
 theorem pow_apply_eq_zero_of_ne_add [Semiring R] {G : Type*} [AddMonoidWithOne G] {M : Matrix ι ι R}
     {b : ι → G} (hM : ∀ r c, b r ≠ b c + 1 → M r c = 0) (k : ℕ) {r c : ι}
     (h : b r ≠ b c + k) : (M ^ k) r c = 0 := by
@@ -77,8 +85,8 @@ theorem pow_apply_eq_zero_of_ne_add [Semiring R] {G : Type*} [AddMonoidWithOne G
 
 variable [CommRing R] {f : ℕ} {M : Matrix ι ι R} {b : ι → ZMod f}
 
-/-- The block of `M` away from `b ⁻¹' {a}` has characteristic polynomial a power of `X`: it is
-strictly block triangular for the order of the residues `b r - a`. -/
+/-- The block of {lean}`M` away from {lean}`b ⁻¹' {a}` has characteristic polynomial a power of
+{name}`X`: it is strictly block triangular for the order of the residues {lean}`fun r ↦ b r - a`. -/
 private lemma charpoly_toSquareBlockProp_ne [NeZero f] (hM : ∀ r c, b r ≠ b c + 1 → M r c = 0)
     (a : ZMod f) :
     (M.toBlock (fun r ↦ b r ≠ a) (fun r ↦ b r ≠ a)).charpoly =
@@ -109,7 +117,7 @@ private lemma charpoly_toSquareBlockProp_ne [NeZero f] (hM : ∀ r c, b r ≠ b 
   rw [← Finset.card_univ, Finset.card_eq_sum_card_image β]
   exact Finset.sum_congr rfl fun k _ ↦ by rw [Fintype.card_subtype]
 
-/-- Substituting `X ^ k` into the characteristic polynomial of `M` gives `det (X ^ k - M)`. -/
+/-- Substituting $`X^k` into the characteristic polynomial of {lean}`M` gives $`\det (X^k - M)`. -/
 theorem expand_charpoly (M : Matrix ι ι R) (k : ℕ) :
     expand R k M.charpoly = (scalar ι (X ^ k : R[X]) - M.map C).det := by
   rw [charpoly, AlgHom.map_det]
@@ -118,7 +126,8 @@ theorem expand_charpoly (M : Matrix ι ι R) (k : ℕ) :
   by_cases h : i = j <;> simp [h]
 
 /-- The column operation used to compute the characteristic polynomial of a cyclic block matrix: the
-columns of the block at `a` are those of `∑ X ^ i M ^ (f - 1 - i)`, and the others those of `1`. -/
+columns of the block at {lean}`a` are those of $`\sum_i X^i M^{f - 1 - i}`, and the others those of
+$`1`. -/
 private noncomputable def cyclicColumnOp (M : Matrix ι ι R) (b : ι → ZMod f) (a : ZMod f) :
     Matrix ι ι R[X] :=
   of fun r c ↦ if b c = a then
@@ -192,10 +201,11 @@ private lemma det_charmatrix_mul_cyclicColumnOp [NeZero f]
       pow_apply_eq_zero_of_ne_add hM f (by rwa [hc, ZMod.natCast_self, add_zero])
     simp [hc, hx, hy, diagonal_apply_ne _ hrc, hf]
 
-/-- **Cyclic block determinant.** Suppose that `M` maps the block `b ⁻¹' {j}` into the block
-`b ⁻¹' {j + 1}` for every `j : ZMod f`, so that `M ^ f` preserves each block. Up to powers of `X`
-accounting for the sizes of the blocks, the characteristic polynomial of `M` is that of the block
-of `M ^ f` at any `a`, with `X ^ f` substituted for `X`. -/
+/-- *Cyclic block determinant.* Suppose that {lean}`M` maps the block {forward_lean}`b ⁻¹' {j}` into
+the block {forward_lean}`b ⁻¹' {j + 1}` for every {forward_lean}`(j : ZMod f)`, so that $`M^f`
+preserves each block. Up to powers of {name}`X` accounting for the sizes of the blocks, the
+characteristic polynomial of {lean}`M` is that of the block of $`M^f` at any {lean}`a`, with $`X^f`
+substituted for {name}`X`. -/
 theorem X_pow_mul_charpoly_eq_X_pow_mul_expand [NeZero f]
     (hM : ∀ r c, b r ≠ b c + 1 → M r c = 0) (a : ZMod f) :
     X ^ ((f - 1) * Fintype.card {r // b r = a}) * M.charpoly =
@@ -203,9 +213,9 @@ theorem X_pow_mul_charpoly_eq_X_pow_mul_expand [NeZero f]
   rw [mul_comm, charpoly, ← det_cyclicColumnOp hM a, ← det_mul,
     det_charmatrix_mul_cyclicColumnOp hM a]
 
-/-- **Two-block characteristic polynomial.** The characteristic polynomial of `[[0, B], [C, 0]]`
-is that of `B * C` with `X ^ 2` substituted for `X`, up to powers of `X` accounting for the block
-sizes. -/
+/-- *Two-block characteristic polynomial.* The characteristic polynomial of $`[[0, B], [C, 0]]` is
+that of $`B \cdot C` with $`X^2` substituted for {name}`X`, up to powers of {name}`X` accounting for
+the block sizes. -/
 theorem X_pow_mul_charpoly_fromBlocks_zero₁₁_zero₂₂ {κ : Type*} [Fintype κ] [DecidableEq κ]
     (B : Matrix ι κ R) (C : Matrix κ ι R) :
     X ^ Fintype.card ι * (fromBlocks 0 B C 0).charpoly =
@@ -250,7 +260,8 @@ section Semiring
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] {F : Module.End R M}
 
-/-- If `F` maps `V i` into `V (i + 1)` for every `i`, then `F ^ k` maps `V i` into `V (i + k)`. -/
+/-- If {lean}`F` maps {lean}`V i` into {lean}`V (i + 1)` for every {lean}`i`, then $`F^k` maps
+{lean}`V i` into {lean}`V (i + k)`. -/
 theorem mapsTo_pow_add_natCast {G : Type*} [AddMonoidWithOne G] {V : G → Submodule R M}
     (hF : ∀ i, MapsTo F (V i) (V (i + 1))) (k : ℕ) (i : G) :
     MapsTo (F ^ k) (V i) (V (i + k)) := by
@@ -261,8 +272,8 @@ theorem mapsTo_pow_add_natCast {G : Type*} [AddMonoidWithOne G] {V : G → Submo
     rw [pow_succ', mul_apply_eq_comp, Nat.cast_succ, ← add_assoc]
     exact hF _ (ih i hx)
 
-/-- If `F` maps `V i` into `V (i + 1)` for every `i : ZMod f`, then `F ^ f` maps each `V i` into
-itself. -/
+/-- If {lean}`F` maps {lean}`V i` into {lean}`V (i + 1)` for every {lean}`i : ZMod f`, then $`F^f`
+maps each {lean}`V i` into itself. -/
 theorem mapsTo_pow_self {f : ℕ} {V : ZMod f → Submodule R M}
     (hF : ∀ i, MapsTo F (V i) (V (i + 1))) (i : ZMod f) :
     MapsTo (F ^ f) (V i) (V i) := by
@@ -274,10 +285,10 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {f : ℕ}
   {V : ZMod f → Submodule R M} {F : Module.End R M} [Module.Free R M] [Module.Finite R M]
   [∀ i, Module.Free R (V i)] [∀ i, Module.Finite R (V i)]
 
-/-- **Cyclic block determinant.** Let `M` be the internal direct sum of `V i` for `i : ZMod f`, and
-let `F` map each `V i` into `V (i + 1)`. Up to powers of `X` accounting for the ranks, the
-characteristic polynomial of `F` is that of the restriction of `F ^ f` to any `V a`, with `X ^ f`
-substituted for `X`. -/
+/-- *Cyclic block determinant.* Let {lean}`M` be the internal direct sum of $`V i` for
+{forward_lean}`(i : ZMod f)`, and let {lean}`F` map each $`V i` into $`V(i + 1)`. Up to powers of
+{name}`X` accounting for the ranks, the characteristic polynomial of {lean}`F` is that of the
+restriction of $`F^f` to any {lean}`V a`, with $`X^f` substituted for {name}`X`. -/
 theorem X_pow_mul_charpoly_eq_X_pow_mul_expand [NeZero f] (hV : DirectSum.IsInternal V)
     (hF : ∀ i, MapsTo F (V i) (V (i + 1))) (a : ZMod f) :
     X ^ ((f - 1) * finrank R (V a)) * F.charpoly =
@@ -308,10 +319,10 @@ theorem X_pow_mul_charpoly_eq_X_pow_mul_expand [NeZero f] (hV : DirectSum.IsInte
   rw [← charpoly_toMatrix F B, ← hblock, ← hcard', ← hcard]
   exact Matrix.X_pow_mul_charpoly_eq_X_pow_mul_expand hM a
 
-/-- **Cyclic block determinant**, equal-rank case. Let `M` be the internal direct sum of the
-equal-rank submodules `V i` for `i : ZMod f`, and let `F` map each `V i` into `V (i + 1)`. Then the
-characteristic polynomial of `F` is that of the restriction of `F ^ f` to any `V a`, with `X ^ f`
-substituted for `X`. -/
+/-- *Cyclic block determinant*, equal-rank case. Let {lean}`M` be the internal direct sum of the
+equal-rank submodules $`V i` for {forward_lean}`(i : ZMod f)`, and let {lean}`F` map each $`V i`
+into $`V(i + 1)`. Then the characteristic polynomial of {lean}`F` is that of the restriction of
+$`F^f` to any {lean}`V a`, with $`X^f` substituted for {name}`X`. -/
 theorem charpoly_eq_expand_charpoly_restrict_pow [NeZero f] (hV : DirectSum.IsInternal V)
     (hF : ∀ i, MapsTo F (V i) (V (i + 1))) (hrank : ∀ i j, finrank R (V i) = finrank R (V j))
     (a : ZMod f) :
@@ -325,8 +336,8 @@ theorem charpoly_eq_expand_charpoly_restrict_pow [NeZero f] (hV : DirectSum.IsIn
   rw [hM, ← Nat.pred_mul, Nat.pred_eq_sub_one] at h
   exact (isRegular_X_pow _).left.eq_iff.mp h
 
-/-- In the equal-rank case, the characteristic polynomial of the restriction of `F ^ f` to `V i`
-does not depend on the starting summand `i`. -/
+/-- In the equal-rank case, the characteristic polynomial of the restriction of $`F^f` to
+{lean}`V i` does not depend on the starting summand {lean}`i`. -/
 theorem charpoly_restrict_pow_eq [NeZero f] (hV : DirectSum.IsInternal V)
     (hF : ∀ i, MapsTo F (V i) (V (i + 1))) (hrank : ∀ i j, finrank R (V i) = finrank R (V j))
     (i j : ZMod f) :
@@ -341,7 +352,7 @@ section Prod
 variable {R M₁ M₂ : Type*} [CommRing R] [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂]
   [Module R M₂]
 
-/-- The two factors of `M₁ × M₂`, indexed by `ZMod 2`, form an internal direct sum. -/
+/-- The two factors of $`M_1 \times M_2`, indexed by {lean}`ZMod 2`, form an internal direct sum. -/
 private lemma isInternal_range_inl_inr :
     DirectSum.IsInternal (![range (inl R M₁ M₂), range (inr R M₁ M₂)] : ZMod 2 → _) :=
   (DirectSum.isInternal_submodule_iff_isCompl _ (i := 0) (j := 1) (by decide)
@@ -350,10 +361,12 @@ private lemma isInternal_range_inl_inr :
 
 variable [Module.Free R M₁] [Module.Finite R M₁] [Module.Free R M₂] [Module.Finite R M₂]
 
-/-- **Two-block determinant.** The endomorphism `(v₁, v₂) ↦ (B v₂, C v₁)` of `M₁ × M₂`, with block
-matrix `[[0, B], [C, 0]]`, has characteristic polynomial that of `B ∘ C` with `X ^ 2` substituted
-for `X`, up to powers of `X` accounting for the ranks:
-`det (X - [[0, B], [C, 0]]) * X ^ rank M₁ = det (X ^ 2 - B C) * X ^ rank M₂`. -/
+/-- *Two-block determinant.* The endomorphism $`(v_1, v_2) \mapsto (B v_2, C v_1)` of
+$`M_1 \times M_2`, with block matrix $`[[0, B], [C, 0]]`, has characteristic polynomial that of
+$`B \circ C` with $`X^2` substituted for {name}`X`, up to powers of {name}`X` accounting for the
+ranks:
+$`\det\left(X - \begin{pmatrix} 0 & B \\ C & 0 \end{pmatrix}\right) X^{\operatorname{rank} M_1} = \det(X^2 - B C) X^{\operatorname{rank} M_2}`.
+-/
 theorem X_pow_finrank_mul_charpoly_prod_comp_snd_comp_fst (B : M₂ →ₗ[R] M₁) (C : M₁ →ₗ[R] M₂) :
     X ^ finrank R M₁ * ((B ∘ₗ snd R M₁ M₂).prod (C ∘ₗ fst R M₁ M₂)).charpoly =
       X ^ finrank R M₂ * expand R 2 (B ∘ₗ C).charpoly := by
@@ -385,8 +398,9 @@ theorem X_pow_finrank_mul_charpoly_prod_comp_snd_comp_fst (B : M₂ →ₗ[R] M�
   rw [hrestrict, ← e₁.finrank_eq, Module.finrank_prod] at h
   simpa using h
 
-/-- **Two-block determinant**, equal-rank case: the endomorphism `(v₁, v₂) ↦ (B v₂, C v₁)` of
-`M₁ × M₂` has characteristic polynomial that of `B ∘ C` with `X ^ 2` substituted for `X`. -/
+/-- *Two-block determinant*, equal-rank case: the endomorphism $`(v_1, v_2) \mapsto (B v_2, C v_1)`
+of $`M_1 \times M_2` has characteristic polynomial that of $`B \circ C` with $`X^2` substituted for
+{name}`X`. -/
 theorem charpoly_prod_comp_snd_comp_fst (h : finrank R M₁ = finrank R M₂) (B : M₂ →ₗ[R] M₁)
     (C : M₁ →ₗ[R] M₂) :
     ((B ∘ₗ snd R M₁ M₂).prod (C ∘ₗ fst R M₁ M₂)).charpoly = expand R 2 (B ∘ₗ C).charpoly := by

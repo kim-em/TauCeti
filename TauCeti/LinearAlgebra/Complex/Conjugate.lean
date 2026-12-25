@@ -8,50 +8,62 @@ module
 public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.Finiteness.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex conjugate of a complex vector space
 
-For a complex module `V`, `TauCeti.Conjugate V` is a type synonym for `V` carrying the same
-additive group and real module structure, and the conjugated complex action
-`c • v = conj c • v` (`Module.compHom V (starRingEnd ℂ)`). The identity `V → Conjugate V` is then
-a conjugate-linear equivalence (`TauCeti.Conjugate.toConjₗ`), and the conjugate-linear maps `V → W`
-are the complex-linear maps `V → Conjugate W` (`LinearMap.toConjugate`).
+For a complex module $`V`, {forward_lean}`TauCeti.Conjugate V` is a type synonym for $`V` carrying
+the same additive group and real module structure, and the conjugated complex action
+$`c \cdot v = \operatorname{conj}(c) \cdot v` ({name}`Module.compHom` of $`V` along
+{lean}`starRingEnd ℂ`). The identity {forward_lean (ns := TauCeti.Conjugate)}`V → Conjugate V` is
+then a conjugate-linear equivalence ({forward}`TauCeti.Conjugate.toConjₗ`), and the conjugate-linear
+maps $`V \to W` are the complex-linear maps
+{forward_lean (ns := TauCeti.Conjugate)}`V → Conjugate W` ({forward}`LinearMap.toConjugate`).
 
-A real subspace of `V` is read as a real subspace of `Conjugate V` (`Submodule.conjugate`); the
-totally real subspaces of `V` and `Conjugate V` correspond under it
-(`TauCeti.LinearAlgebra.TotallyReal.Conjugate`). The topology and norm of the conjugate are in
-`TauCeti.Analysis.Normed.Module.Conjugate`.
+A real subspace of $`V` is read as a real subspace of
+{forward_lean (ns := TauCeti.Conjugate)}`Conjugate V` ({forward}`Submodule.conjugate`); the totally
+real subspaces of $`V` and {forward_lean (ns := TauCeti.Conjugate)}`Conjugate V` correspond under it
+({module -checked}`TauCeti.LinearAlgebra.TotallyReal.Conjugate`). The topology and norm of the
+conjugate are in {module -checked}`TauCeti.Analysis.Normed.Module.Conjugate`.
 
 ## Design
 
 Mathlib has no conjugate-module construction, only the semilinear-map conventions
-(`V →ₗ⋆[ℂ] W`, `starRingEnd ℂ`). There are two natural carriers for the conjugate: a type synonym
-with conjugated action, or keeping `V` as a real module and negating its complex structure
-(as `SmoothAlmostComplexStructure.neg` does for almost complex structures). We use the type
-synonym. It is a genuine `Module ℂ`, so every complex-linear construction (complex vector
-bundles, direct sums, characteristic classes of complex bundles) applies to it unchanged, while
-the negated-structure carrier would have to be re-equipped as a complex module before any of them
-can be used. The real-module structure is copied from `V` rather than restricted from the
-conjugated action, so that the real structures of `V` and `Conjugate V` agree definitionally; in
-particular a complex vector bundle and its conjugate share their real trivializations.
+({lean}`fun (V W : Type) [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W] => V →ₗ⋆[ℂ] W`,
+{lean}`starRingEnd ℂ`). There are two natural carriers for the conjugate: a type synonym with
+conjugated action, or keeping $`V` as a real module and negating its complex structure (as
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Basic")}`SmoothAlmostComplexStructure.neg`
+does for almost complex structures). We use the type synonym. It is a genuine {lean}`Module ℂ`, so
+every complex-linear construction (complex vector bundles, direct sums, characteristic classes of
+complex bundles) applies to it unchanged, while the negated-structure carrier would have to be
+re-equipped as a complex module before any of them can be used. The real-module structure is copied
+from $`V` rather than restricted from the conjugated action, so that the real structures of $`V` and
+{forward_lean (ns := TauCeti.Conjugate)}`Conjugate V` agree definitionally; in particular a complex
+vector bundle and its conjugate share their real trivializations.
 
-The construction is specific to `ℂ`: a version over a general star ring would put two
-non-definitionally-equal real module structures on `Conjugate V` when the scalars are `ℝ`.
+The construction is specific to $`\mathbb{C}`: a version over a general star ring would put two
+non-definitionally-equal real module structures on
+{forward_lean (ns := TauCeti.Conjugate)}`Conjugate V` when the scalars are $`\mathbb{R}`.
 
 ## Main declarations
 
-* `TauCeti.Conjugate`: the conjugate complex vector space, with `TauCeti.Conjugate.toConj` and
-  `TauCeti.Conjugate.ofConj`.
-* `TauCeti.Conjugate.toConjₗ`: the identity as a conjugate-linear equivalence;
-  `TauCeti.Conjugate.toConjₗ'` is the identity as a real-linear one.
-* `LinearMap.toConjugate`: conjugate-linear maps `V → W` are equivalent to complex-linear maps
-  `V → Conjugate W`.
-* `Submodule.conjugate`: a real subspace of `V`, read as a real subspace of `Conjugate V`.
-* `LinearMap.conjugateMap` and `LinearEquiv.conjugate`: functorial conjugation of complex-linear
-  maps and equivalences. The map version is not called `LinearMap.conjugate`, which Mathlib uses
-  for the conjugate of a projection by a group element (`Mathlib.RepresentationTheory.Maschke`).
-* `TauCeti.Conjugate.doubleConjugateLinearEquiv`: the complex-linear identification of the
+* {forward}`TauCeti.Conjugate`: the conjugate complex vector space, with
+  {forward}`TauCeti.Conjugate.toConj` and {forward}`TauCeti.Conjugate.ofConj`.
+* {forward}`TauCeti.Conjugate.toConjₗ`: the identity as a conjugate-linear equivalence;
+  {forward}`TauCeti.Conjugate.toConjₗ'` is the identity as a real-linear one.
+* {forward}`LinearMap.toConjugate`: conjugate-linear maps $`V \to W` are equivalent to
+  complex-linear maps {forward_lean (ns := TauCeti.Conjugate)}`V → Conjugate W`.
+* {forward}`Submodule.conjugate`: a real subspace of $`V`, read as a real subspace of
+  {forward_lean (ns := TauCeti.Conjugate)}`Conjugate V`.
+* {forward}`LinearMap.conjugateMap` and {forward}`LinearEquiv.conjugate`: functorial conjugation of
+  complex-linear maps and equivalences. The map version is not called
+  {name (scope := "Mathlib.RepresentationTheory.Maschke")}`LinearMap.conjugate`, which Mathlib uses
+  for the conjugate of a projection by a group element
+  ({module -checked}`Mathlib.RepresentationTheory.Maschke`).
+* {forward}`TauCeti.Conjugate.doubleConjugateLinearEquiv`: the complex-linear identification of the
   double conjugate with the original module.
 -/
 
@@ -63,7 +75,7 @@ open ComplexConjugate
 
 namespace TauCeti
 
-/-- The complex conjugate of a complex module `V`: the same additive group, real structure,
+/-- The complex conjugate of a complex module {lean}`V`: the same additive group, real structure,
 topology and norm, with complex scalars acting through complex conjugation. -/
 @[expose] def Conjugate (V : Type*) : Type _ := V
 
@@ -71,10 +83,10 @@ namespace Conjugate
 
 variable {V W : Type*}
 
-/-- The identity map from `V` to its conjugate. -/
+/-- The identity map from {lean}`V` to its conjugate. -/
 @[expose] def toConj : V ≃ Conjugate V := Equiv.refl _
 
-/-- The identity map from the conjugate of `V` to `V`. -/
+/-- The identity map from the conjugate of {lean}`V` to {lean}`V`. -/
 @[expose] def ofConj : Conjugate V ≃ V := Equiv.refl _
 
 @[simp] theorem toConj_symm : (toConj : V ≃ Conjugate V).symm = ofConj := rfl
@@ -101,7 +113,7 @@ variable [AddCommGroup V]
 @[simp] theorem toConj_sub (v w : V) : toConj (v - w) = toConj v - toConj w := rfl
 @[simp] theorem ofConj_sub (v w : Conjugate V) : ofConj (v - w) = ofConj v - ofConj w := rfl
 
-/-- The real structure of the conjugate is that of `V`. -/
+/-- The real structure of the conjugate is that of {lean}`V`. -/
 instance instModuleReal [Module ℝ V] : Module ℝ (Conjugate V) := ‹Module ℝ V›
 
 /-- Complex scalars act on the conjugate through complex conjugation. -/
@@ -114,7 +126,7 @@ instance instModuleComplex [Module ℂ V] : Module ℂ (Conjugate V) :=
 @[simp] theorem ofConj_smul_real [Module ℝ V] (r : ℝ) (v : Conjugate V) :
     ofConj (r • v) = r • ofConj v := rfl
 
-/-- The identity map `V → Conjugate V` as a real-linear equivalence. -/
+/-- The identity map {lean}`V → Conjugate V` as a real-linear equivalence. -/
 def toConjₗ' [Module ℝ V] : V ≃ₗ[ℝ] Conjugate V where
   __ := toConj
   map_add' _ _ := rfl
@@ -141,7 +153,7 @@ instance instIsScalarTower [Module ℝ V] [IsScalarTower ℝ ℂ V] :
     congr 1
     simp [Complex.real_smul]
 
-/-- The identity map `V → Conjugate V` as a conjugate-linear equivalence. -/
+/-- The identity map {lean}`V → Conjugate V` as a conjugate-linear equivalence. -/
 def toConjₗ : V ≃ₗ⋆[ℂ] Conjugate V where
   __ := toConj
   map_add' _ _ := rfl
@@ -162,7 +174,7 @@ instance instFiniteComplex [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V]
   .of_surjective toConjₗ.toLinearMap toConjₗ.surjective
 
 /-- The conjugate of a real vector space has the same real rank: its real structure is that of
-`V`. -/
+{lean}`V`. -/
 @[simp] theorem rank_real [AddCommGroup V] [Module ℝ V] :
     Module.rank ℝ (Conjugate V) = Module.rank ℝ V :=
   (rfl)
@@ -195,7 +207,7 @@ namespace LinearMap
 
 variable {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
 
-/-- Conjugate-linear maps `V → W` are the complex-linear maps `V → Conjugate W`. -/
+/-- Conjugate-linear maps $`V \to W` are the complex-linear maps {lean}`V → Conjugate W`. -/
 def toConjugate : (V →ₗ⋆[ℂ] W) ≃ (V →ₗ[ℂ] Conjugate W) where
   toFun f :=
     { toFun v := toConj (f v)
@@ -223,7 +235,7 @@ namespace Submodule
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- A real subspace of `V`, read as a real subspace of `Conjugate V`. -/
+/-- A real subspace of {lean}`V`, read as a real subspace of {lean}`Conjugate V`. -/
 def conjugate (L : Submodule ℝ V) : Submodule ℝ (Conjugate V) :=
   L.map (toConjₗ' : V ≃ₗ[ℝ] Conjugate V).toLinearMap
 
@@ -235,7 +247,7 @@ theorem toConj_mem_conjugate {L : Submodule ℝ V} {v : V} : toConj v ∈ L.conj
   mem_conjugate
 
 /-- The conjugate of a real subspace is its image under the real-linear identity
-`V ≃ₗ[ℝ] Conjugate V`. -/
+{lean}`V ≃ₗ[ℝ] Conjugate V`. -/
 theorem map_toConjₗ' (L : Submodule ℝ V) :
     L.map (toConjₗ' : V ≃ₗ[ℝ] Conjugate V).toLinearMap = L.conjugate :=
   (rfl)

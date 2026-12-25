@@ -9,27 +9,29 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
 public import Mathlib.LinearAlgebra.Dual.Defs
 import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic
 
+set_option doc.verso true
+
 /-!
 # The reverse-dual Clifford action
 
-For an `R`-algebra `K`, a `K`-linear Clifford action `ρ` on `S` induces an action on
-its `K`-linear dual by
-`(a · φ)(s) = φ (ρ (CliffordAlgebra.reverse a) s)`. Reversal and transposition each reverse
-multiplication, so their composite is again an algebra action. In particular, a vector acts
+For an $`R`-algebra $`K`, a $`K`-linear Clifford action $`\rho` on $`S` induces an action on its
+$`K`-linear dual by $`(a \cdot \varphi)(s) = \varphi(\rho(\operatorname{reverse}(a))(s))`, where
+$`\operatorname{reverse}` is {name}`CliffordAlgebra.reverse`. Reversal and transposition each
+reverse multiplication, so their composite is again an algebra action. In particular, a vector acts
 by the transpose of its original action. This is an algebraic dual, linear over the coefficient
 ring; over the complex numbers it is distinct from conjugate-linear Hermitian adjunction.
 
 The construction needs neither finite dimension nor a nondegenerate quadratic form. It is
 contravariantly natural in intertwiners, and the canonical map to the double dual intertwines
 the original action with its double reverse dual. For reflexive modules this is an equivalence.
-On an orthogonal volume product of length `n`, the dual action is the transpose multiplied by
-`(-1) ^ n.choose 2`; this fixes the sign needed when comparing dual chiralities.
+On an orthogonal volume product of length $`n`, the dual action is the transpose multiplied by
+$`(-1)^{\binom{n}{2}}`; this fixes the sign needed when comparing dual chiralities.
 
-The construction uses Mathlib's `LinearMap.dualMap` and `CliffordAlgebra.reverse`.
+The construction uses Mathlib's {name}`LinearMap.dualMap` and {name}`CliffordAlgebra.reverse`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section

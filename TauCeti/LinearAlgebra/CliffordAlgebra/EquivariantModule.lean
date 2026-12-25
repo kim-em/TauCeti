@@ -8,35 +8,40 @@ module
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
 public import TauCeti.RepresentationTheory.LinHom.EndTensor
 import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant Clifford modules and invariant Clifford tensors
 
-Let `Q` be a quadratic form on a finitely generated projective `R`-module `V`, and let
-`π : CliffordAlgebra Q → End_A E` make a finitely generated projective `A`-module `E` a Clifford
-module, with Clifford multiplication `c(v) = π (ι Q v)`. Suppose a group `G` acts on `V` by
-isometries of `Q`, through `ρ`, and on `E` through `μ`. Each `ρ g` then induces an algebra
-automorphism `CliffordAlgebra.map (ρ g)` of the Clifford algebra.
+Let $`Q` be a quadratic form on a finitely generated projective $`R`-module $`V`, and let
+$`\pi : \operatorname{CliffordAlgebra}(Q) \to \operatorname{End}_A(E)` make a finitely generated
+projective $`A`-module $`E` a Clifford module, with Clifford multiplication
+$`c(v) = \pi(\iota(Q, v))`. Suppose a group $`G` acts on $`V` by isometries of $`Q`, through
+$`\rho`, and on $`E` through $`\mu`. Each $`\rho g` then induces an algebra automorphism
+$`\operatorname{map}(\rho(g))` of the Clifford algebra (see {name}`CliffordAlgebra.map`).
 
-By `TauCeti.endValuedTensorEquiv_mem_invariants_iff`, Clifford multiplication is a fixed tensor
-in `(A ⊗[R] V)* ⊗ (E* ⊗ E)` exactly when it satisfies the intertwining equation
-`c(ρ g v) = μ g ∘ c(v) ∘ μ g⁻¹`. Since the vectors generate the Clifford algebra, this equation on
-generators is equivalent to the same equation for the whole algebra action,
+By {name}`TauCeti.endValuedTensorEquiv_mem_invariants_iff`, Clifford multiplication is a fixed
+tensor in $`(A \otimes_{R} V)^* \otimes (E^* \otimes E)` exactly when it satisfies the intertwining
+equation $`c(\rho g v) = \mu g \circ c(v) \circ \mu g^{-1}`. Since the vectors generate the Clifford
+algebra, this equation on generators is equivalent to the same equation for the whole algebra
+action,
 
-  `π (map (ρ g) a) = μ g ∘ π a ∘ μ g⁻¹`,
+  $`\pi(\operatorname{map}(\rho(g))(a)) = \mu(g) \circ \pi(a) \circ \mu(g^{-1})`,
 
-which is what lets the algebra action of `Cl(V)` on `E` descend to the associated bundles
-`P ×_G Cl(V)` and `P ×_G E` of a principal `G`-bundle `P`.
+which is what lets the algebra action of $`\operatorname{Cl}(V)` on $`E` descend to the associated
+bundles $`P \times_G \operatorname{Cl}(V)` and $`P \times_G E` of a principal $`G`-bundle $`P`.
 
 ## Main results
 
-* `CliffordAlgebra.endValuedTensorEquiv_ι_mem_invariants_iff`: the tensor of Clifford
+* {forward}`CliffordAlgebra.endValuedTensorEquiv_ι_mem_invariants_iff`: the tensor of Clifford
   multiplication is invariant if and only if the Clifford algebra action intertwines the induced
-  automorphisms `map (ρ g)` with conjugation by `μ g`.
+  automorphisms $`\operatorname{map}(\rho(g))` with conjugation by $`\mu g`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter II §3.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter II §3.
 -/
 
 public section
@@ -52,11 +57,13 @@ variable {R A V E G : Type*} [CommRing R] [CommRing A] [Algebra R A]
   {Q : QuadraticForm R V} (ρ : Representation R G V) (hρ : ∀ g v, Q (ρ g v) = Q v)
   (μ : Representation A G E) (π : CliffordAlgebra Q →ₐ[R] Module.End A E)
 
-/-- **Clifford multiplication is an invariant tensor exactly when the Clifford action is
-equivariant.** For a group acting on `V` by isometries `ρ g` of `Q` and on a Clifford module `E`
-by `μ`, the tensor of Clifford multiplication `v ↦ π (ι Q v)` is fixed by the tensor product
-representation `(ρ_A)* ⊗ (μ* ⊗ μ)` if and only if `π (map (ρ g) a) = μ g ∘ π a ∘ μ g⁻¹` for every
-group element `g` and every Clifford element `a`. -/
+/-- *Clifford multiplication is an invariant tensor exactly when the Clifford action is
+equivariant.* For a group acting on {lean}`V` by isometries $`\rho g` of {lean}`Q` and on a Clifford
+module {lean}`E` by {lean}`μ`, the tensor of Clifford multiplication {lean}`fun v => π (ι Q v)` is
+fixed by the tensor product representation $`(\rho_A)^* \otimes (\mu^* \otimes \mu)` if and only if
+$`\pi(\operatorname{map}(\rho(g))(a)) = \mu(g) \circ \pi(a) \circ \mu(g^{-1})` for every group
+element $`g` and every Clifford element $`a`.
+-/
 theorem endValuedTensorEquiv_ι_mem_invariants_iff :
     endValuedTensorEquiv R A V E (π.toLinearMap ∘ₗ ι Q) ∈
         ((ρ.baseChange A).dual.tprod (μ.dual.tprod μ)).invariants ↔

@@ -8,36 +8,50 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
 public import TauCeti.LinearAlgebra.QuadraticForm.Prod
 public import TauCeti.LinearAlgebra.TensorProduct.Graded.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the orthogonal-sum decomposition of Clifford algebras
 
-Mathlib's `CliffordAlgebra.prodEquiv` identifies the Clifford algebra of an orthogonal sum
-`Q₁.prod Q₂` with the graded tensor product `evenOdd Q₁ ᵍ⊗[R] evenOdd Q₂`. This file proves that
-the identification is natural in the two quadratic spaces. Quadratic isometries `f₁ : Q₁ →qᵢ P₁`
-and `f₂ : Q₂ →qᵢ P₂` induce the isometry `f₁.prodMap f₂` of orthogonal sums, hence an algebra map
-`CliffordAlgebra.map (f₁.prodMap f₂)`, and they induce homomorphisms `CliffordAlgebra.mapEvenOdd fᵢ`
-of `ℤ/2`-graded algebras, hence an algebra map of graded tensor products through
-`GradedTensorProduct.map`. These two maps correspond under `prodEquiv`, and under its inverse
-`toProd`. On generators this says that `ι (m₁, m₂) ↦ ι m₁ ᵍ⊗ₜ 1 + 1 ᵍ⊗ₜ ι m₂` is carried to
-`ι (f₁ m₁, f₂ m₂) ↦ ι (f₁ m₁) ᵍ⊗ₜ 1 + 1 ᵍ⊗ₜ ι (f₂ m₂)`.
+Mathlib's {name}`CliffordAlgebra.prodEquiv` identifies the Clifford algebra of an orthogonal sum
+$`Q_1 \times Q_2` (see {name}`QuadraticMap.prod`) with the graded tensor product
+$`\operatorname{evenOdd}(Q_1) \mathbin{\hat\otimes}_R \operatorname{evenOdd}(Q_2)` (see
+{name}`CliffordAlgebra.evenOdd`). This file proves that the identification is natural in the two
+quadratic spaces. Quadratic isometries $`f_1 : Q_1 \to q_i P_1` and $`f_2 : Q_2 \to q_i P_2` induce
+the isometry $`\operatorname{prodMap}(f_1, f_2)` ({name}`QuadraticMap.Isometry.prodMap`) of
+orthogonal sums, hence an algebra map $`\operatorname{map}(\operatorname{prodMap}(f_1, f_2))` (via
+{name}`CliffordAlgebra.map`), and they induce homomorphisms $`\operatorname{mapEvenOdd}(f_i)` (via
+{name}`CliffordAlgebra.mapEvenOdd`) of $`\mathbb{Z}/2`-graded algebras, hence an algebra map of
+graded tensor products through {name}`GradedTensorProduct.map`. These two maps correspond under
+{name (full := CliffordAlgebra.prodEquiv)}`prodEquiv`, and under its inverse
+{name (full := CliffordAlgebra.toProd)}`toProd`. On generators this says that
+$`\iota(m_1, m_2) \mapsto \iota(m_1) \mathbin{\hat\otimes} 1 + 1 \mathbin{\hat\otimes} \iota(m_2)`
+is carried to
+$`\iota(f_1(m_1), f_2(m_2)) \mapsto \iota(f_1(m_1)) \mathbin{\hat\otimes} 1 + 1 \mathbin{\hat\otimes} \iota(f_2(m_2))`.
 
-No hypothesis on the base ring is needed: in particular `2` need not be invertible, and the forms
+No hypothesis on the base ring is needed: in particular $`2` need not be invertible, and the forms
 may be degenerate.
 
 ## Main results
 
-* `CliffordAlgebra.ofProd_map_prodMap`: the forward map `ofProd` of `prodEquiv` (to which `simp`
-  rewrites `prodEquiv`) intertwines `map (f₁.prodMap f₂)` with
-  `GradedTensorProduct.map (mapEvenOdd f₁) (mapEvenOdd f₂)`.
-* `CliffordAlgebra.map_prodMap_toProd`: the same naturality for the inverse map `toProd`.
-* `AlgHom.cliffordProdTensor_comp_prodMap`: naturality of the graded tensor product of Clifford
-  modules under pulling back both actions along quadratic isometries.
+* {forward}`CliffordAlgebra.ofProd_map_prodMap`: the forward map
+  {name (full := CliffordAlgebra.ofProd)}`ofProd` of
+  {name (full := CliffordAlgebra.prodEquiv)}`prodEquiv` (to which {tactic}`simp` rewrites
+  {name (full := CliffordAlgebra.prodEquiv)}`prodEquiv`) intertwines
+  $`\operatorname{map}(\operatorname{prodMap}(f_1, f_2))` (via {name}`CliffordAlgebra.map`) with
+  $`\operatorname{map}(\operatorname{mapEvenOdd}(f_1), \operatorname{mapEvenOdd}(f_2))` (via
+  {name}`GradedTensorProduct.map`).
+* {forward}`CliffordAlgebra.map_prodMap_toProd`: the same naturality for the inverse map
+  {name (full := CliffordAlgebra.toProd)}`toProd`.
+* {forward}`AlgHom.cliffordProdTensor_comp_prodMap`: naturality of the graded tensor product of
+  Clifford modules under pulling back both actions along quadratic isometries.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §1.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §1.
 -/
 
 public section
@@ -53,30 +67,30 @@ variable {R M₁ M₂ N₁ N₂ : Type*} [CommRing R]
   {Q₁ : QuadraticForm R M₁} {Q₂ : QuadraticForm R M₂}
   {P₁ : QuadraticForm R N₁} {P₂ : QuadraticForm R N₂}
 
-/-- The forward map `ofProd` of `CliffordAlgebra.prodEquiv` is natural: the algebra map induced by
-the orthogonal sum `f₁.prodMap f₂` of two isometries corresponds to the graded tensor product of
-the graded algebra maps induced by `f₁` and `f₂`. -/
+/-- The forward map {name}`ofProd` of {name}`CliffordAlgebra.prodEquiv` is natural: the algebra map
+induced by the orthogonal sum {lean}`f₁.prodMap f₂` of two isometries corresponds to the graded
+tensor product of the graded algebra maps induced by {lean}`f₁` and {lean}`f₂`. -/
 theorem ofProd_comp_map_prodMap (f₁ : Q₁ →qᵢ P₁) (f₂ : Q₂ →qᵢ P₂) :
     (ofProd P₁ P₂).comp (map (f₁.prodMap f₂)) =
       (GradedTensorProduct.map (mapEvenOdd f₁) (mapEvenOdd f₂)).comp (ofProd Q₁ Q₂) := by
   ext m <;> simp
 
-/-- Pointwise form of `CliffordAlgebra.ofProd_comp_map_prodMap`. -/
+/-- Pointwise form of {name}`CliffordAlgebra.ofProd_comp_map_prodMap`. -/
 @[simp]
 theorem ofProd_map_prodMap (f₁ : Q₁ →qᵢ P₁) (f₂ : Q₂ →qᵢ P₂) (x : CliffordAlgebra (Q₁.prod Q₂)) :
     ofProd P₁ P₂ (map (f₁.prodMap f₂) x) =
       GradedTensorProduct.map (mapEvenOdd f₁) (mapEvenOdd f₂) (ofProd Q₁ Q₂ x) :=
   DFunLike.congr_fun (ofProd_comp_map_prodMap f₁ f₂) x
 
-/-- The inverse map `toProd` of `CliffordAlgebra.prodEquiv` is natural: it intertwines the graded
-tensor product of the graded algebra maps induced by `f₁` and `f₂` with the algebra map induced by
-their orthogonal sum. -/
+/-- The inverse map {name}`toProd` of {name}`CliffordAlgebra.prodEquiv` is natural: it intertwines
+the graded tensor product of the graded algebra maps induced by {lean}`f₁` and {lean}`f₂` with the
+algebra map induced by their orthogonal sum. -/
 theorem map_prodMap_comp_toProd (f₁ : Q₁ →qᵢ P₁) (f₂ : Q₂ →qᵢ P₂) :
     (map (f₁.prodMap f₂)).comp (toProd Q₁ Q₂) =
       (toProd P₁ P₂).comp (GradedTensorProduct.map (mapEvenOdd f₁) (mapEvenOdd f₂)) := by
   ext <;> simp
 
-/-- Pointwise form of `CliffordAlgebra.map_prodMap_comp_toProd`. -/
+/-- Pointwise form of {name}`CliffordAlgebra.map_prodMap_comp_toProd`. -/
 @[simp]
 theorem map_prodMap_toProd (f₁ : Q₁ →qᵢ P₁) (f₂ : Q₂ →qᵢ P₂)
     (x : evenOdd Q₁ ᵍ⊗[R] evenOdd Q₂) :
@@ -90,10 +104,10 @@ namespace AlgHom
 
 open CliffordAlgebra
 
-/-- **Naturality of `AlgHom.cliffordProdTensor` under pullback of both actions.** Composing
-`cliffordProdTensor ρ₁ γ hγ hγρ ρ₂` with `CliffordAlgebra.map (f₁.prodMap f₂)` gives the graded
-tensor product of the pulled-back actions `ρ₁.comp (map f₁)` and `ρ₂.comp (map f₂)` with the same
-grading operator `γ`. -/
+/-- *Naturality of {name}`AlgHom.cliffordProdTensor` under pullback of both actions.* Composing
+{lean}`cliffordProdTensor ρ₁ γ hγ hγρ ρ₂` with {lean}`CliffordAlgebra.map (f₁.prodMap f₂)` gives the
+graded tensor product of the pulled-back actions {lean}`ρ₁.comp (map f₁)` and
+{lean}`ρ₂.comp (map f₂)` with the same grading operator {lean}`γ`. -/
 theorem cliffordProdTensor_comp_prodMap {R M₁ M₂ M₁' M₂' E F : Type*} [CommRing R]
     [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂]
     [AddCommGroup M₁'] [Module R M₁'] [AddCommGroup M₂'] [Module R M₂']

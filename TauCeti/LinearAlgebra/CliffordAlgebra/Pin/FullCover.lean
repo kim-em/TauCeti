@@ -7,42 +7,48 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.FullCover.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Pin.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pin group in the normalized full Clifford cover
 
-The normalized full Clifford cover `CliffordAlgebra.cliffordFullCover Q` consists of the Lipschitz
-elements whose reverse norm `reverse x * x` is `1` or `-1`; it is also the set where the `star`
-norm `star x * x` is `±1` (`CliffordAlgebra.mem_cliffordFullCover_iff_lipschitzNorm`). Mathlib's
-Pin group consists of the Lipschitz elements whose `star` norm is `1`, so it is the subgroup of the
-full cover where the `star` norm is `1`. In the same way the Spin group is the subgroup of even
-elements of reverse norm `1`, inside the even part of the full cover.
+The normalized full Clifford cover {name}`CliffordAlgebra.cliffordFullCover` of $`Q` consists of the
+Lipschitz elements whose reverse norm $`\operatorname{reverse}(x) \cdot x` is $`1` or $`-1`; it is
+also the set where the {name}`star` norm $`\operatorname{star}(x) \cdot x` is $`\pm1`
+({name}`CliffordAlgebra.mem_cliffordFullCover_iff_lipschitzNorm`). Mathlib's Pin group consists of
+the Lipschitz elements whose {name}`star` norm is $`1`, so it is the subgroup of the full cover
+where the {name}`star` norm is $`1`. In the same way the Spin group is the subgroup of even elements
+of reverse norm $`1`, inside the even part of the full cover.
 
-Over a field in which `-1` is not a square, the kernel of the full-cover action on a nondegenerate
-quadratic space is `{±1}` in positive dimension and trivial in dimension zero; in either case it
-lies in the Spin group. Hence the Pin and Spin groups are the inverse images in the full cover of
+Over a field in which $`-1` is not a square, the kernel of the full-cover action on a nondegenerate
+quadratic space is $`\{\pm 1\}` in positive dimension and trivial in dimension zero; in either case
+it lies in the Spin group. Hence the Pin and Spin groups are the inverse images in the full cover of
 their images in the orthogonal group.
 
 ## Main definitions
 
-* `CliffordAlgebra.pinToCliffordFullCover`: the inclusion of the Pin group in the full cover.
+* {forward}`CliffordAlgebra.pinToCliffordFullCover`: the inclusion of the Pin group in the full
+  cover.
 
 ## Main results
 
-* `CliffordAlgebra.mem_range_pinToCliffordFullCover_iff`: the Pin group is the part of the full
-  cover of `star` norm `1`.
-* `CliffordAlgebra.comap_range_pinToOrthogonal`: when `-1` is not a square, the Pin group of a
-  nondegenerate space is the inverse image of its image in `O(Q)`.
+* {forward}`CliffordAlgebra.mem_range_pinToCliffordFullCover_iff`: the Pin group is the part of the
+  full cover of {name}`star` norm $`1`.
+* {forward}`CliffordAlgebra.comap_range_pinToOrthogonal`: when $`-1` is not a square, the Pin group
+  of a nondegenerate space is the inverse image of its image in $`O(Q)`.
 
-The corresponding Spin results, `CliffordAlgebra.mem_range_spinToCliffordFullCover_iff` and
-`CliffordAlgebra.comap_range_spinToOrthogonal`, are in `Lipschitz.FullCover.Basic`.
+The corresponding Spin results, {name}`CliffordAlgebra.mem_range_spinToCliffordFullCover_iff` and
+{name}`CliffordAlgebra.comap_range_spinToOrthogonal`, are in
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.FullCover.Basic`.
 
 ## References
 
-* J. Gallier, *Clifford algebras, Clifford groups, and a generalization of the quaternions*,
-  arXiv:0805.0311v3, Definition 1.6 and Proposition 1.21, where `Pin(p, q)` is the norm `±1`
-  cover.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* J. Gallier, _Clifford algebras, Clifford groups, and a generalization of the quaternions_,
+  arXiv:0805.0311v3, Definition 1.6 and Proposition 1.21, where $`\operatorname{Pin}(p, q)` is the
+  norm $`\pm1` cover.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -107,7 +113,7 @@ theorem pinToCliffordFullCover_comp_spinToPin :
     (pinToCliffordFullCover Q).comp (spinToPin Q) = spinToCliffordFullCover Q :=
   MonoidHom.ext (pinToCliffordFullCover_spinToPin Q)
 
-/-- **The Pin group inside the full cover** is the subgroup of elements of `star` norm `1`. -/
+/-- *The Pin group inside the full cover* is the subgroup of elements of {name}`star` norm $`1`. -/
 theorem mem_range_pinToCliffordFullCover_iff (x : cliffordFullCover Q) :
     x ∈ (pinToCliffordFullCover Q).range ↔ lipschitzNorm Q x = 1 := by
   constructor
@@ -126,9 +132,9 @@ section Field
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [Invertible (2 : K)] {Q : QuadraticForm K V}
 
-/-- **The Pin group is the inverse image of its image.** When `-1` is not a square, an element of
-the full cover of a nondegenerate quadratic space acts like a Pin element exactly when it is one:
-the kernel of the full-cover action, `{±1}` in positive dimension and trivial in dimension zero,
+/-- *The Pin group is the inverse image of its image.* When $`-1` is not a square, an element of the
+full cover of a nondegenerate quadratic space acts like a Pin element exactly when it is one: the
+kernel of the full-cover action, $`\{\pm 1\}` in positive dimension and trivial in dimension zero,
 lies in the Pin group. -/
 theorem comap_range_pinToOrthogonal (hQ : Q.Nondegenerate) (h : ¬IsSquare (-1 : K)) :
     (pinToOrthogonal Q).range.comap (cliffordFullCoverToOrthogonal Q) =

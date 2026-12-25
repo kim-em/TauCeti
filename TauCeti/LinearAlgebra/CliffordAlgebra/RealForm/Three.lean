@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Basic
 public import TauCeti.Algebra.Quaternion.NormForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact three-dimensional even Clifford algebra
@@ -18,25 +21,29 @@ the reverse norm is the quaternion norm-square. The underlying quadratic space i
 the pure Hamilton quaternions using coordinates oriented compatibly with this even-algebra model.
 
 The construction follows the standard reductions
-`Cl⁺(3,0) ≃ Cl⁺(0,3) ≃ Cl(0,2) ≃ ℍ`: first negate the form, then split off one negative line,
-apply the even-algebra dimension reduction, and finally use the explicit `(0,2)` quaternion
-model.
+$`\operatorname{Cl}^+(3,0) \simeq \operatorname{Cl}^+(0,3) \simeq \operatorname{Cl}(0,2) \simeq \mathbb{H}`:
+first negate the form, then split off one negative line, apply the even-algebra dimension reduction,
+and finally use the explicit $`(0,2)` quaternion model.
 
 ## Main definitions and results
 
-* `TauCeti.realCliffordThreeZeroEvenEquivQuaternion` identifies `Cl⁺(3,0)` with `ℍ[ℝ]`.
-* `TauCeti.realCliffordThreeZeroEvenEquivQuaternion_reverseEven` identifies reversal with
+* {forward}`TauCeti.realCliffordThreeZeroEvenEquivQuaternion` identifies $`\operatorname{Cl}^+(3,0)`
+  with $`\mathbb{H}[\mathbb{R}]`.
+* {forward}`TauCeti.realCliffordThreeZeroEvenEquivQuaternion_reverseEven` identifies reversal with
   quaternion conjugation.
-* The three `..._ι_single_*` theorems identify the coordinate products with the imaginary
-  quaternion basis.
-* `TauCeti.realCliffordThreeZeroEvenEquivQuaternion_map_reverseEven_mul_self_eq_normSq`
+* The three theorems
+  {forward}`TauCeti.realCliffordThreeZeroEvenEquivQuaternion_ι_single_zero_one`,
+  {forward}`TauCeti.realCliffordThreeZeroEvenEquivQuaternion_ι_single_one_two` and
+  {forward}`TauCeti.realCliffordThreeZeroEvenEquivQuaternion_ι_single_two_zero` identify the
+  coordinate products with the imaginary quaternion basis.
+* {forward}`TauCeti.realCliffordThreeZeroEvenEquivQuaternion_map_reverseEven_mul_self_eq_normSq`
   identifies the reverse norm with the quaternion norm-square.
-* `TauCeti.realCliffordThreeZeroPureQuaternionEquiv` identifies the underlying quadratic space
-  with the pure Hamilton quaternions.
+* {forward}`TauCeti.realCliffordThreeZeroPureQuaternionEquiv` identifies the underlying quadratic
+  space with the pure Hamilton quaternions.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §1 and §4; see in particular
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §1 and §4; see in particular
   the reversal convention and the low-dimensional real Clifford-algebra table.
 -/
 
@@ -110,7 +117,7 @@ theorem realCliffordThreeZeroEvenEquivQuaternion_ι (m n : Fin 3 → ℝ) :
     realCliffordZeroThreeAugmentedIsometry_apply]
   ext <;> simp [realCliffordZeroTwoEquivQuaternion_ι] <;> ring
 
-/-- The coordinate product `e₀e₁` maps to `-k`. -/
+/-- The coordinate product $`e_0e_1` maps to $`-k`. -/
 @[simp]
 theorem realCliffordThreeZeroEvenEquivQuaternion_ι_single_zero_one :
     realCliffordThreeZeroEvenEquivQuaternion
@@ -119,7 +126,7 @@ theorem realCliffordThreeZeroEvenEquivQuaternion_ι_single_zero_one :
   classical
   simpa using realCliffordThreeZeroEvenEquivQuaternion_ι (Pi.single 0 1) (Pi.single 1 1)
 
-/-- The coordinate product `e₁e₂` maps to `j`. -/
+/-- The coordinate product $`e_1e_2` maps to $`j`. -/
 @[simp]
 theorem realCliffordThreeZeroEvenEquivQuaternion_ι_single_one_two :
     realCliffordThreeZeroEvenEquivQuaternion
@@ -128,7 +135,7 @@ theorem realCliffordThreeZeroEvenEquivQuaternion_ι_single_one_two :
   classical
   simpa using realCliffordThreeZeroEvenEquivQuaternion_ι (Pi.single 1 1) (Pi.single 2 1)
 
-/-- The coordinate product `e₂e₀` maps to `-i`. -/
+/-- The coordinate product $`e_2e_0` maps to $`-i`. -/
 @[simp]
 theorem realCliffordThreeZeroEvenEquivQuaternion_ι_single_two_zero :
     realCliffordThreeZeroEvenEquivQuaternion
@@ -162,8 +169,9 @@ theorem realCliffordThreeZeroEvenEquivQuaternion_map_reverseEven_mul_self_eq_nor
   rw [map_mul, realCliffordThreeZeroEvenEquivQuaternion_reverseEven,
     Quaternion.star_mul_self]
 
-/-- The oriented pure-quaternion model of the vector space underlying `Cl(3,0)`. The signs are
-fixed by the ordered volume element `e₀e₁e₂` under the chosen even-algebra equivalence. -/
+/-- The oriented pure-quaternion model of the vector space underlying $`\operatorname{Cl}(3,0)`. The
+signs are fixed by the ordered volume element $`e_0e_1e_2` under the chosen even-algebra
+equivalence. -/
 noncomputable def realCliffordThreeZeroPureQuaternionEquiv :
     (realCliffordForm 3 0).IsometryEquiv
       (QuaternionAlgebra.pureNormForm (-1 : ℝ) (-1 : ℝ)) where

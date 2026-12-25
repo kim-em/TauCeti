@@ -8,44 +8,48 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.MatrixProd
 public import TauCeti.RepresentationTheory.Spin.Polarization.Split.Even
 public import TauCeti.RepresentationTheory.Spin.Structure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Spin group of a four-dimensional hyperbolic space
 
-Let `K` be a field of characteristic different from two. The standard hyperbolic quadratic space
-of dimension four is the dual product on `M* × M`, for `M = Fin 2 → K`. Its canonical
-polarization gives a product-of-matrix-algebras model
+Let $`K` be a field of characteristic different from two. The standard hyperbolic quadratic space of
+dimension four is the dual product on $`M^* \times M`, for {forward_lean}`M = Fin 2 → K`. Its
+canonical polarization gives a product-of-matrix-algebras model
 
-```text
+```
   Cl⁺(M* × M) ≃ M₂(K) × M₂(K).
 ```
 
 The general rank-four comparison between Spin and the reverse-unitary carrier then identifies its
-Spin group with `SL₂(K) × SL₂(K)`. In particular this supplies the split rational model after
-specializing `K` to `ℚ`.
+Spin group with $`\operatorname{SL}_2(K) \times \operatorname{SL}_2(K)`. In particular this supplies
+the split rational model after specializing $`K` to $`\mathbb{Q}`.
 
 The centre of the even Clifford algebra, the discriminant quadratic algebra of the space, is the
-split algebra `K × K`, over every commutative ring and in every positive even rank
-(`TauCeti.splitEvenProdEquivCenterEven`). Here the two factors cut out by the split centre are
-matrix algebras. A split centre alone does not force this: the even Clifford
-algebra of the sum of four squares over `ℝ` also has split centre, but its factors are
-quaternion division algebras (`TauCeti.isEmpty_realCliffordFourZeroEven_algEquiv_matrix_prod`).
+split algebra $`K \times K`, over every commutative ring and in every positive even rank
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Even.Split.Center")}`TauCeti.splitEvenProdEquivCenterEven`).
+Here the two factors cut out by the split centre are matrix algebras. A split centre alone does not
+force this: the even Clifford algebra of the sum of four squares over $`\mathbb{R}` also has split
+centre, but its factors are quaternion division algebras
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Four")}`TauCeti.isEmpty_realCliffordFourZeroEven_algEquiv_matrix_prod`).
 
 ## Main definitions and results
 
-* `TauCeti.hyperbolicFourEvenEquivMatrixProd` identifies the even Clifford algebra with two
+* {forward}`TauCeti.hyperbolicFourEvenEquivMatrixProd` identifies the even Clifford algebra with two
   two-by-two matrix algebras.
-* `TauCeti.hyperbolicFourEvenEquivMatrixProd_apply` relates it to the canonical half-spin
+* {forward}`TauCeti.hyperbolicFourEvenEquivMatrixProd_apply` relates it to the canonical half-spin
   matrix-product model.
-* `TauCeti.hyperbolicFourSpinEquivSpecialLinearProd` identifies the Spin group with
-  `SL₂(K) × SL₂(K)`.
+* {forward}`TauCeti.hyperbolicFourSpinEquivSpecialLinearProd` identifies the Spin group with
+  $`\operatorname{SL}_2(K) \times \operatorname{SL}_2(K)`.
 * The accompanying coercion theorems expose the forward and inverse maps through the chosen even
   Clifford algebra model.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §4.
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §4.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §15.
 -/
 
 public section

@@ -9,63 +9,71 @@ public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.RootSystem.OfBilinear
 public import TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup
 import TauCeti.LinearAlgebra.BilinearForm.HodgeIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction to the nef chamber by reflections
 
-Let `B` be a symmetric bilinear form on a module `M` over a linearly ordered commutative ring, and
-let `h` be a vector of positive square such that `B` is negative semidefinite on
-`h^⊥ = {d | B d h = 0}`. This is the shape of the intersection form on the Picard group of a
-surface with an ample class `h`, by the Hodge index theorem. Let `Φ` be a set of reflective vectors
-`r` (Mathlib's `LinearMap.IsReflective`: `B r r` divides `2 * B r y` for every `y`) of negative
-square with `B r h > 0`, such as the classes of the smooth rational curves of square `-2` on a
-surface, which are effective and so meet the ample class positively. The reflection
+Let $`B` be a symmetric bilinear form on a module $`M` over a linearly ordered commutative ring, and
+let $`h` be a vector of positive square such that $`B` is negative semidefinite on
+$`h^{\perp} = \{d \mid B(d, h) = 0\}`. This is the shape of the intersection form on the Picard
+group of a surface with an ample class $`h`, by the Hodge index theorem. Let $`\Phi` be a set of
+reflective vectors $`r` (Mathlib's {name}`LinearMap.IsReflective`: $`B(r, r)` divides
+$`2 \cdot B(r, y)` for every $`y`) of negative square with $`B(r, h) > 0`, such as the classes of
+the smooth rational curves of square $`-2` on a surface, which are effective and so meet the ample
+class positively. The reflection
 
-`s_r(y) = y - (2 B r y / B r r) • r`
+$`s_r(y) = y - (2 B r y / B r r) \cdot r`
 
-in `r` (Mathlib's `Module.reflection` along the coroot `LinearMap.IsReflective.coroot`) is an
-isometry of `B`. The group they generate is `LinearMap.BilinForm.reflectionSubgroup B Φ`.
+in $`r` (Mathlib's {name}`Module.reflection` along the coroot {name}`LinearMap.IsReflective.coroot`)
+is an isometry of $`B`. The group they generate is
+{forward_lean}`LinearMap.BilinForm.reflectionSubgroup B Φ`.
 
-Call `B y h` the height of `y`. A reflection `s_r` lowers the height of every `y` with
-`B y r < 0` (`LinearMap.BilinForm.apply_reflection_lt`), and it keeps a vector of nonnegative
-square and positive height at positive height
-(`LinearMap.BilinForm.apply_reflection_pos`): the two vectors `y` and `-s_r(y)` cannot both lie in
-the closed positive cone, on which `B` pairs nonnegatively
-(`LinearMap.BilinForm.apply_nonneg_of_apply_self_nonneg`), because `B y (s_r y) > B y y ≥ 0`.
+Call $`B(y, h)` the height of $`y`. A reflection $`s_r` lowers the height of every $`y` with
+$`B(y, r) < 0` ({forward}`LinearMap.BilinForm.apply_reflection_lt`), and it keeps a vector of
+nonnegative square and positive height at positive height
+({forward}`LinearMap.BilinForm.apply_reflection_pos`): the two vectors $`y` and $`-s_r(y)` cannot
+both lie in the closed positive cone, on which $`B` pairs nonnegatively
+({name}`LinearMap.BilinForm.apply_nonneg_of_apply_self_nonneg`), because
+$`B(y, s_r(y)) > B(y, y) \ge 0`.
 
-Over `ℤ` the heights are integers, so reflecting in a vector of `Φ` that `y` meets negatively
-terminates. Hence every vector `x` of nonnegative square and positive height is moved by an element
-`w` of the reflection group to a vector that meets every vector of `Φ` nonnegatively and still has
-positive height (`LinearMap.BilinForm.exists_mem_reflectionSubgroup_forall_apply_nonneg`). Since
-`w` is an isometry, `w x` has the same square as `x`, so it also pairs nonnegatively with every
-vector of nonnegative square and nonnegative height.
+Over $`\mathbb{Z}` the heights are integers, so reflecting in a vector of $`\Phi` that $`y` meets
+negatively terminates. Hence every vector $`x` of nonnegative square and positive height is moved by
+an element $`w` of the reflection group to a vector that meets every vector of $`\Phi` nonnegatively
+and still has positive height
+({forward}`LinearMap.BilinForm.exists_mem_reflectionSubgroup_forall_apply_nonneg`). Since $`w` is an
+isometry, $`w(x)` has the same square as $`x`, so it also pairs nonnegatively with every vector of
+nonnegative square and nonnegative height.
 
-On a surface, take for `B` the intersection form, for `h` an ample class, and for `Φ` a set of
+On a surface, take for $`B` the intersection form, for $`h` an ample class, and for $`\Phi` a set of
 reflective classes of curves containing every curve of negative square. By adjunction, on a
 surface with numerically trivial canonical class over an algebraically closed field the curves of
-negative square are the curves of square `-2`, whose classes are reflective. A class meeting every
-curve nonnegatively is nef, so the reduction moves `x` to a nef class of the same square. The
-hypothesis that `B` is negative semidefinite on `h^⊥` is the Hodge index theorem.
+negative square are the curves of square $`-2`, whose classes are reflective. A class meeting every
+curve nonnegatively is nef, so the reduction moves $`x` to a nef class of the same square. The
+hypothesis that $`B` is negative semidefinite on $`h^{\perp}` is the Hodge index theorem.
 
 ## Main declarations
 
-* `LinearMap.BilinForm.reflectionSubgroup`: the group generated by the reflections in a set of
-  reflective vectors, a subgroup of the isometry group for a symmetric form
-  (`LinearMap.BilinForm.reflectionSubgroup_le_isometryGroup`).
-* `LinearMap.BilinForm.apply_reflection_lt`: a reflection in a root meeting `y` negatively lowers
-  the height of `y`.
-* `LinearMap.BilinForm.apply_reflection_pos`: it keeps the closed positive cone at positive height.
-* `LinearMap.BilinForm.exists_mem_reflectionSubgroup_forall_apply_nonneg`: the reduction.
+* {forward}`LinearMap.BilinForm.reflectionSubgroup`: the group generated by the reflections in a set
+  of reflective vectors, a subgroup of the isometry group for a symmetric form
+  ({forward}`LinearMap.BilinForm.reflectionSubgroup_le_isometryGroup`).
+* {forward}`LinearMap.BilinForm.apply_reflection_lt`: a reflection in a root meeting $`y` negatively
+  lowers the height of $`y`.
+* {forward}`LinearMap.BilinForm.apply_reflection_pos`: it keeps the closed positive cone at positive
+  height.
+* {forward}`LinearMap.BilinForm.exists_mem_reflectionSubgroup_forall_apply_nonneg`: the reduction.
 
 ## References
 
-* I. Dolgachev, *A brief introduction to Enriques surfaces*, in *Development of Moduli Theory —
+* I. Dolgachev, _A brief introduction to Enriques surfaces_, in *Development of Moduli Theory —
   Kyoto 2013*, Adv. Stud. Pure Math. 69 (2016), §4.
-* F. Cossec, I. Dolgachev, *Enriques Surfaces I*, Progress in Mathematics 76, Birkhäuser (1989),
+* F. Cossec, I. Dolgachev, _Enriques Surfaces I_, Progress in Mathematics 76, Birkhäuser (1989),
   Chapter 3, §2.
 * The positivity of the height after a reflection uses the nonnegative pairing on the closed
   positive cone, adapted from QPainleve (Apache-2.0); see
-  `LinearMap.BilinForm.apply_nonneg_of_apply_self_nonneg`.
+  {name}`LinearMap.BilinForm.apply_nonneg_of_apply_self_nonneg`.
 -/
 
 public section
@@ -78,30 +86,31 @@ section CommRing
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- The group generated by the reflections `Module.reflection` in the reflective vectors of a set
-`Φ` (`LinearMap.IsReflective`). For the intersection form of a surface and `Φ` the classes of its
-smooth rational curves of square `-2`, this is the Weyl group generated by the reflections in the
-nodal curves. -/
+/-- The group generated by the reflections {name}`Module.reflection` in the reflective vectors of a
+set {lean}`Φ` ({name}`LinearMap.IsReflective`). For the intersection form of a surface and {lean}`Φ`
+the classes of its smooth rational curves of square $`-2`, this is the Weyl group generated by the
+reflections in the nodal curves. -/
 def reflectionSubgroup (B : LinearMap.BilinForm R M) (Φ : Set M) : Subgroup (M ≃ₗ[R] M) :=
   Subgroup.closure
     {e | ∃ r ∈ Φ, ∃ hr : IsReflective B r, e = reflection (IsReflective.coroot_apply_self B hr)}
 
 variable {B : LinearMap.BilinForm R M} {Φ : Set M}
 
-/-- The reflection group of `Φ` is generated by the reflections in the reflective vectors of `Φ`.
+/-- The reflection group of {lean}`Φ` is generated by the reflections in the reflective vectors of
+{lean}`Φ`.
 -/
 theorem reflectionSubgroup_def :
     B.reflectionSubgroup Φ = Subgroup.closure {e | ∃ r ∈ Φ, ∃ hr : IsReflective B r,
       e = reflection (IsReflective.coroot_apply_self B hr)} :=
   (rfl)
 
-/-- The reflection in a reflective vector of `Φ` lies in the reflection group of `Φ`. -/
+/-- The reflection in a reflective vector of {lean}`Φ` lies in the reflection group of {lean}`Φ`. -/
 theorem reflection_mem_reflectionSubgroup {r : M} (hrΦ : r ∈ Φ) (hr : IsReflective B r) :
     reflection (IsReflective.coroot_apply_self B hr) ∈ B.reflectionSubgroup Φ :=
   Subgroup.subset_closure ⟨r, hrΦ, hr, rfl⟩
 
-/-- The reflection group of `Φ` is contained in a subgroup exactly when the subgroup contains the
-reflection in every reflective vector of `Φ`. -/
+/-- The reflection group of {lean}`Φ` is contained in a subgroup exactly when the subgroup contains
+the reflection in every reflective vector of {lean}`Φ`. -/
 theorem reflectionSubgroup_le_iff {G : Subgroup (M ≃ₗ[R] M)} :
     B.reflectionSubgroup Φ ≤ G ↔
       ∀ r ∈ Φ, ∀ hr : IsReflective B r, reflection (IsReflective.coroot_apply_self B hr) ∈ G := by
@@ -129,7 +138,8 @@ section Ordered
 variable {R M : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M]
   [Module R M] {B : LinearMap.BilinForm R M}
 
-/-- The coroot of a reflective vector `r` of negative square is positive at `y` if `B r y < 0`.
+/-- The coroot of a reflective vector {lean}`r` of negative square is positive at {lean}`y` if
+{lean}`B r y < 0`.
 -/
 theorem _root_.LinearMap.IsReflective.coroot_pos {r : M} (hr : IsReflective B r)
     (hrr : B r r < 0) {y : M} (hry : B r y < 0) : 0 < IsReflective.coroot B hr y := by
@@ -138,9 +148,9 @@ theorem _root_.LinearMap.IsReflective.coroot_pos {r : M} (hr : IsReflective B r)
     exact mul_neg_of_pos_of_neg zero_lt_two hry
   exact pos_of_mul_neg_right hmul hrr.le
 
-/-- **Reflections lower the height.** Let `r` be a reflective vector of negative square with
-`B r h > 0`. If `B y r < 0`, the reflection in `r` lowers the height of `y`:
-`B (s_r y) h < B y h`. -/
+/-- *Reflections lower the height.* Let {lean}`r` be a reflective vector of negative square with
+{lean}`B r h > 0`. If {lean}`B y r < 0`, the reflection in {lean}`r` lowers the height of {lean}`y`:
+$`B(s_r(y), h) < B(y, h)`. -/
 theorem apply_reflection_lt (hB : B.IsSymm) {h r : M} (hr : IsReflective B r) (hrr : B r r < 0)
     (hrh : 0 < B r h) {y : M} (hyr : B y r < 0) :
     B (reflection (IsReflective.coroot_apply_self B hr) y) h < B y h := by
@@ -149,10 +159,10 @@ theorem apply_reflection_lt (hB : B.IsSymm) {h r : M} (hr : IsReflective B r) (h
     smul_eq_mul]
   nlinarith
 
-/-- **Reflections preserve the positive half of the cone.** Let `B` be symmetric and negative
-semidefinite on `h^⊥`, where `B h h > 0`, and let `r` be a reflective vector of negative square. If
-`y` has nonnegative square, positive height `B y h > 0` and `B y r < 0`, then the reflection of `y`
-in `r` still has positive height. -/
+/-- *Reflections preserve the positive half of the cone.* Let {lean}`B` be symmetric and negative
+semidefinite on $`h^{\perp}`, where {lean}`B h h > 0`, and let {lean}`r` be a reflective vector of
+negative square. If {lean}`y` has nonnegative square, positive height {lean}`B y h > 0` and
+{lean}`B y r < 0`, then the reflection of {lean}`y` in {lean}`r` still has positive height. -/
 theorem apply_reflection_pos (hB : B.IsSymm) {h r : M} (hh : 0 < B h h)
     (hneg : ∀ d, B d h = 0 → B d d ≤ 0) (hr : IsReflective B r) (hrr : B r r < 0) {y : M}
     (hy : 0 ≤ B y y) (hyh : 0 < B y h) (hyr : B y r < 0) :
@@ -177,13 +187,13 @@ section Int
 
 variable {M : Type*} [AddCommGroup M] {B : LinearMap.BilinForm ℤ M} {Φ : Set M}
 
-/-- **Reduction to the nef chamber.** Let `B` be a symmetric integral form, negative semidefinite
-on `h^⊥` where `B h h > 0`, and let `Φ` consist of reflective vectors `r` of negative square with
-`B r h > 0`. Every `x` with `B x x ≥ 0` and `B x h > 0` is moved by an element `w` of the group
-generated by the reflections in `Φ` to a vector that meets every vector of `Φ` nonnegatively, and
-still has positive height. The element `w` is an isometry
-(`LinearMap.BilinForm.reflectionSubgroup_le_isometryGroup`), so `w x` has the same square as
-`x`. -/
+/-- *Reduction to the nef chamber.* Let {lean}`B` be a symmetric integral form, negative
+semidefinite on $`h^{\perp}` where {lean}`B h h > 0`, and let {lean}`Φ` consist of reflective
+vectors $`r` of negative square with $`B(r, h) > 0`. Every {lean}`x` with {lean}`B x x ≥ 0` and
+{lean}`B x h > 0` is moved by an element $`w` of the group generated by the reflections in {lean}`Φ`
+to a vector that meets every vector of {lean}`Φ` nonnegatively, and still has positive height. The
+element $`w` is an isometry ({name}`LinearMap.BilinForm.reflectionSubgroup_le_isometryGroup`), so
+$`w(x)` has the same square as {lean}`x`. -/
 theorem exists_mem_reflectionSubgroup_forall_apply_nonneg (hB : B.IsSymm) {h : M}
     (hh : 0 < B h h) (hneg : ∀ d, B d h = 0 → B d d ≤ 0)
     (hΦ : ∀ r ∈ Φ, IsReflective B r ∧ B r r < 0 ∧ 0 < B r h) {x : M} (hx : 0 ≤ B x x)

@@ -11,61 +11,69 @@ import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalBasis
 import TauCeti.Algebra.Field.Conic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Spin group is strictly smaller than the even unitary group in dimension six
 
 For a nondegenerate quadratic form in dimensions one to five, the Spin group is the whole even
-unitary group `U(C₀, σ)` of the Clifford algebra: every even Clifford unit `x` with
-`reverse x * x = 1` lies in the Lipschitz group. The sibling files prove this in dimensions one
-and two. This file shows that the equality stops in dimension six, where `U(C₀, σ)` is a unitary
-group of degree four and the Spin group is only its reduced-norm-one subgroup, and that, for
-nondegenerate forms over fields with more than five elements in which `2 ≠ 0`, it fails in every
-dimension from six on.
+unitary group $`U(C_0, \sigma)` of the Clifford algebra: every even Clifford unit $`x` with
+$`\operatorname{reverse}(x) \cdot x = 1` lies in the Lipschitz group. The sibling files prove this
+in dimensions one and two. This file shows that the equality stops in dimension six, where
+$`U(C_0, \sigma)` is a unitary group of degree four and the Spin group is only its reduced-norm-one
+subgroup, and that, for nondegenerate forms over fields with more than five elements in which
+$`2 \ne 0`, it fails in every dimension from six on.
 
-The witness is explicit. Let `v₁, …, vₙ` be pairwise orthogonal anisotropic vectors, where `n`
-is even and `n.choose 2` is odd (that is, `n ≡ 2 (mod 4)`), and let `ω = ι v₁ ⋯ ι vₙ` be their
-volume element. It is even, it anticommutes with each of the `ι vᵢ`, its reverse is `-ω`, and its
-square is the scalar `-(Q v₁ ⋯ Q vₙ)`. Hence `x = a + b • ω` is an even unit with
-`reverse x * x = a² + b² ∏ Q vᵢ`, so `x ∈ U(C₀, σ)` as soon as `a² + b² ∏ Q vᵢ = 1`. Twisted
-conjugation by `x` sends each of the listed vectors `v` to `(a² - b² ∏ Q vᵢ) • v + 2ab • ω v`, and
-once `n ≥ 3` the element `ω v` is not a vector: any anisotropic `u ⟂ v` among the list would commute
-with it, forcing it to be proportional to `u`, and two orthogonal choices of `u` leave only `0`.
-Since the Lipschitz group preserves the vectors under twisted conjugation, `x` is not in it
-whenever `a b ≠ 0`. Over a field with more than five elements in which `2 ≠ 0` the conic
-`a² + δ b² = 1` always has such a point. The smallest admissible length is `n = 6`, which is the
-dimension-six application.
+The witness is explicit. Let $`v_1, \ldots, v_n` be pairwise orthogonal anisotropic vectors, where
+$`n` is even and $`\binom{n}{2}` is odd (that is, $`n \equiv 2 (\operatorname{mod}(4))`), and let
+$`\omega = \iota v_1 \cdots \iota v_n` be their volume element. It is even, it anticommutes with
+each of the $`\iota v_i`, its reverse is $`-\omega`, and its square is the scalar
+$`-(Q v_1 \cdots Q v_n)`. Hence $`x = a + b \cdot \omega` is an even unit with
+$`\operatorname{reverse}(x) \cdot x = a^2 + b^2 \prod Q(v_i)`, so $`x \in U(C_0, \sigma)` as soon as
+$`a^2 + b^2 \prod Q(v_i) = 1`. Twisted conjugation by $`x` sends each of the listed vectors $`v` to
+$`(a^2 - b^2 \prod Q(v_i)) \cdot v + 2ab \cdot \omega v`, and once $`n \ge 3` the element
+$`\omega v` is not a vector: any anisotropic $`u \perp v` among the list would commute with it,
+forcing it to be proportional to $`u`, and two orthogonal choices of $`u` leave only $`0`. Since the
+Lipschitz group preserves the vectors under twisted conjugation, $`x` is not in it whenever
+$`a b \ne 0`. Over a field with more than five elements in which $`2 \ne 0` the conic
+$`a^2 + \delta b^2 = 1` always has such a point. The smallest admissible length is $`n = 6`, which
+is the dimension-six application.
 
 The witness only uses the listed orthogonal anisotropic vectors, not a basis, so it lives in the
 Clifford algebra of every nondegenerate form of dimension at least six, and the theorems about it
-carry no hypothesis on the ambient dimension. (In a larger space `ω` commutes with a further
+carry no hypothesis on the ambient dimension. (In a larger space $`\omega` commutes with a further
 orthogonal vector rather than anticommuting with it; only the listed vectors are used.) The same
-computation is why dimension two is different: `n = 2` also has `n ≡ 2 (mod 4)`, but there `ω v` is
-a multiple of the other basis vector, and indeed the Spin group fills the even unitary group in
-dimension two.
+computation is why dimension two is different: $`n = 2` also has
+$`n \equiv 2 (\operatorname{mod}(4))`, but there $`\omega v` is a multiple of the other basis
+vector, and indeed the Spin group fills the even unitary group in dimension two.
 
-The dimension-six identification `Spin(Q) ≅ SU(C₀, σ)` and the strictness `SU ≠ U` are classical;
-see M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15, and
-H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+The dimension-six identification $`\operatorname{Spin}(Q) \cong \operatorname{SU}(C_0, \sigma)` and
+the strictness $`\operatorname{SU} \ne U` are classical; see M.-A. Knus, A. Merkurjev, M. Rost and
+J.-P. Tignol, _The Book of Involutions_ (1998), §15, and H. B. Lawson and M.-L. Michelsohn, _Spin
+Geometry_ (1989), Chapter I, §2.
 
 ## Main results
 
-* `CliffordAlgebra.exists_mem_evenUnitaryGroup_coe_eq_algebraMap_add_smul_prod_map_ι`: for `ω`
-  the volume element of an orthogonal list of even length with odd `n.choose 2`, in any quadratic
-  module over a commutative ring containing it, `a + b • ω` is an even unitary unit when
-  `a² + b² ∏ Q vᵢ = 1`.
-* `CliffordAlgebra.notMem_lipschitzGroup_of_mem_evenUnitaryGroup_of_coe_eq`: such a unit with
-  `a b ≠ 0` is not in the Lipschitz group once the list is anisotropic of length at least three.
-* `CliffordAlgebra.range_spinGroup_toUnits_ne_evenUnitaryGroup_of_six_le_finrank`: over a field
-  with more than five elements in which `2 ≠ 0`, the Spin group of a nondegenerate form of
+* {forward}`CliffordAlgebra.exists_mem_evenUnitaryGroup_coe_eq_algebraMap_add_smul_prod_map_ι`: for
+  $`\omega` the volume element of an orthogonal list of even length with odd $`\binom{n}{2}`, in any
+  quadratic module over a commutative ring containing it, $`a + b \cdot \omega` is an even unitary
+  unit when $`a^2 + b^2 \prod Q(v_i) = 1`.
+* {forward}`CliffordAlgebra.notMem_lipschitzGroup_of_mem_evenUnitaryGroup_of_coe_eq`: such a unit
+  with $`a b \ne 0` is not in the Lipschitz group once the list is anisotropic of length at least
+  three.
+* {forward}`CliffordAlgebra.range_spinGroup_toUnits_ne_evenUnitaryGroup_of_six_le_finrank`: over a
+  field with more than five elements in which $`2 \ne 0`, the Spin group of a nondegenerate form of
   dimension at least six is a proper subgroup of the even unitary group.
-* `CliffordAlgebra.exists_spinGroup_ne_evenUnitaryGroup_finrank_six`: the split rational witness,
-  a nondegenerate form on `Fin 6 → ℚ` whose Spin group is a proper subgroup of its even unitary
-  group.
+* {forward}`CliffordAlgebra.exists_spinGroup_ne_evenUnitaryGroup_finrank_six`: the split rational
+  witness, a nondegenerate form on {lean}`Fin 6 → ℚ` whose Spin group is a proper subgroup of its
+  even unitary group.
 
-The conic point is `TauCeti.exists_sq_add_sq_mul_eq_one` (`TauCeti/Algebra/Field/Conic.lean`),
-and the fact that `ω v` is not a vector is `CliffordAlgebra.prod_map_ι_mul_ι_notMem_range_ι`
-(`TauCeti/LinearAlgebra/CliffordAlgebra/VolumeElement/Basic.lean`).
+The conic point is {name}`TauCeti.exists_sq_add_sq_mul_eq_one`
+({module}`TauCeti.Algebra.Field.Conic`), and the fact that $`\omega v` is not a vector is
+{name}`CliffordAlgebra.prod_map_ι_mul_ι_notMem_range_ι`
+({module}`TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic`).
 -/
 
 public section
@@ -83,13 +91,15 @@ variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 
 variable {l : List M}
 
-/-! ### The witness `a + b • ω` built from an orthogonal list of length `≡ 2 (mod 4)` -/
+/-! ### The witness $`a + b \cdot \omega` built from an orthogonal list of length
+$`\equiv 2 (\operatorname{mod}(4))` -/
 
-/-- **The even unitary units `a + b • ω` built from an orthogonal list of even length with odd
-`n.choose 2`.** For `ω` the volume element of such a list (its length is `≡ 2 (mod 4)`), in any
-quadratic module over a commutative ring containing the list, `a + b • ω` is an even unitary unit as
-soon as `a² + b² ∏ Q vᵢ = 1`. Neither anisotropy nor a field is needed at this stage; both enter
-only when the unit is shown to lie outside the Lipschitz group. -/
+/-- *The even unitary units $`a + b \cdot \omega` built from an orthogonal list of even length with
+odd $`\binom{n}{2}`.* For $`\omega` the volume element of such a list (its length is
+$`\equiv 2 (\operatorname{mod}(4))`), in any quadratic module over a commutative ring containing the
+list, $`a + b \cdot \omega` is an even unitary unit as soon as $`a^2 + b^2 \prod Q(v_i) = 1`.
+Neither anisotropy nor a field is needed at this stage; both enter only when the unit is shown to
+lie outside the Lipschitz group. -/
 theorem exists_mem_evenUnitaryGroup_coe_eq_algebraMap_add_smul_prod_map_ι
     (hl : l.Pairwise Q.IsOrtho) (heven : Even l.length) (hodd : Odd (l.length.choose 2)) {a b : R}
     (hab : a ^ 2 + b ^ 2 * (l.map Q).prod = 1) :
@@ -126,11 +136,11 @@ variable [Invertible (2 : K)]
 
 /-! ### The witness is not in the Lipschitz group -/
 
-/-- **An even unitary unit `a + b • ω` with `a b ≠ 0` is not in the Lipschitz group**, for `ω` the
-volume element of an orthogonal anisotropic list of even length at least three with odd
-`n.choose 2`. Length two is genuinely excluded: there `ω` sends each member of the list to a
-multiple of the other. The list need not span: the witness lives in the Clifford algebra of any
-quadratic space containing it. -/
+/-- *An even unitary unit $`a + b \cdot \omega` with $`a b \ne 0` is not in the Lipschitz group*,
+for $`\omega` the volume element of an orthogonal anisotropic list of even length at least three
+with odd $`\binom{n}{2}`. Length two is genuinely excluded: there $`\omega` sends each member of the
+list to a multiple of the other. The list need not span: the witness lives in the Clifford algebra
+of any quadratic space containing it. -/
 theorem notMem_lipschitzGroup_of_mem_evenUnitaryGroup_of_coe_eq (hl : l.Pairwise Q.IsOrtho)
     (heven : Even l.length) (hodd : Odd (l.length.choose 2)) (h3 : 3 ≤ l.length)
     (haniso : ∀ v ∈ l, Q v ≠ 0) {x : (CliffordAlgebra Q)ˣ}
@@ -166,9 +176,10 @@ theorem notMem_lipschitzGroup_of_mem_evenUnitaryGroup_of_coe_eq (hl : l.Pairwise
     ((Submodule.smul_mem_iff _ (mul_ne_zero (mul_ne_zero (Invertible.ne_zero (2 : K)) ha) hb)).mp
       hsub)
 
-/-- **Given an orthogonal anisotropic list of even length at least three with odd `n.choose 2`, the
-even unitary group is not contained in the Lipschitz group** as soon as `a² + b² ∏ Q vᵢ = 1` has a
-solution with `a b ≠ 0`, the witness being `a + b • ω` for `ω` the volume element of the list. -/
+/-- *Given an orthogonal anisotropic list of even length at least three with odd $`\binom{n}{2}`,
+the even unitary group is not contained in the Lipschitz group* as soon as
+$`a^2 + b^2 \prod Q(v_i) = 1` has a solution with $`a b \ne 0`, the witness being
+$`a + b \cdot \omega` for $`\omega` the volume element of the list. -/
 theorem not_evenUnitaryGroup_le_lipschitzGroup_of_sq_add_sq_mul_eq_one (hl : l.Pairwise Q.IsOrtho)
     (heven : Even l.length) (hodd : Odd (l.length.choose 2)) (h3 : 3 ≤ l.length)
     (haniso : ∀ v ∈ l, Q v ≠ 0) {a b : K} (ha : a ≠ 0) (hb : b ≠ 0)
@@ -189,10 +200,10 @@ open Cardinal
 
 variable [NeZero (2 : K)] (Q : QuadraticForm K V)
 
-/-- **Over a field with more than five elements in which `2 ≠ 0`, the even unitary group of a
-nondegenerate quadratic form of dimension at least six is not contained in the Lipschitz group.**
-The witness is `a + b • ω` for `ω` the volume element of six members of an orthogonal basis, six
-being the smallest length `≡ 2 (mod 4)` that is at least three. -/
+/-- *Over a field with more than five elements in which $`2 \ne 0`, the even unitary group of a
+nondegenerate quadratic form of dimension at least six is not contained in the Lipschitz group.* The
+witness is $`a + b \cdot \omega` for $`\omega` the volume element of six members of an orthogonal
+basis, six being the smallest length $`\equiv 2 (\operatorname{mod}(4))` that is at least three. -/
 theorem not_evenUnitaryGroup_le_lipschitzGroup_of_six_le_finrank (hK : 5 < #K)
     (hQ : Q.Nondegenerate) (hV : 6 ≤ finrank K V) : ¬ evenUnitaryGroup Q ≤ lipschitzGroup Q := by
   -- Six members of an orthogonal anisotropic basis have `∏ Q vᵢ = δ`, and the conic
@@ -207,9 +218,9 @@ theorem not_evenUnitaryGroup_le_lipschitzGroup_of_six_le_finrank (hK : 5 < #K)
     (by rw [hlen']; decide) (by rw [hlen']; decide) (by omega)
     (fun v hv => haniso v (List.mem_of_mem_take hv)) ha hb hab
 
-/-- **Over a field with more than five elements in which `2 ≠ 0`, the Spin group of a
+/-- *Over a field with more than five elements in which $`2 \ne 0`, the Spin group of a
 nondegenerate quadratic form of dimension at least six is a proper subgroup of the even unitary
-group inside Clifford units.**
+group inside Clifford units.*
 This is where the low-rank identification of Spin with the even unitary group stops. -/
 theorem range_spinGroup_toUnits_ne_evenUnitaryGroup_of_six_le_finrank (hK : 5 < #K)
     (hQ : Q.Nondegenerate) (hV : 6 ≤ finrank K V) :
@@ -223,10 +234,11 @@ end LargeField
 
 /-! ### The split rational witness -/
 
-/-- **A split rational witness: the diagonal form `⟨1, -1, 1, -1, 1, -1⟩` on `Fin 6 → ℚ`**, the
-diagonalisation of the split form `H ⟂ H ⟂ H`, is a nondegenerate form of dimension six whose Spin
-group is a proper subgroup of its even unitary group. This is the classical example where
-`U(C₀, σ) ≅ GL₄(ℚ)` and `Spin(Q) ≅ SL₄(ℚ)`. -/
+/-- *A split rational witness: the diagonal form $`\langle1, -1, 1, -1, 1, -1\rangle` on
+{lean}`Fin 6 → ℚ`*, the diagonalisation of the split form $`H \perp H \perp H`, is a nondegenerate
+form of dimension six whose Spin group is a proper subgroup of its even unitary group. This is the
+classical example where $`U(C_0, \sigma) \cong \operatorname{GL}_4(\mathbb{Q})` and
+$`\operatorname{Spin}(Q) \cong \operatorname{SL}_4(\mathbb{Q})`. -/
 theorem exists_spinGroup_ne_evenUnitaryGroup_finrank_six :
     ∃ Q : QuadraticForm ℚ (Fin 6 → ℚ), Q.Nondegenerate ∧
       (spinGroup.toUnits : spinGroup Q →* (CliffordAlgebra Q)ˣ).range ≠ evenUnitaryGroup Q := by

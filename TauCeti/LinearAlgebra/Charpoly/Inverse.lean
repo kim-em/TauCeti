@@ -15,44 +15,47 @@ import Mathlib.Tactic.ComputeDegree
 import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.LinearAlgebra.Charpoly.FinrankTwo
 import TauCeti.LinearAlgebra.Charpoly.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic polynomial of an inverse endomorphism
 
-Let `f` and `g` be endomorphisms of a finite free module `M` of rank `d` over a commutative ring
-with `g * f = 1`, so that `g` is the inverse of `f`. The characteristic polynomial of `g` is, up
-to the unit `(-1) ^ d * det g`, the reverse `det (1 - X f)` of that of `f`:
+Let $`f` and $`g` be endomorphisms of a finite free module $`M` of rank $`d` over a commutative ring
+with $`g \cdot f = 1`, so that $`g` is the inverse of $`f`. The characteristic polynomial of $`g`
+is, up to the unit $`(-1)^d \cdot \det g`, the reverse $`\det(1 - X(f))` of that of $`f`:
 
-  `det (X - g) = (-1) ^ d * det g * X ^ d * det (X⁻¹ - f)`.
+  $`\det (X - g) = (-1)^d \cdot \det g \cdot X^d \cdot \det (X^{-1} - f)`.
 
-This is the basis-free form of Mathlib's `Matrix.charpoly_inv`. Consequently, in any field `S`
-over the ring of coefficients, the characteristic roots of `g` are the inverses of those of `f`,
-counted with algebraic multiplicity; no splitting hypothesis is needed, and `0` is a root of
-neither polynomial because `f` and `g` are invertible. In rank two, the inverse of an
-endomorphism with characteristic polynomial `X ^ 2 - a X + q` has characteristic polynomial
-`X ^ 2 - (a / q) X + 1 / q`.
+This is the basis-free form of Mathlib's {name}`Matrix.charpoly_inv`. Consequently, in any field
+$`S` over the ring of coefficients, the characteristic roots of $`g` are the inverses of those of
+$`f`, counted with algebraic multiplicity; no splitting hypothesis is needed, and $`0` is a root of
+neither polynomial because $`f` and $`g` are invertible. In rank two, the inverse of an endomorphism
+with characteristic polynomial $`X^2 - a X + q` has characteristic polynomial
+$`X^2 - (a / q) X + 1 / q`.
 
 These are the statements relating an arithmetic Frobenius and its inverse, the geometric
 Frobenius: their eigenvalues are inverse to each other, with multiplicities.
 
 ## Main results
 
-* `LinearMap.charpoly_of_mul_eq_one`: if `g * f = 1`, then
-  `g.charpoly = (-1) ^ d * C (det g) * f.charpoly.reverse`.
-* `LinearMap.isUnit_coeff_zero_charpoly_iff`: the constant coefficient of the characteristic
-  polynomial is a unit if and only if the determinant is.
-* `LinearMap.isUnit_iff_coeff_zero_charpoly_ne_zero`: over a field, an endomorphism is invertible
-  if and only if the constant coefficient of its characteristic polynomial is nonzero.
-* `LinearMap.zero_notMem_aroots_charpoly`: the characteristic roots of an invertible endomorphism
-  are nonzero.
-* `LinearMap.aroots_charpoly_of_mul_eq_one`: if `g * f = 1`, then the characteristic roots of `g`
-  in a field `S` are the inverses of those of `f`.
-* `LinearMap.charpoly_of_mul_eq_one_of_finrank_eq_two`,
-  `LinearMap.charpoly_of_mul_eq_one_of_charpoly_eq`: the rank-two formula.
+* {forward}`LinearMap.charpoly_of_mul_eq_one`: if $`g \cdot f = 1`, then
+  {forward_lean (ns := LinearMap)}`∀ {K V : Type} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] (g f : V →ₗ[K] V) (d : ℕ), g.charpoly = (-1) ^ d * Polynomial.C (LinearMap.det g) * f.charpoly.reverse`.
+* {forward}`LinearMap.isUnit_coeff_zero_charpoly_iff`: the constant coefficient of the
+  characteristic polynomial is a unit if and only if the determinant is.
+* {forward}`LinearMap.isUnit_iff_coeff_zero_charpoly_ne_zero`: over a field, an endomorphism is
+  invertible if and only if the constant coefficient of its characteristic polynomial is nonzero.
+* {forward}`LinearMap.zero_notMem_aroots_charpoly`: the characteristic roots of an invertible
+  endomorphism are nonzero.
+* {forward}`LinearMap.aroots_charpoly_of_mul_eq_one`: if $`g \cdot f = 1`, then the characteristic
+  roots of $`g` in a field $`S` are the inverses of those of $`f`.
+* {forward}`LinearMap.charpoly_of_mul_eq_one_of_finrank_eq_two`,
+  {forward}`LinearMap.charpoly_of_mul_eq_one_of_charpoly_eq`: the rank-two formula.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. I*, Publ. Math. IHÉS 43 (1974), (1.5.1).
+* P. Deligne, _La conjecture de Weil. I_, Publ. Math. IHÉS 43 (1974), (1.5.1).
 -/
 
 public section
@@ -64,9 +67,9 @@ namespace LinearMap
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M]
   [Module.Finite R M] {f g : Module.End R M}
 
-/-- The characteristic polynomial of the inverse `g` of an endomorphism `f` of a finite free
-module of rank `d` is `(-1) ^ d * det g` times the reverse `det (1 - X f)` of the characteristic
-polynomial of `f`. -/
+/-- The characteristic polynomial of the inverse {lean}`g` of an endomorphism {lean}`f` of a finite
+free module of rank $`d` is $`(-1)^d \cdot \det g` times the reverse $`\det(1 - X(f))` of the
+characteristic polynomial of {lean}`f`. -/
 theorem charpoly_of_mul_eq_one (h : g * f = 1) :
     g.charpoly = (-1) ^ finrank R M * C (LinearMap.det g) * f.charpoly.reverse := by
   nontriviality R
@@ -80,7 +83,8 @@ theorem charpoly_of_mul_eq_one (h : g * f = 1) :
     finrank_eq_card_chooseBasisIndex]
 
 /-- The constant coefficient of the characteristic polynomial of an endomorphism of a finite free
-module is a unit exactly when its determinant is: they differ by the sign `(-1) ^ finrank`. -/
+module is a unit exactly when its determinant is: they differ by the sign
+{lean}`(-1 : R) ^ finrank R M`. -/
 theorem isUnit_coeff_zero_charpoly_iff :
     IsUnit (f.charpoly.coeff 0) ↔ IsUnit (LinearMap.det f) := by
   nontriviality R
@@ -100,9 +104,9 @@ theorem zero_notMem_aroots_charpoly (hf : IsUnit f) (S : Type*) [CommRing S] [Is
   rw [mem_aroots', aeval_def, eval₂_at_zero]
   exact fun h ↦ ((isUnit_coeff_zero_charpoly_iff.mpr (hf.map LinearMap.det)).map _).ne_zero h.2
 
-/-- **The characteristic roots of an inverse.** If `g * f = 1` for endomorphisms of a finite free
-module, then the characteristic roots of `g` in a field `S` are the inverses of those of `f`,
-counted with algebraic multiplicity. -/
+/-- *The characteristic roots of an inverse.* If $`g \cdot f = 1` for endomorphisms of a finite free
+module, then the characteristic roots of {lean}`g` in a field {lean}`S` are the inverses of those of
+{lean}`f`, counted with algebraic multiplicity. -/
 theorem aroots_charpoly_of_mul_eq_one {S : Type*} [Field S] [Algebra R S] (h : g * f = 1) :
     g.charpoly.aroots S = (f.charpoly.aroots S).map (·⁻¹) := by
   have hdet : LinearMap.det g * LinearMap.det f = 1 := by rw [← map_mul, h, map_one]
@@ -128,8 +132,9 @@ theorem aroots_charpoly_of_mul_eq_one {S : Type*} [Field S] [Algebra R S] (h : g
     exact ((isUnit_coeff_zero_charpoly_iff.2 (.of_mul_eq_one_right _ hdet)).map _).ne_zero
   · simpa using rootMultiplicity_map_reverse f.charpoly (algebraMap R S) (Units.mk0 a ha)
 
-/-- **The inverse in rank two.** If `g` is the inverse of an endomorphism `f` of a free module of
-rank two, then `g` has characteristic polynomial `X ^ 2 - tr(f) det(g) X + det(g)`. -/
+/-- *The inverse in rank two.* If {lean}`g` is the inverse of an endomorphism {lean}`f` of a free
+module of rank two, then {lean}`g` has characteristic polynomial $`X^2 - tr(f) \det(g) X + \det(g)`.
+-/
 theorem charpoly_of_mul_eq_one_of_finrank_eq_two (h2 : finrank R M = 2) (h : g * f = 1) :
     g.charpoly = X ^ 2 - C (trace R M f * LinearMap.det g) * X + C (LinearMap.det g) := by
   nontriviality R
@@ -152,9 +157,9 @@ theorem charpoly_of_mul_eq_one_of_finrank_eq_two (h2 : finrank R M = 2) (h : g *
     ring
   rw [charpoly_of_finrank_eq_two h2 g, htr]
 
-/-- **The inverse in rank two.** If an endomorphism `f` of a vector space has characteristic
-polynomial `X ^ 2 - a X + q`, then its inverse has characteristic polynomial
-`X ^ 2 - (a / q) X + 1 / q`. -/
+/-- *The inverse in rank two.* If an endomorphism {lean}`f` of a vector space has characteristic
+polynomial $`X^2 - a X + q`, then its inverse has characteristic polynomial
+$`X^2 - (a / q) X + 1 / q`. -/
 theorem charpoly_of_mul_eq_one_of_charpoly_eq {K V : Type*} [Field K] [AddCommGroup V]
     [Module K V] [FiniteDimensional K V] {f g : Module.End K V} {a q : K}
     (hf : f.charpoly = X ^ 2 - C a * X + C q) (h : g * f = 1) :

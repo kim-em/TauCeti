@@ -7,46 +7,57 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Dirac.ThreeOne
 public import TauCeti.LinearAlgebra.Matrix.Pauli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lorentz covariance of the Dirac matrices and changes of spinor frame
 
-This file continues the Weyl model of the Dirac representation of `Cl(3,1)` on
-`ℂ⁴ = ℂ² ⊕ ℂ²` from `TauCeti.LinearAlgebra.CliffordAlgebra.Dirac.ThreeOne`.
+This file continues the Weyl model of the Dirac representation of $`\operatorname{Cl}(3,1)` on
+$`\mathbb{C}^4 = \mathbb{C}^2 \oplus \mathbb{C}^2` from
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.Dirac.ThreeOne`.
 
-A Spin element `s ↦ A ∈ SL₂(ℂ)` acts on time-first physical coordinates by the Lorentz
-transformation `Λ = P⁻¹ ∘ (s • ·) ∘ P`, which preserves the Minkowski form `g`. Its inverse has
-matrix `η Λᵀ η` for `η = diag(1, -1, -1, -1)`. The dual-frame Dirac matrices are covariant:
+A Spin element $`s \mapsto A \in \operatorname{SL}_2(\mathbb{C})` acts on time-first physical
+coordinates by the Lorentz transformation $`\Lambda = P^{-1} \circ (s \cdot \cdot) \circ P`, which
+preserves the Minkowski form $`g`. Its inverse has matrix $`\eta \Lambda^T \eta` for
+$`\eta = \operatorname{diag}(1, -1, -1, -1)`. The dual-frame Dirac matrices are covariant:
 
-`∑_μ (Λ⁻¹)^ν_μ Γ^μ ρ_W(A) = ρ_W(A) Γ^ν`,
+$`\sum_{\mu} (\Lambda^{-1})^{\nu}_{\mu} \Gamma^{\mu} \rho_W(A) = \rho_W(A) \Gamma^{\nu}`,
 
-which is the identity making `ψ'(x) = ρ_W(A) ψ(Λ⁻¹ x)` a symmetry of the Dirac operator
-`i Γ^μ ∂_μ`.
+which is the identity making $`\psi'(x) = \rho_W(A) \psi(\Lambda^{-1} x)` a symmetry of the Dirac
+operator $`i \Gamma^\mu \partial_\mu`.
 
-The Weyl action `ρ_W(A) = diag(A, (Aᴴ)⁻¹)` is the conjugate Weyl action
-`ρ_conj(A) = diag(A, conj A)` written in the spinor frame `T = diag(1, ε)` with
-`ε = !![0, 1; -1, 0]`, because `ε (conj A) ε⁻¹ = (Aᴴ)⁻¹` on `SL₂(ℂ)`. In the original frame the
-invariant Hermitian pairing `H₀ = [[0, 1], [1, 0]]` becomes `Tᴴ H₀ T = [[0, ε], [-ε, 0]]`.
+The Weyl action $`\rho_W(A) = \operatorname{diag}(A, (A^{\mathsf{H}})^{-1})` is the conjugate Weyl
+action $`\rho_{\mathrm{conj}}(A) = \operatorname{diag}(A, \operatorname{conj}(A))` written in the
+spinor frame $`T = \operatorname{diag}(1, \varepsilon)` with {forward_lean}`ε = !![0, 1; -1, 0]`,
+because $`\varepsilon \operatorname{conj}(A) \varepsilon^{-1} = (A^{\mathsf{H}})^{-1}` on
+$`\operatorname{SL}_2(\mathbb{C})`. In the original frame the invariant Hermitian pairing
+$`H_0 = [[0, 1], [1, 0]]` becomes $`T^{\mathsf{H}} H_0 T = [[0, \varepsilon], [-\varepsilon, 0]]`.
 
-Exchanging the two Weyl summands by `U = H₀` and relabelling the spatial coordinates as
-`y = (x₂, x₃, x₁)` puts the Dirac matrices in the textbook form `γ⁰ = [[0, 1], [1, 0]]`,
-`γⁱ = [[0, σᵢ], [-σᵢ, 0]]` with the Pauli matrices in the order `(σ₁, σ₂, σ₃)`; under the same
-swap the chirality matrix becomes `diag(-1, 1)` and the Weyl action becomes `diag((Aᴴ)⁻¹, A)`.
+Exchanging the two Weyl summands by $`U = H_0` and relabelling the spatial coordinates as
+$`y = (x_2, x_3, x_1)` puts the Dirac matrices in the textbook form $`\gamma^0 = [[0, 1], [1, 0]]`,
+$`\gamma^i = [[0, \sigma_i], [-\sigma_i, 0]]` with the Pauli matrices in the order
+$`(\sigma_1, \sigma_2, \sigma_3)`; under the same swap the chirality matrix becomes
+$`\operatorname{diag}(-1, 1)` and the Weyl action becomes
+$`\operatorname{diag}((A^{\mathsf{H}})^{-1}, A)`.
 
 ## Main definitions and results
 
-* `TauCeti.diracLorentz`: the Lorentz transformation of time-first coordinates induced by Spin,
-  with `TauCeti.realCliffordForm_one_three_diracLorentz` and
-  `TauCeti.diracLorentz_symm_apply_single`.
-* `TauCeti.sum_smul_diracGamma_mul_diracWeyl`: Lorentz covariance of the Dirac matrices.
-* `TauCeti.diracConjWeyl`: the conjugate Weyl action, with
-  `TauCeti.diracEpsilon_mul_map_conj_mul_inv` and `TauCeti.diracWeyl_eq_mul_diracConjWeyl_mul`.
-* `TauCeti.conjTranspose_diracConjWeyl_mul_mul`: invariance of the pairing `[[0, ε], [-ε, 0]]`.
-* `TauCeti.fromBlocks_mul_diracGamma_mul`: the Dirac matrices after the Weyl swap.
+* {forward}`TauCeti.diracLorentz`: the Lorentz transformation of time-first coordinates induced by
+  Spin, with {forward}`TauCeti.realCliffordForm_one_three_diracLorentz` and
+  {forward}`TauCeti.diracLorentz_symm_apply_single`.
+* {forward}`TauCeti.sum_smul_diracGamma_mul_diracWeyl`: Lorentz covariance of the Dirac matrices.
+* {forward}`TauCeti.diracConjWeyl`: the conjugate Weyl action, with
+  {forward}`TauCeti.diracEpsilon_mul_map_conj_mul_inv` and
+  {forward}`TauCeti.diracWeyl_eq_mul_diracConjWeyl_mul`.
+* {forward}`TauCeti.conjTranspose_diracConjWeyl_mul_mul`: invariance of the pairing
+  $`[[0, \varepsilon], [-\varepsilon, 0]]`.
+* {forward}`TauCeti.fromBlocks_mul_diracGamma_mul`: the Dirac matrices after the Weyl swap.
 
 ## References
 
-* M. E. Peskin and D. V. Schroeder, *An Introduction to Quantum Field Theory* (1995), §§3.2–3.4,
+* M. E. Peskin and D. V. Schroeder, _An Introduction to Quantum Field Theory_ (1995), §§3.2–3.4,
   for the covariance law of the Dirac matrices and the Weyl representation.
 -/
 
@@ -59,8 +70,8 @@ namespace TauCeti
 
 /-! ## The Lorentz transformation of a Spin element -/
 
-/-- The Lorentz transformation `Λ = P⁻¹ ∘ (s • ·) ∘ P` of time-first physical coordinates induced
-by a Spin element `s`. -/
+/-- The Lorentz transformation $`\Lambda = P^{-1} \circ (s \cdot \cdot) \circ P` of time-first
+physical coordinates induced by a Spin element $`s`. -/
 noncomputable def diracLorentz :
     spinGroup (realCliffordForm 3 1) →* ((Fin 4 → ℝ) ≃ₗ[ℝ] (Fin 4 → ℝ)) where
   toFun s := timeFirstToNative ≪≫ₗ CliffordAlgebra.spinVectorAction _ s ≪≫ₗ
@@ -73,18 +84,18 @@ noncomputable def diracLorentz :
     simp only [LinearEquiv.trans_apply, CliffordAlgebra.spinVectorAction_mul, mul_apply_eq_comp,
       LinearEquiv.apply_symm_apply]
 
-/-- The defining formula `Λ x = P⁻¹ (s • P x)`. -/
+/-- The defining formula $`\Lambda(x) = P^{-1}(s \cdot P(x))`. -/
 theorem diracLorentz_apply (s : spinGroup (realCliffordForm 3 1)) (x : Fin 4 → ℝ) :
     diracLorentz s x = timeFirstToNative.symm (s • timeFirstToNative x) := by
   simp [diracLorentz]
 
 /-- The coordinate change intertwines the Lorentz transformation with the native Spin action:
-`P (Λ x) = s • P x`. -/
+$`P(\Lambda(x)) = s \cdot P(x)`. -/
 theorem timeFirstToNative_diracLorentz (s : spinGroup (realCliffordForm 3 1))
     (x : Fin 4 → ℝ) : timeFirstToNative (diracLorentz s x) = s • timeFirstToNative x := by
   rw [diracLorentz_apply, LinearEquiv.apply_symm_apply]
 
-/-- The Lorentz transformation of a Spin element preserves the Minkowski form `g`. -/
+/-- The Lorentz transformation of a Spin element preserves the Minkowski form $`g`. -/
 theorem realCliffordForm_one_three_diracLorentz (s : spinGroup (realCliffordForm 3 1))
     (x : Fin 4 → ℝ) : realCliffordForm 1 3 (diracLorentz s x) = realCliffordForm 1 3 x := by
   have h := realCliffordForm_three_one_timeFirstToNative (diracLorentz s x)
@@ -100,8 +111,8 @@ theorem polar_realCliffordForm_one_three_diracLorentz (s : spinGroup (realCliffo
       QuadraticMap.polar (realCliffordForm 1 3) x y := by
   simp only [QuadraticMap.polar, ← map_add, realCliffordForm_one_three_diracLorentz]
 
-/-- The inverse Lorentz transformation has matrix `η Λᵀ η`:
-`(Λ⁻¹)^ν_μ = η^{μμ} η^{νν} Λ^μ_ν`. -/
+/-- The inverse Lorentz transformation has matrix $`\eta \Lambda^T \eta`:
+$`(\Lambda^{-1})^\nu{}_\mu = \eta^{\mu\mu} \eta^{\nu\nu} \Lambda^\mu{}_\nu`. -/
 theorem diracLorentz_symm_apply_single (s : spinGroup (realCliffordForm 3 1)) (μ ν : Fin 4) :
     (diracLorentz s).symm (Pi.single μ 1) ν =
       realCliffordWeight 1 3 μ * realCliffordWeight 1 3 ν * diracLorentz s (Pi.single ν 1) μ := by
@@ -116,7 +127,7 @@ theorem diracLorentz_symm_apply_single (s : spinGroup (realCliffordForm 3 1)) (�
 /-! ## Covariance of the Dirac matrices -/
 
 /-- Expansion of the vector Clifford map in the dual-frame Dirac matrices:
-`C(P x) = ∑_μ η^{μμ} x_μ Γ^μ`. -/
+$`C(P(x)) = \sum_\mu \eta^{\mu\mu} x_\mu \Gamma^\mu`. -/
 theorem diracVector_timeFirstToNative_eq_sum (x : Fin 4 → ℝ) :
     diracVector (timeFirstToNative x) =
       ∑ μ, ((realCliffordWeight 1 3 μ * x μ : ℝ) : ℂ) • diracGamma μ := by
@@ -126,8 +137,9 @@ theorem diracVector_timeFirstToNative_eq_sum (x : Fin 4 → ℝ) :
   rw [mul_comm, ← mul_assoc, realCliffordWeight_mul_self, one_mul]
   simp [Pi.single_apply, eq_comm]
 
-/-- **Lorentz covariance of the Dirac matrices**:
-`∑_μ (Λ⁻¹)^ν_μ Γ^μ ρ_W(s) = ρ_W(s) Γ^ν`, for the Lorentz transformation `Λ` of `s`. -/
+/-- *Lorentz covariance of the Dirac matrices*:
+$`\sum_{\mu} (\Lambda^{-1})^{\nu}_{\mu} \Gamma^{\mu} \rho_W(s) = \rho_W(s) \Gamma^{\nu}`, for the
+Lorentz transformation $`\Lambda` of {lean}`s`. -/
 theorem sum_smul_diracGamma_mul_diracWeyl (s : spinGroup (realCliffordForm 3 1)) (ν : Fin 4) :
     ∑ μ, (((diracLorentz s).symm (Pi.single μ 1) ν : ℝ) : ℂ) • (diracGamma μ * diracWeyl s) =
       diracWeyl s * diracGamma ν := by
@@ -142,33 +154,35 @@ theorem sum_smul_diracGamma_mul_diracWeyl (s : spinGroup (realCliffordForm 3 1))
 
 /-! ## The conjugate Weyl carrier -/
 
-/-- The matrix `ε = !![0, 1; -1, 0]` of the standard symplectic form on a Weyl summand `ℂ²`. -/
+/-- The matrix {forward_lean}`ε = !![0, 1; -1, 0]` of the standard symplectic form on a Weyl summand
+$`\mathbb{C}^2`. -/
 def diracEpsilon : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; -1, 0]
 
-/-- The entries of `ε`. -/
+/-- The entries of $`\varepsilon`. -/
 theorem diracEpsilon_def : diracEpsilon = !![0, 1; -1, 0] := (rfl)
 
-/-- `ε² = -1`. -/
+/-- $`\varepsilon^2 = -1`. -/
 @[simp]
 theorem diracEpsilon_mul_self : diracEpsilon * diracEpsilon = -1 := by
   rw [diracEpsilon_def]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- `ε⁻¹ = -ε`. -/
+/-- $`\varepsilon^{-1} = -\varepsilon`. -/
 @[simp]
 theorem inv_diracEpsilon : diracEpsilon⁻¹ = -diracEpsilon :=
   inv_eq_left_inv (by rw [neg_mul, diracEpsilon_mul_self, neg_neg])
 
-/-- `εᴴ = -ε`. -/
+/-- $`\varepsilon^{\mathsf{H}} = -\varepsilon`. -/
 @[simp]
 theorem conjTranspose_diracEpsilon : diracEpsilonᴴ = -diracEpsilon := by
   rw [diracEpsilon_def]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- Conjugation by `ε` turns the complex conjugate of a two-by-two matrix into the conjugate
-transpose of its adjugate: `ε (conj A) ε⁻¹ = (adj A)ᴴ`. -/
+/-- Conjugation by $`\varepsilon` turns the complex conjugate of a two-by-two matrix into the
+conjugate transpose of its adjugate:
+$`\varepsilon \operatorname{conj}(A) \varepsilon^{-1} = (\operatorname{adj}(A))^{\mathsf{H}}`. -/
 theorem diracEpsilon_mul_map_conj_mul_inv (A : Matrix (Fin 2) (Fin 2) ℂ) :
     diracEpsilon * A.map conj * diracEpsilon⁻¹ = (adjugate A)ᴴ := by
   rw [inv_diracEpsilon, diracEpsilon_def, adjugate_fin_two]
@@ -176,8 +190,9 @@ theorem diracEpsilon_mul_map_conj_mul_inv (A : Matrix (Fin 2) (Fin 2) ℂ) :
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two]
 
-/-- On `SL₂(ℂ)`, conjugation by `ε` turns the complex conjugate into the inverse conjugate
-transpose: `ε (conj A) ε⁻¹ = (Aᴴ)⁻¹`. -/
+/-- On $`\operatorname{SL}_2(\mathbb{C})`, conjugation by $`\varepsilon` turns the complex conjugate
+into the inverse conjugate transpose:
+$`\varepsilon \operatorname{conj}(A) \varepsilon^{-1} = (A^{\mathsf{H}})^{-1}`. -/
 theorem diracEpsilon_mul_map_conj_mul_inv_eq_inv_conjTranspose
     (A : SpecialLinearGroup (Fin 2) ℂ) :
     diracEpsilon * (A : Matrix (Fin 2) (Fin 2) ℂ).map conj * diracEpsilon⁻¹ =
@@ -185,8 +200,10 @@ theorem diracEpsilon_mul_map_conj_mul_inv_eq_inv_conjTranspose
   rw [diracEpsilon_mul_map_conj_mul_inv, adjugate_conjTranspose, inv_def, det_conjTranspose,
     SpecialLinearGroup.det_coe, star_one, Ring.inverse_one, one_smul]
 
-/-- The conjugate Weyl action of `Spin(3,1)` on `ℂ⁴`: the element corresponding to
-`A ∈ SL₂(ℂ)` acts by `diag(A, conj A)`. -/
+/-- The conjugate Weyl action of $`\operatorname{Spin}(3,1)` on $`\mathbb{C}^4`: the element
+corresponding to $`A \in \operatorname{SL}_2(\mathbb{C})` acts by
+$`\operatorname{diag}(A, \operatorname{conj}(A))`.
+-/
 noncomputable def diracConjWeyl :
     spinGroup (realCliffordForm 3 1) →* Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ where
   toFun s := fromBlocks (realSpinThreeOneEquivSpecialLinear s : Matrix (Fin 2) (Fin 2) ℂ) 0 0
@@ -201,8 +218,8 @@ theorem diracConjWeyl_apply (s : spinGroup (realCliffordForm 3 1)) :
         ((realSpinThreeOneEquivSpecialLinear s : Matrix (Fin 2) (Fin 2) ℂ).map conj) :=
   (rfl)
 
-/-- The Weyl action is the conjugate Weyl action in the spinor frame `T = diag(1, ε)`:
-`ρ_W(s) = T ρ_conj(s) T⁻¹`. -/
+/-- The Weyl action is the conjugate Weyl action in the spinor frame
+$`T = \operatorname{diag}(1, \varepsilon)`: $`\rho_W(s) = T \rho_{\mathrm{conj}}(s) T^{-1}`. -/
 theorem diracWeyl_eq_mul_diracConjWeyl_mul (s : spinGroup (realCliffordForm 3 1)) :
     diracWeyl s =
       fromBlocks 1 0 0 diracEpsilon * diracConjWeyl s * fromBlocks 1 0 0 diracEpsilon⁻¹ := by
@@ -210,15 +227,15 @@ theorem diracWeyl_eq_mul_diracConjWeyl_mul (s : spinGroup (realCliffordForm 3 1)
   simp only [Matrix.one_mul, Matrix.zero_mul, Matrix.mul_zero, Matrix.mul_one, add_zero, zero_add,
     diracEpsilon_mul_map_conj_mul_inv]
 
-/-- In the original frame of the conjugate Weyl carrier, the Hermitian pairing `H₀` is
-`Tᴴ H₀ T = [[0, ε], [-ε, 0]]`. -/
+/-- In the original frame of the conjugate Weyl carrier, the Hermitian pairing $`H_0` is
+$`T^{\mathsf{H}} H_0 T = [[0, \varepsilon], [-\varepsilon, 0]]`. -/
 theorem conjTranspose_fromBlocks_diracEpsilon_mul_mul :
     (fromBlocks 1 0 0 diracEpsilon)ᴴ * fromBlocks 0 1 1 0 * fromBlocks 1 0 0 diracEpsilon =
       fromBlocks 0 diracEpsilon (-diracEpsilon) 0 := by
   rw [fromBlocks_conjTranspose, fromBlocks_multiply, fromBlocks_multiply]
   simp
 
-/-- The conjugate Weyl action preserves the pairing `[[0, ε], [-ε, 0]]`. -/
+/-- The conjugate Weyl action preserves the pairing $`[[0, \varepsilon], [-\varepsilon, 0]]`. -/
 theorem conjTranspose_diracConjWeyl_mul_mul (s : spinGroup (realCliffordForm 3 1)) :
     (diracConjWeyl s)ᴴ * fromBlocks 0 diracEpsilon (-diracEpsilon) 0 * diracConjWeyl s =
       fromBlocks 0 diracEpsilon (-diracEpsilon) 0 := by
@@ -239,8 +256,8 @@ theorem conjTranspose_diracConjWeyl_mul_mul (s : spinGroup (realCliffordForm 3 1
 
 /-! ## The Weyl swap and the textbook Dirac matrices -/
 
-/-- The native Hermitian matrix of `P x` is `x₀ + y · σ` for the spatial coordinates
-`y = (x₂, x₃, x₁)` in the Pauli order `(σ₁, σ₂, σ₃)`. -/
+/-- The native Hermitian matrix of $`P(x)` is $`x_0 + y \cdot \sigma` for the spatial coordinates
+$`y = (x_2, x_3, x_1)` in the Pauli order $`(\sigma_1, \sigma_2, \sigma_3)`. -/
 theorem realCliffordThreeOneVectorEquivHermitian_timeFirstToNative (x : Fin 4 → ℝ) :
     (realCliffordThreeOneVectorEquivHermitian (timeFirstToNative x) :
         Matrix (Fin 2) (Fin 2) ℂ) =
@@ -249,8 +266,9 @@ theorem realCliffordThreeOneVectorEquivHermitian_timeFirstToNative (x : Fin 4 �
   ext i j
   fin_cases i <;> fin_cases j <;> simp [sub_eq_add_neg]
 
-/-- After the Weyl swap `U = H₀`, the vector Clifford map is
-`U C(P x) U⁻¹ = [[0, x₀ - y · σ], [x₀ + y · σ, 0]]` for `y = (x₂, x₃, x₁)`. -/
+/-- After the Weyl swap $`U = H_0`, the vector Clifford map is
+$`U C(P x) U^{-1} = [[0, x_0 - y \cdot \sigma], [x_0 + y \cdot \sigma, 0]]` for
+$`y = (x_2, x_3, x_1)`. -/
 theorem fromBlocks_mul_diracVector_timeFirstToNative_mul (x : Fin 4 → ℝ) :
     fromBlocks 0 1 1 0 * diracVector (timeFirstToNative x) * fromBlocks 0 1 1 0 =
       fromBlocks 0 ((x 0 : ℂ) • 1 - pauli ![x 2, x 3, x 1])
@@ -262,9 +280,10 @@ theorem fromBlocks_mul_diracVector_timeFirstToNative_mul (x : Fin 4 → ℝ) :
   congr 1
   module
 
-/-- After the Weyl swap `U = H₀`, the Dirac matrices take the textbook form:
-`U Γ⁰ U⁻¹ = [[0, 1], [1, 0]]` and `U Γ^{c(i)} U⁻¹ = [[0, σᵢ], [-σᵢ, 0]]`, where the spatial
-coordinate cycle `c = (2, 3, 1)` lists the physical index carrying the Pauli matrix `σᵢ`. -/
+/-- After the Weyl swap $`U = H_0`, the Dirac matrices take the textbook form:
+$`U \Gamma^0 U^{-1} = [[0, 1], [1, 0]]` and
+$`U \Gamma^{c(i)} U^{-1} = [[0, \sigma_i], [-\sigma_i, 0]]`, where the spatial coordinate cycle
+$`c = (2, 3, 1)` lists the physical index carrying the Pauli matrix $`\sigma_i`. -/
 theorem fromBlocks_mul_diracGamma_mul (i : Fin 3) :
     fromBlocks 0 1 1 0 * diracGamma (![2, 3, 1] i) * fromBlocks 0 1 1 0 =
       fromBlocks 0 (pauli (Pi.single i 1)) (-pauli (Pi.single i 1)) 0 := by
@@ -273,20 +292,23 @@ theorem fromBlocks_mul_diracGamma_mul (i : Fin 3) :
       decide)]
   fin_cases i <;> simp [fromBlocks_neg, pauli_apply]
 
-/-- The Weyl swap fixes `Γ⁰ = H₀`: `U Γ⁰ U⁻¹ = [[0, 1], [1, 0]]`. -/
+/-- The Weyl swap fixes $`\Gamma^0 = H_0`: $`U \Gamma^0 U^{-1} = [[0, 1], [1, 0]]`. -/
 theorem fromBlocks_mul_diracGamma_zero_mul :
     fromBlocks 0 1 1 0 * diracGamma 0 * fromBlocks 0 1 1 0 = fromBlocks 0 1 1 0 := by
   rw [diracGamma_zero, fromBlocks_multiply, fromBlocks_multiply]
   simp
 
-/-- After the Weyl swap the chirality matrix is `U Γ⁵ U⁻¹ = diag(-1, 1)`. -/
+/-- After the Weyl swap the chirality matrix is $`U(\Gamma^5, U^{-1}) = \operatorname{diag}(-1, 1)`.
+-/
 theorem fromBlocks_mul_diracChirality_mul :
     fromBlocks 0 1 1 0 * diracChirality * fromBlocks 0 1 1 0 = fromBlocks (-1) 0 0 1 := by
   rw [diracChirality_eq, fromBlocks_multiply, fromBlocks_multiply]
   simp
 
-/-- After the Weyl swap the Weyl action is `U ρ_W(s) U⁻¹ = diag((adj A)ᴴ, A)`, that is,
-`diag((Aᴴ)⁻¹, A)` for `A ∈ SL₂(ℂ)` corresponding to `s`. -/
+/-- After the Weyl swap the Weyl action is
+$`U \rho_W(s) U^{-1} = \operatorname{diag}((\operatorname{adj}(A))^{\mathsf{H}}, A)`, that is,
+$`\operatorname{diag}((A^{\mathsf{H}})^{-1}, A)` for $`A \in \operatorname{SL}_2(\mathbb{C})`
+corresponding to {lean}`s`. -/
 theorem fromBlocks_mul_diracWeyl_mul (s : spinGroup (realCliffordForm 3 1)) :
     fromBlocks 0 1 1 0 * diracWeyl s * fromBlocks 0 1 1 0 =
       fromBlocks (adjugate (realSpinThreeOneEquivSpecialLinear s : Matrix (Fin 2) (Fin 2) ℂ))ᴴ 0

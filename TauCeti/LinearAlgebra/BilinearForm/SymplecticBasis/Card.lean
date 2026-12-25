@@ -15,46 +15,52 @@ import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.SetTheory.Cardinal.NatCard
 import TauCeti.LinearAlgebra.FiniteDimensional.Fiber
 import TauCeti.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of symplectic families over a finite field
 
-Let `B` be a nondegenerate alternating bilinear form on a vector space `V` of dimension `d` over a
-finite field `K` with `q` elements, and let `l` be a finite type with `k` elements. A
-**symplectic family** indexed by `l` is a family `v : l ⊕ l → V` whose Gram matrix is the standard
-alternating matrix, `B (v a) (v b) = Matrix.J l K a b`: the pairs `(v (inl i), v (inr i))` are
-hyperbolic pairs, `B (v (inr i)) (v (inl i)) = 1`, orthogonal to each other. When `2 * k = d` these
-are exactly the symplectic bases of `B`, the bases in which `B` has matrix `Matrix.J l K`. This
-file counts them:
+Let $`B` be a nondegenerate alternating bilinear form on a vector space $`V` of dimension $`d` over
+a finite field $`K` with $`q` elements, and let $`l` be a finite type with $`k` elements. A
+*symplectic family* indexed by $`l` is a family $`v : l \oplus l \to V` whose Gram matrix is the
+standard alternating matrix {name}`Matrix.J`, $`B(v(a), v(b)) = J_{l,K}(a, b)`: the pairs
+$`(v(\operatorname{inl}(i)), v(\operatorname{inr}(i)))` are hyperbolic pairs,
+$`B(v(\operatorname{inr}(i)), v(\operatorname{inl}(i))) = 1`, orthogonal to each other. When
+$`2 \cdot k = d` these are exactly the symplectic bases of $`B`, the bases in which $`B` has matrix
+{name}`Matrix.J` for $`l` and $`K`. This file counts them:
 
-```text
+```
 #{symplectic families indexed by l} = ∏_{i < k} (q ^ (d - 2 i) - 1) q ^ (d - 2 i - 1).
 ```
 
-The count is by adjoining one hyperbolic pair at a time. For a symplectic family `w` indexed by
-`l`, the linear map `x ↦ (B (w a) x)_a` onto `K ^ (l ⊕ l)` is surjective, with the explicit section
-`c ↦ ∑ b, -(J c)_b • w b`, because `J * J = -1`. So the common orthogonal `W` of the family has
-dimension `d - 2 k`. A family indexed by `Option l` extending `w` is a pair `(x, y)` of vectors of
-`W` with `B y x = 1`; the other conditions follow from `B` being alternating. For `x = 0` there is
-no such `y`, and for `x ≠ 0` in `W` nondegeneracy provides a vector of `W` pairing nontrivially
-with `x`, so the `y` form the fibre over `(0, 1)` of a surjective linear map onto
-`K ^ (l ⊕ l) × K`, of size `q ^ (d - 2 k - 1)`
-(`LinearMap.natCard_fiber_of_surjective`). This gives `(q ^ (d - 2 k) - 1) q ^ (d - 2 k - 1)`
-extensions of each family indexed by `l`, independently of the family.
+The count is by adjoining one hyperbolic pair at a time. For a symplectic family $`w` indexed by
+$`l`, the linear map $`x \mapsto (B(w(a), x))_a` onto $`K^{l \oplus l}` is surjective, with the
+explicit section $`c \mapsto \sum_b -(J c)_b \cdot w(b)`, because $`J \cdot J = -1`. So the common
+orthogonal $`W` of the family has dimension $`d - 2 k`. A family indexed by {forward_lean}`Option l`
+extending $`w` is a pair $`(x, y)` of vectors of $`W` with $`B(y, x) = 1`; the other conditions
+follow from $`B` being alternating. For $`x = 0` there is no such $`y`, and for $`x \ne 0` in $`W`
+nondegeneracy provides a vector of $`W` pairing nontrivially with $`x`, so the $`y` form the fibre
+over $`(0, 1)` of a surjective linear map onto $`K^{l \oplus l} \times K`, of size
+$`q^{d - 2 k - 1}` ({name}`LinearMap.natCard_fiber_of_surjective`). This gives
+$`(q^{d - 2 k} - 1) q^{d - 2 k - 1}` extensions of each family indexed by $`l`, independently of the
+family.
 
-Applied to the standard form on `K ^ (l ⊕ l)`, whose symplectic families are the rows of the
+Applied to the standard form on $`K^{l \oplus l}`, whose symplectic families are the rows of the
 symplectic matrices, this computes the order of the finite symplectic group
-`Sp_{2k}(𝔽_q)` (`Matrix.card_symplecticGroup_field`).
+$`\operatorname{Sp}_{2k}(\mathbb{F}_q)`
+({name (scope := "TauCeti.LinearAlgebra.SymplecticGroup.Card")}`Matrix.card_symplecticGroup_field`).
 
 ## Main results
 
-* `LinearMap.BilinForm.IsAlt.card_symplecticFamily`: the number of symplectic families indexed by
-  `l` of a nondegenerate alternating form over a finite field.
+* {forward}`LinearMap.BilinForm.IsAlt.card_symplecticFamily`: the number of symplectic families
+  indexed by $`l` of a nondegenerate alternating form over a finite field.
 
 ## References
 
-* E. Artin, *Geometric Algebra* (1957), Chapter III, §6 (the order of the symplectic group).
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapter 8.
+* E. Artin, _Geometric Algebra_ (1957), Chapter III, §6 (the order of the symplectic group).
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapter 8.
 -/
 
 public section
@@ -66,12 +72,13 @@ open Matrix Module
 
 section Extension
 
-/-- The family indexed by `Option l` extending `w` by the vectors `x` at `inl none` and `y` at
-`inr none`. -/
+/-- The family indexed by {lean}`Option l` extending {lean}`w` by the vectors {lean}`x` at
+{lean}`(Sum.inl none : Option l ⊕ Option l)` and {lean}`y` at
+{lean}`(Sum.inr none : Option l ⊕ Option l)`. -/
 private def extend {l V : Type*} (w : l ⊕ l → V) (x y : V) : Option l ⊕ Option l → V :=
   Sum.elim (fun o => o.elim x (w ∘ Sum.inl)) (fun o => o.elim y (w ∘ Sum.inr))
 
-/-- Every family indexed by `Option l` extends its restriction to `l`. -/
+/-- Every family indexed by {lean}`Option l` extends its restriction to {lean}`l`. -/
 private theorem extend_restrict {l V : Type*} (v : Option l ⊕ Option l → V) :
     extend (v ∘ Sum.map some some) (v (.inl none)) (v (.inr none)) = v := by
   funext a
@@ -81,8 +88,8 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {B : BilinForm K 
 variable {l : Type*} [Fintype l] [DecidableEq l]
 
 omit [Fintype l] in
-/-- The Gram matrix of an extended family is `J` exactly when the original family has Gram matrix
-`J`, the new vectors `x, y` are orthogonal to it, and `B y x = 1`. -/
+/-- The Gram matrix of an extended family is {name}`J` exactly when the original family has Gram
+matrix {name}`J`, the new vectors $`x, y` are orthogonal to it, and {lean}`B y x = 1`. -/
 private theorem forall_extend_eq_J_iff (hB : B.IsAlt) (w : l ⊕ l → V) (x y : V) :
     (∀ a b, B (extend w x y a) (extend w x y b) = J (Option l) K a b) ↔
       (∀ a b, B (w a) (w b) = J l K a b) ∧ (∀ a, B (w a) x = 0) ∧ (∀ a, B (w a) y = 0) ∧
@@ -103,8 +110,8 @@ private theorem forall_extend_eq_J_iff (hB : B.IsAlt) (w : l ⊕ l → V) (x y :
       simp [extend, J, Matrix.one_apply, hB.self_eq_zero, hw, hx, hy, hyx, skew x, skew y]
 
 omit [Fintype l] in
-/-- The symplectic families indexed by `Option l` are the symplectic families `w` indexed by `l`
-together with a pair `(x, y)` orthogonal to `w` with `B y x = 1`. -/
+/-- The symplectic families indexed by {lean}`Option l` are the symplectic families $`w` indexed by
+{lean}`l` together with a pair $`(x, y)` orthogonal to $`w` with $`B(y, x) = 1`. -/
 private def optionEquiv (hB : B.IsAlt) :
     {v : Option l ⊕ Option l → V // ∀ a b, B (v a) (v b) = J (Option l) K a b} ≃
       Σ w : {w : l ⊕ l → V // ∀ a b, B (w a) (w b) = J l K a b},
@@ -127,7 +134,7 @@ section Count
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {B : BilinForm K V}
 variable {l : Type*} [Fintype l] [DecidableEq l] {w : l ⊕ l → V}
 
-/-- The pairing of a vector against the family `w`. -/
+/-- The pairing of a vector against the family {lean}`w`. -/
 private def pairing (w : l ⊕ l → V) : V →ₗ[K] l ⊕ l → K :=
   LinearMap.pi fun a => B (w a)
 
@@ -136,8 +143,8 @@ private theorem pairing_apply (w : l ⊕ l → V) (x : V) (a : l ⊕ l) :
     pairing (B := B) w x a = B (w a) x :=
   rfl
 
-/-- A section of the pairing against a symplectic family: the vector `∑ b, -(J c)_b • w b` pairs
-to `c`, since `J * J = -1`. -/
+/-- A section of the pairing against a symplectic family: the vector $`\sum_b -(J c)_b \cdot w(b)`
+pairs to {lean}`c`, since $`J \cdot J = -1`. -/
 private def lift (w : l ⊕ l → V) (c : l ⊕ l → K) : V :=
   ∑ b, (-(J l K *ᵥ c)) b • w b
 
@@ -157,15 +164,17 @@ private theorem apply_lift_eq_zero {x : V} (hx : pairing (B := B) w x = 0) (c : 
 
 variable [FiniteDimensional K V]
 
-/-- The common orthogonal of a symplectic family indexed by `l` has `q ^ (d - 2 k)` elements. -/
+/-- The common orthogonal of a symplectic family indexed by {lean}`l` has $`q^{d - 2 k}` elements.
+-/
 private theorem card_pairing_eq_zero (hw : ∀ a b, B (w a) (w b) = J l K a b) :
     Nat.card {x // pairing (B := B) w x = 0} =
       Nat.card K ^ (finrank K V - 2 * Fintype.card l) := by
   rw [LinearMap.natCard_fiber_of_surjective _ fun c => ⟨lift w c, pairing_lift hw c⟩,
     finrank_fintype_fun_eq_card, Fintype.card_sum, two_mul]
 
-/-- For a nonzero `x` orthogonal to a symplectic family `w`, the vectors `y` orthogonal to `w` with
-`B y x = 1` form a fibre of a surjective linear map onto `K ^ (l ⊕ l) × K`. -/
+/-- For a nonzero {lean}`x` orthogonal to a symplectic family {lean}`w`, the vectors $`y` orthogonal
+to {lean}`w` with $`B(y, x) = 1` form a fibre of a surjective linear map onto
+$`K^{l \oplus l} \times K`. -/
 private theorem card_pairing_eq_zero_and_apply_eq_one (hB : B.IsAlt) (hnd : B.Nondegenerate)
     (hw : ∀ a b, B (w a) (w b) = J l K a b) {x : V} (hx : pairing (B := B) w x = 0)
     (hx₀ : x ≠ 0) :
@@ -195,7 +204,7 @@ private theorem card_pairing_eq_zero_and_apply_eq_one (hB : B.IsAlt) (hnd : B.No
 
 variable [Finite K]
 
-/-- Each symplectic family indexed by `l` has `(q ^ (d - 2 k) - 1) q ^ (d - 2 k - 1)` extensions
+/-- Each symplectic family indexed by {lean}`l` has $`(q^{d - 2 k} - 1) q^{d - 2 k - 1}` extensions
 by a hyperbolic pair orthogonal to it. -/
 private theorem card_extension (hB : B.IsAlt) (hnd : B.Nondegenerate)
     (hw : ∀ a b, B (w a) (w b) = J l K a b) :
@@ -236,7 +245,7 @@ section Main
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {B : BilinForm K V}
 
 /-- The number of symplectic families does not depend on the index type beyond its cardinality:
-reindexing along `e : l₁ ≃ l₂` is a bijection, since it carries `J` to `J`. -/
+reindexing along $`e : l_1 \simeq l_2` is a bijection, since it carries {name}`J` to {name}`J`. -/
 private theorem card_symplecticFamily_congr {l₁ l₂ : Type*} [DecidableEq l₁] [DecidableEq l₂]
     (e : l₁ ≃ l₂) :
     Nat.card {v : l₁ ⊕ l₁ → V // ∀ a b, B (v a) (v b) = J l₁ K a b} =
@@ -250,7 +259,8 @@ private theorem card_symplecticFamily_congr {l₁ l₂ : Type*} [DecidableEq l�
 
 variable [Finite K] [FiniteDimensional K V]
 
-/-- Each symplectic family indexed by `l` has the same number of extensions to `Option l`. -/
+/-- Each symplectic family indexed by {lean}`l` has the same number of extensions to
+{lean}`Option l`. -/
 private theorem card_symplecticFamily_option (hB : B.IsAlt) (hnd : B.Nondegenerate)
     (l : Type*) [Fintype l] [DecidableEq l] :
     Nat.card {v : Option l ⊕ Option l → V // ∀ a b, B (v a) (v b) = J (Option l) K a b} =
@@ -263,13 +273,13 @@ private theorem card_symplecticFamily_option (hB : B.IsAlt) (hnd : B.Nondegenera
     Fintype.sum_congr _ _ fun w => card_extension hB hnd w.property, Finset.sum_const,
     Finset.card_univ, ← Nat.card_eq_fintype_card, smul_eq_mul]
 
-/-- **The number of symplectic families.** Let `B` be a nondegenerate alternating form on a
-vector space `V` of dimension `d` over a finite field with `q` elements. The families
-`v : l ⊕ l → V` indexed by a finite type `l` with `k` elements whose Gram matrix is the standard
-alternating matrix, `B (v a) (v b) = Matrix.J l K a b`, number
-`∏_{i < k} (q ^ (d - 2 i) - 1) q ^ (d - 2 i - 1)`. For `2 k = d` these are the symplectic bases of
-`B`. For `2 k > d` there are none; correspondingly, as `d` is even, the factor at `i = d / 2` is
-`q ^ 0 - 1 = 0`. -/
+/-- *The number of symplectic families.* Let {lean}`B` be a nondegenerate alternating form on a
+vector space {lean}`V` of dimension $`d` over a finite field with $`q` elements. The families
+$`v : l \oplus l \to V` indexed by a finite type {lean}`l` with $`k` elements whose Gram matrix is
+the standard alternating matrix {name}`Matrix.J`, $`B(v(a), v(b)) = J_{l,K}(a, b)`, number
+$`\prod_{i < k} (q^{d - 2 i} - 1) q^{d - 2 i - 1}`. For $`2 k = d` these are the symplectic bases of
+{lean}`B`. For $`2 k > d` there are none; correspondingly, as $`d` is even, the factor at
+$`i = d / 2` is $`q^0 - 1 = 0`. -/
 theorem IsAlt.card_symplecticFamily (hB : B.IsAlt) (hnd : B.Nondegenerate) (l : Type*) [Finite l]
     [DecidableEq l] :
     Nat.card {v : l ⊕ l → V // ∀ a b, B (v a) (v b) = J l K a b} =

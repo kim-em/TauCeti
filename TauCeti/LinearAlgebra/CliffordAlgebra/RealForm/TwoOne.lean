@@ -12,34 +12,38 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Basic
 public import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Three
 import TauCeti.LinearAlgebra.Matrix.Adjugate.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split three-dimensional real even Clifford algebra
 
-The even Clifford algebra of the real quadratic form of signature `(2,1)` is the algebra of real
+The even Clifford algebra of the real quadratic form of signature $`(2,1)` is the algebra of real
 two-by-two matrices. Under this identification, Clifford reversal is matrix adjugation, so the
 reverse norm-one equation is the determinant-one equation.
 
 The construction splits off a positive line and uses even-algebra dimension reduction to identify
-`Cl⁺(2,1)` with `Cl(1,1)`, followed by the existing split matrix model of `Cl(1,1)`. The quadratic
-space itself is identified with the real symmetric two-by-two matrices, where the determinant is
-the negative of the signature form.
+$`\operatorname{Cl}^+(2,1)` with $`\operatorname{Cl}(1,1)`, followed by the existing split matrix
+model of $`\operatorname{Cl}(1,1)`. The quadratic space itself is identified with the real symmetric
+two-by-two matrices, where the determinant is the negative of the signature form.
 
 ## Main definitions and results
 
-* `TauCeti.realCliffordTwoOneVectorEquivSymmetric` identifies the quadratic space with symmetric
-  real two-by-two matrices.
-* `TauCeti.realCliffordTwoOneVectorEquivSymmetric_det` identifies the quadratic form with the
-  negative determinant.
-* `TauCeti.realCliffordTwoOneEvenEquivMatrix` identifies `Cl⁺(2,1)` with `M₂(ℝ)`.
-* `TauCeti.realCliffordTwoOneEvenEquivMatrix_reverseEven` identifies Clifford reversal with matrix
-  adjugation.
-* `TauCeti.realCliffordTwoOne_reverseEven_mul_self_eq_one_iff_det_eq_one` characterizes the
+* {forward}`TauCeti.realCliffordTwoOneVectorEquivSymmetric` identifies the quadratic space with
+  symmetric real two-by-two matrices.
+* {forward}`TauCeti.realCliffordTwoOneVectorEquivSymmetric_det` identifies the quadratic form with
+  the negative determinant.
+* {forward}`TauCeti.realCliffordTwoOneEvenEquivMatrix` identifies $`\operatorname{Cl}^+(2,1)` with
+  $`M_2(\mathbb{R})`.
+* {forward}`TauCeti.realCliffordTwoOneEvenEquivMatrix_reverseEven` identifies Clifford reversal with
+  matrix adjugation.
+* {forward}`TauCeti.realCliffordTwoOne_reverseEven_mul_self_eq_one_iff_det_eq_one` characterizes the
   reverse-unitary carrier by determinant one.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §4.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §4.
 -/
 
 public section
@@ -50,7 +54,7 @@ namespace TauCeti
 
 /-! ## The quadratic space as symmetric matrices -/
 
-/-- The real Clifford form of signature `(2,1)` in coordinates. -/
+/-- The real Clifford form of signature $`(2,1)` in coordinates. -/
 @[simp]
 theorem realCliffordForm_two_one_apply (v : Fin 3 → ℝ) :
     realCliffordForm 2 1 v = v 0 ^ 2 + v 1 ^ 2 - v 2 ^ 2 := by
@@ -71,10 +75,11 @@ private theorem realCliffordTwoOneVectorMatrix_isHermitian (v : Fin 3 → ℝ) :
   intro i j
   fin_cases i <;> fin_cases j <;> simp [realCliffordTwoOneVectorMatrix]
 
-/-- The signature `(2,1)` quadratic space as the real vector space of symmetric two-by-two
-matrices. The coordinate convention is compatible with
-`realCliffordTwoOneEvenEquivMatrix`; the Spin action becomes matrix congruence in
-`realSpinTwoOneEquivSpecialLinear_action`. -/
+/-- The signature $`(2,1)` quadratic space as the real vector space of symmetric two-by-two
+matrices. The coordinate convention is compatible with {forward}`realCliffordTwoOneEvenEquivMatrix`;
+the Spin action becomes matrix congruence in
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.TwoOne")}`TauCeti.realSpinTwoOneEquivSpecialLinear_action`.
+-/
 noncomputable def realCliffordTwoOneVectorEquivSymmetric :
     (Fin 3 → ℝ) ≃ₗ[ℝ] selfAdjoint.submodule ℝ (Matrix (Fin 2) (Fin 2) ℝ) where
   toFun v := ⟨realCliffordTwoOneVectorMatrix v,
@@ -119,7 +124,7 @@ theorem realCliffordTwoOneVectorEquivSymmetric_symm_apply
       ![A.val 0 1, (A.val 1 1 - A.val 0 0) / 2,
         -(A.val 0 0 + A.val 1 1) / 2] := (rfl)
 
-/-- The determinant in the symmetric-matrix model is the negative signature `(2,1)` form. -/
+/-- The determinant in the symmetric-matrix model is the negative signature $`(2,1)` form. -/
 theorem realCliffordTwoOneVectorEquivSymmetric_det (v : Fin 3 → ℝ) :
     ((realCliffordTwoOneVectorEquivSymmetric v :
       selfAdjoint.submodule ℝ (Matrix (Fin 2) (Fin 2) ℝ)) :
@@ -168,7 +173,7 @@ private theorem realCliffordOneOneScaleIsometry_apply (v : Fin (1 + 1) → ℝ) 
       ← QuadraticMap.IsometryEquiv.coe_toLinearEquiv] using
       realCliffordFormNegIsometry_apply_natAdd 1 1 v (0 : Fin 1)
 
-/-- The split even-algebra model `Cl⁺(2,1) ≃ M₂(ℝ)`. -/
+/-- The split even-algebra model $`\operatorname{Cl}^+(2,1) \simeq M_2(\mathbb{R})`. -/
 noncomputable def realCliffordTwoOneEvenEquivMatrix :
     CliffordAlgebra.even (realCliffordForm 2 1) ≃ₐ[ℝ]
       Matrix (Fin 2) (Fin 2) ℝ :=
@@ -177,7 +182,7 @@ noncomputable def realCliffordTwoOneEvenEquivMatrix :
       (CliffordAlgebra.equivOfIsometry realCliffordOneOneScaleIsometry).trans
         realCliffordOneOneEquivMatrix
 
-/-- The matrix coordinates of a product of two generators in `Cl⁺(2,1)`. -/
+/-- The matrix coordinates of a product of two generators in $`\operatorname{Cl}^+(2,1)`. -/
 @[simp]
 theorem realCliffordTwoOneEvenEquivMatrix_ι (m n : Fin (2 + 1) → ℝ) :
     realCliffordTwoOneEvenEquivMatrix
@@ -195,7 +200,8 @@ theorem realCliffordTwoOneEvenEquivMatrix_ι (m n : Fin (2 + 1) → ℝ) :
       realCliffordOneOneEquivMatrix_ι, Algebra.algebraMap_eq_smul_one,
       Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- In the split matrix model of `Cl⁺(2,1)`, Clifford reversal is matrix adjugation. -/
+/-- In the split matrix model of $`\operatorname{Cl}^+(2,1)`, Clifford reversal is matrix
+adjugation. -/
 @[simp]
 theorem realCliffordTwoOneEvenEquivMatrix_reverseEven
     (x : CliffordAlgebra.even (realCliffordForm 2 1)) :

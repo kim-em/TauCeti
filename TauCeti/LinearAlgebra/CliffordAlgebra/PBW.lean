@@ -11,30 +11,34 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Contraction
 import TauCeti.LinearAlgebra.Dual.Lemmas
 public import TauCeti.LinearAlgebra.CliffordAlgebra.FiltrationGradedEquiv
 import Mathlib.LinearAlgebra.QuadraticForm.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PBW equivalence for a Clifford filtration
 
 This file identifies the associated graded algebra of the Clifford degree filtration with the
-exterior algebra when `2` is invertible. It combines the equivalences on the successive quotients
+exterior algebra when $`2` is invertible. It combines the equivalences on the successive quotients
 with their compatibility with homogeneous multiplication.
 
 ## Main definition
 
-* `CliffordAlgebra.associatedGradedEquivExterior`: the algebra equivalence from
+* {forward}`CliffordAlgebra.associatedGradedEquivExterior`: the algebra equivalence from
   the associated graded of the Clifford filtration to the exterior algebra.
 
 ## Main results
 
-* `CliffordAlgebra.prod_map_ι_ofFn_ne_zero`: a linearly independent finite family has a nonzero
-  ordered product of Clifford generators.
-* `CliffordAlgebra.gradedPieceEquivExteriorPower_symm_apply_ιMulti`: the inverse piece equivalence
-  sends an exterior product of `n` vectors to the class of the product of their `n` generators.
+* {forward}`CliffordAlgebra.prod_map_ι_ofFn_ne_zero`: a linearly independent finite family has a
+  nonzero ordered product of Clifford generators.
+* {forward}`CliffordAlgebra.gradedPieceEquivExteriorPower_symm_apply_ιMulti`: the inverse piece
+  equivalence sends an exterior product of $`n` vectors to the class of the product of their $`n`
+  generators.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Proposition I.1.2.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Proposition I.1.2.
 -/
 
 public section
@@ -147,8 +151,8 @@ private def exteriorPowerGradedMul (i j : ℕ) (x : ⋀[R]^i M) (y : ⋀[R]^j M)
     ⋀[R]^(i + j) M :=
   @GradedMonoid.GMul.mul ℕ (fun n : ℕ => ⋀[R]^n M) _ inferInstance i j x y
 
-/-- The inverse piece equivalence sends an exterior product of `n` vectors to the class of the
-corresponding ordered product of `n` Clifford generators. -/
+/-- The inverse piece equivalence sends an exterior product of {lean}`n` vectors to the class of the
+corresponding ordered product of {lean}`n` Clifford generators. -/
 @[simp]
 theorem gradedPieceEquivExteriorPower_symm_apply_ιMulti (n : ℕ) (v : Fin n → M) :
     (gradedPieceEquivExteriorPower Q n).symm (exteriorPower.ιMulti R n v) =
@@ -365,7 +369,8 @@ theorem associatedGradedEquivExterior_symm_apply_coe (n : ℕ)
     associatedGradedEquivExterior_apply_of,
     LinearEquiv.apply_symm_apply]
 
-/-- On a positive-degree homogeneous piece, the total equivalence is `filtrationGradedEquiv`. -/
+/-- On a positive-degree homogeneous piece, the total equivalence is {name}`filtrationGradedEquiv`.
+-/
 @[simp 1100]
 theorem associatedGradedEquivExterior_apply_of_succ (n : ℕ)
     (x : GradedPiece (ι Q) (n + 1)) :

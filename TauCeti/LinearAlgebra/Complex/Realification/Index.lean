@@ -7,26 +7,29 @@ module
 
 public import TauCeti.LinearAlgebra.Complex.Realification
 
+set_option doc.verso true
+
 /-!
 # Positions of the real and imaginary parts in the interleaved index
 
-Under the interleaved index equivalence `TauCeti.complexRealIndexEquiv`, the real part of the
-complex coordinate `i` sits at position `2 * i` and its imaginary part at position `2 * i + 1`.
-These forms let statements written with explicit positions `⟨2 * i, _⟩` and `⟨2 * i + 1, _⟩` be
-proved through the equivalence.
+Under the interleaved index equivalence {name}`TauCeti.complexRealIndexEquiv`, the real part of the
+complex coordinate $`i` sits at position $`2 \cdot i` and its imaginary part at position
+$`2 \cdot i + 1`. These forms let statements written with explicit positions `⟨2 * i, _⟩` and
+`⟨2 * i + 1, _⟩` be proved through the equivalence.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Under `TauCeti.complexRealIndexEquiv`, the real part of the coordinate `i` sits at `2 * i`. -/
+/-- Under {name}`TauCeti.complexRealIndexEquiv`, the real part of the coordinate {lean}`i` sits at
+$`2 \cdot i`. -/
 theorem complexRealIndexEquiv_apply_zero (n : ℕ) (i : Fin n) :
     complexRealIndexEquiv n (i, 0) = ⟨2 * i, by omega⟩ :=
   Fin.ext (by simp)
 
-/-- Under `TauCeti.complexRealIndexEquiv`, the imaginary part of the coordinate `i` sits at
-`2 * i + 1`. -/
+/-- Under {name}`TauCeti.complexRealIndexEquiv`, the imaginary part of the coordinate {lean}`i` sits
+at $`2 \cdot i + 1`. -/
 theorem complexRealIndexEquiv_apply_one (n : ℕ) (i : Fin n) :
     complexRealIndexEquiv n (i, 1) = ⟨2 * i + 1, by omega⟩ :=
   Fin.ext (by simp)

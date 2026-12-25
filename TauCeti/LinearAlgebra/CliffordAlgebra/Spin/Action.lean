@@ -8,14 +8,18 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Conjugation
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Action
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Pin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spin group acting on its quadratic space
 
 The spin group is a subgroup of the Lipschitz group, and its action is the restriction of the
 common twisted-conjugation action on the quadratic space. This file packages that restriction as
-`spinToOrthogonal Q : spinGroup Q →* QuadraticMap.orthogonalGroup Q` and records its Clifford
-application formula.
+{forward}`CliffordAlgebra.spinToOrthogonal`, a monoid homomorphism from {name}`spinGroup` of $`Q`
+to {name}`TauCeti.QuadraticMap.orthogonalGroup` of $`Q`, and records its Clifford application
+formula.
 
 This is the representation underlying the double cover from the spin group to the special
 orthogonal group. The determinant-one property and surjectivity require the later
@@ -23,15 +27,16 @@ Cartan--Dieudonné argument and are deliberately not asserted here.
 
 ## Main definitions
 
-* `CliffordAlgebra.spinVectorAction Q x` is the restriction of
-  `CliffordAlgebra.lipschitzVectorAction` along the canonical Spin inclusion.
-* `CliffordAlgebra.spinToLipschitz Q` is the canonical inclusion of the Spin group into the
-  Lipschitz group, through Pin.
-* `CliffordAlgebra.spinToOrthogonal Q` is the resulting homomorphism into `O(Q)`.
+* {forward}`CliffordAlgebra.spinVectorAction` applied to $`Q` and $`x` is the restriction of
+  {name}`CliffordAlgebra.lipschitzVectorAction` along the canonical Spin inclusion.
+* {forward}`CliffordAlgebra.spinToLipschitz` applied to $`Q` is the canonical inclusion of the
+  Spin group into the Lipschitz group, through Pin.
+* {forward}`CliffordAlgebra.spinToOrthogonal` applied to $`Q` is the resulting homomorphism into
+  $`O(Q)`.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -73,9 +78,9 @@ theorem spinToLipschitz_injective : Function.Injective (spinToLipschitz Q) := by
     simpa only [coe_spinToLipschitz_apply] using congrArg
       (fun z : lipschitzGroup Q => ((z : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q)) h)
 
-/-- The action of a spin element on the generating vectors of its Clifford algebra, transported
-back to the underlying module. It is characterized by
-`ι_spinVectorAction_apply`, which identifies it with conjugation inside the Clifford algebra. -/
+/-- The action of a spin element on the generating vectors of its Clifford algebra, transported back
+to the underlying module. It is characterized by {forward}`ι_spinVectorAction_apply`, which
+identifies it with conjugation inside the Clifford algebra. -/
 noncomputable def spinVectorAction (x : spinGroup Q) : M ≃ₗ[R] M :=
   lipschitzVectorAction Q (spinToLipschitz Q x)
 
@@ -118,12 +123,13 @@ theorem ι_spinVectorAction_apply (x : spinGroup Q) (m : M) :
     rw [hunit, hinv]
 
 /-- A spin element moves a vector past itself by its vector action:
-`ι (x • m) * x = x * ι m`. -/
+$`\iota(x \cdot m) \cdot x = x \cdot \iota(m)`. -/
 theorem ι_spinVectorAction_apply_mul (x : spinGroup Q) (m : M) :
     ι Q (spinVectorAction Q x m) * x = (x : CliffordAlgebra Q) * ι Q m := by
   rw [ι_spinVectorAction_apply, mul_assoc, spinGroup.star_mul_self_of_mem x.property, mul_one]
 
-/-- A Spin element sends `m` to `w` when it moves `ι Q m` past itself as `ι Q w`. -/
+/-- A Spin element sends {lean}`m` to {lean}`w` when it moves {lean}`ι Q m` past itself as
+{lean}`ι Q w`. -/
 theorem spinVectorAction_eq_of_mul_ι_eq (x : spinGroup Q) {m w : M}
     (h : (x : CliffordAlgebra Q) * ι Q m = ι Q w * x) :
     spinVectorAction Q x m = w := by
@@ -147,11 +153,12 @@ theorem coe_spinToOrthogonal_apply (x : spinGroup Q) (m : M) :
   rw [spinToOrthogonal, MonoidHom.comp_apply, coe_lipschitzToOrthogonal_apply]
   rfl
 
-/-- The Spin action on its quadratic space, for every quadratic form with `2` invertible. -/
+/-- The Spin action on its quadratic space, for every quadratic form with $`2` invertible. -/
 noncomputable instance instMulActionSpinGroup : MulAction (spinGroup Q) M :=
   MulAction.compHom _ (spinToOrthogonal Q)
 
-/-- The induced `MulAction` agrees pointwise with the transported Clifford-conjugation action. -/
+/-- The induced {name}`MulAction` agrees pointwise with the transported Clifford-conjugation action.
+-/
 @[simp]
 theorem spinGroup_smul_apply (s : spinGroup Q) (x : M) :
     s • x = spinVectorAction Q s x := by

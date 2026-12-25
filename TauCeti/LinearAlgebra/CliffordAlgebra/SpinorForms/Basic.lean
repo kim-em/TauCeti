@@ -13,29 +13,31 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Contraction
 import TauCeti.LinearAlgebra.CliffordAlgebra.Dimension
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthogonalBasis
 
+set_option doc.verso true
+
 /-!
 # Base-changed forms as spinor endomorphisms and spinor tensors
 
-A full Clifford representation over a commutative `R`-algebra `A`, with `2` invertible in `R`,
-identifies base-changed exterior forms with endomorphisms of its spinor module: apply the
-inverse Chevalley map, the native Clifford base-change equivalence, and the representation.
-When `2` is also invertible in `A`, this agrees with applying `ExteriorAlgebra.baseChangeEquiv`
-followed by the inverse Chevalley map of `Q.baseChange A` and the representation.
-For a finite projective spinor module, composing with Mathlib's `dualTensorHomEquiv` gives
-the identification with `S ⊗ S*`. The dual here is the `A`-linear algebraic dual; in the
-complex case it is not a Hermitian conjugate space.
+A full Clifford representation over a commutative $`R`-algebra $`A`, with $`2` invertible in $`R`,
+identifies base-changed exterior forms with endomorphisms of its spinor module: apply the inverse
+Chevalley map, the native Clifford base-change equivalence, and the representation. When $`2` is
+also invertible in $`A`, this agrees with applying {name}`ExteriorAlgebra.baseChangeEquiv` followed
+by the inverse Chevalley map of $`Q` base-changed to $`A` (via {name}`QuadraticForm.baseChange`) and
+the representation. For a finite projective spinor module, composing with Mathlib's
+{name}`dualTensorHomEquiv` gives the identification with $`S \otimes S^*`. The dual here is the
+$`A`-linear algebraic dual; in the complex case it is not a Hermitian conjugate space.
 
 Clifford multiplication on forms becomes left multiplication on endomorphisms, hence action
 on the first spinor factor. In even negative-metric real dimension, after complexification,
 exterior parity instead becomes conjugation by spinor chirality, hence the tensor product
 of chirality and its transpose.
 The transpose is the induced dual parity; the chirality of the reverse-dual Clifford action
-has the additional sign `(-1) ^ (dim V / 2)`. These comparisons include dimension zero and
+has the additional sign $`(-1)^{\dim V / 2}`. These comparisons include dimension zero and
 both orientations. No Hermitian metric is needed for these algebraic identifications.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section
@@ -62,7 +64,7 @@ def cliffordFormsEquivEnd
 /-- On the inverse image of a Clifford element, the forms-to-endomorphisms map is the
 specified representation.
 
-Not a simp lemma: simplification unfolds `CliffordAlgebra.equivExterior`, so this left-hand
+Not a simp lemma: simplification unfolds {name}`CliffordAlgebra.equivExterior`, so this left-hand
 side is not in simp normal form. -/
 theorem cliffordFormsEquivEnd_baseChange_equivExterior
     (ρ : CliffordAlgebra (Q.baseChange A) ≃ₐ[A] Module.End A S)
@@ -143,9 +145,9 @@ section InvertibleTwo
 
 variable [Invertible (2 : A)]
 
-/-- **Compatibility with `ExteriorAlgebra.baseChangeEquiv`**: when `2` is invertible in `A`,
-`cliffordFormsEquivEnd` factors through `ExteriorAlgebra.baseChangeEquiv` and the inverse
-Chevalley map of `Q.baseChange A`. -/
+/-- *Compatibility with {name}`ExteriorAlgebra.baseChangeEquiv`*: when $`2` is invertible in
+{lean}`A`, {name}`cliffordFormsEquivEnd` factors through {name}`ExteriorAlgebra.baseChangeEquiv` and
+the inverse Chevalley map of {lean}`Q.baseChange A`. -/
 theorem cliffordFormsEquivEnd_eq_equivExterior_symm_baseChangeEquiv
     (ρ : CliffordAlgebra (Q.baseChange A) ≃ₐ[A] Module.End A S)
     (x : A ⊗[R] ExteriorAlgebra R V) :
@@ -154,9 +156,9 @@ theorem cliffordFormsEquivEnd_eq_equivExterior_symm_baseChangeEquiv
   rw [equivExterior_symm_baseChangeEquiv, cliffordFormsEquivEnd]
   simp [equivBaseChange]
 
-/-- **Compatibility of the inverse with `ExteriorAlgebra.baseChangeEquiv`**: when `2` is
-invertible in `A`, `cliffordFormsEquivEnd.symm` applies the Chevalley map of `Q.baseChange A`
-followed by `(ExteriorAlgebra.baseChangeEquiv R V A).symm`. -/
+/-- *Compatibility of the inverse with {name}`ExteriorAlgebra.baseChangeEquiv`*: when $`2` is
+invertible in {lean}`A`, {lean}`ρ.cliffordFormsEquivEnd.symm` applies the Chevalley map of
+{lean}`Q.baseChange A` followed by {lean}`(ExteriorAlgebra.baseChangeEquiv R V A).symm`. -/
 theorem cliffordFormsEquivEnd_symm_eq_baseChangeEquiv_symm
     (ρ : CliffordAlgebra (Q.baseChange A) ≃ₐ[A] Module.End A S) (a : Module.End A S) :
     ρ.cliffordFormsEquivEnd.symm a =
@@ -167,8 +169,9 @@ end InvertibleTwo
 
 variable [Module.Finite A S] [Module.Projective A S]
 
-/-- Base-changed forms as `S ⊗ S*`, with evaluation `s ⊗ φ ↦ (t ↦ φ(t) s)`.
-The endomorphism identification uses the specified full Clifford representation. -/
+/-- Base-changed forms as $`S \otimes S^*`, with evaluation
+$`s \otimes \varphi \mapsto (t \mapsto \varphi(t) s)`. The endomorphism identification uses the
+specified full Clifford representation. -/
 def cliffordFormsEquivTensor
     (ρ : CliffordAlgebra (Q.baseChange A) ≃ₐ[A] Module.End A S) :
     A ⊗[R] ExteriorAlgebra R V ≃ₗ[A] S ⊗[A] Dual A S :=
@@ -196,8 +199,9 @@ theorem cliffordFormsEquivTensor_symm_tmul
     LinearEquiv.symm_symm, TensorProduct.comm_symm, TensorProduct.comm_tmul,
     ← LinearEquiv.coe_toLinearMap, toLinearMap_dualTensorHomEquiv]
 
-/-- Transport by `f ⊗ gᵗ` on spinor tensors corresponds to `a ↦ f ∘ₗ a ∘ₗ g` on
-endomorphisms, allowing different spinor coordinates and different forms on the two sides. -/
+/-- Transport by $`f \otimes g^t` on spinor tensors corresponds to
+{lean}`fun a : Module.End A S => f ∘ₗ a ∘ₗ g` on endomorphisms, allowing different spinor
+coordinates and different forms on the two sides. -/
 theorem cliffordFormsEquivTensor_eq_map_iff
     (ρ : CliffordAlgebra (Q.baseChange A) ≃ₐ[A] Module.End A S)
     {T : Type*} [AddCommGroup T] [Module A T] [Module.Finite A T] [Module.Projective A T]
@@ -239,9 +243,10 @@ theorem cliffordFormsEquivTensor_conj
   rw [ρ.cliffordFormsEquivTensor_eq_map_iff, cliffordFormsEquivEnd_conj,
     LinearEquiv.conjAlgEquiv_apply]
 
-/-- **Compatibility of `cliffordFormsEquivTensor` with `ExteriorAlgebra.baseChangeEquiv`**: when
-`2` is invertible in `A`, `cliffordFormsEquivTensor` factors through
-`ExteriorAlgebra.baseChangeEquiv` and the inverse Chevalley map of `Q.baseChange A`. -/
+/-- *Compatibility of {name}`cliffordFormsEquivTensor` with
+{name}`ExteriorAlgebra.baseChangeEquiv`*: when $`2` is invertible in {lean}`A`,
+{name}`cliffordFormsEquivTensor` factors through {name}`ExteriorAlgebra.baseChangeEquiv` and the
+inverse Chevalley map of {lean}`Q.baseChange A`. -/
 theorem cliffordFormsEquivTensor_eq_equivExterior_symm_baseChangeEquiv [Invertible (2 : A)]
     (ρ : CliffordAlgebra (Q.baseChange A) ≃ₐ[A] Module.End A S)
     (x : A ⊗[R] ExteriorAlgebra R V) :
@@ -260,10 +265,10 @@ variable {V S : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] [AddCommGroup S] [Module ℂ S]
   {n : ℕ} [Fact (Module.finrank ℝ V = n)] {Q : QuadraticForm ℝ V}
 
-/-- Exterior parity corresponds to conjugation by spinor chirality. This is different from
-Clifford multiplication by the volume element (`AlgEquiv.cliffordFormsEquivEnd_action`), which acts
-only on the left. No parity hypothesis on `n` is needed: the full spinor representation `ρ` forces
-`n` to be even (`CliffordAlgebra.even_finrank_of_algEquiv_end`). -/
+/-- Exterior parity corresponds to conjugation by spinor chirality. This is different from Clifford
+multiplication by the volume element ({name}`AlgEquiv.cliffordFormsEquivEnd_action`), which acts
+only on the left. No parity hypothesis on {lean}`n` is needed: the full spinor representation
+{lean}`ρ` forces {lean}`n` to be even ({name}`CliffordAlgebra.even_finrank_of_algEquiv_end`). -/
 theorem cliffordFormsEquivEnd_involute
     (ρ : CliffordAlgebra (Q.baseChange ℂ) ≃ₐ[ℂ] Module.End ℂ S)
     (o : Orientation ℝ V (Fin n)) (hQ : ∀ v, Q v = -‖v‖ ^ 2)
@@ -282,8 +287,8 @@ theorem cliffordFormsEquivEnd_involute
     rw [← complexVolume_mul_mul_complexVolume o hQ hn]
     simp
 
-/-- On spinor tensors, exterior parity is `Γ ⊗ Γᵗ`. The dual operator is the transpose
-of spinor chirality, not the chirality of the reverse-dual Clifford representation. -/
+/-- On spinor tensors, exterior parity is $`\Gamma \otimes \Gamma^t`. The dual operator is the
+transpose of spinor chirality, not the chirality of the reverse-dual Clifford representation. -/
 theorem cliffordFormsEquivTensor_involute [FiniteDimensional ℂ S]
     (ρ : CliffordAlgebra (Q.baseChange ℂ) ≃ₐ[ℂ] Module.End ℂ S)
     (o : Orientation ℝ V (Fin n)) (hQ : ∀ v, Q v = -‖v‖ ^ 2)

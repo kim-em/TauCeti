@@ -8,31 +8,34 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Module.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.MonomialGroup.Basic
 public import TauCeti.RepresentationTheory.InvariantForm.SumOfConjugates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive metrics on negative Clifford modules
 
 A module over a negative-definite Clifford algebra need not initially have skew-adjoint
-Clifford multiplication. Given a finite orthogonal basis of vectors squaring to `-1`, summing
+Clifford multiplication. Given a finite orthogonal basis of vectors squaring to $`-1`, summing
 any positive-definite symmetric form over the finite group of signed monomials produces such
 a metric. Neither irreducibility nor faithfulness of the module is required.
 
-`AlgHom.exists_posDef_isSymm_isSkewAdjoint_map_cliffordAlgebraι` proves existence of a
+{forward}`AlgHom.exists_posDef_isSymm_isSkewAdjoint_map_cliffordAlgebraι` proves existence of a
 positive-definite symmetric form making every Clifford vector skew-adjoint, given a starting
 positive-definite quadratic form. It works over a partially ordered commutative ring with
-order-compatible addition and invertible `2`. Its proof uses
-`CliffordAlgebra.finite_monomialGroup` and `Representation.sumOfConjugatesForm` to sum the
-associated symmetric bilinear form over the signed monomial group.
+order-compatible addition and invertible $`2`. Its proof uses
+{name}`CliffordAlgebra.finite_monomialGroup` and {name}`Representation.sumOfConjugatesForm` to sum
+the associated symmetric bilinear form over the signed monomial group.
 
-`AlgHom.bilinForm_map_cliffordAlgebraι_apply_map_cliffordAlgebraι_apply` says that applying
-the Clifford action of a vector `v` to both arguments scales any bilinear form by `-Q v`,
+{forward}`AlgHom.bilinForm_map_cliffordAlgebraι_apply_map_cliffordAlgebraι_apply` says that applying
+the Clifford action of a vector $`v` to both arguments scales any bilinear form by $`-Q(v)`,
 provided that vector acts skew-adjointly. It works over any commutative ring. Over the reals,
 these are the metric ingredients for constructing orthonormal tangent fields on unit spheres
 from Clifford modules.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section
@@ -49,8 +52,8 @@ section Scaling
 variable [CommRing K] [AddCommGroup M] [Module K M]
   [AddCommGroup W] [Module K W] {Q : QuadraticForm K M}
 
-/-- For a vector `v` whose Clifford action is skew-adjoint with respect to `B`, applying
-`ρ (ι Q v)` to both arguments scales `B` by `-Q v`.
+/-- For a vector {lean}`v` whose Clifford action is skew-adjoint with respect to {lean}`B`, applying
+{lean}`ρ (ι Q v)` to both arguments scales {lean}`B` by {lean}`-Q v`.
 No symmetry or positivity assumption on the form is needed. -/
 theorem bilinForm_map_cliffordAlgebraι_apply_map_cliffordAlgebraι_apply
     (ρ : CliffordAlgebra Q →ₐ[K] Module.End K W) (B : BilinForm K W)
@@ -67,7 +70,7 @@ variable [CommRing K] [PartialOrder K] [IsOrderedAddMonoid K] [Invertible (2 : K
   [AddCommGroup M] [Module K M] [AddCommGroup W] [Module K W] {Q : QuadraticForm K M}
 
 /-- A Clifford module equipped with a positive-definite quadratic form, whose quadratic space
-has a finite orthogonal basis squaring to `-1`, admits a positive-definite symmetric form
+has a finite orthogonal basis squaring to $`-1`, admits a positive-definite symmetric form
 making every Clifford vector skew-adjoint. -/
 theorem exists_posDef_isSymm_isSkewAdjoint_map_cliffordAlgebraι
     (ρ : CliffordAlgebra Q →ₐ[K] Module.End K W)

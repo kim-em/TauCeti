@@ -11,34 +11,38 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Filtration
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
 -- Private: the reversal of a product of three vectors is used only in the odd-part computation.
 import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversal on odd elements in dimension at most four
 
 Reversal fixes every vector and, up to a vector, negates every product of three vectors
-(`CliffordAlgebra.ι_mul_ι_mul_ι_add_reverse` in
-`TauCeti/LinearAlgebra/CliffordAlgebra/Reversal/Basic.lean`). In dimension at most four the odd
+({name}`CliffordAlgebra.ι_mul_ι_mul_ι_add_reverse` in
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Basic`). In dimension at most four the odd
 part of the Clifford algebra is spanned by the vectors and the products of three vectors, so for
-every odd element `y` the sum `y + reverse y` is a vector, and an odd element fixed by reversal is
-a vector as soon as `2` is invertible.
+every odd element $`y` the sum $`y + \operatorname{reverse}(y)` is a vector, and an odd element
+fixed by reversal is a vector as soon as $`2` is invertible.
 
-This is the odd counterpart of `TauCeti/LinearAlgebra/CliffordAlgebra/Reversal/Three.lean`, where
-an even element plus its reversal is a scalar in dimension three. Its use is the low-dimensional
-identification of Spin groups: an even unit `x` with `reverse x * x = 1` sends a vector `ι v` to
-the odd element `x * ι v * reverse x`, which reversal fixes, so in dimension at most four it is a
-vector again. The bound is sharp: in dimension five the odd part also contains the volume element,
-which reversal fixes.
+This is the odd counterpart of
+{module -checked}`TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Three`, where an even element plus
+its reversal is a scalar in dimension three. Its use is the low-dimensional identification of Spin
+groups: an even unit $`x` with $`\operatorname{reverse}(x) \cdot x = 1` sends a vector $`\iota v` to
+the odd element $`x \cdot \iota(v) \cdot \operatorname{reverse}(x)`, which reversal fixes, so in
+dimension at most four it is a vector again. The bound is sharp: in dimension five the odd part also
+contains the volume element, which reversal fixes.
 
 ## Main results
 
-* `CliffordAlgebra.add_reverse_mem_range_ι_of_mem_evenOdd_one_of_finrank_le_four`: in dimension
-  at most four, an odd element plus its reversal is a vector.
-* `CliffordAlgebra.mem_range_ι_of_mem_evenOdd_one_of_reverse_eq_of_finrank_le_four`: in
+* {forward}`CliffordAlgebra.add_reverse_mem_range_ι_of_mem_evenOdd_one_of_finrank_le_four`: in
+  dimension at most four, an odd element plus its reversal is a vector.
+* {forward}`CliffordAlgebra.mem_range_ι_of_mem_evenOdd_one_of_reverse_eq_of_finrank_le_four`: in
   dimension at most four, an odd element fixed by reversal is a vector.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -52,7 +56,7 @@ section Field
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V] (Q : QuadraticForm K V)
 
-/-- **In dimension at most four, an odd element plus its reversal is a vector.** The odd part is
+/-- *In dimension at most four, an odd element plus its reversal is a vector.* The odd part is
 then spanned by the vectors and the products of three vectors, and reversal fixes the former and
 negates the latter up to a vector. -/
 theorem add_reverse_mem_range_ι_of_mem_evenOdd_one_of_finrank_le_four
@@ -108,7 +112,7 @@ theorem add_reverse_mem_range_ι_of_mem_evenOdd_one_of_finrank_le_four
 
 variable [Invertible (2 : K)]
 
-/-- **In dimension at most four, an odd element fixed by reversal is a vector.** -/
+/-- *In dimension at most four, an odd element fixed by reversal is a vector.* -/
 theorem mem_range_ι_of_mem_evenOdd_one_of_reverse_eq_of_finrank_le_four
     (hV : Module.finrank K V ≤ 4) {y : CliffordAlgebra Q} (hy : y ∈ evenOdd Q 1)
     (hrev : reverse y = y) : y ∈ LinearMap.range (ι Q) := by

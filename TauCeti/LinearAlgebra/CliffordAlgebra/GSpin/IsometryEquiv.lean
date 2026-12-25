@@ -7,41 +7,61 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.GSpin.CliffordGroup
 import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the Clifford and general spin groups along isometries
 
-A quadratic isometry equivalence `e : Q₁ ≃ Q₂` over a commutative ring induces an algebra
-isomorphism `CliffordAlgebra.equivOfIsometry e : C(Q₁) ≃ C(Q₂)` that commutes with the grade
-involution and with reversal and preserves the `ℤ/2`-grading. This file shows, in every
-characteristic, that it carries the Clifford group `GPin(Q₁)`, the general spin group `GSpin(Q₁)`,
-and the norm-one groups `Pin(Q₁)`, `Spin(Q₁)` onto those of `Q₂`, compatibly with the Clifford
-norm `N(g) = star(g) g`, the general spin norm `ν(g) = reverse(g) g`, and the vector action
-`ρ : GPin(Q) → O(Q)`, which is transported by conjugation by `e`.
+A quadratic isometry equivalence $`e : Q_1 \simeq Q_2` over a commutative ring induces an algebra
+isomorphism $`C(Q_1) \simeq C(Q_2)`, {name}`CliffordAlgebra.equivOfIsometry` applied to $`e`, that
+commutes with the grade involution and with reversal and preserves the $`\mathbb{Z}/2`-grading.
+This file shows, in every characteristic, that it carries the Clifford group
+$`\operatorname{GPin}(Q_1)`, the general spin group $`\operatorname{GSpin}(Q_1)`, and the
+norm-one groups $`\operatorname{Pin}(Q_1)`,
+$`\operatorname{Spin}(Q_1)` onto those of $`Q_2`, compatibly with the Clifford norm
+$`N(g) = \operatorname{star}(g)\, g`, the general spin norm
+$`\nu(g) = \operatorname{reverse}(g)\, g`, and the vector action
+$`\rho : \operatorname{GPin}(Q) \to O(Q)`, which is transported by conjugation by $`e`.
 
 Local homogeneity and evenness are preserved by the map of any isometry; the condition that
 twisted conjugation preserves the vectors needs the isometry to be onto.
 
 ## Main declarations
 
-* `QuadraticMap.IsometryEquiv.units_map_mem_vectorNormalizer`,
-  `QuadraticMap.IsometryEquiv.units_map_mem_vectorNormalizer_iff`: the induced map on Clifford
-  units preserves and reflects the vector normalizer.
-* `QuadraticMap.IsometryEquiv.cliffordGroupEquiv`,
-  `QuadraticMap.IsometryEquiv.specialCliffordGroupEquiv`: `GPin(Q₁) ≃* GPin(Q₂)` and
-  `GSpin(Q₁) ≃* GSpin(Q₂)`, with the functor laws `_refl`, `_trans` and `_symm`.
-* `QuadraticMap.IsometryEquiv.coe_cliffordGroupNorm_cliffordGroupEquiv`,
-  `QuadraticMap.IsometryEquiv.coe_specialCliffordGroupNorm_specialCliffordGroupEquiv`: the norms
-  are natural.
-* `QuadraticMap.IsometryEquiv.units_map_mem_cliffordGroup_iff`,
-  `QuadraticMap.IsometryEquiv.units_map_mem_specialCliffordGroup_iff`,
-  `QuadraticMap.IsometryEquiv.units_map_mem_normOnePinGroup_iff`,
-  `QuadraticMap.IsometryEquiv.units_map_mem_normOneSpinGroup_iff`: the groups correspond.
-* `QuadraticMap.IsometryEquiv.normOnePinGroupEquiv`,
-  `QuadraticMap.IsometryEquiv.normOneSpinGroupEquiv`: `Pin(Q₁) ≃* Pin(Q₂)` and
-  `Spin(Q₁) ≃* Spin(Q₂)`, with the functor laws `_refl`, `_trans` and `_symm`.
-* `QuadraticMap.IsometryEquiv.cliffordGroupToOrthogonal_cliffordGroupEquiv_apply`: the vector
-  action is transported by conjugation by `e`.
+* {forward}`QuadraticMap.IsometryEquiv.units_map_mem_vectorNormalizer`,
+  {forward}`QuadraticMap.IsometryEquiv.units_map_mem_vectorNormalizer_iff`: the induced map on
+  Clifford units preserves and reflects the vector normalizer.
+* {forward}`QuadraticMap.IsometryEquiv.cliffordGroupEquiv`,
+  {forward}`QuadraticMap.IsometryEquiv.specialCliffordGroupEquiv`:
+  $`\operatorname{GPin}(Q_1) \simeq_{*} \operatorname{GPin}(Q_2)` and
+  $`\operatorname{GSpin}(Q_1) \simeq_{*} \operatorname{GSpin}(Q_2)`, with the functor laws
+  {forward}`QuadraticMap.IsometryEquiv.cliffordGroupEquiv_refl`,
+  {forward}`QuadraticMap.IsometryEquiv.cliffordGroupEquiv_trans`,
+  {forward}`QuadraticMap.IsometryEquiv.cliffordGroupEquiv_symm`,
+  {forward}`QuadraticMap.IsometryEquiv.specialCliffordGroupEquiv_refl`,
+  {forward}`QuadraticMap.IsometryEquiv.specialCliffordGroupEquiv_trans` and
+  {forward}`QuadraticMap.IsometryEquiv.specialCliffordGroupEquiv_symm`.
+* {forward}`QuadraticMap.IsometryEquiv.coe_cliffordGroupNorm_cliffordGroupEquiv`,
+  {forward}`QuadraticMap.IsometryEquiv.coe_specialCliffordGroupNorm_specialCliffordGroupEquiv`: the
+  norms are natural.
+* {forward}`QuadraticMap.IsometryEquiv.units_map_mem_cliffordGroup_iff`,
+  {forward}`QuadraticMap.IsometryEquiv.units_map_mem_specialCliffordGroup_iff`,
+  {forward}`QuadraticMap.IsometryEquiv.units_map_mem_normOnePinGroup_iff`,
+  {forward}`QuadraticMap.IsometryEquiv.units_map_mem_normOneSpinGroup_iff`: the groups correspond.
+* {forward}`QuadraticMap.IsometryEquiv.normOnePinGroupEquiv`,
+  {forward}`QuadraticMap.IsometryEquiv.normOneSpinGroupEquiv`:
+  $`\operatorname{Pin}(Q_1) \simeq_{*} \operatorname{Pin}(Q_2)` and
+  $`\operatorname{Spin}(Q_1) \simeq_{*} \operatorname{Spin}(Q_2)`, with the functor laws
+  {forward}`QuadraticMap.IsometryEquiv.normOnePinGroupEquiv_refl`,
+  {forward}`QuadraticMap.IsometryEquiv.normOnePinGroupEquiv_trans`,
+  {forward}`QuadraticMap.IsometryEquiv.normOnePinGroupEquiv_symm`,
+  {forward}`QuadraticMap.IsometryEquiv.normOneSpinGroupEquiv_refl`,
+  {forward}`QuadraticMap.IsometryEquiv.normOneSpinGroupEquiv_trans` and
+  {forward}`QuadraticMap.IsometryEquiv.normOneSpinGroupEquiv_symm`.
+* {forward}`QuadraticMap.IsometryEquiv.cliffordGroupToOrthogonal_cliffordGroupEquiv_apply`: the
+  vector action is transported by conjugation by $`e`.
 -/
 
 public section
@@ -77,8 +97,8 @@ private theorem involute_mul_ι_mul_mem_range (e : Q₁.IsometryEquiv Q₂) {a b
   rw [← equivOfIsometry_ι, hw, map_mul, map_mul, equivOfIsometry_ι, e.apply_symm_apply,
     equivOfIsometry_apply e (involute a), map_involute, ← equivOfIsometry_apply]
 
-/-- **An isometry equivalence preserves the vector normalizer**: the induced map on Clifford
-units sends `vectorNormalizer Q₁` into `vectorNormalizer Q₂`. -/
+/-- *An isometry equivalence preserves the vector normalizer*: the induced map on Clifford
+units sends {lean}`vectorNormalizer Q₁` into {lean}`vectorNormalizer Q₂`. -/
 theorem units_map_mem_vectorNormalizer (e : Q₁.IsometryEquiv Q₂) {x : (CliffordAlgebra Q₁)ˣ}
     (hx : x ∈ vectorNormalizer Q₁) :
     Units.map (equivOfIsometry e : CliffordAlgebra Q₁ →* CliffordAlgebra Q₂) x ∈
@@ -106,7 +126,7 @@ theorem units_map_mem_cliffordGroup (e : Q₁.IsometryEquiv Q₂) {x : (Clifford
   rw [Units.coe_map, MonoidHom.coe_ofClass, equivOfIsometry_apply]
   exact hx.2.map e.toIsometry
 
-/-- **The Clifford group corresponds under an isometry equivalence.** -/
+/-- *The Clifford group corresponds under an isometry equivalence.* -/
 theorem units_map_mem_cliffordGroup_iff (e : Q₁.IsometryEquiv Q₂)
     {x : (CliffordAlgebra Q₁)ˣ} :
     Units.map (equivOfIsometry e : CliffordAlgebra Q₁ →* CliffordAlgebra Q₂) x ∈
@@ -125,7 +145,7 @@ theorem units_map_mem_specialCliffordGroup (e : Q₁.IsometryEquiv Q₂) {x : (C
   rw [Units.coe_map, MonoidHom.coe_ofClass, equivOfIsometry_apply]
   exact map_mem_even e.toIsometry hx.2
 
-/-- **The general spin group corresponds under an isometry equivalence.** -/
+/-- *The general spin group corresponds under an isometry equivalence.* -/
 theorem units_map_mem_specialCliffordGroup_iff (e : Q₁.IsometryEquiv Q₂)
     {x : (CliffordAlgebra Q₁)ˣ} :
     Units.map (equivOfIsometry e : CliffordAlgebra Q₁ →* CliffordAlgebra Q₂) x ∈
@@ -134,8 +154,9 @@ theorem units_map_mem_specialCliffordGroup_iff (e : Q₁.IsometryEquiv Q₂)
   have := units_map_mem_specialCliffordGroup e.symm h
   rwa [units_map_equivOfIsometry_symm_units_map] at this
 
-/-- **The Clifford group is functorial along isometry equivalences**: `GPin(Q₁) ≃* GPin(Q₂)`,
-the restriction of `CliffordAlgebra.equivOfIsometry`. -/
+/-- *The Clifford group is functorial along isometry equivalences*:
+$`\operatorname{GPin}(Q_1) \simeq_{*} \operatorname{GPin}(Q_2)`, the restriction of
+{name}`CliffordAlgebra.equivOfIsometry`. -/
 noncomputable def cliffordGroupEquiv (e : Q₁.IsometryEquiv Q₂) :
     cliffordGroup Q₁ ≃* cliffordGroup Q₂ where
   toFun x := ⟨_, units_map_mem_cliffordGroup e x.property⟩
@@ -151,7 +172,7 @@ theorem coe_cliffordGroupEquiv_apply (e : Q₁.IsometryEquiv Q₂) (x : clifford
       equivOfIsometry e ((x : (CliffordAlgebra Q₁)ˣ) : CliffordAlgebra Q₁) :=
   (rfl)
 
-/-- The inverse of the equivalence of Clifford groups is the equivalence of `e.symm`. -/
+/-- The inverse of the equivalence of Clifford groups is the equivalence of {lean}`e.symm`. -/
 @[simp]
 theorem cliffordGroupEquiv_symm (e : Q₁.IsometryEquiv Q₂) :
     e.cliffordGroupEquiv.symm = e.symm.cliffordGroupEquiv :=
@@ -174,8 +195,9 @@ theorem cliffordGroupEquiv_trans {M₃ : Type*} [AddCommGroup M₃] [Module R M�
     rw [coe_cliffordGroupEquiv_apply, MulEquiv.trans_apply, coe_cliffordGroupEquiv_apply,
       coe_cliffordGroupEquiv_apply, ← equivOfIsometry_trans, AlgEquiv.trans_apply]
 
-/-- **The general spin group is functorial along isometry equivalences**:
-`GSpin(Q₁) ≃* GSpin(Q₂)`, the restriction of `CliffordAlgebra.equivOfIsometry`. -/
+/-- *The general spin group is functorial along isometry equivalences*:
+$`\operatorname{GSpin}(Q_1) \simeq_{*} \operatorname{GSpin}(Q_2)`, the restriction of
+{name}`CliffordAlgebra.equivOfIsometry`. -/
 noncomputable def specialCliffordGroupEquiv (e : Q₁.IsometryEquiv Q₂) :
     specialCliffordGroup Q₁ ≃* specialCliffordGroup Q₂ where
   toFun x := ⟨_, units_map_mem_specialCliffordGroup e x.property⟩
@@ -192,7 +214,7 @@ theorem coe_specialCliffordGroupEquiv_apply (e : Q₁.IsometryEquiv Q₂)
       equivOfIsometry e ((x : (CliffordAlgebra Q₁)ˣ) : CliffordAlgebra Q₁) :=
   (rfl)
 
-/-- The inverse of the equivalence of general spin groups is the equivalence of `e.symm`. -/
+/-- The inverse of the equivalence of general spin groups is the equivalence of {lean}`e.symm`. -/
 @[simp]
 theorem specialCliffordGroupEquiv_symm (e : Q₁.IsometryEquiv Q₂) :
     e.specialCliffordGroupEquiv.symm = e.symm.specialCliffordGroupEquiv :=
@@ -218,7 +240,7 @@ theorem specialCliffordGroupEquiv_trans {M₃ : Type*} [AddCommGroup M₃] [Modu
       coe_specialCliffordGroupEquiv_apply, coe_specialCliffordGroupEquiv_apply,
       ← equivOfIsometry_trans, AlgEquiv.trans_apply]
 
-/-- **The Clifford norm is natural**: `N(e g) = e(N(g))`. -/
+/-- *The Clifford norm is natural*: $`N(e(g)) = e(N(g))`. -/
 theorem coe_cliffordGroupNorm_cliffordGroupEquiv (e : Q₁.IsometryEquiv Q₂)
     (x : cliffordGroup Q₁) :
     (((cliffordGroupNorm Q₂ (e.cliffordGroupEquiv x) : (CliffordAlgebra Q₂)ˣ)) :
@@ -228,7 +250,7 @@ theorem coe_cliffordGroupNorm_cliffordGroupEquiv (e : Q₁.IsometryEquiv Q₂)
   rw [coe_cliffordGroupNorm, coe_cliffordGroupNorm, coe_cliffordGroupEquiv_apply, map_mul,
     equivOfIsometry_apply, equivOfIsometry_apply, CliffordAlgebra.map_star]
 
-/-- **The general spin norm is natural**: `ν(e g) = e(ν(g))`. -/
+/-- *The general spin norm is natural*: $`\nu(e g) = e(\nu(g))`. -/
 theorem coe_specialCliffordGroupNorm_specialCliffordGroupEquiv (e : Q₁.IsometryEquiv Q₂)
     (x : specialCliffordGroup Q₁) :
     (((specialCliffordGroupNorm Q₂ (e.specialCliffordGroupEquiv x) : (CliffordAlgebra Q₂)ˣ)) :
@@ -239,7 +261,7 @@ theorem coe_specialCliffordGroupNorm_specialCliffordGroupEquiv (e : Q₁.Isometr
     coe_specialCliffordGroupEquiv_apply, map_mul, equivOfIsometry_apply, equivOfIsometry_apply,
     CliffordAlgebra.map_reverse]
 
-/-- An isometry equivalence maps `Pin` into `Pin`. -/
+/-- An isometry equivalence maps $`\operatorname{Pin}` into $`\operatorname{Pin}`. -/
 theorem units_map_mem_normOnePinGroup (e : Q₁.IsometryEquiv Q₂) {x : (CliffordAlgebra Q₁)ˣ}
     (hx : x ∈ normOnePinGroup Q₁) :
     Units.map (equivOfIsometry e : CliffordAlgebra Q₁ →* CliffordAlgebra Q₂) x ∈
@@ -249,7 +271,7 @@ theorem units_map_mem_normOnePinGroup (e : Q₁.IsometryEquiv Q₂) {x : (Cliffo
   rw [Units.coe_map, MonoidHom.coe_ofClass, equivOfIsometry_apply, ← CliffordAlgebra.map_star,
     ← map_mul, hx.2, map_one]
 
-/-- An isometry equivalence maps `Spin` into `Spin`. -/
+/-- An isometry equivalence maps $`\operatorname{Spin}` into $`\operatorname{Spin}`. -/
 theorem units_map_mem_normOneSpinGroup (e : Q₁.IsometryEquiv Q₂) {x : (CliffordAlgebra Q₁)ˣ}
     (hx : x ∈ normOneSpinGroup Q₁) :
     Units.map (equivOfIsometry e : CliffordAlgebra Q₁ →* CliffordAlgebra Q₂) x ∈
@@ -259,7 +281,7 @@ theorem units_map_mem_normOneSpinGroup (e : Q₁.IsometryEquiv Q₂) {x : (Cliff
   rw [Units.coe_map, MonoidHom.coe_ofClass, equivOfIsometry_apply, ← CliffordAlgebra.map_reverse,
     ← map_mul, hx.2, map_one]
 
-/-- **`Pin` corresponds under an isometry equivalence.** -/
+/-- *$`\operatorname{Pin}` corresponds under an isometry equivalence.* -/
 theorem units_map_mem_normOnePinGroup_iff (e : Q₁.IsometryEquiv Q₂)
     {x : (CliffordAlgebra Q₁)ˣ} :
     Units.map (equivOfIsometry e : CliffordAlgebra Q₁ →* CliffordAlgebra Q₂) x ∈
@@ -268,7 +290,7 @@ theorem units_map_mem_normOnePinGroup_iff (e : Q₁.IsometryEquiv Q₂)
   have := units_map_mem_normOnePinGroup e.symm h
   rwa [units_map_equivOfIsometry_symm_units_map] at this
 
-/-- **`Spin` corresponds under an isometry equivalence.** -/
+/-- *$`\operatorname{Spin}` corresponds under an isometry equivalence.* -/
 theorem units_map_mem_normOneSpinGroup_iff (e : Q₁.IsometryEquiv Q₂)
     {x : (CliffordAlgebra Q₁)ˣ} :
     Units.map (equivOfIsometry e : CliffordAlgebra Q₁ →* CliffordAlgebra Q₂) x ∈
@@ -277,8 +299,9 @@ theorem units_map_mem_normOneSpinGroup_iff (e : Q₁.IsometryEquiv Q₂)
   have := units_map_mem_normOneSpinGroup e.symm h
   rwa [units_map_equivOfIsometry_symm_units_map] at this
 
-/-- **`Pin` is functorial along isometry equivalences**: `Pin(Q₁) ≃* Pin(Q₂)`, the restriction
-of `CliffordAlgebra.equivOfIsometry`. -/
+/-- *$`\operatorname{Pin}` is functorial along isometry equivalences*:
+$`\operatorname{Pin}(Q_1) \simeq_{*} \operatorname{Pin}(Q_2)`, the restriction of
+{name}`CliffordAlgebra.equivOfIsometry`. -/
 noncomputable def normOnePinGroupEquiv (e : Q₁.IsometryEquiv Q₂) :
     normOnePinGroup Q₁ ≃* normOnePinGroup Q₂ where
   toFun x := ⟨_, units_map_mem_normOnePinGroup e x.property⟩
@@ -287,20 +310,21 @@ noncomputable def normOnePinGroupEquiv (e : Q₁.IsometryEquiv Q₂) :
   right_inv x := Subtype.ext (units_map_equivOfIsometry_symm_units_map e.symm x)
   map_mul' _ _ := Subtype.ext (map_mul _ _ _)
 
-/-- The equivalence of `Pin` groups is the Clifford algebra isomorphism. -/
+/-- The equivalence of $`\operatorname{Pin}` groups is the Clifford algebra isomorphism. -/
 @[simp]
 theorem coe_normOnePinGroupEquiv_apply (e : Q₁.IsometryEquiv Q₂) (x : normOnePinGroup Q₁) :
     (((e.normOnePinGroupEquiv x : (CliffordAlgebra Q₂)ˣ)) : CliffordAlgebra Q₂) =
       equivOfIsometry e ((x : (CliffordAlgebra Q₁)ˣ) : CliffordAlgebra Q₁) :=
   (rfl)
 
-/-- The inverse of the equivalence of `Pin` groups is the equivalence of `e.symm`. -/
+/-- The inverse of the equivalence of $`\operatorname{Pin}` groups is the equivalence of
+{lean}`e.symm`. -/
 @[simp]
 theorem normOnePinGroupEquiv_symm (e : Q₁.IsometryEquiv Q₂) :
     e.normOnePinGroupEquiv.symm = e.symm.normOnePinGroupEquiv :=
   (rfl)
 
-/-- The identity isometry induces the identity equivalence of `Pin` groups. -/
+/-- The identity isometry induces the identity equivalence of $`\operatorname{Pin}` groups. -/
 @[simp]
 theorem normOnePinGroupEquiv_refl (Q₁ : QuadraticForm R M₁) :
     (IsometryEquiv.refl Q₁).normOnePinGroupEquiv = MulEquiv.refl (normOnePinGroup Q₁) :=
@@ -308,7 +332,8 @@ theorem normOnePinGroupEquiv_refl (Q₁ : QuadraticForm R M₁) :
     rw [coe_normOnePinGroupEquiv_apply, equivOfIsometry_refl, AlgEquiv.coe_refl, id_eq,
       MulEquiv.refl_apply]
 
-/-- The equivalences of `Pin` groups respect composition of isometry equivalences. -/
+/-- The equivalences of $`\operatorname{Pin}` groups respect composition of isometry equivalences.
+-/
 @[simp]
 theorem normOnePinGroupEquiv_trans {M₃ : Type*} [AddCommGroup M₃] [Module R M₃]
     {Q₃ : QuadraticForm R M₃} (e₁₂ : Q₁.IsometryEquiv Q₂) (e₂₃ : Q₂.IsometryEquiv Q₃) :
@@ -318,8 +343,9 @@ theorem normOnePinGroupEquiv_trans {M₃ : Type*} [AddCommGroup M₃] [Module R 
     rw [coe_normOnePinGroupEquiv_apply, MulEquiv.trans_apply, coe_normOnePinGroupEquiv_apply,
       coe_normOnePinGroupEquiv_apply, ← equivOfIsometry_trans, AlgEquiv.trans_apply]
 
-/-- **`Spin` is functorial along isometry equivalences**: `Spin(Q₁) ≃* Spin(Q₂)`, the restriction
-of `CliffordAlgebra.equivOfIsometry`. -/
+/-- *$`\operatorname{Spin}` is functorial along isometry equivalences*:
+$`\operatorname{Spin}(Q_1) \simeq_{*} \operatorname{Spin}(Q_2)`, the restriction of
+{name}`CliffordAlgebra.equivOfIsometry`. -/
 noncomputable def normOneSpinGroupEquiv (e : Q₁.IsometryEquiv Q₂) :
     normOneSpinGroup Q₁ ≃* normOneSpinGroup Q₂ where
   toFun x := ⟨_, units_map_mem_normOneSpinGroup e x.property⟩
@@ -328,20 +354,21 @@ noncomputable def normOneSpinGroupEquiv (e : Q₁.IsometryEquiv Q₂) :
   right_inv x := Subtype.ext (units_map_equivOfIsometry_symm_units_map e.symm x)
   map_mul' _ _ := Subtype.ext (map_mul _ _ _)
 
-/-- The equivalence of `Spin` groups is the Clifford algebra isomorphism. -/
+/-- The equivalence of $`\operatorname{Spin}` groups is the Clifford algebra isomorphism. -/
 @[simp]
 theorem coe_normOneSpinGroupEquiv_apply (e : Q₁.IsometryEquiv Q₂) (x : normOneSpinGroup Q₁) :
     (((e.normOneSpinGroupEquiv x : (CliffordAlgebra Q₂)ˣ)) : CliffordAlgebra Q₂) =
       equivOfIsometry e ((x : (CliffordAlgebra Q₁)ˣ) : CliffordAlgebra Q₁) :=
   (rfl)
 
-/-- The inverse of the equivalence of `Spin` groups is the equivalence of `e.symm`. -/
+/-- The inverse of the equivalence of $`\operatorname{Spin}` groups is the equivalence of
+{lean}`e.symm`. -/
 @[simp]
 theorem normOneSpinGroupEquiv_symm (e : Q₁.IsometryEquiv Q₂) :
     e.normOneSpinGroupEquiv.symm = e.symm.normOneSpinGroupEquiv :=
   (rfl)
 
-/-- The identity isometry induces the identity equivalence of `Spin` groups. -/
+/-- The identity isometry induces the identity equivalence of $`\operatorname{Spin}` groups. -/
 @[simp]
 theorem normOneSpinGroupEquiv_refl (Q₁ : QuadraticForm R M₁) :
     (IsometryEquiv.refl Q₁).normOneSpinGroupEquiv = MulEquiv.refl (normOneSpinGroup Q₁) :=
@@ -349,7 +376,8 @@ theorem normOneSpinGroupEquiv_refl (Q₁ : QuadraticForm R M₁) :
     rw [coe_normOneSpinGroupEquiv_apply, equivOfIsometry_refl, AlgEquiv.coe_refl, id_eq,
       MulEquiv.refl_apply]
 
-/-- The equivalences of `Spin` groups respect composition of isometry equivalences. -/
+/-- The equivalences of $`\operatorname{Spin}` groups respect composition of isometry equivalences.
+-/
 @[simp]
 theorem normOneSpinGroupEquiv_trans {M₃ : Type*} [AddCommGroup M₃] [Module R M₃]
     {Q₃ : QuadraticForm R M₃} (e₁₂ : Q₁.IsometryEquiv Q₂) (e₂₃ : Q₂.IsometryEquiv Q₃) :
@@ -359,8 +387,8 @@ theorem normOneSpinGroupEquiv_trans {M₃ : Type*} [AddCommGroup M₃] [Module R
     rw [coe_normOneSpinGroupEquiv_apply, MulEquiv.trans_apply, coe_normOneSpinGroupEquiv_apply,
       coe_normOneSpinGroupEquiv_apply, ← equivOfIsometry_trans, AlgEquiv.trans_apply]
 
-/-- **The vector action is transported by conjugation**: `ρ(e g) = e ∘ ρ(g) ∘ e⁻¹`, whenever `ι`
-and the scalars embed in both Clifford algebras. -/
+/-- *The vector action is transported by conjugation*: $`\rho(e g) = e \circ \rho(g) \circ e^{-1}`,
+whenever {name}`ι` and the scalars embed in both Clifford algebras. -/
 theorem cliffordGroupToOrthogonal_cliffordGroupEquiv_apply (e : Q₁.IsometryEquiv Q₂)
     (hι₁ : Function.Injective (ι Q₁))
     (hinj₁ : Function.Injective (algebraMap R (CliffordAlgebra Q₁)))

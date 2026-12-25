@@ -14,58 +14,67 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Bivector.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.CentralSimple.Even
 import TauCeti.LinearAlgebra.Matrix.Involution
 import TauCeti.LinearAlgebra.QuadraticForm.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spin in dimension five as a symplectic group
 
-For a nondegenerate quadratic form `Q` on a five-dimensional space over a field of characteristic
-not two, the even Clifford algebra `C₀` is central simple of degree four
-(`TauCeti.CliffordAlgebra.deg_even_of_finrank_eq_five`), and `Spin(Q)` is its group `U(C₀, σ)` of
-reverse-unitary elements (`CliffordAlgebra.range_spinGroup_toUnits_eq_evenUnitaryGroup`). The
-canonical involution is `σ = reverse`. When `C₀` splits, `C₀ ≃ M₄(K)`, this file shows that `σ`
-is **symplectic**: the isomorphism can be chosen to carry `σ` to the standard symplectic adjoint
-`X ↦ J⁻¹ Xᵀ J = -(J Xᵀ J)`, and hence `Spin(Q) ≅ Sp₄(K)`.
+For a nondegenerate quadratic form $`Q` on a five-dimensional space over a field of characteristic
+not two, the even Clifford algebra $`C_0` is central simple of degree four
+({name}`TauCeti.CliffordAlgebra.deg_even_of_finrank_eq_five`), and $`\operatorname{Spin}(Q)` is its
+group $`U(C_0, \sigma)` of reverse-unitary elements
+({name}`CliffordAlgebra.range_spinGroup_toUnits_eq_evenUnitaryGroup`). The canonical involution is
+$`\sigma` = {name}`CliffordAlgebra.reverse`. When $`C_0` splits, $`C_0 \simeq M_4(K)`, this file
+shows that $`\sigma` is *symplectic*: the isomorphism can be chosen to carry $`\sigma` to the
+standard symplectic adjoint $`X \mapsto J^{-1} X^T J = -(J X^T J)`, and hence
+$`\operatorname{Spin}(Q) \cong \operatorname{Sp}_4(K)`.
 
-Without a splitting hypothesis, `σ` is still symplectic in the sense of involutions of central
-simple algebras: over any separably closed extension `L / K` the even Clifford algebra of the
-extended form splits, `C₀ ⊗ L ≃ M₄(L)`, because it is central simple of degree four, and the split
-case then carries the extended reversal to the symplectic adjoint. Consequently `Spin(Q)` embeds in
-`Sp₄(L)`, and its image is exactly the set of symplectic matrices whose preimage in `C₀ ⊗ L`
-comes from `C₀`: `Spin(Q)` is the group `Sp(C₀, σ)` of `K`-points of a twisted form of `Sp₄`.
+Without a splitting hypothesis, $`\sigma` is still symplectic in the sense of involutions of central
+simple algebras: over any separably closed extension $`L / K` the even Clifford algebra of the
+extended form splits, $`C_0 \otimes L \simeq M_4(L)`, because it is central simple of degree four,
+and the split case then carries the extended reversal to the symplectic adjoint. Consequently
+$`\operatorname{Spin}(Q)` embeds in $`\operatorname{Sp}_4(L)`, and its image is exactly the set of
+symplectic matrices whose preimage in $`C_0 \otimes L` comes from $`C_0`: $`\operatorname{Spin}(Q)`
+is the group $`\operatorname{Sp}(C_0, \sigma)` of $`K`-points of a twisted form of
+$`\operatorname{Sp}_4`.
 
-The argument transports `σ` to an involutive anti-automorphism of `M₄(K)`, which is the adjoint
-involution `X ↦ C⁻¹ Xᵀ C` of an invertible `C` with `Cᵀ = ±C`
-(`Matrix.exists_forall_eq_inv_mul_transpose_mul`). The sign is read off from the skew elements:
-the Clifford bivectors form a ten-dimensional space of even elements on which `σ` is `-1`, while an
-orthogonal involution of `M₄(K)` has at most six independent skew elements
-(`Matrix.finrank_skewAdjointMatricesSubmodule_le_choose_two`). So `C` is skew-symmetric, and a
-symplectic basis for it conjugates `σ` to the standard symplectic adjoint
-(`Matrix.exists_algEquiv_inv_mul_transpose_mul_eq_neg_J_mul_transpose_mul_J`).
+The argument transports $`\sigma` to an involutive anti-automorphism of $`M_4(K)`, which is the
+adjoint involution $`X \mapsto C^{-1} X^T C` of an invertible $`C` with $`C^T = \pm C`
+({name}`Matrix.exists_forall_eq_inv_mul_transpose_mul`). The sign is read off from the skew
+elements: the Clifford bivectors form a ten-dimensional space of even elements on which $`\sigma` is
+$`-1`, while an orthogonal involution of $`M_4(K)` has at most six independent skew elements
+({name}`Matrix.finrank_skewAdjointMatricesSubmodule_le_choose_two`). So $`C` is skew-symmetric, and
+a symplectic basis for it conjugates $`\sigma` to the standard symplectic adjoint
+({name}`Matrix.exists_algEquiv_inv_mul_transpose_mul_eq_neg_J_mul_transpose_mul_J`).
 
 ## Main definitions
 
-* `CliffordAlgebra.spinGroupEquivSymplecticGroup`: an algebra isomorphism from `C₀` to a matrix
-  algebra carrying `σ` to the symplectic adjoint identifies `Spin(Q)` with the symplectic group, in
-  dimensions one to five, via `CliffordAlgebra.evenUnitaryGroupEquivSymplecticGroup`.
+* {forward}`CliffordAlgebra.spinGroupEquivSymplecticGroup`: an algebra isomorphism from $`C_0` to a
+  matrix algebra carrying $`\sigma` to the symplectic adjoint identifies $`\operatorname{Spin}(Q)`
+  with the symplectic group, in dimensions one to five, via
+  {name}`CliffordAlgebra.evenUnitaryGroupEquivSymplecticGroup`.
 
 ## Main results
 
-* `CliffordAlgebra.exists_algEquiv_reverseEven_eq_neg_J_mul_transpose_mul_J`: in dimension five, a
-  splitting `C₀ ≃ M₄(K)` can be replaced by one carrying `σ` to the symplectic adjoint.
-* `CliffordAlgebra.exists_algEquiv_reverseEven_eq_neg_J_mul_transpose_mul_J_iff`: such a
-  reversal-compatible symplectic matrix model exists exactly when `C₀` splits.
-* `CliffordAlgebra.exists_spinGroupEquivSymplecticGroup_of_finrank_eq_five`: if `C₀` splits in
-  dimension five, then `Spin(Q) ≅ Sp₄(K)`.
-* `CliffordAlgebra.exists_algEquiv_reverseEven_baseChange_eq_neg_J_mul_transpose_mul_J`: in
-  dimension five, over every separably closed extension `L`, reversal on `C₀ ⊗ L` is the
-  symplectic adjoint for a suitable splitting `C₀ ⊗ L ≃ M₄(L)`.
-* `CliffordAlgebra.exists_injective_spinGroup_symplecticGroup_of_finrank_eq_five`: in dimension
-  five, `Spin(Q)` is the subgroup of `Sp₄(L)` of matrices whose preimage under such a splitting is
-  defined over `K`.
+* {forward}`CliffordAlgebra.exists_algEquiv_reverseEven_eq_neg_J_mul_transpose_mul_J`: in dimension
+  five, a splitting $`C_0 \simeq M_4(K)` can be replaced by one carrying $`\sigma` to the symplectic
+  adjoint.
+* {forward}`CliffordAlgebra.exists_algEquiv_reverseEven_eq_neg_J_mul_transpose_mul_J_iff`: such a
+  reversal-compatible symplectic matrix model exists exactly when $`C_0` splits.
+* {forward}`CliffordAlgebra.exists_spinGroupEquivSymplecticGroup_of_finrank_eq_five`: if $`C_0`
+  splits in dimension five, then $`\operatorname{Spin}(Q) \cong \operatorname{Sp}_4(K)`.
+* {forward}`CliffordAlgebra.exists_algEquiv_reverseEven_baseChange_eq_neg_J_mul_transpose_mul_J`: in
+  dimension five, over every separably closed extension $`L`, reversal on $`C_0 \otimes L` is the
+  symplectic adjoint for a suitable splitting $`C_0 \otimes L \simeq M_4(L)`.
+* {forward}`CliffordAlgebra.exists_injective_spinGroup_symplecticGroup_of_finrank_eq_five`: in
+  dimension five, $`\operatorname{Spin}(Q)` is the subgroup of $`\operatorname{Sp}_4(L)` of matrices
+  whose preimage under such a splitting is defined over $`K`.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §8.D and
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §8.D and
   §15.C.
 -/
 
@@ -81,9 +90,10 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [Invertible (2 : 
   {l : Type*} [Fintype l] [DecidableEq l]
 
 /-- In dimensions one to five, an algebra isomorphism from the even Clifford algebra to a matrix
-algebra of even size which carries reversal to the symplectic adjoint `X ↦ -(J Xᵀ J)` identifies
-`Spin(Q)` with the symplectic group. In dimension five this is `Spin₅ ≅ Sp₄` for split `C₀`
-(`CliffordAlgebra.exists_spinGroupEquivSymplecticGroup_of_finrank_eq_five`). -/
+algebra of even size which carries reversal to the symplectic adjoint $`X \mapsto -(J X^T J)`
+identifies $`\operatorname{Spin}(Q)` with the symplectic group. In dimension five this is
+$`\operatorname{Spin}_5 \cong \operatorname{Sp}_4` for split $`C_0`
+({forward}`CliffordAlgebra.exists_spinGroupEquivSymplecticGroup_of_finrank_eq_five`). -/
 noncomputable def spinGroupEquivSymplecticGroup (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     (hV0 : 0 < finrank K V) (hV : finrank K V ≤ 5)
     (e : even Q ≃ₐ[K] Matrix (l ⊕ l) (l ⊕ l) K)
@@ -128,10 +138,10 @@ theorem coe_spinGroupEquivSymplecticGroup_symm_apply (Q : QuadraticForm K V)
   rw [MulEquiv.apply_symm_apply] at h
   simp [h]
 
-/-- **Reversal is a symplectic involution in dimension five.** For a quadratic form on a
-five-dimensional space whose even Clifford algebra splits, `C₀ ≃ M₄(K)`, there is an algebra
-isomorphism `C₀ ≃ M₄(K)` carrying reversal to the standard symplectic adjoint
-`X ↦ J⁻¹ Xᵀ J = -(J Xᵀ J)`. -/
+/-- *Reversal is a symplectic involution in dimension five.* For a quadratic form on a
+five-dimensional space whose even Clifford algebra splits, $`C_0 \simeq M_4(K)`, there is an algebra
+isomorphism $`C_0 \simeq M_4(K)` carrying reversal to the standard symplectic adjoint
+$`X \mapsto J^{-1} X^T J = -(J X^T J)`. -/
 theorem exists_algEquiv_reverseEven_eq_neg_J_mul_transpose_mul_J (Q : QuadraticForm K V)
     (hV : finrank K V = 5) (e : even Q ≃ₐ[K] Matrix (Fin 4) (Fin 4) K) :
     ∃ e' : even Q ≃ₐ[K] Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) K,
@@ -175,9 +185,9 @@ theorem exists_algEquiv_reverseEven_eq_neg_J_mul_transpose_mul_J (Q : QuadraticF
     obtain rfl : m = 2 := by rw [Fintype.card_fin] at hm; omega
     exact ⟨e.trans ψ, fun x => by rw [AlgEquiv.trans_apply, ← hφe, hφC, hψ, AlgEquiv.trans_apply]⟩
 
-/-- **The dimension-five symplectic model is split exactly when the even Clifford algebra is.**
-For a five-dimensional quadratic space, there is a matrix model carrying Clifford reversal to
-the standard symplectic adjoint if and only if the even Clifford algebra splits, `C₀ ≃ M₄(K)`. -/
+/-- *The dimension-five symplectic model is split exactly when the even Clifford algebra is.* For a
+five-dimensional quadratic space, there is a matrix model carrying Clifford reversal to the standard
+symplectic adjoint if and only if the even Clifford algebra splits, $`C_0 \simeq M_4(K)`. -/
 theorem exists_algEquiv_reverseEven_eq_neg_J_mul_transpose_mul_J_iff
     (Q : QuadraticForm K V) (hV : finrank K V = 5) :
     (∃ e : even Q ≃ₐ[K] Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) K,
@@ -186,9 +196,9 @@ theorem exists_algEquiv_reverseEven_eq_neg_J_mul_transpose_mul_J_iff
   ⟨fun ⟨e, _⟩ => ⟨e.trans (Matrix.reindexAlgEquiv K K finSumFinEquiv)⟩,
     fun ⟨e⟩ => exists_algEquiv_reverseEven_eq_neg_J_mul_transpose_mul_J Q hV e⟩
 
-/-- **Split `Spin₅` is `Sp₄`.** For a nondegenerate quadratic form on a five-dimensional space
-whose even Clifford algebra splits, `C₀ ≃ M₄(K)`, the group `Spin(Q)` is isomorphic to the
-symplectic group `Sp₄(K)`. -/
+/-- *Split $`\operatorname{Spin}_5` is $`\operatorname{Sp}_4`.* For a nondegenerate quadratic form
+on a five-dimensional space whose even Clifford algebra splits, $`C_0 \simeq M_4(K)`, the group
+$`\operatorname{Spin}(Q)` is isomorphic to the symplectic group $`\operatorname{Sp}_4(K)`. -/
 theorem exists_spinGroupEquivSymplecticGroup_of_finrank_eq_five (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (hV : finrank K V = 5)
     (hsplit : Nonempty (even Q ≃ₐ[K] Matrix (Fin 4) (Fin 4) K)) :
@@ -201,10 +211,11 @@ section BaseChange
 
 variable (L : Type*) [Field L] [Algebra K L] [IsSepClosed L]
 
-/-- **Reversal is a symplectic involution in dimension five**, with no splitting hypothesis. For
-a nondegenerate quadratic form on a five-dimensional space and any separably closed extension
-`L / K`, the even Clifford algebra of the extended form is isomorphic to `M₄(L)` by an isomorphism
-carrying reversal to the standard symplectic adjoint `X ↦ J⁻¹ Xᵀ J = -(J Xᵀ J)`. -/
+/-- *Reversal is a symplectic involution in dimension five*, with no splitting hypothesis. For a
+nondegenerate quadratic form on a five-dimensional space and any separably closed extension
+$`L / K`, the even Clifford algebra of the extended form is isomorphic to $`M_4(L)` by an
+isomorphism carrying reversal to the standard symplectic adjoint
+$`X \mapsto J^{-1} X^T J = -(J X^T J)`. -/
 theorem exists_algEquiv_reverseEven_baseChange_eq_neg_J_mul_transpose_mul_J
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) (hV : finrank K V = 5) :
     ∃ e : even (Q.baseChange L) ≃ₐ[L] Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) L,
@@ -227,12 +238,14 @@ theorem exists_algEquiv_reverseEven_baseChange_eq_neg_J_mul_transpose_mul_J
       TauCeti.CliffordAlgebra.deg_even_of_finrank_eq_five hVL]
   exact exists_algEquiv_reverseEven_eq_neg_J_mul_transpose_mul_J (Q.baseChange L) hVL e
 
-/-- **`Spin₅` is a twisted form of `Sp₄`.** For a nondegenerate quadratic form on a
-five-dimensional space and any separably closed extension `L / K`, there are a splitting
-`e : C₀ ⊗ L ≃ M₄(L)` carrying reversal to the symplectic adjoint and an injective homomorphism
-`f : Spin(Q) → Sp₄(L)` with `e⁻¹ (f s)` the scalar extension of `s`. Its image consists of exactly
-those symplectic matrices `g` for which `e⁻¹ g` comes from `C₀`, so `Spin(Q)` is the group
-`Sp(C₀, σ)` of `K`-rational points of `Sp₄(L)` for the `K`-structure `C₀ ⊆ C₀ ⊗ L`. -/
+/-- *$`\operatorname{Spin}_5` is a twisted form of $`\operatorname{Sp}_4`.* For a nondegenerate
+quadratic form on a five-dimensional space and any separably closed extension $`L / K`, there are a
+splitting $`e : C_0 \otimes L \simeq M_4(L)` carrying reversal to the symplectic adjoint and an
+injective homomorphism $`f : \operatorname{Spin}(Q) \to \operatorname{Sp}_4(L)` with $`e^{-1}(f(s))`
+the scalar extension of $`s`. Its image consists of exactly those symplectic matrices $`g` for which
+$`e^{-1} g` comes from $`C_0`, so $`\operatorname{Spin}(Q)` is the group
+$`\operatorname{Sp}(C_0, \sigma)` of {lean}`K`-rational points of $`\operatorname{Sp}_4(L)` for the
+{lean}`K`-structure $`C_0 \subseteq C_0 \otimes L`. -/
 theorem exists_injective_spinGroup_symplecticGroup_of_finrank_eq_five
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) (hV : finrank K V = 5) :
     ∃ (e : even (Q.baseChange L) ≃ₐ[L] Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) L)

@@ -10,66 +10,77 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Center
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Transvection
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spin groups of polarized six-dimensional quadratic spaces
 
-Let `(V, Q)` be a six-dimensional quadratic space with a polarization `V = W ⊕ W'` into two
+Let $`(V, Q)` be a six-dimensional quadratic space with a polarization $`V = W \oplus W'` into two
 isotropic subspaces of dimension three, over a field of characteristic not two. The even Clifford
-algebra acts on the even half `S⁺ = ⋀ᵉᵛᵉⁿ W` of the Fock module, a space of dimension four. This
-file proves that this half-spin action identifies `Spin(Q)` with the special linear group of
-`S⁺`:
+algebra acts on the even half $`S^+ = \bigwedge^{\mathrm{even}} W` of the Fock module, a space of
+dimension four. This file proves that this half-spin action identifies $`\operatorname{Spin}(Q)`
+with the special linear group of $`S^+`:
 
-* every Spin element acts on `S⁺` with determinant one;
-* every endomorphism of `S⁺` of determinant one is the action of a Spin element.
+* every Spin element acts on $`S^+` with determinant one;
+* every endomorphism of $`S^+` of determinant one is the action of a Spin element.
 
 In the matrix-product model of the even Clifford algebra of three hyperbolic planes,
-`TauCeti.hyperbolicSixEvenUnitaryEquivGeneralLinear` identifies the reverse-unitary group
-`U(C₀, σ)` with `GL₄(K)`. Under that identification `Spin(Q)` is exactly the determinant-one
-subgroup, so `Spin(Q) ≅ SL₄(K)`. Over `ℚ` this is the split rational witness that the inclusion
-`Spin(Q) ≤ U(C₀, σ)` is strict in dimension six, with `U(C₀, σ) ≅ GL₄(ℚ)` and `Spin(Q) ≅ SL₄(ℚ)`.
+{name}`TauCeti.hyperbolicSixEvenUnitaryEquivGeneralLinear` identifies the reverse-unitary group
+$`U(C_0, \sigma)` with $`\operatorname{GL}_4(K)`. Under that identification
+$`\operatorname{Spin}(Q)` is exactly the determinant-one subgroup, so
+$`\operatorname{Spin}(Q) \cong \operatorname{SL}_4(K)`. Over $`\mathbb{Q}` this is the split
+rational witness that the inclusion $`\operatorname{Spin}(Q) \le U(C_0, \sigma)` is strict in
+dimension six, with $`U(C_0, \sigma) \cong \operatorname{GL}_4(\mathbb{Q})` and
+$`\operatorname{Spin}(Q) \cong \operatorname{SL}_4(\mathbb{Q})`.
 
 ## The argument
 
-Write `e₀, e₁, e₂` for a basis of `W`. The even half `S⁺` has basis `1, e₀e₁, e₀e₂, e₁e₂`. A vector
-`v = w + w'` acts on the Fock module `⋀W` by `s ↦ w ∧ s + ⌊w'⌋ s`. Fix `v₀ = e₀ + f₀`, where `f₀`
-is the vector of `W'` dual to `e₀`, so that `Q v₀ = 1`. The actions of `ι v₀ * ι v` and of
-`ι v * ι v₀` on `S⁺` are explicit four-by-four matrices whose entries are the coordinates of `v`,
-and each has determinant `(Q v) ^ 2`. Since `ι v₀ * ι v₀ = 1`, the action of `ι u * ι v` therefore
-has determinant `(Q u) ^ 2 * (Q v) ^ 2`. Mathlib's Lipschitz group consists of products of vectors
-(`CliffordAlgebra.mem_lipschitzGroup_iff_exists_list`), so a Spin element acts on `S⁺` with
+Write $`e_0, e_1, e_2` for a basis of $`W`. The even half $`S^+` has basis
+$`1, e_0e_1, e_0e_2, e_1e_2`. A vector $`v = w + w'` acts on the Fock module $`\bigwedge W` by
+$`s \mapsto w \land s + \lfloor w'\rfloor s`. Fix $`v_0 = e_0 + f_0`, where $`f_0` is the vector of
+$`W'` dual to $`e_0`, so that $`Q v_0 = 1`. The actions of $`\iota(v_0) \cdot \iota(v)` and of
+$`\iota(v) \cdot \iota(v_0)` on $`S^+` are explicit four-by-four matrices whose entries are the
+coordinates of $`v`, and each has determinant $`(Q v)^2`. Since $`\iota(v_0) \cdot \iota(v_0) = 1`,
+the action of $`\iota(u) \cdot \iota(v)` therefore has determinant $`(Q u)^2 \cdot (Q v)^2`.
+Mathlib's Lipschitz group consists of products of vectors
+({name}`CliffordAlgebra.mem_lipschitzGroup_iff_exists_list`), so a Spin element acts on $`S^+` with
 determinant the square of its reverse norm, which is one.
 
-Conversely, the canonical Spin lifts `1 + ι w * ι u` of the Eichler transvections, for `u` and
-`w` among the basis vectors of `W` and `W'`, act on `S⁺` as the twelve elementary transvections in
-the basis above. These generate the special linear group.
+Conversely, the canonical Spin lifts $`1 + \iota(w) \cdot \iota(u)` of the Eichler transvections,
+for $`u` and $`w` among the basis vectors of $`W` and $`W'`, act on $`S^+` as the twelve elementary
+transvections in the basis above. These generate the special linear group.
 
 ## Main results
 
-* `TauCeti.det_spinPlusAction_spinGroupToEven`: a Spin element of a polarized six-dimensional
-  space acts on the even half-spin module with determinant one.
-* `TauCeti.exists_spinPlusAction_spinGroupToEven_eq_of_det_eq_one`: every determinant-one
+* {forward}`TauCeti.det_spinPlusAction_spinGroupToEven`: a Spin element of a polarized
+  six-dimensional space acts on the even half-spin module with determinant one.
+* {forward}`TauCeti.exists_spinPlusAction_spinGroupToEven_eq_of_det_eq_one`: every determinant-one
   endomorphism of the even half-spin module is the action of a Spin element.
-* `TauCeti.spinSixTransvectionLift`: a specified Spin lift of each elementary transvection,
+* {forward}`TauCeti.spinSixTransvectionLift`: a specified Spin lift of each elementary transvection,
   with its half-spin matrix and vector action computed explicitly. It is the Clifford element
-  `1 + ι w * ι u` for two orthogonal vectors (`TauCeti.coe_spinSixTransvectionLift` and
-  `TauCeti.polar_spinSixTransvectionVectors_eq_zero`).
-* `TauCeti.mem_range_spinGroupToEvenUnitary_iff_det_hyperbolicSixEvenUnitaryEquivGeneralLinear`:
+  $`1 + \iota(w) \cdot \iota(u)` for two orthogonal vectors
+  ({forward}`TauCeti.coe_spinSixTransvectionLift` and
+  {forward}`TauCeti.polar_spinSixTransvectionVectors_eq_zero`).
+* {forward}`TauCeti.mem_range_spinGroupToEvenUnitary_iff_det_hyperbolicSixEvenUnitaryEquivGeneralLinear`:
   for three hyperbolic planes, an even unitary element lies in Spin exactly when its image in
-  `GL₄(K)` has determinant one.
-* `TauCeti.hyperbolicSixSpinEquivSpecialLinear`: the Spin group of three hyperbolic planes is
-  `SL₄(K)`, compatibly with `TauCeti.hyperbolicSixEvenUnitaryEquivGeneralLinear`; it specializes
-  the polarized construction below.
-* `TauCeti.spinGroupEquivSpecialLinearGroupOfFinrankEqSix`: the Spin-to-`SL₄` equivalence for a
-  polarized six-dimensional quadratic space.
-* `TauCeti.coe_spinGroupEquivSpecialLinearGroupOfFinrankEqSix_apply`: its matrix formula in the
-  basis `TauCeti.spinPlusFinBasisOfFinrankEqSix` used by `Algebra.endAlgEquivMatrix`.
+  $`\operatorname{GL}_4(K)` has determinant one.
+* {forward}`TauCeti.hyperbolicSixSpinEquivSpecialLinear`: the Spin group of three hyperbolic planes
+  is $`\operatorname{SL}_4(K)`, compatibly with
+  {name}`TauCeti.hyperbolicSixEvenUnitaryEquivGeneralLinear`; it specializes the polarized
+  construction below.
+* {forward}`TauCeti.spinGroupEquivSpecialLinearGroupOfFinrankEqSix`: the
+  Spin-to-$`\operatorname{SL}_4` equivalence for a polarized six-dimensional quadratic space.
+* {forward}`TauCeti.coe_spinGroupEquivSpecialLinearGroupOfFinrankEqSix_apply`: its matrix formula in
+  the basis {name}`TauCeti.spinPlusFinBasisOfFinrankEqSix` used by
+  {name (full := TauCeti.Algebra.endAlgEquivMatrix)}`Algebra.endAlgEquivMatrix`.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15.D.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 20.
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §15.D.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 20.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
 -/
 
 public section
@@ -88,7 +99,7 @@ section Monomials
 
 variable {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- The ordered even monomials `1, e₀e₁, e₀e₂, e₁e₂`. -/
+/-- The ordered even monomials $`1, e_0e_1, e_0e_2, e_1e_2`. -/
 noncomputable def _root_.Module.Basis.spinSixEvenMonomial (b : Basis (Fin 3) R M) :
     Fin 4 → ExteriorAlgebra R M :=
   ![1, ExteriorAlgebra.ι R (b 0) * ExteriorAlgebra.ι R (b 1),
@@ -193,8 +204,8 @@ section FockModel
 
 variable {M : Type*} [AddCommGroup M] [Module K M] (b : Basis (Fin 3) K M)
 
-/-- The action `s ↦ x ∧ s + ⌊d⌋ s` of a vector on a Fock module, with creation part `x` and
-annihilation part `d`. -/
+/-- The action $`s \mapsto x \land s + \lfloor d\rfloor s` of a vector on a Fock module, with
+creation part {lean}`x` and annihilation part {lean}`d`. -/
 private noncomputable def fockAction (x : M) (d : Dual K M) (s : ExteriorAlgebra K M) :
     ExteriorAlgebra K M :=
   ExteriorAlgebra.ι K x * s + contractLeft d s
@@ -260,7 +271,7 @@ attribute [local simp] add_mul mul_add mul_sub sub_mul mul_assoc smul_mul_assoc 
   ι_two_mul_ι_zero ι_two_mul_ι_one Basis.coord_apply Basis.repr_self Finsupp.single_apply
   Algebra.algebraMap_eq_smul_one
 
-/-! The four columns of the action of `v₀ = e₀ + f₀` after a vector with parts `x` and `d`. -/
+/-! The four columns of the action of $`v_0 = e_0 + f_0` after a vector with parts $`x` and $`d`. -/
 
 private theorem fockAction_base_fockAction_one (x : M) (d : Dual K M) :
     fockAction (b 0) (b.coord 0) (fockAction x d 1) =
@@ -298,7 +309,7 @@ private theorem fockAction_base_fockAction_one_two (x : M) (d : Dual K M) :
   simp
   module
 
-/-! The four columns of the action of a vector with parts `x` and `d` after `v₀ = e₀ + f₀`. -/
+/-! The four columns of the action of a vector with parts $`x` and $`d` after $`v_0 = e_0 + f_0`. -/
 
 private theorem fockAction_fockAction_base_one (x : M) (d : Dual K M) :
     fockAction x d (fockAction (b 0) (b.coord 0) 1) =
@@ -378,7 +389,7 @@ private theorem finrank_evenOdd_zero_eq_four :
 
 variable {N : Submodule K (ExteriorAlgebra K M)} (hN : N = evenOdd (0 : QuadraticForm K M) 0)
 
-/-- The basis `1, e₀e₁, e₀e₂, e₁e₂` of the even half. -/
+/-- The basis $`1, e_0e_1, e_0e_2, e_1e_2` of the even half. -/
 noncomputable def _root_.Module.Basis.spinSixEvenMonomialBasis : Basis (Fin 4) K N :=
   basisOfLinearIndependentOfCardEqFinrank
     (b := fun j ↦ (⟨b.spinSixEvenMonomial j, hN ▸ evenMonomial_mem b j⟩ : N))
@@ -391,16 +402,16 @@ theorem _root_.Module.Basis.coe_spinSixEvenMonomialBasis (j : Fin 4) :
     (b.spinSixEvenMonomialBasis hN j : ExteriorAlgebra K M) = b.spinSixEvenMonomial j := by
   simp [Module.Basis.spinSixEvenMonomialBasis]
 
-/-- The matrix of the action of `v₀ = e₀ + f₀` after a vector with coordinates `X` in `W` and
-`C` in `W'`. -/
+/-- The matrix of the action of $`v_0 = e_0 + f_0` after a vector with coordinates {lean}`X` in $`W`
+and {lean}`C` in $`W'`. -/
 private def baseAfterMatrix (X C : Fin 3 → K) : Matrix (Fin 4) (Fin 4) K :=
   !![X 0, -C 1, -C 2, 0;
      X 1, C 0, 0, -C 2;
      X 2, 0, C 0, C 1;
      0, X 2, -X 1, X 0]
 
-/-- The matrix of the action of a vector with coordinates `X` in `W` and `C` in `W'` after
-`v₀ = e₀ + f₀`. -/
+/-- The matrix of the action of a vector with coordinates {lean}`X` in $`W` and {lean}`C` in $`W'`
+after $`v_0 = e_0 + f_0`. -/
 private def baseBeforeMatrix (X C : Fin 3 → K) : Matrix (Fin 4) (Fin 4) K :=
   !![C 0, C 1, C 2, 0;
      -X 1, X 0, 0, C 2;
@@ -468,10 +479,10 @@ section Polarization
 variable {V : Type*} [AddCommGroup V] [Module K V] {Q : QuadraticForm K V}
   (P : SpinPolarizationData Q) (hline : P.line = ⊥) (b : Basis (Fin 3) K P.W)
 
-/-- The component of a vector in the isotropic summand `W`. -/
+/-- The component of a vector in the isotropic summand $`W`. -/
 private noncomputable def creationPart (v : V) : P.W := (P.decompositionEquiv.symm v).1.1
 
-/-- The functional on `W` given by the component of a vector in `W'`. -/
+/-- The functional on $`W` given by the component of a vector in $`W'`. -/
 private noncomputable def annihilationPart (v : V) : Dual K P.W :=
   P.pairingEquiv (P.decompositionEquiv.symm v).1.2
 
@@ -507,7 +518,7 @@ private theorem annihilationPart_neg (v : V) :
     annihilationPart P (-v) = -annihilationPart P v := by
   simp [annihilationPart]
 
-/-- The vector `v₀ = e₀ + f₀`, of norm one. -/
+/-- The vector $`v_0 = e_0 + f_0`, of norm one. -/
 private noncomputable def baseVector : V := (b 0 : V) + (P.dualVector b 0 : V)
 
 private theorem creationPart_baseVector : creationPart P (baseVector P b) = b 0 := by
@@ -581,8 +592,8 @@ section BasisDeterminant
 
 include b
 
-/-- **The half-spin determinant of a product of two vectors**: `ι u * ι v` acts on `S⁺` with
-determinant `(Q u) ^ 2 * (Q v) ^ 2`. -/
+/-- *The half-spin determinant of a product of two vectors*: $`\iota(u) \cdot \iota(v)` acts on
+$`S^+` with determinant {lean}`(Q u) ^ 2 * (Q v) ^ 2`. -/
 private theorem det_spinPlusAction_vectorPair (u v : V) :
     LinearMap.det (spinPlusAction Q P hline ((even.ι Q).bilin u v)) = Q u ^ 2 * Q v ^ 2 := by
   rw [vectorPair_eq_mul P hline b, map_mul, map_mul LinearMap.det,
@@ -655,9 +666,9 @@ end BasisDeterminant
 
 variable [Invertible (2 : K)]
 
-/-- **Spin acts on the even half-spin module with determinant one.** For a polarization of a
-six-dimensional quadratic space, every element of `Spin(Q)` acts on `S⁺ = ⋀ᵉᵛᵉⁿ W` by an
-endomorphism of determinant one. -/
+/-- *Spin acts on the even half-spin module with determinant one.* For a polarization of a
+six-dimensional quadratic space, every element of $`\operatorname{Spin}(Q)` acts on
+$`S^+ = \bigwedge^{\mathrm{even}} W` by an endomorphism of determinant one. -/
 theorem det_spinPlusAction_spinGroupToEven (hW : finrank K P.W = 3) (s : spinGroup Q) :
     LinearMap.det (spinPlusAction Q P hline (spinGroupToEven Q s)) = 1 :=
   have : Module.Finite K P.W := Module.finite_of_finrank_pos (by omega)
@@ -685,8 +696,9 @@ section Transvections
 attribute [local simp] baseAfterMatrix baseBeforeMatrix Matrix.transvection Matrix.one_apply
   Matrix.single_apply Finsupp.single_apply
 
-/-! Creation pairs `ι (c • e_a') * ι e_a` move the vacuum `1` to `e_a' ∧ e_a`; annihilation pairs
-move `e_a ∧ e_a'` back to `1`; mixed pairs exchange two of `e₀e₁, e₀e₂, e₁e₂`. -/
+/-! Creation pairs $`\iota(c \cdot e_a') \cdot \iota(e_a)` move the vacuum $`1` to
+$`e_a' \land e_a`; annihilation pairs move $`e_a \land e_a'` back to $`1`; mixed pairs exchange two
+of $`e_0e_1, e_0e_2, e_1e_2`. -/
 
 /-- The canonical Spin lift of an elementary transvection on the even half-spin module of a
 polarized six-dimensional quadratic space. -/
@@ -704,8 +716,8 @@ theorem spinSixTransvectionLift_zero {i j : Fin 4} (hij : i ≠ j) :
   rw [spinSixTransvectionSecondVector_zero]
   exact Submodule.zero_mem _
 
-/-- The canonical lift is the Clifford element `1 + ι w * ι u` built from its two transvection
-vectors. -/
+/-- The canonical lift is the Clifford element $`1 + \iota(w) \cdot \iota(u)` built from its two
+transvection vectors. -/
 @[simp]
 theorem coe_spinSixTransvectionLift {i j : Fin 4} (hij : i ≠ j) (c : K) :
     (spinSixTransvectionLift P hline b hij c : CliffordAlgebra Q) =
@@ -858,9 +870,9 @@ private theorem exists_spinPlusAction_spinGroupToEven_eq_of_basis
       Matrix.SpecialLinearGroup (Fin 4) K) ∈ ψ.range := hrange ▸ Subgroup.mem_top _
   exact ⟨s, (LinearMap.toMatrix B B).injective (congrArg Subtype.val hs)⟩
 
-/-- **Every determinant-one endomorphism of the even half-spin module comes from Spin.** For a
+/-- *Every determinant-one endomorphism of the even half-spin module comes from Spin.* For a
 polarization of a six-dimensional quadratic space, the canonical Spin lifts of the Eichler
-transvections act on `S⁺` as the elementary transvections of a basis, which generate the special
+transvections act on $`S^+` as the elementary transvections of a basis, which generate the special
 linear group. -/
 theorem exists_spinPlusAction_spinGroupToEven_eq_of_det_eq_one (hW : finrank K P.W = 3)
     (f : Module.End K (spinPlus Q P)) (hf : LinearMap.det f = 1) :
@@ -910,15 +922,15 @@ private theorem spinGroupToSpecialLinear_bijective (P : SpinPolarizationData Q)
       ((LinearMap.det_toLin b _).trans A.det_coe)
     exact ⟨s, Subtype.ext <| (LinearMap.toMatrix b b).eq_symm_apply.mp hs⟩
 
-/-- **The Spin group of a polarized six-dimensional quadratic space is `SL₄(K)`.** A Spin element
-goes to the matrix of its action on the even half-spin module `S⁺` in the basis
-`TauCeti.spinPlusFinBasisOfFinrankEqSix`; see
-`TauCeti.coe_spinGroupEquivSpecialLinearGroupOfFinrankEqSix_apply`. By
-`TauCeti.coe_evenUnitaryGroupEquivGeneralLinearOfFinrankEqSix_spinGroupToEvenUnitary_apply`, this
-matrix is the first factor of the element's image in the matrix model of the even Clifford
+/-- *The Spin group of a polarized six-dimensional quadratic space is $`\operatorname{SL}_4(K)`.* A
+Spin element goes to the matrix of its action on the even half-spin module $`S^+` in the basis
+{name}`TauCeti.spinPlusFinBasisOfFinrankEqSix`; see
+{forward}`TauCeti.coe_spinGroupEquivSpecialLinearGroupOfFinrankEqSix_apply`. By
+{name}`TauCeti.coe_evenUnitaryGroupEquivGeneralLinearOfFinrankEqSix_spinGroupToEvenUnitary_apply`,
+this matrix is the first factor of the element's image in the matrix model of the even Clifford
 algebra, so on Spin the equivalence agrees with
-`AlgEquiv.evenUnitaryGroupEquivGeneralLinearOfFinrankEqSix`. For three hyperbolic planes it is
-`TauCeti.hyperbolicSixSpinEquivSpecialLinear`. -/
+{name}`AlgEquiv.evenUnitaryGroupEquivGeneralLinearOfFinrankEqSix`. For three hyperbolic planes it is
+{forward}`TauCeti.hyperbolicSixSpinEquivSpecialLinear`. -/
 noncomputable def spinGroupEquivSpecialLinearGroupOfFinrankEqSix (P : SpinPolarizationData Q)
     (hV : finrank K V = 6) :
     spinGroup Q ≃* Matrix.SpecialLinearGroup (Fin 4) K :=
@@ -926,9 +938,9 @@ noncomputable def spinGroupEquivSpecialLinearGroupOfFinrankEqSix (P : SpinPolari
     (spinGroupToSpecialLinear_bijective P hV)
 
 /-- The polarized Spin-to-special-linear equivalence sends a Spin element to the matrix of its
-action on the even half-spin module in the basis `TauCeti.spinPlusFinBasisOfFinrankEqSix`. As a
-simp lemma it has low priority, so that specialized rules such as
-`TauCeti.coe_hyperbolicSixSpinEquivSpecialLinear_apply` apply first. -/
+action on the even half-spin module in the basis {name}`TauCeti.spinPlusFinBasisOfFinrankEqSix`. As
+a simp lemma it has low priority, so that specialized rules such as
+{forward}`TauCeti.coe_hyperbolicSixSpinEquivSpecialLinear_apply` apply first. -/
 @[simp low]
 theorem coe_spinGroupEquivSpecialLinearGroupOfFinrankEqSix_apply (P : SpinPolarizationData Q)
     (hV : finrank K V = 6) (s : spinGroup Q) :
@@ -972,10 +984,12 @@ private theorem hyperbolicSixEvenUnitaryEquivGeneralLinear_eq_of_spinPlusAction_
     coe_hyperbolicSixEvenUnitaryEquivGeneralLinear_apply]
   simp only [hx, hy, h]
 
-/-- **Spin is the determinant-one part of the even unitary group of three hyperbolic planes.**
-Under the identification `U(C₀, σ) ≅ GL₄(K)` by the first half-spin factor, an even unitary
-element lies in `Spin(Q)` exactly when its matrix has determinant one. For the isomorphism
-`Spin(Q) ≅ SL₄(K)` itself, see `TauCeti.hyperbolicSixSpinEquivSpecialLinear`. -/
+/-- *Spin is the determinant-one part of the even unitary group of three hyperbolic planes.* Under
+the identification $`U(C_0, \sigma) \cong \operatorname{GL}_4(K)` by the first half-spin factor, an
+even unitary element lies in $`\operatorname{Spin}(Q)` exactly when its matrix has determinant one.
+For the isomorphism $`\operatorname{Spin}(Q) \cong \operatorname{SL}_4(K)` itself, see
+{forward}`TauCeti.hyperbolicSixSpinEquivSpecialLinear`.
+-/
 theorem mem_range_spinGroupToEvenUnitary_iff_det_hyperbolicSixEvenUnitaryEquivGeneralLinear
     (x : evenUnitaryGroup (splitEvenForm K 3)) :
     x ∈ (spinGroupToEvenUnitary (splitEvenForm K 3)).range ↔
@@ -992,24 +1006,27 @@ theorem mem_range_spinGroupToEvenUnitary_iff_det_hyperbolicSixEvenUnitaryEquivGe
       (hyperbolicSixEvenUnitaryEquivGeneralLinear_eq_of_spinPlusAction_eq K ?_)⟩
     simpa only [evenUnitaryGroupEvenPart_spinGroupToEvenUnitary_apply] using hs
 
-/-- **The Spin group of three hyperbolic planes is `SL₄(K)`.** This is
-`TauCeti.spinGroupEquivSpecialLinearGroupOfFinrankEqSix` for the canonical split polarization, so a
-Spin element goes to the matrix of its even half-spin action in
-`TauCeti.spinSixHalfSpinStandardBasis`. By `TauCeti.coe_hyperbolicSixSpinEquivSpecialLinear_apply`
-it is the restriction of `TauCeti.hyperbolicSixEvenUnitaryEquivGeneralLinear` to Spin, so `Spin(Q)`
-is the determinant-one subgroup of the reverse-unitary group `U(C₀, σ) ≅ GL₄(K)`. Over `ℚ`, three
-hyperbolic planes give the split rational six-dimensional form, with `U(C₀, σ) ≅ GL₄(ℚ)` and
-`Spin(Q) ≅ SL₄(ℚ)`. -/
+/-- *The Spin group of three hyperbolic planes is $`\operatorname{SL}_4(K)`.* This is
+{name}`TauCeti.spinGroupEquivSpecialLinearGroupOfFinrankEqSix` for the canonical split polarization,
+so a Spin element goes to the matrix of its even half-spin action in
+{forward}`TauCeti.spinSixHalfSpinStandardBasis`. By
+{forward}`TauCeti.coe_hyperbolicSixSpinEquivSpecialLinear_apply` it is the restriction of
+{name}`TauCeti.hyperbolicSixEvenUnitaryEquivGeneralLinear` to Spin, so $`\operatorname{Spin}(Q)` is
+the determinant-one subgroup of the reverse-unitary group
+$`U(C_0, \sigma) \cong \operatorname{GL}_4(K)`. Over $`\mathbb{Q}`, three hyperbolic planes give the
+split rational six-dimensional form, with $`U(C_0, \sigma) \cong \operatorname{GL}_4(\mathbb{Q})`
+and $`\operatorname{Spin}(Q) \cong \operatorname{SL}_4(\mathbb{Q})`. -/
 noncomputable abbrev hyperbolicSixSpinEquivSpecialLinear :
     spinGroup (splitEvenForm K 3) ≃* Matrix.SpecialLinearGroup (Fin 4) K :=
   spinGroupEquivSpecialLinearGroupOfFinrankEqSix (splitEvenPolarization K 3)
     (finrank_splitEvenSpace K 3)
 
-/-- The Spin equivalence is the general linear equivalence of the even unitary group, read on
-Spin elements: the matrix of a Spin element is the first factor of its image in the matrix-product
-model `TauCeti.hyperbolicSixEvenEquivMatrixProd`. Compare
-`TauCeti.coe_spinGroupEquivSpecialLinearGroupOfFinrankEqSix_apply`, which gives the same matrix as
-the matrix of the even half-spin action in `TauCeti.spinSixHalfSpinStandardBasis`. -/
+/-- The Spin equivalence is the general linear equivalence of the even unitary group, read on Spin
+elements: the matrix of a Spin element is the first factor of its image in the matrix-product model
+{name}`TauCeti.hyperbolicSixEvenEquivMatrixProd`. Compare
+{name}`TauCeti.coe_spinGroupEquivSpecialLinearGroupOfFinrankEqSix_apply`, which gives the same
+matrix as the matrix of the even half-spin action in
+{forward}`TauCeti.spinSixHalfSpinStandardBasis`. -/
 @[simp]
 theorem coe_hyperbolicSixSpinEquivSpecialLinear_apply (s : spinGroup (splitEvenForm K 3)) :
     (hyperbolicSixSpinEquivSpecialLinear K s : Matrix (Fin 4) (Fin 4) K) =
@@ -1024,19 +1041,20 @@ noncomputable abbrev spinSixHalfSpinMonomialBasis :
     Basis (Fin 4) K (spinPlus (splitEvenForm K 3) (splitEvenPolarization K 3)) :=
   (splitEvenBasis K 3).spinSixEvenMonomialBasis (spinPlus_def _)
 
-/-- The basis `TauCeti.spinPlusFinBasisOfFinrankEqSix` of the even half-spin module of three
-hyperbolic planes: `TauCeti.hyperbolicSixSpinEquivSpecialLinear` sends a Spin element to the matrix
-of its half-spin action in this basis. Unlike `TauCeti.spinSixHalfSpinMonomialBasis` it is not
-explicit; `TauCeti.spinSixBasisChange_conjugate_spinPlusAction` relates matrices in the two. -/
+/-- The basis {name}`TauCeti.spinPlusFinBasisOfFinrankEqSix` of the even half-spin module of three
+hyperbolic planes: {name}`TauCeti.hyperbolicSixSpinEquivSpecialLinear` sends a Spin element to the
+matrix of its half-spin action in this basis. Unlike {name}`TauCeti.spinSixHalfSpinMonomialBasis` it
+is not explicit; {forward}`TauCeti.spinSixBasisChange_conjugate_spinPlusAction` relates matrices in
+the two. -/
 noncomputable abbrev spinSixHalfSpinStandardBasis :
     Basis (Fin 4) K (spinPlus (splitEvenForm K 3) (splitEvenPolarization K 3)) :=
   spinPlusFinBasisOfFinrankEqSix (splitEvenPolarization K 3) (finrank_splitEvenSpace K 3)
 
-/-- Conjugating the matrix of a Spin element under `TauCeti.hyperbolicSixSpinEquivSpecialLinear`
-by the change of basis between `TauCeti.spinSixHalfSpinStandardBasis` and
-`TauCeti.spinSixHalfSpinMonomialBasis` gives the matrix of its even half-spin action in the
-monomial basis `1, e₀e₁, e₀e₂, e₁e₂`, where explicit matrices can be computed, as in
-`TauCeti.spinSixBasisChange_transvection`. -/
+/-- Conjugating the matrix of a Spin element under
+{name}`TauCeti.hyperbolicSixSpinEquivSpecialLinear` by the change of basis between
+{name}`TauCeti.spinSixHalfSpinStandardBasis` and {name}`TauCeti.spinSixHalfSpinMonomialBasis` gives
+the matrix of its even half-spin action in the monomial basis $`1, e_0e_1, e_0e_2, e_1e_2`, where
+explicit matrices can be computed, as in {forward}`TauCeti.spinSixBasisChange_transvection`. -/
 theorem spinSixBasisChange_conjugate_spinPlusAction (s : spinGroup (splitEvenForm K 3)) :
     (spinSixHalfSpinMonomialBasis K).toMatrix (spinSixHalfSpinStandardBasis K) *
         (hyperbolicSixSpinEquivSpecialLinear K s : Matrix (Fin 4) (Fin 4) K) *

@@ -12,6 +12,8 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Quaternion
 import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.CliffordGroup
 import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Four
 
+set_option doc.verso true
+
 /-!
 # Units of ternary even Clifford algebras
 
@@ -20,13 +22,13 @@ the Lipschitz group. Thus the full quaternion unit group, including units whose 
 squares, acts on the quadratic space. This is the input to the quaternion description of the
 special orthogonal group over the base field.
 
-The quaternion model in `CliffordAlgebra.exists_evenQuaternionEquiv_of_finrank_eq_three`
+The quaternion model in {name}`CliffordAlgebra.exists_evenQuaternionEquiv_of_finrank_eq_three`
 identifies reversal with conjugation. Its norm is a nonzero scalar, so conjugation by an even
 unit preserves the odd elements fixed by reversal, which in dimension three are the vectors.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §15.
 -/
 
 public section

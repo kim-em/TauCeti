@@ -13,39 +13,44 @@ import TauCeti.Algebra.Lie.HighestWeight.Weight.Lattice
 import TauCeti.LinearAlgebra.CliffordAlgebra.Bivector.Square
 import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Subalgebra
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Involution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weights of Kostant's module
 
-Let `L` be a Lie algebra with nondegenerate Killing form over a field of characteristic zero, with
-a splitting Cartan subalgebra `H`, and fix a base of its root system. For each root `α`, let
-`X_α = β(e_α, f_α)` be the Clifford bivector of root vectors `e_α ∈ L_α` and `f_α ∈ L_{-α}` with
-Killing pairing `1`. These vectors form a hyperbolic pair, so `X_α` is an involution, and the
-hyperbolic planes of distinct positive roots are mutually orthogonal, so the `X_α` commute. The
-quadratic lift of `h ∈ H` is
+Let $`L` be a Lie algebra with nondegenerate Killing form over a field of characteristic zero, with
+a splitting Cartan subalgebra $`H`, and fix a base of its root system. For each root $`\alpha`, let
+$`X_{\alpha} = \beta(e_{\alpha}, f_{\alpha})` be the Clifford bivector of root vectors
+$`e_{\alpha} \in L_{\alpha}` and $`f_{\alpha} \in L_{-\alpha}` with Killing pairing $`1`. These
+vectors form a hyperbolic pair, so $`X_{\alpha}` is an involution, and the hyperbolic planes of
+distinct positive roots are mutually orthogonal, so the $`X_{\alpha}` commute. The quadratic lift of
+$`h \in H` is
 
-`q(h) = 1 / 2 • ∑_{α > 0} α(h) • X_α`.
+$`q(h) = 1 / 2 \cdot \sum_{\alpha > 0} \alpha(h) \cdot X_{\alpha}`.
 
-Hence every joint eigenvalue of the lift of `H` on the Clifford algebra is `1 / 2 • ∑_{α > 0} ±α`:
-in Kostant's left-regular module, every weight has the form `ρ - ∑_{α ∈ S} α` for a set `S` of
-positive roots, with `ρ` the half-sum of the positive roots.
+Hence every joint eigenvalue of the lift of $`H` on the Clifford algebra is
+$`1 / 2 \cdot \sum_{\alpha > 0} \pm\alpha`: in Kostant's left-regular module, every weight has the
+form $`\rho - \sum_{\alpha \in S} \alpha` for a set $`S` of positive roots, with $`\rho` the
+half-sum of the positive roots.
 
-Such a weight lies below `ρ`, and this is what singles out `ρ` among the highest weights of the
-module. A highest weight `lam` is dominant integral, so if it has the same Casimir scalar as `ρ`,
-then `lam = ρ`.
+Such a weight lies below $`\rho`, and this is what singles out $`\rho` among the highest weights of
+the module. A highest weight $`\lambda` is dominant integral, so if it has the same Casimir scalar
+as $`\rho`, then $`\lambda = \rho`.
 
 ## Main results
 
-* `CliffordAlgebra.exists_eq_weylVector_sub_sum_kostant_of_forall_lie_eq_smul`: every weight of
-  Kostant's module is `ρ` minus a sum of distinct positive roots.
-* `CliffordAlgebra.eq_weylVector_of_isHighestWeightVector_kostant_of_casimirScalar_eq`: a highest
-  weight of Kostant's module with the Casimir scalar of `ρ` is `ρ`.
+* {forward}`CliffordAlgebra.exists_eq_weylVector_sub_sum_kostant_of_forall_lie_eq_smul`: every
+  weight of Kostant's module is $`\rho` minus a sum of distinct positive roots.
+* {forward}`CliffordAlgebra.eq_weylVector_of_isHighestWeightVector_kostant_of_casimirScalar_eq`: a
+  highest weight of Kostant's module with the Casimir scalar of $`\rho` is $`\rho`.
 
 ## References
 
-* B. Kostant, *Clifford algebra analogue of the Hopf--Koszul--Samelson theorem*, Adv. Math. 125
+* B. Kostant, _Clifford algebra analogue of the Hopf--Koszul--Samelson theorem_, Adv. Math. 125
   (1997), 275--350.
-* E. Meinrenken, *Clifford Algebras and Lie Theory*, Springer Ergebnisse 58 (2013), Chapters
+* E. Meinrenken, _Clifford Algebras and Lie Theory_, Springer Ergebnisse 58 (2013), Chapters
   5--10.
 -/
 
@@ -64,18 +69,19 @@ variable {K : Type u} [Field K] [CharZero K]
   [Invertible (2 : K)] [LieAlgebra.IsKilling K L]
   (H : LieSubalgebra K L) [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
-/-- The element `X_χ = ∑ᵢ β(π_χ bᵢ, π_{-χ} b'ᵢ)` of the Clifford algebra, for a basis `b` of `L`
-with Killing-dual basis `b'`. By `adjointCliffordHom_cartan_eq_sum_posRoots` the lift of a Cartan
-element is a combination of these elements. -/
+/-- The element $`X_\chi = \sum_i \beta(\pi_\chi(b_i), \pi_{-\chi}(b'_i))` of the Clifford algebra,
+for a basis $`b` of {lean}`L` with Killing-dual basis $`b'`. By
+{name}`adjointCliffordHom_cartan_eq_sum_posRoots` the lift of a Cartan element is a combination of
+these elements. -/
 private noncomputable def rootInvolution (χ : Weight K H L) :
     CliffordAlgebra (killingQuadraticForm K L) :=
   ∑ i, bivector (killingQuadraticForm K L)
     (genWeightSpaceProjection K H L χ (Module.finBasis K L i))
     (genWeightSpaceProjection K H L (-χ) (killingDualBasis (Module.finBasis K L) i))
 
-/-- The element `X_χ` is the bivector of a hyperbolic pair of root vectors: the root space of `χ`
-is a line, so the sum defining `X_χ` collapses, and the Killing pairing of the pair is the trace of
-the projection onto that line. -/
+/-- The element $`X_{\chi}` is the bivector of a hyperbolic pair of root vectors: the root space of
+{lean}`χ` is a line, so the sum defining $`X_{\chi}` collapses, and the Killing pairing of the pair
+is the trace of the projection onto that line. -/
 private theorem exists_rootInvolution_eq_bivector {χ : Weight K H L} (hχ : χ.IsNonZero) :
     ∃ e ∈ rootSpace H χ, ∃ f ∈ rootSpace H (-χ : Weight K H L), killingForm K L e f = 1 ∧
       rootInvolution H χ = bivector (killingQuadraticForm K L) e f := by
@@ -98,8 +104,8 @@ private theorem exists_rootInvolution_eq_bivector {χ : Weight K H L} (hχ : χ.
   · simp only [rootInvolution, ← hs', ← bivectorBilinear_apply, map_sum, map_smul,
       LinearMap.smul_apply, bs, y]
 
-/-- The element `X_χ` of a nonzero weight is an involution: it is the bivector of a hyperbolic
-pair, because the root spaces of `χ` and `-χ` are isotropic. -/
+/-- The element $`X_{\chi}` of a nonzero weight is an involution: it is the bivector of a hyperbolic
+pair, because the root spaces of {lean}`χ` and $`-\chi` are isotropic. -/
 private theorem rootInvolution_mul_self {χ : Weight K H L} (hχ : χ.IsNonZero) :
     rootInvolution H χ * rootInvolution H χ = 1 := by
   obtain ⟨e, he, f, hf, hef, hX⟩ := exists_rootInvolution_eq_bivector H hχ
@@ -110,8 +116,8 @@ private theorem rootInvolution_mul_self {χ : Weight K H L} (hχ : χ.IsNonZero)
       hψ <| funext fun u ↦ add_self_eq_zero.1 (congrFun hc u)
   simp [hX, bivector_mul_self, polar_killingQuadraticForm, hiso hχ he, hiso hχ.neg hf, hef]
 
-/-- The elements `X_χ` and `X_ψ` commute unless `ψ = ± χ`: they are bivectors of mutually orthogonal
-hyperbolic pairs. -/
+/-- The elements $`X_{\chi}` and $`X_{\psi}` commute unless $`\psi = \pm \chi`: they are bivectors
+of mutually orthogonal hyperbolic pairs. -/
 private theorem commute_rootInvolution {χ ψ : Weight K H L} (hχ : χ.IsNonZero) (hψ : ψ.IsNonZero)
     (hsum : (χ : H → K) + ψ ≠ 0) (hdiff : (χ : H → K) ≠ ψ) :
     Commute (rootInvolution H χ) (rootInvolution H ψ) := by
@@ -132,8 +138,8 @@ private theorem commute_rootInvolution {χ ψ : Weight K H L} (hχ : χ.IsNonZer
 variable {H}
 variable (base : (IsKilling.rootSystem H).Base)
 
-/-- The lift of a Cartan element in terms of the elements `X_α` of the positive roots:
-`q(h) = 1 / 2 • ∑_{α > 0} α(h) • X_α`. -/
+/-- The lift of a Cartan element in terms of the elements $`X_{\alpha}` of the positive roots:
+$`q(h) = 1 / 2 \cdot \sum_{\alpha > 0} \alpha(h) \cdot X_{\alpha}`. -/
 private theorem adjointCliffordHom_cartan_eq_sum_rootInvolution (h : H) :
     adjointCliffordHom K L (h : L) =
       (2 : K)⁻¹ • ∑ a ∈ posRootsFinset (IsKilling.rootSystem H) base,
@@ -141,7 +147,7 @@ private theorem adjointCliffordHom_cartan_eq_sum_rootInvolution (h : H) :
   simpa only [rootInvolution] using
     adjointCliffordHom_cartan_eq_sum_posRoots H (Module.finBasis K L) base h
 
-/-- The elements `X_α` of the positive roots commute with one another. -/
+/-- The elements $`X_{\alpha}` of the positive roots commute with one another. -/
 private theorem commute_rootInvolution_of_mem_posRootsFinset {a b : H.root}
     (ha : a ∈ posRootsFinset (IsKilling.rootSystem H) base)
     (hb : b ∈ posRootsFinset (IsKilling.rootSystem H) base) :
@@ -159,7 +165,7 @@ private theorem commute_rootInvolution_of_mem_posRootsFinset {a b : H.root}
     (hba ▸ neg_mem_negRoots_of_mem_posRoots base ha)
 
 /-- Inside any joint eigenspace of the lift of the Cartan subalgebra, the commuting involutions
-`X_α` of the positive roots have a joint eigenvector, on which each acts by `±1`. -/
+$`X_{\alpha}` of the positive roots have a joint eigenvector, on which each acts by $`\pm1`. -/
 private theorem exists_forall_rootInvolution_mul_eq {c : CliffordAlgebra (killingQuadraticForm K L)}
     (hc : c ≠ 0) {mu : H → K} (hmu : ∀ h : H, adjointCliffordHom K L (h : L) * c = mu h • c) :
     ∃ v : CliffordAlgebra (killingQuadraticForm K L), v ≠ 0 ∧
@@ -191,8 +197,9 @@ private theorem exists_forall_rootInvolution_mul_eq {c : CliffordAlgebra (killin
       rw [LinearMap.mulLeft_apply, ← mul_assoc, hcomm.eq, mul_assoc, hmem.1 hw h, mul_smul_comm]
   exact ⟨v, hv0, hmem.1 hvW, fun a ha ↦ hv ⟨a, ha⟩⟩
 
-/-- **The weights of Kostant's module**: if the Cartan subalgebra acts on a nonzero vector of
-Kostant's module through `mu`, then `mu = ρ - ∑_{α ∈ S} α` for a set `S` of positive roots. -/
+/-- *The weights of Kostant's module*: if the Cartan subalgebra acts on a nonzero vector of
+Kostant's module through {lean}`mu`, then $`mu = \rho - \sum_{\alpha \in S} \alpha` for a set $`S`
+of positive roots. -/
 theorem exists_eq_weylVector_sub_sum_kostant_of_forall_lie_eq_smul
     {c : CliffordAlgebra (killingQuadraticForm K L)} (hc : c ≠ 0) {mu : H → K}
     (hmu : ∀ h : H, ⁅(h : L), c⁆ = mu h • c) :
@@ -233,9 +240,9 @@ theorem exists_eq_weylVector_sub_sum_kostant_of_forall_lie_eq_smul
   congr 1
   ring
 
-/-- **A highest weight of Kostant's module with the Casimir scalar of `ρ` is `ρ`.** Every highest
-weight of the module is a dominant integral weight lying below `ρ`, and the Casimir scalar separates
-`ρ` from the dominant integral weights below it. -/
+/-- *A highest weight of Kostant's module with the Casimir scalar of $`\rho` is $`\rho`.* Every
+highest weight of the module is a dominant integral weight lying below $`\rho`, and the Casimir
+scalar separates $`\rho` from the dominant integral weights below it. -/
 theorem eq_weylVector_of_isHighestWeightVector_kostant_of_casimirScalar_eq
     {lam : Module.Dual K H} {c : CliffordAlgebra (killingQuadraticForm K L)}
     (hv : IsHighestWeightVector base lam c)

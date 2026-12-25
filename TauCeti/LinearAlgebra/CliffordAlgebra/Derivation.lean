@@ -8,52 +8,63 @@ module
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Derivation.OfEnd
 import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of a Clifford algebra and the equivariance of the quantization map
 
-Consider a derivation `D` of a Clifford algebra that maps the generators into the generators,
-`D (ι Q m) = ι Q (A m)` for an endomorphism `A` of `M`. When the scalars act faithfully on the
-Clifford algebra, for instance when `2` is invertible, such an `A` is necessarily skew-adjoint for
-the polar form of `Q`. Conversely, for a nondegenerate quadratic form on a finite-dimensional
-vector space over a field in which `2` is invertible, every skew-adjoint endomorphism arises this
-way, as the commutator with its quadratic lift (`CliffordAlgebra.soEquivQuadratic_lie_ι`).
+Consider a derivation $`D` of a Clifford algebra that maps the generators into the generators,
+$`D(\iota_Q(m)) = \iota_Q(A(m))` for an endomorphism $`A` of $`M`. When the scalars act faithfully
+on the Clifford algebra, for instance when $`2` is invertible, such an $`A` is necessarily
+skew-adjoint for the polar form of $`Q`. Conversely, for a nondegenerate quadratic form on a
+finite-dimensional vector space over a field in which $`2` is invertible, every skew-adjoint
+endomorphism arises this way, as the commutator with its quadratic lift
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Realization")}`CliffordAlgebra.soEquivQuadratic_lie_ι`).
 
-This file proves that Mathlib's change of form `CliffordAlgebra.changeForm` intertwines these
-derivations. If `Q' - Q` is the quadratic form of a bilinear form `B` for which `A` is
-skew-adjoint, and `D`, `D'` are derivations of `CliffordAlgebra Q` and `CliffordAlgebra Q'`
-extending `A`, then `changeForm (D x) = D' (changeForm x)`. The key step is the commutation of a
-derivation with a contraction, `D (d ⌋ x) = d ⌋ D x - (d ∘ A) ⌋ x`.
+This file proves that Mathlib's change of form {name}`CliffordAlgebra.changeForm` intertwines these
+derivations. If $`Q' - Q` is the quadratic form of a bilinear form $`B` for which $`A` is
+skew-adjoint, and $`D`, $`D'` are derivations of {name}`CliffordAlgebra` $`Q` and
+{name}`CliffordAlgebra` $`Q'` extending $`A`, then
+$`\operatorname{changeForm}(D(x)) = D'(\operatorname{changeForm}(x))`. The key step is the
+commutation of a derivation with a contraction,
+$`D (d \rfloor x) = d \rfloor D x - (d \circ A) \rfloor x`.
 
-The case of interest is Chevalley's identification `CliffordAlgebra.equivExterior Q` of the
-Clifford algebra with the exterior algebra, defined when `2` is invertible in `R`, whose inverse is
-the *quantization map* `⋀ M → CliffordAlgebra Q`. On the exterior side the derivation extending
-`A` is `ExteriorAlgebra.derivationOfEnd R M A`. When `2` is invertible, the quantization map
-intertwines it with every derivation of the Clifford algebra extending `A`, in particular with the
-commutator `⁅c, -⁆` by any element `c` with `⁅c, ι Q m⁆ = ι Q (A m)`. No nondegeneracy or
-finiteness is needed. For the adjoint representation of a Lie algebra `𝔤` with an invariant form,
-this is the `𝔤`-equivariance of the quantization map `⋀ 𝔤 → Cliff(𝔤)` used in Kostant's
-description of the Clifford algebra of `𝔤`.
+The case of interest is Chevalley's identification {name}`CliffordAlgebra.equivExterior` $`Q` of the
+Clifford algebra with the exterior algebra, defined when $`2` is invertible in $`R`, whose inverse
+is the _quantization map_ $`\bigwedge M \to \operatorname{CliffordAlgebra}(Q)`. On the exterior side
+the derivation extending $`A` is {name}`ExteriorAlgebra.derivationOfEnd` applied to $`R`, $`M` and
+$`A`. When $`2` is invertible, the quantization map intertwines it with every derivation of the
+Clifford algebra extending $`A`, in particular with the commutator $`[c, -]` by any element $`c`
+with $`[c, \iota_Q(m)] = \iota_Q(A(m))`. No nondegeneracy or finiteness is needed. For the adjoint
+representation of a Lie algebra $`\mathfrak{g}` with an invariant form, this is the
+$`\mathfrak{g}`-equivariance of the quantization map
+$`\bigwedge \mathfrak{g} \to \operatorname{Cliff}(\mathfrak{g})` used in Kostant's description of
+the Clifford algebra of $`\mathfrak{g}`.
 
 ## Main results
 
-* `CliffordAlgebra.isSkewAdjoint_polarBilin_of_derivation`: when `R` acts faithfully, a derivation
-  extending `A` forces `A` to be skew-adjoint for the polar form.
-* `CliffordAlgebra.derivation_contractLeft`: `D (d ⌋ x) = d ⌋ D x - (d ∘ A) ⌋ x`.
-* `CliffordAlgebra.changeForm_derivation`: the change of form intertwines derivations extending a
-  skew-adjoint endomorphism.
-* `CliffordAlgebra.equivExterior_derivation`, `CliffordAlgebra.equivExterior_symm_derivationOfEnd`:
-  the identification with the exterior algebra intertwines a derivation extending `A` with
-  `ExteriorAlgebra.derivationOfEnd R M A`.
-* `CliffordAlgebra.equivExterior_lie`, `CliffordAlgebra.lie_equivExterior_symm`: the same for the
-  commutator with an element acting on the generators by `A`.
+* {forward}`CliffordAlgebra.isSkewAdjoint_polarBilin_of_derivation`: when $`R` acts faithfully, a
+  derivation extending $`A` forces $`A` to be skew-adjoint for the polar form.
+* {forward}`CliffordAlgebra.derivation_contractLeft`:
+  $`D (d \rfloor x) = d \rfloor D x - (d \circ A) \rfloor x`.
+* {forward}`CliffordAlgebra.changeForm_derivation`: the change of form intertwines derivations
+  extending a skew-adjoint endomorphism.
+* {forward}`CliffordAlgebra.equivExterior_derivation`,
+  {forward}`CliffordAlgebra.equivExterior_symm_derivationOfEnd`: the identification with the
+  exterior algebra intertwines a derivation extending $`A` with
+  {name}`ExteriorAlgebra.derivationOfEnd` applied to $`R`, $`M` and $`A`.
+* {forward}`CliffordAlgebra.equivExterior_lie`, {forward}`CliffordAlgebra.lie_equivExterior_symm`:
+  the same for the commutator with an element acting on the generators by $`A`.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Columbia University Press (1954), Chapter II.
-* E. Meinrenken, *Clifford Algebras and Lie Theory*, Springer Ergebnisse 58 (2013), Chapter 2.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Columbia University Press (1954), Chapter II.
+* E. Meinrenken, _Clifford Algebras and Lie Theory_, Springer Ergebnisse 58 (2013), Chapter 2.
 * B. Kostant, *Clifford algebra analogue of the Hopf--Koszul--Samelson theorem, the ρ-decomposition
-  `C(𝔤) = End V_ρ ⊗ C(P)`, and the `𝔤`-module structure of `⋀𝔤`*, Adv. Math. 125 (1997), 275--350.
+  $`C(\mathfrak{g}) = \operatorname{End} V_{\rho} \otimes C(P)`, and the $`\mathfrak{g}`-module
+  structure of $`\bigwedge \mathfrak{g}`*, Adv. Math. 125 (1997), 275--350.
 -/
 
 public section
@@ -66,10 +77,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {Q : QuadraticForm R M}
 
-/-- **A derivation extending `A` forces `A` to be skew-adjoint.** If `R` acts faithfully on
-`CliffordAlgebra Q` (for instance when `2` is invertible in `R`) and a derivation of
-`CliffordAlgebra Q` maps each generator `ι Q m` to `ι Q (A m)`, then
-`polar Q (A m) n = -polar Q m (A n)`. -/
+/-- *A derivation extending {lean}`A` forces {lean}`A` to be skew-adjoint.* If {lean}`R` acts
+faithfully on {lean}`CliffordAlgebra Q` (for instance when $`2` is invertible in {lean}`R`) and a
+derivation of {lean}`CliffordAlgebra Q` maps each generator $`\iota Q m` to $`\iota_Q(A(m))`, then
+$`\operatorname{polar}(Q, A(m), n) = -\operatorname{polar}(Q, m, A(n))`. -/
 theorem isSkewAdjoint_polarBilin_of_derivation [FaithfulSMul R (CliffordAlgebra Q)]
     (D : derivationLieAlgebra R (CliffordAlgebra Q)) {A : Module.End R M}
     (hD : ∀ m, (D : Module.End R (CliffordAlgebra Q)) (ι Q m) = ι Q (A m)) :
@@ -87,8 +98,9 @@ theorem isSkewAdjoint_polarBilin_of_derivation [FaithfulSMul R (CliffordAlgebra 
   exact eq_neg_of_add_eq_zero_left ((map_eq_zero_iff _
     ((faithfulSMul_iff_algebraMap_injective R (CliffordAlgebra Q)).1 inferInstance)).1 h')
 
-/-- **A derivation and a contraction**: if a derivation `D` of `CliffordAlgebra Q` maps each
-generator `ι Q m` to `ι Q (A m)`, then `D (d ⌋ x) = d ⌋ D x - (d ∘ A) ⌋ x`. -/
+/-- *A derivation and a contraction*: if a derivation {lean}`D` of {lean}`CliffordAlgebra Q` maps
+each generator $`\iota Q m` to $`\iota_Q(A(m))`, then
+$`D (d \rfloor x) = d \rfloor D x - (d \circ A) \rfloor x`. -/
 theorem derivation_contractLeft (D : derivationLieAlgebra R (CliffordAlgebra Q))
     {A : Module.End R M} (hD : ∀ m, (D : Module.End R (CliffordAlgebra Q)) (ι Q m) = ι Q (A m))
     (d : Module.Dual R M) (x : CliffordAlgebra Q) :
@@ -108,10 +120,10 @@ section changeForm
 
 variable {Q' : QuadraticForm R M} {B : LinearMap.BilinForm R M}
 
-/-- **The change of form intertwines derivations.** If `B.toQuadraticMap = Q' - Q`, the
-endomorphism `A` is skew-adjoint for `B`, and `D`, `D'` are derivations of `CliffordAlgebra Q` and
-`CliffordAlgebra Q'` mapping each generator `ι m` to `ι (A m)`, then
-`changeForm h (D x) = D' (changeForm h x)`. -/
+/-- *The change of form intertwines derivations.* If {lean}`B.toQuadraticMap = Q' - Q`, the
+endomorphism {lean}`A` is skew-adjoint for {lean}`B`, and {lean}`D`, {lean}`D'` are derivations of
+{lean}`CliffordAlgebra Q` and {lean}`CliffordAlgebra Q'` mapping each generator $`\iota m` to
+$`\iota(A(m))`, then $`\operatorname{changeForm}(h, D(x)) = D'(\operatorname{changeForm}(h, x))`. -/
 theorem changeForm_derivation (h : B.toQuadraticMap = Q' - Q) {A : Module.End R M}
     (hA : B.IsSkewAdjoint A) (D : derivationLieAlgebra R (CliffordAlgebra Q))
     (hD : ∀ m, (D : Module.End R (CliffordAlgebra Q)) (ι Q m) = ι Q (A m))
@@ -135,12 +147,13 @@ section equivExterior
 
 variable [Invertible (2 : R)]
 
-/-- **The identification with the exterior algebra intertwines derivations**: for a derivation
-`D` of `CliffordAlgebra Q` mapping each generator `ι Q m` to `ι Q (A m)`,
-`equivExterior Q (D x) = ExteriorAlgebra.derivationOfEnd R M A (equivExterior Q x)`.
+/-- *The identification with the exterior algebra intertwines derivations*: for a derivation
+{lean}`D` of {lean}`CliffordAlgebra Q` mapping each generator $`\iota Q m` to $`\iota_Q(A(m))`,
+{lean}`equivExterior Q ((D : Module.End R (CliffordAlgebra Q)) x) = (ExteriorAlgebra.derivationOfEnd R M A : Module.End R (ExteriorAlgebra R M)) (equivExterior Q x)`.
 
-Not a `simp` lemma: `simp` unfolds `CliffordAlgebra.equivExterior` to the underlying
-`CliffordAlgebra.changeFormEquiv`, so the left-hand side is not in simp-normal form. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` unfolds {name}`CliffordAlgebra.equivExterior` to the
+underlying {name}`CliffordAlgebra.changeFormEquiv`, so the left-hand side is not in simp-normal
+form. -/
 theorem equivExterior_derivation (D : derivationLieAlgebra R (CliffordAlgebra Q))
     {A : Module.End R M} (hD : ∀ m, (D : Module.End R (CliffordAlgebra Q)) (ι Q m) = ι Q (A m))
     (x : CliffordAlgebra Q) :
@@ -157,9 +170,9 @@ theorem equivExterior_derivation (D : derivationLieAlgebra R (CliffordAlgebra Q)
   simpa only [map_neg, LinearMap.neg_apply, neg_inj] using
     (isUnit_of_invertible (2 : R)).smul_left_cancel.mp h
 
-/-- **The quantization map is equivariant**: the inverse of `equivExterior Q` carries
-`ExteriorAlgebra.derivationOfEnd R M A` to any derivation `D` of `CliffordAlgebra Q` mapping each
-generator `ι Q m` to `ι Q (A m)`. -/
+/-- *The quantization map is equivariant*: the inverse of {lean}`equivExterior Q` carries
+{lean}`ExteriorAlgebra.derivationOfEnd R M A` to any derivation {lean}`D` of
+{lean}`CliffordAlgebra Q` mapping each generator $`\iota Q m` to $`\iota_Q(A(m))`. -/
 theorem equivExterior_symm_derivationOfEnd (D : derivationLieAlgebra R (CliffordAlgebra Q))
     {A : Module.End R M} (hD : ∀ m, (D : Module.End R (CliffordAlgebra Q)) (ι Q m) = ι Q (A m))
     (y : ExteriorAlgebra R M) :
@@ -168,11 +181,12 @@ theorem equivExterior_symm_derivationOfEnd (D : derivationLieAlgebra R (Clifford
       (D : Module.End R (CliffordAlgebra Q)) ((equivExterior Q).symm y) := by
   rw [LinearEquiv.symm_apply_eq, equivExterior_derivation D hD, LinearEquiv.apply_symm_apply]
 
-/-- **The identification with the exterior algebra intertwines a commutator**: if
-`⁅c, ι Q m⁆ = ι Q (A m)` for every `m`, then
-`equivExterior Q ⁅c, x⁆ = ExteriorAlgebra.derivationOfEnd R M A (equivExterior Q x)`.
+/-- *The identification with the exterior algebra intertwines a commutator*: if
+{lean}`∀ m, ⁅c, ι Q m⁆ = ι Q (A m)` for every $`m`, then
+{lean}`equivExterior Q ⁅c, x⁆ = (ExteriorAlgebra.derivationOfEnd R M A : Module.End R (ExteriorAlgebra R M)) (equivExterior Q x)`.
 
-Not a `simp` lemma, for the same reason as `CliffordAlgebra.equivExterior_derivation`. -/
+Not a {tactic}`simp` lemma, for the same reason as {name}`CliffordAlgebra.equivExterior_derivation`.
+-/
 theorem equivExterior_lie {c : CliffordAlgebra Q} {A : Module.End R M}
     (hc : ∀ m, ⁅c, ι Q m⁆ = ι Q (A m)) (x : CliffordAlgebra Q) :
     equivExterior Q ⁅c, x⁆ =
@@ -181,9 +195,9 @@ theorem equivExterior_lie {c : CliffordAlgebra Q} {A : Module.End R M}
   have h := equivExterior_derivation (innerDerivation R c) (by simpa using hc) x
   rwa [coe_innerDerivation, LieAlgebra.ad_apply] at h
 
-/-- **The quantization map intertwines a commutator**: if `⁅c, ι Q m⁆ = ι Q (A m)` for every `m`,
-then `⁅c, (equivExterior Q).symm y⁆` is the quantization of
-`ExteriorAlgebra.derivationOfEnd R M A y`. -/
+/-- *The quantization map intertwines a commutator*: if {lean}`∀ m, ⁅c, ι Q m⁆ = ι Q (A m)` for
+every $`m`, then {lean}`⁅c, (equivExterior Q).symm y⁆` is the quantization of
+{lean}`(ExteriorAlgebra.derivationOfEnd R M A : Module.End R (ExteriorAlgebra R M)) y`. -/
 theorem lie_equivExterior_symm {c : CliffordAlgebra Q} {A : Module.End R M}
     (hc : ∀ m, ⁅c, ι Q m⁆ = ι Q (A m)) (y : ExteriorAlgebra R M) :
     ⁅c, (equivExterior Q).symm y⁆ =

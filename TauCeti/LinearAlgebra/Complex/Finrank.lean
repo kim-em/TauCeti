@@ -10,24 +10,28 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.LinearAlgebra.LinearMap.Range
 import TauCeti.LinearAlgebra.LinearMap.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real finrank of a compatible complex module
 
-This file records the tower-law dimension formula for a complex module whose real scalar
-structure is the ambient one. It is the linear-algebra input for almost-complex even-dimensionality
-results, but has no symplectic hypotheses. Consequently a real-linear isomorphism between two such
-modules preserves the complex dimension (`LinearEquiv.finrank_complex_eq`) and finite
-dimensionality (`LinearEquiv.finiteDimensional_complex`), and one anticommuting with `I`, that is,
-a conjugate-linear isomorphism, maps complex bases to complex bases
-(`LinearEquiv.exists_basis_coe_eq_comp_of_map_I_smul`). A real space isomorphic to a complex
-space with a complex basis of size `k` has real dimension `2 * k`
-(`LinearEquiv.finrank_eq_two_mul_of_basis`). Likewise the range of a complex-linear
-map has real dimension twice its complex dimension
-(`LinearMap.finrank_range_restrictScalars_eq_two_mul`), also when transported to a real-linear
-map along real isomorphisms (`LinearMap.finrank_range_eq_two_mul_of_comp_eq`), and its cokernel
-has even real dimension (`LinearMap.even_finrank_quotient_range_restrictScalars`). It also records
-`Complex.one_lt_rank_real_complex : 1 < Module.rank ℝ ℂ`.
+This file records the tower-law dimension formula for a complex module whose real scalar structure
+is the ambient one. It is the linear-algebra input for almost-complex even-dimensionality results,
+but has no symplectic hypotheses. Consequently a real-linear isomorphism between two such modules
+preserves the complex dimension ({forward}`LinearEquiv.finrank_complex_eq`) and finite
+dimensionality ({forward}`LinearEquiv.finiteDimensional_complex`), and one anticommuting with $`I`,
+that is, a conjugate-linear isomorphism, maps complex bases to complex bases
+({forward}`LinearEquiv.exists_basis_coe_eq_comp_of_map_I_smul`). A real space isomorphic to a
+complex space with a complex basis of size $`k` has real dimension $`2 \cdot k`
+({forward}`LinearEquiv.finrank_eq_two_mul_of_basis`). Likewise the range of a complex-linear map has
+real dimension twice its complex dimension
+({forward}`LinearMap.finrank_range_restrictScalars_eq_two_mul`), also when transported to a
+real-linear map along real isomorphisms ({forward}`LinearMap.finrank_range_eq_two_mul_of_comp_eq`),
+and its cokernel has even real dimension
+({forward}`LinearMap.even_finrank_quotient_range_restrictScalars`). It also records
+{lean}`Complex.one_lt_rank_real_complex : 1 < Module.rank ℝ ℂ`.
 -/
 
 public section
@@ -37,10 +41,11 @@ namespace TauCeti
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
 /-- A compatible complex module structure forces the real dimension to be twice the complex
-dimension. This is the ambient-real-structure form of Mathlib's `finrank_real_of_complex`: that
-lemma fixes the real structure to be the one induced by restricting scalars
-(`Module.complexToReal`), whereas here `V` already carries an ambient `Module ℝ V` made compatible
-via `IsScalarTower ℝ ℂ V` (the situation produced by an almost complex structure). -/
+dimension. This is the ambient-real-structure form of Mathlib's {name}`finrank_real_of_complex`:
+that lemma fixes the real structure to be the one induced by restricting scalars
+({name}`Module.complexToReal`), whereas here {lean}`V` already carries an ambient {lean}`Module ℝ V`
+made compatible via {lean}`IsScalarTower ℝ ℂ V` (the situation produced by an almost complex
+structure). -/
 theorem finrank_real_eq_two_mul_finrank_complex [Module ℂ V] [IsScalarTower ℝ ℂ V] :
     Module.finrank ℝ V = 2 * Module.finrank ℂ V := by
   rw [← Module.finrank_mul_finrank ℝ ℂ V, Complex.finrank_real_complex]
@@ -54,7 +59,7 @@ theorem Submodule.finrank_restrictScalars_real {V : Type*} [AddCommGroup V]
   rw [TauCeti.finrank_real_eq_two_mul_finrank_complex, (P.restrictScalarsEquiv ℝ).finrank_eq]
 
 /-- Real-linearly isomorphic complex modules have the same complex dimension, since the real
-dimension is twice the complex one (`TauCeti.finrank_real_eq_two_mul_finrank_complex`). -/
+dimension is twice the complex one ({name}`TauCeti.finrank_real_eq_two_mul_finrank_complex`). -/
 theorem LinearEquiv.finrank_complex_eq {V W : Type*} [AddCommGroup V] [Module ℝ V] [Module ℂ V]
     [IsScalarTower ℝ ℂ V] [AddCommGroup W] [Module ℝ W] [Module ℂ W] [IsScalarTower ℝ ℂ W]
     (g : V ≃ₗ[ℝ] W) : Module.finrank ℂ V = Module.finrank ℂ W := by
@@ -72,7 +77,7 @@ theorem LinearEquiv.finiteDimensional_complex {V W : Type*} [AddCommGroup V] [Mo
   have : Module.Finite ℝ W := .equiv g
   .of_restrictScalars_finite ℝ ℂ W
 
-/-- A real-linear isomorphism anticommuting with `I`, that is, a conjugate-linear isomorphism,
+/-- A real-linear isomorphism anticommuting with $`I`, that is, a conjugate-linear isomorphism,
 maps a complex basis to a complex basis. -/
 theorem LinearEquiv.exists_basis_coe_eq_comp_of_map_I_smul {V W : Type*} [AddCommGroup V]
     [Module ℝ V] [Module ℂ V] [IsScalarTower ℝ ℂ V] [AddCommGroup W] [Module ℝ W] [Module ℂ W]
@@ -89,8 +94,8 @@ theorem LinearEquiv.exists_basis_coe_eq_comp_of_map_I_smul {V W : Type*} [AddCom
     rw [← g.finrank_complex_eq, Module.finrank_eq_card_basis b]
   exact ⟨basisOfLinearIndependentOfCardEqFinrank' _ hli hn, by simp⟩
 
-/-- A real vector space isomorphic to a complex vector space with a complex basis of size `k` has
-real dimension `2 * k`. -/
+/-- A real vector space isomorphic to a complex vector space with a complex basis of size {lean}`k`
+has real dimension $`2 \cdot k`. -/
 theorem LinearEquiv.finrank_eq_two_mul_of_basis {V W : Type*} [AddCommGroup V] [Module ℝ V]
     [Module ℂ V] [IsScalarTower ℝ ℂ V] [AddCommGroup W] [Module ℝ W] (e : V ≃ₗ[ℝ] W) {k : ℕ}
     (b : Module.Basis (Fin k) ℂ V) : Module.finrank ℝ W = 2 * k := by
@@ -114,9 +119,9 @@ theorem even_finrank_quotient_range_restrictScalars (f : V →ₗ[ℂ] W) :
   rw [(f.cokerRestrictScalarsEquiv ℝ).finrank_eq, TauCeti.finrank_real_eq_two_mul_finrank_complex]
   exact even_two_mul _
 
-/-- Transported along real isomorphisms `e : V ≃ V'` and `e' : W ≃ W'` intertwining a
-complex-linear `f` with a real-linear `g`, the range of `g` has real dimension twice the complex
-dimension of the range of `f`. -/
+/-- Transported along real isomorphisms $`e : V \simeq V'` and $`e' : W \simeq W'` intertwining a
+complex-linear {lean}`f` with a real-linear {lean}`g`, the range of {lean}`g` has real dimension
+twice the complex dimension of the range of {lean}`f`. -/
 theorem finrank_range_eq_two_mul_of_comp_eq [AddCommGroup V'] [Module ℝ V'] [AddCommGroup W']
     [Module ℝ W'] {f : V →ₗ[ℂ] W} {g : V' →ₗ[ℝ] W'} (e : V ≃ₗ[ℝ] V') (e' : W ≃ₗ[ℝ] W')
     (h : g ∘ₗ e.toLinearMap = e'.toLinearMap ∘ₗ f.restrictScalars ℝ) :
@@ -126,7 +131,8 @@ theorem finrank_range_eq_two_mul_of_comp_eq [AddCommGroup V'] [Module ℝ V'] [A
 
 end LinearMap
 
-/-- The complex plane has real dimension strictly greater than one (`rank ℝ ℂ = 2`). -/
+/-- The complex plane has real dimension strictly greater than one
+($`\operatorname{rank} \mathbb{R} \mathbb{C} = 2`). -/
 theorem _root_.Complex.one_lt_rank_real_complex : 1 < Module.rank ℝ ℂ := by
   rw [Complex.rank_real_complex]
   exact Nat.one_lt_ofNat

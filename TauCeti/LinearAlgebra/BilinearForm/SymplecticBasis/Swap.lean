@@ -9,10 +9,12 @@ public import Mathlib.LinearAlgebra.Basis.SMul
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.SymplecticGroup
 
+set_option doc.verso true
+
 /-!
 # Exchanging selected pairs in a symplectic basis
 
-Replacing `(e i, f i)` by `(-f i, e i)` on a subset of the indices preserves the symplectic
+Replacing $`(e_i, f_i)` by $`(-f_i, e_i)` on a subset of the indices preserves the symplectic
 pairing. This turns any choice of one vector per pair into the second half of a symplectic
 basis, without changing signs in that half.
 -/

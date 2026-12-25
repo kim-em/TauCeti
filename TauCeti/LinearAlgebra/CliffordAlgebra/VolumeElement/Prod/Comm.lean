@@ -10,30 +10,37 @@ public import TauCeti.LinearAlgebra.Eigenspace.TensorProduct.Comm
 public import TauCeti.LinearAlgebra.Orientation.WithLp
 import TauCeti.LinearAlgebra.CliffordAlgebra.Prod.Comm
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Graded Koszul symmetry of `CliffordAlgebra.complexProdTensor`
+# Graded Koszul symmetry of {name}`CliffordAlgebra.complexProdTensor`
 
-For even-dimensional oriented real inner product spaces `(V, o₁)` and `(W, o₂)` with
-`Q₁ v = -‖v‖²` and `Q₂ w = -‖w‖²`, `Module.End.koszulComm (ρ₁ Γ_V) (ρ₂ Γ_W)` intertwines
-`complexProdTensor` of `V ⊕ W` on `E ⊗ F` with `complexProdTensor` of `W ⊕ V` on `F ⊗ E` along
-`QuadraticMap.IsometryEquiv.withLpProdComm`, and carries the product chirality `Γ_V ⊗ Γ_W` to
-`Γ_W ⊗ Γ_V`.
+For even-dimensional oriented real inner product spaces $`(V, o_1)` and $`(W, o_2)` with
+$`Q_1(v) = -\|v\|^2` and $`Q_2(w) = -\|w\|^2`, {name}`Module.End.koszulComm` of $`\rho_1(\Gamma_V)`
+and $`\rho_2(\Gamma_W)` intertwines
+{name (full := CliffordAlgebra.complexProdTensor)}`complexProdTensor` of $`V \oplus W` on
+$`E \otimes F` with {name (full := CliffordAlgebra.complexProdTensor)}`complexProdTensor` of
+$`W \oplus V` on $`F \otimes E` along {name}`QuadraticMap.IsometryEquiv.withLpProdComm`, and carries
+the product chirality $`\Gamma_V \otimes \Gamma_W` to $`\Gamma_W \otimes \Gamma_V`.
 
 ## Main results
 
-* `CliffordAlgebra.conjAlgEquiv_koszulComm_complexProdTensor` and
-  `CliffordAlgebra.koszulComm_complexProdTensor`: `Module.End.koszulComm` intertwines the swapped
-  `complexProdTensor` actions along `QuadraticMap.IsometryEquiv.withLpProdComm`.
-* `CliffordAlgebra.koszulComm_complexProdTensor_complexVolume` and
-  `CliffordAlgebra.koszulComm_complexProdTensor_complexVolume_of_map_withLpProdComm`: `koszulComm`
-  intertwines the product chiralities of `V ⊕ W` and `W ⊕ V`.
+* {forward}`CliffordAlgebra.conjAlgEquiv_koszulComm_complexProdTensor` and
+  {forward}`CliffordAlgebra.koszulComm_complexProdTensor`: {name}`Module.End.koszulComm` intertwines
+  the swapped {name (full := CliffordAlgebra.complexProdTensor)}`complexProdTensor` actions along
+  {name}`QuadraticMap.IsometryEquiv.withLpProdComm`.
+* {forward}`CliffordAlgebra.koszulComm_complexProdTensor_complexVolume` and
+  {forward}`CliffordAlgebra.koszulComm_complexProdTensor_complexVolume_of_map_withLpProdComm`:
+  {name (full := Module.End.koszulComm)}`koszulComm` intertwines the product chiralities of
+  $`V \oplus W` and $`W \oplus V`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §1 and §5.
-* M. F. Atiyah, R. Bott and A. Shapiro, *Clifford modules*, Topology 3 (1964), §1.
-* L. Nicolaescu, *Lectures on the Geometry of Manifolds*, Chapter 2, §2.2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §1 and §5.
+* M. F. Atiyah, R. Bott and A. Shapiro, _Clifford modules_, Topology 3 (1964), §1.
+* L. Nicolaescu, _Lectures on the Geometry of Manifolds_, Chapter 2, §2.2.
 -/
 
 public section
@@ -59,8 +66,9 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   (ρ₁ : CliffordAlgebra (Q₁.baseChange ℂ) →ₐ[ℂ] Module.End ℂ E)
   (ρ₂ : CliffordAlgebra (Q₂.baseChange ℂ) →ₐ[ℂ] Module.End ℂ F)
 
-/-- **Koszul symmetry of `complexProdTensor` (pointwise form).** The Koszul commutor intertwines
-`complexProdTensor` of `V ⊕ W` and `W ⊕ V` for every Clifford element `a` and tensor `z : E ⊗ F`.
+/-- *Koszul symmetry of {name}`complexProdTensor` (pointwise form).* The Koszul commutor intertwines
+{name}`complexProdTensor` of $`V \oplus W` and $`W \oplus V` for every Clifford element {lean}`a`
+and tensor $`z : E \otimes F`.
 -/
 theorem koszulComm_complexProdTensor
     (a : CliffordAlgebra (Q_VW.baseChange ℂ)) (z : E ⊗[ℂ] F) :
@@ -84,9 +92,11 @@ theorem koszulComm_complexProdTensor
     ρ₂ (ρ₂ (complexVolume Q₂ o₂)) (ρ₂.involutive_complexVolume o₂ hQ₂)
     (map_complexVolume_mul_map_ι o₂ hm ρ₂) _ z
 
-/-- **Koszul symmetry of `complexProdTensor` (algebra-map form).** Conjugating `complexProdTensor`
-of `V ⊕ W` on `E ⊗ F` by `Module.End.koszulComm (ρ₁ Γ_V) (ρ₂ Γ_W)` gives `complexProdTensor` of
-`W ⊕ V` on `F ⊗ E` transported along `QuadraticMap.IsometryEquiv.withLpProdComm`. -/
+/-- *Koszul symmetry of {name}`complexProdTensor` (algebra-map form).* Conjugating
+{name}`complexProdTensor` of $`V \oplus W` on $`E \otimes F` by
+{name}`Module.End.koszulComm` of $`\rho_1(\Gamma_V)` and $`\rho_2(\Gamma_W)` gives
+{name}`complexProdTensor` of $`W \oplus V` on
+$`F \otimes E` transported along {name}`QuadraticMap.IsometryEquiv.withLpProdComm`. -/
 theorem conjAlgEquiv_koszulComm_complexProdTensor :
     let K := Module.End.koszulComm (ρ₁ (complexVolume Q₁ o₁)) (ρ₂ (complexVolume Q₂ o₂))
       (ρ₁.involutive_complexVolume o₁ hQ₁) (ρ₂.involutive_complexVolume o₂ hQ₂)
@@ -104,9 +114,9 @@ variable [Fact (finrank ℝ (WithLp 2 (V × W)) = n + m)]
   (o_VW : Orientation ℝ (WithLp 2 (V × W)) (Fin (n + m)))
   (o_WV : Orientation ℝ (WithLp 2 (W × V)) (Fin (m + n)))
 
-/-- **Koszul symmetry preserves the product chirality.** For the canonical product orientations
-`o_VW` of `V ⊕ W` and `o_WV` of `W ⊕ V`, `Module.End.koszulComm` carries `Γ_V ⊗ Γ_W` to
-`Γ_W ⊗ Γ_V`. -/
+/-- *Koszul symmetry preserves the product chirality.* For the canonical product orientations
+{lean}`o_VW` of $`V \oplus W` and {lean}`o_WV` of $`W \oplus V`, {name}`Module.End.koszulComm`
+carries $`\Gamma_V \otimes \Gamma_W` to $`\Gamma_W \otimes \Gamma_V`. -/
 theorem koszulComm_complexProdTensor_complexVolume
     (ho_VW : (o₁.prod o₂ Fact.out Fact.out).map (Fin (n + m))
       (WithLp.linearEquiv 2 ℝ (V × W)).symm = o_VW)
@@ -122,10 +132,10 @@ theorem koszulComm_complexProdTensor_complexVolume
     complexProdTensor_complexVolume_of_map_prod hQ_WV o₂ hQ₂ hm ρ₂ ρ₁ o₁ o_WV hn ho_WV]
   exact Module.End.koszulComm_map _ _ _ _ z
 
-/-- Because the `L²` swap preserves even-dimensional product orientations
-(`Orientation.map_withLpProdComm_prod_of_even`), transporting `o_VW` along
-`(LinearEquiv.prodComm ℝ V W).withLpCongr 2` gives `o_WV` and `Module.End.koszulComm` intertwines
-their chiralities. -/
+/-- Because the $`L^2` swap preserves even-dimensional product orientations
+({name}`Orientation.map_withLpProdComm_prod_of_even`), transporting {lean}`o_VW` along
+{lean}`(LinearEquiv.prodComm ℝ V W).withLpCongr 2` gives {lean}`o_WV` and
+{name}`Module.End.koszulComm` intertwines their chiralities. -/
 theorem koszulComm_complexProdTensor_complexVolume_of_map_withLpProdComm
     (ho_VW : (o₁.prod o₂ Fact.out Fact.out).map (Fin (n + m))
       (WithLp.linearEquiv 2 ℝ (V × W)).symm = o_VW)

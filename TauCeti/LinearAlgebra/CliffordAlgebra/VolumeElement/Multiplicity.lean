@@ -23,87 +23,103 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Zero
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.Eigenspace.Anticommute
 import TauCeti.RingTheory.SimpleModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two multiplicity spaces and two-factor evaluation of an odd-dimensional Clifford module
 
-For an oriented odd-dimensional Euclidean space with `Q v = -‖v‖²`, the normalized
-complex volume `ω` is central and squares to one. Its two eigenspaces in any module `E`
-are therefore Clifford submodules (`CliffordAlgebra.oddVolumeSubmodule`), rather than the
+For an oriented odd-dimensional Euclidean space with $`Q(v) = -\lVert v \rVert^2`, the normalized
+complex volume $`\omega` is central and squares to one. Its two eigenspaces in any module $`E`
+are therefore Clifford submodules ({forward}`CliffordAlgebra.oddVolumeSubmodule`), rather than the
 half-spin subspaces of an even-dimensional module. Their sum is an isomorphism of Clifford
-modules (`CliffordAlgebra.oddVolumeDecomposition`).
+modules ({forward}`CliffordAlgebra.oddVolumeDecomposition`).
 
 This file develops Morita evaluation in odd dimension at two levels:
 
-1. **Over the even subalgebra**: the even Clifford algebra acts on a single odd-dimensional
-   spinor space `S` as all of `End S`, giving the complex-linear decomposition
-   `(S ⊗ Hom_even(S, E⁺)) × (S ⊗ Hom_even(S, E⁻)) ≃ₗ[ℂ] E`
-   (`CliffordAlgebra.oddVolumeMultiplicityEquiv`).
-2. **Over the full Clifford algebra (two-factor odd evaluation)**: for a nontrivial module `S`
-   on which `CliffordAlgebra (Q.baseChange ℂ)` surjects onto `End_ℂ S`, necessarily
-   `dim_ℂ S = 2 ^ ⌊n / 2⌋` (`CliffordAlgebra.finrank_eq_two_pow_of_surjective_lsmul`). When `ω`
-   acts on `S` by a scalar `μ`, necessarily `μ = ±1` and `n = 0` or `n` is odd, the even subalgebra
-   already acts bijectively on `S` (`CliffordAlgebra.bijective_lsmul_even_of_surjective_lsmul`),
-   and in odd dimension single-factor evaluation `S ⊗ Hom_Cl(S, E) ≃ₗ[Cl] E^μ`
-   (`CliffordAlgebra.oddVolumeFactorEquiv`) identifies the `μ`-labelled tensor product with the
-   `μ`-volume submodule. Cross-labelled intertwiners `Hom_Cl(S_∓, E^±)` vanish, while matched
-   intertwiners land in `E^±` (`CliffordAlgebra.apply_mem_oddVolumeSubmodule`) and restrict
-   isomorphically to `Hom_even(S_±, E^±)` (`CliffordAlgebra.oddVolumeSubmoduleRestrictEvenEquiv`).
-   Given nontrivial spinor factors `S_+` and `S_-` with labels `+1` and `-1`, the dimension `n` is
-   forced to be odd, the combined action identifies the full Clifford algebra with
-   `End_ℂ S_+ × End_ℂ S_-` (`CliffordAlgebra.bijective_lsmul_prod_of_complexVolume_smul`), and
-   assembling both evaluations gives the full Clifford-module isomorphism
+1. *Over the even subalgebra*: the even Clifford algebra acts on a single odd-dimensional spinor
+   space $`S` as all of $`\operatorname{End} S`, giving the complex-linear decomposition
+   $`(S \otimes \operatorname{Hom}_{\mathrm{even}}(S, E^+)) \times (S \otimes \operatorname{Hom}_{\mathrm{even}}(S, E^-)) \simeq_{\mathbb{C}} E`
+   ({forward}`CliffordAlgebra.oddVolumeMultiplicityEquiv`).
+2. *Over the full Clifford algebra (two-factor odd evaluation)*: for a nontrivial module $`S` on
+   which $`\operatorname{CliffordAlgebra}(Q_{\mathbb{C}})` surjects onto
+   $`\operatorname{End}_{\mathbb{C}} S`, necessarily
+   $`\dim_{\mathbb{C}} S = 2^{\lfloor n / 2 \rfloor}`
+   ({forward}`CliffordAlgebra.finrank_eq_two_pow_of_surjective_lsmul`). When $`\omega` acts on $`S`
+   by a scalar $`\mu`, necessarily $`\mu = \pm1` and $`n = 0` or $`n` is odd, the even subalgebra
+   already acts bijectively on $`S`
+   ({forward}`CliffordAlgebra.bijective_lsmul_even_of_surjective_lsmul`), and in odd dimension
+   single-factor evaluation
+   $`S \otimes \operatorname{Hom}_{\mathrm{Cl}}(S, E) \simeq_{\mathrm{Cl}} E^{\mu}`
+   ({forward}`CliffordAlgebra.oddVolumeFactorEquiv`) identifies the $`\mu`-labelled tensor product
+   with the $`\mu`-volume submodule. Cross-labelled intertwiners
+   $`\operatorname{Hom}_{\mathrm{Cl}}(S_\mp, E^\pm)` vanish, while matched intertwiners land in
+   $`E^\pm` ({forward}`CliffordAlgebra.apply_mem_oddVolumeSubmodule`) and restrict isomorphically to
+   $`\operatorname{Hom}_{\mathrm{even}}(S_\pm, E^\pm)`
+   ({forward}`CliffordAlgebra.oddVolumeSubmoduleRestrictEvenEquiv`). Given nontrivial spinor factors
+   $`S_+` and $`S_-` with labels $`+1` and $`-1`, the dimension $`n` is forced to be odd, the
+   combined action identifies the full Clifford algebra with
+   $`\operatorname{End}_{\mathbb{C}} S_+ \times \operatorname{End}_{\mathbb{C}} S_-`
+   ({forward}`CliffordAlgebra.bijective_lsmul_prod_of_complexVolume_smul`), and assembling both
+   evaluations gives the full Clifford-module isomorphism
 
-   `(S_+ ⊗ Hom_Cl(S_+, E)) × (S_- ⊗ Hom_Cl(S_-, E)) ≃ₗ[Cl] E`
+   $`(S_+ \otimes \operatorname{Hom}_{\mathrm{Cl}}(S_+, E)) \times (S_- \otimes \operatorname{Hom}_{\mathrm{Cl}}(S_-, E)) \simeq_{\mathrm{Cl}} E`
 
-   (`CliffordAlgebra.oddVolumeTwoFactorEquiv`). Neither finite dimension nor a topology on `E` is
-   required. Reversing the orientation interchanges the two factors, and any invertible grading
-   operator anticommuting with Clifford multiplication anticommutes with `ω` in odd dimension and
-   therefore forces the two volume submodules and multiplicity spaces to have equal dimension.
+   ({forward}`CliffordAlgebra.oddVolumeTwoFactorEquiv`). Neither finite dimension nor a topology on
+   $`E` is required. Reversing the orientation interchanges the two factors, and any invertible
+   grading operator anticommuting with Clifford multiplication anticommutes with $`\omega` in odd
+   dimension and therefore forces the two volume submodules and multiplicity spaces to have equal
+   dimension.
 
 ## Main definitions
 
-* `CliffordAlgebra.oddVolumeSubmodule`: a volume eigenspace as a Clifford submodule.
-* `CliffordAlgebra.oddVolumeDecomposition`: the Clifford-linear sum of the two submodules.
-* `CliffordAlgebra.oddVolumeMultiplicityEquiv`: even-subalgebra evaluation from the two tensor
-  products.
-* `CliffordAlgebra.oddVolumeSubmoduleRestrictEvenEquiv`: canonical identification
-  `Hom_Cl(S, E^μ) ≃ₗ[ℂ] Hom_even(S, E^μ)` for `μ ≠ 0`.
-* `CliffordAlgebra.oddVolumeFactorEquiv`: single-factor Clifford evaluation
-  `S ⊗ Hom_Cl(S, E) ≃ₗ[Cl] E^μ`.
-* `CliffordAlgebra.oddVolumeTwoFactorEquiv`: two-factor Clifford evaluation
-  `(S_+ ⊗ Hom_Cl(S_+, E)) × (S_- ⊗ Hom_Cl(S_-, E)) ≃ₗ[Cl] E`.
-* `CliffordAlgebra.oddVolumeSubmoduleEquivOfAnticommute`: the `ℂ`-linear equivalence
-  `E^μ ≃ₗ[ℂ] E^{-μ}` induced by an invertible grading anticommuting with vectors in odd dimension.
+* {forward}`CliffordAlgebra.oddVolumeSubmodule`: a volume eigenspace as a Clifford submodule.
+* {forward}`CliffordAlgebra.oddVolumeDecomposition`: the Clifford-linear sum of the two submodules.
+* {forward}`CliffordAlgebra.oddVolumeMultiplicityEquiv`: even-subalgebra evaluation from the two
+  tensor products.
+* {forward}`CliffordAlgebra.oddVolumeSubmoduleRestrictEvenEquiv`: canonical identification
+  $`\operatorname{Hom}_{\mathrm{Cl}}(S, E^{\mu}) \simeq_{\mathbb{C}} \operatorname{Hom}_{\mathrm{even}}(S, E^{\mu})`
+  for $`\mu \ne 0`.
+* {forward}`CliffordAlgebra.oddVolumeFactorEquiv`: single-factor Clifford evaluation
+  $`S \otimes \operatorname{Hom}_{\mathrm{Cl}}(S, E) \simeq_{\mathrm{Cl}} E^{\mu}`.
+* {forward}`CliffordAlgebra.oddVolumeTwoFactorEquiv`: two-factor Clifford evaluation
+  $`(S_+ \otimes \operatorname{Hom}_{\mathrm{Cl}}(S_+, E)) \times (S_- \otimes \operatorname{Hom}_{\mathrm{Cl}}(S_-, E)) \simeq_{\mathrm{Cl}} E`.
+* {forward}`CliffordAlgebra.oddVolumeSubmoduleEquivOfAnticommute`: the $`\mathbb{C}`-linear
+  equivalence $`E^{\mu} \simeq_{\mathbb{C}} E^{-\mu}` induced by an invertible grading anticommuting
+  with vectors in odd dimension.
 
 ## Main results
 
-* `CliffordAlgebra.apply_mem_oddVolumeSubmodule`,
-  `CliffordAlgebra.subsingleton_linearMap_of_complexVolume_smul_ne`, and
-  `CliffordAlgebra.subsingleton_linearMap_oddVolumeSubmodule_of_ne`: matched intertwiners land in
-  `E^μ` and cross-labelled intertwiners vanish for `μ ≠ ν`.
-* `CliffordAlgebra.exists_complexVolume_smul_eq_of_surjective_lsmul`,
-  `CliffordAlgebra.eq_zero_or_odd_of_complexVolume_smul`, and
-  `CliffordAlgebra.odd_of_complexVolume_smul_eq_self_neg`: in odd dimension `ω` acts by a scalar
-  on any module with surjective Clifford action; conversely, a scalar volume action on a nontrivial
-  module forces `n = 0` or `n` odd, and opposite-sign nontrivial factors force `n` odd.
-* `CliffordAlgebra.bijective_lsmul_even_of_surjective_lsmul` and
-  `CliffordAlgebra.finrank_eq_two_pow_of_surjective_lsmul`: a spinor factor with scalar volume
-  action restricts bijectively to `even (Q.baseChange ℂ)`, and every nontrivial module with
-  surjective Clifford action onto `End_ℂ S` has dimension `2 ^ (n / 2)`.
-* `CliffordAlgebra.bijective_lsmul_prod_of_complexVolume_smul`: opposite-sign spinor factors split
-  `CliffordAlgebra (Q.baseChange ℂ)` onto `End_ℂ S_+ × End_ℂ S_-`.
-* `CliffordAlgebra.finrank_oddVolumeSubmodule_eq_two_pow_mul_finrank_linearMap` and
-  `CliffordAlgebra.finrank_eq_two_pow_mul_add_finrank_linearMap`: dimension formulas for the
-  individual volume submodules and the ambient module.
-* `CliffordAlgebra.apply_complexVolume_smul_of_odd` and
-  `CliffordAlgebra.finrank_linearMap_eq_of_anticommute`: an invertible grading anticommutes with
-  `ω` in odd dimension and equalizes spinor-factor multiplicities.
+* {forward}`CliffordAlgebra.apply_mem_oddVolumeSubmodule`,
+  {forward}`CliffordAlgebra.subsingleton_linearMap_of_complexVolume_smul_ne`, and
+  {forward}`CliffordAlgebra.subsingleton_linearMap_oddVolumeSubmodule_of_ne`: matched intertwiners
+  land in $`E^{\mu}` and cross-labelled intertwiners vanish for $`\mu \ne \nu`.
+* {forward}`CliffordAlgebra.exists_complexVolume_smul_eq_of_surjective_lsmul`,
+  {forward}`CliffordAlgebra.eq_zero_or_odd_of_complexVolume_smul`, and
+  {forward}`CliffordAlgebra.odd_of_complexVolume_smul_eq_self_neg`: in odd dimension $`\omega` acts
+  by a scalar on any module with surjective Clifford action; conversely, a scalar volume action on a
+  nontrivial module forces $`n = 0` or $`n` odd, and opposite-sign nontrivial factors force $`n`
+  odd.
+* {forward}`CliffordAlgebra.bijective_lsmul_even_of_surjective_lsmul` and
+  {forward}`CliffordAlgebra.finrank_eq_two_pow_of_surjective_lsmul`: a spinor factor with scalar
+  volume action restricts bijectively to $`\operatorname{even}(Q_{\mathbb{C}})`, and every
+  nontrivial module with surjective Clifford action onto $`\operatorname{End}_{\mathbb{C}} S` has
+  dimension $`2^{n / 2}`.
+* {forward}`CliffordAlgebra.bijective_lsmul_prod_of_complexVolume_smul`: opposite-sign spinor
+  factors split $`\operatorname{CliffordAlgebra}(Q_{\mathbb{C}})` onto
+  $`\operatorname{End}_{\mathbb{C}} S_+ \times \operatorname{End}_{\mathbb{C}} S_-`.
+* {forward}`CliffordAlgebra.finrank_oddVolumeSubmodule_eq_two_pow_mul_finrank_linearMap` and
+  {forward}`CliffordAlgebra.finrank_eq_two_pow_mul_add_finrank_linearMap`: dimension formulas for
+  the individual volume submodules and the ambient module.
+* {forward}`CliffordAlgebra.apply_complexVolume_smul_of_odd` and
+  {forward}`CliffordAlgebra.finrank_linearMap_eq_of_anticommute`: an invertible grading anticommutes
+  with $`\omega` in odd dimension and equalizes spinor-factor multiplicities.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
-* T. Y. Lam, *Lectures on Modules and Rings* (1999), Chapter 7, for Morita evaluation.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
+* T. Y. Lam, _Lectures on Modules and Rings_ (1999), Chapter 7, for Morita evaluation.
 -/
 
 public section
@@ -182,7 +198,7 @@ variable (hQ : ∀ v, Q v = -‖v‖ ^ 2)
 
 include hQ
 
-/-- The volume submodules with labels `+1` and `-1` are complementary as Clifford modules. -/
+/-- The volume submodules with labels $`+1` and $`-1` are complementary as Clifford modules. -/
 theorem isCompl_oddVolumeSubmodule :
     IsCompl (oddVolumeSubmodule (E := E) Q o hn 1) (oddVolumeSubmodule (E := E) Q o hn (-1)) := by
   rw [← Submodule.isCompl_restrictScalars_iff ℂ]
@@ -210,14 +226,14 @@ private theorem oddVolumeDecomposition_symm_apply (x : E) :
   rw [LinearEquiv.symm_apply_eq, oddVolumeDecomposition_apply]
   exact (halfOneAdd_smul_add_halfOneAdd_neg_smul ℂ (complexVolume Q o) x).symm
 
-/-- The positive component of the inverse is the central projection `(1 + ω)/2`. -/
+/-- The positive component of the inverse is the central projection $`(1 + \omega)/2`. -/
 @[simp]
 theorem coe_oddVolumeDecomposition_symm_fst (x : E) :
     ((oddVolumeDecomposition o hn hQ).symm x).1.val =
       halfOneAdd ℂ (complexVolume Q o) • x := by
   rw [oddVolumeDecomposition_symm_apply]
 
-/-- The negative component of the inverse is the central projection `(1 - ω)/2`. -/
+/-- The negative component of the inverse is the central projection $`(1 - \omega)/2`. -/
 @[simp]
 theorem coe_oddVolumeDecomposition_symm_snd (x : E) :
     ((oddVolumeDecomposition o hn hQ).symm x).2.val =
@@ -233,7 +249,7 @@ variable {S : Type*} [AddCommGroup S] [Module ℂ S]
 
 /-- Evaluation from the two volume-labelled multiplicity spaces of an arbitrary odd
 Clifford module. It intertwines the even Clifford action, while the volume acts by
-`+1` and `-1` on the two target summands. -/
+$`+1` and $`-1` on the two target summands. -/
 def oddVolumeMultiplicityEquiv :
     ((S ⊗[ℂ] (S →ₗ[even (Q.baseChange ℂ)] oddVolumeSubmodule (E := E) Q o hn 1)) ×
       (S ⊗[ℂ] (S →ₗ[even (Q.baseChange ℂ)] oddVolumeSubmodule (E := E) Q o hn (-1)))) ≃ₗ[ℂ] E := by
@@ -321,8 +337,8 @@ end Naturality
 
 include hS in
 /-- In finite dimension, the two volume-labelled multiplicities account for the whole
-module dimension. A finite-dimensional hypothesis on `E` is needed for natural-number
-`finrank`, which is zero on infinite-dimensional spaces. -/
+module dimension. A finite-dimensional hypothesis on {lean}`E` is needed for natural-number
+{name}`finrank`, which is zero on infinite-dimensional spaces. -/
 theorem finrank_eq_mul_add_finrank_oddVolumeMultiplicity [FiniteDimensional ℂ E] :
     finrank ℂ E = finrank ℂ S *
       (finrank ℂ (S →ₗ[even (Q.baseChange ℂ)] oddVolumeSubmodule (E := E) Q o hn 1) +
@@ -352,25 +368,26 @@ variable {S : Type*} [AddCommGroup S] [Module ℂ S]
   [Module (CliffordAlgebra (Q.baseChange ℂ)) S]
   [IsScalarTower ℂ (CliffordAlgebra (Q.baseChange ℂ)) S]
 
-/-- If `ω` acts on `S` by `μ`, every Clifford-linear map out of `S` lands in the `μ`-volume
-submodule. -/
+/-- If $`\omega` acts on {lean}`S` by {lean}`μ`, every Clifford-linear map out of {lean}`S` lands in
+the {lean}`μ`-volume submodule. -/
 theorem apply_mem_oddVolumeSubmodule {μ : ℂ}
     (hω : ∀ s : S, complexVolume Q o • s = μ • s)
     (f : S →ₗ[CliffordAlgebra (Q.baseChange ℂ)] E) (s : S) :
     f s ∈ oddVolumeSubmodule (E := E) Q o hn μ :=
   mem_oddVolumeSubmodule.mpr (f.smul_apply_of_smul_eq (hω s))
 
-/-- **Cross-eigenvalue vanishing for the complex volume.** In any dimension and for any quadratic
-form `Q`, if `complexVolume Q o` acts on `S` by `μ` and on `E` by `ν` with `μ ≠ ν`, every
-Clifford-linear map `S →ₗ[Cℓ] E` is zero. -/
+/-- *Cross-eigenvalue vanishing for the complex volume.* In any dimension and for any quadratic form
+{lean}`Q`, if {lean}`complexVolume Q o` acts on {lean}`S` by {lean}`μ` and on {lean}`E` by {lean}`ν`
+with $`\mu \ne \nu`, every Clifford-linear map $`S \to E` is zero. -/
 theorem subsingleton_linearMap_of_complexVolume_smul_ne {μ ν : ℂ}
     (hωS : ∀ s : S, complexVolume Q o • s = μ • s)
     (hωE : ∀ x : E, complexVolume Q o • x = ν • x) (hne : μ ≠ ν) :
     Subsingleton (S →ₗ[CliffordAlgebra (Q.baseChange ℂ)] E) :=
   subsingleton_linearMap_of_smul_eq_of_ne (z := complexVolume Q o) hωS hωE hne
 
-/-- **Cross-labelled intertwiners vanish**: if `ω` acts on `S` by `μ` and `μ ≠ ν`, there is no
-nonzero Clifford-linear map from `S` into `oddVolumeSubmodule Q o hn ν`. -/
+/-- *Cross-labelled intertwiners vanish*: if $`\omega` acts on {lean}`S` by {lean}`μ` and
+$`\mu \ne \nu`, there is no nonzero Clifford-linear map from {lean}`S` into
+{lean}`oddVolumeSubmodule (E := E) Q o hn ν`. -/
 theorem subsingleton_linearMap_oddVolumeSubmodule_of_ne {μ ν : ℂ}
     (hω : ∀ s : S, complexVolume Q o • s = μ • s) (hne : μ ≠ ν) :
     Subsingleton
@@ -387,8 +404,8 @@ section ScalarVolume
 variable {S : Type*} [AddCommGroup S] [Module ℂ S]
   [Module (CliffordAlgebra (Q.baseChange ℂ)) S]
 
-/-- On any nontrivial module, if `complexVolume Q o` squares to `1` and acts by a scalar
-`ω • s = μ • s`, then `μ = 1` or `μ = -1`. -/
+/-- On any nontrivial module, if {lean}`complexVolume Q o` squares to $`1` and acts by a scalar
+$`\omega \cdot s = \mu \cdot s`, then $`\mu = 1` or $`\mu = -1`. -/
 theorem eq_one_or_eq_neg_one_of_complexVolume_smul_of_mul_self_eq_one [Nontrivial S]
     (hsq : complexVolume Q o * complexVolume Q o = 1) {μ : ℂ}
     (hω : ∀ s : S, complexVolume Q o • s = μ • s) :
@@ -398,8 +415,8 @@ theorem eq_one_or_eq_neg_one_of_complexVolume_smul_of_mul_self_eq_one [Nontrivia
   dsimp only
   rw [one_smul, mul_smul, ← hω, ← hω, ← mul_smul, hsq, one_smul]
 
-/-- On any nontrivial module with `Q v = -‖v‖²`, a scalar volume action `ω • s = μ • s` satisfies
-`μ = 1` or `μ = -1`. -/
+/-- On any nontrivial module with $`Q(v) = -\lVert v \rVert^2`, a scalar volume action
+$`\omega \cdot s = \mu \cdot s` satisfies $`\mu = 1` or $`\mu = -1`. -/
 theorem eq_one_or_eq_neg_one_of_complexVolume_smul [Nontrivial S]
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) {μ : ℂ}
     (hω : ∀ s : S, complexVolume Q o • s = μ • s) :
@@ -457,10 +474,11 @@ private theorem oddVolumeSubmodule_map_smul_of_even {μ : ℂ} (hμ : μ ≠ 0)
   | mul a b ha hb => rw [mul_smul, ha, hb, mul_smul]
   | add a b ha hb => rw [add_smul, map_add, ha, hb, add_smul]
 
-/-- When `μ ≠ 0` and `ω` acts on `S` by `μ`, restricting scalars from the full Clifford algebra to
-`even (Q.baseChange ℂ)` is a linear equivalence on intertwiners into `E^μ`: any `even`-linear map
-already commutes with odd generators because `ω · c(w)` is even and `ω` acts by the same nonzero
-scalar `μ` on source and target. -/
+/-- When $`\mu \ne 0` and $`\omega` acts on {lean}`S` by {lean}`μ`, restricting scalars from the
+full Clifford algebra to {lean}`even (Q.baseChange ℂ)` is a linear equivalence on intertwiners into
+$`E^{\mu}`: any {name}`even`-linear map already commutes with odd generators because
+$`\omega \cdot c(w)` is even and $`\omega` acts by the same nonzero scalar {lean}`μ` on source and
+target. -/
 def oddVolumeSubmoduleRestrictEvenEquiv {μ : ℂ} (hμ : μ ≠ 0)
     (hω : ∀ s : S, complexVolume Q o • s = μ • s) :
     (S →ₗ[CliffordAlgebra (Q.baseChange ℂ)] oddVolumeSubmodule (E := E) Q o hn μ) ≃ₗ[ℂ]
@@ -477,7 +495,8 @@ def oddVolumeSubmoduleRestrictEvenEquiv {μ : ℂ} (hμ : μ ≠ 0)
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- Applying `oddVolumeSubmoduleRestrictEvenEquiv` restricts scalars to `even (Q.baseChange ℂ)`. -/
+/-- Applying {name}`oddVolumeSubmoduleRestrictEvenEquiv` restricts scalars to
+{lean}`even (Q.baseChange ℂ)`. -/
 @[simp]
 theorem oddVolumeSubmoduleRestrictEvenEquiv_apply {μ : ℂ} (hμ : μ ≠ 0)
     (hω : ∀ s : S, complexVolume Q o • s = μ • s)
@@ -486,7 +505,8 @@ theorem oddVolumeSubmoduleRestrictEvenEquiv_apply {μ : ℂ} (hμ : μ ≠ 0)
       f.restrictScalars (even (Q.baseChange ℂ)) :=
   (rfl)
 
-/-- Coercing the inverse of `oddVolumeSubmoduleRestrictEvenEquiv` to `E` applies the underlying map.
+/-- Coercing the inverse of {name}`oddVolumeSubmoduleRestrictEvenEquiv` to {lean}`E` applies the
+underlying map.
 -/
 @[simp]
 theorem coe_oddVolumeSubmoduleRestrictEvenEquiv_symm_apply {μ : ℂ} (hμ : μ ≠ 0)
@@ -535,9 +555,9 @@ private theorem halfOneAdd_complexVolume_mem_center (hn : Odd n) {μ : ℂ} :
       ((Commute.symm
         (Subalgebra.mem_center_iff.mp (complexVolume_mem_center o hn) a)).smul_left μ)).symm
 
-/-- **Central volume acts by a scalar on a spinor factor.** In odd dimension, if
-`CliffordAlgebra (Q.baseChange ℂ)` surjects onto `Module.End ℂ S`, then `complexVolume Q o` acts
-on `S` by a scalar `μ : ℂ`. -/
+/-- *Central volume acts by a scalar on a spinor factor.* In odd dimension, if
+{lean}`CliffordAlgebra (Q.baseChange ℂ)` surjects onto {lean}`Module.End ℂ S`, then
+{lean}`complexVolume Q o` acts on {lean}`S` by a scalar $`\mu : \mathbb{C}`. -/
 theorem exists_complexVolume_smul_eq_of_surjective_lsmul (hn : Odd n)
     (hsurj : Function.Surjective
       (Algebra.lsmul ℂ ℂ S : CliffordAlgebra (Q.baseChange ℂ) →ₐ[ℂ] Module.End ℂ S)) :
@@ -597,10 +617,11 @@ private theorem exists_sign_complexVolume_smul_eq_of_surjective_lsmul [Nontrivia
     (stdOrthonormalBasis ℝ V).toBasis.orientation hodd hsurj
   exact ⟨μ, eq_one_or_eq_neg_one_of_complexVolume_smul _ hQ hω, hω⟩
 
-/-- **A scalar volume action forces dimension zero or odd.** Under `Q v = -‖v‖²`, if
-`complexVolume Q o` acts by a scalar on a nontrivial `CliffordAlgebra (Q.baseChange ℂ)`-module `S`,
-then `n = 0` or `Odd n` (in positive even dimension, vectors anticommute with `ω` and would have to
-annihilate `S`, contradicting nondegeneracy). -/
+/-- *A scalar volume action forces dimension zero or odd.* Under $`Q(v) = -\lVert v \rVert^2`, if
+{lean}`complexVolume Q o` acts by a scalar on a nontrivial
+{lean}`CliffordAlgebra (Q.baseChange ℂ)`-module {lean}`S`, then $`n = 0` or {lean}`Odd n` (in
+positive even dimension, vectors anticommute with $`\omega` and would have to annihilate {lean}`S`,
+contradicting nondegeneracy). -/
 theorem eq_zero_or_odd_of_complexVolume_smul [Nontrivial S] {μ : ℂ}
     (hω : ∀ s : S, complexVolume Q o • s = μ • s) :
     n = 0 ∨ Odd n := by
@@ -690,10 +711,11 @@ private theorem halfOneAdd_mul_oddSpinorSplitEquiv_fst {μ : ℂ}
   rw [mul_add, ← mul_assoc, (isIdempotentElem_halfOneAdd ℂ hsq).eq, ← mul_assoc,
     halfOneAdd_mul_halfOneAdd_neg ℂ hsq, zero_mul, add_zero]
 
-/-- **A spinor factor with scalar volume action restricts bijectively to the even subalgebra.** If
-`Cℓ` surjects onto `End_ℂ S` for a nontrivial `S` and `ω` acts on `S` by a scalar `μ` (which forces
-`n = 0` or `n` odd), then `even (Q.baseChange ℂ)` acts on `S` by an algebra isomorphism onto
-`End_ℂ S`. -/
+/-- *A spinor factor with scalar volume action restricts bijectively to the even subalgebra.* If
+$`\mathrm{C}\ell` surjects onto $`\operatorname{End}_{\mathbb{C}} S` for a nontrivial {lean}`S` and
+$`\omega` acts on {lean}`S` by a scalar {lean}`μ` (which forces $`n = 0` or {lean}`n` odd), then
+{lean}`even (Q.baseChange ℂ)` acts on {lean}`S` by an algebra isomorphism onto
+$`\operatorname{End}_{\mathbb{C}} S`. -/
 theorem bijective_lsmul_even_of_surjective_lsmul [Nontrivial S]
     (hsurj : Function.Surjective
       (Algebra.lsmul ℂ ℂ S : CliffordAlgebra (Q.baseChange ℂ) →ₐ[ℂ] Module.End ℂ S))
@@ -715,9 +737,9 @@ theorem bijective_lsmul_even_of_surjective_lsmul [Nontrivial S]
     obtain ⟨a, rfl⟩ := hsurj f
     exact ⟨(oddSpinorSplitEquiv o hn hQ hμ a).1, lsmul_oddSpinorSplitEquiv_fst o hn hQ hμ hω a⟩
 
-/-- **Dimension of a spinor factor.** Every nontrivial module `S` onto whose endomorphisms the
-complexified Clifford algebra of `Q v = -‖v‖²` surjects has complex dimension
-`2 ^ (finrank ℝ V / 2)`. -/
+/-- *Dimension of a spinor factor.* Every nontrivial module {lean}`S` onto whose endomorphisms the
+complexified Clifford algebra of $`Q(v) = -\lVert v \rVert^2` surjects has complex dimension
+{lean}`2 ^ (finrank ℝ V / 2)`. -/
 theorem finrank_eq_two_pow_of_surjective_lsmul [Nontrivial S]
     (hsurj : Function.Surjective
       (Algebra.lsmul ℂ ℂ S : CliffordAlgebra (Q.baseChange ℂ) →ₐ[ℂ] Module.End ℂ S)) :
@@ -773,9 +795,10 @@ private theorem halfOneAdd_complexVolume_mul_eq [Nontrivial S]
   rw [← halfOneAdd_mul_oddSpinorSplitEquiv_fst o hn hQ hμ a,
     ← halfOneAdd_mul_oddSpinorSplitEquiv_fst o hn hQ hμ b, hfst]
 
-/-- **Exact range of single-factor odd evaluation.** For any nontrivial Clifford module `S` on
-which `ω` acts by `μ`, the image of `S ⊗[ℂ] Hom_Cl(S, E) →ₗ[Cℓ] E` is the `μ`-volume submodule
-`oddVolumeSubmodule Q o hn μ`. -/
+/-- *Exact range of single-factor odd evaluation.* For any nontrivial Clifford module {lean}`S` on
+which $`\omega` acts by {lean}`μ`, the image of the Clifford-linear evaluation map
+$`S \otimes_{\mathbb{C}} \operatorname{Hom}_{\mathrm{Cl}}(S, E) \to E` is the {lean}`μ`-volume
+submodule {lean}`oddVolumeSubmodule (E := E) Q o hn μ`. -/
 theorem range_isotypicEval_eq_oddVolumeSubmodule [Nontrivial S] {μ : ℂ}
     (hω : ∀ s : S, complexVolume Q o • s = μ • s) :
     LinearMap.range (isotypicEval ℂ (A := CliffordAlgebra (Q.baseChange ℂ)) (S := S) (M := E)) =
@@ -801,8 +824,9 @@ theorem range_isotypicEval_eq_oddVolumeSubmodule [Nontrivial S] {μ : ℂ}
       simpa using congrArg R.val hsum
     simp [g, Subalgebra.smul_def, ← Finset.sum_smul, hcoe]
 
-/-- **Single-factor odd Clifford evaluation.** Evaluation `s ⊗ T ↦ T s` is a Clifford-module
-isomorphism from `S ⊗[ℂ] Hom_Cl(S, E)` onto the matching volume submodule `E^μ`. -/
+/-- *Single-factor odd Clifford evaluation.* Evaluation $`s \otimes T \mapsto T s` is a
+Clifford-module isomorphism from $`S \otimes_{\mathbb{C}} \operatorname{Hom}_{\mathrm{Cl}}(S, E)`
+onto the matching volume submodule $`E^{\mu}`. -/
 def oddVolumeFactorEquiv [Nontrivial S]
     (hsurj : Function.Surjective
       (Algebra.lsmul ℂ ℂ S : CliffordAlgebra (Q.baseChange ℂ) →ₐ[ℂ] Module.End ℂ S))
@@ -816,7 +840,8 @@ def oddVolumeFactorEquiv [Nontrivial S]
       (halfOneAdd_complexVolume_mul_eq o hn hQ hsurj hω)).trans
     (LinearEquiv.ofEq _ _ (fixedSubmodule_smulLeft_eq_oddVolumeSubmodule o hn hQ hμ _))
 
-/-- Coercing `oddVolumeFactorEquiv` to `E` recovers `isotypicEval ℂ`. -/
+/-- Coercing {name}`oddVolumeFactorEquiv` to {lean}`E` recovers
+$`\operatorname{isotypicEval}(\mathbb{C})`. -/
 @[simp]
 theorem coe_oddVolumeFactorEquiv_apply [Nontrivial S]
     (hsurj : Function.Surjective
@@ -826,8 +851,8 @@ theorem coe_oddVolumeFactorEquiv_apply [Nontrivial S]
     (oddVolumeFactorEquiv o hn hQ hsurj hω x : E) = isotypicEval ℂ x := by
   simp [oddVolumeFactorEquiv]
 
-/-- Naturality of the inverse of `oddVolumeFactorEquiv` along any Clifford-linear map
-`g : E →ₗ[Cℓ] F`. -/
+/-- Naturality of the inverse of {name}`oddVolumeFactorEquiv` along any Clifford-linear map
+$`g \colon E \to F`. -/
 @[simp]
 theorem oddVolumeFactorEquiv_symm_apply_map {F : Type*} [AddCommGroup F] [Module ℂ F]
     [Module (CliffordAlgebra (Q.baseChange ℂ)) F]
@@ -849,9 +874,9 @@ theorem oddVolumeFactorEquiv_symm_apply_map {F : Type*} [AddCommGroup F] [Module
     ← coe_oddVolumeFactorEquiv_apply o hn hQ hsurj hω, LinearEquiv.apply_symm_apply,
     LinearMap.coe_cliffordVolumeRestrict_apply]
 
-/-- **Dimension of a volume submodule in odd dimension.** Given a nontrivial odd spinor factor `S`
-of label `μ`, the `μ`-volume submodule of any Clifford module `E` has dimension
-`2 ^ (n / 2) · dim Hom_Cl(S, E)`. -/
+/-- *Dimension of a volume submodule in odd dimension.* Given a nontrivial odd spinor factor
+{lean}`S` of label {lean}`μ`, the {lean}`μ`-volume submodule of any Clifford module {lean}`E` has
+dimension $`2^{n / 2} \cdot \dim \operatorname{Hom}_{\mathrm{Cl}}(S, E)`. -/
 theorem finrank_oddVolumeSubmodule_eq_two_pow_mul_finrank_linearMap [Nontrivial S]
     (hsurj : Function.Surjective
       (Algebra.lsmul ℂ ℂ S : CliffordAlgebra (Q.baseChange ℂ) →ₐ[ℂ] Module.End ℂ S))
@@ -878,10 +903,10 @@ private theorem complexVolume_smul_eq_neg_one_smul {S : Type*} [AddCommGroup S] 
     complexVolume Q o • s = (-1 : ℂ) • s :=
   (hω s).trans (neg_one_smul ℂ s).symm
 
-/-- **Opposite-sign volume modules force odd dimension.** Under `Q v = -‖v‖²`, if
-`complexVolume Q o` acts as `+1` on a nontrivial module `S₁` and as `-1` on a nontrivial module
-`S₂`, then `n` is odd (dimension zero is ruled out because the zero-dimensional Clifford algebra
-is `ℂ`, where `ω` is a single scalar). -/
+/-- *Opposite-sign volume modules force odd dimension.* Under $`Q(v) = -\lVert v \rVert^2`, if
+{lean}`complexVolume Q o` acts as $`+1` on a nontrivial module {lean}`S₁` and as $`-1` on a
+nontrivial module {lean}`S₂`, then {lean}`n` is odd (dimension zero is ruled out because the
+zero-dimensional Clifford algebra is $`\mathbb{C}`, where $`\omega` is a single scalar). -/
 theorem odd_of_complexVolume_smul_eq_self_neg (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     {S₁ S₂ : Type*}
     [AddCommGroup S₁] [Module (CliffordAlgebra (Q.baseChange ℂ)) S₁] [Nontrivial S₁]
@@ -926,9 +951,11 @@ variable (hQ : ∀ v, Q v = -‖v‖ ^ 2)
   (hω₂ : ∀ s : S₂, complexVolume Q o • s = -s)
 
 include hQ hsurj₁ hsurj₂ hω₁ hω₂ in
-/-- **Two opposite-sign spinor factors split the Clifford algebra.** When `ω` acts by `+1` on
-`S₁` and by `-1` on `S₂` (which forces `n` to be odd), the combined action
-`Cℓ →ₐ[ℂ] End_ℂ S₁ × End_ℂ S₂` is bijective. -/
+/-- *Two opposite-sign spinor factors split the Clifford algebra.* When $`\omega` acts by $`+1` on
+{lean}`S₁` and by $`-1` on {lean}`S₂` (which forces {lean}`n` to be odd), the combined action (a
+$`\mathbb{C}`-algebra map
+$`\mathrm{C}\ell \to \operatorname{End}_{\mathbb{C}} S_1 \times \operatorname{End}_{\mathbb{C}} S_2`)
+is bijective. -/
 theorem bijective_lsmul_prod_of_complexVolume_smul :
     Function.Bijective
       ((Algebra.lsmul ℂ ℂ S₁).prod (Algebra.lsmul ℂ ℂ S₂) :
@@ -957,10 +984,11 @@ theorem bijective_lsmul_prod_of_complexVolume_smul :
   rw [hprod]
   exact (hbij₁.prodMap hbij₂).comp split.bijective
 
-/-- **Two-factor odd Clifford evaluation.** Given nontrivial spinor factors `S₁` and `S₂` with
-volume eigenvalues `+1` and `-1` (which forces `n` to be odd), every Clifford module `E` decomposes
-canonically as a `CliffordAlgebra (Q.baseChange ℂ)`-module via
-`(S₁ ⊗[ℂ] Hom_Cl(S₁, E)) × (S₂ ⊗[ℂ] Hom_Cl(S₂, E)) ≃ₗ[Cℓ] E`, `(s₁ ⊗ T₁, s₂ ⊗ T₂) ↦ T₁ s₁ + T₂ s₂`.
+/-- *Two-factor odd Clifford evaluation.* Given nontrivial spinor factors {lean}`S₁` and {lean}`S₂`
+with volume eigenvalues $`+1` and $`-1` (which forces {lean}`n` to be odd), every Clifford module
+{lean}`E` decomposes canonically as a {lean}`CliffordAlgebra (Q.baseChange ℂ)`-module via
+$`(S_1 \otimes_{\mathbb{C}} \operatorname{Hom}_{\mathrm{Cl}}(S_1, E)) \times (S_2 \otimes_{\mathbb{C}} \operatorname{Hom}_{\mathrm{Cl}}(S_2, E)) \simeq_{\mathrm{C}\ell} E`,
+$`(s_1 \otimes T_1, s_2 \otimes T_2) \mapsto T_1 s_1 + T_2 s_2`.
 -/
 def oddVolumeTwoFactorEquiv :
     ((S₁ ⊗[ℂ] (S₁ →ₗ[CliffordAlgebra (Q.baseChange ℂ)] E)) ×
@@ -971,7 +999,7 @@ def oddVolumeTwoFactorEquiv :
   isotypicProdTensorEquivOfBijective
     (bijective_lsmul_prod_of_complexVolume_smul o hQ hsurj₁ hsurj₂ hω₁ hω₂)
 
-/-- Applying `oddVolumeTwoFactorEquiv` sums the two single-factor evaluations. -/
+/-- Applying {name}`oddVolumeTwoFactorEquiv` sums the two single-factor evaluations. -/
 @[simp]
 theorem oddVolumeTwoFactorEquiv_apply
     (x : S₁ ⊗[ℂ] (S₁ →ₗ[CliffordAlgebra (Q.baseChange ℂ)] E))
@@ -982,8 +1010,8 @@ theorem oddVolumeTwoFactorEquiv_apply
 
 -- Public theorem types cannot reference `private` helpers under `module`, so the three public
 -- inverse signatures spell out the `Prop` conversions as direct `Eq.trans` terms.
-/-- The inverse of `oddVolumeTwoFactorEquiv` projects onto `E⁺` and applies the inverse of
-`oddVolumeFactorEquiv` on the first factor, and similarly onto `E⁻` on the second factor. -/
+/-- The inverse of {name}`oddVolumeTwoFactorEquiv` projects onto $`E^+` and applies the inverse of
+{name}`oddVolumeFactorEquiv` on the first factor, and similarly onto $`E^-` on the second factor. -/
 theorem oddVolumeTwoFactorEquiv_symm_apply (m : E) :
     (oddVolumeTwoFactorEquiv o hQ hsurj₁ hsurj₂ hω₁ hω₂).symm m =
       ((oddVolumeFactorEquiv o (odd_of_complexVolume_smul_eq_self_neg o hQ hω₁ hω₂) hQ hsurj₁
@@ -1002,8 +1030,8 @@ theorem oddVolumeTwoFactorEquiv_symm_apply (m : E) :
     LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply,
     ← oddVolumeDecomposition_apply o hn hQ, LinearEquiv.apply_symm_apply]
 
-/-- First component of the inverse of `oddVolumeTwoFactorEquiv`: project to `E⁺` and apply the
-inverse of `oddVolumeFactorEquiv`. -/
+/-- First component of the inverse of {name}`oddVolumeTwoFactorEquiv`: project to $`E^+` and apply
+the inverse of {name}`oddVolumeFactorEquiv`. -/
 @[simp]
 theorem oddVolumeTwoFactorEquiv_symm_fst (m : E) :
     ((oddVolumeTwoFactorEquiv o hQ hsurj₁ hsurj₂ hω₁ hω₂).symm m).1 =
@@ -1013,8 +1041,8 @@ theorem oddVolumeTwoFactorEquiv_symm_fst (m : E) :
             hQ).symm m).1 :=
   congrArg Prod.fst (oddVolumeTwoFactorEquiv_symm_apply o hQ hsurj₁ hsurj₂ hω₁ hω₂ m)
 
-/-- Second component of the inverse of `oddVolumeTwoFactorEquiv`: project to `E⁻` and apply the
-inverse of `oddVolumeFactorEquiv`. -/
+/-- Second component of the inverse of {name}`oddVolumeTwoFactorEquiv`: project to $`E^-` and apply
+the inverse of {name}`oddVolumeFactorEquiv`. -/
 @[simp]
 theorem oddVolumeTwoFactorEquiv_symm_snd (m : E) :
     ((oddVolumeTwoFactorEquiv o hQ hsurj₁ hsurj₂ hω₁ hω₂).symm m).2 =
@@ -1024,7 +1052,8 @@ theorem oddVolumeTwoFactorEquiv_symm_snd (m : E) :
             hQ).symm m).2 :=
   congrArg Prod.snd (oddVolumeTwoFactorEquiv_symm_apply o hQ hsurj₁ hsurj₂ hω₁ hω₂ m)
 
-/-- Naturality of `oddVolumeTwoFactorEquiv` under any Clifford-linear map `g : E →ₗ[Cℓ] F`. -/
+/-- Naturality of {name}`oddVolumeTwoFactorEquiv` under any Clifford-linear map $`g \colon E \to F`.
+-/
 theorem map_oddVolumeTwoFactorEquiv {F : Type*} [AddCommGroup F] [Module ℂ F]
     [Module (CliffordAlgebra (Q.baseChange ℂ)) F]
     [IsScalarTower ℂ (CliffordAlgebra (Q.baseChange ℂ)) F]
@@ -1041,8 +1070,8 @@ theorem map_oddVolumeTwoFactorEquiv {F : Type*} [AddCommGroup F] [Module ℂ F]
             (LinearMap.compRight (M := S₂) ℂ g) y) := by
   simp [isotypicEval_map_apply]
 
-/-- Naturality of the inverse of `oddVolumeTwoFactorEquiv` along any Clifford-linear map
-`g : E →ₗ[Cℓ] F`. -/
+/-- Naturality of the inverse of {name}`oddVolumeTwoFactorEquiv` along any Clifford-linear map
+$`g \colon E \to F`. -/
 @[simp]
 theorem oddVolumeTwoFactorEquiv_symm_apply_map {F : Type*} [AddCommGroup F] [Module ℂ F]
     [Module (CliffordAlgebra (Q.baseChange ℂ)) F]
@@ -1059,8 +1088,8 @@ theorem oddVolumeTwoFactorEquiv_symm_apply_map {F : Type*} [AddCommGroup F] [Mod
           ((oddVolumeTwoFactorEquiv o hQ hsurj₁ hsurj₂ hω₁ hω₂).symm m).2) := by
   simp [oddVolumeTwoFactorEquiv]
 
-/-- Reversing the orientation interchanges the `+1` and `-1` spinor factors in
-`oddVolumeTwoFactorEquiv`. -/
+/-- Reversing the orientation interchanges the $`+1` and $`-1` spinor factors in
+{name}`oddVolumeTwoFactorEquiv`. -/
 theorem oddVolumeTwoFactorEquiv_neg_orientation
     (x : S₁ ⊗[ℂ] (S₁ →ₗ[CliffordAlgebra (Q.baseChange ℂ)] E))
     (y : S₂ ⊗[ℂ] (S₂ →ₗ[CliffordAlgebra (Q.baseChange ℂ)] E)) :
@@ -1071,10 +1100,11 @@ theorem oddVolumeTwoFactorEquiv_neg_orientation
   simp [add_comm]
 
 include hQ hsurj₁ hsurj₂ hω₁ hω₂ in
-/-- **Dimension formula for a finite-dimensional odd Clifford module.** Given nontrivial spinor
-factors `S₁` and `S₂` with volume eigenvalues `+1` and `-1` (which forces `n` to be odd), every
-finite-dimensional module `E` has dimension
-`2 ^ (n / 2) · (dim Hom_Cl(S₁, E) + dim Hom_Cl(S₂, E))`. -/
+/-- *Dimension formula for a finite-dimensional odd Clifford module.* Given nontrivial spinor
+factors {lean}`S₁` and {lean}`S₂` with volume eigenvalues $`+1` and $`-1` (which forces {lean}`n` to
+be odd), every finite-dimensional module {lean}`E` has dimension
+$`2^{n / 2} \cdot (\dim \operatorname{Hom}_{\mathrm{Cl}}(S_1, E) + \dim \operatorname{Hom}_{\mathrm{Cl}}(S_2, E))`.
+-/
 theorem finrank_eq_two_pow_mul_add_finrank_linearMap [FiniteDimensional ℂ E] :
     finrank ℂ E = 2 ^ (n / 2) *
       (finrank ℂ (S₁ →ₗ[CliffordAlgebra (Q.baseChange ℂ)] E) +
@@ -1093,9 +1123,10 @@ end TwoFactor
 section OddGrading
 
 include hn in
-/-- **In odd dimension a grading anticommutes with `ω`** (in contrast to
-`CliffordAlgebra.apply_complexVolume_smul` in even dimension): an endomorphism `γ` anticommuting
-with Clifford multiplication by every vector satisfies `γ (ω • ψ) = -(ω • γ ψ)`. -/
+/-- *In odd dimension a grading anticommutes with $`\omega`* (in contrast to
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.GradedModule")}`CliffordAlgebra.apply_complexVolume_smul`
+in even dimension): an endomorphism {lean}`γ` anticommuting with Clifford multiplication by every
+vector satisfies $`\gamma (\omega \cdot \psi) = -(\omega \cdot \gamma \psi)`. -/
 theorem apply_complexVolume_smul_of_odd {γ : E →ₗ[ℂ] E}
     (hγ : ∀ w (ψ : E), γ (ι (Q.baseChange ℂ) w • ψ) = -(ι (Q.baseChange ℂ) w • γ ψ))
     (ψ : E) :
@@ -1112,8 +1143,9 @@ private theorem lsmul_complexVolume_anticommute_of_odd {γ : E →ₗ[ℂ] E}
   simp only [LinearMap.add_apply, mul_apply_eq_comp, Algebra.lsmul_coe, LinearMap.zero_apply]
   rw [apply_complexVolume_smul_of_odd o hn hγ, add_neg_cancel]
 
-/-- An invertible grading operator `γ : E ≃ₗ[ℂ] E` anticommuting with Clifford multiplication in
-odd dimension exchanges the `μ`- and `-μ`-volume submodules as `ℂ`-vector spaces. -/
+/-- An invertible grading operator {lean}`γ : E ≃ₗ[ℂ] E` anticommuting with Clifford multiplication
+in odd dimension exchanges the {lean}`μ`- and $`-\mu`-volume submodules as $`\mathbb{C}`-vector
+spaces. -/
 def oddVolumeSubmoduleEquivOfAnticommute (γ : E ≃ₗ[ℂ] E)
     (hγ : ∀ w (ψ : E), γ (ι (Q.baseChange ℂ) w • ψ) = -(ι (Q.baseChange ℂ) w • γ ψ))
     (μ : ℂ) :
@@ -1121,7 +1153,7 @@ def oddVolumeSubmoduleEquivOfAnticommute (γ : E ≃ₗ[ℂ] E)
   Module.End.genEigenspaceEquivOfAnticommute γ
     (lsmul_complexVolume_anticommute_of_odd o hn hγ) μ 1
 
-/-- Coercing `oddVolumeSubmoduleEquivOfAnticommute` to `E` applies `γ`. -/
+/-- Coercing {name}`oddVolumeSubmoduleEquivOfAnticommute` to {lean}`E` applies {lean}`γ`. -/
 @[simp]
 theorem coe_oddVolumeSubmoduleEquivOfAnticommute_apply (γ : E ≃ₗ[ℂ] E)
     (hγ : ∀ w (ψ : E), γ (ι (Q.baseChange ℂ) w • ψ) = -(ι (Q.baseChange ℂ) w • γ ψ))
@@ -1129,7 +1161,9 @@ theorem coe_oddVolumeSubmoduleEquivOfAnticommute_apply (γ : E ≃ₗ[ℂ] E)
     (oddVolumeSubmoduleEquivOfAnticommute o hn γ hγ μ x : E) = γ x :=
   Module.End.coe_genEigenspaceEquivOfAnticommute_apply γ _ μ 1 x
 
-/-- Coercing `(oddVolumeSubmoduleEquivOfAnticommute ...).symm` to `E` applies `γ.symm`. -/
+/-- Coercing {lean}`(oddVolumeSubmoduleEquivOfAnticommute o hn γ hγ μ).symm` to {lean}`E` applies
+{lean}`γ.symm`.
+-/
 @[simp]
 theorem coe_oddVolumeSubmoduleEquivOfAnticommute_symm_apply (γ : E ≃ₗ[ℂ] E)
     (hγ : ∀ w (ψ : E), γ (ι (Q.baseChange ℂ) w • ψ) = -(ι (Q.baseChange ℂ) w • γ ψ))
@@ -1137,7 +1171,7 @@ theorem coe_oddVolumeSubmoduleEquivOfAnticommute_symm_apply (γ : E ≃ₗ[ℂ] 
     ((oddVolumeSubmoduleEquivOfAnticommute o hn γ hγ μ).symm x : E) = γ.symm x :=
   Module.End.coe_genEigenspaceEquivOfAnticommute_symm_apply γ _ μ 1 x
 
-/-- An invertible grading operator in odd dimension forces `E^{-μ}` and `E^μ` to have equal
+/-- An invertible grading operator in odd dimension forces $`E^{-\mu}` and $`E^{\mu}` to have equal
 dimension. -/
 theorem finrank_oddVolumeSubmodule_neg_of_anticommute (γ : E ≃ₗ[ℂ] E)
     (hγ : ∀ w (ψ : E), γ (ι (Q.baseChange ℂ) w • ψ) = -(ι (Q.baseChange ℂ) w • γ ψ))
@@ -1146,11 +1180,11 @@ theorem finrank_oddVolumeSubmodule_neg_of_anticommute (γ : E ≃ₗ[ℂ] E)
       finrank ℂ (oddVolumeSubmodule (E := E) Q o hn μ) :=
   (oddVolumeSubmoduleEquivOfAnticommute o hn γ hγ μ).symm.finrank_eq
 
-/-- **A graded Clifford module has equal spinor-factor multiplicities.** For `Q v = -‖v‖²`, any two
-nontrivial spinor factors `S₁, S₂` onto whose endomorphisms `CliffordAlgebra (Q.baseChange ℂ)`
-surjects have equal multiplicity in any module `E` carrying an invertible grading operator
-anticommuting with Clifford multiplication by vectors (in particular, no ungraded odd irreducible
-factor carries such a grading). -/
+/-- *A graded Clifford module has equal spinor-factor multiplicities.* For
+$`Q(v) = -\lVert v \rVert^2`, any two nontrivial spinor factors $`S_1, S_2` onto whose endomorphisms
+{lean}`CliffordAlgebra (Q.baseChange ℂ)` surjects have equal multiplicity in any module {lean}`E`
+carrying an invertible grading operator anticommuting with Clifford multiplication by vectors (in
+particular, no ungraded odd irreducible factor carries such a grading). -/
 theorem finrank_linearMap_eq_of_anticommute (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     {S₁ S₂ : Type*}
     [AddCommGroup S₁] [Module ℂ S₁] [Module (CliffordAlgebra (Q.baseChange ℂ)) S₁]

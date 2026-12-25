@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product form as a tensor product bilinear map
 
-For bilinear forms valued in the base ring, the tensor product form `B.tmul C` is the tensor
-product bilinear map `LinearMap.BilinMap.tmul B C`, with values in `R ⊗ R`, followed by
-multiplication (`LinearMap.BilinForm.tmul_eq_compr₂_mul'`).
+For bilinear forms valued in the base ring, the tensor product form {name}`LinearMap.BilinForm.tmul`
+of $`B` and $`C` is the tensor product bilinear map {name}`LinearMap.BilinMap.tmul` applied to $`B`
+and $`C`, with values in $`R \otimes R`, followed by multiplication
+({forward}`LinearMap.BilinForm.tmul_eq_compr₂_mul'`).
 -/
 
 public section

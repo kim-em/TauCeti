@@ -13,85 +13,98 @@ public import TauCeti.Algebra.WordFiltration.AssociatedGraded
 -- Private: the vanishing of exterior powers above the dimension is used only to show that the
 -- filtration of a finite-dimensional space stabilises at its dimension.
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree filtration of a Clifford algebra
 
 A Clifford algebra carries two different degree structures, one grading and one filtration, and it
-is worth keeping them apart. Mathlib already has the `ℤ/2`-grading `CliffordAlgebra.evenOdd`, which
-is a genuine `GradedAlgebra`: the Clifford relation `ι Q m * ι Q m = Q m` preserves the parity of
-the number of generators, so parity descends to the quotient. It does *not* preserve the number of
-generators, so there is no `ℕ`-grading; what survives is an increasing **filtration** by the number
-of generators needed to write an element.
+is worth keeping them apart. Mathlib already has the $`\mathbb{Z}/2`-grading
+{name}`CliffordAlgebra.evenOdd`, which is a genuine {name}`GradedAlgebra`: the Clifford relation
+$`\iota(Q, m) \cdot \iota(Q, m) = Q(m)` preserves the parity of the number of generators, so parity
+descends to the quotient. It does _not_ preserve the number of generators, so there is no
+$`\mathbb{N}`-grading; what survives is an increasing *filtration* by the number of generators
+needed to write an element.
 
-This file builds that filtration. `CliffordAlgebra.filtration Q k` is the `R`-submodule
-spanned by the products `ι Q v₁ * ⋯ * ι Q vₙ` with `n ≤ k`, the empty product `1` included, so that
-`filtration Q 0` is the module of scalars and `filtration Q 1` adjoins the generators. It is
-increasing, multiplicative (`filtration Q i * filtration Q j = filtration Q (i + j)`), exhausts the
-algebra, and is preserved by the grade involution, by reversal, and by the functoriality of the
-Clifford algebra in the quadratic form.
+This file builds that filtration. {forward}`CliffordAlgebra.filtration` $`Q` $`k` is the
+$`R`-submodule spanned by the products $`\iota(Q, v_1) \cdot \cdots \cdot \iota(Q, v_n)` with
+$`n \le k`, the empty product $`1` included, so that $`\operatorname{filtration}(Q, 0)` is the
+module of scalars and $`\operatorname{filtration}(Q, 1)` adjoins the generators. It is increasing,
+multiplicative
+($`\operatorname{filtration}(Q, i) \cdot \operatorname{filtration}(Q, j) = \operatorname{filtration}(Q, i + j)`),
+exhausts the algebra, and is preserved by the grade involution, by reversal, and by the
+functoriality of the Clifford algebra in the quadratic form.
 
-The construction itself is not special to Clifford algebras: `filtration` is
-`TauCeti.Algebra.wordFiltration` specialized to `ι Q`, and the lemmas below that do not use the
-Clifford relation are specializations of the generic ones. Its successive quotients use
-`TauCeti.Algebra.wordFiltration.GradedPiece`; the universal enveloping algebra carries the same
-construction as its PBW filtration.
+The construction itself is not special to Clifford algebras:
+{forward (full := CliffordAlgebra.filtration)}`filtration` is {name}`TauCeti.Algebra.wordFiltration`
+specialized to $`\iota Q`, and the lemmas below that do not use the Clifford relation are
+specializations of the generic ones. Its successive quotients use
+{name}`TauCeti.Algebra.wordFiltration.GradedPiece`; the universal enveloping algebra carries the
+same construction as its PBW filtration.
 
-The filtration is *not* the submodule power `LinearMap.range (ι Q) ^ k`: powers of a submodule of a
-noncommutative algebra collect the products of *exactly* `k` generators. The relation between the
-two is `CliffordAlgebra.filtration_eq_iSup_pow`, which writes `filtration Q k` as the supremum of
-those powers over `i ≤ k`; this is the sense in which the filtration is the "at most `k`" companion
-of Mathlib's `evenOdd`, whose definition is the analogous supremum over the `i` of a fixed parity.
+The filtration is _not_ the submodule power $`\operatorname{range}(\iota(Q))^k`: powers of a
+submodule of a noncommutative algebra collect the products of _exactly_ $`k` generators. The
+relation between the two is {forward}`CliffordAlgebra.filtration_eq_iSup_pow`, which writes
+$`\operatorname{filtration}(Q, k)` as the supremum of those powers over $`i \le k`; this is the
+sense in which the filtration is the "at most $`k`" companion of Mathlib's
+{name}`CliffordAlgebra.evenOdd`, whose definition is the analogous supremum over the $`i` of a fixed
+parity.
 
 ## Main definitions
 
-* `CliffordAlgebra.filtration Q k`: the span of the products of at most `k` generators.
+* {forward}`CliffordAlgebra.filtration` $`Q` $`k`: the span of the products of at most $`k`
+  generators.
 
 ## Main results
 
-* `CliffordAlgebra.prod_map_ι_mem_filtration` and
-  `CliffordAlgebra.filtration_le_iff`: the products of at most `k` generators lie in the
-  `k`-th step and generate it, which is how memberships and bounds are proved.
-* `CliffordAlgebra.filtration_eq_pow`: the defining equation, as the `k`-th power of the
-  scalars together with `LinearMap.range (ι Q)`.
-* `CliffordAlgebra.filtration_mul`: the filtration is multiplicative, and in fact exactly
-  so: `filtration Q i * filtration Q j = filtration Q (i + j)`. This is the statement that makes
-  the associated graded object an algebra; `CliffordAlgebra.filtration_pow` is its iterate and
-  `CliffordAlgebra.mul_mem_filtration` its elementwise form.
-* `CliffordAlgebra.filtration_succ_eq_sup`: the recursion for the successor step.
-* `CliffordAlgebra.filtration_eq_top_of_finrank_le`: over a field, the filtration of a
+* {forward}`CliffordAlgebra.prod_map_ι_mem_filtration` and
+  {forward}`CliffordAlgebra.filtration_le_iff`: the products of at most $`k` generators lie in the
+  $`k`-th step and generate it, which is how memberships and bounds are proved.
+* {forward}`CliffordAlgebra.filtration_eq_pow`: the defining equation, as the $`k`-th power of the
+  scalars together with $`\operatorname{range}(\iota(Q))`.
+* {forward}`CliffordAlgebra.filtration_mul`: the filtration is multiplicative, and in fact exactly
+  so:
+  $`\operatorname{filtration}(Q, i) \cdot \operatorname{filtration}(Q, j) = \operatorname{filtration}(Q, i + j)`.
+  This is the statement that makes the associated graded object an algebra;
+  {forward}`CliffordAlgebra.filtration_pow` is its iterate and
+  {forward}`CliffordAlgebra.mul_mem_filtration` its elementwise form.
+* {forward}`CliffordAlgebra.filtration_succ_eq_sup`: the recursion for the successor step.
+* {forward}`CliffordAlgebra.filtration_eq_top_of_finrank_le`: over a field, the filtration of a
   finite-dimensional space is exhausted at its dimension.
-* `CliffordAlgebra.filtration_eq_iSup_pow`: the comparison with the submodule powers of
-  `LinearMap.range (ι Q)`.
-* `CliffordAlgebra.filtrationLeadingTerm` and
-  `CliffordAlgebra.filtrationLeadingTerm_surjective`: the exterior-power leading-term map
-  onto each successive filtration quotient. It is surjective over any `CommRing`; when `2` is
-  invertible `CliffordAlgebra.filtrationGradedEquiv_comp_filtrationLeadingTerm` identifies
-  it with the inverse of the graded equivalence.
-* `CliffordAlgebra.iSup_filtration_eq_top`: the filtration is exhaustive.
-* `CliffordAlgebra.involute_mem_filtration`,
-  `CliffordAlgebra.reverse_mem_filtration` and
-  `CliffordAlgebra.map_mem_filtration`: the filtration is preserved by the grade
+* {forward}`CliffordAlgebra.filtration_eq_iSup_pow`: the comparison with the submodule powers of
+  $`\operatorname{range}(\iota(Q))`.
+* {forward}`CliffordAlgebra.filtrationLeadingTerm` and
+  {forward}`CliffordAlgebra.filtrationLeadingTerm_surjective`: the exterior-power leading-term map
+  onto each successive filtration quotient. It is surjective over any {name}`CommRing`; when $`2` is
+  invertible
+  {name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.FiltrationGradedEquiv")}`CliffordAlgebra.filtrationGradedEquiv_comp_filtrationLeadingTerm`
+  identifies it with the inverse of the graded equivalence.
+* {forward}`CliffordAlgebra.iSup_filtration_eq_top`: the filtration is exhaustive.
+* {forward}`CliffordAlgebra.involute_mem_filtration`,
+  {forward}`CliffordAlgebra.reverse_mem_filtration` and
+  {forward}`CliffordAlgebra.map_mem_filtration`: the filtration is preserved by the grade
   involution, by reversal, and by an isometry of quadratic forms, which sends each generator into
-  the first step (`CliffordAlgebra.map_apply_ι_mem_filtration_one`).
-* `CliffordAlgebra.forall_filtration_map_eq_iff`: an algebra map preserves every step if and
-  only if it preserves the first one.
-* `CliffordAlgebra.contractLeft_mem_filtration_succ` and
-  `CliffordAlgebra.contractLeft_mem_filtration`,
-  `CliffordAlgebra.changeForm_mem_filtration`, and
-  `CliffordAlgebra.changeFormEquiv_map_filtration` and
-  `CliffordAlgebra.changeForm_mem_filtration_iff`: contraction and change of
+  the first step ({forward}`CliffordAlgebra.map_apply_ι_mem_filtration_one`).
+* {forward}`CliffordAlgebra.forall_filtration_map_eq_iff`: an algebra map preserves every step if
+  and only if it preserves the first one.
+* {forward}`CliffordAlgebra.contractLeft_mem_filtration_succ` and
+  {forward}`CliffordAlgebra.contractLeft_mem_filtration`,
+  {forward}`CliffordAlgebra.changeForm_mem_filtration`, and
+  {forward}`CliffordAlgebra.changeFormEquiv_map_filtration` and
+  {forward}`CliffordAlgebra.changeForm_mem_filtration_iff`: contraction and change of
   quadratic form respect the filtration, contraction lowers every positive step by one, and the
   change-form equivalence transports every step exactly.
-* `CliffordAlgebra.changeForm_prod_map_ι_sub_prod_map_ι_mem_filtration`: change of form
+* {forward}`CliffordAlgebra.changeForm_prod_map_ι_sub_prod_map_ι_mem_filtration`: change of form
   has identity symbol, that is, it moves a word of generators only by terms two filtration degrees
   lower.
-* `CliffordAlgebra.fg_filtration`: each step is a finitely generated module when `M` is.
+* {forward}`CliffordAlgebra.fg_filtration`: each step is a finitely generated module when $`M` is.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I.
 -/
 
 public section
@@ -105,43 +118,44 @@ open TauCeti.Algebra TauCeti.Algebra.wordFiltration
 
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- The degree filtration of a Clifford algebra: `filtration Q k` is the `R`-submodule spanned by
-the products `ι Q v₁ * ⋯ * ι Q vₙ` of at most `k` generators, the empty product `1` included.
+/-- The degree filtration of a Clifford algebra: {lean}`filtration Q k` is the {lean}`R`-submodule
+spanned by the products $`\iota(Q, v_1) \cdot \cdots \cdot \iota(Q, v_n)` of at most {lean}`k`
+generators, the empty product $`1` included.
 
-This is deliberately not the submodule power `LinearMap.range (ι Q) ^ k`, which spans the products
-of exactly `k` generators; see `filtration_eq_iSup_pow` for the comparison.
+This is deliberately not the submodule power {lean}`LinearMap.range (ι Q) ^ k`, which spans the
+products of exactly {lean}`k` generators; see {forward}`filtration_eq_iSup_pow` for the comparison.
 
-This is `TauCeti.Algebra.wordFiltration` specialized to `ι Q`. It is an `abbrev`, so that the
-generic construction of `TauCeti/Algebra/WordFiltration/AssociatedGraded.lean` applies to the
-Clifford filtration: instance synthesis and the rewriting tactics only see through reducible
-definitions. -/
+This is {name}`TauCeti.Algebra.wordFiltration` specialized to {lean}`ι Q`. It is an
+{lit}`abbrev`, so that the generic construction of
+{module}`TauCeti.Algebra.WordFiltration.AssociatedGraded` applies to the Clifford filtration:
+instance synthesis and the rewriting tactics only see through reducible definitions. -/
 abbrev filtration (Q : QuadraticForm R M) (k : ℕ) : Submodule R (CliffordAlgebra Q) :=
   TauCeti.Algebra.wordFiltration (ι Q) k
 
-/-- The defining equation of the filtration: degree `k` is the `k`-th submodule power of the
-scalars together with `LinearMap.range (ι Q)`. Contrast `filtration_eq_iSup_pow`, the comparison
-with the powers of `LinearMap.range (ι Q)` alone. -/
+/-- The defining equation of the filtration: degree {lean}`k` is the {lean}`k`-th submodule power of
+the scalars together with {lean}`LinearMap.range (ι Q)`. Contrast {forward}`filtration_eq_iSup_pow`,
+the comparison with the powers of {lean}`LinearMap.range (ι Q)` alone. -/
 theorem filtration_eq_pow (Q : QuadraticForm R M) (k : ℕ) :
     filtration Q k = (1 ⊔ LinearMap.range (ι Q)) ^ k :=
   TauCeti.Algebra.wordFiltration_eq_pow (ι Q) k
 
 variable (Q : QuadraticForm R M)
 
-/-- A product of at most `k` generators lies in the `k`-th step of the filtration. This is the
-generating family, so most `filtration` memberships reduce to it. -/
+/-- A product of at most {lean}`k` generators lies in the {lean}`k`-th step of the filtration. This
+is the generating family, so most {name}`filtration` memberships reduce to it. -/
 theorem prod_map_ι_mem_filtration {k : ℕ} {l : List M} (hl : l.length ≤ k) :
     (l.map (ι Q)).prod ∈ filtration Q k :=
   TauCeti.Algebra.prod_map_mem_wordFiltration (ι Q) hl
 
-/-- The `k`-th step of the filtration is spanned by the products of at most `k` generators, so a
-submodule contains it exactly when it contains those products. This is `Submodule.span_le` in the
-form in which it applies to `filtration`. -/
+/-- The {lean}`k`-th step of the filtration is spanned by the products of at most {lean}`k`
+generators, so a submodule contains it exactly when it contains those products. This is
+{name}`Submodule.span_le` in the form in which it applies to {name}`filtration`. -/
 theorem filtration_le_iff {k : ℕ} {p : Submodule R (CliffordAlgebra Q)} :
     filtration Q k ≤ p ↔ ∀ l : List M, l.length ≤ k → (l.map (ι Q)).prod ∈ p :=
   TauCeti.Algebra.wordFiltration_le_iff (ι Q)
 
-/-- The filtration is increasing: a product of at most `i` generators is a product of at most `j`
-of them whenever `i ≤ j`. -/
+/-- The filtration is increasing: a product of at most $`i` generators is a product of at most $`j`
+of them whenever $`i \le j`. -/
 theorem filtration_mono : Monotone (filtration Q) :=
   TauCeti.Algebra.wordFiltration_mono (ι Q)
 
@@ -154,8 +168,8 @@ theorem algebraMap_mem_filtration (r : R) (k : ℕ) :
 theorem ι_mem_filtration_one (m : M) : ι Q m ∈ filtration Q 1 :=
   TauCeti.Algebra.apply_mem_wordFiltration_one (ι Q) m
 
-/-- The submodule form of `ι_mem_filtration_one`: all of `LinearMap.range (ι Q)` lies in the first
-step. -/
+/-- The submodule form of {name}`ι_mem_filtration_one`: all of {lean}`LinearMap.range (ι Q)` lies in
+the first step. -/
 theorem ι_range_le_filtration_one : LinearMap.range (ι Q) ≤ filtration Q 1 :=
   TauCeti.Algebra.range_le_wordFiltration_one (ι Q)
 
@@ -163,49 +177,50 @@ theorem ι_range_le_filtration_one : LinearMap.range (ι Q) ≤ filtration Q 1 :
 theorem ι_mul_ι_mem_filtration_two (a b : M) : ι Q a * ι Q b ∈ filtration Q 2 := by
   simpa using prod_map_ι_mem_filtration Q (l := [a, b]) le_rfl
 
-/-- **The filtration is multiplicative**, and exactly so. Concatenating a product of at most `i`
-generators with a product of at most `j` generators gives a product of at most `i + j` of them, and
-conversely a product of at most `i + j` generators splits after its `i`-th factor. In particular the
-associated graded object of the filtration is an algebra. -/
+/-- *The filtration is multiplicative*, and exactly so. Concatenating a product of at most {lean}`i`
+generators with a product of at most {lean}`j` generators gives a product of at most $`i + j` of
+them, and conversely a product of at most $`i + j` generators splits after its {lean}`i`-th factor.
+In particular the associated graded object of the filtration is an algebra. -/
 theorem filtration_mul (i j : ℕ) :
     filtration Q i * filtration Q j = filtration Q (i + j) :=
   TauCeti.Algebra.wordFiltration_mul (ι Q) i j
 
-/-- The elementwise form of `filtration_mul`: a product of an element of the `i`-th step and an
-element of the `j`-th step lies in the `i + j`-th step. -/
+/-- The elementwise form of {name}`filtration_mul`: a product of an element of the {lean}`i`-th step
+and an element of the {lean}`j`-th step lies in the $`i + j`-th step. -/
 theorem mul_mem_filtration {i j : ℕ} {x y : CliffordAlgebra Q} (hx : x ∈ filtration Q i)
     (hy : y ∈ filtration Q j) : x * y ∈ filtration Q (i + j) :=
   TauCeti.Algebra.mul_mem_wordFiltration (ι Q) hx hy
 
-/-- Iterating `filtration_mul`: the `n`-th submodule power of the `i`-th step is the `i * n`-th
-step. -/
+/-- Iterating {name}`filtration_mul`: the {lean}`n`-th submodule power of the {lean}`i`-th step is
+the $`i \cdot n`-th step. -/
 theorem filtration_pow (i n : ℕ) : filtration Q i ^ n = filtration Q (i * n) :=
   TauCeti.Algebra.wordFiltration_pow (ι Q) i n
 
-/-- A product of exactly `n` generators lies in the `n`-th submodule power of
-`LinearMap.range (ι Q)`. -/
+/-- A product of exactly $`n` generators lies in the $`n`-th submodule power of
+{lean}`LinearMap.range (ι Q)`. -/
 theorem prod_map_ι_mem_pow (l : List M) :
     (l.map (ι Q)).prod ∈ LinearMap.range (ι Q) ^ l.length :=
   TauCeti.Algebra.prod_map_mem_range_pow (ι Q) l
 
-/-- The products of exactly `n` generators are among the products of at most `n` of them. -/
+/-- The products of exactly {lean}`n` generators are among the products of at most {lean}`n` of
+them. -/
 theorem ι_range_pow_le_filtration (n : ℕ) : LinearMap.range (ι Q) ^ n ≤ filtration Q n :=
   TauCeti.Algebra.range_pow_le_wordFiltration (ι Q) n
 
-/-- The comparison between the filtration and the submodule powers of `LinearMap.range (ι Q)`:
-`filtration Q k` collects the products of at most `k` generators, so it is the supremum of the
-powers up to `k`. Compare `CliffordAlgebra.evenOdd`, the supremum of the powers whose exponent has
-a fixed parity. -/
+/-- The comparison between the filtration and the submodule powers of {lean}`LinearMap.range (ι Q)`:
+{lean}`filtration Q k` collects the products of at most {lean}`k` generators, so it is the supremum
+of the powers up to {lean}`k`. Compare {name}`CliffordAlgebra.evenOdd`, the supremum of the powers
+whose exponent has a fixed parity. -/
 theorem filtration_eq_iSup_pow (k : ℕ) :
     filtration Q k = ⨆ i : {i : ℕ // i ≤ k}, LinearMap.range (ι Q) ^ (i : ℕ) :=
   TauCeti.Algebra.wordFiltration_eq_iSup_pow (ι Q) k
 
-/-- The successor step of the filtration adjoins the products of exactly `k + 1` generators. -/
+/-- The successor step of the filtration adjoins the products of exactly $`k + 1` generators. -/
 theorem filtration_succ_eq_sup (k : ℕ) :
     filtration Q (k + 1) = filtration Q k ⊔ LinearMap.range (ι Q) ^ (k + 1) :=
   TauCeti.Algebra.wordFiltration_succ_eq_sup (ι Q) k
 
-/-- **The filtration is exhaustive.** Every element of the Clifford algebra is a combination of
+/-- *The filtration is exhaustive.* Every element of the Clifford algebra is a combination of
 products of generators, so it lies in some step. -/
 theorem iSup_filtration_eq_top : ⨆ k, filtration Q k = ⊤ := by
   rw [eq_top_iff, ← iSup_ι_range_eq_top Q]
@@ -283,7 +298,7 @@ private theorem prod_map_ι_mem_filtration_pred_of_not_nodup :
         change ι Q a * (tail.map (ι Q)).prod ∈ filtration Q tail.length
         exact hmul
 
-/-- The multilinear product of `k + 1` Clifford generators. -/
+/-- The multilinear product of $`k + 1` Clifford generators. -/
 private noncomputable def filtrationLeadingTermRaw (k : ℕ) :
     MultilinearMap (RingHom.id R) (fun _ : Fin (k + 1) => M) (CliffordAlgebra Q) :=
   (MultilinearMap.mkPiAlgebraFin R (k + 1) (CliffordAlgebra Q)).compLinearMap fun _ => ι Q
@@ -308,7 +323,7 @@ private theorem filtrationLeadingTermRaw_mem_previous (k : ℕ) (v : Fin (k + 1)
   simpa only [List.length_ofFn, Nat.add_sub_cancel] using
     prod_map_ι_mem_filtration_pred_of_not_nodup Q (List.ofFn v) hnot
 
-/-- The product of `k + 1` generators modulo the preceding filtration piece,
+/-- The product of $`k + 1` generators modulo the preceding filtration piece,
 which is alternating because repeated generators lower the filtration degree. -/
 private noncomputable def filtrationLeadingTermAlternating (k : ℕ) :
     M [⋀^Fin (k + 1)]→ₗ[R] GradedPiece (ι Q) (k + 1) :=
@@ -326,7 +341,7 @@ private noncomputable def filtrationLeadingTermAlternating (k : ℕ) :
       simpa only [wordFiltrationPrevious_succ] using
         filtrationLeadingTermRaw_mem_previous Q k v hij hijne }
 
-/-- The degree-`k + 1` leading-term map from the exterior power to the corresponding Clifford
+/-- The degree-$`k + 1` leading-term map from the exterior power to the corresponding Clifford
 filtration quotient. A repeated generator becomes a lower-filtration term under the Clifford
 relation, so the product descends to an alternating map. -/
 noncomputable def filtrationLeadingTerm (k : ℕ) : ExteriorAlgebra.exteriorPower R (k + 1) M →ₗ[R]
@@ -346,15 +361,15 @@ theorem filtrationLeadingTerm_apply_ιMulti (k : ℕ) (v : Fin (k + 1) → M) :
     filtrationLeadingTermAlternating]
   rfl
 
-/-- The pullback along the filtration quotient of the range of the degree-`k + 1` leading-term map.
-An element of `filtration Q (k + 1)` lies in its image under the inclusion exactly when its class
-modulo `filtration Q k` is a leading term. -/
+/-- The pullback along the filtration quotient of the range of the degree-$`k + 1` leading-term map.
+An element of {lean}`filtration Q (k + 1)` lies in its image under the inclusion exactly when its
+class modulo {lean}`filtration Q k` is a leading term. -/
 private noncomputable def leadingTermPreimage (k : ℕ) : Submodule R (filtration Q (k + 1)) :=
   (LinearMap.range (filtrationLeadingTerm Q k)).comap
     (previousRestricted (ι Q) (k + 1)).mkQ
 
-/-- **The lower filtration consists of leading terms, trivially.** An element of `filtration Q k`
-has zero class modulo `filtration Q k`, and zero is a leading term. -/
+/-- *The lower filtration consists of leading terms, trivially.* An element of
+{lean}`filtration Q k` has zero class modulo {lean}`filtration Q k`, and zero is a leading term. -/
 private theorem filtration_le_map_leadingTermPreimage (k : ℕ) :
     filtration Q k ≤ (leadingTermPreimage Q k).map (filtration Q (k + 1)).subtype := by
   intro z hz
@@ -367,7 +382,7 @@ private theorem filtration_le_map_leadingTermPreimage (k : ℕ) :
       exact hz)
   simp [leadingTermPreimage, hzero]
 
-/-- **A product of `k + 1` generators is a leading term**, namely of the corresponding exterior
+/-- *A product of $`k + 1` generators is a leading term*, namely of the corresponding exterior
 product, so the top piece of the successor filtration also consists of leading terms. -/
 private theorem ι_range_pow_le_map_leadingTermPreimage (k : ℕ) :
     LinearMap.range (ι Q) ^ (k + 1) ≤
@@ -389,8 +404,8 @@ private theorem ι_range_pow_le_map_leadingTermPreimage (k : ℕ) :
   · simpa [leadingTermPreimage] using LinearMap.mem_range.2
       ⟨exteriorPower.ιMulti R (k + 1) v, filtrationLeadingTerm_apply_ιMulti Q k v⟩
 
-/-- Every element of the degree-`k + 1` Clifford filtration quotient is the leading term of an
-element of the degree-`k + 1` exterior power. -/
+/-- Every element of the degree-$`k + 1` Clifford filtration quotient is the leading term of an
+element of the degree-$`k + 1` exterior power. -/
 theorem filtrationLeadingTerm_surjective (k : ℕ) :
     Function.Surjective (filtrationLeadingTerm Q k) := by
   -- Both pieces of the successor filtration split consist of leading terms.
@@ -409,8 +424,8 @@ theorem filtrationLeadingTerm_surjective (k : ℕ) :
 
 section Conjugation
 
-/-- The grade involution preserves each step of the filtration: it multiplies a product of `n`
-generators by `(-1) ^ n`. -/
+/-- The grade involution preserves each step of the filtration: it multiplies a product of $`n`
+generators by $`(-1)^n`. -/
 theorem involute_mem_filtration {k : ℕ} {x : CliffordAlgebra Q} (hx : x ∈ filtration Q k) :
     involute x ∈ filtration Q k := by
   have h : filtration Q k ≤ (filtration Q k).comap (involute (Q := Q)).toLinearMap :=
@@ -451,8 +466,8 @@ theorem map_mem_filtration (f : Q →qᵢ Q') {k : ℕ} {x : CliffordAlgebra Q}
   exact TauCeti.Algebra.apply_mem_wordFiltration_one (ι Q') (f m)
 
 variable {Q} in
-/-- **An algebra map preserves every step of the degree filtration as soon as it preserves the
-first.** Each step `filtration Q k` is the `k`-th power of the first one. -/
+/-- *An algebra map preserves every step of the degree filtration as soon as it preserves the
+first.* Each step $`\operatorname{filtration}(Q, k)` is the $`k`-th power of the first one. -/
 theorem forall_filtration_map_eq_iff (g : CliffordAlgebra Q →ₐ[R] CliffordAlgebra Q') :
     (∀ k, (filtration Q k).map g.toLinearMap = filtration Q' k) ↔
       (filtration Q 1).map g.toLinearMap = filtration Q' 1 := by
@@ -496,15 +511,16 @@ theorem contractLeft_mem_filtration (d : Module.Dual R M) {k : ℕ} {x : Cliffor
     (hx : x ∈ filtration Q k) : contractLeft d x ∈ filtration Q k :=
   contractLeft_mem_filtration_succ Q d (filtration_mono Q (Nat.le_succ k) hx)
 
-/-- **Change of form has identity symbol, and its correction is even.** Transporting a word of at
-most `k + 2` generators along `changeForm` changes it only by terms of filtration degree at most
-`k`: the difference between the word in the `ι Q` and the same word in the `ι Q'` drops *two*
-steps. It corrects by left contractions, and each contraction removes a pair of generators, so a
-one-step bound would not be sharp. Mathlib's `changeForm_ι_mul_ι` is the first instance: a
-two-generator word is corrected by the scalar `B m₁ m₂`, which lies in `filtration Q' 0`.
+/-- *Change of form has identity symbol, and its correction is even.* Transporting a word of at most
+$`k + 2` generators along {name}`changeForm` changes it only by terms of filtration degree at most
+{lean}`k`: the difference between the word in the {lean}`ι Q` and the same word in the {lean}`ι Q'`
+drops _two_ steps. It corrects by left contractions, and each contraction removes a pair of
+generators, so a one-step bound would not be sharp. Mathlib's {name}`changeForm_ι_mul_ι` is the
+first instance: a two-generator word is corrected by the scalar $`B m_1 m_2`, which lies in
+{lean}`filtration Q' 0`.
 
-Where `changeForm_mem_filtration` says `changeForm` is a filtered map, this says its associated
-graded map is the identity. -/
+Where {forward}`changeForm_mem_filtration` says {name}`changeForm` is a filtered map, this says its
+associated graded map is the identity. -/
 theorem changeForm_prod_map_ι_sub_prod_map_ι_mem_filtration (h : B.toQuadraticMap = Q' - Q) :
     ∀ (l : List M) {k : ℕ}, l.length ≤ k + 2 →
       changeForm h (l.map (ι Q)).prod - (l.map (ι Q')).prod ∈ filtration Q' k
@@ -561,7 +577,7 @@ private theorem changeFormEquiv_mem_filtration_iff_aux
   rw [(changeFormEquiv h).symm_apply_apply]
 
 /-- Membership in the filtration is invariant under the change-form equivalence. The statement
-uses `changeForm`, the simplifier's normal form for applying `changeFormEquiv`. -/
+uses {name}`changeForm`, the simplifier's normal form for applying {name}`changeFormEquiv`. -/
 @[simp]
 theorem changeForm_mem_filtration_iff (h : B.toQuadraticMap = Q' - Q) (k : ℕ)
     (x : CliffordAlgebra Q) : changeForm h x ∈ filtration Q' k ↔ x ∈ filtration Q k := by
@@ -569,8 +585,9 @@ theorem changeForm_mem_filtration_iff (h : B.toQuadraticMap = Q' - Q) (k : ℕ)
 
 end ChangeForm
 
-/-- Every step of the filtration is a finitely generated module as soon as `M` is: the `k`-th step
-is generated by the products of at most `k` elements of a generating family of `M`. -/
+/-- Every step of the filtration is a finitely generated module as soon as {lean}`M` is: the
+{lean}`k`-th step is generated by the products of at most {lean}`k` elements of a generating family
+of {lean}`M`. -/
 theorem fg_filtration [Module.Finite R M] (k : ℕ) : (filtration Q k).FG := by
   have hι : (LinearMap.range (ι Q)).FG := by
     rw [LinearMap.range_eq_map]
@@ -585,9 +602,9 @@ theorem fg_filtration [Module.Finite R M] (k : ℕ) : (filtration Q k).FG := by
     rw [filtration_succ_eq_sup]
     exact ih.sup (hι.pow _)
 
-/-- **The filtration stops at the dimension.** Over a field, every element of the Clifford algebra
-of a finite-dimensional space of dimension at most `n` is a combination of products of at most `n`
-generators: the exterior powers above the dimension vanish, so from degree `n + 1` on the
+/-- *The filtration stops at the dimension.* Over a field, every element of the Clifford algebra of
+a finite-dimensional space of dimension at most {lean}`n` is a combination of products of at most
+{lean}`n` generators: the exterior powers above the dimension vanish, so from degree $`n + 1` on the
 leading-term map has a trivial target and each step of the filtration equals the previous one. -/
 theorem filtration_eq_top_of_finrank_le {K : Type u} {V : Type v} [Field K] [AddCommGroup V]
     [Module K V] [FiniteDimensional K V] (Q : QuadraticForm K V) {n : ℕ}

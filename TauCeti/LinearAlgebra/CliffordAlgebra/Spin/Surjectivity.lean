@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.CartanDieudonne
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpecialOrthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of the Spin action
@@ -16,16 +19,16 @@ the special orthogonal group.
 
 ## Main definitions and results
 
-* `CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_pinToOrthogonal_surjective`
+* {forward}`CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_pinToOrthogonal_surjective`
   restricts any surjective Pin action to a surjective Spin action on the special orthogonal group.
-* `CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_isSquare` proves its
+* {forward}`CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_isSquare` proves its
   surjectivity when every reflection normalization scalar is a square.
-* `CliffordAlgebra.spinToSpecialOrthogonal_surjective` specializes this to a
+* {forward}`CliffordAlgebra.spinToSpecialOrthogonal_surjective` specializes this to a
   separably closed field.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section

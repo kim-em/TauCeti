@@ -7,29 +7,32 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.BaseChange.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars for the Lipschitz group
 
 Extension of scalars sends each invertible Clifford generator to the corresponding pure tensor,
-so it induces a homomorphism of Lipschitz groups. It sends the unit of a vector `v` to the unit of
-`1 ⊗ₜ v`, and the scalar unit `a` to the scalar unit given by the image of `a`. The
+so it induces a homomorphism of Lipschitz groups. It sends the unit of a vector $`v` to the unit of
+$`1 \otimes v`, and the scalar unit $`a` to the scalar unit given by the image of $`a`. The
 twisted-conjugation action commutes with this homomorphism: on a pure tensor, the extended element
 acts by extending the original action. Consequently the resulting map to the orthogonal group
 agrees with scalar extension of orthogonal automorphisms.
 
 ## Main results
 
-* `CliffordAlgebra.lipschitzGroupBaseChange` extends a Lipschitz element's scalars.
-* `CliffordAlgebra.lipschitzGroupBaseChange_unitι` and
-  `CliffordAlgebra.lipschitzGroupBaseChange_scalarUnits` show that the distinguished vector and
-  scalar units are compatible with extension of scalars.
-* `CliffordAlgebra.lipschitzVectorAction_baseChange_tmul` computes the extended action on pure
-  tensors.
-* `CliffordAlgebra.lipschitzToOrthogonal_baseChange` gives the commuting square with extension of
-  orthogonal automorphisms.
-* `CliffordAlgebra.lipschitzGroupBaseChange_baseChange` identifies direct and successive scalar
-  extension.
+* {forward}`CliffordAlgebra.lipschitzGroupBaseChange` extends a Lipschitz element's scalars.
+* {forward}`CliffordAlgebra.lipschitzGroupBaseChange_unitι` and
+  {forward}`CliffordAlgebra.lipschitzGroupBaseChange_scalarUnits` show that the distinguished vector
+  and scalar units are compatible with extension of scalars.
+* {forward}`CliffordAlgebra.lipschitzVectorAction_baseChange_tmul` computes the extended action on
+  pure tensors.
+* {forward}`CliffordAlgebra.lipschitzToOrthogonal_baseChange` gives the commuting square with
+  extension of orthogonal automorphisms.
+* {forward}`CliffordAlgebra.lipschitzGroupBaseChange_baseChange` identifies direct and successive
+  scalar extension.
 -/
 
 public section
@@ -74,8 +77,8 @@ theorem lipschitzGroupBaseChange_inv_coe (x : lipschitzGroup Q) :
 
 /-! ### The distinguished units -/
 
-/-- Extension of scalars maps the Clifford unit represented by a vector `v` to the unit
-represented by `1 ⊗ₜ v`. -/
+/-- Extension of scalars maps the Clifford unit represented by a vector {lean}`v` to the unit
+represented by $`1 \otimes v`. -/
 @[simp]
 theorem ofBaseChangeAux_unitι (v : M) [Invertible (Q v)] :
     Units.map (ofBaseChangeAux A Q) (unitι Q v) = unitι (Q.baseChange A) (1 ⊗ₜ v) := by
@@ -91,8 +94,8 @@ theorem lipschitzGroupBaseChange_unitι (v : M) [Invertible (Q v)] :
   ext
   simp
 
-/-- The Lipschitz-group homomorphism induced by extension of scalars sends the scalar unit `a` to
-the scalar unit given by the image of `a`. -/
+/-- The Lipschitz-group homomorphism induced by extension of scalars sends the scalar unit {lean}`a`
+to the scalar unit given by the image of {lean}`a`. -/
 @[simp]
 theorem lipschitzGroupBaseChange_scalarUnits (hQ : ∃ v, IsUnit (Q v)) (a : Rˣ) :
     lipschitzGroupBaseChange (A := A) Q (scalarUnits Q hQ a) =
@@ -102,7 +105,7 @@ theorem lipschitzGroupBaseChange_scalarUnits (hQ : ∃ v, IsUnit (Q v)) (a : Rˣ
   simp [IsScalarTower.algebraMap_apply R A (CliffordAlgebra (Q.baseChange A))]
 
 /-- Extension of scalars on Lipschitz groups restricts, on scalar units, to the map on units
-induced by `algebraMap`. -/
+induced by {name}`algebraMap`. -/
 theorem lipschitzGroupBaseChange_comp_scalarUnits (hQ : ∃ v, IsUnit (Q v)) :
     (lipschitzGroupBaseChange (A := A) Q).comp (scalarUnits Q hQ) =
       (scalarUnits (Q.baseChange A) (QuadraticForm.exists_isUnit_baseChange (A := A) hQ)).comp

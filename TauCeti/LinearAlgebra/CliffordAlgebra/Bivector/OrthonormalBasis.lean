@@ -8,35 +8,42 @@ module
 public import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Trace
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Bivector.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clifford bivectors in an orthonormal basis
 
-Let `V` be a finite-dimensional real inner product space, `Q` a quadratic form on `V` and
-`(eₖ)` an orthonormal basis. The bivector map `c₂ = CliffordAlgebra.bivectorExterior Q` of a
-two-vector expands over all ordered pairs of basis vectors,
-`2 c₂(x) = ∑ⱼ ∑ₖ ⟪x, eⱼ ∧ eₖ⟫ c₂(eⱼ, eₖ)`. For a Clifford module of `Q v = -‖v‖²` this gives the
-contraction `∑ⱼ ∑ₖ c(eⱼ) c(eₖ) T j k = -∑ₖ T k k + c₂(F) z` of a two-index family whose
-antisymmetric part is `⟪F, eⱼ ∧ eₖ⟫ z`, the algebraic step of the Weitzenböck formula, and the
-contraction `∑ₖ c₂(eₖ, v) Tₖ = -c(v) ∑ₖ c(eₖ) Tₖ - ∑ₖ ⟪eₖ, v⟫ Tₖ` with a fixed vector `v`, by which
-the Dirac operator `∑ₖ c(eₖ) ∇_{eₖ}` appears in pairings with the two-vectors `eₖ ∧ v`.
+Let $`V` be a finite-dimensional real inner product space, $`Q` a quadratic form on $`V` and
+$`(e_k)` an orthonormal basis. The bivector map $`c_2` = {name}`CliffordAlgebra.bivectorExterior`
+$`Q` of a two-vector expands over all ordered pairs of basis vectors,
+$`2 c_2(x) = \sum_j \sum_k \langle x, e_j \wedge e_k \rangle c_2(e_j, e_k)`. For a Clifford module
+of $`Q(v) = -\|v\|^2` this gives the contraction
+$`\sum_j \sum_k c(e_j) c(e_k) T(j, k) = -\sum_k T(k, k) + c_2(F) z` of a two-index family whose
+antisymmetric part is $`\langle F, e_j \wedge e_k \rangle z`, the algebraic step of the Weitzenböck
+formula, and the contraction
+$`\sum_k c_2(e_k, v) T_k = -c(v) \sum_k c(e_k) T_k - \sum_k \langle e_k, v \rangle T_k` with a fixed
+vector $`v`, by which the Dirac operator $`\sum_k c(e_k) \nabla_{e_k}` appears in pairings with the
+two-vectors $`e_k \land v`.
 
 ## Main results
 
-* `CliffordAlgebra.two_smul_bivectorExterior_eq_sum`: the basis expansion of `2 c₂(x)`.
-* `CliffordAlgebra.ι_ι_apply_eq_bivector_apply_sub`: `c(a) c(b) y = c₂(a, b) y - ⟪a, b⟫ y` on a
-  Clifford module of `Q v = -‖v‖²`.
-* `CliffordAlgebra.sum_ι_sum_ι_apply`: the Clifford contraction of a two-index family.
-* `CliffordAlgebra.sum_bivector_apply_eq`: the contraction `∑ₖ c₂(eₖ, v) Tₖ` of a family with the
-  bivectors of a fixed vector, through `∑ₖ c(eₖ) Tₖ`.
-* `CliffordAlgebra.sum_sum_inner_smul_ι_apply_ι_apply`: the Clifford action of a two-vector as a
-  double sum over an orthonormal basis.
-* `CliffordAlgebra.two_smul_bivectorExterior_apply_eq_sum`: the Clifford action of the two-vector
-  of the bilinear form `⟪A ·, ·⟫` of an endomorphism `A`, `2 c₂(x) z = ∑ⱼ c(eⱼ) c(A eⱼ) z`.
+* {forward}`CliffordAlgebra.two_smul_bivectorExterior_eq_sum`: the basis expansion of $`2 c_2(x)`.
+* {forward}`CliffordAlgebra.ι_ι_apply_eq_bivector_apply_sub`:
+  $`c(a) c(b) y = c_2(a, b) y - \langle a, b \rangle y` on a Clifford module of $`Q(v) = -\|v\|^2`.
+* {forward}`CliffordAlgebra.sum_ι_sum_ι_apply`: the Clifford contraction of a two-index family.
+* {forward}`CliffordAlgebra.sum_bivector_apply_eq`: the contraction $`\sum_k c_2(e_k, v) T_k` of a
+  family with the bivectors of a fixed vector, through $`\sum_k c(e_k) T_k`.
+* {forward}`CliffordAlgebra.sum_sum_inner_smul_ι_apply_ι_apply`: the Clifford action of a two-vector
+  as a double sum over an orthonormal basis.
+* {forward}`CliffordAlgebra.two_smul_bivectorExterior_apply_eq_sum`: the Clifford action of the
+  two-vector of the bilinear form $`\langle A \cdot, \cdot \rangle` of an endomorphism $`A`,
+  $`2 c_2(x) z = \sum_j c(e_j) c(A(e_j)) z`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter II, §8.
 -/
 
@@ -52,9 +59,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {S W : Type*} [CommRing S] [Algebra ℝ S] [AddCommGroup W] [Module S W] [Module ℝ W]
   [IsScalarTower ℝ S W] (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End S W)
 
-/-- **The Clifford action of a two-vector in an orthonormal basis**:
-`2 c₂(x) = ∑ⱼ ∑ₖ ⟪x, eⱼ ∧ eₖ⟫ c₂(eⱼ, eₖ)`, where `c₂(u, w) = (c(u) c(w) - c(w) c(u)) / 2` is the
-Clifford bivector of `u` and `w`. -/
+/-- *The Clifford action of a two-vector in an orthonormal basis*:
+$`2 c_2(x) = \sum_j \sum_k \langle x, e_j \wedge e_k \rangle c_2(e_j, e_k)`, where
+$`c_2(u, w) = (c(u) c(w) - c(w) c(u)) / 2` is the Clifford bivector of $`u` and $`w`. -/
 theorem two_smul_bivectorExterior_eq_sum {κ : Type*} [Fintype κ]
     (e : OrthonormalBasis κ ℝ V) (x : ⋀[ℝ]^2 V) :
     (2 : ℝ) • bivectorExterior Q x =
@@ -66,9 +73,9 @@ theorem two_smul_bivectorExterior_eq_sum {κ : Type*} [Fintype κ]
   simp [map_sum, map_smul, real_inner_comm]
 
 omit [FiniteDimensional ℝ V] in
-/-- **The product of two Clifford generators on a module.** For a Clifford module of
-`Q v = -‖v‖²`, `c(a) c(b) y = c₂(a, b) y - ⟪a, b⟫ y`, where `c₂(a, b) = (c(a) c(b) - c(b) c(a)) / 2`
-is the Clifford bivector of `a` and `b`. -/
+/-- *The product of two Clifford generators on a module.* For a Clifford module of
+$`Q(v) = -\|v\|^2`, $`c(a) c(b) y = c_2(a, b) y - \langle a, b \rangle y`, where
+$`c_2(a, b) = (c(a) c(b) - c(b) c(a)) / 2` is the Clifford bivector of {lean}`a` and {lean}`b`. -/
 theorem ι_ι_apply_eq_bivector_apply_sub (hQ : ∀ v, Q v = -‖v‖ ^ 2) (a b : V) (y : W) :
     ρ (ι Q a) (ρ (ι Q b) y) = ρ (bivector Q a b) y - ⟪a, b⟫ • y := by
   have hpolar : QuadraticMap.polar Q a b = -2 * ⟪a, b⟫ := by
@@ -79,10 +86,11 @@ theorem ι_ι_apply_eq_bivector_apply_sub (hQ : ∀ v, Q v = -‖v‖ ^ 2) (a b 
     smul_smul, invOf_eq_inv]
   module
 
-/-- **The Clifford contraction of a two-index family.** For a Clifford module of
-`Q v = -‖v‖²`, if the antisymmetric part of `T` is `T j k - T k j = ⟪F, eⱼ ∧ eₖ⟫ z`, then
-`∑ⱼ ∑ₖ c(eⱼ) c(eₖ) T j k = -∑ₖ T k k + c₂(F) z`. This is the Clifford algebra of the
-Weitzenböck formula. -/
+/-- *The Clifford contraction of a two-index family.* For a Clifford module of $`Q(v) = -\|v\|^2`,
+if the antisymmetric part of {lean}`T` is
+$`T(j, k) - T(k, j) = \langle F, e_j \wedge e_k \rangle z`, then
+$`\sum_j \sum_k c(e_j) c(e_k) T(j, k) = -\sum_k T(k, k) + c_2(F) z`. This is the Clifford algebra of
+the Weitzenböck formula. -/
 theorem sum_ι_sum_ι_apply (hQ : ∀ v, Q v = -‖v‖ ^ 2) {κ : Type*} [Fintype κ]
     (e : OrthonormalBasis κ ℝ V) (F : ⋀[ℝ]^2 V) (z : W) (T : κ → κ → W)
     (hT : ∀ j k, T j k - T k j = ⟪F, exteriorPower.ιMulti ℝ 2 ![e j, e k]⟫ • z) :
@@ -118,10 +126,11 @@ theorem sum_ι_sum_ι_apply (hQ : ∀ v, Q v = -‖v‖ ^ 2) {κ : Type*} [Finty
   abel
 
 omit [FiniteDimensional ℝ V] in
-/-- **The Clifford contraction of a family with the bivectors of a fixed vector.** For a Clifford
-module of `Q v = -‖v‖²` and an orthonormal basis `(eₖ)`,
-`∑ₖ c₂(eₖ, v) Tₖ = -c(v) ∑ₖ c(eₖ) Tₖ - ∑ₖ ⟪eₖ, v⟫ Tₖ`. For `Tₖ = ∇_{eₖ} ψ` the inner sum on the
-right is the Dirac operator `D ψ` and the last sum is `∇_v ψ`. -/
+/-- *The Clifford contraction of a family with the bivectors of a fixed vector.* For a Clifford
+module of $`Q(v) = -\|v\|^2` and an orthonormal basis $`(e_k)`,
+$`\sum_k c_2(e_k, v) T_k = -c(v) \sum_k c(e_k) T_k - \sum_k \langle e_k, v \rangle T_k`. For
+$`T_k = \nabla_{e_k} \psi` the inner sum on the right is the Dirac operator $`D \psi` and the last
+sum is $`\nabla_v \psi`. -/
 theorem sum_bivector_apply_eq (hQ : ∀ v, Q v = -‖v‖ ^ 2) {κ : Type*} [Fintype κ]
     (e : OrthonormalBasis κ ℝ V) (v : V) (T : κ → W) :
     ∑ k, ρ (bivector Q (e k) v) (T k) =
@@ -133,10 +142,11 @@ theorem sum_bivector_apply_eq (hQ : ∀ v, Q v = -‖v‖ ^ 2) {κ : Type*} [Fin
     abel
   simp only [hcc, map_sum, Finset.sum_sub_distrib, Finset.sum_neg_distrib]
 
-/-- **The Clifford action of a two-vector as a double sum.** For a Clifford module of
-`Q v = -‖v‖²`, `∑ⱼ ∑ₖ ⟪x, eⱼ ∧ eₖ⟫ c(eⱼ) c(eₖ) z = 2 c₂(x) z`. Read with `⟪x, eⱼ ∧ eₖ⟫ = F(eⱼ, eₖ)`
-for the two-form `F` of `x`, this identifies the curvature term
-`(1 / 2) ∑ⱼ ∑ₖ F(eⱼ, eₖ) c(eⱼ) c(eₖ)` of a Weitzenböck formula with the Clifford action `c₂(x)`. -/
+/-- *The Clifford action of a two-vector as a double sum.* For a Clifford module of
+$`Q(v) = -\|v\|^2`, $`\sum_j \sum_k \langle x, e_j \wedge e_k \rangle c(e_j) c(e_k) z = 2 c_2(x) z`.
+Read with $`\langle x, e_j \wedge e_k \rangle = F(e_j, e_k)` for the two-form $`F` of {lean}`x`,
+this identifies the curvature term $`(1 / 2) \sum_j \sum_k F(e_j, e_k) c(e_j) c(e_k)` of a
+Weitzenböck formula with the Clifford action $`c_2(x)`. -/
 theorem sum_sum_inner_smul_ι_apply_ι_apply (hQ : ∀ v, Q v = -‖v‖ ^ 2) {κ : Type*} [Fintype κ]
     (e : OrthonormalBasis κ ℝ V) (x : ⋀[ℝ]^2 V) (z : W) :
     ∑ j, ∑ k, ⟪x, exteriorPower.ιMulti ℝ 2 ![e j, e k]⟫ • ρ (ι Q (e j)) (ρ (ι Q (e k)) z) =
@@ -147,9 +157,9 @@ theorem sum_sum_inner_smul_ι_apply_ι_apply (hQ : ∀ v, Q v = -‖v‖ ^ 2) {�
       module
   simpa [map_sum, LinearMap.map_smul_of_tower] using h
 
-/-- **The Clifford action of the two-vector of an endomorphism.** If the two-vector `x` represents
-the bilinear form `(a, b) ↦ ⟪A a, b⟫`, then for every orthonormal basis `e`,
-`2 c₂(x) z = ∑ⱼ c(eⱼ) c(A eⱼ) z`. -/
+/-- *The Clifford action of the two-vector of an endomorphism.* If the two-vector {lean}`x`
+represents the bilinear form $`(a, b) \mapsto \langle A(a), b \rangle`, then for every orthonormal
+basis {lean}`e`, $`2 c_2(x) z = \sum_j c(e_j) c(A(e_j)) z`. -/
 theorem two_smul_bivectorExterior_apply_eq_sum (hQ : ∀ v, Q v = -‖v‖ ^ 2) {κ : Type*}
     [Fintype κ] (e : OrthonormalBasis κ ℝ V) {x : ⋀[ℝ]^2 V} {A : V →ₗ[ℝ] V}
     (hx : ∀ a b, ⟪x, exteriorPower.ιMulti ℝ 2 ![a, b]⟫ = ⟪A a, b⟫) (z : W) :

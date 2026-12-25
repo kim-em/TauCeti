@@ -7,30 +7,34 @@ module
 
 public import TauCeti.LinearAlgebra.BilinearForm.Henselian
 import TauCeti.RingTheory.Henselian.SquareClasses
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two unimodular forms of each positive rank
 
-Over a Henselian local ring with finite residue field and two invertible, choose a nonsquare
-unit `u`. Every symmetric unimodular form of positive rank is isometric to exactly one of the
-diagonal forms `⟨1, …, 1⟩` and `⟨1, …, 1, u⟩`. The first occurs exactly when the Gram
-determinant is a square. Both forms are symmetric and unimodular and they are not isometric.
-In rank zero there is instead a single form, since the space of bilinear forms is trivial.
-In particular this gives exactly two integral isometry classes over `ℤ_p` in every positive
-rank at an odd prime, and one in rank zero.
+Over a Henselian local ring with finite residue field and two invertible, choose a nonsquare unit
+$`u`. Every symmetric unimodular form of positive rank is isometric to exactly one of the diagonal
+forms $`\langle1, \ldots, 1\rangle` and $`\langle1, \ldots, 1, u\rangle`. The first occurs exactly
+when the Gram determinant is a square. Both forms are symmetric and unimodular and they are not
+isometric. In rank zero there is instead a single form, since the space of bilinear forms is
+trivial. In particular this gives exactly two integral isometry classes over $`\mathbb{Z}_p` in
+every positive rank at an odd prime, and one in rank zero.
 
-`TauCeti.existsUnique_equivalent_diagonal_snoc` exposes the classification
-for any chosen nonsquare unit; `exists_unit_forall_existsUnique_equivalent_diagonal_snoc`
+{forward}`TauCeti.existsUnique_equivalent_diagonal_snoc` exposes the classification for any chosen
+nonsquare unit;
+{forward (full := TauCeti.exists_unit_forall_existsUnique_equivalent_diagonal_snoc)}`exists_unit_forall_existsUnique_equivalent_diagonal_snoc`
 also supplies the unit, independently of the rank and the module. The Boolean selecting the
 representative distinguishes the two classes.
 
 The proof uses the rank-and-determinant classification
-`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det` and the residue square test.
+{name}`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det` and the residue square test.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, 92:1--92:2.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, 92:1--92:2.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8.
 -/
 
 public section
@@ -59,9 +63,9 @@ theorem equivalent_diagonal_snoc_iff (h2 : IsUnit (2 : R))
   simpa only [hd] using hB.equivalent_iff_isSquare_det_mul_det hsymm h2 b
     (Pi.basisFun R _) hdet (hd.symm ▸ u.isUnit)
 
-/-- A positive-rank symmetric unimodular form is isometric to exactly one of the two unit
-diagonal representatives. `false` selects determinant one and `true` a fixed nonsquare unit.
-The Boolean is `false` exactly when the Gram determinant is a square. -/
+/-- A positive-rank symmetric unimodular form is isometric to exactly one of the two unit diagonal
+representatives. {name}`false` selects determinant one and {name}`true` a fixed nonsquare unit. The
+Boolean is {name}`false` exactly when the Gram determinant is a square. -/
 theorem existsUnique_equivalent_diagonal_snoc (h2 : IsUnit (2 : R))
     {B : BilinForm R M} (hB : B.IsSymm) {n : ℕ} (b : Basis (Fin (n + 1)) R M)
     (hdet : IsUnit (B.toMatrix b).det) (u : Rˣ) (hu : ¬IsSquare (u : R)) :
@@ -90,7 +94,7 @@ theorem existsUnique_equivalent_diagonal_snoc (h2 : IsUnit (2 : R))
     · rfl
 
 open IsLocalRing in
-/-- **Exactly two unimodular classes in every positive rank.** A single nonsquare unit gives
+/-- *Exactly two unimodular classes in every positive rank.* A single nonsquare unit gives
 representatives in all positive ranks, and every symmetric form with unit Gram determinant
 is isometric to exactly one of them. This applies in particular to the integers of an odd
 residue characteristic local field. -/

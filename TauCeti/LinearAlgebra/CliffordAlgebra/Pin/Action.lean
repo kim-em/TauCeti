@@ -8,29 +8,33 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Action
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Pin.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pin group acting on its quadratic space by twisted conjugation
 
 The Pin group is the subgroup of the Lipschitz group consisting of elements whose Clifford norm
-`star x * x` is one. This file packages its twisted-conjugation homomorphism and reflection
-formulas. Both the Pin and Spin actions are restrictions of the common Lipschitz action defined in
-`TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Action`.
+$`\operatorname{star}(x) \cdot x` is one. This file packages its twisted-conjugation homomorphism
+and reflection formulas. Both the Pin and Spin actions are restrictions of the common Lipschitz
+action defined in {module}`TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Action`.
 
 ## Main definitions
 
-* `CliffordAlgebra.pinToOrthogonal` is the induced orthogonal action of the Pin group.
+* {forward}`CliffordAlgebra.pinToOrthogonal` is the induced orthogonal action of the Pin group.
 
 ## Main results
 
-* `CliffordAlgebra.pinToOrthogonal_ι_apply` gives the explicit reflection
-  `m ↦ m + polar Q v m • v` induced by a vector of norm `-1`.
-* `CliffordAlgebra.pinToOrthogonal_spinToPin` identifies the Pin restriction with the Spin action.
+* {forward}`CliffordAlgebra.pinToOrthogonal_ι_apply` gives the explicit reflection
+  $`m \mapsto m + \operatorname{polar}(Q, v, m) \cdot v` induced by a vector of norm $`-1`.
+* {forward}`CliffordAlgebra.pinToOrthogonal_spinToPin` identifies the Pin restriction with the Spin
+  action.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2, and C. Chevalley,
-*The Algebraic Theory of Spinors* (1954), Chapter II.
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2, and C. Chevalley,
+_The Algebraic Theory of Spinors_ (1954), Chapter II.
 -/
 
 public section
@@ -52,15 +56,15 @@ variable {Q}
 
 variable (Q)
 
-/-- The twisted-conjugation homomorphism `Pin(Q) → O(Q)`. -/
+/-- The twisted-conjugation homomorphism $`\operatorname{Pin}(Q) \to O(Q)`. -/
 noncomputable def pinToOrthogonal : pinGroup Q →* QuadraticMap.orthogonalGroup Q :=
   (lipschitzToOrthogonal Q).comp (pinToLipschitz Q)
 
 variable {Q}
 
-/-- A Pin element acts through its image in the Lipschitz group. This is not `@[simp]`: it would
-rewrite away the `pinToOrthogonal` head of `ι_pinToOrthogonal_apply` and `pinToOrthogonal_ι_apply`,
-which are the intended normal forms for the Pin action. -/
+/-- A Pin element acts through its image in the Lipschitz group. This is not {attr}`@[simp]`: it
+would rewrite away the {name}`pinToOrthogonal` head of {forward}`ι_pinToOrthogonal_apply` and
+{forward}`pinToOrthogonal_ι_apply`, which are the intended normal forms for the Pin action. -/
 theorem coe_pinToOrthogonal_apply (x : pinGroup Q) (m : M) :
     ((pinToOrthogonal Q x : QuadraticMap.orthogonalGroup Q) : M ≃ₗ[R] M) m =
       lipschitzVectorAction Q (pinToLipschitz Q x) m := by
@@ -75,7 +79,7 @@ theorem pinToOrthogonal_eq_lipschitzToOrthogonal (x : pinGroup Q) :
   simp only [coe_pinToOrthogonal_apply, coe_lipschitzToOrthogonal_apply]
 
 /-- A Pin element acts on a vector by twisted conjugation inside the Clifford algebra. Since a Pin
-element is unitary, the inverse appearing there is `star`. -/
+element is unitary, the inverse appearing there is {name}`star`. -/
 @[simp]
 theorem ι_pinToOrthogonal_apply (x : pinGroup Q) (m : M) :
     ι Q (((pinToOrthogonal Q x : QuadraticMap.orthogonalGroup Q) : M ≃ₗ[R] M) m) =
@@ -83,7 +87,7 @@ theorem ι_pinToOrthogonal_apply (x : pinGroup Q) (m : M) :
   simp only [coe_pinToOrthogonal_apply, ι_lipschitzVectorAction_apply,
     coe_pinToLipschitz_apply, TauCeti.CliffordAlgebra.coe_inv_pinToLipschitz]
 
-/-- The reflection cut out by a Pin group vector with norm `-1`. -/
+/-- The reflection cut out by a Pin group vector with norm $`-1`. -/
 @[simp]
 theorem pinToOrthogonal_ι_apply {v : M} (hv : Q v = -1) (m : M) :
     ((pinToOrthogonal Q ⟨ι Q v, ι_mem_pinGroup hv⟩ : QuadraticMap.orthogonalGroup Q) :
@@ -104,8 +108,8 @@ theorem pinToOrthogonal_spinToPin (x : spinGroup Q) :
   rw [ι_pinToOrthogonal_apply, coe_spinToPin_apply, spinGroup.involute_eq x.property,
     coe_spinToOrthogonal_apply, ι_spinVectorAction_apply]
 
-/-- A Spin element equal to `ι Q v * ι Q w` acts by the product
-`reflectionOrthogonal Q v * reflectionOrthogonal Q w`. -/
+/-- A Spin element equal to {lean}`ι Q v * ι Q w` acts by the product
+$`\operatorname{reflectionOrthogonal}(Q, v) \cdot \operatorname{reflectionOrthogonal}(Q, w)`. -/
 theorem spinToOrthogonal_eq_reflection_mul_reflection_of_coe_eq
     (x : spinGroup Q) (v w : M) [Invertible (Q v)] [Invertible (Q w)]
     (hx : (x : CliffordAlgebra Q) = ι Q v * ι Q w) :

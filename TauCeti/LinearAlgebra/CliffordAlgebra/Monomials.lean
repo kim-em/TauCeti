@@ -8,18 +8,23 @@ module
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
 -- Private: the exhaustive degree filtration is used only to see that products of vectors span.
 import TauCeti.LinearAlgebra.CliffordAlgebra.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomials of a spanning list span the Clifford algebra
 
-Let `l` be a list of vectors spanning the quadratic module `M`. Each sublist `t` of `l` has an
-ordered product `ι Q t₁ * ⋯ * ι Q tₖ` in `CliffordAlgebra Q`, the *monomial* of `t`, and the
-monomials span the Clifford algebra as a module. Multiplying a monomial on the left by a member
-`ι Q a` of the list either adjoins `a` or, after moving `ι Q a` past the earlier factors with the
-Clifford relation `ι Q a * ι Q b = polar Q a b - ι Q b * ι Q a`, collapses `ι Q a * ι Q a` to the
-scalar `Q a`, so the span of the monomials is stable under left multiplication by every member of
-`l`, hence by every vector; it contains `1`, hence every product of vectors, and these exhaust the
-Clifford algebra. No orthogonality is needed, and neither is a field or the invertibility of `2`.
+Let $`l` be a list of vectors spanning the quadratic module $`M`. Each sublist $`t` of $`l` has an
+ordered product $`\iota(Q, t_1) \cdot \cdots \cdot \iota(Q, t_k)` in {name}`CliffordAlgebra` of
+$`Q`, the _monomial_ of $`t`, and the monomials span the Clifford algebra as a module. Multiplying a
+monomial on the left by a member $`\iota Q a` of the list either adjoins $`a` or, after moving
+$`\iota Q a` past the earlier factors with the Clifford relation
+$`\iota(Q, a) \cdot \iota(Q, b) = \operatorname{polar}(Q, a, b) - \iota(Q, b) \cdot \iota(Q, a)`,
+collapses $`\iota(Q, a) \cdot \iota(Q, a)` to the scalar $`Q(a)`, so the span of the monomials is
+stable under left multiplication by every member of $`l`, hence by every vector; it contains $`1`,
+hence every product of vectors, and these exhaust the Clifford algebra. No orthogonality is needed,
+and neither is a field or the invertibility of $`2`.
 
 This is the spanning half of the Clifford analogue of the Poincaré–Birkhoff–Witt theorem. The other
 half, that the monomials of a basis are linearly independent, is not proved here: the low-rank
@@ -28,14 +33,14 @@ orthogonal basis and use only the spanning.
 
 ## Main results
 
-* `CliffordAlgebra.ι_mul_mem_span_prod_map_ι_sublist`: for `a` a member of a list `l`, left
-  multiplication by `ι Q a` preserves the span of the monomials of `l`.
-* `CliffordAlgebra.span_prod_map_ι_sublist_eq_top`: the monomials of a spanning list span the
-  Clifford algebra.
+* {forward}`CliffordAlgebra.ι_mul_mem_span_prod_map_ι_sublist`: for $`a` a member of a list $`l`,
+  left multiplication by $`\iota Q a` preserves the span of the monomials of $`l`.
+* {forward}`CliffordAlgebra.span_prod_map_ι_sublist_eq_top`: the monomials of a spanning list span
+  the Clifford algebra.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
 -/
 
 public section
@@ -47,8 +52,8 @@ universe u v
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
   {Q : QuadraticForm R M}
 
-/-- Left multiplication by `ι Q b` sends the span of the monomials of `l` into the span of the
-monomials of `b :: l`, each monomial of `l` going to a monomial of `b :: l`. -/
+/-- Left multiplication by {lean}`ι Q b` sends the span of the monomials of {lean}`l` into the span
+of the monomials of $`b :: l`, each monomial of {lean}`l` going to a monomial of $`b :: l`. -/
 private theorem ι_mul_mem_span_prod_map_ι_sublist_cons (b : M) {l : List M} {z : CliffordAlgebra Q}
     (hz : z ∈ Submodule.span R ((fun t : List M => (t.map (ι Q)).prod) '' {t | t.Sublist l})) :
     ι Q b * z ∈
@@ -65,10 +70,12 @@ private theorem ι_mul_mem_span_prod_map_ι_sublist_cons (b : M) {l : List M} {z
     rw [mul_smul_comm]
     exact Submodule.smul_mem _ r hx
 
-/-- **Left multiplication by a member of a list preserves the span of its monomials.** Adjoining
-`ι Q a` to a monomial not containing `a` gives a monomial; if the monomial contains `a`, moving
-`ι Q a` past the earlier factors with `ι Q a * ι Q b = polar Q a b - ι Q b * ι Q a` and collapsing
-`ι Q a * ι Q a` to the scalar `Q a` gives a combination of shorter monomials. -/
+/-- *Left multiplication by a member of a list preserves the span of its monomials.* Adjoining
+{lean}`ι Q a` to a monomial not containing {lean}`a` gives a monomial; if the monomial contains
+{lean}`a`, moving {lean}`ι Q a` past the earlier factors with
+$`\iota(Q, a) \cdot \iota(Q, b) = \operatorname{polar}(Q, a, b) - \iota(Q, b) \cdot \iota(Q, a)` and
+collapsing {lean}`ι Q a * ι Q a` to the scalar {lean}`Q a` gives a combination of shorter monomials.
+-/
 theorem ι_mul_mem_span_prod_map_ι_sublist {l : List M} {a : M} (ha : a ∈ l) {z : CliffordAlgebra Q}
     (hz : z ∈ Submodule.span R ((fun t : List M => (t.map (ι Q)).prod) '' {t | t.Sublist l})) :
     ι Q a * z ∈ Submodule.span R ((fun t : List M => (t.map (ι Q)).prod) '' {t | t.Sublist l}) := by
@@ -105,7 +112,7 @@ theorem ι_mul_mem_span_prod_map_ι_sublist {l : List M} {a : M} (ha : a ∈ l) 
       rw [mul_smul_comm]
       exact Submodule.smul_mem _ r hx
 
-/-- **The monomials of a spanning list span the Clifford algebra.** -/
+/-- *The monomials of a spanning list span the Clifford algebra.* -/
 theorem span_prod_map_ι_sublist_eq_top {l : List M}
     (hspan : Submodule.span R {x : M | x ∈ l} = ⊤) :
     Submodule.span R ((fun t : List M => (t.map (ι Q)).prod) '' {t | t.Sublist l}) = ⊤ := by

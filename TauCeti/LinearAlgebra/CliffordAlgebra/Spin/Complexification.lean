@@ -9,47 +9,51 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Complexification
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.BaseChange
 import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.CliffordGroup
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive-form adjoint of a complexified Spin group
 
-For a real quadratic form `Q`, the complexified Clifford algebra `Cℓ(ℂ ⊗ V, Q_ℂ)` carries the
-positive-form adjoint
+For a real quadratic form $`Q`, the complexified Clifford algebra
+$`\operatorname{C\ell}(\mathbb{C} \otimes V, Q_{\mathbb{C}})` carries the positive-form adjoint
 
-  `a† = complexConj (reverse a)`,
+  $`a^\dagger = \operatorname{complexConj}(\operatorname{reverse}(a))`,
 
-complex conjugation of the coefficients after reversal. On the Spin group of `Q_ℂ` the adjoint is
-the inverse of the complex conjugate, `g† = (conj g)⁻¹`: a Spin element is even and
-`star g * g = 1`, and complex conjugation of the coefficients preserves the Spin group
-(`CliffordAlgebra.spinGroupBaseChangeCongr`). In particular `g†` and `g† * g` lie in the Spin
-group. This is the algebraic input for the polar decomposition
-`g = (g (g† g)^(-1/2)) (g† g)^(1/2)` of complex Spin elements.
+complex conjugation of the coefficients after reversal. On the Spin group of $`Q_{\mathbb{C}}` the
+adjoint is the inverse of the complex conjugate, $`g^\dagger = (\operatorname{conj}(g))^{-1}`: a
+Spin element is even and {forward_lean}`star g * g = 1`, and complex conjugation of the coefficients
+preserves the Spin group ({name}`CliffordAlgebra.spinGroupBaseChangeCongr`). In particular
+$`g^\dagger` and $`g^\dagger g` lie in the Spin group. This is the algebraic input for the polar
+decomposition $`g = (g (g^\dagger g)^{-1/2}) (g^\dagger g)^{1/2}` of complex Spin elements.
 
-The unitary part `{g | g† * g = 1}` of the complex Spin group is therefore the subgroup fixed by
-complex conjugation. For a nondegenerate form on a finite-dimensional space it is exactly the real
-Spin group of `Q`, embedded by extension of scalars: a real Clifford element whose
+The unitary part $`\{g \mid g^\dagger g = 1\}` of the complex Spin group is therefore the subgroup
+fixed by complex conjugation. For a nondegenerate form on a finite-dimensional space it is exactly
+the real Spin group of $`Q`, embedded by extension of scalars: a real Clifford element whose
 complexification is a Spin element is itself a Spin element, because evenness, unitarity and the
 preservation of vectors under twisted conjugation all descend along the injective map
-`CliffordAlgebra.ofBaseChangeAux`. For the positive-definite form this identifies the unitary part
-with the compact group `Spin(n)`, the compact factor in the polar decomposition of the complex
-Spin group.
+{name}`CliffordAlgebra.ofBaseChangeAux`. For the positive-definite form this identifies the unitary
+part with the compact group $`\operatorname{Spin}(n)`, the compact factor in the polar decomposition
+of the complex Spin group.
 
 ## Main results
 
-* `CliffordAlgebra.complexConj_reverse_eq_coe_inv`: for `g` in the Spin group,
-  `complexConj (reverse g)` is the inverse of the complex conjugate of `g` in the Spin group.
-* `CliffordAlgebra.complexConj_reverse_mem_spinGroup`: the positive-form adjoint preserves the
-  Spin group.
-* `CliffordAlgebra.complexConj_reverse_mul_self_eq_one_iff`: a Spin element is unitary,
-  `g† * g = 1`, exactly when it is fixed by complex conjugation.
-* `CliffordAlgebra.ofBaseChangeAux_mem_spinGroup_iff`: a real Clifford element is a Spin element
-  exactly when its complexification is.
-* `CliffordAlgebra.mem_range_spinGroupBaseChange_iff`: the real Spin group is the unitary part of
-  the complex Spin group.
+* {forward}`CliffordAlgebra.complexConj_reverse_eq_coe_inv`: for $`g` in the Spin group,
+  $`\operatorname{complexConj}(\operatorname{reverse}(g))` is the inverse of the complex conjugate
+  of $`g` in the Spin group.
+* {forward}`CliffordAlgebra.complexConj_reverse_mem_spinGroup`: the positive-form adjoint preserves
+  the Spin group.
+* {forward}`CliffordAlgebra.complexConj_reverse_mul_self_eq_one_iff`: a Spin element is unitary,
+  $`g^\dagger g = 1`, exactly when it is fixed by complex conjugation.
+* {forward}`CliffordAlgebra.ofBaseChangeAux_mem_spinGroup_iff`: a real Clifford element is a Spin
+  element exactly when its complexification is.
+* {forward}`CliffordAlgebra.mem_range_spinGroupBaseChange_iff`: the real Spin group is the unitary
+  part of the complex Spin group.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2 and §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2 and §5.
 -/
 
 public section
@@ -58,10 +62,10 @@ namespace CliffordAlgebra
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {Q : QuadraticForm ℝ V}
 
-/-- **The adjoint of a Spin element is the inverse of its complex conjugate.** For `g` in the Spin
-group of a complexified real quadratic form, `complexConj (reverse g)` is the inverse, in the Spin
-group, of the coefficientwise complex conjugate of `g`; in particular it is again a Spin
-element. -/
+/-- *The adjoint of a Spin element is the inverse of its complex conjugate.* For {lean}`g` in the
+Spin group of a complexified real quadratic form,
+$`\operatorname{complexConj}(\operatorname{reverse}(g))` is the inverse, in the Spin group, of the
+coefficientwise complex conjugate of {lean}`g`; in particular it is again a Spin element. -/
 theorem complexConj_reverse_eq_coe_inv (g : spinGroup (Q.baseChange ℂ)) :
     complexConj Q (reverse (g : CliffordAlgebra (Q.baseChange ℂ))) =
       ((spinGroupBaseChangeCongr Complex.conjAe Q g)⁻¹ : spinGroup (Q.baseChange ℂ)) := by
@@ -75,9 +79,9 @@ theorem complexConj_reverse_mem_spinGroup {g : CliffordAlgebra (Q.baseChange ℂ
   rw [complexConj_reverse_eq_coe_inv ⟨g, hg⟩]
   exact SetLike.coe_mem _
 
-/-- **The unitary Spin elements are the real ones.** A Spin element `g` of a complexified real
-quadratic form satisfies `g† * g = 1` exactly when it is fixed by complex conjugation of the
-coefficients, since `g†` is the inverse of the conjugate of `g`. -/
+/-- *The unitary Spin elements are the real ones.* A Spin element {lean}`g` of a complexified real
+quadratic form satisfies $`g^\dagger g = 1` exactly when it is fixed by complex conjugation of the
+coefficients, since $`g^\dagger` is the inverse of the conjugate of {lean}`g`. -/
 theorem complexConj_reverse_mul_self_eq_one_iff (g : spinGroup (Q.baseChange ℂ)) :
     complexConj Q (reverse (g : CliffordAlgebra (Q.baseChange ℂ))) * g = 1 ↔
       complexConj Q g = g := by
@@ -85,9 +89,9 @@ theorem complexConj_reverse_mul_self_eq_one_iff (g : spinGroup (Q.baseChange ℂ
     inv_mul_eq_one, Subtype.ext_iff, coe_spinGroupBaseChangeCongr_apply, ← complexConj_apply,
     eq_comm]
 
-/-- **Spin membership descends from the complexification.** For a nondegenerate real quadratic
+/-- *Spin membership descends from the complexification.* For a nondegenerate real quadratic
 form on a finite-dimensional space, a real Clifford element is a Spin element exactly when its
-image in the complexified Clifford algebra is a Spin element of `Q_ℂ`. -/
+image in the complexified Clifford algebra is a Spin element of $`Q_{\mathbb{C}}`. -/
 @[simp]
 theorem ofBaseChangeAux_mem_spinGroup_iff [FiniteDimensional ℝ V] (hQ : Q.Nondegenerate)
     {x : CliffordAlgebra Q} :
@@ -120,9 +124,9 @@ theorem ofBaseChangeAux_mem_spinGroup_iff [FiniteDimensional ℝ V] (hQ : Q.Nond
       Units.inv_eq_of_mul_eq_one_right (spinGroup.mul_star_self_of_mem hx)
     rwa [hinv] at h
 
-/-- **The real Spin group is the unitary part of the complex Spin group.** For a nondegenerate
-real quadratic form on a finite-dimensional space, a Spin element `g` of `Q_ℂ` comes from the
-real Spin group of `Q` by extension of scalars exactly when `g† * g = 1`. -/
+/-- *The real Spin group is the unitary part of the complex Spin group.* For a nondegenerate real
+quadratic form on a finite-dimensional space, a Spin element {lean}`g` of $`Q_{\mathbb{C}}` comes
+from the real Spin group of {lean}`Q` by extension of scalars exactly when $`g^\dagger g = 1`. -/
 theorem mem_range_spinGroupBaseChange_iff [FiniteDimensional ℝ V] (hQ : Q.Nondegenerate)
     (g : spinGroup (Q.baseChange ℂ)) :
     g ∈ (spinGroupBaseChange (A := ℂ) Q).range ↔

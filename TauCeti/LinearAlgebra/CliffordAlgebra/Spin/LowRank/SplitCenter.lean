@@ -10,14 +10,17 @@ public import TauCeti.Algebra.Star.Unitary.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Center
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Four
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Four-dimensional Spin groups with split centre
 
 Suppose the centre of the even Clifford algebra of a regular four-dimensional quadratic space is
-identified with `K × K`. The two coordinate idempotents pull back to a complete orthogonal pair of
-central idempotents in the even Clifford algebra. They cut that algebra into two central corners,
-and Clifford reversal restricts to an involution on each corner because it fixes the centre
+identified with $`K \times K`. The two coordinate idempotents pull back to a complete orthogonal
+pair of central idempotents in the even Clifford algebra. They cut that algebra into two central
+corners, and Clifford reversal restricts to an involution on each corner because it fixes the centre
 pointwise in dimension four.
 
 This file constructs the resulting algebra equivalence with the product of the corners and proves
@@ -31,21 +34,23 @@ corners as quaternion algebras turns their unitary groups into the corresponding
 
 ## Main definitions and results
 
-* `CliffordAlgebra.splitCenterIdempotent` is the pair of central idempotents selected by a centre
-  equivalence with `K × K`.
-* `CliffordAlgebra.splitCenterCorner` is either central corner of the even Clifford algebra;
-  `CliffordAlgebra.splitEvenCorner` equips it with the reversal star in dimension four.
-* `CliffordAlgebra.reverseEven_mul_self_of_mem_unitary_splitEvenCorner` expresses the unitary
-  equation inside the ambient even Clifford algebra.
-* `CliffordAlgebra.evenAlgEquivSplitCenterCorners` decomposes the even Clifford algebra as the
-  product of its two central corners over any commutative ring;
-  `CliffordAlgebra.evenAlgEquivSplitEvenCorners` is its reversal-equipped dimension-four view.
-* `CliffordAlgebra.spinGroupEquivSplitCenterCorners` identifies the Spin group with the product of
-  the two corner unitary groups.
+* {forward}`CliffordAlgebra.splitCenterIdempotent` is the pair of central idempotents selected by a
+  centre equivalence with $`K \times K`.
+* {forward}`CliffordAlgebra.splitCenterCorner` is either central corner of the even Clifford
+  algebra; {forward}`CliffordAlgebra.splitEvenCorner` equips it with the reversal star in dimension
+  four.
+* {forward}`CliffordAlgebra.reverseEven_mul_self_of_mem_unitary_splitEvenCorner` expresses the
+  unitary equation inside the ambient even Clifford algebra.
+* {forward}`CliffordAlgebra.evenAlgEquivSplitCenterCorners` decomposes the even Clifford algebra as
+  the product of its two central corners over any commutative ring;
+  {forward}`CliffordAlgebra.evenAlgEquivSplitEvenCorners` is its reversal-equipped dimension-four
+  view.
+* {forward}`CliffordAlgebra.spinGroupEquivSplitCenterCorners` identifies the Spin group with the
+  product of the two corner unitary groups.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §15.
 -/
 
 public section
@@ -61,8 +66,8 @@ section CentralIdempotents
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-- The two central idempotents selected by an algebra equivalence from the centre of the even
-Clifford algebra to `R × R`. The index `0` is the preimage of `(1, 0)` and `1` is the preimage of
-`(0, 1)`. -/
+Clifford algebra to $`R \times R`. The index $`0` is the preimage of $`(1, 0)` and $`1` is the
+preimage of $`(0, 1)`. -/
 noncomputable def splitCenterIdempotent (Q : QuadraticForm R M)
     (e : Subalgebra.center R (even Q) ≃ₐ[R] R × R) (i : Fin 2) : even Q :=
   (Subalgebra.val (Subalgebra.center R (even Q))).toRingHom

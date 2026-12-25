@@ -10,71 +10,85 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Grading
 -- Private: `CliffordAlgebra.exists_algebraMap_of_mem_range_ι_pow_zero` and
 -- `CliffordAlgebra.exists_ι_of_mem_range_ι_pow_one` are used only inside a proof.
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Contraction against the `ℤ/2`-grading, and the change of form on right factors
+# Contraction against the $`\mathbb{Z}/2`-grading, and the change of form on right factors
 
-Mathlib's `CliffordAlgebra.contractLeft` lowers the degree of a multivector by one, so it
-exchanges the two halves of the `ℤ/2`-grading. Mathlib records neither half of that sentence:
-`involute` interacts with products (`involute` is an algebra homomorphism) and with the grading,
-but never with a contraction, and `evenOdd` is never related to `contractLeft` at all.
+Mathlib's {name}`CliffordAlgebra.contractLeft` lowers the degree of a multivector by one, so it
+exchanges the two halves of the $`\mathbb{Z}/2`-grading. Mathlib records neither half of that
+sentence: {name}`CliffordAlgebra.involute` interacts with products ({name}`CliffordAlgebra.involute`
+is an algebra homomorphism) and with the grading, but never with a contraction, and
+{name}`CliffordAlgebra.evenOdd` is never related to {name}`CliffordAlgebra.contractLeft` at all.
 
-This file proves both. That a contraction carries `evenOdd Q i` into `evenOdd Q (i + 1)` is the
-grading statement itself, and it is what makes an annihilation operator odd; anticommutation with
-the grade involution is its operator shadow, and is what makes the grade involution usable as an
-*even* operator alongside exterior multiplication and contraction — for instance because an
-anisotropic vector orthogonal to a polarization acts on a spinor module by its scalar coordinate
-times the grade involution. More precisely, contraction is a derivation twisted by the grade
-involution, `d ⌋ (x * y) = (d ⌋ x) * y + involute x * (d ⌋ y)`, the graded Leibniz rule of an odd
-operator.
+This file proves both. That a contraction carries $`\operatorname{evenOdd}(Q, i)` into
+$`\operatorname{evenOdd}(Q, i + 1)` is the grading statement itself, and it is what makes an
+annihilation operator odd; anticommutation with the grade involution is its operator shadow, and is
+what makes the grade involution usable as an _even_ operator alongside exterior multiplication and
+contraction — for instance because an anisotropic vector orthogonal to a polarization acts on a
+spinor module by its scalar coordinate times the grade involution. More precisely, contraction is a
+derivation twisted by the grade involution,
+$`d \rfloor (x y) = (d \rfloor x) y + \operatorname{involute}(x) (d \rfloor y)`, the graded Leibniz
+rule of an odd operator.
 
-The degree bookkeeping is in `ZMod 2`, where lowering and raising the degree by one are the same
-map, so `evenOdd Q (i + 1)` and `evenOdd Q (i - 1)` are the same submodule; the statement below
-names the first.
+The degree bookkeeping is in {lean}`ZMod 2`, where lowering and raising the degree by one are the
+same map, so $`\operatorname{evenOdd}(Q, i + 1)` and $`\operatorname{evenOdd}(Q, i - 1)` are the
+same submodule; the statement below names the first.
 
 The parity statement is proved by induction over the grading; its base case is read off by
-`CliffordAlgebra.exists_algebraMap_of_mem_range_ι_pow_zero` and
-`CliffordAlgebra.exists_ι_of_mem_range_ι_pow_one`, which are general facts about the
+{name}`CliffordAlgebra.exists_algebraMap_of_mem_range_ι_pow_zero` and
+{name}`CliffordAlgebra.exists_ι_of_mem_range_ι_pow_one`, which are general facts about the
 grading and live with it.
 
-Mathlib's `CliffordAlgebra.changeForm` is built by folding from the left, so Mathlib describes
-it on left factors only (`CliffordAlgebra.changeForm_ι_mul`). The second half of this file supplies
-the right-handed description `CliffordAlgebra.changeForm_mul_ι`, which rests on the graded
-Leibniz rules for a contraction meeting a vector factor on the far side and on the commutation of
-left with right contraction, left as a `TODO` in Mathlib. From it, `changeForm` commutes with
-reversion when the bilinear form is symmetric; and since contraction anticommutes with the grade
-involution, `changeForm` commutes with the grade involution for every bilinear form. In particular
-`CliffordAlgebra.equivExterior` intertwines both operations with those of the exterior algebra.
+Mathlib's {name}`CliffordAlgebra.changeForm` is built by folding from the left, so Mathlib describes
+it on left factors only ({name}`CliffordAlgebra.changeForm_ι_mul`). The second half of this file
+supplies the right-handed description {forward}`CliffordAlgebra.changeForm_mul_ι`, which rests on
+the graded Leibniz rules for a contraction meeting a vector factor on the far side and on the
+commutation of left with right contraction, left as a TODO in Mathlib. From it,
+{name}`CliffordAlgebra.changeForm` commutes with reversion when the bilinear form is symmetric; and
+since contraction anticommutes with the grade involution, {name}`CliffordAlgebra.changeForm`
+commutes with the grade involution for every bilinear form. In particular
+{name}`CliffordAlgebra.equivExterior` intertwines both operations with those of the exterior
+algebra.
 
 ## Main results
 
-* `CliffordAlgebra.contractLeft_map`: contraction is natural under quadratic isometries.
+* {forward}`CliffordAlgebra.contractLeft_map`: contraction is natural under quadratic isometries.
 
-* `CliffordAlgebra.contractLeft_mem_evenOdd`: **contraction shifts the parity**.
-* `CliffordAlgebra.involute_contractLeft`: `involute (d ⌋ x) = -(d ⌋ involute x)`.
-* `CliffordAlgebra.contractLeft_mul`: the graded Leibniz rule
-  `d ⌋ (x * y) = (d ⌋ x) * y + involute x * (d ⌋ y)`.
-* `CliffordAlgebra.contractLeft_mul_ι` and `CliffordAlgebra.contractRight_ι_mul`: the graded
-  Leibniz rules for a vector factor on the far side.
-* `CliffordAlgebra.contractRight_contractLeft`: `(d ⌋ x) ⌊ d' = d ⌋ (x ⌊ d')`.
-* `CliffordAlgebra.contractLeft_prod_map_ι_eq_zero`: a contraction kills a product of vectors in
-  its kernel.
-* `CliffordAlgebra.changeForm_mul_ι`: `changeForm` on a right vector factor.
-* `CliffordAlgebra.changeForm_involute` and `CliffordAlgebra.changeForm_reverse`: `changeForm`
-  commutes with the grade involution, and with reversion for a symmetric form.
-* `CliffordAlgebra.equivExterior_involute` and `CliffordAlgebra.equivExterior_reverse`: the same
-  for the isomorphism with the exterior algebra.
-* `CliffordAlgebra.equivExterior_mem_evenOdd_iff`: that isomorphism preserves the `ℤ/2`-grading.
-* `CliffordAlgebra.equivExterior_ι_mul` and `CliffordAlgebra.equivExterior_mul_ι`: that
-  isomorphism on left and right vector factors.
-* `CliffordAlgebra.equivExterior_prod_map_ι_of_pairwise_isOrtho`: that isomorphism sends a product
-  of pairwise orthogonal vectors to their exterior product.
-* `CliffordAlgebra.equivExterior_map`: that isomorphism is natural under quadratic isometries.
+* {forward}`CliffordAlgebra.contractLeft_mem_evenOdd`: *contraction shifts the parity*.
+* {forward}`CliffordAlgebra.involute_contractLeft`:
+  $`\operatorname{involute}(d \rfloor x) = -(d \rfloor \operatorname{involute}(x))`.
+* {forward}`CliffordAlgebra.contractLeft_mul`: the graded Leibniz rule
+  $`d \rfloor (x y) = (d \rfloor x) y + \operatorname{involute}(x) (d \rfloor y)`.
+* {forward}`CliffordAlgebra.contractLeft_mul_ι` and {forward}`CliffordAlgebra.contractRight_ι_mul`:
+  the graded Leibniz rules for a vector factor on the far side.
+* {forward}`CliffordAlgebra.contractRight_contractLeft`:
+  $`(d \rfloor x) \lfloor d' = d \rfloor (x \lfloor d')`.
+* {forward}`CliffordAlgebra.contractLeft_prod_map_ι_eq_zero`: a contraction kills a product of
+  vectors in its kernel.
+* {forward}`CliffordAlgebra.changeForm_mul_ι`: {name}`CliffordAlgebra.changeForm` on a right vector
+  factor.
+* {forward}`CliffordAlgebra.changeForm_involute` and {forward}`CliffordAlgebra.changeForm_reverse`:
+  {name}`CliffordAlgebra.changeForm` commutes with the grade involution, and with reversion for a
+  symmetric form.
+* {forward}`CliffordAlgebra.equivExterior_involute` and
+  {forward}`CliffordAlgebra.equivExterior_reverse`: the same for the isomorphism with the exterior
+  algebra.
+* {forward}`CliffordAlgebra.equivExterior_mem_evenOdd_iff`: that isomorphism preserves the
+  $`\mathbb{Z}/2`-grading.
+* {forward}`CliffordAlgebra.equivExterior_ι_mul` and {forward}`CliffordAlgebra.equivExterior_mul_ι`:
+  that isomorphism on left and right vector factors.
+* {forward}`CliffordAlgebra.equivExterior_prod_map_ι_of_pairwise_isOrtho`: that isomorphism sends a
+  product of pairwise orthogonal vectors to their exterior product.
+* {forward}`CliffordAlgebra.equivExterior_map`: that isomorphism is natural under quadratic
+  isometries.
 
 ## References
 
-* [D. Grinberg, *The Clifford algebra and the Chevalley map*][grinberg_clifford_2016], for the
-  contraction operators themselves.
+* {cite "grinberg_clifford_2016"}[D. Grinberg, _The Clifford algebra and the Chevalley map_], for
+  the contraction operators themselves.
 -/
 
 public section
@@ -107,9 +121,9 @@ theorem contractLeft_map (f : Q₁ →qᵢ Q₂) (d : Module.Dual R M₂)
 
 end Naturality
 
-/-- **The grade involution anticommutes with contraction.** Contracting against a linear
+/-- *The grade involution anticommutes with contraction.* Contracting against a linear
 functional lowers the degree by one, hence swaps the even and odd parts of the Clifford algebra,
-so it anticommutes with the operator that is `+1` on the even part and `-1` on the odd part. -/
+so it anticommutes with the operator that is $`+1` on the even part and $`-1` on the odd part. -/
 @[simp, grind =]
 theorem involute_contractLeft (d : Module.Dual R M) (x : CliffordAlgebra Q) :
     involute (contractLeft d x) = -contractLeft d (involute x) := by
@@ -124,8 +138,9 @@ theorem involute_contractLeft (d : Module.Dual R M) (x : CliffordAlgebra Q) :
       rw [map_mul, involute_ι, neg_mul]
     rw [hlhs, hrhs, map_neg, neg_neg, contractLeft_ι_mul]
 
-/-- **Contraction shifts the parity.** Contracting against a linear functional lowers the degree
-of a multivector by one, so it carries the `i`-th half of the `ℤ/2`-grading into the other one. -/
+/-- *Contraction shifts the parity.* Contracting against a linear functional lowers the degree of a
+multivector by one, so it carries the {lean}`i`-th half of the $`\mathbb{Z}/2`-grading into the
+other one. -/
 theorem contractLeft_mem_evenOdd (d : Module.Dual R M) {i : ZMod 2} {x : CliffordAlgebra Q}
     (hx : x ∈ evenOdd Q i) : contractLeft d x ∈ evenOdd Q (i + 1) := by
   -- Two parity facts, used to keep the indices in `ZMod 2` honest.
@@ -154,9 +169,10 @@ theorem contractLeft_mem_evenOdd (d : Module.Dual R M) {i : ZMod 2} {x : Cliffor
     rw [add_comm]
     exact SetLike.mul_mem_graded (ι_mem_evenOdd_one Q m₁) h₁
 
-/-- **The graded Leibniz rule for contraction.** Contraction against `d` is a derivation twisted
-by the grade involution: `d ⌋ (x * y) = (d ⌋ x) * y + involute x * (d ⌋ y)`.  On a homogeneous
-multivector `x` of degree `n` the involution is the sign `(-1) ^ n`, which gives the familiar
+/-- *The graded Leibniz rule for contraction.* Contraction against {lean}`d` is a derivation twisted
+by the grade involution:
+$`d \rfloor (x y) = (d \rfloor x) y + \operatorname{involute}(x) (d \rfloor y)`. On a homogeneous
+multivector {lean}`x` of degree $`n` the involution is the sign $`(-1)^n`, which gives the familiar
 odd-derivation rule. -/
 theorem contractLeft_mul (d : Module.Dual R M) (x y : CliffordAlgebra Q) :
     contractLeft d (x * y) = contractLeft d x * y + involute x * contractLeft d y := by
@@ -170,22 +186,23 @@ theorem contractLeft_mul (d : Module.Dual R M) (x y : CliffordAlgebra Q) :
     simp only [mul_add, sub_mul, smul_mul_assoc, neg_mul, mul_assoc]
     abel
 
-/-- **The graded Leibniz rule for a right vector factor.** Contraction against `d` passes through
-a right factor `ι Q m`, at the cost of the term `d m • involute x` produced by contracting that
-factor itself after it has moved past `x`. -/
+/-- *The graded Leibniz rule for a right vector factor.* Contraction against {lean}`d` passes
+through a right factor {lean}`ι Q m`, at the cost of the term {lean}`d m • involute x` produced by
+contracting that factor itself after it has moved past {lean}`x`. -/
 theorem contractLeft_mul_ι (d : Module.Dual R M) (x : CliffordAlgebra Q) (m : M) :
     contractLeft d (x * ι Q m) = contractLeft d x * ι Q m + d m • involute x := by
   rw [contractLeft_mul, contractLeft_ι, ← Algebra.commutes, ← Algebra.smul_def]
 
-/-- **The graded Leibniz rule for right contraction and a left vector factor**, the mirror image of
-`CliffordAlgebra.contractLeft_mul_ι` under reversion: `(ι Q a * x) ⌊ d` is
-`ι Q a * (x ⌊ d) + d a • involute x`. -/
+/-- *The graded Leibniz rule for right contraction and a left vector factor*, the mirror image of
+{name}`CliffordAlgebra.contractLeft_mul_ι` under reversion: {lean}`contractRight (ι Q a * x) d` is
+{lean}`ι Q a * contractRight x d + d a • involute x`. -/
 theorem contractRight_ι_mul (d : Module.Dual R M) (a : M) (x : CliffordAlgebra Q) :
     contractRight (ι Q a * x) d = ι Q a * contractRight x d + d a • involute x := by
   simp [contractRight_eq, contractLeft_mul_ι, reverse_involute_commute.eq]
 
-/-- **Left and right contraction commute**: `(d ⌋ x) ⌊ d' = d ⌋ (x ⌊ d')`. This is the statement
-left as a `TODO` after `CliffordAlgebra.contractRight_comm` in Mathlib. -/
+/-- *Left and right contraction commute*: $`(d \rfloor x) \lfloor d' = d \rfloor (x \lfloor d')`.
+This is the statement left as a TODO after {name}`CliffordAlgebra.contractRight_comm` in Mathlib.
+-/
 theorem contractRight_contractLeft (d d' : Module.Dual R M) (x : CliffordAlgebra Q) :
     contractRight (contractLeft d x) d' = contractLeft d (contractRight x d') := by
   induction x using CliffordAlgebra.left_induction with
@@ -195,7 +212,8 @@ theorem contractRight_contractLeft (d d' : Module.Dual R M) (x : CliffordAlgebra
     simp [contractLeft_ι_mul, contractRight_ι_mul, hx, involute_contractLeft]
     abel
 
-/-- Contraction against a functional `d` kills a product of vectors that `d` annihilates. -/
+/-- Contraction against a functional {lean}`d` kills a product of vectors that {lean}`d`
+annihilates. -/
 theorem contractLeft_prod_map_ι_eq_zero (d : Module.Dual R M) {l : List M}
     (h : ∀ m ∈ l, d m = 0) : contractLeft d (l.map (ι Q)).prod = 0 := by
   induction l with
@@ -209,9 +227,10 @@ section changeForm
 variable {Q' : QuadraticForm R M} {B : LinearMap.BilinForm R M}
   (h : B.toQuadraticMap = Q' - Q)
 
-/-- **`changeForm` and a right vector factor**: the right-handed counterpart of Mathlib's
-`CliffordAlgebra.changeForm_ι_mul`, in which the correction term contracts from the right against
-the functional `B.flip m = B · m`. No symmetry of `B` is needed. -/
+/-- *{name}`changeForm` and a right vector factor*: the right-handed counterpart of Mathlib's
+{name}`CliffordAlgebra.changeForm_ι_mul`, in which the correction term contracts from the right
+against the functional {lean}`B.flip m`, that is $`B(\cdot, m)`. No symmetry of {lean}`B` is needed.
+-/
 theorem changeForm_mul_ι (x : CliffordAlgebra Q) (m : M) :
     changeForm h (x * ι Q m) =
       changeForm h x * ι Q' m - contractRight (changeForm h x) (B.flip m) := by
@@ -227,7 +246,7 @@ theorem changeForm_mul_ι (x : CliffordAlgebra Q) (m : M) :
       contractRight_ι_mul, mul_sub, sub_mul]
     abel
 
-/-- **`changeForm` commutes with the grade involution**, for every bilinear form `B`. -/
+/-- *{name}`changeForm` commutes with the grade involution*, for every bilinear form {lean}`B`. -/
 @[simp]
 theorem changeForm_involute (x : CliffordAlgebra Q) :
     changeForm h (involute x) = involute (changeForm h x) := by
@@ -238,9 +257,9 @@ theorem changeForm_involute (x : CliffordAlgebra Q) :
     simp [changeForm_ι_mul, hx, involute_contractLeft]
     abel
 
-/-- **`changeForm` commutes with reversion** when the bilinear form `B` is symmetric. This covers
-`CliffordAlgebra.equivExterior`, whose bilinear form is the symmetric
-`QuadraticMap.associated (-Q)`. -/
+/-- *{name}`changeForm` commutes with reversion* when the bilinear form {lean}`B` is symmetric. This
+covers {name}`CliffordAlgebra.equivExterior`, whose bilinear form is the symmetric
+{name}`QuadraticMap.associated` applied to $`-Q`. -/
 theorem changeForm_reverse (hB : B.IsSymm) (x : CliffordAlgebra Q) :
     changeForm h (reverse x) = reverse (changeForm h x) := by
   induction x using CliffordAlgebra.left_induction with
@@ -256,20 +275,23 @@ section equivExterior
 
 variable [Invertible (2 : R)] (Q)
 
-/-- `CliffordAlgebra.equivExterior` on a left vector factor: the specialization of Mathlib's
-`CliffordAlgebra.changeForm_ι_mul` to the bilinear form `QuadraticMap.associated (-Q)`.
+/-- {name}`CliffordAlgebra.equivExterior` on a left vector factor: the specialization of Mathlib's
+{name}`CliffordAlgebra.changeForm_ι_mul` to the bilinear form {lean}`QuadraticMap.associated (-Q)`.
 
-Not a `simp` lemma, for the same reason as `CliffordAlgebra.equivExterior_involute`. -/
+Not a {tactic}`simp` lemma, for the same reason as
+{forward}`CliffordAlgebra.equivExterior_involute`. -/
 theorem equivExterior_ι_mul (m : M) (x : CliffordAlgebra Q) :
     equivExterior Q (ι Q m * x) =
       ExteriorAlgebra.ι R m * equivExterior Q x -
         contractLeft (QuadraticMap.associated (-Q) m) (equivExterior Q x) :=
   changeForm_ι_mul changeForm.associated_neg_proof m x
 
-/-- `CliffordAlgebra.equivExterior` on a right vector factor: the specialization of
-`CliffordAlgebra.changeForm_mul_ι` to the symmetric bilinear form `QuadraticMap.associated (-Q)`.
+/-- {name}`CliffordAlgebra.equivExterior` on a right vector factor: the specialization of
+{name}`CliffordAlgebra.changeForm_mul_ι` to the symmetric bilinear form
+{lean}`QuadraticMap.associated (-Q)`.
 
-Not a `simp` lemma, for the same reason as `CliffordAlgebra.equivExterior_involute`. -/
+Not a {tactic}`simp` lemma, for the same reason as
+{forward}`CliffordAlgebra.equivExterior_involute`. -/
 theorem equivExterior_mul_ι (x : CliffordAlgebra Q) (m : M) :
     equivExterior Q (x * ι Q m) =
       equivExterior Q x * ExteriorAlgebra.ι R m -
@@ -277,16 +299,17 @@ theorem equivExterior_mul_ι (x : CliffordAlgebra Q) (m : M) :
   rw [← QuadraticMap.associated_flip]
   exact changeForm_mul_ι changeForm.associated_neg_proof x m
 
-/-- `CliffordAlgebra.equivExterior` intertwines the grade involutions.
+/-- {name}`CliffordAlgebra.equivExterior` intertwines the grade involutions.
 
-Not a `simp` lemma: `simp` unfolds `CliffordAlgebra.equivExterior` to the underlying
-`CliffordAlgebra.changeForm`, where `CliffordAlgebra.changeForm_involute` applies. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` unfolds {name}`CliffordAlgebra.equivExterior` to the
+underlying {name}`CliffordAlgebra.changeForm`, where {name}`CliffordAlgebra.changeForm_involute`
+applies. -/
 theorem equivExterior_involute (x : CliffordAlgebra Q) :
     equivExterior Q (involute x) = involute (equivExterior Q x) :=
   changeForm_involute changeForm.associated_neg_proof x
 
-/-- **`CliffordAlgebra.equivExterior` preserves the `ℤ/2`-grading**: a Clifford element has
-parity `i` exactly when its image in the exterior algebra has parity `i`. -/
+/-- *{name}`CliffordAlgebra.equivExterior` preserves the $`\mathbb{Z}/2`-grading*: a Clifford
+element has parity {lean}`i` exactly when its image in the exterior algebra has parity {lean}`i`. -/
 theorem equivExterior_mem_evenOdd_iff {i : ZMod 2} {x : CliffordAlgebra Q} :
     equivExterior Q x ∈ evenOdd (0 : QuadraticForm R M) i ↔ x ∈ evenOdd Q i := by
   obtain rfl | rfl : i = 0 ∨ i = 1 := by revert i; decide
@@ -295,18 +318,19 @@ theorem equivExterior_mem_evenOdd_iff {i : ZMod 2} {x : CliffordAlgebra Q} :
   · rw [← involute_eq_neg_iff, ← involute_eq_neg_iff, ← equivExterior_involute, ← map_neg,
       (equivExterior Q).injective.eq_iff]
 
-/-- `CliffordAlgebra.equivExterior` intertwines reversion, because the bilinear form
-`QuadraticMap.associated (-Q)` it changes the form by is symmetric.
+/-- {name}`CliffordAlgebra.equivExterior` intertwines reversion, because the bilinear form
+{lean}`QuadraticMap.associated (-Q)` it changes the form by is symmetric.
 
-Not a `simp` lemma, for the same reason as `CliffordAlgebra.equivExterior_involute`. -/
+Not a {tactic}`simp` lemma, for the same reason as {name}`CliffordAlgebra.equivExterior_involute`.
+-/
 theorem equivExterior_reverse (x : CliffordAlgebra Q) :
     equivExterior Q (reverse x) = reverse (equivExterior Q x) :=
   changeForm_reverse changeForm.associated_neg_proof (QuadraticForm.associated_isSymm R (-Q)) x
 
-/-- **`CliffordAlgebra.equivExterior` sends a product of pairwise orthogonal vectors to their
-exterior product.** Each correction term of `CliffordAlgebra.equivExterior_ι_mul` contracts the
-later factors against the first, and vanishes by orthogonality. No hypothesis on `Q` is needed;
-in particular `Q` may be degenerate. -/
+/-- *{name}`CliffordAlgebra.equivExterior` sends a product of pairwise orthogonal vectors to their
+exterior product.* Each correction term of {name}`CliffordAlgebra.equivExterior_ι_mul` contracts the
+later factors against the first, and vanishes by orthogonality. No hypothesis on {lean}`Q` is
+needed; in particular {lean}`Q` may be degenerate. -/
 theorem equivExterior_prod_map_ι_of_pairwise_isOrtho {l : List M} (hl : l.Pairwise Q.IsOrtho) :
     equivExterior Q (l.map (ι Q)).prod = (l.map (ExteriorAlgebra.ι R)).prod := by
   induction l with
@@ -320,12 +344,14 @@ theorem equivExterior_prod_map_ι_of_pairwise_isOrtho {l : List M} (hl : l.Pairw
 
 variable {Q}
 
-/-- **`CliffordAlgebra.equivExterior` is natural under quadratic isometries**: it intertwines the
-algebra map `CliffordAlgebra.map f` with the exterior-algebra map `ExteriorAlgebra.map f`. The
-correction terms of `CliffordAlgebra.equivExterior_ι_mul` are contractions against
-`QuadraticMap.associated (-Q)`, which an isometry preserves.
+/-- *{name}`CliffordAlgebra.equivExterior` is natural under quadratic isometries*: it intertwines
+the algebra map {lean}`CliffordAlgebra.map f` with the exterior-algebra map
+{lean}`ExteriorAlgebra.map f.toLinearMap`. The correction terms of
+{name}`CliffordAlgebra.equivExterior_ι_mul` are contractions against
+{lean}`QuadraticMap.associated (-Q)`, which an isometry preserves.
 
-Not a `simp` lemma, for the same reason as `CliffordAlgebra.equivExterior_involute`. -/
+Not a {tactic}`simp` lemma, for the same reason as {name}`CliffordAlgebra.equivExterior_involute`.
+-/
 theorem equivExterior_map {M' : Type w} [AddCommGroup M'] [Module R M']
     {Q' : QuadraticForm R M'} (f : Q →qᵢ Q') (x : CliffordAlgebra Q) :
     equivExterior Q' (map f x) = ExteriorAlgebra.map f.toLinearMap (equivExterior Q x) := by

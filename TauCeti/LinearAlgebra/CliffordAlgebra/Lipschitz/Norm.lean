@@ -7,30 +7,33 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Generators
 import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm of the Lipschitz group
 
-The Clifford norm `star x * x` of a Lipschitz element is a unit scalar. This defines a
-homomorphism from the Lipschitz group to the units of the base ring. Generating vectors have norm
-the negative of their quadratic norm.
+The Clifford norm $`\operatorname{star}(x) \cdot x` of a Lipschitz element is a unit scalar. This
+defines a homomorphism from the Lipschitz group to the units of the base ring. Generating vectors
+have norm the negative of their quadratic norm.
 
 Together with the orthogonal action, this homomorphism is the input for the general-field spinor
 norm: the Clifford norm descends modulo squares through the kernel of that action.
 
 ## Main results
 
-* `CliffordAlgebra.lipschitzNorm`: the unit-valued Clifford norm.
-* `CliffordAlgebra.self_mul_star_eq_algebraMap_lipschitzNorm`: its second
+* {forward}`CliffordAlgebra.lipschitzNorm`: the unit-valued Clifford norm.
+* {forward}`CliffordAlgebra.self_mul_star_eq_algebraMap_lipschitzNorm`: its second
   characteristic Clifford-product equation.
-* `CliffordAlgebra.lipschitzNorm_unitι`: its value on a generating vector.
-* `CliffordAlgebra.mem_pinGroup_iff_lipschitzNorm_eq_one`: the Pin group is cut out of the
+* {forward}`CliffordAlgebra.lipschitzNorm_unitι`: its value on a generating vector.
+* {forward}`CliffordAlgebra.mem_pinGroup_iff_lipschitzNorm_eq_one`: the Pin group is cut out of the
   Lipschitz group by this norm.
-* `CliffordAlgebra.lipschitzNorm_scalarUnits`: the norm of a scalar unit is its square.
+* {forward}`CliffordAlgebra.lipschitzNorm_scalarUnits`: the norm of a scalar unit is its square.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -45,9 +48,9 @@ variable {R : Type u} {V : Type v} [CommRing R] [AddCommGroup V] [Module R V]
   [Invertible (2 : R)]
 
 omit [Invertible (2 : R)] in
-/-- **The Clifford norm is multiplicative.** If both Clifford products of `x` with its star are
-the scalar `r`, and both products of `y` with its star are the scalar `s`, then both products of
-`x * y` with its star are the scalar `r * s`.
+/-- *The Clifford norm is multiplicative.* If both Clifford products of {lean}`x` with its star are
+the scalar {lean}`r`, and both products of {lean}`y` with its star are the scalar {lean}`s`, then
+both products of $`x \cdot y` with its star are the scalar $`r \cdot s`.
 
 Stated for arbitrary algebra elements: no membership in the Lipschitz group is used, only that
 each element's two star-products are central scalars. -/
@@ -70,8 +73,9 @@ private theorem star_mul_self_and_self_mul_star_mul {Q : QuadraticForm R V}
     rw [← mul_assoc, hr', ← map_mul]
 
 omit [Invertible (2 : R)] in
-/-- **The Clifford norm of an inverse is the inverse norm.** If both Clifford products of a unit
-`x` with its star are the scalar unit `r`, then both products of `x⁻¹` with its star are `r⁻¹`. -/
+/-- *The Clifford norm of an inverse is the inverse norm.* If both Clifford products of a unit
+{lean}`x` with its star are the scalar unit {lean}`r`, then both products of $`x^{-1}` with its star
+are $`r^{-1}`. -/
 private theorem star_mul_self_and_self_mul_star_inv {Q : QuadraticForm R V}
     {x : (CliffordAlgebra Q)ˣ} {r : Rˣ}
     (hr : star (x : CliffordAlgebra Q) * (x : CliffordAlgebra Q) =
@@ -206,7 +210,7 @@ theorem lipschitzNorm_unitι (Q : QuadraticForm R V) (v : V) [Invertible (Q v)] 
     algebraMap R (CliffordAlgebra Q) (-Q v)
   exact h.symm.trans (map_neg _ _).symm
 
-/-- A Lipschitz element lies in the Pin group exactly when its `lipschitzNorm` is one. -/
+/-- A Lipschitz element lies in the Pin group exactly when its {name}`lipschitzNorm` is one. -/
 @[simp]
 theorem mem_pinGroup_iff_lipschitzNorm_eq_one (Q : QuadraticForm R V) (x : lipschitzGroup Q) :
     ((x : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q) ∈ pinGroup Q ↔ lipschitzNorm Q x = 1 := by

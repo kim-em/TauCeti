@@ -7,51 +7,59 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthonormal bases as isometries with the compact coordinate form
 
-Let `V` be a real inner product space and `Q` a quadratic form on `V` with `Q v = -‖v‖²`, the sign
-convention of geometric Clifford multiplication. The coordinates `x ↦ ∑ i, x i • b i` of an
-orthonormal basis `b` of `V` are an isometry from the negated positive-definite coordinate form
-`-realCliffordForm n 0` to `Q`. Composed with the comparisons of a form with its negative, it
-compares the even Clifford algebra and the Spin group of the compact coordinate form with those of
-`Q`, along the frame `b` (`OrthonormalBasis.realEvenCliffordEquiv` and
-`OrthonormalBasis.realSpinGroupEquiv`).
+Let $`V` be a real inner product space and $`Q` a quadratic form on $`V` with $`Q(v) = -\|v\|^2`,
+the sign convention of geometric Clifford multiplication. The coordinates
+$`x \mapsto \sum_i x_i \cdot b_i` of an orthonormal basis $`b` of $`V` are an isometry from the
+negated positive-definite coordinate form $`-\operatorname{realCliffordForm}(n, 0)` to $`Q`.
+Composed with the comparisons of a form with its negative, it compares the even Clifford algebra and
+the Spin group of the compact coordinate form with those of $`Q`, along the frame $`b`
+({forward}`OrthonormalBasis.realEvenCliffordEquiv` and
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Neg")}`OrthonormalBasis.realSpinGroupEquiv`).
 
-For a form with `Q v = ‖v‖²` instead, the coordinates `v ↦ (b.repr v i)ᵢ` are an isometry from `Q`
-to the positive-definite coordinate form `realCliffordForm n 0` itself, the form defining the
-compact Spin group `Spin(n)`. This is the frame identification of the Spin group of `Q` with
-`Spin(n)`.
+For a form with $`Q(v) = \|v\|^2` instead, the coordinates
+$`v \mapsto (\operatorname{repr}_b(v)_i)_i` are an isometry from $`Q` to the positive-definite
+coordinate form $`\operatorname{realCliffordForm}(n, 0)` itself, the form defining the compact Spin
+group $`\operatorname{Spin}(n)`. This is the frame identification of the Spin group of $`Q` with
+$`\operatorname{Spin}(n)`.
 
 ## Main definitions
 
-* `OrthonormalBasis.negRealCliffordFormIsometryEquiv b hQ`: the coordinates of an orthonormal
-  basis `b`, as an isometry from `-realCliffordForm n 0` to a form `Q v = -‖v‖²`.
-* `OrthonormalBasis.realEvenCliffordEquiv b hQ`: the comparison of the even Clifford algebras of
-  the positive-definite coordinate form and of `Q` along `b`.
-* `OrthonormalBasis.isometryEquivRealCliffordFormZero b hQ`: for `Q v = ‖v‖²`, the coordinates
-  of `b`, as an isometry from `Q` to `realCliffordForm n 0`.
+* {forward}`OrthonormalBasis.negRealCliffordFormIsometryEquiv` applied to $`b` and $`hQ`: the
+  coordinates of an orthonormal basis $`b`, as an isometry from
+  $`-\operatorname{realCliffordForm}(n, 0)` to a form $`Q(v) = -\|v\|^2`.
+* {forward}`OrthonormalBasis.realEvenCliffordEquiv` applied to $`b` and $`hQ`: the comparison of the
+  even Clifford algebras of the positive-definite coordinate form and of $`Q` along $`b`.
+* {forward}`OrthonormalBasis.isometryEquivRealCliffordFormZero` applied to $`b` and $`hQ`: for
+  $`Q(v) = \|v\|^2`, the coordinates of $`b`, as an isometry from $`Q` to
+  $`\operatorname{realCliffordForm}(n, 0)`.
 
 ## Main results
 
-* `OrthonormalBasis.negRealCliffordFormIsometryEquiv_apply`: the isometry sends `x` to
-  `∑ i, x i • b i`, that is, to `b.repr.symm x`
-  (`OrthonormalBasis.negRealCliffordFormIsometryEquiv_apply_eq_repr_symm`).
-* `OrthonormalBasis.negRealCliffordFormIsometryEquiv_single`: it sends the `i`-th coordinate vector
-  to `b i`.
-* `OrthonormalBasis.negRealCliffordFormIsometryEquiv_symm_apply`: its inverse takes coordinates in
-  `b`.
-* `OrthonormalBasis.coe_realEvenCliffordEquiv_apply`: the even frame comparison is
-  `evenEquivEvenNeg` followed by the map induced by the coordinates of `b`.
-* `OrthonormalBasis.realEvenCliffordEquiv_ι`: the even frame comparison sends a bivector `eᵢ eⱼ` to
-  `-c(bᵢ) c(bⱼ)`.
-* `OrthonormalBasis.isometryEquivRealCliffordFormZero_apply_self`: the positive coordinate isometry
-  sends `b i` to the `i`-th coordinate vector.
+* {forward}`OrthonormalBasis.negRealCliffordFormIsometryEquiv_apply`: the isometry sends $`x` to
+  $`\sum_i x_i \cdot b_i`, that is, to the image of $`x` under the inverse of
+  {name}`OrthonormalBasis.repr` for $`b`
+  ({forward}`OrthonormalBasis.negRealCliffordFormIsometryEquiv_apply_eq_repr_symm`).
+* {forward}`OrthonormalBasis.negRealCliffordFormIsometryEquiv_single`: it sends the $`i`-th
+  coordinate vector to $`b_i`.
+* {forward}`OrthonormalBasis.negRealCliffordFormIsometryEquiv_symm_apply`: its inverse takes
+  coordinates in $`b`.
+* {forward}`OrthonormalBasis.coe_realEvenCliffordEquiv_apply`: the even frame comparison is
+  {name}`CliffordAlgebra.evenEquivEvenNeg` followed by the map induced by the coordinates of $`b`.
+* {forward}`OrthonormalBasis.realEvenCliffordEquiv_ι`: the even frame comparison sends a bivector
+  $`e_i e_j` to $`-c(b_i) c(b_j)`.
+* {forward}`OrthonormalBasis.isometryEquivRealCliffordFormZero_apply_self`: the positive coordinate
+  isometry sends $`b_i` to the $`i`-th coordinate vector.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §1.
 -/
 
 public section
@@ -72,8 +80,9 @@ theorem ne_zero_of_neg_norm_sq [Nonempty (Fin n)] : Q ≠ 0 := by
   have hv := hQ (b (Classical.arbitrary (Fin n)))
   simp [hz] at hv
 
-/-- The coordinates of an orthonormal basis `b`, `x ↦ ∑ i, x i • b i`, as an isometry from the
-negated positive-definite coordinate form `-realCliffordForm n 0` to a form `Q v = -‖v‖²`. -/
+/-- The coordinates of an orthonormal basis {lean}`b`, $`x \mapsto \sum_i x_i \cdot b_i`, as an
+isometry from the negated positive-definite coordinate form {lean}`-realCliffordForm n 0` to a form
+$`Q(v) = -\|v\|^2`. -/
 def negRealCliffordFormIsometryEquiv : (-realCliffordForm n 0).IsometryEquiv Q where
   toLinearEquiv := b.toBasis.equivFun.symm
   map_app' x := by
@@ -81,28 +90,29 @@ def negRealCliffordFormIsometryEquiv : (-realCliffordForm n 0).IsometryEquiv Q w
       realCliffordForm_zero_eq_weightedSumSquares_one]
     simp [QuadraticMap.weightedSumSquares_apply, sq]
 
-/-- `OrthonormalBasis.negRealCliffordFormIsometryEquiv` sends `x` to `∑ i, x i • b i`. -/
+/-- {name}`OrthonormalBasis.negRealCliffordFormIsometryEquiv` sends {lean}`x` to
+{lean}`∑ i, x i • b i`. -/
 theorem negRealCliffordFormIsometryEquiv_apply (x : Fin (n + 0) → ℝ) :
     b.negRealCliffordFormIsometryEquiv hQ x = ∑ i, x i • b i :=
   (b.toBasis.equivFun_symm_apply x).trans (by simp)
 
-/-- `OrthonormalBasis.negRealCliffordFormIsometryEquiv` is the inverse `b.repr.symm` of the
-coordinates in `b`, read on `ℝⁿ`. -/
+/-- {name}`OrthonormalBasis.negRealCliffordFormIsometryEquiv` is the inverse {lean}`b.repr.symm` of
+the coordinates in {lean}`b`, read on $`\mathbb{R}^n`. -/
 theorem negRealCliffordFormIsometryEquiv_apply_eq_repr_symm (x : Fin (n + 0) → ℝ) :
     b.negRealCliffordFormIsometryEquiv hQ x = b.repr.symm (WithLp.toLp 2 x) := by
   rw [negRealCliffordFormIsometryEquiv_apply, ← b.sum_repr_symm]
   -- The two sums differ only in their index types `Fin (n + 0)` and `Fin n`.
   rfl
 
-/-- `OrthonormalBasis.negRealCliffordFormIsometryEquiv` sends the `i`-th coordinate vector to
-`b i`. -/
+/-- {name}`OrthonormalBasis.negRealCliffordFormIsometryEquiv` sends the {lean}`i`-th coordinate
+vector to {lean}`b i`. -/
 @[simp]
 theorem negRealCliffordFormIsometryEquiv_single (i : Fin n) :
     b.negRealCliffordFormIsometryEquiv hQ (Pi.single i 1) = b i := by
   simp [negRealCliffordFormIsometryEquiv_apply, Pi.single_apply]
 
-/-- The inverse of `OrthonormalBasis.negRealCliffordFormIsometryEquiv` takes the coordinates
-`b.repr v` of a vector `v`. -/
+/-- The inverse of {name}`OrthonormalBasis.negRealCliffordFormIsometryEquiv` takes the coordinates
+{lean}`b.repr v` of a vector {lean}`v`. -/
 @[simp]
 theorem negRealCliffordFormIsometryEquiv_symm_apply (v : V) (i : Fin n) :
     (b.negRealCliffordFormIsometryEquiv hQ).symm v i = b.repr v i :=
@@ -111,14 +121,14 @@ theorem negRealCliffordFormIsometryEquiv_symm_apply (v : V) (i : Fin n) :
 open CliffordAlgebra
 
 /-- The comparison of the even Clifford algebras of the positive-definite coordinate form and of
-a form `Q v = -‖v‖²`, along the orthonormal basis `b`. It sends a bivector `eᵢ eⱼ` to
-`-c(bᵢ) c(bⱼ)` (`OrthonormalBasis.realEvenCliffordEquiv_ι`). -/
+a form $`Q(v) = -\|v\|^2`, along the orthonormal basis {lean}`b`. It sends a bivector $`e_i e_j` to
+$`-c(b_i) c(b_j)` ({forward}`OrthonormalBasis.realEvenCliffordEquiv_ι`). -/
 def realEvenCliffordEquiv : even (realCliffordForm n 0) ≃ₐ[ℝ] even Q :=
   (evenEquivEvenNeg (realCliffordForm n 0)).trans
     (evenEquivOfIsometry (b.negRealCliffordFormIsometryEquiv hQ))
 
-/-- The Clifford value of `OrthonormalBasis.realEvenCliffordEquiv b hQ x` is obtained by applying
-`evenEquivEvenNeg` and then the map induced by the coordinates of `b`. -/
+/-- The Clifford value of {lean}`OrthonormalBasis.realEvenCliffordEquiv b hQ x` is obtained by
+applying {name}`evenEquivEvenNeg` and then the map induced by the coordinates of {lean}`b`. -/
 theorem coe_realEvenCliffordEquiv_apply (x : even (realCliffordForm n 0)) :
     (b.realEvenCliffordEquiv hQ x : CliffordAlgebra Q) =
       map (b.negRealCliffordFormIsometryEquiv hQ).toIsometry
@@ -126,8 +136,8 @@ theorem coe_realEvenCliffordEquiv_apply (x : even (realCliffordForm n 0)) :
   rw [realEvenCliffordEquiv, AlgEquiv.trans_apply, coe_evenEquivOfIsometry_apply,
     equivOfIsometry_apply]
 
-/-- `OrthonormalBasis.realEvenCliffordEquiv` sends a bivector `m n` to `-c(m') c(n')`, where `m'`
-and `n'` are the vectors with coordinates `m` and `n` in the basis `b`. -/
+/-- {name}`OrthonormalBasis.realEvenCliffordEquiv` sends a bivector $`m n` to $`-c(m') c(n')`, where
+$`m'` and $`n'` are the vectors with coordinates $`m` and {lean}`n` in the basis {lean}`b`. -/
 @[simp]
 theorem realEvenCliffordEquiv_ι (x y : Fin (n + 0) → ℝ) :
     b.realEvenCliffordEquiv hQ ((even.ι (realCliffordForm n 0)).bilin x y) =
@@ -140,8 +150,9 @@ section Positive
 
 variable (hQ : ∀ v, Q v = ‖v‖ ^ 2)
 
-/-- The coordinates `v ↦ (b.repr v i)ᵢ` of an orthonormal basis `b`, as an isometry from a form
-`Q v = ‖v‖²` to the positive-definite coordinate form `realCliffordForm n 0`. -/
+/-- The coordinates $`v \mapsto (\operatorname{repr}_b(v)_i)_i` of an orthonormal basis {lean}`b`,
+as an isometry from a form $`Q(v) = \|v\|^2` to the positive-definite coordinate form
+{lean}`realCliffordForm n 0`. -/
 def isometryEquivRealCliffordFormZero : Q.IsometryEquiv (realCliffordForm n 0) where
   -- `realCliffordForm n 0` lives on `Fin (n + 0) → ℝ`, which is `Fin n → ℝ` by definition, so the
   -- coordinate equivalence `V ≃ₗ[ℝ] (Fin n → ℝ)` of `b` serves as the underlying linear map.
@@ -151,15 +162,15 @@ def isometryEquivRealCliffordFormZero : Q.IsometryEquiv (realCliffordForm n 0) w
       realCliffordForm_zero_eq_weightedSumSquares_one]
     simp [QuadraticMap.weightedSumSquares_apply, sq]
 
-/-- The linear equivalence underlying `OrthonormalBasis.isometryEquivRealCliffordFormZero` is the
-coordinate equivalence of `b`. -/
+/-- The linear equivalence underlying {name}`OrthonormalBasis.isometryEquivRealCliffordFormZero` is
+the coordinate equivalence of {lean}`b`. -/
 @[simp]
 theorem isometryEquivRealCliffordFormZero_toLinearEquiv :
     (b.isometryEquivRealCliffordFormZero hQ).toLinearEquiv = b.toBasis.equivFun := by
   rw [isometryEquivRealCliffordFormZero]
 
-/-- `OrthonormalBasis.isometryEquivRealCliffordFormZero` takes the coordinates of a vector in the
-basis `b`. -/
+/-- {name}`OrthonormalBasis.isometryEquivRealCliffordFormZero` takes the coordinates of a vector in
+the basis {lean}`b`. -/
 @[simp]
 theorem isometryEquivRealCliffordFormZero_apply (v : V) (i : Fin (n + 0)) :
     b.isometryEquivRealCliffordFormZero hQ v i = b.repr v i := by
@@ -167,24 +178,24 @@ theorem isometryEquivRealCliffordFormZero_apply (v : V) (i : Fin (n + 0)) :
     isometryEquivRealCliffordFormZero_toLinearEquiv]
   simp
 
-/-- The inverse of `OrthonormalBasis.isometryEquivRealCliffordFormZero` sends `x` to
-`∑ i, x i • b i`. -/
+/-- The inverse of {name}`OrthonormalBasis.isometryEquivRealCliffordFormZero` sends {lean}`x` to
+{lean}`∑ i, x i • b i`. -/
 theorem isometryEquivRealCliffordFormZero_symm_apply (x : Fin (n + 0) → ℝ) :
     (b.isometryEquivRealCliffordFormZero hQ).symm x = ∑ i, x i • b i := by
   rw [QuadraticMap.IsometryEquiv.symm_apply_eq]
   ext i
   simp [Pi.single_apply]
 
-/-- `OrthonormalBasis.isometryEquivRealCliffordFormZero` sends `b i` to the `i`-th coordinate
-vector. -/
+/-- {name}`OrthonormalBasis.isometryEquivRealCliffordFormZero` sends {lean}`b i` to the {lean}`i`-th
+coordinate vector. -/
 @[simp]
 theorem isometryEquivRealCliffordFormZero_apply_self (i : Fin n) :
     b.isometryEquivRealCliffordFormZero hQ (b i) = Pi.single i 1 := by
   ext j
   simp [Pi.single_apply, eq_comm]
 
-/-- The inverse of `OrthonormalBasis.isometryEquivRealCliffordFormZero` sends the `i`-th coordinate
-vector to `b i`. -/
+/-- The inverse of {name}`OrthonormalBasis.isometryEquivRealCliffordFormZero` sends the {lean}`i`-th
+coordinate vector to {lean}`b i`. -/
 @[simp]
 theorem isometryEquivRealCliffordFormZero_symm_single (i : Fin n) :
     (b.isometryEquivRealCliffordFormZero hQ).symm (Pi.single i 1) = b i := by

@@ -7,41 +7,51 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Prod
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinC.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Spinᶜ` groups of an orthogonal sum
+# $`\operatorname{Spin}^c` groups of an orthogonal sum
 
-For nonzero real quadratic forms `Q₁` and `Q₂`, the `Spinᶜ` homomorphisms induced by the two
-orthogonal inclusions `Q₁ → Q₁ ⊕ Q₂ ← Q₂` have commuting images, and combine into
+For nonzero real quadratic forms $`Q_1` and $`Q_2`, the $`\operatorname{Spin}^c` homomorphisms
+induced by the two orthogonal inclusions $`Q_1 \to Q_1 \oplus Q_2 \leftarrow Q_2` have commuting
+images, and combine into
 
-`CliffordAlgebra.spinCGroupProd Q₁ Q₂ hQ₁ hQ₂ : Spinᶜ(Q₁) × Spinᶜ(Q₂) →* Spinᶜ(Q₁ ⊕ Q₂)`,
+$`\operatorname{spinCGroupProd}(Q_1, Q_2, hQ_1, hQ_2)`, a monoid homomorphism from
+$`\operatorname{Spin}^c(Q_1) \times \operatorname{Spin}^c(Q_2)` to
+$`\operatorname{Spin}^c(Q_1 \oplus Q_2)`,
 
-`([s, z], [t, w]) ↦ [spinGroupProd (s, t), z w]`. It is the structure-group form of the sum of two
-`Spinᶜ` structures: its rotation part is the block sum `SO(Q₁) × SO(Q₂) → SO(Q₁ ⊕ Q₂)`, and the
-determinant character is multiplicative, `det [st, zw] = det [s, z] · det [t, w]`, so the
-determinant line of a sum is the tensor product of the determinant lines. For finite-dimensional
-nondegenerate forms its kernel is the antidiagonal circle
-`{([1, z], [1, z⁻¹])}`, unlike the kernel `{(1, 1), (-1, -1)}` of the Spin homomorphism.
+$`([s, z], [t, w]) \mapsto [\operatorname{spinGroupProd}(s, t), z w]`. It is the structure-group
+form of the sum of two $`\operatorname{Spin}^c` structures: its rotation part is the block sum
+$`\operatorname{SO}(Q_1) \times \operatorname{SO}(Q_2) \to \operatorname{SO}(Q_1 \oplus Q_2)`, and
+the determinant character is multiplicative, $`\det [st, zw] = \det [s, z] \cdot \det [t, w]`, so
+the determinant line of a sum is the tensor product of the determinant lines. For finite-dimensional
+nondegenerate forms its kernel is the antidiagonal circle $`\{([1, z], [1, z^{-1}])\}`, unlike the
+kernel $`\{(1, 1), (-1, -1)\}` of the Spin homomorphism.
 
 ## Main definitions
 
-* `CliffordAlgebra.spinCGroupProd`: the homomorphism `Spinᶜ(Q₁) × Spinᶜ(Q₂) →* Spinᶜ(Q₁ ⊕ Q₂)`.
+* {forward}`CliffordAlgebra.spinCGroupProd`: the monoid homomorphism
+  $`\operatorname{Spin}^c(Q_1) \times \operatorname{Spin}^c(Q_2) \to_{*}
+  \operatorname{Spin}^c(Q_1 \oplus Q_2)`.
 
 ## Main results
 
-* `CliffordAlgebra.spinCGroupProd_apply`: it multiplies the images of the two factors.
-* `CliffordAlgebra.spinCGroupProd_mk_mk`: its value on representatives.
-* `CliffordAlgebra.spinCGroupProd_comp_inl`, `CliffordAlgebra.spinCGroupProd_comp_inr`: its
-  restrictions to the two factors are the `Spinᶜ` maps of the orthogonal inclusions.
-* `CliffordAlgebra.det_spinCGroupProd`: the determinant character is multiplicative.
-* `CliffordAlgebra.toSpecialOrthogonal_spinCGroupProd`: its rotation is the block sum of the
-  rotations.
-* `CliffordAlgebra.mem_ker_spinCGroupProd_iff` and `CliffordAlgebra.ker_spinCGroupProd`: its
-  kernel is the antidiagonal circle.
+* {forward}`CliffordAlgebra.spinCGroupProd_apply`: it multiplies the images of the two factors.
+* {forward}`CliffordAlgebra.spinCGroupProd_mk_mk`: its value on representatives.
+* {forward}`CliffordAlgebra.spinCGroupProd_comp_inl`,
+  {forward}`CliffordAlgebra.spinCGroupProd_comp_inr`: its restrictions to the two factors are the
+  $`\operatorname{Spin}^c` maps of the orthogonal inclusions.
+* {forward}`CliffordAlgebra.det_spinCGroupProd`: the determinant character is multiplicative.
+* {forward}`CliffordAlgebra.toSpecialOrthogonal_spinCGroupProd`: its rotation is the block sum of
+  the rotations.
+* {forward}`CliffordAlgebra.mem_ker_spinCGroupProd_iff` and
+  {forward}`CliffordAlgebra.ker_spinCGroupProd`: its kernel is the antidiagonal circle.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2 and Appendix D.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2 and Appendix D.
 -/
 
 public section
@@ -55,7 +65,7 @@ namespace CliffordAlgebra
 variable {M₁ M₂ : Type*} [AddCommGroup M₁] [Module ℝ M₁] [AddCommGroup M₂] [Module ℝ M₂]
   (Q₁ : QuadraticForm ℝ M₁) (Q₂ : QuadraticForm ℝ M₂) (hQ₁ : Q₁ ≠ 0) (hQ₂ : Q₂ ≠ 0)
 
-/-- The `Spinᶜ` images of the two orthogonal summands commute. -/
+/-- The $`\operatorname{Spin}^c` images of the two orthogonal summands commute. -/
 theorem commute_spinCGroupMap_inl_spinCGroupMap_inr (x : spinCGroup Q₁ hQ₁)
     (y : spinCGroup Q₂ hQ₂) :
     Commute ((QuadraticMap.Isometry.inl Q₁ Q₂).spinCGroupMap hQ₁ (prod_ne_zero_left hQ₁) x)
@@ -65,23 +75,24 @@ theorem commute_spinCGroupMap_inl_spinCGroupMap_inr (x : spinCGroup Q₁ hQ₁)
   simp only [Isometry.spinCGroupMap_mk, Commute, SemiconjBy, ← map_mul, Prod.mk_mul_mk,
     (commute_spinGroupMap_inl_spinGroupMap_inr Q₁ Q₂ s t).eq, mul_comm z]
 
-/-- **The `Spinᶜ` group of an orthogonal sum receives the product of the `Spinᶜ` groups of the
-summands**, `([s, z], [t, w]) ↦ [spinGroupProd (s, t), z w]`. -/
+/-- *The $`\operatorname{Spin}^c` group of an orthogonal sum receives the product of the
+$`\operatorname{Spin}^c` groups of the summands*,
+$`([s, z], [t, w]) \mapsto [\operatorname{spinGroupProd}(s, t), z w]`. -/
 def spinCGroupProd :
     spinCGroup Q₁ hQ₁ × spinCGroup Q₂ hQ₂ →* spinCGroup (Q₁.prod Q₂) (prod_ne_zero_left hQ₁) :=
   ((QuadraticMap.Isometry.inl Q₁ Q₂).spinCGroupMap hQ₁ _).noncommCoprod
     ((QuadraticMap.Isometry.inr Q₁ Q₂).spinCGroupMap hQ₂ _)
     (commute_spinCGroupMap_inl_spinCGroupMap_inr Q₁ Q₂ hQ₁ hQ₂)
 
-/-- `spinCGroupProd` multiplies the images of the two factors under the `Spinᶜ` maps of the
-orthogonal inclusions. -/
+/-- {name}`spinCGroupProd` multiplies the images of the two factors under the
+$`\operatorname{Spin}^c` maps of the orthogonal inclusions. -/
 theorem spinCGroupProd_apply (x : spinCGroup Q₁ hQ₁ × spinCGroup Q₂ hQ₂) :
     spinCGroupProd Q₁ Q₂ hQ₁ hQ₂ x =
       (QuadraticMap.Isometry.inl Q₁ Q₂).spinCGroupMap hQ₁ (prod_ne_zero_left hQ₁) x.1 *
         (QuadraticMap.Isometry.inr Q₁ Q₂).spinCGroupMap hQ₂ (prod_ne_zero_left hQ₁) x.2 :=
   MonoidHom.noncommCoprod_apply ..
 
-/-- `spinCGroupProd` on representatives. -/
+/-- {name}`spinCGroupProd` on representatives. -/
 @[simp]
 theorem spinCGroupProd_mk_mk (p : spinGroup Q₁ × Circle) (q : spinGroup Q₂ × Circle) :
     spinCGroupProd Q₁ Q₂ hQ₁ hQ₂ (spinCGroup.mk Q₁ hQ₁ p, spinCGroup.mk Q₂ hQ₂ q) =
@@ -89,37 +100,37 @@ theorem spinCGroupProd_mk_mk (p : spinGroup Q₁ × Circle) (q : spinGroup Q₂ 
   simp only [spinCGroupProd, MonoidHom.noncommCoprod_apply,
     QuadraticMap.Isometry.spinCGroupMap_mk, ← map_mul, Prod.mk_mul_mk, spinGroupProd_apply]
 
-/-- Composing `spinCGroupProd` with `MonoidHom.inl` recovers the `Spinᶜ` map of the left
-orthogonal inclusion. -/
+/-- Composing {name}`spinCGroupProd` with {name}`MonoidHom.inl` recovers the
+$`\operatorname{Spin}^c` map of the left orthogonal inclusion. -/
 @[simp]
 theorem spinCGroupProd_comp_inl :
     (spinCGroupProd Q₁ Q₂ hQ₁ hQ₂).comp (MonoidHom.inl _ _) =
       (QuadraticMap.Isometry.inl Q₁ Q₂).spinCGroupMap hQ₁ (prod_ne_zero_left hQ₁) :=
   MonoidHom.noncommCoprod_comp_inl ..
 
-/-- Composing `spinCGroupProd` with `MonoidHom.inr` recovers the `Spinᶜ` map of the right
-orthogonal inclusion. -/
+/-- Composing {name}`spinCGroupProd` with {name}`MonoidHom.inr` recovers the
+$`\operatorname{Spin}^c` map of the right orthogonal inclusion. -/
 @[simp]
 theorem spinCGroupProd_comp_inr :
     (spinCGroupProd Q₁ Q₂ hQ₁ hQ₂).comp (MonoidHom.inr _ _) =
       (QuadraticMap.Isometry.inr Q₁ Q₂).spinCGroupMap hQ₂ (prod_ne_zero_left hQ₁) :=
   MonoidHom.noncommCoprod_comp_inr ..
 
-/-- On the Spin subgroups, `spinCGroupProd` is `spinGroupProd`. -/
+/-- On the Spin subgroups, {name}`spinCGroupProd` is {name}`spinGroupProd`. -/
 @[simp]
 theorem spinCGroupProd_ofSpin_ofSpin (s : spinGroup Q₁) (t : spinGroup Q₂) :
     spinCGroupProd Q₁ Q₂ hQ₁ hQ₂ (spinCGroup.ofSpin Q₁ hQ₁ s, spinCGroup.ofSpin Q₂ hQ₂ t) =
       spinCGroup.ofSpin _ _ (spinGroupProd Q₁ Q₂ (s, t)) := by
   simp [spinCGroup.ofSpin_apply]
 
-/-- On the central circles, `spinCGroupProd` is multiplication. -/
+/-- On the central circles, {name}`spinCGroupProd` is multiplication. -/
 @[simp]
 theorem spinCGroupProd_ofCircle_ofCircle (z w : Circle) :
     spinCGroupProd Q₁ Q₂ hQ₁ hQ₂ (spinCGroup.ofCircle Q₁ hQ₁ z, spinCGroup.ofCircle Q₂ hQ₂ w) =
       spinCGroup.ofCircle _ _ (z * w) := by
   simp [spinCGroup.ofCircle_apply, ← Prod.one_eq_mk]
 
-/-- **The determinant character is multiplicative on sums.** -/
+/-- *The determinant character is multiplicative on sums.* -/
 @[simp]
 theorem det_spinCGroupProd (x : spinCGroup Q₁ hQ₁ × spinCGroup Q₂ hQ₂) :
     spinCGroup.det _ _ (spinCGroupProd Q₁ Q₂ hQ₁ hQ₂ x) =
@@ -129,7 +140,7 @@ theorem det_spinCGroupProd (x : spinCGroup Q₁ hQ₁ × spinCGroup Q₂ hQ₂) 
   obtain ⟨q, rfl⟩ := spinCGroup.mk_surjective Q₂ hQ₂ y
   simp [mul_pow]
 
-/-- **The rotation of a sum is the block sum of the rotations.** -/
+/-- *The rotation of a sum is the block sum of the rotations.* -/
 @[simp]
 theorem toSpecialOrthogonal_spinCGroupProd [FiniteDimensional ℝ M₁] [FiniteDimensional ℝ M₂]
     (x : spinCGroup Q₁ hQ₁ × spinCGroup Q₂ hQ₂) :
@@ -145,8 +156,8 @@ section Kernel
 
 variable [FiniteDimensional ℝ M₁] [FiniteDimensional ℝ M₂]
 
-/-- **The kernel of `spinCGroupProd` is the antidiagonal circle** `{([1, z], [1, z⁻¹])}`, for
-finite-dimensional nondegenerate forms. -/
+/-- *The kernel of {name}`spinCGroupProd` is the antidiagonal circle* $`\{([1, z], [1, z^{-1}])\}`,
+for finite-dimensional nondegenerate forms. -/
 theorem mem_ker_spinCGroupProd_iff (hn₁ : Q₁.Nondegenerate) (hn₂ : Q₂.Nondegenerate)
     (x : spinCGroup Q₁ hQ₁ × spinCGroup Q₂ hQ₂) :
     x ∈ (spinCGroupProd Q₁ Q₂ hQ₁ hQ₂).ker ↔
@@ -170,8 +181,8 @@ theorem mem_ker_spinCGroupProd_iff (hn₁ : Q₁.Nondegenerate) (hn₂ : Q₂.No
   · rintro ⟨z, rfl⟩
     rw [MonoidHom.mem_ker, spinCGroupProd_ofCircle_ofCircle, mul_inv_cancel, map_one]
 
-/-- The kernel of `spinCGroupProd` is the range of the antidiagonal circle `z ↦ ([1, z], [1, z⁻¹])`,
-for finite-dimensional nondegenerate forms. -/
+/-- The kernel of {name}`spinCGroupProd` is the range of the antidiagonal circle
+$`z \mapsto ([1, z], [1, z^{-1}])`, for finite-dimensional nondegenerate forms. -/
 theorem ker_spinCGroupProd (hn₁ : Q₁.Nondegenerate) (hn₂ : Q₂.Nondegenerate) :
     (spinCGroupProd Q₁ Q₂ hQ₁ hQ₂).ker =
       ((spinCGroup.ofCircle Q₁ hQ₁).prod ((spinCGroup.ofCircle Q₂ hQ₂).comp invMonoidHom)).range :=

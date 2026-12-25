@@ -18,57 +18,63 @@ import TauCeti.LinearAlgebra.Charpoly.Roots
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Pairing
 import TauCeti.LinearAlgebra.PerfectPairing.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of a similitude of a bilinear form
 
-Let `B` be a perfect (equivalently, nondegenerate) bilinear form on a finite-dimensional vector
-space `V` of dimension `b` over a field `K`, and let `φ` be a *similitude* of `B` with multiplier
-`c`: `B (φ x) (φ y) = c * B x y`, written `B.compl₁₂ φ φ = c • B`. Fix `s` with `s * s = c`, and let
-`m₊` and `m₋` be the algebraic multiplicities of `s` and `-s` as eigenvalues of `φ`, that is the
-dimensions of the maximal generalized eigenspaces. No semisimplicity of `φ` is assumed.
+Let $`B` be a perfect (equivalently, nondegenerate) bilinear form on a finite-dimensional vector
+space $`V` of dimension $`b` over a field $`K`, and let $`\varphi` be a _similitude_ of $`B` with
+multiplier $`c`: $`B(\varphi(x), \varphi(y)) = c \cdot B(x, y)`, written with
+{name}`LinearMap.compl₁₂` as $`B.\operatorname{compl}_{12}\,\varphi\,\varphi = c \cdot B`.
+Fix $`s` with $`s \cdot s = c`, and let $`m_+` and $`m_-` be the algebraic multiplicities of $`s`
+and $`-s` as eigenvalues of $`\varphi`, that is the dimensions of the maximal generalized
+eigenspaces. No semisimplicity of $`\varphi` is assumed.
 
-* `det φ = (-1) ^ m₋ * s ^ b`
-  (`LinearMap.BilinForm.det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul`). The form need not be
-  symmetric or alternating, `c` may be zero, and no assumption on the characteristic is made. When
-  `s` only exists in an extension `L` of `K`, the multiplicities are taken for the scalar extension
-  of `φ` to `L`
-  (`LinearMap.BilinForm.algebraMap_det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul`).
-* If `2 ≠ 0` and `c ≠ 0`, then `b - m₊ - m₋` is even
-  (`LinearMap.BilinForm.even_finrank_sub_finrank_maxGenEigenspace_of_compl₁₂_self_eq_smul`), so
-  also `det φ = (-1) ^ (b - m₊) * s ^ b`
-  (`LinearMap.BilinForm.det_eq_neg_one_pow_finrank_sub_mul_pow_of_compl₁₂_self_eq_smul`). This
-  second sign formula holds without assumptions on `2` or `c`: if `2 = 0` then `-1 = 1`, and if
-  `c = 0` both sides vanish in positive dimension.
-* If `B` is alternating and `c ≠ 0`, the generalized eigenspaces at the square roots of `c` have
-  even dimension
-  (`LinearMap.BilinForm.even_finrank_maxGenEigenspace_of_isAlt_of_compl₁₂_self_eq_smul`), and
-  `det φ = c ^ (b / 2)` for every `c`
-  (`LinearMap.BilinForm.det_eq_pow_of_isAlt_of_compl₁₂_self_eq_smul`).
+* $`\det \varphi = (-1)^m_- \cdot s^b`
+  ({forward}`LinearMap.BilinForm.det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul`). The form need
+  not be symmetric or alternating, $`c` may be zero, and no assumption on the characteristic is
+  made. When $`s` only exists in an extension $`L` of $`K`, the multiplicities are taken for the
+  scalar extension of $`\varphi` to $`L`
+  ({forward}`LinearMap.BilinForm.algebraMap_det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul`).
+* If $`2 \ne 0` and $`c \ne 0`, then $`b - m_+ - m_-` is even
+  ({forward}`LinearMap.BilinForm.even_finrank_sub_finrank_maxGenEigenspace_of_compl₁₂_self_eq_smul`),
+  so also $`\det \varphi = (-1)^{b - m_+} \cdot s^b`
+  ({forward}`LinearMap.BilinForm.det_eq_neg_one_pow_finrank_sub_mul_pow_of_compl₁₂_self_eq_smul`).
+  This second sign formula holds without assumptions on $`2` or $`c`: if $`2 = 0` then $`-1 = 1`,
+  and if $`c = 0` both sides vanish in positive dimension.
+* If $`B` is alternating and $`c \ne 0`, the generalized eigenspaces at the square roots of $`c`
+  have even dimension
+  ({forward}`LinearMap.BilinForm.even_finrank_maxGenEigenspace_of_isAlt_of_compl₁₂_self_eq_smul`),
+  and $`\det \varphi = c^{b / 2}` for every $`c`
+  ({forward}`LinearMap.BilinForm.det_eq_pow_of_isAlt_of_compl₁₂_self_eq_smul`).
 
-The sign is not determined by the form alone: on `K` with `B x y = x * y`, the similitude `φ = -s`
-has multiplier `c = s * s`, `m₋ = 1` and `det φ = -s`. In characteristic two the parity statement
-fails for the same example, where `s = -s` and `b - m₊ - m₋ = -1`. It also fails for `c = 0`: on
-`K³` with the form `x₁ y₃ + x₂ y₂ + x₃ y₁`, the projection onto the isotropic line spanned by the
-first basis vector along the span of the other two is a similitude with multiplier `0`,
-`m₊ = m₋ = 2` and `b = 3`.
+The sign is not determined by the form alone: on $`K` with $`B(x, y) = x \cdot y`, the similitude
+$`\varphi = -s` has multiplier $`c = s \cdot s`, $`m_- = 1` and $`\det \varphi = -s`. In
+characteristic two the parity statement fails for the same example, where $`s = -s` and
+$`b - m_+ - m_- = -1`. It also fails for $`c = 0`: on $`K^3` with the form
+$`x_1 y_3 + x_2 y_2 + x_3 y_1`, the projection onto the isotropic line spanned by the first basis
+vector along the span of the other two is a similitude with multiplier $`0`, $`m_+ = m_- = 2` and
+$`b = 3`.
 
-The proof extends scalars to an algebraic closure, where the characteristic polynomial of `φ`
-splits. Its roots, counted with multiplicity, are stable under `x ↦ c / x`
-(`LinearMap.roots_charpoly_eq_map_div_of_compl₁₂_eq_smul`), so the roots other than `±s` pair off
-into pairs of product `c = s * s`
-(`Multiset.prod_eq_neg_one_pow_count_mul_pow_card_of_map_div_eq`).
-For an alternating form, `B` restricts to perfect alternating pairings on the generalized
-eigenspaces at `±s` (`LinearMap.isPerfPair_domRestrict₁₂_maxGenEigenspace_of_compl₁₂_eq_smul`),
-which therefore have even dimension.
+The proof extends scalars to an algebraic closure, where the characteristic polynomial of $`\varphi`
+splits. Its roots, counted with multiplicity, are stable under $`x \mapsto c / x`
+({name}`LinearMap.roots_charpoly_eq_map_div_of_compl₁₂_eq_smul`), so the roots other than $`\pm s`
+pair off into pairs of product $`c = s \cdot s`
+({name}`Multiset.prod_eq_neg_one_pow_count_mul_pow_card_of_map_div_eq`). For an alternating form,
+$`B` restricts to perfect alternating pairings on the generalized eigenspaces at $`\pm s`
+({name}`LinearMap.isPerfPair_domRestrict₁₂_maxGenEigenspace_of_compl₁₂_eq_smul`), which therefore
+have even dimension.
 
-The determinant `det φ * det φ = c ^ b` of a similitude of a general perfect pairing is
-`LinearMap.det_mul_det_eq_of_compl₁₂_eq_smul`.
+The determinant $`\det \varphi \cdot \det \varphi = c^b` of a similitude of a general perfect
+pairing is {name}`LinearMap.det_mul_det_eq_of_compl₁₂_eq_smul`.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. I*, Publ. Math. IHÉS 43 (1974), (2.6).
-* J. S. Milne, *Lectures on Étale Cohomology*, Remark 27.13 and Summary 27.14.
+* P. Deligne, _La conjecture de Weil. I_, Publ. Math. IHÉS 43 (1974), (2.6).
+* J. S. Milne, _Lectures on Étale Cohomology_, Remark 27.13 and Summary 27.14.
 -/
 
 public section
@@ -82,9 +88,9 @@ open LinearMap (BilinForm)
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   {φ : End K V} {c s : K}
 
-/-- The degenerate case `c = 0`: a similitude with multiplier `0` of a perfect form has
-`det φ = (-1) ^ m * 0 ^ b` for every `m ≤ b`, since both sides vanish in positive dimension and are
-`1` in dimension zero. -/
+/-- The degenerate case $`c = 0`: a similitude with multiplier $`0` of a perfect form has
+$`\det \varphi = (-1)^m \cdot 0^b` for every $`m \le b`, since both sides vanish in positive
+dimension and are $`1` in dimension zero. -/
 private theorem det_eq_neg_one_pow_mul_zero_pow_of_compl₁₂_self_eq_zero (B : BilinForm K V)
     [B.IsPerfPair] (h : B.compl₁₂ φ φ = (0 : K) • B) {m : ℕ} (hm : m ≤ finrank K V) :
     LinearMap.det φ = (-1) ^ m * 0 ^ finrank K V := by
@@ -94,7 +100,7 @@ private theorem det_eq_neg_one_pow_mul_zero_pow_of_compl₁₂_self_eq_zero (B :
   · rw [zero_pow hV, mul_self_eq_zero] at hdet
     rw [hdet, zero_pow hV, mul_zero]
 
-/-- The determinant formula when the characteristic polynomial of `φ` splits. -/
+/-- The determinant formula when the characteristic polynomial of {lean}`φ` splits. -/
 private theorem det_eq_neg_one_pow_mul_pow_of_splits (B : BilinForm K V) [B.IsPerfPair]
     (h : B.compl₁₂ φ φ = c • B) (hs : s * s = c) (hsplit : φ.charpoly.Splits) :
     LinearMap.det φ = (-1) ^ finrank K (φ.maxGenEigenspace (-s)) * s ^ finrank K V := by
@@ -108,7 +114,7 @@ private theorem det_eq_neg_one_pow_mul_pow_of_splits (B : BilinForm K V) [B.IsPe
     ← count_roots, ← φ.charpoly_natDegree, hsplit.natDegree_eq_card_roots]
   exact Multiset.prod_eq_neg_one_pow_count_mul_pow_card_of_map_div_eq hs hmap h0
 
-/-- The parity of `b - m₊ - m₋` when the characteristic polynomial of `φ` splits. -/
+/-- The parity of $`b - m_+ - m_-` when the characteristic polynomial of {lean}`φ` splits. -/
 private theorem even_finrank_sub_of_splits (B : BilinForm K V) [B.IsPerfPair]
     (h2 : (2 : K) ≠ 0) (h : B.compl₁₂ φ φ = c • B) (hc : c ≠ 0) (hs : s * s = c)
     (hsplit : φ.charpoly.Splits) :
@@ -121,10 +127,10 @@ private theorem even_finrank_sub_of_splits (B : BilinForm K V) [B.IsPerfPair]
     ← count_roots, ← φ.charpoly_natDegree, hsplit.natDegree_eq_card_roots]
   exact Multiset.even_card_sub_count_sub_count_of_map_div_eq h2 hs hmap h0
 
-/-- **The determinant of a similitude.** If `φ` is a similitude with multiplier `c` of a
-perfect bilinear form `B` and `s * s = c`, then `det φ = (-1) ^ m₋ * s ^ b`, where `b` is the
-dimension and `m₋` is the algebraic multiplicity of `-s` as an eigenvalue of `φ`. The form need not
-be symmetric, and `φ` need not be semisimple. -/
+/-- *The determinant of a similitude.* If {lean}`φ` is a similitude with multiplier {lean}`c` of a
+perfect bilinear form {lean}`B` and $`s \cdot s = c`, then $`\det \varphi = (-1)^m_- \cdot s^b`,
+where $`b` is the dimension and $`m_-` is the algebraic multiplicity of $`-s` as an eigenvalue of
+{lean}`φ`. The form need not be symmetric, and {lean}`φ` need not be semisimple. -/
 theorem det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul (B : BilinForm K V)
     [B.IsPerfPair] (h : B.compl₁₂ φ φ = c • B) (hs : s * s = c) :
     LinearMap.det φ = (-1) ^ finrank K (φ.maxGenEigenspace (-s)) * s ^ finrank K V := by
@@ -136,10 +142,11 @@ theorem det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul (B : BilinForm K 
     LinearMap.finrank_maxGenEigenspace_baseChange_algebraMap, finrank_baseChange]
   simp
 
-/-- **The determinant of a similitude, after extension of scalars.** If `φ` is a similitude with
-multiplier `c` of a perfect bilinear form `B` over `K`, and `s` is a square root of `c` in a
-field `L` containing `K`, then `det φ = (-1) ^ m₋ * s ^ b` in `L`, where `m₋` is the algebraic
-multiplicity of `-s` as an eigenvalue of the extension of `φ` to `L`. -/
+/-- *The determinant of a similitude, after extension of scalars.* If {lean}`φ` is a similitude with
+multiplier {lean}`c` of a perfect bilinear form {lean}`B` over {lean}`K`, and {lean}`s` is a square
+root of {lean}`c` in a field {lean}`L` containing {lean}`K`, then
+$`\det \varphi = (-1)^m_- \cdot s^b` in {lean}`L`, where $`m_-` is the algebraic multiplicity of
+$`-s` as an eigenvalue of the extension of {lean}`φ` to {lean}`L`. -/
 theorem algebraMap_det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul {L : Type*} [Field L]
     [Algebra K L] (B : BilinForm K V) [B.IsPerfPair] (h : B.compl₁₂ φ φ = c • B) {s : L}
     (hs : s * s = algebraMap K L c) :
@@ -149,10 +156,10 @@ theorem algebraMap_det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul {L : T
   exact det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul _
     (compl₁₂_baseChange_eq_smul h) hs
 
-/-- **Parity of the multiplicities of the square roots of the multiplier.** If `φ` is a similitude
-with multiplier `c ≠ 0` of a perfect bilinear form, `s * s = c` and `2 ≠ 0`, then
-`b - m₊ - m₋` is even, where `b` is the dimension and `m₊`, `m₋` are the algebraic multiplicities
-of `s` and `-s` as eigenvalues of `φ`. -/
+/-- *Parity of the multiplicities of the square roots of the multiplier.* If {lean}`φ` is a
+similitude with multiplier $`c \ne 0` of a perfect bilinear form, $`s \cdot s = c` and $`2 \ne 0`,
+then $`b - m_+ - m_-` is even, where $`b` is the dimension and $`m_+`, $`m_-` are the algebraic
+multiplicities of {lean}`s` and $`-s` as eigenvalues of {lean}`φ`. -/
 theorem even_finrank_sub_finrank_maxGenEigenspace_of_compl₁₂_self_eq_smul (B : BilinForm K V)
     [B.IsPerfPair] (h2 : (2 : K) ≠ 0) (h : B.compl₁₂ φ φ = c • B) (hc : c ≠ 0)
     (hs : s * s = c) :
@@ -169,10 +176,10 @@ theorem even_finrank_sub_finrank_maxGenEigenspace_of_compl₁₂_self_eq_smul (B
     LinearMap.finrank_maxGenEigenspace_baseChange_algebraMap,
     finrank_baseChange] at this
 
-/-- **The determinant of a similitude, through the multiplicity of `s`.** If `φ` is a similitude
-with multiplier `c` of a perfect bilinear form and `s * s = c`, then
-`det φ = (-1) ^ (b - m₊) * s ^ b`, where `b` is the dimension and `m₊` is the algebraic
-multiplicity of `s` as an eigenvalue of `φ`. -/
+/-- *The determinant of a similitude, through the multiplicity of {lean}`s`.* If {lean}`φ` is a
+similitude with multiplier {lean}`c` of a perfect bilinear form and $`s \cdot s = c`, then
+$`\det \varphi = (-1)^{b - m_+} \cdot s^b`, where $`b` is the dimension and $`m_+` is the algebraic
+multiplicity of {lean}`s` as an eigenvalue of {lean}`φ`. -/
 theorem det_eq_neg_one_pow_finrank_sub_mul_pow_of_compl₁₂_self_eq_smul (B : BilinForm K V)
     [B.IsPerfPair] (h : B.compl₁₂ φ φ = c • B) (hs : s * s = c) :
     LinearMap.det φ =
@@ -198,10 +205,10 @@ theorem det_eq_neg_one_pow_finrank_sub_mul_pow_of_compl₁₂_self_eq_smul (B : 
   congr 2
   omega
 
-/-- **Generalized eigenspaces of a similitude of an alternating form at the square roots of the
-multiplier have even dimension.** If `φ` is a similitude with multiplier `c ≠ 0` of a
-perfect alternating form and `α * α = c`, then the algebraic multiplicity of `α` as an
-eigenvalue of `φ` is even. -/
+/-- *Generalized eigenspaces of a similitude of an alternating form at the square roots of the
+multiplier have even dimension.* If {lean}`φ` is a similitude with multiplier $`c \ne 0` of a
+perfect alternating form and $`\alpha \cdot \alpha = c`, then the algebraic multiplicity of
+{lean}`α` as an eigenvalue of {lean}`φ` is even. -/
 theorem even_finrank_maxGenEigenspace_of_isAlt_of_compl₁₂_self_eq_smul (B : BilinForm K V)
     [B.IsPerfPair] (halt : B.IsAlt) (h : B.compl₁₂ φ φ = c • B) (hc : c ≠ 0) {α : K}
     (hα : α * α = c) : Even (finrank K (φ.maxGenEigenspace α)) := by
@@ -209,9 +216,10 @@ theorem even_finrank_maxGenEigenspace_of_isAlt_of_compl₁₂_self_eq_smul (B : 
   exact IsAlt.even_finrank (B := B.domRestrict₁₂ (φ.maxGenEigenspace α) (φ.maxGenEigenspace α))
     (fun x ↦ by rw [LinearMap.domRestrict₁₂_apply]; exact halt.self_eq_zero _) hP.nondegenerate
 
-/-- **The determinant of a similitude of an alternating form.** If `φ` is a similitude with
-multiplier `c` of a perfect alternating form on a space of dimension `b`, then
-`det φ = c ^ (b / 2)`; the dimension `b` is even. No square root of `c` is needed in `K`. -/
+/-- *The determinant of a similitude of an alternating form.* If {lean}`φ` is a similitude with
+multiplier {lean}`c` of a perfect alternating form on a space of dimension $`b`, then
+$`\det \varphi = c^{b / 2}`; the dimension $`b` is even. No square root of {lean}`c` is needed in
+{lean}`K`. -/
 theorem det_eq_pow_of_isAlt_of_compl₁₂_self_eq_smul (B : BilinForm K V) [B.IsPerfPair]
     (halt : B.IsAlt) (h : B.compl₁₂ φ φ = c • B) :
     LinearMap.det φ = c ^ (finrank K V / 2) := by

@@ -7,23 +7,28 @@ module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
 public import Mathlib.LinearAlgebra.QuadraticForm.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign-switch equivalence for Clifford algebras
 
-For a quadratic form `P` over a commutative ring, adjoining one positive line `⟨1⟩` makes the
-Clifford algebras of `P` and `-P` isomorphic: `Cl(P ⊕ ⟨1⟩) ≃ₐ Cl(-P ⊕ ⟨1⟩)`. Writing `e` for the
-generator of the adjoined line, the isomorphism sends `ι (m, r)` to `e * ι (m, 0) + r • e`.
+For a quadratic form $`P` over a commutative ring, adjoining one positive line $`\langle1\rangle`
+makes the Clifford algebras of $`P` and $`-P` isomorphic:
+$`\operatorname{Cl}(P \oplus \langle 1 \rangle) \simeq_{a} \operatorname{Cl}(-P \oplus \langle 1 \rangle)`.
+Writing $`e` for the generator of the adjoined line, the isomorphism sends $`\iota (m, r)` to
+$`e \cdot \iota(m, 0) + r \cdot e`.
 
 ## Main results
 
-* `CliffordAlgebra.signSwitchEquiv`: the sign-switch algebra equivalence;
-* `CliffordAlgebra.signSwitchEquiv_ι`: its equation on generators;
-* `CliffordAlgebra.signSwitchEquiv_symm_apply_ι`: the inverse generator equation.
+* {forward}`CliffordAlgebra.signSwitchEquiv`: the sign-switch algebra equivalence;
+* {forward}`CliffordAlgebra.signSwitchEquiv_ι`: its equation on generators;
+* {forward}`CliffordAlgebra.signSwitchEquiv_symm_apply_ι`: the inverse generator equation.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I.
 -/
 
 public section
@@ -72,15 +77,17 @@ private theorem signSwitchTo_comp_signSwitchTo (h : P' = -P) (h' : P = -P') :
   ext m <;> simp [signSwitchTo_ι, signSwitchGenerator_apply, Prod.mk_zero_zero, ← mul_assoc]
 
 /-- Adjoining a positive line to a quadratic form or to its negation gives equivalent Clifford
-algebras: `Cl(P ⊕ ⟨1⟩) ≃ₐ[R] Cl(-P ⊕ ⟨1⟩)`. -/
+algebras:
+$`\operatorname{Cl}(P \oplus \langle 1 \rangle) \simeq_{a}[R] \operatorname{Cl}(-P \oplus \langle 1 \rangle)`.
+-/
 def signSwitchEquiv :
     CliffordAlgebra (P.prod QuadraticMap.sq) ≃ₐ[R] CliffordAlgebra ((-P).prod QuadraticMap.sq) :=
   AlgEquiv.ofAlgHom (signSwitchTo P (-P) rfl) (signSwitchTo (-P) P (neg_neg P).symm)
     (signSwitchTo_comp_signSwitchTo (-P) P (neg_neg P).symm rfl)
     (signSwitchTo_comp_signSwitchTo P (-P) rfl (neg_neg P).symm)
 
-/-- The sign-switch equivalence sends `ι (m, r)` to `e * ι (m, 0) + r • e`, where `e = ι (0, 1)`
-generates the adjoined positive line. -/
+/-- The sign-switch equivalence sends $`\iota (m, r)` to $`e \cdot \iota(m, 0) + r \cdot e`, where
+$`e = \iota (0, 1)` generates the adjoined positive line. -/
 @[simp]
 theorem signSwitchEquiv_ι (x : N × R) :
     signSwitchEquiv P (ι _ x) = ι _ (0, 1) * ι _ (x.1, 0) + x.2 • ι _ (0, 1) := by

@@ -11,37 +11,43 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Prod.Unit
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
 import TauCeti.LinearAlgebra.Ray
 import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-zero unit laws for graded tensor products of complex Clifford modules
 
-A zero-dimensional real inner product space (`finrank = 0`) with `positiveOrientation` and scalar
-module `ℂ` acts as a left and right unit for `CliffordAlgebra.complexProdTensor` via
-`TensorProduct.lid ℂ F` and `TensorProduct.rid ℂ E` along
-`QuadraticMap.IsometryEquiv.withLpSubsingletonProd` / `withLpProdSubsingleton`. Using
-`-positiveOrientation` on the left sets `Γ_V = -1`, twisting `ρ₂` by `CliffordAlgebra.involute` and
-multiplying the product volume action by `-(-1) ^ m`.
+A zero-dimensional real inner product space ($`\operatorname{finrank} = 0`) with
+{name}`positiveOrientation` and scalar module $`\mathbb{C}` acts as a left and right unit for
+{name}`CliffordAlgebra.complexProdTensor` via $`\operatorname{lid}(\mathbb{C}, F)` and
+$`\operatorname{rid}(\mathbb{C}, E)` along {name}`QuadraticMap.IsometryEquiv.withLpSubsingletonProd`
+/ {name}`QuadraticMap.IsometryEquiv.withLpProdSubsingleton`. Using $`-`{name}`positiveOrientation`
+on the left sets $`\Gamma_V = -1`, twisting $`\rho_2` by {name}`CliffordAlgebra.involute` and
+multiplying the product volume action by $`-(-1)^m`.
 
 ## Main results
 
-* `CliffordAlgebra.conjAlgEquiv_lid_complexProdTensor_positiveOrientation` and
-  `CliffordAlgebra.lid_complexProdTensor_positiveOrientation`: `TensorProduct.lid ℂ F` intertwines
-  the left-unit product action with `ρ₂`.
-* `CliffordAlgebra.lid_complexProdTensor_positiveOrientation_complexVolume`: `lid ℂ F` carries the
-  product volume element to `Γ_W`.
-* `CliffordAlgebra.conjAlgEquiv_lid_complexProdTensor_neg_positiveOrientation`,
-  `CliffordAlgebra.lid_complexProdTensor_neg_positiveOrientation`, and
-  `CliffordAlgebra.lid_complexProdTensor_neg_positiveOrientation_complexVolume`: the negative
-  rank-zero orientation twists `ρ₂` by `involute` and multiplies `Γ_W` by `-(-1) ^ m`.
-* `CliffordAlgebra.conjAlgEquiv_rid_complexProdTensor`, `CliffordAlgebra.rid_complexProdTensor`,
-  `CliffordAlgebra.rid_complexProdTensor_positiveOrientation_complexVolume`, and
-  `CliffordAlgebra.rid_complexProdTensor_neg_positiveOrientation_complexVolume`: the right
+* {forward}`CliffordAlgebra.conjAlgEquiv_lid_complexProdTensor_positiveOrientation` and
+  {forward}`CliffordAlgebra.lid_complexProdTensor_positiveOrientation`:
+  $`\operatorname{lid}(\mathbb{C}, F)` intertwines the left-unit product action with $`\rho_2`.
+* {forward}`CliffordAlgebra.lid_complexProdTensor_positiveOrientation_complexVolume`:
+  $`\operatorname{lid}(\mathbb{C}, F)` carries the product volume element to $`\Gamma_W`.
+* {forward}`CliffordAlgebra.conjAlgEquiv_lid_complexProdTensor_neg_positiveOrientation`,
+  {forward}`CliffordAlgebra.lid_complexProdTensor_neg_positiveOrientation`, and
+  {forward}`CliffordAlgebra.lid_complexProdTensor_neg_positiveOrientation_complexVolume`: the
+  negative rank-zero orientation twists $`\rho_2` by
+  {name (full := CliffordAlgebra.involute)}`involute` and multiplies $`\Gamma_W` by $`-(-1)^m`.
+* {forward}`CliffordAlgebra.conjAlgEquiv_rid_complexProdTensor`,
+  {forward}`CliffordAlgebra.rid_complexProdTensor`,
+  {forward}`CliffordAlgebra.rid_complexProdTensor_positiveOrientation_complexVolume`, and
+  {forward}`CliffordAlgebra.rid_complexProdTensor_neg_positiveOrientation_complexVolume`: the right
   unit laws.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
-* L. Nicolaescu, *Lectures on the Geometry of Manifolds*, Chapter 2, §2.2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
+* L. Nicolaescu, _Lectures on the Geometry of Manifolds_, Chapter 2, §2.2.
 -/
 
 public section
@@ -64,8 +70,9 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   (ρ₁ : CliffordAlgebra (Q₁.baseChange ℂ) →ₐ[ℂ] Module.End ℂ ℂ)
   (ρ₂ : CliffordAlgebra (Q₂.baseChange ℂ) →ₐ[ℂ] Module.End ℂ F)
 
-/-- **Left unit law (`positiveOrientation`, pointwise form).** For a zero-dimensional space `V`
-with `positiveOrientation`, `TensorProduct.lid ℂ F` intertwines `complexProdTensor` with `ρ₂`. -/
+/-- *Left unit law ({name}`positiveOrientation`, pointwise form).* For a zero-dimensional space
+{lean}`V` with {name}`positiveOrientation`, {lean}`TensorProduct.lid ℂ F` intertwines
+{name}`complexProdTensor` with {lean}`ρ₂`. -/
 theorem lid_complexProdTensor_positiveOrientation
     (a : CliffordAlgebra (Q.baseChange ℂ)) (z : ℂ ⊗[ℂ] F) :
     (TensorProduct.lid ℂ F)
@@ -80,9 +87,10 @@ theorem lid_complexProdTensor_positiveOrientation
     AlgHom.lid_cliffordProdTensor, ← AlgHom.comp_apply (map _),
     map_comp_map, QuadraticMap.IsometryEquiv.withLpSubsingletonProd_toIsometry_baseChange]
 
-/-- **Left unit law (`positiveOrientation`, algebra-map form).** Conjugating `complexProdTensor`
-for `(V, positiveOrientation, ℂ)` by `TensorProduct.lid ℂ F` recovers `ρ₂` along
-`QuadraticMap.IsometryEquiv.withLpSubsingletonProd`. -/
+/-- *Left unit law ({name}`positiveOrientation`, algebra-map form).* Conjugating
+{name}`complexProdTensor` for ({lean}`V`, {name}`positiveOrientation`, $`\mathbb{C}`) by
+{lean}`TensorProduct.lid ℂ F` recovers {lean}`ρ₂` along
+{name}`QuadraticMap.IsometryEquiv.withLpSubsingletonProd`. -/
 theorem conjAlgEquiv_lid_complexProdTensor_positiveOrientation :
     ((TensorProduct.lid ℂ F).conjAlgEquiv ℂ).toAlgHom.comp
         (complexProdTensor hQ (positiveOrientation : Orientation ℝ V (Fin 0))
@@ -92,8 +100,9 @@ theorem conjAlgEquiv_lid_complexProdTensor_positiveOrientation :
   (LinearEquiv.conjAlgEquiv_toAlgHom_comp_eq_iff _ _ _).2
     (lid_complexProdTensor_positiveOrientation hQ ρ₁ ρ₂)
 
-/-- **Signed left unit law (`-positiveOrientation`, algebra-map form).** Choosing
-`-positiveOrientation` in dimension zero sets `Γ_V = -1`, twisting `ρ₂` by `involute`. -/
+/-- *Signed left unit law ($`-`{name}`positiveOrientation`, algebra-map form).* Choosing
+$`-`{name}`positiveOrientation` in dimension zero sets $`\Gamma_V = -1`, twisting {lean}`ρ₂` by
+{name}`involute`. -/
 theorem conjAlgEquiv_lid_complexProdTensor_neg_positiveOrientation :
     ((TensorProduct.lid ℂ F).conjAlgEquiv ℂ).toAlgHom.comp
         (complexProdTensor hQ (-(positiveOrientation : Orientation ℝ V (Fin 0)))
@@ -104,7 +113,8 @@ theorem conjAlgEquiv_lid_complexProdTensor_neg_positiveOrientation :
   rw [complexProdTensor_neg_orientation_eq_involute]
   exact conjAlgEquiv_lid_complexProdTensor_positiveOrientation hQ ρ₁ (ρ₂.comp involute)
 
-/-- Pointwise form of `CliffordAlgebra.conjAlgEquiv_lid_complexProdTensor_neg_positiveOrientation`.
+/-- Pointwise form of
+{name}`CliffordAlgebra.conjAlgEquiv_lid_complexProdTensor_neg_positiveOrientation`.
 -/
 theorem lid_complexProdTensor_neg_positiveOrientation
     (a : CliffordAlgebra (Q.baseChange ℂ)) (z : ℂ ⊗[ℂ] F) :
@@ -123,9 +133,9 @@ variable [FiniteDimensional ℝ W] {m : ℕ} [Fact (finrank ℝ W = m)] (o₂ : 
   [Fact (finrank ℝ (WithLp 2 (V × W)) = 0 + m)]
   (o : Orientation ℝ (WithLp 2 (V × W)) (Fin (0 + m)))
 
-/-- **Left unit law on the volume element.** For `positiveOrientation` on a zero-dimensional space
-`V` and any dimension `m` of `W`, `TensorProduct.lid ℂ F` carries the product volume element of
-`0 ⊕ W` to `ρ₂ (complexVolume Q₂ o₂)`. -/
+/-- *Left unit law on the volume element.* For {name}`positiveOrientation` on a zero-dimensional
+space {lean}`V` and any dimension {lean}`m` of {lean}`W`, {lean}`TensorProduct.lid ℂ F` carries the
+product volume element of $`0 \oplus W` to {lean}`ρ₂ (complexVolume Q₂ o₂)`. -/
 theorem lid_complexProdTensor_positiveOrientation_complexVolume
     (ho : ((positiveOrientation : Orientation ℝ V (Fin 0)).prod o₂ Fact.out Fact.out).map
       (Fin (0 + m)) (WithLp.linearEquiv 2 ℝ (V × W)).symm = o)
@@ -141,9 +151,11 @@ theorem lid_complexProdTensor_positiveOrientation_complexVolume
   · rw [complexProdTensor_complexVolume_of_odd_of_map_prod hQ _ _ Even.zero ρ₁ ρ₂ o₂ o hm ho,
       LinearMap.lid_lTensor_apply]
 
-/-- **Signed left unit law on the product volume element.** Choosing `-positiveOrientation` on
-`0` multiplies the volume action of `0 ⊕ W` under `TensorProduct.lid ℂ F` by `-(-1) ^ m`, so it
-negates `ρ₂ (complexVolume Q₂ o₂)` for even `m` and preserves it for odd `m`. -/
+/-- *Signed left unit law on the product volume element.* Choosing $`-`{name}`positiveOrientation`
+on $`0` multiplies the volume action of $`0 \oplus W` under {lean}`TensorProduct.lid ℂ F` by
+$`-(-1)^m`, so it negates {lean}`ρ₂ (complexVolume Q₂ o₂)` for even {lean}`m` and preserves it for
+odd {lean}`m`.
+-/
 theorem lid_complexProdTensor_neg_positiveOrientation_complexVolume
     (ho : ((-(positiveOrientation : Orientation ℝ V (Fin 0))).prod o₂ Fact.out Fact.out).map
       (Fin (0 + m)) (WithLp.linearEquiv 2 ℝ (V × W)).symm = o)
@@ -178,8 +190,9 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   (ρ₁ : CliffordAlgebra (Q₁.baseChange ℂ) →ₐ[ℂ] Module.End ℂ E)
   (ρ₂ : CliffordAlgebra (Q₂.baseChange ℂ) →ₐ[ℂ] Module.End ℂ ℂ)
 
-/-- **Right unit law (pointwise form).** `TensorProduct.rid ℂ E` intertwines `complexProdTensor` on
-`E ⊗ ℂ` with `ρ₁` on `E` for every Clifford element. -/
+/-- *Right unit law (pointwise form).* {lean}`TensorProduct.rid ℂ E` intertwines
+{name}`complexProdTensor` on $`E \otimes \mathbb{C}` with {lean}`ρ₁` on {lean}`E` for every Clifford
+element. -/
 theorem rid_complexProdTensor (a : CliffordAlgebra (Q.baseChange ℂ)) (z : E ⊗[ℂ] ℂ) :
     (TensorProduct.rid ℂ E) (complexProdTensor hQ o₁ hQ₁ hn ρ₁ ρ₂ a z) =
       ρ₁ (map ((QuadraticMap.IsometryEquiv.withLpProdSubsingleton hQ).toIsometry.baseChange ℂ) a)
@@ -188,9 +201,9 @@ theorem rid_complexProdTensor (a : CliffordAlgebra (Q.baseChange ℂ)) (z : E �
     AlgHom.rid_cliffordProdTensor, ← AlgHom.comp_apply (map _),
     map_comp_map, QuadraticMap.IsometryEquiv.withLpProdSubsingleton_toIsometry_baseChange]
 
-/-- **Right unit law (algebra-map form).** When `W` is a subsingleton, conjugating
-`complexProdTensor` on `E ⊗ ℂ` by `TensorProduct.rid ℂ E` recovers `ρ₁` along
-`QuadraticMap.IsometryEquiv.withLpProdSubsingleton`. -/
+/-- *Right unit law (algebra-map form).* When {lean}`W` is a subsingleton, conjugating
+{name}`complexProdTensor` on $`E \otimes \mathbb{C}` by {lean}`TensorProduct.rid ℂ E` recovers
+{lean}`ρ₁` along {name}`QuadraticMap.IsometryEquiv.withLpProdSubsingleton`. -/
 theorem conjAlgEquiv_rid_complexProdTensor :
     ((TensorProduct.rid ℂ E).conjAlgEquiv ℂ).toAlgHom.comp
         (complexProdTensor hQ o₁ hQ₁ hn ρ₁ ρ₂) =
@@ -206,8 +219,9 @@ variable [FiniteDimensional ℝ W] [Fact (finrank ℝ W = 0)]
   (o : Orientation ℝ (WithLp 2 (V × W)) (Fin (n + 0)))
 
 omit [Subsingleton W] in
-/-- **Right unit law on the product chirality.** For `positiveOrientation` on `W` of dimension `0`,
-`TensorProduct.rid ℂ E` carries the product chirality of `V ⊕ 0` to `ρ₁ (complexVolume Q₁ o₁)`. -/
+/-- *Right unit law on the product chirality.* For {name}`positiveOrientation` on {lean}`W` of
+dimension $`0`, {lean}`TensorProduct.rid ℂ E` carries the product chirality of $`V \oplus 0` to
+{lean}`ρ₁ (complexVolume Q₁ o₁)`. -/
 theorem rid_complexProdTensor_positiveOrientation_complexVolume
     (ho : (o₁.prod (positiveOrientation : Orientation ℝ W (Fin 0)) Fact.out Fact.out).map
       (Fin (n + 0)) (WithLp.linearEquiv 2 ℝ (V × W)).symm = o)
@@ -220,8 +234,8 @@ theorem rid_complexProdTensor_positiveOrientation_complexVolume
     LinearMap.rid_rTensor_apply]
 
 omit [Subsingleton W] in
-/-- **Signed right unit law on the product chirality.** Choosing `-positiveOrientation` on `W` of
-dimension `0` negates the product chirality under `TensorProduct.rid ℂ E`. -/
+/-- *Signed right unit law on the product chirality.* Choosing $`-`{name}`positiveOrientation` on
+{lean}`W` of dimension $`0` negates the product chirality under {lean}`TensorProduct.rid ℂ E`. -/
 theorem rid_complexProdTensor_neg_positiveOrientation_complexVolume
     (ho : (o₁.prod (-(positiveOrientation : Orientation ℝ W (Fin 0))) Fact.out Fact.out).map
       (Fin (n + 0)) (WithLp.linearEquiv 2 ℝ (V × W)).symm = o)

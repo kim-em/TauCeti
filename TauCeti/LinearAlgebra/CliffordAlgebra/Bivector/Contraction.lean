@@ -12,28 +12,32 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Bivector.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 import TauCeti.LinearAlgebra.ExteriorPower.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutator of a Clifford two-vector with a generator
 
-Write `c = CliffordAlgebra.ι Q` and `c₂ = CliffordAlgebra.bivectorExterior Q` for Clifford
-multiplication by vectors and by two-forms, over a commutative ring in which `2` is invertible.
-The commutator of `c₂(F)` with a generator is the Clifford image of the contraction of `F` by the
-polar form of `Q`: `⁅c₂(F), c(v)⁆ = -c(Q(v, ·) ⌟ F)`.
+Write $`c =` {name}`CliffordAlgebra.ι` $`Q` and $`c_2 =` {name}`CliffordAlgebra.bivectorExterior`
+$`Q` for Clifford multiplication by vectors and by two-forms, over a commutative ring in which $`2`
+is invertible. The commutator of $`c_2(F)` with a generator is the Clifford image of the contraction
+of $`F` by the polar form of $`Q`: $`[c_2(F), c(v)] = -c(Q(v, \cdot) \lrcorner F)`.
 
-For a real inner product space `V` and the quadratic form `Q v = -‖v‖²`, the polar form is
-`-2 ⟪v, ·⟫`, so `⁅c₂(F), c(v)⁆ = 2 c(v ⌟ F)` with `v ⌟ F` the contraction
-`TauCeti.twoVectorContraction F v`. So `c₂(F)` acts on the generators by twice the skew
-endomorphism of `F`. In the other direction, a skew endomorphism `A` gives the Clifford element
-`∑ₖ c(eₖ) c(A eₖ)` for an orthonormal basis `(eₖ)`, and it acts on the generators by `4 A`.
+For a real inner product space $`V` and the quadratic form $`Q(v) = -\|v\|^2`, the polar form is
+$`-2 \langle v, \cdot \rangle`, so $`[c_2(F), c(v)] = 2\, c(v \lrcorner F)` with $`v \lrcorner F`
+the contraction {name}`TauCeti.twoVectorContraction` applied to $`F` and $`v`. So $`c_2(F)` acts on
+the generators by twice the skew endomorphism of $`F`. In the other direction, a skew endomorphism
+$`A` gives the Clifford element $`\sum_k c(e_k)\, c(A(e_k))` for an orthonormal basis $`(e_k)`, and
+it acts on the generators by $`4A`.
 
 ## Main results
 
-* `TauCeti.bivectorExterior_lie_ι`: `⁅c₂(F), c(v)⁆ = -c(Q(v, ·) ⌟ F)`.
-* `TauCeti.bivectorExterior_lie_ι_of_eq_neg_norm_sq`: for `Q v = -‖v‖²`,
-  `⁅c₂(F), c(v)⁆ = 2 c(v ⌟ F)`.
-* `TauCeti.sum_ι_mul_ι_lie_ι`: for `Q v = -‖v‖²` and a skew endomorphism `A`,
-  `⁅∑ₖ c(eₖ) c(A eₖ), c(v)⁆ = 4 c(A v)`.
+* {forward}`TauCeti.bivectorExterior_lie_ι`: $`[c_2(F), c(v)] = -c(Q(v, \cdot) \lrcorner F)`.
+* {forward}`TauCeti.bivectorExterior_lie_ι_of_eq_neg_norm_sq`: for $`Q(v) = -\|v\|^2`,
+  $`[c_2(F), c(v)] = 2\, c(v \lrcorner F)`.
+* {forward}`TauCeti.sum_ι_mul_ι_lie_ι`: for $`Q(v) = -\|v\|^2` and a skew endomorphism $`A`,
+  $`[\sum_k c(e_k)\, c(A(e_k)), c(v)] = 4\, c(A(v))`.
 -/
 
 public section
@@ -43,9 +47,9 @@ namespace TauCeti
 open CliffordAlgebra exteriorPower
 open scoped RealInnerProductSpace
 
-/-- **The commutator of a Clifford two-vector with a generator**: over a commutative ring in which
-`2` is invertible, `⁅c₂(F), c(v)⁆ = -c(Q(v, ·) ⌟ F)`, the contraction of `F` by the polar form of
-`Q` at `v`, read as a vector with `ExteriorAlgebra.ιInv`. -/
+/-- *The commutator of a Clifford two-vector with a generator*: over a commutative ring in which
+$`2` is invertible, $`[c_2(F), c(v)] = -c(Q(v, \cdot) \lrcorner F)`, the contraction of {lean}`F` by
+the polar form of {lean}`Q` at {lean}`v`, read as a vector with {name}`ExteriorAlgebra.ιInv`. -/
 theorem bivectorExterior_lie_ι {R M : Type*} [CommRing R] [Invertible (2 : R)] [AddCommGroup M]
     [Module R M] {Q : QuadraticForm R M} (F : ⋀[R]^2 M) (v : M) :
     ⁅bivectorExterior Q F, ι Q v⁆ = -ι Q (ExteriorAlgebra.ιInv
@@ -63,8 +67,9 @@ theorem bivectorExterior_lie_ι {R M : Type*} [CommRing R] [Invertible (2 : R)] 
         QuadraticMap.polar_comm Q v, ExteriorAlgebra.ι_leftInverse _]
   simpa [Ring.lie_def] using LinearMap.congr_fun key F
 
-/-- **The Clifford image of a two-vector generates its contraction**: for `Q v = -‖v‖²`,
-`⁅c₂(F), c(v)⁆ = 2 c(v ⌟ F)`, where `v ⌟ F` is `TauCeti.twoVectorContraction F v`. -/
+/-- *The Clifford image of a two-vector generates its contraction*: for $`Q(v) = -\|v\|^2`,
+$`[c_2(F), c(v)] = 2\, c(v \lrcorner F)`, where $`v \lrcorner F` is
+{lean}`TauCeti.twoVectorContraction F v`. -/
 theorem bivectorExterior_lie_ι_of_eq_neg_norm_sq {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] {Q : QuadraticForm ℝ V} (hQ : ∀ v, Q v = -‖v‖ ^ 2) (F : ⋀[ℝ]^2 V)
     (v : V) : ⁅bivectorExterior Q F, ι Q v⁆ = ι Q ((2 : ℝ) • twoVectorContraction F v) := by
@@ -74,9 +79,10 @@ theorem bivectorExterior_lie_ι_of_eq_neg_norm_sq {V : Type*} [NormedAddCommGrou
     twoVectorContraction_apply, map_smul]
   module
 
-/-- **The Clifford element of a skew endomorphism generates it**: for `Q v = -‖v‖²`, an orthonormal
-basis `(eₖ)` and a skew endomorphism `A`, `⟪A p, q⟫ = -⟪p, A q⟫`, the Clifford element
-`∑ₖ c(eₖ) c(A eₖ)` acts on generators by `⁅∑ₖ c(eₖ) c(A eₖ), c(v)⁆ = 4 c(A v)`. -/
+/-- *The Clifford element of a skew endomorphism generates it*: for $`Q(v) = -\|v\|^2`, an
+orthonormal basis $`(e_k)` and a skew endomorphism {lean}`A`, {lean}`∀ p q, ⟪A p, q⟫ = -⟪p, A q⟫`,
+the Clifford element $`\sum_k c(e_k)\, c(A(e_k))` acts on generators by
+$`[\sum_k c(e_k)\, c(A(e_k)), c(v)] = 4\, c(A(v))`. -/
 theorem sum_ι_mul_ι_lie_ι {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {Q : QuadraticForm ℝ V} (hQ : ∀ v, Q v = -‖v‖ ^ 2) {κ : Type*} [Fintype κ]
     (b : OrthonormalBasis κ ℝ V) {A : V →ₗ[ℝ] V} (hA : ∀ p q, ⟪A p, q⟫ = -⟪p, A q⟫) (v : V) :

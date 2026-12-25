@@ -7,25 +7,28 @@ module
 
 public import Mathlib.Algebra.Exact.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.DoubleCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact Spin comparison sequence
 
-For a finite-dimensional nondegenerate quadratic space over a field in which `2` is invertible,
-the Spin comparison sequence is exact at the Spin group and at the special orthogonal group.
-Exactness at Spin uses the positive-dimensional identification of the kernel with `ZMod 2`, while
+For a finite-dimensional nondegenerate quadratic space over a field in which $`2` is invertible, the
+Spin comparison sequence is exact at the Spin group and at the special orthogonal group. Exactness
+at Spin uses the positive-dimensional identification of the kernel with {lean}`ZMod 2`, while
 exactness at the special orthogonal group also covers the zero-dimensional case.
 
 ## Main results
 
-* `CliffordAlgebra.mulExact_spinDoubleCoverSpinorNormKernel_inl_spinToSpecialOrthogonal` states
-  exactness at the Spin group.
-* `CliffordAlgebra.mulExact_spinToSpecialOrthogonal_spinorNorm` states exactness at the special
-  orthogonal group.
+* {forward}`CliffordAlgebra.mulExact_spinDoubleCoverSpinorNormKernel_inl_spinToSpecialOrthogonal`
+  states exactness at the Spin group.
+* {forward}`CliffordAlgebra.mulExact_spinToSpecialOrthogonal_spinorNorm` states exactness at the
+  special orthogonal group.
 
 ## References
 
-See T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter V, §5.
+See T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter V, §5.
 -/
 
 public section
@@ -41,7 +44,7 @@ universe u v
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V] [Invertible (2 : K)]
 
-/-- For a positive-dimensional nondegenerate quadratic space, the inclusion of `ZMod 2` as the
+/-- For a positive-dimensional nondegenerate quadratic space, the inclusion of {lean}`ZMod 2` as the
 kernel of the Spin action and the Spin action form an exact pair. -/
 theorem mulExact_spinDoubleCoverSpinorNormKernel_inl_spinToSpecialOrthogonal
     [Nontrivial V] (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) :

@@ -8,31 +8,34 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Prod
 import TauCeti.LinearAlgebra.QuadraticForm.CartanDieudonne.SpecialOrthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spinor norms of orthogonal sums
 
-Let `Q₁` and `Q₂` be nondegenerate quadratic forms on finite-dimensional vector spaces over a
-field in which `2` is invertible. An orthogonal automorphism `g₁` of `Q₁` and an orthogonal
-automorphism `g₂` of `Q₂` combine into the orthogonal automorphism `g₁ ⊕ g₂` of the orthogonal
-sum `Q₁.prod Q₂`. This file proves that the spinor norm is multiplicative along this
-construction: `θ(g₁ ⊕ g₂) = θ(g₁) θ(g₂)`.
+Let $`Q_1` and $`Q_2` be nondegenerate quadratic forms on finite-dimensional vector spaces over a
+field in which $`2` is invertible. An orthogonal automorphism $`g_1` of $`Q_1` and an orthogonal
+automorphism $`g_2` of $`Q_2` combine into the orthogonal automorphism $`g_1 \oplus g_2` of the
+orthogonal sum $`\operatorname{prod}(Q_1, Q_2)`. This file proves that the spinor norm is
+multiplicative along this construction: $`\theta(g_1 \oplus g_2) = \theta(g_1) \theta(g_2)`.
 
-The reflection of `Q₁.prod Q₂` in a vector of either summand is the orthogonal sum of the
-corresponding reflection with the identity, and has the same norm. Since reflections generate
-each orthogonal group, the two sides agree. Restricting to determinant one gives the same formula
-for the spinor norm on the special orthogonal groups.
+The reflection of $`\operatorname{prod}(Q_1, Q_2)` in a vector of either summand is the orthogonal
+sum of the corresponding reflection with the identity, and has the same norm. Since reflections
+generate each orthogonal group, the two sides agree. Restricting to determinant one gives the same
+formula for the spinor norm on the special orthogonal groups.
 
 ## Main results
 
-* `CliffordAlgebra.orthogonalSpinorNorm_orthogonalGroupProd`: the spinor norm of an orthogonal
-  sum is the product of the spinor norms.
-* `CliffordAlgebra.spinorNorm_specialOrthogonalGroupProd`: the same on the special orthogonal
-  groups.
+* {forward}`CliffordAlgebra.orthogonalSpinorNorm_orthogonalGroupProd`: the spinor norm of an
+  orthogonal sum is the product of the spinor norms.
+* {forward}`CliffordAlgebra.spinorNorm_specialOrthogonalGroupProd`: the same on the special
+  orthogonal groups.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §55.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §55.
 -/
 
 public section
@@ -48,8 +51,8 @@ variable {K : Type u} {V₁ : Type v} {V₂ : Type w} [Field K] [Invertible (2 :
   [AddCommGroup V₂] [Module K V₂] [FiniteDimensional K V₂]
   {Q₁ : QuadraticForm K V₁} {Q₂ : QuadraticForm K V₂}
 
-/-- The spinor norm of the orthogonal sum `g₁ ⊕ g₂` is the product of the spinor norms of `g₁`
-and `g₂`. -/
+/-- The spinor norm of the orthogonal sum $`g_1 \oplus g_2` is the product of the spinor norms of
+$`g_1` and $`g_2`. -/
 @[simp]
 theorem orthogonalSpinorNorm_orthogonalGroupProd (hQ₁ : Q₁.Nondegenerate)
     (hQ₂ : Q₂.Nondegenerate)

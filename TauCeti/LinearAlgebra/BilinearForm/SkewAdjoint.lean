@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.SesquilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces of endomorphisms times their adjoints
@@ -22,15 +25,18 @@ zero. These trace criteria apply without choosing a norm or an inner-product-spa
 
 ## Main results
 
-* `LinearMap.BilinForm.trace_mul_nonneg_of_isAdjointPair`: `tr(A A^*)` is nonnegative.
-* `LinearMap.BilinForm.trace_mul_eq_zero_iff_of_isAdjointPair`: it vanishes exactly at `A = 0`.
-* `LinearMap.BilinForm.trace_mul_self_nonpos_of_posDef`: the trace of the square of a
+* {forward}`LinearMap.BilinForm.trace_mul_nonneg_of_isAdjointPair`: $`\operatorname{tr}(A A^*)` is
+  nonnegative.
+* {forward}`LinearMap.BilinForm.trace_mul_eq_zero_iff_of_isAdjointPair`: it vanishes exactly at
+  $`A = 0`.
+* {forward}`LinearMap.BilinForm.trace_mul_self_nonpos_of_posDef`: the trace of the square of a
   skew-adjoint endomorphism is nonpositive.
-* `LinearMap.BilinForm.trace_mul_self_eq_zero_iff_of_posDef`: equality holds exactly at zero.
+* {forward}`LinearMap.BilinForm.trace_mul_self_eq_zero_iff_of_posDef`: equality holds exactly at
+  zero.
 
 ## References
 
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer (2012),
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer (2012),
   Remark 12.2.14, for the skew-adjoint trace-square argument.
 -/
 

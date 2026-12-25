@@ -23,32 +23,36 @@ import Mathlib.RingTheory.SimpleRing.Congr
 import TauCeti.Algebra.CentralSimple.BaseChange
 import TauCeti.LinearAlgebra.QuadraticForm.BaseChange
 import TauCeti.RepresentationTheory.Spin.Structure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Clifford algebra of an even-dimensional regular form is central simple
 
-Let `Q` be a nondegenerate quadratic form on a finite-dimensional vector space `V` over a field `K`
-of characteristic different from `2`. This file proves that when `finrank K V` is **even**, the
-Clifford algebra `CliffordAlgebra Q` is a central simple `K`-algebra (Lam, *Introduction to
-Quadratic Forms over Fields*, V.2.4; Chevalley, *The Algebraic Theory of Spinors*, II.2). It is
-finite-dimensional by `CliffordAlgebra.instFinite`, so its Brauer class is defined: this is the even
-half of the Clifford invariant of a regular quadratic form.
+Let $`Q` be a nondegenerate quadratic form on a finite-dimensional vector space $`V` over a field
+$`K` of characteristic different from $`2`. This file proves that when
+$`\operatorname{finrank}(K, V)` is *even*, the Clifford algebra {name}`CliffordAlgebra` of $`Q` is a
+central simple $`K`-algebra (Lam, *Introduction to Quadratic Forms over Fields*, V.2.4; Chevalley,
+_The Algebraic Theory of Spinors_, II.2). It is finite-dimensional by
+{name}`CliffordAlgebra.instFinite`, so its Brauer class is defined: this is the even half of the
+Clifford invariant of a regular quadratic form.
 
 Both hypotheses matter. In odd dimension the Clifford algebra is classically not central, its
-centre being spanned by `1` and the volume element, and the central simple algebra attached to the
+centre being spanned by $`1` and the volume element, and the central simple algebra attached to the
 form is its even subalgebra instead (Lam V.2.5); that case is not treated here. For the zero form on
 a nonzero space the Clifford algebra is the exterior algebra, which is not simple.
 
 ## Main results
 
-* `CliffordAlgebra.isCentral_of_even_finrank`: the Clifford algebra of a nondegenerate form in even
-  dimension is central over `K`.
-* `CliffordAlgebra.isSimpleRing_of_even_finrank`: it is a simple ring.
+* {forward}`CliffordAlgebra.isCentral_of_even_finrank`: the Clifford algebra of a nondegenerate form
+  in even dimension is central over $`K`.
+* {forward}`CliffordAlgebra.isSimpleRing_of_even_finrank`: it is a simple ring.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, GSM 67, AMS (2005), Theorem V.2.4.
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, GSM 67, AMS (2005), Theorem V.2.4.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
 -/
 
 public section
@@ -72,7 +76,7 @@ section Invertible
 variable [Invertible (2 : K)]
 
 omit [FiniteDimensional K V] in
-/-- `2` stays invertible in a separable closure. -/
+/-- $`2` stays invertible in a separable closure. -/
 @[instance_reducible]
 private noncomputable def invertibleTwoSepClosure : Invertible (2 : SeparableClosure K) :=
   (Invertible.map (algebraMap K (SeparableClosure K)) 2).copy 2 (map_ofNat _ _).symm
@@ -102,9 +106,9 @@ variable [NeZero (2 : K)]
 -- `Kˢ ⊗[K] CliffordAlgebra Q`, and centrality and simplicity descend along a field extension
 -- (`Algebra.IsCentral.of_baseChange`, `IsSimpleRing.of_baseChange`).
 
-/-- **The Clifford algebra of a nondegenerate form in even dimension is central.** Over a field of
-characteristic different from `2`, if `Q` is nondegenerate on a finite-dimensional space of even
-dimension, then the centre of `CliffordAlgebra Q` is the base field. -/
+/-- *The Clifford algebra of a nondegenerate form in even dimension is central.* Over a field of
+characteristic different from $`2`, if {lean}`Q` is nondegenerate on a finite-dimensional space of
+even dimension, then the centre of {lean}`CliffordAlgebra Q` is the base field. -/
 theorem isCentral_of_even_finrank (hQ : Q.Nondegenerate) (heven : Even (finrank K V)) :
     Algebra.IsCentral K (CliffordAlgebra Q) := by
   let : Invertible (2 : K) := invertibleOfNonzero (NeZero.ne (2 : K))
@@ -117,11 +121,12 @@ theorem isCentral_of_even_finrank (hQ : Q.Nondegenerate) (heven : Even (finrank 
     Algebra.IsCentral.of_algEquiv _ _ _ (equivBaseChange (SeparableClosure K) Q)
   exact Algebra.IsCentral.of_baseChange (L := SeparableClosure K)
 
-/-- **The Clifford algebra of a nondegenerate form in even dimension is a simple ring.** Over a
-field of characteristic different from `2`, if `Q` is nondegenerate on a finite-dimensional space of
-even dimension, then `CliffordAlgebra Q` has no two-sided ideals other than `⊥` and `⊤`. Together
-with `CliffordAlgebra.isCentral_of_even_finrank` and `CliffordAlgebra.instFinite`, it is a
-finite-dimensional central simple `K`-algebra. -/
+/-- *The Clifford algebra of a nondegenerate form in even dimension is a simple ring.* Over a field
+of characteristic different from $`2`, if {lean}`Q` is nondegenerate on a finite-dimensional space
+of even dimension, then {lean}`CliffordAlgebra Q` has no two-sided ideals other than
+{lean}`(⊥ : TwoSidedIdeal (CliffordAlgebra Q))` and {lean}`(⊤ : TwoSidedIdeal (CliffordAlgebra Q))`.
+Together with {name}`CliffordAlgebra.isCentral_of_even_finrank` and
+{name}`CliffordAlgebra.instFinite`, it is a finite-dimensional central simple {lean}`K`-algebra. -/
 theorem isSimpleRing_of_even_finrank (hQ : Q.Nondegenerate) (heven : Even (finrank K V)) :
     IsSimpleRing (CliffordAlgebra Q) := by
   let : Invertible (2 : K) := invertibleOfNonzero (NeZero.ne (2 : K))

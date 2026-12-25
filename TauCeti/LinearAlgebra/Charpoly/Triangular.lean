@@ -9,21 +9,25 @@ public import Mathlib.LinearAlgebra.Basis.Flag
 public import Mathlib.LinearAlgebra.Charpoly.Basic
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import TauCeti.LinearAlgebra.Basis.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic polynomial of a triangular endomorphism
 
-An endomorphism `f` of a finite free module with a basis `b : Basis (Fin n) R M`, such that each
-`f (b j) - c j • b j` lies in the span `b.flag j.castSucc` of the earlier basis vectors, has an
-upper-triangular matrix in `b` with diagonal `c`
-(`Module.Basis.linearMap_toMatrix_isUpperTriangular_of_sub_smul_mem_flag`). Its characteristic
-polynomial is therefore `∏ j, (X - C (c j))`.
+An endomorphism $`f` of a finite free module with a basis $`b`, a {name}`Module.Basis` of $`M` over
+$`R` indexed by {name}`Fin` $`n`, such that each $`f(b(j)) - c(j) \cdot b(j)` lies in the span
+$`\operatorname{flag}_b(j)` ({name}`Module.Basis.flag`) of the earlier basis vectors, has an
+upper-triangular matrix in $`b` with diagonal $`c`
+({name}`Module.Basis.linearMap_toMatrix_isUpperTriangular_of_sub_smul_mem_flag`). Its
+characteristic polynomial is therefore $`\prod_j (X - C(c(j)))`.
 
 ## Main results
 
-* `Module.Basis.linearMap_charpoly_eq_prod_of_sub_smul_mem_flag`: the characteristic polynomial
-  of an endomorphism that is triangular with respect to the flag of a basis is the product of the
-  `X - C (c j)` over its diagonal coefficients `c j`.
+* {forward}`Module.Basis.linearMap_charpoly_eq_prod_of_sub_smul_mem_flag`: the characteristic
+  polynomial of an endomorphism that is triangular with respect to the flag of a basis is the
+  product of the $`X - C(c(j))` over its diagonal coefficients $`c(j)`.
 -/
 
 public section
@@ -34,8 +38,9 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {n : ℕ}
   (b : Basis (Fin n) R M) {f : M →ₗ[R] M} {c : Fin n → R}
 
 open Polynomial in
-/-- If each `f (b j) - c j • b j` lies in the span `b.flag j.castSucc` of the earlier basis
-vectors, the characteristic polynomial of `f` is `∏ j, (X - C (c j))`. -/
+/-- If each $`f(b(j)) - c(j) \cdot b(j)` lies in the span
+$`\operatorname{flag}_b(j)` ({lean}`b.flag`) of the earlier basis vectors, the characteristic
+polynomial of {lean}`f` is {lean}`∏ j, (X - C (c j))`. -/
 theorem linearMap_charpoly_eq_prod_of_sub_smul_mem_flag [Module.Free R M] [Module.Finite R M]
     (h : ∀ j, f (b j) - c j • b j ∈ b.flag j.castSucc) :
     f.charpoly = ∏ j, (X - C (c j)) := by

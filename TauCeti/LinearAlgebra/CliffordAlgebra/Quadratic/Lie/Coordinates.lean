@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate formulas for quadratic Clifford lifts
@@ -13,32 +16,32 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Representation
 The quadratic realization of a skew-adjoint endomorphism has a simple expression after choosing
 a basis: it is half the sum of the bivectors formed from the images of the basis vectors and the
 dual basis for the polar form. This file proves that formula without unfolding the exterior-square
-construction of `CliffordAlgebra.soEquivQuadratic`.
+construction of {name}`CliffordAlgebra.soEquivQuadratic`.
 
 For the adjoint lift associated to the Killing quadratic form, the polar form is twice the Killing
 form. Its polar-dual basis is therefore half the Killing-dual basis, and the two factors of one half
-combine to give the familiar coefficient `1 / 4`:
+combine to give the familiar coefficient $`1 / 4`:
 
-```text
-adjointCliffordHom K L x = 1 / 4 • ∑ i, bivector Q ([x, b i]) (killingDualBasis b i).
-```
+$$`\operatorname{adjointCliffordHom}(K, L, x)
+  = \frac{1}{4} \sum_i \operatorname{bivector}(Q, [x, b_i], \operatorname{killingDualBasis}(b, i)).`
 
-The bundled bilinear map `CliffordAlgebra.adjointBivector` puts the summand in the form consumed by
-the basis-independent Killing contraction and root-space projection API.
+The bundled bilinear map {forward}`CliffordAlgebra.adjointBivector` puts the summand in the form
+consumed by the basis-independent Killing contraction and root-space projection API.
 
 ## Main results
 
-* `CliffordAlgebra.adjointBivector`: the bilinear map `(y, z) ↦ bivector Q [x, y] z`.
-* `CliffordAlgebra.soEquivQuadratic_eq_sum_bivector`: the coordinate formula for an arbitrary
-  skew-adjoint endomorphism.
-* `CliffordAlgebra.adjointCliffordHom_eq_sum_bivector`: the adjoint lift as a `1 / 4`-scaled sum
-  against a Killing-dual basis.
-* `CliffordAlgebra.four_smul_adjointCliffordHom_eq_sum_ι_mul_ι`: the same formula without the
-  bivector, as a sum of products of two Clifford generators.
+* {forward}`CliffordAlgebra.adjointBivector`: the bilinear map
+  $`(y, z) \mapsto \operatorname{bivector}(Q, [x, y], z)`.
+* {forward}`CliffordAlgebra.soEquivQuadratic_eq_sum_bivector`: the coordinate formula for an
+  arbitrary skew-adjoint endomorphism.
+* {forward}`CliffordAlgebra.adjointCliffordHom_eq_sum_bivector`: the adjoint lift as a
+  $`1 / 4`-scaled sum against a Killing-dual basis.
+* {forward}`CliffordAlgebra.four_smul_adjointCliffordHom_eq_sum_ι_mul_ι`: the same formula without
+  the bivector, as a sum of products of two Clifford generators.
 
 ## References
 
-* E. Meinrenken, *Clifford Algebras and Lie Theory*, Springer Ergebnisse 58 (2013), Chapters
+* E. Meinrenken, _Clifford Algebras and Lie Theory_, Springer Ergebnisse 58 (2013), Chapters
   5--10, for the quadratic realization and the Killing-form construction underlying Kostant
   theory.
 -/
@@ -57,10 +60,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
   [Invertible (2 : K)]
 
-/-- The bilinear Clifford bivector obtained by applying `ad x` in the first slot.
+/-- The bilinear Clifford bivector obtained by applying $`\operatorname{ad}(x)` in the first slot.
 
 Bundling the summand in the adjoint coordinate formula lets the canonical Killing-dual contraction
-lemmas, in particular `LinearMap.sum_apply_dualBasis_eq`, act on it directly. -/
+lemmas, in particular {name}`LinearMap.sum_apply_dualBasis_eq`, act on it directly. -/
 noncomputable def adjointBivector {R : Type u} [CommRing R] [Invertible (2 : R)]
     {L : Type v} [LieRing L] [LieAlgebra R L]
     (Q : QuadraticForm R L) (x : L) : L →ₗ[R] L →ₗ[R] CliffordAlgebra Q :=
@@ -74,7 +77,7 @@ noncomputable def adjointBivector {R : Type u} [CommRing R] [Invertible (2 : R)]
       simp only [map_smul, smul_mul_assoc, mul_smul_comm, bivector_def]
       module)
 
-/-- The adjoint bivector map evaluates to the bivector of `[x, y]` and `z`. -/
+/-- The adjoint bivector map evaluates to the bivector of $`[x, y]` and {lean}`z`. -/
 @[simp]
 theorem adjointBivector_apply {R : Type u} [CommRing R] [Invertible (2 : R)]
     {L : Type v} [LieRing L] [LieAlgebra R L]
@@ -82,9 +85,9 @@ theorem adjointBivector_apply {R : Type u} [CommRing R] [Invertible (2 : R)]
     adjointBivector Q x y z = bivector Q ⁅x, y⁆ z := by
   rfl
 
-/-- **The coordinate formula for the quadratic realization.** If `d` is the basis dual to `b`
-for the polar form of `Q`, then the quadratic element realizing a skew-adjoint endomorphism `f` is
-`1 / 2 • ∑ i, bivector Q (f (b i)) (d i)`. -/
+/-- *The coordinate formula for the quadratic realization.* If $`d` is the basis dual to {lean}`b`
+for the polar form of {lean}`Q`, then the quadratic element realizing a skew-adjoint endomorphism
+{lean}`f` is $`1 / 2 \cdot \sum_i \operatorname{bivector}(Q, f(b(i)), d(i))`. -/
 theorem soEquivQuadratic_eq_sum_bivector {ι : Type w} [Fintype ι] [DecidableEq ι]
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) (b : Module.Basis ι K V)
     (f : skewAdjointLieSubalgebra Q.polarBilin) :
@@ -135,13 +138,13 @@ theorem soEquivQuadratic_eq_sum_bivector {ι : Type w} [Fintype ι] [DecidableEq
       inv_mul_cancel₀ (Invertible.ne_zero (2 : K)), one_smul]
   simpa [a, d] using congrArg Subtype.val ha
 
-/-- **The adjoint quadratic lift in Killing-dual coordinates.** For any basis `b` of a
-finite-dimensional Killing-semisimple Lie algebra,
-`adjointCliffordHom K L x` is one quarter of the sum of the bivectors of `[x, b i]` with the
-Killing-dual basis vectors.
+/-- *The adjoint quadratic lift in Killing-dual coordinates.* For any basis {lean}`b` of a
+finite-dimensional Killing-semisimple Lie algebra, $`\operatorname{adjointCliffordHom}(K, L, x)` is
+one quarter of the sum of the bivectors of $`[x, b(i)]` with the Killing-dual basis vectors.
 
-The formula is independent of `b`: its sum is the contraction of `adjointBivector Q x` against
-the canonical tensor represented by a basis and its Killing dual. -/
+The formula is independent of {lean}`b`: its sum is the contraction of {name}`adjointBivector`
+applied to $`Q` and $`x` against the canonical tensor represented by a basis and its Killing dual.
+-/
 theorem adjointCliffordHom_eq_sum_bivector {ι : Type w} [Fintype ι]
     [DecidableEq ι] {L : Type v} [LieRing L] [LieAlgebra K L]
     [_root_.LieAlgebra.IsKilling K L]
@@ -174,10 +177,10 @@ theorem adjointCliffordHom_eq_sum_bivector {ι : Type w} [Fintype ι]
   rw [← mul_inv_rev]
   norm_num
 
-/-- **The adjoint quadratic lift as a sum of products of generators.** Four times the lift of `x` is
-the sum of the products of the generators of `[x, b i]` and of the Killing-dual basis vectors.
-Passing from bivectors to products costs nothing, because the scalar part of the sum is the trace
-of `ad x`, which vanishes. -/
+/-- *The adjoint quadratic lift as a sum of products of generators.* Four times the lift of
+{lean}`x` is the sum of the products of the generators of $`[x, b(i)]` and of the Killing-dual basis
+vectors. Passing from bivectors to products costs nothing, because the scalar part of the sum is the
+trace of $`\operatorname{ad}(x)`, which vanishes. -/
 theorem four_smul_adjointCliffordHom_eq_sum_ι_mul_ι {ι' : Type w} [Fintype ι']
     [DecidableEq ι'] {L : Type v} [LieRing L] [LieAlgebra K L]
     [_root_.LieAlgebra.IsKilling K L]

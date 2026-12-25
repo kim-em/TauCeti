@@ -12,29 +12,32 @@ import TauCeti.Algebra.Quaternion.CentralSimple
 import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Conjugation
 import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Center
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternion models of quaternary even Clifford algebras over field centers
 
-Let `Q` be a regular four-dimensional quadratic form over a field of characteristic different
-from two. When the center `E` of its even Clifford algebra is a field, the even Clifford algebra
-is a quaternion algebra over `E`, and Clifford reversal is quaternion conjugation.
+Let $`Q` be a regular four-dimensional quadratic form over a field of characteristic different
+from two. When the center $`E` of its even Clifford algebra is a field, the even Clifford algebra
+is a quaternion algebra over $`E`, and Clifford reversal is quaternion conjugation.
 
-Choose three vectors `v₀, v₁, v₂` from an anisotropic orthogonal basis. The bivectors
-`i = v₀v₁` and `j = v₀v₂` anticommute, and their squares are the nonzero scalars
-`-Q(v₀)Q(v₁)` and `-Q(v₀)Q(v₂)`. They therefore induce a homomorphism from a quaternion algebra
-over `E`. The source is simple, while source and target both have dimension four over `E`, so this
-homomorphism is an equivalence. Reversal fixes `E` and negates `i`, `j`, and `ij`, which proves
-compatibility with conjugation.
+Choose three vectors $`v_0, v_1, v_2` from an anisotropic orthogonal basis. The bivectors
+$`i = v_0v_1` and $`j = v_0v_2` anticommute, and their squares are the nonzero scalars
+$`-Q(v_0)Q(v_1)` and $`-Q(v_0)Q(v_2)`. They therefore induce a homomorphism from a quaternion
+algebra over $`E`. The source is simple, while source and target both have dimension four over $`E`,
+so this homomorphism is an equivalence. Reversal fixes $`E` and negates $`i`, $`j`, and $`ij`, which
+proves compatibility with conjugation.
 
 ## Main results
 
-* `CliffordAlgebra.exists_evenQuaternionEquiv_of_finrank_eq_four_of_isField_center` constructs
-  the reversal-preserving quaternion model over the center.
+* {forward}`CliffordAlgebra.exists_evenQuaternionEquiv_of_finrank_eq_four_of_isField_center`
+  constructs the reversal-preserving quaternion model over the center.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §15.
 -/
 
 public section

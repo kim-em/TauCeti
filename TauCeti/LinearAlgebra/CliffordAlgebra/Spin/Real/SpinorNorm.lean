@@ -11,52 +11,60 @@ public import Mathlib.Basic.Real.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.CartanDieudonne.SpecialOrthogonal
 import TauCeti.FieldTheory.SquareClassGroup.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spinor norm of a real quadratic form
 
-Over `ℝ` the square-class group `ℝˣ/(ℝˣ)²` has exactly two elements, by
-`TauCeti.eq_one_or_eq_squareClassHom_neg_one`, so on `O(Q)` the image of the spinor norm is read
-off the sign of a single reflection. A reflection is never an element of `SO(Q)`, since it has
-determinant `-1`, so on `SO(Q)` the nontrivial class is instead witnessed by the product of a
-reflection in a vector of negative value with a reflection in a vector of positive value, which has
-determinant one.
+Over $`\mathbb{R}` the square-class group $`\mathbb{R}^x/(\mathbb{R}^x)^2` has exactly two elements,
+by {name}`TauCeti.eq_one_or_eq_squareClassHom_neg_one`, so on $`O(Q)` the image of the spinor norm
+is read off the sign of a single reflection. A reflection is never an element of
+$`\operatorname{SO}(Q)`, since it has determinant $`-1`, so on $`\operatorname{SO}(Q)` the
+nontrivial class is instead witnessed by the product of a reflection in a vector of negative value
+with a reflection in a vector of positive value, which has determinant one.
 
 For a positive definite form every invertible value is a positive real number, hence a square, so
-`orthogonalSpinorNorm_eq_one_of_posDef` makes the orthogonal spinor norm trivial and
-`spinorNorm_eq_one_of_posDef` restricts it to `SO(Q)`. A negative definite form takes negative
-values on every nonzero vector, so a reflection contributes the square class of `-1`, which is
-also the determinant square class of a reflection: the two maps agree, and the spinor norm on
-`SO(Q)` is trivial since every isometry of `SO(Q)` has determinant one.
+{name (full := CliffordAlgebra.orthogonalSpinorNorm_eq_one_of_posDef)}`orthogonalSpinorNorm_eq_one_of_posDef`
+makes the orthogonal spinor norm trivial and
+{forward (full := CliffordAlgebra.spinorNorm_eq_one_of_posDef)}`spinorNorm_eq_one_of_posDef`
+restricts it to $`\operatorname{SO}(Q)`. A negative definite form takes negative values on every
+nonzero vector, so a reflection contributes the square class of $`-1`, which is also the determinant
+square class of a reflection: the two maps agree, and the spinor norm on $`\operatorname{SO}(Q)` is
+trivial since every isometry of $`\operatorname{SO}(Q)` has determinant one.
 
-As soon as the form takes a negative value the spinor norm on `O(Q)` is surjective, and an
-indefinite form, which takes values of both signs, has surjective spinor norm on `SO(Q)` as well.
+As soon as the form takes a negative value the spinor norm on $`O(Q)` is surjective, and an
+indefinite form, which takes values of both signs, has surjective spinor norm on
+$`\operatorname{SO}(Q)` as well.
 
 ## Main results
 
-* `CliffordAlgebra.spinorNorm_eq_one_of_posDef`: the positive definite case on `SO(Q)`.
-* `CliffordAlgebra.orthogonalSpinorNorm_eq_orthogonalDetSquareClass_of_negDef` and
-  `CliffordAlgebra.spinorNorm_eq_one_of_negDef`: the negative definite case, the determinant square
-  class on `O(Q)` and the trivial map on `SO(Q)`.
-* `CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_negDef`: the Spin action is onto `SO(Q)`
-  for a negative definite form.
-* `CliffordAlgebra.orthogonalSpinorNorm_surjective_of_negValue` and
-  `CliffordAlgebra.spinorNorm_surjective_of_indefinite`: surjectivity on `O(Q)` as soon as the form
-  takes a negative value, and on `SO(Q)` for an indefinite form.
-* `CliffordAlgebra.index_range_spinToSpecialOrthogonal_of_indefinite`: since the Spin image is the
-  kernel of the spinor norm, it has index two in `SO(Q)` for an indefinite form.
+* {forward}`CliffordAlgebra.spinorNorm_eq_one_of_posDef`: the positive definite case on
+  $`\operatorname{SO}(Q)`.
+* {forward}`CliffordAlgebra.orthogonalSpinorNorm_eq_orthogonalDetSquareClass_of_negDef` and
+  {forward}`CliffordAlgebra.spinorNorm_eq_one_of_negDef`: the negative definite case, the
+  determinant square class on $`O(Q)` and the trivial map on $`\operatorname{SO}(Q)`.
+* {forward}`CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_negDef`: the Spin action is onto
+  $`\operatorname{SO}(Q)` for a negative definite form.
+* {forward}`CliffordAlgebra.orthogonalSpinorNorm_surjective_of_negValue` and
+  {forward}`CliffordAlgebra.spinorNorm_surjective_of_indefinite`: surjectivity on $`O(Q)` as soon as
+  the form takes a negative value, and on $`\operatorname{SO}(Q)` for an indefinite form.
+* {forward}`CliffordAlgebra.index_range_spinToSpecialOrthogonal_of_indefinite`: since the Spin image
+  is the kernel of the spinor norm, it has index two in $`\operatorname{SO}(Q)` for an indefinite
+  form.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 
-Together the results describe the real square-class image of both spinor norms: on `O(Q)` it is
-trivial for a positive definite form, the determinant square class for a negative definite form,
-and everything as soon as the form takes a negative value, while on `SO(Q)` it is trivial for a
-definite form and everything for an indefinite form. The split by signature is the point: on
-`SO(Q)` the image of a definite form of positive dimension is not all square classes, whereas on
-`O(Q)` a negative definite form of positive dimension already has full image, because it takes a
-negative value.
+Together the results describe the real square-class image of both spinor norms: on $`O(Q)` it is
+trivial for a positive definite form, the determinant square class for a negative definite form, and
+everything as soon as the form takes a negative value, while on $`\operatorname{SO}(Q)` it is
+trivial for a definite form and everything for an indefinite form. The split by signature is the
+point: on $`\operatorname{SO}(Q)` the image of a definite form of positive dimension is not all
+square classes, whereas on $`O(Q)` a negative definite form of positive dimension already has full
+image, because it takes a negative value.
 -/
 
 public section
@@ -81,7 +89,7 @@ private theorem lt_neg_of_negPosDef_invertible {Q : QuadraticForm ℝ V} (hneg :
   linarith
 
 omit [FiniteDimensional ℝ V] in
-/-- The square class of the unit of a negative real value is the class of `-1`. -/
+/-- The square class of the unit of a negative real value is the class of $`-1`. -/
 private theorem squareClass_eq_neg_one_of_lt_zero {Q : QuadraticForm ℝ V} {v : V}
     [Invertible (Q v)] (hv : Q v < 0) :
     squareClass (unitOfInvertible (Q v) : ℝˣ) = squareClass (-1 : ℝˣ) :=
@@ -109,7 +117,7 @@ theorem spinorNorm_eq_one_of_posDef (Q : QuadraticForm ℝ V) (hQ : Q.PosDef) :
   rw [spinorNorm_apply, orthogonalSpinorNorm_eq_one_of_posDef Q hQ]
   simp only [MonoidHom.one_apply]
 
-/-- For a negative definite real quadratic form the spinor norm on `O(Q)` is the square class of
+/-- For a negative definite real quadratic form the spinor norm on $`O(Q)` is the square class of
 the determinant, which is trivial on the isometries of determinant one. -/
 @[simp]
 theorem orthogonalSpinorNorm_eq_orthogonalDetSquareClass_of_negDef (Q : QuadraticForm ℝ V)
@@ -124,8 +132,8 @@ theorem orthogonalSpinorNorm_eq_orthogonalDetSquareClass_of_negDef (Q : Quadrati
     QuadraticMap.coe_reflectionOrthogonal, QuadraticMap.det_reflection,
     squareClassHom_eq_iff, squareClass_eq_neg_one_of_lt_zero (lt_neg_of_negPosDef_invertible hneg)]
 
-/-- The spinor norm of a negative definite real quadratic form is trivial on `SO(Q)`, where every
-isometry has determinant one. -/
+/-- The spinor norm of a negative definite real quadratic form is trivial on
+$`\operatorname{SO}(Q)`, where every isometry has determinant one. -/
 @[simp]
 theorem spinorNorm_eq_one_of_negDef (Q : QuadraticForm ℝ V) (hneg : (-Q).PosDef) :
     spinorNorm Q ((QuadraticMap.nondegenerate_neg Q).mp hneg.anisotropic.nondegenerate) = 1 := by
@@ -147,7 +155,7 @@ theorem spinToSpecialOrthogonal_surjective_of_negDef
     spinorNorm_eq_one_of_negDef Q hneg]
   exact MonoidHom.ker_one
 
-/-- The spinor norm of a real quadratic form taking a negative value is surjective on `O(Q)`.
+/-- The spinor norm of a real quadratic form taking a negative value is surjective on $`O(Q)`.
 This holds in particular for a negative definite form of positive dimension and for an indefinite
 form. -/
 theorem orthogonalSpinorNorm_surjective_of_negValue (Q : QuadraticForm ℝ V) (hQ : Q.Nondegenerate)
@@ -162,8 +170,8 @@ theorem orthogonalSpinorNorm_surjective_of_negValue (Q : QuadraticForm ℝ V) (h
   · exact ⟨1, by rw [h, map_one]⟩
   · exact ⟨QuadraticMap.reflectionOrthogonal Q v, by rw [h, hval]⟩
 
-/-- The spinor norm of an indefinite real quadratic form is surjective on `SO(Q)`, so every square
-class is the spinor norm of a determinant-one isometry. -/
+/-- The spinor norm of an indefinite real quadratic form is surjective on $`\operatorname{SO}(Q)`,
+so every square class is the spinor norm of a determinant-one isometry. -/
 theorem spinorNorm_surjective_of_indefinite (Q : QuadraticForm ℝ V) (hQ : Q.Nondegenerate)
     (hpos : ∃ v, 0 < Q v) (hneg : ∃ v, Q v < 0) : Function.Surjective (spinorNorm Q hQ) := by
   let _ : Invertible (2 : ℝ) := invertibleOfNonzero two_ne_zero
@@ -203,8 +211,8 @@ theorem spinorNorm_surjective_of_indefinite (Q : QuadraticForm ℝ V) (hQ : Q.No
       V ≃ₗ[ℝ] V), hso⟩, ?_⟩
     rw [spinorNorm_apply, hkey, h, hval]
 
-/-- **The real Spin image has index two in `SO(Q)`** for an indefinite form: the spinor norm is
-then onto the two real square classes. -/
+/-- *The real Spin image has index two in $`\operatorname{SO}(Q)`* for an indefinite form: the
+spinor norm is then onto the two real square classes. -/
 theorem index_range_spinToSpecialOrthogonal_of_indefinite (Q : QuadraticForm ℝ V)
     (hQ : Q.Nondegenerate) (hpos : ∃ v, 0 < Q v) (hneg : ∃ v, Q v < 0) :
     (spinToSpecialOrthogonal Q).range.index = 2 := by

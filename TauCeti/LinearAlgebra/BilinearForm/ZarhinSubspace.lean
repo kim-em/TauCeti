@@ -12,60 +12,71 @@ public import TauCeti.LinearAlgebra.Matrix.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import TauCeti.LinearAlgebra.BilinearForm.Isotropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zarhin's quaternion construction
 
-Let `e` be a bilinear form on a module `V` over a commutative ring `k`, let `W` be a submodule of
-`V` with orthogonal `W^⊥`, and let `u` be a square matrix indexed by a finite type `ι` with
-`uᵀ * u = -1`. Square matrices act on `V^ι = ι → V` through their coefficients
-(`Matrix.Module.matrixModule`), and `V^ι` and `V^ι × V^ι` carry the orthogonal-sum forms
-`∑ᵢ e (x i) (y i)` (`LinearMap.BilinForm.pi`) and its block-diagonal double
-(`LinearMap.BilinForm.prod`). *Zarhin's subspace* is
-`W₁ = {(x, u • x) : x ∈ W^ι} + {(y, -u • y) : y ∈ (W^⊥)^ι} ⊆ V^ι × V^ι`.
+Let $`e` be a bilinear form on a module $`V` over a commutative ring $`k`, let $`W` be a submodule
+of $`V` with orthogonal $`W^{\perp}`, and let $`u` be a square matrix indexed by a finite type
+$`\iota` with $`u^T \cdot u = -1`. Square matrices act on $`V^{\iota} = \iota \to V` through their
+coefficients ({name}`Matrix.Module.matrixModule`), and $`V^{\iota}` and
+$`V^{\iota} \times V^{\iota}` carry the orthogonal-sum forms $`\sum_i e(x(i), y(i))`
+({name}`LinearMap.BilinForm.pi`) and its block-diagonal double ({name}`LinearMap.BilinForm.prod`).
+_Zarhin's subspace_ is
+$`W_1 = \{(x, u \cdot x) : x \in W^{\iota}\} + \{(y, -u \cdot y) : y \in (W^{\perp})^{\iota}\} \subseteq V^{\iota} \times V^{\iota}`.
 
 Its properties:
 
-* if `e` is reflexive, `W₁` is isotropic, in every characteristic;
-* a similitude of `e` mapping `W` onto itself, or a group acting on `V` by similitudes and
-  preserving `W`, preserves `W₁` under the diagonal action;
-* if `2` is invertible, the two graphs meet only in zero (`Matrix.disjoint_piGraph_neg`), and the
-  linear map `(s, t) ↦ ½ (s - uᵀ • t) = ½ (s + u⁻¹ • t)` maps `W₁` onto `W^ι`;
-* if moreover `k` is a field, `V` is finite-dimensional and `e` is nondegenerate,
-  `dim W₁ = card ι * dim V`, half the dimension of `V^ι × V^ι`, so `W₁` is Lagrangian when `e` is
-  also reflexive.
+* if $`e` is reflexive, $`W_1` is isotropic, in every characteristic;
+* a similitude of $`e` mapping $`W` onto itself, or a group acting on $`V` by similitudes and
+  preserving $`W`, preserves $`W_1` under the diagonal action;
+* if $`2` is invertible, the two graphs meet only in zero ({name}`Matrix.disjoint_piGraph_neg`), and
+  the linear map $`(s, t) \mapsto \frac{1}{2} (s - u^T \cdot t) = \frac{1}{2} (s + u^{-1} \cdot t)`
+  maps $`W_1` onto $`W^{\iota}`;
+* if moreover $`k` is a field, $`V` is finite-dimensional and $`e` is nondegenerate,
+  $`\dim W_1 = \operatorname{card} \iota \cdot \dim V`, half the dimension of
+  $`V^{\iota} \times V^{\iota}`, so $`W_1` is Lagrangian when $`e` is also reflexive.
 
-The isotropy rests on the adjunction `∑ᵢ e ((u • x) i) (y i) = ∑ᵢ e (x i) ((uᵀ • y) i)`
-(`LinearMap.BilinForm.pi_matrix_smul_left_eq_transpose_smul_right`): the
-pairing of `(x + y, u • (x - y))` with `(x' + y', u • (x' - y'))` is
-`e(x + y, x' + y') - e(x - y, x' - y') = 2 e(x, y') + 2 e(y, x')`, which vanishes because `W` and
-`W^⊥` are orthogonal. The graph sum is direct because `u • x = -u • x` forces `2 • u • x = 0`;
-without `2` invertible this fails, and over `𝔽₂` with `u = 1` the two graphs coincide.
+The isotropy rests on the adjunction
+$`\sum_i e((u \cdot x)(i), y(i)) = \sum_i e(x(i), (u^T \cdot y)(i))`
+({name}`LinearMap.BilinForm.pi_matrix_smul_left_eq_transpose_smul_right`): the pairing of
+$`(x + y, u \cdot (x - y))` with $`(x' + y', u \cdot (x' - y'))` is
+$`e(x + y, x' + y') - e(x - y, x' - y') = 2 e(x, y') + 2 e(y, x')`, which vanishes because $`W` and
+$`W^{\perp}` are orthogonal. The graph sum is direct because $`u \cdot x = -u \cdot x` forces
+$`2 \cdot u \cdot x = 0`; without $`2` invertible this fails, and over $`\mathbb{F}_2` with $`u = 1`
+the two graphs coincide.
 
-For a quaternion `a` with `normSq a = -1`, the matrix `u` of right multiplication by `a` in the
-basis `1, i, j, k` satisfies `uᵀ * u = -1` (`Quaternion.transpose_mul_toMatrix_mulRight`), so
-`ι = Fin 4` and four elements of `k` whose squares sum to `-1` supply `u`. Faltings uses this
-construction for an alternating form on a finite-dimensional vector space over `ℚ_l`, where such
-elements exist for every prime `l`: it turns an arbitrary Galois-stable subspace `W` of the
-rational Tate module into a Galois-stable maximal isotropic subspace of the eighth power, from
-which `W` is recovered by the linear map above.
+For a quaternion $`a` with $`\operatorname{normSq}(a) = -1`, the matrix $`u` of right multiplication
+by $`a` in the basis $`1, i, j, k` satisfies $`u^T \cdot u = -1`
+({name (scope := "TauCeti.Algebra.Quaternion.MulMatrix")}`Quaternion.transpose_mul_toMatrix_mulRight`),
+so {forward_lean}`ι = Fin 4` and four elements of $`k` whose squares sum to $`-1` supply $`u`.
+Faltings uses this construction for an alternating form on a finite-dimensional vector space over
+$`\mathbb{Q}_l`, where such elements exist for every prime $`l`: it turns an arbitrary Galois-stable
+subspace $`W` of the rational Tate module into a Galois-stable maximal isotropic subspace of the
+eighth power, from which $`W` is recovered by the linear map above.
 
 ## Main results
 
-* `LinearMap.BilinForm.zarhinSubspace`, `LinearMap.BilinForm.mem_zarhinSubspace_iff`: Zarhin's
-  subspace, whose elements are the pairs `(x + y, u • (x - y))` with `x ∈ W^ι`, `y ∈ (W^⊥)^ι`.
-* `LinearMap.BilinForm.zarhinSubspace_le_orthogonal`: Zarhin's subspace is isotropic.
-* `LinearMap.BilinForm.map_zarhinSubspace_le`,
-  `LinearMap.BilinForm.map_zarhinSubspace_le_of_representation`: stability under similitudes.
-* `LinearMap.BilinForm.map_zarhinSubspace_eq_pi`: recovery of `W^ι`.
-* `LinearMap.BilinForm.finrank_zarhinSubspace`: `dim W₁ = card ι * dim V`.
-* `LinearMap.BilinForm.zarhinSubspace_eq_orthogonal`: Zarhin's subspace is Lagrangian.
+* {forward}`LinearMap.BilinForm.zarhinSubspace`,
+  {forward}`LinearMap.BilinForm.mem_zarhinSubspace_iff`: Zarhin's subspace, whose elements are the
+  pairs $`(x + y, u \cdot (x - y))` with $`x \in W^{\iota}`, $`y \in (W^{\perp})^{\iota}`.
+* {forward}`LinearMap.BilinForm.zarhinSubspace_le_orthogonal`: Zarhin's subspace is isotropic.
+* {forward}`LinearMap.BilinForm.map_zarhinSubspace_le`,
+  {forward}`LinearMap.BilinForm.map_zarhinSubspace_le_of_representation`: stability under
+  similitudes.
+* {forward}`LinearMap.BilinForm.map_zarhinSubspace_eq_pi`: recovery of $`W^{\iota}`.
+* {forward}`LinearMap.BilinForm.finrank_zarhinSubspace`:
+  $`\dim W_1 = \operatorname{card} \iota \cdot \dim V`.
+* {forward}`LinearMap.BilinForm.zarhinSubspace_eq_orthogonal`: Zarhin's subspace is Lagrangian.
 
 ## References
 
-* G. Faltings, *Endlichkeitssätze für abelsche Varietäten über Zahlkörpern*, Invent. Math. 73
+* G. Faltings, _Endlichkeitssätze für abelsche Varietäten über Zahlkörpern_, Invent. Math. 73
   (1983), §5, p. 361.
-* J. S. Milne, *Abelian varieties*, course notes (2008), I Theorem 13.12 and IV §2.
+* J. S. Milne, _Abelian varieties_, course notes (2008), I Theorem 13.12 and IV §2.
 -/
 
 public section
@@ -79,14 +90,15 @@ section CommRing
 
 variable {ι k V : Type*} [Fintype ι] [DecidableEq ι] [CommRing k] [AddCommGroup V] [Module k V]
 
-/-- Zarhin's subspace of `V^ι × V^ι` attached to a form `e`, a square matrix `u` and a
-submodule `W`: the sum of the graph of `u` over `W^ι` and the graph of `-u` over `(W^⊥)^ι`. -/
+/-- Zarhin's subspace of $`V^{\iota} \times V^{\iota}` attached to a form {lean}`e`, a square matrix
+{lean}`u` and a submodule {lean}`W`: the sum of the graph of {lean}`u` over $`W^{\iota}` and the
+graph of $`-u` over $`(W^{\perp})^{\iota}`. -/
 def zarhinSubspace (e : LinearMap.BilinForm k V) (u : Matrix ι ι k) (W : Submodule k V) :
     Submodule k ((ι → V) × (ι → V)) :=
   u.piGraph W ⊔ (-u).piGraph (e.orthogonal W)
 
-/-- The elements of Zarhin's subspace are the pairs `(x + y, u • (x - y))` with `x ∈ W^ι` and
-`y ∈ (W^⊥)^ι`. -/
+/-- The elements of Zarhin's subspace are the pairs $`(x + y, u \cdot (x - y))` with
+$`x \in W^{\iota}` and $`y \in (W^{\perp})^{\iota}`. -/
 theorem mem_zarhinSubspace_iff {e : LinearMap.BilinForm k V} {u : Matrix ι ι k}
     {W : Submodule k V} {p : (ι → V) × (ι → V)} :
     p ∈ e.zarhinSubspace u W ↔ ∃ x y : ι → V, (∀ i, x i ∈ W) ∧ (∀ i, y i ∈ e.orthogonal W) ∧
@@ -102,8 +114,8 @@ theorem mem_zarhinSubspace_iff {e : LinearMap.BilinForm k V} {u : Matrix ι ι k
       Matrix.mem_piGraph_iff.mpr ⟨hy, rfl⟩, Prod.ext rfl ?_⟩
     simp [sub_eq_add_neg]
 
-/-- **Isotropy of Zarhin's subspace.** If `e` is reflexive and `uᵀ * u = -1`, Zarhin's subspace
-is isotropic for the orthogonal-sum form on `V^ι × V^ι`. -/
+/-- *Isotropy of Zarhin's subspace.* If {lean}`e` is reflexive and $`u^T \cdot u = -1`, Zarhin's
+subspace is isotropic for the orthogonal-sum form on $`V^{\iota} \times V^{\iota}`. -/
 theorem zarhinSubspace_le_orthogonal {e : LinearMap.BilinForm k V} (he : e.IsRefl)
     {u : Matrix ι ι k} (hu : uᵀ * u = -1) (W : Submodule k V) :
     e.zarhinSubspace u W ≤ ((pi fun _ : ι ↦ e).prod (pi fun _ : ι ↦ e)).orthogonal
@@ -121,8 +133,9 @@ theorem zarhinSubspace_le_orthogonal {e : LinearMap.BilinForm k V} (he : e.IsRef
   simp only [map_add, map_sub, map_neg, LinearMap.add_apply, LinearMap.sub_apply]
   linear_combination 2 * hxy + 2 * hyx
 
-/-- **Recovery of `W^ι`.** When `2` is invertible and `uᵀ * u = -1`, the linear map
-`(s, t) ↦ ½ (s - uᵀ • t)`, that is `(s, t) ↦ ½ (s + u⁻¹ • t)`, maps Zarhin's subspace onto `W^ι`. -/
+/-- *Recovery of $`W^{\iota}`.* When $`2` is invertible and $`u^T \cdot u = -1`, the linear map
+$`(s, t) \mapsto \frac{1}{2} (s - u^T \cdot t)`, that is
+$`(s, t) \mapsto \frac{1}{2} (s + u^{-1} \cdot t)`, maps Zarhin's subspace onto $`W^{\iota}`. -/
 theorem map_zarhinSubspace_eq_pi [Invertible (2 : k)] (e : LinearMap.BilinForm k V)
     {u : Matrix ι ι k} (hu : uᵀ * u = -1) (W : Submodule k V) :
     (e.zarhinSubspace u W).map (⅟(2 : k) • (LinearMap.fst k (ι → V) (ι → V) -
@@ -145,9 +158,9 @@ theorem map_zarhinSubspace_eq_pi [Invertible (2 : k)] (e : LinearMap.BilinForm k
     refine ⟨(z + 0, u • (z - 0)), mem_zarhinSubspace_iff.mpr ⟨z, 0, fun i ↦ hz i trivial,
       fun _ ↦ (e.orthogonal W).zero_mem, rfl⟩, key z 0⟩
 
-/-- **Stability of Zarhin's subspace.** A similitude `g` of `e` that maps `W` onto itself
-preserves Zarhin's subspace under its diagonal action on `V^ι × V^ι`. The similitude factor `c`
-may be zero. -/
+/-- *Stability of Zarhin's subspace.* A similitude {lean}`g` of {lean}`e` that maps {lean}`W` onto
+itself preserves Zarhin's subspace under its diagonal action on $`V^{\iota} \times V^{\iota}`. The
+similitude factor {lean}`c` may be zero. -/
 theorem map_zarhinSubspace_le {e : LinearMap.BilinForm k V} (u : Matrix ι ι k)
     {W : Submodule k V} {g : V →ₗ[k] V} {c : k} (hg : ∀ x y, e (g x) (g y) = c * e x y)
     (hW : W.map g = W) :
@@ -165,8 +178,9 @@ theorem map_zarhinSubspace_le {e : LinearMap.BilinForm k V} (u : Matrix ι ι k)
     ext i
     simp [Matrix.Module.smul_apply]
 
-/-- **Stability of Zarhin's subspace under a group.** If a group acts on `V` by similitudes of `e`
-and preserves `W`, it preserves Zarhin's subspace under the diagonal action on `V^ι × V^ι`. -/
+/-- *Stability of Zarhin's subspace under a group.* If a group acts on {lean}`V` by similitudes of
+{lean}`e` and preserves {lean}`W`, it preserves Zarhin's subspace under the diagonal action on
+$`V^{\iota} \times V^{\iota}`. -/
 theorem map_zarhinSubspace_le_of_representation {G : Type*} [Group G]
     {e : LinearMap.BilinForm k V} (u : Matrix ι ι k) {W : Submodule k V}
     {ρ : Representation k G V} {c : G → k} (hρ : ∀ σ x y, e (ρ σ x) (ρ σ y) = c σ * e x y)
@@ -185,9 +199,9 @@ section Field
 variable {ι k V : Type*} [Fintype ι] [DecidableEq ι] [Field k] [AddCommGroup V] [Module k V]
   [FiniteDimensional k V]
 
-/-- **Dimension of Zarhin's subspace.** If `2` is invertible, `e` is nondegenerate and
-`uᵀ * u = -1`, Zarhin's subspace has dimension `card ι * dim V`, half the dimension of
-`V^ι × V^ι`. -/
+/-- *Dimension of Zarhin's subspace.* If $`2` is invertible, {lean}`e` is nondegenerate and
+$`u^T \cdot u = -1`, Zarhin's subspace has dimension $`\operatorname{card} \iota \cdot \dim V`, half
+the dimension of $`V^{\iota} \times V^{\iota}`. -/
 theorem finrank_zarhinSubspace [Invertible (2 : k)] {e : LinearMap.BilinForm k V}
     (he : e.Nondegenerate) {u : Matrix ι ι k} (hu : uᵀ * u = -1) (W : Submodule k V) :
     finrank k (e.zarhinSubspace u W) = Fintype.card ι * finrank k V := by
@@ -198,9 +212,9 @@ theorem finrank_zarhinSubspace [Invertible (2 : k)] {e : LinearMap.BilinForm k V
     Matrix.finrank_piGraph, Matrix.finrank_piGraph, finrank_orthogonal he] at h
   rw [zarhinSubspace, h, ← mul_add, Nat.add_sub_cancel' (Submodule.finrank_le W)]
 
-/-- **Zarhin's subspace is Lagrangian.** If `2` is invertible, `e` is reflexive and nondegenerate
-and `uᵀ * u = -1`, Zarhin's subspace is its own orthogonal for the orthogonal-sum form on
-`V^ι × V^ι`. -/
+/-- *Zarhin's subspace is Lagrangian.* If $`2` is invertible, {lean}`e` is reflexive and
+nondegenerate and $`u^T \cdot u = -1`, Zarhin's subspace is its own orthogonal for the
+orthogonal-sum form on $`V^{\iota} \times V^{\iota}`. -/
 theorem zarhinSubspace_eq_orthogonal [Invertible (2 : k)] {e : LinearMap.BilinForm k V}
     (he : e.IsRefl) (hnd : e.Nondegenerate) {u : Matrix ι ι k} (hu : uᵀ * u = -1)
     (W : Submodule k V) :

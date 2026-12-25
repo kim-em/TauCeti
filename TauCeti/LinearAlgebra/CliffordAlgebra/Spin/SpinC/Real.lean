@@ -8,28 +8,32 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinC.Basic
 
-/-!
-# The group `Spinᶜ(n)` of the standard form on `ℝⁿ`
+set_option doc.verso true
 
-This file specializes the group `Spinᶜ(Q)` (`CliffordAlgebra.spinCGroup`) to the standard
-positive-definite form on `ℝⁿ`, as `Spin(n)` (`CliffordAlgebra.realCliffordSpinGroupZero`)
-specializes `Spin(Q)`.
+/-!
+# The group $`\operatorname{Spin}^c(n)` of the standard form on $`\mathbb{R}^n`
+
+This file specializes the group $`\operatorname{Spin}^c(Q)` ({name}`CliffordAlgebra.spinCGroup`) to
+the standard positive-definite form on $`\mathbb{R}^n`, as $`\operatorname{Spin}(n)`
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Basic")}`CliffordAlgebra.realCliffordSpinGroupZero`)
+specializes $`\operatorname{Spin}(Q)`.
 
 ## Main definitions
 
-* `CliffordAlgebra.realCliffordSpinCGroupZero n`: the group `Spinᶜ(n)` of the standard
-  positive-definite form on `ℝⁿ`.
+* {forward}`CliffordAlgebra.realCliffordSpinCGroupZero` $`n`: the group $`\operatorname{Spin}^c(n)`
+  of the standard positive-definite form on $`\mathbb{R}^n`.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Appendix D.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Appendix D.
 -/
 
 public section
 
 namespace CliffordAlgebra
 
-/-- **The group `Spinᶜ(n)`** of the standard positive-definite form on `ℝⁿ`, for `n ≥ 1`. -/
+/-- *The group $`\operatorname{Spin}^c(n)`* of the standard positive-definite form on
+$`\mathbb{R}^n`, for $`n \ge 1`. -/
 abbrev realCliffordSpinCGroupZero (n : ℕ) [NeZero n] : Type :=
   spinCGroup (TauCeti.realCliffordForm n 0) (TauCeti.nondegenerate_realCliffordForm n 0).ne_zero
 

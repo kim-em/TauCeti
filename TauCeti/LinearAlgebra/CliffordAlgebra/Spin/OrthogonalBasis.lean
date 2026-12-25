@@ -7,31 +7,34 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.OrthogonalBasis
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vector action of signed even basis monomials
 
-Let `b` be an orthogonal basis of a quadratic space `(M, Q)` and let `e_s` be the Clifford basis
-monomial of a finite index set `s` (`CliffordAlgebra.basis`). When `s` has even cardinality, a
-generator `ι Q (b i)` crosses `e_s` with the sign `-1` if `i ∈ s` and `1` otherwise
-(`CliffordAlgebra.basis_mul_ι_of_even_card`). So a Spin element `g = ±e_s` acts on the quadratic
-space diagonally in the basis `b`: it negates the basis vectors `b i` with `i ∈ s` and fixes the
-others. In coordinates, it multiplies the coordinate at `i` by `-1` for `i ∈ s` and by `1`
-otherwise.
+Let $`b` be an orthogonal basis of a quadratic space $`(M, Q)` and let $`e_s` be the Clifford basis
+monomial of a finite index set $`s` ({name}`CliffordAlgebra.basis`). When $`s` has even cardinality,
+a generator $`\iota_Q(b(i))` crosses $`e_s` with the sign $`-1` if $`i \in s` and $`1` otherwise
+({name}`CliffordAlgebra.basis_mul_ι_of_even_card`). So a Spin element $`g = \pm e_s` acts on the
+quadratic space diagonally in the basis $`b`: it negates the basis vectors $`b(i)` with $`i \in s`
+and fixes the others. In coordinates, it multiplies the coordinate at $`i` by $`-1` for $`i \in s`
+and by $`1` otherwise.
 
 These diagonal sign actions describe the Spin elements that are signed basis monomials, for
-instance the elements of finite elementary abelian `2`-subgroups of Spin groups built from
+instance the elements of finite elementary abelian $`2`-subgroups of Spin groups built from
 orthogonal bases.
 
 ## Main results
 
-* `CliffordAlgebra.spinVectorAction_basis_of_coe_eq`: a Spin element `g = ±e_s` with `s` of even
-  cardinality acts on `b i` by `-1` when `i ∈ s` and by `1` otherwise.
-* `CliffordAlgebra.basis_repr_spinVectorAction_of_coe_eq`: the same action in coordinates.
+* {forward}`CliffordAlgebra.spinVectorAction_basis_of_coe_eq`: a Spin element $`g = \pm e_s` with
+  $`s` of even cardinality acts on $`b(i)` by $`-1` when $`i \in s` and by $`1` otherwise.
+* {forward}`CliffordAlgebra.basis_repr_spinVectorAction_of_coe_eq`: the same action in coordinates.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -41,9 +44,9 @@ namespace CliffordAlgebra
 variable {R M I : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Invertible (2 : R)]
   [LinearOrder I] {Q : QuadraticForm R M} {b : Module.Basis I R M}
 
-/-- **A signed even basis monomial acts diagonally on an orthogonal basis**: for an orthogonal
-basis `b` and a Spin element `g = ±e_s` with `s` of even cardinality, `g` acts on `b i` by `-1`
-when `i ∈ s` and by `1` otherwise. -/
+/-- *A signed even basis monomial acts diagonally on an orthogonal basis*: for an orthogonal basis
+{lean}`b` and a Spin element $`g = \pm e_s` with {lean}`s` of even cardinality, {lean}`g` acts on
+{lean}`b i` by $`-1` when $`i \in s` and by $`1` otherwise. -/
 theorem spinVectorAction_basis_of_coe_eq (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
     {g : spinGroup Q} {s : Finset I} (hs : Even s.card)
     (hg : (g : CliffordAlgebra Q) = basis Q b s ∨ (g : CliffordAlgebra Q) = -basis Q b s)
@@ -55,9 +58,9 @@ theorem spinVectorAction_basis_of_coe_eq (hb : (QuadraticMap.associated Q).IsOrt
   · exact basis_mul_ι_of_even_card hb hs i
   · rw [neg_mul, mul_neg, basis_mul_ι_of_even_card hb hs i, smul_neg]
 
-/-- **A signed even basis monomial acts diagonally in coordinates**: for an orthogonal basis `b`
-and a Spin element `g = ±e_s` with `s` of even cardinality, the `i`-th coordinate of `g • v` is
-`-1` or `1` times that of `v`, according as `i ∈ s` or not. -/
+/-- *A signed even basis monomial acts diagonally in coordinates*: for an orthogonal basis {lean}`b`
+and a Spin element $`g = \pm e_s` with {lean}`s` of even cardinality, the {lean}`i`-th coordinate of
+$`g \cdot v` is $`-1` or $`1` times that of {lean}`v`, according as $`i \in s` or not. -/
 theorem basis_repr_spinVectorAction_of_coe_eq (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
     {g : spinGroup Q} {s : Finset I} (hs : Even s.card)
     (hg : (g : CliffordAlgebra Q) = basis Q b s ∨ (g : CliffordAlgebra Q) = -basis Q b s)

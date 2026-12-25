@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Inversion
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Vectors
 public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
 import TauCeti.RingTheory.GradedAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector generators of the Lipschitz group
@@ -16,21 +19,23 @@ import TauCeti.RingTheory.GradedAlgebra.Basic
 This file packages a vector of invertible quadratic norm as a Clifford-algebra unit and records
 the corresponding generator membership and inverse coercion facts, together with the triviality
 of the Lipschitz group of the zero module.  The twisted-conjugation action itself is defined in
-`Lipschitz.Action`.
+the companion Lipschitz action file.
 
 Since the generators are vectors, and the inverse of a homogeneous unit is homogeneous, every
-element of the Lipschitz group is homogeneous for the `ℤ/2`-grading `CliffordAlgebra.evenOdd` of
-the Clifford algebra.
+element of the Lipschitz group is homogeneous for the $`\mathbb{Z}/2`-grading
+{name}`CliffordAlgebra.evenOdd` of the Clifford algebra.
 
 ## Main definitions
 
-* `CliffordAlgebra.unitι Q v` is the unit represented by a vector `v` of invertible norm.
-* `CliffordAlgebra.unitι_mem_lipschitzGroup` records that this unit generates the Lipschitz group.
-* `CliffordAlgebra.coe_unitι_inv` computes its inverse as a vector.
-* `CliffordAlgebra.lipschitzGroup_eq_bot` records that the Lipschitz group of the zero module is
-  trivial.
-* `lipschitzGroup.exists_mem_evenOdd`: every element of the Lipschitz group is homogeneous of
-  some parity.
+* {forward}`CliffordAlgebra.unitι` applied to $`Q` and $`v` is the unit represented by a vector $`v`
+  of invertible norm.
+* {forward}`CliffordAlgebra.unitι_mem_lipschitzGroup` records that this unit generates the Lipschitz
+  group.
+* {forward}`CliffordAlgebra.coe_unitι_inv` computes its inverse as a vector.
+* {forward}`CliffordAlgebra.lipschitzGroup_eq_bot` records that the Lipschitz group of the zero
+  module is trivial.
+* {forward}`lipschitzGroup.exists_mem_evenOdd`: every element of the Lipschitz group is homogeneous
+  of some parity.
 -/
 
 public section
@@ -54,7 +59,7 @@ theorem coe_unitι (v : M) [Invertible (Q v)] : (unitι Q v : CliffordAlgebra Q)
   rw [unitι]
   rfl
 
-/-- The inverse of a vector of invertible norm `v` is the vector `⅟(Q v) • v`. -/
+/-- The inverse of a vector of invertible norm {lean}`v` is the vector {lean}`⅟(Q v) • v`. -/
 @[simp]
 theorem coe_unitι_inv (v : M) [Invertible (Q v)] :
     (((unitι Q v)⁻¹ : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q) = ι Q (⅟(Q v) • v) := by
@@ -67,7 +72,7 @@ theorem unitι_mem_lipschitzGroup (v : M) [Invertible (Q v)] : unitι Q v ∈ li
   unfold lipschitzGroup
   exact Subgroup.subset_closure ⟨v, (coe_unitι v).symm⟩
 
-/-- The Lipschitz group of a quadratic form on the zero module is trivial: its only vector is `0`,
+/-- The Lipschitz group of a quadratic form on the zero module is trivial: its only vector is $`0`,
 which is not a unit unless the Clifford algebra is itself trivial. -/
 theorem lipschitzGroup_eq_bot [Subsingleton M] : lipschitzGroup Q = ⊥ := by
   rw [lipschitzGroup, Subgroup.closure_eq_bot_iff]
@@ -77,9 +82,9 @@ theorem lipschitzGroup_eq_bot [Subsingleton M] : lipschitzGroup Q = ⊥ := by
     rw [← x.mul_inv, ← hm, zero_mul])
   exact Subsingleton.elim x 1
 
-/-- **Elements of the Lipschitz group are homogeneous.** Every element of the Lipschitz group lies
-in one of the two pieces of the `ℤ/2`-grading of the Clifford algebra, being a product of vectors
-and their inverses. -/
+/-- *Elements of the Lipschitz group are homogeneous.* Every element of the Lipschitz group lies in
+one of the two pieces of the $`\mathbb{Z}/2`-grading of the Clifford algebra, being a product of
+vectors and their inverses. -/
 theorem _root_.lipschitzGroup.exists_mem_evenOdd {x : (CliffordAlgebra Q)ˣ}
     (hx : x ∈ lipschitzGroup Q) : ∃ p : ZMod 2, (x : CliffordAlgebra Q) ∈ evenOdd Q p := by
   induction hx using Subgroup.closure_induction'' with

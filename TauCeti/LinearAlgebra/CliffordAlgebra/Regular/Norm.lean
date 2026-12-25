@@ -7,22 +7,25 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Regular.Metric
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar-part norm on real regular Clifford modules
 
-For a negative definite real quadratic form, `CliffordAlgebra.regularNorm` is the
+For a negative definite real quadratic form, {forward}`CliffordAlgebra.regularNorm` is the
 Euclidean norm associated to the intrinsic scalar-part metric. It is independent of a
 frame, invariant under quadratic isometries and left Clifford-unitary multiplication,
 and makes Clifford multiplication bounded. These facts allow the model norm and
 multiplication to descend to metric Clifford bundles.
 
-The vector multiplication formula is exact: multiplication by `ι v`, on either side,
-scales this norm by `√(-Q v)`. General multiplication has a uniform bilinear bound;
+The vector multiplication formula is exact: multiplication by $`\iota v`, on either side,
+scales this norm by $`\sqrt{-Q v}`. General multiplication has a uniform bilinear bound;
 we do not assert submultiplicativity with constant one. This Euclidean norm is not
 an operator-algebra norm, and no global norm instance is installed.
 
-The construction uses `CliffordAlgebra.regularInnerProductCore` and Mathlib's
+The construction uses {name}`CliffordAlgebra.regularInnerProductCore` and Mathlib's
 finite-dimensional linear-to-continuous-linear equivalence.
 -/
 
@@ -35,7 +38,7 @@ namespace CliffordAlgebra
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
   (Q : QuadraticForm ℝ V)
 
-/-- The intrinsic Euclidean norm of a real Clifford element for negative definite `Q`.
+/-- The intrinsic Euclidean norm of a real Clifford element for negative definite {lean}`Q`.
 It is the square root of its scalar-part squared length. -/
 def regularNorm (x : CliffordAlgebra Q) : ℝ :=
   Real.sqrt (regularBilinForm Q x x)

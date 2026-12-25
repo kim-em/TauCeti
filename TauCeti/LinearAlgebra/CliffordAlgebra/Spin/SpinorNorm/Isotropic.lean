@@ -10,34 +10,39 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Hyperbolic
 public import TauCeti.LinearAlgebra.QuadraticForm.Representation
 import Mathlib.Tactic.NormNum.IsSquare
 import TauCeti.FieldTheory.SquareClassGroup.Multiplicative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spinor norms of isotropic quadratic spaces
 
 For a nondegenerate isotropic quadratic form in characteristic different from two, every scalar
-is represented. A pair of reflections in vectors of norms `a` and `1` therefore has determinant
-one and spinor norm the square class of `a`. This proves that the spinor norm on the special
+is represented. A pair of reflections in vectors of norms $`a` and $`1` therefore has determinant
+one and spinor norm the square class of $`a`. This proves that the spinor norm on the special
 orthogonal group is surjective, over any field. In particular it supplies the isotropic binary
 case of the local spinor-norm calculation.
 
-Since the image of `Spin` in the special orthogonal group is the kernel of the spinor norm, an
-isotropic space has `Spin → SO` surjective on `K`-points exactly when every unit of `K` is a
-square. Over `ℚ` this fails already for the hyperbolic plane: although the kernel of the Spin
-action is `{±1}`, the map on rational points is not onto.
+Since the image of $`\operatorname{Spin}` in the special orthogonal group is the kernel of the
+spinor norm, an isotropic space has $`\operatorname{Spin} \to \operatorname{SO}` surjective on
+$`K`-points exactly when every unit of $`K` is a square. Over $`\mathbb{Q}` this fails already for
+the hyperbolic plane: although the kernel of the Spin action is $`\{\pm 1\}`, the map on rational
+points is not onto.
 
 ## Main results
 
-* `CliffordAlgebra.spinorNorm_surjective_of_not_anisotropic` and
-  `CliffordAlgebra.orthogonalSpinorNorm_surjective_of_not_anisotropic`: the spinor norm of an
-  isotropic space is surjective on `SO(Q)` and on `O(Q)`.
-* `CliffordAlgebra.spinToSpecialOrthogonal_surjective_iff_of_not_anisotropic`: for an isotropic
-  space, the Spin action on `SO(Q)` is surjective exactly when every unit is a square.
-* `CliffordAlgebra.not_surjective_spinToSpecialOrthogonal_hyperbolicPlane_rat`: the Spin action
-  of the rational hyperbolic plane is not surjective.
+* {forward}`CliffordAlgebra.spinorNorm_surjective_of_not_anisotropic` and
+  {forward}`CliffordAlgebra.orthogonalSpinorNorm_surjective_of_not_anisotropic`: the spinor norm of
+  an isotropic space is surjective on $`\operatorname{SO}(Q)` and on $`O(Q)`.
+* {forward}`CliffordAlgebra.spinToSpecialOrthogonal_surjective_iff_of_not_anisotropic`: for an
+  isotropic space, the Spin action on $`\operatorname{SO}(Q)` is surjective exactly when every unit
+  is a square.
+* {forward}`CliffordAlgebra.not_surjective_spinToSpecialOrthogonal_hyperbolicPlane_rat`: the Spin
+  action of the rational hyperbolic plane is not surjective.
 
 ## References
 
-O. T. O'Meara, *Introduction to Quadratic Forms*, §55.
+O. T. O'Meara, _Introduction to Quadratic Forms_, §55.
 -/
 
 public section
@@ -81,7 +86,7 @@ theorem orthogonalSpinorNorm_surjective_of_not_anisotropic (Q : QuadraticForm K 
     (spinorNorm_surjective_of_not_anisotropic Q hQ hiso)
 
 /-- For a nondegenerate isotropic quadratic space, the Spin action on the special orthogonal
-group is surjective exactly when every unit of `K` is a square. A nonsquare unit `a` is the
+group is surjective exactly when every unit of {lean}`K` is a square. A nonsquare unit $`a` is the
 spinor norm of some proper isometry, and that isometry has no Spin preimage. -/
 theorem spinToSpecialOrthogonal_surjective_iff_of_not_anisotropic (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (hiso : ¬ Q.Anisotropic) :

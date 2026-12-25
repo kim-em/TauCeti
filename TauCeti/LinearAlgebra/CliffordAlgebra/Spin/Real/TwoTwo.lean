@@ -10,37 +10,40 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.TwoTwo
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Four
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Bruhat
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split real Spin group in dimension four
 
-The Spin group of the split quadratic form of signature `(2,2)` is the product of two copies of
-`SL₂(ℝ)`. The equivalence is obtained from the explicit matrix-product model of `Cl⁺(2,2)`:
-Clifford reversal becomes componentwise matrix adjugation, and the reverse-unitary equation becomes
-determinant one in both factors.
+The Spin group of the split quadratic form of signature $`(2,2)` is the product of two copies of
+$`\operatorname{SL}_2(\mathbb{R})`. The equivalence is obtained from the explicit matrix-product
+model of $`\operatorname{Cl}^+(2,2)`: Clifford reversal becomes componentwise matrix adjugation, and
+the reverse-unitary equation becomes determinant one in both factors.
 
 ## Main definitions and results
 
-* `TauCeti.realCliffordTwoTwoEvenUnitaryEquivSpecialLinearProd` identifies the even unitary
-  carrier with `SL₂(ℝ) × SL₂(ℝ)`.
-* `TauCeti.realSpinTwoTwoEquivSpecialLinearProd` identifies `Spin(2,2)` with
-  `SL₂(ℝ) × SL₂(ℝ)`.
+* {forward}`TauCeti.realCliffordTwoTwoEvenUnitaryEquivSpecialLinearProd` identifies the even unitary
+  carrier with $`\operatorname{SL}_2(\mathbb{R}) \times \operatorname{SL}_2(\mathbb{R})`.
+* {forward}`TauCeti.realSpinTwoTwoEquivSpecialLinearProd` identifies $`\operatorname{Spin}(2,2)`
+  with $`\operatorname{SL}_2(\mathbb{R}) \times \operatorname{SL}_2(\mathbb{R})`.
 * The accompanying coercion theorems expose the forward and inverse maps through
-  `TauCeti.realCliffordTwoTwoEvenEquivMatrixProd`.
-* `TauCeti.realSpinTwoTwoEquivSpecialLinearProd_action` identifies the vector action with
+  {name}`TauCeti.realCliffordTwoTwoEvenEquivMatrixProd`.
+* {forward}`TauCeti.realSpinTwoTwoEquivSpecialLinearProd_action` identifies the vector action with
   left and inverse-right matrix multiplication.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §4.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §4.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The even reverse-unitary carrier of `Cl⁺(2,2)` is the product of two real special linear
-groups. -/
+/-- The even reverse-unitary carrier of $`\operatorname{Cl}^+(2,2)` is the product of two real
+special linear groups. -/
 noncomputable def realCliffordTwoTwoEvenUnitaryEquivSpecialLinearProd :
     CliffordAlgebra.evenUnitaryGroup (realCliffordForm 2 2) ≃*
       Matrix.SpecialLinearGroup (Fin 2) ℝ × Matrix.SpecialLinearGroup (Fin 2) ℝ :=
@@ -95,7 +98,8 @@ theorem realCliffordTwoTwoEvenUnitaryEquivSpecialLinearProd_symm_apply_evenPart
     (fun _ _ => rfl) (fun p => ⟨p.1.det_coe, p.2.det_coe⟩)
     realCliffordTwoTwo_reverseEven_mul_self_eq_one_iff_det_eq_one q
 
-/-- The split real Spin group `Spin(2,2)` is `SL₂(ℝ) × SL₂(ℝ)`. -/
+/-- The split real Spin group $`\operatorname{Spin}(2,2)` is
+$`\operatorname{SL}_2(\mathbb{R}) \times \operatorname{SL}_2(\mathbb{R})`. -/
 noncomputable def realSpinTwoTwoEquivSpecialLinearProd :
     spinGroup (realCliffordForm 2 2) ≃*
       Matrix.SpecialLinearGroup (Fin 2) ℝ × Matrix.SpecialLinearGroup (Fin 2) ℝ :=
@@ -104,8 +108,8 @@ noncomputable def realSpinTwoTwoEquivSpecialLinearProd :
     (by norm_num) (by norm_num)).trans
     realCliffordTwoTwoEvenUnitaryEquivSpecialLinearProd
 
-/-- The split `Spin(2,2)` equivalence evaluates the even-Clifford matrix-product model on the
-underlying Spin element. -/
+/-- The split $`\operatorname{Spin}(2,2)` equivalence evaluates the even-Clifford matrix-product
+model on the underlying Spin element. -/
 @[simp]
 theorem coe_realSpinTwoTwoEquivSpecialLinearProd_apply
     (s : spinGroup (realCliffordForm 2 2)) :
@@ -118,8 +122,8 @@ theorem coe_realSpinTwoTwoEquivSpecialLinearProd_apply
     CliffordAlgebra.spinGroupEquivEvenUnitaryOfFinrankLeFour_apply]
   exact coe_realCliffordTwoTwoEvenUnitaryEquivSpecialLinearProd_apply _
 
-/-- The inverse split `Spin(2,2)` equivalence recovers the Clifford value by the inverse
-matrix-product model. -/
+/-- The inverse split $`\operatorname{Spin}(2,2)` equivalence recovers the Clifford value by the
+inverse matrix-product model. -/
 @[simp]
 theorem coe_realSpinTwoTwoEquivSpecialLinearProd_symm_apply
     (q : Matrix.SpecialLinearGroup (Fin 2) ℝ ×
@@ -300,9 +304,10 @@ private theorem realCliffordTwoTwoVectorEven_spin_action
     (CliffordAlgebra.rightIotaEven_spinGroup_smul realCliffordFormTwoTwo
       realCliffordTwoTwoLastVector realCliffordTwoTwoLastVector_negOne s v)
 
-/-- Under `Spin(2,2) ≃ SL₂(ℝ) × SL₂(ℝ)` and the determinant model of the
-quadratic space, the Spin vector action is left multiplication by the first factor and inverse-right
-multiplication by the second. -/
+/-- Under
+$`\operatorname{Spin}(2,2) \cong \operatorname{SL}_2(\mathbb{R}) \times \operatorname{SL}_2(\mathbb{R})`
+and the determinant model of the quadratic space, the Spin vector action is left multiplication by
+the first factor and inverse-right multiplication by the second. -/
 theorem realSpinTwoTwoEquivSpecialLinearProd_action
     (s : spinGroup (realCliffordForm 2 2)) (v : Fin 4 → ℝ) :
     realCliffordTwoTwoVectorEquivMatrix (s • v) =

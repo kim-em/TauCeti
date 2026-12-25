@@ -9,50 +9,56 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.CartanDieudonne
 public import TauCeti.LinearAlgebra.CliffordAlgebra.GSpin.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Kernel
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpecialOrthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The general spin group as a central extension of the special orthogonal group
 
-An element `x` of the general spin group `GSpin(Q)` is even, so its twisted-conjugation action on
-the quadratic space is the plain conjugation `v ↦ x v x⁻¹`, and it has determinant one. This gives
-the *vector action* `GSpin(Q) →* SO(Q)`, the morphism from `GSpin` to `SO` of the theory of split
-classical groups. It restricts to the double cover `Spin(Q) →* SO(Q)` and kills the central
-cocharacter `e₀∨`.
+An element $`x` of the general spin group $`\operatorname{GSpin}(Q)` is even, so its
+twisted-conjugation action on the quadratic space is the plain conjugation $`v \mapsto x v x^{-1}`,
+and it has determinant one. This gives the _vector action_ from $`\operatorname{GSpin}(Q)` to
+$`\operatorname{SO}(Q)`, the morphism from $`\operatorname{GSpin}` to $`\operatorname{SO}` of the
+theory of split classical groups. It restricts to the double cover from $`\operatorname{Spin}(Q)` to
+$`\operatorname{SO}(Q)` and kills the central cocharacter $`e_0\lor`.
 
-For a nondegenerate form on a finite-dimensional space over a field in which `2` is invertible,
-the vector action is surjective (Cartan–Dieudonné, together with the fact that a Lipschitz
-element acting with determinant one is even), and its kernel is exactly the image of the central
+For a nondegenerate form on a finite-dimensional space over a field in which $`2` is invertible, the
+vector action is surjective (Cartan–Dieudonné, together with the fact that a Lipschitz element
+acting with determinant one is even), and its kernel is exactly the image of the central
 cocharacter, provided some vector is anisotropic. So on rational points there is an exact sequence
-`1 → Kˣ → GSpin(Q) → SO(Q) → 1`. In particular the vector action does not determine an element of
-`GSpin(Q)`: two elements with the same action differ by a scalar unit, and every scalar unit
-occurs (`CliffordAlgebra.gSpinToSpecialOrthogonal_eq_iff`). This is the difference with Spin,
+$`1 \to K^\times \to \operatorname{GSpin}(Q) \to \operatorname{SO}(Q) \to 1`. In particular the
+vector action does not determine an element of $`\operatorname{GSpin}(Q)`: two elements with the
+same action differ by a scalar unit, and every scalar unit occurs
+({forward}`CliffordAlgebra.gSpinToSpecialOrthogonal_eq_iff`). This is the difference with Spin,
 whose elements are determined by their action up to sign.
 
 ## Main definitions
 
-* `CliffordAlgebra.gSpinToSpecialOrthogonal Q`: the vector action `GSpin(Q) →* SO(Q)`.
+* {forward}`CliffordAlgebra.gSpinToSpecialOrthogonal` $`Q`: the vector action from
+  $`\operatorname{GSpin}(Q)` to $`\operatorname{SO}(Q)`.
 
 ## Main results
 
-* `CliffordAlgebra.ι_gSpinToSpecialOrthogonal_apply`: an element of `GSpin(Q)` acts on vectors by
-  conjugation.
-* `CliffordAlgebra.gSpinToSpecialOrthogonal_spinToGSpin`: restricted to Spin, the vector action is
-  the Spin action.
-* `CliffordAlgebra.gSpinToSpecialOrthogonal_gSpinScalarUnits`: the central cocharacter acts
+* {forward}`CliffordAlgebra.ι_gSpinToSpecialOrthogonal_apply`: an element of
+  $`\operatorname{GSpin}(Q)` acts on vectors by conjugation.
+* {forward}`CliffordAlgebra.gSpinToSpecialOrthogonal_spinToGSpin`: restricted to Spin, the vector
+  action is the Spin action.
+* {forward}`CliffordAlgebra.gSpinToSpecialOrthogonal_gSpinScalarUnits`: the central cocharacter acts
   trivially.
-* `CliffordAlgebra.gSpinToSpecialOrthogonal_baseChange`: the vector action is compatible with
-  extension of scalars.
-* `CliffordAlgebra.ker_gSpinToSpecialOrthogonal`: over a field, the kernel of the vector action is
-  the image of the central cocharacter.
-* `CliffordAlgebra.gSpinToSpecialOrthogonal_surjective`: over a field, the vector action is onto
-  `SO(Q)`.
-* `CliffordAlgebra.gSpinToSpecialOrthogonal_eq_iff`: over a field, two elements of `GSpin(Q)` have
-  the same action exactly when they differ by a scalar unit.
+* {forward}`CliffordAlgebra.gSpinToSpecialOrthogonal_baseChange`: the vector action is compatible
+  with extension of scalars.
+* {forward}`CliffordAlgebra.ker_gSpinToSpecialOrthogonal`: over a field, the kernel of the vector
+  action is the image of the central cocharacter.
+* {forward}`CliffordAlgebra.gSpinToSpecialOrthogonal_surjective`: over a field, the vector action is
+  onto $`\operatorname{SO}(Q)`.
+* {forward}`CliffordAlgebra.gSpinToSpecialOrthogonal_eq_iff`: over a field, two elements of
+  $`\operatorname{GSpin}(Q)` have the same action exactly when they differ by a scalar unit.
 
 ## References
 
-* M. Asgari, *Local L-functions for split spinor groups*, Canad. J. Math. 54 (2002), §2.
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
+* M. Asgari, _Local L-functions for split spinor groups_, Canad. J. Math. 54 (2002), §2.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
 -/
 
 public section
@@ -68,9 +74,9 @@ section CommRing
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
   (Q : QuadraticForm R M) [Invertible (2 : R)]
 
-/-- The **vector action** `GSpin(Q) →* SO(Q)` of the general spin group: the twisted-conjugation
-action of the Lipschitz group, which on even elements is plain conjugation and has determinant
-one. -/
+/-- The *vector action* from $`\operatorname{GSpin}(Q)` to $`\operatorname{SO}(Q)` of the general
+spin group: the twisted-conjugation action of the Lipschitz group, which on even elements is plain
+conjugation and has determinant one. -/
 noncomputable def gSpinToSpecialOrthogonal :
     gSpinGroup Q →* QuadraticMap.specialOrthogonalGroup Q :=
   (((QuadraticMap.orthogonalGroup Q).subtype.comp
@@ -83,8 +89,8 @@ noncomputable def gSpinToSpecialOrthogonal :
 
 variable {Q}
 
-/-- Followed by the inclusion `SO(Q) →* O(Q)`, the vector action of `GSpin(Q)` is the Lipschitz
-action. -/
+/-- Followed by the inclusion of $`\operatorname{SO}(Q)` into $`\operatorname{O}(Q)`, the vector
+action of $`\operatorname{GSpin}(Q)` is the Lipschitz action. -/
 @[simp]
 theorem specialOrthogonalToOrthogonal_gSpinToSpecialOrthogonal (x : gSpinGroup Q) :
     _root_.QuadraticMap.specialOrthogonalToOrthogonal Q (gSpinToSpecialOrthogonal Q x) =
@@ -94,7 +100,7 @@ theorem specialOrthogonalToOrthogonal_gSpinToSpecialOrthogonal (x : gSpinGroup Q
     -- The underlying linear equivalence of a codomain restriction is the unrestricted value.
     rfl
 
-/-- The underlying action of an element of `GSpin(Q)` is its Lipschitz action. -/
+/-- The underlying action of an element of $`\operatorname{GSpin}(Q)` is its Lipschitz action. -/
 @[simp]
 theorem coe_gSpinToSpecialOrthogonal_apply (x : gSpinGroup Q) (m : M) :
     ((gSpinToSpecialOrthogonal Q x : QuadraticMap.specialOrthogonalGroup Q) : M ≃ₗ[R] M) m =
@@ -102,8 +108,9 @@ theorem coe_gSpinToSpecialOrthogonal_apply (x : gSpinGroup Q) (m : M) :
   rw [← _root_.QuadraticMap.coe_specialOrthogonalToOrthogonal,
     specialOrthogonalToOrthogonal_gSpinToSpecialOrthogonal, coe_lipschitzToOrthogonal_apply]
 
-/-- **An element of `GSpin(Q)` acts on vectors by conjugation**: `ι (x • m) = x * ι m * x⁻¹`.
-The grade involution in the twisted conjugation disappears because `x` is even. -/
+/-- *An element of $`\operatorname{GSpin}(Q)` acts on vectors by conjugation*:
+$`\iota(x \cdot m) = x \cdot \iota(m) \cdot x^{-1}`. The grade involution in the twisted conjugation
+disappears because {lean}`x` is even. -/
 theorem ι_gSpinToSpecialOrthogonal_apply (x : gSpinGroup Q) (m : M) :
     ι Q (((gSpinToSpecialOrthogonal Q x : QuadraticMap.specialOrthogonalGroup Q) :
         M ≃ₗ[R] M) m) =
@@ -114,7 +121,7 @@ theorem ι_gSpinToSpecialOrthogonal_apply (x : gSpinGroup Q) (m : M) :
   rw [coe_gSpinToSpecialOrthogonal_apply, ι_lipschitzVectorAction_apply,
     coe_gSpinToLipschitz_apply, involute_eq_of_mem_even hx]
 
-/-- **Restricted to Spin, the vector action of `GSpin(Q)` is the Spin action.** -/
+/-- *Restricted to Spin, the vector action of $`\operatorname{GSpin}(Q)` is the Spin action.* -/
 @[simp]
 theorem gSpinToSpecialOrthogonal_spinToGSpin (x : spinGroup Q) :
     gSpinToSpecialOrthogonal Q (spinToGSpin Q x) = spinToSpecialOrthogonal Q x := by
@@ -123,13 +130,13 @@ theorem gSpinToSpecialOrthogonal_spinToGSpin (x : spinGroup Q) :
     specialOrthogonalToOrthogonal_spinToSpecialOrthogonal, gSpinToLipschitz_spinToGSpin,
     spinToLipschitz_apply, ← pinToOrthogonal_eq_lipschitzToOrthogonal, pinToOrthogonal_spinToPin]
 
-/-- The vector action of `GSpin(Q)`, restricted along the inclusion of Spin, is the Spin
-action. -/
+/-- The vector action of $`\operatorname{GSpin}(Q)`, restricted along the inclusion of Spin, is the
+Spin action. -/
 theorem gSpinToSpecialOrthogonal_comp_spinToGSpin :
     (gSpinToSpecialOrthogonal Q).comp (spinToGSpin Q) = spinToSpecialOrthogonal Q :=
   MonoidHom.ext gSpinToSpecialOrthogonal_spinToGSpin
 
-/-- **The central cocharacter acts trivially.** -/
+/-- *The central cocharacter acts trivially.* -/
 @[simp]
 theorem gSpinToSpecialOrthogonal_gSpinScalarUnits (hQ : ∃ v, IsUnit (Q v)) (a : Rˣ) :
     gSpinToSpecialOrthogonal Q (gSpinScalarUnits Q hQ a) = 1 := by
@@ -155,7 +162,7 @@ variable {R : Type u} {A : Type w} {M : Type v} [CommRing R] [CommRing A] [Algeb
   [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M] [Invertible (2 : R)]
   [Invertible (2 : A)]
 
-/-- **Extension of scalars commutes with the vector action of `GSpin`.** -/
+/-- *Extension of scalars commutes with the vector action of $`\operatorname{GSpin}`.* -/
 @[simp]
 theorem gSpinToSpecialOrthogonal_baseChange (Q : QuadraticForm R M) (x : gSpinGroup Q) :
     TauCeti.QuadraticMap.specialOrthogonalGroupBaseChange (A := A) Q
@@ -183,9 +190,9 @@ section Field
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [Invertible (2 : K)] {Q : QuadraticForm K V}
 
-/-- **The kernel of the vector action of `GSpin(Q)` is the image of the central cocharacter**, for
-a nondegenerate form on a finite-dimensional space over a field in which `2` is invertible,
-provided some vector is anisotropic (so that the central cocharacter is defined). -/
+/-- *The kernel of the vector action of $`\operatorname{GSpin}(Q)` is the image of the central
+cocharacter*, for a nondegenerate form on a finite-dimensional space over a field in which $`2` is
+invertible, provided some vector is anisotropic (so that the central cocharacter is defined). -/
 theorem ker_gSpinToSpecialOrthogonal (hQ : Q.Nondegenerate) (hv : ∃ v, IsUnit (Q v)) :
     (gSpinToSpecialOrthogonal Q).ker = (gSpinScalarUnits Q hv).range := by
   refine le_antisymm (fun x hx ↦ ?_) (range_gSpinScalarUnits_le_ker_gSpinToSpecialOrthogonal hv)
@@ -196,9 +203,10 @@ theorem ker_gSpinToSpecialOrthogonal (hQ : Q.Nondegenerate) (hv : ∃ v, IsUnit 
   obtain ⟨a, ha⟩ := hx'
   exact ⟨a, gSpinToLipschitz_injective Q (by rw [gSpinToLipschitz_gSpinScalarUnits, ha])⟩
 
-/-- **The vector action of `GSpin(Q)` is onto `SO(Q)`**, for a nondegenerate form on a
-finite-dimensional space over a field in which `2` is invertible: by Cartan–Dieudonné a
-determinant-one isometry is the action of a Lipschitz element, and that element is even. -/
+/-- *The vector action of $`\operatorname{GSpin}(Q)` is onto $`\operatorname{SO}(Q)`*, for a
+nondegenerate form on a finite-dimensional space over a field in which $`2` is invertible: by
+Cartan–Dieudonné a determinant-one isometry is the action of a Lipschitz element, and that element
+is even. -/
 theorem gSpinToSpecialOrthogonal_surjective (hQ : Q.Nondegenerate) :
     Function.Surjective (gSpinToSpecialOrthogonal Q) := by
   intro g
@@ -212,9 +220,9 @@ theorem gSpinToSpecialOrthogonal_surjective (hQ : Q.Nondegenerate) :
   rw [specialOrthogonalToOrthogonal_gSpinToSpecialOrthogonal, ← hy]
   exact congrArg _ (Subtype.ext (coe_gSpinToLipschitz_apply Q _))
 
-/-- **Two elements of `GSpin(Q)` have the same vector action exactly when they differ by a scalar
-unit**, for a nondegenerate form on a finite-dimensional space over a field in which `2` is
-invertible and some vector is anisotropic. -/
+/-- *Two elements of $`\operatorname{GSpin}(Q)` have the same vector action exactly when they differ
+by a scalar unit*, for a nondegenerate form on a finite-dimensional space over a field in which $`2`
+is invertible and some vector is anisotropic. -/
 theorem gSpinToSpecialOrthogonal_eq_iff (hQ : Q.Nondegenerate) (hv : ∃ v, IsUnit (Q v))
     {x y : gSpinGroup Q} :
     gSpinToSpecialOrthogonal Q x = gSpinToSpecialOrthogonal Q y ↔

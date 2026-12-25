@@ -8,13 +8,16 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Map
 public import TauCeti.LinearAlgebra.CliffordAlgebra.VectorNormalizer.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Clifford vector normalizer in dimension zero
 
 Every Clifford unit preserves the vector range of a subsingleton module. Thus the vector
 normalizer is the full unit group, canonically identified with the scalar units by
-`CliffordAlgebra.vectorNormalizerEquivUnitsOfSubsingleton`.
+{forward}`CliffordAlgebra.vectorNormalizerEquivUnitsOfSubsingleton`.
 
 This file combines the general vector normalizer with the basic zero-dimensional Clifford
 algebra equivalence without introducing a dependency on Spin theory.

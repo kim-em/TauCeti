@@ -9,27 +9,30 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Prod.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Prod
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
 
+set_option doc.verso true
+
 /-!
 # Associativity of graded tensor products of Clifford modules
 
-The native `TensorProduct.assoc` intertwines the two iterated graded Clifford actions after
-reassociating the quadratic spaces with `QuadraticMap.IsometryEquiv.prodAssoc`. Thus a vector
-`((v, w), z)` acts, in either parenthesization, by the sum of the three operators
-`c₁(v) ⊗ 1 ⊗ 1`, `γ₁ ⊗ c₂(w) ⊗ 1`, and `γ₁ ⊗ γ₂ ⊗ c₃(z)`.
-The intertwining holds for every Clifford element, not just for vectors.
+The native {name}`TensorProduct.assoc` intertwines the two iterated graded Clifford actions after
+reassociating the quadratic spaces with {name}`QuadraticMap.IsometryEquiv.prodAssoc`. Thus a vector
+$`((v, w), z)` acts, in either parenthesization, by the sum of the three operators
+$`c_1(v) \otimes 1 \otimes 1`, $`\gamma_1 \otimes c_2(w) \otimes 1`, and
+$`\gamma_1 \otimes \gamma_2 \otimes c_3(z)`. The intertwining holds for every Clifford element, not
+just for vectors.
 
 Only the first two modules need grading operators to form these actions. If the third is graded
 as well, the tensor gradings are intertwined by the same associator: this is the existing
-`TensorProduct.map_map_assoc` applied to the three grading operators. No finiteness or
+{name}`TensorProduct.map_map_assoc` applied to the three grading operators. No finiteness or
 invertibility of two is needed.
 
-The construction reuses Mathlib's `TensorProduct.assoc` and its pure-tensor equations, and the
-universal property `CliffordAlgebra.hom_ext`; no new tensor equivalence is introduced.
+The construction reuses Mathlib's {name}`TensorProduct.assoc` and its pure-tensor equations, and the
+universal property {name}`CliffordAlgebra.hom_ext`; no new tensor equivalence is introduced.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
-* M. F. Atiyah, R. Bott and A. Shapiro, *Clifford modules*, Topology 3 (1964), §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
+* M. F. Atiyah, R. Bott and A. Shapiro, _Clifford modules_, Topology 3 (1964), §1.
 -/
 
 public section

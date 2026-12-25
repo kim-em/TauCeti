@@ -15,6 +15,9 @@ import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.Algebra.Group.Subgroup.Ker
 import TauCeti.LinearAlgebra.CliffordAlgebra.CartanDieudonne
 import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spinor norm
@@ -24,33 +27,34 @@ It therefore descends to the orthogonal group modulo square classes. Restricting
 to the special orthogonal group gives the spinor norm, whose kernel is exactly the image of the
 Spin group.
 
-Open `TauCeti` for the reflection-pair and surjectivity helpers below, and `CliffordAlgebra`
+Open TauCeti for the reflection-pair and surjectivity helpers below, and {name}`CliffordAlgebra`
 for the spinor-norm homomorphisms they describe.
 
 ## Main results
 
-* `CliffordAlgebra.orthogonalSpinorNorm`: the square-class-valued spinor norm on `O(Q)`.
-* `CliffordAlgebra.orthogonalSpinorNorm_prod_ofFn_reflectionOrthogonal`: the spinor norm of
-  `τ_{v₀} ⋯ τ_{vₙ₋₁}` is the square class of `Q v₀ ⋯ Q vₙ₋₁`.
-* `CliffordAlgebra.spinorNorm`: its restriction to `SO(Q)`.
-* `CliffordAlgebra.orthogonalSpinorNorm_eq_one_of_isSquare_apply`: when every invertible value of
-  the form is a square, the orthogonal spinor norm is trivial.
-* `CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_isSquare_apply`: the same square-value
-  hypothesis makes the Spin action surjective.
-* `CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_square_eq_top`: the Spin action is
+* {forward}`CliffordAlgebra.orthogonalSpinorNorm`: the square-class-valued spinor norm on $`O(Q)`.
+* {forward}`CliffordAlgebra.orthogonalSpinorNorm_prod_ofFn_reflectionOrthogonal`: the spinor norm of
+  $`\tau_{v_0} \cdots \tau_{v_{n-1}}` is the square class of $`Q v_0 \cdots Q v_{n-1}`.
+* {forward}`CliffordAlgebra.spinorNorm`: its restriction to $`\operatorname{SO}(Q)`.
+* {forward}`CliffordAlgebra.orthogonalSpinorNorm_eq_one_of_isSquare_apply`: when every invertible
+  value of the form is a square, the orthogonal spinor norm is trivial.
+* {forward}`CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_isSquare_apply`: the same
+  square-value hypothesis makes the Spin action surjective.
+* {forward}`CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_square_eq_top`: the Spin action is
   surjective when every unit of the field is a square.
-* `CliffordAlgebra.range_spinToSpecialOrthogonal_eq_ker_spinorNorm`: the Spin image is
+* {forward}`CliffordAlgebra.range_spinToSpecialOrthogonal_eq_ker_spinorNorm`: the Spin image is
   the kernel of the spinor norm.
-* `CliffordAlgebra.spinToSpinorNormKernel`: the Spin action corestricted to that kernel.
-* `CliffordAlgebra.spinToSpinorNormKernel_surjective`: the corestricted action is surjective.
-* `TauCeti.QuadraticMap.spinorNorm_reflectionPairSpecialOrthogonal`: the spinor norm of a
+* {forward}`CliffordAlgebra.spinToSpinorNormKernel`: the Spin action corestricted to that kernel.
+* {forward}`CliffordAlgebra.spinToSpinorNormKernel_surjective`: the corestricted action is
+  surjective.
+* {forward}`TauCeti.QuadraticMap.spinorNorm_reflectionPairSpecialOrthogonal`: the spinor norm of a
   reflection pair.
-* `TauCeti.QuadraticMap.orthogonalSpinorNorm_surjective_of_spinorNorm_surjective`: surjectivity
-  on `SO(Q)` implies surjectivity on `O(Q)`.
+* {forward}`TauCeti.QuadraticMap.orthogonalSpinorNorm_surjective_of_spinorNorm_surjective`:
+  surjectivity on $`\operatorname{SO}(Q)` implies surjectivity on $`O(Q)`.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -94,7 +98,7 @@ private noncomputable def spinorNormDescentData (Q : QuadraticForm K V) (hQ : Q.
   ⟨cliffordSquareClassHom Q,
     ker_lipschitzToOrthogonal_le_ker_cliffordSquareClassHom Q hQ⟩
 
-/-- The Clifford norm modulo squares, descended through the Lipschitz action to `O(Q)`. -/
+/-- The Clifford norm modulo squares, descended through the Lipschitz action to $`O(Q)`. -/
 noncomputable def orthogonalSpinorNorm (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) :
     QuadraticMap.orthogonalGroup Q →* (Kˣ ⧸ Subgroup.square Kˣ) := by
   exact MonoidHom.liftOfSurjective
@@ -128,9 +132,9 @@ theorem orthogonalSpinorNorm_reflectionOrthogonal (Q : QuadraticForm K V)
   rw [← lipschitzToOrthogonal_unitι Q v, orthogonalSpinorNorm_lipschitzToOrthogonal,
     cliffordNorm_unitι]
 
-/-- **The spinor norm of a reflection factorization.** The spinor norm of a product of
-reflections `τ_{v₀} ⋯ τ_{vₙ₋₁}` is the square class of the product `Q v₀ ⋯ Q vₙ₋₁` of the norms
-of their defining vectors. -/
+/-- *The spinor norm of a reflection factorization.* The spinor norm of a product of reflections
+$`\tau_{v_0} \cdots \tau_{v_{n-1}}` is the square class of the product $`Q v_0 \cdots Q v_{n-1}` of
+the norms of their defining vectors. -/
 theorem orthogonalSpinorNorm_prod_ofFn_reflectionOrthogonal (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) {n : ℕ} (v : Fin n → V) [∀ i, Invertible (Q (v i))] :
     orthogonalSpinorNorm Q hQ (List.ofFn fun i ↦ QuadraticMap.reflectionOrthogonal Q (v i)).prod =
@@ -151,12 +155,13 @@ theorem orthogonalSpinorNorm_eq_one_of_isSquare_apply
     simpa only [val_unitOfInvertible] using hsq v
   simpa using hsquareUnit
 
-/-- The spinor norm on `SO(Q)`, obtained by restricting the orthogonal spinor norm. -/
+/-- The spinor norm on $`\operatorname{SO}(Q)`, obtained by restricting the orthogonal spinor norm.
+-/
 noncomputable def spinorNorm (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) :
     QuadraticMap.specialOrthogonalGroup Q →* (Kˣ ⧸ Subgroup.square Kˣ) :=
   (orthogonalSpinorNorm Q hQ).comp (_root_.QuadraticMap.specialOrthogonalToOrthogonal Q)
 
-/-- The spinor norm is the restriction of the orthogonal spinor norm to `SO(Q)`. -/
+/-- The spinor norm is the restriction of the orthogonal spinor norm to $`\operatorname{SO}(Q)`. -/
 @[simp]
 theorem spinorNorm_apply (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     (g : QuadraticMap.specialOrthogonalGroup Q) :
@@ -208,7 +213,8 @@ private theorem exists_spinToSpecialOrthogonal_eq_of_spinorNorm_eq_one [Nontrivi
   rw [specialOrthogonalToOrthogonal_spinToSpecialOrthogonal,
     ← pinToOrthogonal_spinToPin, pinToOrthogonal_eq_lipschitzToOrthogonal, hsl, hyact]
 
-/-- The image of the Spin action on `SO(Q)` is exactly the kernel of the spinor norm. -/
+/-- The image of the Spin action on $`\operatorname{SO}(Q)` is exactly the kernel of the spinor
+norm. -/
 theorem range_spinToSpecialOrthogonal_eq_ker_spinorNorm
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) :
     MonoidHom.range (spinToSpecialOrthogonal Q) = MonoidHom.ker (spinorNorm Q hQ) := by
@@ -236,8 +242,8 @@ noncomputable def spinToSpinorNormKernel
   (spinToSpecialOrthogonal Q).codRestrict _ fun x ↦
     MonoidHom.mem_ker.mpr (spinorNorm_spinToSpecialOrthogonal Q hQ x)
 
-/-- After inclusion into the special orthogonal group, `spinToSpinorNormKernel` is the usual Spin
-action. -/
+/-- After inclusion into the special orthogonal group, {name}`spinToSpinorNormKernel` is the usual
+Spin action. -/
 @[simp]
 theorem coe_spinToSpinorNormKernel_apply
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) (x : spinGroup Q) :
@@ -261,9 +267,10 @@ theorem spinToSpinorNormKernel_surjective
     MonoidHom.mem_ker.mpr (spinorNorm_spinToSpecialOrthogonal Q hQ x)).2
   rw [← MonoidHom.coe_range, range_spinToSpecialOrthogonal_eq_ker_spinorNorm Q hQ]
 
-/-- If every invertible value of a finite-dimensional nondegenerate quadratic form is a square,
-the Spin action on its special orthogonal group is surjective. This differs from
-`spinToSpecialOrthogonal_surjective_of_isSquare`, which assumes that `-⅟(Q v)` is a square. -/
+/-- If every invertible value of a finite-dimensional nondegenerate quadratic form is a square, the
+Spin action on its special orthogonal group is surjective. This differs from
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Surjectivity")}`CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_isSquare`,
+which assumes that $`-Q(v)^{-1}` is a square. -/
 theorem spinToSpecialOrthogonal_surjective_of_isSquare_apply
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     (hsq : ∀ v [Invertible (Q v)], IsSquare (Q v)) :
@@ -305,8 +312,10 @@ variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V]
 /-- The spinor norm of a pair of reflections is the square class of the product of the
 quadratic values of its defining vectors.
 
-After `open TauCeti`, use `Q.spinorNorm_reflectionPairSpecialOrthogonal hQ v w` to evaluate
-the pair defined by `v` and `w`. -/
+After {syntax command}`open TauCeti`, apply
+{forward}`TauCeti.QuadraticMap.spinorNorm_reflectionPairSpecialOrthogonal` by dot notation on
+{lean}`Q` to {lean}`hQ`, {lean}`v` and {lean}`w` to evaluate the pair defined by {lean}`v` and
+{lean}`w`. -/
 theorem spinorNorm_reflectionPairSpecialOrthogonal (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (v w : V) [Invertible (Q v)] [Invertible (Q w)] :
     spinorNorm Q hQ (reflectionPairSpecialOrthogonal Q v w) =
@@ -317,9 +326,10 @@ theorem spinorNorm_reflectionPairSpecialOrthogonal (Q : QuadraticForm K V)
 /-- Surjectivity of the spinor norm on the special orthogonal group implies its
 surjectivity on the full orthogonal group.
 
-After `open TauCeti`, apply
-`Q.orthogonalSpinorNorm_surjective_of_spinorNorm_surjective hQ hsurj`
-to a surjectivity proof `hsurj` for the spinor norm on `SO(Q)`. -/
+After {syntax command}`open TauCeti`, apply
+{forward}`TauCeti.QuadraticMap.orthogonalSpinorNorm_surjective_of_spinorNorm_surjective` by dot
+notation on {lean}`Q`, to {lean}`hQ` and a surjectivity proof {lean}`hsurj` for the spinor norm
+on $`\operatorname{SO}(Q)`. -/
 theorem orthogonalSpinorNorm_surjective_of_spinorNorm_surjective
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     (hsurj : Function.Surjective (spinorNorm Q hQ)) :

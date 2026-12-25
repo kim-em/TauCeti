@@ -7,72 +7,89 @@ module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Prod
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded tensor product of Clifford modules
 
-Let `Q₁` and `Q₂` be quadratic forms on `M₁` and `M₂`, and let `E` and `F` be modules over their
-Clifford algebras, given by algebra maps `ρ₁` and `ρ₂`; write `c₁(v) = ρ₁ (ι Q₁ v)` and
-`c₂(w) = ρ₂ (ι Q₂ w)`. Suppose `E` carries a grading operator `γ`: an involution, `γ² = 1`, that
-anticommutes with every `c₁(v)`. Then
+Let $`Q_1` and $`Q_2` be quadratic forms on $`M_1` and $`M_2`, and let $`E` and $`F` be modules over
+their Clifford algebras, given by algebra maps $`\rho_1` and $`\rho_2`; write
+$`c_1(v) = \rho_1(\iota(Q_1, v))` and $`c_2(w) = \rho_2(\iota(Q_2, w))`. Suppose $`E` carries a
+grading operator $`\gamma`: an involution, $`\gamma^2 = 1`, that anticommutes with every $`c_1(v)`.
+Then
 
-  `c(v, w) = c₁(v) ⊗ 1 + γ ⊗ c₂(w)`
+  $`c(v, w) = c_1(v) \otimes 1 + \gamma \otimes c_2(w)`
 
-satisfies the Clifford relation `c(v, w)² = Q₁ v + Q₂ w` of the orthogonal sum `Q₁.prod Q₂`, so it
-makes `E ⊗ F` a module over `CliffordAlgebra (Q₁.prod Q₂)`
-(`AlgHom.cliffordProdTensor`). The cross terms `c₁(v) γ + γ c₁(v)` vanish by anticommutation; this
-is the Koszul sign of the graded tensor product. Without it, the untwisted formula
-`c₁(v) ⊗ 1 + 1 ⊗ c₂(w)` generally fails the Clifford relation, because its cross terms
-`2 c₁(v) ⊗ c₂(w)` need not vanish.
+satisfies the Clifford relation $`c(v, w)^2 = Q_1 v + Q_2 w` of the orthogonal sum
+$`\operatorname{prod}(Q_1, Q_2)`, so it makes $`E \otimes F` a module over
+$`\operatorname{CliffordAlgebra}(\operatorname{prod}(Q_1, Q_2))`
+({forward}`AlgHom.cliffordProdTensor`). The cross terms $`c_1(v) \gamma + \gamma c_1(v)` vanish by
+anticommutation; this is the Koszul sign of the graded tensor product. Without it, the untwisted
+formula $`c_1(v) \otimes 1 + 1 \otimes c_2(w)` generally fails the Clifford relation, because its
+cross terms $`2 c_1(v) \otimes c_2(w)` need not vanish.
 
-The first summand acts through the first factor alone: an element `a` of `CliffordAlgebra Q₁`,
-included by `CliffordAlgebra.map` along `QuadraticMap.Isometry.inl`, acts by `ρ₁ a ⊗ 1`. A
-product of `k` vectors of the second summand acts by `γ ^ k ⊗ ρ₂ (·)`. If `F` is graded as well,
-by `γ₂`, then the tensor grading `γ ⊗ γ₂` is again an involution anticommuting with every
-`c(v, w)`, so `E ⊗ F` is a graded module and the construction can be iterated.
+The first summand acts through the first factor alone: an element $`a` of
+$`\operatorname{CliffordAlgebra}(Q_1)`, included by {name}`CliffordAlgebra.map` along
+{name}`QuadraticMap.Isometry.inl`, acts by $`\rho_1 a \otimes 1`. A product of $`k` vectors of the
+second summand acts by $`\gamma^k \otimes \rho_2 (\cdot)`. If $`F` is graded as well, by
+$`\gamma_2`, then the tensor grading $`\gamma \otimes \gamma_2` is again an involution anticommuting
+with every $`c(v, w)`, so $`E \otimes F` is a graded module and the construction can be iterated.
 
-Mathlib's `CliffordAlgebra.prodEquiv` identifies `CliffordAlgebra (Q₁.prod Q₂)` with the graded
-tensor product `evenOdd Q₁ ᵍ⊗ evenOdd Q₂`, and this action is the Koszul-signed tensor action
-through it: an element `b` of `CliffordAlgebra Q₂` of parity `j` acts by `γ ^ j ⊗ ρ₂ b`, so the
-pure tensor `a ᵍ⊗ b` acts by `ρ₁ a γ ^ j ⊗ ρ₂ b`, and on a homogeneous vector `e` of `γ`-degree `i`
-evaluates `e ⊗ f` to `(-1) ^ (i * j) • (ρ₁ a e ⊗ ρ₂ b f)`.
+Mathlib's {name}`CliffordAlgebra.prodEquiv` identifies
+$`\operatorname{CliffordAlgebra}(\operatorname{prod}(Q_1, Q_2))` with the graded tensor product
+$`\operatorname{evenOdd}(Q_1) \mathbin{\hat{\otimes}} \operatorname{evenOdd}(Q_2)`, and this action
+is the Koszul-signed tensor action through it: an element $`b` of
+$`\operatorname{CliffordAlgebra}(Q_2)` of parity $`j` acts by $`\gamma^j \otimes \rho_2 b`, so the
+pure tensor $`a \mathbin{\hat{\otimes}} b` acts by $`\rho_1 a \gamma^j \otimes \rho_2 b`, and on a
+homogeneous vector $`e` of $`\gamma`-degree $`i` evaluates $`e \otimes f` to
+$`(-1)^{i \cdot j} \cdot (\rho_1 a e \otimes \rho_2 b f)`.
 
-For the spinor modules of oriented even-dimensional Euclidean spaces, `γ` is the chirality
-operator, and the normalized volume element of `V ⊕ W` then acts by the tensor grading; see
-`TauCeti/LinearAlgebra/CliffordAlgebra/VolumeElement/Prod/Orientation.lean`.
+For the spinor modules of oriented even-dimensional Euclidean spaces, $`\gamma` is the chirality
+operator, and the normalized volume element of $`V \oplus W` then acts by the tensor grading; see
+{module -checked}`TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Prod.Orientation`.
 
 ## Main definitions
 
-* `CliffordAlgebra.prodTensorLinearEquiv`: `CliffordAlgebra (Q₁.prod Q₂)` linearly identified with
-  `CliffordAlgebra Q₁ ⊗ CliffordAlgebra Q₂`.
-* `AlgHom.cliffordProdTensor`: the action of `CliffordAlgebra (Q₁.prod Q₂)` on `E ⊗ F`.
+* {forward}`CliffordAlgebra.prodTensorLinearEquiv`:
+  $`\operatorname{CliffordAlgebra}(\operatorname{prod}(Q_1, Q_2))` linearly identified with
+  $`\operatorname{CliffordAlgebra}(Q_1) \otimes \operatorname{CliffordAlgebra}(Q_2)`.
+* {forward}`AlgHom.cliffordProdTensor`: the action of
+  $`\operatorname{CliffordAlgebra}(\operatorname{prod}(Q_1, Q_2))` on $`E \otimes F`.
 
 ## Main results
 
-* `CliffordAlgebra.toProd_tmul`: the inverse map of `CliffordAlgebra.prodEquiv` sends `x ᵍ⊗ₜ y` to
-  the product of the images of `x` and `y` under the two summand inclusions.
-* `CliffordAlgebra.prodTensorLinearEquiv_symm_tmul`,
-  `CliffordAlgebra.prodTensorLinearEquiv_toProd_tmul`, and
-  `CliffordAlgebra.prodTensorLinearEquiv_map_inl_mul_map_inr`: pure-tensor evaluation of
-  `prodTensorLinearEquiv` and its inverse.
-* `AlgHom.cliffordProdTensor_congr`: congruence in the representations and grading operator.
-* `AlgHom.cliffordProdTensor_ι`: a vector `(v, w)` acts by `c₁(v) ⊗ 1 + γ ⊗ c₂(w)`.
-* `AlgHom.cliffordProdTensor_map_inl`: `CliffordAlgebra Q₁` acts through the first factor.
-* `AlgHom.cliffordProdTensor_map_inr_prod`: a product of `k` vectors of `M₂` acts by
-  `γ ^ k ⊗ ρ₂ (·)`.
-* `AlgHom.cliffordProdTensor_map_inr_of_mem_evenOdd`: an element of `CliffordAlgebra Q₂` of
-  parity `j` acts by `γ ^ j ⊗ ρ₂ (·)`.
-* `AlgHom.cliffordProdTensor_toProd_tmul` and `AlgHom.cliffordProdTensor_toProd_tmul_apply_tmul`:
-  under `CliffordAlgebra.prodEquiv`, the pure tensor `a ᵍ⊗ b` with `b` of parity `j` acts by
-  `ρ₁ a γ ^ j ⊗ ρ₂ b`, sending `e ⊗ f` to `(-1) ^ (i * j) • (ρ₁ a e ⊗ ρ₂ b f)` for `e` in the
-  `(-1) ^ i`-eigenspace of `γ`.
-* `AlgHom.map_mul_cliffordProdTensor_ι`: the tensor grading `γ ⊗ γ₂` anticommutes with every
-  vector.
+* {forward}`CliffordAlgebra.toProd_tmul`: the inverse map of {name}`CliffordAlgebra.prodEquiv` sends
+  $`x \mathbin{\hat{\otimes}} y` to the product of the images of $`x` and $`y` under the two summand
+  inclusions.
+* {forward}`CliffordAlgebra.prodTensorLinearEquiv_symm_tmul`,
+  {forward}`CliffordAlgebra.prodTensorLinearEquiv_toProd_tmul`, and
+  {forward}`CliffordAlgebra.prodTensorLinearEquiv_map_inl_mul_map_inr`: pure-tensor evaluation of
+  {forward (full := CliffordAlgebra.prodTensorLinearEquiv)}`prodTensorLinearEquiv` and its inverse.
+* {forward}`AlgHom.cliffordProdTensor_congr`: congruence in the representations and grading
+  operator.
+* {forward}`AlgHom.cliffordProdTensor_ι`: a vector $`(v, w)` acts by
+  $`c_1(v) \otimes 1 + \gamma \otimes c_2(w)`.
+* {forward}`AlgHom.cliffordProdTensor_map_inl`: $`\operatorname{CliffordAlgebra}(Q_1)` acts through
+  the first factor.
+* {forward}`AlgHom.cliffordProdTensor_map_inr_prod`: a product of $`k` vectors of $`M_2` acts by
+  $`\gamma^k \otimes \rho_2 (\cdot)`.
+* {forward}`AlgHom.cliffordProdTensor_map_inr_of_mem_evenOdd`: an element of
+  $`\operatorname{CliffordAlgebra}(Q_2)` of parity $`j` acts by $`\gamma^j \otimes \rho_2 (\cdot)`.
+* {forward}`AlgHom.cliffordProdTensor_toProd_tmul` and
+  {forward}`AlgHom.cliffordProdTensor_toProd_tmul_apply_tmul`: under
+  {name}`CliffordAlgebra.prodEquiv`, the pure tensor $`a \mathbin{\hat{\otimes}} b` with $`b` of
+  parity $`j` acts by $`\rho_1 a \gamma^j \otimes \rho_2 b`, sending $`e \otimes f` to
+  $`(-1)^{i \cdot j} \cdot (\rho_1 a e \otimes \rho_2 b f)` for $`e` in the $`(-1)^i`-eigenspace of
+  $`\gamma`.
+* {forward}`AlgHom.map_mul_cliffordProdTensor_ι`: the tensor grading $`\gamma \otimes \gamma_2`
+  anticommutes with every vector.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §1 and §5.
-* M. F. Atiyah, R. Bott and A. Shapiro, *Clifford modules*, Topology 3 (1964), §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §1 and §5.
+* M. F. Atiyah, R. Bott and A. Shapiro, _Clifford modules_, Topology 3 (1964), §1.
 -/
 
 public section
@@ -84,8 +101,8 @@ namespace CliffordAlgebra
 variable {R M₁ M₂ : Type*} [CommRing R]
   [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂]
 
-/-- `CliffordAlgebra.toProd` sends a pure tensor `x ᵍ⊗ₜ y` to the product of the images of `x`
-and `y` under the two summand inclusions. -/
+/-- {name}`CliffordAlgebra.toProd` sends a pure tensor $`x \mathbin{\hat{\otimes}} y` to the product
+of the images of {lean}`x` and {lean}`y` under the two summand inclusions. -/
 @[simp]
 theorem toProd_tmul (Q₁ : QuadraticForm R M₁) (Q₂ : QuadraticForm R M₂) (x : CliffordAlgebra Q₁)
     (y : CliffordAlgebra Q₂) :
@@ -93,28 +110,32 @@ theorem toProd_tmul (Q₁ : QuadraticForm R M₁) (Q₂ : QuadraticForm R M₂) 
       map (QuadraticMap.Isometry.inl Q₁ Q₂) x * map (QuadraticMap.Isometry.inr Q₁ Q₂) y := by
   rw [toProd, GradedTensorProduct.lift_tmul]
 
-/-- `CliffordAlgebra.prodEquiv` viewed as a linear equivalence onto the ordinary tensor product
-`CliffordAlgebra Q₁ ⊗[R] CliffordAlgebra Q₂`. -/
+/-- {name}`CliffordAlgebra.prodEquiv` viewed as a linear equivalence onto the ordinary tensor
+product {lean}`CliffordAlgebra Q₁ ⊗[R] CliffordAlgebra Q₂`. -/
 noncomputable def prodTensorLinearEquiv (Q₁ : QuadraticForm R M₁) (Q₂ : QuadraticForm R M₂) :
     CliffordAlgebra (Q₁.prod Q₂) ≃ₗ[R] CliffordAlgebra Q₁ ⊗[R] CliffordAlgebra Q₂ :=
   (CliffordAlgebra.prodEquiv Q₁ Q₂).toLinearEquiv.trans
     (GradedTensorProduct.of R (evenOdd Q₁) (evenOdd Q₂)).symm
 
-/-- The inverse of `CliffordAlgebra.prodTensorLinearEquiv` sends a pure tensor `a ⊗ₜ b` to
-`toProd Q₁ Q₂ (a ᵍ⊗ₜ b)`. -/
+/-- The inverse of {name}`CliffordAlgebra.prodTensorLinearEquiv` sends a pure tensor
+{lean}`a ⊗ₜ[R] b` to {lean}`toProd Q₁ Q₂ (a ᵍ⊗ₜ b)`. -/
 @[simp]
 theorem prodTensorLinearEquiv_symm_tmul (Q₁ : QuadraticForm R M₁) (Q₂ : QuadraticForm R M₂)
     (a : CliffordAlgebra Q₁) (b : CliffordAlgebra Q₂) :
     (prodTensorLinearEquiv Q₁ Q₂).symm (a ⊗ₜ[R] b) = toProd Q₁ Q₂ (a ᵍ⊗ₜ b) := by
   simp [prodTensorLinearEquiv]
 
-/-- `CliffordAlgebra.prodTensorLinearEquiv` sends `toProd Q₁ Q₂ (a ᵍ⊗ₜ b)` to `a ⊗ₜ b`. -/
+/-- {name}`CliffordAlgebra.prodTensorLinearEquiv` sends {lean}`toProd Q₁ Q₂ (a ᵍ⊗ₜ b)` to
+{lean}`a ⊗ₜ[R] b`.
+-/
 theorem prodTensorLinearEquiv_toProd_tmul (Q₁ : QuadraticForm R M₁) (Q₂ : QuadraticForm R M₂)
     (a : CliffordAlgebra Q₁) (b : CliffordAlgebra Q₂) :
     prodTensorLinearEquiv Q₁ Q₂ (toProd Q₁ Q₂ (a ᵍ⊗ₜ b)) = a ⊗ₜ[R] b := by
   rw [← prodTensorLinearEquiv_symm_tmul, LinearEquiv.apply_symm_apply]
 
-/-- `CliffordAlgebra.prodTensorLinearEquiv` sends `map inl a * map inr b` to `a ⊗ₜ b`. -/
+/-- {name}`CliffordAlgebra.prodTensorLinearEquiv` sends
+{lean}`map (QuadraticMap.Isometry.inl Q₁ Q₂) a * map (QuadraticMap.Isometry.inr Q₁ Q₂) b` to
+{lean}`a ⊗ₜ[R] b`. -/
 @[simp]
 theorem prodTensorLinearEquiv_map_inl_mul_map_inr (Q₁ : QuadraticForm R M₁)
     (Q₂ : QuadraticForm R M₂) (a : CliffordAlgebra Q₁) (b : CliffordAlgebra Q₂) :
@@ -138,8 +159,8 @@ variable (ρ₁ : CliffordAlgebra Q₁ →ₐ[R] Module.End R E) (γ : Module.En
   (hγ : γ * γ = 1) (hγρ : ∀ v, γ * ρ₁ (ι Q₁ v) = -(ρ₁ (ι Q₁ v) * γ))
   (ρ₂ : CliffordAlgebra Q₂ →ₐ[R] Module.End R F)
 
-/-- The operator `c₁(v) ⊗ 1 + γ ⊗ c₂(w)` of a vector `(v, w)`, before the Clifford relation is
-checked. -/
+/-- The operator $`c_1(v) \otimes 1 + \gamma \otimes c_2(w)` of a vector $`(v, w)`, before the
+Clifford relation is checked. -/
 private def cliffordProdTensorAux : M₁ × M₂ →ₗ[R] Module.End R (E ⊗[R] F) where
   toFun x := map (ρ₁ (ι Q₁ x.1)) 1 + map γ (ρ₂ (ι Q₂ x.2))
   map_add' x y := by
@@ -162,44 +183,45 @@ private theorem cliffordProdTensorAux_mul_self (x : M₁ × M₂) :
   simp only [Algebra.algebraMap_eq_smul_one, map_smul_left, map_smul_right, TensorProduct.map_one]
   module
 
-/-- **The graded tensor product of Clifford modules.** If `ρ₁` makes `E` a module over
-`CliffordAlgebra Q₁` with a grading operator `γ`, an involution anticommuting with every vector,
-and `ρ₂` makes `F` a module over `CliffordAlgebra Q₂`, then the vector `(v, w)` of the orthogonal
-sum `Q₁.prod Q₂` acts on `E ⊗ F` by `c₁(v) ⊗ 1 + γ ⊗ c₂(w)`
-(`AlgHom.cliffordProdTensor_ι`). -/
+/-- *The graded tensor product of Clifford modules.* If {lean}`ρ₁` makes {lean}`E` a module over
+{lean}`CliffordAlgebra Q₁` with a grading operator {lean}`γ`, an involution anticommuting with every
+vector, and {lean}`ρ₂` makes {lean}`F` a module over {lean}`CliffordAlgebra Q₂`, then the vector
+$`(v, w)` of the orthogonal sum {lean}`Q₁.prod Q₂` acts on $`E \otimes F` by
+$`c_1(v) \otimes 1 + \gamma \otimes c_2(w)` ({forward}`AlgHom.cliffordProdTensor_ι`). -/
 noncomputable def cliffordProdTensor :
     CliffordAlgebra (Q₁.prod Q₂) →ₐ[R] Module.End R (E ⊗[R] F) :=
   CliffordAlgebra.lift (Q₁.prod Q₂)
     ⟨cliffordProdTensorAux ρ₁ γ ρ₂, cliffordProdTensorAux_mul_self ρ₁ γ hγ hγρ ρ₂⟩
 
-/-- A vector `(v, w)` acts on `E ⊗ F` by `c₁(v) ⊗ 1 + γ ⊗ c₂(w)`. -/
+/-- A vector $`(v, w)` acts on $`E \otimes F` by $`c_1(v) \otimes 1 + \gamma \otimes c_2(w)`. -/
 theorem cliffordProdTensor_ι (x : M₁ × M₂) :
     cliffordProdTensor ρ₁ γ hγ hγρ ρ₂ (ι (Q₁.prod Q₂) x) =
       (ρ₁ (ι Q₁ x.1)).rTensor F + map γ (ρ₂ (ι Q₂ x.2)) := by
   rw [cliffordProdTensor, lift_ι_apply]
   rfl
 
-/-- On a pure tensor, `c(v, w) (e ⊗ f) = c₁(v) e ⊗ f + γ e ⊗ c₂(w) f`. -/
+/-- On a pure tensor, $`c(v, w) (e \otimes f) = c_1(v) e \otimes f + \gamma e \otimes c_2(w) f`. -/
 @[simp]
 theorem cliffordProdTensor_ι_tmul (x : M₁ × M₂) (e : E) (f : F) :
     cliffordProdTensor ρ₁ γ hγ hγρ ρ₂ (ι (Q₁.prod Q₂) x) (e ⊗ₜ f) =
       ρ₁ (ι Q₁ x.1) e ⊗ₜ f + γ e ⊗ₜ ρ₂ (ι Q₂ x.2) f := by
   simp [cliffordProdTensor_ι]
 
-/-- A vector of the first summand acts through the first factor: `c(v, 0) = c₁(v) ⊗ 1`. -/
+/-- A vector of the first summand acts through the first factor: $`c(v, 0) = c_1(v) \otimes 1`. -/
 @[simp]
 theorem cliffordProdTensor_ι_inl (v : M₁) :
     cliffordProdTensor ρ₁ γ hγ hγρ ρ₂ (ι (Q₁.prod Q₂) (v, 0)) = (ρ₁ (ι Q₁ v)).rTensor F := by
   simp [cliffordProdTensor_ι]
 
-/-- A vector of the second summand acts through the grading: `c(0, w) = γ ⊗ c₂(w)`. -/
+/-- A vector of the second summand acts through the grading: $`c(0, w) = \gamma \otimes c_2(w)`. -/
 @[simp]
 theorem cliffordProdTensor_ι_inr (w : M₂) :
     cliffordProdTensor ρ₁ γ hγ hγρ ρ₂ (ι (Q₁.prod Q₂) (0, w)) = map γ (ρ₂ (ι Q₂ w)) := by
   simp [cliffordProdTensor_ι]
 
-/-- **The first Clifford algebra acts through the first factor**: an element `a` of
-`CliffordAlgebra Q₁`, included along `QuadraticMap.Isometry.inl`, acts by `ρ₁ a ⊗ 1`. -/
+/-- *The first Clifford algebra acts through the first factor*: an element {lean}`a` of
+{lean}`CliffordAlgebra Q₁`, included along {name}`QuadraticMap.Isometry.inl`, acts by
+$`\rho_1 a \otimes 1`. -/
 @[simp]
 theorem cliffordProdTensor_map_inl (a : CliffordAlgebra Q₁) :
     cliffordProdTensor ρ₁ γ hγ hγρ ρ₂ (map (QuadraticMap.Isometry.inl Q₁ Q₂) a) =
@@ -213,8 +235,8 @@ theorem cliffordProdTensor_map_inl (a : CliffordAlgebra Q₁) :
   | mul a b ha hb => rw [map_mul, map_mul, ha, hb, map_mul, LinearMap.rTensor_mul]
   | add a b ha hb => rw [map_add, map_add, ha, hb, map_add, LinearMap.rTensor_add]
 
-/-- **Products of vectors of the second summand**: the product `c(0, w₁) ⋯ c(0, wₖ)` acts by
-`γ ^ k ⊗ c₂(w₁) ⋯ c₂(wₖ)`. -/
+/-- *Products of vectors of the second summand*: the product $`c(0, w_1) \cdots c(0, w_k)` acts by
+$`\gamma^k \otimes c_2(w_1) \cdots c_2(w_k)`. -/
 theorem cliffordProdTensor_map_inr_prod (l : List M₂) :
     cliffordProdTensor ρ₁ γ hγ hγρ ρ₂
         (map (QuadraticMap.Isometry.inr Q₁ Q₂) (l.map (ι Q₂)).prod) =
@@ -225,9 +247,10 @@ theorem cliffordProdTensor_map_inr_prod (l : List M₂) :
     simp only [List.map_cons, List.prod_cons, List.length_cons, map_mul, ih, map_apply_ι,
       QuadraticMap.Isometry.inr_apply, cliffordProdTensor_ι_inr, pow_succ', TensorProduct.map_mul]
 
-/-- **The tensor product of graded modules is graded**: if `γ₂` is a grading operator of `F`,
-anticommuting with every `c₂(w)`, then the tensor grading `γ ⊗ γ₂` anticommutes with every vector
-of `Q₁.prod Q₂`. It is an involution when `γ₂` is (`TensorProduct.map_mul`). -/
+/-- *The tensor product of graded modules is graded*: if {lean}`γ₂` is a grading operator of
+{lean}`F`, anticommuting with every $`c_2(w)`, then the tensor grading $`\gamma \otimes \gamma_2`
+anticommutes with every vector of {lean}`Q₁.prod Q₂`. It is an involution when {lean}`γ₂` is
+({name}`TensorProduct.map_mul`). -/
 theorem map_mul_cliffordProdTensor_ι (γ₂ : Module.End R F)
     (hγ₂ρ : ∀ w, γ₂ * ρ₂ (ι Q₂ w) = -(ρ₂ (ι Q₂ w) * γ₂)) (x : M₁ × M₂) :
     map γ γ₂ * cliffordProdTensor ρ₁ γ hγ hγρ ρ₂ (ι (Q₁.prod Q₂) x) =
@@ -238,9 +261,9 @@ theorem map_mul_cliffordProdTensor_ι (γ₂ : Module.End R F)
   rw [add_add_add_comm, ← map_add_left, ← map_add_right, hγρ, hγ₂ρ]
   simp
 
-/-- **Products of `k` vectors of the second summand** act by `γ ^ k ⊗ ρ₂ (·)`: this extends
-`AlgHom.cliffordProdTensor_map_inr_prod` to every element of the `k`-th power of the vector
-subspace. -/
+/-- *Products of {lean}`k` vectors of the second summand* act by $`\gamma^k \otimes \rho_2 (\cdot)`:
+this extends {name}`AlgHom.cliffordProdTensor_map_inr_prod` to every element of the {lean}`k`-th
+power of the vector subspace. -/
 theorem cliffordProdTensor_map_inr_of_mem_pow {k : ℕ} {b : CliffordAlgebra Q₂}
     (hb : b ∈ LinearMap.range (ι Q₂) ^ k) :
     cliffordProdTensor ρ₁ γ hγ hγρ ρ₂ (map (QuadraticMap.Isometry.inr Q₁ Q₂) b) =
@@ -256,9 +279,10 @@ theorem cliffordProdTensor_map_inr_of_mem_pow {k : ℕ} {b : CliffordAlgebra Q�
       cliffordProdTensor_ι_inr, ← TensorProduct.map_mul, pow_succ', map_mul]
 
 include hγ in
-/-- **Homogeneous elements of the second summand act through the grading**: an element `b` of
-`CliffordAlgebra Q₂` of parity `j` acts on `E ⊗ F` by `γ ^ j ⊗ ρ₂ b`, so even elements act by
-`1 ⊗ ρ₂ b` and odd elements by `γ ⊗ ρ₂ b`. -/
+/-- *Homogeneous elements of the second summand act through the grading*: an element {lean}`b` of
+{lean}`CliffordAlgebra Q₂` of parity {lean}`j` acts on $`E \otimes F` by
+$`\gamma^j \otimes \rho_2 b`, so even elements act by $`1 \otimes \rho_2 b` and odd elements by
+$`\gamma \otimes \rho_2 b`. -/
 theorem cliffordProdTensor_map_inr_of_mem_evenOdd {j : ZMod 2} {b : CliffordAlgebra Q₂}
     (hb : b ∈ evenOdd Q₂ j) :
     cliffordProdTensor ρ₁ γ hγ hγρ ρ₂ (map (QuadraticMap.Isometry.inr Q₁ Q₂) b) =
@@ -271,11 +295,12 @@ theorem cliffordProdTensor_map_inr_of_mem_evenOdd {j : ZMod 2} {b : CliffordAlge
       cliffordProdTensor_ι_inr, ← TensorProduct.map_mul, hγ, one_mul]
 
 include hγ in
-/-- **The graded tensor product of Clifford modules is the Koszul-signed tensor action of
-`CliffordAlgebra.prodEquiv`.** Under Mathlib's identification `CliffordAlgebra.prodEquiv` of
-`CliffordAlgebra (Q₁.prod Q₂)` with the graded tensor product `evenOdd Q₁ ᵍ⊗ evenOdd Q₂`, whose
-inverse is `CliffordAlgebra.toProd`, the pure tensor `a ᵍ⊗ b` with `b` of parity `j` acts on
-`E ⊗ F` by `ρ₁ a γ ^ j ⊗ ρ₂ b`. -/
+/-- *The graded tensor product of Clifford modules is the Koszul-signed tensor action of
+{name}`CliffordAlgebra.prodEquiv`.* Under Mathlib's identification {name}`CliffordAlgebra.prodEquiv`
+of {lean}`CliffordAlgebra (Q₁.prod Q₂)` with the graded tensor product
+$`\operatorname{evenOdd}(Q_1) \mathbin{\hat{\otimes}} \operatorname{evenOdd}(Q_2)`, whose inverse is
+{name}`CliffordAlgebra.toProd`, the pure tensor $`a \mathbin{\hat{\otimes}} b` with {lean}`b` of
+parity {lean}`j` acts on $`E \otimes F` by $`\rho_1 a \gamma^j \otimes \rho_2 b`. -/
 theorem cliffordProdTensor_toProd_tmul (a : CliffordAlgebra Q₁) {j : ZMod 2}
     {b : CliffordAlgebra Q₂} (hb : b ∈ evenOdd Q₂ j) :
     cliffordProdTensor ρ₁ γ hγ hγρ ρ₂ (toProd Q₁ Q₂ (a ᵍ⊗ₜ b)) =
@@ -285,9 +310,10 @@ theorem cliffordProdTensor_toProd_tmul (a : CliffordAlgebra Q₁) {j : ZMod 2}
     ← Module.End.one_eq_id, ← TensorProduct.map_mul, one_mul]
 
 include hγ in
-/-- **Koszul sign on homogeneous vectors.** If `b` has parity `j` in `CliffordAlgebra Q₂` and
-`e` lies in the `(-1) ^ i`-eigenspace of `γ` (`i = 0` for even, `i = 1` for odd), then `a ᵍ⊗ b`
-acts on `e ⊗ f` by `(-1) ^ (i * j.val) • (ρ₁ a e ⊗ ρ₂ b f)`. -/
+/-- *Koszul sign on homogeneous vectors.* If {lean}`b` has parity {lean}`j` in
+{lean}`CliffordAlgebra Q₂` and {lean}`e` lies in the $`(-1)^i`-eigenspace of {lean}`γ` ($`i = 0` for
+even, $`i = 1` for odd), then $`a \mathbin{\hat{\otimes}} b` acts on $`e \otimes f` by
+$`(-1)^{i \cdot j} \cdot (\rho_1(a)(e) \otimes \rho_2(b)(f))`. -/
 theorem cliffordProdTensor_toProd_tmul_apply_tmul (a : CliffordAlgebra Q₁) {j : ZMod 2}
     {b : CliffordAlgebra Q₂} (hb : b ∈ evenOdd Q₂ j) {i : ℕ} {e : E}
     (he : e ∈ γ.eigenspace ((-1 : R) ^ i)) (f : F) :
@@ -298,8 +324,9 @@ theorem cliffordProdTensor_toProd_tmul_apply_tmul (a : CliffordAlgebra Q₁) {j 
   · rw [cliffordProdTensor_toProd_tmul ρ₁ γ hγ hγρ ρ₂ a hb, map_tmul, mul_apply_eq_comp,
       Module.End.HasEigenvector.pow_apply ⟨he, hne⟩ j.val, ← pow_mul, map_smul, smul_tmul']
 
-/-- `AlgHom.cliffordProdTensor` depends only on the representations `ρ₁`, `ρ₂` and the grading
-operator `γ`, not on the proofs of `γ * γ = 1` and anticommutation. -/
+/-- {name}`AlgHom.cliffordProdTensor` depends only on the representations {lean}`ρ₁`, {lean}`ρ₂` and
+the grading operator {lean}`γ`, not on the proofs of $`\gamma \cdot \gamma = 1` and anticommutation.
+-/
 theorem cliffordProdTensor_congr
     {ρ₁ ρ₁' : CliffordAlgebra Q₁ →ₐ[R] Module.End R E}
     {γ γ' : Module.End R E}

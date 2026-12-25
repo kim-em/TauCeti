@@ -14,49 +14,59 @@ import TauCeti.LinearAlgebra.ExteriorAlgebra.Dimension
 import TauCeti.LinearAlgebra.Trace.AlgHom
 import TauCeti.RepresentationTheory.Spin.Representation
 import TauCeti.RepresentationTheory.Spin.Structure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant and the Dickson invariant of the split even form
 
-Let `R` be a commutative ring, `n ≥ 1`, and `q = TauCeti.splitEvenForm R n`. Every orthogonal
-automorphism `g` of `q` has determinant `det g = 1 - 2 d`, where `d` is its Dickson invariant
-`TauCeti.splitEvenDickson g`. Since `d` is an idempotent, this says `det = (-1)^{D_q}` on every
-connected component of `Spec R`. Nothing is assumed of `2`: when `2 = 0` every determinant is `1`,
-while the Dickson invariant still separates the two components of the orthogonal group.
+Let $`R` be a commutative ring, $`n \ge 1`, and $`q = \operatorname{splitEvenForm}(R, n)`
+({name}`TauCeti.splitEvenForm`). Every orthogonal automorphism $`g` of $`q` has determinant
+$`\det g = 1 - 2 d`, where $`d` is its Dickson invariant {name}`TauCeti.splitEvenDickson` of $`g`.
+Since $`d` is an idempotent, this says $`\det = (-1)^{D_q}` on every connected component of
+$`\operatorname{Spec} R`. Nothing is assumed of $`2`: when $`2 = 0` every determinant is $`1`, while
+the Dickson invariant still separates the two components of the orthogonal group.
 
 ## Main results
 
-* `TauCeti.det_eq_one_sub_two_mul_splitEvenDickson`: `det g = 1 - 2 d(g)`.
-* `TauCeti.splitEvenDicksonKernel_le_specialOrthogonalGroup_subgroupOf` and
-  `TauCeti.splitEvenDicksonKernel_eq_specialOrthogonalGroup_subgroupOf`: the kernel of the Dickson
-  invariant lies in the special orthogonal group `TauCeti.QuadraticMap.specialOrthogonalGroup` of
-  determinant-one orthogonal automorphisms, with equality when multiplication by `2` is injective.
+* {forward}`TauCeti.det_eq_one_sub_two_mul_splitEvenDickson`: $`\det g = 1 - 2 d(g)`.
+* {forward}`TauCeti.splitEvenDicksonKernel_le_specialOrthogonalGroup_subgroupOf` and
+  {forward}`TauCeti.splitEvenDicksonKernel_eq_specialOrthogonalGroup_subgroupOf`: the kernel of the
+  Dickson invariant lies in the special orthogonal group
+  {name}`TauCeti.QuadraticMap.specialOrthogonalGroup` of determinant-one orthogonal automorphisms,
+  with equality when multiplication by $`2` is injective.
 
 ## Implementation notes
 
-Conrad reduces `det = (-1)^{D_q}` to the generic fibre over `ℚ` of the split orthogonal group over
-`ℤ`. We argue over any commutative ring instead, with the supertrace of the Fock module. The Fock
-action `ρ` of `C(q)` on `S = ⋀ Rⁿ` (`TauCeti.spinAction` for `TauCeti.splitEvenPolarization`) is an
-isomorphism onto `End(S)`. Write `eᵢ = (δᵢ*, 0)` and `fᵢ = (0, δᵢ)` for the hyperbolic basis and
-`z = TauCeti.splitEvenCentralIdempotent R n`. The element `γ = 1 - 2z` anticommutes with vectors,
-and the supertrace `str x = tr (ρ (γ x))` has three properties.
+Conrad reduces $`\det = (-1)^{D_q}` to the generic fibre over $`\mathbb{Q}` of the split orthogonal
+group over $`\mathbb{Z}`. We argue over any commutative ring instead, with the supertrace of the
+Fock module. The Fock action $`\rho` of $`C(q)` on $`S = \bigwedge R^n` ({name}`TauCeti.spinAction`
+for {name}`TauCeti.splitEvenPolarization`) is an isomorphism onto $`\operatorname{End}(S)`. Write
+$`e_i = (\delta_i^*, 0)` and $`f_i = (0, \delta_i)` for the hyperbolic basis and
+$`z = \operatorname{splitEvenCentralIdempotent}(R, n)` ({name}`TauCeti.splitEvenCentralIdempotent`).
+The element $`\gamma = 1 - 2z` anticommutes with vectors, and the supertrace
+$`\operatorname{str} x = \operatorname{tr}(\rho(\gamma x))` has three properties.
 
-1. It vanishes on products of fewer than `2n` basis vectors. On an odd product `P` this is because
-   `z P = P (1 - z)`. On an even product, pigeonhole gives an index `i` such that `fᵢ`, say, does
-   not occur. Then `ι eᵢ` commutes with `P`, since `eᵢ` is orthogonal to every letter of `P`, and
-   `str P = str (P (fᵢ eᵢ + eᵢ fᵢ)) = 0` by supercyclicity.
-2. `str (g x) = (1 - 2d) str x`. The trace is invariant under algebra automorphisms of `End(S)`
-   (`AlgHom.trace_apply_end`), and `g(γ) = (1 - 2d) γ`.
-3. `str (e₁ f₁ ⋯ eₙ fₙ) = 1`, since the product acts on `S` as the projection onto the vacuum.
+1. It vanishes on products of fewer than $`2n` basis vectors. On an odd product $`P` this is because
+   $`z P = P (1 - z)`. On an even product, pigeonhole gives an index $`i` such that $`f_i`, say,
+   does not occur. Then $`\iota e_i` commutes with $`P`, since $`e_i` is orthogonal to every letter
+   of $`P`, and $`\operatorname{str} P = \operatorname{str}(P (f_i e_i + e_i f_i)) = 0` by
+   supercyclicity.
+2. $`\operatorname{str}(g x) = (1 - 2d) \operatorname{str} x`. The trace is invariant under algebra
+   automorphisms of $`\operatorname{End}(S)` ({name}`AlgHom.trace_apply_end`), and
+   $`g(\gamma) = (1 - 2d) \gamma`.
+3. $`\operatorname{str}(e_1 f_1 \cdots e_n f_n) = 1`, since the product acts on $`S` as the
+   projection onto the vacuum.
 
-By 1, `(v₁, …, v_{2n}) ↦ str (v₁ ⋯ v_{2n})` is an alternating `2n`-form on the free module of rank
-`2n`, so `g` multiplies it by `det g`. Evaluating at the product of 3 and comparing with 2 gives
-`det g = 1 - 2d`.
+By 1, $`(v_1, \ldots, v_{2n}) \mapsto \operatorname{str}(v_1 \cdots v_{2n})` is an alternating
+$`2n`-form on the free module of rank $`2n`, so $`g` multiplies it by $`\det g`. Evaluating at the
+product of 3 and comparing with 2 gives $`\det g = 1 - 2d`.
 
 ## References
 
-* B. Conrad, *Reductive group schemes*, Appendix C: the definition (C.2.2) of `D_q` on p. 313, and
-  Corollary C.3.2 (p. 320), `det = (-1)^{D_q}`.
+* B. Conrad, _Reductive group schemes_, Appendix C: the definition (C.2.2) of $`D_q` on p. 313, and
+  Corollary C.3.2 (p. 320), $`\det = (-1)^{D_q}`.
 -/
 
 public section
@@ -79,7 +89,8 @@ local notation "z" => (splitEvenCentralIdempotent R n : CliffordAlgebra (splitEv
 
 /-! ### The grading element -/
 
-/-- The grading element `γ = 1 - 2z`. It acts on the Fock module as the parity `(-1)^{deg}`. -/
+/-- The grading element $`\gamma = 1 - 2z`. It acts on the Fock module as the parity $`(-1)^{\deg}`.
+-/
 private noncomputable def grading : CliffordAlgebra q :=
   1 - (2 : R) • z
 
@@ -88,7 +99,8 @@ private theorem grading_mul_grading : (grading : CliffordAlgebra q) * grading = 
     isIdempotentElem_coe_splitEvenCentralIdempotent.eq]
   module
 
-/-- `γ` anticommutes with vectors: `γ x = involute x * γ`, for the grade involution `involute`. -/
+/-- $`\gamma` anticommutes with vectors: $`\gamma(x) = \operatorname{involute}(x) \cdot \gamma`, for
+the grade involution {name}`involute`. -/
 private theorem grading_mul (x : CliffordAlgebra q) : grading * x = involute x * grading := by
   induction x using CliffordAlgebra.induction with
   | algebraMap r => rw [AlgHom.commutes, Algebra.commutes]
@@ -101,7 +113,7 @@ private theorem grading_mul (x : CliffordAlgebra q) : grading * x = involute x *
 
 /-! ### The supertrace -/
 
-/-- The supertrace `x ↦ tr (ρ (γ x))` of the Fock module. -/
+/-- The supertrace $`x \mapsto \operatorname{tr}(\rho(\gamma x))` of the Fock module. -/
 private noncomputable def str : CliffordAlgebra q →ₗ[R] R :=
   LinearMap.trace R S ∘ₗ (ρ).toLinearMap ∘ₗ LinearMap.mulLeft R grading
 
@@ -109,7 +121,9 @@ private theorem str_apply (x : CliffordAlgebra q) :
     str x = LinearMap.trace R S (ρ (grading * x)) :=
   rfl
 
-/-- **Supercyclicity**: `str (x y) = str (involute y * x)`, for the grade involution `involute`. -/
+/-- *Supercyclicity*: $`\operatorname{str}(x y) = \operatorname{str}(\operatorname{involute}(y) x)`,
+for the grade involution {name}`involute`.
+-/
 private theorem str_mul (x y : CliffordAlgebra q) : str (x * y) = str (involute y * x) := by
   calc str (x * y) = LinearMap.trace R S (ρ (grading * x) * ρ y) := by
         rw [str_apply, ← mul_assoc, map_mul]
@@ -120,7 +134,7 @@ private theorem str_mul (x y : CliffordAlgebra q) : str (x * y) = str (involute 
 
 /-! ### Vanishing below the top degree -/
 
-/-- `z` passes through a product of vectors, and becomes `1 - z` when the product is odd. -/
+/-- $`z` passes through a product of vectors, and becomes $`1 - z` when the product is odd. -/
 private theorem z_mul_prod (l : List V) :
     z * (l.map (ι q)).prod = (l.map (ι q)).prod * (if Even l.length then z else 1 - z) := by
   induction l with
@@ -134,7 +148,7 @@ private theorem z_mul_prod (l : List V) :
     simp only [Nat.even_add_one]
     split_ifs <;> noncomm_ring
 
-/-- The trace of `ρ (c x)` vanishes for an idempotent `c` with `c x c = 0`. -/
+/-- The trace of $`\rho(c x)` vanishes for an idempotent {lean}`c` with {lean}`c * x * c = 0`. -/
 private theorem trace_spinAction_mul_eq_zero {c x : CliffordAlgebra q} (hc : c * c = c)
     (h : c * x * c = 0) : LinearMap.trace R S (ρ (c * x)) = 0 := by
   calc LinearMap.trace R S (ρ (c * x)) = LinearMap.trace R S (ρ c * ρ (c * x)) := by
@@ -160,8 +174,8 @@ private theorem str_prod_eq_zero_of_odd {l : List V} (hl : Odd l.length) :
     trace_spinAction_mul_eq_zero hz.eq (by rw [h, mul_assoc, hz.one_sub_mul_self, mul_zero]),
     sub_zero]
 
-/-- The supertrace vanishes on an element commuting with `ι e`, for a vector `e` paired with some
-`f` by the polar form. -/
+/-- The supertrace vanishes on an element commuting with $`\iota e`, for a vector {lean}`e` paired
+with some {lean}`f` by the polar form. -/
 private theorem str_eq_zero_of_commute {e f : V} (hef : polar q e f = 1) {x : CliffordAlgebra q}
     (hx : Commute (ι q e) x) : str x = 0 := by
   have h1 : ι q e * ι q f + ι q f * ι q e = 1 := by rw [ι_mul_ι_add_swap, hef, map_one]
@@ -172,7 +186,7 @@ private theorem str_eq_zero_of_commute {e f : V} (hef : polar q e f = 1) {x : Cl
         rw [mul_add, map_add, ← mul_assoc, ← mul_assoc]
     _ = 0 := by rw [h2, add_neg_cancel]
 
-/-- **The supertrace vanishes below the top degree**: it kills products of fewer than `2n`
+/-- *The supertrace vanishes below the top degree*: it kills products of fewer than $`2n`
 vectors. -/
 private theorem str_eq_zero_of_mem_filtration {k : ℕ} (hk : k < 2 * n) {x : CliffordAlgebra q}
     (hx : x ∈ filtration q k) : str x = 0 := by
@@ -200,15 +214,16 @@ private theorem str_eq_zero_of_mem_filtration {k : ℕ} (hk : k < 2 * n) {x : Cl
 
 /-! ### The top degree -/
 
-/-- The supertrace kills `filtration q k` for `k < 2n`, so it descends to the graded piece of
-degree `k + 1`. -/
+/-- The supertrace kills $`\operatorname{filtration}(q, k)` for $`k < 2n`, so it descends to the
+graded piece of degree $`k + 1`. -/
 private noncomputable def strTop {k : ℕ} (hk : k < 2 * n) : GradedPiece (ι q) (k + 1) →ₗ[R] R :=
   (previousRestricted (ι q) (k + 1)).liftQ (str ∘ₗ (filtration q (k + 1)).subtype)
     fun x hx ↦ by
       rw [previousRestricted_succ, Submodule.mem_comap] at hx
       exact LinearMap.mem_ker.2 (str_eq_zero_of_mem_filtration hk hx)
 
-/-- The alternating `(k + 1)`-form `v ↦ str (v₀ ⋯ v_k)`, for `k < 2n`. -/
+/-- The alternating $`(k + 1)`-form $`v \mapsto \operatorname{str}(v_0 \cdots v_k)`, for $`k < 2n`.
+-/
 private noncomputable def strForm {k : ℕ} (hk : k < 2 * n) : V [⋀^Fin (k + 1)]→ₗ[R] R :=
   (strTop hk ∘ₗ filtrationLeadingTerm q k).compAlternatingMap (exteriorPower.ιMulti R (k + 1))
 
@@ -217,7 +232,7 @@ private theorem strForm_apply {k : ℕ} (hk : k < 2 * n) (v : Fin (k + 1) → V)
   simp only [strForm, strTop, LinearMap.compAlternatingMap_apply, LinearMap.comp_apply,
     filtrationLeadingTerm_apply_ιMulti, Submodule.liftQ_apply, Submodule.coe_subtype]
 
-/-- **The supertrace of a product of `2n` vectors scales by the determinant.** -/
+/-- *The supertrace of a product of $`2n` vectors scales by the determinant.* -/
 private theorem str_prod_map_apply [NeZero n] (g : V →ₗ[R] V) {l : List V}
     (hl : l.length = 2 * n) :
     str (l.map fun v ↦ ι q (g v)).prod = LinearMap.det g * str (l.map (ι q)).prod := by
@@ -238,21 +253,21 @@ private theorem str_prod_map_apply [NeZero n] (g : V →ₗ[R] V) {l : List V}
 
 /-! ### The vacuum projector -/
 
-/-- The product `e₁ f₁ ⋯ eₙ fₙ`, which acts on the Fock module as the projection onto the
+/-- The product $`e_1 f_1 \cdots e_n f_n`, which acts on the Fock module as the projection onto the
 vacuum. -/
 private noncomputable def vacuum : CliffordAlgebra q :=
   ((List.finRange n).map fun i ↦
     ι q (splitEvenDualBasis R n (.inl i)) * ι q (splitEvenDualBasis R n (.inr i))).prod
 
-/-- `eᵢ fᵢ fᵢ = 0`. -/
+/-- $`e_i f_i f_i = 0`. -/
 private theorem ι_mul_ι_mul_ι_inr (i : Fin n) :
     ι q (splitEvenDualBasis R n (.inl i)) * ι q (splitEvenDualBasis R n (.inr i)) *
       ι q (splitEvenDualBasis R n (.inr i)) = 0 := by
   rw [mul_assoc, ι_sq_scalar]
   simp
 
-/-- A product of the `eᵢ fᵢ` over a list of indices containing `j` is killed by `fⱼ` on the
-right. -/
+/-- A product of the $`e_i f_i` over a list of indices containing {lean}`j` is killed by $`f_j` on
+the right. -/
 private theorem prod_mul_ι_inr {L : List (Fin n)} {j : Fin n} (hj : j ∈ L) :
     (L.map fun i ↦ ι q (splitEvenDualBasis R n (.inl i)) *
       ι q (splitEvenDualBasis R n (.inr i))).prod * ι q (splitEvenDualBasis R n (.inr j)) = 0 := by
@@ -285,8 +300,8 @@ private theorem spinAction_vacuum_one : ρ vacuum 1 = 1 := by
   | cons i L ih => rw [List.map_cons, List.prod_cons, map_mul, mul_apply_eq_comp, ih,
       spinAction_ι_mul_ι_splitEvenDualBasis_one]
 
-/-- **The vacuum projector**: `e₁ f₁ ⋯ eₙ fₙ` acts on `⋀W` as `s ↦ s₀`, the projection onto the
-scalars. -/
+/-- *The vacuum projector*: $`e_1 f_1 \cdots e_n f_n` acts on $`\bigwedge W` as $`s \mapsto s_0`,
+the projection onto the scalars. -/
 private theorem spinAction_vacuum :
     ρ vacuum =
       Algebra.linearMap R S ∘ₗ (ExteriorAlgebra.algebraMapInv : S →ₐ[R] R).toLinearMap := by
@@ -300,7 +315,7 @@ private theorem spinAction_vacuum :
     conv_lhs => rw [← spinAction_ι_wedge, ← mul_apply_eq_comp, ← map_mul, vacuum_mul_ι_W]
     simp
 
-/-- The supertrace of the vacuum projector is `1`. -/
+/-- The supertrace of the vacuum projector is $`1`. -/
 private theorem str_vacuum : str (vacuum : CliffordAlgebra q) = 1 := by
   rcases subsingleton_or_nontrivial R with hR | hR
   · exact Subsingleton.elim _ _
@@ -312,7 +327,7 @@ private theorem str_vacuum : str (vacuum : CliffordAlgebra q) = 1 := by
     LinearMap.trace_comp_comm', hid]
   simp
 
-/-- The vacuum projector is a product of `2n` vectors. -/
+/-- The vacuum projector is a product of $`2n` vectors. -/
 private theorem exists_prod_eq_vacuum :
     ∃ l : List V, l.length = 2 * n ∧ (l.map (ι q)).prod = vacuum := by
   suffices h : ∀ L : List (Fin n), ∃ l : List V, l.length = 2 * L.length ∧
@@ -344,7 +359,8 @@ private theorem trace_spinAction_equivOfIsometry (g : IsometryEquiv q q)
   rwa [AlgEquiv.coe_toAlgHom, AlgEquiv.trans_apply, AlgEquiv.symm_apply_apply,
     AlgEquiv.trans_apply] at h
 
-/-- `str (g x) = (1 - 2 d) str x` for the Dickson invariant `d` of `g`. -/
+/-- $`\operatorname{str}(g x) = (1 - 2 d) \operatorname{str} x` for the Dickson invariant $`d` of
+{lean}`g`. -/
 private theorem str_equivOfIsometry [NeZero n]
     (g : QuadraticMap.orthogonalGroup (splitEvenForm R n)) (x : CliffordAlgebra q) :
     str (equivOfIsometry (QuadraticMap.orthogonalGroupEquivIsometryEquiv _ g) x) =
@@ -364,9 +380,9 @@ private theorem str_equivOfIsometry [NeZero n]
 
 /-! ### The determinant -/
 
-/-- **The determinant of an orthogonal automorphism of the split even form is `(-1)` to its
-Dickson invariant**: `det g = 1 - 2 d(g)` for every orthogonal automorphism `g` of
-`TauCeti.splitEvenForm R n`, `n ≥ 1`, over any commutative ring. -/
+/-- *The determinant of an orthogonal automorphism of the split even form is $`(-1)` to its
+Dickson invariant*: $`\det g = 1 - 2 d(g)` for every orthogonal automorphism {lean}`g` of
+{lean}`TauCeti.splitEvenForm R n`, $`n \ge 1`, over any commutative ring. -/
 theorem det_eq_one_sub_two_mul_splitEvenDickson [NeZero n]
     (g : QuadraticMap.orthogonalGroup (splitEvenForm R n)) :
     LinearMap.det ((g : V ≃ₗ[R] V) : V →ₗ[R] V) = 1 - 2 * splitEvenDickson g := by
@@ -381,8 +397,8 @@ theorem det_eq_one_sub_two_mul_splitEvenDickson [NeZero n]
   rw [hσ, ← map_list_prod, str_equivOfIsometry, hprod, str_vacuum, mul_one, mul_one] at h
   exact h.symm
 
-/-- An orthogonal automorphism of `q` has determinant `1` exactly when `2 d(g) = 0`, since
-`det g = 1 - 2 d(g)`. -/
+/-- An orthogonal automorphism of $`q` has determinant $`1` exactly when $`2 d(g) = 0`, since
+$`\det g = 1 - 2 d(g)`. -/
 private theorem mem_specialOrthogonalGroup_subgroupOf_iff [NeZero n]
     {g : QuadraticMap.orthogonalGroup q} :
     g ∈ (QuadraticMap.specialOrthogonalGroup q).subgroupOf (QuadraticMap.orthogonalGroup q) ↔
@@ -390,19 +406,20 @@ private theorem mem_specialOrthogonalGroup_subgroupOf_iff [NeZero n]
   simp [Subgroup.mem_subgroupOf, QuadraticMap.mem_specialOrthogonalGroup_iff, ← Units.val_eq_one,
     det_eq_one_sub_two_mul_splitEvenDickson]
 
-/-- **The kernel of the Dickson invariant lies in the special orthogonal group**
-`TauCeti.QuadraticMap.specialOrthogonalGroup`: an orthogonal automorphism with Dickson invariant
-`0` has determinant `1`, since `det g = 1 - 2 d(g)`. -/
+/-- *The kernel of the Dickson invariant lies in the special orthogonal group*
+{name}`TauCeti.QuadraticMap.specialOrthogonalGroup`: an orthogonal automorphism with Dickson
+invariant $`0` has determinant $`1`, since $`\det g = 1 - 2 d(g)`. -/
 theorem splitEvenDicksonKernel_le_specialOrthogonalGroup_subgroupOf [NeZero n] :
     splitEvenDicksonKernel R n ≤
       (QuadraticMap.specialOrthogonalGroup q).subgroupOf (QuadraticMap.orthogonalGroup q) :=
   fun g hg ↦ mem_specialOrthogonalGroup_subgroupOf_iff.mpr <| by
     rw [mem_splitEvenDicksonKernel.mp hg, mul_zero]
 
-/-- **When multiplication by `2` is injective, the kernel of the Dickson invariant is the special
-orthogonal group** `TauCeti.QuadraticMap.specialOrthogonalGroup`: an orthogonal automorphism has
-Dickson invariant `0` exactly when its determinant is `1`. Without the hypothesis this fails: over
-`𝔽₂` the swap of a hyperbolic pair has determinant `1` and Dickson invariant `1`. -/
+/-- *When multiplication by $`2` is injective, the kernel of the Dickson invariant is the special
+orthogonal group* {name}`TauCeti.QuadraticMap.specialOrthogonalGroup`: an orthogonal automorphism
+has Dickson invariant $`0` exactly when its determinant is $`1`. Without the hypothesis this fails:
+over $`\mathbb{F}_2` the swap of a hyperbolic pair has determinant $`1` and Dickson invariant $`1`.
+-/
 theorem splitEvenDicksonKernel_eq_specialOrthogonalGroup_subgroupOf [NeZero n]
     (h2 : IsSMulRegular R (2 : R)) :
     splitEvenDicksonKernel R n =

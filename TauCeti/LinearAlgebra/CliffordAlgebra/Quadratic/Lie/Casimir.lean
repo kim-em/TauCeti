@@ -11,55 +11,59 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.ScalarTrace.Basic
 
 import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Casimir element in the Clifford algebra of the Killing form
 
-Let `L` be a finite-dimensional Lie algebra with nondegenerate Killing form `κ`, and let
-`q = CliffordAlgebra.adjointCliffordHom K L` be the quadratic lift of its adjoint representation to
-the Clifford algebra of the quadratic form `x ↦ κ(x, x)`. For a basis `b` of `L` with Killing-dual
-basis `b'`, this file proves
+Let $`L` be a finite-dimensional Lie algebra with nondegenerate Killing form $`\kappa`, and let
+$`q`, the map {name}`CliffordAlgebra.adjointCliffordHom` for $`K` and $`L`, be the quadratic lift of
+its adjoint representation to the Clifford algebra of the quadratic form $`x \mapsto \kappa(x, x)`.
+For a basis $`b` of $`L` with Killing-dual basis $`b'`, this file proves
 
-`∑ i, q (b i) * q (b' i) = dim L / 8`
+$`\sum_i q(b(i)) \cdot q(b'(i)) = \dim L / 8`
 
-in the Clifford algebra. Consequently the Casimir element of `U(L)` acts on Kostant's left-regular
-module by the scalar `dim L / 8`, on every vector. Every highest weight `μ` occurring in that module
-therefore satisfies the single quadratic equation `⟨μ + ρ, μ + ρ⟩ - ⟨ρ, ρ⟩ = dim L / 8`. This is the
-constraint behind Kostant's isotypy theorem, in which the half-sum `ρ` of the positive roots is the
-only highest weight of the module.
+in the Clifford algebra. Consequently the Casimir element of $`U(L)` acts on Kostant's left-regular
+module by the scalar $`\dim L / 8`, on every vector. Every highest weight $`\mu` occurring in that
+module therefore satisfies the single quadratic equation
+$`\langle\mu + \rho, \mu + \rho\rangle - \langle\rho, \rho\rangle = \dim L / 8`. This is the
+constraint behind Kostant's isotypy theorem, in which the half-sum $`\rho` of the positive roots is
+the only highest weight of the module.
 
-The value of the scalar comes from the trace form of the lift: the scalar part of `q x * q y` is
-`κ(x, y) / 8`.
+The value of the scalar comes from the trace form of the lift: the scalar part of $`q(x) \cdot q(y)`
+is $`\kappa(x, y) / 8`.
 
 ## Main results
 
-* `CliffordAlgebra.scalarTrace_adjointCliffordHom`: the scalar part of `q x` vanishes.
-* `CliffordAlgebra.scalarTrace_adjointCliffordHom_mul_adjointCliffordHom`: the scalar part of
-  `q x * q y` is `κ(x, y) / 8`.
-* `CliffordAlgebra.sum_adjointCliffordHom_mul_adjointCliffordHom_killingDualBasis`: the image of
-  the Casimir element under the lift is the scalar `dim L / 8`.
-* `CliffordAlgebra.lift_adjointCliffordHom_casimirElement`: the lift of the Casimir element is the
-  scalar `dim L / 8`.
-* `CliffordAlgebra.representation_casimirElement_kostant_apply`: the Casimir element acts on
-  Kostant's module by that scalar.
-* `CliffordAlgebra.casimirScalar_eq_of_isHighestWeightVector_kostant`: the Casimir scalar of a
-  highest weight occurring in Kostant's module is `dim L / 8`.
+* {forward}`CliffordAlgebra.scalarTrace_adjointCliffordHom`: the scalar part of $`q(x)` vanishes.
+* {forward}`CliffordAlgebra.scalarTrace_adjointCliffordHom_mul_adjointCliffordHom`: the scalar part
+  of $`q(x) \cdot q(y)` is $`\kappa(x, y) / 8`.
+* {forward}`CliffordAlgebra.sum_adjointCliffordHom_mul_adjointCliffordHom_killingDualBasis`: the
+  image of the Casimir element under the lift is the scalar $`\dim L / 8`.
+* {forward}`CliffordAlgebra.lift_adjointCliffordHom_casimirElement`: the lift of the Casimir element
+  is the scalar $`\dim L / 8`.
+* {forward}`CliffordAlgebra.representation_casimirElement_kostant_apply`: the Casimir element acts
+  on Kostant's module by that scalar.
+* {forward}`CliffordAlgebra.casimirScalar_eq_of_isHighestWeightVector_kostant`: the Casimir scalar
+  of a highest weight occurring in Kostant's module is $`\dim L / 8`.
 
 ## Implementation notes
 
 The proof that the image of the Casimir element is central goes through Kostant's cubic element
-`γ = ∑ i, ι (b i) * q (b' i)`, which commutes with the lift and satisfies
-`ι x * γ + γ * ι x = 6 • q x`. These two relations show that `γ²` commutes with every generator,
-and they express the image of the Casimir element as `γ² / 3`, which is why `3` is assumed
-invertible in `K`.
+$`\gamma = \sum_i \iota(b(i)) \cdot q(b'(i))`, which commutes with the lift and satisfies
+$`\iota(x) \cdot \gamma + \gamma \cdot \iota(x) = 6 \cdot q(x)`. These two relations show that
+$`\gamma^2` commutes with every generator, and they express the image of the Casimir element as
+$`\gamma^2 / 3`, which is why $`3` is assumed invertible in $`K`.
 
 ## References
 
-* B. Kostant, *Clifford algebra analogue of the Hopf--Koszul--Samelson theorem*, Adv. Math. 125
+* B. Kostant, _Clifford algebra analogue of the Hopf--Koszul--Samelson theorem_, Adv. Math. 125
   (1997), 275--350.
 * B. Kostant, *A cubic Dirac operator and the emergence of Euler number multiplets of
   representations for equal rank subgroups*, Duke Math. J. 100 (1999), 447--501.
-* E. Meinrenken, *Clifford Algebras and Lie Theory*, Springer Ergebnisse 58 (2013), Chapters
+* E. Meinrenken, _Clifford Algebras and Lie Theory_, Springer Ergebnisse 58 (2013), Chapters
   5--10.
 -/
 
@@ -79,7 +83,7 @@ variable {K : Type u} {L : Type v} [Field K] [LieRing L] [LieAlgebra K L]
   {ι' : Type w} [Fintype ι'] [DecidableEq ι']
 
 variable (K) in
-/-- The Clifford generator of a vector of `L`, for the Killing quadratic form. -/
+/-- The Clifford generator of a vector of {lean}`L`, for the Killing quadratic form. -/
 private noncomputable abbrev gen (y : L) : CliffordAlgebra (killingQuadraticForm K L) :=
   ι (killingQuadraticForm K L) y
 
@@ -251,9 +255,9 @@ private theorem two_mul_scalarTrace_gen_mul_gen_mul_adjLift (a c y : L) :
   rw [hdiff] at hsum
   linear_combination hsum
 
-/-- **The trace form of the adjoint quadratic lift.** The scalar part of `q x * q y` is
-`κ(x, y) / 8`, where `q` is the quadratic lift of the adjoint representation to the Clifford algebra
-of the Killing form. -/
+/-- *The trace form of the adjoint quadratic lift.* The scalar part of $`q(x) \cdot q(y)` is
+$`\kappa(x, y) / 8`, where $`q` is the quadratic lift of the adjoint representation to the Clifford
+algebra of the Killing form. -/
 theorem scalarTrace_adjointCliffordHom_mul_adjointCliffordHom (x y : L) :
     scalarTrace (killingQuadraticForm K L) (adjointCliffordHom K L x * adjointCliffordHom K L y) =
       killingForm K L x y / 8 := by
@@ -287,9 +291,9 @@ theorem scalarTrace_adjointCliffordHom_mul_adjointCliffordHom (x y : L) :
   rw [← hmul]
   ring
 
-/-- **The Casimir element under the adjoint quadratic lift is a scalar.** For a basis `b` of `L`
-with Killing-dual basis `b'`, the sum `∑ i, q (b i) * q (b' i)` is the scalar `dim L / 8` in the
-Clifford algebra of the Killing form. -/
+/-- *The Casimir element under the adjoint quadratic lift is a scalar.* For a basis {lean}`b` of
+{lean}`L` with Killing-dual basis $`b'`, the sum $`\sum_i q(b(i)) \cdot q(b'(i))` is the scalar
+$`\dim L / 8` in the Clifford algebra of the Killing form. -/
 theorem sum_adjointCliffordHom_mul_adjointCliffordHom_killingDualBasis [NeZero (3 : K)]
     (b : Module.Basis ι' K L) :
     ∑ i, adjointCliffordHom K L (b i) * adjointCliffordHom K L (killingDualBasis b i) =
@@ -312,7 +316,7 @@ theorem sum_adjointCliffordHom_mul_adjointCliffordHom_killingDualBasis [NeZero (
     Finset.card_univ, nsmul_eq_mul] at hvalue
   rw [hr, ← hvalue, Module.finrank_eq_card_basis b, mul_one_div]
 
-/-- **The Casimir element maps to the scalar `dim L / 8`** under the lift of the adjoint quadratic
+/-- *The Casimir element maps to the scalar $`\dim L / 8`* under the lift of the adjoint quadratic
 map to the enveloping algebra. -/
 @[simp]
 theorem lift_adjointCliffordHom_casimirElement [NeZero (3 : K)] :
@@ -324,7 +328,7 @@ theorem lift_adjointCliffordHom_casimirElement [NeZero (3 : K)] :
     ← sum_adjointCliffordHom_mul_adjointCliffordHom_killingDualBasis b]
   simp only [map_mul, _root_.UniversalEnvelopingAlgebra.lift_ι_apply]
 
-/-- **The Casimir element acts on Kostant's module by the scalar `dim L / 8`.** This holds on every
+/-- *The Casimir element acts on Kostant's module by the scalar $`\dim L / 8`.* This holds on every
 vector of the left-regular module, so every highest weight occurring in it satisfies the same
 quadratic equation. -/
 theorem representation_casimirElement_kostant_apply [NeZero (3 : K)]
@@ -334,8 +338,9 @@ theorem representation_casimirElement_kostant_apply [NeZero (3 : K)]
       ((Module.finrank K L : K) / 8) • c := by
   rw [representation_kostant_apply, lift_adjointCliffordHom_casimirElement, Algebra.smul_def]
 
-/-- **The quadratic equation for the highest weights of Kostant's module.** The Casimir scalar
-`⟨μ + ρ, μ + ρ⟩ - ⟨ρ, ρ⟩` of any highest weight `μ` occurring in Kostant's module is `dim L / 8`. -/
+/-- *The quadratic equation for the highest weights of Kostant's module.* The Casimir scalar
+$`\langle\mu + \rho, \mu + \rho\rangle - \langle\rho, \rho\rangle` of any highest weight {lean}`μ`
+occurring in Kostant's module is $`\dim L / 8`. -/
 theorem casimirScalar_eq_of_isHighestWeightVector_kostant [CharZero K]
     {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [LieModule.IsTriangularizable K H L]
     {base : (_root_.LieAlgebra.IsKilling.rootSystem H).Base} {μ : Module.Dual K H}

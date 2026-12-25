@@ -10,32 +10,36 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Pin.Real
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.LowRank
 import TauCeti.Algebra.Order.Ring.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real Pin groups in rank one
 
-The normalized full Clifford covers of the real signature forms of rank one, `Cliff(0, 1)` and
-`Cliff(1, 0)`, are groups of order four. Mathlib's Pin group, of `star` norm `1`, is all of the
-first but only `{±1}` in the second.
+The normalized full Clifford covers of the real signature forms of rank one,
+$`\operatorname{Cliff}(0, 1)` and $`\operatorname{Cliff}(1, 0)`, are groups of order four. Mathlib's
+Pin group, of {name}`star` norm $`1`, is all of the first but only $`\{\pm 1\}` in the second.
 
-* In `Cliff(0, 1)`, where `e ^ 2 = -1`, the generator has `e * star e = -e ^ 2 = 1`, and the form
-  takes no positive value, so the Pin group is the whole full cover.
-* In `Cliff(1, 0)`, where `e ^ 2 = 1`, the Pin image in `O(1)` is the trivial group `SO(1)`, so the
-  Pin group is the kernel `{±1}` of the full-cover action.
+* In $`\operatorname{Cliff}(0, 1)`, where $`e^2 = -1`, the generator has
+  $`e \cdot \operatorname{star}(e) = -e^2 = 1`, and the form takes no positive value, so the Pin
+  group is the whole full cover.
+* In $`\operatorname{Cliff}(1, 0)`, where $`e^2 = 1`, the Pin image in $`O(1)` is the trivial group
+  $`\operatorname{SO}(1)`, so the Pin group is the kernel $`\{\pm 1\}` of the full-cover action.
 
 ## Main results
 
-* `CliffordAlgebra.pinToCliffordFullCover_surjective_realCliffordForm_zero_one`: the Pin group of
-  `Cliff(0, 1)` is the whole full cover.
-* `CliffordAlgebra.range_pinToCliffordFullCover_realCliffordForm_one_zero` and
-  `CliffordAlgebra.card_range_pinToCliffordFullCover_realCliffordForm_one_zero`: the Pin group of
-  `Cliff(1, 0)` is `{±1}`, of order two.
+* {forward}`CliffordAlgebra.pinToCliffordFullCover_surjective_realCliffordForm_zero_one`: the Pin
+  group of $`\operatorname{Cliff}(0, 1)` is the whole full cover.
+* {forward}`CliffordAlgebra.range_pinToCliffordFullCover_realCliffordForm_one_zero` and
+  {forward}`CliffordAlgebra.card_range_pinToCliffordFullCover_realCliffordForm_one_zero`: the Pin
+  group of $`\operatorname{Cliff}(1, 0)` is $`\{\pm 1\}`, of order two.
 
 ## References
 
-* J. Gallier, *Clifford algebras, Clifford groups, and a generalization of the quaternions*,
+* J. Gallier, _Clifford algebras, Clifford groups, and a generalization of the quaternions_,
   arXiv:0805.0311v3, Definition 1.6.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -46,8 +50,8 @@ namespace CliffordAlgebra
 
 open TauCeti
 
-/-- **The Pin group of `Cliff(0, 1)` is the whole full cover**: the generator `e` has
-`e * star e = -e ^ 2 = 1`. -/
+/-- *The Pin group of $`\operatorname{Cliff}(0, 1)` is the whole full cover*: the generator $`e` has
+$`e \cdot \operatorname{star}(e) = -e^2 = 1`. -/
 theorem pinToCliffordFullCover_surjective_realCliffordForm_zero_one :
     Function.Surjective (pinToCliffordFullCover (realCliffordForm 0 1)) := by
   refine (pinToCliffordFullCover_surjective_iff _ (nondegenerate_realCliffordForm 0 1)).2 fun v ↦ ?_
@@ -56,8 +60,8 @@ theorem pinToCliffordFullCover_surjective_realCliffordForm_zero_one :
   rw [realCliffordWeight_of_le (Nat.zero_le _)]
   nlinarith [mul_self_nonneg (v i)]
 
-/-- **The Pin group of `Cliff(1, 0)` is only `{±1}`**: its image `SO(1)` is trivial, so it is the
-kernel of the full-cover action. -/
+/-- *The Pin group of $`\operatorname{Cliff}(1, 0)` is only $`\{\pm 1\}`*: its image
+$`\operatorname{SO}(1)` is trivial, so it is the kernel of the full-cover action. -/
 theorem range_pinToCliffordFullCover_realCliffordForm_one_zero :
     (pinToCliffordFullCover (realCliffordForm 1 0)).range =
       (cliffordFullCoverToOrthogonal (realCliffordForm 1 0)).ker := by
@@ -70,7 +74,7 @@ theorem range_pinToCliffordFullCover_realCliffordForm_one_zero :
   rw [← comap_range_pinToOrthogonal hQ not_isSquare_neg_one, hbot,
     MonoidHom.comap_bot]
 
-/-- The Pin group of `Cliff(1, 0)` has order two. -/
+/-- The Pin group of $`\operatorname{Cliff}(1, 0)` has order two. -/
 theorem card_range_pinToCliffordFullCover_realCliffordForm_one_zero :
     Nat.card (pinToCliffordFullCover (realCliffordForm 1 0)).range = 2 := by
   have : Nontrivial (Fin (1 + 0) → ℝ) :=

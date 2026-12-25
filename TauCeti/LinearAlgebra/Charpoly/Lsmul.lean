@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomials of the action of an algebra
 
-Let `A` be an algebra over a commutative ring `k`. Every `a : A` acts `k`-linearly on an
-`A`-module `M` by `Algebra.lsmul k k M a`; for `M` finite and free over `k`, this action has a
-characteristic polynomial. This file records how that polynomial behaves under `A`-linear
-equivalences and products of modules.
+Let $`A` be an algebra over a commutative ring $`k`. Every $`a : A` acts $`k`-linearly on an
+$`A`-module $`M` by {name}`Algebra.lsmul` (with arguments $`k`, $`k`, $`M`, $`a`); for $`M` finite
+and free over $`k`, this action has a characteristic polynomial. This file records how that
+polynomial behaves under $`A`-linear equivalences and products of modules.
 
 ## Main results
 
-* `LinearEquiv.charpoly_lsmul_eq`: `A`-linearly equivalent modules have the same characteristic
-  polynomials over `k`.
-* `Algebra.charpoly_lsmul_prod`: the characteristic polynomial of `a` on `M × N` is the product of
-  those on `M` and on `N`.
+* {forward}`LinearEquiv.charpoly_lsmul_eq`: $`A`-linearly equivalent modules have the same
+  characteristic polynomials over $`k`.
+* {forward}`Algebra.charpoly_lsmul_prod`: the characteristic polynomial of $`a` on $`M \times N` is
+  the product of those on $`M` and on $`N`.
 -/
 
 public section
@@ -34,7 +37,8 @@ variable {k A M N : Type*} [CommRing k] [Ring A] [Algebra k A]
 
 namespace LinearEquiv
 
-/-- `A`-linearly equivalent modules have the same characteristic polynomials over `k`. -/
+/-- {lean}`A`-linearly equivalent modules have the same characteristic polynomials over {lean}`k`.
+-/
 theorem charpoly_lsmul_eq (e : M ≃ₗ[A] N) (a : A) :
     (Algebra.lsmul k k M a).charpoly = (Algebra.lsmul k k N a).charpoly := by
   rw [← LinearEquiv.charpoly_conj (e.restrictScalars k)]
@@ -46,7 +50,7 @@ end LinearEquiv
 
 namespace Algebra
 
-/-- The characteristic polynomial of `a` on a product is the product of the characteristic
+/-- The characteristic polynomial of {lean}`a` on a product is the product of the characteristic
 polynomials. -/
 theorem charpoly_lsmul_prod (a : A) :
     (Algebra.lsmul k k (M × N) a).charpoly =

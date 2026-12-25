@@ -11,27 +11,30 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic
 
+set_option doc.verso true
+
 /-!
 # The opposite-sign Clifford action on the regular module
 
-The regular module of `CliffordAlgebra Q` has two Clifford actions. Left multiplication
-represents `Q`, while the parity-twisted right multiplication
-`s ↦ involute s * ι Q v` represents `-Q`. Their vector operators anticommute, and the
+The regular module of {forward_lean (ns := CliffordAlgebra)}`CliffordAlgebra Q` has two Clifford
+actions. Left multiplication represents $`Q`, while the parity-twisted right multiplication
+{forward_lean (ns := CliffordAlgebra)}`fun s ↦ involute s * ι Q v` represents $`-Q`. Their vector
+operators anticommute, and the
 second action commutes with left multiplication by every even element, in particular every
-Spin element. Thus when `Q` is a negative metric the external positive Clifford action is
+Spin element. Thus when $`Q` is a negative metric the external positive Clifford action is
 compatible with the left Spin action on regular spinors.
 
-This file constructs the second action by Mathlib's Clifford universal property. It proves
-its grading, even-element equivariance and isometry naturality, and proves that its vector
-operators are symmetric for the scalar-trace pairing `τ (star s * t)`. The latter identity
-does not require a definite form or a choice of metric on the Clifford algebra.
-For ordered products it computes the reversal and crossing signs; for orthogonal products
-these cancel, leaving right multiplication preceded by parity in odd length.
+This file constructs the second action by Mathlib's Clifford universal property. It proves its
+grading, even-element equivariance and isometry naturality, and proves that its vector operators are
+symmetric for the scalar-trace pairing $`\tau(\operatorname{star}(s) \cdot t)`. The latter identity
+does not require a definite form or a choice of metric on the Clifford algebra. For ordered products
+it computes the reversal and crossing signs; for orthogonal products these cancel, leaving right
+multiplication preceded by parity in odd length.
 
 ## References
 
-* M. F. Atiyah, R. Bott and A. Shapiro, *Clifford modules* (1964).
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I.
+* M. F. Atiyah, R. Bott and A. Shapiro, _Clifford modules_ (1964).
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I.
 -/
 
 public section
@@ -42,13 +45,13 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   (Q : QuadraticForm R M)
 
 /-- Right multiplication by a vector, preceded by the grade involution. Its square is
-`-Q v`, so for a negative metric it is a positive Clifford generator. -/
+$`-Q(v)`, so for a negative metric it is a positive Clifford generator. -/
 def parityTwistedRight : M →ₗ[R] Module.End R (CliffordAlgebra Q) where
   toFun v := (LinearMap.mulRight R (ι Q v)).comp involute.toLinearMap
   map_add' v w := by ext s; simp [mul_add]
   map_smul' r v := by ext s; simp
 
-/-- The parity-twisted right vector operator acts by `s ↦ involute s * ι Q v`. -/
+/-- The parity-twisted right vector operator acts by {lean}`fun s ↦ involute s * ι Q v`. -/
 theorem parityTwistedRight_apply (v : M) (s : CliffordAlgebra Q) :
     parityTwistedRight Q v s = involute s * ι Q v :=
   (rfl)
@@ -61,8 +64,9 @@ theorem parityTwistedRight_mul_self (v : M) :
   simp [parityTwistedRight_apply, mul_assoc, ι_sq_scalar, Algebra.smul_def,
     Algebra.commutes]
 
-/-- The action of the opposite-sign Clifford algebra on the regular module of `Q`, extending
-the operators `s ↦ involute s * ι Q v`. No definiteness or dimension hypothesis is needed. -/
+/-- The action of the opposite-sign Clifford algebra on the regular module of {lean}`Q`, extending
+the operators {lean}`fun v s ↦ involute s * ι Q v`. No definiteness or dimension hypothesis is
+needed. -/
 def parityTwistedRightAction :
     CliffordAlgebra (-Q) →ₐ[R] Module.End R (CliffordAlgebra Q) :=
   lift (-Q) ⟨parityTwistedRight Q, parityTwistedRight_mul_self Q⟩

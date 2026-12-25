@@ -7,26 +7,30 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.DoubleCover
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Spin cover of the spinor-norm kernel
 
 Over a general field, the Spin action need not be surjective onto the whole special orthogonal
-group. Its image is exactly the kernel of the spinor norm. `SpinorNorm.Basic` corestricts the
-action to that kernel; this file packages the resulting short exact sequence as a group extension.
+group. Its image is exactly the kernel of the spinor norm.
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Basic` corestricts the action to that
+kernel; this file packages the resulting short exact sequence as a group extension.
 
 ## Main definitions and results
 
-* `CliffordAlgebra.spinDoubleCoverSpinorNormKernel` packages the short exact sequence with kernel
-  `Multiplicative (ZMod 2)`.
-* `CliffordAlgebra.spinDoubleCoverSpinorNormKernel_inl_ofAdd_one` and
-  `CliffordAlgebra.spinDoubleCoverSpinorNormKernel_rightHom` identify its two maps.
+* {forward}`CliffordAlgebra.spinDoubleCoverSpinorNormKernel` packages the short exact sequence with
+  kernel {lean}`Multiplicative (ZMod 2)`.
+* {forward}`CliffordAlgebra.spinDoubleCoverSpinorNormKernel_inl_ofAdd_one` and
+  {forward}`CliffordAlgebra.spinDoubleCoverSpinorNormKernel_rightHom` identify its two maps.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2. This is the
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2. This is the
 spinor-norm-kernel analogue of the Spin extension in
-`TauCeti.LinearAlgebra.CliffordAlgebra.Spin.DoubleCover`.
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.Spin.DoubleCover`.
 -/
 
 public section
@@ -42,8 +46,8 @@ universe u v
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V] [Invertible (2 : K)]
 
-/-- For a positive-dimensional finite nondegenerate quadratic space over a field in which `2` is
-invertible, the Spin group is an extension of the spinor-norm kernel by `ZMod 2`. -/
+/-- For a positive-dimensional finite nondegenerate quadratic space over a field in which $`2` is
+invertible, the Spin group is an extension of the spinor-norm kernel by {lean}`ZMod 2`. -/
 noncomputable def spinDoubleCoverSpinorNormKernel [Nontrivial V]
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) :
     GroupExtension (Multiplicative (ZMod 2)) (spinGroup Q)
@@ -54,7 +58,7 @@ noncomputable def spinDoubleCoverSpinorNormKernel [Nontrivial V]
       MulEquiv.subgroupCongr (ker_spinToSpinorNormKernel Q hQ).symm)
 
 /-- The inclusion in the Spin cover of the spinor-norm kernel sends the generator to the scalar
-`-1`. -/
+$`-1`. -/
 @[simp]
 theorem spinDoubleCoverSpinorNormKernel_inl_ofAdd_one [Nontrivial V]
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) :

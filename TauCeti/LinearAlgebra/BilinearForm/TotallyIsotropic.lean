@@ -8,29 +8,34 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.SesquilinearForm.Isotropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Enlarging totally isotropic subspaces of a reflexive form
 
-A submodule `W` is totally isotropic for a bilinear form `B` when `W ≤ B.orthogonal W`. This file
-records how such a `W` interacts with a single vector `v ⊥ W`. For a reflexive form, if `v` is
-itself isotropic then `W + R v` is again totally isotropic, the case of scalar values of
-`LinearMap.IsRefl.sup_span_singleton_le_orthogonalBilin`. If instead `B v v ≠ 0`, over a
-field, the line `K v` splits off the orthogonal complement:
-`(W + K v)ᗮ + K v = Wᗮ`. In particular, when `dim Wᗮ ≥ dim W + 2`, the totally isotropic `W` is a
-proper subspace of `(W + K v)ᗮ`, which is the room needed to look for a second vector there.
+A submodule $`W` is totally isotropic for a bilinear form $`B` when
+$`W \le \operatorname{orthogonal}_B(W)`. This file records how such a $`W` interacts with a single
+vector $`v \bot W`. For a reflexive form, if $`v` is itself isotropic then $`W + R v` is again
+totally isotropic, the case of scalar values of
+{name}`LinearMap.IsRefl.sup_span_singleton_le_orthogonalBilin`. If instead $`B v v \ne 0`, over a
+field, the line $`K v` splits off the orthogonal complement: $`(W + K v)^\perp + K v = W^\perp`. In
+particular, when $`\dim W^\perp \ge \dim W + 2`, the totally isotropic $`W` is a proper subspace of
+$`(W + K v)^\perp`, which is the room needed to look for a second vector there.
 
 These are the linear-algebra steps of building an invariant maximal isotropic subspace for a
 symmetric form one vector at a time.
 
 ## Main declarations
 
-* `LinearMap.BilinForm.IsRefl.sup_span_singleton_le_orthogonal`: adjoining an isotropic vector
-  orthogonal to a totally isotropic submodule keeps it totally isotropic.
-* `LinearMap.BilinForm.orthogonal_sup_span_singleton_sup_span_singleton`: a non-isotropic
-  `v ⊥ W` splits `Wᗮ` as `(W + K v)ᗮ + K v`.
-* `LinearMap.BilinForm.IsRefl.lt_orthogonal_sup_span_singleton`: a totally isotropic `W` with
-  `dim W + 2 ≤ dim Wᗮ` is a proper subspace of `(W + K v)ᗮ` for a non-isotropic `v ⊥ W`.
+* {forward}`LinearMap.BilinForm.IsRefl.sup_span_singleton_le_orthogonal`: adjoining an isotropic
+  vector orthogonal to a totally isotropic submodule keeps it totally isotropic.
+* {forward}`LinearMap.BilinForm.orthogonal_sup_span_singleton_sup_span_singleton`: a non-isotropic
+  $`v \bot W` splits $`W^\perp` as $`(W + K v)^\perp + K v`.
+* {forward}`LinearMap.BilinForm.IsRefl.lt_orthogonal_sup_span_singleton`: a totally isotropic $`W`
+  with $`\dim W + 2 \le \dim W^\perp` is a proper subspace of $`(W + K v)^\perp` for a non-isotropic
+  $`v \bot W`.
 -/
 
 public section
@@ -56,9 +61,9 @@ section Field
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {B : LinearMap.BilinForm K V}
 
-/-- A non-isotropic vector `v ⊥ W` splits the orthogonal complement of `W`: every vector
-orthogonal to `W` is a multiple of `v` plus a vector orthogonal to `W + K v`. No symmetry of the
-form is needed. -/
+/-- A non-isotropic vector $`v \bot W` splits the orthogonal complement of {lean}`W`: every vector
+orthogonal to {lean}`W` is a multiple of {lean}`v` plus a vector orthogonal to $`W + K v`. No
+symmetry of the form is needed. -/
 theorem orthogonal_sup_span_singleton_sup_span_singleton {W : Submodule K V} {v : V}
     (hv : v ∈ B.orthogonal W) (hvv : B v v ≠ 0) :
     B.orthogonal (W ⊔ K ∙ v) ⊔ K ∙ v = B.orthogonal W := by
@@ -68,8 +73,9 @@ theorem orthogonal_sup_span_singleton_sup_span_singleton {W : Submodule K V} {v 
   rw [hsup, inf_sup_assoc_of_le _ hspan, sup_comm, span_singleton_sup_orthogonal_eq_top hvv,
     inf_top_eq]
 
-/-- If `v ⊥ W` is not isotropic and `dim W + 2 ≤ dim Wᗮ`, then a totally isotropic `W` is a
-proper subspace of `(W + K v)ᗮ`, for a reflexive form on a finite-dimensional space. -/
+/-- If $`v \bot W` is not isotropic and $`\dim W + 2 \le \dim W^\perp`, then a totally isotropic
+{lean}`W` is a proper subspace of $`(W + K v)^\perp`, for a reflexive form on a finite-dimensional
+space. -/
 theorem IsRefl.lt_orthogonal_sup_span_singleton [FiniteDimensional K V] (hB : B.IsRefl)
     {W : Submodule K V} (hW : W ≤ B.orthogonal W) {v : V} (hv : v ∈ B.orthogonal W)
     (hvv : B v v ≠ 0) (hdim : finrank K W + 2 ≤ finrank K (B.orthogonal W)) :

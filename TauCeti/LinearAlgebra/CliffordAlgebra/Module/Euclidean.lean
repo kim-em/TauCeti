@@ -15,86 +15,98 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Classification
 import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Four
 import TauCeti.LinearAlgebra.QuadraticForm.PosDef
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew-adjoint negative Clifford modules on real inner product spaces
 
-Let `W` be a finite-dimensional real module over a Clifford algebra `CliffordAlgebra Q` whose
-quadratic space admits a finite orthogonal basis squaring to `-1`. Averaging any positive-definite
-symmetric bilinear form on `W` (`TauCeti.exists_posDef_quadraticForm`) over the finite signed
-monomial group produces an invariant metric on `W` making every Clifford vector act skew-adjointly
-(`AlgHom.exists_posDef_isSymm_isSkewAdjoint_map_cliffordAlgebraι`). Any real inner product space `E`
-of the same finite dimension is isometric to `(W, B)`
-(`TauCeti.exists_linearEquiv_inner_eq_of_posDef`), so conjugating the representation transports the
-Clifford module to `E` with skew-adjoint vector actions
-(`AlgHom.exists_linearEquiv_inner_conjAlgEquiv_map_cliffordAlgebraι_left`).
+Let $`W` be a finite-dimensional real module over a Clifford algebra {name}`CliffordAlgebra` $`Q`
+whose quadratic space admits a finite orthogonal basis squaring to $`-1`. Averaging any
+positive-definite symmetric bilinear form on $`W` ({name}`TauCeti.exists_posDef_quadraticForm`) over
+the finite signed monomial group produces an invariant metric on $`W` making every Clifford vector
+act skew-adjointly ({name}`AlgHom.exists_posDef_isSymm_isSkewAdjoint_map_cliffordAlgebraι`). Any
+real inner product space $`E` of the same finite dimension is isometric to $`(W, B)`
+({name}`TauCeti.exists_linearEquiv_inner_eq_of_posDef`), so conjugating the representation
+transports the Clifford module to $`E` with skew-adjoint vector actions
+({forward}`AlgHom.exists_linearEquiv_inner_conjAlgEquiv_map_cliffordAlgebraι_left`).
 
-Evaluating such a representation on an orthogonal family of vectors squaring to `-1` yields an
-`ι`-indexed family of linear operators `A_i : E →ₗ[ℝ] E` satisfying `A_i² = -I`,
-`A_i A_j + A_j A_i = 0` for `i ≠ j`, and `⟪A_i x, y⟫_ℝ = -⟪x, A_i y⟫_ℝ`, bundled here as
-`TauCeti.SkewAdjointCliffordSystem ι E`. Each `A_i` is a linear isometry equivalence of `E`, sends
-every vector `x` into `(ℝ ∙ x)ᗮ`, and maps any unit vector `x` to an orthonormal family `i ↦ A_i x`
-in `(ℝ ∙ x)ᗮ` — an orthonormal basis when `dim E = |ι| + 1`
-(`TauCeti.SkewAdjointCliffordSystem.orthonormalBasisOrthogonal`). Conversely, given any basis `b`
-of `(M, Q)` consisting of pairwise `Q`-orthogonal vectors squaring to `-1`, any
-`SkewAdjointCliffordSystem I E` lifts via the universal property to a skew-adjoint
-`CliffordAlgebra Q`-module structure on `E`
-(`TauCeti.SkewAdjointCliffordSystem.toCliffordAlgHom`).
+Evaluating such a representation on an orthogonal family of vectors squaring to $`-1` yields an
+$`\iota`-indexed family of linear operators $`A_i` from $`E` to $`E` (as $`\mathbb{R}`-linear maps)
+satisfying $`A_i^2 = -I`, $`A_i A_j + A_j A_i = 0` for $`i \ne j`, and
+$`\langle A_i x, y\rangle_{\mathbb{R}} = -\langle x, A_i y\rangle_{\mathbb{R}}`, bundled here as
+{forward}`TauCeti.SkewAdjointCliffordSystem` ι E. Each $`A_i` is a linear isometry equivalence of
+$`E`, sends every vector $`x` into $`(\mathbb{R} \cdot x)^{\perp}`, and maps any unit vector $`x` to
+an orthonormal family $`i \mapsto A_i x` in $`(\mathbb{R} \cdot x)^{\perp}` — an orthonormal basis
+when $`\dim E = |\iota| + 1`
+({forward}`TauCeti.SkewAdjointCliffordSystem.orthonormalBasisOrthogonal`). Conversely, given any
+basis $`b` of $`(M, Q)` consisting of pairwise $`Q`-orthogonal vectors squaring to $`-1`, any
+{forward}`TauCeti.SkewAdjointCliffordSystem` on $`I` and $`E` lifts via the universal property to a
+skew-adjoint {name}`CliffordAlgebra` $`Q`-module structure on $`E`
+({forward}`TauCeti.SkewAdjointCliffordSystem.toCliffordAlgHom`).
 
 Finally, combining this metric transport with the classification isomorphisms
-`Cliff(0, 1) ≅ M₁(ℂ)`, `Cliff(0, 3) ≅ M₁(ℍ) × M₁(ℍ)` and `Cliff(0, 7) ≅ M₈(ℝ) × M₈(ℝ)` from
-`TauCeti.realClifford_classification` produces `SkewAdjointCliffordSystem (Fin n) E` on every real
-inner product space `E` of dimension `n + 1` for `n ∈ {0, 1, 3, 7}`
-(`TauCeti.nonempty_skewAdjointCliffordSystem_of_finrank_eq_succ`).
+$`\operatorname{Cliff}(0, 1) \cong M_1(\mathbb{C})`,
+$`\operatorname{Cliff}(0, 3) \cong M_1(\mathbb{H}) \times M_1(\mathbb{H})` and
+$`\operatorname{Cliff}(0, 7) \cong M_8(\mathbb{R}) \times M_8(\mathbb{R})` from
+{name}`TauCeti.realClifford_classification` produces a
+{forward}`TauCeti.SkewAdjointCliffordSystem` indexed by {name}`Fin` $`n` on every real inner
+product space $`E` of dimension $`n + 1` for $`n \in \{0, 1, 3, 7\}`
+({forward}`TauCeti.nonempty_skewAdjointCliffordSystem_of_finrank_eq_succ`).
 
 The same averaging also yields the unbundled form used for the sphere frames of
-`TauCeti.Geometry.Manifold.Riemannian.Sphere.Parallelizable`: a continuous-linear
-`CliffordAlgebra` representation on `E` by skew-symmetric operators
-(`AlgHom.exists_skew_map_cliffordAlgebraι_of_finrank_eq`), hence `q` pairwise anticommuting
-skew-symmetric continuous linear operators squaring to `-1`
-(`AlgHom.exists_skew_sq_neg_id_anticommute_clm_of_finrank_eq`), and for `n ∈ {0, 1, 3, 7}` such a
-family of `n` operators on any `(n + 1)`-dimensional real inner product space
-(`TauCeti.exists_skew_sq_neg_id_anticommute_clm`).
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Sphere.Parallelizable`: a continuous-linear
+{name}`CliffordAlgebra` representation on $`E` by skew-symmetric operators
+({forward}`AlgHom.exists_skew_map_cliffordAlgebraι_of_finrank_eq`), hence $`q` pairwise
+anticommuting skew-symmetric continuous linear operators squaring to $`-1`
+({forward}`AlgHom.exists_skew_sq_neg_id_anticommute_clm_of_finrank_eq`), and for
+$`n \in \{0, 1, 3, 7\}` such a family of $`n` operators on any $`(n + 1)`-dimensional real inner
+product space ({forward}`TauCeti.exists_skew_sq_neg_id_anticommute_clm`).
 
 ## Main definitions
 
-* `TauCeti.SkewAdjointCliffordSystem`: an `ι`-indexed family of pairwise anticommuting skew-adjoint
-  complex structures on a real inner product space `E`.
-* `TauCeti.SkewAdjointCliffordSystem.isometryEquiv`: each generator as a `LinearIsometryEquiv`.
-* `TauCeti.SkewAdjointCliffordSystem.ofSkewAdjointAlgHom`: restriction of a skew-adjoint negative
-  Clifford module to an orthogonal family of `-1`-vectors.
-* `TauCeti.SkewAdjointCliffordSystem.toCliffordAlgHom`: extension of an `I`-indexed system along a
-  `-1`-orthogonal basis `b : Module.Basis I ℝ M` to a skew-adjoint representation of
-  `CliffordAlgebra Q`.
-* `TauCeti.SkewAdjointCliffordSystem.orthonormalBasisOrthogonal`: the orthonormal basis `i ↦ A_i x`
-  of `(ℝ ∙ x)ᗮ` at a unit vector `x ∈ E` when `dim E = |ι| + 1`.
+* {forward}`TauCeti.SkewAdjointCliffordSystem`: an $`\iota`-indexed family of pairwise anticommuting
+  skew-adjoint complex structures on a real inner product space $`E`.
+* {forward}`TauCeti.SkewAdjointCliffordSystem.isometryEquiv`: each generator as a
+  {name}`LinearIsometryEquiv`.
+* {forward}`TauCeti.SkewAdjointCliffordSystem.ofSkewAdjointAlgHom`: restriction of a skew-adjoint
+  negative Clifford module to an orthogonal family of $`-1`-vectors.
+* {forward}`TauCeti.SkewAdjointCliffordSystem.toCliffordAlgHom`: extension of an $`I`-indexed system
+  along a $`-1`-orthogonal basis $`b`, a {name}`Module.Basis` of $`M` over $`\mathbb{R}` indexed by
+  $`I` to a skew-adjoint representation of {name}`CliffordAlgebra` $`Q`.
+* {forward}`TauCeti.SkewAdjointCliffordSystem.orthonormalBasisOrthogonal`: the orthonormal basis
+  $`i \mapsto A_i x` of $`(\mathbb{R} \cdot x)^{\perp}` at a unit vector $`x \in E` when
+  $`\dim E = |\iota| + 1`.
 
 ## Main results
 
-* `AlgHom.exists_linearEquiv_inner_conjAlgEquiv_map_cliffordAlgebraι_left`: every
+* {forward}`AlgHom.exists_linearEquiv_inner_conjAlgEquiv_map_cliffordAlgebraι_left`: every
   finite-dimensional real module over a negative-definite Clifford algebra conjugates to a
   skew-adjoint module on any real inner product space of the same dimension.
-* `TauCeti.SkewAdjointCliffordSystem.orthonormal_op`: at a unit vector `x`, `i ↦ S.op i x` is
-  orthonormal.
-* `TauCeti.nonempty_skewAdjointCliffordSystem_of_finrank_eq_succ`: a real inner product space of
-  dimension `n + 1` admits a `SkewAdjointCliffordSystem (Fin n) E` when `n ∈ {0, 1, 3, 7}`.
-* `AlgHom.exists_skew_map_cliffordAlgebraι_of_finrank_eq`: if `CliffordAlgebra Q` (for `Q` with a
-  finite orthogonal `-1`-basis) has a finite-dimensional real module `W`, then any
-  finite-dimensional real inner product space `E` of equal `finrank` admits an algebra homomorphism
-  `CliffordAlgebra Q →ₐ[ℝ] (E →L[ℝ] E)` under which every vector acts skew-symmetrically.
-* `AlgHom.exists_skew_sq_neg_id_anticommute_clm_of_finrank_eq`: if `Cliff(0, q)` has a
-  finite-dimensional real module `W`, then any finite-dimensional real inner product space `E` of
-  equal `finrank` admits `q` pairwise anticommuting skew-symmetric continuous linear endomorphisms
-  squaring to `-1`.
-* `TauCeti.exists_skew_sq_neg_id_anticommute_clm`: for `n ∈ {0, 1, 3, 7}`, every
-  `(n + 1)`-dimensional real inner product space admits `n` pairwise anticommuting skew-symmetric
-  continuous linear endomorphisms squaring to `-1`.
+* {forward}`TauCeti.SkewAdjointCliffordSystem.orthonormal_op`: at a unit vector $`x`,
+  $`i \mapsto \operatorname{op}(i, x)` for $`S` is orthonormal.
+* {forward}`TauCeti.nonempty_skewAdjointCliffordSystem_of_finrank_eq_succ`: a real inner product
+  space of dimension $`n + 1` admits a {forward}`TauCeti.SkewAdjointCliffordSystem` indexed by
+  {name}`Fin` $`n` on $`E` when $`n \in \{0, 1, 3, 7\}`.
+* {forward}`AlgHom.exists_skew_map_cliffordAlgebraι_of_finrank_eq`: if {name}`CliffordAlgebra` $`Q`
+  (for $`Q` with a finite orthogonal $`-1`-basis) has a finite-dimensional real module $`W`, then
+  any finite-dimensional real inner product space $`E` of equal {name}`Module.finrank` admits an
+  algebra homomorphism from {name}`CliffordAlgebra` $`Q` to the continuous $`\mathbb{R}`-linear
+  endomorphisms of $`E` under which every vector acts skew-symmetrically.
+* {forward}`AlgHom.exists_skew_sq_neg_id_anticommute_clm_of_finrank_eq`: if
+  $`\operatorname{Cliff}(0, q)` has a finite-dimensional real module $`W`, then any
+  finite-dimensional real inner product space $`E` of equal {name}`Module.finrank` admits $`q`
+  pairwise anticommuting skew-symmetric continuous linear endomorphisms squaring to $`-1`.
+* {forward}`TauCeti.exists_skew_sq_neg_id_anticommute_clm`: for $`n \in \{0, 1, 3, 7\}`, every
+  $`(n + 1)`-dimensional real inner product space admits $`n` pairwise anticommuting skew-symmetric
+  continuous linear endomorphisms squaring to $`-1`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §§4–5.
-* A. Hatcher, *Vector Bundles and K-Theory*, §1.1 (orthogonal multiplications and tangent frames on
-  `S¹`, `S³`, and `S⁷`).
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §§4–5.
+* A. Hatcher, _Vector Bundles and K-Theory_, §1.1 (orthogonal multiplications and tangent frames on
+  $`S^1`, $`S^3`, and $`S^7`).
 -/
 
 public section
@@ -107,9 +119,9 @@ open scoped InnerProductSpace Quaternion
 namespace AlgHom
 
 /-- Any finite-dimensional real module over a Clifford algebra whose quadratic space has a finite
-orthogonal basis squaring to `-1` is conjugate, along a linear equivalence into any real inner
-product space `E` of the same finite dimension, to a representation in which every Clifford vector
-acts skew-adjointly. -/
+orthogonal basis squaring to $`-1` is conjugate, along a linear equivalence into any real inner
+product space {lean}`E` of the same finite dimension, to a representation in which every Clifford
+vector acts skew-adjointly. -/
 theorem exists_linearEquiv_inner_conjAlgEquiv_map_cliffordAlgebraι_left
     {M W E : Type*} [AddCommGroup M] [Module ℝ M] {Q : QuadraticForm ℝ M}
     [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
@@ -131,10 +143,10 @@ theorem exists_linearEquiv_inner_conjAlgEquiv_map_cliffordAlgebraι_left
   conv_rhs => rw [← φ.apply_symm_apply x, hφ]
   simpa only [Pi.neg_apply, map_neg] using hskew v (φ.symm x) (φ.symm y)
 
-/-- If `CliffordAlgebra Q`, where `Q` has a finite orthogonal basis squaring to `-1`, admits a
-finite-dimensional real module `W`, then any finite-dimensional real inner product space `E` of
-equal `finrank` admits an algebra homomorphism `CliffordAlgebra Q →ₐ[ℝ] (E →L[ℝ] E)` under which
-every vector acts skew-symmetrically. -/
+/-- If {lean}`CliffordAlgebra Q`, where {lean}`Q` has a finite orthogonal basis squaring to $`-1`,
+admits a finite-dimensional real module {lean}`W`, then any finite-dimensional real inner product
+space {lean}`E` of equal {name}`finrank` admits an algebra homomorphism
+{lean}`CliffordAlgebra Q →ₐ[ℝ] (E →L[ℝ] E)` under which every vector acts skew-symmetrically. -/
 theorem exists_skew_map_cliffordAlgebraι_of_finrank_eq
     {M W E : Type*} [AddCommGroup M] [Module ℝ M] {Q : QuadraticForm ℝ M}
     [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
@@ -184,9 +196,9 @@ theorem exists_skew_map_cliffordAlgebraι_of_finrank_eq
     _ = -⟪U (U.symm x), U (ρ (ι Q v) (U.symm y))⟫_ℝ := by rw [U.inner_map_map, hinner]
     _ = -⟪x, U (ρ (ι Q v) (U.symm y))⟫_ℝ := by rw [U.apply_symm_apply]
 
-/-- If `Cliff(0, q)` admits a finite-dimensional real module `W`, then any finite-dimensional real
-inner product space `E` of equal `finrank` admits `q` pairwise anticommuting skew-symmetric
-continuous linear endomorphisms squaring to `-1`. -/
+/-- If $`\operatorname{Cliff}(0, q)` admits a finite-dimensional real module {lean}`W`, then any
+finite-dimensional real inner product space {lean}`E` of equal {name}`finrank` admits {lean}`q`
+pairwise anticommuting skew-symmetric continuous linear endomorphisms squaring to $`-1`. -/
 theorem exists_skew_sq_neg_id_anticommute_clm_of_finrank_eq {q : ℕ}
     {W E : Type*} [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -220,22 +232,27 @@ namespace TauCeti
 
 /-! ### Skew-adjoint Clifford generator systems on real inner product spaces -/
 
-/-- An `ι`-indexed system of pairwise anticommuting skew-adjoint complex structures on a real inner
-product space `E`: linear endomorphisms `op i` satisfying `op i (op i x) = -x`,
-`op i (op j x) + op j (op i x) = 0` for `i ≠ j`, and `⟪op i x, y⟫_ℝ = -⟪x, op i y⟫_ℝ`.
+/-- An {name}`ι`-indexed system of pairwise anticommuting skew-adjoint complex structures on a real
+inner product space {lean}`E`: linear endomorphisms $`\operatorname{op} i` satisfying
+$`\operatorname{op}(i, \operatorname{op}(i, x)) = -x`,
+$`\operatorname{op}(i, \operatorname{op}(j, x)) + \operatorname{op}(j, \operatorname{op}(i, x)) = 0`
+for $`i \ne j`, and
+$`\langle \operatorname{op}(i, x), y\rangle_{\mathbb{R}} = -\langle x, \operatorname{op}(i, y)\rangle_{\mathbb{R}}`.
 
 These are the generator families of modules over negative-definite real Clifford algebras equipped
-with an invariant inner product (`ofSkewAdjointAlgHom`, `toCliffordAlgHom`). -/
+with an invariant inner product
+({forward (full := TauCeti.SkewAdjointCliffordSystem.ofSkewAdjointAlgHom)}`ofSkewAdjointAlgHom`,
+{forward (full := TauCeti.SkewAdjointCliffordSystem.toCliffordAlgHom)}`toCliffordAlgHom`). -/
 @[ext]
 structure SkewAdjointCliffordSystem (ι E : Type*) [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] where
-  /-- The `i`-th skew-adjoint Clifford generator on `E`. -/
+  /-- The $`i`-th skew-adjoint Clifford generator on {lean}`E`. -/
   op : ι → E →ₗ[ℝ] E
-  /-- Each generator squares to `-1`. -/
+  /-- Each generator squares to $`-1`. -/
   op_op_self (i : ι) (x : E) : op i (op i x) = -x
   /-- Distinct generators anticommute. -/
   op_op_add_swap {i j : ι} (hij : i ≠ j) (x : E) : op i (op j x) + op j (op i x) = 0
-  /-- Each generator is skew-adjoint with respect to the inner product on `E`. -/
+  /-- Each generator is skew-adjoint with respect to the inner product on {lean}`E`. -/
   inner_op_left (i : ι) (x y : E) : ⟪op i x, y⟫_ℝ = -⟪x, op i y⟫_ℝ
 
 namespace SkewAdjointCliffordSystem
@@ -247,12 +264,12 @@ variable {ι ι' E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 attribute [simp] op_op_self
 
-/-- As a linear map composition, each generator squares to `-LinearMap.id`. -/
+/-- As a linear map composition, each generator squares to {lean}`-(LinearMap.id : E →ₗ[ℝ] E)`. -/
 @[simp]
 theorem op_comp_op (i : ι) : (S.op i).comp (S.op i) = -LinearMap.id :=
   LinearMap.ext (S.op_op_self i)
 
-/-- In the endomorphism ring `Module.End ℝ E`, each generator squares to `-1`. -/
+/-- In the endomorphism ring {lean}`Module.End ℝ E`, each generator squares to $`-1`. -/
 @[simp]
 theorem op_mul_op (i : ι) : S.op i * S.op i = -1 :=
   LinearMap.ext (S.op_op_self i)
@@ -262,7 +279,7 @@ theorem op_anticomm {i j : ι} (hij : i ≠ j) (x : E) :
     S.op i (S.op j x) = -S.op j (S.op i x) :=
   eq_neg_of_add_eq_zero_left (S.op_op_add_swap hij x)
 
-/-- Distinct generators anticommute in `Module.End ℝ E`. -/
+/-- Distinct generators anticommute in {lean}`Module.End ℝ E`. -/
 theorem op_mul_op_add_swap {i j : ι} (hij : i ≠ j) :
     S.op i * S.op j + S.op j * S.op i = 0 :=
   LinearMap.ext (S.op_op_add_swap hij)
@@ -271,12 +288,12 @@ theorem op_mul_op_add_swap {i j : ι} (hij : i ≠ j) :
 theorem inner_op_right (i : ι) (x y : E) : ⟪x, S.op i y⟫_ℝ = -⟪S.op i x, y⟫_ℝ := by
   rw [S.inner_op_left, neg_neg]
 
-/-- Each generator preserves the inner product of `E`. -/
+/-- Each generator preserves the inner product of {lean}`E`. -/
 @[simp]
 theorem inner_op_op (i : ι) (x y : E) : ⟪S.op i x, S.op i y⟫_ℝ = ⟪x, y⟫_ℝ := by
   rw [S.inner_op_left, S.op_op_self, inner_neg_right, neg_neg]
 
-/-- Each generator preserves norms on `E`. -/
+/-- Each generator preserves norms on {lean}`E`. -/
 @[simp]
 theorem norm_op (i : ι) (x : E) : ‖S.op i x‖ = ‖x‖ := by
   rw [norm_eq_sqrt_real_inner, norm_eq_sqrt_real_inner, S.inner_op_op]
@@ -288,17 +305,17 @@ theorem inner_self_op (i : ι) (x : E) : ⟪x, S.op i x⟫_ℝ = 0 := by
   rw [real_inner_comm] at h
   linarith
 
-/-- Symmetric form of `inner_self_op`: `⟪S.op i x, x⟫_ℝ = 0`. -/
+/-- Symmetric form of {name}`inner_self_op`: {lean}`⟪S.op i x, x⟫_ℝ = 0`. -/
 @[simp]
 theorem inner_op_self (i : ι) (x : E) : ⟪S.op i x, x⟫_ℝ = 0 := by
   rw [real_inner_comm, S.inner_self_op]
 
-/-- For every `x : E`, `S.op i x` lies in the orthogonal complement `(ℝ ∙ x)ᗮ`. -/
+/-- For every $`x : E`, {lean}`S.op i x` lies in the orthogonal complement {lean}`(ℝ ∙ x)ᗮ`. -/
 @[simp]
 theorem mem_orthogonal_span_singleton (i : ι) (x : E) : S.op i x ∈ (ℝ ∙ x)ᗮ :=
   Submodule.mem_orthogonal_singleton_iff_inner_right.mpr (S.inner_self_op i x)
 
-/-- Distinct generators send any vector `x` to pairwise orthogonal vectors. -/
+/-- Distinct generators send any vector {lean}`x` to pairwise orthogonal vectors. -/
 theorem inner_op_eq_zero_of_ne {i j : ι} (hij : i ≠ j) (x : E) : ⟪S.op i x, S.op j x⟫_ℝ = 0 := by
   have h₁ : ⟪S.op i x, S.op j x⟫_ℝ = -⟪x, S.op i (S.op j x)⟫_ℝ := S.inner_op_left i x (S.op j x)
   have h₂ : ⟪S.op i x, S.op j x⟫_ℝ = -⟪x, S.op j (S.op i x)⟫_ℝ := by
@@ -307,7 +324,8 @@ theorem inner_op_eq_zero_of_ne {i j : ι} (hij : i ≠ j) (x : E) : ⟪S.op i x,
     rw [← inner_add_right, S.op_op_add_swap hij x, inner_zero_right]
   linarith
 
-/-- Each generator upgraded to a linear isometry equivalence of `E`, with inverse `-S.op i`. -/
+/-- Each generator upgraded to a linear isometry equivalence of {lean}`E`, with inverse
+{lean}`-S.op i`. -/
 def isometryEquiv (i : ι) : E ≃ₗᵢ[ℝ] E where
   toLinearMap := S.op i
   invFun := -S.op i
@@ -315,29 +333,29 @@ def isometryEquiv (i : ι) : E ≃ₗᵢ[ℝ] E where
   right_inv x := by simp
   norm_map' := S.norm_op i
 
-/-- Applying `S.isometryEquiv i` agrees with `S.op i`. -/
+/-- Applying {lean}`S.isometryEquiv i` agrees with {lean}`S.op i`. -/
 @[simp]
 theorem isometryEquiv_apply (i : ι) (x : E) : S.isometryEquiv i x = S.op i x := by
   rfl
 
-/-- The inverse of `S.isometryEquiv i` acts as `-S.op i`. -/
+/-- The inverse of {lean}`S.isometryEquiv i` acts as {lean}`-S.op i`. -/
 @[simp]
 theorem isometryEquiv_symm_apply (i : ι) (x : E) : (S.isometryEquiv i).symm x = -S.op i x := by
   rfl
 
-/-- Reindexing a `SkewAdjointCliffordSystem` along an equivalence of index types. -/
+/-- Reindexing a {name}`SkewAdjointCliffordSystem` along an equivalence of index types. -/
 def reindex (e : ι' ≃ ι) : SkewAdjointCliffordSystem ι' E where
   op i := S.op (e i)
   op_op_self i := S.op_op_self (e i)
   op_op_add_swap hij := S.op_op_add_swap (e.injective.ne hij)
   inner_op_left i := S.inner_op_left (e i)
 
-/-- Generators of `S.reindex e` are obtained by precomposing the index with `e`. -/
+/-- Generators of {lean}`S.reindex e` are obtained by precomposing the index with {lean}`e`. -/
 @[simp]
 theorem reindex_op (e : ι' ≃ ι) (i : ι') : (S.reindex e).op i = S.op (e i) := by
   rfl
 
-/-- Transporting a `SkewAdjointCliffordSystem` along a linear isometry equivalence of ambient
+/-- Transporting a {name}`SkewAdjointCliffordSystem` along a linear isometry equivalence of ambient
 inner product spaces. -/
 def map (f : E ≃ₗᵢ[ℝ] E') : SkewAdjointCliffordSystem ι E' where
   op i := f.toLinearEquiv.conj (S.op i)
@@ -350,13 +368,13 @@ def map (f : E ≃ₗᵢ[ℝ] E') : SkewAdjointCliffordSystem ι E' where
     conv_rhs => rw [← f.apply_symm_apply x, f.inner_map_map]
     exact S.inner_op_left i (f.symm x) (f.symm y)
 
-/-- Generators of `S.map f` act by conjugating `S.op i` with `f`. -/
+/-- Generators of {lean}`S.map f` act by conjugating {lean}`S.op i` with {lean}`f`. -/
 @[simp]
 theorem map_op_apply (f : E ≃ₗᵢ[ℝ] E') (i : ι) (x : E') :
     (S.map f).op i x = f (S.op i (f.symm x)) := by
   simp [map]
 
-/-- The empty `SkewAdjointCliffordSystem` on any real inner product space. -/
+/-- The empty {name}`SkewAdjointCliffordSystem` on any real inner product space. -/
 def empty [IsEmpty ι] : SkewAdjointCliffordSystem ι E where
   op := isEmptyElim
   op_op_self := isEmptyElim
@@ -367,30 +385,32 @@ instance [IsEmpty ι] : Unique (SkewAdjointCliffordSystem ι E) where
   default := empty
   uniq _ := by ext i; exact isEmptyElim i
 
-/-! ### Orthonormal families and bases on `(ℝ ∙ x)ᗮ` -/
+/-! ### Orthonormal families and bases on $`(\mathbb{R} \cdot x)^{\perp}` -/
 
-/-- At any unit vector `x ∈ E`, the vectors `S.op i x` form an orthonormal family in `E`. -/
+/-- At any unit vector $`x \in E`, the vectors {lean}`S.op` applied to $`i` and {lean}`x` form an
+orthonormal family in {lean}`E`.
+-/
 theorem orthonormal_op {x : E} (hx : ‖x‖ = 1) : Orthonormal ℝ fun i ↦ S.op i x :=
   ⟨fun i ↦ by rw [S.norm_op, hx], fun {_ _} hij ↦ S.inner_op_eq_zero_of_ne hij x⟩
 
-/-- The vector `S.op i x` bundled as an element of `(ℝ ∙ x)ᗮ`. -/
+/-- The vector {lean}`S.op i x` bundled as an element of {lean}`(ℝ ∙ x)ᗮ`. -/
 def orthogonalVec (i : ι) (x : E) : (ℝ ∙ x)ᗮ :=
   ⟨S.op i x, S.mem_orthogonal_span_singleton i x⟩
 
-/-- Coercing `S.orthogonalVec i x` back to `E` recovers `S.op i x`. -/
+/-- Coercing {lean}`S.orthogonalVec i x` back to {lean}`E` recovers {lean}`S.op i x`. -/
 @[simp]
 theorem coe_orthogonalVec (i : ι) (x : E) : (S.orthogonalVec i x : E) = S.op i x := by
   rfl
 
-/-- Reindexing `S` reindexes `orthogonalVec`. -/
+/-- Reindexing {lean}`S` reindexes {name}`orthogonalVec`. -/
 @[simp]
 theorem reindex_orthogonalVec (e : ι' ≃ ι) (i : ι') (x : E) :
     (S.reindex e).orthogonalVec i x = S.orthogonalVec (e i) x := by
   ext
   simp
 
-/-- At any unit vector `x ∈ E`, the vectors `S.orthogonalVec i x` form an orthonormal family in
-`(ℝ ∙ x)ᗮ`. -/
+/-- At any unit vector $`x \in E`, the vectors {lean}`S.orthogonalVec` applied to $`i` and {lean}`x`
+form an orthonormal family in {lean}`(ℝ ∙ x)ᗮ`. -/
 theorem orthonormal_orthogonalVec {x : E} (hx : ‖x‖ = 1) :
     Orthonormal ℝ fun i ↦ S.orthogonalVec i x := by
   refine ⟨fun i ↦ ?_, fun {_ _} hij ↦ ?_⟩
@@ -398,8 +418,8 @@ theorem orthonormal_orthogonalVec {x : E} (hx : ‖x‖ = 1) :
   · simp only [Submodule.coe_inner, coe_orthogonalVec]
     exact S.inner_op_eq_zero_of_ne hij x
 
-/-- When `dim E = |ι| + 1`, the vectors `S.op i x` at any unit vector `x ∈ E` form an orthonormal
-basis of the hyperplane `(ℝ ∙ x)ᗮ`. -/
+/-- When $`\dim E = |\iota| + 1`, the vectors {lean}`S.op` applied to $`i` and {lean}`x` at any unit
+vector $`x \in E` form an orthonormal basis of the hyperplane {lean}`(ℝ ∙ x)ᗮ`. -/
 def orthonormalBasisOrthogonal [Fintype ι] (hdim : finrank ℝ E = Fintype.card ι + 1)
     {x : E} (hx : ‖x‖ = 1) : OrthonormalBasis ι ℝ (ℝ ∙ x)ᗮ :=
   have : Fact (finrank ℝ E = Fintype.card ι + 1) := ⟨hdim⟩
@@ -412,29 +432,31 @@ def orthonormalBasisOrthogonal [Fintype ι] (hdim : finrank ℝ E = Fintype.card
     (finrank_span_eq_card hon.linearIndependent).trans hfin.symm
   OrthonormalBasis.mk hon (Submodule.eq_top_of_finrank_eq hspan).ge
 
-/-- The `i`-th basis vector of `S.orthonormalBasisOrthogonal` is `S.orthogonalVec i x`. -/
+/-- The {lean}`i`-th basis vector of {lean}`S.orthonormalBasisOrthogonal` is
+{lean}`S.orthogonalVec i x`. -/
 @[simp]
 theorem orthonormalBasisOrthogonal_apply [Fintype ι] (hdim : finrank ℝ E = Fintype.card ι + 1)
     {x : E} (hx : ‖x‖ = 1) (i : ι) :
     S.orthonormalBasisOrthogonal hdim hx i = S.orthogonalVec i x := by
   rw [orthonormalBasisOrthogonal, OrthonormalBasis.coe_mk]
 
-/-- Coerced to `E`, the `i`-th basis vector of `S.orthonormalBasisOrthogonal` is `S.op i x`. -/
+/-- Coerced to {lean}`E`, the {lean}`i`-th basis vector of {lean}`S.orthonormalBasisOrthogonal` is
+{lean}`S.op i x`. -/
 theorem coe_orthonormalBasisOrthogonal_apply [Fintype ι] (hdim : finrank ℝ E = Fintype.card ι + 1)
     {x : E} (hx : ‖x‖ = 1) (i : ι) :
     ((S.orthonormalBasisOrthogonal hdim hx i : (ℝ ∙ x)ᗮ) : E) = S.op i x := by
   rw [orthonormalBasisOrthogonal_apply, coe_orthogonalVec]
 
-/-- The `i`-th coordinate of `w ∈ (ℝ ∙ x)ᗮ` in `S.orthonormalBasisOrthogonal` is the ambient inner
-product `⟪S.op i x, w⟫_ℝ`. -/
+/-- The {lean}`i`-th coordinate of $`w \in (\mathbb{R} \cdot x)^{\perp}` in
+{lean}`S.orthonormalBasisOrthogonal` is the ambient inner product {lean}`⟪S.op i x, w⟫_ℝ`. -/
 @[simp]
 theorem orthonormalBasisOrthogonal_repr_apply [Fintype ι] (hdim : finrank ℝ E = Fintype.card ι + 1)
     {x : E} (hx : ‖x‖ = 1) (w : (ℝ ∙ x)ᗮ) (i : ι) :
     (S.orthonormalBasisOrthogonal hdim hx).repr w i = ⟪S.op i x, (w : E)⟫_ℝ := by
   rw [OrthonormalBasis.repr_apply_apply, Submodule.coe_inner, coe_orthonormalBasisOrthogonal_apply]
 
-/-- Reconstructing a vector in `(ℝ ∙ x)ᗮ` from its coordinates `c : EuclideanSpace ℝ ι` gives
-`∑ i, c.ofLp i • S.op i x` in `E`. -/
+/-- Reconstructing a vector in {lean}`(ℝ ∙ x)ᗮ` from its coordinates {lean}`c : EuclideanSpace ℝ ι`
+gives {lean}`∑ i, c.ofLp i • S.op i x` in {lean}`E`. -/
 @[simp]
 theorem coe_orthonormalBasisOrthogonal_repr_symm_apply [Fintype ι]
     (hdim : finrank ℝ E = Fintype.card ι + 1) {x : E} (hx : ‖x‖ = 1)
@@ -454,8 +476,8 @@ section CliffordModule
 variable {I M E : Type*} [AddCommGroup M] [Module ℝ M] {Q : QuadraticForm ℝ M}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Evaluating a skew-adjoint Clifford-algebra representation on a pairwise `Q`-orthogonal family of
-vectors squaring to `-1` produces a `SkewAdjointCliffordSystem`. -/
+/-- Evaluating a skew-adjoint Clifford-algebra representation on a pairwise {lean}`Q`-orthogonal
+family of vectors squaring to $`-1` produces a {name}`SkewAdjointCliffordSystem`. -/
 def ofSkewAdjointAlgHom (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℝ E) (v : I → M)
     (hortho : ∀ {i j}, i ≠ j → Q.IsOrtho (v i) (v j)) (hQ : ∀ i, Q (v i) = -1)
     (hskew : ∀ i (x y : E), ⟪ρ (ι Q (v i)) x, y⟫_ℝ = -⟪x, ρ (ι Q (v i)) y⟫_ℝ) :
@@ -469,7 +491,7 @@ def ofSkewAdjointAlgHom (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℝ E) (v
       ← map_add ρ, ι_mul_ι_add_swap_of_isOrtho (hortho hij), map_zero, LinearMap.zero_apply]
   inner_op_left := hskew
 
-/-- The `i`-th generator of `ofSkewAdjointAlgHom` is `ρ (ι Q (v i))`. -/
+/-- The {lean}`i`-th generator of {name}`ofSkewAdjointAlgHom` is {lean}`ρ (ι Q (v i))`. -/
 @[simp]
 theorem ofSkewAdjointAlgHom_op (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℝ E) (v : I → M)
     (hortho : ∀ {i j}, i ≠ j → Q.IsOrtho (v i) (v j)) (hQ : ∀ i, Q (v i) = -1)
@@ -477,9 +499,9 @@ theorem ofSkewAdjointAlgHom_op (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End �
     (ofSkewAdjointAlgHom ρ v hortho hQ hskew).op i = ρ (ι Q (v i)) := by
   rfl
 
-/-- Extending an `I`-indexed `SkewAdjointCliffordSystem` along a pairwise `Q`-orthogonal basis
-`b : Module.Basis I ℝ M` of vectors squaring to `-1` gives a representation of `CliffordAlgebra Q`
-on `E`. -/
+/-- Extending an {lean}`I`-indexed {name}`SkewAdjointCliffordSystem` along a pairwise
+{lean}`Q`-orthogonal basis {lean}`b : Module.Basis I ℝ M` of vectors squaring to $`-1` gives a
+representation of {lean}`CliffordAlgebra Q` on {lean}`E`. -/
 def toCliffordAlgHom (S : SkewAdjointCliffordSystem I E) (b : Module.Basis I ℝ M)
     (hb : ∀ {i j}, i ≠ j → Q.IsOrtho (b i) (b j)) (hQ : ∀ i, Q (b i) = -1) :
     CliffordAlgebra Q →ₐ[ℝ] Module.End ℝ E :=
@@ -495,20 +517,21 @@ def toCliffordAlgHom (S : SkewAdjointCliffordSystem I E) (b : Module.Basis I ℝ
           rw [S.op_mul_op, QuadraticMap.polar_self, hQ, two_nsmul, add_smul, neg_smul, one_smul]
         · rw [S.op_mul_op_add_swap hij, (hb hij).polar_eq_zero, zero_smul]⟩
 
-/-- `S.toCliffordAlgHom b hb hQ` acts on `ι Q v` as `b.constr ℝ S.op v`. -/
+/-- {lean}`S.toCliffordAlgHom b hb hQ` acts on {lean}`ι Q v` as {lean}`b.constr ℝ S.op v`. -/
 @[simp]
 theorem toCliffordAlgHom_ι (S : SkewAdjointCliffordSystem I E) (b : Module.Basis I ℝ M)
     (hb : ∀ {i j}, i ≠ j → Q.IsOrtho (b i) (b j)) (hQ : ∀ i, Q (b i) = -1) (v : M) :
     S.toCliffordAlgHom b hb hQ (ι Q v) = b.constr ℝ S.op v :=
   CliffordAlgebra.lift_ι_apply _ _ v
 
-/-- On the `i`-th basis vector `b i`, `S.toCliffordAlgHom` recovers `S.op i`. -/
+/-- On the {lean}`i`-th basis vector {lean}`b i`,
+{name}`TauCeti.SkewAdjointCliffordSystem.toCliffordAlgHom` of $`S` recovers {lean}`S.op i`. -/
 theorem toCliffordAlgHom_ι_basis (S : SkewAdjointCliffordSystem I E) (b : Module.Basis I ℝ M)
     (hb : ∀ {i j}, i ≠ j → Q.IsOrtho (b i) (b j)) (hQ : ∀ i, Q (b i) = -1) (i : I) :
     S.toCliffordAlgHom b hb hQ (ι Q (b i)) = S.op i := by
   simp
 
-/-- Every Clifford vector acts skew-adjointly under `toCliffordAlgHom`. -/
+/-- Every Clifford vector acts skew-adjointly under {name}`toCliffordAlgHom`. -/
 theorem inner_toCliffordAlgHom_ι_left (S : SkewAdjointCliffordSystem I E)
     (b : Module.Basis I ℝ M) (hb : ∀ {i j}, i ≠ j → Q.IsOrtho (b i) (b j))
     (hQ : ∀ i, Q (b i) = -1) (v : M) (x y : E) :
@@ -524,11 +547,11 @@ end CliffordModule
 
 end SkewAdjointCliffordSystem
 
-/-! ### Concrete skew-adjoint Clifford systems in dimensions `1`, `2`, `4`, and `8` -/
+/-! ### Concrete skew-adjoint Clifford systems in dimensions $`1`, $`2`, $`4`, and $`8` -/
 
-/-- Any finite-dimensional real module `W` over `CliffordAlgebra (realCliffordForm 0 q)` yields a
-`SkewAdjointCliffordSystem (Fin q) E` on every real inner product space `E` of the same finite
-dimension. -/
+/-- Any finite-dimensional real module {lean}`W` over {lean}`CliffordAlgebra (realCliffordForm 0 q)`
+yields a {lean}`SkewAdjointCliffordSystem (Fin q) E` on every real inner product space {lean}`E` of
+the same finite dimension. -/
 theorem nonempty_skewAdjointCliffordSystem_of_algHom_realClifford {q : ℕ} {W E : Type*}
     [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -545,7 +568,7 @@ theorem nonempty_skewAdjointCliffordSystem_of_algHom_realClifford {q : ℕ} {W E
   exact ⟨(SkewAdjointCliffordSystem.ofSkewAdjointAlgHom ((φ.conjAlgEquiv ℝ).toAlgHom.comp ρ) b
     (fun hij ↦ hb _ _ hij) hQ fun i ↦ hφ (b i)).reindex (finCongr (Nat.zero_add q).symm)⟩
 
-/-- Every `2`-dimensional real inner product space admits a `1`-generator skew-adjoint Clifford
+/-- Every $`2`-dimensional real inner product space admits a $`1`-generator skew-adjoint Clifford
 system. -/
 theorem nonempty_skewAdjointCliffordSystem_of_finrank_eq_two {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] (hE : finrank ℝ E = 2) :
@@ -559,7 +582,7 @@ theorem nonempty_skewAdjointCliffordSystem_of_finrank_eq_two {E : Type*}
   exact nonempty_skewAdjointCliffordSystem_of_algHom_realClifford ρ
     (Complex.finrank_real_complex.trans hE.symm)
 
-/-- Every `4`-dimensional real inner product space admits a `3`-generator skew-adjoint Clifford
+/-- Every $`4`-dimensional real inner product space admits a $`3`-generator skew-adjoint Clifford
 system. -/
 theorem nonempty_skewAdjointCliffordSystem_of_finrank_eq_four {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] (hE : finrank ℝ E = 4) :
@@ -582,7 +605,7 @@ private theorem nonempty_cliffordModule_zero_seven :
   exact ⟨(Matrix.toLinAlgEquiv' (R := ℝ) (n := Fin 8)).toAlgHom.comp
     ((AlgHom.fst ℝ (Matrix (Fin 8) (Fin 8) ℝ) (Matrix (Fin 8) (Fin 8) ℝ)).comp e.toAlgHom)⟩
 
-/-- Every `8`-dimensional real inner product space admits a `7`-generator skew-adjoint Clifford
+/-- Every $`8`-dimensional real inner product space admits a $`7`-generator skew-adjoint Clifford
 system. -/
 theorem nonempty_skewAdjointCliffordSystem_of_finrank_eq_eight {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] (hE : finrank ℝ E = 8) :
@@ -593,8 +616,8 @@ theorem nonempty_skewAdjointCliffordSystem_of_finrank_eq_eight {E : Type*}
   have hW : finrank ℝ (Fin 8 → ℝ) = 8 := by simp
   exact nonempty_skewAdjointCliffordSystem_of_algHom_realClifford ρ (hW.trans hE.symm)
 
-/-- Every real inner product space of dimension `n + 1` with `n ∈ {0, 1, 3, 7}` admits an
-`n`-generator skew-adjoint Clifford system. -/
+/-- Every real inner product space of dimension $`n + 1` with $`n \in \{0, 1, 3, 7\}` admits an
+{lean}`n`-generator skew-adjoint Clifford system. -/
 theorem nonempty_skewAdjointCliffordSystem_of_finrank_eq_succ {n : ℕ} {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] (hE : finrank ℝ E = n + 1)
     (hn : n = 0 ∨ n = 1 ∨ n = 3 ∨ n = 7) :
@@ -616,10 +639,13 @@ private noncomputable def cliffordModuleZeroThree :
   (Algebra.lmul ℝ ℍ[ℝ]).comp
     ((AlgHom.fst ℝ ℍ[ℝ] ℍ[ℝ]).comp realCliffordZeroThreeEquivQuaternionProd.toAlgHom)
 
-/-- For `n ∈ {0, 1, 3, 7}`, every `(n + 1)`-dimensional real inner product space `E` admits `n`
-pairwise anticommuting skew-symmetric continuous linear endomorphisms squaring to `-1`. For
-`n ∈ {1, 3, 7}`, these arise from the real Clifford algebras `Cliff(0, 1) ≃ₐ[ℝ] ℂ`,
-`Cliff(0, 3) ≃ₐ[ℝ] ℍ[ℝ] × ℍ[ℝ]`, and `Cliff(0, 7) ≃ₐ[ℝ] M₈(ℝ) × M₈(ℝ)`. -/
+/-- For $`n \in \{0, 1, 3, 7\}`, every $`(n + 1)`-dimensional real inner product space {lean}`E`
+admits {lean}`n` pairwise anticommuting skew-symmetric continuous linear endomorphisms squaring to
+$`-1`. For $`n \in \{1, 3, 7\}`, these arise from the real Clifford algebras
+$`\operatorname{Cliff}(0, 1)`, isomorphic as an $`\mathbb{R}`-algebra to $`\mathbb{C}`,
+$`\operatorname{Cliff}(0, 3)`, isomorphic as an $`\mathbb{R}`-algebra to
+$`\mathbb{H} \times \mathbb{H}`, and $`\operatorname{Cliff}(0, 7)`, isomorphic as an
+$`\mathbb{R}`-algebra to $`M_8(\mathbb{R}) \times M_8(\mathbb{R})`. -/
 theorem exists_skew_sq_neg_id_anticommute_clm {n : ℕ}
     (hn : n = 0 ∨ n = 1 ∨ n = 3 ∨ n = 7)
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

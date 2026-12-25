@@ -14,56 +14,67 @@ public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 public import TauCeti.LinearAlgebra.PerfectPairing.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of bilinear forms
 
 The product of two bilinear forms is the block-diagonal form on the product module: each factor
 carries its own form and the two factors are orthogonal to each other. It is the bilinear
-counterpart of `QuadraticMap.prod`, and it is the form an orthogonal direct sum of bilinear
+counterpart of {name}`QuadraticMap.prod`, and it is the form an orthogonal direct sum of bilinear
 modules carries.
 
 Symmetry, alternation, separation and nondegeneracy are componentwise, flipping is
 componentwise, and a product of perfect pairings is a perfect pairing.
 
 The orthogonal sum of a finite family of bilinear forms on the product of their modules is the
-bilinear counterpart of `QuadraticMap.pi`: its quadratic map is the `QuadraticMap.pi` of the
-quadratic maps. Symmetry, alternation, separation and nondegeneracy are again componentwise, and
-flipping is componentwise. For a single form `B` on `M` it gives the orthogonal-sum form
-`∑ᵢ B (x i) (y i)` on `ι → M`, for which the action of a square matrix `u` on `ι → M`
-(`Matrix.Module.matrixModule`) is adjoint to the action of its transpose `uᵀ`.
+bilinear counterpart of {name}`QuadraticMap.pi`: its quadratic map is the {name}`QuadraticMap.pi` of
+the quadratic maps. Symmetry, alternation, separation and nondegeneracy are again componentwise, and
+flipping is componentwise. For a single form $`B` on $`M` it gives the orthogonal-sum form
+$`\sum_i B(x(i), y(i))` on $`\iota \to M`, for which the action of a square matrix $`u` on
+$`\iota \to M` ({name}`Matrix.Module.matrixModule`) is adjoint to the action of its transpose
+$`u^T`.
 
 ## Main declarations
 
-* `LinearMap.BilinForm.prod`: the block-diagonal form on a product module.
-* `LinearMap.BilinForm.toQuadraticMap_prod`: the quadratic map of the product form is the
+* {forward}`LinearMap.BilinForm.prod`: the block-diagonal form on a product module.
+* {forward}`LinearMap.BilinForm.toQuadraticMap_prod`: the quadratic map of the product form is the
   product of the quadratic maps.
-* `LinearMap.BilinForm.isSymm_prod_iff`, `LinearMap.BilinForm.isAlt_prod_iff`: the product form
-  is symmetric (alternating) exactly when both factors are.
-* `LinearMap.BilinForm.isSymm_prod_toBilin'`: the orthogonal sum `⟨c⟩ ⊕ ⟨d⟩` of two rank-one
-  forms is symmetric.
-* `LinearMap.BilinForm.flip_prod`: flipping the product form flips both factors.
-* `LinearMap.BilinForm.separatingLeft_prod_iff`, `LinearMap.BilinForm.separatingRight_prod_iff`:
-  the product form is left (right) separating exactly when both factors are.
-* `LinearMap.BilinForm.nondegenerate_prod_iff`: the product form is nondegenerate exactly when
-  both factors are.
-* `LinearMap.BilinForm.instIsPerfPairProd`: a product of perfect pairings is a perfect pairing.
-* `LinearMap.compl₁₂_fst_add_compl₁₂_snd_compl₂_prodMap`: the form `P x (j y)` of an orthogonal
-  sum of pairings, with `j = j₁ × j₂`, is the product of the two forms `Pᵢ xᵢ (jᵢ yᵢ)`.
-* `LinearMap.BilinForm.eq_prodMap_of_transpose`: the transpose of a left-separating product form
-  is the product of the transposes of the factors.
-* `LinearMap.BilinForm.pi`: the orthogonal sum of a finite family of forms on a product module.
-* `LinearMap.BilinForm.pi_apply_single_left`, `LinearMap.BilinForm.pi_apply_single_right`: a
-  vector supported in one factor pairs through the form of that factor.
-* `LinearMap.BilinForm.pi_injective`, `LinearMap.BilinForm.pi_smul`,
-  `LinearMap.BilinForm.compl₁₂_pi_piMap`: the orthogonal sum determines the family, commutes with
-  scalar multiplication, and precomposing it with block-diagonal maps precomposes each member.
-* `LinearMap.BilinForm.pi_matrix_smul_left_eq_transpose_smul_right`: for the orthogonal-sum form
-  of a single form, the action of a matrix `u` on `ι → M` is adjoint to the action of `uᵀ`.
-* `LinearMap.BilinForm.toQuadraticMap_pi`: the quadratic map of the orthogonal sum is the
-  `QuadraticMap.pi` of the quadratic maps.
-* `LinearMap.BilinForm.isAlt_pi_iff`, `LinearMap.BilinForm.isSymm_pi_iff`,
-  `LinearMap.BilinForm.nondegenerate_pi_iff`: the orthogonal sum is alternating (symmetric,
+* {forward}`LinearMap.BilinForm.isSymm_prod_iff`, {forward}`LinearMap.BilinForm.isAlt_prod_iff`: the
+  product form is symmetric (alternating) exactly when both factors are.
+* {forward}`LinearMap.BilinForm.isSymm_prod_toBilin'`: the orthogonal sum
+  $`\langle c\rangle \oplus \langle d\rangle` of two rank-one forms is symmetric.
+* {forward}`LinearMap.BilinForm.flip_prod`: flipping the product form flips both factors.
+* {forward}`LinearMap.BilinForm.separatingLeft_prod_iff`,
+  {forward}`LinearMap.BilinForm.separatingRight_prod_iff`: the product form is left (right)
+  separating exactly when both factors are.
+* {forward}`LinearMap.BilinForm.nondegenerate_prod_iff`: the product form is nondegenerate exactly
+  when both factors are.
+* {forward}`LinearMap.BilinForm.instIsPerfPairProd`: a product of perfect pairings is a perfect
+  pairing.
+* {forward}`LinearMap.compl₁₂_fst_add_compl₁₂_snd_compl₂_prodMap`: the form $`P(x, j(y))` of an
+  orthogonal sum of pairings, with $`j = j_1 \times j_2`, is the product of the two forms
+  $`P_i(x_i, j_i(y_i))`.
+* {forward}`LinearMap.BilinForm.eq_prodMap_of_transpose`: the transpose of a left-separating product
+  form is the product of the transposes of the factors.
+* {forward}`LinearMap.BilinForm.pi`: the orthogonal sum of a finite family of forms on a product
+  module.
+* {forward}`LinearMap.BilinForm.pi_apply_single_left`,
+  {forward}`LinearMap.BilinForm.pi_apply_single_right`: a vector supported in one factor pairs
+  through the form of that factor.
+* {forward}`LinearMap.BilinForm.pi_injective`, {forward}`LinearMap.BilinForm.pi_smul`,
+  {forward}`LinearMap.BilinForm.compl₁₂_pi_piMap`: the orthogonal sum determines the family,
+  commutes with scalar multiplication, and precomposing it with block-diagonal maps precomposes each
+  member.
+* {forward}`LinearMap.BilinForm.pi_matrix_smul_left_eq_transpose_smul_right`: for the orthogonal-sum
+  form of a single form, the action of a matrix $`u` on $`\iota \to M` is adjoint to the action of
+  $`u^T`.
+* {forward}`LinearMap.BilinForm.toQuadraticMap_pi`: the quadratic map of the orthogonal sum is the
+  {name}`QuadraticMap.pi` of the quadratic maps.
+* {forward}`LinearMap.BilinForm.isAlt_pi_iff`, {forward}`LinearMap.BilinForm.isSymm_pi_iff`,
+  {forward}`LinearMap.BilinForm.nondegenerate_pi_iff`: the orthogonal sum is alternating (symmetric,
   nondegenerate) exactly when every member is.
 -/
 
@@ -127,7 +138,8 @@ theorem isSymm_prod_iff {B : LinearMap.BilinForm R M} {C : LinearMap.BilinForm R
   · simpa using h.eq (0, x) (0, y)
   · simp [hB.eq x.1, hC.eq x.2]
 
-/-- The orthogonal sum `⟨c⟩ ⊕ ⟨d⟩` of two rank-one forms is symmetric. -/
+/-- The orthogonal sum $`\langle c\rangle \oplus \langle d\rangle` of two rank-one forms is
+symmetric. -/
 theorem isSymm_prod_toBilin' (c d : R) :
     ((Matrix.toBilin' !![c]).prod (Matrix.toBilin' !![d])).IsSymm :=
   isSymm_prod_iff.mpr
@@ -180,9 +192,9 @@ instance instIsPerfPairProd {B : LinearMap.BilinForm R M} {C : LinearMap.BilinFo
   inferInstanceAs (B.compl₁₂ (LinearMap.fst R M N) (LinearMap.fst R M N) +
     C.compl₁₂ (LinearMap.snd R M N) (LinearMap.snd R M N)).IsPerfPair
 
-/-- **The transpose of an orthogonal sum preserves both summands**: if `τ₁`, `τ₂` are transposes
-of `B₁`, `B₂` (`B₁ (τ₁ x) y = B₁ y x`), the transpose of the left-separating form `B₁.prod B₂` is
-`Prod.map τ₁ τ₂`. -/
+/-- *The transpose of an orthogonal sum preserves both summands*: if {lean}`τ₁`, {lean}`τ₂` are
+transposes of {lean}`B₁`, {lean}`B₂` ({lean}`∀ x y, B₁ (τ₁ x) y = B₁ y x`), the transpose of the
+left-separating form {lean}`B₁.prod B₂` is {lean}`Prod.map τ₁ τ₂`. -/
 theorem eq_prodMap_of_transpose {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] {B₁ : LinearMap.BilinForm R M} {B₂ : LinearMap.BilinForm R N}
     (hB : (B₁.prod B₂).SeparatingLeft) {τ : M × N → M × N} {τ₁ : M → M} {τ₂ : N → N}
@@ -251,8 +263,8 @@ theorem compl₁₂_pi_piMap {Nᵢ : ι → Type*} [∀ i, AddCommMonoid (Nᵢ i
   simp
 
 open scoped Matrix Matrix.Module in
-/-- For the orthogonal-sum form `∑ᵢ B (x i) (y i)` on `ι → M`, the action of a matrix `u` on
-`ι → M` is adjoint to the action of its transpose `uᵀ`. -/
+/-- For the orthogonal-sum form $`\sum_i B(x(i), y(i))` on $`\iota \to M`, the action of a matrix
+{lean}`u` on $`\iota \to M` is adjoint to the action of its transpose $`u^T`. -/
 theorem pi_matrix_smul_left_eq_transpose_smul_right {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [DecidableEq ι] (B : LinearMap.BilinForm R M) (u : Matrix ι ι R) (x y : ι → M) :
     pi (fun _ : ι ↦ B) (u • x) y = pi (fun _ : ι ↦ B) x (uᵀ • y) := by
@@ -331,8 +343,9 @@ variable {R A₁ A₂ B₁ B₂ : Type*} [CommSemiring R] [AddCommMonoid A₁] [
   [AddCommMonoid A₂] [Module R A₂] [AddCommMonoid B₁] [Module R B₁] [AddCommMonoid B₂]
   [Module R B₂]
 
-/-- The form `P x (j y)` of the orthogonal sum `P₁ x₁ y₁ + P₂ x₂ y₂` of two pairings, with
-`j = j₁ × j₂`, is the product of the forms `P₁ x₁ (j₁ y₁)` and `P₂ x₂ (j₂ y₂)`. -/
+/-- The form $`P(x, j(y))` of the orthogonal sum $`P_1 x_1 y_1 + P_2 x_2 y_2` of two pairings, with
+$`j = j_1 \times j_2`, is the product of the forms $`P_1(x_1, j_1(y_1))` and $`P_2(x_2, j_2(y_2))`.
+-/
 theorem compl₁₂_fst_add_compl₁₂_snd_compl₂_prodMap (P₁ : A₁ →ₗ[R] B₁ →ₗ[R] R)
     (P₂ : A₂ →ₗ[R] B₂ →ₗ[R] R) (j₁ : A₁ →ₗ[R] B₁) (j₂ : A₂ →ₗ[R] B₂) :
     (P₁.compl₁₂ (fst R A₁ A₂) (fst R B₁ B₂) + P₂.compl₁₂ (snd R A₁ A₂) (snd R B₁ B₂)).compl₂

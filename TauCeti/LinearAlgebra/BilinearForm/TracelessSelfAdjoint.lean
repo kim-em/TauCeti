@@ -8,76 +8,78 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.Trace
 public import TauCeti.LinearAlgebra.BilinearForm.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traceless self-adjoint endomorphisms annihilating a vector
 
-Let `B` be a bilinear form on a module `M` and let `v` be a vector of `M`. The endomorphisms of
-`M` that are self-adjoint for `B`, have trace zero and annihilate `v` make up a submodule
-`LinearMap.BilinForm.tracelessSelfAdjointSubmodule B v` of the endomorphisms of `M`.
+Let $`B` be a bilinear form on a module $`M` and let $`v` be a vector of $`M`. The endomorphisms of
+$`M` that are self-adjoint for $`B`, have trace zero and annihilate $`v` make up a submodule
+{forward}`LinearMap.BilinForm.tracelessSelfAdjointSubmodule` $`B` $`v` of the endomorphisms of $`M`.
 
-When `B` is symmetric and nondegenerate on a finite-dimensional space, `A ↦ B(A ·, ·)`
-identifies the self-adjoint endomorphisms with the symmetric bilinear forms. Those annihilating
-a vector `v` that is not isotropic are the self-adjoint endomorphisms of the orthogonal
-complement of `v`, that is, the symmetric forms on this complement, and the condition on the
-trace takes the kernel of the trace on them. So this submodule is the traceless part of the
-symmetric square of the orthogonal complement of `v`. The restriction of `B` corresponds to the
-identity of the complement, of trace `n - 1` for a space of dimension `n`. When `n ≠ 1` in the
-base field, the condition on the trace therefore removes the nonzero multiples of the
-restriction of `B`, and the symmetric square of the complement is the direct sum of this
-submodule and of the line spanned by the restriction of `B`. When `n = 1` in the base field,
-the multiples of the restriction of `B` have trace zero and stay in this submodule.
+When $`B` is symmetric and nondegenerate on a finite-dimensional space,
+$`A \mapsto B(A \cdot, \cdot)` identifies the self-adjoint endomorphisms with the symmetric bilinear
+forms. Those annihilating a vector $`v` that is not isotropic are the self-adjoint endomorphisms of
+the orthogonal complement of $`v`, that is, the symmetric forms on this complement, and the
+condition on the trace takes the kernel of the trace on them. So this submodule is the traceless
+part of the symmetric square of the orthogonal complement of $`v`. The restriction of $`B`
+corresponds to the identity of the complement, of trace $`n - 1` for a space of dimension $`n`. When
+$`n \ne 1` in the base field, the condition on the trace therefore removes the nonzero multiples of
+the restriction of $`B`, and the symmetric square of the complement is the direct sum of this
+submodule and of the line spanned by the restriction of $`B`. When $`n = 1` in the base field, the
+multiples of the restriction of $`B` have trace zero and stay in this submodule.
 
-An equivalence `e` preserving `B` acts on the endomorphisms by conjugation. Conjugation
-preserves self-adjointness and the trace, and it carries the endomorphisms annihilating `v` to
-those annihilating `e v`.
+An equivalence $`e` preserving $`B` acts on the endomorphisms by conjugation. Conjugation
+preserves self-adjointness and the trace, and it carries the endomorphisms annihilating $`v` to
+those annihilating $`e(v)`.
 
 ## The decomposition of the self-adjoint endomorphisms
 
-Let `B` be a symmetric bilinear form on a vector space `V` of finite dimension `n` over a field
-`K`, and let `v` be a vector with `B(v, v) ≠ 0`. Suppose that `n ≠ 1` in `K`. Then every
-endomorphism `A` self-adjoint for `B` is in exactly one way a sum
+Let $`B` be a symmetric bilinear form on a vector space $`V` of finite dimension $`n` over a field
+$`K`, and let $`v` be a vector with $`B(v, v) \ne 0`. Suppose that $`n \ne 1` in $`K`. Then every
+endomorphism $`A` self-adjoint for $`B` is in exactly one way a sum
 
-```text
+```
 A = a + b B(v, ·) v + (B(v, ·) w + B(w, ·) v) + T
 ```
 
-with `a` and `b` in `K`, with `w` orthogonal to `v`, and with `T` a traceless self-adjoint
-endomorphism annihilating `v`. Indeed `A v = (a + b B(v, v)) v + B(v, v) w` determines `w` and
-`a + b B(v, v)`, and the trace of `A` is `n a + b B(v, v)`. Conjugation with an equivalence `e`
-preserving `B` and fixing `v` acts on each term separately: the scalars `a` and `b` do not
-change, `w` becomes `e w`, and `T` becomes its conjugate. So the self-adjoint endomorphisms
-decompose, compatibly with the equivalences preserving `B` and fixing `v`, into two copies of
-`K`, the orthogonal complement of `v` and the traceless self-adjoint endomorphisms annihilating
-`v`.
+with $`a` and $`b` in $`K`, with $`w` orthogonal to $`v`, and with $`T` a traceless self-adjoint
+endomorphism annihilating $`v`. Indeed $`A(v) = (a + b B(v, v)) v + B(v, v) w` determines $`w` and
+$`a + b B(v, v)`, and the trace of $`A` is $`n a + b B(v, v)`. Conjugation with an equivalence $`e`
+preserving $`B` and fixing $`v` acts on each term separately: the scalars $`a` and $`b` do not
+change, $`w` becomes $`e(w)`, and $`T` becomes its conjugate. So the self-adjoint endomorphisms
+decompose, compatibly with the equivalences preserving $`B` and fixing $`v`, into two copies of
+$`K`, the orthogonal complement of $`v` and the traceless self-adjoint endomorphisms annihilating
+$`v`.
 
-The hypothesis on `n` cannot be dropped: when `n = 1` in `K`, the projection
-`1 - B(v, v)⁻¹ B(v, ·) v` onto the orthogonal complement of `v` has trace zero, so it is a
-traceless self-adjoint endomorphism annihilating `v` and also a combination of `1` and
-`B(v, ·) v`.
+The hypothesis on $`n` cannot be dropped: when $`n = 1` in $`K`, the projection
+$`1 - B(v, v)^{-1} B(v, \cdot) v` onto the orthogonal complement of $`v` has trace zero, so it is a
+traceless self-adjoint endomorphism annihilating $`v` and also a combination of $`1` and
+$`B(v, \cdot) v`.
 
-When `B` is moreover nondegenerate, the self-adjoint endomorphisms have dimension
-`n (n + 1) / 2`. Under the same hypotheses `B(v, v) ≠ 0` and `n ≠ 1` in `K`, the decomposition
-then gives the dimension `n (n + 1) / 2 - (n + 1)` of the traceless self-adjoint endomorphisms
-annihilating `v`.
+When $`B` is moreover nondegenerate, the self-adjoint endomorphisms have dimension $`n(n + 1) / 2`.
+Under the same hypotheses $`B(v, v) \ne 0` and $`n \ne 1` in $`K`, the decomposition then gives the
+dimension $`n(n + 1) / 2 - (n + 1)` of the traceless self-adjoint endomorphisms annihilating $`v`.
 
 ## Main declarations
 
-* `LinearMap.BilinForm.tracelessSelfAdjointSubmodule`: the traceless self-adjoint endomorphisms
-  annihilating a vector.
-* `LinearMap.IsOrthogonal.isSelfAdjoint_conj_iff`: conjugation by an equivalence preserving the
-  form preserves self-adjointness.
-* `LinearMap.IsOrthogonal.conj_mem_tracelessSelfAdjointSubmodule_iff`: conjugation by an
-  equivalence `e` preserving the form carries the submodule at `v` to the submodule at `e v`.
-* `LinearMap.BilinForm.prodEquivSelfAdjointSubmodule`: the decomposition of the self-adjoint
-  endomorphisms at a vector `v` with `B(v, v) ≠ 0`, for a symmetric form on a space of
-  dimension `n` with `n ≠ 1` in `K`.
-* `LinearMap.IsOrthogonal.conj_coe_prodEquivSelfAdjointSubmodule_apply`: conjugation by an
-  equivalence preserving the form and fixing `v` acts on the terms of the decomposition.
-* `LinearMap.BilinForm.finrank_tracelessSelfAdjointSubmodule`: for a nondegenerate symmetric
-  form on a space of dimension `n` with `n ≠ 1` in `K` and a vector `v` with `B(v, v) ≠ 0`, the
-  dimension `n (n + 1) / 2 - (n + 1)` of the traceless self-adjoint endomorphisms annihilating
-  `v`.
+* {forward}`LinearMap.BilinForm.tracelessSelfAdjointSubmodule`: the traceless self-adjoint
+  endomorphisms annihilating a vector.
+* {forward}`LinearMap.IsOrthogonal.isSelfAdjoint_conj_iff`: conjugation by an equivalence preserving
+  the form preserves self-adjointness.
+* {forward}`LinearMap.IsOrthogonal.conj_mem_tracelessSelfAdjointSubmodule_iff`: conjugation by an
+  equivalence $`e` preserving the form carries the submodule at $`v` to the submodule at $`e(v)`.
+* {forward}`LinearMap.BilinForm.prodEquivSelfAdjointSubmodule`: the decomposition of the
+  self-adjoint endomorphisms at a vector $`v` with $`B(v, v) \ne 0`, for a symmetric form on a space
+  of dimension $`n` with $`n \ne 1` in $`K`.
+* {forward}`LinearMap.IsOrthogonal.conj_coe_prodEquivSelfAdjointSubmodule_apply`: conjugation by an
+  equivalence preserving the form and fixing $`v` acts on the terms of the decomposition.
+* {forward}`LinearMap.BilinForm.finrank_tracelessSelfAdjointSubmodule`: for a nondegenerate
+  symmetric form on a space of dimension $`n` with $`n \ne 1` in $`K` and a vector $`v` with
+  $`B(v, v) \ne 0`, the dimension $`n(n + 1) / 2 - (n + 1)` of the traceless self-adjoint
+  endomorphisms annihilating $`v`.
 -/
 
 public section
@@ -94,14 +96,14 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 namespace BilinForm
 
 variable (B v) in
-/-- The endomorphisms that are self-adjoint for the bilinear form `B`, have trace zero and
-annihilate the vector `v`. -/
+/-- The endomorphisms that are self-adjoint for the bilinear form {lean}`B`, have trace zero and
+annihilate the vector {lean}`v`. -/
 noncomputable def tracelessSelfAdjointSubmodule : Submodule R (Module.End R M) :=
   B.selfAdjointSubmodule ⊓ LinearMap.ker (LinearMap.trace R M) ⊓
     LinearMap.ker (LinearMap.applyₗ v)
 
-/-- An endomorphism lies in `LinearMap.BilinForm.tracelessSelfAdjointSubmodule B v` exactly when
-it is self-adjoint for `B`, has trace zero and annihilates `v`. -/
+/-- An endomorphism lies in {lean}`LinearMap.BilinForm.tracelessSelfAdjointSubmodule B v` exactly
+when it is self-adjoint for {lean}`B`, has trace zero and annihilates {lean}`v`. -/
 @[simp]
 theorem mem_tracelessSelfAdjointSubmodule_iff :
     A ∈ B.tracelessSelfAdjointSubmodule v ↔
@@ -114,8 +116,8 @@ namespace IsOrthogonal
 
 variable {e : M ≃ₗ[R] M}
 
-/-- The conjugate `e A e⁻¹` of an endomorphism `A` by an equivalence `e` preserving the bilinear
-form `B` is self-adjoint for `B` exactly when `A` is. -/
+/-- The conjugate $`e A e^{-1}` of an endomorphism {lean}`A` by an equivalence {lean}`e` preserving
+the bilinear form {lean}`B` is self-adjoint for {lean}`B` exactly when {lean}`A` is. -/
 theorem isSelfAdjoint_conj_iff (he : B.IsOrthogonal e) :
     B.IsSelfAdjoint (e.conj A) ↔ B.IsSelfAdjoint A := by
   refine ⟨fun h x y ↦ ?_, fun h x y ↦ ?_⟩
@@ -125,8 +127,8 @@ theorem isSelfAdjoint_conj_iff (he : B.IsOrthogonal e) :
     rw [← he, ← he (e.symm x)] at hxy
     simpa only [LinearEquiv.conj_apply_apply, LinearEquiv.apply_symm_apply] using hxy
 
-/-- Conjugation by an equivalence `e` preserving the bilinear form `B` carries the traceless
-self-adjoint endomorphisms annihilating `v` to those annihilating `e v`. -/
+/-- Conjugation by an equivalence {lean}`e` preserving the bilinear form {lean}`B` carries the
+traceless self-adjoint endomorphisms annihilating {lean}`v` to those annihilating {lean}`e v`. -/
 theorem conj_mem_tracelessSelfAdjointSubmodule_iff (he : B.IsOrthogonal e) :
     e.conj A ∈ B.tracelessSelfAdjointSubmodule (e v) ↔
       A ∈ B.tracelessSelfAdjointSubmodule v := by
@@ -145,8 +147,8 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
 namespace BilinForm
 
-/-- The sum `a + b B(v, ·) v + (B(v, ·) w + B(w, ·) v) + T`, as a linear map in
-`(a, b, w, T)`. -/
+/-- The sum $`a + b B(v, \cdot) v + (B(v, \cdot) w + B(w, \cdot) v) + T`, as a linear map in
+$`(a, b, w, T)`. -/
 private noncomputable def decompositionSum (B : LinearMap.BilinForm K V) (v : V) :
     K × K × V × Module.End K V →ₗ[K] Module.End K V :=
   (LinearMap.toSpanSingleton K _ 1).coprod
@@ -167,14 +169,15 @@ private theorem isSelfAdjoint_decompositionSum (hB : B.IsSymm) (a b : K) (w : V)
   exact (((isAdjointPair_id.smul a).add ((hB.isAdjointPair_smulRight v v).smul b)).add
     (hB.isSelfAdjoint_smulRight_add_smulRight v w)).add hT
 
-/-- The value of the sum at `v`, for `w` orthogonal to `v` and `T` annihilating `v`. -/
+/-- The value of the sum at {lean}`v`, for {lean}`w` orthogonal to {lean}`v` and {lean}`T`
+annihilating {lean}`v`. -/
 private theorem decompositionSum_apply_self (hB : B.IsSymm) (a b : K) {w : V} (hw : B v w = 0)
     {T : Module.End K V} (hT : T v = 0) :
     decompositionSum B v (a, b, w, T) v = (a + b * B v v) • v + B v v • w := by
   simp [decompositionSum_apply, (hB.eq w v).trans hw, hT, add_smul, mul_smul]
 
-/-- The sum, for `w` in the orthogonal complement of `v` and `T` a traceless self-adjoint
-endomorphism annihilating `v`, as a linear map into the self-adjoint endomorphisms. -/
+/-- The sum, for $`w` in the orthogonal complement of {lean}`v` and $`T` a traceless self-adjoint
+endomorphism annihilating {lean}`v`, as a linear map into the self-adjoint endomorphisms. -/
 private noncomputable def decompositionMap (hB : B.IsSymm) (v : V) :
     (K × K × B.orthogonal (K ∙ v) × B.tracelessSelfAdjointSubmodule v) →ₗ[K]
       B.selfAdjointSubmodule :=
@@ -193,7 +196,7 @@ private theorem coe_decompositionMap_apply (hB : B.IsSymm)
 
 variable [FiniteDimensional K V]
 
-/-- The trace of the sum, for `w` orthogonal to `v` and `T` of trace zero. -/
+/-- The trace of the sum, for {lean}`w` orthogonal to {lean}`v` and {lean}`T` of trace zero. -/
 private theorem trace_decompositionSum (hB : B.IsSymm) (a b : K) {w : V} (hw : B v w = 0)
     {T : Module.End K V} (hT : LinearMap.trace K V T = 0) :
     LinearMap.trace K V (decompositionSum B v (a, b, w, T)) =
@@ -223,8 +226,8 @@ private theorem eq_zero_of_decompositionSum_eq_zero (hB : B.IsSymm) (hv : B v v 
   refine ⟨ha, hb, hw0, ?_⟩
   simpa [decompositionSum_apply, ha, hb, hw0] using h
 
-/-- Every endomorphism self-adjoint for a symmetric form is such a sum, with `w` orthogonal to
-`v` and `T` a traceless self-adjoint endomorphism annihilating `v`. -/
+/-- Every endomorphism self-adjoint for a symmetric form is such a sum, with $`w` orthogonal to
+{lean}`v` and $`T` a traceless self-adjoint endomorphism annihilating {lean}`v`. -/
 private theorem exists_decompositionSum_eq (hB : B.IsSymm) (hv : B v v ≠ 0)
     (hn : (finrank K V : K) ≠ 1) {A : Module.End K V} (hA : B.IsSelfAdjoint A) :
     ∃ (a b : K) (w : V) (T : Module.End K V), B v w = 0 ∧
@@ -264,25 +267,25 @@ private theorem bijective_decompositionMap (hB : B.IsSymm) (hv : B v v ≠ 0)
     obtain ⟨k, rfl⟩ := Submodule.mem_span_singleton.mp hn
     rw [map_smul, LinearMap.smul_apply, hw, smul_zero]
 
-/-- **The decomposition of the self-adjoint endomorphisms at a vector.** Let `B` be a symmetric
-bilinear form on a vector space of finite dimension `n` over a field `K`, with `n ≠ 1` in `K`,
-and let `v` be a vector with `B(v, v) ≠ 0`. The map
+/-- *The decomposition of the self-adjoint endomorphisms at a vector.* Let {lean}`B` be a symmetric
+bilinear form on a vector space of finite dimension $`n` over a field {lean}`K`, with $`n \ne 1` in
+{lean}`K`, and let {lean}`v` be a vector with $`B(v, v) \ne 0`. The map
 
-```text
+```
 (a, b, w, T) ↦ a + b B(v, ·) v + (B(v, ·) w + B(w, ·) v) + T
 ```
 
-is a linear equivalence from the product of two copies of `K`, the orthogonal complement of `v`
-and the traceless self-adjoint endomorphisms annihilating `v` onto the endomorphisms
-self-adjoint for `B`. -/
+is a linear equivalence from the product of two copies of {lean}`K`, the orthogonal complement of
+{lean}`v` and the traceless self-adjoint endomorphisms annihilating {lean}`v` onto the endomorphisms
+self-adjoint for {lean}`B`. -/
 noncomputable def prodEquivSelfAdjointSubmodule (hB : B.IsSymm) (hv : B v v ≠ 0)
     (hn : (finrank K V : K) ≠ 1) :
     (K × K × B.orthogonal (K ∙ v) × B.tracelessSelfAdjointSubmodule v) ≃ₗ[K]
       B.selfAdjointSubmodule :=
   LinearEquiv.ofBijective (decompositionMap hB v) (bijective_decompositionMap hB hv hn)
 
-/-- The value of `LinearMap.BilinForm.prodEquivSelfAdjointSubmodule` at `(a, b, w, T)` is the
-endomorphism `a + b B(v, ·) v + (B(v, ·) w + B(w, ·) v) + T`. -/
+/-- The value of {name}`LinearMap.BilinForm.prodEquivSelfAdjointSubmodule` at $`(a, b, w, T)` is the
+endomorphism $`a + b B(v, \cdot) v + (B(v, \cdot) w + B(w, \cdot) v) + T`. -/
 @[simp]
 theorem coe_prodEquivSelfAdjointSubmodule_apply (hB : B.IsSymm) (hv : B v v ≠ 0)
     (hn : (finrank K V : K) ≠ 1)
@@ -293,13 +296,12 @@ theorem coe_prodEquivSelfAdjointSubmodule_apply (hB : B.IsSymm) (hv : B v v ≠ 
   rw [prodEquivSelfAdjointSubmodule, LinearEquiv.ofBijective_apply, coe_decompositionMap_apply,
     decompositionSum_apply]
 
-/-- **The dimension of the traceless self-adjoint endomorphisms annihilating a vector.** Let
-`B` be a nondegenerate symmetric bilinear form on a vector space of finite dimension `n` over a
-field `K`, with `n ≠ 1` in `K`, and let `v` be a vector with `B(v, v) ≠ 0`. The traceless
-self-adjoint endomorphisms annihilating `v` make up a space of dimension
-`n (n + 1) / 2 - (n + 1)`: the self-adjoint endomorphisms have dimension `n (n + 1) / 2`, and
-they are the sum of this space, of two lines and of a copy of the orthogonal complement of
-`v`. -/
+/-- *The dimension of the traceless self-adjoint endomorphisms annihilating a vector.* Let {lean}`B`
+be a nondegenerate symmetric bilinear form on a vector space of finite dimension $`n` over a field
+{lean}`K`, with $`n \ne 1` in {lean}`K`, and let {lean}`v` be a vector with $`B(v, v) \ne 0`. The
+traceless self-adjoint endomorphisms annihilating {lean}`v` make up a space of dimension
+$`n(n + 1) / 2 - (n + 1)`: the self-adjoint endomorphisms have dimension $`n(n + 1) / 2`, and they
+are the sum of this space, of two lines and of a copy of the orthogonal complement of {lean}`v`. -/
 theorem finrank_tracelessSelfAdjointSubmodule (hB : B.IsSymm) (hB' : B.Nondegenerate)
     (hv : B v v ≠ 0) (hn : (finrank K V : K) ≠ 1) :
     finrank K (B.tracelessSelfAdjointSubmodule v) =
@@ -317,10 +319,11 @@ namespace IsOrthogonal
 
 variable [FiniteDimensional K V] {e : V ≃ₗ[K] V}
 
-/-- Conjugation by an equivalence `e` preserving the symmetric bilinear form `B` and fixing `v`
-acts on the terms of the decomposition `LinearMap.BilinForm.prodEquivSelfAdjointSubmodule`: the
-conjugate of `a + b B(v, ·) v + (B(v, ·) w + B(w, ·) v) + T` is the sum with the same `a` and
-`b`, with `e w` in place of `w` and with the conjugate of `T` in place of `T`. -/
+/-- Conjugation by an equivalence {lean}`e` preserving the symmetric bilinear form {lean}`B` and
+fixing {lean}`v` acts on the terms of the decomposition
+{name}`LinearMap.BilinForm.prodEquivSelfAdjointSubmodule`: the conjugate of
+$`a + b B(v, \cdot) v + (B(v, \cdot) w + B(w, \cdot) v) + T` is the sum with the same $`a` and $`b`,
+with $`e(w)` in place of $`w` and with the conjugate of $`T` in place of $`T`. -/
 theorem conj_coe_prodEquivSelfAdjointSubmodule_apply (he : B.IsOrthogonal e) (hev : e v = v)
     (hB : B.IsSymm) (hv : B v v ≠ 0) (hn : (finrank K V : K) ≠ 1)
     (p : K × K × B.orthogonal (K ∙ v) × B.tracelessSelfAdjointSubmodule v) :

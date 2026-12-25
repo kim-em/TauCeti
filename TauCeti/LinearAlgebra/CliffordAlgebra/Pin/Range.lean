@@ -9,42 +9,47 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.DetSquareClass
 import TauCeti.LinearAlgebra.CliffordAlgebra.CartanDieudonne
 import TauCeti.LinearAlgebra.CliffordAlgebra.Pin.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The image of the Pin group
 
-Mathlib's Pin group consists of the Lipschitz elements `x` with `star x * x = 1`, where
-`star = reverse ∘ involute` is the Clifford conjugation. Its `star` norm `lipschitzNorm` takes the
-value `-Q v` on a vector `v`, while the reverse norm `cliffordNorm`, whose square class descends to
-the spinor norm `orthogonalSpinorNorm` on `O(Q)`, takes the value `Q v`. The two norms agree on
-even elements and differ by a sign on odd ones, and the parity of a Lipschitz element is recorded by
-the determinant of its action. So the square class of the `star` norm of a Lipschitz element `x`
-acting by `g` is the product of the spinor norm of `g` and the square class of `det g`
-(`CliffordAlgebra.squareClassHom_lipschitzNorm`).
+Mathlib's Pin group consists of the Lipschitz elements $`x` with {forward_lean}`star x * x = 1`,
+where $`\operatorname{star} = \operatorname{reverse} \circ \operatorname{involute}` is the Clifford
+conjugation. Its {name}`star` norm {name}`CliffordAlgebra.lipschitzNorm` takes the value $`-Q(v)` on
+a vector $`v`, while the reverse norm {name}`CliffordAlgebra.cliffordNorm`, whose square class
+descends to the spinor norm {name}`CliffordAlgebra.orthogonalSpinorNorm` on $`O(Q)`, takes the value
+$`Q(v)`. The two norms agree on even elements and differ by a sign on odd ones, and the parity of a
+Lipschitz element is recorded by the determinant of its action. So the square class of the
+{name}`star` norm of a Lipschitz element $`x` acting by $`g` is the product of the spinor norm of
+$`g` and the square class of $`\det g` ({forward}`CliffordAlgebra.squareClassHom_lipschitzNorm`).
 
-A Lipschitz element rescales by a scalar into the Pin group exactly when its `star` norm is a
+A Lipschitz element rescales by a scalar into the Pin group exactly when its {name}`star` norm is a
 square, and rescaling does not change its action. Hence, for a finite-dimensional nondegenerate
-quadratic space over a field in which `2` is invertible, the image of the Pin group in `O(Q)` is
-exactly the kernel of the character `g ↦ θ(g) · [det g]`, where `θ` is the spinor norm. Over `ℝ`
-the square classes are the signs, and this is the kernel of the norm-sign character. On a
-reflection `τ_v` the character takes the value `[-Q v]`, so `τ_v` lies in the image of the Pin
-group exactly when `-Q v` is a square.
+quadratic space over a field in which $`2` is invertible, the image of the Pin group in $`O(Q)` is
+exactly the kernel of the character $`g \mapsto \theta(g) \cdot [\det g]`, where $`\theta` is the
+spinor norm. Over $`\mathbb{R}` the square classes are the signs, and this is the kernel of the
+norm-sign character. On a reflection $`\tau_v` the character takes the value $`[-Q(v)]`, so
+$`\tau_v` lies in the image of the Pin group exactly when $`-Q(v)` is a square.
 
 ## Main results
 
-* `CliffordAlgebra.squareClassHom_lipschitzNorm`: the square class of the `star` norm of a
-  Lipschitz element is the spinor norm times the determinant square class of its action.
-* `CliffordAlgebra.range_pinToOrthogonal`: the image of the Pin group is the kernel of the
+* {forward}`CliffordAlgebra.squareClassHom_lipschitzNorm`: the square class of the {name}`star` norm
+  of a Lipschitz element is the spinor norm times the determinant square class of its action.
+* {forward}`CliffordAlgebra.range_pinToOrthogonal`: the image of the Pin group is the kernel of the
   spinor norm times the determinant square class.
-* `CliffordAlgebra.orthogonalSpinorNorm_mul_orthogonalDetSquareClass_reflectionOrthogonal`: the
-  character `g ↦ θ(g) · [det g]` takes the value `[-Q v]` on a reflection `τ_v`.
-* `CliffordAlgebra.reflectionOrthogonal_mem_range_pinToOrthogonal_iff`: a reflection `τ_v` is
-  the action of a Pin element exactly when `-Q v` is a square.
+* {forward}`CliffordAlgebra.orthogonalSpinorNorm_mul_orthogonalDetSquareClass_reflectionOrthogonal`:
+  the character $`g \mapsto \theta(g) \cdot [\det g]` takes the value $`[-Q(v)]` on a reflection
+  $`\tau_v`.
+* {forward}`CliffordAlgebra.reflectionOrthogonal_mem_range_pinToOrthogonal_iff`: a reflection
+  $`\tau_v` is the action of a Pin element exactly when $`-Q(v)` is a square.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §55.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §55.
 -/
 
 public section
@@ -60,8 +65,8 @@ universe u v
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V] [Invertible (2 : K)]
 
-/-- The square class of the `star` norm of a Lipschitz element acting trivially is trivial: the
-element is a scalar `r`, whose norm is `r * r`. -/
+/-- The square class of the {name}`star` norm of a Lipschitz element acting trivially is trivial:
+the element is a scalar $`r`, whose norm is $`r \cdot r`. -/
 private theorem ker_lipschitzToOrthogonal_le_ker_squareClassHom_comp_lipschitzNorm
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) :
     (lipschitzToOrthogonal Q).ker ≤ (squareClassHom.comp (lipschitzNorm Q)).ker := by
@@ -71,8 +76,8 @@ private theorem ker_lipschitzToOrthogonal_le_ker_squareClassHom_comp_lipschitzNo
     squareClassHom_eq_one_iff]
   exact ⟨r, rfl⟩
 
-/-- The square class of the `star` norm, descended through the Lipschitz action to `O(Q)`. It is
-identified with `orthogonalSpinorNorm Q hQ * orthogonalDetSquareClass Q` below. -/
+/-- The square class of the {name}`star` norm, descended through the Lipschitz action to $`O(Q)`. It
+is identified with {lean}`orthogonalSpinorNorm Q hQ * orthogonalDetSquareClass Q` below. -/
 private noncomputable def orthogonalStarNormClass (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) :
     QuadraticMap.orthogonalGroup Q →* (Kˣ ⧸ Subgroup.square Kˣ) :=
@@ -90,8 +95,8 @@ private theorem orthogonalStarNormClass_lipschitzToOrthogonal (Q : QuadraticForm
     (Function.surjInv (lipschitzToOrthogonal_surjective Q hQ))
     (Function.rightInverse_surjInv (lipschitzToOrthogonal_surjective Q hQ)) _ x
 
-/-- **The norm-sign character on a reflection.** The spinor norm times the determinant square
-class takes the value `[-Q v]` on the reflection `τ_v` in an anisotropic vector `v`. -/
+/-- *The norm-sign character on a reflection.* The spinor norm times the determinant square class
+takes the value {lean}`[-Q v]` on the reflection $`\tau_v` in an anisotropic vector {lean}`v`. -/
 theorem orthogonalSpinorNorm_mul_orthogonalDetSquareClass_reflectionOrthogonal
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) (v : V) [Invertible (Q v)] :
     (orthogonalSpinorNorm Q hQ * orthogonalDetSquareClass Q)
@@ -101,7 +106,7 @@ theorem orthogonalSpinorNorm_mul_orthogonalDetSquareClass_reflectionOrthogonal
     orthogonalDetSquareClass_apply, QuadraticMap.coe_reflectionOrthogonal,
     QuadraticMap.det_reflection, ← map_mul, mul_neg_one]
 
-/-- On a reflection `τ_v` both characters take the value `[-Q v]`. -/
+/-- On a reflection $`\tau_v` both characters take the value $`[-Q(v)]`. -/
 private theorem orthogonalStarNormClass_eq (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) :
     orthogonalStarNormClass Q hQ = orthogonalSpinorNorm Q hQ * orthogonalDetSquareClass Q := by
   refine QuadraticMap.orthogonalGroup_hom_ext Q hQ fun v _ ↦ ?_
@@ -109,9 +114,9 @@ private theorem orthogonalStarNormClass_eq (Q : QuadraticForm K V) (hQ : Q.Nonde
     ← lipschitzToOrthogonal_unitι, orthogonalStarNormClass_lipschitzToOrthogonal,
     lipschitzNorm_unitι]
 
-/-- **The `star` norm modulo squares.** The square class of the `star` norm `star x * x` of a
-Lipschitz element `x` is the spinor norm of its action times the square class of the determinant of
-its action. -/
+/-- *The {name}`star` norm modulo squares.* The square class of the {name}`star` norm
+$`\operatorname{star}(x) \cdot x` of a Lipschitz element {lean}`x` is the spinor norm of its action
+times the square class of the determinant of its action. -/
 theorem squareClassHom_lipschitzNorm (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     (x : lipschitzGroup Q) :
     squareClassHom (lipschitzNorm Q x) =
@@ -120,9 +125,9 @@ theorem squareClassHom_lipschitzNorm (Q : QuadraticForm K V) (hQ : Q.Nondegenera
   rw [← orthogonalStarNormClass_lipschitzToOrthogonal Q hQ, orthogonalStarNormClass_eq,
     MonoidHom.mul_apply]
 
-/-- **The image of the Pin group** of a finite-dimensional nondegenerate quadratic space over a
-field in which `2` is invertible is the kernel of the spinor norm times the determinant square
-class. Over `ℝ` this is the kernel of the norm-sign character. -/
+/-- *The image of the Pin group* of a finite-dimensional nondegenerate quadratic space over a
+field in which $`2` is invertible is the kernel of the spinor norm times the determinant square
+class. Over $`\mathbb{R}` this is the kernel of the norm-sign character. -/
 theorem range_pinToOrthogonal (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) :
     (pinToOrthogonal Q).range = (orthogonalSpinorNorm Q hQ * orthogonalDetSquareClass Q).ker := by
   ext g
@@ -147,8 +152,8 @@ theorem range_pinToOrthogonal (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) :
     rw [pinToOrthogonal_eq_lipschitzToOrthogonal, hyx, map_mul, lipschitzToOrthogonal_scalarUnits,
       one_mul]
 
-/-- **Reflections in the image of the Pin group.** The reflection in an anisotropic vector `v` is
-the action of an element of the Pin group exactly when `-Q v` is a square. -/
+/-- *Reflections in the image of the Pin group.* The reflection in an anisotropic vector {lean}`v`
+is the action of an element of the Pin group exactly when {lean}`-Q v` is a square. -/
 theorem reflectionOrthogonal_mem_range_pinToOrthogonal_iff (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (v : V) [Invertible (Q v)] :
     QuadraticMap.reflectionOrthogonal Q v ∈ (pinToOrthogonal Q).range ↔

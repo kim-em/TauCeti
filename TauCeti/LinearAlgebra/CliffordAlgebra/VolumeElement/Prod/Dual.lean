@@ -9,37 +9,45 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Prod.Orientati
 public import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Dual
 public import TauCeti.LinearAlgebra.TensorProduct.Dual
 import TauCeti.LinearAlgebra.CliffordAlgebra.Prod.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reverse duality of graded tensor products of complex Clifford modules
 
-On the reverse-dual module `E*` (`AlgHom.cliffordReverseDual`), `Γ_V` acts by
-`(-1) ^ (n / 2) • Γ_Eᵀ`. Comparing `complexProdTensor` of the reverse duals with the reverse dual
-of `complexProdTensor` along `TensorProduct.dualDistrib ℂ E F` splits by the parity of `n / 2`:
+On the reverse-dual module $`E^*` ({name}`AlgHom.cliffordReverseDual`), $`\Gamma_V` acts by
+$`(-1)^{n / 2} \cdot \Gamma_E^T`. Comparing {name}`CliffordAlgebra.complexProdTensor` of the reverse
+duals with the reverse dual of {name}`CliffordAlgebra.complexProdTensor` along
+{forward_lean}`TensorProduct.dualDistrib ℂ E F` splits by the parity of $`n / 2`:
 
-* For `Even (n / 2)`, `dualDistrib ℂ E F` directly intertwines the two actions (with
-  `dualDistribEquiv ℂ E F` conjugating them for finite-dimensional `E`, `F`).
-* For `Odd (n / 2)`, `dualDistrib ℂ E F` intertwines the `-o₁`-graded product on `E* ⊗ F*` with
-  the reverse dual of the `+o₁`-graded product; for even-dimensional `(W, o₂)`, precomposing with
-  `1 ⊗ Γ_(F*)` restores `+o₁` (giving `lTensorComplexVolumeDualDistribEquiv` when `Q₂ w = -‖w‖²`
-  and `E`, `F` are finite-dimensional).
+* For {forward_lean}`Even (n / 2)`, $`\operatorname{dualDistrib}(\mathbb{C}, E, F)` directly
+  intertwines the two actions (with $`\operatorname{dualDistribEquiv}(\mathbb{C}, E, F)` conjugating
+  them for finite-dimensional $`E`, $`F`).
+* For {forward_lean}`Odd (n / 2)`, $`\operatorname{dualDistrib}(\mathbb{C}, E, F)` intertwines the
+  $`-o_1`-graded product on $`E^* \otimes F^*` with the reverse dual of the $`+o_1`-graded product;
+  for even-dimensional $`(W, o_2)`, precomposing with $`1 \otimes \Gamma_{F^*}` restores $`+o_1`
+  (giving
+  {forward (full := CliffordAlgebra.lTensorComplexVolumeDualDistribEquiv)}`lTensorComplexVolumeDualDistribEquiv`
+  when $`Q_2(w) = -\|w\|^2` and $`E`, $`F` are finite-dimensional).
 
 ## Main definitions and results
 
-* `CliffordAlgebra.lTensorComplexVolumeDualDistribEquiv`: `E* ⊗ F* ≃ₗ[ℂ] (E ⊗ F)*` given by
-  `1 ⊗ Γ_(F*)` followed by `dualDistribEquiv ℂ E F`.
-* `CliffordAlgebra.dualDistrib_comp_complexProdTensor_of_even_div_two` and
-  `CliffordAlgebra.cliffordReverseDual_complexProdTensor_eq_conj_of_even_div_two`: the
-  `Even (n / 2)` duality intertwining and conjugation laws.
-* `CliffordAlgebra.dualDistrib_comp_complexProdTensor_neg_orientation_of_odd_div_two`,
-  `CliffordAlgebra.dualDistrib_comp_lTensor_complexVolume_comp_complexProdTensor_of_odd_div_two`,
-  and `CliffordAlgebra.cliffordReverseDual_complexProdTensor_eq_conj_of_odd_div_two`: the
-  `Odd (n / 2)` duality intertwining and conjugation laws.
+* {forward}`CliffordAlgebra.lTensorComplexVolumeDualDistribEquiv`:
+  $`E^* \otimes F^* \simeq (E \otimes F)^*` ($`\mathbb{C}`-linear) given by
+  $`1 \otimes \Gamma_{F^*}` followed by $`\operatorname{dualDistribEquiv}(\mathbb{C}, E, F)`.
+* {forward}`CliffordAlgebra.dualDistrib_comp_complexProdTensor_of_even_div_two` and
+  {forward}`CliffordAlgebra.cliffordReverseDual_complexProdTensor_eq_conj_of_even_div_two`: the
+  {forward_lean}`Even (n / 2)` duality intertwining and conjugation laws.
+* {forward}`CliffordAlgebra.dualDistrib_comp_complexProdTensor_neg_orientation_of_odd_div_two`,
+  {forward}`CliffordAlgebra.dualDistrib_comp_lTensor_complexVolume_comp_complexProdTensor_of_odd_div_two`,
+  and {forward}`CliffordAlgebra.cliffordReverseDual_complexProdTensor_eq_conj_of_odd_div_two`: the
+  {forward_lean}`Odd (n / 2)` duality intertwining and conjugation laws.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
-* M. F. Atiyah, R. Bott and A. Shapiro, *Clifford modules*, Topology 3 (1964), §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
+* M. F. Atiyah, R. Bott and A. Shapiro, _Clifford modules_, Topology 3 (1964), §1.
 -/
 
 public section
@@ -61,9 +69,10 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   (ρ₁ : CliffordAlgebra (Q₁.baseChange ℂ) →ₐ[ℂ] Module.End ℂ E)
   (ρ₂ : CliffordAlgebra (Q₂.baseChange ℂ) →ₐ[ℂ] Module.End ℂ F)
 
-/-- Common generator check: whenever `Γ_V` for an orientation `o₁'` acts on `E*` by `(ρ₁ Γ_V)ᵀ`,
-`dualDistrib ℂ E F` intertwines `complexProdTensor` for `o₁'` on `E* ⊗ F*` with the reverse dual of
-`complexProdTensor` for `o₁` on `(E ⊗ F)*`. -/
+/-- Common generator check: whenever $`\Gamma_V` for an orientation {lean}`o₁'` acts on $`E^*` by
+$`(\rho_1 \Gamma_V)^T`, {lean}`dualDistrib ℂ E F` intertwines {name}`complexProdTensor` for
+{lean}`o₁'` on $`E^* \otimes F^*` with the reverse dual of {name}`complexProdTensor` for {lean}`o₁`
+on $`(E \otimes F)^*`. -/
 private theorem dualDistrib_comp_complexProdTensor_of_dualMap
     (o₁' : Orientation ℝ V (Fin n))
     (hdual : ρ₁.cliffordReverseDual (complexVolume Q₁ o₁') = (ρ₁ (complexVolume Q₁ o₁)).dualMap)
@@ -78,11 +87,11 @@ private theorem dualDistrib_comp_complexProdTensor_of_dualMap
   congr 2
   exact AlgHom.cliffordProdTensor_congr rfl hdual rfl
 
-/-! ### Even half-dimension (`n = 2ℓ`, `ℓ` even) -/
+/-! ### Even half-dimension ($`n = 2\mathcal{l}`, $`\mathcal{l}` even) -/
 
-/-- **Reverse duality of `complexProdTensor` when `Even (n / 2)`.** Because `Γ_(E*) = Γ_Eᵀ`,
-`TensorProduct.dualDistrib ℂ E F` intertwines the graded product of the reverse duals with the
-reverse dual of the graded product on every Clifford element. -/
+/-- *Reverse duality of {name}`complexProdTensor` when {lean}`Even (n / 2)`.* Because
+$`\Gamma_{E^*} = \Gamma_E^T`, {lean}`TensorProduct.dualDistrib ℂ E F` intertwines the graded product
+of the reverse duals with the reverse dual of the graded product on every Clifford element. -/
 theorem dualDistrib_comp_complexProdTensor_of_even_div_two (heven : Even (n / 2))
     (a : CliffordAlgebra (Q.baseChange ℂ)) :
     dualDistrib ℂ E F ∘ₗ
@@ -91,8 +100,9 @@ theorem dualDistrib_comp_complexProdTensor_of_even_div_two (heven : Even (n / 2)
   dualDistrib_comp_complexProdTensor_of_dualMap hQ o₁ hQ₁ hn ρ₁ ρ₂ o₁
     (by rw [AlgHom.cliffordReverseDual_complexVolume, heven.neg_one_pow, one_smul]) a
 
-/-- For finite-dimensional `E` and `F` and `Even (n / 2)`, `TensorProduct.dualDistribEquiv ℂ E F`
-conjugates `complexProdTensor` of the reverse duals into the reverse dual of `complexProdTensor`. -/
+/-- For finite-dimensional {lean}`E` and {lean}`F` and {lean}`Even (n / 2)`,
+{lean}`TensorProduct.dualDistribEquiv ℂ E F` conjugates {name}`complexProdTensor` of the reverse
+duals into the reverse dual of {name}`complexProdTensor`. -/
 theorem cliffordReverseDual_complexProdTensor_eq_conj_of_even_div_two
     [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] (heven : Even (n / 2))
     (a : CliffordAlgebra (Q.baseChange ℂ)) :
@@ -106,11 +116,11 @@ theorem cliffordReverseDual_complexProdTensor_eq_conj_of_even_div_two
     using (LinearMap.congr_fun
       (dualDistrib_comp_complexProdTensor_of_even_div_two hQ o₁ hQ₁ hn ρ₁ ρ₂ heven a) z).symm
 
-/-! ### Odd half-dimension (`n = 2ℓ`, `ℓ` odd) -/
+/-! ### Odd half-dimension ($`n = 2\mathcal{l}`, $`\mathcal{l}` odd) -/
 
-/-- When `Odd (n / 2)` (for example a plane `n = 2`), `Γ_(E*) = -Γ_Eᵀ`, so `dualDistrib ℂ E F`
-intertwines the `-o₁`-graded product of the reverse duals with the reverse dual of the `+o₁`-graded
-product, for arbitrary `(W, Q₂)`. -/
+/-- When {lean}`Odd (n / 2)` (for example a plane $`n = 2`), $`\Gamma_{E^*} = -\Gamma_E^T`, so
+{lean}`dualDistrib ℂ E F` intertwines the $`-o_1`-graded product of the reverse duals with the
+reverse dual of the $`+o_1`-graded product, for arbitrary $`(W, Q_2)`. -/
 theorem dualDistrib_comp_complexProdTensor_neg_orientation_of_odd_div_two (hodd : Odd (n / 2))
     (a : CliffordAlgebra (Q.baseChange ℂ)) :
     dualDistrib ℂ E F ∘ₗ
@@ -126,9 +136,10 @@ section EvenSecondFactor
 
 variable [FiniteDimensional ℝ W] {m : ℕ} [Fact (finrank ℝ W = m)] (o₂ : Orientation ℝ W (Fin m))
 
-/-- **Reverse duality of `complexProdTensor` when `Odd (n / 2)`.** When `W` is also oriented of
-even dimension `m`, precomposing `dualDistrib ℂ E F` with `1 ⊗ Γ_(F*)` intertwines the `+o₁`-graded
-product of the reverse duals with the reverse dual of the `+o₁`-graded product. -/
+/-- *Reverse duality of {name}`complexProdTensor` when {lean}`Odd (n / 2)`.* When {lean}`W` is also
+oriented of even dimension {lean}`m`, precomposing {lean}`dualDistrib ℂ E F` with
+$`1 \otimes \Gamma_{F^*}` intertwines the $`+o_1`-graded product of the reverse duals with the
+reverse dual of the $`+o_1`-graded product. -/
 theorem dualDistrib_comp_lTensor_complexVolume_comp_complexProdTensor_of_odd_div_two
     (hodd : Odd (n / 2)) (hm : Even m) (a : CliffordAlgebra (Q.baseChange ℂ)) :
     (dualDistrib ℂ E F ∘ₗ (ρ₂.cliffordReverseDual (complexVolume Q₂ o₂)).lTensor (Dual ℂ E)) ∘ₗ
@@ -148,8 +159,9 @@ theorem dualDistrib_comp_lTensor_complexVolume_comp_complexProdTensor_of_odd_div
     LinearMap.comp_assoc]
 
 variable (E) in
-/-- For finite-dimensional `E` and `F` and `Q₂ w = -‖w‖²`, the twisted tensor-duality equivalence
-`E* ⊗ F* ≃ₗ[ℂ] (E ⊗ F)*` given by `1 ⊗ Γ_(F*)` followed by `dualDistribEquiv ℂ E F`. -/
+/-- For finite-dimensional {lean}`E` and {lean}`F` and $`Q_2(w) = -\|w\|^2`, the twisted
+tensor-duality equivalence $`E^* \otimes F^* \simeq (E \otimes F)^*` ($`\mathbb{C}`-linear) given by
+$`1 \otimes \Gamma_{F^*}` followed by {lean}`dualDistribEquiv ℂ E F`. -/
 def lTensorComplexVolumeDualDistribEquiv [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
     (hQ₂ : ∀ w, Q₂ w = -‖w‖ ^ 2) :
     (Dual ℂ E ⊗[ℂ] Dual ℂ F) ≃ₗ[ℂ] Dual ℂ (E ⊗[ℂ] F) :=
@@ -158,7 +170,7 @@ def lTensorComplexVolumeDualDistribEquiv [FiniteDimensional ℂ E] [FiniteDimens
     (dualDistribEquiv ℂ E F)
 
 variable (E) in
-/-- Underlying linear map of `lTensorComplexVolumeDualDistribEquiv`. -/
+/-- Underlying linear map of {name}`lTensorComplexVolumeDualDistribEquiv`. -/
 @[simp]
 theorem toLinearMap_lTensorComplexVolumeDualDistribEquiv
     [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] (hQ₂ : ∀ w, Q₂ w = -‖w‖ ^ 2) :
@@ -171,8 +183,8 @@ theorem toLinearMap_lTensorComplexVolumeDualDistribEquiv
   exact LinearMap.ext fun x ↦ by rw [LinearEquiv.coe_toLinearMap, LinearEquiv.coe_ofInvolutive]
 
 variable (E) in
-/-- Forward evaluation of `lTensorComplexVolumeDualDistribEquiv`: applies `1 ⊗ Γ_(F*)`
-followed by `TensorProduct.dualDistrib ℂ E F`. -/
+/-- Forward evaluation of {name}`lTensorComplexVolumeDualDistribEquiv`: applies
+$`1 \otimes \Gamma_{F^*}` followed by {lean}`TensorProduct.dualDistrib ℂ E F`. -/
 @[simp]
 theorem lTensorComplexVolumeDualDistribEquiv_apply
     [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] (hQ₂ : ∀ w, Q₂ w = -‖w‖ ^ 2)
@@ -184,8 +196,8 @@ theorem lTensorComplexVolumeDualDistribEquiv_apply
     LinearMap.comp_apply]
 
 variable (E) in
-/-- Inverse evaluation of `lTensorComplexVolumeDualDistribEquiv`: applies
-`(TensorProduct.dualDistribEquiv ℂ E F).symm` followed by `1 ⊗ Γ_(F*)`. -/
+/-- Inverse evaluation of {name}`lTensorComplexVolumeDualDistribEquiv`: applies
+{lean}`(TensorProduct.dualDistribEquiv ℂ E F).symm` followed by $`1 \otimes \Gamma_{F^*}`. -/
 @[simp]
 theorem lTensorComplexVolumeDualDistribEquiv_symm_apply
     [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] (hQ₂ : ∀ w, Q₂ w = -‖w‖ ^ 2)
@@ -202,7 +214,7 @@ theorem lTensorComplexVolumeDualDistribEquiv_symm_apply
   exact ((dualDistribEquiv ℂ E F).apply_symm_apply Φ).symm
 
 variable (E) in
-/-- Underlying linear map of `(lTensorComplexVolumeDualDistribEquiv E ρ₂ o₂ hQ₂).symm`. -/
+/-- Underlying linear map of {lean}`(lTensorComplexVolumeDualDistribEquiv E ρ₂ o₂ hQ₂).symm`. -/
 @[simp]
 theorem toLinearMap_lTensorComplexVolumeDualDistribEquiv_symm
     [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] (hQ₂ : ∀ w, Q₂ w = -‖w‖ ^ 2) :
@@ -211,9 +223,10 @@ theorem toLinearMap_lTensorComplexVolumeDualDistribEquiv_symm
         (dualDistribEquiv ℂ E F).symm.toLinearMap :=
   LinearMap.ext (lTensorComplexVolumeDualDistribEquiv_symm_apply E ρ₂ o₂ hQ₂)
 
-/-- For finite-dimensional `E` and `F`, `Odd (n / 2)`, `Even m`, and `Q₂ w = -‖w‖²`,
-`lTensorComplexVolumeDualDistribEquiv` conjugates `complexProdTensor` of the reverse duals into
-the reverse dual of `complexProdTensor`. -/
+/-- For finite-dimensional {lean}`E` and {lean}`F`, {lean}`Odd (n / 2)`, {lean}`Even m`, and
+$`Q_2(w) = -\|w\|^2`, {name}`lTensorComplexVolumeDualDistribEquiv` conjugates
+{name}`complexProdTensor` of the reverse duals into the reverse dual of {name}`complexProdTensor`.
+-/
 theorem cliffordReverseDual_complexProdTensor_eq_conj_of_odd_div_two
     [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
     (hodd : Odd (n / 2)) (hm : Even m) (hQ₂ : ∀ w, Q₂ w = -‖w‖ ^ 2)

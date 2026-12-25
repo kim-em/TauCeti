@@ -7,19 +7,23 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.DiagonalLift.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Rotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plane-rotation formulas for the real diagonal Spin lift
 
-Over `ℝ`, the diagonal lift `CliffordAlgebra.diagSpinLift` of the rotation induced by a circle
-element `spinCircle Q u w` (or `spinRotation Q u w t`) is the commuting product of the two circle
-elements in the first and second summands of `Q ⊕ Q`.
+Over $`\mathbb{R}`, the diagonal lift {name}`CliffordAlgebra.diagSpinLift` of the rotation induced
+by a circle element $`\operatorname{spinCircle}(Q, u, w)` (or
+$`\operatorname{spinRotation}(Q, u, w, t)`) is the commuting product of the two circle elements in
+the first and second summands of $`Q \oplus Q`.
 
 ## Main results
 
-* `CliffordAlgebra.diagSpinLift_spinToSpecialOrthogonal_spinCircle` and
-  `CliffordAlgebra.diagSpinLift_spinToSpecialOrthogonal_spinRotation`: explicit plane-rotation
-  formulas over `ℝ`.
+* {forward}`CliffordAlgebra.diagSpinLift_spinToSpecialOrthogonal_spinCircle` and
+  {forward}`CliffordAlgebra.diagSpinLift_spinToSpecialOrthogonal_spinRotation`: explicit
+  plane-rotation formulas over $`\mathbb{R}`.
 -/
 
 public section
@@ -38,9 +42,9 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   (Q : QuadraticForm ℝ V) (hQ : Q.Nondegenerate)
   (hsurj : Function.Surjective (spinToSpecialOrthogonal Q))
 
-/-- **Circle-subgroup formula for `diagSpinLift`**: the diagonal lift of the rotation induced by
-`spinCircle Q u w z` is the commuting product of the two circle elements in the first and second
-summands of `Q ⊕ Q`. -/
+/-- *Circle-subgroup formula for {name}`diagSpinLift`*: the diagonal lift of the rotation induced by
+$`\operatorname{spinCircle}(Q, u, w, z)` is the commuting product of the two circle elements in the
+first and second summands of $`Q \oplus Q`. -/
 theorem diagSpinLift_spinToSpecialOrthogonal_spinCircle {u w : V}
     (huw : Q.IsOrtho u w) (h : Q u * Q w = 1) (z : Circle) :
     diagSpinLift Q hQ hsurj (spinToSpecialOrthogonal Q (spinCircle Q u w huw h z)) =
@@ -55,9 +59,9 @@ theorem diagSpinLift_spinToSpecialOrthogonal_spinCircle {u w : V}
       (by simpa [QuadraticMap.isOrtho_def] using huw) (by simpa using h)]
   simp only [Isometry.inl_apply, Isometry.inr_apply]
 
-/-- **Plane-rotation formula for `diagSpinLift`**: the diagonal lift of the rotation induced by
-`spinRotation Q u w t` is the commuting product of the two `spinRotation` elements in the first and
-second summands of `Q ⊕ Q`. -/
+/-- *Plane-rotation formula for {name}`diagSpinLift`*: the diagonal lift of the rotation induced by
+$`\operatorname{spinRotation}(Q, u, w, t)` is the commuting product of the two {name}`spinRotation`
+elements in the first and second summands of $`Q \oplus Q`. -/
 theorem diagSpinLift_spinToSpecialOrthogonal_spinRotation {u w : V}
     (hu : Q u = 1) (hw : Q w = 1) (huw : Q.IsOrtho u w) (t : ℝ) :
     diagSpinLift Q hQ hsurj (spinToSpecialOrthogonal Q (spinRotation Q u w hu hw huw t)) =

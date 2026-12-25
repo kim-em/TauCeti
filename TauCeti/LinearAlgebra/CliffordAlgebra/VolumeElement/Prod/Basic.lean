@@ -9,55 +9,66 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Prod.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Prod.WithLp
 public import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Complex
 import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chirality of the graded tensor product of Clifford modules
 
-Let `V` and `W` be oriented real inner product spaces of dimensions `n` and `m`, with quadratic
-forms `Q₁` and `Q₂`, and let `V ⊕ W` be the `L²` product `WithLp 2 (V × W)` with a form `Q`
-satisfying `Q (v, w) = Q₁ v + Q₂ w`. Let `E` and `F` be modules over the complexified Clifford
-algebras of `Q₁` and `Q₂`, given by algebra maps `ρ₁` and `ρ₂`.
+Let $`V` and $`W` be oriented real inner product spaces of dimensions $`n` and $`m`, with quadratic
+forms $`Q_1` and $`Q_2`, and let $`V \oplus W` be the $`L^2` product
+{forward_lean}`WithLp 2 (V × W)` with a form $`Q` satisfying $`Q (v, w) = Q_1 v + Q_2 w`. Let $`E`
+and $`F` be modules over the complexified Clifford algebras of $`Q_1` and $`Q_2`, given by algebra
+maps $`\rho_1` and $`\rho_2`.
 
-When `n` is even and `Q₁ v = -‖v‖²`, the normalized complex volume element `Γ_V`
-(`CliffordAlgebra.complexVolume`) is an involution anticommuting with every vector of `V`, so it
-grades `E`. The graded tensor product from
-`TauCeti/LinearAlgebra/CliffordAlgebra/Prod/Basic.lean` then
-makes `E ⊗ F` a module over the complexified Clifford algebra of `V ⊕ W`
-(`CliffordAlgebra.complexProdTensor`), on which
+When $`n` is even and $`Q_1(v) = -\|v\|^2`, the normalized complex volume element $`\Gamma_V`
+({name}`CliffordAlgebra.complexVolume`) is an involution anticommuting with every vector of $`V`, so
+it grades $`E`. The graded tensor product from
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.Prod.Basic` then makes $`E \otimes F` a module over
+the complexified Clifford algebra of $`V \oplus W` ({forward}`CliffordAlgebra.complexProdTensor`),
+on which
 
-  `c(v, 0) = c_V(v) ⊗ 1`,  `c(0, w) = Γ_V ⊗ c_W(w)`.
+  $`c(v, 0) = c_V(v) \otimes 1`,  $`c(0, w) = \Gamma_V \otimes c_W(w)`.
 
-The vectors are moved from `ℂ ⊗ (V ⊕ W)` to `(ℂ ⊗ V) × (ℂ ⊗ W)` by the quadratic isometry
-`QuadraticMap.IsometryEquiv.baseChangeProd` of `QuadraticMap.IsometryEquiv.withLpProd`. Through
-`CliffordAlgebra.baseChangeWithLpProdEquiv`, this agrees with Mathlib's `CliffordAlgebra.prodEquiv`,
-giving the Koszul-signed tensor action
-(`CliffordAlgebra.complexProdTensor_comp_baseChangeWithLpProdEquiv_symm`).
-See `TauCeti/LinearAlgebra/CliffordAlgebra/VolumeElement/Prod/Bijective.lean` for spinor-module
-bijectivity, `Orientation.lean` for product volume elements and orientation reversal, and
-`HalfSpin.lean` for the half-spin eigenspace decomposition.
+The vectors are moved from $`\mathbb{C} \otimes (V \oplus W)` to
+$`(\mathbb{C} \otimes V) \times (\mathbb{C} \otimes W)` by the quadratic isometry
+{name}`QuadraticMap.IsometryEquiv.baseChangeProd` of {name}`QuadraticMap.IsometryEquiv.withLpProd`.
+Through {name}`CliffordAlgebra.baseChangeWithLpProdEquiv`, this agrees with Mathlib's
+{name}`CliffordAlgebra.prodEquiv`, giving the Koszul-signed tensor action
+({forward}`CliffordAlgebra.complexProdTensor_comp_baseChangeWithLpProdEquiv_symm`). See
+{module -checked}`TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Prod.Bijective` for
+spinor-module bijectivity,
+{module -checked}`TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Prod.Orientation` for product
+volume elements and orientation reversal, and
+{module -checked}`TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Prod.HalfSpin` for the
+half-spin eigenspace decomposition.
 
 ## Main definitions
 
-* `CliffordAlgebra.complexProdTensor`: the graded tensor product action of the complexified
-  Clifford algebra of `V ⊕ W` on `E ⊗ F`, graded by the chirality of `V`.
+* {forward}`CliffordAlgebra.complexProdTensor`: the graded tensor product action of the complexified
+  Clifford algebra of $`V \oplus W` on $`E \otimes F`, graded by the chirality of $`V`.
 
 ## Main results
 
-* `CliffordAlgebra.complexProdTensor_eq_comp` and
-  `CliffordAlgebra.complexProdTensor_comp_map_baseChange`: factorization of `complexProdTensor`
-  through `AlgHom.cliffordProdTensor` and compatibility with `baseChange` isometries.
-* `CliffordAlgebra.complexProdTensor_ι_one_tmul_toLp`: `c(v, w) = c_V(v) ⊗ 1 + Γ_V ⊗ c_W(w)`.
-* `CliffordAlgebra.complexProdTensor_comp_baseChangeWithLpProdEquiv_symm`,
-  `CliffordAlgebra.complexProdTensor_baseChangeWithLpProdEquiv_symm_tmul`, and
-  `CliffordAlgebra.complexProdTensor_baseChangeWithLpProdEquiv_symm_tmul_apply_tmul`: whole-map
-  and pure-tensor comparison with `CliffordAlgebra.prodEquiv`, giving the Koszul-signed action of
-  homogeneous graded tensors on `E ⊗ F`.
+* {forward}`CliffordAlgebra.complexProdTensor_eq_comp` and
+  {forward}`CliffordAlgebra.complexProdTensor_comp_map_baseChange`: factorization of
+  {forward (full := CliffordAlgebra.complexProdTensor)}`complexProdTensor` through
+  {name}`AlgHom.cliffordProdTensor` and compatibility with {name}`QuadraticMap.Isometry.baseChange`
+  isometries.
+* {forward}`CliffordAlgebra.complexProdTensor_ι_one_tmul_toLp`:
+  $`c(v, w) = c_V(v) \otimes 1 + \Gamma_V \otimes c_W(w)`.
+* {forward}`CliffordAlgebra.complexProdTensor_comp_baseChangeWithLpProdEquiv_symm`,
+  {forward}`CliffordAlgebra.complexProdTensor_baseChangeWithLpProdEquiv_symm_tmul`, and
+  {forward}`CliffordAlgebra.complexProdTensor_baseChangeWithLpProdEquiv_symm_tmul_apply_tmul`:
+  whole-map and pure-tensor comparison with {name}`CliffordAlgebra.prodEquiv`, giving the
+  Koszul-signed action of homogeneous graded tensors on $`E \otimes F`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
-* M. F. Atiyah, R. Bott and A. Shapiro, *Clifford modules*, Topology 3 (1964), §1.
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 2nd ed. (2007), Definition 2.2.42.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
+* M. F. Atiyah, R. Bott and A. Shapiro, _Clifford modules_, Topology 3 (1964), §1.
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 2nd ed. (2007), Definition 2.2.42.
 -/
 
 public section
@@ -83,17 +94,18 @@ variable {E F : Type*} [AddCommGroup E] [Module ℂ E] [AddCommGroup F] [Module 
   (ρ₂ : CliffordAlgebra (Q₂.baseChange ℂ) →ₐ[ℂ] Module.End ℂ F)
 
 include hQ in
-/-- **The graded tensor product of Clifford modules of `V` and `W`.** For `V` of even dimension
-with `Q₁ v = -‖v‖²`, the chirality operator `Γ_V` grades `E`, and the complexified Clifford algebra
-of `V ⊕ W` acts on `E ⊗ F` by `c(v, w) = c_V(v) ⊗ 1 + Γ_V ⊗ c_W(w)`
-(`CliffordAlgebra.complexProdTensor_ι_one_tmul_toLp`). -/
+/-- *The graded tensor product of Clifford modules of {lean}`V` and {lean}`W`.* For {lean}`V` of
+even dimension with $`Q_1(v) = -\|v\|^2`, the chirality operator $`\Gamma_V` grades {lean}`E`, and
+the complexified Clifford algebra of $`V \oplus W` acts on $`E \otimes F` by
+$`c(v, w) = c_V(v) \otimes 1 + \Gamma_V \otimes c_W(w)`
+({forward}`CliffordAlgebra.complexProdTensor_ι_one_tmul_toLp`). -/
 def complexProdTensor : CliffordAlgebra (Q.baseChange ℂ) →ₐ[ℂ] Module.End ℂ (E ⊗[ℂ] F) :=
   (AlgHom.cliffordProdTensor ρ₁ (ρ₁ (complexVolume Q₁ o₁))
       (map_complexVolume_mul_self o₁ hQ₁ ρ₁) (map_complexVolume_mul_map_ι o₁ hn ρ₁) ρ₂).comp
     (equivOfIsometry ((QuadraticMap.IsometryEquiv.withLpProd hQ).baseChangeProd ℂ)).toAlgHom
 
-/-- `complexProdTensor` factors as `AlgHom.cliffordProdTensor` composed with `CliffordAlgebra.map`
-of the scalar-extended `WithLp` orthogonal-sum isometry. -/
+/-- {name}`complexProdTensor` factors as {name}`AlgHom.cliffordProdTensor` composed with
+{name}`CliffordAlgebra.map` of the scalar-extended {name}`WithLp` orthogonal-sum isometry. -/
 theorem complexProdTensor_eq_comp :
     complexProdTensor hQ o₁ hQ₁ hn ρ₁ ρ₂ =
       (AlgHom.cliffordProdTensor ρ₁ (ρ₁ (complexVolume Q₁ o₁))
@@ -101,10 +113,11 @@ theorem complexProdTensor_eq_comp :
         (map ((QuadraticMap.IsometryEquiv.withLpProd hQ).baseChangeProd ℂ).toIsometry) := by
   rw [complexProdTensor, equivOfIsometry_toAlgHom]
 
-/-- Precomposing `complexProdTensor` with `CliffordAlgebra.map (f.baseChange ℂ)` factors through
-`AlgHom.cliffordProdTensor` composed with `map g` and
-`map ((QuadraticMap.IsometryEquiv.withLpProd hQ').baseChangeProd ℂ).toIsometry`
-whenever `f.baseChange ℂ` and `g` intertwine the two `baseChangeProd` maps. -/
+/-- Precomposing {name}`complexProdTensor` with {lean}`CliffordAlgebra.map (f.baseChange ℂ)` factors
+through {name}`AlgHom.cliffordProdTensor` composed with {lean}`map g` and
+{lean}`map ((QuadraticMap.IsometryEquiv.withLpProd hQ').baseChangeProd ℂ).toIsometry` whenever
+{lean}`f.baseChange ℂ` and {lean}`g` intertwine the two
+{name}`QuadraticMap.IsometryEquiv.baseChangeProd` maps. -/
 theorem complexProdTensor_comp_map_baseChange
     {V' W' : Type*} [NormedAddCommGroup V'] [InnerProductSpace ℝ V']
     [NormedAddCommGroup W'] [InnerProductSpace ℝ W']
@@ -125,7 +138,8 @@ theorem complexProdTensor_comp_map_baseChange
   rw [complexProdTensor_eq_comp, AlgHom.comp_assoc, map_comp_map, hf, ← map_comp_map,
     ← AlgHom.comp_assoc]
 
-/-- A real vector `(v, w)` of `V ⊕ W` acts on `E ⊗ F` by `c_V(v) ⊗ 1 + Γ_V ⊗ c_W(w)`. -/
+/-- A real vector $`(v, w)` of $`V \oplus W` acts on $`E \otimes F` by
+$`c_V(v) \otimes 1 + \Gamma_V \otimes c_W(w)`. -/
 @[simp]
 theorem complexProdTensor_ι_one_tmul_toLp (v : V) (w : W) :
     complexProdTensor hQ o₁ hQ₁ hn ρ₁ ρ₂ (ι (Q.baseChange ℂ) (1 ⊗ₜ WithLp.toLp 2 (v, w))) =
@@ -134,21 +148,22 @@ theorem complexProdTensor_ι_one_tmul_toLp (v : V) (w : W) :
   simp [complexProdTensor, QuadraticMap.IsometryEquiv.baseChangeProd_tmul,
     AlgHom.cliffordProdTensor_ι]
 
-/-- A vector of `V` acts through the first factor: `c(v, 0) = c_V(v) ⊗ 1`. -/
+/-- A vector of {lean}`V` acts through the first factor: $`c(v, 0) = c_V(v) \otimes 1`. -/
 theorem complexProdTensor_ι_one_tmul_toLp_inl (v : V) :
     complexProdTensor hQ o₁ hQ₁ hn ρ₁ ρ₂ (ι (Q.baseChange ℂ) (1 ⊗ₜ WithLp.toLp 2 (v, 0))) =
       (ρ₁ (ι (Q₁.baseChange ℂ) (1 ⊗ₜ v))).rTensor F := by
   simp [complexProdTensor_ι_one_tmul_toLp]
 
-/-- A vector of `W` acts through the chirality of `V`: `c(0, w) = Γ_V ⊗ c_W(w)`. -/
+/-- A vector of {lean}`W` acts through the chirality of {lean}`V`:
+$`c(0, w) = \Gamma_V \otimes c_W(w)`. -/
 theorem complexProdTensor_ι_one_tmul_toLp_inr (w : W) :
     complexProdTensor hQ o₁ hQ₁ hn ρ₁ ρ₂ (ι (Q.baseChange ℂ) (1 ⊗ₜ WithLp.toLp 2 (0, w))) =
       TensorProduct.map (ρ₁ (complexVolume Q₁ o₁)) (ρ₂ (ι (Q₂.baseChange ℂ) (1 ⊗ₜ w))) := by
   simp [complexProdTensor_ι_one_tmul_toLp]
 
-/-- **Whole-map comparison with Mathlib's `CliffordAlgebra.prodEquiv`.** Pulling back
-`complexProdTensor` along the inverse of `baseChangeWithLpProdEquiv` recovers
-`AlgHom.cliffordProdTensor` composed with `CliffordAlgebra.toProd`. -/
+/-- *Whole-map comparison with Mathlib's {name}`CliffordAlgebra.prodEquiv`.* Pulling back
+{name}`complexProdTensor` along the inverse of {name}`baseChangeWithLpProdEquiv` recovers
+{name}`AlgHom.cliffordProdTensor` composed with {name}`CliffordAlgebra.toProd`. -/
 theorem complexProdTensor_comp_baseChangeWithLpProdEquiv_symm :
     (complexProdTensor hQ o₁ hQ₁ hn ρ₁ ρ₂).comp
         (baseChangeWithLpProdEquiv ℂ hQ).symm.toAlgHom =
@@ -159,9 +174,9 @@ theorem complexProdTensor_comp_baseChangeWithLpProdEquiv_symm :
     simp only [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom, complexProdTensor_eq_comp,
       baseChangeWithLpProdEquiv_symm_apply, ← equivOfIsometry_apply, AlgEquiv.apply_symm_apply]
 
-/-- **Comparison with Mathlib's `CliffordAlgebra.prodEquiv`.** Under
-`baseChangeWithLpProdEquiv`, a pure tensor `a ᵍ⊗ b` with `b` of parity `j` acts on `E ⊗ F` by
-`ρ₁ a Γ_V ^ j ⊗ ρ₂ b`. -/
+/-- *Comparison with Mathlib's {name}`CliffordAlgebra.prodEquiv`.* Under
+{name}`baseChangeWithLpProdEquiv`, a pure tensor $`a \mathbin{\hat\otimes} b` with {lean}`b` of
+parity {lean}`j` acts on $`E \otimes F` by $`\rho_1 a \Gamma_V^j \otimes \rho_2 b`. -/
 theorem complexProdTensor_baseChangeWithLpProdEquiv_symm_tmul
     (a : CliffordAlgebra (Q₁.baseChange ℂ)) {j : ZMod 2}
     {b : CliffordAlgebra (Q₂.baseChange ℂ)} (hb : b ∈ evenOdd (Q₂.baseChange ℂ) j) :
@@ -173,9 +188,10 @@ theorem complexProdTensor_baseChangeWithLpProdEquiv_symm_tmul
     (AlgHom.cliffordProdTensor_toProd_tmul ρ₁ (ρ₁ (complexVolume Q₁ o₁))
       (map_complexVolume_mul_self o₁ hQ₁ ρ₁) (map_complexVolume_mul_map_ι o₁ hn ρ₁) ρ₂ a hb)
 
-/-- **Koszul-signed evaluation on homogeneous spinors.** If `b` has parity `j` and `e` lies in the
-`(-1) ^ i`-eigenspace of `Γ_V`, then `(baseChangeWithLpProdEquiv ℂ hQ).symm (a ᵍ⊗ b)` sends
-`e ⊗ f` to `(-1) ^ (i * j.val) • (ρ₁ a e ⊗ ρ₂ b f)`. -/
+/-- *Koszul-signed evaluation on homogeneous spinors.* If {lean}`b` has parity {lean}`j` and
+{lean}`e` lies in the $`(-1)^i`-eigenspace of $`\Gamma_V`, then
+{lean}`(baseChangeWithLpProdEquiv ℂ hQ).symm (a ᵍ⊗ₜ b)` sends $`e \otimes f` to
+$`(-1)^{i j} \, (\rho_1(a)(e) \otimes \rho_2(b)(f))`. -/
 theorem complexProdTensor_baseChangeWithLpProdEquiv_symm_tmul_apply_tmul
     (a : CliffordAlgebra (Q₁.baseChange ℂ)) {j : ZMod 2}
     {b : CliffordAlgebra (Q₂.baseChange ℂ)} (hb : b ∈ evenOdd (Q₂.baseChange ℂ) j)

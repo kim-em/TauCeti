@@ -7,17 +7,21 @@ module
 
 public import Mathlib.LinearAlgebra.Prod
 
+set_option doc.verso true
+
 /-!
 # Common linear lifts along spans
 
-For a jointly injective span `U ← N → V`, linear maps from a semimodule `E` to
-`U` and `V` have a unique common linear lift precisely when their paired values
-lie in the range of the span. The lift uses Mathlib's `LinearMap.codLift`, so
-pointwise existence suffices without a projectivity assumption on `E`.
-Mathlib's `LinearEquiv.ofInjective` already identifies `N` with the joint range.
+For a jointly injective span $`U \leftarrow N \to V`, linear maps from a semimodule $`E` to
+$`U` and $`V` have a unique common linear lift precisely when their paired values
+lie in the range of the span. The lift uses Mathlib's {name}`LinearMap.codLift`, so
+pointwise existence suffices without a projectivity assumption on $`E`.
+Mathlib's {name}`LinearEquiv.ofInjective` already identifies $`N` with the joint range.
 
-Adapted from `Mei/LinearAlgebra/CommonLift.lean` in `yuma-mizuno-lean/Mei`, commit
-`61509bfe75ce943898bc99cfa509fb40bb78c614`, under the Apache 2.0 license.
+Adapted from
+[Mei/LinearAlgebra/CommonLift.lean](https://github.com/yuma-mizuno-lean/Mei/blob/61509bfe75ce943898bc99cfa509fb40bb78c614/Mei/LinearAlgebra/CommonLift.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+61509bfe75ce943898bc99cfa509fb40bb78c614, under the Apache 2.0 license.
 -/
 
 public section
@@ -28,9 +32,9 @@ variable {R E N U V : Type*} [Semiring R]
   [AddCommMonoid E] [Module R E] [AddCommMonoid N] [Module R N]
   [AddCommMonoid U] [Module R U] [AddCommMonoid V] [Module R V]
 
-/-- Along a jointly injective span `U ← N → V`, two maps `α : E → U` and `β : E → V` have a
-common lift to `N` exactly when every pair `(α e, β e)` lies in the joint range of the span; the
-common lift is then unique. -/
+/-- Along a jointly injective span $`U \leftarrow N \to V`, two maps $`\alpha : E \to U` and
+$`\beta : E \to V` have a common lift to {lean}`N` exactly when every pair $`(\alpha e, \beta e)`
+lies in the joint range of the span; the common lift is then unique. -/
 theorem existsUnique_comp_eq_and_comp_eq_iff {f : N →ₗ[R] U} {g : N →ₗ[R] V}
     (hfg : Function.Injective (f.prod g)) {α : E →ₗ[R] U} {β : E →ₗ[R] V} :
     (∃! ℓ : E →ₗ[R] N, f ∘ₗ ℓ = α ∧ g ∘ₗ ℓ = β) ↔ ∀ e, (α e, β e) ∈ range (f.prod g) := by

@@ -9,39 +9,44 @@ public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 public import TauCeti.Algebra.Polynomial.Reverse
 public import TauCeti.LinearAlgebra.Eigenspace.Semisimple
 public import TauCeti.LinearAlgebra.FixedSubmodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic polynomial and the fixed submodule
 
-For an endomorphism `f` of a finite-dimensional vector space `V`, the fixed submodule
-`f.fixedSubmodule` is the eigenspace of `f` for the eigenvalue `1`
-(`Module.End.eigenspace_one_eq_fixedSubmodule`). Its dimension is therefore at
-most the multiplicity of `1` as a root of the characteristic polynomial, with equality when `f` is
-semisimple (`Module.End.IsFinitelySemisimple.rootMultiplicity_charpoly`), for example when `f`
-has finite order invertible in the field.
+For an endomorphism $`f` of a finite-dimensional vector space $`V`, the fixed submodule
+{name}`LinearMap.fixedSubmodule` of $`f` is the eigenspace of $`f` for the eigenvalue $`1`
+({name}`Module.End.eigenspace_one_eq_fixedSubmodule`). Its dimension is therefore at most the
+multiplicity of $`1` as a root of the characteristic polynomial, with equality when $`f` is
+semisimple ({name}`Module.End.IsFinitelySemisimple.rootMultiplicity_charpoly`), for example when
+$`f` has finite order invertible in the field.
 
 These multiplicities are read here on the reverse characteristic polynomial
-`det(1 - t f) = f.charpoly.reverse`, the denominator in Molien's formula. If `f` is semisimple
-with fixed space of dimension `m`, then `det(1 - t f) = (1 - t) ^ m * R(t)` with `R(1) ≠ 0`, which
-is the order of the pole of `det(1 - t f)⁻¹` at `t = 1`. If the fixed space is a hyperplane, then
-`det(1 - t f) = (1 - t) ^ (dim V - 1) * (1 - det(f) t)` exactly, whether or not `f` is semisimple.
-Comparing the poles at `t = 1` of Molien's series is how the degrees of the basic invariants of a
-pseudoreflection group are related to the order of the group and to its number of
+$`\det(1 - t f)`, that is {name}`Polynomial.reverse` of {name}`LinearMap.charpoly` of $`f`, the
+denominator in Molien's formula. If $`f` is semisimple with
+fixed space of dimension $`m`, then $`\det(1 - t f) = (1 - t)^m R(t)` with $`R(1) \ne 0`, which is
+the order of the pole of $`\det(1 - t f)^{-1}` at $`t = 1`. If the fixed space is a hyperplane, then
+$`\det(1 - t f) = (1 - t)^{\dim V - 1} (1 - \det(f)\, t)` exactly, whether or not $`f` is
+semisimple. Comparing the poles at $`t = 1` of Molien's series is how the degrees of the basic
+invariants of a pseudoreflection group are related to the order of the group and to its number of
 pseudoreflections.
 
 ## Main results
 
-* `Module.End.IsFinitelySemisimple.rootMultiplicity_one_charpoly`: for a semisimple endomorphism,
-  the multiplicity of the root `1` of the characteristic polynomial is the dimension of the fixed
-  submodule.
-* `Module.End.IsFinitelySemisimple.exists_reverse_charpoly_eq_one_sub_X_pow_mul`: for a
-  semisimple endomorphism, `det(1 - t f) = (1 - t) ^ m * R(t)` with `m = dim V^f` and `R(1) ≠ 0`.
-* `Module.End.reverse_charpoly_of_finrank_fixedSubmodule_add_one`: if the fixed submodule is a
-  hyperplane, then `det(1 - t f) = (1 - t) ^ (dim V - 1) * (1 - det(f) t)`.
+* {forward}`Module.End.IsFinitelySemisimple.rootMultiplicity_one_charpoly`: for a semisimple
+  endomorphism, the multiplicity of the root $`1` of the characteristic polynomial is the dimension
+  of the fixed submodule.
+* {forward}`Module.End.IsFinitelySemisimple.exists_reverse_charpoly_eq_one_sub_X_pow_mul`: for a
+  semisimple endomorphism, $`\det(1 - t f) = (1 - t)^m R(t)` with $`m = \dim V^f` and
+  $`R(1) \ne 0`.
+* {forward}`Module.End.reverse_charpoly_of_finrank_fixedSubmodule_add_one`: if the fixed submodule
+  is a hyperplane, then $`\det(1 - t f) = (1 - t)^{\dim V - 1} (1 - \det(f)\, t)`.
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge Studies in Advanced
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge Studies in Advanced
   Mathematics 29, Cambridge University Press (1990), § 3.9.
 -/
 
@@ -53,22 +58,22 @@ namespace Module.End
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- The dimension of the fixed submodule of an endomorphism is at most the multiplicity of `1`
+/-- The dimension of the fixed submodule of an endomorphism is at most the multiplicity of $`1`
 as a root of its characteristic polynomial. -/
 theorem finrank_fixedSubmodule_le_rootMultiplicity_one_charpoly (f : End K V) :
     finrank K f.fixedSubmodule ≤ f.charpoly.rootMultiplicity 1 :=
   f.eigenspace_one_eq_fixedSubmodule ▸ LinearMap.finrank_eigenspace_le f 1
 
-/-- For a semisimple endomorphism, the multiplicity of `1` as a root of the characteristic
+/-- For a semisimple endomorphism, the multiplicity of $`1` as a root of the characteristic
 polynomial is the dimension of the fixed submodule. -/
 theorem IsFinitelySemisimple.rootMultiplicity_one_charpoly {f : End K V}
     (hf : f.IsFinitelySemisimple) :
     f.charpoly.rootMultiplicity 1 = finrank K f.fixedSubmodule := by
   rw [hf.rootMultiplicity_charpoly, eigenspace_one_eq_fixedSubmodule]
 
-/-- For a semisimple endomorphism `f` whose fixed submodule has dimension `m`, the reverse
-characteristic polynomial `det(1 - t f)` is `(1 - t) ^ m` times a polynomial that does not vanish
-at `t = 1`. -/
+/-- For a semisimple endomorphism {lean}`f` whose fixed submodule has dimension $`m`, the reverse
+characteristic polynomial $`\det(1 - t f)` is $`(1 - t)^m` times a polynomial that does not vanish
+at $`t = 1`. -/
 theorem IsFinitelySemisimple.exists_reverse_charpoly_eq_one_sub_X_pow_mul {f : End K V}
     (hf : f.IsFinitelySemisimple) :
     ∃ R : K[X], f.charpoly.reverse = (1 - X) ^ finrank K f.fixedSubmodule * R ∧ R.eval 1 ≠ 0 := by
@@ -80,9 +85,9 @@ theorem IsFinitelySemisimple.exists_reverse_charpoly_eq_one_sub_X_pow_mul {f : E
   · rw [eval_reverse_of_ne_zero S one_ne_zero, one_pow, inv_one, one_mul]
     exact fun h ↦ hdvd (dvd_iff_isRoot.2 h)
 
-/-- If the fixed submodule of `f` is a hyperplane, of dimension `m = dim V - 1`, then the reverse
-characteristic polynomial is `det(1 - t f) = (1 - t) ^ m * (1 - det(f) t)`. No semisimplicity is
-needed: a transvection, with `det f = 1`, gives `(1 - t) ^ dim V`. -/
+/-- If the fixed submodule of {lean}`f` is a hyperplane, of dimension $`m = \dim V - 1`, then the
+reverse characteristic polynomial is $`\det(1 - t f) = (1 - t)^m (1 - \det(f)\, t)`. No
+semisimplicity is needed: a transvection, with $`\det f = 1`, gives $`(1 - t)^{\dim V}`. -/
 theorem reverse_charpoly_of_finrank_fixedSubmodule_add_one (f : End K V)
     (h : finrank K f.fixedSubmodule + 1 = finrank K V) :
     f.charpoly.reverse =

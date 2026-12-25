@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.BilinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Biadditive maps as integer-bilinear maps
 
-A biadditive map `μ : M →+ N →+ P` of additive commutative groups is `ℤ`-bilinear, since the
-`ℤ`-module structure of an additive group is its own addition. This file packages that as
-`AddMonoidHom.toIntLinearMap₂`, the two-variable counterpart of Mathlib's
-`AddMonoidHom.toIntLinearMap`, so that constructions stated for bilinear maps over a ring can be
-fed a biadditive pairing directly.
+A biadditive map $`\mu : M \to_{+} N \to_{+} P` of additive commutative groups is
+$`\mathbb{Z}`-bilinear, since the $`\mathbb{Z}`-module structure of an additive group is its own
+addition. This file packages that as {forward}`AddMonoidHom.toIntLinearMap₂`,
+the two-variable counterpart of Mathlib's
+{name}`AddMonoidHom.toIntLinearMap`, so that constructions stated for bilinear maps over a ring can
+be fed a biadditive pairing directly.
 -/
 
 public section
@@ -23,7 +27,7 @@ namespace AddMonoidHom
 
 variable {M N P : Type*} [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
 
-/-- Reinterpret a biadditive map as a `ℤ`-bilinear map. -/
+/-- Reinterpret a biadditive map as a $`\mathbb{Z}`-bilinear map. -/
 def toIntLinearMap₂ (μ : M →+ N →+ P) : M →ₗ[ℤ] N →ₗ[ℤ] P :=
   LinearMap.mk₂ ℤ (fun m n ↦ μ m n) (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp)
     (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp)

@@ -16,125 +16,152 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthogonalBasis
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chirality and self-duality in the Clifford algebra of an oriented four-space
 
-Let `V` be an oriented real inner product space of dimension four and `Q` a quadratic form on `V`
-with `Q v = -‖v‖²`, so that in `CliffordAlgebra Q` the generators satisfy the Clifford relation
-`c(v) c(w) + c(w) c(v) = -2 ⟪v, w⟫` of the spinor representations of the Seiberg–Witten equations.
+Let $`V` be an oriented real inner product space of dimension four and $`Q` a quadratic form on $`V`
+with $`Q(v) = -\|v\|^2`, so that in {name}`CliffordAlgebra` $`Q` the generators satisfy the Clifford
+relation $`c(v) c(w) + c(w) c(v) = -2 \langle v, w \rangle` of the spinor representations of the
+Seiberg–Witten equations.
 
-The **chirality element** is `Γ = -c(e₁) c(e₂) c(e₃) c(e₄)` for a positively oriented orthonormal
-basis `e`. It is defined here without a frame, as minus the image of the unit volume element of
-`⋀⁴ V` under the quantization map `CliffordAlgebra.equivExterior`, and `chirality_eq` recovers
-the displayed formula for *every* positively oriented orthonormal basis; this is the frame
-independence of `Γ`. Moreover `Γ² = 1`, `Γ` anticommutes with every generator, and `Γ` is fixed
-by reversal and by the grade involution. The first fact splits every Clifford module over `ℝ` into
-the `±1` eigenspaces `W⁺` and `W⁻` of `Γ`, the second makes the generators exchange them, and the
-last is the algebraic input for `Γ` to act self-adjointly on a Hermitian Clifford module; that
-Hermitian statement is not made here.
+The *chirality element* is $`\Gamma = -c(e_1) c(e_2) c(e_3) c(e_4)` for a positively oriented
+orthonormal basis $`e`. It is defined here without a frame, as minus the image of the unit volume
+element of $`\bigwedge^4 V` under the quantization map {name}`CliffordAlgebra.equivExterior`, and
+{forward (full := CliffordAlgebra.chirality_eq)}`chirality_eq` recovers the displayed formula for
+_every_ positively oriented orthonormal basis; this is the frame independence of $`\Gamma`. Moreover
+$`\Gamma^2 = 1`, $`\Gamma` anticommutes with every generator, and $`\Gamma` is fixed by reversal and
+by the grade involution. The first fact splits every Clifford module over $`\mathbb{R}` into the
+$`\pm1` eigenspaces $`W^+` and $`W^-` of $`\Gamma`, the second makes the generators exchange them,
+and the last is the algebraic input for $`\Gamma` to act self-adjointly on a Hermitian Clifford
+module; that Hermitian statement is not made here.
 
 Two-forms act through the Clifford bivector map
-`c₂ = CliffordAlgebra.bivectorExterior Q : ⋀² V → CliffordAlgebra Q`, which sends `eᵢ ∧ eⱼ` to
-`c(eᵢ) c(eⱼ)` for `i ≠ j`. The central identity of this file is the **self-duality relation**
+$`c_2 =` {name}`CliffordAlgebra.bivectorExterior`
+$`Q : \Lambda^2 V \to \operatorname{CliffordAlgebra}(Q)`, which sends $`e_i \land e_j` to
+$`c(e_i) c(e_j)` for $`i \ne j`. The central identity of this file is the *self-duality relation*
 
-  `c₂(⋆α) = Γ c₂(α)`,
+  $`c_2(\star\alpha) = \Gamma c_2(\alpha)`,
 
-where `⋆` is the Hodge star of the oriented space (`Orientation.hodgeStar`). As `c₂(α)` commutes
-with `Γ`, anti-self-dual two-forms (`⋆α = -α`) act by zero on `W⁺` and self-dual ones act by zero
-on `W⁻`: on `W⁺` only `Λ⁺` survives, which is what lets the curvature equation of the
-Seiberg–Witten equations be written as an equation between self-dual two-forms and trace-free
-endomorphisms of `W⁺`.
+where $`\star` is the Hodge star of the oriented space ({name}`Orientation.hodgeStar`). As
+$`c_2(\alpha)` commutes with $`\Gamma`, anti-self-dual two-forms ($`\star\alpha = -\alpha`) act by
+zero on $`W^+` and self-dual ones act by zero on $`W^-`: on $`W^+` only $`\Lambda^+` survives, which
+is what lets the curvature equation of the Seiberg–Witten equations be written as an equation
+between self-dual two-forms and trace-free endomorphisms of $`W^+`.
 
-The quantitative form of this identification is the **anticommutator formula**
+The quantitative form of this identification is the *anticommutator formula*
 
-  `c₂(α) c₂(β) + c₂(β) c₂(α) = -2 ⟪α, β⟫ - 2 ⟪⋆α, β⟫ Γ`,
+  $`c_2(\alpha) c_2(\beta) + c_2(\beta) c_2(\alpha) = -2 \langle \alpha, \beta \rangle - 2 \langle \star\alpha, \beta \rangle \Gamma`,
 
-for the inner product of `⋀² V` induced by that of `V`. For self-dual `α` the right-hand side is
-`-2 ⟪α, β⟫ (1 + Γ)`, so on `W⁺` the two-forms anticommute up to `-4 ⟪α, β⟫` and a self-dual
-`α` squares to `-2 ‖α‖²`. In particular self-dual two-forms act faithfully on every nonzero
-positive spinor. Taking traces over a positive half-spinor space of complex dimension two, this is
-the normalization `⟪C(iα), C(iβ)⟫ = 4 ⟪α, β⟫` of the Clifford map `C` from imaginary self-dual
-two-forms to trace-free endomorphisms of `W⁺`; that trace statement is not made here.
+for the inner product of $`\bigwedge^2 V` induced by that of $`V`. For self-dual $`\alpha` the
+right-hand side is $`-2 \langle \alpha, \beta \rangle (1 + \Gamma)`, so on $`W^+` the two-forms
+anticommute up to $`-4 \langle \alpha, \beta \rangle` and a self-dual $`\alpha` squares to
+$`-2 \|\alpha\|^2`. In particular self-dual two-forms act faithfully on every nonzero positive
+spinor. Taking traces over a positive half-spinor space of complex dimension two, this is the
+normalization $`\langle C(i\alpha), C(i\beta) \rangle = 4 \langle \alpha, \beta \rangle` of the
+Clifford map $`C` from imaginary self-dual two-forms to trace-free endomorphisms of $`W^+`; that
+trace statement is not made here.
 
-Finally, `Γ` is natural: an isometry of the quadratic forms that carries `o` to `o'` carries the
-chirality element of `o` to that of `o'`. Hence a map of Clifford modules that intertwines the
+Finally, $`\Gamma` is natural: an isometry of the quadratic forms that carries $`o` to $`o'` carries
+the chirality element of $`o` to that of $`o'`. Hence a map of Clifford modules that intertwines the
 generators along an orientation-preserving isometry intertwines the chirality elements, and an
 equivalence doing so restricts to the positive half-spinors. These are the frame changes and
-`Spinᶜ` transformations under which the Seiberg–Witten equations are invariant. The same holds for
-a semilinear map commuting with the generators whose twist fixes the real scalars, such as a
-conjugate-linear map of complex Clifford modules: it maps each eigenspace of `Γ` to the eigenspace
-of the twisted eigenvalue (`CliffordAlgebra.map_mem_eigenspace_chirality`), so it preserves the
-half-spinors, whose eigenvalues `±1` are real. A conjugate-linear isometric equivalence of
-Hermitian Clifford modules thus restricts to each eigenspace of `Γ`, with conjugated eigenvalue,
-and in particular to the positive half-spinors, as charge conjugation of spinors does.
+$`\mathrm{Spin}^c` transformations under which the Seiberg–Witten equations are invariant. The same
+holds for a semilinear map commuting with the generators whose twist fixes the real scalars, such as
+a conjugate-linear map of complex Clifford modules: it maps each eigenspace of $`\Gamma` to the
+eigenspace of the twisted eigenvalue ({forward}`CliffordAlgebra.map_mem_eigenspace_chirality`), so
+it preserves the half-spinors, whose eigenvalues $`\pm1` are real. A conjugate-linear isometric
+equivalence of Hermitian Clifford modules thus restricts to each eigenspace of $`\Gamma`, with
+conjugated eigenvalue, and in particular to the positive half-spinors, as charge conjugation of
+spinors does.
 
 ## Main definitions
 
-* `CliffordAlgebra.chirality Q o`: the chirality element `Γ` of `CliffordAlgebra Q`.
-* `CliffordAlgebra.positiveHalfSpinors o ρ`: the positive half-spinors `W⁺`, the `+1` eigenspace
-  of `Γ` acting on a Clifford module `ρ : CliffordAlgebra Q → End_K W`.
-* `CliffordAlgebra.positiveHalfSpinorsEquiv o ρ o' ρ' U hU`: the restriction `W⁺ ≃ W'⁺` of an
-  equivalence of Clifford modules `U` that intertwines the chirality elements.
-* `CliffordAlgebra.eigenspaceChiralityConjEquiv o ρ ρ' j hj hε`: the restriction
-  `W^ε ≃ W'^ε'`, `ε' = conj ε`, of a conjugate-linear isometric equivalence `j` of Hermitian
-  Clifford modules commuting with the generators to the eigenspaces of `Γ`.
-* `CliffordAlgebra.positiveHalfSpinorsConjEquiv o ρ ρ' j hj`: the restriction `W⁺ ≃ W'⁺` of a
-  conjugate-linear isometric equivalence `j` of Hermitian Clifford modules commuting with the
-  generators.
+* {forward}`CliffordAlgebra.chirality` $`Q` $`o`: the chirality element $`\Gamma` of
+  {name}`CliffordAlgebra` $`Q`.
+* {forward}`CliffordAlgebra.positiveHalfSpinors` $`o` $`\rho`: the positive half-spinors $`W^+`,
+  the $`+1` eigenspace of $`\Gamma` acting on a Clifford module
+  $`\rho : \operatorname{CliffordAlgebra}(Q) \to \operatorname{End}_K(W)`.
+* {forward}`CliffordAlgebra.positiveHalfSpinorsEquiv` $`o\ \rho\ o'\ \rho'\ U\ h_U`:
+  the restriction $`W^+ \simeq W'^+` of an equivalence of Clifford modules $`U` that intertwines
+  the chirality elements.
+* {forward}`CliffordAlgebra.eigenspaceChiralityConjEquiv` $`o\ \rho\ \rho'\ j\ h_j\ h_\varepsilon`:
+  the restriction $`W^\varepsilon \simeq {W'}^{\varepsilon'}`,
+  $`\varepsilon' = \operatorname{conj}(\varepsilon)`, of a conjugate-linear isometric
+  equivalence $`j` of Hermitian Clifford modules commuting with the generators to the eigenspaces
+  of $`\Gamma`.
+* {forward}`CliffordAlgebra.positiveHalfSpinorsConjEquiv` $`o\ \rho\ \rho'\ j\ h_j`: the restriction
+  $`W^+ \simeq W'^+` of a conjugate-linear isometric equivalence $`j` of Hermitian Clifford
+  modules commuting with the generators.
 
 ## Main results
 
-* `CliffordAlgebra.chirality_eq_neg_volumeElement`: `Γ` is minus the volume element
-  `CliffordAlgebra.volumeElement Q o` of the oriented four-space, and
-  `CliffordAlgebra.ofBaseChangeAux_chirality`: its image in the complexified Clifford algebra is
-  the normalized complex volume element `CliffordAlgebra.complexVolume Q o`.
-* `CliffordAlgebra.chirality_eq`: `Γ = -c(e₁) c(e₂) c(e₃) c(e₄)` for every positively
-  oriented orthonormal basis `e`.
-* `CliffordAlgebra.chirality_mul_self`: `Γ² = 1`.
-* `CliffordAlgebra.chirality_mul_self_of_forall_eq_zero`: for the zero quadratic form the chirality
-  element squares to zero.
-* `CliffordAlgebra.chirality_mul_ι`: `Γ c(v) = -c(v) Γ`, and
-  `CliffordAlgebra.ofBaseChangeAux_chirality_mul_ι`: the same for the image of `Γ` in the Clifford
-  algebra of a base change, against every vector of `A ⊗[ℝ] V`.
-* `CliffordAlgebra.reverse_chirality`, `CliffordAlgebra.involute_chirality`: `Γ` is
-  fixed by reversal and by the grade involution.
-* `CliffordAlgebra.chirality_mul`: `Γ x = involute(x) Γ`, and
-  `CliffordAlgebra.commute_chirality_of_mem_even`: `Γ` commutes with every even element.
-* `CliffordAlgebra.commute_chirality_bivectorExterior`: two-forms commute with `Γ`, and
-  `CliffordAlgebra.mapsTo_positiveHalfSpinors`: such elements preserve `W⁺`.
-* `CliffordAlgebra.bivectorExterior_hodgeStar`: the self-duality relation
-  `c₂(⋆α) = Γ c₂(α)`.
-* `CliffordAlgebra.bivectorExterior_smul_eq_zero_of_hodgeStar_eq_neg` and
-  `CliffordAlgebra.bivectorExterior_smul_eq_zero_of_hodgeStar_eq_self`: anti-self-dual
-  two-forms annihilate `W⁺`, and self-dual two-forms annihilate `W⁻`.
-* `CliffordAlgebra.bivectorExterior_mul_bivectorExterior_add_swap`: the anticommutator formula
-  `c₂(α) c₂(β) + c₂(β) c₂(α) = -2 ⟪α, β⟫ - 2 ⟪⋆α, β⟫ Γ`, and
-  `CliffordAlgebra.bivectorExterior_mul_self`: `c₂(α)² = -‖α‖² - ⟪⋆α, α⟫ Γ`.
-* `CliffordAlgebra.bivectorExterior_mul_bivectorExterior_add_swap_of_hodgeStar_eq_self` and
-  `CliffordAlgebra.bivectorExterior_mul_bivectorExterior_add_swap_of_hodgeStar_eq_neg`: the
-  anticommutator of a self-dual (anti-self-dual) two-form is `-2 ⟪α, β⟫ (1 ± Γ)`.
-* `CliffordAlgebra.bivectorExterior_smul_bivectorExterior_smul_add_swap_of_hodgeStar_eq_self` and
-  `CliffordAlgebra.bivectorExterior_smul_bivectorExterior_smul_self_of_hodgeStar_eq_self`: on
-  positive spinors a self-dual `α` satisfies `c₂(α) c₂(β) + c₂(β) c₂(α) = -4 ⟪α, β⟫` and
-  `c₂(α)² = -2 ‖α‖²`; the `_of_hodgeStar_eq_neg` versions are the same on negative spinors for
-  anti-self-dual `α`.
-* `CliffordAlgebra.bivectorExterior_smul_eq_zero_iff_of_hodgeStar_eq_self` and
-  `CliffordAlgebra.bivectorExterior_smul_eq_zero_iff_of_hodgeStar_eq_neg`: self-dual two-forms
-  act faithfully on nonzero positive spinors, and anti-self-dual ones on nonzero negative spinors.
-* `CliffordAlgebra.mem_positiveHalfSpinors_of_bivectorExterior_apply_add_eq`: for self-dual `ω`
-  and positive `u₀`, a solution `ψ` of `c₂(x) u₀ + c₂(ω) ψ = μ ψ` with `μ` regular on `W` is
-  positive.
-* `CliffordAlgebra.map_chirality`: the algebra map induced by an isometry `e` of the quadratic
-  forms sends the chirality element of `o` to that of the transported orientation.
-* `CliffordAlgebra.comp_chirality_eq_chirality_comp`: a map of Clifford modules intertwining the
-  generators along an orientation-preserving linear isometry intertwines the chirality elements.
-* `CliffordAlgebra.map_mem_positiveHalfSpinors`: a semilinear map of Clifford modules commuting
-  with the generators, whose twist fixes the real scalars, preserves the positive half-spinors.
+* {forward}`CliffordAlgebra.chirality_eq_neg_volumeElement`: $`\Gamma` is minus the volume element
+  $`\operatorname{volumeElement}(Q, o)` of the oriented four-space, and
+  {forward}`CliffordAlgebra.ofBaseChangeAux_chirality`: its image in the complexified Clifford
+  algebra is the normalized complex volume element {name}`CliffordAlgebra.complexVolume` of $`Q` and
+  $`o`.
+* {forward}`CliffordAlgebra.chirality_eq`: $`\Gamma = -c(e_1) c(e_2) c(e_3) c(e_4)` for every
+  positively oriented orthonormal basis $`e`.
+* {forward}`CliffordAlgebra.chirality_mul_self`: $`\Gamma^2 = 1`.
+* {forward}`CliffordAlgebra.chirality_mul_self_of_forall_eq_zero`: for the zero quadratic form the
+  chirality element squares to zero.
+* {forward}`CliffordAlgebra.chirality_mul_ι`: $`\Gamma c(v) = -c(v) \Gamma`, and
+  {forward}`CliffordAlgebra.ofBaseChangeAux_chirality_mul_ι`: the same for the image of $`\Gamma` in
+  the Clifford algebra of a base change, against every vector of $`A \otimes_{\mathbb{R}} V`.
+* {forward}`CliffordAlgebra.reverse_chirality`, {forward}`CliffordAlgebra.involute_chirality`:
+  $`\Gamma` is fixed by reversal and by the grade involution.
+* {forward}`CliffordAlgebra.chirality_mul`: $`\Gamma x = \operatorname{involute}(x) \Gamma`, and
+  {forward}`CliffordAlgebra.commute_chirality_of_mem_even`: $`\Gamma` commutes with every even
+  element.
+* {forward}`CliffordAlgebra.commute_chirality_bivectorExterior`: two-forms commute with $`\Gamma`,
+  and {forward}`CliffordAlgebra.mapsTo_positiveHalfSpinors`: such elements preserve $`W^+`.
+* {forward}`CliffordAlgebra.bivectorExterior_hodgeStar`: the self-duality relation
+  $`c_2(\star\alpha) = \Gamma c_2(\alpha)`.
+* {forward}`CliffordAlgebra.bivectorExterior_smul_eq_zero_of_hodgeStar_eq_neg` and
+  {forward}`CliffordAlgebra.bivectorExterior_smul_eq_zero_of_hodgeStar_eq_self`: anti-self-dual
+  two-forms annihilate $`W^+`, and self-dual two-forms annihilate $`W^-`.
+* {forward}`CliffordAlgebra.bivectorExterior_mul_bivectorExterior_add_swap`: the anticommutator
+  formula
+  $`c_2(\alpha) c_2(\beta) + c_2(\beta) c_2(\alpha) = -2 \langle \alpha, \beta \rangle - 2 \langle \star\alpha, \beta \rangle \Gamma`,
+  and {forward}`CliffordAlgebra.bivectorExterior_mul_self`:
+  $`c_2(\alpha)^2 = -\|\alpha\|^2 - \langle \star\alpha, \alpha \rangle \Gamma`.
+* {forward}`CliffordAlgebra.bivectorExterior_mul_bivectorExterior_add_swap_of_hodgeStar_eq_self` and
+  {forward}`CliffordAlgebra.bivectorExterior_mul_bivectorExterior_add_swap_of_hodgeStar_eq_neg`: the
+  anticommutator of a self-dual (anti-self-dual) two-form is
+  $`-2 \langle \alpha, \beta \rangle (1 \pm \Gamma)`.
+* {forward}`CliffordAlgebra.bivectorExterior_smul_bivectorExterior_smul_add_swap_of_hodgeStar_eq_self`
+  and
+  {forward}`CliffordAlgebra.bivectorExterior_smul_bivectorExterior_smul_self_of_hodgeStar_eq_self`:
+  on positive spinors a self-dual $`\alpha` satisfies
+  $`c_2(\alpha) c_2(\beta) + c_2(\beta) c_2(\alpha) = -4 \langle \alpha, \beta \rangle` and
+  $`c_2(\alpha)^2 = -2 \|\alpha\|^2`; the versions
+  {forward}`CliffordAlgebra.bivectorExterior_smul_bivectorExterior_smul_add_swap_of_hodgeStar_eq_neg`
+  and
+  {forward}`CliffordAlgebra.bivectorExterior_smul_bivectorExterior_smul_self_of_hodgeStar_eq_neg`
+  are the same on negative spinors for anti-self-dual $`\alpha`.
+* {forward}`CliffordAlgebra.bivectorExterior_smul_eq_zero_iff_of_hodgeStar_eq_self` and
+  {forward}`CliffordAlgebra.bivectorExterior_smul_eq_zero_iff_of_hodgeStar_eq_neg`: self-dual
+  two-forms act faithfully on nonzero positive spinors, and anti-self-dual ones on nonzero negative
+  spinors.
+* {forward}`CliffordAlgebra.mem_positiveHalfSpinors_of_bivectorExterior_apply_add_eq`: for self-dual
+  $`\omega` and positive $`u_0`, a solution $`\psi` of $`c_2(x) u_0 + c_2(\omega) \psi = \mu \psi`
+  with $`\mu` regular on $`W` is positive.
+* {forward}`CliffordAlgebra.map_chirality`: the algebra map induced by an isometry $`e` of the
+  quadratic forms sends the chirality element of $`o` to that of the transported orientation.
+* {forward}`CliffordAlgebra.comp_chirality_eq_chirality_comp`: a map of Clifford modules
+  intertwining the generators along an orientation-preserving linear isometry intertwines the
+  chirality elements.
+* {forward}`CliffordAlgebra.map_mem_positiveHalfSpinors`: a semilinear map of Clifford modules
+  commuting with the generators, whose twist fixes the real scalars, preserves the positive
+  half-spinors.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5 and Chapter IV, §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5 and Chapter IV, §1.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1–§4.1.
 -/
@@ -152,32 +179,33 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {Q : Quadr
 
 variable [Fact (finrank ℝ V = 4)]
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance : FiniteDimensional ℝ V := .of_fact_finrank_eq_succ 3
 
 variable (Q) (o : Orientation ℝ V (Fin 4))
 
-/-- The chirality element `Γ` of the Clifford algebra of an oriented four-dimensional real inner
-product space: minus the quantization of the unit volume element of `⋀⁴ V`. When
-`Q v = -‖v‖²`, it equals `-c(e₁) c(e₂) c(e₃) c(e₄)` for every positively oriented orthonormal
-basis `e` (`CliffordAlgebra.chirality_eq`). -/
+/-- The chirality element $`\Gamma` of the Clifford algebra of an oriented four-dimensional real
+inner product space: minus the quantization of the unit volume element of $`\bigwedge^4 V`. When
+$`Q(v) = -\|v\|^2`, it equals $`-c(e_1) c(e_2) c(e_3) c(e_4)` for every positively oriented
+orthonormal basis $`e` ({forward}`CliffordAlgebra.chirality_eq`). -/
 def chirality : CliffordAlgebra Q :=
   -(equivExterior Q).symm (o.volumeEquiv.symm 1 : ExteriorAlgebra ℝ V)
 
-/-- Unfolding lemma for `CliffordAlgebra.chirality`. -/
+/-- Unfolding lemma for {name}`CliffordAlgebra.chirality`. -/
 theorem chirality_def :
     chirality Q o = -(equivExterior Q).symm (o.volumeEquiv.symm 1 : ExteriorAlgebra ℝ V) :=
   (rfl)
 
-/-- The chirality element is minus the volume element `CliffordAlgebra.volumeElement Q o` of the
+/-- The chirality element is minus the volume element $`\operatorname{volumeElement}(Q, o)` of the
 oriented four-space. -/
 theorem chirality_eq_neg_volumeElement : chirality Q o = -volumeElement Q o := by
   rw [chirality_def, volumeElement_def]
 
 variable {Q}
 
-/-- **The chirality element is the normalized complex volume element**: the image of `Γ` in the
-complexified Clifford algebra is `CliffordAlgebra.complexVolume Q o = i ^ 2 c(e₁) ⋯ c(e₄)`. -/
+/-- *The chirality element is the normalized complex volume element*: the image of $`\Gamma` in the
+complexified Clifford algebra is $`\operatorname{complexVolume}(Q, o) = i^2 c(e_1) \cdots c(e_4)`.
+-/
 theorem ofBaseChangeAux_chirality : ofBaseChangeAux ℂ Q (chirality Q o) = complexVolume Q o := by
   rw [chirality_eq_neg_volumeElement, map_neg, complexVolume_def]
   norm_num
@@ -187,8 +215,8 @@ section Form
 variable (hQ : ∀ v, Q v = -‖v‖ ^ 2)
 include hQ
 
-/-- **Frame independence of the chirality element**: `Γ = -c(e₁) c(e₂) c(e₃) c(e₄)` for every
-positively oriented orthonormal basis `e`. -/
+/-- *Frame independence of the chirality element*: $`\Gamma = -c(e_1) c(e_2) c(e_3) c(e_4)` for
+every positively oriented orthonormal basis $`e`. -/
 theorem chirality_eq (b : OrthonormalBasis (Fin 4) ℝ V) (hb : b.toBasis.orientation = o) :
     chirality Q o = -(ι Q (b 0) * ι Q (b 1) * ι Q (b 2) * ι Q (b 3)) := by
   rw [chirality_eq_neg_volumeElement, volumeElement_eq o b hb (b.isOrthoᵢ_associated hQ)]
@@ -202,7 +230,7 @@ omit hQ in
 private theorem frame_orientation : (frame o).toBasis.orientation = o :=
   o.finOrthonormalBasis_orientation _ _
 
-/-- **The chirality element is an involution**: `Γ² = 1`. -/
+/-- *The chirality element is an involution*: $`\Gamma^2 = 1`. -/
 @[simp]
 theorem chirality_mul_self : chirality Q o * chirality Q o = 1 := by
   rw [chirality_eq_neg_volumeElement, neg_mul_neg, volumeElement_mul_self o hQ]
@@ -210,22 +238,22 @@ theorem chirality_mul_self : chirality Q o * chirality Q o = 1 := by
 
 omit hQ in
 /-- For the zero quadratic form the chirality element squares to zero, in contrast to
-`CliffordAlgebra.chirality_mul_self`. -/
+{name}`CliffordAlgebra.chirality_mul_self`. -/
 theorem chirality_mul_self_of_forall_eq_zero (hQ₀ : ∀ v, Q v = 0) :
     chirality Q o * chirality Q o = 0 := by
   rw [chirality_eq_neg_volumeElement, neg_mul_neg,
     volumeElement_mul_self_of_forall_eq_zero o four_ne_zero hQ₀]
 
 omit hQ in
-/-- **The chirality element anticommutes with every generator**: `Γ c(v) = -c(v) Γ`. -/
+/-- *The chirality element anticommutes with every generator*: $`\Gamma c(v) = -c(v) \Gamma`. -/
 theorem chirality_mul_ι (v : V) : chirality Q o * ι Q v = -(ι Q v * chirality Q o) := by
   rw [chirality_eq_neg_volumeElement, neg_mul, mul_neg,
     volumeElement_mul_ι_of_even o (by decide) v]
 
 omit hQ in
-/-- **The base-changed chirality element anticommutes with every vector**: for a commutative
-`ℝ`-algebra `A`, the image of `Γ` in `CliffordAlgebra (Q.baseChange A)` anticommutes with `ι z`
-for every `z : A ⊗[ℝ] V`. -/
+/-- *The base-changed chirality element anticommutes with every vector*: for a commutative
+$`\mathbb{R}`-algebra {lean}`A`, the image of $`\Gamma` in {lean}`CliffordAlgebra (Q.baseChange A)`
+anticommutes with $`\iota z` for every $`z : A \otimes_{\mathbb{R}} V`. -/
 theorem ofBaseChangeAux_chirality_mul_ι (A : Type*) [CommRing A] [Algebra ℝ A] (z : A ⊗[ℝ] V) :
     ofBaseChangeAux A Q (chirality Q o) * ι (Q.baseChange A) z =
       -(ι (Q.baseChange A) z * ofBaseChangeAux A Q (chirality Q o)) := by
@@ -237,8 +265,9 @@ theorem ofBaseChangeAux_chirality_mul_ι (A : Type*) [CommRing A] [Algebra ℝ A
   | add x y hx hy => rw [map_add, mul_add, add_mul, hx, hy, neg_add]
 
 omit hQ in
-/-- The chirality element is fixed by reversal. Together with `involute_chirality`, it is fixed by
-the Clifford conjugation `involute ∘ reverse`. -/
+/-- The chirality element is fixed by reversal. Together with {forward}`involute_chirality`, it is
+fixed by the Clifford conjugation
+{lean}`(involute ∘ reverse : CliffordAlgebra Q → CliffordAlgebra Q)`. -/
 @[simp]
 theorem reverse_chirality : reverse (chirality Q o) = chirality Q o := by
   simp [chirality_eq_neg_volumeElement]
@@ -250,22 +279,22 @@ theorem involute_chirality : involute (chirality Q o) = chirality Q o := by
   norm_num [chirality_eq_neg_volumeElement]
 
 omit hQ in
-/-- `Γ x = involute(x) Γ` for every Clifford element `x`: the chirality element commutes with
-even elements and anticommutes with odd ones. -/
+/-- $`\Gamma x = \operatorname{involute}(x) \Gamma` for every Clifford element {lean}`x`: the
+chirality element commutes with even elements and anticommutes with odd ones. -/
 theorem chirality_mul (x : CliffordAlgebra Q) :
     chirality Q o * x = involute x * chirality Q o := by
   rw [chirality_eq_neg_volumeElement, neg_mul, mul_neg,
     volumeElement_mul_eq_involute_mul o (by decide)]
 
 omit hQ in
-/-- **Even Clifford elements commute with the chirality element.** -/
+/-- *Even Clifford elements commute with the chirality element.* -/
 theorem commute_chirality_of_mem_even {x : CliffordAlgebra Q} (hx : x ∈ evenOdd Q 0) :
     Commute (chirality Q o) x := by
   rw [Commute, SemiconjBy, chirality_mul o, involute_eq_of_mem_even hx]
 
 omit hQ in
-/-- **Two-forms commute with the chirality element**, since `Γ` anticommutes with each of the two
-generators in a bivector. -/
+/-- *Two-forms commute with the chirality element*, since $`\Gamma` anticommutes with each of the
+two generators in a bivector. -/
 theorem commute_chirality_bivectorExterior (x : ⋀[ℝ]^2 V) :
     Commute (chirality Q o) (bivectorExterior Q x) := by
   have hι : ∀ a b : V, chirality Q o * (ι Q a * ι Q b) = ι Q a * ι Q b * chirality Q o := by
@@ -281,8 +310,8 @@ theorem commute_chirality_bivectorExterior (x : ⋀[ℝ]^2 V) :
     rw [bivector_def, mul_smul_comm, smul_mul_assoc, mul_sub, sub_mul, hι, hι]
   exact (Subalgebra.mem_centralizer_iff ℝ).1 hmem _ rfl
 
-/-- For a two-element set `s` of frame indices, `e_s e_{sᶜ} = -ε Γ`, where `ε` is the shuffle
-sign of `s`. -/
+/-- For a two-element set {lean}`s` of frame indices, $`e_s e_{s^c} = -\varepsilon \Gamma`, where
+$`\varepsilon` is the shuffle sign of {lean}`s`. -/
 private theorem basis_mul_basis_compl (hcard : 2 + 2 = Fintype.card (Fin 4))
     (s : powersetCard (Fin 4) 2) :
     basis Q (frame o).toBasis s * basis Q (frame o).toBasis (powersetCard.compl hcard s) =
@@ -301,8 +330,8 @@ private theorem basis_mul_basis_compl (hcard : 2 + 2 = Fintype.card (Fin 4))
     chirality_eq_neg_volumeElement, volumeElement_eq_basis o (frame o) (frame_orientation o),
     neg_neg]
 
-/-- **The self-duality relation**: the Clifford action of the Hodge dual of a two-form is the
-chirality element times the action of the two-form, `c₂(⋆α) = Γ c₂(α)`. -/
+/-- *The self-duality relation*: the Clifford action of the Hodge dual of a two-form is the
+chirality element times the action of the two-form, $`c_2(\star\alpha) = \Gamma c_2(\alpha)`. -/
 theorem bivectorExterior_hodgeStar (hkl : 2 + 2 = finrank ℝ V) (x : ⋀[ℝ]^2 V) :
     bivectorExterior Q (o.hodgeStar hkl x) = chirality Q o * bivectorExterior Q x := by
   set b := frame o
@@ -332,14 +361,17 @@ theorem bivectorExterior_hodgeStar (hkl : 2 + 2 = finrank ℝ V) (x : ⋀[ℝ]^2
       simp only [smul_neg, neg_neg, smul_smul]
     _ = chirality Q o * A := by rw [Int.units_mul_self, one_smul, hcomm]
 
-/-- An anti-self-dual two-form `α`, `⋆α = -α`, satisfies `c₂(α) Γ = -c₂(α)`. -/
+/-- An anti-self-dual two-form $`\alpha`, $`\star\alpha = -\alpha`, satisfies
+$`c_2(\alpha) \Gamma = -c_2(\alpha)`.
+-/
 theorem bivectorExterior_mul_chirality_of_hodgeStar_eq_neg (hkl : 2 + 2 = finrank ℝ V)
     {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = -x) :
     bivectorExterior Q x * chirality Q o = -bivectorExterior Q x := by
   rw [← (commute_chirality_bivectorExterior o x).eq, ← bivectorExterior_hodgeStar o hQ hkl,
     hx, map_neg]
 
-/-- A self-dual two-form `α`, `⋆α = α`, satisfies `c₂(α) Γ = c₂(α)`. -/
+/-- A self-dual two-form $`\alpha`, $`\star\alpha = \alpha`, satisfies
+$`c_2(\alpha) \Gamma = c_2(\alpha)`. -/
 theorem bivectorExterior_mul_chirality_of_hodgeStar_eq_self (hkl : 2 + 2 = finrank ℝ V)
     {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = x) :
     bivectorExterior Q x * chirality Q o = bivectorExterior Q x := by
@@ -347,7 +379,7 @@ theorem bivectorExterior_mul_chirality_of_hodgeStar_eq_self (hkl : 2 + 2 = finra
 
 /-! ### The anticommutator of two two-forms -/
 
-/-- `e_s` anticommutes with the generators `c(e_i)` it contains. -/
+/-- $`e_s` anticommutes with the generators $`c(e_i)` it contains. -/
 private theorem basis_frame_mul_ι_of_mem (s : powersetCard (Fin 4) 2) {i : Fin 4}
     (hi : i ∈ s.val) : basis Q (frame o).toBasis s * ι Q (frame o i) =
       -(ι Q (frame o i) * basis Q (frame o).toBasis s) := by
@@ -355,7 +387,7 @@ private theorem basis_frame_mul_ι_of_mem (s : powersetCard (Fin 4) 2) {i : Fin 
     powersetCard.mem_iff.1 s.property]
   simp
 
-/-- `e_s` commutes with the generators `c(e_i)` it does not contain. -/
+/-- $`e_s` commutes with the generators $`c(e_i)` it does not contain. -/
 private theorem basis_frame_mul_ι_of_notMem (s : powersetCard (Fin 4) 2) {i : Fin 4}
     (hi : i ∉ s.val) : basis Q (frame o).toBasis s * ι Q (frame o i) =
       ι Q (frame o i) * basis Q (frame o).toBasis s := by
@@ -363,8 +395,8 @@ private theorem basis_frame_mul_ι_of_notMem (s : powersetCard (Fin 4) 2) {i : F
     powersetCard.mem_iff.1 s.property]
   simp
 
-/-- `e_t` commutes with `e_s` when `s` and `t` are disjoint, since each generator of `e_t` is
-absent from `s`. -/
+/-- $`e_t` commutes with $`e_s` when {lean}`s` and {lean}`t` are disjoint, since each generator of
+$`e_t` is absent from {lean}`s`. -/
 private theorem basis_frame_mul_comm_of_disjoint {s t : powersetCard (Fin 4) 2}
     (hdisj : Disjoint s.val t.val) :
     basis Q (frame o).toBasis t * basis Q (frame o).toBasis s =
@@ -376,7 +408,7 @@ private theorem basis_frame_mul_comm_of_disjoint {s t : powersetCard (Fin 4) 2}
   rw [ht, mul_assoc, ← basis_frame_mul_ι_of_notMem o hQ s hl, ← mul_assoc,
     ← basis_frame_mul_ι_of_notMem o hQ s hk, mul_assoc]
 
-/-- `e_s` anticommutes with `e_t` when `t` shares exactly one index with `s`. -/
+/-- $`e_s` anticommutes with $`e_t` when {lean}`t` shares exactly one index with {lean}`s`. -/
 private theorem basis_frame_mul_anticomm_of_one_shared {s t : powersetCard (Fin 4) 2}
     (hts : ¬ t.val ⊆ s.val) (hdisj : ¬ Disjoint s.val t.val) :
     basis Q (frame o).toBasis s * basis Q (frame o).toBasis t =
@@ -398,7 +430,8 @@ private theorem basis_frame_mul_anticomm_of_one_shared {s t : powersetCard (Fin 
   · rw [(hj.mul_right hi).eq, mul_neg, neg_mul]
   · exact absurd his hjs
 
-/-- The anticommutator formula on the orthonormal basis `e_s` of `⋀² V` induced by the frame. -/
+/-- The anticommutator formula on the orthonormal basis $`e_s` of $`\bigwedge^2 V` induced by the
+frame. -/
 private theorem bivectorExterior_basis_mul_add_swap (hkl : 2 + 2 = finrank ℝ V)
     (s t : powersetCard (Fin 4) 2) :
     bivectorExterior Q ((frame o).toBasis.exteriorPower 2 s) *
@@ -450,9 +483,10 @@ private theorem bivectorExterior_basis_mul_add_swap (hkl : 2 + 2 = finrank ℝ V
   rw [ite_eq_right hst, ite_eq_right hct, basis_frame_mul_anticomm_of_one_shared o hQ hts hdisj]
   simp
 
-/-- **The anticommutator of two two-forms** in the Clifford algebra of an oriented four-space:
-`c₂(α) c₂(β) + c₂(β) c₂(α) = -2 ⟪α, β⟫ - 2 ⟪⋆α, β⟫ Γ`. Since `α ∧ β = ⟪⋆α, β⟫ vol`, the
-coefficient of `Γ` is minus twice the volume of `α ∧ β`. -/
+/-- *The anticommutator of two two-forms* in the Clifford algebra of an oriented four-space:
+$`c_2(\alpha) c_2(\beta) + c_2(\beta) c_2(\alpha) = -2 \langle \alpha, \beta \rangle - 2 \langle \star\alpha, \beta \rangle \Gamma`.
+Since $`\alpha \land \beta = \langle \star\alpha, \beta \rangle \operatorname{vol}`, the coefficient
+of $`\Gamma` is minus twice the volume of $`\alpha \land \beta`. -/
 theorem bivectorExterior_mul_bivectorExterior_add_swap (hkl : 2 + 2 = finrank ℝ V)
     (x y : ⋀[ℝ]^2 V) :
     bivectorExterior Q x * bivectorExterior Q y + bivectorExterior Q y * bivectorExterior Q x =
@@ -483,7 +517,8 @@ theorem bivectorExterior_mul_bivectorExterior_add_swap (hkl : 2 + 2 = finrank �
   simp only [B, LinearMap.mk₂_apply, LinearMap.zero_apply, sub_eq_zero] at h
   rw [h, Algebra.algebraMap_eq_smul_one]
 
-/-- **The square of a two-form**: `c₂(α)² = -‖α‖² - ⟪⋆α, α⟫ Γ`. -/
+/-- *The square of a two-form*:
+$`c_2(\alpha)^2 = -\|\alpha\|^2 - \langle \star\alpha, \alpha \rangle \Gamma`. -/
 theorem bivectorExterior_mul_self (hkl : 2 + 2 = finrank ℝ V) (x : ⋀[ℝ]^2 V) :
     bivectorExterior Q x * bivectorExterior Q x =
       algebraMap ℝ (CliffordAlgebra Q) (-‖x‖ ^ 2) - ⟪o.hodgeStar hkl x, x⟫ • chirality Q o := by
@@ -494,8 +529,9 @@ theorem bivectorExterior_mul_self (hkl : 2 + 2 = finrank ℝ V) (x : ⋀[ℝ]^2 
   simp only [two_smul, h]
   module
 
-/-- For a self-dual two-form `α`, `⋆α = α`, the anticommutator is
-`c₂(α) c₂(β) + c₂(β) c₂(α) = -2 ⟪α, β⟫ (1 + Γ)`. -/
+/-- For a self-dual two-form $`\alpha`, $`\star\alpha = \alpha`, the anticommutator is
+$`c_2(\alpha) c_2(\beta) + c_2(\beta) c_2(\alpha) = -2 \langle \alpha, \beta \rangle (1 + \Gamma)`.
+-/
 theorem bivectorExterior_mul_bivectorExterior_add_swap_of_hodgeStar_eq_self
     (hkl : 2 + 2 = finrank ℝ V) {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = x) (y : ⋀[ℝ]^2 V) :
     bivectorExterior Q x * bivectorExterior Q y + bivectorExterior Q y * bivectorExterior Q x =
@@ -503,8 +539,9 @@ theorem bivectorExterior_mul_bivectorExterior_add_swap_of_hodgeStar_eq_self
   rw [bivectorExterior_mul_bivectorExterior_add_swap o hQ hkl, hx, Algebra.algebraMap_eq_smul_one]
   module
 
-/-- For an anti-self-dual two-form `α`, `⋆α = -α`, the anticommutator is
-`c₂(α) c₂(β) + c₂(β) c₂(α) = -2 ⟪α, β⟫ (1 - Γ)`. -/
+/-- For an anti-self-dual two-form $`\alpha`, $`\star\alpha = -\alpha`, the anticommutator is
+$`c_2(\alpha) c_2(\beta) + c_2(\beta) c_2(\alpha) = -2 \langle \alpha, \beta \rangle (1 - \Gamma)`.
+-/
 theorem bivectorExterior_mul_bivectorExterior_add_swap_of_hodgeStar_eq_neg
     (hkl : 2 + 2 = finrank ℝ V) {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = -x) (y : ⋀[ℝ]^2 V) :
     bivectorExterior Q x * bivectorExterior Q y + bivectorExterior Q y * bivectorExterior Q x =
@@ -515,8 +552,8 @@ theorem bivectorExterior_mul_bivectorExterior_add_swap_of_hodgeStar_eq_neg
 
 variable {S : Type*} [AddCommGroup S] [Module (CliffordAlgebra Q) S]
 
-/-- **Anti-self-dual two-forms annihilate positive spinors**: if `Γ ψ = ψ` and `⋆α = -α`, then
-`c₂(α) ψ = 0`. -/
+/-- *Anti-self-dual two-forms annihilate positive spinors*: if $`\Gamma \psi = \psi` and
+$`\star\alpha = -\alpha`, then $`c_2(\alpha) \psi = 0`. -/
 theorem bivectorExterior_smul_eq_zero_of_hodgeStar_eq_neg (hkl : 2 + 2 = finrank ℝ V)
     {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = -x) {ψ : S} (hψ : chirality Q o • ψ = ψ) :
     bivectorExterior Q x • ψ = 0 := by
@@ -527,8 +564,8 @@ theorem bivectorExterior_smul_eq_zero_of_hodgeStar_eq_neg (hkl : 2 + 2 = finrank
   conv_lhs => rw [← hψ, smul_smul, bivectorExterior_mul_chirality_of_hodgeStar_eq_neg o hQ hkl hx]
   rw [neg_smul]
 
-/-- **Self-dual two-forms annihilate negative spinors**: if `Γ ψ = -ψ` and `⋆α = α`, then
-`c₂(α) ψ = 0`. -/
+/-- *Self-dual two-forms annihilate negative spinors*: if $`\Gamma \psi = -\psi` and
+$`\star\alpha = \alpha`, then $`c_2(\alpha) \psi = 0`. -/
 theorem bivectorExterior_smul_eq_zero_of_hodgeStar_eq_self (hkl : 2 + 2 = finrank ℝ V)
     {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = x) {ψ : S} (hψ : chirality Q o • ψ = -ψ) :
     bivectorExterior Q x • ψ = 0 := by
@@ -543,8 +580,10 @@ section RealModule
 
 variable [Module ℝ S] [IsScalarTower ℝ (CliffordAlgebra Q) S]
 
-/-- **Self-dual two-forms anticommute on positive spinors up to their inner product**: if
-`Γ ψ = ψ` and `⋆α = α`, then `c₂(α) c₂(β) ψ + c₂(β) c₂(α) ψ = -4 ⟪α, β⟫ ψ`. -/
+/-- *Self-dual two-forms anticommute on positive spinors up to their inner product*: if
+$`\Gamma \psi = \psi` and $`\star\alpha = \alpha`, then
+$`c_2(\alpha) c_2(\beta) \psi + c_2(\beta) c_2(\alpha) \psi = -4 \langle \alpha, \beta \rangle \psi`.
+-/
 theorem bivectorExterior_smul_bivectorExterior_smul_add_swap_of_hodgeStar_eq_self
     (hkl : 2 + 2 = finrank ℝ V) {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = x) (y : ⋀[ℝ]^2 V)
     {ψ : S} (hψ : chirality Q o • ψ = ψ) :
@@ -556,8 +595,10 @@ theorem bivectorExterior_smul_bivectorExterior_smul_add_swap_of_hodgeStar_eq_sel
     add_smul, one_smul, hψ, ← two_smul ℝ ψ, smul_smul]
   ring_nf
 
-/-- **Anti-self-dual two-forms anticommute on negative spinors up to their inner product**: if
-`Γ ψ = -ψ` and `⋆α = -α`, then `c₂(α) c₂(β) ψ + c₂(β) c₂(α) ψ = -4 ⟪α, β⟫ ψ`. -/
+/-- *Anti-self-dual two-forms anticommute on negative spinors up to their inner product*: if
+$`\Gamma \psi = -\psi` and $`\star\alpha = -\alpha`, then
+$`c_2(\alpha) c_2(\beta) \psi + c_2(\beta) c_2(\alpha) \psi = -4 \langle \alpha, \beta \rangle \psi`.
+-/
 theorem bivectorExterior_smul_bivectorExterior_smul_add_swap_of_hodgeStar_eq_neg
     (hkl : 2 + 2 = finrank ℝ V) {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = -x) (y : ⋀[ℝ]^2 V)
     {ψ : S} (hψ : chirality Q o • ψ = -ψ) :
@@ -569,8 +610,8 @@ theorem bivectorExterior_smul_bivectorExterior_smul_add_swap_of_hodgeStar_eq_neg
     sub_smul, one_smul, hψ, sub_neg_eq_add, ← two_smul ℝ ψ, smul_smul]
   ring_nf
 
-/-- A self-dual two-form squares to `-2 ‖α‖²` on positive spinors: if `Γ ψ = ψ` and `⋆α = α`,
-then `c₂(α) c₂(α) ψ = -2 ‖α‖² ψ`. -/
+/-- A self-dual two-form squares to $`-2 \|\alpha\|^2` on positive spinors: if $`\Gamma \psi = \psi`
+and $`\star\alpha = \alpha`, then $`c_2(\alpha) c_2(\alpha) \psi = -2 \|\alpha\|^2 \psi`. -/
 theorem bivectorExterior_smul_bivectorExterior_smul_self_of_hodgeStar_eq_self
     (hkl : 2 + 2 = finrank ℝ V) {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = x) {ψ : S}
     (hψ : chirality Q o • ψ = ψ) :
@@ -579,8 +620,9 @@ theorem bivectorExterior_smul_bivectorExterior_smul_self_of_hodgeStar_eq_self
     smul_assoc, hψ, algebraMap_smul]
   module
 
-/-- An anti-self-dual two-form squares to `-2 ‖α‖²` on negative spinors: if `Γ ψ = -ψ` and
-`⋆α = -α`, then `c₂(α) c₂(α) ψ = -2 ‖α‖² ψ`. -/
+/-- An anti-self-dual two-form squares to $`-2 \|\alpha\|^2` on negative spinors: if
+$`\Gamma \psi = -\psi` and $`\star\alpha = -\alpha`, then
+$`c_2(\alpha) c_2(\alpha) \psi = -2 \|\alpha\|^2 \psi`. -/
 theorem bivectorExterior_smul_bivectorExterior_smul_self_of_hodgeStar_eq_neg
     (hkl : 2 + 2 = finrank ℝ V) {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = -x) {ψ : S}
     (hψ : chirality Q o • ψ = -ψ) :
@@ -590,8 +632,8 @@ theorem bivectorExterior_smul_bivectorExterior_smul_self_of_hodgeStar_eq_neg
   module
 
 omit [Module ℝ S] [IsScalarTower ℝ (CliffordAlgebra Q) S] in
-/-- **Self-dual two-forms act faithfully on every nonzero positive spinor**: if `Γ ψ = ψ`,
-`ψ ≠ 0` and `⋆α = α`, then `c₂(α) ψ = 0` only for `α = 0`. -/
+/-- *Self-dual two-forms act faithfully on every nonzero positive spinor*: if $`\Gamma \psi = \psi`,
+$`\psi \ne 0` and $`\star\alpha = \alpha`, then $`c_2(\alpha) \psi = 0` only for $`\alpha = 0`. -/
 theorem bivectorExterior_smul_eq_zero_iff_of_hodgeStar_eq_self (hkl : 2 + 2 = finrank ℝ V)
     {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = x) {ψ : S} (hψ : chirality Q o • ψ = ψ)
     (hψ₀ : ψ ≠ 0) :
@@ -604,8 +646,9 @@ theorem bivectorExterior_smul_eq_zero_iff_of_hodgeStar_eq_self (hkl : 2 + 2 = fi
   simpa [hψ₀] using hsq
 
 omit [Module ℝ S] [IsScalarTower ℝ (CliffordAlgebra Q) S] in
-/-- **Anti-self-dual two-forms act faithfully on every nonzero negative spinor**: if
-`Γ ψ = -ψ`, `ψ ≠ 0` and `⋆α = -α`, then `c₂(α) ψ = 0` only for `α = 0`. -/
+/-- *Anti-self-dual two-forms act faithfully on every nonzero negative spinor*: if
+$`\Gamma \psi = -\psi`, $`\psi \ne 0` and $`\star\alpha = -\alpha`, then $`c_2(\alpha) \psi = 0`
+only for $`\alpha = 0`. -/
 theorem bivectorExterior_smul_eq_zero_iff_of_hodgeStar_eq_neg (hkl : 2 + 2 = finrank ℝ V)
     {x : ⋀[ℝ]^2 V} (hx : o.hodgeStar hkl x = -x) {ψ : S} (hψ : chirality Q o • ψ = -ψ)
     (hψ₀ : ψ ≠ 0) :
@@ -626,34 +669,36 @@ section HalfSpinors
 variable {K W : Type*} [CommRing K] [Algebra ℝ K] [AddCommGroup W] [Module K W] [Module ℝ W]
   [IsScalarTower ℝ K W] (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End K W)
 
-/-- The positive half-spinors `W⁺ = {ψ | Γ ψ = ψ}` of a Clifford module `W`. -/
+/-- The positive half-spinors $`W^+ = \{\psi \mid \Gamma \psi = \psi\}` of a Clifford module
+{lean}`W`. -/
 def positiveHalfSpinors : Submodule K W :=
   Module.End.eigenspace (ρ (chirality Q o)) 1
 
-/-- The positive half-spinors are the `1`-eigenspace of `Γ`, the space on which the half-spin
-representations with `ε = 1` act. -/
+/-- The positive half-spinors are the $`1`-eigenspace of $`\Gamma`, the space on which the half-spin
+representations with $`\varepsilon = 1` act. -/
 theorem positiveHalfSpinors_eq_eigenspace :
     positiveHalfSpinors o ρ = Module.End.eigenspace (ρ (chirality Q o)) 1 :=
   (rfl)
 
 variable {o ρ} in
-/-- A vector is a positive half-spinor exactly when `Γ ψ = ψ`. -/
+/-- A vector is a positive half-spinor exactly when $`\Gamma \psi = \psi`. -/
 @[simp]
 theorem mem_positiveHalfSpinors {ψ : W} :
     ψ ∈ positiveHalfSpinors o ρ ↔ ρ (chirality Q o) ψ = ψ := by
   simp [positiveHalfSpinors]
 
-/-- Clifford elements commuting with `Γ`, such as two-forms, preserve `W⁺`. -/
+/-- Clifford elements commuting with $`\Gamma`, such as two-forms, preserve $`W^+`. -/
 theorem mapsTo_positiveHalfSpinors {a : CliffordAlgebra Q} (ha : Commute (chirality Q o) a) :
     ∀ ψ ∈ positiveHalfSpinors o ρ, ρ a ψ ∈ positiveHalfSpinors o ρ := fun _ hψ ↦
   Module.End.mapsTo_genEigenspace_of_comm (ha.map ρ) 1 1 hψ
 
 variable {o ρ} in
-/-- **Solutions of a differentiated eigenvalue equation are positive.** If `ω` is self-dual, `u₀`
-is a positive half-spinor and `c₂(x) u₀ + c₂(ω) ψ = μ ψ` for a scalar `μ` that is not a zero
-divisor on `W`, then `ψ` is a positive half-spinor. Applied to the derivative of the eigenvalue
-equation of a section `u₀` of an eigenline of `c₂(ω)` in `W⁺`, this shows that the derivatives of
-`u₀` stay positive, with no parallel chirality element assumed. -/
+/-- *Solutions of a differentiated eigenvalue equation are positive.* If {lean}`ω` is self-dual,
+{lean}`u₀` is a positive half-spinor and $`c_2(x) u_0 + c_2(\omega) \psi = \mu \psi` for a scalar
+{lean}`μ` that is not a zero divisor on {lean}`W`, then {lean}`ψ` is a positive half-spinor. Applied
+to the derivative of the eigenvalue equation of a section {lean}`u₀` of an eigenline of
+$`c_2(\omega)` in $`W^+`, this shows that the derivatives of {lean}`u₀` stay positive, with no
+parallel chirality element assumed. -/
 theorem mem_positiveHalfSpinors_of_bivectorExterior_apply_add_eq
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hkl : 2 + 2 = finrank ℝ V) {ω x : ⋀[ℝ]^2 V}
     (hω : o.hodgeStar hkl ω = ω) {u₀ ψ : W} (hu₀ : u₀ ∈ positiveHalfSpinors o ρ) {μ : K}
@@ -681,9 +726,9 @@ section Naturality
 variable {V' : Type*} [NormedAddCommGroup V'] [InnerProductSpace ℝ V'] {Q' : QuadraticForm ℝ V'}
   [Fact (finrank ℝ V' = 4)]
 
-/-- **Naturality of the chirality element**: when `Q v = -‖v‖²` and `Q' v = -‖v‖²`, the algebra
-map induced by an isometry `e` of the quadratic forms sends the chirality element of `o` to that
-of the transported orientation. -/
+/-- *Naturality of the chirality element*: when $`Q(v) = -\|v\|^2` and $`Q'(v) = -\|v\|^2`, the
+algebra map induced by an isometry {lean}`e` of the quadratic forms sends the chirality element of
+{lean}`o` to that of the transported orientation. -/
 theorem map_chirality (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hQ' : ∀ v, Q' v = -‖v‖ ^ 2)
     (e : Q.IsometryEquiv Q') :
     map e.toIsometry (chirality Q o) = chirality Q' (o.map (Fin 4) e.toLinearEquiv) := by
@@ -701,10 +746,11 @@ variable {K W W' : Type*} [CommRing K] [Algebra ℝ K] [AddCommGroup W] [Module 
   (ρ' : CliffordAlgebra Q' →ₐ[ℝ] Module.End K W')
 
 variable {o ρ o' ρ'} in
-/-- A map `U` of Clifford modules that intertwines the generators along an orientation-preserving
-linear isometry `f`, `U c(v) = c(f v) U`, intertwines the chirality elements: `U Γ = Γ' U`. No
-normalization of the quadratic forms is needed: unless `U = 0`, the intertwining forces
-`Q' (f v) = Q v` (`CliffordAlgebra.map_app_of_forall_ι`). -/
+/-- A map {lean}`U` of Clifford modules that intertwines the generators along an
+orientation-preserving linear isometry {lean}`f`, $`U c(v) = c(f(v)) U`, intertwines the chirality
+elements: $`U \Gamma = \Gamma' U`. No normalization of the quadratic forms is needed: unless
+$`U = 0`, the intertwining forces {lean}`∀ v, Q' (f v) = Q v`
+({name}`CliffordAlgebra.map_app_of_forall_ι`). -/
 theorem comp_chirality_eq_chirality_comp
     {f : V ≃ₗᵢ[ℝ] V'} (ho : o.map (Fin 4) f.toLinearEquiv = o')
     {U : W →ₗ[K] W'} (hU : ∀ v, U ∘ₗ ρ (ι Q v) = ρ' (ι Q' (f v)) ∘ₗ U) :
@@ -719,10 +765,10 @@ theorem comp_chirality_eq_chirality_comp
     chirality_eq_neg_volumeElement, chirality_eq_neg_volumeElement, map_neg,
     map_volumeElement o e fun v ↦ f.norm_map v, ← ho]
 
-/-- An equivalence `U` of Clifford modules that intertwines the chirality elements, `U Γ = Γ' U`,
-restricts to an equivalence of the positive half-spinors `W⁺ ≃ W'⁺`. By
-`CliffordAlgebra.comp_chirality_eq_chirality_comp`, this applies to every equivalence that
-intertwines the generators along an orientation-preserving isometry. -/
+/-- An equivalence {lean}`U` of Clifford modules that intertwines the chirality elements,
+$`U \Gamma = \Gamma' U`, restricts to an equivalence of the positive half-spinors
+$`W^+ \simeq W'^+`. By {name}`CliffordAlgebra.comp_chirality_eq_chirality_comp`, this applies to
+every equivalence that intertwines the generators along an orientation-preserving isometry. -/
 def positiveHalfSpinorsEquiv (U : W ≃ₗ[K] W')
     (hU : U.toLinearMap ∘ₗ ρ (chirality Q o) = ρ' (chirality Q' o') ∘ₗ U.toLinearMap) :
     positiveHalfSpinors o ρ ≃ₗ[K] positiveHalfSpinors o' ρ' :=
@@ -733,7 +779,7 @@ def positiveHalfSpinorsEquiv (U : W ≃ₗ[K] W')
     simp only [Submodule.mem_map_equiv, mem_positiveHalfSpinors]
     rw [← h, U.eq_symm_apply]
 
-/-- The restriction of `U` to the positive half-spinors is `U`. -/
+/-- The restriction of {lean}`U` to the positive half-spinors is {lean}`U`. -/
 @[simp]
 theorem coe_positiveHalfSpinorsEquiv_apply (U : W ≃ₗ[K] W')
     (hU : U.toLinearMap ∘ₗ ρ (chirality Q o) = ρ' (chirality Q' o') ∘ₗ U.toLinearMap)
@@ -741,7 +787,7 @@ theorem coe_positiveHalfSpinorsEquiv_apply (U : W ≃ₗ[K] W')
     (positiveHalfSpinorsEquiv o ρ o' ρ' U hU ψ : W') = U ψ :=
   (rfl)
 
-/-- The inverse of the restriction of `U` to the positive half-spinors is `U⁻¹`. -/
+/-- The inverse of the restriction of {lean}`U` to the positive half-spinors is $`U^{-1}`. -/
 @[simp]
 theorem coe_positiveHalfSpinorsEquiv_symm_apply (U : W ≃ₗ[K] W')
     (hU : U.toLinearMap ∘ₗ ρ (chirality Q o) = ρ' (chirality Q' o') ∘ₗ U.toLinearMap)
@@ -761,11 +807,11 @@ variable {K W W' : Type*} [CommRing K] [Algebra ℝ K] [AddCommGroup W] [Module 
   {σ : K →+* K}
 
 variable {o} in
-/-- A semilinear map `U` of Clifford modules over the same quadratic space, whose twist `σ` fixes
-the real scalars and which commutes with the generators, `U (c(v) w) = c(v) (U w)`, maps the
-`ε`-eigenspace of the chirality element `Γ` to its `σ ε`-eigenspace. For complex modules `U` can
-be conjugate-linear, as for charge conjugation of spinors; it then preserves the half-spinors
-`W^±`, the eigenspaces for the real eigenvalues `±1`. -/
+/-- A semilinear map {lean}`U` of Clifford modules over the same quadratic space, whose twist
+{lean}`σ` fixes the real scalars and which commutes with the generators, $`U(c(v) w) = c(v) (U(w))`,
+maps the {lean}`ε`-eigenspace of the chirality element $`\Gamma` to its {lean}`σ ε`-eigenspace. For
+complex modules {lean}`U` can be conjugate-linear, as for charge conjugation of spinors; it then
+preserves the half-spinors $`W^\pm`, the eigenspaces for the real eigenvalues $`\pm1`. -/
 theorem map_mem_eigenspace_chirality (hσ : ∀ r : ℝ, σ (algebraMap ℝ K r) = algebraMap ℝ K r)
     {U : W →ₛₗ[σ] W'} (hU : ∀ v w, U (ρ (ι Q v) w) = ρ' (ι Q v) (U w)) {ε : K} {w : W}
     (hw : w ∈ Module.End.eigenspace (ρ (chirality Q o)) ε) :
@@ -774,10 +820,10 @@ theorem map_mem_eigenspace_chirality (hσ : ∀ r : ℝ, σ (algebraMap ℝ K r)
   rw [← map_apply_of_forall_ιₛₗ hσ hU, hw, map_smulₛₗ]
 
 variable {o} in
-/-- A semilinear map `U` of Clifford modules over the same quadratic space, whose twist `σ` fixes
-the real scalars and which commutes with the generators, `U (c(v) w) = c(v) (U w)`, maps positive
-half-spinors to positive half-spinors. For complex modules `U` can be conjugate-linear, as for
-charge conjugation of spinors. -/
+/-- A semilinear map {lean}`U` of Clifford modules over the same quadratic space, whose twist
+{lean}`σ` fixes the real scalars and which commutes with the generators, $`U(c(v) w) = c(v) (U(w))`,
+maps positive half-spinors to positive half-spinors. For complex modules {lean}`U` can be
+conjugate-linear, as for charge conjugation of spinors. -/
 theorem map_mem_positiveHalfSpinors (hσ : ∀ r : ℝ, σ (algebraMap ℝ K r) = algebraMap ℝ K r)
     {U : W →ₛₗ[σ] W'} (hU : ∀ v w, U (ρ (ι Q v) w) = ρ' (ι Q v) (U w)) {w : W}
     (hw : w ∈ positiveHalfSpinors o ρ) : U w ∈ positiveHalfSpinors o ρ' := by
@@ -793,10 +839,11 @@ variable {W W' : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [Normed
   (ρ' : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W') (j : W ≃ₗᵢ⋆[ℂ] W')
   (hj : ∀ v w, j (ρ (ι Q v) w) = ρ' (ι Q v) (j w))
 
-/-- **Charge conjugation of the eigenspaces of `Γ`**: a conjugate-linear isometric equivalence
-`j` of Hermitian Clifford modules commuting with Clifford multiplication restricts to a
-conjugate-linear isometric equivalence `W^ε ≃ W'^ε'` from the `ε`-eigenspace of the chirality
-element to its `ε'`-eigenspace, for `ε' = conj ε`. -/
+/-- *Charge conjugation of the eigenspaces of $`\Gamma`*: a conjugate-linear isometric equivalence
+{lean}`j` of Hermitian Clifford modules commuting with Clifford multiplication restricts to a
+conjugate-linear isometric equivalence $`W^\varepsilon \simeq {W'}^{\varepsilon'}` from the
+{lean}`ε`-eigenspace of the chirality element to its {lean}`ε'`-eigenspace, for
+$`\varepsilon' = \operatorname{conj}(\varepsilon)`. -/
 def eigenspaceChiralityConjEquiv {ε ε' : ℂ} (hε : starRingEnd ℂ ε = ε') :
     Module.End.eigenspace (ρ (chirality Q o)) ε ≃ₗᵢ⋆[ℂ]
       Module.End.eigenspace (ρ' (chirality Q o)) ε' where
@@ -813,35 +860,35 @@ def eigenspaceChiralityConjEquiv {ε ε' : ℂ} (hε : starRingEnd ℂ ε = ε')
   right_inv ψ := Subtype.ext (j.apply_symm_apply ψ)
   norm_map' ψ := j.norm_map (ψ : W)
 
-/-- The restriction of `j` to the eigenspaces of `Γ` is `j`. -/
+/-- The restriction of {lean}`j` to the eigenspaces of $`\Gamma` is {lean}`j`. -/
 @[simp]
 theorem coe_eigenspaceChiralityConjEquiv_apply {ε ε' : ℂ} (hε : starRingEnd ℂ ε = ε')
     (ψ : Module.End.eigenspace (ρ (chirality Q o)) ε) :
     (eigenspaceChiralityConjEquiv o ρ ρ' j hj hε ψ : W') = j ψ :=
   (rfl)
 
-/-- The inverse of the restriction of `j` to the eigenspaces of `Γ` is `j⁻¹`. -/
+/-- The inverse of the restriction of {lean}`j` to the eigenspaces of $`\Gamma` is $`j^{-1}`. -/
 @[simp]
 theorem coe_eigenspaceChiralityConjEquiv_symm_apply {ε ε' : ℂ} (hε : starRingEnd ℂ ε = ε')
     (ψ : Module.End.eigenspace (ρ' (chirality Q o)) ε') :
     ((eigenspaceChiralityConjEquiv o ρ ρ' j hj hε).symm ψ : W) = j.symm ψ :=
   (rfl)
 
-/-- **Charge conjugation of positive half-spinors**: a conjugate-linear isometric equivalence `j`
-of Hermitian Clifford modules commuting with Clifford multiplication restricts to a
-conjugate-linear isometric equivalence `W⁺ ≃ W'⁺` of the positive half-spinors. This is the case
-`ε = 1` of `CliffordAlgebra.eigenspaceChiralityConjEquiv`. -/
+/-- *Charge conjugation of positive half-spinors*: a conjugate-linear isometric equivalence
+{lean}`j` of Hermitian Clifford modules commuting with Clifford multiplication restricts to a
+conjugate-linear isometric equivalence $`W^+ \simeq W'^+` of the positive half-spinors. This is the
+case $`\varepsilon = 1` of {name}`CliffordAlgebra.eigenspaceChiralityConjEquiv`. -/
 def positiveHalfSpinorsConjEquiv :
     positiveHalfSpinors o ρ ≃ₗᵢ⋆[ℂ] positiveHalfSpinors o ρ' :=
   eigenspaceChiralityConjEquiv o ρ ρ' j hj (map_one _)
 
-/-- The restriction of `j` to the positive half-spinors is `j`. -/
+/-- The restriction of {lean}`j` to the positive half-spinors is {lean}`j`. -/
 @[simp]
 theorem coe_positiveHalfSpinorsConjEquiv_apply (ψ : positiveHalfSpinors o ρ) :
     (positiveHalfSpinorsConjEquiv o ρ ρ' j hj ψ : W') = j ψ :=
   (rfl)
 
-/-- The inverse of the restriction of `j` to the positive half-spinors is `j⁻¹`. -/
+/-- The inverse of the restriction of {lean}`j` to the positive half-spinors is $`j^{-1}`. -/
 @[simp]
 theorem coe_positiveHalfSpinorsConjEquiv_symm_apply (ψ : positiveHalfSpinors o ρ') :
     ((positiveHalfSpinorsConjEquiv o ρ ρ' j hj).symm ψ : W) = j.symm ψ :=

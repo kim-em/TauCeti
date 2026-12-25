@@ -10,44 +10,48 @@ public import TauCeti.Algebra.Lie.Weights.Casimir
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Dimension
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Coordinates
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.LeftRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan weights of the adjoint Clifford lift
 
-Let `L` be a finite-dimensional Lie algebra with nondegenerate Killing form and let `H` be a
+Let $`L` be a finite-dimensional Lie algebra with nondegenerate Killing form and let $`H` be a
 split Cartan subalgebra. The coordinate formula for the adjoint Clifford lift can be decomposed into
 opposite root-space projections:
 
-```text
+```
 adjointCliffordHom K L x =
   1 / 4 • ∑ χ, ∑ i, adjointBivector Q x (πχ (b i)) (π(-χ) (b* i)).
 ```
 
-For `h ∈ H`, the first projected vector is an eigenvector of `ad h`, so its bracket contributes
-the scalar `χ(h)`. This gives the Cartan-weight formula for the lift with the same `1 / 4`
-normalization.
+For $`h \in H`, the first projected vector is an eigenvector of $`\operatorname{ad}(h)`, so its
+bracket contributes the scalar $`\chi(h)`. This gives the Cartan-weight formula for the lift with
+the same $`1 / 4` normalization.
 
-The final two results concern Kostant's left-regular action on the Clifford algebra. If `y` lies
-in the root space of `χ`, then left multiplication by the Clifford generator `ι(y)` sends a
-simultaneous eigenvector of weight `μ` to one of weight `χ + μ`. This is a statement about the
-left-regular action, not the inner derivation action.
+The final two results concern Kostant's left-regular action on the Clifford algebra. If $`y` lies in
+the root space of $`\chi`, then left multiplication by the Clifford generator $`\iota(y)` sends a
+simultaneous eigenvector of weight $`\mu` to one of weight $`\chi + \mu`. This is a statement about
+the left-regular action, not the inner derivation action.
 
 ## Main results
 
-* `CliffordAlgebra.adjointCliffordHom_eq_sum_weight`: the adjoint lift split into opposite
+* {forward}`CliffordAlgebra.adjointCliffordHom_eq_sum_weight`: the adjoint lift split into opposite
   root-space projections.
-* `CliffordAlgebra.adjointCliffordHom_cartan_eq_sum_weight`: the Cartan specialization.
-* `CliffordAlgebra.adjointCliffordHom_cartan_eq_sum_posRoots`: the same lift regrouped over the
-  positive roots.
-* `CliffordAlgebra.kostant_lie_ι_mul_of_mem_rootSpace`: the pointwise weight-shift identity.
-* `CliffordAlgebra.mem_genWeightSpace_ι_mul_of_mem_rootSpace`: multiplication by a root
+* {forward}`CliffordAlgebra.adjointCliffordHom_cartan_eq_sum_weight`: the Cartan specialization.
+* {forward}`CliffordAlgebra.adjointCliffordHom_cartan_eq_sum_posRoots`: the same lift regrouped over
+  the positive roots.
+* {forward}`CliffordAlgebra.kostant_lie_ι_mul_of_mem_rootSpace`: the pointwise weight-shift
+  identity.
+* {forward}`CliffordAlgebra.mem_genWeightSpace_ι_mul_of_mem_rootSpace`: multiplication by a root
   generator raises Kostant weights.
 
 ## References
 
-* B. Kostant, *Clifford algebra analogue of the Hopf--Koszul--Samelson theorem*, Adv. Math. 125
+* B. Kostant, _Clifford algebra analogue of the Hopf--Koszul--Samelson theorem_, Adv. Math. 125
   (1997), 275--350.
-* E. Meinrenken, *Clifford Algebras and Lie Theory*, Springer Ergebnisse 58 (2013), Chapters
+* E. Meinrenken, _Clifford Algebras and Lie Theory_, Springer Ergebnisse 58 (2013), Chapters
   5--10.
 -/
 
@@ -68,8 +72,8 @@ variable {K : Type u} [Field K] [CharZero K]
   [LieModule.IsTriangularizable K H L]
 
 omit [CharZero K] in
-/-- The adjoint Clifford lift, decomposed using the `χ` and `-χ` projections of a basis and its
-Killing-dual basis. The coefficient is the quadratic normalization of the Killing form. -/
+/-- The adjoint Clifford lift, decomposed using the $`\chi` and $`-\chi` projections of a basis and
+its Killing-dual basis. The coefficient is the quadratic normalization of the Killing form. -/
 theorem adjointCliffordHom_eq_sum_weight
     {ι : Type w} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K L) (x : L) :
     adjointCliffordHom K L x =
@@ -82,8 +86,8 @@ theorem adjointCliffordHom_eq_sum_weight
   exact TauCeti.sum_apply_killingDualBasis_eq_sum_weight H
     (adjointBivector (TauCeti.LieAlgebra.killingQuadraticForm K L) x) b
 
-/-- For a Cartan element `h`, the `χ` summand of the adjoint Clifford lift is scaled by `χ h`.
-The second vector in each bivector belongs to the opposite root-space projection. -/
+/-- For a Cartan element {lean}`h`, the $`\chi` summand of the adjoint Clifford lift is scaled by
+$`\chi h`. The second vector in each bivector belongs to the opposite root-space projection. -/
 theorem adjointCliffordHom_cartan_eq_sum_weight
     {ι : Type w} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K L) (h : H) :
     adjointCliffordHom K L (h : L) =
@@ -142,7 +146,7 @@ private theorem projectedBivectorSum_neg
 
 /-- The Cartan adjoint Clifford lift, regrouped over the positive roots. The terms at a root and
 its negative agree: negating the weight scalar and swapping the projected bivector each contribute
-one sign. Hence the two terms turn the quadratic coefficient `1 / 4` into `1 / 2`. -/
+one sign. Hence the two terms turn the quadratic coefficient $`1 / 4` into $`1 / 2`. -/
 theorem adjointCliffordHom_cartan_eq_sum_posRoots
     {iota : Type w} [Fintype iota] [DecidableEq iota] (b : Module.Basis iota K L)
     (base : (LieAlgebra.IsKilling.rootSystem H).Base) (h : H) :
@@ -165,9 +169,9 @@ theorem adjointCliffordHom_cartan_eq_sum_posRoots
   simpa only [c] using TauCeti.inv_four_smul_sum_weight_eq_inv_two_smul_sum_posRoots base c hcneg h
 
 open scoped CliffordAlgebra in
-/-- If `y` is a root vector of weight `χ` and `c` is a simultaneous eigenvector of weight `μ`,
-then `ι(y) * c` is a simultaneous eigenvector of weight `χ + μ` for Kostant's left-regular
-action. -/
+/-- If {lean}`y` is a root vector of weight {lean}`χ` and {lean}`c` is a simultaneous eigenvector of
+weight $`\mu`, then $`\iota(y) \cdot c` is a simultaneous eigenvector of weight $`\chi + \mu` for
+Kostant's left-regular action. -/
 theorem kostant_lie_ι_mul_of_mem_rootSpace
     {χ : Weight K H L} {y : L} (hy : y ∈ rootSpace H χ)
     {mu : H → K} {c : CliffordAlgebra (TauCeti.LieAlgebra.killingQuadraticForm K L)}

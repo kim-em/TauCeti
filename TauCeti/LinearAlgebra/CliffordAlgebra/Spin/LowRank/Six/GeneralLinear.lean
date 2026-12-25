@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.EvenUnitary
 public import TauCeti.RepresentationTheory.Spin.Polarization.Split.Even
 public import TauCeti.RepresentationTheory.Spin.Structure
 import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even unitary group of a split six-dimensional quadratic space
@@ -19,34 +22,36 @@ Reversal exchanges the two central idempotents, so the second component of a uni
 is determined by the inverse of its first component. This differs from dimension four, where
 reversal preserves both factors and imposes determinant one in each.
 
-The canonical polarization of the hyperbolic space `splitEvenForm K 3` supplies such a model
-through `TauCeti.SpinPolarizationData.evenCliffordEquivProdMatrix`. Its matrix factors have size
-four. In particular, the even unitary group of three rational hyperbolic planes is `GL₄(ℚ)`.
-This file concerns the even unitary carrier; its Spin subgroup is the subgroup of
-determinant-one matrices, by `TauCeti.hyperbolicSixSpinEquivSpecialLinear`.
+The canonical polarization of the hyperbolic space $`\operatorname{splitEvenForm}(K, 3)` supplies
+such a model through {name}`TauCeti.SpinPolarizationData.evenCliffordEquivProdMatrix`. Its matrix
+factors have size four. In particular, the even unitary group of three rational hyperbolic planes is
+$`\operatorname{GL}_4(\mathbb{Q})`. This file concerns the even unitary carrier; its Spin subgroup
+is the subgroup of determinant-one matrices, by
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Six.SpecialLinear")}`TauCeti.hyperbolicSixSpinEquivSpecialLinear`.
 
 ## Main definitions
 
-* `AlgEquiv.evenUnitaryGroupEquivGeneralLinearOfFinrankEqSix`: for a matrix-product model of the
-  even Clifford algebra, the even unitary group is isomorphic to the general linear group of the
-  first matrix factor.
-* `TauCeti.hyperbolicSixEvenEquivMatrixProd`: the matrix-product model of the even Clifford
+* {forward}`AlgEquiv.evenUnitaryGroupEquivGeneralLinearOfFinrankEqSix`: for a matrix-product model
+  of the even Clifford algebra, the even unitary group is isomorphic to the general linear group of
+  the first matrix factor.
+* {forward}`TauCeti.hyperbolicSixEvenEquivMatrixProd`: the matrix-product model of the even Clifford
   algebra of three hyperbolic planes.
-* `TauCeti.hyperbolicSixEvenUnitaryEquivGeneralLinear`: the resulting isomorphism of the even
-  unitary group of three hyperbolic planes with `GL₄(K)`.
+* {forward}`TauCeti.hyperbolicSixEvenUnitaryEquivGeneralLinear`: the resulting isomorphism of the
+  even unitary group of three hyperbolic planes with $`\operatorname{GL}_4(K)`.
 
 ## Main results
 
-* `TauCeti.coe_evenUnitaryGroupEquivGeneralLinearOfFinrankEqSix_spinGroupToEvenUnitary_apply`:
+* {forward}`TauCeti.coe_evenUnitaryGroupEquivGeneralLinearOfFinrankEqSix_spinGroupToEvenUnitary_apply`:
   for a polarized six-dimensional space, the matrix assigned to a Spin element in the half-spin
-  matrix-product model is the matrix of its even half-spin action (`spinPlusAction`) in the basis
-  `TauCeti.spinPlusFinBasisOfFinrankEqSix`.
+  matrix-product model is the matrix of its even half-spin action
+  ({name (full := TauCeti.spinPlusAction)}`spinPlusAction`) in the basis
+  {forward}`TauCeti.spinPlusFinBasisOfFinrankEqSix`.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §15.
 * The half-spin matrix-product structure theorem
-  `TauCeti.SpinPolarizationData.evenCliffordEquivProdMatrix`.
+  {name}`TauCeti.SpinPolarizationData.evenCliffordEquivProdMatrix`.
 -/
 
 public section
@@ -336,12 +341,13 @@ theorem line_eq_bot_of_finrank_eq_six (hV : finrank K V = 6) : P.line = ⊥ :=
   P.line_eq_bot_of_even_finrank (hV ▸ by decide)
 
 /-- A polarization of a six-dimensional quadratic space has a three-dimensional isotropic
-summand `W`. -/
+summand {name}`W`. -/
 theorem finrank_W_eq_three_of_finrank_eq_six (hV : finrank K V = 6) : finrank K P.W = 3 :=
   have : FiniteDimensional K V := Module.finite_of_finrank_pos (by omega)
   P.finrank_W_eq_of_finrank_eq_two_mul hV
 
-/-- A polarization of a six-dimensional quadratic space has a nonzero isotropic summand `W`. -/
+/-- A polarization of a six-dimensional quadratic space has a nonzero isotropic summand {name}`W`.
+-/
 theorem W_ne_bot_of_finrank_eq_six (hV : finrank K V = 6) : P.W ≠ ⊥ :=
   Submodule.nontrivial_iff_ne_bot.mp <|
     Module.nontrivial_of_finrank_eq_succ (P.finrank_W_eq_three_of_finrank_eq_six hV)
@@ -357,16 +363,16 @@ theorem finrank_spinPlus_eq_four_of_finrank_eq_six (hV : finrank K V = 6) :
     P.finrank_W_eq_three_of_finrank_eq_six hV]
   norm_num
 
-/-- The basis `Module.finBasisOfFinrankEq` of the even half-spin module of a polarized
-six-dimensional quadratic space. It is the basis in which `Algebra.endAlgEquivMatrix` computes the
-first factor of `TauCeti.SpinPolarizationData.evenCliffordEquivProdMatrix`. -/
+/-- The basis {name}`Module.finBasisOfFinrankEq` of the even half-spin module of a polarized
+six-dimensional quadratic space. It is the basis in which {name}`Algebra.endAlgEquivMatrix` computes
+the first factor of {name}`TauCeti.SpinPolarizationData.evenCliffordEquivProdMatrix`. -/
 noncomputable def spinPlusFinBasisOfFinrankEqSix (hV : finrank K V = 6) :
     Basis (Fin 4) K (spinPlus Q P) :=
   haveI : FiniteDimensional K V := Module.finite_of_finrank_pos (by omega)
   Module.finBasisOfFinrankEq K (spinPlus Q P) (finrank_spinPlus_eq_four_of_finrank_eq_six P hV)
 
-/-- `TauCeti.spinPlusFinBasisOfFinrankEqSix` is the basis `Module.finBasisOfFinrankEq` for the
-dimension count `TauCeti.finrank_spinPlus_eq_four_of_finrank_eq_six`. -/
+/-- {name}`TauCeti.spinPlusFinBasisOfFinrankEqSix` is the basis {name}`Module.finBasisOfFinrankEq`
+for the dimension count {name}`TauCeti.finrank_spinPlus_eq_four_of_finrank_eq_six`. -/
 theorem spinPlusFinBasisOfFinrankEqSix_def [FiniteDimensional K (spinPlus Q P)]
     (hV : finrank K V = 6) :
     spinPlusFinBasisOfFinrankEqSix P hV =
@@ -376,7 +382,7 @@ theorem spinPlusFinBasisOfFinrankEqSix_def [FiniteDimensional K (spinPlus Q P)]
   (rfl)
 
 /-- The first matrix factor of a polarized six-dimensional Spin element is the matrix of its
-even half-spin action in the basis `TauCeti.spinPlusFinBasisOfFinrankEqSix`. -/
+even half-spin action in the basis {name}`TauCeti.spinPlusFinBasisOfFinrankEqSix`. -/
 theorem coe_evenUnitaryGroupEquivGeneralLinearOfFinrankEqSix_spinGroupToEvenUnitary_apply
     [Invertible (2 : K)] [FiniteDimensional K V] (hV : finrank K V = 6)
     (s : spinGroup Q) :
@@ -421,8 +427,9 @@ theorem hyperbolicSixEvenEquivMatrixProd_apply (x : even (splitEvenForm K 3)) :
         (finrank_splitEvenSpace K 3) x :=
   (rfl)
 
-/-- The even unitary group of three hyperbolic planes is the four-dimensional general linear
-group. In particular, specializing `K` to `ℚ` gives the split rational six-dimensional model. -/
+/-- The even unitary group of three hyperbolic planes is the four-dimensional general linear group.
+In particular, specializing {lean}`K` to $`\mathbb{Q}` gives the split rational six-dimensional
+model. -/
 noncomputable def hyperbolicSixEvenUnitaryEquivGeneralLinear :
     evenUnitaryGroup (splitEvenForm K 3) ≃* Matrix.GeneralLinearGroup (Fin 4) K :=
   (hyperbolicSixEvenEquivMatrixProd K).evenUnitaryGroupEquivGeneralLinearOfFinrankEqSix

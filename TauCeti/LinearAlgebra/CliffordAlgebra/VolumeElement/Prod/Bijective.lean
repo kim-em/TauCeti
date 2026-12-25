@@ -9,23 +9,28 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Prod.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
 import TauCeti.LinearAlgebra.CliffordAlgebra.Prod.Bijective
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bijectivity of graded tensor products of complex Clifford modules
 
-When `ρ₁` and `ρ₂` are spinor representations (bijective onto `End_ℂ E` and `End_ℂ F`) and `W` is
-finite-dimensional, the graded tensor product representation `CliffordAlgebra.complexProdTensor` is
-also bijective onto `End_ℂ (E ⊗ F)`.
+When $`\rho_1` and $`\rho_2` are spinor representations (bijective onto
+$`\operatorname{End}_{\mathbb{C}} E` and $`\operatorname{End}_{\mathbb{C}} F`) and $`W` is
+finite-dimensional, the graded tensor product representation
+{name}`CliffordAlgebra.complexProdTensor` is also bijective onto
+$`\operatorname{End}_{\mathbb{C}} (E \otimes F)`.
 
 ## Main results
 
-* `CliffordAlgebra.complexProdTensor_bijective`: the graded tensor product of spinor modules is a
-  spinor module.
+* {forward}`CliffordAlgebra.complexProdTensor_bijective`: the graded tensor product of spinor
+  modules is a spinor module.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
-* M. F. Atiyah, R. Bott and A. Shapiro, *Clifford modules*, Topology 3 (1964), §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
+* M. F. Atiyah, R. Bott and A. Shapiro, _Clifford modules_, Topology 3 (1964), §1.
 -/
 
 public section
@@ -47,9 +52,10 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   (ρ₁ : CliffordAlgebra (Q₁.baseChange ℂ) →ₐ[ℂ] Module.End ℂ E)
   (ρ₂ : CliffordAlgebra (Q₂.baseChange ℂ) →ₐ[ℂ] Module.End ℂ F)
 
-/-- **The graded tensor product of spinor modules is a spinor module.** When `W` is
-finite-dimensional and `ρ₁`, `ρ₂` are bijective onto `End_ℂ E` and `End_ℂ F`, `complexProdTensor`
-is bijective onto `End_ℂ (E ⊗ F)`. -/
+/-- *The graded tensor product of spinor modules is a spinor module.* When {lean}`W` is
+finite-dimensional and {lean}`ρ₁`, {lean}`ρ₂` are bijective onto
+$`\operatorname{End}_{\mathbb{C}} E` and $`\operatorname{End}_{\mathbb{C}} F`,
+{name}`complexProdTensor` is bijective onto $`\operatorname{End}_{\mathbb{C}} (E \otimes F)`. -/
 theorem complexProdTensor_bijective [FiniteDimensional ℝ W]
     (hρ₁ : Function.Bijective ρ₁) (hρ₂ : Function.Bijective ρ₂) :
     Function.Bijective (complexProdTensor hQ o₁ hQ₁ hn ρ₁ ρ₂) := by

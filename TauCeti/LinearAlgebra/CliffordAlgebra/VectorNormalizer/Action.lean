@@ -9,33 +9,44 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Inversion
 public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.VectorNormalizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vector action of the vector normalizer
 
-For a quadratic form `Q` on a module over a commutative ring, in every characteristic, twisted
-conjugation `v ↦ α(g) v g⁻¹` by an element `g` of the vector normalizer
-`CliffordAlgebra.vectorNormalizer Q` preserves the vectors `ι(M)`. Whenever `ι` is injective,
-pulling it back along `ι` gives a linear automorphism of `M`, and these form a group
-homomorphism `CliffordAlgebra.vectorNormalizerAction`. The map `ι` is injective for a free module
-in every characteristic (`CliffordAlgebra.ι_injective_of_free`) and whenever `2` is invertible
-(`CliffordAlgebra.ι_injective`); the action of the Lipschitz group
-`CliffordAlgebra.lipschitzVectorAction` and the vector action of the Clifford group
-`CliffordAlgebra.cliffordGroupToOrthogonal` are both restrictions of this one.
+For a quadratic form $`Q` on a module over a commutative ring, in every characteristic, twisted
+conjugation $`v \mapsto \alpha(g) v g^{-1}` by an element $`g` of the vector normalizer
+{name}`CliffordAlgebra.vectorNormalizer` of $`Q` preserves the vectors $`\iota(M)`. Whenever
+$`\iota` is injective, pulling it back along $`\iota` gives a linear automorphism of $`M`, and these
+form a group homomorphism {forward}`CliffordAlgebra.vectorNormalizerAction`. The map $`\iota` is
+injective for a free module in every characteristic ({name}`CliffordAlgebra.ι_injective_of_free`)
+and whenever $`2` is invertible
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Vectors")}`CliffordAlgebra.ι_injective`);
+the action of the Lipschitz group
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Action")}`CliffordAlgebra.lipschitzVectorAction`
+and the vector action of the Clifford group
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.GSpin.CliffordGroup")}`CliffordAlgebra.cliffordGroupToOrthogonal`
+are both restrictions of this one.
 
-The Lipschitz group lies in the vector normalizer whenever `Q(m)` is a unit for every invertible
-vector `ι(m)` (`CliffordAlgebra.lipschitzGroup_le_vectorNormalizer_of_isUnit`), in particular
-whenever `2` is invertible (`CliffordAlgebra.lipschitzGroup_le_vectorNormalizer`).
+The Lipschitz group lies in the vector normalizer whenever $`Q(m)` is a unit for every invertible
+vector $`\iota(m)` ({forward}`CliffordAlgebra.lipschitzGroup_le_vectorNormalizer_of_isUnit`), in
+particular whenever $`2` is invertible
+({forward}`CliffordAlgebra.lipschitzGroup_le_vectorNormalizer`).
 
 ## Main declarations
 
-* `CliffordAlgebra.vectorNormalizerAction`: the vector action `vectorNormalizer Q →* M ≃ₗ[R] M`.
-* `CliffordAlgebra.ι_vectorNormalizerAction_apply`: `ι (ρ(g) v) = α(g) ι(v) g⁻¹`.
-* `CliffordAlgebra.vectorNormalizerAction_map_app`: `ρ(g)` preserves `Q` when the scalars embed
-  in the Clifford algebra.
-* `CliffordAlgebra.lipschitzGroup_le_vectorNormalizer_of_isUnit`,
-  `CliffordAlgebra.lipschitzGroup_le_vectorNormalizer`: the Lipschitz group lies in the vector
-  normalizer.
+* {forward}`CliffordAlgebra.vectorNormalizerAction`: the vector action a group homomorphism from
+  {name}`CliffordAlgebra.vectorNormalizer` of $`Q` to the group of $`R`-linear automorphisms of
+  $`M`.
+* {forward}`CliffordAlgebra.ι_vectorNormalizerAction_apply`:
+  $`\iota (\rho(g) v) = \alpha(g) \iota(v) g^{-1}`.
+* {forward}`CliffordAlgebra.vectorNormalizerAction_map_app`: $`\rho(g)` preserves $`Q` when the
+  scalars embed in the Clifford algebra.
+* {forward}`CliffordAlgebra.lipschitzGroup_le_vectorNormalizer_of_isUnit`,
+  {forward}`CliffordAlgebra.lipschitzGroup_le_vectorNormalizer`: the Lipschitz group lies in the
+  vector normalizer.
 -/
 
 public section
@@ -48,7 +59,7 @@ variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
   {Q : QuadraticForm R M}
 
 /-- Twisted conjugation by an element of the vector normalizer, pulled back along an injective
-`ι`. -/
+{name}`ι`. -/
 private noncomputable def twistedVectorMap (hι : Function.Injective (ι Q))
     (x : vectorNormalizer Q) : M →ₗ[R] M :=
   LinearMap.codRestrictOfInjective
@@ -75,8 +86,8 @@ private noncomputable def twistedEndHom (hι : Function.Injective (ι Q)) :
     rw [mul_apply_eq_comp, ι_twistedVectorMap, ι_twistedVectorMap, ι_twistedVectorMap]
     simp only [Subgroup.coe_mul, Units.val_mul, map_mul, mul_inv_rev, mul_assoc]
 
-/-- **The vector action of the vector normalizer**, whenever `ι` is injective: `ρ(g)` is the
-linear automorphism with `ι (ρ(g) v) = α(g) ι(v) g⁻¹`. -/
+/-- *The vector action of the vector normalizer*, whenever {name}`ι` is injective: $`\rho(g)` is the
+linear automorphism with $`\iota (\rho(g) v) = \alpha(g) \iota(v) g^{-1}`. -/
 noncomputable def vectorNormalizerAction (hι : Function.Injective (ι Q)) :
     vectorNormalizer Q →* M ≃ₗ[R] M :=
   (LinearMap.GeneralLinearGroup.generalLinearEquiv R M).toMonoidHom.comp
@@ -93,10 +104,10 @@ theorem ι_vectorNormalizerAction_apply (hι : Function.Injective (ι Q))
     LinearMap.GeneralLinearGroup.coeFn_generalLinearEquiv, MonoidHom.coe_toHomUnits]
   exact ι_twistedVectorMap hι x m
 
-/-- **The vector normalizer acts by isometries**, `Q (ρ(g) v) = Q v`, whenever the scalars embed in
-the Clifford algebra: for a free module in every characteristic
-(`CliffordAlgebra.algebraMap_injective_of_free`) and whenever `2` is invertible
-(`CliffordAlgebra.algebraMap_injective`). -/
+/-- *The vector normalizer acts by isometries*, $`Q (\rho(g) v) = Q v`, whenever the scalars embed
+in the Clifford algebra: for a free module in every characteristic
+({name}`CliffordAlgebra.algebraMap_injective_of_free`) and whenever $`2` is invertible
+({name}`CliffordAlgebra.algebraMap_injective`). -/
 theorem vectorNormalizerAction_map_app (hι : Function.Injective (ι Q))
     (hinj : Function.Injective (algebraMap R (CliffordAlgebra Q))) (x : vectorNormalizer Q)
     (m : M) : Q (vectorNormalizerAction hι x m) = Q m :=
@@ -105,9 +116,10 @@ theorem vectorNormalizerAction_map_app (hι : Function.Injective (ι Q))
 /-! ### The Lipschitz group -/
 
 variable (Q) in
-/-- **The Lipschitz group lies in the vector normalizer** when `Q(m)` is a unit for every
-invertible vector `ι(m)`. The twisted conjugation by an invertible vector `ι(a)` is the reflection
-`ι(b) ↦ ι(b - Q(a)⁻¹ polar(a, b) a)`, read off from the Clifford relations. -/
+/-- *The Lipschitz group lies in the vector normalizer* when $`Q(m)` is a unit for every invertible
+vector $`\iota(m)`. The twisted conjugation by an invertible vector $`\iota(a)` is the reflection
+$`\iota(b) \mapsto \iota(b - Q(a)^{-1} \operatorname{polar}(a, b) a)`, read off from the Clifford
+relations. -/
 theorem lipschitzGroup_le_vectorNormalizer_of_isUnit (hQ : ∀ m, IsUnit (ι Q m) → IsUnit (Q m)) :
     lipschitzGroup Q ≤ vectorNormalizer Q := by
   rw [lipschitzGroup, Subgroup.closure_le]
@@ -126,7 +138,7 @@ theorem lipschitzGroup_le_vectorNormalizer_of_isUnit (hQ : ∀ m, IsUnit (ι Q m
       invOf_ι_mul_ι_mul_ι, ← map_neg, LinearMap.mem_range_self]
 
 variable (Q) in
-/-- **The Lipschitz group lies in the vector normalizer** when `2` is invertible. -/
+/-- *The Lipschitz group lies in the vector normalizer* when $`2` is invertible. -/
 theorem lipschitzGroup_le_vectorNormalizer [Invertible (2 : R)] :
     lipschitzGroup Q ≤ vectorNormalizer Q :=
   lipschitzGroup_le_vectorNormalizer_of_isUnit Q fun _ => isUnit_of_isUnit_ι Q

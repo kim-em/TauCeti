@@ -12,88 +12,106 @@ import TauCeti.GroupTheory.Subgroup.Centralizer
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.OrthogonalBasis
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A self-centralizing elementary abelian subgroup of order sixteen in `Spin(7)`
+# A self-centralizing elementary abelian subgroup of order sixteen in $`\operatorname{Spin}(7)`
 
-Write `e₀, …, e₆` for the coordinate generators of the Clifford algebra of the negative-definite
-form `realCliffordForm 0 7` on `ℝ⁷`, so that `eᵢ² = -1` and `eᵢ eⱼ = -eⱼ eᵢ` for `i ≠ j`. The
-three fourfold products
+Write $`e_0, \ldots, e_6` for the coordinate generators of the Clifford algebra of the
+negative-definite form
+{forward_lean (ns := TauCeti.IsSignedBasisSpinZeroSeven)}`realCliffordForm 0 7` on $`\mathbb{R}^7`,
+so that $`e_i^2 = -1` and $`e_i e_j = -e_j e_i` for $`i \ne j`. The three fourfold products
 
-`e₀e₁e₂e₃`, `e₀e₁e₄e₅`, `e₀e₂e₄e₆`
+$`e_0e_1e_2e_3`, $`e_0e_1e_4e_5`, $`e_0e_2e_4e_6`
 
-are the basis monomials `e_s` of the supports `s = {0, 1, 2, 3}`, `{0, 1, 4, 5}`, `{0, 2, 4, 6}`
-(`CliffordAlgebra.basis_eq_prod_map_sort`). They have even degree and their generators have norm
-`-1`, so they are elements of the Spin group (`CliffordAlgebra.basis_mem_spinGroup`). Their
-supports pairwise meet in two indices, so they commute, and each squares to `1`. The supports are
-independent over `𝔽₂`: together with `∅` the symmetric differences they generate are the eight
-supports of `TauCeti.spinSevenSupports`. With the independent central sign `-1`, they therefore
-generate an elementary abelian `2`-group `TauCeti.realSpinZeroSevenElementaryAbelian` of order
-`16`, consisting of the sixteen signed monomials `±e_s` for those eight supports
-(`TauCeti.mem_realSpinZeroSevenElementaryAbelian_iff`).
+are the basis monomials $`e_s` of the supports $`s = \{0, 1, 2, 3\}`, $`\{0, 1, 4, 5\}`,
+$`\{0, 2, 4, 6\}` ({name}`CliffordAlgebra.basis_eq_prod_map_sort`). They have even degree and their
+generators have norm $`-1`, so they are elements of the Spin group
+({name}`CliffordAlgebra.basis_mem_spinGroup`). Their supports pairwise meet in two indices, so they
+commute, and each squares to $`1`. The supports are independent over $`\mathbb{F}_2`: together with
+$`\emptyset` the symmetric differences they generate are the eight supports of
+{forward}`TauCeti.spinSevenSupports`. With the independent central sign $`-1`, they therefore
+generate an elementary abelian $`2`-group {forward}`TauCeti.realSpinZeroSevenElementaryAbelian` of
+order $`16`, consisting of the sixteen signed monomials $`\pm e_s` for those eight supports
+({forward}`TauCeti.mem_realSpinZeroSevenElementaryAbelian_iff`).
 
-The subgroup is its own centralizer (`TauCeti.centralizer_realSpinZeroSevenElementaryAbelian`).
-An element `x` of the Spin group commuting with it acts on `ℝ⁷` commuting with the three sign
-changes by which `e₀e₁e₂e₃`, `e₀e₁e₄e₅` and `e₀e₂e₄e₆` act
-(`CliffordAlgebra.spinVectorAction_basis_of_coe_eq`). Their joint eigenspaces are the seven
+The subgroup is its own centralizer
+({forward}`TauCeti.centralizer_realSpinZeroSevenElementaryAbelian`). An element $`x` of the Spin
+group commuting with it acts on $`\mathbb{R}^7` commuting with the three sign changes by which
+$`e_0e_1e_2e_3`, $`e_0e_1e_4e_5` and $`e_0e_2e_4e_6` act
+({name}`CliffordAlgebra.spinVectorAction_basis_of_coe_eq`). Their joint eigenspaces are the seven
 coordinate lines, since the seven indices lie in pairwise different combinations of the three
-supports. So `x` acts by a diagonal sign change, of determinant one, which is the action of the
-basis monomial `e_t` of an even support `t`; as the kernel of the action is `±1`, `x = ±e_t`.
-Finally `e_t` commutes with the generators only when `t` is one of the eight supports.
+supports. So $`x` acts by a diagonal sign change, of determinant one, which is the action of the
+basis monomial $`e_t` of an even support $`t`; as the kernel of the action is $`\pm1`,
+$`x = \pm e_t`. Finally $`e_t` commutes with the generators only when $`t` is one of the eight
+supports.
 
-The isomorphism `CliffordAlgebra.realCliffordSpinGroupEquivNeg 0 7` between the Spin groups of
+The isomorphism {lean}`CliffordAlgebra.realCliffordSpinGroupEquivNeg 0 7` between the Spin groups of
 the negative- and positive-definite forms transports the subgroup to the compact Spin group
-`realCliffordSpinGroup 7 0`, as `TauCeti.realSpinSevenElementaryAbelian`, which is again its own
-centralizer. Hence it is a maximal commutative subgroup of `Spin(7)`
-(`TauCeti.eq_realSpinSevenElementaryAbelian_of_le`), and a finite one, although `Spin(7)` is
-compact, connected and simply connected. In particular the subgroup lies in no torus. Every point
-of a torus `∀ i, AddCircle (p i)` is twice another, so the image of a homomorphism from a torus
-that contained the subgroup would be a commutative subgroup equal to it in which every element is
-a square, hence trivial (`TauCeti.not_realSpinSevenElementaryAbelian_le_range`). This holds for
-tori of every rank, and for homomorphisms that are not injective. The statement for a torus of
-`Spin(7)` in the sense of `TauCeti.Lie.IsTorus`, a compact connected commutative subgroup, is
-`TauCeti.not_realSpinSevenElementaryAbelian_le_of_isTorus`, proved from the vector representation
-in `TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Seven`.
+$`\operatorname{realCliffordSpinGroup}(7, 0)`, as {forward}`TauCeti.realSpinSevenElementaryAbelian`,
+which is again its own centralizer. Hence it is a maximal commutative subgroup of
+$`\operatorname{Spin}(7)` ({forward}`TauCeti.eq_realSpinSevenElementaryAbelian_of_le`), and a finite
+one, although $`\operatorname{Spin}(7)` is compact, connected and simply connected. In particular
+the subgroup lies in no torus. Every point of a torus $`\prod_i \operatorname{AddCircle}(p(i))` is
+twice another, so the image of a homomorphism from a torus that contained the subgroup would be a
+commutative subgroup equal to it in which every element is a square, hence trivial
+({forward}`TauCeti.not_realSpinSevenElementaryAbelian_le_range`). This holds for tori of every rank,
+and for homomorphisms that are not injective. The statement for a torus of $`\operatorname{Spin}(7)`
+in the sense of {name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus")}`TauCeti.Lie.IsTorus`, a
+compact connected commutative subgroup, is
+{name (scope := "TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Seven")}`TauCeti.not_realSpinSevenElementaryAbelian_le_of_isTorus`,
+proved from the vector representation in
+{module -checked}`TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Seven`.
 
 ## Main definitions
 
-* `TauCeti.spinSevenSupports`: the eight supports `∅` and `{0, 1, 2, 3}`, `{0, 1, 4, 5}`,
-  `{0, 2, 4, 6}` together with their symmetric differences.
-* `TauCeti.IsSignedBasisSpinZeroSeven`: the property of a Spin element of `realCliffordForm 0 7`
-  of being a signed basis monomial `±e_s`.
-* `TauCeti.realSpinZeroSevenElementaryAbelian`: the subgroup of the Spin group of
-  `realCliffordForm 0 7` generated by `-1` and the three fourfold products.
-* `TauCeti.realSpinSevenElementaryAbelian`: its image in the compact Spin group
-  `realCliffordSpinGroup 7 0`.
+* {forward}`TauCeti.spinSevenSupports`: the eight supports $`\emptyset` and $`\{0, 1, 2, 3\}`,
+  $`\{0, 1, 4, 5\}`, $`\{0, 2, 4, 6\}` together with their symmetric differences.
+* {forward}`TauCeti.IsSignedBasisSpinZeroSeven`: the property of a Spin element of
+  {forward_lean (ns := TauCeti.IsSignedBasisSpinZeroSeven)}`realCliffordForm 0 7` of being a signed
+  basis monomial $`\pm e_s`.
+* {forward}`TauCeti.realSpinZeroSevenElementaryAbelian`: the subgroup of the Spin group of
+  {forward_lean (ns := TauCeti.IsSignedBasisSpinZeroSeven)}`realCliffordForm 0 7` generated by $`-1`
+  and the three fourfold products.
+* {forward}`TauCeti.realSpinSevenElementaryAbelian`: its image in the compact Spin group
+  $`\operatorname{realCliffordSpinGroup}(7, 0)`.
 
 ## Main results
 
-* `TauCeti.mem_realSpinZeroSevenElementaryAbelian_iff`: the elements are exactly the signed basis
-  monomials `±e_s` with `s ∈ spinSevenSupports`.
-* `TauCeti.isSignedBasisSpinZeroSeven_iff`: `IsSignedBasisSpinZeroSeven g s` holds exactly when
-  `g = e_s` or `g = -e_s`.
-* `TauCeti.IsSignedBasisSpinZeroSeven.mul`, `TauCeti.IsSignedBasisSpinZeroSeven.mul_self` and
-  `TauCeti.IsSignedBasisSpinZeroSeven.eq_or_eq_negOne_mul`: the product of `±e_s` and `±e_t` is
-  `±e_{s ∆ t}`, `±e_s` squares to `1` for `s ∈ spinSevenSupports`, and two signed basis monomials
-  of the same support agree up to `-1`.
-* `TauCeti.exists_isSignedBasisSpinZeroSeven_mem_realSpinZeroSevenElementaryAbelian`: for every
-  `s ∈ spinSevenSupports`, the subgroup contains a signed basis monomial `±e_s`.
-* `TauCeti.mul_self_eq_one_of_mem_realSpinZeroSevenElementaryAbelian`,
-  `TauCeti.realSpinZeroSevenElementaryAbelian_isMulCommutative`,
-  `TauCeti.natCard_realSpinZeroSevenElementaryAbelian`: it is an elementary abelian `2`-group of
-  order `16`; `TauCeti.exponent_realSpinZeroSevenElementaryAbelian` records its exponent `2`.
-* `TauCeti.centralizer_realSpinZeroSevenElementaryAbelian`,
-  `TauCeti.centralizer_realSpinSevenElementaryAbelian`: it is its own centralizer.
-* `TauCeti.eq_realSpinSevenElementaryAbelian_of_le`: its image in the compact Spin group is a
-  maximal commutative subgroup.
-* `TauCeti.not_realSpinSevenElementaryAbelian_le_range`: its image in the compact Spin group lies
-  in the image of no homomorphism from a torus.
+* {forward}`TauCeti.mem_realSpinZeroSevenElementaryAbelian_iff`: the elements are exactly the signed
+  basis monomials $`\pm e_s` with
+  {forward_lean (ns := TauCeti.IsSignedBasisSpinZeroSeven)}`s ∈ spinSevenSupports`.
+* {forward}`TauCeti.isSignedBasisSpinZeroSeven_iff`:
+  {forward_lean (ns := TauCeti.IsSignedBasisSpinZeroSeven)}`IsSignedBasisSpinZeroSeven g s` holds
+  exactly when $`g = e_s` or $`g = -e_s`.
+* {forward}`TauCeti.IsSignedBasisSpinZeroSeven.mul`,
+  {forward}`TauCeti.IsSignedBasisSpinZeroSeven.mul_self` and
+  {forward}`TauCeti.IsSignedBasisSpinZeroSeven.eq_or_eq_negOne_mul`: the product of $`\pm e_s` and
+  $`\pm e_t` is $`\pm e_{s \mathbin{\Delta} t}`, $`\pm e_s` squares to $`1` for
+  {forward_lean (ns := TauCeti.IsSignedBasisSpinZeroSeven)}`s ∈ spinSevenSupports`, and two signed
+  basis monomials of the same support agree up to $`-1`.
+* {forward}`TauCeti.exists_isSignedBasisSpinZeroSeven_mem_realSpinZeroSevenElementaryAbelian`: for
+  every {forward_lean (ns := TauCeti.IsSignedBasisSpinZeroSeven)}`s ∈ spinSevenSupports`, the
+  subgroup contains a signed basis monomial $`\pm e_s`.
+* {forward}`TauCeti.mul_self_eq_one_of_mem_realSpinZeroSevenElementaryAbelian`,
+  {forward}`TauCeti.realSpinZeroSevenElementaryAbelian_isMulCommutative`,
+  {forward}`TauCeti.natCard_realSpinZeroSevenElementaryAbelian`: it is an elementary abelian
+  $`2`-group of order $`16`; {forward}`TauCeti.exponent_realSpinZeroSevenElementaryAbelian` records
+  its exponent $`2`.
+* {forward}`TauCeti.centralizer_realSpinZeroSevenElementaryAbelian`,
+  {forward}`TauCeti.centralizer_realSpinSevenElementaryAbelian`: it is its own centralizer.
+* {forward}`TauCeti.eq_realSpinSevenElementaryAbelian_of_le`: its image in the compact Spin group is
+  a maximal commutative subgroup.
+* {forward}`TauCeti.not_realSpinSevenElementaryAbelian_le_range`: its image in the compact Spin
+  group lies in the image of no homomorphism from a torus.
 
 ## References
 
-* R. L. Griess, Jr., *Elementary abelian p-subgroups of algebraic groups*, Geometriae Dedicata 39
-  (1991), 253–305, for nontoral elementary abelian `2`-subgroups of Spin groups.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §1–§2.
+* R. L. Griess, Jr., _Elementary abelian p-subgroups of algebraic groups_, Geometriae Dedicata 39
+  (1991), 253–305, for nontoral elementary abelian $`2`-subgroups of Spin groups.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §1–§2.
 -/
 
 public section
@@ -108,9 +126,9 @@ namespace TauCeti
 
 /-! ### The supports -/
 
-/-- The eight supports of the elementary abelian subgroup: `∅`, the three supports
-`{0, 1, 2, 3}`, `{0, 1, 4, 5}` and `{0, 2, 4, 6}`, and their symmetric differences
-`{2, 3, 4, 5}`, `{1, 3, 4, 6}`, `{1, 2, 5, 6}` and `{0, 3, 5, 6}`. -/
+/-- The eight supports of the elementary abelian subgroup: $`\emptyset`, the three supports
+$`\{0, 1, 2, 3\}`, $`\{0, 1, 4, 5\}` and $`\{0, 2, 4, 6\}`, and their symmetric differences
+$`\{2, 3, 4, 5\}`, $`\{1, 3, 4, 6\}`, $`\{1, 2, 5, 6\}` and $`\{0, 3, 5, 6\}`. -/
 def spinSevenSupports : Finset (Finset (Fin (0 + 7))) :=
   {∅, {0, 1, 2, 3}, {0, 1, 4, 5}, {0, 2, 4, 6}, {2, 3, 4, 5}, {1, 3, 4, 6}, {1, 2, 5, 6},
     {0, 3, 5, 6}}
@@ -133,7 +151,7 @@ theorem symmDiff_mem_spinSevenSupports {s t : Finset (Fin (0 + 7))} (hs : s ∈ 
   revert s t
   decide +kernel
 
-/-- There are eight supports: the three generating supports are independent over `𝔽₂`. -/
+/-- There are eight supports: the three generating supports are independent over $`\mathbb{F}_2`. -/
 @[simp]
 theorem card_spinSevenSupports : spinSevenSupports.card = 8 := by
   decide +kernel
@@ -144,15 +162,15 @@ theorem even_card_of_mem_spinSevenSupports {s : Finset (Fin (0 + 7))}
   revert s
   decide +kernel
 
-/-- The sign of `e_s * e_s` in `CliffordAlgebra.basis_mul_basis`, together with the sign
-`(-1) ^ #s` of the squares of the generators, is `+1` for every support. -/
+/-- The sign of $`e_s \cdot e_s` in {name}`CliffordAlgebra.basis_mul_basis`, together with the sign
+$`(-1)^{\#s}` of the squares of the generators, is $`+1` for every support. -/
 private theorem square_parity : ∀ s ∈ spinSevenSupports,
     (∑ i ∈ s, (s.filter (· < i)).card + s.card) % 2 = 0 := by
   decide +kernel
 
 /-! ### Signed basis monomials -/
 
-/-- The Spin element `e_s` of an even support `s`. -/
+/-- The Spin element $`e_s` of an even support {lean}`s`. -/
 private noncomputable def spinBasis (s : Finset (Fin (0 + 7))) (hs : Even s.card) :
     realCliffordSpinGroup 0 7 :=
   ⟨basis (realCliffordForm 0 7) (Pi.basisFun ℝ (Fin (0 + 7))) s,
@@ -160,19 +178,19 @@ private noncomputable def spinBasis (s : Finset (Fin (0 + 7))) (hs : Even s.card
       simp_rw [Pi.basisFun_apply, realCliffordForm_single_one_of_le (Nat.zero_le _),
         Finset.prod_const, hs.neg_one_pow]⟩
 
-/-- The Spin element `e_s` is the basis monomial `e_s` of the Clifford algebra. -/
+/-- The Spin element $`e_s` is the basis monomial $`e_s` of the Clifford algebra. -/
 @[simp]
 private theorem coe_spinBasis (s : Finset (Fin (0 + 7))) (hs : Even s.card) :
     (spinBasis s hs : CliffordAlgebra (realCliffordForm 0 7)) =
       basis (realCliffordForm 0 7) (Pi.basisFun ℝ (Fin (0 + 7))) s :=
   rfl
 
-/-- The central element `-1` of the Spin group of `realCliffordForm 0 7`. -/
+/-- The central element $`-1` of the Spin group of {lean}`realCliffordForm 0 7`. -/
 private noncomputable def spinNegOne : realCliffordSpinGroup 0 7 :=
   spinGroup.negOne _ (nondegenerate_realCliffordForm 0 7).ne_zero
 
-/-- The property of a Spin element of `realCliffordForm 0 7` of being the signed basis monomial
-`±e_s`. -/
+/-- The property of a Spin element of {lean}`realCliffordForm 0 7` of being the signed basis
+monomial $`\pm e_s`. -/
 def IsSignedBasisSpinZeroSeven (g : realCliffordSpinGroup 0 7) (s : Finset (Fin (0 + 7))) :
     Prop :=
   (g : CliffordAlgebra (realCliffordForm 0 7)) =
@@ -180,7 +198,8 @@ def IsSignedBasisSpinZeroSeven (g : realCliffordSpinGroup 0 7) (s : Finset (Fin 
     (g : CliffordAlgebra (realCliffordForm 0 7)) =
       -basis (realCliffordForm 0 7) (Pi.basisFun ℝ (Fin (0 + 7))) s
 
-/-- A Spin element is a signed basis monomial `±e_s` exactly when it equals `e_s` or `-e_s`. -/
+/-- A Spin element is a signed basis monomial $`\pm e_s` exactly when it equals $`e_s` or $`-e_s`.
+-/
 theorem isSignedBasisSpinZeroSeven_iff {g : realCliffordSpinGroup 0 7}
     {s : Finset (Fin (0 + 7))} :
     IsSignedBasisSpinZeroSeven g s ↔
@@ -190,7 +209,7 @@ theorem isSignedBasisSpinZeroSeven_iff {g : realCliffordSpinGroup 0 7}
           -basis (realCliffordForm 0 7) (Pi.basisFun ℝ (Fin (0 + 7))) s :=
   Iff.rfl
 
-/-- The product of `±e_s` and `±e_t` is `±e_{s ∆ t}`. -/
+/-- The product of $`\pm e_s` and $`\pm e_t` is $`\pm e_{s \mathbin{\Delta} t}`. -/
 theorem IsSignedBasisSpinZeroSeven.mul {g h : realCliffordSpinGroup 0 7}
     {s t : Finset (Fin (0 + 7))} (hg : IsSignedBasisSpinZeroSeven g s)
     (hh : IsSignedBasisSpinZeroSeven h t) : IsSignedBasisSpinZeroSeven (g * h) (s ∆ t) := by
@@ -200,7 +219,7 @@ theorem IsSignedBasisSpinZeroSeven.mul {g h : realCliffordSpinGroup 0 7}
     (fun i ↦ Or.inr <| by
       rw [Pi.basisFun_apply, realCliffordForm_single_one_of_le (Nat.zero_le _)]) hg hh
 
-/-- A signed basis monomial `±e_s` with `s` a support squares to `1`. -/
+/-- A signed basis monomial $`\pm e_s` with {lean}`s` a support squares to $`1`. -/
 theorem IsSignedBasisSpinZeroSeven.mul_self {g : realCliffordSpinGroup 0 7}
     {s : Finset (Fin (0 + 7))} (hg : IsSignedBasisSpinZeroSeven g s) (hs : s ∈ spinSevenSupports) :
     g * g = 1 := by
@@ -214,7 +233,7 @@ theorem IsSignedBasisSpinZeroSeven.mul_self {g : realCliffordSpinGroup 0 7}
   rw [Submonoid.coe_mul, OneMemClass.coe_one]
   rcases hg with hg | hg <;> simp only [hg, neg_mul_neg, hss]
 
-/-- Two Spin elements that are signed basis monomials of the same support agree up to `-1`. -/
+/-- Two Spin elements that are signed basis monomials of the same support agree up to $`-1`. -/
 theorem IsSignedBasisSpinZeroSeven.eq_or_eq_negOne_mul {g h : realCliffordSpinGroup 0 7}
     {s : Finset (Fin (0 + 7))} (hg : IsSignedBasisSpinZeroSeven g s)
     (hh : IsSignedBasisSpinZeroSeven h s) :
@@ -225,15 +244,16 @@ theorem IsSignedBasisSpinZeroSeven.eq_or_eq_negOne_mul {g h : realCliffordSpinGr
 
 /-! ### The elementary abelian subgroup -/
 
-/-- **The elementary abelian subgroup of order `16` of `Spin(7)`**, in the Spin group of the
-negative-definite form `realCliffordForm 0 7`: the subgroup generated by `-1` and the three
-fourfold products `e₀e₁e₂e₃`, `e₀e₁e₄e₅` and `e₀e₂e₄e₆` of coordinate generators. -/
+/-- *The elementary abelian subgroup of order $`16` of $`\operatorname{Spin}(7)`*, in the Spin group
+of the negative-definite form {lean}`realCliffordForm 0 7`: the subgroup generated by $`-1` and the
+three fourfold products $`e_0e_1e_2e_3`, $`e_0e_1e_4e_5` and $`e_0e_2e_4e_6` of coordinate
+generators. -/
 noncomputable def realSpinZeroSevenElementaryAbelian : Subgroup (realCliffordSpinGroup 0 7) :=
   Subgroup.closure {spinNegOne, spinBasis {0, 1, 2, 3} (by decide),
     spinBasis {0, 1, 4, 5} (by decide), spinBasis {0, 2, 4, 6} (by decide)}
 
 /-- Every generator of the subgroup is a signed basis monomial with support in
-`spinSevenSupports`. -/
+{name}`spinSevenSupports`. -/
 private theorem exists_isSignedBasisSpinZeroSeven_of_mem_generators {g : realCliffordSpinGroup 0 7}
     (hg : g ∈ ({spinNegOne, spinBasis {0, 1, 2, 3} (by decide),
       spinBasis {0, 1, 4, 5} (by decide), spinBasis {0, 2, 4, 6} (by decide)} :
@@ -243,8 +263,8 @@ private theorem exists_isSignedBasisSpinZeroSeven_of_mem_generators {g : realCli
   · exact ⟨∅, by decide, Or.inr (by simp [spinNegOne])⟩
   all_goals exact ⟨_, by decide, Or.inl rfl⟩
 
-/-- For every support `s ∈ spinSevenSupports`, the subgroup contains a signed basis monomial
-`±e_s`. -/
+/-- For every support {lean}`s ∈ spinSevenSupports`, the subgroup contains a signed basis monomial
+$`\pm e_s`. -/
 theorem exists_isSignedBasisSpinZeroSeven_mem_realSpinZeroSevenElementaryAbelian
     {s : Finset (Fin (0 + 7))} (hs : s ∈ spinSevenSupports) :
     ∃ g ∈ realSpinZeroSevenElementaryAbelian, IsSignedBasisSpinZeroSeven g s := by
@@ -286,8 +306,8 @@ theorem exists_isSignedBasisSpinZeroSeven_mem_realSpinZeroSevenElementaryAbelian
     rw [← h]
     exact hmul (hmul hA hB) hC
 
-/-- **The elements of the elementary abelian subgroup are the signed basis monomials** `±e_s`,
-for the eight supports `s ∈ spinSevenSupports`. -/
+/-- *The elements of the elementary abelian subgroup are the signed basis monomials* $`\pm e_s`,
+for the eight supports {forward_lean}`s ∈ spinSevenSupports`. -/
 theorem mem_realSpinZeroSevenElementaryAbelian_iff {g : realCliffordSpinGroup 0 7} :
     g ∈ realSpinZeroSevenElementaryAbelian ↔ ∃ s ∈ spinSevenSupports,
       (g : CliffordAlgebra (realCliffordForm 0 7)) =
@@ -312,20 +332,20 @@ theorem mem_realSpinZeroSevenElementaryAbelian_iff {g : realCliffordSpinGroup 0 
     · exact hh
     · exact mul_mem (Subgroup.subset_closure (by simp [spinNegOne])) hh
 
-/-- The central element `-1` lies in the elementary abelian subgroup. -/
+/-- The central element $`-1` lies in the elementary abelian subgroup. -/
 theorem negOne_mem_realSpinZeroSevenElementaryAbelian :
     spinGroup.negOne _ (nondegenerate_realCliffordForm 0 7).ne_zero ∈
       realSpinZeroSevenElementaryAbelian :=
   Subgroup.subset_closure (by simp [spinNegOne])
 
-/-- **Every element of the elementary abelian subgroup squares to `1`.** -/
+/-- *Every element of the elementary abelian subgroup squares to $`1`.* -/
 theorem mul_self_eq_one_of_mem_realSpinZeroSevenElementaryAbelian {g : realCliffordSpinGroup 0 7}
     (hg : g ∈ realSpinZeroSevenElementaryAbelian) : g * g = 1 := by
   obtain ⟨s, hs, hgs⟩ := mem_realSpinZeroSevenElementaryAbelian_iff.mp hg
   exact IsSignedBasisSpinZeroSeven.mul_self hgs hs
 
-/-- **The elementary abelian subgroup has order `16`**: its elements are the signed basis
-monomials `±e_s` for the eight supports, and these are distinct. -/
+/-- *The elementary abelian subgroup has order $`16`*: its elements are the signed basis
+monomials $`\pm e_s` for the eight supports, and these are distinct. -/
 @[simp]
 theorem natCard_realSpinZeroSevenElementaryAbelian :
     Nat.card realSpinZeroSevenElementaryAbelian = 16 := by
@@ -366,7 +386,7 @@ theorem natCard_realSpinZeroSevenElementaryAbelian :
 instance finite_realSpinZeroSevenElementaryAbelian : Finite realSpinZeroSevenElementaryAbelian :=
   Nat.finite_of_card_ne_zero (by simp)
 
-/-- **The elementary abelian subgroup has exponent `2`.** -/
+/-- *The elementary abelian subgroup has exponent $`2`.* -/
 @[simp]
 theorem exponent_realSpinZeroSevenElementaryAbelian :
     Monoid.exponent realSpinZeroSevenElementaryAbelian = 2 := by
@@ -384,7 +404,7 @@ theorem exponent_realSpinZeroSevenElementaryAbelian :
   · exact absurd h hne
   · exact h
 
-/-- **The elementary abelian subgroup is commutative**, as it has exponent `2`. -/
+/-- *The elementary abelian subgroup is commutative*, as it has exponent $`2`. -/
 instance realSpinZeroSevenElementaryAbelian_isMulCommutative :
     IsMulCommutative realSpinZeroSevenElementaryAbelian :=
   ⟨⟨mul_comm_of_exponent_two exponent_realSpinZeroSevenElementaryAbelian⟩⟩
@@ -392,15 +412,15 @@ instance realSpinZeroSevenElementaryAbelian_isMulCommutative :
 /-! ### The centralizer -/
 
 /-- The coordinates are told apart by the three generating supports: the patterns of membership of
-the seven indices in `{0, 1, 2, 3}`, `{0, 1, 4, 5}` and `{0, 2, 4, 6}` are the seven nonzero
-vectors of `𝔽₂³`. -/
+the seven indices in $`\{0, 1, 2, 3\}`, $`\{0, 1, 4, 5\}` and $`\{0, 2, 4, 6\}` are the seven
+nonzero vectors of $`\mathbb{F}_2^3`. -/
 private theorem exists_generator_not_mem_iff : ∀ i j : Fin (0 + 7), i ≠ j →
     ∃ s ∈ spinSevenSupports, ¬(i ∈ s ↔ j ∈ s) := by
   decide
 
 /-- An even support whose basis monomial commutes with the basis monomials of the eight supports is
-itself one of them. The parities compared are the signs of `e_s * e_t` and `e_t * e_s` in
-`CliffordAlgebra.basis_mul_basis`. -/
+itself one of them. The parities compared are the signs of $`e_s \cdot e_t` and $`e_t \cdot e_s` in
+{name}`CliffordAlgebra.basis_mul_basis`. -/
 private theorem mem_spinSevenSupports_of_parity : ∀ t : Finset (Fin (0 + 7)), Even t.card →
     (∀ s ∈ spinSevenSupports,
       (∑ i ∈ s, (t.filter (· < i)).card) % 2 = (∑ i ∈ t, (s.filter (· < i)).card) % 2) →
@@ -412,7 +432,7 @@ private theorem spinBasis_mem {s : Finset (Fin (0 + 7))} (hs : s ∈ spinSevenSu
     spinBasis s (even_card_of_mem_spinSevenSupports hs) ∈ realSpinZeroSevenElementaryAbelian :=
   mem_realSpinZeroSevenElementaryAbelian_iff.mpr ⟨s, hs, Or.inl (coe_spinBasis _ _)⟩
 
-/-- The basis monomial `e_s` of an even support negates the coordinates in `s`. -/
+/-- The basis monomial $`e_s` of an even support negates the coordinates in {lean}`s`. -/
 private theorem spinVectorAction_spinBasis_apply (s : Finset (Fin (0 + 7))) (hs : Even s.card)
     (w : Fin (0 + 7) → ℝ) (j : Fin (0 + 7)) :
     spinVectorAction _ (spinBasis s hs) w j = (if j ∈ s then -1 else 1) * w j := by
@@ -420,8 +440,8 @@ private theorem spinVectorAction_spinBasis_apply (s : Finset (Fin (0 + 7))) (hs 
     (isOrthoᵢ_associated_realCliffordForm 0 7) hs (g := spinBasis s hs)
     (Or.inl (coe_spinBasis s hs)) w j
 
-/-- The basis monomial `e_s` of an even support negates the coordinate vectors indexed by `s` and
-fixes the others. -/
+/-- The basis monomial $`e_s` of an even support negates the coordinate vectors indexed by {lean}`s`
+and fixes the others. -/
 private theorem spinVectorAction_spinBasis_single (s : Finset (Fin (0 + 7))) (hs : Even s.card)
     (i : Fin (0 + 7)) :
     spinVectorAction _ (spinBasis s hs) (Pi.single i 1) =
@@ -432,7 +452,7 @@ private theorem spinVectorAction_spinBasis_single (s : Finset (Fin (0 + 7))) (hs
   rw [h]
   split_ifs <;> simp
 
-/-- The Spin action of `e_s` as the diagonal matrix of signs, `-1` on the indices in `s`. -/
+/-- The Spin action of $`e_s` as the diagonal matrix of signs, $`-1` on the indices in {lean}`s`. -/
 private theorem toLinearMap_spinVectorAction_spinBasis (s : Finset (Fin (0 + 7)))
     (hs : Even s.card) :
     (spinVectorAction _ (spinBasis s hs)).toLinearMap =
@@ -443,13 +463,14 @@ private theorem toLinearMap_spinVectorAction_spinBasis (s : Finset (Fin (0 + 7))
     spinVectorAction_spinBasis_single]
   split_ifs <;> simp [Pi.single_neg]
 
-/-- The coordinates negated by the Spin action of `x`: the indices `i` with `x • eᵢ = -eᵢ`. -/
+/-- The coordinates negated by the Spin action of {lean}`x`: the indices $`i` with
+$`x \cdot e_i = -e_i`. -/
 private noncomputable def negSupport (x : realCliffordSpinGroup 0 7) : Finset (Fin (0 + 7)) :=
   Finset.univ.filter fun i ↦ spinVectorAction _ x (Pi.single i 1) = -Pi.single i 1
 
 /-- An element of the centralizer of the elementary abelian subgroup sends every coordinate vector
-`eᵢ` to `±eᵢ`. Its image of `eᵢ` lies in the same eigenspaces of the three diagonal sign changes
-`e_s` as `eᵢ` does, and these joint eigenspaces are the coordinate lines. -/
+$`e_i` to $`\pm e_i`. Its image of $`e_i` lies in the same eigenspaces of the three diagonal sign
+changes $`e_s` as $`e_i` does, and these joint eigenspaces are the coordinate lines. -/
 private theorem spinVectorAction_single_eq_or {x : realCliffordSpinGroup 0 7}
     (hx : x ∈ Subgroup.centralizer (realSpinZeroSevenElementaryAbelian : Set _))
     (i : Fin (0 + 7)) :
@@ -482,8 +503,8 @@ private theorem spinVectorAction_single_eq_or {x : realCliffordSpinGroup 0 7}
   rcases mul_self_eq_one_iff.mp (by linarith : v i * v i = 1) with h | h <;>
     rw [hsingle, h] <;> simp
 
-/-- The Spin action of an element of the centralizer as the diagonal matrix of signs, `-1` on the
-indices of `negSupport x`. -/
+/-- The Spin action of an element of the centralizer as the diagonal matrix of signs, $`-1` on the
+indices of {lean}`negSupport x`. -/
 private theorem toLinearMap_spinVectorAction_eq_toLin' {x : realCliffordSpinGroup 0 7}
     (hx : x ∈ Subgroup.centralizer (realSpinZeroSevenElementaryAbelian : Set _)) :
     (spinVectorAction _ x).toLinearMap =
@@ -495,9 +516,9 @@ private theorem toLinearMap_spinVectorAction_eq_toLin' {x : realCliffordSpinGrou
   rcases spinVectorAction_single_eq_or hx i with h | h <;> split_ifs <;>
     simp_all [Pi.single_neg]
 
-/-- **An element of the centralizer is a signed basis monomial** `±e_t` of an even support `t`.
-Its Spin action is the diagonal sign change in the coordinates of `t`, of determinant one, so `t`
-is even and `x` has the action of `e_t`; the kernel of the action is `±1`. -/
+/-- *An element of the centralizer is a signed basis monomial* $`\pm e_t` of an even support $`t`.
+Its Spin action is the diagonal sign change in the coordinates of $`t`, of determinant one, so $`t`
+is even and {lean}`x` has the action of $`e_t`; the kernel of the action is $`\pm1`. -/
 private theorem exists_isSignedBasisSpinZeroSeven_of_mem_centralizer {x : realCliffordSpinGroup 0 7}
     (hx : x ∈ Subgroup.centralizer (realSpinZeroSevenElementaryAbelian : Set _)) :
     ∃ t : Finset (Fin (0 + 7)), Even t.card ∧ IsSignedBasisSpinZeroSeven x t := by
@@ -519,11 +540,11 @@ private theorem exists_isSignedBasisSpinZeroSeven_of_mem_centralizer {x : realCl
   · exact Or.inl ((congrArg Subtype.val h).trans (coe_spinBasis _ heven))
   · exact Or.inr (by rw [congrArg Subtype.val h]; simp)
 
-/-- **The elementary abelian subgroup is its own centralizer** in the Spin group of
-`realCliffordForm 0 7`. An element `x` commuting with it acts on `ℝ⁷` preserving the joint
-eigenspaces of the three sign changes `e₀e₁e₂e₃`, `e₀e₁e₄e₅`, `e₀e₂e₄e₆`, which are the seven
-coordinate lines. So `x = ±e_t` for an even support `t`, and `e_t` commutes with the three
-generators exactly when `t` is one of the eight supports. -/
+/-- *The elementary abelian subgroup is its own centralizer* in the Spin group of
+{lean}`realCliffordForm 0 7`. An element $`x` commuting with it acts on $`\mathbb{R}^7` preserving
+the joint eigenspaces of the three sign changes $`e_0e_1e_2e_3`, $`e_0e_1e_4e_5`, $`e_0e_2e_4e_6`,
+which are the seven coordinate lines. So $`x = \pm e_t` for an even support $`t`, and $`e_t`
+commutes with the three generators exactly when $`t` is one of the eight supports. -/
 theorem centralizer_realSpinZeroSevenElementaryAbelian :
     Subgroup.centralizer (realSpinZeroSevenElementaryAbelian : Set (realCliffordSpinGroup 0 7)) =
       realSpinZeroSevenElementaryAbelian := by
@@ -549,49 +570,50 @@ theorem centralizer_realSpinZeroSevenElementaryAbelian :
 
 /-! ### The compact Spin group -/
 
-/-- **The elementary abelian subgroup of order `16` in the compact Spin group** `Spin(7)`, the
-Spin group of the positive-definite form `realCliffordForm 7 0`: the image of
-`TauCeti.realSpinZeroSevenElementaryAbelian` under the isomorphism
-`CliffordAlgebra.realCliffordSpinGroupEquivNeg 0 7`. -/
+/-- *The elementary abelian subgroup of order $`16` in the compact Spin group*
+$`\operatorname{Spin}(7)`, the Spin group of the positive-definite form
+{lean}`realCliffordForm 7 0`: the image of {name}`TauCeti.realSpinZeroSevenElementaryAbelian` under
+the isomorphism {lean}`CliffordAlgebra.realCliffordSpinGroupEquivNeg 0 7`. -/
 noncomputable def realSpinSevenElementaryAbelian : Subgroup (realCliffordSpinGroup 7 0) :=
   realSpinZeroSevenElementaryAbelian.map (realCliffordSpinGroupEquivNeg 0 7).toMonoidHom
 
-/-- The defining equation of the elementary abelian subgroup of `Spin(7)`. -/
+/-- The defining equation of the elementary abelian subgroup of $`\operatorname{Spin}(7)`. -/
 theorem realSpinSevenElementaryAbelian_def : realSpinSevenElementaryAbelian =
     realSpinZeroSevenElementaryAbelian.map (realCliffordSpinGroupEquivNeg 0 7).toMonoidHom :=
   (rfl)
 
-/-- Membership in the elementary abelian subgroup of `Spin(7)`: the preimage under
-`CliffordAlgebra.realCliffordSpinGroupEquivNeg 0 7` lies in
-`TauCeti.realSpinZeroSevenElementaryAbelian`. -/
+/-- Membership in the elementary abelian subgroup of $`\operatorname{Spin}(7)`: the preimage under
+{lean}`CliffordAlgebra.realCliffordSpinGroupEquivNeg 0 7` lies in
+{name}`TauCeti.realSpinZeroSevenElementaryAbelian`. -/
 theorem mem_realSpinSevenElementaryAbelian_iff {g : realCliffordSpinGroup 7 0} :
     g ∈ realSpinSevenElementaryAbelian ↔
       (realCliffordSpinGroupEquivNeg 0 7).symm g ∈ realSpinZeroSevenElementaryAbelian :=
   Subgroup.mem_map_equiv
 
-/-- Every element of the elementary abelian subgroup of `Spin(7)` squares to `1`. -/
+/-- Every element of the elementary abelian subgroup of $`\operatorname{Spin}(7)` squares to $`1`.
+-/
 theorem mul_self_eq_one_of_mem_realSpinSevenElementaryAbelian {g : realCliffordSpinGroup 7 0}
     (hg : g ∈ realSpinSevenElementaryAbelian) : g * g = 1 := by
   obtain ⟨h, hh, rfl⟩ := Subgroup.mem_map.mp hg
   rw [← map_mul, mul_self_eq_one_of_mem_realSpinZeroSevenElementaryAbelian hh, map_one]
 
-/-- The elementary abelian subgroup of `Spin(7)` is commutative. -/
+/-- The elementary abelian subgroup of $`\operatorname{Spin}(7)` is commutative. -/
 instance realSpinSevenElementaryAbelian_isMulCommutative :
     IsMulCommutative realSpinSevenElementaryAbelian :=
   Subgroup.map_isMulCommutative _ _
 
-/-- The elementary abelian subgroup of `Spin(7)` has order `16`. -/
+/-- The elementary abelian subgroup of $`\operatorname{Spin}(7)` has order $`16`. -/
 @[simp]
 theorem natCard_realSpinSevenElementaryAbelian : Nat.card realSpinSevenElementaryAbelian = 16 := by
   rw [realSpinSevenElementaryAbelian,
     Subgroup.card_map_of_injective (realCliffordSpinGroupEquivNeg 0 7).injective,
     natCard_realSpinZeroSevenElementaryAbelian]
 
-/-- The elementary abelian subgroup of `Spin(7)` is finite. -/
+/-- The elementary abelian subgroup of $`\operatorname{Spin}(7)` is finite. -/
 instance finite_realSpinSevenElementaryAbelian : Finite realSpinSevenElementaryAbelian :=
   Nat.finite_of_card_ne_zero (by simp)
 
-/-- The elementary abelian subgroup of `Spin(7)` has exponent `2`. -/
+/-- The elementary abelian subgroup of $`\operatorname{Spin}(7)` has exponent $`2`. -/
 @[simp]
 theorem exponent_realSpinSevenElementaryAbelian :
     Monoid.exponent realSpinSevenElementaryAbelian = 2 := by
@@ -600,9 +622,9 @@ theorem exponent_realSpinSevenElementaryAbelian :
       (realCliffordSpinGroupEquivNeg 0 7).injective),
     exponent_realSpinZeroSevenElementaryAbelian]
 
-/-- **The elementary abelian subgroup of `Spin(7)` is its own centralizer**, by
-`TauCeti.centralizer_realSpinZeroSevenElementaryAbelian` and the isomorphism
-`CliffordAlgebra.realCliffordSpinGroupEquivNeg 0 7`. -/
+/-- *The elementary abelian subgroup of $`\operatorname{Spin}(7)` is its own centralizer*, by
+{name}`TauCeti.centralizer_realSpinZeroSevenElementaryAbelian` and the isomorphism
+{lean}`CliffordAlgebra.realCliffordSpinGroupEquivNeg 0 7`. -/
 theorem centralizer_realSpinSevenElementaryAbelian :
     Subgroup.centralizer (realSpinSevenElementaryAbelian : Set (realCliffordSpinGroup 7 0)) =
       realSpinSevenElementaryAbelian := by
@@ -610,9 +632,10 @@ theorem centralizer_realSpinSevenElementaryAbelian :
     MulEquiv.toMonoidHom_eq_coe, ← MulEquiv.map_centralizer,
     centralizer_realSpinZeroSevenElementaryAbelian]
 
-/-- **The elementary abelian subgroup of `Spin(7)` is a maximal commutative subgroup**: every
-commutative subgroup containing it is equal to it, since such a subgroup lies in the centralizer.
-So it is a finite maximal abelian subgroup of the compact connected group `Spin(7)`. -/
+/-- *The elementary abelian subgroup of $`\operatorname{Spin}(7)` is a maximal commutative
+subgroup*: every commutative subgroup containing it is equal to it, since such a subgroup lies in
+the centralizer. So it is a finite maximal abelian subgroup of the compact connected group
+$`\operatorname{Spin}(7)`. -/
 theorem eq_realSpinSevenElementaryAbelian_of_le {H : Subgroup (realCliffordSpinGroup 7 0)}
     [IsMulCommutative H] (hH : realSpinSevenElementaryAbelian ≤ H) :
     H = realSpinSevenElementaryAbelian := by
@@ -623,11 +646,11 @@ theorem eq_realSpinSevenElementaryAbelian_of_le {H : Subgroup (realCliffordSpinG
         Subgroup.centralizer_le hH
     _ = realSpinSevenElementaryAbelian := centralizer_realSpinSevenElementaryAbelian
 
-/-- **The elementary abelian subgroup of `Spin(7)` lies in the image of no homomorphism from a
-commutative group in which every element is a square.** Such an image is commutative, so if it
-contained the subgroup it would equal it (`TauCeti.eq_realSpinSevenElementaryAbelian_of_le`).
-Every element of the image would then be the square of an element of the subgroup, hence `1`,
-whereas the subgroup has order `16`. -/
+/-- *The elementary abelian subgroup of $`\operatorname{Spin}(7)` lies in the image of no
+homomorphism from a commutative group in which every element is a square.* Such an image is
+commutative, so if it contained the subgroup it would equal it
+({name}`TauCeti.eq_realSpinSevenElementaryAbelian_of_le`). Every element of the image would then be
+the square of an element of the subgroup, hence $`1`, whereas the subgroup has order $`16`. -/
 theorem not_realSpinSevenElementaryAbelian_le_range_of_forall_exists_mul_self_eq {A : Type*}
     [CommGroup A] (hA : ∀ a : A, ∃ c, c * c = a) (f : A →* realCliffordSpinGroup 7 0) :
     ¬realSpinSevenElementaryAbelian ≤ f.range := by
@@ -642,9 +665,9 @@ theorem not_realSpinSevenElementaryAbelian_le_range_of_forall_exists_mul_self_eq
   exact hg1 (Subtype.ext (by
     simpa using mul_self_eq_one_of_mem_realSpinSevenElementaryAbelian hc))
 
-/-- **The elementary abelian subgroup of order `16` of `Spin(7)` lies in no torus**: it is not
-contained in the image of any homomorphism from a torus `∀ i, AddCircle (p i)`, of any rank,
-because every point of a torus is twice another one. -/
+/-- *The elementary abelian subgroup of order $`16` of $`\operatorname{Spin}(7)` lies in no torus*:
+it is not contained in the image of any homomorphism from a torus {lean}`∀ i, AddCircle (p i)`, of
+any rank, because every point of a torus is twice another one. -/
 theorem not_realSpinSevenElementaryAbelian_le_range {ι : Type*} (p : ι → ℝ)
     (f : Multiplicative (∀ i, AddCircle (p i)) →* realCliffordSpinGroup 7 0) :
     ¬realSpinSevenElementaryAbelian ≤ f.range := by

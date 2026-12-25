@@ -11,12 +11,15 @@ import TauCeti.Algebra.Lie.Derivation.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Derivation
 import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Four
 import TauCeti.LinearAlgebra.CliffordAlgebra.Vectors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characterizing quadratic Clifford elements
 
 For a nondegenerate quadratic form on a finite-dimensional vector space over a field in which
-`2` is invertible, a Clifford element is quadratic precisely when it is even, reversal negates
+$`2` is invertible, a Clifford element is quadratic precisely when it is even, reversal negates
 it, and its commutator with every generating vector is again a generating vector.
 
 The criterion is phrased entirely in the ambient Clifford algebra, so it can identify candidate
@@ -24,16 +27,16 @@ infinitesimal elements as quadratic without first choosing exterior-square coord
 
 ## Main results
 
-* `CliffordAlgebra.reverse_eq_neg_of_mem_quadraticLieSubalgebra`: reversal negates quadratic
-  elements.
-* `CliffordAlgebra.mem_quadraticLieSubalgebra_of_mem_even_of_reverse_eq_neg_of_lie_ι_mem_range_ι`:
+* {forward}`CliffordAlgebra.reverse_eq_neg_of_mem_quadraticLieSubalgebra`: reversal negates
+  quadratic elements.
+* {forward}`CliffordAlgebra.mem_quadraticLieSubalgebra_of_mem_even_of_reverse_eq_neg_of_lie_ι_mem_range_ι`:
   the recognition theorem from the three intrinsic conditions.
-* `mem_quadraticLieSubalgebra_iff_mem_even_and_reverse_eq_neg_and_lie_ι_mem_range_ι`:
+* {forward (full := CliffordAlgebra.mem_quadraticLieSubalgebra_iff_mem_even_and_reverse_eq_neg_and_lie_ι_mem_range_ι)}`mem_quadraticLieSubalgebra_iff_mem_even_and_reverse_eq_neg_and_lie_ι_mem_range_ι`:
   the complete characterization.
-* `CliffordAlgebra.mem_quadraticLieSubalgebra_of_mem_even_of_reverse_eq_neg_of_finrank_le_four`:
+* {forward}`CliffordAlgebra.mem_quadraticLieSubalgebra_of_mem_even_of_reverse_eq_neg_of_finrank_le_four`:
   in dimension at most four, the commutator condition is automatic.
-* `CliffordAlgebra.mem_even_and_reverse_eq_neg_and_commutator_mem_iff_eq_zero`: over the zero
-  space only `0` satisfies the three conditions.
+* {forward}`CliffordAlgebra.mem_even_and_reverse_eq_neg_and_commutator_mem_iff_eq_zero`: over the
+  zero space only $`0` satisfies the three conditions.
 -/
 
 public section
@@ -150,7 +153,7 @@ theorem mem_quadraticLieSubalgebra_iff_mem_even_and_reverse_eq_neg_and_lie_ι_me
     exact mem_quadraticLieSubalgebra_of_mem_even_of_reverse_eq_neg_of_lie_ι_mem_range_ι
       Q hQ hx_even hx_reverse hx_lie
 
-/-- **In dimension at most four, an even Clifford element negated by reversal is quadratic**: its
+/-- *In dimension at most four, an even Clifford element negated by reversal is quadratic*: its
 commutator with a vector is odd and fixed by reversal, hence a vector. -/
 theorem mem_quadraticLieSubalgebra_of_mem_even_of_reverse_eq_neg_of_finrank_le_four
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) (hV : Module.finrank K V ≤ 4)

@@ -8,14 +8,17 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.ScalarTrace.Representation
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # The spinor tensor metric and the exterior metric
 
-For a full complex spinor representation `ρ : Cl(V) ≃ End(S)`, inverse evaluation identifies
-endomorphisms with `S ⊗ S*`. The ordinary tensor metric, using the positive Riesz dual metric,
-is the **unnormalized** Hilbert–Schmidt metric. Consequently the inverse Chevalley map,
-followed by `ρ` and inverse evaluation, multiplies the exterior Gram metric by `2 ^ ℓ`,
-where `dim V = 2ℓ`. The factor is one in dimension zero.
+For a full complex spinor representation
+$`\rho : \operatorname{Cl}(V) \simeq \operatorname{End}(S)`, inverse evaluation identifies
+endomorphisms with $`S \otimes S^*`. The ordinary tensor metric, using the positive Riesz dual
+metric, is the *unnormalized* Hilbert–Schmidt metric. Consequently the inverse Chevalley map,
+followed by $`\rho` and inverse evaluation, multiplies the exterior Gram metric by
+$`2^{\mathcal{l}}`, where $`\dim V = 2\mathcal{l}`. The factor is one in dimension zero.
 
 We state the comparison using Mathlib's existing evaluation equivalence and tensor
 commutor, rather than introducing a second forms-to-spinor-tensors equivalence. The two
@@ -24,7 +27,7 @@ They use the same increasing orthonormal wedge basis as the exterior Gram metric
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section
@@ -47,7 +50,7 @@ variable {V S : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 include hQ hρ
 
-/-- The ordinary spinor tensor metric is `2 ^ (dim V / 2)` times the exterior Gram metric
+/-- The ordinary spinor tensor metric is $`2^{\dim V / 2}` times the exterior Gram metric
 under the inverse Chevalley map, the full spinor action and inverse evaluation. -/
 theorem tensorDualMetric_equivExterior_symm
     (a b : ExteriorAlgebra ℂ (ℂ ⊗[ℝ] V)) :
@@ -71,7 +74,7 @@ theorem tensorDualMetric_equivExterior_symm
       rw [← mul_assoc, mul_inv_cancel₀ hnonzero, one_mul, Module.End.mul_eq_comp]
     _ = _ := by rw [hpair]
 
-/-- In the inverse direction, the exterior Gram pairing is `2 ^ (-dim V / 2)` times the
+/-- In the inverse direction, the exterior Gram pairing is $`2^{-\dim V / 2}` times the
 ordinary tensor/dual pairing. This also pins the squared-norm normalization. -/
 theorem exteriorGram_eq_inv_two_pow_mul_tensorDualMetric
     (a b : S ⊗[ℂ] Dual ℂ S) :

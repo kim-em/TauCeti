@@ -14,48 +14,55 @@ import Mathlib.Data.List.GetD
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 import Mathlib.LinearAlgebra.Eigenspace.Zero
 import TauCeti.LinearAlgebra.Eigenspace.Triangularization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalue moduli
 
-For an endomorphism `T` of a finite-dimensional complex vector space, `T.eigenvalueModuli` lists
-the moduli `|λ|` of the eigenvalues of `T`, that is of the roots of its characteristic
-polynomial, with multiplicity, in decreasing order and padded with zeros, as a function
-`ℕ → ℝ`. It is the counterpart for eigenvalues of `LinearMap.singularValues`, against which it
-is compared by Weyl's majorant theorem.
+For an endomorphism $`T` of a finite-dimensional complex vector space,
+{forward}`LinearMap.eigenvalueModuli` of $`T` lists the moduli $`|\lambda|` of the eigenvalues of
+$`T`, that is of the roots of its characteristic polynomial, with multiplicity, in decreasing order
+and padded with zeros, as a function $`\mathbb{N} \to \mathbb{R}`. It is the counterpart for
+eigenvalues of
+{name (scope := "Mathlib.Analysis.InnerProductSpace.SingularValues")}`LinearMap.singularValues`,
+against which it is compared by Weyl's majorant theorem.
 
-The ordering is by modulus: for `diag(1, -2)` the eigenvalue moduli are `2, 1`.
+The ordering is by modulus: for $`\operatorname{diag}(1, -2)` the eigenvalue moduli are $`2, 1`.
 
 ## Main definitions
 
-* `LinearMap.eigenvalueModuli T`: the decreasingly sorted, zero-padded eigenvalue moduli of `T`.
+* {forward}`LinearMap.eigenvalueModuli` of $`T`: the decreasingly sorted, zero-padded eigenvalue
+  moduli of $`T`.
 
 ## Main results
 
-* `LinearMap.eigenvalueModuli_nonneg`, `LinearMap.eigenvalueModuli_antitone`: the eigenvalue
-  moduli are nonnegative and nonincreasing.
-* `LinearMap.eigenvalueModuli_of_finrank_le`: they vanish from the dimension on.
-* `LinearMap.exists_mem_roots_charpoly_eigenvalueModuli_eq`: below the dimension, each is the
-  modulus of an eigenvalue.
-* `LinearMap.exists_le_roots_charpoly_map_norm_eq`: for `k` at most the dimension, the first `k`
-  are, with multiplicity, the moduli of a submultiset of the eigenvalues.
-* `LinearMap.map_norm_roots_charpoly`: below the dimension, they are, with multiplicity, the
-  moduli of all the eigenvalues.
-* `LinearMap.prod_eigenvalueModuli_eq_norm_det`: their product is the norm of the determinant.
-* `LinearMap.exists_prod_eigenvalueModuli_eq_norm_det_restrict`: for `k` at most the dimension,
-  the product of the first `k` is the norm of the determinant of the restriction of `T` to an
-  invariant subspace of dimension `k` (by Schur triangularization).
-* `LinearMap.exists_invariant_finrank_eq_forall_eigenvalueModuli_le_norm`,
-  `LinearMap.exists_invariant_finrank_eq_forall_norm_le_eigenvalueModuli`: there are invariant
-  subspaces of dimension `i + 1` and of codimension `i` on which every eigenvalue of `T` has
-  modulus at least, respectively at most, `|λ|ᵢ(T)` (by Schur triangularization).
-* `LinearMap.eigenvalueModuli_eq_zero_of_isNilpotent`: a nilpotent endomorphism has all
-  eigenvalue moduli `0`.
+* {forward}`LinearMap.eigenvalueModuli_nonneg`, {forward}`LinearMap.eigenvalueModuli_antitone`: the
+  eigenvalue moduli are nonnegative and nonincreasing.
+* {forward}`LinearMap.eigenvalueModuli_of_finrank_le`: they vanish from the dimension on.
+* {forward}`LinearMap.exists_mem_roots_charpoly_eigenvalueModuli_eq`: below the dimension, each is
+  the modulus of an eigenvalue.
+* {forward}`LinearMap.exists_le_roots_charpoly_map_norm_eq`: for $`k` at most the dimension, the
+  first $`k` are, with multiplicity, the moduli of a submultiset of the eigenvalues.
+* {forward}`LinearMap.map_norm_roots_charpoly`: below the dimension, they are, with multiplicity,
+  the moduli of all the eigenvalues.
+* {forward}`LinearMap.prod_eigenvalueModuli_eq_norm_det`: their product is the norm of the
+  determinant.
+* {forward}`LinearMap.exists_prod_eigenvalueModuli_eq_norm_det_restrict`: for $`k` at most the
+  dimension, the product of the first $`k` is the norm of the determinant of the restriction of $`T`
+  to an invariant subspace of dimension $`k` (by Schur triangularization).
+* {forward}`LinearMap.exists_invariant_finrank_eq_forall_eigenvalueModuli_le_norm`,
+  {forward}`LinearMap.exists_invariant_finrank_eq_forall_norm_le_eigenvalueModuli`: there are
+  invariant subspaces of dimension $`i + 1` and of codimension $`i` on which every eigenvalue of
+  $`T` has modulus at least, respectively at most, $`|\lambda|_i(T)` (by Schur triangularization).
+* {forward}`LinearMap.eigenvalueModuli_eq_zero_of_isNilpotent`: a nilpotent endomorphism has all
+  eigenvalue moduli $`0`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Springer, 1997, notation before Theorem II.3.6, p. 42.
-* R. A. Horn, C. R. Johnson, *Topics in Matrix Analysis*, Cambridge University Press, 1991,
+* R. Bhatia, _Matrix Analysis_, Springer, 1997, notation before Theorem II.3.6, p. 42.
+* R. A. Horn, C. R. Johnson, _Topics in Matrix Analysis_, Cambridge University Press, 1991,
   Theorem 3.3.2, p. 171.
 -/
 
@@ -67,8 +74,9 @@ namespace LinearMap
 
 variable {E : Type*} [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]
 
-/-- The moduli of the eigenvalues of `T`, with multiplicity, in decreasing order and
-zero-padded: the analogue for complex eigenvalues of `LinearMap.singularValues`. -/
+/-- The moduli of the eigenvalues of {lean}`T`, with multiplicity, in decreasing order and
+zero-padded: the analogue for complex eigenvalues of
+{name (scope := "Mathlib.Analysis.InnerProductSpace.SingularValues")}`LinearMap.singularValues`. -/
 noncomputable def eigenvalueModuli (T : E →ₗ[ℂ] E) (i : ℕ) : ℝ :=
   ((T.charpoly.roots.map (‖·‖)).sort (· ≥ ·)).getD i 0
 
@@ -99,7 +107,7 @@ private theorem eigenvalueModuli_eq_getElem {i : ℕ}
   rw [eigenvalueModuli_def, List.getD_eq_getElem _ _ hi]
 
 /-- Below the dimension, each eigenvalue modulus is the modulus of a root of the characteristic
-polynomial, that is of an eigenvalue (`Module.End.hasEigenvalue_iff_isRoot_charpoly`). -/
+polynomial, that is of an eigenvalue ({name}`Module.End.hasEigenvalue_iff_isRoot_charpoly`). -/
 theorem exists_mem_roots_charpoly_eigenvalueModuli_eq {i : ℕ} (hi : i < finrank ℂ E) :
     ∃ μ ∈ T.charpoly.roots, T.eigenvalueModuli i = ‖μ‖ := by
   rw [← length_sort_map_norm_roots_charpoly T] at hi
@@ -108,8 +116,8 @@ theorem exists_mem_roots_charpoly_eigenvalueModuli_eq {i : ℕ} (hi : i < finran
   obtain ⟨μ, hμ, hμi⟩ := hmem
   exact ⟨μ, hμ, by rw [T.eigenvalueModuli_eq_getElem hi, hμi]⟩
 
-/-- For `k` at most the dimension, the first `k` eigenvalue moduli are, with multiplicity, the
-moduli of a submultiset of the roots of the characteristic polynomial. -/
+/-- For {lean}`k` at most the dimension, the first {lean}`k` eigenvalue moduli are, with
+multiplicity, the moduli of a submultiset of the roots of the characteristic polynomial. -/
 theorem exists_le_roots_charpoly_map_norm_eq {k : ℕ} (hk : k ≤ finrank ℂ E) :
     ∃ s ≤ T.charpoly.roots, s.map (‖·‖) = (Multiset.range k).map T.eigenvalueModuli := by
   set L := (T.charpoly.roots.map (‖·‖)).sort (· ≥ ·)
@@ -135,9 +143,9 @@ theorem exists_le_roots_charpoly_map_norm_eq {k : ℕ} (hk : k ≤ finrank ℂ E
   · rw [Multiset.map_coe, Multiset.range, Multiset.map_coe, htake]
     exact Multiset.coe_eq_coe.2 hperm
 
-/-- If the moduli of the elements of a multiset `s` of complex numbers are, with multiplicity,
-the first `k` eigenvalue moduli of `T`, then the norm of the product of `s` is the product of
-those eigenvalue moduli. -/
+/-- If the moduli of the elements of a multiset {lean}`s` of complex numbers are, with multiplicity,
+the first {lean}`k` eigenvalue moduli of {lean}`T`, then the norm of the product of {lean}`s` is the
+product of those eigenvalue moduli. -/
 theorem norm_prod_eq_prod_eigenvalueModuli {s : Multiset ℂ} {k : ℕ}
     (hsm : s.map (‖·‖) = (Multiset.range k).map T.eigenvalueModuli) :
     ‖s.prod‖ = ∏ i ∈ Finset.range k, T.eigenvalueModuli i := by
@@ -159,8 +167,9 @@ theorem prod_eigenvalueModuli_eq_norm_det :
   rw [Module.End.det_eq_prod_roots_charpoly_of_splits (IsAlgClosed.splits _),
     T.norm_prod_eq_prod_eigenvalueModuli T.map_norm_roots_charpoly]
 
-/-- For `k` at most the dimension, the product of the `k` largest eigenvalue moduli of `T` is the
-norm of the determinant of the restriction of `T` to some invariant subspace of dimension `k`. -/
+/-- For {lean}`k` at most the dimension, the product of the {lean}`k` largest eigenvalue moduli of
+{lean}`T` is the norm of the determinant of the restriction of {lean}`T` to some invariant subspace
+of dimension {lean}`k`. -/
 theorem exists_prod_eigenvalueModuli_eq_norm_det_restrict {k : ℕ} (hk : k ≤ finrank ℂ E) :
     ∃ (V : Submodule ℂ E) (hV : ∀ x ∈ V, T x ∈ V), finrank ℂ V = k ∧
       ∏ i ∈ Finset.range k, T.eigenvalueModuli i = ‖(T.restrict hV).det‖ := by
@@ -190,9 +199,9 @@ theorem eigenvalueModuli_antitone : Antitone T.eigenvalueModuli := by
     exact (Multiset.pairwise_sort _ _).sortedGE.getElem_ge_getElem_of_le hij
   · exact (T.eigenvalueModuli_of_finrank_le hj).trans_le (T.eigenvalueModuli_nonneg i)
 
-/-- For `i` below the dimension, `T` has an invariant subspace of dimension `i + 1` on which every
-eigenvalue of `T` has modulus at least `|λ|ᵢ(T)`: it carries `i + 1` eigenvalues of largest
-modulus (by Schur triangularization). -/
+/-- For {lean}`i` below the dimension, {lean}`T` has an invariant subspace of dimension $`i + 1` on
+which every eigenvalue of {lean}`T` has modulus at least $`|\lambda|_i(T)`: it carries $`i + 1`
+eigenvalues of largest modulus (by Schur triangularization). -/
 theorem exists_invariant_finrank_eq_forall_eigenvalueModuli_le_norm {i : ℕ}
     (hi : i < finrank ℂ E) :
     ∃ (V : Submodule ℂ E) (hV : ∀ x ∈ V, T x ∈ V), finrank ℂ V = i + 1 ∧
@@ -203,9 +212,10 @@ theorem exists_invariant_finrank_eq_forall_eigenvalueModuli_le_norm {i : ℕ}
   obtain ⟨j, hj, hjz⟩ := Multiset.mem_map.1 (hsm ▸ Multiset.mem_map_of_mem (‖·‖) (hroots ▸ hz))
   exact hjz ▸ T.eigenvalueModuli_antitone (Nat.lt_succ_iff.1 (Multiset.mem_range.1 hj))
 
-/-- `T` has an invariant subspace of codimension `i` (of dimension `0` if `i` exceeds the
-dimension) on which every eigenvalue of `T` has modulus at most `|λ|ᵢ(T)`: it carries the
-eigenvalues left after removing `i` of largest modulus (by Schur triangularization). -/
+/-- {lean}`T` has an invariant subspace of codimension {lean}`i` (of dimension $`0` if {lean}`i`
+exceeds the dimension) on which every eigenvalue of {lean}`T` has modulus at most $`|\lambda|_i(T)`:
+it carries the eigenvalues left after removing {lean}`i` of largest modulus (by Schur
+triangularization). -/
 theorem exists_invariant_finrank_eq_forall_norm_le_eigenvalueModuli (i : ℕ) :
     ∃ (W : Submodule ℂ E) (hW : ∀ x ∈ W, T x ∈ W), finrank ℂ W = finrank ℂ E - i ∧
       ∀ z ∈ (T.restrict hW).charpoly.roots, ‖z‖ ≤ T.eigenvalueModuli i := by
@@ -235,7 +245,7 @@ theorem exists_invariant_finrank_eq_forall_norm_le_eigenvalueModuli (i : ℕ) :
       Multiset.mem_map.1 (hrest ▸ Multiset.mem_map_of_mem (‖·‖) (hroots ▸ hz))
     exact hjz ▸ T.eigenvalueModuli_antitone (Nat.le_add_right i j)
 
-/-- A nilpotent endomorphism has all eigenvalue moduli `0`, although its singular values need
+/-- A nilpotent endomorphism has all eigenvalue moduli $`0`, although its singular values need
 not vanish. -/
 @[simp]
 theorem eigenvalueModuli_eq_zero_of_isNilpotent {T : E →ₗ[ℂ] E} (hT : IsNilpotent T) (i : ℕ) :

@@ -8,22 +8,25 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.DiagonalLift.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Rotation
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate-plane rotations for the compact real diagonal Spin lift
 
-For distinct coordinate indices `i, j : Fin k`, the diagonal lift
-`TauCeti.realCliffordSpinDiagonalLift k` sends the rotation induced by
-`spinRotation (realCliffordForm k 0) (Pi.single i 1) (Pi.single j 1) t` to the commuting product
-of the two `spinRotation` elements in the first and second `k`-blocks of `ℝ^(k + k)`, with
-Clifford expansion
-`(cos t + sin t · ι e_i ι e_j) * (cos t + sin t · ι e_{k + i} ι e_{k + j})`.
+For distinct coordinate indices $`i, j \in \operatorname{Fin}(k)`, the diagonal lift
+{forward_lean}`TauCeti.realCliffordSpinDiagonalLift k` sends the rotation induced by
+{forward_lean (ns := TauCeti)}`CliffordAlgebra.spinRotation (realCliffordForm k 0) (Pi.single i 1) (Pi.single j 1) t`
+to the commuting product of the two {name}`CliffordAlgebra.spinRotation` elements in the first and
+second $`k`-blocks of $`\mathbb{R}^{k + k}`, with Clifford expansion
+$`(\cos t + \sin t \cdot \iota(e_i, \iota, e_j)) \cdot (\cos t + \sin t \cdot \iota(e_{k + i}, \iota, e_{k + j}))`.
 
 ## Main results
 
-* `TauCeti.realCliffordSpinDiagonalLift_spinToSpecialOrthogonal_spinRotation` and
-  `TauCeti.coe_realCliffordSpinDiagonalLift_spinToSpecialOrthogonal_spinRotation`: coordinate-plane
-  rotation formula and Clifford-algebra expansion.
+* {forward}`TauCeti.realCliffordSpinDiagonalLift_spinToSpecialOrthogonal_spinRotation` and
+  {forward}`TauCeti.coe_realCliffordSpinDiagonalLift_spinToSpecialOrthogonal_spinRotation`:
+  coordinate-plane rotation formula and Clifford-algebra expansion.
 -/
 
 public section
@@ -36,9 +39,10 @@ open _root_.CliffordAlgebra TauCeti.QuadraticMap
 
 noncomputable section
 
-/-- **Coordinate-plane rotation formula for `realCliffordSpinDiagonalLift`**: the diagonal lift of
-a rotation in the `(i, j)` coordinate plane of `ℝ^k` (`i ≠ j`) is the commuting product of the
-corresponding `spinRotation` elements in the first and second `k`-blocks of `ℝ^(k + k)`. -/
+/-- *Coordinate-plane rotation formula for {name}`realCliffordSpinDiagonalLift`*: the diagonal lift
+of a rotation in the $`(i, j)` coordinate plane of $`\mathbb{R}^k` ($`i \ne j`) is the commuting
+product of the corresponding {name}`spinRotation` elements in the first and second {lean}`k`-blocks
+of $`\mathbb{R}^{k + k}`. -/
 theorem realCliffordSpinDiagonalLift_spinToSpecialOrthogonal_spinRotation {k : ℕ}
     {i j : Fin k} (hij : i ≠ j) (t : ℝ) :
     realCliffordSpinDiagonalLift k
@@ -68,8 +72,9 @@ theorem realCliffordSpinDiagonalLift_spinToSpecialOrthogonal_spinRotation {k : �
   simp only [realCliffordSpinBlockInlIsometry_apply, realCliffordSpinBlockInrIsometry_apply,
     Fin.append_single_zero, Fin.append_zero_single]
 
-/-- **Explicit Clifford-algebra expansion of the doubled coordinate-plane rotation**:
-`(cos t + sin t · ι e_i ι e_j) * (cos t + sin t · ι e_{k + i} ι e_{k + j})`. -/
+/-- *Explicit Clifford-algebra expansion of the doubled coordinate-plane rotation*:
+$`(\cos t + \sin t \cdot \iota(e_i, \iota, e_j)) \cdot (\cos t + \sin t \cdot \iota(e_{k + i}, \iota, e_{k + j}))`.
+-/
 theorem coe_realCliffordSpinDiagonalLift_spinToSpecialOrthogonal_spinRotation {k : ℕ}
     {i j : Fin k} (hij : i ≠ j) (t : ℝ) :
     (realCliffordSpinDiagonalLift k

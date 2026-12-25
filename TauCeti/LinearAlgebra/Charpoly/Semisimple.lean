@@ -10,22 +10,26 @@ public import Mathlib.LinearAlgebra.Semisimple
 import TauCeti.Algebra.Polynomial.Module.AEval
 import TauCeti.LinearAlgebra.Charpoly.Aeval.Resultant
 import TauCeti.RingTheory.Semisimple.Charpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of semisimple endomorphisms
 
-`Module.End.IsSemisimple.exists_linearEquiv_comp_eq_iff_charpoly_eq` classifies
-semisimple endomorphisms over a field by their characteristic polynomials. It applies
-`IsSemisimpleModule.nonempty_linearEquiv_of_forall_charpoly_eq` to the induced `K[X]`-modules.
+{forward}`Module.End.IsSemisimple.exists_linearEquiv_comp_eq_iff_charpoly_eq` classifies semisimple
+endomorphisms over a field by their characteristic polynomials. It applies
+{name}`IsSemisimpleModule.nonempty_linearEquiv_of_forall_charpoly_eq` to the induced
+$`K[X]`-modules.
 -/
 
 public section
 
 open Module Polynomial
 
-/-- Two semisimple endomorphisms `f` and `g` of finite-dimensional vector spaces over the
-same field have equal characteristic polynomials exactly when a linear equivalence
-intertwines them, without any splitting or squarefreeness assumption. -/
+/-- Two semisimple endomorphisms {lean}`f` and {lean}`g` of finite-dimensional vector spaces over
+the same field have equal characteristic polynomials exactly when a linear equivalence intertwines
+them, without any splitting or squarefreeness assumption. -/
 theorem Module.End.IsSemisimple.exists_linearEquiv_comp_eq_iff_charpoly_eq {K V W : Type*} [Field K]
     [AddCommGroup V] [Module K V] [FiniteDimensional K V]
     [AddCommGroup W] [Module K W] [FiniteDimensional K W]

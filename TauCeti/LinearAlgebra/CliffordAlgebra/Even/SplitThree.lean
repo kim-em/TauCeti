@@ -10,32 +10,40 @@ public import TauCeti.Algebra.Quaternion.Split
 public import TauCeti.RepresentationTheory.Spin.Polarization.Split.Odd
 import Mathlib.Tactic.FinCases
 import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even Clifford algebra of the split ternary form
 
-Let `R` be a commutative ring and `q₃ = TauCeti.splitOddForm R 1` the split quadratic form
-`((φ, x), z) ↦ φ x + z²` on `(R¹)* × R¹ × R`. Its even Clifford algebra is the matrix algebra
-`M₂(R)`. No hypothesis on `2` is needed, so this holds over `ℤ`.
+Let $`R` be a commutative ring and $`q_3` = {forward_lean (ns := TauCeti)}`TauCeti.splitOddForm R 1`
+the split quadratic form $`((\varphi, x), z) \mapsto \varphi x + z^2` on
+$`(R^1)^* \times R^1 \times R`. Its even Clifford algebra is the matrix algebra $`M_2(R)`. No
+hypothesis on $`2` is needed, so this holds over $`\mathbb{Z}`.
 
-Write `e = ((0, 1), 0)`, `f = ((ε, 0), 0)` (with `ε` the coordinate function) and `u = ((0, 0), 1)`,
-so that `e² = f² = 0`, `ef + fe = 1`, `u² = 1`, and `u` anticommutes with `e` and `f`. The
-Clifford map `m ↦ !![z, x; φ 1, -z]` sends `e`, `f`, `u` to `E₁₂`, `E₂₁` and `diag(1, -1)`,
-and its restriction to the even subalgebra is the equivalence. For the inverse, the elements
-`i = ef` and `j = eu + fu` satisfy `i² = i`, `j² = -1` and `ij + ji = j`, so they define a map from
-the quaternion algebra `ℍ[R, 0, 1, -1]`, which is split by
-`TauCeti.QuaternionAlgebra.zeroOneEquivMatrix` at `c = -1`.
+Write $`e = ((0, 1), 0)`, $`f = ((\varepsilon, 0), 0)` (with $`\varepsilon` the coordinate function)
+and $`u = ((0, 0), 1)`, so that $`e^2 = f^2 = 0`, $`ef + fe = 1`, $`u^2 = 1`, and $`u` anticommutes
+with $`e` and $`f`. The Clifford map
+$`m \mapsto \begin{pmatrix} z & x \\ \varphi(1) & -z \end{pmatrix}` sends $`e`, $`f`, $`u` to
+$`E_{12}`, $`E_{21}` and $`\operatorname{diag}(1, -1)`, and its restriction to the even subalgebra
+is the equivalence. For the inverse, the elements $`i = ef` and $`j = eu + fu` satisfy $`i^2 = i`,
+$`j^2 = -1` and $`ij + ji = j`, so they define a map from the quaternion algebra
+$`\mathbb{H}[R, 0, 1, -1]`, which is split by {name}`TauCeti.QuaternionAlgebra.zeroOneEquivMatrix`
+at $`c = -1`.
 
 ## Main definitions
 
-* `TauCeti.splitOddOneToMatrix`: the Clifford map `((φ, x), z) ↦ !![z, x; φ 1, -z]`.
-* `TauCeti.splitOddOneEvenEquivMatrix`: the equivalence
-  `CliffordAlgebra.even (splitOddForm R 1) ≃ₐ[R] M₂(R)`.
+* {forward}`TauCeti.splitOddOneToMatrix`: the Clifford map
+  $`((\varphi, x), z) \mapsto \begin{pmatrix} z & x \\ \varphi(1) & -z \end{pmatrix}`.
+* {forward}`TauCeti.splitOddOneEvenEquivMatrix`: the equivalence an $`R`-algebra isomorphism from
+  {name}`CliffordAlgebra.even` of {name}`TauCeti.splitOddForm` at $`R`, $`1` to $`M_2(R)`.
 
 ## Main results
 
-* `TauCeti.splitOddOneEvenEquivMatrix_ι`: the equivalence sends the even element `ι m₁ ι m₂`
-  to the product of the matrices `!![z, x; φ 1, -z]` of `m₁` and `m₂`.
+* {forward}`TauCeti.splitOddOneEvenEquivMatrix_ι`: the equivalence sends the even element
+  $`\iota m_1 \iota m_2` to the product of the matrices
+  $`\begin{pmatrix} z & x \\ \varphi(1) & -z \end{pmatrix}` of $`m_1` and $`m_2`.
 -/
 
 public section
@@ -48,8 +56,8 @@ open _root_.CliffordAlgebra
 
 variable (R : Type*) [CommRing R]
 
-/-- The matrix `!![z, x; φ 1, -z]` of a vector `((φ, x), z)` of the split ternary space. Its
-square is `q₃((φ, x), z) • 1`. -/
+/-- The matrix $`\begin{pmatrix} z & x \\ \varphi(1) & -z \end{pmatrix}` of a vector
+$`((\varphi, x), z)` of the split ternary space. Its square is $`q_3((\varphi, x), z) \cdot 1`. -/
 noncomputable def splitOddOneToMatrix : SplitOddSpace R 1 →ₗ[R] Matrix (Fin 2) (Fin 2) R where
   toFun m := !![m.2, m.1.2 0; m.1.1 (fun _ ↦ 1), -m.2]
   map_add' m n := by
@@ -59,7 +67,8 @@ noncomputable def splitOddOneToMatrix : SplitOddSpace R 1 →ₗ[R] Matrix (Fin 
     ext i j
     fin_cases i <;> fin_cases j <;> simp
 
-/-- The matrix of `((φ, x), z)` is `!![z, x; φ 1, -z]`. -/
+/-- The matrix of $`((\varphi, x), z)` is $`\begin{pmatrix} z & x \\ \varphi(1) & -z \end{pmatrix}`.
+-/
 @[simp]
 theorem splitOddOneToMatrix_apply (m : SplitOddSpace R 1) :
     splitOddOneToMatrix R m = !![m.2, m.1.2 0; m.1.1 (fun _ ↦ 1), -m.2] :=
@@ -76,8 +85,8 @@ private theorem splitOddForm_one_apply (m : SplitOddSpace R 1) :
   rw [splitOddForm_apply, fin_one_eq_smul m.1.2, map_smul, smul_eq_mul]
   simp
 
-/-- The matrix of a vector `m` squares to `q₃(m)` times the identity, so `splitOddOneToMatrix`
-is a Clifford map. -/
+/-- The matrix of a vector {lean}`m` squares to $`q_3(m)` times the identity, so
+{name}`splitOddOneToMatrix` is a Clifford map. -/
 theorem splitOddOneToMatrix_mul_self (m : SplitOddSpace R 1) :
     splitOddOneToMatrix R m * splitOddOneToMatrix R m =
       algebraMap R _ (splitOddForm R 1 m) := by
@@ -85,19 +94,19 @@ theorem splitOddOneToMatrix_mul_self (m : SplitOddSpace R 1) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
-/-- The algebra map from the Clifford algebra of the split ternary form to `M₂(R)` induced by
-`splitOddOneToMatrix`. -/
+/-- The algebra map from the Clifford algebra of the split ternary form to $`M_2(R)` induced by
+{name}`splitOddOneToMatrix`. -/
 private noncomputable def splitOddOneCliffordToMatrix :
     CliffordAlgebra (splitOddForm R 1) →ₐ[R] Matrix (Fin 2) (Fin 2) R :=
   CliffordAlgebra.lift _ ⟨splitOddOneToMatrix R, splitOddOneToMatrix_mul_self R⟩
 
-/-- The vector `e = ((0, 1), 0)`. -/
+/-- The vector $`e = ((0, 1), 0)`. -/
 private noncomputable def vecE : SplitOddSpace R 1 := ((0, fun _ ↦ 1), 0)
 
-/-- The vector `f = ((ε, 0), 0)`. -/
+/-- The vector $`f = ((\varepsilon, 0), 0)`. -/
 private noncomputable def vecF : SplitOddSpace R 1 := ((LinearMap.proj 0, 0), 0)
 
-/-- The vector `u = ((0, 0), 1)`. -/
+/-- The vector $`u = ((0, 0), 1)`. -/
 private noncomputable def vecU : SplitOddSpace R 1 := ((0, 0), 1)
 
 private theorem eq_vec (m : SplitOddSpace R 1) :
@@ -118,11 +127,11 @@ private theorem eq_vec (m : SplitOddSpace R 1) :
 
 section Relations
 
-/-- The generator `ι e`. -/
+/-- The generator $`\iota e`. -/
 private noncomputable def cE : CliffordAlgebra (splitOddForm R 1) := ι _ (vecE R)
-/-- The generator `ι f`. -/
+/-- The generator $`\iota f`. -/
 private noncomputable def cF : CliffordAlgebra (splitOddForm R 1) := ι _ (vecF R)
-/-- The generator `ι u`. -/
+/-- The generator $`\iota u`. -/
 private noncomputable def cU : CliffordAlgebra (splitOddForm R 1) := ι _ (vecU R)
 
 private theorem ι_vecE : ι (splitOddForm R 1) (vecE R) = cE R := rfl
@@ -179,7 +188,7 @@ attribute [local simp] ι_vecE ι_vecF ι_vecU cE_mul_cE cF_mul_cF cU_mul_cU cF_
   mul_cU_mul_cF mul_add add_mul mul_sub sub_mul
 attribute [local simp ←] mul_assoc
 
-/-- The quaternion basis `i = ef`, `j = eu + fu`, `k = eu` of the even Clifford algebra. -/
+/-- The quaternion basis $`i = ef`, $`j = eu + fu`, $`k = eu` of the even Clifford algebra. -/
 private noncomputable def splitOddOneEvenBasis :
     _root_.QuaternionAlgebra.Basis (even (splitOddForm R 1)) (0 : R) 1 (-1) where
   i := (even.ι _).bilin (vecE R) (vecF R)
@@ -207,7 +216,8 @@ private theorem splitOddOneEvenBasis_liftHom_apply (q : ℍ[R,0,1,-1]) :
         q.imJ • (splitOddOneEvenBasis R).j + q.imK • (splitOddOneEvenBasis R).k := by
   rw [_root_.QuaternionAlgebra.Basis.liftHom_apply, _root_.QuaternionAlgebra.Basis.lift]
 
-/-- The forward map: the restriction of `splitOddOneCliffordToMatrix` to the even subalgebra. -/
+/-- The forward map: the restriction of {name}`splitOddOneCliffordToMatrix` to the even subalgebra.
+-/
 private noncomputable def splitOddOneEvenToMatrix :
     even (splitOddForm R 1) →ₐ[R] Matrix (Fin 2) (Fin 2) R :=
   (splitOddOneCliffordToMatrix R).comp (even (splitOddForm R 1)).val
@@ -241,8 +251,9 @@ private theorem liftHom_comp_symm_comp_splitOddOneEvenToMatrix :
     cF_mul_cF, cU_mul_cU, cF_mul_cE, cU_mul_cE, cU_mul_cF]
   module
 
-/-- **The even Clifford algebra of the split ternary form is `M₂(R)`**, over any commutative
-ring `R`. The equivalence is induced by the Clifford map `((φ, x), z) ↦ !![z, x; φ 1, -z]`. -/
+/-- *The even Clifford algebra of the split ternary form is $`M_2(R)`*, over any commutative ring
+{lean}`R`. The equivalence is induced by the Clifford map
+$`((\varphi, x), z) \mapsto \begin{pmatrix} z & x \\ \varphi(1) & -z \end{pmatrix}`. -/
 noncomputable def splitOddOneEvenEquivMatrix :
     even (splitOddForm R 1) ≃ₐ[R] Matrix (Fin 2) (Fin 2) R :=
   AlgEquiv.ofAlgHom (splitOddOneEvenToMatrix R)
@@ -254,8 +265,8 @@ noncomputable def splitOddOneEvenEquivMatrix :
       simp)
     (by exact liftHom_comp_symm_comp_splitOddOneEvenToMatrix R)
 
-/-- The equivalence `splitOddOneEvenEquivMatrix` sends `ι m₁ ι m₂` to the product of the
-matrices of `m₁` and `m₂`. -/
+/-- The equivalence {name}`splitOddOneEvenEquivMatrix` sends $`\iota m_1 \iota m_2` to the product
+of the matrices of {lean}`m₁` and {lean}`m₂`. -/
 @[simp]
 theorem splitOddOneEvenEquivMatrix_ι (m₁ m₂ : SplitOddSpace R 1) :
     splitOddOneEvenEquivMatrix R ((even.ι _).bilin m₁ m₂) =

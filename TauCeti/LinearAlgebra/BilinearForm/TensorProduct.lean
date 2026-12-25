@@ -13,21 +13,25 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of bilinear forms
 
-Tensoring a symmetric bilinear form over a commutative `R`-algebra `A` with an alternating
-form over `R` gives an alternating form over `A` (`LinearMap.BilinForm.IsSymm.tmul_isAlt`), and
-tensoring two alternating forms gives a symmetric form (`LinearMap.BilinForm.IsAlt.tmul_isSymm`).
-For an alternating form `ω`, the symmetric form `ω ⊗ ω` pairs `x ⊗ y - y ⊗ x` with itself to
-`2 ω(x, y)²` (`LinearMap.BilinForm.tmul_apply_tmul_sub_tmul_self`), so it is not alternating as
-soon as `2 ω(x, y)² ≠ 0`, for instance over a domain with `2 ≠ 0` and `ω(x, y) ≠ 0`.
+Tensoring a symmetric bilinear form over a commutative $`R`-algebra $`A` with an alternating form
+over $`R` gives an alternating form over $`A` ({forward}`LinearMap.BilinForm.IsSymm.tmul_isAlt`),
+and tensoring two alternating forms gives a symmetric form
+({forward}`LinearMap.BilinForm.IsAlt.tmul_isSymm`). For an alternating form $`\omega`, the symmetric
+form $`\omega \otimes \omega` pairs $`x \otimes y - y \otimes x` with itself to $`2 \omega(x, y)^2`
+({forward}`LinearMap.BilinForm.tmul_apply_tmul_sub_tmul_self`), so it is not alternating as soon as
+$`2 \omega(x, y)^2 \ne 0`, for instance over a domain with $`2 \ne 0` and $`\omega(x, y) \ne 0`.
 
 The Gram matrix of a tensor product of two forms in a product basis is the Kronecker product of
-their Gram matrices (`LinearMap.BilinForm.toMatrix_tmul`). The tensor product of two
+their Gram matrices ({forward}`LinearMap.BilinForm.toMatrix_tmul`). The tensor product of two
 nondegenerate forms is nondegenerate when the second module is projective
-(`LinearMap.BilinForm.Nondegenerate.tmul`).
+({forward}`LinearMap.BilinForm.Nondegenerate.tmul`).
 -/
 
 public section
@@ -142,8 +146,8 @@ theorem IsAlt.tmul_isSymm {A : Type*} [CommRing A] [Algebra R A] [Module A M]
   rw [LinearMap.flip_apply, BilinForm.tensorDistrib_tmul, BilinForm.tensorDistrib_tmul,
     ← LinearMap.IsAlt.neg hB, ← LinearMap.IsAlt.neg hC, neg_smul_neg]
 
-/-- For an alternating form `ω`, the tensor square `ω ⊗ ω` pairs `x ⊗ y - y ⊗ x` with itself
-to `2 ω(x, y)²`. -/
+/-- For an alternating form {lean}`ω`, the tensor square $`\omega \otimes \omega` pairs
+$`x \otimes y - y \otimes x` with itself to $`2 \omega(x, y)^2`. -/
 theorem tmul_apply_tmul_sub_tmul_self {ω : BilinForm R N} (hω : ω.IsAlt) (x y : N) :
     ω.tmul ω (x ⊗ₜ y - y ⊗ₜ x) (x ⊗ₜ y - y ⊗ₜ x) = 2 * ω x y ^ 2 := by
   have hyx : ω y x = -ω x y := (LinearMap.IsAlt.neg hω x y).symm

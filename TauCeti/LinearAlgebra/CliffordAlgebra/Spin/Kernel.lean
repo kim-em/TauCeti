@@ -10,48 +10,51 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Map
 public import TauCeti.LinearAlgebra.QuadraticForm.Radical
 import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the Spin action
 
 On a subsingleton quadratic space, the Spin action is a bijection between trivial groups, so its
 kernel is trivial. In particular, this describes the zero-dimensional case over a field. For a
-positive-dimensional finite nondegenerate quadratic space over a field where `2` is invertible,
+positive-dimensional finite nondegenerate quadratic space over a field where $`2` is invertible,
 the kernel instead consists of the two scalar elements. The proof first shows that an even
 Clifford element commuting with every generating vector is scalar, using contraction and the
-exterior-algebra basis. Unitarity then restricts the scalar to `1` or `-1`.
+exterior-algebra basis. Unitarity then restricts the scalar to $`1` or $`-1`.
 
 ## Main results
 
-* `CliffordAlgebra.algebraMap_mem_spinGroup_of_isUnit`: a square root of unity lies in the Spin
-  group as soon as the quadratic form takes a unit value.
-* `CliffordAlgebra.mem_ker_spinToSpecialOrthogonal_of_coe_eq_algebraMap`: a scalar Spin element
-  acts trivially.
-* `CliffordAlgebra.mem_ker_spinToSpecialOrthogonal_iff`: a Spin element is in the kernel
-exactly when it is `1` or the canonical scalar `-1`.
-* `QuadraticMap.Isometry.spinGroupMap_negOne`: maps induced by quadratic isometries preserve the
-  canonical scalar `-1`.
-* `CliffordAlgebra.eq_or_eq_negOne_mul_of_spinToSpecialOrthogonal_eq`: two Spin elements with the
-  same projection differ by at most the canonical scalar `-1`.
-* `CliffordAlgebra.ker_spinToSpecialOrthogonal_eq_bot_of_subsingleton`: on a subsingleton module,
-  the kernel of the Spin action is trivial.
-* `CliffordAlgebra.spinToSpecialOrthogonal_bijective_of_subsingleton`: on a subsingleton module,
-  the Spin action is bijective.
-* `CliffordAlgebra.ker_spinToSpecialOrthogonal_eq_bot_of_finrank_eq_zero` and
-  `CliffordAlgebra.spinToSpecialOrthogonal_bijective_of_finrank_eq_zero` specialize these results
-  to zero-dimensional vector spaces.
-* `CliffordAlgebra.card_ker_spinToSpecialOrthogonal`: the kernel of the Spin action on
+* {forward}`CliffordAlgebra.algebraMap_mem_spinGroup_of_isUnit`: a square root of unity lies in the
+  Spin group as soon as the quadratic form takes a unit value.
+* {forward}`CliffordAlgebra.mem_ker_spinToSpecialOrthogonal_of_coe_eq_algebraMap`: a scalar Spin
+  element acts trivially.
+* {forward}`CliffordAlgebra.mem_ker_spinToSpecialOrthogonal_iff`: a Spin element is in the kernel
+exactly when it is $`1` or the canonical scalar $`-1`.
+* {forward}`QuadraticMap.Isometry.spinGroupMap_negOne`: maps induced by quadratic isometries
+  preserve the canonical scalar $`-1`.
+* {forward}`CliffordAlgebra.eq_or_eq_negOne_mul_of_spinToSpecialOrthogonal_eq`: two Spin elements
+  with the same projection differ by at most the canonical scalar $`-1`.
+* {forward}`CliffordAlgebra.ker_spinToSpecialOrthogonal_eq_bot_of_subsingleton`: on a subsingleton
+  module, the kernel of the Spin action is trivial.
+* {forward}`CliffordAlgebra.spinToSpecialOrthogonal_bijective_of_subsingleton`: on a subsingleton
+  module, the Spin action is bijective.
+* {forward}`CliffordAlgebra.ker_spinToSpecialOrthogonal_eq_bot_of_finrank_eq_zero` and
+  {forward}`CliffordAlgebra.spinToSpecialOrthogonal_bijective_of_finrank_eq_zero` specialize these
+  results to zero-dimensional vector spaces.
+* {forward}`CliffordAlgebra.card_ker_spinToSpecialOrthogonal`: the kernel of the Spin action on
   the special orthogonal group has cardinality two in positive dimension.
-* `CliffordAlgebra.zmodTwoMulEquivKerSpinToSpecialOrthogonal`: the kernel is canonically
-  equivalent to `Multiplicative (ZMod 2)`.
-* `CliffordAlgebra.zmodTwoMulEquivKerSpinToSpecialOrthogonal_apply_ofAdd_one`: the chosen
-  generator maps to the scalar `-1`.
-* `CliffordAlgebra.zmodTwoMulEquivKerSpinToSpecialOrthogonal_symm_apply_negOne`: the inverse
-  sends the scalar `-1` to the chosen generator.
+* {forward}`CliffordAlgebra.zmodTwoMulEquivKerSpinToSpecialOrthogonal`: the kernel is canonically
+  equivalent to {lean}`Multiplicative (ZMod 2)`.
+* {forward}`CliffordAlgebra.zmodTwoMulEquivKerSpinToSpecialOrthogonal_apply_ofAdd_one`: the chosen
+  generator maps to the scalar $`-1`.
+* {forward}`CliffordAlgebra.zmodTwoMulEquivKerSpinToSpecialOrthogonal_symm_apply_negOne`: the
+  inverse sends the scalar $`-1` to the chosen generator.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -69,10 +72,11 @@ section Scalar
 
 variable {K : Type u} [Field K] [Module K M]
 
-/-! ### Square roots of unity, and the scalar `-1`, in the Spin group -/
+/-! ### Square roots of unity, and the scalar $`-1`, in the Spin group -/
 
 /-- A square root of unity belongs to the Spin group when the quadratic form is a unit on some
-vector: it is the product of the two invertible vectors `ζ (Q v)⁻¹ • v` and `v`. -/
+vector: it is the product of the two invertible vectors $`\zeta (Q v)^{-1} \cdot v` and {lean}`v`.
+-/
 theorem algebraMap_mem_spinGroup_of_isUnit (Q : QuadraticForm R M) (v : M)
     (hvQ : IsUnit (Q v)) {ζ : R} (hζ : ζ ^ 2 = 1) :
     algebraMap R (CliffordAlgebra Q) ζ ∈ spinGroup Q := by
@@ -83,14 +87,14 @@ theorem algebraMap_mem_spinGroup_of_isUnit (Q : QuadraticForm R M) (v : M)
     simp [Unitary.mem_iff, ← sq, ← map_pow, hζ]
   · exact (CliffordAlgebra.even Q).algebraMap_mem ζ
 
-/-- The scalar `-1` belongs to the Spin group when the quadratic form is a unit
+/-- The scalar $`-1` belongs to the Spin group when the quadratic form is a unit
 on some vector. -/
 theorem neg_one_mem_spinGroup_of_isUnit (Q : QuadraticForm R M) (v : M)
     (hvQ : IsUnit (Q v)) :
     (-1 : CliffordAlgebra Q) ∈ spinGroup Q := by
   simpa using algebraMap_mem_spinGroup_of_isUnit Q v hvQ (ζ := -1) neg_one_sq
 
-/-- The scalar `-1` belongs to the Spin group of a nonzero quadratic form over a field. -/
+/-- The scalar $`-1` belongs to the Spin group of a nonzero quadratic form over a field. -/
 theorem neg_one_mem_spinGroup (Q : QuadraticForm K M) (hQ : Q ≠ 0) :
     (-1 : CliffordAlgebra Q) ∈ spinGroup Q := by
   obtain ⟨v, hv⟩ := QuadraticMap.exists_isUnit_of_ne_zero hQ
@@ -98,29 +102,29 @@ theorem neg_one_mem_spinGroup (Q : QuadraticForm K M) (hQ : Q ≠ 0) :
 
 namespace spinGroup
 
-/-- The canonical scalar `-1` in the Spin group of a nonzero quadratic form over a field. -/
+/-- The canonical scalar $`-1` in the Spin group of a nonzero quadratic form over a field. -/
 def negOne (Q : QuadraticForm K M) (hQ : Q ≠ 0) : spinGroup Q :=
   ⟨-1, neg_one_mem_spinGroup Q hQ⟩
 
-/-- The underlying Clifford element of `spinGroup.negOne` is the scalar `-1`. -/
+/-- The underlying Clifford element of {name}`spinGroup.negOne` is the scalar $`-1`. -/
 @[simp]
 theorem coe_negOne (Q : QuadraticForm K M) (hQ : Q ≠ 0) :
     (negOne Q hQ : CliffordAlgebra Q) = -1 :=
   (rfl)
 
-/-- The canonical scalar `-1` squares to the identity. -/
+/-- The canonical scalar $`-1` squares to the identity. -/
 @[simp]
 theorem negOne_mul_self (Q : QuadraticForm K M) (hQ : Q ≠ 0) :
     negOne Q hQ * negOne Q hQ = 1 := by
   apply Subtype.ext
   simp
 
-/-- The canonical scalar `-1` is central in the Spin group. -/
+/-- The canonical scalar $`-1` is central in the Spin group. -/
 theorem negOne_mul_comm (Q : QuadraticForm K M) (hQ : Q ≠ 0) (g : spinGroup Q) :
     negOne Q hQ * g = g * negOne Q hQ :=
   Subtype.ext (by simp)
 
-/-- The canonical scalar `-1` in the Spin group is not the identity when `2` is invertible. -/
+/-- The canonical scalar $`-1` in the Spin group is not the identity when $`2` is invertible. -/
 theorem negOne_ne_one (Q : QuadraticForm K M) [Invertible (2 : K)] (hQ : Q ≠ 0) :
     negOne Q hQ ≠ 1 := by
   intro h
@@ -200,7 +204,7 @@ theorem mem_ker_spinToSpecialOrthogonal_of_coe_eq_algebraMap
       mul_one]
   simp
 
-/-- A Spin element whose Clifford value is `-1` lies in the kernel of the Spin action. -/
+/-- A Spin element whose Clifford value is $`-1` lies in the kernel of the Spin action. -/
 theorem mem_ker_spinToSpecialOrthogonal_of_coe_eq_neg_one
     (x : spinGroup Q) (h : (x : CliffordAlgebra Q) = -1) :
     x ∈ MonoidHom.ker (spinToSpecialOrthogonal Q) :=
@@ -211,20 +215,20 @@ namespace spinGroup
 variable {K : Type u} [Field K] [Module K M]
   [Invertible (2 : K)]
 
-/-- The scalar `-1` lies in the kernel of the Spin action. -/
+/-- The scalar $`-1` lies in the kernel of the Spin action. -/
 theorem negOne_mem_ker_spinToSpecialOrthogonal
     (Q : QuadraticForm K M) (hQ : Q ≠ 0) :
     negOne Q hQ ∈ MonoidHom.ker (spinToSpecialOrthogonal Q) :=
   mem_ker_spinToSpecialOrthogonal_of_coe_eq_neg_one Q _ (coe_negOne Q hQ)
 
-/-- The scalar `-1` acts trivially on the quadratic space. -/
+/-- The scalar $`-1` acts trivially on the quadratic space. -/
 @[simp]
 theorem spinToSpecialOrthogonal_negOne
     (Q : QuadraticForm K M) (hQ : Q ≠ 0) :
     spinToSpecialOrthogonal Q (negOne Q hQ) = 1 :=
   MonoidHom.mem_ker.mp (negOne_mem_ker_spinToSpecialOrthogonal Q hQ)
 
-/-- The scalar `-1` acts trivially under the primary orthogonal Spin action. -/
+/-- The scalar $`-1` acts trivially under the primary orthogonal Spin action. -/
 @[simp]
 theorem spinToOrthogonal_negOne
     (Q : QuadraticForm K M) (hQ : Q ≠ 0) :
@@ -248,7 +252,7 @@ variable {K : Type u} [Field K]
   {N : Type w} [AddCommGroup N] [Module K N]
   {Q : QuadraticForm K M} {P : QuadraticForm K N}
 
-/-- A Spin-group map induced by a quadratic isometry preserves the canonical scalar `-1`. -/
+/-- A Spin-group map induced by a quadratic isometry preserves the canonical scalar $`-1`. -/
 @[simp]
 theorem spinGroupMap_negOne (f : Q →qᵢ P) (hQ : Q ≠ 0) :
     f.spinGroupMap (CliffordAlgebra.spinGroup.negOne Q hQ) =
@@ -285,7 +289,7 @@ variable {K : Type u} {M : Type v} [Field K] [AddCommGroup M] [Module K M]
   [FiniteDimensional K M]
 
 /-- A Spin element lies in the kernel of the special-orthogonal action exactly when it is
-the scalar `1` or the canonical scalar `-1`. -/
+the scalar $`1` or the canonical scalar $`-1`. -/
 theorem mem_ker_spinToSpecialOrthogonal_iff
     (Q : QuadraticForm K M) [Invertible (2 : K)] [Nontrivial M]
     (hQ : Q.Nondegenerate)
@@ -307,7 +311,7 @@ theorem mem_ker_spinToSpecialOrthogonal_iff
     · exact spinGroup.negOne_mem_ker_spinToSpecialOrthogonal Q hQ.ne_zero
 
 /-- Two Spin elements with the same special-orthogonal projection are equal or differ by the
-canonical scalar `-1`. -/
+canonical scalar $`-1`. -/
 theorem eq_or_eq_negOne_mul_of_spinToSpecialOrthogonal_eq
     (Q : QuadraticForm K M) [Invertible (2 : K)] [Nontrivial M]
     (hQ : Q.Nondegenerate) (x z : spinGroup Q)
@@ -326,7 +330,7 @@ theorem eq_or_eq_negOne_mul_of_spinToSpecialOrthogonal_eq
       _ = spinGroup.negOne Q hQ.ne_zero * z := by rw [hNeg]
 
 /-- A Spin element lies in the kernel of the orthogonal action exactly when it is
-the scalar `1` or the canonical scalar `-1`. -/
+the scalar $`1` or the canonical scalar $`-1`. -/
 theorem mem_ker_spinToOrthogonal_iff
     (Q : QuadraticForm K M) [Invertible (2 : K)] [Nontrivial M]
     (hQ : Q.Nondegenerate) (x : spinGroup Q) :
@@ -352,7 +356,7 @@ theorem spinToSpecialOrthogonal_bijective_of_finrank_eq_zero
 
 omit [FiniteDimensional K M] in
 /-- The kernel of the Spin action on a positive-dimensional finite nondegenerate quadratic space
-over a field where `2` is invertible has cardinality two. -/
+over a field where $`2` is invertible has cardinality two. -/
 theorem card_ker_spinToSpecialOrthogonal (hM : 0 < Module.finrank K M)
     (Q : QuadraticForm K M) [Invertible (2 : K)] (hQ : Q.Nondegenerate) :
     Nat.card (MonoidHom.ker (spinToSpecialOrthogonal Q)) = 2 := by
@@ -375,8 +379,8 @@ theorem card_ker_spinToSpecialOrthogonal (hM : 0 < Module.finrank K M)
     · simpa [z] using h
 
 /-- The kernel of the Spin action on a positive-dimensional nondegenerate quadratic space over a
-field in which `2` is invertible is canonically the cyclic group of order two, with its generator
-sent to the scalar `-1`. -/
+field in which $`2` is invertible is canonically the cyclic group of order two, with its generator
+sent to the scalar $`-1`. -/
 noncomputable def zmodTwoMulEquivKerSpinToSpecialOrthogonal [Nontrivial M]
     (Q : QuadraticForm K M) [Invertible (2 : K)]
     (hQ : Q.Nondegenerate) :
@@ -390,7 +394,7 @@ noncomputable def zmodTwoMulEquivKerSpinToSpecialOrthogonal [Nontrivial M]
       (fun h ↦ spinGroup.negOne_ne_one Q hQ.ne_zero (congrArg Subtype.val h)))
     (card_ker_spinToSpecialOrthogonal Module.finrank_pos Q hQ)
 
-/-- The chosen generator of `Multiplicative (ZMod 2)` maps to the scalar `-1` in the Spin
+/-- The chosen generator of {lean}`Multiplicative (ZMod 2)` maps to the scalar $`-1` in the Spin
 kernel. -/
 @[simp]
 theorem zmodTwoMulEquivKerSpinToSpecialOrthogonal_apply_ofAdd_one [Nontrivial M]
@@ -402,8 +406,8 @@ theorem zmodTwoMulEquivKerSpinToSpecialOrthogonal_apply_ofAdd_one [Nontrivial M]
   simp only [zmodTwoMulEquivKerSpinToSpecialOrthogonal,
     zmodMulEquivOfGenerator_apply_ofAdd_one]
 
-/-- The inverse kernel equivalence sends the scalar `-1` to the chosen generator of
-`Multiplicative (ZMod 2)`. -/
+/-- The inverse kernel equivalence sends the scalar $`-1` to the chosen generator of
+{lean}`Multiplicative (ZMod 2)`. -/
 @[simp]
 theorem zmodTwoMulEquivKerSpinToSpecialOrthogonal_symm_apply_negOne [Nontrivial M]
     (Q : QuadraticForm K M) [Invertible (2 : K)]

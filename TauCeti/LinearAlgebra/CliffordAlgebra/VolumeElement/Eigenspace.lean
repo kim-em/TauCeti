@@ -21,82 +21,94 @@ import TauCeti.LinearAlgebra.Eigenspace.Anticommute
 import TauCeti.LinearAlgebra.Eigenspace.Separation
 import TauCeti.LinearAlgebra.Eigenspace.Transport
 import TauCeti.RingTheory.Morita.Eigenspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chirality decomposition of a complex Clifford module
 
-Let `V` be an oriented real inner product space of dimension `n`, `Q v = -‖v‖²`, and let `E` be
-an arbitrary module over the complexified Clifford algebra `Cℓ = CliffordAlgebra (Q.baseChange ℂ)`.
-The normalized complex volume element `Γ` (`CliffordAlgebra.complexVolume`) squares to `1`, so `E`
-is the direct sum of its eigenspaces
+Let $`V` be an oriented real inner product space of dimension $`n`, $`Q(v) = -\|v\|^2`, and let $`E`
+be an arbitrary module over the complexified Clifford algebra
+$`C\ell = \operatorname{CliffordAlgebra}(Q_{\mathbb{C}})`, where $`Q_{\mathbb{C}}` is the base
+change {name}`QuadraticForm.baseChange` of $`Q` to $`\mathbb{C}`. The normalized complex volume
+element $`\Gamma` ({name}`CliffordAlgebra.complexVolume`) squares to $`1`, so $`E` is the direct
+sum of its eigenspaces
 
-`E⁺ = {ψ | Γ ψ = ψ}`,  `E⁻ = {ψ | Γ ψ = -ψ}`,
+$`E^+ = \{\psi \mid \Gamma \psi = \psi\}`,  $`E^- = \{\psi \mid \Gamma \psi = -\psi\}`,
 
-with the projections onto them given by the action of the idempotents `½ (1 ± Γ)`
-(`TauCeti.halfOneAdd`). Nothing is assumed of `E`: it need not be finite-dimensional, irreducible
-or Hermitian.
+with the projections onto them given by the action of the idempotents $`\tfrac{1}{2}(1 \pm \Gamma)`
+({name}`TauCeti.halfOneAdd`). Nothing is assumed of $`E`: it need not be finite-dimensional,
+irreducible or Hermitian.
 
-In even dimension `Γ` commutes with even elements and anticommutes with odd ones, so even elements
-preserve `E⁺` and `E⁻` while odd elements, in particular all vectors, exchange them. For a unit
-vector `v` the operator `c(v)` squares to `-1`, so it identifies the two eigenspaces and they have
-the same dimension as soon as `n > 0`. In odd dimension `Γ` is central, so `E⁺` and `E⁻` are
-preserved by the whole Clifford algebra: they are the two multiplicity pieces of `E` for the two
-central factors labelled by `Γ = ±1`.
+In even dimension $`\Gamma` commutes with even elements and anticommutes with odd ones, so even
+elements preserve $`E^+` and $`E^-` while odd elements, in particular all vectors, exchange them.
+For a unit vector $`v` the operator $`c(v)` squares to $`-1`, so it identifies the two eigenspaces
+and they have the same dimension as soon as $`n > 0`. In odd dimension $`\Gamma` is central, so
+$`E^+` and $`E^-` are preserved by the whole Clifford algebra: they are the two multiplicity pieces
+of $`E` for the two central factors labelled by $`\Gamma = \pm1`.
 
-Finally, suppose `n` is positive, and let `S` be a spinor module, a `Cℓ`-module on which `Cℓ` acts
-faithfully and as the whole of `End_ℂ S` (the action map `Cℓ → End_ℂ S` is bijective), as for the
-Fock module of an even-dimensional space (`TauCeti.SpinPolarizationData.cliffordEquivEnd`). Then
-`n` is even, `S` is finite-dimensional and `dim S = 2 ^ (n / 2)`
-(`CliffordAlgebra.finrank_eq_two_pow_of_bijective_lsmul`), its half-spin spaces `S⁺` and `S⁻` both
-have dimension `2 ^ (n / 2 - 1)`, and by Morita evaluation
-(`TauCeti.eigenspaceTensorEquivOfBijective`) every module satisfies
+Finally, suppose $`n` is positive, and let $`S` be a spinor module, a $`C\ell`-module on which
+$`C\ell` acts faithfully and as the whole of $`\operatorname{End}_{\mathbb{C}} S` (the action map
+$`C\ell \to \operatorname{End}_{\mathbb{C}} S` is bijective), as for the Fock module of an
+even-dimensional space
+({name (scope := "TauCeti.RepresentationTheory.Spin.Structure")}`TauCeti.SpinPolarizationData.cliffordEquivEnd`).
+Then $`n` is even, $`S` is finite-dimensional and $`\dim S = 2^{n / 2}`
+({name}`CliffordAlgebra.finrank_eq_two_pow_of_bijective_lsmul`), its half-spin spaces $`S^+` and
+$`S^-` both have dimension $`2^{n / 2 - 1}`, and by Morita evaluation
+({name}`TauCeti.eigenspaceTensorEquivOfBijective`) every module satisfies
 
-`E⁺ ≃ S⁺ ⊗ Hom_Cℓ(S, E)`,  `E⁻ ≃ S⁻ ⊗ Hom_Cℓ(S, E)`,
+$`E^+ \simeq S^+ \otimes \operatorname{Hom}_C\mathcal{l}(S, E)`,
+$`E^- \simeq S^- \otimes \operatorname{Hom}_C\mathcal{l}(S, E)`,
 
-so that `dim E^± = 2 ^ (n / 2 - 1) · dim Hom_Cℓ(S, E)`.
+so that $`\dim E^\pm = 2^{n / 2 - 1} \cdot \dim \operatorname{Hom}_{C\ell}(S, E)`.
 
-The decomposition is natural: since `Γ` is carried to `Γ` by orientation-preserving isometries of
-the quadratic forms that also preserve the norms (`CliffordAlgebra.map_complexVolume`), a map of
-Clifford modules intertwining the vectors along such an isometry maps `E^±` into the corresponding
-eigenspace of the target, and an equivalence restricts to equivalences of the half-spinors. An
-orientation-reversing isometry exchanges the labels.
+The decomposition is natural: since $`\Gamma` is carried to $`\Gamma` by orientation-preserving
+isometries of the quadratic forms that also preserve the norms
+({name}`CliffordAlgebra.map_complexVolume`), a map of Clifford modules intertwining the vectors
+along such an isometry maps $`E^\pm` into the corresponding eigenspace of the target, and an
+equivalence restricts to equivalences of the half-spinors. An orientation-reversing isometry
+exchanges the labels.
 
 ## Main results
 
-* `CliffordAlgebra.isCompl_eigenspace_complexVolume`: `E = E⁺ ⊕ E⁻`, and
-  `AlgHom.isCompl_eigenspace_complexVolume`: the same for a representation
-  `ρ : Cℓ → End_ℂ(S)`, whose `Γ` acts by the involution `ρ(Γ)`
-  (`AlgHom.involutive_complexVolume`).
-* `CliffordAlgebra.projection_eigenspace_complexVolume_apply` and
-  `CliffordAlgebra.projection_eigenspace_complexVolume_neg_one_apply`: the projections onto `E⁺`
-  and `E⁻` are `½ (1 + Γ)` and `½ (1 - Γ)`.
-* `CliffordAlgebra.smul_mem_eigenspace_complexVolume_of_mem_even`: in any dimension, even
+* {forward}`CliffordAlgebra.isCompl_eigenspace_complexVolume`: $`E = E^+ \oplus E^-`, and
+  {forward}`AlgHom.isCompl_eigenspace_complexVolume`: the same for a representation
+  $`\rho : C\ell \to \operatorname{End}_{\mathbb{C}}(S)`, whose $`\Gamma` acts by the involution
+  $`\rho(\Gamma)` ({name}`AlgHom.involutive_complexVolume`).
+* {forward}`CliffordAlgebra.projection_eigenspace_complexVolume_apply` and
+  {forward}`CliffordAlgebra.projection_eigenspace_complexVolume_neg_one_apply`: the projections onto
+  $`E^+` and $`E^-` are $`\tfrac{1}{2}(1 + \Gamma)` and $`\tfrac{1}{2}(1 - \Gamma)`.
+* {forward}`CliffordAlgebra.smul_mem_eigenspace_complexVolume_of_mem_even`: in any dimension, even
   elements preserve the eigenspaces.
-* `CliffordAlgebra.smul_mem_eigenspace_complexVolume_neg_of_mem_odd` and
-  `CliffordAlgebra.ι_smul_mem_eigenspace_complexVolume_neg`: in even dimension, odd elements and
-  vectors exchange the eigenspaces.
-* `CliffordAlgebra.smul_mem_eigenspace_complexVolume_of_odd`: in odd dimension, the whole
+* {forward}`CliffordAlgebra.smul_mem_eigenspace_complexVolume_neg_of_mem_odd` and
+  {forward}`CliffordAlgebra.ι_smul_mem_eigenspace_complexVolume_neg`: in even dimension, odd
+  elements and vectors exchange the eigenspaces.
+* {forward}`CliffordAlgebra.smul_mem_eigenspace_complexVolume_of_odd`: in odd dimension, the whole
   Clifford algebra preserves the eigenspaces.
-* `CliffordAlgebra.comp_lsmul_complexVolume_eq_lsmul_complexVolume_comp`,
-  `CliffordAlgebra.apply_mem_eigenspace_complexVolume` and
-  `CliffordAlgebra.map_eigenspace_complexVolume`: a map of Clifford modules intertwining the
-  vectors along an orientation-preserving isometry of the quadratic forms that also preserves the
-  norms intertwines `Γ`, so it maps each eigenspace into, and for an equivalence onto, the
+* {forward}`CliffordAlgebra.comp_lsmul_complexVolume_eq_lsmul_complexVolume_comp`,
+  {forward}`CliffordAlgebra.apply_mem_eigenspace_complexVolume` and
+  {forward}`CliffordAlgebra.map_eigenspace_complexVolume`: a map of Clifford modules intertwining
+  the vectors along an orientation-preserving isometry of the quadratic forms that also preserves
+  the norms intertwines $`\Gamma`, so it maps each eigenspace into, and for an equivalence onto, the
   corresponding eigenspace.
-* `CliffordAlgebra.finrank_eigenspace_complexVolume_neg`: in even positive dimension, for every
-  quadratic form, the `-μ`- and `μ`-eigenspaces of `Γ` have equal dimension; in particular
-  `dim E⁻ = dim E⁺`.
-* `CliffordAlgebra.finrank_eigenspace_complexVolume_of_bijective_lsmul`: in positive dimension,
-  the half-spin spaces of a spinor module, its `1`- and `-1`-eigenspaces of `Γ`, have dimension
-  `2 ^ (n / 2 - 1)`, and `AlgHom.finrank_eigenspace_complexVolume_of_bijective`: the `AlgHom`-form
-  for a bijective representation `ρ : Cℓ →ₐ[ℂ] End_ℂ S`.
-* `CliffordAlgebra.finrank_eigenspace_complexVolume_eq_mul_finrank_linearMap`: in positive
-  dimension, given a spinor module, `dim E^± = 2 ^ (n / 2 - 1) · dim Hom_Cℓ(S, E)`.
+* {forward}`CliffordAlgebra.finrank_eigenspace_complexVolume_neg`: in even positive dimension, for
+  every quadratic form, the $`-\mu`- and $`\mu`-eigenspaces of $`\Gamma` have equal dimension; in
+  particular $`\dim E^- = \dim E^+`.
+* {forward}`CliffordAlgebra.finrank_eigenspace_complexVolume_of_bijective_lsmul`: in positive
+  dimension, the half-spin spaces of a spinor module, its $`1`- and $`-1`-eigenspaces of $`\Gamma`,
+  have dimension $`2^{n / 2 - 1}`, and
+  {forward}`AlgHom.finrank_eigenspace_complexVolume_of_bijective`: the {name}`AlgHom`-form for a
+  bijective representation $`\rho`, a $`\mathbb{C}`-algebra homomorphism from $`C\ell` to
+  $`\operatorname{End}_{\mathbb{C}} S`.
+* {forward}`CliffordAlgebra.finrank_eigenspace_complexVolume_eq_mul_finrank_linearMap`: in positive
+  dimension, given a spinor module,
+  $`\dim E^\pm = 2^{n / 2 - 1} \cdot \dim \operatorname{Hom}_{C\ell}(S, E)`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
-* L. Nicolaescu, *Lectures on the Geometry of Manifolds*, the chapter on Clifford modules.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
+* L. Nicolaescu, _Lectures on the Geometry of Manifolds_, the chapter on Clifford modules.
 -/
 
 public section
@@ -113,10 +125,10 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 variable {E : Type*} [AddCommGroup E] [Module ℂ E] [Module (CliffordAlgebra (Q.baseChange ℂ)) E]
   [IsScalarTower ℂ (CliffordAlgebra (Q.baseChange ℂ)) E]
 
-/-! ### Clifford multiplication and the eigenspaces of `Γ` -/
+/-! ### Clifford multiplication and the eigenspaces of $`\Gamma` -/
 
-/-- In even dimension an odd Clifford element maps the `μ`-eigenspace of `Γ` into the
-`-μ`-eigenspace. -/
+/-- In even dimension an odd Clifford element maps the {lean}`μ`-eigenspace of $`\Gamma` into the
+$`-\mu`-eigenspace. -/
 theorem smul_mem_eigenspace_complexVolume_neg_of_mem_odd (hn : Even n)
     {x : CliffordAlgebra (Q.baseChange ℂ)} (hx : x ∈ evenOdd (Q.baseChange ℂ) 1) {μ : ℂ} {ψ : E}
     (hψ : ψ ∈ (Algebra.lsmul ℂ ℂ E (complexVolume Q o)).eigenspace μ) :
@@ -125,14 +137,15 @@ theorem smul_mem_eigenspace_complexVolume_neg_of_mem_odd (hn : Even n)
   rw [← mul_smul, complexVolume_mul_of_mem_odd o hn hx, neg_smul, mul_smul, hψ, smul_comm,
     neg_smul]
 
-/-- **Vectors exchange the half-spinors**: in even dimension Clifford multiplication by a vector
-maps the `μ`-eigenspace of `Γ` into the `-μ`-eigenspace. -/
+/-- *Vectors exchange the half-spinors*: in even dimension Clifford multiplication by a vector
+maps the {lean}`μ`-eigenspace of $`\Gamma` into the $`-\mu`-eigenspace. -/
 theorem ι_smul_mem_eigenspace_complexVolume_neg (hn : Even n) (w : ℂ ⊗[ℝ] V) {μ : ℂ} {ψ : E}
     (hψ : ψ ∈ (Algebra.lsmul ℂ ℂ E (complexVolume Q o)).eigenspace μ) :
     ι (Q.baseChange ℂ) w • ψ ∈ (Algebra.lsmul ℂ ℂ E (complexVolume Q o)).eigenspace (-μ) :=
   smul_mem_eigenspace_complexVolume_neg_of_mem_odd o hn (ι_mem_evenOdd_one _ w) hψ
 
-/-- In odd dimension `Γ` is central, so every Clifford element preserves each eigenspace of `Γ`. -/
+/-- In odd dimension $`\Gamma` is central, so every Clifford element preserves each eigenspace of
+$`\Gamma`. -/
 theorem smul_mem_eigenspace_complexVolume_of_odd (hn : Odd n)
     (x : CliffordAlgebra (Q.baseChange ℂ)) {μ : ℂ} {ψ : E}
     (hψ : ψ ∈ (Algebra.lsmul ℂ ℂ E (complexVolume Q o)).eigenspace μ) :
@@ -141,8 +154,8 @@ theorem smul_mem_eigenspace_complexVolume_of_odd (hn : Odd n)
   rw [← mul_smul, ← Subalgebra.mem_center_iff.1 (complexVolume_mem_center o hn) x, mul_smul, hψ,
     smul_comm]
 
-/-- An even Clifford element preserves each eigenspace of `Γ`, in any dimension, because `Γ`
-commutes with even elements. -/
+/-- An even Clifford element preserves each eigenspace of $`\Gamma`, in any dimension, because
+$`\Gamma` commutes with even elements. -/
 theorem smul_mem_eigenspace_complexVolume_of_mem_even
     {x : CliffordAlgebra (Q.baseChange ℂ)} (hx : x ∈ evenOdd (Q.baseChange ℂ) 0) {μ : ℂ} {ψ : E}
     (hψ : ψ ∈ (Algebra.lsmul ℂ ℂ E (complexVolume Q o)).eigenspace μ) :
@@ -162,10 +175,10 @@ variable {V' : Type*} [NormedAddCommGroup V'] [InnerProductSpace ℝ V'] [Finite
 
 variable {o}
 
-/-- **Naturality of the chirality action**: a complex-linear map `U` of Clifford modules that
-intertwines the real vectors along an isometric equivalence `e` of the quadratic forms,
-`U (c(v) ψ) = c(e v) (U ψ)`, where `e` also preserves the norms and carries `o` to `o'`, intertwines
-`Γ` for `o` with `Γ` for `o'`. -/
+/-- *Naturality of the chirality action*: a complex-linear map {lean}`U` of Clifford modules that
+intertwines the real vectors along an isometric equivalence {lean}`e` of the quadratic forms,
+$`U (c(v) \psi) = c(e v) (U \psi)`, where {lean}`e` also preserves the norms and carries {lean}`o`
+to {lean}`o'`, intertwines $`\Gamma` for {lean}`o` with $`\Gamma` for {lean}`o'`. -/
 theorem comp_lsmul_complexVolume_eq_lsmul_complexVolume_comp (he : ∀ v, ‖e v‖ = ‖v‖)
     (ho : o.map (Fin n) e.toLinearEquiv = o')
     (hU : ∀ (v : V) (ψ : E),
@@ -183,10 +196,12 @@ theorem comp_lsmul_complexVolume_eq_lsmul_complexVolume_comp (he : ∀ v, ‖e v
     LinearMap.smul_comp]
   exact congrArg (Complex.I ^ ((n + 1) / 2) • ·) h
 
-/-- An intertwiner as in `CliffordAlgebra.comp_lsmul_complexVolume_eq_lsmul_complexVolume_comp`
-maps each eigenspace of `Γ` for `o` into the eigenspace of `Γ` for `o'` with the same eigenvalue.
-For an orientation-reversing isometry, take `o' = -o''`: the `μ`-eigenspace of `Γ` for `o'` is the
-`-μ`-eigenspace of `Γ` for `o''`, by `CliffordAlgebra.complexVolume_neg_orientation`. -/
+/-- An intertwiner as in
+{name}`CliffordAlgebra.comp_lsmul_complexVolume_eq_lsmul_complexVolume_comp` maps each eigenspace of
+$`\Gamma` for {lean}`o` into the eigenspace of $`\Gamma` for {lean}`o'` with the same eigenvalue.
+For an orientation-reversing isometry, take $`o' = -o''`: the {lean}`μ`-eigenspace of $`\Gamma` for
+{lean}`o'` is the $`-\mu`-eigenspace of $`\Gamma` for $`o''`, by
+{name}`CliffordAlgebra.complexVolume_neg_orientation`. -/
 theorem apply_mem_eigenspace_complexVolume (he : ∀ v, ‖e v‖ = ‖v‖)
     (ho : o.map (Fin n) e.toLinearEquiv = o')
     (hU : ∀ (v : V) (ψ : E),
@@ -197,10 +212,11 @@ theorem apply_mem_eigenspace_complexVolume (he : ∀ v, ‖e v‖ = ‖v‖)
     (comp_lsmul_complexVolume_eq_lsmul_complexVolume_comp he ho hU).symm μ 1 hψ
 
 /-- An equivalence of Clifford modules that intertwines the real vectors along an isometric
-equivalence `e` as in `CliffordAlgebra.comp_lsmul_complexVolume_eq_lsmul_complexVolume_comp`
-carries each eigenspace of `Γ` for `o` onto the eigenspace of `Γ` for `o'` with the same
-eigenvalue. For `Q v = -‖v‖²`, `Q' v = -‖v‖²`, even `n` and `μ = ±1` these are the half-spinors,
-which are therefore identified by `LinearEquiv.ofSubmodules`. -/
+equivalence {lean}`e` as in
+{name}`CliffordAlgebra.comp_lsmul_complexVolume_eq_lsmul_complexVolume_comp` carries each eigenspace
+of $`\Gamma` for {lean}`o` onto the eigenspace of $`\Gamma` for {lean}`o'` with the same eigenvalue.
+For $`Q(v) = -\|v\|^2`, $`Q'(v) = -\|v\|^2`, even {lean}`n` and $`\mu = \pm1` these are the
+half-spinors, which are therefore identified by {name}`LinearEquiv.ofSubmodules`. -/
 theorem map_eigenspace_complexVolume (he : ∀ v, ‖e v‖ = ‖v‖)
     (ho : o.map (Fin n) e.toLinearEquiv = o') {U : E ≃ₗ[ℂ] F}
     (hU : ∀ (v : V) (ψ : E),
@@ -214,36 +230,36 @@ theorem map_eigenspace_complexVolume (he : ∀ v, ‖e v‖ = ‖v‖)
 
 end Naturality
 
-/-! ### The decomposition `E = E⁺ ⊕ E⁻` -/
+/-! ### The decomposition $`E = E^+ \oplus E^-` -/
 
 section Form
 
 variable (hQ : ∀ v, Q v = -‖v‖ ^ 2)
 include hQ
 
-/-- **The chirality decomposition**: every module over the complexified Clifford algebra is the
-direct sum of the `1`- and `-1`-eigenspaces of `Γ`. -/
+/-- *The chirality decomposition*: every module over the complexified Clifford algebra is the
+direct sum of the $`1`- and $`-1`-eigenspaces of $`\Gamma`. -/
 theorem isCompl_eigenspace_complexVolume :
     IsCompl ((Algebra.lsmul ℂ ℂ E (complexVolume Q o)).eigenspace 1)
       ((Algebra.lsmul ℂ ℂ E (complexVolume Q o)).eigenspace (-1)) :=
   isCompl_eigenspace_one_neg_one two_ne_zero.isUnit (lsmul_complexVolume_involutive o hQ)
 
-/-- `½ (1 + Γ)` maps every vector into the `1`-eigenspace of `Γ`. -/
+/-- $`\tfrac{1}{2}(1 + \Gamma)` maps every vector into the $`1`-eigenspace of $`\Gamma`. -/
 theorem halfOneAdd_smul_mem_eigenspace_complexVolume (ψ : E) :
     halfOneAdd ℂ (complexVolume Q o) • ψ ∈
       (Algebra.lsmul ℂ ℂ E (complexVolume Q o)).eigenspace 1 := by
   simp only [mem_eigenspace_iff, Algebra.lsmul_coe]
   rw [← mul_smul, mul_halfOneAdd ℂ (complexVolume_mul_self o hQ), one_smul]
 
-/-- `½ (1 - Γ)` maps every vector into the `-1`-eigenspace of `Γ`. -/
+/-- $`\tfrac{1}{2}(1 - \Gamma)` maps every vector into the $`-1`-eigenspace of $`\Gamma`. -/
 theorem halfOneAdd_neg_smul_mem_eigenspace_complexVolume (ψ : E) :
     halfOneAdd ℂ (-complexVolume Q o) • ψ ∈
       (Algebra.lsmul ℂ ℂ E (complexVolume Q o)).eigenspace (-1) := by
   simp only [mem_eigenspace_iff, Algebra.lsmul_coe]
   rw [← mul_smul, mul_halfOneAdd_neg ℂ (complexVolume_mul_self o hQ), neg_smul, neg_one_smul]
 
-/-- **The projection onto the `1`-eigenspace** of `Γ`, along the `-1`-eigenspace, is the action
-of `½ (1 + Γ)`. -/
+/-- *The projection onto the $`1`-eigenspace* of $`\Gamma`, along the $`-1`-eigenspace, is the
+action of $`\tfrac{1}{2}(1 + \Gamma)`. -/
 theorem projection_eigenspace_complexVolume_apply (ψ : E) :
     Submodule.projection _ _ (isCompl_eigenspace_complexVolume (Q := Q) (E := E) o hQ) ψ =
       halfOneAdd ℂ (complexVolume Q o) • ψ := by
@@ -253,8 +269,8 @@ theorem projection_eigenspace_complexVolume_apply (ψ : E) :
     Submodule.projection_apply_of_mem_right _
       (halfOneAdd_neg_smul_mem_eigenspace_complexVolume o hQ ψ), add_zero]
 
-/-- **The projection onto the `-1`-eigenspace** of `Γ`, along the `1`-eigenspace, is the action
-of `½ (1 - Γ)`. -/
+/-- *The projection onto the $`-1`-eigenspace* of $`\Gamma`, along the $`1`-eigenspace, is the
+action of $`\tfrac{1}{2}(1 - \Gamma)`. -/
 theorem projection_eigenspace_complexVolume_neg_one_apply (ψ : E) :
     Submodule.projection _ _ (isCompl_eigenspace_complexVolume (Q := Q) (E := E) o hQ).symm ψ =
       halfOneAdd ℂ (-complexVolume Q o) • ψ := by
@@ -265,9 +281,11 @@ theorem projection_eigenspace_complexVolume_neg_one_apply (ψ : E) :
       (halfOneAdd_neg_smul_mem_eigenspace_complexVolume o hQ ψ), zero_add]
 
 omit hQ in
-/-- **The half-spinors have equal dimension**: in even positive dimension, for every quadratic
-form `Q` and every `μ : ℂ`, the `-μ`- and `μ`-eigenspaces of `Γ` on `E` have the same dimension.
-For `Q v = -‖v‖²` and `μ = 1` this is `dim E⁻ = dim E⁺`. -/
+/-- *The half-spinors have equal dimension*: in even positive dimension, for every quadratic form
+{lean}`Q` and every $`\mu : \mathbb{C}`, the $`-\mu`- and {lean}`μ`-eigenspaces of $`\Gamma` on
+{lean}`E` have the same dimension. For $`Q(v) = -\|v\|^2` and $`\mu = 1` this is
+$`\dim E^- = \dim E^+`.
+-/
 theorem finrank_eigenspace_complexVolume_neg (hn : Even n) (hn0 : n ≠ 0) (μ : ℂ) :
     finrank ℂ ((Algebra.lsmul ℂ ℂ E (complexVolume Q o)).eigenspace (-μ)) =
       finrank ℂ ((Algebra.lsmul ℂ ℂ E (complexVolume Q o)).eigenspace μ) := by
@@ -303,9 +321,10 @@ variable {S : Type*} [AddCommGroup S] [Module ℂ S] [Module (CliffordAlgebra (Q
     (Algebra.lsmul ℂ ℂ S : CliffordAlgebra (Q.baseChange ℂ) →ₐ[ℂ] Module.End ℂ S))
 
 include h in
-/-- **The half-spin spaces of a spinor module**: in positive dimension, the `1`- and
-`-1`-eigenspaces of `Γ` on a spinor module `S` both have dimension `2 ^ (n / 2 - 1)`; the existence
-of `S` forces `n` to be even (`CliffordAlgebra.even_finrank_of_algEquiv_end`). -/
+/-- *The half-spin spaces of a spinor module*: in positive dimension, the $`1`- and
+$`-1`-eigenspaces of $`\Gamma` on a spinor module {lean}`S` both have dimension $`2^{n / 2 - 1}`;
+the existence of {lean}`S` forces {lean}`n` to be even
+({name}`CliffordAlgebra.even_finrank_of_algEquiv_end`). -/
 theorem finrank_eigenspace_complexVolume_of_bijective_lsmul (hn0 : n ≠ 0) {μ : ℂ}
     (hμ : μ = 1 ∨ μ = -1) :
     finrank ℂ ((Algebra.lsmul ℂ ℂ S (complexVolume Q o)).eigenspace μ) = 2 ^ (n / 2 - 1) := by
@@ -330,10 +349,13 @@ theorem finrank_eigenspace_complexVolume_of_bijective_lsmul (hn0 : n ≠ 0) {μ 
   · rw [finrank_eigenspace_complexVolume_neg o hn hn0 1, h1]
 
 include h in
-/-- **The half-spinors of an arbitrary module**: in positive dimension, given a spinor module `S`,
-the `1`- and `-1`-eigenspaces of `Γ` on a module `E` each have dimension `2 ^ (n / 2 - 1)` times
-the dimension of the multiplicity space `S →ₗ[Cℓ] E`; the underlying isomorphism
-`E^± ≃ S^± ⊗ Hom_Cℓ(S, E)` is `TauCeti.eigenspaceTensorEquivOfBijective h (complexVolume Q o) (±1)`.
+/-- *The half-spinors of an arbitrary module*: in positive dimension, given a spinor module
+{lean}`S`, the $`1`- and $`-1`-eigenspaces of $`\Gamma` on a module {lean}`E` each have dimension
+$`2^{n / 2 - 1}` times the dimension of the multiplicity space $`\operatorname{Hom}_{C\ell}(S, E)`
+of $`C\ell`-linear maps from $`S` to $`E`; the underlying isomorphism
+$`E^\pm \simeq S^\pm \otimes \operatorname{Hom}_{C\ell}(S, E)` is
+{name}`TauCeti.eigenspaceTensorEquivOfBijective` applied to {lean}`h`, {lean}`complexVolume Q o` and
+$`\pm 1`.
 -/
 theorem finrank_eigenspace_complexVolume_eq_mul_finrank_linearMap (hn0 : n ≠ 0)
     {μ : ℂ} (hμ : μ = 1 ∨ μ = -1) :
@@ -357,15 +379,16 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   (o : Orientation ℝ V (Fin n)) (hQ : ∀ v, Q v = -‖v‖ ^ 2)
 include hQ
 
-/-- **The chirality decomposition of a representation**: for `Q v = -‖v‖²`, the `1`- and
-`-1`-eigenspaces of `ρ(Γ)` are complementary. -/
+/-- *The chirality decomposition of a representation*: for $`Q(v) = -\|v\|^2`, the $`1`- and
+$`-1`-eigenspaces of $`\rho(\Gamma)` are complementary. -/
 theorem isCompl_eigenspace_complexVolume :
     IsCompl ((ρ (complexVolume Q o)).eigenspace 1) ((ρ (complexVolume Q o)).eigenspace (-1)) :=
   isCompl_eigenspace_one_neg_one two_ne_zero.isUnit (ρ.involutive_complexVolume o hQ)
 
-/-- **The half-spin spaces of a spinor representation**: in positive dimension, the `1`- and
-`-1`-eigenspaces of `ρ(Γ)` for a bijective representation `ρ : Cℓ →ₐ[ℂ] End_ℂ S` both have
-dimension `2 ^ (n / 2 - 1)`. -/
+/-- *The half-spin spaces of a spinor representation*: in positive dimension, the $`1`- and
+$`-1`-eigenspaces of $`\rho(\Gamma)` for a bijective representation $`\rho`, a $`\mathbb{C}`-algebra
+homomorphism from $`C\ell` to $`\operatorname{End}_{\mathbb{C}} S` both have dimension
+$`2^{n / 2 - 1}`. -/
 theorem finrank_eigenspace_complexVolume_of_bijective (hρ : Function.Bijective ρ) (hn0 : n ≠ 0)
     {μ : ℂ} (hμ : μ = 1 ∨ μ = -1) :
     finrank ℂ ((ρ (complexVolume Q o)).eigenspace μ) = 2 ^ (n / 2 - 1) := by

@@ -11,43 +11,48 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.EvenUnitary
 import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.CliffordGroup
 import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Four
 import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Spin group in dimension at most four
 
 For a nondegenerate quadratic space of positive dimension at most four over a field of
-characteristic not two, Mathlib's `spinGroup` fills the even unitary carrier `U(C₀, σ)`: an even
-Clifford unit `x` with `reverse x * x = 1` conjugates each vector `ι v` to the odd element
-`x * ι v * reverse x`, which is fixed by reversal and hence is again a vector
-(`CliffordAlgebra.mem_range_ι_of_mem_evenOdd_one_of_reverse_eq_of_finrank_le_four`); so `x` lies in
-the classical Clifford group, which is the Lipschitz group in this setting
-(`CliffordAlgebra.mem_lipschitzGroup_of_involute_act_ι_mem_range_ι`).
+characteristic not two, Mathlib's {name}`spinGroup` fills the even unitary carrier
+$`U(C_0, \sigma)`: an even Clifford unit $`x` with $`\operatorname{reverse}(x) \cdot x = 1`
+conjugates each vector $`\iota v` to the odd element
+$`x \cdot \iota(v) \cdot \operatorname{reverse}(x)`, which is fixed by reversal and hence is again a
+vector ({name}`CliffordAlgebra.mem_range_ι_of_mem_evenOdd_one_of_reverse_eq_of_finrank_le_four`); so
+$`x` lies in the classical Clifford group, which is the Lipschitz group in this setting
+({name}`CliffordAlgebra.mem_lipschitzGroup_of_involute_act_ι_mem_range_ι`).
 
 Dimension zero is excluded, and the exclusion is not decoration: there the Lipschitz group is
-trivial while the even unitary carrier is `μ₂`. Dimensions one and two are also covered, without
-nondegeneracy, by `TauCeti/LinearAlgebra/CliffordAlgebra/Spin/LowRank/One.lean` and
-`TauCeti/LinearAlgebra/CliffordAlgebra/Spin/LowRank/Two.lean`. The bound four is where the
-reversal argument stops: in dimension five the odd part also contains the volume element, which
+trivial while the even unitary carrier is $`\mu_2`. Dimensions one and two are also covered, without
+nondegeneracy, by {module -checked}`TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.One` and
+{module -checked}`TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Two`. The bound four is where
+the reversal argument stops: in dimension five the odd part also contains the volume element, which
 reversal fixes, and the identification needs a further argument
-(`TauCeti/LinearAlgebra/CliffordAlgebra/Spin/LowRank/Five.lean`); in dimension six the even
-unitary group is strictly larger than the Spin group.
+({module -checked}`TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Five`); in dimension six the
+even unitary group is strictly larger than the Spin group.
 
 ## Main results
 
-* `CliffordAlgebra.evenUnitaryGroup_le_lipschitzGroup_of_finrank_le_four`: for a nondegenerate
-  form in positive dimension at most four, every even unitary Clifford unit is Lipschitz.
-* `CliffordAlgebra.range_spinGroup_toUnits_eq_evenUnitaryGroup_of_finrank_le_four`: for a
+* {forward}`CliffordAlgebra.evenUnitaryGroup_le_lipschitzGroup_of_finrank_le_four`: for a
+  nondegenerate form in positive dimension at most four, every even unitary Clifford unit is
+  Lipschitz.
+* {forward}`CliffordAlgebra.range_spinGroup_toUnits_eq_evenUnitaryGroup_of_finrank_le_four`: for a
   nondegenerate form in positive dimension at most four, the Spin image and the even unitary
   carrier coincide.
-* `CliffordAlgebra.spinGroupEquivEvenUnitaryOfFinrankLeFour`: the resulting multiplicative
+* {forward}`CliffordAlgebra.spinGroupEquivEvenUnitaryOfFinrankLeFour`: the resulting multiplicative
   equivalence between the Spin group and the even unitary carrier.
-* `CliffordAlgebra.spinGroupEquivUnitaryOfAlgEquivOfFinrankLeFour`: transport of this
+* {forward}`CliffordAlgebra.spinGroupEquivUnitaryOfAlgEquivOfFinrankLeFour`: transport of this
   equivalence along any reversal-preserving algebra equivalence.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §15.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section

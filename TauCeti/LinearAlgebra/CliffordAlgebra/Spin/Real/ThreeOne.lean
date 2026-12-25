@@ -8,34 +8,40 @@ module
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.ThreeOne
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Four
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lorentzian real Spin group in dimension four
 
-The Spin group of the real quadratic form of signature `(3,1)` is `SL₂(ℂ)`. The equivalence is
-obtained from the explicit complex matrix model of `Cl⁺(3,1)`: Clifford reversal becomes matrix
-adjugation, and the reverse-unitary equation becomes determinant one.
+The Spin group of the real quadratic form of signature $`(3,1)` is
+$`\operatorname{SL}_2(\mathbb{C})`. The equivalence is obtained from the explicit complex matrix
+model of $`\operatorname{Cl}^+(3,1)`: Clifford reversal becomes matrix adjugation, and the
+reverse-unitary equation becomes determinant one.
 
 ## Main definitions and results
 
-* `TauCeti.realCliffordThreeOneEvenUnitaryEquivSpecialLinear` identifies the even reverse-unitary
-  carrier with `SL₂(ℂ)`.
-* `TauCeti.realSpinThreeOneEquivSpecialLinear` identifies `Spin(3,1)` with `SL₂(ℂ)`.
+* {forward}`TauCeti.realCliffordThreeOneEvenUnitaryEquivSpecialLinear` identifies the even
+  reverse-unitary carrier with $`\operatorname{SL}_2(\mathbb{C})`.
+* {forward}`TauCeti.realSpinThreeOneEquivSpecialLinear` identifies $`\operatorname{Spin}(3,1)` with
+  $`\operatorname{SL}_2(\mathbb{C})`.
 * The accompanying coercion theorems expose the forward and inverse maps through
-  `TauCeti.realCliffordThreeOneEvenEquivComplexMatrix`.
-* `TauCeti.realSpinThreeOneEquivSpecialLinear_action` identifies the vector action with Hermitian
-  congruence.
+  {name}`TauCeti.realCliffordThreeOneEvenEquivComplexMatrix`.
+* {forward}`TauCeti.realSpinThreeOneEquivSpecialLinear_action` identifies the vector action with
+  Hermitian congruence.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §4.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §4.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The even reverse-unitary carrier of `Cl⁺(3,1)` is the complex special linear group. -/
+/-- The even reverse-unitary carrier of $`\operatorname{Cl}^+(3,1)` is the complex special linear
+group. -/
 noncomputable def realCliffordThreeOneEvenUnitaryEquivSpecialLinear :
     CliffordAlgebra.evenUnitaryGroup (realCliffordForm 3 1) ≃*
       Matrix.SpecialLinearGroup (Fin 2) ℂ :=
@@ -75,7 +81,8 @@ theorem realCliffordThreeOneEvenUnitaryEquivSpecialLinear_symm_apply_evenPart
     (fun _ _ => rfl) Matrix.SpecialLinearGroup.det_coe
     realCliffordThreeOne_reverseEven_mul_self_eq_one_iff_det_eq_one A
 
-/-- The Lorentzian real Spin group `Spin(3,1)` is `SL₂(ℂ)`. -/
+/-- The Lorentzian real Spin group $`\operatorname{Spin}(3,1)` is
+$`\operatorname{SL}_2(\mathbb{C})`. -/
 noncomputable def realSpinThreeOneEquivSpecialLinear :
     spinGroup (realCliffordForm 3 1) ≃*
       Matrix.SpecialLinearGroup (Fin 2) ℂ :=
@@ -250,8 +257,9 @@ private theorem realCliffordThreeOneVectorEven_spin_action
     (CliffordAlgebra.neg_rightIotaEven_spinGroup_smul realCliffordFormThreeOne
       realCliffordThreeOneLastVector realCliffordThreeOneLastVector_negOne s v)
 
-/-- Under `Spin(3,1) ≃ SL₂(ℂ)` and the Hermitian-matrix model of Lorentz four-space, the
-Spin vector action is Hermitian congruence `X ↦ A X Aᴴ`. -/
+/-- Under $`\operatorname{Spin}(3,1) \simeq_{*} \operatorname{SL}_2(\mathbb{C})` and the
+Hermitian-matrix model of Lorentz four-space, the Spin vector action is Hermitian congruence
+$`X \mapsto A X A^{\mathsf{H}}`. -/
 theorem realSpinThreeOneEquivSpecialLinear_action
     (s : spinGroup (realCliffordForm 3 1)) (v : Fin 4 → ℝ) :
     (realCliffordThreeOneVectorEquivHermitian (s • v) : Matrix (Fin 2) (Fin 2) ℂ) =

@@ -21,67 +21,79 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Casimir
 import TauCeti.LinearAlgebra.CliffordAlgebra.Vectors
 import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutator action on the Clifford algebra of the Killing form
 
-Let `L` be a Killing-semisimple Lie algebra and `q = CliffordAlgebra.adjointCliffordHom K L` the
-quadratic lift of its adjoint representation to the Clifford algebra of the Killing quadratic form.
-The lift makes the Clifford algebra an `L`-module in two ways. Kostant's module
-(`CliffordAlgebra.kostantLieModule`) lets `L` act by left multiplication, `⁅x, c⁆ = q x * c`, and
-is isotypic (`CliffordAlgebra.kostant_isotypic`). This file studies the other one, the action by
-inner derivations of `CliffordAlgebra.cliffordDerivationRep`,
+Let $`L` be a Killing-semisimple Lie algebra and $`q` = {name}`CliffordAlgebra.adjointCliffordHom`
+$`K` $`L` the quadratic lift of its adjoint representation to the Clifford algebra of the Killing
+quadratic form. The lift makes the Clifford algebra an $`L`-module in two ways. Kostant's module
+({name}`CliffordAlgebra.kostantLieModule`) lets $`L` act by left multiplication,
+$`[x, c] = q(x)\, c`, and is isotypic
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Isotypic")}`CliffordAlgebra.kostant_isotypic`).
+This file studies the other one, the action by inner derivations of
+{name}`CliffordAlgebra.cliffordDerivationRep`,
 
-`⁅x, c⁆ = ⁅q x, c⁆ = q x * c - c * q x`,
+$`[x, c] = [q(x), c] = q(x)\, c - c\, q(x)`,
 
-which under `CliffordAlgebra.equivExterior` is the extension `ExteriorAlgebra.derivationOfEnd` of
-the adjoint representation to `⋀ L` by derivations (`CliffordAlgebra.equivExterior_commutator_lie`).
-Its submodules include three that are visible directly in the Clifford algebra:
-the centre, on which `L` acts trivially; the Clifford generators `ι L`, a copy of the adjoint
-module; and the quadratic elements `q L`, a second copy of the adjoint module. Because the adjoint
-module of a Killing-semisimple Lie algebra has no nonzero invariant vector, the trivial and the
-adjoint pieces share no irreducible constituent, and the commutator module is **not** isotypic as
-soon as `L` is nonzero.
+which under {name}`CliffordAlgebra.equivExterior` is the extension
+{name}`ExteriorAlgebra.derivationOfEnd` of the adjoint representation to $`\bigwedge L` by
+derivations ({forward}`CliffordAlgebra.equivExterior_commutator_lie`). Its submodules include three
+that are visible directly in the Clifford algebra: the centre, on which $`L` acts trivially; the
+Clifford generators $`\iota L`, a copy of the adjoint module; and the quadratic elements $`q(L)`, a
+second copy of the adjoint module. Because the adjoint module of a Killing-semisimple Lie algebra
+has no nonzero invariant vector, the trivial and the adjoint pieces share no irreducible
+constituent, and the commutator module is *not* isotypic as soon as $`L` is nonzero.
 
-In dimension three, the four pieces `K • 1`, `ι L`, `q L` and the odd part of the centre already
-exhaust the eight-dimensional Clifford algebra, so the commutator module is
-`1 ⊕ L ⊕ L ⊕ 1`. For `L = 𝔰𝔩₂` this is the decomposition `⋀𝔰𝔩₂ ≅ 1 ⊕ V(2) ⊕ V(2) ⊕ 1`, to be set
-against Kostant's left-regular decomposition of the same eight-dimensional space into four copies
-of one two-dimensional irreducible module.
+In dimension three, the four pieces $`K \cdot 1`, $`\iota L`, $`q(L)` and the odd part of the centre
+already exhaust the eight-dimensional Clifford algebra, so the commutator module is
+$`1 \oplus L \oplus L \oplus 1`. For $`L = \mathfrak{sl}_2` this is the decomposition
+$`\bigwedge \mathfrak{sl}_2 \cong 1 \oplus V(2) \oplus V(2) \oplus 1`, to be set against Kostant's
+left-regular decomposition of the same eight-dimensional space into four copies of one
+two-dimensional irreducible module.
 
 ## Main definitions
 
-* `CliffordAlgebra.Commutator.instLieRingModule` and `CliffordAlgebra.Commutator.instLieModule`:
-  the commutator action, as scoped instances; write
-  `open scoped CliffordAlgebra.Commutator` to use them. They are scoped apart from Kostant's
-  instances in `CliffordAlgebra`, because both act on the same carrier.
+* {forward}`CliffordAlgebra.Commutator.instLieRingModule` and
+  {forward}`CliffordAlgebra.Commutator.instLieModule`: the commutator action, as scoped instances;
+  write {syntax command}`open scoped CliffordAlgebra.Commutator` to use them. They are scoped
+  apart from Kostant's instances in {name}`CliffordAlgebra`, because both act on the same carrier.
 
 ## Main results
 
-* `CliffordAlgebra.commutator_lie_def`: the defining equation of the commutator action.
-* `CliffordAlgebra.commutator_toEnd`: the action is `CliffordAlgebra.cliffordDerivationRep` of
-  the Killing adjoint action.
-* `CliffordAlgebra.commutator_lie_ι` and `CliffordAlgebra.commutator_lie_adjointCliffordHom`: the
-  generators and the quadratic elements carry the adjoint action.
-* `CliffordAlgebra.commutator_lie_equivExterior_symm` and
-  `CliffordAlgebra.equivExterior_commutator_lie`: the identification with `⋀ L` is equivariant,
-  for the extension `ExteriorAlgebra.derivationOfEnd` of the adjoint action to `⋀ L` by derivations.
-* `CliffordAlgebra.commutatorEquivExterior`: the same identification, bundled as an isomorphism of
-  Lie modules onto `⋀ L` with the scoped action `ExteriorAlgebra.LieAction.instLieRingModule`.
-* `CliffordAlgebra.commutator_lie_eq_zero_of_mem_center`: central elements are invariant.
-* `CliffordAlgebra.ι_mem_maxTrivSubmodule_commutator_iff`: no nonzero generator is invariant.
-* `CliffordAlgebra.not_isIsotypic_commutator`: for nonzero `L`, the commutator module is not
-  isotypic.
-* `CliffordAlgebra.exists_lieModuleEquiv_commutator_of_finrank_eq_three`: in dimension three,
-  the commutator module is `1 ⊕ L ⊕ L ⊕ 1`.
-* `CliffordAlgebra.nonempty_lieModuleEquiv_commutator_sl_fin_two`: the commutator module of `𝔰𝔩₂`
-  is `1 ⊕ V(2) ⊕ V(2) ⊕ 1`; contrast `CliffordAlgebra.kostant_multiplicity_sl_fin_two`.
+* {forward}`CliffordAlgebra.commutator_lie_def`: the defining equation of the commutator action.
+* {forward}`CliffordAlgebra.commutator_toEnd`: the action is
+  {name}`CliffordAlgebra.cliffordDerivationRep` of the Killing adjoint action.
+* {forward}`CliffordAlgebra.commutator_lie_ι` and
+  {forward}`CliffordAlgebra.commutator_lie_adjointCliffordHom`: the generators and the quadratic
+  elements carry the adjoint action.
+* {forward}`CliffordAlgebra.commutator_lie_equivExterior_symm` and
+  {forward}`CliffordAlgebra.equivExterior_commutator_lie`: the identification with $`\bigwedge L` is
+  equivariant, for the extension {name}`ExteriorAlgebra.derivationOfEnd` of the adjoint action to
+  $`\bigwedge L` by derivations.
+* {forward}`CliffordAlgebra.commutatorEquivExterior`: the same identification, bundled as an
+  isomorphism of Lie modules onto $`\bigwedge L` with the scoped action
+  {name}`ExteriorAlgebra.LieAction.instLieRingModule`.
+* {forward}`CliffordAlgebra.commutator_lie_eq_zero_of_mem_center`: central elements are invariant.
+* {forward}`CliffordAlgebra.ι_mem_maxTrivSubmodule_commutator_iff`: no nonzero generator is
+  invariant.
+* {forward}`CliffordAlgebra.not_isIsotypic_commutator`: for nonzero $`L`, the commutator module is
+  not isotypic.
+* {forward}`CliffordAlgebra.exists_lieModuleEquiv_commutator_of_finrank_eq_three`: in dimension
+  three, the commutator module is $`1 \oplus L \oplus L \oplus 1`.
+* {forward}`CliffordAlgebra.nonempty_lieModuleEquiv_commutator_sl_fin_two`: the commutator module of
+  $`\mathfrak{sl}_2` is $`1 \oplus V(2) \oplus V(2) \oplus 1`; contrast
+  {name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Isotypic")}`CliffordAlgebra.kostant_multiplicity_sl_fin_two`.
 
 ## References
 
 * B. Kostant, *Clifford algebra analogue of the Hopf--Koszul--Samelson theorem, the ρ-decomposition
-  `C(𝔤) = End V_ρ ⊗ C(P)`, and the `𝔤`-module structure of `⋀𝔤`*, Adv. Math. 125 (1997), 275--350.
-* E. Meinrenken, *Clifford Algebras and Lie Theory*, Springer Ergebnisse 58 (2013), Chapter 7.
+  $`C(\mathfrak{g}) = \operatorname{End} V_{\rho} \otimes C(P)`, and the $`\mathfrak{g}`-module
+  structure of $`\bigwedge \mathfrak{g}`*, Adv. Math. 125 (1997), 275--350.
+* E. Meinrenken, _Clifford Algebras and Lie Theory_, Springer Ergebnisse 58 (2013), Chapter 7.
 -/
 
 public section
@@ -99,10 +111,11 @@ variable (K : Type u) (L : Type v) [Field K] [LieRing L] [LieAlgebra K L]
 
 namespace Commutator
 
-/-- **The commutator module.** The Clifford algebra of the Killing quadratic form, acted on by `L`
-through the inner derivations `c ↦ ⁅q x, c⁆` of the adjoint quadratic lift `q`, that is, through
-`CliffordAlgebra.cliffordDerivationRep`. Scoped: Kostant's left-regular action
-`CliffordAlgebra.kostantLieRingModule` is a competing `L`-module structure on the same carrier. -/
+/-- *The commutator module.* The Clifford algebra of the Killing quadratic form, acted on by
+{lean}`L` through the inner derivations $`c \mapsto [q(x), c]` of the adjoint quadratic lift $`q`,
+that is, through {name}`CliffordAlgebra.cliffordDerivationRep`. Scoped: Kostant's left-regular
+action {name}`CliffordAlgebra.kostantLieRingModule` is a competing {lean}`L`-module structure on the
+same carrier. -/
 noncomputable scoped instance instLieRingModule :
     LieRingModule L (CliffordAlgebra (killingQuadraticForm K L)) :=
   LieRingModule.compLieHom _ (cliffordDerivationRep (killingQuadraticForm K L)
@@ -119,8 +132,8 @@ section Commutator
 
 open scoped CliffordAlgebra.Commutator
 
-/-- **The commutator module is the representation `CliffordAlgebra.cliffordDerivationRep`** of the
-Killing adjoint action. -/
+/-- *The commutator module is the representation {name}`CliffordAlgebra.cliffordDerivationRep`* of
+the Killing adjoint action. -/
 theorem commutator_toEnd :
     toEnd K L (CliffordAlgebra (killingQuadraticForm K L)) =
       cliffordDerivationRep (killingQuadraticForm K L) (killingQuadraticForm_nondegenerate K L)
@@ -131,7 +144,7 @@ theorem commutator_toEnd :
 
 variable {K L}
 
-/-- **The defining equation of the commutator module**: `L` acts by the commutator with the
+/-- *The defining equation of the commutator module*: {lean}`L` acts by the commutator with the
 adjoint quadratic lift. -/
 @[simp, grind =]
 theorem commutator_lie_def (x : L) (c : CliffordAlgebra (killingQuadraticForm K L)) :
@@ -139,24 +152,25 @@ theorem commutator_lie_def (x : L) (c : CliffordAlgebra (killingQuadraticForm K 
   rw [← toEnd_apply_apply (R := K), commutator_toEnd, cliffordDerivationRep_apply,
     adjointCliffordHom_apply]
 
-/-- **The generators carry the adjoint action.** Unlike in Kostant's module
-(`CliffordAlgebra.kostant_lie_ι`), there is no right-multiplication term. -/
+/-- *The generators carry the adjoint action.* Unlike in Kostant's module
+({name}`CliffordAlgebra.kostant_lie_ι`), there is no right-multiplication term. -/
 @[grind =]
 theorem commutator_lie_ι (x y : L) :
     ⁅x, ι (killingQuadraticForm K L) y⁆ = ι (killingQuadraticForm K L) ⁅x, y⁆ := by
   rw [commutator_lie_def, adjointCliffordHom_lie_ι]
 
-/-- **The quadratic elements carry the adjoint action**, because the quadratic lift is a Lie
+/-- *The quadratic elements carry the adjoint action*, because the quadratic lift is a Lie
 algebra homomorphism. -/
 @[grind =]
 theorem commutator_lie_adjointCliffordHom (x y : L) :
     ⁅x, adjointCliffordHom K L y⁆ = adjointCliffordHom K L ⁅x, y⁆ := by
   rw [commutator_lie_def, LieHom.map_lie]
 
-/-- **The quantization map is equivariant for the commutator module.** The inverse of
-`CliffordAlgebra.equivExterior` carries the derivation `ExteriorAlgebra.derivationOfEnd K L (ad x)`
-of `⋀ L`, the extension of the adjoint action of `x` to the exterior algebra, to the commutator
-action of `x`. -/
+/-- *The quantization map is equivariant for the commutator module.* The inverse of
+{name}`CliffordAlgebra.equivExterior` carries the derivation
+{lean}`ExteriorAlgebra.derivationOfEnd K L (_root_.LieAlgebra.ad K L x)` of $`\bigwedge L`, the
+extension of the adjoint action of {lean}`x` to the exterior algebra, to the commutator action of
+{lean}`x`. -/
 theorem commutator_lie_equivExterior_symm (x : L) (y : ExteriorAlgebra K L) :
     ⁅x, (equivExterior (killingQuadraticForm K L)).symm y⁆ =
       (equivExterior (killingQuadraticForm K L)).symm
@@ -165,12 +179,13 @@ theorem commutator_lie_equivExterior_symm (x : L) (y : ExteriorAlgebra K L) :
   rw [← toEnd_apply_apply K, commutator_toEnd, cliffordDerivationRep_equivExterior_symm,
     coe_killingAdjointSO]
 
-/-- **The identification with the exterior algebra is equivariant for the commutator module**:
-`CliffordAlgebra.equivExterior` carries the commutator action of `x` to the derivation
-`ExteriorAlgebra.derivationOfEnd K L (ad x)` of `⋀ L`.
+/-- *The identification with the exterior algebra is equivariant for the commutator module*:
+{name}`CliffordAlgebra.equivExterior` carries the commutator action of {lean}`x` to the derivation
+{lean}`ExteriorAlgebra.derivationOfEnd K L (_root_.LieAlgebra.ad K L x)` of $`\bigwedge L`.
 
-Not a `simp` lemma: `simp` unfolds `CliffordAlgebra.equivExterior` to the underlying
-`CliffordAlgebra.changeFormEquiv`, so the left-hand side is not in simp-normal form. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` unfolds {name}`CliffordAlgebra.equivExterior` to the
+underlying {name}`CliffordAlgebra.changeFormEquiv`, so the left-hand side is not in simp-normal
+form. -/
 theorem equivExterior_commutator_lie (x : L) (c : CliffordAlgebra (killingQuadraticForm K L)) :
     equivExterior (killingQuadraticForm K L) ⁅x, c⁆ =
       (ExteriorAlgebra.derivationOfEnd K L (_root_.LieAlgebra.ad K L x) :
@@ -184,10 +199,10 @@ open scoped ExteriorAlgebra.LieAction
 
 variable (K L)
 
-/-- **The identification with the exterior algebra as an isomorphism of Lie modules**:
-`CliffordAlgebra.equivExterior`, from the commutator module to `⋀ L` with the adjoint action
-extended by derivations (`ExteriorAlgebra.LieAction.instLieRingModule`). Its inverse is the
-quantization map. -/
+/-- *The identification with the exterior algebra as an isomorphism of Lie modules*:
+{name}`CliffordAlgebra.equivExterior`, from the commutator module to $`\bigwedge L` with the adjoint
+action extended by derivations ({name}`ExteriorAlgebra.LieAction.instLieRingModule`). Its inverse is
+the quantization map. -/
 noncomputable def commutatorEquivExterior :
     CliffordAlgebra (killingQuadraticForm K L) ≃ₗ⁅K,L⁆ ExteriorAlgebra K L where
   __ := equivExterior (killingQuadraticForm K L)
@@ -197,15 +212,15 @@ noncomputable def commutatorEquivExterior :
 
 variable {K L}
 
-/-- The underlying map of `CliffordAlgebra.commutatorEquivExterior` is
-`CliffordAlgebra.equivExterior`. -/
+/-- The underlying map of {name}`CliffordAlgebra.commutatorEquivExterior` is
+{name}`CliffordAlgebra.equivExterior`. -/
 @[simp]
 theorem commutatorEquivExterior_apply (c : CliffordAlgebra (killingQuadraticForm K L)) :
     commutatorEquivExterior K L c = equivExterior (killingQuadraticForm K L) c := by
   rfl
 
-/-- The inverse of `CliffordAlgebra.commutatorEquivExterior` is the quantization map
-`(CliffordAlgebra.equivExterior _).symm`. -/
+/-- The inverse of {name}`CliffordAlgebra.commutatorEquivExterior` is the quantization map
+the inverse ({name}`LinearEquiv.symm`) of {name}`CliffordAlgebra.equivExterior`. -/
 @[simp]
 theorem commutatorEquivExterior_symm_apply (y : ExteriorAlgebra K L) :
     (commutatorEquivExterior K L).symm y = (equivExterior (killingQuadraticForm K L)).symm y := by
@@ -213,15 +228,16 @@ theorem commutatorEquivExterior_symm_apply (y : ExteriorAlgebra K L) :
 
 end LieModuleEquiv
 
-/-- **Central elements are invariant** under the commutator action. -/
+/-- *Central elements are invariant* under the commutator action. -/
 theorem commutator_lie_eq_zero_of_mem_center {c : CliffordAlgebra (killingQuadraticForm K L)}
     (hc : c ∈ Subalgebra.center K (CliffordAlgebra (killingQuadraticForm K L))) (x : L) :
     ⁅x, c⁆ = 0 := by
   rw [commutator_lie_def, LieRing.of_associative_ring_bracket,
     Subalgebra.mem_center_iff.mp hc, sub_self]
 
-/-- **No nonzero generator is invariant** under the commutator action: an invariant generator
-`ι y` has `⁅x, y⁆ = 0` for all `x`, and the centre of a Killing-semisimple Lie algebra vanishes. -/
+/-- *No nonzero generator is invariant* under the commutator action: an invariant generator
+$`\iota y` has {lean}`∀ x : L, ⁅x, y⁆ = 0` for all $`x`, and the centre of a Killing-semisimple Lie
+algebra vanishes. -/
 theorem ι_mem_maxTrivSubmodule_commutator_iff (y : L) :
     ι (killingQuadraticForm K L) y ∈
         maxTrivSubmodule K L (CliffordAlgebra (killingQuadraticForm K L)) ↔ y = 0 := by
@@ -241,11 +257,12 @@ private noncomputable def generatorSubmodule :
       rintro x _ ⟨y, rfl⟩
       exact ⟨⁅x, y⁆, (commutator_lie_ι x y).symm⟩ }
 
-/-- **The commutator module is not isotypic.** For a nonzero Killing-semisimple Lie algebra `L`,
+/-- *The commutator module is not isotypic.* For a nonzero Killing-semisimple Lie algebra {lean}`L`,
 the commutator action on the Clifford algebra of the Killing form has two irreducible submodules
-that are not isomorphic: one on which `L` acts trivially, which exists because the scalars are
+that are not isomorphic: one on which {lean}`L` acts trivially, which exists because the scalars are
 invariant, and one inside the Clifford generators, which carry the adjoint action. Compare
-`CliffordAlgebra.kostant_isotypic` for the left-regular action on the same carrier. -/
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Isotypic")}`CliffordAlgebra.kostant_isotypic`
+for the left-regular action on the same carrier. -/
 theorem not_isIsotypic_commutator [Nontrivial L] :
     ¬ IsIsotypic K L (CliffordAlgebra (killingQuadraticForm K L)) := by
   intro h
@@ -279,7 +296,7 @@ theorem not_isIsotypic_commutator [Nontrivial L] :
   rw [(ι_mem_maxTrivSubmodule_commutator_iff y).mp hinv, map_zero]
 
 /-- The four pieces of the commutator module in dimension three, assembled along a central
-element `ω`: `(a, y, z, b) ↦ a + ι y + q z + b • ω`. -/
+element {lean}`ω`: $`(a, y, z, b) \mapsto a + \iota y + q z + b \cdot \omega`. -/
 private noncomputable def decompositionHom (ω : CliffordAlgebra (killingQuadraticForm K L))
     (hω : ω ∈ Subalgebra.center K (CliffordAlgebra (killingQuadraticForm K L))) :
     TrivialLieModule K L K × L × L × TrivialLieModule K L K →ₗ⁅K,L⁆
@@ -307,9 +324,9 @@ private theorem decompositionHom_apply (ω : CliffordAlgebra (killingQuadraticFo
         TrivialLieModule.equiv K L K p.2.2.2 • ω :=
   (rfl)
 
-/-- Along a nonzero odd central element `ω`, the assembly map is injective: the even part
-`a + q z` and the odd part `ι y + b • ω` of its value vanish separately, the scalar part of the
-first is `a`, and `ω` is not a generator. -/
+/-- Along a nonzero odd central element {lean}`ω`, the assembly map is injective: the even part
+$`a + q(z)` and the odd part $`\iota y + b \cdot \omega` of its value vanish separately, the scalar
+part of the first is $`a`, and {lean}`ω` is not a generator. -/
 private theorem decompositionHom_injective {ω : CliffordAlgebra (killingQuadraticForm K L)}
     (hωc : ω ∈ Subalgebra.center K (CliffordAlgebra (killingQuadraticForm K L)))
     (hωo : ω ∈ evenOdd (killingQuadraticForm K L) 1) (hω : ω ≠ 0) :
@@ -360,13 +377,15 @@ private theorem decompositionHom_injective {ω : CliffordAlgebra (killingQuadrat
   exact ⟨(TrivialLieModule.equiv K L K).map_eq_zero_iff.mp ha,
     (TrivialLieModule.equiv K L K).map_eq_zero_iff.mp hb⟩
 
-/-- **The commutator module in dimension three is `1 ⊕ L ⊕ L ⊕ 1`.** For a three-dimensional
-Killing-semisimple Lie algebra `L`, there is an odd central element `ω` of the Clifford algebra of
-the Killing form such that `(a, y, z, b) ↦ a + ι y + q z + b • ω` is an equivalence of Lie modules
-from `1 ⊕ L ⊕ L ⊕ 1` (trivial lines and adjoint modules) onto the commutator module. So the
-summands are the scalars, the Clifford generators, the quadratic elements and the line `K • ω`.
-For `L = 𝔰𝔩₂` this is `⋀𝔰𝔩₂ ≅ 1 ⊕ V(2) ⊕ V(2) ⊕ 1`; the module is not isotypic,
-`CliffordAlgebra.not_isIsotypic_commutator`. -/
+/-- *The commutator module in dimension three is $`1 \oplus L \oplus L \oplus 1`.* For a
+three-dimensional Killing-semisimple Lie algebra {lean}`L`, there is an odd central element
+$`\omega` of the Clifford algebra of the Killing form such that
+$`(a, y, z, b) \mapsto a + \iota y + q z + b \cdot \omega` is an equivalence of Lie modules from
+$`1 \oplus L \oplus L \oplus 1` (trivial lines and adjoint modules) onto the commutator module. So
+the summands are the scalars, the Clifford generators, the quadratic elements and the line
+$`K \cdot \omega`. For $`L = \mathfrak{sl}_2` this is
+$`\bigwedge \mathfrak{sl}_2 \cong 1 \oplus V(2) \oplus V(2) \oplus 1`; the module is not isotypic,
+{name}`CliffordAlgebra.not_isIsotypic_commutator`. -/
 theorem exists_lieModuleEquiv_commutator_of_finrank_eq_three (h : finrank K L = 3) :
     ∃ ω ∈ Subalgebra.center K (CliffordAlgebra (killingQuadraticForm K L)),
       ω ∈ evenOdd (killingQuadraticForm K L) 1 ∧
@@ -399,7 +418,8 @@ theorem exists_lieModuleEquiv_commutator_of_finrank_eq_three (h : finrank K L = 
     fun p ↦ (LieModuleEquiv.ofBijective_apply _ hbij p).trans (decompositionHom_apply _ hωc p)⟩
 
 open _root_.LieAlgebra.SpecialLinear in
-/-- **The commutator action of `𝔰𝔩₂`**: `⋀𝔰𝔩₂ ≅ 1 ⊕ V(2) ⊕ V(2) ⊕ 1`, with `V(2)` the
+/-- *The commutator action of $`\mathfrak{sl}_2`*:
+$`\bigwedge \mathfrak{sl}_2 \cong 1 \oplus V(2) \oplus V(2) \oplus 1`, with $`V(2)` the
 three-dimensional adjoint module. -/
 theorem nonempty_lieModuleEquiv_commutator_sl_fin_two [CharZero K] :
     Nonempty (CliffordAlgebra (killingQuadraticForm K (sl (Fin 2) K)) ≃ₗ⁅K,sl (Fin 2) K⁆

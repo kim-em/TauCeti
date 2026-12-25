@@ -7,10 +7,12 @@ module
 
 public import Mathlib.LinearAlgebra.Complex.Module
 
+set_option doc.verso true
+
 /-!
 # Real coordinates on the imaginary axis
 
-Multiplication by `I` identifies `ℝ` with the kernel of the real part on `ℂ`.
+Multiplication by $`I` identifies $`\mathbb{R}` with the kernel of the real part on $`\mathbb{C}`.
 -/
 
 public section
@@ -30,7 +32,7 @@ noncomputable def imaginaryAxisLinearEquiv : ℝ ≃ₗ[ℝ] ↥Complex.reLm.ker
     apply Subtype.ext
     apply Complex.ext <;> simp [hz, Complex.real_smul]
 
-/-- The point with imaginary coordinate `t` is `t • I`. -/
+/-- The point with imaginary coordinate {lean}`t` is $`t \cdot I`. -/
 @[simp]
 theorem coe_imaginaryAxisLinearEquiv_apply (t : ℝ) :
     (imaginaryAxisLinearEquiv t : ℂ) = t • Complex.I := (rfl)
@@ -46,7 +48,8 @@ namespace Submodule
 
 variable {E : Type*} [AddCommMonoid E] [Module ℝ E]
 
-/-- Restrict a real covector to `V` and regard its values as imaginary coordinates in `ℂ`. -/
+/-- Restrict a real covector to {lean}`V` and regard its values as imaginary coordinates in
+$`\mathbb{C}`. -/
 noncomputable def imaginaryRestriction (V : Submodule ℝ E) (x : E →ₗ[ℝ] ℝ) : V →ₗ[ℝ] ℂ :=
   Complex.reLm.ker.subtype.comp
     (TauCeti.imaginaryAxisLinearEquiv.toLinearMap.comp (x.comp V.subtype))

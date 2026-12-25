@@ -9,80 +9,89 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vectors and the scalars inside a Clifford algebra
 
-The generators of a Clifford algebra are the elements `ι Q m`, and the first thing one wants to
-know about them is that they are a faithful copy of `M`: that `ι Q` is injective, so that `M` is
-*the* module of vectors `LinearMap.range (ι Q)` sitting inside `CliffordAlgebra Q`, and that no
-nonzero vector is a scalar.
+The generators of a Clifford algebra are the elements $`\iota Q m`, and the first thing one wants to
+know about them is that they are a faithful copy of $`M`: that $`\iota Q` is injective, so that $`M`
+is _the_ module of vectors $`\operatorname{range}(\iota Q)` sitting inside {name}`CliffordAlgebra`
+$`Q`, and that no nonzero vector is a scalar.
 
-Mathlib proves all of this for the exterior algebra, which is the Clifford algebra of the zero
-form (`ExteriorAlgebra.ι_leftInverse`, `ExteriorAlgebra.ι_inj`,
-`ExteriorAlgebra.ι_eq_algebraMap_iff`, `ExteriorAlgebra.ι_range_disjoint_one`), using the
-square-zero extension `TrivSqZeroExt R M` as an auxiliary algebra. That trick is unavailable for a
-general `Q`: in `TrivSqZeroExt R M` the square of a vector is `0`, so it computes `Q = 0` and
-nothing else. What is available instead is Mathlib's module isomorphism
-`CliffordAlgebra.equivExterior Q : CliffordAlgebra Q ≃ₗ[R] ExteriorAlgebra R M`, valid whenever
-`2` is invertible, which sends generators to generators and scalars to scalars. This file
+Mathlib proves all of this for the exterior algebra, which is the Clifford algebra of the zero form
+({name}`ExteriorAlgebra.ι_leftInverse`, {name}`ExteriorAlgebra.ι_inj`,
+{name}`ExteriorAlgebra.ι_eq_algebraMap_iff`, {name}`ExteriorAlgebra.ι_range_disjoint_one`), using
+the square-zero extension {forward_lean}`TrivSqZeroExt R M` as an auxiliary algebra. That trick is
+unavailable for a general $`Q`: in {forward_lean}`TrivSqZeroExt R M` the square of a vector is $`0`,
+so it computes $`Q = 0` and nothing else. What is available instead is Mathlib's module isomorphism
+{name}`CliffordAlgebra.equivExterior` $`Q`, an $`R`-linear equivalence
+$`\operatorname{CliffordAlgebra}(Q) \simeq_{R} \operatorname{ExteriorAlgebra}(R, M)`, valid whenever
+$`2` is invertible, which sends generators to generators and scalars to scalars. This file
 transports the exterior-algebra statements along it, so all of them hold for an arbitrary
-quadratic form over a commutative ring in which `2` is invertible; no hypothesis on `Q` — no
+quadratic form over a commutative ring in which $`2` is invertible; no hypothesis on $`Q` — no
 nondegeneracy, no finiteness, no freeness — is needed.
 
-The payoff is `CliffordAlgebra.ιRangeEquiv`, the linear equivalence `M ≃ₗ[R] range (ι Q)`.
-It is what turns a statement about elements of `CliffordAlgebra Q` that happen to lie in
-`range (ι Q)` into a statement about vectors of `M`: Mathlib's twisted conjugation lemmas
-(`lipschitzGroup.conjAct_smul_range_ι`, `spinGroup.involute_act_ι_mem_range_ι`) say only that the
-Lipschitz and spin groups act on `range (ι Q)`, and it is `ιRangeEquiv` that transports such an
-action to an honest linear automorphism of `M`. Landing in the orthogonal group of `Q` is a
-further step: a linear automorphism is not orthogonal for free, and that the transported action
-preserves `Q` has to be proved separately.
+The payoff is {forward}`CliffordAlgebra.ιRangeEquiv`, the $`R`-linear equivalence
+$`M \simeq_{R} \operatorname{range}(\iota Q)`.
+It is what turns a statement about elements of {name}`CliffordAlgebra` $`Q` that happen to lie in
+$`\operatorname{range}(\iota Q)` into a statement about vectors of $`M`: Mathlib's twisted
+conjugation lemmas
+({name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup")}`lipschitzGroup.conjAct_smul_range_ι`,
+{name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup")}`spinGroup.involute_act_ι_mem_range_ι`)
+say only that the Lipschitz and spin groups act on $`\operatorname{range}(\iota Q)`, and it is
+{forward (full := CliffordAlgebra.ιRangeEquiv)}`ιRangeEquiv` that transports such an action to an
+honest linear automorphism of $`M`. Landing in the orthogonal group of $`Q` is a further step: a
+linear automorphism is not orthogonal for free, and that the transported action preserves $`Q` has
+to be proved separately.
 
-Against the degree filtration `CliffordAlgebra.filtration`, whose first step is spanned by
-the scalars and the vectors, the disjointness of the two pins that step down to `R ⊕ M`:
-`CliffordAlgebra.filtrationOneEquiv`. When `2` is invertible in `R` and `R` is reduced, an
-algebra equivalence of Clifford algebras preserves that step exactly when it preserves the
-vectors: if `φ (ι v) = r + ι t`, the vector part of the generator square is `2 r • t`, which
-forces `r = 0`.
+Against the degree filtration {name}`CliffordAlgebra.filtration`, whose first step is spanned by the
+scalars and the vectors, the disjointness of the two pins that step down to $`R \oplus M`:
+{forward}`CliffordAlgebra.filtrationOneEquiv`. When $`2` is invertible in $`R` and $`R` is reduced,
+an algebra equivalence of Clifford algebras preserves that step exactly when it preserves the
+vectors: if $`\varphi(\iota v) = r + \iota t`, the vector part of the generator square is
+$`2 r \cdot t`, which forces $`r = 0`.
 
 ## Main definitions
 
-* `CliffordAlgebra.ιInv`: the linear left inverse of `ι Q`, the *vector part* of an
+* {forward}`CliffordAlgebra.ιInv`: the linear left inverse of $`\iota Q`, the _vector part_ of an
   element of the Clifford algebra.
-* `CliffordAlgebra.ιRangeEquiv`: the vector equivalence `M ≃ₗ[R] range (ι Q)`.
-* `CliffordAlgebra.scalarAddVector` and
-  `CliffordAlgebra.filtrationOneEquiv`: the map `(r, m) ↦ r + ι Q m` out of `R × M`, and
-  the equivalence with the first step of the degree filtration that it induces.
+* {forward}`CliffordAlgebra.ιRangeEquiv`: the vector equivalence, an $`R`-linear equivalence
+  $`M \simeq_{R} \operatorname{range}(\iota Q)`.
+* {forward}`CliffordAlgebra.scalarAddVector` and {forward}`CliffordAlgebra.filtrationOneEquiv`: the
+  map $`(r, m) \mapsto r + \iota Q m` out of $`R \times M`, and the equivalence with the first step
+  of the degree filtration that it induces.
 
 ## Main results
 
-* `CliffordAlgebra.ι_injective`, `CliffordAlgebra.ι_inj` and
-  `CliffordAlgebra.ι_eq_zero_iff`: the generators are a faithful copy of `M`.
-* `CliffordAlgebra.commute_ι_iff_exists_eq_smul`: two vectors commute exactly when they are
-  proportional, once the first has unit value under `Q`.
-* `CliffordAlgebra.eq_zero_of_commute_ι_of_isOrtho`: over a field, a vector commuting with two
-  orthogonal anisotropic vectors is zero.
-* `CliffordAlgebra.eq_zero_or_exists_ι_eq_smul_of_mul_self_eq_algebraMap`: over a field, if a
-  vector plus a multiple of a commuting element with nonzero scalar square has scalar square, then
+* {forward}`CliffordAlgebra.ι_injective`, {forward}`CliffordAlgebra.ι_inj` and
+  {forward}`CliffordAlgebra.ι_eq_zero_iff`: the generators are a faithful copy of $`M`.
+* {forward}`CliffordAlgebra.commute_ι_iff_exists_eq_smul`: two vectors commute exactly when they are
+  proportional, once the first has unit value under $`Q`.
+* {forward}`CliffordAlgebra.eq_zero_of_commute_ι_of_isOrtho`: over a field, a vector commuting with
+  two orthogonal anisotropic vectors is zero.
+* {forward}`CliffordAlgebra.eq_zero_or_exists_ι_eq_smul_of_mul_self_eq_algebraMap`: over a field, if
+  a vector plus a multiple of a commuting element with nonzero scalar square has scalar square, then
   the multiple vanishes or the vector is a multiple of that element.
-* `CliffordAlgebra.mul_ι_notMem_range_ι_of_mul_ι_eq_neg`: over a field, a nonzero element
-  anticommuting with two orthogonal anisotropic companions of an anisotropic vector `v` sends
-  `ι Q v` outside the vectors.
-* `CliffordAlgebra.ι_eq_algebraMap_iff`, `CliffordAlgebra.ι_ne_one` and
-  `CliffordAlgebra.ι_range_disjoint_one`: a vector is a scalar only when both vanish.
-* `CliffordAlgebra.mem_range_ι_iff`: membership of `range (ι Q)` is detected by the vector
-  part.
-* `CliffordAlgebra.finrank_filtration_one`: the first step of the degree filtration has one
-  more dimension than `M`.
-* `CliffordAlgebra.filtration_one_map_eq_iff`: an algebra equivalence maps the first filtration
-  step onto the first filtration step if and only if it maps the vectors onto the vectors, when
-  `2` is invertible in `R` and `R` is reduced.
+* {forward}`CliffordAlgebra.mul_ι_notMem_range_ι_of_mul_ι_eq_neg`: over a field, a nonzero element
+  anticommuting with two orthogonal anisotropic companions of an anisotropic vector $`v` sends
+  $`\iota Q v` outside the vectors.
+* {forward}`CliffordAlgebra.ι_eq_algebraMap_iff`, {forward}`CliffordAlgebra.ι_ne_one` and
+  {forward}`CliffordAlgebra.ι_range_disjoint_one`: a vector is a scalar only when both vanish.
+* {forward}`CliffordAlgebra.mem_range_ι_iff`: membership of $`\operatorname{range}(\iota Q)` is
+  detected by the vector part.
+* {forward}`CliffordAlgebra.finrank_filtration_one`: the first step of the degree filtration has one
+  more dimension than $`M`.
+* {forward}`CliffordAlgebra.filtration_one_map_eq_iff`: an algebra equivalence maps the first
+  filtration step onto the first filtration step if and only if it maps the vectors onto the
+  vectors, when $`2` is invertible in $`R` and $`R` is reduced.
 
 ## References
 
-* N. Bourbaki, *Algebra I, Chapters 1-3* (1989), §9.
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
+* N. Bourbaki, _Algebra I, Chapters 1-3_ (1989), §9.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
 -/
 
 public section
@@ -99,22 +108,22 @@ variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-! ### The comparison with the exterior algebra
 
-Mathlib's `CliffordAlgebra.equivExterior` is only a linear equivalence. Its scalar equation is
+Mathlib's {name}`CliffordAlgebra.equivExterior` is only a linear equivalence. Its scalar equation is
 recorded in the general Clifford-algebra API; here we record the generator equation needed for
-the vector API. Both are immediate from its definition as a `changeForm`. -/
+the vector API. Both are immediate from its definition as a {name}`changeForm`. -/
 
-/-- `CliffordAlgebra.equivExterior` sends a generator to the corresponding generator of the
+/-- {name}`CliffordAlgebra.equivExterior` sends a generator to the corresponding generator of the
 exterior algebra. -/
 theorem equivExterior_ι (m : M) : equivExterior Q (ι Q m) = ExteriorAlgebra.ι R m :=
   changeForm_ι changeForm.associated_neg_proof m
 
 /-! ### The vector part -/
 
-/-- The vector part of an element of a Clifford algebra: a linear left inverse of `ι Q`.
+/-- The vector part of an element of a Clifford algebra: a linear left inverse of {lean}`ι Q`.
 
-This is `ExteriorAlgebra.ιInv` transported along `CliffordAlgebra.equivExterior`, which is where
-the hypothesis `[Invertible (2 : R)]` comes from; the square-zero extension that builds
-`ExteriorAlgebra.ιInv` directly sees only the zero quadratic form. -/
+This is {name}`ExteriorAlgebra.ιInv` transported along {name}`CliffordAlgebra.equivExterior`, which
+is where the hypothesis {lean}`[Invertible (2 : R)]` comes from; the square-zero extension that
+builds {name}`ExteriorAlgebra.ιInv` directly sees only the zero quadratic form. -/
 def ιInv : CliffordAlgebra Q →ₗ[R] M :=
   ExteriorAlgebra.ιInv ∘ₗ (equivExterior Q).toLinearMap
 
@@ -127,8 +136,8 @@ theorem ι_leftInverse : Function.LeftInverse (ιInv Q) (ι Q) := ιInv_ι Q
 
 /-- The vector part of a scalar vanishes.
 
-The exterior-algebra half of the argument is that `ExteriorAlgebra.map 0` fixes scalars while it
-kills vector parts (`ExteriorAlgebra.ιInv_comp_map`). -/
+The exterior-algebra half of the argument is that {lean}`ExteriorAlgebra.map (0 : M →ₗ[R] M)` fixes
+scalars while it kills vector parts ({name}`ExteriorAlgebra.ιInv_comp_map`). -/
 @[simp]
 theorem ιInv_algebraMap (r : R) : ιInv Q (algebraMap R (CliffordAlgebra Q) r) = 0 := by
   rw [ιInv, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, equivExterior_algebraMap,
@@ -136,25 +145,25 @@ theorem ιInv_algebraMap (r : R) : ιInv Q (algebraMap R (CliffordAlgebra Q) r) 
     ← LinearMap.comp_apply, ExteriorAlgebra.ιInv_comp_map, LinearMap.comp_apply,
     LinearMap.zero_apply]
 
-/-! ### `ι` is injective -/
+/-! ### {name}`ι` is injective -/
 
-/-- **The generators of a Clifford algebra are a faithful copy of `M`.** When `2` is invertible
-this needs no hypothesis on `Q`. -/
+/-- *The generators of a Clifford algebra are a faithful copy of {lean}`M`.* When $`2` is invertible
+this needs no hypothesis on {lean}`Q`. -/
 theorem ι_injective : Function.Injective (ι Q) := (ι_leftInverse Q).injective
 
 /-- Two generators are equal exactly when the vectors they come from are. -/
 @[simp]
 theorem ι_inj (m n : M) : ι Q m = ι Q n ↔ m = n := (ι_injective Q).eq_iff
 
-/-- The only generator that vanishes is the one coming from `0`. -/
+/-- The only generator that vanishes is the one coming from $`0`. -/
 @[simp]
 theorem ι_eq_zero_iff (m : M) : ι Q m = 0 ↔ m = 0 := by
   rw [← ι_inj Q m 0, map_zero]
 
 /-! ### Commuting vectors are proportional -/
 
-/-- **Two vectors commute in the Clifford algebra exactly when they are proportional**, provided
-the first has unit value under `Q`. -/
+/-- *Two vectors commute in the Clifford algebra exactly when they are proportional*, provided
+the first has unit value under {lean}`Q`. -/
 theorem commute_ι_iff_exists_eq_smul {u w : M} (hu : IsUnit (Q u)) :
     Commute (ι Q u) (ι Q w) ↔ ∃ c : R, w = c • u := by
   constructor
@@ -193,23 +202,23 @@ theorem ι_ne_one [Nontrivial R] (m : M) : ι Q m ≠ 1 := by
   exact one_ne_zero ∘ And.right
 
 omit [Invertible (2 : R)] in
-/-- **The vectors of a Clifford algebra are disjoint from its scalars.** Together with
-`TauCeti.Algebra.wordFiltration_one`, which writes the first step of the degree filtration as
-`1 ⊔ LinearMap.range (ι Q)`, this is what makes that step a direct sum of `R` and `M`; see
-`CliffordAlgebra.filtrationOneEquiv`. -/
+/-- *The vectors of a Clifford algebra are disjoint from its scalars.* Together with
+{name}`TauCeti.Algebra.wordFiltration_one`, which writes the first step of the degree filtration as
+{lean}`1 ⊔ LinearMap.range (ι Q)`, this is what makes that step a direct sum of {lean}`R` and
+{lean}`M`; see {forward}`CliffordAlgebra.filtrationOneEquiv`. -/
 theorem ι_range_disjoint_one :
     Disjoint (LinearMap.range (ι Q)) (1 : Submodule R (CliffordAlgebra Q)) :=
   Disjoint.mono (range_ι_le_evenOdd_one Q) (one_le_evenOdd_zero Q) (evenOdd_isCompl Q).disjoint.symm
 
 /-! ### The vector equivalence -/
 
-/-- **The vector equivalence**: `M` is the module of vectors `LinearMap.range (ι Q)` inside its
-Clifford algebra.
+/-- *The vector equivalence*: {lean}`M` is the module of vectors {lean}`LinearMap.range (ι Q)`
+inside its Clifford algebra.
 
 Mathlib's twisted-conjugation lemmas say that the Lipschitz and spin groups act on
-`LinearMap.range (ι Q)`; this equivalence is what transports such an action to a linear
-automorphism of `M`. It says nothing about `Q`: to place that automorphism in the orthogonal
-group one still has to prove that it preserves `Q`. -/
+{lean}`LinearMap.range (ι Q)`; this equivalence is what transports such an action to a linear
+automorphism of {lean}`M`. It says nothing about {lean}`Q`: to place that automorphism in the
+orthogonal group one still has to prove that it preserves {lean}`Q`. -/
 noncomputable def ιRangeEquiv : M ≃ₗ[R] LinearMap.range (ι Q) :=
   LinearEquiv.ofInjective (ι Q) (ι_injective Q)
 
@@ -233,15 +242,16 @@ theorem mem_range_ι_iff {x : CliffordAlgebra Q} :
     x ∈ LinearMap.range (ι Q) ↔ ι Q (ιInv Q x) = x :=
   ⟨ι_ιInv_of_mem Q, fun h => ⟨_, h⟩⟩
 
-/-- On a vector, the retraction `ιInv` computes the inverse of the vector equivalence. -/
+/-- On a vector, the retraction {name}`ιInv` computes the inverse of the vector equivalence. -/
 theorem ιRangeEquiv_symm_apply (x : LinearMap.range (ι Q)) :
     (ιRangeEquiv Q).symm x = ιInv Q x :=
   (ι_injective Q) <| by rw [ι_ιRangeEquiv_symm_apply, ι_ιInv_of_mem Q x.property]
 
 /-! ### The first step of the degree filtration -/
 
-/-- The elements of degree at most one, as a map out of `R × M`: `(r, m) ↦ r + ι Q m`. It is
-injective with image `CliffordAlgebra.filtration Q 1`. -/
+/-- The elements of degree at most one, as a map out of $`R \times M`:
+$`(r, m) \mapsto r + \iota Q m`. It is injective with image {lean}`CliffordAlgebra.filtration Q 1`.
+-/
 def scalarAddVector : R × M →ₗ[R] CliffordAlgebra Q :=
   LinearMap.coprod (Algebra.linearMap R (CliffordAlgebra Q)) (ι Q)
 
@@ -259,7 +269,7 @@ theorem range_scalarAddVector : LinearMap.range (scalarAddVector Q) = filtration
   exact (TauCeti.Algebra.wordFiltration_one (ι Q)).symm
 
 /-- A scalar and a vector summing to zero both vanish, the scalars and the vectors being disjoint
-(`CliffordAlgebra.ι_range_disjoint_one`). -/
+({name}`CliffordAlgebra.ι_range_disjoint_one`). -/
 theorem scalarAddVector_injective : Function.Injective (scalarAddVector Q) := by
   have hd : Disjoint (LinearMap.range (Algebra.linearMap R (CliffordAlgebra Q)))
       (LinearMap.range (ι Q)) := by
@@ -269,9 +279,9 @@ theorem scalarAddVector_injective : Function.Injective (scalarAddVector Q) := by
     LinearMap.ker_eq_bot.2 (algebraMap_injective Q), LinearMap.ker_eq_bot.2 (ι_injective Q),
     Submodule.prod_bot]
 
-/-- **The first step of the degree filtration is `R ⊕ M`.** The scalars and the vectors span it
-(`TauCeti.Algebra.wordFiltration_one`) and meet only in `0`
-(`CliffordAlgebra.ι_range_disjoint_one`), so together they parametrize it faithfully. -/
+/-- *The first step of the degree filtration is $`R \oplus M`.* The scalars and the vectors span it
+({name}`TauCeti.Algebra.wordFiltration_one`) and meet only in $`0`
+({name}`CliffordAlgebra.ι_range_disjoint_one`), so together they parametrize it faithfully. -/
 noncomputable def filtrationOneEquiv : (R × M) ≃ₗ[R] filtration Q 1 :=
   (LinearEquiv.ofInjective _ (scalarAddVector_injective Q)).trans
     (LinearEquiv.ofEq _ _ (range_scalarAddVector Q))
@@ -294,13 +304,14 @@ variable {R : Type u} [CommRing R] [Invertible (2 : R)]
 
 /-! ### Maps preserving the first step of the degree filtration -/
 
-/-- **An injective algebra map sending a generator into the first filtration step sends it to a
-vector**, when `2` is invertible and the base ring is reduced.
+/-- *An injective algebra map sending a generator into the first filtration step sends it to a
+vector*, when $`2` is invertible and the base ring is reduced.
 
-Both hypotheses on `R` are needed. In characteristic `2`, over `𝔽₄ = 𝔽₂(ω)`, the Clifford algebra
-of `x ↦ x²` on a line has the automorphism `e ↦ ω + ω² e`. Over the dual numbers
-`R = K[δ] ⧸ (δ²)` of a field `K` of characteristic different from `2`, the exterior algebra
-`R ⊕ K` of `K = R ⧸ (δ)` has the automorphism `r + ι m ↦ r + δ m + ι m`. -/
+Both hypotheses on {lean}`R` are needed. In characteristic $`2`, over
+$`\mathbb{F}_4 = \mathbb{F}_2(\omega)`, the Clifford algebra of $`x \mapsto x^2` on a line has the
+automorphism $`e \mapsto \omega + \omega^2 e`. Over the dual numbers $`R = K[\delta] / (\delta^2)`
+of a field $`K` of characteristic different from $`2`, the exterior algebra $`R \oplus K` of
+$`K = R / (\delta)` has the automorphism $`r + \iota m \mapsto r + \delta m + \iota m`. -/
 theorem apply_ι_mem_range_ι_of_mem_filtration_one [IsReduced R]
     {g : CliffordAlgebra Q₁ →ₐ[R] CliffordAlgebra Q₂} (hg : Function.Injective g) {v : M₁}
     (hv : g (ι Q₁ v) ∈ filtration Q₂ 1) : g (ι Q₁ v) ∈ LinearMap.range (ι Q₂) := by
@@ -323,11 +334,11 @@ theorem apply_ι_mem_range_ι_of_mem_filtration_one [IsReduced R]
     IsNilpotent.eq_zero ⟨2, by rw [pow_two]; exact ((ι_eq_algebraMap_iff Q₁ _ _).mp (hg hrv)).2⟩
   exact ⟨t, by rw [← hrt, hr, map_zero, zero_add]⟩
 
-/-- **The first filtration step detects the vector-preserving equivalences.** An algebra
-equivalence of Clifford algebras maps the first filtration step `R ⊕ M₁` onto `R ⊕ M₂` if and
-only if it maps the vectors onto the vectors, when `2` is invertible in `R` and `R` is reduced;
-see `CliffordAlgebra.apply_ι_mem_range_ι_of_mem_filtration_one` for why the hypotheses on `R`
-are needed. No hypothesis on the forms or the modules is needed. -/
+/-- *The first filtration step detects the vector-preserving equivalences.* An algebra equivalence
+of Clifford algebras maps the first filtration step $`R \oplus M_1` onto $`R \oplus M_2` if and only
+if it maps the vectors onto the vectors, when $`2` is invertible in {lean}`R` and {lean}`R` is
+reduced; see {name}`CliffordAlgebra.apply_ι_mem_range_ι_of_mem_filtration_one` for why the
+hypotheses on {lean}`R` are needed. No hypothesis on the forms or the modules is needed. -/
 theorem filtration_one_map_eq_iff [IsReduced R]
     (φ : CliffordAlgebra Q₁ ≃ₐ[R] CliffordAlgebra Q₂) :
     (filtration Q₁ 1).map φ.toLinearMap = filtration Q₂ 1 ↔
@@ -362,7 +373,7 @@ section Field
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V]
   (Q : QuadraticForm K V) [Invertible (2 : K)]
 
-/-- Counting dimensions in `CliffordAlgebra.filtrationOneEquiv`: the first step of the
+/-- Counting dimensions in {name}`CliffordAlgebra.filtrationOneEquiv`: the first step of the
 degree filtration is one dimension bigger than the space of vectors. -/
 theorem finrank_filtration_one [FiniteDimensional K V] :
     Module.finrank K (filtration Q 1) = Module.finrank K V + 1 := by
@@ -372,9 +383,10 @@ theorem finrank_filtration_one [FiniteDimensional K V] :
 /-! ### A vector commuting with two orthogonal anisotropic vectors is zero -/
 
 variable {Q} in
-/-- **A vector commuting with two orthogonal anisotropic vectors is zero.** Commuting with an
-anisotropic `u` makes `w` proportional to `u` (`commute_ι_iff_exists_eq_smul`), so `w` is
-proportional to both `u₁` and `u₂`, and pairing with `u₁` gives `2 c₁ Q u₁ = polar Q u₁ w = 0`. -/
+/-- *A vector commuting with two orthogonal anisotropic vectors is zero.* Commuting with an
+anisotropic $`u` makes {lean}`w` proportional to $`u` ({name}`commute_ι_iff_exists_eq_smul`), so
+{lean}`w` is proportional to both {lean}`u₁` and {lean}`u₂`, and pairing with {lean}`u₁` gives
+$`2 c_1 Q u_1 = \operatorname{polar}(Q, u_1, w) = 0`. -/
 theorem eq_zero_of_commute_ι_of_isOrtho {u₁ u₂ w : V} (hu₁ : Q u₁ ≠ 0) (hu₂ : Q u₂ ≠ 0)
     (hu₁u₂ : Q.IsOrtho u₁ u₂) (h₁ : Commute (ι Q u₁) (ι Q w)) (h₂ : Commute (ι Q u₂) (ι Q w)) :
     w = 0 := by
@@ -395,12 +407,13 @@ theorem eq_zero_of_commute_ι_of_isOrtho {u₁ u₂ w : V} (hu₁ : Q u₁ ≠ 0
 /-! ### A vector plus a commuting element with scalar square -/
 
 variable {Q} in
-/-- **A vector plus a multiple of a commuting element with nonzero scalar square has scalar square
-only if the multiple vanishes or the vector is itself a multiple of that element.** Let `ω` commute
-with `ι Q w` and have `ω * ω` the nonzero scalar `s`. If `(ι Q w + c • ω) ^ 2` is a scalar, then
-either `c = 0` or `ι Q w` is a multiple of `ω`: the cross term `2 c • (ω * ι Q w)` is a scalar, and
-multiplying it by `ω` once more isolates `ι Q w`. Only commutation with the single vector `ι Q w`
-is needed; a central `ω` (such as a volume element in odd dimension) supplies it. -/
+/-- *A vector plus a multiple of a commuting element with nonzero scalar square has scalar square
+only if the multiple vanishes or the vector is itself a multiple of that element.* Let {lean}`ω`
+commute with {lean}`ι Q w` and have $`\omega \cdot \omega` the nonzero scalar {lean}`s`. If
+{lean}`(ι Q w + c • ω) ^ 2` is a scalar, then either $`c = 0` or {lean}`ι Q w` is a multiple of
+{lean}`ω`: the cross term {lean}`(2 * c) • (ω * ι Q w)` is a scalar, and multiplying it by {lean}`ω`
+once more isolates {lean}`ι Q w`. Only commutation with the single vector {lean}`ι Q w` is needed; a
+central {lean}`ω` (such as a volume element in odd dimension) supplies it. -/
 theorem eq_zero_or_exists_ι_eq_smul_of_mul_self_eq_algebraMap {ω : CliffordAlgebra Q} {w : V}
     (hω : Commute ω (ι Q w)) {s : K} (hsq : ω * ω = algebraMap K _ s) (hs : s ≠ 0)
     {c q : K} (h : (ι Q w + c • ω) * (ι Q w + c • ω) = algebraMap K _ q) :
@@ -430,10 +443,10 @@ theorem eq_zero_or_exists_ι_eq_smul_of_mul_self_eq_algebraMap {ω : CliffordAlg
 /-! ### An anticommuting element moves an anisotropic vector out of the vectors -/
 
 variable {Q} in
-/-- **A nonzero element anticommuting with two orthogonal anisotropic companions of an anisotropic
-vector `v` sends `ι Q v` outside the vectors.** Only the two anticommutation relations are
-required of `ω`; the volume element of an orthogonal list of even length containing `u₁` and `u₂`
-satisfies them. -/
+/-- *A nonzero element anticommuting with two orthogonal anisotropic companions of an anisotropic
+vector {lean}`v` sends {lean}`ι Q v` outside the vectors.* Only the two anticommutation relations
+are required of {lean}`ω`; the volume element of an orthogonal list of even length containing
+{lean}`u₁` and {lean}`u₂` satisfies them. -/
 theorem mul_ι_notMem_range_ι_of_mul_ι_eq_neg {ω : CliffordAlgebra Q} (hω : ω ≠ 0) {v u₁ u₂ : V}
     (hv : Q v ≠ 0) (hu₁ : Q u₁ ≠ 0) (hu₂ : Q u₂ ≠ 0) (hvu₁ : Q.IsOrtho v u₁)
     (hvu₂ : Q.IsOrtho v u₂) (hu₁u₂ : Q.IsOrtho u₁ u₂) (h₁ : ω * ι Q u₁ = -(ι Q u₁ * ω))

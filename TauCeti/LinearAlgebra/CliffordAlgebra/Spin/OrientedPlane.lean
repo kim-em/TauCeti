@@ -13,70 +13,85 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Complex
 import TauCeti.Analysis.InnerProductSpace.TwoDim
 import TauCeti.LinearAlgebra.CliffordAlgebra.Dimension
 import TauCeti.LinearAlgebra.CliffordAlgebra.LowRank.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Spin group of an oriented Euclidean plane
 
-Let `V` be an oriented Euclidean plane, with the geometric Clifford convention
-`Q v = -‖v‖²`, so that `c(v)² = -‖v‖²`. Its volume element `ω = c(e₀) c(e₁)`, for any positively
-oriented orthonormal basis `(e₀, e₁)`, squares to `-1`, and the unit complex number `z` gives the
-element
+Let $`V` be an oriented Euclidean plane, with the geometric Clifford convention $`Q(v) = -\|v\|^2`,
+so that $`c(v)^2 = -\|v\|^2`. Its volume element $`\omega = c(e_0) c(e_1)`, for any positively
+oriented orthonormal basis $`(e_0, e_1)`, squares to $`-1`, and the unit complex number $`z` gives
+the element
 
-`z ↦ Re z + Im z · ω`,
+$`z \mapsto \operatorname{Re} z + \operatorname{Im} z \cdot \omega`,
 
-which for `z = exp (i θ)` is `cos θ + sin θ e₀ e₁`. This is a frame-free isomorphism of the unit
-circle onto `Spin(V)` (`Orientation.spinCircleEquiv`). This file pins the characters of the three
-basic representations of `Spin(V)` in these coordinates.
+which for $`z = \exp(i(\theta))` is $`\cos \theta + \sin \theta e_0 e_1`. This is a frame-free
+isomorphism of the unit circle onto $`\operatorname{Spin}(V)`
+({forward}`Orientation.spinCircleEquiv`). This file pins the characters of the three basic
+representations of $`\operatorname{Spin}(V)` in these coordinates.
 
-* **Vectors.** The element `z` acts on `V` by multiplication by `z²` for the complex structure
-  given by the quarter turn `J` of the orientation: `v ↦ Re (z²) v + Im (z²) J v`. In particular
-  `cos θ + sin θ e₀ e₁` rotates `V` by the angle `2θ`, and the complex line `(V, J)` has weight
-  `z²`.
-* **Half-spinors.** On every module `E` over the complexified Clifford algebra, the chirality
-  element is `Γ = i c(e₀) c(e₁)` (`CliffordAlgebra.complexVolume`), so `ω` acts as `-iΓ` and `z`
-  acts on the positive half-spinors `E⁺ = {Γ = 1}` by `z⁻¹` and on the negative half-spinors
-  `E⁻ = {Γ = -1}` by `z`. Thus `E⁺` has weight `z⁻¹` and `E⁻` has weight `z`. These are the
-  characters behind the isomorphisms `(S⁻)² ≅ (V, J)`, `(S⁺)² ≅ (V, J)*` and `S⁻ ≅ (S⁺)*` for
-  the half-spin lines of the spinor module; the isomorphisms themselves are not constructed here.
-* **Positive form.** Under the comparison `CliffordAlgebra.spinGroupEquivNeg` of `Spin(Q)` with
-  the Spin group of the positive definite form `-Q`, which negates bivectors, the element
-  `Re z + Im z · ω` goes to `Re z - Im z · ω₊`, with `ω₊` the volume element of `-Q`; that is,
-  `cos θ + sin θ e₀ e₁` goes to `cos θ - sin θ e₀ e₁`.
+* *Vectors.* The element $`z` acts on $`V` by multiplication by $`z^2` for the complex structure
+  given by the quarter turn $`J` of the orientation:
+  $`v \mapsto \operatorname{Re} (z^2) v + \operatorname{Im} (z^2) J v`. In particular
+  $`\cos \theta + \sin \theta e_0 e_1` rotates $`V` by the angle $`2\theta`, and the complex line
+  $`(V, J)` has weight $`z^2`.
+* *Half-spinors.* On every module $`E` over the complexified Clifford algebra, the chirality element
+  is $`\Gamma = i c(e_0) c(e_1)` ({name}`CliffordAlgebra.complexVolume`), so $`\omega` acts as
+  $`-i\Gamma` and $`z` acts on the positive half-spinors $`E^+ = \{\Gamma = 1\}` by $`z^{-1}` and on
+  the negative half-spinors $`E^- = \{\Gamma = -1\}` by $`z`. Thus $`E^+` has weight $`z^{-1}` and
+  $`E^-` has weight $`z`. These are the characters behind the isomorphisms $`(S^-)^2 \cong (V, J)`,
+  $`(S^+)^2 \cong (V, J)^*` and $`S^- \cong (S^+)^*` for the half-spin lines of the spinor module;
+  the isomorphisms themselves are not constructed here.
+* *Positive form.* Under the comparison {name}`CliffordAlgebra.spinGroupEquivNeg` of
+  $`\operatorname{Spin}(Q)` with the Spin group of the positive definite form $`-Q`, which negates
+  bivectors, the element $`\operatorname{Re} z + \operatorname{Im} z \cdot \omega` goes to
+  $`\operatorname{Re} z - \operatorname{Im} z \cdot \omega_+`, with $`\omega_+` the volume element
+  of $`-Q`; that is, $`\cos \theta + \sin \theta e_0 e_1` goes to
+  $`\cos \theta - \sin \theta e_0 e_1`.
 
-Reversing the orientation negates `ω`, so it replaces `z` by `z⁻¹`
-(`Orientation.spinCircle_neg_orientation`), and it interchanges the two half-spinor labels.
+Reversing the orientation negates $`\omega`, so it replaces $`z` by $`z^{-1}`
+({forward}`Orientation.spinCircle_neg_orientation`), and it interchanges the two half-spinor labels.
 
-These are the pointwise inputs for spin structures on oriented rank-two bundles: a spin lift of
-an oriented Euclidean plane bundle is a square root of the corresponding Hermitian line bundle.
-The positive-form coordinate isomorphism of `Spin(2)` with the circle, as topological groups, is
-`CliffordAlgebra.realCliffordSpinTwoContinuousMulEquivCircle`; the isomorphism here is attached
-to the orientation rather than to coordinates, and uses the negative form.
+These are the pointwise inputs for spin structures on oriented rank-two bundles: a spin lift of an
+oriented Euclidean plane bundle is a square root of the corresponding Hermitian line bundle. The
+positive-form coordinate isomorphism of $`\operatorname{Spin}(2)` with the circle, as topological
+groups, is
+{name (scope := "TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Two")}`CliffordAlgebra.realCliffordSpinTwoContinuousMulEquivCircle`;
+the isomorphism here is attached to the orientation rather than to coordinates, and uses the
+negative form.
 
 ## Main definitions
 
-* `Orientation.spinCircle o hQ`: the homomorphism `z ↦ Re z + Im z · ω` from the unit circle to
-  the Spin group of an oriented Euclidean plane with `Q v = -‖v‖²`.
-* `Orientation.spinCircleEquiv o hQ`: the same map, as an isomorphism `Circle ≃* Spin(Q)`.
+* {forward}`Orientation.spinCircle` applied to $`o` and $`hQ`: the homomorphism
+  $`z \mapsto \operatorname{Re} z + \operatorname{Im} z \cdot \omega` from the unit circle to the
+  Spin group of an oriented Euclidean plane with $`Q(v) = -\|v\|^2`.
+* {forward}`Orientation.spinCircleEquiv` applied to $`o` and $`hQ`: the same map, as an isomorphism
+  $`\operatorname{Circle} \simeq_{*} \operatorname{Spin}(Q)`.
 
 ## Main results
 
-* `Orientation.coe_spinCircle` and `Orientation.spinCircle_eq_spinCircle`: the Clifford value of
-  `z`, and its frame formula `Re z + Im z c(e₀) c(e₁)` for every positively oriented orthonormal
-  basis.
-* `Orientation.spinVectorAction_spinCircle`: `z` acts on `V` by `z²` for the complex structure `J`,
-  and `Orientation.spinVectorAction_spinCircle_exp`: `exp (i θ)` acts as the rotation by `2θ`.
-* `Orientation.ofBaseChangeAux_spinCircle`: in the complexified Clifford algebra,
-  `z = Re z - i Im z Γ`.
-* `Orientation.ofBaseChangeAux_spinCircle_smul_of_mem_eigenspace_one` and
-  `Orientation.ofBaseChangeAux_spinCircle_smul_of_mem_eigenspace_neg_one`: `z` acts on the
-  positive half-spinors by `z⁻¹` and on the negative ones by `z`.
-* `Orientation.coe_spinGroupEquivNeg_spinCircle`: the corresponding element for the positive form
-  is `Re z - Im z · ω₊`.
-* `Orientation.spinCircle_neg_orientation`: reversing the orientation inverts the parameter.
+* {forward}`Orientation.coe_spinCircle` and {forward}`Orientation.spinCircle_eq_spinCircle`: the
+  Clifford value of $`z`, and its frame formula
+  $`\operatorname{Re} z + \operatorname{Im} z c(e_0) c(e_1)` for every positively oriented
+  orthonormal basis.
+* {forward}`Orientation.spinVectorAction_spinCircle`: $`z` acts on $`V` by $`z^2` for the complex
+  structure $`J`, and {forward}`Orientation.spinVectorAction_spinCircle_exp`: $`\exp(i(\theta))`
+  acts as the rotation by $`2\theta`.
+* {forward}`Orientation.ofBaseChangeAux_spinCircle`: in the complexified Clifford algebra,
+  $`z = \operatorname{Re} z - i \operatorname{Im} z \Gamma`.
+* {forward}`Orientation.ofBaseChangeAux_spinCircle_smul_of_mem_eigenspace_one` and
+  {forward}`Orientation.ofBaseChangeAux_spinCircle_smul_of_mem_eigenspace_neg_one`: $`z` acts on the
+  positive half-spinors by $`z^{-1}` and on the negative ones by $`z`.
+* {forward}`Orientation.coe_spinGroupEquivNeg_spinCircle`: the corresponding element for the
+  positive form is $`\operatorname{Re} z - \operatorname{Im} z \cdot \omega_+`.
+* {forward}`Orientation.spinCircle_neg_orientation`: reversing the orientation inverts the
+  parameter.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2 and §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2 and §5.
 -/
 
 public section
@@ -95,19 +110,22 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
 
 include hQ
 
-/-- **The circle subgroup of the Spin group of an oriented Euclidean plane**, for
-`Q v = -‖v‖²`: the unit complex number `z` maps to `Re z + Im z · ω`, where `ω` is the volume
-element (`Orientation.coe_spinCircle`). In a positively oriented orthonormal basis `(e₀, e₁)` this
-is `Re z + Im z c(e₀) c(e₁)` (`Orientation.spinCircle_eq_spinCircle`). It is an isomorphism onto
-`Spin(Q)` (`Orientation.spinCircleEquiv`). -/
+/-- *The circle subgroup of the Spin group of an oriented Euclidean plane*, for $`Q(v) = -\|v\|^2`:
+the unit complex number $`z` maps to $`\operatorname{Re} z + \operatorname{Im} z \cdot \omega`,
+where $`\omega` is the volume element ({forward}`Orientation.coe_spinCircle`). In a positively
+oriented orthonormal basis $`(e_0, e_1)` this is
+$`\operatorname{Re} z + \operatorname{Im} z c(e_0) c(e_1)`
+({forward}`Orientation.spinCircle_eq_spinCircle`). It is an isomorphism onto
+$`\operatorname{Spin}(Q)` ({forward}`Orientation.spinCircleEquiv`). -/
 def spinCircle : Circle →* spinGroup Q :=
   CliffordAlgebra.spinCircle Q (o.finOrthonormalBasis two_pos Fact.out 0)
     (o.finOrthonormalBasis two_pos Fact.out 1)
     ((o.finOrthonormalBasis two_pos Fact.out).isOrtho_apply hQ (by decide))
     ((o.finOrthonormalBasis two_pos Fact.out).map_apply_mul_map_apply hQ 0 1)
 
-/-- The Clifford value of `o.spinCircle hQ z` is `Re z + Im z · ω`, with `ω` the volume element of
-the orientation. -/
+/-- The Clifford value of {lean}`o.spinCircle hQ z` is
+$`\operatorname{Re} z + \operatorname{Im} z \cdot \omega`, with $`\omega` the volume element of the
+orientation. -/
 @[simp]
 theorem coe_spinCircle (z : Circle) :
     (o.spinCircle hQ z : CliffordAlgebra Q) =
@@ -116,9 +134,9 @@ theorem coe_spinCircle (z : Circle) :
     volumeElement_eq_ι_mul_ι o _ (o.finOrthonormalBasis_orientation two_pos Fact.out)
       ((o.finOrthonormalBasis two_pos Fact.out).isOrthoᵢ_associated hQ)]
 
-/-- **Frame formula**: for every positively oriented orthonormal basis `(e₀, e₁)`, the circle
-subgroup of the orientation is the circle subgroup `z ↦ Re z + Im z c(e₀) c(e₁)` of the pair
-`(e₀, e₁)`. -/
+/-- *Frame formula*: for every positively oriented orthonormal basis $`(e_0, e_1)`, the circle
+subgroup of the orientation is the circle subgroup
+$`z \mapsto \operatorname{Re} z + \operatorname{Im} z c(e_0) c(e_1)` of the pair $`(e_0, e_1)`. -/
 theorem spinCircle_eq_spinCircle {b : OrthonormalBasis (Fin 2) ℝ V}
     (hb : b.toBasis.orientation = o) :
     o.spinCircle hQ = CliffordAlgebra.spinCircle Q (b 0) (b 1) (b.isOrtho_apply hQ (by decide))
@@ -137,9 +155,9 @@ theorem spinCircle_neg_orientation (z : Circle) :
 
 /-! ### The action on vectors -/
 
-/-- **The tangent weight**: the circle element `z` acts on the plane by multiplication by `z²`
-for the complex structure given by the quarter turn `J` of the orientation,
-`v ↦ Re (z²) v + Im (z²) J v`. -/
+/-- *The tangent weight*: the circle element {lean}`z` acts on the plane by multiplication by $`z^2`
+for the complex structure given by the quarter turn $`J` of the orientation,
+$`v \mapsto \operatorname{Re} (z^2) v + \operatorname{Im} (z^2) J v`. -/
 theorem spinVectorAction_spinCircle (z : Circle) (v : V) :
     spinVectorAction Q (o.spinCircle hQ z) v =
       ((z : ℂ) ^ 2).re • v + ((z : ℂ) ^ 2).im • o.rightAngleRotation v := by
@@ -156,8 +174,8 @@ theorem spinVectorAction_spinCircle (z : Circle) (v : V) :
         o.rightAngleRotation_basis_one hb, hQ, b.orthonormal.1 1]
   simpa using LinearMap.congr_fun h v
 
-/-- The circle element `exp (i θ)`, that is `cos θ + sin θ e₀ e₁`, acts on the plane as the
-rotation by the angle `2θ`. -/
+/-- The circle element $`\exp(i(\theta))`, that is $`\cos \theta + \sin \theta e_0 e_1`, acts on the
+plane as the rotation by the angle $`2\theta`. -/
 theorem spinVectorAction_spinCircle_exp (θ : ℝ) (v : V) :
     spinVectorAction Q (o.spinCircle hQ (Circle.exp θ)) v = o.rotation (2 * θ : ℝ) v := by
   have h : ((Circle.exp θ : ℂ)) ^ 2 = Complex.exp ((2 * θ : ℝ) * Complex.I) := by
@@ -172,8 +190,9 @@ theorem spinVectorAction_spinCircle_exp (θ : ℝ) (v : V) :
 variable {E : Type*} [AddCommGroup E] [Module ℂ E] [Module (CliffordAlgebra (Q.baseChange ℂ)) E]
   [IsScalarTower ℂ (CliffordAlgebra (Q.baseChange ℂ)) E]
 
-/-- In the complexified Clifford algebra the circle element `z` is `Re z - i Im z Γ`, with `Γ`
-the chirality element of the orientation. -/
+/-- In the complexified Clifford algebra the circle element {lean}`z` is
+$`\operatorname{Re} z - i \operatorname{Im} z \Gamma`, with $`\Gamma` the chirality element of the
+orientation. -/
 theorem ofBaseChangeAux_spinCircle (z : Circle) :
     ofBaseChangeAux ℂ Q (o.spinCircle hQ z) =
       ((z : ℂ).re : ℂ) • 1 - (Complex.I * (z : ℂ).im) • complexVolume Q o := by
@@ -185,7 +204,8 @@ theorem ofBaseChangeAux_spinCircle (z : Circle) :
   rw [Complex.coe_algebraMap]
   module
 
-/-- The circle element `z` acts on the `μ`-eigenspace of `Γ` by `Re z - i μ Im z`. -/
+/-- The circle element {lean}`z` acts on the {lean}`μ`-eigenspace of $`\Gamma` by
+$`\operatorname{Re} z - i \mu \operatorname{Im} z`. -/
 private theorem ofBaseChangeAux_spinCircle_smul_of_mem_eigenspace {μ : ℂ} {ψ : E}
     (hψ : ψ ∈ (Algebra.lsmul ℂ ℂ E (complexVolume Q o)).eigenspace μ) (z : Circle) :
     ofBaseChangeAux ℂ Q (o.spinCircle hQ z) • ψ =
@@ -194,8 +214,8 @@ private theorem ofBaseChangeAux_spinCircle_smul_of_mem_eigenspace {μ : ℂ} {ψ
   rw [ofBaseChangeAux_spinCircle, sub_smul, smul_assoc, one_smul, smul_assoc, hψ, smul_smul]
   module
 
-/-- **The positive half-spinor weight**: the circle element `z` acts on the positive half-spinors
-`{Γ = 1}` of every complex Clifford module by `z⁻¹`. -/
+/-- *The positive half-spinor weight*: the circle element {lean}`z` acts on the positive
+half-spinors $`\{\Gamma = 1\}` of every complex Clifford module by $`z^{-1}`. -/
 theorem ofBaseChangeAux_spinCircle_smul_of_mem_eigenspace_one {ψ : E}
     (hψ : ψ ∈ (Algebra.lsmul ℂ ℂ E (complexVolume Q o)).eigenspace 1) (z : Circle) :
     ofBaseChangeAux ℂ Q (o.spinCircle hQ z) • ψ = (z : ℂ)⁻¹ • ψ := by
@@ -204,8 +224,8 @@ theorem ofBaseChangeAux_spinCircle_smul_of_mem_eigenspace_one {ψ : E}
   congr 1
   apply Complex.ext <;> simp
 
-/-- **The negative half-spinor weight**: the circle element `z` acts on the negative half-spinors
-`{Γ = -1}` of every complex Clifford module by `z`. -/
+/-- *The negative half-spinor weight*: the circle element {lean}`z` acts on the negative
+half-spinors $`\{\Gamma = -1\}` of every complex Clifford module by {lean}`z`. -/
 theorem ofBaseChangeAux_spinCircle_smul_of_mem_eigenspace_neg_one {ψ : E}
     (hψ : ψ ∈ (Algebra.lsmul ℂ ℂ E (complexVolume Q o)).eigenspace (-1)) (z : Circle) :
     ofBaseChangeAux ℂ Q (o.spinCircle hQ z) • ψ = (z : ℂ) • ψ := by
@@ -215,10 +235,11 @@ theorem ofBaseChangeAux_spinCircle_smul_of_mem_eigenspace_neg_one {ψ : E}
 
 /-! ### The positive definite form -/
 
-/-- **The bivector sign**: under the isomorphism `CliffordAlgebra.spinGroupEquivNeg` with the Spin
-group of the positive definite form `-Q`, the circle element `Re z + Im z · ω` goes to
-`Re z - Im z · ω₊`, where `ω₊` is the volume element of `-Q`. Thus `cos θ + sin θ e₀ e₁` goes to
-`cos θ - sin θ e₀ e₁`. -/
+/-- *The bivector sign*: under the isomorphism {name}`CliffordAlgebra.spinGroupEquivNeg` with the
+Spin group of the positive definite form $`-Q`, the circle element
+$`\operatorname{Re} z + \operatorname{Im} z \cdot \omega` goes to
+$`\operatorname{Re} z - \operatorname{Im} z \cdot \omega_+`, where $`\omega_+` is the volume element
+of $`-Q`. Thus $`\cos \theta + \sin \theta e_0 e_1` goes to $`\cos \theta - \sin \theta e_0 e_1`. -/
 theorem coe_spinGroupEquivNeg_spinCircle (z : Circle) :
     (spinGroupEquivNeg Q (o.spinCircle hQ z) : CliffordAlgebra (-Q)) =
       algebraMap ℝ _ (z : ℂ).re - (z : ℂ).im • volumeElement (-Q) o := by
@@ -249,7 +270,7 @@ theorem spinCircle_injective : Function.Injective (o.spinCircle hQ) := by
   obtain ⟨hre, him⟩ := (algebraMap_add_smul_volumeElement_inj o two_ne_zero).1 h'
   exact Circle.ext (Complex.ext hre him)
 
-/-- Every element of the Spin group of the plane is `r + s ω` with `r² + s² = 1`. -/
+/-- Every element of the Spin group of the plane is $`r + s \omega` with $`r^2 + s^2 = 1`. -/
 private theorem exists_coe_eq_algebraMap_add_smul_volumeElement (x : spinGroup Q) :
     ∃ r s : ℝ, r ^ 2 + s ^ 2 = 1 ∧
       (x : CliffordAlgebra Q) = algebraMap ℝ _ r + s • volumeElement Q o := by
@@ -283,8 +304,9 @@ theorem spinCircle_surjective : Function.Surjective (o.spinCircle hQ) := by
   rw [coe_spinCircle, hx]
   simp [z]
 
-/-- **The Spin group of an oriented Euclidean plane is the circle**: for `Q v = -‖v‖²`, the map
-`z ↦ Re z + Im z · ω` is an isomorphism from the unit circle onto `Spin(Q)`. -/
+/-- *The Spin group of an oriented Euclidean plane is the circle*: for $`Q(v) = -\|v\|^2`, the map
+$`z \mapsto \operatorname{Re} z + \operatorname{Im} z \cdot \omega` is an isomorphism from the unit
+circle onto $`\operatorname{Spin}(Q)`. -/
 def spinCircleEquiv : Circle ≃* spinGroup Q :=
   MulEquiv.ofBijective (o.spinCircle hQ) ⟨o.spinCircle_injective hQ, o.spinCircle_surjective hQ⟩
 

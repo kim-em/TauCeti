@@ -11,31 +11,38 @@ public import TauCeti.LinearAlgebra.QuadraticForm.WithLp.L2
 import TauCeti.LinearAlgebra.CliffordAlgebra.Prod.Assoc
 import TauCeti.LinearAlgebra.CliffordAlgebra.Prod.Map
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of graded tensor products of complex Clifford modules
 
-For even-dimensional oriented real inner product spaces `(U, o₁)` and `(V, o₂)` with
-`Q₁ u = -‖u‖²`, `Q₂ v = -‖v‖²`, `o₁₂` equal to `o₁.prod o₂` transported along
-`(WithLp.linearEquiv 2 ℝ (U × V)).symm`, and arbitrary `(W, Q₃)`, `TensorProduct.assoc ℂ E F G`
-intertwines the two iterated `CliffordAlgebra.complexProdTensor` actions along
-`QuadraticMap.IsometryEquiv.withLpProdAssoc`. When `(W, o₃)` is also even-dimensional, it carries
-the left-associated product volume element to the right-associated one.
+For even-dimensional oriented real inner product spaces $`(U, o_1)` and $`(V, o_2)` with
+$`Q_1(u) = -\|u\|^2`, $`Q_2(v) = -\|v\|^2`, $`o_{12}` equal to $`o_1 \times o_2` transported along
+the inverse of {name}`WithLp.linearEquiv` for $`p = 2` on $`U \times V`, and arbitrary $`(W, Q_3)`,
+the associator {name}`TensorProduct.assoc` over $`\mathbb{C}` from $`(E \otimes F) \otimes G` to
+$`E \otimes (F \otimes G)` intertwines the two iterated {name}`CliffordAlgebra.complexProdTensor`
+actions along {name}`QuadraticMap.IsometryEquiv.withLpProdAssoc`. When $`(W, o_3)` is also
+even-dimensional, it carries the left-associated product volume element to the right-associated one.
 
 ## Main results
 
-* `CliffordAlgebra.conjAlgEquiv_assoc_complexProdTensor` and
-  `CliffordAlgebra.assoc_complexProdTensor`: `TensorProduct.assoc ℂ E F G` intertwines the two
-  iterated `complexProdTensor` actions along `QuadraticMap.IsometryEquiv.withLpProdAssoc` when
-  `o₁₂` is `o₁.prod o₂` transported along `(WithLp.linearEquiv 2 ℝ (U × V)).symm`.
-* `CliffordAlgebra.assoc_complexProdTensor_complexVolume`: for even-dimensional `(W, o₃)` and any
-  quadratic form `Q₃`, `TensorProduct.assoc ℂ E F G` carries the left-associated volume action to
-  the right-associated one when `o_R` is transported from `o_L` along `LinearEquiv.withLpProdAssoc`.
+* {forward}`CliffordAlgebra.conjAlgEquiv_assoc_complexProdTensor` and
+  {forward}`CliffordAlgebra.assoc_complexProdTensor`: the associator {name}`TensorProduct.assoc`
+  over $`\mathbb{C}` on $`(E \otimes F) \otimes G` intertwines the two iterated
+  {name (full := CliffordAlgebra.complexProdTensor)}`complexProdTensor` actions along
+  {name}`QuadraticMap.IsometryEquiv.withLpProdAssoc` when $`o_{12}` is $`o_1 \times o_2` transported
+  along the inverse of {name}`WithLp.linearEquiv` for $`p = 2` on $`U \times V`.
+* {forward}`CliffordAlgebra.assoc_complexProdTensor_complexVolume`: for even-dimensional $`(W, o_3)`
+  and any quadratic form $`Q_3`, the associator {name}`TensorProduct.assoc` over $`\mathbb{C}` on
+  $`(E \otimes F) \otimes G` carries the left-associated volume action to the right-associated one
+  when $`o_R` is transported from $`o_L` along {name}`LinearEquiv.withLpProdAssoc`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
-* L. Nicolaescu, *Lectures on the Geometry of Manifolds*, Chapter 2, §2.2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
+* L. Nicolaescu, _Lectures on the Geometry of Manifolds_, Chapter 2, §2.2.
 -/
 
 public section
@@ -145,10 +152,11 @@ private theorem complexProdTensor_assoc_right :
   simp only [AlgHom.comp_assoc, map_comp_map]
   rfl
 
-/-- **Associativity of `complexProdTensor` (algebra-map form).** When `o₁₂` is `o₁.prod o₂`
-transported along `(WithLp.linearEquiv 2 ℝ (U × V)).symm`, conjugating the left-associated action
-on `(E ⊗ F) ⊗ G` by `TensorProduct.assoc ℂ E F G` gives the right-associated action on
-`E ⊗ (F ⊗ G)` transported along `QuadraticMap.IsometryEquiv.withLpProdAssoc`. -/
+/-- *Associativity of {name}`complexProdTensor` (algebra-map form).* When {lean}`o₁₂` is
+{lean}`o₁.prod o₂` transported along {lean}`(WithLp.linearEquiv 2 ℝ (U × V)).symm`, conjugating the
+left-associated action on $`(E \otimes F) \otimes G` by {lean}`TensorProduct.assoc ℂ E F G` gives
+the right-associated action on $`E \otimes (F \otimes G)` transported along
+{name}`QuadraticMap.IsometryEquiv.withLpProdAssoc`. -/
 theorem conjAlgEquiv_assoc_complexProdTensor
     (ho₁₂ : (o₁.prod o₂ Fact.out Fact.out).map (Fin (k + n))
       (WithLp.linearEquiv 2 ℝ (U × V)).symm = o₁₂) :
@@ -170,10 +178,10 @@ theorem conjAlgEquiv_assoc_complexProdTensor
   simp only [AlgHom.comp_assoc, map_comp_map]
   rw [QuadraticMap.IsometryEquiv.withLpProdAssoc_toIsometry_baseChange]
 
-/-- **Associativity of `complexProdTensor` (pointwise form).** When `o₁₂` is `o₁.prod o₂`
-transported along `(WithLp.linearEquiv 2 ℝ (U × V)).symm`, `TensorProduct.assoc ℂ E F G`
-intertwines the two iterated `complexProdTensor` actions for every Clifford element `a` and tensor
-`t : (E ⊗ F) ⊗ G`. -/
+/-- *Associativity of {name}`complexProdTensor` (pointwise form).* When {lean}`o₁₂` is
+{lean}`o₁.prod o₂` transported along {lean}`(WithLp.linearEquiv 2 ℝ (U × V)).symm`,
+{lean}`TensorProduct.assoc ℂ E F G` intertwines the two iterated {name}`complexProdTensor` actions
+for every Clifford element {lean}`a` and tensor $`t : (E \otimes F) \otimes G`. -/
 theorem assoc_complexProdTensor
     (ho₁₂ : (o₁.prod o₂ Fact.out Fact.out).map (Fin (k + n))
       (WithLp.linearEquiv 2 ℝ (U × V)).symm = o₁₂)
@@ -190,10 +198,11 @@ theorem assoc_complexProdTensor
     (conjAlgEquiv_assoc_complexProdTensor hQ₁₂ hQ₂₃ hQ_L hQ_R o₁ o₂ o₁₂ hQ₁ hk hQ₂ hn
       ρ₁ ρ₂ ρ₃ ho₁₂) a t
 
-/-- **Associativity on the product volume element.** When `(W, o₃)` is also even-dimensional
-and `o_R` is obtained from the left-associated product orientation `o_L` along
-`LinearEquiv.withLpProdAssoc`, `TensorProduct.assoc ℂ E F G` carries the left-associated volume
-action `(Γ_U ⊗ Γ_V) ⊗ ω_W` to `Γ_U ⊗ (Γ_V ⊗ ω_W)`. -/
+/-- *Associativity on the product volume element.* When $`(W, o_3)` is also even-dimensional and
+{lean}`o_R` is obtained from the left-associated product orientation {lean}`o_L` along
+{name}`LinearEquiv.withLpProdAssoc`, {lean}`TensorProduct.assoc ℂ E F G` carries the left-associated
+volume action $`(\Gamma_U \otimes \Gamma_V) \otimes \omega_W` to
+$`\Gamma_U \otimes (\Gamma_V \otimes \omega_W)`. -/
 theorem assoc_complexProdTensor_complexVolume
     [FiniteDimensional ℝ W] {m : ℕ} [Fact (finrank ℝ W = m)] (o₃ : Orientation ℝ W (Fin m))
     [Fact (finrank ℝ (WithLp 2 (V × W)) = n + m)]

@@ -10,34 +10,39 @@ public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import Mathlib.LinearAlgebra.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace and determinant as coefficients of the characteristic polynomial
 
 The trace of an endomorphism of a finite free module is minus the next coefficient of its
-characteristic polynomial (`LinearMap.trace_eq_neg_charpoly_nextCoeff`), Mathlib's
-`Matrix.trace_eq_neg_charpoly_nextCoeff` read in a basis. For finitely many endomorphisms `f i`
-and multiplicities `c i`, the weighted sum `∑ i, c i • trace (f i)` is therefore minus the next
-coefficient of `∏ i, (f i).charpoly ^ c i` (`LinearMap.sum_nsmul_trace_eq_neg_nextCoeff_prod`).
-Since the determinant is likewise read off the characteristic polynomial (Mathlib's
-`LinearMap.det_eq_sign_charpoly_coeff`), two endomorphisms of possibly different finite free modules
-with the same characteristic polynomial have the same trace and the same determinant
-(`LinearMap.trace_eq_of_charpoly_eq`, `LinearMap.det_eq_of_charpoly_eq`). More generally, if the
-characteristic polynomial of `f` is that of `g` mapped along `K → L` and raised to the power `m`,
-the trace and determinant of `f` are the images of `m • trace g` and `(det g) ^ m`.
+characteristic polynomial ({forward}`LinearMap.trace_eq_neg_charpoly_nextCoeff`), Mathlib's
+{name}`Matrix.trace_eq_neg_charpoly_nextCoeff` read in a basis. For finitely many endomorphisms
+$`f(i)` and multiplicities $`c(i)`, the weighted sum $`\sum_i c(i) \cdot \operatorname{trace}(f(i))`
+is therefore minus the next coefficient of $`\prod_i \operatorname{charpoly}(f(i))^{c(i)}`
+({forward}`LinearMap.sum_nsmul_trace_eq_neg_nextCoeff_prod`). Since the determinant is likewise read
+off the characteristic polynomial (Mathlib's {name}`LinearMap.det_eq_sign_charpoly_coeff`), two
+endomorphisms of possibly different finite free modules with the same characteristic polynomial have
+the same trace and the same determinant ({forward}`LinearMap.trace_eq_of_charpoly_eq`,
+{forward}`LinearMap.det_eq_of_charpoly_eq`). More generally, if the characteristic polynomial of
+$`f` is that of $`g` mapped along $`K \to L` and raised to the power $`m`, the trace and determinant
+of $`f` are the images of $`m \cdot \operatorname{trace}(g)` and $`(\det g)^m`.
 
 ## Main results
 
-* `LinearMap.trace_eq_neg_charpoly_nextCoeff`: `trace f = -f.charpoly.nextCoeff`.
-* `LinearMap.nextCoeff_charpoly_mul_prod_X_sub_C`:
-  `(f.charpoly * ∏ l ∈ s, (X - C (a l))).nextCoeff = -trace f - ∑ l ∈ s, a l`.
-* `LinearMap.sum_nsmul_trace_eq_neg_nextCoeff_prod`:
-  `∑ i, c i • trace (f i) = -(∏ i, (f i).charpoly ^ c i).nextCoeff`.
-* `LinearMap.trace_eq_of_charpoly_eq`, `LinearMap.det_eq_of_charpoly_eq`: endomorphisms with the
-  same characteristic polynomial have the same trace and determinant.
-* `LinearMap.trace_eq_nsmul_algebraMap_trace_of_charpoly_eq_map_pow`,
-  `LinearMap.det_eq_algebraMap_det_pow_of_charpoly_eq_map_pow`: if `χ_f` is the image of `χ_g ^ m`
-  under a ring map `K → L`, then `trace f = m • trace g` and `det f = (det g) ^ m`.
+* {forward}`LinearMap.trace_eq_neg_charpoly_nextCoeff`: {tactic}`trace f = -f.charpoly.nextCoeff`.
+* {forward}`LinearMap.nextCoeff_charpoly_mul_prod_X_sub_C`:
+  $`\operatorname{nextCoeff}\left(\operatorname{charpoly}(f) \cdot \prod_{l \in s} (X - C(a(l)))\right) = -\operatorname{trace}(f) - \sum_{l \in s} a(l)`.
+* {forward}`LinearMap.sum_nsmul_trace_eq_neg_nextCoeff_prod`:
+  $`\sum_i c(i) \cdot \operatorname{trace}(f(i)) = -\operatorname{nextCoeff}\left(\prod_i \operatorname{charpoly}(f(i))^{c(i)}\right)`.
+* {forward}`LinearMap.trace_eq_of_charpoly_eq`, {forward}`LinearMap.det_eq_of_charpoly_eq`:
+  endomorphisms with the same characteristic polynomial have the same trace and determinant.
+* {forward}`LinearMap.trace_eq_nsmul_algebraMap_trace_of_charpoly_eq_map_pow`,
+  {forward}`LinearMap.det_eq_algebraMap_det_pow_of_charpoly_eq_map_pow`: if $`\chi_f` is the image
+  of $`\chi_g^m` under a ring map $`K \to L`, then {tactic}`trace f = m • trace g` and
+  $`\det f = (\det g)^m`.
 -/
 
 public section
@@ -45,14 +50,16 @@ public section
 namespace LinearMap
 
 /-- The trace of an endomorphism of a finite free module is minus the next coefficient of its
-characteristic polynomial (Mathlib's `Matrix.trace_eq_neg_charpoly_nextCoeff`, read in a basis). -/
+characteristic polynomial (Mathlib's {name}`Matrix.trace_eq_neg_charpoly_nextCoeff`, read in a
+basis). -/
 theorem trace_eq_neg_charpoly_nextCoeff {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M] (f : Module.End R M) :
     LinearMap.trace R M f = -f.charpoly.nextCoeff := by
   rw [LinearMap.trace_eq_matrix_trace R (Module.Free.chooseBasis R M),
     Matrix.trace_eq_neg_charpoly_nextCoeff, LinearMap.charpoly_toMatrix]
 
-/-- The next coefficient of `f.charpoly * ∏ l ∈ s, (X - C (a l))` is `-trace f - ∑ l ∈ s, a l`. -/
+/-- The next coefficient of {lean}`f.charpoly * ∏ l ∈ s, (Polynomial.X - Polynomial.C (a l))` is
+{lean}`-LinearMap.trace R M f - ∑ l ∈ s, a l`. -/
 theorem nextCoeff_charpoly_mul_prod_X_sub_C {R M ι : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [Module.Free R M] [Module.Finite R M] (f : Module.End R M) (s : Finset ι)
     (a : ι → R) :
@@ -62,7 +69,7 @@ theorem nextCoeff_charpoly_mul_prod_X_sub_C {R M ι : Type*} [CommRing R] [AddCo
     Polynomial.prod_X_sub_C_nextCoeff, trace_eq_neg_charpoly_nextCoeff, neg_neg, sub_eq_add_neg]
 
 /-- The trace of an endomorphism of a finite free module of positive rank over a nontrivial
-commutative ring is minus the `(Module.finrank R M - 1)`-th coefficient of its characteristic
+commutative ring is minus the {lean}`(Module.finrank R M - 1)`-th coefficient of its characteristic
 polynomial. -/
 theorem trace_eq_neg_charpoly_coeff_finrank_sub_one {R M : Type*} [CommRing R] [Nontrivial R]
     [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M]
@@ -71,9 +78,9 @@ theorem trace_eq_neg_charpoly_coeff_finrank_sub_one {R M : Type*} [CommRing R] [
   rw [trace_eq_neg_charpoly_nextCoeff,
     Polynomial.nextCoeff_of_natDegree_pos (f.charpoly_natDegree ▸ hpos), f.charpoly_natDegree]
 
-/-- For finitely many endomorphisms `f i` of finite free modules and multiplicities `c i`, the
-weighted trace `∑ i, c i • trace (f i)` is minus the next coefficient of
-`∏ i, (f i).charpoly ^ c i`. -/
+/-- For finitely many endomorphisms $`f(i)` of finite free modules and multiplicities $`c(i)`, the
+weighted trace {lean}`∑ i, c i • LinearMap.trace R (M i) (f i)` is minus the next coefficient of
+{lean}`∏ i, (f i).charpoly ^ c i`. -/
 theorem sum_nsmul_trace_eq_neg_nextCoeff_prod {R ι : Type*} [CommRing R]
     [Fintype ι] {M : ι → Type*} [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
     [∀ i, Module.Free R (M i)] [∀ i, Module.Finite R (M i)] (f : ∀ i, Module.End R (M i))
@@ -91,7 +98,9 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free
   {f : Module.End R M} {g : Module.End R N}
 
 /-- Endomorphisms of finite free modules with the same characteristic polynomial have the same
-trace; the first-power case of `LinearMap.trace_pow_eq_of_charpoly_eq`. -/
+trace; the first-power case of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.Newton")}`LinearMap.trace_pow_eq_of_charpoly_eq`.
+-/
 theorem trace_eq_of_charpoly_eq (h : f.charpoly = g.charpoly) :
     LinearMap.trace R M f = LinearMap.trace R N g := by
   rw [trace_eq_neg_charpoly_nextCoeff, trace_eq_neg_charpoly_nextCoeff, h]
@@ -114,8 +123,9 @@ variable {K L M N : Type*} [CommRing K] [CommRing L] [Nontrivial L] [Algebra K L
   [AddCommGroup N] [Module K N] [Module.Free K N] [Module.Finite K N]
   {f : Module.End L M} {g : Module.End K N} {m : ℕ}
 
-/-- If the characteristic polynomial of `f` is that of `g`, mapped along `K → L`, to the power `m`,
-then the trace of `f` is `m` times the image of the trace of `g`. -/
+/-- If the characteristic polynomial of {lean}`f` is that of {lean}`g`, mapped along $`K \to L`, to
+the power {lean}`m`, then the trace of {lean}`f` is {lean}`m` times the image of the trace of
+{lean}`g`. -/
 theorem trace_eq_nsmul_algebraMap_trace_of_charpoly_eq_map_pow
     (h : f.charpoly = g.charpoly.map (algebraMap K L) ^ m) :
     LinearMap.trace L M f = m • algebraMap K L (LinearMap.trace K N g) := by
@@ -123,8 +133,9 @@ theorem trace_eq_nsmul_algebraMap_trace_of_charpoly_eq_map_pow
     nextCoeff_map_eq_of_isUnit_leadingCoeff _ (g.charpoly_monic.leadingCoeff ▸ isUnit_one),
     trace_eq_neg_charpoly_nextCoeff, map_neg, smul_neg]
 
-/-- If the characteristic polynomial of `f` is that of `g`, mapped along `K → L`, to the power `m`,
-then the determinant of `f` is the image of the determinant of `g` to the power `m`. -/
+/-- If the characteristic polynomial of {lean}`f` is that of {lean}`g`, mapped along $`K \to L`, to
+the power {lean}`m`, then the determinant of {lean}`f` is the image of the determinant of {lean}`g`
+to the power {lean}`m`. -/
 theorem det_eq_algebraMap_det_pow_of_charpoly_eq_map_pow
     (h : f.charpoly = g.charpoly.map (algebraMap K L) ^ m) :
     f.det = algebraMap K L g.det ^ m := by

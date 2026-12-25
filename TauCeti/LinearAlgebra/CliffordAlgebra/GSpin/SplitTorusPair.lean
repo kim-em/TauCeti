@@ -8,55 +8,64 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralSpin.StandardWeights
 public import TauCeti.LinearAlgebra.CliffordAlgebra.GSpin.LowRank
 import TauCeti.LinearAlgebra.QuadraticForm.Hyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The split-torus pair of a character of `GSpin₂`
+# The split-torus pair of a character of $`\operatorname{GSpin}_2`
 
-For a hyperbolic pair `e, f` (isotropic vectors with `polar Q e f = 1`), the torus
-`(c, t) ↦ c u(t)`, `u(t) = t e f + f e`, of the general spin group `GSpin(Q)`
-(`CliffordAlgebra.hyperbolicPlaneTorus`) is the product of two cocharacters: the central
-cocharacter `e₀∨ : c ↦ c` (`CliffordAlgebra.scalarSpecialCliffordGroup`) and `e₁∨ : t ↦ u(t)`,
-whose vector action is the torus `diag(t, t⁻¹)` of the pair. On a hyperbolic plane over a field
-this torus is all of `GSpin₂ ≅ 𝔾ₘ × 𝔾ₘ`
-(`CliffordAlgebra.hyperbolicPlaneSpecialCliffordGroupEquiv`), so a character `π` of `GSpin₂` is
-determined by the two characters `σ = π ∘ e₁∨` and `χ_π = π ∘ e₀∨` of the units:
-`π (e₀∨(x) e₁∨(y)) = χ_π(x) σ(y)`. The character `χ_π` is the restriction of `π` along the central
-cocharacter.
+For a hyperbolic pair $`e, f` (isotropic vectors with $`\operatorname{polar}(Q, e, f) = 1`), the
+torus $`(c, t) \mapsto c u(t)`, $`u(t) = t e f + f e`, of the general spin group
+$`\operatorname{GSpin}(Q)` ({name}`CliffordAlgebra.hyperbolicPlaneTorus`) is the product of two
+cocharacters: the central cocharacter $`e_0\lor : c \mapsto c`
+({name}`CliffordAlgebra.scalarSpecialCliffordGroup`) and $`e_1\lor : t \mapsto u(t)`, whose vector
+action is the torus $`\operatorname{diag}(t, t^{-1})` of the pair. On a hyperbolic plane over a
+field this torus is all of $`\operatorname{GSpin}_2 \cong \mathbb{G}_m \times \mathbb{G}_m`
+({name}`CliffordAlgebra.hyperbolicPlaneSpecialCliffordGroupEquiv`), so a character $`\pi` of
+$`\operatorname{GSpin}_2` is determined by the two characters $`\sigma = \pi \circ e_1\lor` and
+$`\chi_{\pi} = \pi \circ e_0\lor` of the units:
+$`\pi (e_0\lor(x) e_1\lor(y)) = \chi_{\pi}(x) \sigma(y)`. The character $`\chi_{\pi}` is the
+restriction of $`\pi` along the central cocharacter.
 
-The *split-torus pair* of `π` is the unordered pair `{σ, σ⁻¹ χ_π}`. These are the characters
-`π ∘ λ` for `λ` running over the weights `ε₁` and `ε₀ - ε₁` of the standard representation of the
-dual group `GSO₂` (`TauCeti.gsoStandardWeights 1`), read as cocharacters of the torus: under the
-correspondence for split tori they are the eigencharacters of the standard transfer of `π` to
-`GL₂`. Their product is `χ_π`, the determinant rule `χ_π ^ n` for the standard transfer of
-`GSpin_{2n}` at `n = 1`. Swapping `e` and `f` replaces
-`σ` by `σ⁻¹ χ_π`; the pair, being unordered, does not depend on any choice: over a field, every
-hyperbolic pair of the plane gives the same pair.
+The _split-torus pair_ of $`\pi` is the unordered pair $`\{\sigma, \sigma^{-1} \chi_{\pi}\}`. These
+are the characters $`\pi \circ \lambda` for $`\lambda` running over the weights $`\varepsilon_1` and
+$`\varepsilon_0 - \varepsilon_1` of the standard representation of the dual group
+$`\operatorname{GSO}_2` ({lean}`TauCeti.gsoStandardWeights 1`), read as cocharacters of the torus:
+under the correspondence for split tori they are the eigencharacters of the standard transfer of
+$`\pi` to $`\operatorname{GL}_2`. Their product is $`\chi_{\pi}`, the determinant rule
+$`\chi_{\pi}^n` for the standard transfer of $`\operatorname{GSpin}_{2n}` at $`n = 1`. Swapping $`e`
+and $`f` replaces $`\sigma` by $`\sigma^{-1} \chi_{\pi}`; the pair, being unordered, does not depend
+on any choice: over a field, every hyperbolic pair of the plane gives the same pair.
 
 ## Main definitions
 
-* `CliffordAlgebra.hyperbolicPlaneCocharacter`: the cocharacter `t ↦ t ^ m u(t ^ y 0)` of the
-  torus of a hyperbolic plane attached to `(y, m) ∈ ℤε₁ ⊕ ℤε₀`.
-* `CliffordAlgebra.specialCliffordGroupSplitTorusPair`: the pair `{σ, σ⁻¹ χ_π}` of a character `π`
-  of `GSpin(Q)`.
+* {forward}`CliffordAlgebra.hyperbolicPlaneCocharacter`: the cocharacter $`t \mapsto t^m u(t^y 0)`
+  of the torus of a hyperbolic plane attached to
+  $`(y, m) \in \mathbb{Z}\varepsilon_1 \oplus \mathbb{Z}\varepsilon_0`.
+* {forward}`CliffordAlgebra.specialCliffordGroupSplitTorusPair`: the pair
+  $`\{\sigma, \sigma^{-1} \chi_{\pi}\}` of a character $`\pi` of $`\operatorname{GSpin}(Q)`.
 
 ## Main results
 
-* `CliffordAlgebra.apply_hyperbolicPlaneTorus`: `π (c u(t)) = χ_π(c) σ(t)`.
-* `CliffordAlgebra.prod_specialCliffordGroupSplitTorusPair`: the product of the pair is `χ_π`.
-* `CliffordAlgebra.specialCliffordGroupSplitTorusPair_eq_map_gsoStandardWeights`: the pair consists
-  of the characters `π ∘ λ` for the standard weights `λ` of `GSO₂`.
-* `CliffordAlgebra.specialCliffordGroupSplitTorusPair_swap`,
-  `CliffordAlgebra.specialCliffordGroupSplitTorusPair_smul`: the pair does not change when the
-  hyperbolic pair is swapped or rescaled.
-* `CliffordAlgebra.specialCliffordGroupSplitTorusPair_eq_of_finrank_eq_two`: on a hyperbolic plane
-  over a field, the pair does not depend on the hyperbolic pair.
+* {forward}`CliffordAlgebra.apply_hyperbolicPlaneTorus`: $`\pi (c u(t)) = \chi_{\pi}(c) \sigma(t)`.
+* {forward}`CliffordAlgebra.prod_specialCliffordGroupSplitTorusPair`: the product of the pair is
+  $`\chi_{\pi}`.
+* {forward}`CliffordAlgebra.specialCliffordGroupSplitTorusPair_eq_map_gsoStandardWeights`: the pair
+  consists of the characters $`\pi \circ \lambda` for the standard weights $`\lambda` of
+  $`\operatorname{GSO}_2`.
+* {forward}`CliffordAlgebra.specialCliffordGroupSplitTorusPair_swap`,
+  {forward}`CliffordAlgebra.specialCliffordGroupSplitTorusPair_smul`: the pair does not change when
+  the hyperbolic pair is swapped or rescaled.
+* {forward}`CliffordAlgebra.specialCliffordGroupSplitTorusPair_eq_of_finrank_eq_two`: on a
+  hyperbolic plane over a field, the pair does not depend on the hyperbolic pair.
 
 ## References
 
 * Y. Cai, S. Friedberg, E. Kaplan, *Doubling constructions: local and global theory, with an
   application to global functoriality for non-generic cuspidal representations*, Ann. of Math.,
   §1, pp. 6–7, and §3.2.
-* M. Asgari, *Local L-functions for split spinor groups*, Canad. J. Math. 54 (2002), §2.
+* M. Asgari, _Local L-functions for split spinor groups_, Canad. J. Math. 54 (2002), §2.
 -/
 
 public section
@@ -68,9 +77,9 @@ namespace CliffordAlgebra
 variable {R M G : Type*} [CommRing R] [AddCommGroup M] [Module R M] {Q : QuadraticForm R M}
   {e f : M}
 
-/-- **On the torus of a hyperbolic plane, a homomorphism from `GSpin(Q)`** is the product of its
-restrictions along the central cocharacter `c ↦ c` and the cocharacter `t ↦ u(t) = t e f + f e`:
-`π (c u(t)) = π(c) π(u(t))`. -/
+/-- *On the torus of a hyperbolic plane, a homomorphism from $`\operatorname{GSpin}(Q)`* is the
+product of its restrictions along the central cocharacter $`c \mapsto c` and the cocharacter
+$`t \mapsto u(t) = t e f + f e`: $`\pi (c u(t)) = \pi(c) \pi(u(t))`. -/
 theorem apply_hyperbolicPlaneTorus [Monoid G] (he : Q e = 0) (hf : Q f = 0) (hef : polar Q e f = 1)
     (π : specialCliffordGroup Q →* G) (x : Rˣ × Rˣ) :
     π (hyperbolicPlaneTorus Q he hf hef x) =
@@ -83,15 +92,17 @@ theorem apply_hyperbolicPlaneTorus [Monoid G] (he : Q e = 0) (hf : Q f = 0) (hef
 /-! ### Cocharacters of the torus of a hyperbolic plane -/
 
 variable (Q) in
-/-- The cocharacter of the torus of a hyperbolic plane attached to `(y, m) ∈ (Fin 1 → ℤ) × ℤ`,
-the cocharacter lattice `ℤε₁ ⊕ ℤε₀` in which `TauCeti.gsoStandardWeights 1` lives:
-`t ↦ t ^ m u(t ^ y 0)`, where `u(t) = t e f + f e`. The cocharacter `ε₀` is the central
-cocharacter `t ↦ t`, and `ε₁` is `t ↦ u(t)`. -/
+/-- The cocharacter of the torus of a hyperbolic plane attached to $`(y, m)` ∈
+{lean}`(Fin 1 → ℤ) × ℤ`, the cocharacter lattice
+$`\mathbb{Z}\varepsilon_1 \oplus \mathbb{Z}\varepsilon_0` in which
+{lean}`TauCeti.gsoStandardWeights 1` lives: $`t \mapsto t^m u(t^y 0)`, where $`u(t) = t e f + f e`.
+The cocharacter $`\varepsilon_0` is the central cocharacter $`t \mapsto t`, and $`\varepsilon_1` is
+$`t \mapsto u(t)`. -/
 noncomputable def hyperbolicPlaneCocharacter (he : Q e = 0) (hf : Q f = 0)
     (hef : polar Q e f = 1) (w : (Fin 1 → ℤ) × ℤ) : Rˣ →* specialCliffordGroup Q :=
   (hyperbolicPlaneTorus Q he hf hef).comp ((zpowGroupHom w.2).prod (zpowGroupHom (w.1 0)))
 
-/-- The cocharacter attached to `(y, m)` is `t ↦ t ^ m u(t ^ y 0)`. -/
+/-- The cocharacter attached to $`(y, m)` is $`t \mapsto t^m u(t^y 0)`. -/
 @[simp]
 theorem hyperbolicPlaneCocharacter_apply (he : Q e = 0) (hf : Q f = 0) (hef : polar Q e f = 1)
     (w : (Fin 1 → ℤ) × ℤ) (t : Rˣ) :
@@ -103,18 +114,19 @@ theorem hyperbolicPlaneCocharacter_apply (he : Q e = 0) (hf : Q f = 0) (hef : po
 
 variable [CommGroup G]
 
-/-- **The split-torus pair of a character of `GSpin₂`.** For a hyperbolic pair `e, f` and a
-character `π` of `GSpin(Q)`, write `σ = π ∘ e₁∨` for its restriction along `t ↦ u(t)`, where
-`u(t) = t e f + f e`, and `χ_π = π ∘ e₀∨` for its restriction along the central cocharacter
-`c ↦ c`. The split-torus pair of `π` is the unordered pair `{σ, σ⁻¹ χ_π}` of characters of the
-units. -/
+/-- *The split-torus pair of a character of $`\operatorname{GSpin}_2`.* For a hyperbolic pair
+$`e, f` and a character {lean}`π` of $`\operatorname{GSpin}(Q)`, write $`\sigma = \pi \circ e_1\lor`
+for its restriction along $`t \mapsto u(t)`, where $`u(t) = t e f + f e`, and
+$`\chi_{\pi} = \pi \circ e_0\lor` for its restriction along the central cocharacter $`c \mapsto c`.
+The split-torus pair of {lean}`π` is the unordered pair $`\{\sigma, \sigma^{-1} \chi_{\pi}\}` of
+characters of the units. -/
 noncomputable def specialCliffordGroupSplitTorusPair (he : Q e = 0) (hf : Q f = 0)
     (hef : polar Q e f = 1) (π : specialCliffordGroup Q →* G) : Multiset (Rˣ →* G) :=
   {π.comp ((hyperbolicPlaneTorus Q he hf hef).comp (MonoidHom.inr Rˣ Rˣ)),
     (π.comp ((hyperbolicPlaneTorus Q he hf hef).comp (MonoidHom.inr Rˣ Rˣ)))⁻¹ *
       π.comp (scalarSpecialCliffordGroup Q)}
 
-/-- The split-torus pair of `π` is `{σ, σ⁻¹ χ_π}`. -/
+/-- The split-torus pair of {lean}`π` is $`\{\sigma, \sigma^{-1} \chi_{\pi}\}`. -/
 theorem specialCliffordGroupSplitTorusPair_def (he : Q e = 0) (hf : Q f = 0)
     (hef : polar Q e f = 1) (π : specialCliffordGroup Q →* G) :
     specialCliffordGroupSplitTorusPair he hf hef π =
@@ -123,8 +135,8 @@ theorem specialCliffordGroupSplitTorusPair_def (he : Q e = 0) (hf : Q f = 0)
           π.comp (scalarSpecialCliffordGroup Q)} :=
   (rfl)
 
-/-- **The product of the split-torus pair of a character of `GSpin₂` is its restriction along the
-central cocharacter**: `σ · σ⁻¹ χ_π = χ_π`. -/
+/-- *The product of the split-torus pair of a character of $`\operatorname{GSpin}_2` is its
+restriction along the central cocharacter*: $`\sigma \cdot \sigma^{-1} \chi_{\pi} = \chi_{\pi}`. -/
 @[simp]
 theorem prod_specialCliffordGroupSplitTorusPair (he : Q e = 0) (hf : Q f = 0)
     (hef : polar Q e f = 1) (π : specialCliffordGroup Q →* G) :
@@ -132,10 +144,10 @@ theorem prod_specialCliffordGroupSplitTorusPair (he : Q e = 0) (hf : Q f = 0)
       π.comp (scalarSpecialCliffordGroup Q) := by
   rw [specialCliffordGroupSplitTorusPair_def, Multiset.prod_pair, mul_inv_cancel_left]
 
-/-- **The split-torus pair is indexed by the standard weights of `GSO₂`**: it consists of the
-characters `π ∘ λ`, for `λ` running over the weights `ε₁` and `ε₀ - ε₁` of the standard
-representation of the dual group `GSO₂`, read as cocharacters of the torus of the hyperbolic
-plane. -/
+/-- *The split-torus pair is indexed by the standard weights of $`\operatorname{GSO}_2`*: it
+consists of the characters $`\pi \circ \lambda`, for $`\lambda` running over the weights
+$`\varepsilon_1` and $`\varepsilon_0 - \varepsilon_1` of the standard representation of the dual
+group $`\operatorname{GSO}_2`, read as cocharacters of the torus of the hyperbolic plane. -/
 theorem specialCliffordGroupSplitTorusPair_eq_map_gsoStandardWeights (he : Q e = 0)
     (hf : Q f = 0) (hef : polar Q e f = 1) (π : specialCliffordGroup Q →* G) :
     specialCliffordGroupSplitTorusPair he hf hef π =
@@ -155,8 +167,9 @@ theorem specialCliffordGroupSplitTorusPair_eq_map_gsoStandardWeights (he : Q e =
       apply_hyperbolicPlaneTorus he hf hef π]
     simp [-MonoidHom.coe_comp, mul_comm]
 
-/-- **The split-torus pair does not depend on the order of the hyperbolic pair**: swapping `e`
-and `f` replaces `σ` by `σ⁻¹ χ_π`, which exchanges the two characters of the pair. -/
+/-- *The split-torus pair does not depend on the order of the hyperbolic pair*: swapping {lean}`e`
+and {lean}`f` replaces $`\sigma` by $`\sigma^{-1} \chi_{\pi}`, which exchanges the two characters of
+the pair. -/
 theorem specialCliffordGroupSplitTorusPair_swap (he : Q e = 0) (hf : Q f = 0)
     (hef : polar Q e f = 1) (hfe : polar Q f e = 1) (π : specialCliffordGroup Q →* G) :
     specialCliffordGroupSplitTorusPair hf he hfe π =
@@ -171,8 +184,8 @@ theorem specialCliffordGroupSplitTorusPair_swap (he : Q e = 0) (hf : Q f = 0)
   rw [specialCliffordGroupSplitTorusPair_def, specialCliffordGroupSplitTorusPair_def, h,
     mul_inv_rev, inv_inv, inv_mul_cancel_comm, Multiset.pair_comm]
 
-/-- The split-torus pair does not change when the hyperbolic pair `e, f` is rescaled to
-`a e, a⁻¹ f`. -/
+/-- The split-torus pair does not change when the hyperbolic pair $`e, f` is rescaled to
+$`a e, a^{-1} f`. -/
 theorem specialCliffordGroupSplitTorusPair_smul (he : Q e = 0) (hf : Q f = 0)
     (hef : polar Q e f = 1) (a : Rˣ) (he' : Q ((a : R) • e) = 0)
     (hf' : Q (((a⁻¹ : Rˣ) : R) • f) = 0) (hef' : polar Q ((a : R) • e) (((a⁻¹ : Rˣ) : R) • f) = 1)
@@ -182,8 +195,8 @@ theorem specialCliffordGroupSplitTorusPair_smul (he : Q e = 0) (hf : Q f = 0)
   rw [specialCliffordGroupSplitTorusPair_def, specialCliffordGroupSplitTorusPair_def,
     hyperbolicPlaneTorus_smul he hf hef a he' hf' hef']
 
-/-- **The split-torus pair of a character of `GSpin₂` is intrinsic**: on a hyperbolic plane over
-a field, in every characteristic, any two hyperbolic pairs give the same pair. -/
+/-- *The split-torus pair of a character of $`\operatorname{GSpin}_2` is intrinsic*: on a hyperbolic
+plane over a field, in every characteristic, any two hyperbolic pairs give the same pair. -/
 theorem specialCliffordGroupSplitTorusPair_eq_of_finrank_eq_two {K V : Type*} [Field K]
     [AddCommGroup V] [Module K V] {Q : QuadraticForm K V} (hV : Module.finrank K V = 2)
     {e f e' f' : V} (he : Q e = 0) (hf : Q f = 0) (hef : polar Q e f = 1) (he' : Q e' = 0)

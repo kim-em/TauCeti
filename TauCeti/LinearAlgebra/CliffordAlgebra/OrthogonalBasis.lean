@@ -17,82 +17,96 @@ import TauCeti.LinearAlgebra.ExteriorAlgebra.AlgebraMapInv
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 import TauCeti.Algebra.BigOperators.Ring.Finset
 import TauCeti.Algebra.CharP.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered-product basis of an orthogonal basis, and the trace pairing
 
-Let `b` be a basis of `M`, indexed by a linearly ordered type `I`, and let `Q` be a quadratic form
-on `M` over a commutative ring in which `2` is invertible. The basis
-`CliffordAlgebra.basis Q b` of `CliffordAlgebra Q`, indexed by the finite subsets of `I`, is
-transported from the exterior-algebra basis along `CliffordAlgebra.equivExterior`, which corrects
-a product of generators by lower-order contractions. When `b` is orthogonal for `Q` these
-corrections all vanish, and the basis vector indexed by `s` is the ordered product
-`e_s = ι Q (b i₁) * ⋯ * ι Q (b iₖ)` for `s.sort = [i₁, …, iₖ]`. So the ordered products of an
-orthogonal basis form a basis of the Clifford algebra, for every `Q`, degenerate or not.
+Let $`b` be a basis of $`M`, indexed by a linearly ordered type $`I`, and let $`Q` be a quadratic
+form on $`M` over a commutative ring in which $`2` is invertible. The basis
+{name}`CliffordAlgebra.basis` (applied to $`Q` and $`b`) of $`\operatorname{CliffordAlgebra}(Q)`,
+indexed by the finite subsets of $`I`, is transported from the exterior-algebra basis along
+{name}`CliffordAlgebra.equivExterior`, which corrects a product of generators by lower-order
+contractions. When $`b` is orthogonal for $`Q` these corrections all vanish, and the basis vector
+indexed by $`s` is the ordered product
+$`e_s = \iota(Q, b(i_1)) \cdot \cdots \cdot \iota(Q, b(i_k))` for
+$`\operatorname{sort}(s) = [i_1, \ldots, i_k]`. So the ordered products of an orthogonal basis form
+a basis of the Clifford algebra, for every $`Q`, degenerate or not.
 
-The scalar part `τ = CliffordAlgebra.scalarTrace Q` makes these basis vectors orthogonal for the
-pairing `(x, y) ↦ τ (reverse x * y)`:
+The scalar part $`\tau`, the map {name}`CliffordAlgebra.scalarTrace` of $`Q` makes these basis
+vectors orthogonal for the pairing $`(x, y) \mapsto \tau(\operatorname{reverse}(x) \cdot y)`:
 
-  `τ (reverse e_s * e_t) = if s = t then ∏ i ∈ s, Q (b i) else 0`.
+  $`\tau(\operatorname{reverse}(e_s) \cdot e_t) = \begin{cases} \prod_{i \in s} Q(b(i)) & \text{if } s = t \\ 0 & \text{otherwise} \end{cases}`.
 
-For `s = t` the product `reverse e_s * e_s` collapses to the scalar `∏ i ∈ s, Q (b i)`. For
-`s ≠ t` some index lies in exactly one of `s` and `t`, so its basis vector occurs exactly once in
-the product and is orthogonal to every other factor, and the scalar part of such a product
-vanishes. Expanding in the basis then computes the pairing of arbitrary elements coordinatewise,
-`τ (reverse x * y) = ∑ₛ xₛ * (∏ i ∈ s, Q (b i)) * yₛ`. Over an ordered ring this gives positivity
-of the pairing: if every `Q (b i)` is nonnegative then `τ (reverse x * x) ≥ 0`, and if every
-`Q (b i)` is positive then `τ (reverse x * x) = 0` only for `x = 0`.
+For $`s = t` the product $`\operatorname{reverse}(e_s) \cdot e_s` collapses to the scalar
+$`\prod_{i \in s} Q(b(i))`. For $`s \ne t` some index lies in exactly one of $`s` and $`t`, so its
+basis vector occurs exactly once in the product and is orthogonal to every other factor, and the
+scalar part of such a product vanishes. Expanding in the basis then computes the pairing of
+arbitrary elements coordinatewise,
+$`\tau(\operatorname{reverse}(x) \cdot y) = \sum_s x_s \cdot \left(\prod_{i \in s} Q(b(i))\right) \cdot y_s`.
+Over an ordered ring this gives positivity of the pairing: if every $`Q(b(i))` is nonnegative then
+$`\tau(\operatorname{reverse}(x) \cdot x) \ge 0`, and if every $`Q(b(i))` is positive then
+$`\tau(\operatorname{reverse}(x) \cdot x) = 0` only for $`x = 0`.
 
 ## Main results
 
-* `CliffordAlgebra.basis_repr_empty`: for every basis, the coordinate at the empty index set is the
-  scalar part.
-* `CliffordAlgebra.basis_eq_prod_map_sort`: for an orthogonal basis, the basis vector indexed by
-  `s` is the product of the generators of `s` in increasing order.
-* `CliffordAlgebra.exists_basis_eq_ι_mul`: for an orthogonal basis, a two-element index set `s` can
-  be written `{k, l}` so that the basis vector indexed by `s` is `ι Q (b k) * ι Q (b l)`.
-* `CliffordAlgebra.involute_basis` and `CliffordAlgebra.basis_repr_involute`: for an orthogonal
-  basis, the grade involution acts on `e_s` and on the coordinate at `s` by `(-1) ^ |s|`.
-* `CliffordAlgebra.basis_mul_basis_of_disjoint`: for an orthogonal basis, basis vectors with
-  disjoint index sets multiply to the signed basis vector of the union.
-* `CliffordAlgebra.basis_insert_of_forall_lt`: for an orthogonal basis, adjoining an index below
-  all of `s` multiplies `e_s` on the left by its generator.
-* `CliffordAlgebra.basis_mul_ι_of_mem` and `CliffordAlgebra.basis_mul_ι_of_notMem`: a basis
-  vector `e_s` and a basis generator `ι Q (b i)` commute up to the sign `(-1) ^ (|s| - 1)` when
-  `i ∈ s`, and up to `(-1) ^ |s|` when `i ∉ s`. For even `|s|` the sign is `-1` exactly when
-  `i ∈ s` (`CliffordAlgebra.basis_mul_ι_of_even_card`).
-* `CliffordAlgebra.basis_comm_ι_iff`: a basis vector commutes with every basis generator exactly
-  when its support is empty or is the full index set of odd cardinality, under unit-square
+* {forward}`CliffordAlgebra.basis_repr_empty`: for every basis, the coordinate at the empty index
+  set is the scalar part.
+* {forward}`CliffordAlgebra.basis_eq_prod_map_sort`: for an orthogonal basis, the basis vector
+  indexed by $`s` is the product of the generators of $`s` in increasing order.
+* {forward}`CliffordAlgebra.exists_basis_eq_ι_mul`: for an orthogonal basis, a two-element index set
+  $`s` can be written $`\{k, l\}` so that the basis vector indexed by $`s` is
+  $`\iota(Q, b(k)) \cdot \iota(Q, b(l))`.
+* {forward}`CliffordAlgebra.involute_basis` and {forward}`CliffordAlgebra.basis_repr_involute`: for
+  an orthogonal basis, the grade involution acts on $`e_s` and on the coordinate at $`s` by
+  $`(-1)^{|s|}`.
+* {forward}`CliffordAlgebra.basis_mul_basis_of_disjoint`: for an orthogonal basis, basis vectors
+  with disjoint index sets multiply to the signed basis vector of the union.
+* {forward}`CliffordAlgebra.basis_insert_of_forall_lt`: for an orthogonal basis, adjoining an index
+  below all of $`s` multiplies $`e_s` on the left by its generator.
+* {forward}`CliffordAlgebra.basis_mul_ι_of_mem` and
+  {forward}`CliffordAlgebra.basis_mul_ι_of_notMem`: a basis vector $`e_s` and a basis generator
+  $`\iota(Q, b(i))` commute up to the sign $`(-1)^{|s| - 1}` when $`i \in s`, and up to
+  $`(-1)^{|s|}` when $`i \notin s`. For even $`|s|` the sign is $`-1` exactly when $`i \in s`
+  ({forward}`CliffordAlgebra.basis_mul_ι_of_even_card`).
+* {forward}`CliffordAlgebra.basis_comm_ι_iff`: a basis vector commutes with every basis generator
+  exactly when its support is empty or is the full index set of odd cardinality, under unit-square
   hypotheses.
-* `CliffordAlgebra.basis_univ_mem_center_of_odd_card`: the product of an odd number of
+* {forward}`CliffordAlgebra.basis_univ_mem_center_of_odd_card`: the product of an odd number of
   orthogonal basis generators is central.
-* `CliffordAlgebra.ι_mul_basis` and `CliffordAlgebra.basis_mul_basis`: for an orthogonal basis,
-  the product of a generator, respectively a basis vector `e_s`, with a basis vector `e_t` is
-  `(-1) ^ N * (∏ i ∈ s ∩ t, Q (b i)) • e_{s ∆ t}`, where `N` counts the pairs of an index of `s`
-  and a smaller index of `t`.
-* `CliffordAlgebra.basis_mul_basis_eq_or`, `CliffordAlgebra.mul_eq_or_of_eq_basis_or` and
-  `CliffordAlgebra.basis_mul_self_eq_or`: signed multiplication and square laws when the
-  generators square to `±1`.
-* `CliffordAlgebra.basis_commuteOrNeg`: basis products commute up to sign for every
+* {forward}`CliffordAlgebra.ι_mul_basis` and {forward}`CliffordAlgebra.basis_mul_basis`: for an
+  orthogonal basis, the product of a generator, respectively a basis vector $`e_s`, with a basis
+  vector $`e_t` is
+  $`(-1)^N \cdot \left(\prod_{i \in s \cap t} Q(b(i))\right) \cdot e_{s \mathbin{\triangle} t}`,
+  where $`N` counts the pairs of an index of $`s` and a smaller index of $`t`.
+* {forward}`CliffordAlgebra.basis_mul_basis_eq_or`,
+  {forward}`CliffordAlgebra.mul_eq_or_of_eq_basis_or` and
+  {forward}`CliffordAlgebra.basis_mul_self_eq_or`: signed multiplication and square laws when the
+  generators square to $`\pm1`.
+* {forward}`CliffordAlgebra.basis_commuteOrNeg`: basis products commute up to sign for every
   orthogonal basis.
-* `CliffordAlgebra.commute_basis_iff`: two basis vectors commute exactly when the two sign
-  exponents of `CliffordAlgebra.basis_mul_basis` have the same parity, under unit-square
+* {forward}`CliffordAlgebra.commute_basis_iff`: two basis vectors commute exactly when the two sign
+  exponents of {forward}`CliffordAlgebra.basis_mul_basis` have the same parity, under unit-square
   hypotheses.
-* `CliffordAlgebra.isUnit_basis`: a basis monomial is a unit when its generator squares are units.
-* `CliffordAlgebra.scalarTrace_reverse_basis_mul_basis`: the pairing of two basis vectors.
-* `CliffordAlgebra.scalarTrace_reverse_basis_mul`: pairing against a basis vector extracts a
-  coordinate, `τ (reverse e_s * x) = (∏ i ∈ s, Q (b i)) * xₛ`.
-* `CliffordAlgebra.scalarTrace_reverse_mul`: the pairing in coordinates.
-* `CliffordAlgebra.scalarTrace_reverse_mul_self_nonneg` and
-  `CliffordAlgebra.scalarTrace_reverse_mul_self_eq_zero_iff`: positivity and faithfulness of the
-  pairing over an ordered ring.
-* `CliffordAlgebra.scalarTrace_reverse_mul_self_eq_zero_iff_basis_repr_eq_zero`: for a form
+* {forward}`CliffordAlgebra.isUnit_basis`: a basis monomial is a unit when its generator squares are
+  units.
+* {forward}`CliffordAlgebra.scalarTrace_reverse_basis_mul_basis`: the pairing of two basis vectors.
+* {forward}`CliffordAlgebra.scalarTrace_reverse_basis_mul`: pairing against a basis vector extracts
+  a coordinate,
+  $`\tau(\operatorname{reverse}(e_s) \cdot x) = \left(\prod_{i \in s} Q(b(i))\right) \cdot x_s`.
+* {forward}`CliffordAlgebra.scalarTrace_reverse_mul`: the pairing in coordinates.
+* {forward}`CliffordAlgebra.scalarTrace_reverse_mul_self_nonneg` and
+  {forward}`CliffordAlgebra.scalarTrace_reverse_mul_self_eq_zero_iff`: positivity and faithfulness
+  of the pairing over an ordered ring.
+* {forward}`CliffordAlgebra.scalarTrace_reverse_mul_self_eq_zero_iff_basis_repr_eq_zero`: for a form
   nonnegative on the basis, the null vectors of the pairing are the elements whose coordinates
   vanish at every monomial of nonzero quadratic weight.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §1.
 -/
 
 public section
@@ -104,16 +118,16 @@ namespace CliffordAlgebra
 variable {R : Type*} {M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Invertible (2 : R)]
   {Q : QuadraticForm R M} {I : Type*} [LinearOrder I]
 
-/-- **The coordinate at the empty index set is the scalar part**, for the basis
-`CliffordAlgebra.basis Q b` attached to any basis `b` of `M`. -/
+/-- *The coordinate at the empty index set is the scalar part*, for the basis
+{lean}`CliffordAlgebra.basis Q b` attached to any basis {lean}`b` of {lean}`M`. -/
 @[simp]
 theorem basis_repr_empty (b : Module.Basis I R M) (x : CliffordAlgebra Q) :
     (basis Q b).repr x ∅ = scalarTrace Q x := by
   rw [basis, Module.Basis.map_repr, LinearEquiv.trans_apply, LinearEquiv.symm_symm,
     Module.Basis.exteriorAlgebra_repr_empty, scalarTrace_apply]
 
-/-- If no weight `w i` vanishes, then the coordinates of `x` vanish at every monomial of nonzero
-weight `∏ i ∈ s, w i` exactly when `x = 0`. -/
+/-- If no weight $`w(i)` vanishes, then the coordinates of {lean}`x` vanish at every monomial of
+nonzero weight $`\prod_{i \in s} w(i)` exactly when $`x = 0`. -/
 theorem forall_prod_ne_zero_basis_repr_eq_zero_iff {b : Module.Basis I R M} {S : Type*}
     [CommMonoidWithZero S] [NoZeroDivisors S] [Nontrivial S] {w : I → S} (hw : ∀ i, w i ≠ 0)
     {x : CliffordAlgebra Q} :
@@ -132,17 +146,18 @@ theorem _root_.LinearMap.IsOrthoᵢ.pairwise_isOrtho_map_sort
   List.pairwise_map.mpr <| (s.sort_nodup _).imp fun hij ↦
     QuadraticMap.associated_isOrtho.mp (hb hij)
 
-/-- **For an orthogonal basis `b`, the Clifford basis vector indexed by `s` is the ordered product**
-`ι Q (b i₁) * ⋯ * ι Q (b iₖ)` of the generators of `s.sort = [i₁, …, iₖ]`. No hypothesis on `Q`
-is needed beyond the orthogonality of `b`; in particular `Q` may be degenerate. -/
+/-- *For an orthogonal basis {lean}`b`, the Clifford basis vector indexed by {lean}`s` is the
+ordered product* $`\iota(Q, b(i_1)) \cdot \cdots \cdot \iota(Q, b(i_k))` of the generators of
+$`\operatorname{sort}(s) = [i_1, \ldots, i_k]`. No hypothesis on {lean}`Q` is needed beyond the
+orthogonality of {lean}`b`; in particular {lean}`Q` may be degenerate. -/
 theorem basis_eq_prod_map_sort (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (s : Finset I) :
     basis Q b s = ((s.sort.map b).map (ι Q)).prod := by
   rw [basis_apply, LinearEquiv.symm_apply_eq,
     equivExterior_prod_map_ι_of_pairwise_isOrtho Q (hb.pairwise_isOrtho_map_sort s),
     Module.Basis.exteriorAlgebra_eq_prod_map_sort]
 
-/-- For an orthogonal basis `b`, a two-element index set `s` is `{k, l}`, and the Clifford basis
-vector indexed by `s` is `ι Q (b k) * ι Q (b l)`. -/
+/-- For an orthogonal basis {lean}`b`, a two-element index set {lean}`s` is $`\{k, l\}`, and the
+Clifford basis vector indexed by {lean}`s` is $`\iota(Q, b(k)) \cdot \iota(Q, b(l))`. -/
 theorem exists_basis_eq_ι_mul (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
     (s : Set.powersetCard I 2) :
     ∃ k l, (∀ i, i ∈ s.val ↔ i = k ∨ i = l) ∧ basis Q b s = ι Q (b k) * ι Q (b l) := by
@@ -156,14 +171,14 @@ theorem exists_basis_eq_ι_mul (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
     simp
 
 /-- For an orthogonal basis, the grade involution multiplies the Clifford basis vector indexed by
-`s` by the sign `(-1) ^ |s|` of its degree. -/
+{lean}`s` by the sign $`(-1)^{|s|}` of its degree. -/
 theorem involute_basis (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (s : Finset I) :
     involute (basis Q b s) = (-1 : R) ^ s.card • basis Q b s := by
   rw [basis_eq_prod_map_sort hb, involute_prod_map_ι]
   simp
 
-/-- For an orthogonal basis, the grade involution multiplies the coordinate at `s` by the sign
-`(-1) ^ |s|`. -/
+/-- For an orthogonal basis, the grade involution multiplies the coordinate at {lean}`s` by the sign
+$`(-1)^{|s|}`. -/
 theorem basis_repr_involute (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (x : CliffordAlgebra Q)
     (s : Finset I) :
     (basis Q b).repr (involute x) s = (-1 : R) ^ s.card * (basis Q b).repr x s := by
@@ -185,8 +200,8 @@ theorem basis_univ_mem_center_of_odd_card [Fintype I]
     rintro x ⟨i, rfl⟩
     exact List.mem_map.mpr ⟨i, (Finset.mem_sort _).2 (Finset.mem_univ i), rfl⟩
 
-/-- **For an orthogonal basis, multiplying basis vectors with disjoint index sets is transported
-from the exterior algebra**: the Clifford product of `e_s` and `e_t` is the image of the exterior
+/-- *For an orthogonal basis, multiplying basis vectors with disjoint index sets is transported
+from the exterior algebra*: the Clifford product of $`e_s` and $`e_t` is the image of the exterior
 product of the corresponding exterior basis vectors, since no generator meets itself. -/
 theorem basis_mul_basis_eq_symm_equivExterior (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
     {s t : Finset I} (h : Disjoint s t) :
@@ -203,9 +218,10 @@ theorem basis_mul_basis_eq_symm_equivExterior (hb : (QuadraticMap.associated Q).
   simpa only [List.map_append, List.prod_append] using
     equivExterior_prod_map_ι_of_pairwise_isOrtho Q hl
 
-/-- **The multiplication rule for basis vectors with disjoint index sets**: for an orthogonal basis,
-`e_s * e_t = ε • e_{s ∪ t}`, where `ε` is the sign of the shuffle listing `s` before `t`. This is
-the Clifford counterpart of Mathlib's `ExteriorAlgebra.basis_mul_of_disjoint`. -/
+/-- *The multiplication rule for basis vectors with disjoint index sets*: for an orthogonal basis,
+$`e_s \cdot e_t = \varepsilon \cdot e_{s \cup t}`, where $`\varepsilon` is the sign of the shuffle
+listing {lean}`s` before {lean}`t`. This is the Clifford counterpart of Mathlib's
+{name}`ExteriorAlgebra.basis_mul_of_disjoint`. -/
 theorem basis_mul_basis_of_disjoint (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) {m n : ℕ}
     {s : Set.powersetCard I m} {t : Set.powersetCard I n} (h : Disjoint s.val t.val) :
     basis Q b s * basis Q b t =
@@ -213,8 +229,9 @@ theorem basis_mul_basis_of_disjoint (hb : (QuadraticMap.associated Q).IsOrthoᵢ
   rw [basis_mul_basis_eq_symm_equivExterior hb h, ExteriorAlgebra.basis_mul_of_disjoint b s t h,
     map_zsmul_unit, basis_apply]
 
-/-- **A basis generator crosses a basis vector containing it at the cost of `(-1) ^ (|s| - 1)`**,
-for an orthogonal basis: `e_s * ι Q (b i) = (-1) ^ (|s| - 1) • (ι Q (b i) * e_s)` when `i ∈ s`. -/
+/-- *A basis generator crosses a basis vector containing it at the cost of $`(-1)^{|s| - 1}`*, for
+an orthogonal basis: $`e_s \cdot \iota(Q, b(i)) = (-1)^{|s| - 1} \cdot (\iota(Q, b(i)) \cdot e_s)`
+when $`i \in s`. -/
 theorem basis_mul_ι_of_mem (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) {s : Finset I} {i : I}
     (hi : i ∈ s) :
     basis Q b s * ι Q (b i) = ((-1 : R) ^ (s.card - 1)) • (ι Q (b i) * basis Q b s) := by
@@ -222,8 +239,9 @@ theorem basis_mul_ι_of_mem (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) {s :
   exact prod_map_ι_mul_ι_of_mem_span (hb.pairwise_isOrtho_map_sort s)
     (Submodule.subset_span (List.mem_map.2 ⟨i, (Finset.mem_sort _).2 hi, rfl⟩))
 
-/-- **A basis generator crosses a basis vector not containing it at the cost of `(-1) ^ |s|`**,
-for an orthogonal basis: `e_s * ι Q (b i) = (-1) ^ |s| • (ι Q (b i) * e_s)` when `i ∉ s`. -/
+/-- *A basis generator crosses a basis vector not containing it at the cost of $`(-1)^{|s|}`*, for
+an orthogonal basis: $`e_s \cdot \iota(Q, b(i)) = (-1)^{|s|} \cdot (\iota(Q, b(i)) \cdot e_s)` when
+$`i \notin s`. -/
 theorem basis_mul_ι_of_notMem (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) {s : Finset I}
     {i : I} (hi : i ∉ s) :
     basis Q b s * ι Q (b i) = ((-1 : R) ^ s.card) • (ι Q (b i) * basis Q b s) := by
@@ -234,9 +252,9 @@ theorem basis_mul_ι_of_notMem (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) {
   rintro rfl
   exact hi ((Finset.mem_sort _).1 hj)
 
-/-- **A basis vector of even degree commutes or anticommutes with each basis generator**, for an
-orthogonal basis: `e_s * ι Q (b i) = ± (ι Q (b i) * e_s)` when `|s|` is even, with the sign `-1`
-exactly when `i ∈ s`. -/
+/-- *A basis vector of even degree commutes or anticommutes with each basis generator*, for an
+orthogonal basis: $`e_s \cdot \iota(Q, b(i)) = \pm (\iota(Q, b(i)) \cdot e_s)` when $`|s|` is even,
+with the sign $`-1` exactly when $`i \in s`. -/
 theorem basis_mul_ι_of_even_card (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) {s : Finset I}
     (hs : Even s.card) (i : I) :
     basis Q b s * ι Q (b i) = (if i ∈ s then -1 else 1 : R) • (ι Q (b i) * basis Q b s) := by
@@ -245,8 +263,8 @@ theorem basis_mul_ι_of_even_card (hb : (QuadraticMap.associated Q).IsOrthoᵢ b
       (Nat.Even.sub_odd (Finset.card_pos.2 ⟨i, hi⟩) hs odd_one).neg_one_pow]
   · rw [basis_mul_ι_of_notMem hb hi, hs.neg_one_pow]
 
-/-- For an orthogonal basis, adjoining an index `a` smaller than every index of `s` multiplies the
-basis vector `e_s` on the left by the generator `ι Q (b a)`. -/
+/-- For an orthogonal basis, adjoining an index {lean}`a` smaller than every index of {lean}`s`
+multiplies the basis vector $`e_s` on the left by the generator {lean}`ι Q (b a)`. -/
 theorem basis_insert_of_forall_lt (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) {a : I}
     {s : Finset I} (ha : ∀ x ∈ s, a < x) :
     basis Q b (insert a s) = ι Q (b a) * basis Q b s := by
@@ -254,9 +272,10 @@ theorem basis_insert_of_forall_lt (hb : (QuadraticMap.associated Q).IsOrthoᵢ b
     Finset.sort_insert _ (fun x hx ↦ (ha x hx).le) fun h ↦ lt_irrefl a (ha a h)]
   simp
 
-/-- **A generator below every index times a basis vector**, for an orthogonal basis: if `a` is
-smaller than every index of `s`, then `ι Q (b a) * e_s` is the basis vector of `insert a s`, which
-is the case `k = 0` and `a ∉ s` of `CliffordAlgebra.ι_mul_basis`. -/
+/-- *A generator below every index times a basis vector*, for an orthogonal basis: if {lean}`a` is
+smaller than every index of {lean}`s`, then $`\iota(Q, b(a)) \cdot e_s` is the basis vector of
+{lean}`insert a s`, which is the case $`k = 0` and $`a \notin s` of
+{forward}`CliffordAlgebra.ι_mul_basis`. -/
 private theorem ι_mul_basis_of_forall_lt (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) {a : I}
     {s : Finset I} (hat : ∀ x ∈ s, a < x) :
     ι Q (b a) * basis Q b s =
@@ -271,9 +290,10 @@ private theorem ι_mul_basis_of_forall_lt (hb : (QuadraticMap.associated Q).IsOr
   rw [hsd, hf, ite_eq_right ha, basis_insert_of_forall_lt hb hat]
   simp
 
-/-- **A generator times a basis vector**, for an orthogonal basis: `ι Q (b a) * e_t` is the basis
-vector of `t ∆ {a}`, with the sign `(-1) ^ k` for the number `k` of indices of `t` below `a`, and
-the scalar `Q (b a)` when `a ∈ t`, since the generator then meets itself. -/
+/-- *A generator times a basis vector*, for an orthogonal basis: $`\iota(Q, b(a)) \cdot e_t` is the
+basis vector of {lean}`t ∆ {a}`, with the sign $`(-1)^k` for the number $`k` of indices of {lean}`t`
+below {lean}`a`, and the scalar {lean}`Q (b a)` when $`a \in t`, since the generator then meets
+itself. -/
 theorem ι_mul_basis (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (a : I) (t : Finset I) :
     ι Q (b a) * basis Q b t =
       ((-1 : R) ^ (t.filter (· < a)).card * if a ∈ t then Q (b a) else 1) •
@@ -325,12 +345,12 @@ theorem ι_mul_basis (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (a : I) (t 
           congr 1
           ring
 
-/-- **The multiplication rule for the basis of an orthogonal basis**:
-`e_s * e_t = ((-1) ^ N * ∏ i ∈ s ∩ t, Q (b i)) • e_{s ∆ t}`, where
-`N = ∑ i ∈ s, #{j ∈ t | j < i}` counts the pairs of an index of `s` and a smaller index of `t`.
-Each common index contributes the square `Q (b i)` of its generator. For disjoint `s` and `t`,
-`CliffordAlgebra.basis_mul_basis_of_disjoint` writes the same product with the sign of a shuffle
-permutation. -/
+/-- *The multiplication rule for the basis of an orthogonal basis*:
+$`e_s \cdot e_t = \left((-1)^N \cdot \prod_{i \in s \cap t} Q(b(i))\right) \cdot e_{s \mathbin{\triangle} t}`,
+where $`N = \sum_{i \in s} \#\{j \in t \mid j < i\}` counts the pairs of an index of {lean}`s` and a
+smaller index of {lean}`t`. Each common index contributes the square $`Q(b(i))` of its generator.
+For disjoint {lean}`s` and {lean}`t`, {name}`CliffordAlgebra.basis_mul_basis_of_disjoint` writes the
+same product with the sign of a shuffle permutation. -/
 theorem basis_mul_basis (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (s t : Finset I) :
     basis Q b s * basis Q b t =
       ((-1 : R) ^ (∑ i ∈ s, (t.filter (· < i)).card) * ∏ i ∈ s ∩ t, Q (b i)) •
@@ -360,8 +380,8 @@ theorem basis_mul_basis (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (s t : F
       ring
 
 omit [Invertible (2 : R)] in
-/-- The coefficient in the multiplication rule `CliffordAlgebra.basis_mul_basis` is `±1` when every
-generator squares to `±1`. -/
+/-- The coefficient in the multiplication rule {name}`CliffordAlgebra.basis_mul_basis` is $`\pm1`
+when every generator squares to $`\pm1`. -/
 private theorem coeff_eq_one_or_neg_one (hQ : ∀ i, Q (b i) = 1 ∨ Q (b i) = -1) (s t : Finset I) :
     (-1 : R) ^ (∑ i ∈ s, (t.filter (· < i)).card) * ∏ i ∈ s ∩ t, Q (b i) = 1 ∨
       (-1 : R) ^ (∑ i ∈ s, (t.filter (· < i)).card) * ∏ i ∈ s ∩ t, Q (b i) = -1 := by
@@ -370,7 +390,8 @@ private theorem coeff_eq_one_or_neg_one (hQ : ∀ i, Q (b i) = 1 ∨ Q (b i) = -
   rcases neg_one_pow_eq_or R (∑ i ∈ s, (t.filter (· < i)).card) with h | h <;> rw [h] <;>
     rcases hprod with h' | h' <;> rw [h'] <;> simp
 
-/-- When every generator squares to `±1`, the product of two basis vectors is `±e_{s ∆ t}`. -/
+/-- When every generator squares to $`\pm1`, the product of two basis vectors is
+$`\pm e_{s \mathbin{\triangle} t}`. -/
 theorem basis_mul_basis_eq_or (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
     (hQ : ∀ i, Q (b i) = 1 ∨ Q (b i) = -1) (s t : Finset I) :
     basis Q b s * basis Q b t = basis Q b (s ∆ t) ∨
@@ -378,8 +399,8 @@ theorem basis_mul_basis_eq_or (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
   rw [basis_mul_basis hb]
   rcases coeff_eq_one_or_neg_one hQ s t with hc | hc <;> rw [hc] <;> simp
 
-/-- When every generator squares to `±1`, the product of signed basis vectors `±e_s` and `±e_t`
-is `±e_{s ∆ t}`. -/
+/-- When every generator squares to $`\pm1`, the product of signed basis vectors $`\pm e_s` and
+$`\pm e_t` is $`\pm e_{s \mathbin{\triangle} t}`. -/
 theorem mul_eq_or_of_eq_basis_or (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
     (hQ : ∀ i, Q (b i) = 1 ∨ Q (b i) = -1) {x y : CliffordAlgebra Q} {s t : Finset I}
     (hx : x = basis Q b s ∨ x = -basis Q b s) (hy : y = basis Q b t ∨ y = -basis Q b t) :
@@ -415,9 +436,9 @@ theorem basis_commuteOrNeg
     rw [hs, ht, symmDiff_comm]
     simp [Finset.inter_comm]
 
-/-- **Two basis vectors commute exactly when the two sign exponents of
-`CliffordAlgebra.basis_mul_basis` have the same parity**, for an orthogonal basis whose vectors
-have unit squares, over a nontrivial commutative ring in which `2` is invertible. -/
+/-- *Two basis vectors commute exactly when the two sign exponents of
+{name}`CliffordAlgebra.basis_mul_basis` have the same parity*, for an orthogonal basis whose vectors
+have unit squares, over a nontrivial commutative ring in which $`2` is invertible. -/
 theorem commute_basis_iff [Nontrivial R] (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
     (hQ : ∀ i, IsUnit (Q (b i))) (s t : Finset I) :
     Commute (basis Q b s) (basis Q b t) ↔
@@ -439,7 +460,7 @@ theorem commute_basis_iff [Nontrivial R] (hb : (QuadraticMap.associated Q).IsOrt
     simp only [h₁, h₂, pow_zero, pow_one] at hc' ⊢ <;>
     first | exact absurd hc' h1 | exact absurd hc'.symm h1
 
-/-- When every generator squares to `±1`, each basis vector `e_s` squares to `±1`. -/
+/-- When every generator squares to $`\pm1`, each basis vector $`e_s` squares to $`\pm1`. -/
 theorem basis_mul_self_eq_or (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
     (hQ : ∀ i, Q (b i) = 1 ∨ Q (b i) = -1) (s : Finset I) :
     basis Q b s * basis Q b s = 1 ∨ basis Q b s * basis Q b s = -1 := by
@@ -457,9 +478,9 @@ theorem isUnit_basis (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (s : Finset
   obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hv
   exact hQ i ((Finset.mem_sort _).mp hi)
 
-/-- **A basis vector commutes with every basis generator** exactly when its support is empty or is
+/-- *A basis vector commutes with every basis generator* exactly when its support is empty or is
 the full index set of odd cardinality, for an orthogonal basis whose vectors have unit squares
-over a nontrivial commutative ring in which `2` is invertible. -/
+over a nontrivial commutative ring in which $`2` is invertible. -/
 theorem basis_comm_ι_iff [Fintype I] [Nontrivial R]
     (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
     (hQ : ∀ i : I, IsUnit (Q (b i))) (s : Finset I) :
@@ -522,9 +543,9 @@ private theorem scalarTrace_prod_map_map_eq_zero (hb : (QuadraticMap.associated 
   obtain ⟨j, hj, rfl⟩ := List.mem_map.mp hx
   exact QuadraticMap.associated_isOrtho.mp (hb (ne_of_mem_of_not_mem hj hnot))
 
-/-- **The basis of an orthogonal basis is orthogonal for the trace pairing**
-`(x, y) ↦ τ (reverse x * y)`, and the basis vector indexed by `s` pairs with itself to
-`∏ i ∈ s, Q (b i)`. -/
+/-- *The basis of an orthogonal basis is orthogonal for the trace pairing*
+$`(x, y) \mapsto \tau(\operatorname{reverse}(x) \cdot y)`, and the basis vector indexed by {lean}`s`
+pairs with itself to {lean}`∏ i ∈ s, Q (b i)`. -/
 theorem scalarTrace_reverse_basis_mul_basis (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
     (s t : Finset I) :
     scalarTrace Q (reverse (basis Q b s) * basis Q b t) =
@@ -552,8 +573,9 @@ theorem scalarTrace_reverse_basis_mul_basis (hb : (QuadraticMap.associated Q).Is
     · obtain ⟨k, hks, hkt⟩ := Finset.not_subset.mp hsub
       exact scalarTrace_prod_map_map_eq_zero hb (hcount k (iff_of_true hks hkt))
 
-/-- **Pairing against a basis vector extracts a coordinate**: for an orthogonal basis,
-`τ (reverse e_s * x) = (∏ i ∈ s, Q (b i)) * xₛ`, where `xₛ` is the coordinate of `x` at `s`. -/
+/-- *Pairing against a basis vector extracts a coordinate*: for an orthogonal basis,
+$`\tau(\operatorname{reverse}(e_s) \cdot x) = \left(\prod_{i \in s} Q(b(i))\right) \cdot x_s`, where
+$`x_s` is the coordinate of {lean}`x` at {lean}`s`. -/
 theorem scalarTrace_reverse_basis_mul (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
     (s : Finset I) (x : CliffordAlgebra Q) :
     scalarTrace Q (reverse (basis Q b s) * x) = (∏ i ∈ s, Q (b i)) * (basis Q b).repr x s := by
@@ -564,9 +586,9 @@ theorem scalarTrace_reverse_basis_mul (hb : (QuadraticMap.associated Q).IsOrtho�
     Module.Basis.coord_apply, Module.Basis.repr_self, smul_eq_mul,
     scalarTrace_reverse_basis_mul_basis hb, Finsupp.single_apply, mul_ite, mul_one, mul_zero]
 
-/-- **The trace pairing in coordinates**: for an orthogonal basis `b`,
-`τ (reverse x * y) = ∑ₛ xₛ * ((∏ i ∈ s, Q (b i)) * yₛ)`, the sum running over the support of the
-coordinates of `x`. -/
+/-- *The trace pairing in coordinates*: for an orthogonal basis {lean}`b`,
+$`\tau(\operatorname{reverse}(x) \cdot y) = \sum_s x_s \cdot \left(\left(\prod_{i \in s} Q(b(i))\right) \cdot y_s\right)`,
+the sum running over the support of the coordinates of {lean}`x`. -/
 theorem scalarTrace_reverse_mul (hb : (QuadraticMap.associated Q).IsOrthoᵢ b)
     (x y : CliffordAlgebra Q) :
     scalarTrace Q (reverse x * y) =
@@ -580,24 +602,25 @@ section Ordered
 variable [LinearOrder R]
 
 omit [Invertible (2 : R)] [LinearOrder I] in
-/-- A summand `c * ((∏ i ∈ s, Q (b i)) * c)` of the coordinate formula for `τ (reverse x * x)` is
-nonnegative when `Q` is nonnegative on `b`. -/
+/-- A summand {lean}`c * ((∏ i ∈ s, Q (b i)) * c)` of the coordinate formula for
+$`\tau(\operatorname{reverse}(x) \cdot x)` is nonnegative when {lean}`Q` is nonnegative on
+{lean}`b`. -/
 private lemma mul_prod_mul_self_nonneg [IsOrderedRing R] (hQ : ∀ i, 0 ≤ Q (b i)) (s : Finset I)
     (c : R) : 0 ≤ c * ((∏ i ∈ s, Q (b i)) * c) := by
   rw [mul_left_comm]
   exact mul_nonneg (Finset.prod_nonneg fun i _ ↦ hQ i) (mul_self_nonneg _)
 
-/-- **Positivity of the trace pairing**: if `Q` is nonnegative on an orthogonal basis, then
-`τ (reverse x * x) ≥ 0` for every `x`. -/
+/-- *Positivity of the trace pairing*: if {lean}`Q` is nonnegative on an orthogonal basis, then
+$`\tau(\operatorname{reverse}(x) \cdot x) \ge 0` for every {lean}`x`. -/
 theorem scalarTrace_reverse_mul_self_nonneg [IsOrderedRing R]
     (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (hQ : ∀ i, 0 ≤ Q (b i)) (x : CliffordAlgebra Q) :
     0 ≤ scalarTrace Q (reverse x * x) := by
   rw [scalarTrace_reverse_mul hb, Finsupp.sum]
   exact Finset.sum_nonneg fun s _ ↦ mul_prod_mul_self_nonneg hQ s _
 
-/-- **Null vectors of the trace pairing in coordinates**: if `Q` is nonnegative on an orthogonal
-basis, then `τ (reverse x * x) = 0` exactly when the coordinates of `x` vanish at every monomial of
-nonzero quadratic weight. -/
+/-- *Null vectors of the trace pairing in coordinates*: if {lean}`Q` is nonnegative on an orthogonal
+basis, then $`\tau(\operatorname{reverse}(x) \cdot x) = 0` exactly when the coordinates of {lean}`x`
+vanish at every monomial of nonzero quadratic weight. -/
 theorem scalarTrace_reverse_mul_self_eq_zero_iff_basis_repr_eq_zero [IsStrictOrderedRing R]
     (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (hQ : ∀ i, 0 ≤ Q (b i))
     {x : CliffordAlgebra Q} :
@@ -615,8 +638,9 @@ theorem scalarTrace_reverse_mul_self_eq_zero_iff_basis_repr_eq_zero [IsStrictOrd
     · simp [h s hs]
 
 omit [LinearOrder I] in
-/-- **Faithfulness of the trace pairing**: if `Q` is positive on an orthogonal basis, then
-`τ (reverse x * x) = 0` only for `x = 0`. The index type of the basis need not be ordered. -/
+/-- *Faithfulness of the trace pairing*: if {lean}`Q` is positive on an orthogonal basis, then
+$`\tau(\operatorname{reverse}(x) \cdot x) = 0` only for $`x = 0`. The index type of the basis need
+not be ordered. -/
 theorem scalarTrace_reverse_mul_self_eq_zero_iff [IsStrictOrderedRing R]
     (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (hQ : ∀ i, 0 < Q (b i))
     {x : CliffordAlgebra Q} : scalarTrace Q (reverse x * x) = 0 ↔ x = 0 := by

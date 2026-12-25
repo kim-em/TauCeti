@@ -12,65 +12,71 @@ public import Mathlib.Algebra.Algebra.Bilinear
 public import TauCeti.LinearAlgebra.FiniteDimensional.ScalarTower
 public import TauCeti.LinearAlgebra.End.Invariant
 import TauCeti.LinearAlgebra.Charpoly.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic polynomial on an invariant submodule and its quotient
 
-An endomorphism `f` of a module `V` that preserves a submodule `W` restricts to an endomorphism
-`f.restrict _` of `W` and induces an endomorphism `Submodule.mapQ W W f _` of `V ⧸ W`. When `W` and
-`V ⧸ W` are free of finite rank, the characteristic polynomial of `f` is the product of those of
-the two induced endomorphisms. In a basis of `V` made of a basis of `W` and a lift of a basis of
-`V ⧸ W` (`Module.Basis.sumQuot`), the matrix of `f` is block upper triangular with these two
-endomorphisms on the diagonal. This is the characteristic-polynomial analogue of Mathlib's
-`LinearMap.det_eq_det_mul_det`, and its proof is the same.
+An endomorphism $`f` of a module $`V` that preserves a submodule $`W` restricts to an endomorphism
+$`\operatorname{restrict}(f)` of $`W` and induces an endomorphism $`\operatorname{mapQ}(W, W, f)` of
+$`V / W`. When $`W` and $`V / W` are free of finite rank, the characteristic polynomial of $`f` is
+the product of those of the two induced endomorphisms. In a basis of $`V` made of a basis of $`W`
+and a lift of a basis of $`V / W` ({name}`Module.Basis.sumQuot`), the matrix of $`f` is block upper
+triangular with these two endomorphisms on the diagonal. This is the characteristic-polynomial
+analogue of Mathlib's {name}`LinearMap.det_eq_det_mul_det`, and its proof is the same.
 
-No complement of `W` is chosen, so `W` need not be a direct summand stable under `f`: over a field
-this computes the characteristic polynomial of `f` on `W` from those of `f` on `V` and on `V ⧸ W`
-in every characteristic.
+No complement of $`W` is chosen, so $`W` need not be a direct summand stable under $`f`: over a
+field this computes the characteristic polynomial of $`f` on $`W` from those of $`f` on $`V` and on
+$`V / W` in every characteristic.
 
-The same statement for an endomorphism of a short exact sequence `0 → N → M → Q → 0` of finite
-free modules, with `N` identified with its image and `Q` with the quotient by it, is the
-multiplicative counterpart of the additivity of the trace `LinearMap.trace_eq_add_of_exact`.
+The same statement for an endomorphism of a short exact sequence $`0 \to N \to M \to Q \to 0` of
+finite free modules, with $`N` identified with its image and $`Q` with the quotient by it, is the
+multiplicative counterpart of the additivity of the trace
+{name (scope := "TauCeti.LinearAlgebra.Trace.Exact")}`LinearMap.trace_eq_add_of_exact`.
 
 ## Main results
 
-* `Module.End.charpoly_invtRestrict_mul_charpoly_invtQuot`:
-  `LinearMap.charpoly_eq_charpoly_restrict_mul_charpoly_mapQ` restated, through
-  `Module.End.invtRestrict_def` and `Module.End.invtQuot_def`, for the endomorphisms
-  `Module.End.invtRestrict` and `Module.End.invtQuot` induced on an invariant subspace and its
-  quotient.
+* {forward}`Module.End.charpoly_invtRestrict_mul_charpoly_invtQuot`:
+  {forward}`LinearMap.charpoly_eq_charpoly_restrict_mul_charpoly_mapQ` restated, through
+  {name}`Module.End.invtRestrict_def` and {name}`Module.End.invtQuot_def`, for the endomorphisms
+  {name}`Module.End.invtRestrict` and {name}`Module.End.invtQuot` induced on an invariant subspace
+  and its quotient.
 
-* `LinearMap.charpoly_dvd_of_injective_of_comp_eq_comp`: the characteristic polynomial of an
-  endomorphism divides that of any endomorphism containing it through an injective intertwiner.
-* `LinearMap.charpoly_dvd_of_surjective_of_comp_eq_comp`: the characteristic polynomial of an
-  endomorphism of a finite free module divides that of any endomorphism mapping onto it through a
+* {forward}`LinearMap.charpoly_dvd_of_injective_of_comp_eq_comp`: the characteristic polynomial of
+  an endomorphism divides that of any endomorphism containing it through an injective intertwiner.
+* {forward}`LinearMap.charpoly_dvd_of_surjective_of_comp_eq_comp`: the characteristic polynomial of
+  an endomorphism of a finite free module divides that of any endomorphism mapping onto it through a
   surjective intertwiner.
 
-* `LinearMap.charpoly_eq_charpoly_restrict_mul_charpoly_mapQ`: the characteristic polynomial of
-  `f` is the product of those of its restriction to `W` and of the endomorphism it induces on
-  `V ⧸ W`.
+* {forward}`LinearMap.charpoly_eq_charpoly_restrict_mul_charpoly_mapQ`: the characteristic
+  polynomial of $`f` is the product of those of its restriction to $`W` and of the endomorphism it
+  induces on $`V / W`.
 
-* `LinearMap.charpoly_eq_mul_of_exact`: the characteristic polynomial of the middle endomorphism
-  of a short exact sequence of finite free modules is the product of those of the outer ones.
+* {forward}`LinearMap.charpoly_eq_mul_of_exact`: the characteristic polynomial of the middle
+  endomorphism of a short exact sequence of finite free modules is the product of those of the outer
+  ones.
 
-* `LinearMap.not_irreducible_charpoly_of_le_comap`: over a field, an endomorphism preserving a
-  subspace other than `⊥` and `⊤` has a characteristic polynomial that is not irreducible.
+* {forward}`LinearMap.not_irreducible_charpoly_of_le_comap`: over a field, an endomorphism
+  preserving a subspace other than $`\bot` and $`\top` has a characteristic polynomial that is not
+  irreducible.
 
-* `LinearMap.charpoly_eq_charpoly_of_sub_mem`: if `g` preserves `W`, an endomorphism `f` equal to
-  `g` on `W` and congruent to `g` modulo `W` has the same characteristic polynomial.
+* {forward}`LinearMap.charpoly_eq_charpoly_of_sub_mem`: if $`g` preserves $`W`, an endomorphism $`f`
+  equal to $`g` on $`W` and congruent to $`g` modulo $`W` has the same characteristic polynomial.
 
-* `LinearMap.charpoly_comp_eq_charpoly`: `g ∘ u` and `g` have the same characteristic polynomial
-  when `g` preserves `W` and `W'`, `u - 1` maps `V` into `W'` and `W'` into `W`, and `u` fixes `W`
-  pointwise (as an element of the unipotent radical of the stabiliser of a flag does). The
-  inclusion `W ≤ W'` is not needed: the proof works with `W ⊓ W'` inside `W'`.
+* {forward}`LinearMap.charpoly_comp_eq_charpoly`: $`g \circ u` and $`g` have the same characteristic
+  polynomial when $`g` preserves $`W` and $`W'`, $`u - 1` maps $`V` into $`W'` and $`W'` into $`W`,
+  and $`u` fixes $`W` pointwise (as an element of the unipotent radical of the stabiliser of a flag
+  does). The inclusion $`W \le W'` is not needed: the proof works with $`W \sqcap W'` inside $`W'`.
 
-* `Submodule.charpoly_lsmul_eq_mul_quotient`: for an algebra `A` over a field `k` and an
-  `A`-submodule `P` of a finite-dimensional `A`-module `M`, the characteristic polynomial of
-  `a : A` on `M` is the product of those on `P` and on `M ⧸ P`.
+* {forward}`Submodule.charpoly_lsmul_eq_mul_quotient`: for an algebra $`A` over a field $`k` and an
+  $`A`-submodule $`P` of a finite-dimensional $`A`-module $`M`, the characteristic polynomial of
+  $`a : A` on $`M` is the product of those on $`P` and on $`M / P`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition (1996), Chapter I, §5,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition (1996), Chapter I, §5,
   p.21, for the characteristic-polynomial product on an invariant subspace and its quotient.
 -/
 
@@ -84,10 +90,10 @@ variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V] [Module.Free R
   [Module.Finite R V] (W : Submodule R V) [Module.Free R W] [Module.Finite R W]
   [Module.Free R (V ⧸ W)] [Module.Finite R (V ⧸ W)]
 
-/-- **The characteristic polynomial is multiplicative on an invariant submodule and its
-quotient.** If `f` preserves `W`, then the characteristic polynomial of `f` is the product of the
-characteristic polynomials of the restriction of `f` to `W` and of the endomorphism of `V ⧸ W`
-induced by `f`. -/
+/-- *The characteristic polynomial is multiplicative on an invariant submodule and its quotient.* If
+{lean}`f` preserves {lean}`W`, then the characteristic polynomial of {lean}`f` is the product of the
+characteristic polynomials of the restriction of {lean}`f` to {lean}`W` and of the endomorphism of
+$`V / W` induced by {lean}`f`. -/
 theorem charpoly_eq_charpoly_restrict_mul_charpoly_mapQ (f : V →ₗ[R] V) (hf : W ≤ W.comap f) :
     f.charpoly = (f.restrict hf).charpoly * (W.mapQ W f hf).charpoly := by
   classical
@@ -126,9 +132,10 @@ variable {R M N Q : Type*} [CommRing R]
   [AddCommGroup N] [Module R N] [Module.Free R N] [Module.Finite R N]
   [AddCommGroup Q] [Module R Q] [Module.Free R Q] [Module.Finite R Q]
 
-/-- **The characteristic polynomial is multiplicative along a short exact sequence.** If
-`0 → N --i--> M --π--> Q → 0` is exact and the endomorphisms `fN`, `f`, `fQ` commute with `i` and
-`π`, then the characteristic polynomial of `f` is the product of those of `fN` and `fQ`. -/
+/-- *The characteristic polynomial is multiplicative along a short exact sequence.* If
+$`0 \to N --i-\to M --\pi-\to Q \to 0` is exact and the endomorphisms {lean}`fN`, {lean}`f`,
+{lean}`fQ` commute with {lean}`i` and {lean}`π`, then the characteristic polynomial of {lean}`f` is
+the product of those of {lean}`fN` and {lean}`fQ`. -/
 theorem charpoly_eq_mul_of_exact {i : N →ₗ[R] M} {π : M →ₗ[R] Q}
     (hi : Function.Injective i) (hπ : Function.Surjective π) (hex : Function.Exact i π)
     {f : M →ₗ[R] M} {fN : N →ₗ[R] N} {fQ : Q →ₗ[R] Q}
@@ -160,8 +167,9 @@ theorem charpoly_eq_mul_of_exact {i : N →ₗ[R] M} {π : M →ₗ[R] Q}
     LinearEquiv.charpoly_conj, LinearEquiv.charpoly_conj]
 
 open Polynomial in
-/-- If a surjective linear map `p` between finite free modules satisfies `p.comp g = f.comp p`,
-the characteristic polynomial of `f` divides that of `g`. -/
+/-- If a surjective linear map {lean}`p` between finite free modules satisfies
+{lean}`p.comp g = f.comp p`, the characteristic polynomial of {lean}`f` divides that of {lean}`g`.
+-/
 theorem charpoly_dvd_of_surjective_of_comp_eq_comp (f : Q →ₗ[R] Q) (g : M →ₗ[R] M)
     (p : M →ₗ[R] Q) (hp : Function.Surjective p) (h : p.comp g = f.comp p) :
     f.charpoly ∣ g.charpoly := by
@@ -210,8 +218,8 @@ variable {K V U : Type*} [Field K]
   [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [AddCommGroup U] [Module K U] [FiniteDimensional K U]
 
-/-- If an injective linear map `j` satisfies `j.comp f = g.comp j`, the characteristic polynomial
-of `f` divides that of `g`. -/
+/-- If an injective linear map {lean}`j` satisfies {lean}`j.comp f = g.comp j`, the characteristic
+polynomial of {lean}`f` divides that of {lean}`g`. -/
 theorem charpoly_dvd_of_injective_of_comp_eq_comp (f : V →ₗ[K] V) (g : U →ₗ[K] U)
     (j : V →ₗ[K] U) (hj : Function.Injective j) (h : j.comp f = g.comp j) :
     f.charpoly ∣ g.charpoly := by
@@ -232,9 +240,9 @@ theorem charpoly_dvd_of_injective_of_comp_eq_comp (f : V →ₗ[K] V) (g : U →
   rw [charpoly_eq_charpoly_restrict_mul_charpoly_mapQ W g hW, ← he, e.charpoly_conj]
 
 open Polynomial in
-/-- An endomorphism of a finite-dimensional vector space that preserves a subspace `W` other than
-`⊥` and `⊤` has a characteristic polynomial that is not irreducible: it is the product of the
-characteristic polynomials on `W` and on `V ⧸ W`, both of positive degree. -/
+/-- An endomorphism of a finite-dimensional vector space that preserves a subspace {lean}`W` other
+than $`\bot` and $`\top` has a characteristic polynomial that is not irreducible: it is the product
+of the characteristic polynomials on {lean}`W` and on $`V / W`, both of positive degree. -/
 theorem not_irreducible_charpoly_of_le_comap (f : V →ₗ[K] V) {W : Submodule K V}
     (hf : W ≤ W.comap f) (hbot : W ≠ ⊥) (htop : W ≠ ⊤) : ¬ Irreducible f.charpoly := by
   intro h
@@ -248,9 +256,10 @@ theorem not_irreducible_charpoly_of_le_comap (f : V →ₗ[K] V) {W : Submodule 
       Submodule.Quotient.subsingleton_iff] at h1
     exact htop h1
 
-/-- If `g` preserves a subspace `W`, and `f` agrees with `g` on `W` and differs from `g` by a map
-with values in `W`, then `f` and `g` have the same characteristic polynomial: `f` also preserves
-`W`, and they induce the same endomorphisms of `W` and of `V ⧸ W`. -/
+/-- If {lean}`g` preserves a subspace {lean}`W`, and {lean}`f` agrees with {lean}`g` on {lean}`W`
+and differs from {lean}`g` by a map with values in {lean}`W`, then {lean}`f` and {lean}`g` have the
+same characteristic polynomial: {lean}`f` also preserves {lean}`W`, and they induce the same
+endomorphisms of {lean}`W` and of $`V / W`. -/
 theorem charpoly_eq_charpoly_of_sub_mem {f g : V →ₗ[K] V} {W : Submodule K V}
     (hg : W ≤ W.comap g) (hW : ∀ x ∈ W, f x = g x) (hV : ∀ x, f x - g x ∈ W) :
     f.charpoly = g.charpoly := by
@@ -263,10 +272,10 @@ theorem charpoly_eq_charpoly_of_sub_mem {f g : V →ₗ[K] V} {W : Submodule K V
   · ext x
     simpa [Submodule.Quotient.eq] using hV x
 
-/-- **The characteristic polynomial is unchanged by a unipotent element of the stabiliser of a
-flag.** If `g` preserves `W` and `W'`, and `u` satisfies `u x - x ∈ W'` for all `x`,
-`u x - x ∈ W` for `x ∈ W'` and `u x = x` for `x ∈ W`, then `g ∘ u` and `g` have the same
-characteristic polynomial. -/
+/-- *The characteristic polynomial is unchanged by a unipotent element of the stabiliser of a flag.*
+If {lean}`g` preserves {lean}`W` and {lean}`W'`, and {lean}`u` satisfies $`u x - x \in W'` for all
+$`x`, $`u x - x \in W` for $`x \in W'` and $`u(x) = x` for $`x \in W`, then $`g \circ u` and
+{lean}`g` have the same characteristic polynomial. -/
 theorem charpoly_comp_eq_charpoly {g u : V →ₗ[K] V} {W W' : Submodule K V}
     (hgW : W ≤ W.comap g) (hgW' : W' ≤ W'.comap g) (hu : ∀ x, u x - x ∈ W')
     (hu' : ∀ x ∈ W', u x - x ∈ W) (hu'' : ∀ x ∈ W, u x = x) :
@@ -291,8 +300,8 @@ namespace Submodule
 variable {k A M : Type*} [Field k] [Ring A] [Algebra k A] [AddCommGroup M] [Module A M]
   [Module k M] [IsScalarTower k A M] [FiniteDimensional k M]
 
-/-- The characteristic polynomial of `a` on `M` is the product of those on an `A`-submodule `P`
-and on `M ⧸ P`. -/
+/-- The characteristic polynomial of {lean}`a` on {lean}`M` is the product of those on an
+{lean}`A`-submodule {lean}`P` and on $`M / P`. -/
 theorem charpoly_lsmul_eq_mul_quotient (P : Submodule A M) (a : A) :
     (Algebra.lsmul k k M a).charpoly =
       (Algebra.lsmul k k P a).charpoly * (Algebra.lsmul k k (M ⧸ P) a).charpoly := by
@@ -316,8 +325,8 @@ theorem charpoly_lsmul_eq_mul_quotient (P : Submodule A M) (a : A) :
 
 end Submodule
 
-/-- The characteristic polynomial of `g` is the product of those of `g` on an invariant subspace
-and on the quotient. -/
+/-- The characteristic polynomial of {lean}`g` is the product of those of {lean}`g` on an invariant
+subspace and on the quotient. -/
 theorem Module.End.charpoly_invtRestrict_mul_charpoly_invtQuot {k V : Type*} [Field k]
     [AddCommGroup V] [Module k V] [Module.Finite k V] {g : Module.End k V} {U : Submodule k V}
     (hU : U ∈ g.invtSubmodule) :

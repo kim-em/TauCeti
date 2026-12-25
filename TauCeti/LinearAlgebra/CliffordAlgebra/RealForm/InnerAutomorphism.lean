@@ -13,70 +13,82 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
 import TauCeti.LinearAlgebra.CliffordAlgebra.Vectors
 import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inner automorphisms of real Clifford algebras not induced by isometries
 
-An isometry `f` of `Q` induces the algebra automorphism `CliffordAlgebra.equivOfIsometry f`,
-which maps the vectors `LinearMap.range (ι Q)` onto themselves, and so also the first step
-`filtration Q 1 = R ⊕ range (ι Q)` of the word filtration. This file gives two inner
-automorphisms of real Clifford algebras showing that neither condition comes for free.
+An isometry $`f` of $`Q` induces the algebra automorphism {name}`CliffordAlgebra.equivOfIsometry`
+applied to $`f`, which maps the vectors {name}`LinearMap.range` of {name}`CliffordAlgebra.ι` $`Q`
+onto themselves, and so also the first step
+$`\operatorname{filtration}(Q, 1) = R \oplus \operatorname{range}(\iota(Q))` of the word filtration.
+This file gives two inner automorphisms of real Clifford algebras showing that neither condition
+comes for free.
 
-**The positive plane.** In the Pauli model `TauCeti.realCliffordTwoZeroEquivPauli` of
-`Cliff(2, 0)`, the generators `e₁, e₂` are the matrices `X = !![0, 1; 1, 0]` and
-`Z = !![1, 0; 0, -1]`, so the vectors are the plane `span ℝ {X, Z}` of traceless symmetric
-matrices (`TauCeti.ι_range_map_realCliffordTwoZeroEquivPauli`). Conjugation by
-`D = !![2, 0; 0, 1]` fixes `Z`, but sends `X` to `!![0, 2; 1/2, 0]`, which is not symmetric. Its
-transport `TauCeti.realCliffordTwoZeroDiagConj` to `Cliff(2, 0)` is therefore an algebra
-automorphism moving the generator `e₁` out of the vectors, and so it is not
-`equivOfIsometry f` for any isometry `f`
-(`TauCeti.realCliffordTwoZeroDiagConj_ne_equivOfIsometry`). So the subgroup of automorphisms
-preserving the vectors is a proper subgroup of the automorphism group.
+*The positive plane.* In the Pauli model {name}`TauCeti.realCliffordTwoZeroEquivPauli` of
+$`\operatorname{Cliff}(2, 0)`, the generators $`e_1, e_2` are the matrices
+{forward_lean}`X = !![0, 1; 1, 0]` and {forward_lean}`Z = !![1, 0; 0, -1]`, so the vectors are the
+plane $`\operatorname{span}_{\mathbb{R}} \{X, Z\}` of traceless symmetric matrices
+({name}`TauCeti.ι_range_map_realCliffordTwoZeroEquivPauli`). Conjugation by
+{forward_lean}`D = !![2, 0; 0, 1]` fixes $`Z`, but sends $`X` to {lean}`!![0, 2; 1/2, 0]`, which is
+not symmetric. Its transport {forward}`TauCeti.realCliffordTwoZeroDiagConj` to
+$`\operatorname{Cliff}(2, 0)` is therefore an algebra automorphism moving the generator $`e_1` out
+of the vectors, and so it is not $`\operatorname{equivOfIsometry}(f)` for any isometry $`f`
+({forward}`TauCeti.realCliffordTwoZeroDiagConj_ne_equivOfIsometry`). So the subgroup of
+automorphisms preserving the vectors is a proper subgroup of the automorphism group.
 
-**The grading is weaker than the filtration.** In `Cliff(4, 0)` the volume element
-`ω = e₁ e₂ e₃ e₄` satisfies `ω² = 1` (`TauCeti.realCliffordFourZeroVolume_mul_self`), is even, and
-anticommutes with every generator. Hence `u = 2 + ω` is an even unit with inverse `(2 - ω) / 3`.
-Conjugation by it, `TauCeti.realCliffordFourZeroVolumeConj`, preserves both pieces of the
-`ℤ/2`-grading (`TauCeti.evenOdd_map_realCliffordFourZeroVolumeConj`), but sends `e₁` to
-`(5 e₁ - 4 e₂ e₃ e₄) / 3`, outside `filtration Q 1`. So a criterion stated on `evenOdd` instead of
-on `filtration Q 1` would accept an automorphism that no isometry induces.
+*The grading is weaker than the filtration.* In $`\operatorname{Cliff}(4, 0)` the volume element
+$`\omega = e_1 e_2 e_3 e_4` satisfies $`\omega^2 = 1`
+({forward}`TauCeti.realCliffordFourZeroVolume_mul_self`), is even, and anticommutes with every
+generator. Hence $`u = 2 + \omega` is an even unit with inverse $`(2 - \omega) / 3`. Conjugation by
+it, {forward}`TauCeti.realCliffordFourZeroVolumeConj`, preserves both pieces of the
+$`\mathbb{Z}/2`-grading ({forward}`TauCeti.evenOdd_map_realCliffordFourZeroVolumeConj`), but sends
+$`e_1` to $`(5 e_1 - 4 e_2 e_3 e_4) / 3`, outside $`\operatorname{filtration}(Q, 1)`. So a criterion
+stated on {name}`CliffordAlgebra.evenOdd` instead of on $`\operatorname{filtration}(Q, 1)` would
+accept an automorphism that no isometry induces.
 
 ## Main definitions
 
-* `TauCeti.realCliffordTwoZeroDiagConj`: conjugation by `diag(2, 1)` in the Pauli model
-  of `Cliff(2, 0)`.
-* `TauCeti.realCliffordFourZeroVolume`: the volume element `e₁ e₂ e₃ e₄` of `Cliff(4, 0)`.
-* `TauCeti.realCliffordFourZeroVolumeUnit`: the unit `2 + ω`, with inverse `(2 - ω) / 3`.
-* `TauCeti.realCliffordFourZeroVolumeConj`: conjugation by `2 + ω`.
+* {forward}`TauCeti.realCliffordTwoZeroDiagConj`: conjugation by $`\operatorname{diag}(2, 1)` in the
+  Pauli model of $`\operatorname{Cliff}(2, 0)`.
+* {forward}`TauCeti.realCliffordFourZeroVolume`: the volume element $`e_1 e_2 e_3 e_4` of
+  $`\operatorname{Cliff}(4, 0)`.
+* {forward}`TauCeti.realCliffordFourZeroVolumeUnit`: the unit $`2 + \omega`, with inverse
+  $`(2 - \omega) / 3`.
+* {forward}`TauCeti.realCliffordFourZeroVolumeConj`: conjugation by $`2 + \omega`.
 
 ## Main results
 
-* `TauCeti.realCliffordTwoZeroDiagConj_ι_single_one`: the automorphism fixes `e₂`.
-* `TauCeti.realCliffordTwoZeroDiagConj_ι_single_zero`: it sends `e₁` to `(5 e₁ - 3 e₁ e₂) / 4`.
-* `TauCeti.ι_range_map_realCliffordTwoZeroDiagConj_ne`: it does not preserve the vectors.
-* `TauCeti.evenOdd_map_realCliffordFourZeroVolumeConj`: conjugation by `2 + ω` preserves the
-  `ℤ/2`-grading.
-* `TauCeti.realCliffordFourZeroVolumeConj_ι_single_zero`: it sends `e₁` to
-  `(5 e₁ - 4 e₂ e₃ e₄) / 3`.
-* `TauCeti.filtration_one_map_realCliffordFourZeroVolumeConj_ne`: it does not preserve the first
-  step of the word filtration.
-* `TauCeti.realCliffordTwoZeroDiagConj_ne_equivOfIsometry` and
-  `TauCeti.realCliffordFourZeroVolumeConj_ne_equivOfIsometry`: neither automorphism is induced by
-  an isometry.
+* {forward}`TauCeti.realCliffordTwoZeroDiagConj_ι_single_one`: the automorphism fixes $`e_2`.
+* {forward}`TauCeti.realCliffordTwoZeroDiagConj_ι_single_zero`: it sends $`e_1` to
+  $`(5 e_1 - 3 e_1 e_2) / 4`.
+* {forward}`TauCeti.ι_range_map_realCliffordTwoZeroDiagConj_ne`: it does not preserve the vectors.
+* {forward}`TauCeti.evenOdd_map_realCliffordFourZeroVolumeConj`: conjugation by $`2 + \omega`
+  preserves the $`\mathbb{Z}/2`-grading.
+* {forward}`TauCeti.realCliffordFourZeroVolumeConj_ι_single_zero`: it sends $`e_1` to
+  $`(5 e_1 - 4 e_2 e_3 e_4) / 3`.
+* {forward}`TauCeti.filtration_one_map_realCliffordFourZeroVolumeConj_ne`: it does not preserve the
+  first step of the word filtration.
+* {forward}`TauCeti.realCliffordTwoZeroDiagConj_ne_equivOfIsometry` and
+  {forward}`TauCeti.realCliffordFourZeroVolumeConj_ne_equivOfIsometry`: neither automorphism is
+  induced by an isometry.
 
 ## Implementation notes
 
-The plane example is often written with `e₁ ↦ Z` and `e₂ ↦ X`. The existing Pauli model
-`TauCeti.realCliffordTwoZeroEquivPauli` uses the opposite order, `e₁ ↦ X` and `e₂ ↦ Z`, so here
-the fixed generator is `e₂` and the moved one is `e₁`. The plane automorphism is built from
-`Matrix.GeneralLinearGroup.innerAut`; conjugation by `2 + ω` is Mathlib's
-`MulSemiringAction.toAlgEquiv` for the conjugation action `ConjAct` of a unit.
+The plane example is often written with $`e_1 \mapsto Z` and $`e_2 \mapsto X`. The existing Pauli
+model {name}`TauCeti.realCliffordTwoZeroEquivPauli` uses the opposite order, $`e_1 \mapsto X` and
+$`e_2 \mapsto Z`, so here the fixed generator is $`e_2` and the moved one is $`e_1`. The plane
+automorphism is built from {name}`Matrix.GeneralLinearGroup.innerAut`; conjugation by $`2 + \omega`
+is Mathlib's {name}`MulSemiringAction.toAlgEquiv` for the conjugation action {name}`ConjAct` of a
+unit.
 
 ## References
 
-* J. Gallier, *Clifford Algebras, Clifford Groups, and a Generalization of the Quaternions*,
+* J. Gallier, _Clifford Algebras, Clifford Groups, and a Generalization of the Quaternions_,
   arXiv:0805.0311v3, Definition 1.3 and Theorem 1.4.
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
 -/
 
 public section
@@ -87,18 +99,20 @@ namespace TauCeti
 
 /-! ### The positive plane -/
 
-/-- The invertible matrix `diag(2, 1)`. -/
+/-- The invertible matrix $`\operatorname{diag}(2, 1)`. -/
 private noncomputable def diagTwoOne : Matrix.GeneralLinearGroup (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.diagonal ![Units.mk0 2 two_ne_zero, 1]
 
-/-- Conjugation by `D = diag(2, 1)` in the Pauli model of `Cliff(2, 0)`, transported back to
-`Cliff(2, 0)`. It fixes `e₂ ↦ Z` but moves `e₁ ↦ X` out of the vectors. -/
+/-- Conjugation by $`D = \operatorname{diag}(2, 1)` in the Pauli model of
+$`\operatorname{Cliff}(2, 0)`, transported back to $`\operatorname{Cliff}(2, 0)`. It fixes
+$`e_2 \mapsto Z` but moves $`e_1 \mapsto X` out of the vectors. -/
 noncomputable def realCliffordTwoZeroDiagConj :
     CliffordAlgebra (realCliffordForm 2 0) ≃ₐ[ℝ] CliffordAlgebra (realCliffordForm 2 0) :=
   realCliffordTwoZeroEquivPauli.trans <|
     (Matrix.GeneralLinearGroup.innerAut diagTwoOne).trans realCliffordTwoZeroEquivPauli.symm
 
-/-- In the Pauli model, the automorphism is `A ↦ D A D⁻¹` for `D = diag(2, 1)`. -/
+/-- In the Pauli model, the automorphism is $`A \mapsto D A D^{-1}` for
+$`D = \operatorname{diag}(2, 1)`. -/
 theorem realCliffordTwoZeroEquivPauli_realCliffordTwoZeroDiagConj
     (x : CliffordAlgebra (realCliffordForm 2 0)) :
     realCliffordTwoZeroEquivPauli (realCliffordTwoZeroDiagConj x) =
@@ -108,7 +122,7 @@ theorem realCliffordTwoZeroEquivPauli_realCliffordTwoZeroDiagConj
         Matrix.GeneralLinearGroup.coe_diagonal_apply]
   congr 2 <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp
 
-/-- The automorphism sends the generator `e₁`, the matrix `X`, to `!![0, 2; 1/2, 0]`. -/
+/-- The automorphism sends the generator $`e_1`, the matrix $`X`, to {lean}`!![0, 2; 1/2, 0]`. -/
 theorem realCliffordTwoZeroEquivPauli_realCliffordTwoZeroDiagConj_ι_single_zero :
     realCliffordTwoZeroEquivPauli
         (realCliffordTwoZeroDiagConj (ι (realCliffordForm 2 0) (Pi.single 0 1))) =
@@ -117,7 +131,7 @@ theorem realCliffordTwoZeroEquivPauli_realCliffordTwoZeroDiagConj_ι_single_zero
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- The automorphism fixes the generator `e₂`, the matrix `Z`, which commutes with `D`. -/
+/-- The automorphism fixes the generator $`e_2`, the matrix $`Z`, which commutes with $`D`. -/
 @[simp]
 theorem realCliffordTwoZeroDiagConj_ι_single_one :
     realCliffordTwoZeroDiagConj (ι (realCliffordForm 2 0) (Pi.single 1 1)) =
@@ -127,7 +141,7 @@ theorem realCliffordTwoZeroDiagConj_ι_single_one :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- The automorphism sends the generator `e₁` to `(5 e₁ - 3 e₁ e₂) / 4`. -/
+/-- The automorphism sends the generator $`e_1` to $`(5 e_1 - 3 e_1 e_2) / 4`. -/
 theorem realCliffordTwoZeroDiagConj_ι_single_zero :
     realCliffordTwoZeroDiagConj (ι (realCliffordForm 2 0) (Pi.single 0 1)) =
       (5 / 4 : ℝ) • ι (realCliffordForm 2 0) (Pi.single 0 1) -
@@ -141,7 +155,7 @@ theorem realCliffordTwoZeroDiagConj_ι_single_zero :
   norm_num
   module
 
-/-- The automorphism moves the generator `e₁` out of the vectors. -/
+/-- The automorphism moves the generator $`e_1` out of the vectors. -/
 theorem realCliffordTwoZeroDiagConj_ι_single_zero_notMem_range_ι :
     realCliffordTwoZeroDiagConj (ι (realCliffordForm 2 0) (Pi.single 0 1)) ∉
       LinearMap.range (ι (realCliffordForm 2 0)) := by
@@ -164,7 +178,7 @@ theorem ι_range_map_realCliffordTwoZeroDiagConj_ne :
   realCliffordTwoZeroDiagConj_ι_single_zero_notMem_range_ι <|
     h ▸ Submodule.mem_map_of_mem (LinearMap.mem_range_self _ _)
 
-/-- **Conjugation by `diag(2, 1)` is not induced by an isometry.** -/
+/-- *Conjugation by $`\operatorname{diag}(2, 1)` is not induced by an isometry.* -/
 theorem realCliffordTwoZeroDiagConj_ne_equivOfIsometry
     (f : (realCliffordForm 2 0).IsometryEquiv (realCliffordForm 2 0)) :
     realCliffordTwoZeroDiagConj ≠ equivOfIsometry f := fun h ↦
@@ -174,9 +188,10 @@ theorem realCliffordTwoZeroDiagConj_ne_equivOfIsometry
 
 /-! ### The grading is weaker than the filtration -/
 
-/-- The volume element `ω = e₁ e₂ e₃ e₄` of `Cliff(4, 0)`, the ordered product of the four
-coordinate generators. The frame-free `CliffordAlgebra.volumeElement` needs an inner product
-space, which the coordinate space `Fin 4 → ℝ` is not. -/
+/-- The volume element $`\omega = e_1 e_2 e_3 e_4` of $`\operatorname{Cliff}(4, 0)`, the ordered
+product of the four coordinate generators. The frame-free
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Oriented")}`CliffordAlgebra.volumeElement`
+needs an inner product space, which the coordinate space {lean}`Fin 4 → ℝ` is not. -/
 noncomputable def realCliffordFourZeroVolume : CliffordAlgebra (realCliffordForm 4 0) :=
   ι _ (Pi.single 0 1) * ι _ (Pi.single 1 1) * ι _ (Pi.single 2 1) * ι _ (Pi.single 3 1)
 
@@ -186,7 +201,7 @@ theorem realCliffordFourZeroVolume_def :
       ι (realCliffordForm 4 0) (Pi.single 0 1) * ι _ (Pi.single 1 1) * ι _ (Pi.single 2 1) *
         ι _ (Pi.single 3 1) := (rfl)
 
-/-- The list of the four coordinate vectors of `Fin 4 → ℝ`. -/
+/-- The list of the four coordinate vectors of {lean}`Fin 4 → ℝ`. -/
 private def basisList : List (Fin (4 + 0) → ℝ) :=
   [Pi.single 0 1, Pi.single 1 1, Pi.single 2 1, Pi.single 3 1]
 
@@ -211,7 +226,7 @@ private theorem realCliffordForm_ne_zero_of_mem_basisList :
     ∀ v ∈ basisList, realCliffordForm 4 0 v ≠ 0 := by
   simp [basisList, realCliffordForm_zero_single_one]
 
-/-- `ω² = 1`. -/
+/-- $`\omega^2 = 1`. -/
 @[simp]
 theorem realCliffordFourZeroVolume_mul_self :
     realCliffordFourZeroVolume * realCliffordFourZeroVolume = 1 := by
@@ -233,7 +248,7 @@ theorem realCliffordFourZeroVolume_mem_evenOdd_zero :
   rw [realCliffordFourZeroVolume_eq_prod]
   exact prod_map_ι_mem_evenOdd_zero_of_even_length (by decide)
 
-/-- `(2 + ω) (2 - ω) = (2 - ω) (2 + ω) = 3`. -/
+/-- $`(2 + \omega) (2 - \omega) = (2 - \omega) (2 + \omega) = 3`. -/
 private theorem mul_volume_sub_volume :
     (2 + realCliffordFourZeroVolume) * (2 - realCliffordFourZeroVolume) = 3 ∧
       (2 - realCliffordFourZeroVolume) * (2 + realCliffordFourZeroVolume) = 3 := by
@@ -249,7 +264,8 @@ private theorem ι_single_zero_mul_volume :
     rw [ι_sq_scalar, realCliffordForm_zero_single_one, map_one]
   simp only [realCliffordFourZeroVolume_def, ← mul_assoc, hee, one_mul]
 
-/-- The unit `u = 2 + ω` of `Cliff(4, 0)`, with inverse `(2 - ω) / 3`. -/
+/-- The unit $`u = 2 + \omega` of $`\operatorname{Cliff}(4, 0)`, with inverse $`(2 - \omega) / 3`.
+-/
 noncomputable def realCliffordFourZeroVolumeUnit : (CliffordAlgebra (realCliffordForm 4 0))ˣ where
   val := 2 + realCliffordFourZeroVolume
   inv := (3⁻¹ : ℝ) • (2 - realCliffordFourZeroVolume)
@@ -262,31 +278,32 @@ noncomputable def realCliffordFourZeroVolumeUnit : (CliffordAlgebra (realCliffor
       ← map_ofNat (algebraMap ℝ (CliffordAlgebra (realCliffordForm 4 0))) 3, ← map_mul]
     norm_num
 
-/-- The unit `u` is `2 + ω`. -/
+/-- The unit $`u` is $`2 + \omega`. -/
 @[simp]
 theorem val_realCliffordFourZeroVolumeUnit :
     (realCliffordFourZeroVolumeUnit : CliffordAlgebra (realCliffordForm 4 0)) =
       2 + realCliffordFourZeroVolume := (rfl)
 
-/-- The inverse of `u` is `(2 - ω) / 3`. -/
+/-- The inverse of $`u` is $`(2 - \omega) / 3`. -/
 @[simp]
 theorem val_inv_realCliffordFourZeroVolumeUnit :
     ((realCliffordFourZeroVolumeUnit⁻¹ : (CliffordAlgebra (realCliffordForm 4 0))ˣ) :
         CliffordAlgebra (realCliffordForm 4 0)) =
       (3⁻¹ : ℝ) • (2 - realCliffordFourZeroVolume) := (rfl)
 
-/-- Conjugation `x ↦ u x u⁻¹` of `Cliff(4, 0)` by the even unit `u = 2 + ω`. -/
+/-- Conjugation $`x \mapsto u x u^{-1}` of $`\operatorname{Cliff}(4, 0)` by the even unit
+$`u = 2 + \omega`. -/
 noncomputable def realCliffordFourZeroVolumeConj :
     CliffordAlgebra (realCliffordForm 4 0) ≃ₐ[ℝ] CliffordAlgebra (realCliffordForm 4 0) :=
   MulSemiringAction.toAlgEquiv ℝ _ (ConjAct.toConjAct realCliffordFourZeroVolumeUnit)
 
-/-- Conjugation by `u` is `x ↦ (2 + ω) x (2 - ω) / 3`. -/
+/-- Conjugation by $`u` is $`x \mapsto (2 + \omega) x (2 - \omega) / 3`. -/
 theorem realCliffordFourZeroVolumeConj_apply (x : CliffordAlgebra (realCliffordForm 4 0)) :
     realCliffordFourZeroVolumeConj x =
       (2 + realCliffordFourZeroVolume) * x * ((3⁻¹ : ℝ) • (2 - realCliffordFourZeroVolume)) := by
   simp [realCliffordFourZeroVolumeConj, ConjAct.units_smul_def]
 
-/-- **Conjugation by `2 + ω` preserves the `ℤ/2`-grading.** -/
+/-- *Conjugation by $`2 + \omega` preserves the $`\mathbb{Z}/2`-grading.* -/
 theorem evenOdd_map_realCliffordFourZeroVolumeConj (i : ZMod 2) :
     (evenOdd (realCliffordForm 4 0) i).map realCliffordFourZeroVolumeConj.toLinearMap =
       evenOdd (realCliffordForm 4 0) i := by
@@ -306,7 +323,7 @@ theorem evenOdd_map_realCliffordFourZeroVolumeConj (i : ZMod 2) :
       val_inv_realCliffordFourZeroVolumeUnit, val_realCliffordFourZeroVolumeUnit]
     simpa using SetLike.mul_mem_graded (SetLike.mul_mem_graded hminus hx) hplus
 
-/-- Conjugation by `2 + ω` sends the generator `e₁` to `(5 e₁ - 4 e₂ e₃ e₄) / 3`. -/
+/-- Conjugation by $`2 + \omega` sends the generator $`e_1` to $`(5 e_1 - 4 e_2 e_3 e_4) / 3`. -/
 theorem realCliffordFourZeroVolumeConj_ι_single_zero :
     realCliffordFourZeroVolumeConj (ι (realCliffordForm 4 0) (Pi.single 0 1)) =
       (5 / 3 : ℝ) • ι (realCliffordForm 4 0) (Pi.single 0 1) -
@@ -320,7 +337,7 @@ theorem realCliffordFourZeroVolumeConj_ι_single_zero :
     ι_single_zero_mul_volume]
   module
 
-/-- Conjugation by `2 + ω` moves the generator `e₁` out of the first step of the word
+/-- Conjugation by $`2 + \omega` moves the generator $`e_1` out of the first step of the word
 filtration. -/
 theorem realCliffordFourZeroVolumeConj_ι_single_zero_notMem_filtration_one :
     realCliffordFourZeroVolumeConj (ι (realCliffordForm 4 0) (Pi.single 0 1)) ∉
@@ -360,15 +377,16 @@ theorem realCliffordFourZeroVolumeConj_ι_single_zero_notMem_filtration_one :
   rw [← realCliffordFourZeroVolume_eq_prod, ← hrm]
   exact LinearMap.mem_range_self _ m
 
-/-- **Conjugation by `2 + ω` does not preserve the first step of the word filtration**, although
-it preserves the `ℤ/2`-grading (`TauCeti.evenOdd_map_realCliffordFourZeroVolumeConj`). -/
+/-- *Conjugation by $`2 + \omega` does not preserve the first step of the word filtration*, although
+it preserves the $`\mathbb{Z}/2`-grading
+({name}`TauCeti.evenOdd_map_realCliffordFourZeroVolumeConj`). -/
 theorem filtration_one_map_realCliffordFourZeroVolumeConj_ne :
     (filtration (realCliffordForm 4 0) 1).map realCliffordFourZeroVolumeConj.toLinearMap ≠
       filtration (realCliffordForm 4 0) 1 := fun h ↦
   realCliffordFourZeroVolumeConj_ι_single_zero_notMem_filtration_one <|
     h ▸ Submodule.mem_map_of_mem (ι_mem_filtration_one _ _)
 
-/-- **Conjugation by `2 + ω` is not induced by an isometry.** -/
+/-- *Conjugation by $`2 + \omega` is not induced by an isometry.* -/
 theorem realCliffordFourZeroVolumeConj_ne_equivOfIsometry
     (f : (realCliffordForm 4 0).IsometryEquiv (realCliffordForm 4 0)) :
     realCliffordFourZeroVolumeConj ≠ equivOfIsometry f := fun h ↦

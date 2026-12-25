@@ -10,43 +10,51 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 public import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.LinearAlgebra.CliffordAlgebra.Prod
 import Mathlib.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a binary plane off a Clifford algebra
 
-For units `a` and `b` of a commutative ring `R` and an arbitrary quadratic module `(M, Q)`, the
-Clifford algebra of the orthogonal sum `⟨a, b⟩ ⊥ Q` is an ordinary (ungraded) tensor product
+For units $`a` and $`b` of a commutative ring $`R` and an arbitrary quadratic module $`(M, Q)`, the
+Clifford algebra of the orthogonal sum $`\langle a, b\rangle \bot Q` is an ordinary (ungraded)
+tensor product
 
-`C(⟨a, b⟩ ⊥ Q) ≅ ℍ[R, a, b] ⊗ C(-a⁻¹b⁻¹ · Q)`.
+$`C(\langle a, b\rangle \bot Q) \cong \mathbb{H}[R, a, b] \otimes C(-a^{-1}b^{-1} \cdot Q)`.
 
-The plane `⟨a, b⟩` is Mathlib's `CliffordAlgebraQuaternion.Q a b`, whose Clifford algebra is the
-quaternion algebra `ℍ[R, a, b]`. The mechanism is the plane's volume element `ω = e₁e₂`, which is
-the quaternion unit `k`: it squares to `-ab`, anticommutes with the plane vectors, and commutes
-with the vectors of `M`. Hence `m ↦ ι m · ω` turns the generators of `C(Q)` into elements commuting
-with the plane, squaring to `-ab · Q m`; rescaling the form by `(-ab)⁻¹ = -a⁻¹b⁻¹` compensates.
+The plane $`\langle a, b\rangle` is Mathlib's {name}`CliffordAlgebraQuaternion.Q` applied to $`a`
+and $`b`, whose Clifford algebra is the quaternion algebra $`\mathbb{H}[R, a, b]`. The mechanism is
+the plane's volume element $`\omega = e_1e_2`, which is the quaternion unit $`k`: it squares to
+$`-ab`, anticommutes with the plane vectors, and commutes with the vectors of $`M`. Hence
+$`m \mapsto \iota m \cdot \omega` turns the generators of $`C(Q)` into elements commuting with the
+plane, squaring to $`-ab \cdot Q m`; rescaling the form by $`(-ab)^{-1} = -a^{-1}b^{-1}`
+compensates.
 
-Iterating this over a diagonal form expresses the Clifford algebra of an even-dimensional
-diagonal form as a tensor product of quaternion algebras, which is how the Clifford invariant of
-a quadratic form is computed in terms of quaternion symbols (Lam, Chapter V, §2 and V.3.20).
-Over `ℝ`, the plane `⟨-1, -1⟩` gives the negative-plane recurrence
-`Cliff(Q ⊥ ⟨-1, -1⟩) ≅ Cliff(-Q) ⊗ ℍ` of the real periodicity table
-(`CliffordAlgebra.negativePlaneEquivQuaternion`).
+Iterating this over a diagonal form expresses the Clifford algebra of an even-dimensional diagonal
+form as a tensor product of quaternion algebras, which is how the Clifford invariant of a quadratic
+form is computed in terms of quaternion symbols (Lam, Chapter V, §2 and V.3.20). Over $`\mathbb{R}`,
+the plane $`\langle-1, -1\rangle` gives the negative-plane recurrence
+$`\operatorname{Cliff}(Q \perp \langle -1, -1\rangle) \cong \operatorname{Cliff}(-Q) \otimes \mathbb{H}`
+of the real periodicity table
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.NegativePlane")}`CliffordAlgebra.negativePlaneEquivQuaternion`).
 
 ## Main definitions
 
-* `CliffordAlgebra.quaternionPlaneEquivTensor`: the algebra equivalence
-  `C(⟨a, b⟩ ⊥ Q) ≃ₐ[R] ℍ[R, a, b] ⊗[R] C(-a⁻¹b⁻¹ · Q)`.
+* {forward}`CliffordAlgebra.quaternionPlaneEquivTensor`: the algebra equivalence
+  $`C(\langle a, b\rangle \perp Q) \simeq_{R\text{-alg}} \mathbb{H}[R, a, b] \otimes_R C(-a^{-1}b^{-1} \cdot Q)`.
 
 ## Main results
 
-* `CliffordAlgebra.quaternionPlaneEquivTensor_ι`: it sends a generator `(v, m)` to
-  `(v₁ i + v₂ j) ⊗ 1 + k ⊗ ι m`.
-* `CliffordAlgebra.quaternionPlaneEquivTensor_symm_tmul_one` and
-  `CliffordAlgebra.quaternionPlaneEquivTensor_symm_one_tmul`: its inverse on each tensor factor.
+* {forward}`CliffordAlgebra.quaternionPlaneEquivTensor_ι`: it sends a generator $`(v, m)` to
+  $`(v_1 i + v_2 j) \otimes 1 + k \otimes \iota m`.
+* {forward}`CliffordAlgebra.quaternionPlaneEquivTensor_symm_tmul_one` and
+  {forward}`CliffordAlgebra.quaternionPlaneEquivTensor_symm_one_tmul`: its inverse on each tensor
+  factor.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Graduate Studies in Mathematics 67,
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Graduate Studies in Mathematics 67,
   American Mathematical Society (2005), Chapter V, §2.
 -/
 
@@ -61,7 +69,7 @@ section Ring
 
 variable {R : Type*} [Ring R] (a b : Rˣ)
 
-/-- The pure quaternion `v₁ i + v₂ j` attached to a plane vector. -/
+/-- The pure quaternion $`v_1 i + v_2 j` attached to a plane vector. -/
 private abbrev pureQuaternion (v : R × R) : ℍ[R,(a : R),(b : R)] := ⟨0, v.1, v.2, 0⟩
 
 private theorem k_mul_pureQuaternion_add (v : R × R) :
@@ -74,7 +82,7 @@ end Ring
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 variable (Q : QuadraticForm R M) (a b : Rˣ)
 
-/-- The scalar `-a⁻¹b⁻¹` rescaling the complementary form. -/
+/-- The scalar $`-a^{-1}b^{-1}` rescaling the complementary form. -/
 private abbrev planeScale : R := -(↑a⁻¹ * ↑b⁻¹)
 
 private theorem planeScale_mul : planeScale a b * -((a : R) * b) = 1 := by
@@ -142,7 +150,7 @@ private theorem planeToTensor_ι (x : (R × R) × M) :
 
 /-! ### The inverse map -/
 
-/-- The quaternion algebra of the plane, included in `C(⟨a, b⟩ ⊥ Q)`. -/
+/-- The quaternion algebra of the plane, included in $`C(\langle a, b\rangle \bot Q)`. -/
 private noncomputable def quaternionInclusion :
     ℍ[R,(a : R),(b : R)] →ₐ[R] CliffordAlgebra (PlaneForm Q a b) :=
   (map (Isometry.inl (CliffordAlgebraQuaternion.Q (a : R) b) Q)).comp
@@ -154,7 +162,7 @@ private theorem quaternionInclusion_pureQuaternion (v : R × R) :
     AlgHom.comp_apply, CliffordAlgebraQuaternion.ofQuaternion_toQuaternion, map_apply_ι,
     Isometry.inl_apply]
 
-/-- The volume element `e₁e₂` of the plane, the image of the quaternion unit `k`. -/
+/-- The volume element $`e_1e_2` of the plane, the image of the quaternion unit $`k`. -/
 private noncomputable abbrev planeVolume : CliffordAlgebra (PlaneForm Q a b) :=
   quaternionInclusion Q a b ⟨0, 0, 0, 1⟩
 
@@ -181,7 +189,8 @@ private theorem commute_ι_inr_planeVolume (m : M) :
   rw [map_apply_ι, Isometry.inr_apply] at h
   exact h.symm
 
-/-- The generators of `C(-a⁻¹b⁻¹ · Q)` inside `C(⟨a, b⟩ ⊥ Q)`: `m ↦ -a⁻¹b⁻¹ · ι m · ω`. -/
+/-- The generators of $`C(-a^{-1}b^{-1} \cdot Q)` inside $`C(\langle a, b\rangle \bot Q)`:
+$`m \mapsto -a^{-1}b^{-1} \cdot \iota m \cdot \omega`. -/
 private noncomputable def baseGenerator : M →ₗ[R] CliffordAlgebra (PlaneForm Q a b) :=
   planeScale a b • ((LinearMap.mulRight R (planeVolume Q a b)).comp
     ((ι (PlaneForm Q a b)).comp (LinearMap.inr R (R × R) M)))
@@ -300,17 +309,18 @@ private theorem planeToTensor_comp_tensorToPlane :
 
 /-! ### The equivalence -/
 
-/-- **Splitting a binary plane off a Clifford algebra.** For units `a` and `b`, the Clifford
-algebra of `⟨a, b⟩ ⊥ Q` is the tensor product of the quaternion algebra `ℍ[R, a, b]` with the
-Clifford algebra of the rescaled form `-a⁻¹b⁻¹ · Q` (Lam, Chapter V, §2). -/
+/-- *Splitting a binary plane off a Clifford algebra.* For units {lean}`a` and {lean}`b`, the
+Clifford algebra of $`\langle a, b\rangle \bot Q` is the tensor product of the quaternion algebra
+$`\mathbb{H}[R, a, b]` with the Clifford algebra of the rescaled form $`-a^{-1}b^{-1} \cdot Q` (Lam,
+Chapter V, §2). -/
 noncomputable def quaternionPlaneEquivTensor :
     CliffordAlgebra ((CliffordAlgebraQuaternion.Q (a : R) b).prod Q) ≃ₐ[R]
       ℍ[R,(a : R),(b : R)] ⊗[R] CliffordAlgebra (-(↑a⁻¹ * ↑b⁻¹ : R) • Q) :=
   AlgEquiv.ofAlgHom (planeToTensor Q a b) (tensorToPlane Q a b)
     (planeToTensor_comp_tensorToPlane Q a b) (tensorToPlane_comp_planeToTensor Q a b)
 
-/-- `quaternionPlaneEquivTensor` sends a plane generator to the pure quaternion `v₁ i + v₂ j` and a
-generator of `M` to `k ⊗ ι m`. -/
+/-- {name}`quaternionPlaneEquivTensor` sends a plane generator to the pure quaternion
+$`v_1 i + v_2 j` and a generator of {lean}`M` to $`k \otimes \iota m`. -/
 @[simp]
 theorem quaternionPlaneEquivTensor_ι (x : (R × R) × M) :
     quaternionPlaneEquivTensor Q a b (ι _ x) =
@@ -318,8 +328,8 @@ theorem quaternionPlaneEquivTensor_ι (x : (R × R) × M) :
         (⟨0, 0, 0, 1⟩ : ℍ[R,(a : R),(b : R)]) ⊗ₜ ι _ x.2 :=
   planeToTensor_ι Q a b x
 
-/-- The inverse of `quaternionPlaneEquivTensor` on the quaternion factor is the inclusion of the
-plane's Clifford algebra `ℍ[R, a, b] ≅ C(⟨a, b⟩)`. -/
+/-- The inverse of {name}`quaternionPlaneEquivTensor` on the quaternion factor is the inclusion of
+the plane's Clifford algebra $`\mathbb{H}[R, a, b] \cong C(\langle a, b\rangle)`. -/
 @[simp]
 theorem quaternionPlaneEquivTensor_symm_tmul_one (x : ℍ[R,(a : R),(b : R)]) :
     (quaternionPlaneEquivTensor Q a b).symm (x ⊗ₜ 1) =
@@ -327,7 +337,8 @@ theorem quaternionPlaneEquivTensor_symm_tmul_one (x : ℍ[R,(a : R),(b : R)]) :
         (CliffordAlgebraQuaternion.ofQuaternion x) := by
   simp [quaternionPlaneEquivTensor, tensorToPlane, quaternionInclusion]
 
-/-- The inverse of `quaternionPlaneEquivTensor` sends `1 ⊗ ι m` to `-a⁻¹b⁻¹ · ι m · e₁e₂`. -/
+/-- The inverse of {name}`quaternionPlaneEquivTensor` sends $`1 \otimes \iota m` to
+$`-a^{-1}b^{-1} \cdot \iota m \cdot e_1e_2`. -/
 @[simp]
 theorem quaternionPlaneEquivTensor_symm_one_tmul (m : M) :
     (quaternionPlaneEquivTensor Q a b).symm (1 ⊗ₜ ι _ m) =

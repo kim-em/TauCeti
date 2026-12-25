@@ -6,40 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.LinearMap.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps compatible with a perfect pairing are split injections
 
-Let `p : U →ₗ U' →ₗ W` and `q : V →ₗ V' →ₗ W'` be bilinear maps, `φ : W →ₗ W'` a linear map and
-`a : U →ₗ V`, `b : U' →ₗ V'` linear maps compatible with the pairings, in the sense that
-`q (a x) (b y) = φ (p x y)`, i.e. `q.compl₁₂ a b = p.compr₂ φ`. If `p` is perfect (`p` is
-bijective onto `U' →ₗ W` and `p.flip` is injective) and `φ` is an isomorphism, then `a` and `b`
-are injective and the range of `a` has the complement
+Let $`p`, a linear map from $`U` to the linear maps from $`U'` to $`W`, and $`q`, a linear map from
+$`V` to the linear maps from $`V'` to $`W'`, be bilinear maps, $`\varphi` from $`W` to $`W'` a
+linear map and $`a` from $`U` to $`V`, $`b` from $`U'` to $`V'` linear maps compatible with the
+pairings, in the sense that $`q(a(x), b(y)) = \varphi(p(x, y))`, i.e. $`q` composed via
+{name}`LinearMap.compl₁₂` with $`a` and $`b` equals $`p` composed via {name}`LinearMap.compr₂` with
+$`\varphi`. If $`p` is perfect ($`p` is bijective onto the linear maps from $`U'` to $`W` and the
+flip of $`p` ({name}`LinearMap.flip`) is injective) and $`\varphi` is an isomorphism, then $`a` and
+$`b` are injective and the range of $`a` has the complement
 
-  `{v | ∀ y, q v (b y) = 0} = ker (q.compl₂ b)`,
+  $`\{v \mid \forall y,\ q(v, b(y)) = 0\}`, the kernel of {name}`LinearMap.compl₂` of $`q` and $`b`,
 
-the annihilator of the range of `b` in the first argument of `q`. No hypothesis on `q` is needed.
+the annihilator of the range of $`b` in the first argument of $`q`. No hypothesis on $`q` is needed.
 
-This is the linear algebra behind the classical argument that a multiplicative map
-`f : A → B` of graded algebras satisfying Poincaré duality, which is an isomorphism in the top
-degree `n`, is a split injection in every degree: take `U = Aⁱ`, `U' = Aⁿ⁻ⁱ`, `V = Bⁱ`, `V' = Bⁿ⁻ⁱ`,
-let `p` and `q` be the products into the top degree, `a` and `b` the components of `f`, and `φ`
-the component of `f` in degree `n`. Then `Bⁱ = f(Aⁱ) ⊕ f(Aⁿ⁻ⁱ)^⊥`. For scalar pairings
-(`W = W'` the base ring) and `φ = c • id` with `c` a unit, this is the familiar form
-`q (a x) (b y) = c * p x y`. The equivariant version, where the decomposition is one of
-subrepresentations, is `Representation.IntertwiningMap.isCompl_range_ker_lcomp_comp`.
+This is the linear algebra behind the classical argument that a multiplicative map $`f : A \to B` of
+graded algebras satisfying Poincaré duality, which is an isomorphism in the top degree $`n`, is a
+split injection in every degree: take $`U = A^i`, $`U' = A^{n-i}`, $`V = B^i`, $`V' = B^{n-i}`, let
+$`p` and $`q` be the products into the top degree, $`a` and $`b` the components of $`f`, and
+$`\varphi` the component of $`f` in degree $`n`. Then $`B^i = f(A^i) \oplus f(A^{n-i})^{\perp}`. For
+scalar pairings ($`W = W'` the base ring) and $`\varphi = c \cdot id` with $`c` a unit, this is the
+familiar form $`q(a(x), b(y)) = c \cdot p(x, y)`. The equivariant version, where the decomposition
+is one of subrepresentations, is
+{name (scope := "TauCeti.RepresentationTheory.Intertwining.Splitting")}`Representation.IntertwiningMap.isCompl_range_ker_lcomp_comp`.
 
 ## Main results
 
-* `LinearMap.compl₂_comp_eq_compl₁₂`: `q.compl₂ b ∘ₗ a = q.compl₁₂ a b`.
-* `LinearMap.injective_left_of_compl₁₂_eq_compr₂`,
-  `LinearMap.injective_right_of_compl₁₂_eq_compr₂`: the maps `a` and `b` are injective.
-* `LinearMap.isCompl_range_ker_compl₂_of_compl₁₂_eq_compr₂`: the range of `a` and the
-  annihilator `ker (q.compl₂ b)` are complementary.
+* {forward}`LinearMap.compl₂_comp_eq_compl₁₂`: {name}`LinearMap.compl₂` of $`q` and $`b`,
+  composed with $`a`, is {name}`LinearMap.compl₁₂` of $`q`, $`a` and $`b`.
+* {forward}`LinearMap.injective_left_of_compl₁₂_eq_compr₂`,
+  {forward}`LinearMap.injective_right_of_compl₁₂_eq_compr₂`: the maps $`a` and $`b` are injective.
+* {forward}`LinearMap.isCompl_range_ker_compl₂_of_compl₁₂_eq_compr₂`: the range of $`a` and the
+  annihilator (the kernel of {name}`LinearMap.compl₂` of $`q` and $`b`) are complementary.
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), conclusion of the proof of
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), conclusion of the proof of
   Theorem 9.6.
 -/
 
@@ -49,7 +57,7 @@ namespace LinearMap
 
 open Function
 
-/-- Precomposing `q.compl₂ b` with `a` is `q.compl₁₂ a b`. -/
+/-- Precomposing {lean}`q.compl₂ b` with {lean}`a` is {lean}`q.compl₁₂ a b`. -/
 theorem compl₂_comp_eq_compl₁₂ {R₁ R₂ M N P Q Q' : Type*} [Semiring R₁] [Semiring R₂]
     [AddCommMonoid M] [Module R₁ M] [AddCommMonoid N] [Module R₂ N]
     [AddCommMonoid P] [Module R₁ P] [Module R₂ P] [SMulCommClass R₂ R₁ P]
@@ -66,14 +74,16 @@ variable {R U U' V V' W W' : Type*} [CommSemiring R]
   [AddCommMonoid W] [Module R W] [AddCommMonoid W'] [Module R W']
   {p : U →ₗ[R] U' →ₗ[R] W} {q : V →ₗ[R] V' →ₗ[R] W'} {a : U →ₗ[R] V} {b : U' →ₗ[R] V'}
 
-/-- If `q (a x) (b y) = φ (p x y)` with `p` and `φ` injective, then `a` is injective. -/
+/-- If $`q(a(x), b(y)) = \varphi(p(x, y))` with {lean}`p` and {lean}`φ` injective, then {lean}`a` is
+injective. -/
 theorem injective_left_of_compl₁₂_eq_compr₂ {φ : W →ₗ[R] W'} (h : q.compl₁₂ a b = p.compr₂ φ)
     (hp : Injective p) (hφ : Injective φ) : Injective a := by
   refine Injective.of_comp (f := q.compl₂ b) ?_
   rw [← coe_comp, compl₂_comp_eq_compl₁₂, h]
   exact injective_compr₂_of_injective p φ hp hφ
 
-/-- If `q (a x) (b y) = φ (p x y)` with `p.flip` and `φ` injective, then `b` is injective. -/
+/-- If $`q(a(x), b(y)) = \varphi(p(x, y))` with {lean}`p.flip` and {lean}`φ` injective, then
+{lean}`b` is injective. -/
 theorem injective_right_of_compl₁₂_eq_compr₂ {φ : W →ₗ[R] W'} (h : q.compl₁₂ a b = p.compr₂ φ)
     (hp : Injective p.flip) (hφ : Injective φ) : Injective b :=
   injective_left_of_compl₁₂_eq_compr₂ (q := q.flip) (a := b) (b := a)
@@ -89,9 +99,10 @@ variable {R U U' V V' W W' : Type*} [CommRing R]
   [AddCommGroup W] [Module R W] [AddCommGroup W'] [Module R W']
   {p : U →ₗ[R] U' →ₗ[R] W} {q : V →ₗ[R] V' →ₗ[R] W'} {a : U →ₗ[R] V} {b : U' →ₗ[R] V'}
 
-/-- **Splitting along a perfect pairing.** If `q (a x) (b y) = φ (p x y)`, where `p` is bijective
-onto `U' →ₗ W` and `φ` is a linear isomorphism, then the range of `a` is complementary to the
-annihilator `{v | ∀ y, q v (b y) = 0}` of the range of `b`. -/
+/-- *Splitting along a perfect pairing.* If $`q(a(x), b(y)) = \varphi(p(x, y))`, where {lean}`p` is
+bijective onto the linear maps from $`U'` to $`W` and {lean}`φ` is a linear isomorphism, then the
+range of {lean}`a` is complementary to the annihilator {lean}`{v | ∀ y, q v (b y) = 0}` of the range
+of {lean}`b`. -/
 theorem isCompl_range_ker_compl₂_of_compl₁₂_eq_compr₂ {φ : W ≃ₗ[R] W'}
     (h : q.compl₁₂ a b = p.compr₂ φ.toLinearMap) (hp : Bijective p) :
     IsCompl (range a) (ker (q.compl₂ b)) := by

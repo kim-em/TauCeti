@@ -12,56 +12,66 @@ public import Mathlib.RingTheory.Norm.Transitivity
 
 import Mathlib.Analysis.InnerProductSpace.TwoDim
 import TauCeti.LinearAlgebra.Complex.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real determinants of complex and real-linear maps
 
 The real determinant of a real-linear endomorphism of the complex plane is the two-by-two
-determinant of its values at `1` and `I` in the basis `(1,I)`.
+determinant of its values at $`1` and $`I` in the basis $`(1,I)`.
 
 The real determinant of a complex-linear endomorphism of a complex module is the squared modulus
-of its complex determinant (`LinearMap.det_restrictScalars_eq_normSq`). In particular it is
+of its complex determinant ({forward}`LinearMap.det_restrictScalars_eq_normSq`). In particular it is
 nonnegative, and positive for complex-linear automorphisms; this is why complex-linear maps
 preserve real orientations. On a finite-dimensional complex vector space it is positive exactly
 for the injective complex-linear endomorphisms
-(`LinearMap.det_restrictScalars_pos_iff_injective`).
+({forward}`LinearMap.det_restrictScalars_pos_iff_injective`).
 
-Two complex numbers `ω₁`, `ω₂` are linearly independent over `ℝ` exactly when their real
-determinant, the oriented area `Im (conj ω₁ ω₂)` of the parallelogram they span, is nonzero
-(`TauCeti.linearIndependent_pair_iff_im_conj_mul_ne_zero`). Passing to the real combinations
-`a ω₁ + b ω₂`, `c ω₁ + d ω₂` multiplies this oriented area by the determinant `a d - b c`
-(`TauCeti.im_conj_ofReal_mul_add_mul_ofReal_mul_add`), so a change of basis with nonzero
-determinant keeps the pair independent
-(`TauCeti.im_conj_ofReal_mul_add_mul_ofReal_mul_add_ne_zero`). Oriented areas also give the
-coordinates of any `x` in the frame `u, v` (`TauCeti.im_mul_conj_mul`).
+Two complex numbers $`\omega_1`, $`\omega_2` are linearly independent over $`\mathbb{R}` exactly
+when their real determinant, the oriented area
+$`\operatorname{Im}(\operatorname{conj}(\omega_1, \omega_2))` of the parallelogram they span, is
+nonzero ({forward}`TauCeti.linearIndependent_pair_iff_im_conj_mul_ne_zero`). Passing to the real
+combinations $`a \omega_1 + b \omega_2`, $`c \omega_1 + d \omega_2` multiplies this oriented area by
+the determinant $`a d - b c` ({forward}`TauCeti.im_conj_ofReal_mul_add_mul_ofReal_mul_add`), so a
+change of basis with nonzero determinant keeps the pair independent
+({forward}`TauCeti.im_conj_ofReal_mul_add_mul_ofReal_mul_add_ne_zero`). Oriented areas also give the
+coordinates of any $`x` in the frame $`u, v` ({forward}`TauCeti.im_mul_conj_mul`).
 
-For a real-linear map `L : E → ℂ` on a complex module, the oriented area
-`Im (conj (L ξ) L (I • ξ))` is the real determinant of `w ↦ L (w • ξ)`, the restriction of `L` to
-the complex line through `ξ`. If `L` is onto and its kernel is not a complex subspace, this area
-is negative for some `ξ` (`TauCeti.exists_im_conj_mul_apply_I_smul_neg`). For a real-linear map
-`L` of `ℂ` itself, the oriented area of the images of `c` and `I c` is `det L` times `|c|²`
-(`LinearMap.im_conj_apply_mul_apply_I_mul`). Consequently, if `E` is split into two copies of `ℂ`
-by `Du` and `W` intertwining `I` with some `J₀`, a real-linear `L : E → ℂ` vanishing on the line
-`Du` whose oriented area at some vector is positive has positive determinant on the normal
-line `W` (`TauCeti.det_comp_pos_of_im_conj_mul_pos`).
+For a real-linear map $`L : E \to \mathbb{C}` on a complex module, the oriented area
+$`\operatorname{Im}(\operatorname{conj}(L(\xi), L, I \cdot \xi))` is the real determinant of
+$`w \mapsto L (w \cdot \xi)`, the restriction of $`L` to the complex line through $`\xi`. If $`L` is
+onto and its kernel is not a complex subspace, this area is negative for some $`\xi`
+({forward}`TauCeti.exists_im_conj_mul_apply_I_smul_neg`). For a real-linear map $`L` of
+$`\mathbb{C}` itself, the oriented area of the images of $`c` and $`I c` is $`\det L` times $`|c|^2`
+({forward}`LinearMap.im_conj_apply_mul_apply_I_mul`). Consequently, if $`E` is split into two copies
+of $`\mathbb{C}` by $`\mathit{Du}` and $`W` intertwining $`I` with some $`J_0`, a real-linear
+$`L : E \to \mathbb{C}` vanishing on the line $`\mathit{Du}` whose oriented area at some vector is
+positive has positive determinant on the normal line $`W`
+({forward}`TauCeti.det_comp_pos_of_im_conj_mul_pos`).
 
 ## Provenance
 
-`TauCeti.im_mul_conj_mul` is adapted from `New.riemannForm_periods_mul_eq_sub` (file
-`src/Lib/CM/Sigma/Basic.lean`) in grh-lean (https://github.com/lsernau/grh-lean, commit `72fead1`,
-Apache 2.0, Copyright 2026 Anthropic, PBC). There it is stated for the Riemann form of a period
-pair; here it is the underlying identity for arbitrary `u, v, x ∈ ℂ`.
+{forward}`TauCeti.im_mul_conj_mul` is adapted from the source's lemma on the Riemann form of a
+period pair (file [src/Lib/CM/Sigma/Basic.lean][Basic]) in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). There it is stated for the Riemann form of a period pair; here it is the underlying
+identity for arbitrary $`u, v, x \in \mathbb{C}`.
 
-`TauCeti.linearIndependent_pair_iff_im_conj_mul_ne_zero` specialises Mathlib's basis-determinant
-criterion `Module.Basis.is_basis_iff_det` to `Complex.basisOneI`, identifying that determinant with
-Mathlib's oriented area `Complex.areaForm`.
+{forward}`TauCeti.linearIndependent_pair_iff_im_conj_mul_ne_zero` specialises Mathlib's
+basis-determinant criterion {name}`Module.Basis.is_basis_iff_det` to {name}`Complex.basisOneI`,
+identifying that determinant with Mathlib's oriented area {name}`Complex.areaForm`.
+
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/Basic.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace LinearMap
 
-/-- The real determinant of a map on the complex plane, expressed in the basis `(1,I)`. -/
+/-- The real determinant of a map on the complex plane, expressed in the basis $`(1,I)`. -/
 theorem det_complex (L : ℂ →ₗ[ℝ] ℂ) :
     L.det = (L 1).re * (L Complex.I).im - (L Complex.I).re * (L 1).im := by
   rw [← LinearMap.det_toMatrix Complex.basisOneI, Matrix.det_fin_two]
@@ -119,8 +129,9 @@ open Complex ComplexConjugate
 
 attribute [local instance] Complex.finrank_real_complex_fact
 
-/-- Two complex numbers `ω₁`, `ω₂` are linearly independent over `ℝ` exactly when the oriented
-area `Im (conj ω₁ ω₂)` of the parallelogram they span is nonzero. -/
+/-- Two complex numbers {lean}`ω₁`, {lean}`ω₂` are linearly independent over $`\mathbb{R}` exactly
+when the oriented area $`\operatorname{Im}(\operatorname{conj}(\omega_1, \omega_2))` of the
+parallelogram they span is nonzero. -/
 theorem linearIndependent_pair_iff_im_conj_mul_ne_zero {ω₁ ω₂ : ℂ} :
     LinearIndependent ℝ ![ω₁, ω₂] ↔ (conj ω₁ * ω₂).im ≠ 0 := by
   -- The basis-determinant criterion `Module.Basis.is_basis_iff_det` for `Complex.basisOneI`,
@@ -133,18 +144,20 @@ theorem linearIndependent_pair_iff_im_conj_mul_ne_zero {ω₁ ω₂ : ℂ} :
   exact fun h ↦ h.span_eq_top_of_card_eq_finrank (by simp)
 
 /-- Swapping which factor is conjugated negates the imaginary part:
-`Im (u conj v) = -Im (conj u v)`. -/
+$`\operatorname{Im}(u \operatorname{conj}(v)) = -\operatorname{Im}(\operatorname{conj}(u) v)`. -/
 theorem im_mul_conj_eq_neg_im_conj_mul (u v : ℂ) : (u * conj v).im = -(conj u * v).im := by
   rw [← conj_im, map_mul, conj_conj]
 
-/-- **Coordinates by oriented areas.** For `u, v, x ∈ ℂ`:
-`Im (u conj v) x = Im (x conj v) u - Im (x conj u) v`. -/
+/-- *Coordinates by oriented areas.* For $`u, v, x \in \mathbb{C}`:
+$`\operatorname{Im}(u \operatorname{conj}(v)) x = \operatorname{Im}(x \operatorname{conj}(v)) u - \operatorname{Im}(x \operatorname{conj}(u)) v`.
+-/
 theorem im_mul_conj_mul (u v x : ℂ) :
     ((u * conj v).im : ℂ) * x = (x * conj v).im * u - (x * conj u).im * v := by
   apply Complex.ext <;> simp <;> ring
 
-/-- **The orientation of a change of basis.** For real numbers `a, b, c, d`,
-`Im (conj (a ω₁ + b ω₂) (c ω₁ + d ω₂)) = (a d - b c) Im (conj ω₁ ω₂)`. -/
+/-- *The orientation of a change of basis.* For real numbers $`a, b, c, d`,
+$`\operatorname{Im}(\operatorname{conj}(a \omega_1 + b \omega_2) (c \omega_1 + d \omega_2)) = (a d - b c) \operatorname{Im}(\operatorname{conj}(\omega_1) \omega_2)`.
+-/
 theorem im_conj_ofReal_mul_add_mul_ofReal_mul_add {ω₁ ω₂ : ℂ} (a b c d : ℝ) :
     (conj (a * ω₁ + b * ω₂) * (c * ω₁ + d * ω₂)).im = (a * d - b * c) * (conj ω₁ * ω₂).im := by
   simp only [← real_smul]
@@ -154,9 +167,10 @@ theorem im_conj_ofReal_mul_add_mul_ofReal_mul_add {ω₁ ω₂ : ℂ} (a b c d :
   rw [Complex.orientation.areaForm_swap ω₂ ω₁]
   ring
 
-/-- **A change of basis keeps a basis linearly independent.** If `ω₁, ω₂` are linearly
-independent over `ℝ` and the real numbers `a, b, c, d` satisfy `a d - b c ≠ 0`, then
-`a ω₁ + b ω₂` and `c ω₁ + d ω₂` are linearly independent over `ℝ`. -/
+/-- *A change of basis keeps a basis linearly independent.* If $`\omega_1, \omega_2` are linearly
+independent over $`\mathbb{R}` and the real numbers $`a, b, c, d` satisfy $`a d - b c \ne 0`, then
+$`a \omega_1 + b \omega_2` and $`c \omega_1 + d \omega_2` are linearly independent over
+$`\mathbb{R}`. -/
 theorem im_conj_ofReal_mul_add_mul_ofReal_mul_add_ne_zero {ω₁ ω₂ : ℂ}
     (hω : (conj ω₁ * ω₂).im ≠ 0) {a b c d : ℝ} (hdet : a * d - b * c ≠ 0) :
     (conj (a * ω₁ + b * ω₂) * (c * ω₁ + d * ω₂)).im ≠ 0 := by
@@ -167,10 +181,12 @@ section RealLinear
 
 variable {E : Type*} [AddCommGroup E] [Module ℂ E] [Module ℝ E] [IsScalarTower ℝ ℂ E]
 
-/-- **A real-linear map onto `ℂ` whose kernel is not a complex subspace reverses a complex line.**
-Let `L : E → ℂ` be real-linear and onto, and let `k` be a vector of its kernel with `L (I • k) ≠ 0`.
-Then some `ξ` has negative oriented area `Im (conj (L ξ) L (I • ξ)) < 0`: the restriction of `L`
-to the complex line through `ξ`, the map `w ↦ L (w • ξ)`, reverses the orientation of `ℂ`. -/
+/-- *A real-linear map onto $`\mathbb{C}` whose kernel is not a complex subspace reverses a complex
+line.* Let $`L : E \to \mathbb{C}` be real-linear and onto, and let {lean}`k` be a vector of its
+kernel with {lean}`L (I • k) ≠ 0`. Then some $`\xi` has negative oriented area
+$`\operatorname{Im}(\operatorname{conj}(L(\xi), L, I \cdot \xi)) < 0`: the restriction of {lean}`L`
+to the complex line through $`\xi`, the map $`w \mapsto L (w \cdot \xi)`, reverses the orientation
+of $`\mathbb{C}`. -/
 theorem exists_im_conj_mul_apply_I_smul_neg {L : E →ₗ[ℝ] ℂ} (hL : Function.Surjective L) {k : E}
     (hk : L k = 0) (hIk : L (I • k) ≠ 0) : ∃ ξ, (conj (L ξ) * L (I • ξ)).im < 0 := by
   -- Along `ξ = k + t η`, with `L η = I L (I • k)`, the oriented area is
@@ -210,9 +226,10 @@ namespace LinearMap
 
 open Complex ComplexConjugate
 
-/-- **The oriented area of the image of a complex line.** For a real-linear map `L` of the complex
-plane and `c ∈ ℂ`, the oriented area `Im (conj (L c) L (I c))` of the images of `c` and `I c` is
-`det L` times `|c|²`. -/
+/-- *The oriented area of the image of a complex line.* For a real-linear map {lean}`L` of the
+complex plane and $`c \in \mathbb{C}`, the oriented area
+$`\operatorname{Im}(\operatorname{conj}(L(c), L, I(c)))` of the images of {lean}`c` and $`I c` is
+$`\det L` times $`|c|^2`. -/
 theorem im_conj_apply_mul_apply_I_mul (L : ℂ →ₗ[ℝ] ℂ) (c : ℂ) :
     (conj (L c) * L (I * c)).im = L.det * normSq c := by
   -- Write `c` and `I c` in the basis `(1, I)` and change the basis of the pair `(L 1, L I)`.
@@ -234,11 +251,13 @@ namespace TauCeti
 
 open Complex ComplexConjugate
 
-/-- **The orientation of the normal part of a map vanishing on a line.** Let `Du, W : ℂ → E` be
-real-linear with `(s, c) ↦ Du s + W c` onto and carrying multiplication by `I` to `J₀`. If a
-real-linear `L : E → ℂ` vanishes on the line `Du` and carries `n` and `J₀ n` to a positive basis
-of `ℂ`, `Im (conj (L n) L (J₀ n)) > 0`, for some `n` (necessarily off that line), then its normal
-part `L ∘ W` preserves orientation. -/
+/-- *The orientation of the normal part of a map vanishing on a line.* Let
+$`\mathit{Du}, W : \mathbb{C} \to E` be real-linear with {lean}`fun ((s, c) : ℂ × ℂ) => Du s + W c`
+onto and carrying multiplication by {name}`I` to {lean}`J₀`. If a real-linear
+$`L : E \to \mathbb{C}` vanishes on the line {lean}`Du` and carries {lean}`n` and {lean}`J₀ n` to a
+positive basis of $`\mathbb{C}`, $`\operatorname{Im}(\operatorname{conj}(L(n), L, J_0(n))) > 0`, for
+some {lean}`n` (necessarily off that line), then its normal part $`L \circ W` preserves orientation.
+-/
 theorem det_comp_pos_of_im_conj_mul_pos {E : Type*} [AddCommGroup E] [Module ℝ E]
     {Du W : ℂ →ₗ[ℝ] E} {J₀ : E →ₗ[ℝ] E} (hDuW : Function.Surjective (Du.coprod W))
     (hJ : ∀ p : ℂ × ℂ, Du.coprod W (I • p) = J₀ (Du.coprod W p)) {L : E →ₗ[ℝ] ℂ}

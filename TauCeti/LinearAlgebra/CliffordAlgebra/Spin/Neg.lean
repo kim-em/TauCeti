@@ -15,45 +15,53 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Center
 import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Generators
 import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.EvenUnitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Spin groups of a quadratic form and of its negative
 
-Mathlib's `CliffordAlgebra.evenEquivEvenNeg` identifies the even Clifford algebras of `Q` and
-`-Q`; it sends a product of two vectors `ι Q a * ι Q b` to `-(ι (-Q) a * ι (-Q) b)`. When `2` is
-invertible, this file restricts that equivalence to a group isomorphism
-`CliffordAlgebra.spinGroupEquivNeg Q : spinGroup Q ≃* spinGroup (-Q)`. Both Spin groups act on the
-common underlying module, and the isomorphism preserves these actions on the nose. It also
-sends the central element `-1` to `-1`.
+Mathlib's {name}`CliffordAlgebra.evenEquivEvenNeg` identifies the even Clifford algebras of $`Q` and
+$`-Q`; it sends a product of two vectors $`\iota(Q, a) \cdot \iota(Q, b)` to
+$`-(\iota(-Q, a) \cdot \iota(-Q, b))`. When $`2` is invertible, this file restricts that equivalence
+to a group isomorphism (a {name}`MulEquiv`) {forward}`CliffordAlgebra.spinGroupEquivNeg` from
+{name}`spinGroup` of $`Q` to {name}`spinGroup` of $`-Q`. Both Spin groups act on the common
+underlying module, and the isomorphism preserves these actions on the nose. It
+also sends the central element $`-1` to $`-1`.
 
 Over the reals this compares a Spin group built from a positive-definite form with the Clifford
-algebra of the negative-definite form, in which vectors satisfy `c(v)² = -|v|²`. There is no
-algebra isomorphism between the full Clifford algebras of `Q` and `-Q` in general, so the comparison
-necessarily passes through the even subalgebras. After extension of scalars to an algebra
-containing a square root `u` of `-1`, such as `ℂ`, the full algebras are identified by
-`CliffordAlgebra.equivNeg`, `ι m ↦ u • ι m`; on scalar-extended Spin elements it agrees with
-`CliffordAlgebra.spinGroupEquivNeg`.
+algebra of the negative-definite form, in which vectors satisfy $`c(v)^2 = -|v|^2`. There is no
+algebra isomorphism between the full Clifford algebras of $`Q` and $`-Q` in general, so the
+comparison necessarily passes through the even subalgebras. After extension of scalars to an algebra
+containing a square root $`u` of $`-1`, such as $`\mathbb{C}`, the full algebras are identified by
+{name}`CliffordAlgebra.equivNeg`, $`\iota m \mapsto u \cdot \iota m`; on scalar-extended Spin
+elements it agrees with {forward}`CliffordAlgebra.spinGroupEquivNeg`.
 
 A Spin element is a product of an even number of vectors of invertible norm
-(`CliffordAlgebra.exists_even_length_list_of_spinGroup`). The same vectors, read in the Clifford
-algebra of `-Q`, conjugate vectors in the same way, which is what identifies the two actions.
+({name}`CliffordAlgebra.exists_even_length_list_of_spinGroup`). The same vectors, read in the
+Clifford algebra of $`-Q`, conjugate vectors in the same way, which is what identifies the two
+actions.
 
 ## Main results
 
-* `CliffordAlgebra.spinGroupEquivNeg`: the group isomorphism `spinGroup Q ≃* spinGroup (-Q)`.
-* `CliffordAlgebra.coe_spinGroupEquivNeg_apply`: its Clifford value is `evenEquivEvenNeg`.
-* `CliffordAlgebra.coe_spinGroupEquivNeg_apply_of_coe_eq_ι_mul_ι`: a product of two vectors
-  `ι Q a * ι Q b` goes to `-(ι (-Q) a * ι (-Q) b)`.
-* `CliffordAlgebra.spinVectorAction_spinGroupEquivNeg`: the isomorphism preserves the vector
-  actions.
-* `CliffordAlgebra.spinGroupEquivNeg_negOne`: the isomorphism sends `-1` to `-1`.
-* `CliffordAlgebra.equivNeg_spinGroupBaseChange`: after extension of scalars to an algebra
-  containing `u` with `u * u = -1`, the full-algebra isomorphism `CliffordAlgebra.equivNeg`
-  restricts on Spin elements to the scalar extension of `spinGroupEquivNeg`.
+* {forward}`CliffordAlgebra.spinGroupEquivNeg`: the group isomorphism (a
+  {name}`MulEquiv`) from {name}`spinGroup` of $`Q` to {name}`spinGroup` of $`-Q`.
+* {forward}`CliffordAlgebra.coe_spinGroupEquivNeg_apply`: its Clifford value is
+  {name (full := CliffordAlgebra.evenEquivEvenNeg)}`evenEquivEvenNeg`.
+* {forward}`CliffordAlgebra.coe_spinGroupEquivNeg_apply_of_coe_eq_ι_mul_ι`: a product of two vectors
+  $`\iota(Q, a) \cdot \iota(Q, b)` goes to $`-(\iota(-Q, a) \cdot \iota(-Q, b))`.
+* {forward}`CliffordAlgebra.spinVectorAction_spinGroupEquivNeg`: the isomorphism preserves the
+  vector actions.
+* {forward}`CliffordAlgebra.spinGroupEquivNeg_negOne`: the isomorphism sends $`-1` to $`-1`.
+* {forward}`CliffordAlgebra.equivNeg_spinGroupBaseChange`: after extension of scalars to an algebra
+  containing $`u` with $`u \cdot u = -1`, the full-algebra isomorphism
+  {name}`CliffordAlgebra.equivNeg` restricts on Spin elements to the scalar extension of
+  {forward (full := CliffordAlgebra.spinGroupEquivNeg)}`spinGroupEquivNeg`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §§1–3.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §§1–3.
 -/
 
 public section
@@ -71,7 +79,7 @@ section Products
 variable {Q : QuadraticForm R M}
 
 /-- A product of vectors of invertible norm moves a vector past itself in the same way in the
-Clifford algebras of `Q` and of `-Q`. -/
+Clifford algebras of {lean}`Q` and of $`-Q`. -/
 private theorem exists_prod_map_ι_mul_ι_eq (l : List M) (hl : ∀ v ∈ l, IsUnit (Q v)) (m : M) :
     ∃ w : M, (l.map (ι Q)).prod * ι Q m = ι Q w * (l.map (ι Q)).prod ∧
       (l.map (ι (-Q))).prod * ι (-Q) m = ι (-Q) w * (l.map (ι (-Q))).prod := by
@@ -93,7 +101,7 @@ private theorem exists_prod_map_ι_mul_ι_eq (l : List M) (hl : ∀ v ∈ l, IsU
 variable [Invertible (2 : R)]
 
 /-- Every Spin element is a product of vectors of invertible norm, and its image under
-`evenEquivEvenNeg` is the same product in the Clifford algebra of `-Q`, up to sign. -/
+{name}`evenEquivEvenNeg` is the same product in the Clifford algebra of $`-Q`, up to sign. -/
 private theorem exists_list_of_spinGroup (x : spinGroup Q) :
     ∃ l : List M, (∀ v ∈ l, IsUnit (Q v)) ∧ (x : CliffordAlgebra Q) = (l.map (ι Q)).prod ∧
       (evenEquivEvenNeg Q (spinGroupToEven Q x) : CliffordAlgebra (-Q)) =
@@ -103,8 +111,8 @@ private theorem exists_list_of_spinGroup (x : spinGroup Q) :
   have hx' : spinGroupToEven Q x = ⟨_, h⟩ := Subtype.ext (by simp [hx])
   exact ⟨l, hl, hx, by rw [hx', coe_evenEquivEvenNeg_prod_map_ι l heven h]⟩
 
-/-- The image of a Spin element under `evenEquivEvenNeg` lies in the Spin group of `-Q`. Stated for
-any `Q'` equal to `-Q`, so that it also covers the inverse direction. -/
+/-- The image of a Spin element under {name}`evenEquivEvenNeg` lies in the Spin group of $`-Q`.
+Stated for any {lean}`Q'` equal to $`-Q`, so that it also covers the inverse direction. -/
 private theorem coe_evenToNeg_mem_spinGroup (Q' : QuadraticForm R M) (h : Q' = -Q)
     (x : spinGroup Q) :
     (evenToNeg Q Q' h (spinGroupToEven Q x) : CliffordAlgebra Q') ∈ spinGroup Q' := by
@@ -141,9 +149,10 @@ end Products
 
 variable (Q : QuadraticForm R M) [Invertible (2 : R)]
 
-/-- The Spin groups of `Q` and `-Q` are isomorphic, through Mathlib's identification
-`evenEquivEvenNeg` of their even Clifford algebras. A product of two vectors `ι Q a * ι Q b` goes to
-`-(ι (-Q) a * ι (-Q) b)`, and the vector actions agree. -/
+/-- The Spin groups of {lean}`Q` and $`-Q` are isomorphic, through Mathlib's identification
+{name}`evenEquivEvenNeg` of their even Clifford algebras. A product of two vectors
+$`\iota(Q, a) \cdot \iota(Q, b)` goes to $`-(\iota(-Q, a) \cdot \iota(-Q, b))`, and the vector
+actions agree. -/
 def spinGroupEquivNeg : spinGroup Q ≃* spinGroup (-Q) where
   toFun x := ⟨evenEquivEvenNeg Q (spinGroupToEven Q x), by
     rw [evenEquivEvenNeg_apply]
@@ -159,27 +168,29 @@ def spinGroupEquivNeg : spinGroup Q ≃* spinGroup (-Q) where
       coe_spinGroupToEven_apply])
   map_mul' x y := Subtype.ext (by simp only [map_mul, Subalgebra.coe_mul, Submonoid.coe_mul])
 
-/-- The Clifford value of `spinGroupEquivNeg Q x` is the image of `x` under `evenEquivEvenNeg`. -/
+/-- The Clifford value of {lean}`spinGroupEquivNeg Q x` is the image of {lean}`x` under
+{name}`evenEquivEvenNeg`. -/
 @[simp]
 theorem coe_spinGroupEquivNeg_apply (x : spinGroup Q) :
     (spinGroupEquivNeg Q x : CliffordAlgebra (-Q)) = evenEquivEvenNeg Q (spinGroupToEven Q x) :=
   (rfl)
 
-/-- The Clifford value of the inverse isomorphism is given by the inverse of `evenEquivEvenNeg`. -/
+/-- The Clifford value of the inverse isomorphism is given by the inverse of
+{name}`evenEquivEvenNeg`. -/
 @[simp]
 theorem coe_spinGroupEquivNeg_symm_apply (y : spinGroup (-Q)) :
     ((spinGroupEquivNeg Q).symm y : CliffordAlgebra Q) =
       (evenEquivEvenNeg Q).symm (spinGroupToEven (-Q) y) :=
   (rfl)
 
-/-- On even parts, `spinGroupEquivNeg` is `evenEquivEvenNeg`. -/
+/-- On even parts, {name}`spinGroupEquivNeg` is {name}`evenEquivEvenNeg`. -/
 @[simp]
 theorem spinGroupToEven_spinGroupEquivNeg (x : spinGroup Q) :
     spinGroupToEven (-Q) (spinGroupEquivNeg Q x) = evenEquivEvenNeg Q (spinGroupToEven Q x) :=
   Subtype.ext (by rw [coe_spinGroupToEven_apply, coe_spinGroupEquivNeg_apply])
 
-/-- A Spin element that is a product of two vectors `ι Q a * ι Q b` goes to the negative of the
-corresponding product `-(ι (-Q) a * ι (-Q) b)`. -/
+/-- A Spin element that is a product of two vectors {lean}`ι Q a * ι Q b` goes to the negative of
+the corresponding product {lean}`-(ι (-Q) a * ι (-Q) b)`. -/
 theorem coe_spinGroupEquivNeg_apply_of_coe_eq_ι_mul_ι {x : spinGroup Q} {a b : M}
     (hx : (x : CliffordAlgebra Q) = ι Q a * ι Q b) :
     (spinGroupEquivNeg Q x : CliffordAlgebra (-Q)) = -(ι (-Q) a * ι (-Q) b) := by
@@ -188,8 +199,8 @@ theorem coe_spinGroupEquivNeg_apply_of_coe_eq_ι_mul_ι {x : spinGroup Q} {a b :
   rw [coe_spinGroupEquivNeg_apply, h, evenEquivEvenNeg_apply, evenToNeg_ι, NegMemClass.coe_neg,
     coe_even_ι_bilin]
 
-/-- The isomorphism `spinGroupEquivNeg` preserves the vector actions: the Spin elements of `Q` and
-of `-Q` that correspond act by the same linear automorphism of the common module. -/
+/-- The isomorphism {name}`spinGroupEquivNeg` preserves the vector actions: the Spin elements of
+{lean}`Q` and of $`-Q` that correspond act by the same linear automorphism of the common module. -/
 @[simp]
 theorem spinVectorAction_spinGroupEquivNeg (x : spinGroup Q) :
     spinVectorAction (-Q) (spinGroupEquivNeg Q x) = spinVectorAction Q x := by
@@ -200,7 +211,7 @@ theorem spinVectorAction_spinGroupEquivNeg (x : spinGroup Q) :
     spinVectorAction_eq_of_mul_ι_eq (-Q) _ (by
       rw [coe_spinGroupEquivNeg_apply, hy, smul_mul_assoc, h₂, mul_smul_comm])]
 
-/-- The isomorphism `spinGroupEquivNeg` sends the central element `-1` to `-1`. -/
+/-- The isomorphism {name}`spinGroupEquivNeg` sends the central element $`-1` to $`-1`. -/
 @[simp]
 theorem spinGroupEquivNeg_negOne {K : Type*} [Field K] [Module K M] [Invertible (2 : K)]
     (Q : QuadraticForm K M) (hQ : Q ≠ 0) :
@@ -212,12 +223,12 @@ theorem spinGroupEquivNeg_negOne {K : Type*} [Field K] [Module K M] [Invertible 
   rw [coe_spinGroupEquivNeg_apply, h, map_neg, map_one, spinGroup.coe_negOne, NegMemClass.coe_neg,
     OneMemClass.coe_one]
 
-/-- After extension of scalars to an algebra `A` containing `u` with `u * u = -1`, the full-algebra
-isomorphism `CliffordAlgebra.equivNeg` of the extended Clifford algebras of `Q` and `-Q`, which
-sends `ι m` to `u • ι m`, restricts on scalar-extended Spin elements to the scalar extension of
-`spinGroupEquivNeg`. Over `ℂ`, this compares `v ↦ i v` with the real comparison of the Spin groups
-of `Q` and `-Q`; on a product of two vectors both carry the sign of
-`coe_spinGroupEquivNeg_apply_of_coe_eq_ι_mul_ι`. -/
+/-- After extension of scalars to an algebra {lean}`A` containing {lean}`u` with $`u \cdot u = -1`,
+the full-algebra isomorphism {name}`CliffordAlgebra.equivNeg` of the extended Clifford algebras of
+{lean}`Q` and $`-Q`, which sends $`\iota m` to $`u \cdot \iota m`, restricts on scalar-extended Spin
+elements to the scalar extension of {name}`spinGroupEquivNeg`. Over $`\mathbb{C}`, this compares
+$`v \mapsto i v` with the real comparison of the Spin groups of {lean}`Q` and $`-Q`; on a product of
+two vectors both carry the sign of {name}`coe_spinGroupEquivNeg_apply_of_coe_eq_ι_mul_ι`. -/
 theorem equivNeg_spinGroupBaseChange {A : Type*} [CommRing A] [Algebra R A] {u : A}
     (hu : u * u = -1) (x : spinGroup Q) :
     equivNeg (Q.baseChange A) ((-Q).baseChange A) (QuadraticForm.baseChange_neg Q) hu

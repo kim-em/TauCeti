@@ -10,29 +10,35 @@ public import Mathlib.RingTheory.MatrixAlgebra
 public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.OneOne
 public import TauCeti.LinearAlgebra.CliffordAlgebra.SignSwitch
 public import TauCeti.LinearAlgebra.Matrix.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic Bott periodicity for real Clifford algebras
 
-This file proves the `(1, 1)` periodicity step for Clifford algebras: adding one positive and one
+This file proves the $`(1, 1)` periodicity step for Clifford algebras: adding one positive and one
 negative generator is equivalent to tensoring with two-by-two real matrices. It also derives the
-signature-switch recurrence `Cliff(p + 2, q) ≅ Cliff(q, p) ⊗ M₂(ℝ)` from
-`CliffordAlgebra.signSwitchEquiv`.
+signature-switch recurrence
+$`\operatorname{Cliff}(p + 2, q) \cong \operatorname{Cliff}(q, p) \otimes M_2(\mathbb{R})` from
+{name}`CliffordAlgebra.signSwitchEquiv`.
 
 ## Main results
 
-* `CliffordAlgebra.hyperbolicEquivTensor`: adjoining a hyperbolic plane to an arbitrary
-  real quadratic module tensors its Clifford algebra with `M₂(ℝ)`;
-* `TauCeti.realCliffordBottEquiv`: the corresponding equivalence for the standard signature forms;
-* `TauCeti.realCliffordBottIterEquiv`: the iterated standard-signature equivalence, with matrix
-  size `2 ^ n` after adjoining `n` hyperbolic planes;
-* `TauCeti.realCliffordSignatureSwitchRecurrenceEquiv`: the recurrence which switches a real
-  signature while adding two positive generators.
+* {forward}`CliffordAlgebra.hyperbolicEquivTensor`: adjoining a hyperbolic plane to an arbitrary
+  real quadratic module tensors its Clifford algebra with $`M_2(\mathbb{R})`;
+* {forward}`TauCeti.realCliffordBottEquiv`: the corresponding equivalence for the standard signature
+  forms;
+* {forward}`TauCeti.realCliffordBottIterEquiv`: the iterated standard-signature equivalence, with
+  matrix size $`2^n` after adjoining $`n` hyperbolic planes;
+* {forward}`TauCeti.realCliffordSignatureSwitchRecurrenceEquiv`: the recurrence which switches a
+  real signature while adding two positive generators.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I. Their `Cl(r, s)` is
-  `CliffordAlgebra (realCliffordForm s r)` here.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I. Their
+  $`\operatorname{Cl}(r, s)` is
+  {forward_lean (ns := TauCeti)}`CliffordAlgebra (realCliffordForm s r)` here.
 -/
 
 public section
@@ -301,7 +307,7 @@ noncomputable def hyperbolicEquivTensor :
     (hyperbolicToTensor_comp_tensorToHyperbolic Q)
     (tensorToHyperbolic_comp_hyperbolicToTensor Q)
 
-/-- The image of a generator under `hyperbolicEquivTensor`, split into its original-module and
+/-- The image of a generator under {name}`hyperbolicEquivTensor`, split into its original-module and
 hyperbolic-plane components. -/
 @[simp]
 theorem hyperbolicEquivTensor_ι (x : M × (Fin (1 + 1) → ℝ)) :
@@ -312,13 +318,14 @@ theorem hyperbolicEquivTensor_ι (x : M × (Fin (1 + 1) → ℝ)) :
   conv_lhs => rw [← Prod.fst_add_snd x]
   rw [map_add, map_add, hyperbolicToTensor_ι_base, hyperbolicToTensor_ι_hyperbolic]
 
-/-- The inverse of `hyperbolicEquivTensor` on the tensor representing an original generator. -/
+/-- The inverse of {name}`hyperbolicEquivTensor` on the tensor representing an original generator.
+-/
 @[simp]
 theorem hyperbolicEquivTensor_symm_apply_ι_base (m : M) :
     (hyperbolicEquivTensor Q).symm (ι Q m ⊗ₜ[ℝ] !![0, 1; 1, 0]) = ι _ (m, 0) :=
   tensorToHyperbolic_ι_base Q m
 
-/-- The inverse of `hyperbolicEquivTensor` on a tensor representing a hyperbolic generator. -/
+/-- The inverse of {name}`hyperbolicEquivTensor` on a tensor representing a hyperbolic generator. -/
 @[simp]
 theorem hyperbolicEquivTensor_symm_apply_ι_hyperbolic (v : Fin (1 + 1) → ℝ) :
     (hyperbolicEquivTensor Q).symm (1 ⊗ₜ[ℝ] !![v 0, v 1; -v 1, -v 0]) = ι _ (0, v) :=
@@ -333,14 +340,14 @@ namespace TauCeti
 /-! ### Standard real signatures -/
 
 /-- The hyperbolic Bott step for the standard real signature forms:
-`Cliff(p + 1, q + 1) ≅ Cliff(p, q) ⊗ M₂(ℝ)`. -/
+$`\operatorname{Cliff}(p + 1, q + 1) \cong \operatorname{Cliff}(p, q) \otimes M_2(\mathbb{R})`. -/
 noncomputable def realCliffordBottEquiv (p q : ℕ) :
     CliffordAlgebra (realCliffordForm (p + 1) (q + 1)) ≃ₐ[ℝ]
       (CliffordAlgebra (realCliffordForm p q) ⊗[ℝ] Matrix (Fin 2) (Fin 2) ℝ) :=
   (equivOfIsometry (realBottSplitIsometry p q)).trans
     (hyperbolicEquivTensor (realCliffordForm p q))
 
-/-- `realCliffordBottEquiv` first separates the last positive and negative coordinates, then
+/-- {name}`realCliffordBottEquiv` first separates the last positive and negative coordinates, then
 applies the hyperbolic-plane equivalence. -/
 @[simp]
 theorem realCliffordBottEquiv_ι (p q : ℕ) (v : Fin ((p + 1) + (q + 1)) → ℝ) :
@@ -378,15 +385,16 @@ private noncomputable def realCliffordBottIterEquivImpl (p q : ℕ) : (n : ℕ) 
           (AlgEquiv.refl : Matrix (Fin 2) (Fin 2) ℝ ≃ₐ[ℝ] _)).trans
             (tensorMatrixMulEquiv ℝ (CliffordAlgebra (realCliffordForm p q)) (2 ^ n) 2))
 
-/-- Iterating the hyperbolic Bott step `n` times identifies
-`Cliff(p + n, q + n)` with `Cliff(p, q) ⊗ M_(2 ^ n)(ℝ)`. -/
+/-- Iterating the hyperbolic Bott step {lean}`n` times identifies
+$`\operatorname{Cliff}(p + n, q + n)` with
+$`\operatorname{Cliff}(p, q) \otimes M_{2^n}(\mathbb{R})`. -/
 @[irreducible]
 noncomputable def realCliffordBottIterEquiv (p q n : ℕ) :
     CliffordAlgebra (realCliffordForm (p + n) (q + n)) ≃ₐ[ℝ]
       CliffordAlgebra (realCliffordForm p q) ⊗[ℝ] Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℝ :=
   realCliffordBottIterEquivImpl p q n
 
-/-- At zero iterations, `realCliffordBottIterEquiv` is the canonical identification with a
+/-- At zero iterations, {name}`realCliffordBottIterEquiv` is the canonical identification with a
 one-by-one matrix tensor factor. -/
 @[simp]
 theorem realCliffordBottIterEquiv_zero_apply (p q : ℕ)
@@ -431,7 +439,7 @@ theorem realCliffordBottIterEquiv_succ (p q n : ℕ) :
 /-! ### Signature-switch recurrence -/
 
 /-- One sign switch followed by the hyperbolic Bott step gives the signature-switch recurrence
-`Cliff(p + 2, q) ≅ Cliff(q, p) ⊗ M₂(ℝ)`. -/
+$`\operatorname{Cliff}(p + 2, q) \cong \operatorname{Cliff}(q, p) \otimes M_2(\mathbb{R})`. -/
 noncomputable def realCliffordSignatureSwitchRecurrenceEquiv (p q : ℕ) :
     CliffordAlgebra (realCliffordForm (p + 1 + 1) q) ≃ₐ[ℝ]
       CliffordAlgebra (realCliffordForm q p) ⊗[ℝ] Matrix (Fin 2) (Fin 2) ℝ :=
@@ -442,7 +450,7 @@ noncomputable def realCliffordSignatureSwitchRecurrenceEquiv (p q : ℕ) :
 
 /-- The signature-switch recurrence sends a Clifford generator through its two coordinate
 isometries and the sign-switch generator formula, then transports the result through
-`realCliffordBottEquiv q p`. -/
+{lean}`realCliffordBottEquiv q p`. -/
 @[simp]
 theorem realCliffordSignatureSwitchRecurrenceEquiv_ι (p q : ℕ)
     (v : Fin ((p + 1 + 1) + q) → ℝ) :

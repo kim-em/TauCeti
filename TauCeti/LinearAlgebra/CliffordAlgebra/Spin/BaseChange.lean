@@ -13,55 +13,61 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Transvection
 public import TauCeti.LinearAlgebra.QuadraticForm.Transvection.ParameterBaseChange
 
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars for Spin groups and even unitary groups
 
-Mathlib's `CliffordAlgebra.ofBaseChangeAux` is the canonical map from a Clifford algebra to the
-Clifford algebra of a scalar extension; it preserves the even part and Clifford conjugation, as
-recorded in `TauCeti.LinearAlgebra.CliffordAlgebra.BaseChange.Basic`. It therefore restricts to a
-homomorphism of Spin groups. For the canonical lift of an Eichler transvection, this homomorphism
-sends `1 + ι w * ι u` to the lift determined by the pure tensors `1 ⊗ u` and `1 ⊗ w`.
+Mathlib's {name}`CliffordAlgebra.ofBaseChangeAux` is the canonical map from a Clifford algebra to
+the Clifford algebra of a scalar extension; it preserves the even part and Clifford conjugation, as
+recorded in {module}`TauCeti.LinearAlgebra.CliffordAlgebra.BaseChange.Basic`. It therefore restricts
+to a homomorphism of Spin groups. For the canonical lift of an Eichler transvection, this
+homomorphism sends $`1 + \iota(w) \cdot \iota(u)` to the lift determined by the pure tensors
+$`1 \otimes u` and $`1 \otimes w`.
 
-The same map restricts to the even unitary carriers `U(C₀, σ)`, compatibly with the inclusion of
-Spin. Over a field `K`, this is how `U(C₀, σ)` is read as a twisted form: after extension to a
-field `L` splitting the even Clifford algebra, the image lands in the unitary group of a matrix
-algebra with involution.
+The same map restricts to the even unitary carriers $`U(C_0, \sigma)`, compatibly with the inclusion
+of Spin. Over a field $`K`, this is how $`U(C_0, \sigma)` is read as a twisted form: after extension
+to a field $`L` splitting the even Clifford algebra, the image lands in the unitary group of a
+matrix algebra with involution.
 
-An isomorphism `σ : A ≃ₐ[R] B` of coefficient algebras induces the isomorphism
-`CliffordAlgebra.baseChangeCongr σ Q` of the Clifford algebras of `Q_A` and `Q_B`. It preserves
-Clifford conjugation, the even part and the vector generators, so it restricts to an isomorphism
-of Spin groups. For complex conjugation of `ℂ` over `ℝ` this is coefficientwise conjugation of a
-complexified Spin group.
+An isomorphism $`\sigma : A \simeq_{\mathrm{alg}[R]} B` of coefficient algebras induces the
+isomorphism {forward}`CliffordAlgebra.baseChangeCongr` applied to σ and Q of the Clifford algebras
+of $`Q_A` and $`Q_B`. It preserves Clifford conjugation, the even part and the vector generators, so
+it restricts to an isomorphism of Spin groups. For complex conjugation of $`\mathbb{C}` over
+$`\mathbb{R}` this is coefficientwise conjugation of a complexified Spin group.
 
 ## Main results
 
-* `CliffordAlgebra.spinGroupBaseChange` extends a Spin element's scalars.
-* `CliffordAlgebra.spinGroupBaseChange_injective` proves injectivity for faithful flat extensions.
-* `TauCeti.span_range_spinGroupBaseChange_eq_even`: if a Spin group spans its even Clifford
+* {forward}`CliffordAlgebra.spinGroupBaseChange` extends a Spin element's scalars.
+* {forward}`CliffordAlgebra.spinGroupBaseChange_injective` proves injectivity for faithful flat
+  extensions.
+* {forward}`TauCeti.span_range_spinGroupBaseChange_eq_even`: if a Spin group spans its even Clifford
   algebra, then its image under extension of scalars spans the even Clifford algebra of the
   extended form.
-* `CliffordAlgebra.spinVectorAction_baseChange_tmul` computes the extended action on pure tensors.
-* `CliffordAlgebra.spinToSpecialOrthogonal_baseChange` gives the commuting square with extension
-  of special orthogonal automorphisms.
-* `TauCeti.CliffordAlgebra.spinToOrthogonal_baseChange` gives the corresponding commuting square
-  for orthogonal automorphisms.
-* `CliffordAlgebra.spinGroupBaseChange_spinTransvection` identifies the scalar extension of a
-  canonical transvection lift.
-* `TauCeti.CliffordAlgebra.spinGroupBaseChange_comp_transvectionLiftHom` transports the entire
-  quotient root-subgroup homomorphism.
-* `CliffordAlgebra.spinGroupBaseChange_baseChange` identifies direct and successive scalar
+* {forward}`CliffordAlgebra.spinVectorAction_baseChange_tmul` computes the extended action on pure
+  tensors.
+* {forward}`CliffordAlgebra.spinToSpecialOrthogonal_baseChange` gives the commuting square with
+  extension of special orthogonal automorphisms.
+* {forward}`TauCeti.CliffordAlgebra.spinToOrthogonal_baseChange` gives the corresponding commuting
+  square for orthogonal automorphisms.
+* {forward}`CliffordAlgebra.spinGroupBaseChange_spinTransvection` identifies the scalar extension of
+  a canonical transvection lift.
+* {forward}`TauCeti.CliffordAlgebra.spinGroupBaseChange_comp_transvectionLiftHom` transports the
+  entire quotient root-subgroup homomorphism.
+* {forward}`CliffordAlgebra.spinGroupBaseChange_baseChange` identifies direct and successive scalar
   extension.
-* `CliffordAlgebra.baseChangeCongr_mem_spinGroup` and `CliffordAlgebra.spinGroupBaseChangeCongr`:
-  an isomorphism of coefficient algebras preserves the Spin group, and restricts to an isomorphism
-  of Spin groups.
-* `CliffordAlgebra.evenUnitaryGroupBaseChange` extends the scalars of an even unitary unit, and
-  `CliffordAlgebra.evenUnitaryGroupBaseChange_injective` proves injectivity for faithful flat
-  extensions.
-* `CliffordAlgebra.evenUnitaryGroupBaseChange_spinGroupToEvenUnitary` gives the commuting square
-  with the inclusion of Spin into the even unitary carrier.
-* `CliffordAlgebra.evenUnitaryGroupBaseChange_baseChange` identifies direct and successive scalar
-  extension.
+* {forward}`CliffordAlgebra.baseChangeCongr_mem_spinGroup` and
+  {forward}`CliffordAlgebra.spinGroupBaseChangeCongr`: an isomorphism of coefficient algebras
+  preserves the Spin group, and restricts to an isomorphism of Spin groups.
+* {forward}`CliffordAlgebra.evenUnitaryGroupBaseChange` extends the scalars of an even unitary unit,
+  and {forward}`CliffordAlgebra.evenUnitaryGroupBaseChange_injective` proves injectivity for
+  faithful flat extensions.
+* {forward}`CliffordAlgebra.evenUnitaryGroupBaseChange_spinGroupToEvenUnitary` gives the commuting
+  square with the inclusion of Spin into the even unitary carrier.
+* {forward}`CliffordAlgebra.evenUnitaryGroupBaseChange_baseChange` identifies direct and successive
+  scalar extension.
 -/
 
 public section
@@ -119,10 +125,10 @@ theorem spinGroupBaseChange_injective [FaithfulSMul R A] (Q : QuadraticForm R M)
   Subtype.ext <| ofBaseChangeAux_injective Q <| by
     simpa only [coe_spinGroupBaseChange_apply] using congrArg Subtype.val hxy
 
-/-- **The image of the Spin group under extension of scalars spans the even Clifford algebra of
-the scalar extension** as soon as the Spin group of `Q` spans the even Clifford algebra of `Q`.
-Over `ℂ`, this says that the complexified Clifford values of a real Spin group with this
-spanning property have complex-linear span the whole complex even Clifford algebra. -/
+/-- *The image of the Spin group under extension of scalars spans the even Clifford algebra of the
+scalar extension* as soon as the Spin group of {lean}`Q` spans the even Clifford algebra of
+{lean}`Q`. Over $`\mathbb{C}`, this says that the complexified Clifford values of a real Spin group
+with this spanning property have complex-linear span the whole complex even Clifford algebra. -/
 theorem _root_.TauCeti.span_range_spinGroupBaseChange_eq_even {Q : QuadraticForm R M}
     (hspan : Submodule.span R (spinGroup Q : Set (CliffordAlgebra Q)) = (even Q).toSubmodule) :
     Submodule.span A (Set.range fun g : spinGroup Q ↦
@@ -190,8 +196,8 @@ variable [Field K] [Field L] [Algebra K L]
 variable [AddCommGroup V] [Module K V] [Invertible (2 : K)]
 variable {Q : QuadraticForm K V} {u w : V}
 
-/-- Extension of scalars carries the canonical Spin lift of `E_{u,w}` to the canonical lift of
-`E_{1 ⊗ u,1 ⊗ w}`. -/
+/-- Extension of scalars carries the canonical Spin lift of $`E_{u,w}` to the canonical lift of
+$`E_{1 \otimes u,1 \otimes w}`. -/
 @[simp]
 theorem spinGroupBaseChange_spinTransvection [Invertible (2 : L)] (hQ : Q.Nondegenerate)
     (hu : Q u = 0) (huw : QuadraticMap.polar Q u w = 0) :
@@ -237,8 +243,9 @@ section Congr
 
 variable {B : Type x} [CommRing B] [Algebra R B] (σ : A ≃ₐ[R] B) (Q : QuadraticForm R M)
 
-/-- The isomorphism `CliffordAlgebra.baseChangeCongr σ Q : Cℓ(A ⊗ M) ≃ Cℓ(B ⊗ M)` induced by an
-isomorphism of coefficient algebras sends Spin elements to Spin elements. -/
+/-- The isomorphism
+{lean}`(CliffordAlgebra.baseChangeCongr σ Q : CliffordAlgebra (Q.baseChange A) ≃ₐ[R] CliffordAlgebra (Q.baseChange B))`
+induced by an isomorphism of coefficient algebras sends Spin elements to Spin elements. -/
 theorem baseChangeCongr_mem_spinGroup {x : CliffordAlgebra (Q.baseChange A)}
     (hx : x ∈ spinGroup (Q.baseChange A)) :
     baseChangeCongr σ Q x ∈ spinGroup (Q.baseChange B) := by
@@ -257,10 +264,10 @@ theorem baseChangeCongr_mem_spinGroup {x : CliffordAlgebra (Q.baseChange A)}
     rw [← Subalgebra.mem_toSubmodule, even_toSubmodule, ← involute_eq_self_iff,
       ← baseChangeCongr_involute, spinGroup.involute_eq hx]
 
-/-- **Coefficient isomorphisms act on Spin groups.** An isomorphism `σ : A ≃ₐ[R] B` of
-coefficient algebras restricts `CliffordAlgebra.baseChangeCongr σ Q` to an isomorphism of the
-Spin groups of `Q_A` and `Q_B`. For complex conjugation of `ℂ` over `ℝ` this is coefficientwise
-conjugation of the Spin group of a complexified real quadratic form. -/
+/-- *Coefficient isomorphisms act on Spin groups.* An isomorphism {lean}`σ : A ≃ₐ[R] B` of
+coefficient algebras restricts {lean}`CliffordAlgebra.baseChangeCongr σ Q` to an isomorphism of the
+Spin groups of $`Q_A` and $`Q_B`. For complex conjugation of $`\mathbb{C}` over $`\mathbb{R}` this
+is coefficientwise conjugation of the Spin group of a complexified real quadratic form. -/
 def spinGroupBaseChangeCongr : spinGroup (Q.baseChange A) ≃* spinGroup (Q.baseChange B) where
   toFun x := ⟨baseChangeCongr σ Q x, baseChangeCongr_mem_spinGroup σ Q x.property⟩
   invFun x := ⟨baseChangeCongr σ.symm Q x, baseChangeCongr_mem_spinGroup σ.symm Q x.property⟩
@@ -268,15 +275,15 @@ def spinGroupBaseChangeCongr : spinGroup (Q.baseChange A) ≃* spinGroup (Q.base
   right_inv x := Subtype.ext <| by simp [← baseChangeCongr_symm]
   map_mul' x y := Subtype.ext (map_mul (baseChangeCongr σ Q) (x : CliffordAlgebra _) y)
 
-/-- The Clifford value of `CliffordAlgebra.spinGroupBaseChangeCongr` is computed by
-`CliffordAlgebra.baseChangeCongr`. -/
+/-- The Clifford value of {name}`CliffordAlgebra.spinGroupBaseChangeCongr` is computed by
+{name}`CliffordAlgebra.baseChangeCongr`. -/
 @[simp]
 theorem coe_spinGroupBaseChangeCongr_apply (x : spinGroup (Q.baseChange A)) :
     (spinGroupBaseChangeCongr σ Q x : CliffordAlgebra (Q.baseChange B)) =
       baseChangeCongr σ Q (x : CliffordAlgebra (Q.baseChange A)) :=
   (rfl)
 
-/-- The inverse of `CliffordAlgebra.spinGroupBaseChangeCongr` is induced by the inverse
+/-- The inverse of {name}`CliffordAlgebra.spinGroupBaseChangeCongr` is induced by the inverse
 coefficient isomorphism. -/
 @[simp]
 theorem spinGroupBaseChangeCongr_symm :
@@ -287,8 +294,8 @@ end Congr
 
 /-! ### The even unitary carrier -/
 
-/-- The homomorphism of even unitary carriers `U(C₀, σ) → U(C₀ ⊗ A, σ)` induced by extension of
-scalars. -/
+/-- The homomorphism of even unitary carriers $`U(C_0, \sigma) \to U(C_0 \otimes A, \sigma)` induced
+by extension of scalars. -/
 def evenUnitaryGroupBaseChange (Q : QuadraticForm R M) :
     evenUnitaryGroup Q →* evenUnitaryGroup (Q.baseChange A) :=
   ((Units.map (ofBaseChangeAux A Q : CliffordAlgebra Q →* CliffordAlgebra (Q.baseChange A))).comp

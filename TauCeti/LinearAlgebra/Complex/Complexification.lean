@@ -16,45 +16,55 @@ import Mathlib.Tactic.Module
 import TauCeti.LinearAlgebra.Basis.Semilinear
 import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complexification of a real vector space
 
-For a real vector space `X`, the complexification `X_ℂ = X ⊕ i X` is the complex vector space of
-formal sums `x + i y` with `x y : X`, where `(a + b i) • (x + i y) = (a x - b y) + i (b x + a y)`.
-A real-linear map `T` extends to the complex-linear map `T_ℂ (x + i y) = T x + i T y`.
+For a real vector space $`X`, the complexification $`X_{\mathbb{C}} = X \oplus i X` is the complex
+vector space of formal sums $`x + i y` with $`x, y \in X`, where
+$`(a + b i) \cdot (x + i y) = (a x - b y) + i (b x + a y)`. A real-linear map $`T` extends to the
+complex-linear map $`T_{\mathbb{C}}(x + i y) = T(x) + i T(y)`.
 
-This file contains the purely algebraic part of the construction. The Taylor seminorm on `X_ℂ`
-for a real seminormed space `X`, and the complexification of bounded operators, are in
-`TauCeti.Analysis.Normed.Module.Complexification`.
+This file contains the purely algebraic part of the construction. The Taylor seminorm on
+$`X_{\mathbb{C}}` for a real seminormed space $`X`, and the complexification of bounded operators,
+are in {module -checked}`TauCeti.Analysis.Normed.Module.Complexification`.
 
 ## Main declarations
 
-* `TauCeti.Complexification`: the complexification of a real vector space, with its complex
-  module structure and conjugation `TauCeti.Complexification.conj`.
-* `TauCeti.Complexification.ofReal`, `TauCeti.Complexification.re_add_I_smul_im`: the real
-  embedding, and the decomposition `z = re z + i im z`; `TauCeti.Complexification.reLm`,
-  `TauCeti.Complexification.imLm` and `TauCeti.Complexification.ofRealLm` are the real-linear
-  real part, imaginary part and real embedding.
-* `TauCeti.Complexification.equivProdLm`: `X_ℂ` is real-linearly equivalent to `X × X`, so it is
-  finite-dimensional over `ℝ` when `X` is (`TauCeti.Complexification.instFiniteReal`).
-* `TauCeti.Complexification.ext_ofReal`: complex-(semi)linear maps out of `X_ℂ` are determined on
-  `X`.
-* `LinearMap.complexify`: the complex-linear extension `T_ℂ` of a real-linear map `T`, the unique
-  one (`LinearMap.eq_complexify_iff`); it is injective exactly when `T` is
-  (`LinearMap.injective_complexify_iff`) and has finite rank exactly when `T` does
-  (`LinearMap.hasFiniteRange_complexify_iff`); it commutes with conjugation
-  (`LinearMap.conj_complexify`).
-* `TauCeti.tensorEquivComplexification`: the algebraic isomorphism `ℂ ⊗[ℝ] W ≃ₗ[ℂ] W_ℂ`, which
-  turns base change into complexification (`LinearMap.tensorEquivComplexification_baseChange`,
-  `LinearMap.arrowCongr_tensorEquivComplexification_baseChange`),
-  so the real embedding is a base change (`TauCeti.Complexification.isBaseChange`).
-* `TauCeti.Complexification.linearMapEquiv`: the complexification of the real Hom space is the
-  complex Hom space between complexifications, via the canonical map `LinearMap.tensorProduct`
-  (`TauCeti.Complexification.linearMapEquiv_tensorEquivComplexification`).
-* `TauCeti.Complexification.instFiniteComplex`, `TauCeti.Complexification.finrank_complex`: the
-  complexification of a finite-dimensional real vector space is finite-dimensional over `ℂ`, of
-  complex dimension the real dimension of the original space.
+* {forward}`TauCeti.Complexification`: the complexification of a real vector space, with its complex
+  module structure and conjugation {forward}`TauCeti.Complexification.conj`.
+* {forward}`TauCeti.Complexification.ofReal`, {forward}`TauCeti.Complexification.re_add_I_smul_im`:
+  the real embedding, and the decomposition $`z = \operatorname{re}(z) + i \operatorname{im}(z)`;
+  {forward}`TauCeti.Complexification.reLm`, {forward}`TauCeti.Complexification.imLm` and
+  {forward}`TauCeti.Complexification.ofRealLm` are the real-linear real part, imaginary part and
+  real embedding.
+* {forward}`TauCeti.Complexification.equivProdLm`: $`X_{\mathbb{C}}` is real-linearly equivalent to
+  $`X \times X`, so it is finite-dimensional over $`\mathbb{R}` when $`X` is
+  ({forward}`TauCeti.Complexification.instFiniteReal`).
+* {forward}`TauCeti.Complexification.ext_ofReal`: complex-(semi)linear maps out of $`X_{\mathbb{C}}`
+  are determined on $`X`.
+* {forward}`LinearMap.complexify`: the complex-linear extension $`T_{\mathbb{C}}` of a real-linear
+  map $`T`, the unique one ({forward}`LinearMap.eq_complexify_iff`); it is injective exactly when
+  $`T` is ({forward}`LinearMap.injective_complexify_iff`) and has finite rank exactly when $`T` does
+  ({forward}`LinearMap.hasFiniteRange_complexify_iff`); it commutes with conjugation
+  ({forward}`LinearMap.conj_complexify`).
+* {forward}`TauCeti.tensorEquivComplexification`: the algebraic isomorphism
+  $`\mathbb{C} \otimes_{\mathbb{R}} W \simeq_{\mathbb{C}} W_{\mathbb{C}}` ($`\mathbb{C}`-linear),
+  which turns base change into complexification
+  ({forward}`LinearMap.tensorEquivComplexification_baseChange`,
+  {forward}`LinearMap.arrowCongr_tensorEquivComplexification_baseChange`), so the real embedding is
+  a base change ({forward}`TauCeti.Complexification.isBaseChange`).
+* {forward}`TauCeti.Complexification.linearMapEquiv`: the complexification of the real Hom space is
+  the complex Hom space between complexifications, via the canonical map
+  {name}`LinearMap.tensorProduct`
+  ({forward}`TauCeti.Complexification.linearMapEquiv_tensorEquivComplexification`).
+* {forward}`TauCeti.Complexification.instFiniteComplex`,
+  {forward}`TauCeti.Complexification.finrank_complex`: the complexification of a finite-dimensional
+  real vector space is finite-dimensional over $`\mathbb{C}`, of complex dimension the real
+  dimension of the original space.
 -/
 
 public section
@@ -65,8 +75,10 @@ open scoped TensorProduct
 
 namespace TauCeti
 
-/-- The complexification `X ⊕ i X` of a real vector space `X`: an element with real part `re` and
-imaginary part `im` stands for the formal sum `re + i im`. -/
+/-- The complexification $`X \oplus i X` of a real vector space {lean}`X`: an element with real part
+{forward (full := TauCeti.Complexification.re)}`re` and imaginary part
+{forward (full := TauCeti.Complexification.im)}`im` stands for the formal sum
+$`\operatorname{re} + i \operatorname{im}`. -/
 @[ext]
 structure Complexification (X : Type*) where
   /-- The real part of an element of the complexification. -/
@@ -109,7 +121,7 @@ instance [AddCommGroup X] : AddCommGroup (Complexification X) :=
     (rfl) (fun _ _ ↦ (rfl)) (fun _ ↦ (rfl)) (fun _ _ ↦ (rfl)) (fun _ _ ↦ (rfl))
     (fun _ _ ↦ (rfl))
 
-/-- The embedding `x ↦ x + i 0` of a real vector space into its complexification. -/
+/-- The embedding $`x \mapsto x + i 0` of a real vector space into its complexification. -/
 def ofReal [Zero X] (x : X) : Complexification X := ⟨x, 0⟩
 
 @[simp] theorem ofReal_re [Zero X] (x : X) : (ofReal x).re = x := (rfl)
@@ -120,7 +132,7 @@ def ofReal [Zero X] (x : X) : Complexification X := ⟨x, 0⟩
 
 variable [AddCommGroup X] [Module ℝ X]
 
-/-- Complex scalars act by `(a + b i) • (x + i y) = (a x - b y) + i (b x + a y)`. -/
+/-- Complex scalars act by $`(a + b i) \cdot (x + i y) = (a x - b y) + i (b x + a y)`. -/
 instance : SMul ℂ (Complexification X) :=
   ⟨fun c z ↦ ⟨c.re • z.re - c.im • z.im, c.im • z.re + c.re • z.im⟩⟩
 
@@ -152,13 +164,14 @@ theorem real_smul_re (r : ℝ) (z : Complexification X) : (r • z).re = r • z
 theorem real_smul_im (r : ℝ) (z : Complexification X) : (r • z).im = r • z.im := by
   simp [← Complex.coe_smul]
 
-/-- Every element of the complexification is `re + i im`. -/
+/-- Every element of the complexification is $`\operatorname{re} + i \operatorname{im}`. -/
 theorem re_add_I_smul_im (z : Complexification X) :
     ofReal z.re + Complex.I • ofReal z.im = z := by
   ext <;> simp
 
-/-- For a complex vector space `X`, an element `c` of the complexification with `Re c = i Im c` is
-acted on through its real part: `Re (a • c) = a • Re c`. -/
+/-- For a complex vector space {lean}`X`, an element {lean}`c` of the complexification with
+$`\operatorname{Re}(c) = i \operatorname{Im}(c)` is acted on through its real part:
+$`\operatorname{Re} (a \cdot c) = a \cdot \operatorname{Re} c`. -/
 theorem smul_re_of_re_eq_I_smul_im [Module ℂ X] [IsScalarTower ℝ ℂ X] {c : Complexification X}
     (hc : c.re = Complex.I • c.im) (a : ℂ) : (a • c).re = a • c.re := by
   have him : c.im = -(Complex.I • c.re) := by
@@ -173,7 +186,8 @@ theorem ext_ofReal {S E : Type*} [Semiring S] {σ : ℂ →+* S} [AddCommMonoid 
   simp only [map_add, map_smulₛₗ, h]
 
 variable (X) in
-/-- The complexification is real-linearly equivalent to `X × X` via `z ↦ (re z, im z)`. -/
+/-- The complexification is real-linearly equivalent to $`X \times X` via $`z \mapsto (re z, im z)`.
+-/
 def equivProdLm : Complexification X ≃ₗ[ℝ] X × X where
   toFun z := (z.re, z.im)
   invFun p := ⟨p.1, p.2⟩
@@ -190,13 +204,13 @@ theorem equivProdLm_symm_apply (p : X × X) : (equivProdLm X).symm p = ⟨p.1, p
 
 variable (X)
 
-/-- The real part, as a real-linear map: the first coordinate of `equivProdLm`. -/
+/-- The real part, as a real-linear map: the first coordinate of {name}`equivProdLm`. -/
 def reLm : Complexification X →ₗ[ℝ] X := LinearMap.fst ℝ X X ∘ₗ (equivProdLm X).toLinearMap
 
-/-- The imaginary part, as a real-linear map: the second coordinate of `equivProdLm`. -/
+/-- The imaginary part, as a real-linear map: the second coordinate of {name}`equivProdLm`. -/
 def imLm : Complexification X →ₗ[ℝ] X := LinearMap.snd ℝ X X ∘ₗ (equivProdLm X).toLinearMap
 
-/-- The real embedding, as a real-linear map: the first inclusion through `equivProdLm`. -/
+/-- The real embedding, as a real-linear map: the first inclusion through {name}`equivProdLm`. -/
 def ofRealLm : X →ₗ[ℝ] Complexification X :=
   (equivProdLm X).symm.toLinearMap ∘ₗ LinearMap.inl ℝ X X
 
@@ -207,14 +221,14 @@ variable {X}
 @[simp] theorem ofRealLm_apply (x : X) : ofRealLm X x = ofReal x := (rfl)
 
 /-- The complexification of a finite-dimensional real vector space is finite-dimensional over
-`ℝ`. -/
+$`\mathbb{R}`. -/
 instance instFiniteReal [Module.Finite ℝ X] : Module.Finite ℝ (Complexification X) :=
   .equiv (equivProdLm X).symm
 
 end Module
 
-/-- Complex conjugation `x + i y ↦ x - i y` on `TauCeti.Complexification W`, as a
-`starRingEnd ℂ`-semilinear involution. -/
+/-- Complex conjugation $`x + i y \mapsto x - i y` on {lean}`TauCeti.Complexification W`, as a
+{lean}`starRingEnd ℂ`-semilinear involution. -/
 def conj (W : Type*) [AddCommGroup W] [Module ℝ W] :
     Complexification W →ₛₗ[starRingEnd ℂ] Complexification W where
   toFun z := ⟨z.re, -z.im⟩
@@ -242,10 +256,10 @@ open scoped ComplexConjugate
 variable {F : Type*} [AddCommGroup F] [Module ℝ F] {κ : Type*}
   {b : Module.Basis κ ℂ (Complexification F)}
 
-/-- **A real basis reads conjugation as conjugation of coordinates.** If every vector of a basis
-of the complexification is real, `conj (b_k) = b_k`, then the coordinates of `conj z` are the
-conjugates of those of `z`: the conjugation is then the conjugation of the coordinates
-`Module.Basis.coordConj`. -/
+/-- *A real basis reads conjugation as conjugation of coordinates.* If every vector of a basis of
+the complexification is real, $`\operatorname{conj}(b_k) = b_k`, then the coordinates of
+{lean}`Complexification.conj F z` are the conjugates of those of {lean}`z`: the conjugation is then
+the conjugation of the coordinates {name}`Module.Basis.coordConj`. -/
 @[simp]
 theorem repr_conj_apply (hb : ∀ k, Complexification.conj F (b k) = b k) (z : Complexification F)
     (k : κ) : b.repr (Complexification.conj F z) k = conj (b.repr z k) :=
@@ -258,10 +272,11 @@ namespace TauCeti
 variable {W : Type*} [AddCommGroup W] [Module ℝ W]
 
 variable (W) in
-/-- The canonical `ℂ`-linear isomorphism `ℂ ⊗[ℝ] W ≃ₗ[ℂ] TauCeti.Complexification W` sending
-`u` to `⟨realPart W u, imaginaryPart W u⟩` and `⟨x, y⟩` to `1 ⊗ₜ x + I ⊗ₜ y`: the real-linear
-`TauCeti.complexificationLinearEquivProd W` followed by `(Complexification.equivProdLm W).symm`,
-which is complex-linear. -/
+/-- The canonical $`\mathbb{C}`-linear isomorphism {lean}`ℂ ⊗[ℝ] W ≃ₗ[ℂ] TauCeti.Complexification W`
+sending $`u` to $`\langle\operatorname{realPart}(W, u), \operatorname{imaginaryPart}(W, u)\rangle`
+and $`\langle x, y\rangle` to $`1 \otimes x + I \otimes y`: the real-linear
+{lean}`TauCeti.complexificationLinearEquivProd W` followed by
+{lean}`(Complexification.equivProdLm W).symm`, which is complex-linear. -/
 def tensorEquivComplexification : ℂ ⊗[ℝ] W ≃ₗ[ℂ] Complexification W where
   __ := (complexificationLinearEquivProd W).trans (Complexification.equivProdLm W).symm
   map_smul' _ _ := by ext <;> simp [add_comm]
@@ -278,19 +293,21 @@ def tensorEquivComplexification : ℂ ⊗[ℝ] W ≃ₗ[ℂ] Complexification W 
     (tensorEquivComplexification W).symm z = 1 ⊗ₜ[ℝ] z.re + Complex.I ⊗ₜ[ℝ] z.im := by
   simp [tensorEquivComplexification]
 
-/-- `tensorEquivComplexification` intertwines `tmulConj` with `Complexification.conj`. -/
+/-- {name}`tensorEquivComplexification` intertwines {name}`tmulConj` with
+{name}`Complexification.conj`. -/
 theorem tensorEquivComplexification_tmulConj (u : ℂ ⊗[ℝ] W) :
     tensorEquivComplexification W (tmulConj W u) =
       Complexification.conj W (tensorEquivComplexification W u) := by ext <;> simp
 
 variable (W) in
-/-- The real embedding `W → W_ℂ` is a base change of `W` to `ℂ`, so real-linear maps from `W` to
-any complex module extend uniquely to complex-linear maps out of `W_ℂ` (`IsBaseChange.lift`). -/
+/-- The real embedding $`W \to W_{\mathbb{C}}` is a base change of {lean}`W` to $`\mathbb{C}`, so
+real-linear maps from {lean}`W` to any complex module extend uniquely to complex-linear maps out of
+$`W_{\mathbb{C}}` ({name}`IsBaseChange.lift`). -/
 theorem Complexification.isBaseChange : IsBaseChange ℂ (Complexification.ofRealLm W) :=
   .of_equiv (tensorEquivComplexification W) fun w ↦ by simp
 
 /-- The complexification of a finite-dimensional real vector space is finite-dimensional over
-`ℂ`. -/
+$`\mathbb{C}`. -/
 instance Complexification.instFiniteComplex [Module.Finite ℝ W] :
     Module.Finite ℂ (Complexification W) :=
   .equiv (tensorEquivComplexification W)
@@ -308,21 +325,22 @@ open TauCeti TauCeti.Complexification
 
 variable {X Y : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
 
-/-- The complexification `T_ℂ (x + i y) = T x + i T y` of a real-linear map, a complex-linear
-map: the base change `T.baseChange ℂ`, transported along `TauCeti.tensorEquivComplexification`. -/
+/-- The complexification $`T_{\mathbb{C}}(x + i y) = T(x) + i T(y)` of a real-linear map, a
+complex-linear map: the base change {lean}`T.baseChange ℂ`, transported along
+{name}`TauCeti.tensorEquivComplexification`. -/
 def complexify (T : X →ₗ[ℝ] Y) : Complexification X →ₗ[ℂ] Complexification Y :=
   (tensorEquivComplexification Y).toLinearMap ∘ₗ T.baseChange ℂ ∘ₗ
     (tensorEquivComplexification X).symm.toLinearMap
 
-/-- `TauCeti.tensorEquivComplexification` intertwines `LinearMap.baseChange ℂ` with
-`LinearMap.complexify`. -/
+/-- {name}`TauCeti.tensorEquivComplexification` intertwines base change to $`\mathbb{C}` with
+{name}`LinearMap.complexify`. -/
 theorem tensorEquivComplexification_baseChange (T : X →ₗ[ℝ] Y) (u : ℂ ⊗[ℝ] X) :
     tensorEquivComplexification Y (T.baseChange ℂ u) =
       T.complexify (tensorEquivComplexification X u) := by
   simp [complexify]
 
-/-- `LinearMap.complexify` is `LinearMap.baseChange ℂ` transported along
-`TauCeti.tensorEquivComplexification`. -/
+/-- {name}`LinearMap.complexify` is base change to $`\mathbb{C}` transported along
+{name}`TauCeti.tensorEquivComplexification`. -/
 @[simp]
 theorem arrowCongr_tensorEquivComplexification_baseChange (T : X →ₗ[ℝ] Y) :
     (tensorEquivComplexification X).arrowCongr (tensorEquivComplexification Y) (T.baseChange ℂ) =
@@ -341,7 +359,7 @@ theorem complexify_apply_im (T : X →ₗ[ℝ] Y) (z : Complexification X) :
     (T.complexify z).im = T z.im := by
   simp [complexify]
 
-/-- `T_ℂ (x + i y) = T x + i T y`. -/
+/-- $`T_{\mathbb{C}}(x + i y) = T(x) + i T(y)`. -/
 theorem complexify_apply (T : X →ₗ[ℝ] Y) (z : Complexification X) :
     T.complexify z = ⟨T z.re, T z.im⟩ := by
   ext <;> simp
@@ -416,7 +434,7 @@ theorem hasFiniteRange_complexify_iff (T : X →ₗ[ℝ] Y) :
     exact Submodule.FG.prod h h
   exact (hprod.comp_right _).comp_left _
 
-/-- The complexification is the unique complex-linear extension of `T`. -/
+/-- The complexification is the unique complex-linear extension of {lean}`T`. -/
 theorem eq_complexify_iff (T : X →ₗ[ℝ] Y) (S : Complexification X →ₗ[ℂ] Complexification Y) :
     S = T.complexify ↔ ∀ x, S (ofReal x) = ofReal (T x) :=
   ⟨fun h x ↦ h ▸ complexify_ofReal T x, fun h ↦ ext_ofReal fun x ↦ by simp [h]⟩
@@ -435,8 +453,9 @@ namespace TauCeti.Complexification
 
 variable {X Y : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
 
-/-- Transported along `TauCeti.tensorEquivComplexification`, the canonical map
-`LinearMap.tensorProduct` sends `u` to `u.re_ℂ + i u.im_ℂ`. -/
+/-- Transported along {name}`TauCeti.tensorEquivComplexification`, the canonical map
+{name}`LinearMap.tensorProduct` sends {lean}`u` to
+$`\operatorname{re}(u)_{\mathbb{C}} + i \operatorname{im}(u)_{\mathbb{C}}`. -/
 private theorem arrowCongr_tensorProduct_tensorEquivComplexification_symm
     (u : Complexification (X →ₗ[ℝ] Y)) :
     (tensorEquivComplexification X).arrowCongr (tensorEquivComplexification Y)
@@ -447,10 +466,10 @@ private theorem arrowCongr_tensorProduct_tensorEquivComplexification_symm
 
 variable (X Y) in
 /-- Complexification of the real Hom space agrees with the complex Hom space between
-complexifications: the canonical map `LinearMap.tensorProduct` from `ℂ ⊗[ℝ] (X →ₗ[ℝ] Y)` to
-`ℂ ⊗[ℝ] X →ₗ[ℂ] ℂ ⊗[ℝ] Y`, transported along `TauCeti.tensorEquivComplexification`, sends `u` to
-`u.re_ℂ + i u.im_ℂ`; the inverse takes `T` to the real and imaginary parts of its restriction to
-real vectors. -/
+complexifications: the canonical map {name}`LinearMap.tensorProduct` from {lean}`ℂ ⊗[ℝ] (X →ₗ[ℝ] Y)`
+to {lean}`ℂ ⊗[ℝ] X →ₗ[ℂ] ℂ ⊗[ℝ] Y`, transported along {name}`TauCeti.tensorEquivComplexification`,
+sends $`u` to $`\operatorname{re}(u)_{\mathbb{C}} + i \operatorname{im}(u)_{\mathbb{C}}`; the
+inverse takes $`T` to the real and imaginary parts of its restriction to real vectors. -/
 def linearMapEquiv :
     Complexification (X →ₗ[ℝ] Y) ≃ₗ[ℂ] (Complexification X →ₗ[ℂ] Complexification Y) where
   __ := ((tensorEquivComplexification X).arrowCongr (tensorEquivComplexification Y)).toLinearMap ∘ₗ
@@ -468,13 +487,14 @@ def linearMapEquiv :
       arrowCongr_tensorProduct_tensorEquivComplexification_symm]
     ext <;> simp
 
-/-- `u` extends to `u.re_ℂ + i u.im_ℂ`. -/
+/-- {lean}`u` extends to $`\operatorname{re}(u)_{\mathbb{C}} + i \operatorname{im}(u)_{\mathbb{C}}`.
+-/
 theorem linearMapEquiv_apply (u : Complexification (X →ₗ[ℝ] Y)) :
     linearMapEquiv X Y u = u.re.complexify + Complex.I • u.im.complexify :=
   arrowCongr_tensorProduct_tensorEquivComplexification_symm u
 
-/-- On tensors, `linearMapEquiv` is the canonical map `LinearMap.tensorProduct`, transported along
-`TauCeti.tensorEquivComplexification`. -/
+/-- On tensors, {name}`linearMapEquiv` is the canonical map {name}`LinearMap.tensorProduct`,
+transported along {name}`TauCeti.tensorEquivComplexification`. -/
 theorem linearMapEquiv_tensorEquivComplexification (u : ℂ ⊗[ℝ] (X →ₗ[ℝ] Y)) :
     linearMapEquiv X Y (tensorEquivComplexification _ u) =
       (tensorEquivComplexification X).arrowCongr (tensorEquivComplexification Y)

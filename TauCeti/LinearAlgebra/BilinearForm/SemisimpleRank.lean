@@ -14,13 +14,15 @@ import TauCeti.LinearAlgebra.Dual.Basic
 import TauCeti.LinearAlgebra.Dual.Rank
 import TauCeti.RingTheory.Spectrum.Prime.Rank.Exact
 
+set_option doc.verso true
+
 /-!
 # Component ranks of orthogonals over a commutative semisimple ring
 
-For a right-separating pairing on a finite module and any submodule `W`, the ambient
-module modulo the orthogonal of `W` is the dual of `W`. Thus the ranks of `W` and
+For a right-separating pairing on a finite module and any submodule $`W`, the ambient
+module modulo the orthogonal of $`W` is the dual of $`W`. Thus the ranks of $`W` and
 its orthogonal add to the ambient rank at every prime. In particular a self-orthogonal
-submodule of a free module of rank `2d` is free of rank `d`, even over a product of fields.
+submodule of a free module of rank $`2d` is free of rank $`d`, even over a product of fields.
 -/
 
 public section
@@ -54,7 +56,7 @@ theorem rankAtStalk_eq_add_orthogonal [Module.Finite E M] (hB : B.SeparatingRigh
   have h := he.rankAtStalk_eq_add (B.orthogonal W).injective_subtype hf
   rwa [TauCeti.Module.rankAtStalk_dual] at h
 
-/-- A submodule equal to its orthogonal in a free module of rank `2d` is free of rank `d`.
+/-- A submodule equal to its orthogonal in a free module of rank $`2d` is free of rank {lean}`d`.
 No choice of component fields is required. -/
 theorem nonempty_linearEquiv_pi_of_eq_orthogonal (hB : B.SeparatingRight) {d : ℕ}
     (e : M ≃ₗ[E] (Fin (2 * d) → E)) {W : Submodule E M} (hW : W = B.orthogonal W) :

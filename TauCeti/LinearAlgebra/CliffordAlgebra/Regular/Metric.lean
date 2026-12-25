@@ -8,15 +8,19 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Regular.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.ScalarTrace.Positivity
 public import Mathlib.Analysis.InnerProductSpace.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive metric on real regular Clifford spinors
 
-The scalar-part pairing `regularBilinForm Q x y = scalarTrace Q (star x * y)`
-is intrinsic to the real Clifford algebra. For negative definite `Q` it is a positive
-inner product, packaged as `regularInnerProductCore` without installing a global norm or
-inner product instance. The Clifford monomials of any negative orthonormal basis are
-orthonormal for it. This is the model metric for real regular spinor bundles.
+The scalar-part pairing
+$`\operatorname{regularBilinForm}_Q(x, y) = \operatorname{scalarTrace}_Q(x^* y)` is intrinsic to the
+real Clifford algebra. For negative definite $`Q` it is a positive inner product, packaged as
+{forward (full := CliffordAlgebra.regularInnerProductCore)}`regularInnerProductCore` without
+installing a global norm or inner product instance. The Clifford monomials of any negative
+orthonormal basis are orthonormal for it. This is the model metric for real regular spinor bundles.
 
 Left multiplication by a vector is skew-adjoint; the parity-twisted right vector action
 is self-adjoint. Parity and left Spin multiplication preserve the form. More generally,
@@ -24,14 +28,14 @@ every Clifford-unitary element acts isometrically, so the same metric works for 
 geometric two-element group in rank zero, not just the native trivial Spin group.
 Quadratic isometries preserve it as well.
 
-The form and its algebraic identities make sense over any commutative ring with `2`
+The form and its algebraic identities make sense over any commutative ring with $`2`
 invertible; only positivity and the inner product core require real scalars and finite
 dimension. No orientation or positive rank is assumed.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
-* M. F. Atiyah, R. Bott and A. Shapiro, *Clifford modules* (1964).
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
+* M. F. Atiyah, R. Bott and A. Shapiro, _Clifford modules_ (1964).
 -/
 
 public section
@@ -46,13 +50,13 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [Invertible (2 : R)] (Q : QuadraticForm R M)
 
 /-- The scalar-part bilinear form on the regular Clifford module. It is positive for
-negative definite real quadratic forms; `star` here is native Clifford conjugation. -/
+negative definite real quadratic forms; {name}`star` here is native Clifford conjugation. -/
 def regularBilinForm : LinearMap.BilinForm R (CliffordAlgebra Q) where
   toFun x := scalarTrace Q ∘ₗ LinearMap.mulLeft R (star x)
   map_add' x y := by ext z; simp [add_mul]
   map_smul' r x := by ext z; simp
 
-/-- The regular bilinear form is the scalar part of `star x * y`. -/
+/-- The regular bilinear form is the scalar part of {lean}`star x * y`. -/
 theorem regularBilinForm_apply (x y : CliffordAlgebra Q) :
     regularBilinForm Q x y = scalarTrace Q (star x * y) := (rfl)
 
@@ -143,7 +147,7 @@ variable {I : Type*} [LinearOrder I] {b : Module.Basis I R M}
 include hb
 
 /-- The regular form in an orthogonal ordered-product basis has diagonal weights
-`∏ i ∈ s, -Q (b i)`, including for degenerate forms. -/
+{lean}`∏ i ∈ s, -Q (b i)`, including for degenerate forms. -/
 theorem regularBilinForm_basis (s t : Finset I) :
     regularBilinForm Q (basis Q b s) (basis Q b t) =
       if s = t then ∏ i ∈ s, -Q (b i) else 0 := by

@@ -13,18 +13,20 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.OrthogonalBasis
 import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic
 
+set_option doc.verso true
+
 /-!
 # Basic Spin-group carrier facts
 
 This file records the carrier-level criterion that a product of evenly many Clifford vectors whose
 norms multiply to one belongs to the Spin group, and its special case for even basis monomials
 of an orthogonal basis, identifies membership in the range of
-`spinGroup.toUnits` with membership of the underlying Clifford value, shows that Spin elements
+{name}`spinGroup.toUnits` with membership of the underlying Clifford value, shows that Spin elements
 are Clifford units, includes the Spin group in the even Clifford subalgebra, compares spans of
 families of Spin elements inside the even subalgebra and the Clifford algebra, writes every Spin
-element as a product of an even number of vectors of invertible norm when `2` is invertible, and
+element as a product of an even number of vectors of invertible norm when $`2` is invertible, and
 proves that the Spin group of the zero module is trivial. The action and its orthogonal comparison
-are defined in `Spin.Action` and `Pin.Action`.
+are defined in the Spin action file and the Pin action file.
 -/
 
 public section
@@ -50,13 +52,13 @@ theorem mem_spinGroup_toUnits_range_iff (u : (CliffordAlgebra Q)ˣ) :
     rfl
 
 /-- A Spin element is a unit of the Clifford algebra, with inverse its Clifford conjugate
-(`spinGroup.toUnits`). -/
+({name}`spinGroup.toUnits`). -/
 theorem _root_.spinGroup.isUnit_coe (x : spinGroup Q) : IsUnit (x : CliffordAlgebra Q) := by
   rw [← spinGroup.val_toUnits_apply]
   exact Units.isUnit _
 
-/-- **The inclusion of the Spin group into the even Clifford subalgebra**, the Spin group
-consisting of even elements by `spinGroup.mem_even`. -/
+/-- *The inclusion of the Spin group into the even Clifford subalgebra*, the Spin group
+consisting of even elements by {name}`spinGroup.mem_even`. -/
 def spinGroupToEven (Q : QuadraticForm R M) : spinGroup Q →* even Q :=
   Submonoid.inclusion fun _ hx => spinGroup.mem_even hx
 
@@ -66,16 +68,16 @@ theorem coe_spinGroupToEven_apply (Q : QuadraticForm R M) (x : spinGroup Q) :
     (spinGroupToEven Q x : CliffordAlgebra Q) = x :=
   (rfl)
 
-/-- `spinGroupToEven` on an explicitly packaged Spin element. -/
+/-- {name}`spinGroupToEven` on an explicitly packaged Spin element. -/
 @[simp]
 theorem spinGroupToEven_mk (x : CliffordAlgebra Q) (hx : x ∈ spinGroup Q) :
     spinGroupToEven Q ⟨x, hx⟩ = ⟨x, spinGroup.mem_even hx⟩ :=
   Subtype.ext (coe_spinGroupToEven_apply Q _)
 
-/-- **A family of Spin elements spans the even subalgebra exactly when it spans the even part of
-the Clifford algebra.** For `f : ι → spinGroup Q`, the images of the `f i` under
-`spinGroupToEven` span `even Q` if and only if the Clifford values `f i` span
-`(even Q).toSubmodule`. -/
+/-- *A family of Spin elements spans the even subalgebra exactly when it spans the even part of
+the Clifford algebra.* For {lean}`f : ι → spinGroup Q`, the images of the $`f(i)` under
+{name}`spinGroupToEven` span {lean}`even Q` if and only if the Clifford values $`f(i)` span
+{lean}`(even Q).toSubmodule`. -/
 theorem span_range_spinGroupToEven_comp_eq_top_iff {ι : Type*} (f : ι → spinGroup Q) :
     Submodule.span R (Set.range (spinGroupToEven Q ∘ f)) = ⊤ ↔
       Submodule.span R (Set.range fun i : ι ↦ (f i : CliffordAlgebra Q)) =
@@ -84,9 +86,9 @@ theorem span_range_spinGroupToEven_comp_eq_top_iff {ι : Type*} (f : ι → spin
   Submodule.span_range_subtype_eq_top_iff (even Q).toSubmodule fun i ↦
     spinGroup.mem_even (f i).property
 
-/-- **A product of evenly many vectors whose norms multiply to one lies in the Spin group.** The
+/-- *A product of evenly many vectors whose norms multiply to one lies in the Spin group.* The
 norms are then units, so the product is a unit of the Lipschitz group, and its Clifford norm
-`star x * x` is `(-1) ^ n * Q v₁ ⋯ Q vₙ = 1`. -/
+$`\operatorname{star}(x) \cdot x` is $`(-1)^n \cdot Q(v_1) \cdots Q(v_n) = 1`. -/
 theorem prod_map_ι_mem_spinGroup {l : List M} (hl : Even l.length) (hQ : (l.map Q).prod = 1) :
     (l.map (ι Q)).prod ∈ spinGroup Q := by
   have hunit : ∀ v ∈ l, IsUnit (Q v) := fun v hv ↦
@@ -105,7 +107,7 @@ theorem ι_mul_ι_mem_spinGroup_of_norm_mul_norm_eq_one (x y : M)
     ι Q x * ι Q y ∈ spinGroup Q := by
   simpa using prod_map_ι_mem_spinGroup (Q := Q) (l := [x, y]) (by simp) (by simpa using hxy)
 
-/-- When `2` is invertible, every Spin element is a product of an even number of vectors of
+/-- When $`2` is invertible, every Spin element is a product of an even number of vectors of
 invertible norm. -/
 theorem exists_even_length_list_of_spinGroup [Invertible (2 : R)] (x : spinGroup Q) :
     ∃ l : List M, (∀ v ∈ l, IsUnit (Q v)) ∧ Even l.length ∧
@@ -132,7 +134,7 @@ theorem exists_even_length_list_of_spinGroup [Invertible (2 : R)] (x : spinGroup
   exact ⟨[], by simp, by simp, Subsingleton.elim _ _⟩
 
 /-- The Spin group of a quadratic form on the zero module is trivial, because the Lipschitz group
-containing it is (`lipschitzGroup_eq_bot`). -/
+containing it is ({name}`lipschitzGroup_eq_bot`). -/
 instance instSubsingletonSpinGroup [Subsingleton M] : Subsingleton (spinGroup Q) := by
   refine ⟨fun x y => Subtype.ext ?_⟩
   have h (z : spinGroup Q) : (z : CliffordAlgebra Q) = 1 := by
@@ -141,9 +143,10 @@ instance instSubsingletonSpinGroup [Subsingleton M] : Subsingleton (spinGroup Q)
     simp [← hwz, hw]
   rw [h x, h y]
 
-/-- **An even basis monomial of an orthogonal basis is a Spin element** when the norms of its
-generators multiply to one: `e_s = ι Q (b i₁) * ⋯ * ι Q (b iₖ)`, for `s = {i₁ < ⋯ < iₖ}` of even
-cardinality with `Q (b i₁) * ⋯ * Q (b iₖ) = 1`, lies in `spinGroup Q`. -/
+/-- *An even basis monomial of an orthogonal basis is a Spin element* when the norms of its
+generators multiply to one: $`e_s = \iota(Q, b(i_1)) \cdot \cdots \cdot \iota(Q, b(i_k))`, for
+$`s = \{i_1 < \cdots < i_k\}` of even cardinality with
+$`Q(b(i_1)) \cdot \cdots \cdot Q(b(i_k)) = 1`, lies in {lean}`spinGroup Q`. -/
 theorem basis_mem_spinGroup [Invertible (2 : R)] {I : Type*} [LinearOrder I]
     {b : Module.Basis I R M} (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) {s : Finset I}
     (hs : Even s.card) (hQ : ∏ i ∈ s, Q (b i) = 1) : basis Q b s ∈ spinGroup Q := by

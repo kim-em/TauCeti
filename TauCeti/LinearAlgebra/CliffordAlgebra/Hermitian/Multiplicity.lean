@@ -8,33 +8,37 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Hermitian.Complex
 public import TauCeti.Analysis.InnerProductSpace.Multiplicity
 public import TauCeti.RingTheory.Morita.ModuleEnd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermitian forms on Clifford multiplicity spaces
 
-Fix a finite-dimensional spinor space `S` on which the complexified Clifford algebra acts
+Fix a finite-dimensional spinor space $`S` on which the complexified Clifford algebra acts
 as the full endomorphism algebra, with a compatible inner product. A compatible
-sesquilinear form `H` on any module `E` determines a unique sesquilinear form `K` on
-`Hom_Cl(S, E)` such that
+sesquilinear form $`H` on any module $`E` determines a unique sesquilinear form $`K` on
+$`\operatorname{Hom}_{\mathrm{Cl}}(S, E)` such that
 
-`H (T s) (U t) = inner ℂ s t * K T U`.
+$`H(T(s), U(t)) = \operatorname{inner}(\mathbb{C}, s, t) \cdot K(T, U)`.
 
-The multiplicity form is obtained by evaluating intertwiners at any unit spinor;
-the result is independent of that choice. If `H` is positive definite Hermitian, so is `K`.
-When `E` has an inner product, `TauCeti.multiplicityMetric` gives this form explicitly.
-When the action is an algebra isomorphism, Morita evaluation `S ⊗ Hom_Cl(S, E) ≃ E`
-factors the metric into the spinor metric and the multiplicity metric. Compatible forms
-on `E` are then determined by their multiplicity forms, not in general by a single scalar.
+The multiplicity form is obtained by evaluating intertwiners at any unit spinor; the result is
+independent of that choice. If $`H` is positive definite Hermitian, so is $`K`. When $`E` has an
+inner product, {forward}`TauCeti.multiplicityMetric` gives this form explicitly. When the action is
+an algebra isomorphism, Morita evaluation
+$`S \otimes \operatorname{Hom}_{\mathrm{Cl}}(S, E) \simeq E` factors the metric into the spinor
+metric and the multiplicity metric. Compatible forms on $`E` are then determined by their
+multiplicity forms, not in general by a single scalar.
 
-Conversely, when the action on `S` is an algebra isomorphism, every positive definite
-Hermitian multiplicity form gives a unique compatible form on `E`. No finite-dimensionality
-or topology on `E` is needed, and the zero module is included.
-The adjoint used here is the conjugate-linear `CliffordAlgebra.conjStar`, not the native
+Conversely, when the action on $`S` is an algebra isomorphism, every positive definite
+Hermitian multiplicity form gives a unique compatible form on $`E`. No finite-dimensionality
+or topology on $`E` is needed, and the zero module is included.
+The adjoint used here is the conjugate-linear {name}`CliffordAlgebra.conjStar`, not the native
 complex-linear Clifford star.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section
@@ -64,7 +68,7 @@ variable
 include hsurj hS hH
 
 /-- The pairing of two Clifford intertwiners factors through the spinor inner product.
-Its scalar coefficient can be computed at any unit spinor. Symmetry and positivity of `H`
+Its scalar coefficient can be computed at any unit spinor. Symmetry and positivity of {lean}`H`
 are not required. -/
 theorem sesqForm_apply_intertwiners
     {u : S} (hu : ‖u‖ = 1)
@@ -179,9 +183,9 @@ private theorem norm_unitSpinor : ‖unitSpinor (S := S)‖ = 1 := by
   let := NormedSpace.restrictScalars ℝ ℂ S
   exact Classical.choose_spec (exists_norm_eq S zero_le_one)
 
-/-- The multiplicity metric evaluates intertwiners on a unit spinor. For compatible Clifford
-modules with full action on `S`, `multiplicityMetric_apply_of_norm_eq_one` shows that any unit
-spinor gives the same form. -/
+/-- The multiplicity metric evaluates intertwiners on a unit spinor. For compatible Clifford modules
+with full action on {lean}`S`, {forward}`multiplicityMetric_apply_of_norm_eq_one` shows that any
+unit spinor gives the same form. -/
 def multiplicityMetric :
     (S →ₗ[CliffordAlgebra (Q.baseChange ℂ)] E) →ₗ⋆[ℂ]
       (S →ₗ[CliffordAlgebra (Q.baseChange ℂ)] E) →ₗ[ℂ] ℂ :=
@@ -214,7 +218,7 @@ theorem _root_.LinearMap.cliffordMultiplicityMetric_comp {F : Type*}
     hg (T (unitSpinor (S := S))) (U (unitSpinor (S := S)))
 
 /-- The multiplicity metric is positive definite when the spinor action is full, including
-when `E` is zero. Neither metric compatibility nor finite-dimensionality is required. -/
+when {lean}`E` is zero. Neither metric compatibility nor finite-dimensionality is required. -/
 @[simp]
 theorem multiplicityMetric_self_eq_zero_iff
     [IsScalarTower ℂ (CliffordAlgebra (Q.baseChange ℂ)) S]

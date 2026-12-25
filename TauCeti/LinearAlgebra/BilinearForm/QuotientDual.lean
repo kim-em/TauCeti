@@ -9,18 +9,20 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 import Mathlib.LinearAlgebra.Projection
 
+set_option doc.verso true
+
 /-!
 # Duality with the quotient by an orthogonal complement
 
-A nondegenerate bilinear form `B` on a finite-dimensional vector space identifies
-`V ⧸ Wᗮ` with `W*` by `[v] ↦ B(·, v)|W`. No symmetry of `B` is required.
-For a Lagrangian subspace, `Wᗮ = W`, so this is the canonical identification of its
+A nondegenerate bilinear form $`B` on a finite-dimensional vector space identifies
+$`V / W^{\perp}` with $`W^*` by $`[v] \mapsto B(\cdot, v)|W`. No symmetry of $`B` is required.
+For a Lagrangian subspace, $`W^{\perp} = W`, so this is the canonical identification of its
 normal quotient with its dual. The order of the two arguments fixes the sign of
 that identification. Restricting the quotient map to any complement of the right
 orthogonal gives a perfect pairing of that complement with the original subspace.
 
-The construction uses Mathlib's `BilinForm.toDual`, `Submodule.dualRestrict`, and
-`LinearMap.quotKerEquivOfSurjective`.
+The construction uses Mathlib's {name (full := LinearMap.BilinForm.toDual)}`BilinForm.toDual`,
+{name}`Submodule.dualRestrict`, and {name}`LinearMap.quotKerEquivOfSurjective`.
 -/
 
 public noncomputable section
@@ -36,7 +38,7 @@ theorem surjective_dualRestrict_comp_flip (B : LinearMap.BilinForm K V) (hB : B.
   (Subspace.dualRestrict_surjective (W := W)).comp (B.flip.toDual hB.flip).surjective
 
 /-- The quotient by the right orthogonal complement of a subspace is canonically
-its dual, via `[v] ↦ B(·, v)|W`. -/
+its dual, via $`[v] \mapsto B(\cdot, v)|W`. -/
 def quotientOrthogonalEquivDual (B : LinearMap.BilinForm K V) (hB : B.Nondegenerate)
     (W : Submodule K V) : (V ⧸ B.orthogonal W) ≃ₗ[K] Module.Dual K W :=
   (Submodule.quotEquivOfEq _ _ (Submodule.comap_dualAnnihilator_eq_orthogonalBilin B W).symm).trans
@@ -60,7 +62,7 @@ theorem quotientOrthogonalEquivDual_symm_apply_eq_mk_iff (B : LinearMap.BilinFor
     (forall_congr' fun w ↦ by rw [quotientOrthogonalEquivDual_mk_apply, eq_comm])
 
 /-- A subspace pairs perfectly with any complement of its right orthogonal. The equivalence
-from the complement to the dual of the subspace sends `v` to `B(·, v)`. -/
+from the complement to the dual of the subspace sends $`v` to $`B(\cdot, v)`. -/
 theorem isPerfPair_domRestrict₁₂_of_isCompl_orthogonal (B : LinearMap.BilinForm K V)
     (hnd : B.Nondegenerate) {L C : Submodule K V} (hc : IsCompl (B.orthogonal L) C) :
     (B.domRestrict₁₂ L C).IsPerfPair := by

@@ -16,107 +16,118 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 -- Private: the grade involution and the anisotropic orthogonal basis are used only inside proofs.
 import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a Clifford algebra along a central odd square root of one
 
-An element `ω` of `CliffordAlgebra Q` which is **central**, **odd**, and squares to `1` splits the
-algebra in two. The elements
+An element $`\omega` of $`\operatorname{CliffordAlgebra}(Q)` which is *central*, *odd*, and squares
+to $`1` splits the algebra in two. The elements
 
-`e₊ = ½ (1 + ω)`,  `e₋ = ½ (1 - ω)`
+$`e_+ = \tfrac{1}{2}(1 + \omega)`,  $`e_- = \tfrac{1}{2}(1 - \omega)`
 
-are complementary orthogonal idempotents — central as soon as `ω` is, and that much is general
-algebra, recorded for an arbitrary `R`-algebra in
-`TauCeti/RingTheory/Idempotents/SquareRootOne.lean` — and the resulting decomposition
-`Cliff(Q) = e₊ Cliff(Q) ⊕ e₋ Cliff(Q)` has both summands isomorphic to the **even subalgebra**: the
-map
+are complementary orthogonal idempotents — central as soon as $`\omega` is, and that much is general
+algebra, recorded for an arbitrary $`R`-algebra in
+{module}`TauCeti.RingTheory.Idempotents.SquareRootOne` — and the resulting decomposition
+$`\operatorname{Cliff}(Q) = e_+ \operatorname{Cliff}(Q) \oplus e_- \operatorname{Cliff}(Q)` has both
+summands isomorphic to the *even subalgebra*: the map
 
-`CliffordAlgebra.ofEvenProd : even Q × even Q →ₐ[R] CliffordAlgebra Q`,
-`(x, y) ↦ e₊ x + e₋ y`
+{forward}`CliffordAlgebra.ofEvenProd`, an $`R`-algebra map
+$`\operatorname{even}(Q) \times \operatorname{even}(Q) \to \operatorname{CliffordAlgebra}(Q)`,
+$`(x, y) \mapsto e_+ x + e_- y`
 
-is an isomorphism of `R`-algebras. That is the content of this file, and it needs nothing beyond
-`2` being invertible — no field, no finiteness, no nondegeneracy. Centrality is more than the
-proofs use: multiplication only ever moves `ω` past even elements, so the declarations below ask
-only that `ω` commute with `even Q`, and it is the volume element application that supplies a
-genuinely central `ω`.
+is an isomorphism of $`R`-algebras. That is the content of this file, and it needs nothing beyond
+$`2` being invertible — no field, no finiteness, no nondegeneracy. Centrality is more than the
+proofs use: multiplication only ever moves $`\omega` past even elements, so the declarations below
+ask only that $`\omega` commute with $`\operatorname{even}(Q)`, and it is the volume element
+application that supplies a genuinely central $`\omega`.
 
-Both halves of the proof are short once the grade involution `CliffordAlgebra.involute` is brought
-in. *Injectivity* is the statement that an even `x` with `e₊ x = 0` vanishes: from `x + ω x = 0`,
-applying `involute` (which fixes `x` and negates `ω`) gives `x - ω x = 0`, and adding the two kills
-`ω` and leaves `2 x = 0`. *Surjectivity* never mentions dimensions either: the image of an algebra
-map is a subalgebra, the generators `ι Q v` are in it because
+Both halves of the proof are short once the grade involution {name}`CliffordAlgebra.involute` is
+brought in. _Injectivity_ is the statement that an even $`x` with $`e_+ x = 0` vanishes: from
+$`x + \omega x = 0`, applying {name (full := CliffordAlgebra.involute)}`involute` (which fixes $`x`
+and negates $`\omega`) gives $`x - \omega x = 0`, and adding the two kills $`\omega` and leaves
+$`2 x = 0`. _Surjectivity_ never mentions dimensions either: the image of an algebra map is a
+subalgebra, the generators $`\iota Q v` are in it because
 
-`e₊ (ω · ι Q v) + e₋ (-(ω · ι Q v)) = (e₊ - e₋) · ω · ι Q v = ω² · ι Q v = ι Q v`
+$`e_+ (\omega \cdot \iota Q v) + e_- (-(\omega \cdot \iota Q v)) = (e_+ - e_-) \cdot \omega \cdot \iota Q v = \omega^2 \cdot \iota Q v = \iota Q v`
 
-with `ω · ι Q v` even, and `CliffordAlgebra.adjoin_range_ι` says the generators generate.
+with $`\omega \cdot \iota Q v` even, and {name}`CliffordAlgebra.adjoin_range_ι` says the generators
+generate.
 
-The element the theorem is meant for is the **volume element** of
-`TauCeti/LinearAlgebra/CliffordAlgebra/VolumeElement/Basic.lean`: the ordered product
-`ω = v₁ ⋯ vₙ` of a pairwise orthogonal spanning list of **odd** length is central
-(`CliffordAlgebra.prod_map_ι_mem_center_of_odd_length`) and odd, and its square is the scalar
-`(-1) ^ (n.choose 2) ∏ᵢ Q vᵢ` (`CliffordAlgebra.prod_map_ι_sq_scalar`). Rescaling `ω` by a scalar
-`s` whose square inverts that constant normalizes the square to `1`, which is what
-`CliffordAlgebra.equivEvenProdOfOddLength` asks for; over a separably closed field of characteristic
-not two the rescaling always exists, and
-`CliffordAlgebra.nonempty_algEquiv_even_prod_of_isSepClosed` drops the hypothesis in favour of the
-orthogonal basis having no isotropic vector.
+The element the theorem is meant for is the *volume element* of
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic`: the ordered product
+$`\omega = v_1 \cdots v_n` of a pairwise orthogonal spanning list of *odd* length is central
+({name}`CliffordAlgebra.prod_map_ι_mem_center_of_odd_length`) and odd, and its square is the scalar
+$`(-1)^{\binom{n}{2}} \prod_i Q(v_i)` ({name}`CliffordAlgebra.prod_map_ι_sq_scalar`). Rescaling
+$`\omega` by a scalar $`s` whose square inverts that constant normalizes the square to $`1`, which
+is what {forward}`CliffordAlgebra.equivEvenProdOfOddLength` asks for; over a separably closed field
+of characteristic not two the rescaling always exists, and
+{forward}`CliffordAlgebra.nonempty_algEquiv_even_prod_of_isSepClosed` drops the hypothesis in favour
+of the orthogonal basis having no isotropic vector.
 
 Only the odd case splits this way. For a list of even length the volume element anticommutes with
 the generators coming from the span of the list rather than commuting with them
-(`CliffordAlgebra.prod_map_ι_mul_ι_of_even_length`). Anticommutation does not by itself rule out
-centrality — in an exterior algebra the volume element annihilates the generators and is central
-all the same, as that file records — but it does rule it out under the hypotheses this
-file works with: were an even-length `ω` with `ω * ω = 1` central, then `2` being invertible would
-give `ι Q m * ω = 0`, hence `ι Q m = ι Q m * ω * ω = 0`, for every `m` in the span of the list. The
-even-dimensional Clifford algebra over a separably closed field is instead a matrix algebra, proved
-from the spin module in
-`TauCeti/RepresentationTheory/Spin/Structure.lean`. Combining that file's even-dimensional
-structure theorem with the splitting below is what turns an odd-dimensional Clifford algebra into a
-product of two matrix algebras; the identification of `even Q` for an odd-dimensional form with the
-Clifford algebra of an even-dimensional one is a separate step and is not carried out here.
+({name}`CliffordAlgebra.prod_map_ι_mul_ι_of_even_length`). Anticommutation does not by itself rule
+out centrality — in an exterior algebra the volume element annihilates the generators and is central
+all the same, as that file records — but it does rule it out under the hypotheses this file works
+with: were an even-length $`\omega` with $`\omega \cdot \omega = 1` central, then $`2` being
+invertible would give $`\iota(Q, m) \cdot \omega = 0`, hence
+$`\iota(Q, m) = \iota(Q, m) \cdot \omega \cdot \omega = 0`, for every $`m` in the span of the list.
+The even-dimensional Clifford algebra over a separably closed field is instead a matrix algebra,
+proved from the spin module in {module -checked}`TauCeti.RepresentationTheory.Spin.Structure`.
+Combining that file's even-dimensional structure theorem with the splitting below is what turns an
+odd-dimensional Clifford algebra into a product of two matrix algebras; the identification of
+$`\operatorname{even}(Q)` for an odd-dimensional form with the Clifford algebra of an
+even-dimensional one is a separate step and is not carried out here.
 
 ## Main definitions
 
-* `CliffordAlgebra.ofEvenProd`: the algebra map `(x, y) ↦ e₊ x + e₋ y` from two copies of the even
-  subalgebra, built on `TauCeti.halfOneAdd`.
-* `CliffordAlgebra.equivEvenProd`: **the splitting**, that map promoted to an algebra isomorphism
-  and read as `CliffordAlgebra Q ≃ₐ[R] even Q × even Q`.
-* `CliffordAlgebra.equivEvenProdOfOddLength`: the splitting run on the volume element of a pairwise
-  orthogonal spanning list of odd length, once its square has been normalized.
+* {forward}`CliffordAlgebra.ofEvenProd`: the algebra map $`(x, y) \mapsto e_+ x + e_- y` from two
+  copies of the even subalgebra, built on {name}`TauCeti.halfOneAdd`.
+* {forward}`CliffordAlgebra.equivEvenProd`: *the splitting*, that map promoted to an algebra
+  isomorphism and read as an $`R`-algebra isomorphism from $`\operatorname{CliffordAlgebra}(Q)` to
+  $`\operatorname{even}(Q) \times \operatorname{even}(Q)`.
+* {forward}`CliffordAlgebra.equivEvenProdOfOddLength`: the splitting run on the volume element of a
+  pairwise orthogonal spanning list of odd length, once its square has been normalized.
 
 ## Main results
 
-* `CliffordAlgebra.eq_zero_of_mem_even_of_halfOneAdd_mul_eq_zero`: an even element killed by `e₊`
-  is zero — the grade involution argument that makes the splitting injective.
-* `CliffordAlgebra.ofEvenProd_injective` and `CliffordAlgebra.ofEvenProd_surjective`: the two halves
-  of `CliffordAlgebra.equivEvenProd`.
-* `CliffordAlgebra.coe_equivEvenProd_apply_fst` and `CliffordAlgebra.coe_equivEvenProd_apply_snd`:
-  the forward direction of the splitting, `x ↦ (e₊ x + e₋ x̂, e₋ x + e₊ x̂)` with `x̂` the grade
-  involution of `x`.
-* `CliffordAlgebra.nonempty_algEquiv_even_prod_of_isSepClosed`: over a separably closed field of
-  characteristic not two, an orthogonal spanning list of odd length with no isotropic member always
-  normalizes, so the Clifford algebra is a product of two copies of its even subalgebra. The
-  scalar rescaling comes from an existential there, which is why this one is a `Nonempty`
-  statement rather than a definition.
-* `CliffordAlgebra.nonempty_algEquiv_even_prod_of_odd_finrank`: the same conclusion for a
+* {forward}`CliffordAlgebra.eq_zero_of_mem_even_of_halfOneAdd_mul_eq_zero`: an even element killed
+  by $`e_+` is zero — the grade involution argument that makes the splitting injective.
+* {forward}`CliffordAlgebra.ofEvenProd_injective` and
+  {forward}`CliffordAlgebra.ofEvenProd_surjective`: the two halves of
+  {forward}`CliffordAlgebra.equivEvenProd`.
+* {forward}`CliffordAlgebra.coe_equivEvenProd_apply_fst` and
+  {forward}`CliffordAlgebra.coe_equivEvenProd_apply_snd`: the forward direction of the splitting,
+  $`x \mapsto (e_+ x + e_- \hat{x}, e_- x + e_+ \hat{x})` with $`\hat{x}` the grade involution of
+  $`x`.
+* {forward}`CliffordAlgebra.nonempty_algEquiv_even_prod_of_isSepClosed`: over a separably closed
+  field of characteristic not two, an orthogonal spanning list of odd length with no isotropic
+  member always normalizes, so the Clifford algebra is a product of two copies of its even
+  subalgebra. The scalar rescaling comes from an existential there, which is why this one is a
+  {name}`Nonempty` statement rather than a definition.
+* {forward}`CliffordAlgebra.nonempty_algEquiv_even_prod_of_odd_finrank`: the same conclusion for a
   nondegenerate form on a finite-dimensional space of odd dimension, the orthogonal spanning list
-  being supplied by `QuadraticMap.Nondegenerate.exists_list_pairwise_isOrtho`.
+  being supplied by {name}`QuadraticMap.Nondegenerate.exists_list_pairwise_isOrtho`.
 
 ## Implementation notes
 
-`CliffordAlgebra.equivEvenProd` is oriented `CliffordAlgebra Q ≃ₐ[R] even Q × even Q`, matching
-`CliffordAlgebra.equivEven` and the direction in which the structure theorem is usually quoted; its
-underlying algebra map `CliffordAlgebra.ofEvenProd` runs the other way, which is the direction in
-which the formula `(x, y) ↦ e₊ x + e₋ y` is the readable one, so that formula is stated for
-`.symm`. The forward direction is read off the same two idempotents together with the grade
-involution, one lemma per component, stated at the level of the underlying Clifford element so that
-no membership proof has to appear in the statement.
+{forward}`CliffordAlgebra.equivEvenProd` is oriented an $`R`-algebra isomorphism from
+$`\operatorname{CliffordAlgebra}(Q)` to $`\operatorname{even}(Q) \times \operatorname{even}(Q)`,
+matching {name}`CliffordAlgebra.equivEven` and the direction in which the structure theorem is
+usually quoted; its underlying algebra map {forward}`CliffordAlgebra.ofEvenProd` runs the other way,
+which is the direction in which the formula $`(x, y) \mapsto e_+ x + e_- y` is the readable one, so
+that formula is stated for {tactic}`.symm`. The forward direction is read off the same two
+idempotents together with the grade involution, one lemma per component, stated at the level of the
+underlying Clifford element so that no membership proof has to appear in the statement.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press (1989), Chapter I,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press (1989), Chapter I,
   Proposition 3.7 and Theorem 4.3.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Columbia University Press (1954), Chapter II.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Columbia University Press (1954), Chapter II.
 -/
 
 public section
@@ -136,11 +147,11 @@ section Splitting
 
 variable [Invertible (2 : R)] {ω : CliffordAlgebra Q}
 
-/-- **An even element annihilated by `½ (1 + ω)` vanishes**, for `ω` odd.
+/-- *An even element annihilated by $`\tfrac{1}{2}(1 + \omega)` vanishes*, for {lean}`ω` odd.
 
-The grade involution fixes `x` and negates `ω`, so from `x + ω x = 0` it produces `x - ω x = 0`;
-the two together give `2 x = 0`. Nothing else about `ω` is used, so the same statement at `-ω`
-covers the complementary idempotent. -/
+The grade involution fixes {lean}`x` and negates {lean}`ω`, so from $`x + \omega x = 0` it produces
+$`x - \omega x = 0`; the two together give $`2 x = 0`. Nothing else about {lean}`ω` is used, so the
+same statement at $`-\omega` covers the complementary idempotent. -/
 theorem eq_zero_of_mem_even_of_halfOneAdd_mul_eq_zero (hodd : ω ∈ evenOdd Q 1)
     {x : CliffordAlgebra Q} (hx : x ∈ evenOdd Q 0) (h : halfOneAdd R ω * x = 0) : x = 0 := by
   have h1 : x + ω * x = 0 := by
@@ -162,13 +173,13 @@ theorem eq_zero_of_mem_even_of_halfOneAdd_mul_eq_zero (hodd : ω ∈ evenOdd Q 1
     _ = 0 := by rw [h4, smul_zero]
 
 variable (Q ω) in
-/-- **The splitting map**: `(x, y) ↦ ½ (1 + ω) x + ½ (1 - ω) y` from two copies of the even
-subalgebra to the whole Clifford algebra, for an `ω` squaring to `1` which commutes with the even
-subalgebra. Multiplication only ever moves `ω` past the two even components, so commutation with
-`even Q` is all that is asked; a central `ω` — the case the volume element supplies — is a
-special case.
+/-- *The splitting map*: $`(x, y) \mapsto \tfrac{1}{2}(1 + \omega) x + \tfrac{1}{2}(1 - \omega) y`
+from two copies of the even subalgebra to the whole Clifford algebra, for an {lean}`ω` squaring to
+$`1` which commutes with the even subalgebra. Multiplication only ever moves {lean}`ω` past the two
+even components, so commutation with {lean}`even Q` is all that is asked; a central {lean}`ω` — the
+case the volume element supplies — is a special case.
 
-The proofs are `Prop` arguments, so two instances built from different proofs of the same
+The proofs are {lean}`Prop` arguments, so two instances built from different proofs of the same
 hypotheses are equal by proof irrelevance. -/
 noncomputable def ofEvenProd (hcomm : ∀ x : ↥(even Q), Commute ω (x : CliffordAlgebra Q))
     (hsq : ω * ω = 1) :
@@ -196,7 +207,7 @@ theorem ofEvenProd_apply (hcomm : ∀ x : ↥(even Q), Commute ω (x : CliffordA
         + halfOneAdd R (-ω) * (p.2 : CliffordAlgebra Q) := (rfl)
 
 /-- The splitting map is injective: multiplying by one idempotent isolates one component, and
-`CliffordAlgebra.eq_zero_of_mem_even_of_halfOneAdd_mul_eq_zero` kills it. -/
+{name}`CliffordAlgebra.eq_zero_of_mem_even_of_halfOneAdd_mul_eq_zero` kills it. -/
 theorem ofEvenProd_injective (hcomm : ∀ x : ↥(even Q), Commute ω (x : CliffordAlgebra Q))
     (hodd : ω ∈ evenOdd Q 1) (hsq : ω * ω = 1) :
     Function.Injective (ofEvenProd Q ω hcomm hsq) := by
@@ -227,7 +238,7 @@ theorem ofEvenProd_injective (hcomm : ∀ x : ↥(even Q), Commute ω (x : Cliff
   exact Prod.ext (Subtype.ext hx0) (Subtype.ext hy0)
 
 /-- The splitting map is surjective: its range is a subalgebra containing every generator
-`ι Q v`, because `ω · ι Q v` is even and `(e₊ - e₋) ω = ω² = 1`. -/
+$`\iota Q v`, because $`\omega \cdot \iota Q v` is even and $`(e_+ - e_-) \omega = \omega^2 = 1`. -/
 theorem ofEvenProd_surjective (hcomm : ∀ x : ↥(even Q), Commute ω (x : CliffordAlgebra Q))
     (hodd : ω ∈ evenOdd Q 1) (hsq : ω * ω = 1) :
     Function.Surjective (ofEvenProd Q ω hcomm hsq) := by
@@ -256,9 +267,9 @@ theorem ofEvenProd_bijective (hcomm : ∀ x : ↥(even Q), Commute ω (x : Cliff
   ⟨ofEvenProd_injective hcomm hodd hsq, ofEvenProd_surjective hcomm hodd hsq⟩
 
 variable (Q ω) in
-/-- **The splitting**: an odd `ω` with `ω * ω = 1` commuting with the even subalgebra presents the
-Clifford algebra as two copies of that subalgebra, glued along the complementary idempotents
-`½ (1 ± ω)`. -/
+/-- *The splitting*: an odd {lean}`ω` with $`\omega \cdot \omega = 1` commuting with the even
+subalgebra presents the Clifford algebra as two copies of that subalgebra, glued along the
+complementary idempotents $`\tfrac{1}{2}(1 \pm \omega)`. -/
 noncomputable def equivEvenProd (hcomm : ∀ x : ↥(even Q), Commute ω (x : CliffordAlgebra Q))
     (hodd : ω ∈ evenOdd Q 1) (hsq : ω * ω = 1) :
     CliffordAlgebra Q ≃ₐ[R] (↥(even Q) × ↥(even Q)) :=
@@ -273,7 +284,7 @@ theorem equivEvenProd_symm_apply (hcomm : ∀ x : ↥(even Q), Commute ω (x : C
         + halfOneAdd R (-ω) * (p.2 : CliffordAlgebra Q) := by
   rw [equivEvenProd, AlgEquiv.symm_symm, AlgEquiv.ofBijective_apply, ofEvenProd_apply]
 
-/-- The grade involution swaps the two idempotents, for `ω` odd. -/
+/-- The grade involution swaps the two idempotents, for {lean}`ω` odd. -/
 theorem involute_halfOneAdd (hodd : ω ∈ evenOdd Q 1) :
     involute (halfOneAdd R ω) = halfOneAdd R (-ω) := by
   rw [TauCeti.halfOneAdd_def, TauCeti.halfOneAdd_def, map_smul, map_add, map_one,
@@ -284,12 +295,13 @@ theorem involute_halfOneAdd_neg (hodd : ω ∈ evenOdd Q 1) :
     involute (halfOneAdd R (-ω)) = halfOneAdd R ω := by
   rw [involute_halfOneAdd (Submodule.neg_mem _ hodd), neg_neg]
 
-/-- **The component calculation both formulas below rest on.** For involution-fixed `a` and `b`,
-multiplying `e₊ a + e₋ b` by `e₊` and its grade involution by `e₋` recovers `a`: the involution
-swaps the two idempotents, so each of the two terms contributes `a` against its own idempotent and
-`0` against the other, and the pair sums to `1`.
+/-- *The component calculation both formulas below rest on.* For involution-fixed {lean}`a` and
+{lean}`b`, multiplying $`e_+ a + e_- b` by $`e_+` and its grade involution by $`e_-` recovers
+{lean}`a`: the involution swaps the two idempotents, so each of the two terms contributes {lean}`a`
+against its own idempotent and $`0` against the other, and the pair sums to $`1`.
 
-The second component is this same statement at `-ω`, which is why it is stated for a bare `ω`. -/
+The second component is this same statement at $`-\omega`, which is why it is stated for a bare
+{lean}`ω`. -/
 private theorem halfOneAdd_mul_add_halfOneAdd_neg_mul_involute (hodd : ω ∈ evenOdd Q 1)
     (hsq : ω * ω = 1) {a b : CliffordAlgebra Q} (ha : involute a = a) (hb : involute b = b) :
     halfOneAdd R ω * (halfOneAdd R ω * a + halfOneAdd R (-ω) * b)
@@ -303,9 +315,10 @@ private theorem halfOneAdd_mul_add_halfOneAdd_neg_mul_involute (hodd : ω ∈ ev
   rw [← add_mul, TauCeti.halfOneAdd_add_halfOneAdd_neg, one_mul]
 
 variable (Q ω) in
-/-- **The first component of the splitting**: `x ↦ ½ (1 + ω) x + ½ (1 - ω) x̂`, where `x̂` is the
-grade involution of `x`. Together with `CliffordAlgebra.coe_equivEvenProd_apply_snd` this reads the
-forward direction off the same idempotents the inverse is built from. -/
+/-- *The first component of the splitting*:
+$`x \mapsto \tfrac{1}{2}(1 + \omega) x + \tfrac{1}{2}(1 - \omega) \hat{x}`, where $`\hat{x}` is the
+grade involution of {lean}`x`. Together with {forward}`CliffordAlgebra.coe_equivEvenProd_apply_snd`
+this reads the forward direction off the same idempotents the inverse is built from. -/
 @[simp]
 theorem coe_equivEvenProd_apply_fst
     (hcomm : ∀ x : ↥(even Q), Commute ω (x : CliffordAlgebra Q)) (hodd : ω ∈ evenOdd Q 1)
@@ -320,8 +333,9 @@ theorem coe_equivEvenProd_apply_fst
     (involute_eq_of_mem_even (by rw [← even_toSubmodule Q]; exact hb))).symm
 
 variable (Q ω) in
-/-- **The second component of the splitting**: `x ↦ ½ (1 - ω) x + ½ (1 + ω) x̂`, the first component
-read at `-ω`. -/
+/-- *The second component of the splitting*:
+$`x \mapsto \tfrac{1}{2}(1 - \omega) x + \tfrac{1}{2}(1 + \omega) \hat{x}`, the first component read
+at $`-\omega`. -/
 @[simp]
 theorem coe_equivEvenProd_apply_snd
     (hcomm : ∀ x : ↥(even Q), Commute ω (x : CliffordAlgebra Q)) (hodd : ω ∈ evenOdd Q 1)
@@ -378,13 +392,13 @@ end Splitting
 
 variable [Invertible (2 : R)]
 
-/-- **The odd-dimensional splitting, run on the volume element.** For a pairwise orthogonal list of
-vectors spanning `M`, of odd length, whose volume element has been rescaled by `s` so as to square
-to `1`, the Clifford algebra is the product of two copies of its even subalgebra.
+/-- *The odd-dimensional splitting, run on the volume element.* For a pairwise orthogonal list of
+vectors spanning {lean}`M`, of odd length, whose volume element has been rescaled by {lean}`s` so as
+to square to $`1`, the Clifford algebra is the product of two copies of its even subalgebra.
 
-The normalization hypothesis is exactly `(s ω)² = 1` read through
-`CliffordAlgebra.prod_map_ι_sq_scalar`; it forces each `Q vᵢ` to be a unit, so it carries the
-nondegeneracy the statement needs without naming it. -/
+The normalization hypothesis is exactly $`(s \omega)^2 = 1` read through
+{name}`CliffordAlgebra.prod_map_ι_sq_scalar`; it forces each $`Q v_i` to be a unit, so it carries
+the nondegeneracy the statement needs without naming it. -/
 noncomputable def equivEvenProdOfOddLength {l : List M} (hl : l.Pairwise Q.IsOrtho)
     (hlen : Odd l.length) (hspan : Submodule.span R {x : M | x ∈ l} = ⊤) {s : R}
     (hs : s * s * ((-1 : R) ^ l.length.choose 2 * (l.map Q).prod) = 1) :
@@ -397,8 +411,8 @@ noncomputable def equivEvenProdOfOddLength {l : List M} (hl : l.Pairwise Q.IsOrt
     (by rw [smul_mul_assoc, mul_smul_comm, prod_map_ι_sq_scalar hl, smul_smul, Algebra.smul_def,
       ← map_mul, hs, map_one])
 
-/-- The inverse of `CliffordAlgebra.equivEvenProdOfOddLength`, read off
-`CliffordAlgebra.equivEvenProd_symm_apply` at the rescaled volume element. -/
+/-- The inverse of {name}`CliffordAlgebra.equivEvenProdOfOddLength`, read off
+{name}`CliffordAlgebra.equivEvenProd_symm_apply` at the rescaled volume element. -/
 @[simp]
 theorem equivEvenProdOfOddLength_symm_apply {l : List M} (hl : l.Pairwise Q.IsOrtho)
     (hlen : Odd l.length) (hspan : Submodule.span R {x : M | x ∈ l} = ⊤) {s : R}
@@ -409,8 +423,8 @@ theorem equivEvenProdOfOddLength_symm_apply {l : List M} (hl : l.Pairwise Q.IsOr
         + halfOneAdd R (-(s • (l.map (ι Q)).prod)) * (p.2 : CliffordAlgebra Q) :=
   equivEvenProd_symm_apply Q (s • (l.map (ι Q)).prod) _ _ _ p
 
-/-- The first component of `CliffordAlgebra.equivEvenProdOfOddLength`, read off
-`CliffordAlgebra.coe_equivEvenProd_apply_fst` at the rescaled volume element. -/
+/-- The first component of {name}`CliffordAlgebra.equivEvenProdOfOddLength`, read off
+{name}`CliffordAlgebra.coe_equivEvenProd_apply_fst` at the rescaled volume element. -/
 @[simp]
 theorem coe_equivEvenProdOfOddLength_apply_fst {l : List M} (hl : l.Pairwise Q.IsOrtho)
     (hlen : Odd l.length) (hspan : Submodule.span R {x : M | x ∈ l} = ⊤) {s : R}
@@ -420,8 +434,8 @@ theorem coe_equivEvenProdOfOddLength_apply_fst {l : List M} (hl : l.Pairwise Q.I
         + halfOneAdd R (-(s • (l.map (ι Q)).prod)) * involute x :=
   coe_equivEvenProd_apply_fst Q (s • (l.map (ι Q)).prod) _ _ _ x
 
-/-- The second component of `CliffordAlgebra.equivEvenProdOfOddLength`, read off
-`CliffordAlgebra.coe_equivEvenProd_apply_snd` at the rescaled volume element. -/
+/-- The second component of {name}`CliffordAlgebra.equivEvenProdOfOddLength`, read off
+{name}`CliffordAlgebra.coe_equivEvenProd_apply_snd` at the rescaled volume element. -/
 @[simp]
 theorem coe_equivEvenProdOfOddLength_apply_snd {l : List M} (hl : l.Pairwise Q.IsOrtho)
     (hlen : Odd l.length) (hspan : Submodule.span R {x : M | x ∈ l} = ⊤) {s : R}
@@ -443,14 +457,15 @@ theorem equivEvenProdOfOddLength_star {l : List M} (hl : l.Pairwise Q.IsOrtho)
         reverseEven Q (equivEvenProdOfOddLength hl hlen hspan hs x).2) :=
   equivEvenProd_star _ _ _ hstar x
 
-/-- **Over a separably closed field of characteristic not two the normalization is automatic.**
+/-- *Over a separably closed field of characteristic not two the normalization is automatic.*
 
-An orthogonal spanning list of odd length with no isotropic member has a volume element whose
-square is a nonzero scalar, and a separably closed field supplies its inverse square root, so the
-Clifford algebra of such a form is the product of two copies of its even subalgebra. The square
-root is only known to exist, so the conclusion is a `Nonempty`; fixing a root and applying
-`CliffordAlgebra.equivEvenProdOfOddLength` names the isomorphism. This is the odd-dimensional half
-of the structure theorem, up to the identification of the even subalgebra with a matrix algebra. -/
+An orthogonal spanning list of odd length with no isotropic member has a volume element whose square
+is a nonzero scalar, and a separably closed field supplies its inverse square root, so the Clifford
+algebra of such a form is the product of two copies of its even subalgebra. The square root is only
+known to exist, so the conclusion is a {name}`Nonempty`; fixing a root and applying
+{name}`CliffordAlgebra.equivEvenProdOfOddLength` names the isomorphism. This is the odd-dimensional
+half of the structure theorem, up to the identification of the even subalgebra with a matrix
+algebra. -/
 theorem nonempty_algEquiv_even_prod_of_isSepClosed {K V : Type*} [Field K] [IsSepClosed K]
     [AddCommGroup V] [Module K V] [NeZero (2 : K)] {Q : QuadraticForm K V} {l : List V}
     (hl : l.Pairwise Q.IsOrtho) (hlen : Odd l.length)
@@ -463,12 +478,12 @@ theorem nonempty_algEquiv_even_prod_of_isSepClosed {K V : Type*} [Field K] [IsSe
   exact ⟨equivEvenProdOfOddLength hl hlen hspan
     (s := s) (by rw [← hsz, inv_mul_cancel₀ hcne])⟩
 
-/-- **A nondegenerate odd-dimensional Clifford algebra splits into two copies of its even
-subalgebra**, over a separably closed field of characteristic not two. An orthogonal basis of a
+/-- *A nondegenerate odd-dimensional Clifford algebra splits into two copies of its even
+subalgebra*, over a separably closed field of characteristic not two. An orthogonal basis of a
 nondegenerate form has no isotropic member
-(`QuadraticMap.Nondegenerate.exists_list_pairwise_isOrtho`), so its volume element is a central odd
-element with invertible square, which is what
-`CliffordAlgebra.nonempty_algEquiv_even_prod_of_isSepClosed` asks for. -/
+({name}`QuadraticMap.Nondegenerate.exists_list_pairwise_isOrtho`), so its volume element is a
+central odd element with invertible square, which is what
+{name}`CliffordAlgebra.nonempty_algEquiv_even_prod_of_isSepClosed` asks for. -/
 theorem nonempty_algEquiv_even_prod_of_odd_finrank {K V : Type*} [Field K] [IsSepClosed K]
     [AddCommGroup V] [Module K V] [NeZero (2 : K)] [FiniteDimensional K V]
     {Q : QuadraticForm K V} (hQ : Q.Nondegenerate) (hV : Odd (Module.finrank K V)) :

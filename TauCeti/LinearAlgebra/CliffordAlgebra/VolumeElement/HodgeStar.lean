@@ -10,51 +10,57 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Complex
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.CliffordAction
 -- Private: the shuffle signs of complementary index sets are used only inside proofs.
 import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume element acts on forms by the Hodge star
 
-Let `V` be an oriented real inner product space of dimension `n` and `Q v = -‖v‖²`, so that the
-Clifford algebra acts on the exterior algebra by `c(v) = ε(v) - ι(v)`
-(`CliffordAlgebra.exteriorAction`). This file computes the action of the volume element
-`vol = c(e₁) ⋯ c(eₙ)` (`CliffordAlgebra.volumeElement`) on a `k`-form `ω`: it is the Hodge star up
-to a sign depending only on the degrees,
+Let $`V` be an oriented real inner product space of dimension $`n` and $`Q(v) = -\|v\|^2`, so that
+the Clifford algebra acts on the exterior algebra by $`c(v) = \varepsilon(v) - \iota(v)`
+({name}`CliffordAlgebra.exteriorAction`). This file computes the action of the volume element
+$`\operatorname{vol} = c(e_1) \cdots c(e_n)` ({name}`CliffordAlgebra.volumeElement`) on a $`k`-form
+$`\omega`: it is the Hodge star up to a sign depending only on the degrees,
 
-  `vol · ω = (-1) ^ ((k + 1).choose 2 + k l) ⋆ω`,  `k + l = n`.
+  $`\operatorname{vol} \cdot \omega = (-1)^{\binom{k + 1}{2} + k l} \star\omega`,  $`k + l = n`.
 
 Both sides change sign with the orientation, so the identity holds for every orientation,
 including the negative orientation in rank zero.
 
 After complexification the normalized complex volume element
-`Γ = i ^ ⌊(n + 1) / 2⌋ vol` (`CliffordAlgebra.complexVolume`) acts on complex-valued forms
-`ℂ ⊗[ℝ] ⋀ᵏ V` through the complex-linear Hodge star `Orientation.complexHodgeStar`. In even
-dimension `n = 2ℓ` the sign becomes a power of `i`:
+$`\Gamma = i^{\lfloor (n + 1) / 2 \rfloor} \operatorname{vol}`
+({name}`CliffordAlgebra.complexVolume`) acts on complex-valued forms
+$`\mathbb{C} \otimes_{\mathbb{R}} \Lambda^k V` through the complex-linear Hodge star
+{name}`Orientation.complexHodgeStar`. In even dimension $`n = 2\mathcal{l}` the sign becomes a power
+of $`i`:
 
-  `Γ ω = i ^ (ℓ + k (k - 1)) ⋆ω`.
+  $`\Gamma \omega = i^{\ell + k (k - 1)} \star\omega`.
 
 This relates the chirality operator of the Clifford module of forms to the Hodge star. In dimension
-`n = 4m` and middle degree `k = 2m` the power is `i ^ (4 m²) = 1`, so `Γ` and `⋆` agree on
-middle-degree forms, as used for the signature operator.
+$`n = 4m` and middle degree $`k = 2m` the power is $`i^{4 m^2} = 1`, so $`\Gamma` and $`\star` agree
+on middle-degree forms, as used for the signature operator.
 
 ## Main results
 
-* `CliffordAlgebra.exteriorAction_volumeElement`: `vol · ω = (-1) ^ ((k + 1).choose 2 + k l) ⋆ω`.
-* `CliffordAlgebra.baseChangeExteriorAction_complexVolume`: the same for `Γ` on complex-valued
-  forms, with the factor `i ^ ⌊(n + 1) / 2⌋`.
-* `CliffordAlgebra.baseChangeExteriorAction_complexVolume_of_eq_two_mul`: in dimension `2ℓ`,
-  `Γ ω = i ^ (ℓ + k (k - 1)) ⋆ω`.
+* {forward}`CliffordAlgebra.exteriorAction_volumeElement`:
+  $`\operatorname{vol} \cdot \omega = (-1)^{\binom{k + 1}{2} + k l} \star\omega`.
+* {forward}`CliffordAlgebra.baseChangeExteriorAction_complexVolume`: the same for $`\Gamma` on
+  complex-valued forms, with the factor $`i^{\lfloor (n + 1) / 2 \rfloor}`.
+* {forward}`CliffordAlgebra.baseChangeExteriorAction_complexVolume_of_eq_two_mul`: in dimension
+  $`2\mathcal{l}`, $`\Gamma \omega = i^{\ell + k (k - 1)} \star\omega`.
 
 ## Implementation notes
 
-For a basis form `e_I` of a positively oriented orthonormal basis, with `Iᶜ` the complementary
-indices, `vol = ε(Iᶜ) e_{Iᶜ} e_I` for the shuffle sign `ε(Iᶜ)`, while
-`e_I² = (-1) ^ ((k + 1).choose 2)` and `⋆e_I = ε(I) e_{Iᶜ}`; the two shuffle signs differ by
-`(-1) ^ (k l)`.
+For a basis form $`e_I` of a positively oriented orthonormal basis, with $`I^c` the complementary
+indices, $`\operatorname{vol} = \varepsilon(I^c) e_{I^c} e_I` for the shuffle sign
+$`\varepsilon(I^c)`, while $`e_I^2 = (-1)^{\binom{k + 1}{2}}` and
+$`\star e_I = \varepsilon(I) e_{I^c}`; the two shuffle signs differ by $`(-1)^{k l}`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapters I and II.
-* L. Nicolaescu, *Lectures on the Geometry of Manifolds*, the chapter on Clifford modules and
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapters I and II.
+* L. Nicolaescu, _Lectures on the Geometry of Manifolds_, the chapter on Clifford modules and
   Dirac operators.
 -/
 
@@ -105,9 +111,10 @@ private theorem exteriorAction_volumeElement_of_orientation (b : OrthonormalBasi
   linear_combination (-(-1 : ℝ) ^ (k + 1).choose 2 * ε') * hsq +
     ((-1 : ℝ) ^ (k + 1).choose 2 * ε) * hsign
 
-/-- **The volume element acts on forms by the signed Hodge star**: for a `k`-form `ω` and
-`k + l = n`, `vol · ω = (-1) ^ ((k + 1).choose 2 + k l) ⋆ω`, where `vol = c(e₁) ⋯ c(eₙ)` acts by
-`c(v) = ε(v) - ι(v)`. This holds for both orientations, in every dimension. -/
+/-- *The volume element acts on forms by the signed Hodge star*: for a {lean}`k`-form $`\omega` and
+$`k + l = n`, $`\operatorname{vol} \cdot \omega = (-1)^{\binom{k + 1}{2} + k l} \star\omega`, where
+$`\operatorname{vol} = c(e_1) \cdots c(e_n)` acts by $`c(v) = \varepsilon(v) - \iota(v)`. This holds
+for both orientations, in every dimension. -/
 theorem exteriorAction_volumeElement {k l : ℕ} (hkl : k + l = finrank ℝ V) (x : ⋀[ℝ]^k V) :
     exteriorAction Q (volumeElement Q o) x =
       (-1 : ℝ) ^ ((k + 1).choose 2 + k * l) • (o.hodgeStar hkl x : ExteriorAlgebra ℝ V) := by
@@ -127,9 +134,9 @@ section Complex
 variable (hQ : ∀ v, Q v = -‖v‖ ^ 2)
 include hQ
 
-/-- **`Γ` acts on complex-valued forms by the signed complex Hodge star**: for
-`ω ∈ ℂ ⊗[ℝ] ⋀ᵏ V` and `k + l = n`,
-`Γ ω = i ^ ⌊(n + 1) / 2⌋ (-1) ^ ((k + 1).choose 2 + k l) ⋆ω`. -/
+/-- *$`\Gamma` acts on complex-valued forms by the signed complex Hodge star*: for
+$`\omega \in \mathbb{C} \otimes_{\mathbb{R}} \Lambda^k V` and $`k + l = n`,
+$`\Gamma \omega = i^{\lfloor (n + 1) / 2 \rfloor} (-1)^{\binom{k + 1}{2} + k l} \star\omega`. -/
 theorem baseChangeExteriorAction_complexVolume {k l : ℕ} (hkl : k + l = finrank ℝ V)
     (x : ℂ ⊗[ℝ] ⋀[ℝ]^k V) :
     baseChangeExteriorAction ℂ Q (complexVolume Q o) ((⋀[ℝ]^k V).subtype.baseChange ℂ x) =
@@ -144,8 +151,10 @@ theorem baseChangeExteriorAction_complexVolume {k l : ℕ} (hkl : k + l = finran
     rw [← algebraMap_smul ℂ ((-1 : ℝ) ^ ((k + 1).choose 2 + k * l)), map_pow, map_neg, map_one]
   | add x y hx hy => simp only [map_add, hx, hy, smul_add]
 
-/-- **In even dimension `Γ` acts on complex-valued forms by `i ^ (ℓ + k (k - 1))` times the
-Hodge star**: for `n = 2ℓ`, `ω ∈ ℂ ⊗[ℝ] ⋀ᵏ V` and `k + l = n`, `Γ ω = i ^ (ℓ + k (k - 1)) ⋆ω`. -/
+/-- *In even dimension $`\Gamma` acts on complex-valued forms by $`i^{\mathcal{l} + k (k - 1)}`
+times the Hodge star*: for $`n = 2\mathcal{l}`,
+$`\omega \in \mathbb{C} \otimes_{\mathbb{R}} \Lambda^k V` and $`k + l = n`,
+$`\Gamma \omega = i^{\ell + k (k - 1)} \star\omega`. -/
 theorem baseChangeExteriorAction_complexVolume_of_eq_two_mul {ℓ : ℕ} (hn : n = 2 * ℓ) {k l : ℕ}
     (hkl : k + l = finrank ℝ V) (x : ℂ ⊗[ℝ] ⋀[ℝ]^k V) :
     baseChangeExteriorAction ℂ Q (complexVolume Q o) ((⋀[ℝ]^k V).subtype.baseChange ℂ x) =

@@ -6,50 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.ThreeOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirac representation of the Lorentzian Clifford algebra
 
-This file builds the Weyl (chiral) Dirac representation of `Cl(3,1)` on `ℂ⁴ = ℂ² ⊕ ℂ²`, with
-four-by-four complex matrices indexed by the two Weyl summands, from the native Hermitian-matrix
-model of Lorentz four-space and the equivalence `Spin(3,1) ≃ SL₂(ℂ)`.
+This file builds the Weyl (chiral) Dirac representation of $`\operatorname{Cl}(3,1)` on
+$`\mathbb{C}^4 = \mathbb{C}^2 \oplus \mathbb{C}^2`, with four-by-four complex matrices indexed by
+the two Weyl summands, from the native Hermitian-matrix model of Lorentz four-space and the
+equivalence $`\operatorname{Spin}(3,1) \simeq \operatorname{SL}_2(\mathbb{C})`.
 
-Native coordinates `v` are time-last, with `Q(v) = v₀² + v₁² + v₂² - v₃²`. Physical coordinates
-`x` are time-first, with Minkowski form `g(x) = x₀² - x₁² - x₂² - x₃²`, the real Clifford form of
-signature `(1,3)`. The fixed coordinate change `P x = (x₃, -x₂, x₁, x₀)` satisfies
-`Q(P x) = -g(x)` and has determinant `-1`.
+Native coordinates $`v` are time-last, with $`Q(v) = v_0^2 + v_1^2 + v_2^2 - v_3^2`. Physical
+coordinates $`x` are time-first, with Minkowski form $`g(x) = x_0^2 - x_1^2 - x_2^2 - x_3^2`, the
+real Clifford form of signature $`(1,3)`. The fixed coordinate change $`P x = (x_3, -x_2, x_1, x_0)`
+satisfies $`Q(P x) = -g(x)` and has determinant $`-1`.
 
-Writing `X(v)` for the Hermitian matrix of `v`, the vector Clifford map is
-`C(v) = [[0, X(v)], [adj X(v), 0]]`, so `C(v)² = -Q(v)`. The real algebra homomorphism
-`diracClifford` sends a vector `v` to `-i C(v)`. On the even subalgebra it is block diagonal,
-`x ↦ diag(M x, (adj M x)ᴴ)` for the native matrix model `M` of `Cl⁺(3,1)`, and on Spin it is
-the Weyl action `diag(A, (adj A)ᴴ) = diag(A, (Aᴴ)⁻¹)` of `A ∈ SL₂(ℂ)`. Consequently Clifford
-multiplication is Spin-covariant and the Weyl action preserves the indefinite Hermitian pairing
-`H₀ = [[0, 1], [1, 0]] = C(P e₀)`.
+Writing $`X(v)` for the Hermitian matrix of $`v`, the vector Clifford map is
+$`C(v) = [[0, X(v)], [\operatorname{adj} X(v), 0]]`, so $`C(v)^2 = -Q(v)`. The real algebra
+homomorphism {forward (full := TauCeti.diracClifford)}`diracClifford` sends a vector $`v` to
+$`-i C(v)`. On the even subalgebra it is block diagonal,
+$`x \mapsto \operatorname{diag}(M(x), (\operatorname{adj} M(x))^H)` for the native matrix model $`M`
+of $`\operatorname{Cl}^+(3,1)`, and on Spin it is the Weyl action
+$`\operatorname{diag}(A, (\operatorname{adj} A)^H) = \operatorname{diag}(A, (A^H)^{-1})` of
+$`A \in \operatorname{SL}_2(\mathbb{C})`. Consequently Clifford multiplication is Spin-covariant and
+the Weyl action preserves the indefinite Hermitian pairing $`H_0 = [[0, 1], [1, 0]] = C(P e_0)`.
 
-The dual-frame Dirac matrices `Γ^μ = η^{μμ} C(P e_μ)` satisfy `{Γ^μ, Γ^ν} = 2 η^{μν}`. The
-chirality matrix `Γ⁵ = i Γ⁰ Γ¹ Γ² Γ³` is `diag(1, -1)`, and `Γ⁰ Γ¹ Γ² Γ³` is the image of the
-ordered native volume element `ι b₀ ι b₁ ι b₂ ι b₃`.
+The dual-frame Dirac matrices $`\Gamma^\mu = \eta^{\mu\mu} C(P e_\mu)` satisfy
+$`\{\Gamma^\mu, \Gamma^\nu\} = 2 \eta^{\mu\nu}`. The chirality matrix
+$`\Gamma^5 = i \Gamma^0 \Gamma^1 \Gamma^2 \Gamma^3` is $`\operatorname{diag}(1, -1)`, and
+$`\Gamma^0 \Gamma^1 \Gamma^2 \Gamma^3` is the image of the ordered native volume element
+$`\iota b_0 \iota b_1 \iota b_2 \iota b_3`.
 
 ## Main definitions and results
 
-* `TauCeti.timeFirstToNative`: the coordinate change `P`, with
-  `TauCeti.realCliffordForm_three_one_timeFirstToNative` and `TauCeti.det_timeFirstToNative`.
-* `TauCeti.diracVector`: the vector Clifford map `C`, with `TauCeti.diracVector_mul_self`.
-* `TauCeti.diracClifford`: the real Clifford representation, with `TauCeti.diracClifford_ι`,
-  `TauCeti.diracClifford_even` and `TauCeti.diracClifford_spinGroup`.
-* `TauCeti.diracWeyl`: the Weyl action of `Spin(3,1)`.
-* `TauCeti.diracVector_smul_mul_diracWeyl`: Spin covariance of Clifford multiplication.
-* `TauCeti.conjTranspose_diracWeyl_mul_mul`: invariance of the Hermitian pairing `H₀`.
-* `TauCeti.diracGamma`, `TauCeti.diracGamma_mul_add_mul_swap`: the dual-frame Dirac matrices and
-  their anticommutation relations.
-* `TauCeti.diracChirality`, `TauCeti.diracChirality_eq`: the chirality matrix.
+* {forward}`TauCeti.timeFirstToNative`: the coordinate change $`P`, with
+  {forward}`TauCeti.realCliffordForm_three_one_timeFirstToNative` and
+  {forward}`TauCeti.det_timeFirstToNative`.
+* {forward}`TauCeti.diracVector`: the vector Clifford map $`C`, with
+  {forward}`TauCeti.diracVector_mul_self`.
+* {forward}`TauCeti.diracClifford`: the real Clifford representation, with
+  {forward}`TauCeti.diracClifford_ι`, {forward}`TauCeti.diracClifford_even` and
+  {forward}`TauCeti.diracClifford_spinGroup`.
+* {forward}`TauCeti.diracWeyl`: the Weyl action of $`\operatorname{Spin}(3,1)`.
+* {forward}`TauCeti.diracVector_smul_mul_diracWeyl`: Spin covariance of Clifford multiplication.
+* {forward}`TauCeti.conjTranspose_diracWeyl_mul_mul`: invariance of the Hermitian pairing $`H_0`.
+* {forward}`TauCeti.diracGamma`, {forward}`TauCeti.diracGamma_mul_add_mul_swap`: the dual-frame
+  Dirac matrices and their anticommutation relations.
+* {forward}`TauCeti.diracChirality`, {forward}`TauCeti.diracChirality_eq`: the chirality matrix.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §§4–5.
-* M. E. Peskin and D. V. Schroeder, *An Introduction to Quantum Field Theory* (1995), §3.2, for
-  the Weyl representation; the conventions here are fixed by the coordinate change `P`.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §§4–5.
+* M. E. Peskin and D. V. Schroeder, _An Introduction to Quantum Field Theory_ (1995), §3.2, for
+  the Weyl representation; the conventions here are fixed by the coordinate change $`P`.
 -/
 
 public section
@@ -61,8 +72,8 @@ namespace TauCeti
 
 /-! ## Time-first coordinates -/
 
-/-- The linear change `P x = (x₃, -x₂, x₁, x₀)` from time-first physical coordinates to the
-time-last native coordinates of `realCliffordForm 3 1`. -/
+/-- The linear change $`P x = (x_3, -x_2, x_1, x_0)` from time-first physical coordinates to the
+time-last native coordinates of {lean}`realCliffordForm 3 1`. -/
 def timeFirstToNative : (Fin 4 → ℝ) ≃ₗ[ℝ] (Fin 4 → ℝ) where
   toFun x := ![x 3, -x 2, x 1, x 0]
   invFun v := ![v 3, v 2, -v 1, v 0]
@@ -87,21 +98,21 @@ theorem timeFirstToNative_apply (x : Fin 4 → ℝ) :
 theorem timeFirstToNative_symm_apply (v : Fin 4 → ℝ) :
     timeFirstToNative.symm v = ![v 3, v 2, -v 1, v 0] := (rfl)
 
-/-- The native form of `P x` is minus the time-first Minkowski form: `Q(P x) = -g(x)`. -/
+/-- The native form of $`P x` is minus the time-first Minkowski form: $`Q(P x) = -g(x)`. -/
 theorem realCliffordForm_three_one_timeFirstToNative (x : Fin 4 → ℝ) :
     realCliffordForm 3 1 (timeFirstToNative x) = -realCliffordForm 1 3 x := by
   simp only [realCliffordForm_three_one_apply, realCliffordForm_one_three_apply,
     timeFirstToNative_apply, Matrix.cons_val, neg_sq]
   ring
 
-/-- The polar form of the native form at `P x, P y` is minus the polar Minkowski form. -/
+/-- The polar form of the native form at $`P x, P y` is minus the polar Minkowski form. -/
 theorem polar_realCliffordForm_three_one_timeFirstToNative (x y : Fin 4 → ℝ) :
     QuadraticMap.polar (realCliffordForm 3 1) (timeFirstToNative x) (timeFirstToNative y) =
       -QuadraticMap.polar (realCliffordForm 1 3) x y := by
   simp only [QuadraticMap.polar, ← map_add, realCliffordForm_three_one_timeFirstToNative]
   ring
 
-/-- The coordinate change `P` reverses orientation. -/
+/-- The coordinate change $`P` reverses orientation. -/
 theorem det_timeFirstToNative :
     LinearMap.det (timeFirstToNative : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ) = -1 := by
   have h : LinearMap.toMatrix' (timeFirstToNative : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ) =
@@ -113,9 +124,9 @@ theorem det_timeFirstToNative :
 
 /-! ## Vector Clifford multiplication -/
 
-/-- Physical vector Clifford multiplication `C(v) = [[0, X(v)], [adj X(v), 0]]` in Weyl blocks,
-where `X(v)` is the native Hermitian matrix of `v`. Its square is `-Q(v)`; at `v = P x` this is
-the time-first Minkowski form `g(x)`. -/
+/-- Physical vector Clifford multiplication $`C(v) = [[0, X(v)], [\operatorname{adj} X(v), 0]]` in
+Weyl blocks, where $`X(v)` is the native Hermitian matrix of $`v`. Its square is $`-Q(v)`; at
+$`v = P x` this is the time-first Minkowski form $`g(x)`. -/
 noncomputable def diracVector :
     (Fin 4 → ℝ) →ₗ[ℝ] Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ where
   toFun v := fromBlocks 0 (realCliffordThreeOneVectorEquivHermitian v : Matrix (Fin 2) (Fin 2) ℂ)
@@ -134,7 +145,7 @@ theorem diracVector_apply (v : Fin 4 → ℝ) :
         (adjugate (realCliffordThreeOneVectorEquivHermitian v : Matrix (Fin 2) (Fin 2) ℂ)) 0 :=
   (rfl)
 
-/-- The Clifford square of the vector Clifford map: `C(v)² = -Q(v)`. -/
+/-- The Clifford square of the vector Clifford map: $`C(v)^2 = -Q(v)`. -/
 @[simp]
 theorem diracVector_mul_self (v : Fin 4 → ℝ) :
     diracVector v * diracVector v = (-(realCliffordForm 3 1 v : ℂ)) • 1 := by
@@ -142,7 +153,7 @@ theorem diracVector_mul_self (v : Fin 4 → ℝ) :
     realCliffordThreeOneVectorEquivHermitian_det, ← fromBlocks_one, fromBlocks_smul]
   simp
 
-/-- In time-first coordinates the Clifford square is the Minkowski form: `C(P x)² = g(x)`. -/
+/-- In time-first coordinates the Clifford square is the Minkowski form: $`C(P x)^2 = g(x)`. -/
 theorem diracVector_timeFirstToNative_mul_self (x : Fin 4 → ℝ) :
     diracVector (timeFirstToNative x) * diracVector (timeFirstToNative x) =
       (realCliffordForm 1 3 x : ℂ) • 1 := by
@@ -151,8 +162,9 @@ theorem diracVector_timeFirstToNative_mul_self (x : Fin 4 → ℝ) :
 
 /-! ## The Clifford representation -/
 
-/-- The real Clifford representation of `Cl(3,1)` on `ℂ⁴`, sending a vector `v` to `-i C(v)`.
-Its restriction to `Spin(3,1)` is the Weyl action `diracWeyl`. -/
+/-- The real Clifford representation of $`\operatorname{Cl}(3,1)` on $`\mathbb{C}^4`, sending a
+vector $`v` to $`-i C(v)`. Its restriction to $`\operatorname{Spin}(3,1)` is the Weyl action
+{forward}`diracWeyl`. -/
 noncomputable def diracClifford :
     CliffordAlgebra (realCliffordForm 3 1) →ₐ[ℝ] Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ :=
   CliffordAlgebra.lift _ ⟨(-Complex.I) • diracVector, fun v => by
@@ -161,7 +173,7 @@ noncomputable def diracClifford :
     congr 1
     simp⟩
 
-/-- The Clifford representation sends a vector `v` to `-i C(v)`. -/
+/-- The Clifford representation sends a vector {lean}`v` to $`-i C(v)`. -/
 @[simp]
 theorem diracClifford_ι (v : Fin 4 → ℝ) :
     diracClifford (CliffordAlgebra.ι _ v) = (-Complex.I) • diracVector v := by
@@ -201,7 +213,9 @@ theorem diracClifford_ι_mul_ι (m n : Fin 4 → ℝ) :
     conjTranspose_neg, conjTranspose_mul, adjugate_conjTranspose, hX, hY]
 
 /-- On the even subalgebra, the Clifford representation is block diagonal:
-`x ↦ diag(M x, (adj M x)ᴴ)` for the native complex matrix model `M` of `Cl⁺(3,1)`. -/
+$`x \mapsto \operatorname{diag}(M(x), (\operatorname{adj} M(x))^H)` for the native complex matrix
+model $`M` of $`\operatorname{Cl}^+(3,1)`.
+-/
 theorem diracClifford_even (x : CliffordAlgebra.even (realCliffordForm 3 1)) :
     diracClifford (x : CliffordAlgebra (realCliffordForm 3 1)) =
       fromBlocks (realCliffordThreeOneEvenEquivComplexMatrix x) 0 0
@@ -233,8 +247,10 @@ theorem diracClifford_even (x : CliffordAlgebra.even (realCliffordForm 3 1)) :
 
 /-! ## The Weyl action of Spin -/
 
-/-- The Weyl action of `Spin(3,1)` on `ℂ⁴`: the element corresponding to `A ∈ SL₂(ℂ)` acts by
-`diag(A, (adj A)ᴴ)`, which is `diag(A, (Aᴴ)⁻¹)` since `det A = 1`. -/
+/-- The Weyl action of $`\operatorname{Spin}(3,1)` on $`\mathbb{C}^4`: the element corresponding to
+$`A \in \operatorname{SL}_2(\mathbb{C})` acts by
+$`\operatorname{diag}(A, (\operatorname{adj} A)^H)`, which is $`\operatorname{diag}(A, (A^H)^{-1})`
+since $`\det A = 1`. -/
 noncomputable def diracWeyl :
     spinGroup (realCliffordForm 3 1) →* Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ where
   toFun s := fromBlocks (realSpinThreeOneEquivSpecialLinear s : Matrix (Fin 2) (Fin 2) ℂ) 0 0
@@ -250,7 +266,7 @@ theorem diracWeyl_apply (s : spinGroup (realCliffordForm 3 1)) :
         (adjugate (realSpinThreeOneEquivSpecialLinear s : Matrix (Fin 2) (Fin 2) ℂ))ᴴ :=
   (rfl)
 
-/-- The Clifford representation restricts on `Spin(3,1)` to the Weyl action. -/
+/-- The Clifford representation restricts on $`\operatorname{Spin}(3,1)` to the Weyl action. -/
 @[simp]
 theorem diracClifford_spinGroup (s : spinGroup (realCliffordForm 3 1)) :
     diracClifford (s : CliffordAlgebra (realCliffordForm 3 1)) = diracWeyl s := by
@@ -258,7 +274,7 @@ theorem diracClifford_spinGroup (s : spinGroup (realCliffordForm 3 1)) :
     CliffordAlgebra.evenUnitaryGroupEvenPart_spinGroupToEvenUnitary_apply, ← diracClifford_even,
     CliffordAlgebra.coe_spinGroupToEven_apply]
 
-/-- Clifford multiplication is Spin-covariant: `C(s • v) ρ_W(s) = ρ_W(s) C(v)`. -/
+/-- Clifford multiplication is Spin-covariant: $`C(s \cdot v) \rho_W(s) = \rho_W(s) C(v)`. -/
 theorem diracVector_smul_mul_diracWeyl (s : spinGroup (realCliffordForm 3 1)) (v : Fin 4 → ℝ) :
     diracVector (s • v) * diracWeyl s = diracWeyl s * diracVector v := by
   have h := congrArg diracClifford (CliffordAlgebra.ι_spinVectorAction_apply_mul _ s v)
@@ -267,7 +283,7 @@ theorem diracVector_smul_mul_diracWeyl (s : spinGroup (realCliffordForm 3 1)) (v
   exact smul_right_injective _ (neg_ne_zero.mpr Complex.I_ne_zero) h
 
 /-- The vector Clifford matrix of the physical time direction is the Hermitian pairing
-`H₀ = [[0, 1], [1, 0]]`. -/
+$`H_0 = [[0, 1], [1, 0]]`. -/
 theorem diracVector_timeFirstToNative_single_zero :
     diracVector (timeFirstToNative (Pi.single 0 1)) = fromBlocks 0 1 1 0 := by
   have h : (realCliffordThreeOneVectorEquivHermitian (timeFirstToNative (Pi.single 0 1)) :
@@ -277,8 +293,8 @@ theorem diracVector_timeFirstToNative_single_zero :
     fin_cases i <;> fin_cases j <;> simp
   rw [diracVector_apply, h, adjugate_one]
 
-/-- The Weyl action preserves the indefinite Hermitian pairing `H₀ = [[0, 1], [1, 0]]`:
-`ρ_W(s)ᴴ H₀ ρ_W(s) = H₀`. -/
+/-- The Weyl action preserves the indefinite Hermitian pairing $`H_0 = [[0, 1], [1, 0]]`:
+$`\rho_W(s)^H H_0 \rho_W(s) = H_0`. -/
 theorem conjTranspose_diracWeyl_mul_mul (s : spinGroup (realCliffordForm 3 1)) :
     (diracWeyl s)ᴴ * fromBlocks 0 1 1 0 * diracWeyl s = fromBlocks 0 1 1 0 := by
   have hdet := Matrix.SpecialLinearGroup.det_coe (realSpinThreeOneEquivSpecialLinear s)
@@ -289,7 +305,7 @@ theorem conjTranspose_diracWeyl_mul_mul (s : spinGroup (realCliffordForm 3 1)) :
 
 /-! ## Polarization, dual-frame Dirac matrices and chirality -/
 
-/-- The polarized Clifford relation: `C(v) C(w) + C(w) C(v)` is minus the polar form of `Q`. -/
+/-- The polarized Clifford relation: $`C(v) C(w) + C(w) C(v)` is minus the polar form of $`Q`. -/
 theorem diracVector_mul_add_mul_swap (v w : Fin 4 → ℝ) :
     diracVector v * diracVector w + diracVector w * diracVector v =
       (-((QuadraticMap.polar (realCliffordForm 3 1) v w : ℝ) : ℂ)) • 1 := by
@@ -300,8 +316,8 @@ theorem diracVector_mul_add_mul_swap (v w : Fin 4 → ℝ) :
   rw [neg_smul, Complex.coe_smul, ← Algebra.algebraMap_eq_smul_one, ← h]
   abel
 
-/-- In time-first coordinates, `C(P x) C(P y) + C(P y) C(P x)` is the polar Minkowski form,
-that is, `2 g(x, y)`. -/
+/-- In time-first coordinates, $`C(P x) C(P y) + C(P y) C(P x)` is the polar Minkowski form,
+that is, $`2 g(x, y)`. -/
 theorem diracVector_timeFirstToNative_mul_add_mul_swap (x y : Fin 4 → ℝ) :
     diracVector (timeFirstToNative x) * diracVector (timeFirstToNative y) +
         diracVector (timeFirstToNative y) * diracVector (timeFirstToNative x) =
@@ -309,36 +325,38 @@ theorem diracVector_timeFirstToNative_mul_add_mul_swap (x y : Fin 4 → ℝ) :
   rw [diracVector_mul_add_mul_swap, polar_realCliffordForm_three_one_timeFirstToNative]
   simp
 
-/-- The dual-frame Dirac matrices `Γ^μ = Σ_ν η^{μν} C(P e_ν)`, that is, `Γ⁰ = C(P e₀)` and
-`Γⁱ = -C(P eᵢ)`. These are the coefficients of `∂_μ` in the Dirac operator. -/
+/-- The dual-frame Dirac matrices $`\Gamma^\mu = \sum_\nu \eta^{\mu\nu} C(P e_\nu)`, that is,
+$`\Gamma^0 = C(P e_0)` and $`\Gamma^i = -C(P e_i)`. These are the coefficients of $`\partial_\mu` in
+the Dirac operator. -/
 noncomputable def diracGamma (μ : Fin 4) : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ :=
   realCliffordWeight 1 3 μ • diracVector (timeFirstToNative (Pi.single μ 1))
 
-/-- The defining formula `Γ^μ = η^{μμ} C(P e_μ)` of the dual-frame Dirac matrices. -/
+/-- The defining formula $`\Gamma^\mu = \eta^{\mu\mu} C(P e_\mu)` of the dual-frame Dirac matrices.
+-/
 theorem diracGamma_def (μ : Fin 4) :
     diracGamma μ = realCliffordWeight 1 3 μ • diracVector (timeFirstToNative (Pi.single μ 1)) :=
   (rfl)
 
-/-- `Γ⁰` is the Hermitian pairing `H₀`. -/
+/-- $`\Gamma^0` is the Hermitian pairing $`H_0`. -/
 theorem diracGamma_zero : diracGamma 0 = fromBlocks 0 1 1 0 := by
   rw [diracGamma, realCliffordWeight_of_lt (by decide), one_smul,
     diracVector_timeFirstToNative_single_zero]
 
-/-- `Γ¹ = [[0, -σ₃], [σ₃, 0]]`. -/
+/-- $`\Gamma^1 = [[0, -\sigma_3], [\sigma_3, 0]]`. -/
 theorem diracGamma_one :
     diracGamma 1 = fromBlocks 0 !![-1, 0; 0, 1] !![1, 0; 0, -1] 0 := by
   rw [diracGamma, realCliffordWeight_of_le (by decide), diracVector_apply,
     coe_realCliffordThreeOneVectorEquivHermitian_apply, adjugate_fin_two]
   ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;> simp
 
-/-- `Γ² = [[0, -σ₁], [σ₁, 0]]`. -/
+/-- $`\Gamma^2 = [[0, -\sigma_1], [\sigma_1, 0]]`. -/
 theorem diracGamma_two :
     diracGamma 2 = fromBlocks 0 !![0, -1; -1, 0] !![0, 1; 1, 0] 0 := by
   rw [diracGamma, realCliffordWeight_of_le (by decide), diracVector_apply,
     coe_realCliffordThreeOneVectorEquivHermitian_apply, adjugate_fin_two]
   ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;> simp
 
-/-- `Γ³ = [[0, -σ₂], [σ₂, 0]]`. -/
+/-- $`\Gamma^3 = [[0, -\sigma_2], [\sigma_2, 0]]`. -/
 theorem diracGamma_three :
     diracGamma 3 =
       fromBlocks 0 !![0, Complex.I; -Complex.I, 0] !![0, -Complex.I; Complex.I, 0] 0 := by
@@ -346,7 +364,8 @@ theorem diracGamma_three :
     coe_realCliffordThreeOneVectorEquivHermitian_apply, adjugate_fin_two]
   ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;> simp
 
-/-- The Dirac anticommutation relations `{Γ^μ, Γ^ν} = 2 η^{μν}` for `η = diag(1, -1, -1, -1)`. -/
+/-- The Dirac anticommutation relations $`\{\Gamma^\mu, \Gamma^\nu\} = 2 \eta^{\mu\nu}` for
+$`\eta = \operatorname{diag}(1, -1, -1, -1)`. -/
 theorem diracGamma_mul_add_mul_swap (μ ν : Fin 4) :
     diracGamma μ * diracGamma ν + diracGamma ν * diracGamma μ =
       (if μ = ν then 2 * (realCliffordWeight 1 3 μ : ℂ) else 0) • 1 := by
@@ -360,11 +379,11 @@ theorem diracGamma_mul_add_mul_swap (μ ν : Fin 4) :
   · rw [(isOrtho_realCliffordForm_single h 1 1).polar_eq_zero]
     simp
 
-/-- The chirality matrix `Γ⁵ = i Γ⁰ Γ¹ Γ² Γ³`. -/
+/-- The chirality matrix $`\Gamma^5 = i \Gamma^0 \Gamma^1 \Gamma^2 \Gamma^3`. -/
 noncomputable def diracChirality : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ :=
   Complex.I • (diracGamma 0 * diracGamma 1 * diracGamma 2 * diracGamma 3)
 
-/-- In the Weyl blocks, the chirality matrix is `diag(1, -1)`. -/
+/-- In the Weyl blocks, the chirality matrix is $`\operatorname{diag}(1, -1)`. -/
 theorem diracChirality_eq : diracChirality = fromBlocks 1 0 0 (-1) := by
   rw [diracChirality, diracGamma_zero, diracGamma_one, diracGamma_two, diracGamma_three]
   simp only [fromBlocks_multiply, fromBlocks_smul]
@@ -388,8 +407,8 @@ theorem diracChirality_mul_diracGamma (μ : Fin 4) :
     diracChirality * diracGamma μ = -(diracGamma μ * diracChirality) := by
   rw [diracGamma, mul_smul_comm, diracChirality_mul_diracVector, smul_mul_assoc, smul_neg]
 
-/-- The ordered native volume element `ι b₀ ι b₁ ι b₂ ι b₃` acts by `Γ⁰ Γ¹ Γ² Γ³`, so that
-`Γ⁵` is `i` times its image. -/
+/-- The ordered native volume element $`\iota b_0 \iota b_1 \iota b_2 \iota b_3` acts by
+$`\Gamma^0 \Gamma^1 \Gamma^2 \Gamma^3`, so that $`\Gamma^5` is $`i` times its image. -/
 theorem diracClifford_ι_mul_ι_mul_ι_mul_ι :
     diracClifford (CliffordAlgebra.ι _ (Pi.single 0 1) * CliffordAlgebra.ι _ (Pi.single 1 1) *
         CliffordAlgebra.ι _ (Pi.single 2 1) * CliffordAlgebra.ι _ (Pi.single 3 1)) =

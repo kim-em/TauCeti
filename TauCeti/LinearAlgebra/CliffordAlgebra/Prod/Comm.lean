@@ -9,19 +9,21 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Prod.Basic
 public import TauCeti.LinearAlgebra.Eigenspace.TensorProduct.Comm
 import Mathlib.Tactic.Module
 
+set_option doc.verso true
+
 /-!
 # Koszul symmetry of the graded tensor product of Clifford modules
 
 The Koszul commutor of two graded Clifford modules intertwines the tensor actions after
-exchanging the quadratic-form summands by `QuadraticMap.IsometryEquiv.prodComm`. Thus the
+exchanging the quadratic-form summands by {name}`QuadraticMap.IsometryEquiv.prodComm`. Thus the
 symmetry of the tensor product has a minus sign on two odd vectors, and preserves the
 product grading. The intertwining equation holds for every Clifford element, not only
 for the generating vectors.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §1 and §5.
-* M. F. Atiyah, R. Bott and A. Shapiro, *Clifford modules*, Topology 3 (1964), §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §1 and §5.
+* M. F. Atiyah, R. Bott and A. Shapiro, _Clifford modules_, Topology 3 (1964), §1.
 -/
 
 public section

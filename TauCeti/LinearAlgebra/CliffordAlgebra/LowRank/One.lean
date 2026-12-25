@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Even
 import TauCeti.Algebra.Group.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Even Clifford elements in dimension one
@@ -16,14 +19,14 @@ including one of characteristic two. The corresponding statement for units follo
 unit-lifting lemma for a homomorphism out of a group with zero.
 
 The scalar calculation follows the standard Clifford algebra argument; see H. B. Lawson and
-M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 
 ## Main results
 
-* `CliffordAlgebra.exists_eq_algebraMap_of_mem_even_of_finrank_eq_one`: every even element is a
-  scalar in dimension one.
-* `CliffordAlgebra.exists_eq_unitsMap_algebraMap_of_mem_even_of_finrank_eq_one`: every even unit
-  comes from a unit of the base field.
+* {forward}`CliffordAlgebra.exists_eq_algebraMap_of_mem_even_of_finrank_eq_one`: every even element
+  is a scalar in dimension one.
+* {forward}`CliffordAlgebra.exists_eq_unitsMap_algebraMap_of_mem_even_of_finrank_eq_one`: every even
+  unit comes from a unit of the base field.
 -/
 
 public section

@@ -11,19 +11,24 @@ import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear maps on finite linear combinations
 
-A bilinear map evaluated on two finite linear combinations `∑ k ∈ s, c k • φ k` and
-`∑ l ∈ t, d l • ψ l` expands as the double sum `∑ k ∈ s, ∑ l ∈ t, c k • d l • B (φ k) (ψ l)`.
-This is the expansion along arbitrary families of vectors, rather than along a basis as in
-Mathlib's `LinearMap.sum_repr_mul_repr_mul`.
+A bilinear map evaluated on two finite linear combinations $`\sum_{k \in s} c(k) \cdot \varphi(k)`
+and $`\sum_{l \in t} d(l) \cdot \psi(l)` expands as the double sum
+$`\sum_{k \in s} \sum_{l \in t} c(k) \cdot d(l) \cdot B(\varphi(k), \psi(l))`. This is the expansion
+along arbitrary families of vectors, rather than along a basis as in Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Basis.Bilinear")}`LinearMap.sum_repr_mul_repr_mul`.
 
-When multiplication by two is injective on `P`, if the symmetrized values
-`B (φ k) (ψ l) + B (φ l) (ψ k)` are `(c k + c l) • p`, then `B` sends the convex combinations of
-`φ` and `ψ` with weights `ρ` to `(∑ k, ρ k * c k) • p`
-(`LinearMap.apply_sum_smul_sum_smul_of_add_eq`).
+When multiplication by two is injective on $`P`, if the symmetrized values
+$`B(\varphi(k), \psi(l)) + B(\varphi(l), \psi(k))` are $`(c k + c l) \cdot p`, then $`B` sends the
+convex combinations of $`\varphi` and $`\psi` with weights $`\rho` to
+$`\left(\sum_k \rho(k) c(k)\right) \cdot p`
+({forward}`LinearMap.apply_sum_smul_sum_smul_of_add_eq`).
 -/
 
 public section
@@ -43,9 +48,10 @@ theorem apply_sum_smul_sum_smul (B : M →ₗ[R] N →ₗ[R] P) (s : Finset ι) 
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ smul_comm _ _ _
 
-/-- When multiplication by two is injective on `P`, a bilinear map `B` whose symmetrized values
-`B (φ k) (ψ l) + B (φ l) (ψ k)` are `(c k + c l) • p` sends the combinations of `φ` and `ψ` with
-weights `ρ` of sum one to `(∑ k ∈ s, ρ k * c k) • p`. -/
+/-- When multiplication by two is injective on {lean}`P`, a bilinear map {lean}`B` whose symmetrized
+values $`B(\varphi(k), \psi(l)) + B(\varphi(l), \psi(k))` are $`(c k + c l) \cdot p` sends the
+combinations of {lean}`φ` and {lean}`ψ` with weights {lean}`ρ` of sum one to
+{lean}`(∑ k ∈ s, ρ k * c k) • p`. -/
 theorem apply_sum_smul_sum_smul_of_add_eq (B : M →ₗ[R] N →ₗ[R] P) (h2 : IsSMulRegular P (2 : R))
     {s : Finset ι} {ρ c : ι → R} (hρ : ∑ k ∈ s, ρ k = 1) {φ : ι → M} {ψ : ι → N} {p : P}
     (h : ∀ k ∈ s, ∀ l ∈ s, B (φ k) (ψ l) + B (φ l) (ψ k) = (c k + c l) • p) :

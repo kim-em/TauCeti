@@ -8,81 +8,99 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Prod
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Stabilizer
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-coordinate stabilization and block sums of compact real Spin groups
 
-Splitting off the first coordinate of the positive-definite form `realCliffordForm (n + 1) 0`
-identifies its underlying space `Fin (n + 1) → ℝ` with `ℝ × (Fin n → ℝ)` via `(r, v) ↦ Fin.cons r v`
-(`TauCeti.realCliffordFirstSplitIsometry`). Composing with the right-summand inclusion `v ↦ (0, v)`
-yields the first-coordinate quadratic isometry
-`TauCeti.realCliffordSpinFirstInclusionIsometry n` from `realCliffordForm n 0` to
-`realCliffordForm (n + 1) 0`, sending `v` to `Fin.cons 0 v`, and its Spin-group map
+Splitting off the first coordinate of the positive-definite form
+{forward_lean (ns := TauCeti)}`realCliffordForm (n + 1) 0` identifies its underlying space
+{forward_lean}`Fin (n + 1) → ℝ` with {forward_lean}`ℝ × (Fin n → ℝ)` via
+{forward_lean}`fun (r : ℝ) (v : Fin n → ℝ) => (Fin.cons r v : Fin (n + 1) → ℝ)`
+({name}`TauCeti.realCliffordFirstSplitIsometry`). Composing with the right-summand inclusion
+$`v \mapsto (0, v)` yields the first-coordinate quadratic isometry
+{forward_lean}`TauCeti.realCliffordSpinFirstInclusionIsometry n` from
+{forward_lean (ns := TauCeti)}`realCliffordForm n 0` to
+{forward_lean (ns := TauCeti)}`realCliffordForm (n + 1) 0`, sending $`v` to
+{forward_lean}`(Fin.cons 0 v : Fin (n + 1) → ℝ)`, and its Spin-group map
 
-`TauCeti.realCliffordSpinFirstInclusion n : Spin(n) →* Spin(n + 1)`.
+{forward}`TauCeti.realCliffordSpinFirstInclusion` for $`n`, a monoid homomorphism from
+$`\operatorname{Spin}(n)` to $`\operatorname{Spin}(n + 1)`.
 
-Its image fixes the first basis vector `Pi.single 0 1`, acts by the original Spin element on the
-remaining `n` coordinates, preserves the central element `-1` in positive rank, and commutes with
-the Spin projections onto the corresponding special-orthogonal first-coordinate block inclusions
-`TauCeti.realCliffordSpecialOrthogonalFirstInclusion n : SO(n) →* SO(n + 1)`.
+Its image fixes the first basis vector {forward_lean}`(Pi.single 0 1 : Fin (n + 1) → ℝ)`, acts by
+the original Spin element on the remaining $`n` coordinates, preserves the central element $`-1` in
+positive rank, and commutes with the Spin projections onto the corresponding special-orthogonal
+first-coordinate block inclusions {forward}`TauCeti.realCliffordSpecialOrthogonalFirstInclusion` for
+$`n`, a monoid homomorphism from $`\operatorname{SO}(n)` to $`\operatorname{SO}(n + 1)`.
 
-For arbitrary ranks `p` and `q`, splitting `realCliffordForm (p + q) 0` into its first `p` and last
-`q` coordinates (`TauCeti.realCliffordSplitIsometry p q 0 0`, whose inverse is `Fin.append`) and
-applying `CliffordAlgebra.spinGroupProd` gives the compact Spin block-sum homomorphism
+For arbitrary ranks $`p` and $`q`, splitting
+{forward_lean (ns := TauCeti)}`realCliffordForm (p + q) 0` into its first $`p` and last $`q`
+coordinates ({forward_lean}`TauCeti.realCliffordSplitIsometry p q 0 0`, whose inverse is
+{name}`Fin.append`) and applying {name}`CliffordAlgebra.spinGroupProd` gives the compact Spin
+block-sum homomorphism
 
-`TauCeti.realCliffordSpinBlockSum p q : Spin(p) × Spin(q) →* Spin(p + q)`
+{forward}`TauCeti.realCliffordSpinBlockSum` for $`p` and $`q`, a monoid homomorphism from
+$`\operatorname{Spin}(p) \times \operatorname{Spin}(q)` to $`\operatorname{Spin}(p + q)`
 
-and its special-orthogonal counterpart
-`TauCeti.realCliffordSpecialOrthogonalBlockSum p q : SO(p) × SO(q) →* SO(p + q)`.
-Placing the stabilization coordinate first makes block sum and stabilization strictly compatible up
-to `Fin.cast` reindexing (`TauCeti.realCliffordFormCongr`): stabilizing `x ∈ Spin(n)` agrees with
-forming the block sum `(1, x) ∈ Spin(1) × Spin(n)`, and stabilizing the first factor of a block sum
-`(x, y) ∈ Spin(p) × Spin(q)` agrees with stabilizing `realCliffordSpinBlockSum p q (x, y)`. This
-file also proves the left- and right-unit, associativity, and block-swap (`finAddFlip`) permutation
-coherences of both block-sum homomorphisms, as well as the kernel and quotient description
-`(Spin(p) × Spin(q)) / ⟨(-1, -1)⟩` in positive ranks.
+and its special-orthogonal counterpart {forward}`TauCeti.realCliffordSpecialOrthogonalBlockSum` for
+$`p` and $`q`, a monoid homomorphism from $`\operatorname{SO}(p) \times \operatorname{SO}(q)` to
+$`\operatorname{SO}(p + q)`. Placing the stabilization coordinate first makes block sum and
+stabilization strictly compatible up to {name}`Fin.cast` reindexing
+({name}`TauCeti.realCliffordFormCongr`): stabilizing $`x \in \operatorname{Spin}(n)` agrees with
+forming the block sum $`(1, x) \in \operatorname{Spin}(1) \times \operatorname{Spin}(n)`, and
+stabilizing the first factor of a block sum
+$`(x, y) \in \operatorname{Spin}(p) \times \operatorname{Spin}(q)` agrees with stabilizing
+{forward_lean (ns := TauCeti)}`realCliffordSpinBlockSum p q (x, y)`. This file also proves the left-
+and right-unit, associativity, and block-swap ({name}`finAddFlip`) permutation coherences of both
+block-sum homomorphisms, as well as the kernel and quotient description
+$`(\operatorname{Spin}(p) \times \operatorname{Spin}(q)) / \langle (-1, -1) \rangle` in positive
+ranks.
 
 ## Main definitions
 
-* `TauCeti.realCliffordSpinFirstInclusionIsometry n` and
-  `TauCeti.realCliffordSpinFirstInclusion n`: the quadratic isometry `v ↦ Fin.cons 0 v`
-  and induced stabilization homomorphism `Spin(n) →* Spin(n + 1)`.
-* `TauCeti.realCliffordSpecialOrthogonalFirstInclusion n`: the corresponding block
-  inclusion `SO(n) →* SO(n + 1)` fixing the first coordinate.
-* `TauCeti.realCliffordSpinBlockInlIsometry p q` and
-  `TauCeti.realCliffordSpinBlockInrIsometry p q`: the two block-inclusion quadratic
-  isometries `u ↦ Fin.append u 0` and `v ↦ Fin.append 0 v`.
-* `TauCeti.realCliffordSpinBlockSum p q` and
-  `TauCeti.realCliffordSpecialOrthogonalBlockSum p q`: the compact Spin and special
+* {forward_lean}`TauCeti.realCliffordSpinFirstInclusionIsometry n` and
+  {forward_lean}`TauCeti.realCliffordSpinFirstInclusion n`: the quadratic isometry
+  {forward_lean}`fun v : Fin n → ℝ => (Fin.cons 0 v : Fin (n + 1) → ℝ)` and induced stabilization
+  homomorphism from $`\operatorname{Spin}(n)` to $`\operatorname{Spin}(n + 1)`.
+* {forward_lean}`TauCeti.realCliffordSpecialOrthogonalFirstInclusion n`: the corresponding block
+  inclusion from $`\operatorname{SO}(n)` to $`\operatorname{SO}(n + 1)` fixing the first coordinate.
+* {forward_lean}`TauCeti.realCliffordSpinBlockInlIsometry p q` and
+  {forward_lean}`TauCeti.realCliffordSpinBlockInrIsometry p q`: the two block-inclusion quadratic
+  isometries {forward_lean}`fun u : Fin p → ℝ => (Fin.append u 0 : Fin (p + q) → ℝ)` and
+  {forward_lean}`fun v : Fin q → ℝ => (Fin.append 0 v : Fin (p + q) → ℝ)`.
+* {forward_lean}`TauCeti.realCliffordSpinBlockSum p q` and
+  {forward_lean}`TauCeti.realCliffordSpecialOrthogonalBlockSum p q`: the compact Spin and special
   orthogonal block-sum homomorphisms.
-* `TauCeti.realCliffordSpinBlockSumQuotientEquiv p q`: the isomorphism of
-  `(Spin(p) × Spin(q)) / ⟨(-1, -1)⟩` with the range of `realCliffordSpinBlockSum p q` for positive
-  `p` and `q`.
+* {forward}`TauCeti.realCliffordSpinBlockSumQuotientEquiv` for $`p` and $`q`: the isomorphism of
+  $`(\operatorname{Spin}(p) \times \operatorname{Spin}(q)) / \langle (-1, -1) \rangle` with the
+  range of {forward_lean (ns := TauCeti)}`realCliffordSpinBlockSum p q` for positive $`p` and $`q`.
 
 ## Main results
 
-* `TauCeti.realCliffordSpinFirstInclusion_injective` and
-  `TauCeti.realCliffordSpecialOrthogonalFirstInclusion_injective`: injectivity of the
+* {forward}`TauCeti.realCliffordSpinFirstInclusion_injective` and
+  {forward}`TauCeti.realCliffordSpecialOrthogonalFirstInclusion_injective`: injectivity of the
   first-coordinate Spin and special-orthogonal stabilization maps.
-* `TauCeti.spinToSpecialOrthogonal_realCliffordSpinFirstInclusion` and
-  `TauCeti.spinToSpecialOrthogonal_realCliffordSpinBlockSum`: compatibility of Spin
-  stabilization and Spin block sum with the projections to `SO`.
-* `TauCeti.realCliffordSpinBlockSum_zero_left` and
-  `TauCeti.realCliffordSpinBlockSum_zero_right`: left- and right-unit coherences.
-* `TauCeti.realCliffordSpinBlockSum_one_mk_eq_realCliffordSpinFirstInclusion`,
-  `TauCeti.realCliffordSpinBlockSum_mk_one_eq_realCliffordSpinInclusion`, and
-  `TauCeti.realCliffordSpinBlockSum_firstInclusion_left`: compatibility of block sum with
+* {forward}`TauCeti.spinToSpecialOrthogonal_realCliffordSpinFirstInclusion` and
+  {forward}`TauCeti.spinToSpecialOrthogonal_realCliffordSpinBlockSum`: compatibility of Spin
+  stabilization and Spin block sum with the projections to $`\operatorname{SO}`.
+* {forward}`TauCeti.realCliffordSpinBlockSum_zero_left` and
+  {forward}`TauCeti.realCliffordSpinBlockSum_zero_right`: left- and right-unit coherences.
+* {forward}`TauCeti.realCliffordSpinBlockSum_one_mk_eq_realCliffordSpinFirstInclusion`,
+  {forward}`TauCeti.realCliffordSpinBlockSum_mk_one_eq_realCliffordSpinInclusion`, and
+  {forward}`TauCeti.realCliffordSpinBlockSum_firstInclusion_left`: compatibility of block sum with
   first- and last-coordinate stabilization.
-* `TauCeti.realCliffordSpinBlockSum_assoc`: associativity coherence of the Spin block sum.
-* `TauCeti.spinGroupEquiv_realCliffordBlockSwapIsometry_realCliffordSpinBlockSum`: permutation
-  coherence of the Spin block sum under swapping the two coordinate blocks.
-* `TauCeti.spinGroupEquiv_realCliffordMiddleSwapIsometry_realCliffordSpinBlockSum` and
-  `specialOrthogonalGroupCongr_realCliffordMiddleSwapIsometry_realCliffordSpecialOrthogonalBlockSum`
-  (in `TauCeti`): middle-block exchange coherences of the Spin and special-orthogonal block sums.
+* {forward}`TauCeti.realCliffordSpinBlockSum_assoc`: associativity coherence of the Spin block sum.
+* {forward}`TauCeti.spinGroupEquiv_realCliffordBlockSwapIsometry_realCliffordSpinBlockSum`:
+  permutation coherence of the Spin block sum under swapping the two coordinate blocks.
+* {forward}`TauCeti.spinGroupEquiv_realCliffordMiddleSwapIsometry_realCliffordSpinBlockSum` and
+  {forward (full := TauCeti.specialOrthogonalGroupCongr_realCliffordMiddleSwapIsometry_realCliffordSpecialOrthogonalBlockSum)}`specialOrthogonalGroupCongr_realCliffordMiddleSwapIsometry_realCliffordSpecialOrthogonalBlockSum`
+  (in TauCeti): middle-block exchange coherences of the Spin and special-orthogonal block sums.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §§2–3.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §§2–3.
 -/
 
 public section
@@ -97,32 +115,35 @@ noncomputable section
 
 /-! ### First-coordinate Spin and special-orthogonal stabilization -/
 
-/-- The quadratic isometry `v ↦ Fin.cons 0 v` including `realCliffordForm n 0` into
-`realCliffordForm (n + 1) 0` after the new first coordinate. -/
+/-- The quadratic isometry {forward_lean}`fun v : Fin n → ℝ => (Fin.cons 0 v : Fin (n + 1) → ℝ)`
+including {lean}`realCliffordForm n 0` into {lean}`realCliffordForm (n + 1) 0` after the new first
+coordinate. -/
 def realCliffordSpinFirstInclusionIsometry (n : ℕ) :
     realCliffordForm n 0 →qᵢ realCliffordForm (n + 1) 0 :=
   (realCliffordFirstSplitIsometry n).symm.toIsometry.comp
     (Isometry.inr (QuadraticMap.sq (R := ℝ) (A := ℝ)) (realCliffordForm n 0))
 
-/-- `realCliffordSpinFirstInclusionIsometry` prepends `0` in the first coordinate. -/
+/-- {name}`realCliffordSpinFirstInclusionIsometry` prepends $`0` in the first coordinate. -/
 @[simp]
 theorem realCliffordSpinFirstInclusionIsometry_apply (n : ℕ) (v : Fin n → ℝ) :
     realCliffordSpinFirstInclusionIsometry n v = Fin.cons 0 v := by
   simp [realCliffordSpinFirstInclusionIsometry]
 
-/-- The first-coordinate stabilization homomorphism `Spin(n) →* Spin(n + 1)` induced by
-`v ↦ Fin.cons 0 v`. -/
+/-- The first-coordinate stabilization homomorphism from $`\operatorname{Spin}(n)` to
+$`\operatorname{Spin}(n + 1)` induced by
+{forward_lean}`fun v : Fin n → ℝ => (Fin.cons 0 v : Fin (n + 1) → ℝ)`. -/
 def realCliffordSpinFirstInclusion (n : ℕ) :
     realCliffordSpinGroupZero n →* realCliffordSpinGroupZero (n + 1) :=
   (realCliffordSpinFirstInclusionIsometry n).spinGroupMap
 
-/-- `realCliffordSpinFirstInclusion` is the Spin-group map of its defining quadratic isometry. -/
+/-- {name}`realCliffordSpinFirstInclusion` is the Spin-group map of its defining quadratic isometry.
+-/
 theorem realCliffordSpinFirstInclusion_eq_spinGroupMap (n : ℕ) :
     realCliffordSpinFirstInclusion n = (realCliffordSpinFirstInclusionIsometry n).spinGroupMap :=
   (rfl)
 
-/-- The Clifford-algebra value of `realCliffordSpinFirstInclusion` is the image under
-`CliffordAlgebra.map (realCliffordSpinFirstInclusionIsometry n)`. -/
+/-- The Clifford-algebra value of {name}`realCliffordSpinFirstInclusion` is the image under
+{lean}`CliffordAlgebra.map (realCliffordSpinFirstInclusionIsometry n)`. -/
 @[simp]
 theorem coe_realCliffordSpinFirstInclusion_apply (n : ℕ) (x : realCliffordSpinGroupZero n) :
     (realCliffordSpinFirstInclusion n x : _root_.CliffordAlgebra (realCliffordForm (n + 1) 0)) =
@@ -130,8 +151,8 @@ theorem coe_realCliffordSpinFirstInclusion_apply (n : ℕ) (x : realCliffordSpin
         (x : _root_.CliffordAlgebra (realCliffordForm n 0)) :=
   Isometry.coe_spinGroupMap_apply _ _
 
-/-- `realCliffordSpinFirstInclusion` agrees with `spinGroupProd` on `(1, x)` transported along
-`realCliffordFirstSplitIsometry`. -/
+/-- {name}`realCliffordSpinFirstInclusion` agrees with {name}`spinGroupProd` on $`(1, x)`
+transported along {name}`realCliffordFirstSplitIsometry`. -/
 theorem realCliffordSpinFirstInclusion_eq_spinGroupProd (n : ℕ) (x : realCliffordSpinGroupZero n) :
     realCliffordSpinFirstInclusion n x =
       (realCliffordFirstSplitIsometry n).symm.spinGroupEquiv
@@ -139,7 +160,8 @@ theorem realCliffordSpinFirstInclusion_eq_spinGroupProd (n : ℕ) (x : realCliff
   rw [spinGroupProd_one_mk, IsometryEquiv.spinGroupEquiv_apply, Isometry.spinGroupMap_spinGroupMap,
     ← realCliffordSpinFirstInclusionIsometry, ← realCliffordSpinFirstInclusion_eq_spinGroupMap]
 
-/-- The Clifford-algebra map induced by `realCliffordSpinFirstInclusionIsometry` is injective. -/
+/-- The Clifford-algebra map induced by {name}`realCliffordSpinFirstInclusionIsometry` is injective.
+-/
 theorem realCliffordSpinFirstInclusionIsometry_map_injective (n : ℕ) :
     Function.Injective (_root_.CliffordAlgebra.map (realCliffordSpinFirstInclusionIsometry n)) := by
   have hequiv : ⇑(_root_.CliffordAlgebra.map (realCliffordFirstSplitIsometry n).symm.toIsometry) =
@@ -152,14 +174,15 @@ theorem realCliffordSpinFirstInclusionIsometry_map_injective (n : ℕ) :
     (_root_.CliffordAlgebra.map_inr_injective (QuadraticMap.sq (R := ℝ) (A := ℝ))
       (realCliffordForm n 0))
 
-/-- The first-coordinate stabilization homomorphism `Spin(n) →* Spin(n + 1)` is injective. -/
+/-- The first-coordinate stabilization homomorphism from $`\operatorname{Spin}(n)` to
+$`\operatorname{Spin}(n + 1)` is injective. -/
 theorem realCliffordSpinFirstInclusion_injective (n : ℕ) :
     Function.Injective (realCliffordSpinFirstInclusion n) :=
   (realCliffordSpinFirstInclusionIsometry n).spinGroupMap_injective
     (realCliffordSpinFirstInclusionIsometry_map_injective n)
 
 /-- In positive rank, first-coordinate Spin stabilization preserves the nontrivial kernel element
-`-1`. -/
+$`-1`. -/
 @[simp]
 theorem realCliffordSpinFirstInclusion_negOne (n : ℕ) [NeZero n] :
     realCliffordSpinFirstInclusion n
@@ -169,8 +192,8 @@ theorem realCliffordSpinFirstInclusion_negOne (n : ℕ) [NeZero n] :
   (realCliffordSpinFirstInclusionIsometry n).spinGroupMap_negOne
     (nondegenerate_realCliffordForm n 0).ne_zero
 
-/-- `realCliffordSpinFirstInclusion` fixes the first coordinate `r` and acts by the original Spin
-element on the tail `v` of `Fin.cons r v`. -/
+/-- {name}`realCliffordSpinFirstInclusion` fixes the first coordinate {lean}`r` and acts by the
+original Spin element on the tail {lean}`v` of {forward_lean}`Fin.cons r v`. -/
 @[simp]
 theorem spinVectorAction_realCliffordSpinFirstInclusion_cons (n : ℕ)
     (x : realCliffordSpinGroupZero n) (r : ℝ) (v : Fin n → ℝ) :
@@ -184,7 +207,8 @@ theorem spinVectorAction_realCliffordSpinFirstInclusion_cons (n : ℕ)
     spinVectorAction_spinGroupProd, spinVectorAction_one] at h
   simpa using h
 
-/-- `realCliffordSpinFirstInclusion` fixes the first standard basis vector `Pi.single 0 1`. -/
+/-- {name}`realCliffordSpinFirstInclusion` fixes the first standard basis vector
+{forward_lean}`(Pi.single 0 1 : Fin (n + 1) → ℝ)`. -/
 @[simp]
 theorem realCliffordSpinFirstInclusion_fixed_zero (n : ℕ) (x : realCliffordSpinGroupZero n) :
     spinVectorAction (realCliffordForm (n + 1) 0) (realCliffordSpinFirstInclusion n x)
@@ -193,8 +217,9 @@ theorem realCliffordSpinFirstInclusion_fixed_zero (n : ℕ) (x : realCliffordSpi
   rw [← (realCliffordFirstSplitIsometry n).symm_apply_apply (Pi.single 0 1)]
   simp
 
-/-- The first-coordinate block inclusion `SO(n) →* SO(n + 1)` acting as the identity on coordinate
-`0` and by the given special orthogonal transformation on the remaining `n` coordinates. -/
+/-- The first-coordinate block inclusion from $`\operatorname{SO}(n)` to $`\operatorname{SO}(n + 1)`
+acting as the identity on coordinate $`0` and by the given special orthogonal transformation on the
+remaining {lean}`n` coordinates. -/
 def realCliffordSpecialOrthogonalFirstInclusion (n : ℕ) :
     specialOrthogonalGroup (realCliffordForm n 0) →*
       specialOrthogonalGroup (realCliffordForm (n + 1) 0) :=
@@ -202,8 +227,8 @@ def realCliffordSpecialOrthogonalFirstInclusion (n : ℕ) :
     ((specialOrthogonalGroupProd (QuadraticMap.sq (R := ℝ) (A := ℝ)) (realCliffordForm n 0)).comp
       (MonoidHom.inr _ _))
 
-/-- `realCliffordSpecialOrthogonalFirstInclusion` fixes `r` and applies `g` to `v` on
-`Fin.cons r v`. -/
+/-- {name}`realCliffordSpecialOrthogonalFirstInclusion` fixes {lean}`r` and applies {lean}`g` to
+{lean}`v` on {forward_lean}`Fin.cons r v`. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalFirstInclusion_apply_cons (n : ℕ)
     (g : specialOrthogonalGroup (realCliffordForm n 0)) (r : ℝ) (v : Fin n → ℝ) :
@@ -212,8 +237,8 @@ theorem realCliffordSpecialOrthogonalFirstInclusion_apply_cons (n : ℕ)
       Fin.cons r ((g : (Fin n → ℝ) ≃ₗ[ℝ] (Fin n → ℝ)) v) := by
   simp [realCliffordSpecialOrthogonalFirstInclusion]
 
-/-- `realCliffordSpecialOrthogonalFirstInclusion` fixes the first standard basis vector
-`Pi.single 0 1`. -/
+/-- {name}`realCliffordSpecialOrthogonalFirstInclusion` fixes the first standard basis vector
+{forward_lean}`(Pi.single 0 1 : Fin (n + 1) → ℝ)`. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalFirstInclusion_fixed_zero (n : ℕ)
     (g : specialOrthogonalGroup (realCliffordForm n 0)) :
@@ -223,7 +248,8 @@ theorem realCliffordSpecialOrthogonalFirstInclusion_fixed_zero (n : ℕ)
   rw [← (realCliffordFirstSplitIsometry n).symm_apply_apply (Pi.single 0 1)]
   simp
 
-/-- The first-coordinate block inclusion `SO(n) →* SO(n + 1)` is injective. -/
+/-- The first-coordinate block inclusion from $`\operatorname{SO}(n)` to $`\operatorname{SO}(n + 1)`
+is injective. -/
 theorem realCliffordSpecialOrthogonalFirstInclusion_injective (n : ℕ) :
     Function.Injective (realCliffordSpecialOrthogonalFirstInclusion n) := by
   intro f g h
@@ -232,7 +258,7 @@ theorem realCliffordSpecialOrthogonalFirstInclusion_injective (n : ℕ) :
     (realCliffordFirstSplitIsometry n).symm.specialOrthogonalGroupCongr.injective h
   exact (Prod.mk.inj hprod).2
 
-/-- **First-coordinate Spin stabilization commutes with the projection to `SO`.** -/
+/-- *First-coordinate Spin stabilization commutes with the projection to $`\operatorname{SO}`.* -/
 @[simp]
 theorem spinToSpecialOrthogonal_realCliffordSpinFirstInclusion (n : ℕ)
     (x : realCliffordSpinGroupZero n) :
@@ -246,8 +272,8 @@ theorem spinToSpecialOrthogonal_realCliffordSpinFirstInclusion (n : ℕ)
     spinVectorAction_realCliffordSpinFirstInclusion_cons,
     realCliffordSpecialOrthogonalFirstInclusion_apply_cons, coe_spinToSpecialOrthogonal_apply]
 
-/-- Homomorphism-level compatibility of `realCliffordSpinFirstInclusion` with
-`spinToSpecialOrthogonal`. -/
+/-- Homomorphism-level compatibility of {name}`realCliffordSpinFirstInclusion` with
+{name}`spinToSpecialOrthogonal`. -/
 theorem spinToSpecialOrthogonal_comp_realCliffordSpinFirstInclusion (n : ℕ) :
     (spinToSpecialOrthogonal (realCliffordForm (n + 1) 0)).comp
         (realCliffordSpinFirstInclusion n) =
@@ -255,8 +281,8 @@ theorem spinToSpecialOrthogonal_comp_realCliffordSpinFirstInclusion (n : ℕ) :
         (spinToSpecialOrthogonal (realCliffordForm n 0)) :=
   MonoidHom.ext (spinToSpecialOrthogonal_realCliffordSpinFirstInclusion n)
 
-/-- Compatibility of `realCliffordSpinFirstInclusion` with the packaged compact Spin double cover
-in positive rank. -/
+/-- Compatibility of {name}`realCliffordSpinFirstInclusion` with the packaged compact Spin double
+cover in positive rank. -/
 theorem realCliffordSpinDoubleCoverZero_rightHom_firstInclusion (n : ℕ) [NeZero n]
     (x : realCliffordSpinGroupZero n) :
     (realCliffordSpinDoubleCoverZero (n + 1)).rightHom (realCliffordSpinFirstInclusion n x) =
@@ -266,36 +292,38 @@ theorem realCliffordSpinDoubleCoverZero_rightHom_firstInclusion (n : ℕ) [NeZer
 
 /-! ### Compact Spin and special-orthogonal block sums -/
 
-/-- The quadratic isometry `u ↦ Fin.append u 0` embedding `realCliffordForm p 0` as the first `p`
-coordinates of `realCliffordForm (p + q) 0`. -/
+/-- The quadratic isometry {forward_lean}`fun u : Fin p → ℝ => (Fin.append u 0 : Fin (p + q) → ℝ)`
+embedding {lean}`realCliffordForm p 0` as the first {lean}`p` coordinates of
+{lean}`realCliffordForm (p + q) 0`. -/
 def realCliffordSpinBlockInlIsometry (p q : ℕ) :
     realCliffordForm p 0 →qᵢ realCliffordForm (p + q) 0 :=
   (realCliffordSplitIsometry p q 0 0).symm.toIsometry.comp
     (Isometry.inl (realCliffordForm p 0) (realCliffordForm q 0))
 
-/-- `realCliffordSpinBlockInlIsometry` pads `u` on the right by `0`. -/
+/-- {name}`realCliffordSpinBlockInlIsometry` pads {lean}`u` on the right by $`0`. -/
 @[simp]
 theorem realCliffordSpinBlockInlIsometry_apply (p q : ℕ) (u : Fin p → ℝ) :
     realCliffordSpinBlockInlIsometry p q u = (Fin.append u 0 : Fin (p + q) → ℝ) := by
   rw [realCliffordSpinBlockInlIsometry, Isometry.comp_apply, IsometryEquiv.toIsometry_apply,
     Isometry.inl_apply, realCliffordSplitIsometry_zero_symm_apply]
 
-/-- The quadratic isometry `v ↦ Fin.append 0 v` embedding `realCliffordForm q 0` as the last `q`
-coordinates of `realCliffordForm (p + q) 0`. -/
+/-- The quadratic isometry {forward_lean}`fun v : Fin q → ℝ => (Fin.append 0 v : Fin (p + q) → ℝ)`
+embedding {lean}`realCliffordForm q 0` as the last {lean}`q` coordinates of
+{lean}`realCliffordForm (p + q) 0`. -/
 def realCliffordSpinBlockInrIsometry (p q : ℕ) :
     realCliffordForm q 0 →qᵢ realCliffordForm (p + q) 0 :=
   (realCliffordSplitIsometry p q 0 0).symm.toIsometry.comp
     (Isometry.inr (realCliffordForm p 0) (realCliffordForm q 0))
 
-/-- `realCliffordSpinBlockInrIsometry` pads `v` on the left by `0`. -/
+/-- {name}`realCliffordSpinBlockInrIsometry` pads {lean}`v` on the left by $`0`. -/
 @[simp]
 theorem realCliffordSpinBlockInrIsometry_apply (p q : ℕ) (v : Fin q → ℝ) :
     realCliffordSpinBlockInrIsometry p q v = (Fin.append 0 v : Fin (p + q) → ℝ) := by
   rw [realCliffordSpinBlockInrIsometry, Isometry.comp_apply, IsometryEquiv.toIsometry_apply,
     Isometry.inr_apply, realCliffordSplitIsometry_zero_symm_apply]
 
-/-- Spin elements coming from the first `p` and last `q` coordinate blocks commute in
-`Spin(p + q)`. -/
+/-- Spin elements coming from the first {lean}`p` and last {lean}`q` coordinate blocks commute in
+$`\operatorname{Spin}(p + q)`. -/
 theorem commute_realCliffordSpinBlockInl_inr (p q : ℕ)
     (x : realCliffordSpinGroupZero p) (y : realCliffordSpinGroupZero q) :
     Commute ((realCliffordSpinBlockInlIsometry p q).spinGroupMap x)
@@ -305,16 +333,17 @@ theorem commute_realCliffordSpinBlockInl_inr (p q : ℕ)
   exact (commute_spinGroupMap_inl_spinGroupMap_inr
     (realCliffordForm p 0) (realCliffordForm q 0) x y).map _
 
-/-- **The compact Spin block-sum homomorphism `Spin(p) × Spin(q) →* Spin(p + q)`**, multiplying the
-images of the two native block-inclusion Spin maps. -/
+/-- *The compact Spin block-sum homomorphism from
+$`\operatorname{Spin}(p) \times \operatorname{Spin}(q)` to $`\operatorname{Spin}(p + q)`*,
+multiplying the images of the two native block-inclusion Spin maps. -/
 def realCliffordSpinBlockSum (p q : ℕ) :
     realCliffordSpinGroupZero p × realCliffordSpinGroupZero q →*
       realCliffordSpinGroupZero (p + q) :=
   (realCliffordSplitIsometry p q 0 0).symm.spinGroupEquiv.toMonoidHom.comp
     (spinGroupProd (realCliffordForm p 0) (realCliffordForm q 0))
 
-/-- `realCliffordSpinBlockSum` is `spinGroupProd` transported along
-`(realCliffordSplitIsometry p q 0 0).symm`. -/
+/-- {name}`realCliffordSpinBlockSum` is {name}`spinGroupProd` transported along
+{lean}`(realCliffordSplitIsometry p q 0 0).symm`. -/
 theorem realCliffordSpinBlockSum_apply (p q : ℕ)
     (x : realCliffordSpinGroupZero p × realCliffordSpinGroupZero q) :
     realCliffordSpinBlockSum p q x =
@@ -322,8 +351,9 @@ theorem realCliffordSpinBlockSum_apply (p q : ℕ)
         (spinGroupProd (realCliffordForm p 0) (realCliffordForm q 0) x) :=
   (rfl)
 
-/-- `realCliffordSpinBlockSum` multiplies the Spin images of the two coordinate-block inclusions
-`u ↦ Fin.append u 0` and `v ↦ Fin.append 0 v`. -/
+/-- {name}`realCliffordSpinBlockSum` multiplies the Spin images of the two coordinate-block
+inclusions {forward_lean}`fun u : Fin p → ℝ => (Fin.append u 0 : Fin (p + q) → ℝ)` and
+{forward_lean}`fun v : Fin q → ℝ => (Fin.append 0 v : Fin (p + q) → ℝ)`. -/
 theorem realCliffordSpinBlockSum_eq_mul (p q : ℕ)
     (x : realCliffordSpinGroupZero p × realCliffordSpinGroupZero q) :
     realCliffordSpinBlockSum p q x =
@@ -332,19 +362,19 @@ theorem realCliffordSpinBlockSum_eq_mul (p q : ℕ)
   simp [realCliffordSpinBlockSum_apply, spinGroupProd_apply, realCliffordSpinBlockInlIsometry,
     realCliffordSpinBlockInrIsometry]
 
-/-- Restricting `realCliffordSpinBlockSum` to `(x, 1)` gives the left-block Spin map. -/
+/-- Restricting {name}`realCliffordSpinBlockSum` to $`(x, 1)` gives the left-block Spin map. -/
 theorem realCliffordSpinBlockSum_mk_one (p q : ℕ) (x : realCliffordSpinGroupZero p) :
     realCliffordSpinBlockSum p q (x, 1) =
       (realCliffordSpinBlockInlIsometry p q).spinGroupMap x := by
   rw [realCliffordSpinBlockSum_eq_mul, map_one, mul_one]
 
-/-- Restricting `realCliffordSpinBlockSum` to `(1, y)` gives the right-block Spin map. -/
+/-- Restricting {name}`realCliffordSpinBlockSum` to $`(1, y)` gives the right-block Spin map. -/
 theorem realCliffordSpinBlockSum_one_mk (p q : ℕ) (y : realCliffordSpinGroupZero q) :
     realCliffordSpinBlockSum p q (1, y) =
       (realCliffordSpinBlockInrIsometry p q).spinGroupMap y := by
   rw [realCliffordSpinBlockSum_eq_mul, map_one, one_mul]
 
-/-- `realCliffordSpinBlockSum` acts blockwise on `Fin.append u v`. -/
+/-- {name}`realCliffordSpinBlockSum` acts blockwise on {lean}`Fin.append u v`. -/
 @[simp]
 theorem spinVectorAction_realCliffordSpinBlockSum_append (p q : ℕ)
     (x : realCliffordSpinGroupZero p × realCliffordSpinGroupZero q)
@@ -361,7 +391,8 @@ theorem spinVectorAction_realCliffordSpinBlockSum_append (p q : ℕ)
     IsometryEquiv.toIsometry_apply, realCliffordSplitIsometry_zero_symm_apply,
     realCliffordSplitIsometry_zero_symm_apply] at h
 
-/-- **The compact special-orthogonal block-sum homomorphism `SO(p) × SO(q) →* SO(p + q)`.** -/
+/-- *The compact special-orthogonal block-sum homomorphism from
+$`\operatorname{SO}(p) \times \operatorname{SO}(q)` to $`\operatorname{SO}(p + q)`.* -/
 def realCliffordSpecialOrthogonalBlockSum (p q : ℕ) :
     specialOrthogonalGroup (realCliffordForm p 0) ×
         specialOrthogonalGroup (realCliffordForm q 0) →*
@@ -369,8 +400,8 @@ def realCliffordSpecialOrthogonalBlockSum (p q : ℕ) :
   (realCliffordSplitIsometry p q 0 0).symm.specialOrthogonalGroupCongr.toMonoidHom.comp
     (specialOrthogonalGroupProd (realCliffordForm p 0) (realCliffordForm q 0))
 
-/-- `realCliffordSpecialOrthogonalBlockSum` is `specialOrthogonalGroupProd` transported along
-`(realCliffordSplitIsometry p q 0 0).symm`. -/
+/-- {name}`realCliffordSpecialOrthogonalBlockSum` is {name}`specialOrthogonalGroupProd` transported
+along {lean}`(realCliffordSplitIsometry p q 0 0).symm`. -/
 theorem realCliffordSpecialOrthogonalBlockSum_apply (p q : ℕ)
     (g : specialOrthogonalGroup (realCliffordForm p 0) ×
       specialOrthogonalGroup (realCliffordForm q 0)) :
@@ -379,7 +410,7 @@ theorem realCliffordSpecialOrthogonalBlockSum_apply (p q : ℕ)
         (specialOrthogonalGroupProd (realCliffordForm p 0) (realCliffordForm q 0) g) :=
   (rfl)
 
-/-- `realCliffordSpecialOrthogonalBlockSum` acts blockwise on `Fin.append u v`. -/
+/-- {name}`realCliffordSpecialOrthogonalBlockSum` acts blockwise on {lean}`Fin.append u v`. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalBlockSum_apply_append (p q : ℕ)
     (g : specialOrthogonalGroup (realCliffordForm p 0) ×
@@ -397,14 +428,15 @@ theorem realCliffordSpecialOrthogonalBlockSum_apply_append (p q : ℕ)
     IsometryEquiv.apply_symm_apply, specialOrthogonalGroupProd_apply,
     realCliffordSplitIsometry_zero_symm_apply]
 
-/-- The special-orthogonal block-sum homomorphism `SO(p) × SO(q) →* SO(p + q)` is injective. -/
+/-- The special-orthogonal block-sum homomorphism from
+$`\operatorname{SO}(p) \times \operatorname{SO}(q)` to $`\operatorname{SO}(p + q)` is injective. -/
 theorem realCliffordSpecialOrthogonalBlockSum_injective (p q : ℕ) :
     Function.Injective (realCliffordSpecialOrthogonalBlockSum p q) :=
   (realCliffordSplitIsometry p q 0 0).symm.specialOrthogonalGroupCongr.injective.comp
     (specialOrthogonalGroupProd_injective (realCliffordForm p 0) (realCliffordForm q 0))
 
-/-- **The projection of `realCliffordSpinBlockSum` to `SO(p + q)`** is the special-orthogonal block
-sum of the projections of its two factors. -/
+/-- *The projection of {name}`realCliffordSpinBlockSum` to $`\operatorname{SO}(p + q)`* is the
+special-orthogonal block sum of the projections of its two factors. -/
 @[simp]
 theorem spinToSpecialOrthogonal_realCliffordSpinBlockSum (p q : ℕ)
     (x : realCliffordSpinGroupZero p × realCliffordSpinGroupZero q) :
@@ -420,8 +452,9 @@ section Kernel
 
 variable (p q : ℕ) [NeZero p] [NeZero q]
 
-/-- For positive `p` and `q`, a pair in `Spin(p) × Spin(q)` lies in the kernel of
-`realCliffordSpinBlockSum p q` exactly when it is `(1, 1)` or `(-1, -1)`. -/
+/-- For positive {lean}`p` and {lean}`q`, a pair in
+$`\operatorname{Spin}(p) \times \operatorname{Spin}(q)` lies in the kernel of
+{lean}`realCliffordSpinBlockSum p q` exactly when it is $`(1, 1)` or $`(-1, -1)`. -/
 theorem mem_ker_realCliffordSpinBlockSum_iff
     (x : realCliffordSpinGroupZero p × realCliffordSpinGroupZero q) :
     x ∈ (realCliffordSpinBlockSum p q).ker ↔
@@ -435,8 +468,8 @@ theorem mem_ker_realCliffordSpinBlockSum_iff
   exact mem_ker_spinGroupProd_iff (nondegenerate_realCliffordForm p 0)
     (nondegenerate_realCliffordForm q 0) x
 
-/-- For positive `p` and `q`, the kernel of `realCliffordSpinBlockSum p q` is generated by
-`(-1, -1)`. -/
+/-- For positive {lean}`p` and {lean}`q`, the kernel of {lean}`realCliffordSpinBlockSum p q` is
+generated by $`(-1, -1)`. -/
 theorem ker_realCliffordSpinBlockSum :
     (realCliffordSpinBlockSum p q).ker =
       Subgroup.zpowers (spinGroup.negOne (realCliffordForm p 0)
@@ -448,8 +481,10 @@ theorem ker_realCliffordSpinBlockSum :
   rw [realCliffordSpinBlockSum, MulEquiv.toMonoidHom_eq_coe, MonoidHom.ker_mulEquiv_comp]
   exact ker_spinGroupProd (nondegenerate_realCliffordForm p 0) (nondegenerate_realCliffordForm q 0)
 
-/-- For positive `p` and `q`, `(Spin(p) × Spin(q)) / ⟨(-1, -1)⟩` is multiplicatively isomorphic to
-the image of `realCliffordSpinBlockSum p q` in `Spin(p + q)`. -/
+/-- For positive {lean}`p` and {lean}`q`,
+$`(\operatorname{Spin}(p) \times \operatorname{Spin}(q)) / \langle (-1, -1) \rangle` is
+multiplicatively isomorphic to the image of {lean}`realCliffordSpinBlockSum p q` in
+$`\operatorname{Spin}(p + q)`. -/
 def realCliffordSpinBlockSumQuotientEquiv :
     (realCliffordSpinGroupZero p × realCliffordSpinGroupZero q) ⧸
         Subgroup.zpowers (spinGroup.negOne (realCliffordForm p 0)
@@ -459,8 +494,8 @@ def realCliffordSpinBlockSumQuotientEquiv :
   (QuotientGroup.quotientMulEquivOfEq (ker_realCliffordSpinBlockSum p q).symm).trans
     (QuotientGroup.quotientKerEquivRange _)
 
-/-- `realCliffordSpinBlockSumQuotientEquiv` sends the class of `x` to its block-sum image in
-`(realCliffordSpinBlockSum p q).range`. -/
+/-- {name}`realCliffordSpinBlockSumQuotientEquiv` sends the class of {lean}`x` to its block-sum
+image in {lean}`(realCliffordSpinBlockSum p q).range`. -/
 @[simp]
 theorem realCliffordSpinBlockSumQuotientEquiv_mk
     (x : realCliffordSpinGroupZero p × realCliffordSpinGroupZero q) :
@@ -468,16 +503,17 @@ theorem realCliffordSpinBlockSumQuotientEquiv_mk
   (rfl)
 
 -- Not `@[simp]`: `realCliffordSpinBlockSumQuotientEquiv_mk` already simplifies the inner term.
-/-- Coercing `realCliffordSpinBlockSumQuotientEquiv p q x` to `Spin(p + q)` gives
-`realCliffordSpinBlockSum p q x`. -/
+/-- Coercing {lean}`realCliffordSpinBlockSumQuotientEquiv p q x` to $`\operatorname{Spin}(p + q)`
+gives {lean}`realCliffordSpinBlockSum p q x`. -/
 theorem coe_realCliffordSpinBlockSumQuotientEquiv_mk
     (x : realCliffordSpinGroupZero p × realCliffordSpinGroupZero q) :
     (realCliffordSpinBlockSumQuotientEquiv p q x : realCliffordSpinGroupZero (p + q)) =
       realCliffordSpinBlockSum p q x := by
   simp
 
-/-- The inverse of `realCliffordSpinBlockSumQuotientEquiv` sends a range element
-`⟨realCliffordSpinBlockSum p q x, hx⟩` back to the class of `x`. -/
+/-- The inverse of {name}`realCliffordSpinBlockSumQuotientEquiv` sends a range element
+$`\langle\operatorname{realCliffordSpinBlockSum}(p, q, x), hx\rangle` back to the class of
+{lean}`x`. -/
 @[simp]
 theorem realCliffordSpinBlockSumQuotientEquiv_symm_apply
     (x : realCliffordSpinGroupZero p × realCliffordSpinGroupZero q)
@@ -489,8 +525,9 @@ end Kernel
 
 /-! ### Unit, stabilization, associativity, and permutation coherences -/
 
-/-- **Right-unit coherence for `realCliffordSpinBlockSum`**: summing with `Spin(0)` on the right is
-the projection onto the first factor (with no cast needed, since `p + 0 = p` definitionally). -/
+/-- *Right-unit coherence for {name}`realCliffordSpinBlockSum`*: summing with
+$`\operatorname{Spin}(0)` on the right is the projection onto the first factor (with no cast needed,
+since $`p + 0 = p` definitionally). -/
 @[simp]
 theorem realCliffordSpinBlockSum_zero_right (p : ℕ)
     (x : realCliffordSpinGroupZero p × realCliffordSpinGroupZero 0) :
@@ -499,7 +536,7 @@ theorem realCliffordSpinBlockSum_zero_right (p : ℕ)
   exact spinGroupEquiv_prodUnique_spinGroupProd (realCliffordForm p 0)
     (show QuadraticForm ℝ (Fin 0 → ℝ) from realCliffordForm 0 0) x
 
-/-- **Right-unit coherence for `realCliffordSpecialOrthogonalBlockSum`**. -/
+/-- *Right-unit coherence for {name}`realCliffordSpecialOrthogonalBlockSum`*. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalBlockSum_zero_right (p : ℕ)
     (g : specialOrthogonalGroup (realCliffordForm p 0) ×
@@ -511,8 +548,8 @@ theorem realCliffordSpecialOrthogonalBlockSum_zero_right (p : ℕ)
     (realCliffordForm p 0) (show QuadraticForm ℝ (Fin 0 → ℝ) from realCliffordForm 0 0) g
 
 -- Not `@[simp]`: `IsometryEquiv.spinGroupEquiv_apply` simplifies the LHS head to `spinGroupMap`.
-/-- **Left-unit coherence for `realCliffordSpinBlockSum`**: summing with `Spin(0)` on the left and
-reindexing `0 + q = q` recovers the second factor. -/
+/-- *Left-unit coherence for {name}`realCliffordSpinBlockSum`*: summing with
+$`\operatorname{Spin}(0)` on the left and reindexing $`0 + q = q` recovers the second factor. -/
 theorem realCliffordSpinBlockSum_zero_left (q : ℕ)
     (x : realCliffordSpinGroupZero 0 × realCliffordSpinGroupZero q) :
     (realCliffordFormCongr (Nat.zero_add q) rfl).spinGroupEquiv
@@ -523,7 +560,7 @@ theorem realCliffordSpinBlockSum_zero_left (q : ℕ)
   exact spinGroupEquiv_uniqueProd_spinGroupProd
     (show QuadraticForm ℝ (Fin 0 → ℝ) from realCliffordForm 0 0) (realCliffordForm q 0) x
 
-/-- **Left-unit coherence for `realCliffordSpecialOrthogonalBlockSum`**. -/
+/-- *Left-unit coherence for {name}`realCliffordSpecialOrthogonalBlockSum`*. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalBlockSum_zero_left (q : ℕ)
     (g : specialOrthogonalGroup (realCliffordForm 0 0) ×
@@ -537,8 +574,9 @@ theorem realCliffordSpecialOrthogonalBlockSum_zero_left (q : ℕ)
     (show QuadraticForm ℝ (Fin 0 → ℝ) from realCliffordForm 0 0) (realCliffordForm q 0) g
 
 -- Not `@[simp]`: `IsometryEquiv.spinGroupEquiv_apply` simplifies the LHS head to `spinGroupMap`.
-/-- **Single-step stabilization via left block sum**: forming `realCliffordSpinBlockSum 1 n (1, x)`
-and reindexing `1 + n = n + 1` gives `realCliffordSpinFirstInclusion n x`. -/
+/-- *Single-step stabilization via left block sum*: forming
+{lean}`realCliffordSpinBlockSum 1 n (1, x)` and reindexing $`1 + n = n + 1` gives
+{lean}`realCliffordSpinFirstInclusion n x`. -/
 theorem realCliffordSpinBlockSum_one_mk_eq_realCliffordSpinFirstInclusion (n : ℕ)
     (x : realCliffordSpinGroupZero n) :
     (realCliffordFormCongr (Nat.add_comm 1 n) rfl).spinGroupEquiv
@@ -552,7 +590,7 @@ theorem realCliffordSpinBlockSum_one_mk_eq_realCliffordSpinFirstInclusion (n : �
   rw [realCliffordSpinBlockSum_one_mk, IsometryEquiv.spinGroupEquiv_apply,
     Isometry.spinGroupMap_spinGroupMap, hiso, realCliffordSpinFirstInclusion_eq_spinGroupMap]
 
-/-- **Single-step special-orthogonal stabilization via left block sum**. -/
+/-- *Single-step special-orthogonal stabilization via left block sum*. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalBlockSum_one_mk_eq_realCliffordSpecialOrthogonalFirstInclusion
     (n : ℕ) (g : specialOrthogonalGroup (realCliffordForm n 0)) :
@@ -569,8 +607,8 @@ theorem realCliffordSpecialOrthogonalBlockSum_one_mk_eq_realCliffordSpecialOrtho
 
 -- Not `@[simp]`: rewriting `(x, 1)` here would preempt `spinVectorAction` and
 -- `spinToSpecialOrthogonal` `@[simp]` lemmas on `realCliffordSpinBlockSum n 1 (x, 1)`.
-/-- **Last-coordinate inclusion via right block sum**: `realCliffordSpinBlockSum n 1 (x, 1)` equals
-the last-coordinate inclusion `realCliffordSpinInclusion n x` on the nose. -/
+/-- *Last-coordinate inclusion via right block sum*: {lean}`realCliffordSpinBlockSum n 1 (x, 1)`
+equals the last-coordinate inclusion {lean}`realCliffordSpinInclusion n x` on the nose. -/
 theorem realCliffordSpinBlockSum_mk_one_eq_realCliffordSpinInclusion (n : ℕ)
     (x : realCliffordSpinGroupZero n) :
     realCliffordSpinBlockSum n 1 (x, 1) = realCliffordSpinInclusion n x := by
@@ -581,9 +619,9 @@ theorem realCliffordSpinBlockSum_mk_one_eq_realCliffordSpinInclusion (n : ℕ)
   rw [realCliffordSpinBlockSum_mk_one, hiso, realCliffordSpinInclusion_eq_spinGroupMap]
 
 -- Not `@[simp]`: `IsometryEquiv.spinGroupEquiv_apply` simplifies the LHS head to `spinGroupMap`.
-/-- **Compatibility of Spin block sum with first-coordinate stabilization**: stabilizing the first
-factor of `(x, y) ∈ Spin(p) × Spin(q)` and reindexing `(p + 1) + q = (p + q) + 1` agrees with
-stabilizing `realCliffordSpinBlockSum p q (x, y)`. -/
+/-- *Compatibility of Spin block sum with first-coordinate stabilization*: stabilizing the first
+factor of $`(x, y) \in \operatorname{Spin}(p) \times \operatorname{Spin}(q)` and reindexing
+$`(p + 1) + q = (p + q) + 1` agrees with stabilizing {lean}`realCliffordSpinBlockSum p q (x, y)`. -/
 theorem realCliffordSpinBlockSum_firstInclusion_left (p q : ℕ)
     (x : realCliffordSpinGroupZero p) (y : realCliffordSpinGroupZero q) :
     (realCliffordFormCongr (Nat.add_right_comm p 1 q) rfl).spinGroupEquiv
@@ -608,7 +646,7 @@ theorem realCliffordSpinBlockSum_firstInclusion_left (p q : ℕ)
   simp only [realCliffordSpinBlockSum_eq_mul, realCliffordSpinFirstInclusion_eq_spinGroupMap,
     IsometryEquiv.spinGroupEquiv_apply, map_mul, Isometry.spinGroupMap_spinGroupMap, h₁, h₂]
 
-/-- **Compatibility of special-orthogonal block sum with first-coordinate stabilization**. -/
+/-- *Compatibility of special-orthogonal block sum with first-coordinate stabilization*. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalBlockSum_firstInclusion_left (p q : ℕ)
     (g : specialOrthogonalGroup (realCliffordForm p 0))
@@ -631,8 +669,9 @@ theorem realCliffordSpecialOrthogonalBlockSum_firstInclusion_left (p q : ℕ)
     spinToSpecialOrthogonal_realCliffordSpinBlockSum]
 
 -- Not `@[simp]`: `IsometryEquiv.spinGroupEquiv_apply` simplifies the LHS head to `spinGroupMap`.
-/-- **Associativity coherence of `realCliffordSpinBlockSum`**: the two parenthesizations of a
-threefold compact Spin block sum agree along `realCliffordFormCongr (Nat.add_assoc p q r) rfl`. -/
+/-- *Associativity coherence of {name}`realCliffordSpinBlockSum`*: the two parenthesizations of a
+threefold compact Spin block sum agree along
+{lean}`realCliffordFormCongr (Nat.add_assoc p q r) rfl`. -/
 theorem realCliffordSpinBlockSum_assoc (p q r : ℕ)
     (x : realCliffordSpinGroupZero p) (y : realCliffordSpinGroupZero q)
     (z : realCliffordSpinGroupZero r) :
@@ -673,7 +712,7 @@ theorem realCliffordSpinBlockSum_assoc (p q r : ℕ)
   rw [← hL, ← hR, he, IsometryEquiv.spinGroupEquiv_trans, MulEquiv.trans_apply,
     spinGroupEquiv_prodAssoc_spinGroupProd]
 
-/-- **Associativity coherence of `realCliffordSpecialOrthogonalBlockSum`**. -/
+/-- *Associativity coherence of {name}`realCliffordSpecialOrthogonalBlockSum`*. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalBlockSum_assoc (p q r : ℕ)
     (f : specialOrthogonalGroup (realCliffordForm p 0))
@@ -698,9 +737,9 @@ theorem realCliffordSpecialOrthogonalBlockSum_assoc (p q r : ℕ)
     spinToSpecialOrthogonal_realCliffordSpinBlockSum]
 
 -- Not `@[simp]`: `IsometryEquiv.spinGroupEquiv_apply` simplifies the LHS head to `spinGroupMap`.
-/-- **Permutation coherence of `realCliffordSpinBlockSum`**: transporting along
-`realCliffordBlockSwapIsometry p q` swaps the two factors of `realCliffordSpinBlockSum` in every
-dimension, with no sign. -/
+/-- *Permutation coherence of {name}`realCliffordSpinBlockSum`*: transporting along
+{lean}`realCliffordBlockSwapIsometry p q` swaps the two factors of {name}`realCliffordSpinBlockSum`
+in every dimension, with no sign. -/
 theorem spinGroupEquiv_realCliffordBlockSwapIsometry_realCliffordSpinBlockSum (p q : ℕ)
     (x : realCliffordSpinGroupZero p × realCliffordSpinGroupZero q) :
     (realCliffordBlockSwapIsometry p q).spinGroupEquiv
@@ -719,7 +758,7 @@ theorem spinGroupEquiv_realCliffordBlockSwapIsometry_realCliffordSpinBlockSum (p
     he, IsometryEquiv.spinGroupEquiv_trans, MulEquiv.trans_apply,
     spinGroupEquiv_prodComm_spinGroupProd, realCliffordSpinBlockSum_apply]
 
-/-- **Permutation coherence of `realCliffordSpecialOrthogonalBlockSum`**. -/
+/-- *Permutation coherence of {name}`realCliffordSpecialOrthogonalBlockSum`*. -/
 @[simp]
 theorem
     specialOrthogonalGroupCongr_realCliffordBlockSwapIsometry_realCliffordSpecialOrthogonalBlockSum
@@ -752,8 +791,9 @@ private theorem realCliffordNestedSplitIsometry_symm_spinGroupEquiv (a b c d : �
     ← realCliffordSpinBlockSum_apply, ← realCliffordSpinBlockSum_apply]
 
 -- Not `@[simp]`: `IsometryEquiv.spinGroupEquiv_apply` simplifies the LHS head to `spinGroupMap`.
-/-- **Middle-block exchange coherence of `realCliffordSpinBlockSum`**: transporting a four-block
-Spin sum along `realCliffordMiddleSwapIsometry p q` swaps the middle two blocks with no sign. -/
+/-- *Middle-block exchange coherence of {name}`realCliffordSpinBlockSum`*: transporting a four-block
+Spin sum along {lean}`realCliffordMiddleSwapIsometry p q` swaps the middle two blocks with no sign.
+-/
 theorem spinGroupEquiv_realCliffordMiddleSwapIsometry_realCliffordSpinBlockSum (p q : ℕ)
     (x₁ x₃ : realCliffordSpinGroupZero p) (x₂ x₄ : realCliffordSpinGroupZero q) :
     (realCliffordMiddleSwapIsometry p q).spinGroupEquiv
@@ -768,9 +808,9 @@ theorem spinGroupEquiv_realCliffordMiddleSwapIsometry_realCliffordSpinBlockSum (
     spinGroupEquiv_prodProdProdComm_spinGroupProd,
     realCliffordNestedSplitIsometry_symm_spinGroupEquiv p p q q]
 
-/-- **Middle-block exchange coherence of `realCliffordSpecialOrthogonalBlockSum`**: transporting a
-four-block special-orthogonal sum along `realCliffordMiddleSwapIsometry p q` swaps the middle two
-blocks. -/
+/-- *Middle-block exchange coherence of {name}`realCliffordSpecialOrthogonalBlockSum`*: transporting
+a four-block special-orthogonal sum along {lean}`realCliffordMiddleSwapIsometry p q` swaps the
+middle two blocks. -/
 @[simp]
 theorem
     specialOrthogonalGroupCongr_realCliffordMiddleSwapIsometry_realCliffordSpecialOrthogonalBlockSum

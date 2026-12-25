@@ -7,20 +7,23 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversal and the even comparison of opposite real signatures
 
-The even-algebra comparison `TauCeti.CliffordAlgebra.realCliffordEvenEquivNeg p q` of
-`TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Basic` is the composite of Mathlib's
-`CliffordAlgebra.evenEquivEvenNeg` with the even-algebra map of a coordinate isometry. Both factors
-commute with Clifford reversal on even subalgebras, so the comparison does too. This file is kept
-apart from the basic real forms so that their importers need not load reversal theory.
+The even-algebra comparison {forward_lean}`TauCeti.CliffordAlgebra.realCliffordEvenEquivNeg p q` of
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Basic` is the composite of Mathlib's
+{name}`CliffordAlgebra.evenEquivEvenNeg` with the even-algebra map of a coordinate isometry. Both
+factors commute with Clifford reversal on even subalgebras, so the comparison does too. This file is
+kept apart from the basic real forms so that their importers need not load reversal theory.
 
 ## Main results
 
-* `TauCeti.CliffordAlgebra.realCliffordEvenEquivNeg_reverseEven`: the even comparison commutes
-  with Clifford reversal.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordEvenEquivNeg_reverseEven`: the even comparison
+  commutes with Clifford reversal.
 -/
 
 public section
@@ -29,9 +32,9 @@ namespace TauCeti.CliffordAlgebra
 
 open _root_.CliffordAlgebra
 
-/-- `realCliffordEvenEquivNeg` commutes with Clifford reversal. Grade involution is the identity
-on both even algebras (`CliffordAlgebra.involute_eq_of_mem_even`), so the comparison also commutes
-with it, and hence with Clifford conjugation `star`. -/
+/-- {name}`realCliffordEvenEquivNeg` commutes with Clifford reversal. Grade involution is the
+identity on both even algebras ({name}`CliffordAlgebra.involute_eq_of_mem_even`), so the comparison
+also commutes with it, and hence with Clifford conjugation {name}`star`. -/
 theorem realCliffordEvenEquivNeg_reverseEven (p q : ℕ) (x : even (realCliffordForm p q)) :
     realCliffordEvenEquivNeg p q (reverseEven (realCliffordForm p q) x) =
       reverseEven (realCliffordForm q p) (realCliffordEvenEquivNeg p q x) := by

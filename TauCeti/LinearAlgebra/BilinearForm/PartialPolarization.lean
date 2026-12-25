@@ -19,12 +19,13 @@ set_option doc.verso true
 # Partial polarizations: coordinates adapted to an isotropic subspace
 
 Let $`B` be a nondegenerate alternating form on a finite-dimensional vector space $`V` over a field
-$`K`, of any characteristic, and let $`I \le V` be isotropic, `I ≤ I^⊥`. A *partial polarization*
-of $`B` relative to $`I` (`LinearMap.BilinForm.IsPartialPolarization B I V₀ I'`) is a pair of
-subspaces $`V_0` and $`I'` with
+$`K`, of any characteristic, and let $`I \le V` be isotropic, $`I \le I^\perp`. A *partial
+polarization* of $`B` relative to $`I`
+({forward}`LinearMap.BilinForm.IsPartialPolarization`, applied to $`B`, $`I`, $`V_0` and $`I'`) is a
+pair of subspaces $`V_0` and $`I'` with
 
-* $`I'` isotropic and a complement of `I^⊥`,
-* `I^⊥ = I ⊕ V₀`, and
+* $`I'` isotropic and a complement of $`I^\perp`,
+* $`I^\perp = I \oplus V_0`, and
 * $`V_0` orthogonal to $`I'`,
 
 so that $`V = I \oplus V_0 \oplus I'`, $`V_0` is orthogonal to $`I \oplus I'`, and $`I` and $`I'`
@@ -36,16 +37,17 @@ nondegenerate ({forward}`LinearMap.BilinForm.IsPartialPolarization.nondegenerate
 $`j \mapsto B(\cdot, j)` identifies $`I'` with the dual $`I^*`
 ({forward}`LinearMap.BilinForm.IsPartialPolarization.oppositeEquivDual`), and
 $`(v_0, (x, y)) \mapsto v_0 + x + j(y)` is an isometry from the orthogonal sum of $`B|_{V_0}` with
-the standard polarized form `TauCeti.polarizationForm K I` on $`I \times I^*` onto $`V`
-({forward}`LinearMap.BilinForm.IsPartialPolarization.isometryEquiv`). Under it `I^⊥` is the subspace
-where the $`I^*`-coordinate vanishes, and $`\dim V = 2 \dim I + \dim V_0`. The middle summand $`V_0`
-is a model of the symplectic normal space `I^⊥ ⧸ I` ({name}`LinearMap.SymplecticNormal`): the
-quotient map restricts to an isometry `V₀ ≅ I^⊥ ⧸ I`
+the standard polarized form {name}`TauCeti.polarizationForm` of $`K` and $`I` on $`I \times I^*`
+onto $`V` ({forward}`LinearMap.BilinForm.IsPartialPolarization.isometryEquiv`). Under it $`I^\perp`
+is the subspace where the $`I^*`-coordinate vanishes, and $`\dim V = 2 \dim I + \dim V_0`. The
+middle summand $`V_0` is a model of the symplectic normal space $`I^\perp / I`
+({name}`LinearMap.SymplecticNormal`): the quotient map restricts to an isometry
+$`V_0 \cong I^\perp / I`
 ({forward}`LinearMap.BilinForm.IsPartialPolarization.isometryEquivSymplecticNormal`). For $`I`
 Lagrangian the middle summand is zero and $`I'` is a Lagrangian complement of $`I`.
 
 The complement $`V_0` is a choice: an isometry stabilizing $`I` need not preserve it, and only the
-quotient `I^⊥ ⧸ I` is intrinsic. Partial polarizations are transported along isometries
+quotient $`I^\perp / I` is intrinsic. Partial polarizations are transported along isometries
 ({forward}`LinearMap.BilinForm.IsPartialPolarization.map`), and an isometry carrying $`I` onto
 another isotropic subspace induces an isometry of symplectic normal spaces
 ({name}`LinearMap.symplecticNormalCongr`,
@@ -56,21 +58,21 @@ symplectic space are restricted to the stabilizer of an isotropic subspace: mixe
 functions on $`I'` with values in a model for $`V_0`.
 
 The construction divides by nothing, so it holds in characteristic two. An isotropic complement
-$`I'` of `I^⊥` comes from a symplectic basis extending a basis of $`I`
+$`I'` of $`I^\perp` comes from a symplectic basis extending a basis of $`I`
 ({name}`LinearMap.BilinForm.IsAlt.exists_isCompl_orthogonal_le_orthogonal`): it is spanned by the
-partners of the basis of $`I`. Then `V₀ = I^⊥ ∩ I'^⊥`, and a vector of `I^⊥` is moved into `I'^⊥` by
-subtracting the element of $`I` with the same pairings against $`I'`.
+partners of the basis of $`I`. Then $`V_0 = I^\perp \cap I'^\perp`, and a vector of $`I^\perp` is
+moved into $`I'^\perp` by subtracting the element of $`I` with the same pairings against $`I'`.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.IsPartialPolarization B I V₀ I'`: $`V = I \oplus V_0 \oplus I'` is a partial
-  polarization of $`B` relative to $`I`.
+* {forward}`LinearMap.BilinForm.IsPartialPolarization` (applied to $`B`, $`I`, $`V_0` and $`I'`):
+  $`V = I \oplus V_0 \oplus I'` is a partial polarization of $`B` relative to $`I`.
 * {forward}`LinearMap.BilinForm.IsPartialPolarization.oppositeEquivDual`: the identification
   $`I' \simeq I^*`, $`j \mapsto B(\cdot, j)`.
 * {forward}`LinearMap.BilinForm.IsPartialPolarization.isometryEquiv`: the coordinate isometry
   $`V_0 \times (I \times I^*) \simeq V`.
 * {forward}`LinearMap.BilinForm.IsPartialPolarization.isometryEquivSymplecticNormal`: the isometry
-  `V₀ ≃ I^⊥ ⧸ I`.
+  $`V_0 \simeq I^\perp / I`.
 
 ## Main results
 
@@ -79,9 +81,9 @@ subtracting the element of $`I` with the same pairings against $`I'`.
 * {forward}`LinearMap.BilinForm.IsPartialPolarization.isometryEquiv_symm_apply_snd_snd`: the
   $`I^*`-coordinate of $`v` is the functional $`x \mapsto B x v`.
 * {forward}`LinearMap.BilinForm.IsPartialPolarization.isometryEquiv_apply_mem_orthogonal_iff`: under
-  the coordinate isometry, `I^⊥` is the subspace $`V_0 \times (I \times 0)`.
+  the coordinate isometry, $`I^\perp` is the subspace $`V_0 \times (I \times 0)`.
 * {forward}`LinearMap.BilinForm.IsPartialPolarization.isometryEquiv_symm_apply_fst_of_mem_orthogonal`:
-  the $`V_0`-coordinate of `v ∈ I^⊥` is the class of $`v` in `I^⊥ ⧸ I`, read in $`V_0`.
+  the $`V_0`-coordinate of $`v \in I^\perp` is the class of $`v` in $`I^\perp / I`, read in $`V_0`.
 * {forward}`LinearMap.BilinForm.IsPartialPolarization.finrank_eq`: $`\dim V = 2 \dim I + \dim V_0`.
 * {forward}`LinearMap.BilinForm.IsPartialPolarization.middle_eq_bot_iff`,
   {forward}`LinearMap.BilinForm.IsPartialPolarization.opposite_eq_orthogonal`: for $`I` Lagrangian,
@@ -113,17 +115,17 @@ variable {R M M' : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGro
 
 /-- $`V = I \oplus V_0 \oplus I'` is a *partial polarization* of the form {lean}`B` relative to the
 isotropic subspace {lean}`I`: the subspace {lean}`I'` is isotropic and a complement of the
-orthogonal `I^⊥`, the orthogonal `I^⊥` is the direct sum $`I \oplus V_0`, and {lean}`V₀` is
-orthogonal to {lean}`I'`. For a nondegenerate alternating form on a finite-dimensional space,
-{lean}`V₀` is a nondegenerate model of `I^⊥ ⧸ I` and {lean}`I'` is dual to {lean}`I`. -/
+orthogonal $`I^\perp`, the orthogonal $`I^\perp` is the direct sum $`I \oplus V_0`, and {lean}`V₀`
+is orthogonal to {lean}`I'`. For a nondegenerate alternating form on a finite-dimensional space,
+{lean}`V₀` is a nondegenerate model of $`I^\perp / I` and {lean}`I'` is dual to {lean}`I`. -/
 structure IsPartialPolarization (B : BilinForm R M) (I V₀ I' : Submodule R M) : Prop where
   /-- The opposite subspace {lean}`I'` is isotropic. -/
   opposite_le_orthogonal_opposite : I' ≤ B.orthogonal I'
   /-- The subspace {lean}`I` meets the middle summand {lean}`V₀` trivially. -/
   disjoint_middle : Disjoint I V₀
-  /-- The subspace {lean}`I` and the middle summand {lean}`V₀` span the orthogonal `I^⊥`. -/
+  /-- The subspace {lean}`I` and the middle summand {lean}`V₀` span the orthogonal $`I^\perp`. -/
   sup_middle : I ⊔ V₀ = B.orthogonal I
-  /-- The opposite subspace {lean}`I'` is a complement of the orthogonal `I^⊥`. -/
+  /-- The opposite subspace {lean}`I'` is a complement of the orthogonal $`I^\perp`. -/
   isCompl_opposite : IsCompl (B.orthogonal I) I'
   /-- The middle summand {lean}`V₀` is orthogonal to the opposite subspace {lean}`I'`. -/
   middle_le_orthogonal_opposite : V₀ ≤ B.orthogonal I'
@@ -182,21 +184,21 @@ theorem map (hP : B.IsPartialPolarization I V₀ I') (e : B.IsometryEquiv B') :
   rw [← horth]
   exact isCompl_map (e : M ≃ₗ[R] M') hP.isCompl_opposite
 
-/-- The quotient map `I^⊥ → I^⊥ ⧸ I` restricted to the middle summand {lean}`V₀`. -/
+/-- The quotient map $`I^\perp \to I^\perp / I` restricted to the middle summand {lean}`V₀`. -/
 private def toSymplecticNormal (hP : B.IsPartialPolarization I V₀ I') :
     V₀ →ₗ[R] SymplecticNormal B I :=
   (I.comap (I.orthogonalBilin B).subtype).mkQ ∘ₗ inclusion hP.middle_le_orthogonal
 
-/-- The quotient map restricted to {lean}`V₀` sends {lean}`w` to its class in `I^⊥ ⧸ I`. This is the
-one place that unfolds {name}`toSymplecticNormal`: `mkQ ∘ₗ inclusion` applied to {lean}`w` is the
-class of {lean}`w`, and {lean}`B.orthogonal I` is by definition {lean}`I.orthogonalBilin B`, the
-submodule `I^⊥ ⧸ I` is built from. -/
+/-- The quotient map restricted to {lean}`V₀` sends {lean}`w` to its class in $`I^\perp / I`. This
+is the one place that unfolds {name}`toSymplecticNormal`: {name}`Submodule.inclusion` followed by
+{name}`Submodule.mkQ`, applied to {lean}`w`, is the class of {lean}`w`, and {lean}`B.orthogonal I`
+is by definition {lean}`I.orthogonalBilin B`, the submodule $`I^\perp / I` is built from. -/
 private theorem toSymplecticNormal_apply (hP : B.IsPartialPolarization I V₀ I') (w : V₀) :
     hP.toSymplecticNormal w = Submodule.Quotient.mk ⟨w, hP.middle_le_orthogonal w.property⟩ :=
   rfl
 
-/-- The middle summand maps isomorphically onto `I^⊥ ⧸ I`: it meets {lean}`I` trivially and spans
-`I^⊥` together with {lean}`I`. -/
+/-- The middle summand maps isomorphically onto $`I^\perp / I`: it meets {lean}`I` trivially and
+spans $`I^\perp` together with {lean}`I`. -/
 private theorem bijective_toSymplecticNormal (hP : B.IsPartialPolarization I V₀ I') :
     Function.Bijective hP.toSymplecticNormal := by
   refine ⟨(injective_iff_map_eq_zero _).mpr fun w hw ↦ ?_, fun s ↦ ?_⟩
@@ -213,8 +215,8 @@ private theorem bijective_toSymplecticNormal (hP : B.IsPartialPolarization I V�
       exact ⟨⟨w, hw⟩, (Submodule.Quotient.eq _).mpr hwa⟩
 
 /-- *The middle summand is a model of the symplectic normal space.* For a reflexive form, the
-quotient map `I^⊥ → I^⊥ ⧸ I` restricts to an isometry from the middle summand {lean}`V₀` of a
-partial polarization, with its restricted form, onto the symplectic normal space `I^⊥ ⧸ I`
+quotient map $`I^\perp \to I^\perp / I` restricts to an isometry from the middle summand {lean}`V₀`
+of a partial polarization, with its restricted form, onto the symplectic normal space $`I^\perp / I`
 ({name}`LinearMap.SymplecticNormal`) with its induced form. -/
 def isometryEquivSymplecticNormal (hP : B.IsPartialPolarization I V₀ I') (hB : B.IsRefl) :
     (B.restrict V₀).IsometryEquiv (LinearMap.IsRefl.symplecticNormalForm I hB) where
@@ -233,7 +235,8 @@ theorem isometryEquivSymplecticNormal_apply (hP : B.IsPartialPolarization I V₀
     (hf := hP.bijective_toSymplecticNormal) w).trans (hP.toSymplecticNormal_apply w)
 
 /-- The inverse of {name}`LinearMap.BilinForm.IsPartialPolarization.isometryEquivSymplecticNormal`
-sends the class of `a ∈ I^⊥` to the vector of {lean}`V₀` congruent to {lean}`a` modulo {lean}`I`. -/
+sends the class of $`a \in I^\perp` to the vector of {lean}`V₀` congruent to {lean}`a` modulo
+{lean}`I`. -/
 theorem isometryEquivSymplecticNormal_symm_mk_sub_mem (hP : B.IsPartialPolarization I V₀ I')
     (hB : B.IsRefl) (a : B.orthogonal I) :
     ((hP.isometryEquivSymplecticNormal hB).symm (Submodule.Quotient.mk a) : M) - a ∈ I := by
@@ -369,7 +372,8 @@ private theorem bijective_coordMap (hP : B.IsPartialPolarization I V₀ I')
 
 /-- The map $`(v_0, (x, y)) \mapsto v_0 + x + j(y)` carries the orthogonal sum of $`B|_{V_0}` with
 the standard polarized form on $`I \times I^*` to {lean}`B`. Of the nine pairings in the expansion
-of $`B(w + x + j, w' + x' + j')`, only `B w w'`, `B x j' = y' x` and `B j x' = -y x'` survive. -/
+of $`B(w + x + j, w' + x' + j')`, only $`B(w, w')`, $`B(x, j') = y'(x)` and $`B(j, x') = -y(x')`
+survive. -/
 private theorem apply_coordMap_coordMap (hP : B.IsPartialPolarization I V₀ I') (hB : B.IsAlt)
     (hnd : B.Nondegenerate) (u v : V₀ × (I × Dual K I)) :
     B (hP.coordMap hnd u) (hP.coordMap hnd v) =
@@ -427,8 +431,8 @@ theorem isometryEquiv_symm_apply_snd_snd (hP : B.IsPartialPolarization I V₀ I'
     mem_orthogonal_iff.mp (hP.le_orthogonal u.2.1.property) x x.property]
 
 /-- *The orthogonal of {lean}`I` in adapted coordinates.* Under the coordinate isometry of a partial
-polarization, `I^⊥` corresponds to $`V_0 \times (I \times 0)`: a vector lies in `I^⊥` exactly when
-its $`I^*`-coordinate vanishes. -/
+polarization, $`I^\perp` corresponds to $`V_0 \times (I \times 0)`: a vector lies in $`I^\perp`
+exactly when its $`I^*`-coordinate vanishes. -/
 theorem isometryEquiv_apply_mem_orthogonal_iff (hP : B.IsPartialPolarization I V₀ I')
     (hB : B.IsAlt) (hnd : B.Nondegenerate) (v : V₀ × (I × Dual K I)) :
     hP.isometryEquiv hB hnd v ∈ B.orthogonal I ↔ v.2.2 = 0 := by
@@ -440,14 +444,14 @@ theorem isometryEquiv_apply_mem_orthogonal_iff (hP : B.IsPartialPolarization I V
   have h0 := disjoint_def.mp hP.isCompl_opposite.disjoint _ h (Subtype.prop _)
   rwa [ZeroMemClass.coe_eq_zero, LinearEquiv.map_eq_zero_iff] at h0
 
-/-- A vector lies in `I^⊥` exactly when its $`I^*`-coordinate in the coordinates of a partial
+/-- A vector lies in $`I^\perp` exactly when its $`I^*`-coordinate in the coordinates of a partial
 polarization vanishes. -/
 theorem mem_orthogonal_iff_isometryEquiv_symm_apply_snd_snd_eq_zero
     (hP : B.IsPartialPolarization I V₀ I') (hB : B.IsAlt) (hnd : B.Nondegenerate) (v : V) :
     v ∈ B.orthogonal I ↔ ((hP.isometryEquiv hB hnd).symm v).2.2 = 0 := by
   rw [← hP.isometryEquiv_apply_mem_orthogonal_iff hB hnd, IsometryEquiv.apply_symm_apply]
 
-/-- For `v ∈ I^⊥`, the {lean}`I`-coordinate of {lean}`v` in the coordinates of a partial
+/-- For $`v \in I^\perp`, the {lean}`I`-coordinate of {lean}`v` in the coordinates of a partial
 polarization is {lean}`v` minus its {lean}`V₀`-coordinate. -/
 theorem coe_isometryEquiv_symm_apply_snd_fst_of_mem_orthogonal
     (hP : B.IsPartialPolarization I V₀ I') (hB : B.IsAlt) (hnd : B.Nondegenerate) {v : V}
@@ -459,9 +463,10 @@ theorem coe_isometryEquiv_symm_apply_snd_fst_of_mem_orthogonal
     ZeroMemClass.coe_zero, add_zero] at hu
   exact eq_sub_of_add_eq' hu
 
-/-- *The {lean}`V₀`-coordinate of a vector of `I^⊥` is its class in `I^⊥ ⧸ I`.* For `v ∈ I^⊥`, the
-{lean}`V₀`-coordinate of {lean}`v` in the coordinates of a partial polarization is the image of the
-class of {lean}`v` under the inverse of the isometry `V₀ ≅ I^⊥ ⧸ I`
+/-- *The {lean}`V₀`-coordinate of a vector of $`I^\perp` is its class in $`I^\perp / I`.* For
+$`v \in I^\perp`, the {lean}`V₀`-coordinate of {lean}`v` in the coordinates of a partial
+polarization is the image of the class of {lean}`v` under the inverse of the isometry
+$`V_0 \cong I^\perp / I`
 ({name}`LinearMap.BilinForm.IsPartialPolarization.isometryEquivSymplecticNormal`). -/
 theorem isometryEquiv_symm_apply_fst_of_mem_orthogonal (hP : B.IsPartialPolarization I V₀ I')
     (hB : B.IsAlt) (hnd : B.Nondegenerate) {v : V} (hv : v ∈ B.orthogonal I) :
@@ -487,8 +492,8 @@ namespace TauCeti
 
 variable (R X : Type*) [CommRing R] [AddCommGroup X] [Module R X]
 
-/-- In the standard polarized space $`X \times X^*`, the Lagrangian `X × {0}` has the partial
-polarization with zero middle summand and opposite subspace `{0} × X*`. -/
+/-- In the standard polarized space $`X \times X^*`, the Lagrangian $`X \times \{0\}` has the
+partial polarization with zero middle summand and opposite subspace $`\{0\} \times X^*`. -/
 theorem isPartialPolarization_polarizationForm :
     (polarizationForm R X).IsPartialPolarization (LinearMap.range (LinearMap.inl R X (Dual R X)))
       ⊥ (LinearMap.range (LinearMap.inr R X (Dual R X))) where

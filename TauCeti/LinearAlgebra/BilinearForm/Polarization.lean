@@ -14,12 +14,13 @@ set_option doc.verso true
 # Half-skew and polarization identities for bilinear maps
 
 For an alternating bilinear map $`\omega` with $`2` invertible, halving $`\omega` gives a bilinear
-map whose skew part `⅟2 • ω - (⅟2 • ω)ᵀ` recovers $`\omega` itself
-({forward}`LinearMap.IsAlt.invOf_two_smul_sub_flip`).
+map whose skew part $`\tfrac{1}{2} \cdot \omega - (\tfrac{1}{2} \cdot \omega)^T` recovers $`\omega`
+itself ({forward}`LinearMap.IsAlt.invOf_two_smul_sub_flip`).
 
 For a general bilinear map $`B` with $`2` invertible, half of its skew part $`\omega = B - B^T` and
-its quadratic diagonal `q x = ⅟2 • B x x` satisfy the coboundary relation
-`⅟2 • ω x y + q (x + y) = B x y + q x + q y` ({forward}`LinearMap.BilinMap.polarization_cocycle`).
+its quadratic diagonal $`q(x) = \tfrac{1}{2} \cdot B(x, x)` satisfy the coboundary relation
+$`\tfrac{1}{2} \cdot \omega(x, y) + q(x + y) = B(x, y) + q(x) + q(y)`
+({forward}`LinearMap.BilinMap.polarization_cocycle`).
 
 A pairing $`B : X \times Y \to C` gives such a $`B` on $`W = X \times Y`, its *polarized form*
 $`((x, y), (x', y')) \mapsto B x y'` ({forward}`LinearMap.polarizedForm`). Its skew part
@@ -34,11 +35,12 @@ form is the bilinear map of the polarized coordinates of the Heisenberg group of
 
 ## Main results
 
-* {forward}`LinearMap.IsAlt.invOf_two_smul_sub_flip`: `⅟2 • ω - (⅟2 • ω)ᵀ = ω` for alternating
-  $`\omega` when $`2` is invertible.
+* {forward}`LinearMap.IsAlt.invOf_two_smul_sub_flip`:
+  $`\tfrac{1}{2} \cdot \omega - (\tfrac{1}{2} \cdot \omega)^T = \omega` for alternating $`\omega`
+  when $`2` is invertible.
 * {forward}`LinearMap.BilinMap.polarization_cocycle`:
-  `⅟2 • (B - Bᵀ) x y + q (x + y) = B x y + q x + q y` for `q x = ⅟2 • B x x` when $`2` is
-  invertible.
+  $`\tfrac{1}{2} \cdot (B - B^T)(x, y) + q(x + y) = B(x, y) + q(x) + q(y)` for
+  $`q(x) = \tfrac{1}{2} \cdot B(x, x)` when $`2` is invertible.
 * {forward}`LinearMap.isAlt_polarizedForm_sub_flip`: the skew part of a polarized form is
   alternating.
 * {forward}`LinearMap.separatingLeft_polarizedForm_sub_flip`: the skew part of the polarized form of
@@ -58,7 +60,8 @@ variable {R W C : Type*} [CommSemiring R] [AddCommMonoid W] [Module R W]
   [AddCommGroup C] [Module R C]
 
 /-- *The skew part of the half-form $`\omega / 2` is {lean}`ω` itself*: for an alternating bilinear
-map {lean}`ω` with $`2` invertible, `⅟2 • ω - (⅟2 • ω)ᵀ = ω`. -/
+map {lean}`ω` with $`2` invertible,
+$`\tfrac{1}{2} \cdot \omega - (\tfrac{1}{2} \cdot \omega)^T = \omega`. -/
 @[simp]
 theorem invOf_two_smul_sub_flip [Invertible (2 : R)] {ω : LinearMap.BilinMap R W C}
     (hω : ω.IsAlt) :
@@ -76,7 +79,7 @@ variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
 /-- *The polarization cocycle identity.* For a bilinear map {lean}`B` with $`2` invertible, half of
 its skew part and its quadratic diagonal satisfy the coboundary relation
-$`(\omega x y)/2 + q(x+y) = B x y + q x + q y`, where $`\omega = B - B^T` and `q x = B x x / 2`.
+$`(\omega x y)/2 + q(x+y) = B x y + q x + q y`, where $`\omega = B - B^T` and $`q(x) = B(x, x) / 2`.
 
 Only the additive monoid structure of the source is needed: expanding {lean}`B (x + y) (x + y)` by
 biadditivity ({name}`LinearMap.map_add`) lets the skew part cancel the mixed term {lean}`B y x`,

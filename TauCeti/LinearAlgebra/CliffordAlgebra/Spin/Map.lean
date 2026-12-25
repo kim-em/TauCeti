@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Action
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpecialOrthogonal
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Map
 import Mathlib.Algebra.Star.UnitaryStarAlgAut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of Spin groups
@@ -19,45 +22,45 @@ preserves the Spin group and packages its restriction as a group homomorphism. I
 equivalences induce group equivalences, and these maps commute with the vector actions. The
 fixed-complement result specializes this naturality to an orthogonal summand.
 
-For the vector action of a Spin element, the induced Clifford map and Spin automorphism are
-inner conjugation. These comparisons work over commutative rings with `2` invertible, including
-degenerate forms, and use Mathlib's `Unitary.conjStarAlgAut` and `CliffordAlgebra.hom_ext`.
-The assumption on `2` comes from `CliffordAlgebra.spinToOrthogonal` and its underlying vector
-action.
+For the vector action of a Spin element, the induced Clifford map and Spin automorphism are inner
+conjugation. These comparisons work over commutative rings with $`2` invertible, including
+degenerate forms, and use Mathlib's {name}`Unitary.conjStarAlgAut` and
+{name}`CliffordAlgebra.hom_ext`. The assumption on $`2` comes from
+{name}`CliffordAlgebra.spinToOrthogonal` and its underlying vector action.
 
 ## Main results
 
-* `QuadraticMap.Isometry.spinGroupMap` is the homomorphism of Spin groups induced by a quadratic
-  isometry.
-* `QuadraticMap.IsometryEquiv.spinGroupEquiv` is the group equivalence induced by a quadratic
-  isometry equivalence.
-* `QuadraticMap.IsometryEquiv.coe_spinGroupEquiv_eq_neg_one_iff` shows that this equivalence
-  preserves the elements lying over `-1`.
-* `spinGroup.map_vectorAction` identifies the Clifford map induced by a Spin element's
+* {forward}`QuadraticMap.Isometry.spinGroupMap` is the homomorphism of Spin groups induced by a
+  quadratic isometry.
+* {forward}`QuadraticMap.IsometryEquiv.spinGroupEquiv` is the group equivalence induced by a
+  quadratic isometry equivalence.
+* {forward}`QuadraticMap.IsometryEquiv.coe_spinGroupEquiv_eq_neg_one_iff` shows that this
+  equivalence preserves the elements lying over $`-1`.
+* {forward}`spinGroup.map_vectorAction` identifies the Clifford map induced by a Spin element's
   vector action with conjugation.
-* `spinGroup.spinGroupEquiv_vectorAction` identifies its induced Spin automorphism with
-  `MulAut.conj`.
-* `QuadraticMap.IsometryEquiv.spinGroupEquiv_eq_conj` restates this for an arbitrary isometric
-  automorphism that agrees with the vector action of a Spin element.
-* `QuadraticMap.IsometryEquiv.spinGroupEquiv_apply_eq_conj`: if a Spin element `s` carries one
-  isometry equivalence to another through its vector action, the two induced Spin equivalences
-  differ by conjugation by `s`.
-* `QuadraticMap.Isometry.spinGroupMap_injective_of_leftInverse` proves injectivity when the
+* {forward}`spinGroup.spinGroupEquiv_vectorAction` identifies its induced Spin automorphism with
+  {name}`MulAut.conj`.
+* {forward}`QuadraticMap.IsometryEquiv.spinGroupEquiv_eq_conj` restates this for an arbitrary
+  isometric automorphism that agrees with the vector action of a Spin element.
+* {forward}`QuadraticMap.IsometryEquiv.spinGroupEquiv_apply_eq_conj`: if a Spin element $`s` carries
+  one isometry equivalence to another through its vector action, the two induced Spin equivalences
+  differ by conjugation by $`s`.
+* {forward}`QuadraticMap.Isometry.spinGroupMap_injective_of_leftInverse` proves injectivity when the
   isometry has an isometric left inverse.
-* `QuadraticMap.Isometry.spinGroupMap_spinVectorAction` proves naturality of the Spin vector
-  action.
-* `QuadraticMap.IsometryEquiv.specialOrthogonalGroupCongr_spinToSpecialOrthogonal` proves
+* {forward}`QuadraticMap.Isometry.spinGroupMap_spinVectorAction` proves naturality of the Spin
+  vector action.
+* {forward}`QuadraticMap.IsometryEquiv.specialOrthogonalGroupCongr_spinToSpecialOrthogonal` proves
   naturality of the Spin homomorphism to the special orthogonal group.
-* `TauCeti.QuadraticMap.spinToOrthogonal_spinGroupEquiv` proves naturality of the Spin
+* {forward}`TauCeti.QuadraticMap.spinToOrthogonal_spinGroupEquiv` proves naturality of the Spin
   homomorphism to the orthogonal group.
-* `QuadraticMap.IsometryEquiv.spinGroupMap_fixed_of_prod` proves that the Spin group of one
+* {forward}`QuadraticMap.IsometryEquiv.spinGroupMap_fixed_of_prod` proves that the Spin group of one
   summand fixes the other summand.
-* `QuadraticMap.IsometryEquiv.spinGroupMap_spinVectorAction_prod` combines these facts into the
-  full action formula on an orthogonal product.
+* {forward}`QuadraticMap.IsometryEquiv.spinGroupMap_spinVectorAction_prod` combines these facts into
+  the full action formula on an orthogonal product.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Columbia (1954), Chapter II.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Columbia (1954), Chapter II.
 -/
 
 public section
@@ -197,8 +200,8 @@ theorem spinGroupEquiv_trans {M₃ : Type*} [AddCommGroup M₃] [Module R M₃]
   MulEquiv.ext fun x ↦
     (DFunLike.congr_fun (e₂₃.toIsometry.spinGroupMap_comp e₁₂.toIsometry) x).symm
 
-/-- The Spin equivalence induced by an isometry equivalence sends `x` to an element lying over
-`-1` exactly when `x` lies over `-1`. -/
+/-- The Spin equivalence induced by an isometry equivalence sends {lean}`x` to an element lying over
+$`-1` exactly when {lean}`x` lies over $`-1`. -/
 theorem coe_spinGroupEquiv_eq_neg_one_iff (e : Q₁.IsometryEquiv Q₂) (x : spinGroup Q₁) :
     (e.spinGroupEquiv x : CliffordAlgebra Q₂) = -1 ↔ (x : CliffordAlgebra Q₁) = -1 := by
   -- On the Clifford algebra, the Spin equivalence is the injective map `equivOfIsometry e`, which
@@ -238,7 +241,7 @@ theorem map_vectorAction (g : spinGroup Q) (a : CliffordAlgebra Q) :
   rw [h]
   exact Unitary.conjStarAlgAut_apply (S := R) t a
 
-/-- The Spin automorphism induced by the vector action of `g` is conjugation by `g`. -/
+/-- The Spin automorphism induced by the vector action of {lean}`g` is conjugation by {lean}`g`. -/
 @[simp]
 theorem spinGroupEquiv_vectorAction (g : spinGroup Q) :
     (TauCeti.QuadraticMap.orthogonalGroupEquivIsometryEquiv Q
@@ -257,8 +260,8 @@ namespace QuadraticMap.IsometryEquiv
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [Invertible (2 : R)] {Q : QuadraticForm R M}
 
-/-- An isometric automorphism that agrees with the vector action of a Spin element `g` induces
-conjugation by `g` on the Spin group. -/
+/-- An isometric automorphism that agrees with the vector action of a Spin element {lean}`g` induces
+conjugation by {lean}`g` on the Spin group. -/
 theorem spinGroupEquiv_eq_conj (e : Q.IsometryEquiv Q) (g : spinGroup Q)
     (h : ∀ m, CliffordAlgebra.spinVectorAction Q g m = e m) :
     e.spinGroupEquiv = MulAut.conj g := by
@@ -269,8 +272,9 @@ theorem spinGroupEquiv_eq_conj (e : Q.IsometryEquiv Q) (g : spinGroup Q)
         CliffordAlgebra.coe_spinToOrthogonal_apply, h]
   rw [he, spinGroup.spinGroupEquiv_vectorAction]
 
-/-- If the vector action of a Spin element `s` carries the isometry equivalence `e` to `e'`, then
-the Spin equivalence induced by `e'` is the one induced by `e` followed by conjugation by `s`. -/
+/-- If the vector action of a Spin element {lean}`s` carries the isometry equivalence {lean}`e` to
+{lean}`e'`, then the Spin equivalence induced by {lean}`e'` is the one induced by {lean}`e` followed
+by conjugation by {lean}`s`. -/
 theorem spinGroupEquiv_apply_eq_conj {N : Type*} [AddCommGroup N] [Module R N]
     {P : QuadraticForm R N} (e e' : P.IsometryEquiv Q) (s : spinGroup Q)
     (h : ∀ v, CliffordAlgebra.spinVectorAction Q s (e v) = e' v) (x : spinGroup P) :

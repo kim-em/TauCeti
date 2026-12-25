@@ -9,37 +9,40 @@ public import Mathlib.FieldTheory.IsSepClosed
 public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Pin.Action
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 -- Private: `Algebra.adjoin_eq_span` supplies multiplication closure for the Spin-group span.
 
 /-!
 # Lifting reflections to the Pin and Spin groups
 
 When the inverse negative norm of a vector is a square, the vector can be rescaled to have norm
-`-1`. It therefore defines an element of the Pin group whose twisted-conjugation action is the
+$`-1`. It therefore defines an element of the Pin group whose twisted-conjugation action is the
 reflection in the original vector. A pair of reflections needs only that the product of the
 inverse norms be a square: rescaling one vector then gives a unitary even product and hence a
 lift to the Spin group. Over a separably closed field, the required square conditions hold
 automatically. When the quadratic form is nondegenerate, the same lifts show that the Spin group
-linearly spans the even Clifford algebra, provided `2` is nonzero.
+linearly spans the even Clifford algebra, provided $`2` is nonzero.
 
 ## Main results
 
-* `CliffordAlgebra.reflection_mem_range_pinToOrthogonal_of_isSquare`: a reflection lifts
+* {forward}`CliffordAlgebra.reflection_mem_range_pinToOrthogonal_of_isSquare`: a reflection lifts
   through the Pin action when its normalization scalar is a square.
-* `CliffordAlgebra.reflection_mul_reflection_mem_range_spinToOrthogonal_of_isSquare`: a
+* {forward}`CliffordAlgebra.reflection_mul_reflection_mem_range_spinToOrthogonal_of_isSquare`: a
   product of two reflections lifts through the Spin action when the product of its normalization
   scalars is a square. The version without the suffix is a separably closed-field corollary.
-* `CliffordAlgebra.span_spinGroup_eq_even_of_span_anisotropic`: the Spin group spans the even
-  Clifford algebra when anisotropic vectors span and pairs admit the required square
+* {forward}`CliffordAlgebra.span_spinGroup_eq_even_of_span_anisotropic`: the Spin group spans the
+  even Clifford algebra when anisotropic vectors span and pairs admit the required square
   normalization.
-* `CliffordAlgebra.span_spinGroup_eq_even_of_isSquare`: the nondegenerate,
+* {forward}`CliffordAlgebra.span_spinGroup_eq_even_of_isSquare`: the nondegenerate,
   characteristic-not-two corollary.
-* `CliffordAlgebra.span_spinGroup_eq_even`: the separably closed-field corollary, for a
+* {forward}`CliffordAlgebra.span_spinGroup_eq_even`: the separably closed-field corollary, for a
   nondegenerate form in characteristic different from two.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -113,8 +116,8 @@ private theorem pinToOrthogonal_pinReflectionLift (v : V) [Invertible (Q v)]
     mul_comm (polar Q v m) (sqrtOfIsSquare hv), ← mul_assoc,
     sqrtOfIsSquare_mul_self hv, neg_mul, neg_smul]
 
-/-- If the required normalization scalar is a square, the reflection in `v` lifts through the Pin
-action. -/
+/-- If the required normalization scalar is a square, the reflection in {lean}`v` lifts through the
+Pin action. -/
 theorem reflection_mem_range_pinToOrthogonal_of_isSquare (v : V) [Invertible (Q v)]
     (hv : IsSquare (-⅟(Q v))) :
     QuadraticMap.reflectionOrthogonal Q v ∈ (pinToOrthogonal Q).range := by
@@ -122,7 +125,7 @@ theorem reflection_mem_range_pinToOrthogonal_of_isSquare (v : V) [Invertible (Q 
   exact ⟨pinReflectionLift Q v hv, pinToOrthogonal_pinReflectionLift Q v hv⟩
 
 /-- If the product of the required normalization scalars is a square, the product of the
-reflections in `v` and `w` lifts through the Spin action. -/
+reflections in {lean}`v` and {lean}`w` lifts through the Spin action. -/
 theorem reflection_mul_reflection_mem_range_spinToOrthogonal_of_isSquare
     (v w : V) [Invertible (Q v)] [Invertible (Q w)]
     (h : IsSquare (⅟(Q v) * ⅟(Q w))) :
@@ -276,7 +279,7 @@ private theorem ι_mul_ι_mem_span_spinGroup_of_span_anisotropic
       simpa only [map_smul, mul_smul_comm] using Submodule.smul_mem _ r h
 
 omit [IsSepClosed K] [Invertible (2 : K)] in
-/-- **The Spin group linearly spans the even Clifford algebra** when anisotropic vectors span and
+/-- *The Spin group linearly spans the even Clifford algebra* when anisotropic vectors span and
 every pair of them admits the square normalization needed to lift it to the Spin group. -/
 theorem span_spinGroup_eq_even_of_span_anisotropic
     (hspan : Submodule.span K {v | Q v ≠ 0} = ⊤)
@@ -302,8 +305,8 @@ theorem span_spinGroup_eq_even_of_span_anisotropic
         (ι_mul_ι_mem_span_spinGroup_of_span_anisotropic Q hspan hsq v w) ih
 
 omit [IsSepClosed K] [Invertible (2 : K)] in
-/-- **The Spin group linearly spans the even Clifford algebra** when every pair of anisotropic
-vectors admits the square normalization, the form is nondegenerate, and `2` is nonzero. -/
+/-- *The Spin group linearly spans the even Clifford algebra* when every pair of anisotropic
+vectors admits the square normalization, the form is nondegenerate, and $`2` is nonzero. -/
 theorem span_spinGroup_eq_even_of_isSquare [NeZero (2 : K)] (hQ : Q.Nondegenerate)
     (hsq : ∀ v w, Q v ≠ 0 → Q w ≠ 0 → IsSquare ((Q v)⁻¹ * (Q w)⁻¹)) :
     Submodule.span K (spinGroup Q : Set (CliffordAlgebra Q)) = (even Q).toSubmodule := by
@@ -311,7 +314,7 @@ theorem span_spinGroup_eq_even_of_isSquare [NeZero (2 : K)] (hQ : Q.Nondegenerat
   exact eq_top_iff.2 fun x _ => mem_span_anisotropic Q hQ x
 
 omit [Invertible (2 : K)] in
-/-- **The Spin group linearly spans the even Clifford algebra** for a nondegenerate quadratic
+/-- *The Spin group linearly spans the even Clifford algebra* for a nondegenerate quadratic
 form over a separably closed field of characteristic different from two. -/
 theorem span_spinGroup_eq_even [NeZero (2 : K)] (hQ : Q.Nondegenerate) :
     Submodule.span K (spinGroup Q : Set (CliffordAlgebra Q)) = (even Q).toSubmodule := by

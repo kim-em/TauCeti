@@ -16,67 +16,71 @@ import TauCeti.LinearAlgebra.BilinearForm.Restrict
 import TauCeti.LinearAlgebra.Dimension.Basis
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.PerfectPairing.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic bases of nondegenerate alternating forms
 
-A nondegenerate alternating bilinear form `B` on a finite-dimensional vector space `V` over a
-field has a **symplectic basis**: a basis `b` indexed by `Fin m ⊕ Fin m` in which the matrix of
-`B` is the standard matrix `Matrix.J (Fin m) K`, so `B (b (inr a)) (b (inl a)) = 1`, every other
-pair of basis vectors is orthogonal, and in particular `V` has even dimension `2 * m`.
+A nondegenerate alternating bilinear form $`B` on a finite-dimensional vector space $`V` over a
+field has a *symplectic basis*: a basis $`b` indexed by {forward_lean}`Fin m ⊕ Fin m` in which the
+matrix of $`B` is the standard matrix $`\operatorname{J}(\operatorname{Fin} m, K)`, so
+$`B(b(\operatorname{inr} a), b(\operatorname{inl} a)) = 1`, every other pair of basis vectors is
+orthogonal, and in particular $`V` has even dimension $`2 \cdot m`.
 
-The theorem is proved in a graded form. Suppose `V` is spanned by a family of subspaces
-`W : ι → Submodule K V`, the index type carries an involution `σ`, and `B` pairs `W i` with `W j`
-trivially unless `j = σ i`. Then the symplectic basis can be chosen to consist of vectors each
-lying in some `W i`. The ungraded theorem is the case of a single subspace `⊤`. The graded form
-is what a diagonalizable subgroup of a symplectic group needs: its weight spaces are paired by
-inversion of characters, and a homogeneous symplectic basis is a symplectic change of coordinates
-diagonalizing the subgroup.
+The theorem is proved in a graded form. Suppose $`V` is spanned by a family of subspaces
+$`W : \iota \to \operatorname{Submodule}(K, V)`, the index type carries an involution $`\sigma`, and
+$`B` pairs $`W(i)` with $`W(j)` trivially unless $`j = \sigma i`. Then the symplectic basis can be
+chosen to consist of vectors each lying in some $`W(i)`. The ungraded theorem is the case of a
+single subspace $`\top`. The graded form is what a diagonalizable subgroup of a symplectic group
+needs: its weight spaces are paired by inversion of characters, and a homogeneous symplectic basis
+is a symplectic change of coordinates diagonalizing the subgroup.
 
-The proof is the classical induction on dimension. A nonzero homogeneous vector `e ∈ W i` pairs
-nontrivially with some homogeneous `f ∈ W (σ i)`, normalized to `B f e = 1`. The orthogonal
-complement of `span {e, f}` has dimension two less, carries a nondegenerate restriction of `B`,
-and is spanned by its intersections with the `W j`, because the projection
-`u ↦ u - B f u • e + B e u • f` onto it preserves homogeneity. Adjoining `e` and `f` to a
-homogeneous symplectic basis of the complement gives one of `V`. The facts about a single
-hyperbolic pair `e, f` hold over any commutative ring and are stated at that level.
+The proof is the classical induction on dimension. A nonzero homogeneous vector $`e \in W i` pairs
+nontrivially with some homogeneous $`f \in W(\sigma i)`, normalized to $`B(f, e) = 1`. The
+orthogonal complement of $`\operatorname{span}\{e, f\}` has dimension two less, carries a
+nondegenerate restriction of $`B`, and is spanned by its intersections with the $`W(j)`, because the
+projection $`u \mapsto u - B f u \cdot e + B e u \cdot f` onto it preserves homogeneity. Adjoining
+$`e` and $`f` to a homogeneous symplectic basis of the complement gives one of $`V`. The facts about
+a single hyperbolic pair $`e, f` hold over any commutative ring and are stated at that level.
 
 ## Main declarations
 
-* `LinearMap.BilinForm.IsAlt.nondegenerate_iff_ne_zero_of_finrank_eq_two`: on a two-dimensional
-  space an alternating form is nondegenerate exactly when it is nonzero, since a single
-  hyperbolic pair already spans the plane.
-* `LinearMap.BilinForm.IsAlt.restrict_nondegenerate_orthogonal_span_pair`: a nondegenerate
+* {forward}`LinearMap.BilinForm.IsAlt.nondegenerate_iff_ne_zero_of_finrank_eq_two`: on a
+  two-dimensional space an alternating form is nondegenerate exactly when it is nonzero, since a
+  single hyperbolic pair already spans the plane.
+* {forward}`LinearMap.BilinForm.IsAlt.restrict_nondegenerate_orthogonal_span_pair`: a nondegenerate
   alternating form stays nondegenerate on the orthogonal complement of a hyperbolic pair.
-* `LinearMap.BilinForm.IsAlt.exists_basis_apply_eq_J_of_basis_orthogonal_span_pair`: adjoining a
-  hyperbolic pair to a symplectic basis of the orthogonal complement of its span gives a
+* {forward}`LinearMap.BilinForm.IsAlt.exists_basis_apply_eq_J_of_basis_orthogonal_span_pair`:
+  adjoining a hyperbolic pair to a symplectic basis of the orthogonal complement of its span gives a
   symplectic basis.
-* `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_of_iSup_eq_top`: **a nondegenerate
-  alternating form on a compatibly graded space has a homogeneous symplectic basis.**
-* `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`: **a nondegenerate alternating form has
-  a symplectic basis.**
-* `LinearMap.BilinForm.IsAlt.finrank_ker_mod_two`: for an alternating form on a finite-dimensional
-  vector space, the kernel and ambient space have the same dimension parity, by applying the
-  symplectic-basis theorem on a complement of the kernel.
-* `LinearMap.BilinForm.nondegenerate_of_toMatrix_eq_J`: a finite basis in which `B` has matrix
-  `Matrix.J` witnesses `B.Nondegenerate`.
-* `LinearMap.BilinForm.isPerfPair_of_toMatrix_eq_J`: a form with matrix `Matrix.J` in some basis
-  is a perfect pairing, over any commutative ring.
-* `LinearMap.BilinForm.basis_toMatrix_mem_symplecticGroup_of_toMatrix_eq_J`: two symplectic bases
-  of the same form differ by a symplectic matrix.
-* `LinearMap.BilinForm.basis_det_eq_one_of_toMatrix_eq_J`: two symplectic bases of the same form
-  have relative determinant `1`.
-* `LinearMap.BilinForm.IsAlt.even_finrank`: a space carrying a nondegenerate alternating form has
-  even dimension.
-* `LinearMap.BilinForm.IsAlt.exists_basis_apply_eq_J_inl_zero_eq`: every nonzero vector is the
-  vector at `inl 0` of some symplectic basis.
-* `LinearMap.IsAlt.even_finrank_of_injective`: a space carrying an injective alternating map into
-  a line has even dimension.
+* {forward}`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_of_iSup_eq_top`: *a nondegenerate
+  alternating form on a compatibly graded space has a homogeneous symplectic basis.*
+* {forward}`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`: *a nondegenerate alternating form
+  has a symplectic basis.*
+* {forward}`LinearMap.BilinForm.IsAlt.finrank_ker_mod_two`: for an alternating form on a
+  finite-dimensional vector space, the kernel and ambient space have the same dimension parity, by
+  applying the symplectic-basis theorem on a complement of the kernel.
+* {forward}`LinearMap.BilinForm.nondegenerate_of_toMatrix_eq_J`: a finite basis in which $`B` has
+  matrix {name}`Matrix.J` witnesses {name}`LinearMap.BilinForm.Nondegenerate` of $`B`.
+* {forward}`LinearMap.BilinForm.isPerfPair_of_toMatrix_eq_J`: a form with matrix {name}`Matrix.J` in
+  some basis is a perfect pairing, over any commutative ring.
+* {forward}`LinearMap.BilinForm.basis_toMatrix_mem_symplecticGroup_of_toMatrix_eq_J`: two symplectic
+  bases of the same form differ by a symplectic matrix.
+* {forward}`LinearMap.BilinForm.basis_det_eq_one_of_toMatrix_eq_J`: two symplectic bases of the same
+  form have relative determinant $`1`.
+* {forward}`LinearMap.BilinForm.IsAlt.even_finrank`: a space carrying a nondegenerate alternating
+  form has even dimension.
+* {forward}`LinearMap.BilinForm.IsAlt.exists_basis_apply_eq_J_inl_zero_eq`: every nonzero vector is
+  the vector at {name}`Sum.inl` $`0` of some symplectic basis.
+* {forward}`LinearMap.IsAlt.even_finrank_of_injective`: a space carrying an injective alternating
+  map into a line has even dimension.
 
 ## References
 
-* E. Artin, *Geometric Algebra* (1957), Theorem 3.7.
-* S. Lang, *Algebra*, revised 3rd ed. (2002), Chapter XV, Theorem 8.1.
+* E. Artin, _Geometric Algebra_ (1957), Theorem 3.7.
+* S. Lang, _Algebra_, revised 3rd ed. (2002), Chapter XV, Theorem 8.1.
 -/
 
 public section
@@ -90,8 +94,9 @@ section CommSemiring
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- In a space spanned by a family of subspaces paired trivially by `B` except along an
-involution `σ`, a nonzero vector of `W i` pairs nontrivially with some vector of `W (σ i)`. -/
+/-- In a space spanned by a family of subspaces paired trivially by {lean}`B` except along an
+involution {lean}`σ`, a nonzero vector of {lean}`W i` pairs nontrivially with some vector of
+{lean}`W (σ i)`. -/
 theorem Nondegenerate.exists_mem_apply_ne_zero_of_iSup_eq_top {B : BilinForm R M}
     (hnd : B.Nondegenerate)
     {ι : Type*} {W : ι → Submodule R M} {σ : ι → ι} (hσ : Function.Involutive σ)
@@ -129,8 +134,8 @@ theorem IsAlt.restrict_nondegenerate_orthogonal_span_pair (hnd : B.Nondegenerate
   have hz' := hz ⟨_, hB.sub_smul_add_smul_mem_orthogonal_span_pair hfe u⟩
   simpa [← hB.neg_eq e z, ← hB.neg_eq f z, hez, hfz] using hz'
 
-/-- If `e ∈ W i` and `f ∈ W (σ i)` form a hyperbolic pair, the orthogonal complement of their
-span is spanned by its intersections with the `W j`. -/
+/-- If {lean}`e ∈ W i` and {lean}`f ∈ W (σ i)` form a hyperbolic pair, the orthogonal complement of
+their span is spanned by its intersections with the $`W(j)`. -/
 private theorem IsAlt.iSup_comap_orthogonal_span_pair_eq_top {ι : Type*} {W : ι → Submodule R M}
     {σ : ι → ι} (hσ : Function.Involutive σ) (hW : ⨆ i, W i = ⊤)
     (horth : ∀ i j, j ≠ σ i → ∀ v ∈ W i, ∀ w ∈ W j, B v w = 0)
@@ -173,8 +178,8 @@ private theorem IsAlt.iSup_comap_orthogonal_span_pair_eq_top {ι : Type*} {W : �
   have hz : (⟨p z, hpZ z⟩ : Z) = z := Subtype.ext (by simp [hpu, hez, hfz])
   exact hz ▸ hp z
 
-/-- The Gram matrix of the family obtained by adjoining a hyperbolic pair `e, f` to a symplectic
-family `c` orthogonal to both is again the standard symplectic matrix. -/
+/-- The Gram matrix of the family obtained by adjoining a hyperbolic pair $`e, f` to a symplectic
+family {lean}`c` orthogonal to both is again the standard symplectic matrix. -/
 private theorem IsAlt.apply_cons_cons_eq_J {m : ℕ}
     {c : Fin m ⊕ Fin m → M} (hc : ∀ x y, B (c x) (c y) = Matrix.J (Fin m) R x y)
     (hec : ∀ x, B e (c x) = 0) (hfc : ∀ x, B f (c x) = 0) (x y : Fin (m + 1) ⊕ Fin (m + 1)) :
@@ -224,7 +229,7 @@ theorem coordinate_pairings_of_toMatrix_eq_J {ι : Type*} [Fintype ι] [Decidabl
     ∀ i, IsUnit (ω (b (.inl i)) (b (.inr i))) := by
   simp [← toMatrix_apply, hb, Matrix.J, Matrix.one_apply]
 
-/-- If a finite basis puts `B` in standard symplectic form `Matrix.J`, then `B` is
+/-- If a finite basis puts {lean}`B` in standard symplectic form {name}`Matrix.J`, then {lean}`B` is
 nondegenerate. -/
 theorem nondegenerate_of_toMatrix_eq_J {l : Type*} [Fintype l] [DecidableEq l]
     {B : BilinForm R M} {b : Basis (l ⊕ l) R M} (hb : BilinForm.toMatrix b B = Matrix.J l R) :
@@ -234,8 +239,9 @@ theorem nondegenerate_of_toMatrix_eq_J {l : Type*} [Fintype l] [DecidableEq l]
   exact Matrix.Nondegenerate.of_det_mem_nonZeroDivisors
     (Matrix.isUnit_det_J l R).mem_nonZeroDivisors
 
-/-- **A form with a symplectic basis is a perfect pairing**: if `B` has the standard symplectic
-matrix `Matrix.J` in a finite basis, its adjoint `M → Hom(M, R)` is an isomorphism. -/
+/-- *A form with a symplectic basis is a perfect pairing*: if {lean}`B` has the standard symplectic
+matrix {name}`Matrix.J` in a finite basis, its adjoint $`M \to \operatorname{Hom}(M, R)` is an
+isomorphism. -/
 theorem isPerfPair_of_toMatrix_eq_J {l : Type*} [Fintype l] [DecidableEq l]
     {B : BilinForm R M} {b : Basis (l ⊕ l) R M} (hb : BilinForm.toMatrix b B = Matrix.J l R) :
     B.IsPerfPair := by
@@ -243,8 +249,9 @@ theorem isPerfPair_of_toMatrix_eq_J {l : Type*} [Fintype l] [DecidableEq l]
   rw [← toMatrix_eq_toMatrix₂, hb]
   exact Matrix.isUnit_det_J l R
 
-/-- **Symplectic bases differ by a symplectic matrix.** If `B` has the standard symplectic matrix
-`Matrix.J` in two bases `b` and `c`, the change of basis matrix `b.toMatrix c` is symplectic. -/
+/-- *Symplectic bases differ by a symplectic matrix.* If {lean}`B` has the standard symplectic
+matrix {name}`Matrix.J` in two bases {lean}`b` and {lean}`c`, the change of basis matrix
+{lean}`b.toMatrix c` is symplectic. -/
 theorem basis_toMatrix_mem_symplecticGroup_of_toMatrix_eq_J {l : Type*} [Fintype l]
     [DecidableEq l] {B : BilinForm R M} {b c : Basis (l ⊕ l) R M}
     (hb : BilinForm.toMatrix b B = Matrix.J l R) (hc : BilinForm.toMatrix c B = Matrix.J l R) :
@@ -252,8 +259,8 @@ theorem basis_toMatrix_mem_symplecticGroup_of_toMatrix_eq_J {l : Type*} [Fintype
   have h := toMatrix_mul_basis_toMatrix b c B
   rwa [hb, hc, ← SymplecticGroup.mem_iff'] at h
 
-/-- **Symplectic bases have unit relative determinant.** Two bases in which `B` has the standard
-symplectic matrix `Matrix.J` differ by a symplectic matrix, so `b.det c = 1`. -/
+/-- *Symplectic bases have unit relative determinant.* Two bases in which {lean}`B` has the standard
+symplectic matrix {name}`Matrix.J` differ by a symplectic matrix, so {lean}`b.det c = 1`. -/
 theorem basis_det_eq_one_of_toMatrix_eq_J {l : Type*} [Fintype l] [DecidableEq l]
     {B : BilinForm R M} {b c : Basis (l ⊕ l) R M} (hb : BilinForm.toMatrix b B = Matrix.J l R)
     (hc : BilinForm.toMatrix c B = Matrix.J l R) : b.det c = 1 := by
@@ -266,8 +273,8 @@ section FinrankTwo
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- **An alternating form on a two-dimensional space is nondegenerate exactly when it is
-nonzero.** -/
+/-- *An alternating form on a two-dimensional space is nondegenerate exactly when it is
+nonzero.* -/
 theorem IsAlt.nondegenerate_iff_ne_zero_of_finrank_eq_two {B : BilinForm K V} (hB : B.IsAlt)
     (hV : finrank K V = 2) : B.Nondegenerate ↔ B ≠ 0 := by
   have : Nontrivial V := Module.nontrivial_of_finrank_eq_succ hV
@@ -305,9 +312,10 @@ variable {e f : V} (hfe : B f e = 1)
 include hfe
 
 omit hnd [FiniteDimensional K V] in
-/-- **Adjoining a hyperbolic pair to a symplectic basis of the orthogonal complement of its span
-gives a symplectic basis.** The new basis puts `e` and `f` in the positions `inl 0` and `inr 0`
-and shifts the given basis of the complement to the successor positions. -/
+/-- *Adjoining a hyperbolic pair to a symplectic basis of the orthogonal complement of its span
+gives a symplectic basis.* The new basis puts {lean}`e` and {lean}`f` in the positions
+{name}`Sum.inl` $`0` and {name}`Sum.inr` $`0` and shifts the given basis of the complement to the
+successor positions. -/
 theorem IsAlt.exists_basis_apply_eq_J_of_basis_orthogonal_span_pair {m : ℕ}
     (c : Basis (Fin m ⊕ Fin m) K (B.orthogonal (span K {e, f})))
     (hc : ∀ x y, B (c x) (c y) = Matrix.J (Fin m) K x y) :
@@ -340,8 +348,8 @@ theorem IsAlt.exists_basis_apply_eq_J_of_basis_orthogonal_span_pair {m : ℕ}
 end HyperbolicPair
 
 omit [AddCommGroup V] [Module K V] [FiniteDimensional K V] hB hnd in
-/-- The induction behind `IsAlt.exists_basis_toMatrix_eq_J_of_iSup_eq_top`, stated for every
-space of a given dimension. -/
+/-- The induction behind {forward}`IsAlt.exists_basis_toMatrix_eq_J_of_iSup_eq_top`, stated for
+every space of a given dimension. -/
 private theorem exists_basis_apply_eq_J_of_iSup_eq_top_aux (n : ℕ) :
     ∀ (V : Type*) [AddCommGroup V] [Module K V] [FiniteDimensional K V],
       finrank K V = n → ∀ (B : BilinForm K V), B.IsAlt → B.Nondegenerate →
@@ -383,13 +391,13 @@ private theorem exists_basis_apply_eq_J_of_iSup_eq_top_aux (n : ℕ) :
   · obtain ⟨j, hj⟩ := hcW (Sum.inr _)
     exact ⟨j, by simpa [hbd] using hj⟩
 
-/-- **A nondegenerate alternating form on a compatibly graded space has a homogeneous symplectic
-basis.**
+/-- *A nondegenerate alternating form on a compatibly graded space has a homogeneous symplectic
+basis.*
 
-Let `V` be spanned by subspaces `W i`, indexed by a type with an involution `σ`, such that `B`
-pairs `W i` and `W j` trivially unless `j = σ i`. Then `V` has a basis indexed by `Fin m ⊕ Fin m`
-in which the matrix of `B` is the standard symplectic matrix `Matrix.J`, every vector of which
-lies in one of the `W i`. -/
+Let {lean}`V` be spanned by subspaces $`W(i)`, indexed by a type with an involution {lean}`σ`, such
+that {lean}`B` pairs $`W(i)` and $`W(j)` trivially unless $`j = \sigma i`. Then {lean}`V` has a
+basis indexed by {forward_lean}`Fin m ⊕ Fin m` in which the matrix of {lean}`B` is the standard
+symplectic matrix {name}`Matrix.J`, every vector of which lies in one of the $`W(i)`. -/
 theorem IsAlt.exists_basis_toMatrix_eq_J_of_iSup_eq_top {ι : Type*} {W : ι → Submodule K V}
     {σ : ι → ι} (hσ : Function.Involutive σ) (hW : ⨆ i, W i = ⊤)
     (horth : ∀ i j, j ≠ σ i → ∀ v ∈ W i, ∀ w ∈ W j, B v w = 0) :
@@ -399,8 +407,9 @@ theorem IsAlt.exists_basis_toMatrix_eq_J_of_iSup_eq_top {ι : Type*} {W : ι →
     hnd W σ hσ hW horth
   exact ⟨m, b, Matrix.ext fun x y => by rw [toMatrix_apply, hb], hbW⟩
 
-/-- **A nondegenerate alternating form has a symplectic basis**: a basis indexed by
-`Fin m ⊕ Fin m` in which its matrix is the standard symplectic matrix `Matrix.J`. -/
+/-- *A nondegenerate alternating form has a symplectic basis*: a basis indexed by
+{forward_lean}`Fin m ⊕ Fin m` in which its matrix is the standard symplectic matrix
+{name}`Matrix.J`. -/
 theorem IsAlt.exists_basis_toMatrix_eq_J :
     ∃ (m : ℕ) (b : Basis (Fin m ⊕ Fin m) K V), BilinForm.toMatrix b B = Matrix.J (Fin m) K := by
   obtain ⟨m, b, hb, -⟩ := hB.exists_basis_toMatrix_eq_J_of_iSup_eq_top hnd
@@ -424,10 +433,10 @@ theorem IsAlt.finrank_ker_mod_two : finrank K (LinearMap.ker B) % 2 = finrank K 
   have hsum := Submodule.finrank_add_eq_of_isCompl hW
   lia
 
-/-- **Every nonzero vector heads a symplectic basis.** For a nondegenerate alternating form on a
-finite-dimensional space and a nonzero vector `e`, there is a basis indexed by
-`Fin (m + 1) ⊕ Fin (m + 1)` in which the matrix of the form is `Matrix.J` and whose vector at the
-position `inl 0` is `e`. -/
+/-- *Every nonzero vector heads a symplectic basis.* For a nondegenerate alternating form on a
+finite-dimensional space and a nonzero vector {lean}`e`, there is a basis indexed by
+{forward_lean}`Fin (m + 1) ⊕ Fin (m + 1)` in which the matrix of the form is {name}`Matrix.J` and
+whose vector at the position {name}`Sum.inl` $`0` is {lean}`e`. -/
 theorem IsAlt.exists_basis_apply_eq_J_inl_zero_eq {e : V} (he : e ≠ 0) :
     ∃ (m : ℕ) (b : Basis (Fin (m + 1) ⊕ Fin (m + 1)) K V),
       (∀ x y, B (b x) (b y) = Matrix.J (Fin (m + 1)) K x y) ∧ b (Sum.inl 0) = e := by
@@ -450,11 +459,11 @@ end LinearMap.BilinForm
 
 namespace LinearMap
 
-/-- **A finite-dimensional space carrying an injective alternating map into a line has even
-dimension.** If `L : V → Hom(V, Q)` is injective and alternating, and `Q` is one-dimensional, then
-identifying `Q` with the scalars turns `L` into a nondegenerate alternating form on `V`. This is
-the dimension count for a line-valued nondegenerate form, such as the Levi form of a contact
-structure. -/
+/-- *A finite-dimensional space carrying an injective alternating map into a line has even
+dimension.* If $`L : V \to \operatorname{Hom}(V, Q)` is injective and alternating, and {lean}`Q` is
+one-dimensional, then identifying {lean}`Q` with the scalars turns {lean}`L` into a nondegenerate
+alternating form on {lean}`V`. This is the dimension count for a line-valued nondegenerate form,
+such as the Levi form of a contact structure. -/
 theorem IsAlt.even_finrank_of_injective {K V Q : Type*} [Field K] [AddCommGroup V] [Module K V]
     [FiniteDimensional K V] [AddCommGroup Q] [Module K Q] {L : V →ₗ[K] V →ₗ[K] Q}
     (hL : L.IsAlt) (hinj : Function.Injective L) (hQ : Module.finrank K Q = 1) :

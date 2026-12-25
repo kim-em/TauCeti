@@ -23,86 +23,96 @@ import Mathlib.RingTheory.Localization.BaseChange
 import TauCeti.Algebra.TensorProduct.BaseChange
 import TauCeti.Algebra.Polynomial.QDerivative
 import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reversed characteristic polynomial on a finite projective module
 
-For an endomorphism `f` of a finite projective module `M` over a commutative ring `R`, this file
+For an endomorphism $`f` of a finite projective module $`M` over a commutative ring $`R`, this file
 defines the reversed characteristic polynomial
 
-  `LinearMap.projectiveCharpolyRev f = det (1 - X f) ∈ R[X]`,
+  {forward}`LinearMap.projectiveCharpolyRev` $`f = \det(1 - X f) \in R[X]`,
 
-the determinant `LinearMap.projectiveDet` of `1 - X f` on `R[X] ⊗[R] M`. On a free module of
-finite rank it is the reverse of `LinearMap.charpoly f`. Its constant coefficient is `1`, while
-its degree is only bounded by the ranks of `M` at the points of `Spec R`, which need not be
-constant. For the same reason `det (X - f)` need not be monic, and the reversed form is the one
-used here.
+the determinant {name}`LinearMap.projectiveDet` of $`1 - X f` on $`R[X] \otimes_{R} M`. On a free
+module of finite rank it is the reverse of $`\operatorname{charpoly}(f)`. Its constant coefficient
+is $`1`, while its degree is only bounded by the ranks of $`M` at the points of
+$`\operatorname{Spec} R`, which need not be constant. For the same reason $`\det (X - f)` need not
+be monic, and the reversed form is the one used here.
 
-If `π : R ^ n → M` and `σ : M → R ^ n` split `M` off a free module, then
-`projectiveCharpolyRev f` is the reversed characteristic polynomial of the matrix of `σ ∘ f ∘ π`
-(`LinearMap.projectiveCharpolyRev_eq_charpolyRev_toMatrix`). Through this description:
+If $`\pi : R^n \to M` and $`\sigma : M \to R^n` split $`M` off a free module, then
+{forward}`LinearMap.projectiveCharpolyRev` of $`f` is the reversed characteristic polynomial of the
+matrix of $`\sigma \circ f \circ \pi`
+({forward}`LinearMap.projectiveCharpolyRev_eq_charpolyRev_toMatrix`). Through this description:
 
-* its value at `t` is the determinant of `1 - t f` (`LinearMap.eval_projectiveCharpolyRev`), so
-  its value at `0` is `1` (`LinearMap.eval_zero_projectiveCharpolyRev`) and it is nonzero over a
-  nontrivial ring (`LinearMap.projectiveCharpolyRev_ne_zero`), and
-  its coefficient in degree one is minus the trace `LinearMap.projectiveTrace` of `f`
-  (`LinearMap.coeff_projectiveCharpolyRev_one`);
-* it commutes with base change (`LinearMap.projectiveCharpolyRev_baseChange`);
-* it is `1` for the zero endomorphism (`LinearMap.projectiveCharpolyRev_zero`) and is unchanged
-  by passing to the transpose `f.dualMap` (`LinearMap.projectiveCharpolyRev_dualMap`);
-* scaling `f` by `c` rescales the variable, `det (1 - X (c f)) = det (1 - c X f)`
-  (`LinearMap.projectiveCharpolyRev_smul`), so the coefficient in degree `i` is multiplied by
-  `c ^ i` (`LinearMap.coeff_projectiveCharpolyRev_smul`), and the polynomials for `c f` and `f`
-  agree modulo `c - 1` (`LinearMap.C_sub_one_dvd_projectiveCharpolyRev_smul_sub`);
-* its degree is at most any bound for the ranks of `M` at the points of `Spec R`
-  (`LinearMap.natDegree_projectiveCharpolyRev_le`); on a free module its coefficient in degree
-  `finrank R M` is `(-1) ^ finrank R M * det f`, so the degree is the rank exactly when
-  `det f ≠ 0`, in particular when `f` is invertible
-  (`LinearMap.natDegree_projectiveCharpolyRev_eq_finrank_iff`);
+* its value at $`t` is the determinant of $`1 - t f`
+  ({forward}`LinearMap.eval_projectiveCharpolyRev`), so its value at $`0` is $`1`
+  ({forward}`LinearMap.eval_zero_projectiveCharpolyRev`) and it is nonzero over a nontrivial ring
+  ({forward}`LinearMap.projectiveCharpolyRev_ne_zero`), and its coefficient in degree one is minus
+  the trace {name}`LinearMap.projectiveTrace` of $`f`
+  ({forward}`LinearMap.coeff_projectiveCharpolyRev_one`);
+* it commutes with base change ({forward}`LinearMap.projectiveCharpolyRev_baseChange`);
+* it is $`1` for the zero endomorphism ({forward}`LinearMap.projectiveCharpolyRev_zero`) and is
+  unchanged by passing to the transpose {name}`LinearMap.dualMap` of $`f`
+  ({forward}`LinearMap.projectiveCharpolyRev_dualMap`);
+* scaling $`f` by $`c` rescales the variable, $`\det(1 - X(c(f))) = \det(1 - c(X, f))`
+  ({forward}`LinearMap.projectiveCharpolyRev_smul`), so the coefficient in degree $`i` is multiplied
+  by $`c^i` ({forward}`LinearMap.coeff_projectiveCharpolyRev_smul`), and the polynomials for $`c f`
+  and $`f` agree modulo $`c - 1`
+  ({forward}`LinearMap.C_sub_one_dvd_projectiveCharpolyRev_smul_sub`);
+* its degree is at most any bound for the ranks of $`M` at the points of $`\operatorname{Spec} R`
+  ({forward}`LinearMap.natDegree_projectiveCharpolyRev_le`); on a free module its coefficient in
+  degree $`\operatorname{finrank}(R, M)` is $`(-1)^{\operatorname{finrank}(R, M)} \cdot \det f`, so
+  the degree is the rank exactly when $`\det f \ne 0`, in particular when $`f` is invertible
+  ({forward}`LinearMap.natDegree_projectiveCharpolyRev_eq_finrank_iff`);
 * it is transported along semilinear isomorphisms
-  (`LinearMap.projectiveCharpolyRev_eq_map_of_comp_eq`);
-* **Cayley–Hamilton**: for some `n` bounding its degree, the reflection `X ^ n · Q(1/X)` of
-  `Q = projectiveCharpolyRev f` is a monic polynomial killing `f`
-  (`LinearMap.exists_aeval_reflect_projectiveCharpolyRev_eq_zero`,
-  `LinearMap.monic_reflect_projectiveCharpolyRev`); when the rank of `M` on `Spec R` is bounded by
-  `d`, the reflection at `d` itself kills `f`
-  (`LinearMap.aeval_reflect_projectiveCharpolyRev_eq_zero_of_rankAtStalk_le`,
-  `LinearMap.aeval_reverse_projectiveCharpolyRev_eq_zero_of_rankAtStalk_le`);
-* **Cayley–Hamilton for the inverse**: if `g f = 1`, then `g` is a root of
-  `projectiveCharpolyRev f` itself, with no reflection
-  (`LinearMap.aeval_projectiveCharpolyRev_eq_zero_of_mul_eq_one`).
+  ({forward}`LinearMap.projectiveCharpolyRev_eq_map_of_comp_eq`);
+* *Cayley–Hamilton*: for some $`n` bounding its degree, the reflection $`X^n \cdot Q(1/X)` of
+  $`Q = \operatorname{projectiveCharpolyRev}(f)` is a monic polynomial killing $`f`
+  ({forward}`LinearMap.exists_aeval_reflect_projectiveCharpolyRev_eq_zero`,
+  {forward}`LinearMap.monic_reflect_projectiveCharpolyRev`); when the rank of $`M` on
+  $`\operatorname{Spec} R` is bounded by $`d`, the reflection at $`d` itself kills $`f`
+  ({forward}`LinearMap.aeval_reflect_projectiveCharpolyRev_eq_zero_of_rankAtStalk_le`,
+  {forward}`LinearMap.aeval_reverse_projectiveCharpolyRev_eq_zero_of_rankAtStalk_le`);
+* *Cayley–Hamilton for the inverse*: if $`g f = 1`, then $`g` is a root of
+  $`\operatorname{projectiveCharpolyRev}(f)` itself, with no reflection
+  ({forward}`LinearMap.aeval_projectiveCharpolyRev_eq_zero_of_mul_eq_one`).
 
 Both Cayley–Hamilton statements reduce to free modules: a polynomial kills an endomorphism once
 its image kills the base change to the localization at every maximal ideal
-(`Module.End.aeval_eq_zero_of_forall_baseChange_localization`).
+({name}`Module.End.aeval_eq_zero_of_forall_baseChange_localization`).
 
 The scaling, transpose and inverse statements are the linear algebra of Euler factors. For a
-Frobenius `φ` acting on a lattice `T` and the cyclotomic character value `N`, the Euler polynomial
-`det (1 - φ⁻¹ X | T^*)` on the Tate dual `T^* = Hom(T, O(1))` is
-`projectiveCharpolyRev (N⁻¹ • φ)`, since `φ⁻¹` acts on `T^*` as `N⁻¹` times the transpose of `φ`.
-It therefore differs from `det (1 - φ X | T)` by the substitution `X ↦ N⁻¹ X` and agrees with it
-modulo `N - 1`, and `N φ⁻¹` is a root of it on `T`.
+Frobenius $`\varphi` acting on a lattice $`T` and the cyclotomic character value $`N`, the Euler
+polynomial $`\det(1 - \varphi^{-1} X \mid T^*)` on the Tate dual
+$`T^* = \operatorname{Hom}(T, O(1))` is $`\operatorname{projectiveCharpolyRev}(N^{-1} \varphi)`,
+since $`\varphi^{-1}` acts on $`T^*` as $`N^{-1}` times the transpose of $`\varphi`. It therefore
+differs from $`\det (1 - \varphi X | T)` by the substitution $`X \mapsto N^{-1} X` and agrees with
+it modulo $`N - 1`, and $`N \varphi^{-1}` is a root of it on $`T`.
 
 The last statement turns a norm into an integral equation: an element of a finite projective
-`R`-algebra is a root of a monic polynomial whose coefficients are those of the reversed
+$`R`-algebra is a root of a monic polynomial whose coefficients are those of the reversed
 characteristic polynomial of multiplication by it. This is how integrality over rings of
 invariants is proved for finite locally free group actions and equivalence relations.
 
 For multiplication in a finite projective algebra, the reversed characteristic polynomial is
-invariant under algebra isomorphisms (`AlgEquiv.projectiveCharpolyRev_lmul`) and commutes with
-maps of the scalar algebra of a scalar extension (`AlgHom.projectiveCharpolyRev_lmul_rTensor`).
-If its coefficients for `t f` are equalized by `algebraMap A B` and an injective `t : A →+* B`,
-then `f` is integral over that equalizer
-(`RingHom.isIntegral_of_coeff_projectiveCharpolyRev_mem_eqLocus`).
+invariant under algebra isomorphisms ({forward}`AlgEquiv.projectiveCharpolyRev_lmul`) and commutes
+with maps of the scalar algebra of a scalar extension
+({forward}`AlgHom.projectiveCharpolyRev_lmul_rTensor`). If its coefficients for $`t(f)` are
+equalized by {name}`algebraMap` from $`A` to $`B` and an injective ring homomorphism $`t` from $`A`
+to $`B`, then $`f` is integral over that equalizer
+({forward}`RingHom.isIntegral_of_coeff_projectiveCharpolyRev_mem_eqLocus`).
 
 ## Main definitions
 
-* `LinearMap.projectiveCharpolyRev`: the reversed characteristic polynomial `det (1 - X f)`.
+* {forward}`LinearMap.projectiveCharpolyRev`: the reversed characteristic polynomial
+  $`\det(1 - X(f))`.
 
 ## References
 
-* O. Goldman, *Determinants in projective modules*, Nagoya Math. J. **18** (1961), 27–36.
-* K. Rubin, *Euler Systems*, Annals of Mathematics Studies **147**, Princeton University Press
+* O. Goldman, _Determinants in projective modules_, Nagoya Math. J. *18* (1961), 27–36.
+* K. Rubin, _Euler Systems_, Annals of Mathematics Studies *147*, Princeton University Press
   (2000), Chapter IV, Lemma 1.2.
 * The Stacks Project, Tag 03BK.
 -/
@@ -116,21 +126,22 @@ namespace LinearMap
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Finite R M]
   [Module.Projective R M]
 
-/-- The **reversed characteristic polynomial** `det (1 - X f)` of an endomorphism `f` of a finite
-projective module: the determinant `LinearMap.projectiveDet` of `1 - X f` on `R[X] ⊗[R] M`. On a
-free module of finite rank it is the reverse of `LinearMap.charpoly f`
-(`projectiveCharpolyRev_eq_reverse_charpoly`). -/
+/-- The *reversed characteristic polynomial* $`\det(1 - X(f))` of an endomorphism {lean}`f` of a
+finite projective module: the determinant {name}`LinearMap.projectiveDet` of $`1 - X f` on
+$`R[X] \otimes_{R} M`. On a free module of finite rank it is the reverse of
+$`\operatorname{charpoly}(f)` ({forward}`projectiveCharpolyRev_eq_reverse_charpoly`). -/
 noncomputable def projectiveCharpolyRev (f : Module.End R M) : R[X] :=
   projectiveDet (1 - (X : R[X]) • f.baseChange R[X])
 
-/-- The reversed characteristic polynomial is the determinant `LinearMap.projectiveDet` of
-`1 - X f` on `R[X] ⊗[R] M`. -/
+/-- The reversed characteristic polynomial is the determinant {name}`LinearMap.projectiveDet` of
+$`1 - X f` on $`R[X] \otimes_{R} M`. -/
 theorem projectiveCharpolyRev_def (f : Module.End R M) :
     projectiveCharpolyRev f = projectiveDet (1 - (X : R[X]) • f.baseChange R[X]) :=
   (rfl)
 
-/-- If `π : F → M` and `σ : M → F` split `M` off a free module `F` with basis `b`, the reversed
-characteristic polynomial of `f` is that of the matrix of `σ ∘ f ∘ π` in `b`. -/
+/-- If $`\pi : F \to M` and $`\sigma : M \to F` split {lean}`M` off a free module {lean}`F` with
+basis {lean}`b`, the reversed characteristic polynomial of {lean}`f` is that of the matrix of
+$`\sigma \circ f \circ \pi` in {lean}`b`. -/
 theorem projectiveCharpolyRev_eq_charpolyRev_toMatrix {ι F : Type*} [Fintype ι] [DecidableEq ι]
     [AddCommGroup F] [Module R F] (b : Basis ι R F) (π : F →ₗ[R] M) (σ : M →ₗ[R] F)
     (h : π ∘ₗ σ = id) (f : Module.End R M) :
@@ -149,8 +160,8 @@ theorem projectiveCharpolyRev_eq_charpolyRev_toMatrix {ι F : Type*} [Fintype ι
     map_sub (toMatrix b' b') id ((X : R[X]) • (σ ∘ₗ f ∘ₗ π).baseChange R[X]), map_smul,
     toMatrix_baseChange, toMatrix_id, Polynomial.algebraMap_eq]
 
-/-- If `M` has a finite basis `b`, the reversed characteristic polynomial of `f` is that of its
-matrix in `b`. -/
+/-- If {lean}`M` has a finite basis {lean}`b`, the reversed characteristic polynomial of {lean}`f`
+is that of its matrix in {lean}`b`. -/
 theorem projectiveCharpolyRev_eq_charpolyRev {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Basis ι R M) (f : Module.End R M) :
     projectiveCharpolyRev f = (toMatrix b b f).charpolyRev := by
@@ -163,12 +174,13 @@ theorem projectiveCharpolyRev_eq_reverse_charpoly [Module.Free R M] (f : Module.
   rw [projectiveCharpolyRev_eq_charpolyRev (Module.Free.chooseBasis R M), ← Matrix.reverse_charpoly,
     charpoly_toMatrix]
 
-/-- On a free module of finite rank, `det (1 - X (c • id)) = (1 - c X) ^ rank`. -/
+/-- On a free module of finite rank,
+$`\det(1 - X(c \cdot \operatorname{id})) = (1 - c X)^{\operatorname{rank}}`. -/
 theorem projectiveCharpolyRev_smul_id [Module.Free R M] (c : R) :
     projectiveCharpolyRev (c • id : Module.End R M) = (1 - C c * X) ^ finrank R M := by
   rw [projectiveCharpolyRev_eq_reverse_charpoly, reverse_charpoly_smul_id]
 
-/-- The constant coefficient of the reversed characteristic polynomial is `1`. -/
+/-- The constant coefficient of the reversed characteristic polynomial is $`1`. -/
 @[simp]
 theorem coeff_projectiveCharpolyRev_zero (f : Module.End R M) :
     (projectiveCharpolyRev f).coeff 0 = 1 := by
@@ -177,13 +189,13 @@ theorem coeff_projectiveCharpolyRev_zero (f : Module.End R M) :
     coeff_zero_eq_eval_zero, Matrix.eval_charpolyRev]
 
 /-- Over a nontrivial ring the reversed characteristic polynomial is nonzero, since its constant
-coefficient is `1`. -/
+coefficient is $`1`. -/
 theorem projectiveCharpolyRev_ne_zero [Nontrivial R] (f : Module.End R M) :
     projectiveCharpolyRev f ≠ 0 := fun h ↦ by
   simpa [h] using coeff_projectiveCharpolyRev_zero f
 
-/-- The value at `t` of the reversed characteristic polynomial `det (1 - X f)` is the
-determinant of `1 - t f`. -/
+/-- The value at {lean}`t` of the reversed characteristic polynomial $`\det(1 - X(f))` is the
+determinant of $`1 - t f`. -/
 theorem eval_projectiveCharpolyRev (f : Module.End R M) (t : R) :
     (projectiveCharpolyRev f).eval t = projectiveDet (1 - t • f) := by
   obtain ⟨n, π, σ, -, -, h⟩ := Module.Finite.exists_comp_eq_id_of_projective R M
@@ -194,20 +206,20 @@ theorem eval_projectiveCharpolyRev (f : Module.End R M) (t : R) :
     Matrix.eval_charpolyRev_eq_det_one_sub_smul, projectiveDet_eq_det_of_comp_eq_id π σ h, hσ,
     ← det_toMatrix (Pi.basisFun R (Fin n)), map_sub, map_smul, toMatrix_one]
 
-/-- The value at `0` of the reversed characteristic polynomial is `1`. -/
+/-- The value at $`0` of the reversed characteristic polynomial is $`1`. -/
 @[simp]
 theorem eval_zero_projectiveCharpolyRev (f : Module.End R M) :
     (projectiveCharpolyRev f).eval 0 = 1 := by
   rw [← coeff_zero_eq_eval_zero, coeff_projectiveCharpolyRev_zero]
 
-/-- The value at `1` of the reversed characteristic polynomial `det (1 - X f)` is the determinant
-of `1 - f`. -/
+/-- The value at $`1` of the reversed characteristic polynomial $`\det(1 - X(f))` is the determinant
+of $`1 - f`. -/
 @[simp]
 theorem eval_one_projectiveCharpolyRev (f : Module.End R M) :
     (projectiveCharpolyRev f).eval 1 = projectiveDet (1 - f) := by
   rw [eval_projectiveCharpolyRev, one_smul]
 
-/-- The coefficient of `det (1 - X f)` in degree one is minus the trace of `f`. -/
+/-- The coefficient of $`\det(1 - X(f))` in degree one is minus the trace of {lean}`f`. -/
 @[simp]
 theorem coeff_projectiveCharpolyRev_one (f : Module.End R M) :
     (projectiveCharpolyRev f).coeff 1 = -projectiveTrace R M f := by
@@ -229,15 +241,15 @@ theorem projectiveCharpolyRev_baseChange (A : Type*) [CommRing A] [Algebra R A]
     projectiveCharpolyRev_eq_charpolyRev_toMatrix (Pi.basisFun R (Fin n)) π σ h,
     ← Matrix.charpolyRev_map, ← toMatrix_baseChange, baseChange_comp, baseChange_comp]
 
-/-- The reversed characteristic polynomial of the zero endomorphism is `1`. -/
+/-- The reversed characteristic polynomial of the zero endomorphism is $`1`. -/
 @[simp]
 theorem projectiveCharpolyRev_zero : projectiveCharpolyRev (0 : Module.End R M) = 1 := by
   obtain ⟨n, π, σ, -, -, h⟩ := Module.Finite.exists_comp_eq_id_of_projective R M
   rw [projectiveCharpolyRev_eq_charpolyRev_toMatrix (Pi.basisFun R (Fin n)) π σ h, zero_comp,
     comp_zero, map_zero, Matrix.charpolyRev_zero]
 
-/-- Scaling `f` by `c` rescales the variable: `det (1 - X (c f))` is `det (1 - X f)` evaluated at
-`c X`. -/
+/-- Scaling {lean}`f` by {lean}`c` rescales the variable: $`\det(1 - X(c(f)))` is $`\det(1 - X(f))`
+evaluated at {lean}`C c * X`. -/
 theorem projectiveCharpolyRev_smul (c : R) (f : Module.End R M) :
     projectiveCharpolyRev (c • f) = (projectiveCharpolyRev f).comp (C c * X) := by
   obtain ⟨n, π, σ, -, -, h⟩ := Module.Finite.exists_comp_eq_id_of_projective R M
@@ -245,19 +257,22 @@ theorem projectiveCharpolyRev_smul (c : R) (f : Module.End R M) :
     projectiveCharpolyRev_eq_charpolyRev_toMatrix (Pi.basisFun R (Fin n)) π σ h, smul_comp,
     comp_smul, map_smul, Matrix.charpolyRev_smul]
 
-/-- Scaling `f` by `c` multiplies the coefficient of `det (1 - X f)` in degree `i` by `c ^ i`. -/
+/-- Scaling {lean}`f` by {lean}`c` multiplies the coefficient of $`\det(1 - X(f))` in degree
+{lean}`i` by $`c^i`. -/
 theorem coeff_projectiveCharpolyRev_smul (c : R) (f : Module.End R M) (i : ℕ) :
     (projectiveCharpolyRev (c • f)).coeff i = c ^ i * (projectiveCharpolyRev f).coeff i := by
   rw [projectiveCharpolyRev_smul, comp_C_mul_X_coeff, mul_comm]
 
-/-- The reversed characteristic polynomials of `c f` and `f` agree modulo `c - 1`; the quotient
-is `X` times the `q`-derivative at `q = c` (`Polynomial.C_sub_one_mul_X_mul_qDerivative`). -/
+/-- The reversed characteristic polynomials of $`c f` and {lean}`f` agree modulo $`c - 1`; the
+quotient is {name}`X` times the $`q`-derivative at $`q = c`
+({name}`Polynomial.C_sub_one_mul_X_mul_qDerivative`). -/
 theorem C_sub_one_dvd_projectiveCharpolyRev_smul_sub (c : R) (f : Module.End R M) :
     C (c - 1) ∣ projectiveCharpolyRev (c • f) - projectiveCharpolyRev f := by
   rw [projectiveCharpolyRev_smul, ← C_sub_one_mul_X_mul_qDerivative, mul_assoc]
   exact dvd_mul_right _ _
 
-/-- The transpose `f.dualMap` of `f` has the same reversed characteristic polynomial as `f`. -/
+/-- The transpose {lean}`f.dualMap` of {lean}`f` has the same reversed characteristic polynomial as
+{lean}`f`. -/
 @[simp]
 theorem projectiveCharpolyRev_dualMap (f : Module.End R M) :
     projectiveCharpolyRev f.dualMap = projectiveCharpolyRev f := by
@@ -269,7 +284,7 @@ theorem projectiveCharpolyRev_dualMap (f : Module.End R M) :
     dualMap_comp_dualMap, dualMap_comp_dualMap, ← comp_assoc, dualMap_def, toMatrix_transpose,
     Matrix.charpolyRev_transpose]
 
-/-- The free case of `aeval_projectiveCharpolyRev_eq_zero_of_mul_eq_one`, by the matrix
+/-- The free case of {forward}`aeval_projectiveCharpolyRev_eq_zero_of_mul_eq_one`, by the matrix
 statement in a basis. -/
 private theorem aeval_projectiveCharpolyRev_eq_zero_of_mul_eq_one_of_free [Module.Free R M]
     {f g : Module.End R M} (h : g * f = 1) : aeval g (projectiveCharpolyRev f) = 0 := by
@@ -282,8 +297,8 @@ private theorem aeval_projectiveCharpolyRev_eq_zero_of_mul_eq_one_of_free [Modul
   exact Matrix.aeval_charpolyRev_eq_zero_of_mul_eq_one (by rw [← toMatrix_mul, h, toMatrix_one])
 
 open scoped TensorProduct in
-/-- **Cayley–Hamilton for the inverse.** If `g f = 1`, then `g` is a root of the reversed
-characteristic polynomial `det (1 - X f)` of `f`. -/
+/-- *Cayley–Hamilton for the inverse.* If $`g f = 1`, then {lean}`g` is a root of the reversed
+characteristic polynomial $`\det(1 - X(f))` of {lean}`f`. -/
 theorem aeval_projectiveCharpolyRev_eq_zero_of_mul_eq_one {f g : Module.End R M} (h : g * f = 1) :
     aeval g (projectiveCharpolyRev f) = 0 := by
   -- after localizing at a maximal ideal the module is free, where the free case applies
@@ -297,7 +312,7 @@ theorem aeval_projectiveCharpolyRev_eq_zero_of_mul_eq_one {f g : Module.End R M}
 
 open scoped TensorProduct in
 /-- The degree of the reversed characteristic polynomial is at most any bound for the ranks of
-`M` at the points of `Spec R`. -/
+{lean}`M` at the points of $`\operatorname{Spec} R`. -/
 theorem natDegree_projectiveCharpolyRev_le {n : ℕ} (hn : ∀ p, rankAtStalk (R := R) M p ≤ n)
     (f : Module.End R M) : (projectiveCharpolyRev f).natDegree ≤ n := by
   -- a coefficient of degree above `n` vanishes at every localisation `A` at a maximal ideal,
@@ -314,15 +329,15 @@ theorem natDegree_projectiveCharpolyRev_le {n : ℕ} (hn : ∀ p, rankAtStalk (R
   rw [← coeff_map]
   exact coeff_eq_zero_of_natDegree_lt (hdeg.trans_lt (hr.trans_lt hk))
 
-/-- On a free module, the coefficient of `det (1 - X f)` in degree `finrank R M` is
-`(-1) ^ finrank R M` times the determinant of `f`. -/
+/-- On a free module, the coefficient of $`\det(1 - X(f))` in degree {lean}`finrank R M` is
+{lean}`(-1) ^ finrank R M` times the determinant of {lean}`f`. -/
 theorem coeff_projectiveCharpolyRev_finrank [Module.Free R M] (f : Module.End R M) :
     (projectiveCharpolyRev f).coeff (finrank R M) = (-1) ^ finrank R M * LinearMap.det f := by
   nontriviality R
   rw [projectiveCharpolyRev_eq_charpolyRev (Module.Free.chooseBasis R M),
     Module.finrank_eq_card_chooseBasisIndex, Matrix.coeff_charpolyRev_card, det_toMatrix]
 
-/-- On a free module, the degree of `det (1 - X f)` is at most the rank. -/
+/-- On a free module, the degree of $`\det(1 - X(f))` is at most the rank. -/
 theorem natDegree_projectiveCharpolyRev_le_finrank [Module.Free R M] (f : Module.End R M) :
     (projectiveCharpolyRev f).natDegree ≤ finrank R M := by
   nontriviality R
@@ -330,8 +345,8 @@ theorem natDegree_projectiveCharpolyRev_le_finrank [Module.Free R M] (f : Module
     Module.finrank_eq_card_chooseBasisIndex]
   exact Matrix.natDegree_charpolyRev_le _
 
-/-- On a free module over a nontrivial ring, the degree of `det (1 - X f)` equals the rank
-exactly when the determinant of `f` is nonzero. -/
+/-- On a free module over a nontrivial ring, the degree of $`\det(1 - X(f))` equals the rank
+exactly when the determinant of {lean}`f` is nonzero. -/
 theorem natDegree_projectiveCharpolyRev_eq_finrank_iff [Nontrivial R] [Module.Free R M]
     (f : Module.End R M) :
     (projectiveCharpolyRev f).natDegree = finrank R M ↔ LinearMap.det f ≠ 0 := by
@@ -345,16 +360,17 @@ theorem natDegree_projectiveCharpolyRev_eq_finrank_iff [Nontrivial R] [Module.Fr
     exact projectiveCharpolyRev_ne_zero f (leadingCoeff_eq_zero.1 hlead)
   · rwa [hc, Ne, hunit.mul_right_eq_zero]
 
-/-- On a free module over a nontrivial ring, the degree of `det (1 - X f)` is the rank when `f`
-is invertible. -/
+/-- On a free module over a nontrivial ring, the degree of $`\det(1 - X(f))` is the rank when
+{lean}`f` is invertible. -/
 theorem natDegree_projectiveCharpolyRev_eq_finrank_of_isUnit [Nontrivial R] [Module.Free R M]
     {f : Module.End R M} (hf : IsUnit f) :
     (projectiveCharpolyRev f).natDegree = finrank R M :=
   (natDegree_projectiveCharpolyRev_eq_finrank_iff f).2 ((isUnit_iff_isUnit_det f).1 hf).ne_zero
 
-/-- **Transport along a semilinear isomorphism.** If a `θ`-semilinear isomorphism `e : M ≃ M'`
-over a ring isomorphism `θ : R ≃ R'` carries `f` to `g`, that is `g ∘ e = e ∘ f`, then the
-reversed characteristic polynomial of `g` is that of `f` with `θ` applied to its coefficients. -/
+/-- *Transport along a semilinear isomorphism.* If a {lean}`θ`-semilinear isomorphism
+$`e : M \simeq M'` over a ring isomorphism $`\theta : R \simeq R'` carries {lean}`f` to {lean}`g`,
+that is $`g \circ e = e \circ f`, then the reversed characteristic polynomial of {lean}`g` is that
+of {lean}`f` with {lean}`θ` applied to its coefficients. -/
 theorem projectiveCharpolyRev_eq_map_of_comp_eq {R' M' : Type*} [CommRing R'] [AddCommGroup M']
     [Module R' M'] [Module.Finite R' M'] [Module.Projective R' M'] {θ : R →+* R'} {θ' : R' →+* R}
     [RingHomInvPair θ θ'] [RingHomInvPair θ' θ] (e : M ≃ₛₗ[θ] M') {f : Module.End R M}
@@ -393,9 +409,9 @@ theorem projectiveCharpolyRev_eq_map_of_comp_eq {R' M' : Type*} [CommRing R'] [A
     · simp [hk]
   simp [toMatrix_eq_toMatrix', toMatrix'_apply, π', σ', hsingle, hfg]
 
-/-- **Cayley–Hamilton on a finite projective module.** For some `n` bounding the degree of the
-reversed characteristic polynomial `Q` of `f`, the reflection `X ^ n · Q(1/X)` of `Q` kills `f`;
-it is monic (`monic_reflect_projectiveCharpolyRev`). -/
+/-- *Cayley–Hamilton on a finite projective module.* For some $`n` bounding the degree of the
+reversed characteristic polynomial $`Q` of {lean}`f`, the reflection $`X^n \cdot Q(1/X)` of $`Q`
+kills {lean}`f`; it is monic ({forward}`monic_reflect_projectiveCharpolyRev`). -/
 theorem exists_aeval_reflect_projectiveCharpolyRev_eq_zero (f : Module.End R M) :
     ∃ n, (projectiveCharpolyRev f).natDegree ≤ n ∧
       aeval f ((projectiveCharpolyRev f).reflect n) = 0 := by
@@ -421,8 +437,8 @@ theorem exists_aeval_reflect_projectiveCharpolyRev_eq_zero (f : Module.End R M) 
   rw [aeval_self_charpoly, zero_comp, comp_zero, ← comp_assoc, h, id_comp] at hgσ
   exact hgσ.symm
 
-/-- The reflection `X ^ n · Q(1/X)` of the reversed characteristic polynomial `Q` of `f` is monic
-whenever `n` bounds the degree of `Q`. -/
+/-- The reflection $`X^n \cdot Q(1/X)` of the reversed characteristic polynomial $`Q` of {lean}`f`
+is monic whenever {lean}`n` bounds the degree of $`Q`. -/
 theorem monic_reflect_projectiveCharpolyRev (f : Module.End R M) {n : ℕ}
     (hn : (projectiveCharpolyRev f).natDegree ≤ n) :
     ((projectiveCharpolyRev f).reflect n).Monic := by
@@ -430,9 +446,9 @@ theorem monic_reflect_projectiveCharpolyRev (f : Module.End R M) {n : ℕ}
   rw [coeff_reflect, revAt_le le_rfl, Nat.sub_self, coeff_projectiveCharpolyRev_zero]
 
 open scoped TensorProduct in
-/-- **Cayley–Hamilton on a finite projective module of bounded rank.** If `M` has rank at most `d`
-at every point of `Spec R`, the reflection `X ^ d · Q(1/X)` at `d` of
-`Q = projectiveCharpolyRev f` kills `f`. -/
+/-- *Cayley–Hamilton on a finite projective module of bounded rank.* If {lean}`M` has rank at most
+{lean}`d` at every point of $`\operatorname{Spec} R`, the reflection $`X^d \cdot Q(1/X)` at
+{lean}`d` of $`Q = \operatorname{projectiveCharpolyRev}(f)` kills {lean}`f`. -/
 theorem aeval_reflect_projectiveCharpolyRev_eq_zero_of_rankAtStalk_le {d : ℕ}
     (hd : ∀ p, rankAtStalk (R := R) M p ≤ d) (f : Module.End R M) :
     aeval f ((projectiveCharpolyRev f).reflect d) = 0 := by
@@ -461,8 +477,8 @@ theorem aeval_reflect_projectiveCharpolyRev_eq_zero_of_rankAtStalk_le {d : ℕ}
           rw [← C_1, reflect_C, C_1, one_mul, reverse, charpoly_natDegree, reflect_reflect]
   rw [hpoly, map_mul, aeval_self_charpoly, mul_zero]
 
-/-- If `M` has rank at most `(projectiveCharpolyRev f).natDegree` at every point of `Spec R`, the
-reversal `(projectiveCharpolyRev f).reverse` kills `f`. -/
+/-- If {lean}`M` has rank at most {lean}`(projectiveCharpolyRev f).natDegree` at every point of
+$`\operatorname{Spec} R`, the reversal {lean}`(projectiveCharpolyRev f).reverse` kills {lean}`f`. -/
 theorem aeval_reverse_projectiveCharpolyRev_eq_zero_of_rankAtStalk_le {f : Module.End R M}
     (hd : ∀ p, rankAtStalk (R := R) M p ≤ (projectiveCharpolyRev f).natDegree) :
     aeval f (projectiveCharpolyRev f).reverse = 0 :=
@@ -493,10 +509,10 @@ variable {R S A A' : Type*} [CommRing R] [Ring S] [Algebra R S]
   [Module.Finite R S] [Module.Projective R S] [CommRing A] [Algebra R A]
   [CommRing A'] [Algebra R A']
 
-/-- The reversed characteristic polynomial of multiplication on a scalar extension commutes
-with an arbitrary map of the scalar algebra. The norm analogue is
-`Algebra.projectiveNorm_rTensor`. It is stated with `LinearMap.mul`, the simp normal form of
-`Algebra.lmul`. -/
+/-- The reversed characteristic polynomial of multiplication on a scalar extension commutes with an
+arbitrary map of the scalar algebra. The norm analogue is
+{name (scope := "TauCeti.RingTheory.Norm.Projective")}`Algebra.projectiveNorm_rTensor`. It is stated
+with {name}`LinearMap.mul`, the simp normal form of {name}`Algebra.lmul`. -/
 @[simp]
 theorem projectiveCharpolyRev_lmul_rTensor (φ : A →ₐ[R] A') (x : A ⊗[R] S) :
     LinearMap.projectiveCharpolyRev
@@ -522,11 +538,12 @@ namespace RingHom
 variable {A B : Type*} [CommRing A] [Ring B] [Algebra A B] [Module.Finite A B]
   [Module.Projective A B]
 
-/-- **Integrality from invariant characteristic coefficients.** Let `B` be a finite projective
-`A`-algebra and `t : A →+* B` an injective ring homomorphism. If the coefficients of the reversed
-characteristic polynomial of multiplication by `t f` on `B` lie in the equalizer
-`{a : algebraMap A B a = t a}`, then `f` is integral over that equalizer: by Cayley–Hamilton, a
-monic reflection of this polynomial has invariant coefficients and kills `f`. -/
+/-- *Integrality from invariant characteristic coefficients.* Let {lean}`B` be a finite projective
+{lean}`A`-algebra and {lean}`t : A →+* B` an injective ring homomorphism. If the coefficients of the
+reversed characteristic polynomial of multiplication by {lean}`t f` on {lean}`B` lie in the
+equalizer {lean}`{a : A | algebraMap A B a = t a}`, then {lean}`f` is integral over that equalizer:
+by Cayley–Hamilton, a monic reflection of this polynomial has invariant coefficients and kills
+{lean}`f`. -/
 theorem isIntegral_of_coeff_projectiveCharpolyRev_mem_eqLocus (t : A →+* B)
     (ht : Function.Injective t) (f : A)
     (hf : ∀ i, (LinearMap.projectiveCharpolyRev (Algebra.lmul A B (t f))).coeff i ∈

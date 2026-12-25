@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.IsSepClosed
 public import TauCeti.LinearAlgebra.CliffordAlgebra.ReflectionLift
 public import TauCeti.LinearAlgebra.QuadraticForm.CartanDieudonne.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan--Dieudonné for Lipschitz and Pin actions
@@ -17,15 +20,15 @@ vector show that the Lipschitz action is onto the orthogonal group.
 
 ## Main results
 
-* `CliffordAlgebra.lipschitzToOrthogonal_surjective`: the Lipschitz action is onto for a
+* {forward}`CliffordAlgebra.lipschitzToOrthogonal_surjective`: the Lipschitz action is onto for a
   finite-dimensional nondegenerate quadratic space.
-* `CliffordAlgebra.pinToOrthogonal_surjective`: over a separably closed field of
+* {forward}`CliffordAlgebra.pinToOrthogonal_surjective`: over a separably closed field of
   characteristic other than two, the Pin action is surjective on a finite-dimensional
   nondegenerate quadratic space.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section

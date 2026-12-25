@@ -10,40 +10,45 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Three
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.EvenUnitary
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.ReflectionPair
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Hamilton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact three-dimensional Spin group
 
-The reversal-preserving algebra equivalence `Cl⁺(3,0) ≃ ℍ` transports the even unitary carrier
-to the group of unitary Hamilton quaternions. Every such quaternion is a product of two unit
-vectors, so its inverse image belongs to the Lipschitz group and the even unitary carrier is
-exactly Spin. The vector representation becomes conjugation on the pure quaternions.
+The reversal-preserving algebra equivalence $`\operatorname{Cl}^+(3,0) \simeq \mathbb{H}` transports
+the even unitary carrier to the group of unitary Hamilton quaternions. Every such quaternion is a
+product of two unit vectors, so its inverse image belongs to the Lipschitz group and the even
+unitary carrier is exactly Spin. The vector representation becomes conjugation on the pure
+quaternions.
 
 Realizing the unit quaternions as complex matrices turns this into the compact real form of the
-exceptional isomorphism `Spin₃ ≅ SL₂`, namely `Spin(3) ≅ SU(2)`.
+exceptional isomorphism $`\operatorname{Spin}_3 \cong \operatorname{SL}_2`, namely
+$`\operatorname{Spin}(3) \cong \operatorname{SU}(2)`.
 
 The general unitary transport mechanism lives in
-`CliffordAlgebra.evenUnitaryGroupEquivUnitaryOfAlgEquiv`; this file records its compact
+{name}`CliffordAlgebra.evenUnitaryGroupEquivUnitaryOfAlgEquiv`; this file records its compact
 three-dimensional specialization and closes the remaining Lipschitz condition. The action
 comparison specializes the general sum-of-three-squares Hamilton calculation in
-`CliffordAlgebra.spinGroupEquivHamiltonUnitaryWeightedSumSquaresOne_action`.
+{name}`CliffordAlgebra.spinGroupEquivHamiltonUnitaryWeightedSumSquaresOne_action`.
 
 ## Main definitions and results
 
-* `TauCeti.realCliffordThreeZeroEvenUnitaryEquivQuaternionUnitary` identifies the even unitary
-  carrier of `Cl(3,0)` with the unitary Hamilton quaternions.
-* `TauCeti.realCliffordThreeZeroEvenUnitaryGroup_le_lipschitzGroup` proves that this carrier is
-  contained in the Lipschitz group.
-* `TauCeti.realSpinThreeEquivQuaternionUnitary` identifies the compact real Spin group with the
-  unit Hamilton quaternions.
-* `TauCeti.realSpinThreeEquivQuaternionUnitary_action` identifies the vector action with
+* {forward}`TauCeti.realCliffordThreeZeroEvenUnitaryEquivQuaternionUnitary` identifies the even
+  unitary carrier of $`\operatorname{Cl}(3,0)` with the unitary Hamilton quaternions.
+* {forward}`TauCeti.realCliffordThreeZeroEvenUnitaryGroup_le_lipschitzGroup` proves that this
+  carrier is contained in the Lipschitz group.
+* {forward}`TauCeti.realSpinThreeEquivQuaternionUnitary` identifies the compact real Spin group with
+  the unit Hamilton quaternions.
+* {forward}`TauCeti.realSpinThreeEquivQuaternionUnitary_action` identifies the vector action with
   quaternion conjugation.
-* `TauCeti.realSpinThreeEquivSpecialUnitary` identifies the compact real Spin group with `SU(2)`,
-  by composing with `Quaternion.unitaryEquivSpecialUnitaryGroup`.
+* {forward}`TauCeti.realSpinThreeEquivSpecialUnitary` identifies the compact real Spin group with
+  $`\operatorname{SU}(2)`, by composing with {name}`Quaternion.unitaryEquivSpecialUnitaryGroup`.
 
 ## Reference
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Theorem 3.7 and §4.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Theorem 3.7 and §4.
 -/
 
 public section
@@ -176,8 +181,8 @@ private theorem real_spin_three_to_even_unitary_surjective :
           CliffordAlgebra (realCliffordForm 3 0)) :=
       CliffordAlgebra.coe_evenUnitaryGroupEvenPart (realCliffordForm 3 0) x
 
-/-- Every even unitary element of `Cl(3,0)` belongs to its Lipschitz group. Thus the extra
-Lipschitz condition in the definition of Spin imposes no restriction in this dimension. -/
+/-- Every even unitary element of $`\operatorname{Cl}(3,0)` belongs to its Lipschitz group. Thus the
+extra Lipschitz condition in the definition of Spin imposes no restriction in this dimension. -/
 theorem realCliffordThreeZeroEvenUnitaryGroup_le_lipschitzGroup :
     CliffordAlgebra.evenUnitaryGroup (realCliffordForm 3 0) ≤
       lipschitzGroup (realCliffordForm 3 0) := by
@@ -346,12 +351,12 @@ theorem realSpinThreeEquivQuaternionUnitary_action
     coe_realCliffordThreeZeroPureQuaternionEquiv_apply,
     CliffordAlgebra.coe_pureHamiltonEquivWeightedSumSquaresOne_apply] using h
 
-/-! ### `Spin(3) ≅ SU(2)` -/
+/-! ### $`\operatorname{Spin}(3) \cong \operatorname{SU}(2)` -/
 
-/-- **The compact real three-dimensional Spin group is `SU(2)`.** The identification with the unit
-Hamilton quaternions, composed with their realization as special unitary matrices of degree two
-(`Quaternion.unitaryEquivSpecialUnitaryGroup`), is the compact real form of the exceptional
-isomorphism `Spin₃ ≅ SL₂`. -/
+/-- *The compact real three-dimensional Spin group is $`\operatorname{SU}(2)`.* The identification
+with the unit Hamilton quaternions, composed with their realization as special unitary matrices of
+degree two ({name}`Quaternion.unitaryEquivSpecialUnitaryGroup`), is the compact real form of the
+exceptional isomorphism $`\operatorname{Spin}_3 \cong \operatorname{SL}_2`. -/
 noncomputable def realSpinThreeEquivSpecialUnitary :
     spinGroup (realCliffordForm 3 0) ≃* Matrix.specialUnitaryGroup (Fin 2) ℂ :=
   realSpinThreeEquivQuaternionUnitary.trans Quaternion.unitaryEquivSpecialUnitaryGroup
@@ -365,7 +370,7 @@ theorem coe_realSpinThreeEquivSpecialUnitary_apply (s : spinGroup (realCliffordF
   simp [realSpinThreeEquivSpecialUnitary]
 
 /-- The Spin element underlying a special unitary matrix has the expected quaternion: the composite
-equivalence is determined by `Quaternion.toComplexMatrix` in both directions. -/
+equivalence is determined by {name}`Quaternion.toComplexMatrix` in both directions. -/
 theorem toComplexMatrix_coe_realSpinThreeEquivQuaternionUnitary_symm_apply
     (M : Matrix.specialUnitaryGroup (Fin 2) ℂ) :
     Quaternion.toComplexMatrix
@@ -375,9 +380,9 @@ theorem toComplexMatrix_coe_realSpinThreeEquivQuaternionUnitary_symm_apply
   rw [← coe_realSpinThreeEquivSpecialUnitary_apply]
   exact congrArg Subtype.val (realSpinThreeEquivSpecialUnitary.apply_symm_apply M)
 
-/-- **The vector action of `SU(2)` on three-dimensional space is quaternion conjugation.** The
-degree-two special unitary matrix of a Spin element determines its rotation of `ℝ³` through the
-unit quaternion it is the matrix of. -/
+/-- *The vector action of $`\operatorname{SU}(2)` on three-dimensional space is quaternion
+conjugation.* The degree-two special unitary matrix of a Spin element determines its rotation of
+$`\mathbb{R}^3` through the unit quaternion it is the matrix of. -/
 theorem realSpinThreeEquivSpecialUnitary_action
     (s : spinGroup (realCliffordForm 3 0)) (v : Fin 3 → ℝ) :
     Quaternion.toComplexMatrix (realCliffordThreeZeroPureQuaternionEquiv (s • v) : ℍ[ℝ]) =

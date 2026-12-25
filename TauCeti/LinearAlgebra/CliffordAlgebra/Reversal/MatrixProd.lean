@@ -11,6 +11,8 @@ public import TauCeti.LinearAlgebra.Matrix.Adjugate.FinTwo
 import Mathlib.Algebra.Central.Matrix
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.QuaternionProduct
 
+set_option doc.verso true
+
 /-!
 # Reversal in a product of two-by-two matrix algebras
 
@@ -22,14 +24,14 @@ by the two half-spin actions, so the factors of the Spin group act on the half-s
 their standard representations.
 
 The quaternion-product description
-`CliffordAlgebra.exists_evenQuaternionProdEquiv_of_finrank_eq_four` supplies the intrinsic fact
-that an element plus its reversal is central. The product version of
-`Matrix.eq_adjugate_of_antimultiplicative_of_exists_add_eq_smul_one` then identifies reversal.
+{name}`CliffordAlgebra.exists_evenQuaternionProdEquiv_of_finrank_eq_four` supplies the intrinsic
+fact that an element plus its reversal is central. The product version of
+{name}`Matrix.eq_adjugate_of_antimultiplicative_of_exists_add_eq_smul_one` then identifies reversal.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions*, §15.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_, §15.
 -/
 
 public section
@@ -109,8 +111,9 @@ theorem reverseEven_mul_eq_one_iff_det_eq_one_prod_of_finrank_eq_four
   simp only [Prod.fst_mul, Prod.snd_mul, Prod.fst_one, Prod.snd_one,
     Matrix.adjugate_mul_self_eq_one_iff_det_eq_one]
 
-/-- In a quaternary matrix-product model, reversal negates an even element exactly when both of
-its matrices have trace zero: reversal is adjugation, and `adjugate A = tr A • 1 - A`. -/
+/-- In a quaternary matrix-product model, reversal negates an even element exactly when both of its
+matrices have trace zero: reversal is adjugation, and
+$`\operatorname{adjugate}(A) = tr A \cdot 1 - A`. -/
 theorem reverseEven_eq_neg_iff_trace_eq_zero_prod_of_finrank_eq_four
     (hQ : Q.Nondegenerate) (hV : Module.finrank K V = 4)
     (e : even Q ≃ₐ[K] Matrix (Fin 2) (Fin 2) K × Matrix (Fin 2) (Fin 2) K)

@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
 -- Private: `noncomm_ring` is used only in the proof of `ι_mul_ι_mul_ι_add_reverse`.
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+
 /-!
 # Reversal on Clifford subalgebras
 
@@ -39,7 +41,7 @@ def reverseEven (Q : QuadraticForm R M) : ↥(even Q) →ₗ[R] ↥(even Q) :=
   exact LinearMap.coe_restrict_apply (f := reverse (Q := Q))
     (fun _x hx => (reverse_mem_evenOdd_iff Q).2 hx) x
 
-/-- On the even Clifford subalgebra, Clifford reversal agrees with Clifford `star`. -/
+/-- On the even Clifford subalgebra, Clifford reversal agrees with Clifford {name}`star`. -/
 @[simp] theorem reverse_eq_star_of_mem_even (x : ↥(even Q)) :
     reverse (x : CliffordAlgebra Q) = star (x : CliffordAlgebra Q) := by
   rw [star_def,
@@ -111,7 +113,7 @@ noncomputable def reverseEvenOpEquiv (Q : QuadraticForm R M) :
   apply (reverseEvenOpEquiv Q).injective
   simp
 
-/-! ### Naturality -/
+/-! ## Naturality -/
 
 /-- An isometry-induced equivalence of even Clifford algebras commutes with reversal. -/
 theorem evenEquivOfIsometry_reverseEven {N : Type*} [AddCommGroup N] [Module R N]
@@ -160,7 +162,7 @@ theorem evenEquivEvenNeg_reverseEven (Q : QuadraticForm R M) (x : even Q) :
       rw [reverseEven_mul, map_mul, map_mul, reverseEven_mul, ih,
         evenEquivEvenNeg_reverseEven_ι]
 
-/-- The inverse of the standard even Clifford equivalence sends reversal to `star`. -/
+/-- The inverse of the standard even Clifford equivalence sends reversal to {name}`star`. -/
 theorem equivEven_symm_reverseEven (Q : QuadraticForm R M) (x : even (EquivEven.Q' Q)) :
     (equivEven Q).symm (reverseEven (EquivEven.Q' Q) x) =
       star ((equivEven Q).symm x) := by
@@ -181,10 +183,11 @@ open QuadraticMap
 
 variable (Q)
 
-/-- **A product of three vectors plus its reversal is a vector**, namely
-`polar b c • a - polar a c • b + polar a b • c`: reversing the product costs three transpositions
-of adjacent generators, each of which contributes a polarization term. This is the analogue one
-degree up of Mathlib's `CliffordAlgebra.ι_mul_ι_add_swap`. -/
+/-- *A product of three vectors plus its reversal is a vector*, namely
+$`\operatorname{polar}(b, c) \cdot a - \operatorname{polar}(a, c) \cdot b + \operatorname{polar}(a, b) \cdot c`:
+reversing the product costs three transpositions of adjacent generators, each of which contributes a
+polarization term. This is the analogue one degree up of Mathlib's
+{name}`CliffordAlgebra.ι_mul_ι_add_swap`. -/
 theorem ι_mul_ι_mul_ι_add_reverse (a b c : M) :
     ι Q a * ι Q b * ι Q c + reverse (ι Q a * ι Q b * ι Q c) =
       ι Q (polar Q b c • a - polar Q a c • b + polar Q a b • c) := by
@@ -215,12 +218,12 @@ theorem reverse_prod_map_ι_mul_prod_map_ι (l : List M) :
       ← mul_assoc (ι Q m), ι_sq_scalar, ← mul_assoc, ← Algebra.commutes, mul_assoc, ih,
       ← map_mul, List.map_cons, List.prod_cons]
 
-/-- On an even element, the `star` norm and the `reverse` norm agree. -/
+/-- On an even element, the {name}`star` norm and the {name}`reverse` norm agree. -/
 theorem star_mul_self_eq_reverse_mul_self_of_mem_even {x : CliffordAlgebra Q}
     (hx : x ∈ evenOdd Q 0) : star x * x = reverse x * x := by
   rw [star_def, involute_eq_of_mem_even hx]
 
-/-- For an even element, the conditions of being negated by `star` and of preserving the
+/-- For an even element, the conditions of being negated by {name}`star` and of preserving the
 generating-vector subspace under commutators are the conditions of being negated by reversal and
 of sending every generator back into that subspace. -/
 theorem mem_even_and_star_eq_neg_and_commutator_mem_iff (Q : QuadraticForm R M)
@@ -232,27 +235,28 @@ theorem mem_even_and_star_eq_neg_and_commutator_mem_iff (Q : QuadraticForm R M)
     ⟨fun h v ↦ h _ ⟨v, rfl⟩, fun h ↦ by rintro _ ⟨v, rfl⟩; exact h v⟩
   rw [reverse_eq_star_of_mem_even ⟨x, he⟩]
 
-/-- On an odd element, the `star` norm is the negative of the `reverse` norm. -/
+/-- On an odd element, the {name}`star` norm is the negative of the {name}`reverse` norm. -/
 theorem star_mul_self_eq_neg_reverse_mul_self_of_mem_odd {x : CliffordAlgebra Q}
     (hx : x ∈ evenOdd Q 1) : star x * x = -(reverse x * x) := by
   rw [star_def, involute_eq_of_mem_odd hx, map_neg, neg_mul]
 
-/-- On a product of `r` vectors, the `star` norm is `(-1) ^ r` times the `reverse` norm. -/
+/-- On a product of $`r` vectors, the {name}`star` norm is $`(-1)^r` times the {name}`reverse` norm.
+-/
 theorem star_mul_self_eq_neg_one_pow_smul_reverse_mul_self (l : List M) :
     star (l.map (ι Q)).prod * (l.map (ι Q)).prod =
       (-1 : R) ^ l.length • (reverse (l.map (ι Q)).prod * (l.map (ι Q)).prod) := by
   rw [star_def, involute_prod_map_ι, map_smul, smul_mul_assoc]
 
-/-- The `star` norm of a product of `r` vectors is the scalar `(-1) ^ r` times the product of their
-quadratic norms. -/
+/-- The {name}`star` norm of a product of $`r` vectors is the scalar $`(-1)^r` times the product of
+their quadratic norms. -/
 theorem star_prod_map_ι_mul_prod_map_ι (l : List M) :
     star (l.map (ι Q)).prod * (l.map (ι Q)).prod =
       algebraMap R (CliffordAlgebra Q) ((-1) ^ l.length * (l.map Q).prod) := by
   rw [star_mul_self_eq_neg_one_pow_smul_reverse_mul_self, reverse_prod_map_ι_mul_prod_map_ι,
     Algebra.smul_def, map_mul]
 
-/-- When the reverse norm of `x` is the scalar `r`, the reverse norm of `x * y` is `r` times
-the reverse norm of `y`. -/
+/-- When the reverse norm of {lean}`x` is the scalar {lean}`r`, the reverse norm of $`x \cdot y` is
+{lean}`r` times the reverse norm of {lean}`y`. -/
 theorem reverse_mul_mul_self_mul {x y : CliffordAlgebra Q} {r : R}
     (hx : reverse x * x = algebraMap R (CliffordAlgebra Q) r) :
     reverse (x * y) * (x * y) = algebraMap R (CliffordAlgebra Q) r * (reverse y * y) := by
@@ -268,7 +272,7 @@ theorem self_mul_reverse_of_reverse_mul_self {x : (CliffordAlgebra Q)ˣ} {r : R}
     rw [← hx, mul_assoc, Units.mul_inv, mul_one]
   rw [hrev, ← mul_assoc, ← Algebra.commutes, mul_assoc, Units.mul_inv, mul_one]
 
-/-- If the reverse norm of a unit is the scalar unit `r`, that of its inverse is `r⁻¹`. -/
+/-- If the reverse norm of a unit is the scalar unit {lean}`r`, that of its inverse is $`r^{-1}`. -/
 theorem reverse_inv_mul_inv {x : (CliffordAlgebra Q)ˣ} {r : Rˣ}
     (hx : reverse (x : CliffordAlgebra Q) * x = algebraMap R (CliffordAlgebra Q) r) :
     reverse ((x⁻¹ : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q) * ↑x⁻¹ =
@@ -285,8 +289,8 @@ theorem reverse_inv_mul_inv {x : (CliffordAlgebra Q)ˣ} {r : Rˣ}
   rw [← mul_assoc, ← Algebra.commutes, mul_assoc, ← reverse.map_mul, Units.mul_inv,
     reverse.map_one, mul_one]
 
-/-- Reversal fixes the conjugate of a reversal-fixed element by a unit `x` with
-`reverse x * x = 1`, because reversal then inverts `x`. -/
+/-- Reversal fixes the conjugate of a reversal-fixed element by a unit {lean}`x` with
+$`\operatorname{reverse}(x) \cdot x = 1`, because reversal then inverts {lean}`x`. -/
 theorem reverse_mul_mul_inv_eq_self {x : (CliffordAlgebra Q)ˣ}
     (hx : reverse (x : CliffordAlgebra Q) * (x : CliffordAlgebra Q) = 1) {y : CliffordAlgebra Q}
     (hy : reverse y = y) :

@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Realization
 public import TauCeti.Algebra.Lie.SkewAdjoint
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Derivation.OfEnd
 import TauCeti.LinearAlgebra.CliffordAlgebra.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie representations induced from Clifford modules
@@ -19,27 +22,27 @@ Clifford action makes the target Clifford module a module for the original Lie a
 
 ## Main results
 
-* `CliffordAlgebra.quadraticLift`: the quadratic realization of a skew-adjoint Lie action.
-* `CliffordAlgebra.quadraticLift_lie_ι`: its defining action on Clifford generators.
-* `CliffordAlgebra.quadraticLift_injective_iff`: the lift is injective exactly when the
+* {forward}`CliffordAlgebra.quadraticLift`: the quadratic realization of a skew-adjoint Lie action.
+* {forward}`CliffordAlgebra.quadraticLift_lie_ι`: its defining action on Clifford generators.
+* {forward}`CliffordAlgebra.quadraticLift_injective_iff`: the lift is injective exactly when the
   skew-adjoint action it lifts is.
-* `CliffordAlgebra.cliffordInducedRep`: the induced Lie representation on a Clifford
+* {forward}`CliffordAlgebra.cliffordInducedRep`: the induced Lie representation on a Clifford
   module.
-* `CliffordAlgebra.cliffordInducedRep_apply`: its defining equation.
-* `CliffordAlgebra.cliffordDerivationRep`: the induced representation on the Clifford
+* {forward}`CliffordAlgebra.cliffordInducedRep_apply`: its defining equation.
+* {forward}`CliffordAlgebra.cliffordDerivationRep`: the induced representation on the Clifford
   algebra by inner derivations.
-* `CliffordAlgebra.cliffordDerivationRep_apply`: its defining commutator equation.
-* `CliffordAlgebra.equivExterior_cliffordDerivationRep` and
-  `CliffordAlgebra.cliffordDerivationRep_equivExterior_symm`: the identification
-  `CliffordAlgebra.equivExterior Q` with the exterior algebra, and its inverse the quantization
-  map, intertwine this representation with the derivations `ExteriorAlgebra.derivationOfEnd` of the
-  exterior algebra extending the skew-adjoint action.
-* `CliffordAlgebra.adjointCliffordHom`: the quadratic lift of the adjoint representation
+* {forward}`CliffordAlgebra.cliffordDerivationRep_apply`: its defining commutator equation.
+* {forward}`CliffordAlgebra.equivExterior_cliffordDerivationRep` and
+  {forward}`CliffordAlgebra.cliffordDerivationRep_equivExterior_symm`: the identification
+  {name}`CliffordAlgebra.equivExterior` of $`Q` with the exterior algebra, and its inverse the
+  quantization map, intertwine this representation with the derivations
+  {name}`ExteriorAlgebra.derivationOfEnd` of the exterior algebra extending the skew-adjoint action.
+* {forward}`CliffordAlgebra.adjointCliffordHom`: the quadratic lift of the adjoint representation
   for a Killing-semisimple Lie algebra.
-* `CliffordAlgebra.adjointCliffordHom_lie_ι`: the lift acts on Clifford generators by the
+* {forward}`CliffordAlgebra.adjointCliffordHom_lie_ι`: the lift acts on Clifford generators by the
   original adjoint action.
-* `CliffordAlgebra.adjointCliffordHom_injective`: the lift is injective, since the adjoint action
-  it encodes is faithful.
+* {forward}`CliffordAlgebra.adjointCliffordHom_injective`: the lift is injective, since the adjoint
+  action it encodes is faithful.
 -/
 
 public section
@@ -90,7 +93,7 @@ theorem quadraticLift_lie_ι {K : Type u} [Field K]
     ⁅quadraticLift Q hQ θ x, ι Q v⁆ = ι Q ((θ x : Module.End K V) v) := by
   rw [quadraticLift_apply, soEquivQuadratic_lie_ι]
 
-/-- **The quadratic lift is injective exactly when the action it lifts is.** The lift is the
+/-- *The quadratic lift is injective exactly when the action it lifts is.* The lift is the
 skew-adjoint action followed by the quadratic realization equivalence and the inclusion of the
 quadratic Lie subalgebra, both of which are injective. -/
 theorem quadraticLift_injective_iff {K : Type u} [Field K]
@@ -144,12 +147,14 @@ theorem cliffordDerivationRep_apply {K : Type u} [Field K]
       ⁅(soEquivQuadratic Q hQ (θ y) : CliffordAlgebra Q), c⁆ := by
   rfl
 
-/-- **The identification with the exterior algebra is equivariant**: `CliffordAlgebra.equivExterior`
-carries the commutator action `CliffordAlgebra.cliffordDerivationRep Q hQ θ y` to the derivation
-`ExteriorAlgebra.derivationOfEnd K V (θ y)` of the exterior algebra extending `θ y`.
+/-- *The identification with the exterior algebra is equivariant*:
+{name}`CliffordAlgebra.equivExterior` carries the commutator action
+{lean}`CliffordAlgebra.cliffordDerivationRep Q hQ θ y` to the derivation
+{lean}`ExteriorAlgebra.derivationOfEnd K V (θ y)` of the exterior algebra extending {lean}`θ y`.
 
-Not a `simp` lemma: `simp` unfolds `CliffordAlgebra.equivExterior` to the underlying
-`CliffordAlgebra.changeFormEquiv`, so the left-hand side is not in simp-normal form. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` unfolds {name}`CliffordAlgebra.equivExterior` to the
+underlying {name}`CliffordAlgebra.changeFormEquiv`, so the left-hand side is not in simp-normal
+form. -/
 theorem equivExterior_cliffordDerivationRep {K : Type u} [Field K]
     {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
     [Invertible (2 : K)] (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
@@ -162,9 +167,9 @@ theorem equivExterior_cliffordDerivationRep {K : Type u} [Field K]
   rw [cliffordDerivationRep_apply]
   exact equivExterior_lie (soEquivQuadratic_lie_ι Q hQ (θ y)) c
 
-/-- **The quantization map is equivariant**: the inverse of `CliffordAlgebra.equivExterior Q`
-carries the derivation `ExteriorAlgebra.derivationOfEnd K V (θ y)` of the exterior algebra to the
-commutator action `CliffordAlgebra.cliffordDerivationRep Q hQ θ y`. -/
+/-- *The quantization map is equivariant*: the inverse of {lean}`CliffordAlgebra.equivExterior Q`
+carries the derivation {lean}`ExteriorAlgebra.derivationOfEnd K V (θ y)` of the exterior algebra to
+the commutator action {lean}`CliffordAlgebra.cliffordDerivationRep Q hQ θ y`. -/
 theorem cliffordDerivationRep_equivExterior_symm {K : Type u} [Field K]
     {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
     [Invertible (2 : K)] (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
@@ -212,10 +217,10 @@ theorem adjointCliffordHom_lie_ι (K : Type u) (L : Type v) [Field K]
   rw [adjointCliffordHom, quadraticLift_lie_ι,
     _root_.TauCeti.LieAlgebra.coe_killingAdjointSO, _root_.LieAlgebra.ad_apply]
 
-/-- **The adjoint quadratic lift of a Killing-semisimple Lie algebra is injective.** The lift is
+/-- *The adjoint quadratic lift of a Killing-semisimple Lie algebra is injective.* The lift is
 injective exactly when the adjoint action it lifts is
-(`CliffordAlgebra.quadraticLift_injective_iff`), and that action is faithful because the centre of
-a Killing-semisimple Lie algebra vanishes. -/
+({name}`CliffordAlgebra.quadraticLift_injective_iff`), and that action is faithful because the
+centre of a Killing-semisimple Lie algebra vanishes. -/
 theorem adjointCliffordHom_injective (K : Type u) (L : Type v) [Field K]
     [LieRing L] [LieAlgebra K L] [FiniteDimensional K L] [Invertible (2 : K)]
     [_root_.LieAlgebra.IsKilling K L] :

@@ -10,17 +10,21 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Basic
 
 import TauCeti.LinearAlgebra.CliffordAlgebra.CentralSimple.Even
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversal on the centre of the even Clifford algebra
 
-Over any commutative ring, reversal fixes the scalar coordinate of `a + b • ω` and multiplies
-its orthogonal volume coordinate by `(-1) ^ (n.choose 2)`.
+Over any commutative ring, reversal fixes the scalar coordinate of $`a + b \cdot \omega` and
+multiplies its orthogonal volume coordinate by $`(-1)^{\binom{n}{2}}`.
 
-For a regular quadratic space of even positive dimension `n` over a field of characteristic
-different from two, the centre of the even Clifford algebra is `K ⊕ Kω`. Reversal fixes scalars
-and sends the volume element `ω` to `(-1) ^ (n.choose 2) • ω`. Thus it fixes the whole centre
-when `n.choose 2` is even; otherwise its fixed elements in the centre are exactly the scalars.
+For a regular quadratic space of even positive dimension $`n` over a field of characteristic
+different from two, the centre of the even Clifford algebra is $`K \oplus K\omega`. Reversal fixes
+scalars and sends the volume element $`\omega` to $`(-1)^{\binom{n}{2}} \cdot \omega`. Thus it fixes
+the whole centre when $`\binom{n}{2}` is even; otherwise its fixed elements in the centre are
+exactly the scalars.
 
 The dimension-four and dimension-six specializations distinguish the two kinds of canonical
 involution: in dimension four reversal fixes the discriminant algebra pointwise, while in
@@ -28,35 +32,36 @@ dimension six its central fixed elements are exactly the scalars. These statemen
 discriminant algebra is a quadratic field or a split quadratic algebra. They determine the
 base over which the canonical involution is linear in the low-dimensional unitary groups.
 
-The centre is supplied by `CliffordAlgebra.mem_center_even_iff_exists_eq_add_smul_volume` and, in
-odd dimension, `TauCeti.CliffordAlgebra.isCentral_even_of_odd_finrank`; the invertibility of the
-volume element is supplied by `CliffordAlgebra.isUnit_prod_map_ι` and the reversal sign by
-`CliffordAlgebra.reverse_prod_map_ι_of_pairwise_isOrtho`.
+The centre is supplied by {name}`CliffordAlgebra.mem_center_even_iff_exists_eq_add_smul_volume` and,
+in odd dimension, {name}`TauCeti.CliffordAlgebra.isCentral_even_of_odd_finrank`; the invertibility
+of the volume element is supplied by {name}`CliffordAlgebra.isUnit_prod_map_ι` and the reversal sign
+by {name}`CliffordAlgebra.reverse_prod_map_ι_of_pairwise_isOrtho`.
 
 ## Main results
 
-* `TauCeti.CliffordAlgebra.reverse_add_smul_volume` and
-  `TauCeti.CliffordAlgebra.reverseEven_add_smul_volume`: reversal on scalar/volume coordinates
-  over any commutative ring.
-* `TauCeti.CliffordAlgebra.reverseEven_evenVectorProduct_of_pairwise_isOrtho`: reversal on an even
-  orthogonal volume element.
-* `TauCeti.CliffordAlgebra.reverse_add_smul_volume_eq_self_iff`: the fixed-point criterion for an
-  anisotropic orthogonal volume element over a field with `2 ≠ 0`.
-* `TauCeti.CliffordAlgebra.reverseEven_eq_self_iff_of_mem_center`: the central fixed-point criterion
-  for a regular finite-dimensional quadratic space over a field with `2 ≠ 0`; in odd dimension
-  the central elements of the even Clifford algebra are scalars, so the criterion is trivial.
-* `TauCeti.CliffordAlgebra.forall_mem_center_reverseEven_eq_self_iff`: the criterion for reversal
-  to fix the whole centre pointwise.
-* `TauCeti.CliffordAlgebra.reverseEven_eq_self_of_mem_center_of_finrank_eq_four`: pointwise
+* {forward}`TauCeti.CliffordAlgebra.reverse_add_smul_volume` and
+  {forward}`TauCeti.CliffordAlgebra.reverseEven_add_smul_volume`: reversal on scalar/volume
+  coordinates over any commutative ring.
+* {forward}`TauCeti.CliffordAlgebra.reverseEven_evenVectorProduct_of_pairwise_isOrtho`: reversal on
+  an even orthogonal volume element.
+* {forward}`TauCeti.CliffordAlgebra.reverse_add_smul_volume_eq_self_iff`: the fixed-point criterion
+  for an anisotropic orthogonal volume element over a field with $`2 \ne 0`.
+* {forward}`TauCeti.CliffordAlgebra.reverseEven_eq_self_iff_of_mem_center`: the central fixed-point
+  criterion for a regular finite-dimensional quadratic space over a field with $`2 \ne 0`; in odd
+  dimension the central elements of the even Clifford algebra are scalars, so the criterion is
+  trivial.
+* {forward}`TauCeti.CliffordAlgebra.forall_mem_center_reverseEven_eq_self_iff`: the criterion for
+  reversal to fix the whole centre pointwise.
+* {forward}`TauCeti.CliffordAlgebra.reverseEven_eq_self_of_mem_center_of_finrank_eq_four`: pointwise
   fixedness in dimension four.
-* `TauCeti.CliffordAlgebra.reverseEven_eq_self_iff_of_mem_center_of_finrank_eq_six` and
-  `TauCeti.CliffordAlgebra.exists_mem_center_reverseEven_ne_self_of_finrank_eq_six`: scalar fixed
-  elements and nontrivial central action in dimension six.
+* {forward}`TauCeti.CliffordAlgebra.reverseEven_eq_self_iff_of_mem_center_of_finrank_eq_six` and
+  {forward}`TauCeti.CliffordAlgebra.exists_mem_center_reverseEven_ne_self_of_finrank_eq_six`: scalar
+  fixed elements and nontrivial central action in dimension six.
 
 ## References
 
-* M.-A. Knus, *Quadratic and Hermitian Forms over Rings* (1991), Chapter IV, §3.
-* M.-A. Knus, A. Merkurjev, M. Rost, J.-P. Tignol, *The Book of Involutions* (1998), §15.
+* M.-A. Knus, _Quadratic and Hermitian Forms over Rings_ (1991), Chapter IV, §3.
+* M.-A. Knus, A. Merkurjev, M. Rost, J.-P. Tignol, _The Book of Involutions_ (1998), §15.
 -/
 
 public section
@@ -105,8 +110,8 @@ end CommRing
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V]
   [NeZero (2 : K)] {Q : QuadraticForm K V}
 
-/-- For an anisotropic orthogonal volume element, reversal fixes `a + b • ω` exactly when
-its reversal sign is positive or its volume coordinate `b` vanishes. -/
+/-- For an anisotropic orthogonal volume element, reversal fixes $`a + b \cdot \omega` exactly when
+its reversal sign is positive or its volume coordinate {lean}`b` vanishes. -/
 theorem reverse_add_smul_volume_eq_self_iff
     {l : List V} (hl : l.Pairwise Q.IsOrtho)
     (hQl : ∀ v ∈ l, Q v ≠ 0)
@@ -134,9 +139,9 @@ theorem reverse_add_smul_volume_eq_self_iff
     simp
 
 /-- In the centre of the even Clifford algebra of a regular finite-dimensional quadratic space, an
-element is fixed by reversal exactly when `(finrank K V).choose 2` is even (the sign by which
-reversal multiplies the volume element is positive) or it is a scalar. In odd dimension the centre
-consists of scalars, so both sides hold. -/
+element is fixed by reversal exactly when {lean}`(Module.finrank K V).choose 2` is even (the sign by
+which reversal multiplies the volume element is positive) or it is a scalar. In odd dimension the
+centre consists of scalars, so both sides hold. -/
 theorem reverseEven_eq_self_iff_of_mem_center [FiniteDimensional K V] (hQ : Q.Nondegenerate)
     {x : even Q}
     (hx : x ∈ Subalgebra.center K (even Q)) :

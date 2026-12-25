@@ -16,54 +16,68 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Conjugation
 import TauCeti.LinearAlgebra.CliffordAlgebra.Hermitian.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthogonalBasis
 import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthonormal bases in the Clifford algebra of minus the squared norm
 
-Let `V` be a real inner product space and `Q` a quadratic form on `V` with `Q v = -‖v‖²`, the sign
-convention under which the Clifford relation reads `c(v) c(w) + c(w) c(v) = -2 ⟪v, w⟫`. Then
-orthogonality for `Q` is orthogonality for the inner product, so an orthonormal basis `e` of `V` is
-an orthogonal basis for `Q` with `Q (eᵢ) = -1`. The general orthogonal-basis results of
-`TauCeti.LinearAlgebra.CliffordAlgebra.OrthogonalBasis` therefore apply to `e`, and the Clifford
-basis vector `e_s` indexed by a finite set `s` of indices squares to the sign
-`(-1) ^ ((|s| + 1).choose 2)`.
+Let $`V` be a real inner product space and $`Q` a quadratic form on $`V` with $`Q(v) = -\|v\|^2`,
+the sign convention under which the Clifford relation reads
+$`c(v) c(w) + c(w) c(v) = -2 \langle v, w \rangle`. Then orthogonality for $`Q` is orthogonality for
+the inner product, so an orthonormal basis $`e` of $`V` is an orthogonal basis for $`Q` with
+$`Q (e_i) = -1`. The general orthogonal-basis results of
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.OrthogonalBasis` therefore apply to $`e`, and the
+Clifford basis vector $`e_s` indexed by a finite set $`s` of indices squares to the sign
+$`(-1)^{\binom{|s| + 1}{2}}`.
 
 ## Main results
 
-* `QuadraticMap.isOrtho_iff_inner_eq_zero`: orthogonality for `Q` is orthogonality for the inner
-  product.
-* `OrthonormalBasis.isOrthoᵢ_associated`: an orthonormal basis is orthogonal for the polar form
-  of `Q`.
-* `OrthonormalBasis.isOrtho_apply`, `OrthonormalBasis.pairwise_isOrtho_map`: distinct orthonormal
-  basis vectors are pairwise orthogonal for `Q`.
-* `OrthonormalBasis.map_apply_mul_map_apply`: `Q (bᵢ) Q (bⱼ) = 1` for orthonormal basis vectors.
-* `OrthonormalBasis.prod_map_map_eq_neg_one_pow`: `Q` takes the value `-1` on orthonormal basis
+* {forward}`QuadraticMap.isOrtho_iff_inner_eq_zero`: orthogonality for $`Q` is orthogonality for the
+  inner product.
+* {forward}`OrthonormalBasis.isOrthoᵢ_associated`: an orthonormal basis is orthogonal for the polar
+  form of $`Q`.
+* {forward}`OrthonormalBasis.isOrtho_apply`, {forward}`OrthonormalBasis.pairwise_isOrtho_map`:
+  distinct orthonormal basis vectors are pairwise orthogonal for $`Q`.
+* {forward}`OrthonormalBasis.map_apply_mul_map_apply`: $`Q (b_i) Q (b_j) = 1` for orthonormal basis
   vectors.
-* `OrthonormalBasis.map_ι_apply_map_ι_apply`, `OrthonormalBasis.map_ι_apply_map_ι_apply_comm`: in
-  a Clifford module, `c(bᵢ)² = -1`, and `c(bᵢ)` and `c(bⱼ)` anticommute for `i ≠ j`.
-* `OrthonormalBasis.map_ι_eq_sum`, `OrthonormalBasis.map_ι_apply_eq_sum`: `c(v) = ∑ᵢ ⟪bᵢ, v⟫ c(bᵢ)`,
-  in any real algebra receiving the Clifford algebra and applied in a Clifford module.
-* `OrthonormalBasis.sum_smul_map_ι_apply_eq_add`: for a complex-valued covector `L` whose real and
-  imaginary parts are represented by `g₁` and `p`, `∑ᵢ L(bᵢ) c(bᵢ) ψ = c(g₁) ψ + i c(p) ψ`.
-* `QuadraticMap.polar_eq_neg_two_inner`: the polar form of `Q` is `-2 ⟪u, v⟫`.
-* `CliffordAlgebra.ι_mul_ι_add_swap_eq_neg_two_inner`, and in the even subalgebra
-  `CliffordAlgebra.even_ι_bilin_add_swap_eq_neg_two_inner`: the polarized Clifford relation
-  `c(u) c(v) + c(v) c(u) = -2 ⟪u, v⟫`.
-* `LinearMap.apply_apply_add_swap_eq_neg_two_inner`: the same polarized relation for a
-  linear map `c : W → End U` satisfying the Clifford relation `c(v)² = -⟪v, v⟫`, and
-  `ContinuousLinearMap.apply_apply_add_swap_eq_neg_two_inner` for a continuous bilinear map.
-* `CliffordAlgebra.sum_sum_smul_ι_mul_ι_of_symm`: for a symmetric family of scalars `mᵢⱼ`,
-  `∑ᵢⱼ mᵢⱼ c(eᵢ) c(eⱼ) = -∑ᵢ mᵢᵢ`.
-* `TauCeti.two_nsmul_sum_sum_apply_apply_eq`: for additive maps `γᵢ` satisfying the Clifford
-  relations `γᵢ γⱼ + γⱼ γᵢ = -2 δᵢⱼ`, the contraction `∑ᵢⱼ γᵢ γⱼ B i j` of a doubly indexed family
-  splits into its trace and its antisymmetrization.
-* `CliffordAlgebra.basis_mul_self_of_orthonormal`: `e_s * e_s = (-1) ^ ((|s| + 1).choose 2)`.
-* `CliffordAlgebra.norm_sum_ι_apply_le_sqrt_card_mul_sqrt`: on a Hermitian Clifford module,
-  `‖∑ₖ c(eₖ) yₖ‖ ≤ √n √(∑ₖ ‖yₖ‖²)` for an orthonormal basis with `n` elements.
+* {forward}`OrthonormalBasis.prod_map_map_eq_neg_one_pow`: $`Q` takes the value $`-1` on orthonormal
+  basis vectors.
+* {forward}`OrthonormalBasis.map_ι_apply_map_ι_apply`,
+  {forward}`OrthonormalBasis.map_ι_apply_map_ι_apply_comm`: in a Clifford module, $`c(b_i)^2 = -1`,
+  and $`c(b_i)` and $`c(b_j)` anticommute for $`i \ne j`.
+* {forward}`OrthonormalBasis.map_ι_eq_sum`, {forward}`OrthonormalBasis.map_ι_apply_eq_sum`:
+  $`c(v) = \sum_i \langle b_i, v \rangle c(b_i)`, in any real algebra receiving the Clifford algebra
+  and applied in a Clifford module.
+* {forward}`OrthonormalBasis.sum_smul_map_ι_apply_eq_add`: for a complex-valued covector $`L` whose
+  real and imaginary parts are represented by $`g_1` and $`p`,
+  $`\sum_i L(b_i) c(b_i) \psi = c(g_1) \psi + i c(p) \psi`.
+* {forward}`QuadraticMap.polar_eq_neg_two_inner`: the polar form of $`Q` is
+  $`-2 \langle u, v \rangle`.
+* {forward}`CliffordAlgebra.ι_mul_ι_add_swap_eq_neg_two_inner`, and in the even subalgebra
+  {forward}`CliffordAlgebra.even_ι_bilin_add_swap_eq_neg_two_inner`: the polarized Clifford relation
+  $`c(u) c(v) + c(v) c(u) = -2 \langle u, v \rangle`.
+* {forward}`LinearMap.apply_apply_add_swap_eq_neg_two_inner`: the same polarized relation for a
+  linear map $`c : W \to \operatorname{End} U` satisfying the Clifford relation
+  $`c(v)^2 = -\langle v, v \rangle`, and
+  {forward}`ContinuousLinearMap.apply_apply_add_swap_eq_neg_two_inner` for a continuous bilinear
+  map.
+* {forward}`CliffordAlgebra.sum_sum_smul_ι_mul_ι_of_symm`: for a symmetric family of scalars
+  $`m_{ij}`, $`\sum_{ij} m_{ij} c(e_i) c(e_j) = -\sum_i m_{ii}`.
+* {forward}`TauCeti.two_nsmul_sum_sum_apply_apply_eq`: for additive maps $`\gamma_i` satisfying the
+  Clifford relations $`\gamma_i \gamma_j + \gamma_j \gamma_i = -2 \delta_{ij}`, the contraction
+  $`\sum_{ij} \gamma_i \gamma_j B(i, j)` of a doubly indexed family splits into its trace and its
+  antisymmetrization.
+* {forward}`CliffordAlgebra.basis_mul_self_of_orthonormal`:
+  $`e_s e_s = (-1)^{\binom{|s| + 1}{2}}`.
+* {forward}`CliffordAlgebra.norm_sum_ι_apply_le_sqrt_card_mul_sqrt`: on a Hermitian Clifford module,
+  $`\|\sum_k c(e_k) y_k\| \le \sqrt{n} \sqrt{\sum_k \|y_k\|^2}` for an orthonormal basis with $`n`
+  elements.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §1.
 -/
 
 public section
@@ -72,14 +86,14 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti
 
-/-- **Clifford contraction of a doubly indexed family.** Let `γᵢ` be additive maps satisfying the
-Clifford relations `γᵢ γⱼ + γⱼ γᵢ = -2 δᵢⱼ`, such as Clifford multiplication by the vectors of an
-orthonormal basis. Then for every family `B i j`,
+/-- *Clifford contraction of a doubly indexed family.* Let $`\gamma_i` be additive maps satisfying
+the Clifford relations $`\gamma_i \gamma_j + \gamma_j \gamma_i = -2 \delta_{ij}`, such as Clifford
+multiplication by the vectors of an orthonormal basis. Then for every family $`B(i, j)`,
 
-`2 ∑ᵢ ∑ⱼ γᵢ γⱼ B i j = -2 ∑ᵢ B i i + ∑ᵢ ∑ⱼ γᵢ γⱼ (B i j - B j i)`.
+$`2 \sum_i \sum_j \gamma_i \gamma_j B(i, j) = -2 \sum_i B(i, i) + \sum_i \sum_j \gamma_i \gamma_j (B(i, j) - B(j, i))`.
 
-For `B i j = ∇²σ(eᵢ, eⱼ)` the first term is twice the rough Laplacian and the second is a
-curvature term. -/
+For $`B(i, j) = \nabla^2 \sigma(e_i, e_j)` the first term is twice the rough Laplacian and the
+second is a curvature term. -/
 theorem two_nsmul_sum_sum_apply_apply_eq {ι V G : Type*} [Fintype ι] [DecidableEq ι]
     [AddCommGroup V] [FunLike G V V] [AddMonoidHomClass G V V] (γ : ι → G)
     (hγ : ∀ i j s, γ i (γ j s) + γ j (γ i s) = if i = j then -(2 • s) else 0)
@@ -101,7 +115,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {Q : Quadr
   (hQ : ∀ v, Q v = -‖v‖ ^ 2)
 include hQ
 
-/-- For `Q v = -‖v‖²`, orthogonality for `Q` is orthogonality for the inner product. -/
+/-- For $`Q(v) = -\|v\|^2`, orthogonality for {lean}`Q` is orthogonality for the inner product. -/
 theorem QuadraticMap.isOrtho_iff_inner_eq_zero {x y : V} : Q.IsOrtho x y ↔ ⟪x, y⟫ = 0 := by
   rw [QuadraticMap.isOrtho_def, hQ, hQ, hQ, norm_add_sq_real]
   constructor <;> intro h <;> linarith
@@ -110,26 +124,27 @@ namespace OrthonormalBasis
 
 variable {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
 
-/-- For `Q v = -‖v‖²`, an orthonormal basis is orthogonal for the polar form of `Q`. -/
+/-- For $`Q(v) = -\|v\|^2`, an orthonormal basis is orthogonal for the polar form of {lean}`Q`. -/
 theorem isOrthoᵢ_associated : (QuadraticMap.associated Q).IsOrthoᵢ b.toBasis :=
   fun _ _ hij ↦ QuadraticMap.associated_isOrtho.2
     ((QuadraticMap.isOrtho_iff_inner_eq_zero hQ).2 (by simpa using b.orthonormal.2 hij))
 
-/-- For `Q v = -‖v‖²`, distinct orthonormal basis vectors are orthogonal for `Q`. -/
+/-- For $`Q(v) = -\|v\|^2`, distinct orthonormal basis vectors are orthogonal for {lean}`Q`. -/
 theorem isOrtho_apply {i j : ι} (hij : i ≠ j) : Q.IsOrtho (b i) (b j) :=
   (QuadraticMap.isOrtho_iff_inner_eq_zero hQ).2 (b.orthonormal.2 hij)
 
-/-- For `Q v = -‖v‖²`, the members of a list of distinct orthonormal basis vectors are pairwise
-orthogonal for `Q`. -/
+/-- For $`Q(v) = -\|v\|^2`, the members of a list of distinct orthonormal basis vectors are pairwise
+orthogonal for {lean}`Q`. -/
 theorem pairwise_isOrtho_map {l : List ι} (hl : l.Nodup) : (l.map b).Pairwise Q.IsOrtho :=
   List.pairwise_map.mpr <| hl.imp (b.isOrtho_apply hQ)
 
-/-- For `Q v = -‖v‖²`, the product of the values of `Q` at two orthonormal basis vectors is one. -/
+/-- For $`Q(v) = -\|v\|^2`, the product of the values of {lean}`Q` at two orthonormal basis vectors
+is one. -/
 theorem map_apply_mul_map_apply (i j : ι) : Q (b i) * Q (b j) = 1 := by
   simp [hQ, b.orthonormal.1 i, b.orthonormal.1 j]
 
-/-- For `Q v = -‖v‖²`, `Q` takes the value `-1` at every member of a list of orthonormal basis
-vectors. -/
+/-- For $`Q(v) = -\|v\|^2`, {lean}`Q` takes the value $`-1` at every member of a list of orthonormal
+basis vectors. -/
 theorem prod_map_map_eq_neg_one_pow (l : List ι) : ((l.map b).map Q).prod = (-1) ^ l.length := by
   refine (List.prod_eq_pow_length _ (-1) fun x hx ↦ ?_).trans (by simp)
   simp only [List.map_map, List.mem_map, Function.comp_apply] at hx
@@ -138,7 +153,7 @@ theorem prod_map_map_eq_neg_one_pow (l : List ι) : ((l.map b).map Q).prod = (-1
 
 omit hQ in
 /-- Clifford multiplication expanded in an orthonormal basis, in any real algebra receiving the
-Clifford algebra: `ρ (c(v)) = ∑ᵢ ⟪bᵢ, v⟫ ρ (c(bᵢ))`. -/
+Clifford algebra: $`\rho(c(v)) = \sum_i \langle b_i, v \rangle \rho(c(b_i))`. -/
 theorem map_ι_eq_sum {A : Type*} [Semiring A] [Algebra ℝ A] (ρ : CliffordAlgebra Q →ₐ[ℝ] A)
     (v : V) : ρ (CliffordAlgebra.ι Q v) = ∑ i, ⟪b i, v⟫ • ρ (CliffordAlgebra.ι Q (b i)) := by
   conv_lhs => rw [← b.sum_repr' v]
@@ -146,8 +161,9 @@ theorem map_ι_eq_sum {A : Type*} [Semiring A] [Algebra ℝ A] (ρ : CliffordAlg
 
 omit hQ in
 /-- Clifford multiplication expanded in an orthonormal basis, applied to a vector of a Clifford
-module over any scalars `S` compatible with the real scalars:
-`c(v) ψ = ∑ᵢ ⟪bᵢ, v⟫ c(bᵢ) ψ` (`OrthonormalBasis.map_ι_eq_sum` evaluated at `ψ`). -/
+module over any scalars {lean}`S` compatible with the real scalars:
+$`c(v) \psi = \sum_i \langle b_i, v \rangle c(b_i) \psi` ({name}`OrthonormalBasis.map_ι_eq_sum`
+evaluated at {lean}`ψ`). -/
 theorem map_ι_apply_eq_sum {S W : Type*} [Semiring S] [SMul ℝ S] [AddCommGroup W] [Module S W]
     [Module ℝ W] [SMulCommClass S ℝ W] [IsScalarTower ℝ S W]
     (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End S W) (v : V) (ψ : W) :
@@ -156,9 +172,10 @@ theorem map_ι_apply_eq_sum {S W : Type*} [Semiring S] [SMul ℝ S] [AddCommGrou
   simp only [LinearMap.smul_apply]
 
 omit hQ in
-/-- Clifford multiplication by a complex-valued covector, expanded in an orthonormal basis: if `g₁`
-and `p` represent the real and imaginary parts of `L : V → ℂ`, then
-`∑ᵢ L(bᵢ) c(bᵢ) ψ = c(g₁) ψ + i c(p) ψ`. In particular the sum does not depend on the basis. -/
+/-- Clifford multiplication by a complex-valued covector, expanded in an orthonormal basis: if
+{lean}`g₁` and {lean}`p` represent the real and imaginary parts of $`L : V \to \mathbb{C}`, then
+$`\sum_i L(b_i) c(b_i) \psi = c(g_1) \psi + i c(p) \psi`. In particular the sum does not depend on
+the basis. -/
 theorem sum_smul_map_ι_apply_eq_add {W : Type*} [AddCommGroup W] [Module ℂ W] [Module ℝ W]
     [IsScalarTower ℝ ℂ W] (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W) {L : V → ℂ} {g₁ p : V}
     (h₁ : ∀ v, ⟪g₁, v⟫ = (L v).re) (h₂ : ∀ v, ⟪p, v⟫ = (L v).im) (ψ : W) :
@@ -174,15 +191,15 @@ section Module
 variable {K W : Type*} [Semiring K] [AddCommGroup W] [Module K W] [Algebra ℝ (Module.End K W)]
   (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End K W)
 
-/-- For `Q v = -‖v‖²`, Clifford multiplication by an orthonormal basis vector squares to `-1`:
-`c(bᵢ) (c(bᵢ) ψ) = -ψ`. -/
+/-- For $`Q(v) = -\|v\|^2`, Clifford multiplication by an orthonormal basis vector squares to $`-1`:
+$`c(b_i) (c(b_i) \psi) = -\psi`. -/
 theorem map_ι_apply_map_ι_apply (i : ι) (ψ : W) :
     ρ (CliffordAlgebra.ι Q (b i)) (ρ (CliffordAlgebra.ι Q (b i)) ψ) = -ψ := by
   rw [← mul_apply_eq_comp, ← map_mul, CliffordAlgebra.ι_sq_scalar, hQ, b.orthonormal.1 i]
   simp
 
-/-- For `Q v = -‖v‖²`, Clifford multiplications by distinct orthonormal basis vectors
-anticommute: `c(bᵢ) (c(bⱼ) ψ) = -c(bⱼ) (c(bᵢ) ψ)` for `i ≠ j`. -/
+/-- For $`Q(v) = -\|v\|^2`, Clifford multiplications by distinct orthonormal basis vectors
+anticommute: $`c(b_i) (c(b_j) \psi) = -c(b_j) (c(b_i) \psi)` for $`i \ne j`. -/
 theorem map_ι_apply_map_ι_apply_comm {i j : ι} (hij : i ≠ j) (ψ : W) :
     ρ (CliffordAlgebra.ι Q (b i)) (ρ (CliffordAlgebra.ι Q (b j)) ψ) =
       -ρ (CliffordAlgebra.ι Q (b j)) (ρ (CliffordAlgebra.ι Q (b i)) ψ) := by
@@ -203,21 +220,22 @@ end OrthonormalBasis
 
 namespace CliffordAlgebra
 
-/-- For `Q v = -‖v‖²`, the polar form of `Q` is `-2 ⟪u, v⟫`. -/
+/-- For $`Q(v) = -\|v\|^2`, the polar form of {lean}`Q` is $`-2 \langle u, v \rangle`. -/
 theorem _root_.QuadraticMap.polar_eq_neg_two_inner (u v : V) :
     QuadraticMap.polar Q u v = -2 * ⟪u, v⟫ := by
   simp only [QuadraticMap.polar, hQ, norm_add_sq_real]
   ring
 
-/-- **The polarized Clifford relation**: for `Q v = -‖v‖²`,
-`c(u) c(v) + c(v) c(u) = -2 ⟪u, v⟫`. -/
+/-- *The polarized Clifford relation*: for $`Q(v) = -\|v\|^2`,
+$`c(u) c(v) + c(v) c(u) = -2 \langle u, v \rangle`. -/
 theorem ι_mul_ι_add_swap_eq_neg_two_inner (u v : V) :
     ι Q u * ι Q v + ι Q v * ι Q u = algebraMap ℝ (CliffordAlgebra Q) (-2 * ⟪u, v⟫) := by
   rw [ι_mul_ι_add_swap, QuadraticMap.polar_eq_neg_two_inner hQ]
 
-/-- **The Clifford contraction of a symmetric matrix**: for `Q v = -‖v‖²`, an orthonormal basis
-`(eᵢ)` and a symmetric family of scalars `mᵢⱼ`, the contraction `∑ᵢⱼ mᵢⱼ c(eᵢ) c(eⱼ)` is the
-scalar `-∑ᵢ mᵢᵢ`: the antisymmetric parts of the products `c(eᵢ) c(eⱼ)` cancel in pairs. -/
+/-- *The Clifford contraction of a symmetric matrix*: for $`Q(v) = -\|v\|^2`, an orthonormal basis
+$`(e_i)` and a symmetric family of scalars $`m_{ij}`, the contraction
+$`\sum_{ij} m_{ij} c(e_i) c(e_j)` is the scalar $`-\sum_i m_{ii}`: the antisymmetric parts of the
+products $`c(e_i) c(e_j)` cancel in pairs. -/
 theorem sum_sum_smul_ι_mul_ι_of_symm {I : Type*} [Fintype I] (b : OrthonormalBasis I ℝ V)
     {m : I → I → ℝ} (hm : ∀ i j, m i j = m j i) :
     ∑ i, ∑ j, m i j • (ι Q (b i) * ι Q (b j)) = algebraMap ℝ (CliffordAlgebra Q) (-∑ i, m i i) := by
@@ -239,15 +257,16 @@ theorem sum_sum_smul_ι_mul_ι_of_symm {I : Type*} [Fintype I] (b : OrthonormalB
           simp [Finset.mul_sum, mul_comm]
   exact smul_right_injective _ two_ne_zero h2
 
-/-- For `Q v = -‖v‖²`, the even Clifford relation is `c(u) c(v) + c(v) c(u) = -2 ⟪u, v⟫`. -/
+/-- For $`Q(v) = -\|v\|^2`, the even Clifford relation is
+$`c(u) c(v) + c(v) c(u) = -2 \langle u, v \rangle`. -/
 theorem even_ι_bilin_add_swap_eq_neg_two_inner (u v : V) :
     (even.ι Q).bilin u v + (even.ι Q).bilin v u = algebraMap ℝ (even Q) (-2 * ⟪u, v⟫) := by
   rw [even_ι_bilin_add_swap, QuadraticMap.polar_eq_neg_two_inner hQ]
 
-/-- **The square of a Clifford basis vector of an orthonormal basis**: for `Q v = -‖v‖²`, the
-ordered product `e_s` of the generators indexed by `s` satisfies
-`e_s * e_s = (-1) ^ ((|s| + 1).choose 2)`. Reordering contributes `(-1) ^ (|s|.choose 2)` and
-each generator squares to `-1`. -/
+/-- *The square of a Clifford basis vector of an orthonormal basis*: for $`Q(v) = -\|v\|^2`, the
+ordered product $`e_s` of the generators indexed by {lean}`s` satisfies
+$`e_s e_s = (-1)^{\binom{|s| + 1}{2}}`. Reordering contributes $`(-1)^{\binom{|s|}{2}}` and
+each generator squares to $`-1`. -/
 theorem basis_mul_self_of_orthonormal {ι : Type*} [Fintype ι] [LinearOrder ι]
     (b : OrthonormalBasis ι ℝ V) (s : Finset ι) :
     basis Q b.toBasis s * basis Q b.toBasis s = (-1) ^ (s.card + 1).choose 2 := by
@@ -256,10 +275,11 @@ theorem basis_mul_self_of_orthonormal {ι : Type*} [Fintype ι] [LinearOrder ι]
     b.prod_map_map_eq_neg_one_pow hQ, ← pow_add]
   simp [Nat.choose_succ_succ', add_comm]
 
-/-- **A Clifford sum over an orthonormal basis is at most `√n` times the `ℓ²` norm of its
-entries**: on a Hermitian Clifford module with skew-adjoint generators and `Q v = -‖v‖²`, for an
-orthonormal basis `(eₖ)` with `n` elements, `‖∑ₖ c(eₖ) yₖ‖ ≤ √n √(∑ₖ ‖yₖ‖²)`, since each `c(eₖ)`
-is an isometry. For `yₖ = ∇_{eₖ} β` this bounds a Dirac operator by the covariant derivative. -/
+/-- *A Clifford sum over an orthonormal basis is at most $`\sqrt{n}` times the $`\mathcal{l}^2` norm
+of its entries*: on a Hermitian Clifford module with skew-adjoint generators and $`Q(v) = -\|v\|^2`,
+for an orthonormal basis $`(e_k)` with $`n` elements,
+$`\|\sum_k c(e_k) y_k\| \le \sqrt{n} \sqrt{\sum_k \|y_k\|^2}`, since each $`c(e_k)` is an isometry.
+For $`y_k = \nabla_{e_k} \beta` this bounds a Dirac operator by the covariant derivative. -/
 theorem norm_sum_ι_apply_le_sqrt_card_mul_sqrt {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W}
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v)) {κ : Type*} [Fintype κ]
@@ -275,9 +295,9 @@ theorem norm_sum_ι_apply_le_sqrt_card_mul_sqrt {W : Type*} [NormedAddCommGroup 
 end CliffordAlgebra
 
 omit hQ in
-/-- **The polarized Clifford relation.** If a linear map `c : W → End U` from a real inner product
-space satisfies the Clifford relation `c(v)² = -⟪v, v⟫`, then
-`c(u) c(v) + c(v) c(u) = -2 ⟪u, v⟫`. -/
+/-- *The polarized Clifford relation.* If a linear map $`c : W \to \operatorname{End} U` from a real
+inner product space satisfies the Clifford relation $`c(v)^2 = -\langle v, v \rangle`, then
+$`c(u) c(v) + c(v) c(u) = -2 \langle u, v \rangle`. -/
 theorem LinearMap.apply_apply_add_swap_eq_neg_two_inner {W U : Type*}
     [NormedAddCommGroup W] [InnerProductSpace ℝ W] [AddCommGroup U] [Module ℝ U]
     (c : W →ₗ[ℝ] Module.End ℝ U) (hc : ∀ (v : W) (s : U), c v (c v s) = -⟪v, v⟫ • s)
@@ -289,9 +309,9 @@ theorem LinearMap.apply_apply_add_swap_eq_neg_two_inner {W U : Type*}
   linear_combination (norm := module) h
 
 omit hQ in
-/-- **The polarized Clifford relation** for a continuous bilinear map. If
-`c : W →L[ℝ] U →L[ℝ] U` satisfies the Clifford relation `c(v)² = -⟪v, v⟫`, then
-`c(u) c(v) + c(v) c(u) = -2 ⟪u, v⟫`. -/
+/-- *The polarized Clifford relation* for a continuous bilinear map. If
+{lean}`c : W →L[ℝ] U →L[ℝ] U` satisfies the Clifford relation $`c(v)^2 = -\langle v, v \rangle`,
+then $`c(u) c(v) + c(v) c(u) = -2 \langle u, v \rangle`. -/
 theorem ContinuousLinearMap.apply_apply_add_swap_eq_neg_two_inner {W U : Type*}
     [NormedAddCommGroup W] [InnerProductSpace ℝ W] [AddCommGroup U] [Module ℝ U]
     [TopologicalSpace U] [IsTopologicalAddGroup U] [ContinuousConstSMul ℝ U]

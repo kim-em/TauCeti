@@ -7,13 +7,16 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.GeneratorAutomorphisms.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector-preserving automorphisms on the zero module
 
-When `M` is subsingleton, the Clifford algebra `CliffordAlgebra Q` is `R`: the identity is its
-only automorphism, and it lies in the vector stabilizer
-(`CliffordAlgebra.vectorStabilizer_eq_top_of_subsingleton`).
+When $`M` is subsingleton, the Clifford algebra {name}`CliffordAlgebra` of $`Q` is $`R`: the
+identity is its only automorphism, and it lies in the vector stabilizer
+({forward}`CliffordAlgebra.vectorStabilizer_eq_top_of_subsingleton`).
 -/
 
 public section
@@ -22,8 +25,8 @@ universe u v
 
 namespace CliffordAlgebra
 
-/-- **The case `M = 0`.** When `M` is subsingleton, the only automorphism of `CliffordAlgebra Q`
-is the identity, and it maps the vectors onto themselves. -/
+/-- *The case $`M = 0`.* When {lean}`M` is subsingleton, the only automorphism of
+{lean}`CliffordAlgebra Q` is the identity, and it maps the vectors onto themselves. -/
 theorem vectorStabilizer_eq_top_of_subsingleton {R : Type u} [CommRing R] {M : Type v}
     [AddCommGroup M] [Module R M] [Subsingleton M] (Q : QuadraticForm R M) :
     vectorStabilizer Q = ⊤ :=

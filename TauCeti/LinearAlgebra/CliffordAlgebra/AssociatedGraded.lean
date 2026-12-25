@@ -7,41 +7,47 @@ module
 
 public import TauCeti.Algebra.WordFiltration.Functoriality
 public import TauCeti.LinearAlgebra.CliffordAlgebra.PBW
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometries acting on the associated graded of a Clifford algebra
 
-An isometry `φ : Q₁ →qᵢ Q₂` induces the algebra homomorphism `CliffordAlgebra.map φ`, which sends
-a product of `k` generators to a product of `k` generators and so preserves the degree filtration.
-This file builds the induced algebra homomorphism of associated gradeds and identifies it, through
-the PBW equivalence `CliffordAlgebra.associatedGradedEquivExterior`, with the exterior-algebra map
-`ExteriorAlgebra.map φ`: on the associated graded, the action of an isometry forgets the quadratic
-form and becomes its action on the exterior algebra.
+An isometry $`\varphi : Q_1 \to q_i Q_2` induces the algebra homomorphism
+{name}`CliffordAlgebra.map` applied to $`\varphi`, which sends a product of $`k` generators to a
+product of $`k` generators and so preserves the degree filtration. This file builds the induced
+algebra homomorphism of associated gradeds and identifies it, through the PBW equivalence
+{name}`CliffordAlgebra.associatedGradedEquivExterior`, with the exterior-algebra map
+{name}`ExteriorAlgebra.map` applied to $`\varphi`: on the associated graded, the action of an
+isometry forgets the quadratic form and becomes its action on the exterior algebra.
 
-The comparison holds degree by degree, with `exteriorPower.map k φ` on the `k`-th graded piece. No
-nondegeneracy or finiteness hypothesis is needed, only that `2` is invertible, as for the PBW
-equivalence itself. The zero space and the zero form are included.
+The comparison holds degree by degree, with {name}`exteriorPower.map` applied to $`k` and
+$`\varphi` on the $`k`-th graded piece. No nondegeneracy or finiteness hypothesis is needed, only
+that $`2` is invertible, as for the PBW equivalence itself. The zero space and the zero form are
+included.
 
 ## Main definitions
 
-* `CliffordAlgebra.mapAssociatedGraded`: the algebra homomorphism of Clifford associated gradeds
-  induced by an isometry.
+* {forward}`CliffordAlgebra.mapAssociatedGraded`: the algebra homomorphism of Clifford associated
+  gradeds induced by an isometry.
 
 ## Main results
 
-* `CliffordAlgebra.gradedPieceEquivExteriorPower_mapGradedPiece`: on the `k`-th graded piece, the
-  induced map is `exteriorPower.map k φ`.
-* `CliffordAlgebra.associatedGradedEquivExterior_mapAssociatedGraded`: on the whole associated
-  graded, the induced map is `ExteriorAlgebra.map φ`.
-* `CliffordAlgebra.mapAssociatedGraded_eq`: the induced map is `ExteriorAlgebra.map φ` conjugated
-  by the PBW equivalences.
-* `CliffordAlgebra.mapAssociatedGraded_id` and `CliffordAlgebra.mapAssociatedGraded_comp`: the
-  construction is functorial in the isometry.
+* {forward}`CliffordAlgebra.gradedPieceEquivExteriorPower_mapGradedPiece`: on the $`k`-th graded
+  piece, the induced map is {name}`exteriorPower.map` applied to $`k` and $`\varphi`.
+* {forward}`CliffordAlgebra.associatedGradedEquivExterior_mapAssociatedGraded`: on the whole
+  associated graded, the induced map is {name}`ExteriorAlgebra.map` applied to $`\varphi`.
+* {forward}`CliffordAlgebra.mapAssociatedGraded_eq`: the induced map is
+  {name}`ExteriorAlgebra.map` applied to $`\varphi`, conjugated by the PBW equivalences.
+* {forward}`CliffordAlgebra.mapAssociatedGraded_id` and
+  {forward}`CliffordAlgebra.mapAssociatedGraded_comp`: the construction is functorial in the
+  isometry.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Proposition I.1.2.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Proposition I.1.2.
 -/
 
 public section
@@ -86,9 +92,9 @@ theorem mapAssociatedGraded_comp (φ₂ : Q₂ →qᵢ Q₃) (φ₁ : Q₁ →q�
 
 variable [Invertible (2 : R)]
 
-/-- **Isometries act on each graded piece through the exterior power.** Under the PBW
-identification of the `k`-th graded piece with `⋀[R]^k`, the map induced by an isometry `φ` is
-`exteriorPower.map k φ`. -/
+/-- *Isometries act on each graded piece through the exterior power.* Under the PBW identification
+of the {lean}`k`-th graded piece with {lean}`⋀[R]^k`, the map induced by an isometry {lean}`φ` is
+{lean}`exteriorPower.map k φ.toLinearMap`. -/
 @[simp]
 theorem gradedPieceEquivExteriorPower_mapGradedPiece (φ : Q₁ →qᵢ Q₂) (k : ℕ)
     (x : GradedPiece (ι Q₁) k) :
@@ -114,9 +120,9 @@ theorem gradedPieceEquivExteriorPower_mapGradedPiece (φ : Q₁ →qᵢ Q₂) (k
   simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at h
   rw [h, LinearEquiv.apply_symm_apply]
 
-/-- **Isometries act on the associated graded through the exterior algebra.** Under the PBW
-equivalence, the map of Clifford associated gradeds induced by an isometry `φ` is the
-exterior-algebra map `ExteriorAlgebra.map φ`. -/
+/-- *Isometries act on the associated graded through the exterior algebra.* Under the PBW
+equivalence, the map of Clifford associated gradeds induced by an isometry {lean}`φ` is the
+exterior-algebra map {lean}`ExteriorAlgebra.map φ.toLinearMap`. -/
 @[simp]
 theorem associatedGradedEquivExterior_mapAssociatedGraded (φ : Q₁ →qᵢ Q₂)
     (x : AssociatedGraded (ι Q₁)) :
@@ -131,8 +137,8 @@ theorem associatedGradedEquivExterior_mapAssociatedGraded (φ : Q₁ →qᵢ Q�
       gradedPieceEquivExteriorPower_mapGradedPiece, exteriorPower.coe_map]
   exact AlgHom.congr_fun h x
 
-/-- The map induced by an isometry on Clifford associated gradeds is `ExteriorAlgebra.map φ`
-conjugated by the PBW equivalences. -/
+/-- The map induced by an isometry on Clifford associated gradeds is
+{lean}`ExteriorAlgebra.map φ.toLinearMap` conjugated by the PBW equivalences. -/
 theorem mapAssociatedGraded_eq (φ : Q₁ →qᵢ Q₂) :
     mapAssociatedGraded φ =
       ((associatedGradedEquivExterior Q₂).symm.toAlgHom.comp

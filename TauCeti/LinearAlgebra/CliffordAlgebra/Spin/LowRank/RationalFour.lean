@@ -11,32 +11,37 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
 
 import Mathlib.Data.Nat.Prime.Int
 import TauCeti.Algebra.Squarefree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A rational quaternary Spin group with nonsplit center
 
 Consider the rational diagonal quadratic form
 
-```text
+```
   x² + y² + z² + 2w².
 ```
 
-Its discriminant is `2`, which is not a square in `ℚ`. Consequently the center of its even
-Clifford algebra is the quadratic field `ℚ[X] ⧸ (X² - 2)`, rather than the split algebra
-`ℚ × ℚ`. The general quaternary nonsplit-center construction then identifies its Spin group
-with the norm-one group of a quaternion algebra over this quadratic center.
+Its discriminant is $`2`, which is not a square in $`\mathbb{Q}`. Consequently the center of its
+even Clifford algebra is the quadratic field $`\mathbb{Q}[X] / (X^2 - 2)`, rather than the split
+algebra $`\mathbb{Q} \times \mathbb{Q}`. The general quaternary nonsplit-center construction then
+identifies its Spin group with the norm-one group of a quaternion algebra over this quadratic
+center.
 
 ## Main results
 
-* `TauCeti.rationalNonsplitQuaternaryForm` is the form `x² + y² + z² + 2w²` over `ℚ`.
-* `TauCeti.rationalNonsplitQuaternaryCenterEquiv` identifies its even-Clifford center with
-  `ℚ[X] ⧸ (X² - 2)`.
-* `TauCeti.exists_rationalNonsplitQuaternarySpinEquivQuaternionUnitaryOverCenter` presents its
-  Spin group as a quaternionic norm-one group over that center.
+* {forward}`TauCeti.rationalNonsplitQuaternaryForm` is the form $`x^2 + y^2 + z^2 + 2w^2` over
+  $`\mathbb{Q}`.
+* {forward}`TauCeti.rationalNonsplitQuaternaryCenterEquiv` identifies its even-Clifford center with
+  $`\mathbb{Q}[X] / (X^2 - 2)`.
+* {forward}`TauCeti.exists_rationalNonsplitQuaternarySpinEquivQuaternionUnitaryOverCenter` presents
+  its Spin group as a quaternionic norm-one group over that center.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §15.
 -/
 
 public section
@@ -47,7 +52,7 @@ namespace TauCeti
 
 open Polynomial
 
-/-- The rational diagonal quadratic form `x² + y² + z² + 2w²`. -/
+/-- The rational diagonal quadratic form $`x^2 + y^2 + z^2 + 2w^2`. -/
 noncomputable def rationalNonsplitQuaternaryForm : QuadraticForm ℚ (Fin 4 → ℚ) :=
   QuadraticMap.weightedSumSquares ℚ ![1, 1, 1, 2]
 
@@ -59,14 +64,14 @@ theorem rationalNonsplitQuaternaryForm_apply (v : Fin 4 → ℚ) :
     Fin.sum_univ_succ, pow_two]
   ring
 
-/-- The discriminant of `x² + y² + z² + 2w²` is `2`. -/
+/-- The discriminant of $`x^2 + y^2 + z^2 + 2w^2` is $`2`. -/
 @[simp]
 theorem rationalNonsplitQuaternaryForm_discr' :
     QuadraticForm.discr' rationalNonsplitQuaternaryForm = 2 := by
   rw [rationalNonsplitQuaternaryForm, QuadraticForm.discr'_weightedSumSquares]
   norm_num [Fin.prod_univ_succ]
 
-/-- The rational form `x² + y² + z² + 2w²` is nondegenerate. -/
+/-- The rational form $`x^2 + y^2 + z^2 + 2w^2` is nondegenerate. -/
 @[simp]
 theorem nondegenerate_rationalNonsplitQuaternaryForm :
     rationalNonsplitQuaternaryForm.Nondegenerate := by
@@ -113,8 +118,8 @@ private theorem not_isSquare_basisList4_discriminant :
   simpa only [Int.cast_ofNat] using
     (Int.prime_two.squarefree.isSquare_intCast_rat_iff_eq_one.not.mpr (by norm_num))
 
-/-- The center of the even Clifford algebra of `x² + y² + z² + 2w²` is
-the quadratic algebra `ℚ[X] ⧸ (X² - 2)`. -/
+/-- The center of the even Clifford algebra of $`x^2 + y^2 + z^2 + 2w^2` is
+the quadratic algebra $`\mathbb{Q}[X] / (X^2 - 2)`. -/
 noncomputable def rationalNonsplitQuaternaryCenterEquiv :
     AdjoinRoot (X ^ 2 - C (2 : ℚ)) ≃ₐ[ℚ]
       Subalgebra.center ℚ (CliffordAlgebra.even rationalNonsplitQuaternaryForm) := by
@@ -123,7 +128,7 @@ noncomputable def rationalNonsplitQuaternaryCenterEquiv :
   rw [basisList4_discriminant] at h
   exact h
 
-/-- The center of the even Clifford algebra of `x² + y² + z² + 2w²` is a field. -/
+/-- The center of the even Clifford algebra of $`x^2 + y^2 + z^2 + 2w^2` is a field. -/
 theorem isField_center_even_rationalNonsplitQuaternaryForm :
     IsField (Subalgebra.center ℚ (CliffordAlgebra.even rationalNonsplitQuaternaryForm)) := by
   rw [CliffordAlgebra.isField_center_even_iff_not_isSquare_discriminant
@@ -131,8 +136,8 @@ theorem isField_center_even_rationalNonsplitQuaternaryForm :
       basisList4_values_nonzero]
   exact not_isSquare_basisList4_discriminant
 
-/-- The center of the even Clifford algebra of `x² + y² + z² + 2w²` is not the split
-quadratic algebra `ℚ × ℚ`. -/
+/-- The center of the even Clifford algebra of $`x^2 + y^2 + z^2 + 2w^2` is not the split
+quadratic algebra $`\mathbb{Q} \times \mathbb{Q}`. -/
 theorem not_nonempty_center_even_rationalNonsplitQuaternaryForm_algEquiv_prod :
     ¬ Nonempty (Subalgebra.center ℚ (CliffordAlgebra.even rationalNonsplitQuaternaryForm) ≃ₐ[ℚ]
       ℚ × ℚ) := by
@@ -141,7 +146,7 @@ theorem not_nonempty_center_even_rationalNonsplitQuaternaryForm_algEquiv_prod :
       basisList4_values_nonzero]
   exact not_isSquare_basisList4_discriminant
 
-/-- The Spin group of `x² + y² + z² + 2w²` is the norm-one group of a quaternion algebra
+/-- The Spin group of $`x^2 + y^2 + z^2 + 2w^2` is the norm-one group of a quaternion algebra
 over its quadratic field center. -/
 theorem exists_rationalNonsplitQuaternarySpinEquivQuaternionUnitaryOverCenter :
     ∃ a b : (Subalgebra.center ℚ

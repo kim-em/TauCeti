@@ -11,33 +11,38 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Even
 public import Mathlib.LinearAlgebra.CliffordAlgebra.EvenEquiv
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
 public import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Even-Clifford transport along a negative vector
 
 Multiplying a Clifford generator on the right by a fixed generator produces a linear map into the
-even Clifford algebra. When the fixed vector has quadratic value `-1`, conjugation by its negated
-generator preserves the even subalgebra. These constructions provide the algebraic transport used
-by low-rank Spin action comparisons without depending on Spin groups. On products of evenly many
-vectors, Mathlib's identification `evenEquivEvenNeg` of the even algebras of `Q` and `-Q` is the
-same product up to sign.
+even Clifford algebra. When the fixed vector has quadratic value $`-1`, conjugation by its negated
+generator preserves the even subalgebra. These constructions provide the algebraic transport used by
+low-rank Spin action comparisons without depending on Spin groups. On products of evenly many
+vectors, Mathlib's identification
+{name (full := CliffordAlgebra.evenEquivEvenNeg)}`evenEquivEvenNeg` of the even algebras of $`Q` and
+$`-Q` is the same product up to sign.
 
 ## Main definitions
 
-* `CliffordAlgebra.rightIotaEven Q e` is the linear map `m ↦ ι(m)ι(e)` into the even
-  Clifford algebra.
-* `CliffordAlgebra.conjugateNegativeIotaEven Q e he` restricts conjugation by `-ι(e)` to the
-  even algebra when `Q(e) = -1`.
+* {forward}`CliffordAlgebra.rightIotaEven` applied to $`Q` and $`e` is the linear map
+  $`m \mapsto \iota(m)\iota(e)` into the even Clifford algebra.
+* {forward}`CliffordAlgebra.conjugateNegativeIotaEven` applied to $`Q`, $`e` and the hypothesis he
+  restricts conjugation by $`-\iota(e)` to the even algebra when $`Q(e) = -1`.
 
 ## Main results
 
-* `CliffordAlgebra.even_ι_bilin_add_swap`: the Clifford relation for the even generators,
-  `ι(m) ι(e) + ι(e) ι(m) = polar Q m e`.
-* `CliffordAlgebra.even_ι_bilin_mul_self_of_isOrtho`,
-  `CliffordAlgebra.even_ι_bilin_comm_of_isOrtho`: the bivector of two orthogonal vectors
-  squares to the scalar `-Q x * Q y`, and two such bivectors sharing a vector anticommute.
-* `CliffordAlgebra.coe_evenEquivEvenNeg_prod_map_ι`: on a product of `2k` vectors,
-  `evenEquivEvenNeg` is `(-1) ^ k` times the same product in the Clifford algebra of `-Q`.
+* {forward}`CliffordAlgebra.even_ι_bilin_add_swap`: the Clifford relation for the even generators,
+  $`\iota(m)\iota(e) + \iota(e)\iota(m) = \operatorname{polar}(Q, m, e)`.
+* {forward}`CliffordAlgebra.even_ι_bilin_mul_self_of_isOrtho`,
+  {forward}`CliffordAlgebra.even_ι_bilin_comm_of_isOrtho`: the bivector of two orthogonal vectors
+  squares to the scalar $`-Q(x) \cdot Q(y)`, and two such bivectors sharing a vector anticommute.
+* {forward}`CliffordAlgebra.coe_evenEquivEvenNeg_prod_map_ι`: on a product of $`2k` vectors,
+  {name (full := CliffordAlgebra.evenEquivEvenNeg)}`evenEquivEvenNeg` is $`(-1)^k` times the same
+  product in the Clifford algebra of $`-Q`.
 -/
 
 public section
@@ -54,13 +59,13 @@ the right by another generating vector. -/
 def rightIotaEven (e : M) : M →ₗ[R] even Q :=
   (even.ι Q).bilin.flip e
 
-/-- Evaluating `rightIotaEven` gives the canonical bilinear generator of the even algebra. -/
+/-- Evaluating {name}`rightIotaEven` gives the canonical bilinear generator of the even algebra. -/
 @[simp]
 theorem rightIotaEven_apply (e m : M) :
     rightIotaEven Q e m = (even.ι Q).bilin m e :=
   by simp only [rightIotaEven, LinearMap.flip_apply]
 
-/-- The ambient Clifford value of `rightIotaEven`. -/
+/-- The ambient Clifford value of {name}`rightIotaEven`. -/
 theorem coe_rightIotaEven (e m : M) :
     (rightIotaEven Q e m : CliffordAlgebra Q) = ι Q m * ι Q e :=
   by rfl
@@ -73,8 +78,8 @@ theorem coe_even_ι_bilin (m e : M) :
   rw [← rightIotaEven_apply Q e m]
   exact coe_rightIotaEven Q e m
 
-/-- The Clifford relation for the even generators: `ι(m) ι(e) + ι(e) ι(m)` is the polar form of
-`Q` at `m` and `e`. -/
+/-- The Clifford relation for the even generators: $`\iota(m) \iota(e) + \iota(e) \iota(m)` is the
+polar form of {lean}`Q` at {lean}`m` and {lean}`e`. -/
 theorem even_ι_bilin_add_swap (m e : M) :
     (even.ι Q).bilin m e + (even.ι Q).bilin e m =
       algebraMap R (even Q) (QuadraticMap.polar Q m e) :=
@@ -101,7 +106,7 @@ private theorem conjugateNegativeIota_apply (e : M) (he : Q e = -1)
     conjugateNegativeIota Q e he x = (-ι Q e * x) * ι Q e := by
   simp [conjugateNegativeIota, negativeIotaUnit, ConjAct.units_smul_def]
 
-/-- If `Q(e) = -1`, conjugation by the unit `-ι(e)` preserves the even Clifford algebra. -/
+/-- If $`Q(e) = -1`, conjugation by the unit $`-\iota(e)` preserves the even Clifford algebra. -/
 noncomputable def conjugateNegativeIotaEven (e : M) (he : Q e = -1) :
     even Q →ₐ[R] even Q where
   toFun x := ⟨conjugateNegativeIota Q e he (x : CliffordAlgebra Q), by
@@ -120,7 +125,7 @@ noncomputable def conjugateNegativeIotaEven (e : M) (he : Q e = -1) :
     (x : CliffordAlgebra Q) y)
   commutes' r := Subtype.ext (AlgEquiv.commutes (conjugateNegativeIota Q e he) r)
 
-/-- The ambient Clifford value of conjugation by `-ι(e)` on the even subalgebra. -/
+/-- The ambient Clifford value of conjugation by $`-\iota(e)` on the even subalgebra. -/
 @[simp]
 theorem coe_conjugateNegativeIotaEven (e : M) (he : Q e = -1) (x : even Q) :
     (conjugateNegativeIotaEven Q e he x : CliffordAlgebra Q) =
@@ -129,14 +134,14 @@ theorem coe_conjugateNegativeIotaEven (e : M) (he : Q e = -1) (x : even Q) :
 
 variable {Q}
 
-/-- The square of the even bivector of two orthogonal vectors is the scalar `-Q x * Q y`. -/
+/-- The square of the even bivector of two orthogonal vectors is the scalar {lean}`-Q x * Q y`. -/
 @[simp] theorem even_ι_bilin_mul_self_of_isOrtho {x y : M} (h : Q.IsOrtho x y) :
     (even.ι Q).bilin x y * (even.ι Q).bilin x y = algebraMap R (even Q) (-(Q x * Q y)) := by
   apply Subtype.ext
   rw [Subalgebra.coe_mul, coe_even_ι_bilin, ι_mul_ι_mul_self_of_isOrtho h]
   simp
 
-/-- The even bivectors `x y` and `x z` anticommute when `x, y, z` are pairwise orthogonal. -/
+/-- The even bivectors $`x y` and $`x z` anticommute when $`x, y, z` are pairwise orthogonal. -/
 theorem even_ι_bilin_comm_of_isOrtho {x y z : M}
     (h01 : Q.IsOrtho x y) (h02 : Q.IsOrtho x z) (h12 : Q.IsOrtho y z) :
     (even.ι Q).bilin x z * (even.ι Q).bilin x y =
@@ -155,8 +160,8 @@ theorem even_ι_bilin_comm_of_isOrtho {x y z : M}
     _ = _ := by
       rw [← mul_ι_mul_ι_mul_comm_of_isOrtho (ι Q x) h01.symm (ι Q z)]
 
-/-- On a product of `2k` vectors, `evenEquivEvenNeg` is the same product in the Clifford algebra of
-`-Q`, multiplied by `(-1) ^ k`. -/
+/-- On a product of $`2k` vectors, {name}`evenEquivEvenNeg` is the same product in the Clifford
+algebra of $`-Q`, multiplied by $`(-1)^k`. -/
 theorem coe_evenEquivEvenNeg_prod_map_ι :
     ∀ (l : List M), Even l.length → ∀ h : (l.map (ι Q)).prod ∈ even Q,
       (evenEquivEvenNeg Q ⟨_, h⟩ : CliffordAlgebra (-Q)) =

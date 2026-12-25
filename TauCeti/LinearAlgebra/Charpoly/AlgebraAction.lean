@@ -12,6 +12,9 @@ import Mathlib.Algebra.Group.Torsion
 import TauCeti.Algebra.Polynomial.AlgebraMap
 import TauCeti.LinearAlgebra.Charpoly.Aeval.Comp
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Newton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomials of algebra actions
@@ -19,24 +22,26 @@ import TauCeti.LinearAlgebra.Matrix.Charpoly.Newton
 Agreement of traces on an algebra gives agreement of the characteristic polynomials of each
 operator: the unit tests the ranks and powers in the algebra test the power traces.
 
-For a faithful action `ρ : E →ₐ[K] Module.End L V` of a `K`-algebra `E` on a finite-dimensional
-vector space over a field extension `L` of `K`, an element `α` whose image has characteristic
-polynomial `q ∈ K[X]` satisfies `q(α) = 0`, and `q` and the minimal polynomial of `α` have the
-same irreducible factors, hence the same roots in any field extension of `K`.
+For a faithful action $`\rho`, a $`K`-algebra homomorphism from $`E` to {name}`Module.End` $`L`
+$`V`, of a $`K`-algebra $`E` on a finite-dimensional vector space over a field extension $`L` of
+$`K`, an element $`\alpha` whose image has characteristic polynomial $`q \in K[X]` satisfies
+$`q(\alpha) = 0`, and $`q` and the minimal polynomial of $`\alpha` have the same irreducible
+factors, hence the same roots in any field extension of $`K`.
 
 ## Main results
 
-* `AlgHom.charpoly_apply_eq_of_trace_eq`: actions with equal traces have equal characteristic
-  polynomials.
-* `AlgHom.aeval_eq_zero_of_charpoly_eq_map`, `AlgHom.isIntegral_of_charpoly_eq_map`,
-  `AlgHom.dvd_iff_dvd_minpoly_of_charpoly_eq_map` and
-  `AlgHom.aeval_eq_zero_iff_aeval_minpoly_eq_zero_of_charpoly_eq_map`: for a faithful action, a
-  rational characteristic polynomial kills the element and shares its irreducible factors and
-  roots with the minimal polynomial.
+* {forward}`AlgHom.charpoly_apply_eq_of_trace_eq`: actions with equal traces have equal
+  characteristic polynomials.
+* {forward}`AlgHom.aeval_eq_zero_of_charpoly_eq_map`,
+  {forward}`AlgHom.isIntegral_of_charpoly_eq_map`,
+  {forward}`AlgHom.dvd_iff_dvd_minpoly_of_charpoly_eq_map` and
+  {forward}`AlgHom.aeval_eq_zero_iff_aeval_minpoly_eq_zero_of_charpoly_eq_map`: for a faithful
+  action, a rational characteristic polynomial kills the element and shares its irreducible factors
+  and roots with the minimal polynomial.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, version 2.00 (2008), proof of Proposition 10.23.
+* J. S. Milne, _Abelian Varieties_, version 2.00 (2008), proof of Proposition 10.23.
 -/
 
 public section
@@ -66,8 +71,9 @@ open Polynomial
 variable {K L V E : Type*} [Field K] [Field L] [Algebra K L] [AddCommGroup V] [Module L V]
   [Module K V] [IsScalarTower K L V] [FiniteDimensional L V] [Ring E] [Algebra K E]
 
-/-- If a faithful representation `ρ : E →ₐ[K] Module.End L V` sends `α` to an endomorphism whose
-characteristic polynomial is the image of `q ∈ K[X]`, then `q(α) = 0`. -/
+/-- If a faithful representation {lean}`ρ : E →ₐ[K] Module.End L V` sends {lean}`α` to an
+endomorphism whose characteristic polynomial is the image of $`q \in K[X]`, then $`q(\alpha) = 0`.
+-/
 theorem aeval_eq_zero_of_charpoly_eq_map (ρ : E →ₐ[K] Module.End L V)
     (hρ : Function.Injective ρ) {α : E} {q : K[X]}
     (hq : (ρ α).charpoly = q.map (algebraMap K L)) : aeval α q = 0 :=
@@ -75,18 +81,19 @@ theorem aeval_eq_zero_of_charpoly_eq_map (ρ : E →ₐ[K] Module.End L V)
     rw [map_zero, ← aeval_algHom_apply, ← aeval_map_algebraMap L, ← hq,
       LinearMap.aeval_self_charpoly]
 
-/-- If a faithful representation `ρ : E →ₐ[K] Module.End L V` sends `α` to an endomorphism whose
-characteristic polynomial has coefficients in `K`, then `α` is integral over `K`. -/
+/-- If a faithful representation {lean}`ρ : E →ₐ[K] Module.End L V` sends {lean}`α` to an
+endomorphism whose characteristic polynomial has coefficients in {lean}`K`, then {lean}`α` is
+integral over {lean}`K`. -/
 theorem isIntegral_of_charpoly_eq_map (ρ : E →ₐ[K] Module.End L V)
     (hρ : Function.Injective ρ) {α : E} {q : K[X]}
     (hq : (ρ α).charpoly = q.map (algebraMap K L)) : IsIntegral K α :=
   ⟨q, monic_map_iff.1 (hq ▸ (ρ α).charpoly_monic), by
     rw [← aeval_def, aeval_eq_zero_of_charpoly_eq_map ρ hρ hq]⟩
 
-/-- Let `ρ : E →ₐ[K] Module.End L V` be a faithful representation of a `K`-algebra `E`, and let
-`α ∈ E` be such that the characteristic polynomial of `ρ α` over `L` is the image of `q ∈ K[X]`.
-Then `q` and the minimal polynomial of `α` over `K` have the same irreducible factors, which may
-occur with different multiplicities. -/
+/-- Let {lean}`ρ : E →ₐ[K] Module.End L V` be a faithful representation of a {lean}`K`-algebra
+{lean}`E`, and let $`\alpha \in E` be such that the characteristic polynomial of {lean}`ρ α` over
+{lean}`L` is the image of $`q \in K[X]`. Then {lean}`q` and the minimal polynomial of {lean}`α` over
+{lean}`K` have the same irreducible factors, which may occur with different multiplicities. -/
 theorem dvd_iff_dvd_minpoly_of_charpoly_eq_map (ρ : E →ₐ[K] Module.End L V)
     (hρ : Function.Injective ρ) {α : E} {q : K[X]}
     (hq : (ρ α).charpoly = q.map (algebraMap K L)) {r : K[X]} (hr : Irreducible r) :
@@ -118,9 +125,10 @@ theorem dvd_iff_dvd_minpoly_of_charpoly_eq_map (ρ : E →ₐ[K] Module.End L V)
     have := hr.natDegree_pos
     omega
 
-/-- Let `ρ : E →ₐ[K] Module.End L V` be a faithful representation of a `K`-algebra `E`, and let
-`α ∈ E` be such that the characteristic polynomial of `ρ α` over `L` is the image of `q ∈ K[X]`.
-Then `q` and the minimal polynomial of `α` have the same roots in every field extension of `K`. -/
+/-- Let {lean}`ρ : E →ₐ[K] Module.End L V` be a faithful representation of a {lean}`K`-algebra
+{lean}`E`, and let $`\alpha \in E` be such that the characteristic polynomial of {lean}`ρ α` over
+{lean}`L` is the image of $`q \in K[X]`. Then {lean}`q` and the minimal polynomial of {lean}`α` have
+the same roots in every field extension of {lean}`K`. -/
 theorem aeval_eq_zero_iff_aeval_minpoly_eq_zero_of_charpoly_eq_map
     (ρ : E →ₐ[K] Module.End L V) (hρ : Function.Injective ρ) {α : E} {q : K[X]}
     (hq : (ρ α).charpoly = q.map (algebraMap K L)) {M : Type*} [Field M] [Algebra K M] (μ : M) :

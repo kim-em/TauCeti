@@ -10,38 +10,46 @@ import Mathlib.Data.Sym.Card
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
 import Mathlib.LinearAlgebra.Matrix.Nonsingular
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The submodule of symmetric bilinear forms and its rank
 
-On any module `M` over a commutative semiring `R`, symmetric bilinear forms form an `R`-submodule
-`LinearMap.BilinForm.symmSubmodule R M`, and alternating ones an `R`-submodule
-`LinearMap.BilinForm.altSubmodule R M`; over a commutative ring, so do skew-symmetric ones,
-`LinearMap.BilinForm.skewSubmodule R M`. When `R` is a commutative ring with `Invertible (2 : R)`,
-splitting a bilinear form into symmetric and alternating parts identifies
-`symmSubmodule R M × Module.Dual R (⋀[R]^2 M)` with `BilinForm R M` without choosing a basis. On a
-finite free module `M` over a commutative semiring `R`, `Module.finrank R (symmSubmodule R M) =
-Module.finrank R M * (Module.finrank R M + 1) / 2` in arbitrary characteristic.
+On any module $`M` over a commutative semiring $`R`, symmetric bilinear forms form an $`R`-submodule
+$`\operatorname{symmSubmodule}(R, M)`, and alternating ones an $`R`-submodule
+{forward}`LinearMap.BilinForm.altSubmodule` of $`R` and $`M`; over a commutative ring, so do
+skew-symmetric ones, {forward}`LinearMap.BilinForm.skewSubmodule` of $`R` and $`M`. When $`R` is a
+commutative ring with {name}`Invertible` $`(2 : R)`, splitting a bilinear form into symmetric and
+alternating parts identifies
+$`\operatorname{symmSubmodule}(R, M) \times \operatorname{Dual}_R(\bigwedge^2_R M)` with
+{name (full := LinearMap.BilinForm)}`BilinForm` of $`R` and $`M` without choosing a basis. On a
+finite free module $`M` over a commutative semiring $`R`,
+$`\operatorname{finrank}_R \operatorname{symmSubmodule}(R, M) = n(n + 1) / 2`, where
+$`n = \operatorname{finrank}_R M`, in arbitrary characteristic.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.symmSubmodule`: the submodule of symmetric bilinear forms.
-* `LinearMap.BilinForm.altSubmodule`: the submodule of alternating bilinear forms.
-* `LinearMap.BilinForm.skewSubmodule`: the submodule of skew-symmetric bilinear forms.
-* `LinearMap.BilinForm.symmProdExteriorDualEquiv`: the canonical linear equivalence
-  `(symmSubmodule R M × Module.Dual R (⋀[R]^2 M)) ≃ₗ[R] BilinForm R M` when `2` is invertible.
+* {forward}`LinearMap.BilinForm.symmSubmodule`: the submodule of symmetric bilinear forms.
+* {forward}`LinearMap.BilinForm.altSubmodule`: the submodule of alternating bilinear forms.
+* {forward}`LinearMap.BilinForm.skewSubmodule`: the submodule of skew-symmetric bilinear forms.
+* {forward}`LinearMap.BilinForm.symmProdExteriorDualEquiv`: the canonical linear equivalence from
+  $`\operatorname{symmSubmodule}(R, M) \times \operatorname{Dual}_R(\bigwedge^2_R M)` to
+  $`\operatorname{BilinForm}(R, M)` when $`2` is invertible.
 
 ## Main results
 
-* `LinearMap.BilinForm.isSymm_add_flip` and `LinearMap.BilinForm.isAlt_sub_flip`: adding or
-  subtracting the flip of a bilinear form yields a symmetric or alternating bilinear form.
-* `LinearMap.BilinForm.disjoint_symmSubmodule_altSubmodule`: when `2` is invertible, only the zero
-  form is both symmetric and alternating.
-* `LinearMap.BilinForm.finrank_symmSubmodule`: `Module.finrank R (symmSubmodule R M) =
-  Module.finrank R M * (Module.finrank R M + 1) / 2` on a finite free module.
-* `LinearMap.BilinForm.IsSymm.apply_self_mul_apply_self_eq_sq_of_finrank_eq_two_of_apply_eq_zero`:
+* {forward}`LinearMap.BilinForm.isSymm_add_flip` and {forward}`LinearMap.BilinForm.isAlt_sub_flip`:
+  adding or subtracting the flip of a bilinear form yields a symmetric or alternating bilinear form.
+* {forward}`LinearMap.BilinForm.disjoint_symmSubmodule_altSubmodule`: when $`2` is invertible, only
+  the zero form is both symmetric and alternating.
+* {forward}`LinearMap.BilinForm.finrank_symmSubmodule`:
+  $`\operatorname{finrank}_R \operatorname{symmSubmodule}(R, M) = n(n + 1) / 2`, where
+  $`n = \operatorname{finrank}_R M`, on a finite free module.
+* {forward}`LinearMap.BilinForm.IsSymm.apply_self_mul_apply_self_eq_sq_of_finrank_eq_two_of_apply_eq_zero`:
   a symmetric bilinear form on a plane with a nonzero vector in its kernel has
-  `B(u, u) B(v, v) = B(u, v)²`.
+  $`B(u, u) B(v, v) = B(u, v)^2`.
 -/
 
 public section
@@ -54,14 +62,14 @@ section CommSemiring
 
 variable (R M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- The submodule of symmetric bilinear forms on `M`. -/
+/-- The submodule of symmetric bilinear forms on {lean}`M`. -/
 def symmSubmodule : Submodule R (BilinForm R M) where
   carrier := {B | B.IsSymm}
   zero_mem' := isSymm_zero
   add_mem' h₁ h₂ := h₁.add h₂
   smul_mem' c _ h := h.smul c
 
-/-- The submodule of alternating bilinear forms on `M`. -/
+/-- The submodule of alternating bilinear forms on {lean}`M`. -/
 def altSubmodule : Submodule R (BilinForm R M) where
   carrier := {B | B.IsAlt}
   zero_mem' := isAlt_zero
@@ -70,10 +78,10 @@ def altSubmodule : Submodule R (BilinForm R M) where
 
 variable {R M}
 
-/-- Membership in `symmSubmodule R M` is `LinearMap.BilinForm.IsSymm`. -/
+/-- Membership in {lean}`symmSubmodule R M` is {name}`LinearMap.BilinForm.IsSymm`. -/
 @[simp] theorem mem_symmSubmodule {B : BilinForm R M} : B ∈ symmSubmodule R M ↔ B.IsSymm := Iff.rfl
 
-/-- Membership in `altSubmodule R M` is `LinearMap.BilinForm.IsAlt`. -/
+/-- Membership in {lean}`altSubmodule R M` is {name}`LinearMap.BilinForm.IsAlt`. -/
 @[simp] theorem mem_altSubmodule {B : BilinForm R M} : B ∈ altSubmodule R M ↔ B.IsAlt := Iff.rfl
 
 /-- Adding a bilinear form to its flip produces a symmetric bilinear form. -/
@@ -86,8 +94,8 @@ section CommRing
 
 variable (R M : Type*) [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- The submodule of skew-symmetric bilinear forms on `M`, `B y x = -B x y`. These are the fixed
-points of the involution `B ↦ -B.flip`. -/
+/-- The submodule of skew-symmetric bilinear forms on {lean}`M`, $`B(y, x) = -B(x, y)`. These are
+the fixed points of the involution {lean}`fun (B : BilinForm R M) ↦ -B.flip`. -/
 def skewSubmodule : Submodule R (BilinForm R M) where
   carrier := {B | ∀ x y, B y x = -B x y}
   add_mem' {B₁ B₂} h₁ h₂ x y := by simp [h₁ x y, h₂ x y, add_comm]
@@ -96,7 +104,7 @@ def skewSubmodule : Submodule R (BilinForm R M) where
 
 variable {R M}
 
-/-- Membership in `skewSubmodule R M` is `B y x = -B x y` for all `x` and `y`. -/
+/-- Membership in {lean}`skewSubmodule R M` is $`B(y, x) = -B(x, y)` for all $`x` and $`y`. -/
 @[simp]
 theorem mem_skewSubmodule {B : BilinForm R M} :
     B ∈ skewSubmodule R M ↔ ∀ x y, B y x = -B x y :=
@@ -136,8 +144,9 @@ private theorem alt_part_add_exterior_eq {B : BilinForm R M} (hB : B.IsSymm)
     TauCeti.BilinForm.ofExteriorSquareDual_apply]
   grind [invOf_mul_self]
 
-/-- When `2` is invertible in `R`, decomposing a bilinear form into its symmetric and alternating
-parts identifies `symmSubmodule R M × Module.Dual R (⋀[R]^2 M)` with `BilinForm R M`. -/
+/-- When $`2` is invertible in {lean}`R`, decomposing a bilinear form into its symmetric and
+alternating parts identifies {lean}`symmSubmodule R M × Module.Dual R (⋀[R]^2 M)` with
+{lean}`BilinForm R M`. -/
 noncomputable def symmProdExteriorDualEquiv :
     (symmSubmodule R M × Module.Dual R (⋀[R]^2 M)) ≃ₗ[R] BilinForm R M where
   toFun p := p.1.val + TauCeti.BilinForm.ofExteriorSquareDual p.2
@@ -161,16 +170,19 @@ noncomputable def symmProdExteriorDualEquiv :
 
 variable {R M}
 
-/-- Evaluation of `symmProdExteriorDualEquiv` as the sum of symmetric and alternating parts. -/
+/-- Evaluation of {name}`symmProdExteriorDualEquiv` as the sum of symmetric and alternating parts.
+-/
 @[simp] theorem symmProdExteriorDualEquiv_apply
     (p : symmSubmodule R M × Module.Dual R (⋀[R]^2 M)) :
     symmProdExteriorDualEquiv R M p = p.1.val + TauCeti.BilinForm.ofExteriorSquareDual p.2 := (rfl)
 
-/-- The symmetric component of `symmProdExteriorDualEquiv.symm B` is `⅟2 • (B + B.flip)`. -/
+/-- The symmetric component of {lean}`(symmProdExteriorDualEquiv R M).symm B` is
+{lean}`⅟(2 : R) • (B + B.flip)`. -/
 @[simp] theorem symmProdExteriorDualEquiv_symm_fst (B : BilinForm R M) :
     ((symmProdExteriorDualEquiv R M).symm B).1.val = ⅟(2 : R) • (B + B.flip) := (rfl)
 
-/-- Exterior-square component of `symmProdExteriorDualEquiv.symm B` evaluated on `x ∧ y`. -/
+/-- Exterior-square component of {lean}`(symmProdExteriorDualEquiv R M).symm B` evaluated on
+$`x \land y`. -/
 @[simp] theorem symmProdExteriorDualEquiv_symm_snd_apply_ιMulti (B : BilinForm R M) (x y : M) :
     ((symmProdExteriorDualEquiv R M).symm B).2 (exteriorPower.ιMulti R 2 ![x, y]) =
       ⅟(2 : R) * (B x y - B y x) := by
@@ -180,7 +192,7 @@ variable {R M}
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, LinearMap.smul_apply, LinearMap.sub_apply,
     flip_apply, smul_eq_mul]
 
-/-- When `2` is invertible, a bilinear form that is both symmetric and alternating is zero. -/
+/-- When $`2` is invertible, a bilinear form that is both symmetric and alternating is zero. -/
 theorem disjoint_symmSubmodule_altSubmodule :
     Disjoint (symmSubmodule R M) (altSubmodule R M) := by
   refine Submodule.disjoint_def.2 fun B hs ha ↦ LinearMap.ext₂ fun x y ↦ ?_
@@ -195,8 +207,10 @@ end InvertibleTwo
 
 section FiniteFree
 
-/-- On a finite free module `M`, the submodule of symmetric bilinear forms has `finrank` equal to
-`finrank R M * (finrank R M + 1) / 2` (in arbitrary characteristic). -/
+/-- On a finite free module {lean}`M`, the submodule of symmetric bilinear forms has
+{name (full := Module.finrank)}`finrank` equal to
+$`\operatorname{finrank}(R, M) \cdot (\operatorname{finrank}(R, M) + 1) / 2` (in arbitrary
+characteristic). -/
 theorem finrank_symmSubmodule {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     [Module.Free R M] [Module.Finite R M] :
     Module.finrank R (symmSubmodule R M) =
@@ -230,7 +244,7 @@ section Field
 open Module
 
 /-- A symmetric bilinear form on a plane with a nonzero vector in its kernel has
-`B(u, u) B(v, v) = B(u, v)²` for all `u`, `v`. -/
+$`B(u, u) B(v, v) = B(u, v)^2` for all {lean}`u`, {lean}`v`. -/
 theorem IsSymm.apply_self_mul_apply_self_eq_sq_of_finrank_eq_two_of_apply_eq_zero {K W : Type*}
     [Field K] [AddCommGroup W] [Module K W] {B : BilinForm K W} (hB : B.IsSymm)
     (hW : finrank K W = 2) {z : W} (hz : z ≠ 0) (hBz : B z = 0) (u v : W) :

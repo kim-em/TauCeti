@@ -6,33 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.FullCover.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even part of the normalized full Clifford cover
 
-The normalized full Clifford cover `CliffordAlgebra.cliffordFullCover Q` consists of the Lipschitz
-elements whose reverse norm `reverse x * x` is `1` or `-1`. The even elements of the full cover
-form a subgroup. Over a field in which every element is a square up to sign, as over `ℝ`, it covers
-all of `SO(Q)` for a finite-dimensional nondegenerate quadratic space.
+The normalized full Clifford cover {name}`CliffordAlgebra.cliffordFullCover` of $`Q` consists of the
+Lipschitz elements whose reverse norm $`\operatorname{reverse}(x) \cdot x` is $`1` or $`-1`. The
+even elements of the full cover form a subgroup. Over a field in which every element is a square up
+to sign, as over $`\mathbb{R}`, it covers all of $`\operatorname{SO}(Q)` for a finite-dimensional
+nondegenerate quadratic space.
 
 ## Main definitions
 
-* `CliffordAlgebra.cliffordFullCoverEven`: the subgroup of even elements of the full cover.
+* {forward}`CliffordAlgebra.cliffordFullCoverEven`: the subgroup of even elements of the full cover.
 
 ## Main results
 
-* `CliffordAlgebra.range_spinToCliffordFullCover_le_cliffordFullCoverEven`: the Spin group lies
-  in the even part of the full cover.
-* `CliffordAlgebra.exists_cliffordFullCoverToOrthogonal_eq_and_mem_even_iff` and
-  `CliffordAlgebra.map_cliffordFullCoverEven`: when every element is a square up to sign, an
-  orthogonal transformation is the action of an even element of the full cover exactly when it
-  lies in `SO(Q)`, so the even part of the full cover covers `SO(Q)`.
+* {forward}`CliffordAlgebra.range_spinToCliffordFullCover_le_cliffordFullCoverEven`: the Spin group
+  lies in the even part of the full cover.
+* {forward}`CliffordAlgebra.exists_cliffordFullCoverToOrthogonal_eq_and_mem_even_iff` and
+  {forward}`CliffordAlgebra.map_cliffordFullCoverEven`: when every element is a square up to sign,
+  an orthogonal transformation is the action of an even element of the full cover exactly when it
+  lies in $`\operatorname{SO}(Q)`, so the even part of the full cover covers
+  $`\operatorname{SO}(Q)`.
 
 ## References
 
-* J. Gallier, *Clifford algebras, Clifford groups, and a generalization of the quaternions*,
-  arXiv:0805.0311v3, Definition 1.6, where `Pin(p, q)` is the norm `±1` cover.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* J. Gallier, _Clifford algebras, Clifford groups, and a generalization of the quaternions_,
+  arXiv:0805.0311v3, Definition 1.6, where $`\operatorname{Pin}(p, q)` is the norm $`\pm1` cover.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -84,9 +89,10 @@ section Field
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [Invertible (2 : K)] {Q : QuadraticForm K V}
 
-/-- **The even part of the full cover covers `SO(Q)`.** Over a field in which every element is a
-square up to sign, an orthogonal transformation of a finite-dimensional nondegenerate quadratic
-space is the action of an even element of the full cover exactly when it has determinant one. -/
+/-- *The even part of the full cover covers $`\operatorname{SO}(Q)`.* Over a field in which every
+element is a square up to sign, an orthogonal transformation of a finite-dimensional nondegenerate
+quadratic space is the action of an even element of the full cover exactly when it has determinant
+one. -/
 theorem exists_cliffordFullCoverToOrthogonal_eq_and_mem_even_iff (hQ : Q.Nondegenerate)
     (hK : ∀ a : K, IsSquare a ∨ IsSquare (-a)) (g : QuadraticMap.orthogonalGroup Q) :
     (∃ x : cliffordFullCover Q, cliffordFullCoverToOrthogonal Q x = g ∧
@@ -102,9 +108,9 @@ theorem exists_cliffordFullCoverToOrthogonal_eq_and_mem_even_iff (hQ : Q.Nondege
     rw [cliffordFullCoverToOrthogonal_apply] at hg
     exact ⟨x, rfl, mem_even_of_det_lipschitzToOrthogonal_eq_one Q _ hg⟩
 
-/-- **The even part of the full cover covers `SO(Q)`.** Over a field in which every element is a
-square up to sign, the image of the even part of the full cover of a finite-dimensional
-nondegenerate quadratic space is `SO(Q)`. -/
+/-- *The even part of the full cover covers $`\operatorname{SO}(Q)`.* Over a field in which every
+element is a square up to sign, the image of the even part of the full cover of a finite-dimensional
+nondegenerate quadratic space is $`\operatorname{SO}(Q)`. -/
 theorem map_cliffordFullCoverEven (hQ : Q.Nondegenerate)
     (hK : ∀ a : K, IsSquare a ∨ IsSquare (-a)) :
     (cliffordFullCoverEven Q).map (cliffordFullCoverToOrthogonal Q) =

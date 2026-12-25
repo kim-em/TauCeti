@@ -10,37 +10,44 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.BottPeriodicity
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Scaling
 public import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 public import TauCeti.LinearAlgebra.Matrix.Adjugate.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lorentzian four-dimensional real even Clifford algebra
 
-The even Clifford algebra of the real quadratic form of signature `(3,1)` is the algebra of
+The even Clifford algebra of the real quadratic form of signature $`(3,1)` is the algebra of
 two-by-two complex matrices. Under this identification, Clifford reversal is matrix adjugation,
 so the reverse norm-one equation is exactly the determinant-one equation.
 
-The construction first uses hyperbolic Bott periodicity to identify `Cl(1,2)` with
-`Cl(0,1) ⊗ M₂(ℝ) ≃ M₂(ℂ)`. Even-algebra dimension reduction then identifies `Cl⁺(3,1)` with
-`Cl(1,2)` and carries reversal to Clifford conjugation.
+The construction first uses hyperbolic Bott periodicity to identify $`\operatorname{Cl}(1,2)` with
+$`\operatorname{Cl}(0,1) \otimes M_2(\mathbb{R}) \simeq M_2(\mathbb{C})`. Even-algebra dimension
+reduction then identifies $`\operatorname{Cl}^+(3,1)` with $`\operatorname{Cl}(1,2)` and carries
+reversal to Clifford conjugation.
 
 ## Main definitions and results
 
-* `TauCeti.realCliffordOneTwoEquivComplexMatrix` identifies `Cl(1,2)` with `M₂(ℂ)`.
-* `TauCeti.realCliffordOneTwoEquivComplexMatrix_star` identifies Clifford conjugation with
+* {forward}`TauCeti.realCliffordOneTwoEquivComplexMatrix` identifies $`\operatorname{Cl}(1,2)` with
+  $`M_2(\mathbb{C})`.
+* {forward}`TauCeti.realCliffordOneTwoEquivComplexMatrix_star` identifies Clifford conjugation with
   matrix adjugation.
-* `TauCeti.realCliffordThreeOneEvenEquivComplexMatrix` identifies `Cl⁺(3,1)` with `M₂(ℂ)`.
-* `TauCeti.realCliffordThreeOneEvenEquivComplexMatrix_ι_eq_neg_mul_adjugate` writes a product of
-  two generators through the Hermitian matrix model of the vectors.
-* `TauCeti.realCliffordThreeOneEvenEquivComplexMatrix_reverseEven` identifies reversal with
+* {forward}`TauCeti.realCliffordThreeOneEvenEquivComplexMatrix` identifies
+  $`\operatorname{Cl}^+(3,1)` with $`M_2(\mathbb{C})`.
+* {forward}`TauCeti.realCliffordThreeOneEvenEquivComplexMatrix_ι_eq_neg_mul_adjugate` writes a
+  product of two generators through the Hermitian matrix model of the vectors.
+* {forward}`TauCeti.realCliffordThreeOneEvenEquivComplexMatrix_reverseEven` identifies reversal with
   matrix adjugation.
-* `TauCeti.realCliffordThreeOne_reverseEven_mul_self_eq_one_iff_det_eq_one` characterizes the
-  reverse-unitary carrier by determinant one.
-* `TauCeti.realCliffordThreeOneVectorEquivHermitian` identifies the quadratic space with the
-  Hermitian two-by-two complex matrices, carrying the negative quadratic form to the determinant.
+* {forward}`TauCeti.realCliffordThreeOne_reverseEven_mul_self_eq_one_iff_det_eq_one` characterizes
+  the reverse-unitary carrier by determinant one.
+* {forward}`TauCeti.realCliffordThreeOneVectorEquivHermitian` identifies the quadratic space with
+  the Hermitian two-by-two complex matrices, carrying the negative quadratic form to the
+  determinant.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §4.
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §8.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §4.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §8.
 -/
 
 public section
@@ -51,7 +58,7 @@ namespace TauCeti
 
 /-! ## The quadratic space as Hermitian matrices -/
 
-/-- The real Clifford form of signature `(3,1)` in coordinates. -/
+/-- The real Clifford form of signature $`(3,1)` in coordinates. -/
 @[simp]
 theorem realCliffordForm_three_one_apply (v : Fin 4 → ℝ) :
     realCliffordForm 3 1 v = v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 - v 3 ^ 2 := by
@@ -63,7 +70,7 @@ theorem realCliffordForm_three_one_apply (v : Fin 4 → ℝ) :
   simp only [one_mul, neg_one_mul]
   ring
 
-/-- The real Clifford form of signature `(1,3)`, the time-first Minkowski form, in coordinates. -/
+/-- The real Clifford form of signature $`(1,3)`, the time-first Minkowski form, in coordinates. -/
 @[simp]
 theorem realCliffordForm_one_three_apply (x : Fin 4 → ℝ) :
     realCliffordForm 1 3 x = x 0 ^ 2 - x 1 ^ 2 - x 2 ^ 2 - x 3 ^ 2 := by
@@ -87,8 +94,10 @@ private theorem realCliffordThreeOneVectorMatrix_isHermitian (v : Fin 4 → ℝ)
     simp [realCliffordThreeOneVectorMatrix, sub_eq_add_neg]
 
 /-- Lorentz four-space as the real vector space of Hermitian two-by-two complex matrices. The
-coordinate convention is compatible with `realCliffordThreeOneEvenEquivComplexMatrix`; the Spin
-action becomes Hermitian congruence in `realSpinThreeOneEquivSpecialLinear_action`. -/
+coordinate convention is compatible with {forward}`realCliffordThreeOneEvenEquivComplexMatrix`; the
+Spin action becomes Hermitian congruence in
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.ThreeOne")}`TauCeti.realSpinThreeOneEquivSpecialLinear_action`.
+-/
 noncomputable def realCliffordThreeOneVectorEquivHermitian :
     (Fin 4 → ℝ) ≃ₗ[ℝ]
       selfAdjoint.submodule ℝ (Matrix (Fin 2) (Fin 2) ℂ) where
@@ -172,7 +181,7 @@ theorem realCliffordThreeOneVectorEquivHermitian_det (v : Fin 4 → ℝ) :
 
 /-! ## The even Clifford algebra -/
 
-/-- The Lorentzian algebra model `Cl(1,2) ≃ M₂(ℂ)`. -/
+/-- The Lorentzian algebra model $`\operatorname{Cl}(1,2) \simeq M_2(\mathbb{C})`. -/
 noncomputable def realCliffordOneTwoEquivComplexMatrix :
     CliffordAlgebra (realCliffordForm 1 2) ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℂ :=
   (realCliffordBottEquiv 0 1).trans <|
@@ -191,7 +200,7 @@ private theorem realBottSplitIsometry_zero_one_apply (v : Fin (1 + 2) → ℝ) :
     · simpa using realBottSplitIsometry_snd_zero 0 1 v
     · simpa using realBottSplitIsometry_snd_one 0 1 v
 
-/-- The matrix coordinates of a generator in the Lorentzian model of `Cl(1,2)`. -/
+/-- The matrix coordinates of a generator in the Lorentzian model of $`\operatorname{Cl}(1,2)`. -/
 @[simp]
 theorem realCliffordOneTwoEquivComplexMatrix_ι (v : Fin (1 + 2) → ℝ) :
     realCliffordOneTwoEquivComplexMatrix (CliffordAlgebra.ι _ v) =
@@ -209,7 +218,8 @@ private theorem realCliffordOneTwoEquivComplexMatrix_ι_trace
     (realCliffordOneTwoEquivComplexMatrix (CliffordAlgebra.ι _ v)).trace = 0 := by
   simp [Matrix.trace, Fin.sum_univ_two]
 
-/-- In the complex matrix model of `Cl(1,2)`, Clifford conjugation is matrix adjugation. -/
+/-- In the complex matrix model of $`\operatorname{Cl}(1,2)`, Clifford conjugation is matrix
+adjugation. -/
 @[simp]
 theorem realCliffordOneTwoEquivComplexMatrix_star
     (x : CliffordAlgebra (realCliffordForm 1 2)) :
@@ -291,13 +301,13 @@ private theorem realCliffordThreeOneEvenEquivOneTwo_reverseEven
     CliffordAlgebra.equivOfIsometry_apply, CliffordAlgebra.map_star]
   rfl
 
-/-- The Lorentzian even-algebra model `Cl⁺(3,1) ≃ M₂(ℂ)`. -/
+/-- The Lorentzian even-algebra model $`\operatorname{Cl}^+(3,1) \simeq M_2(\mathbb{C})`. -/
 noncomputable def realCliffordThreeOneEvenEquivComplexMatrix :
     CliffordAlgebra.even (realCliffordForm 3 1) ≃ₐ[ℝ]
       Matrix (Fin 2) (Fin 2) ℂ :=
   realCliffordThreeOneEvenEquivOneTwo.trans realCliffordOneTwoEquivComplexMatrix
 
-/-- The complex matrix coordinates of a product of two generators of `Cl⁺(3,1)`. -/
+/-- The complex matrix coordinates of a product of two generators of $`\operatorname{Cl}^+(3,1)`. -/
 @[simp]
 theorem realCliffordThreeOneEvenEquivComplexMatrix_ι
     (m n : Fin (3 + 1) → ℝ) :
@@ -316,8 +326,9 @@ theorem realCliffordThreeOneEvenEquivComplexMatrix_ι
   fin_cases i <;> fin_cases j <;>
     simp [Algebra.algebraMap_eq_smul_one, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
-/-- A product of two generators of `Cl⁺(3,1)` is, in the complex matrix model, minus the product
-of the Hermitian matrix of the first vector with the adjugate Hermitian matrix of the second. -/
+/-- A product of two generators of $`\operatorname{Cl}^+(3,1)` is, in the complex matrix model,
+minus the product of the Hermitian matrix of the first vector with the adjugate Hermitian matrix of
+the second. -/
 theorem realCliffordThreeOneEvenEquivComplexMatrix_ι_eq_neg_mul_adjugate (m n : Fin 4 → ℝ) :
     realCliffordThreeOneEvenEquivComplexMatrix
         ((CliffordAlgebra.even.ι (realCliffordForm 3 1)).bilin m n) =
@@ -330,7 +341,8 @@ theorem realCliffordThreeOneEvenEquivComplexMatrix_ι_eq_neg_mul_adjugate (m n :
   ext i j
   fin_cases i <;> fin_cases j <;> simp <;> ring
 
-/-- In the complex matrix model of `Cl⁺(3,1)`, Clifford reversal is matrix adjugation. -/
+/-- In the complex matrix model of $`\operatorname{Cl}^+(3,1)`, Clifford reversal is matrix
+adjugation. -/
 @[simp]
 theorem realCliffordThreeOneEvenEquivComplexMatrix_reverseEven
     (x : CliffordAlgebra.even (realCliffordForm 3 1)) :
@@ -342,8 +354,8 @@ theorem realCliffordThreeOneEvenEquivComplexMatrix_reverseEven
     realCliffordOneTwoEquivComplexMatrix_star]
   rfl
 
-/-- In the Lorentzian matrix model of `Cl⁺(3,1)`, the reverse norm-one equation is determinant
-one. -/
+/-- In the Lorentzian matrix model of $`\operatorname{Cl}^+(3,1)`, the reverse norm-one equation is
+determinant one. -/
 -- Compute the matrix norm condition before generic one-sided-inverse rewrites.
 @[simp 1100]
 theorem realCliffordThreeOne_reverseEven_mul_self_eq_one_iff_det_eq_one

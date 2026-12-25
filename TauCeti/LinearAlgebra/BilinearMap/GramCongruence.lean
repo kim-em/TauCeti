@@ -7,16 +7,20 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 public import Mathlib.LinearAlgebra.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of basis for matrices of bilinear and sesquilinear maps
 
-Mathlib's `LinearMap.toMatrix₂_mul_basis_toMatrix` records how the matrix of a bilinear map
-responds to a change of basis, but it is stated for `B : M₁ →ₗ[R] M₂ →ₗ[R] R`, whose values are
-the scalars themselves. A bilinear map valued in an `R`-algebra `S` has no such lemma, because its
-matrix has entries in `S` while a change-of-basis matrix has entries in `R`; the two are related
-only after pushing the latter along `algebraMap R S`. That is what this file supplies, for
-`LinearMap.toMatrix₂Aux`, the combinator whose target is the map's own codomain.
+Mathlib's {name}`LinearMap.toMatrix₂_mul_basis_toMatrix` records how the matrix of a bilinear map
+responds to a change of basis, but it is stated for $`B`, an $`R`-bilinear map on $`M_1` and $`M_2`
+with values in $`R`, whose values are the scalars themselves. A bilinear map valued in an
+$`R`-algebra $`S` has no such lemma, because its matrix has entries in $`S` while a change-of-basis
+matrix has entries in $`R`; the two are related only after pushing the latter along
+{name}`algebraMap` from $`R` to $`S`. That is what this file supplies, for
+{name}`LinearMap.toMatrix₂Aux`, the combinator whose target is the map's own codomain.
 
 The file also supplies the semilinear analogue of Mathlib's theorem: when the codomain is the
 scalar ring, each coordinate matrix is first mapped by the ring homomorphism governing its
@@ -24,44 +28,50 @@ argument. This gives the involution-transpose formula for a sesquilinear form.
 
 ## Main results
 
-* `LinearMap.toMatrix₂Aux_comp_index`: precomposing the index families takes a submatrix, of
-  which reindexing a basis is the special case. Stated at the full sesquilinear generality
-  `LinearMap.toMatrix₂Aux` accepts, since the equality is definitional.
-* `LinearMap.toMatrix₂Aux_mul_map_basis_toMatrixₛₗ`: the change-of-basis law for a
+* {forward}`LinearMap.toMatrix₂Aux_comp_index`: precomposing the index families takes a submatrix,
+  of which reindexing a basis is the special case. Stated at the full sesquilinear generality
+  {name}`LinearMap.toMatrix₂Aux` accepts, since the equality is definitional.
+* {forward}`LinearMap.toMatrix₂Aux_mul_map_basis_toMatrixₛₗ`: the change-of-basis law for a
   sesquilinear map into a commutative semiring, with each coordinate matrix transformed by the
   ring homomorphism governing the corresponding argument. The new families need not be bases.
-* `LinearMap.conjTranspose_toMatrix_mul_toMatrix₂_mul_toMatrix`: the matrix of a form
+* {forward}`LinearMap.conjTranspose_toMatrix_mul_toMatrix₂_mul_toMatrix`: the matrix of a form
   conjugate-linear in its first argument, composed with linear maps on both sides, is
-  `[l]ᴴ G [r]`.
-* `LinearMap.det_toMatrix₂_basis_change`: under a change of basis, the determinant of the
-  matrix of a form semilinear in its first argument for `σ` is multiplied by the norm
-  `σ (det P) * det P` of the change-of-basis matrix `P`.
-* `LinearMap.toMatrix₂Aux_mul_map_basis_toMatrix`: the change-of-basis law, oriented as Mathlib's
-  is, with the change-of-basis matrices pushed into the codomain. The codomain need only be a
-  possibly noncommutative semiring, and the new families need not be bases.
-* `LinearMap.toMatrix₂Aux_compl₁₂`: the matrix of such a map composed with linear maps on both
-  sides, with the matrices of the linear maps pushed into the codomain.
-* `LinearMap.det_toMatrix₂Aux_eq_det_toMatrix₂Aux`: for a map on a single `ℤ`-module, the signed
-  determinant of the matrix is independent of the basis, and of its index type. An integral
-  change-of-basis matrix has determinant `±1`, so the congruence above multiplies the determinant
-  by its square, namely `1`. This needs `CommRing S` and **no order**; the absolute-value
-  statement is `congrArg abs` away and is left to the caller.
+  $`[l]^{\mathsf{H}} G [r]`.
+* {forward}`LinearMap.det_toMatrix₂_basis_change`: under a change of basis, the determinant of the
+  matrix of a form semilinear in its first argument for $`\sigma` is multiplied by the norm
+  $`\sigma(\det P) \cdot \det P` of the change-of-basis matrix $`P`.
+* {forward}`LinearMap.toMatrix₂Aux_mul_map_basis_toMatrix`: the change-of-basis law, oriented as
+  Mathlib's is, with the change-of-basis matrices pushed into the codomain. The codomain need only
+  be a possibly noncommutative semiring, and the new families need not be bases.
+* {forward}`LinearMap.toMatrix₂Aux_compl₁₂`: the matrix of such a map composed with linear maps on
+  both sides, with the matrices of the linear maps pushed into the codomain.
+* {forward}`LinearMap.det_toMatrix₂Aux_eq_det_toMatrix₂Aux`: for a map on a single
+  $`\mathbb{Z}`-module, the signed determinant of the matrix is independent of the basis, and of its
+  index type. An integral change-of-basis matrix has determinant $`\pm1`, so the congruence above
+  multiplies the determinant by its square, namely $`1`. This needs {forward_lean}`CommRing S` and
+  *no order*; the absolute-value statement is {name}`congrArg` applied to {name}`abs` away and is
+  left to the caller.
 
-The statements differ in what they ask of the codomain. `toMatrix₂Aux_comp_index` needs only an
+The statements differ in what they ask of the codomain.
+{forward (full := LinearMap.toMatrix₂Aux_comp_index)}`toMatrix₂Aux_comp_index` needs only an
 additive commutative monoid carrying the required actions. The sesquilinear change-of-basis law
 allows distinct source scalar rings and has values in a commutative semiring. The bilinear law
-allows values in an `R`-algebra, which may be a **noncommutative** semiring: the proof uses only
-that the images of `algebraMap` are central. The determinant results need a commutative ring: the
-sesquilinear one takes it as both scalars and values, and the basis-independent one takes `ℤ` as
-the scalars.
+allows values in an $`R`-algebra, which may be a *noncommutative* semiring: the proof uses only that
+the images of {name}`algebraMap` are central. The determinant results need a commutative ring: the
+sesquilinear one takes it as both scalars and values, and the basis-independent one takes
+$`\mathbb{Z}` as the scalars.
 
 ## Implementation notes
 
-`TauCeti/LinearAlgebra/IntegralLattice/Gram.lean` carries the same mathematics for an *integral*
-form — `gramMatrix`, `gramMatrix_reindex`, `gramDet_eq_gramDet`, `determinant`, `discriminant` —
-with the same argument about integral change-of-basis matrices having determinant `±1`. That
-development is `ℤ`-valued: its Gram matrix has entries in the scalars, so it cannot serve a map
-valued in a larger codomain, which is the gap filled here.
+{module -checked}`TauCeti.LinearAlgebra.IntegralLattice.Gram` carries the same mathematics for an
+_integral_ form — {name (scope := "TauCeti.LinearAlgebra.IntegralLattice.Gram")}`gramMatrix`,
+{name (scope := "TauCeti.LinearAlgebra.IntegralLattice.Gram")}`gramMatrix_reindex`,
+{name (scope := "TauCeti.LinearAlgebra.IntegralLattice.Gram")}`gramDet_eq_gramDet`,
+{name (scope := "TauCeti.LinearAlgebra.IntegralLattice.Gram")}`determinant`,
+{name (scope := "TauCeti.LinearAlgebra.IntegralLattice.Gram")}`discriminant` — with the same
+argument about integral change-of-basis matrices having determinant $`\pm1`. That development is
+$`\mathbb{Z}`-valued: its Gram matrix has entries in the scalars, so it cannot serve a map valued in
+a larger codomain, which is the gap filled here.
 -/
 
 public section
@@ -77,10 +87,11 @@ variable {R R₁ S₁ R₂ S₂ M₁ M₂ N₂ n m n' m' : Type*} [CommSemiring 
   [AddCommMonoid N₂] [Module R N₂] [Module S₁ N₂] [Module S₂ N₂] [SMulCommClass S₁ R N₂]
   [SMulCommClass S₂ R N₂] [SMulCommClass S₂ S₁ N₂] {σ₁ : R₁ →+* S₁} {σ₂ : R₂ →+* S₂}
 
-/-- **Precomposing the index families with any maps takes a submatrix.** Reindexing a basis is
-the special case where the maps are the inverses of equivalences, since `Module.Basis.coe_reindex`
-puts `b.reindex σ` into the form `b ∘ σ.symm`. Stated for the sesquilinear maps
-`LinearMap.toMatrix₂Aux` accepts, the equality being definitional. -/
+/-- *Precomposing the index families with any maps takes a submatrix.* Reindexing a basis is the
+special case where the maps are the inverses of equivalences, since {name}`Module.Basis.coe_reindex`
+puts $`b` reindexed by $`\sigma` ({name}`Module.Basis.reindex`) into the form $`b` composed with the
+inverse $`\sigma^{-1}` ({name}`Equiv.symm`). Stated for the sesquilinear maps
+{name}`LinearMap.toMatrix₂Aux` accepts, the equality being definitional. -/
 @[simp]
 theorem toMatrix₂Aux_comp_index (B : M₁ →ₛₗ[σ₁] M₂ →ₛₗ[σ₂] N₂) (v₁ : n → M₁) (v₂ : m → M₂)
     (e₁ : n' → n) (e₂ : m' → m) :
@@ -95,13 +106,13 @@ variable {R₁ R₂ S M₁ M₂ ι₁ ι₂ ι₁' ι₂' : Type*} [CommSemiring
   [CommSemiring S] [AddCommMonoid M₁] [Module R₁ M₁] [AddCommMonoid M₂] [Module R₂ M₂]
   {σ₁ : R₁ →+* S} {σ₂ : R₂ →+* S}
 
-/-- **Change of basis for a sesquilinear map.** If the first and second arguments are
-semilinear for `σ₁` and `σ₂`, respectively, then their coordinate matrices enter the
+/-- *Change of basis for a sesquilinear map.* If the first and second arguments are
+semilinear for {lean}`σ₁` and {lean}`σ₂`, respectively, then their coordinate matrices enter the
 change-of-basis formula after applying those ring homomorphisms entrywise.
 
-For a Laurent-sesquilinear pairing, `σ₁` is the involution `q ↦ q⁻¹` and `σ₂` is the
-identity, so the first factor is the involution-transpose of the change-of-basis matrix.
-The new families `c₁` and `c₂` need not be bases. -/
+For a Laurent-sesquilinear pairing, {lean}`σ₁` is the involution $`q \mapsto q^{-1}` and {lean}`σ₂`
+is the identity, so the first factor is the involution-transpose of the change-of-basis matrix. The
+new families {lean}`c₁` and {lean}`c₂` need not be bases. -/
 @[simp]
 theorem toMatrix₂Aux_mul_map_basis_toMatrixₛₗ [Fintype ι₁] [Fintype ι₂]
     (B : M₁ →ₛₗ[σ₁] M₂ →ₛₗ[σ₂] S) (b₁ : Module.Basis ι₁ R₁ M₁)
@@ -120,9 +131,9 @@ theorem toMatrix₂Aux_mul_map_basis_toMatrixₛₗ [Fintype ι₁] [Fintype ι�
   exact Finset.sum_congr rfl fun l _ ↦ by
     simp [mul_comm, mul_left_comm]
 
-/-- **The determinant of the matrix of a sesquilinear form changes by a norm.** For a form on a
-single module, semilinear in its first argument for `σ`, if `P` is the matrix of the basis `c` in
-the basis `b`, then `det G_c = σ (det P) * det P * det G_b`. -/
+/-- *The determinant of the matrix of a sesquilinear form changes by a norm.* For a form on a single
+module, semilinear in its first argument for {lean}`σ`, if $`P` is the matrix of the basis {lean}`c`
+in the basis {lean}`b`, then $`\det G_c = \sigma(\det P) \cdot \det P \cdot \det G_b`. -/
 theorem det_toMatrix₂_basis_change {R M ι : Type*} [CommRing R] [AddCommMonoid M] [Module R M]
     [Fintype ι] [DecidableEq ι] {σ : R →+* R} (B : M →ₛₗ[σ] M →ₗ[R] R)
     (b c : Module.Basis ι R M) :
@@ -132,9 +143,10 @@ theorem det_toMatrix₂_basis_change {R M ι : Type*} [CommRing R] [AddCommMonoi
     RingHom.coe_id, Matrix.map_id]
   ring
 
-/-- **The matrix of a sesquilinear form composed with linear maps on both sides.** For a form
-`B` conjugate-linear in its first argument, the matrix of `B (l ·) (r ·)` is `[l]ᴴ G [r]`, where
-`G` is the matrix of `B`. Compare `LinearMap.toMatrix₂_compl₁₂`, the bilinear case. -/
+/-- *The matrix of a sesquilinear form composed with linear maps on both sides.* For a form
+{lean}`B` conjugate-linear in its first argument, the matrix of $`B (l \cdot) (r \cdot)` is
+$`[l]^{\mathsf{H}} G [r]`, where $`G` is the matrix of {lean}`B`. Compare
+{name}`LinearMap.toMatrix₂_compl₁₂`, the bilinear case. -/
 theorem conjTranspose_toMatrix_mul_toMatrix₂_mul_toMatrix {R M₁ M₂ M₁' M₂' ι₁ ι₂ ι₁' ι₂' : Type*}
     [CommSemiring R] [StarRing R] [AddCommMonoid M₁] [Module R M₁] [AddCommMonoid M₂]
     [Module R M₂] [AddCommMonoid M₁'] [Module R M₁'] [AddCommMonoid M₂'] [Module R M₂']
@@ -160,11 +172,11 @@ section BasisChange
 variable {R S M₁ M₂ ι₁ ι₂ ι₁' ι₂' : Type*} [CommSemiring R] [AddCommMonoid M₁] [Module R M₁]
   [AddCommMonoid M₂] [Module R M₂] [Semiring S] [Algebra R S]
 
-/-- **The change-of-basis law for the matrix of a bilinear map valued outside the scalars.** The
-change-of-basis matrices enter through `algebraMap R S`, since the matrix of `B` has entries in
-`S`. Compare `LinearMap.toMatrix₂_mul_basis_toMatrix`, which is the case `S = R`. The codomain
-need not be commutative: the images of `algebraMap` are central, which is all the proof uses.
-The new families `c₁` and `c₂` need not be bases. -/
+/-- *The change-of-basis law for the matrix of a bilinear map valued outside the scalars.* The
+change-of-basis matrices enter through {lean}`algebraMap R S`, since the matrix of {lean}`B` has
+entries in {lean}`S`. Compare {name}`LinearMap.toMatrix₂_mul_basis_toMatrix`, which is the case
+$`S = R`. The codomain need not be commutative: the images of {name}`algebraMap` are central, which
+is all the proof uses. The new families {lean}`c₁` and {lean}`c₂` need not be bases. -/
 @[simp]
 theorem toMatrix₂Aux_mul_map_basis_toMatrix [Fintype ι₁] [Fintype ι₂] (B : M₁ →ₗ[R] M₂ →ₗ[R] S)
     (b₁ : Module.Basis ι₁ R M₁) (b₂ : Module.Basis ι₂ R M₂) (c₁ : ι₁' → M₁) (c₂ : ι₂' → M₂) :
@@ -188,9 +200,9 @@ theorem toMatrix₂Aux_mul_map_basis_toMatrix [Fintype ι₁] [Fintype ι₂] (B
 
 variable {M₁' M₂' : Type*} [AddCommMonoid M₁'] [Module R M₁'] [AddCommMonoid M₂'] [Module R M₂']
 
-/-- **The matrix of a bilinear map valued outside the scalars, composed with linear maps on both
-sides.** The matrices of the linear maps enter through `algebraMap R S`. Compare
-`LinearMap.toMatrix₂_compl₁₂`, which is the case `S = R`. -/
+/-- *The matrix of a bilinear map valued outside the scalars, composed with linear maps on both
+sides.* The matrices of the linear maps enter through {lean}`algebraMap R S`. Compare
+{name}`LinearMap.toMatrix₂_compl₁₂`, which is the case $`S = R`. -/
 theorem toMatrix₂Aux_compl₁₂ [Fintype ι₁] [Fintype ι₂] [Fintype ι₁'] [DecidableEq ι₁']
     [Fintype ι₂'] [DecidableEq ι₂'] (B : M₁ →ₗ[R] M₂ →ₗ[R] S) (b₁ : Module.Basis ι₁ R M₁)
     (b₂ : Module.Basis ι₂ R M₂) (b₁' : Module.Basis ι₁' R M₁') (b₂' : Module.Basis ι₂' R M₂')
@@ -210,9 +222,10 @@ section Determinant
 
 variable {S M ι ι' : Type*} [CommRing S] [AddCommGroup M]
 
-/-- **Over `ℤ`, the determinant of the matrix is basis-independent**, and independent of the index
-type too. An integral change-of-basis matrix has determinant `±1`, so the congruence of
-`toMatrix₂Aux_mul_map_basis_toMatrix` multiplies the determinant by its square, namely `1`. -/
+/-- *Over $`\mathbb{Z}`, the determinant of the matrix is basis-independent*, and independent of the
+index type too. An integral change-of-basis matrix has determinant $`\pm1`, so the congruence of
+{name}`toMatrix₂Aux_mul_map_basis_toMatrix` multiplies the determinant by its square, namely $`1`.
+-/
 theorem det_toMatrix₂Aux_eq_det_toMatrix₂Aux [Fintype ι] [DecidableEq ι] [Fintype ι']
     [DecidableEq ι'] (B : M →ₗ[ℤ] M →ₗ[ℤ] S) (b : Module.Basis ι ℤ M)
     (b' : Module.Basis ι' ℤ M) :

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpecialOrthogonal
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized reflection-pair lifts in Spin groups
@@ -18,17 +21,17 @@ real quadratic spaces, where nonzero vectors have nonzero norm and can be normal
 
 ## Main results
 
-* `CliffordAlgebra.spinReflectionPair` bundles the product of two unit Clifford generators as a
-  Spin element.
-* `CliffordAlgebra.spinReflectionPair_self` identifies a repeated pair with the identity.
-* `CliffordAlgebra.spinToOrthogonal_spinReflectionPair` computes the orthogonal action of a
+* {forward}`CliffordAlgebra.spinReflectionPair` bundles the product of two unit Clifford generators
+  as a Spin element.
+* {forward}`CliffordAlgebra.spinReflectionPair_self` identifies a repeated pair with the identity.
+* {forward}`CliffordAlgebra.spinToOrthogonal_spinReflectionPair` computes the orthogonal action of a
   normalized reflection pair.
-* `CliffordAlgebra.coe_spinToSpecialOrthogonal_spinReflectionPair` gives the same computation for
-  the special-orthogonal projection.
+* {forward}`CliffordAlgebra.coe_spinToSpecialOrthogonal_spinReflectionPair` gives the same
+  computation for the special-orthogonal projection.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
 -/
 
 public section

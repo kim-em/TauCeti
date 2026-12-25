@@ -12,43 +12,50 @@ import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Kernel
 import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm-one quaternions, the spinor kernel, and the sum of three squares
 
-For a nondegenerate ternary quadratic form over a field of characteristic not two, the even
-Clifford algebra is a quaternion algebra with reversal as conjugation, and Spin is its group of
-norm-one quaternions (`CliffordAlgebra.spinGroupEquivQuaternionUnitary`). Read through such a
-model, the Spin action is a homomorphism from the norm-one quaternions to `SO(Q)` with kernel
-`{±1}` and image the kernel of the spinor norm.
+For a nondegenerate ternary quadratic form over a field of characteristic not two, the even Clifford
+algebra is a quaternion algebra with reversal as conjugation, and Spin is its group of norm-one
+quaternions ({name}`CliffordAlgebra.spinGroupEquivQuaternionUnitary`). Read through such a model,
+the Spin action is a homomorphism from the norm-one quaternions to $`\operatorname{SO}(Q)` with
+kernel $`\{\pm 1\}` and image the kernel of the spinor norm.
 
-For the sum of three squares `x² + y² + z²` the model is the Hamilton quaternions
-`ℍ[R] = (-1, -1)_R`, over any commutative ring. Over a field the image of the norm-one Hamilton
-quaternions is all of `SO(x² + y² + z²)` exactly when every nonzero sum of three squares is a
-square. Over `ℚ` this fails, since `2 = 1² + 1² + 0²` is not a square: the rational points of
-`SO(x² + y² + z²)` are **not** the quotient of the norm-one rational Hamilton quaternions by `±1`,
-although the kernel of the map is exactly `{±1}`.
+For the sum of three squares $`x^2 + y^2 + z^2` the model is the Hamilton quaternions
+$`\mathbb{H}[R] = (-1, -1)_R`, over any commutative ring. Over a field the image of the norm-one
+Hamilton quaternions is all of $`\operatorname{SO}(x^2 + y^2 + z^2)` exactly when every nonzero sum
+of three squares is a square. Over $`\mathbb{Q}` this fails, since $`2 = 1^2 + 1^2 + 0^2` is not a
+square: the rational points of $`\operatorname{SO}(x^2 + y^2 + z^2)` are *not* the quotient of the
+norm-one rational Hamilton quaternions by $`\pm1`, although the kernel of the map is exactly
+$`\{\pm 1\}`.
 
 These coordinates also identify the compact real three-dimensional action with conjugation by
 unit Hamilton quaternions.
 
 ## Main results
 
-* `CliffordAlgebra.spinGroupEquivHamiltonUnitaryWeightedSumSquaresOne_action` identifies the
-  Spin action in these coordinates with quaternion conjugation.
-* `CliffordAlgebra.quaternionUnitaryToSpecialOrthogonal`: in dimension three, the homomorphism
-  from the norm-one quaternions of a model of `C₀` to `SO(Q)`, with kernel `{±1}`
-  (`CliffordAlgebra.mem_ker_quaternionUnitaryToSpecialOrthogonal_iff`) and image the spinor kernel
-  (`CliffordAlgebra.range_quaternionUnitaryToSpecialOrthogonal`).
-* `CliffordAlgebra.spinToSpecialOrthogonal_weightedSumSquares_one_surjective_iff`: the Spin action
-  on `SO(x² + y² + z²)` is surjective exactly when every nonzero sum of three squares is a square.
-* `CliffordAlgebra.exists_quaternionUnitaryHom_range_ne_top_rat`: over `ℚ`, the image of the
-  norm-one Hamilton quaternions is the spinor kernel, a proper subgroup of `SO(x² + y² + z²)`.
+* {forward}`CliffordAlgebra.spinGroupEquivHamiltonUnitaryWeightedSumSquaresOne_action` identifies
+  the Spin action in these coordinates with quaternion conjugation.
+* {forward}`CliffordAlgebra.quaternionUnitaryToSpecialOrthogonal`: in dimension three, the
+  homomorphism from the norm-one quaternions of a model of $`C_0` to $`\operatorname{SO}(Q)`, with
+  kernel $`\{\pm 1\}` ({forward}`CliffordAlgebra.mem_ker_quaternionUnitaryToSpecialOrthogonal_iff`)
+  and image the spinor kernel
+  ({forward}`CliffordAlgebra.range_quaternionUnitaryToSpecialOrthogonal`).
+* {forward}`CliffordAlgebra.spinToSpecialOrthogonal_weightedSumSquares_one_surjective_iff`: the Spin
+  action on $`\operatorname{SO}(x^2 + y^2 + z^2)` is surjective exactly when every nonzero sum of
+  three squares is a square.
+* {forward}`CliffordAlgebra.exists_quaternionUnitaryHom_range_ne_top_rat`: over $`\mathbb{Q}`, the
+  image of the norm-one Hamilton quaternions is the spinor kernel, a proper subgroup of
+  $`\operatorname{SO}(x^2 + y^2 + z^2)`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §55.
-* J. Voight, *Quaternion Algebras* (2021), §2.4 and Chapter 4.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §55.
+* J. Voight, _Quaternion Algebras_ (2021), §2.4 and Chapter 4.
 -/
 
 public section
@@ -67,19 +74,20 @@ variable [Invertible (2 : K)] {V : Type*} [AddCommGroup V] [Module K V]
   (e : even Q ≃ₐ[K] ℍ[K,a,0,b]) (he : ∀ x, e (reverseEven Q x) = star (e x))
 
 /-- The Spin action on a nondegenerate ternary quadratic space, read through a quaternion model
-`e` of the even Clifford algebra carrying reversal to conjugation: a homomorphism from the
-norm-one quaternions to `SO(Q)`. -/
+{lean}`e` of the even Clifford algebra carrying reversal to conjugation: a homomorphism from the
+norm-one quaternions to $`\operatorname{SO}(Q)`. -/
 noncomputable def quaternionUnitaryToSpecialOrthogonal :
     unitary ℍ[K,a,0,b] →* QuadraticMap.specialOrthogonalGroup Q :=
   (spinToSpecialOrthogonal Q).comp (spinGroupEquivQuaternionUnitary Q hQ hV e he).symm.toMonoidHom
 
-/-- A norm-one quaternion acts on `V` as the Spin element it corresponds to under the model. -/
+/-- A norm-one quaternion acts on {lean}`V` as the Spin element it corresponds to under the model.
+-/
 theorem quaternionUnitaryToSpecialOrthogonal_apply (q : unitary ℍ[K,a,0,b]) :
     quaternionUnitaryToSpecialOrthogonal Q hQ hV e he q =
       spinToSpecialOrthogonal Q ((spinGroupEquivQuaternionUnitary Q hQ hV e he).symm q) :=
   (rfl)
 
-/-- The kernel of the norm-one quaternions acting on a ternary quadratic space is `{±1}`. -/
+/-- The kernel of the norm-one quaternions acting on a ternary quadratic space is $`\{\pm 1\}`. -/
 theorem mem_ker_quaternionUnitaryToSpecialOrthogonal_iff [FiniteDimensional K V]
     (q : unitary ℍ[K,a,0,b]) :
     q ∈ (quaternionUnitaryToSpecialOrthogonal Q hQ hV e he).ker ↔ q = 1 ∨ q = -1 := by
@@ -89,8 +97,8 @@ theorem mem_ker_quaternionUnitaryToSpecialOrthogonal_iff [FiniteDimensional K V]
     simp [E, coe_spinGroupEquivQuaternionUnitary_symm_apply, Unitary.coe_neg]
   exact (mem_ker_spinToSpecialOrthogonal_iff Q hQ (E.symm q)).trans (by simp [← hE])
 
-/-- **Norm-one quaternions cover the spinor kernel in dimension three.** The image of the
-norm-one quaternions in `SO(Q)` is the kernel of the spinor norm. -/
+/-- *Norm-one quaternions cover the spinor kernel in dimension three.* The image of the
+norm-one quaternions in $`\operatorname{SO}(Q)` is the kernel of the spinor norm. -/
 theorem range_quaternionUnitaryToSpecialOrthogonal [FiniteDimensional K V] :
     (quaternionUnitaryToSpecialOrthogonal Q hQ hV e he).range = (spinorNorm Q hQ).ker := by
   rw [quaternionUnitaryToSpecialOrthogonal, MonoidHom.range_comp,
@@ -338,8 +346,8 @@ theorem spinGroupEquivHamiltonUnitaryWeightedSumSquaresOne_action
     spinGroupEquivHamiltonUnitaryWeightedSumSquaresOne,
     coe_spinGroupEquivQuaternionUnitary_apply]
 
-/-- The Spin action on the special orthogonal group of `x² + y² + z²` is surjective exactly when
-every nonzero sum of three squares in `K` is a square. -/
+/-- The Spin action on the special orthogonal group of $`x^2 + y^2 + z^2` is surjective exactly when
+every nonzero sum of three squares in {lean}`K` is a square. -/
 theorem spinToSpecialOrthogonal_weightedSumSquares_one_surjective_iff :
     Function.Surjective (spinToSpecialOrthogonal (weightedSumSquares K ![(1 : K), 1, 1])) ↔
       ∀ x y z : K, x ^ 2 + y ^ 2 + z ^ 2 ≠ 0 → IsSquare (x ^ 2 + y ^ 2 + z ^ 2) := by
@@ -361,7 +369,7 @@ theorem spinToSpecialOrthogonal_weightedSumSquares_one_surjective_iff :
     exact h _ _ _ (by rw [← happ, hv]; exact a.ne_zero)
 
 /-- The Spin action on the special orthogonal group of the rational sum of three squares is not
-surjective on rational points: `2 = 1² + 1² + 0²` is not a rational square. -/
+surjective on rational points: $`2 = 1^2 + 1^2 + 0^2` is not a rational square. -/
 theorem not_surjective_spinToSpecialOrthogonal_weightedSumSquares_one_rat :
     ¬ Function.Surjective (spinToSpecialOrthogonal (weightedSumSquares ℚ ![(1 : ℚ), 1, 1])) := by
   rw [spinToSpecialOrthogonal_weightedSumSquares_one_surjective_iff]
@@ -369,10 +377,11 @@ theorem not_surjective_spinToSpecialOrthogonal_weightedSumSquares_one_rat :
   have := h 1 1 0 (by norm_num)
   norm_num at this
 
-/-- **The rational sum of three squares.** The homomorphism from the norm-one rational Hamilton
-quaternions to `SO(x² + y² + z²)(ℚ)` has kernel `{±1}` and image the spinor kernel, and that image
-is a proper subgroup: `SO(x² + y² + z²)(ℚ)` is not the quotient of the norm-one quaternions by
-`±1`. -/
+/-- *The rational sum of three squares.* The homomorphism from the norm-one rational Hamilton
+quaternions to $`\operatorname{SO}(x^2 + y^2 + z^2)(\mathbb{Q})` has kernel $`\{\pm 1\}` and image
+the spinor kernel, and that image is a proper subgroup:
+$`\operatorname{SO}(x^2 + y^2 + z^2)(\mathbb{Q})` is not the quotient of the norm-one quaternions by
+$`\pm1`. -/
 theorem exists_quaternionUnitaryHom_range_ne_top_rat :
     ∃ f : unitary ℍ[ℚ] →*
         QuadraticMap.specialOrthogonalGroup (weightedSumSquares ℚ ![(1 : ℚ), 1, 1]),

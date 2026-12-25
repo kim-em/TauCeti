@@ -14,83 +14,97 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.TorusCharacter
 import TauCeti.LinearAlgebra.Eigenspace.Involution
 import TauCeti.LinearAlgebra.End.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Clifford action of the Kähler form
 
-Let `J` be an orthogonal complex structure on a finite-dimensional real inner product space `V`,
-with Kähler two-vector `ω` (`TauCeti.AlmostComplexStructure.kahlerForm`). For the quadratic form
-`Q v = -‖v‖²`, write `c = CliffordAlgebra.ι Q` and `c₂ = CliffordAlgebra.bivectorExterior Q` for
-Clifford multiplication by vectors and by two-forms.
+Let $`J` be an orthogonal complex structure on a finite-dimensional real inner product space $`V`,
+with Kähler two-vector $`\omega` ({name}`TauCeti.AlmostComplexStructure.kahlerForm`). For the
+quadratic form $`Q(v) = -\|v\|^2`, write $`c` = {name}`CliffordAlgebra.ι` $`Q` and $`c_2` =
+{name}`CliffordAlgebra.bivectorExterior` $`Q` for Clifford multiplication by vectors and by
+two-forms.
 
-The commutator of the Clifford image of any two-vector `F` with a generator is the Clifford image
-of the contraction `v ⌟ F` (`TauCeti.twoVectorContraction`): `⁅c₂(F), c(v)⁆ = 2 c(v ⌟ F)`
-(`TauCeti.bivectorExterior_lie_ι_of_eq_neg_norm_sq`). For the Kähler two-vector `v ⌟ ω = J v`
-(`TauCeti.AlmostComplexStructure.twoVectorContraction_kahlerForm`), so the commutator of `c₂(ω)`
-with a generator is the Clifford image of `J`: `⁅c₂(ω), c(v)⁆ = 2 c(J v)`. On a Clifford module
-this is how the eigenspaces of `c₂(ω)` see `J`.
-For instance, on Taubes's canonical line, the `-2i`-eigenline of `c₂(ω)` in the positive
-half-spinors of a four-dimensional spin module, `v ↦ c(v) u` turns `J` into multiplication by `i`
-(`TauCeti.SeibergWitten.ι_apply_apply_of_cliffordProjection_apply_eq_self`).
+The commutator of the Clifford image of any two-vector $`F` with a generator is the Clifford image
+of the contraction $`v \lrcorner F` ({name}`TauCeti.twoVectorContraction`):
+$`[c_2(F), c(v)] = 2 c(v \lrcorner F)`
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Bivector.Contraction")}`TauCeti.bivectorExterior_lie_ι_of_eq_neg_norm_sq`).
+For the Kähler two-vector $`v \lrcorner \omega = J v`
+({name}`TauCeti.AlmostComplexStructure.twoVectorContraction_kahlerForm`), so the commutator of
+$`c_2(\omega)` with a generator is the Clifford image of $`J`: $`[c_2(\omega), c(v)] = 2 c(J v)`. On
+a Clifford module this is how the eigenspaces of $`c_2(\omega)` see $`J`. For instance, on Taubes's
+canonical line, the $`-2i`-eigenline of $`c_2(\omega)` in the positive half-spinors of a
+four-dimensional spin module, $`v \mapsto c(v) u` turns $`J` into multiplication by $`i`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Canonical.Line")}`TauCeti.SeibergWitten.ι_apply_apply_of_cliffordProjection_apply_eq_self`).
 
-In dimension four, with a unitary frame `(e₀, e₁, e₂, e₃)`, `J e₀ = e₁` and `J e₂ = e₃`, the
-Kähler two-vector is `ω = e₀ ∧ e₁ + e₂ ∧ e₃`, and `c₂` sends it to `c(e₀) c(e₁) + c(e₂) c(e₃)`.
+In dimension four, with a unitary frame $`(e_0, e_1, e_2, e_3)`, $`J e_0 = e_1` and $`J e_2 = e_3`,
+the Kähler two-vector is $`\omega = e_0 \land e_1 + e_2 \land e_3`, and $`c_2` sends it to
+$`c(e_0) c(e_1) + c(e_2) c(e_3)`.
 
-On any complex Clifford module `W`, with `c(v) = ρ (ι Q v)`, this pins down Clifford multiplication
-on the eigenvectors of `c₂(ω)`, with no Hermitian structure, chirality or orientation assumed. On
-`ψ ∈ W` with `c₂(ω) ψ = μ ψ`, `μ ≠ 0`, the commuting square roots of `-1` `c(e₀) c(e₁)` and
-`c(e₂) c(e₃)` both act by `μ / 2`, so `2 c(J v) ψ = -μ c(v) ψ`. The canonical eigenspace is the
-`-2i`-eigenspace of `c₂(ω)`, which contains Taubes's canonical line. In the basis `(e₀, e₂)` of
-the complex vector space `(V, J)` (`TauCeti.AlmostComplexStructure.basisOfOrthonormalBasisFinFour`),
-with coordinates `z₀(v) = ⟪e₀, v⟫ + i ⟪e₁, v⟫` and `z₂(v) = ⟪e₂, v⟫ + i ⟪e₃, v⟫`, a canonical
-eigenvector `ψ` satisfies `c(v) ψ = z₀(v) c(e₀) ψ + z₂(v) c(e₂) ψ` and
+On any complex Clifford module $`W`, with $`c(v) = \rho(\iota_Q(v))`, this pins down Clifford
+multiplication on the eigenvectors of $`c_2(\omega)`, with no Hermitian structure, chirality or
+orientation assumed. On $`\psi \in W` with $`c_2(\omega) \psi = \mu \psi`, $`\mu \ne 0`, the
+commuting square roots of $`-1` $`c(e_0) c(e_1)` and $`c(e_2) c(e_3)` both act by $`\mu / 2`, so
+$`2 c(J v) \psi = -\mu c(v) \psi`. The canonical eigenspace is the $`-2i`-eigenspace of
+$`c_2(\omega)`, which contains Taubes's canonical line. In the basis $`(e_0, e_2)` of the complex
+vector space $`(V, J)` ({name}`TauCeti.AlmostComplexStructure.basisOfOrthonormalBasisFinFour`), with
+coordinates $`z_0(v) = \langle e_0, v \rangle + i \langle e_1, v \rangle` and
+$`z_2(v) = \langle e_2, v \rangle + i \langle e_3, v \rangle`, a canonical eigenvector $`\psi`
+satisfies $`c(v) \psi = z_0(v) c(e_0) \psi + z_2(v) c(e_2) \psi` and
 
-`c(v) c(w) ψ = (z₀(v) z₂(w) - z₂(v) z₀(w)) c(e₀) c(e₂) ψ - (⟪v, w⟫ - i ⟪v, J w⟫) ψ`,
+$`c(v) c(w) \psi = (z_0(v) z_2(w) - z_2(v) z_0(w)) c(e_0) c(e_2) \psi - (\langle v, w \rangle - i \langle v, J w \rangle) \psi`,
 
-where `c(e₀) c(e₂) ψ` lies in the `2i`-eigenspace.
+where $`c(e_0) c(e_2) \psi` lies in the $`2i`-eigenspace.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.bivectorExterior_kahlerForm`:
-  `c₂(ω) = c(e₀) c(e₁) + c(e₂) c(e₃)` in a unitary frame.
-* `TauCeti.AlmostComplexStructure.ι_one_apply_and_ι_three_apply_of_bivectorExterior_apply_eq_smul`,
-  `TauCeti.AlmostComplexStructure.bivectorExterior_apply_eq_smul_of_ι_one_apply_of_ι_three_apply`,
-  and `TauCeti.AlmostComplexStructure.two_smul_ι_apply_apply_of_bivectorExterior_apply_eq_smul`:
-  `c(e₁) ψ = -(μ / 2) c(e₀) ψ`, `c(e₃) ψ = -(μ / 2) c(e₂) ψ` and `2 c(J v) ψ = -μ c(v) ψ` for
-  `c₂(ω) ψ = μ ψ` with `μ ≠ 0`, and conversely `c(e₁) ψ = μ c(e₀) ψ`, `c(e₃) ψ = μ c(e₂) ψ` imply
-  `c₂(ω) ψ = (-2 μ) ψ`.
-* `TauCeti.AlmostComplexStructure.ι_one_apply_and_ι_three_apply_of_bivectorExterior_apply`:
-  `c(e₁) ψ = i c(e₀) ψ` and `c(e₃) ψ = i c(e₂) ψ` for `c₂(ω) ψ = -2i ψ`, with the resulting
-  frame products `TauCeti.AlmostComplexStructure.ι_apply_ι_zero_apply_of_bivectorExterior_apply`,
-  `TauCeti.AlmostComplexStructure.ι_apply_ι_two_apply_of_bivectorExterior_apply` and
-  `TauCeti.AlmostComplexStructure.ι_apply_ι_zero_apply_ι_two_apply_of_bivectorExterior_apply`.
-* `TauCeti.AlmostComplexStructure.sum_smul_ι_apply_of_bivectorExterior_apply` and
-  `TauCeti.AlmostComplexStructure.sum_smul_ι_apply_eq_zero_iff_of_bivectorExterior_apply`:
-  `∑ₖ x_k c(e_k) ψ = (x₀ + i x₁) c(e₀) ψ + (x₂ + i x₃) c(e₂) ψ` for `c₂(ω) ψ = -2i ψ`, vanishing
-  iff `ψ = 0` or `x₀ + i x₁ = x₂ + i x₃ = 0`.
-* `TauCeti.AlmostComplexStructure.ι_apply_of_bivectorExterior_apply` and
-  `TauCeti.AlmostComplexStructure.ι_apply_apply_of_bivectorExterior_apply`:
-  `c(v) ψ = z₀(v) c(e₀) ψ + z₂(v) c(e₂) ψ` and `c(J v) ψ = i c(v) ψ` for `c₂(ω) ψ = -2i ψ`.
-* `TauCeti.AlmostComplexStructure.ι_apply_ι_apply_of_bivectorExterior_apply`: the formula for
-  `c(v) c(w) ψ` above, and
-  `bivectorExterior_kahlerForm_apply_ι_apply_ι_apply_of_bivectorExterior_apply` (also in
-  `TauCeti.AlmostComplexStructure`): `c(e₀) c(e₂)` takes the `μ`-eigenspace to the
-  `-μ`-eigenspace for every scalar `μ`.
-* `TauCeti.AlmostComplexStructure.exists_ne_zero_bivectorExterior_apply`: a nontrivial complex
-  Clifford module has a nonzero positive half-spinor of Kähler eigenvalue `-2i` in the complex
-  orientation. In the opposite orientation, a positive half-spinor of nonzero Kähler eigenvalue
-  vanishes (`eq_zero_of_bivectorExterior_apply_of_orientation_eq_neg`).
-* `TauCeti.AlmostComplexStructure.canonicalSubmodulePositiveBasis`: in the invariant Clifford
-  submodule generated from a nonzero positive `-2i`-eigenspinor `u`, the positive half-spinors
-  have basis `u` and `c(e₀) c(e₂) u`.
-* `TauCeti.AlmostComplexStructure.bivectorExterior_apply_add_bivectorExterior_kahlerForm_apply_eq`:
-  the derivative `c(θ v) u₀ + c(J v) ψ = i c(v) ψ` of the identity `c(J v) u₀ = i c(v) u₀` gives
-  the derivative `c₂(x) u₀ + c₂(ω) ψ = -2i ψ` of the eigenvalue equation, where `x` represents
-  `⟪θ ·, ·⟫`.
+* {forward}`TauCeti.AlmostComplexStructure.bivectorExterior_kahlerForm`:
+  $`c_2(\omega) = c(e_0) c(e_1) + c(e_2) c(e_3)` in a unitary frame.
+* {forward}`TauCeti.AlmostComplexStructure.ι_one_apply_and_ι_three_apply_of_bivectorExterior_apply_eq_smul`,
+  {forward}`TauCeti.AlmostComplexStructure.bivectorExterior_apply_eq_smul_of_ι_one_apply_of_ι_three_apply`,
+  and
+  {forward}`TauCeti.AlmostComplexStructure.two_smul_ι_apply_apply_of_bivectorExterior_apply_eq_smul`:
+  $`c(e_1) \psi = -(\mu / 2) c(e_0) \psi`, $`c(e_3) \psi = -(\mu / 2) c(e_2) \psi` and
+  $`2 c(J v) \psi = -\mu c(v) \psi` for $`c_2(\omega) \psi = \mu \psi` with $`\mu \ne 0`, and
+  conversely $`c(e_1) \psi = \mu c(e_0) \psi`, $`c(e_3) \psi = \mu c(e_2) \psi` imply
+  $`c_2(\omega) \psi = (-2 \mu) \psi`.
+* {forward}`TauCeti.AlmostComplexStructure.ι_one_apply_and_ι_three_apply_of_bivectorExterior_apply`:
+  $`c(e_1) \psi = i c(e_0) \psi` and $`c(e_3) \psi = i c(e_2) \psi` for
+  $`c_2(\omega) \psi = -2i \psi`, with the resulting frame products
+  {forward}`TauCeti.AlmostComplexStructure.ι_apply_ι_zero_apply_of_bivectorExterior_apply`,
+  {forward}`TauCeti.AlmostComplexStructure.ι_apply_ι_two_apply_of_bivectorExterior_apply` and
+  {forward}`TauCeti.AlmostComplexStructure.ι_apply_ι_zero_apply_ι_two_apply_of_bivectorExterior_apply`.
+* {forward}`TauCeti.AlmostComplexStructure.sum_smul_ι_apply_of_bivectorExterior_apply` and
+  {forward}`TauCeti.AlmostComplexStructure.sum_smul_ι_apply_eq_zero_iff_of_bivectorExterior_apply`:
+  $`\sum_k x_k c(e_k) \psi = (x_0 + i x_1) c(e_0) \psi + (x_2 + i x_3) c(e_2) \psi` for
+  $`c_2(\omega) \psi = -2i \psi`, vanishing iff $`\psi = 0` or $`x_0 + i x_1 = x_2 + i x_3 = 0`.
+* {forward}`TauCeti.AlmostComplexStructure.ι_apply_of_bivectorExterior_apply` and
+  {forward}`TauCeti.AlmostComplexStructure.ι_apply_apply_of_bivectorExterior_apply`:
+  $`c(v) \psi = z_0(v) c(e_0) \psi + z_2(v) c(e_2) \psi` and $`c(J v) \psi = i c(v) \psi` for
+  $`c_2(\omega) \psi = -2i \psi`.
+* {forward}`TauCeti.AlmostComplexStructure.ι_apply_ι_apply_of_bivectorExterior_apply`: the formula
+  for $`c(v) c(w) \psi` above, and
+  {forward (full := TauCeti.AlmostComplexStructure.bivectorExterior_kahlerForm_apply_ι_apply_ι_apply_of_bivectorExterior_apply)}`bivectorExterior_kahlerForm_apply_ι_apply_ι_apply_of_bivectorExterior_apply`
+  (also in {name}`TauCeti.AlmostComplexStructure`): $`c(e_0) c(e_2)` takes the $`\mu`-eigenspace to
+  the $`-\mu`-eigenspace for every scalar $`\mu`.
+* {forward}`TauCeti.AlmostComplexStructure.exists_ne_zero_bivectorExterior_apply`: a nontrivial
+  complex Clifford module has a nonzero positive half-spinor of Kähler eigenvalue $`-2i` in the
+  complex orientation. In the opposite orientation, a positive half-spinor of nonzero Kähler
+  eigenvalue vanishes
+  ({forward (full := TauCeti.AlmostComplexStructure.eq_zero_of_bivectorExterior_apply_of_orientation_eq_neg)}`eq_zero_of_bivectorExterior_apply_of_orientation_eq_neg`).
+* {forward}`TauCeti.AlmostComplexStructure.canonicalSubmodulePositiveBasis`: in the invariant
+  Clifford submodule generated from a nonzero positive $`-2i`-eigenspinor $`u`, the positive
+  half-spinors have basis $`u` and $`c(e_0) c(e_2) u`.
+* {forward}`TauCeti.AlmostComplexStructure.bivectorExterior_apply_add_bivectorExterior_kahlerForm_apply_eq`:
+  the derivative $`c(\theta v) u_0 + c(J v) \psi = i c(v) \psi` of the identity
+  $`c(J v) u_0 = i c(v) u_0` gives the derivative $`c_2(x) u_0 + c_2(\omega) \psi = -2i \psi` of the
+  eigenvalue equation, where $`x` represents $`\langle \theta \cdot, \cdot \rangle`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Appendix D.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.4.
 -/
@@ -110,8 +124,8 @@ section Frame
 variable {e : OrthonormalBasis (Fin 4) ℝ V} (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3)
 
 include hQ h₀ h₂ in
-/-- **The Clifford image of the Kähler form** in a unitary frame:
-`c₂(ω) = c(e₀) c(e₁) + c(e₂) c(e₃)`. -/
+/-- *The Clifford image of the Kähler form* in a unitary frame:
+$`c_2(\omega) = c(e_0) c(e_1) + c(e_2) c(e_3)`. -/
 theorem bivectorExterior_kahlerForm :
     bivectorExterior Q J.kahlerForm = ι Q (e 0) * ι Q (e 1) + ι Q (e 2) * ι Q (e 3) := by
   have hortho {i j : Fin 4} (hij : i ≠ j) : Q.IsOrtho (e i) (e j) :=
@@ -120,18 +134,18 @@ theorem bivectorExterior_kahlerForm :
     bivectorExterior_apply_ιMulti, bivector_eq_ι_mul_ι_of_isOrtho Q (hortho (by decide)),
     bivector_eq_ι_mul_ι_of_isOrtho Q (hortho (by decide))]
 
-/-! ### Clifford multiplication on the eigenvectors of `c₂(ω)`
+/-! ### Clifford multiplication on the eigenvectors of $`c_2(\omega)`
 
 These formulas are purely algebraic: they hold on any complex Clifford module, with no Hermitian
-structure or finite dimensionality on `W`. -/
+structure or finite dimensionality on $`W`. -/
 
 section ComplexModule
 
 variable {W : Type*} [AddCommGroup W] [Module ℂ W] {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W}
 
 include hQ h₀ h₂ in
-/-- `c₂(ω) x = c(e₀) c(e₁) x + c(e₂) c(e₃) x` in a unitary frame
-(`bivectorExterior_kahlerForm`). -/
+/-- $`c_2(\omega) x = c(e_0) c(e_1) x + c(e_2) c(e_3) x` in a unitary frame
+({name}`bivectorExterior_kahlerForm`). -/
 private theorem map_bivectorExterior_kahlerForm_apply (x : W) :
     ρ (bivectorExterior Q J.kahlerForm) x =
       ρ (ι Q (e 0)) (ρ (ι Q (e 1)) x) + ρ (ι Q (e 2)) (ρ (ι Q (e 3)) x) := by
@@ -139,10 +153,10 @@ private theorem map_bivectorExterior_kahlerForm_apply (x : W) :
     LinearMap.add_apply, mul_apply_eq_comp, mul_apply_eq_comp]
 
 include hQ h₀ h₂ in
-/-- On an eigenvector `ψ ∈ W` of `c₂(ω) = c(e₀) c(e₁) + c(e₂) c(e₃)` with nonzero eigenvalue `μ`,
-the commuting square roots of `-1` `c(e₀) c(e₁)` and `c(e₂) c(e₃)` both act by `μ / 2`, so
-`c(e₁) ψ = -(μ / 2) c(e₀) ψ` and `c(e₃) ψ = -(μ / 2) c(e₂) ψ`. No chirality or orientation is
-needed. -/
+/-- On an eigenvector $`\psi \in W` of $`c_2(\omega) = c(e_0) c(e_1) + c(e_2) c(e_3)` with nonzero
+eigenvalue {lean}`μ`, the commuting square roots of $`-1` $`c(e_0) c(e_1)` and $`c(e_2) c(e_3)` both
+act by $`\mu / 2`, so $`c(e_1) \psi = -(\mu / 2) c(e_0) \psi` and
+$`c(e_3) \psi = -(\mu / 2) c(e_2) \psi`. No chirality or orientation is needed. -/
 theorem ι_one_apply_and_ι_three_apply_of_bivectorExterior_apply_eq_smul {μ : ℂ} (hμ : μ ≠ 0)
     {ψ : W} (hψ : ρ (bivectorExterior Q J.kahlerForm) ψ = μ • ψ) :
     ρ (ι Q (e 1)) ψ = -(μ / 2) • ρ (ι Q (e 0)) ψ ∧
@@ -176,9 +190,9 @@ theorem ι_one_apply_and_ι_three_apply_of_bivectorExterior_apply_eq_smul {μ : 
   exact ⟨by linear_combination (norm := module) -h01, by linear_combination (norm := module) -h23⟩
 
 include hQ h₀ h₂ in
-/-- Conversely to `ι_one_apply_and_ι_three_apply_of_bivectorExterior_apply_eq_smul`, if
-`c(e₁) ψ = μ c(e₀) ψ` and `c(e₃) ψ = μ c(e₂) ψ` in a unitary frame, then
-`c₂(ω) ψ = (-2 μ) ψ`. No chirality or orientation is needed. -/
+/-- Conversely to {name}`ι_one_apply_and_ι_three_apply_of_bivectorExterior_apply_eq_smul`, if
+$`c(e_1) \psi = \mu c(e_0) \psi` and $`c(e_3) \psi = \mu c(e_2) \psi` in a unitary frame, then
+$`c_2(\omega) \psi = (-2 \mu) \psi`. No chirality or orientation is needed. -/
 theorem bivectorExterior_apply_eq_smul_of_ι_one_apply_of_ι_three_apply {μ : ℂ} {ψ : W}
     (h1 : ρ (ι Q (e 1)) ψ = μ • ρ (ι Q (e 0)) ψ)
     (h3 : ρ (ι Q (e 3)) ψ = μ • ρ (ι Q (e 2)) ψ) :
@@ -188,10 +202,12 @@ theorem bivectorExterior_apply_eq_smul_of_ι_one_apply_of_ι_three_apply {μ : �
   module
 
 include hQ h₀ h₂ in
-/-- On a `-2i`-eigenvector `ψ ∈ W` of `c₂(ω)`, `c(e₁) ψ = i c(e₀) ψ` and `c(e₃) ψ = i c(e₂) ψ`
-(`ι_one_apply_and_ι_three_apply_of_bivectorExterior_apply_eq_smul`). A positive half-spinor fixed
-by `P_α` is such an eigenvector
-(`TauCeti.SeibergWitten.bivectorExterior_apply_of_cliffordProjection_apply_eq_self`). -/
+/-- On a $`-2i`-eigenvector $`\psi \in W` of $`c_2(\omega)`, $`c(e_1) \psi = i c(e_0) \psi` and
+$`c(e_3) \psi = i c(e_2) \psi`
+({name}`ι_one_apply_and_ι_three_apply_of_bivectorExterior_apply_eq_smul`). A positive half-spinor
+fixed by $`P_{\alpha}` is such an eigenvector
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.SelfDualSplitting")}`TauCeti.SeibergWitten.bivectorExterior_apply_of_cliffordProjection_apply_eq_self`).
+-/
 theorem ι_one_apply_and_ι_three_apply_of_bivectorExterior_apply {ψ : W}
     (hψ : ρ (bivectorExterior Q J.kahlerForm) ψ = (-2 * Complex.I) • ψ) :
     ρ (ι Q (e 1)) ψ = Complex.I • ρ (ι Q (e 0)) ψ ∧
@@ -201,9 +217,9 @@ theorem ι_one_apply_and_ι_three_apply_of_bivectorExterior_apply {ψ : W}
   rwa [show -(-2 * Complex.I / 2) = Complex.I by ring] at h
 
 include hQ h₀ h₂ in
-/-- On an eigenvector `ψ ∈ W` of `c₂(ω)` with nonzero eigenvalue `μ`, Clifford multiplication
-intertwines `J` with the scalar `-μ / 2`: `2 c(J v) ψ = -μ c(v) ψ`. No chirality or orientation is
-needed. -/
+/-- On an eigenvector $`\psi \in W` of $`c_2(\omega)` with nonzero eigenvalue {lean}`μ`, Clifford
+multiplication intertwines {lean}`J` with the scalar $`-\mu / 2`: $`2 c(J v) \psi = -\mu c(v) \psi`.
+No chirality or orientation is needed. -/
 theorem two_smul_ι_apply_apply_of_bivectorExterior_apply_eq_smul {μ : ℂ} (hμ : μ ≠ 0) {ψ : W}
     (hψ : ρ (bivectorExterior Q J.kahlerForm) ψ = μ • ψ) (v : V) :
     (2 : ℂ) • ρ (ι Q (J v)) ψ = -μ • ρ (ι Q v) ψ := by
@@ -225,11 +241,13 @@ theorem two_smul_ι_apply_apply_of_bivectorExterior_apply_eq_smul {μ : ℂ} (h�
   linear_combination (norm := module) (-2 * e.repr v 1 : ℂ) • hsq₀ + (-2 * e.repr v 3 : ℂ) • hsq₂
 
 include hQ h₀ h₂ in
-/-- **Clifford multiplication of a complex covector on the canonical eigenspace**: if
-`c₂(ω) ψ = -2i ψ`, then `∑ₖ x_k c(e_k) ψ = (x₀ + i x₁) c(e₀) ψ + (x₂ + i x₃) c(e₂) ψ`. Only the two
-`∂bar`-components `x₀ + i x₁` and `x₂ + i x₃` of the covector survive. A positive half-spinor fixed
-by `P_α` is such an eigenvector
-(`TauCeti.SeibergWitten.bivectorExterior_apply_of_cliffordProjection_apply_eq_self`). -/
+/-- *Clifford multiplication of a complex covector on the canonical eigenspace*: if
+$`c_2(\omega) \psi = -2i \psi`, then
+$`\sum_k x_k c(e_k) \psi = (x_0 + i x_1) c(e_0) \psi + (x_2 + i x_3) c(e_2) \psi`. Only the two
+$`\bar\partial`-components $`x_0 + i x_1` and $`x_2 + i x_3` of the covector survive. A positive
+half-spinor fixed by $`P_{\alpha}` is such an eigenvector
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.SelfDualSplitting")}`TauCeti.SeibergWitten.bivectorExterior_apply_of_cliffordProjection_apply_eq_self`).
+-/
 theorem sum_smul_ι_apply_of_bivectorExterior_apply {ψ : W}
     (hψ : ρ (bivectorExterior Q J.kahlerForm) ψ = (-2 * Complex.I) • ψ) (x : Fin 4 → ℂ) :
     ∑ k, x k • ρ (ι Q (e k)) ψ =
@@ -239,12 +257,15 @@ theorem sum_smul_ι_apply_of_bivectorExterior_apply {ψ : W}
   module
 
 include hQ h₀ h₂ in
-/-- **Clifford multiplication on the canonical eigenspace in complex coordinates**: if
-`c₂(ω) ψ = -2i ψ`, then `c(v) ψ = z₀(v) c(e₀) ψ + z₂(v) c(e₂) ψ`, where
-`z₀(v) = ⟪e₀, v⟫ + i ⟪e₁, v⟫` and `z₂(v) = ⟪e₂, v⟫ + i ⟪e₃, v⟫` are the coordinates of `v` in the
-basis `(e₀, e₂)` of the complex vector space `(V, J)`
-(`basisOfOrthonormalBasisFinFour`). A positive half-spinor fixed by `P_α` is such an eigenvector
-(`TauCeti.SeibergWitten.bivectorExterior_apply_of_cliffordProjection_apply_eq_self`). -/
+/-- *Clifford multiplication on the canonical eigenspace in complex coordinates*: if
+$`c_2(\omega) \psi = -2i \psi`, then $`c(v) \psi = z_0(v) c(e_0) \psi + z_2(v) c(e_2) \psi`, where
+$`z_0(v) = \langle e_0, v \rangle + i \langle e_1, v \rangle` and
+$`z_2(v) = \langle e_2, v \rangle + i \langle e_3, v \rangle` are the coordinates of {lean}`v` in
+the basis $`(e_0, e_2)` of the complex vector space $`(V, J)`
+({name}`basisOfOrthonormalBasisFinFour`). A positive half-spinor fixed by $`P_{\alpha}` is such an
+eigenvector
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.SelfDualSplitting")}`TauCeti.SeibergWitten.bivectorExterior_apply_of_cliffordProjection_apply_eq_self`).
+-/
 theorem ι_apply_of_bivectorExterior_apply {ψ : W}
     (hψ : ρ (bivectorExterior Q J.kahlerForm) ψ = (-2 * Complex.I) • ψ) (v : V) :
     letI := J.complexModule
@@ -258,9 +279,9 @@ theorem ι_apply_of_bivectorExterior_apply {ψ : W}
     basisOfOrthonormalBasisFinFour_repr_apply_one]
 
 include hQ h₀ h₂ in
-/-- **On the canonical eigenspace, Clifford multiplication turns `J` into `i`**: if
-`c₂(ω) ψ = -2i ψ`, then `c(J v) ψ = i c(v) ψ`, because the complex coordinates of `J v` are `i`
-times those of `v` (`ι_apply_of_bivectorExterior_apply`). -/
+/-- *On the canonical eigenspace, Clifford multiplication turns {lean}`J` into $`i`*: if
+$`c_2(\omega) \psi = -2i \psi`, then $`c(J v) \psi = i c(v) \psi`, because the complex coordinates
+of {lean}`J v` are $`i` times those of {lean}`v` ({name}`ι_apply_of_bivectorExterior_apply`). -/
 theorem ι_apply_apply_of_bivectorExterior_apply {ψ : W}
     (hψ : ρ (bivectorExterior Q J.kahlerForm) ψ = (-2 * Complex.I) • ψ) (v : V) :
     ρ (ι Q (J v)) ψ = Complex.I • ρ (ι Q v) ψ := by
@@ -270,8 +291,8 @@ theorem ι_apply_apply_of_bivectorExterior_apply {ψ : W}
   simp only [smul_apply, smul_eq_mul, smul_add, smul_smul]
 
 include hQ h₀ h₂ in
-/-- Clifford multiplication by the frame on `c(e₀) ψ`, for a `-2i`-eigenvector `ψ` of `c₂(ω)`:
-`c(e₁) c(e₀) ψ = i ψ` and `c(e₃) c(e₀) ψ = -i c(e₀) c(e₂) ψ`. -/
+/-- Clifford multiplication by the frame on $`c(e_0) \psi`, for a $`-2i`-eigenvector {lean}`ψ` of
+$`c_2(\omega)`: $`c(e_1) c(e_0) \psi = i \psi` and $`c(e_3) c(e_0) \psi = -i c(e_0) c(e_2) \psi`. -/
 theorem ι_apply_ι_zero_apply_of_bivectorExterior_apply {ψ : W}
     (hψ : ρ (bivectorExterior Q J.kahlerForm) ψ = (-2 * Complex.I) • ψ) :
     ρ (ι Q (e 1)) (ρ (ι Q (e 0)) ψ) = Complex.I • ψ ∧
@@ -283,8 +304,8 @@ theorem ι_apply_ι_zero_apply_of_bivectorExterior_apply {ψ : W}
   · rw [e.map_ι_apply_map_ι_apply_comm hQ ρ (by decide), h₃, map_smul]
 
 include hQ h₀ h₂ in
-/-- Clifford multiplication by the frame on `c(e₂) ψ`, for a `-2i`-eigenvector `ψ` of `c₂(ω)`:
-`c(e₁) c(e₂) ψ = i c(e₀) c(e₂) ψ` and `c(e₃) c(e₂) ψ = i ψ`. -/
+/-- Clifford multiplication by the frame on $`c(e_2) \psi`, for a $`-2i`-eigenvector {lean}`ψ` of
+$`c_2(\omega)`: $`c(e_1) c(e_2) \psi = i c(e_0) c(e_2) \psi` and $`c(e_3) c(e_2) \psi = i \psi`. -/
 theorem ι_apply_ι_two_apply_of_bivectorExterior_apply {ψ : W}
     (hψ : ρ (bivectorExterior Q J.kahlerForm) ψ = (-2 * Complex.I) • ψ) :
     ρ (ι Q (e 1)) (ρ (ι Q (e 2)) ψ) = Complex.I • ρ (ι Q (e 0)) (ρ (ι Q (e 2)) ψ) ∧
@@ -297,8 +318,9 @@ theorem ι_apply_ι_two_apply_of_bivectorExterior_apply {ψ : W}
       e.map_ι_apply_map_ι_apply hQ ρ, smul_neg, neg_neg]
 
 include hQ h₀ h₂ in
-/-- Clifford multiplication by the frame on `c(e₀) c(e₂) ψ`, for a `-2i`-eigenvector `ψ` of
-`c₂(ω)`: `c(e₁) c(e₀) c(e₂) ψ = i c(e₂) ψ` and `c(e₃) c(e₀) c(e₂) ψ = -i c(e₀) ψ`. -/
+/-- Clifford multiplication by the frame on $`c(e_0) c(e_2) \psi`, for a $`-2i`-eigenvector
+{lean}`ψ` of $`c_2(\omega)`: $`c(e_1) c(e_0) c(e_2) \psi = i c(e_2) \psi` and
+$`c(e_3) c(e_0) c(e_2) \psi = -i c(e_0) \psi`. -/
 theorem ι_apply_ι_zero_apply_ι_two_apply_of_bivectorExterior_apply {ψ : W}
     (hψ : ρ (bivectorExterior Q J.kahlerForm) ψ = (-2 * Complex.I) • ψ) :
     ρ (ι Q (e 1)) (ρ (ι Q (e 0)) (ρ (ι Q (e 2)) ψ)) = Complex.I • ρ (ι Q (e 2)) ψ ∧
@@ -310,12 +332,14 @@ theorem ι_apply_ι_zero_apply_ι_two_apply_of_bivectorExterior_apply {ψ : W}
   · rw [e.map_ι_apply_map_ι_apply_comm hQ ρ (by decide), p32, map_smul, neg_smul]
 
 include hQ h₀ h₂ in
-/-- **Two Clifford multiplications on the canonical eigenspace**: if `c₂(ω) ψ = -2i ψ`, then
-`c(v) c(w) ψ = (z₀(v) z₂(w) - z₂(v) z₀(w)) c(e₀) c(e₂) ψ - (⟪v, w⟫ - i ⟪v, J w⟫) ψ`,
-where `z₀(v) = ⟪e₀, v⟫ + i ⟪e₁, v⟫` and `z₂(v) = ⟪e₂, v⟫ + i ⟪e₃, v⟫` are the coordinates of `v` in
-the basis `(e₀, e₂)` of the complex vector space `(V, J)`. The first coefficient is the complex
-determinant of `v, w` in this basis, and `⟪v, w⟫ - i ⟪v, J w⟫` is the Hermitian product of
-`(V, J)`. -/
+/-- *Two Clifford multiplications on the canonical eigenspace*: if $`c_2(\omega) \psi = -2i \psi`,
+then
+$`c(v) c(w) \psi = (z_0(v) z_2(w) - z_2(v) z_0(w)) c(e_0) c(e_2) \psi - (\langle v, w \rangle - i \langle v, J w \rangle) \psi`,
+where $`z_0(v) = \langle e_0, v \rangle + i \langle e_1, v \rangle` and
+$`z_2(v) = \langle e_2, v \rangle + i \langle e_3, v \rangle` are the coordinates of {lean}`v` in
+the basis $`(e_0, e_2)` of the complex vector space $`(V, J)`. The first coefficient is the complex
+determinant of $`v, w` in this basis, and $`\langle v, w \rangle - i \langle v, J w \rangle` is the
+Hermitian product of $`(V, J)`. -/
 theorem ι_apply_ι_apply_of_bivectorExterior_apply {ψ : W}
     (hψ : ρ (bivectorExterior Q J.kahlerForm) ψ = (-2 * Complex.I) • ψ) (v w : V) :
     letI := J.complexModule
@@ -353,7 +377,8 @@ theorem ι_apply_ι_apply_of_bivectorExterior_apply {ψ : W}
   · ring
 
 include hQ h₀ h₂ in
-/-- The product `c(e₀) c(e₂)` exchanges the `μ`- and `-μ`-eigenspaces of the Kähler action. -/
+/-- The product $`c(e_0) c(e_2)` exchanges the {lean}`μ`- and $`-\mu`-eigenspaces of the Kähler
+action. -/
 theorem bivectorExterior_kahlerForm_apply_ι_apply_ι_apply_of_bivectorExterior_apply {μ : ℂ} {ψ : W}
     (hψ : ρ (bivectorExterior Q J.kahlerForm) ψ = μ • ψ) :
     ρ (bivectorExterior Q J.kahlerForm) (ρ (ι Q (e 0)) (ρ (ι Q (e 2)) ψ)) =
@@ -369,9 +394,10 @@ theorem bivectorExterior_kahlerForm_apply_ι_apply_ι_apply_of_bivectorExterior_
   abel
 
 include hQ h₀ h₂ in
-/-- **The Dirac symbol on the canonical eigenspace vanishes exactly on `∂bar`-closed covectors**:
-if `c₂(ω) ψ = -2i ψ`, then `∑ₖ x_k c(e_k) ψ = 0` if and only if `ψ = 0` or
-`x₀ + i x₁ = x₂ + i x₃ = 0`. No Hermitian structure, chirality or orientation is needed. -/
+/-- *The Dirac symbol on the canonical eigenspace vanishes exactly on $`\bar\partial`-closed
+covectors*: if $`c_2(\omega) \psi = -2i \psi`, then $`\sum_k x_k c(e_k) \psi = 0` if and only if
+$`\psi = 0` or $`x_0 + i x_1 = x_2 + i x_3 = 0`. No Hermitian structure, chirality or orientation is
+needed. -/
 theorem sum_smul_ι_apply_eq_zero_iff_of_bivectorExterior_apply {ψ : W}
     (hψ : ρ (bivectorExterior Q J.kahlerForm) ψ = (-2 * Complex.I) • ψ) (x : Fin 4 → ℂ) :
     ∑ k, x k • ρ (ι Q (e k)) ψ = 0 ↔
@@ -418,7 +444,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {Q : Quadr
   {W : Type*} [AddCommGroup W] [Module ℂ W] {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W}
   (e : OrthonormalBasis (Fin 4) ℝ V) (u : W)
 
-/-- The complex subspace `span {u, c(e₀) c(e₂) u, c(e₀) u, c(e₂) u}` generated
+/-- The complex subspace $`\operatorname{span}\{u, c(e_0) c(e_2) u, c(e_0) u, c(e_2) u\}` generated
 by a spinor and its Clifford translates. -/
 noncomputable abbrev canonicalSubmodule : Submodule ℂ W :=
   Submodule.span ℂ {u, ρ (ι Q (e 0)) (ρ (ι Q (e 2)) u), ρ (ι Q (e 0)) u, ρ (ι Q (e 2)) u}
@@ -486,9 +512,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
 local instance finiteDimensionalKahlerHalfSpinors : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
-/-- If `e` is a unitary frame of `J` with opposite orientation `o = -e.toBasis.orientation`, then
-`c₂(ω)` vanishes on `W⁺(o)`, so every eigenvector of `c₂(ω)` in `W⁺(o)` with nonzero eigenvalue is
-zero. -/
+/-- If {lean}`e` is a unitary frame of {lean}`J` with opposite orientation
+{lean}`o = -e.toBasis.orientation`, then $`c_2(\omega)` vanishes on $`W^+(o)`, so every eigenvector
+of $`c_2(\omega)` in $`W^+(o)` with nonzero eigenvalue is zero. -/
 theorem eq_zero_of_bivectorExterior_apply_of_orientation_eq_neg
     {e : OrthonormalBasis (Fin 4) ℝ V} (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3) (hne : o = -e.toBasis.orientation)
@@ -512,8 +538,8 @@ theorem eq_zero_of_bivectorExterior_apply_of_orientation_eq_neg
     h23, neg_one_smul, add_neg_cancel] at hψ
   exact (smul_eq_zero.1 hψ.symm).resolve_left hμ
 
-/-- Any nontrivial complex Clifford module has a nonzero `-2i`-eigenvector of `c₂(ω)` in `W⁺(o)`
-when `J` induces the orientation `o`. -/
+/-- Any nontrivial complex Clifford module has a nonzero $`-2i`-eigenvector of $`c_2(\omega)` in
+$`W^+(o)` when {lean}`J` induces the orientation {lean}`o`. -/
 theorem exists_ne_zero_bivectorExterior_apply [Nontrivial W] (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) (ho : J.orientation Fact.out = o) :
     ∃ u : eigenspace (ρ (chirality Q o)) 1, (u : W) ≠ 0 ∧
@@ -563,8 +589,8 @@ theorem exists_ne_zero_bivectorExterior_apply [Nontrivial W] (hQ : ∀ v, Q v = 
     · simpa using bivectorExterior_kahlerForm_apply_ι_apply_ι_apply_of_bivectorExterior_apply
         hQ h₀ h₂ hzω
 
-/-- Each frame generator `c(e k)` maps the four generators of `e.canonicalSubmodule u` back into
-`e.canonicalSubmodule u`. -/
+/-- Each frame generator $`c(e_k)` maps the four generators of {lean}`e.canonicalSubmodule u` back
+into {lean}`e.canonicalSubmodule u`. -/
 private theorem canonicalSubmodule_le_comap_ι_basis {e : OrthonormalBasis (Fin 4) ℝ V}
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3)
     {u : W} (hu : ρ (bivectorExterior Q J.kahlerForm) u = (-2 * Complex.I) • u)
@@ -610,7 +636,8 @@ private theorem canonicalSubmodule_le_comap_ι_basis {e : OrthonormalBasis (Fin 
   · rw [e.map_ι_apply_map_ι_apply hQ ρ]; exact M.neg_mem hb₀M
   · rw [p32]; exact M.smul_mem _ hb₀M
 
-/-- `e.canonicalSubmodule u` is invariant under every Clifford element `a : CliffordAlgebra Q`. -/
+/-- {lean}`e.canonicalSubmodule u` is invariant under every Clifford element
+{lean}`a : CliffordAlgebra Q`. -/
 theorem mapsTo_canonicalSubmodule {e : OrthonormalBasis (Fin 4) ℝ V}
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3)
     {u : W} (hu : ρ (bivectorExterior Q J.kahlerForm) u = (-2 * Complex.I) • u)
@@ -636,15 +663,15 @@ theorem mapsTo_canonicalSubmodule {e : OrthonormalBasis (Fin 4) ℝ V}
     rw [map_add, LinearMap.add_apply]
     exact M.add_mem (ha _ hw) (hb _ hw)
 
-/-- The Clifford action `ρ` restricted to `e.canonicalSubmodule u`. -/
+/-- The Clifford action {lean}`ρ` restricted to {lean}`e.canonicalSubmodule u`. -/
 noncomputable def canonicalSubmoduleAlgHom {e : OrthonormalBasis (Fin 4) ℝ V}
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3)
     {u : W} (hu : ρ (bivectorExterior Q J.kahlerForm) u = (-2 * Complex.I) • u) :
     CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ (e.canonicalSubmodule (ρ := ρ) u) :=
   ρ.restrictEnd _ (mapsTo_canonicalSubmodule hQ h₀ h₂ hu)
 
-/-- The restricted Clifford action on `e.canonicalSubmodule u` agrees with `ρ` on underlying
-vectors. -/
+/-- The restricted Clifford action on {lean}`e.canonicalSubmodule u` agrees with {lean}`ρ` on
+underlying vectors. -/
 @[simp]
 theorem coe_canonicalSubmoduleAlgHom_apply {e : OrthonormalBasis (Fin 4) ℝ V}
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3)
@@ -653,8 +680,8 @@ theorem coe_canonicalSubmoduleAlgHom_apply {e : OrthonormalBasis (Fin 4) ℝ V}
     (canonicalSubmoduleAlgHom hQ h₀ h₂ hu a w : W) = ρ a w :=
   AlgHom.coe_restrictEnd_apply ρ _ _ a w
 
-/-- Every positive half-spinor in `e.canonicalSubmodule u` is a linear combination of `u` and
-`c(e₀) c(e₂) u`. -/
+/-- Every positive half-spinor in {lean}`e.canonicalSubmodule u` is a linear combination of
+{lean}`u` and $`c(e_0) c(e_2) u`. -/
 theorem mem_span_positive_canonicalSubmodule {e : OrthonormalBasis (Fin 4) ℝ V}
     {u : eigenspace (ρ (chirality Q o)) 1} {w : W} (hwM : w ∈ e.canonicalSubmodule (ρ := ρ) u)
     (hwΓ : ρ (chirality Q o) w = w) :
@@ -676,8 +703,8 @@ theorem mem_span_positive_canonicalSubmodule {e : OrthonormalBasis (Fin 4) ℝ V
     (smul_eq_zero.1 h2).resolve_left two_ne_zero
   exact ⟨c₀, c₁, by linear_combination (norm := module) h23⟩
 
-/-- For a nonzero `-2i`-eigenvector `u ∈ W⁺(o)` of `c₂(ω)`, `(u, c(e₀) c(e₂) u)` is a `ℂ`-basis of
-the positive half-spinors of `e.canonicalSubmodule u`. -/
+/-- For a nonzero $`-2i`-eigenvector $`u \in W^+(o)` of $`c_2(\omega)`, $`(u, c(e_0) c(e_2) u)` is a
+$`\mathbb{C}`-basis of the positive half-spinors of {lean}`e.canonicalSubmodule u`. -/
 noncomputable def canonicalSubmodulePositiveBasis {e : OrthonormalBasis (Fin 4) ℝ V}
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3)
     {u : eigenspace (ρ (chirality Q o)) 1} (hu₀ : (u : W) ≠ 0)
@@ -729,7 +756,7 @@ noncomputable def canonicalSubmodulePositiveBasis {e : OrthonormalBasis (Fin 4) 
     exact Submodule.add_mem _ (Submodule.smul_mem _ _ (Submodule.subset_span ⟨0, rfl⟩))
       (Submodule.smul_mem _ _ (Submodule.subset_span ⟨1, rfl⟩))
 
-/-- The zeroth vector of `canonicalSubmodulePositiveBasis` has underlying vector `u`. -/
+/-- The zeroth vector of {name}`canonicalSubmodulePositiveBasis` has underlying vector {lean}`u`. -/
 @[simp]
 theorem coe_canonicalSubmodulePositiveBasis_zero {e : OrthonormalBasis (Fin 4) ℝ V}
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3)
@@ -739,7 +766,8 @@ theorem coe_canonicalSubmodulePositiveBasis_zero {e : OrthonormalBasis (Fin 4) �
         e.canonicalSubmodule (ρ := ρ) u) : W) = u := by
   simp [canonicalSubmodulePositiveBasis]
 
-/-- The first vector of `canonicalSubmodulePositiveBasis` has underlying vector `c(e₀) c(e₂) u`. -/
+/-- The first vector of {name}`canonicalSubmodulePositiveBasis` has underlying vector
+$`c(e_0) c(e_2) u`. -/
 @[simp]
 theorem coe_canonicalSubmodulePositiveBasis_one {e : OrthonormalBasis (Fin 4) ℝ V}
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3)
@@ -749,8 +777,8 @@ theorem coe_canonicalSubmodulePositiveBasis_one {e : OrthonormalBasis (Fin 4) �
         e.canonicalSubmodule (ρ := ρ) u) : W) = ρ (ι Q (e 0)) (ρ (ι Q (e 2)) u) := by
   simp [canonicalSubmodulePositiveBasis]
 
-/-- Applying `c(A e₀) c(A e₂)` to a `-2i`-eigenvector `u` of `c₂(ω)`, for
-`A = unitaryGroupFrameEquiv g`, scales `c(e₀) c(e₂) u` by `det g`. -/
+/-- Applying $`c(A e_0) c(A e_2)` to a $`-2i`-eigenvector {lean}`u` of $`c_2(\omega)`, for
+$`A = \operatorname{unitaryGroupFrameEquiv}(g)`, scales $`c(e_0) c(e_2) u` by $`\det g`. -/
 theorem ι_apply_ι_apply_unitaryGroupFrameEquiv {e : OrthonormalBasis (Fin 4) ℝ V}
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3)
     {u : W} (hu : ρ (bivectorExterior Q J.kahlerForm) u = (-2 * Complex.I) • u)
@@ -797,11 +825,12 @@ theorem ι_apply_ι_apply_unitaryGroupFrameEquiv {e : OrthonormalBasis (Fin 4) �
   simp
 
 
-/-- **The differentiated eigenvalue equation from the vector form of the canonical line.** Let `J`
-be an orthogonal complex structure, `θ` an endomorphism represented by the two-vector `x`, and
-suppose that `c(θ v) u₀ + c(J v) ψ = i c(v) ψ` for every vector `v`, as is the derivative of the
-identity `c(J v) u₀ = i c(v) u₀` along a direction in which `J` has derivative `θ` and `u₀` has
-derivative `ψ`. Then `c₂(x) u₀ + c₂(ω) ψ = -2i ψ`, for the Kähler two-vector `ω` of `J`. -/
+/-- *The differentiated eigenvalue equation from the vector form of the canonical line.* Let
+{lean}`J` be an orthogonal complex structure, {lean}`θ` an endomorphism represented by the
+two-vector {lean}`x`, and suppose that $`c(\theta v) u_0 + c(J v) \psi = i c(v) \psi` for every
+vector $`v`, as is the derivative of the identity $`c(J v) u_0 = i c(v) u_0` along a direction in
+which {lean}`J` has derivative {lean}`θ` and {lean}`u₀` has derivative {lean}`ψ`. Then
+$`c_2(x) u_0 + c_2(\omega) \psi = -2i \psi`, for the Kähler two-vector $`\omega` of {lean}`J`. -/
 theorem bivectorExterior_apply_add_bivectorExterior_kahlerForm_apply_eq
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hJ : ∀ v w, ⟪J v, J w⟫ = ⟪v, w⟫) {θ : V →ₗ[ℝ] V}
     {x : ⋀[ℝ]^2 V} (hx : ∀ a b, ⟪x, exteriorPower.ιMulti ℝ 2 ![a, b]⟫ = ⟪θ a, b⟫) {u₀ ψ : W}

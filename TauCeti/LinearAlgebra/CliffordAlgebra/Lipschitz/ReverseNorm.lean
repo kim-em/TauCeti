@@ -10,51 +10,60 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.BaseChange
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Pin.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reverse norm of the Lipschitz group
 
-A Clifford algebra carries two anti-involutions that fix the scalars: the reversion `reverse`,
-which fixes every vector, and Mathlib's `star = reverse ∘ involute`, which negates every vector.
-Each gives a norm on the Lipschitz group. The `star` norm `lipschitzNorm` takes the value `-Q v`
-on a vector `v`. This file develops the `reverse` norm `x ↦ reverse x * x`, which takes the
-value `Q v` on the nose, so a spinor norm defined through it sends the reflection in `v` to the
-square class of `Q v` rather than of `-Q v`.
+A Clifford algebra carries two anti-involutions that fix the scalars: the reversion
+{name (full := CliffordAlgebra.reverse)}`reverse`, which fixes every vector, and Mathlib's
+{name}`star` $`=` {name (full := CliffordAlgebra.reverse)}`reverse` $`\circ`
+{name (full := CliffordAlgebra.involute)}`involute`, which negates every vector. Each gives a norm
+on the Lipschitz group. The {name}`star` norm
+{name (full := CliffordAlgebra.lipschitzNorm)}`lipschitzNorm` takes the value $`-Q(v)` on a vector
+$`v`. This file develops the {name (full := CliffordAlgebra.reverse)}`reverse` norm
+$`x \mapsto \operatorname{reverse}(x) \cdot x`, which takes the value $`Q(v)` on the nose, so a
+spinor norm defined through it sends the reflection in $`v` to the square class of $`Q(v)` rather
+than of $`-Q(v)`.
 
-The two norms agree on even elements and differ by the sign `(-1) ^ r` on a product of `r`
-vectors. Since the square class of `-1` is in general nontrivial, they genuinely differ on odd
-Lipschitz elements. Mathlib's Pin and Spin groups are cut out by the `star` norm. On the even
+The two norms agree on even elements and differ by the sign $`(-1)^r` on a product of $`r`
+vectors. Since the square class of $`-1` is in general nontrivial, they genuinely differ on odd
+Lipschitz elements. Mathlib's Pin and Spin groups are cut out by the {name}`star` norm. On the even
 part the two norms agree, so the Spin group is exactly the set of even Lipschitz elements of
 reverse norm one.
 
 ## Main results
 
-* `CliffordAlgebra.reverse_prod_map_ι_mul_prod_map_ι`: the reverse norm of a product of vectors
-  is the product of their quadratic norms.
-* `CliffordAlgebra.star_mul_self_eq_reverse_mul_self_of_mem_even` and
-  `CliffordAlgebra.star_mul_self_eq_neg_one_pow_smul_reverse_mul_self`: the two norms agree on
-  even elements and differ by `(-1) ^ r` on a product of `r` vectors.
-* `CliffordAlgebra.cliffordNorm`: the unit-valued reverse norm on the Lipschitz group, with its
-  defining equation `CliffordAlgebra.reverse_mul_self_eq_algebraMap_cliffordNorm`.
-* `CliffordAlgebra.cliffordNorm_comp_lipschitzGroupMap` and
-  `CliffordAlgebra.cliffordNorm_comp_lipschitzGroupBaseChange`: the Clifford norm is natural under
-  quadratic isometries and extension of scalars.
-* `CliffordAlgebra.cliffordNorm_unitι`: a vector `v` with unit `Q v` has reverse norm `Q v`.
-* `CliffordAlgebra.cliffordNorm_eq_sq_mul_of_coe_eq_algebraMap_mul`: rescaling by a scalar unit
-  `c` multiplies the reverse norm by `c ^ 2`.
-* `CliffordAlgebra.cliffordNorm_scalarUnits`: a scalar unit has reverse norm equal to its square.
-* `CliffordAlgebra.lipschitzNorm_eq_cliffordNorm_of_mem_even` and
-  `CliffordAlgebra.lipschitzNorm_eq_neg_cliffordNorm_of_mem_odd`: the comparison with the
-  `star` norm on the Lipschitz group.
-* `CliffordAlgebra.mem_spinGroup_iff_mem_even_and_cliffordNorm_eq_one`: the Spin group consists
-  of the even Lipschitz elements of reverse norm one.
-* `CliffordAlgebra.exists_scalarUnits_mul_mem_spinGroup_iff`: a Lipschitz element rescales by a
-  scalar unit into the Spin group exactly when it is even and its reverse norm is a square.
+* {name}`CliffordAlgebra.reverse_prod_map_ι_mul_prod_map_ι`: the reverse norm of a product of
+  vectors is the product of their quadratic norms.
+* {name}`CliffordAlgebra.star_mul_self_eq_reverse_mul_self_of_mem_even` and
+  {name}`CliffordAlgebra.star_mul_self_eq_neg_one_pow_smul_reverse_mul_self`: the two norms agree on
+  even elements and differ by $`(-1)^r` on a product of $`r` vectors.
+* {forward}`CliffordAlgebra.cliffordNorm`: the unit-valued reverse norm on the Lipschitz group, with
+  its defining equation {forward}`CliffordAlgebra.reverse_mul_self_eq_algebraMap_cliffordNorm`.
+* {forward}`CliffordAlgebra.cliffordNorm_comp_lipschitzGroupMap` and
+  {forward}`CliffordAlgebra.cliffordNorm_comp_lipschitzGroupBaseChange`: the Clifford norm is
+  natural under quadratic isometries and extension of scalars.
+* {forward}`CliffordAlgebra.cliffordNorm_unitι`: a vector $`v` with unit $`Q(v)` has reverse norm
+  $`Q(v)`.
+* {forward}`CliffordAlgebra.cliffordNorm_eq_sq_mul_of_coe_eq_algebraMap_mul`: rescaling by a scalar
+  unit $`c` multiplies the reverse norm by $`c^2`.
+* {forward}`CliffordAlgebra.cliffordNorm_scalarUnits`: a scalar unit has reverse norm equal to its
+  square.
+* {forward}`CliffordAlgebra.lipschitzNorm_eq_cliffordNorm_of_mem_even` and
+  {forward}`CliffordAlgebra.lipschitzNorm_eq_neg_cliffordNorm_of_mem_odd`: the comparison with the
+  {name}`star` norm on the Lipschitz group.
+* {forward}`CliffordAlgebra.mem_spinGroup_iff_mem_even_and_cliffordNorm_eq_one`: the Spin group
+  consists of the even Lipschitz elements of reverse norm one.
+* {forward}`CliffordAlgebra.exists_scalarUnits_mul_mem_spinGroup_iff`: a Lipschitz element rescales
+  by a scalar unit into the Spin group exactly when it is even and its reverse norm is a square.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2, and
-T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter V §3.
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2, and
+T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter V §3.
 -/
 
 public section
@@ -103,9 +112,10 @@ private theorem reverse_mul_self_eq_cliffordNormUnit (x : lipschitzGroup Q) :
       (CliffordAlgebra Q)ˣ) x.property)
 
 variable (Q) in
-/-- The **Clifford norm** `x ↦ reverse x * x` on the Lipschitz group, as a unit-valued
-homomorphism. It takes the value `Q v` when `Q v` is a unit (`cliffordNorm_unitι`). It
-agrees with the `star` norm `lipschitzNorm` on even elements and is its negative on odd ones. -/
+/-- The *Clifford norm* $`x \mapsto \operatorname{reverse}(x) \cdot x` on the Lipschitz group, as a
+unit-valued homomorphism. It takes the value $`Q(v)` when $`Q(v)` is a unit
+({forward}`cliffordNorm_unitι`). It agrees with the {name}`star` norm {name}`lipschitzNorm` on even
+elements and is its negative on odd ones. -/
 noncomputable def cliffordNorm : lipschitzGroup Q →* Rˣ where
   toFun := cliffordNormUnit Q
   map_one' := by
@@ -121,7 +131,8 @@ noncomputable def cliffordNorm : lipschitzGroup Q →* Rˣ where
     simp only [Subgroup.coe_mul, Units.val_mul]
     exact reverse_mul_mul_self_mul (reverse_mul_self_eq_cliffordNormUnit x)
 
-/-- The defining equation of the Clifford norm: `reverse x * x` is the scalar `cliffordNorm Q x`. -/
+/-- The defining equation of the Clifford norm: $`\operatorname{reverse}(x) \cdot x` is the scalar
+{lean}`cliffordNorm Q x`. -/
 @[simp]
 theorem reverse_mul_self_eq_algebraMap_cliffordNorm (x : lipschitzGroup Q) :
     reverse ((x : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q) *
@@ -129,7 +140,7 @@ theorem reverse_mul_self_eq_algebraMap_cliffordNorm (x : lipschitzGroup Q) :
       algebraMap R (CliffordAlgebra Q) (cliffordNorm Q x : R) :=
   reverse_mul_self_eq_cliffordNormUnit x
 
-/-- The Clifford norm is also the scalar `x * reverse x`. -/
+/-- The Clifford norm is also the scalar $`x \cdot \operatorname{reverse}(x)`. -/
 @[simp]
 theorem self_mul_reverse_eq_algebraMap_cliffordNorm (x : lipschitzGroup Q) :
     ((x : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q) *
@@ -194,7 +205,7 @@ theorem cliffordNorm_comp_lipschitzGroupBaseChange
   apply MonoidHom.ext
   exact cliffordNorm_lipschitzGroupBaseChange
 
-/-- A vector `v` with unit `Q v` has Clifford norm `Q v`, with no sign. -/
+/-- A vector {lean}`v` with unit {lean}`Q v` has Clifford norm {lean}`Q v`, with no sign. -/
 @[simp]
 theorem cliffordNorm_unitι (v : M) [Invertible (Q v)] :
     cliffordNorm Q ⟨unitι Q v, unitι_mem_lipschitzGroup v⟩ = unitOfInvertible (Q v) := by
@@ -203,7 +214,8 @@ theorem cliffordNorm_unitι (v : M) [Invertible (Q v)] :
   rw [← reverse_mul_self_eq_algebraMap_cliffordNorm, coe_unitι, reverse_ι, ι_sq_scalar,
     val_unitOfInvertible]
 
-/-- Rescaling a Lipschitz element by a scalar unit `c` multiplies its Clifford norm by `c ^ 2`. -/
+/-- Rescaling a Lipschitz element by a scalar unit {lean}`c` multiplies its Clifford norm by $`c^2`.
+-/
 theorem cliffordNorm_eq_sq_mul_of_coe_eq_algebraMap_mul {x y : lipschitzGroup Q} {c : Rˣ}
     (h : ((y : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q) =
       algebraMap R (CliffordAlgebra Q) c * ((x : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q)) :
@@ -225,9 +237,9 @@ theorem cliffordNorm_scalarUnits (hQ : ∃ v, IsUnit (Q v)) (c : Rˣ) :
     (cliffordNorm_eq_sq_mul_of_coe_eq_algebraMap_mul (x := 1)
       (y := scalarUnits Q hQ c) (c := c) (by simp))
 
-/-! ### Comparison with the `star` norm and the Spin group -/
+/-! ### Comparison with the {name}`star` norm and the Spin group -/
 
-/-- On an even Lipschitz element, the `star` norm equals the Clifford norm. -/
+/-- On an even Lipschitz element, the {name}`star` norm equals the Clifford norm. -/
 theorem lipschitzNorm_eq_cliffordNorm_of_mem_even (x : lipschitzGroup Q)
     (hx : ((x : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q) ∈ evenOdd Q 0) :
     lipschitzNorm Q x = cliffordNorm Q x := by
@@ -236,7 +248,7 @@ theorem lipschitzNorm_eq_cliffordNorm_of_mem_even (x : lipschitzGroup Q)
   rw [← star_mul_self_eq_algebraMap_lipschitzNorm, ← reverse_mul_self_eq_algebraMap_cliffordNorm,
     star_mul_self_eq_reverse_mul_self_of_mem_even hx]
 
-/-- On an odd Lipschitz element, the `star` norm is the negative of the Clifford norm. -/
+/-- On an odd Lipschitz element, the {name}`star` norm is the negative of the Clifford norm. -/
 theorem lipschitzNorm_eq_neg_cliffordNorm_of_mem_odd (x : lipschitzGroup Q)
     (hx : ((x : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q) ∈ evenOdd Q 1) :
     lipschitzNorm Q x = -cliffordNorm Q x := by
@@ -246,8 +258,9 @@ theorem lipschitzNorm_eq_neg_cliffordNorm_of_mem_odd (x : lipschitzGroup Q)
     ← reverse_mul_self_eq_algebraMap_cliffordNorm,
     star_mul_self_eq_neg_reverse_mul_self_of_mem_odd hx]
 
-/-- **Mathlib's Spin group, read through the Clifford norm.** A Lipschitz element lies in
-`spinGroup Q` exactly when it is even and its Clifford norm `reverse x * x` is one. -/
+/-- *Mathlib's Spin group, read through the Clifford norm.* A Lipschitz element lies in
+{lean}`spinGroup Q` exactly when it is even and its Clifford norm
+$`\operatorname{reverse}(x) \cdot x` is one. -/
 @[simp]
 theorem mem_spinGroup_iff_mem_even_and_cliffordNorm_eq_one (x : lipschitzGroup Q) :
     ((x : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q) ∈ spinGroup Q ↔
@@ -264,9 +277,9 @@ theorem cliffordNorm_pinToLipschitz_spinToPin (x : spinGroup Q) :
   rw [coe_pinToLipschitz_apply, coe_spinToPin_apply]
   exact x.property
 
-/-- **Rescaling a Lipschitz element into the Spin group.** A Lipschitz element can be multiplied
-by a scalar unit into `spinGroup Q` exactly when it is even and its Clifford norm is a square.
-Rescaling by `a` multiplies the Clifford norm by `a * a` and preserves evenness. -/
+/-- *Rescaling a Lipschitz element into the Spin group.* A Lipschitz element can be multiplied
+by a scalar unit into {lean}`spinGroup Q` exactly when it is even and its Clifford norm is a square.
+Rescaling by $`a` multiplies the Clifford norm by $`a \cdot a` and preserves evenness. -/
 theorem exists_scalarUnits_mul_mem_spinGroup_iff (hQ : ∃ v, IsUnit (Q v))
     (x : lipschitzGroup Q) :
     (∃ a : Rˣ, (((scalarUnits Q hQ a * x : lipschitzGroup Q) : (CliffordAlgebra Q)ˣ) :

@@ -7,20 +7,28 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Charpoly.Newton
 
+set_option doc.verso true
+
 /-!
 # Recovering rank and characteristic polynomial from traces of positive powers
 
 Traces of positive powers do not see zero eigenvalues, so in general they do not determine
-the dimension. For an operator with nonzero determinant, the degree of `det (1 - X A)` is
+the dimension. For an operator with nonzero determinant, the degree of $`\det(1 - X(A))` is
 the dimension. Over an additively torsion-free ring, Newton's identities therefore recover both
 the dimension and the characteristic polynomial, even when comparing different finite free modules.
 Only the dimension and characteristic polynomial are recovered, not the operator itself, and the
 hypothesis is a nonzero determinant rather than a unit one.
 
 This is the characteristic polynomial step in the determinant method of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`),
-`src/Lib/Adelic/TraceFormula/LineDeterminant.lean` (`New.charpoly_eq_of_trace_pow_eq`).
-The proofs here use Tau Ceti's Newton identities.
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]),
+[src/Lib/Adelic/TraceFormula/LineDeterminant.lean][LineDeterminant]
+([`New.charpoly_eq_of_trace_pow_eq`][LineDeterminant-161]). The proofs here use Tau Ceti's
+Newton identities.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[LineDeterminant]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/LineDeterminant.lean
+[LineDeterminant-161]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/LineDeterminant.lean#L161
 -/
 
 public section

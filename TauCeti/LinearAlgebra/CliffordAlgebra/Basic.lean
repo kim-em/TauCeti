@@ -12,32 +12,38 @@ import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.Tactic.NoncommRing
 import Mathlib.LinearAlgebra.QuadraticForm.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic Clifford algebra API
 
-This file records general scalar properties of a Clifford algebra obtained from Mathlib's
-linear equivalence with the exterior algebra, and the commutation rule
-`CliffordAlgebra.ι_mul_ι_eq_ι_smul_sub_mul_ι` moving a vector past another, together with the
-square of a scalar plus a vector (`CliffordAlgebra.algebraMap_add_ι_mul_self`) and the
-extensionality of algebra equivalences on generators (`CliffordAlgebra.algEquiv_ext_ι`) and of
-ring homomorphisms on scalars and generators (`CliffordAlgebra.ringHom_ext`).
-A vector squares to its scalar inside a product (`CliffordAlgebra.ι_mul_ι_mul_eq_algebraMap_mul`),
-and `(e f) (f e) = Q e Q f` (`CliffordAlgebra.ι_mul_ι_mul_ι_mul_ι_swap`).
-Rescaling the factors of a product of vectors pulls the scalars out in front
-(`CliffordAlgebra.prod_map_ι_smul`).
+This file records general scalar properties of a Clifford algebra obtained from Mathlib's linear
+equivalence with the exterior algebra, and the commutation rule
+{forward}`CliffordAlgebra.ι_mul_ι_eq_ι_smul_sub_mul_ι` moving a vector past another, together with
+the square of a scalar plus a vector ({forward}`CliffordAlgebra.algebraMap_add_ι_mul_self`) and the
+extensionality of algebra equivalences on generators ({forward}`CliffordAlgebra.algEquiv_ext_ι`) and
+of ring homomorphisms on scalars and generators ({forward}`CliffordAlgebra.ringHom_ext`). A vector
+squares to its scalar inside a product ({forward}`CliffordAlgebra.ι_mul_ι_mul_eq_algebraMap_mul`),
+and $`(e f)(f e) = Q(e) Q(f)` ({forward}`CliffordAlgebra.ι_mul_ι_mul_ι_mul_ι_swap`). Rescaling the
+factors of a product of vectors pulls the scalars out in front
+({forward}`CliffordAlgebra.prod_map_ι_smul`).
 
-For a free module, in every characteristic, `-Q` is the quadratic form of a bilinear form
-(Mathlib's `LinearMap.BilinMap.toQuadraticMap_surjective`), so `CliffordAlgebra.changeForm`
-compares `C(Q)` with the exterior algebra. This gives linear left inverses of `ι` and of the
-scalars (`CliffordAlgebra.exists_leftInverse_ι_of_free`,
-`CliffordAlgebra.exists_leftInverse_algebraMap_of_free`), hence injectivity of `ι` and of the
-scalars (`CliffordAlgebra.ι_injective_of_free`, `CliffordAlgebra.algebraMap_injective_of_free`),
-and invertibility of `Q(m)` for an invertible vector `ι(m)`
-(`CliffordAlgebra.isUnit_of_isUnit_ι_of_free`).
+For a free module, in every characteristic, $`-Q` is the quadratic form of a bilinear form
+(Mathlib's {name}`LinearMap.BilinMap.toQuadraticMap_surjective`), so
+{name}`CliffordAlgebra.changeForm` compares $`C(Q)` with the exterior algebra. This gives linear
+left inverses of $`\iota` and of the scalars
+({forward}`CliffordAlgebra.exists_leftInverse_ι_of_free`,
+{forward}`CliffordAlgebra.exists_leftInverse_algebraMap_of_free`), hence injectivity of $`\iota` and
+of the scalars ({forward}`CliffordAlgebra.ι_injective_of_free`,
+{forward}`CliffordAlgebra.algebraMap_injective_of_free`), and invertibility of $`Q(m)` for an
+invertible vector $`\iota(m)` ({forward}`CliffordAlgebra.isUnit_of_isUnit_ι_of_free`).
 
-Twisted conjugation `ι m ↦ involute x * ι m * x⁻¹` by a unit preserves the square of a vector
-(`CliffordAlgebra.algebraMap_apply_eq_of_ι_eq_involute_mul_ι_mul_inv`), in every characteristic.
+Twisted conjugation $`\iota(m) \mapsto \operatorname{involute}(x) \, \iota(m) \, x^{-1}` by a unit
+preserves the square of a vector
+({forward}`CliffordAlgebra.algebraMap_apply_eq_of_ι_eq_involute_mul_ι_mul_inv`), in every
+characteristic.
 -/
 
 public section
@@ -49,13 +55,13 @@ namespace CliffordAlgebra
 
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- `CliffordAlgebra.equivExterior` sends a scalar to the corresponding scalar of the exterior
+/-- {name}`CliffordAlgebra.equivExterior` sends a scalar to the corresponding scalar of the exterior
 algebra. -/
 theorem equivExterior_algebraMap (Q : QuadraticForm R M) [Invertible (2 : R)] (r : R) :
     equivExterior Q (algebraMap R (CliffordAlgebra Q) r) = algebraMap R (ExteriorAlgebra R M) r :=
   changeForm_algebraMap changeForm.associated_neg_proof r
 
-/-- **The scalars of a Clifford algebra are a faithful copy of `R`.** -/
+/-- *The scalars of a Clifford algebra are a faithful copy of {lean}`R`.* -/
 theorem algebraMap_injective (Q : QuadraticForm R M) [Invertible (2 : R)] :
     Function.Injective (algebraMap R (CliffordAlgebra Q)) := by
   intro r s hrs
@@ -63,22 +69,24 @@ theorem algebraMap_injective (Q : QuadraticForm R M) [Invertible (2 : R)] :
   rwa [equivExterior_algebraMap, equivExterior_algebraMap,
     ExteriorAlgebra.algebraMap_inj M] at h
 
-/-- The scalar action on a Clifford algebra is faithful when `2` is invertible. With this
-instance, Mathlib's scalar `iff` lemmas apply directly. -/
+/-- The scalar action on a Clifford algebra is faithful when $`2` is invertible. With this
+instance, Mathlib's scalar iff lemmas apply directly. -/
 instance faithfulSMul (Q : QuadraticForm R M) [Invertible (2 : R)] :
     FaithfulSMul R (CliffordAlgebra Q) :=
   (faithfulSMul_iff_algebraMap_injective R (CliffordAlgebra Q)).2 (algebraMap_injective Q)
 
-/-- **`2` is nonzero in a Clifford algebra** over a nontrivial coefficient ring in which `2` is
-invertible, because the scalars are a faithful copy of `R`. As an instance this makes `two_ne_zero`
-and the rest of Mathlib's `NeZero (2 : _)` API available inside the Clifford algebra. -/
+/-- *$`2` is nonzero in a Clifford algebra* over a nontrivial coefficient ring in which $`2` is
+invertible, because the scalars are a faithful copy of {lean}`R`. As an instance this makes
+{name}`two_ne_zero` and the rest of Mathlib's {lean}`NeZero (2 : _)` API available inside the
+Clifford algebra. -/
 instance neZeroTwo (Q : QuadraticForm R M) [Nontrivial R] [Invertible (2 : R)] :
     NeZero (2 : CliffordAlgebra Q) :=
   ⟨fun h ↦ Invertible.ne_zero (2 : R) (algebraMap_injective Q
     (((map_ofNat (algebraMap R (CliffordAlgebra Q)) 2).trans h).trans (map_zero _).symm))⟩
 
-/-- Moving a vector `m` past `ι Q v` replaces it by `r • v - m`, where `r * Q v` is the polar
-pairing. This description is unchanged when `Q` is replaced by `-Q`. -/
+/-- Moving a vector {lean}`m` past {lean}`ι Q v` replaces it by $`r \cdot v - m`, where
+{lean}`r * Q v` is the polar pairing. This description is unchanged when {lean}`Q` is replaced by
+$`-Q`. -/
 theorem ι_mul_ι_eq_ι_smul_sub_mul_ι {Q : QuadraticForm R M} (v m : M) {r : R}
     (hr : r * Q v = QuadraticMap.polar Q v m) :
     ι Q v * ι Q m = ι Q (r • v - m) * ι Q v := by
@@ -86,8 +94,8 @@ theorem ι_mul_ι_eq_ι_smul_sub_mul_ι {Q : QuadraticForm R M} (v m : M) {r : R
     ← map_mul (algebraMap R (CliffordAlgebra Q)), hr,
     ← ι_mul_ι_add_swap, add_sub_cancel_right]
 
-/-- The square of an element `r + ι Q t` of the first filtration step: its vector part is
-`ι Q ((2 * r) • t)`. -/
+/-- The square of an element $`r + \iota Q t` of the first filtration step: its vector part is
+{lean}`ι Q ((2 * r) • t)`. -/
 theorem algebraMap_add_ι_mul_self (Q : QuadraticForm R M) (r : R) (t : M) :
     (algebraMap R (CliffordAlgebra Q) r + ι Q t) * (algebraMap R _ r + ι Q t) =
       algebraMap R _ (r * r + Q t) + ι Q ((2 * r) • t) := by
@@ -95,24 +103,24 @@ theorem algebraMap_add_ι_mul_self (Q : QuadraticForm R M) (r : R) (t : M) :
     ← Algebra.smul_def, map_add, map_smul, mul_smul, two_smul]
   abel
 
-/-- A vector squares to its quadratic form value, also inside a product: `x (x y) = Q x y`. -/
+/-- A vector squares to its quadratic form value, also inside a product: $`x (x y) = Q(x) y`. -/
 theorem ι_mul_ι_mul_eq_algebraMap_mul {Q : QuadraticForm R M} (x : M) (y : CliffordAlgebra Q) :
     ι Q x * (ι Q x * y) = algebraMap R _ (Q x) * y := by
   rw [← mul_assoc, ι_sq_scalar]
 
-/-- The product `(e f) (f e)` of two vectors and their swap is the scalar `Q e * Q f`. -/
+/-- The product $`(e f)(f e)` of two vectors and their swap is the scalar {lean}`Q e * Q f`. -/
 theorem ι_mul_ι_mul_ι_mul_ι_swap {Q : QuadraticForm R M} (e f : M) :
     ι Q e * ι Q f * (ι Q f * ι Q e) = algebraMap R _ (Q e * Q f) := by
   rw [mul_assoc, ι_mul_ι_mul_eq_algebraMap_mul, Algebra.commutes, ← mul_assoc, ι_sq_scalar, map_mul]
 
 /-- Two algebra equivalences out of a Clifford algebra agree when they agree on the generators:
-the equivalence form of `CliffordAlgebra.hom_ext`. -/
+the equivalence form of {name}`CliffordAlgebra.hom_ext`. -/
 theorem algEquiv_ext_ι {Q : QuadraticForm R M} {A : Type*} [Semiring A] [Algebra R A]
     {φ ψ : CliffordAlgebra Q ≃ₐ[R] A} (h : ∀ v, φ (ι Q v) = ψ (ι Q v)) : φ = ψ :=
   AlgEquiv.coe_toAlgHom_injective <| hom_ext <| LinearMap.ext h
 
 /-- A ring homomorphism out of a Clifford algebra is determined by its values on scalars and on
-the generating vectors `ι Q v`. -/
+the generating vectors $`\iota Q v`. -/
 theorem ringHom_ext {Q : QuadraticForm R M} {S : Type*} [Semiring S]
     {f g : CliffordAlgebra Q →+* S}
     (h_scalar : ∀ r : R, f (algebraMap R _ r) = g (algebraMap R _ r))
@@ -217,9 +225,10 @@ private theorem eq_algebraMap_of_all_contractLeft_eq_zero
 
 end Exterior
 
-/-- **Twisted conjugation preserves the square of a vector.** If the twisted conjugate
-`involute x * ι m * x⁻¹` of `ι m` by a unit `x` is the vector `ι w`, then `Q w` and `Q m` agree as
-scalars of the Clifford algebra, so `Q w = Q m` whenever the scalars embed. -/
+/-- *Twisted conjugation preserves the square of a vector.* If the twisted conjugate
+$`\operatorname{involute}(x) \cdot \iota(m) \cdot x^{-1}` of $`\iota m` by a unit {lean}`x` is the
+vector $`\iota w`, then {lean}`Q w` and {lean}`Q m` agree as scalars of the Clifford algebra, so
+{lean}`Q w = Q m` whenever the scalars embed. -/
 theorem algebraMap_apply_eq_of_ι_eq_involute_mul_ι_mul_inv {Q : QuadraticForm R M}
     {x : (CliffordAlgebra Q)ˣ} {w m : M}
     (h : ι Q w = involute (x : CliffordAlgebra Q) * ι Q m * ((x⁻¹ : (CliffordAlgebra Q)ˣ) :
@@ -248,15 +257,17 @@ theorem algebraMap_apply_eq_of_ι_eq_involute_mul_ι_mul_inv {Q : QuadraticForm 
         -- The scalar `Q m` commutes past `involute x`, which then cancels `involute x⁻¹`.
         rw [← Algebra.commutes, mul_assoc, ← map_mul, Units.mul_inv, map_one, mul_one]
 
-/-! ### Free modules in every characteristic -/
+/-! ## Free modules in every characteristic -/
 
 section Free
 
 variable [Module.Free R M]
 
-/-- **`ι` has a linear left inverse for a free module**, in every characteristic:
-`ExteriorAlgebra.ιInv` after `CliffordAlgebra.changeForm` to the exterior algebra. It is the
-counterpart of `CliffordAlgebra.ιInv`, which needs `2` to be invertible. -/
+/-- *{name}`ι` has a linear left inverse for a free module*, in every characteristic:
+{name}`ExteriorAlgebra.ιInv` after {name}`CliffordAlgebra.changeForm` to the exterior algebra. It is
+the counterpart of
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Vectors")}`CliffordAlgebra.ιInv`, which needs
+$`2` to be invertible. -/
 theorem exists_leftInverse_ι_of_free (Q : QuadraticForm R M) :
     ∃ f : CliffordAlgebra Q →ₗ[R] M, Function.LeftInverse f (ι Q) := by
   obtain ⟨B, hB⟩ := LinearMap.BilinMap.toQuadraticMap_surjective (0 - Q)
@@ -264,12 +275,13 @@ theorem exists_leftInverse_ι_of_free (Q : QuadraticForm R M) :
   rw [LinearMap.comp_apply, changeForm_ι]
   exact ExteriorAlgebra.ι_leftInverse m
 
-/-- **`ι` is injective for a free module**, in every characteristic. -/
+/-- *{name}`ι` is injective for a free module*, in every characteristic. -/
 theorem ι_injective_of_free (Q : QuadraticForm R M) : Function.Injective (ι Q) :=
   (exists_leftInverse_ι_of_free Q).choose_spec.injective
 
-/-- **The scalars have a linear left inverse for a free module**, in every characteristic:
-`ExteriorAlgebra.algebraMapInv` after `CliffordAlgebra.changeForm` to the exterior algebra. -/
+/-- *The scalars have a linear left inverse for a free module*, in every characteristic:
+{name}`ExteriorAlgebra.algebraMapInv` after {name}`CliffordAlgebra.changeForm` to the exterior
+algebra. -/
 theorem exists_leftInverse_algebraMap_of_free (Q : QuadraticForm R M) :
     ∃ f : CliffordAlgebra Q →ₗ[R] R,
       Function.LeftInverse f (algebraMap R (CliffordAlgebra Q)) := by
@@ -279,13 +291,13 @@ theorem exists_leftInverse_algebraMap_of_free (Q : QuadraticForm R M) :
   rw [LinearMap.comp_apply, changeForm_algebraMap, AlgHom.toLinearMap_apply]
   exact ExteriorAlgebra.algebraMap_leftInverse M r
 
-/-- **The scalars embed in the Clifford algebra of a free module**, in every characteristic. -/
+/-- *The scalars embed in the Clifford algebra of a free module*, in every characteristic. -/
 theorem algebraMap_injective_of_free (Q : QuadraticForm R M) :
     Function.Injective (algebraMap R (CliffordAlgebra Q)) :=
   (exists_leftInverse_algebraMap_of_free Q).choose_spec.injective
 
-/-- **An invertible vector has invertible square** for a free module, in every characteristic:
-if `ι(m)` is a unit then so is `Q(m)`. -/
+/-- *An invertible vector has invertible square* for a free module, in every characteristic:
+if $`\iota(m)` is a unit then so is $`Q(m)`. -/
 theorem isUnit_of_isUnit_ι_of_free {Q : QuadraticForm R M} {m : M} (h : IsUnit (ι Q m)) :
     IsUnit (Q m) := by
   have hsq : IsUnit (algebraMap R (CliffordAlgebra Q) (Q m)) := by
@@ -323,8 +335,8 @@ variable {K : Type u} [Field K] [Module K M] [FiniteDimensional K M]
   [Invertible (2 : K)]
 
 /-- A Clifford element that graded-commutes with every generating vector is a scalar. Here
-`involute x * ι v = ι v * x` is the uniform equation combining commutation of the even part
-with anticommutation of the odd part. -/
+$`\operatorname{involute}(x) \cdot \iota(v) = \iota(v) \cdot x` is the uniform equation combining
+commutation of the even part with anticommutation of the odd part. -/
 theorem exists_eq_algebraMap_of_involute_mul_ι_eq_ι_mul
     (Q : QuadraticForm K M) (hQ : Q.Nondegenerate) (x : CliffordAlgebra Q)
     (hx : ∀ v : M, involute x * ι Q v = ι Q v * x) :

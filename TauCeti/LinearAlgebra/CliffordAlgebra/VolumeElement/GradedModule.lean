@@ -11,67 +11,80 @@ public import TauCeti.LinearAlgebra.Eigenspace.TensorProduct.Involution
 public import TauCeti.RingTheory.Morita.ModuleEnd
 -- Private: transporting eigenspaces along the evaluation isomorphism.
 import TauCeti.LinearAlgebra.Eigenspace.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded Clifford modules and their multiplicity spaces
 
-Let `V` be an oriented real inner product space of even dimension `n`, `Q v = -‖v‖²`, and
-`Cℓ = CliffordAlgebra (Q.baseChange ℂ)`. A **graded** `Cℓ`-module is a module `E` with an involution
-`γ` anticommuting with Clifford multiplication by every vector,
+Let $`V` be an oriented real inner product space of even dimension $`n`, $`Q(v) = -\|v\|^2`, and
+$`C\ell` the Clifford algebra ({name}`CliffordAlgebra`) of the base change
+({name}`QuadraticForm.baseChange`) of $`Q` to $`\mathbb{C}`. A *graded* $`C\ell`-module is a module
+$`E` with an involution $`\gamma` anticommuting with Clifford multiplication by every vector,
 
-`γ (c(w) ψ) = -c(w) γ ψ`,
+$`\gamma (c(w) \psi) = -c(w) \gamma \psi`,
 
-so that every `a ∈ Cℓ` satisfies `γ (a ψ) = involute a • γ ψ`
-(`CliffordAlgebra.apply_smul_eq_involute_smul`). The chirality `Γ`
-(`CliffordAlgebra.complexVolume`) is the intrinsic example. In even dimension `Γ` is a product of
-an even number of vectors, so it commutes with `γ`, and the product
+so that every $`a \in C\ell` satisfies
+$`\gamma(a(\psi)) = \operatorname{involute}(a) \cdot \gamma(\psi)`
+({name}`CliffordAlgebra.apply_smul_eq_involute_smul`). The chirality $`\Gamma`
+({name}`CliffordAlgebra.complexVolume`) is the intrinsic example. In even dimension $`\Gamma` is a
+product of an even number of vectors, so it commutes with $`\gamma`, and the product
 
-`γ_W = γ Γ`  (`CliffordAlgebra.twistingGrading`)
+$`\gamma_W = \gamma \Gamma`  ({forward}`CliffordAlgebra.twistingGrading`)
 
-is a `Cℓ`-linear involution of `E` with `γ = Γ γ_W`. Postcomposition with it is therefore the
-**induced grading** of the multiplicity space `W = Hom_Cℓ(S, E)` of a spinor module `S`, on which
-`Cℓ` acts as all of `End_ℂ S`. Through the Morita evaluation
-`S ⊗ Hom_Cℓ(S, E) ≃ E`, `s ⊗ T ↦ T s` (`TauCeti.isotypicTensorEquivOfBijective`), the grading of `E`
-becomes the tensor grading:
+is a $`C\ell`-linear involution of $`E` with $`\gamma = \Gamma \gamma_W`. Postcomposition with it is
+therefore the *induced grading* of the multiplicity space
+$`W = \operatorname{Hom}_C\mathcal{l}(S, E)` of a spinor module $`S`, on which $`C\ell` acts as all
+of $`\operatorname{End}_{\mathbb{C}} S`. Through the Morita evaluation
+$`S \otimes \operatorname{Hom}_C\mathcal{l}(S, E) \simeq E`, $`s \otimes T \mapsto T s`
+({name}`TauCeti.isotypicTensorEquivOfBijective`), the grading of $`E` becomes the tensor grading:
 
-`γ (T s) = T' (Γ s)`  for `T' = γ_W ∘ T`,  that is,  `γ ↔ Γ_S ⊗ γ_W`.
+$`\gamma(T(s)) = T'(\Gamma(s))` for $`T' = \gamma_W \circ T`, that is,
+$`\gamma \leftrightarrow \Gamma_S \otimes \gamma_W`.
 
 Combined with the eigenspaces of a tensor product of involutions
-(`Module.End.eigenspaceTensorMapEquiv`), the even and odd parts of `E` are
+({name}`Module.End.eigenspaceTensorMapEquiv`), the even and odd parts of $`E` are
 
-`E^{γ = 1} ≃ S⁺ ⊗ W⁺ × S⁻ ⊗ W⁻`,  `E^{γ = -1} ≃ S⁺ ⊗ W⁻ × S⁻ ⊗ W⁺`
+$`E^{\gamma = 1} \simeq S^+ \otimes W^+ \times S^- \otimes W^-`,
+$`E^{\gamma = -1} \simeq S^+ \otimes W^- \times S^- \otimes W^+`
 
-(`CliffordAlgebra.eigenspaceTwistingGradingEquiv`), where `S^±` are the half-spin spaces and `W^±`
-the eigenspaces of the induced grading. The chiral grading `Γ` of `E` is instead `Γ_S ⊗ 1`, since
-`Cℓ` acts on `S ⊗ W` through the left factor.
+({forward}`CliffordAlgebra.eigenspaceTwistingGradingEquiv`), where $`S^{\pm}` are the half-spin
+spaces and $`W^{\pm}` the eigenspaces of the induced grading. The chiral grading $`\Gamma` of $`E`
+is instead $`\Gamma_S \otimes 1`, since $`C\ell` acts on $`S \otimes W` through the left factor.
 
-Conversely, for any complex vector space `A` with an involution `γ_A`, the **graded twist** `S ⊗ A`
-carries the Clifford action `c(w) ⊗ 1` and the tensor grading `Γ ⊗ γ_A`, which anticommutes with
-every vector (`CliffordAlgebra.map_lsmul_complexVolume_ι_smul`). Its twisting grading is `1 ⊗ γ_A`
-(`CliffordAlgebra.twistingGrading_map_lsmul_complexVolume_apply`): it acts on the twisting factor
-`A` by the given grading, while the chirality acts by `Γ ⊗ 1`. Its even part
-`S⁺ ⊗ A⁺ ⊕ S⁻ ⊗ A⁻` and odd part `S⁺ ⊗ A⁻ ⊕ S⁻ ⊗ A⁺` are `Module.End.eigenspaceTensorMapEquiv` for
-`Γ` and `γ_A`.
+Conversely, for any complex vector space $`A` with an involution $`\gamma_A`, the *graded twist*
+$`S \otimes A` carries the Clifford action $`c(w) \otimes 1` and the tensor grading
+$`\Gamma \otimes \gamma_A`, which anticommutes with every vector
+({forward}`CliffordAlgebra.map_lsmul_complexVolume_ι_smul`). Its twisting grading is
+$`1 \otimes \gamma_A` ({forward}`CliffordAlgebra.twistingGrading_map_lsmul_complexVolume_apply`): it
+acts on the twisting factor $`A` by the given grading, while the chirality acts by
+$`\Gamma \otimes 1`. Its even part $`S^+ \otimes A^+ \oplus S^- \otimes A^-` and odd part
+$`S^+ \otimes A^- \oplus S^- \otimes A^+` are {name}`Module.End.eigenspaceTensorMapEquiv` for
+$`\Gamma` and $`\gamma_A`.
 
 ## Main definitions
 
-* `CliffordAlgebra.twistingGrading`: the `Cℓ`-linear involution `γ Γ` of a graded module.
-* `CliffordAlgebra.eigenspaceTwistingGradingEquiv`: the eigenspaces of the grading of `E` in terms
-  of the half-spin spaces and the graded multiplicity space.
+* {forward}`CliffordAlgebra.twistingGrading`: the $`C\ell`-linear involution $`\gamma \Gamma` of a
+  graded module.
+* {forward}`CliffordAlgebra.eigenspaceTwistingGradingEquiv`: the eigenspaces of the grading of $`E`
+  in terms of the half-spin spaces and the graded multiplicity space.
 
 ## Main results
 
-* `CliffordAlgebra.complexVolume_smul_twistingGrading`: `γ = Γ γ_W`.
-* `CliffordAlgebra.eigenspaceTwistingGradingEquiv_apply`: the components of an eigenvector of `γ`.
-* `CliffordAlgebra.isotypicEval_map_twistingGrading`: evaluation intertwines `Γ ⊗ γ_W` with `γ`.
-* `CliffordAlgebra.map_lsmul_complexVolume_ι_smul`: the graded twist is a graded module.
-* `CliffordAlgebra.twistingGrading_map_lsmul_complexVolume_apply`: its twisting grading is
-  `1 ⊗ γ_A`.
+* {forward}`CliffordAlgebra.complexVolume_smul_twistingGrading`: $`\gamma = \Gamma \gamma_W`.
+* {forward}`CliffordAlgebra.eigenspaceTwistingGradingEquiv_apply`: the components of an eigenvector
+  of $`\gamma`.
+* {forward}`CliffordAlgebra.isotypicEval_map_twistingGrading`: evaluation intertwines
+  $`\Gamma \otimes \gamma_W` with $`\gamma`.
+* {forward}`CliffordAlgebra.map_lsmul_complexVolume_ι_smul`: the graded twist is a graded module.
+* {forward}`CliffordAlgebra.twistingGrading_map_lsmul_complexVolume_apply`: its twisting grading is
+  $`1 \otimes \gamma_A`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
-* N. Berline, E. Getzler and M. Vergne, *Heat Kernels and Dirac Operators* (1992), Chapter 3.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
+* N. Berline, E. Getzler and M. Vergne, _Heat Kernels and Dirac Operators_ (1992), Chapter 3.
 -/
 
 public section
@@ -95,18 +108,21 @@ variable (hn : Even n) {γ : E →ₗ[ℂ] E}
   (hγ : ∀ w (ψ : E), γ (ι (Q.baseChange ℂ) w • ψ) = -(ι (Q.baseChange ℂ) w • γ ψ))
 
 include hn hγ in
-/-- In even dimension a grading commutes with the chirality: `γ (Γ ψ) = Γ γ ψ`. -/
+/-- In even dimension a grading commutes with the chirality:
+$`\gamma(\Gamma \psi) = \Gamma \gamma \psi`. -/
 theorem apply_complexVolume_smul (ψ : E) :
     γ (complexVolume Q o • ψ) = complexVolume Q o • γ ψ := by
   rw [apply_smul_eq_involute_smul hγ, involute_complexVolume, hn.neg_one_pow, one_smul]
 
 variable (γ) in
-/-- **The twisting grading** `γ_W = γ Γ` of a graded module over the complexified Clifford algebra
-of an even-dimensional oriented space: the product of the grading `γ`, which anticommutes with
-every vector, and the chirality `Γ`. It commutes with the whole Clifford algebra, so
-postcomposition with it grades the multiplicity space `Hom_Cℓ(S, E)` of a spinor module `S`, and
-evaluation `S ⊗ Hom_Cℓ(S, E) → E` carries the tensor grading `Γ ⊗ γ_W` to `γ`
-(`CliffordAlgebra.isotypicEval_map_twistingGrading`). -/
+/-- *The twisting grading* $`\gamma_W = \gamma \Gamma` of a graded module over the complexified
+Clifford algebra of an even-dimensional oriented space: the product of the grading {lean}`γ`, which
+anticommutes with every vector, and the chirality $`\Gamma`. It commutes with the whole Clifford
+algebra, so postcomposition with it grades the multiplicity space
+$`\operatorname{Hom}_C\mathcal{l}(S, E)` of a spinor module $`S`, and evaluation
+$`S \otimes \operatorname{Hom}_C\mathcal{l}(S, E) \to E` carries the tensor grading
+$`\Gamma \otimes \gamma_W` to {lean}`γ`
+({forward}`CliffordAlgebra.isotypicEval_map_twistingGrading`). -/
 def twistingGrading : E →ₗ[CliffordAlgebra (Q.baseChange ℂ)] E where
   toFun ψ := γ (complexVolume Q o • ψ)
   map_add' ψ φ := by rw [smul_add, map_add]
@@ -123,7 +139,7 @@ theorem twistingGrading_apply (ψ : E) :
 variable (hQ : ∀ v, Q v = -‖v‖ ^ 2)
 include hQ
 
-/-- **The grading factors through the chirality**: `γ = Γ γ_W`. -/
+/-- *The grading factors through the chirality*: $`\gamma = \Gamma \gamma_W`. -/
 theorem complexVolume_smul_twistingGrading (ψ : E) :
     complexVolume Q o • twistingGrading o hn γ hγ ψ = γ ψ := by
   rw [twistingGrading_apply, ← apply_complexVolume_smul o hn hγ,
@@ -140,9 +156,10 @@ theorem twistingGrading_involutive (hγ₂ : Function.Involutive γ) :
 variable {S : Type*} [AddCommGroup S] [Module ℂ S] [Module (CliffordAlgebra (Q.baseChange ℂ)) S]
   [IsScalarTower ℂ (CliffordAlgebra (Q.baseChange ℂ)) S]
 
-/-- **Evaluation is graded**: through `S ⊗ Hom_Cℓ(S, E) → E`, `s ⊗ T ↦ T s`, the tensor grading
-`Γ ⊗ γ_W` of the chirality of `S` and the twisting grading acting on the multiplicity space becomes
-the grading `γ` of `E`. -/
+/-- *Evaluation is graded*: through $`S \otimes \operatorname{Hom}_C\mathcal{l}(S, E) \to E`,
+$`s \otimes T \mapsto T s`, the tensor grading $`\Gamma \otimes \gamma_W` of the chirality of
+{lean}`S` and the twisting grading acting on the multiplicity space becomes the grading {lean}`γ` of
+{lean}`E`. -/
 theorem isotypicEval_map_twistingGrading (x : S ⊗[ℂ] (S →ₗ[CliffordAlgebra (Q.baseChange ℂ)] E)) :
     isotypicEval ℂ (TensorProduct.map (Algebra.lsmul ℂ ℂ S (complexVolume Q o))
         (LinearMap.compRight ℂ (twistingGrading o hn γ hγ)) x) =
@@ -156,7 +173,7 @@ theorem isotypicEval_map_twistingGrading (x : S ⊗[ℂ] (S →ₗ[CliffordAlgeb
 
 omit [Module ℂ S] [IsScalarTower ℂ (CliffordAlgebra (Q.baseChange ℂ)) S] in
 /-- Postcomposition with the twisting grading of an involutive grading is an involution of the
-multiplicity space `Hom_Cℓ(S, E)`. -/
+multiplicity space $`\operatorname{Hom}_C\mathcal{l}(S, E)`. -/
 theorem compRight_twistingGrading_involutive (hγ₂ : Function.Involutive γ) :
     Function.Involutive (LinearMap.compRight (M := S) ℂ (twistingGrading o hn γ hγ)) :=
   fun T ↦ LinearMap.ext fun s ↦ by
@@ -167,15 +184,17 @@ variable [Module.Finite ℂ S]
   (h : Function.Bijective
     (Algebra.lsmul ℂ ℂ S : CliffordAlgebra (Q.baseChange ℂ) →ₐ[ℂ] Module.End ℂ S))
 
-/-- **The even and odd parts of a graded module.** Let `S` be a spinor module, on which the
-complexified Clifford algebra acts as all of `End_ℂ S`, and let `γ` be an involutive grading of
-`E`. Write `S^±` for the half-spin spaces, the `±1`-eigenspaces of `Γ`, and `W^ν` for the
-eigenspaces of the twisting grading acting on the multiplicity space `W = Hom_Cℓ(S, E)`. Then for
-`μ * μ = 1` evaluation identifies
+/-- *The even and odd parts of a graded module.* Let {lean}`S` be a spinor module, on which the
+complexified Clifford algebra acts as all of $`\operatorname{End}_{\mathbb{C}} S`, and let {lean}`γ`
+be an involutive grading of {lean}`E`. Write $`S^{\pm}` for the half-spin spaces, the
+$`\pm1`-eigenspaces of $`\Gamma`, and $`W^{\nu}` for the eigenspaces of the twisting grading acting
+on the multiplicity space $`W = \operatorname{Hom}_C\mathcal{l}(S, E)`. Then for
+$`\mu \cdot \mu = 1` evaluation identifies
 
-`E^{γ = μ} ≃ S⁺ ⊗ W^μ × S⁻ ⊗ W^{-μ}`;
+$`E^{\gamma = \mu} \simeq S^+ \otimes W^{\mu} \times S^- \otimes W^{-\mu}`;
 
-so the even part of `E` is `S⁺ ⊗ W⁺ ⊕ S⁻ ⊗ W⁻` and the odd part is `S⁺ ⊗ W⁻ ⊕ S⁻ ⊗ W⁺`. -/
+so the even part of {lean}`E` is $`S^+ \otimes W^+ \oplus S^- \otimes W^-` and the odd part is
+$`S^+ \otimes W^- \oplus S^- \otimes W^+`. -/
 def eigenspaceTwistingGradingEquiv (hγ₂ : Function.Involutive γ) {μ : ℂ} (hμ : μ * μ = 1) :
     eigenspace γ μ ≃ₗ[ℂ]
       ((Algebra.lsmul ℂ ℂ S (complexVolume Q o)).eigenspace 1 ⊗[ℂ]
@@ -189,9 +208,9 @@ def eigenspaceTwistingGradingEquiv (hγ₂ : Function.Involutive γ) {μ : ℂ} 
     eigenspaceTensorMapEquiv _ _ (lsmul_complexVolume_involutive o hQ)
       (compRight_twistingGrading_involutive o hn hγ hQ hγ₂) hμ
 
-/-- The forward map of `CliffordAlgebra.eigenspaceTwistingGradingEquiv` inverts evaluation and
-then applies the tensor products of the eigenspace projections of `Γ` and of the twisting grading
-on the multiplicity space, as in `Module.End.eigenspaceTensorMapEquiv_apply`. -/
+/-- The forward map of {name}`CliffordAlgebra.eigenspaceTwistingGradingEquiv` inverts evaluation and
+then applies the tensor products of the eigenspace projections of $`\Gamma` and of the twisting
+grading on the multiplicity space, as in {name}`Module.End.eigenspaceTensorMapEquiv_apply`. -/
 theorem eigenspaceTwistingGradingEquiv_apply (hγ₂ : Function.Involutive γ) {μ : ℂ}
     (hμ : μ * μ = 1) (z : eigenspace γ μ) :
     eigenspaceTwistingGradingEquiv o hn hγ hQ h hγ₂ hμ z =
@@ -209,8 +228,8 @@ theorem eigenspaceTwistingGradingEquiv_apply (hγ₂ : Function.Involutive γ) {
   rw [eigenspaceTensorMapEquiv_apply, LinearEquiv.coe_ofEq_apply,
     LinearEquiv.ofSubmodule'_symm_apply, LinearEquiv.restrictScalars_symm_apply]
 
-/-- The inverse of `CliffordAlgebra.eigenspaceTwistingGradingEquiv` is evaluation, `s ⊗ T ↦ T s`,
-on both summands. -/
+/-- The inverse of {name}`CliffordAlgebra.eigenspaceTwistingGradingEquiv` is evaluation,
+$`s \otimes T \mapsto T s`, on both summands. -/
 @[simp]
 theorem coe_eigenspaceTwistingGradingEquiv_symm_apply (hγ₂ : Function.Involutive γ) {μ : ℂ}
     (hμ : μ * μ = 1)
@@ -229,7 +248,7 @@ theorem coe_eigenspaceTwistingGradingEquiv_symm_apply (hγ₂ : Function.Involut
 
 end Grading
 
-/-! ### The graded twist `S ⊗ A` -/
+/-! ### The graded twist $`S \otimes A` -/
 
 section Twist
 
@@ -239,8 +258,8 @@ variable {S : Type*} [AddCommGroup S] [Module ℂ S] [Module (CliffordAlgebra (Q
 variable {A : Type*} [AddCommGroup A] [Module ℂ A] (γA : A →ₗ[ℂ] A)
 
 include hn in
-/-- **The graded twist is a graded module**: on `S ⊗ A`, with Clifford action `c(w) ⊗ 1`, the
-tensor grading `Γ ⊗ γ_A` anticommutes with every vector. -/
+/-- *The graded twist is a graded module*: on $`S \otimes A`, with Clifford action
+$`c(w) \otimes 1`, the tensor grading $`\Gamma \otimes \gamma_A` anticommutes with every vector. -/
 theorem map_lsmul_complexVolume_ι_smul (w : ℂ ⊗[ℝ] V) (z : S ⊗[ℂ] A) :
     TensorProduct.map (Algebra.lsmul ℂ ℂ S (complexVolume Q o)) γA (ι (Q.baseChange ℂ) w • z) =
       -(ι (Q.baseChange ℂ) w •
@@ -251,8 +270,8 @@ theorem map_lsmul_complexVolume_ι_smul (w : ℂ ⊗[ℝ] V) (z : S ⊗[ℂ] A) 
       complexVolume_mul_ι_of_even o hn, neg_smul, neg_tmul]
   | add x y hx hy => rw [smul_add, map_add, map_add, hx, hy, smul_add, neg_add]
 
-/-- **The twisting grading of the graded twist** `S ⊗ A` is `1 ⊗ γ_A`: it acts on the twisting
-factor `A` by the given grading. -/
+/-- *The twisting grading of the graded twist* $`S \otimes A` is $`1 \otimes \gamma_A`: it acts on
+the twisting factor {lean}`A` by the given grading. -/
 theorem twistingGrading_map_lsmul_complexVolume_apply (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     (z : S ⊗[ℂ] A) :
     twistingGrading o hn (TensorProduct.map (Algebra.lsmul ℂ ℂ S (complexVolume Q o)) γA)

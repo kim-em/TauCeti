@@ -11,55 +11,61 @@ public import TauCeti.LinearAlgebra.PerfectPairing.Basis
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.Matrix.Determinant.FromBlocks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic bases of unimodular alternating forms
 
-An alternating bilinear form `B` on a finitely generated module `M` over a principal ideal domain
-`R` is **unimodular** when its adjoint `M → Hom(M, R)` is an isomorphism, that is, when `B` is a
-perfect pairing (`LinearMap.IsPerfPair`). Then `M` is free, being isomorphic to its dual, and has
-a **symplectic basis**: a basis indexed by
-`Fin m ⊕ Fin m` in which the matrix of `B` is the standard symplectic matrix `Matrix.J`. Writing
-`aᵢ` for the basis vector at `inr i` and `bᵢ` for the one at `inl i`, this says
-`B aᵢ bⱼ = δᵢⱼ` and `B aᵢ aⱼ = B bᵢ bⱼ = 0`, and in particular `M` has even rank `2m`.
-Conversely a form with a symplectic basis is a perfect pairing
-(`LinearMap.BilinForm.isPerfPair_of_toMatrix_eq_J`), so over a principal ideal domain
-the unimodular alternating forms are exactly those with a symplectic basis.
+An alternating bilinear form $`B` on a finitely generated module $`M` over a principal ideal domain
+$`R` is *unimodular* when its adjoint $`M \to \operatorname{Hom}(M, R)` is an isomorphism, that is,
+when $`B` is a perfect pairing ({name}`LinearMap.IsPerfPair`). Then $`M` is free, being isomorphic
+to its dual, and has a *symplectic basis*: a basis indexed by {forward_lean}`Fin m ⊕ Fin m` in which
+the matrix of $`B` is the standard symplectic matrix {name}`Matrix.J`. Writing $`a_i` for the basis
+vector at {forward_lean (ns := LinearMap.BilinForm.IsAlt)}`inr i` and $`b_i` for the one at
+{forward_lean (ns := LinearMap.BilinForm.IsAlt)}`inl i`, this says $`B a_i b_j = \delta_{ij}` and
+$`B a_i a_j = B b_i b_j = 0`, and in particular $`M` has even rank $`2m`. Conversely a form with a
+symplectic basis is a perfect pairing ({name}`LinearMap.BilinForm.isPerfPair_of_toMatrix_eq_J`), so
+over a principal ideal domain the unimodular alternating forms are exactly those with a symplectic
+basis.
 
 Over a field every nondegenerate form is unimodular, and this is the symplectic basis theorem
-`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`. Over `ℤ` nondegeneracy is weaker: the
-form with matrix `[[0, 2], [-2, 0]]` on `ℤ²` is nondegenerate, but has no symplectic basis. The
-integral case is the normal form of the intersection pairing on the first cohomology of a closed
-oriented surface, which is unimodular by Poincaré duality, and of the Riemann form of a principal
-polarization of a complex torus.
+{name}`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`. Over $`\mathbb{Z}` nondegeneracy is
+weaker: the form with matrix $`[[0, 2], [-2, 0]]` on $`\mathbb{Z}^2` is nondegenerate, but has no
+symplectic basis. The integral case is the normal form of the intersection pairing on the first
+cohomology of a closed oriented surface, which is unimodular by Poincaré duality, and of the Riemann
+form of a principal polarization of a complex torus.
 
 The proof is the unimodular case of the elementary divisor normal form
-`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_fromBlocks_of_nondegenerate`. In a basis
-`e₁, …, e_g, f₁, …, f_g` with `B (eᵢ, fᵢ) = dᵢ = -B (fᵢ, eᵢ)` and all other pairings zero, the
-Gram matrix has determinant `(d₁ ⋯ d_g)²`, which is a unit for a perfect pairing
-(`Module.Basis.isUnit_det_of_isPerfPair`). So every `dᵢ` is a unit, and `fᵢ, dᵢ⁻¹ eᵢ` is a
-symplectic basis.
+{name}`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_fromBlocks_of_nondegenerate`. In a basis
+$`e_1, \ldots, e_g, f_1, \ldots, f_g` with $`B (e_i, f_i) = d_i = -B (f_i, e_i)` and all other
+pairings zero, the Gram matrix has determinant $`(d_1 \cdots d_g)^2`, which is a unit for a perfect
+pairing ({name}`Module.Basis.isUnit_det_of_isPerfPair`). So every $`d_i` is a unit, and
+$`f_i, d_i^{-1} e_i` is a symplectic basis.
 
-Over `ℤ` the determinant of the Gram matrix of a unimodular alternating form is `1` in every
-basis, as the square of a unit; conversely a Gram determinant `1` makes the form unimodular.
+Over $`\mathbb{Z}` the determinant of the Gram matrix of a unimodular alternating form is $`1` in
+every basis, as the square of a unit; conversely a Gram determinant $`1` makes the form unimodular.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_of_isPerfPair`: **a unimodular alternating
-  form on a finitely generated module over a principal ideal domain has a symplectic basis.**
-* `LinearMap.BilinForm.IsAlt.isPerfPair_iff_exists_basis_toMatrix_eq_J`: over a principal ideal
-  domain, an alternating form is unimodular exactly when it has a symplectic basis.
-* `LinearMap.BilinForm.IsAlt.det_toMatrix_eq_one_of_isPerfPair`: the Gram matrix of a unimodular
-  alternating form on a free `ℤ`-module of finite rank has determinant `1` in every basis.
-* `LinearMap.BilinForm.IsAlt.isPerfPair_iff_det_toMatrix_eq_one`: an alternating form on a free
-  `ℤ`-module of finite rank is unimodular exactly when its Gram determinant in a given basis is
-  `1`.
+* {forward}`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_of_isPerfPair`: *a unimodular
+  alternating form on a finitely generated module over a principal ideal domain has a symplectic
+  basis.*
+* {forward}`LinearMap.BilinForm.IsAlt.isPerfPair_iff_exists_basis_toMatrix_eq_J`: over a principal
+  ideal domain, an alternating form is unimodular exactly when it has a symplectic basis.
+* {forward}`LinearMap.BilinForm.IsAlt.det_toMatrix_eq_one_of_isPerfPair`: the Gram matrix of a
+  unimodular alternating form on a free $`\mathbb{Z}`-module of finite rank has determinant $`1` in
+  every basis.
+* {forward}`LinearMap.BilinForm.IsAlt.isPerfPair_iff_det_toMatrix_eq_one`: an alternating form on a
+  free $`\mathbb{Z}`-module of finite rank is unimodular exactly when its Gram determinant in a
+  given basis is $`1`.
 
 ## References
 
-* G. Frobenius, *Theorie der linearen Formen mit ganzen Coefficienten*, J. Reine Angew. Math. 86
+* G. Frobenius, _Theorie der linearen Formen mit ganzen Coefficienten_, J. Reine Angew. Math. 86
   (1879), 146–208.
-* C. Birkenhake and H. Lange, *Complex Abelian Varieties*, 2nd ed., Grundlehren 302 (2004),
+* C. Birkenhake and H. Lange, _Complex Abelian Varieties_, 2nd ed., Grundlehren 302 (2004),
   Chapter 3 (the elementary divisors of an alternating form; principal polarizations).
 -/
 
@@ -76,10 +82,11 @@ section PID
 variable {R M : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [AddCommGroup M]
   [Module R M] [Module.Finite R M] {B : BilinForm R M}
 
-/-- **Symplectic basis theorem for unimodular forms.** An alternating bilinear form on a finitely
-generated module over a principal ideal domain whose adjoint `M → Hom(M, R)` is an isomorphism has
-a basis indexed by `Fin m ⊕ Fin m` in which its matrix is the standard symplectic matrix
-`Matrix.J`. The module is free because it is isomorphic to its dual, hence torsion-free. -/
+/-- *Symplectic basis theorem for unimodular forms.* An alternating bilinear form on a finitely
+generated module over a principal ideal domain whose adjoint $`M \to \operatorname{Hom}(M, R)` is an
+isomorphism has a basis indexed by {forward_lean}`Fin m ⊕ Fin m` in which its matrix is the standard
+symplectic matrix {name}`Matrix.J`. The module is free because it is isomorphic to its dual, hence
+torsion-free. -/
 theorem IsAlt.exists_basis_toMatrix_eq_J_of_isPerfPair (hB : B.IsAlt) [hp : B.IsPerfPair] :
     ∃ (m : ℕ) (b : Basis (Fin m ⊕ Fin m) R M), BilinForm.toMatrix b B = Matrix.J (Fin m) R := by
   have : IsReflexive R M := .of_isPerfPair B
@@ -101,9 +108,9 @@ theorem IsAlt.exists_basis_toMatrix_eq_J_of_isPerfPair (hB : B.IsAlt) [hp : B.Is
   rcases x with x | x <;> rcases y with y | y <;> by_cases h : x = y <;>
     simp [h, Matrix.J, (hu y).val_inv_mul]
 
-/-- **Unimodular alternating forms are those with a symplectic basis.** Over a principal ideal
+/-- *Unimodular alternating forms are those with a symplectic basis.* Over a principal ideal
 domain, an alternating bilinear form on a finitely generated module is a perfect pairing exactly
-when its matrix in some basis is the standard symplectic matrix `Matrix.J`. -/
+when its matrix in some basis is the standard symplectic matrix {name}`Matrix.J`. -/
 theorem IsAlt.isPerfPair_iff_exists_basis_toMatrix_eq_J (hB : B.IsAlt) :
     B.IsPerfPair ↔
       ∃ (m : ℕ) (b : Basis (Fin m ⊕ Fin m) R M), BilinForm.toMatrix b B = Matrix.J (Fin m) R :=
@@ -116,7 +123,7 @@ section Int
 
 variable {M : Type*} [AddCommGroup M] {B : BilinForm ℤ M} {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The Gram determinant of a unimodular integral alternating form is `1`**, in every basis. -/
+/-- *The Gram determinant of a unimodular integral alternating form is $`1`*, in every basis. -/
 theorem IsAlt.det_toMatrix_eq_one_of_isPerfPair (hB : B.IsAlt) [B.IsPerfPair] (c : Basis ι ℤ M) :
     (BilinForm.toMatrix c B).det = 1 := by
   have : Module.Finite ℤ M := .of_basis c
@@ -129,8 +136,8 @@ theorem IsAlt.det_toMatrix_eq_one_of_isPerfPair (hB : B.IsAlt) [B.IsPerfPair] (c
   rw [det_toMatrix_eq_prod_sq_of_toMatrix_eq_fromBlocks hJ c]
   simp [← pow_mul]
 
-/-- **An integral alternating form is unimodular exactly when its Gram determinant is `1`**, in
-any basis. Since the determinant of an alternating integral form is a square, `-1` does not
+/-- *An integral alternating form is unimodular exactly when its Gram determinant is $`1`*, in
+any basis. Since the determinant of an alternating integral form is a square, $`-1` does not
 occur. -/
 theorem IsAlt.isPerfPair_iff_det_toMatrix_eq_one (hB : B.IsAlt) (c : Basis ι ℤ M) :
     B.IsPerfPair ↔ (BilinForm.toMatrix c B).det = 1 := by

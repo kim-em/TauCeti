@@ -12,43 +12,49 @@ import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.TensorProduct.Matrix
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Charpoly
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic polynomial of a tensor product
 
-Let `f` and `g` be endomorphisms of finite free modules `M` and `N` over a commutative ring `R`.
-After mapping to a field `Ω` over which the characteristic polynomials of `f` and `g` split, for
-instance an algebraically closed one, the characteristic polynomial of `TensorProduct.map f g` on
-`M ⊗[R] N` is `∏ (X - α * β)`, the product running over all pairs of a root `α` of the
-characteristic polynomial of `f` and a root `β` of that of `g` in `Ω`, counted with multiplicity.
-So the eigenvalues of `f ⊗ g` are the products `α * β`, with multiplicity.
+Let $`f` and $`g` be endomorphisms of finite free modules $`M` and $`N` over a commutative ring
+$`R`. After mapping to a field $`\Omega` over which the characteristic polynomials of $`f` and $`g`
+split, for instance an algebraically closed one, the characteristic polynomial of
+$`f \otimes g` ({name}`TensorProduct.map`) on $`M \otimes_{R} N` is
+$`\prod (X - \alpha \cdot \beta)`, the product running over all pairs of a root $`\alpha` of the
+characteristic polynomial of $`f` and a root $`\beta` of that of $`g` in $`\Omega`, counted with
+multiplicity. So the eigenvalues of $`f \otimes g` are the products $`\alpha \cdot \beta`, with
+multiplicity.
 
-In bases of `M` and `N`, the matrix of `f ⊗ g` is the Kronecker product of the matrices of `f` and
-`g`, so this is `Matrix.map_charpoly_kronecker`, proved by Schur triangularization.
+In bases of $`M` and $`N`, the matrix of $`f \otimes g` is the Kronecker product of the matrices of
+$`f` and $`g`, so this is {name}`Matrix.map_charpoly_kronecker`, proved by Schur triangularization.
 
-Since the characteristic polynomial of `f ⊗ g` is determined by those of `f` and `g`
-(`Matrix.charpoly_kronecker_eq_companion`), integrality of characteristic polynomials passes to
-tensor products: if those of `f` and `g` are images of polynomials over a ring `S` with an algebra
-map `S → R`, so is that of `f ⊗ g`. Indeed it is the image of the characteristic polynomial of the
-Kronecker product of the companion matrices of those polynomials over `S`.
+Since the characteristic polynomial of $`f \otimes g` is determined by those of $`f` and $`g`
+({name}`Matrix.charpoly_kronecker_eq_companion`), integrality of characteristic polynomials passes
+to tensor products: if those of $`f` and $`g` are images of polynomials over a ring $`S` with an
+algebra map $`S \to R`, so is that of $`f \otimes g`. Indeed it is the image of the characteristic
+polynomial of the Kronecker product of the companion matrices of those polynomials over $`S`.
 
 ## Main results
 
-* `LinearMap.charpoly_tensorProduct_of_splits`: over a field where the characteristic
-  polynomials of `f` and `g` split, that of `f ⊗ g` is the product of the `X - α * β` over pairs
-  of roots.
-* `LinearMap.map_charpoly_tensorProduct`: the same after mapping to a field over which both
+* {forward}`LinearMap.charpoly_tensorProduct_of_splits`: over a field where the characteristic
+  polynomials of $`f` and $`g` split, that of $`f \otimes g` is the product of the
+  $`X - \alpha \cdot \beta` over pairs of roots.
+* {forward}`LinearMap.map_charpoly_tensorProduct`: the same after mapping to a field over which both
   characteristic polynomials split, over any commutative ring.
-* `LinearMap.aroots_charpoly_tensorProduct`: the roots of the characteristic polynomial of
-  `f ⊗ g` in such a field are the products of those of `f` and `g`.
-* `LinearMap.map_charpoly_tensorProduct_eq_prod`: if that of `g` becomes `∏ i ∈ s, (X - F i)`,
-  that of `f ⊗ g` becomes the product of the `X - a F i` over the roots `a` of that of `f`.
-* `LinearMap.charpoly_tensorProduct_mem_lifts`: if the characteristic polynomials of `f` and `g`
-  come from `S[X]`, so does that of `f ⊗ g`.
+* {forward}`LinearMap.aroots_charpoly_tensorProduct`: the roots of the characteristic polynomial of
+  $`f \otimes g` in such a field are the products of those of $`f` and $`g`.
+* {forward}`LinearMap.map_charpoly_tensorProduct_eq_prod`: if that of $`g` becomes
+  $`\prod_{i \in s} (X - F(i))`, that of $`f \otimes g` becomes the product of the $`X - a F(i)`
+  over the roots $`a` of that of $`f`.
+* {forward}`LinearMap.charpoly_tensorProduct_mem_lifts`: if the characteristic polynomials of $`f`
+  and $`g` come from $`S[X]`, so does that of $`f \otimes g`.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980), §1.2, Stabilités
+* P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS 52 (1980), §1.2, Stabilités
   (1.2.5)(ii).
 -/
 
@@ -64,9 +70,10 @@ section Field
 variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [AddCommGroup W] [Module K W] [FiniteDimensional K W]
 
-/-- Over a field where the characteristic polynomials of `f` and `g` split, the characteristic
-polynomial of `f ⊗ g` is the product of the `X - C (α * β)` over all pairs of a root `α` of that
-of `f` and a root `β` of that of `g`, counted with multiplicity. -/
+/-- Over a field where the characteristic polynomials of {lean}`f` and {lean}`g` split, the
+characteristic polynomial of $`f \otimes g` is the product of the $`X - C(\alpha \cdot \beta)` over
+all pairs of a root $`\alpha` of that of {lean}`f` and a root $`\beta` of that of {lean}`g`, counted
+with multiplicity. -/
 theorem charpoly_tensorProduct_of_splits {f : V →ₗ[K] V} {g : W →ₗ[K] W}
     (hf : f.charpoly.Splits) (hg : g.charpoly.Splits) :
     (TensorProduct.map f g).charpoly =
@@ -86,9 +93,10 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free
   [Module.Finite R M] [AddCommGroup N] [Module R N] [Module.Free R N] [Module.Finite R N]
   {Ω : Type*} [Field Ω] [Algebra R Ω] {f : M →ₗ[R] M} {g : N →ₗ[R] N}
 
-/-- After mapping to a field `Ω` over which the characteristic polynomials of `f` and `g` split,
-the characteristic polynomial of `f ⊗ g` is the product of the `X - C (α * β)` over all pairs of a
-root `α` in `Ω` of that of `f` and a root `β` in `Ω` of that of `g`, counted with multiplicity. -/
+/-- After mapping to a field {lean}`Ω` over which the characteristic polynomials of {lean}`f` and
+{lean}`g` split, the characteristic polynomial of $`f \otimes g` is the product of the
+$`X - C(\alpha \cdot \beta)` over all pairs of a root $`\alpha` in {lean}`Ω` of that of {lean}`f`
+and a root $`\beta` in {lean}`Ω` of that of {lean}`g`, counted with multiplicity. -/
 theorem map_charpoly_tensorProduct (hf : (f.charpoly.map (algebraMap R Ω)).Splits)
     (hg : (g.charpoly.map (algebraMap R Ω)).Splits) :
     (TensorProduct.map f g).charpoly.map (algebraMap R Ω) =
@@ -103,18 +111,20 @@ theorem map_charpoly_tensorProduct (hf : (f.charpoly.map (algebraMap R Ω)).Spli
   rw [← charpoly_toMatrix g e] at hg ⊢
   exact Matrix.map_charpoly_kronecker _ hf hg
 
-/-- The roots in a field `Ω`, over which the characteristic polynomials of `f` and `g` split, of
-the characteristic polynomial of `f ⊗ g` are the products `α * β` of a root `α` of that of `f` and
-a root `β` of that of `g`, counted with multiplicity. -/
+/-- The roots in a field {lean}`Ω`, over which the characteristic polynomials of {lean}`f` and
+{lean}`g` split, of the characteristic polynomial of $`f \otimes g` are the products
+$`\alpha \cdot \beta` of a root $`\alpha` of that of {lean}`f` and a root $`\beta` of that of
+{lean}`g`, counted with multiplicity. -/
 theorem aroots_charpoly_tensorProduct (hf : (f.charpoly.map (algebraMap R Ω)).Splits)
     (hg : (g.charpoly.map (algebraMap R Ω)).Splits) :
     (TensorProduct.map f g).charpoly.aroots Ω =
       (f.charpoly.aroots Ω ×ˢ g.charpoly.aroots Ω).map fun x ↦ x.1 * x.2 := by
   rw [aroots_def, map_charpoly_tensorProduct hf hg, roots_multiset_prod_X_sub_C]
 
-/-- If the characteristic polynomial of `f` splits over a field `Ω` and that of `g` becomes the
-product of the `X - F i` over a finite set `s`, then that of `f ⊗ g` becomes the product, over the
-roots `a` of that of `f` counted with multiplicity, of the products of the `X - a F i`. -/
+/-- If the characteristic polynomial of {lean}`f` splits over a field {lean}`Ω` and that of
+{lean}`g` becomes the product of the $`X - F(i)` over a finite set {lean}`s`, then that of
+$`f \otimes g` becomes the product, over the roots $`a` of that of {lean}`f` counted with
+multiplicity, of the products of the $`X - a F(i)`. -/
 theorem map_charpoly_tensorProduct_eq_prod {ι : Type*} {s : Finset ι} {F : ι → Ω}
     (hf : (f.charpoly.map (algebraMap R Ω)).Splits)
     (hg : g.charpoly.map (algebraMap R Ω) = ∏ i ∈ s, (X - C (F i))) :
@@ -125,8 +135,8 @@ theorem map_charpoly_tensorProduct_eq_prod {ι : Type*} {s : Finset ι} {F : ι 
   simp only [Multiset.map_map, Function.comp_def, Multiset.prod_map_product_eq_prod_prod,
     Finset.prod_map_val]
 
-/-- If the characteristic polynomials of `f` and `g` are images of polynomials over a commutative
-ring `S` with an algebra map `S → R`, so is that of `f ⊗ g`. -/
+/-- If the characteristic polynomials of {lean}`f` and {lean}`g` are images of polynomials over a
+commutative ring {lean}`S` with an algebra map $`S \to R`, so is that of $`f \otimes g`. -/
 theorem charpoly_tensorProduct_mem_lifts {S : Type*} [CommRing S] [Algebra S R]
     (hf : f.charpoly ∈ lifts (algebraMap S R)) (hg : g.charpoly ∈ lifts (algebraMap S R)) :
     (TensorProduct.map f g).charpoly ∈ lifts (algebraMap S R) := by

@@ -12,6 +12,9 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Dimension
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clifford bivectors and exterior squares
@@ -20,52 +23,52 @@ This module packages the generic half-normalized Clifford commutator into an alt
 the induced linear map from the second exterior power. Its action on a Clifford generator is given
 by the polarization of the quadratic form.
 
-The formula is valid over every commutative ring in which `2` is invertible. The factor `⅟2` is
-forced: the commutator of the unnormalized expression acts by twice the desired infinitesimal
-rotation.
+The formula is valid over every commutative ring in which $`2` is invertible. The factor
+$`\frac{1}{2}` is forced: the commutator of the unnormalized expression acts by twice the desired
+infinitesimal rotation.
 
 ## Main definitions
 
-* `CliffordAlgebra.bivector`: the half-normalized commutator of two Clifford
+* {forward}`CliffordAlgebra.bivector`: the half-normalized commutator of two Clifford
   generators.
-* `CliffordAlgebra.bivectorAlternating`: the corresponding alternating map.
-* `CliffordAlgebra.bivectorBilinear`: the same operation as a linear map in
+* {forward}`CliffordAlgebra.bivectorAlternating`: the corresponding alternating map.
+* {forward}`CliffordAlgebra.bivectorBilinear`: the same operation as a linear map in
   each argument.
-* `CliffordAlgebra.bivectorExterior`: the induced linear map from the second
+* {forward}`CliffordAlgebra.bivectorExterior`: the induced linear map from the second
   exterior power.
 
 ## Main results
 
-* `CliffordAlgebra.bivector_lie_ι`: its commutator action on a generator is the
-  infinitesimal rotation determined by `QuadraticMap.polar`.
-* `CliffordAlgebra.map_bivector_lie_ι`: any ring homomorphism `f` out of the
-  Clifford algebra satisfies `⁅f (bivector Q a b), f (ι Q x)⁆ =
-  f (ι Q (QuadraticMap.polar Q b x • a - QuadraticMap.polar Q a x • b))`.
-* `CliffordAlgebra.ι_mul_ι_lie_ι`: the commutator of a product of two generators with a third,
-  valid without inverting `2`; `CliffordAlgebra.commute_ι_mul_ι_ι_of_isOrtho`: it vanishes when
-  the third generator is orthogonal to the other two.
-* `CliffordAlgebra.ι_mul_ι_eq_bivector_add`: the product of two generators is
+* {forward}`CliffordAlgebra.bivector_lie_ι`: its commutator action on a generator is the
+  infinitesimal rotation determined by {name}`QuadraticMap.polar`.
+* {forward}`CliffordAlgebra.map_bivector_lie_ι`: any ring homomorphism $`f` out of the Clifford
+  algebra satisfies
+  $`[f(\operatorname{bivector}(Q, a, b)), f(\iota(Q, x))] = f(\iota(Q, \operatorname{polar}(Q, b, x) \cdot a - \operatorname{polar}(Q, a, x) \cdot b))`.
+* {forward}`CliffordAlgebra.ι_mul_ι_lie_ι`: the commutator of a product of two generators with a
+  third, valid without inverting $`2`; {forward}`CliffordAlgebra.commute_ι_mul_ι_ι_of_isOrtho`: it
+  vanishes when the third generator is orthogonal to the other two.
+* {forward}`CliffordAlgebra.ι_mul_ι_eq_bivector_add`: the product of two generators is
   its Clifford bivector plus its scalar symmetric part.
-* `CliffordAlgebra.bivector_eq_ι_mul_ι_of_isOrtho` and
-  `CliffordAlgebra.bivector_mul_self_of_isOrtho`: for orthogonal generators the
-  bivector is their plain product, and its square is the scalar `-(Q a * Q b)`.
-* `CliffordAlgebra.bivectorExterior_apply_ιMulti`: the exterior-square map on a
+* {forward}`CliffordAlgebra.bivector_eq_ι_mul_ι_of_isOrtho` and
+  {forward}`CliffordAlgebra.bivector_mul_self_of_isOrtho`: for orthogonal generators the
+  bivector is their plain product, and its square is the scalar $`-(Q(a) \cdot Q(b))`.
+* {forward}`CliffordAlgebra.bivectorExterior_apply_ιMulti`: the exterior-square map on a
   decomposable bivector.
-* `CliffordAlgebra.equivExterior_bivector`,
-  `CliffordAlgebra.equivExterior_bivectorExterior`, and
-  `CliffordAlgebra.bivectorExterior_injective`: the exterior model sends
+* {forward}`CliffordAlgebra.equivExterior_bivector`,
+  {forward}`CliffordAlgebra.equivExterior_bivectorExterior`, and
+  {forward}`CliffordAlgebra.bivectorExterior_injective`: the exterior model sends
   bivectors to exterior products, so the exterior-square map is injective.
-* `CliffordAlgebra.bivectorExterior_exteriorPower_basis`: the exterior-square map sends the basis
-  of `⋀² M` attached to a basis `b` of `M` to the matching vectors of the Clifford basis
-  `CliffordAlgebra.basis Q b`.
-* `CliffordAlgebra.bivector_mem_evenOdd_zero` and
-  `CliffordAlgebra.bivector_mem_filtration_two`: it is even and has filtration
+* {forward}`CliffordAlgebra.bivectorExterior_exteriorPower_basis`: the exterior-square map sends the
+  basis of $`\bigwedge^2 M` attached to a basis $`b` of $`M` to the matching vectors of the Clifford
+  basis {name}`CliffordAlgebra.basis` built from $`b`.
+* {forward}`CliffordAlgebra.bivector_mem_evenOdd_zero` and
+  {forward}`CliffordAlgebra.bivector_mem_filtration_two`: it is even and has filtration
   degree at most two.
-* `CliffordAlgebra.bivectorExterior_range_le_of_bivector_mem`: the
+* {forward}`CliffordAlgebra.bivectorExterior_range_le_of_bivector_mem`: the
   exterior-square map lands in any submodule containing the Clifford bivectors.
-* `CliffordAlgebra.map_bivector` and `CliffordAlgebra.map_bivectorExterior`: the algebra map
-  induced by a quadratic isometry `f` sends bivectors to bivectors and intertwines the
-  exterior-square map with `⋀² f`.
+* {forward}`CliffordAlgebra.map_bivector` and {forward}`CliffordAlgebra.map_bivectorExterior`: the
+  algebra map induced by a quadratic isometry $`f` sends bivectors to bivectors and intertwines the
+  exterior-square map with $`\bigwedge^2 f`.
 -/
 
 public section
@@ -83,7 +86,7 @@ variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
   (Q : QuadraticForm R M) [Invertible (2 : R)]
 
 /-- The half-normalized Clifford commutator of two generators. Its action on a third generator is
-the infinitesimal rotation in `bivector_lie_ι`; that action, rather than this expression,
+the infinitesimal rotation in {forward}`bivector_lie_ι`; that action, rather than this expression,
 fixes the normalization. -/
 noncomputable def bivector (a b : M) : CliffordAlgebra Q :=
   (⅟ (2 : R)) • (ι Q a * ι Q b - ι Q b * ι Q a)
@@ -105,19 +108,20 @@ theorem ι_mul_ι_eq_bivector_add (a b : M) :
   · simpa only [one_add_one_eq_two] using invOf_mul_self (2 : R)
   · ring
 
-/-- **For orthogonal generators the bivector is the plain product.** The scalar symmetric part of
-`ι a * ι b` is `⅟2` times the polar form of the two vectors, so it disappears exactly when they
-are orthogonal. -/
+/-- *For orthogonal generators the bivector is the plain product.* The scalar symmetric part of
+$`\iota(a) \cdot \iota(b)` is $`\frac{1}{2}` times the polar form of the two vectors, so it
+disappears exactly when they are orthogonal. -/
 theorem bivector_eq_ι_mul_ι_of_isOrtho {a b : M} (h : Q.IsOrtho a b) :
     bivector Q a b = ι Q a * ι Q b := by
   rw [ι_mul_ι_eq_bivector_add, h.polar_eq_zero, map_zero, smul_zero, add_zero]
 
-/-- **The square of the bivector of two orthogonal generators is a scalar**, namely
-`-(Q a * Q b)`. In particular it vanishes as soon as one of the two vectors is isotropic, which is
-what makes a root vector of a hyperbolic pair act by a square-zero operator on a Clifford
+/-- *The square of the bivector of two orthogonal generators is a scalar*, namely
+{lean}`-(Q a * Q b)`. In particular it vanishes as soon as one of the two vectors is isotropic,
+which is what makes a root vector of a hyperbolic pair act by a square-zero operator on a Clifford
 module.
 
-This is `CliffordAlgebra.ι_mul_ι_mul_self_of_isOrtho`, the bivector being the plain product. -/
+This is {name}`CliffordAlgebra.ι_mul_ι_mul_self_of_isOrtho`, the bivector being the plain product.
+-/
 theorem bivector_mul_self_of_isOrtho {a b : M} (h : Q.IsOrtho a b) :
     bivector Q a b * bivector Q a b = -algebraMap R (CliffordAlgebra Q) (Q a * Q b) := by
   rw [bivector_eq_ι_mul_ι_of_isOrtho Q h]
@@ -231,8 +235,8 @@ private theorem equivExterior_comp_bivectorExterior :
 
 /-- The exterior model is a left inverse of the exterior-square Clifford bivector map.
 
-As with `equivExterior_basis`, this is not a simp lemma because simp unfolds `equivExterior`
-before rewriting its applications. -/
+As with {name}`equivExterior_basis`, this is not a simp lemma because simp unfolds
+{name}`equivExterior` before rewriting its applications. -/
 theorem equivExterior_bivectorExterior (x : ⋀[R]^2 M) :
     equivExterior Q (bivectorExterior Q x) = (x : ExteriorAlgebra R M) :=
   LinearMap.congr_fun (equivExterior_comp_bivectorExterior Q) x
@@ -245,9 +249,9 @@ theorem bivectorExterior_injective : Function.Injective (bivectorExterior Q) := 
   simpa only [equivExterior_comp_bivectorExterior] using
     Submodule.subtype_injective (⋀[R]^2 M)
 
-/-- The exterior-square Clifford bivector map sends the vector of the basis `b.exteriorPower 2` of
-`⋀² M` indexed by `s` to the vector of the Clifford basis `CliffordAlgebra.basis Q b` indexed by
-`s`. -/
+/-- The exterior-square Clifford bivector map sends the vector of the basis
+{lean}`b.exteriorPower 2` of $`\bigwedge^2 M` indexed by {lean}`s` to the vector of the Clifford
+basis {lean}`CliffordAlgebra.basis Q b` indexed by {lean}`s`. -/
 theorem bivectorExterior_exteriorPower_basis {I : Type*} [LinearOrder I] (b : Module.Basis I R M)
     (s : Set.powersetCard I 2) :
     bivectorExterior Q (b.exteriorPower 2 s) = basis Q b s := by
@@ -286,7 +290,7 @@ theorem bivector_mem_filtration_two (a b : M) :
     Submodule.sub_mem _ (ι_mul_ι_mem_filtration_two Q a b) (ι_mul_ι_mem_filtration_two Q b a)
 
 /-- The image of the exterior-square Clifford bivector map lands in any submodule containing every
-Clifford bivector: the decomposable bivectors generate `⋀[R]^2 M`. -/
+Clifford bivector: the decomposable bivectors generate {lean}`⋀[R]^2 M`. -/
 theorem bivectorExterior_range_le_of_bivector_mem
     (P : Submodule R (CliffordAlgebra Q))
     (hP : ∀ a b : M, bivector Q a b ∈ P) :
@@ -340,10 +344,10 @@ theorem bivector_lie_ι (a b x : M) :
   rw [h]
   exact invOf_smul_smul (2 : R) _
 
-/-- Any ring homomorphism `f` out of a Clifford algebra carries the normalized
-bivector commutator identity to the corresponding commutator in its target algebra:
-`⁅f (bivector Q a b), f (ι Q x)⁆ =
-  f (ι Q (QuadraticMap.polar Q b x • a - QuadraticMap.polar Q a x • b))`. -/
+/-- Any ring homomorphism {lean}`f` out of a Clifford algebra carries the normalized bivector
+commutator identity to the corresponding commutator in its target algebra:
+{lean}`⁅f (bivector Q a b), f (ι Q x)⁆ = f (ι Q (QuadraticMap.polar Q b x • a - QuadraticMap.polar Q a x • b))`.
+-/
 @[grind =]
 theorem map_bivector_lie_ι {A : Type*} [Ring A] {F : Type*}
     [FunLike F (CliffordAlgebra Q) A] [RingHomClass F (CliffordAlgebra Q) A]
@@ -354,10 +358,10 @@ theorem map_bivector_lie_ι {A : Type*} [Ring A] {F : Type*}
   rw [← Ring.lie_def, bivector_lie_ι]
 
 omit [Invertible (2 : R)] in
-/-- **The commutator of a product of two generators with a third generator**:
-`⁅ι a * ι b, ι x⁆ = ι (polar b x • a - polar a x • b)`. The product differs from the bivector of
-`a` and `b` by a scalar, so this is the same infinitesimal rotation as in `bivector_lie_ι`, but it
-holds without inverting `2`. -/
+/-- *The commutator of a product of two generators with a third generator*:
+$`[\iota(a) \cdot \iota(b), \iota(x)] = \iota(\operatorname{polar}(b, x) \cdot a - \operatorname{polar}(a, x) \cdot b)`.
+The product differs from the bivector of {lean}`a` and {lean}`b` by a scalar, so this is the same
+infinitesimal rotation as in {name}`bivector_lie_ι`, but it holds without inverting $`2`. -/
 theorem ι_mul_ι_lie_ι (a b x : M) :
     ⁅ι Q a * ι Q b, ι Q x⁆ =
       ι Q (QuadraticMap.polar Q b x • a - QuadraticMap.polar Q a x • b) := by
@@ -385,8 +389,9 @@ theorem map_bivector (f : Q →qᵢ Q₂) (a b : M) :
     map f (bivector Q a b) = bivector Q₂ (f a) (f b) := by
   simp [bivector_def, map_apply_ι]
 
-/-- **Naturality of the Clifford bivector map**: the algebra map induced by a quadratic isometry
-`f` intertwines `bivectorExterior` with the induced map `⋀² f` of exterior squares. -/
+/-- *Naturality of the Clifford bivector map*: the algebra map induced by a quadratic isometry
+{lean}`f` intertwines {name}`bivectorExterior` with the induced map $`\bigwedge^2 f` of exterior
+squares. -/
 theorem map_bivectorExterior (f : Q →qᵢ Q₂) (x : ⋀[R]^2 M) :
     map f (bivectorExterior Q x) = bivectorExterior Q₂ (exteriorPower.map 2 f.toLinearMap x) := by
   refine LinearMap.congr_fun (exteriorPower.linearMap_ext (f := (map f).toLinearMap ∘ₗ

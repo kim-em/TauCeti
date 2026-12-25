@@ -14,42 +14,47 @@ import TauCeti.LinearAlgebra.BilinearForm.Ideals
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.RingTheory.Valuation.FinsetDvd
 import TauCeti.RingTheory.Valuation.ValuationRing.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal bases of symmetric bilinear forms over valuation rings
 
-Over a field in which `2` is invertible every symmetric bilinear form has an orthogonal basis
-(`LinearMap.BilinForm.exists_orthogonal_basis`). This file proves the integral analogue: over a
-valuation ring `R` in which `2` is a unit, every symmetric bilinear form on a finite free
-`R`-module has an orthogonal basis
-(`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_of_isUnit_two`). The main example is `ℤ_p`
-for an odd prime `p`, where the result says that every integral quadratic form is equivalent over
-`ℤ_p` to a diagonal one; grouping the diagonal entries by valuation gives its Jordan splitting.
+Over a field in which $`2` is invertible every symmetric bilinear form has an orthogonal basis
+({name}`LinearMap.BilinForm.exists_orthogonal_basis`). This file proves the integral analogue: over
+a valuation ring $`R` in which $`2` is a unit, every symmetric bilinear form on a finite free
+$`R`-module has an orthogonal basis
+({forward}`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_of_isUnit_two`). The main example is
+$`\mathbb{Z}_p` for an odd prime $`p`, where the result says that every integral quadratic form is
+equivalent over $`\mathbb{Z}_p` to a diagonal one; grouping the diagonal entries by valuation gives
+its Jordan splitting.
 
 A self-pairing that divides every value of the form splits off an orthogonal summand. Over a
-valuation ring with `2` a unit, such a self-pairing exists, and the resulting orthogonal
+valuation ring with $`2` a unit, such a self-pairing exists, and the resulting orthogonal
 decomposition gives diagonalization of the form.
 
-The hypothesis on `2` cannot be dropped: the general divisibility and hyperbolic-plane lemmas
-in `TauCeti.LinearAlgebra.BilinearForm.Diagonalization` show that the hyperbolic plane
-`!![0, 1; 1, 0]` has an orthogonal basis only if `2` is a unit. Over `ℤ_2` it has none.
+The hypothesis on $`2` cannot be dropped: the general divisibility and hyperbolic-plane lemmas in
+{module}`TauCeti.LinearAlgebra.BilinearForm.Diagonalization` show that the hyperbolic plane
+{lean}`!![0, 1; 1, 0]` has an orthogonal basis only if $`2` is a unit. Over $`\mathbb{Z}_2` it has
+none.
 
 For forms with unit Gram determinant, the stronger local-ring diagonalization theorem in
-`TauCeti.LinearAlgebra.BilinearForm.Diagonalization` gives unit diagonal coefficients without
-requiring a domain or a valuation ring.
+{module}`TauCeti.LinearAlgebra.BilinearForm.Diagonalization` gives unit diagonal coefficients
+without requiring a domain or a valuation ring.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsSymm.exists_forall_apply_self_dvd_of_forall_dvd`: over a local ring with
-  `2` a unit, if some value `B u w` divides every value then so does a self-pairing.
-* `LinearMap.BilinForm.IsSymm.exists_forall_apply_self_dvd`: over a valuation ring with `2` a
-  unit, some self-pairing `B x x` divides every value of a symmetric form.
-* `LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_of_isUnit_two`: over a valuation ring with
-  `2` a unit, a symmetric bilinear form on a finite free module has an orthogonal basis.
+* {name}`LinearMap.BilinForm.IsSymm.exists_forall_apply_self_dvd_of_forall_dvd`: over a local ring
+  with $`2` a unit, if some value $`B(u, w)` divides every value then so does a self-pairing.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_forall_apply_self_dvd`: over a valuation ring with
+  $`2` a unit, some self-pairing $`B(x, x)` divides every value of a symmetric form.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_of_isUnit_two`: over a valuation ring
+  with $`2` a unit, a symmetric bilinear form on a finite free module has an orthogonal basis.
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §91C and 92:1.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §91C and 92:1.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8.
 -/
 
 public section
@@ -63,8 +68,8 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {B : BilinForm
 
 variable [IsDomain R] [ValuationRing R]
 
-/-- Over a valuation ring in which `2` is a unit, some self-pairing `B x x` of a symmetric bilinear
-form on a finite free module divides every value of the form. -/
+/-- Over a valuation ring in which $`2` is a unit, some self-pairing $`B(x, x)` of a symmetric
+bilinear form on a finite free module divides every value of the form. -/
 theorem IsSymm.exists_forall_apply_self_dvd [Free R M] [Module.Finite R M] (hB : B.IsSymm)
     (h2 : IsUnit (2 : R)) : ∃ x, ∀ y z, B x x ∣ B y z := by
   obtain rfl | hB0 := eq_or_ne B 0
@@ -80,8 +85,8 @@ theorem IsSymm.exists_forall_apply_self_dvd [Free R M] [Module.Finite R M] (hB :
   exact hB.exists_forall_apply_self_dvd_of_forall_dvd h2
     (dvd_apply_of_forall_dvd_basis b fun k l ↦ hij (k, l))
 
-/-- **Diagonalization over a valuation ring.** Over a valuation ring in which `2` is a unit, for
-instance `ℤ_p` with `p` odd, every symmetric bilinear form on a finite free module has an
+/-- *Diagonalization over a valuation ring.* Over a valuation ring in which $`2` is a unit, for
+instance $`\mathbb{Z}_p` with $`p` odd, every symmetric bilinear form on a finite free module has an
 orthogonal basis. -/
 theorem IsSymm.exists_orthogonal_basis_of_isUnit_two [Free R M] [Module.Finite R M]
     (hB : B.IsSymm) (h2 : IsUnit (2 : R)) :

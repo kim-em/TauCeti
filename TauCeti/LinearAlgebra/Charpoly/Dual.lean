@@ -10,15 +10,19 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 
 import Mathlib.LinearAlgebra.Matrix.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic polynomial of the transpose
 
-Over a commutative ring, the transpose `f.dualMap` of an endomorphism `f` of a finite free module
-has the characteristic polynomial of `f` (`LinearMap.charpoly_dualMap`): in the dual basis its
-matrix is the transposed matrix of `f`. Over a domain they therefore have the same eigenvalues
-(`Module.End.hasEigenvalue_dualMap_iff`). Over a field, their kernels also have the same
-dimension (`LinearMap.finrank_ker_dualMap`).
+Over a commutative ring, the transpose $`\operatorname{dualMap}(f)` of an endomorphism $`f` of a
+finite free module has the characteristic polynomial of $`f`
+({forward}`LinearMap.charpoly_dualMap`): in the dual basis its matrix is the transposed matrix of
+$`f`. Over a domain they therefore have the same eigenvalues
+({forward}`Module.End.hasEigenvalue_dualMap_iff`). Over a field, their kernels also have the same
+dimension ({forward}`LinearMap.finrank_ker_dualMap`).
 -/
 
 public section

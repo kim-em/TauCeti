@@ -7,28 +7,34 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.SpecialOrthogonal.Hyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spinor norm on the diagonal torus of the hyperbolic plane
 
-The special orthogonal group of the hyperbolic plane `H` is the diagonal torus `t ↦ diag(t, t⁻¹)`
-(`TauCeti.hyperbolicTorusEquiv`). This file computes the spinor norm on it: `diag(t, t⁻¹)` is the
-product of the reflections in vectors of norms `t` and `1`, so its spinor norm is the square class
-of `t`. Thus the spinor norm, read through the torus, is the quotient map `Kˣ → Kˣ/(Kˣ)²`, and the
-image of `Spin(H) → SO(H)`, which is the kernel of the spinor norm, is the torus at the square
-parameters `(Kˣ)²`.
+The special orthogonal group of the hyperbolic plane $`H` is the diagonal torus
+$`t \mapsto \operatorname{diag}(t, t^{-1})` ({name}`TauCeti.hyperbolicTorusEquiv`). This file
+computes the spinor norm on it: $`\operatorname{diag}(t, t^{-1})` is the product of the reflections
+in vectors of norms $`t` and $`1`, so its spinor norm is the square class of $`t`. Thus the spinor
+norm, read through the torus, is the quotient map $`K^x \to K^x/(K^x)^2`, and the image of
+$`\operatorname{Spin}(H) \to \operatorname{SO}(H)`, which is the kernel of the spinor norm, is the
+torus at the square parameters $`(K^x)^2`.
 
 ## Main results
 
-* `CliffordAlgebra.spinorNorm_hyperbolicTorus`: the spinor norm of `diag(t, t⁻¹)` is `[t]`.
-* `CliffordAlgebra.hyperbolicTorus_mem_range_spinToSpecialOrthogonal_iff`: `diag(t, t⁻¹)` lifts to
-  `Spin(H)` exactly when `t` is a square.
-* `CliffordAlgebra.range_spinToSpecialOrthogonal_hyperbolicPlane`: the image of `Spin(H)` is the
-  image of the squares `(Kˣ)²` under the torus.
+* {forward}`CliffordAlgebra.spinorNorm_hyperbolicTorus`: the spinor norm of
+  $`\operatorname{diag}(t, t^{-1})` is $`[t]`.
+* {forward}`CliffordAlgebra.hyperbolicTorus_mem_range_spinToSpecialOrthogonal_iff`:
+  $`\operatorname{diag}(t, t^{-1})` lifts to $`\operatorname{Spin}(H)` exactly when $`t` is a
+  square.
+* {forward}`CliffordAlgebra.range_spinToSpecialOrthogonal_hyperbolicPlane`: the image of
+  $`\operatorname{Spin}(H)` is the image of the squares $`(K^x)^2` under the torus.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §55.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §55.
 -/
 
 public section
@@ -39,8 +45,8 @@ open TauCeti QuadraticMap
 
 variable {K : Type*} [Field K] [Invertible (2 : K)]
 
-/-- The spinor norm of the diagonal torus element `diag(t, t⁻¹)` of the hyperbolic plane is the
-square class of `t`. -/
+/-- The spinor norm of the diagonal torus element $`\operatorname{diag}(t, t^{-1})` of the
+hyperbolic plane is the square class of {lean}`t`. -/
 @[simp high]
 theorem spinorNorm_hyperbolicTorus (t : Kˣ) :
     spinorNorm (hyperbolicPlane K) nondegenerate_hyperbolicPlane (hyperbolicTorus K t) =
@@ -75,15 +81,15 @@ theorem spinorNorm_hyperbolicTorus (t : Kˣ) :
   rw [hwt, he1, map_one]
   exact mul_one (squareClassHom t)
 
-/-- A diagonal torus element `diag(t, t⁻¹)` of the hyperbolic plane lifts to `Spin` exactly when
-`t` is a square. -/
+/-- A diagonal torus element $`\operatorname{diag}(t, t^{-1})` of the hyperbolic plane lifts to
+$`\operatorname{Spin}` exactly when {lean}`t` is a square. -/
 theorem hyperbolicTorus_mem_range_spinToSpecialOrthogonal_iff (t : Kˣ) :
     hyperbolicTorus K t ∈ (spinToSpecialOrthogonal (hyperbolicPlane K)).range ↔ IsSquare t := by
   rw [range_spinToSpecialOrthogonal_eq_ker_spinorNorm _ nondegenerate_hyperbolicPlane,
     MonoidHom.mem_ker, spinorNorm_hyperbolicTorus, squareClassHom_eq_one_iff]
 
-/-- The image of `Spin(H) → SO(H)` for the hyperbolic plane `H` is the diagonal torus at the square
-parameters. -/
+/-- The image of $`\operatorname{Spin}(H) \to \operatorname{SO}(H)` for the hyperbolic plane $`H` is
+the diagonal torus at the square parameters. -/
 theorem range_spinToSpecialOrthogonal_hyperbolicPlane :
     (spinToSpecialOrthogonal (hyperbolicPlane K)).range =
       (Subgroup.square Kˣ).map (hyperbolicTorus K) := by

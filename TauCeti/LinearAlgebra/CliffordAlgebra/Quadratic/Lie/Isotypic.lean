@@ -23,44 +23,50 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Dimension
 import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Casimir
 import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.HighestWeight
 import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.KostantWeights
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kostant's isotypy theorem
 
-Let `L` be a finite-dimensional Lie algebra with nondegenerate Killing form `κ` over an
-algebraically closed field of characteristic zero, of dimension `d` and rank `l`. The Clifford
-algebra of `κ`, acted on by left multiplication by the quadratic lift of the adjoint representation,
-is a direct sum of `2 ^ ((d + l) / 2)` copies of the irreducible module `L(ρ)` of highest weight the
-half-sum `ρ` of the positive roots, and `L(ρ)` has dimension `2 ^ ((d - l) / 2)`.
+Let $`L` be a finite-dimensional Lie algebra with nondegenerate Killing form $`\kappa` over an
+algebraically closed field of characteristic zero, of dimension $`d` and rank $`l`. The Clifford
+algebra of $`\kappa`, acted on by left multiplication by the quadratic lift of the adjoint
+representation, is a direct sum of $`2^{(d + l) / 2}` copies of the irreducible module $`L(\rho)` of
+highest weight the half-sum $`\rho` of the positive roots, and $`L(\rho)` has dimension
+$`2^{(d - l) / 2}`.
 
-The Casimir element acts on this module by the scalar `d / 8`, so all highest weights share one
-Casimir scalar. Every highest weight is also a dominant integral weight lying below `ρ`, and `ρ` is
-itself a highest weight, so `ρ` is the only one. The multiplicity is then read off from the
-dimensions `2 ^ d` of the Clifford algebra and `2 ^ ((d - l) / 2)` of `L(ρ)`, the second coming from
-the Weyl dimension formula. The two divisions by two are exact, since `d = l + 2 * #Δ⁺`.
+The Casimir element acts on this module by the scalar $`d / 8`, so all highest weights share one
+Casimir scalar. Every highest weight is also a dominant integral weight lying below $`\rho`, and
+$`\rho` is itself a highest weight, so $`\rho` is the only one. The multiplicity is then read off
+from the dimensions $`2^d` of the Clifford algebra and $`2^{(d - l) / 2}` of $`L(\rho)`, the second
+coming from the Weyl dimension formula. The two divisions by two are exact, since
+$`d = l + 2 \cdot \#\Delta^+`.
 
 ## Main results
 
-* `CliffordAlgebra.eq_weylVector_of_isHighestWeightVector_kostant`: every highest weight vector of
-  Kostant's module has weight `ρ`.
-* `CliffordAlgebra.isIsotypicOfType_irreducibleQuotient_weylVector_kostant`: Kostant's module is
-  isotypic of type `L(ρ)`.
-* `CliffordAlgebra.isotypicMultiplicity_irreducibleQuotient_weylVector_kostant`: the multiplicity of
-  `L(ρ)` is `2 ^ ((d + l) / 2)`.
-* `CliffordAlgebra.nonempty_lieModuleEquiv_directSum_irreducibleQuotient_weylVector_kostant`: the
-  decomposition of Kostant's module into copies of `L(ρ)`.
-* `CliffordAlgebra.kostant_isotypic`: any two irreducible submodules are isomorphic.
-* `CliffordAlgebra.kostant_multiplicity`: the decomposition into copies of an irreducible submodule,
-  with no choice of Cartan subalgebra or base in the statement.
-* `CliffordAlgebra.kostant_multiplicity_of_finrank_eq_three`: in dimension three, Kostant's
+* {forward}`CliffordAlgebra.eq_weylVector_of_isHighestWeightVector_kostant`: every highest weight
+  vector of Kostant's module has weight $`\rho`.
+* {forward}`CliffordAlgebra.isIsotypicOfType_irreducibleQuotient_weylVector_kostant`: Kostant's
+  module is isotypic of type $`L(\rho)`.
+* {forward}`CliffordAlgebra.isotypicMultiplicity_irreducibleQuotient_weylVector_kostant`: the
+  multiplicity of $`L(\rho)` is $`2^{(d + l) / 2}`.
+* {forward}`CliffordAlgebra.nonempty_lieModuleEquiv_directSum_irreducibleQuotient_weylVector_kostant`:
+  the decomposition of Kostant's module into copies of $`L(\rho)`.
+* {forward}`CliffordAlgebra.kostant_isotypic`: any two irreducible submodules are isomorphic.
+* {forward}`CliffordAlgebra.kostant_multiplicity`: the decomposition into copies of an irreducible
+  submodule, with no choice of Cartan subalgebra or base in the statement.
+* {forward}`CliffordAlgebra.kostant_multiplicity_of_finrank_eq_three`: in dimension three, Kostant's
   module is four copies of a two-dimensional irreducible module.
-* `CliffordAlgebra.kostant_multiplicity_sl_fin_two`: the same for `𝔰𝔩₂`.
+* {forward}`CliffordAlgebra.kostant_multiplicity_sl_fin_two`: the same for $`\mathfrak{sl}_2`.
 
 ## References
 
 * B. Kostant, *Clifford algebra analogue of the Hopf--Koszul--Samelson theorem, the ρ-decomposition
-  `C(𝔤) = End V_ρ ⊗ C(P)`, and the `𝔤`-module structure of `⋀𝔤`*, Adv. Math. 125 (1997), 275--350.
-* E. Meinrenken, *Clifford Algebras and Lie Theory*, Springer Ergebnisse 58 (2013).
+  $`C(\mathfrak{g}) = \operatorname{End} V_{\rho} \otimes C(P)`, and the $`\mathfrak{g}`-module
+  structure of $`\bigwedge \mathfrak{g}`*, Adv. Math. 125 (1997), 275--350.
+* E. Meinrenken, _Clifford Algebras and Lie Theory_, Springer Ergebnisse 58 (2013).
 -/
 
 public section
@@ -78,7 +84,7 @@ variable {K : Type u} [Field K] [CharZero K] {L : Type v} [LieRing L] [LieAlgebr
   [FiniteDimensional K L] [Invertible (2 : K)] [IsKilling K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra]
 
-/-- **The only highest weight of Kostant's module is `ρ`.** -/
+/-- *The only highest weight of Kostant's module is $`\rho`.* -/
 theorem eq_weylVector_of_isHighestWeightVector_kostant [IsTriangularizable K H L]
     {base : (IsKilling.rootSystem H).Base} {lam : Dual K H}
     {c : CliffordAlgebra (killingQuadraticForm K L)} (hc : IsHighestWeightVector base lam c) :
@@ -97,8 +103,8 @@ variable (base : (IsKilling.rootSystem H).Base)
 
 attribute [local instance] complementedLattice_lieSubmodule_of_isKilling
 
-/-- **Kostant's module is isotypic of type `L(ρ)`.** Every irreducible Lie submodule of the Clifford
-algebra of the Killing form is a copy of `L(ρ)`. -/
+/-- *Kostant's module is isotypic of type $`L(\rho)`.* Every irreducible Lie submodule of the
+Clifford algebra of the Killing form is a copy of $`L(\rho)`. -/
 theorem isIsotypicOfType_irreducibleQuotient_weylVector_kostant :
     IsIsotypicOfType K L (CliffordAlgebra (killingQuadraticForm K L))
       (irreducibleQuotient base (weylVector (IsKilling.rootSystem H) base)) :=
@@ -106,8 +112,8 @@ theorem isIsotypicOfType_irreducibleQuotient_weylVector_kostant :
     (isHighestWeightVector_irreducibleQuotientGenerator base _)
     fun _ _ hu ↦ eq_weylVector_of_isHighestWeightVector_kostant hu
 
-/-- **The multiplicity of `L(ρ)` in Kostant's module** is `2 ^ ((d + l) / 2)`, for `L` of dimension
-`d` and rank `l`. -/
+/-- *The multiplicity of $`L(\rho)` in Kostant's module* is $`2^{(d + l) / 2}`, for {lean}`L` of
+dimension $`d` and rank $`l`. -/
 @[simp]
 theorem isotypicMultiplicity_irreducibleQuotient_weylVector_kostant :
     isotypicMultiplicity K L (CliffordAlgebra (killingQuadraticForm K L))
@@ -125,9 +131,9 @@ theorem isotypicMultiplicity_irreducibleQuotient_weylVector_kostant :
   congr 1
   omega
 
-/-- **Kostant's decomposition.** The Clifford algebra of the Killing form, under left multiplication
-by the quadratic lift of the adjoint representation, is a direct sum of `2 ^ ((d + l) / 2)` copies
-of `L(ρ)`, for `L` of dimension `d` and rank `l`. -/
+/-- *Kostant's decomposition.* The Clifford algebra of the Killing form, under left multiplication
+by the quadratic lift of the adjoint representation, is a direct sum of $`2^{(d + l) / 2}` copies
+of $`L(\rho)`, for {lean}`L` of dimension $`d` and rank $`l`. -/
 theorem nonempty_lieModuleEquiv_directSum_irreducibleQuotient_weylVector_kostant :
     Nonempty (CliffordAlgebra (killingQuadraticForm K L) ≃ₗ⁅K,L⁆
       ⨁ _ : Fin (2 ^ ((finrank K L + LieAlgebra.rank K L) / 2)),
@@ -139,17 +145,17 @@ theorem nonempty_lieModuleEquiv_directSum_irreducibleQuotient_weylVector_kostant
 
 end Base
 
-/-- **Kostant's isotypy theorem.** Any two irreducible Lie submodules of the Clifford algebra of the
+/-- *Kostant's isotypy theorem.* Any two irreducible Lie submodules of the Clifford algebra of the
 Killing form, under left multiplication by the quadratic lift of the adjoint representation, are
 isomorphic. -/
 theorem kostant_isotypic : IsIsotypic K L (CliffordAlgebra (killingQuadraticForm K L)) := by
   obtain ⟨_, _, ⟨b⟩⟩ := exists_isCartanSubalgebra_base K L
   exact (isIsotypicOfType_irreducibleQuotient_weylVector_kostant b).isIsotypic
 
-/-- **Kostant's multiplicity theorem.** The Clifford algebra of the Killing form, under left
+/-- *Kostant's multiplicity theorem.* The Clifford algebra of the Killing form, under left
 multiplication by the quadratic lift of the adjoint representation, is a direct sum of
-`2 ^ ((d + l) / 2)` copies of an irreducible Lie submodule of dimension `2 ^ ((d - l) / 2)`, for `L`
-of dimension `d` and rank `l`. -/
+$`2^{(d + l) / 2}` copies of an irreducible Lie submodule of dimension $`2^{(d - l) / 2}`, for
+{lean}`L` of dimension $`d` and rank $`l`. -/
 theorem kostant_multiplicity :
     ∃ S : LieSubmodule K L (CliffordAlgebra (killingQuadraticForm K L)),
       IsIrreducible K L S ∧
@@ -165,13 +171,13 @@ theorem kostant_multiplicity :
   rw [e.toLinearEquiv.finrank_eq, finrank_irreducibleQuotient_weylVector,
     H.rank_eq_finrank_cartan]
 
-/-- **Kostant's module in dimension three is four copies of a two-dimensional irreducible.** For a
+/-- *Kostant's module in dimension three is four copies of a two-dimensional irreducible.* For a
 three-dimensional Killing-semisimple Lie algebra over an algebraically closed field of
 characteristic zero, the left-regular action on the eight-dimensional Clifford algebra of the
 Killing form is a direct sum of four copies of one irreducible submodule of dimension two. This is
-`CliffordAlgebra.kostant_multiplicity` at `d = 3` and `l = 1`; contrast
-`CliffordAlgebra.exists_lieModuleEquiv_commutator_of_finrank_eq_three` for the commutator action
-on the same carrier. -/
+{name}`CliffordAlgebra.kostant_multiplicity` at $`d = 3` and $`l = 1`; contrast
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Commutator")}`CliffordAlgebra.exists_lieModuleEquiv_commutator_of_finrank_eq_three`
+for the commutator action on the same carrier. -/
 theorem kostant_multiplicity_of_finrank_eq_three (h : finrank K L = 3) :
     ∃ S : LieSubmodule K L (CliffordAlgebra (killingQuadraticForm K L)),
       IsIrreducible K L S ∧ finrank K S = 2 ∧
@@ -182,7 +188,8 @@ theorem kostant_multiplicity_of_finrank_eq_three (h : finrank K L = 3) :
   exact hk
 
 open _root_.LieAlgebra.SpecialLinear in
-/-- **Kostant's module for `𝔰𝔩₂`** is four copies of a two-dimensional irreducible module. -/
+/-- *Kostant's module for $`\mathfrak{sl}_2`* is four copies of a two-dimensional irreducible
+module. -/
 theorem kostant_multiplicity_sl_fin_two :
     ∃ S : LieSubmodule K (sl (Fin 2) K) (CliffordAlgebra (killingQuadraticForm K (sl (Fin 2) K))),
       IsIrreducible K (sl (Fin 2) K) S ∧ finrank K S = 2 ∧

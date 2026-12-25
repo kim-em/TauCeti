@@ -11,48 +11,57 @@ public import TauCeti.Algebra.Central.Quaternion
 public import TauCeti.Algebra.Quaternion.NormForm
 public import TauCeti.Algebra.Subalgebra.Center.Basic
 import TauCeti.RingTheory.Nilpotent.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact four-dimensional even Clifford algebra
 
-The Clifford algebra `Cl(0,3)` is the product of two copies of the Hamilton quaternions.  Under
-the explicit model used here, Clifford conjugation becomes componentwise quaternion conjugation.
-Combining this with the standard equivalence `Cl⁺(4,0) ≃ Cl(0,3)` identifies the even Clifford
-algebra of the positive-definite four-dimensional real form with `ℍ × ℍ`, and carries reversal to
-componentwise conjugation.
+The Clifford algebra $`\operatorname{Cl}(0,3)` is the product of two copies of the Hamilton
+quaternions. Under the explicit model used here, Clifford conjugation becomes componentwise
+quaternion conjugation. Combining this with the standard equivalence
+$`\operatorname{Cl}^+(4,0) \simeq \operatorname{Cl}(0,3)` identifies the even Clifford algebra of
+the positive-definite four-dimensional real form with $`\mathbb{H} \times \mathbb{H}`, and carries
+reversal to componentwise conjugation.
 
 The two quaternion factors are distinguished by the sign of the third Clifford generator.  The
-volume element therefore maps to `(-1, 1)`, which separates the factors and proves surjectivity of
+volume element therefore maps to $`(-1, 1)`, which separates the factors and proves surjectivity of
 the model.
 
-Since `ℍ` is a central `ℝ`-algebra, the centre of `Cl⁺(4,0)`, the discriminant quadratic algebra
-of the sum of four squares, is the split algebra `ℝ × ℝ`. A split centre does not split the two
-factors: here they are the division algebra `ℍ`, so `Cl⁺(4,0)` is not `M₂(ℝ) × M₂(ℝ)`. By
-contrast the hyperbolic space `H ⟂ H`, whose centre is also split
-(`TauCeti.splitEvenProdEquivCenterEven`), has two matrix-algebra factors.
+Since $`\mathbb{H}` is a central $`\mathbb{R}`-algebra, the centre of $`\operatorname{Cl}^+(4,0)`,
+the discriminant quadratic algebra of the sum of four squares, is the split algebra
+$`\mathbb{R} \times \mathbb{R}`. A split centre does not split the two factors: here they are the
+division algebra $`\mathbb{H}`, so $`\operatorname{Cl}^+(4,0)` is not
+$`M_2(\mathbb{R}) \times M_2(\mathbb{R})`. By contrast the hyperbolic space $`H \perp H`, whose
+centre is also split
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Even.Split.Center")}`TauCeti.splitEvenProdEquivCenterEven`),
+has two matrix-algebra factors.
 
 ## Main definitions and results
 
-* `TauCeti.realCliffordZeroThreeEquivQuaternionProd` identifies `Cl(0,3)` with `ℍ × ℍ`.
-* `TauCeti.realCliffordZeroThreeEquivQuaternionProd_star` identifies Clifford conjugation with
-  componentwise quaternion conjugation.
-* `TauCeti.realCliffordFourZeroEvenEquivQuaternionProd` identifies `Cl⁺(4,0)` with `ℍ × ℍ`.
-* `TauCeti.realCliffordFourZeroEvenEquivQuaternionProd_ι` gives its bilinear-generator
+* {forward}`TauCeti.realCliffordZeroThreeEquivQuaternionProd` identifies $`\operatorname{Cl}(0,3)`
+  with $`\mathbb{H} \times \mathbb{H}`.
+* {forward}`TauCeti.realCliffordZeroThreeEquivQuaternionProd_star` identifies Clifford conjugation
+  with componentwise quaternion conjugation.
+* {forward}`TauCeti.realCliffordFourZeroEvenEquivQuaternionProd` identifies
+  $`\operatorname{Cl}^+(4,0)` with $`\mathbb{H} \times \mathbb{H}`.
+* {forward}`TauCeti.realCliffordFourZeroEvenEquivQuaternionProd_ι` gives its bilinear-generator
   coordinates.
-* `TauCeti.realCliffordFourZeroEvenEquivQuaternionProd_symm_neg_one_one` identifies the element
-  with coordinates `(-1, 1)` as `-(e₀ e₁)(e₂ e₃)`.
-* `TauCeti.realCliffordFourZeroEvenEquivQuaternionProd_reverseEven` identifies reversal with
-  componentwise quaternion conjugation.
-* `TauCeti.realCliffordFourZeroCenterEvenEquivProd` identifies the centre of `Cl⁺(4,0)` with
-  `ℝ × ℝ`.
-* `TauCeti.isEmpty_realCliffordFourZeroEven_algEquiv_matrix_prod`: `Cl⁺(4,0)` is not a product of
-  two real matrix algebras of degree two.
-* `TauCeti.realCliffordFourZeroQuaternionEquiv` identifies the underlying quadratic space of
-  `Cl(4,0)` with the Hamilton quaternion norm form.
+* {forward}`TauCeti.realCliffordFourZeroEvenEquivQuaternionProd_symm_neg_one_one` identifies the
+  element with coordinates $`(-1, 1)` as $`-(e_0 e_1)(e_2 e_3)`.
+* {forward}`TauCeti.realCliffordFourZeroEvenEquivQuaternionProd_reverseEven` identifies reversal
+  with componentwise quaternion conjugation.
+* {forward}`TauCeti.realCliffordFourZeroCenterEvenEquivProd` identifies the centre of
+  $`\operatorname{Cl}^+(4,0)` with $`\mathbb{R} \times \mathbb{R}`.
+* {forward}`TauCeti.isEmpty_realCliffordFourZeroEven_algEquiv_matrix_prod`:
+  $`\operatorname{Cl}^+(4,0)` is not a product of two real matrix algebras of degree two.
+* {forward}`TauCeti.realCliffordFourZeroQuaternionEquiv` identifies the underlying quadratic space
+  of $`\operatorname{Cl}(4,0)` with the Hamilton quaternion norm form.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §4.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §4.
 -/
 
 public section
@@ -111,14 +120,14 @@ private theorem realCliffordZeroThreeToQuaternionProd_bijective :
     realCliffordZeroThreeToQuaternionProd_surjective,
     realCliffordZeroThreeToQuaternionProd_surjective⟩
 
-/-- **`Cl(0,3) ≃ ℍ × ℍ`**: the first two negative Clifford generators act as `(i,i)` and
-`(j,j)`, while the third acts as `(k,-k)`. -/
+/-- *$`\operatorname{Cl}(0,3) \simeq \mathbb{H} \times \mathbb{H}`*: the first two negative Clifford
+generators act as $`(i,i)` and $`(j,j)`, while the third acts as $`(k,-k)`. -/
 noncomputable def realCliffordZeroThreeEquivQuaternionProd :
     CliffordAlgebra (realCliffordForm 0 3) ≃ₐ[ℝ] ℍ[ℝ] × ℍ[ℝ] :=
   AlgEquiv.ofBijective realCliffordZeroThreeToQuaternionProd
     realCliffordZeroThreeToQuaternionProd_bijective
 
-/-- The quaternion-pair coordinates of a generator of `Cl(0,3)`. -/
+/-- The quaternion-pair coordinates of a generator of $`\operatorname{Cl}(0,3)`. -/
 @[simp]
 theorem realCliffordZeroThreeEquivQuaternionProd_ι (v : Fin (0 + 3) → ℝ) :
     realCliffordZeroThreeEquivQuaternionProd (CliffordAlgebra.ι _ v) =
@@ -126,8 +135,8 @@ theorem realCliffordZeroThreeEquivQuaternionProd_ι (v : Fin (0 + 3) → ℝ) :
   rw [realCliffordZeroThreeEquivQuaternionProd, AlgEquiv.ofBijective_apply,
     realCliffordZeroThreeToQuaternionProd_ι]
 
-/-- The `Cl(0,3)` quaternion-pair model identifies Clifford conjugation with componentwise
-quaternion conjugation. -/
+/-- The $`\operatorname{Cl}(0,3)` quaternion-pair model identifies Clifford conjugation with
+componentwise quaternion conjugation. -/
 @[simp]
 theorem realCliffordZeroThreeEquivQuaternionProd_star
     (x : CliffordAlgebra (realCliffordForm 0 3)) :
@@ -188,7 +197,7 @@ noncomputable def realCliffordFourZeroEvenEquivQuaternionProd :
           realCliffordZeroThreeEquivQuaternionProd)))
 
 /-- The centre of the even Clifford algebra of the positive-definite four-dimensional real form,
-its discriminant quadratic algebra, is the split algebra `ℝ × ℝ`. -/
+its discriminant quadratic algebra, is the split algebra $`\mathbb{R} \times \mathbb{R}`. -/
 noncomputable def realCliffordFourZeroCenterEvenEquivProd :
     Subalgebra.center ℝ (CliffordAlgebra.even (realCliffordForm 4 0)) ≃ₐ[ℝ] ℝ × ℝ :=
   (Subalgebra.centerCongr realCliffordFourZeroEvenEquivQuaternionProd).trans
@@ -205,7 +214,7 @@ theorem coe_realCliffordFourZeroCenterEvenEquivProd_symm (r : ℝ × ℝ) :
 
 /-- Although its centre is split, the even Clifford algebra of the positive-definite
 four-dimensional real form is not a product of two real matrix algebras of degree two: it is
-`ℍ × ℍ`, which has no nonzero nilpotent elements. -/
+$`\mathbb{H} \times \mathbb{H}`, which has no nonzero nilpotent elements. -/
 theorem isEmpty_realCliffordFourZeroEven_algEquiv_matrix_prod :
     IsEmpty (CliffordAlgebra.even (realCliffordForm 4 0) ≃ₐ[ℝ]
       Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ) := by
@@ -235,7 +244,7 @@ theorem realCliffordFourZeroEvenEquivQuaternionProd_ι (m n : Fin 4 → ℝ) :
     realCliffordZeroFourAugmentedIsometry_apply]
   ext <;> simp [realCliffordZeroThreeEquivQuaternionProd_ι] <;> ring
 
-/-- The element with quaternion-pair coordinates `(-1, 1)` is `-(e₀ e₁)(e₂ e₃)` in the even
+/-- The element with quaternion-pair coordinates $`(-1, 1)` is $`-(e_0 e_1)(e_2 e_3)` in the even
 Clifford algebra of the positive-definite four-dimensional real form. -/
 theorem realCliffordFourZeroEvenEquivQuaternionProd_symm_neg_one_one :
     realCliffordFourZeroEvenEquivQuaternionProd.symm (-1, 1) =
@@ -261,7 +270,7 @@ theorem realCliffordFourZeroEvenEquivQuaternionProd_reverseEven
     CliffordAlgebra.equivEven_symm_reverseEven,
     realCliffordZeroThreeEquivQuaternionProd_star]
 
-/-- The reverse norm in `Cl⁺(4,0)` becomes the pair of quaternion norm-squares. -/
+/-- The reverse norm in $`\operatorname{Cl}^+(4,0)` becomes the pair of quaternion norm-squares. -/
 theorem realCliffordFourZeroEvenEquivQuaternionProd_map_reverseEven_mul_self_eq_normSq
     (x : CliffordAlgebra.even (realCliffordForm 4 0)) :
     realCliffordFourZeroEvenEquivQuaternionProd
@@ -273,7 +282,7 @@ theorem realCliffordFourZeroEvenEquivQuaternionProd_map_reverseEven_mul_self_eq_
   rw [map_mul, realCliffordFourZeroEvenEquivQuaternionProd_reverseEven]
   ext <;> simp [Quaternion.star_mul_self]
 
-/-- A Hamilton-quaternion model of the vector space underlying `Cl(4,0)`. The
+/-- A Hamilton-quaternion model of the vector space underlying $`\operatorname{Cl}(4,0)`. The
 coordinate order is chosen so that the two unit-quaternion factors act by left and inverse right
 multiplication. -/
 noncomputable def realCliffordFourZeroQuaternionEquiv :

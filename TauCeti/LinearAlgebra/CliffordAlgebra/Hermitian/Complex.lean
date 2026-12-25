@@ -7,36 +7,40 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Complexification
 public import TauCeti.Analysis.InnerProductSpace.SesquilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible Hermitian forms on complexified Clifford modules
 
 On the complexification of a real Clifford algebra, the adjoint relevant to Hermitian
-representations is `CliffordAlgebra.conjStar`, not Mathlib's complex-linear Clifford `star`.
-Skew-adjointness on the real vectors is equivalent to compatibility with this conjugate-linear
-adjoint on the whole algebra. For a real Clifford action `ρ`, this says that its complex-linear
-extension `CliffordAlgebra.liftBaseChange ℂ Q ρ` is a `*`-representation exactly when Clifford
-multiplication by every real vector is skew-adjoint
-(`CliffordAlgebra.adjoint_liftBaseChange_eq_liftBaseChange_conjStar_iff`).
+representations is {name}`CliffordAlgebra.conjStar`, not Mathlib's complex-linear Clifford
+{name}`star`. Skew-adjointness on the real vectors is equivalent to compatibility with this
+conjugate-linear adjoint on the whole algebra. For a real Clifford action $`\rho`, this says that
+its complex-linear extension {name}`CliffordAlgebra.liftBaseChange` applied to $`ℂ`, $`Q` and $`ρ`
+is a $`*`-representation exactly when Clifford multiplication by every real vector is skew-adjoint
+({forward}`CliffordAlgebra.adjoint_liftBaseChange_eq_liftBaseChange_conjStar_iff`).
 
 If the action surjects onto the full complex endomorphism algebra, every positive definite
-compatible Hermitian form is a unique positive real multiple of any given compatible inner
-product. In particular this applies to an algebra isomorphism onto the endomorphisms of a
-spinor space; see `CliffordAlgebra.existsUnique_pos_mul_inner_of_surjective`. The same holds
-relative to a positive definite compatible Hermitian form instead of an inner product
-(`CliffordAlgebra.existsUnique_pos_mul_of_surjective`). No existence of a compatible form is
-asserted here; for an algebra isomorphism onto `End S` with `Q v = -‖v‖ ^ 2` on a Euclidean
-space (necessarily of even dimension), it is `CliffordAlgebra.exists_sesqForm_map_eq_map_conjStar`.
-Surjectivity is essential: reducible modules can have independently rescaled metrics on
-multiplicity spaces.
+compatible Hermitian form is a unique positive real multiple of any given compatible inner product.
+In particular this applies to an algebra isomorphism onto the endomorphisms of a spinor space; see
+{forward}`CliffordAlgebra.existsUnique_pos_mul_inner_of_surjective`. The same holds relative to a
+positive definite compatible Hermitian form instead of an inner product
+({forward}`CliffordAlgebra.existsUnique_pos_mul_of_surjective`). No existence of a compatible form
+is asserted here; for an algebra isomorphism onto $`\operatorname{End} S` with $`Q v = -\|v\|^2` on
+a Euclidean space (necessarily of even dimension), it is
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Hermitian.Spinor")}`CliffordAlgebra.exists_sesqForm_map_eq_map_conjStar`.
+Surjectivity is essential: reducible modules can have independently rescaled metrics on multiplicity
+spaces.
 
 The forms use Mathlib's conjugate-first convention. The uniqueness argument is the
 full-matrix-algebra case of Schur's lemma, implemented using rank-one operators by
-`LinearMap.existsUnique_pos_mul_inner_of_adjoint`.
+{name}`LinearMap.existsUnique_pos_mul_inner_of_adjoint`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section
@@ -111,8 +115,8 @@ theorem adjoint_map_eq_map_conjStar_iff :
 form differs from a given compatible inner product by a unique positive real scalar.
 
 The surjectivity hypothesis applies, in particular, to any Clifford algebra isomorphism
-`CliffordAlgebra (Q.baseChange ℂ) ≃ₐ[ℂ] Module.End ℂ S`. The statement allows dimension zero
-for `V`, but excludes the zero spinor module, on which a rescaling scalar is not unique. -/
+{lean}`CliffordAlgebra (Q.baseChange ℂ) ≃ₐ[ℂ] Module.End ℂ S`. The statement allows dimension zero
+for {lean}`V`, but excludes the zero spinor module, on which a rescaling scalar is not unique. -/
 theorem existsUnique_pos_mul_inner_of_surjective [Nontrivial S]
     (hsurj : Function.Surjective ρ)
     (hρ : ∀ v : V, (ρ (ι (Q.baseChange ℂ) (1 ⊗ₜ v))).adjoint =
@@ -136,10 +140,10 @@ section RealAction
 variable [NormedAddCommGroup S] [InnerProductSpace ℂ S] [FiniteDimensional ℂ S]
   {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ S}
 
-/-- **`*`-representations of the complexified Clifford algebra**: on a finite-dimensional
-Hermitian module, the complex-linear extension `ρ_ℂ` of a real Clifford action satisfies
-`ρ_ℂ(a)* = ρ_ℂ(conjStar a)` for every `a` exactly when Clifford multiplication by every real
-vector is skew-adjoint. -/
+/-- *$`*`-representations of the complexified Clifford algebra*: on a finite-dimensional Hermitian
+module, the complex-linear extension $`\rho_{\mathbb{C}}` of a real Clifford action satisfies
+$`\rho_{\mathbb{C}}(a)^* = \rho_{\mathbb{C}}(\operatorname{conjStar}(a))` for every $`a` exactly
+when Clifford multiplication by every real vector is skew-adjoint. -/
 theorem adjoint_liftBaseChange_eq_liftBaseChange_conjStar_iff :
     (∀ a, LinearMap.adjoint (liftBaseChange ℂ Q ρ a) = liftBaseChange ℂ Q ρ (conjStar Q a)) ↔
       ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v) := by
@@ -155,8 +159,8 @@ variable [AddCommGroup S] [Module ℂ S] [FiniteDimensional ℂ S]
 
 /-- For a full endomorphism-algebra Clifford action, two positive definite compatible Hermitian
 forms differ by a unique positive real scalar. This is
-`CliffordAlgebra.existsUnique_pos_mul_inner_of_surjective` without a fixed inner product on `S`:
-the reference form `H₀` takes its place. -/
+{name}`CliffordAlgebra.existsUnique_pos_mul_inner_of_surjective` without a fixed inner product on
+{lean}`S`: the reference form {lean}`H₀` takes its place. -/
 theorem existsUnique_pos_mul_of_surjective [Nontrivial S] (hsurj : Function.Surjective ρ)
     (H₀ : S →ₗ⋆[ℂ] S →ₗ[ℂ] ℂ) (hH₀ : H₀.IsPosSemidef) (hdef₀ : ∀ x : S, x ≠ 0 → H₀ x x ≠ 0)
     (hH₀ρ : ∀ (v : V) x y,

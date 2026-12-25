@@ -8,18 +8,22 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Bivector.Basic
 
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The square of a bivector
 
-The Clifford bivector `β(a, b) = ½ ⁅ι a, ι b⁆` of any two vectors squares to the scalar
-`(½ polar(a, b))² - Q a * Q b`. In particular, the bivector of a hyperbolic pair, with
-`Q a = Q b = 0` and `polar(a, b) = 2`, is an involution. This generalizes
-`CliffordAlgebra.bivector_mul_self_of_isOrtho`, the square of the bivector of an orthogonal pair.
+The Clifford bivector $`\beta(a, b) = \tfrac{1}{2} [\iota(a), \iota(b)]` of any two vectors squares
+to the scalar $`(\tfrac{1}{2} \operatorname{polar}(a, b))^2 - Q(a) Q(b)`. In particular, the
+bivector of a hyperbolic pair, with $`Q(a) = Q(b) = 0` and $`\operatorname{polar}(a, b) = 2`, is an
+involution. This generalizes {name}`CliffordAlgebra.bivector_mul_self_of_isOrtho`, the square of the
+bivector of an orthogonal pair.
 
 ## Main results
 
-* `CliffordAlgebra.bivector_mul_self`: the square of a bivector.
+* {forward}`CliffordAlgebra.bivector_mul_self`: the square of a bivector.
 -/
 
 public section
@@ -29,8 +33,9 @@ namespace CliffordAlgebra
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Invertible (2 : R)]
   {Q : QuadraticForm R M}
 
-/-- **The square of a bivector** is the scalar `(½ polar(a, b))² - Q a * Q b`. In particular the
-bivector of a hyperbolic pair, with `Q a = Q b = 0` and `polar(a, b) = 2`, is an involution. -/
+/-- *The square of a bivector* is the scalar
+$`(\tfrac{1}{2} \operatorname{polar}(a, b))^2 - Q(a) Q(b)`. In particular the bivector of a
+hyperbolic pair, with $`Q(a) = Q(b) = 0` and $`\operatorname{polar}(a, b) = 2`, is an involution. -/
 theorem bivector_mul_self (a b : M) :
     bivector Q a b * bivector Q a b =
       algebraMap R (CliffordAlgebra Q) ((⅟(2 : R) * QuadraticMap.polar Q a b) ^ 2 - Q a * Q b) := by

@@ -13,6 +13,9 @@ import TauCeti.Algebra.Subalgebra.Center.Basic
 import Mathlib.RingTheory.SimpleRing.Congr
 import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Scaling
 import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even Clifford algebra in odd dimension is central simple
@@ -22,28 +25,31 @@ two, its even Clifford algebra is central and a simple ring. With finite dimensi
 from the full Clifford algebra, this is the odd-dimensional algebra whose Brauer class defines the
 Clifford invariant.
 
-The reduction uses diagonalization and `TauCeti.CliffordAlgebra.evenProdSMulSqEquiv`: splitting
-off a nondegenerate line identifies the even algebra with the full Clifford algebra of a regular
-form in one lower dimension, which is central simple by the even-dimensional theorem. No square
-root or extension of the base field is needed for this reduction.
+The reduction uses diagonalization and {name}`TauCeti.CliffordAlgebra.evenProdSMulSqEquiv`:
+splitting off a nondegenerate line identifies the even algebra with the full Clifford algebra of a
+regular form in one lower dimension, which is central simple by the even-dimensional theorem. No
+square root or extension of the base field is needed for this reduction.
 
 ## Main results
 
-* `TauCeti.CliffordAlgebra.exists_reversalEquiv_even_of_finrank_pos`: the dimension-reduction
-  equivalence carries reversal to Clifford conjugation.
-* `TauCeti.CliffordAlgebra.exists_nonempty_algEquiv_even_of_finrank_pos`: in positive dimension,
-  the even algebra is isomorphic to the Clifford algebra of a regular form in one lower dimension.
-* `TauCeti.CliffordAlgebra.exists_nonempty_algEquiv_even_of_odd_finrank`: the even algebra is
-  isomorphic to the Clifford algebra of a regular form of even dimension.
-* `TauCeti.CliffordAlgebra.isSimpleRing_even_of_odd_finrank`: the even algebra is a simple ring.
-* `TauCeti.CliffordAlgebra.isCentral_even_of_odd_finrank`: the even algebra is central.
-* `TauCeti.CliffordAlgebra.deg_even_of_odd_finrank`: its degree is
-  `2 ^ ((finrank K V - 1) / 2)`.
-* `TauCeti.CliffordAlgebra.deg_even_of_finrank_eq_five`: in dimension five its degree is four.
+* {forward}`TauCeti.CliffordAlgebra.exists_reversalEquiv_even_of_finrank_pos`: the
+  dimension-reduction equivalence carries reversal to Clifford conjugation.
+* {forward}`TauCeti.CliffordAlgebra.exists_nonempty_algEquiv_even_of_finrank_pos`: in positive
+  dimension, the even algebra is isomorphic to the Clifford algebra of a regular form in one lower
+  dimension.
+* {forward}`TauCeti.CliffordAlgebra.exists_nonempty_algEquiv_even_of_odd_finrank`: the even algebra
+  is isomorphic to the Clifford algebra of a regular form of even dimension.
+* {forward}`TauCeti.CliffordAlgebra.isSimpleRing_even_of_odd_finrank`: the even algebra is a simple
+  ring.
+* {forward}`TauCeti.CliffordAlgebra.isCentral_even_of_odd_finrank`: the even algebra is central.
+* {forward}`TauCeti.CliffordAlgebra.deg_even_of_odd_finrank`: its degree is
+  $`2^{(\operatorname{finrank}(K, V) - 1) / 2}`.
+* {forward}`TauCeti.CliffordAlgebra.deg_even_of_finrank_eq_five`: in dimension five its degree is
+  four.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Theorem V.2.5.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Theorem V.2.5.
 -/
 
 public section
@@ -83,10 +89,12 @@ theorem exists_reversalEquiv_even_of_finrank_pos (hQ : Q.Nondegenerate)
     simp only [f, AlgEquiv.trans_apply, evenEquivOfIsometry_reverseEven,
       evenProdSMulSqEquiv_reverseEven]
 
-/-- In positive dimension, the even Clifford algebra of a regular quadratic space is isomorphic
-to the full Clifford algebra of a regular form in one lower dimension: splitting off a line `⟨a⟩`
-from `Q ≅ ⟨a⟩ ⊥ P` gives `even Q ≃ₐ[K] CliffordAlgebra (-a⁻¹ • P)`. The new form lives on
-`Fin n → K`, so the isomorphism also moves the algebra into the universe of `K`. -/
+/-- In positive dimension, the even Clifford algebra of a regular quadratic space is isomorphic to
+the full Clifford algebra of a regular form in one lower dimension: splitting off a line
+$`\langle a\rangle` from $`Q \cong \langle a\rangle \bot P` gives a $`K`-algebra isomorphism
+$`\operatorname{even}(Q) \simeq_{K\text{-alg}} \operatorname{CliffordAlgebra}(-a^{-1} \cdot P)`. The
+new form lives on {forward_lean}`Fin n → K`, so the isomorphism also moves the algebra into the
+universe of {lean}`K`. -/
 theorem exists_nonempty_algEquiv_even_of_finrank_pos (hQ : Q.Nondegenerate)
     (hV : 0 < finrank K V) :
     ∃ (n : ℕ) (P : QuadraticForm K (Fin n → K)), P.Nondegenerate ∧ n + 1 = finrank K V ∧
@@ -94,9 +102,10 @@ theorem exists_nonempty_algEquiv_even_of_finrank_pos (hQ : Q.Nondegenerate)
   obtain ⟨n, P, hP, hn, e, _⟩ := exists_reversalEquiv_even_of_finrank_pos hQ hV
   exact ⟨n, P, hP, hn, ⟨e⟩⟩
 
-/-- The even Clifford algebra of a regular odd-dimensional quadratic space is isomorphic to the
-full Clifford algebra of a regular form in one lower, hence even, dimension; this is
-`TauCeti.CliffordAlgebra.exists_nonempty_algEquiv_even_of_finrank_pos` read in odd dimension. -/
+/-- The even Clifford algebra of a regular odd-dimensional quadratic space is isomorphic to the full
+Clifford algebra of a regular form in one lower, hence even, dimension; this is
+{name}`TauCeti.CliffordAlgebra.exists_nonempty_algEquiv_even_of_finrank_pos` read in odd dimension.
+-/
 theorem exists_nonempty_algEquiv_even_of_odd_finrank (hQ : Q.Nondegenerate)
     (hV : Odd (finrank K V)) :
     ∃ (n : ℕ) (P : QuadraticForm K (Fin n → K)), P.Nondegenerate ∧ Even n ∧
@@ -114,7 +123,7 @@ theorem isSimpleRing_even_of_odd_finrank (hQ : Q.Nondegenerate) (hV : Odd (finra
   exact IsSimpleRing.of_ringEquiv e.symm.toRingEquiv
     (isSimpleRing_of_even_finrank hP (by simpa using hn))
 
-/-- **The even Clifford algebra of a regular odd-dimensional quadratic space is central** (Lam
+/-- *The even Clifford algebra of a regular odd-dimensional quadratic space is central* (Lam
 V.2.5): its centre is the base field, although the centre of the full Clifford algebra is
 two-dimensional in odd dimension. -/
 theorem isCentral_even_of_odd_finrank (hQ : Q.Nondegenerate) (hV : Odd (finrank K V)) :
@@ -124,9 +133,9 @@ theorem isCentral_even_of_odd_finrank (hQ : Q.Nondegenerate) (hV : Odd (finrank 
   exact Algebra.IsCentral.of_algEquiv' K e.symm
 
 omit [NeZero (2 : K)] in
-/-- **The degree of the even Clifford algebra in odd dimension.** For a quadratic form on a
-space of dimension `2m + 1`, the even Clifford algebra has dimension `2 ^ (2m)`, hence degree
-`2 ^ m`. When the form is regular, the preceding results also make this algebra central simple. -/
+/-- *The degree of the even Clifford algebra in odd dimension.* For a quadratic form on a
+space of dimension $`2m + 1`, the even Clifford algebra has dimension $`2^{2m}`, hence degree
+$`2^m`. When the form is regular, the preceding results also make this algebra central simple. -/
 theorem deg_even_of_odd_finrank (hV : Odd (finrank K V)) :
     Algebra.deg K (even Q) = 2 ^ ((finrank K V - 1) / 2) := by
   have := Module.finite_of_finrank_pos hV.pos
@@ -137,9 +146,9 @@ theorem deg_even_of_odd_finrank (hV : Odd (finrank K V)) :
   simp [hm, pow_mul, Nat.mul_comm]
 
 omit [NeZero (2 : K)] in
-/-- **A five-dimensional even Clifford algebra has degree four.** For a regular form, this is the
-algebra-size part of the description of `Spin₅` as the unitary group of a degree-four central
-simple algebra with its canonical symplectic involution. -/
+/-- *A five-dimensional even Clifford algebra has degree four.* For a regular form, this is the
+algebra-size part of the description of $`\operatorname{Spin}_5` as the unitary group of a
+degree-four central simple algebra with its canonical symplectic involution. -/
 theorem deg_even_of_finrank_eq_five (hV : finrank K V = 5) :
     Algebra.deg K (even Q) = 4 := by
   have hodd : Odd (finrank K V) := by

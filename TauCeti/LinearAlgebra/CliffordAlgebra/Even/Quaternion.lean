@@ -9,19 +9,23 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Scaling
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Equivs
 public import TauCeti.Algebra.Quaternion.NormForm
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternion models of ternary even Clifford algebras
 
-For the diagonal form `⟨a, b, c⟩`, with `c` a unit, its even Clifford algebra is the
-quaternion algebra with symbols `-a/c` and `-b/c`. Clifford reversal becomes quaternion
+For the diagonal form $`\langle a, b, c\rangle`, with $`c` a unit, its even Clifford algebra is the
+quaternion algebra with symbols $`-a/c` and $`-b/c`. Clifford reversal becomes quaternion
 conjugation and the reverse norm becomes the quaternion norm form. The explicit equivalence
 works over a commutative ring; over a field of characteristic different from two, diagonalization
 therefore supplies such a model for every nondegenerate ternary form.
 
-The construction composes `TauCeti.CliffordAlgebra.evenProdSMulSqEquiv` with Mathlib's
-`CliffordAlgebraQuaternion.equiv`, and uses Mathlib's unit-weight diagonalization for arbitrary
-forms. The symbols need not be squares, so the model includes nonsplit quaternion algebras.
+The construction composes {name}`TauCeti.CliffordAlgebra.evenProdSMulSqEquiv` with Mathlib's
+{name}`CliffordAlgebraQuaternion.equiv`, and uses Mathlib's unit-weight diagonalization for
+arbitrary forms. The symbols need not be squares, so the model includes nonsplit quaternion
+algebras.
 
 For the sum of three squares, the generic diagonal model is identified with the Hamilton
 quaternions. Compatible pure-quaternion coordinates identify the original quadratic space with
@@ -29,16 +33,16 @@ the pure Hamilton norm form.
 
 ## Main results
 
-* `CliffordAlgebra.evenWeightedSumSquaresThreeQuaternionEquiv` models a diagonal ternary even
-  Clifford algebra by a quaternion algebra.
-* `CliffordAlgebra.evenHamiltonEquivWeightedSumSquaresOne` specializes this model to the Hamilton
-  quaternions for the sum of three squares.
-* `CliffordAlgebra.pureHamiltonEquivWeightedSumSquaresOne` gives compatible pure-quaternion
+* {forward}`CliffordAlgebra.evenWeightedSumSquaresThreeQuaternionEquiv` models a diagonal ternary
+  even Clifford algebra by a quaternion algebra.
+* {forward}`CliffordAlgebra.evenHamiltonEquivWeightedSumSquaresOne` specializes this model to the
+  Hamilton quaternions for the sum of three squares.
+* {forward}`CliffordAlgebra.pureHamiltonEquivWeightedSumSquaresOne` gives compatible pure-quaternion
   coordinates for the underlying quadratic space.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §15.
 -/
 
 public section
@@ -63,7 +67,8 @@ private def scaledQuaternionIsometry (a b : R) (c : Rˣ) :
     simp only [smul_apply, smul_eq_mul, CliffordAlgebraQuaternion.Q_apply]
     ring
 
-/-- The even Clifford algebra of `⟨a, b, c⟩` is the quaternion algebra `(-a/c, -b/c)`. -/
+/-- The even Clifford algebra of $`\langle a, b, c\rangle` is the quaternion algebra
+$`(-a/c, -b/c)`. -/
 noncomputable def evenQuaternionEquiv (a b : R) (c : Rˣ) :
     even ((CliffordAlgebraQuaternion.Q a b).prod ((c : R) • QuadraticMap.sq)) ≃ₐ[R]
       ℍ[R, -(↑c⁻¹ : R) * a, 0, -(↑c⁻¹ : R) * b] :=
@@ -139,8 +144,8 @@ private def ternaryDiagonalIsometry (a b : R) (c : Rˣ) :
       CliffordAlgebraQuaternion.Q_apply, QuadraticMap.prod_apply,
       QuadraticMap.sq_apply, smul_eq_mul]
 
-/-- The even Clifford algebra of the diagonal ternary form `⟨a, b, c⟩` is the quaternion
-algebra `(-a/c, -b/c)`. -/
+/-- The even Clifford algebra of the diagonal ternary form $`\langle a, b, c\rangle` is the
+quaternion algebra $`(-a/c, -b/c)`. -/
 noncomputable def evenWeightedSumSquaresThreeQuaternionEquiv (a b : R) (c : Rˣ) :
     even (QuadraticMap.weightedSumSquares R ![a, b, (c : R)]) ≃ₐ[R]
       ℍ[R, -(↑c⁻¹ : R) * a, 0, -(↑c⁻¹ : R) * b] :=
@@ -227,7 +232,7 @@ private def hamiltonToHamiltonOneSymbolBasis :
   j_mul_i := by ext <;> simp
 
 /-- The coordinate-preserving identification between the quaternion symbol produced by the
-ternary Clifford model at coefficients `1, 1, 1` and the Hamilton quaternions. -/
+ternary Clifford model at coefficients $`1, 1, 1` and the Hamilton quaternions. -/
 private def hamiltonOneSymbolEquivHamilton :
     ℍ[R,hamiltonOneSymbol (R := R),0,hamiltonOneSymbol (R := R)] ≃ₐ[R] ℍ[R] :=
   AlgEquiv.ofAlgHom (hamiltonOneSymbolToHamiltonBasis (R := R)).liftHom

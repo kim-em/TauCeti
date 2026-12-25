@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Lie.TransferInstance
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior-square model of quadratic Clifford elements
@@ -20,14 +23,14 @@ not construct that orthogonal Lie equivalence.
 
 ## Main results
 
-* `CliffordAlgebra.bivectorExteriorEquivQuadraticLieSubalgebra`: the exterior
+* {forward}`CliffordAlgebra.bivectorExteriorEquivQuadraticLieSubalgebra`: the exterior
   square is linearly equivalent to the quadratic Lie subalgebra.
-* `CliffordAlgebra.finrank_quadraticLieSubalgebra`: over a finite free module of rank `n`, the
-  quadratic elements have rank `n.choose 2`.
-* `CliffordAlgebra.bivectorLieRing` and
-  `CliffordAlgebra.bivectorLieAlgebra`: the Lie structures transported to the
+* {forward}`CliffordAlgebra.finrank_quadraticLieSubalgebra`: over a finite free module of rank $`n`,
+  the quadratic elements have rank $`\binom{n}{2}`.
+* {forward}`CliffordAlgebra.bivectorLieRing` and
+  {forward}`CliffordAlgebra.bivectorLieAlgebra`: the Lie structures transported to the
   exterior square.
-* `CliffordAlgebra.bivectorLieEquiv`: the transported Lie equivalence with the
+* {forward}`CliffordAlgebra.bivectorLieEquiv`: the transported Lie equivalence with the
   quadratic Lie subalgebra.
 
 -/
@@ -73,14 +76,14 @@ theorem coe_bivectorExteriorEquivQuadraticLieSubalgebra_symm_apply
     ← coe_bivectorExteriorEquivQuadraticLieSubalgebra_apply,
     LinearEquiv.apply_symm_apply]
 
-/-- The quadratic elements of a Clifford algebra over a finite free module of rank `n` form a
-module of rank `n.choose 2`, the rank of the second exterior power. -/
+/-- The quadratic elements of a Clifford algebra over a finite free module of rank $`n` form a
+module of rank $`\binom{n}{2}`, the rank of the second exterior power. -/
 theorem finrank_quadraticLieSubalgebra [Nontrivial R] [Module.Free R M] [Module.Finite R M] :
     Module.finrank R (quadraticLieSubalgebra Q) = (Module.finrank R M).choose 2 := by
   rw [← (bivectorExteriorEquivQuadraticLieSubalgebra Q).finrank_eq, exteriorPower.finrank_eq]
 
 /-- The Lie ring structure on the second exterior power transported from the quadratic elements
-through `bivectorExteriorEquivQuadraticLieSubalgebra`. It is explicit in `Q` because the
+through {name}`bivectorExteriorEquivQuadraticLieSubalgebra`. It is explicit in {lean}`Q` because the
 exterior square alone does not determine the quadratic form. This is an abbreviation so the
 canonical exterior-power additive structure remains visible to downstream linear maps. -/
 noncomputable abbrev bivectorLieRing :
@@ -88,7 +91,7 @@ noncomputable abbrev bivectorLieRing :
   (bivectorExteriorEquivQuadraticLieSubalgebra Q).toAddEquiv.lieRing
 
 /-- The Lie algebra structure on the second exterior power transported from the quadratic
-elements. It is explicit in `Q` for the same reason as `bivectorLieRing`. -/
+elements. It is explicit in {lean}`Q` for the same reason as {name}`bivectorLieRing`. -/
 noncomputable abbrev bivectorLieAlgebra :
     letI := bivectorLieRing Q
     LieAlgebra R (⋀[R]^2 M) :=

@@ -10,32 +10,39 @@ public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.LinearAlgebra.Trace
 import TauCeti.LinearAlgebra.Charpoly.Trace
 import TauCeti.LinearAlgebra.Matrix.Determinant.Involution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms of a free module of rank two
 
-An endomorphism `f` of a finite free module of rank two has characteristic polynomial
-`X ^ 2 - tr(f) X + det(f)`, the basis-free form of Mathlib's `Matrix.charpoly_of_card_eq_two`.
-Taking the trace of the Cayley–Hamilton identity `f ^ 2 - tr(f) f + det(f) = 0` gives
-`tr(f²) = tr(f)² - 2 det(f)`, so that the characteristic polynomial is determined by the traces of
-`f` and `f²` as soon as `2` is invertible. This is the case `n = 2` of Newton's identities, and it
-is how a characteristic polynomial is computed from a trace formula.
+An endomorphism $`f` of a finite free module of rank two has characteristic polynomial
+$`X^2 - tr(f) X + \det(f)`, the basis-free form of Mathlib's {name}`Matrix.charpoly_of_card_eq_two`.
+Taking the trace of the Cayley–Hamilton identity $`f^2 - tr(f) f + \det(f) = 0` gives
+$`tr(f^2) = tr(f)^2 - 2 \det(f)`, so that the characteristic polynomial is determined by the traces
+of $`f` and $`f^2` as soon as $`2` is invertible. This is the case $`n = 2` of Newton's identities,
+and it is how a characteristic polynomial is computed from a trace formula.
 
 ## Main results
 
-* `LinearMap.charpoly_of_finrank_eq_two`: `f.charpoly = X ^ 2 - C (tr f) * X + C (det f)`.
-* `LinearMap.exists_map_charpoly_eq_mul_of_finrank_eq_two`: over an algebraically closed field `Ω`,
-  the characteristic polynomial becomes `(X - α) (X - β)` with `αβ = det(f)` and `α + β = tr(f)`.
-* `LinearMap.trace_mul_self_of_finrank_eq_two`: `tr (f * f) = tr f ^ 2 - 2 * det f`.
-* `LinearMap.det_mul_trace_mul_sub_trace_mul_trace_add_trace_mul_of_finrank_eq_two`: for
-  `f' * f = 1`, `det f * tr (f' g) - tr f * tr g + tr (f g) = 0`.
-* `LinearMap.charpoly_eq_charpoly_iff_of_finrank_eq_two`: endomorphisms of free modules of rank
-  two have the same characteristic polynomial exactly when they have the same trace and
+* {forward}`LinearMap.charpoly_of_finrank_eq_two`:
+  $`\operatorname{charpoly}(f) = X^2 - C(\operatorname{tr}(f)) \cdot X + C(\det(f))`.
+* {forward}`LinearMap.exists_map_charpoly_eq_mul_of_finrank_eq_two`: over an algebraically closed
+  field $`\Omega`, the characteristic polynomial becomes $`(X - \alpha) (X - \beta)` with
+  $`\alpha\beta = \det(f)` and $`\alpha + \beta = tr(f)`.
+* {forward}`LinearMap.trace_mul_self_of_finrank_eq_two`:
+  $`tr (f \cdot f) = tr f^2 - 2 \cdot \det f`.
+* {forward}`LinearMap.det_mul_trace_mul_sub_trace_mul_trace_add_trace_mul_of_finrank_eq_two`: for
+  $`f' \cdot f = 1`,
+  $`\det f \cdot \operatorname{tr}(f'(g)) - \operatorname{tr} f \cdot \operatorname{tr} g + \operatorname{tr}(f(g)) = 0`.
+* {forward}`LinearMap.charpoly_eq_charpoly_iff_of_finrank_eq_two`: endomorphisms of free modules of
+  rank two have the same characteristic polynomial exactly when they have the same trace and
   determinant.
-* `LinearMap.det_eq_neg_one_iff_trace_eq_zero_of_mul_self_eq_one`: an involution of a free module
-  of rank two has determinant `-1` exactly when it is traceless.
-* `LinearMap.charpoly_eq_X_sq_sub_one_iff_of_mul_self_eq_one`: an involution of a free module of
-  rank two has determinant `-1` exactly when its characteristic polynomial is `X ^ 2 - 1`.
+* {forward}`LinearMap.det_eq_neg_one_iff_trace_eq_zero_of_mul_self_eq_one`: an involution of a free
+  module of rank two has determinant $`-1` exactly when it is traceless.
+* {forward}`LinearMap.charpoly_eq_X_sq_sub_one_iff_of_mul_self_eq_one`: an involution of a free
+  module of rank two has determinant $`-1` exactly when its characteristic polynomial is $`X^2 - 1`.
 -/
 
 public section
@@ -47,16 +54,17 @@ namespace LinearMap
 variable {R M : Type*} [CommRing R] [Nontrivial R] [AddCommGroup M] [Module R M] [Module.Free R M]
   [Module.Finite R M]
 
-/-- **The characteristic polynomial of an endomorphism of a free module of rank two** is
-`X ^ 2 - tr(f) X + det(f)`. -/
+/-- *The characteristic polynomial of an endomorphism of a free module of rank two* is
+$`X^2 - tr(f) X + \det(f)`. -/
 theorem charpoly_of_finrank_eq_two (h : finrank R M = 2) (f : M →ₗ[R] M) :
     f.charpoly = X ^ 2 - C (trace R M f) * X + C (LinearMap.det f) := by
   let b := Module.finBasisOfFinrankEq R M h
   rw [← charpoly_toMatrix f b, Matrix.charpoly_fin_two, ← trace_eq_matrix_trace, det_toMatrix]
 
-/-- **The eigenvalues of an endomorphism of a free module of rank two.** Over an algebraically
-closed field `Ω` over `R`, the characteristic polynomial of `f` becomes `(X - α) (X - β)`, the
-determinant of `f` becomes `αβ` and the trace of `f` becomes `α + β`. -/
+/-- *The eigenvalues of an endomorphism of a free module of rank two.* Over an algebraically closed
+field {lean}`Ω` over {lean}`R`, the characteristic polynomial of {lean}`f` becomes
+$`(X - \alpha) (X - \beta)`, the determinant of {lean}`f` becomes $`\alpha\beta` and the trace of
+{lean}`f` becomes $`\alpha + \beta`. -/
 theorem exists_map_charpoly_eq_mul_of_finrank_eq_two (Ω : Type*) [Field Ω] [IsAlgClosed Ω]
     [Algebra R Ω] (h : finrank R M = 2) (f : M →ₗ[R] M) :
     ∃ α β : Ω, f.charpoly.map (algebraMap R Ω) = (X - C α) * (X - C β) ∧
@@ -75,9 +83,9 @@ theorem exists_map_charpoly_eq_mul_of_finrank_eq_two (Ω : Type*) [Field Ω] [Is
     map_X, map_C, hd, C_mul, C_sub]
   ring
 
-/-- **The trace of the square of an endomorphism of a free module of rank two**:
-`tr(f²) = tr(f)² - 2 det(f)`, the trace of the Cayley–Hamilton identity
-`f ^ 2 - tr(f) f + det(f) = 0`. -/
+/-- *The trace of the square of an endomorphism of a free module of rank two*:
+$`tr(f^2) = tr(f)^2 - 2 \det(f)`, the trace of the Cayley–Hamilton identity
+$`f^2 - tr(f) f + \det(f) = 0`. -/
 theorem trace_mul_self_of_finrank_eq_two (h : finrank R M = 2) (f : M →ₗ[R] M) :
     trace R M (f * f) = trace R M f ^ 2 - 2 * LinearMap.det f := by
   have hCH := congrArg (trace R M) (aeval_self_charpoly f)
@@ -87,9 +95,10 @@ theorem trace_mul_self_of_finrank_eq_two (h : finrank R M = 2) (f : M →ₗ[R] 
   push_cast at hCH
   linear_combination hCH
 
-/-- **The rank-two trace identity** (Chenevier, arXiv:0809.0415v2, Lemma 1.9). For endomorphisms
-`f`, `g` of a free module of rank two with `f' * f = 1`,
-`det f * tr (f' g) - tr f * tr g + tr (f g) = 0`. -/
+/-- *The rank-two trace identity* (Chenevier, arXiv:0809.0415v2, Lemma 1.9). For endomorphisms
+{lean}`f`, {lean}`g` of a free module of rank two with $`f' \cdot f = 1`,
+$`\det f \cdot \operatorname{tr}(f'(g)) - \operatorname{tr} f \cdot \operatorname{tr} g + \operatorname{tr}(f(g)) = 0`.
+-/
 theorem det_mul_trace_mul_sub_trace_mul_trace_add_trace_mul_of_finrank_eq_two
     (h : finrank R M = 2) {f f' : M →ₗ[R] M} (hf : f' * f = 1) (g : M →ₗ[R] M) :
     LinearMap.det f * trace R M (f' * g) - trace R M f * trace R M g + trace R M (f * g) = 0 := by
@@ -103,9 +112,11 @@ theorem det_mul_trace_mul_sub_trace_mul_trace_add_trace_mul_of_finrank_eq_two
     map_zero] at key
   linear_combination key
 
-/-- **Rank-two characteristic polynomials are trace and determinant.** Endomorphisms of free
-modules of rank two have the same characteristic polynomial exactly when they have the same trace
-and the same determinant; the basis-free form of `Matrix.charpoly_eq_charpoly_iff_fin_two`. -/
+/-- *Rank-two characteristic polynomials are trace and determinant.* Endomorphisms of free modules
+of rank two have the same characteristic polynomial exactly when they have the same trace and the
+same determinant; the basis-free form of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.FinTwo")}`Matrix.charpoly_eq_charpoly_iff_fin_two`.
+-/
 theorem charpoly_eq_charpoly_iff_of_finrank_eq_two {N : Type*} [AddCommGroup N] [Module R N]
     [Module.Free R N] [Module.Finite R N] (hM : finrank R M = 2) (hN : finrank R N = 2)
     (f : M →ₗ[R] M) (g : N →ₗ[R] N) :
@@ -113,10 +124,11 @@ theorem charpoly_eq_charpoly_iff_of_finrank_eq_two {N : Type*} [AddCommGroup N] 
   refine ⟨fun h ↦ ⟨trace_eq_of_charpoly_eq h, det_eq_of_charpoly_eq h⟩, fun ⟨ht, hd⟩ ↦ ?_⟩
   rw [charpoly_of_finrank_eq_two hM, charpoly_of_finrank_eq_two hN, ht, hd]
 
-/-- **Involutions of determinant `-1` in rank two are the traceless ones.** For an involution `f`
-of a free module of rank two, Cayley–Hamilton reads `tr(f) f = (1 + det f) • 1`, so `det f = -1`
-exactly when `tr f = 0`. No hypothesis on `2` is needed. This is the basis-free form of
-`Matrix.trace_smul_eq_one_add_det_smul_of_mul_self_eq_one_fin_two`, read through a basis. -/
+/-- *Involutions of determinant $`-1` in rank two are the traceless ones.* For an involution
+{lean}`f` of a free module of rank two, Cayley–Hamilton reads $`tr(f) f = (1 + \det f) \cdot 1`, so
+$`\det f = -1` exactly when $`\operatorname{tr} f = 0`. No hypothesis on $`2` is needed. This is the
+basis-free form of {name}`Matrix.trace_smul_eq_one_add_det_smul_of_mul_self_eq_one_fin_two`, read
+through a basis. -/
 theorem det_eq_neg_one_iff_trace_eq_zero_of_mul_self_eq_one (h : finrank R M = 2)
     {f : M →ₗ[R] M} (hf : f * f = 1) : LinearMap.det f = -1 ↔ trace R M f = 0 := by
   let b := Module.finBasisOfFinrankEq R M h
@@ -129,9 +141,9 @@ theorem det_eq_neg_one_iff_trace_eq_zero_of_mul_self_eq_one (h : finrank R M = 2
   rw [htr, zero_smul] at key
   exact eq_neg_of_add_eq_zero_right (by simpa using (congrFun (congrFun key 0) 0).symm)
 
-/-- **Involutions of determinant `-1` in rank two are those with characteristic polynomial
-`X ^ 2 - 1`.** No hypothesis on `2` is needed. This is the basis-free form of
-`Matrix.charpoly_eq_X_sq_sub_one_iff_of_mul_self_eq_one_fin_two`. -/
+/-- *Involutions of determinant $`-1` in rank two are those with characteristic polynomial
+$`X^2 - 1`.* No hypothesis on $`2` is needed. This is the basis-free form of
+{name}`Matrix.charpoly_eq_X_sq_sub_one_iff_of_mul_self_eq_one_fin_two`. -/
 theorem charpoly_eq_X_sq_sub_one_iff_of_mul_self_eq_one (h : finrank R M = 2) {f : M →ₗ[R] M}
     (hf : f * f = 1) : f.charpoly = X ^ 2 - 1 ↔ LinearMap.det f = -1 := by
   let b := Module.finBasisOfFinrankEq R M h

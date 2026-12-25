@@ -7,30 +7,37 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.FullCover.Even
 public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.OneOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The volume element of `Cliff(1, 1)` in the full Clifford cover
+# The volume element of $`\operatorname{Cliff}(1, 1)` in the full Clifford cover
 
-In `Cliff(1, 1)`, the volume element `z = e₁ e₂` (`TauCeti.realCliffordOneOneVolume`) is the
-product of the generators `e₁` and `e₂`, of norms `1` and `-1`. So it lies in the normalized full
-Clifford cover, with reverse norm `reverse z * z = -1`, and in its even part. Since `z ^ 2 = 1` and
-`z` anticommutes with the vectors, it acts on the split plane by `-1`, an element of `SO(1, 1)`.
+In $`\operatorname{Cliff}(1, 1)`, the volume element $`z = e_1 e_2`
+({name}`TauCeti.realCliffordOneOneVolume`) is the product of the generators $`e_1` and $`e_2`, of
+norms $`1` and $`-1`. So it lies in the normalized full Clifford cover, with reverse norm
+$`\operatorname{reverse}(z) \cdot z = -1`, and in its even part. Since $`z^2 = 1` and $`z`
+anticommutes with the vectors, it acts on the split plane by $`-1`, an element of
+$`\operatorname{SO}(1, 1)`.
 
 ## Main definitions
 
-* `CliffordAlgebra.realCliffordOneOneVolumeFullCover`: the volume element as an element of the full
-  cover.
+* {forward}`CliffordAlgebra.realCliffordOneOneVolumeFullCover`: the volume element as an element of
+  the full cover.
 
 ## Main results
 
-* `CliffordAlgebra.cliffordNorm_realCliffordOneOneVolumeFullCover`: its reverse norm is `-1`.
-* `CliffordAlgebra.realCliffordOneOneVolumeFullCover_mem_cliffordFullCoverEven`: it is even.
-* `CliffordAlgebra.cliffordFullCoverToOrthogonal_realCliffordOneOneVolumeFullCover`: it acts by
-  `-1`.
+* {forward}`CliffordAlgebra.cliffordNorm_realCliffordOneOneVolumeFullCover`: its reverse norm is
+  $`-1`.
+* {forward}`CliffordAlgebra.realCliffordOneOneVolumeFullCover_mem_cliffordFullCoverEven`: it is
+  even.
+* {forward}`CliffordAlgebra.cliffordFullCoverToOrthogonal_realCliffordOneOneVolumeFullCover`: it
+  acts by $`-1`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -41,16 +48,18 @@ namespace CliffordAlgebra
 
 open TauCeti
 
-/-- The volume element `z = e₁ e₂` of `Cliff(1, 1)` as an element of the full cover: it is the
-product of the generators `e₁` and `e₂`, of norms `1` and `-1`, so its reverse norm is `-1`. -/
+/-- The volume element $`z = e_1 e_2` of $`\operatorname{Cliff}(1, 1)` as an element of the full
+cover: it is the product of the generators $`e_1` and $`e_2`, of norms $`1` and $`-1`, so its
+reverse norm is $`-1`.
+-/
 def realCliffordOneOneVolumeFullCover : cliffordFullCover (realCliffordForm 1 1) :=
   letI : Invertible (realCliffordForm 1 1 (Pi.single 0 1)) := invertibleOfNonzero (by simp)
   letI : Invertible (realCliffordForm 1 1 (Pi.single 1 1)) := invertibleOfNonzero (by simp)
   cliffordFullCoverOfNorm (Pi.single 0 1) (Or.inl (by simp)) *
     cliffordFullCoverOfNorm (Pi.single 1 1) (Or.inr (by simp))
 
-/-- The underlying Clifford element of `realCliffordOneOneVolumeFullCover` is the volume element
-`z = e₁ e₂`. -/
+/-- The underlying Clifford element of {name}`realCliffordOneOneVolumeFullCover` is the volume
+element $`z = e_1 e_2`. -/
 @[simp]
 theorem coe_realCliffordOneOneVolumeFullCover :
     (((realCliffordOneOneVolumeFullCover : lipschitzGroup (realCliffordForm 1 1)) :
@@ -58,7 +67,8 @@ theorem coe_realCliffordOneOneVolumeFullCover :
       realCliffordOneOneVolume := by
   simp [realCliffordOneOneVolumeFullCover, coe_unitι, realCliffordOneOneVolume_def]
 
-/-- The volume element of `Cliff(1, 1)` has reverse norm `reverse z * z = -z ^ 2 = -1`. -/
+/-- The volume element of $`\operatorname{Cliff}(1, 1)` has reverse norm
+$`\operatorname{reverse}(z) \cdot z = -z^2 = -1`. -/
 @[simp]
 theorem cliffordNorm_realCliffordOneOneVolumeFullCover :
     cliffordNorm (realCliffordForm 1 1) realCliffordOneOneVolumeFullCover = -1 := by
@@ -68,14 +78,14 @@ theorem cliffordNorm_realCliffordOneOneVolumeFullCover :
     reverse_realCliffordOneOneVolume, neg_mul, realCliffordOneOneVolume_mul_self, Units.val_neg,
     Units.val_one, map_neg, map_one]
 
-/-- The volume element of `Cliff(1, 1)` lies in the even part of the full cover. -/
+/-- The volume element of $`\operatorname{Cliff}(1, 1)` lies in the even part of the full cover. -/
 theorem realCliffordOneOneVolumeFullCover_mem_cliffordFullCoverEven :
     realCliffordOneOneVolumeFullCover ∈ cliffordFullCoverEven (realCliffordForm 1 1) := by
   rw [mem_cliffordFullCoverEven_iff, coe_realCliffordOneOneVolumeFullCover]
   exact realCliffordOneOneVolume_mem_even
 
-/-- **The volume element of `Cliff(1, 1)` acts by `-1`.** It anticommutes with the vectors and
-squares to `1`, so conjugation by it negates every vector. -/
+/-- *The volume element of $`\operatorname{Cliff}(1, 1)` acts by $`-1`.* It anticommutes with the
+vectors and squares to $`1`, so conjugation by it negates every vector. -/
 theorem cliffordFullCoverToOrthogonal_realCliffordOneOneVolumeFullCover :
     cliffordFullCoverToOrthogonal (realCliffordForm 1 1) realCliffordOneOneVolumeFullCover =
       (realCliffordForm 1 1).negOrthogonal := by

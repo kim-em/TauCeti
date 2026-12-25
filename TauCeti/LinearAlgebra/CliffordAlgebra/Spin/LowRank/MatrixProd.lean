@@ -9,20 +9,22 @@ public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.MatrixProd
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Four
 
+set_option doc.verso true
+
 /-!
 # Quaternary Spin groups in a chosen matrix-product model
 
-A product-of-two-by-two-matrices model of a regular quaternary even Clifford algebra identifies
-its Spin group with `SL₂ × SL₂`. Reversal becomes adjugation in each factor, so the reverse
-norm-one equation becomes determinant one in each factor.
-`spinGroupEquivEvenUnitaryOfFinrankLeFour` supplies the exact image.
+A product-of-two-by-two-matrices model of a regular quaternary even Clifford algebra identifies its
+Spin group with $`\operatorname{SL}_2 \times \operatorname{SL}_2`. Reversal becomes adjugation in
+each factor, so the reverse norm-one equation becomes determinant one in each factor.
+{name}`CliffordAlgebra.spinGroupEquivEvenUnitaryOfFinrankLeFour` supplies the exact image.
 
 The forward and inverse equations keep this equivalence compatible with the chosen algebra
 model, in particular when that model is supplied by the half-spin representations.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
 -/
 
 public section
@@ -33,7 +35,7 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [Invertible (2 : 
   (Q : QuadraticForm K V)
 
 /-- A chosen matrix-product model identifies the reverse-unitary carrier of a regular quaternary
-form with `SL₂ × SL₂`. -/
+form with $`\operatorname{SL}_2 \times \operatorname{SL}_2`. -/
 noncomputable def evenUnitaryGroupEquivSpecialLinearProdOfAlgEquiv
     (hQ : Q.Nondegenerate) (hV : Module.finrank K V = 4)
     (e : even Q ≃ₐ[K] Matrix (Fin 2) (Fin 2) K × Matrix (Fin 2) (Fin 2) K) :
@@ -75,7 +77,7 @@ theorem evenUnitaryGroupEquivSpecialLinearProdOfAlgEquiv_symm_apply_evenPart
   apply evenUnitaryGroupEquivOfAlgEquiv_symm_apply_evenPart
 
 /-- A chosen matrix-product model identifies the Spin group of a regular quaternary form with
-`SL₂ × SL₂`. -/
+$`\operatorname{SL}_2 \times \operatorname{SL}_2`. -/
 noncomputable def spinGroupEquivSpecialLinearProdOfAlgEquiv
     (hQ : Q.Nondegenerate) (hV : Module.finrank K V = 4)
     (e : even Q ≃ₐ[K] Matrix (Fin 2) (Fin 2) K × Matrix (Fin 2) (Fin 2) K) :

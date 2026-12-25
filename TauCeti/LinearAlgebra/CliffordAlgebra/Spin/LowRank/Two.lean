@@ -10,6 +10,9 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.EvenUnitary
 public import TauCeti.LinearAlgebra.CliffordAlgebra.LowRank.Two
 import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Generators
 import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Spin group in dimension two
@@ -20,28 +23,29 @@ invertible vector. The product is odd, hence is another vector; solving for the 
 expresses it as a product of two Lipschitz generators. Consequently every even unitary Clifford
 unit belongs to the Lipschitz group, and the even unitary carrier is exactly the Spin carrier.
 
-For the sum of two squares on `K²`, write `J = ι e₀ * ι e₁`, so that `J * J = -1`. Every even
-element is `ι e₀ * ι w = w₀ + w₁ J`, so the even Clifford algebra is `K[J]`. When `2` is
-invertible in `K` and `K` contains a square root `i` of `-1`, the character
-`CliffordAlgebra.evenWeightedSumSquaresOneAlgHom`, sending `u + v J ↦ u + i v`, restricts to an
-isomorphism from the Spin group, the elements with `u² + v² = 1`, onto `Kˣ`. Its inverse sends `z`
-to `u + v J` with `u = (z + z⁻¹) / 2` and `v = i (z⁻¹ - z) / 2`, a product of two vectors of norm
-one. Over `ℂ` this is the isomorphism `Spin₂(ℂ) ≅ ℂˣ`.
+For the sum of two squares on $`K^2`, write $`J = \iota(e_0) \cdot \iota(e_1)`, so that
+$`J \cdot J = -1`. Every even element is $`\iota(e_0) \cdot \iota(w) = w_0 + w_1(J)`, so the even
+Clifford algebra is $`K[J]`. When $`2` is invertible in $`K` and $`K` contains a square root $`i` of
+$`-1`, the character {name}`CliffordAlgebra.evenWeightedSumSquaresOneAlgHom`, sending
+$`u + v J \mapsto u + i v`, restricts to an isomorphism from the Spin group, the elements with
+$`u^2 + v^2 = 1`, onto $`K^x`. Its inverse sends $`z` to $`u + v J` with $`u = (z + z^{-1}) / 2` and
+$`v = i (z^{-1} - z) / 2`, a product of two vectors of norm one. Over $`\mathbb{C}` this is the
+isomorphism $`\operatorname{Spin}_2(\mathbb{C}) \cong \mathbb{C}^\times`.
 
 The argument is the standard low-dimensional Clifford calculation; see H. B. Lawson and
-M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 
 ## Main definitions
 
-* `CliffordAlgebra.spinGroupEquivUnitsWeightedSumSquaresOne`: the isomorphism from the Spin group
-  of the sum of two squares onto `Kˣ`.
+* {forward}`CliffordAlgebra.spinGroupEquivUnitsWeightedSumSquaresOne`: the isomorphism from the Spin
+  group of the sum of two squares onto $`K^x`.
 
 ## Main results
 
-* `CliffordAlgebra.mem_lipschitzGroup_of_mem_even_of_finrank_eq_two`: every even Clifford unit is
-  Lipschitz when the form represents a unit.
-* `CliffordAlgebra.range_spinGroup_toUnits_eq_evenUnitaryGroup_of_finrank_eq_two`: the Spin image
-  and even unitary carrier coincide.
+* {forward}`CliffordAlgebra.mem_lipschitzGroup_of_mem_even_of_finrank_eq_two`: every even Clifford
+  unit is Lipschitz when the form represents a unit.
+* {forward}`CliffordAlgebra.range_spinGroup_toUnits_eq_evenUnitaryGroup_of_finrank_eq_two`: the Spin
+  image and even unitary carrier coincide.
 -/
 
 public section
@@ -105,7 +109,7 @@ theorem range_spinGroup_toUnits_eq_evenUnitaryGroup_of_finrank_eq_two
 
 end Lipschitz
 
-/-! ### The sum of two squares when `-1` is a square -/
+/-! ### The sum of two squares when $`-1` is a square -/
 
 section SumTwoSquares
 
@@ -113,8 +117,8 @@ open QuadraticMap
 
 variable (i : K) (hi : i * i = -1)
 
-/-- The Spin element `ι e₀ * ι w` of a vector `w` of norm one, here `w = (u, v)` attached to
-`z ∈ Kˣ` by `u = (z + z⁻¹) / 2` and `v = i (z⁻¹ - z) / 2`. -/
+/-- The Spin element $`\iota(e_0) \cdot \iota(w)` of a vector $`w` of norm one, here $`w = (u, v)`
+attached to $`z \in K^x` by $`u = (z + z^{-1}) / 2` and $`v = i (z^{-1} - z) / 2`. -/
 private theorem ι_mul_ι_mem_spinGroup_weightedSumSquaresOne [Invertible (2 : K)]
     (hi : i * i = -1) (z : Kˣ) :
     ι _ ![1, 0] * ι _ ![((z : K) + z⁻¹) / 2, i * ((z⁻¹ : Kˣ) - z) / 2] ∈
@@ -127,10 +131,10 @@ private theorem ι_mul_ι_mem_spinGroup_weightedSumSquaresOne [Invertible (2 : K
   field_simp
   linear_combination 4 * hz + (((z⁻¹ : Kˣ) : K) - z) ^ 2 * hi
 
-/-- **The Spin group of the sum of two squares is the multiplicative group** of a field `K` in
-which `2` is invertible and which contains a square root `i` of `-1`. The isomorphism is the
-character `evenWeightedSumSquaresOneAlgHom`, sending `u + v J` to `u + i v`; its inverse sends `z`
-to `u + v J` with `u = (z + z⁻¹) / 2` and `v = i (z⁻¹ - z) / 2`. -/
+/-- *The Spin group of the sum of two squares is the multiplicative group* of a field {lean}`K` in
+which $`2` is invertible and which contains a square root {lean}`i` of $`-1`. The isomorphism is the
+character {name}`evenWeightedSumSquaresOneAlgHom`, sending $`u + v J` to $`u + i v`; its inverse
+sends $`z` to $`u + v J` with $`u = (z + z^{-1}) / 2` and $`v = i (z^{-1} - z) / 2`. -/
 noncomputable def spinGroupEquivUnitsWeightedSumSquaresOne [Invertible (2 : K)] :
     spinGroup (weightedSumSquares K ![(1 : K), 1]) ≃* Kˣ where
   toFun g := Units.map (evenWeightedSumSquaresOneAlgHom i hi : even _ →* K)
@@ -171,7 +175,7 @@ noncomputable def spinGroupEquivUnitsWeightedSumSquaresOne [Invertible (2 : K)] 
 variable [Invertible (2 : K)]
 
 /-- The unit attached to a Spin element is the value of the character
-`evenWeightedSumSquaresOneAlgHom` on it. -/
+{name}`evenWeightedSumSquaresOneAlgHom` on it. -/
 @[simp]
 theorem coe_spinGroupEquivUnitsWeightedSumSquaresOne_apply
     (g : spinGroup (weightedSumSquares K ![(1 : K), 1])) :
@@ -179,8 +183,8 @@ theorem coe_spinGroupEquivUnitsWeightedSumSquaresOne_apply
       evenWeightedSumSquaresOneAlgHom i hi (spinGroupToEven _ g) :=
   (rfl)
 
-/-- The Spin element attached to a unit `z` is `ι e₀ * ι (u, v)`, that is `u + v J`, with
-`u = (z + z⁻¹) / 2` and `v = i (z⁻¹ - z) / 2`. -/
+/-- The Spin element attached to a unit {lean}`z` is $`\iota(e_0) \cdot \iota(u, v)`, that is
+$`u + v J`, with $`u = (z + z^{-1}) / 2` and $`v = i (z^{-1} - z) / 2`. -/
 @[simp]
 theorem coe_spinGroupEquivUnitsWeightedSumSquaresOne_symm_apply (z : Kˣ) :
     (((spinGroupEquivUnitsWeightedSumSquaresOne i hi).symm z :

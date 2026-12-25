@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Pin.Action
 import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Spin action on the special orthogonal group
@@ -19,23 +22,23 @@ remains canonical.
 
 ## Main definitions and results
 
-* `CliffordAlgebra.spinToSpecialOrthogonal` is the Spin action with codomain restricted to
+* {forward}`CliffordAlgebra.spinToSpecialOrthogonal` is the Spin action with codomain restricted to
   the special orthogonal group.
-* `CliffordAlgebra.ker_spinToSpecialOrthogonal` identifies its kernel with that of the
+* {forward}`CliffordAlgebra.ker_spinToSpecialOrthogonal` identifies its kernel with that of the
   orthogonal Spin action.
-* `CliffordAlgebra.mem_even_of_det_lipschitzToOrthogonal_eq_one` shows that a Lipschitz element
-  inducing a determinant-one isometry is even.
-* `CliffordAlgebra.det_lipschitzToOrthogonal_eq_one_of_mem_even` gives the converse: an even
-  Lipschitz element acts with determinant one.
-* `CliffordAlgebra.coe_spinToSpecialOrthogonal` and
-  `CliffordAlgebra.coe_spinToSpecialOrthogonal_apply` identify its underlying action
+* {forward}`CliffordAlgebra.mem_even_of_det_lipschitzToOrthogonal_eq_one` shows that a Lipschitz
+  element inducing a determinant-one isometry is even.
+* {forward}`CliffordAlgebra.det_lipschitzToOrthogonal_eq_one_of_mem_even` gives the converse: an
+  even Lipschitz element acts with determinant one.
+* {forward}`CliffordAlgebra.coe_spinToSpecialOrthogonal` and
+  {forward}`CliffordAlgebra.coe_spinToSpecialOrthogonal_apply` identify its underlying action
   with the Spin action on the quadratic module.
-* `CliffordAlgebra.specialOrthogonalToOrthogonal_spinToSpecialOrthogonal`: followed by the
-  inclusion of `SO(Q)` into `O(Q)`, it is the orthogonal Spin action.
+* {forward}`CliffordAlgebra.specialOrthogonalToOrthogonal_spinToSpecialOrthogonal`: followed by the
+  inclusion of $`\operatorname{SO}(Q)` into $`O(Q)`, it is the orthogonal Spin action.
 
 ## References
 
-See H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+See H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -69,9 +72,10 @@ private theorem lipschitzDet_unitι [Module.Free R M] [Module.Finite R M]
   rw [haction, lipschitzVectorAction_unitι]
   exact QuadraticMap.det_reflection Q v
 
-/-- **The parity formula is multiplicative.** If `involute` acts on `x` and on `y` as the scalar
-`lipschitzDet`, it does so on the product. This is the `mul` closure step of
-`involute_eq_det_smul_of_mem_lipschitz`: the two scalars are central, so they collect in front. -/
+/-- *The parity formula is multiplicative.* If {name}`involute` acts on {lean}`x` and on {lean}`y`
+as the scalar {name}`lipschitzDet`, it does so on the product. This is the multiplication closure
+step of {forward}`CliffordAlgebra.involute_eq_det_smul_of_mem_lipschitz`: the two scalars are
+central, so they collect in front. -/
 private theorem involute_mul_lipschitzDet (Q : QuadraticForm R M) {x y : (CliffordAlgebra Q)ˣ}
     (hx : x ∈ lipschitzGroup Q) (hy : y ∈ lipschitzGroup Q)
     (ihx : involute (Q := Q) (x : CliffordAlgebra Q) =
@@ -282,14 +286,15 @@ theorem coe_spinToSpecialOrthogonal_apply (Q : QuadraticForm R M) (x : spinGroup
   rw [coe_spinToOrthogonal_apply]
 
 /-- The underlying linear equivalence of the special orthogonal Spin action is
-`CliffordAlgebra.spinVectorAction`. -/
+{name}`CliffordAlgebra.spinVectorAction`. -/
 theorem coe_spinToSpecialOrthogonal (Q : QuadraticForm R M) (x : spinGroup Q) :
     ((spinToSpecialOrthogonal Q x : QuadraticMap.specialOrthogonalGroup Q) : M ≃ₗ[R] M) =
       spinVectorAction Q x :=
   LinearEquiv.ext (coe_spinToSpecialOrthogonal_apply Q x)
 
-/-- The Spin action into `SO(Q)`, followed by the inclusion `SO(Q) →* O(Q)`, is the Spin action
-into `O(Q)`. -/
+/-- The Spin action into $`\operatorname{SO}(Q)`, followed by the inclusion
+{name}`QuadraticMap.specialOrthogonalToOrthogonal`, a monoid homomorphism from
+$`\operatorname{SO}(Q)` to $`O(Q)`, is the Spin action into $`O(Q)`. -/
 @[simp]
 theorem specialOrthogonalToOrthogonal_spinToSpecialOrthogonal (Q : QuadraticForm R M)
     (x : spinGroup Q) :

@@ -8,20 +8,24 @@ module
 public import Mathlib.LinearAlgebra.Complex.Module
 import Mathlib.RingTheory.AlgebraTower
 
+set_option doc.verso true
+
 /-!
 # Interleaved realification of complex families
 
 The index equivalences order pairs of coordinates as consecutive real and imaginary parts.
 The real family underlying a complex family places each vector immediately before its multiple
-by `I`. These pairs span the restriction of scalars of the original complex span.
+by $`I`. These pairs span the restriction of scalars of the original complex span.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The index equivalence `Fin n × Fin 2 ≃ Fin (2 * n)` sending `(i, k)` to `2 * i + k`. It orders
-the real basis `b.complexToReal` as `(b₀, I • b₀, b₁, I • b₁, …)`. -/
+/-- The index equivalence {lean}`Fin n × Fin 2 ≃ Fin (2 * n)` sending $`(i, k)` to $`2 \cdot i + k`.
+It orders the real basis
+{name (scope := "TauCeti.LinearAlgebra.Complex.Orientation")}`Module.Basis.complexToReal` of $`b` as
+$`(b_0, I \cdot b_0, b_1, I \cdot b_1, \ldots)`. -/
 def complexRealIndexEquiv (n : ℕ) : Fin n × Fin 2 ≃ Fin (2 * n) :=
   finProdFinEquiv.trans (finCongr (Nat.mul_comm n 2))
 
@@ -29,13 +33,13 @@ def complexRealIndexEquiv (n : ℕ) : Fin n × Fin 2 ≃ Fin (2 * n) :=
 theorem complexRealIndexEquiv_apply (n : ℕ) (i : Fin n) (k : Fin 2) :
     complexRealIndexEquiv n (i, k) = Fin.cast (Nat.mul_comm n 2) (finProdFinEquiv (i, k)) := (rfl)
 
-/-- The position of `(i, k)` under `complexRealIndexEquiv` is `2 * i + k`. -/
+/-- The position of $`(i, k)` under {name}`complexRealIndexEquiv` is $`2 \cdot i + k`. -/
 @[simp]
 theorem complexRealIndexEquiv_apply_val (n : ℕ) (i : Fin n) (k : Fin 2) :
     (complexRealIndexEquiv n (i, k) : ℕ) = 2 * i + k := by
   simp [complexRealIndexEquiv, Nat.add_comm]
 
-/-- Casting along an equality of real dimensions commutes with `complexRealIndexEquiv`. -/
+/-- Casting along an equality of real dimensions commutes with {name}`complexRealIndexEquiv`. -/
 @[simp]
 theorem cast_complexRealIndexEquiv {m n : ℕ} (h : 2 * m = 2 * n) (i : Fin m) (k : Fin 2) :
     Fin.cast h (complexRealIndexEquiv m (i, k)) =
@@ -74,13 +78,14 @@ section Family
 
 variable {E F : Type*} [AddCommGroup E] [Module ℂ E] [AddCommGroup F] [Module ℂ F] {m n : ℕ}
 
-/-- The real family `(v₀, I • v₀, v₁, I • v₁, …)` underlying a family `v` of `n` vectors of a
-complex vector space, in the order of `TauCeti.complexRealIndexEquiv`. -/
+/-- The real family $`(v_0, I \cdot v_0, v_1, I \cdot v_1, \ldots)` underlying a family {lean}`v` of
+{lean}`n` vectors of a complex vector space, in the order of {name}`TauCeti.complexRealIndexEquiv`.
+-/
 noncomputable def complexToRealFamily (v : Fin n → E) : Fin (2 * n) → E := fun j ↦
   Complex.basisOneI ((complexRealIndexEquiv n).symm j).2 • v ((complexRealIndexEquiv n).symm j).1
 
-/-- The entry of `TauCeti.complexToRealFamily v` at position `2 * i + k` is `v i` for `k = 0` and
-`I • v i` for `k = 1`. -/
+/-- The entry of {lean}`TauCeti.complexToRealFamily v` at position $`2 \cdot i + k` is {lean}`v i`
+for $`k = 0` and $`I \cdot v i` for $`k = 1`. -/
 @[simp]
 theorem complexToRealFamily_complexRealIndexEquiv (v : Fin n → E) (i : Fin n) (k : Fin 2) :
     complexToRealFamily v (complexRealIndexEquiv n (i, k)) = Complex.basisOneI k • v i := by
@@ -106,7 +111,7 @@ theorem complexToRealFamily_comp (f : E →ₗ[ℂ] F) (v : Fin n → E) :
   simp [complexToRealFamily]
 
 /-- The real family underlying an appended family is the appended real families, up to the
-identification `2 * m + 2 * n = 2 * (m + n)` of index types. -/
+identification $`2 \cdot m + 2 \cdot n = 2 \cdot (m + n)` of index types. -/
 theorem append_complexToRealFamily (u : Fin m → E) (v : Fin n → E) :
     Fin.append (complexToRealFamily u) (complexToRealFamily v) =
       complexToRealFamily (Fin.append u v) ∘ Fin.cast (by ring) := by

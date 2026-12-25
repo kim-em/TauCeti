@@ -9,29 +9,32 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Prod.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Dual
 public import TauCeti.LinearAlgebra.TensorProduct.Dual
 
+set_option doc.verso true
+
 /-!
 # Reverse duality of graded Clifford tensor products
 
-For a Clifford module `E` with grading `γ`, the reverse-dual action on `E*` has grading
-`γᵀ`: transposition preserves the square-one and anticommutation equations. The canonical
-pairing `(φ ⊗ ψ)(e ⊗ f) = φ(e) ψ(f)` identifies the graded tensor product of reverse duals
-with the reverse dual of the graded tensor product. Its vector action on either side is
+For a Clifford module $`E` with grading $`\gamma`, the reverse-dual action on $`E^*` has grading
+$`\gamma^T`: transposition preserves the square-one and anticommutation equations. The canonical
+pairing $`(\varphi \otimes \psi)(e \otimes f) = \varphi(e) \psi(f)` identifies the graded tensor
+product of reverse duals with the reverse dual of the graded tensor product. Its vector action on
+either side is
 
-`c₁(v)ᵀ ⊗ 1 + γᵀ ⊗ c₂(w)ᵀ`.
+$`c_1(v)^T \otimes 1 + \gamma^T \otimes c_2(w)^T`.
 
 No extra sign occurs in this pairing: these are reverse-dual Clifford actions, not super
 transposes. Likewise the dual grading is the transpose of the chosen grading, which need
 not be the intrinsic chirality of the reverse dual.
 
 The intertwining identity holds without finiteness assumptions. For finite projective modules,
-Mathlib's `TensorProduct.dualDistribEquiv` makes it an isomorphism of Clifford modules. The same
-canonical map intertwines the tensor gradings by
-`LinearMap.dualDistrib_comp_map_dualMap`.
+Mathlib's {name}`TensorProduct.dualDistribEquiv` makes it an isomorphism of Clifford modules. The
+same canonical map intertwines the tensor gradings by
+{name}`LinearMap.dualDistrib_comp_map_dualMap`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
-* M. F. Atiyah, R. Bott and A. Shapiro, *Clifford modules*, Topology 3 (1964), §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
+* M. F. Atiyah, R. Bott and A. Shapiro, _Clifford modules_, Topology 3 (1964), §1.
 -/
 
 public section

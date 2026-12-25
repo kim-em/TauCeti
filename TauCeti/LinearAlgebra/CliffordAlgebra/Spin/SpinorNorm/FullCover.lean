@@ -7,37 +7,42 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.FullCover.Even
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spinor norm on the normalized full Clifford cover
 
-The normalized full Clifford cover `CliffordAlgebra.cliffordFullCover Q` consists of the Lipschitz
-elements whose reverse norm `reverse x * x` is `1` or `-1`, and the Spin group is its subgroup of
-even elements of reverse norm `1` (`CliffordAlgebra.mem_range_spinToCliffordFullCover_iff`).
+The normalized full Clifford cover {name}`CliffordAlgebra.cliffordFullCover` of $`Q` consists of the
+Lipschitz elements whose reverse norm $`\operatorname{reverse}(x) \cdot x` is $`1` or $`-1`, and the
+Spin group is its subgroup of even elements of reverse norm $`1`
+({name}`CliffordAlgebra.mem_range_spinToCliffordFullCover_iff`).
 
-Over a field in which `-1` is not a square, an element of the full cover of a nondegenerate
-quadratic space has reverse norm `1` exactly when the spinor norm of its action is trivial. So the
+Over a field in which $`-1` is not a square, an element of the full cover of a nondegenerate
+quadratic space has reverse norm $`1` exactly when the spinor norm of its action is trivial. So the
 Spin group is the part of the even full cover whose action has trivial spinor norm. When moreover
-every element is a square up to sign, as over `ℝ`, the even part of the full cover covers all of
-`SO(Q)` (`CliffordAlgebra.map_cliffordFullCoverEven`), and the Spin group has index in it the
-number of values of the spinor norm on `SO(Q)`.
+every element is a square up to sign, as over $`\mathbb{R}`, the even part of the full cover covers
+all of $`\operatorname{SO}(Q)` ({name}`CliffordAlgebra.map_cliffordFullCoverEven`), and the Spin
+group has index in it the number of values of the spinor norm on $`\operatorname{SO}(Q)`.
 
 ## Main results
 
-* `CliffordAlgebra.cliffordNorm_eq_one_iff_orthogonalSpinorNorm_eq_one`: when `-1` is not a
-  square, an element of the full cover has reverse norm `1` exactly when its action has trivial
+* {forward}`CliffordAlgebra.cliffordNorm_eq_one_iff_orthogonalSpinorNorm_eq_one`: when $`-1` is not
+  a square, an element of the full cover has reverse norm $`1` exactly when its action has trivial
   spinor norm.
-* `CliffordAlgebra.range_spinToCliffordFullCover_eq_cliffordFullCoverEven_inf`: when `-1` is not a
-  square, the Spin group is the part of the even full cover whose action has trivial spinor norm.
-* `CliffordAlgebra.relIndex_range_spinToCliffordFullCover`: when moreover every element is a
-  square up to sign, the index of the Spin group in the even part of the full cover is the number
-  of values of the spinor norm on `SO(Q)`.
+* {forward}`CliffordAlgebra.range_spinToCliffordFullCover_eq_cliffordFullCoverEven_inf`: when $`-1`
+  is not a square, the Spin group is the part of the even full cover whose action has trivial spinor
+  norm.
+* {forward}`CliffordAlgebra.relIndex_range_spinToCliffordFullCover`: when moreover every element is
+  a square up to sign, the index of the Spin group in the even part of the full cover is the number
+  of values of the spinor norm on $`\operatorname{SO}(Q)`.
 
 ## References
 
-* J. Gallier, *Clifford algebras, Clifford groups, and a generalization of the quaternions*,
+* J. Gallier, _Clifford algebras, Clifford groups, and a generalization of the quaternions_,
   arXiv:0805.0311v3, Proposition 1.21.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -53,8 +58,8 @@ universe u v
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [Invertible (2 : K)] {Q : QuadraticForm K V}
 
-/-- **Reverse norm and spinor norm.** When `-1` is not a square, an element of the full cover of
-a nondegenerate quadratic space has reverse norm `1`, rather than `-1`, exactly when the spinor
+/-- *Reverse norm and spinor norm.* When $`-1` is not a square, an element of the full cover of
+a nondegenerate quadratic space has reverse norm $`1`, rather than $`-1`, exactly when the spinor
 norm of its action is trivial. -/
 theorem cliffordNorm_eq_one_iff_orthogonalSpinorNorm_eq_one (hQ : Q.Nondegenerate)
     (h : ¬IsSquare (-1 : K)) (x : cliffordFullCover Q) :
@@ -69,7 +74,7 @@ theorem cliffordNorm_eq_one_iff_orthogonalSpinorNorm_eq_one (hQ : Q.Nondegenerat
       exact two_ne_zero (by linear_combination -h3 : (2 : K) = 0)
     · simpa using Units.isSquare_coe_iff.mpr h2
 
-/-- **The Spin group inside the even full cover.** When `-1` is not a square, the Spin group is
+/-- *The Spin group inside the even full cover.* When $`-1` is not a square, the Spin group is
 the subgroup of even elements of the full cover whose action has trivial spinor norm. -/
 theorem range_spinToCliffordFullCover_eq_cliffordFullCoverEven_inf (hQ : Q.Nondegenerate)
     (h : ¬IsSquare (-1 : K)) :
@@ -81,9 +86,9 @@ theorem range_spinToCliffordFullCover_eq_cliffordFullCoverEven_inf (hQ : Q.Nonde
     MonoidHom.mem_ker, MonoidHom.comp_apply,
     cliffordNorm_eq_one_iff_orthogonalSpinorNorm_eq_one hQ h]
 
-/-- **The index of the Spin group in the even full cover.** Over a field in which `-1` is not a
+/-- *The index of the Spin group in the even full cover.* Over a field in which $`-1` is not a
 square but every element is a square up to sign, the Spin group has index in the even part of the
-full cover equal to the number of values of the spinor norm on `SO(Q)`. -/
+full cover equal to the number of values of the spinor norm on $`\operatorname{SO}(Q)`. -/
 theorem relIndex_range_spinToCliffordFullCover (hQ : Q.Nondegenerate) (h : ¬IsSquare (-1 : K))
     (hK : ∀ a : K, IsSquare a ∨ IsSquare (-a)) :
     (spinToCliffordFullCover Q).range.relIndex (cliffordFullCoverEven Q) =

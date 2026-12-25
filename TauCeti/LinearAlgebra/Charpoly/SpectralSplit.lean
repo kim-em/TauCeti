@@ -12,6 +12,8 @@ import TauCeti.LinearAlgebra.Charpoly.Aeval.Basic
 import TauCeti.LinearAlgebra.End.Aeval
 import TauCeti.RingTheory.Polynomial.ConjugationFactor
 
+set_option doc.verso true
+
 /-!
 # Invariant decompositions from conjugation-invariant spectral cuts
 
@@ -21,12 +23,12 @@ restrictions are exactly the two filtered multisets. Repeated roots retain their
 multiplicity and conjugate pairs lie on the same side of the cut.
 
 The complementary spaces are the kernels supplied by the coprime-kernel results
-`Polynomial.disjoint_ker_aeval_of_isCoprime` and
-`Polynomial.sup_ker_aeval_eq_ker_aeval_mul_of_coprime`.
-The annihilating-polynomial lemma `LinearMap.aeval_eq_zero_of_mem_aroots_of_aeval_eq_zero`
-puts the roots of each restriction on the corresponding side of the cut. The identity
-`LinearMap.charpoly_eq_charpoly_restrict_mul_of_isCompl` then recovers the multiplicities from the
-characteristic polynomial of the original endomorphism.
+{name}`Polynomial.disjoint_ker_aeval_of_isCoprime` and
+{name}`Polynomial.sup_ker_aeval_eq_ker_aeval_mul_of_coprime`. The annihilating-polynomial lemma
+{name}`LinearMap.aeval_eq_zero_of_mem_aroots_of_aeval_eq_zero` puts the roots of each restriction on
+the corresponding side of the cut. The identity
+{name}`LinearMap.charpoly_eq_charpoly_restrict_mul_of_isCompl` then recovers the multiplicities from
+the characteristic polynomial of the original endomorphism.
 -/
 
 public section

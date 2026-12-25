@@ -8,31 +8,36 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Generators
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Action
 import TauCeti.LinearAlgebra.CliffordAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the Lipschitz action
 
 The Lipschitz group acts on its quadratic space by twisted conjugation,
-`lipschitzToOrthogonal Q : lipschitzGroup Q →* O(Q)`. Scalars act trivially. Conversely, an
-element acting trivially graded-commutes with every vector, and for a nondegenerate form on a
-finite-dimensional space over a field in which `2` is invertible such an element is a scalar
-(`CliffordAlgebra.exists_eq_algebraMap_of_involute_mul_ι_eq_ι_mul`). When a vector has invertible
-norm, the scalar units lie in the Lipschitz group and form exactly the kernel of the action.
-This is the statement that makes the spinor norm of an isometry
-independent of the Lipschitz element chosen to lift it: two lifts differ by a scalar.
+{forward}`lipschitzToOrthogonal` applied to $`Q`, a monoid homomorphism from {name}`lipschitzGroup`
+$`Q` to $`O(Q)`. Scalars act trivially. Conversely, an element acting trivially graded-commutes with
+every vector, and for a nondegenerate form on a finite-dimensional space over a field in which $`2`
+is invertible such an element is a scalar
+({name}`CliffordAlgebra.exists_eq_algebraMap_of_involute_mul_ι_eq_ι_mul`). When a vector has
+invertible norm, the scalar units lie in the Lipschitz group and form exactly the kernel of the
+action. This is the statement that makes the spinor norm of an isometry independent of the Lipschitz
+element chosen to lift it: two lifts differ by a scalar.
 
 ## Main results
 
-* `CliffordAlgebra.lipschitzToOrthogonal_eq_one_of_coe_eq_algebraMap`: a scalar acts trivially.
-* `CliffordAlgebra.mem_ker_lipschitzToOrthogonal_iff`: an element of the Lipschitz group acts
-  trivially exactly when it is a scalar unit.
-* `CliffordAlgebra.ker_lipschitzToOrthogonal`: when a vector has invertible norm, the kernel of
-  the Lipschitz action is the range of `CliffordAlgebra.scalarUnits`.
+* {forward}`CliffordAlgebra.lipschitzToOrthogonal_eq_one_of_coe_eq_algebraMap`: a scalar acts
+  trivially.
+* {forward}`CliffordAlgebra.mem_ker_lipschitzToOrthogonal_iff`: an element of the Lipschitz group
+  acts trivially exactly when it is a scalar unit.
+* {forward}`CliffordAlgebra.ker_lipschitzToOrthogonal`: when a vector has invertible norm, the
+  kernel of the Lipschitz action is the range of {name}`CliffordAlgebra.scalarUnits`.
 
 ## References
 
-See C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II, and H. B. Lawson and
-M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+See C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II, and H. B. Lawson and
+M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -69,8 +74,8 @@ section Field
 variable {K : Type u} {V : Type v} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [Invertible (2 : K)] {Q : QuadraticForm K V}
 
-/-- **An element of the Lipschitz group acts trivially exactly when it is a scalar unit**, for a
-nondegenerate form on a finite-dimensional space over a field in which `2` is invertible. -/
+/-- *An element of the Lipschitz group acts trivially exactly when it is a scalar unit*, for a
+nondegenerate form on a finite-dimensional space over a field in which $`2` is invertible. -/
 theorem mem_ker_lipschitzToOrthogonal_iff (hQ : Q.Nondegenerate) {x : lipschitzGroup Q} :
     x ∈ (lipschitzToOrthogonal Q).ker ↔
       ∃ r : Kˣ, ((x : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q) = algebraMap K _ r := by
@@ -92,8 +97,8 @@ theorem mem_ker_lipschitzToOrthogonal_iff (hQ : Q.Nondegenerate) {x : lipschitzG
   · rintro ⟨r, hr⟩
     exact lipschitzToOrthogonal_eq_one_of_coe_eq_algebraMap hr
 
-/-- **The kernel of the Lipschitz action is the group of scalar units**, for a nondegenerate form
-on a finite-dimensional space over a field in which `2` is invertible, provided some vector is
+/-- *The kernel of the Lipschitz action is the group of scalar units*, for a nondegenerate form
+on a finite-dimensional space over a field in which $`2` is invertible, provided some vector is
 anisotropic so that the scalar units lie in the Lipschitz group. -/
 theorem ker_lipschitzToOrthogonal (hQ : Q.Nondegenerate) (hv : ∃ v, IsUnit (Q v)) :
     (lipschitzToOrthogonal Q).ker = (scalarUnits Q hv).range := by

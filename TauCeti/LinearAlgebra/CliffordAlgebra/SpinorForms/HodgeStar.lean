@@ -10,48 +10,60 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Dual
 public import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.HodgeStar
 -- Private: existence of a full spinor module forces even dimension.
 import TauCeti.LinearAlgebra.CliffordAlgebra.Dimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hodge duality and chiralities on spinor endomorphisms and spinor tensors
 
-Let `V` be an oriented real inner product space of dimension `n` with `Q v = -‖v‖²`, and let
-`ρ : Cℓ(ℂ ⊗ V, Q_ℂ) ≃ₐ[ℂ] End_ℂ S` be a full spinor representation. Because the existence of `ρ`
-already forces `n` to be even (`CliffordAlgebra.even_finrank_of_algEquiv_end`), no separate parity
-assumption on `n` is needed.
+Let $`V` be an oriented real inner product space of dimension $`n` with $`Q(v) = -\|v\|^2`, and let
+$`\rho : C\ell(\mathbb{C} \otimes V, Q_{\mathbb{C}}) \to \operatorname{End}_{\mathbb{C}} S`, a
+$`\mathbb{C}`-algebra isomorphism, be a full spinor representation. Because the existence of $`\rho`
+already forces $`n` to be even ({name}`CliffordAlgebra.even_finrank_of_algEquiv_end`), no separate
+parity assumption on $`n` is needed.
 
-Under `AlgEquiv.cliffordFormsEquivEnd`, left multiplication by spinor chirality
-`ρ (complexVolume Q o)` corresponds to `i ^ (n / 2 + k (k - 1))` times the complex Hodge star
-`Orientation.complexHodgeStar` on `ℂ ⊗[ℝ] ⋀[ℝ]^k V`; equivalently, the complex Hodge star acts on
-spinor tensors `S ⊗[ℂ] Dual ℂ S` by `(-i) ^ (n / 2 + k (k - 1))` times `Γ_S ⊗ Id` on the first
-spinor factor alone. When `4 ∣ n` and `k` is the middle degree `k + k = n`, the scalar factor is
-`1`, so the complex Hodge star acts directly as `Γ_S ⊗ Id` (as used for the signature operator).
+Under {name}`AlgEquiv.cliffordFormsEquivEnd`, left multiplication by spinor chirality
+$`\rho(\operatorname{complexVolume}(Q, o))` corresponds to $`i^{n / 2 + k (k - 1)}` times the
+complex Hodge star {name}`Orientation.complexHodgeStar` on
+$`\mathbb{C} \otimes_{\mathbb{R}} \bigwedge_{\mathbb{R}}^k V`; equivalently, the complex Hodge star
+acts on spinor tensors $`S \otimes_{\mathbb{C}} \operatorname{Dual}(\mathbb{C}, S)` by
+$`(-i)^{n / 2 + k (k - 1)}` times $`\Gamma_S \otimes \operatorname{Id}` on the first spinor factor
+alone. When $`4 \mid n` and $`k` is the middle degree $`k + k = n`, the scalar factor is $`1`, so
+the complex Hodge star acts directly as $`\Gamma_S \otimes \operatorname{Id}` (as used for the
+signature operator).
 
-By contrast, exterior parity `ExteriorAlgebra.involute` acts on `S ⊗[ℂ] Dual ℂ S` by `Γ_S ⊗ Γ_Sᵀ`
-(`AlgEquiv.cliffordFormsEquivTensor_involute`), using the induced dual parity `Γ_Sᵀ`. On `Dual ℂ S`
-viewed as the reverse-dual Clifford module (`AlgHom.cliffordReverseDual`), chirality is instead
-`Γ_(S*) = (-1) ^ (n / 2) Γ_Sᵀ`, so the tensor chirality `Γ_S ⊗ Γ_(S*)` differs from exterior
-parity by the sign `(-1) ^ (n / 2)`
-(`AlgEquiv.map_cliffordReverseDual_complexVolume_cliffordFormsEquivTensor`).
+By contrast, exterior parity the grade involution of the exterior algebra acts on
+$`S \otimes_{\mathbb{C}} \operatorname{Dual}(\mathbb{C}, S)` by $`\Gamma_S \otimes \Gamma_S^T`
+({name}`AlgEquiv.cliffordFormsEquivTensor_involute`), using the induced dual parity $`\Gamma_S^T`.
+On $`\operatorname{Dual}(\mathbb{C}, S)` viewed as the reverse-dual Clifford module
+({name}`AlgHom.cliffordReverseDual`), chirality is instead
+$`\Gamma_{S^*} = (-1)^{n / 2} \Gamma_S^T`, so the tensor chirality $`\Gamma_S \otimes \Gamma_{S^*}`
+differs from exterior parity by the sign $`(-1)^{n / 2}`
+({forward}`AlgEquiv.map_cliffordReverseDual_complexVolume_cliffordFormsEquivTensor`).
 
 ## Main results
 
-* `AlgEquiv.mul_complexVolume_cliffordFormsEquivEnd` and
-  `AlgEquiv.cliffordFormsEquivEnd_complexHodgeStar`: comparison between left multiplication by
-  spinor chirality and the complex Hodge star on `End ℂ S`.
-* `AlgEquiv.cliffordFormsEquivTensor_complexHodgeStar`: on `S ⊗[ℂ] Dual ℂ S`, the complex Hodge
-  star is `(-i) ^ (n / 2 + k (k - 1))` times `Γ_S ⊗ Id`.
-* `AlgEquiv.cliffordFormsEquivEnd_complexHodgeStar_of_four_dvd` and
-  `AlgEquiv.cliffordFormsEquivTensor_complexHodgeStar_of_four_dvd`: in dimension divisible by `4`
-  and middle degree `k + k = finrank ℝ V`, the complex Hodge star acts with sign `+1` by left
-  chirality `Γ_S` (respectively `Γ_S ⊗ Id`).
-* `AlgEquiv.map_cliffordReverseDual_complexVolume_cliffordFormsEquivTensor`: the tensor chirality
-  `Γ_S ⊗ Γ_(S*)` using the reverse-dual Clifford action equals `(-1) ^ (n / 2)` times exterior
-  parity on `S ⊗[ℂ] Dual ℂ S`.
+* {forward}`AlgEquiv.mul_complexVolume_cliffordFormsEquivEnd` and
+  {forward}`AlgEquiv.cliffordFormsEquivEnd_complexHodgeStar`: comparison between left multiplication
+  by spinor chirality and the complex Hodge star on $`\operatorname{End} \mathbb{C} S`.
+* {forward}`AlgEquiv.cliffordFormsEquivTensor_complexHodgeStar`: on
+  $`S \otimes_{\mathbb{C}} \operatorname{Dual}(\mathbb{C}, S)`, the complex Hodge star is
+  $`(-i)^{n / 2 + k (k - 1)}` times $`\Gamma_S \otimes \operatorname{Id}`.
+* {forward}`AlgEquiv.cliffordFormsEquivEnd_complexHodgeStar_of_four_dvd` and
+  {forward}`AlgEquiv.cliffordFormsEquivTensor_complexHodgeStar_of_four_dvd`: in dimension divisible
+  by $`4` and middle degree $`k + k = \operatorname{finrank}(\mathbb{R}, V)`, the complex Hodge star
+  acts with sign $`+1` by left chirality $`\Gamma_S` (respectively
+  $`\Gamma_S \otimes \operatorname{Id}`).
+* {forward}`AlgEquiv.map_cliffordReverseDual_complexVolume_cliffordFormsEquivTensor`: the tensor
+  chirality $`\Gamma_S \otimes \Gamma_{S^*}` using the reverse-dual Clifford action equals
+  $`(-1)^{n / 2}` times exterior parity on
+  $`S \otimes_{\mathbb{C}} \operatorname{Dual}(\mathbb{C}, S)`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5 and Chapter II, §6.
-* L. Nicolaescu, *Lectures on the Geometry of Manifolds*, §2.2.4.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5 and Chapter II, §6.
+* L. Nicolaescu, _Lectures on the Geometry of Manifolds_, §2.2.4.
 -/
 
 public section
@@ -75,9 +87,9 @@ private theorem even_of_algEquiv_end
   have h := even_finrank_of_algEquiv_end (Q.baseChange ℂ) ρ
   rwa [Module.finrank_baseChange, Fact.out (p := finrank ℝ V = n)] at h
 
-/-- **Left multiplication by spinor chirality is the signed complex Hodge star**: for `k + l = n`
-and `x ∈ ℂ ⊗[ℝ] ⋀[ℝ]^k V`, multiplying `ρ.cliffordFormsEquivEnd` on the left by
-`ρ (complexVolume Q o)` multiplies the complex Hodge star by `i ^ (n / 2 + k (k - 1))`. -/
+/-- *Left multiplication by spinor chirality is the signed complex Hodge star*: for $`k + l = n`
+and {lean}`x` in {lean}`ℂ ⊗[ℝ] ⋀[ℝ]^k V`, multiplying {lean}`ρ.cliffordFormsEquivEnd` on the left by
+{lean}`ρ (complexVolume Q o)` multiplies the complex Hodge star by $`i^{n / 2 + k (k - 1)}`. -/
 theorem mul_complexVolume_cliffordFormsEquivEnd
     (ρ : CliffordAlgebra (Q.baseChange ℂ) ≃ₐ[ℂ] Module.End ℂ S)
     (o : Orientation ℝ V (Fin n)) (hQ : ∀ v, Q v = -‖v‖ ^ 2)
@@ -90,9 +102,10 @@ theorem mul_complexVolume_cliffordFormsEquivEnd
     baseChangeExteriorAction_complexVolume_of_eq_two_mul o hQ (by omega : n = 2 * (n / 2)) hkl,
     map_smul]
 
-/-- **The complex Hodge star on spinor endomorphisms**: for `k + l = n`,
-`Orientation.complexHodgeStar` acts under `cliffordFormsEquivEnd` by `(-i) ^ (n / 2 + k (k - 1))`
-times left multiplication by spinor chirality `ρ (complexVolume Q o)`. -/
+/-- *The complex Hodge star on spinor endomorphisms*: for $`k + l = n`,
+{name}`Orientation.complexHodgeStar` acts under {name}`cliffordFormsEquivEnd` by
+$`(-i)^{n / 2 + k (k - 1)}` times left multiplication by spinor chirality
+{lean}`ρ (complexVolume Q o)`. -/
 theorem cliffordFormsEquivEnd_complexHodgeStar
     (ρ : CliffordAlgebra (Q.baseChange ℂ) ≃ₐ[ℂ] Module.End ℂ S)
     (o : Orientation ℝ V (Fin n)) (hQ : ∀ v, Q v = -‖v‖ ^ 2)
@@ -102,9 +115,9 @@ theorem cliffordFormsEquivEnd_complexHodgeStar
         (ρ (complexVolume Q o) * ρ.cliffordFormsEquivEnd ((⋀[ℝ]^k V).subtype.baseChange ℂ x)) := by
   rw [ρ.mul_complexVolume_cliffordFormsEquivEnd o hQ hkl, smul_smul, neg_I_pow_mul_I_pow, one_smul]
 
-/-- **Middle-degree Hodge star in dimension divisible by `4`**: when `4 ∣ n` and `k + k = n`,
-the complex Hodge star on `ℂ ⊗[ℝ] ⋀[ℝ]^k V` corresponds with sign `+1` to left multiplication by
-spinor chirality `ρ (complexVolume Q o)` (including `n = 0`, `k = 0`). -/
+/-- *Middle-degree Hodge star in dimension divisible by $`4`*: when $`4 \mid n` and $`k + k = n`,
+the complex Hodge star on {lean}`ℂ ⊗[ℝ] ⋀[ℝ]^k V` corresponds with sign $`+1` to left multiplication
+by spinor chirality {lean}`ρ (complexVolume Q o)` (including $`n = 0`, $`k = 0`). -/
 theorem cliffordFormsEquivEnd_complexHodgeStar_of_four_dvd
     (ρ : CliffordAlgebra (Q.baseChange ℂ) ≃ₐ[ℂ] Module.End ℂ S)
     (o : Orientation ℝ V (Fin n)) (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hn : 4 ∣ n)
@@ -132,9 +145,9 @@ section Tensor
 
 variable [FiniteDimensional ℂ S]
 
-/-- **Spinor chirality on the first tensor factor is the signed complex Hodge star**: for
-`k + l = n`, applying `Γ_S ⊗ Id` on `S ⊗[ℂ] Dual ℂ S` multiplies the complex Hodge star by
-`i ^ (n / 2 + k (k - 1))`. -/
+/-- *Spinor chirality on the first tensor factor is the signed complex Hodge star*: for
+$`k + l = n`, applying $`\Gamma_S \otimes \operatorname{Id}` on {lean}`S ⊗[ℂ] Dual ℂ S` multiplies
+the complex Hodge star by $`i^{n / 2 + k (k - 1)}`. -/
 theorem map_complexVolume_id_cliffordFormsEquivTensor
     (ρ : CliffordAlgebra (Q.baseChange ℂ) ≃ₐ[ℂ] Module.End ℂ S)
     (o : Orientation ℝ V (Fin n)) (hQ : ∀ v, Q v = -‖v‖ ^ 2)
@@ -149,9 +162,10 @@ theorem map_complexVolume_id_cliffordFormsEquivTensor
     baseChangeExteriorAction_complexVolume_of_eq_two_mul o hQ (by omega : n = 2 * (n / 2)) hkl,
     map_smul]
 
-/-- **The complex Hodge star on spinor tensors**: for `k + l = n`, `Orientation.complexHodgeStar`
-acts on `S ⊗[ℂ] Dual ℂ S` by `(-i) ^ (n / 2 + k (k - 1))` times `Γ_S ⊗ Id` on the first spinor
-factor, leaving the dual factor untouched. -/
+/-- *The complex Hodge star on spinor tensors*: for $`k + l = n`,
+{name}`Orientation.complexHodgeStar` acts on {lean}`S ⊗[ℂ] Dual ℂ S` by $`(-i)^{n / 2 + k (k - 1)}`
+times $`\Gamma_S \otimes \operatorname{Id}` on the first spinor factor, leaving the dual factor
+untouched. -/
 theorem cliffordFormsEquivTensor_complexHodgeStar
     (ρ : CliffordAlgebra (Q.baseChange ℂ) ≃ₐ[ℂ] Module.End ℂ S)
     (o : Orientation ℝ V (Fin n)) (hQ : ∀ v, Q v = -‖v‖ ^ 2)
@@ -163,9 +177,9 @@ theorem cliffordFormsEquivTensor_complexHodgeStar
   rw [ρ.map_complexVolume_id_cliffordFormsEquivTensor o hQ hkl, smul_smul, neg_I_pow_mul_I_pow,
     one_smul]
 
-/-- **Middle-degree Hodge star on spinor tensors in dimension divisible by `4`**: when `4 ∣ n` and
-`k + k = n`, the complex Hodge star on `ℂ ⊗[ℝ] ⋀[ℝ]^k V` corresponds on `S ⊗[ℂ] Dual ℂ S` to
-`Γ_S ⊗ Id` without any sign. -/
+/-- *Middle-degree Hodge star on spinor tensors in dimension divisible by $`4`*: when $`4 \mid n`
+and $`k + k = n`, the complex Hodge star on {lean}`ℂ ⊗[ℝ] ⋀[ℝ]^k V` corresponds on
+{lean}`S ⊗[ℂ] Dual ℂ S` to $`\Gamma_S \otimes \operatorname{Id}` without any sign. -/
 theorem cliffordFormsEquivTensor_complexHodgeStar_of_four_dvd
     (ρ : CliffordAlgebra (Q.baseChange ℂ) ≃ₐ[ℂ] Module.End ℂ S)
     (o : Orientation ℝ V (Fin n)) (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hn : 4 ∣ n)
@@ -179,10 +193,11 @@ theorem cliffordFormsEquivTensor_complexHodgeStar_of_four_dvd
     ((⋀[ℝ]^k V).subtype.baseChange ℂ (o.complexHodgeStar hk x))).mpr
     (by simpa [Module.End.mul_eq_comp] using h)
 
-/-- **Reverse-dual chirality versus exterior parity on `S ⊗[ℂ] Dual ℂ S`**: acting by spinor
-chirality `Γ_S` on `S` and by the reverse-dual chirality `Γ_(S*)` (`AlgHom.cliffordReverseDual`)
-on `Dual ℂ S` differs from exterior parity (`ExteriorAlgebra.involute`, which acts by `Γ_S ⊗ Γ_Sᵀ`)
-by the factor `(-1) ^ (n / 2)`. -/
+/-- *Reverse-dual chirality versus exterior parity on {lean}`S ⊗[ℂ] Dual ℂ S`*: acting by spinor
+chirality $`\Gamma_S` on {lean}`S` and by the reverse-dual chirality $`\Gamma_{S^*}`
+({name}`AlgHom.cliffordReverseDual`) on {lean}`Dual ℂ S` differs from exterior parity (the grade
+involution of the exterior algebra, which acts by $`\Gamma_S \otimes \Gamma_S^T`) by the factor
+$`(-1)^{n / 2}`. -/
 theorem map_cliffordReverseDual_complexVolume_cliffordFormsEquivTensor
     (ρ : CliffordAlgebra (Q.baseChange ℂ) ≃ₐ[ℂ] Module.End ℂ S)
     (o : Orientation ℝ V (Fin n)) (hQ : ∀ v, Q v = -‖v‖ ^ 2)

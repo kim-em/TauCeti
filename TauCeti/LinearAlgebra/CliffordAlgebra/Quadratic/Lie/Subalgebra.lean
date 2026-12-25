@@ -10,69 +10,74 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Even
 import TauCeti.Algebra.Lie.Derivation.Basic
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Bivector.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic elements of a Clifford algebra as a Lie subalgebra
 
 A Clifford algebra is an associative algebra, so its commutator makes it a Lie algebra. Inside it
-the **quadratic elements** — the span of the half-normalized commutators
-`CliffordAlgebra.bivector Q a b` of two generators — are closed under the bracket,
-and this file equips them with the resulting `LieSubalgebra` structure.
+the *quadratic elements* — the span of the half-normalized commutators
+{name}`CliffordAlgebra.bivector` $`Q`, $`a`, $`b` of two generators — are closed under the bracket,
+and this file equips them with the resulting {name}`LieSubalgebra` structure.
 
 Closure is a two-line consequence of the action-normalization identity
-`CliffordAlgebra.bivector_lie_ι`, which says that a Clifford bivector brackets a
-generator to the infinitesimal rotation `x ↦ polar Q b x • a - polar Q a x • b`. Because bracketing
-with a fixed element is a derivation for the associative product, the bracket of two Clifford
-bivectors is obtained by rotating each of the two generators of the second one in turn, so it is
-again a sum of two Clifford bivectors
-(`CliffordAlgebra.lie_bivector_bivector`).
+{name}`CliffordAlgebra.bivector_lie_ι`, which says that a Clifford bivector brackets a generator to
+the infinitesimal rotation
+$`x \mapsto \operatorname{polar}(Q, b, x) \cdot a - \operatorname{polar}(Q, a, x) \cdot b`. Because
+bracketing with a fixed element is a derivation for the associative product, the bracket of two
+Clifford bivectors is obtained by rotating each of the two generators of the second one in turn, so
+it is again a sum of two Clifford bivectors ({forward}`CliffordAlgebra.lie_bivector_bivector`).
 
 Nothing here needs the quadratic form to be nondegenerate, the module to be finite-dimensional, or
-the base to be a field: the statements hold over any commutative ring in which `2` is invertible.
-The identification of this subalgebra with `𝔰𝔬(V, Q)` — Mathlib's
-`skewAdjointLieSubalgebra (QuadraticMap.polarBilin Q)` — does need those hypotheses, and is not
+the base to be a field: the statements hold over any commutative ring in which $`2` is invertible.
+The identification of this subalgebra with $`\mathfrak{so}(V, Q)` — Mathlib's
+Lie subalgebra of endomorphisms skew-adjoint for the polar form
+{name}`QuadraticMap.polarBilin` of $`Q` — does need those hypotheses, and is not
 proved here; the bridging fact this file does supply is that a quadratic element brackets every
 generator back into the generators
-(`CliffordAlgebra.lie_ι_mem_range_ι_of_mem_quadraticLieSubalgebra`), which is what makes
+({forward}`CliffordAlgebra.lie_ι_mem_range_ι_of_mem_quadraticLieSubalgebra`), which is what makes
 that comparison map exist at all.
 
-Following Mathlib's `Mathlib/Algebra/Lie/SkewAdjoint.lean`, the Lie ring structure on an
-associative ring is a *local* instance (`LieRing.ofAssociativeRing`): it cannot be global, since it
-would clash with the module bracket when a ring is regarded as a module over itself. A downstream
-file that states results about `quadraticLieSubalgebra` therefore has to put the same attribute in
-scope.
+Following Mathlib's {module -checked}`Mathlib.Algebra.Lie.SkewAdjoint`, the Lie ring structure on an
+associative ring is a _local_ instance ({name}`LieRing.ofAssociativeRing`): it cannot be global,
+since it would clash with the module bracket when a ring is regarded as a module over itself. A
+downstream file that states results about
+{forward (full := CliffordAlgebra.quadraticLieSubalgebra)}`quadraticLieSubalgebra` therefore has to
+put the same attribute in scope.
 
 ## Main definitions
 
-* `CliffordAlgebra.quadraticLieSubalgebra`: the quadratic elements of `CliffordAlgebra Q`,
-  as a Lie subalgebra under the commutator bracket.
+* {forward}`CliffordAlgebra.quadraticLieSubalgebra`: the quadratic elements of
+  {name}`CliffordAlgebra` $`Q`, as a Lie subalgebra under the commutator bracket.
 
 ## Main results
 
-* `CliffordAlgebra.lie_bivector_bivector`: the bracket of two Clifford
+* {forward}`CliffordAlgebra.lie_bivector_bivector`: the bracket of two Clifford
   bivectors, as a sum of two Clifford bivectors.
-* `CliffordAlgebra.lie_ι_mul_ι_ι_mul_ι`: the integral commutator formula for two
+* {forward}`CliffordAlgebra.lie_ι_mul_ι_ι_mul_ι`: the integral commutator formula for two
   products of Clifford generators.
-* `CliffordAlgebra.quadraticLieSubalgebra_toSubmodule_le_of_bivector_mem`: the
+* {forward}`CliffordAlgebra.quadraticLieSubalgebra_toSubmodule_le_of_bivector_mem`: the
   universal property of the underlying submodule, from which the containments below are read off.
-* `CliffordAlgebra.quadraticLieSubalgebra_eq_bot`: over the zero module there are no nonzero
-  quadratic elements.
-* `CliffordAlgebra.map_mem_quadraticLieSubalgebra`: the algebra map induced by a quadratic
+* {forward}`CliffordAlgebra.quadraticLieSubalgebra_eq_bot`: over the zero module there are no
+  nonzero quadratic elements.
+* {forward}`CliffordAlgebra.map_mem_quadraticLieSubalgebra`: the algebra map induced by a quadratic
   isometry preserves the quadratic elements.
-* `CliffordAlgebra.quadraticLieSubalgebraCongr`: an isometric equivalence of quadratic forms
-  induces a Lie algebra equivalence of their quadratic elements.
-* `CliffordAlgebra.quadraticLieSubalgebra_le_evenOdd_zero`,
-  `CliffordAlgebra.quadraticLieSubalgebra_le_even` and
-  `CliffordAlgebra.quadraticLieSubalgebra_le_filtration_two`: the quadratic elements are
+* {forward}`CliffordAlgebra.quadraticLieSubalgebraCongr`: an isometric equivalence of quadratic
+  forms induces a Lie algebra equivalence of their quadratic elements.
+* {forward}`CliffordAlgebra.quadraticLieSubalgebra_le_evenOdd_zero`,
+  {forward}`CliffordAlgebra.quadraticLieSubalgebra_le_even` and
+  {forward}`CliffordAlgebra.quadraticLieSubalgebra_le_filtration_two`: the quadratic elements are
   even and have filtration degree at most two.
-* `CliffordAlgebra.quadraticLieSubalgebra_toSubmodule_eq_range` and
-  `CliffordAlgebra.mem_quadraticLieSubalgebra_iff`: they are exactly the image of
-  `⋀[R]^2 M` under `CliffordAlgebra.bivectorExterior`.
-* `CliffordAlgebra.lie_ι_mem_range_ι_of_mem_quadraticLieSubalgebra`: bracketing with a
+* {forward}`CliffordAlgebra.quadraticLieSubalgebra_toSubmodule_eq_range` and
+  {forward}`CliffordAlgebra.mem_quadraticLieSubalgebra_iff`: they are exactly the image of
+  $`\bigwedge_R^2 M` under {name}`CliffordAlgebra.bivectorExterior`.
+* {forward}`CliffordAlgebra.lie_ι_mem_range_ι_of_mem_quadraticLieSubalgebra`: bracketing with a
   quadratic element preserves the generators.
-* `CliffordAlgebra.adjoin_quadraticLieSubalgebra` and
-  `CliffordAlgebra.adjoin_coe_preimage_quadraticLieSubalgebra_eq_top`: the quadratic elements
-  generate the even subalgebra as an algebra.
+* {forward}`CliffordAlgebra.adjoin_quadraticLieSubalgebra` and
+  {forward}`CliffordAlgebra.adjoin_coe_preimage_quadraticLieSubalgebra_eq_top`: the quadratic
+  elements generate the even subalgebra as an algebra.
 -/
 
 public section
@@ -91,7 +96,7 @@ variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 
 omit [Invertible (2 : R)] in
 /-- The commutator of two products of Clifford generators, in a form that does not divide by
-`2`. -/
+$`2`. -/
 theorem lie_ι_mul_ι_ι_mul_ι (x y z w : M) :
     ⁅ι Q x * ι Q y, ι Q z * ι Q w⁆ =
       QuadraticMap.polar Q z y • (ι Q x * ι Q w) -
@@ -125,10 +130,11 @@ private theorem lie_bivector_of_lie_ι {x : CliffordAlgebra Q} {c d c' d' : M}
   simp only [bivector_def, lie_smul, lie_sub, hcd, hdc, hc, hd]
   module
 
-/-- **The bracket of two Clifford bivectors.** Bracketing with `bivector Q a b` is a
-derivation which rotates a generator by `x ↦ polar Q b x • a - polar Q a x • b`, so it takes the
-Clifford bivector of `(c, d)` to the sum of the Clifford bivectors of the two rotated pairs. This
-is the closure property that makes the quadratic elements a Lie subalgebra. -/
+/-- *The bracket of two Clifford bivectors.* Bracketing with {lean}`bivector Q a b` is a derivation
+which rotates a generator by
+$`x \mapsto \operatorname{polar}(Q, b, x) \cdot a - \operatorname{polar}(Q, a, x) \cdot b`, so it
+takes the Clifford bivector of $`(c, d)` to the sum of the Clifford bivectors of the two rotated
+pairs. This is the closure property that makes the quadratic elements a Lie subalgebra. -/
 theorem lie_bivector_bivector (a b c d : M) :
     ⁅bivector Q a b, bivector Q c d⁆ =
       bivector Q
@@ -137,7 +143,7 @@ theorem lie_bivector_bivector (a b c d : M) :
           (QuadraticMap.polar Q b d • a - QuadraticMap.polar Q a d • b) :=
   lie_bivector_of_lie_ι Q (bivector_lie_ι Q a b c) (bivector_lie_ι Q a b d)
 
-/-- The set of Clifford bivectors of `Q`, indexed by pairs of vectors. -/
+/-- The set of Clifford bivectors of {lean}`Q`, indexed by pairs of vectors. -/
 private noncomputable def bivectorSet : Set (CliffordAlgebra Q) :=
   Set.range fun p : M × M => bivector Q p.1 p.2
 
@@ -161,12 +167,13 @@ private theorem lie_mem_span {x y : CliffordAlgebra Q}
   | smul_left r _ _ _ _ h => rw [smul_lie]; exact Submodule.smul_mem _ r h
   | smul_right r _ _ _ _ h => rw [lie_smul]; exact Submodule.smul_mem _ r h
 
-/-- **The quadratic elements of a Clifford algebra**, as a Lie subalgebra of `CliffordAlgebra Q`
-under the commutator bracket: the `R`-span of the Clifford bivectors
-`CliffordAlgebra.bivector Q a b`.
+/-- *The quadratic elements of a Clifford algebra*, as a Lie subalgebra of {lean}`CliffordAlgebra Q`
+under the commutator bracket: the {lean}`R`-span of the Clifford bivectors
+{name}`CliffordAlgebra.bivector` $`Q`, $`a`, $`b`.
 
-Unlike a transported bracket on `⋀[R]^2 M`, this is a subobject of the Clifford algebra itself, so
-it needs no scoped instances beyond the local `LieRing.ofAssociativeRing` on an associative ring. -/
+Unlike a transported bracket on {lean}`⋀[R]^2 M`, this is a subobject of the Clifford algebra
+itself, so it needs no scoped instances beyond the local {name}`LieRing.ofAssociativeRing` on an
+associative ring. -/
 noncomputable def quadraticLieSubalgebra : LieSubalgebra R (CliffordAlgebra Q) :=
   { Submodule.span R (bivectorSet Q) with lie_mem' := lie_mem_span Q }
 
@@ -180,7 +187,7 @@ theorem bivector_mem_quadraticLieSubalgebra (a b : M) :
     bivector Q a b ∈ quadraticLieSubalgebra Q :=
   bivector_mem_span Q a b
 
-/-- **The universal property of the quadratic elements**: any submodule containing every Clifford
+/-- *The universal property of the quadratic elements*: any submodule containing every Clifford
 bivector contains them all. Every containment below is an instance of this. -/
 theorem quadraticLieSubalgebra_toSubmodule_le_of_bivector_mem
     {P : Submodule R (CliffordAlgebra Q)} (hP : ∀ a b : M, bivector Q a b ∈ P) :
@@ -214,9 +221,9 @@ theorem quadraticLieSubalgebra_le_filtration_two :
   quadraticLieSubalgebra_toSubmodule_le_of_bivector_mem Q
     (bivector_mem_filtration_two Q)
 
-/-- **The quadratic elements generate the even subalgebra.** A product `ι a * ι b` of two
-generators is its Clifford bivector plus a scalar (`CliffordAlgebra.ι_mul_ι_eq_bivector_add`), and
-those products generate the even part. -/
+/-- *The quadratic elements generate the even subalgebra.* A product $`\iota(a) \cdot \iota(b)` of
+two generators is its Clifford bivector plus a scalar
+({name}`CliffordAlgebra.ι_mul_ι_eq_bivector_add`), and those products generate the even part. -/
 @[simp]
 theorem adjoin_quadraticLieSubalgebra :
     Algebra.adjoin R (quadraticLieSubalgebra Q : Set (CliffordAlgebra Q)) = even Q := by
@@ -232,8 +239,8 @@ theorem adjoin_quadraticLieSubalgebra :
     exact add_mem (Algebra.subset_adjoin (bivector_mem_quadraticLieSubalgebra Q a b))
       (Subalgebra.smul_mem _ (Subalgebra.algebraMap_mem _ _) _)
 
-/-- **The quadratic elements generate the even subalgebra from within**: regarded as elements of
-`even Q`, they generate all of it. This is the form in which a representation of the even
+/-- *The quadratic elements generate the even subalgebra from within*: regarded as elements of
+{lean}`even Q`, they generate all of it. This is the form in which a representation of the even
 subalgebra is determined by its values on the quadratic elements. -/
 @[simp]
 theorem adjoin_coe_preimage_quadraticLieSubalgebra_eq_top :
@@ -242,9 +249,9 @@ theorem adjoin_coe_preimage_quadraticLieSubalgebra_eq_top :
     (s := (quadraticLieSubalgebra Q : Set (CliffordAlgebra Q)))
   rwa [adjoin_quadraticLieSubalgebra] at this
 
-/-- **The quadratic elements are the image of the second exterior power.** This is the sense in
-which the Lie subalgebra realizes `⋀[R]^2 M` inside the Clifford algebra; the map itself is
-`CliffordAlgebra.bivectorExterior`. -/
+/-- *The quadratic elements are the image of the second exterior power.* This is the sense in
+which the Lie subalgebra realizes {lean}`⋀[R]^2 M` inside the Clifford algebra; the map itself is
+{name}`CliffordAlgebra.bivectorExterior`. -/
 theorem quadraticLieSubalgebra_toSubmodule_eq_range :
     (quadraticLieSubalgebra Q).toSubmodule = LinearMap.range (bivectorExterior Q) :=
   le_antisymm
@@ -253,18 +260,18 @@ theorem quadraticLieSubalgebra_toSubmodule_eq_range :
     (bivectorExterior_range_le_of_bivector_mem Q _
       (bivector_mem_quadraticLieSubalgebra Q))
 
-/-- **Membership in the quadratic elements**: an element of the Clifford algebra is quadratic
-exactly when it is in the image of `⋀[R]^2 M` under
-`CliffordAlgebra.bivectorExterior`. -/
+/-- *Membership in the quadratic elements*: an element of the Clifford algebra is quadratic
+exactly when it is in the image of {lean}`⋀[R]^2 M` under
+{name}`CliffordAlgebra.bivectorExterior`. -/
 @[simp]
 theorem mem_quadraticLieSubalgebra_iff {x : CliffordAlgebra Q} :
     x ∈ quadraticLieSubalgebra Q ↔ x ∈ LinearMap.range (bivectorExterior Q) := by
   rw [← LieSubalgebra.mem_toSubmodule, quadraticLieSubalgebra_toSubmodule_eq_range]
 
-/-- **Quadratic elements preserve the generators.** Bracketing with a quadratic element sends
-`ι Q m` back into the image of `ι Q`; on the span of the generators it is therefore an
+/-- *Quadratic elements preserve the generators.* Bracketing with a quadratic element sends
+{lean}`ι Q m` back into the image of {lean}`ι Q`; on the span of the generators it is therefore an
 endomorphism, which is what the comparison with the skew-adjoint endomorphisms of
-`QuadraticMap.polarBilin Q` is built from. -/
+{lean}`QuadraticMap.polarBilin Q` is built from. -/
 theorem lie_ι_mem_range_ι_of_mem_quadraticLieSubalgebra {x : CliffordAlgebra Q}
     (hx : x ∈ quadraticLieSubalgebra Q) (m : M) : ⁅x, ι Q m⁆ ∈ LinearMap.range (ι Q) := by
   have key : (quadraticLieSubalgebra Q).toSubmodule ≤
@@ -307,9 +314,9 @@ private theorem map_quadraticLieSubalgebra_equivOfIsometry (e : Q.IsometryEquiv 
     rw [LieEquiv.coe_toLieHom, AlgEquiv.toLieEquiv_apply, ← equivOfIsometry_symm,
       AlgEquiv.apply_symm_apply]
 
-/-- **Transport of the quadratic elements along an isometry.** An isometric equivalence
-`e : Q.IsometryEquiv Q₂` induces a Lie algebra equivalence between the quadratic elements of the
-two Clifford algebras: the restriction of `CliffordAlgebra.equivOfIsometry e`. -/
+/-- *Transport of the quadratic elements along an isometry.* An isometric equivalence
+{lean}`e : Q.IsometryEquiv Q₂` induces a Lie algebra equivalence between the quadratic elements of
+the two Clifford algebras: the restriction of {lean}`CliffordAlgebra.equivOfIsometry e`. -/
 noncomputable def quadraticLieSubalgebraCongr (e : Q.IsometryEquiv Q₂) :
     quadraticLieSubalgebra Q ≃ₗ⁅R⁆ quadraticLieSubalgebra Q₂ :=
   LieEquiv.ofSubalgebras _ _ (equivOfIsometry e).toLieEquiv
@@ -323,7 +330,8 @@ theorem coe_quadraticLieSubalgebraCongr_apply (e : Q.IsometryEquiv Q₂)
   rw [quadraticLieSubalgebraCongr, LieEquiv.ofSubalgebras_apply, AlgEquiv.toLieEquiv_apply,
     equivOfIsometry_apply]
 
-/-- The transport sends the Clifford bivector of `a` and `b` to the bivector of their images. -/
+/-- The transport sends the Clifford bivector of {lean}`a` and {lean}`b` to the bivector of their
+images. -/
 @[simp]
 theorem quadraticLieSubalgebraCongr_bivector (e : Q.IsometryEquiv Q₂) (a b : M) :
     quadraticLieSubalgebraCongr e ⟨bivector Q a b, bivector_mem_quadraticLieSubalgebra Q a b⟩ =

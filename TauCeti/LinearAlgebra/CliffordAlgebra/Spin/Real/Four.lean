@@ -11,38 +11,43 @@ public import Mathlib.Algebra.Star.UnitaryStarAlgAut
 public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Four
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Kernel
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Four
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact four-dimensional Spin group
 
-The reversal-preserving equivalence `Cl⁺(4,0) ≃ ℍ × ℍ` transports the even unitary carrier to a
-pair of unit-quaternion groups.  The general rank-four comparison between Spin and the even
-unitary carrier then gives
+The reversal-preserving equivalence $`\operatorname{Cl}^+(4,0) \simeq \mathbb{H} \times \mathbb{H}`
+transports the even unitary carrier to a pair of unit-quaternion groups. The general rank-four
+comparison between Spin and the even unitary carrier then gives
 
-`Spin(4) ≃ unitary ℍ × unitary ℍ ≃ SU(2) × SU(2)`.
+$`\operatorname{Spin}(4) \simeq \operatorname{unitary}(\mathbb{H}) \times \operatorname{unitary}(\mathbb{H}) \simeq \operatorname{SU}(2) \times \operatorname{SU}(2)`.
 
-This is the compact real form of the exceptional type-`D₂ = A₁ × A₁` isomorphism.  Both quaternion
-factors have norm one; in particular the split discriminant algebra does not make either factor a
-split real group.
+This is the compact real form of the exceptional type-$`D_2 = A_1 \times A_1` isomorphism. Both
+quaternion factors have norm one; in particular the split discriminant algebra does not make either
+factor a split real group.
 
 ## Main definitions and results
 
-* `TauCeti.realCliffordFourZeroEvenUnitaryEquivQuaternionUnitaryProd` identifies the even unitary
-  carrier with two unit-quaternion groups.
-* `TauCeti.realSpinFourEquivQuaternionUnitaryProd` identifies compact real `Spin(4)` with two
-  unit-quaternion groups and exposes its forward and inverse Clifford equations.
-* `TauCeti.normSq_fst_realSpinFourEquivQuaternionUnitaryProd` and
-  `TauCeti.normSq_snd_realSpinFourEquivQuaternionUnitaryProd` state the two norm-one conditions.
-* `TauCeti.realSpinFourEquivQuaternionUnitaryProd_negOne`: the central element `-1` is the pair
-  `(-1, -1)`.
-* `TauCeti.realSpinFourEquivQuaternionUnitaryProd_action` identifies the vector action with left
-  multiplication by the first quaternion and inverse right multiplication by the second.
-* `TauCeti.realSpinFourEquivSpecialUnitaryProd` identifies compact real `Spin(4)` with
-  `SU(2) × SU(2)`.
+* {forward}`TauCeti.realCliffordFourZeroEvenUnitaryEquivQuaternionUnitaryProd` identifies the even
+  unitary carrier with two unit-quaternion groups.
+* {forward}`TauCeti.realSpinFourEquivQuaternionUnitaryProd` identifies compact real
+  $`\operatorname{Spin}(4)` with two unit-quaternion groups and exposes its forward and inverse
+  Clifford equations.
+* {forward}`TauCeti.normSq_fst_realSpinFourEquivQuaternionUnitaryProd` and
+  {forward}`TauCeti.normSq_snd_realSpinFourEquivQuaternionUnitaryProd` state the two norm-one
+  conditions.
+* {forward}`TauCeti.realSpinFourEquivQuaternionUnitaryProd_negOne`: the central element $`-1` is the
+  pair $`(-1, -1)`.
+* {forward}`TauCeti.realSpinFourEquivQuaternionUnitaryProd_action` identifies the vector action with
+  left multiplication by the first quaternion and inverse right multiplication by the second.
+* {forward}`TauCeti.realSpinFourEquivSpecialUnitaryProd` identifies compact real
+  $`\operatorname{Spin}(4)` with $`\operatorname{SU}(2) \times \operatorname{SU}(2)`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Theorem 3.7 and §4.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Theorem 3.7 and §4.
 -/
 
 public section
@@ -106,8 +111,8 @@ noncomputable def realSpinFourEquivQuaternionUnitaryProd :
     (realCliffordForm 4 0) (nondegenerate_realCliffordForm 4 0) (by simp) (by simp)).trans
     realCliffordFourZeroEvenUnitaryEquivQuaternionUnitaryProd
 
-/-- The compact `Spin(4)` equivalence evaluates the quaternion-pair algebra model on the
-underlying even Clifford element. -/
+/-- The compact $`\operatorname{Spin}(4)` equivalence evaluates the quaternion-pair algebra model on
+the underlying even Clifford element. -/
 @[simp]
 theorem coe_realSpinFourEquivQuaternionUnitaryProd_apply
     (s : spinGroup (realCliffordForm 4 0)) :
@@ -120,8 +125,8 @@ theorem coe_realSpinFourEquivQuaternionUnitaryProd_apply
     CliffordAlgebra.spinGroupEquivEvenUnitaryOfFinrankLeFour_apply]
   exact coe_realCliffordFourZeroEvenUnitaryEquivQuaternionUnitaryProd_apply _
 
-/-- The inverse compact `Spin(4)` equivalence recovers the Clifford value from the inverse
-quaternion-pair algebra model. -/
+/-- The inverse compact $`\operatorname{Spin}(4)` equivalence recovers the Clifford value from the
+inverse quaternion-pair algebra model. -/
 @[simp]
 theorem coe_realSpinFourEquivQuaternionUnitaryProd_symm_apply
     (q : unitary ℍ[ℝ] × unitary ℍ[ℝ]) :
@@ -146,21 +151,22 @@ theorem coe_realSpinFourEquivQuaternionUnitaryProd_symm_apply
     ((realCliffordFourZeroEvenEquivQuaternionProd.symm_apply_eq).mpr hs.symm)
   simpa [s] using h.symm
 
-/-- The first quaternion attached to a compact `Spin(4)` element has norm one. -/
+/-- The first quaternion attached to a compact $`\operatorname{Spin}(4)` element has norm one. -/
 theorem normSq_fst_realSpinFourEquivQuaternionUnitaryProd
     (s : spinGroup (realCliffordForm 4 0)) :
     Quaternion.normSq
         ((realSpinFourEquivQuaternionUnitaryProd s).1 : ℍ[ℝ]) = (1 : ℝ) :=
   Quaternion.normSq_coe_unitary_eq_one _
 
-/-- The second quaternion attached to a compact `Spin(4)` element has norm one. -/
+/-- The second quaternion attached to a compact $`\operatorname{Spin}(4)` element has norm one. -/
 theorem normSq_snd_realSpinFourEquivQuaternionUnitaryProd
     (s : spinGroup (realCliffordForm 4 0)) :
     Quaternion.normSq
         ((realSpinFourEquivQuaternionUnitaryProd s).2 : ℍ[ℝ]) = (1 : ℝ) :=
   Quaternion.normSq_coe_unitary_eq_one _
 
-/-- The central element `-1` of compact `Spin(4)` is the pair `(-1, -1)` of unit quaternions. -/
+/-- The central element $`-1` of compact $`\operatorname{Spin}(4)` is the pair $`(-1, -1)` of unit
+quaternions. -/
 @[simp]
 theorem realSpinFourEquivQuaternionUnitaryProd_negOne (hQ : realCliffordForm 4 0 ≠ 0) :
     realSpinFourEquivQuaternionUnitaryProd (CliffordAlgebra.spinGroup.negOne _ hQ) = -1 := by
@@ -395,7 +401,7 @@ theorem realSpinFourEquivQuaternionUnitaryProd_action
       noncomm_ring, map_vectorEven4]
 
 /-- The compact real form of the exceptional isomorphism in dimension four:
-`Spin(4) ≃ SU(2) × SU(2)`. -/
+$`\operatorname{Spin}(4) \simeq \operatorname{SU}(2) \times \operatorname{SU}(2)`. -/
 noncomputable def realSpinFourEquivSpecialUnitaryProd :
     spinGroup (realCliffordForm 4 0) ≃*
       Matrix.specialUnitaryGroup (Fin 2) ℂ × Matrix.specialUnitaryGroup (Fin 2) ℂ :=
@@ -403,8 +409,9 @@ noncomputable def realSpinFourEquivSpecialUnitaryProd :
     (Quaternion.unitaryEquivSpecialUnitaryGroup.prodCongr
       Quaternion.unitaryEquivSpecialUnitaryGroup)
 
-/-- The two matrices underlying the compact `Spin(4) ≃ SU(2) × SU(2)` equivalence are the complex
-matrix models of its two quaternion components. -/
+/-- The two matrices underlying the compact
+$`\operatorname{Spin}(4) \simeq \operatorname{SU}(2) \times \operatorname{SU}(2)` equivalence are
+the complex matrix models of its two quaternion components. -/
 @[simp]
 theorem coe_realSpinFourEquivSpecialUnitaryProd_apply
     (s : spinGroup (realCliffordForm 4 0)) :
@@ -416,8 +423,8 @@ theorem coe_realSpinFourEquivSpecialUnitaryProd_apply
   · exact Quaternion.coe_unitaryEquivSpecialUnitaryGroup_apply _
   · exact Quaternion.coe_unitaryEquivSpecialUnitaryGroup_apply _
 
-/-- The `Spin(4)` element underlying a pair of special unitary matrices has the expected pair of
-unit quaternions. -/
+/-- The $`\operatorname{Spin}(4)` element underlying a pair of special unitary matrices has the
+expected pair of unit quaternions. -/
 theorem toComplexMatrix_coe_realSpinFourEquivQuaternionUnitaryProd_symm_apply
     (M : Matrix.specialUnitaryGroup (Fin 2) ℂ ×
       Matrix.specialUnitaryGroup (Fin 2) ℂ) :

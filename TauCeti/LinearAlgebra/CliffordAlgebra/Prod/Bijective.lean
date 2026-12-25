@@ -10,20 +10,27 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Prod.Basic
 import Mathlib.LinearAlgebra.Contraction
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bijectivity of the graded tensor product of Clifford endomorphism modules
 
-When `E` and `F` are finite projective `R`-modules and `ρ₁ : CliffordAlgebra Q₁ →ₐ[R] End_R E`,
-`ρ₂ : CliffordAlgebra Q₂ →ₐ[R] End_R F` are bijective, the graded tensor product action
-`AlgHom.cliffordProdTensor ρ₁ γ hγ hγρ ρ₂ : CliffordAlgebra (Q₁.prod Q₂) →ₐ[R] End_R (E ⊗ F)` is
-bijective onto `End_R (E ⊗ F)`. No finiteness assumption on `M₁` or `M₂` and no invertibility of
-`2` is needed.
+When $`E` and $`F` are finite projective $`R`-modules and $`\rho_1`, an $`R`-algebra homomorphism
+from $`\operatorname{CliffordAlgebra}(Q_1)` to $`\operatorname{End}_R(E)`, $`\rho_2`, an
+$`R`-algebra homomorphism from $`\operatorname{CliffordAlgebra}(Q_2)` to $`\operatorname{End}_R(F)`,
+are bijective, the graded tensor product action
+$`\operatorname{cliffordProdTensor}(\rho_1, \gamma, h_\gamma, h_{\gamma\rho}, \rho_2)` (see
+{forward}`AlgHom.cliffordProdTensor`), an $`R`-algebra homomorphism from
+$`\operatorname{CliffordAlgebra}(\operatorname{prod}(Q_1, Q_2))` to
+$`\operatorname{End}_R(E \otimes F)`, is bijective onto $`\operatorname{End}_R (E \otimes F)`. No
+finiteness assumption on $`M_1` or $`M_2` and no invertibility of $`2` is needed.
 
 ## Main results
 
-* `AlgHom.cliffordProdTensor_bijective`: for finite projective `E` and `F`, bijectivity of `ρ₁` and
-  `ρ₂` implies bijectivity of `cliffordProdTensor`.
+* {forward}`AlgHom.cliffordProdTensor_bijective`: for finite projective $`E` and $`F`, bijectivity
+  of $`\rho_1` and $`\rho_2` implies bijectivity of {forward}`AlgHom.cliffordProdTensor`.
 -/
 
 public section
@@ -84,10 +91,11 @@ private theorem cliffordProdTensor_eq_linearEquiv_tmul
     simp [cliffordProdTensorLinearEquiv, hmid, TensorProduct.homTensorHomMap_apply]
   rw [hΨ, prodTensorLinearEquiv_symm_tmul, cliffordProdTensor_toProd_tmul ρ₁ γ hγ hγρ ρ₂ a hy]
 
-/-- **Bijectivity of the graded tensor product of endomorphism representations.** When `E` and `F`
-are finite projective `R`-modules and `ρ₁`, `ρ₂` are bijective onto `End_R E` and `End_R F`, the
-graded tensor product action `cliffordProdTensor` is bijective onto `End_R (E ⊗ F)`. No finiteness
-assumption on `M₁` or `M₂` and no invertibility of `2` is needed. -/
+/-- *Bijectivity of the graded tensor product of endomorphism representations.* When {lean}`E` and
+{lean}`F` are finite projective {lean}`R`-modules and {lean}`ρ₁`, {lean}`ρ₂` are bijective onto
+$`\operatorname{End}_R E` and $`\operatorname{End}_R F`, the graded tensor product action
+{name}`cliffordProdTensor` is bijective onto $`\operatorname{End}_R (E \otimes F)`. No finiteness
+assumption on {lean}`M₁` or {lean}`M₂` and no invertibility of $`2` is needed. -/
 theorem cliffordProdTensor_bijective [Module.Finite R E] [Module.Projective R E]
     [Module.Finite R F] [Module.Projective R F]
     (hρ₁ : Function.Bijective ρ₁) (hρ₂ : Function.Bijective ρ₂) :
