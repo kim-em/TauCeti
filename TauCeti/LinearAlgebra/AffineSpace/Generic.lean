@@ -9,33 +9,40 @@ public import Mathlib.Order.Filter.Cofinite
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import TauCeti.LinearAlgebra.AffineSpace.Transverse
 
+set_option doc.verso true
+
 /-!
 # Generic loci and finite affine arrangements
 
-The generic locus of an affine family consists of the points avoiding every member.
-Finite exceptional arrangements support union and transport by affine equivalences,
-over an arbitrary ring, with points in an affine space whose direction module is
-implicit. No topology or chosen origin is required. The arrangement `point p` has a single
-point as its only exception, and a line starting at a generic point meets an arrangement at only
-finitely many parameters. Transverse germs avoid affine subspaces and finite arrangements
-on the cofinite filter over a division ring, without any scalar topology. For a finite
-family of affine maps and directions, each parameter-augmented map being surjective
-gives one source arrangement making all germs simultaneously generic cofinitely.
+The generic locus of an affine family consists of the points avoiding every member. Finite
+exceptional arrangements support union and transport by affine equivalences, over an arbitrary ring,
+with points in an affine space whose direction module is implicit. No topology or chosen origin is
+required. The arrangement {name (full := TauCeti.ExceptionalArrangement.point)}`point` of $`p` has a
+single point as its only exception, and a line starting at a generic point meets an arrangement at
+only finitely many parameters. Transverse germs avoid affine subspaces and finite arrangements on
+the cofinite filter over a division ring, without any scalar topology. For a finite family of affine
+maps and directions, each parameter-augmented map being surjective gives one source arrangement
+making all germs simultaneously generic cofinitely.
 
-Adapted from `Mei/Geometry/Affine/Generic.lean` at commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`:
+Adapted from [Mei/Geometry/Affine/Generic.lean][Generic] at commit
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7]:
 https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Affine/Generic.lean
 
 The point arrangement and the finiteness of exceptional parameters along a line are adapted from
-`Mei/Geometry/Affine/Generic/Examples.lean` and `Mei/Geometry/Affine/Generic/Line.lean` in Mei at
-commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`. Original copyright and author credit are
-retained.
+Mei/Geometry/Affine/Generic/Examples.lean and Mei/Geometry/Affine/Generic/Line.lean in Mei at
+commit [3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8]. Original copyright and author credit
+are retained.
 
-The cofinite affine-germ results are adapted from
-`Mei/Geometry/Affine/IncomingGerm.lean` at commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`, retaining the original copyright and author.
+The cofinite affine-germ results are adapted from Mei/Geometry/Affine/IncomingGerm.lean at commit
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7], retaining the original copyright and
+author.
 
-Source: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Affine/Generic/Examples.lean
+Source:
+https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Affine/Generic/Examples.lean
+
+[Generic]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Affine/Generic.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -165,12 +172,14 @@ noncomputable def point (p : P) : ExceptionalArrangement k P :=
     have : Nontrivial P := (vadd_right_injective p).nontrivial
     exact AffineSubspace.singleton_ne_top k V p htop⟩
 
-/-- The only exception of `point p` is the subspace `{p}`. -/
+/-- The only exception of {lean}`(point p : ExceptionalArrangement k P)` is the subspace
+{lean}`({p} : AffineSubspace k P)`. -/
 @[simp]
 theorem exceptions_point (p : P) :
     (point p : ExceptionalArrangement k P).exceptions = {({p} : AffineSubspace k P)} := (rfl)
 
-/-- A point is generic for `point p` exactly when it differs from `p`. -/
+/-- A point is generic for {lean}`(point p : ExceptionalArrangement k P)` exactly when it differs
+from {lean}`p`. -/
 @[simp]
 theorem isGeneric_point_iff {p x : P} :
     (point p : ExceptionalArrangement k P).IsGeneric x ↔ x ≠ p := by
@@ -248,8 +257,8 @@ variable {k U V P Q ι : Type*} [DivisionRing k]
   [AddCommGroup U] [Module k U] [AddTorsor U P]
   [AddCommGroup V] [Module k V] [AddTorsor V Q] [Finite ι]
 
-/-- If each map `(x, t) ↦ t • v j +ᵥ g j x` of a finite affine family is surjective,
-one source arrangement `F` makes all germs from every `F`-generic point simultaneously
+/-- If each map {lean}`fun (j : ι) (x : P) (t : k) => t • v j +ᵥ g j x` of a finite affine family is
+surjective, one source arrangement $`F` makes all germs from every $`F`-generic point simultaneously
 generic at all but finitely many parameters. No scalar topology is required. -/
 theorem exists_forall_eventually_isGeneric_smul_vadd_cofinite
     (E : ExceptionalArrangement k Q) (g : ι → P →ᵃ[k] Q) (v : ι → V)

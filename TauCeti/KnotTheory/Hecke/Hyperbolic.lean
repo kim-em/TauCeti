@@ -23,7 +23,7 @@ generators to $`\gamma(i) = I \cdot \exp(-\alpha) \cdot T(i)`
 ({forward_lean (ns := TauCeti.MarkovBraid)}`InfiniteTypeAHeckeAlgebra.hyperbolicGen α θ i`), which
 satisfy the operator skein identity
 
-`exp α • γ i + exp (-α) • (γ i)⁻¹ + 2 * I * sinh θ = 0`.
+$`\exp(\alpha) \cdot \gamma(i) + \exp(-\alpha) \cdot \gamma(i)^{-1} + 2 I \sinh(\theta) = 0`.
 
 For a Markov trace $`\tau` with projection parameter $`\eta` (so
 $`z = \exp (-\theta) \cdot \eta - \exp \theta \cdot (1 - \eta)`), passing from $`\gamma i` to the

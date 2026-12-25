@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.Khovanov.Resolution.Split
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Transport
 
+set_option doc.verso true
+
 /-!
 # Transport of resolution saddle maps
 
@@ -17,14 +19,14 @@ half-edge bijection and the same bijection of labelled isolated circles. This in
 relabellings, slot rotations, mirror with complemented states, and isolated-circle permutations.
 The resulting squares retain all factors, including the circles disjoint from the saddle.
 
-These are unsigned identities over every commutative semiring. Cube-order signs belong to the
-signed totalization, while circle reindexing contributes no sign. The combinatorial square is
-`TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr_saddleResolvedCircleMap`; multiplication and
-the adjoint split transport along that square by their existing composition laws.
+These are unsigned identities over every commutative semiring. Cube-order signs belong to the signed
+totalization, while circle reindexing contributes no sign. The combinatorial square is
+{name}`TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr_saddleResolvedCircleMap`; multiplication
+and the adjoint split transport along that square by their existing composition laws.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §2.
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §2.
 -/
 
 public section

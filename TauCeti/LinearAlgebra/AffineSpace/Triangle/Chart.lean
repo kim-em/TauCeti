@@ -11,37 +11,42 @@ import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine chart of the plane of a triangle
 
-For three points `a`, `b`, `c` of an affine space `P` over a commutative ring `k`,
-`TauCeti.triangleChart k a b c` is the affine map `(s, t) ↦ a + s • (b - a) + t • (c - a)` from the
-coordinate plane `k × k` to `P`.
-It sends `(0, 0)`, `(1, 0)` and `(0, 1)` to `a`, `b` and `c`, and the midpoints of the sides of the
-standard triangle to the midpoints of the sides of `abc`. It is injective when `a`, `b`, `c` are
-affinely independent, so incidence questions about a triangle and its subdivisions can be decided
-in the coordinate plane.
+For three points $`a`, $`b`, $`c` of an affine space $`P` over a commutative ring $`k`,
+{forward}`TauCeti.triangleChart` applied to $`k`, $`a`, $`b`, $`c` is the affine map
+$`(s, t) \mapsto a + s \cdot (b - a) + t \cdot (c - a)` from the coordinate plane $`k \times k` to
+$`P`. It sends $`(0, 0)`, $`(1, 0)` and $`(0, 1)` to $`a`, $`b` and $`c`, and the midpoints of the
+sides of the standard triangle to the midpoints of the sides of $`abc`. It is injective when $`a`,
+$`b`, $`c` are affinely independent, so incidence questions about a triangle and its subdivisions
+can be decided in the coordinate plane.
 
 Three points of the coordinate plane over a field are affinely independent exactly when the
-determinant of the two difference vectors is nonzero (`TauCeti.affineIndependent_iff_det_ne_zero`).
+determinant of the two difference vectors is nonzero
+({forward}`TauCeti.affineIndependent_iff_det_ne_zero`).
 
-If the sides `b - a` and `d - a` of a parallelogram `abcd` are linearly independent, then three of
-its vertices `b`, `d`, `c = b + (d - a)` are affinely independent
-(`LinearIndependent.affineIndependent_vsub_vadd`).
+If the sides $`b - a` and $`d - a` of a parallelogram $`abcd` are linearly independent, then three
+of its vertices $`b`, $`d`, $`c = b + (d - a)` are affinely independent
+({forward}`LinearIndependent.affineIndependent_vsub_vadd`).
 
 ## Main definitions
 
-* `TauCeti.triangleChart`: the affine chart of the plane through three points.
+* {forward}`TauCeti.triangleChart`: the affine chart of the plane through three points.
 
 ## Main results
 
-* `TauCeti.triangleChart_injective`: the chart of an affinely independent triple is injective.
-* `TauCeti.affineIndependent_iff_det_ne_zero`: three points of `k × k` are affinely independent iff
-  `det (y - x, z - x) ≠ 0`.
-* `LinearIndependent.affineIndependent_vsub_vadd`: if `b - a`, `d - a` are linearly independent,
-  then `b`, `d`, `b + (d - a)` (three vertices of the parallelogram `abcd`) are affinely
-  independent.
+* {forward}`TauCeti.triangleChart_injective`: the chart of an affinely independent triple is
+  injective.
+* {forward}`TauCeti.affineIndependent_iff_det_ne_zero`: three points of $`k \times k` are affinely
+  independent iff $`\det (y - x, z - x) \ne 0`.
+* {forward}`LinearIndependent.affineIndependent_vsub_vadd`: if $`b - a`, $`d - a` are linearly
+  independent, then $`b`, $`d`, $`b + (d - a)` (three vertices of the parallelogram $`abcd`) are
+  affinely independent.
 -/
 
 public section
@@ -54,8 +59,9 @@ section Chart
 
 variable (k : Type*) {V P : Type*} [CommRing k] [AddCommGroup V] [Module k V] [AddTorsor V P]
 
-/-- The affine chart `(s, t) ↦ a + s • (b - a) + t • (c - a)` of the plane through `a`, `b`, `c`,
-sending `(0, 0)`, `(1, 0)` and `(0, 1)` to `a`, `b` and `c`. -/
+/-- The affine chart $`(s, t) \mapsto a + s \cdot (b - a) + t \cdot (c - a)` of the plane through
+{lean}`a`, {lean}`b`, {lean}`c`, sending $`(0, 0)`, $`(1, 0)` and $`(0, 1)` to {lean}`a`, {lean}`b`
+and {lean}`c`. -/
 def triangleChart (a b c : P) : k × k →ᵃ[k] P :=
   (AffineEquiv.vaddConst k a).toAffineMap.comp
     ((LinearMap.fst k k k).smulRight (b -ᵥ a) +
@@ -122,7 +128,7 @@ section Independent
 variable {k : Type*} [Field k]
 
 /-- Three points of the coordinate plane are affinely independent if and only if the determinant
-`det (y - x, z - x)` of their difference vectors is nonzero. -/
+$`\det (y - x, z - x)` of their difference vectors is nonzero. -/
 theorem affineIndependent_iff_det_ne_zero {x y z : k × k} :
     AffineIndependent k ![x, y, z] ↔
       (y.1 - x.1) * (z.2 - x.2) - (y.2 - x.2) * (z.1 - x.1) ≠ 0 := by
@@ -162,8 +168,10 @@ section Parallelogram
 
 variable {R V P : Type*} [Ring R] [AddCommGroup V] [Module R V] [AddTorsor V P]
 
-/-- If the sides `b - a` and `d - a` are linearly independent, then the points `b`, `d`,
-`c = b + (d - a)` (three vertices of the parallelogram `abcd`) are affinely independent. -/
+/-- If the sides $`b - a` and $`d - a` are linearly independent, then the points {lean}`b`,
+{lean}`d`, $`c = b + (d - a)` (three vertices of the parallelogram $`abcd`) are affinely
+independent.
+-/
 theorem LinearIndependent.affineIndependent_vsub_vadd {a b d : P}
     (hli : LinearIndependent R ![b -ᵥ a, d -ᵥ a]) :
     AffineIndependent R ![b, d, (d -ᵥ a) +ᵥ b] := by

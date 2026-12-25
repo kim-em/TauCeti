@@ -11,24 +11,29 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basis
 import TauCeti.Data.Fin.Crossing
 import TauCeti.Data.Fin.PrefixCount
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pivots of a subspace relative to a basis flag and Schubert cells
 
-Let `b` be a basis of a vector space `V` over a division ring `K`, indexed by `Fin n`, and let
-`F_j = b.flag j` be the increasing flag spanned by its first `j` vectors. The relative position of
-a subspace `W` with respect to this flag is recorded by its *pivots*, the finite set
-`b.flagPivots W ⊆ Fin n` of indices `i` at which `W ⊓ F_j` jumps, from `j = i` to `j = i + 1`.
-In the one-based notation of Schubert calculus the pivots of an `r`-dimensional `W` are
-`p₁ < ⋯ < p_r`, the elements of `b.flagPivots W` being the zero-based indices `p_k - 1 : Fin n`,
-and the dimension formula reads `dim (W ⊓ F_j) = #{k | p_k ≤ j}`.
+Let $`b` be a basis of a vector space $`V` over a division ring $`K`, indexed by
+{forward_lean}`Fin n`, and let $`F_j` = {name}`Module.Basis.flag` of $`b` at $`j` be the increasing
+flag spanned by its first $`j` vectors. The relative position of a subspace $`W` with respect to
+this flag is recorded by its _pivots_, the finite set
+$`\operatorname{flagPivots}_b(W) \subseteq \operatorname{Fin}(n)` of indices $`i` at which
+$`W \sqcap F_j` jumps, from $`j = i` to $`j = i + 1`. In the one-based notation of Schubert calculus
+the pivots of an $`r`-dimensional $`W` are $`p_1 < \cdots < p_r`, the elements of
+$`\operatorname{flagPivots}_b(W)` being the zero-based indices $`p_k - 1 \in \operatorname{Fin}(n)`,
+and the dimension formula reads $`\dim(W \sqcap F_j) = \#\{k \mid p_k \le j\}`.
 
-The set of subspaces with a given pivot set `S` is the Schubert cell of `S` relative to the flag.
-On points, it is an affine space: every such subspace has a unique reduced echelon basis
-(the row with pivot `s` has coordinate `1` at `s`, `0` at the other pivots and after `s`), and the
-cell is in bijection with the free entries of these echelon matrices. There are `∑ k, (p_k - k)`
-free entries, which is `r (n - r) - |λ|` for the partition `λ_k = n - r + k - p_k` in the
-`r × (n - r)` rectangle.
+The set of subspaces with a given pivot set $`S` is the Schubert cell of $`S` relative to the flag.
+On points, it is an affine space: every such subspace has a unique reduced echelon basis (the row
+with pivot $`s` has coordinate $`1` at $`s`, $`0` at the other pivots and after $`s`), and the cell
+is in bijection with the free entries of these echelon matrices. There are $`\sum_k (p_k - k)` free
+entries, which is $`r(n - r) - |\lambda|` for the partition $`\lambda_k = n - r + k - p_k` in the
+$`r \times (n - r)` rectangle.
 
 These statements concern the points of Grassmannians over fields: they compare subspaces,
 pivot positions and the Schubert cells of the increasing flag as sets of subspaces, and do not
@@ -36,35 +41,42 @@ construct the Schubert cells or their closures as schemes.
 
 ## Main definitions
 
-* `Module.Basis.flagPivots b W`: the pivots of `W` relative to `b.flag`.
-* `Module.Basis.flagEchelon b W`: the reduced echelon basis of `W` adapted to `b.flag`. Its
-  pivots are the *last* nonzero coordinates of its vectors, as suits the increasing flag; this is
-  the reverse of the leading-entry convention of Mathlib's `Matrix.IsReducedRowEchelon`.
-* `Finset.echelonFreeEntries S`: the free entries of a reduced echelon matrix with pivot set `S`.
-* `Module.Basis.flagCellEquiv b S`: the Schubert cell of `S` is in bijection with
-  `S.echelonFreeEntries → K`.
+* {forward}`Module.Basis.flagPivots` $`b` $`W`: the pivots of $`W` relative to
+  {name}`Module.Basis.flag` of $`b`.
+* {forward}`Module.Basis.flagEchelon` $`b` $`W`: the reduced echelon basis of $`W` adapted to
+  {name}`Module.Basis.flag` of $`b`. Its pivots are the _last_ nonzero coordinates of its vectors,
+  as suits the increasing flag; this is the reverse of the leading-entry convention of Mathlib's
+  {name (scope := "Mathlib.LinearAlgebra.Matrix.Echelon.Basic")}`Matrix.IsReducedRowEchelon`.
+* {forward_lean}`Finset.echelonFreeEntries S`: the free entries of a reduced echelon matrix with
+  pivot set $`S`.
+* {forward}`Module.Basis.flagCellEquiv` $`b` $`S`: the Schubert cell of $`S` is in bijection with
+  {forward_lean}`(S : Finset (Fin n)).echelonFreeEntries → K`.
 
 ## Main results
 
-* `Module.Basis.exists_flag_separating`: over a nontrivial Dedekind-finite semiring, a complete
-  flag spanned by subsets of a basis separates any two distinct vectors of that basis.
-* `Module.Basis.finrank_flag`: the flag subspace `F_k` has dimension `k`.
-* `Module.Basis.flag_baseChange`: the flag of a base-changed basis is the base change of the flag.
-* `Module.Basis.finrank_inf_flag`: `dim (W ⊓ F_j)` is the number of pivots of `W` below `j`.
-* `Module.Basis.card_flagPivots`: `W` has `dim W` pivots.
-* `Module.Basis.flagPivots_eq_iff`, `Module.Basis.flagPivots_eq_image_iff`: the pivot set is the
-  only set (or strictly increasing sequence) of indices counting the dimensions of `W ⊓ F_j`, so
-  every subspace lies in exactly one Schubert cell.
-* `Module.Basis.existsUnique_flagEchelon`, `Module.Basis.span_flagEchelon`: existence and
-  uniqueness of the reduced echelon basis.
-* `StrictMono.card_echelonFreeEntries_image`: the number of free entries of a cell is
-  `∑ k, (p_k - k)`. This is `r (n - r) - |λ|` by `StrictMono.sum_sub_add_sum_sub_eq_mul`, and
-  `λ_k = n - r + k - p_k` is a partition by `StrictMono.antitone_sub_sub`; both are in
-  `TauCeti.Data.Fin.StrictMono`.
+* {forward}`Module.Basis.exists_flag_separating`: over a nontrivial Dedekind-finite semiring, a
+  complete flag spanned by subsets of a basis separates any two distinct vectors of that basis.
+* {forward}`Module.Basis.finrank_flag`: the flag subspace $`F_k` has dimension $`k`.
+* {forward}`Module.Basis.flag_baseChange`: the flag of a base-changed basis is the base change of
+  the flag.
+* {forward}`Module.Basis.finrank_inf_flag`: $`\dim (W \sqcap F_j)` is the number of pivots of $`W`
+  below $`j`.
+* {forward}`Module.Basis.card_flagPivots`: $`W` has $`\dim W` pivots.
+* {forward}`Module.Basis.flagPivots_eq_iff`, {forward}`Module.Basis.flagPivots_eq_image_iff`: the
+  pivot set is the only set (or strictly increasing sequence) of indices counting the dimensions of
+  $`W \sqcap F_j`, so every subspace lies in exactly one Schubert cell.
+* {forward}`Module.Basis.existsUnique_flagEchelon`, {forward}`Module.Basis.span_flagEchelon`:
+  existence and uniqueness of the reduced echelon basis.
+* {forward}`StrictMono.card_echelonFreeEntries_image`: the number of free entries of a cell is
+  $`\sum_k (p_k - k)`. This is $`r(n - r) - |\lambda|` by
+  {name (scope := "TauCeti.Data.Fin.StrictMono")}`StrictMono.sum_sub_add_sum_sub_eq_mul`, and
+  $`\lambda_k = n - r + k - p_k` is a partition by
+  {name (scope := "TauCeti.Data.Fin.StrictMono")}`StrictMono.antitone_sub_sub`; both are in
+  {module -checked}`TauCeti.Data.Fin.StrictMono`.
 
 ## References
 
-* W. Fulton, *Young tableaux*, London Mathematical Society Student Texts 35, Cambridge University
+* W. Fulton, _Young tableaux_, London Mathematical Society Student Texts 35, Cambridge University
   Press (1997), §9.4.
 -/
 
@@ -76,9 +88,9 @@ namespace Finset
 
 variable {n : ℕ}
 
-/-- The free entries of a reduced echelon matrix with pivot set `S` relative to the increasing
-flag: the positions `(s, j)` with `s ∈ S` a pivot and `j < s` a non-pivot column. The row with
-pivot `s` has entry `1` at `s`, zero entries at the other pivots and after `s`, and arbitrary
+/-- The free entries of a reduced echelon matrix with pivot set {lean}`S` relative to the increasing
+flag: the positions $`(s, j)` with $`s \in S` a pivot and $`j < s` a non-pivot column. The row with
+pivot $`s` has entry $`1` at $`s`, zero entries at the other pivots and after $`s`, and arbitrary
 entries at the free positions. -/
 def echelonFreeEntries (S : Finset (Fin n)) : Finset (Fin n × Fin n) :=
   {x | x.1 ∈ S ∧ x.2 < x.1 ∧ x.2 ∉ S}
@@ -94,8 +106,8 @@ namespace StrictMono
 
 variable {n r : ℕ} {p : Fin r → Fin n}
 
-/-- The number of free entries of a reduced echelon matrix with pivots `p 0 < ⋯ < p (r - 1)` is
-`∑ i, (p i - i)`. -/
+/-- The number of free entries of a reduced echelon matrix with pivots $`p 0 < \cdots < p (r - 1)`
+is {lean}`∑ i, ((p i : ℕ) - i)`. -/
 theorem card_echelonFreeEntries_image (hp : StrictMono p) :
     #(univ.image p).echelonFreeEntries = ∑ i, ((p i : ℕ) - i) := by
   rw [card_eq_sum_card_fiberwise (f := Prod.fst) (t := univ.image p) fun x hx ↦
@@ -169,9 +181,11 @@ theorem exists_flag_separating {ι : Type*} [Nontrivial R] [IsDedekindFiniteMono
   exact ((IsUnit.of_mul_eq_one _ hxa).mul (IsUnit.of_mul_eq_one_right _ hyb)).ne_zero hxb
 
 open scoped Classical in
-/-- The pivots of a subspace `W` relative to the flag `b.flag` of a basis `b` indexed by `Fin n`:
-the indices `i` at which the flag `W ⊓ b.flag` jumps, that is, at which `W ⊓ b.flag i.succ` is not
-contained in `b.flag i.castSucc`. These are the (zero-based) Schubert symbol of `W`. -/
+/-- The pivots of a subspace {lean}`W` relative to the flag {lean}`b.flag` of a basis {lean}`b`
+indexed by {lean}`Fin n`: the indices $`i` at which the flag {lean}`fun j => W ⊓ b.flag j` jumps,
+that is, at which $`W \sqcap \operatorname{flag}_b(\operatorname{succ}(i))` is not contained in
+$`\operatorname{flag}_b(\operatorname{castSucc}(i))`. These are the (zero-based) Schubert symbol of
+{lean}`W`. -/
 noncomputable def flagPivots : Finset (Fin n) :=
   {i | ¬ W ⊓ b.flag i.succ ≤ b.flag i.castSucc}
 
@@ -182,8 +196,8 @@ theorem mem_flagPivots_iff_not_le {i : Fin n} :
   classical
   simp [flagPivots]
 
-/-- A vector of `b.flag i.succ` lies in `b.flag i.castSucc` exactly when its `i`-th coordinate
-vanishes. -/
+/-- A vector of {lean}`b.flag i.succ` lies in {lean}`b.flag i.castSucc` exactly when its
+{lean}`i`-th coordinate vanishes. -/
 theorem mem_flag_castSucc_iff_of_mem_flag_succ {i : Fin n} {x : M} (hx : x ∈ b.flag i.succ) :
     x ∈ b.flag i.castSucc ↔ b.repr x i = 0 := by
   rw [mem_flag_iff_repr_eq_zero] at hx ⊢
@@ -192,8 +206,8 @@ theorem mem_flag_castSucc_iff_of_mem_flag_succ {i : Fin n} {x : M} (hx : x ∈ b
   · rwa [Fin.castSucc_inj.mp hij] at h
   · exact hx j (Fin.castSucc_lt_iff_succ_le.mp hij)
 
-/-- `i` is a pivot of `W` exactly when `W` contains a vector whose last nonzero coordinate is the
-`i`-th one. -/
+/-- {lean}`i` is a pivot of {lean}`W` exactly when {lean}`W` contains a vector whose last nonzero
+coordinate is the {lean}`i`-th one. -/
 theorem mem_flagPivots {i : Fin n} :
     i ∈ b.flagPivots W ↔ ∃ x ∈ W, x ∈ b.flag i.succ ∧ b.repr x i ≠ 0 := by
   rw [mem_flagPivots_iff_not_le, not_le_iff_exists_mem_notMem]
@@ -203,7 +217,8 @@ theorem mem_flagPivots {i : Fin n} :
   · rintro ⟨x, hxW, hxF, hx⟩
     exact ⟨x, ⟨hxW, hxF⟩, fun h ↦ hx ((mem_flag_castSucc_iff_of_mem_flag_succ hxF).mp h)⟩
 
-/-- The last index in the support of the coordinates of a vector of `W` is a pivot of `W`. -/
+/-- The last index in the support of the coordinates of a vector of {lean}`W` is a pivot of
+{lean}`W`. -/
 theorem max'_support_mem_flagPivots {x : M} (hx : x ∈ W) (hs : (b.repr x).support.Nonempty) :
     (b.repr x).support.max' hs ∈ b.flagPivots W := by
   refine mem_flagPivots.mpr ⟨x, hx, ?_,
@@ -214,8 +229,8 @@ theorem max'_support_mem_flagPivots {x : M} (hx : x ∈ W) (hs : (b.repr x).supp
   exact (Fin.castSucc_lt_iff_succ_le.mpr hj).not_ge
     (Fin.castSucc_le_castSucc_iff.mpr ((b.repr x).support.le_max' j (by simpa using hj')))
 
-/-- A vector of `W` whose coordinates at the pivots `j` of `W` with `k ≤ j.castSucc` vanish lies in
-`b.flag k`. -/
+/-- A vector of {lean}`W` whose coordinates at the pivots $`j` of {lean}`W` with
+$`k \le \operatorname{castSucc}(j)` vanish lies in {lean}`b.flag k`. -/
 theorem mem_flag_of_repr_flagPivots_eq_zero {k : Fin (n + 1)} {x : M} (hx : x ∈ W)
     (h : ∀ j ∈ b.flagPivots W, k ≤ j.castSucc → b.repr x j = 0) : x ∈ b.flag k := by
   rw [mem_flag_iff_repr_eq_zero]
@@ -227,13 +242,13 @@ theorem mem_flag_of_repr_flagPivots_eq_zero {k : Fin (n + 1)} {x : M} (hx : x �
     (h _ (max'_support_mem_flagPivots hx hs) (hj.trans (Fin.castSucc_le_castSucc_iff.mpr hjk)))
 
 variable (b) in
-/-- A vector of `W` whose coordinates at the pivots of `W` all vanish is zero. -/
+/-- A vector of {lean}`W` whose coordinates at the pivots of {lean}`W` all vanish is zero. -/
 theorem eq_zero_of_repr_flagPivots_eq_zero {x : M} (hx : x ∈ W)
     (h : ∀ i ∈ b.flagPivots W, b.repr x i = 0) : x = 0 := by
   simpa using mem_flag_of_repr_flagPivots_eq_zero (b := b) (k := 0) hx fun i hi _ ↦ h i hi
 
-/-- The `k`-th subspace of the flag of a basis indexed by `Fin n`, spanned by its first `k`
-vectors, has dimension `k`. -/
+/-- The {lean}`k`-th subspace of the flag of a basis indexed by {lean}`Fin n`, spanned by its first
+{lean}`k` vectors, has dimension {lean}`k`. -/
 @[simp]
 theorem finrank_flag [StrongRankCondition R] (b : Basis (Fin n) R M) (k : Fin (n + 1)) :
     finrank R (b.flag k) = k := by
@@ -242,8 +257,8 @@ theorem finrank_flag [StrongRankCondition R] (b : Basis (Fin n) R M) (k : Fin (n
   simp [Fintype.card_subtype, Fin.lt_def, Fin.card_filter_val_lt]
   omega
 
-/-- If `x` lies in the span of basis vectors `b (e j)` whose indices `e j` are all below `k`, then
-every index in the support of `b.repr x` is below `k`. -/
+/-- If {lean}`x` lies in the span of basis vectors $`b(e(j))` whose indices $`e(j)` are all below
+{lean}`k`, then every index in the support of {lean}`b.repr x` is below {lean}`k`. -/
 theorem lt_of_mem_support_repr_of_mem_span_range {k : ℕ} (b : Basis (Fin n) R M)
     (e : Fin k → Fin n) (he : ∀ j, (e j).val < k) {x : M}
     (hx : x ∈ Submodule.span R (Set.range fun j ↦ b (e j))) {i : Fin n}
@@ -260,8 +275,9 @@ section CommSemiring
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] {n : ℕ}
 
-/-- `flag` commutes with base change: the flag of the base change of `b` to an `R`-algebra `A`
-consists of the base changes of the subspaces of the flag of `b`. -/
+/-- {name}`flag` commutes with base change: the flag of the base change of {lean}`b` to an
+{lean}`R`-algebra {lean}`A` consists of the base changes of the subspaces of the flag of {lean}`b`.
+-/
 theorem flag_baseChange (A : Type*) [Semiring A] [Algebra R A] (b : Basis (Fin n) R M)
     (k : Fin (n + 1)) : (b.baseChange A).flag k = (b.flag k).baseChange A := by
   rw [flag, flag, Submodule.baseChange_span, Set.image_image]
@@ -274,8 +290,8 @@ section DivisionRing
 variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V] {n : ℕ}
   {b : Basis (Fin n) K V} {W : Submodule K V}
 
-/-- Passing from `b.flag i.castSucc` to `b.flag i.succ`, the dimension of `W ⊓ b.flag` grows by
-one at a pivot of `W` and stays constant otherwise. -/
+/-- Passing from {lean}`b.flag i.castSucc` to {lean}`b.flag i.succ`, the dimension of
+{lean}`fun j => W ⊓ b.flag j` grows by one at a pivot of {lean}`W` and stays constant otherwise. -/
 theorem finrank_inf_flag_succ (i : Fin n) :
     finrank K ↥(W ⊓ b.flag i.succ) =
       finrank K ↥(W ⊓ b.flag i.castSucc) + if i ∈ b.flagPivots W then 1 else 0 := by
@@ -301,9 +317,9 @@ theorem finrank_inf_flag_succ (i : Fin n) :
       (inf_le_inf_left _ (b.flag_mono Fin.castSucc_lt_succ.le))]
 
 variable (b W) in
-/-- The dimension of `W ⊓ b.flag j` is the number of pivots of `W` below `j`. In one-based
-notation, with pivots `p₁ < ⋯ < p_r` and `F_j` spanned by the first `j` basis vectors, this reads
-`dim (W ⊓ F_j) = #{i | p_i ≤ j}`. -/
+/-- The dimension of {lean}`W ⊓ b.flag j` is the number of pivots of {lean}`W` below {lean}`j`. In
+one-based notation, with pivots $`p_1 < \cdots < p_r` and $`F_j` spanned by the first {lean}`j`
+basis vectors, this reads $`\dim(W \sqcap F_j) = \#\{i \mid p_i \le j\}`. -/
 theorem finrank_inf_flag (j : Fin (n + 1)) :
     finrank K ↥(W ⊓ b.flag j) = #{i ∈ b.flagPivots W | i.castSucc < j} := by
   induction j using Fin.induction with
@@ -326,8 +342,9 @@ theorem flagPivots_bot : b.flagPivots (⊥ : Submodule K V) = ∅ := by
 theorem flagPivots_top : b.flagPivots (⊤ : Submodule K V) = univ := by
   rw [← card_eq_iff_eq_univ, card_flagPivots, finrank_top, finrank_eq_card_basis b]
 
-/-- The pivots of `W` are the only set of indices counting the dimensions of `W ⊓ b.flag j`: a
-subspace lies in exactly one Schubert cell of the flag `b.flag`. -/
+/-- The pivots of {lean}`W` are the only set of indices counting the dimensions of
+$`W \sqcap \operatorname{flag}_b(j)`: a subspace lies in exactly one Schubert cell of the flag
+{lean}`b.flag`. -/
 theorem flagPivots_eq_iff {S : Finset (Fin n)} :
     b.flagPivots W = S ↔ ∀ j, finrank K ↥(W ⊓ b.flag j) = #{i ∈ S | i.castSucc < j} := by
   refine ⟨fun h ↦ h ▸ finrank_inf_flag b W, fun h ↦ ?_⟩
@@ -336,8 +353,8 @@ theorem flagPivots_eq_iff {S : Finset (Fin n)} :
   rw [h, h, Finset.card_filter_castSucc_lt_succ] at h₁
   split_ifs at h₁ with h₂ h₃ h₃ <;> simp_all
 
-/-- The pivot set of `W` is the image of a strictly increasing `p : Fin r → Fin n` exactly when
-`p` counts the dimensions of `W ⊓ b.flag j`. -/
+/-- The pivot set of {lean}`W` is the image of a strictly increasing {lean}`p : Fin r → Fin n`
+exactly when {lean}`p` counts the dimensions of $`W \sqcap \operatorname{flag}_b(j)`. -/
 theorem flagPivots_eq_image_iff {r : ℕ} {p : Fin r → Fin n} (hp : StrictMono p) :
     b.flagPivots W = univ.image p ↔
       ∀ j, finrank K ↥(W ⊓ b.flag j) = #{i | (p i).castSucc < j} := by
@@ -346,9 +363,9 @@ theorem flagPivots_eq_image_iff {r : ℕ} {p : Fin r → Fin n} (hp : StrictMono
   rw [filter_image, card_image_of_injective _ hp.injective]
 
 variable (b W) in
-/-- There is a unique vector of `W ⊓ b.flag i.succ` whose coordinates at the pivots of `W` are
-those of `b i`. For a pivot `i` of `W` it is the row with pivot `i` of the reduced echelon basis of
-`W` adapted to the flag; otherwise it is `0`. -/
+/-- There is a unique vector of {lean}`W ⊓ b.flag i.succ` whose coordinates at the pivots of
+{lean}`W` are those of {lean}`b i`. For a pivot {lean}`i` of {lean}`W` it is the row with pivot
+{lean}`i` of the reduced echelon basis of {lean}`W` adapted to the flag; otherwise it is $`0`. -/
 theorem existsUnique_flagEchelon (i : Fin n) :
     ∃! x, x ∈ W ⊓ b.flag i.succ ∧ ∀ j ∈ b.flagPivots W, b.repr x j = Finsupp.single i 1 j := by
   have := Module.Finite.of_basis b
@@ -382,8 +399,9 @@ theorem existsUnique_flagEchelon (i : Fin n) :
     refine b.eq_zero_of_repr_flagPivots_eq_zero (W.sub_mem hx.1.1 hy.1.1) fun j hj ↦ ?_
     rw [map_sub, sub_apply, hx.2 j hj, hy.2 j hj, sub_self]
 
-/-- The span of a family indexed by `S`, whose `s`-th member lies in `b.flag s.succ` and has the
-coordinates of `b s` at the indices in `S`, has pivot set `S`. -/
+/-- The span of a family indexed by {lean}`S`, whose $`s`-th member lies in
+$`\operatorname{flag}_b(\operatorname{succ}(s))` and has the coordinates of $`b(s)` at the indices
+in {lean}`S`, has pivot set {lean}`S`. -/
 theorem flagPivots_span_eq {S : Finset (Fin n)} {v : S → V}
     (hv : ∀ s : S, v s ∈ b.flag (s : Fin n).succ)
     (hv' : ∀ s : S, ∀ t ∈ S, b.repr (v s) t = Finsupp.single (s : Fin n) 1 t) :
@@ -398,10 +416,11 @@ theorem flagPivots_span_eq {S : Finset (Fin n)} {v : S → V}
       Fintype.card_coe]
 
 variable (b W) in
-/-- The reduced echelon basis of `W` adapted to the flag `b.flag`: for each index `i`, the unique
-vector of `W ⊓ b.flag i.succ` whose coordinates at the pivots of `W` are those of `b i` (see
-`Module.Basis.existsUnique_flagEchelon`). For a pivot `i` of `W` this is the row with pivot `i`;
-at an index which is not a pivot it is `0` (`Module.Basis.flagEchelon_of_notMem`). -/
+/-- The reduced echelon basis of {lean}`W` adapted to the flag {lean}`b.flag`: for each index
+{lean}`i`, the unique vector of {lean}`W ⊓ b.flag i.succ` whose coordinates at the pivots of
+{lean}`W` are those of {lean}`b i` (see {name}`Module.Basis.existsUnique_flagEchelon`). For a pivot
+{lean}`i` of {lean}`W` this is the row with pivot {lean}`i`; at an index which is not a pivot it is
+$`0` ({forward}`Module.Basis.flagEchelon_of_notMem`). -/
 noncomputable def flagEchelon (i : Fin n) : V :=
   (existsUnique_flagEchelon b W i).exists.choose
 
@@ -420,8 +439,8 @@ theorem repr_flagEchelon (i : Fin n) {j : Fin n} (hj : j ∈ b.flagPivots W) :
     b.repr (b.flagEchelon W i) j = Finsupp.single i 1 j :=
   (existsUnique_flagEchelon b W i).exists.choose_spec.2 j hj
 
-/-- A vector of `W` whose coordinates at the pivots of `W` are those of `b i` equals
-`b.flagEchelon W i`, for any index `i`. -/
+/-- A vector of {lean}`W` whose coordinates at the pivots of {lean}`W` are those of {lean}`b i`
+equals {lean}`b.flagEchelon W i`, for any index {lean}`i`. -/
 theorem eq_flagEchelon {i : Fin n} {x : V} (hx : x ∈ W)
     (h : ∀ j ∈ b.flagPivots W, b.repr x j = Finsupp.single i 1 j) : x = b.flagEchelon W i :=
   sub_eq_zero.mp <| b.eq_zero_of_repr_flagPivots_eq_zero (W.sub_mem hx (b.flagEchelon_mem W i))
@@ -439,7 +458,7 @@ theorem linearIndependent_flagEchelon :
       (Finsupp.single_apply_left Subtype.val_injective s t 1)
 
 variable (b W) in
-/-- The reduced echelon basis vectors of `W` span `W`. -/
+/-- The reduced echelon basis vectors of {lean}`W` span {lean}`W`. -/
 @[simp]
 theorem span_flagEchelon : span K (Set.range fun i : b.flagPivots W ↦ b.flagEchelon W i) = W := by
   have := Module.Finite.of_basis b
@@ -458,8 +477,9 @@ variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] {n : ℕ}
   {b : Basis (Fin n) R M}
 
 variable (b) in
-/-- The row with pivot `s` of the reduced echelon matrix with pivot set `S` and free entries
-`a`: its coordinates are `1` at `s`, `a (s, j)` at a free position `(s, j)`, and `0` elsewhere. -/
+/-- The row with pivot {lean}`s` of the reduced echelon matrix with pivot set {lean}`S` and free
+entries {lean}`a`: its coordinates are $`1` at {lean}`s`, $`a(s, j)` at a free position $`(s, j)`,
+and $`0` elsewhere. -/
 noncomputable def echelonRow (S : Finset (Fin n)) (a : S.echelonFreeEntries → R) (s : Fin n) :
     M :=
   b.equivFun.symm fun j ↦ if j = s then 1 else if h : (s, j) ∈ S.echelonFreeEntries then
@@ -494,16 +514,18 @@ section DivisionRing
 variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V] {n : ℕ}
   {b : Basis (Fin n) K V}
 
-/-- The span of the rows of the reduced echelon matrix with pivot set `S` and free entries `a` has
-pivot set `S`. -/
+/-- The span of the rows of the reduced echelon matrix with pivot set {lean}`S` and free entries
+{lean}`a` has pivot set {lean}`S`. -/
 theorem flagPivots_span_echelonRow (S : Finset (Fin n)) (a : S.echelonFreeEntries → K) :
     b.flagPivots (span K (Set.range fun s : S ↦ b.echelonRow S a s)) = S :=
   flagPivots_span_eq (fun _ ↦ echelonRow_mem_flag _ _ _) fun s _ ht ↦ repr_echelonRow_of_mem a s ht
 
 variable (b) in
-/-- The Schubert cell of the flag `b.flag` with pivot set `S`, that is the set of subspaces `W`
-with `b.flagPivots W = S`, is in bijection with the affine space `K ^ S.echelonFreeEntries`: a
-subspace corresponds to the free entries of its reduced echelon basis. -/
+/-- The Schubert cell of the flag {lean}`b.flag` with pivot set {lean}`S`, that is the set of
+subspaces $`W` with $`\operatorname{flagPivots}_b(W) = S`, is in bijection with the affine space
+$`K^{\operatorname{echelonFreeEntries}(S)}`: a subspace corresponds to the free entries of its
+reduced echelon basis.
+-/
 noncomputable def flagCellEquiv (S : Finset (Fin n)) :
     {W : Submodule K V // b.flagPivots W = S} ≃ (S.echelonFreeEntries → K) where
   toFun W x := b.repr (b.flagEchelon W x.val.1) x.val.2

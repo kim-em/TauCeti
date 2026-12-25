@@ -23,33 +23,40 @@ This module compares the regularized and normalized Ocneanu braid-closure invari
 native Jimbo and HOMFLY braid invariants:
 
 * *Jimbo weighted and reduced traces:* over every commutative ring $`R`, for all $`N : \mathbb{N}`
-  and $`q : R^x`, `β.jimboTrace q` equals `δ_N * β.regularHeckeTrace q δ_N ((q ^ N)⁻¹)` with no
+  and $`q : R^x`, {name}`TauCeti.MarkovBraid.jimboTrace` of β at $`q` equals
+  $`\delta_N \cdot \operatorname{regularHeckeTrace}(\beta, q, \delta_N, (q^N)^{-1})` with no
   invertibility hypotheses
   ({forward (full := TauCeti.MarkovBraid.jimboTrace_eq_mul_regularHeckeTrace)}`jimboTrace_eq_mul_regularHeckeTrace`),
-  and over a field with $`\delta_N \ne 0`, `β.jimboReducedTrace q` equals both `regularHeckeTrace`
-  and the Ocneanu `heckeTrace` at $`z = q^N / \delta_N`
+  and over a field with $`\delta_N \ne 0`, {name}`TauCeti.MarkovBraid.jimboReducedTrace` of β at
+  $`q` equals both {name (full := TauCeti.MarkovBraid.regularHeckeTrace)}`regularHeckeTrace` and the
+  Ocneanu {name (full := TauCeti.MarkovBraid.heckeTrace)}`heckeTrace` at $`z = q^N / \delta_N`
   ({forward (full := TauCeti.MarkovBraid.jimboReducedTrace_eq_heckeTrace)}`jimboReducedTrace_eq_heckeTrace`).
-* *Two-variable HOMFLY polynomial:* for any homomorphism `f : K →+* R` from a field $`K` to a
+* *Two-variable HOMFLY polynomial:* for any ring homomorphism $`f : K \to R` from a field $`K` to a
   commutative ring $`R` and any units $`q u l : R^x` with $`u = q - q^{-1}`, evaluating
-  `β.reducedHomfly K` at $`z = u` and $`a = l^{-1}` gives
-  `β.regularHeckeTrace q ((l⁻¹ - l) * u⁻¹) l`—including across the zero-factor locus $`l = \pm1`
-  ({forward (full := TauCeti.MarkovBraid.eval₂_reducedHomfly_eq_regularHeckeTrace)}`eval₂_reducedHomfly_eq_regularHeckeTrace`)—and
-  coincides with the Ocneanu `heckeTrace` whenever $`(l^{-1} - l) \cdot u^{-1} \cdot z = l^{-1}`
+  {forward}`TauCeti.MarkovBraid.reducedHomfly` of β over $`K` at $`z = u` and $`a = l^{-1}` gives
+  $`\operatorname{regularHeckeTrace}(\beta, q, (l^{-1} - l) \cdot u^{-1}, l)`—including across the
+  zero-factor locus $`l = \pm1`
+  ({forward}`TauCeti.MarkovBraid.eval₂_reducedHomfly_eq_regularHeckeTrace`)—and
+  coincides with the Ocneanu {name (full := TauCeti.MarkovBraid.heckeTrace)}`heckeTrace` whenever
+  $`(l^{-1} - l) \cdot u^{-1} \cdot z = l^{-1}`
   ({forward (full := TauCeti.MarkovBraid.eval₂_reducedHomfly_eq_heckeTrace)}`eval₂_reducedHomfly_eq_heckeTrace`).
   More generally, for any normalized Markov trace $`\tau` with parameter $`z` and any $`(C, l)`
   solving $`C \cdot l \cdot z = 1` and $`C \cdot l^{-1} \cdot (z - (q - q^{-1})) = 1`, the same
-  specialization of `β.reducedHomfly K` is `β.heckeTrace τ C l`
+  specialization of $`\operatorname{reducedHomfly}(\beta, K)` is
+  $`\operatorname{heckeTrace}(\beta, \tau, C, l)`
   ({forward (full := TauCeti.MarkovBraid.eval₂_reducedHomfly_eq_heckeTrace_of_isMarkovTrace)}`eval₂_reducedHomfly_eq_heckeTrace_of_isMarkovTrace`).
-  In particular, the positive-rank $`sl_N` HOMFLY specializations in `RatFunc K` are the
-  corresponding normalized Ocneanu traces, which uniquely determine `β.reducedHomfly K`.
+  In particular, the positive-rank $`sl_N` HOMFLY specializations in {name}`RatFunc` K are the
+  corresponding normalized Ocneanu traces, which uniquely determine
+  {forward}`TauCeti.MarkovBraid.reducedHomfly` of β over $`K`.
 * *Finite-colour normalization and zero-factor specializations:* with $`c \cdot \delta_N = 1`, the
   parameters $`C = \delta_N`, $`l = (q^N)^{-1}`, and $`z = c \cdot q^N` satisfy both Markov
   normalization equations without requiring $`q - q^{-1}` to be invertible
   ({forward (full := TauCeti.isHeckeNormalization_jimbo)}`isHeckeNormalization_jimbo`); this is
   checked directly on the two-strand unlink and both single-crossing closures. The normalized
-  Ocneanu trace then equals `eval₂ (Int.castRingHom R) q (β.jimboReducedLaurent N)`, and evaluates
-  in closed form to `(N : R) ^ (β.componentCount - 1)` at $`q = 1` and
-  `((-1 : R) ^ (N - 1) * (N : R)) ^ (β.componentCount - 1)` at $`q = -1`.
+  Ocneanu trace then equals the evaluation at $`q` (by {name}`LaurentPolynomial.eval₂` along
+  {name}`Int.castRingHom`) of {name}`TauCeti.MarkovBraid.jimboReducedLaurent` of β and $`N`, and
+  evaluates in closed form to $`N^{\operatorname{componentCount}(\beta) - 1}` at $`q = 1` and
+  $`((-1)^{N - 1} \cdot N)^{\operatorname{componentCount}(\beta) - 1}` at $`q = -1`.
 
 ## Main results
 
@@ -64,8 +71,9 @@ native Jimbo and HOMFLY braid invariants:
 * {forward}`TauCeti.isHeckeNormalization_jimbo`,
   {forward}`TauCeti.heckeBraidInvariant_ocneanuTrace_mk_eq_mul_jimboTrace`, and
   {forward}`TauCeti.heckeBraidInvariant_ocneanuTrace_mk_eq_jimboReducedTrace`: the finite-colour
-  parameters satisfy {name}`TauCeti.IsHeckeNormalization`, and the descended invariant is
-  `c * jimboTrace` over any commutative ring and `jimboReducedTrace` over a field.
+  parameters satisfy {name}`TauCeti.IsHeckeNormalization`, and the descended invariant is $`c` times
+  {name}`TauCeti.MarkovBraid.jimboTrace` over any commutative ring and
+  {name (full := TauCeti.MarkovBraid.jimboReducedTrace)}`jimboReducedTrace` over a field.
 * {forward}`TauCeti.MarkovBraid.heckeTrace_ocneanuTrace_eq_eval₂_jimboReducedLaurent`,
   {forward}`TauCeti.MarkovBraid.heckeTrace_ocneanuTrace_one_eq_pow_componentCount`, and
   {forward}`TauCeti.MarkovBraid.heckeTrace_ocneanuTrace_neg_one_eq_pow_componentCount`: regular
@@ -201,7 +209,7 @@ theorem eval₂_reducedHomfly_eq_regularHeckeTrace (β : MarkovBraid) (f : K →
 /-- *Comparison of {name}`reducedHomfly` with the Ocneanu {name}`heckeTrace`.* Whenever $`z : R`
 satisfies $`((l^{-1} - l) \cdot u^{-1}) \cdot z = l^{-1}` (in particular whenever
 $`((l^{-1} - l) \cdot u^{-1}) \cdot l \cdot z = 1`), evaluating {lean}`β.reducedHomfly K` at
-`z_HOMFLY = u = q - q⁻¹` and $`a = l^{-1}` gives the normalized Ocneanu trace
+$`z_{\mathrm{HOMFLY}} = u = q - q^{-1}` and $`a = l^{-1}` gives the normalized Ocneanu trace
 {lean}`β.heckeTrace (ocneanuTrace R q z) ((l⁻¹ - l) * u⁻¹) l`. -/
 theorem eval₂_reducedHomfly_eq_heckeTrace (β : MarkovBraid) (f : K →+* R)
     (q u l : Rˣ) (hu : (u : R) = (q : R) - ↑q⁻¹) {z : R}
@@ -231,7 +239,7 @@ theorem eval₂_reducedHomfly_eq_heckeTrace_div {L : Type*} [Field L] (β : Mark
     hC, regularHeckeTrace_eq_heckeTrace_of_mul_eq β hz]
 
 /-- *Comparison of unreduced {name}`homfly` with {name}`regularHeckeTrace`.* Evaluating
-{lean}`β.homfly K` at `z_HOMFLY = u = q - q⁻¹` and $`a = l^{-1}` gives
+{lean}`β.homfly K` at $`z_{\mathrm{HOMFLY}} = u = q - q^{-1}` and $`a = l^{-1}` gives
 $`((l^{-1} - l) \cdot u^{-1})` times {name}`regularHeckeTrace`, valid across all $`l : R^x`
 including $`l = \pm1`. -/
 theorem eval₂_homfly_eq_mul_regularHeckeTrace (β : MarkovBraid) (f : K →+* R)
@@ -244,8 +252,8 @@ theorem eval₂_homfly_eq_mul_regularHeckeTrace (β : MarkovBraid) (f : K →+* 
 
 /-- *Comparison of unreduced {name}`homfly` with the Ocneanu {name}`heckeTrace`.* When
 $`((l^{-1} - l) \cdot u^{-1}) \cdot z = l^{-1}`, evaluating {lean}`β.homfly K` at
-`z_HOMFLY = u = q - q⁻¹` and $`a = l^{-1}` gives $`((l^{-1} - l) \cdot u^{-1})` times the normalized
-Ocneanu trace. -/
+$`z_{\mathrm{HOMFLY}} = u = q - q^{-1}` and $`a = l^{-1}` gives $`((l^{-1} - l) \cdot u^{-1})` times
+the normalized Ocneanu trace. -/
 theorem eval₂_homfly_eq_mul_heckeTrace (β : MarkovBraid) (f : K →+* R)
     (q u l : Rˣ) (hu : (u : R) = (q : R) - ↑q⁻¹) {z : R}
     (hz : (((↑l⁻¹ : R) - (l : R)) * ↑u⁻¹) * z = ↑l⁻¹) :
@@ -263,9 +271,10 @@ section FiniteColour
 
 variable {R : Type*} [CommRing R] {q : Rˣ} {N : ℕ} {c : R}
 
-/-- With `δ = ∑ a : Fin N, jimboWeight q a` and $`c \cdot \delta = 1`, the parameters $`C = \delta`,
-$`l = (q^N)^{-1}`, and $`z = c \cdot q^N` satisfy both Hecke Markov normalization equations
-`IsHeckeNormalization q (c * q ^ N) δ ((q ^ N)⁻¹)`. No invertibility of $`q - q^{-1}` is required.
+/-- With $`\delta` = {lean}`∑ a : Fin N, jimboWeight q a` and $`c \cdot \delta = 1`, the parameters
+$`C = \delta`, $`l = (q^N)^{-1}`, and $`z = c \cdot q^N` satisfy both Hecke Markov normalization
+equations $`\operatorname{IsHeckeNormalization}(q, c \cdot q^N, \delta, (q^N)^{-1})`. No
+invertibility of $`q - q^{-1}` is required.
 -/
 theorem isHeckeNormalization_jimbo (hc : c * ∑ a : Fin N, jimboWeight q a = 1) :
     IsHeckeNormalization q (c * ↑(q ^ N)) (∑ a : Fin N, jimboWeight q a) ((q ^ N)⁻¹) := by
@@ -384,7 +393,7 @@ theorem heckeTrace_ocneanuTrace_one_eq_pow_componentCount {R : Type*} [CommRing 
 
 /-- At the zero-factor specialization $`q = -1` (where $`q - q^{-1} = 0`), when
 $`c \cdot ((-1)^{N - 1} \cdot N) = 1` in {lean}`R`, the normalized Ocneanu trace evaluates in closed
-form to `((-1) ^ (N - 1) * N) ^ (β.componentCount - 1)`. -/
+form to {lean}`((-1 : R) ^ (N - 1) * (N : R)) ^ (β.componentCount - 1)`. -/
 theorem heckeTrace_ocneanuTrace_neg_one_eq_pow_componentCount {R : Type*} [CommRing R]
     (β : MarkovBraid) (N : ℕ) {c : R}
     (hc : c * ((-1 : R) ^ (N - 1) * (N : R)) = 1) :

@@ -9,78 +9,88 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.LinearAlgebra.BilinearForm.Contact
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Dimension.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear normal form of a contact covector along a Legendrian subspace
 
-Let `a` be a covector on a finite-dimensional space `V` which is contact for an alternating form
-`B` (`Module.Dual.IsContact`), with Reeb vector `r = a.reebVector B`. A linear map `f : U → V` is
-**Legendrian** (`Module.Dual.IsLegendrian`) when it is injective, takes values in `ker a`, `B`
-vanishes on its image, and `2 dim U + 1 = dim V`. This is the linear algebra of a Legendrian
-submanifold `Λ` of a contact manifold `(M, α)` at a point `x`: `f = dι_x`, `a = α_x` and
-`B = dα_x`. The first three conditions say that `f` is **isotropic** (`Module.Dual.IsIsotropic`),
-and the pullback identities for the normal form below need only these.
+Let $`a` be a covector on a finite-dimensional space $`V` which is contact for an alternating form
+$`B` ({name}`Module.Dual.IsContact`), with Reeb vector $`r` = {name}`Module.Dual.reebVector` of $`a`
+and $`B` (written a.reebVector B). A linear map $`f : U \to V` is *Legendrian*
+({forward}`Module.Dual.IsLegendrian`) when it is injective, takes values in $`\ker a`, $`B` vanishes
+on its image, and $`2 \dim U + 1 = \dim V`. This is the linear algebra of a Legendrian submanifold
+$`\Lambda` of a contact manifold $`(M, \alpha)` at a point $`x`: $`f = d\iota_x`, $`a = \alpha_x`
+and $`B = d\alpha_x`. The first three conditions say that $`f` is *isotropic*
+({forward}`Module.Dual.IsIsotropic`), and the pullback identities for the normal form below need
+only these.
 
-The linear model of a neighbourhood of the zero section of the one-jet space `J¹U = T^*U × ℝ` is
-`U × U^* × K`, with coordinates `(q, p, z)`, carrying the values along the zero section of the
-contact form `dz - p dq` and of its exterior derivative `dq ∧ dp`:
+The linear model of a neighbourhood of the zero section of the one-jet space
+$`J^1 U = T^*U \times \mathbb{R}` is $`U \times U^* \times K`, with coordinates $`(q, p, z)`,
+carrying the values along the zero section of the contact form $`dz - p\,dq` and of its exterior
+derivative $`dq \land dp`:
 
-`(q, p, z) ↦ z` (`TauCeti.jetContactCovector`) and
-`((q, p, z), (q', p', z')) ↦ p' q - p q'` (`TauCeti.jetContactBilinForm`).
+$`(q, p, z) \mapsto z` ({forward}`TauCeti.jetContactCovector`) and
+$`((q, p, z), (q', p', z')) \mapsto p' q - p q'` ({forward}`TauCeti.jetContactBilinForm`).
 
-The zero section `q ↦ (q, 0, 0)` is Legendrian for these data
-(`TauCeti.isLegendrian_jetContactCovector_inl`). This file proves that every Legendrian map is of
-this form: there is a linear equivalence `e : U × U^* × K ≃ V` with
+The zero section $`q \mapsto (q, 0, 0)` is Legendrian for these data
+({forward}`TauCeti.isLegendrian_jetContactCovector_inl`). This file proves that every Legendrian map
+is of this form: there is a linear equivalence $`e : U \times U^* \times K \simeq V` with
 
-`e (q, 0, 0) = f q`, `a ∘ e = dz`, `B (e ·) (e ·) = dq ∧ dp`
+$`e(q, 0, 0) = f(q)`, $`a \circ e = dz`, $`B (e \cdot) (e \cdot) = dq \land dp`
 
-(`Module.Dual.IsLegendrian.exists_linearEquiv_jetContact`). So the full first-order contact data
-of a contact manifold along a Legendrian submanifold, the value of the contact form and of its
-exterior derivative on the whole ambient tangent space, agree with those of the one-jet model
-along its zero section after a linear identification which is the identity on the Legendrian
-directions. This is the first-order input of the strict Legendrian neighbourhood theorem, in which
-the two contact forms are then interpolated and joined by a strict Moser isotopy.
+({forward}`Module.Dual.IsLegendrian.exists_linearEquiv_jetContact`). So the full first-order contact
+data of a contact manifold along a Legendrian submanifold, the value of the contact form and of its
+exterior derivative on the whole ambient tangent space, agree with those of the one-jet model along
+its zero section after a linear identification which is the identity on the Legendrian directions.
+This is the first-order input of the strict Legendrian neighbourhood theorem, in which the two
+contact forms are then interpolated and joined by a strict Moser isotopy.
 
-The identification is constructed explicitly. The **contact pairing** of `f`
-(`Module.Dual.contactPairing`), `v ↦ (B (f ·) v, a v) ∈ U^* × K`, has kernel the image of `f`
-(`Module.Dual.IsLegendrian.ker_contactPairing`) and is surjective. Its quotient map
-`V / f(U) ≃ U^* × K` is the linear form of the identification of the normal bundle of a
-Legendrian submanifold with `T^*Λ × ℝ`
-(`TauCeti.SmoothEmbedding.normalSpaceEquivOfIsLegendrianImmersion`).
-Given any linear `s : U^* → V` with `a.contactPairing B f (s p) = (p, 0)`, the map
+The identification is constructed explicitly. The *contact pairing* of $`f`
+({forward}`Module.Dual.contactPairing`), $`v \mapsto (B(f(\cdot), v), a(v)) \in U^* \times K`, has
+kernel the image of $`f` ({forward}`Module.Dual.IsLegendrian.ker_contactPairing`) and is surjective.
+Its quotient map $`V / f(U) \simeq U^* \times K` is the linear form of the identification of the
+normal bundle of a Legendrian submanifold with $`T^*\Lambda \times \mathbb{R}`
+({name (scope := "TauCeti.Geometry.Contact.Legendrian.Normal")}`TauCeti.SmoothEmbedding.normalSpaceEquivOfIsLegendrianImmersion`).
+Given any linear $`s : U^* \to V` with $`\operatorname{contactPairing}(a, B, f)(s(p)) = (p, 0)`, the
+map
 
-`(q, p, z) ↦ f (q + ℓ p) + s p + z r`, where `p' (ℓ p) = -½ B (s p) (s p')`,
+$`(q, p, z) \mapsto f(q + \ell(p)) + s(p) + z r`, where
+$`p'(\ell(p)) = -\tfrac{1}{2} B(s(p), s(p'))`,
 
-(`Module.Dual.jetMap`) is such a linear equivalence. The Reeb vector is `B`-orthogonal to
-everything, so it may carry the `z`-direction, and the correction `ℓ`, valued in the image of `f`,
-makes the span of `s` and `r` isotropic for `B`. It is an explicit formula in `f`, `s`, `B` and
-`r`, with no choice of basis, and it uses that `2` is invertible in `K`.
+({forward}`Module.Dual.jetMap`) is such a linear equivalence. The Reeb vector is $`B`-orthogonal to
+everything, so it may carry the $`z`-direction, and the correction $`\mathcal{l}`, valued in the
+image of $`f`, makes the span of $`s` and $`r` isotropic for $`B`. It is an explicit formula in
+$`f`, $`s`, $`B` and $`r`, with no choice of basis, and it uses that $`2` is invertible in $`K`.
 
-Every such normal form carries the contact pairing to the projection `(q, p, z) ↦ (p, z)`
-(`Module.Dual.contactPairing_apply_eq_snd`) and sends `∂_z = (0, 0, 1)` to the Reeb vector
-(`Module.Dual.apply_eq_reebVector_of_jetContact`). Two normal forms differ by a symmetric shear
-`(q, p, z) ↦ (q + S p, p, z)` with `p' (S p) = p (S p')`
-(`Module.Dual.exists_symm_apply_eq_of_jetContact`), so the normal form is unique up to the choice of
-a Lagrangian complement of `f(U)` in `ker a`.
+Every such normal form carries the contact pairing to the projection $`(q, p, z) \mapsto (p, z)`
+({forward}`Module.Dual.contactPairing_apply_eq_snd`) and sends $`\partial_z = (0, 0, 1)` to the Reeb
+vector ({forward}`Module.Dual.apply_eq_reebVector_of_jetContact`). Two normal forms differ by a
+symmetric shear $`(q, p, z) \mapsto (q + S p, p, z)` with $`p'(S(p)) = p(S(p'))`
+({forward}`Module.Dual.exists_symm_apply_eq_of_jetContact`), so the normal form is unique up to the
+choice of a Lagrangian complement of $`f(U)` in $`\ker a`.
 
 ## Main declarations
 
-* `TauCeti.jetContactCovector`, `TauCeti.jetContactBilinForm`: the one-jet model.
-* `Module.Dual.IsIsotropic`, `Module.Dual.IsLegendrian`: isotropic and Legendrian linear maps.
-* `Module.Dual.contactPairing`: the contact pairing `v ↦ (B (f ·) v, a v)`.
-* `Module.Dual.IsLegendrian.ker_contactPairing`,
-  `Module.Dual.IsLegendrian.range_contactPairing`: its kernel is the image of `f`, and it is
-  surjective.
-* `Module.Dual.jetMap`: the explicit normal form built from a section `s` of the contact pairing.
-* `Module.Dual.IsLegendrian.exists_linearEquiv_jetContact`,
-  `Module.Dual.isLegendrian_iff_exists_linearEquiv_jetContact`: the linear normal form.
-* `Module.Dual.exists_symm_apply_eq_of_jetContact`: uniqueness up to symmetric shears.
+* {forward}`TauCeti.jetContactCovector`, {forward}`TauCeti.jetContactBilinForm`: the one-jet model.
+* {forward}`Module.Dual.IsIsotropic`, {forward}`Module.Dual.IsLegendrian`: isotropic and Legendrian
+  linear maps.
+* {forward}`Module.Dual.contactPairing`: the contact pairing $`v \mapsto (B (f \cdot) v, a v)`.
+* {forward}`Module.Dual.IsLegendrian.ker_contactPairing`,
+  {forward}`Module.Dual.IsLegendrian.range_contactPairing`: its kernel is the image of $`f`, and it
+  is surjective.
+* {forward}`Module.Dual.jetMap`: the explicit normal form built from a section $`s` of the contact
+  pairing.
+* {forward}`Module.Dual.IsLegendrian.exists_linearEquiv_jetContact`,
+  {forward}`Module.Dual.isLegendrian_iff_exists_linearEquiv_jetContact`: the linear normal form.
+* {forward}`Module.Dual.exists_symm_apply_eq_of_jetContact`: uniqueness up to symmetric shears.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (neighbourhoods of Legendrian submanifolds).
-* A. Kriegl, P. W. Michor, *The Convenient Setting of Global Analysis*, Mathematical Surveys and
+* A. Kriegl, P. W. Michor, _The Convenient Setting of Global Analysis_, Mathematical Surveys and
   Monographs 53, AMS (1997), Proposition 43.18.
 -/
 
@@ -93,31 +103,32 @@ namespace Module.Dual
 variable {K U V : Type*} [Field K] [AddCommGroup U] [Module K U] [AddCommGroup V] [Module K V]
   {a : Module.Dual K V} {B : LinearMap.BilinForm K V} {f : U →ₗ[K] V}
 
-/-- A linear map `f : U → V` is **isotropic** for a covector `a` and a bilinear form `B` on `V`
-when it is injective, takes values in `ker a`, and `B` vanishes on its image. For an isotropic
-submanifold `N` of a contact manifold `(M, α)`, the differential of the inclusion at `x` is
-isotropic for `α_x` and `dα_x`. -/
+/-- A linear map $`f : U \to V` is *isotropic* for a covector {lean}`a` and a bilinear form
+{lean}`B` on {lean}`V` when it is injective, takes values in $`\ker a`, and {lean}`B` vanishes on
+its image. For an isotropic submanifold $`N` of a contact manifold $`(M, \alpha)`, the differential
+of the inclusion at $`x` is isotropic for $`\alpha_x` and $`d\alpha_x`. -/
 structure IsIsotropic (a : Module.Dual K V) (B : LinearMap.BilinForm K V) (f : U →ₗ[K] V) :
     Prop where
   /-- An isotropic map is injective. -/
   injective : Function.Injective f
-  /-- An isotropic map takes values in `ker a`. -/
+  /-- An isotropic map takes values in $`\ker a`. -/
   apply_eq_zero (u : U) : a (f u) = 0
   /-- The bilinear form vanishes on the image of an isotropic map. -/
   apply_apply_eq_zero (u u' : U) : B (f u) (f u') = 0
 
-/-- A linear map `f : U → V` is **Legendrian** for a covector `a` and a bilinear form `B` on `V`
-when it is isotropic (`Module.Dual.IsIsotropic`: injective, valued in `ker a`, with `B` vanishing
-on its image) and `2 dim U + 1 = dim V`. When `a` is contact for `B`, its image is a maximal
-subspace of `ker a` on which `B` vanishes (`Module.Dual.IsContact.two_mul_finrank_add_one_le`).
-For a Legendrian submanifold `Λ` of a contact manifold `(M, α)`, the differential of the inclusion
-at `x` is Legendrian for `α_x` and `dα_x`. -/
+/-- A linear map $`f : U \to V` is *Legendrian* for a covector {lean}`a` and a bilinear form
+{lean}`B` on {lean}`V` when it is isotropic ({name}`Module.Dual.IsIsotropic`: injective, valued in
+$`\ker a`, with {lean}`B` vanishing on its image) and $`2 \dim U + 1 = \dim V`. When {lean}`a` is
+contact for {lean}`B`, its image is a maximal subspace of $`\ker a` on which {lean}`B` vanishes
+({name}`Module.Dual.IsContact.two_mul_finrank_add_one_le`). For a Legendrian submanifold $`\Lambda`
+of a contact manifold $`(M, \alpha)`, the differential of the inclusion at $`x` is Legendrian for
+$`\alpha_x` and $`d\alpha_x`. -/
 structure IsLegendrian (a : Module.Dual K V) (B : LinearMap.BilinForm K V) (f : U →ₗ[K] V) : Prop
     extends a.IsIsotropic B f where
-  /-- The dimension count `2 dim U + 1 = dim V`. -/
+  /-- The dimension count $`2 \dim U + 1 = \dim V`. -/
   two_mul_finrank_add_one : 2 * finrank K U + 1 = finrank K V
 
-/-- The image of an isotropic map lies in `ker a`. -/
+/-- The image of an isotropic map lies in $`\ker a`. -/
 theorem IsIsotropic.range_le_ker (hf : a.IsIsotropic B f) :
     LinearMap.range f ≤ LinearMap.ker a := by
   rintro _ ⟨u, rfl⟩
@@ -129,14 +140,14 @@ theorem IsIsotropic.apply_apply_eq_zero_of_mem_range (hf : a.IsIsotropic B f) :
   rintro _ ⟨u, rfl⟩ _ ⟨u', rfl⟩
   exact hf.apply_apply_eq_zero u u'
 
-/-- **The dimension bound for isotropic maps.** If `a` is contact for `B`, an isotropic map has a
-source of dimension at most `(dim V - 1) / 2`. -/
+/-- *The dimension bound for isotropic maps.* If {lean}`a` is contact for {lean}`B`, an isotropic
+map has a source of dimension at most $`(\dim V - 1) / 2`. -/
 theorem IsIsotropic.two_mul_finrank_add_one_le [FiniteDimensional K V] (h : a.IsContact B)
     (hf : a.IsIsotropic B f) : 2 * finrank K U + 1 ≤ finrank K V := by
   have hle := h.two_mul_finrank_add_one_le hf.range_le_ker hf.apply_apply_eq_zero_of_mem_range
   rwa [LinearMap.finrank_range_of_inj hf.injective] at hle
 
-/-- The target of a Legendrian map is finite-dimensional, since its dimension `2 dim U + 1` is
+/-- The target of a Legendrian map is finite-dimensional, since its dimension $`2 \dim U + 1` is
 positive. -/
 theorem IsLegendrian.finiteDimensional (hf : a.IsLegendrian B f) : FiniteDimensional K V :=
   Module.finite_of_finrank_pos (hf.two_mul_finrank_add_one ▸ Nat.succ_pos _)
@@ -149,9 +160,9 @@ section Model
 
 variable (K U : Type*) [CommRing K] [AddCommGroup U] [Module K U]
 
-/-- The **one-jet contact covector** `dz` on `U × U^* × K`, with coordinates `(q, p, z)`. It is
-the value along the zero section of the contact form `dz - p dq` of the one-jet space
-`T^*U × K`. -/
+/-- The *one-jet contact covector* $`dz` on $`U \times U^* \times K`, with coordinates $`(q, p, z)`.
+It is the value along the zero section of the contact form $`dz - p\,dq` of the one-jet space
+$`T^*U \times K`. -/
 def jetContactCovector : Module.Dual K (U × Module.Dual K U × K) :=
   LinearMap.snd K (Module.Dual K U) K ∘ₗ LinearMap.snd K U (Module.Dual K U × K)
 
@@ -160,9 +171,9 @@ theorem jetContactCovector_apply (x : U × Module.Dual K U × K) :
     jetContactCovector K U x = x.2.2 :=
   (rfl)
 
-/-- The **one-jet contact bilinear form** `dq ∧ dp` on `U × U^* × K`, with coordinates
-`(q, p, z)`: `((q, p, z), (q', p', z')) ↦ p' q - p q'`. It is the value along the zero section of
-the exterior derivative of the contact form `dz - p dq`. -/
+/-- The *one-jet contact bilinear form* $`dq \land dp` on $`U \times U^* \times K`, with coordinates
+$`(q, p, z)`: $`((q, p, z), (q', p', z')) \mapsto p' q - p q'`. It is the value along the zero
+section of the exterior derivative of the contact form $`dz - p\,dq`. -/
 def jetContactBilinForm : LinearMap.BilinForm K (U × Module.Dual K U × K) :=
   (Module.Dual.eval K U).compl₁₂ (LinearMap.fst K U _)
       (LinearMap.fst K _ K ∘ₗ LinearMap.snd K U (Module.Dual K U × K)) -
@@ -182,7 +193,7 @@ end Model
 
 variable {K U : Type*} [Field K] [AddCommGroup U] [Module K U]
 
-/-- The one-jet contact covector `dz` is contact for the one-jet bilinear form `dq ∧ dp`. -/
+/-- The one-jet contact covector $`dz` is contact for the one-jet bilinear form $`dq \land dp`. -/
 theorem isContact_jetContactCovector (K U : Type*) [Field K] [AddCommGroup U] [Module K U] :
     (jetContactCovector K U).IsContact (jetContactBilinForm K U) := by
   refine (Module.Dual.isContact_iff_of_isRefl (isAlt_jetContactBilinForm K U).isRefl).2
@@ -193,7 +204,7 @@ theorem isContact_jetContactCovector (K U : Type*) [Field K] [AddCommGroup U] [M
   have hp : v.2.1 = 0 := LinearMap.ext fun u ↦ by simpa using hvw (u, 0, 0) rfl
   exact Prod.ext hq (Prod.ext hp (by simpa using hv))
 
-/-- The Reeb vector of the one-jet contact covector is `∂_z = (0, 0, 1)`. -/
+/-- The Reeb vector of the one-jet contact covector is $`\partial_z = (0, 0, 1)`. -/
 @[simp]
 theorem reebVector_jetContactCovector [FiniteDimensional K U] :
     (jetContactCovector K U).reebVector (jetContactBilinForm K U) = (0, 0, 1) :=
@@ -201,7 +212,7 @@ theorem reebVector_jetContactCovector [FiniteDimensional K U] :
     (isAlt_jetContactBilinForm K U)).2
     ⟨by simp, LinearMap.ext fun w ↦ by simp⟩ |>.symm
 
-/-- The zero section `q ↦ (q, 0, 0)` of the one-jet model is Legendrian. -/
+/-- The zero section $`q \mapsto (q, 0, 0)` of the one-jet model is Legendrian. -/
 theorem isLegendrian_jetContactCovector_inl [FiniteDimensional K U] :
     (jetContactCovector K U).IsLegendrian (jetContactBilinForm K U)
       (LinearMap.inl K U (Module.Dual K U × K)) where
@@ -221,9 +232,11 @@ variable {K U V : Type*} [Field K] [AddCommGroup U] [Module K U] [AddCommGroup V
 
 /-! ### The contact pairing -/
 
-/-- The **contact pairing** of a linear map `f : U → V`, the linear map `v ↦ (B (f ·) v, a v)`
-from `V` to `U^* × K`. For the differential of a Legendrian embedding, with `a = α_x` and
-`B = dα_x`, this is `TauCeti.SmoothEmbedding.contactPairing`. -/
+/-- The *contact pairing* of a linear map $`f : U \to V`, the linear map
+$`v \mapsto (B (f \cdot) v, a v)` from {lean}`V` to $`U^* \times K`. For the differential of a
+Legendrian embedding, with $`a = \alpha_x` and $`B = d\alpha_x`, this is
+{name (scope := "TauCeti.Geometry.Contact.Legendrian.Normal")}`TauCeti.SmoothEmbedding.contactPairing`.
+-/
 def contactPairing (a : Module.Dual K V) (B : LinearMap.BilinForm K V) (f : U →ₗ[K] V) :
     V →ₗ[K] Module.Dual K U × K :=
   (B.flip.compl₂ f).prod a
@@ -237,20 +250,20 @@ theorem contactPairing_apply_fst_apply (v : V) (u : U) :
 theorem contactPairing_apply_snd (v : V) : (a.contactPairing B f v).2 = a v :=
   (rfl)
 
-/-- A vector `v` has contact pairing `(p, c)` exactly when `B (f u) v = p u` for all `u` and
-`a v = c`. -/
+/-- A vector {lean}`v` has contact pairing $`(p, c)` exactly when {lean}`∀ u, B (f u) v = p u` for
+all $`u` and {lean}`a v = c`. -/
 theorem contactPairing_eq_iff {v : V} {p : Module.Dual K U} {c : K} :
     a.contactPairing B f v = (p, c) ↔ (∀ u, B (f u) v = p u) ∧ a v = c := by
   simp [Prod.ext_iff, LinearMap.ext_iff]
 
-/-- A vector `v` has contact pairing zero exactly when `B (f u) v = 0` for all `u` and
-`a v = 0`. -/
+/-- A vector {lean}`v` has contact pairing zero exactly when $`B(f(u), v) = 0` for all $`u` and
+{lean}`a v = 0`. -/
 theorem contactPairing_eq_zero_iff {v : V} :
     a.contactPairing B f v = 0 ↔ (∀ u, B (f u) v = 0) ∧ a v = 0 := by
   simp [Prod.ext_iff, LinearMap.ext_iff]
 
-/-- For an alternating form `B`, a vector `v` with contact pairing zero is also `B`-orthogonal to
-the image of `f` on the left. -/
+/-- For an alternating form {lean}`B`, a vector {lean}`v` with contact pairing zero is also
+{lean}`B`-orthogonal to the image of {lean}`f` on the left. -/
 theorem apply_eq_zero_of_contactPairing_eq_zero (hB : B.IsAlt) {v : V}
     (hv : a.contactPairing B f v = 0) (u : U) : B v (f u) = 0 := by
   rw [← hB.neg_eq, (contactPairing_eq_zero_iff.1 hv).1 u, neg_zero]
@@ -260,9 +273,9 @@ theorem IsIsotropic.contactPairing_apply (hf : a.IsIsotropic B f) (u : U) :
     a.contactPairing B f (f u) = 0 :=
   contactPairing_eq_zero_iff.2 ⟨fun u' ↦ hf.apply_apply_eq_zero u' u, hf.apply_eq_zero u⟩
 
-/-- **The kernel of the contact pairing is the Legendrian subspace.** A vector `v` with `a v = 0`
-and `B (f u) v = 0` for all `u` spans, together with the image of `f`, a subspace of `ker a` on
-which `B` vanishes, and the image of `f` is already maximal among those. -/
+/-- *The kernel of the contact pairing is the Legendrian subspace.* A vector $`v` with $`a(v) = 0`
+and $`B(f(u), v) = 0` for all $`u` spans, together with the image of {lean}`f`, a subspace of
+$`\ker a` on which {lean}`B` vanishes, and the image of {lean}`f` is already maximal among those. -/
 theorem IsLegendrian.ker_contactPairing (hB : B.IsAlt) (h : a.IsContact B)
     (hf : a.IsLegendrian B f) : LinearMap.ker (a.contactPairing B f) = LinearMap.range f := by
   have := hf.finiteDimensional
@@ -293,8 +306,8 @@ theorem IsLegendrian.ker_contactPairing (hB : B.IsAlt) (h : a.IsContact B)
   rw [hW]
   exact Submodule.mem_sup_right (Submodule.mem_span_singleton_self v)
 
-/-- **The contact pairing of a Legendrian map is surjective**, by the dimension count
-`dim V - dim U = dim U^* + 1`. -/
+/-- *The contact pairing of a Legendrian map is surjective*, by the dimension count
+$`\dim V - \dim U = \dim U^* + 1`. -/
 theorem IsLegendrian.range_contactPairing (hB : B.IsAlt) (h : a.IsContact B)
     (hf : a.IsLegendrian B f) : LinearMap.range (a.contactPairing B f) = ⊤ := by
   have := hf.finiteDimensional
@@ -306,8 +319,8 @@ theorem IsLegendrian.range_contactPairing (hB : B.IsAlt) (h : a.IsContact B)
   have := hf.two_mul_finrank_add_one
   omega
 
-/-- A Legendrian map has a linear section of its contact pairing over `U^* × {0}`: a linear
-`s : U^* → V` with `a (s p) = 0` and `B (f u) (s p) = p u`. -/
+/-- A Legendrian map has a linear section of its contact pairing over $`U^* \times \{0\}`: a linear
+$`s : U^* \to V` with $`a(s(p)) = 0` and $`B(f(u), s(p)) = p(u)`. -/
 theorem IsLegendrian.exists_contactPairing_eq (hB : B.IsAlt) (h : a.IsContact B)
     (hf : a.IsLegendrian B f) :
     ∃ s : Module.Dual K U →ₗ[K] V, ∀ p, a.contactPairing B f (s p) = (p, 0) := by
@@ -321,16 +334,16 @@ section JetMap
 
 variable [FiniteDimensional K U] {s : Module.Dual K U →ₗ[K] V}
 
-/-- The **one-jet normal form** of `f` built from a linear map `s : U^* → V`:
+/-- The *one-jet normal form* of {lean}`f` built from a linear map $`s : U^* \to V`:
 
-`(q, p, z) ↦ f (q + ℓ p) + s p + z r`,
+$`(q, p, z) \mapsto f(q + \ell(p)) + s(p) + z r`,
 
-where `r` is the Reeb vector of `a` and `ℓ p ∈ U` is determined by
-`p' (ℓ p) = -½ B (s p) (s p')`.
-When `f` is Legendrian and `s` is a section of the contact pairing over `U^* × {0}`, this is a
-linear equivalence carrying the one-jet model to `(a, B)`
-(`Module.Dual.IsIsotropic.apply_jetMap`, `Module.Dual.IsIsotropic.apply_jetMap_jetMap`,
-`Module.Dual.IsLegendrian.bijective_jetMap`). -/
+where $`r` is the Reeb vector of {lean}`a` and $`\mathcal{l} p \in U` is determined by
+$`p'(\ell(p)) = -\tfrac{1}{2} B(s(p), s(p'))`. When {lean}`f` is Legendrian and {lean}`s` is a
+section of the contact pairing over $`U^* \times \{0\}`, this is a linear equivalence carrying the
+one-jet model to $`(a, B)` ({forward}`Module.Dual.IsIsotropic.apply_jetMap`,
+{forward}`Module.Dual.IsIsotropic.apply_jetMap_jetMap`,
+{forward}`Module.Dual.IsLegendrian.bijective_jetMap`). -/
 noncomputable def jetMap (a : Module.Dual K V) (B : LinearMap.BilinForm K V) (f : U →ₗ[K] V)
     (s : Module.Dual K U →ₗ[K] V) : U × Module.Dual K U × K →ₗ[K] V :=
   f ∘ₗ (LinearMap.fst K U _ + (evalEquiv K U).symm.toLinearMap ∘ₗ
@@ -345,7 +358,7 @@ theorem jetMap_apply (x : U × Module.Dual K U × K) :
         x.2.2 • a.reebVector B :=
   (rfl)
 
-/-- The one-jet normal form restricts to `f` on the zero section. -/
+/-- The one-jet normal form restricts to {lean}`f` on the zero section. -/
 @[simp]
 theorem jetMap_inl (q : U) : a.jetMap B f s (q, 0, 0) = f q := by
   simp [jetMap_apply]
@@ -353,14 +366,14 @@ theorem jetMap_inl (q : U) : a.jetMap B f s (q, 0, 0) = f q := by
 variable (hs : ∀ p, a.contactPairing B f (s p) = (p, 0))
 include hs
 
-/-- The one-jet normal form of an isotropic map pulls `a` back to `dz`. -/
+/-- The one-jet normal form of an isotropic map pulls {lean}`a` back to $`dz`. -/
 theorem IsIsotropic.apply_jetMap [FiniteDimensional K V] (h : a.IsContact B)
     (hf : a.IsIsotropic B f) (x : U × Module.Dual K U × K) : a (a.jetMap B f s x) = x.2.2 := by
   simp [jetMap_apply, hf.apply_eq_zero, (contactPairing_eq_iff.1 (hs x.2.1)).2,
     h.apply_reebVector]
 
 /-- The one-jet normal form of an isotropic map carries the contact pairing to the projection
-`(q, p, z) ↦ (p, z)`. -/
+$`(q, p, z) \mapsto (p, z)`. -/
 theorem IsIsotropic.contactPairing_jetMap [FiniteDimensional K V] (hB : B.IsAlt)
     (h : a.IsContact B) (hf : a.IsIsotropic B f) (x : U × Module.Dual K U × K) :
     a.contactPairing B f (a.jetMap B f s x) = x.2 := by
@@ -369,9 +382,9 @@ theorem IsIsotropic.contactPairing_jetMap [FiniteDimensional K V] (hB : B.IsAlt)
   · simp [h.apply_reebVector_right hB]
   · simp [h.apply_reebVector]
 
-/-- **The one-jet normal form of an isotropic map pulls `B` back to `dq ∧ dp`.** The Reeb vector
-is `B`-orthogonal to everything, `B (f u) (s p) = p u`, and the correction `ℓ` cancels the values
-`B (s p) (s p')`. -/
+/-- *The one-jet normal form of an isotropic map pulls {lean}`B` back to $`dq \land dp`.* The Reeb
+vector is {lean}`B`-orthogonal to everything, $`B(f(u), s(p)) = p(u)`, and the correction
+$`\mathcal{l}` cancels the values $`B(s(p), s(p'))`. -/
 theorem IsIsotropic.apply_jetMap_jetMap [FiniteDimensional K V] [NeZero (2 : K)] (hB : B.IsAlt)
     (h : a.IsContact B) (hf : a.IsIsotropic B f) (x y : U × Module.Dual K U × K) :
     B (a.jetMap B f s x) (a.jetMap B f s y) = jetContactBilinForm K U x y := by
@@ -388,7 +401,7 @@ theorem IsIsotropic.apply_jetMap_jetMap [FiniteDimensional K V] [NeZero (2 : K)]
   linear_combination (2 : K)⁻¹ * hβ - B (s x.2.1) (s y.2.1) * h2
 
 /-- The one-jet normal form of an isotropic map is injective: the contact pairing recovers
-`(p, z)`, and then `f` recovers `q`. -/
+$`(p, z)`, and then {lean}`f` recovers $`q`. -/
 theorem IsIsotropic.injective_jetMap [FiniteDimensional K V] (hB : B.IsAlt) (h : a.IsContact B)
     (hf : a.IsIsotropic B f) : Function.Injective (a.jetMap B f s) := by
   refine (injective_iff_map_eq_zero _).2 fun x hx ↦ ?_
@@ -399,7 +412,7 @@ theorem IsIsotropic.injective_jetMap [FiniteDimensional K V] (hB : B.IsAlt) (h :
   have hq : f q = 0 := by simpa using hx
   simp [hf.injective (hq.trans (map_zero f).symm)]
 
-/-- The one-jet normal form of a Legendrian map is a linear isomorphism onto `V`. -/
+/-- The one-jet normal form of a Legendrian map is a linear isomorphism onto {lean}`V`. -/
 theorem IsLegendrian.bijective_jetMap (hB : B.IsAlt) (h : a.IsContact B)
     (hf : a.IsLegendrian B f) : Function.Bijective (a.jetMap B f s) := by
   have := hf.finiteDimensional
@@ -411,11 +424,11 @@ end JetMap
 
 /-! ### The normal form -/
 
-/-- **Linear normal form along a Legendrian subspace.** If `a` is contact for an alternating form
-`B` on a finite-dimensional space `V` and `f : U → V` is Legendrian, there is a linear
-equivalence `e : U × U^* × K ≃ V` which restricts to `f` on the zero section `U × {0} × {0}`,
-pulls `a` back to `dz` and pulls `B` back to `dq ∧ dp`. One such equivalence is the explicit
-`Module.Dual.jetMap`. -/
+/-- *Linear normal form along a Legendrian subspace.* If {lean}`a` is contact for an alternating
+form {lean}`B` on a finite-dimensional space {lean}`V` and $`f : U \to V` is Legendrian, there is a
+linear equivalence $`e : U \times U^* \times K \simeq V` which restricts to {lean}`f` on the zero
+section $`U \times \{0\} \times \{0\}`, pulls {lean}`a` back to $`dz` and pulls {lean}`B` back to
+$`dq \land dp`. One such equivalence is the explicit {name}`Module.Dual.jetMap`. -/
 theorem IsLegendrian.exists_linearEquiv_jetContact [NeZero (2 : K)] (hB : B.IsAlt)
     (h : a.IsContact B) (hf : a.IsLegendrian B f) :
     ∃ e : (U × Module.Dual K U × K) ≃ₗ[K] V,
@@ -431,10 +444,10 @@ theorem IsLegendrian.exists_linearEquiv_jetContact [NeZero (2 : K)] (hB : B.IsAl
   · simpa using hf.toIsIsotropic.apply_jetMap hs h x
   · simpa using hf.toIsIsotropic.apply_jetMap_jetMap hs hB h x y
 
-/-- **Legendrian maps are those with one-jet coordinates.** For a contact covector `a` of an
-alternating form `B` on a finite-dimensional space, a linear map `f` is Legendrian exactly when
-some linear equivalence `e : U × U^* × K ≃ V` restricts to `f` on the zero section, pulls `a`
-back to `dz` and pulls `B` back to `dq ∧ dp`. -/
+/-- *Legendrian maps are those with one-jet coordinates.* For a contact covector {lean}`a` of an
+alternating form {lean}`B` on a finite-dimensional space, a linear map {lean}`f` is Legendrian
+exactly when some linear equivalence $`e : U \times U^* \times K \simeq V` restricts to {lean}`f` on
+the zero section, pulls {lean}`a` back to $`dz` and pulls {lean}`B` back to $`dq \land dp`. -/
 theorem isLegendrian_iff_exists_linearEquiv_jetContact [NeZero (2 : K)] [FiniteDimensional K V]
     (hB : B.IsAlt) (h : a.IsContact B) :
     a.IsLegendrian B f ↔ ∃ e : (U × Module.Dual K U × K) ≃ₗ[K] V,
@@ -454,9 +467,10 @@ theorem isLegendrian_iff_exists_linearEquiv_jetContact [NeZero (2 : K)] [FiniteD
 
 /-! ### Properties of every normal form -/
 
-/-- **A one-jet normal form identifies the contact pairing with the projection** `(q, p, z) ↦
-(p, z)`. So the normal map it induces on `V / f(U)` is the canonical identification
-`[v] ↦ (B (f ·) v, a v)` with `U^* × K`, whichever normal form is chosen. -/
+/-- *A one-jet normal form identifies the contact pairing with the projection*
+$`(q, p, z) \mapsto (p, z)`. So the normal map it induces on $`V / f(U)` is the canonical
+identification $`[v] \mapsto (B (f \cdot) v, a v)` with $`U^* \times K`, whichever normal form is
+chosen. -/
 theorem contactPairing_apply_eq_snd {e : U × Module.Dual K U × K →ₗ[K] V}
     (he : e ∘ₗ LinearMap.inl K U _ = f) (ha : a ∘ₗ e = jetContactCovector K U)
     (hB' : B.compl₁₂ e e = jetContactBilinForm K U) (x : U × Module.Dual K U × K) :
@@ -466,7 +480,7 @@ theorem contactPairing_apply_eq_snd {e : U × Module.Dual K U × K →ₗ[K] V}
   · simpa [Prod.mk_zero_zero] using LinearMap.congr_fun₂ hB' (u, 0, 0) x
   · simpa using LinearMap.congr_fun ha x
 
-/-- **A one-jet normal form sends `∂_z` to the Reeb vector.** -/
+/-- *A one-jet normal form sends $`\partial_z` to the Reeb vector.* -/
 theorem apply_eq_reebVector_of_jetContact [FiniteDimensional K V]
     (e : (U × Module.Dual K U × K) ≃ₗ[K] V)
     (ha : a ∘ₗ e.toLinearMap = jetContactCovector K U)
@@ -483,11 +497,12 @@ theorem apply_eq_reebVector_of_jetContact [FiniteDimensional K V]
   rw [ha, hB', reebVector_jetContactCovector] at hr
   rw [hr, e.apply_symm_apply]
 
-/-- **One-jet normal forms are unique up to symmetric shears.** Two linear equivalences
-`e, e' : U × U^* × K ≃ V` restricting to the same `f` on the zero section and pulling `a` back
-to `dz` and `B` back to `dq ∧ dp` differ by a shear `(q, p, z) ↦ (q + S p, p, z)`, where
-`S : U^* → U` is symmetric, `p' (S p) = p (S p')`. The image of `{0} × U^* × {0}` under a normal
-form is a Lagrangian complement of `f(U)` in `ker a`, and `S` records the change of complement. -/
+/-- *One-jet normal forms are unique up to symmetric shears.* Two linear equivalences
+$`e, e' : U \times U^* \times K \simeq V` restricting to the same {lean}`f` on the zero section and
+pulling {lean}`a` back to $`dz` and {lean}`B` back to $`dq \land dp` differ by a shear
+$`(q, p, z) \mapsto (q + S p, p, z)`, where $`S : U^* \to U` is symmetric, $`p'(S(p)) = p(S(p'))`.
+The image of $`\{0\} \times U^* \times \{0\}` under a normal form is a Lagrangian complement of
+$`f(U)` in $`\ker a`, and $`S` records the change of complement. -/
 theorem exists_symm_apply_eq_of_jetContact [FiniteDimensional K V]
     {e e' : (U × Module.Dual K U × K) ≃ₗ[K] V}
     (he : e.toLinearMap ∘ₗ LinearMap.inl K U _ = f)

@@ -10,55 +10,65 @@ import Mathlib.Analysis.Calculus.Deriv.Linear
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import TauCeti.Geometry.Manifold.Algebra.LieGroup
 import TauCeti.Geometry.Manifold.Immersion.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus knots
 
-For coprime integers `p` and `q`, the **`(p, q)` torus knot** is the curve
-`z ↦ (zᵖ, z^q) / √2` in the unit sphere `S³` of `ℂ² = ℝ⁴`: as `z` runs once around the circle,
-the first coordinate winds `p` times around the origin and the second `q` times. It lies on the
-Clifford torus `|z| = |w| = 1 / √2`, along which the two solid tori `|z| ≤ |w|` and `|w| ≤ |z|` of
-the genus-one Heegaard splitting of `S³` meet. The `(2, 3)` torus knot is the right-handed trefoil.
+For coprime integers $`p` and $`q`, the *$`(p, q)` torus knot* is the curve
+$`z \mapsto (z^p, z^q) / \sqrt{2}` in the unit sphere $`S^3` of $`\mathbb{C}^2 = \mathbb{R}^4`: as
+$`z` runs once around the circle, the first coordinate winds $`p` times around the origin and the
+second $`q` times. It lies on the Clifford torus $`|z| = |w| = 1 / \sqrt{2}`, along which the two
+solid tori $`|z| \le |w|` and $`|w| \le |z|` of the genus-one Heegaard splitting of $`S^3` meet. The
+$`(2, 3)` torus knot is the right-handed trefoil.
 
-Torus knots are the first explicit family of knots in `S³` beyond the unknot, and this file gives
-them as smooth circle presentations (`TauCeti.SmoothCircleEmbedding`), in the same ambient sphere
-`S³ ⊆ ℝ⁴` as the unknot (`TauCeti.unknot`) and with the coordinates `(z, w) ↦ (Re z, Im z, Re w,
-Im w)` of `TauCeti.complexProdToEuclideanFour`. The curve is smooth since the integer powers of the
-circle are. It is injective since `zᵖ = wᵖ` and `z^q = w^q` force `z = w` when `p` and `q` are
-coprime. It is an immersion since the lift `t ↦ (exp (p t i), exp (q t i)) / √2` of the curve to
-`ℝ` has derivative `(p i exp (p t i), q i exp (q t i)) / √2`, which is nonzero because `p` and `q`
-are not both zero. The circle being compact, an injective immersion of it is an embedding.
+Torus knots are the first explicit family of knots in $`S^3` beyond the unknot, and this file gives
+them as smooth circle presentations ({name}`TauCeti.SmoothCircleEmbedding`), in the same ambient
+sphere $`S^3 \subseteq \mathbb{R}^4` as the unknot ({name}`TauCeti.unknot`) and with the coordinates
+$`(z, w) \mapsto (\operatorname{Re} z, \operatorname{Im} z, \operatorname{Re} w, \operatorname{Im} w)`
+of {name}`TauCeti.complexProdToEuclideanFour`. The curve is smooth since the integer powers of the
+circle are. It is injective since $`z^p = w^p` and $`z^q = w^q` force $`z = w` when $`p` and $`q`
+are coprime. It is an immersion since the lift $`t \mapsto (\exp(p t i), \exp(q t i)) / \sqrt{2}` of
+the curve to $`\mathbb{R}` has derivative $`(p i \exp(p t i), q i \exp(q t i)) / \sqrt{2}`, which is
+nonzero because $`p` and $`q` are not both zero. The circle being compact, an injective immersion of
+it is an embedding.
 
 The three symmetries of the family are ambient isometries or reparametrizations, recorded here
 exactly:
 
-* reversing the orientation of the `(p, q)` torus knot gives the `(-p, -q)` torus knot;
-* its mirror image (`TauCeti.SmoothCircleEmbedding.mirror`, which conjugates the second complex
-  coordinate) is the `(p, -q)` torus knot;
-* exchanging the two complex coordinates of `ℂ²`, an isometry of `S³` which permutes the real
-  coordinates of `ℝ⁴` evenly and so preserves orientation, carries it to the `(q, p)` torus knot.
+* reversing the orientation of the $`(p, q)` torus knot gives the $`(-p, -q)` torus knot;
+* its mirror image ({name}`TauCeti.SmoothCircleEmbedding.mirror`, which conjugates the second
+  complex coordinate) is the $`(p, -q)` torus knot;
+* exchanging the two complex coordinates of $`\mathbb{C}^2`, an isometry of $`S^3` which permutes
+  the real coordinates of $`\mathbb{R}^4` evenly and so preserves orientation, carries it to the
+  $`(q, p)` torus knot.
 
-That a torus knot with `|p| ≤ 1` or `|q| ≤ 1` is unknotted, and that the others are knotted, is not
-formalized here.
+That a torus knot with $`|p| \le 1` or $`|q| \le 1` is unknotted, and that the others are knotted,
+is not formalized here.
 
 ## Main definitions
 
-* `TauCeti.torusKnot p q h`: the `(p, q)` torus knot in `S³`, for coprime integers `p` and `q`.
-* `TauCeti.rightHandedTrefoil`: the right-handed trefoil, the `(2, 3)` torus knot.
+* {forward_lean}`TauCeti.torusKnot p q h`: the $`(p, q)` torus knot in $`S^3`, for coprime integers
+  $`p` and $`q`.
+* {forward}`TauCeti.rightHandedTrefoil`: the right-handed trefoil, the $`(2, 3)` torus knot.
 
 ## Main results
 
-* `TauCeti.coe_torusKnot_apply`: the torus knot sends `z` to `(zᵖ, z^q) / √2`.
-* `TauCeti.norm_fst_complexProdToEuclideanFour_symm_torusKnot`,
-  `TauCeti.norm_snd_complexProdToEuclideanFour_symm_torusKnot`: it lies on the Clifford torus.
-* `TauCeti.reverse_torusKnot`, `TauCeti.mirror_torusKnot`,
-  `TauCeti.transDiffeomorph_torusKnot_withLpProdComm`: reversal, mirror image and the exchange of
-  the complex coordinates act on the torus knots by `(p, q) ↦ (-p, -q)`, `(p, -q)` and `(q, p)`.
+* {forward}`TauCeti.coe_torusKnot_apply`: the torus knot sends $`z` to $`(z^p, z^q) / \sqrt{2}`.
+* {forward}`TauCeti.norm_fst_complexProdToEuclideanFour_symm_torusKnot`,
+  {forward}`TauCeti.norm_snd_complexProdToEuclideanFour_symm_torusKnot`: it lies on the Clifford
+  torus.
+* {forward}`TauCeti.reverse_torusKnot`, {forward}`TauCeti.mirror_torusKnot`,
+  {forward}`TauCeti.transDiffeomorph_torusKnot_withLpProdComm`: reversal, mirror image and the
+  exchange of the complex coordinates act on the torus knots by $`(p, q) \mapsto (-p, -q)`,
+  $`(p, -q)` and $`(q, p)`.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Chapter 3, Section C (torus knots).
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Chapter 3, Section C (torus knots).
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1
   (torus knots, the mirror image and the reverse of a knot).
 -/
 
@@ -73,10 +83,12 @@ namespace TauCeti
 
 attribute [local instance] finrank_euclideanSpace_fin_succ_fact finrank_real_complex_fact'
 
-/-! ### The curve in `ℝ⁴` -/
+/-! ### The curve in $`\mathbb{R}^4` -/
 
-/-- The real-linear map `(a, b) ↦ (Re a, Im a, Re b, Im b) / √2` from `ℂ × ℂ` to `ℝ⁴`, which
-carries the product `S¹ × S¹` of unit circles onto the Clifford torus of the unit sphere. -/
+/-- The real-linear map
+$`(a, b) \mapsto (\operatorname{Re} a, \operatorname{Im} a, \operatorname{Re} b, \operatorname{Im} b) / \sqrt{2}`
+from $`\mathbb{C} \times \mathbb{C}` to $`\mathbb{R}^4`, which carries the product $`S^1 \times S^1`
+of unit circles onto the Clifford torus of the unit sphere. -/
 private def cliffordScale : ℂ × ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4) :=
   ((√2)⁻¹ : ℝ) • ((complexProdToEuclideanFour.toContinuousLinearEquiv :
       WithLp 2 (ℂ × ℂ) →L[ℝ] EuclideanSpace ℝ (Fin 4)).comp
@@ -92,7 +104,8 @@ private theorem cliffordScale_injective : Injective cliffordScale := by
   exact WithLp.toLp_injective 2 <| complexProdToEuclideanFour.injective <|
     smul_right_injective _ (inv_ne_zero (Real.sqrt_ne_zero'.2 two_pos)) hxy
 
-/-- The `(p, q)` torus curve `z ↦ (zᵖ, z^q) / √2` of the circle, read in `ℝ⁴`. -/
+/-- The $`(p, q)` torus curve $`z \mapsto (z^p, z^q) / \sqrt{2}` of the circle, read in
+$`\mathbb{R}^4`. -/
 private def torusKnotMap (p q : ℤ) (z : Circle) : EuclideanSpace ℝ (Fin 4) :=
   cliffordScale (((z ^ p : Circle) : ℂ), ((z ^ q : Circle) : ℂ))
 
@@ -109,8 +122,8 @@ private theorem contMDiff_torusKnotMap (p q : ℤ) :
     contMDiff_coe_sphere.comp (contMDiff_zpow k)
   exact cliffordScale.contDiff.contMDiff.comp ((hpow p).prodMk_space (hpow q))
 
-/-- Coprime exponents separate the points of the circle: `zᵖ = wᵖ` and `z^q = w^q` force
-`z = w`. -/
+/-- Coprime exponents separate the points of the circle: $`z^p = w^p` and $`z^q = w^q` force
+$`z = w`. -/
 private theorem torusKnotMap_injective {p q : ℤ} (h : IsCoprime p q) :
     Injective (torusKnotMap p q) := by
   intro z w hzw
@@ -120,8 +133,8 @@ private theorem torusKnotMap_injective {p q : ℤ} (h : IsCoprime p q) :
       by rw [div_zpow, Circle.coe_inj.1 hq, div_self']⟩
   rwa [Int.isCoprime_iff_gcd_eq_one.1 h, pow_one, div_eq_one] at hgcd
 
-/-- The lift `t ↦ (exp (p t i), exp (q t i)) / √2` of the torus curve along `Circle.exp` has the
-derivative `(p i exp (p t i), q i exp (q t i)) / √2`. -/
+/-- The lift $`t \mapsto (\exp(p t i), \exp(q t i)) / \sqrt{2}` of the torus curve along
+{name}`Circle.exp` has the derivative $`(p i \exp(p t i), q i \exp(q t i)) / \sqrt{2}`. -/
 private theorem hasDerivAt_torusKnotMap_comp_circleExp (p q : ℤ) (t : ℝ) :
     HasDerivAt (torusKnotMap p q ∘ Circle.exp)
       (cliffordScale (Complex.exp (p * (t * Complex.I)) * (p * Complex.I),
@@ -137,8 +150,8 @@ private theorem hasDerivAt_torusKnotMap_comp_circleExp (p q : ℤ) (t : ℝ) :
   rw [hfun]
   exact cliffordScale.hasFDerivAt.comp_hasDerivAt t ((hexp p).prodMk (hexp q))
 
-/-- The torus curve has nonzero speed: its lift along `Circle.exp` has nonzero derivative, since
-`p` and `q` are not both zero. -/
+/-- The torus curve has nonzero speed: its lift along {name}`Circle.exp` has nonzero derivative,
+since {lean}`p` and {lean}`q` are not both zero. -/
 private theorem deriv_torusKnotMap_comp_circleExp_ne_zero {p q : ℤ} (h : IsCoprime p q)
     (t : ℝ) : deriv (torusKnotMap p q ∘ Circle.exp) t ≠ 0 := by
   rw [(hasDerivAt_torusKnotMap_comp_circleExp p q t).deriv, ← map_zero cliffordScale,
@@ -149,7 +162,7 @@ private theorem deriv_torusKnotMap_comp_circleExp_ne_zero {p q : ℤ} (h : IsCop
     or_false] at hp hq
   rwa [hp, hq] at h
 
-/-- The torus curve, as a map into the unit sphere of `ℝ⁴`. -/
+/-- The torus curve, as a map into the unit sphere of $`\mathbb{R}^4`. -/
 private def torusKnotSphereMap (p q : ℤ) (z : Circle) : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
   ⟨torusKnotMap p q z, mem_sphere_zero_iff_norm.2 (norm_torusKnotMap p q z)⟩
 
@@ -176,9 +189,9 @@ private theorem isSmoothEmbedding_torusKnotSphereMap {p q : ℤ} (h : IsCoprime 
 
 /-! ### Torus knots -/
 
-/-- The **`(p, q)` torus knot** in `S³`, for coprime integers `p` and `q`: the smooth embedding
-`z ↦ (zᵖ, z^q) / √2` of the circle into the unit sphere of `ℂ² = ℝ⁴`, which lies on the Clifford
-torus `|z| = |w| = 1 / √2`. -/
+/-- The *$`(p, q)` torus knot* in $`S^3`, for coprime integers {lean}`p` and {lean}`q`: the smooth
+embedding $`z \mapsto (z^p, z^q) / \sqrt{2}` of the circle into the unit sphere of
+$`\mathbb{C}^2 = \mathbb{R}^4`, which lies on the Clifford torus $`|z| = |w| = 1 / \sqrt{2}`. -/
 def torusKnot (p q : ℤ) (h : IsCoprime p q) :
     SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :=
   SmoothEmbedding.ofIsSmoothEmbedding (torusKnotSphereMap p q)
@@ -186,8 +199,10 @@ def torusKnot (p q : ℤ) (h : IsCoprime p q) :
 
 variable {p q : ℤ} (h : IsCoprime p q)
 
-/-- The `(p, q)` torus knot sends a point `z` of the circle to `(zᵖ, z^q) / √2`, in the real
-coordinates `(Re z, Im z, Re w, Im w)` of `ℝ⁴`. -/
+/-- The $`(p, q)` torus knot sends a point {lean}`z` of the circle to $`(z^p, z^q) / \sqrt{2}`, in
+the real coordinates
+$`(\operatorname{Re} z, \operatorname{Im} z, \operatorname{Re} w, \operatorname{Im} w)` of
+$`\mathbb{R}^4`. -/
 @[simp]
 theorem coe_torusKnot_apply (z : Circle) :
     (torusKnot p q h z : EuclideanSpace ℝ (Fin 4)) =
@@ -195,34 +210,35 @@ theorem coe_torusKnot_apply (z : Circle) :
   rw [torusKnot, SmoothEmbedding.ofIsSmoothEmbedding_apply]
   simp only [torusKnotSphereMap, torusKnotMap, cliffordScale_apply, Circle.coe_zpow]
 
-/-- In the complex coordinates of `ℂ²`, the `(p, q)` torus knot sends `z` to `(zᵖ, z^q) / √2`. -/
+/-- In the complex coordinates of $`\mathbb{C}^2`, the $`(p, q)` torus knot sends {lean}`z` to
+$`(z^p, z^q) / \sqrt{2}`. -/
 theorem complexProdToEuclideanFour_symm_torusKnot (z : Circle) :
     complexProdToEuclideanFour.symm (torusKnot p q h z) =
       ((√2)⁻¹ : ℝ) • WithLp.toLp 2 ((z : ℂ) ^ p, (z : ℂ) ^ q) := by
   rw [coe_torusKnot_apply, map_smul, LinearIsometryEquiv.symm_apply_apply]
 
-/-- The first complex coordinate of a point of a torus knot has absolute value `1 / √2`. -/
+/-- The first complex coordinate of a point of a torus knot has absolute value $`1 / \sqrt{2}`. -/
 theorem norm_fst_complexProdToEuclideanFour_symm_torusKnot (z : Circle) :
     ‖(complexProdToEuclideanFour.symm (torusKnot p q h z)).fst‖ = (√2)⁻¹ := by
   simp
 
-/-- The second complex coordinate of a point of a torus knot has absolute value `1 / √2`. Together
-with `TauCeti.norm_fst_complexProdToEuclideanFour_symm_torusKnot`, this says that a torus knot lies
-on the Clifford torus. -/
+/-- The second complex coordinate of a point of a torus knot has absolute value $`1 / \sqrt{2}`.
+Together with {name}`TauCeti.norm_fst_complexProdToEuclideanFour_symm_torusKnot`, this says that a
+torus knot lies on the Clifford torus. -/
 theorem norm_snd_complexProdToEuclideanFour_symm_torusKnot (z : Circle) :
     ‖(complexProdToEuclideanFour.symm (torusKnot p q h z)).snd‖ = (√2)⁻¹ := by
   simp
 
-/-- Reversing the orientation of the `(p, q)` torus knot gives the `(-p, -q)` torus knot. -/
+/-- Reversing the orientation of the $`(p, q)` torus knot gives the $`(-p, -q)` torus knot. -/
 @[simp]
 theorem reverse_torusKnot : (torusKnot p q h).reverse = torusKnot (-p) (-q) h.neg_neg :=
   SmoothEmbedding.ext fun z ↦ Subtype.ext <| by
     simp only [SmoothCircleEmbedding.reverse_apply, coe_torusKnot_apply, Circle.coe_inv,
       inv_zpow']
 
-/-- The mirror image of the `(p, q)` torus knot is the `(p, -q)` torus knot: the reflection
-defining the mirror image conjugates the second complex coordinate, and `conj (z^q) = z^(-q)` on
-the circle. -/
+/-- The mirror image of the $`(p, q)` torus knot is the $`(p, -q)` torus knot: the reflection
+defining the mirror image conjugates the second complex coordinate, and
+$`\operatorname{conj}(z^q) = z^{-q}` on the circle. -/
 @[simp]
 theorem mirror_torusKnot : (torusKnot p q h).mirror = torusKnot p (-q) h.neg_right :=
   SmoothEmbedding.ext fun z ↦ Subtype.ext <| by
@@ -230,8 +246,8 @@ theorem mirror_torusKnot : (torusKnot p q h).mirror = torusKnot p (-q) h.neg_rig
       congrArg (fun v ↦ ((√2)⁻¹ : ℝ) • v)
         (mirror_reflection_complexProdToEuclideanFour ((z : ℂ) ^ p) ((z : ℂ) ^ q))
 
-/-- Exchanging the two complex coordinates of `ℂ² = ℝ⁴`, an isometry of `S³`, carries the
-`(p, q)` torus knot to the `(q, p)` torus knot. -/
+/-- Exchanging the two complex coordinates of $`\mathbb{C}^2 = \mathbb{R}^4`, an isometry of $`S^3`,
+carries the $`(p, q)` torus knot to the $`(q, p)` torus knot. -/
 theorem transDiffeomorph_torusKnot_withLpProdComm :
     SmoothEmbedding.transDiffeomorph (torusKnot p q h)
         ((complexProdToEuclideanFour.symm.trans
@@ -243,13 +259,13 @@ theorem transDiffeomorph_torusKnot_withLpProdComm :
 
 /-! ### The right-handed trefoil -/
 
-/-- The **right-handed trefoil**: the `(2, 3)` torus knot `z ↦ (z², z³) / √2` in `S³` with its
-standard orientation from `ℂ²`. Its mirror image is the left-handed `(2, -3)` torus knot
-(`TauCeti.mirror_torusKnot`). -/
+/-- The *right-handed trefoil*: the $`(2, 3)` torus knot $`z \mapsto (z^2, z^3) / \sqrt{2}` in
+$`S^3` with its standard orientation from $`\mathbb{C}^2`. Its mirror image is the left-handed
+$`(2, -3)` torus knot ({name}`TauCeti.mirror_torusKnot`). -/
 def rightHandedTrefoil : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :=
   torusKnot 2 3 (Int.isCoprime_iff_gcd_eq_one.2 rfl)
 
-/-- The right-handed trefoil is the `(2, 3)` torus knot. -/
+/-- The right-handed trefoil is the $`(2, 3)` torus knot. -/
 theorem rightHandedTrefoil_eq_torusKnot :
     rightHandedTrefoil = torusKnot 2 3 (Int.isCoprime_iff_gcd_eq_one.2 rfl) :=
   (rfl)

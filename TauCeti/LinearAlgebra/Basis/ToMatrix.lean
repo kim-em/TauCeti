@@ -8,34 +8,40 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.RingTheory.Localization.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate matrix of a family as a linear map
 
-For a basis `b` of `M` indexed by a finite type `ι` and a finite family `y : κ → M`, the matrix
-`b.toMatrix y` has the coordinates of `y a` as its `a`-th column. Multiplying a coefficient vector
-`c : κ → R` by it gives the coordinates of the linear combination `∑ a, c a • y a`. So the kernel of
-the matrix is the space of linear relations among the `y a`, and, over a field, its rows are
-linearly independent exactly when the `y a` span `M`.
+For a basis $`b` of $`M` indexed by a finite type $`\iota` and a finite family $`y : \kappa \to M`,
+the matrix {name}`Module.Basis.toMatrix` applied to $`b` and $`y` has the coordinates of $`y(a)` as
+its $`a`-th column. Multiplying a coefficient vector $`c : \kappa \to R` by it gives the coordinates
+of the linear combination $`\sum_a c(a) \cdot y(a)`. So the kernel of the matrix is the space of
+linear relations among the $`y(a)`, and, over a field, its rows are linearly independent exactly
+when the $`y(a)` span $`M`.
 
 This identifies the relations among finitely many vectors of a finite-dimensional space with the
 solutions of a linear system whose rows are independent precisely in the spanning case, the
 situation in which lattices of integral relations have a covolume formula. Localizing the scalars
-of `b` maps the entries of the coordinate matrix to the localized ring, so integral coordinates
+of $`b` maps the entries of the coordinate matrix to the localized ring, so integral coordinates
 can be computed in the localized basis.
 
 ## Main results
 
-* `Module.Basis.isUnit_toMatrix_map`: a change of basis matrix stays invertible after a ring
-  homomorphism.
-* `Module.Basis.mulVecLin_toMatrix`: multiplication by `b.toMatrix y` is the linear combination
-  map of `y` followed by the coordinates in `b`.
-* `Module.Basis.ker_mulVecLin_toMatrix`: its kernel is the space of linear relations among `y`.
-* `Module.Basis.range_mulVecLin_toMatrix`: its range is the image of the span of `y` in
+* {forward}`Module.Basis.isUnit_toMatrix_map`: a change of basis matrix stays invertible after a
+  ring homomorphism.
+* {forward}`Module.Basis.mulVecLin_toMatrix`: multiplication by {name}`Module.Basis.toMatrix`
+  applied to $`b` and $`y` is the linear combination map of $`y` followed by the coordinates in
+  $`b`.
+* {forward}`Module.Basis.ker_mulVecLin_toMatrix`: its kernel is the space of linear relations among
+  $`y`.
+* {forward}`Module.Basis.range_mulVecLin_toMatrix`: its range is the image of the span of $`y` in
   coordinates.
-* `Module.Basis.linearIndependent_row_toMatrix_iff`: over a field, its rows are linearly
-  independent if and only if `y` spans `M`.
-* `Module.Basis.toMatrix_localizationLocalization`: coordinates in a localized basis.
+* {forward}`Module.Basis.linearIndependent_row_toMatrix_iff`: over a field, its rows are linearly
+  independent if and only if $`y` spans $`M`.
+* {forward}`Module.Basis.toMatrix_localizationLocalization`: coordinates in a localized basis.
 -/
 
 public section
@@ -50,7 +56,7 @@ section CommSemiring
 
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- A change of basis matrix stays invertible after any ring homomorphism `f`. -/
+/-- A change of basis matrix stays invertible after any ring homomorphism {lean}`f`. -/
 theorem isUnit_toMatrix_map {A : Type*} [Semiring A] [Fintype ι] [DecidableEq ι]
     (b b' : Basis ι R M) (f : R →+* A) : IsUnit ((b.toMatrix b').map f) :=
   (Units.isUnit ⟨b.toMatrix b', b'.toMatrix b, b.toMatrix_mul_toMatrix_flip b',
@@ -62,8 +68,8 @@ section CommRing
 
 variable [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- The coordinates of a family in the basis obtained from `b` by localizing are the coordinates
-in `b`, mapped to the localized scalars. -/
+/-- The coordinates of a family in the basis obtained from {lean}`b` by localizing are the
+coordinates in {lean}`b`, mapped to the localized scalars. -/
 theorem toMatrix_localizationLocalization {A Rₛ Aₛ : Type*} [CommRing A] [Algebra R A]
     [CommRing Rₛ] [Algebra R Rₛ] (S : Submonoid R) [IsLocalization S Rₛ] [CommRing Aₛ]
     [Algebra A Aₛ] [Algebra Rₛ Aₛ] [Algebra R Aₛ] [IsScalarTower R Rₛ Aₛ] [IsScalarTower R A Aₛ]
@@ -75,22 +81,22 @@ theorem toMatrix_localizationLocalization {A Rₛ Aₛ : Type*} [CommRing A] [Al
 
 variable [Finite ι] [Fintype κ]
 
-/-- Multiplication by the coordinate matrix `b.toMatrix y` sends a coefficient vector `c` to the
-coordinates in `b` of the linear combination `∑ a, c a • y a`. -/
+/-- Multiplication by the coordinate matrix {lean}`b.toMatrix y` sends a coefficient vector $`c` to
+the coordinates in {lean}`b` of the linear combination $`\sum_a c(a) \cdot y(a)`. -/
 theorem mulVecLin_toMatrix (b : Basis ι R M) (y : κ → M) :
     (b.toMatrix y).mulVecLin = b.equivFun.toLinearMap ∘ₗ Fintype.linearCombination R y := by
   ext c i
   simp [mulVec, dotProduct, toMatrix_apply, Fintype.linearCombination_apply, mul_comm]
 
-/-- The kernel of the coordinate matrix `b.toMatrix y` is the space of linear relations among
-the vectors `y a`. -/
+/-- The kernel of the coordinate matrix {lean}`b.toMatrix y` is the space of linear relations among
+the vectors $`y(a)`. -/
 @[simp]
 theorem ker_mulVecLin_toMatrix (b : Basis ι R M) (y : κ → M) :
     LinearMap.ker (b.toMatrix y).mulVecLin = LinearMap.ker (Fintype.linearCombination R y) := by
   rw [mulVecLin_toMatrix, LinearEquiv.ker_comp]
 
-/-- The range of multiplication by the coordinate matrix `b.toMatrix y` is the image of the span
-of the vectors `y a` under the coordinate isomorphism of `b`. -/
+/-- The range of multiplication by the coordinate matrix {lean}`b.toMatrix y` is the image of the
+span of the vectors $`y(a)` under the coordinate isomorphism of {lean}`b`. -/
 theorem range_mulVecLin_toMatrix (b : Basis ι R M) (y : κ → M) :
     LinearMap.range (b.toMatrix y).mulVecLin =
       (span R (Set.range y)).map b.equivFun.toLinearMap := by
@@ -98,8 +104,8 @@ theorem range_mulVecLin_toMatrix (b : Basis ι R M) (y : κ → M) :
 
 end CommRing
 
-/-- Over a field, the rows of the coordinate matrix `b.toMatrix y` are linearly independent if and
-only if the vectors `y a` span the whole space. -/
+/-- Over a field, the rows of the coordinate matrix {lean}`b.toMatrix y` are linearly independent if
+and only if the vectors $`y(a)` span the whole space. -/
 theorem linearIndependent_row_toMatrix_iff [Finite ι] [Finite κ] [Field R] [AddCommGroup M]
     [Module R M] (b : Basis ι R M) (y : κ → M) :
     LinearIndependent R (b.toMatrix y).row ↔ span R (Set.range y) = ⊤ := by

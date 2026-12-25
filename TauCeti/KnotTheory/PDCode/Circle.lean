@@ -8,30 +8,35 @@ module
 public import TauCeti.KnotTheory.PDCode.Kauffman
 public import TauCeti.KnotTheory.PDCode.Oriented.Component
 public import TauCeti.KnotTheory.PDCode.Planar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining a crossing-free circle to a PD-code
 
-A `PDCode` records components that never visit a crossing by their count.  This file makes the
-corresponding diagram operation explicit: `PDCode.adjoinCircle` adds one disjoint circle without
-changing any crossing data.  The oriented and framed versions also record the orientation and
-relative framing of the new component, and `OrientedPDCode.adjoinCircleCrossingComponentEquiv`
+A {forward_lean (ns := TauCeti.FramedOrientedPDCode)}`PDCode` records components that never visit a
+crossing by their count. This file makes the corresponding diagram operation explicit:
+{forward (full := TauCeti.PDCode.adjoinCircle)}`PDCode.adjoinCircle` adds one disjoint circle
+without changing any crossing data. The oriented and framed versions also record the orientation and
+relative framing of the new component, and
+{forward (full := TauCeti.OrientedPDCode.adjoinCircleCrossingComponentEquiv)}`OrientedPDCode.adjoinCircleCrossingComponentEquiv`
 identifies the crossing-bearing components before and after adjoining a circle.
 
-The component and state-circle formulas make the operation usable in local move calculations.
-For a nonempty diagram, adjoining a circle multiplies the Kauffman bracket by the loop value
-`jonesDelta`; the nonemptiness hypothesis is necessary because the empty code is normalised to
-have bracket one rather than a negative power of the loop value. Crossing-free circles are not
-part of the underlying graph, so adjoining one leaves the graph, its faces and planarity
-unchanged (`TauCeti.PDCode.isPlanar_adjoinCircle_iff`).
+The component and state-circle formulas make the operation usable in local move calculations. For a
+nonempty diagram, adjoining a circle multiplies the Kauffman bracket by the loop value
+{name}`TauCeti.TemperleyLieb.jonesDelta`; the nonemptiness hypothesis is necessary because the empty
+code is normalised to have bracket one rather than a negative power of the loop value. Crossing-free
+circles are not part of the underlying graph, so adjoining one leaves the graph, its faces and
+planarity unchanged ({forward}`TauCeti.PDCode.isPlanar_adjoinCircle_iff`).
 
-`ClaspInsertion` applies to clasps whose arcs meet crossings and does not treat a clasp through a
-crossing-free circle; this file supplies the separate operation of adjoining a disjoint
+The clasp insertion operation applies to clasps whose arcs meet crossings and does not treat a clasp
+through a crossing-free circle; this file supplies the separate operation of adjoining a disjoint
 crossing-free circle, which local move calculations need alongside it.
 
-The PD-code convention follows M. Mastin, *Links and Planar Diagram Codes*, Definitions 2--3.
+The PD-code convention follows M. Mastin, _Links and Planar Diagram Codes_, Definitions 2--3.
 The disjoint-circle Kauffman-bracket relation follows L. H. Kauffman, *State models and the Jones
-polynomial*, and W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997),
+polynomial*, and W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997),
 Chapter 3.
 -/
 
@@ -45,7 +50,7 @@ namespace PDCode
 
 variable {n : ℕ}
 
-/-! ### Unoriented codes -/
+/-! ## Unoriented codes -/
 
 /-- Adjoin one disjoint circle to a PD-code.  The crossing data and all crossing-bearing
 components are unchanged; only the explicit count of crossing-free components increases. -/
@@ -212,8 +217,8 @@ def adjoinCircle (D : OrientedPDCode n) (orientation : Bool) : OrientedPDCode n 
     (OrientedPDCode.adjoinCircle D orientation).writhe = D.writhe := by
   simp [writhe_def]
 
-/-- A code with a crossing-free circle of orientation `o` is obtained by adjoining that circle to
-the code without it. -/
+/-- A code with a crossing-free circle of orientation {lean}`o` is obtained by adjoining that circle
+to the code without it. -/
 theorem exists_eq_adjoinCircle_of_mem {D : OrientedPDCode n} {o : Bool}
     (h : o ∈ D.crossinglessComponents) :
     ∃ D₀ : OrientedPDCode n, D = OrientedPDCode.adjoinCircle D₀ o := by
@@ -290,8 +295,8 @@ representative class. -/
     D.adjoinCircleCrossingComponentEquiv o ⟦h⟧ = ⟦D.adjoinCircleOutgoingEquiv o h⟧ :=
   Equiv.sameCycleQuotientCongr_mk _ _ h
 
-/-- Inverse crossing-component transport across `adjoinCircle` sends each outgoing traversal class
-back to the same representative class. -/
+/-- Inverse crossing-component transport across {name}`adjoinCircle` sends each outgoing traversal
+class back to the same representative class. -/
 @[simp] theorem adjoinCircleCrossingComponentEquiv_symm_mk (D : OrientedPDCode n) (o : Bool)
     (h : {h : Fin (4 * n) // (D.adjoinCircle o).orientation h = true}) :
     (D.adjoinCircleCrossingComponentEquiv o).symm ⟦h⟧ =
@@ -314,7 +319,7 @@ incoming or outgoing. -/
       congr 1)
     x
 
-/-- Inverse crossing-component transport across `adjoinCircle` preserves the crossing-bearing
+/-- Inverse crossing-component transport across {name}`adjoinCircle` preserves the crossing-bearing
 component of every half-edge. -/
 @[simp] theorem adjoinCircleCrossingComponentEquiv_symm_halfEdge (D : OrientedPDCode n) (o : Bool)
     (x : Fin (4 * n)) :

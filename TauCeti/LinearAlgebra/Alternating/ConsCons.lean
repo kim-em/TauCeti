@@ -8,21 +8,24 @@ module
 public import Mathlib.LinearAlgebra.Alternating.Curry
 import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear combinations of the first two arguments of an alternating map
 
-Replacing the first two arguments `p, v` of an alternating map `f` by the linear combinations
-`a p + s v` and `α p + β v` multiplies its value by the determinant `a β - s α` of the
-coefficient matrix (`AlternatingMap.map_cons_cons_add_smul`). This is the two-dimensional case of
-the multiplicativity of the determinant, with the remaining arguments held fixed, as in the
-orientation sign of a rotation in the plane spanned by `p` and `v`. When the second combination
-is instead the last argument, moving it to the second place contributes the sign `(-1)ⁿ` of a
-cycle (`AlternatingMap.map_cons_snoc_add_smul`), and scaling the remaining `n` arguments by `t`
-contributes `tⁿ` (`AlternatingMap.map_cons_snoc_smul_add_smul`).
+Replacing the first two arguments $`p, v` of an alternating map $`f` by the linear combinations
+$`a p + s v` and $`\alpha p + \beta v` multiplies its value by the determinant $`a \beta - s \alpha`
+of the coefficient matrix ({forward}`AlternatingMap.map_cons_cons_add_smul`). This is the
+two-dimensional case of the multiplicativity of the determinant, with the remaining arguments held
+fixed, as in the orientation sign of a rotation in the plane spanned by $`p` and $`v`. When the
+second combination is instead the last argument, moving it to the second place contributes the sign
+$`(-1)^n` of a cycle ({forward}`AlternatingMap.map_cons_snoc_add_smul`), and scaling the remaining
+$`n` arguments by $`t` contributes $`t^n` ({forward}`AlternatingMap.map_cons_snoc_smul_add_smul`).
 
-Exchanging the first argument `x` of `f (Fin.cons x w)` with the argument `y` in slot `i + 1`
-changes the sign of the value (`AlternatingMap.map_cons_update_add`).
+Exchanging the first argument $`x` of $`f(x, w_0, \ldots, w_{n-1})` with the argument $`y` in slot
+$`i + 1` changes the sign of the value ({forward}`AlternatingMap.map_cons_update_add`).
 -/
 
 public section
@@ -30,8 +33,9 @@ public section
 namespace AlternatingMap
 
 open Function in
-/-- Exchanging the first argument of an alternating map with the argument in slot `i + 1` changes
-the sign: `f (x, w with y at i) + f (y, w with x at i) = 0`. -/
+/-- Exchanging the first argument of an alternating map with the argument in slot $`i + 1` changes
+the sign:
+{lean}`f (Fin.cons x (Function.update w i y)) + f (Fin.cons y (Function.update w i x)) = 0`. -/
 theorem map_cons_update_add {R M N : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     [AddCommMonoid N] [Module R N] {n : ℕ} (f : M [⋀^Fin (n + 1)]→ₗ[R] N) (w : Fin n → M)
     (i : Fin n) (x y : M) : f (Fin.cons x (update w i y)) + f (Fin.cons y (update w i x)) = 0 := by
@@ -50,8 +54,8 @@ theorem map_cons_update_add {R M N : Type*} [Semiring R] [AddCommMonoid M] [Modu
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {n : ℕ}
 
-/-- Applying an alternating map to `Fin.cons x (Fin.cons y w)` is applying its double left
-curry at `x` and `y` to `w`. -/
+/-- Applying an alternating map to {forward_lean}`Fin.cons x (Fin.cons y w)` is applying its double
+left curry at {lean}`x` and {lean}`y` to {lean}`w`. -/
 private theorem map_cons_cons_eq_curryLeft_curryLeft (f : M [⋀^Fin (n + 1 + 1)]→ₗ[R] N)
     (x y : M) (w : Fin n → M) :
     f (Fin.cons x (Fin.cons y w)) = (f.curryLeft x).curryLeft y w := by
@@ -59,8 +63,8 @@ private theorem map_cons_cons_eq_curryLeft_curryLeft (f : M [⋀^Fin (n + 1 + 1)
   -- `Matrix.vecCons` is `Fin.cons`.
   rfl
 
-/-- Replacing the first two arguments `p, v` of an alternating map by `a p + s v, α p + β v`
-multiplies its value by the determinant `a β - s α`. -/
+/-- Replacing the first two arguments $`p, v` of an alternating map by
+$`a p + s v, \alpha p + \beta v` multiplies its value by the determinant $`a \beta - s \alpha`. -/
 theorem map_cons_cons_add_smul (f : M [⋀^Fin (n + 1 + 1)]→ₗ[R] N) (p v : M) (w : Fin n → M)
     (a s α β : R) :
     f (Fin.cons (a • p + s • v) (Fin.cons (α • p + β • v) w)) =
@@ -75,9 +79,9 @@ theorem map_cons_cons_add_smul (f : M [⋀^Fin (n + 1 + 1)]→ₗ[R] N) (p v : M
     LinearMap.smul_apply, add_apply, smul_apply, curryLeft_same, zero_apply, smul_zero, hswap]
   module
 
-/-- Replacing the first argument `p` of an alternating map by `a p + s v` and appending
-`α p + β v` after the remaining `n` arguments `w`, in place of `v` in second position, multiplies
-its value by `(-1)ⁿ (a β - s α)`. -/
+/-- Replacing the first argument {lean}`p` of an alternating map by $`a p + s v` and appending
+$`\alpha p + \beta v` after the remaining {lean}`n` arguments {lean}`w`, in place of {lean}`v` in
+second position, multiplies its value by $`(-1)^n (a \beta - s \alpha)`. -/
 theorem map_cons_snoc_add_smul (f : M [⋀^Fin (n + 1 + 1)]→ₗ[R] N) (p v : M) (w : Fin n → M)
     (a s α β : R) :
     f (Fin.cons (a • p + s • v) (Fin.snoc w (α • p + β • v))) =
@@ -88,8 +92,9 @@ theorem map_cons_snoc_add_smul (f : M [⋀^Fin (n + 1 + 1)]→ₗ[R] N) (p v : M
   rw [hins, map_cons_cons_add_smul]
   module
 
-/-- The version of `AlternatingMap.map_cons_snoc_add_smul` in which the remaining `n` arguments
-`w` are also scaled by `t`: the value is multiplied by `(-1)ⁿ tⁿ (a β - s α)`. -/
+/-- The version of {name}`AlternatingMap.map_cons_snoc_add_smul` in which the remaining {lean}`n`
+arguments {lean}`w` are also scaled by {lean}`t`: the value is multiplied by
+$`(-1)^n t^n (a \beta - s \alpha)`. -/
 theorem map_cons_snoc_smul_add_smul (f : M [⋀^Fin (n + 1 + 1)]→ₗ[R] N) (p v : M) (w : Fin n → M)
     (a s α β t : R) :
     f (Fin.cons (a • p + s • v) (Fin.snoc (t • w) (α • p + β • v))) =

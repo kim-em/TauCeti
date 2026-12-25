@@ -8,25 +8,28 @@ module
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 import Mathlib.LinearAlgebra.AffineSpace.Independent
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sum of the coordinates in a basis
 
-For a basis `b`, the linear functional `Module.Basis.sumCoords b` sends a vector to the sum of its
-coordinates. For the standard basis of a monoid algebra this is the augmentation. This file records
-its image and kernel.
+For a basis $`b`, the linear functional {name}`Module.Basis.sumCoords` of $`b` sends a vector to the
+sum of its coordinates. For the standard basis of a monoid algebra this is the augmentation. This
+file records its image and kernel.
 
 ## Main statements
 
-* `Module.Basis.sumCoords_surjective`: the coordinate sum is surjective when the index type is
-  nonempty.
-* `Module.Basis.exists_repr_ne_of_ne_zero_of_sumCoords_eq_zero`: a nonzero vector whose
+* {forward}`Module.Basis.sumCoords_surjective`: the coordinate sum is surjective when the index type
+  is nonempty.
+* {forward}`Module.Basis.exists_repr_ne_of_ne_zero_of_sumCoords_eq_zero`: a nonzero vector whose
   coordinates sum to zero has two distinct coordinates, if the number of basis vectors is a
   regular element of the scalars.
-* `Module.Basis.ker_sumCoords_eq_span`: the kernel of the coordinate sum is spanned by the
+* {forward}`Module.Basis.ker_sumCoords_eq_span`: the kernel of the coordinate sum is spanned by the
   differences of the basis vectors from a fixed one.
-* `Module.Basis.sumCoordsKerBasis`: omitting the zero difference gives a basis of the kernel
-  over any ring.
+* {forward}`Module.Basis.sumCoordsKerBasis`: omitting the zero difference gives a basis of the
+  kernel over any ring.
 -/
 
 public section
@@ -47,7 +50,7 @@ theorem sumCoords_surjective [Nonempty ι] (b : Basis ι R M) :
 /-- A nonzero vector whose coordinates sum to zero has two different coordinates, provided the
 number of basis vectors is a regular element of the scalars.
 
-No nonemptiness assumption on `ι` is needed. -/
+No nonemptiness assumption on {lean}`ι` is needed. -/
 theorem exists_repr_ne_of_ne_zero_of_sumCoords_eq_zero [Fintype ι] (b : Basis ι R M) {v : M}
     (hcard : IsLeftRegular (Fintype.card ι : R)) (hv0 : v ≠ 0) (hv : b.sumCoords v = 0) :
     ∃ i j : ι, i ≠ j ∧ b.repr v i ≠ b.repr v j := by
@@ -77,8 +80,8 @@ theorem ker_sumCoords_eq_span [Ring R] [AddCommGroup M] [Module R M] (b : Basis 
 
 variable [Ring R] [AddCommGroup M] [Module R M] (b : Basis ι R M)
 
-/-- The basis of the kernel of the coordinate sum given by the differences `b i - b i₀`
-for `i ≠ i₀`. -/
+/-- The basis of the kernel of the coordinate sum given by the differences $`b i - b i_0`
+for $`i \ne i_0`. -/
 noncomputable def sumCoordsKerBasis (i₀ : ι) :
     Basis {i : ι // i ≠ i₀} R (LinearMap.ker b.sumCoords) := by
   have hi := (affineIndependent_iff_linearIndependent_vsub R b i₀).mp

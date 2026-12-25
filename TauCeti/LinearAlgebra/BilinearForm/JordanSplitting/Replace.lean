@@ -9,38 +9,42 @@ public import TauCeti.LinearAlgebra.BilinearForm.JordanSplitting.Basic
 import TauCeti.LinearAlgebra.BilinearForm.LocalRing
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Replacing blocks of two Jordan constituents
 
-Let `N` be a Jordan splitting of a symmetric form `B` with respect to `π`. Its constituents are not
-determined by `B`: two of them, `N k` and `N l`, can often be replaced by other submodules with the
-same sum, giving a new Jordan splitting with the same constituents at every other index
-(`LinearMap.BilinForm.IsJordanSplitting.update_update`). This is how a dyadic Jordan splitting is
-changed by sign walking and oddity fusion, the moves of the Conway–Sloane calculus of `2`-adic
-symbols.
+Let $`N` be a Jordan splitting of a symmetric form $`B` with respect to $`\pi`. Its constituents are
+not determined by $`B`: two of them, $`N(k)` and $`N(l)`, can often be replaced by other submodules
+with the same sum, giving a new Jordan splitting with the same constituents at every other index
+({forward}`LinearMap.BilinForm.IsJordanSplitting.update_update`). This is how a dyadic Jordan
+splitting is changed by sign walking and oddity fusion, the moves of the Conway–Sloane calculus of
+$`2`-adic symbols.
 
-In practice the change is local. A family `v` of `N k` whose Gram matrix is `π ^ k` times a matrix
-of unit determinant splits off the constituent: `N k` is spanned by `v` and a family `t`
-orthogonal to it (`LinearMap.BilinForm.IsJordanSplitting.exists_span_range_sup_span_range_eq`).
-If `v` and a similar family `w` of `N l` together span the same submodule as two mutually orthogonal
-families `v'` and `w'` with Gram matrices of the same kind, then replacing `v` by `v'` in `N k` and
-`w` by `w'` in `N l`, keeping the complements, gives a new Jordan splitting
-(`LinearMap.BilinForm.IsJordanSplitting.exists_isJordanSplitting_of_span_eq`).
+In practice the change is local. A family $`v` of $`N(k)` whose Gram matrix is $`\pi^k` times a
+matrix of unit determinant splits off the constituent: $`N(k)` is spanned by $`v` and a family $`t`
+orthogonal to it
+({forward}`LinearMap.BilinForm.IsJordanSplitting.exists_span_range_sup_span_range_eq`). If $`v` and
+a similar family $`w` of $`N(l)` together span the same submodule as two mutually orthogonal
+families $`v'` and $`w'` with Gram matrices of the same kind, then replacing $`v` by $`v'` in
+$`N(k)` and $`w` by $`w'` in $`N(l)`, keeping the complements, gives a new Jordan splitting
+({forward}`LinearMap.BilinForm.IsJordanSplitting.exists_isJordanSplitting_of_span_eq`).
 
 ## Main results
 
-* `LinearMap.BilinForm.IsJordanSplitting.update_update`: two constituents can be replaced by
-  orthogonal modular submodules with the same sum.
-* `LinearMap.BilinForm.IsJordanSplitting.exists_span_range_sup_span_range_eq`: a block of unit
-  determinant splits off a constituent.
-* `LinearMap.BilinForm.IsJordanSplitting.exists_isJordanSplitting_of_span_eq`: blocks of two
-  constituents with the same span can be exchanged.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.update_update`: two constituents can be replaced
+  by orthogonal modular submodules with the same sum.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.exists_span_range_sup_span_range_eq`: a block of
+  unit determinant splits off a constituent.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.exists_isJordanSplitting_of_span_eq`: blocks of
+  two constituents with the same span can be exchanged.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §91C.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §91C.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
 -/
 
 public section
@@ -53,9 +57,10 @@ open Module
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {B : BilinForm R M} {π : R}
   {N : ℕ → Submodule R M}
 
-/-- **Replacing two constituents of a Jordan splitting.** If `P` and `Q` are orthogonal submodules
-with `P ⊔ Q = N k ⊔ N l`, on which `B` is `π ^ k`-modular and `π ^ l`-modular, then replacing
-`N k` by `P` and `N l` by `Q` gives a Jordan splitting of `B`. -/
+/-- *Replacing two constituents of a Jordan splitting.* If {lean}`P` and {lean}`Q` are orthogonal
+submodules with {lean}`P ⊔ Q = N k ⊔ N l`, on which {lean}`B` is $`\pi^k`-modular and
+$`\pi^l`-modular, then replacing {lean}`N k` by {lean}`P` and {lean}`N l` by {lean}`Q` gives a
+Jordan splitting of {lean}`B`. -/
 theorem IsJordanSplitting.update_update (h : B.IsJordanSplitting π N) (hB : B.IsRefl)
     (hπ : π ∈ nonZeroDivisors R) {k l : ℕ} (hkl : k ≠ l) {P Q : Submodule R M}
     (hPQ : P ⊔ Q = N k ⊔ N l) (horth : ∀ x ∈ P, ∀ y ∈ Q, B x y = 0)
@@ -112,10 +117,10 @@ theorem IsJordanSplitting.update_update (h : B.IsJordanSplitting π N) (hB : B.I
 
 variable [IsLocalRing R]
 
-/-- **Splitting a block off a Jordan constituent.** Over a local ring, let `v` be a family of the
-constituent `N k` whose Gram matrix is `π ^ k * A`, with `A` of unit determinant. Then `N k` is
-spanned by `v` together with a family `t` of `N k` orthogonal to `v`, whose Gram matrix is
-`π ^ k * G` with `G` of unit determinant. -/
+/-- *Splitting a block off a Jordan constituent.* Over a local ring, let {lean}`v` be a family of
+the constituent {lean}`N k` whose Gram matrix is $`\pi^k \cdot A`, with {lean}`A` of unit
+determinant. Then {lean}`N k` is spanned by {lean}`v` together with a family $`t` of {lean}`N k`
+orthogonal to {lean}`v`, whose Gram matrix is $`\pi^k \cdot G` with $`G` of unit determinant. -/
 theorem IsJordanSplitting.exists_span_range_sup_span_range_eq [Module.Free R M]
     [Module.Finite R M] (h : B.IsJordanSplitting π N) (hB : B.IsSymm) (hπ : π ∈ nonZeroDivisors R)
     {k p : ℕ} {v : Fin p → M} (hv : ∀ i, v i ∈ N k) {A : Matrix (Fin p) (Fin p) R}
@@ -136,14 +141,16 @@ theorem IsJordanSplitting.exists_span_range_sup_span_range_eq [Module.Free R M]
   rwa [Submodule.map_sup, Submodule.map_span, Submodule.map_span, ← Set.range_comp,
     ← Set.range_comp, hv₀, Submodule.map_top, Submodule.range_subtype] at this
 
-/-- **Exchanging blocks of two Jordan constituents.** Over a local ring, let `v` be a family of
-`N k` and `w` a family of `N l`, for `k ≠ l`, with Gram matrices `π ^ k * A` and `π ^ l * D`. Let
-`v'` and `w'` be mutually orthogonal families with Gram matrices `π ^ k * A'` and `π ^ l * D'`,
-spanning together the same submodule as `v` and `w`; the four matrices have unit determinants.
-Then there is a Jordan splitting `N'` of `B` agreeing with `N` away from `k` and `l`, in which
-`N' k` is obtained from `N k` by replacing `v` by `v'`: for a family `t` orthogonal to `v` and to
-`v'`, with Gram matrix `π ^ k * G` for some `G` of unit determinant, `N k` is spanned by `v` and
-`t`, and `N' k` by `v'` and `t`. Likewise `N' l` is obtained from `N l` by replacing `w` by `w'`. -/
+/-- *Exchanging blocks of two Jordan constituents.* Over a local ring, let {lean}`v` be a family of
+{lean}`N k` and {lean}`w` a family of {lean}`N l`, for $`k \ne l`, with Gram matrices
+$`\pi^k \cdot A` and $`\pi^l \cdot D`. Let {lean}`v'` and {lean}`w'` be mutually orthogonal families
+with Gram matrices $`\pi^k \cdot A'` and $`\pi^l \cdot D'`, spanning together the same submodule as
+{lean}`v` and {lean}`w`; the four matrices have unit determinants. Then there is a Jordan splitting
+$`N'` of {lean}`B` agreeing with {lean}`N` away from {lean}`k` and {lean}`l`, in which $`N'(k)` is
+obtained from {lean}`N k` by replacing {lean}`v` by {lean}`v'`: for a family $`t` orthogonal to
+{lean}`v` and to {lean}`v'`, with Gram matrix $`\pi^k \cdot G` for some $`G` of unit determinant,
+{lean}`N k` is spanned by {lean}`v` and $`t`, and $`N'(k)` by {lean}`v'` and $`t`. Likewise $`N'(l)`
+is obtained from {lean}`N l` by replacing {lean}`w` by {lean}`w'`. -/
 theorem IsJordanSplitting.exists_isJordanSplitting_of_span_eq [Module.Free R M]
     [Module.Finite R M] (h : B.IsJordanSplitting π N) (hB : B.IsSymm)
     (hπ : π ∈ nonZeroDivisors R) {k l : ℕ} (hkl : k ≠ l) {p q : ℕ} {v v' : Fin p → M}

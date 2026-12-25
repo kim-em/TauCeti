@@ -9,80 +9,88 @@ public import TauCeti.LinearAlgebra.BilinearForm.Contact.Legendrian
 public import TauCeti.LinearAlgebra.BilinearForm.Prod
 public import TauCeti.LinearAlgebra.SesquilinearForm.SymplecticNormal
 import TauCeti.LinearAlgebra.Dimension.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear normal form of a contact covector along an isotropic subspace
 
-Let `a` be a covector on a finite-dimensional space `V` which is contact for an alternating form
-`B` (`Module.Dual.IsContact`), with Reeb vector `r = a.reebVector B`. A linear map `f : U → V` is
-**isotropic** (`Module.Dual.IsIsotropic`) when it is injective, takes values in `ker a`, and `B`
-vanishes on its image. This is the linear algebra of an isotropic submanifold `N` of a contact
-manifold `(M, α)` at a point `x`: `f = dι_x`, `a = α_x` and `B = dα_x`. The Legendrian maps
-(`Module.Dual.IsLegendrian`, which extends `Module.Dual.IsIsotropic` by `2 dim U + 1 = dim V`)
-are the isotropic maps of the largest possible dimension
-(`Module.Dual.IsIsotropic.two_mul_finrank_add_one_le`).
+Let $`a` be a covector on a finite-dimensional space $`V` which is contact for an alternating form
+$`B` ({name}`Module.Dual.IsContact`), with Reeb vector $`r`, the {name}`Module.Dual.reebVector` of
+$`a` for $`B`. A linear map $`f : U \to V` is *isotropic* ({name}`Module.Dual.IsIsotropic`) when it
+is injective, takes values in $`\ker a`, and $`B` vanishes on its image. This is the linear algebra
+of an isotropic submanifold $`N` of a contact manifold $`(M, \alpha)` at a point $`x`:
+$`f = d\iota_x`, $`a = \alpha_x` and $`B = d\alpha_x`. The Legendrian maps
+({name}`Module.Dual.IsLegendrian`, which extends {name}`Module.Dual.IsIsotropic` by
+$`2 \dim U + 1 = \dim V`) are the isotropic maps of the largest possible dimension
+({name}`Module.Dual.IsIsotropic.two_mul_finrank_add_one_le`).
 
-The linear model is `(U × U^* × K) × S`, for a space `S` with a nondegenerate alternating form
-`ω`, with coordinates `((q, p, z), w)`, carrying
+The linear model is $`(U \times U^* \times K) \times S`, for a space $`S` with a nondegenerate
+alternating form $`\omega`, with coordinates $`((q, p, z), w)`, carrying
 
-`((q, p, z), w) ↦ z` (`TauCeti.isotropicContactCovector`) and
-`(((q, p, z), w), ((q', p', z'), w')) ↦ p' q - p q' + ω w w'`
-(`TauCeti.isotropicContactBilinForm`):
+$`((q, p, z), w) \mapsto z` ({forward}`TauCeti.isotropicContactCovector`) and
+$`(((q, p, z), w), ((q', p', z'), w')) \mapsto p' q - p q' + \omega w w'`
+({forward}`TauCeti.isotropicContactBilinForm`):
 
-the one-jet model `dz`, `dq ∧ dp` of `TauCeti.jetContactCovector` and
-`TauCeti.jetContactBilinForm` with the symplectic space `(S, ω)` added in the kernel of the
-covector. The covector is contact exactly when `ω` is nondegenerate
-(`TauCeti.isContact_isotropicContactCovector_iff`), and the zero section
-`q ↦ ((q, 0, 0), 0)` is isotropic. This is the model, at a point, of a neighbourhood of an isotropic
-submanifold `N`: `U = T_x N`, `U^* × K` is the part of the normal space detected by the contact
-pairing `v ↦ (dα (dι ·) v, α v)` (`Module.Dual.contactPairing`), and `S` is the conformal
-symplectic normal space, the quotient by `T_x N` of its Levi orthogonal in `ker α_x`.
+the one-jet model $`dz`, $`dq \land dp` of {name}`TauCeti.jetContactCovector` and
+{name}`TauCeti.jetContactBilinForm` with the symplectic space $`(S, \omega)` added in the kernel of
+the covector. The covector is contact exactly when $`\omega` is nondegenerate
+({forward}`TauCeti.isContact_isotropicContactCovector_iff`), and the zero section
+$`q \mapsto ((q, 0, 0), 0)` is isotropic. This is the model, at a point, of a neighbourhood of an
+isotropic submanifold $`N`: $`U = T_x N`, $`U^* \times K` is the part of the normal space detected
+by the contact pairing $`v \mapsto (d\alpha(d\iota(\cdot), v), \alpha(v))`
+({name}`Module.Dual.contactPairing`), and $`S` is the conformal symplectic normal space, the
+quotient by $`T_x N` of its Levi orthogonal in $`\ker \alpha_x`.
 
 This file proves that every isotropic map has this normal form, realizing a prescribed lift of the
-symplectic normal data. Let `t : S → V` take values in the Levi orthogonal of `f`,
-`B (f u) (t w) = 0` and `a (t w) = 0`, with `B (t w) (t w') = ω w w'`. Then there is a linear
-`s : U^* → V` with `a (s p) = 0`, `B (f u) (s p) = p u` and `B (t w) (s p) = 0`
-(`Module.Dual.IsIsotropic.exists_contactPairing_eq_and_apply_eq_zero`), and for every such `s`
-the map
+symplectic normal data. Let $`t : S \to V` take values in the Levi orthogonal of $`f`,
+$`B(f(u), t(w)) = 0` and $`a(t(w)) = 0`, with $`B(t(w), t(w')) = \omega(w, w')`. Then there is a
+linear $`s : U^* \to V` with $`a(s(p)) = 0`, $`B(f(u), s(p)) = p(u)` and $`B(t(w), s(p)) = 0`
+({forward}`Module.Dual.IsIsotropic.exists_contactPairing_eq_and_apply_eq_zero`), and for every such
+$`s` the map
 
-`((q, p, z), w) ↦ f (q + ℓ p) + s p + t w + z r`, where `p' (ℓ p) = -½ B (s p) (s p')`,
+$`((q, p, z), w) \mapsto f(q + \ell(p)) + s(p) + t(w) + z r`, where
+$`p'(\ell(p)) = -\tfrac{1}{2} B(s(p), s(p'))`,
 
-(`Module.Dual.isotropicJetMap`, the one-jet normal form `Module.Dual.jetMap` of `f` plus `t`)
-pulls `a` back to `dz` and `B` back to `dq ∧ dp + ω`. If moreover
-`2 dim U + dim S + 1 = dim V`, it is a linear equivalence
-(`Module.Dual.IsIsotropic.exists_linearEquiv_isotropicContact`). It is an explicit formula in
-`f`, `s`, `t`, `B` and `r`, with no choice of basis, and it uses that `2` is invertible in `K`.
+({forward}`Module.Dual.isotropicJetMap`, the one-jet normal form {name}`Module.Dual.jetMap` of $`f`
+plus $`t`) pulls $`a` back to $`dz` and $`B` back to $`dq \land dp + \omega`. If moreover
+$`2 \dim U + \dim S + 1 = \dim V`, it is a linear equivalence
+({forward}`Module.Dual.IsIsotropic.exists_linearEquiv_isotropicContact`). It is an explicit formula
+in $`f`, $`s`, $`t`, $`B` and $`r`, with no choice of basis, and it uses that $`2` is invertible in
+$`K`.
 
-The canonical choice of normal data is the symplectic normal space
-`W^⊥ ⧸ W` of `W = f(U)` in `(ker a, B)` (`LinearMap.SymplecticNormal`), with its induced form
-(`LinearMap.IsRefl.symplecticNormalForm`). For every linear section `l` of the quotient map
-`W^⊥ → W^⊥ ⧸ W`, the normal form with `S = W^⊥ ⧸ W` and `t` given by `l` exists
-(`Module.Dual.IsIsotropic.exists_linearEquiv_symplecticNormal`): it restricts to `f` on the zero
-section, pulls back `a` and `B` to the model, and sends `(0, w)` to a representative of `w`. So
-it induces the identity on symplectic normal spaces. This is the pointwise first-order input of
-the isotropic neighbourhood theorem of contact geometry, in which normal forms along two isotropic
-submanifolds are compared through an isomorphism of their conformal symplectic normal bundles.
-Unlike the extension of a prescribed normal map by Witt's theorem
-(`LinearMap.IsAlt.exists_linearEquiv_extend_symplecticNormal_of_hyperplane`), the normal form here
-is an explicit formula in its data.
+The canonical choice of normal data is the symplectic normal space $`W^\perp / W` of $`W = f(U)` in
+$`(\ker a, B)` ({name}`LinearMap.SymplecticNormal`), with its induced form
+({name}`LinearMap.IsRefl.symplecticNormalForm`). For every linear section $`l` of the quotient map
+$`W^\perp \to W^\perp / W`, the normal form with $`S = W^\perp / W` and $`t` given by $`l` exists
+({forward}`Module.Dual.IsIsotropic.exists_linearEquiv_symplecticNormal`): it restricts to $`f` on
+the zero section, pulls back $`a` and $`B` to the model, and sends $`(0, w)` to a representative of
+$`w`. So it induces the identity on symplectic normal spaces. This is the pointwise first-order
+input of the isotropic neighbourhood theorem of contact geometry, in which normal forms along two
+isotropic submanifolds are compared through an isomorphism of their conformal symplectic normal
+bundles. Unlike the extension of a prescribed normal map by Witt's theorem
+({name (scope := "TauCeti.Geometry.Symplectic.WittExtension.SymplecticNormal")}`LinearMap.IsAlt.exists_linearEquiv_extend_symplecticNormal_of_hyperplane`),
+the normal form here is an explicit formula in its data.
 
 ## Main declarations
 
-* `TauCeti.isotropicContactCovector`, `TauCeti.isotropicContactBilinForm`: the linear model.
-* `TauCeti.isContact_isotropicContactCovector_iff`: the model is contact exactly when `ω` is
-  nondegenerate.
-* `Module.Dual.isotropicJetMap`: the explicit normal form.
-* `Module.Dual.IsIsotropic.exists_linearEquiv_isotropicContact`: the linear normal form along an
-  isotropic subspace, for prescribed normal data.
-* `Module.Dual.IsIsotropic.exists_linearEquiv_symplecticNormal`: the normal form with the
+* {forward}`TauCeti.isotropicContactCovector`, {forward}`TauCeti.isotropicContactBilinForm`: the
+  linear model.
+* {forward}`TauCeti.isContact_isotropicContactCovector_iff`: the model is contact exactly when
+  $`\omega` is nondegenerate.
+* {forward}`Module.Dual.isotropicJetMap`: the explicit normal form.
+* {forward}`Module.Dual.IsIsotropic.exists_linearEquiv_isotropicContact`: the linear normal form
+  along an isotropic subspace, for prescribed normal data.
+* {forward}`Module.Dual.IsIsotropic.exists_linearEquiv_symplecticNormal`: the normal form with the
   symplectic normal space as normal data.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the conformal symplectic normal bundle and the isotropic neighbourhood
   theorem).
-* A. Weinstein, *Neighborhood classification of isotropic embeddings*, Journal of Differential
+* A. Weinstein, _Neighborhood classification of isotropic embeddings_, Journal of Differential
   Geometry 16 (1981), 125–128.
 -/
 
@@ -96,8 +104,9 @@ section Model
 
 variable (K U S : Type*) [CommRing K] [AddCommGroup U] [Module K U] [AddCommGroup S] [Module K S]
 
-/-- The **isotropic contact covector** `dz` on `(U × U^* × K) × S`, with coordinates
-`((q, p, z), w)`: the one-jet contact covector `TauCeti.jetContactCovector` on the first factor. -/
+/-- The *isotropic contact covector* $`dz` on $`(U \times U^* \times K) \times S`, with coordinates
+$`((q, p, z), w)`: the one-jet contact covector {name}`TauCeti.jetContactCovector` on the first
+factor. -/
 def isotropicContactCovector : Module.Dual K ((U × Module.Dual K U × K) × S) :=
   jetContactCovector K U ∘ₗ LinearMap.fst K _ S
 
@@ -108,10 +117,11 @@ theorem isotropicContactCovector_apply (x : (U × Module.Dual K U × K) × S) :
 
 variable {S} (ω : LinearMap.BilinForm K S)
 
-/-- The **isotropic contact bilinear form** `dq ∧ dp + ω` on `(U × U^* × K) × S`, with coordinates
-`((q, p, z), w)`: `(((q, p, z), w), ((q', p', z'), w')) ↦ p' q - p q' + ω w w'`. It is the sum of
-the one-jet contact bilinear form `TauCeti.jetContactBilinForm` on the first factor and `ω` on the
-second (`LinearMap.BilinForm.prod`). -/
+/-- The *isotropic contact bilinear form* $`dq \land dp + \omega` on
+$`(U \times U^* \times K) \times S`, with coordinates $`((q, p, z), w)`:
+$`(((q, p, z), w), ((q', p', z'), w')) \mapsto p' q - p q' + \omega w w'`. It is the sum of the
+one-jet contact bilinear form {name}`TauCeti.jetContactBilinForm` on the first factor and {lean}`ω`
+on the second ({name}`LinearMap.BilinForm.prod`). -/
 def isotropicContactBilinForm : LinearMap.BilinForm K ((U × Module.Dual K U × K) × S) :=
   (jetContactBilinForm K U).prod ω
 
@@ -125,8 +135,9 @@ end Model
 variable {K U S : Type*} [Field K] [AddCommGroup U] [Module K U] [AddCommGroup S] [Module K S]
   {ω : LinearMap.BilinForm K S}
 
-/-- **The isotropic model is contact exactly when `ω` is nondegenerate.** On the kernel of the
-covector the model form is the sum of the one-jet form, which is nondegenerate there, and `ω`. -/
+/-- *The isotropic model is contact exactly when {lean}`ω` is nondegenerate.* On the kernel of the
+covector the model form is the sum of the one-jet form, which is nondegenerate there, and {lean}`ω`.
+-/
 theorem isContact_isotropicContactCovector_iff :
     (isotropicContactCovector K U S).IsContact (isotropicContactBilinForm K U ω) ↔
       ω.Nondegenerate := by
@@ -147,7 +158,7 @@ theorem isContact_isotropicContactCovector_iff :
     LinearMap.BilinForm.nondegenerate_prod_iff,
     and_iff_right (isContact_jetContactCovector K U).nondegenerate_restrict]
 
-/-- The Reeb vector of the isotropic model is `∂_z = ((0, 0, 1), 0)`. -/
+/-- The Reeb vector of the isotropic model is $`\partial_z = ((0, 0, 1), 0)`. -/
 @[simp]
 theorem reebVector_isotropicContactCovector [FiniteDimensional K U] [FiniteDimensional K S]
     (hω : ω.Nondegenerate) :
@@ -156,7 +167,7 @@ theorem reebVector_isotropicContactCovector [FiniteDimensional K U] [FiniteDimen
   (isContact_isotropicContactCovector_iff.2 hω).eq_reebVector_iff.2 ⟨by simp, fun w _ ↦ by simp⟩
     |>.symm
 
-/-- The zero section `q ↦ ((q, 0, 0), 0)` of the isotropic model is isotropic. -/
+/-- The zero section $`q \mapsto ((q, 0, 0), 0)` of the isotropic model is isotropic. -/
 theorem isIsotropic_isotropicContactCovector_inl_comp_inl :
     (isotropicContactCovector K U S).IsIsotropic (isotropicContactBilinForm K U ω)
       (LinearMap.inl K _ S ∘ₗ LinearMap.inl K U (Module.Dual K U × K)) where
@@ -176,8 +187,9 @@ variable {K U V S : Type*} [Field K] [AddCommGroup U] [Module K U] [AddCommGroup
 
 /-! ### Sections of the contact pairing orthogonal to the normal data -/
 
-/-- If `t : S → V` takes values in the Levi orthogonal of an isotropic map `f` and pulls `B` back
-to a nondegenerate form, then `f` and `t` together embed `U × S` into `ker a`. -/
+/-- If $`t : S \to V` takes values in the Levi orthogonal of an isotropic map {lean}`f` and pulls
+{lean}`B` back to a nondegenerate form, then {lean}`f` and {lean}`t` together embed $`U \times S`
+into $`\ker a`. -/
 theorem IsIsotropic.injective_coprod (hB : B.IsAlt) (hf : a.IsIsotropic B f)
     (ht : ∀ w, a.contactPairing B f (t w) = 0) (htt : ∀ w w', B (t w) (t w') = ω w w')
     (hω : ω.Nondegenerate) : Function.Injective (f.coprod t) := by
@@ -189,10 +201,11 @@ theorem IsIsotropic.injective_coprod (hB : B.IsAlt) (hf : a.IsIsotropic B f)
   have h1 : f x.1 = 0 := by simpa [h2] using hx
   exact Prod.ext (hf.injective (h1.trans (map_zero f).symm)) h2
 
-/-- **Sections of the contact pairing orthogonal to prescribed normal data.** Let `f` be isotropic
-for a contact covector `a` of an alternating form `B`, and let `t : S → V` take values in the Levi
-orthogonal of `f` and pull `B` back to a nondegenerate form `ω`. Then there is a linear
-`s : U^* → V` with `a (s p) = 0`, `B (f u) (s p) = p u` and `B (t w) (s p) = 0`. -/
+/-- *Sections of the contact pairing orthogonal to prescribed normal data.* Let {lean}`f` be
+isotropic for a contact covector {lean}`a` of an alternating form {lean}`B`, and let $`t : S \to V`
+take values in the Levi orthogonal of {lean}`f` and pull {lean}`B` back to a nondegenerate form
+{lean}`ω`. Then there is a linear $`s : U^* \to V` with $`a(s(p)) = 0`, $`B(f(u), s(p)) = p(u)` and
+$`B(t(w), s(p)) = 0`. -/
 theorem IsIsotropic.exists_contactPairing_eq_and_apply_eq_zero [FiniteDimensional K V]
     (hB : B.IsAlt) (h : a.IsContact B) (hf : a.IsIsotropic B f)
     (ht : ∀ w, a.contactPairing B f (t w) = 0) (htt : ∀ w w', B (t w) (t w') = ω w w')
@@ -224,16 +237,18 @@ section IsotropicJetMap
 variable [FiniteDimensional K U]
 
 variable (a B f s t) in
-/-- The **isotropic normal form** of `f` built from linear maps `s : U^* → V` and `t : S → V`:
+/-- The *isotropic normal form* of {lean}`f` built from linear maps $`s : U^* \to V` and
+$`t : S \to V`:
 
-`((q, p, z), w) ↦ f (q + ℓ p) + s p + t w + z r`,
+$`((q, p, z), w) \mapsto f(q + \ell(p)) + s(p) + t(w) + z r`,
 
-where `r` is the Reeb vector of `a` and `ℓ p ∈ U` is determined by
-`p' (ℓ p) = -½ B (s p) (s p')`. It is the one-jet normal form `Module.Dual.jetMap` of `f` on the
-first factor plus `t` on the second. When `f` is isotropic, `s` is a section of the contact
-pairing over `U^* × {0}` and `t` lifts symplectic normal data orthogonally to `s`, it pulls `a`
-and `B` back to the isotropic model (`Module.Dual.IsIsotropic.apply_isotropicJetMap`,
-`Module.Dual.IsIsotropic.apply_isotropicJetMap_isotropicJetMap`). -/
+where $`r` is the Reeb vector of {lean}`a` and $`\mathcal{l} p \in U` is determined by
+$`p'(\ell(p)) = -\tfrac{1}{2} B(s(p), s(p'))`. It is the one-jet normal form
+{name}`Module.Dual.jetMap` of {lean}`f` on the first factor plus {lean}`t` on the second. When
+{lean}`f` is isotropic, {lean}`s` is a section of the contact pairing over $`U^* \times \{0\}` and
+{lean}`t` lifts symplectic normal data orthogonally to {lean}`s`, it pulls {lean}`a` and {lean}`B`
+back to the isotropic model ({forward}`Module.Dual.IsIsotropic.apply_isotropicJetMap`,
+{forward}`Module.Dual.IsIsotropic.apply_isotropicJetMap_isotropicJetMap`). -/
 noncomputable def isotropicJetMap : (U × Module.Dual K U × K) × S →ₗ[K] V :=
   a.jetMap B f s ∘ₗ LinearMap.fst K _ S + t ∘ₗ LinearMap.snd K _ S
 
@@ -241,12 +256,12 @@ theorem isotropicJetMap_apply (x : (U × Module.Dual K U × K) × S) :
     a.isotropicJetMap B f s t x = a.jetMap B f s x.1 + t x.2 :=
   (rfl)
 
-/-- The isotropic normal form restricts to `f` on the zero section. -/
+/-- The isotropic normal form restricts to {lean}`f` on the zero section. -/
 @[simp]
 theorem isotropicJetMap_inl_inl (q : U) : a.isotropicJetMap B f s t ((q, 0, 0), 0) = f q := by
   simp [isotropicJetMap_apply]
 
-/-- The isotropic normal form restricts to `t` on the normal factor `S`. -/
+/-- The isotropic normal form restricts to {lean}`t` on the normal factor {lean}`S`. -/
 @[simp]
 theorem isotropicJetMap_inr (w : S) : a.isotropicJetMap B f s t (0, w) = t w := by
   simp [isotropicJetMap_apply, jetMap_apply]
@@ -254,7 +269,7 @@ theorem isotropicJetMap_inr (w : S) : a.isotropicJetMap B f s t (0, w) = t w := 
 variable (hs : ∀ p, a.contactPairing B f (s p) = (p, 0)) (ht : ∀ w, a.contactPairing B f (t w) = 0)
 include hs ht
 
-/-- The isotropic normal form pulls `a` back to `dz`. -/
+/-- The isotropic normal form pulls {lean}`a` back to $`dz`. -/
 theorem IsIsotropic.apply_isotropicJetMap [FiniteDimensional K V] (h : a.IsContact B)
     (hf : a.IsIsotropic B f) (x : (U × Module.Dual K U × K) × S) :
     a (a.isotropicJetMap B f s t x) = x.1.2.2 := by
@@ -262,15 +277,16 @@ theorem IsIsotropic.apply_isotropicJetMap [FiniteDimensional K V] (h : a.IsConta
     (contactPairing_eq_zero_iff.1 (ht x.2)).2, add_zero]
 
 /-- The isotropic normal form carries the contact pairing to the projection
-`((q, p, z), w) ↦ (p, z)`. -/
+$`((q, p, z), w) \mapsto (p, z)`. -/
 theorem IsIsotropic.contactPairing_isotropicJetMap [FiniteDimensional K V] (hB : B.IsAlt)
     (h : a.IsContact B) (hf : a.IsIsotropic B f) (x : (U × Module.Dual K U × K) × S) :
     a.contactPairing B f (a.isotropicJetMap B f s t x) = x.1.2 := by
   rw [isotropicJetMap_apply, map_add, hf.contactPairing_jetMap hs hB h, ht, add_zero]
 
-/-- **The isotropic normal form pulls `B` back to `dq ∧ dp + ω`.** The Reeb vector is
-`B`-orthogonal to everything, `B (f u) (s p) = p u`, the normal data `t` is orthogonal to `f` and
-to `s`, and the correction `ℓ` cancels the values `B (s p) (s p')`. -/
+/-- *The isotropic normal form pulls {lean}`B` back to $`dq \land dp + \omega`.* The Reeb vector is
+{lean}`B`-orthogonal to everything, $`B(f(u), s(p)) = p(u)`, the normal data {lean}`t` is orthogonal
+to {lean}`f` and to {lean}`s`, and the correction $`\mathcal{l}` cancels the values
+$`B(s(p), s(p'))`. -/
 theorem IsIsotropic.apply_isotropicJetMap_isotropicJetMap [FiniteDimensional K V]
     [NeZero (2 : K)] (hB : B.IsAlt) (h : a.IsContact B) (hf : a.IsIsotropic B f)
     (hts : ∀ w p, B (t w) (s p) = 0) (htt : ∀ w w', B (t w) (t w') = ω w w')
@@ -287,8 +303,8 @@ theorem IsIsotropic.apply_isotropicJetMap_isotropicJetMap [FiniteDimensional K V
     hf.apply_jetMap_jetMap hs hB h, htJ, hJt, htt, add_zero, zero_add,
     isotropicContactBilinForm_apply]
 
-/-- The isotropic normal form is injective when `ω` is nondegenerate, since it pulls `a` and `B`
-back to the isotropic model, which is then contact. -/
+/-- The isotropic normal form is injective when {lean}`ω` is nondegenerate, since it pulls {lean}`a`
+and {lean}`B` back to the isotropic model, which is then contact. -/
 theorem IsIsotropic.injective_isotropicJetMap [FiniteDimensional K V] [NeZero (2 : K)]
     (hB : B.IsAlt) (h : a.IsContact B) (hf : a.IsIsotropic B f)
     (hts : ∀ w p, B (t w) (s p) = 0) (htt : ∀ w w', B (t w) (t w') = ω w w')
@@ -304,8 +320,8 @@ theorem IsIsotropic.injective_isotropicJetMap [FiniteDimensional K V] [NeZero (2
   · rw [← hf.apply_isotropicJetMap_isotropicJetMap hs ht hB h hts htt, hx, map_zero,
       LinearMap.zero_apply]
 
-/-- The isotropic normal form is a linear isomorphism onto `V` when
-`2 dim U + dim S + 1 = dim V`. -/
+/-- The isotropic normal form is a linear isomorphism onto {lean}`V` when
+$`2 \dim U + \dim S + 1 = \dim V`. -/
 theorem IsIsotropic.bijective_isotropicJetMap [FiniteDimensional K V] [NeZero (2 : K)]
     [FiniteDimensional K S] (hB : B.IsAlt) (h : a.IsContact B) (hf : a.IsIsotropic B f)
     (hts : ∀ w p, B (t w) (s p) = 0) (htt : ∀ w w', B (t w) (t w') = ω w w')
@@ -320,13 +336,15 @@ end IsotropicJetMap
 
 /-! ### The normal form -/
 
-/-- **Linear normal form along an isotropic subspace.** Let `a` be contact for an alternating form
-`B` on a finite-dimensional space `V`, let `f : U → V` be isotropic, and let `t : S → V` take
-values in the Levi orthogonal of `f` (`a (t w) = 0` and `B (f u) (t w) = 0`) and pull `B` back to
-a nondegenerate form `ω` on `S`, which is then alternating. If `2 dim U + dim S + 1 = dim V`,
-there is a linear equivalence `e : (U × U^* × K) × S ≃ V` which restricts to `f` on the zero
-section and to `t` on `S`, pulls `a` back to `dz` and pulls `B` back to `dq ∧ dp + ω`. One such
-equivalence is the explicit `Module.Dual.isotropicJetMap`. -/
+/-- *Linear normal form along an isotropic subspace.* Let {lean}`a` be contact for an alternating
+form {lean}`B` on a finite-dimensional space {lean}`V`, let $`f : U \to V` be isotropic, and let
+$`t : S \to V` take values in the Levi orthogonal of {lean}`f` ($`a(t(w)) = 0` and
+$`B(f(u), t(w)) = 0`) and pull {lean}`B` back to a nondegenerate form {lean}`ω` on {lean}`S`, which
+is then alternating. If $`2 \dim U + \dim S + 1 = \dim V`, there is a linear equivalence
+$`e : (U \times U^* \times K) \times S \simeq V` which restricts to {lean}`f` on the zero section
+and to {lean}`t` on {lean}`S`, pulls {lean}`a` back to $`dz` and pulls {lean}`B` back to
+$`dq \land dp + \omega`. One such equivalence is the explicit {name}`Module.Dual.isotropicJetMap`.
+-/
 theorem IsIsotropic.exists_linearEquiv_isotropicContact [FiniteDimensional K V] [NeZero (2 : K)]
     (hB : B.IsAlt) (h : a.IsContact B) (hf : a.IsIsotropic B f)
     (ht : ∀ w, a.contactPairing B f (t w) = 0) (htt : ∀ w w', B (t w) (t w') = ω w w')
@@ -352,14 +370,16 @@ theorem IsIsotropic.exists_linearEquiv_isotropicContact [FiniteDimensional K V] 
 
 /-! ### The symplectic normal space as normal data -/
 
-/-- **Linear normal form along an isotropic subspace, with the symplectic normal space as normal
-data.** Let `a` be contact for an alternating form `B` on a finite-dimensional space `V`, let
-`f : U → V` be isotropic, and let `W` be its image read in `ker a`. The symplectic normal space
-`W^⊥ ⧸ W` of `W` for the restriction of `B` to `ker a` carries the induced form `ω_W`. For every
-linear section `l` of the quotient map `W^⊥ → W^⊥ ⧸ W`, there is a linear equivalence
-`e : (U × U^* × K) × (W^⊥ ⧸ W) ≃ V` which restricts to `f` on the zero section, sends `(0, w)` to
-the representative `l w` of `w`, pulls `a` back to `dz` and pulls `B` back to `dq ∧ dp + ω_W`. In
-particular `e` induces the identity on symplectic normal spaces. -/
+/-- *Linear normal form along an isotropic subspace, with the symplectic normal space as normal
+data.* Let {lean}`a` be contact for an alternating form {lean}`B` on a finite-dimensional space
+{lean}`V`, let $`f : U \to V` be isotropic, and let {lean}`W` be its image read in $`\ker a`. The
+symplectic normal space $`W^\perp / W` of {lean}`W` for the restriction of {lean}`B` to $`\ker a`
+carries the induced form $`\omega_W`. For every linear section {lean}`l` of the quotient map
+$`W^\perp \to W^\perp / W`, there is a linear equivalence
+$`e : (U \times U^* \times K) \times (W^\perp / W) \simeq V` which restricts to {lean}`f` on the
+zero section, sends $`(0, w)` to the representative $`l(w)` of $`w`, pulls {lean}`a` back to $`dz`
+and pulls {lean}`B` back to $`dq \land dp + \omega_W`. In particular $`e` induces the identity on
+symplectic normal spaces. -/
 theorem IsIsotropic.exists_linearEquiv_symplecticNormal [FiniteDimensional K V] [NeZero (2 : K)]
     (hB : B.IsAlt) (h : a.IsContact B) (hf : a.IsIsotropic B f)
     {W : Submodule K (LinearMap.ker a)}

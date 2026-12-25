@@ -8,24 +8,25 @@ module
 public import TauCeti.KnotTheory.TristramLevine.Averaged
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
+set_option doc.verso true
+
 /-!
 # The Tristram--Levine signature near one
 
-For a real matrix `V` with nonsingular skew part `V - Vᵀ`, the Tristram--Levine signature
-vanishes on a neighbourhood of `1` in the unit circle. This applies to knot Seifert matrices,
+For a real matrix $`V` with nonsingular skew part $`V - V^T`, the Tristram--Levine signature
+vanishes on a neighbourhood of $`1` in the unit circle. This applies to knot Seifert matrices,
 whose skew parts are unimodular, and includes the empty matrix. It need not hold for link
 Seifert matrices with singular skew part.
 
-Although the Hermitian form itself is zero at `1`, dividing its value at `exp(iθ)` by `θ`
-gives a family converging to the nonsingular Hermitian matrix `i(Vᵀ - V)`. Conjugation
-negates the limiting matrix, so its signature is zero. Local constancy of the Hermitian
-signature at a nonsingular matrix, from
-`Matrix.IsHermitian.eventually_signature_eq`, then gives the vanishing result on both
-sides. Consequently the averaged signature is also zero at `1`.
+Although the Hermitian form itself is zero at $`1`, dividing its value at $`\exp(i\theta)` by
+$`\theta` gives a family converging to the nonsingular Hermitian matrix $`i(V^T - V)`. Conjugation
+negates the limiting matrix, so its signature is zero. Local constancy of the Hermitian signature at
+a nonsingular matrix, from {name}`Matrix.IsHermitian.eventually_signature_eq`, then gives the
+vanishing result on both sides. Consequently the averaged signature is also zero at $`1`.
 
 ## References
 
-* A. Conway, [*The Levine--Tristram signature: a survey*](https://arxiv.org/abs/1903.04477),
+* A. Conway, [_The Levine--Tristram signature: a survey_](https://arxiv.org/abs/1903.04477),
   Remark 2.2 (vanishing near one for knots) and Section 2.4 (averaged signatures).
 -/
 
@@ -47,8 +48,9 @@ private theorem inv_smul_tristramLevineForm_exp (V : Matrix ι ι ℝ) (θ : ℝ
     Complex.real_smul, smul_eq_mul, div_eq_mul_inv]
   ring
 
-/-- The rescaled Tristram--Levine forms at `exp(iθ)` tend to `i(Vᵀ - V)` as `θ → 0`,
-with `θ ≠ 0`. Thus the singularity of the rescaled family at zero is removable. -/
+/-- The rescaled Tristram--Levine forms at $`\exp(i\theta)` tend to $`i(V^T - V)` as
+$`\theta \to 0`, with $`\theta \ne 0`. Thus the singularity of the rescaled family at zero is
+removable. -/
 theorem tendsto_inv_smul_tristramLevineForm_exp_nhdsNE_zero (V : Matrix ι ι ℝ) :
     Tendsto (fun θ : ℝ => θ⁻¹ • tristramLevineForm V (Circle.exp θ)) (𝓝[≠] 0)
       (𝓝 (Complex.I • (Vᵀ - V).map ((↑) : ℝ → ℂ))) := by
@@ -60,7 +62,7 @@ theorem tendsto_inv_smul_tristramLevineForm_exp_nhdsNE_zero (V : Matrix ι ι �
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- If the skew part of `V` is nonsingular, its signature vanishes at every sufficiently
+/-- If the skew part of {lean}`V` is nonsingular, its signature vanishes at every sufficiently
 small angle, on both sides of zero and at zero itself. -/
 theorem eventually_tristramLevineSignature_exp_eq_zero (V : Matrix ι ι ℝ)
     (hV : (V - Vᵀ).det ≠ 0) :
@@ -104,16 +106,16 @@ theorem eventually_tristramLevineSignature_exp_eq_zero (V : Matrix ι ι ℝ)
   exact eventuallyEq_nhds_of_eventuallyEq_nhdsNE hzero (by simp)
 
 /-- For a real Seifert matrix with nonsingular skew part, the raw signature vanishes on a
-neighbourhood of `1` in the circle. No unimodularity or prescribed matrix size is needed. -/
+neighbourhood of $`1` in the circle. No unimodularity or prescribed matrix size is needed. -/
 theorem eventually_tristramLevineSignature_eq_zero_nhds_one (V : Matrix ι ι ℝ)
     (hV : (V - Vᵀ).det ≠ 0) :
     ∀ᶠ ω : Circle in 𝓝 1, tristramLevineSignature V ω = 0 := by
   rw [← Circle.exp_zero, ← isLocalHomeomorph_circleExp.map_nhds_eq 0]
   exact eventually_tristramLevineSignature_exp_eq_zero V hV
 
-/-- The averaged signature at `1` is zero whenever the skew part of the Seifert matrix is
+/-- The averaged signature at $`1` is zero whenever the skew part of the Seifert matrix is
 nonsingular, so there it agrees with the raw signature, which is zero by
-`tristramLevineSignature_one`. -/
+{name}`tristramLevineSignature_one`. -/
 @[simp]
 theorem averagedTristramLevineSignature_one (V : Matrix ι ι ℝ)
     (hV : (V - Vᵀ).det ≠ 0) : averagedTristramLevineSignature V 1 = 0 := by

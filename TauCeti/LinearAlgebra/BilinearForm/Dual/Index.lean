@@ -7,23 +7,27 @@ module
 
 public import TauCeti.LinearAlgebra.BilinearForm.Dual.Lattice
 import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of an integral lattice in its dual
 
-Let `B` be a nondegenerate bilinear form on a rational vector space `V` and `N` a full
-`ℤ`-lattice in `V` on which `B` is integral, so that `N` lies in its dual
-`N^# = {x : B x N ⊆ ℤ}`. The index `[N^# : N]` is the absolute value of the Gram determinant
-`det B(bᵢ, bⱼ)` of `B` in any `ℤ`-basis `b` of `N`
-(`LinearMap.BilinForm.relIndex_dualSubmodule_eq_natAbs_det`). The Gram matrix is that of any
-integer-valued form `B'` on `N` whose values cast to those of `B`, such as the integral form of an
-integral lattice. No symmetry of `B` is assumed, so
-this applies to alternating forms as well as to symmetric ones.
+Let $`B` be a nondegenerate bilinear form on a rational vector space $`V` and $`N` a full
+$`\mathbb{Z}`-lattice in $`V` on which $`B` is integral, so that $`N` lies in its dual
+$`N^\# = \{x : B(x, N) \subseteq \mathbb{Z}\}`. The index $`[N^\# : N]` is the absolute value of the
+Gram determinant $`\det B(b_i, b_j)` of $`B` in any $`\mathbb{Z}`-basis $`b` of $`N`
+({forward}`LinearMap.BilinForm.relIndex_dualSubmodule_eq_natAbs_det`). The Gram matrix is that of
+any integer-valued form $`B'` on $`N` whose values cast to those of $`B`, such as the integral form
+of an integral lattice. No symmetry of $`B` is assumed, so this applies to alternating forms as well
+as to symmetric ones.
 
-The pairing identifies `N^#` with the integer linear dual of `N`
-(`LinearMap.BilinForm.dualSubmoduleEquivDual`), so the basis dual to `b` becomes a basis of `N^#`.
-The coordinates of `bⱼ` in that basis are the integers `B(bⱼ, bᵢ)`, and Mathlib's
-`Submodule.natAbs_det_basis_change` computes the index as the determinant of this change of basis.
+The pairing identifies $`N^\#` with the integer linear dual of $`N`
+({name}`LinearMap.BilinForm.dualSubmoduleEquivDual`), so the basis dual to $`b` becomes a basis of
+$`N^\#`. The coordinates of $`b_j` in that basis are the integers $`B(b_j, b_i)`, and Mathlib's
+{name}`Submodule.natAbs_det_basis_change` computes the index as the determinant of this change of
+basis.
 -/
 
 public section
@@ -36,10 +40,11 @@ variable {V : Type*} [AddCommGroup V] [Module ℚ V] (B : LinearMap.BilinForm �
   (hB : B.Nondegenerate) (N : Submodule ℤ V) [N.IsFullLattice ℚ]
 
 include hB in
-/-- **The index of an integral lattice in its dual is its Gram determinant.** Let `B` be
-nondegenerate, and let `B'` be an integer-valued form on a full lattice `N` that agrees with `B`
-on `N` (so `B` is integral on `N`). Then for every `ℤ`-basis `b` of `N` the index `[N^# : N]` is
-the absolute value of the determinant of the integral Gram matrix `B'(bᵢ, bⱼ)`. -/
+/-- *The index of an integral lattice in its dual is its Gram determinant.* Let {lean}`B` be
+nondegenerate, and let {lean}`B'` be an integer-valued form on a full lattice {lean}`N` that agrees
+with {lean}`B` on {lean}`N` (so {lean}`B` is integral on {lean}`N`). Then for every
+$`\mathbb{Z}`-basis {lean}`b` of {lean}`N` the index $`[N^\# : N]` is the absolute value of the
+determinant of the integral Gram matrix $`B'(b_i, b_j)`. -/
 theorem relIndex_dualSubmodule_eq_natAbs_det (B' : LinearMap.BilinForm ℤ N)
     (hB' : ∀ x y : N, (B' x y : ℚ) = B x y) {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Basis ι ℤ N) :

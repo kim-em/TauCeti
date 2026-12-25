@@ -6,43 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left adjoint of a linear map between bilinear spaces
 
-Let `t : W → V` be a linear map from a finite-dimensional bilinear space `(W, B')` to a bilinear
-space `(V, B)`, and suppose that `B'` is nondegenerate. The linear map
-`π = B.leftAdjoint t hB' : V → W` is the left adjoint of `t`: the vector `π v` is characterized
-by `B' (π v) w = B v (t w)` for every `w`. It vanishes exactly on the vectors `v` with
-`B v (t w) = 0` for every `w`.
+Let $`t : W \to V` be a linear map from a finite-dimensional bilinear space $`(W, B')` to a bilinear
+space $`(V, B)`, and suppose that $`B'` is nondegenerate. The linear map $`\pi : V \to W`, given by
+{forward}`LinearMap.BilinForm.leftAdjoint` applied to $`B`, $`t` and $`hB'` is the left adjoint of
+$`t`: the vector $`\pi v` is characterized by $`B'(\pi(v), w) = B(v, t(w))` for every $`w`. It
+vanishes exactly on the vectors $`v` with $`B(v, t(w)) = 0` for every $`w`.
 
-When `t` pulls `B` back to `B'`, for instance for an isometric embedding `ι : (W, B') → (V, B)`,
-`π` is a left inverse of `t`. Then `V` is the orthogonal sum of the image of `t` and its
-orthogonal complement, and `π` is the orthogonal projection onto the first summand, read in `W`.
+When $`t` pulls $`B` back to $`B'`, for instance for an isometric embedding
+$`\iota : (W, B') \to (V, B)`, $`\pi` is a left inverse of $`t`. Then $`V` is the orthogonal sum of
+the image of $`t` and its orthogonal complement, and $`\pi` is the orthogonal projection onto the
+first summand, read in $`W`.
 
-For an endomorphism `g` of `W`, the linear map `v ↦ v + t (g (π v) - π v)`
-(`LinearMap.BilinForm.adjointExtension`) is the identity on the vectors killed by `π`. When `t`
-pulls `B` back to `B'`, it also acts as `g` on the image of `t`, read through `π`, and it is
-multiplicative in `g`.
+For an endomorphism $`g` of $`W`, the linear map $`v \mapsto v + t(g(\pi(v)) - \pi(v))`
+({forward}`LinearMap.BilinForm.adjointExtension`) is the identity on the vectors killed by $`\pi`.
+When $`t` pulls $`B` back to $`B'`, it also acts as $`g` on the image of $`t`, read through $`\pi`,
+and it is multiplicative in $`g`.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.leftAdjoint`: the left adjoint `π : V → W` of `t`.
-* `LinearMap.BilinForm.adjointExtension`: the linear map `v ↦ v + t (g (π v) - π v)`.
+* {forward}`LinearMap.BilinForm.leftAdjoint`: the left adjoint $`\pi : V \to W` of $`t`.
+* {forward}`LinearMap.BilinForm.adjointExtension`: the linear map
+  $`v \mapsto v + t(g(\pi(v)) - \pi(v))`.
 
 ## Main results
 
-* `LinearMap.BilinForm.apply_leftAdjoint`: `B' (π v) w = B v (t w)`.
-* `LinearMap.BilinForm.leftAdjoint_apply_left`: `π (t w) = w` when `t` pulls `B` back
-  to `B'`.
-* `LinearMap.BilinForm.leftAdjoint_adjointExtension`: `π (v + t (g (π v) - π v))` is `g (π v)`
-  when `t` pulls `B` back to `B'`.
-* `LinearMap.BilinForm.adjointExtension_apply_left` and
-  `LinearMap.BilinForm.adjointExtension_apply_of_leftAdjoint_eq_zero`: the extension of `g` acts
-  as `g` on the image of `t` when `t` pulls `B` back to `B'`, and fixes the vectors killed by `π`.
-* `LinearMap.BilinForm.adjointExtension_comp` and `LinearMap.BilinForm.adjointExtension_id`: the
-  extension is multiplicative when `t` pulls `B` back to `B'`, and sends the identity to the
-  identity.
+* {forward}`LinearMap.BilinForm.apply_leftAdjoint`: $`B'(\pi(v), w) = B(v, t(w))`.
+* {forward}`LinearMap.BilinForm.leftAdjoint_apply_left`: $`\pi(t(w)) = w` when $`t` pulls $`B` back
+  to $`B'`.
+* {forward}`LinearMap.BilinForm.leftAdjoint_adjointExtension`: $`\pi(v + t(g(\pi(v)) - \pi(v)))` is
+  $`g(\pi(v))` when $`t` pulls $`B` back to $`B'`.
+* {forward}`LinearMap.BilinForm.adjointExtension_apply_left` and
+  {forward}`LinearMap.BilinForm.adjointExtension_apply_of_leftAdjoint_eq_zero`: the extension of
+  $`g` acts as $`g` on the image of $`t` when $`t` pulls $`B` back to $`B'`, and fixes the vectors
+  killed by $`\pi`.
+* {forward}`LinearMap.BilinForm.adjointExtension_comp` and
+  {forward}`LinearMap.BilinForm.adjointExtension_id`: the extension is multiplicative when $`t`
+  pulls $`B` back to $`B'`, and sends the identity to the identity.
 -/
 
 public section
@@ -58,10 +64,11 @@ variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W
 /-! ## The left adjoint -/
 
 variable (B t) in
-/-- The left adjoint `π : V → W` of a linear map `t : W → V`, for a nondegenerate form `B'` on the
-finite-dimensional space `W`: `π v` is the unique vector such that `B' (π v) w = B v (t w)` for
-every `w`. When `t` is an isometric embedding, `π` is a left inverse of `t` and `t ∘ π` is the
-orthogonal projection onto the image of `t`. -/
+/-- The left adjoint $`\pi : V \to W` of a linear map $`t : W \to V`, for a nondegenerate form
+{lean}`B'` on the finite-dimensional space {lean}`W`: $`\pi v` is the unique vector such that
+$`B'(\pi(v), w) = B(v, t(w))` for every $`w`. When {lean}`t` is an isometric embedding, $`\pi` is a
+left inverse of {lean}`t` and $`t \circ \pi` is the orthogonal projection onto the image of
+{lean}`t`. -/
 noncomputable def leftAdjoint (hB' : B'.Nondegenerate) : V →ₗ[K] W :=
   (B'.toDual hB').symm.toLinearMap ∘ₗ t.dualMap ∘ₗ B
 
@@ -71,7 +78,8 @@ theorem apply_leftAdjoint (hB' : B'.Nondegenerate) (v : V) (w : W) :
     B' (B.leftAdjoint t hB' v) w = B v (t w) := by
   simp [leftAdjoint]
 
-/-- The left adjoint and `t` form an adjoint pair for the forms `B` on `V` and `B'` on `W`. -/
+/-- The left adjoint and {lean}`t` form an adjoint pair for the forms {lean}`B` on {lean}`V` and
+{lean}`B'` on {lean}`W`. -/
 theorem isAdjointPair_leftAdjoint (hB' : B'.Nondegenerate) :
     IsAdjointPair B B' (B.leftAdjoint t hB') t :=
   apply_leftAdjoint hB'
@@ -83,8 +91,8 @@ theorem eq_leftAdjoint_iff (hB' : B'.Nondegenerate) (v : V) (x : W) :
   rw [← sub_eq_zero]
   exact hB'.1 _ fun w ↦ by simp [h]
 
-/-- When `t` pulls `B` back to `B'`, for instance for an isometric embedding, the left adjoint is
-a left inverse of `t`. -/
+/-- When {lean}`t` pulls {lean}`B` back to {lean}`B'`, for instance for an isometric embedding, the
+left adjoint is a left inverse of {lean}`t`. -/
 @[simp]
 theorem leftAdjoint_apply_left (hB' : B'.Nondegenerate)
     (htt : ∀ w w', B (t w) (t w') = B' w w') (w : W) :
@@ -100,41 +108,43 @@ theorem leftAdjoint_eq_zero_iff (hB' : B'.Nondegenerate) (v : V) :
 /-! ## The extension -/
 
 variable (B t) in
-/-- The linear map `v ↦ v + t (g (π v) - π v)` for an endomorphism `g` of `W` and the left
-adjoint `π` of `t`. It is the identity on the orthogonal complement of the image of `t`, and when
-`t` pulls `B` back to `B'` it extends `g` (`LinearMap.BilinForm.leftAdjoint_adjointExtension`). -/
+/-- The linear map $`v \mapsto v + t(g(\pi(v)) - \pi(v))` for an endomorphism {lean}`g` of {lean}`W`
+and the left adjoint $`\pi` of {lean}`t`. It is the identity on the orthogonal complement of the
+image of {lean}`t`, and when {lean}`t` pulls {lean}`B` back to {lean}`B'` it extends {lean}`g`
+({forward}`LinearMap.BilinForm.leftAdjoint_adjointExtension`). -/
 noncomputable def adjointExtension (hB' : B'.Nondegenerate) (g : W →ₗ[K] W) : V →ₗ[K] V :=
   LinearMap.id + t ∘ₗ (g - LinearMap.id) ∘ₗ B.leftAdjoint t hB'
 
-/-- The extension of `g` acts by `v ↦ v + t (g (π v) - π v)`. -/
+/-- The extension of {lean}`g` acts by $`v \mapsto v + t(g(\pi(v)) - \pi(v))`. -/
 theorem adjointExtension_apply (hB' : B'.Nondegenerate) (g : W →ₗ[K] W) (v : V) :
     B.adjointExtension t hB' g v =
       v + t (g (B.leftAdjoint t hB' v) - B.leftAdjoint t hB' v) := by
   simp [adjointExtension]
 
-/-- When `t` pulls `B` back to `B'`, the extension of `g` acts as `g` on the image of `t`. -/
+/-- When {lean}`t` pulls {lean}`B` back to {lean}`B'`, the extension of {lean}`g` acts as {lean}`g`
+on the image of {lean}`t`. -/
 @[simp]
 theorem adjointExtension_apply_left (hB' : B'.Nondegenerate)
     (htt : ∀ w w', B (t w) (t w') = B' w w') (g : W →ₗ[K] W) (w : W) :
     B.adjointExtension t hB' g (t w) = t (g w) := by
   rw [adjointExtension_apply, leftAdjoint_apply_left hB' htt, map_sub, add_sub_cancel]
 
-/-- The extension of `g` fixes every vector killed by the left adjoint. -/
+/-- The extension of {lean}`g` fixes every vector killed by the left adjoint. -/
 theorem adjointExtension_apply_of_leftAdjoint_eq_zero (hB' : B'.Nondegenerate) (g : W →ₗ[K] W)
     {v : V} (hv : B.leftAdjoint t hB' v = 0) :
     B.adjointExtension t hB' g v = v := by
   rw [adjointExtension_apply, hv, map_zero, sub_zero, map_zero, add_zero]
 
-/-- When `t` pulls `B` back to `B'`, the left adjoint intertwines the extension of `g` with
-`g`. -/
+/-- When {lean}`t` pulls {lean}`B` back to {lean}`B'`, the left adjoint intertwines the extension of
+{lean}`g` with {lean}`g`. -/
 theorem leftAdjoint_adjointExtension (hB' : B'.Nondegenerate)
     (htt : ∀ w w', B (t w) (t w') = B' w w') (g : W →ₗ[K] W) (v : V) :
     B.leftAdjoint t hB' (B.adjointExtension t hB' g v) =
       g (B.leftAdjoint t hB' v) := by
   rw [adjointExtension_apply, map_add, leftAdjoint_apply_left hB' htt, add_sub_cancel]
 
-/-- When `t` pulls `B` back to `B'`, the extension of a composite is the composite of the
-extensions. -/
+/-- When {lean}`t` pulls {lean}`B` back to {lean}`B'`, the extension of a composite is the composite
+of the extensions. -/
 theorem adjointExtension_comp (hB' : B'.Nondegenerate)
     (htt : ∀ w w', B (t w) (t w') = B' w w') (f g : W →ₗ[K] W) :
     B.adjointExtension t hB' f ∘ₗ B.adjointExtension t hB' g =

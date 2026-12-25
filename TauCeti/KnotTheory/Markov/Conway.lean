@@ -8,27 +8,29 @@ module
 public import TauCeti.KnotTheory.BraidWord.SeifertMatrix.Polynomial.Conway
 public import TauCeti.KnotTheory.Markov.Basic
 
+set_option doc.verso true
+
 /-!
 # The Seifert-matrix Conway polynomial is a Markov invariant
 
-Compute the Conway polynomial of a closed braid by Seifert's algorithm on any representing
-word. The word algorithm includes the zero value for a disconnected Seifert surface.
-Word independence allows it to descend to braids. Cyclic rotation gives conjugation invariance,
-and either sign of stabilization preserves the polynomial. Thus Markov-equivalent braids have
-equal Conway polynomials. The polynomial vanishes on a braid with an uncrossed strand and
-satisfies the Conway skein relation; `TauCeti.KnotTheory.Markov.Alexander` uses these facts to
-identify it with the normalized Burau invariant.
+Compute the Conway polynomial of a closed braid by Seifert's algorithm on any representing word. The
+word algorithm includes the zero value for a disconnected Seifert surface. Word independence allows
+it to descend to braids. Cyclic rotation gives conjugation invariance, and either sign of
+stabilization preserves the polynomial. Thus Markov-equivalent braids have equal Conway polynomials.
+The polynomial vanishes on a braid with an uncrossed strand and satisfies the Conway skein relation;
+{module -checked}`TauCeti.KnotTheory.Markov.Alexander` uses these facts to identify it with the
+normalized Burau invariant.
 
 This is the Seifert-matrix algorithm on the braid presentation. No geometric correspondence
 between braid closures and smooth links is assumed.
 
-The word-invariant descent uses `TauCeti.MarkovBraid.liftWord` from
-`TauCeti.KnotTheory.Markov.Basic`.
+The word-invariant descent uses {name}`TauCeti.MarkovBraid.liftWord` from
+{module}`TauCeti.KnotTheory.Markov.Basic`.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapters 6 and 8.
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Chapters 1 and 3.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapters 6 and 8.
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Chapters 1 and 3.
 -/
 
 public noncomputable section
@@ -41,8 +43,9 @@ open BraidGroup BraidWord
 
 namespace MarkovBraid
 
-/-- The Seifert-matrix Conway polynomial of a closed braid, normalized by `∇(unknot) = 1`
-and with variable `z = s⁻¹ - s`. Any word representing the braid gives the same value. -/
+/-- The Seifert-matrix Conway polynomial of a closed braid, normalized by
+$`\nabla(\mathrm{unknot}) = 1` and with variable $`z = s^{-1} - s`. Any word representing the braid
+gives the same value. -/
 def conwayPolynomial (β : MarkovBraid) : ℤ[X] :=
   liftWord BraidWord.conwayPolynomial β
 
@@ -87,9 +90,9 @@ theorem conwayPolynomial_strandIncl {n : ℕ} (b : BraidGroup (n + 1)) :
   obtain ⟨w, rfl⟩ := toBraid_surjective b
   rw [← toBraid_strandIncl, conwayPolynomial_mk, BraidWord.conwayPolynomial_strandIncl]
 
-/-- **The Conway skein relation for closed braids.** Changing one crossing of a braid from
+/-- *The Conway skein relation for closed braids.* Changing one crossing of a braid from
 positive to negative, and smoothing it, give the three closures of a skein triple, and
-`∇₊ - ∇₋ = z ∇₀`. -/
+$`\nabla_+ - \nabla_- = z \nabla_0`. -/
 theorem conwayPolynomial_skein {n : ℕ} (b c : BraidGroup (n + 1)) (i : Fin n) :
     conwayPolynomial ⟨n, b * sigma (n := n + 1) i * c⟩ -
         conwayPolynomial ⟨n, b * (sigma (n := n + 1) i)⁻¹ * c⟩ =
@@ -103,7 +106,7 @@ theorem conwayPolynomial_skein {n : ℕ} (b c : BraidGroup (n + 1)) (i : Fin n) 
     conwayPolynomial_eq_of_toBraid_eq (β := ⟨n, _⟩) ((hw (-1)).trans (by simp)),
     ← toBraid_append, conwayPolynomial_mk, BraidWord.conwayPolynomial_skein]
 
-/-- The right-handed trefoil has Conway polynomial `1 + X²`. -/
+/-- The right-handed trefoil has Conway polynomial $`1 + X^2`. -/
 @[simp]
 theorem conwayPolynomial_sigma_pow_three :
     conwayPolynomial ⟨1, sigma 0 ^ 3⟩ = 1 + Polynomial.X ^ 2 := by

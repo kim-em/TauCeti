@@ -13,69 +13,73 @@ import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.Matrix.Symmetric
 import TauCeti.LinearAlgebra.PerfectPairing.Basis
 import TauCeti.Order.CompleteLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan splittings over an adically complete local domain
 
-Let `R` be a local domain, `π`-adically complete for a nonzero `π` with `2 ∣ π`; for instance
-`R = ℤ_[2]` and `π = 2`, or `R = ℤ_[p]` and `π = p` with `p` odd, where `2` is a unit. Let `B` be a
-symmetric form on a finite free module with a Jordan splitting `N` with respect to `π` whose
-constituents have index at most `j`, the constituent of index `j` being even at its own scale:
-`2 π ^ j` divides `B w w` for `w ∈ N j`. A linear map carrying `B` to a symmetric form `C` modulo
-`π ^ (j + 1)`, and the self-pairings modulo `2 π ^ (j + 1)`, is congruent modulo `π` to one
-carrying `B` exactly to `C` (`LinearMap.BilinForm.IsJordanSplitting.exists_isometry_of_dvd_sub`),
-and two such forms related by approximate isometries in both directions are isometric
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_of_dvd_sub`).
+Let $`R` be a local domain, $`\pi`-adically complete for a nonzero $`\pi` with $`2 \mid \pi`; for
+instance $`R = \mathbb{Z}_2` and $`\pi = 2`, or $`R = \mathbb{Z}_p` and $`\pi = p` with $`p` odd,
+where $`2` is a unit. Let $`B` be a symmetric form on a finite free module with a Jordan splitting
+$`N` with respect to $`\pi` whose constituents have index at most $`j`, the constituent of index
+$`j` being even at its own scale: $`2 \pi^j` divides $`B(w, w)` for $`w \in N j`. A linear map
+carrying $`B` to a symmetric form $`C` modulo $`\pi^{j + 1}`, and the self-pairings modulo
+$`2 \pi^{j + 1}`, is congruent modulo $`\pi` to one carrying $`B` exactly to $`C`
+({forward}`LinearMap.BilinForm.IsJordanSplitting.exists_isometry_of_dvd_sub`), and two such forms
+related by approximate isometries in both directions are isometric
+({forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_of_dvd_sub`).
 
-The main application is to two constituents `N j` and `N (j + 1)` that are both even at their own
-scales. Projecting along the constituents of index above `j` then carries `B` to the sum of the
-constituents of index at most `j` to exactly this precision, so this sum is an isometry invariant
-of `B`, although the individual constituents need not be
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_biSup_Iic_of_equivalent`). At `π = 2`
-the parity condition is type II, and a pair of consecutive constituents of type II, possibly zero,
-is where a Conway–Sloane 2-adic symbol breaks into trains: the constituents in the trains below
-such a break form an isometry invariant of a dyadic lattice.
+The main application is to two constituents $`N(j)` and $`N(j + 1)` that are both even at their own
+scales. Projecting along the constituents of index above $`j` then carries $`B` to the sum of the
+constituents of index at most $`j` to exactly this precision, so this sum is an isometry invariant
+of $`B`, although the individual constituents need not be
+({forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_biSup_Iic_of_equivalent`). At
+$`\pi = 2` the parity condition is type II, and a pair of consecutive constituents of type II,
+possibly zero, is where a Conway–Sloane 2-adic symbol breaks into trains: the constituents in the
+trains below such a break form an isometry invariant of a dyadic lattice.
 
 The constituents above the break are an isometry invariant as well
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_biSup_Ici_of_equivalent`). This is
-the same theorem applied to the dual lattices scaled by `π ^ m`, with `m` bounding the indices of
-the nonzero constituents: the scaled dual has the constituents `π ^ (m - i) • Uᵢ⁻¹` in reverse
-order and of the same parities, and isometric forms have isometric scaled duals
-(`LinearMap.BilinForm.equivalent_iff_equivalent_of_toMatrix_mul_eq_smul`). So two forms are
+({forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_biSup_Ici_of_equivalent`). This
+is the same theorem applied to the dual lattices scaled by $`\pi^m`, with $`m` bounding the indices
+of the nonzero constituents: the scaled dual has the constituents $`\pi^{m - i} \cdot U_i^{-1}` in
+reverse order and of the same parities, and isometric forms have isometric scaled duals
+({name}`LinearMap.BilinForm.equivalent_iff_equivalent_of_toMatrix_mul_eq_smul`). So two forms are
 isometric exactly when their two sides of a break are
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_equivalent_restrict_biSup_Iic_and_Ici`):
-at `π = 2`, the classification of dyadic lattices reduces to lattices whose 2-adic symbol has a
+({forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_equivalent_restrict_biSup_Iic_and_Ici`):
+at $`\pi = 2`, the classification of dyadic lattices reduces to lattices whose 2-adic symbol has a
 single train.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsJordanSplitting.exists_isometry_of_dvd_sub`: an approximate isometry out
-  of such a form is congruent modulo `π` to an exact one.
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_of_dvd_sub`: two such forms related by
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.exists_isometry_of_dvd_sub`: an approximate
+  isometry out of such a form is congruent modulo $`\pi` to an exact one.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_of_dvd_sub`: two such forms related by
   approximate isometries in both directions are isometric.
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_biSup_Iic_of_equivalent`: below two
-  consecutive constituents that are even at their own scales, the sum of the constituents of a
-  Jordan splitting is an isometry invariant.
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_biSup_Ici_of_equivalent`: so is the
-  sum of the constituents above them.
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_equivalent_restrict_biSup_Iic_and_Ici`:
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_biSup_Iic_of_equivalent`:
+  below two consecutive constituents that are even at their own scales, the sum of the constituents
+  of a Jordan splitting is an isometry invariant.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_biSup_Ici_of_equivalent`: so
+  is the sum of the constituents above them.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_equivalent_restrict_biSup_Iic_and_Ici`:
   across such a break, two forms are isometric exactly when the sums on either side are.
 
 ## Implementation notes
 
-In a basis adapted to the splitting, the Gram matrix of `B` is the block diagonal matrix of the
-rescaled constituents `π ^ i • Uᵢ`, with `Uᵢ` unimodular. The block diagonal matrix of the
-`π ^ (j - i) • Uᵢ⁻¹` is then a symmetric matrix with even diagonal whose product with it is
-`π ^ j • 1` (`LinearMap.BilinForm.exists_basis_toMatrix_mul_eq_of_isInternal`), which is the
-hypothesis of `LinearMap.BilinForm.IsSymm.exists_isometry_of_dvd_sub`. With `j = m` the block
-diagonal matrix of the `π ^ (m - i) • Uᵢ⁻¹` is the Gram matrix of the scaled dual form, built
-constituent by constituent as an orthogonal sum.
+In a basis adapted to the splitting, the Gram matrix of $`B` is the block diagonal matrix of the
+rescaled constituents $`\pi^i \cdot U_i`, with $`U_i` unimodular. The block diagonal matrix of the
+$`\pi^{j - i} \cdot U_i^{-1}` is then a symmetric matrix with even diagonal whose product with it is
+$`\pi^j \cdot 1` ({name}`LinearMap.BilinForm.exists_basis_toMatrix_mul_eq_of_isInternal`), which is
+the hypothesis of {name}`LinearMap.BilinForm.IsSymm.exists_isometry_of_dvd_sub`. With $`j = m` the
+block diagonal matrix of the $`\pi^{m - i} \cdot U_i^{-1}` is the Gram matrix of the scaled dual
+form, built constituent by constituent as an orthogonal sum.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
 -/
 
 public section
@@ -93,8 +97,8 @@ section Domain
 
 variable [IsDomain R] [IsLocalRing R]
 
-/-- The case of `exists_basis_toMatrix_mul_eq_of_isInternal` for a Jordan splitting, indexed by its
-nonzero constituents. -/
+/-- The case of {name}`exists_basis_toMatrix_mul_eq_of_isInternal` for a Jordan splitting, indexed
+by its nonzero constituents. -/
 private theorem IsJordanSplitting.exists_basis_toMatrix_mul_eq [Module.Free R M]
     [Module.Finite R M] (h : B.IsJordanSplitting π N) (hB : B.IsSymm) (hπ : π ≠ 0) (h2 : 2 ∣ π)
     {j : ℕ} (htop : ∀ i, j < i → N i = ⊥) (heven : ∀ w ∈ N j, 2 * π ^ j ∣ B w w) :
@@ -107,12 +111,13 @@ private theorem IsJordanSplitting.exists_basis_toMatrix_mul_eq [Module.Free R M]
     (fun i ↦ h.isModular i) (fun i ↦ not_lt.mp fun hj ↦ i.property (htop i hj))
   exact ⟨ι, _, _, b, H, hH, hHs, hHd h2 fun i hi ↦ hi ▸ heven⟩
 
-/-- **Approximate isometries out of a Jordan splitting.** Let `R` be a local domain, `π`-adically
-complete for a nonzero `π` with `2 ∣ π`, for instance `ℤ_[2]` with `π = 2`. Let `B` be a symmetric
-form on a finite free module with a Jordan splitting `N` with respect to `π` whose constituents
-have index at most `j`, the one of index `j` being even at its own scale. If a linear map `φ`
-carries `B` to a symmetric form `C` modulo `π ^ (j + 1)`, and the self-pairings modulo
-`2 * π ^ (j + 1)`, then a linear map `ψ ≡ φ` modulo `π` carries `B` exactly to `C`. -/
+/-- *Approximate isometries out of a Jordan splitting.* Let {lean}`R` be a local domain,
+{lean}`π`-adically complete for a nonzero {lean}`π` with $`2 \mid \pi`, for instance $`\mathbb{Z}_2`
+with $`\pi = 2`. Let {lean}`B` be a symmetric form on a finite free module with a Jordan splitting
+{lean}`N` with respect to {lean}`π` whose constituents have index at most {lean}`j`, the one of
+index {lean}`j` being even at its own scale. If a linear map {lean}`φ` carries {lean}`B` to a
+symmetric form {lean}`C` modulo $`\pi^{j + 1}`, and the self-pairings modulo $`2 \cdot \pi^{j + 1}`,
+then a linear map $`\psi \equiv \varphi` modulo {lean}`π` carries {lean}`B` exactly to {lean}`C`. -/
 theorem IsJordanSplitting.exists_isometry_of_dvd_sub [IsAdicComplete (Ideal.span {π}) R]
     [Module.Free R M] [Module.Finite R M] (h : B.IsJordanSplitting π N) (hB : B.IsSymm)
     (hπ : π ≠ 0) (h2 : 2 ∣ π) {j : ℕ} (htop : ∀ i, j < i → N i = ⊥)
@@ -123,12 +128,13 @@ theorem IsJordanSplitting.exists_isometry_of_dvd_sub [IsAdicComplete (Ideal.span
   obtain ⟨ι, _, _, b, H, hH, hHs, hHd⟩ := h.exists_basis_toMatrix_mul_eq hB hπ h2 htop heven
   exact hC.exists_isometry_of_dvd_sub π hB b hH hHs hHd φ h₁ h₂
 
-/-- **Forms with Jordan splittings related by approximate isometries are isometric.** Let `R` be a
-local domain, `π`-adically complete for a nonzero `π` with `2 ∣ π`, for instance `ℤ_[2]` with
-`π = 2`. Let `B` and `B'` be symmetric forms on finite free modules with Jordan splittings `N` and
-`N'` with respect to `π` whose constituents have index at most `j`, those of index `j` being even
-at their own scale. If linear maps in both directions carry each form to the other modulo
-`π ^ (j + 1)`, and the self-pairings modulo `2 * π ^ (j + 1)`, then `B` and `B'` are isometric. -/
+/-- *Forms with Jordan splittings related by approximate isometries are isometric.* Let {lean}`R` be
+a local domain, {lean}`π`-adically complete for a nonzero {lean}`π` with $`2 \mid \pi`, for instance
+$`\mathbb{Z}_2` with $`\pi = 2`. Let {lean}`B` and {lean}`B'` be symmetric forms on finite free
+modules with Jordan splittings {lean}`N` and {lean}`N'` with respect to {lean}`π` whose constituents
+have index at most {lean}`j`, those of index {lean}`j` being even at their own scale. If linear maps
+in both directions carry each form to the other modulo $`\pi^{j + 1}`, and the self-pairings modulo
+$`2 \cdot \pi^{j + 1}`, then {lean}`B` and {lean}`B'` are isometric. -/
 theorem IsJordanSplitting.equivalent_of_dvd_sub [IsAdicComplete (Ideal.span {π}) R]
     [Module.Free R M] [Module.Finite R M] [Module.Free R M'] [Module.Finite R M']
     {B' : BilinForm R M'} {N' : ℕ → Submodule R M'} (h : B.IsJordanSplitting π N)
@@ -154,14 +160,15 @@ section Dual
 
 variable [IsLocalRing R]
 
-/-- **The scaled dual of a Jordan splitting.** Let `B` be a symmetric form on a finite free module
-over a local ring with a Jordan splitting `N` with respect to a non-zero-divisor `π` whose
-constituents have index at most `m`. Write the constituent `N i` as `π ^ i • Uᵢ` in a basis, with
-`Uᵢ` unimodular. The form `D` which is `π ^ (m - i) • Uᵢ⁻¹` on `N i`, in the same basis, and for
-which the `N i` are orthogonal is a symmetric form with the Jordan splitting `k ↦ N (m - k)`: it is
-`B` read on its dual lattice and scaled by `π ^ m`. On each constituent the Gram matrices of `B`
-and `D` multiply to `π ^ m • 1`, and a constituent even at its own scale for `B` is even at its own
-scale for `D`, by `Matrix.IsSymm.two_dvd_inv_apply_self`. -/
+/-- *The scaled dual of a Jordan splitting.* Let {lean}`B` be a symmetric form on a finite free
+module over a local ring with a Jordan splitting {lean}`N` with respect to a non-zero-divisor
+{lean}`π` whose constituents have index at most {lean}`m`. Write the constituent $`N(i)` as
+$`\pi^i \cdot U_i` in a basis, with $`U_i` unimodular. The form $`D` which is
+$`\pi^{m - i} \cdot U_i^{-1}` on $`N(i)`, in the same basis, and for which the $`N(i)` are
+orthogonal is a symmetric form with the Jordan splitting $`k \mapsto N (m - k)`: it is {lean}`B`
+read on its dual lattice and scaled by $`\pi^m`. On each constituent the Gram matrices of {lean}`B`
+and $`D` multiply to $`\pi^m \cdot 1`, and a constituent even at its own scale for {lean}`B` is even
+at its own scale for $`D`, by {name}`Matrix.IsSymm.two_dvd_inv_apply_self`. -/
 private theorem IsJordanSplitting.exists_dual [Module.Free R M] [Module.Finite R M]
     (h : B.IsJordanSplitting π N) (hB : B.IsSymm) (hπ : π ∈ nonZeroDivisors R) {m : ℕ}
     (htop : ∀ i, m < i → N i = ⊥) :
@@ -223,20 +230,23 @@ private theorem IsJordanSplitting.exists_dual [Module.Free R M] [Module.Finite R
 
 end Dual
 
-/-- **The constituents below two consecutive constituents of type II.** Let `R` be a local domain,
-`π`-adically complete for a nonzero `π` with `2 ∣ π`, for instance `ℤ_[2]` with `π = 2`. Let `B` be
-a symmetric form on a finite free module, isometric to a form `B'`, and let `N` and `N'` be Jordan
-splittings of `B` and `B'` with respect to `π`. Suppose that the constituents `N j` and `N (j + 1)`
-are even at their own scales (of type II, possibly zero). Then the sums of the constituents of index
-at most `j` of the two splittings are isometric. The parity hypotheses are isometry invariants, so
-they are only assumed for `N`.
+/-- *The constituents below two consecutive constituents of type II.* Let {lean}`R` be a local
+domain, {lean}`π`-adically complete for a nonzero {lean}`π` with $`2 \mid \pi`, for instance
+$`\mathbb{Z}_2` with $`\pi = 2`. Let {lean}`B` be a symmetric form on a finite free module,
+isometric to a form {lean}`B'`, and let {lean}`N` and {lean}`N'` be Jordan splittings of {lean}`B`
+and {lean}`B'` with respect to {lean}`π`. Suppose that the constituents {lean}`N j` and
+{lean}`N (j + 1)` are even at their own scales (of type II, possibly zero). Then the sums of the
+constituents of index at most {lean}`j` of the two splittings are isometric. The parity hypotheses
+are isometry invariants, so they are only assumed for {lean}`N`.
 
-At `π = 2`, such a pair of constituents is where a Conway–Sloane 2-adic symbol breaks into trains,
-so the part of a dyadic lattice in the trains below the break is an isometry invariant. Neither
-hypothesis can be dropped. Over `ℤ_[2]`, `!![0, 1; 1, 0] ⊥ ⟨2⟩ ≅ !![2, 1; 1, 2] ⊥ ⟨-6⟩`, while
-the constituents of index `0`, of type II, are not isometric. Also
-`⟨1⟩ ⊥ !![0, 2; 2, 0] ≅ ⟨5⟩ ⊥ !![4, 2; 2, 4]`, while the constituents `⟨1⟩` and `⟨5⟩` of index
-`0`, of type I, are not isometric. -/
+At $`\pi = 2`, such a pair of constituents is where a Conway–Sloane 2-adic symbol breaks into
+trains, so the part of a dyadic lattice in the trains below the break is an isometry invariant.
+Neither hypothesis can be dropped. Over $`\mathbb{Z}_2`,
+$`\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \perp \langle 2 \rangle \cong \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} \perp \langle -6 \rangle`,
+while the constituents of index $`0`, of type II, are not isometric. Also
+$`\langle 1 \rangle \perp \begin{pmatrix} 0 & 2 \\ 2 & 0 \end{pmatrix} \cong \langle 5 \rangle \perp \begin{pmatrix} 4 & 2 \\ 2 & 4 \end{pmatrix}`,
+while the constituents $`\langle1\rangle` and $`\langle5\rangle` of index $`0`, of type I, are not
+isometric. -/
 theorem IsJordanSplitting.equivalent_restrict_biSup_Iic_of_equivalent [IsDomain R]
     [IsLocalRing R] [IsAdicComplete (Ideal.span {π}) R] [Module.Free R M] [Module.Finite R M]
     {B' : BilinForm R M'} {N' : ℕ → Submodule R M'} (h : B.IsJordanSplitting π N)
@@ -270,16 +280,17 @@ theorem IsJordanSplitting.equivalent_restrict_biSup_Iic_of_equivalent [IsDomain 
   · simpa [ε.map_app] using hproj' (ε x) (ε y)
   · simpa [ε.map_app] using hproj'₂ (ε x)
 
-/-- **The constituents above two consecutive constituents of type II.** Let `R` be a local domain,
-`π`-adically complete for a nonzero `π` with `2 ∣ π`, for instance `ℤ_[2]` with `π = 2`. Let `B` be
-a symmetric form on a finite free module, isometric to a form `B'`, and let `N` and `N'` be Jordan
-splittings of `B` and `B'` with respect to `π`. Suppose that the constituents `N j` and `N (j + 1)`
-are even at their own scales (of type II, possibly zero). Then the sums of the constituents of index
-at least `j + 1` of the two splittings are isometric.
+/-- *The constituents above two consecutive constituents of type II.* Let {lean}`R` be a local
+domain, {lean}`π`-adically complete for a nonzero {lean}`π` with $`2 \mid \pi`, for instance
+$`\mathbb{Z}_2` with $`\pi = 2`. Let {lean}`B` be a symmetric form on a finite free module,
+isometric to a form {lean}`B'`, and let {lean}`N` and {lean}`N'` be Jordan splittings of {lean}`B`
+and {lean}`B'` with respect to {lean}`π`. Suppose that the constituents {lean}`N j` and
+{lean}`N (j + 1)` are even at their own scales (of type II, possibly zero). Then the sums of the
+constituents of index at least $`j + 1` of the two splittings are isometric.
 
-This is the counterpart of `IsJordanSplitting.equivalent_restrict_biSup_Iic_of_equivalent` on the
-other side of the break: at `π = 2`, the part of a dyadic lattice in the trains above a break is an
-isometry invariant as well. -/
+This is the counterpart of {name}`IsJordanSplitting.equivalent_restrict_biSup_Iic_of_equivalent` on
+the other side of the break: at $`\pi = 2`, the part of a dyadic lattice in the trains above a break
+is an isometry invariant as well. -/
 theorem IsJordanSplitting.equivalent_restrict_biSup_Ici_of_equivalent [IsDomain R]
     [IsLocalRing R] [IsAdicComplete (Ideal.span {π}) R] [Module.Free R M] [Module.Finite R M]
     {B' : BilinForm R M'} {N' : ℕ → Submodule R M'} (h : B.IsJordanSplitting π N)
@@ -340,9 +351,9 @@ theorem IsJordanSplitting.equivalent_restrict_biSup_Ici_of_equivalent [IsDomain 
   exact (equivalent_iff_equivalent_of_toMatrix_mul_eq_smul c c' (pow_mem hπ' m) hc hc').mpr hlow
 
 /-- Across a break between two consecutive constituents that are even at their own scales, the
-isometry class of a form is that of its two sides: the constituents of index at most `j` and those
-of index at least `j + 1`. At `π = 2` this reduces the classification of dyadic lattices to that
-of the lattices whose Conway–Sloane 2-adic symbol has a single train. -/
+isometry class of a form is that of its two sides: the constituents of index at most {lean}`j` and
+those of index at least $`j + 1`. At $`\pi = 2` this reduces the classification of dyadic lattices
+to that of the lattices whose Conway–Sloane 2-adic symbol has a single train. -/
 theorem IsJordanSplitting.equivalent_iff_equivalent_restrict_biSup_Iic_and_Ici [IsDomain R]
     [IsLocalRing R] [IsAdicComplete (Ideal.span {π}) R] [Module.Free R M] [Module.Finite R M]
     {B' : BilinForm R M'} {N' : ℕ → Submodule R M'} (h : B.IsJordanSplitting π N)

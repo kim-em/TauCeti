@@ -9,45 +9,52 @@ public import TauCeti.Algebra.Homology.Cube.Dual.Complex
 public import TauCeti.Algebra.Homology.LinearHomComplex.Basic
 public import TauCeti.KnotTheory.Khovanov.Complex
 public import TauCeti.KnotTheory.Khovanov.Resolution.Mirror
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Khovanov complex of the mirror diagram is the dual complex
 
-For a planar oriented PD-code `D`, the normalized Khovanov complex of the mirror `D.mirror` in
-quantum degree `j` is isomorphic to the dual of the normalized Khovanov complex of `D` in
-quantum degree `-j`, the cochain complex `Hom(C(D)_{-j}, R)` of linear maps into `R` placed in
-degree `0` (`TauCeti.OrientedPDCode.khovanovComplexMirrorIso`). Its term in cochain degree `i` is
-`Hom(C(D)^{-i}_{-j}, R)`, so the bidegree `(i, j)` of the mirror corresponds to `(-i, -j)`.
+For a planar oriented PD-code $`D`, the normalized Khovanov complex of the mirror
+{name}`TauCeti.OrientedPDCode.mirror` of $`D` in quantum degree $`j` is isomorphic to the dual of
+the normalized Khovanov complex of $`D` in quantum degree $`-j`, the cochain complex
+$`\operatorname{Hom}(C(D)_{-j}, R)` of linear maps into $`R` placed in degree $`0`
+({forward}`TauCeti.OrientedPDCode.khovanovComplexMirrorIso`). Its term in cochain degree $`i` is
+$`\operatorname{Hom}(C(D)^{-i}_{-j}, R)`, so the bidegree $`(i, j)` of the mirror corresponds to
+$`(-i, -j)`.
 
 The isomorphism combines three identifications. The Frobenius pairing identifies the cube of
-resolutions of the mirror with the dual cube of the cube of resolutions of `D`
-(`TauCeti.PDCode.mirrorKhovanovBracketIso`). The totalization of a dual cube, shifted by
-`b = n₊(D) = n₋(D.mirror)`, is the dual of the totalization shifted by `a = n₋(D)`, since
-`a + b` is the number of crossings (`CategoryTheory.Functor.dualCubeComplexIso`). Finally the
-normalized complexes are the native cochain shifts of the brackets by their negative crossing
-counts (`TauCeti.OrientedPDCode.khovanovComplexShiftIso`). The resulting isomorphism respects the
+resolutions of the mirror with the dual cube of the cube of resolutions of $`D`
+({name}`TauCeti.PDCode.mirrorKhovanovBracketIso`). The totalization of a dual cube, shifted by
+$`b = n_+(D) = n_-(\operatorname{mirror}(D))`, is the dual of the totalization shifted by
+$`a = n_-(D)`, since $`a + b` is the number of crossings
+({name}`CategoryTheory.Functor.dualCubeComplexIso`). Finally the normalized complexes are the native
+cochain shifts of the brackets by their negative crossing counts
+({name}`TauCeti.OrientedPDCode.khovanovComplexShiftIso`). The resulting isomorphism respects the
 differentials with all their signs; it is not merely an identification of ranks.
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.khovanovComplexMirrorIso D hD R j`: the isomorphism from the
-  normalized Khovanov complex of `D.mirror` in quantum degree `j` to the dual of the normalized
-  Khovanov complex of `D` in quantum degree `-j`.
+* {forward}`TauCeti.OrientedPDCode.khovanovComplexMirrorIso`, for a planar diagram $`D` over a
+  commutative ring $`R`: the isomorphism from the normalized Khovanov complex of
+  $`\operatorname{mirror}(D)` in quantum degree $`j` to the dual of the normalized Khovanov complex
+  of $`D` in quantum degree $`-j`.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.khovanovComplexMirrorIso_hom_f_apply`: the isomorphism sends an
-  element `x` of the state `S` of the mirror to the cochain pairing `x` with the complementary
-  state `Sᶜ` of `D` by the Frobenius pairing of circle tensors, times the sign
-  `(-1)^(i n) * Finset.dualCubeSign S n₋(D)`.
-* `TauCeti.OrientedPDCode.khovanovComplexMirrorIso_inv_f_apply`: the inverse isomorphism sends a
-  cochain `f` to the element whose state-`S` component pairs with `y` in the state `Sᶜ` of `D`
-  to `f(y)`, times the same sign.
+* {forward}`TauCeti.OrientedPDCode.khovanovComplexMirrorIso_hom_f_apply`: the isomorphism sends an
+  element $`x` of the state $`S` of the mirror to the cochain pairing $`x` with the complementary
+  state $`S^c` of $`D` by the Frobenius pairing of circle tensors, times the sign
+  $`(-1)^{i n}` times {name}`Finset.dualCubeSign` of $`S` and $`n_-(D)`.
+* {forward}`TauCeti.OrientedPDCode.khovanovComplexMirrorIso_inv_f_apply`: the inverse isomorphism
+  sends a cochain $`f` to the element whose state-$`S` component pairs with $`y` in the state $`S^c`
+  of $`D` to $`f(y)`, times the same sign.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §7.3.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §7.3.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §3.
 -/
 
@@ -64,8 +71,8 @@ universe u
 variable {n : ℕ} (D : OrientedPDCode n) (hD : D.toPDCode.IsPlanar) (R : Type u) [CommRing R]
   (j : ℤ)
 
-/-- The quantum degree of the cube of `D` dual to the bracket degree of the mirror used in
-quantum degree `j`. -/
+/-- The quantum degree of the cube of {lean}`D` dual to the bracket degree of the mirror used in
+quantum degree {lean}`j`. -/
 private lemma mirror_cube_degree :
     (n : ℤ) - (j - D.mirror.positiveCrossingCount + 2 * D.mirror.negativeCrossingCount) =
       -j - D.positiveCrossingCount + 2 * D.negativeCrossingCount := by
@@ -73,7 +80,8 @@ private lemma mirror_cube_degree :
   simp only [positiveCrossingCount_mirror, negativeCrossingCount_mirror]
   omega
 
-/-- The negative crossing counts of `D` and of its mirror add up to the number of crossings. -/
+/-- The negative crossing counts of {lean}`D` and of its mirror add up to the number of crossings.
+-/
 private lemma negativeCrossingCount_add_mirror :
     (D.negativeCrossingCount : ℤ) + D.mirror.negativeCrossingCount = Fintype.card (Fin n) := by
   have := D.positiveCrossingCount_add_negativeCrossingCount
@@ -86,15 +94,16 @@ private lemma khovanovBracket_congr {P Q : PDCode n} (e : P = Q) (hP : P.IsPlana
   subst e
   rfl
 
-/-- **The Khovanov complex of the mirror is the dual complex.** For a planar oriented code `D`,
-the normalized Khovanov complex of `D.mirror` in quantum degree `j` is isomorphic to the dual
-`Hom(C(D)_{-j}, R)` of the normalized Khovanov complex of `D` in quantum degree `-j`, the
-`R`-linear Hom complex into `R` placed in degree `0`. In cochain degree `i` it pairs the states of
-the mirror with `|S| - n₋(D.mirror) = i` with the complementary states of `D`, of cochain
-degree `-i`, by the Frobenius pairing of their circle tensors, up to a sign depending on the state
-and the degree (`TauCeti.OrientedPDCode.khovanovComplexMirrorIso_hom_f_apply` and
-`TauCeti.OrientedPDCode.khovanovComplexMirrorIso_inv_f_apply`). Any planarity proof `hD'` for the
-mirror may be used. -/
+/-- *The Khovanov complex of the mirror is the dual complex.* For a planar oriented code {lean}`D`,
+the normalized Khovanov complex of {lean}`D.mirror` in quantum degree {lean}`j` is isomorphic to the
+dual $`\operatorname{Hom}(C(D)_{-j}, R)` of the normalized Khovanov complex of {lean}`D` in quantum
+degree $`-j`, the {lean}`R`-linear Hom complex into {lean}`R` placed in degree $`0`. In cochain
+degree $`i` it pairs the states of the mirror with $`|S| - n_-(\operatorname{mirror}(D)) = i` with
+the complementary states of {lean}`D`, of cochain degree $`-i`, by the Frobenius pairing of their
+circle tensors, up to a sign depending on the state and the degree
+({forward}`TauCeti.OrientedPDCode.khovanovComplexMirrorIso_hom_f_apply` and
+{forward}`TauCeti.OrientedPDCode.khovanovComplexMirrorIso_inv_f_apply`). Any planarity proof
+{lean}`hD'` for the mirror may be used. -/
 def khovanovComplexMirrorIso (hD' : D.mirror.toPDCode.IsPlanar) :
     D.mirror.khovanovComplex hD' R j ≅
       linearHomComplex R (D.khovanovComplex hD R (-j))
@@ -161,11 +170,12 @@ private lemma resolutionCubeι_eqToHom {k k' : ℤ} (hk : k = k') (T : Finset (F
   subst hk
   rfl
 
-/-- In cochain degree `i`, the mirror isomorphism sends an element `x` of the state `S` of the
-mirror to the cochain of degree `i` on the projection onto the complementary state `Sᶜ` of `D`
-followed by the Frobenius pairing with `x`, times `(-1)^(i n) * Finset.dualCubeSign S n₋(D)`. The
-vertex `S` of the cube of `D.mirror` is identified with that of the mirror of the underlying
-code of `D`, on which `TauCeti.PDCode.mirrorResolutionCubeIso` pairs circle tensors. -/
+/-- In cochain degree {lean}`i`, the mirror isomorphism sends an element {lean}`x` of the state
+{lean}`S` of the mirror to the cochain of degree {lean}`i` on the projection onto the complementary
+state $`S^c` of {lean}`D` followed by the Frobenius pairing with {lean}`x`, times
+$`(-1)^{i n} \cdot \operatorname{dualCubeSign}(S, n_-(D))`. The vertex {lean}`S` of the cube of
+{lean}`D.mirror` is identified with that of the mirror of the underlying code of {lean}`D`, on which
+{name}`TauCeti.PDCode.mirrorResolutionCubeIso` pairs circle tensors. -/
 theorem khovanovComplexMirrorIso_hom_f_apply (hD' : D.mirror.toPDCode.IsPlanar) (i : ℤ)
     (S : {S : Finset (Fin n) // (#S : ℤ) = i + D.mirror.negativeCrossingCount})
     (x : (D.mirror.toPDCode.resolutionCube hD' R
@@ -233,10 +243,11 @@ theorem khovanovComplexMirrorIso_hom_f_apply (hD' : D.mirror.toPDCode.IsPlanar) 
     PDCode.mirrorResolutionCubeIso_hom_app_apply, resolutionCubeι_eqToHom D hD R
       (mirror_cube_degree D j).symm]
 
-/-- In cochain degree `i`, the inverse mirror isomorphism sends a cochain `f` to the element whose
-component `x` on the state `S` of the mirror pairs with each `y` in the complementary state `Sᶜ`
-of `D` to `f(y)`, times `(-1)^(i n) * Finset.dualCubeSign S n₋(D)`. Since the Frobenius pairing is
-perfect, this determines the component. -/
+/-- In cochain degree {lean}`i`, the inverse mirror isomorphism sends a cochain {lean}`f` to the
+element whose component $`x` on the state {lean}`S` of the mirror pairs with each {lean}`y` in the
+complementary state $`S^c` of {lean}`D` to $`f(y)`, times
+$`(-1)^{i n} \cdot \operatorname{dualCubeSign}(S, n_-(D))`. Since the Frobenius pairing is perfect,
+this determines the component. -/
 theorem khovanovComplexMirrorIso_inv_f_apply (hD' : D.mirror.toPDCode.IsPlanar) (i : ℤ)
     (S : {S : Finset (Fin n) // (#S : ℤ) = i + D.mirror.negativeCrossingCount})
     (f : HomComplex.Cochain (D.khovanovComplex hD R (-j))

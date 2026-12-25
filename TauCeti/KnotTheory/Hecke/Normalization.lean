@@ -9,59 +9,67 @@ public import TauCeti.Algebra.Group.Units.Basic
 public import TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace.Polynomial
 public import TauCeti.KnotTheory.Hecke.Trace
 public import TauCeti.RingTheory.AdjoinRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic coefficient extension for normalized Hecke braid traces
 
-For the Ocneanu Markov trace with unit parameter `a : Rˣ` on the infinite type-A Hecke algebra at
-`q : Rˣ`, the positive and negative stabilization constants are `a` and `a - (q - q⁻¹)`. When the
-negative stabilization constant is also a unit `b : Rˣ`, normalizing `MarkovBraid.heckeTrace`
-requires a writhe unit `l` satisfying `l ^ 2 = b * a⁻¹` together with the strand-number factor
-`C = (l * a)⁻¹`. Such a square root need not exist in `R`.
+For the Ocneanu Markov trace with unit parameter $`a : R^x` on the infinite type-A Hecke algebra at
+$`q : R^x`, the positive and negative stabilization constants are $`a` and $`a - (q - q^{-1})`. When
+the negative stabilization constant is also a unit $`b : R^x`, normalizing
+{name (full := TauCeti.MarkovBraid.heckeTrace)}`MarkovBraid.heckeTrace` requires a writhe unit $`l`
+satisfying $`l^2 = b \cdot a^{-1}` together with the strand-number factor $`C = (l \cdot a)^{-1}`.
+Such a square root need not exist in $`R`.
 
-Adjoining a root of the monic quadratic polynomial `X ^ 2 - C (b * a⁻¹)` produces the universal
-commutative `R`-algebra `AdjoinRoot (X ^ 2 - C (b * a⁻¹))` carrying that unit root
-(`TauCeti.heckeRootUnit`). Over any commutative ring `R`, the Ocneanu trace factor of any braid
-comes from the base ring `R` (`TauCeti.MarkovBraid.heckeQuadraticTrace_eq_mul_algebraMap`), the
-trace satisfies the unknot, unlink, strand-inclusion, and skein identities, and when
-`b = a - (q - q⁻¹)` it descends to unframed Markov equivalence
-(`TauCeti.heckeQuadraticBraidInvariant`). Any `R`-algebra carrying a chosen unit root receives this
-universal invariant via `AdjoinRoot.algHomEquiv`
-(`TauCeti.MarkovBraid.algHomEquiv_symm_heckeQuadraticTrace` and
-`TauCeti.algHomEquiv_symm_heckeQuadraticBraidInvariant`). Choosing the other square root `-l`
-changes the unlink factor to `-C` and multiplies the trace of a braid on `n + 1` strands with
-exponent sum `w` by `(-1) ^ (n + w)`, which is `(-1) ^ (c - 1)` for the number `c` of components
-of the closure (`TauCeti.MarkovBraid.algHomEquiv_symm_neg_root_heckeQuadraticTrace`).
+Adjoining a root of the monic quadratic polynomial $`X^2 - C(b \cdot a^{-1})` produces the universal
+commutative $`R`-algebra $`\operatorname{AdjoinRoot}(X^2 - C(b \cdot a^{-1}))` carrying that unit
+root ({forward}`TauCeti.heckeRootUnit`). Over any commutative ring $`R`, the Ocneanu trace factor of
+any braid comes from the base ring $`R`
+({forward}`TauCeti.MarkovBraid.heckeQuadraticTrace_eq_mul_algebraMap`), the trace satisfies the
+unknot, unlink, strand-inclusion, and skein identities, and when $`b = a - (q - q^{-1})` it descends
+to unframed Markov equivalence ({forward}`TauCeti.heckeQuadraticBraidInvariant`). Any $`R`-algebra
+carrying a chosen unit root receives this universal invariant via {name}`AdjoinRoot.algHomEquiv`
+({forward}`TauCeti.MarkovBraid.algHomEquiv_symm_heckeQuadraticTrace` and
+{forward}`TauCeti.algHomEquiv_symm_heckeQuadraticBraidInvariant`). Choosing the other square root
+$`-l` changes the unlink factor to $`-C` and multiplies the trace of a braid on $`n + 1` strands
+with exponent sum $`w` by $`(-1)^{n + w}`, which is $`(-1)^{c - 1}` for the number $`c` of
+components of the closure
+({forward}`TauCeti.MarkovBraid.algHomEquiv_symm_neg_root_heckeQuadraticTrace`).
 
 ## Main definitions
 
-* `TauCeti.heckeRootUnit`: the canonical unit square root of `b * a⁻¹` in
-  `AdjoinRoot (X ^ 2 - C (b * a⁻¹))`.
-* `TauCeti.MarkovBraid.heckeQuadraticTrace`: the normalized Ocneanu braid trace in the universal
-  quadratic root extension.
-* `TauCeti.heckeQuadraticBraidInvariant`: its descent to `Quot MarkovEquiv`.
+* {forward}`TauCeti.heckeRootUnit`: the canonical unit square root of $`b \cdot a^{-1}` in
+  $`\operatorname{AdjoinRoot}(X^2 - C(b \cdot a^{-1}))`.
+* {forward}`TauCeti.MarkovBraid.heckeQuadraticTrace`: the normalized Ocneanu braid trace in the
+  universal quadratic root extension.
+* {forward}`TauCeti.heckeQuadraticBraidInvariant`: its descent to
+  {forward_lean (ns := TauCeti.MarkovBraid)}`Quot MarkovEquiv`.
 
 ## Main results
 
-* `TauCeti.MarkovBraid.heckeQuadraticTrace_one`,
-  `TauCeti.MarkovBraid.heckeQuadraticTrace_one_strand`,
-  `TauCeti.MarkovBraid.heckeQuadraticTrace_strandIncl`, and
-  `TauCeti.MarkovBraid.heckeQuadraticTrace_skein`: characteristic normalization and skein laws of
-  `heckeQuadraticTrace`.
-* `TauCeti.MarkovBraid.heckeQuadraticTrace_eq_mul_algebraMap`: the Ocneanu trace factor comes from
-  the base ring `R`, while only the writhe and strand-count prefactors lie in the extension.
-* `TauCeti.MarkovBraid.algHomEquiv_symm_heckeQuadraticTrace` and
-  `TauCeti.algHomEquiv_symm_heckeQuadraticBraidInvariant`: specializing along any `R`-algebra choice
-  of unit square root recovers the normalized Ocneanu braid trace and invariant in that algebra.
-* `TauCeti.MarkovBraid.algHomEquiv_symm_neg_root_heckeQuadraticTrace`: the endomorphism
-  exchanging the two square roots multiplies the trace by `(-1) ^ (c - 1)`, `c` the number of
+* {forward}`TauCeti.MarkovBraid.heckeQuadraticTrace_one`,
+  {forward}`TauCeti.MarkovBraid.heckeQuadraticTrace_one_strand`,
+  {forward}`TauCeti.MarkovBraid.heckeQuadraticTrace_strandIncl`, and
+  {forward}`TauCeti.MarkovBraid.heckeQuadraticTrace_skein`: characteristic normalization and skein
+  laws of {forward (full := TauCeti.MarkovBraid.heckeQuadraticTrace)}`heckeQuadraticTrace`.
+* {forward}`TauCeti.MarkovBraid.heckeQuadraticTrace_eq_mul_algebraMap`: the Ocneanu trace factor
+  comes from the base ring $`R`, while only the writhe and strand-count prefactors lie in the
+  extension.
+* {forward}`TauCeti.MarkovBraid.algHomEquiv_symm_heckeQuadraticTrace` and
+  {forward}`TauCeti.algHomEquiv_symm_heckeQuadraticBraidInvariant`: specializing along any
+  $`R`-algebra choice of unit square root recovers the normalized Ocneanu braid trace and invariant
+  in that algebra.
+* {forward}`TauCeti.MarkovBraid.algHomEquiv_symm_neg_root_heckeQuadraticTrace`: the endomorphism
+  exchanging the two square roots multiplies the trace by $`(-1)^{c - 1}`, $`c` the number of
   components of the closure.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Section 6.
-* C. Kassel and V. Turaev, *Braid Groups*, Springer GTM 247 (2008), Section 4.2.
+* C. Kassel and V. Turaev, _Braid Groups_, Springer GTM 247 (2008), Section 4.2.
 -/
 
 public noncomputable section
@@ -72,27 +80,28 @@ open Polynomial InfiniteTypeAHeckeAlgebra
 
 variable {R : Type*} [CommRing R]
 
-/-- The canonical unit square root of `b * a⁻¹` in the quadratic `R`-algebra
-`AdjoinRoot (X ^ 2 - C (b * a⁻¹))`. -/
+/-- The canonical unit square root of $`b \cdot a^{-1}` in the quadratic {lean}`R`-algebra
+$`\operatorname{AdjoinRoot}(X^2 - C(b \cdot a^{-1}))`. -/
 def heckeRootUnit (a b : Rˣ) :
     (AdjoinRoot (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R)))ˣ :=
   (AdjoinRoot.isUnit_root_X_pow_sub_C (b * a⁻¹).isUnit two_ne_zero).unit
 
-/-- The underlying element of `heckeRootUnit a b` is `AdjoinRoot.root`. -/
+/-- The underlying element of {lean}`heckeRootUnit a b` is {name}`AdjoinRoot.root`. -/
 @[simp]
 theorem coe_heckeRootUnit (a b : Rˣ) :
     (heckeRootUnit a b : AdjoinRoot (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R))) =
       AdjoinRoot.root (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R)) :=
   IsUnit.unit_spec _
 
-/-- The square of `heckeRootUnit a b` is the image of `b * a⁻¹`. -/
+/-- The square of {lean}`heckeRootUnit a b` is the image of $`b \cdot a^{-1}`. -/
 theorem heckeRootUnit_sq (a b : Rˣ) :
     (heckeRootUnit a b : AdjoinRoot (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R))) ^ 2 =
       algebraMap R (AdjoinRoot (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R))) ((b * a⁻¹ : Rˣ) : R) := by
   rw [coe_heckeRootUnit, AdjoinRoot.root_X_pow_sub_C_pow, AdjoinRoot.algebraMap_eq]
 
-/-- When `b = a - (q - q⁻¹)`, `heckeRootUnit a b` satisfies the quadratic stabilization relation
-`l ^ 2 * a = a - (q - q⁻¹)` in `AdjoinRoot (X ^ 2 - C (b * a⁻¹))`. -/
+/-- When $`b = a - (q - q^{-1})`, {lean}`heckeRootUnit a b` satisfies the quadratic stabilization
+relation $`l^2 \cdot a = a - (q - q^{-1})` in $`\operatorname{AdjoinRoot}(X^2 - C(b \cdot a^{-1}))`.
+-/
 theorem heckeRootUnit_sq_mul (q a b : Rˣ) (hb : (b : R) = (a : R) - ((q : R) - ↑q⁻¹)) :
     (heckeRootUnit a b : AdjoinRoot (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R))) ^ 2 *
         algebraMap R (AdjoinRoot (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R))) a =
@@ -108,8 +117,8 @@ theorem heckeRootUnit_sq_mul (q a b : Rˣ) (hb : (b : R) = (a : R) - ((q : R) - 
 
 namespace MarkovBraid
 
-/-- The normalized Ocneanu braid trace at parameter `a`, valued in the universal quadratic root
-extension `AdjoinRoot (X ^ 2 - C (b * a⁻¹))`. -/
+/-- The normalized Ocneanu braid trace at parameter {lean}`a`, valued in the universal quadratic
+root extension $`\operatorname{AdjoinRoot}(X^2 - C(b \cdot a^{-1}))`. -/
 def heckeQuadraticTrace (β : MarkovBraid) (q a b : Rˣ) :
     AdjoinRoot (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R)) :=
   let S := AdjoinRoot (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R))
@@ -119,7 +128,7 @@ def heckeQuadraticTrace (β : MarkovBraid) (q a b : Rˣ) :
   let l : Sˣ := heckeRootUnit a b
   β.heckeTrace (ocneanuTrace S q' (ι a)) (Units.val (l * a')⁻¹) l
 
-/-- Unfolding formula for `MarkovBraid.heckeQuadraticTrace`. -/
+/-- Unfolding formula for {name}`MarkovBraid.heckeQuadraticTrace`. -/
 theorem heckeQuadraticTrace_def (β : MarkovBraid) (q a b : Rˣ) :
     β.heckeQuadraticTrace q a b =
       β.heckeTrace
@@ -130,7 +139,8 @@ theorem heckeQuadraticTrace_def (β : MarkovBraid) (q a b : Rˣ) :
           Units.map (algebraMap R (AdjoinRoot (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R)))).toMonoidHom a)⁻¹)
         (heckeRootUnit a b) := (rfl)
 
-/-- On the `(n + 1)`-strand identity braid, `heckeQuadraticTrace` equals `((l * a)⁻¹) ^ n`. -/
+/-- On the $`(n + 1)`-strand identity braid, {name}`heckeQuadraticTrace` equals
+$`((l \cdot a)^{-1})^n`. -/
 @[simp]
 theorem heckeQuadraticTrace_one (q a b : Rˣ) (n : ℕ) :
     heckeQuadraticTrace ⟨n, 1⟩ q a b =
@@ -139,13 +149,13 @@ theorem heckeQuadraticTrace_one (q a b : Rˣ) (n : ℕ) :
         n := by
   rw [heckeQuadraticTrace_def, heckeTrace_one (isMarkovTrace_ocneanuTrace _).map_one]
 
-/-- On a one-strand braid, `heckeQuadraticTrace` is `1`. -/
+/-- On a one-strand braid, {name}`heckeQuadraticTrace` is $`1`. -/
 @[simp]
 theorem heckeQuadraticTrace_one_strand (q a b : Rˣ) (c : BraidGroup 1) :
     heckeQuadraticTrace ⟨0, c⟩ q a b = 1 := by
   rw [heckeQuadraticTrace_def, heckeTrace_one_strand (isMarkovTrace_ocneanuTrace _).map_one]
 
-/-- Adding an uncrossed strand multiplies `heckeQuadraticTrace` by `(l * a)⁻¹`. -/
+/-- Adding an uncrossed strand multiplies {name}`heckeQuadraticTrace` by $`(l \cdot a)^{-1}`. -/
 @[simp]
 theorem heckeQuadraticTrace_strandIncl (q a b : Rˣ) {n : ℕ} (c : BraidGroup (n + 1)) :
     heckeQuadraticTrace ⟨n + 1, BraidGroup.strandIncl c⟩ q a b =
@@ -154,7 +164,8 @@ theorem heckeQuadraticTrace_strandIncl (q a b : Rˣ) {n : ℕ} (c : BraidGroup (
         heckeQuadraticTrace ⟨n, c⟩ q a b := by
   rw [heckeQuadraticTrace_def, heckeQuadraticTrace_def, LinearMap.heckeTrace_strandIncl]
 
-/-- Skein relation of `heckeQuadraticTrace` in `AdjoinRoot (X ^ 2 - C (b * a⁻¹))`. -/
+/-- Skein relation of {name}`heckeQuadraticTrace` in
+$`\operatorname{AdjoinRoot}(X^2 - C(b \cdot a^{-1}))`. -/
 theorem heckeQuadraticTrace_skein (q a b : Rˣ) {n : ℕ} (c d : BraidGroup (n + 1)) (i : Fin n) :
     (↑(heckeRootUnit a b)⁻¹ : AdjoinRoot (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R))) *
           heckeQuadraticTrace ⟨n, c * BraidGroup.sigma (n := n + 1) i * d⟩ q a b -
@@ -171,8 +182,8 @@ theorem heckeQuadraticTrace_skein (q a b : Rˣ) {n : ℕ} (c d : BraidGroup (n +
   rw [heckeQuadraticTrace_def, heckeQuadraticTrace_def, heckeQuadraticTrace_def, hq]
   exact heckeTrace_skein _ (heckeRootUnit a b) c d i
 
-/-- In `heckeQuadraticTrace`, the Ocneanu trace factor is the image under `algebraMap R` of the
-base-ring Ocneanu trace, while only the normalization prefactor uses the adjoined root. -/
+/-- In {name}`heckeQuadraticTrace`, the Ocneanu trace factor is the image under {lean}`algebraMap R`
+of the base-ring Ocneanu trace, while only the normalization prefactor uses the adjoined root. -/
 theorem heckeQuadraticTrace_eq_mul_algebraMap (β : MarkovBraid) (q a b : Rˣ) :
     β.heckeQuadraticTrace q a b =
       Units.val (heckeRootUnit a b *
@@ -187,9 +198,10 @@ theorem heckeQuadraticTrace_eq_mul_algebraMap (β : MarkovBraid) (q a b : Rˣ) :
     simp
   rw [heckeQuadraticTrace_def, heckeTrace_def, ocneanuTrace_braidHom_algebraMap hq]
 
-/-- **Universal property of `heckeQuadraticTrace`.** Given any commutative `R`-algebra `S` and any
-unit `l : Sˣ` satisfying `l ^ 2 = algebraMap R S (b * a⁻¹)`, the induced `R`-algebra homomorphism
-maps `β.heckeQuadraticTrace q a b` to the normalized Ocneanu braid trace in `S`. -/
+/-- *Universal property of {name}`heckeQuadraticTrace`.* Given any commutative {lean}`R`-algebra
+{lean}`S` and any unit $`l : S^x` satisfying {lean}`l ^ 2 = algebraMap R S (b * a⁻¹)`, the induced
+{lean}`R`-algebra homomorphism maps {lean}`β.heckeQuadraticTrace q a b` to the normalized Ocneanu
+braid trace in {lean}`S`. -/
 theorem algHomEquiv_symm_heckeQuadraticTrace {S : Type*} [CommRing S] [Algebra R S]
     (β : MarkovBraid) (q a b : Rˣ) {q' : Sˣ} (hq : algebraMap R S q = q')
     (l : Sˣ) (hl : (l : S) ^ 2 = algebraMap R S ((b * a⁻¹ : Rˣ) : R)) :
@@ -224,12 +236,13 @@ theorem algHomEquiv_symm_heckeQuadraticTrace {S : Type*} [CommRing S] [Algebra R
   rw [heckeQuadraticTrace_eq_mul_algebraMap, heckeTrace_def, map_mul, map_mul, map_pow, hφinv,
     hφzpow, AlgHom.commutes, ocneanuTrace_braidHom_algebraMap hq]
 
-/-- **The other choice of square root.** The `R`-algebra endomorphism of
-`AdjoinRoot (X ^ 2 - C (b * a⁻¹))` sending the adjoined root to its negative, which is the other
-square root of `b * a⁻¹`, multiplies `heckeQuadraticTrace` by `(-1) ^ (c - 1)`, `c` the number of
-components of the closure. Equivalently, for a braid on `n + 1` strands with exponent sum `w`, the
-sign is `(-1) ^ (n + w)`: the root `l` becomes `-l` and the unlink factor `(l * a)⁻¹` becomes its
-negative (`TauCeti.MarkovBraid.heckeTrace_neg`). -/
+/-- *The other choice of square root.* The {lean}`R`-algebra endomorphism of
+$`\operatorname{AdjoinRoot}(X^2 - C(b \cdot a^{-1}))` sending the adjoined root to its negative,
+which is the other square root of $`b \cdot a^{-1}`, multiplies {name}`heckeQuadraticTrace` by
+$`(-1)^{c - 1}`, $`c` the number of components of the closure. Equivalently, for a braid on $`n + 1`
+strands with exponent sum $`w`, the sign is $`(-1)^{n + w}`: the root $`l` becomes $`-l` and the
+unlink factor $`(l \cdot a)^{-1}` becomes its negative ({name}`TauCeti.MarkovBraid.heckeTrace_neg`).
+-/
 theorem algHomEquiv_symm_neg_root_heckeQuadraticTrace (β : MarkovBraid) (q a b : Rˣ) :
     (AdjoinRoot.algHomEquiv _ (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R))).symm
         ⟨-AdjoinRoot.root (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R)), by simp⟩
@@ -247,7 +260,9 @@ theorem algHomEquiv_symm_neg_root_heckeQuadraticTrace (β : MarkovBraid) (q a b 
 
 end MarkovBraid
 
-/-- Markov-equivalent braids have equal `heckeQuadraticTrace` when `b = a - (q - q⁻¹)`. -/
+/-- Markov-equivalent braids have equal
+{name (full := TauCeti.MarkovBraid.heckeQuadraticTrace)}`heckeQuadraticTrace` when
+$`b = a - (q - q^{-1})`. -/
 theorem MarkovEquiv.heckeQuadraticTrace_eq {β γ : MarkovBraid} (h : MarkovEquiv β γ)
     (q a b : Rˣ) (hb : (b : R) = (a : R) - ((q : R) - ↑q⁻¹)) :
     β.heckeQuadraticTrace q a b = γ.heckeQuadraticTrace q a b :=
@@ -255,23 +270,24 @@ theorem MarkovEquiv.heckeQuadraticTrace_eq {β γ : MarkovBraid} (h : MarkovEqui
     (Units.map (algebraMap R (AdjoinRoot (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R)))).toMonoidHom a)
     (heckeRootUnit a b) (by simp) (heckeRootUnit_sq_mul q a b hb)
 
-/-- The normalized Ocneanu braid invariant on `Quot MarkovEquiv` valued in the universal quadratic
-extension `AdjoinRoot (X ^ 2 - C (b * a⁻¹))`. -/
+/-- The normalized Ocneanu braid invariant on {lean}`Quot MarkovEquiv` valued in the universal
+quadratic extension $`\operatorname{AdjoinRoot}(X^2 - C(b \cdot a^{-1}))`. -/
 def heckeQuadraticBraidInvariant (q a b : Rˣ) (hb : (b : R) = (a : R) - ((q : R) - ↑q⁻¹)) :
     Quot MarkovEquiv → AdjoinRoot (X ^ 2 - C ((b * a⁻¹ : Rˣ) : R)) :=
   Quot.lift (fun β ↦ β.heckeQuadraticTrace q a b)
     (fun _ _ h ↦ h.heckeQuadraticTrace_eq q a b hb)
 
-/-- Evaluation of `heckeQuadraticBraidInvariant` on a braid representative. -/
+/-- Evaluation of {name}`heckeQuadraticBraidInvariant` on a braid representative. -/
 @[simp]
 theorem heckeQuadraticBraidInvariant_mk (q a b : Rˣ) (hb : (b : R) = (a : R) - ((q : R) - ↑q⁻¹))
     (β : MarkovBraid) :
     heckeQuadraticBraidInvariant q a b hb (Quot.mk MarkovEquiv β) =
       β.heckeQuadraticTrace q a b := (rfl)
 
-/-- **Universal property of `heckeQuadraticBraidInvariant`.** Specializing along any commutative
-`R`-algebra `S` with a unit `l : Sˣ` satisfying `l ^ 2 = algebraMap R S (b * a⁻¹)` recovers
-`heckeBraidInvariant` of the Ocneanu trace in `S`. -/
+/-- *Universal property of {name}`heckeQuadraticBraidInvariant`.* Specializing along any commutative
+{lean}`R`-algebra {lean}`S` with a unit $`l : S^x` satisfying
+{lean}`l ^ 2 = algebraMap R S (b * a⁻¹)` recovers {name}`heckeBraidInvariant` of the Ocneanu trace
+in {lean}`S`. -/
 theorem algHomEquiv_symm_heckeQuadraticBraidInvariant {S : Type*} [CommRing S] [Algebra R S]
     (q a b : Rˣ) (hb : (b : R) = (a : R) - ((q : R) - ↑q⁻¹))
     {q' : Sˣ} (hq : algebraMap R S q = q')

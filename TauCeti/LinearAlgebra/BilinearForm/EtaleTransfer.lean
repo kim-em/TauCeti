@@ -9,13 +9,16 @@ public import TauCeti.LinearAlgebra.BilinearForm.CentralBaseChange
 public import TauCeti.LinearAlgebra.BilinearForm.Transfer
 public import TauCeti.RingTheory.Trace.Projective
 
+set_option doc.verso true
+
 /-!
 # Orthogonality under trace transfer
 
-Let `B` be an `E`-valued bilinear form over a commutative `R`-algebra `E`. If the trace
-pairing is nondegenerate, then the orthogonal of an `E`-submodule for the transfer
-`Tr ∘ B` is the same as for `B`. Indeed, vanishing of `Tr(B(x, y))` on all `x` in
-the submodule gives vanishing of `Tr(e * B(x, y))` for every `e` in `E`.
+Let $`B` be an $`E`-valued bilinear form over a commutative $`R`-algebra $`E`. If the trace pairing
+is nondegenerate, then the orthogonal of an $`E`-submodule for the transfer
+$`\operatorname{Tr} \circ B` is the same as for $`B`. Indeed, vanishing of
+$`\operatorname{Tr}(B(x, y))` on all $`x` in the submodule gives vanishing of
+$`\operatorname{Tr}(e \cdot B(x, y))` for every $`e` in $`E`.
 
 For a finite projective étale algebra this comparison persists after extension to any
 commutative algebra, including those with nilpotents. We use the projective trace, which

@@ -9,34 +9,40 @@ public import TauCeti.KnotTheory.PDCode.Alexander.Basic
 public import TauCeti.KnotTheory.PDCode.Trefoil
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elementary ideals of the trefoil diagram
 
-The standard PD-code of the right-handed trefoil has three Wirtinger arcs `a`, `b`, `c`, and its
-Alexander module is presented by the three crossing relations `b = t c + (1 - t) a`,
-`c = t a + (1 - t) b` and `a = t b + (1 - t) c`. Writing `u = b - a`, the module is the free
-module on `a` plus the cyclic module on `u` cut out by `(t² - t + 1) u = 0`. So it is isomorphic
-to `ℤ[T;T⁻¹] ⧸ (Δ) × ℤ[T;T⁻¹]` with `Δ = t - 1 + t⁻¹`, and its elementary ideals are `E₀ = 0`,
-`E₁ = (Δ)` and `E_k = ℤ[T;T⁻¹]` for `k ≥ 2`.
+The standard PD-code of the right-handed trefoil has three Wirtinger arcs $`a`, $`b`, $`c`, and its
+Alexander module is presented by the three crossing relations $`b = t c + (1 - t) a`,
+$`c = t a + (1 - t) b` and $`a = t b + (1 - t) c`. Writing $`u = b - a`, the module is the free
+module on $`a` plus the cyclic module on $`u` cut out by $`(t^2 - t + 1) u = 0`. So it is isomorphic
+to $`\mathbb{Z}[T;T^{-1}] / (\Delta) \times \mathbb{Z}[T;T^{-1}]` with $`\Delta = t - 1 + t^{-1}`,
+and its elementary ideals are $`E_0 = 0`, $`E_1 = (\Delta)` and $`E_k = \mathbb{Z}[T;T^{-1}]` for
+$`k \ge 2`.
 
-The generator of `E₁` is the Conway-normalised Alexander polynomial of the trefoil, the value
-`TauCeti.KnotTheory.alexander_trefoilSeifertMatrix` computes from a Seifert matrix. So the
-diagrammatic route to the Alexander polynomial agrees with the Seifert-matrix route on the
-trefoil.
+The generator of $`E_1` is the Conway-normalised Alexander polynomial of the trefoil, the value
+{name (scope := "TauCeti.KnotTheory.Alexander")}`TauCeti.KnotTheory.alexander_trefoilSeifertMatrix`
+computes from a Seifert matrix. So the diagrammatic route to the Alexander polynomial agrees with
+the Seifert-matrix route on the trefoil.
 
-Rather than an isomorphism, the computation uses two surjections, one in each direction between
-the Alexander module and `ℤ[T;T⁻¹] ⧸ (Δ) × ℤ[T;T⁻¹]`: Fitting ideals grow along surjections.
+Rather than an isomorphism, the computation uses two surjections, one in each direction between the
+Alexander module and $`\mathbb{Z}[T;T^{-1}] / (\Delta) \times \mathbb{Z}[T;T^{-1}]`: Fitting ideals
+grow along surjections.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.elementaryIdeal_rightHandedTrefoilPDCode_one`: `E₁ = (t - 1 + t⁻¹)`.
-* `TauCeti.OrientedPDCode.elementaryIdeal_rightHandedTrefoilPDCode_of_two_le`: `E_k` is the unit
-  ideal for `k ≥ 2`.
+* {forward}`TauCeti.OrientedPDCode.elementaryIdeal_rightHandedTrefoilPDCode_one`:
+  $`E_1 = (t - 1 + t^{-1})`.
+* {forward}`TauCeti.OrientedPDCode.elementaryIdeal_rightHandedTrefoilPDCode_of_two_le`: $`E_k` is
+  the unit ideal for $`k \ge 2`.
 
 ## References
 
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, Graduate Texts in Mathematics 57,
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, Graduate Texts in Mathematics 57,
   Springer (1977), Chapter VIII (the trefoil's Alexander matrix and elementary ideals).
 -/
 
@@ -69,9 +75,9 @@ private theorem alexanderWeight_rightHandedTrefoilPDCode (i : Fin 3) (slot : Fin
         rightHandedTrefoilPDCode_orientation_crossing, rightHandedTrefoilPDCode_crossingSign]
       simp
 
-/-- The Wirtinger arc through each crossing slot of the trefoil code: arc `0` runs from slot
-`(2, 3)` over crossing `0` to slot `(1, 1)`, arc `1` from `(0, 3)` over crossing `1` to `(2, 1)`,
-and arc `2` from `(1, 3)` over crossing `2` to `(0, 1)`. -/
+/-- The Wirtinger arc through each crossing slot of the trefoil code: arc $`0` runs from slot
+$`(2, 3)` over crossing $`0` to slot $`(1, 1)`, arc $`1` from $`(0, 3)` over crossing $`1` to
+$`(2, 1)`, and arc $`2` from $`(1, 3)` over crossing $`2` to $`(0, 1)`. -/
 private def trefoilArc (p : Fin 3 × Fin 4) : Fin 3 :=
   ![![0, 2, 0, 1], ![1, 0, 1, 2], ![2, 1, 2, 0]] p.1 p.2
 
@@ -116,8 +122,9 @@ private theorem alexanderGenerator_rightHandedTrefoilPDCode_relations :
     alexanderGenerator_rightHandedTrefoilPDCode (1, 2)] at h1
   exact ⟨by simpa [trefoilArc] using h0, by simpa [trefoilArc] using h1⟩
 
-/-- The Alexander module of the trefoil maps onto `ℤ[T;T⁻¹] ⧸ (Δ) × ℤ[T;T⁻¹]`, sending the arcs
-`a`, `b`, `c` to `(0, 1)`, `(1, 1)` and `(1 - t, 1)`. -/
+/-- The Alexander module of the trefoil maps onto
+$`\mathbb{Z}[T;T^{-1}] / (\Delta) \times \mathbb{Z}[T;T^{-1}]`, sending the arcs $`a`, $`b`, $`c` to
+$`(0, 1)`, $`(1, 1)` and $`(1 - t, 1)`. -/
 private theorem exists_surjective_alexanderModule_rightHandedTrefoilPDCode :
     ∃ f : rightHandedTrefoilPDCode.AlexanderModule →ₗ[ℤ[T;T⁻¹]]
       (ℤ[T;T⁻¹] ⧸ trefoilIdeal) × ℤ[T;T⁻¹], Function.Surjective f := by
@@ -170,8 +177,8 @@ private theorem exists_surjective_alexanderModule_rightHandedTrefoilPDCode :
   refine ⟨r • gen (0, 0) + y • (gen (1, 0) - gen (0, 0)), ?_⟩
   simp [v, arc, trefoilArc, hsmul]
 
-/-- `ℤ[T;T⁻¹] ⧸ (Δ) × ℤ[T;T⁻¹]` maps onto the Alexander module of the trefoil, sending `(1, 0)` to
-`b - a` and `(0, 1)` to `a`. -/
+/-- $`\mathbb{Z}[T;T^{-1}] / (\Delta) \times \mathbb{Z}[T;T^{-1}]` maps onto the Alexander module of
+the trefoil, sending $`(1, 0)` to $`b - a` and $`(0, 1)` to $`a`. -/
 private theorem exists_surjective_onto_alexanderModule_rightHandedTrefoilPDCode :
     ∃ f : (ℤ[T;T⁻¹] ⧸ trefoilIdeal) × ℤ[T;T⁻¹] →ₗ[ℤ[T;T⁻¹]]
       rightHandedTrefoilPDCode.AlexanderModule, Function.Surjective f := by
@@ -207,7 +214,7 @@ private theorem exists_surjective_onto_alexanderModule_rightHandedTrefoilPDCode 
   · exact absurd j.isLt (by simp)
 
 /-- The elementary ideals of the trefoil are the Fitting ideals of
-`ℤ[T;T⁻¹] ⧸ (t - 1 + t⁻¹) × ℤ[T;T⁻¹]`. -/
+$`\mathbb{Z}[T;T^{-1}] / (t - 1 + t^{-1}) \times \mathbb{Z}[T;T^{-1}]`. -/
 private theorem elementaryIdeal_rightHandedTrefoilPDCode_eq_fittingIdeal (k : ℕ) :
     rightHandedTrefoilPDCode.elementaryIdeal k =
       fittingIdeal ℤ[T;T⁻¹] ((ℤ[T;T⁻¹] ⧸ trefoilIdeal) × ℤ[T;T⁻¹]) k := by
@@ -217,8 +224,9 @@ private theorem elementaryIdeal_rightHandedTrefoilPDCode_eq_fittingIdeal (k : �
   exact le_antisymm (fittingIdeal_le_of_surjective hf k) (fittingIdeal_le_of_surjective hg k)
 
 /-- The first elementary ideal of the right-handed trefoil diagram is generated by its
-Conway-normalised Alexander polynomial `t - 1 + t⁻¹`, the value
-`TauCeti.KnotTheory.alexander_trefoilSeifertMatrix` gives from a Seifert matrix. -/
+Conway-normalised Alexander polynomial $`t - 1 + t^{-1}`, the value
+{name (scope := "TauCeti.KnotTheory.Alexander")}`TauCeti.KnotTheory.alexander_trefoilSeifertMatrix`
+gives from a Seifert matrix. -/
 theorem elementaryIdeal_rightHandedTrefoilPDCode_one :
     rightHandedTrefoilPDCode.elementaryIdeal 1 = Ideal.span {(T 1 - 1 + T (-1) : ℤ[T;T⁻¹])} := by
   -- `fittingIdeal_prod_add_finrank` shifts the index by the rank `1` of the free factor.
@@ -226,7 +234,7 @@ theorem elementaryIdeal_rightHandedTrefoilPDCode_one :
   rw [elementaryIdeal_rightHandedTrefoilPDCode_eq_fittingIdeal, hidx,
     fittingIdeal_prod_add_finrank, fittingIdeal_quotient_zero]
 
-/-- The elementary ideals `E_k` of the right-handed trefoil diagram with `k ≥ 2` are the unit
+/-- The elementary ideals $`E_k` of the right-handed trefoil diagram with $`k \ge 2` are the unit
 ideal. -/
 theorem elementaryIdeal_rightHandedTrefoilPDCode_of_two_le {k : ℕ} (hk : 2 ≤ k) :
     rightHandedTrefoilPDCode.elementaryIdeal k = ⊤ := by

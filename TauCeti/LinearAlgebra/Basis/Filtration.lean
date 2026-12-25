@@ -7,18 +7,20 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
+set_option doc.verso true
+
 /-!
 # Bases adapted to a finite descending filtration
 
 A finite descending filtration of a finite-dimensional vector space over a division ring admits a
-basis, indexed by `Fin (finrank K V)`, with positive integer weights: its `k`-th term consists
-exactly of vectors whose coordinates of weight at most `k` vanish. Equivalently, it is spanned by
-the basis vectors of weight greater than `k`.
+basis, indexed by $`\operatorname{Fin}(\operatorname{finrank}(K, V))`, with positive integer
+weights: its $`k`-th term consists exactly of vectors whose coordinates of weight at most $`k`
+vanish. Equivalently, it is spanned by the basis vectors of weight greater than $`k`.
 
 This supplies adapted bases for filtrations such as the lower central series of a nilpotent Lie
-algebra. The construction splits off a complement `C` of the first positive-index term `W`
-(`Submodule.exists_isCompl`) and combines an adapted basis of `W` with a basis of `C` through
-`Submodule.prodEquivOfIsCompl`. Repeated terms and the zero space are allowed.
+algebra. The construction splits off a complement $`C` of the first positive-index term $`W`
+({name}`Submodule.exists_isCompl`) and combines an adapted basis of $`W` with a basis of $`C`
+through {name}`Submodule.prodEquivOfIsCompl`. Repeated terms and the zero space are allowed.
 -/
 
 public section
@@ -30,7 +32,7 @@ open Module
 variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V]
 
-/-- A finite descending filtration admits a basis indexed by `Fin (finrank K V)` with positive
+/-- A finite descending filtration admits a basis indexed by {lean}`Fin (finrank K V)` with positive
 bounded weights, in which membership in a filtration term is equivalent to the vanishing of all
 lower-weight coordinates. -/
 theorem exists_basis_weight_of_antitone (F : ℕ → Submodule K V) (hF : Antitone F)

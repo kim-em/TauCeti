@@ -8,6 +8,9 @@ module
 public import TauCeti.KnotTheory.PDCode.Kauffman
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Adequate
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A trefoil PD-code and its Kauffman bracket
@@ -20,28 +23,29 @@ O0, U1, O2, U0, O1, U2.
 ```
 
 The writhe-normalized Kauffman bracket of this diagram is then evaluated directly from its eight
-states.  The result fixes the Jones-polynomial convention: after the substitution `t = A⁻⁴`, the
-value is `t + t³ - t⁴`.
+states.  The result fixes the Jones-polynomial convention: after the substitution $`t = A^{-4}`, the
+value is $`t + t^3 - t^4`.
 
 ## Main definitions
 
-* `TauCeti.rightHandedTrefoilArcPair`: the six arcs in crossing-slot coordinates.
-* `TauCeti.rightHandedTrefoilPDCode`: the standard three-crossing oriented PD-code.
+* {forward}`TauCeti.rightHandedTrefoilArcPair`: the six arcs in crossing-slot coordinates.
+* {forward}`TauCeti.rightHandedTrefoilPDCode`: the standard three-crossing oriented PD-code.
 
 ## Main results
 
-* `TauCeti.rightHandedTrefoilPDCode_writhe`: the diagram has writhe three.
-* `TauCeti.rightHandedTrefoilPDCode_componentCount`: the diagram is a knot.
-* `TauCeti.rightHandedTrefoilPDCode_isAAdequate`, `TauCeti.rightHandedTrefoilPDCode_isBAdequate`:
-  the diagram is both A-adequate and B-adequate.
-* `TauCeti.normalizedKauffmanBracket_rightHandedTrefoilPDCode`: its normalized bracket is
-  `A⁻⁴ + A⁻¹² - A⁻¹⁶`.
+* {forward}`TauCeti.rightHandedTrefoilPDCode_writhe`: the diagram has writhe three.
+* {forward}`TauCeti.rightHandedTrefoilPDCode_componentCount`: the diagram is a knot.
+* {forward}`TauCeti.rightHandedTrefoilPDCode_isAAdequate`,
+  {forward}`TauCeti.rightHandedTrefoilPDCode_isBAdequate`: the diagram is both A-adequate and
+  B-adequate.
+* {forward}`TauCeti.normalizedKauffmanBracket_rightHandedTrefoilPDCode`: its normalized bracket is
+  $`A^{-4} + A^{-12} - A^{-16}`.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapters 3
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapters 3
   and 5.
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395–407.
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395–407.
 -/
 
 public section
@@ -58,8 +62,8 @@ def rightHandedTrefoilArcPair : PerfectMatching (Fin 3 × Fin 4) :=
       Equiv.swap (1, 2) (2, 1) * Equiv.swap (2, 3) (0, 0))
     (by decide) (by decide)
 
-/-- The six arcs paired by `rightHandedTrefoilArcPair`, stated in both directions so that the
-partner of each of the twelve crossing slots is available to `simp`. -/
+/-- The six arcs paired by {name}`rightHandedTrefoilArcPair`, stated in both directions so that the
+partner of each of the twelve crossing slots is available to {tactic}`simp`. -/
 @[simp]
 theorem rightHandedTrefoilArcPair_pairs :
     rightHandedTrefoilArcPair.val (0, 2) = (1, 1) ∧
@@ -76,7 +80,7 @@ theorem rightHandedTrefoilArcPair_pairs :
       rightHandedTrefoilArcPair.val (0, 0) = (2, 3) := by
   simp [rightHandedTrefoilArcPair, PerfectMatching.val_mk, Equiv.swap_apply_def]
 
-/-- The slot matching transported to the twelve finite half-edge labels used by `PDCode`. -/
+/-- The slot matching transported to the twelve finite half-edge labels used by {name}`PDCode`. -/
 private def trefoilEdgePair : PerfectMatching (Fin 12) :=
   PerfectMatching.congr (PDCode.crossingSlotEquiv 3) rightHandedTrefoilArcPair
 
@@ -88,7 +92,8 @@ private theorem trefoilSlotPair_orientation (p : Fin 3 × Fin 4) :
 
 /-- The standard three-crossing oriented PD-code of the right-handed trefoil. Crossing slots are
 numbered consecutively, slots zero and two form the over-strand, and slots two and three point out
-of each crossing. The arc matching gives the alternating Gauss word `O0, U1, O2, U0, O1, U2`. -/
+of each crossing. The arc matching gives the alternating Gauss word $`O_0, U_1, O_2, U_0, O_1, U_2`.
+-/
 def rightHandedTrefoilPDCode : OrientedPDCode 3 where
   halfEdge := 1
   edgePair := trefoilEdgePair
@@ -130,7 +135,7 @@ theorem rightHandedTrefoilPDCode_overPair (i : Fin 3) :
   (rfl)
 
 /-- The arc partner of a crossing slot is the partner prescribed by
-`rightHandedTrefoilArcPair`. -/
+{name}`rightHandedTrefoilArcPair`. -/
 @[simp]
 theorem rightHandedTrefoilPDCode_edgePair_apply (i : Fin 3) (slot : Fin 4) :
     rightHandedTrefoilPDCode.edgePair.val (PDCode.crossingSlotEquiv 3 (i, slot)) =
@@ -296,7 +301,7 @@ theorem rightHandedTrefoilPDCode_stateLoopCount (b₀ b₁ b₂ : Bool) :
     norm_num [trefoilStateForest] at hcount ⊢ <;>
     omega
 
-/-- **The standard right-handed trefoil diagram is A-adequate**: its all-A smoothing has two
+/-- *The standard right-handed trefoil diagram is A-adequate*: its all-A smoothing has two
 circles, and changing any crossing merges them. -/
 theorem rightHandedTrefoilPDCode_isAAdequate :
     rightHandedTrefoilPDCode.toPDCode.IsAAdequate := by
@@ -307,7 +312,7 @@ theorem rightHandedTrefoilPDCode_isAAdequate :
     rightHandedTrefoilPDCode_stateLoopCount]
   fin_cases c <;> rfl
 
-/-- **The standard right-handed trefoil diagram is B-adequate**: its all-B smoothing has three
+/-- *The standard right-handed trefoil diagram is B-adequate*: its all-B smoothing has three
 circles, and changing any crossing merges two of them. -/
 theorem rightHandedTrefoilPDCode_isBAdequate :
     rightHandedTrefoilPDCode.toPDCode.IsBAdequate := by
@@ -319,7 +324,7 @@ theorem rightHandedTrefoilPDCode_isBAdequate :
   fin_cases c <;> rfl
 
 /-- The Kauffman bracket of the standard right-handed trefoil is
-`-A⁵ - A⁻³ + A⁻⁷`. -/
+$`-A^5 - A^{-3} + A^{-7}`. -/
 @[simp]
 theorem kauffmanBracket_rightHandedTrefoilPDCode {R : Type*} [CommRing R] (a : Rˣ) :
     rightHandedTrefoilPDCode.toPDCode.kauffmanBracket a =
@@ -344,7 +349,7 @@ theorem kauffmanBracket_rightHandedTrefoilPDCode {R : Type*} [CommRing R] (a : R
       2 * ((a⁻¹ : Rˣ) : R) ^ 3) * a.mul_inv
 
 /-- The writhe-normalized Kauffman bracket of the right-handed trefoil is
-`A⁻⁴ + A⁻¹² - A⁻¹⁶`. With `t = A⁻⁴`, this is `t + t³ - t⁴`. -/
+$`A^{-4} + A^{-12} - A^{-16}`. With $`t = A^{-4}`, this is $`t + t^3 - t^4`. -/
 @[simp]
 theorem normalizedKauffmanBracket_rightHandedTrefoilPDCode {R : Type*} [CommRing R]
     (a : Rˣ) :

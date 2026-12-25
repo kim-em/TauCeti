@@ -9,16 +9,18 @@ public import Mathlib.LinearAlgebra.Quotient.Defs
 public import TauCeti.LinearAlgebra.AffineSpace.AffineMap
 import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 
+set_option doc.verso true
+
 /-!
 # Projections along a direction and vanishing linear maps
 
-Projection along `d` identifies points whose difference is a scalar multiple of `d`.
-A linear map killing `d` therefore vanishes on differences inside one projection fibre.
-If it also kills `F -ᵥ E`, it vanishes on differences of points whose quotient images lie
-in the image of the supporting line parametrized by `AffineMap.lineMap E F`.
+Projection along $`d` identifies points whose difference is a scalar multiple of $`d`. A linear map
+killing $`d` therefore vanishes on differences inside one projection fibre. If it also kills
+$`F -_{v} E`, it vanishes on differences of points whose quotient images lie in the image of the
+supporting line parametrized by {name}`AffineMap.lineMap` applied to $`E` and $`F`.
 
 These identities are used in the Gauss-code triangle-move analysis with the determinant
-linear form whose two fixed directions are `F -ᵥ E` and `d`.
+linear form whose two fixed directions are $`F -_{v} E` and $`d`.
 -/
 
 public section
@@ -28,7 +30,8 @@ namespace TauCeti
 variable {R V P : Type*} [Ring R] [AddCommGroup V] [Module R V] [AddTorsor V P]
 
 variable (R) in
-/-- Projection along `d` sends a point to the quotient class of its displacement from `p₀`. -/
+/-- Projection along {lean}`d` sends a point to the quotient class of its displacement from
+{lean}`p₀`. -/
 def projAlong (p₀ : P) (d : V) : P →ᵃ[R] V ⧸ R ∙ d :=
   (R ∙ d).mkQ.toAffineMap.comp (AffineEquiv.vaddConst R p₀).symm.toAffineMap
 
@@ -37,7 +40,7 @@ theorem projAlong_apply (p₀ : P) (d : V) (p : P) :
     projAlong R p₀ d p = Submodule.Quotient.mk (p -ᵥ p₀) :=
   (rfl)
 
-/-- Two points have equal quotient images exactly when their difference is parallel to `d`. -/
+/-- Two points have equal quotient images exactly when their difference is parallel to {lean}`d`. -/
 @[simp] theorem projAlong_eq_projAlong_iff {p₀ : P} {d : V} {x y : P} :
     projAlong R p₀ d x = projAlong R p₀ d y ↔ ∃ a : R, a • d = x -ᵥ y := by
   rw [projAlong_apply, projAlong_apply, Submodule.Quotient.eq, vsub_sub_vsub_cancel_right,
@@ -57,8 +60,8 @@ theorem map_vsub_eq_zero_of_projAlong_eq (L : V →ₗ[R] W) {p₀ u v : P} {d :
   obtain ⟨a, ha⟩ := TauCeti.projAlong_eq_projAlong_iff.mp h
   simp only [← ha, map_smul, hd, smul_zero]
 
-/-- If a linear map kills `d` and the direction of `EF`, it vanishes on `y -ᵥ X` whenever
-each point has the quotient image of some point on the supporting line `EF`. -/
+/-- If a linear map kills {lean}`d` and the direction of $`EF`, it vanishes on {lean}`y -ᵥ X`
+whenever each point has the quotient image of some point on the supporting line $`EF`. -/
 theorem map_vsub_eq_zero_of_projAlong_lineMap_eq (L : V →ₗ[R] W)
     {X E F p₀ y : P} {d : V} {s₀ s : R} (hd : L d = 0) (hEF : L (F -ᵥ E) = 0)
     (hπX : TauCeti.projAlong R p₀ d X =

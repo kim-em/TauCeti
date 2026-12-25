@@ -7,27 +7,30 @@ module
 
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear forms on finitely supported functions
 
-Coordinate expansions and exchange of bilinear forms on `I →₀ R` over a commutative ring.
-Exchange keeps a form on the vectors vanishing at a chosen coordinate and prescribes its cross
-terms by a linear functional on that kernel. The exchanged form is alternating when the
-original form vanishes on the diagonal of the kernel.
+Coordinate expansions and exchange of bilinear forms on finitely supported functions from $`I` to
+$`R` over a commutative ring. Exchange keeps a form on the vectors vanishing at a chosen coordinate
+and prescribes its cross terms by a linear functional on that kernel. The exchanged form is
+alternating when the original form vanishes on the diagonal of the kernel.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.exchange`: the form with the prescribed restriction and cross terms.
+* {forward}`LinearMap.BilinForm.exchange`: the form with the prescribed restriction and cross terms.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsAlt.apply_eq_erase`: an alternating form is determined by its values on
-  the coefficient-erased arguments and its cross terms with a coordinate vector.
-* `LinearMap.BilinForm.isAlt_exchange`: the exchanged form is alternating if the original form
-  vanishes on the diagonal of the kernel.
-* `LinearMap.BilinForm.IsAlt.eq_exchange`: an alternating form is determined by its restriction
-  to the kernel and its cross terms.
+* {forward}`LinearMap.BilinForm.IsAlt.apply_eq_erase`: an alternating form is determined by its
+  values on the coefficient-erased arguments and its cross terms with a coordinate vector.
+* {forward}`LinearMap.BilinForm.isAlt_exchange`: the exchanged form is alternating if the original
+  form vanishes on the diagonal of the kernel.
+* {forward}`LinearMap.BilinForm.IsAlt.eq_exchange`: an alternating form is determined by its
+  restriction to the kernel and its cross terms.
 -/
 
 public section
@@ -36,8 +39,10 @@ namespace LinearMap.BilinForm
 
 variable {I : Type*}
 
-/-- An alternating form on `I →₀ R`, expanded along `a = a_k e_k + a°` and `b = b_k e_k + b°`
-with `a° = a - a_k e_k`: `Λ'(a, b) = Λ'(a°, b°) + a_k * Λ'(e_k, b°) - b_k * Λ'(e_k, a°)`. -/
+/-- An alternating form on {lean}`I →₀ R`, expanded along $`a = a_k e_k + a^\circ` and
+$`b = b_k e_k + b^\circ` with $`a^\circ = a - a_k e_k`:
+$`\Lambda'(a, b) = \Lambda'(a^\circ, b^\circ) + a_k \Lambda'(e_k, b^\circ) - b_k \Lambda'(e_k, a^\circ)`.
+-/
 theorem IsAlt.apply_eq_erase {R : Type*} [CommRing R] {Λ' : LinearMap.BilinForm R (I →₀ R)}
     (hΛ' : Λ'.IsAlt) (k : I) (a b : I →₀ R) :
     Λ' a b = Λ' (a.erase k) (b.erase k) + a k * Λ' (Finsupp.single k 1) (b.erase k) -
@@ -52,9 +57,11 @@ theorem IsAlt.apply_eq_erase {R : Type*} [CommRing R] {Λ' : LinearMap.BilinForm
 
 variable {R : Type*} [CommRing R]
 
-/-- The exchanged bilinear form in direction `k` with cross terms `l`, a linear functional on the
-exponents vanishing at `k`: it agrees with `Λ` on these exponents and pairs `e_k` with them by
-`l`, namely `Λ'(a, b) = Λ(a°, b°) + a_k * l(b°) - b_k * l(a°)` with `a° = a - a_k e_k`. -/
+/-- The exchanged bilinear form in direction {lean}`k` with cross terms {lean}`l`, a linear
+functional on the exponents vanishing at {lean}`k`: it agrees with {lean}`Λ` on these exponents and
+pairs $`e_k` with them by {lean}`l`, namely
+$`\Lambda'(a, b) = \Lambda(a^\circ, b^\circ) + a_k l(b^\circ) - b_k l(a^\circ)` with
+$`a^\circ = a - a_k e_k`. -/
 noncomputable def exchange (Λ : LinearMap.BilinForm R (I →₀ R)) (k : I)
     (l : Module.Dual R (FunLike.evalLinearMap R (I →₀ R) k).ker) : LinearMap.BilinForm R (I →₀ R) :=
   let erase : (I →₀ R) →ₗ[R] I →₀ R :=
@@ -68,7 +75,8 @@ noncomputable def exchange (Λ : LinearMap.BilinForm R (I →₀ R)) (k : I)
     (FunLike.evalLinearMap R (I →₀ R) k).smulRight l' -
       ((FunLike.evalLinearMap R (I →₀ R) k).smulRight l').flip
 
-/-- The exchanged form is `Λ'(a, b) = Λ(a°, b°) + a_k * l(b°) - b_k * l(a°)`. -/
+/-- The exchanged form is
+$`\Lambda'(a, b) = \Lambda(a^\circ, b^\circ) + a_k l(b^\circ) - b_k l(a^\circ)`. -/
 @[simp low]
 theorem exchange_apply (Λ : LinearMap.BilinForm R (I →₀ R)) (k : I)
     (l : Module.Dual R (FunLike.evalLinearMap R (I →₀ R) k).ker) (a b : I →₀ R) :
@@ -77,14 +85,14 @@ theorem exchange_apply (Λ : LinearMap.BilinForm R (I →₀ R)) (k : I)
         b k * l ⟨a.erase k, LinearMap.mem_ker.mpr Finsupp.erase_same⟩ := by
   simp [exchange, LinearMap.codRestrict]
 
-/-- The exchanged form is alternating when `Λ` vanishes on the diagonal of the exponents
-vanishing at `k`, in particular when `Λ` is alternating. -/
+/-- The exchanged form is alternating when {lean}`Λ` vanishes on the diagonal of the exponents
+vanishing at {lean}`k`, in particular when {lean}`Λ` is alternating. -/
 theorem isAlt_exchange {Λ : LinearMap.BilinForm R (I →₀ R)} (k : I)
     (hΛ : ∀ a : I →₀ R, a k = 0 → Λ a a = 0)
     (l : Module.Dual R (FunLike.evalLinearMap R (I →₀ R) k).ker) : (Λ.exchange k l).IsAlt :=
   fun a ↦ by rw [exchange_apply, hΛ _ Finsupp.erase_same, zero_add, sub_self]
 
-/-- The exchanged form agrees with `Λ` on exponents vanishing at `k`. -/
+/-- The exchanged form agrees with {lean}`Λ` on exponents vanishing at {lean}`k`. -/
 @[simp]
 theorem exchange_apply_of_apply_eq_zero (Λ : LinearMap.BilinForm R (I →₀ R)) {k : I}
     (l : Module.Dual R (FunLike.evalLinearMap R (I →₀ R) k).ker) {a b : I →₀ R} (ha : a k = 0)
@@ -93,7 +101,7 @@ theorem exchange_apply_of_apply_eq_zero (Λ : LinearMap.BilinForm R (I →₀ R)
     Finsupp.erase_of_notMem_support (Finsupp.notMem_support_iff.mpr ha),
     Finsupp.erase_of_notMem_support (Finsupp.notMem_support_iff.mpr hb)]
 
-/-- The exchanged form pairs `e_k` with `b` by `l(b°)`. -/
+/-- The exchanged form pairs $`e_k` with {lean}`b` by $`l(b^\circ)`. -/
 @[simp]
 theorem exchange_single_self_apply (Λ : LinearMap.BilinForm R (I →₀ R)) (k : I)
     (l : Module.Dual R (FunLike.evalLinearMap R (I →₀ R) k).ker) (b : I →₀ R) :
@@ -103,8 +111,8 @@ theorem exchange_single_self_apply (Λ : LinearMap.BilinForm R (I →₀ R)) (k 
       (FunLike.evalLinearMap R (I →₀ R) k).ker) = 0 := Subtype.ext rfl
   simp [exchange_apply, hzero]
 
-/-- An alternating form that agrees with `Λ` on the exponents vanishing at `k` and pairs `e_k`
-with them by `l` is the exchanged form `Λ.exchange k l`. -/
+/-- An alternating form that agrees with {lean}`Λ` on the exponents vanishing at {lean}`k` and pairs
+$`e_k` with them by {lean}`l` is the exchanged form {lean}`Λ.exchange k l`. -/
 theorem IsAlt.eq_exchange {Λ Λ' : LinearMap.BilinForm R (I →₀ R)} (hΛ' : Λ'.IsAlt) {k : I}
     {l : Module.Dual R (FunLike.evalLinearMap R (I →₀ R) k).ker}
     (hΛΛ' : ∀ a b : I →₀ R, a k = 0 → b k = 0 → Λ' a b = Λ a b)

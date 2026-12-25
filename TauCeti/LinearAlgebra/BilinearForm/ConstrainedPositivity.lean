@@ -7,55 +7,59 @@ module
 
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity of a symmetric form with one negative direction under a constraint
 
-Let `B` be a symmetric bilinear form on a vector space `V` over a linearly ordered field, with
-radical `LinearMap.ker B`. Suppose that `B` is nonnegative on the `B`-orthogonal complement
-`{p | B e p = 0}` of some vector `e`, a hyperplane or all of `V`; so `B` is negative definite on
-no plane. Fix `h` and the linear functional `B h`. The sign of `B h h`
-decides the sign of `B` on the kernel of `B h`:
+Let $`B` be a symmetric bilinear form on a vector space $`V` over a linearly ordered field, with
+radical $`\ker B`. Suppose that $`B` is nonnegative on the $`B`-orthogonal complement
+$`\{p \mid B e p = 0\}` of some vector $`e`, a hyperplane or all of $`V`; so $`B` is negative
+definite on no plane. Fix $`h` and the linear functional $`B h`. The sign of $`B h h` decides the
+sign of $`B` on the kernel of $`B h`:
 
-* if `B h h < 0`, then `B` is nonnegative on the kernel of `B h`, and vanishes there exactly on
+* if $`B h h < 0`, then $`B` is nonnegative on the kernel of $`B h`, and vanishes there exactly on
   the radical;
-* if `B h h = 0` and `h` is not in the radical, then `B` is nonnegative on the kernel of `B h`,
-  and vanishes there exactly on `LinearMap.ker B ⊔ 𝕜 ∙ h`;
-* if `B h h > 0` and `B e e < 0`, then `B` is negative somewhere on the kernel of `B h`.
+* if $`B h h = 0` and $`h` is not in the radical, then $`B` is nonnegative on the kernel of $`B h`,
+  and vanishes there exactly on $`\ker B \sqcup \Bbbk \cdot h`;
+* if $`B h h > 0` and $`B e e < 0`, then $`B` is negative somewhere on the kernel of $`B h`.
 
 Neither finite dimension nor nondegeneracy is assumed, so the statements apply to the Hessian
 form of an action functional on a Sobolev space at a critical point. For the action of a
-nonlinear Schrödinger equation at a ground state, `e` is an eigenfunction of the negative
+nonlinear Schrödinger equation at a ground state, $`e` is an eigenfunction of the negative
 eigenvalue of the linearized operator, the radical is spanned by the derivatives of the ground
-state along the translations, and `h` is the derivative of the ground states in the frequency.
+state along the translations, and $`h` is the derivative of the ground states in the frequency.
 The three cases supply the algebraic sign input (nonnegativity, and the exact null directions
 under the constraint) used in proofs of the coercivity of the linearized operator under
 orthogonality constraints and of the Grillakis–Shatah–Strauss criteria for orbital stability and
 instability; the analytic steps of those proofs are not part of this file.
 
-The key step is that a vector `p` of `{p | B e p = 0}` with `B p p ≤ 0` lies in the radical when
-`B e e ≠ 0` (`LinearMap.BilinForm.mem_ker_of_apply_eq_zero_of_apply_self_nonpos`): by the
-Cauchy–Schwarz inequality for the restriction of `B`, it is orthogonal to `{p | B e p = 0}`, which
-spans `V` together with `e`. Any vector `g` with `B g g < 0` can then play the role of `e`, since
-`B` is also nonnegative on the orthogonal complement of `g` (the case `B h h < 0` of
-`LinearMap.BilinForm.apply_self_nonneg_of_apply_eq_zero`).
+The key step is that a vector $`p` of $`\{p \mid B e p = 0\}` with $`B p p \le 0` lies in the
+radical when $`B e e \ne 0`
+({forward}`LinearMap.BilinForm.mem_ker_of_apply_eq_zero_of_apply_self_nonpos`): by the
+Cauchy–Schwarz inequality for the restriction of $`B`, it is orthogonal to $`\{p \mid B e p = 0\}`,
+which spans $`V` together with $`e`. Any vector $`g` with $`B g g < 0` can then play the role of
+$`e`, since $`B` is also nonnegative on the orthogonal complement of $`g` (the case $`B h h < 0` of
+{forward}`LinearMap.BilinForm.apply_self_nonneg_of_apply_eq_zero`).
 
 ## Main results
 
-* `LinearMap.BilinForm.mem_ker_of_apply_eq_zero_of_apply_self_nonpos`: if `B e e ≠ 0`, a vector
-  orthogonal to `e` with nonpositive square lies in the radical.
-* `LinearMap.BilinForm.apply_self_nonneg_of_apply_eq_zero`: if `B h h ≤ 0` and `h` is not in the
-  radical, then `B` is nonnegative on the kernel of `B h`.
-* `LinearMap.BilinForm.apply_self_eq_zero_iff_mem_ker_of_apply_self_neg`: if `B h h < 0`, the
-  null vectors of `B` in the kernel of `B h` are the radical.
-* `LinearMap.BilinForm.apply_self_eq_zero_iff_mem_ker_sup_span_of_apply_self_eq_zero`: if
-  `B h h = 0`, they are the radical plus the multiples of `h`.
-* `LinearMap.BilinForm.exists_apply_eq_zero_and_apply_self_neg`: if `B h h > 0` and `B` takes a
-  negative value, then `B` takes a negative value on the kernel of `B h`.
+* {forward}`LinearMap.BilinForm.mem_ker_of_apply_eq_zero_of_apply_self_nonpos`: if $`B e e \ne 0`, a
+  vector orthogonal to $`e` with nonpositive square lies in the radical.
+* {forward}`LinearMap.BilinForm.apply_self_nonneg_of_apply_eq_zero`: if $`B h h \le 0` and $`h` is
+  not in the radical, then $`B` is nonnegative on the kernel of $`B h`.
+* {forward}`LinearMap.BilinForm.apply_self_eq_zero_iff_mem_ker_of_apply_self_neg`: if $`B h h < 0`,
+  the null vectors of $`B` in the kernel of $`B h` are the radical.
+* {forward}`LinearMap.BilinForm.apply_self_eq_zero_iff_mem_ker_sup_span_of_apply_self_eq_zero`: if
+  $`B h h = 0`, they are the radical plus the multiples of $`h`.
+* {forward}`LinearMap.BilinForm.exists_apply_eq_zero_and_apply_self_neg`: if $`B h h > 0` and $`B`
+  takes a negative value, then $`B` takes a negative value on the kernel of $`B h`.
 
 ## References
 
-* M. I. Weinstein, *Modulational stability of ground states of nonlinear Schrödinger equations*,
+* M. I. Weinstein, _Modulational stability of ground states of nonlinear Schrödinger equations_,
   SIAM J. Math. Anal. 16 (1985), 472–491, Proposition 2.7 and Lemma E.1.
 * M. Grillakis, J. Shatah, W. Strauss, *Stability theory of solitary waves in the presence of
   symmetry, I*, J. Funct. Anal. 74 (1987), 160–197.
@@ -70,9 +74,10 @@ namespace LinearMap.BilinForm
 variable {𝕜 V : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   [AddCommGroup V] [Module 𝕜 V] {B : LinearMap.BilinForm 𝕜 V} {e h f p : V}
 
-/-- **Null vectors orthogonal to `e` lie in the radical.** If a symmetric form `B` is nonnegative
-on the orthogonal complement `{q | B e q = 0}` of a vector `e` with `B e e ≠ 0`, then every `p`
-in that complement with `B p p ≤ 0` lies in the radical `LinearMap.ker B`. -/
+/-- *Null vectors orthogonal to {lean}`e` lie in the radical.* If a symmetric form {lean}`B` is
+nonnegative on the orthogonal complement {lean}`{q | B e q = 0}` of a vector {lean}`e` with
+{lean}`B e e ≠ 0`, then every {lean}`p` in that complement with {lean}`B p p ≤ 0` lies in the
+radical {lean}`LinearMap.ker B`. -/
 theorem mem_ker_of_apply_eq_zero_of_apply_self_nonpos (hB : B.IsSymm) (he : B e e ≠ 0)
     (hpos : ∀ q, B e q = 0 → 0 ≤ B q q) (hp : B e p = 0) (hpp : B p p ≤ 0) :
     p ∈ LinearMap.ker B := by
@@ -92,8 +97,8 @@ theorem mem_ker_of_apply_eq_zero_of_apply_self_nonpos (hB : B.IsSymm) (he : B e 
   simpa using this
 
 omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
-/-- For `f` orthogonal to `h`, the vector `B e f • h - B e h • f` is orthogonal to `e`, and its
-square is `B e f ^ 2 * B h h + B e h ^ 2 * B f f`. -/
+/-- For {lean}`f` orthogonal to {lean}`h`, the vector {lean}`B e f • h - B e h • f` is orthogonal to
+{lean}`e`, and its square is {lean}`B e f ^ 2 * B h h + B e h ^ 2 * B f f`. -/
 private theorem apply_smul_sub_smul (hB : B.IsSymm) (hf : B h f = 0) :
     B e (B e f • h - B e h • f) = 0 ∧
       B (B e f • h - B e h • f) (B e f • h - B e h • f) =
@@ -105,8 +110,8 @@ private theorem apply_smul_sub_smul (hB : B.IsSymm) (hf : B h f = 0) :
       hB.eq f h]
     ring
 
-/-- A form that is nonnegative on the orthogonal complement of some vector `e` is nonnegative on
-the orthogonal complement of every vector `h` with `B h h < 0`. -/
+/-- A form that is nonnegative on the orthogonal complement of some vector {lean}`e` is nonnegative
+on the orthogonal complement of every vector {lean}`h` with {lean}`B h h < 0`. -/
 private theorem apply_self_nonneg_of_apply_self_neg (hB : B.IsSymm)
     (hpos : ∀ q, B e q = 0 → 0 ≤ B q q) (hh : B h h < 0) (hf : B h f = 0) : 0 ≤ B f f := by
   by_contra! hff
@@ -123,18 +128,18 @@ private theorem apply_self_nonneg_of_apply_self_neg (hB : B.IsSymm)
     ((mul_eq_zero.mp h₂).resolve_right hff.ne)
   exact hh.not_ge (hpos h heh)
 
-/-- **Constrained positivity.** Let `B` be symmetric and nonnegative on the orthogonal complement
-of some vector `e`. If `B h h ≤ 0` and `h` is not in the radical of `B`, then `B` is nonnegative
-on the kernel of `B h`. -/
+/-- *Constrained positivity.* Let {lean}`B` be symmetric and nonnegative on the orthogonal
+complement of some vector {lean}`e`. If {lean}`B h h ≤ 0` and {lean}`h` is not in the radical of
+{lean}`B`, then {lean}`B` is nonnegative on the kernel of {lean}`B h`. -/
 theorem apply_self_nonneg_of_apply_eq_zero (hB : B.IsSymm) (hpos : ∀ q, B e q = 0 → 0 ≤ B q q)
     (hh : B h h ≤ 0) (hker : h ∉ LinearMap.ker B) (hf : B h f = 0) : 0 ≤ B f f := by
   by_contra! hff
   exact hker (mem_ker_of_apply_eq_zero_of_apply_self_nonpos hB hff.ne
     (fun q hq ↦ apply_self_nonneg_of_apply_self_neg hB hpos hff hq) ((hB.eq f h).trans hf) hh)
 
-/-- **Constrained positivity, negative case.** Let `B` be symmetric and nonnegative on the
-orthogonal complement of some vector `e`, and let `B h h < 0`. A vector `f` with `B h f = 0`
-satisfies `B f f = 0` exactly when it lies in the radical of `B`. -/
+/-- *Constrained positivity, negative case.* Let {lean}`B` be symmetric and nonnegative on the
+orthogonal complement of some vector {lean}`e`, and let {lean}`B h h < 0`. A vector {lean}`f` with
+{lean}`B h f = 0` satisfies {lean}`B f f = 0` exactly when it lies in the radical of {lean}`B`. -/
 theorem apply_self_eq_zero_iff_mem_ker_of_apply_self_neg (hB : B.IsSymm)
     (hpos : ∀ q, B e q = 0 → 0 ≤ B q q) (hh : B h h < 0) (hf : B h f = 0) :
     B f f = 0 ↔ f ∈ LinearMap.ker B :=
@@ -142,10 +147,10 @@ theorem apply_self_eq_zero_iff_mem_ker_of_apply_self_neg (hB : B.IsSymm)
       (fun q hq ↦ apply_self_nonneg_of_apply_self_neg hB hpos hh hq) hf hff.le,
     fun hfk ↦ by simp [LinearMap.mem_ker.mp hfk]⟩
 
-/-- **Constrained positivity, degenerate case.** Let `B` be symmetric and nonnegative on the
-orthogonal complement of some vector `e`, let `B h h = 0`, and let `h` not lie in the radical of
-`B`. A vector `f` with `B h f = 0` satisfies `B f f = 0` exactly when it lies in
-`LinearMap.ker B ⊔ 𝕜 ∙ h`. -/
+/-- *Constrained positivity, degenerate case.* Let {lean}`B` be symmetric and nonnegative on the
+orthogonal complement of some vector {lean}`e`, let {lean}`B h h = 0`, and let {lean}`h` not lie in
+the radical of {lean}`B`. A vector {lean}`f` with {lean}`B h f = 0` satisfies {lean}`B f f = 0`
+exactly when it lies in {lean}`LinearMap.ker B ⊔ 𝕜 ∙ h`. -/
 theorem apply_self_eq_zero_iff_mem_ker_sup_span_of_apply_self_eq_zero (hB : B.IsSymm)
     (hpos : ∀ q, B e q = 0 → 0 ≤ B q q) (hh : B h h = 0) (hker : h ∉ LinearMap.ker B)
     (hf : B h f = 0) : B f f = 0 ↔ f ∈ LinearMap.ker B ⊔ 𝕜 ∙ h := by
@@ -175,8 +180,9 @@ theorem apply_self_eq_zero_iff_mem_ker_sup_span_of_apply_self_eq_zero (hB : B.Is
     obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hy
     simp [LinearMap.mem_ker.mp hz, hB.eq h z, hh]
 
-/-- **Constrained negativity.** If `B` is symmetric, `B e e < 0` and `B h h > 0`, then `B` takes
-a negative value on the kernel of `B h`, at `e - (B h e / B h h) • h`. -/
+/-- *Constrained negativity.* If {lean}`B` is symmetric, {lean}`B e e < 0` and {lean}`B h h > 0`,
+then {lean}`B` takes a negative value on the kernel of {lean}`B h`, at
+{lean}`e - (B h e / B h h) • h`. -/
 theorem exists_apply_eq_zero_and_apply_self_neg (hB : B.IsSymm) (he : B e e < 0)
     (hh : 0 < B h h) : ∃ f, B h f = 0 ∧ B f f < 0 := by
   refine ⟨e - (B h e / B h h) • h, by simp [hh.ne'], ?_⟩

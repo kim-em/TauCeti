@@ -7,52 +7,62 @@ module
 
 public import TauCeti.KnotTheory.Khovanov.Resolution.Cube
 public import TauCeti.KnotTheory.PDCode.VertexResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The faces of the cube of resolutions at a crossing
 
-Let `D` be a PD-code with `n + 1` crossings, `c` one of its crossings and `t` a smoothing of `c`.
-The vertices of the cube of resolutions of `D` at which `c` carries the smoothing `t` form a face
-of the cube, of dimension `n`. This file identifies that face with the whole cube of resolutions
-of the resolved code `D.resolveCrossing c t`, whose crossing `i` is the crossing `c.succAbove i`
-of `D`.
+Let $`D` be a PD-code with $`n + 1` crossings, $`c` one of its crossings and $`t` a smoothing of
+$`c`. The vertices of the cube of resolutions of $`D` at which $`c` carries the smoothing $`t` form
+a face of the cube, of dimension $`n`. This file identifies that face with the whole cube of
+resolutions of the resolved code {forward_lean (ns := TauCeti)}`PDCode.resolveCrossing D c t`, whose
+crossing $`i` is the crossing {forward_lean}`Fin.succAbove c i` of $`D`.
 
-The vertex `S ⊆ Fin n` of the cube of the resolution lies over the vertex
-`TauCeti.PDCode.resolveCrossingVertex c t S` of the cube of `D`: the image of `S` under
-`c.succAbove`, together with `c` itself for the `B`-smoothing `t = false`. Its state is
-`c.insertNth t` of the state of `S`, so the circles of the two smoothings correspond by
-`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv`. Reindexing the circle tensors along this
-correspondence commutes with the saddle maps, merges and splits alike. On the `B`-face every
-height is one larger than in the cube of the resolution, so the identification raises the quantum
-degree by one there: the `1`-face of `⟦D⟧` at `c` is `⟦D_B⟧⟨1⟩`, while the `0`-face is `⟦D_A⟧`.
+The vertex $`S \subseteq \operatorname{Fin}(n)` of the cube of the resolution lies over the vertex
+{forward_lean}`TauCeti.PDCode.resolveCrossingVertex c t S` of the cube of $`D`: the image of $`S`
+under {name}`Fin.succAbove` of $`c` (c), together with $`c` itself for the $`B`-smoothing
+{forward_lean}`t = false`. Its state is {forward_lean}`Fin.insertNth c t` of the state of $`S`, so
+the circles of the two smoothings correspond by
+{name}`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv`. Reindexing the circle tensors along this
+correspondence commutes with the saddle maps, merges and splits alike. On the $`B`-face every height
+is one larger than in the cube of the resolution, so the identification raises the quantum degree by
+one there: the $`1`-face of {forward_lean}`⟦D⟧` at $`c` is $`[\![ D_B ]\!]\langle 1\rangle`, while
+the $`0`-face is $`[\![ D_A ]\!]`.
 
-This is the comparison behind the skein exact sequence of the Khovanov complex, in which the
-complex of `D` is assembled from the complexes of its two resolutions at `c` and the saddle map
-between them (`TauCeti.PDCode.khovanovBracketMappingConeIso`).
+This is the comparison behind the skein exact sequence of the Khovanov complex, in which the complex
+of $`D` is assembled from the complexes of its two resolutions at $`c` and the saddle map between
+them
+({name (scope := "TauCeti.KnotTheory.Khovanov.Resolution.Skein")}`TauCeti.PDCode.khovanovBracketMappingConeIso`).
 
 ## Main definitions
 
-All in the namespace `TauCeti.PDCode`:
+All in the namespace {name}`TauCeti.PDCode`:
 
-* `resolveCrossingVertex c t S`: the vertex of the cube of `D` over the vertex `S` of the cube of
-  its resolution at `c` with smoothing `t`.
-* `resolveCrossingCubeCircleEquiv D c t S`: the circles of the resolution of `D` at `c` smoothed
-  by `S`, as the circles of `D` smoothed at the vertex `resolveCrossingVertex c t S`.
-* `resolveCrossingCubeIso D c t hD hDt R hj`: the cube of resolutions of
-  `D.resolveCrossing c t` in quantum degree `j'` is the face of the cube of `D` in quantum
-  degree `j = j'` (for `t = true`) or `j = j' + 1` (for `t = false`).
+* {forward_lean (ns := TauCeti.PDCode)}`resolveCrossingVertex c t S`: the vertex of the cube of $`D`
+  over the vertex $`S` of the cube of its resolution at $`c` with smoothing $`t`.
+* {forward_lean (ns := TauCeti.PDCode)}`resolveCrossingCubeCircleEquiv D c t S`: the circles of the
+  resolution of $`D` at $`c` smoothed by $`S`, as the circles of $`D` smoothed at the vertex
+  {forward_lean (ns := TauCeti.PDCode)}`resolveCrossingVertex c t S`.
+* {forward}`TauCeti.PDCode.resolveCrossingCubeIso` applied to $`D`, $`c`, $`t`, hD, hDt, $`R` and
+  hj: the cube of resolutions of {forward_lean (ns := TauCeti)}`PDCode.resolveCrossing D c t` in
+  quantum degree $`j'` is the face of the cube of $`D` in quantum degree $`j = j'` (for
+  {forward_lean}`t = true`) or $`j = j' + 1` (for {forward_lean}`t = false`).
 
 ## Main results
 
-* `reindex_resolveCrossingResolvedCircleEquiv_resolutionEdgeMap`: reindexing along the circles of
-  a vertex resolution commutes with the saddle maps in the directions of the other crossings.
-* `resolveCrossingCubeIso_hom_app_comp_resolutionCubeι`: the identification of the faces
-  reindexes the circle tensor of each vertex along `resolveCrossingCubeCircleEquiv`.
+* {forward (full := TauCeti.PDCode.reindex_resolveCrossingResolvedCircleEquiv_resolutionEdgeMap)}`reindex_resolveCrossingResolvedCircleEquiv_resolutionEdgeMap`:
+  reindexing along the circles of a vertex resolution commutes with the saddle maps in the
+  directions of the other crossings.
+* {forward (full := TauCeti.PDCode.resolveCrossingCubeIso_hom_app_comp_resolutionCubeι)}`resolveCrossingCubeIso_hom_app_comp_resolutionCubeι`:
+  the identification of the faces reindexes the circle tensor of each vertex along
+  {forward (full := TauCeti.PDCode.resolveCrossingCubeCircleEquiv)}`resolveCrossingCubeCircleEquiv`.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §3.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §3.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §3.1.
 -/
 
@@ -81,8 +91,8 @@ variable {s s' : Fin n → Bool} {i : Fin n}
   (R : Type u) [CommSemiring R]
 
 /-- Reindexing along the circles of a resolution commutes with the merge at another crossing:
-the merge of `D.resolveCrossing c t` at its crossing `i` is the merge of `D` at
-`c.succAbove i`. -/
+the merge of {lean}`D.resolveCrossing c t` at its crossing {lean}`i` is the merge of {lean}`D` at
+{lean}`c.succAbove i`. -/
 theorem reindex_resolveCrossingResolvedCircleEquiv_resolutionMergeMap
     (hs : #((D.resolveCrossing c t).circlesAt s i) = 2)
     (hDs : #(D.circlesAt (c.insertNth t s) (c.succAbove i)) = 2)
@@ -98,8 +108,8 @@ theorem reindex_resolveCrossingResolvedCircleEquiv_resolutionMergeMap
       (D.card_circlesAt_eq_one_of_card_circlesAt_eq_two hDss' hDi hDs)) x
 
 /-- Reindexing along the circles of a resolution commutes with the split at another crossing:
-the split of `D.resolveCrossing c t` at its crossing `i` is the split of `D` at
-`c.succAbove i`. -/
+the split of {lean}`D.resolveCrossing c t` at its crossing {lean}`i` is the split of {lean}`D` at
+{lean}`c.succAbove i`. -/
 theorem reindex_resolveCrossingResolvedCircleEquiv_resolutionSplitMap
     (hs' : #((D.resolveCrossing c t).circlesAt s' i) = 2)
     (hDs' : #(D.circlesAt (c.insertNth t s') (c.succAbove i)) = 2)
@@ -118,9 +128,10 @@ theorem reindex_resolveCrossingResolvedCircleEquiv_resolutionSplitMap
       (D.card_circlesAt_eq_one_of_card_circlesAt_eq_two (fun j hj ↦ (hDss' j hj).symm) hDi.symm
         hDs')) x
 
-/-- **Saddle maps commute with resolving another crossing.** Reindexing along the circles of a
-resolution carries the saddle map of `D.resolveCrossing c t` at its crossing `i` to the saddle
-map of `D` at `c.succAbove i`. Every crossing-free and detached circle is retained. -/
+/-- *Saddle maps commute with resolving another crossing.* Reindexing along the circles of a
+resolution carries the saddle map of {lean}`D.resolveCrossing c t` at its crossing {lean}`i` to the
+saddle map of {lean}`D` at {lean}`c.succAbove i`. Every crossing-free and detached circle is
+retained. -/
 theorem reindex_resolveCrossingResolvedCircleEquiv_resolutionEdgeMap
     (h : #((D.resolveCrossing c t).circlesAt s i) = 2 ∨
       #((D.resolveCrossing c t).circlesAt s' i) = 2)
@@ -155,38 +166,41 @@ section Vertex
 
 variable {D}
 
-/-- The vertex of the cube of resolutions of a code with `n + 1` crossings lying over the vertex
-`S` of the cube of its resolution at the crossing `c` with smoothing `t`: the crossings of `S`,
-renumbered by `c.succAbove`, together with `c` itself when `t` is the `B`-smoothing `false`. -/
+/-- The vertex of the cube of resolutions of a code with $`n + 1` crossings lying over the vertex
+{lean}`S` of the cube of its resolution at the crossing {lean}`c` with smoothing {lean}`t`: the
+crossings of {lean}`S`, renumbered by {lean}`c.succAbove`, together with {lean}`c` itself when
+{lean}`t` is the $`B`-smoothing {name}`false`. -/
 def resolveCrossingVertex (S : Finset (Fin n)) : Finset (Fin (n + 1)) :=
   bif t then S.map c.succAboveEmb else insert c (S.map c.succAboveEmb)
 
-/-- On the `A`-face, the vertex over `S` is the image of `S`. -/
+/-- On the $`A`-face, the vertex over {lean}`S` is the image of {lean}`S`. -/
 @[simp]
 theorem resolveCrossingVertex_true (S : Finset (Fin n)) :
     resolveCrossingVertex c true S = S.map c.succAboveEmb :=
   (rfl)
 
-/-- On the `B`-face, the vertex over `S` is the image of `S` together with `c`. -/
+/-- On the $`B`-face, the vertex over {lean}`S` is the image of {lean}`S` together with {lean}`c`.
+-/
 @[simp]
 theorem resolveCrossingVertex_false (S : Finset (Fin n)) :
     resolveCrossingVertex c false S = insert c (S.map c.succAboveEmb) :=
   (rfl)
 
-/-- The crossing `c.succAbove a` lies in the vertex over `S` exactly when `a` lies in `S`. -/
+/-- The crossing {lean}`c.succAbove a` lies in the vertex over {lean}`S` exactly when {lean}`a` lies
+in {lean}`S`. -/
 @[simp]
 theorem succAbove_mem_resolveCrossingVertex_iff {S : Finset (Fin n)} {a : Fin n} :
     c.succAbove a ∈ resolveCrossingVertex c t S ↔ a ∈ S := by
   cases t <;> simp [Fin.succAbove_ne]
 
-/-- The crossing `c` lies in the vertex over `S` exactly on the `B`-face. -/
+/-- The crossing {lean}`c` lies in the vertex over {lean}`S` exactly on the $`B`-face. -/
 @[simp]
 theorem mem_resolveCrossingVertex_self_iff {S : Finset (Fin n)} :
     c ∈ resolveCrossingVertex c t S ↔ t = false := by
   cases t <;> simp
 
-/-- The state of the vertex over `S` is the state of `S` with the smoothing `t` inserted at
-`c`. -/
+/-- The state of the vertex over {lean}`S` is the state of {lean}`S` with the smoothing {lean}`t`
+inserted at {lean}`c`. -/
 @[simp]
 theorem cubeState_resolveCrossingVertex (S : Finset (Fin n)) :
     cubeState (resolveCrossingVertex c t S) = c.insertNth t (cubeState S) := by
@@ -195,21 +209,21 @@ theorem cubeState_resolveCrossingVertex (S : Finset (Fin n)) :
   · cases t <;> simp [cubeState_apply]
   · simp [cubeState_apply]
 
-/-- Away from `c`, the states of the vertices over `S` on any two faces agree. -/
+/-- Away from {lean}`c`, the states of the vertices over {lean}`S` on any two faces agree. -/
 theorem cubeState_resolveCrossingVertex_of_ne (S : Finset (Fin n)) (t' : Bool) (i : Fin (n + 1))
     (hi : i ≠ c) :
     cubeState (resolveCrossingVertex c t S) i = cubeState (resolveCrossingVertex c t' S) i := by
   obtain ⟨k, rfl⟩ := Fin.exists_succAbove_eq hi
   simp
 
-/-- At `c`, the states of the vertices over `S` on the two faces differ. -/
+/-- At {lean}`c`, the states of the vertices over {lean}`S` on the two faces differ. -/
 theorem cubeState_resolveCrossingVertex_self_ne (S : Finset (Fin n)) :
     cubeState (resolveCrossingVertex c t S) c ≠ cubeState (resolveCrossingVertex c (!t) S) c := by
   rw [cubeState_resolveCrossingVertex, cubeState_resolveCrossingVertex]
   cases t <;> simp
 
-/-- The vertex over `S` has as many crossings as `S` on the `A`-face and one more on the
-`B`-face. -/
+/-- The vertex over {lean}`S` has as many crossings as {lean}`S` on the $`A`-face and one more on
+the $`B`-face. -/
 @[simp]
 theorem card_resolveCrossingVertex (S : Finset (Fin n)) :
     #(resolveCrossingVertex c t S) = #S + bif t then 0 else 1 := by
@@ -224,19 +238,20 @@ theorem resolveCrossingVertex_insert (S : Finset (Fin n)) (a : Fin n) :
     resolveCrossingVertex c t (insert a S) = insert (c.succAbove a) (resolveCrossingVertex c t S) :=
   by cases t <;> simp [map_insert, insert_comm]
 
-/-- The vertex over `S` is monotone in `S`. -/
+/-- The vertex over $`S` is monotone in $`S`. -/
 theorem monotone_resolveCrossingVertex : Monotone (resolveCrossingVertex (n := n) c t) :=
   fun S T h ↦ by cases t <;> simp [map_subset_map.2 h, insert_subset_insert]
 
-/-- An edge of the cube of the resolution lies over an edge of the cube of `D`. -/
+/-- An edge of the cube of the resolution lies over an edge of the cube of $`D`. -/
 theorem covBy_resolveCrossingVertex {S T : Finset (Fin n)} (h : S ⋖ T) :
     resolveCrossingVertex c t S ⋖ resolveCrossingVertex c t T := by
   obtain ⟨a, ha, rfl⟩ := h.exists_finset_insert
   rw [resolveCrossingVertex_insert]
   exact covBy_insert (by simpa using ha)
 
-/-- The vertex over `S` on the `A`-face is contained in the vertex over `S` on the `B`-face, which
-also contains `c`: the edge between them is the edge of the cube of `D` in the direction of `c`. -/
+/-- The vertex over {lean}`S` on the $`A`-face is contained in the vertex over {lean}`S` on the
+$`B`-face, which also contains {lean}`c`: the edge between them is the edge of the cube of $`D` in
+the direction of {lean}`c`. -/
 theorem resolveCrossingVertex_true_subset_false (S : Finset (Fin n)) :
     resolveCrossingVertex c true S ⊆ resolveCrossingVertex c false S := by
   simp [subset_insert]
@@ -245,9 +260,10 @@ end Vertex
 
 /-! ### The circles of a face -/
 
-/-- The circles of the resolution of `D` at `c` smoothed at the vertex `S`, as the circles of `D`
-smoothed at the vertex over `S`. This is `TauCeti.PDCode.resolveCrossingResolvedCircleEquiv`, read
-at the state of the vertex over `S`. -/
+/-- The circles of the resolution of {lean}`D` at {lean}`c` smoothed at the vertex {lean}`S`, as the
+circles of {lean}`D` smoothed at the vertex over {lean}`S`. This is
+{name}`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv`, read at the state of the vertex over
+{lean}`S`. -/
 def resolveCrossingCubeCircleEquiv (S : Finset (Fin n)) :
     (D.resolveCrossing c t).ResolvedCircle (cubeState S) ≃
       D.ResolvedCircle (cubeState (resolveCrossingVertex c t S)) :=
@@ -267,8 +283,9 @@ private theorem cast_inr {u v : Fin (n + 1) → Bool} (h : u = v)
   subst h
   rfl
 
-/-- The circle of the resolution through the half-edge in slot `k` of its crossing `i` is the
-circle of `D` through the half-edge in slot `k` of the crossing `c.succAbove i`. -/
+/-- The circle of the resolution through the half-edge in slot {lean}`k` of its crossing {lean}`i`
+is the circle of {lean}`D` through the half-edge in slot {lean}`k` of the crossing
+{lean}`c.succAbove i`. -/
 @[simp]
 theorem resolveCrossingCubeCircleEquiv_inl_mk (S : Finset (Fin n)) (i : Fin n) (k : Fin 4) :
     D.resolveCrossingCubeCircleEquiv c t S (.inl ⟦crossingSlotEquiv n (i, k)⟧) =
@@ -277,7 +294,7 @@ theorem resolveCrossingCubeCircleEquiv_inl_mk (S : Finset (Fin n)) (i : Fin n) (
     resolveCrossingResolvedCircleEquiv_inl_mk,
     cast_inl_mk D (cubeState_resolveCrossingVertex c t S).symm]
 
-/-- The crossing-free circles of `D` keep their labels at every vertex of the face. -/
+/-- The crossing-free circles of {lean}`D` keep their labels at every vertex of the face. -/
 @[simp]
 theorem resolveCrossingCubeCircleEquiv_inr_castAdd (S : Finset (Fin n))
     (i : Fin D.crossinglessComponentCount) :
@@ -288,9 +305,9 @@ theorem resolveCrossingCubeCircleEquiv_inr_castAdd (S : Finset (Fin n))
     resolveCrossingResolvedCircleEquiv_inr_castAdd,
     cast_inr D (cubeState_resolveCrossingVertex c t S).symm]
 
-/-- The detached circle with index `j` is the circle of `D` through slot `0` of `c` when `j = 0`
-and the arc of `D` at slot `0` returns to its smoothing partner, and through slot `2`
-otherwise. -/
+/-- The detached circle with index {lean}`j` is the circle of {lean}`D` through slot $`0` of
+{lean}`c` when $`j = 0` and the arc of {lean}`D` at slot $`0` returns to its smoothing partner, and
+through slot $`2` otherwise. -/
 @[simp]
 theorem resolveCrossingCubeCircleEquiv_inr_natAdd (S : Finset (Fin n))
     (j : Fin (D.detachedCircleCount c t)) :
@@ -304,8 +321,8 @@ theorem resolveCrossingCubeCircleEquiv_inr_natAdd (S : Finset (Fin n))
     resolveCrossingResolvedCircleEquiv_inr_natAdd,
     cast_inl_mk D (cubeState_resolveCrossingVertex c t S).symm]
 
-/-- `TauCeti.PDCode.reindex_resolveCrossingResolvedCircleEquiv_resolutionEdgeMap`, with the
-circles of `D` read at states `u` and `u'` equal to those of the two vertices. -/
+/-- {name}`TauCeti.PDCode.reindex_resolveCrossingResolvedCircleEquiv_resolutionEdgeMap`, with the
+circles of {lean}`D` read at states {lean}`u` and {lean}`u'` equal to those of the two vertices. -/
 private theorem reindex_cast_resolutionEdgeMap {s s' : Fin n → Bool} {u u' : Fin (n + 1) → Bool}
     (hu : c.insertNth t s = u) (hu' : c.insertNth t s' = u') {i : Fin n}
     (hss' : ∀ j, j ≠ i → s j = s' j) (hi : s i ≠ s' i)
@@ -333,14 +350,15 @@ variable (hD : D.IsPlanar) (hDt : (D.resolveCrossing c t).IsPlanar) (R : Type u)
   {j j' : ℤ} (hj : j' + (bif t then 0 else 1) = j)
 
 include hj in
-/-- The vertex `S` of the cube of the resolution in quantum degree `j'` and the vertex over `S` of
-the cube of `D` in quantum degree `j` are pieces of the same degree. -/
+/-- The vertex {lean}`S` of the cube of the resolution in quantum degree {lean}`j'` and the vertex
+over {lean}`S` of the cube of $`D` in quantum degree {lean}`j` are pieces of the same degree. -/
 private theorem sub_card_resolveCrossingVertex (S : Finset (Fin n)) :
     j' - #S = j - #(resolveCrossingVertex c t S) := by
   rw [card_resolveCrossingVertex, ← hj]
   cases t <;> simp only [Bool.cond_true, Bool.cond_false] <;> push_cast <;> ring
 
-/-- The vertex `S` of the cube of the resolution, as the vertex over `S` of the cube of `D`. -/
+/-- The vertex {lean}`S` of the cube of the resolution, as the vertex over {lean}`S` of the cube of
+{lean}`D`. -/
 private def resolveCrossingCubeLinearEquiv (S : Finset (Fin n)) :
     ((D.resolveCrossing c t).resolutionCube hDt R j').obj S ≃ₗ[R]
       (D.resolutionCube hD R j).obj (resolveCrossingVertex c t S) :=
@@ -388,12 +406,13 @@ private theorem resolveCrossingCubeLinearEquiv_naturality {S T : Finset (Fin n)}
     (cubeState_resolveCrossingVertex c t (insert a S)).symm _ _ _ _ _ _ R _
 
 include hj in
-/-- **The faces of the cube of resolutions.** The cube of resolutions of the resolution
-`D.resolveCrossing c t` in quantum degree `j'` is the face of the cube of resolutions of `D` at
-which `c` has the smoothing `t`, in quantum degree `j`, where `j = j'` on the `A`-face and
-`j = j' + 1` on the `B`-face. Its vertex `S` is the vertex `resolveCrossingVertex c t S`, and the
-circle tensors are reindexed along `TauCeti.PDCode.resolveCrossingCubeCircleEquiv`
-(`TauCeti.PDCode.resolveCrossingCubeIso_hom_app_comp_resolutionCubeι`). -/
+/-- *The faces of the cube of resolutions.* The cube of resolutions of the resolution
+{lean}`D.resolveCrossing c t` in quantum degree {lean}`j'` is the face of the cube of resolutions of
+{lean}`D` at which {lean}`c` has the smoothing {lean}`t`, in quantum degree {lean}`j`, where
+$`j = j'` on the $`A`-face and $`j = j' + 1` on the $`B`-face. Its vertex $`S` is the vertex
+{forward_lean}`resolveCrossingVertex c t S`, and the circle tensors are reindexed along
+{name}`TauCeti.PDCode.resolveCrossingCubeCircleEquiv`
+({forward}`TauCeti.PDCode.resolveCrossingCubeIso_hom_app_comp_resolutionCubeι`). -/
 def resolveCrossingCubeIso :
     (D.resolveCrossing c t).resolutionCube hDt R j' ≅
       (monotone_resolveCrossingVertex c t).functor ⋙ D.resolutionCube hD R j :=

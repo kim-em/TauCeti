@@ -10,48 +10,55 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.QuadraticForm.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal subspaces and null hyperplanes
 
-Let `b` be a bilinear form on a finite-dimensional space `V` over a linearly ordered field. For
-nondegenerate reflexive `b`, Mathlib supplies `dim W + dim W^⊥ = dim V` and `(W^⊥)^⊥ = W`; for
-reflexive `b` whose restriction `b|W` is nondegenerate, it gives `V = W ⊕ W^⊥`. The radical
-`W ∩ W^⊥` of `b|W` (`LinearMap.BilinForm.map_subtype_ker_restrict_eq_inf_orthogonal`) and the
-additivity of the inertia indices over `W` and `W^⊥`
-(`LinearMap.BilinForm.sigPos_toQuadraticMap_eq_add_restrict_orthogonal`) are in the general
+Let $`b` be a bilinear form on a finite-dimensional space $`V` over a linearly ordered field. For
+nondegenerate reflexive $`b`, Mathlib supplies $`\dim W + \dim W^{\perp} = \dim V` and
+$`(W^{\perp})^{\perp} = W`; for reflexive $`b` whose restriction $`b|W` is nondegenerate, it gives
+$`V = W \oplus W^{\perp}`. The radical $`W \cap W^{\perp}` of $`b|W`
+({name}`LinearMap.BilinForm.map_subtype_ker_restrict_eq_inf_orthogonal`) and the additivity of the
+inertia indices over $`W` and $`W^{\perp}`
+({name}`LinearMap.BilinForm.sigPos_toQuadraticMap_eq_add_restrict_orthogonal`) are in the general
 orthogonal-complement and signature files. This file treats hyperplanes.
 
-For a reflexive form and a vector `x` of nonzero square, the inertia indices of `b` split over the
-line `K x` and the hyperplane `x^⊥`, so a vector of negative square gives `x^⊥` the indices
-`(p, q − 1)` and one of positive square `(p − 1, q)`, where `(p, q)` are the indices of `b`.
+For a reflexive form and a vector $`x` of nonzero square, the inertia indices of $`b` split over the
+line $`K x` and the hyperplane $`x^{\perp}`, so a vector of negative square gives $`x^{\perp}` the
+indices $`(p, q - 1)` and one of positive square $`(p - 1, q)`, where $`(p, q)` are the indices of
+$`b`.
 
-For a nondegenerate `b` and a covector `ξ`, write `ξ^♯ = (b.toDual hb).symm ξ` for the vector
-with `b ξ^♯ = ξ`. Then `ker ξ = (K ξ^♯)^⊥`. The remaining results need `b` reflexive as well as
-nondegenerate. Then `(ker ξ)^⊥ = K ξ^♯`; for `ξ ≠ 0`, the restriction of `b` to the hyperplane
-`ker ξ` is degenerate exactly when `ξ^♯` is null, and then its radical is the line `K ξ^♯`. A
-negative normal (`b ξ^♯ ξ^♯ < 0`) gives `ker ξ` the indices `(p, q − 1)` and a positive normal
-`(p − 1, q)`. For symmetric nondegenerate `b`, a null normal gives `(p − 1, q − 1)`; these are
-also the indices of the quotient of `ker ξ` by its radical, by `QuadraticForm.sigPos_lift_radical`
-and `QuadraticForm.sigNeg_lift_radical`.
+For a nondegenerate $`b` and a covector $`\xi`, write
+$`\xi^\sharp = (b.\operatorname{toDual}(hb))^{-1}(\xi)` for the vector with $`b(\xi^\sharp) = \xi`.
+Then $`\ker \xi = (K \xi^\sharp)^{\perp}`. The remaining results need $`b` reflexive as well as
+nondegenerate. Then $`(\ker \xi)^{\perp} = K \xi^\sharp`; for $`\xi \ne 0`, the restriction of $`b`
+to the hyperplane $`\ker \xi` is degenerate exactly when $`\xi^\sharp` is null, and then its radical
+is the line $`K \xi^\sharp`. A negative normal ($`b(\xi^\sharp, \xi^\sharp) < 0`) gives $`\ker \xi`
+the indices $`(p, q - 1)` and a positive normal $`(p - 1, q)`. For symmetric nondegenerate $`b`, a
+null normal gives $`(p - 1, q - 1)`; these are also the indices of the quotient of $`\ker \xi` by
+its radical, by {name}`QuadraticForm.sigPos_lift_radical` and
+{name}`QuadraticForm.sigNeg_lift_radical`.
 
 ## Main results
 
-* `LinearMap.BilinForm.sigPos_sigNeg_eq_add_restrict_orthogonal_span`: for `b x x ≠ 0`, the
-  indices of `b` split over `K x` and `x^⊥`.
-* `LinearMap.BilinForm.sigPos_sigNeg_restrict_orthogonal_span_of_neg` and
-  `LinearMap.BilinForm.sigPos_sigNeg_restrict_orthogonal_span_of_pos`: the indices of `x^⊥` for a
-  vector `x` of negative or positive square.
-* `LinearMap.BilinForm.ker_eq_orthogonal_span_toDual_symm` and
-  `LinearMap.BilinForm.orthogonal_ker_eq_span_toDual_symm`: `ker ξ = (K ξ^♯)^⊥` and
-  `(ker ξ)^⊥ = K ξ^♯`.
-* `LinearMap.BilinForm.restrict_ker_nondegenerate_iff` and
-  `LinearMap.BilinForm.map_subtype_ker_restrict_ker_eq_span`: `b|ker ξ` is degenerate iff `ξ^♯` is
-  null, and then its radical is `K ξ^♯`.
-* `LinearMap.BilinForm.sigPos_sigNeg_restrict_ker_of_neg`,
-  `LinearMap.BilinForm.sigPos_sigNeg_restrict_ker_of_pos` and
-  `LinearMap.BilinForm.sigPos_sigNeg_restrict_ker_of_null`: the indices of `ker ξ` for a negative,
-  positive or null normal.
+* {forward}`LinearMap.BilinForm.sigPos_sigNeg_eq_add_restrict_orthogonal_span`: for $`b x x \ne 0`,
+  the indices of $`b` split over $`K x` and $`x^{\perp}`.
+* {forward}`LinearMap.BilinForm.sigPos_sigNeg_restrict_orthogonal_span_of_neg` and
+  {forward}`LinearMap.BilinForm.sigPos_sigNeg_restrict_orthogonal_span_of_pos`: the indices of
+  $`x^{\perp}` for a vector $`x` of negative or positive square.
+* {forward}`LinearMap.BilinForm.ker_eq_orthogonal_span_toDual_symm` and
+  {forward}`LinearMap.BilinForm.orthogonal_ker_eq_span_toDual_symm`:
+  $`\ker \xi = (K \xi^\sharp)^{\perp}` and $`(\ker \xi)^{\perp} = K \xi^\sharp`.
+* {forward}`LinearMap.BilinForm.restrict_ker_nondegenerate_iff` and
+  {forward}`LinearMap.BilinForm.map_subtype_ker_restrict_ker_eq_span`: $`b|\ker \xi` is degenerate
+  iff $`\xi^\sharp` is null, and then its radical is $`K \xi^\sharp`.
+* {forward}`LinearMap.BilinForm.sigPos_sigNeg_restrict_ker_of_neg`,
+  {forward}`LinearMap.BilinForm.sigPos_sigNeg_restrict_ker_of_pos` and
+  {forward}`LinearMap.BilinForm.sigPos_sigNeg_restrict_ker_of_null`: the indices of $`\ker \xi` for
+  a negative, positive or null normal.
 -/
 
 public section
@@ -66,8 +73,8 @@ section Index
 
 variable [LinearOrder K] [IsStrictOrderedRing K] [FiniteDimensional K V]
 
-/-- For a reflexive form and a vector `x` of nonzero square, each inertia index of `b` is the sum
-of those of the line `K x` and of the hyperplane `x^⊥`. -/
+/-- For a reflexive form and a vector {lean}`x` of nonzero square, each inertia index of {lean}`b`
+is the sum of those of the line $`K x` and of the hyperplane $`x^{\perp}`. -/
 theorem sigPos_sigNeg_eq_add_restrict_orthogonal_span (hb : b.IsRefl) {x : V} (hx : b x x ≠ 0) :
     sigPos b.toQuadraticMap = sigPos (b.restrict (K ∙ x)).toQuadraticMap +
         sigPos (b.restrict (b.orthogonal (K ∙ x))).toQuadraticMap ∧
@@ -79,8 +86,8 @@ theorem sigPos_sigNeg_eq_add_restrict_orthogonal_span (hb : b.IsRefl) {x : V} (h
   exact ⟨sigPos_toQuadraticMap_eq_add_restrict_orthogonal hb hW,
     sigNeg_toQuadraticMap_eq_add_restrict_orthogonal hb hW⟩
 
-/-- For a reflexive form and a vector `x` of negative square, the hyperplane `x^⊥` keeps the
-positive index of `b` and has negative index one less. -/
+/-- For a reflexive form and a vector {lean}`x` of negative square, the hyperplane $`x^{\perp}`
+keeps the positive index of {lean}`b` and has negative index one less. -/
 theorem sigPos_sigNeg_restrict_orthogonal_span_of_neg (hb : b.IsRefl) {x : V} (hx : b x x < 0) :
     sigPos (b.restrict (b.orthogonal (K ∙ x))).toQuadraticMap = sigPos b.toQuadraticMap ∧
       sigNeg (b.restrict (b.orthogonal (K ∙ x))).toQuadraticMap = sigNeg b.toQuadraticMap - 1 := by
@@ -88,8 +95,8 @@ theorem sigPos_sigNeg_restrict_orthogonal_span_of_neg (hb : b.IsRefl) {x : V} (h
   obtain ⟨h0, h1⟩ := sigPos_sigNeg_restrict_span_of_neg hx
   omega
 
-/-- For a reflexive form and a vector `x` of positive square, the hyperplane `x^⊥` has positive
-index one less than `b` and keeps its negative index. -/
+/-- For a reflexive form and a vector {lean}`x` of positive square, the hyperplane $`x^{\perp}` has
+positive index one less than {lean}`b` and keeps its negative index. -/
 theorem sigPos_sigNeg_restrict_orthogonal_span_of_pos (hb : b.IsRefl) {x : V} (hx : 0 < b x x) :
     sigPos (b.restrict (b.orthogonal (K ∙ x))).toQuadraticMap = sigPos b.toQuadraticMap - 1 ∧
       sigNeg (b.restrict (b.orthogonal (K ∙ x))).toQuadraticMap = sigNeg b.toQuadraticMap := by
@@ -104,21 +111,21 @@ section Covector
 variable [FiniteDimensional K V] (hb : b.Nondegenerate)
 
 include hb in
-/-- The kernel of a covector `ξ` is the orthogonal complement of `ξ^♯`. -/
+/-- The kernel of a covector {lean}`ξ` is the orthogonal complement of $`\xi^\sharp`. -/
 theorem ker_eq_orthogonal_span_toDual_symm (ξ : Module.Dual K V) :
     LinearMap.ker ξ = b.orthogonal (K ∙ (b.toDual hb).symm ξ) := by
   rw [orthogonal_span_singleton_eq_toLin_ker]
   exact congrArg LinearMap.ker ((b.toDual hb).apply_symm_apply ξ).symm
 
 include hb in
-/-- The orthogonal complement of the kernel of a covector `ξ` is the line `K ξ^♯`. -/
+/-- The orthogonal complement of the kernel of a covector {lean}`ξ` is the line $`K \xi^\sharp`. -/
 theorem orthogonal_ker_eq_span_toDual_symm (hr : b.IsRefl) (ξ : Module.Dual K V) :
     b.orthogonal (LinearMap.ker ξ) = K ∙ (b.toDual hb).symm ξ := by
   rw [ker_eq_orthogonal_span_toDual_symm hb, orthogonal_orthogonal hb hr]
 
 include hb in
-/-- The restriction of a reflexive nondegenerate form to the kernel of a nonzero covector `ξ` is
-nondegenerate exactly when `ξ^♯` is not null. -/
+/-- The restriction of a reflexive nondegenerate form to the kernel of a nonzero covector {lean}`ξ`
+is nondegenerate exactly when $`\xi^\sharp` is not null. -/
 theorem restrict_ker_nondegenerate_iff (hr : b.IsRefl) {ξ : Module.Dual K V} (hξ : ξ ≠ 0) :
     (b.restrict (LinearMap.ker ξ)).Nondegenerate ↔
       b ((b.toDual hb).symm ξ) ((b.toDual hb).symm ξ) ≠ 0 := by
@@ -132,8 +139,8 @@ theorem restrict_ker_nondegenerate_iff (hr : b.IsRefl) {ξ : Module.Dual K V} (h
     exact (isCompl_span_singleton_orthogonal hxx).symm
 
 include hb in
-/-- When `ξ^♯` is null, the radical of the restriction of a reflexive nondegenerate form to the
-kernel of `ξ` is the line `K ξ^♯`. -/
+/-- When $`\xi^\sharp` is null, the radical of the restriction of a reflexive nondegenerate form to
+the kernel of {lean}`ξ` is the line $`K \xi^\sharp`. -/
 theorem map_subtype_ker_restrict_ker_eq_span (hr : b.IsRefl) {ξ : Module.Dual K V}
     (hxx : b ((b.toDual hb).symm ξ) ((b.toDual hb).symm ξ) = 0) :
     (LinearMap.ker (b.restrict (LinearMap.ker ξ))).map (LinearMap.ker ξ).subtype =
@@ -146,8 +153,8 @@ theorem map_subtype_ker_restrict_ker_eq_span (hr : b.IsRefl) {ξ : Module.Dual K
 variable [LinearOrder K] [IsStrictOrderedRing K]
 
 include hb in
-/-- **Negative normal.** If `ξ^♯` has negative square, the kernel of `ξ` keeps the positive
-index of a reflexive nondegenerate form and has negative index one less. -/
+/-- *Negative normal.* If $`\xi^\sharp` has negative square, the kernel of {lean}`ξ` keeps the
+positive index of a reflexive nondegenerate form and has negative index one less. -/
 theorem sigPos_sigNeg_restrict_ker_of_neg (hr : b.IsRefl) {ξ : Module.Dual K V}
     (hxx : b ((b.toDual hb).symm ξ) ((b.toDual hb).symm ξ) < 0) :
     sigPos (b.restrict (LinearMap.ker ξ)).toQuadraticMap = sigPos b.toQuadraticMap ∧
@@ -156,8 +163,8 @@ theorem sigPos_sigNeg_restrict_ker_of_neg (hr : b.IsRefl) {ξ : Module.Dual K V}
   exact sigPos_sigNeg_restrict_orthogonal_span_of_neg hr hxx
 
 include hb in
-/-- **Positive normal.** If `ξ^♯` has positive square, the kernel of `ξ` has positive index
-one less than a reflexive nondegenerate form and keeps its negative index. -/
+/-- *Positive normal.* If $`\xi^\sharp` has positive square, the kernel of {lean}`ξ` has positive
+index one less than a reflexive nondegenerate form and keeps its negative index. -/
 theorem sigPos_sigNeg_restrict_ker_of_pos (hr : b.IsRefl) {ξ : Module.Dual K V}
     (hxx : 0 < b ((b.toDual hb).symm ξ) ((b.toDual hb).symm ξ)) :
     sigPos (b.restrict (LinearMap.ker ξ)).toQuadraticMap = sigPos b.toQuadraticMap - 1 ∧
@@ -166,10 +173,10 @@ theorem sigPos_sigNeg_restrict_ker_of_pos (hr : b.IsRefl) {ξ : Module.Dual K V}
   exact sigPos_sigNeg_restrict_orthogonal_span_of_pos hr hxx
 
 include hb in
-/-- **Null normal.** If `ξ ≠ 0` and `ξ^♯` is null, the kernel of `ξ` has both indices one less
-than a symmetric nondegenerate form. These are also the indices of the quotient of the kernel by
-its radical `K ξ^♯` (`QuadraticForm.sigPos_lift_radical`,
-`QuadraticForm.sigNeg_lift_radical`). -/
+/-- *Null normal.* If $`\xi \ne 0` and $`\xi^\sharp` is null, the kernel of {lean}`ξ` has both
+indices one less than a symmetric nondegenerate form. These are also the indices of the quotient of
+the kernel by its radical $`K \xi^\sharp` ({name}`QuadraticForm.sigPos_lift_radical`,
+{name}`QuadraticForm.sigNeg_lift_radical`). -/
 theorem sigPos_sigNeg_restrict_ker_of_null (hs : b.IsSymm) {ξ : Module.Dual K V} (hξ : ξ ≠ 0)
     (hxx : b ((b.toDual hb).symm ξ) ((b.toDual hb).symm ξ) = 0) :
     sigPos (b.restrict (LinearMap.ker ξ)).toQuadraticMap = sigPos b.toQuadraticMap - 1 ∧

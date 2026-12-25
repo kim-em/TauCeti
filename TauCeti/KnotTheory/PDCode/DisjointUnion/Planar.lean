@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.PDCode.DisjointUnion.Basic
 public import TauCeti.KnotTheory.PDCode.Planar
 
+set_option doc.verso true
+
 /-!
 # Planarity of disjoint unions of PD-codes
 
@@ -24,7 +26,7 @@ neither graph components nor faces, so the results include diagrams without cros
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.3 (rotation systems) and §1.5.
 -/
 

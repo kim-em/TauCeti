@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.AffineSpace.Ordered
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Rays leaving a simplex
 
@@ -21,17 +23,20 @@ in its interior, and misses every other edge. This gives the exit-face geometry
 for transverse triangles meeting a one-sided wall near a joint. The statements
 work over an ordered field, without a topology or an ambient dimension hypothesis.
 
-The exit parameter is the least time at which one of the barycentric weights
-becomes zero. The construction uses Mathlib's
-`eq_affineCombination_of_mem_affineSpan_of_fintype`,
-`Simplex.affineCombination_mem_closedInterior_iff`, and
-`Finset.exists_pos_forall_nonneg_add_mul_iff`. The triangle specialization uses
-`Simplex.closedInterior_sdiff_interior` and the barycentric descriptions of
-face interiors to distinguish an edge crossing from a vertex crossing.
+The exit parameter is the least time at which one of the barycentric weights becomes zero. The
+construction uses Mathlib's {name}`eq_affineCombination_of_mem_affineSpan_of_fintype`,
+{name (full := Affine.Simplex.affineCombination_mem_closedInterior_iff)}`Simplex.affineCombination_mem_closedInterior_iff`,
+and {name}`Finset.exists_pos_forall_nonneg_add_mul_iff`. The triangle specialization uses
+{name (full := Affine.Simplex.closedInterior_sdiff_interior)}`Simplex.closedInterior_sdiff_interior`
+and the barycentric descriptions of face interiors to distinguish an edge crossing from a vertex
+crossing.
 
-Adapted from `Mei/Geometry/Affine/Simplex/Ray.lean` in
+Adapted from [Mei/Geometry/Affine/Simplex/Ray.lean][Ray] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `97304cc1bd51a202db1a705709fb4763f61e190a` (Apache 2.0).
+commit [97304cc1bd51a202db1a705709fb4763f61e190a][Mei-97304cc] (Apache 2.0).
+
+[Ray]: https://github.com/yuma-mizuno-lean/Mei/blob/97304cc1bd51a202db1a705709fb4763f61e190a/Mei/Geometry/Affine/Simplex/Ray.lean
+[Mei-97304cc]: https://github.com/yuma-mizuno-lean/Mei/tree/97304cc1bd51a202db1a705709fb4763f61e190a
 -/
 
 public section

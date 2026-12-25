@@ -14,6 +14,9 @@ import TauCeti.LinearAlgebra.BilinearForm.Odd.LocalRing
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.RingTheory.Henselian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unimodular symmetric forms and Jordan splittings over Henselian local rings
@@ -23,47 +26,47 @@ with unit Gram determinant are classified by their rank and their determinant mo
 The determinant may be computed in any caller-provided basis. The conclusion is an isometry
 over the coefficient ring, preserving the bilinear forms themselves.
 
-Diagonalization over the local ring gives an orthogonal basis with unit coefficients. The
-unit diagonal classification then identifies the forms. This applies to `ℤ_p` for odd `p`,
-including forms which arise by localizing an integral lattice that is unimodular only at `p`.
+Diagonalization over the local ring gives an orthogonal basis with unit coefficients. The unit
+diagonal classification then identifies the forms. This applies to $`\mathbb{Z}_p` for odd $`p`,
+including forms which arise by localizing an integral lattice that is unimodular only at $`p`.
 
-Such a form is already determined by its reduction modulo the maximal ideal: if a linear map
-carries one form to the other modulo `𝔪`, the two determinants differ by a unit whose residue is
-a square, hence by a square. Applied to the unimodular rescalings of the constituents of two
-Jordan splittings, compared through the projections between them, this shows that the
-constituents of a Jordan splitting are unique up to isometry, and that a symmetric form over a
-Henselian local domain with finite residue field and two invertible is classified by the isometry
-classes of its Jordan constituents, that is, by the rank and the determinant square class of each
-of them.
+Such a form is already determined by its reduction modulo the maximal ideal: if a linear map carries
+one form to the other modulo $`\mathfrak{m}`, the two determinants differ by a unit whose residue is
+a square, hence by a square. Applied to the unimodular rescalings of the constituents of two Jordan
+splittings, compared through the projections between them, this shows that the constituents of a
+Jordan splitting are unique up to isometry, and that a symmetric form over a Henselian local domain
+with finite residue field and two invertible is classified by the isometry classes of its Jordan
+constituents, that is, by the rank and the determinant square class of each of them.
 
-For a form with an orthogonal basis whose self-pairings are `u i * π ^ k i`, with units `u i`,
-the basis vectors with a given exponent `k i = m` span a constituent which is `π ^ m` times the
-diagonal unimodular form of the units `u i`. Two such forms are therefore isometric when, for
-every exponent, they have equally many basis vectors with that exponent and the products of the
-corresponding units lie in one square class. At an odd prime every nondegenerate form over `ℤ_p`
-has such a basis, so this reads the local isometry class off diagonal Jordan data.
+For a form with an orthogonal basis whose self-pairings are $`u(i) \cdot \pi^{k(i)}`, with units
+$`u(i)`, the basis vectors with a given exponent $`k(i) = m` span a constituent which is $`\pi^m`
+times the diagonal unimodular form of the units $`u(i)`. Two such forms are therefore isometric
+when, for every exponent, they have equally many basis vectors with that exponent and the products
+of the corresponding units lie in one square class. At an odd prime every nondegenerate form over
+$`\mathbb{Z}_p` has such a basis, so this reads the local isometry class off diagonal Jordan data.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det`: unimodular forms are
+* {forward}`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det`: unimodular forms are
   classified by rank and determinant square class.
-* `Matrix.IsSymm.exists_transpose_mul_mul_eq_iff_isSquare_det_mul_det`: the matrix form, symmetric
-  matrices with unit determinants are congruent exactly when their determinants agree modulo
-  squares.
-* `LinearMap.BilinForm.IsSymm.equivalent_of_sub_mem_maximalIdeal`: unimodular forms which agree
-  modulo the maximal ideal up to a linear map are isometric.
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_of_equivalent`: isometric forms have
-  isometric Jordan constituents at every index.
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_forall_equivalent_restrict`: forms are
-  isometric exactly when their Jordan constituents are.
-* `LinearMap.BilinForm.iIsOrtho.equivalent_of_card_eq_of_isSquare_prod_mul_prod`: forms with
-  orthogonal bases of self-pairings `u i * π ^ k i` are isometric when, for every exponent, the
-  numbers of basis vectors and the square classes of the products of their units agree.
+* {forward}`Matrix.IsSymm.exists_transpose_mul_mul_eq_iff_isSquare_det_mul_det`: the matrix form,
+  symmetric matrices with unit determinants are congruent exactly when their determinants agree
+  modulo squares.
+* {forward}`LinearMap.BilinForm.IsSymm.equivalent_of_sub_mem_maximalIdeal`: unimodular forms which
+  agree modulo the maximal ideal up to a linear map are isometric.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_of_equivalent`: isometric
+  forms have isometric Jordan constituents at every index.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_forall_equivalent_restrict`: forms
+  are isometric exactly when their Jordan constituents are.
+* {forward}`LinearMap.BilinForm.iIsOrtho.equivalent_of_card_eq_of_isSquare_prod_mul_prod`: forms
+  with orthogonal bases of self-pairings $`u(i) \cdot \pi^{k(i)}` are isometric when, for every
+  exponent, the numbers of basis vectors and the square classes of the products of their units
+  agree.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, 92:1--92:2.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, 92:1--92:2.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8.
 -/
 
 public section
@@ -77,7 +80,7 @@ variable {R M N : Type*} [CommRing R]
   [HenselianLocalRing R] [Finite (IsLocalRing.ResidueField R)]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- **Unimodular classification at odd residue characteristic.** Symmetric forms with unit Gram
+/-- *Unimodular classification at odd residue characteristic.* Symmetric forms with unit Gram
 determinants on modules with bases of the same size are integrally isometric exactly when the
 product of those determinants is a square. The bases and hence the determinant representatives
 are arbitrary; positive rank is not required. -/
@@ -105,10 +108,11 @@ theorem IsSymm.equivalent_iff_isSquare_det_mul_det
       (hw.trans (hdiag.trans hv.symm))
 
 open IsLocalRing in
-/-- **A unimodular form is determined by its reduction.** Let `C` and `C'` be symmetric forms with
-unit Gram determinants in bases of the same size, over a Henselian local ring with finite residue
-field and two invertible. If a linear map `φ` carries `C'` to `C` modulo the maximal ideal, that is
-`C' x y - C (φ x) (φ y) ∈ 𝔪` for all `x` and `y`, then `C` and `C'` are isometric. -/
+/-- *A unimodular form is determined by its reduction.* Let {lean}`C` and {lean}`C'` be symmetric
+forms with unit Gram determinants in bases of the same size, over a Henselian local ring with finite
+residue field and two invertible. If a linear map {lean}`φ` carries {lean}`C'` to {lean}`C` modulo
+the maximal ideal, that is $`C'(x, y) - C(\varphi(x), \varphi(y)) \in \mathfrak{m}` for all $`x` and
+$`y`, then {lean}`C` and {lean}`C'` are isometric. -/
 theorem IsSymm.equivalent_of_sub_mem_maximalIdeal {C : BilinForm R M} {C' : BilinForm R N}
     (hC : C.IsSymm) (hC' : C'.IsSymm) (h2 : IsUnit (2 : R)) {n : ℕ} (b : Basis (Fin n) R M)
     (b' : Basis (Fin n) R N) (hdet : IsUnit (C.toMatrix b).det)
@@ -144,12 +148,12 @@ variable [IsDomain R] {B : BilinForm R M} {B' : BilinForm R N} {π : R} {S : ℕ
   {S' : ℕ → Submodule R N}
 
 open IsLocalRing in
-/-- **Jordan constituents are unique up to isometry at odd residue characteristic.** Over a
-Henselian local domain with finite residue field and two invertible, let `B` be a symmetric form on
-a finite free module, isometric to a form `B'`. Then for Jordan splittings `S` of `B` and `S'` of
-`B'` with respect to the same nonzero non-unit `π`, the constituents `S j` and `S' j` are isometric
-at every index `j`. In particular the constituents of a Jordan splitting do not depend on the
-splitting up to isometry. -/
+/-- *Jordan constituents are unique up to isometry at odd residue characteristic.* Over a Henselian
+local domain with finite residue field and two invertible, let {lean}`B` be a symmetric form on a
+finite free module, isometric to a form {lean}`B'`. Then for Jordan splittings {lean}`S` of
+{lean}`B` and {lean}`S'` of {lean}`B'` with respect to the same nonzero non-unit {lean}`π`, the
+constituents {lean}`S j` and {lean}`S' j` are isometric at every index {lean}`j`. In particular the
+constituents of a Jordan splitting do not depend on the splitting up to isometry. -/
 theorem IsJordanSplitting.equivalent_restrict_of_equivalent [Module.Free R M] [Module.Finite R M]
     (hS : B.IsJordanSplitting π S) (hS' : B'.IsJordanSplitting π S') (hB : B.IsSymm)
     (h2 : IsUnit (2 : R)) (hπ : π ≠ 0) (hπ' : ¬IsUnit π) (hBB' : B.Equivalent B') (j : ℕ) :
@@ -158,12 +162,13 @@ theorem IsJordanSplitting.equivalent_restrict_of_equivalent [Module.Free R M] [M
     fun _ _ hCs hC's _ _ b b' hdet hdet' φ hφ _ ↦ hCs.equivalent_of_sub_mem_maximalIdeal hC's h2
       b b' hdet hdet' φ fun x y ↦ Ideal.mem_of_dvd _ (hφ x y) ((mem_maximalIdeal π).mpr hπ')
 
-/-- **Jordan splittings classify forms at odd residue characteristic.** Over a Henselian local
-domain with finite residue field and two invertible, let `B` be a symmetric form on a finite free
-module, and let `S` and `S'` be Jordan splittings of `B` and `B'` with respect to the same nonzero
-non-unit `π`. Then `B` and `B'` are isometric exactly when their constituents of each index are
-isometric. Each constituent is `π ^ j` times a unimodular form, classified by its rank and the
-square class of its determinant (`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det`).
+/-- *Jordan splittings classify forms at odd residue characteristic.* Over a Henselian local domain
+with finite residue field and two invertible, let {lean}`B` be a symmetric form on a finite free
+module, and let {lean}`S` and {lean}`S'` be Jordan splittings of {lean}`B` and {lean}`B'` with
+respect to the same nonzero non-unit {lean}`π`. Then {lean}`B` and {lean}`B'` are isometric exactly
+when their constituents of each index are isometric. Each constituent is $`\pi^j` times a unimodular
+form, classified by its rank and the square class of its determinant
+({name}`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det`).
 -/
 theorem IsJordanSplitting.equivalent_iff_forall_equivalent_restrict [Module.Free R M]
     [Module.Finite R M] (hS : B.IsJordanSplitting π S) (hS' : B'.IsJordanSplitting π S')
@@ -182,8 +187,8 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ]
   {B : BilinForm R M} {b : Basis ι R M} {π : R} {u : ι → Rˣ} {k : ι → ℕ}
 
 omit [HenselianLocalRing R] [Finite (IsLocalRing.ResidueField R)] in
-/-- In an orthogonal basis with self-pairings `u i * π ^ k i`, the span of the basis vectors with
-`k i = m` carries `π ^ m` times the diagonal form of the units `u i`. -/
+/-- In an orthogonal basis with self-pairings $`u(i) \cdot \pi^{k(i)}`, the span of the basis
+vectors with $`k(i) = m` carries $`\pi^m` times the diagonal form of the units $`u(i)`. -/
 private theorem restrict_span_image_fiber_eq_smul [DecidableEq ι] (hb : B.iIsOrtho b)
     (hbu : ∀ i, B (b i) (b i) = u i * π ^ k i) (m : ℕ) :
     B.restrict (Submodule.span R (b '' {i | k i = m})) =
@@ -210,12 +215,13 @@ private theorem isSymm_toBilin_diagonal_and_det_toMatrix_reindex {κ' : Type*} [
   ⟨(Matrix.isSymm_toBilin_iff_isSymm _).mpr (Matrix.isSymm_diagonal _), by
     rw [det_toMatrix_reindex, toMatrix_toBilin, Matrix.det_diagonal, Units.coe_prod]⟩
 
-/-- **Orthogonal bases over a Henselian local ring at odd residue characteristic.** Let `R` be a
-Henselian local ring with finite residue field in which `2` is invertible, and let `b` and `c` be
-orthogonal bases for bilinear forms `B` and `B'` with self-pairings `B (b i) (b i) = u i * π ^ k i`
-and `B' (c j) (c j) = v j * π ^ l j`, for units `u i` and `v j`. If for every exponent `m` the two
-bases have equally many vectors with exponent `m`, and the products of the units `u i` and `v j`
-over these vectors lie in the same square class, then `B` and `B'` are isometric. -/
+/-- *Orthogonal bases over a Henselian local ring at odd residue characteristic.* Let {lean}`R` be a
+Henselian local ring with finite residue field in which $`2` is invertible, and let {lean}`b` and
+{lean}`c` be orthogonal bases for bilinear forms {lean}`B` and {lean}`B'` with self-pairings
+{lean}`∀ i, B (b i) (b i) = u i * π ^ k i` and {lean}`∀ j, B' (c j) (c j) = v j * π ^ l j`, for
+units $`u(i)` and $`v(j)`. If for every exponent $`m` the two bases have equally many vectors with
+exponent $`m`, and the products of the units $`u(i)` and $`v(j)` over these vectors lie in the same
+square class, then {lean}`B` and {lean}`B'` are isometric. -/
 theorem iIsOrtho.equivalent_of_card_eq_of_isSquare_prod_mul_prod (h2 : IsUnit (2 : R))
     {B' : BilinForm R N} {c : Basis κ R N} {v : κ → Rˣ} {l : κ → ℕ} (hb : B.iIsOrtho b)
     (hc : B'.iIsOrtho c) (hbu : ∀ i, B (b i) (b i) = u i * π ^ k i)
@@ -252,11 +258,11 @@ namespace Matrix
 variable {R n : Type*} [CommRing R] [HenselianLocalRing R] [Finite (IsLocalRing.ResidueField R)]
   [Fintype n] [DecidableEq n]
 
-/-- **Congruence of unimodular symmetric matrices.** Over a Henselian local ring with finite
+/-- *Congruence of unimodular symmetric matrices.* Over a Henselian local ring with finite
 residue field and two invertible, for instance a finite field of odd characteristic, two symmetric
-matrices of the same size with unit determinants are congruent, `B = gᵀ A g` for an invertible
-`g`, exactly when their determinants agree modulo squares. This is the matrix form of
-`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det`. -/
+matrices of the same size with unit determinants are congruent, $`B = g^T A g` for an invertible
+$`g`, exactly when their determinants agree modulo squares. This is the matrix form of
+{name}`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det`. -/
 theorem IsSymm.exists_transpose_mul_mul_eq_iff_isSquare_det_mul_det {A B : Matrix n n R}
     (hA : A.IsSymm) (hB : B.IsSymm) (h2 : IsUnit (2 : R)) (hAdet : IsUnit A.det)
     (hBdet : IsUnit B.det) :

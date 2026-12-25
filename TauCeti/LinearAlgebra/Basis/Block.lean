@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Matrix.Block
 import TauCeti.LinearAlgebra.Basis.Basic
 
+set_option doc.verso true
+
 /-!
 # Determinants relative to a coordinate submodule
 
@@ -27,9 +29,10 @@ namespace Module.Basis
 
 variable {ι R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Fintype ι] [DecidableEq ι]
 
-/-- Suppose `f` identifies the basis `a` with the part of `b` indexed by `s`, and the corresponding
-part of `v` is the image of `w`. If the other vectors of `v` are diagonal modulo this submodule,
-the determinant factors into the determinant of `w` in `a` and the remaining diagonal entries. -/
+/-- Suppose {lean}`f` identifies the basis {lean}`a` with the part of {lean}`b` indexed by
+{lean}`s`, and the corresponding part of {lean}`v` is the image of {lean}`w`. If the other vectors
+of {lean}`v` are diagonal modulo this submodule, the determinant factors into the determinant of
+{lean}`w` in {lean}`a` and the remaining diagonal entries. -/
 theorem det_eq_det_mul_prod_of_sub_smul_mem_span_image {N : Type*} [AddCommGroup N] [Module R N]
     (b : Basis ι R M) {s : Finset ι} (a : Basis s R N) (f : N →ₗ[R] M)
     {v : ι → M} {w : s → N} {r : ι → R} (ha : ∀ i, f (a i) = b i)

@@ -7,19 +7,21 @@ module
 
 public import TauCeti.KnotTheory.PDCode.Reidemeister.Two.Basic
 
+set_option doc.verso true
+
 /-!
 # Oriented circle-and-arc Reidemeister clasps
 
-Lift `PDCode.insertCircleClasp` to oriented diagrams, retaining the direction of the
-chosen arc and specifying the new circle's direction. The new crossings have opposite
-signs, so the writhe is unchanged. The normalized Kauffman bracket and Jones polynomial
-agree with those of the original diagram with that oriented circle adjoined.
+Lift {name (full := TauCeti.PDCode.insertCircleClasp)}`PDCode.insertCircleClasp` to oriented
+diagrams, retaining the direction of the chosen arc and specifying the new circle's direction. The
+new crossings have opposite signs, so the writhe is unchanged. The normalized Kauffman bracket and
+Jones polynomial agree with those of the original diagram with that oriented circle adjoined.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, GTM 175 (1997), Chapter 3,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, GTM 175 (1997), Chapter 3,
   Lemma 3.3 and Theorem 3.5.
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395–407.
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395–407.
 -/
 
 public section
@@ -30,8 +32,8 @@ open PDCode
 
 variable {n : ℕ}
 
-/-- Push a new oriented circle across the arc ending at `p`. The circle's direction is
-`o`, and the first crossing has over-pair indicator `b`. -/
+/-- Push a new oriented circle across the arc ending at {lean}`p`. The circle's direction is
+{lean}`o`, and the first crossing has over-pair indicator {lean}`b`. -/
 def insertCircleClasp (D : OrientedPDCode n) (p : Fin (4 * n)) (o b : Bool) :
     OrientedPDCode (n + 2) where
   toPDCode := D.toPDCode.insertCircleClasp p b

@@ -8,63 +8,69 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.CausalCharacter
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.Basic
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.Minkowski
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acoustical forms
 
-Let `h` be a bilinear form on a module `V`, `c` a scalar and `v ∈ V`. The *acoustical form* of
-speed `c` and velocity `v` over `h` is the bilinear form on `R × V`
-`((a, X), (b, Y)) ↦ -c² a b + h (X - a v) (Y - b v)`,
-that is `g = -c² dt² + h (dx - v dt, dx - v dt)`. It is the pointwise form of the acoustical
-metric of a fluid with sound speed `c` and velocity `v`, whose sound cones are its causal cones,
-and `B = (1, v)` is the material derivative direction `∂ₜ + v`.
+Let $`h` be a bilinear form on a module $`V`, $`c` a scalar and $`v \in V`. The _acoustical form_ of
+speed $`c` and velocity $`v` over $`h` is the bilinear form on $`R \times V`
+$`((a, X), (b, Y)) \mapsto -c^2 a b + h (X - a v) (Y - b v)`,
+that is $`g = -c^2 dt^2 + h (dx - v\, dt, dx - v\, dt)`. It is the pointwise form of the acoustical
+metric of a fluid with sound speed $`c` and velocity $`v`, whose sound cones are its causal cones,
+and $`B = (1, v)` is the material derivative direction $`\partial_t + v`.
 
-The form is symmetric exactly when `h` is, and restricts to `h` on the spatial factor `0 × V`.
-`B` is `g`-orthogonal to `0 × V`, and `g (X, B) = -c² dt(X)` for every `X`. When `c = 0` and `h`
-is left-separating, the radical of `g` is the line spanned by `B`. Over a domain, when `c ≠ 0` the
-form is nondegenerate exactly when `h` is; over a field, for finite-dimensional `V`, its inverse is
-then `g⁻¹ = -c⁻² B ⊗ B + h⁻¹`, where `h⁻¹` acts on the restrictions of covectors to `0 × V`. In
-particular `g⁻¹(dt, dt) = -c⁻²`.
+The form is symmetric exactly when $`h` is, and restricts to $`h` on the spatial factor
+$`0 \times V`. $`B` is $`g`-orthogonal to $`0 \times V`, and $`g (X, B) = -c^2 dt(X)` for every
+$`X`. When $`c = 0` and $`h` is left-separating, the radical of $`g` is the line spanned by $`B`.
+Over a domain, when $`c \ne 0` the form is nondegenerate exactly when $`h` is; over a field, for
+finite-dimensional $`V`, its inverse is then $`g^{-1} = -c^{-2} B \otimes B + h^{-1}`, where
+$`h^{-1}` acts on the restrictions of covectors to $`0 \times V`. In particular
+$`g^{-1}(dt, dt) = -c^{-2}`.
 
-Over `ℝ`, for finite-dimensional `V`, the acoustical form is Lorentzian exactly when `c ≠ 0` and
-`h` is symmetric and positive definite. For positive definite `h`, the spatial factor `ker dt` is
-spacelike, so every causal vector has nonzero time component, and the vector `(1, Y)` is
-timelike, null or causal according as `h (Y - v) (Y - v)` is less than, equal to or at most `c²`.
-In particular `∂ₜ = (1, 0)` is timelike exactly when the flow is subsonic, `h v v < c²`, while
-`B` is timelike whenever `c ≠ 0`. For an inner product space, the acoustical form is the
-pullback of the Minkowski form along `(a, X) ↦ (c a, X - a v)`.
+Over $`\mathbb{R}`, for finite-dimensional $`V`, the acoustical form is Lorentzian exactly when
+$`c \ne 0` and $`h` is symmetric and positive definite. For positive definite $`h`, the spatial
+factor $`\ker dt` is spacelike, so every causal vector has nonzero time component, and the vector
+$`(1, Y)` is timelike, null or causal according as $`h (Y - v) (Y - v)` is less than, equal to or at
+most $`c^2`. In particular $`\partial_t = (1, 0)` is timelike exactly when the flow is subsonic,
+$`h v v < c^2`, while $`B` is timelike whenever $`c \ne 0`. For an inner product space, the
+acoustical form is the pullback of the Minkowski form along $`(a, X) \mapsto (c a, X - a v)`.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.acousticalForm`: the acoustical form `-c² dt² + h (dx - v dt, dx - v dt)`.
+* {forward}`LinearMap.BilinForm.acousticalForm`: the acoustical form
+  $`-c^2 dt^2 + h (dx - v\, dt, dx - v\, dt)`.
 
 ## Main results
 
-* `LinearMap.BilinForm.isSymm_acousticalForm_iff`: the acoustical form is symmetric exactly when
-  `h` is.
-* `LinearMap.BilinForm.acousticalForm_apply_mk_one_velocity_left`: `g (1, v) X = -c² X.1`.
-* `LinearMap.BilinForm.compl₁₂_inr_acousticalForm`: the acoustical form restricts to `h` on
-  `0 × V`.
-* `LinearMap.BilinForm.ker_acousticalForm_zero`: for `c = 0` and left-separating `h`, the radical
-  is the line spanned by `(1, v)`.
-* `LinearMap.BilinForm.nondegenerate_acousticalForm_iff`: over a domain, the acoustical form is
-  nondegenerate exactly when `c ≠ 0` and `h` is nondegenerate.
-* `LinearMap.BilinForm.toDual_symm_acousticalForm` and
-  `LinearMap.BilinForm.acousticalForm_toDual_symm_toDual_symm`: the musical isomorphism and the
-  inverse form, `g⁻¹ = -c⁻² B ⊗ B + h⁻¹`.
-* `LinearMap.BilinForm.isLorentzian_acousticalForm_iff`: the acoustical form is Lorentzian exactly
-  when `c ≠ 0` and `h` is symmetric and positive definite.
-* `LinearMap.BilinForm.isCausal_acousticalForm_mk_one_iff` and its companions: the sound cone
-  `h (Y - v) (Y - v) ≤ c²`.
-* `LinearMap.BilinForm.acousticalForm_innerₗ`: for an inner product space, the acoustical form is
-  the pullback of the Minkowski form along `(a, X) ↦ (c a, X - a v)`.
+* {forward}`LinearMap.BilinForm.isSymm_acousticalForm_iff`: the acoustical form is symmetric exactly
+  when $`h` is.
+* {forward}`LinearMap.BilinForm.acousticalForm_apply_mk_one_velocity_left`:
+  $`g ((1, v), X) = -c^2 X_1`.
+* {forward}`LinearMap.BilinForm.compl₁₂_inr_acousticalForm`: the acoustical form restricts to $`h`
+  on $`0 \times V`.
+* {forward}`LinearMap.BilinForm.ker_acousticalForm_zero`: for $`c = 0` and left-separating $`h`, the
+  radical is the line spanned by $`(1, v)`.
+* {forward}`LinearMap.BilinForm.nondegenerate_acousticalForm_iff`: over a domain, the acoustical
+  form is nondegenerate exactly when $`c \ne 0` and $`h` is nondegenerate.
+* {forward}`LinearMap.BilinForm.toDual_symm_acousticalForm` and
+  {forward}`LinearMap.BilinForm.acousticalForm_toDual_symm_toDual_symm`: the musical isomorphism and
+  the inverse form, $`g^{-1} = -c^{-2} B \otimes B + h^{-1}`.
+* {forward}`LinearMap.BilinForm.isLorentzian_acousticalForm_iff`: the acoustical form is Lorentzian
+  exactly when $`c \ne 0` and $`h` is symmetric and positive definite.
+* {forward}`LinearMap.BilinForm.isCausal_acousticalForm_mk_one_iff` and its companions: the sound
+  cone $`h (Y - v) (Y - v) \le c^2`.
+* {forward}`LinearMap.BilinForm.acousticalForm_innerₗ`: for an inner product space, the acoustical
+  form is the pullback of the Minkowski form along $`(a, X) \mapsto (c a, X - a v)`.
 
 ## References
 
-* W. G. Unruh, *Experimental black-hole evaporation?*, Phys. Rev. Lett. **46** (1981), 1351–1353.
-* M. Visser, *Acoustic black holes: horizons, ergospheres and Hawking radiation*, Classical
-  Quantum Gravity **15** (1998), 1767–1791, §2.
-* D. Christodoulou, *The Formation of Shocks in 3-Dimensional Fluids*, EMS Monographs in
+* W. G. Unruh, _Experimental black-hole evaporation?_, Phys. Rev. Lett. *46* (1981), 1351–1353.
+* M. Visser, _Acoustic black holes: horizons, ergospheres and Hawking radiation_, Classical
+  Quantum Gravity *15* (1998), 1767–1791, §2.
+* D. Christodoulou, _The Formation of Shocks in 3-Dimensional Fluids_, EMS Monographs in
   Mathematics, 2007, Chapter 1.
 -/
 
@@ -80,9 +86,9 @@ variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
   {h : LinearMap.BilinForm R V} {c : R} {v : V}
 
 variable (h c v) in
-/-- The *acoustical form* of speed `c` and velocity `v` over the spatial form `h`, on `R × V`:
-`((a, X), (b, Y)) ↦ -c² a b + h (X - a • v) (Y - b • v)`, that is
-`-c² dt² + h (dx - v dt, dx - v dt)`. -/
+/-- The _acoustical form_ of speed {lean}`c` and velocity {lean}`v` over the spatial form {lean}`h`,
+on $`R \times V`: $`((a, X), (b, Y)) \mapsto -c^2 a b + h (X - a \cdot v) (Y - b \cdot v)`, that is
+$`-c^2 dt^2 + h (dx - v\, dt, dx - v\, dt)`. -/
 def acousticalForm : LinearMap.BilinForm R (R × V) :=
   -(c ^ 2) • (LinearMap.mul R R).compl₁₂ (LinearMap.fst R R V) (LinearMap.fst R R V) +
     h.compl₁₂ (LinearMap.snd R R V - (LinearMap.fst R R V).smulRight v)
@@ -100,38 +106,42 @@ theorem isSymm_acousticalForm_iff : (h.acousticalForm c v).IsSymm ↔ h.IsSymm :
   rw [acousticalForm_apply, acousticalForm_apply, hh.eq (p.2 - p.1 • v)]
   ring
 
-/-- The acoustical form pairs `B = (1, v)` with a vector `q` to `-c² q.1`, that is
-`g (B, X) = -c² dt(X)`. In particular `g (B, B) = -c²` and `B` is orthogonal to `0 × V`. -/
+/-- The acoustical form pairs $`B = (1, v)` with a vector {lean}`q` to $`-c^2` times the first
+component of {lean}`q`, that is $`g (B, X) = -c^2 dt(X)`. In particular $`g (B, B) = -c^2` and $`B`
+is orthogonal to $`0 \times V`.
+-/
 theorem acousticalForm_apply_mk_one_velocity_left (q : R × V) :
     h.acousticalForm c v (1, v) q = -(c ^ 2 * q.1) := by
   simp
 
-/-- The acoustical form pairs a vector `p` with `B = (1, v)` to `-c² p.1`. -/
+/-- The acoustical form pairs a vector {lean}`p` with $`B = (1, v)` to $`-c^2` times the first
+component of {lean}`p`. -/
 theorem acousticalForm_apply_mk_one_velocity_right (p : R × V) :
     h.acousticalForm c v p (1, v) = -(c ^ 2 * p.1) := by
   simp
 
-/-- The square of `(1, Y)` for the acoustical form is `-c² + h (Y - v) (Y - v)`. -/
+/-- The square of $`(1, Y)` for the acoustical form is $`-c^2 + h (Y - v) (Y - v)`. -/
 theorem acousticalForm_apply_mk_one_self (Y : V) :
     h.acousticalForm c v (1, Y) (1, Y) = -c ^ 2 + h (Y - v) (Y - v) := by
   simp
 
-/-- **The sound cone.** The vector `(1, Y)`, that is `∂ₜ + Y`, is null for the acoustical form
-exactly when `h (Y - v) (Y - v) = c²`, that is `|Y - v|_h = |c|`. -/
+/-- *The sound cone.* The vector $`(1, Y)`, that is $`\partial_t + Y`, is null for the acoustical
+form exactly when $`h (Y - v) (Y - v) = c^2`, that is $`|Y - v|_h = |c|`. -/
 theorem isNull_acousticalForm_mk_one_iff [Nontrivial R] (Y : V) :
     (h.acousticalForm c v).IsNull (1, Y) ↔ h (Y - v) (Y - v) = c ^ 2 := by
   rw [isNull_iff, acousticalForm_apply_mk_one_self, neg_add_eq_zero, eq_comm]
   simp
 
-/-- The acoustical form restricts to the spatial form `h` on the spatial factor `0 × V`. -/
+/-- The acoustical form restricts to the spatial form {lean}`h` on the spatial factor $`0 \times V`.
+-/
 @[simp]
 theorem compl₁₂_inr_acousticalForm :
     (h.acousticalForm c v).compl₁₂ (LinearMap.inr R R V) (LinearMap.inr R R V) = h := by
   ext X Y
   simp
 
-/-- **The radical of a degenerate acoustical form.** For `c = 0` and left-separating `h`, the
-vectors orthogonal to everything are exactly the multiples of `B = (1, v)`. -/
+/-- *The radical of a degenerate acoustical form.* For $`c = 0` and left-separating {lean}`h`, the
+vectors orthogonal to everything are exactly the multiples of $`B = (1, v)`. -/
 theorem ker_acousticalForm_zero (hh : LinearMap.SeparatingLeft h) :
     LinearMap.ker (h.acousticalForm 0 v) = R ∙ ((1 : R), v) := by
   ext p
@@ -143,8 +153,8 @@ theorem ker_acousticalForm_zero (hh : LinearMap.SeparatingLeft h) :
   · rintro ⟨a, rfl⟩
     exact LinearMap.ext fun q ↦ by simp
 
-/-- **Nondegeneracy of the acoustical form.** Over a domain, the acoustical form is nondegenerate
-exactly when the speed `c` is nonzero and the spatial form `h` is nondegenerate. -/
+/-- *Nondegeneracy of the acoustical form.* Over a domain, the acoustical form is nondegenerate
+exactly when the speed {lean}`c` is nonzero and the spatial form {lean}`h` is nondegenerate. -/
 theorem nondegenerate_acousticalForm_iff [IsDomain R] :
     (h.acousticalForm c v).Nondegenerate ↔ c ≠ 0 ∧ h.Nondegenerate := by
   constructor
@@ -174,9 +184,10 @@ section Field
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   {h : LinearMap.BilinForm K V} {c : K} {v : V}
 
-/-- **The musical isomorphism of the acoustical form.** For `c ≠ 0` and nondegenerate `h`, the
-vector `g`-dual to a covector `ξ` is `-c⁻² ξ(B) B + (0, h^♯(ξ ∘ inr))`, where `B = (1, v)` and
-`h^♯` is the musical isomorphism of `h`. -/
+/-- *The musical isomorphism of the acoustical form.* For $`c \ne 0` and nondegenerate {lean}`h`,
+the vector $`g`-dual to a covector {lean}`ξ` is
+$`-c^{-2} \xi(B) B + (0, h^\sharp(\xi \circ \operatorname{inr}))`, where $`B = (1, v)` and
+$`h^\sharp` is the musical isomorphism of {lean}`h`. -/
 theorem toDual_symm_acousticalForm (hh : h.Nondegenerate) (hc : c ≠ 0) (ξ : Dual K (K × V)) :
     ((h.acousticalForm c v).toDual (nondegenerate_acousticalForm hh hc)).symm ξ =
       (-(ξ (1, v) / c ^ 2)) • ((1 : K), v) +
@@ -194,9 +205,10 @@ theorem toDual_symm_acousticalForm (hh : h.Nondegenerate) (hc : c ≠ 0) (ξ : D
   field_simp
   ring
 
-/-- **The inverse acoustical form.** For `c ≠ 0` and nondegenerate `h`, the inverse form
-`g⁻¹(ξ, η) = g(ξ^♯, η^♯)` is `-c⁻² ξ(B) η(B) + h⁻¹(ξ ∘ inr, η ∘ inr)`, where `B = (1, v)` and
-`h⁻¹(α, β) = h(α^♯, β^♯)`. -/
+/-- *The inverse acoustical form.* For $`c \ne 0` and nondegenerate {lean}`h`, the inverse form
+$`g^{-1}(\xi, \eta) = g(\xi^\sharp, \eta^\sharp)` is
+$`-c^{-2} \xi(B) \eta(B) + h^{-1}(\xi \circ \operatorname{inr}, \eta \circ \operatorname{inr})`,
+where $`B = (1, v)` and $`h^{-1}(\alpha, \beta) = h(\alpha^\sharp, \beta^\sharp)`. -/
 theorem acousticalForm_toDual_symm_toDual_symm (hh : h.Nondegenerate) (hc : c ≠ 0)
     (ξ η : Dual K (K × V)) :
     h.acousticalForm c v
@@ -210,14 +222,14 @@ theorem acousticalForm_toDual_symm_toDual_symm (hh : h.Nondegenerate) (hc : c �
     LinearMap.inr_apply]
   ring
 
-/-- The time differential `dt` is `g`-dual to `-c⁻² B`, where `B = (1, v)`. -/
+/-- The time differential $`dt` is $`g`-dual to $`-c^{-2} B`, where $`B = (1, v)`. -/
 theorem toDual_symm_acousticalForm_fst (hh : h.Nondegenerate) (hc : c ≠ 0) :
     ((h.acousticalForm c v).toDual (nondegenerate_acousticalForm hh hc)).symm
         (LinearMap.fst K K V) = (-(c ^ 2)⁻¹) • ((1 : K), v) := by
   rw [toDual_symm_acousticalForm hh hc, LinearMap.fst_comp_inr, map_zero]
   simp [div_eq_mul_inv]
 
-/-- The time differential has inverse square `g⁻¹(dt, dt) = -c⁻²`. -/
+/-- The time differential has inverse square $`g^{-1}(dt, dt) = -c^{-2}`. -/
 theorem acousticalForm_toDual_symm_fst (hh : h.Nondegenerate) (hc : c ≠ 0) :
     h.acousticalForm c v
         (((h.acousticalForm c v).toDual (nondegenerate_acousticalForm hh hc)).symm
@@ -234,8 +246,8 @@ section PartialOrder
 variable {R V : Type*} [CommRing R] [PartialOrder R] [AddCommGroup V] [Module R V]
   {h : LinearMap.BilinForm R V} {c : R} {v : V}
 
-/-- **The spatial factor is spacelike.** For positive definite `h`, every vector of `ker dt`,
-the tangent space of a slice `{t} × V`, is spacelike for the acoustical form. -/
+/-- *The spatial factor is spacelike.* For positive definite {lean}`h`, every vector of $`\ker dt`,
+the tangent space of a slice $`\{t\} \times V`, is spacelike for the acoustical form. -/
 theorem isSpacelike_acousticalForm_of_mem_ker_fst (hpos : h.toQuadraticMap.PosDef) {p : R × V}
     (hp : p ∈ LinearMap.ker (LinearMap.fst R R V)) : (h.acousticalForm c v).IsSpacelike p := by
   have h1 : p.1 = 0 := by simpa using LinearMap.mem_ker.mp hp
@@ -243,8 +255,8 @@ theorem isSpacelike_acousticalForm_of_mem_ker_fst (hpos : h.toQuadraticMap.PosDe
   · exact isSpacelike_iff.mpr (Or.inr (Prod.ext h1 h2))
   · exact isSpacelike_iff.mpr (Or.inl (by simpa [h1] using hpos p.2 h2))
 
-/-- **Causal vectors have nonzero time component.** For positive definite `h`, a causal vector of
-the acoustical form is transverse to the slices: `dt(p) ≠ 0`. -/
+/-- *Causal vectors have nonzero time component.* For positive definite {lean}`h`, a causal vector
+of the acoustical form is transverse to the slices: $`dt(p) \ne 0`. -/
 theorem fst_ne_zero_of_isCausal_acousticalForm (hpos : h.toQuadraticMap.PosDef) {p : R × V}
     (hp : (h.acousticalForm c v).IsCausal p) : p.1 ≠ 0 := fun h1 ↦ by
   rcases isSpacelike_iff.mp (isSpacelike_acousticalForm_of_mem_ker_fst (c := c) (v := v) hpos
@@ -257,21 +269,21 @@ theorem fst_ne_zero_of_isCausal_acousticalForm (hpos : h.toQuadraticMap.PosDef) 
 
 variable [IsOrderedAddMonoid R]
 
-/-- **The open sound cone.** The vector `(1, Y)`, that is `∂ₜ + Y`, is timelike for the acoustical
-form exactly when `h (Y - v) (Y - v) < c²`, that is `|Y - v|_h < |c|`. -/
+/-- *The open sound cone.* The vector $`(1, Y)`, that is $`\partial_t + Y`, is timelike for the
+acoustical form exactly when $`h (Y - v) (Y - v) < c^2`, that is $`|Y - v|_h < |c|`. -/
 theorem isTimelike_acousticalForm_mk_one_iff (Y : V) :
     (h.acousticalForm c v).IsTimelike (1, Y) ↔ h (Y - v) (Y - v) < c ^ 2 := by
   rw [isTimelike_iff, acousticalForm_apply_mk_one_self, neg_add_lt_iff_lt_add, add_zero]
 
-/-- **The closed sound cone.** The vector `(1, Y)`, that is `∂ₜ + Y`, is causal for the acoustical
-form exactly when `h (Y - v) (Y - v) ≤ c²`, that is `|Y - v|_h ≤ |c|`. -/
+/-- *The closed sound cone.* The vector $`(1, Y)`, that is $`\partial_t + Y`, is causal for the
+acoustical form exactly when $`h (Y - v) (Y - v) \le c^2`, that is $`|Y - v|_h \le |c|`. -/
 theorem isCausal_acousticalForm_mk_one_iff [Nontrivial R] (Y : V) :
     (h.acousticalForm c v).IsCausal (1, Y) ↔ h (Y - v) (Y - v) ≤ c ^ 2 := by
   rw [isCausal_iff_or, isTimelike_acousticalForm_mk_one_iff, isNull_acousticalForm_mk_one_iff,
     ← le_iff_lt_or_eq]
 
-/-- **Subsonic flow.** The coordinate direction `∂ₜ = (1, 0)` is timelike for the acoustical form
-exactly when the flow is subsonic, `h v v < c²`. -/
+/-- *Subsonic flow.* The coordinate direction $`\partial_t = (1, 0)` is timelike for the acoustical
+form exactly when the flow is subsonic, $`h v v < c^2`. -/
 theorem isTimelike_acousticalForm_mk_one_zero_iff :
     (h.acousticalForm c v).IsTimelike (1, 0) ↔ h v v < c ^ 2 := by
   simp [isTimelike_acousticalForm_mk_one_iff]
@@ -283,8 +295,8 @@ section LinearOrder
 variable {R V : Type*} [CommRing R] [LinearOrder R] [AddCommGroup V] [Module R V]
   {h : LinearMap.BilinForm R V} {c : R} {v : V}
 
-/-- **`B` is timelike.** The material direction `B = (1, v)` is timelike for the acoustical form
-exactly when `c ≠ 0`. -/
+/-- *$`B` is timelike.* The material direction $`B = (1, v)` is timelike for the acoustical form
+exactly when $`c \ne 0`. -/
 theorem isTimelike_acousticalForm_mk_one_velocity_iff [IsStrictOrderedRing R] :
     (h.acousticalForm c v).IsTimelike (1, v) ↔ c ≠ 0 := by
   simp [isTimelike_acousticalForm_mk_one_iff, sq_pos_iff]
@@ -295,9 +307,9 @@ section Real
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {h : LinearMap.BilinForm ℝ V} {c : ℝ} {v : V}
 
-/-- **The acoustical form is Lorentzian.** On `ℝ × V` with `V` finite-dimensional, the acoustical
-form is Lorentzian exactly when the speed `c` is nonzero and the spatial form `h` is symmetric and
-positive definite. -/
+/-- *The acoustical form is Lorentzian.* On $`\mathbb{R} \times V` with {lean}`V`
+finite-dimensional, the acoustical form is Lorentzian exactly when the speed {lean}`c` is nonzero
+and the spatial form {lean}`h` is symmetric and positive definite. -/
 theorem isLorentzian_acousticalForm_iff [FiniteDimensional ℝ V] :
     (h.acousticalForm c v).IsLorentzian ↔ c ≠ 0 ∧ h.IsSymm ∧ h.toQuadraticMap.PosDef := by
   constructor
@@ -322,9 +334,9 @@ open scoped InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **The acoustical form is a pullback of the Minkowski form.** Over the inner product, the
-acoustical form of speed `c` and velocity `v` is the pullback of the Minkowski form along the
-linear map `(a, X) ↦ (c a, X - a v)`, which carries `B = (1, v)` to `(c, 0)`. -/
+/-- *The acoustical form is a pullback of the Minkowski form.* Over the inner product, the
+acoustical form of speed {lean}`c` and velocity {lean}`v` is the pullback of the Minkowski form
+along the linear map $`(a, X) \mapsto (c a, X - a v)`, which carries $`B = (1, v)` to $`(c, 0)`. -/
 theorem acousticalForm_innerₗ (c : ℝ) (v : E) :
     acousticalForm (innerₗ E) c v = (TauCeti.minkowskiForm E).compl₁₂
       ((c • LinearMap.fst ℝ ℝ E).prod (LinearMap.snd ℝ ℝ E - (LinearMap.fst ℝ ℝ E).smulRight v))

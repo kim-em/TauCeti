@@ -21,10 +21,12 @@ characterization by the skein relation and normalization.
 
 After importing {module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace.Basic`, the
 canonical specialization is obtained by taking $`\tau = \operatorname{ocneanuTrace}(R, q, z)` and
-`hτ = isMarkovTrace_ocneanuTrace z`. In this case the invariant is the braid-closure invariant Jones
-constructs from the Ocneanu trace; its comparison with the finite-colour Jimbo traces and the HOMFLY
-polynomial is proved in {module -checked}`TauCeti.KnotTheory.Hecke.Homfly`, its regular Laurent
-polynomial extension across the zero-factor specializations is constructed in
+$`h\tau` given by
+{name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace.Basic")}`TauCeti.isMarkovTrace_ocneanuTrace`
+applied to $`z`. In this case the invariant is the braid-closure invariant Jones constructs from the
+Ocneanu trace; its comparison with the finite-colour Jimbo traces and the HOMFLY polynomial is
+proved in {module -checked}`TauCeti.KnotTheory.Hecke.Homfly`, its regular Laurent polynomial
+extension across the zero-factor specializations is constructed in
 {module -checked}`TauCeti.KnotTheory.Hecke.Regular`, and its hyperbolic $`(\alpha, \theta)`
 specialization is proved in {module -checked}`TauCeti.KnotTheory.Hecke.Hyperbolic`. The skein
 relation itself needs only linearity of $`\tau`.
@@ -33,8 +35,8 @@ relation itself needs only linearity of $`\tau`.
 
 * {forward}`TauCeti.MarkovBraid.eq_heckeTrace_of_skein`: the skein characterization.
 * {forward}`TauCeti.MarkovBraid.heckeTrace_eq_pow_componentCount_of_sub_inv_eq_zero`: closed-form
-  evaluation of any normalized Hecke Markov trace at `(q : R) - ↑q⁻¹ = 0` as
-  `C ^ (β.componentCount - 1)`.
+  evaluation of any normalized Hecke Markov trace at $`q - q^{-1} = 0` as
+  $`C^{\operatorname{componentCount}(\beta) - 1}`.
 
 ## References
 

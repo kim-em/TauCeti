@@ -20,16 +20,19 @@ import TauCeti.LinearAlgebra.BilinearForm.LinearIndependent
 import TauCeti.LinearAlgebra.Dual.Basic
 import TauCeti.LinearAlgebra.Quotient.Basic
 import TauCeti.LinearAlgebra.SesquilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal complements of bilinear forms
 
-This file records facts about the orthogonal complement `LinearMap.BilinForm.orthogonal`
-that Mathlib lacks. Adjoining a vector `x` whose self-pairing is a non-zero-divisor dividing all
+This file records facts about the orthogonal complement {name}`LinearMap.BilinForm.orthogonal`
+that Mathlib lacks. Adjoining a vector $`x` whose self-pairing is a non-zero-divisor dividing all
 its pairings (over a field: a non-isotropic vector) to an orthogonal basis of the orthogonal
-complement of `x` gives an orthogonal basis of the whole module, for a reflexive form; this is the
+complement of $`x` gives an orthogonal basis of the whole module, for a reflexive form; this is the
 inductive step of every diagonalization argument, over a field as over a valuation ring.
-Over a field in which `2` is invertible, a prescribed anisotropic vector or orthogonal pair
+Over a field in which $`2` is invertible, a prescribed anisotropic vector or orthogonal pair
 extends to an orthogonal basis; no regularity of the ambient form is needed. Three mutually
 orthogonal anisotropic vectors also supply anisotropic vectors in the intersections of
 orthogonal complements used to compare bases.
@@ -39,117 +42,121 @@ structural step used when a Cartan--Dieudonne argument enlarges a fixed subspace
 
 ## Main results
 
-* `LinearMap.BilinForm.restrict_separatingRight_iff_disjoint_orthogonal`: a restriction is
+* {forward}`LinearMap.BilinForm.restrict_separatingRight_iff_disjoint_orthogonal`: a restriction is
   right-separating exactly when the submodule meets its orthogonal complement in zero.
-* `LinearMap.BilinForm.iSupIndep_of_restrict_separatingRight`: pairwise orthogonal submodules on
-  which the form is right-separating are independent.
-* `LinearMap.BilinForm.eq_bot_of_le_orthogonal` and
-  `LinearMap.BilinForm.sSupIndep_of_pairwise_le_orthogonal`: for an anisotropic form, a
+* {forward}`LinearMap.BilinForm.iSupIndep_of_restrict_separatingRight`: pairwise orthogonal
+  submodules on which the form is right-separating are independent.
+* {forward}`LinearMap.BilinForm.eq_bot_of_le_orthogonal` and
+  {forward}`LinearMap.BilinForm.sSupIndep_of_pairwise_le_orthogonal`: for an anisotropic form, a
   self-orthogonal submodule is zero and pairwise orthogonal submodules are independent.
-* `LinearMap.BilinForm.apply_eq_zero_of_mem_span`: the spans of two mutually orthogonal sets of
-  vectors are orthogonal.
-* `LinearMap.BilinForm.mem_orthogonal_span_pair_iff`: orthogonality to the span of two vectors.
-* `LinearMap.BilinForm.apply_eq_zero_of_mem_biSup`: in a pairwise orthogonal family, the sums over
-  disjoint sets of indices are orthogonal.
-* `LinearMap.BilinForm.apply_decompose_left_eq_apply_decompose_right`: the projections of a
+* {forward}`LinearMap.BilinForm.apply_eq_zero_of_mem_span`: the spans of two mutually orthogonal
+  sets of vectors are orthogonal.
+* {forward}`LinearMap.BilinForm.mem_orthogonal_span_pair_iff`: orthogonality to the span of two
+  vectors.
+* {forward}`LinearMap.BilinForm.apply_eq_zero_of_mem_biSup`: in a pairwise orthogonal family, the
+  sums over disjoint sets of indices are orthogonal.
+* {forward}`LinearMap.BilinForm.apply_decompose_left_eq_apply_decompose_right`: the projections of a
   pairwise orthogonal decomposition are self-adjoint for the form.
-* `LinearMap.BilinForm.Nondegenerate.restrict_of_orthogonal`: a nondegenerate form restricts to a
-  nondegenerate form on each summand of a pairwise orthogonal decomposition.
-* `LinearMap.BilinForm.apply_sum_sum`: the self-pairing of a sum over a finset is the sum of
-  the self-pairings when the vectors are pairwise orthogonal on that finset.
-  `LinearMap.BilinForm.iIsOrtho.apply_sum_sum` gives the full sum for an orthogonal family.
-* `LinearMap.BilinForm.iIsOrtho.apply_self_eq_sum_support_sq` computes self-pairings over the
-  nonzero coordinates of an orthogonal basis; `LinearMap.BilinForm.iIsOrtho.apply_self_pos`
-  deduces positivity from positive diagonal entries.
-* `LinearMap.BilinForm.iIsOrtho.isSymm`: a form with an orthogonal basis is symmetric.
-* `LinearMap.BilinForm.iIsOrtho.apply_eq_zero_of_mem_span_image_fiber`: the spans of the members
-  of an orthogonal family in distinct fibers of a map are orthogonal.
-* `LinearMap.BilinForm.exists_linearEquiv_of_mulVec_injective`: in a module with cancellative
-  addition, pairings that recover the coefficients of a finite family split its span off from
-  a submodule they annihilate.
-* `LinearMap.BilinForm.equivalent_of_isInternal`: orthogonal internal direct sums of isometric
-  forms are isometric.
-* `LinearMap.BilinForm.exists_forall_restrict_eq_of_isInternal`: forms on the summands of an
-  internal direct sum are the restrictions of a form for which the summands are orthogonal.
-* `LinearMap.BilinForm.map_subtype_ker_restrict_eq_inf_orthogonal`: the radical of the
-  restriction of a reflexive form to `W` is `W ⊓ W^⊥`.
-* `LinearMap.BilinForm.IsRefl.polar_toQuadraticMap_eq_zero_of_mem_orthogonal`: for a reflexive
-  form, `W` and `W^⊥` are orthogonal for the polar of the associated quadratic map.
-* `LinearMap.BilinForm.mem_map_subtype_ker_restrict_iff`,
-  `LinearMap.BilinForm.map_subtype_ker_restrict_sup` and
-  `LinearMap.BilinForm.finrank_ker_restrict_sup`: the kernel of a restricted form, and its
-  invariance under adjoining an orthogonal summand on which the form is left-separating; this is
-  the nullity half of the finite reduction for the Morse index theorem, whose index half is
-  `LinearMap.BilinForm.negativeIndexOn_sup_eq_left`.
-* `LinearMap.BilinForm.IsRefl.exists_orthogonal_basis_of_orthogonal_span_singleton`: an
-  orthogonal basis of `x^⊥` extends by `x` to an orthogonal basis of the whole space.
-* `LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_apply_zero_eq` and
-  `LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_apply_zero_one_eq`: extend a prescribed
-  anisotropic vector or orthogonal pair to an orthogonal basis.
-* `LinearMap.BilinForm.exists_apply_self_ne_zero_isOrtho_pair`: find an anisotropic vector
+* {forward}`LinearMap.BilinForm.Nondegenerate.restrict_of_orthogonal`: a nondegenerate form
+  restricts to a nondegenerate form on each summand of a pairwise orthogonal decomposition.
+* {forward}`LinearMap.BilinForm.apply_sum_sum`: the self-pairing of a sum over a finset is the sum
+  of the self-pairings when the vectors are pairwise orthogonal on that finset.
+  {forward}`LinearMap.BilinForm.iIsOrtho.apply_sum_sum` gives the full sum for an orthogonal family.
+* {forward}`LinearMap.BilinForm.iIsOrtho.apply_self_eq_sum_support_sq` computes self-pairings over
+  the nonzero coordinates of an orthogonal basis;
+  {forward}`LinearMap.BilinForm.iIsOrtho.apply_self_pos` deduces positivity from positive diagonal
+  entries.
+* {forward}`LinearMap.BilinForm.iIsOrtho.isSymm`: a form with an orthogonal basis is symmetric.
+* {forward}`LinearMap.BilinForm.iIsOrtho.apply_eq_zero_of_mem_span_image_fiber`: the spans of the
+  members of an orthogonal family in distinct fibers of a map are orthogonal.
+* {forward}`LinearMap.BilinForm.exists_linearEquiv_of_mulVec_injective`: in a module with
+  cancellative addition, pairings that recover the coefficients of a finite family split its span
+  off from a submodule they annihilate.
+* {forward}`LinearMap.BilinForm.equivalent_of_isInternal`: orthogonal internal direct sums of
+  isometric forms are isometric.
+* {forward}`LinearMap.BilinForm.exists_forall_restrict_eq_of_isInternal`: forms on the summands of
+  an internal direct sum are the restrictions of a form for which the summands are orthogonal.
+* {forward}`LinearMap.BilinForm.map_subtype_ker_restrict_eq_inf_orthogonal`: the radical of the
+  restriction of a reflexive form to $`W` is $`W \sqcap W^\perp`.
+* {forward}`LinearMap.BilinForm.IsRefl.polar_toQuadraticMap_eq_zero_of_mem_orthogonal`: for a
+  reflexive form, $`W` and $`W^\perp` are orthogonal for the polar of the associated quadratic map.
+* {forward}`LinearMap.BilinForm.mem_map_subtype_ker_restrict_iff`,
+  {forward}`LinearMap.BilinForm.map_subtype_ker_restrict_sup` and
+  {forward}`LinearMap.BilinForm.finrank_ker_restrict_sup`: the kernel of a restricted form, and its
+  invariance under adjoining an orthogonal summand on which the form is left-separating; this is the
+  nullity half of the finite reduction for the Morse index theorem, whose index half is
+  {name (scope := "TauCeti.LinearAlgebra.BilinearForm.NegativeIndex")}`LinearMap.BilinForm.negativeIndexOn_sup_eq_left`.
+* {forward}`LinearMap.BilinForm.IsRefl.exists_orthogonal_basis_of_orthogonal_span_singleton`: an
+  orthogonal basis of $`x^\perp` extends by $`x` to an orthogonal basis of the whole space.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_apply_zero_eq` and
+  {forward}`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_apply_zero_one_eq`: extend a
+  prescribed anisotropic vector or orthogonal pair to an orthogonal basis.
+* {forward}`LinearMap.BilinForm.exists_apply_self_ne_zero_isOrtho_pair`: find an anisotropic vector
   orthogonal to a given vector and to one member of an anisotropic orthogonal triple.
-* `LinearMap.BilinForm.restrict_nondegenerate_sup_span_singleton`: adjoining an orthogonal vector
-  to a left-separating subspace produces a nondegenerate restriction.
-* `LinearMap.BilinForm.isCompl_orthogonal_of_flip_restrict_bijective`: a perfect flipped
+* {forward}`LinearMap.BilinForm.restrict_nondegenerate_sup_span_singleton`: adjoining an orthogonal
+  vector to a left-separating subspace produces a nondegenerate restriction.
+* {forward}`LinearMap.BilinForm.isCompl_orthogonal_of_flip_restrict_bijective`: a perfect flipped
   restriction splits a bilinear module over a commutative ring.
-* `LinearMap.BilinForm.isCompl_orthogonal_of_restrict_bijective`: a perfect symmetric
+* {forward}`LinearMap.BilinForm.isCompl_orthogonal_of_restrict_bijective`: a perfect symmetric
   restriction splits a bilinear module over a commutative ring.
-* `LinearMap.BilinForm.map_dualAnnihilator_toPerfPair_symm`: identify a dual annihilator with
-  the orthogonal complement under a reflexive perfect pairing.
-* `LinearMap.BilinForm.IsRefl.isInternal_orthogonal_finCons`: adjoin an orthogonal summand
+* {forward}`LinearMap.BilinForm.map_dualAnnihilator_toPerfPair_symm`: identify a dual annihilator
+  with the orthogonal complement under a reflexive perfect pairing.
+* {forward}`LinearMap.BilinForm.IsRefl.isInternal_orthogonal_finCons`: adjoin an orthogonal summand
   to an internal orthogonal decomposition of its complement.
-* `LinearMap.BilinForm.isPerfPair_restrict_of_isCompl_orthogonal`: a perfect pairing remains
-  perfect on any submodule complementary to its orthogonal complement, without symmetry or
+* {forward}`LinearMap.BilinForm.isPerfPair_restrict_of_isCompl_orthogonal`: a perfect pairing
+  remains perfect on any submodule complementary to its orthogonal complement, without symmetry or
   reflexivity.
-* `LinearMap.BilinForm.nondegenerate_restrict_orthogonal_of_sup_eq_top` and
-  `LinearMap.BilinForm.orthogonal_orthogonal_of_sup_eq_top`: for a reflexive right-separating form,
-  if a submodule and its orthogonal complement span the ambient module, the complement is
-  nondegenerate and taking the orthogonal complement twice recovers the submodule.
-* `LinearMap.BilinForm.restrict_orthogonal_nondegenerate_iff`: for a nondegenerate reflexive form
-  in finite dimension, a subspace and its orthogonal complement are nondegenerate together.
-* `LinearMap.BilinForm.isCompl_orthogonal_of_anisotropic`: for a reflexive anisotropic form in
-  finite dimension, every subspace is complemented by its orthogonal complement.
-* `LinearMap.BilinForm.isCompl_span_singleton_orthogonal_of_dvd`: a vector whose self-pairing is
-  a non-zero-divisor dividing all its pairings splits off.
-* `LinearMap.BilinForm.isCompl_span_singleton_orthogonal_of_isUnit`: a vector with unit
+* {forward}`LinearMap.BilinForm.nondegenerate_restrict_orthogonal_of_sup_eq_top` and
+  {forward}`LinearMap.BilinForm.orthogonal_orthogonal_of_sup_eq_top`: for a reflexive
+  right-separating form, if a submodule and its orthogonal complement span the ambient module, the
+  complement is nondegenerate and taking the orthogonal complement twice recovers the submodule.
+* {forward}`LinearMap.BilinForm.restrict_orthogonal_nondegenerate_iff`: for a nondegenerate
+  reflexive form in finite dimension, a subspace and its orthogonal complement are nondegenerate
+  together.
+* {forward}`LinearMap.BilinForm.isCompl_orthogonal_of_anisotropic`: for a reflexive anisotropic form
+  in finite dimension, every subspace is complemented by its orthogonal complement.
+* {forward}`LinearMap.BilinForm.isCompl_span_singleton_orthogonal_of_dvd`: a vector whose
+  self-pairing is a non-zero-divisor dividing all its pairings splits off.
+* {forward}`LinearMap.BilinForm.isCompl_span_singleton_orthogonal_of_isUnit`: a vector with unit
   self-pairing splits off.
-* `LinearMap.BilinForm.eq_of_apply_eq_of_forall_ker_orthogonal`: for an anisotropic form, a vector
-  of a submodule orthogonal to the kernel of a linear map on it is determined by its image.
-* `LinearMap.BilinForm.IsAlt.linearIndependent_pair_of_mem_nonZeroDivisors`: two vectors whose
-  value under an alternating form is a non-zero-divisor are linearly independent.
-* `LinearMap.BilinForm.IsAlt.isCompl_span_pair_orthogonal_of_dvd`: a pair `e, f` whose value
-  `B e f` is a non-zero-divisor dividing every `B e u` and `B f u` spans an orthogonal direct
-  summand.
-* `LinearMap.BilinForm.IsAlt.isCompl_span_pair_orthogonal_of_isUnit`: the span of a pair with
-  unit pairing splits off orthogonally over a commutative ring.
-* `LinearMap.BilinForm.IsAlt.isCompl_span_pair_orthogonal`: a hyperbolic pair of an alternating
-  form spans a complement of its orthogonal complement over a commutative ring.
-* `LinearMap.BilinForm.IsAlt.finrank_orthogonal_span_pair_add_two`: over a field, two vectors
-  with `B e f ≠ 0` under an alternating form span a subspace whose orthogonal complement has
-  codimension two.
-* `LinearMap.BilinForm.restrict_nondegenerate_iff_disjoint_orthogonal`: for a reflexive form, a
-  restriction is nondegenerate exactly when the submodule meets its orthogonal complement in zero,
-  in any dimension.
-* `LinearMap.BilinForm.IsRefl.orthogonal_eq_ker_of_sup_eq_top`: a submodule spanning the ambient
-  module together with the kernel of a reflexive form has orthogonal complement equal to the kernel.
-* `LinearMap.BilinForm.IsRefl.nondegenerate_restrict_of_isCompl_ker`: a reflexive form is
+* {forward}`LinearMap.BilinForm.eq_of_apply_eq_of_forall_ker_orthogonal`: for an anisotropic form, a
+  vector of a submodule orthogonal to the kernel of a linear map on it is determined by its image.
+* {forward}`LinearMap.BilinForm.IsAlt.linearIndependent_pair_of_mem_nonZeroDivisors`: two vectors
+  whose value under an alternating form is a non-zero-divisor are linearly independent.
+* {forward}`LinearMap.BilinForm.IsAlt.isCompl_span_pair_orthogonal_of_dvd`: a pair $`e, f` whose
+  value $`B(e, f)` is a non-zero-divisor dividing every $`B(e, u)` and $`B(f, u)` spans an
+  orthogonal direct summand.
+* {forward}`LinearMap.BilinForm.IsAlt.isCompl_span_pair_orthogonal_of_isUnit`: the span of a pair
+  with unit pairing splits off orthogonally over a commutative ring.
+* {forward}`LinearMap.BilinForm.IsAlt.isCompl_span_pair_orthogonal`: a hyperbolic pair of an
+  alternating form spans a complement of its orthogonal complement over a commutative ring.
+* {forward}`LinearMap.BilinForm.IsAlt.finrank_orthogonal_span_pair_add_two`: over a field, two
+  vectors with $`B e f \ne 0` under an alternating form span a subspace whose orthogonal complement
+  has codimension two.
+* {forward}`LinearMap.BilinForm.restrict_nondegenerate_iff_disjoint_orthogonal`: for a reflexive
+  form, a restriction is nondegenerate exactly when the submodule meets its orthogonal complement in
+  zero, in any dimension.
+* {forward}`LinearMap.BilinForm.IsRefl.orthogonal_eq_ker_of_sup_eq_top`: a submodule spanning the
+  ambient module together with the kernel of a reflexive form has orthogonal complement equal to the
+  kernel.
+* {forward}`LinearMap.BilinForm.IsRefl.nondegenerate_restrict_of_isCompl_ker`: a reflexive form is
   nondegenerate on every complement of its kernel.
-* `LinearMap.IsRefl.apply_add_add_of_mem`: a reflexive form splits on `W + W^⊥`.
-* `LinearMap.BilinForm.finrank_le_finrank_add_finrank_orthogonal` and
-  `LinearMap.BilinForm.finrank_le_two_mul_finrank_of_orthogonal_le`: dimension lower bounds for
-  orthogonal complements of an arbitrary bilinear form.
-* `LinearMap.BilinForm.two_mul_finrank_le_finrank_of_le_orthogonal`: a totally isotropic subspace
-  of a nondegenerate bilinear space has at most half the ambient dimension.
-* `LinearMap.BilinForm.isTorsionFree_quotient_orthogonal`: the quotient by an orthogonal
+* {forward}`LinearMap.IsRefl.apply_add_add_of_mem`: a reflexive form splits on $`W + W^\perp`.
+* {forward}`LinearMap.BilinForm.finrank_le_finrank_add_finrank_orthogonal` and
+  {forward}`LinearMap.BilinForm.finrank_le_two_mul_finrank_of_orthogonal_le`: dimension lower bounds
+  for orthogonal complements of an arbitrary bilinear form.
+* {forward}`LinearMap.BilinForm.two_mul_finrank_le_finrank_of_le_orthogonal`: a totally isotropic
+  subspace of a nondegenerate bilinear space has at most half the ambient dimension.
+* {forward}`LinearMap.BilinForm.isTorsionFree_quotient_orthogonal`: the quotient by an orthogonal
   complement is torsion-free over a commutative ring.
-* `LinearMap.two_mul_finrank_le_finrank_of_apply_eq_zero_of_injective`: the same bound for a
-  subspace on which an injective bilinear map with values in a line vanishes.
-* `LinearMap.mem_of_apply_eq_zero_of_two_mul_finrank_eq`: such a subspace of exactly half the
-  dimension is its own orthogonal.
+* {forward}`LinearMap.two_mul_finrank_le_finrank_of_apply_eq_zero_of_injective`: the same bound for
+  a subspace on which an injective bilinear map with values in a line vanishes.
+* {forward}`LinearMap.mem_of_apply_eq_zero_of_two_mul_finrank_eq`: such a subspace of exactly half
+  the dimension is its own orthogonal.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter IV, §1.3 (orthogonal bases).
+* J.-P. Serre, _A Course in Arithmetic_, Chapter IV, §1.3 (orthogonal bases).
 -/
 
 public section
@@ -183,7 +190,7 @@ theorem restrict_separatingRight_iff_disjoint_orthogonal {B : LinearMap.BilinFor
 
 /-- For a reflexive form, the restriction to a submodule is nondegenerate exactly when the
 submodule meets its orthogonal complement only in zero. Unlike
-`LinearMap.BilinForm.restrict_nondegenerate_iff_isCompl_orthogonal`, this needs no
+{name}`LinearMap.BilinForm.restrict_nondegenerate_iff_isCompl_orthogonal`, this needs no
 finite-dimensionality, and holds over an arbitrary commutative semiring. -/
 theorem restrict_nondegenerate_iff_disjoint_orthogonal {B : LinearMap.BilinForm K V}
     (hB : B.IsRefl) {W : Submodule K V} :
@@ -230,8 +237,8 @@ theorem mem_orthogonal_span_singleton_iff {B : LinearMap.BilinForm K V} {x u : V
     u ∈ B.orthogonal (Submodule.span K {x}) ↔ B x u = 0 := by
   simp [orthogonal, Submodule.mem_orthogonalBilin_span]
 
-/-- A vector is orthogonal to the span of `x` and `y` exactly when it is orthogonal to `x` and to
-`y`. -/
+/-- A vector is orthogonal to the span of {lean}`x` and {lean}`y` exactly when it is orthogonal to
+{lean}`x` and to {lean}`y`. -/
 theorem mem_orthogonal_span_pair_iff {B : LinearMap.BilinForm K V} {x y u : V} :
     u ∈ B.orthogonal (Submodule.span K {x, y}) ↔ B x u = 0 ∧ B y u = 0 := by
   simp [orthogonal, Submodule.mem_orthogonalBilin_span]
@@ -293,8 +300,8 @@ theorem Nondegenerate.restrict_of_orthogonal {B : LinearMap.BilinForm K V} (hB :
     rw [DirectSum.decompose_of_mem_same N x.property] at h
     exact h.symm.trans (hx (DirectSum.decompose N y i))
 
-/-- Adjoining a submodule `S` to one member `N k` of a pairwise orthogonal family of submodules of
-the orthogonal complement of `S` keeps the family pairwise orthogonal. -/
+/-- Adjoining a submodule {lean}`S` to one member {lean}`N k` of a pairwise orthogonal family of
+submodules of the orthogonal complement of {lean}`S` keeps the family pairwise orthogonal. -/
 theorem apply_eq_zero_update_sup {B : LinearMap.BilinForm K V} (hB : B.IsRefl) {ι : Type*}
     [DecidableEq ι] {S : Submodule K V} {N : ι → Submodule K V} (hN : ∀ i, N i ≤ B.orthogonal S)
     (hO : ∀ i j, i ≠ j → ∀ x ∈ N i, ∀ y ∈ N j, B x y = 0) (k : ι) :
@@ -375,8 +382,8 @@ theorem iIsOrtho.isSymm {B : LinearMap.BilinForm K V} {ι : Type*} {b : Module.B
   · rfl
   · rw [iIsOrtho_def.mp hb i j hij, iIsOrtho_def.mp hb j i hij.symm]
 
-/-- For an orthogonal family `v`, the spans of its members in distinct fibers of a map `w` are
-orthogonal. -/
+/-- For an orthogonal family {lean}`v`, the spans of its members in distinct fibers of a map
+{lean}`w` are orthogonal. -/
 theorem iIsOrtho.apply_eq_zero_of_mem_span_image_fiber {B : LinearMap.BilinForm K V} {ι κ : Type*}
     {v : ι → V} (hv : B.iIsOrtho v) {w : ι → κ} {c c' : κ} (hc : c ≠ c') {x y : V}
     (hx : x ∈ Submodule.span K (v '' {i | w i = c}))
@@ -385,13 +392,14 @@ theorem iIsOrtho.apply_eq_zero_of_mem_span_image_fiber {B : LinearMap.BilinForm 
     rintro _ ⟨i, hi, rfl⟩ _ ⟨j, hj, rfl⟩
     exact hv fun hij ↦ hc (hi.symm.trans (hij ▸ hj))) hx hy
 
-/-- Suppose addition in `V` is cancellative. Let the pairings of a finite family `v` with test
-vectors `u` give a matrix `G` whose multiplication on column vectors is injective. If each
-`B (u i)` vanishes on `T`, every element of `span (range v) ⊔ T` has unique coordinates along
-`v` and a unique remainder in `T`.
+/-- Suppose addition in {lean}`V` is cancellative. Let the pairings of a finite family {lean}`v`
+with test vectors {lean}`u` give a matrix {lean}`G` whose multiplication on column vectors is
+injective. If each $`B(u(i))` vanishes on {lean}`T`, every element of
+{lean}`Submodule.span K (Set.range v) ⊔ T` has unique coordinates along {lean}`v` and a unique
+remainder in {lean}`T`.
 
-In particular, one can take `u = v` over a commutative ring when the Gram determinant is a
-non-zero-divisor. The submodule `T` need not be free or finitely generated. -/
+In particular, one can take $`u = v` over a commutative ring when the Gram determinant is a
+non-zero-divisor. The submodule {lean}`T` need not be free or finitely generated. -/
 theorem exists_linearEquiv_of_mulVec_injective [IsLeftCancelAdd V] (B : LinearMap.BilinForm K V)
     {ι κ : Type*} [Fintype ι] {u : κ → V} {v : ι → V} {G : Matrix κ ι K}
     (hG : ∀ i j, B (u i) (v j) = G i j) (hinjG : Function.Injective G.mulVec)
@@ -416,7 +424,7 @@ theorem exists_linearEquiv_of_mulVec_injective [IsLeftCancelAdd V] (B : LinearMa
   simp only [LinearEquiv.trans_apply, LinearEquiv.coe_ofEq_apply, LinearEquiv.ofInjective_apply,
     LinearMap.coprod_apply, Submodule.subtype_apply, f]
 
-/-- **Orthogonal sums of isometric forms are isometric.** If two modules are internal direct sums
+/-- *Orthogonal sums of isometric forms are isometric.* If two modules are internal direct sums
 of pairwise orthogonal families of submodules indexed by the same type, and the restrictions of the
 forms to corresponding members are isometric, then the forms are isometric. -/
 theorem equivalent_of_isInternal {M : Type*} [AddCommMonoid M] [Module K M] {ι : Type*}
@@ -451,9 +459,10 @@ theorem equivalent_of_isInternal {M : Type*} [AddCommMonoid M] [Module K M] {ι 
         (LinearMap.congr_fun₂ key _ _).symm
     _ = B x y := by rw [hc, hc]
 
-/-- **Orthogonal sums of forms on the summands.** If `V` is the internal direct sum of submodules
-`N i`, then any forms `E i` on the `N i` are the restrictions of a form on `V` for which the `N i`
-are pairwise orthogonal. This form is symmetric when the `E i` are. -/
+/-- *Orthogonal sums of forms on the summands.* If {lean}`V` is the internal direct sum of
+submodules $`N(i)`, then any forms $`E(i)` on the $`N(i)` are the restrictions of a form on
+{lean}`V` for which the $`N(i)` are pairwise orthogonal. This form is symmetric when the $`E(i)`
+are. -/
 theorem exists_forall_restrict_eq_of_isInternal {ι : Type*} [DecidableEq ι]
     {N : ι → Submodule K V} (hN : DirectSum.IsInternal N)
     (E : ∀ i, LinearMap.BilinForm K (N i)) :
@@ -506,7 +515,7 @@ theorem mem_map_subtype_ker_restrict_iff {B : LinearMap.BilinForm K V} {W : Subm
     ext ⟨z, hz⟩
     simpa using h z hz
 
-/-- The radical of the restriction of a reflexive form to `W` is `W ⊓ W^⊥`. -/
+/-- The radical of the restriction of a reflexive form to {lean}`W` is $`W \sqcap W^\perp`. -/
 theorem map_subtype_ker_restrict_eq_inf_orthogonal {B : LinearMap.BilinForm K V} (hB : B.IsRefl)
     (W : Submodule K V) :
     (LinearMap.ker (B.restrict W)).map W.subtype = W ⊓ B.orthogonal W := by
@@ -514,8 +523,9 @@ theorem map_subtype_ker_restrict_eq_inf_orthogonal {B : LinearMap.BilinForm K V}
   rw [mem_map_subtype_ker_restrict_iff, Submodule.mem_inf]
   exact and_congr_right fun _ ↦ ⟨fun h y hy ↦ hB _ _ (h y hy), fun h y hy ↦ hB _ _ (h y hy)⟩
 
-/-- **Nullity reduction.** If `C` is right-orthogonal to `A` and the form is left-separating on
-`C`, then the kernel of the form restricted to `A ⊔ C` is the kernel of its restriction to `A`. -/
+/-- *Nullity reduction.* If {lean}`C` is right-orthogonal to {lean}`A` and the form is
+left-separating on {lean}`C`, then the kernel of the form restricted to $`A \sqcup C` is the kernel
+of its restriction to {lean}`A`. -/
 theorem map_subtype_ker_restrict_sup {B : LinearMap.BilinForm K V} {A C : Submodule K V}
     (hAC : ∀ a ∈ A, ∀ c ∈ C, B a c = 0) (hC : (B.restrict C).SeparatingLeft) :
     (LinearMap.ker (B.restrict (A ⊔ C))).map (A ⊔ C).subtype =
@@ -535,8 +545,9 @@ theorem map_subtype_ker_restrict_sup {B : LinearMap.BilinForm K V} {A C : Submod
     obtain ⟨a, ha, c, hc, rfl⟩ := Submodule.mem_sup.mp hy
     simp [h a ha, hAC x hx c hc]
 
-/-- **Nullity reduction.** If `C` is right-orthogonal to `A` and the form is left-separating on
-`C`, then the form restricted to `A ⊔ C` has the same nullity as its restriction to `A`. -/
+/-- *Nullity reduction.* If {lean}`C` is right-orthogonal to {lean}`A` and the form is
+left-separating on {lean}`C`, then the form restricted to $`A \sqcup C` has the same nullity as its
+restriction to {lean}`A`. -/
 theorem finrank_ker_restrict_sup {B : LinearMap.BilinForm K V} {A C : Submodule K V}
     (hAC : ∀ a ∈ A, ∀ c ∈ C, B a c = 0) (hC : (B.restrict C).SeparatingLeft) :
     Module.finrank K (LinearMap.ker (B.restrict (A ⊔ C))) =
@@ -552,10 +563,10 @@ theorem IsRefl.orthogonal_eq_ker_of_sup_eq_top {B : LinearMap.BilinForm K V}
   rw [orthogonal, ← Submodule.orthogonalBilin_sup_ker B W, hW, ← orthogonal,
     B.orthogonal_top_eq_ker hB]
 
-/-- For a reflexive form, and in particular for an alternating one, the restriction to a
-complement of the kernel is nondegenerate. This extends
-`LinearMap.IsSymm.nondegenerate_restrict_of_isCompl_ker` from symmetric to reflexive forms, and
-holds over an arbitrary commutative semiring. -/
+/-- For a reflexive form, and in particular for an alternating one, the restriction to a complement
+of the kernel is nondegenerate. This extends
+{name}`LinearMap.IsSymm.nondegenerate_restrict_of_isCompl_ker` from symmetric to reflexive forms,
+and holds over an arbitrary commutative semiring. -/
 theorem IsRefl.nondegenerate_restrict_of_isCompl_ker {B : LinearMap.BilinForm K V}
     (hB : B.IsRefl) {W : Submodule K V} (hW : IsCompl W (LinearMap.ker B)) :
     (B.restrict W).Nondegenerate :=
@@ -649,9 +660,9 @@ instance isTorsionFree_quotient_orthogonal (B : LinearMap.BilinForm R M) (S : Su
   rw [map_smul, smul_eq_mul] at h
   exact hr.left (h.trans (mul_zero r).symm)
 
-/-- For an anisotropic form, a vector `c` of a submodule `W` that is orthogonal to the kernel of a
-linear map `f` on `W` is determined by `f c`: the difference of two such vectors lies in `ker f`
-and is orthogonal to itself. -/
+/-- For an anisotropic form, a vector {lean}`c` of a submodule {lean}`W` that is orthogonal to the
+kernel of a linear map {lean}`f` on {lean}`W` is determined by {lean}`f c`: the difference of two
+such vectors lies in {lean}`ker f` and is orthogonal to itself. -/
 theorem eq_of_apply_eq_of_forall_ker_orthogonal {B : LinearMap.BilinForm R M}
     (hB : B.toQuadraticMap.Anisotropic) {W : Submodule R M} {N : Type*} [AddCommGroup N]
     [Module R N] {f : W →ₗ[R] N} {c c' : W} (hcc' : f c = f c')
@@ -662,7 +673,7 @@ theorem eq_of_apply_eq_of_forall_ker_orthogonal {B : LinearMap.BilinForm R M}
   exact sub_eq_zero.mp (Submodule.coe_eq_zero.mp (hB _ hdd))
 
 /-- For a reflexive form, the polar of the associated quadratic map vanishes between a submodule
-`W` and its orthogonal complement. -/
+{lean}`W` and its orthogonal complement. -/
 theorem IsRefl.polar_toQuadraticMap_eq_zero_of_mem_orthogonal {B : LinearMap.BilinForm R M}
     (hB : B.IsRefl) {W : Submodule R M} {a c : M} (ha : a ∈ W) (hc : c ∈ B.orthogonal W) :
     QuadraticMap.polar B.toQuadraticMap a c = 0 := by
@@ -766,9 +777,10 @@ theorem IsRefl.isInternal_orthogonal_finCons {B : LinearMap.BilinForm R M} (hB :
     · rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
       exact horth i j (fun h ↦ hij (congrArg Fin.succ h)) x hx y hy
 
-/-- A vector `x` whose self-pairing `B x x` is a non-zero-divisor dividing every pairing `B x y`
-spans an orthogonal direct summand. Over a field this is the condition `B x x ≠ 0`; over a
-valuation ring it says that `B x x` has minimal valuation among the pairings of `x`. -/
+/-- A vector {lean}`x` whose self-pairing {lean}`B x x` is a non-zero-divisor dividing every pairing
+$`B(x, y)` spans an orthogonal direct summand. Over a field this is the condition {lean}`B x x ≠ 0`;
+over a valuation ring it says that {lean}`B x x` has minimal valuation among the pairings of
+{lean}`x`. -/
 theorem isCompl_span_singleton_orthogonal_of_dvd (B : LinearMap.BilinForm R M) {x : M}
     (hx : B x x ∈ nonZeroDivisors R) (hdvd : ∀ y, B x x ∣ B x y) :
     IsCompl (R ∙ x) (B.orthogonal (R ∙ x)) := by
@@ -786,10 +798,11 @@ theorem isCompl_span_singleton_orthogonal_of_dvd (B : LinearMap.BilinForm R M) {
     simp only [map_smul, map_sub, LinearMap.smul_apply, smul_eq_mul, hk]
     ring
 
-/-- Adjoining a vector `x` to an orthogonal basis of the orthogonal complement of `x` gives an
-orthogonal basis of the whole module, for a reflexive form, provided the self-pairing `B x x` is a
-non-zero-divisor dividing every pairing `B x y`. Over a field this says `B x x ≠ 0`.
-The resulting basis starts with `x`, followed by the supplied basis of its complement. -/
+/-- Adjoining a vector {lean}`x` to an orthogonal basis of the orthogonal complement of {lean}`x`
+gives an orthogonal basis of the whole module, for a reflexive form, provided the self-pairing
+{lean}`B x x` is a non-zero-divisor dividing every pairing $`B(x, y)`. Over a field this says
+{lean}`B x x ≠ 0`. The resulting basis starts with {lean}`x`, followed by the supplied basis of its
+complement. -/
 theorem IsRefl.exists_orthogonal_basis_of_orthogonal_span_singleton {B : LinearMap.BilinForm R M}
     (hB : B.IsRefl) {x : M} (hx : B x x ∈ nonZeroDivisors R) (hdvd : ∀ y, B x x ∣ B x y)
     {d : ℕ} {v : Basis (Fin d) R (B.orthogonal (R ∙ x))}
@@ -832,9 +845,10 @@ theorem isCompl_span_singleton_orthogonal_of_isUnit
     IsCompl (R ∙ x) (B.orthogonal (R ∙ x)) :=
   B.isCompl_span_singleton_orthogonal_of_dvd hx.mem_nonZeroDivisors fun _ ↦ hx.dvd
 
-/-- Adjoining a vector `x` with unit self-pairing to an orthogonal basis `t` of its orthogonal
-complement with unit self-pairings gives an orthogonal basis of the whole module with unit
-self-pairings, for a reflexive form. Its diagonal is `B x x` followed by the diagonal of `t`. -/
+/-- Adjoining a vector {lean}`x` with unit self-pairing to an orthogonal basis {lean}`t` of its
+orthogonal complement with unit self-pairings gives an orthogonal basis of the whole module with
+unit self-pairings, for a reflexive form. Its diagonal is {lean}`B x x` followed by the diagonal of
+{lean}`t`. -/
 theorem IsRefl.exists_orthogonal_basis_isUnit_apply_self_eq_cons {B : LinearMap.BilinForm R M}
     (hB : B.IsRefl) {x : M} (hx : IsUnit (B x x)) {d : ℕ}
     {t : Basis (Fin d) R (B.orthogonal (R ∙ x))}
@@ -865,11 +879,12 @@ theorem IsAlt.linearIndependent_pair_of_mem_nonZeroDivisors (hB : B.IsAlt) {e f 
     (fun i j => by fin_cases i <;> fin_cases j <;> simp [hB.self_eq_zero, ← hB.neg_eq e f])
     (by simp)
 
-/-- **A pair whose value divides its pairings splits off orthogonally.** If `B e f` is a
-non-zero-divisor dividing every `B e u` and every `B f u`, then the span of `e` and `f` and its
-orthogonal complement are complementary. The component of `u` in the orthogonal complement is
-`u + b • e - a • f`, where `B e u = B e f * a` and `B f u = B e f * b`. When `B e f = -1` (that
-is, `B f e = 1`) this is `LinearMap.BilinForm.IsAlt.isCompl_span_pair_orthogonal`. -/
+/-- *A pair whose value divides its pairings splits off orthogonally.* If {lean}`B e f` is a
+non-zero-divisor dividing every $`B(e, u)` and every $`B(f, u)`, then the span of {lean}`e` and
+{lean}`f` and its orthogonal complement are complementary. The component of $`u` in the orthogonal
+complement is $`u + b \cdot e - a \cdot f`, where $`B(e, u) = B(e, f) \cdot a` and
+$`B(f, u) = B(e, f) \cdot b`. When {lean}`B e f = -1` (that is, {lean}`B f e = 1`) this is
+{forward}`LinearMap.BilinForm.IsAlt.isCompl_span_pair_orthogonal`. -/
 theorem IsAlt.isCompl_span_pair_orthogonal_of_dvd (hB : B.IsAlt) {e f : M}
     (hd : B e f ∈ nonZeroDivisors R) (hdvd : ∀ u, B e f ∣ B e u ∧ B e f ∣ B f u) :
     IsCompl (span R {e, f}) (B.orthogonal (span R {e, f})) := by
@@ -903,7 +918,7 @@ theorem IsAlt.isCompl_span_pair_orthogonal_of_isUnit (hB : B.IsAlt) {e f : M}
 variable (hB : B.IsAlt) {e f : M} (hfe : B f e = 1)
 include hB hfe
 
-/-- If `B f e = 1` for an alternating form, then `B e f = -1`. -/
+/-- If {lean}`B f e = 1` for an alternating form, then {lean}`B e f = -1`. -/
 theorem IsAlt.apply_eq_neg_one_of_apply_eq_one : B e f = -1 := by rw [← hB.neg_eq, hfe]
 
 /-- Reversing a normalized pair of an alternating form gives a unit pairing. -/
@@ -911,26 +926,26 @@ theorem IsAlt.isUnit_apply_of_apply_eq_one : IsUnit (B e f) := by
   rw [hB.apply_eq_neg_one_of_apply_eq_one hfe]
   exact isUnit_neg_one
 
-/-- Pairing `e` of a hyperbolic pair `e, f` with `a • e + b • f` gives `-b`. -/
+/-- Pairing {lean}`e` of a hyperbolic pair $`e, f` with $`a \cdot e + b \cdot f` gives $`-b`. -/
 theorem IsAlt.apply_smul_add_smul_fst (a b : R) : B e (a • e + b • f) = -b := by
   simp [hB.apply_eq_neg_one_of_apply_eq_one hfe, hB.self_eq_zero]
 
-/-- Pairing `f` of a hyperbolic pair `e, f` with `a • e + b • f` gives `a`. -/
+/-- Pairing {lean}`f` of a hyperbolic pair $`e, f` with $`a \cdot e + b \cdot f` gives {lean}`a`. -/
 theorem IsAlt.apply_smul_add_smul_snd (a b : R) : B f (a • e + b • f) = a := by
   simp [hfe, hB.self_eq_zero]
 
-/-- Two vectors pairing to `1` under an alternating form are linearly independent. -/
+/-- Two vectors pairing to $`1` under an alternating form are linearly independent. -/
 theorem IsAlt.linearIndependent_pair_of_apply_eq_one : LinearIndependent R ![e, f] :=
   hB.linearIndependent_pair_of_mem_nonZeroDivisors
     (hB.isUnit_apply_of_apply_eq_one hfe).mem_nonZeroDivisors
 
-/-- The projection `u ↦ u - B f u • e + B e u • f` lands in the orthogonal complement of the span
-of the hyperbolic pair `e, f`. -/
+/-- The projection $`u \mapsto u - B f u \cdot e + B e u \cdot f` lands in the orthogonal complement
+of the span of the hyperbolic pair $`e, f`. -/
 theorem IsAlt.sub_smul_add_smul_mem_orthogonal_span_pair (u : M) :
     u - B f u • e + B e u • f ∈ B.orthogonal (span R {e, f}) := by
   simp [orthogonal, hfe, hB.apply_eq_neg_one_of_apply_eq_one hfe, hB.self_eq_zero]
 
-/-- The span of a hyperbolic pair `e, f` and its orthogonal complement are complementary: the
+/-- The span of a hyperbolic pair $`e, f` and its orthogonal complement are complementary: the
 span carries a nondegenerate form, so no nondegeneracy of the ambient form is needed. -/
 theorem IsAlt.isCompl_span_pair_orthogonal :
     IsCompl (span R {e, f}) (B.orthogonal (span R {e, f})) :=
@@ -992,10 +1007,10 @@ theorem finrank_orthogonal_span_singleton_add_one (B : LinearMap.BilinForm K V) 
 
 omit [FiniteDimensional K V] in
 /-- The orthogonal complement of a subspace has at least the complementary dimension:
-`dim V ≤ dim W + dim Wᗮ`. No reflexivity or nondegeneracy is needed. When `V` is
-finite-dimensional, the defect is the dimension of `W ∩ ker B`
-(`LinearMap.BilinForm.finrank_add_finrank_orthogonal'`); in infinite dimension `finrank K V` is
-`0`, so the inequality holds by the junk value. -/
+$`\dim V \le \dim W + \dim W^\perp`. No reflexivity or nondegeneracy is needed. When {lean}`V` is
+finite-dimensional, the defect is the dimension of $`W \cap \ker B`
+({name}`LinearMap.BilinForm.finrank_add_finrank_orthogonal'`); in infinite dimension
+{lean}`finrank K V` is $`0`, so the inequality holds by the junk value. -/
 theorem finrank_le_finrank_add_finrank_orthogonal (B : LinearMap.BilinForm K V)
     (W : Submodule K V) : finrank K V ≤ finrank K W + finrank K (B.orthogonal W) := by
   by_cases hV : FiniteDimensional K V
@@ -1005,9 +1020,9 @@ theorem finrank_le_finrank_add_finrank_orthogonal (B : LinearMap.BilinForm K V)
     exact Nat.zero_le _
 
 omit [FiniteDimensional K V] in
-/-- A subspace containing its orthogonal complement has at least half the dimension of the
-ambient space. No reflexivity or nondegeneracy is needed. In infinite dimension `finrank K V` is
-`0`, so the inequality holds by the junk value. -/
+/-- A subspace containing its orthogonal complement has at least half the dimension of the ambient
+space. No reflexivity or nondegeneracy is needed. In infinite dimension {lean}`finrank K V` is $`0`,
+so the inequality holds by the junk value. -/
 theorem finrank_le_two_mul_finrank_of_orthogonal_le {W : Submodule K V}
     (h : B.orthogonal W ≤ W) : finrank K V ≤ 2 * finrank K W := by
   by_cases hV : FiniteDimensional K V
@@ -1092,7 +1107,8 @@ theorem IsRefl.compr₂_of_injective {R M Q Q' : Type*} [CommSemiring R]
   rw [compr₂_apply, ← map_zero e, he.eq_iff] at h
   rw [compr₂_apply, hB x y h, map_zero]
 
-/-- Vectors of `W` and of `W^⊥` do not pair, so a reflexive form splits on `W + W^⊥`. -/
+/-- Vectors of {lean}`W` and of $`W^\perp` do not pair, so a reflexive form splits on
+$`W + W^\perp`. -/
 theorem IsRefl.apply_add_add_of_mem {R M Q : Type*} [CommSemiring R] [AddCommMonoid M]
     [Module R M] [AddCommMonoid Q] [Module R Q] {B : M →ₗ[R] M →ₗ[R] Q} (hB : B.IsRefl)
     {W : Submodule R M} {w₁ w₂ u₁ u₂ : M} (hw₁ : w₁ ∈ W) (hw₂ : w₂ ∈ W)
@@ -1100,9 +1116,10 @@ theorem IsRefl.apply_add_add_of_mem {R M Q : Type*} [CommSemiring R] [AddCommMon
     B (w₁ + u₁) (w₂ + u₂) = B w₁ w₂ + B u₁ u₂ := by
   simp [hu₂ w₁ hw₁, hB _ _ (hu₁ w₂ hw₂)]
 
-/-- **Identifying a line with the scalars turns an injective line-valued form into a
-nondegenerate bilinear form.** If `L : V → Hom(V, Q)` is injective and `Q` is one-dimensional,
-then some linear equivalence `e : Q ≃ K` makes `e ∘ L` a nondegenerate bilinear form on `V`. -/
+/-- *Identifying a line with the scalars turns an injective line-valued form into a nondegenerate
+bilinear form.* If $`L : V \to \operatorname{Hom}(V, Q)` is injective and {lean}`Q` is
+one-dimensional, then some linear equivalence $`e : Q \simeq K` makes $`e \circ L` a nondegenerate
+bilinear form on {lean}`V`. -/
 theorem exists_nondegenerate_compr₂_of_injective {K V Q : Type*} [Field K] [AddCommGroup V]
     [Module K V] [FiniteDimensional K V] [AddCommGroup Q] [Module K Q]
     {L : V →ₗ[K] V →ₗ[K] Q} (hinj : Function.Injective L) (hQ : Module.finrank K Q = 1) :
@@ -1114,11 +1131,11 @@ theorem exists_nondegenerate_compr₂_of_injective {K V Q : Type*} [Field K] [Ad
   ext w
   simpa using hv w
 
-/-- **Isotropic subspaces of a line-valued nondegenerate form have at most half the dimension.**
-If `L : V → Hom(V, Q)` is injective, `Q` is one-dimensional and `L` vanishes on `W × W`, then
-`2 dim W ≤ dim V`. Identifying `Q` with the scalars turns `L` into a nondegenerate bilinear form
-for which `W` is contained in its orthogonal. This is the dimension bound for subspaces isotropic
-for the Levi form of a contact structure. -/
+/-- *Isotropic subspaces of a line-valued nondegenerate form have at most half the dimension.* If
+$`L : V \to \operatorname{Hom}(V, Q)` is injective, {lean}`Q` is one-dimensional and {lean}`L`
+vanishes on $`W \times W`, then $`2 \dim W \le \dim V`. Identifying {lean}`Q` with the scalars turns
+{lean}`L` into a nondegenerate bilinear form for which {lean}`W` is contained in its orthogonal.
+This is the dimension bound for subspaces isotropic for the Levi form of a contact structure. -/
 theorem two_mul_finrank_le_finrank_of_apply_eq_zero_of_injective {K V Q : Type*} [Field K]
     [AddCommGroup V] [Module K V] [FiniteDimensional K V] [AddCommGroup Q] [Module K Q]
     {L : V →ₗ[K] V →ₗ[K] Q}
@@ -1128,10 +1145,11 @@ theorem two_mul_finrank_le_finrank_of_apply_eq_zero_of_injective {K V Q : Type*}
   exact BilinForm.two_mul_finrank_le_finrank_of_le_orthogonal hB fun w hw ↦
     BilinForm.mem_orthogonal_iff.2 fun v hv ↦ by simp [hW v hv w hw]
 
-/-- **Isotropic subspaces of half the dimension are maximal.** If `L : V → Hom(V, Q)` is
-injective, `Q` is one-dimensional, `L` vanishes on `W × W` and `2 dim W = dim V`, then every
-vector `a` with `L a b = 0` for all `b ∈ W` lies in `W`. This is the maximality of Lagrangian
-subspaces for a line-valued nondegenerate form, such as the Levi form of a contact structure. -/
+/-- *Isotropic subspaces of half the dimension are maximal.* If
+$`L : V \to \operatorname{Hom}(V, Q)` is injective, {lean}`Q` is one-dimensional, {lean}`L` vanishes
+on $`W \times W` and $`2 \dim W = \dim V`, then every vector {lean}`a` with $`L(a, b) = 0` for all
+$`b \in W` lies in {lean}`W`. This is the maximality of Lagrangian subspaces for a line-valued
+nondegenerate form, such as the Levi form of a contact structure. -/
 theorem mem_of_apply_eq_zero_of_two_mul_finrank_eq {K V Q : Type*} [Field K] [AddCommGroup V]
     [Module K V] [FiniteDimensional K V] [AddCommGroup Q] [Module K Q]
     {L : V →ₗ[K] V →ₗ[K] Q} (hinj : Function.Injective L) (hQ : Module.finrank K Q = 1)
@@ -1149,9 +1167,10 @@ theorem mem_of_apply_eq_zero_of_two_mul_finrank_eq {K V Q : Type*} [Field K] [Ad
   intro b hb
   simp [B, ha b hb]
 
-/-- **Double orthogonality for a line-valued form.** If `L : V → Hom(V, Q)` is injective and
-reflexive, and `Q` is one-dimensional, then the orthogonal of the orthogonal of any subspace `W` is
-`W`. Identifying `Q` with the scalars turns `L` into a nondegenerate reflexive bilinear form. -/
+/-- *Double orthogonality for a line-valued form.* If $`L : V \to \operatorname{Hom}(V, Q)` is
+injective and reflexive, and {lean}`Q` is one-dimensional, then the orthogonal of the orthogonal of
+any subspace {lean}`W` is {lean}`W`. Identifying {lean}`Q` with the scalars turns {lean}`L` into a
+nondegenerate reflexive bilinear form. -/
 theorem IsRefl.orthogonalBilin_orthogonalBilin_of_injective {K V Q : Type*} [Field K]
     [AddCommGroup V] [Module K V] [FiniteDimensional K V] [AddCommGroup Q] [Module K Q]
     {L : V →ₗ[K] V →ₗ[K] Q} (hL : L.IsRefl) (hinj : Function.Injective L)

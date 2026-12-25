@@ -11,89 +11,102 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Fin.Basic
 import TauCeti.GroupTheory.Perm.SumCongr
 import TauCeti.GroupTheory.Perm.SwapFactors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic clasp insertion in PD-codes
 
-The code-level tangle replacement underlying the second Reidemeister move creates two crossings
-at which the same strand is over. On a PD-code with `n` crossings,
-`TauCeti.PDCode.insertClasp D p q b hqp hqe` performs this algebraic clasp insertion on two
-distinct arcs: the arc `P` ending at the half-edge `p` and the arc `Q` ending at the half-edge
-`q`. Both arcs are cut open and routed through the two new crossings. These are the last two,
-`(Fin.last n).castSucc` (the first crossing, reached from `p` and `q`) and `Fin.last (n + 1)`
-(the second crossing, reached from the other ends of the two arcs).
+The code-level tangle replacement underlying the second Reidemeister move creates two crossings at
+which the same strand is over. On a PD-code with $`n` crossings,
+{forward}`TauCeti.PDCode.insertClasp` applied to $`D`, $`p`, $`q`, $`b` and the hypotheses hqp and
+hqe performs this algebraic clasp insertion on two distinct arcs: the arc $`P` ending at the
+half-edge $`p` and the arc $`Q` ending at the half-edge $`q`. Both arcs are cut open and routed
+through the two new crossings. These are the last two, {forward_lean}`(Fin.last n).castSucc` (the
+first crossing, reached from $`p` and $`q`) and {forward_lean}`Fin.last (n + 1)` (the second
+crossing, reached from the other ends of the two arcs).
 
-With the slots of a crossing in counterclockwise order, the strand along `P` occupies slots `0`
-and `2` of the first crossing and slots `1` and `3` of the second, and the strand along `Q`
-occupies slots `1` and `3` of the first crossing and slots `0` and `2` of the second. The arcs are:
-`p` to slot `0` and `q` to slot `1` of the first crossing; slot `3` of the second crossing to the
-other end of `P` and slot `2` to the other end of `Q`; and the two short arcs of the clasp, from
-slot `2` of the first crossing to slot `1` of the second (along `P`) and from slot `3` of the
-first crossing to slot `0` of the second (along `Q`). The Boolean `b` is the over-pair indicator
-of the first crossing, and the second crossing gets `!b`, so that the same strand is over at both:
-with `b = false` it is the strand along `P`.
+With the slots of a crossing in counterclockwise order, the strand along $`P` occupies slots $`0`
+and $`2` of the first crossing and slots $`1` and $`3` of the second, and the strand along $`Q`
+occupies slots $`1` and $`3` of the first crossing and slots $`0` and $`2` of the second. The arcs
+are: $`p` to slot $`0` and $`q` to slot $`1` of the first crossing; slot $`3` of the second crossing
+to the other end of $`P` and slot $`2` to the other end of $`Q`; and the two short arcs of the
+clasp, from slot $`2` of the first crossing to slot $`1` of the second (along $`P`) and from slot
+$`3` of the first crossing to slot $`0` of the second (along $`Q`). The Boolean $`b` is the
+over-pair indicator of the first crossing, and the second crossing gets {forward_lean}`!b`, so that
+the same strand is over at both: with {forward_lean}`b = false` it is the strand along $`P`.
 
-Of the four ways to smooth the two new crossings, one smooths them back into the two original
-arcs. The other three all reconnect the cut ends instead, `p` to `q` and the other end of `P` to
-the other end of `Q`, and one of these three also cuts off the circle through the two short arcs
-of the clasp. The first state and the circle-cutting one carry weight `1` in the Kauffman
-bracket, and the other two weights `a ^ 2` and `a⁻¹ ^ 2`; since `a ^ 2 + a⁻¹ ^ 2 + δ = 0` for the
-loop value `δ = -(a ^ 2 + a⁻¹ ^ 2)`, the reconnected terms cancel, so the clasp insertion leaves
-the **Kauffman bracket invariant**. The insertion also keeps the number of components.
+Of the four ways to smooth the two new crossings, one smooths them back into the two original arcs.
+The other three all reconnect the cut ends instead, $`p` to $`q` and the other end of $`P` to the
+other end of $`Q`, and one of these three also cuts off the circle through the two short arcs of the
+clasp. The first state and the circle-cutting one carry weight $`1` in the Kauffman bracket, and the
+other two weights $`a^2` and $`{a^{-1}}^2`; since $`a^2 + {a^{-1}}^2 + \delta = 0` for the loop
+value $`\delta = -(a^2 + {a^{-1}}^2)`, the reconnected terms cancel, so the clasp insertion leaves
+the *Kauffman bracket invariant*. The insertion also keeps the number of components.
 
 On its own the insertion is an algebraic operation on the code: nothing forces the two arcs to
-border a common region of the diagram. An arc borders a face of `TauCeti.PDCode.face` on each
-side, the face at each of its two ends: `P` borders the faces at `p` and at `D.edgePair.val p`.
-Going round the clasp counterclockwise, its four outer ends are met in the order `p`, `q`,
-`D.edgePair.val q`, `D.edgePair.val p`, so it can be drawn inside a face bordered by both arcs
-when the face at the far end `D.edgePair.val p` of `P` is the face at `q`, that is, when `P` and
-`Q` border a common face on the side of `D.edgePair.val p` and of `q` respectively. Every common
-face of the two arcs is of this form for a suitable choice of the ends passed as `p` and `q`; for
-instance, passing `D.edgePair.val q` instead of `q` uses the other side of `Q`. Under this face
-condition the insertion is the **second Reidemeister move**: the clasp cuts that face in two and
-adds the bigon between its two crossings, so the code gets two more faces
-(`TauCeti.PDCode.faceCount_insertClasp_of_face_eq`), its underlying graph keeps its connected
-components, and it is planar exactly when `D` is (`TauCeti.PDCode.isPlanar_insertClasp_iff`). The
-face condition cannot be dropped: if the two arcs lie in one connected component but the face at
-`D.edgePair.val p` is not the face at `q`, the clasp joins two faces into one, which its bigon
-only makes up for, and the new code is never planar
-(`TauCeti.PDCode.not_isPlanar_insertClasp_of_face_ne`). When the two arcs instead lie in distinct
-crossing-graph components, the clasp joins exactly those two components and preserves planarity
-(`TauCeti.PDCode.isPlanar_insertClasp_iff_of_not_mem_orbit`). The insertion applies only to codes
-with a crossing; an insertion involving a crossing-free circle is not treated here.
+border a common region of the diagram. An arc borders a face of {name}`TauCeti.PDCode.face` on each
+side, the face at each of its two ends: $`P` borders the faces at $`p` and at
+{forward_lean (ns := TauCeti.PDCode)}`(D : PDCode n).edgePair.val p`. Going round the clasp
+counterclockwise, its four outer ends are met in the order $`p`, $`q`,
+{forward_lean (ns := TauCeti.PDCode)}`(D : PDCode n).edgePair.val q`,
+{forward_lean (ns := TauCeti.PDCode)}`(D : PDCode n).edgePair.val p`, so it can be drawn inside a
+face bordered by both arcs when the face at the far end
+{forward_lean (ns := TauCeti.PDCode)}`(D : PDCode n).edgePair.val p` of $`P` is the face at $`q`,
+that is, when $`P` and $`Q` border a common face on the side of
+{forward_lean (ns := TauCeti.PDCode)}`(D : PDCode n).edgePair.val p` and of $`q` respectively. Every
+common face of the two arcs is of this form for a suitable choice of the ends passed as $`p` and
+$`q`; for instance, passing {forward_lean (ns := TauCeti.PDCode)}`(D : PDCode n).edgePair.val q`
+instead of $`q` uses the other side of $`Q`. Under this face condition the insertion is the *second
+Reidemeister move*: the clasp cuts that face in two and adds the bigon between its two crossings, so
+the code gets two more faces ({forward}`TauCeti.PDCode.faceCount_insertClasp_of_face_eq`), its
+underlying graph keeps its connected components, and it is planar exactly when $`D` is
+({forward}`TauCeti.PDCode.isPlanar_insertClasp_iff`). The face condition cannot be dropped: if the
+two arcs lie in one connected component but the face at
+{forward_lean (ns := TauCeti.PDCode)}`(D : PDCode n).edgePair.val p` is not the face at $`q`, the
+clasp joins two faces into one, which its bigon only makes up for, and the new code is never planar
+({forward}`TauCeti.PDCode.not_isPlanar_insertClasp_of_face_ne`). When the two arcs instead lie in
+distinct crossing-graph components, the clasp joins exactly those two components and preserves
+planarity ({forward}`TauCeti.PDCode.isPlanar_insertClasp_iff_of_not_mem_orbit`). The insertion
+applies only to codes with a crossing; an insertion involving a crossing-free circle is not treated
+here.
 
 ## Main definitions
 
-* `TauCeti.PDCode.insertClasp`: algebraically insert a two-crossing clasp into two arcs.
+* {forward}`TauCeti.PDCode.insertClasp`: algebraically insert a two-crossing clasp into two arcs.
 
 ## Main results
 
-* `TauCeti.PDCode.crossingComponentCount_insertClasp`: the insertion keeps the number of
+* {forward}`TauCeti.PDCode.crossingComponentCount_insertClasp`: the insertion keeps the number of
   components.
-* `TauCeti.PDCode.stateLoopCount_insertClasp`: the circles of a state of the new code, in terms
-  of a state of the old code.
-* `TauCeti.PDCode.kauffmanBracket_insertClasp`: the insertion leaves the Kauffman bracket
+* {forward}`TauCeti.PDCode.stateLoopCount_insertClasp`: the circles of a state of the new code, in
+  terms of a state of the old code.
+* {forward}`TauCeti.PDCode.kauffmanBracket_insertClasp`: the insertion leaves the Kauffman bracket
   unchanged.
-* `TauCeti.PDCode.mirror_insertClasp`: mirroring the new code inserts the clasp with the other
-  strand over into the mirror code.
-* `TauCeti.PDCode.faceCount_insertClasp_of_face_eq` and
-  `TauCeti.PDCode.faceCount_insertClasp_of_face_ne`: the insertion adds two faces when the face
-  at `D.edgePair.val p` is the face at `q`, and none otherwise.
-* `TauCeti.PDCode.card_monodromyOrbit_insertClasp`: the insertion keeps the connected components
-  of the underlying graph when the two arcs lie in one of them.
-* `TauCeti.PDCode.card_monodromyOrbit_insertClasp_add_one_of_not_mem_orbit`: a clasp between
-  different crossing-graph components merges exactly two components.
-* `TauCeti.PDCode.isPlanar_insertClasp_iff_of_not_mem_orbit`: such a clasp preserves planarity.
-* `TauCeti.PDCode.isPlanar_insertClasp_iff`: when the face at `D.edgePair.val p` is the face at
-  `q`, the clasp keeps the code planar, and `TauCeti.PDCode.not_isPlanar_insertClasp_of_face_ne`:
+* {forward}`TauCeti.PDCode.mirror_insertClasp`: mirroring the new code inserts the clasp with the
+  other strand over into the mirror code.
+* {forward}`TauCeti.PDCode.faceCount_insertClasp_of_face_eq` and
+  {forward}`TauCeti.PDCode.faceCount_insertClasp_of_face_ne`: the insertion adds two faces when the
+  face at {forward_lean (ns := TauCeti.PDCode)}`(D : PDCode n).edgePair.val p` is the face at $`q`,
+  and none otherwise.
+* {forward}`TauCeti.PDCode.card_monodromyOrbit_insertClasp`: the insertion keeps the connected
+  components of the underlying graph when the two arcs lie in one of them.
+* {forward}`TauCeti.PDCode.card_monodromyOrbit_insertClasp_add_one_of_not_mem_orbit`: a clasp
+  between different crossing-graph components merges exactly two components.
+* {forward}`TauCeti.PDCode.isPlanar_insertClasp_iff_of_not_mem_orbit`: such a clasp preserves
+  planarity.
+* {forward}`TauCeti.PDCode.isPlanar_insertClasp_iff`: when the face at
+  {forward_lean (ns := TauCeti.PDCode)}`(D : PDCode n).edgePair.val p` is the face at $`q`, the
+  clasp keeps the code planar, and {forward}`TauCeti.PDCode.not_isPlanar_insertClasp_of_face_ne`:
   otherwise, between arcs of one component, it never yields a planar code.
 
 ## References
 
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395-407.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1 (the
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395-407.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1 (the
   Reidemeister moves) and Chapter 3, Lemma 3.3 (the bracket under the second move).
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2-3 (the PD convention).
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2-3 (the PD convention).
 -/
 
 public section
@@ -110,17 +123,18 @@ section Clasp
 
 /-! ### The arcs of a clasp, on the old half-edges and the slots of two new crossings
 
-A clasp's arcs are built as an involution of `(α ⊕ Fin 4) ⊕ Fin 4`: `α` holds the old half-edges,
-the middle `Fin 4` the slots of the first new crossing, and the last `Fin 4` those of the second.
-With `e` the old arcs, the arcs from `p` to `e p` and from `q` to `e q` are cut and routed through
-the slots. These helpers serve only the proofs in this file. -/
+A clasp's arcs are built as an involution of {forward_lean}`(α ⊕ Fin 4) ⊕ Fin 4`: $`\alpha` holds
+the old half-edges, the middle {lean}`Fin 4` the slots of the first new crossing, and the last
+{lean}`Fin 4` those of the second. With {name}`e` the old arcs, the arcs from $`p` to $`e(p)` and
+from $`q` to $`e(q)` are cut and routed through the slots. These helpers serve only the proofs in
+this file. -/
 
 variable {α : Type*} [DecidableEq α] {e : Perm α} {p q : α}
 
-/-- The arcs of the code with a clasp at the arcs ending at `p` and `q`: `p` is joined to slot `0`
-and `q` to slot `1` of the first new crossing, `e p` to slot `3` and `e q` to slot `2` of the
-second, slots `2` and `3` of the first crossing to slots `1` and `0` of the second, and every
-other half-edge to its old partner. -/
+/-- The arcs of the code with a clasp at the arcs ending at {lean}`p` and {lean}`q`: {lean}`p` is
+joined to slot $`0` and {lean}`q` to slot $`1` of the first new crossing, {lean}`e p` to slot $`3`
+and {lean}`e q` to slot $`2` of the second, slots $`2` and $`3` of the first crossing to slots $`1`
+and $`0` of the second, and every other half-edge to its old partner. -/
 private def claspFun (e : Perm α) (p q : α) : (α ⊕ Fin 4) ⊕ Fin 4 → (α ⊕ Fin 4) ⊕ Fin 4
   | .inl (.inl x) =>
     if x = p then .inl (.inr 0) else if x = e p then .inr 3
@@ -196,8 +210,8 @@ private theorem claspFun_ne (he : IsPerfectMatching e) (hqp : q ≠ p) (hqe : q 
   · fin_cases i <;> simp [claspFun]
   · fin_cases i <;> simp [claspFun]
 
-/-- The arcs of the code with a clasp at the arcs ending at `p` and `q`, as a perfect matching
-of the old half-edges and the eight new slots. -/
+/-- The arcs of the code with a clasp at the arcs ending at {lean}`p` and {lean}`q`, as a perfect
+matching of the old half-edges and the eight new slots. -/
 private def claspMatching (e : Perm α) (he : IsPerfectMatching e) (p q : α) (hqp : q ≠ p)
     (hqe : q ≠ e p) : PerfectMatching ((α ⊕ Fin 4) ⊕ Fin 4) :=
   PerfectMatching.ofInvolutive (claspFun_involutive he hqp hqe) (claspFun_ne he hqp hqe)
@@ -242,8 +256,8 @@ private theorem clasp_ext {F G : Perm ((α ⊕ Fin 4) ⊕ Fin 4)}
   · exact hv i
 
 include he hqp hqe in
-/-- Smoothing both new crossings by `slotSmoothing false` restores the two cut arcs: it is the
-old traversal `T * e` with each end of the cut arcs followed by two new slots. -/
+/-- Smoothing both new crossings by {lean}`slotSmoothing false` restores the two cut arcs: it is the
+old traversal $`T \cdot e` with each end of the cut arcs followed by two new slots. -/
 private theorem sumCongr_false_false_mul_claspMatching (T : Perm α) :
     Perm.sumCongr (Perm.sumCongr T (slotSmoothing false)) (slotSmoothing false) *
         (claspMatching e he p q hqp hqe).val =
@@ -280,8 +294,8 @@ private theorem sumCongr_opposite_mul_claspMatching (T : Perm α) :
   all_goals (try fin_cases i) <;> simp [claspMatching_val_apply, claspFun, swap_apply_def,
     hqp.symm, hqe.symm, h₁.symm, h₂.symm, (hne p).symm, (hne q).symm, *]
 include he hqp hqe in
-/-- Smoothing the first new crossing by `slotSmoothing true` and the second by
-`slotSmoothing false` joins `p` to `q` and `e p` to `e q`. -/
+/-- Smoothing the first new crossing by {lean}`slotSmoothing true` and the second by
+{lean}`slotSmoothing false` joins {lean}`p` to {lean}`q` and {lean}`e p` to {lean}`e q`. -/
 private theorem sumCongr_true_false_mul_claspMatching (T : Perm α) :
     Perm.sumCongr (Perm.sumCongr T (slotSmoothing true)) (slotSmoothing false) *
         (claspMatching e he p q hqp hqe).val =
@@ -304,8 +318,8 @@ private theorem sumCongr_true_false_mul_claspMatching (T : Perm α) :
   all_goals (try fin_cases i) <;> simp [claspMatching_val_apply, claspFun, swap_apply_def,
     hqp.symm, hqe.symm, h₁.symm, h₂.symm, (hne p).symm, (hne q).symm, *]
 include he hqp hqe in
-/-- Smoothing the first new crossing by `slotSmoothing false` and the second by
-`slotSmoothing true` also joins `p` to `q` and `e p` to `e q`. -/
+/-- Smoothing the first new crossing by {lean}`slotSmoothing false` and the second by
+{lean}`slotSmoothing true` also joins {lean}`p` to {lean}`q` and {lean}`e p` to {lean}`e q`. -/
 private theorem sumCongr_false_true_mul_claspMatching (T : Perm α) :
     Perm.sumCongr (Perm.sumCongr T (slotSmoothing false)) (slotSmoothing true) *
         (claspMatching e he p q hqp hqe).val =
@@ -328,8 +342,8 @@ private theorem sumCongr_false_true_mul_claspMatching (T : Perm α) :
   all_goals (try fin_cases i) <;> simp [claspMatching_val_apply, claspFun, swap_apply_def,
     hqp.symm, hqe.symm, h₁.symm, h₂.symm, (hne p).symm, (hne q).symm, *]
 include he hqp hqe in
-/-- Smoothing both new crossings by `slotSmoothing true` joins `p` to `q` and `e p` to `e q`, and
-cuts off the circle through the two short arcs of the clasp. -/
+/-- Smoothing both new crossings by {lean}`slotSmoothing true` joins {lean}`p` to {lean}`q` and
+{lean}`e p` to {lean}`e q`, and cuts off the circle through the two short arcs of the clasp. -/
 private theorem sumCongr_true_true_mul_claspMatching (T : Perm α) :
     Perm.sumCongr (Perm.sumCongr T (slotSmoothing true)) (slotSmoothing true) *
         (claspMatching e he p q hqp hqe).val =
@@ -356,8 +370,8 @@ private theorem orbitCount_sumCongr_sumCongr_one [Finite α] (σ : Perm α) :
   rw [Perm.orbitCount_sumCongr, Perm.orbitCount_sumCongr, orbitCount_one]
   simp
 
-/-- Splicing a fixed point `b` into the orbit of `a` removes one orbit; this is
-`TauCeti.orbitCount_mul_swap_add_one` in the form used to rewrite. -/
+/-- Splicing a fixed point {lean}`b` into the orbit of {lean}`a` removes one orbit; this is
+{name}`TauCeti.orbitCount_mul_swap_add_one` in the form used to rewrite. -/
 private theorem orbitCount_mul_swap_eq_sub_one {β : Type*} [DecidableEq β] [Finite β]
     {τ : Perm β} {a b : β} (hb : τ b = b) (hab : a ≠ b) :
     orbitCount (τ * swap a b) = orbitCount τ - 1 := by
@@ -365,9 +379,10 @@ private theorem orbitCount_mul_swap_eq_sub_one {β : Type*} [DecidableEq β] [Fi
   omega
 
 include he hqp hqe in
-/-- **Orbits of a smoothed clasp.** Smoothing the two new crossings by `slotSmoothing x` and
-`slotSmoothing y` leaves the orbits of the old traversal `T * e` when both are `false`, and
-otherwise those of the reconnected traversal, two more when both are `true`. -/
+/-- *Orbits of a smoothed clasp.* Smoothing the two new crossings by {lean}`slotSmoothing x` and
+{lean}`slotSmoothing y` leaves the orbits of the old traversal $`T \cdot e` when both are
+{name}`false`, and otherwise those of the reconnected traversal, two more when both are
+{name}`true`. -/
 private theorem orbitCount_slotSmoothing_mul_claspMatching [Finite α] (T : Perm α) (x y : Bool) :
     orbitCount (Perm.sumCongr (Perm.sumCongr T (slotSmoothing x)) (slotSmoothing y) *
         (claspMatching e he p q hqp hqe).val) =
@@ -397,8 +412,8 @@ private theorem orbitCount_slotSmoothing_mul_claspMatching [Finite α] (T : Perm
     all_goals simp [swap_apply_def]
 
 include he hqp hqe in
-/-- **Orbits of the clasp's strands.** Following the strands through the two new crossings leaves
-the orbits of the old traversal `C * e`. -/
+/-- *Orbits of the clasp's strands.* Following the strands through the two new crossings leaves
+the orbits of the old traversal $`C \cdot e`. -/
 private theorem orbitCount_opposite_mul_claspMatching [Finite α] (C : Perm α) :
     orbitCount (Perm.sumCongr (Perm.sumCongr C oppositeCrossingSlot) oppositeCrossingSlot *
         (claspMatching e he p q hqp hqe).val) = orbitCount (C * e) := by
@@ -409,10 +424,10 @@ private theorem orbitCount_opposite_mul_claspMatching [Finite α] (C : Perm α) 
   all_goals simp [swap_apply_def]
 
 include he hqp hqe in
-/-- Turning to the next slot counterclockwise at both new crossings restores the cut arcs up to
-one exchange: it is the old traversal `T * e` with the images of `p` and `e q` exchanged and six
-new slots spliced in, while the two remaining slots, `3` of the first crossing and `1` of the
-second, form a cycle of their own. -/
+/-- Turning to the next slot counterclockwise at both new crossings restores the cut arcs up to one
+exchange: it is the old traversal $`T \cdot e` with the images of {lean}`p` and {lean}`e q`
+exchanged and six new slots spliced in, while the two remaining slots, $`3` of the first crossing
+and $`1` of the second, form a cycle of their own. -/
 private theorem sumCongr_finRotate_mul_claspMatching (T : Perm α) :
     Perm.sumCongr (Perm.sumCongr T (finRotate 4)) (finRotate 4) *
         (claspMatching e he p q hqp hqe).val =
@@ -432,9 +447,9 @@ private theorem sumCongr_finRotate_mul_claspMatching (T : Perm α) :
     finRotate_apply, hqp.symm, hqe.symm, h₁.symm, h₂.symm, (hne p).symm, (hne q).symm, *]
 
 include he hqp hqe in
-/-- **Orbits of a rotated clasp.** Turning to the next slot at both new crossings, after the arcs
-of the clasp, leaves the orbits of the old traversal `T * e`, two more when `p` and `e q` lie in
-one of its orbits. -/
+/-- *Orbits of a rotated clasp.* Turning to the next slot at both new crossings, after the arcs of
+the clasp, leaves the orbits of the old traversal $`T \cdot e`, two more when {lean}`p` and
+{lean}`e q` lie in one of its orbits. -/
 private theorem orbitCount_finRotate_mul_claspMatching [Finite α] (T : Perm α)
     [Decidable ((T * e).SameCycle p (e q))] :
     orbitCount (Perm.sumCongr (Perm.sumCongr T (finRotate 4)) (finRotate 4) *
@@ -463,8 +478,8 @@ end Smoothing
 
 end Clasp
 
-/-- The half-edge positions of a code with two crossings more: the `4 * n` positions of the first
-`n` crossings, followed by the slots of the two new crossings. -/
+/-- The half-edge positions of a code with two crossings more: the $`4 \cdot n` positions of the
+first {lean}`n` crossings, followed by the slots of the two new crossings. -/
 private def halfEdgeTwoSuccEquiv (n : ℕ) : (Fin (4 * n) ⊕ Fin 4) ⊕ Fin 4 ≃ Fin (4 * (n + 2)) :=
   (Equiv.sumCongr (halfEdgeSuccEquiv n) (Equiv.refl (Fin 4))).trans (halfEdgeSuccEquiv (n + 1))
 
@@ -479,18 +494,19 @@ private theorem halfEdgeTwoSuccEquiv_inl_inr (slot : Fin 4) :
 private theorem halfEdgeTwoSuccEquiv_inr (slot : Fin 4) :
     halfEdgeTwoSuccEquiv n (.inr slot) = halfEdgeSuccEquiv (n + 1) (.inr slot) := (rfl)
 
-/-- **Algebraic clasp insertion**: route the arc of `D` ending at the half-edge `p` and the
-distinct arc ending at `q` through a two-crossing clasp. This operation carries no claim that the
-two arcs border a common face. When the face at the far end `D.edgePair.val p` of the first arc is
-the face at `q`, that is, `D.face (D.edgePair.val p) = D.face q`, it is the second Reidemeister
-move (`TauCeti.PDCode.isPlanar_insertClasp_iff`); passing `D.edgePair.val q` instead of `q` uses
-the other side of the second arc.
-The two new crossings are `(Fin.last n).castSucc`, whose slots `0`
-and `1` are joined to `p` and `q`, and `Fin.last (n + 1)`, whose slots `3` and `2` are joined to
-the other ends `D.edgePair.val p` and `D.edgePair.val q` of the two arcs. Slot `2` of the first
-new crossing is joined to slot `1` of the second along the first strand, and slot `3` to slot `0`
-along the second. The over-pair indicators of the two new crossings are `b` and `!b`: with
-`b = false` the strand through `p` is over at both, with `b = true` the strand through `q`. -/
+/-- *Algebraic clasp insertion*: route the arc of {lean}`D` ending at the half-edge {lean}`p` and
+the distinct arc ending at {lean}`q` through a two-crossing clasp. This operation carries no claim
+that the two arcs border a common face. When the face at the far end {lean}`D.edgePair.val p` of the
+first arc is the face at {lean}`q`, that is, {lean}`D.face (D.edgePair.val p) = D.face q`, it is the
+second Reidemeister move ({forward}`TauCeti.PDCode.isPlanar_insertClasp_iff`); passing
+{lean}`D.edgePair.val q` instead of {lean}`q` uses the other side of the second arc. The two new
+crossings are {lean}`(Fin.last n).castSucc`, whose slots $`0` and $`1` are joined to {lean}`p` and
+{lean}`q`, and {lean}`Fin.last (n + 1)`, whose slots $`3` and $`2` are joined to the other ends
+{lean}`D.edgePair.val p` and {lean}`D.edgePair.val q` of the two arcs. Slot $`2` of the first new
+crossing is joined to slot $`1` of the second along the first strand, and slot $`3` to slot $`0`
+along the second. The over-pair indicators of the two new crossings are {lean}`b` and {lean}`!b`:
+with {lean}`b = false` the strand through {lean}`p` is over at both, with {lean}`b = true` the
+strand through {lean}`q`. -/
 def insertClasp (D : PDCode n) (p q : Fin (4 * n)) (b : Bool) (hqp : q ≠ p)
     (hqe : q ≠ D.edgePair.val p) : PDCode (n + 2) where
   halfEdge := (halfEdgeTwoSuccEquiv n).permCongr (Perm.sumCongr (Perm.sumCongr D.halfEdge 1) 1)
@@ -530,13 +546,13 @@ variable (D : PDCode n) (p q : Fin (4 * n)) (b : Bool) (hqp : q ≠ p) (hqe : q 
     (D.insertClasp p q b hqp hqe).overPair i.castSucc.castSucc = D.overPair i := by
   simp [insertClasp]
 
-/-- The over-pair indicator of the first new crossing is `b`. -/
+/-- The over-pair indicator of the first new crossing is {lean}`b`. -/
 @[simp] theorem insertClasp_overPair_castSucc_last :
     (D.insertClasp p q b hqp hqe).overPair (Fin.last n).castSucc = b := by
   simp [insertClasp]
 
-/-- The over-pair indicator of the second new crossing is `!b`, so the same strand is over at both
-new crossings. -/
+/-- The over-pair indicator of the second new crossing is {lean}`!b`, so the same strand is over at
+both new crossings. -/
 @[simp] theorem insertClasp_overPair_last :
     (D.insertClasp p q b hqp hqe).overPair (Fin.last (n + 1)) = !b := by
   simp [insertClasp]
@@ -558,7 +574,7 @@ private theorem insertClasp_edgePair_apply (y : (Fin (4 * n) ⊕ Fin 4) ⊕ Fin 
   rw [insertClasp_edgePair_val, Equiv.permCongr_apply, Equiv.symm_apply_apply,
     claspMatching_val_apply]
 
-/-- Slot `0` of the first new crossing is joined to the half-edge `p`. -/
+/-- Slot $`0` of the first new crossing is joined to the half-edge {lean}`p`. -/
 @[simp] theorem insertClasp_edgePair_inl_inr_zero :
     (D.insertClasp p q b hqp hqe).edgePair.val
         (halfEdgeSuccEquiv (n + 1) (.inl (halfEdgeSuccEquiv n (.inr 0)))) =
@@ -566,7 +582,7 @@ private theorem insertClasp_edgePair_apply (y : (Fin (4 * n) ⊕ Fin 4) ⊕ Fin 
   rw [← halfEdgeTwoSuccEquiv_inl_inr, insertClasp_edgePair_apply]
   rfl
 
-/-- Slot `1` of the first new crossing is joined to the half-edge `q`. -/
+/-- Slot $`1` of the first new crossing is joined to the half-edge {lean}`q`. -/
 @[simp] theorem insertClasp_edgePair_inl_inr_one :
     (D.insertClasp p q b hqp hqe).edgePair.val
         (halfEdgeSuccEquiv (n + 1) (.inl (halfEdgeSuccEquiv n (.inr 1)))) =
@@ -574,8 +590,8 @@ private theorem insertClasp_edgePair_apply (y : (Fin (4 * n) ⊕ Fin 4) ⊕ Fin 
   rw [← halfEdgeTwoSuccEquiv_inl_inr, insertClasp_edgePair_apply]
   rfl
 
-/-- Slot `2` of the first new crossing is joined to slot `1` of the second, along the strand
-through `p`. -/
+/-- Slot $`2` of the first new crossing is joined to slot $`1` of the second, along the strand
+through {lean}`p`. -/
 @[simp] theorem insertClasp_edgePair_inl_inr_two :
     (D.insertClasp p q b hqp hqe).edgePair.val
         (halfEdgeSuccEquiv (n + 1) (.inl (halfEdgeSuccEquiv n (.inr 2)))) =
@@ -583,8 +599,8 @@ through `p`. -/
   rw [← halfEdgeTwoSuccEquiv_inl_inr, insertClasp_edgePair_apply]
   rfl
 
-/-- Slot `3` of the first new crossing is joined to slot `0` of the second, along the strand
-through `q`. -/
+/-- Slot $`3` of the first new crossing is joined to slot $`0` of the second, along the strand
+through {lean}`q`. -/
 @[simp] theorem insertClasp_edgePair_inl_inr_three :
     (D.insertClasp p q b hqp hqe).edgePair.val
         (halfEdgeSuccEquiv (n + 1) (.inl (halfEdgeSuccEquiv n (.inr 3)))) =
@@ -592,35 +608,35 @@ through `q`. -/
   rw [← halfEdgeTwoSuccEquiv_inl_inr, insertClasp_edgePair_apply]
   rfl
 
-/-- Slot `0` of the second new crossing is joined to slot `3` of the first. -/
+/-- Slot $`0` of the second new crossing is joined to slot $`3` of the first. -/
 @[simp] theorem insertClasp_edgePair_inr_zero :
     (D.insertClasp p q b hqp hqe).edgePair.val (halfEdgeSuccEquiv (n + 1) (.inr 0)) =
       halfEdgeSuccEquiv (n + 1) (.inl (halfEdgeSuccEquiv n (.inr 3))) := by
   rw [← halfEdgeTwoSuccEquiv_inr, insertClasp_edgePair_apply]
   rfl
 
-/-- Slot `1` of the second new crossing is joined to slot `2` of the first. -/
+/-- Slot $`1` of the second new crossing is joined to slot $`2` of the first. -/
 @[simp] theorem insertClasp_edgePair_inr_one :
     (D.insertClasp p q b hqp hqe).edgePair.val (halfEdgeSuccEquiv (n + 1) (.inr 1)) =
       halfEdgeSuccEquiv (n + 1) (.inl (halfEdgeSuccEquiv n (.inr 2))) := by
   rw [← halfEdgeTwoSuccEquiv_inr, insertClasp_edgePair_apply]
   rfl
 
-/-- Slot `2` of the second new crossing is joined to the other end of the arc at `q`. -/
+/-- Slot $`2` of the second new crossing is joined to the other end of the arc at {lean}`q`. -/
 @[simp] theorem insertClasp_edgePair_inr_two :
     (D.insertClasp p q b hqp hqe).edgePair.val (halfEdgeSuccEquiv (n + 1) (.inr 2)) =
       halfEdgeSuccEquiv (n + 1) (.inl (halfEdgeSuccEquiv n (.inl (D.edgePair.val q)))) := by
   rw [← halfEdgeTwoSuccEquiv_inr, insertClasp_edgePair_apply]
   rfl
 
-/-- Slot `3` of the second new crossing is joined to the other end of the arc at `p`. -/
+/-- Slot $`3` of the second new crossing is joined to the other end of the arc at {lean}`p`. -/
 @[simp] theorem insertClasp_edgePair_inr_three :
     (D.insertClasp p q b hqp hqe).edgePair.val (halfEdgeSuccEquiv (n + 1) (.inr 3)) =
       halfEdgeSuccEquiv (n + 1) (.inl (halfEdgeSuccEquiv n (.inl (D.edgePair.val p)))) := by
   rw [← halfEdgeTwoSuccEquiv_inr, insertClasp_edgePair_apply]
   rfl
 
-/-- The half-edge `p` is joined to slot `0` of the first new crossing. -/
+/-- The half-edge {lean}`p` is joined to slot $`0` of the first new crossing. -/
 @[simp] theorem insertClasp_edgePair_inl_inl_self :
     (D.insertClasp p q b hqp hqe).edgePair.val
         (halfEdgeSuccEquiv (n + 1) (.inl (halfEdgeSuccEquiv n (.inl p)))) =
@@ -628,7 +644,7 @@ through `q`. -/
   rw [← halfEdgeTwoSuccEquiv_inl_inl, insertClasp_edgePair_apply, claspFun_self]
   rfl
 
-/-- The half-edge `q` is joined to slot `1` of the first new crossing. -/
+/-- The half-edge {lean}`q` is joined to slot $`1` of the first new crossing. -/
 @[simp] theorem insertClasp_edgePair_inl_inl_right :
     (D.insertClasp p q b hqp hqe).edgePair.val
         (halfEdgeSuccEquiv (n + 1) (.inl (halfEdgeSuccEquiv n (.inl q)))) =
@@ -636,7 +652,7 @@ through `q`. -/
   rw [← halfEdgeTwoSuccEquiv_inl_inl, insertClasp_edgePair_apply, claspFun_right hqp hqe]
   rfl
 
-/-- The other end of the arc at `p` is joined to slot `3` of the second new crossing. -/
+/-- The other end of the arc at {lean}`p` is joined to slot $`3` of the second new crossing. -/
 @[simp] theorem insertClasp_edgePair_inl_inl_apply_self :
     (D.insertClasp p q b hqp hqe).edgePair.val
         (halfEdgeSuccEquiv (n + 1) (.inl (halfEdgeSuccEquiv n (.inl (D.edgePair.val p))))) =
@@ -645,7 +661,7 @@ through `q`. -/
     claspFun_apply_self D.edgePair.prop]
   rfl
 
-/-- The other end of the arc at `q` is joined to slot `2` of the second new crossing. -/
+/-- The other end of the arc at {lean}`q` is joined to slot $`2` of the second new crossing. -/
 @[simp] theorem insertClasp_edgePair_inl_inl_apply_right :
     (D.insertClasp p q b hqp hqe).edgePair.val
         (halfEdgeSuccEquiv (n + 1) (.inl (halfEdgeSuccEquiv n (.inl (D.edgePair.val q))))) =
@@ -788,12 +804,12 @@ private theorem one_le_orbitCount_reconnect_div_two_add (s : Fin n → Bool) :
     (D.edgePair.reconnect p q).prop
   omega
 
-/-- **Circles after clasp insertion.** A state of the new code whose choices at the
-two new crossings smooth them back into the two cut arcs leaves as many circles as its restriction
-to the old crossings. Every other state leaves the circles of the old state with the cut arcs
-reconnected, `p` to `q` and the other end of one to the other end of the other
-(`TauCeti.PerfectMatching.reconnect`), one more when it also cuts off the circle through the two
-short arcs of the clasp. -/
+/-- *Circles after clasp insertion.* A state of the new code whose choices at the two new crossings
+smooth them back into the two cut arcs leaves as many circles as its restriction to the old
+crossings. Every other state leaves the circles of the old state with the cut arcs reconnected,
+{lean}`p` to {lean}`q` and the other end of one to the other end of the other
+({name}`TauCeti.PerfectMatching.reconnect`), one more when it also cuts off the circle through the
+two short arcs of the clasp. -/
 theorem stateLoopCount_insertClasp (s : Fin (n + 2) → Bool) :
     (D.insertClasp p q b hqp hqe).stateLoopCount s =
       if (s (Fin.last n).castSucc == b) = false ∧ (s (Fin.last (n + 1)) == !b) = false then
@@ -814,14 +830,14 @@ theorem stateLoopCount_insertClasp (s : Fin (n + 2) → Bool) :
   split_ifs <;> simp_all [stateLoopCount_def, statePerm_def]
   omega
 
-/-- **Algebraic clasp insertion keeps the number of components.** -/
+/-- *Algebraic clasp insertion keeps the number of components.* -/
 @[simp] theorem crossingComponentCount_insertClasp :
     (D.insertClasp p q b hqp hqe).crossingComponentCount = D.crossingComponentCount := by
   rw [crossingComponentCount_def, crossingComponentCount_def, componentPerm_def,
     componentPerm_def, crossingTurn_insertClasp, insertClasp_edgePair_val,
     ← Equiv.permCongr_mul, Equiv.orbitCount_permCongr, orbitCount_opposite_mul_claspMatching]
 
-/-- **The Kauffman bracket is invariant under algebraic clasp insertion.** -/
+/-- *The Kauffman bracket is invariant under algebraic clasp insertion.* -/
 @[simp] theorem kauffmanBracket_insertClasp {R : Type*} [CommRing R] (a : Rˣ) :
     (D.insertClasp p q b hqp hqe).kauffmanBracket a = D.kauffmanBracket a := by
   -- Split each state of the new code into a state of the old code and the choices at the two
@@ -864,9 +880,9 @@ private theorem faceCount_insertClasp_eq_ite
     orbitCount_finRotate_mul_claspMatching,
     faceCount_eq_orbitCount_crossingRotation_mul_edgePair]
 
-/-- **Clasp insertion inside a face adds two faces.** When the face at the far end
-`D.edgePair.val p` of the arc ending at `p` is the face at `q`, the clasp can be drawn inside that
-face: it cuts the face in two and adds the bigon between its two crossings. -/
+/-- *Clasp insertion inside a face adds two faces.* When the face at the far end
+{lean}`D.edgePair.val p` of the arc ending at {lean}`p` is the face at {lean}`q`, the clasp can be
+drawn inside that face: it cuts the face in two and adds the bigon between its two crossings. -/
 theorem faceCount_insertClasp_of_face_eq (hface : D.face (D.edgePair.val p) = D.face q) :
     (D.insertClasp p q b hqp hqe).faceCount = D.faceCount + 2 := by
   classical
@@ -874,9 +890,9 @@ theorem faceCount_insertClasp_of_face_eq (hface : D.face (D.edgePair.val p) = D.
     rwa [D.sameCycle_crossingRotation_mul_edgePair_iff, D.edgePair.prop.apply_apply]
   simp only [faceCount_insertClasp_eq_ite, h, ↓reduceIte]
 
-/-- When the face at the far end `D.edgePair.val p` of the arc ending at `p` is not the face at
-`q`, inserting the clasp joins two faces into one, which the bigon between the two new crossings
-makes up for: the number of faces is unchanged. -/
+/-- When the face at the far end {lean}`D.edgePair.val p` of the arc ending at {lean}`p` is not the
+face at {lean}`q`, inserting the clasp joins two faces into one, which the bigon between the two new
+crossings makes up for: the number of faces is unchanged. -/
 theorem faceCount_insertClasp_of_face_ne (hface : D.face (D.edgePair.val p) ≠ D.face q) :
     (D.insertClasp p q b hqp hqe).faceCount = D.faceCount := by
   classical
@@ -967,8 +983,8 @@ private theorem claspOrbit_inl_inl_edgePair (x : Fin (4 * n)) :
     have h := claspOrbit_claspFun D p q b hqp hqe (.inl (.inl x))
     rwa [claspFun_of_ne hxp hxe hxq hxe'] at h
 
-/-- The connected component of `D` containing an old half-edge, or that of `p` for a slot of a
-new crossing. -/
+/-- The connected component of {lean}`D` containing an old half-edge, or that of {lean}`p` for a
+slot of a new crossing. -/
 private def oldOrbit : (Fin (4 * n) ⊕ Fin 4) ⊕ Fin 4 → D.toPermutationTriple.MonodromyOrbit :=
   Sum.elim (Sum.elim (Quotient.mk _) fun _ => Quotient.mk _ p) fun _ => Quotient.mk _ p
 
@@ -1067,7 +1083,7 @@ private theorem claspComponentLift_map {β : Type*}
   induction c using Quotient.ind
   simp [claspComponentMap, claspComponentLift, claspOrbit, oldOrbit_inl_inl]
 
-/-- **Clasp insertion keeps the connected components** of the underlying graph when the two cut
+/-- *Clasp insertion keeps the connected components* of the underlying graph when the two cut
 arcs already lie in one component. -/
 theorem card_monodromyOrbit_insertClasp
     (hpq : q ∈ MulAction.orbit D.toPermutationTriple.monodromyGroup p) :
@@ -1113,9 +1129,10 @@ theorem card_monodromyOrbit_insertClasp_add_one_of_not_mem_orbit
   rw [← Nat.card_congr e, ← Finite.card_option]
   exact Nat.card_congr (Equiv.optionSubtypeNe Q)
 
-/-- **Clasp insertion inside a face keeps planarity.** When the face at the far end
-`D.edgePair.val p` of the arc ending at `p` is the face at `q`, the clasp insertion is the second
-Reidemeister move drawn inside that face, and the new code is planar exactly when `D` is. -/
+/-- *Clasp insertion inside a face keeps planarity.* When the face at the far end
+{lean}`D.edgePair.val p` of the arc ending at {lean}`p` is the face at {lean}`q`, the clasp
+insertion is the second Reidemeister move drawn inside that face, and the new code is planar exactly
+when {lean}`D` is. -/
 theorem isPlanar_insertClasp_iff (hface : D.face (D.edgePair.val p) = D.face q) :
     (D.insertClasp p q b hqp hqe).IsPlanar ↔ D.IsPlanar := by
   rw [isPlanar_iff_faceCount_eq, isPlanar_iff_faceCount_eq,
@@ -1123,9 +1140,10 @@ theorem isPlanar_insertClasp_iff (hface : D.face (D.edgePair.val p) = D.face q) 
     card_monodromyOrbit_insertClasp D p q b hqp hqe (D.mem_orbit_of_face_edgePair_eq_face hface)]
   omega
 
-/-- **The face condition is necessary.** When the two cut arcs lie in one connected component of
-the underlying graph but the face at the far end `D.edgePair.val p` of the arc ending at `p` is not
-the face at `q`, the clasp cannot be drawn in the plane: the new code is never planar. -/
+/-- *The face condition is necessary.* When the two cut arcs lie in one connected component of the
+underlying graph but the face at the far end {lean}`D.edgePair.val p` of the arc ending at {lean}`p`
+is not the face at {lean}`q`, the clasp cannot be drawn in the plane: the new code is never planar.
+-/
 theorem not_isPlanar_insertClasp_of_face_ne (hface : D.face (D.edgePair.val p) ≠ D.face q)
     (hpq : q ∈ MulAction.orbit D.toPermutationTriple.monodromyGroup p) :
     ¬ (D.insertClasp p q b hqp hqe).IsPlanar := by

@@ -9,50 +9,62 @@ public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.Dual.BaseChange
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import TauCeti.LinearAlgebra.BilinearForm.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual of a bilinear form
 
-A nondegenerate bilinear form `Q` on a finite-dimensional vector space `V` identifies `V` with its
-dual by `Q♭ : x ↦ Q(x, ·)` (Mathlib's `LinearMap.BilinForm.toDual`). Transporting `Q` along `Q♭`
-gives the **dual form** `Q^∨(ξ, η) = Q(Q♭⁻¹ ξ, Q♭⁻¹ η)` on `Module.Dual K V`
-(`LinearMap.BilinForm.dualForm`). It is nondegenerate, alternating when `Q` is, and
-`(c Q)^∨ = c⁻¹ Q^∨`.
+A nondegenerate bilinear form $`Q` on a finite-dimensional vector space $`V` identifies $`V` with
+its dual by $`Q^\flat : x \mapsto Q(x, \cdot)` (Mathlib's {name}`LinearMap.BilinForm.toDual`).
+Transporting $`Q` along $`Q^\flat` gives the *dual form*
+$`Q^\vee(\xi, \eta) = Q((Q^\flat)^{-1} \xi, (Q^\flat)^{-1} \eta)` on {name}`Module.Dual` $`K` $`V`
+({forward}`LinearMap.BilinForm.dualForm`). It is nondegenerate, alternating when $`Q` is, and
+$`(c Q)^\vee = c^{-1} Q^\vee`.
 
-For a lattice the dual form need not be integral. Let `Q` be a bilinear form on an `R`-module `Λ`
-whose map `Q♭ : Λ → Hom(Λ, R)` is injective, and let `a ∈ R` kill the cokernel of `Q♭`, so that
-`a η = Q♭ y_η` for a unique `y_η`. Then `(ξ, η) ↦ ξ(y_η)` is an integral form on `Hom(Λ, R)`
-(`LinearMap.BilinForm.scaledDualForm`). For a base change `j : Λ → V` to a field `K`, it is
-`a Q^∨` on the image of `Hom(Λ, R)` in `Module.Dual K V`
-(`LinearMap.BilinForm.algebraMap_scaledDualForm`). For `R = ℤ` one may take for `a` the exponent
-`e` of the finite group `Hom(Λ, ℤ)/Q♭(Λ)`, so `e Q^∨` is integral on `Hom(Λ, ℤ)`. When `Q` is
-principal (a perfect pairing) one may take `a = 1`: `Q^∨` itself is integral, and it is perfect
-(`LinearMap.BilinForm.isPerfPair_scaledDualForm_one`).
+For a lattice the dual form need not be integral. Let $`Q` be a bilinear form on an $`R`-module
+$`\Lambda` whose map $`Q^\flat : \Lambda \to \operatorname{Hom}(\Lambda, R)` is injective, and let
+$`a \in R` kill the cokernel of $`Q^\flat`, so that $`a \eta = Q^\flat y_{\eta}` for a unique
+$`y_{\eta}`. Then $`(\xi, \eta) \mapsto \xi(y_{\eta})` is an integral form on
+$`\operatorname{Hom}(\Lambda, R)` ({forward}`LinearMap.BilinForm.scaledDualForm`). For a base change
+$`j : \Lambda \to V` to a field $`K`, it is $`a Q^\vee` on the image of
+$`\operatorname{Hom}(\Lambda, R)` in {name}`Module.Dual` $`K` $`V`
+({forward}`LinearMap.BilinForm.algebraMap_scaledDualForm`). For $`R = \mathbb{Z}` one may take for
+$`a` the exponent $`e` of the finite group
+$`\operatorname{Hom}(\Lambda, \mathbb{Z})/Q^\flat(\Lambda)`, so $`e Q^\vee` is integral on
+$`\operatorname{Hom}(\Lambda, \mathbb{Z})`. When $`Q` is principal (a perfect pairing) one may take
+$`a = 1`: $`Q^\vee` itself is integral, and it is perfect
+({forward}`LinearMap.BilinForm.isPerfPair_scaledDualForm_one`).
 
-For `E = 2 E₀` with `E₀` the standard principal alternating form on `ℤ²`, the dual form takes the
-value `1/2`, so it is not integral; here `e = 2`, and `2 E^∨ = E₀^∨` is principal
-(`TauCeti.DualFormExamples.dualForm_E_eq_half`, `TauCeti.DualFormExamples.scaledDualForm_E_eq`).
+For $`E = 2 E_0` with $`E_0` the standard principal alternating form on $`\mathbb{Z}^2`, the dual
+form takes the value $`1/2`, so it is not integral; here $`e = 2`, and $`2 E^\vee = E_0^\vee` is
+principal
+({name (scope := "TauCeti.Examples.LinearAlgebra.BilinearForm.DualForm")}`TauCeti.DualFormExamples.dualForm_E_eq_half`,
+{name (scope := "TauCeti.Examples.LinearAlgebra.BilinearForm.DualForm")}`TauCeti.DualFormExamples.scaledDualForm_E_eq`).
 
 ## Main definitions
 
-* `LinearMap.BilinForm.dualForm`: the dual form `Q^∨` of a nondegenerate form on a vector space.
-* `LinearMap.BilinForm.scaledDualForm`: the integral form `a Q^∨` on `Hom(Λ, R)`, for `a` killing
-  the cokernel of `Q♭`.
+* {forward}`LinearMap.BilinForm.dualForm`: the dual form $`Q^\vee` of a nondegenerate form on a
+  vector space.
+* {forward}`LinearMap.BilinForm.scaledDualForm`: the integral form $`a Q^\vee` on
+  $`\operatorname{Hom}(\Lambda, R)`, for $`a` killing the cokernel of $`Q^\flat`.
 
 ## Main results
 
-* `LinearMap.BilinForm.dualForm_toDual_toDual`: `Q^∨(Q♭ x, Q♭ y) = Q(x, y)`.
-* `LinearMap.BilinForm.comp_scaledDualPreimage`: `Q` pulls back along `η ↦ y_η` to `a` times
-  the integral form `a Q^∨`.
-* `LinearMap.BilinForm.algebraMap_scaledDualForm`: `a Q^∨` restricts to the integral form.
-* `LinearMap.BilinForm.isPerfPair_scaledDualForm_one`: the dual form of a principal form is
+* {forward}`LinearMap.BilinForm.dualForm_toDual_toDual`: $`Q^\vee(Q^\flat x, Q^\flat y) = Q(x, y)`.
+* {forward}`LinearMap.BilinForm.comp_scaledDualPreimage`: $`Q` pulls back along
+  $`\eta \mapsto y_{\eta}` to $`a` times the integral form $`a Q^\vee`.
+* {forward}`LinearMap.BilinForm.algebraMap_scaledDualForm`: $`a Q^\vee` restricts to the integral
+  form.
+* {forward}`LinearMap.BilinForm.isPerfPair_scaledDualForm_one`: the dual form of a principal form is
   integral and principal.
 
 ## References
 
-* Stanford VIGRE notes, *Complex theory of abelian varieties* (2004), Definitions 1.13–1.14 and
-  Lemma 1.16, pp. 5–6, <https://math.stanford.edu/~conrad/vigregroup/vigre04/abvaran.pdf>: the
-  dual form `Q^∨` and the integral rescaling `e Q^∨`.
+* Stanford VIGRE notes, _Complex theory of abelian varieties_ (2004), Definitions 1.13–1.14 and
+  Lemma 1.16, pp. 5–6, {url}`https://math.stanford.edu/~conrad/vigregroup/vigre04/abvaran.pdf`: the
+  dual form $`Q^\vee` and the integral rescaling $`e Q^\vee`.
 -/
 
 public section
@@ -67,33 +79,34 @@ section Field
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- The **dual form** `Q^∨(ξ, η) = Q(Q♭⁻¹ ξ, Q♭⁻¹ η)` of a nondegenerate bilinear form `Q` on a
-finite-dimensional vector space `V`: the transport of `Q` to `Module.Dual K V` along
-`Q♭ : x ↦ Q(x, ·)`. -/
+/-- The *dual form* $`Q^\vee(\xi, \eta) = Q((Q^\flat)^{-1} \xi, (Q^\flat)^{-1} \eta)` of a
+nondegenerate bilinear form {lean}`Q` on a finite-dimensional vector space {lean}`V`: the transport
+of {lean}`Q` to {lean}`Module.Dual K V` along $`Q^\flat : x \mapsto Q(x, \cdot)`. -/
 noncomputable def dualForm (Q : LinearMap.BilinForm K V) (hQ : Q.Nondegenerate) :
     LinearMap.BilinForm K (Dual K V) :=
   congr (Q.toDual hQ) Q
 
 variable {Q : LinearMap.BilinForm K V} (hQ : Q.Nondegenerate)
 
-/-- The dual form evaluated through `Q♭⁻¹`. -/
+/-- The dual form evaluated through $`(Q^\flat)^{-1}`. -/
 theorem dualForm_apply (ξ η : Dual K V) :
     Q.dualForm hQ ξ η = Q ((Q.toDual hQ).symm ξ) ((Q.toDual hQ).symm η) :=
   (rfl)
 
-/-- `Q^∨(Q♭ x, Q♭ y) = Q(x, y)`: the dual form is the transport of `Q` along `Q♭`. -/
+/-- $`Q^\vee(Q^\flat x, Q^\flat y) = Q(x, y)`: the dual form is the transport of {lean}`Q` along
+$`Q^\flat`. -/
 @[simp]
 theorem dualForm_toDual_toDual (x y : V) :
     Q.dualForm hQ (Q.toDual hQ x) (Q.toDual hQ y) = Q x y := by
   simp [dualForm_apply]
 
-/-- `Q^∨(ξ, η) = ξ(Q♭⁻¹ η)`. -/
+/-- $`Q^\vee(\xi, \eta) = \xi((Q^\flat)^{-1} \eta)`. -/
 theorem dualForm_apply_eq (ξ η : Dual K V) :
     Q.dualForm hQ ξ η = ξ ((Q.toDual hQ).symm η) := by
   rw [dualForm_apply]
   exact apply_toDual_symm_apply ξ _
 
-/-- `Q^∨(ξ, Q♭ y) = ξ(y)`. -/
+/-- $`Q^\vee(\xi, Q^\flat y) = \xi(y)`. -/
 theorem dualForm_apply_toDual_right (ξ : Dual K V) (y : V) :
     Q.dualForm hQ ξ (Q.toDual hQ y) = ξ y := by
   rw [dualForm_apply_eq, LinearEquiv.symm_apply_apply]
@@ -110,7 +123,7 @@ theorem IsAlt.dualForm (hQa : Q.IsAlt) : (Q.dualForm hQ).IsAlt :=
 theorem IsSymm.dualForm (hQs : Q.IsSymm) : (Q.dualForm hQ).IsSymm :=
   ⟨fun ξ η ↦ by rw [dualForm_apply, dualForm_apply, hQs.eq]⟩
 
-/-- `(c Q)^∨ = c⁻¹ Q^∨`. -/
+/-- $`(c Q)^\vee = c^{-1} Q^\vee`. -/
 theorem dualForm_smul {c : K} (hc : c ≠ 0) (hcQ : (c • Q).Nondegenerate) :
     (c • Q).dualForm hcQ = c⁻¹ • Q.dualForm hQ := by
   have h (y : V) : (c • Q).toDual hcQ (c⁻¹ • y) = Q.toDual hQ y := by
@@ -132,37 +145,40 @@ variable {R Λ : Type*} [CommRing R] [AddCommGroup Λ] [Module R Λ]
 variable (Q : LinearMap.BilinForm R Λ) (hQ : Function.Injective Q) (a : R)
   (ha : ∀ η : Dual R Λ, a • η ∈ LinearMap.range Q)
 
-/-- For `a` killing the cokernel of the injective map `Q♭ : Λ → Hom(Λ, R)`, the map
-`η ↦ y_η` with `Q♭ y_η = a η`. -/
+/-- For {lean}`a` killing the cokernel of the injective map
+$`Q^\flat : \Lambda \to \operatorname{Hom}(\Lambda, R)`, the map $`\eta \mapsto y_{\eta}` with
+$`Q^\flat y_{\eta} = a \eta`. -/
 noncomputable def scaledDualPreimage : Dual R Λ →ₗ[R] Λ :=
   (LinearEquiv.ofInjective Q hQ).symm.toLinearMap ∘ₗ
     (a • LinearMap.id : Dual R Λ →ₗ[R] Dual R Λ).codRestrict (LinearMap.range Q) ha
 
-/-- `Q♭ y_η = a η`. -/
+/-- $`Q^\flat y_{\eta} = a \eta`. -/
 @[simp]
 theorem apply_scaledDualPreimage (η : Dual R Λ) : Q (Q.scaledDualPreimage hQ a ha η) = a • η := by
   simp [scaledDualPreimage]
 
-/-- The **integral form `a Q^∨`** on `Hom(Λ, R)`: for `a` killing the cokernel of the injective
-map `Q♭ : Λ → Hom(Λ, R)`, it sends `(ξ, η)` to `ξ(y_η)`, where `Q♭ y_η = a η`. For `R = ℤ` and
-`a` the exponent of the cokernel this is the integral polarizing form `e Q^∨` of the Stanford VIGRE
-notes, Lemma 1.16 (see the module docstring); for `Q` principal and `a = 1` it is the dual form
-itself. -/
+/-- The *integral form $`a Q^\vee`* on $`\operatorname{Hom}(\Lambda, R)`: for {lean}`a` killing the
+cokernel of the injective map $`Q^\flat : \Lambda \to \operatorname{Hom}(\Lambda, R)`, it sends
+$`(\xi, \eta)` to $`\xi(y_{\eta})`, where $`Q^\flat y_{\eta} = a \eta`. For $`R = \mathbb{Z}` and
+{lean}`a` the exponent of the cokernel this is the integral polarizing form $`e Q^\vee` of the
+Stanford VIGRE notes, Lemma 1.16 (see the module docstring); for {lean}`Q` principal and $`a = 1` it
+is the dual form itself. -/
 noncomputable def scaledDualForm : LinearMap.BilinForm R (Dual R Λ) :=
   (LinearMap.applyₗ (R := R) (M := Λ) (M₂ := R)).flip.compl₂ (Q.scaledDualPreimage hQ a ha)
 
-/-- `a Q^∨(ξ, η) = ξ(y_η)`. -/
+/-- $`a Q^\vee(\xi, \eta) = \xi(y_{\eta})`. -/
 theorem scaledDualForm_apply (ξ η : Dual R Λ) :
     Q.scaledDualForm hQ a ha ξ η = ξ (Q.scaledDualPreimage hQ a ha η) :=
   (rfl)
 
-/-- `y_η` is characterized by `Q♭ y_η = a η`. -/
+/-- $`y_{\eta}` is characterized by $`Q^\flat y_{\eta} = a \eta`. -/
 theorem scaledDualPreimage_eq_iff (η : Dual R Λ) (y : Λ) :
     Q.scaledDualPreimage hQ a ha η = y ↔ Q y = a • η :=
   ⟨fun h ↦ h ▸ Q.apply_scaledDualPreimage hQ a ha η,
     fun h ↦ hQ (by rw [apply_scaledDualPreimage, h])⟩
 
-/-- On `Hom(Λ, R)`, the integral form `a Q^∨` is `(ξ, Q♭ y) ↦ a ξ(y)`. -/
+/-- On $`\operatorname{Hom}(\Lambda, R)`, the integral form $`a Q^\vee` is
+$`(\xi, Q^\flat y) \mapsto a \xi(y)`. -/
 @[simp]
 theorem scaledDualForm_apply_right (ξ : Dual R Λ) (y : Λ) :
     Q.scaledDualForm hQ a ha ξ (Q y) = a * ξ y := by
@@ -170,32 +186,35 @@ theorem scaledDualForm_apply_right (ξ : Dual R Λ) (y : Λ) :
     (Q.scaledDualPreimage_eq_iff hQ a ha _ _).mpr (by rw [map_smul])
   rw [scaledDualForm_apply, hpre, map_smul, smul_eq_mul]
 
-/-- `Q` pulled back along `η ↦ y_η` is `a` times the integral form `a Q^∨`:
-`Q(y_ξ, y_η) = a ξ(y_η)`. -/
+/-- {lean}`Q` pulled back along $`\eta \mapsto y_{\eta}` is {lean}`a` times the integral form
+$`a Q^\vee`: $`Q(y_{\xi}, y_{\eta}) = a \xi(y_{\eta})`. -/
 theorem comp_scaledDualPreimage :
     Q.comp (Q.scaledDualPreimage hQ a ha) (Q.scaledDualPreimage hQ a ha) =
       a • Q.scaledDualForm hQ a ha := by
   ext ξ η
   simp [scaledDualForm_apply]
 
-/-- When `Q♭ : Λ → Hom(Λ, R)` is a perfect pairing, `1` kills its cokernel. -/
+/-- When $`Q^\flat : \Lambda \to \operatorname{Hom}(\Lambda, R)` is a perfect pairing, $`1` kills
+its cokernel. -/
 theorem one_smul_mem_range_of_isPerfPair [Q.IsPerfPair] (η : Dual R Λ) :
     (1 : R) • η ∈ LinearMap.range Q :=
   LinearMap.mem_range.mpr ⟨Q.toPerfPair.symm ((1 : R) • η), by simp⟩
 
 include ha in
-/-- If `a` kills the cokernel of `Q♭`, it kills the cokernel of `(-Q)♭`. -/
+/-- If {lean}`a` kills the cokernel of $`Q^\flat`, it kills the cokernel of $`(-Q)^\flat`. -/
 theorem smul_mem_range_neg (η : Dual R Λ) : a • η ∈ LinearMap.range (-Q) := by
   simpa [LinearMap.range_neg] using ha η
 
-/-- When `Q♭ : Λ → Hom(Λ, R)` is a perfect pairing, `1` kills the cokernel of `(-Q)♭`. -/
+/-- When $`Q^\flat : \Lambda \to \operatorname{Hom}(\Lambda, R)` is a perfect pairing, $`1` kills
+the cokernel of $`(-Q)^\flat`. -/
 theorem one_smul_mem_range_neg_of_isPerfPair [Q.IsPerfPair] (η : Dual R Λ) :
     (1 : R) • η ∈ LinearMap.range (-Q) :=
   Q.smul_mem_range_neg 1 Q.one_smul_mem_range_of_isPerfPair η
 
-/-- **The dual of a principal form is principal.** If `Q♭ : Λ → Hom(Λ, R)` is bijective, the
-integral dual form `Q^∨` (the case `a = 1`) is the transport of `Q` along `Q♭`, hence a perfect
-pairing on `Hom(Λ, R)`. -/
+/-- *The dual of a principal form is principal.* If
+$`Q^\flat : \Lambda \to \operatorname{Hom}(\Lambda, R)` is bijective, the integral dual form
+$`Q^\vee` (the case $`a = 1`) is the transport of {lean}`Q` along $`Q^\flat`, hence a perfect
+pairing on $`\operatorname{Hom}(\Lambda, R)`. -/
 theorem isPerfPair_scaledDualForm_one [Q.IsPerfPair] :
     (Q.scaledDualForm (IsPerfPair.bijective_left Q).injective 1
       Q.one_smul_mem_range_of_isPerfPair).IsPerfPair := by
@@ -211,15 +230,16 @@ variable {K V : Type*} [Field K] [Algebra R K] [AddCommGroup V] [Module K V] [Mo
   [IsScalarTower R K V] [FiniteDimensional K V] {j : Λ →ₗ[R] V} (hj : IsBaseChange K j)
   (hQK : (hj.bilinForm Q).Nondegenerate)
 
-/-- `Q♭` of the base change, on the image of `Λ`, is the base change of `Q♭`. -/
+/-- $`Q^\flat` of the base change, on the image of {lean}`Λ`, is the base change of $`Q^\flat`. -/
 @[simp]
 theorem toDual_isBaseChange_bilinForm_apply (y : Λ) :
     (hj.bilinForm Q).toDual hQK (j y) = hj.toDual (Q y) := by
   refine hj.algHom_ext _ _ fun z ↦ ?_
   rw [toDual_def, IsBaseChange.bilinForm_apply, IsBaseChange.toDual_comp_apply]
 
-/-- **`a Q^∨` is integral.** On the image of `Hom(Λ, R)` in `Module.Dual K V`, the dual form of the
-base change of `Q`, multiplied by `a`, is the integral form `scaledDualForm`. -/
+/-- *$`a Q^\vee` is integral.* On the image of $`\operatorname{Hom}(\Lambda, R)` in
+{lean}`Module.Dual K V`, the dual form of the base change of {lean}`Q`, multiplied by {lean}`a`, is
+the integral form {name}`scaledDualForm`. -/
 theorem algebraMap_scaledDualForm (ξ η : Dual R Λ) :
     algebraMap R K (Q.scaledDualForm hQ a ha ξ η) =
       algebraMap R K a * (hj.bilinForm Q).dualForm hQK (hj.toDual ξ) (hj.toDual η) := by

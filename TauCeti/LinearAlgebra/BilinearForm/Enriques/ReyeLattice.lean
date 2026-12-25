@@ -9,61 +9,77 @@ public import TauCeti.LinearAlgebra.BilinearForm.Enriques.IsotropicTenSequence
 public import TauCeti.LinearAlgebra.IntegralLattice.Examples
 public import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Sum
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The normal form `U ⊕ E₇(-1) ⊕ ⟨-2⟩` of the Reye lattice
+# The normal form $`U \oplus E_7(-1) \oplus \langle-2\rangle` of the Reye lattice
 
-Let `f₁, …, f₁₀, δ` be an isotropic 10-sequence for a `ℤ`-valued bilinear form `B`
-(`LinearMap.BilinForm.IsotropicTenSequence`), and let `R` be the Reye lattice spanned by the roots
-`β₀ = δ - f₁ - f₂ - f₃ - f₄` and `βᵢ = fᵢ - fᵢ₊₁`, whose intersection matrix is the negative of
-the Cartan matrix of the T246 diagram. This file proves that `R` is isometric to the orthogonal sum
-`U ⊕ E₇(-1) ⊕ ⟨-2⟩` of the hyperbolic plane, the `E₇` root lattice with its form negated and the
-rank-one lattice of norm `-2`, by an explicit isometry with an explicit inverse.
+Let $`f_1, \ldots, f_{10}, \delta` be an isotropic 10-sequence for a $`\mathbb{Z}`-valued bilinear
+form $`B` ({name}`LinearMap.BilinForm.IsotropicTenSequence`), and let $`R` be the Reye lattice
+spanned by the roots $`\beta_0 = \delta - f_1 - f_2 - f_3 - f_4` and $`\beta_i = f_i - f_{i+1}`,
+whose intersection matrix is the negative of the Cartan matrix of the T246 diagram. This file proves
+that $`R` is isometric to the orthogonal sum $`U \oplus E_7(-1) \oplus \langle-2\rangle` of the
+hyperbolic plane, the $`E_7` root lattice with its form negated and the rank-one lattice of norm
+$`-2`, by an explicit isometry with an explicit inverse.
 
 The decomposition is
 
-`R = ⟨u, v⟩ ⊕ ⟨β₀, …, β₆⟩ ⊕ ⟨r⟩`,
+$`R = \langle u, v\rangle \oplus \langle\beta_0, \ldots, \beta_6\rangle \oplus \langle r\rangle`,
 
 where
 
-* `u = f₉ + f₁₀ - δ` and `v = f₈ + f₁₀ - δ` (`reyeHyperbolic`) satisfy `u² = v² = 0` and
-  `u · v = 1`. The vector `u` is `2β₀ + β₁ + 2β₂ + 3β₃ + 4β₄ + 3β₅ + 2β₆ + β₇`, the null root of
-  the affine `E₇` diagram on the nodes `0, …, 7` (`reyeHyperbolic_zero_eq_sum`), and `v = u + β₈`;
-* the roots `β₀, …, β₆` span a copy of `E₇(-1)`: the nodes `0, …, 6` of T246 form the `E₇`
-  diagram with branch node `4`. In Bourbaki's numbering the simple roots are
-  `α₁, …, α₇ = β₆, β₀, β₅, β₄, β₃, β₂, β₁` (`reyeE₇Root`);
-* `r = δ - 2 f₁₀ = β₉ - u` is the root `LinearMap.BilinForm.IsotropicTenSequence.extraRoot`.
+* $`u = f_9 + f_{10} - \delta` and $`v = f_8 + f_{10} - \delta`
+  ({forward (full := LinearMap.BilinForm.IsotropicTenSequence.reyeHyperbolic)}`reyeHyperbolic`)
+  satisfy $`u^2 = v^2 = 0` and $`u \cdot v = 1`. The vector $`u` is
+  $`2\beta_0 + \beta_1 + 2\beta_2 + 3\beta_3 + 4\beta_4 + 3\beta_5 + 2\beta_6 + \beta_7`, the null
+  root of the affine $`E_7` diagram on the nodes $`0, \ldots, 7`
+  ({forward (full := LinearMap.BilinForm.IsotropicTenSequence.reyeHyperbolic_zero_eq_sum)}`reyeHyperbolic_zero_eq_sum`),
+  and $`v = u + \beta_8`;
+* the roots $`\beta_0, \ldots, \beta_6` span a copy of $`E_7(-1)`: the nodes $`0, \ldots, 6` of T246
+  form the $`E_7` diagram with branch node $`4`. In Bourbaki's numbering the simple roots are
+  $`\alpha_1, \ldots, \alpha_7 = \beta_6, \beta_0, \beta_5, \beta_4, \beta_3, \beta_2, \beta_1`
+  ({forward (full := LinearMap.BilinForm.IsotropicTenSequence.reyeE₇Root)}`reyeE₇Root`);
+* $`r = \delta - 2 f_{10} = \beta_9 - u` is the root
+  {name}`LinearMap.BilinForm.IsotropicTenSequence.extraRoot`.
 
 These ten vectors are orthogonal across the three groups, and they are obtained from the basis
-`β₀, …, β₉` by a unimodular change of coordinates: `β₇ = u - θ` for the highest root
-`θ = 2α₁ + 2α₂ + 3α₃ + 4α₄ + 3α₅ + 2α₆ + α₇` of `E₇`, `β₈ = v - u` and `β₉ = r + u`.
+$`\beta_0, \ldots, \beta_9` by a unimodular change of coordinates: $`\beta_7 = u - \theta` for the
+highest root
+$`\theta = 2\alpha_1 + 2\alpha_2 + 3\alpha_3 + 4\alpha_4 + 3\alpha_5 + 2\alpha_6 + \alpha_7` of
+$`E_7`, $`\beta_8 = v - u` and $`\beta_9 = r + u`.
 
-As in `LinearMap.BilinForm.IsotropicTenSequence`, no symmetry or nondegeneracy of `B` is assumed:
-every pairing is computed from the defining pairings of the `fᵢ`.
+As in {name}`LinearMap.BilinForm.IsotropicTenSequence`, no symmetry or nondegeneracy of $`B` is
+assumed: every pairing is computed from the defining pairings of the $`f_i`.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.IsotropicTenSequence.reyeHyperbolic`: the hyperbolic pair `u, v`.
-* `LinearMap.BilinForm.IsotropicTenSequence.reyeE₇Root`: the simple roots `β₀, …, β₆` of the `E₇`
-  sublattice, in Bourbaki's numbering.
-* `LinearMap.BilinForm.IsotropicTenSequence.reyeLatticeIsometry`: the isometry of `R` with
-  `U ⊕ E₇(-1) ⊕ ⟨-2⟩`.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeHyperbolic`: the hyperbolic pair $`u, v`.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeE₇Root`: the simple roots
+  $`\beta_0, \ldots, \beta_6` of the $`E_7` sublattice, in Bourbaki's numbering.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeLatticeIsometry`: the isometry of $`R` with
+  $`U \oplus E_7(-1) \oplus \langle-2\rangle`.
 
 ## Main results
 
-* `apply_reyeHyperbolic_reyeHyperbolic`, `apply_reyeE₇Root_reyeE₇Root`: the Gram matrices of the
-  two summands `U` and `E₇(-1)`.
-* `reyeLatticeIsometry_reyeBasis_reyeE₇`, `reyeLatticeIsometry_reyeBasis_seven`,
-  `reyeLatticeIsometry_reyeBasis_eight`, `reyeLatticeIsometry_reyeBasis_nine`: the image of each
-  root `βⱼ` in `U ⊕ E₇(-1) ⊕ ⟨-2⟩`.
-* `coe_reyeLatticeIsometry_symm_orthogonalSumInl` and its two analogues: the inverse sends the
-  standard basis of `U ⊕ E₇(-1) ⊕ ⟨-2⟩` to `u, v`, the simple roots of `E₇` and `r`.
+* {forward (full := LinearMap.BilinForm.IsotropicTenSequence.apply_reyeHyperbolic_reyeHyperbolic)}`apply_reyeHyperbolic_reyeHyperbolic`,
+  {forward (full := LinearMap.BilinForm.IsotropicTenSequence.apply_reyeE₇Root_reyeE₇Root)}`apply_reyeE₇Root_reyeE₇Root`:
+  the Gram matrices of the two summands $`U` and $`E_7(-1)`.
+* {forward (full := LinearMap.BilinForm.IsotropicTenSequence.reyeLatticeIsometry_reyeBasis_reyeE₇)}`reyeLatticeIsometry_reyeBasis_reyeE₇`,
+  {forward (full := LinearMap.BilinForm.IsotropicTenSequence.reyeLatticeIsometry_reyeBasis_seven)}`reyeLatticeIsometry_reyeBasis_seven`,
+  {forward (full := LinearMap.BilinForm.IsotropicTenSequence.reyeLatticeIsometry_reyeBasis_eight)}`reyeLatticeIsometry_reyeBasis_eight`,
+  {forward (full := LinearMap.BilinForm.IsotropicTenSequence.reyeLatticeIsometry_reyeBasis_nine)}`reyeLatticeIsometry_reyeBasis_nine`:
+  the image of each root $`\beta_j` in $`U \oplus E_7(-1) \oplus \langle-2\rangle`.
+* {forward (full := LinearMap.BilinForm.IsotropicTenSequence.coe_reyeLatticeIsometry_symm_orthogonalSumInl)}`coe_reyeLatticeIsometry_symm_orthogonalSumInl`
+  and its two analogues: the inverse sends the standard basis of
+  $`U \oplus E_7(-1) \oplus \langle-2\rangle` to $`u, v`, the simple roots of $`E_7` and $`r`.
 
 ## References
 
-* C. Peters, H. Sterk, *On K3 double planes covering Enriques surfaces*, Math. Ann. 376 (2020),
+* C. Peters, H. Sterk, _On K3 double planes covering Enriques surfaces_, Math. Ann. 376 (2020),
   1599–1628, Appendix A.2, Lemma A.5.
-* F. Cossec, I. Dolgachev, *On automorphisms of nodal Enriques surfaces*, Bull. Amer. Math. Soc.
+* F. Cossec, I. Dolgachev, _On automorphisms of nodal Enriques surfaces_, Bull. Amer. Math. Soc.
   12 (1985), 247–249.
 -/
 
@@ -77,19 +93,20 @@ variable {M : Type*} [AddCommGroup M] {B : LinearMap.BilinForm ℤ M} (s : Isotr
 
 /-! ### The hyperbolic pair -/
 
-/-- The hyperbolic pair `u = f₉ + f₁₀ - δ`, `v = f₈ + f₁₀ - δ` of the Reye lattice:
-`u² = v² = 0` and `u · v = 1` (`apply_reyeHyperbolic_reyeHyperbolic`). -/
+/-- The hyperbolic pair $`u = f_9 + f_{10} - \delta`, $`v = f_8 + f_{10} - \delta` of the Reye
+lattice: $`u^2 = v^2 = 0` and $`u \cdot v = 1` ({forward}`apply_reyeHyperbolic_reyeHyperbolic`). -/
 def reyeHyperbolic : Fin 2 → M :=
   ![s.f 8 + s.f 9 - s.δ, s.f 7 + s.f 9 - s.δ]
 
-/-- `u = f₉ + f₁₀ - δ`. -/
+/-- $`u = f_9 + f_{10} - \delta`. -/
 theorem reyeHyperbolic_zero : s.reyeHyperbolic 0 = s.f 8 + s.f 9 - s.δ := (rfl)
 
-/-- `v = f₈ + f₁₀ - δ`. -/
+/-- $`v = f_8 + f_{10} - \delta`. -/
 theorem reyeHyperbolic_one : s.reyeHyperbolic 1 = s.f 7 + s.f 9 - s.δ := (rfl)
 
-/-- `u = 2β₀ + β₁ + 2β₂ + 3β₃ + 4β₄ + 3β₅ + 2β₆ + β₇`: the vector `u` is the null root of the
-affine `E₇` diagram formed by the nodes `0, …, 7` of T246. -/
+/-- $`u = 2\beta_0 + \beta_1 + 2\beta_2 + 3\beta_3 + 4\beta_4 + 3\beta_5 + 2\beta_6 + \beta_7`: the
+vector $`u` is the null root of the affine $`E_7` diagram formed by the nodes $`0, \ldots, 7` of
+T246. -/
 theorem reyeHyperbolic_zero_eq_sum :
     s.reyeHyperbolic 0 =
       (2 : ℤ) • s.reyeRoot 0 + s.reyeRoot 1 + (2 : ℤ) • s.reyeRoot 2 + (3 : ℤ) • s.reyeRoot 3 +
@@ -102,12 +119,12 @@ theorem reyeHyperbolic_zero_eq_sum :
     reyeRoot_four, reyeRoot_five, reyeRoot_six, reyeRoot_seven]
   linear_combination (norm := module) (-1 : ℤ) • h
 
-/-- `v = u + β₈`. -/
+/-- $`v = u + \beta_8`. -/
 theorem reyeHyperbolic_one_eq_add : s.reyeHyperbolic 1 = s.reyeHyperbolic 0 + s.reyeRoot 8 := by
   rw [reyeHyperbolic_zero, reyeHyperbolic_one, reyeRoot_eight]
   abel
 
-/-- `r = β₉ - u`. -/
+/-- $`r = \beta_9 - u`. -/
 theorem extraRoot_eq_sub : s.extraRoot = s.reyeRoot 9 - s.reyeHyperbolic 0 := by
   rw [extraRoot_def, reyeHyperbolic_zero, reyeRoot_nine]
   module
@@ -122,17 +139,18 @@ theorem reyeHyperbolic_mem_reyeLattice (j : Fin 2) : s.reyeHyperbolic j ∈ s.re
   | 0 => exact h0
   | 1 => rw [reyeHyperbolic_one_eq_add]; exact add_mem h0 (s.reyeRoot_mem_reyeLattice 8)
 
-/-- The root `r` lies in the Reye lattice. -/
+/-- The root $`r` lies in the Reye lattice. -/
 theorem extraRoot_mem_reyeLattice : s.extraRoot ∈ s.reyeLattice := by
   rw [extraRoot_eq_sub]
   exact sub_mem (s.reyeRoot_mem_reyeLattice 9) (s.reyeHyperbolic_mem_reyeLattice 0)
 
-/-- The hyperbolic pair spans a hyperbolic plane: `u² = v² = 0` and `u · v = v · u = 1`. -/
+/-- The hyperbolic pair spans a hyperbolic plane: $`u^2 = v^2 = 0` and $`u \cdot v = v \cdot u = 1`.
+-/
 theorem apply_reyeHyperbolic_reyeHyperbolic (i j : Fin 2) :
     B (s.reyeHyperbolic i) (s.reyeHyperbolic j) = if i = j then 0 else 1 := by
   fin_cases i <;> fin_cases j <;> simp [reyeHyperbolic_zero, reyeHyperbolic_one, s.apply_f_f]
 
-/-- `βᵢ · u` is `1` for `i = 8` and `0` otherwise. -/
+/-- $`\beta_i \cdot u` is $`1` for $`i = 8` and $`0` otherwise. -/
 theorem apply_reyeRoot_reyeHyperbolic_zero (i : Fin 10) :
     B (s.reyeRoot i) (s.reyeHyperbolic 0) = if i = 8 then 1 else 0 := by
   cases i using Fin.cases with
@@ -142,7 +160,7 @@ theorem apply_reyeRoot_reyeHyperbolic_zero (i : Fin 10) :
       apply_f_δ]
     fin_cases i <;> simp [s.apply_f_f]
 
-/-- `u · βᵢ` is `1` for `i = 8` and `0` otherwise. -/
+/-- $`u \cdot \beta_i` is $`1` for $`i = 8` and $`0` otherwise. -/
 theorem apply_reyeHyperbolic_zero_reyeRoot (i : Fin 10) :
     B (s.reyeHyperbolic 0) (s.reyeRoot i) = if i = 8 then 1 else 0 := by
   cases i using Fin.cases with
@@ -152,7 +170,7 @@ theorem apply_reyeHyperbolic_zero_reyeRoot (i : Fin 10) :
       LinearMap.add_apply, apply_δ_f]
     fin_cases i <;> simp [s.apply_f_f]
 
-/-- `βᵢ · v` is `1` for `i ∈ {7, 9}`, `-1` for `i = 8` and `0` otherwise. -/
+/-- $`\beta_i \cdot v` is $`1` for $`i \in \{7, 9\}`, $`-1` for $`i = 8` and $`0` otherwise. -/
 theorem apply_reyeRoot_reyeHyperbolic_one (i : Fin 10) :
     B (s.reyeRoot i) (s.reyeHyperbolic 1) =
       if i = 7 ∨ i = 9 then 1 else if i = 8 then -1 else 0 := by
@@ -163,7 +181,7 @@ theorem apply_reyeRoot_reyeHyperbolic_one (i : Fin 10) :
       apply_f_δ]
     fin_cases i <;> simp [s.apply_f_f]
 
-/-- `v · βᵢ` is `1` for `i ∈ {7, 9}`, `-1` for `i = 8` and `0` otherwise. -/
+/-- $`v \cdot \beta_i` is $`1` for $`i \in \{7, 9\}`, $`-1` for $`i = 8` and $`0` otherwise. -/
 theorem apply_reyeHyperbolic_one_reyeRoot (i : Fin 10) :
     B (s.reyeHyperbolic 1) (s.reyeRoot i) =
       if i = 7 ∨ i = 9 then 1 else if i = 8 then -1 else 0 := by
@@ -174,37 +192,39 @@ theorem apply_reyeHyperbolic_one_reyeRoot (i : Fin 10) :
       LinearMap.add_apply, apply_δ_f]
     fin_cases i <;> simp [s.apply_f_f]
 
-/-- The root `r` is orthogonal to the hyperbolic pair. -/
+/-- The root $`r` is orthogonal to the hyperbolic pair. -/
 @[simp]
 theorem apply_extraRoot_reyeHyperbolic (j : Fin 2) : B s.extraRoot (s.reyeHyperbolic j) = 0 := by
   fin_cases j <;> simp [reyeHyperbolic_zero, reyeHyperbolic_one, extraRoot_def, s.apply_f_f]
 
-/-- The hyperbolic pair is orthogonal to the root `r`. -/
+/-- The hyperbolic pair is orthogonal to the root $`r`. -/
 @[simp]
 theorem apply_reyeHyperbolic_extraRoot (j : Fin 2) : B (s.reyeHyperbolic j) s.extraRoot = 0 := by
   fin_cases j <;> simp [reyeHyperbolic_zero, reyeHyperbolic_one, extraRoot_def, s.apply_f_f]
 
-/-! ### The `E₇` sublattice -/
+/-! ### The $`E_7` sublattice -/
 
-/-- The simple roots `α₁, …, α₇ = β₆, β₀, β₅, β₄, β₃, β₂, β₁` of the `E₇` sublattice of the Reye
-lattice, in Bourbaki's numbering: the nodes `0, …, 6` of the T246 diagram form the `E₇` diagram
-with branch node `β₄ = α₄`, short arm `β₀ = α₂` and long arm `β₃, β₂, β₁ = α₅, α₆, α₇`. -/
+/-- The simple roots
+$`\alpha_1, \ldots, \alpha_7 = \beta_6, \beta_0, \beta_5, \beta_4, \beta_3, \beta_2, \beta_1` of the
+$`E_7` sublattice of the Reye lattice, in Bourbaki's numbering: the nodes $`0, \ldots, 6` of the
+T246 diagram form the $`E_7` diagram with branch node $`\beta_4 = \alpha_4`, short arm
+$`\beta_0 = \alpha_2` and long arm $`\beta_3, \beta_2, \beta_1 = \alpha_5, \alpha_6, \alpha_7`. -/
 def reyeE₇Root (k : Fin 7) : M :=
   s.reyeRoot (![6, 0, 5, 4, 3, 2, 1] k)
 
-/-- Unfold `reyeE₇Root` as a reindexing of the roots `βᵢ`. -/
+/-- Unfold {name}`reyeE₇Root` as a reindexing of the roots $`\beta_i`. -/
 theorem reyeE₇Root_def (k : Fin 7) : s.reyeE₇Root k = s.reyeRoot (![6, 0, 5, 4, 3, 2, 1] k) :=
   (rfl)
 
-/-- The roots `β₀, …, β₆` span `E₇(-1)`: in Bourbaki's numbering their intersection matrix is the
-negative of the Cartan matrix of type `E₇`. -/
+/-- The roots $`\beta_0, \ldots, \beta_6` span $`E_7(-1)`: in Bourbaki's numbering their
+intersection matrix is the negative of the Cartan matrix of type $`E_7`. -/
 theorem apply_reyeE₇Root_reyeE₇Root (k l : Fin 7) :
     B (s.reyeE₇Root k) (s.reyeE₇Root l) = -CartanMatrix.E 7 k l := by
   rw [reyeE₇Root_def, reyeE₇Root_def, apply_reyeRoot_reyeRoot]
   revert k l
   decide
 
-/-- The `E₇` roots are orthogonal to the hyperbolic pair. -/
+/-- The $`E_7` roots are orthogonal to the hyperbolic pair. -/
 @[simp]
 theorem apply_reyeE₇Root_reyeHyperbolic (k : Fin 7) (j : Fin 2) :
     B (s.reyeE₇Root k) (s.reyeHyperbolic j) = 0 := by
@@ -213,7 +233,7 @@ theorem apply_reyeE₇Root_reyeHyperbolic (k : Fin 7) (j : Fin 2) :
   | 0 => rw [apply_reyeRoot_reyeHyperbolic_zero]; fin_cases k <;> decide
   | 1 => rw [apply_reyeRoot_reyeHyperbolic_one]; fin_cases k <;> decide
 
-/-- The hyperbolic pair is orthogonal to the `E₇` roots. -/
+/-- The hyperbolic pair is orthogonal to the $`E_7` roots. -/
 @[simp]
 theorem apply_reyeHyperbolic_reyeE₇Root (j : Fin 2) (k : Fin 7) :
     B (s.reyeHyperbolic j) (s.reyeE₇Root k) = 0 := by
@@ -222,23 +242,23 @@ theorem apply_reyeHyperbolic_reyeE₇Root (j : Fin 2) (k : Fin 7) :
   | 0 => rw [apply_reyeHyperbolic_zero_reyeRoot]; fin_cases k <;> decide
   | 1 => rw [apply_reyeHyperbolic_one_reyeRoot]; fin_cases k <;> decide
 
-/-- The `E₇` roots are orthogonal to the root `r`. -/
+/-- The $`E_7` roots are orthogonal to the root $`r`. -/
 @[simp]
 theorem apply_reyeE₇Root_extraRoot (k : Fin 7) : B (s.reyeE₇Root k) s.extraRoot = 0 := by
   rw [reyeE₇Root_def, apply_reyeRoot_extraRoot]
   fin_cases k <;> decide
 
-/-- The root `r` is orthogonal to the `E₇` roots. -/
+/-- The root $`r` is orthogonal to the $`E_7` roots. -/
 @[simp]
 theorem apply_extraRoot_reyeE₇Root (k : Fin 7) : B s.extraRoot (s.reyeE₇Root k) = 0 := by
   rw [reyeE₇Root_def, apply_extraRoot_reyeRoot]
   fin_cases k <;> decide
 
-/-- The `E₇` roots lie in the Reye lattice. -/
+/-- The $`E_7` roots lie in the Reye lattice. -/
 theorem reyeE₇Root_mem_reyeLattice (k : Fin 7) : s.reyeE₇Root k ∈ s.reyeLattice :=
   s.reyeRoot_mem_reyeLattice _
 
-/-! ### The isometry with `U ⊕ E₇(-1) ⊕ ⟨-2⟩` -/
+/-! ### The isometry with $`U \oplus E_7(-1) \oplus \langle-2\rangle` -/
 
 /-- The lattice `U ⊕ E₇(-1) ⊕ ⟨-2⟩`. -/
 local notation "𝕃" =>
@@ -251,7 +271,7 @@ local notation "𝔟" =>
     hyperbolicPlaneBasis
     (orthogonalSumBasis (-typeE₇RootLattice) negativeA1 typeE₇SimpleRootBasis negativeA1Basis)
 
-/-- The Gram matrix of the standard basis of `U ⊕ E₇(-1) ⊕ ⟨-2⟩`. -/
+/-- The Gram matrix of the standard basis of $`U \oplus E_7(-1) \oplus \langle-2\rangle`. -/
 private theorem integralForm_basis (a b : Fin 2 ⊕ (Fin 7 ⊕ Fin 1)) :
     (𝕃).integralForm (𝔟 a) (𝔟 b) =
       Matrix.fromBlocks !![0, 1; 1, 0] 0 0
@@ -259,8 +279,8 @@ private theorem integralForm_basis (a b : Fin 2 ⊕ (Fin 7 ⊕ Fin 1)) :
   rw [← gramMatrix_apply, gramMatrix_orthogonalSum, gramMatrix_orthogonalSum, gramMatrix_neg,
     gramMatrix_hyperbolicPlaneBasis, gramMatrix_typeE₇SimpleRootBasis, gramMatrix_negativeA1Basis]
 
-/-- The vectors `u, v`, `α₁, …, α₇` and `r` of the Reye lattice, indexed like the standard basis
-of `U ⊕ E₇(-1) ⊕ ⟨-2⟩`. -/
+/-- The vectors $`u, v`, $`\alpha_1, \ldots, \alpha_7` and $`r` of the Reye lattice, indexed like
+the standard basis of $`U \oplus E_7(-1) \oplus \langle-2\rangle`. -/
 private def normalVec : Fin 2 ⊕ (Fin 7 ⊕ Fin 1) → M
   | .inl j => s.reyeHyperbolic j
   | .inr (.inl k) => s.reyeE₇Root k
@@ -271,8 +291,8 @@ private theorem normalVec_mem (a : Fin 2 ⊕ (Fin 7 ⊕ Fin 1)) : s.normalVec a 
   exacts [s.reyeHyperbolic_mem_reyeLattice j, s.reyeE₇Root_mem_reyeLattice k,
     s.extraRoot_mem_reyeLattice]
 
-/-- The vectors `u, v`, `α₁, …, α₇` and `r` have the Gram matrix of the standard basis of
-`U ⊕ E₇(-1) ⊕ ⟨-2⟩`. -/
+/-- The vectors $`u, v`, $`\alpha_1, \ldots, \alpha_7` and $`r` have the Gram matrix of the standard
+basis of $`U \oplus E_7(-1) \oplus \langle-2\rangle`. -/
 private theorem apply_normalVec_normalVec (a b : Fin 2 ⊕ (Fin 7 ⊕ Fin 1)) :
     B (s.normalVec a) (s.normalVec b) =
       Matrix.fromBlocks !![0, 1; 1, 0] 0 0
@@ -282,9 +302,11 @@ private theorem apply_normalVec_normalVec (a b : Fin 2 ⊕ (Fin 7 ⊕ Fin 1)) :
     exact (s.apply_reyeHyperbolic_reyeHyperbolic i j).trans (by fin_cases i <;> fin_cases j <;> rfl)
   all_goals simp [normalVec, apply_reyeE₇Root_reyeE₇Root]
 
-/-- The images of `β₀, …, β₉` in `U ⊕ E₇(-1) ⊕ ⟨-2⟩`: `βⱼ` for `j ≤ 6` is a simple root of `E₇`,
-`β₇ = e - θ` for the highest root `θ = 2α₁ + 2α₂ + 3α₃ + 4α₄ + 3α₅ + 2α₆ + α₇` of `E₇`,
-`β₈ = f - e` and `β₉ = ρ + e`, where `ρ` generates `⟨-2⟩`. -/
+/-- The images of $`\beta_0, \ldots, \beta_9` in $`U \oplus E_7(-1) \oplus \langle-2\rangle`:
+$`\beta_j` for $`j \le 6` is a simple root of $`E_7`, $`\beta_7 = e - \theta` for the highest root
+$`\theta = 2\alpha_1 + 2\alpha_2 + 3\alpha_3 + 4\alpha_4 + 3\alpha_5 + 2\alpha_6 + \alpha_7` of
+$`E_7`, $`\beta_8 = f - e` and $`\beta_9 = \rho + e`, where $`\rho` generates $`\langle-2\rangle`.
+-/
 private noncomputable def modelImage : Fin 10 → 𝕃 :=
   ![𝔟 (.inr (.inl 1)), 𝔟 (.inr (.inl 6)), 𝔟 (.inr (.inl 5)), 𝔟 (.inr (.inl 4)),
     𝔟 (.inr (.inl 3)), 𝔟 (.inr (.inl 2)), 𝔟 (.inr (.inl 0)),
@@ -293,14 +315,15 @@ private noncomputable def modelImage : Fin 10 → 𝕃 :=
       (2 : ℤ) • 𝔟 (.inr (.inl 5)) + 𝔟 (.inr (.inl 6))),
     𝔟 (.inl 1) - 𝔟 (.inl 0), 𝔟 (.inr (.inr 0)) + 𝔟 (.inl 0)]
 
-/-- The coordinate map of the Reye lattice onto `U ⊕ E₇(-1) ⊕ ⟨-2⟩`. -/
+/-- The coordinate map of the Reye lattice onto $`U \oplus E_7(-1) \oplus \langle-2\rangle`. -/
 private noncomputable def toModel : s.reyeLattice →ₗ[ℤ] 𝕃 :=
   s.reyeBasis.constr ℤ modelImage
 
 private theorem toModel_reyeBasis (j : Fin 10) : s.toModel (s.reyeBasis j) = modelImage j :=
   Basis.constr_basis _ _ _ _
 
-/-- The inverse coordinate map, sending the standard basis to `u, v`, `α₁, …, α₇` and `r`. -/
+/-- The inverse coordinate map, sending the standard basis to $`u, v`, $`\alpha_1, \ldots, \alpha_7`
+and $`r`. -/
 private noncomputable def ofModel : 𝕃 →ₗ[ℤ] s.reyeLattice :=
   (𝔟).constr ℤ fun a ↦ ⟨s.normalVec a, s.normalVec_mem a⟩
 
@@ -367,8 +390,8 @@ private theorem ofModel_comp_toModel : s.ofModel ∘ₗ s.toModel = LinearMap.id
   s.reyeBasis.ext fun j ↦ by
     rw [LinearMap.comp_apply, toModel_reyeBasis, ofModel_modelImage, LinearMap.id_apply]
 
-/-- The basis `u, v`, `α₁, …, α₇`, `r` of the Reye lattice, the image of the standard basis of
-`U ⊕ E₇(-1) ⊕ ⟨-2⟩` under `ofModel`. -/
+/-- The basis $`u, v`, $`\alpha_1, \ldots, \alpha_7`, $`r` of the Reye lattice, the image of the
+standard basis of $`U \oplus E_7(-1) \oplus \langle-2\rangle` under {name}`ofModel`. -/
 private noncomputable def normalBasis : Basis (Fin 2 ⊕ (Fin 7 ⊕ Fin 1)) ℤ s.reyeLattice :=
   (𝔟).map (LinearEquiv.ofLinearMap s.ofModel s.toModel s.ofModel_comp_toModel
     s.toModel_comp_ofModel)
@@ -377,11 +400,13 @@ private theorem normalBasis_apply (a : Fin 2 ⊕ (Fin 7 ⊕ Fin 1)) :
     s.normalBasis a = ⟨s.normalVec a, s.normalVec_mem a⟩ := by
   rw [normalBasis, Basis.map_apply, LinearEquiv.coe_ofLinearMap, ofModel_basis]
 
-/-- **The Reye lattice is isometric to `U ⊕ E₇(-1) ⊕ ⟨-2⟩`**: the restriction of `B` to the span
-`R` of `β₀, …, β₉` is isometric to the orthogonal sum of the hyperbolic plane, the `E₇` root lattice
-with its form negated and the rank-one lattice of norm `-2`. The inverse sends the isotropic basis
-of the hyperbolic plane to `u = f₉ + f₁₀ - δ` and `v = f₈ + f₁₀ - δ`, the simple roots of `E₇` to
-`β₆, β₀, β₅, β₄, β₃, β₂, β₁`, and the generator of `⟨-2⟩` to `r = δ - 2 f₁₀`. -/
+/-- *The Reye lattice is isometric to $`U \oplus E_7(-1) \oplus \langle-2\rangle`*: the restriction
+of {lean}`B` to the span $`R` of $`\beta_0, \ldots, \beta_9` is isometric to the orthogonal sum of
+the hyperbolic plane, the $`E_7` root lattice with its form negated and the rank-one lattice of norm
+$`-2`. The inverse sends the isotropic basis of the hyperbolic plane to $`u = f_9 + f_{10} - \delta`
+and $`v = f_8 + f_{10} - \delta`, the simple roots of $`E_7` to
+$`\beta_6, \beta_0, \beta_5, \beta_4, \beta_3, \beta_2, \beta_1`, and the generator of
+$`\langle-2\rangle` to $`r = \delta - 2 f_{10}`. -/
 noncomputable def reyeLatticeIsometry :
     (B.restrict s.reyeLattice).IsometryEquiv (𝕃).integralForm :=
   s.normalBasis.isometryEquivOfToMatrixEq 𝔟 <| by
@@ -419,7 +444,7 @@ private theorem reyeLatticeIsometry_symm_apply (y : 𝕃) :
     rw [LinearMap.BilinForm.IsometryEquiv.coe_toLinearEquiv, reyeLatticeIsometry_apply,
       ← LinearMap.comp_apply, toModel_comp_ofModel, LinearMap.id_apply]
 
-/-- The inverse isometry sends the isotropic basis `e, f` of the hyperbolic plane to `u, v`. -/
+/-- The inverse isometry sends the isotropic basis $`e, f` of the hyperbolic plane to $`u, v`. -/
 @[simp]
 theorem coe_reyeLatticeIsometry_symm_orthogonalSumInl (j : Fin 2) :
     (s.reyeLatticeIsometry.symm (orthogonalSumInl hyperbolicPlane
@@ -430,7 +455,8 @@ theorem coe_reyeLatticeIsometry_symm_orthogonalSumInl (j : Fin 2) :
   rw [reyeLatticeIsometry_symm_apply, h]
   rfl
 
-/-- The inverse isometry sends the simple roots `α₁, …, α₇` of `E₇` to `β₆, β₀, β₅, β₄, β₃, β₂, β₁`.
+/-- The inverse isometry sends the simple roots $`\alpha_1, \ldots, \alpha_7` of $`E_7` to
+$`\beta_6, \beta_0, \beta_5, \beta_4, \beta_3, \beta_2, \beta_1`.
 -/
 @[simp]
 theorem coe_reyeLatticeIsometry_symm_orthogonalSumInr_orthogonalSumInl (k : Fin 7) :
@@ -443,7 +469,7 @@ theorem coe_reyeLatticeIsometry_symm_orthogonalSumInr_orthogonalSumInl (k : Fin 
   rw [reyeLatticeIsometry_symm_apply, h]
   rfl
 
-/-- The inverse isometry sends the generator of `⟨-2⟩` to `r = δ - 2 f₁₀`. -/
+/-- The inverse isometry sends the generator of $`\langle-2\rangle` to $`r = \delta - 2 f_{10}`. -/
 @[simp]
 theorem coe_reyeLatticeIsometry_symm_orthogonalSumInr_orthogonalSumInr (i : Fin 1) :
     (s.reyeLatticeIsometry.symm (orthogonalSumInr hyperbolicPlane
@@ -455,8 +481,8 @@ theorem coe_reyeLatticeIsometry_symm_orthogonalSumInr_orthogonalSumInr (i : Fin 
   rw [reyeLatticeIsometry_symm_apply, h]
   rfl
 
-/-- The isometry sends the roots `β₆, β₀, β₅, β₄, β₃, β₂, β₁` to the simple roots `α₁, …, α₇` of
-`E₇`. -/
+/-- The isometry sends the roots $`\beta_6, \beta_0, \beta_5, \beta_4, \beta_3, \beta_2, \beta_1` to
+the simple roots $`\alpha_1, \ldots, \alpha_7` of $`E_7`. -/
 theorem reyeLatticeIsometry_reyeBasis_reyeE₇ (k : Fin 7) :
     s.reyeLatticeIsometry (s.reyeBasis (![6, 0, 5, 4, 3, 2, 1] k)) = 𝔞 k := by
   have h : modelImage (![6, 0, 5, 4, 3, 2, 1] k) = 𝔟 (.inr (.inl k)) := by
@@ -464,8 +490,9 @@ theorem reyeLatticeIsometry_reyeBasis_reyeE₇ (k : Fin 7) :
   rw [reyeLatticeIsometry_apply, toModel_reyeBasis, h, orthogonalSumBasis_apply_inr,
     orthogonalSumBasis_apply_inl]
 
-/-- The isometry sends `β₇` to `e - θ`, where `θ = 2α₁ + 2α₂ + 3α₃ + 4α₄ + 3α₅ + 2α₆ + α₇` is the
-highest root of `E₇`. -/
+/-- The isometry sends $`\beta_7` to $`e - \theta`, where
+$`\theta = 2\alpha_1 + 2\alpha_2 + 3\alpha_3 + 4\alpha_4 + 3\alpha_5 + 2\alpha_6 + \alpha_7` is the
+highest root of $`E_7`. -/
 @[simp]
 theorem reyeLatticeIsometry_reyeBasis_seven :
     s.reyeLatticeIsometry (s.reyeBasis 7) =
@@ -475,14 +502,14 @@ theorem reyeLatticeIsometry_reyeBasis_seven :
   simp only [modelImage, Matrix.cons_val, orthogonalSumBasis_apply_inl,
     orthogonalSumBasis_apply_inr]
 
-/-- The isometry sends `β₈` to `f - e`. -/
+/-- The isometry sends $`\beta_8` to $`f - e`. -/
 @[simp]
 theorem reyeLatticeIsometry_reyeBasis_eight :
     s.reyeLatticeIsometry (s.reyeBasis 8) = 𝔲 1 - 𝔲 0 := by
   rw [reyeLatticeIsometry_apply, toModel_reyeBasis]
   simp only [modelImage, Matrix.cons_val, orthogonalSumBasis_apply_inl]
 
-/-- The isometry sends `β₉` to `ρ + e`, where `ρ` generates `⟨-2⟩`. -/
+/-- The isometry sends $`\beta_9` to $`\rho + e`, where $`\rho` generates $`\langle-2\rangle`. -/
 @[simp]
 theorem reyeLatticeIsometry_reyeBasis_nine :
     s.reyeLatticeIsometry (s.reyeBasis 9) = 𝔯 + 𝔲 0 := by

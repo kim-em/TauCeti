@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Reversing an isolated circle
 
@@ -15,11 +17,12 @@ oriented diagrams, with every component of the surrounding diagram unchanged. Th
 circle-and-arc moves to be used on either side of an oriented arc. It does not assert
 that an arbitrary component of an oriented link can be reversed.
 
-The construction adds an isolated kink, relabels its four half-edges by a half-turn,
-reads the crossing from the opposite slot, and removes the kink. It uses the existing
-`OrientedPDCode.adjoinKink`, relabeling, and crossing-rotation constructions.
+The construction adds an isolated kink, relabels its four half-edges by a half-turn, reads the
+crossing from the opposite slot, and removes the kink. It uses the existing
+{name (full := TauCeti.OrientedPDCode.adjoinKink)}`OrientedPDCode.adjoinKink`, relabeling, and
+crossing-rotation constructions.
 
-Reference: W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 1.
+Reference: W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 1.
 -/
 
 public section

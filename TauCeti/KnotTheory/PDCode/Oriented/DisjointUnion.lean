@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.PDCode.DisjointUnion.Basic
 public import TauCeti.KnotTheory.PDCode.Oriented.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint unions of oriented diagrams
@@ -17,23 +20,24 @@ Kauffman bracket has the same disjoint-union formula as the unoriented bracket. 
 formula used to transport an invariant local replacement of an isolated diagram into an arbitrary
 surrounding diagram.
 
-`OrientedPDCode.disjointUnionComponentEquiv` decomposes the labelled components of a disjoint union
-into those of its two summands, keeping half-edge representatives in each block and numbering the
-first summand's crossing-free circles before those of the second.
+{forward (full := TauCeti.OrientedPDCode.disjointUnionComponentEquiv)}`OrientedPDCode.disjointUnionComponentEquiv`
+decomposes the labelled components of a disjoint union into those of its two summands, keeping
+half-edge representatives in each block and numbering the first summand's crossing-free circles
+before those of the second.
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.disjointUnion`: disjoint union of oriented PD-codes.
-* `TauCeti.OrientedPDCode.disjointUnionCrossingComponentEquiv`: decomposition of crossing-bearing
+* {forward}`TauCeti.OrientedPDCode.disjointUnion`: disjoint union of oriented PD-codes.
+* {forward}`TauCeti.OrientedPDCode.disjointUnionCrossingComponentEquiv`: decomposition of
+  crossing-bearing components of a disjoint union.
+* {forward}`TauCeti.OrientedPDCode.disjointUnionComponentEquiv`: decomposition of all labelled
   components of a disjoint union.
-* `TauCeti.OrientedPDCode.disjointUnionComponentEquiv`: decomposition of all labelled components of
-  a disjoint union.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 3,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 3,
   Theorem 3.5 (the writhe normalization).
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2–3 (oriented component traversal).
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2–3 (oriented component traversal).
 -/
 
 public section
@@ -240,7 +244,8 @@ def disjointUnionCrossingComponentEquiv :
     simp [componentPermOutgoing_disjointUnion])).trans
     (sameCycleQuotientSumCongrEquiv D.componentPermOutgoing E.componentPermOutgoing)
 
-/-- Including a crossing component of `D` acts on half-edge representatives by left inclusion. -/
+/-- Including a crossing component of {lean}`D` acts on half-edge representatives by left inclusion.
+-/
 @[simp]
 theorem disjointUnionCrossingComponentEquiv_symm_inl_halfEdge (x : Fin (4 * n)) :
     (D.disjointUnionCrossingComponentEquiv E).symm (.inl (D.crossingComponentOfHalfEdge x)) =
@@ -260,7 +265,8 @@ theorem disjointUnionCrossingComponentEquiv_symm_inl_halfEdge (x : Fin (4 * n)) 
       simp [disjointUnionCrossingComponentEquiv])
     x
 
-/-- Including a crossing component of `E` acts on half-edge representatives by right inclusion. -/
+/-- Including a crossing component of {lean}`E` acts on half-edge representatives by right
+inclusion. -/
 @[simp]
 theorem disjointUnionCrossingComponentEquiv_symm_inr_halfEdge (y : Fin (4 * m)) :
     (D.disjointUnionCrossingComponentEquiv E).symm (.inr (E.crossingComponentOfHalfEdge y)) =
@@ -280,7 +286,7 @@ theorem disjointUnionCrossingComponentEquiv_symm_inr_halfEdge (y : Fin (4 * m)) 
       simp [disjointUnionCrossingComponentEquiv])
     y
 
-/-- A half-edge in the first block represents the corresponding crossing component of `D`. -/
+/-- A half-edge in the first block represents the corresponding crossing component of {lean}`D`. -/
 @[simp]
 theorem disjointUnionCrossingComponentEquiv_halfEdge_inl (x : Fin (4 * n)) :
     D.disjointUnionCrossingComponentEquiv E
@@ -290,7 +296,7 @@ theorem disjointUnionCrossingComponentEquiv_halfEdge_inl (x : Fin (4 * n)) :
   apply (D.disjointUnionCrossingComponentEquiv E).symm.injective
   simp
 
-/-- A half-edge in the second block represents the corresponding crossing component of `E`. -/
+/-- A half-edge in the second block represents the corresponding crossing component of {lean}`E`. -/
 @[simp]
 theorem disjointUnionCrossingComponentEquiv_halfEdge_inr (y : Fin (4 * m)) :
     D.disjointUnionCrossingComponentEquiv E
@@ -301,14 +307,15 @@ theorem disjointUnionCrossingComponentEquiv_halfEdge_inr (y : Fin (4 * m)) :
   simp
 
 /-- The labelled components of a disjoint union decompose into those of the two summands.
-Crossing-free circles of `D` occupy the first block of labels, followed by those of `E`. -/
+Crossing-free circles of {lean}`D` occupy the first block of labels, followed by those of {lean}`E`.
+-/
 def disjointUnionComponentEquiv :
     (D.disjointUnion E).Component ≃ D.Component ⊕ E.Component :=
   ((D.disjointUnionCrossingComponentEquiv E).sumCongr
     ((finCongr (by simp)).trans finSumFinEquiv.symm)).trans
     (Equiv.sumSumSumComm _ _ _ _)
 
-/-- Decomposition sends a half-edge in the first summand to its component in `D`. -/
+/-- Decomposition sends a half-edge in the first summand to its component in {lean}`D`. -/
 @[simp]
 theorem disjointUnionComponentEquiv_inl_halfEdge_inl (x : Fin (4 * n)) :
     D.disjointUnionComponentEquiv E
@@ -317,7 +324,7 @@ theorem disjointUnionComponentEquiv_inl_halfEdge_inl (x : Fin (4 * n)) :
       .inl (.inl (D.crossingComponentOfHalfEdge x)) := by
   simp [disjointUnionComponentEquiv]
 
-/-- Decomposition sends a half-edge in the second summand to its component in `E`. -/
+/-- Decomposition sends a half-edge in the second summand to its component in {lean}`E`. -/
 @[simp]
 theorem disjointUnionComponentEquiv_inl_halfEdge_inr (y : Fin (4 * m)) :
     D.disjointUnionComponentEquiv E
@@ -326,7 +333,7 @@ theorem disjointUnionComponentEquiv_inl_halfEdge_inr (y : Fin (4 * m)) :
       .inr (.inl (E.crossingComponentOfHalfEdge y)) := by
   simp [disjointUnionComponentEquiv]
 
-/-- Decomposition sends an outgoing representative of `D` to its component in `D`. -/
+/-- Decomposition sends an outgoing representative of {lean}`D` to its component in {lean}`D`. -/
 @[simp]
 theorem disjointUnionComponentEquiv_componentOfOutgoing_inl (x : Fin (4 * n))
     (hx : (D.disjointUnion E).orientation (disjointUnionHalfEdgeEquiv n m (.inl x)) = true) :
@@ -337,7 +344,7 @@ theorem disjointUnionComponentEquiv_componentOfOutgoing_inl (x : Fin (4 * n))
   simpa only [← inl_crossingComponentOfHalfEdge] using
     D.disjointUnionComponentEquiv_inl_halfEdge_inl E x
 
-/-- Decomposition sends an outgoing representative of `E` to its component in `E`. -/
+/-- Decomposition sends an outgoing representative of {lean}`E` to its component in {lean}`E`. -/
 @[simp]
 theorem disjointUnionComponentEquiv_componentOfOutgoing_inr (y : Fin (4 * m))
     (hy : (D.disjointUnion E).orientation (disjointUnionHalfEdgeEquiv n m (.inr y)) = true) :
@@ -348,7 +355,8 @@ theorem disjointUnionComponentEquiv_componentOfOutgoing_inr (y : Fin (4 * m))
   simpa only [← inl_crossingComponentOfHalfEdge] using
     D.disjointUnionComponentEquiv_inl_halfEdge_inr E y
 
-/-- Including a crossing component of `D` carries half-edge representatives by left inclusion. -/
+/-- Including a crossing component of {lean}`D` carries half-edge representatives by left inclusion.
+-/
 @[simp]
 theorem disjointUnionComponentEquiv_symm_inl_halfEdge (x : Fin (4 * n)) :
     (D.disjointUnionComponentEquiv E).symm (.inl (.inl (D.crossingComponentOfHalfEdge x))) =
@@ -357,7 +365,8 @@ theorem disjointUnionComponentEquiv_symm_inl_halfEdge (x : Fin (4 * n)) :
   apply (D.disjointUnionComponentEquiv E).injective
   simp
 
-/-- Including a crossing component of `E` carries half-edge representatives by right inclusion. -/
+/-- Including a crossing component of {lean}`E` carries half-edge representatives by right
+inclusion. -/
 @[simp]
 theorem disjointUnionComponentEquiv_symm_inr_halfEdge (y : Fin (4 * m)) :
     (D.disjointUnionComponentEquiv E).symm (.inr (.inl (E.crossingComponentOfHalfEdge y))) =
@@ -366,7 +375,7 @@ theorem disjointUnionComponentEquiv_symm_inr_halfEdge (y : Fin (4 * m)) :
   apply (D.disjointUnionComponentEquiv E).injective
   simp
 
-/-- Including an outgoing representative of `D` uses the left half-edge block. -/
+/-- Including an outgoing representative of {lean}`D` uses the left half-edge block. -/
 @[simp]
 theorem disjointUnionComponentEquiv_symm_inl_componentOfOutgoing
     (h : {h : Fin (4 * n) // D.orientation h = true}) :
@@ -376,7 +385,7 @@ theorem disjointUnionComponentEquiv_symm_inl_componentOfOutgoing
   simpa only [← inl_crossingComponentOfHalfEdge] using
     D.disjointUnionComponentEquiv_symm_inl_halfEdge E h.val
 
-/-- Including an outgoing representative of `E` uses the right half-edge block. -/
+/-- Including an outgoing representative of {lean}`E` uses the right half-edge block. -/
 @[simp]
 theorem disjointUnionComponentEquiv_symm_inr_componentOfOutgoing
     (h : {h : Fin (4 * m) // E.orientation h = true}) :
@@ -386,14 +395,14 @@ theorem disjointUnionComponentEquiv_symm_inr_componentOfOutgoing
   simpa only [← inl_crossingComponentOfHalfEdge] using
     D.disjointUnionComponentEquiv_symm_inr_halfEdge E h.val
 
-/-- Crossing-free circles of `D` occupy the initial block of crossing-free labels. -/
+/-- Crossing-free circles of {lean}`D` occupy the initial block of crossing-free labels. -/
 @[simp]
 theorem disjointUnionComponentEquiv_symm_inl_inr (i : Fin D.crossinglessComponentCount) :
     (D.disjointUnionComponentEquiv E).symm (.inl (.inr i)) =
       .inr (Fin.cast (by simp) (Fin.castAdd E.crossinglessComponentCount i)) := by
   simp [disjointUnionComponentEquiv]
 
-/-- Crossing-free circles of `E` occupy the final block of crossing-free labels. -/
+/-- Crossing-free circles of {lean}`E` occupy the final block of crossing-free labels. -/
 @[simp]
 theorem disjointUnionComponentEquiv_symm_inr_inr (j : Fin E.crossinglessComponentCount) :
     (D.disjointUnionComponentEquiv E).symm (.inr (.inr j)) =

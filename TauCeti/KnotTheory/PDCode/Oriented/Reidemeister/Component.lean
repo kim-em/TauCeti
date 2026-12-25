@@ -10,36 +10,51 @@ public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.One.Component
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Path
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Three.Component
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Two.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Component bijections along Reidemeister moves and paths
 
-Each generating move `e : ReidemeisterMove x y` between oriented PD-codes carries an explicit
-bijection `e.componentEquiv : x.2.Component ≃ y.2.Component` between the labelled link components
-of its source and target diagrams. Unlike the proposition-valued relation `IsReidemeisterMove`, the
-move datum retains the relabelling permutations, rotated crossing index, cut half-edges, over-strand
-choice, adjoined circle orientations, or Reidemeister-III triangle needed to identify individual
-components unambiguously — including across moves that convert crossing-free circle labels into
-crossing-bearing traversal classes (`adjoinKink`, `insertCircleClasp`, `adjoinTwoCircleClasp`).
+Each generating move
+{forward_lean (ns := TauCeti.OrientedPDCode)}`fun (e : ReidemeisterMove x y) => e` between oriented
+PD-codes carries an explicit bijection
+{forward_lean (ns := TauCeti.OrientedPDCode)}`fun (e : ReidemeisterMove x y) => (e.componentEquiv : x.2.Component ≃ y.2.Component)`
+between the labelled link components of its source and target diagrams. Unlike the
+proposition-valued relation
+{forward_lean (ns := TauCeti.OrientedPDCode.ReidemeisterMove)}`IsReidemeisterMove`, the move datum
+retains the relabelling permutations, rotated crossing index, cut half-edges, over-strand choice,
+adjoined circle orientations, or Reidemeister-III triangle needed to identify individual components
+unambiguously — including across moves that convert crossing-free circle labels into
+crossing-bearing traversal classes
+({forward_lean (ns := TauCeti.OrientedPDCode.ReidemeisterMove)}`adjoinKink`,
+{forward_lean (ns := TauCeti.OrientedPDCode.ReidemeisterMove)}`insertCircleClasp`,
+{forward_lean (ns := TauCeti.OrientedPDCode.ReidemeisterMove)}`adjoinTwoCircleClasp`).
 
-Extending `ReidemeisterMove.componentEquiv` to forward and backward steps in the symmetrized quiver
-`Quiver.Symmetrify ReidemeisterQuiver` yields `ReidemeisterPath.componentEquiv`, which transports
-labelled components along any finite word `p : ReidemeisterPath x y`. Empty words act by the
-identity equivalence, path concatenation acts by `Equiv.trans`, and path reversal acts by
-`Equiv.symm`.
+Extending
+{forward (full := TauCeti.OrientedPDCode.ReidemeisterMove.componentEquiv)}`ReidemeisterMove.componentEquiv`
+to forward and backward steps in the symmetrized quiver
+{forward_lean (ns := TauCeti.OrientedPDCode.ReidemeisterMove)}`Quiver.Symmetrify ReidemeisterQuiver`
+yields
+{forward (full := TauCeti.OrientedPDCode.ReidemeisterPath.componentEquiv)}`ReidemeisterPath.componentEquiv`,
+which transports labelled components along any finite word
+{forward_lean (ns := TauCeti.OrientedPDCode)}`fun (p : ReidemeisterPath x y) => p`. Empty words act
+by the identity equivalence, path concatenation acts by {name}`Equiv.trans`, and path reversal acts
+by {name}`Equiv.symm`.
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.ReidemeisterMove.componentEquiv`: component bijection for a single
-  generating Reidemeister move.
-* `TauCeti.OrientedPDCode.ReidemeisterPath.componentEquiv`: component bijection along a finite word
-  of forward and backward Reidemeister moves.
+* {forward}`TauCeti.OrientedPDCode.ReidemeisterMove.componentEquiv`: component bijection for a
+  single generating Reidemeister move.
+* {forward}`TauCeti.OrientedPDCode.ReidemeisterPath.componentEquiv`: component bijection along a
+  finite word of forward and backward Reidemeister moves.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 1 (oriented diagrams and
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 1 (oriented diagrams and
   Reidemeister moves).
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2–3 (oriented component traversal).
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2–3 (oriented component traversal).
 -/
 
 public section
@@ -49,7 +64,7 @@ noncomputable section
 namespace TauCeti.OrientedPDCode
 
 /-- The bijection of labelled link components induced by a generating Reidemeister move.
-Moves involving crossing-free circles send the consumed `Fin.last` circle labels to the
+Moves involving crossing-free circles send the consumed {name}`Fin.last` circle labels to the
 corresponding crossing-bearing strands of the new kink or clasp. -/
 def ReidemeisterMove.componentEquiv :
     ∀ {x y : Σ n, OrientedPDCode n}, ReidemeisterMove x y → (x.2.Component ≃ y.2.Component)
@@ -62,7 +77,7 @@ def ReidemeisterMove.componentEquiv :
   | _, _, .adjoinTwoCircleClasp D o₁ o₂ b => D.adjoinTwoCircleClaspComponentEquiv o₁ o₂ b
   | _, _, .reidemeisterThree D c _ => D.reidemeisterThreeComponentEquiv c
 
-/-- Component transport for a relabelling move is `relabelComponentEquiv`. -/
+/-- Component transport for a relabelling move is {name}`relabelComponentEquiv`. -/
 @[simp]
 theorem ReidemeisterMove.componentEquiv_relabel {n m : ℕ} (D : OrientedPDCode n)
     (half : Fin (4 * n) ≃ Fin (4 * m)) (cross : Fin n ≃ Fin m) :
@@ -70,14 +85,15 @@ theorem ReidemeisterMove.componentEquiv_relabel {n m : ℕ} (D : OrientedPDCode 
       D.relabelComponentEquiv half cross :=
   (rfl)
 
-/-- Component transport for a crossing-slot rotation is `rotateCrossingComponentEquiv`. -/
+/-- Component transport for a crossing-slot rotation is {name}`rotateCrossingComponentEquiv`. -/
 @[simp]
 theorem ReidemeisterMove.componentEquiv_rotateCrossing {n : ℕ} (D : OrientedPDCode n)
     (i : Fin n) :
     (ReidemeisterMove.rotateCrossing D i).componentEquiv = D.rotateCrossingComponentEquiv i :=
   (rfl)
 
-/-- Component transport for an arc first Reidemeister move is `reidemeisterOneComponentEquiv`. -/
+/-- Component transport for an arc first Reidemeister move is {name}`reidemeisterOneComponentEquiv`.
+-/
 @[simp]
 theorem ReidemeisterMove.componentEquiv_reidemeisterOne {n : ℕ} (D : OrientedPDCode n)
     (h : Fin (4 * n)) (b : Bool) :
@@ -85,15 +101,16 @@ theorem ReidemeisterMove.componentEquiv_reidemeisterOne {n : ℕ} (D : OrientedP
       D.reidemeisterOneComponentEquiv h b :=
   (rfl)
 
-/-- Component transport for an isolated first Reidemeister move is `adjoinKinkComponentEquiv`. -/
+/-- Component transport for an isolated first Reidemeister move is {name}`adjoinKinkComponentEquiv`.
+-/
 @[simp]
 theorem ReidemeisterMove.componentEquiv_adjoinKink {n : ℕ} (D : OrientedPDCode n)
     (o b : Bool) :
     (ReidemeisterMove.adjoinKink D o b).componentEquiv = D.adjoinKinkComponentEquiv o b :=
   (rfl)
 
-/-- Component transport for a two-arc clasp insertion is `insertClaspComponentEquiv`, independent of
-the face or graph-component witness. -/
+/-- Component transport for a two-arc clasp insertion is {name}`insertClaspComponentEquiv`,
+independent of the face or graph-component witness. -/
 @[simp]
 theorem ReidemeisterMove.componentEquiv_insertClasp {n : ℕ} (D : OrientedPDCode n)
     (p q : Fin (4 * n)) (b : Bool) (hqp : q ≠ p) (hqe : q ≠ D.edgePair.val p)
@@ -103,7 +120,7 @@ theorem ReidemeisterMove.componentEquiv_insertClasp {n : ℕ} (D : OrientedPDCod
       D.insertClaspComponentEquiv p q b hqp hqe :=
   (rfl)
 
-/-- Component transport for an arc-circle clasp move is `insertCircleClaspComponentEquiv`. -/
+/-- Component transport for an arc-circle clasp move is {name}`insertCircleClaspComponentEquiv`. -/
 @[simp]
 theorem ReidemeisterMove.componentEquiv_insertCircleClasp {n : ℕ} (D : OrientedPDCode n)
     (p : Fin (4 * n)) (o b : Bool) :
@@ -111,7 +128,8 @@ theorem ReidemeisterMove.componentEquiv_insertCircleClasp {n : ℕ} (D : Oriente
       D.insertCircleClaspComponentEquiv p o b :=
   (rfl)
 
-/-- Component transport for a two-circle clasp move is `adjoinTwoCircleClaspComponentEquiv`. -/
+/-- Component transport for a two-circle clasp move is {name}`adjoinTwoCircleClaspComponentEquiv`.
+-/
 @[simp]
 theorem ReidemeisterMove.componentEquiv_adjoinTwoCircleClasp {n : ℕ} (D : OrientedPDCode n)
     (o₁ o₂ b : Bool) :
@@ -119,8 +137,10 @@ theorem ReidemeisterMove.componentEquiv_adjoinTwoCircleClasp {n : ℕ} (D : Orie
       D.adjoinTwoCircleClaspComponentEquiv o₁ o₂ b :=
   (rfl)
 
-/-- Component transport for a third Reidemeister move is `reidemeisterThreeComponentEquiv`,
-independent of the `HasReidemeisterThreeTriangle` witness. -/
+/-- Component transport for a third Reidemeister move is {name}`reidemeisterThreeComponentEquiv`,
+independent of the
+{name (full := TauCeti.PDCode.HasReidemeisterThreeTriangle)}`HasReidemeisterThreeTriangle` witness.
+-/
 @[simp]
 theorem ReidemeisterMove.componentEquiv_reidemeisterThree {n : ℕ} (D : OrientedPDCode n)
     (c : Fin 3 ↪ Fin n) (h : D.HasReidemeisterThreeTriangle c) :
@@ -129,7 +149,7 @@ theorem ReidemeisterMove.componentEquiv_reidemeisterThree {n : ℕ} (D : Oriente
   (rfl)
 
 /-- Transport labelled link components along a finite word of forward and backward Reidemeister
-moves. Forward steps act by `ReidemeisterMove.componentEquiv` and backward steps act by its
+moves. Forward steps act by {name}`ReidemeisterMove.componentEquiv` and backward steps act by its
 inverse. -/
 def ReidemeisterPath.componentEquiv {x : Σ n, OrientedPDCode n} :
     ∀ {y : Σ n, OrientedPDCode n}, ReidemeisterPath x y → (x.2.Component ≃ y.2.Component)
@@ -143,7 +163,7 @@ theorem ReidemeisterPath.componentEquiv_nil (x : Σ n, OrientedPDCode n) :
     ReidemeisterPath.componentEquiv (.nil : ReidemeisterPath x x) = Equiv.refl x.2.Component :=
   (rfl)
 
-/-- Appending a forward move composes component transport with `e.componentEquiv`. -/
+/-- Appending a forward move composes component transport with {lean}`e.componentEquiv`. -/
 @[simp]
 theorem ReidemeisterPath.componentEquiv_cons_toPos {x y z : Σ n, OrientedPDCode n}
     (p : ReidemeisterPath x y) (e : ReidemeisterMove y z) :
@@ -151,7 +171,7 @@ theorem ReidemeisterPath.componentEquiv_cons_toPos {x y z : Σ n, OrientedPDCode
       (ReidemeisterPath.componentEquiv p).trans e.componentEquiv :=
   (rfl)
 
-/-- Appending a backward move composes component transport with `e.componentEquiv.symm`. -/
+/-- Appending a backward move composes component transport with {lean}`e.componentEquiv.symm`. -/
 @[simp]
 theorem ReidemeisterPath.componentEquiv_cons_toNeg {x y z : Σ n, OrientedPDCode n}
     (p : ReidemeisterPath x y) (e : ReidemeisterMove z y) :
@@ -159,7 +179,7 @@ theorem ReidemeisterPath.componentEquiv_cons_toNeg {x y z : Σ n, OrientedPDCode
       (ReidemeisterPath.componentEquiv p).trans e.componentEquiv.symm :=
   (rfl)
 
-/-- A single forward arrow as a length-one path acts by `e.componentEquiv`. -/
+/-- A single forward arrow as a length-one path acts by {lean}`e.componentEquiv`. -/
 @[simp]
 theorem ReidemeisterPath.componentEquiv_toPath_toPos {x y : Σ n, OrientedPDCode n}
     (e : ReidemeisterMove x y) :
@@ -167,7 +187,7 @@ theorem ReidemeisterPath.componentEquiv_toPath_toPos {x y : Σ n, OrientedPDCode
       e.componentEquiv := by
   simp [Quiver.Hom.toPath]
 
-/-- A single backward arrow as a length-one path acts by `e.componentEquiv.symm`. -/
+/-- A single backward arrow as a length-one path acts by {lean}`e.componentEquiv.symm`. -/
 @[simp]
 theorem ReidemeisterPath.componentEquiv_toPath_toNeg {x y : Σ n, OrientedPDCode n}
     (e : ReidemeisterMove y x) :
@@ -175,7 +195,7 @@ theorem ReidemeisterPath.componentEquiv_toPath_toNeg {x y : Σ n, OrientedPDCode
       e.componentEquiv.symm := by
   simp [Quiver.Hom.toPath]
 
-/-- Transporting along the single-move word `e.toPath` recovers `e.componentEquiv`. -/
+/-- Transporting along the single-move word {lean}`e.toPath` recovers {lean}`e.componentEquiv`. -/
 @[simp]
 theorem ReidemeisterMove.componentEquiv_toPath {x y : Σ n, OrientedPDCode n}
     (e : ReidemeisterMove x y) :

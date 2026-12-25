@@ -9,44 +9,49 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.RepresentationTheory.Irreducible
 public import TauCeti.LinearAlgebra.AffineSpace.AffineGroup.Subgroups
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive groups of affine maps and irreducible groups of linear maps
 
-Let `K` be a commutative ring, `V` a `K`-module, `P` an affine space over `V` and `H` a group of
-linear automorphisms of `V`. The group `H.comap AffineEquiv.linearHom` of the affine automorphisms
-of `P` with linear part in `H`, written `V ⋊ H` when `P` is `V`, is preprimitive on `P` if and
-only if `⊥` and `⊤` are the only additive subgroups of `V` mapped into themselves by every element
-of `H` (`Subgroup.isPreprimitive_comap_linearHom_iff`). This file compares that condition with the
-irreducibility of `H` on `V`: the representation `Representation.ofDistribMulAction K H V` of `H`
-on `V` has exactly two subrepresentations, `IsSimpleOrder (Subrepresentation _)`, which for a field
-`K` is Mathlib's `Representation.IsIrreducible`.
+Let $`K` be a commutative ring, $`V` a $`K`-module, $`P` an affine space over $`V` and $`H` a group
+of linear automorphisms of $`V`. The group $`\operatorname{comap}(\operatorname{linearHom}, H)` of
+the affine automorphisms of $`P` with linear part in $`H`, written $`V \rtimes H` when $`P` is $`V`,
+is preprimitive on $`P` if and only if $`\bot` and $`\top` are the only additive subgroups of $`V`
+mapped into themselves by every element of $`H`
+({name}`Subgroup.isPreprimitive_comap_linearHom_iff`). This file compares that condition with the
+irreducibility of $`H` on $`V`: the representation {name}`Representation.ofDistribMulAction` of
+$`H` on $`V` has exactly two subrepresentations,
+$`\operatorname{IsSimpleOrder}(\operatorname{Subrepresentation}(\_))`, which for a field $`K` is
+Mathlib's {name}`Representation.IsIrreducible`.
 
-A subrepresentation is a `K`-submodule mapped into itself by `H`, so it is such an additive
-subgroup, and a preprimitive group has an irreducible group of linear parts unless `V` is zero.
-The converse needs every additive subgroup of `V` to be a `K`-submodule. This holds when every
-element of `K` is the image of an integer, so for `K = ℤ` and for `K = ZMod n`; it fails for the
-field `K = V` with four elements and `H = ⊥`, where `H` is irreducible and the group of
-translations is not preprimitive, the prime field being an additive subgroup. The zero module is
-excluded from irreducibility, since it has one subrepresentation, while every group is
+A subrepresentation is a $`K`-submodule mapped into itself by $`H`, so it is such an additive
+subgroup, and a preprimitive group has an irreducible group of linear parts unless $`V` is zero. The
+converse needs every additive subgroup of $`V` to be a $`K`-submodule. This holds when every element
+of $`K` is the image of an integer, so for $`K = \mathbb{Z}` and for {forward_lean}`K = ZMod n`; it
+fails for the field $`K = V` with four elements and $`H = \bot`, where $`H` is irreducible and the
+group of translations is not preprimitive, the prime field being an additive subgroup. The zero
+module is excluded from irreducibility, since it has one subrepresentation, while every group is
 preprimitive on one point.
 
 ## Main results
 
-* `Subgroup.isSimpleOrder_subrepresentation_of_isPreprimitive_comap_linearHom`: for a nonzero
-  module `V`, if the affine automorphisms with linear part in `H` are preprimitive, then `H` is
-  irreducible on `V`.
-* `Subgroup.isPreprimitive_comap_linearHom_iff_subsingleton_or_isSimpleOrder_subrepresentation`:
-  when every element of `K` is the image of an integer, the affine automorphisms with linear part
-  in `H` are preprimitive if and only if `V` is zero or `H` is irreducible on `V`.
-* `Subgroup.isPreprimitive_comap_linearHom_iff_subsingleton_or_isIrreducible_zmod`: the case of
-  the field `ZMod p`, for a prime `p`.
+* {forward}`Subgroup.isSimpleOrder_subrepresentation_of_isPreprimitive_comap_linearHom`: for a
+  nonzero module $`V`, if the affine automorphisms with linear part in $`H` are preprimitive, then
+  $`H` is irreducible on $`V`.
+* {forward}`Subgroup.isPreprimitive_comap_linearHom_iff_subsingleton_or_isSimpleOrder_subrepresentation`:
+  when every element of $`K` is the image of an integer, the affine automorphisms with linear part
+  in $`H` are preprimitive if and only if $`V` is zero or $`H` is irreducible on $`V`.
+* {forward}`Subgroup.isPreprimitive_comap_linearHom_iff_subsingleton_or_isIrreducible_zmod`: the
+  case of the field {forward_lean}`ZMod p`, for a prime $`p`.
 
 ## References
 
-* P. J. Cameron, *Permutation Groups*, London Mathematical Society Student Texts 45, Cambridge
+* P. J. Cameron, _Permutation Groups_, London Mathematical Society Student Texts 45, Cambridge
   University Press, 1999, §1.7.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, Exercise 1.6.16 and §7.2.
 -/
 
@@ -62,10 +67,11 @@ section CommRing
 
 variable {K : Type*} [CommRing K] [Module K V] {H : Subgroup (V ≃ₗ[K] V)}
 
-/-- Let `V` be a nonzero module over a commutative ring `K`, `P` an affine space over `V` and `H`
-a group of linear automorphisms of `V`. If the group of affine automorphisms of `P` with linear
-part in `H` is preprimitive on `P`, then `H` is irreducible on `V`: the representation of `H` on
-`V` has exactly two subrepresentations. -/
+/-- Let {lean}`V` be a nonzero module over a commutative ring {lean}`K`, {lean}`P` an affine space
+over {lean}`V` and {lean}`H` a group of linear automorphisms of {lean}`V`. If the group of affine
+automorphisms of {lean}`P` with linear part in {lean}`H` is preprimitive on {lean}`P`, then
+{lean}`H` is irreducible on {lean}`V`: the representation of {lean}`H` on {lean}`V` has exactly two
+subrepresentations. -/
 theorem isSimpleOrder_subrepresentation_of_isPreprimitive_comap_linearHom [Nontrivial V]
     (h : IsPreprimitive (H.comap (linearHom : (P ≃ᵃ[K] P) →* V ≃ₗ[K] V)) P) :
     IsSimpleOrder (Subrepresentation (Representation.ofDistribMulAction K H V)) where
@@ -82,12 +88,13 @@ theorem isSimpleOrder_subrepresentation_of_isPreprimitive_comap_linearHom [Nontr
         Submodule.toAddSubgroup_injective (h.trans Submodule.bot_toAddSubgroup.symm))
       fun h ↦ Subrepresentation.toSubmodule_injective (Submodule.toAddSubgroup_eq_top.mp h)
 
-/-- Let `K` be a commutative ring in which every element is the image of an integer, such as `ℤ`
-or `ZMod n`, let `V` be a `K`-module, `P` an affine space over `V` and `H` a group of linear
-automorphisms of `V`. The group of affine automorphisms of `P` with linear part in `H` is
-preprimitive on `P` (Mathlib's `MulAction.IsPreprimitive`, which holds for an action on at most one
-point) if and only if `V` is zero or `H` is irreducible on `V`: the representation of `H` on `V`
-has exactly two subrepresentations. -/
+/-- Let {lean}`K` be a commutative ring in which every element is the image of an integer, such as
+$`\mathbb{Z}` or {forward_lean}`ZMod n`, let {lean}`V` be a {lean}`K`-module, {lean}`P` an affine
+space over {lean}`V` and {lean}`H` a group of linear automorphisms of {lean}`V`. The group of affine
+automorphisms of {lean}`P` with linear part in {lean}`H` is preprimitive on {lean}`P` (Mathlib's
+{name}`MulAction.IsPreprimitive`, which holds for an action on at most one point) if and only if
+{lean}`V` is zero or {lean}`H` is irreducible on {lean}`V`: the representation of {lean}`H` on
+{lean}`V` has exactly two subrepresentations. -/
 theorem isPreprimitive_comap_linearHom_iff_subsingleton_or_isSimpleOrder_subrepresentation
     (hK : Function.Surjective (Int.cast : ℤ → K)) :
     IsPreprimitive (H.comap (linearHom : (P ≃ᵃ[K] P) →* V ≃ₗ[K] V)) P ↔
@@ -124,11 +131,11 @@ theorem isPreprimitive_comap_linearHom_iff_subsingleton_or_isSimpleOrder_subrepr
 
 end CommRing
 
-/-- Let `p` be a prime, `V` a vector space over the field `ZMod p`, `P` an affine space over `V`
-and `H` a group of linear automorphisms of `V`. The group of affine automorphisms of `P` with
-linear part in `H` is preprimitive on `P` (Mathlib's `MulAction.IsPreprimitive`, which holds for an
-action on at most one point) if and only if `V` is zero or the representation of `H` on `V` is
-irreducible. -/
+/-- Let {lean}`p` be a prime, {lean}`V` a vector space over the field {lean}`ZMod p`, {lean}`P` an
+affine space over {lean}`V` and {lean}`H` a group of linear automorphisms of {lean}`V`. The group of
+affine automorphisms of {lean}`P` with linear part in {lean}`H` is preprimitive on {lean}`P`
+(Mathlib's {name}`MulAction.IsPreprimitive`, which holds for an action on at most one point) if and
+only if {lean}`V` is zero or the representation of {lean}`H` on {lean}`V` is irreducible. -/
 theorem isPreprimitive_comap_linearHom_iff_subsingleton_or_isIrreducible_zmod {p : ℕ}
     [Fact p.Prime] [Module (ZMod p) V] {H : Subgroup (V ≃ₗ[ZMod p] V)} :
     IsPreprimitive (H.comap (linearHom : (P ≃ᵃ[ZMod p] P) →* V ≃ₗ[ZMod p] V)) P ↔

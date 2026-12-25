@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.Markov.Components
 
+set_option doc.verso true
+
 /-!
 # Framing-preserving Markov equivalence
 
@@ -26,11 +28,11 @@ stabilization changes the blackboard writhe but preserves these coefficients.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Theorem 2.3 (ordinary Markov moves).
-* R. Gompf and A. Stipsicz, *4-Manifolds and Kirby Calculus*, Section 4.5 (integer framings
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Theorem 2.3 (ordinary Markov moves).
+* R. Gompf and A. Stipsicz, _4-Manifolds and Kirby Calculus_, Section 4.5 (integer framings
   relative to the Seifert framing).
 
-The component transport maps are those of `TauCeti.KnotTheory.Markov.Components`.
+The component transport maps are those of {module}`TauCeti.KnotTheory.Markov.Components`.
 -/
 
 public section
@@ -38,8 +40,8 @@ public section
 namespace TauCeti
 
 /-- Markov moves carrying the Seifert-relative framing of each component along its canonical
-bijection. As for `IsMarkovMove`, each generator points towards the unstabilized or unconjugated
-presentation; the generated equivalence allows both directions. -/
+bijection. As for {name}`IsMarkovMove`, each generator points towards the unstabilized or
+unconjugated presentation; the generated equivalence allows both directions. -/
 inductive IsFramedMarkovMove : FramedMarkovBraid → FramedMarkovBraid → Prop
   /-- Conjugation with its induced transport of component coefficients. -/
   | conj (β : FramedMarkovBraid)

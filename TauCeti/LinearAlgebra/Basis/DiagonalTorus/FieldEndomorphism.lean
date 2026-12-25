@@ -8,22 +8,27 @@ module
 import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.RingTheory.Subring.Basic
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Field endomorphisms intertwined with characters of a split torus
 
-Consequences of the pinning equation `f (ξ(s) * u) = η(s) * f u` for characters `ξ, η` of `𝔾ₘ^κ`:
-`AddMonoidHom.exists_pos_nsmul_eq_nsmul_of_map_torusCharacter_mul` (over an infinite field, positive
-rational proportionality `d • η = m • ξ`), `AddMonoidHom.toRingHomOfTorusCharacter` (upgrading a
-unital additive map `f` with `f 1 = 1` and the intertwining equation to a ring endomorphism when
-`s ↦ torusCharacter s ξ` is surjective onto `Kˣ`), `TauCeti.exists_torusCharacter_val_eq`, and
-`TauCeti.eq_of_map_torusCharacter_eq` (uniqueness of zero-preserving maps on a surjective
-character).
+Consequences of the pinning equation $`f(\xi(s) \cdot u) = \eta(s) \cdot f(u)` for characters
+$`\xi, \eta` of $`\mathbb{G}_m^{\kappa}`:
+{forward}`AddMonoidHom.exists_pos_nsmul_eq_nsmul_of_map_torusCharacter_mul` (over an infinite field,
+positive rational proportionality $`d \cdot \eta = m \cdot \xi`),
+{forward}`AddMonoidHom.toRingHomOfTorusCharacter` (upgrading a unital additive map $`f` with
+$`f(1) = 1` and the intertwining equation to a ring endomorphism when
+$`s \mapsto \operatorname{torusCharacter}(s, \xi)` is surjective onto $`K^x`),
+{forward}`TauCeti.exists_torusCharacter_val_eq`, and {forward}`TauCeti.eq_of_map_torusCharacter_eq`
+(uniqueness of zero-preserving maps on a surjective character).
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Mem. Amer. Math. Soc. **80** (1968),
-  §§10–11; *Lectures on Chevalley Groups*, Chapter 10, Theorem 29.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Mem. Amer. Math. Soc. *80* (1968),
+  §§10–11; _Lectures on Chevalley Groups_, Chapter 10, Theorem 29.
 -/
 
 public section
@@ -32,8 +37,8 @@ open TauCeti
 
 namespace AddMonoidHom
 
-/-- **Intertwining a nonzero additive endomorphism of an infinite field with split-torus characters
-forces positive rational proportionality.** -/
+/-- *Intertwining a nonzero additive endomorphism of an infinite field with split-torus characters
+forces positive rational proportionality.* -/
 theorem exists_pos_nsmul_eq_nsmul_of_map_torusCharacter_mul {κ K : Type*} [Fintype κ] [Field K]
     [Infinite K] (f : K →+ K) (hf : f ≠ 0) {ξ η : κ → ℤ}
     (hscale : ∀ (s : κ → Kˣ) (u : K),
@@ -90,8 +95,8 @@ end AddMonoidHom
 
 namespace TauCeti
 
-/-- A nonzero element of a field `K` is the underlying value of a surjective split-torus
-character `s ↦ torusCharacter s ξ`. -/
+/-- A nonzero element of a field {lean}`K` is the underlying value of a surjective split-torus
+character $`s \mapsto \operatorname{torusCharacter}(s, \xi)`. -/
 theorem exists_torusCharacter_val_eq {κ K : Type*} [Fintype κ] [Field K] {ξ : κ → ℤ}
     (hsurj : Function.Surjective fun s : κ → Kˣ => torusCharacter s ξ) {x : K} (hx : x ≠ 0) :
     ∃ s : κ → Kˣ, (torusCharacter s ξ : K) = x := by
@@ -106,8 +111,8 @@ variable {κ K : Type*} [Fintype κ] [Field K] (f : K →+ K) {ξ η : κ → �
   (hscale : ∀ (s : κ → Kˣ) (u : K),
     f ((torusCharacter s ξ : K) * u) = (torusCharacter s η : K) * f u)
 
-/-- **Upgrading a unital additive map (`f 1 = 1`) intertwined with a surjective split-torus
-character to a ring endomorphism.** -/
+/-- *Upgrading a unital additive map ({lean}`f 1 = 1`) intertwined with a surjective split-torus
+character to a ring endomorphism.* -/
 def toRingHomOfTorusCharacter : K →+* K where
   toFun := f; map_zero' := f.map_zero; map_add' := f.map_add; map_one' := hf1
   map_mul' x y := by
@@ -116,19 +121,21 @@ def toRingHomOfTorusCharacter : K →+* K where
     have hfx : f x = (torusCharacter s η : K) := by simpa [hxval, hf1] using hscale s 1
     rw [← hxval, hscale s y, hxval, hfx]
 
-/-- Function coercion of `toRingHomOfTorusCharacter` is `f`. -/
+/-- Function coercion of {name}`toRingHomOfTorusCharacter` is {lean}`f`. -/
 @[simp] theorem coe_toRingHomOfTorusCharacter :
     ⇑(f.toRingHomOfTorusCharacter hsurj hf1 hscale) = f := (rfl)
 
-/-- Pointwise evaluation of `toRingHomOfTorusCharacter`. -/
+/-- Pointwise evaluation of {name}`toRingHomOfTorusCharacter`. -/
 @[simp] theorem toRingHomOfTorusCharacter_apply (x : K) :
     f.toRingHomOfTorusCharacter hsurj hf1 hscale x = f x := (rfl)
 
-/-- Coercing `toRingHomOfTorusCharacter` back to an `AddMonoidHom` recovers `f`. -/
+/-- Coercing {name}`toRingHomOfTorusCharacter` back to an {name}`AddMonoidHom` recovers {lean}`f`.
+-/
 @[simp] theorem toAddMonoidHom_toRingHomOfTorusCharacter :
     (f.toRingHomOfTorusCharacter hsurj hf1 hscale : K →+ K) = f := (rfl)
 
-/-- On torus character values of `ξ`, `toRingHomOfTorusCharacter` sends `ξ(s)` to `η(s)`. -/
+/-- On torus character values of {lean}`ξ`, {name}`toRingHomOfTorusCharacter` sends $`\xi(s)` to
+$`\eta(s)`. -/
 theorem toRingHomOfTorusCharacter_torusCharacter (s : κ → Kˣ) :
     f.toRingHomOfTorusCharacter hsurj hf1 hscale (torusCharacter s ξ : K) =
       (torusCharacter s η : K) := by
@@ -138,8 +145,8 @@ end AddMonoidHom
 
 namespace TauCeti
 
-/-- **A zero-preserving map out of a field `K` is uniquely determined by its values on a surjective
-split-torus character.** -/
+/-- *A zero-preserving map out of a field {lean}`K` is uniquely determined by its values on a
+surjective split-torus character.* -/
 theorem eq_of_map_torusCharacter_eq {κ K F S : Type*} [Fintype κ] [Field K] [Zero S]
     [FunLike F K S] [ZeroHomClass F K S] {g₁ g₂ : F} {ξ : κ → ℤ}
     (hsurj : Function.Surjective fun s : κ → Kˣ => torusCharacter s ξ)

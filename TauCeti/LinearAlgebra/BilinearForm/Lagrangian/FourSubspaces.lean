@@ -12,6 +12,8 @@ import TauCeti.LinearAlgebra.BilinearForm.Isotropic
 import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
 import TauCeti.LinearAlgebra.Prod.Graph
 
+set_option doc.verso true
+
 /-!
 # Isotropic subspaces meeting four Lagrangians
 
@@ -27,7 +29,7 @@ half-dimension incidence locus, including in characteristic two.
 
 ## References
 
-* Brian Lawrence and Akshay Venkatesh, *Diophantine problems and p-adic period mappings*,
+* Brian Lawrence and Akshay Venkatesh, _Diophantine problems and p-adic period mappings_,
   [arXiv:1807.02721v3](https://arxiv.org/abs/1807.02721v3), §6, Lemma 6.4 and its proof,
   pp. 33–34.
 -/
@@ -105,11 +107,11 @@ private theorem graph_eq_orthogonal [Fintype ι] [DecidableEq ι] {b : Basis (ι
       apply_inr_eq_coord_of_toMatrix_eq_J hb]
     by_cases hij : i = j <;> simp [hij, Basis.coord_apply]
 
-/-- **Four Lagrangians in arbitrary characteristic.** A symplectic space admits a
-Lagrangian `L` and a family of Lagrangians `G` indexed by the diagonal entries of an
-operator. For any injective choice `a`, the only isotropic subspace meeting each of
-`L`, `G 0`, `G 1` and `G a` in at least half its dimension is zero. In particular over
-an infinite field one can always make such a choice, including when `d = 0`. -/
+/-- *Four Lagrangians in arbitrary characteristic.* A symplectic space admits a
+Lagrangian $`L` and a family of Lagrangians $`G` indexed by the diagonal entries of an
+operator. For any injective choice $`a`, the only isotropic subspace meeting each of
+$`L`, $`G(0)`, $`G(1)` and $`G(a)` in at least half its dimension is zero. In particular over
+an infinite field one can always make such a choice, including when $`d = 0`. -/
 theorem IsAlt.exists_four_lagrangians [FiniteDimensional K V] (hB : B.IsAlt)
     (hnd : B.Nondegenerate) :
     ∃ d : ℕ, 2 * d = finrank K V ∧

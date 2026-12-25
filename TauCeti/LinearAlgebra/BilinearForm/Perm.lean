@@ -11,6 +11,8 @@ import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
 import TauCeti.Algebra.BigOperators.Ring.Finset
 import TauCeti.LinearAlgebra.BilinearMap.Sum
 
+set_option doc.verso true
+
 /-!
 # Permutation-invariant bilinear forms on the coordinate-sum-zero subspace
 
@@ -21,7 +23,7 @@ coordinate vectors: the matrix of the form has one value on the diagonal and one
 diagonal.
 
 This is the linear-algebra step in Čencov's theorem; see N. N. Čencov,
-*Statistical Decision Rules and Optimal Inference* (1982), pp. 160–161.
+_Statistical Decision Rules and Optimal Inference_ (1982), pp. 160–161.
 -/
 
 public section
@@ -34,11 +36,11 @@ namespace LinearMap.BilinForm
 
 variable {K ι : Type*} [Field K] [Fintype ι]
 
-/-- **Permutation-invariant bilinear forms on the vectors of coordinate sum zero.** Suppose
-`ι` is empty or its cardinality is nonzero in the field `K`. A bilinear form `B` on `ι → K` with
-`B (u ∘ σ) (v ∘ σ) = B u v` for
-every permutation `σ` of `ι` and all `u`, `v` of coordinate sum `0` is, on these vectors, a
-multiple of `∑ i, u i * v i`. No symmetry of `B` is assumed. -/
+/-- *Permutation-invariant bilinear forms on the vectors of coordinate sum zero.* Suppose {lean}`ι`
+is empty or its cardinality is nonzero in the field {lean}`K`. A bilinear form {lean}`B` on
+$`\iota \to K` with $`B (u \circ \sigma) (v \circ \sigma) = B u v` for every permutation $`\sigma`
+of {lean}`ι` and all $`u`, $`v` of coordinate sum $`0` is, on these vectors, a multiple of
+{lean}`fun (u v : ι → K) => ∑ i, u i * v i`. No symmetry of {lean}`B` is assumed. -/
 theorem exists_eq_mul_sum_mul_of_forall_comp_perm (B : LinearMap.BilinForm K (ι → K))
     (hcard : Nonempty ι → (Fintype.card ι : K) ≠ 0)
     (hB : ∀ σ : Equiv.Perm ι, ∀ u ∈ singleParityCheckCode K ι, ∀ v ∈ singleParityCheckCode K ι,

@@ -11,71 +11,81 @@ public import TauCeti.Combinatorics.PermutationTriple.OrbitDecomposition.Basic
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.GroupTheory.Perm.OrbitCount.FinRotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faces and planarity of PD-codes
 
-A `TauCeti.PDCode` lists the four half-edges at each crossing in counterclockwise order and pairs
-the two ends of each arc, but nothing in the code forces these data to come from a diagram drawn
-in the plane. This file supplies the face data that decides it. The half-edges of a code are the
-darts of its underlying `4`-valent graph, the counterclockwise rotation of the slots at each
-crossing (`TauCeti.PDCode.crossingRotation`) is its rotation system, and the arc matching is its
-edge involution. As for any rotation system, the orbits of the composite `TauCeti.PDCode.facePerm`,
-which turns to the next slot counterclockwise and then runs along the arc from there, are the faces
-of the closed oriented surface on which the graph is cellularly embedded
-(Lando–Zvonkin, §1.3). For a connected diagram in the plane they are the regions of the diagram.
+A {name}`TauCeti.PDCode` lists the four half-edges at each crossing in counterclockwise order and
+pairs the two ends of each arc, but nothing in the code forces these data to come from a diagram
+drawn in the plane. This file supplies the face data that decides it. The half-edges of a code are
+the darts of its underlying $`4`-valent graph, the counterclockwise rotation of the slots at each
+crossing ({forward}`TauCeti.PDCode.crossingRotation`) is its rotation system, and the arc matching
+is its edge involution. As for any rotation system, the orbits of the composite
+{forward}`TauCeti.PDCode.facePerm`, which turns to the next slot counterclockwise and then runs
+along the arc from there, are the faces of the closed oriented surface on which the graph is
+cellularly embedded (Lando–Zvonkin, §1.3). For a connected diagram in the plane they are the regions
+of the diagram.
 
-This is the permutation-triple encoding of the graph: `TauCeti.PDCode.toPermutationTriple` has
-the crossing rotation and the arc matching as its first two components and the inverse face
-permutation as the third. Its Euler characteristic counts `n` vertices, `2 * n` edges and the
-faces, so it is `faceCount - n` (`TauCeti.PDCode.eulerChar_toPermutationTriple`). Each connected
-component of the graph contributes at most `2`, with equality exactly for a sphere, so a code is
-**planar** (`TauCeti.PDCode.IsPlanar`) when the Euler characteristic is twice the number of
-connected components, the monodromy orbits of the triple. For a connected code this is Euler's
-count of `n + 2` regions (`TauCeti.PDCode.isPlanar_iff_faceCount_eq_of_isConnected`).
+This is the permutation-triple encoding of the graph: {forward}`TauCeti.PDCode.toPermutationTriple`
+has the crossing rotation and the arc matching as its first two components and the inverse face
+permutation as the third. Its Euler characteristic counts $`n` vertices, $`2 \cdot n` edges and the
+faces, so it is {forward_lean (ns := TauCeti.PDCode)}`faceCount - n`
+({forward}`TauCeti.PDCode.eulerChar_toPermutationTriple`). Each connected component of the graph
+contributes at most $`2`, with equality exactly for a sphere, so a code is *planar*
+({forward}`TauCeti.PDCode.IsPlanar`) when the Euler characteristic is twice the number of connected
+components, the monodromy orbits of the triple. For a connected code this is Euler's count of
+$`n + 2` regions ({forward}`TauCeti.PDCode.isPlanar_iff_faceCount_eq_of_isConnected`).
 
 Throughout, the underlying graph is the one supported on the crossings: its vertices are the
 crossings and its edges the arcs between them. The crossing-free circles of a code
-(`TauCeti.PDCode.crossinglessComponentCount`) are not part of it, so they contribute neither faces
-to `TauCeti.PDCode.faceCount` nor connected components to the monodromy orbits. They play no part
-in planarity either, since a circle alone always lies in a sphere.
+({name}`TauCeti.PDCode.crossinglessComponentCount`) are not part of it, so they contribute neither
+faces to {forward}`TauCeti.PDCode.faceCount` nor connected components to the monodromy orbits. They
+play no part in planarity either, since a circle alone always lies in a sphere.
 
 Planarity is invariant under mirroring and relabelling. The one-crossing kink is planar, while the
 one-crossing code whose arcs join opposite slots, two circles meeting in a single crossing, is not
-(`TauCeti.PDCode.exists_not_isPlanar`): its graph embeds only in the torus.
+({forward}`TauCeti.PDCode.exists_not_isPlanar`): its graph embeds only in the torus.
 
 The face permutation locates the arcs that border a common region: two half-edges lie on the same
-face exactly when `TauCeti.PDCode.face` agrees on them (`TauCeti.PDCode.face_eq_face_iff`). This
-is the locality data that the second and third Reidemeister moves need beyond the algebraic
-operation `TauCeti.PDCode.insertClasp`.
+face exactly when {forward}`TauCeti.PDCode.face` agrees on them
+({forward}`TauCeti.PDCode.face_eq_face_iff`). This is the locality data that the second and third
+Reidemeister moves need beyond the algebraic operation
+{name (scope := "TauCeti.KnotTheory.PDCode.ClaspInsertion.Basic")}`TauCeti.PDCode.insertClasp`.
 
 ## Main definitions
 
-* `TauCeti.PDCode.crossingRotation`: the counterclockwise rotation of the slots at each crossing.
-* `TauCeti.PDCode.toPermutationTriple`: the permutation triple of the underlying graph.
-* `TauCeti.PDCode.facePerm` and `TauCeti.PDCode.faceCount`: the face traversal and the number of
-  faces of the underlying graph.
-* `TauCeti.PDCode.Face` and `TauCeti.PDCode.face`: the faces, as orbits of the face traversal, and
-  the face at a half-edge.
-* `TauCeti.PDCode.IsPlanar`: every connected component of the underlying graph is a sphere.
+* {forward}`TauCeti.PDCode.crossingRotation`: the counterclockwise rotation of the slots at each
+  crossing.
+* {forward}`TauCeti.PDCode.toPermutationTriple`: the permutation triple of the underlying graph.
+* {forward}`TauCeti.PDCode.facePerm` and {forward}`TauCeti.PDCode.faceCount`: the face traversal and
+  the number of faces of the underlying graph.
+* {forward}`TauCeti.PDCode.Face` and {forward}`TauCeti.PDCode.face`: the faces, as orbits of the
+  face traversal, and the face at a half-edge.
+* {forward}`TauCeti.PDCode.IsPlanar`: every connected component of the underlying graph is a sphere.
 
 ## Main results
 
-* `TauCeti.PDCode.eulerChar_toPermutationTriple`: the Euler characteristic is `faceCount - n`.
-* `TauCeti.PDCode.faceCount_le`: if the underlying graph has `c` connected components, it has at
-  most `n + 2 * c` faces, with equality exactly for planar codes
-  (`TauCeti.PDCode.isPlanar_iff_faceCount_eq`).
-* `TauCeti.PDCode.mem_orbit_of_face_eq_face`: half-edges on one face lie in one connected
-  component, and so does a half-edge `h` with every half-edge on the face at the far end
-  `D.edgePair.val h` of its arc (`TauCeti.PDCode.mem_orbit_of_face_edgePair_eq_face`).
-* `TauCeti.PDCode.isPlanar_mirror` and `TauCeti.PDCode.isPlanar_relabel`: invariance.
-* `TauCeti.PDCode.isPlanar_kink` and `TauCeti.PDCode.exists_not_isPlanar`.
+* {forward}`TauCeti.PDCode.eulerChar_toPermutationTriple`: the Euler characteristic is
+  {forward_lean (ns := TauCeti.PDCode)}`faceCount - n`.
+* {forward}`TauCeti.PDCode.faceCount_le`: if the underlying graph has $`c` connected components, it
+  has at most $`n + 2 \cdot c` faces, with equality exactly for planar codes
+  ({forward}`TauCeti.PDCode.isPlanar_iff_faceCount_eq`).
+* {forward}`TauCeti.PDCode.mem_orbit_of_face_eq_face`: half-edges on one face lie in one connected
+  component, and so does a half-edge $`h` with every half-edge on the face at the far end
+  {forward_lean (ns := TauCeti.PDCode)}`(D : PDCode n).edgePair.val h` of its arc
+  ({forward}`TauCeti.PDCode.mem_orbit_of_face_edgePair_eq_face`).
+* {forward}`TauCeti.PDCode.isPlanar_mirror` and {forward}`TauCeti.PDCode.isPlanar_relabel`:
+  invariance.
+* {forward}`TauCeti.PDCode.isPlanar_kink` and {forward}`TauCeti.PDCode.exists_not_isPlanar`.
 
 ## References
 
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.3 (rotation systems and their faces) and §1.5.
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2--3 (the PD convention).
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2--3 (the PD convention).
 -/
 
 public section
@@ -136,7 +146,8 @@ theorem crossingRotation_relabel {m : ℕ} (D : PDCode n) (half : Fin (4 * n) �
   rw [he, crossingRotation_crossing, crossing_relabel]
   simp
 
-/-- Every arc is an orbit of the arc matching, so a code with `n` crossings has `2 * n` arcs. -/
+/-- Every arc is an orbit of the arc matching, so a code with {lean}`n` crossings has $`2 \cdot n`
+arcs. -/
 @[simp]
 theorem orbitCount_edgePair (D : PDCode n) : orbitCount D.edgePair.val = 2 * n := by
   have h := D.edgePair.prop.two_mul_orbitCount
@@ -312,16 +323,16 @@ theorem mem_orbit_of_face_eq_face (D : PDCode n) {h h' : Fin (4 * n)}
   obtain ⟨k, hk⟩ := D.face_eq_face_iff.mp hface
   exact ⟨⟨D.facePerm ^ k, zpow_mem D.facePerm_mem_monodromyGroup k⟩, hk⟩
 
-/-- If the face at the far end of the arc ending at `h` is the face at `h'`, then `h'` lies in the
-connected component of `h`. -/
+/-- If the face at the far end of the arc ending at {lean}`h` is the face at {lean}`h'`, then
+{lean}`h'` lies in the connected component of {lean}`h`. -/
 theorem mem_orbit_of_face_edgePair_eq_face (D : PDCode n) {h h' : Fin (4 * n)}
     (hface : D.face (D.edgePair.val h) = D.face h') :
     h' ∈ MulAction.orbit D.toPermutationTriple.monodromyGroup h := by
   obtain ⟨g, hg⟩ := D.mem_orbit_of_face_eq_face hface
   exact ⟨g * ⟨D.edgePair.val, D.edgePair_mem_monodromyGroup⟩, (mul_smul g _ h).trans hg⟩
 
-/-- **Euler's formula for a PD-code.** The underlying graph has `n` vertices and `2 * n` edges,
-so its Euler characteristic is the number of faces less the number of crossings. -/
+/-- *Euler's formula for a PD-code.* The underlying graph has {lean}`n` vertices and $`2 \cdot n`
+edges, so its Euler characteristic is the number of faces less the number of crossings. -/
 theorem eulerChar_toPermutationTriple (D : PDCode n) :
     D.toPermutationTriple.eulerChar = D.faceCount - n := by
   rw [PermutationTriple.eulerChar_def, toPermutationTriple_σ0, toPermutationTriple_σ1,
@@ -330,8 +341,8 @@ theorem eulerChar_toPermutationTriple (D : PDCode n) :
   push_cast
   ring
 
-/-- If the underlying graph of a PD-code has `c` connected components, it has at most `n + 2 * c`
-faces. -/
+/-- If the underlying graph of a PD-code has $`c` connected components, it has at most
+$`n + 2 \cdot c` faces. -/
 theorem faceCount_le (D : PDCode n) :
     D.faceCount ≤ n + 2 * Nat.card D.toPermutationTriple.MonodromyOrbit := by
   have h : D.toPermutationTriple.eulerChar ≤
@@ -342,9 +353,9 @@ theorem faceCount_le (D : PDCode n) :
 
 /-! ### Planarity -/
 
-/-- A PD-code is **planar** when every connected component of its underlying graph, with the
+/-- A PD-code is *planar* when every connected component of its underlying graph, with the
 counterclockwise rotation at each crossing, is embedded in a sphere. Since each component has
-Euler characteristic at most `2`, with equality exactly for the sphere, this says that the Euler
+Euler characteristic at most $`2`, with equality exactly for the sphere, this says that the Euler
 characteristic is twice the number of components. Crossing-free circles are not part of the
 underlying graph and do not affect planarity. -/
 def IsPlanar (D : PDCode n) : Prop :=
@@ -356,15 +367,15 @@ theorem isPlanar_def (D : PDCode n) :
       D.toPermutationTriple.eulerChar = 2 * Nat.card D.toPermutationTriple.MonodromyOrbit :=
   Iff.rfl
 
-/-- A PD-code whose underlying graph has `c` connected components is planar exactly when the
-graph has `n + 2 * c` faces, the largest possible number. -/
+/-- A PD-code whose underlying graph has $`c` connected components is planar exactly when the
+graph has $`n + 2 \cdot c` faces, the largest possible number. -/
 theorem isPlanar_iff_faceCount_eq (D : PDCode n) :
     D.IsPlanar ↔ D.faceCount = n + 2 * Nat.card D.toPermutationTriple.MonodromyOrbit := by
   rw [isPlanar_def, eulerChar_toPermutationTriple]
   omega
 
-/-- A PD-code with `n` crossings and connected underlying graph is planar exactly when the graph
-has `n + 2` faces. -/
+/-- A PD-code with {lean}`n` crossings and connected underlying graph is planar exactly when the
+graph has $`n + 2` faces. -/
 theorem isPlanar_iff_faceCount_eq_of_isConnected {D : PDCode n}
     (hD : D.toPermutationTriple.IsConnected) : D.IsPlanar ↔ D.faceCount = n + 2 := by
   have := hD.isPretransitive
@@ -434,14 +445,14 @@ theorem faceCount_kink : kink.faceCount = 3 := by
   rw [faceCount_def, hface, orbitCount_permCongr, orbitCount_prodCongrRight_const, Nat.card_unique]
   omega
 
-/-- **The kink is planar.** -/
+/-- *The kink is planar.* -/
 @[simp]
 theorem isPlanar_kink : kink.IsPlanar := by
   rw [isPlanar_iff_faceCount_eq_of_isConnected
     (isConnected_toPermutationTriple_of_one_crossing kink),
     faceCount_kink]
 
-/-- **Not every PD-code is planar.** The one-crossing code whose two arcs join opposite slots
+/-- *Not every PD-code is planar.* The one-crossing code whose two arcs join opposite slots
 consists of two circles meeting in a single crossing, which no diagram in the plane can have. Its
 face traversal is a single cycle, so its graph has one face and embeds in the torus but not in the
 sphere. -/

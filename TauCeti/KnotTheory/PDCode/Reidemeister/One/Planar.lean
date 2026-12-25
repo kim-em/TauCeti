@@ -9,6 +9,8 @@ public import TauCeti.KnotTheory.PDCode.Reidemeister.One.Basic
 public import TauCeti.KnotTheory.PDCode.Planar
 import TauCeti.Data.Fin.Basic
 
+set_option doc.verso true
+
 /-!
 # Planarity of arc kink insertion
 
@@ -22,10 +24,10 @@ The face calculation explicitly splices three new darts into the old face traver
 leaves the fourth as a new singleton face. The component comparison retains the old dart
 representatives and assigns all four new darts to the component of the cut arc.
 
-Reference: W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 1 (Reidemeister
-moves); S. K. Lando and A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, §1.3
+Reference: W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 1 (Reidemeister
+moves); S. K. Lando and A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, §1.3
 (rotation systems and faces). The quotient argument uses the same generator-invariance
-method as `TauCeti.KnotTheory.PDCode.ClaspInsertion.Basic`.
+method as {module -checked}`TauCeti.KnotTheory.PDCode.ClaspInsertion.Basic`.
 -/
 
 public section
@@ -96,7 +98,7 @@ theorem faceCount_reidemeisterOne :
   dsimp [σ] at h₀ h₁ h₂ h₃
   omega
 
-/-! ### Crossing-graph components -/
+/-! ## Crossing-graph components -/
 
 private def newOrbit (z : Fin (4 * n) ⊕ Fin 4) :
     (D.reidemeisterOne h b).toPermutationTriple.MonodromyOrbit :=

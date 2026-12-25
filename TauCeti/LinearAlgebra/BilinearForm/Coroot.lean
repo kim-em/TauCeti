@@ -10,41 +10,50 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.BilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coroots of a bilinear form on an anisotropic subspace
 
-Let `B` be a bilinear form on a module `V` over a field `K` and `t` a finite-dimensional subspace
-on which `B` is anisotropic, for instance a subspace on which `B` is positive definite over `ℝ`.
-The restriction of `B` to `t` is nondegenerate (`LinearMap.BilinForm.nondegenerate_of_anisotropic`),
-so every linear form `γ` on `t` is represented by a vector `a ∈ t`, `B(a, H) = γ(H)` for `H ∈ t`
-(`LinearMap.BilinForm.exists_forall_apply_eq`). The **coroot** of `γ` is
+Let $`B` be a bilinear form on a module $`V` over a field $`K` and $`t` a finite-dimensional
+subspace on which $`B` is anisotropic, for instance a subspace on which $`B` is positive definite
+over $`\mathbb{R}`. The restriction of $`B` to $`t` is nondegenerate
+({name}`LinearMap.BilinForm.nondegenerate_of_anisotropic`), so every linear form $`\gamma` on $`t`
+is represented by a vector $`a \in t`, $`B(a, H) = \gamma(H)` for $`H \in t`
+({forward}`LinearMap.BilinForm.exists_forall_apply_eq`). The *coroot* of $`\gamma` is
 
-`γ^∨ = 2 a / B(a, a)`
+$`\gamma^\vee = 2 a / B(a, a)`
 
-(`LinearMap.BilinForm.coroot`, characterized by
-`LinearMap.BilinForm.coroot_eq_of_forall_apply_eq`). It is the coroot of the reflection
-`H ↦ H - γ(H) γ^∨` of `t` in the hyperplane `ker γ`, which is `B`-orthogonal when `B` is
-symmetric: `γ(γ^∨) = 2` for `γ ≠ 0` (`LinearMap.BilinForm.apply_coroot`). This is the coroot of a
-root in the invariant metric, as for the roots of a compact Lie algebra with respect to a maximal
-abelian subalgebra.
+({forward}`LinearMap.BilinForm.coroot`, characterized by
+{forward}`LinearMap.BilinForm.coroot_eq_of_forall_apply_eq`). It is the coroot of the reflection
+$`H \mapsto H - \gamma(H) \gamma^\vee` of $`t` in the hyperplane $`\ker \gamma`, which is
+$`B`-orthogonal when $`B` is symmetric: $`\gamma(\gamma^\vee) = 2` for $`\gamma \ne 0`
+({forward}`LinearMap.BilinForm.apply_coroot`). This is the coroot of a root in the invariant metric,
+as for the roots of a compact Lie algebra with respect to a maximal abelian subalgebra.
 
-* The pairing of a form `δ` with `γ^∨` is `δ(γ^∨) = 2 δ(a) / B(a, a)`
-  (`LinearMap.BilinForm.apply_coroot_eq_of_forall_apply_eq`).
-* The coroot is `B`-orthogonal to `ker γ`: `B(γ^∨, X) = 0` when `γ X = 0`
-  (`LinearMap.BilinForm.coroot_apply_eq_zero_of_apply_eq_zero`), and for a symmetric `B` also
-  `B(X, γ^∨) = 0` (`LinearMap.BilinForm.apply_coroot_eq_zero_of_apply_eq_zero`).
-* The coroot of `c γ` is `c⁻¹ γ^∨` (`LinearMap.BilinForm.coroot_smul`), in particular the coroot of
-  `-γ` is `-γ^∨` (`LinearMap.BilinForm.coroot_neg`), and the coroot of a nonzero form is nonzero
-  (`LinearMap.BilinForm.coroot_ne_zero`).
-* The reflection `δ - δ(γ^∨) γ` of a nonzero form `δ` in a nonzero form `γ` is nonzero
-  (`LinearMap.BilinForm.sub_apply_coroot_smul_ne_zero`).
-* A nonzero form is recovered from its coroot `c` as `γ = (2 / B(c, c)) B(c, ·)`
-  (`LinearMap.BilinForm.apply_eq_div_mul_coroot`), so the coroot map is injective on nonzero
-  forms (`LinearMap.BilinForm.coroot_injOn`).
-* For a symmetric `B`, the coroot of the reflection `δ - δ(γ^∨) γ` of `δ` is the reflection
-  `δ^∨ - γ(δ^∨) γ^∨` of `δ^∨` (`LinearMap.BilinForm.coroot_sub_smul`). These are the compatibility
-  conditions of roots and coroots in a root pairing (`RootPairing.mk'`).
+* The pairing of a form $`\delta` with $`\gamma^\vee` is
+  $`\delta(\gamma^\vee) = 2 \delta(a) / B(a, a)`
+  ({forward}`LinearMap.BilinForm.apply_coroot_eq_of_forall_apply_eq`).
+* The coroot is $`B`-orthogonal to $`\ker \gamma`: $`B(\gamma^\vee, X) = 0` when $`\gamma X = 0`
+  ({forward}`LinearMap.BilinForm.coroot_apply_eq_zero_of_apply_eq_zero`), and for a symmetric $`B`
+  also $`B(X, \gamma^\vee) = 0`
+  ({forward}`LinearMap.BilinForm.apply_coroot_eq_zero_of_apply_eq_zero`).
+* The coroot of $`c \gamma` is $`c^{-1} \gamma^\vee` ({forward}`LinearMap.BilinForm.coroot_smul`),
+  in particular the coroot of $`-\gamma` is $`-\gamma^\vee`
+  ({forward}`LinearMap.BilinForm.coroot_neg`), and the coroot of a nonzero form is nonzero
+  ({forward}`LinearMap.BilinForm.coroot_ne_zero`).
+* The reflection $`\delta - \delta(\gamma^\vee) \gamma` of a nonzero form $`\delta` in a nonzero
+  form $`\gamma` is nonzero ({forward}`LinearMap.BilinForm.sub_apply_coroot_smul_ne_zero`).
+* A nonzero form is recovered from its coroot $`c` as $`\gamma = (2 / B(c, c)) B(c, \cdot)`
+  ({forward}`LinearMap.BilinForm.apply_eq_div_mul_coroot`), so the coroot map is injective on
+  nonzero forms ({forward}`LinearMap.BilinForm.coroot_injOn`).
+* For a symmetric $`B`, the coroot of the reflection $`\delta - \delta(\gamma^\vee) \gamma` of
+  $`\delta` is the reflection $`\delta^\vee - \gamma(\delta^\vee) \gamma^\vee` of $`\delta^\vee`
+  ({forward}`LinearMap.BilinForm.coroot_sub_smul`). These are the compatibility conditions of roots
+  and coroots in a root pairing
+  ({name (scope := "Mathlib.LinearAlgebra.RootSystem.Basic")}`RootPairing.mk'`).
 -/
 
 public section
@@ -57,21 +66,23 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {B : LinearMap.Bi
   {t : Submodule K V} (hB : (B.restrict t).toQuadraticMap.Anisotropic) [FiniteDimensional K t]
 
 variable (B) in
-/-- The **coroot** of a form `γ` on a subspace `t` on which `B` is anisotropic: the vector
-`γ^∨ = 2 a / γ(a) = 2 a / B(a, a)` of `t`, where `a ∈ t` represents `γ` through `B`, that is
-`B(a, H) = γ(H)` for every `H ∈ t`. The coroot of `0` is `0`. -/
+/-- The *coroot* of a form {lean}`γ` on a subspace {lean}`t` on which {lean}`B` is anisotropic: the
+vector $`\gamma^\vee = 2 a / \gamma(a) = 2 a / B(a, a)` of {lean}`t`, where $`a \in t` represents
+{lean}`γ` through {lean}`B`, that is $`B(a, H) = \gamma(H)` for every $`H \in t`. The coroot of $`0`
+is $`0`.
+-/
 noncomputable def coroot (γ : Dual K t) : t :=
   (2 / γ (((B.restrict t).toDual (nondegenerate_of_anisotropic _ hB)).symm γ)) •
     ((B.restrict t).toDual (nondegenerate_of_anisotropic _ hB)).symm γ
 
 include hB in
-/-- Every form on `t` is represented by a vector of `t` through `B`, when `B` is anisotropic on
-`t`. -/
+/-- Every form on {lean}`t` is represented by a vector of {lean}`t` through {lean}`B`, when
+{lean}`B` is anisotropic on {lean}`t`. -/
 theorem exists_forall_apply_eq (γ : Dual K t) : ∃ a : t, ∀ H : t, B a H = γ H :=
   ⟨_, apply_toDual_symm_apply (hB := nondegenerate_of_anisotropic _ hB) γ⟩
 
-/-- **The coroot of a represented form.** If `a ∈ t` represents `γ` through `B`, then
-`γ^∨ = 2 a / B(a, a)`. -/
+/-- *The coroot of a represented form.* If $`a \in t` represents {lean}`γ` through {lean}`B`, then
+$`\gamma^\vee = 2 a / B(a, a)`. -/
 theorem coroot_eq_of_forall_apply_eq {γ : Dual K t} {a : t} (ha : ∀ H : t, B a H = γ H) :
     B.coroot hB γ = (2 / B a a) • a := by
   have h : ((B.restrict t).toDual (nondegenerate_of_anisotropic _ hB)).symm γ = a :=
@@ -83,46 +94,48 @@ theorem coroot_eq_of_forall_apply_eq {γ : Dual K t} {a : t} (ha : ∀ H : t, B 
 theorem coroot_zero : B.coroot hB (0 : Dual K t) = 0 := by
   simp [coroot]
 
-/-- **The pairing of a form with a coroot.** If `a ∈ t` represents `γ` through `B`, then
-`δ(γ^∨) = 2 δ(a) / B(a, a)` for every form `δ` on `t`. -/
+/-- *The pairing of a form with a coroot.* If $`a \in t` represents {lean}`γ` through {lean}`B`,
+then $`\delta(\gamma^\vee) = 2 \delta(a) / B(a, a)` for every form {lean}`δ` on {lean}`t`. -/
 theorem apply_coroot_eq_of_forall_apply_eq {γ : Dual K t} {a : t} (ha : ∀ H : t, B a H = γ H)
     (δ : Dual K t) : δ (B.coroot hB γ) = 2 * δ a / B a a := by
   rw [coroot_eq_of_forall_apply_eq hB ha, map_smul, smul_eq_mul, div_mul_eq_mul_div]
 
 omit [FiniteDimensional K t] in
 include hB in
-/-- A vector of `t` representing a nonzero form through `B`, anisotropic on `t`, has nonzero
-length. -/
+/-- A vector of {lean}`t` representing a nonzero form through {lean}`B`, anisotropic on {lean}`t`,
+has nonzero length. -/
 theorem apply_self_ne_zero_of_forall_apply_eq {γ : Dual K t} (hγ : γ ≠ 0) {a : t}
     (ha : ∀ H : t, B a H = γ H) : B a a ≠ 0 := fun h ↦
   hγ (LinearMap.ext fun H ↦ by simp [← ha, hB a h])
 
 variable {hB}
 
-/-- **`γ(γ^∨) = 2`** for a nonzero form `γ`. -/
+/-- *$`\gamma(\gamma^\vee) = 2`* for a nonzero form {lean}`γ`. -/
 @[simp]
 theorem apply_coroot {γ : Dual K t} (hγ : γ ≠ 0) : γ (B.coroot hB γ) = 2 := by
   obtain ⟨a, ha⟩ := exists_forall_apply_eq hB γ
   rw [apply_coroot_eq_of_forall_apply_eq hB ha, ← ha,
     mul_div_cancel_right₀ _ (apply_self_ne_zero_of_forall_apply_eq hB hγ ha)]
 
-/-- **The coroot is orthogonal to the kernel.** The coroot `γ^∨` satisfies `B(γ^∨, X) = 0` for
-every vector `X` of `t` on which `γ` vanishes. -/
+/-- *The coroot is orthogonal to the kernel.* The coroot $`\gamma^\vee` satisfies
+$`B(\gamma^\vee, X) = 0` for every vector {lean}`X` of {lean}`t` on which {lean}`γ` vanishes. -/
 theorem coroot_apply_eq_zero_of_apply_eq_zero {γ : Dual K t} {X : t} (hX : γ X = 0) :
     B (B.coroot hB γ) X = 0 := by
   obtain ⟨a, ha⟩ := exists_forall_apply_eq hB γ
   rw [coroot_eq_of_forall_apply_eq hB ha, Submodule.coe_smul, map_smul, LinearMap.smul_apply,
     ha X, hX, smul_zero]
 
-/-- **The coroot is orthogonal to the kernel, symmetric form.** For a symmetric form `B`, the
-coroot `γ^∨` satisfies `B(X, γ^∨) = 0` for every vector `X` of `t` on which `γ` vanishes. -/
+/-- *The coroot is orthogonal to the kernel, symmetric form.* For a symmetric form {lean}`B`, the
+coroot $`\gamma^\vee` satisfies $`B(X, \gamma^\vee) = 0` for every vector {lean}`X` of {lean}`t` on
+which {lean}`γ` vanishes. -/
 theorem apply_coroot_eq_zero_of_apply_eq_zero (hBs : B.IsSymm) {γ : Dual K t} {X : t}
     (hX : γ X = 0) : B X (B.coroot hB γ) = 0 :=
   (hBs.eq _ _).trans (coroot_apply_eq_zero_of_apply_eq_zero hX)
 
-/-- **The reflection of a nonzero form is nonzero.** For `γ ≠ 0` and `δ ≠ 0`, the reflection
-`δ - δ(γ^∨) γ` is nonzero: evaluated at `γ^∨` it is `-δ(γ^∨)`, so if it vanished then
-`δ(γ^∨) = 0` and `δ` would be `0`. -/
+/-- *The reflection of a nonzero form is nonzero.* For $`\gamma \ne 0` and $`\delta \ne 0`, the
+reflection $`\delta - \delta(\gamma^\vee) \gamma` is nonzero: evaluated at $`\gamma^\vee` it is
+$`-\delta(\gamma^\vee)`, so if it vanished then $`\delta(\gamma^\vee) = 0` and {lean}`δ` would be
+$`0`. -/
 theorem sub_apply_coroot_smul_ne_zero {γ δ : Dual K t} (hγ : γ ≠ 0) (hδ : δ ≠ 0) :
     δ - δ (B.coroot hB γ) • γ ≠ 0 := by
   intro h
@@ -133,7 +146,7 @@ theorem sub_apply_coroot_smul_ne_zero {γ δ : Dual K t} (hγ : γ ≠ 0) (hδ :
     linear_combination -this
   exact hδ (by rwa [hc, zero_smul, sub_zero] at h)
 
-/-- The coroot of `c γ` is `c⁻¹ γ^∨`. -/
+/-- The coroot of $`c \gamma` is $`c^{-1} \gamma^\vee`. -/
 @[simp]
 theorem coroot_smul (c : K) (γ : Dual K t) : B.coroot hB (c • γ) = c⁻¹ • B.coroot hB γ := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -150,7 +163,7 @@ theorem coroot_smul (c : K) (γ : Dual K t) : B.coroot hB (c • γ) = c⁻¹ �
   simp only [Submodule.coe_smul, map_smul, LinearMap.smul_apply, smul_eq_mul]
   field_simp
 
-/-- The coroot of `-γ` is `-γ^∨`. -/
+/-- The coroot of $`-\gamma` is $`-\gamma^\vee`. -/
 @[simp]
 theorem coroot_neg (γ : Dual K t) : B.coroot hB (-γ) = -B.coroot hB γ := by
   rw [← neg_one_smul K γ, coroot_smul, inv_neg, inv_one, neg_one_smul]
@@ -161,7 +174,8 @@ variable [NeZero (2 : K)]
 theorem coroot_ne_zero {γ : Dual K t} (hγ : γ ≠ 0) : B.coroot hB γ ≠ 0 := fun h ↦
   two_ne_zero (α := K) <| by rw [← apply_coroot (hB := hB) hγ, h, map_zero]
 
-/-- A nonzero form `γ` is recovered from its coroot `c = γ^∨` as `γ(H) = (2 / B(c, c)) B(c, H)`. -/
+/-- A nonzero form {lean}`γ` is recovered from its coroot $`c = \gamma^\vee` as
+$`\gamma(H) = (2 / B(c, c)) B(c, H)`. -/
 theorem apply_eq_div_mul_coroot {γ : Dual K t} (hγ : γ ≠ 0) (H : t) :
     γ H = 2 / B (B.coroot hB γ) (B.coroot hB γ) * B (B.coroot hB γ) H := by
   obtain ⟨a, ha⟩ := exists_forall_apply_eq hB γ
@@ -170,14 +184,16 @@ theorem apply_eq_div_mul_coroot {γ : Dual K t} (hγ : γ ≠ 0) (H : t) :
     LinearMap.smul_apply, smul_eq_mul, ← ha]
   field_simp
 
-/-- **A nonzero form is determined by its coroot.** -/
+/-- *A nonzero form is determined by its coroot.* -/
 theorem coroot_injOn : InjOn (B.coroot hB (t := t)) {γ | γ ≠ 0} := fun γ hγ δ hδ h ↦
   LinearMap.ext fun H ↦ by
     rw [apply_eq_div_mul_coroot (hB := hB) hγ, apply_eq_div_mul_coroot (hB := hB) hδ, h]
 
-/-- **The coroots are compatible with the reflections.** For a symmetric form `B`, anisotropic on
-`t`, and forms `γ, δ` on `t`, the coroot of the reflection `δ - δ(γ^∨) γ` of `δ` is the reflection
-`δ^∨ - γ(δ^∨) γ^∨` of the coroot: the reflection is an isometry of `B`. -/
+/-- *The coroots are compatible with the reflections.* For a symmetric form {lean}`B`, anisotropic
+on {lean}`t`, and forms $`\gamma, \delta` on {lean}`t`, the coroot of the reflection
+$`\delta - \delta(\gamma^\vee) \gamma` of {lean}`δ` is the reflection
+$`\delta^\vee - \gamma(\delta^\vee) \gamma^\vee` of the coroot: the reflection is an isometry of
+{lean}`B`. -/
 theorem coroot_sub_smul (hBs : B.IsSymm) (γ δ : Dual K t) :
     B.coroot hB (δ - δ (B.coroot hB γ) • γ) =
       B.coroot hB δ - γ (B.coroot hB δ) • B.coroot hB γ := by

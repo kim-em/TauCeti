@@ -8,13 +8,15 @@ module
 public import TauCeti.KnotTheory.Jimbo.Enhancement.Basic
 public import Mathlib.LinearAlgebra.Trace
 
+set_option doc.verso true
+
 /-!
 # The weighted trace of the Jimbo braid representation
 
-The weighted trace is `tr (ρ(b) * μ^{⊗n})`, where `ρ` is the Jimbo representation
-and `μ` is Turaev's diagonal enhancement. It is invariant under braid conjugation
-and satisfies the unnormalized HOMFLY skein relation. On the identity braid it is
-the `n`-th power of the quantum dimension `∑ a, q ^ (N - 1 - 2 * a)`.
+The weighted trace is $`tr (\rho(b) \cdot \mu^{\otimes n})`, where $`\rho` is the Jimbo
+representation and $`\mu` is Turaev's diagonal enhancement. It is invariant under braid conjugation
+and satisfies the unnormalized HOMFLY skein relation. On the identity braid it is the $`n`-th power
+of the quantum dimension $`\sum_{a} q^{N - 1 - 2a}`.
 
 The coefficient formula makes the trace computable in the canonical word basis.
 The two single-crossing values check both signs of the enhancement against the
@@ -23,12 +25,12 @@ the writhe normalization and the general stabilization laws are separate results
 
 ## References
 
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math.
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math.
   92 (1988), 527-553 (weighted traces of enhanced Yang-Baxter operators).
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335-388 (the trace construction of HOMFLY).
 
-The trace uses Mathlib's basis-independent `LinearMap.trace`; the representation
+The trace uses Mathlib's basis-independent {name}`LinearMap.trace`; the representation
 and enhancement are constructed in the companion modules.
 -/
 
@@ -41,8 +43,8 @@ namespace TauCeti.KnotTheory
 
 variable {R : Type*} [CommRing R] {N n : ℕ}
 
-/-- Turaev's weighted trace of a braid in the Jimbo representation with `N` colours.
-No division by the quantum dimension or by `q - q⁻¹` is required. -/
+/-- Turaev's weighted trace of a braid in the Jimbo representation with {lean}`N` colours.
+No division by the quantum dimension or by $`q - q^{-1}` is required. -/
 noncomputable def jimboWeightedTrace (q : Rˣ) (b : BraidGroup n) : R :=
   LinearMap.trace R ((Fin n → Fin N) →₀ R)
     ((jimbo (Fin N) q b : Module.End R ((Fin n → Fin N) →₀ R)) * jimboEnhancement q)
@@ -66,7 +68,7 @@ theorem jimboWeightedTrace_eq_sum (q : Rˣ) (b : BraidGroup n) :
     mul_apply_eq_comp, Finsupp.coe_basisSingleOne, jimboEnhancement_single_one, map_smul]
   simp [mul_comm]
 
-/-- The trace of the identity braid, whose closure is the `n`-component unlink. -/
+/-- The trace of the identity braid, whose closure is the {lean}`n`-component unlink. -/
 @[simp]
 theorem jimboWeightedTrace_one (q : Rˣ) :
     jimboWeightedTrace (N := N) q (1 : BraidGroup n) =
@@ -100,7 +102,7 @@ theorem jimboWeightedTrace_skein (q : Rˣ) (b c : BraidGroup n) (i : Fin (n - 1)
   rw [val_jimbo_sigma_eq_val_inv_add, mul_add, add_mul, add_mul, map_add]
   simp
 
-/-- The positive crossing on two strands has trace `q ^ N` times the quantum dimension. -/
+/-- The positive crossing on two strands has trace $`q^N` times the quantum dimension. -/
 @[simp]
 theorem jimboWeightedTrace_sigma_two (q : Rˣ) :
     jimboWeightedTrace (N := N) q (BraidGroup.sigma (0 : Fin (2 - 1))) =
@@ -125,7 +127,7 @@ theorem jimboWeightedTrace_sigma_two (q : Rˣ) :
       ring
     _ = _ := by rw [sum_jimboGenerator_coeff_mul_weight, ite_eq_left rfl]
 
-/-- The negative crossing on two strands has trace `q ^ (-N)` times the quantum dimension. -/
+/-- The negative crossing on two strands has trace $`q^{-N}` times the quantum dimension. -/
 @[simp]
 theorem jimboWeightedTrace_sigma_two_inv (q : Rˣ) :
     jimboWeightedTrace (N := N) q ((BraidGroup.sigma (0 : Fin (2 - 1)))⁻¹) =
@@ -135,7 +137,7 @@ theorem jimboWeightedTrace_sigma_two_inv (q : Rˣ) :
   have hs := jimboWeight_sum (N := N) q
   linear_combination -h - (∑ a : Fin N, jimboWeight q a) * hs
 
-/-- At `q = 1`, the trace counts colourings fixed by the underlying strand permutation. -/
+/-- At $`q = 1`, the trace counts colourings fixed by the underlying strand permutation. -/
 @[simp]
 theorem jimboWeightedTrace_one_parameter (b : BraidGroup n) :
     jimboWeightedTrace (N := N) (1 : Rˣ) b =

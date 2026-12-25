@@ -8,29 +8,32 @@ module
 public import TauCeti.KnotTheory.TristramLevine.Alexander
 public import TauCeti.Analysis.Matrix.Hermitian.Signature.Continuity
 public import Mathlib.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local constancy of the Tristram--Levine signature
 
 For a fixed Seifert matrix, the Tristram--Levine signature is locally constant away
 from the singular parameters of its Hermitian form. On the unit circle away from
-`1`, singularity is equivalent to being an Alexander root. Consequently the signature
-is constant on every preconnected subset avoiding `1` and the Alexander roots, in
+$`1`, singularity is equivalent to being an Alexander root. Consequently the signature
+is constant on every preconnected subset avoiding $`1` and the Alexander roots, in
 particular on each arc between successive exceptional parameters.
 More generally, along any family of complex parameters the signature is constant on every
 preconnected set on which the family is continuous and the form stays nonsingular
-(`TauCeti.KnotTheory.tristramLevineSignature_comp_eq_of_isPreconnected`).
+({forward}`TauCeti.KnotTheory.tristramLevineSignature_comp_eq_of_isPreconnected`).
 
 The results concern a chosen real Seifert matrix. They do not require its
 antisymmetrisation to be unimodular, and do not assume that it has even size.
 The signature at singular parameters is the unaveraged signature defined in
-`TauCeti.KnotTheory.TristramLevine.Basic`; no constancy there is asserted.
+{module}`TauCeti.KnotTheory.TristramLevine.Basic`; no constancy there is asserted.
 
 ## References
 
-* C. Livingston, [*A survey of classical knot concordance*](https://arxiv.org/abs/math/0307077),
-  in *Handbook of Knot Theory* (2005), Section 3.1 (signature functions).
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, GTM 175 (1997), Chapter 8,
+* C. Livingston, [_A survey of classical knot concordance_](https://arxiv.org/abs/math/0307077),
+  in _Handbook of Knot Theory_ (2005), Section 3.1 (signature functions).
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, GTM 175 (1997), Chapter 8,
   Definition 8.8 (the Hermitian form) and Theorem 8.19 (the obstruction away from roots).
 -/
 
@@ -62,9 +65,9 @@ theorem eventually_tristramLevineSignature_eq (V : Matrix ι ι ℝ) {ω : ℂ}
       (isHermitian_tristramLevineForm V) (continuous_tristramLevineForm V).continuousAt
       (isUnit_iff_ne_zero.mpr hdet)
 
-/-- The signature is constant along a preconnected set `s` of parameters in a topological
-space `X` on which the form, evaluated along a family `γ : X → ℂ` continuous on `s`, is
-nonsingular. -/
+/-- The signature is constant along a preconnected set {lean}`s` of parameters in a topological
+space {lean}`X` on which the form, evaluated along a family $`\gamma : X \to \mathbb{C}` continuous
+on {lean}`s`, is nonsingular. -/
 theorem tristramLevineSignature_comp_eq_of_isPreconnected {X : Type*} [TopologicalSpace X]
     (V : Matrix ι ι ℝ) {γ : X → ℂ} {s : Set X} (hγ : ContinuousOn γ s) (hs : IsPreconnected s)
     (hdet : ∀ t ∈ s, (tristramLevineForm V (γ t)).det ≠ 0) {t₀ t : X} (ht₀ : t₀ ∈ s)
@@ -78,7 +81,7 @@ theorem tristramLevineSignature_comp_eq_of_isPreconnected {X : Type*} [Topologic
   have : PreconnectedSpace s := isPreconnected_iff_preconnectedSpace.mp hs
   exact hloc.apply_eq_of_preconnectedSpace ⟨t, ht⟩ ⟨t₀, ht₀⟩
 
-/-- On the unit circle, the signature is locally constant away from `1` and the
+/-- On the unit circle, the signature is locally constant away from $`1` and the
 roots of the Alexander polynomial. -/
 theorem eventually_tristramLevineSignature_eq_of_alexander_ne_zero
     (V : Matrix ι ι ℝ) {ω : Circle} (hω : ω ≠ 1)
@@ -89,7 +92,7 @@ theorem eventually_tristramLevineSignature_eq_of_alexander_ne_zero
     (eventually_tristramLevineSignature_eq V
       ((det_tristramLevineForm_ne_zero_iff V ω hω).mpr hΔ))
 
-/-- The signature restricted to any subset of the circle avoiding `1` and Alexander
+/-- The signature restricted to any subset of the circle avoiding $`1` and Alexander
 roots is locally constant. No openness or connectedness assumption is needed. -/
 theorem isLocallyConstant_tristramLevineSignature_of_alexander_ne_zero
     (V : Matrix ι ι ℝ) {s : Set Circle}
@@ -103,7 +106,7 @@ theorem isLocallyConstant_tristramLevineSignature_of_alexander_ne_zero
       (h₁ ω ω.property) (hΔ ω ω.property))
 
 /-- The signature takes the same value at any two points in a preconnected region
-of the circle avoiding `1` and Alexander roots. This applies to arcs between roots. -/
+of the circle avoiding $`1` and Alexander roots. This applies to arcs between roots. -/
 theorem tristramLevineSignature_eq_of_isPreconnected (V : Matrix ι ι ℝ)
     {s : Set Circle} (hs : IsPreconnected s) (h₁ : ∀ ω ∈ s, ω ≠ 1)
     (hΔ : ∀ ω ∈ s, eval₂ Complex.ofRealHom (Circle.toUnits ω) (alexander V) ≠ 0)

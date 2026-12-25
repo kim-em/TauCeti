@@ -10,35 +10,42 @@ public import Mathlib.LinearAlgebra.Orientation
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import TauCeti.LinearAlgebra.Multilinear.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conormal alternating forms
 
-For a submodule `W` of `M`, the conormal forms are the alternating forms on `M` that vanish as
-soon as one argument lies in `W`. `Submodule.conormalForms` and its pullback and descent API are
-stated for alternating maps with values in any module `N`; the orientation results take `N = R`.
-When `M ⧸ W` is a finite-dimensional real vector space and the form degree equals its dimension,
-a ray of such forms orients the quotient from the conormal side, without passing to the quotient
-module. Conormality of a ray does not depend on
-the representing form, and reversing a ray preserves it.
+For a submodule $`W` of $`M`, the conormal forms are the alternating forms on $`M` that vanish as
+soon as one argument lies in $`W`. {forward}`Submodule.conormalForms` and its pullback and descent
+API are stated for alternating maps with values in any module $`N`; the orientation results take
+$`N = R`. When $`M / W` is a finite-dimensional real vector space and the form degree equals its
+dimension, a ray of such forms orients the quotient from the conormal side, without passing to the
+quotient module. Conormality of a ray does not depend on the representing form, and reversing a ray
+preserves it.
 
-Pullback from the quotient identifies alternating forms on `M ⧸ W` with conormal
-forms on `M` via `Submodule.conormalFormsEquiv`. In the top degree of the quotient, any two
-conormal orientations agree up to reversal (`Module.Ray.IsConormal.eq_or_eq_neg`), by descending
-along the injective pullback `Submodule.conormalPullback` and applying Mathlib's
-`Orientation.eq_or_eq_neg`.
+Pullback from the quotient identifies alternating forms on $`M / W` with conormal forms on $`M` via
+{forward}`Submodule.conormalFormsEquiv`. In the top degree of the quotient, any two conormal
+orientations agree up to reversal ({forward}`Module.Ray.IsConormal.eq_or_eq_neg`), by descending
+along the injective pullback {forward}`Submodule.conormalPullback` and applying Mathlib's
+{name}`Orientation.eq_or_eq_neg`.
 
-The evaluation sign `Module.Ray.evalSign` reads the sign of a conormal form on an edge frame,
-independently of its positive normalization. In the top degree of the normal quotient it is
+The evaluation sign {forward}`Module.Ray.evalSign` reads the sign of a conormal form on an edge
+frame, independently of its positive normalization. In the top degree of the normal quotient it is
 nonzero precisely on frames linearly independent modulo the tangent submodule.
 
 ## Attribution
 
-Adapted from `Mei/LinearAlgebra/Alternating/Conormal.lean` in
-[Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0). Original copyright and author credit are
-retained. The evaluation-sign API is adapted from the same file at commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+Adapted from
+[Mei/LinearAlgebra/Alternating/Conormal.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/LinearAlgebra/Alternating/Conormal.lean)
+in [Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0). Original copyright and author
+credit are retained. The evaluation-sign API is adapted from the same file at commit
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -51,8 +58,8 @@ section CommRing
 
 variable [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- The alternating maps on `M` with values in `N` that vanish as soon as one argument lies in
-`W`. For `N = R` these are the conormal forms. -/
+/-- The alternating maps on {lean}`M` with values in {lean}`N` that vanish as soon as one argument
+lies in {lean}`W`. For $`N = R` these are the conormal forms. -/
 def conormalForms (W : Submodule R M) (ι N : Type*) [AddCommGroup N] [Module R N] :
     Submodule R (M [⋀^ι]→ₗ[R] N) where
   carrier := {α | ∀ (v : ι → M) (j : ι), v j ∈ W → α v = 0}
@@ -60,7 +67,8 @@ def conormalForms (W : Submodule R M) (ι N : Type*) [AddCommGroup N] [Module R 
   zero_mem' _ _ _ := rfl
   smul_mem' c α hα v j hv := by simp [hα v j hv]
 
-/-- Membership in `conormalForms` is vanishing on every tuple with an argument in `W`. -/
+/-- Membership in {name}`conormalForms` is vanishing on every tuple with an argument in {lean}`W`.
+-/
 @[simp]
 theorem mem_conormalForms {W : Submodule R M} {α : M [⋀^ι]→ₗ[R] N} :
     α ∈ W.conormalForms ι N ↔ ∀ (v : ι → M) (j : ι), v j ∈ W → α v = 0 := Iff.rfl
@@ -92,7 +100,7 @@ theorem exists_compLinearMap_mkQ_eq [Finite ι] {W : Submodule R M} {α : M [⋀
     exact this.trans (α.map_eq_zero_of_eq _ (congrArg Quotient.out hij) hne)
   · exact α.toMultilinearMap.liftQ_apply (fun _ => W) hf v
 
-/-- Pullback of alternating maps along the quotient map `M → M ⧸ W`. -/
+/-- Pullback of alternating maps along the quotient map $`M \to M / W`. -/
 def conormalPullback (W : Submodule R M) :
     ((M ⧸ W) [⋀^ι]→ₗ[R] N) →ₗ[R] (M [⋀^ι]→ₗ[R] N) where
   toFun α := α.compLinearMap W.mkQ
@@ -125,7 +133,7 @@ theorem conormalPullback_codRestrict_bijective (W : Submodule R M) :
     ⟨β, Subtype.ext hβ⟩⟩
 
 /-- Pullback from the quotient identifies alternating maps on the quotient with conormal
-alternating maps. For `N = R` this is the linear version of orienting a normal quotient by
+alternating maps. For $`N = R` this is the linear version of orienting a normal quotient by
 conormal forms. -/
 noncomputable def conormalFormsEquiv (W : Submodule R M) :
     ((M ⧸ W) [⋀^ι]→ₗ[R] N) ≃ₗ[R] W.conormalForms ι N :=
@@ -152,9 +160,9 @@ namespace Module.Ray
 
 variable [Field R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M]
 
-/-- A ray of alternating forms is conormal to `W` when it is represented by a form vanishing as
-soon as one argument lies in `W`. By `isConormal_rayOfNeZero_iff`, every representative then
-vanishes in this way. -/
+/-- A ray of alternating forms is conormal to {lean}`W` when it is represented by a form vanishing
+as soon as one argument lies in {lean}`W`. By {forward}`isConormal_rayOfNeZero_iff`, every
+representative then vanishes in this way. -/
 def IsConormal (o : Module.Ray R (M [⋀^ι]→ₗ[R] R)) (W : Submodule R M) : Prop :=
   o.someVector ∈ W.conormalForms ι R
 
@@ -206,7 +214,7 @@ theorem IsConormal.exists_eq_rayOfNeZero_conormalPullback [Finite ι]
   exact hα.symm
 
 /-- The sign of a ray of alternating forms on a tuple of vectors: the sign of the value of any
-representing form, by `Module.Ray.evalSign_rayOfNeZero`. -/
+representing form, by {forward}`Module.Ray.evalSign_rayOfNeZero`. -/
 noncomputable def evalSign (o : Module.Ray R (M [⋀^ι]→ₗ[R] R)) (v : ι → M) : SignType :=
   SignType.sign (o.someVector v)
 
@@ -252,8 +260,8 @@ theorem evalSign_neg (o : Module.Ray R (M [⋀^ι]→ₗ[R] R)) (v : ι → M) :
     rw [neg_rayOfNeZero, evalSign_rayOfNeZero, evalSign_rayOfNeZero, neg_apply, Left.sign_neg]
 
 /-- A conormal ray whose degree is the dimension of the quotient has nonzero sign on a tuple
-exactly when the tuple is linearly independent modulo `W`, that is, when it maps to a basis
-of `M ⧸ W`. -/
+exactly when the tuple is linearly independent modulo {lean}`W`, that is, when it maps to a basis
+of $`M / W`. -/
 theorem IsConormal.evalSign_ne_zero_iff [Fintype ι] {o : Module.Ray R (M [⋀^ι]→ₗ[R] R)}
     {W : Submodule R M} [FiniteDimensional R (M ⧸ W)] (ho : o.IsConormal W)
     (hk : finrank R (M ⧸ W) = Fintype.card ι) (v : ι → M) :

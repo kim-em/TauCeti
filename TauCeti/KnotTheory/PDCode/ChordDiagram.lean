@@ -7,28 +7,30 @@ module
 
 public import TauCeti.Combinatorics.RibbonGraph.Contraction
 public import TauCeti.KnotTheory.PDCode.Planar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Planarity of PD-codes through chord diagrams
 
 The underlying graph of a PD-code is the ribbon graph whose rotation is the counterclockwise
-rotation `TauCeti.PDCode.crossingRotation` of the slots at each crossing and whose edge involution
-is the arc matching. Contracting a spanning tree of a connected code leaves a one-vertex chord
-diagram with the same faces, whose `n + 1` bands are the arcs outside the tree.
+rotation {name}`TauCeti.PDCode.crossingRotation` of the slots at each crossing and whose edge
+involution is the arc matching. Contracting a spanning tree of a connected code leaves a one-vertex
+chord diagram with the same faces, whose $`n + 1` bands are the arcs outside the tree.
 
-This file translates planarity, defined by the Euler characteristic, through such contractions:
-a connected code is planar exactly when the bands of its contracted chord diagram do not
-interleave (`TauCeti.PDCode.isPlanar_iff_isNoncrossingMatching`). A pair of interleaved bands is
-thus a finite certificate of nonplanarity, and a noncrossing contraction is a finite
-combinatorial model of the planar graph, from which the graph is recovered by expanding the
-contracted tree.
+This file translates planarity, defined by the Euler characteristic, through such contractions: a
+connected code is planar exactly when the bands of its contracted chord diagram do not interleave
+({forward}`TauCeti.PDCode.isPlanar_iff_isNoncrossingMatching`). A pair of interleaved bands is thus
+a finite certificate of nonplanarity, and a noncrossing contraction is a finite combinatorial model
+of the planar graph, from which the graph is recovered by expanding the contracted tree.
 
 ## Main results
 
-* `TauCeti.PDCode.nonempty_spanningTreeContraction`: the underlying graph of a connected code
-  has a spanning-tree contraction.
-* `TauCeti.PDCode.isPlanar_iff_isNoncrossingMatching`: a connected code is planar exactly when the
-  bands of any of its spanning-tree contractions do not interleave.
+* {forward}`TauCeti.PDCode.nonempty_spanningTreeContraction`: the underlying graph of a connected
+  code has a spanning-tree contraction.
+* {forward}`TauCeti.PDCode.isPlanar_iff_isNoncrossingMatching`: a connected code is planar exactly
+  when the bands of any of its spanning-tree contractions do not interleave.
 -/
 
 public section
@@ -49,7 +51,7 @@ theorem nonempty_spanningTreeContraction (hD : D.toPermutationTriple.IsConnected
     toPermutationTriple_σ1] at hconn
   exact TauCeti.nonempty_spanningTreeContraction D.edgePair.prop.involutive hconn
 
-/-- **Planarity is noninterleaving of the contracted chord diagram.** A PD-code with connected
+/-- *Planarity is noninterleaving of the contracted chord diagram.* A PD-code with connected
 underlying graph is planar exactly when the bands of a spanning-tree contraction of the graph do
 not interleave, in any numbering of the half-edges making its single vertex cyclic rotation. -/
 theorem isPlanar_iff_isNoncrossingMatching (hD : D.toPermutationTriple.IsConnected)

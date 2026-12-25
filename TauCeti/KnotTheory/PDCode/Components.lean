@@ -9,20 +9,26 @@ public import TauCeti.KnotTheory.PDCode.Basic
 public import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 import TauCeti.GroupTheory.Perm.Cycle.Reversal
 import TauCeti.GroupTheory.Perm.SumCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Components of PD-codes
 
 The arcs of a PD-code and the local strands at its crossings determine a permutation of the
 half-edge labels. Its outgoing restriction has one orbit per component meeting a crossing.
-Crossing-free components remain an explicit field of `PDCode`.
+Crossing-free components remain an explicit field of {forward_lean (ns := TauCeti.PDCode)}`PDCode`.
 
-The orbits of `componentPermOutgoing` correspond to the crossing-bearing components; the
-unrestricted `componentPerm` preserves orientation and therefore has separate incoming and
-outgoing orbits for each such component. Conversely, every unoriented `PDCode` admits a consistent
-orientation on its crossing-bearing components together with any prescribed crossing-free circle
-orientations (`TauCeti.PDCode.orient`).
+The orbits of
+{forward (full := TauCeti.OrientedPDCode.componentPermOutgoing)}`componentPermOutgoing` correspond
+to the crossing-bearing components; the unrestricted
+{forward (full := TauCeti.PDCode.componentPerm)}`componentPerm` preserves orientation and therefore
+has separate incoming and outgoing orbits for each such component. Conversely, every unoriented
+{forward_lean (ns := TauCeti.PDCode)}`PDCode` admits a consistent orientation on its
+crossing-bearing components together with any prescribed crossing-free circle orientations
+({forward}`TauCeti.PDCode.orient`).
 
-The traversal follows M. Mastin, *Links and Planar Diagram Codes*, Definitions 2–3.
+The traversal follows M. Mastin, _Links and Planar Diagram Codes_, Definitions 2–3.
 -/
 
 public section
@@ -93,9 +99,10 @@ theorem componentPerm_def (D : PDCode n) : D.componentPerm = D.crossingTurn * D.
   rw [he, crossingTurn_crossing, crossing_relabel]
   simp
 
-/-- On a code `D'` with one crossing more than `D`, whose first `n` crossings keep the half-edges
-of `D` and whose last crossing takes the four new half-edge positions, the crossing turn is that
-of `D` together with the opposite-slot permutation of the new crossing. -/
+/-- On a code {lean}`D'` with one crossing more than {lean}`D`, whose first {lean}`n` crossings keep
+the half-edges of {lean}`D` and whose last crossing takes the four new half-edge positions, the
+crossing turn is that of {lean}`D` together with the opposite-slot permutation of the new crossing.
+-/
 theorem crossingTurn_eq_permCongr_sumCongr {D : PDCode n} {D' : PDCode (n + 1)}
     (hD : D'.halfEdge = (halfEdgeSuccEquiv n).permCongr (Perm.sumCongr D.halfEdge 1)) :
     D'.crossingTurn =
@@ -204,7 +211,7 @@ private theorem kink_componentPerm : kink.componentPerm = (crossingSlotEquiv 1).
   rw [componentPerm_apply, kink_edgePair_apply, kink_crossingTurn]
   simp [Equiv.Perm.mul_apply]
 
-/-- **The kink is a diagram of a knot**: it has a single component. -/
+/-- *The kink is a diagram of a knot*: it has a single component. -/
 theorem crossingComponentCount_kink : kink.crossingComponentCount = 1 := by
   have h : orbitCount kink.componentPerm = 2 := by
     rw [kink_componentPerm, Equiv.orbitCount_permCongr, orbitCount_prodCongrRight_const,
@@ -212,14 +219,14 @@ theorem crossingComponentCount_kink : kink.crossingComponentCount = 1 := by
     simp
   rw [crossingComponentCount_def, h]
 
-/-! ### Orienting an arbitrary PD-code -/
+/-! ## Orienting an arbitrary PD-code -/
 
 /-- The undirected step relation joining each half-edge to its arc partner and to its opposite
 crossing-slot partner. -/
 private abbrev UndirectedComponentStep (P : PDCode n) (x y : Fin (4 * n)) : Prop :=
   y = P.edgePair.val x ∨ y = P.crossingTurn x
 
-/-- A chosen representative half-edge in the undirected component of `x`. -/
+/-- A chosen representative half-edge in the undirected component of {lean}`x`. -/
 private noncomputable def undirectedComponentRep (P : PDCode n) (x : Fin (4 * n)) : Fin (4 * n) :=
   (⟦x⟧ : Quotient (Relation.EqvGen.setoid P.UndirectedComponentStep)).out
 
@@ -270,10 +277,10 @@ private theorem sameCycle_undirectedComponentRep_crossingTurn_iff (P : PDCode n)
   rw [hturn, sameCycle_apply_right]
   exact P.sameCycle_undirectedComponentRep_edgePair_iff x
 
-/-- Equip an arbitrary unoriented PD-code `P` with a consistent orientation on every component:
-each undirected crossing-bearing component splits into two opposite directed orbits of
-`P.componentPerm`, one of which is selected as outgoing, and crossing-free circles are oriented by
-`crossingless`. -/
+/-- Equip an arbitrary unoriented PD-code {lean}`P` with a consistent orientation on every
+component: each undirected crossing-bearing component splits into two opposite directed orbits of
+{lean}`P.componentPerm`, one of which is selected as outgoing, and crossing-free circles are
+oriented by {lean}`crossingless`. -/
 noncomputable def orient (P : PDCode n) (crossingless : Multiset Bool)
     (hcard : crossingless.card = P.crossinglessComponentCount) : OrientedPDCode n where
   toPDCode := P
@@ -302,12 +309,13 @@ noncomputable def orient (P : PDCode n) (crossingless : Multiset Bool)
   crossinglessComponents := crossingless
   card_crossinglessComponents := hcard
 
-/-- Forgetting the chosen orientation of `P.orient` recovers `P`. -/
+/-- Forgetting the chosen orientation of {lean}`P.orient` recovers {lean}`P`. -/
 @[simp] theorem toPDCode_orient (P : PDCode n) (crossingless : Multiset Bool)
     (hcard : crossingless.card = P.crossinglessComponentCount) :
     (P.orient crossingless hcard).toPDCode = P := (rfl)
 
-/-- `P.orient` equips the crossing-free circles with the prescribed orientations `crossingless`. -/
+/-- {lean}`P.orient` equips the crossing-free circles with the prescribed orientations
+{lean}`crossingless`. -/
 @[simp] theorem crossinglessComponents_orient (P : PDCode n) (crossingless : Multiset Bool)
     (hcard : crossingless.card = P.crossinglessComponentCount) :
     (P.orient crossingless hcard).crossinglessComponents = crossingless := (rfl)

@@ -11,6 +11,8 @@ public import TauCeti.LinearAlgebra.Basis.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import TauCeti.LinearAlgebra.LinearIndependent.Fin
 
+set_option doc.verso true
+
 /-!
 # Bases adapted to a subspace
 
@@ -55,8 +57,9 @@ theorem exists_basis_span_image_eq (W : Submodule k V) :
     simp [s, c, Module.Basis.prod_apply]
   rw [himage, ← Submodule.map_span, bW.span_eq, Submodule.map_top, Submodule.range_subtype]
 
-/-- In a suitable basis indexed by any type `ι` of size `finrank k V`, a subspace `W` is cut out by
-the vanishing of the coordinates outside a set of `finrank k W` indices. -/
+/-- In a suitable basis indexed by any type {lean}`ι` of size $`\operatorname{finrank}(k, V)`, a
+subspace {lean}`W` is cut out by the vanishing of the coordinates outside a set of
+$`\operatorname{finrank}(k, W)` indices. -/
 theorem exists_basis_mem_iff_forall_repr_eq_zero (W : Submodule k V) {ι : Type*} [Fintype ι]
     (hι : Module.finrank k V = Fintype.card ι) :
     ∃ (b : Module.Basis ι k V) (s : Finset ι),

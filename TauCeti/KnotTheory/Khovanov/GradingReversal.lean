@@ -8,23 +8,25 @@ module
 public import TauCeti.Algebra.Module.GradedModule.Reverse
 public import TauCeti.KnotTheory.Khovanov.QuantumGrading
 
+set_option doc.verso true
+
 /-!
 # Opposite grading conventions for the Khovanov Frobenius algebra
 
-The positive convention assigns degrees `0, 2` to `1, X` in the dual numbers.
-Reversing it gives the unshifted Khovanov algebra, with degrees `0, -2`.
-The positive-convention circle is shifted by `{-1}`; its reversal is exactly
-the native quantum circle, in which `1, X` have degrees `1, -1`.
+The positive convention assigns degrees $`0, 2` to $`1, X` in the dual numbers.
+Reversing it gives the unshifted Khovanov algebra, with degrees $`0, -2`.
+The positive-convention circle is shifted by $`\{-1\}`; its reversal is exactly
+the native quantum circle, in which $`1, X` have degrees $`1, -1`.
 
 These are equalities of internal gradings on the same dual-number algebra.
 Thus they retain the chosen multiplication, unit, coproduct and trace, with
-their degrees negated by `LinearMap.isHomogeneous_reverse_iff`. Reversal
+their degrees negated by {name}`LinearMap.isHomogeneous_reverse_iff`. Reversal
 commutes with tensors and coefficient change. The coefficient comparison below
 uses the existing algebra and coalgebra equivalence, rather than a new choice
 of Frobenius structure.
 
-Our internal `shift c` has piece `G.piece (p+c)`, and so represents the shift
-`{-c}`. The two circle conventions follow D. Bar-Natan, *Khovanov's homology
+Our internal $`\operatorname{shift}(c)` has piece $`G_{p+c}`, and so represents the shift
+$`\{-c\}`. The two circle conventions follow D. Bar-Natan, *Khovanov's homology
 for tangles and cobordisms*, arXiv:math/0410495v2, Definition 7.1 and
 Proposition 7.2.
 -/

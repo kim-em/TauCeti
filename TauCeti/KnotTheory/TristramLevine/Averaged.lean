@@ -10,55 +10,61 @@ public import TauCeti.KnotTheory.TristramLevine.Continuity
 public import TauCeti.KnotTheory.TristramLevine.Metabolic
 public import TauCeti.KnotTheory.TristramLevine.SEquivalence
 public import TauCeti.Topology.Order.LeftRightLim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The averaged Tristram--Levine signature
 
-The Tristram--Levine signature `σ_ω(V)` of a Seifert matrix `V` is the signature of the Hermitian
-form `(1 - ω) V + (1 - conj ω) Vᵀ` (`TauCeti.KnotTheory.tristramLevineSignature`). Away from the
-singular parameters of this form it is a knot-concordance invariant and vanishes on metabolic
-Seifert matrices (`Matrix.tristramLevineSignature_eq_zero_of_congr_zero_block`), but at a singular
-parameter, a root of the Alexander polynomial on the unit circle, it can fail to be one. The
-standard repair (Livingston) replaces `σ_ω` by the mean of its two one-sided limits along the
-circle, the **averaged Tristram--Levine signature**
-(`TauCeti.KnotTheory.averagedTristramLevineSignature`):
+The Tristram--Levine signature $`\sigma_{\omega}(V)` of a Seifert matrix $`V` is the signature of
+the Hermitian form $`(1 - \omega)(V) + (1 - \operatorname{conj}(\omega))(V^T)`
+({name}`TauCeti.KnotTheory.tristramLevineSignature`). Away from the singular parameters of this form
+it is a knot-concordance invariant and vanishes on metabolic Seifert matrices
+({name}`Matrix.tristramLevineSignature_eq_zero_of_congr_zero_block`), but at a singular parameter, a
+root of the Alexander polynomial on the unit circle, it can fail to be one. The standard repair
+(Livingston) replaces $`\sigma_{\omega}` by the mean of its two one-sided limits along the circle,
+the *averaged Tristram--Levine signature*
+({forward}`TauCeti.KnotTheory.averagedTristramLevineSignature`):
 
-`σ_ω^avg(V) = (lim_{t → 0⁻} σ_{ω e^{it}}(V) + lim_{t → 0⁺} σ_{ω e^{it}}(V)) / 2`,
+$`\sigma_\omega^{\operatorname{avg}}(V) = \left(\lim_{t \to 0^-} \sigma_{\omega e^{it}}(V) + \lim_{t \to 0^+} \sigma_{\omega e^{it}}(V)\right) / 2`,
 
-with the one-sided limits taken by Mathlib's `Function.leftLim` and `Function.rightLim`. It takes
-values in `ℚ`, in fact in `½ ℤ`.
+with the one-sided limits taken by Mathlib's {name}`Function.leftLim` and {name}`Function.rightLim`.
+It takes values in $`\mathbb{Q}`, in fact in $`\frac{1}{2} \mathbb{Z}`.
 
-The one-sided limits exist as soon as the singular parameters do not accumulate at `ω`, that is,
-the form is nonsingular at every point of a punctured neighbourhood of `ω` on the circle. Since the
-singular parameters other than `1` are the roots of the Alexander polynomial, this holds at every
-`ω` when the Alexander polynomial is nonzero
-(`TauCeti.KnotTheory.eventually_det_tristramLevineForm_ne_zero`), for instance for the Seifert
-matrix of a knot, where `Δ(1) = det (V - Vᵀ) = ±1`.
+The one-sided limits exist as soon as the singular parameters do not accumulate at $`\omega`, that
+is, the form is nonsingular at every point of a punctured neighbourhood of $`\omega` on the circle.
+Since the singular parameters other than $`1` are the roots of the Alexander polynomial, this holds
+at every $`\omega` when the Alexander polynomial is nonzero
+({name}`TauCeti.KnotTheory.eventually_det_tristramLevineForm_ne_zero`), for instance for the Seifert
+matrix of a knot, where $`\Delta(1) = \det (V - V^T) = \pm1`.
 
 Some properties of the averaged signature hold unconditionally, whether or not the one-sided
 limits exist, because they hold pointwise for the signature and the fallback values of
-`Function.leftLim` and `Function.rightLim` match:
+{name}`Function.leftLim` and {name}`Function.rightLim` match:
 
 * it is invariant under congruence, transposition and S-equivalence, like the signature;
-* it is negated by passing to `-V` and to `-Vᵀ`, the Seifert matrices of the reverse mirror image
-  and of the mirror image, and is unchanged by `ω ↦ ω⁻¹ = conj ω`.
+* it is negated by passing to $`-V` and to $`-V^T`, the Seifert matrices of the reverse mirror image
+  and of the mirror image, and is unchanged by
+  $`\omega \mapsto \omega^{-1} = \operatorname{conj}(\omega)`.
 
-The remaining results assume that the singular parameters do not accumulate at `ω`. Under that
-hypothesis the signature is constant on each side of `ω` close to `ω`
-(`TauCeti.KnotTheory.eventually_tristramLevineSignature_mul_exp_eq_rightLim` and its left version),
-and:
+The remaining results assume that the singular parameters do not accumulate at $`\omega`. Under that
+hypothesis the signature is constant on each side of $`\omega` close to $`\omega`
+({forward}`TauCeti.KnotTheory.eventually_tristramLevineSignature_mul_exp_eq_rightLim` and its left
+version), and:
 
 * the averaged signature is additive along block diagonals, the Seifert matrices of connected sums;
-* it vanishes for a metabolic Seifert matrix at **every** such parameter of the circle, including
+* it vanishes for a metabolic Seifert matrix at *every* such parameter of the circle, including
   the roots of the Alexander polynomial
-  (`TauCeti.KnotTheory.averagedTristramLevineSignature_eq_zero_of_congr_zero_block`).
+  ({forward}`TauCeti.KnotTheory.averagedTristramLevineSignature_eq_zero_of_congr_zero_block`).
 
 At a nonsingular parameter the averaged signature is the signature itself
-(`TauCeti.KnotTheory.averagedTristramLevineSignature_eq_of_det_ne_zero`).
+({forward}`TauCeti.KnotTheory.averagedTristramLevineSignature_eq_of_det_ne_zero`).
 
-Combining the last three: if `V ⊕ (-W)` is metabolic, that is `V` and `W` are algebraically
-concordant, then `σ_ω^avg(V) = σ_ω^avg(W)` for every `ω` on the circle
-(`TauCeti.KnotTheory.averagedTristramLevineSignature_eq_of_congr_zero_block`). This is the
+Combining the last three: if $`V \oplus (-W)` is metabolic, that is $`V` and $`W` are algebraically
+concordant, then $`\sigma_\omega^{\operatorname{avg}}(V) = \sigma_\omega^{\operatorname{avg}}(W)`
+for every $`\omega` on the circle
+({forward}`TauCeti.KnotTheory.averagedTristramLevineSignature_eq_of_congr_zero_block`). This is the
 algebraic half of the statement that the averaged signature function is a homomorphism on the knot
 concordance group at every point of the circle, connected sum going to the block sum of Seifert
 matrices; the geometric half, that the Seifert matrices of concordant knots are algebraically
@@ -66,32 +72,32 @@ concordant, is not proved here.
 
 ## Main definitions
 
-* `TauCeti.KnotTheory.averagedTristramLevineSignature`: the mean of the two one-sided limits of the
-  Tristram--Levine signature at a point of the unit circle.
+* {forward}`TauCeti.KnotTheory.averagedTristramLevineSignature`: the mean of the two one-sided
+  limits of the Tristram--Levine signature at a point of the unit circle.
 
 ## Main results
 
-* `TauCeti.KnotTheory.averagedTristramLevineSignature_eq_of_eventually`: the averaged signature
-  from the values of the signature on the two sides of `ω`.
-* `TauCeti.KnotTheory.averagedTristramLevineSignature_eq_of_det_ne_zero`: at a nonsingular
+* {forward}`TauCeti.KnotTheory.averagedTristramLevineSignature_eq_of_eventually`: the averaged
+  signature from the values of the signature on the two sides of $`\omega`.
+* {forward}`TauCeti.KnotTheory.averagedTristramLevineSignature_eq_of_det_ne_zero`: at a nonsingular
   parameter the averaged signature is the signature.
-* `TauCeti.KnotTheory.averagedTristramLevineSignature_neg` and
-  `TauCeti.KnotTheory.averagedTristramLevineSignature_inv`: negation of the Seifert matrix and
-  conjugation of the parameter, at every parameter.
-* `TauCeti.KnotTheory.averagedTristramLevineSignature_fromBlocks_zero`: additivity along block
-  diagonals.
-* `TauCeti.KnotTheory.averagedTristramLevineSignature_eq_zero_of_congr_zero_block`: vanishing for
-  metabolic matrices at every parameter.
-* `TauCeti.KnotTheory.averagedTristramLevineSignature_eq_of_congr_zero_block`: algebraically
-  concordant Seifert matrices have the same averaged signature function.
+* {forward}`TauCeti.KnotTheory.averagedTristramLevineSignature_neg` and
+  {forward}`TauCeti.KnotTheory.averagedTristramLevineSignature_inv`: negation of the Seifert matrix
+  and conjugation of the parameter, at every parameter.
+* {forward}`TauCeti.KnotTheory.averagedTristramLevineSignature_fromBlocks_zero`: additivity along
+  block diagonals.
+* {forward}`TauCeti.KnotTheory.averagedTristramLevineSignature_eq_zero_of_congr_zero_block`:
+  vanishing for metabolic matrices at every parameter.
+* {forward}`TauCeti.KnotTheory.averagedTristramLevineSignature_eq_of_congr_zero_block`:
+  algebraically concordant Seifert matrices have the same averaged signature function.
 
 ## References
 
-* C. Livingston, [*A survey of classical knot concordance*](https://arxiv.org/abs/math/0307077),
-  in *Handbook of Knot Theory* (2005), Section 3.1 (the signature function and its averaging at
+* C. Livingston, [_A survey of classical knot concordance_](https://arxiv.org/abs/math/0307077),
+  in _Handbook of Knot Theory_ (2005), Section 3.1 (the signature function and its averaging at
   the jumps).
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 8.
-* J. Levine, *Knot cobordism groups in codimension two*, Comment. Math. Helv. 44 (1969),
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 8.
+* J. Levine, _Knot cobordism groups in codimension two_, Comment. Math. Helv. 44 (1969),
   229--244 (algebraic concordance and its signature invariants).
 -/
 
@@ -104,22 +110,23 @@ namespace TauCeti.KnotTheory
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The **averaged Tristram--Levine signature** of a Seifert matrix `V` at a point `ω` of the unit
-circle: the mean of the limits of `σ_z(V)` as `z = ω e^{it}` approaches `ω` clockwise (`t → 0⁻`)
-and counterclockwise (`t → 0⁺`).
+/-- The *averaged Tristram--Levine signature* of a Seifert matrix {lean}`V` at a point {lean}`ω` of
+the unit circle: the mean of the limits of $`\sigma_z(V)` as $`z = \omega e^{it}` approaches
+{lean}`ω` clockwise ($`t \to 0^-`) and counterclockwise ($`t \to 0^+`).
 
-Both limits exist when the singular parameters of the form do not accumulate at `ω`, in
-particular at every `ω` when the Alexander polynomial of `V` is nonzero. When one of the limits
-does not exist, Mathlib's `Function.leftLim` or `Function.rightLim` falls back to the value
-`σ_ω(V)` for that side. Invariance under congruence, transposition, S-equivalence, negation and
-`ω ↦ ω⁻¹` holds at every `ω`; the computations from the two sides, additivity and vanishing on
-metabolic matrices assume that the singular parameters do not accumulate at `ω`. -/
+Both limits exist when the singular parameters of the form do not accumulate at {lean}`ω`, in
+particular at every {lean}`ω` when the Alexander polynomial of {lean}`V` is nonzero. When one of the
+limits does not exist, Mathlib's {name}`Function.leftLim` or {name}`Function.rightLim` falls back to
+the value $`\sigma_{\omega}(V)` for that side. Invariance under congruence, transposition,
+S-equivalence, negation and $`\omega \mapsto \omega^{-1}` holds at every {lean}`ω`; the computations
+from the two sides, additivity and vanishing on metabolic matrices assume that the singular
+parameters do not accumulate at {lean}`ω`. -/
 noncomputable def averagedTristramLevineSignature (V : Matrix ι ι ℝ) (ω : Circle) : ℚ :=
   (((leftLim (fun t : ℝ => tristramLevineSignature V ↑(ω * Circle.exp t)) 0 : ℤ) : ℚ) +
     ((rightLim (fun t : ℝ => tristramLevineSignature V ↑(ω * Circle.exp t)) 0 : ℤ) : ℚ)) / 2
 
-/-- The averaged signature is the mean of the left and right limits of `t ↦ σ_{ω e^{it}}(V)` at
-`t = 0`. -/
+/-- The averaged signature is the mean of the left and right limits of
+$`t \mapsto \sigma_{\omega e^{it}}(V)` at $`t = 0`. -/
 theorem averagedTristramLevineSignature_def (V : Matrix ι ι ℝ) (ω : Circle) :
     averagedTristramLevineSignature V ω =
       (((leftLim (fun t : ℝ => tristramLevineSignature V ↑(ω * Circle.exp t)) 0 : ℤ) : ℚ) +
@@ -129,8 +136,9 @@ theorem averagedTristramLevineSignature_def (V : Matrix ι ι ℝ) (ω : Circle)
 
 /-! ### Computing the averaged signature -/
 
-/-- **The averaged signature from the two sides.** If `σ_{ω e^{it}}(V)` is eventually `a` for
-`t < 0` and eventually `b` for `t > 0`, the averaged signature at `ω` is `(a + b) / 2`. -/
+/-- *The averaged signature from the two sides.* If $`\sigma_{\omega e^{it}}(V)` is eventually
+{lean}`a` for $`t < 0` and eventually {lean}`b` for $`t > 0`, the averaged signature at {lean}`ω` is
+$`(a + b) / 2`. -/
 theorem averagedTristramLevineSignature_eq_of_eventually {V : Matrix ι ι ℝ} {ω : Circle} {a b : ℤ}
     (ha : ∀ᶠ t in 𝓝[<] (0 : ℝ), tristramLevineSignature V ↑(ω * Circle.exp t) = a)
     (hb : ∀ᶠ t in 𝓝[>] (0 : ℝ), tristramLevineSignature V ↑(ω * Circle.exp t) = b) :
@@ -164,7 +172,7 @@ theorem averagedTristramLevineSignature_submatrix_equiv_self {κ : Type*} [Finty
       averagedTristramLevineSignature V ω := by
   simp only [averagedTristramLevineSignature_def, tristramLevineSignature_submatrix_equiv_self]
 
-/-- **The averaged signature is invariant under S-equivalence** of integral Seifert matrices. -/
+/-- *The averaged signature is invariant under S-equivalence* of integral Seifert matrices. -/
 theorem IntegralSquareMatrix.SEquivalent.averagedTristramLevineSignature_eq
     {V W : IntegralSquareMatrix} (h : IntegralSquareMatrix.SEquivalent V W) (ω : Circle) :
     averagedTristramLevineSignature (V.2.map ((↑) : ℤ → ℝ)) ω =
@@ -173,7 +181,7 @@ theorem IntegralSquareMatrix.SEquivalent.averagedTristramLevineSignature_eq
 
 variable [DecidableEq ι]
 
-/-- **Congruence invariance of the averaged signature.** -/
+/-- *Congruence invariance of the averaged signature.* -/
 theorem averagedTristramLevineSignature_congr {P : Matrix ι ι ℝ} (hP : IsUnit P.det)
     (V : Matrix ι ι ℝ) (ω : Circle) :
     averagedTristramLevineSignature (P * V * Pᵀ) ω = averagedTristramLevineSignature V ω := by
@@ -184,14 +192,14 @@ theorem averagedTristramLevineSignature_congr {P : Matrix ι ι ℝ} (hP : IsUni
 variable {V : Matrix ι ι ℝ} {ω : Circle}
 
 /-- Near a parameter at which the singular parameters do not accumulate, the form is nonsingular
-at `ω e^{it}` for all small `t ≠ 0`. -/
+at $`\omega e^{it}` for all small $`t \ne 0`. -/
 private theorem eventually_det_tristramLevineForm_mul_circleExp_ne_zero
     (hdet : ∀ᶠ z : Circle in 𝓝[≠] ω, (tristramLevineForm V z).det ≠ 0) :
     ∀ᶠ t in 𝓝[≠] (0 : ℝ), (tristramLevineForm V ↑(ω * Circle.exp t)).det ≠ 0 :=
   (Circle.tendsto_mul_exp_nhdsNE ω).eventually hdet
 
-/-- **The signature is eventually constant counterclockwise of `ω`**, where it equals its right
-limit, provided the singular parameters do not accumulate at `ω`. -/
+/-- *The signature is eventually constant counterclockwise of {lean}`ω`*, where it equals its right
+limit, provided the singular parameters do not accumulate at {lean}`ω`. -/
 theorem eventually_tristramLevineSignature_mul_exp_eq_rightLim
     (hdet : ∀ᶠ z : Circle in 𝓝[≠] ω, (tristramLevineForm V z).det ≠ 0) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), tristramLevineSignature V ↑(ω * Circle.exp t) =
@@ -207,8 +215,8 @@ theorem eventually_tristramLevineSignature_mul_exp_eq_rightLim
         isPreconnected_Ioo hsub ⟨by positivity, by linarith⟩ ht
   rwa [rightLim_eq_of_tendsto (tendsto_const_nhds.congr' (hev.mono fun _ h => h.symm))]
 
-/-- **The signature is eventually constant clockwise of `ω`**, where it equals its left limit,
-provided the singular parameters do not accumulate at `ω`. -/
+/-- *The signature is eventually constant clockwise of {lean}`ω`*, where it equals its left limit,
+provided the singular parameters do not accumulate at {lean}`ω`. -/
 theorem eventually_tristramLevineSignature_mul_exp_eq_leftLim
     (hdet : ∀ᶠ z : Circle in 𝓝[≠] ω, (tristramLevineForm V z).det ≠ 0) :
     ∀ᶠ t in 𝓝[<] (0 : ℝ), tristramLevineSignature V ↑(ω * Circle.exp t) =
@@ -226,7 +234,7 @@ theorem eventually_tristramLevineSignature_mul_exp_eq_leftLim
 
 /-! ### Nonsingular and conjugate parameters -/
 
-/-- **At a nonsingular parameter the averaged signature is the Tristram--Levine signature.** -/
+/-- *At a nonsingular parameter the averaged signature is the Tristram--Levine signature.* -/
 theorem averagedTristramLevineSignature_eq_of_det_ne_zero
     (hdet : (tristramLevineForm V ω).det ≠ 0) :
     averagedTristramLevineSignature V ω = tristramLevineSignature V ω := by
@@ -238,7 +246,7 @@ theorem averagedTristramLevineSignature_eq_of_det_ne_zero
     (hev.filter_mono nhdsWithin_le_nhds)]
   ring
 
-/-- Away from `1` and the roots of the Alexander polynomial on the circle, the averaged signature
+/-- Away from $`1` and the roots of the Alexander polynomial on the circle, the averaged signature
 is the Tristram--Levine signature. -/
 theorem averagedTristramLevineSignature_eq_of_alexander_ne_zero (hω : ω ≠ 1)
     (hΔ : eval₂ Complex.ofRealHom (Circle.toUnits ω) (alexander V) ≠ 0) :
@@ -247,8 +255,9 @@ theorem averagedTristramLevineSignature_eq_of_alexander_ne_zero (hω : ω ≠ 1)
     ((det_tristramLevineForm_ne_zero_iff V ω hω).mpr hΔ)
 
 omit [DecidableEq ι] in
-/-- **Conjugate parameters give the same averaged signature**: passing from `ω` to
-`ω⁻¹ = conj ω` exchanges the two one-sided limits. This holds at every parameter. -/
+/-- *Conjugate parameters give the same averaged signature*: passing from {lean}`ω` to
+$`\omega^{-1} = \operatorname{conj}(\omega)` exchanges the two one-sided limits. This holds at every
+parameter. -/
 @[simp]
 theorem averagedTristramLevineSignature_inv (V : Matrix ι ι ℝ) (ω : Circle) :
     averagedTristramLevineSignature V ω⁻¹ = averagedTristramLevineSignature V ω := by
@@ -268,8 +277,8 @@ theorem averagedTristramLevineSignature_inv (V : Matrix ι ι ℝ) (ω : Circle)
 /-! ### Negation and block sums -/
 
 omit [DecidableEq ι] in
-/-- **Negating a Seifert matrix negates its averaged signature** at every parameter. The reverse
-mirror image of a knot, its inverse in the concordance group, has Seifert matrix `-V`. -/
+/-- *Negating a Seifert matrix negates its averaged signature* at every parameter. The reverse
+mirror image of a knot, its inverse in the concordance group, has Seifert matrix $`-V`. -/
 @[simp]
 theorem averagedTristramLevineSignature_neg (V : Matrix ι ι ℝ) (ω : Circle) :
     averagedTristramLevineSignature (-V) ω = -averagedTristramLevineSignature V ω := by
@@ -284,13 +293,13 @@ theorem averagedTristramLevineSignature_neg (V : Matrix ι ι ℝ) (ω : Circle)
   ring
 
 omit [DecidableEq ι] in
-/-- **The mirror image negates the averaged signature** at every parameter. The mirror image of
-a knot has Seifert matrix `-Vᵀ`. -/
+/-- *The mirror image negates the averaged signature* at every parameter. The mirror image of
+a knot has Seifert matrix $`-V^T`. -/
 theorem averagedTristramLevineSignature_neg_transpose (V : Matrix ι ι ℝ) (ω : Circle) :
     averagedTristramLevineSignature (-Vᵀ) ω = -averagedTristramLevineSignature V ω := by
   rw [averagedTristramLevineSignature_neg, averagedTristramLevineSignature_transpose]
 
-/-- **Additivity of the averaged signature along a block diagonal**, the Seifert matrix of a
+/-- *Additivity of the averaged signature along a block diagonal*, the Seifert matrix of a
 connected sum. -/
 theorem averagedTristramLevineSignature_fromBlocks_zero {κ : Type*} [Fintype κ] [DecidableEq κ]
     {W : Matrix κ κ ℝ}
@@ -311,9 +320,10 @@ theorem averagedTristramLevineSignature_fromBlocks_zero {κ : Type*} [Fintype κ
 
 /-! ### Metabolic Seifert matrices -/
 
-/-- **The averaged signature of a metabolic Seifert matrix vanishes at every parameter** of the
-circle at which the singular parameters do not accumulate, including the singular ones: if a
-change of basis puts `B` in block form with a half-size zero block, then `σ_ω^avg(B) = 0`. -/
+/-- *The averaged signature of a metabolic Seifert matrix vanishes at every parameter* of the circle
+at which the singular parameters do not accumulate, including the singular ones: if a change of
+basis puts {lean}`B` in block form with a half-size zero block, then
+$`\sigma_\omega^{\operatorname{avg}}(B) = 0`. -/
 theorem averagedTristramLevineSignature_eq_zero_of_congr_zero_block
     {B P : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ} (hP : IsUnit P.det) (hzero : (P * B * Pᵀ).toBlocks₁₁ = 0)
     (hdet : ∀ᶠ z : Circle in 𝓝[≠] ω, (tristramLevineForm B z).det ≠ 0) :
@@ -325,11 +335,12 @@ theorem averagedTristramLevineSignature_eq_zero_of_congr_zero_block
     (h₀.filter_mono (nhdsGT_le_nhdsNE 0))]
   simp
 
-/-- **Algebraically concordant Seifert matrices have the same averaged signature function.** If
-the block sum `V ⊕ (-W)`, reindexed along `e`, becomes metabolic after a change of basis, then
-`σ_ω^avg(V) = σ_ω^avg(W)` at every parameter `ω` at which the singular parameters of neither `V`
-nor `W` accumulate; by `TauCeti.KnotTheory.eventually_det_tristramLevineForm_ne_zero` this is
-every `ω` when both Alexander polynomials are nonzero. -/
+/-- *Algebraically concordant Seifert matrices have the same averaged signature function.* If the
+block sum $`V \oplus (-W)`, reindexed along {lean}`e`, becomes metabolic after a change of basis,
+then $`\sigma_\omega^{\operatorname{avg}}(V) = \sigma_\omega^{\operatorname{avg}}(W)` at every
+parameter {lean}`ω` at which the singular parameters of neither {lean}`V` nor {lean}`W` accumulate;
+by {name}`TauCeti.KnotTheory.eventually_det_tristramLevineForm_ne_zero` this is every {lean}`ω` when
+both Alexander polynomials are nonzero. -/
 theorem averagedTristramLevineSignature_eq_of_congr_zero_block {κ κ' : Type*} [Fintype κ]
     [DecidableEq κ] [Fintype κ'] [DecidableEq κ'] {V : Matrix κ κ ℝ} {W : Matrix κ' κ' ℝ}
     (e : κ ⊕ κ' ≃ ι ⊕ ι) {P : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ} (hP : IsUnit P.det)

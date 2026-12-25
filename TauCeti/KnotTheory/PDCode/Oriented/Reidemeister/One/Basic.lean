@@ -6,36 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.PDCode.Reidemeister.One.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Reidemeister move on oriented PD-codes
 
-The first Reidemeister move inserts a kink into an oriented planar-diagram code.  The old arc
-orientation uniquely determines the orientations of the four new half-edges.  This file lifts
-`PDCode.reidemeisterOne` to oriented codes and computes the sign of the new crossing and the
-resulting change in writhe.
+The first Reidemeister move inserts a kink into an oriented planar-diagram code. The old arc
+orientation uniquely determines the orientations of the four new half-edges. This file lifts
+{name (full := TauCeti.PDCode.reidemeisterOne)}`PDCode.reidemeisterOne` to oriented codes and
+computes the sign of the new crossing and the resulting change in writhe.
 
 The Kauffman bracket is invariant under the second and third Reidemeister moves, but acquires a
-factor `-A^3` or `-A⁻³` under the first.  Multiplication by `(-A^3) ^ (-writhe)` cancels that
-factor.  The resulting `normalizedKauffmanBracket` is therefore invariant under the oriented
-first Reidemeister move.  This is the normalization used to obtain the Jones polynomial from the
-bracket.
+factor $`-A^3` or $`-A^{-3}` under the first. Multiplication by $`(-A^3)^{-\operatorname{writhe}}`
+cancels that factor. The resulting {name}`TauCeti.OrientedPDCode.normalizedKauffmanBracket` is
+therefore invariant under the oriented first Reidemeister move. This is the normalization used to
+obtain the Jones polynomial from the bracket.
 
-The conventions follow L. H. Kauffman, *State models and the Jones polynomial*, Topology 26
-(1987), and W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 3.
+The conventions follow L. H. Kauffman, _State models and the Jones polynomial_, Topology 26
+(1987), and W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 3.
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.reidemeisterOne`: insert an oriented kink.
+* {forward}`TauCeti.OrientedPDCode.reidemeisterOne`: insert an oriented kink.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.crossingSign_reidemeisterOne_last`: the new crossing has sign `+1`
-  exactly when its over-pair indicator is true.
-* `TauCeti.OrientedPDCode.writhe_reidemeisterOne`: inserting the kink changes writhe by its
+* {forward}`TauCeti.OrientedPDCode.crossingSign_reidemeisterOne_last`: the new crossing has sign
+  $`+1` exactly when its over-pair indicator is true.
+* {forward}`TauCeti.OrientedPDCode.writhe_reidemeisterOne`: inserting the kink changes writhe by its
   crossing sign.
-* `TauCeti.OrientedPDCode.normalizedKauffmanBracket_reidemeisterOne`: the normalized bracket is
-  invariant under the move.
+* {forward}`TauCeti.OrientedPDCode.normalizedKauffmanBracket_reidemeisterOne`: the normalized
+  bracket is invariant under the move.
 -/
 
 public section
@@ -47,7 +50,8 @@ namespace OrientedPDCode
 variable {n : ℕ}
 
 /-- The orientation of the four slots of a kink cut into an arc whose terminal half-edge has
-orientation `o`.  Slots `0` and `3` point opposite to `o`; slots `1` and `2` point with `o`. -/
+orientation {lean}`o`. Slots $`0` and $`3` point opposite to {lean}`o`; slots $`1` and $`2` point
+with {lean}`o`. -/
 private def kinkOrientation (o : Bool) (slot : Fin 4) : Bool :=
   if slot = 0 ∨ slot = 3 then !o else o
 
@@ -56,8 +60,8 @@ private theorem kinkOrientation_oppositeCrossingSlot (o : Bool) (slot : Fin 4) :
   rw [PDCode.oppositeCrossingSlot_apply]
   fin_cases slot <;> simp [kinkOrientation]
 
-/-- Insert an oriented kink into the arc ending at `h`.  The Boolean `b` selects which opposite
-pair at the new crossing is the over-strand, as for `PDCode.reidemeisterOne`. -/
+/-- Insert an oriented kink into the arc ending at {lean}`h`. The Boolean {lean}`b` selects which
+opposite pair at the new crossing is the over-strand, as for {name}`PDCode.reidemeisterOne`. -/
 def reidemeisterOne (D : OrientedPDCode n) (h : Fin (4 * n)) (b : Bool) :
     OrientedPDCode (n + 1) where
   toPDCode := D.toPDCode.reidemeisterOne h b
@@ -217,8 +221,8 @@ theorem writhe_reidemeisterOne (D : OrientedPDCode n) (h : Fin (4 * n)) (b : Boo
   rw [writhe_def, writhe_def, Fin.sum_univ_castSucc]
   simp
 
-/-- **The writhe-normalized Kauffman bracket is invariant under the oriented first Reidemeister
-move.** -/
+/-- *The writhe-normalized Kauffman bracket is invariant under the oriented first Reidemeister
+move.* -/
 @[simp]
 theorem normalizedKauffmanBracket_reidemeisterOne {R : Type*} [CommRing R]
     (D : OrientedPDCode n) (h : Fin (4 * n)) (b : Bool) (a : Rˣ) :

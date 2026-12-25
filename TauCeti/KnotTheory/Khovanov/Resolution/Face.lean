@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Khovanov.Resolution.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting faces of the cube of resolutions
 
-A face of the cube of resolutions of a PD-code consists of four states: `s`, the states `t₁` and
-`t₂` obtained by changing `s` at the crossings `c` and `c'` respectively, and the state `u`
-changed at both. Each edge carries the merge map `TauCeti.PDCode.resolutionMergeMap` when two
+A face of the cube of resolutions of a PD-code consists of four states: $`s`, the states $`t_1` and
+$`t_2` obtained by changing $`s` at the crossings $`c` and $`c'` respectively, and the state $`u`
+changed at both. Each edge carries the merge map {name}`TauCeti.PDCode.resolutionMergeMap` when two
 circles pass through its crossing in its source, and the split map
-`TauCeti.PDCode.resolutionSplitMap` when two pass through it in its target. This file proves that
-the two composites around a face agree whenever all four edges are merges or splits:
+{name}`TauCeti.PDCode.resolutionSplitMap` when two pass through it in its target. This file proves
+that the two composites around a face agree whenever all four edges are merges or splits:
 
 * both routes merge twice (associativity, including merges of disjoint pairs of circles);
 * both routes split twice (coassociativity);
@@ -23,39 +26,42 @@ the two composites around a face agree whenever all four edges are merges or spl
   relation);
 * both routes merge and then split, as for two crossings joining the same two circles;
 * both routes split and then merge, as for two interleaved crossings on one circle, where both
-  composites multiply by `2X` on that circle.
+  composites multiply by $`2X` on that circle.
 
 Up to exchanging the two routes, these are all the faces in which every edge is a merge or a
-split: each edge changes the number of circles by one, so the numbers of circles of `s` and `u`
+split: each edge changes the number of circles by one, so the numbers of circles of $`s` and $`u`
 determine whether the routes merge twice, split twice, or do one of each.
 All identities are stated for the unsigned maps, with every crossing-free circle retained; the
 cube signs are supplied separately.
 
 The proofs are algebraic. Merges along successive saddles compose to the merge along the composite
 circle correspondence, and dually for splits. The mixed faces follow from the projection formula
-`TauCeti.Khovanov.fiberwiseSplit_fiberwiseMul_mul`, which reduces each composite to multiplication
-by a merged image of the split `X ⊗ 1 + 1 ⊗ X` of the unit. The combinatorial input is that all
-four smoothings are quotients of the same half-edges, so every circle correspondence sends the
-circle of a half-edge to its circle; when one state has a single circle through each crossing at
-which it differs from another, `TauCeti.PDCode.coarseningResolvedCircleMap` compares them directly.
+{name}`TauCeti.Khovanov.fiberwiseSplit_fiberwiseMul_mul`, which reduces each composite to
+multiplication by a merged image of the split $`X \otimes 1 + 1 \otimes X` of the unit. The
+combinatorial input is that all four smoothings are quotients of the same half-edges, so every
+circle correspondence sends the circle of a half-edge to its circle; when one state has a single
+circle through each crossing at which it differs from another,
+{name}`TauCeti.PDCode.coarseningResolvedCircleMap` compares them directly.
 
 ## Main results
 
-All in the namespace `TauCeti.PDCode`:
+All in the namespace {name}`TauCeti.PDCode`:
 
-* `resolutionMergeMap_comp_resolutionMergeMap_comm`: faces of two merges.
-* `resolutionSplitMap_comp_resolutionSplitMap_comm`: faces of two splits.
-* `resolutionSplitMap_comp_resolutionMergeMap_eq_resolutionMergeMap_comp_resolutionSplitMap`:
+* {forward (full := TauCeti.PDCode.resolutionMergeMap_comp_resolutionMergeMap_comm)}`resolutionMergeMap_comp_resolutionMergeMap_comm`:
+  faces of two merges.
+* {forward (full := TauCeti.PDCode.resolutionSplitMap_comp_resolutionSplitMap_comm)}`resolutionSplitMap_comp_resolutionSplitMap_comm`:
+  faces of two splits.
+* {forward (full := TauCeti.PDCode.resolutionSplitMap_comp_resolutionMergeMap_eq_resolutionMergeMap_comp_resolutionSplitMap)}`resolutionSplitMap_comp_resolutionMergeMap_eq_resolutionMergeMap_comp_resolutionSplitMap`:
   a merge followed by a split equals a split followed by a merge.
-* `resolutionSplitMap_comp_resolutionMergeMap_comm`: faces in which both routes merge and then
-  split.
-* `resolutionMergeMap_comp_resolutionSplitMap_comm`: faces in which both routes split and then
-  merge.
+* {forward (full := TauCeti.PDCode.resolutionSplitMap_comp_resolutionMergeMap_comm)}`resolutionSplitMap_comp_resolutionMergeMap_comm`:
+  faces in which both routes merge and then split.
+* {forward (full := TauCeti.PDCode.resolutionMergeMap_comp_resolutionSplitMap_comm)}`resolutionMergeMap_comp_resolutionSplitMap_comm`:
+  faces in which both routes split and then merge.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §2.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §2.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §2.
 -/
 
@@ -74,8 +80,9 @@ variable {n : ℕ} (D : PDCode n) {s t₁ t₂ u : Fin n → Bool} {c c' : Fin n
   (ht₂u : ∀ j, j ≠ c → t₂ j = u j) (hc₂' : t₂ c ≠ u c)
   (R : Type u) [CommSemiring R]
 
-/-- If only one circle of `t'` passes through each of `c` and `c'`, and `t` agrees with `t'` away
-from these crossings, then every circle of `t` lies on a circle of `t'`. -/
+/-- If only one circle of {lean}`t'` passes through each of {lean}`c` and {lean}`c'`, and {lean}`t`
+agrees with {lean}`t'` away from these crossings, then every circle of {lean}`t` lies on a circle of
+{lean}`t'`. -/
 private theorem forall_card_circlesAt_eq_one_of_eq_of_ne {t t' : Fin n → Bool}
     (hc : #(D.circlesAt t' c) = 1) (hc' : #(D.circlesAt t' c') = 1)
     (h : ∀ j, j ≠ c → j ≠ c' → t j = t' j) : ∀ j, t j ≠ t' j → #(D.circlesAt t' j) = 1 :=
@@ -86,8 +93,8 @@ private theorem forall_card_circlesAt_eq_one_of_eq_of_ne {t t' : Fin n → Bool}
     · exact hjc' ▸ hc'
     exact absurd (h j hjc hjc') hj
 
-/-- **Associativity.** If both routes around a face merge twice, the two composite merges agree:
-both multiply the factors on each circle of `u` coming from the circles of `s` on it. -/
+/-- *Associativity.* If both routes around a face merge twice, the two composite merges agree:
+both multiply the factors on each circle of {lean}`u` coming from the circles of {lean}`s` on it. -/
 theorem resolutionMergeMap_comp_resolutionMergeMap_comm
     (hs : #(D.circlesAt s c) = 2) (ht₁ : #(D.circlesAt t₁ c') = 2)
     (hs' : #(D.circlesAt s c') = 2) (ht₂ : #(D.circlesAt t₂ c) = 2) :
@@ -97,7 +104,7 @@ theorem resolutionMergeMap_comp_resolutionMergeMap_comm
   congr 1
   exact D.resolvedCircle_funext (by simp) (by simp) (by simp) (by simp)
 
-/-- **Coassociativity.** If both routes around a face split twice, the two composite splits
+/-- *Coassociativity.* If both routes around a face split twice, the two composite splits
 agree. -/
 theorem resolutionSplitMap_comp_resolutionSplitMap_comm
     (ht₁ : #(D.circlesAt t₁ c) = 2) (hu : #(D.circlesAt u c') = 2)
@@ -108,8 +115,8 @@ theorem resolutionSplitMap_comp_resolutionSplitMap_comm
   congr 1
   exact D.resolvedCircle_funext (by simp) (by simp) (by simp) (by simp)
 
-/-- **The Frobenius relation on a face.** Merging at `c` and then splitting at `c'` equals
-splitting at `c'` and then merging at `c`. -/
+/-- *The Frobenius relation on a face.* Merging at {lean}`c` and then splitting at {lean}`c'` equals
+splitting at {lean}`c'` and then merging at {lean}`c`. -/
 theorem resolutionSplitMap_comp_resolutionMergeMap_eq_resolutionMergeMap_comp_resolutionSplitMap
     (hs : #(D.circlesAt s c) = 2) (hu : #(D.circlesAt u c') = 2)
     (ht₂ : #(D.circlesAt t₂ c') = 2) (ht₂' : #(D.circlesAt t₂ c) = 2) :
@@ -128,7 +135,7 @@ theorem resolutionSplitMap_comp_resolutionMergeMap_eq_resolutionMergeMap_comp_re
     (D.saddleResolvedCircleMap_surjective _ _) ?_ hone x
   exact D.resolvedCircle_funext (by simp) (by simp) (by simp) (by simp)
 
-/-- **Merging and then splitting along both routes.** If both routes around a face merge and then
+/-- *Merging and then splitting along both routes.* If both routes around a face merge and then
 split, the two composites agree. This is the face of two crossings joining the same two circles in
 a planar diagram. -/
 theorem resolutionSplitMap_comp_resolutionMergeMap_comm
@@ -163,10 +170,10 @@ theorem resolutionSplitMap_comp_resolutionMergeMap_comm
   · congr 1
     exact D.resolvedCircle_funext (by simp [e]) (by simp) (by simp [e]) (by simp)
 
-/-- **Splitting and then merging along both routes.** If both routes around a face split and then
-merge, the two composites agree: after identifying the circles of `s` with those of `u`, both
-multiply by `2X` on the circle of `u` through `c` and `c'`. This is the face of two interleaved
-crossings on one circle in a planar diagram. -/
+/-- *Splitting and then merging along both routes.* If both routes around a face split and then
+merge, the two composites agree: after identifying the circles of {lean}`s` with those of {lean}`u`,
+both multiply by $`2X` on the circle of {lean}`u` through {lean}`c` and {lean}`c'`. This is the face
+of two interleaved crossings on one circle in a planar diagram. -/
 theorem resolutionMergeMap_comp_resolutionSplitMap_comm
     (ht₁ : #(D.circlesAt t₁ c) = 2) (ht₁' : #(D.circlesAt t₁ c') = 2)
     (ht₂ : #(D.circlesAt t₂ c') = 2) (ht₂' : #(D.circlesAt t₂ c) = 2) :

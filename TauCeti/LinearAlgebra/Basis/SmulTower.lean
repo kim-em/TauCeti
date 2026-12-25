@@ -6,22 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Norm.Transitivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices and determinants in tower bases
 
-Let `A` be an `R`-algebra with an `R`-basis `bA`, and let `M` be an `A`-module with an `A`-basis
-`c`. The vectors `bA a • c k` form the `R`-basis `bA.smulTower' c` of `M`, indexed by pairs
-`(k, a)`.
+Let $`A` be an $`R`-algebra with an $`R`-basis $`\operatorname{bA}`, and let $`M` be an $`A`-module
+with an $`A`-basis $`c`. The vectors $`\operatorname{bA}(a) \cdot c(k)` form the $`R`-basis
+$`\operatorname{smulTower'}(\operatorname{bA}, c)` of $`M`, indexed by pairs $`(k, a)`.
 
-* `LinearMap.toMatrix_restrictScalars`: the matrix in tower bases of an `A`-linear map
-  `f : M → M'`, viewed as an `R`-linear map, is the block matrix whose `(k, l)` block is the matrix
-  `Algebra.leftMulMatrix bA x` of multiplication by the entry `x` of the matrix of `f` in the
-  `A`-bases. This generalizes `LinearMap.restrictScalars_toMatrix` from endomorphisms to maps
-  between two modules.
-* `Module.Basis.det_smulTower'`: over commutative rings, the determinant in the basis
-  `bA.smulTower' c` of the family `bA a • v k` is the norm `Algebra.norm R (c.det v)` of the
-  determinant of `v` in the basis `c`.
+* {forward}`LinearMap.toMatrix_restrictScalars`: the matrix in tower bases of an $`A`-linear map
+  $`f : M \to M'`, viewed as an $`R`-linear map, is the block matrix whose $`(k, l)` block is the
+  matrix $`\operatorname{leftMulMatrix}_{\operatorname{bA}}(x)` of multiplication by the entry $`x`
+  of the matrix of $`f` in the $`A`-bases. This generalizes
+  {name}`LinearMap.restrictScalars_toMatrix` from endomorphisms to maps between two modules.
+* {forward}`Module.Basis.det_smulTower'`: over commutative rings, the determinant in the basis
+  $`\operatorname{smulTower'}(\operatorname{bA}, c)` of the family
+  $`\operatorname{bA}(a) \cdot v(k)` is the norm $`\operatorname{N}_{A/R}(\det_c(v))` (that is,
+  {name}`Algebra.norm`) of the determinant $`\det_c(v)` of $`v` in the basis $`c`.
 
 The second statement is the form in which determinants over a finite extension are compared with
 determinants over the base, for instance for the torsion of a based chain complex after
@@ -40,9 +44,9 @@ variable {R A M M' ι ι' κ : Type*} [Fintype ι] [Finite ι'] [Fintype κ] [De
   [AddCommMonoid M'] [Module R M'] [Module A M'] [IsScalarTower R A M']
   (bA : Basis ι R A) (c : Basis κ A M) (c' : Basis ι' A M')
 
-/-- The matrix in tower bases of an `A`-linear map `f`, viewed as an `R`-linear map, is the block
-matrix obtained by replacing each entry `x` of the matrix of `f` by the matrix of multiplication
-by `x` in the basis `bA`. -/
+/-- The matrix in tower bases of an {lean}`A`-linear map {lean}`f`, viewed as an {lean}`R`-linear
+map, is the block matrix obtained by replacing each entry $`x` of the matrix of {lean}`f` by the
+matrix of multiplication by $`x` in the basis {lean}`bA`. -/
 theorem LinearMap.toMatrix_restrictScalars (f : M →ₗ[A] M') :
     (f.restrictScalars R).toMatrix (bA.smulTower' c) (bA.smulTower' c') =
       Matrix.comp ι' κ ι ι R ((f.toMatrix c c').map (Algebra.leftMulMatrix bA)) := by
@@ -58,8 +62,9 @@ variable {R A M ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [Decid
   [CommRing R] [CommRing A] [Algebra R A] [AddCommGroup M] [Module R M] [Module A M]
   [IsScalarTower R A M]
 
-/-- The determinant, in the tower basis `bA.smulTower' c`, of the family of vectors `bA a • v k` is
-the norm of the determinant of the family `v` in the basis `c`. -/
+/-- The determinant, in the tower basis {lean}`bA.smulTower' c`, of the family of vectors
+$`\operatorname{bA}(a) \cdot v(k)` is the norm of the determinant of the family {lean}`v` in the
+basis {lean}`c`. -/
 theorem Module.Basis.det_smulTower' (bA : Basis ι R A) (c : Basis κ A M) (v : κ → M) :
     (bA.smulTower' c).det (fun x ↦ bA x.2 • v x.1) = Algebra.norm R (c.det v) := by
   have : Module.Free R A := .of_basis bA

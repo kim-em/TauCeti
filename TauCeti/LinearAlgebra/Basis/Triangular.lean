@@ -13,42 +13,46 @@ import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.LinearAlgebra.Basis.OfTriangular
 import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flags of triangular bases
 
-Let `e` and `b` be bases of a module indexed by `Fin n` over a semiring. If `b` is triangular with
-respect to `e`, so that each `b l` is a combination of `e 0, …, e l`, and the semiring is
-Dedekind-finite (for instance a division ring or a commutative semiring), then `b` and `e` define
-the same flag of submodules in the sense of `Module.Basis.flag`. At a single flag step `k`,
-`b.flag k ≤ e.flag k` already implies `b.flag k = e.flag k` whenever square matrices over the
-semiring of size `min k (n - k)` are Dedekind-finite (in particular, over any stably finite
-semiring). Combined with `Module.Basis.mem_flag_iff_repr_eq_zero`, a vector in the span of
-`e 0, …, e (j - 1)` has vanishing `b`-coordinates from the `j`-th on.
+Let $`e` and $`b` be bases of a module indexed by {forward_lean}`Fin n` over a semiring. If $`b` is
+triangular with respect to $`e`, so that each $`b(l)` is a combination of $`e 0, \ldots, e l`, and
+the semiring is Dedekind-finite (for instance a division ring or a commutative semiring), then $`b`
+and $`e` define the same flag of submodules in the sense of {name}`Module.Basis.flag`. At a single
+flag step $`k`, $`\operatorname{flag}_b(k) \le \operatorname{flag}_e(k)` already implies
+$`\operatorname{flag}_b(k) = \operatorname{flag}_e(k)` whenever square matrices over the semiring of
+size $`\min(k, n - k)` are Dedekind-finite (in particular, over any stably finite semiring).
+Combined with {name}`Module.Basis.mem_flag_iff_repr_eq_zero`, a vector in the span of
+$`e 0, \ldots, e (j - 1)` has vanishing $`b`-coordinates from the $`j`-th on.
 
-For a finite index type with a map `f` into a preorder, a family `v` is triangular with respect to
-a basis `b` with diagonal coefficients `c` when each `v i - c i • b i` is a combination of the
-`b j` with `f j < f i`. Its matrix in `b` is then block triangular for an injective ranking into
-`ℕ` refining `f j < f i`, so its determinant in `b` is the product of the `c i`. Taking `f = id`
-gives the same for a preordered index type and the `b j` with `j < i`. In the same way, an
-endomorphism `f` with each `f (b j) - c j • b j` in the span of the earlier basis vectors has an
-upper-triangular matrix in `b` with diagonal `c`.
+For a finite index type with a map $`f` into a preorder, a family $`v` is triangular with respect to
+a basis $`b` with diagonal coefficients $`c` when each $`v i - c i \cdot b i` is a combination of
+the $`b(j)` with $`f(j) < f(i)`. Its matrix in $`b` is then block triangular for an injective
+ranking into $`\mathbb{N}` refining $`f(j) < f(i)`, so its determinant in $`b` is the product of the
+$`c(i)`. Taking $`f = \operatorname{id}` gives the same for a preordered index type and the $`b(j)`
+with $`j < i`. In the same way, an endomorphism $`f` with each $`f(b(j)) - c(j) \cdot b(j)` in the
+span of the earlier basis vectors has an upper-triangular matrix in $`b` with diagonal $`c`.
 
 ## Main results
 
-* `Module.Basis.flag_eq_of_flag_le`: if the `k`-th step of the flag of a basis `b` lies in that of
-  a basis `e` and square matrices of size `min k (n - k)` over `K` are Dedekind-finite, then the
-  two steps are equal.
-* `Module.Basis.flag_eq_of_triangular`: over a Dedekind-finite semiring, a basis triangular with
-  respect to `e` has the same flag as `e`.
-* `Module.Basis.det_eq_prod_of_sub_smul_mem_span_image_apply_lt`: the determinant of a family
-  triangular along a map `f` into a preorder is the product of its diagonal coefficients.
-* `Module.Basis.det_pos_of_sub_smul_mem_span_image_apply_lt`: for a relation `<` on the ring
-  with `0 < 1` under which products of positive elements are positive, such a family with
+* {forward}`Module.Basis.flag_eq_of_flag_le`: if the $`k`-th step of the flag of a basis $`b` lies
+  in that of a basis $`e` and square matrices of size $`\min(k, n - k)` over $`K` are
+  Dedekind-finite, then the two steps are equal.
+* {forward}`Module.Basis.flag_eq_of_triangular`: over a Dedekind-finite semiring, a basis triangular
+  with respect to $`e` has the same flag as $`e`.
+* {forward}`Module.Basis.det_eq_prod_of_sub_smul_mem_span_image_apply_lt`: the determinant of a
+  family triangular along a map $`f` into a preorder is the product of its diagonal coefficients.
+* {forward}`Module.Basis.det_pos_of_sub_smul_mem_span_image_apply_lt`: for a relation $`<` on the
+  ring with $`0 < 1` under which products of positive elements are positive, such a family with
   positive diagonal coefficients has positive determinant.
-* `Module.Basis.linearMap_toMatrix_isUpperTriangular_of_sub_smul_mem_flag` and
-  `Module.Basis.linearMap_toMatrix_apply_self_of_sub_smul_mem_flag`: an endomorphism that is
-  triangular with respect to the flag of a basis has an upper-triangular matrix in that basis,
+* {forward}`Module.Basis.linearMap_toMatrix_isUpperTriangular_of_sub_smul_mem_flag` and
+  {forward}`Module.Basis.linearMap_toMatrix_apply_self_of_sub_smul_mem_flag`: an endomorphism that
+  is triangular with respect to the flag of a basis has an upper-triangular matrix in that basis,
   with the given diagonal.
 -/
 
@@ -60,8 +64,9 @@ namespace Module.Basis
 
 variable {K E : Type*} [Semiring K] [AddCommMonoid E] [Module K E] {n : ℕ}
 
-/-- If `b` has vanishing `e`-coordinates from `p` to `¬p` and the `p`-block matrix ring is
-Dedekind-finite, then `e` also has vanishing `b`-coordinates from `p` to `¬p`. -/
+/-- If {lean}`b` has vanishing {lean}`e`-coordinates from {lean}`p` to $`\neg p` and the
+{lean}`p`-block matrix ring is Dedekind-finite, then {lean}`e` also has vanishing
+{lean}`b`-coordinates from {lean}`p` to $`\neg p`. -/
 private theorem repr_eq_zero_of_block_zero_left {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b e : Basis ι K E) {p : ι → Prop} [DecidablePred p]
     [IsDedekindFiniteMonoid (Matrix {l // p l} {l // p l} K)]
@@ -85,8 +90,9 @@ private theorem repr_eq_zero_of_block_zero_left {ι : Type*} [Fintype ι] [Decid
   simpa [hBA, hAz] using
     (congrFun (Matrix.mulVec_mulVec (fun r : P ↦ b.repr (e r) m) B A) ⟨i, hi⟩).symm
 
-/-- If `b` has vanishing `e`-coordinates from `p` to `¬p` and the `¬p`-block matrix ring is
-Dedekind-finite, then `e` also has vanishing `b`-coordinates from `p` to `¬p`. -/
+/-- If {lean}`b` has vanishing {lean}`e`-coordinates from {lean}`p` to $`\neg p` and the
+$`\neg p`-block matrix ring is Dedekind-finite, then {lean}`e` also has vanishing
+{lean}`b`-coordinates from {lean}`p` to $`\neg p`. -/
 private theorem repr_eq_zero_of_block_zero_right {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b e : Basis ι K E) {p : ι → Prop} [DecidablePred p]
     [IsDedekindFiniteMonoid (Matrix {l // ¬p l} {l // ¬p l} K)]
@@ -111,11 +117,12 @@ private theorem repr_eq_zero_of_block_zero_right {ι : Type*} [Fintype ι] [Deci
   simpa [hDW, hzD] using
     (congrFun (Matrix.vecMul_vecMul (fun r : S ↦ b.repr (e i) r) D W) ⟨m, hm⟩).symm
 
-/-- If the `k`-th step `b.flag k` of the flag of a basis `b` lies in the `k`-th step of the flag
-of a basis `e`, and square matrices over `K` of size `min k (n - k)` are Dedekind-finite (for
-instance when `K` is a stably finite semiring, such as a division ring or a commutative semiring,
-or at `k = 1` or `k = n - 1` when `K` itself is Dedekind-finite), then `b.flag k = e.flag k`:
-`b 0, …, b (k - 1)` and `e 0, …, e (k - 1)` span the same submodule. -/
+/-- If the {lean}`k`-th step {lean}`b.flag k` of the flag of a basis {lean}`b` lies in the
+{lean}`k`-th step of the flag of a basis {lean}`e`, and square matrices over {lean}`K` of size
+$`\min(k, n - k)` are Dedekind-finite (for instance when {lean}`K` is a stably finite semiring, such
+as a division ring or a commutative semiring, or at $`k = 1` or $`k = n - 1` when {lean}`K` itself
+is Dedekind-finite), then {lean}`b.flag k = e.flag k`: $`b 0, \ldots, b (k - 1)` and
+$`e 0, \ldots, e (k - 1)` span the same submodule. -/
 theorem flag_eq_of_flag_le (b : Basis (Fin n) K E) {e : Basis (Fin n) K E} {k : Fin (n + 1)}
     [IsDedekindFiniteMonoid
       (Matrix (Fin (min (k : ℕ) (n - k))) (Fin (min (k : ℕ) (n - k))) K)]
@@ -138,10 +145,11 @@ theorem flag_eq_of_flag_le (b : Basis (Fin n) K E) {e : Basis (Fin n) K E} {k : 
       (MulEquivClass.isDedekindFiniteMonoid_iff (Matrix.reindexRingEquiv K eS)).2 inferInstance
     exact repr_eq_zero_of_block_zero_right b e hzero hi (not_lt.2 hm)
 
-/-- A basis `b` that is triangular with respect to a basis `e` (each `b l` is a combination of
-`e 0, …, e l`) has the same flag as `e`: `b 0, …, b (k - 1)` and `e 0, …, e (k - 1)` span the
-same submodule. This holds over any Dedekind-finite semiring, such as a division ring or a
-commutative semiring, where an element with a one-sided inverse is invertible. -/
+/-- A basis {lean}`b` that is triangular with respect to a basis {lean}`e` (each $`b(l)` is a
+combination of $`e 0, \ldots, e l`) has the same flag as {lean}`e`: $`b 0, \ldots, b (k - 1)` and
+$`e 0, \ldots, e (k - 1)` span the same submodule. This holds over any Dedekind-finite semiring,
+such as a division ring or a commutative semiring, where an element with a one-sided inverse is
+invertible. -/
 theorem flag_eq_of_triangular [IsDedekindFiniteMonoid K] (b : Basis (Fin n) K E)
     {e : Basis (Fin n) K E} (htri : ∀ l i, l < i → e.repr (b l) i = 0) (k : Fin (n + 1)) :
     b.flag k = e.flag k := by
@@ -174,11 +182,12 @@ section Det
 
 variable {ι α R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Fintype ι] [DecidableEq ι]
 
-/-- The determinant of a family `v` that is triangular with respect to a basis `b` along a map
-`f` into a preorder, in the sense that each `v i - c i • b i` is a combination of the `b j` with
-`f j < f i`, is the product of the diagonal coefficients `c i`. For instance, `f = id` compares
-the indices for a preorder on `ι`, and `f = Prod.fst` compares only the first coordinates of a
-family indexed by a product. -/
+/-- The determinant of a family {lean}`v` that is triangular with respect to a basis {lean}`b` along
+a map {lean}`f` into a preorder, in the sense that each $`v i - c i \cdot b i` is a combination of
+the $`b(j)` with $`f(j) < f(i)`, is the product of the diagonal coefficients $`c(i)`. For instance,
+$`f = \operatorname{id}` compares the indices for a preorder on {lean}`ι`, and
+{forward_lean}`f = Prod.fst` compares only the first coordinates of a family indexed by a product.
+-/
 theorem det_eq_prod_of_sub_smul_mem_span_image_apply_lt [Preorder α] (b : Basis ι R M)
     (f : ι → α) {v : ι → M} {c : ι → R}
     (hv : ∀ i, v i - c i • b i ∈ span R (b '' {j | f j < f i})) : b.det v = ∏ i, c i := by
@@ -194,10 +203,11 @@ theorem det_eq_prod_of_sub_smul_mem_span_image_apply_lt [Preorder α] (b : Basis
   rw [det_apply, htri.det_eq_prod_diag hg_inj]
   simp [toMatrix_apply, hrepr _ _ (lt_irrefl _)]
 
-/-- Let `<` be a relation on the ring `R` with `0 < 1` under which products of positive elements
-are positive, as in an ordered ring. A family `v` that is triangular with respect to a basis `b`
-along a map `f` into a preorder with positive diagonal coefficients `c i`, in the sense of
-`Module.Basis.det_eq_prod_of_sub_smul_mem_span_image_apply_lt`, has positive determinant in `b`.
+/-- Let $`<` be a relation on the ring {lean}`R` with $`0 < 1` under which products of positive
+elements are positive, as in an ordered ring. A family {lean}`v` that is triangular with respect to
+a basis {lean}`b` along a map {lean}`f` into a preorder with positive diagonal coefficients $`c(i)`,
+in the sense of {name}`Module.Basis.det_eq_prod_of_sub_smul_mem_span_image_apply_lt`, has positive
+determinant in {lean}`b`.
 -/
 theorem det_pos_of_sub_smul_mem_span_image_apply_lt [LT R] [Preorder α] (b : Basis ι R M)
     (f : ι → α) {v : ι → M} {c : ι → R} (h1 : (0 : R) < 1)
@@ -213,8 +223,9 @@ section Flag
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {n : ℕ}
   (b : Basis (Fin n) R M) {f : M →ₗ[R] M} {c : Fin n → R}
 
-/-- On and below the diagonal, the matrix of an endomorphism `f` that is triangular with respect to
-the flag of `b`, with diagonal coefficients `c`, is that of `j ↦ c j • b j`. -/
+/-- On and below the diagonal, the matrix of an endomorphism {lean}`f` that is triangular with
+respect to the flag of {lean}`b`, with diagonal coefficients {lean}`c`, is that of
+$`j \mapsto c j \cdot b j`. -/
 private theorem linearMap_toMatrix_apply_of_sub_smul_mem_flag
     (h : ∀ j, f (b j) - c j • b j ∈ b.flag j.castSucc) {i j : Fin n} (hji : j ≤ i) :
     LinearMap.toMatrix b b f i j = c j * Finsupp.single j 1 i := by
@@ -223,8 +234,9 @@ private theorem linearMap_toMatrix_apply_of_sub_smul_mem_flag
   rwa [map_sub, map_smul, sub_apply, smul_apply, repr_self, smul_eq_mul,
     sub_eq_zero] at h0
 
-/-- The matrix of an endomorphism `f` in a basis `b` is upper triangular when each `f (b j)` is a
-multiple of `b j` modulo the span `b.flag j.castSucc` of the earlier basis vectors. -/
+/-- The matrix of an endomorphism {lean}`f` in a basis {lean}`b` is upper triangular when each
+{lean}`f (b j)` is a multiple of {lean}`b j` modulo the span {lean}`b.flag j.castSucc` of the
+earlier basis vectors. -/
 theorem linearMap_toMatrix_isUpperTriangular_of_sub_smul_mem_flag
     (h : ∀ j, f (b j) - c j • b j ∈ b.flag j.castSucc) :
     (LinearMap.toMatrix b b f).IsUpperTriangular := by
@@ -233,8 +245,9 @@ theorem linearMap_toMatrix_isUpperTriangular_of_sub_smul_mem_flag
   rw [linearMap_toMatrix_apply_of_sub_smul_mem_flag b h hji.le, Finsupp.single_eq_of_ne hji.ne',
     mul_zero]
 
-/-- The diagonal of the matrix of an endomorphism `f` in a basis `b` is `c` when each
-`f (b j) - c j • b j` lies in the span `b.flag j.castSucc` of the earlier basis vectors. -/
+/-- The diagonal of the matrix of an endomorphism {lean}`f` in a basis {lean}`b` is {lean}`c` when
+each $`f(b(j)) - c(j) \cdot b(j)` lies in the span
+$`\operatorname{flag}_b(\operatorname{castSucc}(j))` of the earlier basis vectors. -/
 theorem linearMap_toMatrix_apply_self_of_sub_smul_mem_flag
     (h : ∀ j, f (b j) - c j • b j ∈ b.flag j.castSucc) (i : Fin n) :
     LinearMap.toMatrix b b f i i = c i := by

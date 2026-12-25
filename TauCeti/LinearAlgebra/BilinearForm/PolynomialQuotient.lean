@@ -10,14 +10,18 @@ public import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.Algebra.Module.PID
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A nondegenerate multiplication pairing on a quotient of `k[X]`
+# A nondegenerate multiplication pairing on a quotient of $`k[X]`
 
-A finite-dimensional quotient `A = k[X] ⧸ I` of the polynomial ring over a field carries a linear
-form `L` for which the pairing `(x, y) ↦ L (x * y)` on `A` is nondegenerate
-(`Ideal.exists_nondegenerate_mul_form`). Over the principal ideal domain `k[X]`, some linear form
-on `A` has the same annihilator as the whole dual of `A`; such a form pairs nondegenerately.
+A finite-dimensional quotient $`A = k[X] / I` of the polynomial ring over a field carries a linear
+form $`L` for which the pairing `(x, y) ↦ L (x * y)` on $`A` is nondegenerate
+({forward}`Ideal.exists_nondegenerate_mul_form`). Over the principal ideal domain $`k[X]`, some
+linear form on $`A` has the same annihilator as the whole dual of $`A`; such a form pairs
+nondegenerately.
 
 ## References
 
@@ -33,7 +37,7 @@ namespace Ideal
 
 variable {k : Type*} [Field k]
 
-/-- A finite-dimensional quotient `A` of `k[X]` carries a linear form `L` for which the pairing
+/-- A finite-dimensional quotient $`A` of $`k[X]` carries a linear form $`L` for which the pairing
 `(x, y) ↦ L (x * y)` is nondegenerate. -/
 theorem exists_nondegenerate_mul_form (I : Ideal k[X]) [Module.Finite k (k[X] ⧸ I)] :
     ∃ L : Dual k (k[X] ⧸ I),

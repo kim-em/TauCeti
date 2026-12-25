@@ -8,34 +8,38 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import TauCeti.KnotTheory.Khovanov.BaseChange
 public import TauCeti.KnotTheory.Khovanov.Resolution.Cube
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient change for the Khovanov cube of resolutions
 
-Let `f : R →+* S` be a map of commutative rings in a common universe and `D` a planar PD-code.
-Extending scalars along `f` in the degree-`j` cube of resolutions of `D` over `R` gives the
-degree-`j` cube of resolutions over `S`: `TauCeti.PDCode.resolutionCubeBaseChangeIso` is a
-natural isomorphism of cubes `Finset (Fin n) ⥤ ModuleCat S`. Its component at a vertex is the
-comparison of quantum pieces `TauCeti.Khovanov.circlePieceBaseChange`, which preserves the
-enhanced-state basis, and its naturality is the compatibility of every saddle edge map with
-scalar extension, `TauCeti.PDCode.circleBaseChange_resolutionEdgeMap`. The comparison involves
-no sign and no choice. Since the Khovanov bracket is the signed totalization of these cubes, this
-is the cube-level input for identifying the bracket over `S` with the scalar extension of the
-bracket over `R`, for instance over `ℤ`.
+Let $`f \colon R \to S` be a map of commutative rings in a common universe and $`D` a planar
+PD-code. Extending scalars along $`f` in the degree-$`j` cube of resolutions of $`D` over $`R` gives
+the degree-$`j` cube of resolutions over $`S`: {forward}`TauCeti.PDCode.resolutionCubeBaseChangeIso`
+is a natural isomorphism of cubes (functors from $`\operatorname{Finset}(\operatorname{Fin}(n))` to
+$`\operatorname{ModuleCat}(S)`). Its component at a vertex is the comparison of quantum pieces
+{name}`TauCeti.Khovanov.circlePieceBaseChange`, which preserves the enhanced-state basis, and its
+naturality is the compatibility of every saddle edge map with scalar extension,
+{forward}`TauCeti.PDCode.circleBaseChange_resolutionEdgeMap`. The comparison involves no sign and no
+choice. Since the Khovanov bracket is the signed totalization of these cubes, this is the cube-level
+input for identifying the bracket over $`S` with the scalar extension of the bracket over $`R`, for
+instance over $`\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.PDCode.circleBaseChange_resolutionEdgeMap`: scalar extension commutes with the
+* {forward}`TauCeti.PDCode.circleBaseChange_resolutionEdgeMap`: scalar extension commutes with the
   merge or split map along a saddle edge.
-* `TauCeti.PDCode.resolutionCubeBaseChangeIso`: the cube of resolutions over `R` with scalars
-  extended to `S` is isomorphic to the cube of resolutions over `S`.
-* `TauCeti.PDCode.resolutionCubeι_resolutionCubeBaseChangeIso_hom_app_tmul`: on each vertex,
-  the isomorphism is scalar extension of the underlying circle tensor.
+* {forward}`TauCeti.PDCode.resolutionCubeBaseChangeIso`: the cube of resolutions over $`R` with
+  scalars extended to $`S` is isomorphic to the cube of resolutions over $`S`.
+* {forward}`TauCeti.PDCode.resolutionCubeι_resolutionCubeBaseChangeIso_hom_app_tmul`: on each
+  vertex, the isomorphism is scalar extension of the underlying circle tensor.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §§2–3.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §§2–3.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §2.
 -/
 
@@ -80,8 +84,8 @@ section Cube
 variable {n : ℕ} (D : PDCode n) (hD : D.IsPlanar) {R S : Type u} [CommRing R] [CommRing S]
   (f : R →+* S) (j : ℤ)
 
-/-- The component at the vertex `T` of the comparison of cubes of resolutions: scalar
-extension of the degree `j - |T|` piece of the circle tensor of the resolution of `T`. -/
+/-- The component at the vertex {lean}`T` of the comparison of cubes of resolutions: scalar
+extension of the degree $`j - |T|` piece of the circle tensor of the resolution of {lean}`T`. -/
 private def resolutionCubeBaseChangeApp (T : Finset (Fin n)) :
     (D.resolutionCube hD R j ⋙ ModuleCat.extendScalars f).obj T ≅
       (D.resolutionCube hD S j).obj T :=
@@ -105,7 +109,7 @@ private theorem resolutionCubeι_resolutionCubeBaseChangeApp_tmul (T : Finset (F
         Khovanov.subtype_circlePieceBaseChange, LinearMap.baseChange_tmul,
         Submodule.subtype_apply, coe_resolutionCubeVertexEquiv]
 
-/-- The vertex comparisons are natural along each edge `T ⋖ U` of the cube, because scalar
+/-- The vertex comparisons are natural along each edge {lean}`T ⋖ U` of the cube, because scalar
 extension commutes with the saddle map along that edge. -/
 private theorem resolutionCubeBaseChangeApp_naturality {T U : Finset (Fin n)} (h : T ⋖ U) :
     (D.resolutionCube hD R j ⋙ ModuleCat.extendScalars f).map (homOfLE h.le) ≫
@@ -138,10 +142,10 @@ private theorem resolutionCubeBaseChangeApp_naturality {T U : Finset (Fin n)} (h
         LinearMap.baseChange_tmul]
     _ = _ := (rfl)
 
-/-- **Coefficient change for the cube of resolutions.** Extending scalars along `f : R →+* S`
-in the degree-`j` cube of resolutions of a planar code over `R` gives the degree-`j` cube of
-resolutions over `S`. At each vertex this is the scalar extension of the quantum piece of the
-circle tensor, preserving the enhanced-state basis. -/
+/-- *Coefficient change for the cube of resolutions.* Extending scalars along {lean}`f : R →+* S` in
+the degree-{lean}`j` cube of resolutions of a planar code over {lean}`R` gives the degree-{lean}`j`
+cube of resolutions over {lean}`S`. At each vertex this is the scalar extension of the quantum piece
+of the circle tensor, preserving the enhanced-state basis. -/
 def resolutionCubeBaseChangeIso :
     D.resolutionCube hD R j ⋙ ModuleCat.extendScalars f ≅ D.resolutionCube hD S j :=
   NatIso.ofComponents (resolutionCubeBaseChangeApp D hD f j)
@@ -150,9 +154,10 @@ def resolutionCubeBaseChangeIso :
         (NatTrans.ofCubeEdges (fun T ↦ (resolutionCubeBaseChangeApp D hD f j T).hom)
           fun _ _ h ↦ resolutionCubeBaseChangeApp_naturality D hD f j h).naturality g
 
-/-- On the vertex `T`, the comparison of cubes of resolutions sends `a ⊗ x` to the scalar
-extension of `a ⊗ x` in the circle tensor of the resolution of `T` over `S`. This determines the
-comparison, since the inclusion of the vertex into the circle tensor is injective. -/
+/-- On the vertex {lean}`T`, the comparison of cubes of resolutions sends $`a \otimes x` to the
+scalar extension of $`a \otimes x` in the circle tensor of the resolution of {lean}`T` over
+{lean}`S`. This determines the comparison, since the inclusion of the vertex into the circle tensor
+is injective. -/
 theorem resolutionCubeι_resolutionCubeBaseChangeIso_hom_app_tmul (T : Finset (Fin n)) (a : S)
     (x : (D.resolutionCube hD R j).obj T) :
     letI := f.toAlgebra

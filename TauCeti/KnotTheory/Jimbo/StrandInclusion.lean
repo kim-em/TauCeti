@@ -8,13 +8,15 @@ module
 public import TauCeti.KnotTheory.Jimbo.Trace
 import TauCeti.Data.Fin.Tuple.Basic
 
+set_option doc.verso true
+
 /-!
 # Adding an uncrossed strand in the Jimbo representation
 
-Appending a fixed colour to every word intertwines the Jimbo actions on `n + 1` and
-`n + 2` strands along `BraidGroup.strandIncl`. Thus the added strand retains its colour,
-and the action on the old strands is unchanged. This is the tensor-power compatibility
-needed when taking a partial trace over the added strand in a Markov stabilization.
+Appending a fixed colour to every word intertwines the Jimbo actions on $`n + 1` and $`n + 2`
+strands along {name (full := TauCeti.BraidGroup.strandIncl)}`BraidGroup.strandIncl`. Thus the added
+strand retains its colour, and the action on the old strands is unchanged. This is the tensor-power
+compatibility needed when taking a partial trace over the added strand in a Markov stabilization.
 
 The weighted trace of the included braid is its old weighted trace multiplied by the
 quantum dimension. We work over arbitrary commutative rings and allow any number of
@@ -22,12 +24,12 @@ colours, including zero.
 
 ## References
 
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math.
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math.
   92 (1988), 527–553 (enhanced braid representations and their Markov traces).
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388.
 
-The word inclusion uses Mathlib's `Finsupp.lmapDomain` and `Fin.snoc`; no separate
+The word inclusion uses Mathlib's {name}`Finsupp.lmapDomain` and {name}`Fin.snoc`; no separate
 tensor-space inclusion is introduced.
 -/
 

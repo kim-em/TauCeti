@@ -14,91 +14,101 @@ import TauCeti.LinearAlgebra.BilinearForm.Isometry
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.SesquilinearForm.Orthogonal
 import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonalization of symmetric bilinear forms in every characteristic
 
 Over a commutative ring, an orthogonal basis gives a diagonal Gram matrix and reduces divisibility
-of all pairings to divisibility of its diagonal values. For a symmetric form with `2` invertible,
+of all pairings to divisibility of its diagonal values. For a symmetric form with $`2` invertible,
 it also identifies the associated quadratic form with the weighted sum of squares of its
-self-pairings. The hyperbolic plane can therefore have an orthogonal basis only when `2` is a
-unit. Over a local ring with `2` invertible, a pairing dividing every value can be replaced by a
-self-pairing with the same property. This is what gives a symmetric form with unit Gram
-determinant over such a ring an orthogonal basis with unit self-pairings
-(`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_isUnit_of_isUnit_det` in
-`TauCeti.LinearAlgebra.BilinearForm.Odd.LocalRing`).
+self-pairings. The hyperbolic plane can therefore have an orthogonal basis only when $`2` is a unit.
+Over a local ring with $`2` invertible, a pairing dividing every value can be replaced by a
+self-pairing with the same property. This is what gives a symmetric form with unit Gram determinant
+over such a ring an orthogonal basis with unit self-pairings
+({name (scope := "TauCeti.LinearAlgebra.BilinearForm.Odd.LocalRing")}`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_isUnit_of_isUnit_det`
+in {module -checked}`TauCeti.LinearAlgebra.BilinearForm.Odd.LocalRing`).
 
-Over a field in which `2` is invertible, every symmetric bilinear form on a finite-dimensional
-space has an orthogonal basis (`LinearMap.BilinForm.exists_orthogonal_basis`); in matrix terms,
-every symmetric matrix is congruent to a diagonal one. In characteristic two this fails: a nonzero
-alternating form is symmetric, and an orthogonal basis for it would make every basis pairing
-vanish, hence the whole form. This file shows that the alternating forms are
-the only obstruction, in every characteristic: a symmetric form has an orthogonal basis if and
-only if it is zero or not alternating (`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_iff`).
+Over a field in which $`2` is invertible, every symmetric bilinear form on a finite-dimensional
+space has an orthogonal basis ({name}`LinearMap.BilinForm.exists_orthogonal_basis`); in matrix
+terms, every symmetric matrix is congruent to a diagonal one. In characteristic two this fails: a
+nonzero alternating form is symmetric, and an orthogonal basis for it would make every basis pairing
+vanish, hence the whole form. This file shows that the alternating forms are the only obstruction,
+in every characteristic: a symmetric form has an orthogonal basis if and only if it is zero or not
+alternating ({forward}`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_iff`).
 
 For a nondegenerate form over a field in which every element is a square, for instance a finite
-field of characteristic two (`isSquare_of_charTwo'`), the orthogonal basis can be rescaled: a
-symmetric form that is not alternating has an **orthonormal basis**, one in which its matrix is
-the identity (`LinearMap.BilinForm.IsSymm.exists_basis_toMatrix_eq_one`). Hence it is equivalent
-to the standard form `Matrix.toBilin' 1`, which is itself such a form in every positive dimension
-(`Matrix.isAlt_toBilin'_one_iff` in `TauCeti.LinearAlgebra.Matrix.BilinearForm`), and any two such
-forms of the same dimension are equivalent. Together with the symplectic normal form of
-`TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis` this gives the dichotomy for nondegenerate
-forms that are alternating or symmetric: a symplectic basis when the form is alternating, an
-orthonormal basis when it is not
-(`LinearMap.BilinForm.Nondegenerate.exists_basis_toMatrix_eq_J_or_toMatrix_eq_one`). Over `𝔽₂`,
-where every form that is alternating is symmetric, this classifies the nondegenerate symmetric
-bilinear forms, which is the input to the normal forms of one-relator pro-`2` groups.
+field of characteristic two ({name}`isSquare_of_charTwo'`), the orthogonal basis can be rescaled: a
+symmetric form that is not alternating has an *orthonormal basis*, one in which its matrix is the
+identity ({forward}`LinearMap.BilinForm.IsSymm.exists_basis_toMatrix_eq_one`). Hence it is
+equivalent to the standard form {name}`Matrix.toBilin'` of the identity matrix $`1`, which is itself
+such a form in every positive dimension
+({name (scope := "TauCeti.LinearAlgebra.Matrix.BilinearForm")}`Matrix.isAlt_toBilin'_one_iff` in
+{module}`TauCeti.LinearAlgebra.Matrix.BilinearForm`), and any two such forms of the same dimension
+are equivalent. Together with the symplectic normal form of
+{module}`TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis` this gives the dichotomy for
+nondegenerate forms that are alternating or symmetric: a symplectic basis when the form is
+alternating, an orthonormal basis when it is not
+({forward}`LinearMap.BilinForm.Nondegenerate.exists_basis_toMatrix_eq_J_or_toMatrix_eq_one`). Over
+$`\mathbb{F}_2`, where every form that is alternating is symmetric, this classifies the
+nondegenerate symmetric bilinear forms, which is the input to the normal forms of one-relator
+pro-$`2` groups.
 
 ## Main results
 
-* `LinearMap.BilinForm.iIsOrtho.toMatrix_eq_diagonal`: the Gram matrix in an orthogonal basis
-  is the diagonal matrix of its self-pairings.
-* `LinearMap.BilinForm.iIsOrtho.equivalent_weightedSumSquares`: an orthogonal basis
+* {forward}`LinearMap.BilinForm.iIsOrtho.toMatrix_eq_diagonal`: the Gram matrix in an orthogonal
+  basis is the diagonal matrix of its self-pairings.
+* {forward}`LinearMap.BilinForm.iIsOrtho.equivalent_weightedSumSquares`: an orthogonal basis
   identifies the associated quadratic form with a weighted sum of squares.
-* `LinearMap.BilinForm.iIsOrtho.dvd_apply`: divisibility from diagonal values.
-* `LinearMap.BilinForm.isUnit_two_of_iIsOrtho_toBilin'_hyperbolic`: an orthogonal basis of the
-  hyperbolic plane forces `2` to be a unit.
-* `LinearMap.BilinForm.equivalent_toBilin'_diagonal_fin_two`: an orthogonal basis of a binary
-  diagonal form `⟨a, c⟩` identifies it with the diagonal form of its self-pairings, in every
-  characteristic.
-* `LinearMap.BilinForm.IsSymm.exists_forall_apply_self_dvd_of_forall_dvd`: over a local ring with
-  `2` a unit, a minimal pairing yields a minimal self-pairing.
-* `LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_of_isAlt_imp_eq_zero`: a symmetric form
-  that is zero or not alternating has an orthogonal basis, in every characteristic.
-* `LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_iff`: this condition is also necessary.
-* `LinearMap.BilinForm.IsSymm.exists_basis_toMatrix_eq_one`: over a field in which every element
-  is a square, a nondegenerate symmetric form that is not alternating has an orthonormal basis.
-* `LinearMap.BilinForm.IsSymm.equivalent_toBilin'_one`,
-  `LinearMap.BilinForm.IsSymm.equivalent_of_finrank_eq`: such a form is equivalent to the standard
-  form on `Fin n → K`, so any two of them of the same dimension are equivalent.
-* `LinearMap.BilinForm.Nondegenerate.exists_basis_toMatrix_eq_J_or_toMatrix_eq_one`: the
+* {forward}`LinearMap.BilinForm.iIsOrtho.dvd_apply`: divisibility from diagonal values.
+* {forward}`LinearMap.BilinForm.isUnit_two_of_iIsOrtho_toBilin'_hyperbolic`: an orthogonal basis of
+  the hyperbolic plane forces $`2` to be a unit.
+* {forward}`LinearMap.BilinForm.equivalent_toBilin'_diagonal_fin_two`: an orthogonal basis of a
+  binary diagonal form $`\langle a, c\rangle` identifies it with the diagonal form of its
+  self-pairings, in every characteristic.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_forall_apply_self_dvd_of_forall_dvd`: over a local
+  ring with $`2` a unit, a minimal pairing yields a minimal self-pairing.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_of_isAlt_imp_eq_zero`: a symmetric
+  form that is zero or not alternating has an orthogonal basis, in every characteristic.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_iff`: this condition is also
+  necessary.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_basis_toMatrix_eq_one`: over a field in which every
+  element is a square, a nondegenerate symmetric form that is not alternating has an orthonormal
+  basis.
+* {forward}`LinearMap.BilinForm.IsSymm.equivalent_toBilin'_one`,
+  {forward}`LinearMap.BilinForm.IsSymm.equivalent_of_finrank_eq`: such a form is equivalent to the
+  standard form on {forward_lean}`Fin n → K`, so any two of them of the same dimension are
+  equivalent.
+* {forward}`LinearMap.BilinForm.Nondegenerate.exists_basis_toMatrix_eq_J_or_toMatrix_eq_one`: the
   symplectic-or-orthonormal dichotomy.
-* `Matrix.IsSymm.exists_isUnit_transpose_mul_mul_eq_diagonal`: when `2` is invertible in a field,
-  every symmetric matrix over it is congruent to a diagonal matrix.
+* {forward}`Matrix.IsSymm.exists_isUnit_transpose_mul_mul_eq_diagonal`: when $`2` is invertible in a
+  field, every symmetric matrix over it is congruent to a diagonal matrix.
 
 ## References
 
-* A. A. Albert, *Symmetric and alternate matrices in an arbitrary field, I*, Trans. Amer. Math.
+* A. A. Albert, _Symmetric and alternate matrices in an arbitrary field, I_, Trans. Amer. Math.
   Soc. 43 (1938), 386–436.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, 92:1.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, 92:1.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8.
 -/
 
 public section
 
 namespace LinearMap.BilinForm
 
-/-- The Gram matrix in an orthogonal basis is the diagonal matrix of the self-pairings. This is
-the bilinear case of `LinearMap.IsOrthoᵢ.toMatrix₂_eq_diagonal`, as `B.toMatrix b` is defined to be
-`LinearMap.toMatrix₂ b b B`. -/
+/-- The Gram matrix in an orthogonal basis is the diagonal matrix of the self-pairings. This is the
+bilinear case of {name}`LinearMap.IsOrthoᵢ.toMatrix₂_eq_diagonal`, as {lean}`B.toMatrix b` is
+defined to be {lean}`LinearMap.toMatrix₂ b b B`. -/
 theorem iIsOrtho.toMatrix_eq_diagonal {R M ι : Type*} [CommSemiring R] [AddCommMonoid M]
     [Module R M] [Fintype ι] [DecidableEq ι] {B : LinearMap.BilinForm R M}
     {b : Module.Basis ι R M} (hb : B.iIsOrtho b) :
     B.toMatrix b = Matrix.diagonal (fun i ↦ B (b i) (b i)) :=
   LinearMap.IsOrthoᵢ.toMatrix₂_eq_diagonal hb
 
-/-- Along an orthogonal basis, a basis vector pairs with `x` through the coordinate of `x`. -/
+/-- Along an orthogonal basis, a basis vector pairs with {lean}`x` through the coordinate of
+{lean}`x`. -/
 theorem iIsOrtho.apply_basis_left {R M ι : Type*} [CommSemiring R] [AddCommMonoid M]
     [Module R M] {B : LinearMap.BilinForm R M} {b : Module.Basis ι R M} (hb : B.iIsOrtho b)
     (i : ι) (x : M) : B (b i) x = b.repr x i * B (b i) (b i) := by
@@ -152,9 +162,9 @@ theorem iIsOrtho.dvd_apply {ι : Type*} {b : Basis ι R M} (hb : B.iIsOrtho b) {
   · rw [iIsOrtho_def.mp hb i j hij]
     exact dvd_zero d
 
-/-- If the hyperbolic plane, the form with Gram matrix `!![0, 1; 1, 0]` on `R²`, has an orthogonal
-basis, then `2` is a unit in `R`. So over a ring such as `ℤ_2` the hyperbolic plane is not
-diagonalizable. -/
+/-- If the hyperbolic plane, the form with Gram matrix {lean}`!![0, 1; 1, 0]` on $`R^2`, has an
+orthogonal basis, then $`2` is a unit in {lean}`R`. So over a ring such as $`\mathbb{Z}_2` the
+hyperbolic plane is not diagonalizable. -/
 theorem isUnit_two_of_iIsOrtho_toBilin'_hyperbolic {ι : Type*} {b : Basis ι R (Fin 2 → R)}
     (hb : (Matrix.toBilin' !![(0 : R), 1; 1, 0]).iIsOrtho b) : IsUnit (2 : R) := by
   have hd : ∀ v : Fin 2 → R, (2 : R) ∣ Matrix.toBilin' !![(0 : R), 1; 1, 0] v v := fun v ↦
@@ -163,14 +173,15 @@ theorem isUnit_two_of_iIsOrtho_toBilin'_hyperbolic {ι : Type*} {b : Basis ι R 
   simpa [Matrix.toBilin'_apply'] using
     hb.dvd_apply (fun i ↦ hd (b i)) (Pi.single 0 1) (Pi.single 1 1)
 
-/-- **Changing the orthogonal basis of a binary diagonal form.** If the vectors `(x, y)` and
-`(z, t)` are orthogonal for the diagonal form `⟨a, c⟩` on `R²` and form a basis, that is
-`x * t - y * z` is a unit, then `⟨a, c⟩` is isometric to the diagonal form of their self-pairings
-`a x² + c y²` and `a z² + c t²`.
+/-- *Changing the orthogonal basis of a binary diagonal form.* If the vectors $`(x, y)` and
+$`(z, t)` are orthogonal for the diagonal form $`\langle a, c\rangle` on $`R^2` and form a basis,
+that is $`x \cdot t - y \cdot z` is a unit, then $`\langle a, c\rangle` is isometric to the diagonal
+form of their self-pairings $`a x^2 + c y^2` and $`a z^2 + c t^2`.
 
-Over a ring in which `2` is not invertible, such as `ℤ_[2]`, this is the bilinear counterpart of
-the quadratic changes of variables `TauCeti.isometryEquivBinaryNormalForm` and
-`QuadraticForm.isometryEquivWeightedSumSquaresWeightedSumSquares`. -/
+Over a ring in which $`2` is not invertible, such as $`\mathbb{Z}_2`, this is the bilinear
+counterpart of the quadratic changes of variables
+{name (scope := "TauCeti.LinearAlgebra.QuadraticForm.Binary.Basic")}`TauCeti.isometryEquivBinaryNormalForm`
+and {name}`QuadraticForm.isometryEquivWeightedSumSquaresWeightedSumSquares`. -/
 theorem equivalent_toBilin'_diagonal_fin_two {a c a' c' x y z t : R}
     (hdet : IsUnit (x * t - y * z)) (horth : a * x * z + c * y * t = 0)
     (ha' : a * x ^ 2 + c * y ^ 2 = a') (hc' : a * z ^ 2 + c * t ^ 2 = c') :
@@ -188,8 +199,8 @@ theorem equivalent_toBilin'_diagonal_fin_two {a c a' c' x y z t : R}
     Matrix.diagonal_apply_ne, zero_mul, add_zero, one_ne_zero, zero_add, P]
   linear_combination (u 0 * v 1 + u 1 * v 0) * horth
 
-/-- Over a local ring in which `2` is a unit, if a value `B u w` of a symmetric bilinear form
-divides every value of the form, then so does some self-pairing `B x x`. -/
+/-- Over a local ring in which $`2` is a unit, if a value {lean}`B u w` of a symmetric bilinear form
+divides every value of the form, then so does some self-pairing $`B(x, x)`. -/
 theorem IsSymm.exists_forall_apply_self_dvd_of_forall_dvd [IsLocalRing R]
     (hB : B.IsSymm) (h2 : IsUnit (2 : R)) {u w : M} (h : ∀ y z, B u w ∣ B y z) :
     ∃ x, ∀ y z, B x x ∣ B y z := by
@@ -213,10 +224,10 @@ section Field
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {B : BilinForm K V}
 
-/-- If `x` is non-isotropic for a symmetric form `B` and the restriction of `B` to the orthogonal
-complement of `x` is alternating and nonzero, then some non-isotropic vector has an orthogonal
-complement on which `B` is not alternating: given `u, w` orthogonal to `x` with `B u w ≠ 0`, the
-vector `x + u` works. -/
+/-- If {lean}`x` is non-isotropic for a symmetric form {lean}`B` and the restriction of {lean}`B` to
+the orthogonal complement of {lean}`x` is alternating and nonzero, then some non-isotropic vector
+has an orthogonal complement on which {lean}`B` is not alternating: given $`u, w` orthogonal to
+{lean}`x` with $`B u w \ne 0`, the vector $`x + u` works. -/
 private theorem IsSymm.exists_apply_self_ne_zero_and_not_isAlt_restrict_orthogonal
     (hB : B.IsSymm) {x : V} (hx : B x x ≠ 0) (halt : (B.restrict (B.orthogonal (K ∙ x))).IsAlt)
     (hne : B.restrict (B.orthogonal (K ∙ x)) ≠ 0) :
@@ -242,8 +253,8 @@ private theorem IsSymm.exists_apply_self_ne_zero_and_not_isAlt_restrict_orthogon
   · rw [← hc, hc0, zero_mul]
   · exact hb0
 
-/-- A symmetric form that is not alternating has a non-isotropic vector `x` such that the
-restriction of the form to the orthogonal complement of `x` is zero or not alternating. -/
+/-- A symmetric form that is not alternating has a non-isotropic vector $`x` such that the
+restriction of the form to the orthogonal complement of $`x` is zero or not alternating. -/
 private theorem IsSymm.exists_apply_self_ne_zero_and_restrict_orthogonal_isAlt_imp_eq_zero
     (hB : B.IsSymm) (h : ¬B.IsAlt) :
     ∃ x, B x x ≠ 0 ∧
@@ -257,10 +268,10 @@ private theorem IsSymm.exists_apply_self_ne_zero_and_restrict_orthogonal_isAlt_i
 
 variable [FiniteDimensional K V]
 
-/-- **A symmetric bilinear form that is zero or not alternating has an orthogonal basis**, in
+/-- *A symmetric bilinear form that is zero or not alternating has an orthogonal basis*, in
 every characteristic. Away from characteristic two the hypothesis is automatic for symmetric
-forms (`TauCeti.BilinForm.eq_zero_of_isSymm_of_isAlt`), which recovers
-`LinearMap.BilinForm.exists_orthogonal_basis`; in characteristic two it excludes exactly the
+forms ({name}`TauCeti.BilinForm.eq_zero_of_isSymm_of_isAlt`), which recovers
+{name}`LinearMap.BilinForm.exists_orthogonal_basis`; in characteristic two it excludes exactly the
 nonzero alternating forms. -/
 theorem IsSymm.exists_orthogonal_basis_of_isAlt_imp_eq_zero (hB : B.IsSymm)
     (h : B.IsAlt → B = 0) : ∃ v : Basis (Fin (finrank K V)) K V, B.iIsOrtho v := by
@@ -282,8 +293,8 @@ theorem IsSymm.exists_orthogonal_basis_of_isAlt_imp_eq_zero (hB : B.IsSymm)
       (mem_nonZeroDivisors_of_ne_zero hx) (fun _ ↦ (Ne.isUnit hx).dvd) hv
     exact ⟨b, hb⟩
 
-/-- **A symmetric bilinear form has an orthogonal basis if and only if it is zero or not
-alternating.** The forward direction is the observation that an orthogonal basis of an alternating
+/-- *A symmetric bilinear form has an orthogonal basis if and only if it is zero or not
+alternating.* The forward direction is the observation that an orthogonal basis of an alternating
 form pairs every two basis vectors to zero. -/
 theorem IsSymm.exists_orthogonal_basis_iff (hB : B.IsSymm) :
     (∃ v : Basis (Fin (finrank K V)) K V, B.iIsOrtho v) ↔ (B.IsAlt → B = 0) := by
@@ -293,10 +304,10 @@ theorem IsSymm.exists_orthogonal_basis_iff (hB : B.IsSymm) :
   · simp [halt.self_eq_zero]
   · simp [iIsOrtho_def.1 hv i j hij]
 
-/-- **A nondegenerate symmetric form that is not alternating has an orthonormal basis**, over a
+/-- *A nondegenerate symmetric form that is not alternating has an orthonormal basis*, over a
 field in which every element is a square: rescaling an orthogonal basis by inverse square roots of
 the self-pairings makes the matrix of the form the identity. The hypothesis on squares holds in
-every finite field of characteristic two (`isSquare_of_charTwo'`). -/
+every finite field of characteristic two ({name}`isSquare_of_charTwo'`). -/
 theorem IsSymm.exists_basis_toMatrix_eq_one (hsq : ∀ a : K, IsSquare a) (hB : B.IsSymm)
     (hnd : B.Nondegenerate) (h : B.IsAlt → B = 0) :
     ∃ v : Basis (Fin (finrank K V)) K V, BilinForm.toMatrix v B = 1 := by
@@ -311,8 +322,8 @@ theorem IsSymm.exists_basis_toMatrix_eq_one (hsq : ∀ a : K, IsSquare a) (hB : 
   · simp [toMatrix_apply, Basis.isUnitSMul_apply, iIsOrtho_def.1 hv i j hij, hij]
 
 /-- Over a field in which every element is a square, a nondegenerate symmetric form that is not
-alternating is equivalent to the standard form `∑ i, x i * y i` on `Fin n → K`, for `n` the
-dimension. -/
+alternating is equivalent to the standard form $`\sum_i x(i) y(i)` on {forward_lean}`Fin n → K`, for
+$`n` the dimension. -/
 theorem IsSymm.equivalent_toBilin'_one (hsq : ∀ a : K, IsSquare a) (hB : B.IsSymm)
     (hnd : B.Nondegenerate) (h : B.IsAlt → B = 0) :
     B.Equivalent (Matrix.toBilin' (1 : Matrix (Fin (finrank K V)) (Fin (finrank K V)) K)) := by
@@ -330,7 +341,7 @@ theorem IsSymm.equivalent_of_finrank_eq {V' : Type*} [AddCommGroup V'] [Module K
   rw [hdim] at e
   exact e.trans (hB'.equivalent_toBilin'_one hsq hnd' h').symm
 
-/-- **The normal-form dichotomy for a nondegenerate form that is alternating or symmetric**, over
+/-- *The normal-form dichotomy for a nondegenerate form that is alternating or symmetric*, over
 a field in which every element is a square: an alternating form has a symplectic basis, and a
 symmetric form that is not alternating has an orthonormal basis. In characteristic two every
 alternating form is symmetric, so the hypothesis is just symmetry there. -/
@@ -349,9 +360,9 @@ end Field
 end LinearMap.BilinForm
 
 open scoped Matrix in
-/-- **A symmetric matrix over a field in which `2` is invertible is congruent to a diagonal
-matrix**: `Pᵀ * A * P` is diagonal for some invertible `P`. This is the matrix form of
-`LinearMap.BilinForm.exists_orthogonal_basis`. -/
+/-- *A symmetric matrix over a field in which $`2` is invertible is congruent to a diagonal
+matrix*: $`P^T \cdot A \cdot P` is diagonal for some invertible $`P`. This is the matrix form of
+{name}`LinearMap.BilinForm.exists_orthogonal_basis`. -/
 theorem Matrix.IsSymm.exists_isUnit_transpose_mul_mul_eq_diagonal {K n : Type*} [Field K]
     [Invertible (2 : K)] [Fintype n] [DecidableEq n] {A : Matrix n n K} (hA : A.IsSymm) :
     ∃ (P : Matrix n n K) (d : n → K), IsUnit P ∧ Pᵀ * A * P = Matrix.diagonal d := by

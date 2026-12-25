@@ -9,67 +9,79 @@ public import TauCeti.KnotTheory.PDCode.Oriented.Component
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Seifert
 public import TauCeti.KnotTheory.PDCode.VertexResolution
 import TauCeti.GroupTheory.Perm.SwapFactors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations and component counts of crossing resolutions
 
-Resolving one crossing `c` of an oriented PD-code `D` with `n + 1` crossings produces the two
-`n`-crossing codes `D.toPDCode.resolveCrossing c true` and `D.toPDCode.resolveCrossing c false`.
-At the coherent smoothing `t = D.seifertState c`, the local smoothing joins incoming half-edges to
-outgoing ones, so the orientations of `D` away from `c` descend directly to an oriented code
-`TauCeti.OrientedPDCode.resolveCrossingCoherent` keeping the crossing signs of the remaining
-crossings, with explicit orientation data supplied for any newly detached crossing-free circles. At
-the opposite smoothing `!D.seifertState c`, strands are reversed along part of a component, so the
-resolved diagram must be reoriented; every unoriented `PDCode` admits a consistent choice of
-component orientations (`TauCeti.PDCode.orient`), because each undirected component splits into two
-opposite directed orbits of `componentPerm`. Combining the two gives
-`TauCeti.OrientedPDCode.resolveCrossingOriented` for both `t : Bool`.
+Resolving one crossing $`c` of an oriented PD-code $`D` with $`n + 1` crossings produces the two
+$`n`-crossing codes $`\operatorname{resolveCrossing}(D, c, \mathrm{true})` and
+$`\operatorname{resolveCrossing}(D, c, \mathrm{false})`. At the coherent smoothing
+$`t = \operatorname{seifertState}(D, c)`, the local smoothing joins incoming half-edges to outgoing
+ones, so the orientations of $`D` away from $`c` descend directly to an oriented code
+{forward}`TauCeti.OrientedPDCode.resolveCrossingCoherent` keeping the crossing signs of the
+remaining crossings, with explicit orientation data supplied for any newly detached crossing-free
+circles. At the opposite smoothing $`\lnot\operatorname{seifertState}(D, c)`, strands are reversed
+along part of a component, so the resolved diagram must be reoriented; every unoriented
+{forward_lean (ns := TauCeti.OrientedPDCode)}`PDCode` admits a consistent choice of component
+orientations ({name}`TauCeti.PDCode.orient`), because each undirected component splits into two
+opposite directed orbits of {name (full := TauCeti.PDCode.componentPerm)}`componentPerm`. Combining
+the two gives {forward}`TauCeti.OrientedPDCode.resolveCrossingOriented` for both $`t` of type
+{name}`Bool`.
 
-Comparing `TauCeti.PDCode.two_mul_componentCount_resolveCrossing` with `D.componentCount` through
-the transposition step lemmas of `TauCeti.GroupTheory.Perm.SwapFactors` determines the component
-counts of the two resolutions without any planarity assumption:
+Comparing {name}`TauCeti.PDCode.two_mul_componentCount_resolveCrossing` with
+{name}`TauCeti.PDCode.componentCount` of $`D` through the transposition step lemmas of
+{module}`TauCeti.GroupTheory.Perm.SwapFactors` determines the component counts of the two
+resolutions without any planarity assumption:
 
-* When the two strands at `c` belong to **different** link components of `D`, both resolutions merge
-  those two components into one, so both have `D.componentCount - 1` components
-  (`TauCeti.OrientedPDCode.componentCount_resolveCrossing_add_one_of_ne`).
-* When the two strands at `c` belong to the **same** link component of `D`, the coherent smoothing
-  `D.seifertState c` splits that component in two (`D.componentCount + 1` components,
-  `TauCeti.OrientedPDCode.componentCount_resolveCrossing_seifertState_of_eq`), whereas the other
-  smoothing `!D.seifertState c` reconnects the component to itself (`D.componentCount` components,
-  `TauCeti.OrientedPDCode.componentCount_resolveCrossing_not_seifertState_of_eq`). Consequently
-  the unordered pair of component counts of the `A`- and `B`-resolutions is
-  `{D.componentCount, D.componentCount + 1}`
-  (`OrientedPDCode.componentCount_resolveCrossing_eq_and_eq_add_one_or_eq_add_one_and_eq_of_eq`).
+* When the two strands at $`c` belong to *different* link components of $`D`, both resolutions merge
+  those two components into one, so both have $`\operatorname{componentCount}(D) - 1` components
+  ({forward}`TauCeti.OrientedPDCode.componentCount_resolveCrossing_add_one_of_ne`).
+* When the two strands at $`c` belong to the *same* link component of $`D`, the coherent smoothing
+  $`\operatorname{seifertState}(D, c)` splits that component in two
+  ($`\operatorname{componentCount}(D) + 1` components,
+  {forward}`TauCeti.OrientedPDCode.componentCount_resolveCrossing_seifertState_of_eq`), whereas the
+  other smoothing $`\lnot\operatorname{seifertState}(D, c)` reconnects the component to itself
+  ({name}`TauCeti.PDCode.componentCount` of $`D` components,
+  {forward}`TauCeti.OrientedPDCode.componentCount_resolveCrossing_not_seifertState_of_eq`).
+  Consequently the unordered pair of component counts of the $`A`- and $`B`-resolutions is
+  $`\{\operatorname{componentCount}(D), \operatorname{componentCount}(D) + 1\}`
+  ({forward (full := TauCeti.OrientedPDCode.componentCount_resolveCrossing_eq_and_eq_add_one_or_eq_add_one_and_eq_of_eq)}`OrientedPDCode.componentCount_resolveCrossing_eq_and_eq_add_one_or_eq_add_one_and_eq_of_eq`).
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.resolveCrossingCoherent`: resolve crossing `c` in the coherent direction
-  `D.seifertState c`, inheriting half-edge orientations and crossing signs from `D` and equipping
-  any detached crossing-free circles with prescribed orientations.
-* `TauCeti.OrientedPDCode.resolveCrossingOriented`: orient either resolution `t : Bool` of
-  crossing `c` with prescribed orientations on detached crossing-free circles, agreeing with
-  `resolveCrossingCoherent` at `t = D.seifertState c`.
+* {forward}`TauCeti.OrientedPDCode.resolveCrossingCoherent`: resolve crossing $`c` in the coherent
+  direction $`\operatorname{seifertState}(D, c)`, inheriting half-edge orientations and crossing
+  signs from $`D` and equipping any detached crossing-free circles with prescribed orientations.
+* {forward}`TauCeti.OrientedPDCode.resolveCrossingOriented`: orient either resolution
+  $`t \in \{\mathrm{true}, \mathrm{false}\}` of crossing $`c` with prescribed orientations on
+  detached crossing-free circles, agreeing with
+  {forward (full := TauCeti.OrientedPDCode.resolveCrossingCoherent)}`resolveCrossingCoherent` at
+  $`t = \operatorname{seifertState}(D, c)`.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.crossingSign_resolveCrossingCoherent`,
-  `TauCeti.OrientedPDCode.writhe_resolveCrossingCoherent`,
-  `TauCeti.OrientedPDCode.mirror_resolveCrossingCoherent`, and
-  `TauCeti.OrientedPDCode.reverse_resolveCrossingCoherent`: coherent resolution preserves the
-  crossing signs of the remaining crossings, shifts writhe by `-D.crossingSign c`, and commutes
-  with mirroring and orientation reversal.
-* `TauCeti.OrientedPDCode.componentCount_resolveCrossing_add_one_of_ne`: at a crossing between two
-  different components, both smoothings have `D.componentCount - 1` components.
-* `TauCeti.OrientedPDCode.componentCount_resolveCrossing_seifertState_of_eq`,
-  `TauCeti.OrientedPDCode.componentCount_resolveCrossing_not_seifertState_of_eq`, and
-  `OrientedPDCode.componentCount_resolveCrossing_eq_and_eq_add_one_or_eq_add_one_and_eq_of_eq`:
-  at a self-crossing of a component, the two smoothings have `D.componentCount + 1` and
-  `D.componentCount` components.
+* {forward}`TauCeti.OrientedPDCode.crossingSign_resolveCrossingCoherent`,
+  {forward}`TauCeti.OrientedPDCode.writhe_resolveCrossingCoherent`,
+  {forward}`TauCeti.OrientedPDCode.mirror_resolveCrossingCoherent`, and
+  {forward}`TauCeti.OrientedPDCode.reverse_resolveCrossingCoherent`: coherent resolution preserves
+  the crossing signs of the remaining crossings, shifts writhe by
+  $`-\operatorname{crossingSign}(D, c)`, and commutes with mirroring and orientation reversal.
+* {forward}`TauCeti.OrientedPDCode.componentCount_resolveCrossing_add_one_of_ne`: at a crossing
+  between two different components, both smoothings have $`\operatorname{componentCount}(D) - 1`
+  components.
+* {forward}`TauCeti.OrientedPDCode.componentCount_resolveCrossing_seifertState_of_eq`,
+  {forward}`TauCeti.OrientedPDCode.componentCount_resolveCrossing_not_seifertState_of_eq`, and
+  {forward (full := TauCeti.OrientedPDCode.componentCount_resolveCrossing_eq_and_eq_add_one_or_eq_add_one_and_eq_of_eq)}`OrientedPDCode.componentCount_resolveCrossing_eq_and_eq_add_one_or_eq_add_one_and_eq_of_eq`:
+  at a self-crossing of a component, the two smoothings have $`\operatorname{componentCount}(D) + 1`
+  and {name}`TauCeti.PDCode.componentCount` of $`D` components.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapters 1–3.
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §§2–3.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapters 1–3.
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §§2–3.
 -/
 
 public section
@@ -84,7 +96,8 @@ variable {n : ℕ} (D : OrientedPDCode (n + 1)) (c : Fin (n + 1))
 
 /-! ### Coherent and general oriented vertex resolutions -/
 
-/-- At crossing `c`, the local smoothing selected by `D.seifertState c` reverses orientation. -/
+/-- At crossing {lean}`c`, the local smoothing selected by {lean}`D.seifertState c` reverses
+orientation. -/
 private theorem orientation_crossing_slotSmoothing_seifertState (k : Fin 4) :
     D.orientation (D.crossing c
       (PDCode.slotSmoothing
@@ -96,8 +109,8 @@ private theorem orientation_crossing_slotSmoothing_seifertState (k : Fin 4) :
   rw [hchoice, ← D.toPDCode.smoothingTurn_crossing, ← PDCode.crossing_apply,
     D.orientation_smoothingTurn_seifertState]
 
-/-- The half-edge orientation on `Fin (4 * n)` inherited from the crossings of `D` other than
-`c`. -/
+/-- The half-edge orientation on {lean}`Fin (4 * n)` inherited from the crossings of {lean}`D` other
+than {lean}`c`. -/
 private def coherentOrientation (x : Fin (4 * n)) : Bool :=
   D.orientation (D.crossing (c.succAbove ((PDCode.crossingSlotEquiv n).symm x).1)
     ((PDCode.crossingSlotEquiv n).symm x).2)
@@ -107,15 +120,16 @@ private theorem coherentOrientation_crossingSlotEquiv (i : Fin n) (k : Fin 4) :
       D.orientation (D.crossing (c.succAbove i) k) := by
   simp [coherentOrientation]
 
-/-- Every half-edge of `D` occupies a slot of some crossing. -/
+/-- Every half-edge of {lean}`D` occupies a slot of some crossing. -/
 private theorem exists_crossing_eq (h : Fin (4 * (n + 1))) :
     ∃ (j : Fin (n + 1)) (l : Fin 4), h = D.crossing j l := by
   obtain ⟨x, rfl⟩ := D.halfEdge.surjective h
   obtain ⟨⟨j, l⟩, rfl⟩ := (PDCode.crossingSlotEquiv (n + 1)).surjective x
   exact ⟨j, l, (D.crossing_apply j l).symm⟩
 
-/-- Every arc of the coherent resolution `D.toPDCode.resolveCrossing c (D.seifertState c)` joins
-half-edges of opposite `D`-orientations, whether it avoids `c` or traverses `c` once or twice. -/
+/-- Every arc of the coherent resolution {lean}`D.toPDCode.resolveCrossing c (D.seifertState c)`
+joins half-edges of opposite {lean}`D`-orientations, whether it avoids {lean}`c` or traverses
+{lean}`c` once or twice. -/
 private theorem coherentOrientation_edgePair (x : Fin (4 * n)) :
     D.coherentOrientation c
         ((D.toPDCode.resolveCrossing c (D.seifertState c)).edgePair.val x) =
@@ -151,9 +165,10 @@ private theorem coherentOrientation_edgePair (x : Fin (4 * n)) :
       coherentOrientation_crossingSlotEquiv, coherentOrientation_crossingSlotEquiv,
       ← h₁, D.orientation_edgePair]
 
-/-- **Coherent resolution of an oriented crossing.** Resolving crossing `c` in its Seifert direction
-`D.seifertState c` preserves the orientations of all remaining half-edges and crossings, and adjoins
-any newly detached crossing-free circles with the prescribed orientations `detached`. -/
+/-- *Coherent resolution of an oriented crossing.* Resolving crossing {lean}`c` in its Seifert
+direction {lean}`D.seifertState c` preserves the orientations of all remaining half-edges and
+crossings, and adjoins any newly detached crossing-free circles with the prescribed orientations
+{lean}`detached`. -/
 def resolveCrossingCoherent (detached : Multiset Bool)
     (hdetached : detached.card = D.toPDCode.detachedCircleCount c (D.seifertState c)) :
     OrientedPDCode n where
@@ -167,21 +182,22 @@ def resolveCrossingCoherent (detached : Multiset Bool)
   crossinglessComponents := D.crossinglessComponents + detached
   card_crossinglessComponents := by simp [hdetached]
 
-/-- Forgetting orientation on `D.resolveCrossingCoherent c detached hdetached` gives the Seifert
-resolution of `c`. -/
+/-- Forgetting orientation on {lean}`D.resolveCrossingCoherent c detached hdetached` gives the
+Seifert resolution of {lean}`c`. -/
 @[simp] theorem toPDCode_resolveCrossingCoherent (detached : Multiset Bool)
     (hdetached : detached.card = D.toPDCode.detachedCircleCount c (D.seifertState c)) :
     (D.resolveCrossingCoherent c detached hdetached).toPDCode =
       D.toPDCode.resolveCrossing c (D.seifertState c) := (rfl)
 
-/-- Coherent resolution keeps the crossing-free circles of `D` and adjoins `detached`. -/
+/-- Coherent resolution keeps the crossing-free circles of {lean}`D` and adjoins {lean}`detached`.
+-/
 @[simp] theorem crossinglessComponents_resolveCrossingCoherent (detached : Multiset Bool)
     (hdetached : detached.card = D.toPDCode.detachedCircleCount c (D.seifertState c)) :
     (D.resolveCrossingCoherent c detached hdetached).crossinglessComponents =
       D.crossinglessComponents + detached := (rfl)
 
-/-- Slot `k` of crossing `i` in `D.resolveCrossingCoherent c detached hdetached` keeps the
-orientation of slot `k` of crossing `c.succAbove i` in `D`. -/
+/-- Slot {lean}`k` of crossing {lean}`i` in {lean}`D.resolveCrossingCoherent c detached hdetached`
+keeps the orientation of slot {lean}`k` of crossing {lean}`c.succAbove i` in {lean}`D`. -/
 @[simp] theorem orientation_resolveCrossingCoherent (detached : Multiset Bool)
     (hdetached : detached.card = D.toPDCode.detachedCircleCount c (D.seifertState c))
     (i : Fin n) (k : Fin 4) :
@@ -190,7 +206,7 @@ orientation of slot `k` of crossing `c.succAbove i` in `D`. -/
       D.orientation (D.crossing (c.succAbove i) k) :=
   D.coherentOrientation_crossingSlotEquiv c i k
 
-/-- **Coherent resolution preserves every remaining crossing sign.** -/
+/-- *Coherent resolution preserves every remaining crossing sign.* -/
 @[simp] theorem crossingSign_resolveCrossingCoherent (detached : Multiset Bool)
     (hdetached : detached.card = D.toPDCode.detachedCircleCount c (D.seifertState c)) (i : Fin n) :
     (D.resolveCrossingCoherent c detached hdetached).crossingSign i =
@@ -205,14 +221,14 @@ orientation of slot `k` of crossing `c.succAbove i` in `D`. -/
   rw [Bool.eq_iff_iff]
   simp
 
-/-- Coherent resolution subtracts the sign of the resolved crossing `c` from the writhe. -/
+/-- Coherent resolution subtracts the sign of the resolved crossing {lean}`c` from the writhe. -/
 theorem writhe_resolveCrossingCoherent (detached : Multiset Bool)
     (hdetached : detached.card = D.toPDCode.detachedCircleCount c (D.seifertState c)) :
     (D.resolveCrossingCoherent c detached hdetached).writhe = D.writhe - D.crossingSign c := by
   rw [writhe_def, writhe_def, Fin.sum_univ_succAbove _ c]
   simp
 
-/-- Coherent resolution of a positive crossing decreases `positiveCrossingCount` by one. -/
+/-- Coherent resolution of a positive crossing decreases {name}`positiveCrossingCount` by one. -/
 theorem positiveCrossingCount_resolveCrossingCoherent_add_one_of_eq_one (detached : Multiset Bool)
     (hdetached : detached.card = D.toPDCode.detachedCircleCount c (D.seifertState c))
     (hc : D.crossingSign c = 1) :
@@ -227,7 +243,7 @@ theorem positiveCrossingCount_resolveCrossingCoherent_add_one_of_eq_one (detache
   have := R.positiveCrossingCount_add_negativeCrossingCount
   omega
 
-/-- Coherent resolution of a negative crossing preserves `positiveCrossingCount`. -/
+/-- Coherent resolution of a negative crossing preserves {name}`positiveCrossingCount`. -/
 theorem positiveCrossingCount_resolveCrossingCoherent_of_eq_neg_one (detached : Multiset Bool)
     (hdetached : detached.card = D.toPDCode.detachedCircleCount c (D.seifertState c))
     (hc : D.crossingSign c = -1) :
@@ -242,7 +258,7 @@ theorem positiveCrossingCount_resolveCrossingCoherent_of_eq_neg_one (detached : 
   have := R.positiveCrossingCount_add_negativeCrossingCount
   omega
 
-/-- Coherent resolution of a positive crossing preserves `negativeCrossingCount`. -/
+/-- Coherent resolution of a positive crossing preserves {name}`negativeCrossingCount`. -/
 theorem negativeCrossingCount_resolveCrossingCoherent_of_eq_one (detached : Multiset Bool)
     (hdetached : detached.card = D.toPDCode.detachedCircleCount c (D.seifertState c))
     (hc : D.crossingSign c = 1) :
@@ -254,7 +270,7 @@ theorem negativeCrossingCount_resolveCrossingCoherent_of_eq_one (detached : Mult
     hdetached).positiveCrossingCount_add_negativeCrossingCount
   omega
 
-/-- Coherent resolution of a negative crossing decreases `negativeCrossingCount` by one. -/
+/-- Coherent resolution of a negative crossing decreases {name}`negativeCrossingCount` by one. -/
 theorem negativeCrossingCount_resolveCrossingCoherent_add_one_of_eq_neg_one
     (detached : Multiset Bool)
     (hdetached : detached.card = D.toPDCode.detachedCircleCount c (D.seifertState c))
@@ -292,10 +308,11 @@ orientations of any detached crossing-free circles. -/
     simp
   · simp
 
-/-- **Oriented crossing resolution in either direction.** At `t = D.seifertState c` this is the
-coherent resolution `TauCeti.OrientedPDCode.resolveCrossingCoherent`; at the other smoothing it
-equips `D.toPDCode.resolveCrossing c t` with a reorientation via `TauCeti.PDCode.orient`. Newly
-detached crossing-free circles receive the prescribed orientations `detached`. -/
+/-- *Oriented crossing resolution in either direction.* At {lean}`t = D.seifertState c` this is the
+coherent resolution {name}`TauCeti.OrientedPDCode.resolveCrossingCoherent`; at the other smoothing
+it equips {lean}`D.toPDCode.resolveCrossing c t` with a reorientation via
+{name}`TauCeti.PDCode.orient`. Newly detached crossing-free circles receive the prescribed
+orientations {lean}`detached`. -/
 noncomputable def resolveCrossingOriented (t : Bool) (detached : Multiset Bool)
     (hdetached : detached.card = D.toPDCode.detachedCircleCount c t) : OrientedPDCode n :=
   if ht : t = D.seifertState c then
@@ -304,8 +321,8 @@ noncomputable def resolveCrossingOriented (t : Bool) (detached : Multiset Bool)
     (D.toPDCode.resolveCrossing c t).orient (D.crossinglessComponents + detached) (by
       simp [hdetached])
 
-/-- Forgetting orientation on `D.resolveCrossingOriented c t detached hdetached` recovers
-`D.toPDCode.resolveCrossing c t`. -/
+/-- Forgetting orientation on {lean}`D.resolveCrossingOriented c t detached hdetached` recovers
+{lean}`D.toPDCode.resolveCrossing c t`. -/
 @[simp] theorem toPDCode_resolveCrossingOriented (t : Bool) (detached : Multiset Bool)
     (hdetached : detached.card = D.toPDCode.detachedCircleCount c t) :
     (D.resolveCrossingOriented c t detached hdetached).toPDCode =
@@ -313,8 +330,8 @@ noncomputable def resolveCrossingOriented (t : Bool) (detached : Multiset Bool)
   unfold resolveCrossingOriented
   split_ifs with ht <;> simp [ht]
 
-/-- `D.resolveCrossingOriented c t detached hdetached` keeps the crossing-free circles of `D` and
-adjoins `detached`. -/
+/-- {lean}`D.resolveCrossingOriented c t detached hdetached` keeps the crossing-free circles of
+{lean}`D` and adjoins {lean}`detached`. -/
 @[simp] theorem crossinglessComponents_resolveCrossingOriented (t : Bool) (detached : Multiset Bool)
     (hdetached : detached.card = D.toPDCode.detachedCircleCount c t) :
     (D.resolveCrossingOriented c t detached hdetached).crossinglessComponents =
@@ -322,7 +339,8 @@ adjoins `detached`. -/
   unfold resolveCrossingOriented
   split_ifs <;> simp
 
-/-- At `t = D.seifertState c`, `resolveCrossingOriented` agrees with `resolveCrossingCoherent`. -/
+/-- At $`t = \operatorname{seifertState}(D, c)`, {name}`resolveCrossingOriented` agrees with
+{name}`resolveCrossingCoherent`. -/
 @[simp] theorem resolveCrossingOriented_seifertState (detached : Multiset Bool)
     (hdetached : detached.card = D.toPDCode.detachedCircleCount c (D.seifertState c)) :
     D.resolveCrossingOriented c (D.seifertState c) detached hdetached =
@@ -331,12 +349,12 @@ adjoins `detached`. -/
 
 /-! ### Component-count alternatives for crossing resolutions -/
 
-/-- The outgoing slot (`s` or its opposite slot) on the strand passing through slot `s`, given the
-orientation `a` at slot `s`. -/
+/-- The outgoing slot ({lean}`s` or its opposite slot) on the strand passing through slot {lean}`s`,
+given the orientation {lean}`a` at slot {lean}`s`. -/
 private def outSlot (s : Fin 4) (a : Bool) : Fin 4 :=
   bif a then s else PDCode.oppositeCrossingSlot s
 
-/-- The outgoing half-edge at crossing `c` on the strand passing through slot `s`. -/
+/-- The outgoing half-edge at crossing {lean}`c` on the strand passing through slot {lean}`s`. -/
 private def outgoingHalfEdge (s : Fin 4) : Fin (4 * (n + 1)) :=
   D.crossing c (outSlot s (D.orientation (D.crossing c s)))
 
@@ -391,20 +409,22 @@ private theorem crossingComponentOfHalfEdge_outgoingHalfEdge (s : Fin 4) :
       D.crossingComponentOfHalfEdge_crossingTurn]
   · rw [outgoingHalfEdge, ho, outSlot, Bool.cond_true]
 
-/-- Two half-edges in the same directed orbit of `D.toPDCode.componentPerm` have the same
+/-- Two half-edges in the same directed orbit of {lean}`D.toPDCode.componentPerm` have the same
 orientation. -/
 private theorem orientation_eq_of_sameCycle_componentPerm {x y : Fin (4 * (n + 1))}
     (h : D.toPDCode.componentPerm.SameCycle x y) : D.orientation x = D.orientation y :=
   h.apply_eq_of_apply_eq D.orientation_componentPerm
 
-/-- Two half-edges of opposite orientations cannot share a directed orbit of `componentPerm`. -/
+/-- Two half-edges of opposite orientations cannot share a directed orbit of
+{name (full := TauCeti.PDCode.componentPerm)}`componentPerm`. -/
 private theorem not_sameCycle_componentPerm_of_orientation {x y : Fin (4 * (n + 1))}
     (hx : D.orientation x = true) (hy : D.orientation y = false) :
     ¬D.toPDCode.componentPerm.SameCycle x y := fun h ↦ by
   have := D.orientation_eq_of_sameCycle_componentPerm h
   simp [hx, hy] at this
 
-/-- Two outgoing half-edges share a `componentPerm` orbit iff their `crossingTurn` partners do. -/
+/-- Two outgoing half-edges share a {name (full := TauCeti.PDCode.componentPerm)}`componentPerm`
+orbit iff their {name (full := TauCeti.PDCode.crossingTurn)}`crossingTurn` partners do. -/
 private theorem sameCycle_componentPerm_crossingTurn_iff {u₀ u₁ : Fin (4 * (n + 1))} :
     D.toPDCode.componentPerm.SameCycle (D.crossingTurn u₀) (D.crossingTurn u₁) ↔
       D.toPDCode.componentPerm.SameCycle u₀ u₁ := by
@@ -415,8 +435,8 @@ private theorem sameCycle_componentPerm_crossingTurn_iff {u₀ u₁ : Fin (4 * (
   exact D.toPDCode.isPerfectMatching_crossingTurn.involutive.sameCycle_apply_apply_iff
     D.edgePair.prop.involutive
 
-/-- A transposition of two incoming half-edges does not alter `componentPerm` orbits on outgoing
-half-edges. -/
+/-- A transposition of two incoming half-edges does not alter
+{name (full := TauCeti.PDCode.componentPerm)}`componentPerm` orbits on outgoing half-edges. -/
 private theorem sameCycle_swap_incoming_mul_componentPerm_iff
     {v₀ v₁ u₀ u₁ : Fin (4 * (n + 1))}
     (hv₀ : D.orientation v₀ = false) (hv₁ : D.orientation v₁ = false)
@@ -440,9 +460,9 @@ private theorem sameCycle_swap_incoming_mul_componentPerm_iff
     · exact absurd (h₀.apply_eq_of_apply_eq hor) (by simp [hu₀, hv₀])
     · exact absurd (h₁.apply_eq_of_apply_eq hor) (by simp [hu₀, hv₁])
 
-/-- Swapping an outgoing half-edge `u₀` with an incoming half-edge `D.crossingTurn u₁` puts
-`u₁` and `D.crossingTurn u₀` in the same cycle iff `u₀` and `u₁` already share a `componentPerm`
-cycle. -/
+/-- Swapping an outgoing half-edge {lean}`u₀` with an incoming half-edge {lean}`D.crossingTurn u₁`
+puts {lean}`u₁` and {lean}`D.crossingTurn u₀` in the same cycle iff {lean}`u₀` and {lean}`u₁`
+already share a {name (full := TauCeti.PDCode.componentPerm)}`componentPerm` cycle. -/
 private theorem sameCycle_swap_outgoing_incoming_mul_componentPerm_iff
     {u₀ u₁ : Fin (4 * (n + 1))}
     (hu₀ : D.orientation u₀ = true) (hu₁ : D.orientation u₁ = true) :
@@ -467,8 +487,8 @@ private theorem sameCycle_swap_outgoing_incoming_mul_componentPerm_iff
     exact (hm₁.swap_mul_of_sameCycle hu.symm).trans
       (hm₁.trans (hm₁.swap_mul_of_sameCycle hv.symm))
 
-/-- The two strands at crossing `c` lie on the same component iff their outgoing half-edges lie in
-the same `componentPerm` orbit. -/
+/-- The two strands at crossing {lean}`c` lie on the same component iff their outgoing half-edges
+lie in the same {name (full := TauCeti.PDCode.componentPerm)}`componentPerm` orbit. -/
 private theorem crossingComponentOfHalfEdge_zero_eq_one_iff :
     D.crossingComponentOfHalfEdge (D.crossing c 0) =
         D.crossingComponentOfHalfEdge (D.crossing c 1) ↔
@@ -484,8 +504,10 @@ private theorem crossingComponentOfHalfEdge_zero_eq_one_iff :
   simp only [Quotient.eq, SameCycle.setoid]
   rw [hsub, sameCycle_subtypePerm]
 
-/-- At crossing `j`, `resolvedTurn c t * crossingTurn` acts on slot `k` by
-`slotSmoothing * oppositeCrossingSlot` when `j = c` and fixes the half-edge when `j ≠ c`. -/
+/-- At crossing {lean}`j`, {lean}`D.toPDCode.resolvedTurn c t * D.toPDCode.crossingTurn` acts on
+slot {lean}`k` by {name}`TauCeti.PDCode.slotSmoothing` composed with
+{name}`TauCeti.PDCode.oppositeCrossingSlot` when $`j = c` and fixes the half-edge when $`j \ne c`.
+-/
 private theorem resolvedTurn_mul_crossingTurn_crossing (t : Bool) (j : Fin (n + 1)) (k : Fin 4) :
     (D.toPDCode.resolvedTurn c t * D.toPDCode.crossingTurn) (D.crossing j k) =
       if j = c then
@@ -532,8 +554,10 @@ private theorem resolvedTurn_mul_edgePair_eq_of_slotSmoothing_mul_eq (t : Bool)
         simp [Perm.mul_apply, PDCode.componentPerm_apply]
     _ = _ := by rw [hturn, mul_assoc]
 
-/-- At `t = D.seifertState c`, `resolvedTurn * edgePair` differs from `componentPerm` by swapping
-the two outgoing half-edges at `c` and swapping the two incoming half-edges at `c`. -/
+/-- At $`t = \operatorname{seifertState}(D, c)`, {name}`TauCeti.PDCode.resolvedTurn` composed with
+{name}`TauCeti.PDCode.edgePair` differs from
+{name (full := TauCeti.PDCode.componentPerm)}`componentPerm` by swapping the two outgoing half-edges
+at {lean}`c` and swapping the two incoming half-edges at {lean}`c`. -/
 private theorem resolvedTurn_seifertState_mul_edgePair_eq :
     D.toPDCode.resolvedTurn c (D.seifertState c) * D.edgePair.val =
       Equiv.swap (D.outgoingHalfEdge c 0) (D.outgoingHalfEdge c 1) *
@@ -551,8 +575,10 @@ private theorem resolvedTurn_seifertState_mul_edgePair_eq :
   exact D.resolvedTurn_mul_edgePair_eq_of_slotSmoothing_mul_eq c _ _ _ _ _
     (by rw [hchoice, slotSmoothing_xor_mul_oppositeCrossingSlot])
 
-/-- At `t = !D.seifertState c`, `resolvedTurn * edgePair` differs from `componentPerm` by two
-outgoing-to-incoming transpositions at `c`. -/
+/-- At $`t = \lnot\operatorname{seifertState}(D, c)`, {name}`TauCeti.PDCode.resolvedTurn` composed
+with {name}`TauCeti.PDCode.edgePair` differs from
+{name (full := TauCeti.PDCode.componentPerm)}`componentPerm` by two outgoing-to-incoming
+transpositions at {lean}`c`. -/
 private theorem resolvedTurn_not_seifertState_mul_edgePair_eq :
     D.toPDCode.resolvedTurn c (!D.seifertState c) * D.edgePair.val =
       Equiv.swap (D.outgoingHalfEdge c 1) (D.crossingTurn (D.outgoingHalfEdge c 0)) *
@@ -569,8 +595,9 @@ private theorem resolvedTurn_not_seifertState_mul_edgePair_eq :
   exact D.resolvedTurn_mul_edgePair_eq_of_slotSmoothing_mul_eq c _ _ _ _ _
     (by rw [hchoice, slotSmoothing_not_xor_mul_oppositeCrossingSlot])
 
-/-- Convert an orbit-count shift on `resolvedTurn * edgePair` into a component-count shift on
-`resolveCrossing`. -/
+/-- Convert an orbit-count shift on {name}`TauCeti.PDCode.resolvedTurn` composed with
+{name}`TauCeti.PDCode.edgePair` into a component-count shift on
+{name (full := TauCeti.PDCode.resolveCrossing)}`resolveCrossing`. -/
 private theorem componentCount_resolveCrossing_eq_of_orbitCount (t : Bool) {a b : ℕ}
     (h : orbitCount (D.toPDCode.resolvedTurn c t * D.edgePair.val) + 2 * a =
       orbitCount D.toPDCode.componentPerm + 2 * b) :
@@ -580,9 +607,9 @@ private theorem componentCount_resolveCrossing_eq_of_orbitCount (t : Bool) {a b 
   rw [D.toPDCode.componentCount_eq, D.toPDCode.crossingComponentCount_def]
   omega
 
-/-- **Coherent resolution of a self-crossing splits the component.** When the two strands at `c`
-belong to the same component of `D`, smoothing `c` by `D.seifertState c` increases the number of
-components by one. -/
+/-- *Coherent resolution of a self-crossing splits the component.* When the two strands at {lean}`c`
+belong to the same component of {lean}`D`, smoothing {lean}`c` by {lean}`D.seifertState c` increases
+the number of components by one. -/
 theorem componentCount_resolveCrossing_seifertState_of_eq
     (hc : D.crossingComponentOfHalfEdge (D.crossing c 0) =
       D.crossingComponentOfHalfEdge (D.crossing c 1)) :
@@ -602,9 +629,9 @@ theorem componentCount_resolveCrossing_seifertState_of_eq
         orbitCount_swap_mul_of_sameCycle hu_ne hu',
         orbitCount_swap_mul_of_sameCycle hv_ne hv])
 
-/-- **Non-coherent resolution of a self-crossing keeps the component count.** When the two strands
-at `c` belong to the same component of `D`, smoothing `c` by `!D.seifertState c` reconnects that
-component into one component again. -/
+/-- *Non-coherent resolution of a self-crossing keeps the component count.* When the two strands at
+{lean}`c` belong to the same component of {lean}`D`, smoothing {lean}`c` by
+{lean}`!D.seifertState c` reconnects that component into one component again. -/
 theorem componentCount_resolveCrossing_not_seifertState_of_eq
     (hc : D.crossingComponentOfHalfEdge (D.crossing c 0) =
       D.crossingComponentOfHalfEdge (D.crossing c 1)) :
@@ -625,8 +652,9 @@ theorem componentCount_resolveCrossing_not_seifertState_of_eq
       rw [D.resolvedTurn_not_seifertState_mul_edgePair_eq c, hstep₂]
       omega)
 
-/-- **At a self-crossing, the `A`- and `B`-resolutions have component counts `D.componentCount` and
-`D.componentCount + 1` in some order** (with `D.componentCount + 1` at `D.seifertState c`). -/
+/-- *At a self-crossing, the $`A`- and $`B`-resolutions have component counts
+{lean}`D.componentCount` and {lean}`D.componentCount + 1` in some order* (with
+{lean}`D.componentCount + 1` at {lean}`D.seifertState c`). -/
 theorem componentCount_resolveCrossing_eq_and_eq_add_one_or_eq_add_one_and_eq_of_eq
     (hc : D.crossingComponentOfHalfEdge (D.crossing c 0) =
       D.crossingComponentOfHalfEdge (D.crossing c 1)) :
@@ -677,8 +705,8 @@ private theorem componentCount_resolveCrossing_not_seifertState_add_one_of_ne
       rw [D.resolvedTurn_not_seifertState_mul_edgePair_eq c]
       omega)
 
-/-- **Resolving a crossing between two different components merges them**, so both the `A`- and
-`B`-resolutions have `D.componentCount - 1` components. -/
+/-- *Resolving a crossing between two different components merges them*, so both the $`A`- and
+$`B`-resolutions have {lean}`D.componentCount - 1` components. -/
 theorem componentCount_resolveCrossing_add_one_of_ne
     (hc : D.crossingComponentOfHalfEdge (D.crossing c 0) ≠
       D.crossingComponentOfHalfEdge (D.crossing c 1)) (t : Bool) :
@@ -689,7 +717,8 @@ theorem componentCount_resolveCrossing_add_one_of_ne
   · obtain rfl := Bool.eq_not_of_ne ht
     exact D.componentCount_resolveCrossing_not_seifertState_add_one_of_ne c hc
 
-/-- Subtracted form of `TauCeti.OrientedPDCode.componentCount_resolveCrossing_add_one_of_ne`. -/
+/-- Subtracted form of {name}`TauCeti.OrientedPDCode.componentCount_resolveCrossing_add_one_of_ne`.
+-/
 theorem componentCount_resolveCrossing_of_ne
     (hc : D.crossingComponentOfHalfEdge (D.crossing c 0) ≠
       D.crossingComponentOfHalfEdge (D.crossing c 1)) (t : Bool) :

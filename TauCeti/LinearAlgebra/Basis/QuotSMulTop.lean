@@ -10,12 +10,14 @@ public import TauCeti.RingTheory.QuotSMulTop
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import TauCeti.LinearAlgebra.Submodule.Quotient
 
+set_option doc.verso true
+
 /-!
 # Testing bijectivity modulo an ideal with a basis
 
-If a linear map sends generators of its source to lifts of a basis modulo `I`, then it
-induces an isomorphism modulo `I`. In particular the linear combination map for lifts of
-a basis modulo a principal ideal `(r)` becomes bijective on reduction modulo `r`. This
+If a linear map sends generators of its source to lifts of a basis modulo $`I`, then it
+induces an isomorphism modulo $`I`. In particular the linear combination map for lifts of
+a basis modulo a principal ideal $`(r)` becomes bijective on reduction modulo $`r`. This
 gives the input for lifting such a basis to higher powers of the ideal.
 -/
 
@@ -30,7 +32,8 @@ namespace Module.Basis
 
 variable (b : Module.Basis ι (R ⧸ I) (M ⧸ (I • ⊤ : Submodule R M)))
 
-/-- A map taking a generating family to lifts of a basis modulo `I` is bijective modulo `I`. -/
+/-- A map taking a generating family to lifts of a basis modulo {lean}`I` is bijective modulo
+{lean}`I`. -/
 theorem bijective_mapQSMulTop_of_lift {c : ι → N} (hc : span R (Set.range c) = ⊤)
     {f : N →ₗ[R] M}
     (hf : ∀ i, Submodule.Quotient.mk (f (c i)) = b i) :
@@ -54,7 +57,7 @@ variable (v : ι → M) (hv : ∀ i, Submodule.Quotient.mk (v i) = b i)
 
 include hv hI in
 /-- The map from the free module sending its generators to the chosen lifts is bijective
-modulo `r`. -/
+modulo {lean}`r`. -/
 theorem bijective_quotSMulTop_map_linearCombination :
     Bijective (QuotSMulTop.map r (Finsupp.linearCombination R v)) := by
   rw [QuotSMulTop.map_bijective_iff_mapQSMulTop, ← hI]

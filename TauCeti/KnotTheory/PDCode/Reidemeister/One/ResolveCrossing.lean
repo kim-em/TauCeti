@@ -9,58 +9,66 @@ public import TauCeti.KnotTheory.PDCode.Reidemeister.Circle
 public import TauCeti.KnotTheory.PDCode.Reidemeister.One.Basic
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Transport
 public import TauCeti.KnotTheory.PDCode.VertexResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolving the crossing of a first Reidemeister move
 
-The crossing `Fin.last n` added by the first Reidemeister move has two resolutions
-(`TauCeti.PDCode.resolveCrossing`). One runs along the kink and gives back the old diagram; the
-other cuts the loop of the kink off and gives the old diagram together with one crossing-free
-circle. For the kink `TauCeti.PDCode.reidemeisterOne D h b` inserted into an arc of `D`, the
-loop is cut off by the smoothing `b`:
+The crossing {forward_lean}`Fin.last n` added by the first Reidemeister move has two resolutions
+({name}`TauCeti.PDCode.resolveCrossing`). One runs along the kink and gives back the old diagram;
+the other cuts the loop of the kink off and gives the old diagram together with one crossing-free
+circle. For the kink {forward_lean}`TauCeti.PDCode.reidemeisterOne D h b` inserted into an arc of
+$`D`, the loop is cut off by the smoothing $`b`:
 
-* `(D.reidemeisterOne h b).resolveCrossing (Fin.last n) (!b)` is `D`;
-* `(D.reidemeisterOne h b).resolveCrossing (Fin.last n) b` is `D.adjoinCircle`.
+* {forward_lean (ns := TauCeti)}`((D : PDCode n).reidemeisterOne h b).resolveCrossing (Fin.last n) (!b)`
+  is $`D`;
+* {forward_lean (ns := TauCeti)}`((D : PDCode n).reidemeisterOne h b).resolveCrossing (Fin.last n) b`
+  is {name (scope := "TauCeti.KnotTheory.PDCode.Circle")}`PDCode.adjoinCircle` of $`D`.
 
-For the isolated kink `TauCeti.PDCode.adjoinKink D b`, the smoothing `!b` leaves one
-crossing-free circle and the smoothing `b` two:
+For the isolated kink {forward_lean}`TauCeti.PDCode.adjoinKink D b`, the smoothing
+{forward_lean}`!b` leaves one crossing-free circle and the smoothing $`b` two:
 
-* `(D.adjoinKink b).resolveCrossing (Fin.last n) (!b)` is `D.adjoinCircle`;
-* `(D.adjoinKink b).resolveCrossing (Fin.last n) b` is `D.adjoinCircle.adjoinCircle`.
+* {forward_lean (ns := TauCeti)}`((D : PDCode n).adjoinKink b).resolveCrossing (Fin.last n) (!b)` is
+  {name (scope := "TauCeti.KnotTheory.PDCode.Circle")}`PDCode.adjoinCircle` of $`D`;
+* {forward_lean (ns := TauCeti)}`((D : PDCode n).adjoinKink b).resolveCrossing (Fin.last n) b` is
+  {name (scope := "TauCeti.KnotTheory.PDCode.Circle")}`PDCode.adjoinCircle` applied twice to $`D`.
 
-In each case the half-edges of the resolution are labelled by their positions, so the equality
-is with the relabelling of the old diagram along `D.halfEdge.symm`, which sends the half-edge in
-slot `k` of crossing `i` to the position of that slot. The crossings keep their order, and the
-crossing-free circles detached from the kink come after those of `D`.
+In each case the half-edges of the resolution are labelled by their positions, so the equality is
+with the relabelling of the old diagram along $`\operatorname{halfEdge}(D)^{-1}`, which sends the
+half-edge in slot $`k` of crossing $`i` to the position of that slot. The crossings keep their
+order, and the crossing-free circles detached from the kink come after those of $`D`.
 
-The resulting identifications of all smoothings (`TauCeti.PDCode.ResolutionEquiv`) transport the
-cubes of resolutions and the Khovanov complexes of the two resolutions to those of `D` and of
-`D` with adjoined circles. Together with the skein mapping cone of the crossing, this is the
+The resulting identifications of all smoothings ({name}`TauCeti.PDCode.ResolutionEquiv`) transport
+the cubes of resolutions and the Khovanov complexes of the two resolutions to those of $`D` and of
+$`D` with adjoined circles. Together with the skein mapping cone of the crossing, this is the
 starting point of the invariance of Khovanov homology under the first Reidemeister move.
 
 ## Main definitions
 
-* `TauCeti.PDCode.ResolutionEquiv.resolveCrossingReidemeisterOneNot`,
-  `TauCeti.PDCode.ResolutionEquiv.resolveCrossingReidemeisterOneSelf`,
-  `TauCeti.PDCode.ResolutionEquiv.resolveCrossingAdjoinKinkNot`,
-  `TauCeti.PDCode.ResolutionEquiv.resolveCrossingAdjoinKinkSelf`: the corresponding
+* {forward}`TauCeti.PDCode.ResolutionEquiv.resolveCrossingReidemeisterOneNot`,
+  {forward}`TauCeti.PDCode.ResolutionEquiv.resolveCrossingReidemeisterOneSelf`,
+  {forward}`TauCeti.PDCode.ResolutionEquiv.resolveCrossingAdjoinKinkNot`,
+  {forward}`TauCeti.PDCode.ResolutionEquiv.resolveCrossingAdjoinKinkSelf`: the corresponding
   identifications of all smoothings.
 
 ## Main results
 
-* `TauCeti.PDCode.detachedCircleCount_reidemeisterOne_last`,
-  `TauCeti.PDCode.detachedCircleCount_adjoinKink_last`: the circles detached by each smoothing
-  of the new crossing.
-* `TauCeti.PDCode.resolveCrossing_reidemeisterOne_last_not`,
-  `TauCeti.PDCode.resolveCrossing_reidemeisterOne_last_self`,
-  `TauCeti.PDCode.resolveCrossing_adjoinKink_last_not`,
-  `TauCeti.PDCode.resolveCrossing_adjoinKink_last_self`: the resolutions of the new crossing.
+* {forward}`TauCeti.PDCode.detachedCircleCount_reidemeisterOne_last`,
+  {forward}`TauCeti.PDCode.detachedCircleCount_adjoinKink_last`: the circles detached by each
+  smoothing of the new crossing.
+* {forward}`TauCeti.PDCode.resolveCrossing_reidemeisterOne_last_not`,
+  {forward}`TauCeti.PDCode.resolveCrossing_reidemeisterOne_last_self`,
+  {forward}`TauCeti.PDCode.resolveCrossing_adjoinKink_last_not`,
+  {forward}`TauCeti.PDCode.resolveCrossing_adjoinKink_last_self`: the resolutions of the new
+  crossing.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §5.2
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §5.2
   (invariance under the first Reidemeister move).
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §3.5.
 -/
 
@@ -81,8 +89,8 @@ private theorem reidemeisterOne_smoothing_last (t : Bool) :
       else !(D.reidemeisterOne h b).overPair (Fin.last n)) = (t == b) := by
   cases t <;> cases b <;> simp
 
-/-- **The circles detached from a kink.** Resolving the crossing of a kink inserted into an arc
-detaches the loop of the kink exactly for the smoothing `b`. -/
+/-- *The circles detached from a kink.* Resolving the crossing of a kink inserted into an arc
+detaches the loop of the kink exactly for the smoothing {lean}`b`. -/
 theorem detachedCircleCount_reidemeisterOne_last (t : Bool) :
     (D.reidemeisterOne h b).detachedCircleCount (Fin.last n) t = if t = b then 1 else 0 := by
   rw [detachedCircleCount_eq, reidemeisterOne_smoothing_last]
@@ -91,7 +99,7 @@ theorem detachedCircleCount_reidemeisterOne_last (t : Bool) :
     EmbeddingLike.apply_eq_iff_eq]
   cases t <;> cases b <;> simp [swap_apply_of_ne_of_ne]
 
-/-- An arc of `D` is an arc of each resolution of the kink: the arc cut open by the kink is
+/-- An arc of {lean}`D` is an arc of each resolution of the kink: the arc cut open by the kink is
 closed up again through the smoothing of the new crossing, directly when the smoothing cuts off
 the loop, and round the loop otherwise. -/
 private theorem resolveCrossing_reidemeisterOne_edgePair (t : Bool) {i j : Fin n} {k l : Fin 4}
@@ -148,9 +156,9 @@ private theorem resolveCrossing_reidemeisterOne_edgePair (t : Bool) {i j : Fin n
   refine D'.resolveCrossing_edgePair_val_of_edgePair_val_eq (Fin.last n) t ?_
   rw [hc, reidemeisterOne_edgePair_inl_of_ne _ _ _ hh hh', hij, hc]
 
-/-- **Resolving a kink along it.** Resolving the crossing of the kink inserted into an arc of `D`
-by the smoothing `!b`, which runs along the kink, gives back `D`, with its half-edges labelled
-by their positions. -/
+/-- *Resolving a kink along it.* Resolving the crossing of the kink inserted into an arc of
+{lean}`D` by the smoothing {lean}`!b`, which runs along the kink, gives back {lean}`D`, with its
+half-edges labelled by their positions. -/
 theorem resolveCrossing_reidemeisterOne_last_not :
     (D.reidemeisterOne h b).resolveCrossing (Fin.last n) (!b) =
       D.relabel D.halfEdge.symm (Equiv.refl _) := by
@@ -162,9 +170,9 @@ theorem resolveCrossing_reidemeisterOne_last_not :
   · funext i
     simp [Fin.succAbove_last]
 
-/-- **Cutting off the loop of a kink.** Resolving the crossing of the kink inserted into an arc of
-`D` by the smoothing `b`, which cuts off the loop of the kink, gives `D` together with one
-crossing-free circle, with its half-edges labelled by their positions. -/
+/-- *Cutting off the loop of a kink.* Resolving the crossing of the kink inserted into an arc of
+{lean}`D` by the smoothing {lean}`b`, which cuts off the loop of the kink, gives {lean}`D` together
+with one crossing-free circle, with its half-edges labelled by their positions. -/
 theorem resolveCrossing_reidemeisterOne_last_self :
     (D.reidemeisterOne h b).resolveCrossing (Fin.last n) b =
       D.adjoinCircle.relabel D.halfEdge.symm (Equiv.refl _) := by
@@ -189,16 +197,16 @@ private theorem adjoinKink_smoothing_last (t : Bool) :
       else !(D.adjoinKink b).overPair (Fin.last n)) = (t == b) := by
   cases t <;> cases b <;> simp
 
-/-- **The circles detached from an isolated kink.** Resolving the crossing of an isolated kink
-detaches both of its smoothing arcs as separate circles for the smoothing `b`, and joins them
-into one circle for the smoothing `!b`. -/
+/-- *The circles detached from an isolated kink.* Resolving the crossing of an isolated kink
+detaches both of its smoothing arcs as separate circles for the smoothing {lean}`b`, and joins them
+into one circle for the smoothing {lean}`!b`. -/
 theorem detachedCircleCount_adjoinKink_last (t : Bool) :
     (D.adjoinKink b).detachedCircleCount (Fin.last n) t = if t = b then 2 else 1 := by
   rw [detachedCircleCount_eq, adjoinKink_smoothing_last]
   simp only [adjoinKink_crossing_last, adjoinKink_edgePair_inr, EmbeddingLike.apply_eq_iff_eq]
   cases t <;> cases b <;> simp [swap_apply_of_ne_of_ne]
 
-/-- An arc of `D` is an arc of each resolution of an isolated kink. -/
+/-- An arc of {lean}`D` is an arc of each resolution of an isolated kink. -/
 private theorem resolveCrossing_adjoinKink_edgePair (t : Bool) {i j : Fin n} {k l : Fin 4}
     (hij : D.edgePair.val (D.crossing i k) = D.crossing j l) :
     ((D.adjoinKink b).resolveCrossing (Fin.last n) t).edgePair.val
@@ -207,9 +215,9 @@ private theorem resolveCrossing_adjoinKink_edgePair (t : Bool) {i j : Fin n} {k 
   rw [Fin.succAbove_last, adjoinKink_crossing_castSucc, adjoinKink_edgePair_inl, hij,
     adjoinKink_crossing_castSucc]
 
-/-- **Resolving an isolated kink into one circle.** Resolving the crossing of an isolated kink
-adjoined to `D` by the smoothing `!b` gives `D` together with one crossing-free circle, with its
-half-edges labelled by their positions. -/
+/-- *Resolving an isolated kink into one circle.* Resolving the crossing of an isolated kink
+adjoined to {lean}`D` by the smoothing {lean}`!b` gives {lean}`D` together with one crossing-free
+circle, with its half-edges labelled by their positions. -/
 theorem resolveCrossing_adjoinKink_last_not :
     (D.adjoinKink b).resolveCrossing (Fin.last n) (!b) =
       D.adjoinCircle.relabel D.halfEdge.symm (Equiv.refl _) := by
@@ -223,9 +231,9 @@ theorem resolveCrossing_adjoinKink_last_not :
   · funext i
     simp [Fin.succAbove_last]
 
-/-- **Resolving an isolated kink into two circles.** Resolving the crossing of an isolated kink
-adjoined to `D` by the smoothing `b` gives `D` together with two crossing-free circles, with its
-half-edges labelled by their positions. -/
+/-- *Resolving an isolated kink into two circles.* Resolving the crossing of an isolated kink
+adjoined to {lean}`D` by the smoothing {lean}`b` gives {lean}`D` together with two crossing-free
+circles, with its half-edges labelled by their positions. -/
 theorem resolveCrossing_adjoinKink_last_self :
     (D.adjoinKink b).resolveCrossing (Fin.last n) b =
       D.adjoinCircle.adjoinCircle.relabel D.halfEdge.symm (Equiv.refl _) := by
@@ -246,36 +254,37 @@ end AdjoinKink
 
 namespace ResolutionEquiv
 
-/-- The identification of all smoothings of `D` with those of the resolution of a kink inserted
-into an arc of `D` along the kink (`TauCeti.PDCode.resolveCrossing_reidemeisterOne_last_not`).
-It keeps the crossings and the crossing-free circles, and sends each half-edge to its position. -/
+/-- The identification of all smoothings of {lean}`D` with those of the resolution of a kink
+inserted into an arc of {lean}`D` along the kink
+({name}`TauCeti.PDCode.resolveCrossing_reidemeisterOne_last_not`). It keeps the crossings and the
+crossing-free circles, and sends each half-edge to its position. -/
 def resolveCrossingReidemeisterOneNot :
     D.ResolutionEquiv ((D.reidemeisterOne h b).resolveCrossing (Fin.last n) (!b)) :=
   (ResolutionEquiv.relabel D D.halfEdge.symm (Equiv.refl _)).trans
     (ofEq (resolveCrossing_reidemeisterOne_last_not D h b).symm)
 
-/-- `resolveCrossingReidemeisterOneNot` keeps the crossings. -/
+/-- {name}`resolveCrossingReidemeisterOneNot` keeps the crossings. -/
 @[simp]
 theorem resolveCrossingReidemeisterOneNot_crossingEquiv :
     (resolveCrossingReidemeisterOneNot D h b).crossingEquiv = Equiv.refl _ := by
   simp [resolveCrossingReidemeisterOneNot]
 
-/-- `resolveCrossingReidemeisterOneNot` sends each half-edge to its position. -/
+/-- {name}`resolveCrossingReidemeisterOneNot` sends each half-edge to its position. -/
 @[simp]
 theorem resolveCrossingReidemeisterOneNot_halfEdgeEquiv :
     (resolveCrossingReidemeisterOneNot D h b).halfEdgeEquiv = D.halfEdge.symm := by
   simp [resolveCrossingReidemeisterOneNot]
 
-/-- `resolveCrossingReidemeisterOneNot` keeps the labels of the crossing-free circles. -/
+/-- {name}`resolveCrossingReidemeisterOneNot` keeps the labels of the crossing-free circles. -/
 @[simp]
 theorem resolveCrossingReidemeisterOneNot_crossinglessEquiv_val
     (i : Fin D.crossinglessComponentCount) :
     ((resolveCrossingReidemeisterOneNot D h b).crossinglessEquiv i : ℕ) = i := by
   simp [resolveCrossingReidemeisterOneNot]
 
-/-- The identification of all smoothings of `D` with one adjoined circle with those of the
-resolution of a kink inserted into an arc of `D` that cuts off its loop
-(`TauCeti.PDCode.resolveCrossing_reidemeisterOne_last_self`). It keeps the crossings and the
+/-- The identification of all smoothings of {lean}`D` with one adjoined circle with those of the
+resolution of a kink inserted into an arc of {lean}`D` that cuts off its loop
+({name}`TauCeti.PDCode.resolveCrossing_reidemeisterOne_last_self`). It keeps the crossings and the
 labels of the crossing-free circles, the adjoined circle becoming the loop of the kink, and sends
 each half-edge to its position. -/
 def resolveCrossingReidemeisterOneSelf :
@@ -283,58 +292,58 @@ def resolveCrossingReidemeisterOneSelf :
   (ResolutionEquiv.relabel D.adjoinCircle D.halfEdge.symm (Equiv.refl _)).trans
     (ofEq (resolveCrossing_reidemeisterOne_last_self D h b).symm)
 
-/-- `resolveCrossingReidemeisterOneSelf` keeps the crossings. -/
+/-- {name}`resolveCrossingReidemeisterOneSelf` keeps the crossings. -/
 @[simp]
 theorem resolveCrossingReidemeisterOneSelf_crossingEquiv :
     (resolveCrossingReidemeisterOneSelf D h b).crossingEquiv = Equiv.refl _ := by
   simp [resolveCrossingReidemeisterOneSelf]
 
-/-- `resolveCrossingReidemeisterOneSelf` sends each half-edge to its position. -/
+/-- {name}`resolveCrossingReidemeisterOneSelf` sends each half-edge to its position. -/
 @[simp]
 theorem resolveCrossingReidemeisterOneSelf_halfEdgeEquiv :
     (resolveCrossingReidemeisterOneSelf D h b).halfEdgeEquiv = D.halfEdge.symm := by
   simp [resolveCrossingReidemeisterOneSelf]
 
-/-- `resolveCrossingReidemeisterOneSelf` keeps the labels of the crossing-free circles. -/
+/-- {name}`resolveCrossingReidemeisterOneSelf` keeps the labels of the crossing-free circles. -/
 @[simp]
 theorem resolveCrossingReidemeisterOneSelf_crossinglessEquiv_val
     (i : Fin D.adjoinCircle.crossinglessComponentCount) :
     ((resolveCrossingReidemeisterOneSelf D h b).crossinglessEquiv i : ℕ) = i := by
   simp [resolveCrossingReidemeisterOneSelf]
 
-/-- The identification of all smoothings of `D` with one adjoined circle with those of the
-resolution of an isolated kink adjoined to `D` that joins its two smoothing arcs
-(`TauCeti.PDCode.resolveCrossing_adjoinKink_last_not`). It keeps the crossings and the labels of
-the crossing-free circles, the adjoined circle becoming the resolved kink, and sends each
+/-- The identification of all smoothings of {lean}`D` with one adjoined circle with those of the
+resolution of an isolated kink adjoined to {lean}`D` that joins its two smoothing arcs
+({name}`TauCeti.PDCode.resolveCrossing_adjoinKink_last_not`). It keeps the crossings and the labels
+of the crossing-free circles, the adjoined circle becoming the resolved kink, and sends each
 half-edge to its position. -/
 def resolveCrossingAdjoinKinkNot :
     D.adjoinCircle.ResolutionEquiv ((D.adjoinKink b).resolveCrossing (Fin.last n) (!b)) :=
   (ResolutionEquiv.relabel D.adjoinCircle D.halfEdge.symm (Equiv.refl _)).trans
     (ofEq (resolveCrossing_adjoinKink_last_not D b).symm)
 
-/-- `resolveCrossingAdjoinKinkNot` keeps the crossings. -/
+/-- {name}`resolveCrossingAdjoinKinkNot` keeps the crossings. -/
 @[simp]
 theorem resolveCrossingAdjoinKinkNot_crossingEquiv :
     (resolveCrossingAdjoinKinkNot D b).crossingEquiv = Equiv.refl _ := by
   simp [resolveCrossingAdjoinKinkNot]
 
-/-- `resolveCrossingAdjoinKinkNot` sends each half-edge to its position. -/
+/-- {name}`resolveCrossingAdjoinKinkNot` sends each half-edge to its position. -/
 @[simp]
 theorem resolveCrossingAdjoinKinkNot_halfEdgeEquiv :
     (resolveCrossingAdjoinKinkNot D b).halfEdgeEquiv = D.halfEdge.symm := by
   simp [resolveCrossingAdjoinKinkNot]
 
-/-- `resolveCrossingAdjoinKinkNot` keeps the labels of the crossing-free circles. -/
+/-- {name}`resolveCrossingAdjoinKinkNot` keeps the labels of the crossing-free circles. -/
 @[simp]
 theorem resolveCrossingAdjoinKinkNot_crossinglessEquiv_val
     (i : Fin D.adjoinCircle.crossinglessComponentCount) :
     ((resolveCrossingAdjoinKinkNot D b).crossinglessEquiv i : ℕ) = i := by
   simp [resolveCrossingAdjoinKinkNot]
 
-/-- The identification of all smoothings of `D` with two adjoined circles with those of the
-resolution of an isolated kink adjoined to `D` that detaches its two smoothing arcs
-(`TauCeti.PDCode.resolveCrossing_adjoinKink_last_self`). It keeps the crossings and the labels of
-the crossing-free circles, the two adjoined circles becoming the two smoothing arcs, and sends
+/-- The identification of all smoothings of {lean}`D` with two adjoined circles with those of the
+resolution of an isolated kink adjoined to {lean}`D` that detaches its two smoothing arcs
+({name}`TauCeti.PDCode.resolveCrossing_adjoinKink_last_self`). It keeps the crossings and the labels
+of the crossing-free circles, the two adjoined circles becoming the two smoothing arcs, and sends
 each half-edge to its position. -/
 def resolveCrossingAdjoinKinkSelf :
     D.adjoinCircle.adjoinCircle.ResolutionEquiv
@@ -342,19 +351,19 @@ def resolveCrossingAdjoinKinkSelf :
   (ResolutionEquiv.relabel D.adjoinCircle.adjoinCircle D.halfEdge.symm (Equiv.refl _)).trans
     (ofEq (resolveCrossing_adjoinKink_last_self D b).symm)
 
-/-- `resolveCrossingAdjoinKinkSelf` keeps the crossings. -/
+/-- {name}`resolveCrossingAdjoinKinkSelf` keeps the crossings. -/
 @[simp]
 theorem resolveCrossingAdjoinKinkSelf_crossingEquiv :
     (resolveCrossingAdjoinKinkSelf D b).crossingEquiv = Equiv.refl _ := by
   simp [resolveCrossingAdjoinKinkSelf]
 
-/-- `resolveCrossingAdjoinKinkSelf` sends each half-edge to its position. -/
+/-- {name}`resolveCrossingAdjoinKinkSelf` sends each half-edge to its position. -/
 @[simp]
 theorem resolveCrossingAdjoinKinkSelf_halfEdgeEquiv :
     (resolveCrossingAdjoinKinkSelf D b).halfEdgeEquiv = D.halfEdge.symm := by
   simp [resolveCrossingAdjoinKinkSelf]
 
-/-- `resolveCrossingAdjoinKinkSelf` keeps the labels of the crossing-free circles. -/
+/-- {name}`resolveCrossingAdjoinKinkSelf` keeps the labels of the crossing-free circles. -/
 @[simp]
 theorem resolveCrossingAdjoinKinkSelf_crossinglessEquiv_val
     (i : Fin D.adjoinCircle.adjoinCircle.crossinglessComponentCount) :

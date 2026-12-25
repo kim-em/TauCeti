@@ -13,48 +13,53 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Set.Card
 import TauCeti.LinearAlgebra.LinearIndependent.Automorphisms
 import TauCeti.LinearAlgebra.LinearIndependent.TwoElements
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiple transitivity of the affine group
 
-For a ring `K`, a `K`-module `V` and an affine space `P` over `V`, the group `P ≃ᵃ[K] P` of affine
-automorphisms of `P` acts on `P` by evaluation (`AffineEquiv.applyMulAction`). This file proves
-that the action is 2-pretransitive over a division ring, that it is 3-pretransitive over a ring
-with two elements, and that it is not 3-pretransitive over a domain with at least three elements
-when the module is torsion-free and `P` has at least four points. Transitivity is Mathlib's
-`MulAction.IsMultiplyPretransitive`, which asks for no minimum number of points.
+For a ring $`K`, a $`K`-module $`V` and an affine space $`P` over $`V`, the group
+{lean}`∀ {K V P : Type} [Ring K] [AddCommGroup V] [Module K V] [AddTorsor V P], Group (P ≃ᵃ[K] P)`
+of affine automorphisms of $`P` acts on $`P` by evaluation ({name}`AffineEquiv.applyMulAction`).
+This file proves that the action is 2-pretransitive over a division ring, that it is 3-pretransitive
+over a ring with two elements, and that it is not 3-pretransitive over a domain with at least three
+elements when the module is torsion-free and $`P` has at least four points. Transitivity is
+Mathlib's {name}`MulAction.IsMultiplyPretransitive`, which asks for no minimum number of points.
 
 An affine automorphism is determined by its linear part and the image of one point, and the linear
-part may be any linear automorphism of `V`. So the affine automorphisms carrying a point `a` to a
-point `c` carry the other points `b` to the points `e (b -ᵥ a) +ᵥ c`, for `e` a linear automorphism.
+part may be any linear automorphism of $`V`. So the affine automorphisms carrying a point $`a` to a
+point $`c` carry the other points $`b` to the points $`e(b \mathbin{-_v} a) \mathbin{+_v} c`, for
+$`e` a linear automorphism.
 
 * Over a division ring, the linear automorphisms are transitive on the nonzero vectors, so the
   affine group is 2-pretransitive.
 * Over a ring with exactly two elements, which is the field with two elements, two distinct
   nonzero vectors are linearly independent, and the linear automorphisms are transitive on
   linearly independent pairs, so the affine group is 3-pretransitive.
-* Over a domain `K` with at least three elements and a torsion-free `K`-module, for instance a
+* Over a domain $`K` with at least three elements and a torsion-free $`K`-module, for instance a
   vector space over a division ring with at least three elements, the line through two distinct
-  points `a` and `b` has a third point, and an affine automorphism fixing `a` and `b` fixes it. So
-  when `P` has at least four points the affine group is not 3-pretransitive. The bound is needed:
-  the affine group of the field with three elements is the full symmetric group on its three
+  points $`a` and $`b` has a third point, and an affine automorphism fixing $`a` and $`b` fixes it.
+  So when $`P` has at least four points the affine group is not 3-pretransitive. The bound is
+  needed: the affine group of the field with three elements is the full symmetric group on its three
   points.
 
 ## Main results
 
-* `TauCeti.isMultiplyPretransitive_two_affineEquiv`: over a division ring, the affine group of an
-  affine space is 2-pretransitive.
-* `TauCeti.isMultiplyPretransitive_three_affineEquiv_of_natCard_eq_two`: over a ring with two
-  elements, the affine group of an affine space is 3-pretransitive.
-* `TauCeti.isMultiplyPretransitive_three_affineEquiv_zmod_two`: the case of `ZMod 2`, as an
-  instance.
-* `TauCeti.not_isMultiplyPretransitive_three_affineEquiv`: over a domain with at least three
-  elements, the affine group of an affine space with at least four points over a torsion-free
+* {forward}`TauCeti.isMultiplyPretransitive_two_affineEquiv`: over a division ring, the affine group
+  of an affine space is 2-pretransitive.
+* {forward}`TauCeti.isMultiplyPretransitive_three_affineEquiv_of_natCard_eq_two`: over a ring with
+  two elements, the affine group of an affine space is 3-pretransitive.
+* {forward}`TauCeti.isMultiplyPretransitive_three_affineEquiv_zmod_two`: the case of {lean}`ZMod 2`,
+  as an instance.
+* {forward}`TauCeti.not_isMultiplyPretransitive_three_affineEquiv`: over a domain with at least
+  three elements, the affine group of an affine space with at least four points over a torsion-free
   module is not 3-pretransitive.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, §2.8.
 -/
 
@@ -66,10 +71,10 @@ namespace TauCeti
 
 variable {K V P : Type*} [AddCommGroup V]
 
-/-- Over a division ring `K`, the group of affine automorphisms of an affine space `P` over a
-`K`-vector space is 2-pretransitive on `P` (Mathlib's `MulAction.IsMultiplyPretransitive`, which
-asks for no minimum number of points): it carries any two distinct points to any two distinct
-points. -/
+/-- Over a division ring {lean}`K`, the group of affine automorphisms of an affine space {lean}`P`
+over a {lean}`K`-vector space is 2-pretransitive on {lean}`P` (Mathlib's
+{name}`MulAction.IsMultiplyPretransitive`, which asks for no minimum number of points): it carries
+any two distinct points to any two distinct points. -/
 instance isMultiplyPretransitive_two_affineEquiv [DivisionRing K] [Module K V] [AddTorsor V P] :
     IsMultiplyPretransitive (P ≃ᵃ[K] P) P 2 := by
   rw [is_two_pretransitive_iff]
@@ -78,10 +83,10 @@ instance isMultiplyPretransitive_two_affineEquiv [DivisionRing K] [Module K V] [
     (vsub_ne_zero.mpr hcd.symm)
   exact ⟨AffineEquiv.ofLinearEquiv e a c, by simp, by simp [he]⟩
 
-/-- Over a ring `K` with exactly two elements, the group of affine automorphisms of an affine
-space `P` over a `K`-module is 3-pretransitive on `P` (Mathlib's
-`MulAction.IsMultiplyPretransitive`, which asks for no minimum number of points): it carries any
-three distinct points to any three distinct points. -/
+/-- Over a ring {lean}`K` with exactly two elements, the group of affine automorphisms of an affine
+space {lean}`P` over a {lean}`K`-module is 3-pretransitive on {lean}`P` (Mathlib's
+{name}`MulAction.IsMultiplyPretransitive`, which asks for no minimum number of points): it carries
+any three distinct points to any three distinct points. -/
 theorem isMultiplyPretransitive_three_affineEquiv_of_natCard_eq_two [Ring K] [Module K V]
     [AddTorsor V P] (hK : Nat.card K = 2) : IsMultiplyPretransitive (P ≃ᵃ[K] P) P 3 := by
   -- A ring with two elements is a field, which makes the theory of vector spaces available.
@@ -103,15 +108,16 @@ theorem isMultiplyPretransitive_three_affineEquiv_of_natCard_eq_two [Ring K] [Mo
   refine ⟨(affineEquivStabilizerMulEquiv K a).symm e, Subtype.ext ?_, Subtype.ext ?_⟩ <;>
     simp [Subgroup.smul_def, he]
 
-/-- The group of affine automorphisms of an affine space `P` over a `ZMod 2`-module is
-3-pretransitive on `P`. -/
+/-- The group of affine automorphisms of an affine space {lean}`P` over a {lean}`ZMod 2`-module is
+3-pretransitive on {lean}`P`. -/
 instance isMultiplyPretransitive_three_affineEquiv_zmod_two [Module (ZMod 2) V] [AddTorsor V P] :
     IsMultiplyPretransitive (P ≃ᵃ[ZMod 2] P) P 3 :=
   isMultiplyPretransitive_three_affineEquiv_of_natCard_eq_two (Nat.card_zmod 2)
 
-/-- Over a domain `K` with at least three elements, the group of affine automorphisms of an affine
-space `P` with at least four points over a torsion-free `K`-module is not 3-pretransitive on `P`.
-This covers every vector space over a division ring with at least three elements. -/
+/-- Over a domain {lean}`K` with at least three elements, the group of affine automorphisms of an
+affine space {lean}`P` with at least four points over a torsion-free {lean}`K`-module is not
+3-pretransitive on {lean}`P`. This covers every vector space over a division ring with at least
+three elements. -/
 theorem not_isMultiplyPretransitive_three_affineEquiv [Ring K] [IsDomain K] [Module K V]
     [Module.IsTorsionFree K V] [AddTorsor V P] (hK : 3 ≤ ENat.card K) (hP : 4 ≤ ENat.card P) :
     ¬ IsMultiplyPretransitive (P ≃ᵃ[K] P) P 3 := by

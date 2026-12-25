@@ -8,26 +8,29 @@ module
 public import Mathlib.Algebra.Lie.SkewAdjoint
 public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 public import TauCeti.LinearAlgebra.BilinearForm.Squares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior squares and skew-adjoint endomorphisms
 
 A perfect symmetric bilinear form on a finite free module identifies the second exterior power
-with its skew-adjoint endomorphisms, provided `2` is invertible. The construction factors through
+with its skew-adjoint endomorphisms, provided $`2` is invertible. The construction factors through
 alternating bilinear forms and Mathlib's dual pairing for exterior powers.
 
 Over a field, a nondegenerate form on a finite-dimensional vector space is perfect, as witnessed
-by `LinearMap.BilinForm.toDual`. Over a commutative ring, perfection means that the linear map
+by {name}`LinearMap.BilinForm.toDual`. Over a commutative ring, perfection means that the linear map
 from the module to its dual is bijective.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.exteriorSquareEquivSkewAdjoint`: the linear equivalence from the second
-  exterior power to the skew-adjoint endomorphisms.
+* {forward}`LinearMap.BilinForm.exteriorSquareEquivSkewAdjoint`: the linear equivalence from the
+  second exterior power to the skew-adjoint endomorphisms.
 
 ## Main results
 
-* `LinearMap.BilinForm.exteriorSquareEquivSkewAdjoint_apply_ιMulti_apply`: the action of a
+* {forward}`LinearMap.BilinForm.exteriorSquareEquivSkewAdjoint_apply_ιMulti_apply`: the action of a
   decomposable bivector.
 -/
 

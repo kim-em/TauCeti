@@ -8,18 +8,20 @@ module
 public import TauCeti.KnotTheory.PDCode.Components
 import Mathlib.Logic.Equiv.Fintype
 
+set_option doc.verso true
+
 /-!
 # The third Reidemeister move on PD-codes
 
 The braid form of the third Reidemeister move replaces the three-crossing tangle
-`σ₁ σ₂ σ₁` by `σ₂ σ₁ σ₂`, inside an arbitrary surrounding PD-code. The crossing slots
-are read counterclockwise as northwest, southwest, southeast, northeast. Its six boundary
-attachments are transported to the corresponding ports of the replacement tangle; every
-half-edge outside the three selected crossings stays fixed. The three over-pair indicators
-give an acyclic height order on the three strands for a valid Reidemeister move.
-All six orders are allowed. The raw rewire and its component identities are defined without
-this condition. The over-pair indicators at the first and third crossing exchange
-places, so each pair of physical strands keeps its over-strand.
+$`\sigma_1 \sigma_2 \sigma_1` by $`\sigma_2 \sigma_1 \sigma_2`, inside an arbitrary surrounding
+PD-code. The crossing slots are read counterclockwise as northwest, southwest, southeast, northeast.
+Its six boundary attachments are transported to the corresponding ports of the replacement tangle;
+every half-edge outside the three selected crossings stays fixed. The three over-pair indicators
+give an acyclic height order on the three strands for a valid Reidemeister move. All six orders are
+allowed. The raw rewire and its component identities are defined without this condition. The
+over-pair indicators at the first and third crossing exchange places, so each pair of physical
+strands keeps its over-strand.
 
 The construction uses a permutation of the twelve local half-edges. This permutation mixes
 crossings, so the operation is not a relabelling of a PD-code. It commutes with opposite-slot
@@ -28,7 +30,7 @@ and the boundary attachments are specified explicitly below.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997),
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997),
   Chapter 1 (Reidemeister moves) and Chapter 3 (the Kauffman bracket).
 -/
 
@@ -40,8 +42,9 @@ open Equiv Equiv.Perm
 
 variable {n : ℕ}
 
-/-- The twelve local half-edge positions are transported from `σ₁ σ₂ σ₁` to
-`σ₂ σ₁ σ₂`. The first coordinate is the crossing and the second its cyclic slot. -/
+/-- The twelve local half-edge positions are transported from $`\sigma_1 \sigma_2 \sigma_1` to
+$`\sigma_2 \sigma_1 \sigma_2`. The first coordinate is the crossing and the second its cyclic slot.
+-/
 def reidemeisterThreeSlots : Perm (Fin 3 × Fin 4) where
   toFun p := ![![(1, 0), (0, 2), (1, 2), (0, 0)],
     ![(2, 0), (0, 1), (2, 2), (0, 3)],
@@ -90,8 +93,9 @@ end ReidemeisterThree
 
 open ReidemeisterThree
 
-/-- The local half-edge permutation transporting the boundary ports and triangular arcs
-from `σ₁ σ₂ σ₁` to `σ₂ σ₁ σ₂`, fixing half-edges at every other crossing. -/
+/-- The local half-edge permutation transporting the boundary ports and triangular arcs from
+$`\sigma_1 \sigma_2 \sigma_1` to $`\sigma_2 \sigma_1 \sigma_2`, fixing half-edges at every other
+crossing. -/
 def reidemeisterThreePerm (D : PDCode n) (c : Fin 3 ↪ Fin n) : Perm (Fin (4 * n)) :=
   reidemeisterThreeSlots.viaFintypeEmbedding (triangleEmbedding D c)
 
@@ -144,9 +148,9 @@ theorem reidemeisterThreePerm_crossingTurn (D : PDCode n) (c : Fin 3 ↪ Fin n) 
     simp only [crossing_apply]
     simpa only [crossing_apply] using (D.crossingTurn_crossing _ _).symm
 
-/-- The three internal arcs of the triangular tangle `σ₁ σ₂ σ₁`. Crossing slots are
-northwest, southwest, southeast, northeast. This condition is independent of strand heights;
-no condition is imposed on the surrounding arcs. -/
+/-- The three internal arcs of the triangular tangle $`\sigma_1 \sigma_2 \sigma_1`. Crossing slots
+are northwest, southwest, southeast, northeast. This condition is independent of strand heights; no
+condition is imposed on the surrounding arcs. -/
 def HasReidemeisterThreeTriangleArcs (D : PDCode n) (c : Fin 3 ↪ Fin n) : Prop :=
   D.edgePair.val (D.crossing (c 0) 2) = D.crossing (c 1) 0 ∧
   D.edgePair.val (D.crossing (c 1) 1) = D.crossing (c 2) 3 ∧
@@ -159,8 +163,8 @@ theorem hasReidemeisterThreeTriangleArcs_iff (D : PDCode n) (c : Fin 3 ↪ Fin n
       D.edgePair.val (D.crossing (c 1) 1) = D.crossing (c 2) 3 ∧
       D.edgePair.val (D.crossing (c 0) 1) = D.crossing (c 2) 0 := Iff.rfl
 
-/-- The three crossings form the triangular tangle of `σ₁ σ₂ σ₁`, with a consistent
-height order on its three strands. No condition is imposed on the surrounding arcs. -/
+/-- The three crossings form the triangular tangle of $`\sigma_1 \sigma_2 \sigma_1`, with a
+consistent height order on its three strands. No condition is imposed on the surrounding arcs. -/
 def HasReidemeisterThreeTriangle (D : PDCode n) (c : Fin 3 ↪ Fin n) : Prop :=
   D.HasReidemeisterThreeTriangleArcs c ∧
   (D.overPair (c 0) = D.overPair (c 2) → D.overPair (c 1) = D.overPair (c 0))
@@ -180,7 +184,7 @@ theorem hasReidemeisterThreeTriangle_iff (D : PDCode n) (c : Fin 3 ↪ Fin n) :
 
 /-- The third Reidemeister rewire in braid form at three distinct crossings.
 The rewire is defined for every PD-code. It is a Reidemeister move when the selected crossings
-satisfy `HasReidemeisterThreeTriangle`. -/
+satisfy {name}`HasReidemeisterThreeTriangle`. -/
 def reidemeisterThree (D : PDCode n) (c : Fin 3 ↪ Fin n) : PDCode n where
   halfEdge := D.halfEdge
   edgePair := PerfectMatching.congr (reidemeisterThreePerm D c) D.edgePair
@@ -222,7 +226,7 @@ theorem reidemeisterThree_edgePair_transport (x : Fin (4 * n)) :
       reidemeisterThreePerm D c (D.edgePair.val x) := by
   simp [reidemeisterThree_edgePair]
 
-/-- The replacement has the three internal arcs of `σ₂ σ₁ σ₂`. -/
+/-- The replacement has the three internal arcs of $`\sigma_2 \sigma_1 \sigma_2`. -/
 theorem reidemeisterThree_triangleArcs (h : D.HasReidemeisterThreeTriangleArcs c) :
     (D.reidemeisterThree c).edgePair.val (D.crossing (c 0) 1) = D.crossing (c 1) 3 ∧
     (D.reidemeisterThree c).edgePair.val (D.crossing (c 1) 2) = D.crossing (c 2) 0 ∧

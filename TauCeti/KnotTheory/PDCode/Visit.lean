@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.PDCode.Components
 
+set_option doc.verso true
+
 /-!
 # Coordinates for visits to an oriented crossing
 
@@ -18,7 +20,7 @@ starting slot of each crossing.
 
 ## References
 
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2–3.
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2–3.
 -/
 
 public noncomputable section

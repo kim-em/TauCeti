@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of matrices of barycentric coordinates
 
-Fix an affine basis `b` of an affine space `P`. For a family `q` of points of `P`, the matrix
-`b.toMatrix q` has the barycentric coordinates of `q i` with respect to `b` as its rows, and when
-`q` is indexed like `b` its determinant is the signed (oriented) volume of the simplex with vertices
-`q i`, measured relative to the simplex of `b`; the unsigned relative volume is its absolute value.
+Fix an affine basis $`b` of an affine space $`P`. For a family $`q` of points of $`P`, the matrix
+{name}`AffineBasis.toMatrix` of $`b` applied to $`q` has the barycentric coordinates of $`q(i)` with
+respect to $`b` as its rows, and when $`q` is indexed like $`b` its determinant is the signed
+(oriented) volume of the simplex with vertices $`q(i)`, measured relative to the simplex of $`b`;
+the unsigned relative volume is its absolute value.
 
-Replacing the vertex `q i` of an affine basis `q` by a point `x` scales this determinant by the
-barycentric coordinate of `x` at `i` with respect to `q`
-(`AffineBasis.det_toMatrix_update`). This is Cramer's rule for barycentric coordinates
-(`AffineBasis.det_smul_coords_eq_cramer_coords`) read as a statement about volumes, and it is the
-reason a simplex of maximal volume inside a set controls the barycentric coordinates of all points
-of the set.
+Replacing the vertex $`q(i)` of an affine basis $`q` by a point $`x` scales this determinant by the
+barycentric coordinate of $`x` at $`i` with respect to $`q`
+({forward}`AffineBasis.det_toMatrix_update`). This is Cramer's rule for barycentric coordinates
+({name}`AffineBasis.det_smul_coords_eq_cramer_coords`) read as a statement about volumes, and it is
+the reason a simplex of maximal volume inside a set controls the barycentric coordinates of all
+points of the set.
 
 ## Main statements
 
-* `AffineBasis.toMatrix_update`: replacing a point of the family replaces the corresponding row by
-  its barycentric coordinates;
-* `AffineBasis.det_toMatrix_update`: replacing the vertex `q i` of an affine basis `q` by `x`
-  multiplies the determinant by `q.coord i x`.
+* {forward}`AffineBasis.toMatrix_update`: replacing a point of the family replaces the corresponding
+  row by its barycentric coordinates;
+* {forward}`AffineBasis.det_toMatrix_update`: replacing the vertex $`q(i)` of an affine basis $`q`
+  by $`x` multiplies the determinant by {name}`AffineBasis.coord` of $`q` at $`i`, evaluated at
+  $`x`.
 -/
 
 public section
@@ -42,8 +47,8 @@ section Ring
 
 variable [Ring k] [Module k V] (b : AffineBasis ι k P)
 
-/-- Replacing the point `q i` of a family by `x` replaces the `i`-th row of the matrix of
-barycentric coordinates by the coordinates of `x`. -/
+/-- Replacing the point {lean}`q i` of a family by {lean}`x` replaces the {lean}`i`-th row of the
+matrix of barycentric coordinates by the coordinates of {lean}`x`. -/
 @[simp]
 theorem toMatrix_update [DecidableEq ι'] (q : ι' → P) (i : ι') (x : P) :
     b.toMatrix (Function.update q i x) = (b.toMatrix q).updateRow i (b.coords x) := by
@@ -56,9 +61,9 @@ section CommRing
 
 variable [CommRing k] [Module k V] [Fintype ι] [DecidableEq ι] (b b₂ : AffineBasis ι k P)
 
-/-- Replacing the vertex `b₂ i` of the affine basis `b₂` by a point `x` multiplies the determinant
-of the matrix of barycentric coordinates relative to `b` by the barycentric coordinate of `x` at
-`i` with respect to `b₂`. -/
+/-- Replacing the vertex {lean}`b₂ i` of the affine basis {lean}`b₂` by a point {lean}`x` multiplies
+the determinant of the matrix of barycentric coordinates relative to {lean}`b` by the barycentric
+coordinate of {lean}`x` at {lean}`i` with respect to {lean}`b₂`. -/
 theorem det_toMatrix_update (i : ι) (x : P) :
     (b.toMatrix (Function.update b₂ i x)).det = (b.toMatrix b₂).det * b₂.coord i x := by
   simpa [cramer_apply, updateCol_transpose] using

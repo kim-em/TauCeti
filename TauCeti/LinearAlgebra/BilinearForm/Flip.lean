@@ -7,12 +7,14 @@ module
 
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 
+set_option doc.verso true
+
 /-!
 # Flips of bilinear forms
 
 Over any commutative ring, subtracting the flipped alternating form doubles its values. The
 flip of a bilinear form transported along a linear equivalence is the transported flip, and its
-right map `w ↦ B(-, w)` stays surjective.
+right map $`w \mapsto B(-, w)` stays surjective.
 -/
 
 public section
@@ -41,7 +43,7 @@ theorem congr_flip (e : M ≃ₗ[R] M') (B : LinearMap.BilinForm R M) :
   LinearMap.ext₂ fun _ _ ↦ by simp [congr_apply]
 
 /-- Transporting a bilinear form along a linear equivalence preserves the surjectivity of its
-right map `w ↦ B(-, w)` onto the dual. -/
+right map $`w \mapsto B(-, w)` onto the dual. -/
 theorem congr_flip_surjective (e : M ≃ₗ[R] M') {B : LinearMap.BilinForm R M}
     (hB : Function.Surjective B.flip) : Function.Surjective (congr e B).flip := by
   intro φ

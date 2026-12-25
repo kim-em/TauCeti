@@ -10,6 +10,8 @@ public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Circle.Basic
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.One.Basic
 import TauCeti.KnotTheory.Khovanov.Resolution.ReidemeisterOne
 
+set_option doc.verso true
+
 /-!
 # The normalized Khovanov complex under the first Reidemeister move
 
@@ -19,16 +21,17 @@ Taking homology gives an isomorphism in every bidegree over an arbitrary commuta
 ring. Both signs of kink are covered.
 
 The construction transports the unnormalized arc and isolated-circle cancellations through
-`OrientedPDCode.khovanovComplexShiftIso`. These cancellations use the explicit split skein cone
-and the two loop labels in the Frobenius algebra. A positive crossing contributes the quantum
-correction cancelling the bracket's `+1`; a negative crossing contributes the quantum correction
-cancelling its `-2`, together with the native cochain shift cancelling its `-1`.
+{name (full := TauCeti.OrientedPDCode.khovanovComplexShiftIso)}`OrientedPDCode.khovanovComplexShiftIso`.
+These cancellations use the explicit split skein cone and the two loop labels in the Frobenius
+algebra. A positive crossing contributes the quantum correction cancelling the bracket's $`+1`; a
+negative crossing contributes the quantum correction cancelling its $`-2`, together with the native
+cochain shift cancelling its $`-1`.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §§5.1–5.2
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §§5.1–5.2
   (invariance under the first Reidemeister move).
-* D. Bar-Natan, *Fast Khovanov homology computations*, J. Knot Theory Ramifications 16 (2007),
+* D. Bar-Natan, _Fast Khovanov homology computations_, J. Knot Theory Ramifications 16 (2007),
   243--255, Lemma 4.2 (Gaussian elimination).
 -/
 
@@ -78,10 +81,9 @@ private def normalizedKinkHomotopyEquiv {n m : ℕ}
 variable {n : ℕ} (D : OrientedPDCode n) (h : Fin (4 * n))
   (hD : D.toPDCode.IsPlanar) (R : Type u) [CommRing R]
 
-/-- Inserting an oriented kink of either sign preserves each quantum component of the
-normalized Khovanov complex up to chain homotopy equivalence. Applying
-`HomotopyEquiv.toHomologyIso` gives the induced isomorphism of `khovanovHomology` in every
-bidegree. -/
+/-- Inserting an oriented kink of either sign preserves each quantum component of the normalized
+Khovanov complex up to chain homotopy equivalence. Applying {name}`HomotopyEquiv.toHomologyIso`
+gives the induced isomorphism of {name}`khovanovHomology` in every bidegree. -/
 def khovanovComplexReidemeisterOneHomotopyEquiv (b : Bool) (j : ℤ) :
     HomotopyEquiv
       ((D.reidemeisterOne h b).khovanovComplex
@@ -103,7 +105,7 @@ def khovanovComplexReidemeisterOneHomotopyEquiv (b : Bool) (j : ℤ) :
 
 /-- The first Reidemeister move on an isolated oriented component preserves the normalized
 complex. This includes a kink on the unknot when the surrounding diagram is empty. The induced
-bigraded homology isomorphism is `HomotopyEquiv.toHomologyIso` applied to this equivalence. -/
+bigraded homology isomorphism is {name}`HomotopyEquiv.toHomologyIso` applied to this equivalence. -/
 def khovanovComplexAdjoinKinkHomotopyEquiv (o b : Bool) (j : ℤ) :
     HomotopyEquiv
       ((D.adjoinKink o b).khovanovComplex

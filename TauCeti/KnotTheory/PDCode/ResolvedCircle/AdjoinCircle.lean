@@ -7,35 +7,39 @@ module
 
 public import TauCeti.KnotTheory.PDCode.Circle
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Saddle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The circles of a code with an adjoined circle
 
-Adjoining a crossing-free circle to a PD-code (`TauCeti.PDCode.adjoinCircle`) keeps the
+Adjoining a crossing-free circle to a PD-code ({name}`TauCeti.PDCode.adjoinCircle`) keeps the
 crossings, arcs and smoothings, and adds one crossing-free component, labelled last. So in every
-smoothing `s` the circles of `D.adjoinCircle` are those of `D` together with one new circle
-(`TauCeti.PDCode.adjoinCircleResolvedCircleEquiv`): the circle through a half-edge goes to the
-circle through the same half-edge, the crossing-free labels of `D` keep their labels, and the
-new label goes to the extra point `()`.
+smoothing $`s` the circles of $`\operatorname{adjoinCircle}(D)` are those of $`D` together with one
+new circle ({forward}`TauCeti.PDCode.adjoinCircleResolvedCircleEquiv`): the circle through a
+half-edge goes to the circle through the same half-edge, the crossing-free labels of $`D` keep their
+labels, and the new label goes to the extra point {lean}`()`.
 
 The new circle meets no crossing, so it is untouched by every saddle: along an edge of the cube of
-resolutions, the saddle correspondence of `D.adjoinCircle` is that of `D` together with the
-identity on the new circle
-(`TauCeti.PDCode.adjoinCircleResolvedCircleEquiv_saddleResolvedCircleMap`).
-This is the combinatorial input for splitting the Khovanov complex of `D.adjoinCircle` into two
-copies of that of `D`.
+resolutions, the saddle correspondence of $`\operatorname{adjoinCircle}(D)` is that of $`D` together
+with the identity on the new circle
+({forward}`TauCeti.PDCode.adjoinCircleResolvedCircleEquiv_saddleResolvedCircleMap`). This is the
+combinatorial input for splitting the Khovanov complex of $`\operatorname{adjoinCircle}(D)` into two
+copies of that of $`D`.
 
 ## Main definitions
 
-* `TauCeti.PDCode.adjoinCircleCrossingCircleEquiv`: the circles meeting a crossing are unchanged.
-* `TauCeti.PDCode.adjoinCircleResolvedCircleEquiv`: all circles of `D.adjoinCircle` smoothed by `s`
-  are those of `D` and one more.
+* {forward}`TauCeti.PDCode.adjoinCircleCrossingCircleEquiv`: the circles meeting a crossing are
+  unchanged.
+* {forward}`TauCeti.PDCode.adjoinCircleResolvedCircleEquiv`: all circles of
+  $`\operatorname{adjoinCircle}(D)` smoothed by $`s` are those of $`D` and one more.
 
 ## Main results
 
-* `TauCeti.PDCode.card_circlesAt_adjoinCircle`: the same number of circles passes through each
-  crossing.
-* `TauCeti.PDCode.adjoinCircleResolvedCircleEquiv_saddleResolvedCircleMap`: the saddle
+* {forward}`TauCeti.PDCode.card_circlesAt_adjoinCircle`: the same number of circles passes through
+  each crossing.
+* {forward}`TauCeti.PDCode.adjoinCircleResolvedCircleEquiv_saddleResolvedCircleMap`: the saddle
   correspondences agree, and fix the new circle.
 -/
 
@@ -77,9 +81,9 @@ theorem adjoinCircleCrossingCircleEquiv_symm_mk (s : Fin n → Bool) (x : Fin (4
     (D.adjoinCircleCrossingCircleEquiv s).symm ⟦x⟧ = ⟦x⟧ :=
   (rfl)
 
-/-- The circles of `D.adjoinCircle` smoothed by `s` are the circles of `D` smoothed by `s`,
-together with the adjoined circle `()`. The crossing-free labels of `D` keep their labels, and
-the last label is the adjoined circle. -/
+/-- The circles of {lean}`D.adjoinCircle` smoothed by {lean}`s` are the circles of {lean}`D`
+smoothed by {lean}`s`, together with the adjoined circle {lean}`()`. The crossing-free labels of
+{lean}`D` keep their labels, and the last label is the adjoined circle. -/
 def adjoinCircleResolvedCircleEquiv (s : Fin n → Bool) :
     D.adjoinCircle.ResolvedCircle s ≃ D.ResolvedCircle s ⊕ Unit :=
   ((D.adjoinCircleCrossingCircleEquiv s).sumCongr
@@ -95,14 +99,15 @@ theorem adjoinCircleResolvedCircleEquiv_inl (s : Fin n → Bool)
       .inl (.inl (D.adjoinCircleCrossingCircleEquiv s C)) :=
   (rfl)
 
-/-- A circle of `D` meeting a crossing corresponds to the circle through the same half-edge. -/
+/-- A circle of {lean}`D` meeting a crossing corresponds to the circle through the same half-edge.
+-/
 @[simp]
 theorem adjoinCircleResolvedCircleEquiv_symm_inl_inl (s : Fin n → Bool) (C : D.CrossingCircle s) :
     (D.adjoinCircleResolvedCircleEquiv s).symm (.inl (.inl C)) =
       .inl ((D.adjoinCircleCrossingCircleEquiv s).symm C) :=
   (rfl)
 
-/-- The crossing-free circles of `D` keep their labels in `D.adjoinCircle`. -/
+/-- The crossing-free circles of {lean}`D` keep their labels in {lean}`D.adjoinCircle`. -/
 @[simp]
 theorem adjoinCircleResolvedCircleEquiv_symm_inl_inr (s : Fin n → Bool)
     (i : Fin D.crossinglessComponentCount) :
@@ -111,7 +116,7 @@ theorem adjoinCircleResolvedCircleEquiv_symm_inl_inr (s : Fin n → Bool)
   rw [Equiv.symm_apply_eq]
   simp [adjoinCircleResolvedCircleEquiv]
 
-/-- The adjoined circle has the last crossing-free label of `D.adjoinCircle`. -/
+/-- The adjoined circle has the last crossing-free label of {lean}`D.adjoinCircle`. -/
 @[simp]
 theorem adjoinCircleResolvedCircleEquiv_symm_inr (s : Fin n → Bool) :
     (D.adjoinCircleResolvedCircleEquiv s).symm (.inr ()) =
@@ -120,7 +125,8 @@ theorem adjoinCircleResolvedCircleEquiv_symm_inr (s : Fin n → Bool) :
   rw [Equiv.symm_apply_eq]
   simp [adjoinCircleResolvedCircleEquiv]
 
-/-- The crossing-free labels of `D.adjoinCircle` other than the last are those of `D`. -/
+/-- The crossing-free labels of {lean}`D.adjoinCircle` other than the last are those of {lean}`D`.
+-/
 @[simp]
 theorem adjoinCircleResolvedCircleEquiv_inr_castSucc (s : Fin n → Bool)
     (i : Fin D.crossinglessComponentCount) :
@@ -129,7 +135,7 @@ theorem adjoinCircleResolvedCircleEquiv_inr_castSucc (s : Fin n → Bool)
       .inl (.inr i) := by
   rw [← adjoinCircleResolvedCircleEquiv_symm_inl_inr, Equiv.apply_symm_apply]
 
-/-- The last crossing-free label of `D.adjoinCircle` is the adjoined circle. -/
+/-- The last crossing-free label of {lean}`D.adjoinCircle` is the adjoined circle. -/
 @[simp]
 theorem adjoinCircleResolvedCircleEquiv_inr_last (s : Fin n → Bool) :
     D.adjoinCircleResolvedCircleEquiv s
@@ -149,9 +155,9 @@ theorem card_circlesAt_adjoinCircle (s : Fin n → Bool) (c : Fin n) :
 
 variable {s t : Fin n → Bool} {c : Fin n} (hst : ∀ j, j ≠ c → s j = t j)
 
-/-- **The adjoined circle is untouched by every saddle.** Along an edge of the cube of
-resolutions, the saddle correspondence of `D.adjoinCircle` is that of `D` on the circles of `D`,
-and the identity on the adjoined circle. -/
+/-- *The adjoined circle is untouched by every saddle.* Along an edge of the cube of resolutions,
+the saddle correspondence of {lean}`D.adjoinCircle` is that of {lean}`D` on the circles of
+{lean}`D`, and the identity on the adjoined circle. -/
 theorem adjoinCircleResolvedCircleEquiv_saddleResolvedCircleMap
     (ht : #(D.circlesAt t c) = 1) (ht' : #(D.adjoinCircle.circlesAt t c) = 1)
     (C : D.adjoinCircle.ResolvedCircle s) :

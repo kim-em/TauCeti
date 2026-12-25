@@ -12,22 +12,24 @@ public import TauCeti.Algebra.Polynomial.Laurent.Injective
 import TauCeti.Algebra.Polynomial.Laurent.Basic
 import Mathlib.Algebra.Polynomial.Expand
 
+set_option doc.verso true
+
 /-!
 # The canonical Conway polynomial of a Seifert matrix
 
-The half-power determinant `det(s V - s⁻¹ Vᵀ)` of a square matrix of any size
-has a unique polynomial expression in `z = s⁻¹ - s`. This file chooses that
+The half-power determinant $`\det(s V - s^{-1} V^T)` of a square matrix of any size
+has a unique polynomial expression in $`z = s^{-1} - s`. This file chooses that
 polynomial and proves the diagonal-change skein formula. Odd sizes are needed
 for links obtained by smoothing a crossing of a knot.
 
 For even-size matrices, evaluation recovers the normalized Alexander polynomial
-at `t = s²`, so the existing S-equivalence invariance and knot computations
+at $`t = s^2`, so the existing S-equivalence invariance and knot computations
 remain valid. This is an algebraic invariant of a matrix; identification with a
 diagram polynomial additionally requires the geometric Seifert construction.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997),
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997),
   Chapter 8, Theorem 8.6 and the definition of the Conway polynomial on p. 83.
 -/
 
@@ -44,7 +46,7 @@ namespace Matrix
 variable {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The canonical Conway polynomial of a square matrix, characterized by
-`∇(s⁻¹ - s) = det(s V - s⁻¹ Vᵀ)`. Odd sizes, as well as even sizes, are allowed. -/
+$`\nabla(s^{-1} - s) = \det(s V - s^{-1} V^T)`. Odd sizes, as well as even sizes, are allowed. -/
 def conwayPolynomial (V : Matrix ι ι R) : R[X] :=
   V.exists_polynomial_eval₂_eq_seifertConwayDeterminant.choose
 
@@ -72,7 +74,7 @@ theorem eval₂_conwayPolynomial {S : Type*} [CommRing S] (V : Matrix ι ι R)
   simpa only [hcomp, map_sub, eval₂_T, zpow_neg_one, zpow_one] using h
 
 /-- The half-power normalization differs from the integer-exponent Alexander
-normalization by `s⁻¹` in odd size and by no factor in even size. -/
+normalization by $`s^{-1}` in odd size and by no factor in even size. -/
 theorem eval₂_conwayPolynomial_eq_mul_alexander {S : Type*} [CommRing S]
     (V : Matrix ι ι R) (f : R →+* S) (s : Sˣ) :
     Polynomial.eval₂ f ((s⁻¹ : Sˣ).val - s.val) V.conwayPolynomial =
@@ -113,7 +115,7 @@ theorem eval₂_conwayPolynomial_eq_alexander {S : Type*} [CommRing S] (V : Matr
   apply (V.conwayPolynomial_eq_iff _).mpr
   simp
 
-/-- An even-size matrix has a Conway polynomial in `X²`, without a characteristic
+/-- An even-size matrix has a Conway polynomial in $`X^2`, without a characteristic
 restriction on the coefficient ring. -/
 theorem exists_conwayPolynomial_eq_comp_X_sq (V : Matrix ι ι R)
     (h : Even (Fintype.card ι)) :
@@ -211,9 +213,10 @@ theorem conwayPolynomial_congruence_submatrix_equiv_of_det_sq_eq_one
     ((P * V * Pᵀ).submatrix e e).conwayPolynomial = V.conwayPolynomial := by
   rw [conwayPolynomial_submatrix_equiv_self, conwayPolynomial_congruence_of_det_sq_eq_one V hP]
 
-/-- Changing the diagonal entry at `x` by `r` changes the Conway polynomial by
-`-r X` times the polynomial of the minor with the row and column of `x` deleted. In particular,
-decreasing it by one gives the usual positive Conway skein factor `X`. -/
+/-- Changing the diagonal entry at {lean}`x` by {lean}`r` changes the Conway polynomial by
+{lean}`-Polynomial.C r * Polynomial.X` times the polynomial of the minor with the row and column of
+{lean}`x` deleted. In particular, decreasing it by one gives the usual positive Conway skein factor
+$`X`. -/
 theorem conwayPolynomial_add_diagonal_single (V : Matrix ι ι R) (x : ι) (r : R) :
     (V + diagonal (Pi.single x r)).conwayPolynomial - V.conwayPolynomial =
       -Polynomial.C r * Polynomial.X *
@@ -237,7 +240,7 @@ theorem IntegralSquareMatrix.SEquivalent.conwayPolynomial_eq
   exact V.2.conwayPolynomial_eq_of_alexander_eq W.2
     (by simpa using h.size_mod_two_eq) h.alexander_eq
 
-/-- The canonical Conway polynomial of the right-handed trefoil is `1 + X²`. -/
+/-- The canonical Conway polynomial of the right-handed trefoil is $`1 + X^2`. -/
 @[simp]
 theorem conwayPolynomial_trefoilSeifertMatrix :
     trefoilSeifertMatrix.conwayPolynomial = 1 + Polynomial.X ^ 2 := by
@@ -251,7 +254,7 @@ theorem conwayPolynomial_trefoilSeifertMatrix :
   simpa only [hf, hu, IsUnit.unit_spec] using
     (eval₂_conway_trefoilSeifertMatrix (s := (isUnit_T (R := ℤ) 1).unit)).trans he.symm
 
-/-- The canonical Conway polynomial of the figure-eight is `1 - X²`. -/
+/-- The canonical Conway polynomial of the figure-eight is $`1 - X^2`. -/
 @[simp]
 theorem conwayPolynomial_figureEightSeifertMatrix :
     figureEightSeifertMatrix.conwayPolynomial = 1 - Polynomial.X ^ 2 := by

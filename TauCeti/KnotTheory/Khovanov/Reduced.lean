@@ -10,19 +10,21 @@ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 
+set_option doc.verso true
+
 /-!
 # Marked-component reduction
 
-The reduced complex is the image of the marked `X` action, with its quantum degree raised by
-one. Thus its quantum component `j` is the image of `X : C_{j+1} → C_{j-1}`. Since the selected
-circle contributes the free rank-two module with basis `1, X`, the image of `X` equals its
+The reduced complex is the image of the marked $`X` action, with its quantum degree raised by
+one. Thus its quantum component $`j` is the image of $`X : C_{j+1} \to C_{j-1}`. Since the selected
+circle contributes the free rank-two module with basis $`1, X`, the image of $`X` equals its
 kernel over every commutative coefficient ring. The quotient by that image identifies with
 the same reduced complex with the opposite quantum shift.
 
 ## References
 
-* M. Khovanov, *Patterns in knot cohomology I*, Experiment. Math. 12 (2003), §3.
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §§2–3.
+* M. Khovanov, _Patterns in knot cohomology I_, Experiment. Math. 12 (2003), §3.
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §§2–3.
 -/
 
 public section
@@ -112,7 +114,7 @@ private theorem exists_khovanovComplexMarkX_eq {a b c : ℤ}
         LinearMap.comp_apply, ModuleCat.hom_id, LinearMap.id_apply] using
         congrArg (fun f ↦ f.hom x) htotal
 
-/-- At every quantum degree the marked `X` maps form an exact pair. Exactness is on the native
+/-- At every quantum degree the marked $`X` maps form an exact pair. Exactness is on the native
 cochain complexes, rather than merely on their homology. -/
 theorem khovanovComplexMarkX_exact {a b c : ℤ} (hab : b = a - 2) (hbc : c = b - 2) :
     (ShortComplex.mk (D.khovanovComplexMarkX p hD R hab)
@@ -124,8 +126,9 @@ theorem khovanovComplexMarkX_exact {a b c : ℤ} (hab : b = a - 2) (hbc : c = b 
   exact D.exists_khovanovComplexMarkX_eq p hD R hab hbc i
 
 /-- The reduced Khovanov complex at a mark, with the quantum normalization
-`C_red_j = image(X : C_{j+1} → C_{j-1})`. In particular the reduced unknot lies in quantum degree
-zero. The image is taken in the native abelian category of cochain complexes. -/
+$`C^{\mathrm{red}}_j = \operatorname{image}(X : C_{j+1} \to C_{j-1})`. In particular the reduced
+unknot lies in quantum degree zero. The image is taken in the native abelian category of cochain
+complexes. -/
 def reducedKhovanovComplex : GradedObject ℤ (CochainComplex (ModuleCat.{u} R) ℤ) :=
   fun j ↦ image (D.khovanovComplexMarkX p hD R (j := j + 1) (j' := j - 1) (by omega))
 
@@ -160,14 +163,14 @@ private def reducedKhovanovComplexSubOneIso (j : ℤ) :
       (by omega) rfl (by omega) (by omega))
 
 /-- Inclusion of the quantum-shifted reduced complex in the unreduced complex:
-`C_red⟨−1⟩_j → C_j`. -/
+$`C^{\mathrm{red}}\langle -1\rangle_j \to C_j`. -/
 def reducedKhovanovComplexι (j : ℤ) :
     D.reducedKhovanovComplex p hD R (j + 1) ⟶ D.khovanovComplex hD R j :=
   (D.reducedKhovanovComplexAddOneIso p hD R j).hom ≫
     image.ι (D.khovanovComplexMarkX p hD R (j := j + 2) (j' := j) (by omega))
 
 /-- Projection from the unreduced complex onto the oppositely shifted reduced complex:
-`C_j → C_red⟨1⟩_j`. -/
+$`C_j \to C^{\mathrm{red}}\langle 1\rangle_j`. -/
 def reducedKhovanovComplexπ (j : ℤ) :
     D.khovanovComplex hD R j ⟶ D.reducedKhovanovComplex p hD R (j - 1) :=
   factorThruImage (D.khovanovComplexMarkX p hD R (j := j) (j' := j - 2) rfl) ≫
@@ -223,8 +226,8 @@ theorem reducedKhovanovComplexι_π (j : ℤ) :
       (D.khovanovComplexMarkX_comp_khovanovComplexMarkX p hD R (by omega) rfl))]
   simp
 
-/-- The reduced/unreduced sequence in quantum degree `j`:
-`0 → C_red_{j+1} → C_j → C_red_{j-1} → 0`. -/
+/-- The reduced/unreduced sequence in quantum degree {lean}`j`:
+$`0 \to C^{\mathrm{red}}_{j+1} \to C_j \to C^{\mathrm{red}}_{j-1} \to 0`. -/
 def reducedKhovanovShortComplex (j : ℤ) :
     ShortComplex (CochainComplex (ModuleCat.{u} R) ℤ) :=
   ShortComplex.mk (D.reducedKhovanovComplexι p hD R j)
@@ -275,21 +278,21 @@ theorem reducedKhovanovShortComplex_shortExact (j : ℤ) :
       (by simp [reducedKhovanovShortComplex, reducedKhovanovComplexπ, V, b])
   exact ShortComplex.shortExact_of_iso e hV
 
-/-- The quotient model of the reduced complex, normalized so that quantum degree `j` is
-`(C/XC)_{j+1}`. -/
+/-- The quotient model of the reduced complex, normalized so that quantum degree $`j` is
+$`(C/XC)_{j+1}`. -/
 def reducedKhovanovQuotientComplex : GradedObject ℤ (CochainComplex (ModuleCat.{u} R) ℤ) :=
   fun j ↦ cokernel (D.khovanovComplexMarkX p hD R
     (j := j + 3) (j' := j + 1) (by omega))
 
-/-- The quotient model in quantum degree `j` is the cokernel of the marked action into
-unreduced quantum degree `j + 1`. -/
+/-- The quotient model in quantum degree {lean}`j` is the cokernel of the marked action into
+unreduced quantum degree $`j + 1`. -/
 theorem reducedKhovanovQuotientComplex_apply (j : ℤ) :
     D.reducedKhovanovQuotientComplex p hD R j =
       cokernel (D.khovanovComplexMarkX p hD R (j := j + 3) (j' := j + 1)
         (by omega)) := (rfl)
 
-/-- The quotient map from unreduced quantum degree `j + 1` to the quotient model of reduced
-quantum degree `j`. -/
+/-- The quotient map from unreduced quantum degree $`j + 1` to the quotient model of reduced
+quantum degree {lean}`j`. -/
 def reducedKhovanovQuotientπ (j : ℤ) :
     D.khovanovComplex hD R (j + 1) ⟶ D.reducedKhovanovQuotientComplex p hD R j :=
   cokernel.π (D.khovanovComplexMarkX p hD R (j := j + 3) (j' := j + 1) (by omega)) ≫
@@ -337,7 +340,7 @@ def reducedKhovanovQuotientIso (j : ℤ) :
     eqToIso (D.reducedKhovanovComplex_apply p hD R j).symm
 
 /-- The quotient/image identification sends the quotient class of a cochain to its marked
-`X` image. This characterizes the identification by the universal property of the quotient. -/
+$`X` image. This characterizes the identification by the universal property of the quotient. -/
 @[reassoc]
 theorem reducedKhovanovQuotientπ_comp_reducedKhovanovQuotientIso_hom (j : ℤ) :
     D.reducedKhovanovQuotientπ p hD R j ≫

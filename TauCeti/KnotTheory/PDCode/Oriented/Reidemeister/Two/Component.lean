@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Two.Basic
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Two.Circles
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Component transport for circle-involving second Reidemeister moves
@@ -15,36 +18,42 @@ When a second Reidemeister move pushes a crossing-free circle across an arc, or 
 crossing-free circles together, crossing-free labels become crossing-bearing traversal classes.
 This file constructs the explicit component bijections for both moves:
 
-* `OrientedPDCode.insertCircleClaspComponentEquiv` identifies the components of `D.adjoinCircle o`
-  with those of `D.insertCircleClasp p o b`. It carries each old half-edge to its inclusion, sends
-  the newly adjoined circle label `Fin.last` to the component of the clasp's circle strand, and
-  preserves every older crossing-free circle label.
-* `OrientedPDCode.twoCircleClaspComponentEquiv` identifies `Fin 2` with the two components of the
-  closed two-circle clasp `OrientedPDCode.twoCircleClasp o₁ o₂ b`, sending `0` to the strand of
-  direction `o₁` and `1` to the strand of direction `o₂`.
-* `OrientedPDCode.adjoinTwoCircleClaspComponentEquiv` identifies the components of
-  `(D.adjoinCircle o₁).adjoinCircle o₂` with those of `D.adjoinTwoCircleClasp o₁ o₂ b` by
-  combining `twoCircleClaspComponentEquiv` with `OrientedPDCode.disjointUnionComponentEquiv`. The
-  two last crossing-free labels `(Fin.last _).castSucc` and `Fin.last _` map respectively to the
-  `o₁` and `o₂` strands of the adjoined clasp, while all components of `D` retain their half-edge
-  representatives or crossing-free labels.
+* {forward (full := TauCeti.OrientedPDCode.insertCircleClaspComponentEquiv)}`OrientedPDCode.insertCircleClaspComponentEquiv`
+  identifies the components of {forward_lean (ns := TauCeti.OrientedPDCode)}`adjoinCircle D o` with
+  those of {forward_lean (ns := TauCeti.OrientedPDCode)}`insertCircleClasp D p o b`. It carries each
+  old half-edge to its inclusion, sends the newly adjoined circle label {name}`Fin.last` to the
+  component of the clasp's circle strand, and preserves every older crossing-free circle label.
+* {forward (full := TauCeti.OrientedPDCode.twoCircleClaspComponentEquiv)}`OrientedPDCode.twoCircleClaspComponentEquiv`
+  identifies {lean}`Fin 2` with the two components of the closed two-circle clasp
+  {forward_lean (ns := TauCeti.OrientedPDCode)}`OrientedPDCode.twoCircleClasp o₁ o₂ b`, sending $`0`
+  to the strand of direction $`o_1` and $`1` to the strand of direction $`o_2`.
+* {forward (full := TauCeti.OrientedPDCode.adjoinTwoCircleClaspComponentEquiv)}`OrientedPDCode.adjoinTwoCircleClaspComponentEquiv`
+  identifies the components of
+  {forward_lean (ns := TauCeti.OrientedPDCode)}`adjoinCircle (adjoinCircle D o₁) o₂` with those of
+  {forward_lean (ns := TauCeti.OrientedPDCode)}`adjoinTwoCircleClasp D o₁ o₂ b` by combining
+  {forward (full := TauCeti.OrientedPDCode.twoCircleClaspComponentEquiv)}`twoCircleClaspComponentEquiv`
+  with
+  {name (full := TauCeti.OrientedPDCode.disjointUnionComponentEquiv)}`OrientedPDCode.disjointUnionComponentEquiv`.
+  The two last crossing-free labels {lean}`(Fin.last _).castSucc` and {lean}`Fin.last _` map
+  respectively to the $`o_1` and $`o_2` strands of the adjoined clasp, while all components of $`D`
+  retain their half-edge representatives or crossing-free labels.
 
 No planarity or nonemptiness hypothesis on the surrounding diagram is required.
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.insertCircleClaspComponentEquiv`: component bijection for the second
-  Reidemeister move between an arc and a crossing-free circle.
-* `TauCeti.OrientedPDCode.twoCircleClaspComponentEquiv`: component bijection between `Fin 2` and the
-  closed two-circle clasp.
-* `TauCeti.OrientedPDCode.adjoinTwoCircleClaspComponentEquiv`: component bijection for the second
-  Reidemeister move between two crossing-free circles.
+* {forward}`TauCeti.OrientedPDCode.insertCircleClaspComponentEquiv`: component bijection for the
+  second Reidemeister move between an arc and a crossing-free circle.
+* {forward}`TauCeti.OrientedPDCode.twoCircleClaspComponentEquiv`: component bijection between
+  {lean}`Fin 2` and the closed two-circle clasp.
+* {forward}`TauCeti.OrientedPDCode.adjoinTwoCircleClaspComponentEquiv`: component bijection for the
+  second Reidemeister move between two crossing-free circles.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1
   (the Reidemeister moves).
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2–3 (oriented component traversal).
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2–3 (oriented component traversal).
 -/
 
 public section
@@ -167,7 +176,7 @@ private theorem collapseCircleClaspComponent_surjective :
       exact ⟨.inr (Fin.cast (by simp) i), collapseCircleClaspComponent_inr D p o b i⟩
 
 /-- Transport labelled components across the circle-and-arc second Reidemeister move. The newly
-adjoined circle with label `Fin.last` becomes the circle strand of the clasp, while all old
+adjoined circle with label {name}`Fin.last` becomes the circle strand of the clasp, while all old
 components retain their half-edge representatives or crossing-free labels. -/
 def insertCircleClaspComponentEquiv :
     (D.adjoinCircle o).Component ≃ (D.insertCircleClasp p o b).Component :=
@@ -226,8 +235,8 @@ theorem insertCircleClaspComponentEquiv_symm_componentOfOutgoing_old (x : Fin (4
   simpa only [← inl_crossingComponentOfHalfEdge] using
     D.insertCircleClaspComponentEquiv_symm_inl_old p o b x
 
-/-- At the first new crossing, slots `0` and `2` collapse to the cut arc's component and slots `1`
-and `3` collapse to the consumed crossing-free label `Fin.last`. -/
+/-- At the first new crossing, slots $`0` and $`2` collapse to the cut arc's component and slots
+$`1` and $`3` collapse to the consumed crossing-free label {name}`Fin.last`. -/
 @[simp]
 theorem insertCircleClaspComponentEquiv_symm_inl_first (s : Fin 4) :
     (D.insertCircleClaspComponentEquiv p o b).symm
@@ -240,8 +249,8 @@ theorem insertCircleClaspComponentEquiv_symm_inl_first (s : Fin 4) :
   rw [insertCircleClaspComponentEquiv_symm_apply, collapseCircleClaspComponent_inl_halfEdge]
   simp [collapseCircleClaspHalfEdge]
 
-/-- At the first new crossing, an outgoing slot collapses to the cut arc's component at slots `0`
-and `2`, and to the consumed crossing-free label `Fin.last` at slots `1` and `3`. -/
+/-- At the first new crossing, an outgoing slot collapses to the cut arc's component at slots $`0`
+and $`2`, and to the consumed crossing-free label {name}`Fin.last` at slots $`1` and $`3`. -/
 @[simp]
 theorem insertCircleClaspComponentEquiv_symm_componentOfOutgoing_first (s : Fin 4)
     (hs : (D.insertCircleClasp p o b).orientation
@@ -256,8 +265,8 @@ theorem insertCircleClaspComponentEquiv_symm_componentOfOutgoing_first (s : Fin 
   simpa only [← inl_crossingComponentOfHalfEdge] using
     D.insertCircleClaspComponentEquiv_symm_inl_first p o b s
 
-/-- At the second new crossing, slots `0` and `2` collapse to the consumed crossing-free label
-`Fin.last` and slots `1` and `3` collapse to the cut arc's component. -/
+/-- At the second new crossing, slots $`0` and $`2` collapse to the consumed crossing-free label
+{name}`Fin.last` and slots $`1` and $`3` collapse to the cut arc's component. -/
 @[simp]
 theorem insertCircleClaspComponentEquiv_symm_inl_second (s : Fin 4) :
     (D.insertCircleClaspComponentEquiv p o b).symm
@@ -271,7 +280,7 @@ theorem insertCircleClaspComponentEquiv_symm_inl_second (s : Fin 4) :
   simp [collapseCircleClaspHalfEdge]
 
 /-- At the second new crossing, an outgoing slot collapses to the consumed crossing-free label
-`Fin.last` at slots `0` and `2`, and to the cut arc's component at slots `1` and `3`. -/
+{name}`Fin.last` at slots $`0` and $`2`, and to the cut arc's component at slots $`1` and $`3`. -/
 @[simp]
 theorem insertCircleClaspComponentEquiv_symm_componentOfOutgoing_second (s : Fin 4)
     (hs : (D.insertCircleClasp p o b).orientation (halfEdgeSuccEquiv (n + 1) (.inr s)) = true) :
@@ -285,8 +294,8 @@ theorem insertCircleClaspComponentEquiv_symm_componentOfOutgoing_second (s : Fin
   simpa only [← inl_crossingComponentOfHalfEdge] using
     D.insertCircleClaspComponentEquiv_symm_inl_second p o b s
 
-/-- The added-circle label `Fin.last` maps to the circle strand of the clasp, represented at the
-first new crossing by slot `3` when `o = true` and slot `1` otherwise. -/
+/-- The added-circle label {name}`Fin.last` maps to the circle strand of the clasp, represented at
+the first new crossing by slot $`3` when {lean}`o = true` and slot $`1` otherwise. -/
 @[simp]
 theorem insertCircleClaspComponentEquiv_inr_last :
     D.insertCircleClaspComponentEquiv p o b
@@ -372,10 +381,10 @@ private theorem collapseTwoCircleClaspComponent_surjective (o₁ o₂ b : Bool) 
     rw [collapseTwoCircleClaspComponent_inl_halfEdge]
     simp [collapseTwoCircleClaspHalfEdge]
 
-/-- Identify `Fin 2` with the two components of the closed oriented clasp: `0` corresponds to the
-circle of direction `o₁` (slots `0` and `2` at crossing `0`, slots `1` and `3` at crossing `1`),
-and `1` corresponds to the circle of direction `o₂` (slots `1` and `3` at crossing `0`, slots `0`
-and `2` at crossing `1`). -/
+/-- Identify {lean}`Fin 2` with the two components of the closed oriented clasp: $`0` corresponds to
+the circle of direction {lean}`o₁` (slots $`0` and $`2` at crossing $`0`, slots $`1` and $`3` at
+crossing $`1`), and $`1` corresponds to the circle of direction {lean}`o₂` (slots $`1` and $`3` at
+crossing $`0`, slots $`0` and $`2` at crossing $`1`). -/
 def twoCircleClaspComponentEquiv (o₁ o₂ b : Bool) :
     Fin 2 ≃ (twoCircleClasp o₁ o₂ b).Component :=
   (Equiv.ofBijective (collapseTwoCircleClaspComponent o₁ o₂ b)
@@ -390,8 +399,8 @@ private theorem twoCircleClaspComponentEquiv_symm_apply (o₁ o₂ b : Bool)
       collapseTwoCircleClaspComponent o₁ o₂ b c := by
   simp only [twoCircleClaspComponentEquiv, Equiv.symm_symm, Equiv.ofBijective_apply]
 
-/-- Each crossing slot of the closed two-circle clasp collapses to `0` on the `o₁` strand and `1`
-on the `o₂` strand. -/
+/-- Each crossing slot of the closed two-circle clasp collapses to $`0` on the {lean}`o₁` strand and
+$`1` on the {lean}`o₂` strand. -/
 @[simp]
 theorem twoCircleClaspComponentEquiv_symm_inl_halfEdge (o₁ o₂ b : Bool) (i : Fin 2) (s : Fin 4) :
     (twoCircleClaspComponentEquiv o₁ o₂ b).symm
@@ -401,8 +410,8 @@ theorem twoCircleClaspComponentEquiv_symm_inl_halfEdge (o₁ o₂ b : Bool) (i :
   rw [twoCircleClaspComponentEquiv_symm_apply, collapseTwoCircleClaspComponent_inl_halfEdge]
   simp [collapseTwoCircleClaspHalfEdge]
 
-/-- Each outgoing crossing slot of the closed two-circle clasp collapses to `0` on the `o₁` strand
-and `1` on the `o₂` strand. -/
+/-- Each outgoing crossing slot of the closed two-circle clasp collapses to $`0` on the {lean}`o₁`
+strand and $`1` on the {lean}`o₂` strand. -/
 @[simp]
 theorem twoCircleClaspComponentEquiv_symm_componentOfOutgoing (o₁ o₂ b : Bool)
     (i : Fin 2) (s : Fin 4)
@@ -413,8 +422,8 @@ theorem twoCircleClaspComponentEquiv_symm_componentOfOutgoing (o₁ o₂ b : Boo
   simpa only [← inl_crossingComponentOfHalfEdge] using
     twoCircleClaspComponentEquiv_symm_inl_halfEdge o₁ o₂ b i s
 
-/-- Label `0` maps to the `o₁` strand of `twoCircleClasp`, represented at crossing `0` by slot `2`
-when `o₁ = true` and slot `0` otherwise. -/
+/-- Label $`0` maps to the {lean}`o₁` strand of {name}`twoCircleClasp`, represented at crossing $`0`
+by slot $`2` when {lean}`o₁ = true` and slot $`0` otherwise. -/
 @[simp]
 theorem twoCircleClaspComponentEquiv_zero (o₁ o₂ b : Bool) :
     twoCircleClaspComponentEquiv o₁ o₂ b 0 =
@@ -426,8 +435,8 @@ theorem twoCircleClaspComponentEquiv_zero (o₁ o₂ b : Bool) :
     twoCircleClaspComponentEquiv_symm_inl_halfEdge]
   cases o₁ <;> simp
 
-/-- Label `1` maps to the `o₂` strand of `twoCircleClasp`, represented at crossing `0` by slot `3`
-when `o₂ = true` and slot `1` otherwise. -/
+/-- Label $`1` maps to the {lean}`o₂` strand of {name}`twoCircleClasp`, represented at crossing $`0`
+by slot $`3` when {lean}`o₂ = true` and slot $`1` otherwise. -/
 @[simp]
 theorem twoCircleClaspComponentEquiv_one (o₁ o₂ b : Bool) :
     twoCircleClaspComponentEquiv o₁ o₂ b 1 =
@@ -461,10 +470,10 @@ private theorem componentCongr_inr {m : ℕ} {E F : OrientedPDCode m} (h : E = F
   subst h; rfl
 
 /-- Transport labelled components across the two-circle second Reidemeister move. All components of
-`D` retain their half-edge representatives or crossing-free labels, while the two adjoined circle
-labels `(Fin.last D.crossinglessComponentCount).castSucc` and
-`Fin.last (D.crossinglessComponentCount + 1)` become the `o₁` and `o₂` strands of the adjoined
-clasp. -/
+{lean}`D` retain their half-edge representatives or crossing-free labels, while the two adjoined
+circle labels {lean}`(Fin.last D.crossinglessComponentCount).castSucc` and
+{lean}`Fin.last (D.crossinglessComponentCount + 1)` become the {lean}`o₁` and {lean}`o₂` strands of
+the adjoined clasp. -/
 def adjoinTwoCircleClaspComponentEquiv {n : ℕ} (D : OrientedPDCode n) (o₁ o₂ b : Bool) :
     ((D.adjoinCircle o₁).adjoinCircle o₂).Component ≃
       (D.adjoinTwoCircleClasp o₁ o₂ b).Component :=
@@ -478,7 +487,7 @@ def adjoinTwoCircleClaspComponentEquiv {n : ℕ} (D : OrientedPDCode n) (o₁ o�
       ((D.disjointUnionComponentEquiv (twoCircleClasp o₁ o₂ b)).symm.trans
         (componentCongr (adjoinTwoCircleClasp_def D o₁ o₂ b).symm)))
 
-/-- Every old half-edge of `D` keeps its component across the two-circle clasp move. -/
+/-- Every old half-edge of {lean}`D` keeps its component across the two-circle clasp move. -/
 @[simp]
 theorem adjoinTwoCircleClaspComponentEquiv_inl_halfEdge {n : ℕ} (D : OrientedPDCode n)
     (o₁ o₂ b : Bool) (x : Fin (4 * n)) :
@@ -530,7 +539,8 @@ theorem adjoinTwoCircleClaspComponentEquiv_symm_componentOfOutgoing_old {n : ℕ
   simpa only [← inl_crossingComponentOfHalfEdge] using
     D.adjoinTwoCircleClaspComponentEquiv_symm_inl_old o₁ o₂ b x
 
-/-- Every original crossing-free circle label of `D` is preserved across the two-circle move. -/
+/-- Every original crossing-free circle label of {lean}`D` is preserved across the two-circle move.
+-/
 @[simp]
 theorem adjoinTwoCircleClaspComponentEquiv_inr_castSucc_castSucc {n : ℕ} (D : OrientedPDCode n)
     (o₁ o₂ b : Bool) (i : Fin D.crossinglessComponentCount) :
@@ -556,9 +566,9 @@ theorem adjoinTwoCircleClaspComponentEquiv_symm_inr {n : ℕ} (D : OrientedPDCod
   apply (D.adjoinTwoCircleClaspComponentEquiv o₁ o₂ b).injective
   simp
 
-/-- Removing the adjoined two-circle clasp collapses the `o₁` and `o₂` clasp strands back to the
-crossing-free labels `(Fin.last D.crossinglessComponentCount).castSucc` and
-`Fin.last (D.crossinglessComponentCount + 1)`. -/
+/-- Removing the adjoined two-circle clasp collapses the {lean}`o₁` and {lean}`o₂` clasp strands
+back to the crossing-free labels {lean}`(Fin.last D.crossinglessComponentCount).castSucc` and
+{lean}`Fin.last (D.crossinglessComponentCount + 1)`. -/
 @[simp]
 theorem adjoinTwoCircleClaspComponentEquiv_symm_inl_new {n : ℕ} (D : OrientedPDCode n)
     (o₁ o₂ b : Bool) (i : Fin 2) (s : Fin 4) :
@@ -596,8 +606,8 @@ theorem adjoinTwoCircleClaspComponentEquiv_symm_componentOfOutgoing_new {n : ℕ
   simpa only [← inl_crossingComponentOfHalfEdge] using
     D.adjoinTwoCircleClaspComponentEquiv_symm_inl_new o₁ o₂ b i s
 
-/-- The first adjoined circle label `(Fin.last D.crossinglessComponentCount).castSucc` maps to the
-`o₁` strand of the adjoined clasp. -/
+/-- The first adjoined circle label {lean}`(Fin.last D.crossinglessComponentCount).castSucc` maps to
+the {lean}`o₁` strand of the adjoined clasp. -/
 @[simp]
 theorem adjoinTwoCircleClaspComponentEquiv_inr_castSucc_last {n : ℕ} (D : OrientedPDCode n)
     (o₁ o₂ b : Bool) :
@@ -613,8 +623,8 @@ theorem adjoinTwoCircleClaspComponentEquiv_inr_castSucc_last {n : ℕ} (D : Orie
     adjoinTwoCircleClaspComponentEquiv_symm_inl_new]
   cases o₁ <;> simp
 
-/-- The second adjoined circle label `Fin.last (D.crossinglessComponentCount + 1)` maps to the `o₂`
-strand of the adjoined clasp. -/
+/-- The second adjoined circle label {lean}`Fin.last (D.crossinglessComponentCount + 1)` maps to the
+{lean}`o₂` strand of the adjoined clasp. -/
 @[simp]
 theorem adjoinTwoCircleClaspComponentEquiv_inr_last {n : ℕ} (D : OrientedPDCode n)
     (o₁ o₂ b : Bool) :

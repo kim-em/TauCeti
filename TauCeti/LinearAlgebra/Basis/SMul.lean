@@ -8,21 +8,25 @@ module
 public import Mathlib.LinearAlgebra.Basis.SMul
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.LinearAlgebra.Span.UnitsSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaled basis vectors
 
-Rescaling the vectors of a basis by units, as in `Module.Basis.unitsSMul`, changes no span of a
-subfamily of basis vectors, and multiplies the matrices of linear maps on the left and on the right
-by diagonal matrices.
+Rescaling the vectors of a basis by units, as in {name}`Module.Basis.unitsSMul`, changes no span of
+a subfamily of basis vectors, and multiplies the matrices of linear maps on the left and on the
+right by diagonal matrices.
 
 ## Main results
 
-* `Module.Basis.span_image_unitsSMul`: the vectors of `v.unitsSMul u` indexed by a set `S` span
-  the same submodule as the vectors of `v` indexed by `S`.
-* `LinearMap.toMatrix_unitsSMul_unitsSMul`: rescaling the bases of the source and the target by
-  units `u₁` and `u₂` multiplies the matrix of a linear map by the diagonal matrix of the `u₂⁻¹`
-  on the left and by that of the `u₁` on the right.
+* {forward}`Module.Basis.span_image_unitsSMul`: the vectors of {name}`Module.Basis.unitsSMul`
+  applied to $`v` and $`u` indexed by a set $`S` span the same submodule as the vectors of $`v`
+  indexed by $`S`.
+* {forward}`LinearMap.toMatrix_unitsSMul_unitsSMul`: rescaling the bases of the source and the
+  target by units $`u_1` and $`u_2` multiplies the matrix of a linear map by the diagonal matrix of
+  the $`u_2^{-1}` on the left and by that of the $`u_1` on the right.
 -/
 
 public section
@@ -33,7 +37,7 @@ variable {ι R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
 open Submodule in
 /-- Rescaling the vectors of a basis by units does not change the span of the vectors indexed by
-any set `S`. -/
+any set {lean}`S`. -/
 theorem span_image_unitsSMul (v : Basis ι R M) (u : ι → Rˣ) (S : Set ι) :
     span R (v.unitsSMul u '' S) = span R (v '' S) := by
   simpa only [← unitsSMul_apply] using span_image_units_smul (v : ι → M) u S
@@ -47,9 +51,10 @@ open Matrix
 variable {ι κ R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
   [Module R N] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- **Rescaled bases.** Rescaling the vectors of the bases of the source and the target by units
-`u₁` and `u₂` changes the matrix `A` of a linear map to `diag(u₂)⁻¹ A diag(u₁)`: the entry in the
-column of `i` and the row of `k` is multiplied by `u₂ k⁻¹` and by `u₁ i`. -/
+/-- *Rescaled bases.* Rescaling the vectors of the bases of the source and the target by units
+{lean}`u₁` and {lean}`u₂` changes the matrix $`A` of a linear map to
+$`\operatorname{diag}(u_2)^{-1} A \operatorname{diag}(u_1)`: the entry in the column of $`i` and the
+row of $`k` is multiplied by $`u_2 k^{-1}` and by $`u_1 i`. -/
 theorem toMatrix_unitsSMul_unitsSMul (v₁ : Module.Basis ι R M) (v₂ : Module.Basis κ R N)
     (u₁ : ι → Rˣ) (u₂ : κ → Rˣ) (f : M →ₗ[R] N) :
     toMatrix (v₁.unitsSMul u₁) (v₂.unitsSMul u₂) f =

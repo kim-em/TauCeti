@@ -10,34 +10,39 @@ import Mathlib.LinearAlgebra.Basis.SMul
 import Mathlib.Order.Preorder.Finite
 import Mathlib.Order.UpperLower.Basic
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverting a triangular family against a basis
 
-Let `b` be a basis of a module `E` over a ring `R`, and let `f : ι → α` rank its indices by a
-preorder `α`; for a preordered index set, take `f = id`. Let `v` be a family such that `v i` is a
-multiple `u i • b i` plus a combination of the vectors `b j` with `f j < f i`. If each `u i` is
-right regular, then `v` is linearly independent. If each `u i` is a unit and the preorder is well
-founded, then `v` spans `E`, so `v` is a basis, and every submodule that contains all `v i` is `E`.
+Let $`b` be a basis of a module $`E` over a ring $`R`, and let $`f : \iota \to \alpha` rank its
+indices by a preorder $`\alpha`; for a preordered index set, take $`f = \operatorname{id}`. Let $`v`
+be a family such that $`v(i)` is a multiple $`u i \cdot b i` plus a combination of the vectors
+$`b(j)` with $`f(j) < f(i)`. If each $`u(i)` is right regular, then $`v` is linearly independent. If
+each $`u(i)` is a unit and the preorder is well founded, then $`v` spans $`E`, so $`v` is a basis,
+and every submodule that contains all $`v(i)` is $`E`.
 
 ## Main results
 
-* `Module.Basis.repr_apply_of_sub_smul_mem_span_image_apply_lt`: the coordinates of `v i` at the
-  indices that are not below `i`.
-* `Module.Basis.linearIndependent_of_sub_smul_mem_span_image_apply_lt`: the family `v` is linearly
-  independent.
-* `Module.Basis.span_range_eq_top_of_sub_smul_mem_span_image_apply_lt`: over a
-  well-founded preorder, `v` spans.
-* `Module.Basis.eq_top_of_mem_of_sub_smul_mem_span_image_apply_lt`: a submodule that contains all
-  `v i` is the whole module.
-* `Module.Basis.ofTriangular`: the basis given by `v`, with `Module.Basis.coe_ofTriangular`.
+* {forward}`Module.Basis.repr_apply_of_sub_smul_mem_span_image_apply_lt`: the coordinates of $`v(i)`
+  at the indices that are not below $`i`.
+* {forward}`Module.Basis.linearIndependent_of_sub_smul_mem_span_image_apply_lt`: the family $`v` is
+  linearly independent.
+* {forward}`Module.Basis.span_range_eq_top_of_sub_smul_mem_span_image_apply_lt`: over a
+  well-founded preorder, $`v` spans.
+* {forward}`Module.Basis.eq_top_of_mem_of_sub_smul_mem_span_image_apply_lt`: a submodule that
+  contains all $`v(i)` is the whole module.
+* {forward}`Module.Basis.ofTriangular`: the basis given by $`v`, with
+  {forward}`Module.Basis.coe_ofTriangular`.
 
 For a finite index type and a commutative ring, the determinant of such a family is computed in
-`TauCeti.LinearAlgebra.Basis.Triangular`.
+{module -checked}`TauCeti.LinearAlgebra.Basis.Triangular`.
 
 ## References
 
-* G. Böckle, M. Harris, C. Khare and J. Thorne, *$\hat{G}$-local systems on smooth projective
+* G. Böckle, M. Harris, C. Khare and J. Thorne, *$`\hat{G}`-local systems on smooth projective
   curves are potentially automorphic*, Acta Math. 223 (2019), Proposition 8.3 and its proof.
 -/
 
@@ -49,8 +54,9 @@ namespace Module.Basis
 
 variable {ι R E : Type*} [Ring R] [AddCommGroup E] [Module R E] (b : Basis ι R E)
 
-/-- If `x - c • b i` is a combination of the `b j` with `f j < f i`, then the coordinates of `x` at
-the indices `j` with `¬ f j < f i` are those of `c • b i`. -/
+/-- If {lean}`x - c • b i` is a combination of the {lean}`b j` with {lean}`f j < f i`, then the
+coordinates of {lean}`x` at the indices {lean}`j` with {lean}`¬ f j < f i` are those of
+{lean}`c • b i`. -/
 theorem repr_apply_of_sub_smul_mem_span_image_apply_lt {α : Type*} [LT α] (f : ι → α) {i j : ι}
     {c : R} {x : E} (hij : ¬ f j < f i) (hx : x - c • b i ∈ span R (b '' {j | f j < f i})) :
     b.repr x j = c * Finsupp.single i 1 j := by
@@ -64,10 +70,11 @@ section Ranking
 
 variable {α : Type*} [Preorder α] (f : ι → α) {v : ι → E} {u : ι → R}
 
-/-- Let `f` rank the indices by a preorder. If `v i` is a right regular multiple of `b i` plus a
-combination of the `b j` with `f j < f i`, for each `i`, then `v` is linearly independent. For
-leading coefficients equal to `1`, `LinearIndependent.of_eq_add_mem_span_image_Iio` gives this for
-every independent family `b`. -/
+/-- Let {lean}`f` rank the indices by a preorder. If $`v(i)` is a right regular multiple of $`b(i)`
+plus a combination of the $`b(j)` with $`f(j) < f(i)`, for each $`i`, then {lean}`v` is linearly
+independent. For leading coefficients equal to $`1`,
+{name (scope := "TauCeti.LinearAlgebra.LinearIndependent.Unitriangular")}`LinearIndependent.of_eq_add_mem_span_image_Iio`
+gives this for every independent family {lean}`b`. -/
 theorem linearIndependent_of_sub_smul_mem_span_image_apply_lt (hu : ∀ i, IsRightRegular (u i))
     (hv : ∀ i, v i - u i • b i ∈ span R (b '' {j | f j < f i})) : LinearIndependent R v := by
   classical
@@ -95,8 +102,9 @@ theorem linearIndependent_of_sub_smul_mem_span_image_apply_lt (hu : ∀ i, IsRig
       rw [b.repr_apply_of_sub_smul_mem_span_image_apply_lt f hnlt (hv j),
         Finsupp.single_eq_of_ne hjm.symm, mul_zero, mul_zero]
 
-/-- Let `f` rank the indices by a well-founded preorder. If `v i` is a unit multiple of `b i` plus a
-combination of the `b j` with `f j < f i`, for each `i`, then `v` spans the module. -/
+/-- Let {lean}`f` rank the indices by a well-founded preorder. If $`v(i)` is a unit multiple of
+$`b(i)` plus a combination of the $`b(j)` with $`f(j) < f(i)`, for each $`i`, then {lean}`v` spans
+the module. -/
 theorem span_range_eq_top_of_sub_smul_mem_span_image_apply_lt [WellFoundedLT α]
     (hu : ∀ i, IsUnit (u i)) (hv : ∀ i, v i - u i • b i ∈ span R (b '' {j | f j < f i})) :
     span R (Set.range v) = ⊤ := by
@@ -116,30 +124,31 @@ theorem span_range_eq_top_of_sub_smul_mem_span_image_apply_lt [WellFoundedLT α]
     (fun i _ ↦ by rw [hb']; exact hle i (hv i)) isLowerSet_univ
   rwa [Set.image_univ, Set.image_univ, b'.span_eq] at h
 
-/-- Under the hypotheses of `span_range_eq_top_of_sub_smul_mem_span_image_apply_lt`, a submodule
-that contains every `v i` is the whole module. -/
+/-- Under the hypotheses of {name}`span_range_eq_top_of_sub_smul_mem_span_image_apply_lt`, a
+submodule that contains every $`v(i)` is the whole module. -/
 theorem eq_top_of_mem_of_sub_smul_mem_span_image_apply_lt [WellFoundedLT α]
     (hu : ∀ i, IsUnit (u i)) (hv : ∀ i, v i - u i • b i ∈ span R (b '' {j | f j < f i}))
     {N : Submodule R E} (hN : ∀ i, v i ∈ N) : N = ⊤ := by
   rw [eq_top_iff, ← b.span_range_eq_top_of_sub_smul_mem_span_image_apply_lt f hu hv, span_le]
   exact Set.range_subset_iff.2 hN
 
-/-- The basis given by a family `v` such that `v i` is a unit multiple of `b i` plus a combination
-of the `b j` with `f j < f i`, where `f` ranks the indices by a well-founded preorder. -/
+/-- The basis given by a family {lean}`v` such that $`v(i)` is a unit multiple of $`b(i)` plus a
+combination of the $`b(j)` with $`f(j) < f(i)`, where {lean}`f` ranks the indices by a well-founded
+preorder. -/
 protected noncomputable def ofTriangular [WellFoundedLT α] (hu : ∀ i, IsUnit (u i))
     (hv : ∀ i, v i - u i • b i ∈ span R (b '' {j | f j < f i})) : Basis ι R E :=
   Basis.mk (b.linearIndependent_of_sub_smul_mem_span_image_apply_lt f
       (fun i ↦ (hu i).isRegular.right) hv)
     (b.span_range_eq_top_of_sub_smul_mem_span_image_apply_lt f hu hv).ge
 
-/-- The basis `b.ofTriangular f hu hv` is the family `v`. -/
+/-- The basis {lean}`b.ofTriangular f hu hv` is the family {lean}`v`. -/
 @[simp]
 theorem coe_ofTriangular [WellFoundedLT α] (hu : ∀ i, IsUnit (u i))
     (hv : ∀ i, v i - u i • b i ∈ span R (b '' {j | f j < f i})) :
     ⇑(b.ofTriangular f hu hv) = v :=
   Basis.coe_mk _ _
 
-/-- The vector of `b.ofTriangular f hu hv` at `i` is `v i`. -/
+/-- The vector of {lean}`b.ofTriangular f hu hv` at {lean}`i` is {lean}`v i`. -/
 theorem ofTriangular_apply [WellFoundedLT α] (hu : ∀ i, IsUnit (u i))
     (hv : ∀ i, v i - u i • b i ∈ span R (b '' {j | f j < f i})) (i : ι) :
     b.ofTriangular f hu hv i = v i :=

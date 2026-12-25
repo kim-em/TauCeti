@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.PDCode.Alexander.Basic
 public import TauCeti.KnotTheory.PDCode.Oriented.DisjointUnion
 
+set_option doc.verso true
+
 /-!
 # Alexander coefficients of disjoint diagrams
 

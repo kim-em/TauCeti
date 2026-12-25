@@ -8,24 +8,27 @@ module
 public import TauCeti.KnotTheory.Khovanov.Resolution.Edge
 import TauCeti.KnotTheory.Khovanov.Mark
 
+set_option doc.verso true
+
 /-!
 # Reverse saddles and neck cutting
 
-An unsigned resolution saddle followed by the reverse saddle acts by the sum of the `X`
-actions at slots `0` and `2` of the changing crossing. On the two-circle side this is the
-neck-cutting identity `Δm = X ⊗ id + id ⊗ X`; on the one-circle side it is the handle identity
-`mΔ = 2X`. These equations hold on the actual indexed resolution tensors, retaining all other
-circle factors, including individually labelled crossing-free circles.
+An unsigned resolution saddle followed by the reverse saddle acts by the sum of the $`X` actions at
+slots $`0` and $`2` of the changing crossing. On the two-circle side this is the neck-cutting
+identity $`\Delta m = X \otimes \operatorname{id} + \operatorname{id} \otimes X`; on the one-circle
+side it is the handle identity $`m\Delta = 2X`. These equations hold on the actual indexed
+resolution tensors, retaining all other circle factors, including individually labelled
+crossing-free circles.
 
-The saddle also intertwines `X` at slot `0` with `X` at slot `2` on the opposite resolution.
+The saddle also intertwines $`X` at slot $`0` with $`X` at slot $`2` on the opposite resolution.
 These are the local algebraic identities used in the reverse-saddle homotopy for sliding a
 mark through a crossing. No signed-cube homotopy is asserted here. Planarity is unnecessary
 once the local edge is known to be a merge or split.
 
 ## References
 
-* M. Khovanov, *Patterns in knot cohomology I*, Experiment. Math. 12 (2003), §3.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _Patterns in knot cohomology I_, Experiment. Math. 12 (2003), §3.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §2.
 -/
 
@@ -41,7 +44,7 @@ variable {n : ℕ} (D : PDCode n) {s t : Fin n → Bool} {c : Fin n}
   (hst : ∀ j, j ≠ c → s j = t j) (hc : s c ≠ t c)
   (R : Type u) [CommSemiring R]
 
-/-- Merging two resolution circles and splitting them back is the sum of `X` on the two
+/-- Merging two resolution circles and splitting them back is the sum of $`X` on the two
 original circles. Every unaffected circle factor is retained. -/
 theorem resolutionSplitMap_resolutionMergeMap (hs : #(D.circlesAt s c) = 2)
     (x : Khovanov.CircleTensor R (D.ResolvedCircle s)) :
@@ -59,7 +62,7 @@ theorem resolutionSplitMap_resolutionMergeMap (hs : #(D.circlesAt s c) = 2)
     mul_comm x]
   exact right_distrib _ _ x
 
-/-- Splitting a resolution circle and merging the two outputs back gives `2X` on the
+/-- Splitting a resolution circle and merging the two outputs back gives $`2X` on the
 original circle, with the identity on all other factors. -/
 theorem resolutionMergeMap_resolutionSplitMap (ht : #(D.circlesAt t c) = 2)
     (x : Khovanov.CircleTensor R (D.ResolvedCircle s)) :
@@ -96,7 +99,7 @@ theorem resolutionMergeMap_resolutionSplitMap (ht : #(D.circlesAt t c) = 2)
 variable (h : #(D.circlesAt s c) = 2 ∨ #(D.circlesAt t c) = 2)
 
 /-- A saddle followed by its reverse is the sum of the two local dot actions. This single
-formula includes both `Δm` on two circles and `mΔ` on one circle. -/
+formula includes both $`\Delta m` on two circles and $`m\Delta` on one circle. -/
 theorem resolutionEdgeMap_reverse_resolutionEdgeMap
     (x : Khovanov.CircleTensor R (D.ResolvedCircle s)) :
     D.resolutionEdgeMap (fun j hj ↦ (hst j hj).symm) hc.symm h.symm R
@@ -114,7 +117,7 @@ theorem resolutionEdgeMap_reverse_resolutionEdgeMap
     rw [AlgHom.toLinearMap_apply, D.resolutionMergeMap_resolutionSplitMap hst hc R ht,
       ((D.card_circlesAt_eq_one_iff s c).mp hs).symm, two_smul]
 
-/-- A resolution saddle carries `X` at slot `0` to `X` at slot `2` of the same crossing
+/-- A resolution saddle carries $`X` at slot $`0` to $`X` at slot $`2` of the same crossing
 on the other resolution. This is the dot-intertwining identity for a mark slide. -/
 theorem resolutionEdgeMap_circleX_crossing
     (x : Khovanov.CircleTensor R (D.ResolvedCircle s)) :

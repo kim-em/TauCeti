@@ -8,28 +8,31 @@ module
 public import Mathlib.Data.Sym.Sym2
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.Dimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sets of pairwise orthogonal vectors
 
-For a bilinear form `B` on a vector space `V`, a set of vectors that are pairwise orthogonal and
+For a bilinear form $`B` on a vector space $`V`, a set of vectors that are pairwise orthogonal and
 none of which is isotropic is linearly independent
-(`LinearMap.BilinForm.linearIndependent_of_iIsOrtho`), so it has at most `dim V` elements. This
-file records that bound for sets, and its variant up to sign: a set of non-isotropic vectors in
-which any two distinct vectors are opposite or orthogonal has at most `2 · dim V` elements, because
-choosing one vector from each pair `{x, -x}` gives a set of pairwise orthogonal non-isotropic
-vectors.
+({name}`LinearMap.BilinForm.linearIndependent_of_iIsOrtho`), so it has at most $`\dim V` elements.
+This file records that bound for sets, and its variant up to sign: a set of non-isotropic vectors in
+which any two distinct vectors are opposite or orthogonal has at most $`2 \cdot \dim V` elements,
+because choosing one vector from each pair $`\{x, -x\}` gives a set of pairwise orthogonal
+non-isotropic vectors.
 
 Sets of the second kind are the frames of lattice theory: the vectors of a fixed norm in one class
 of a lattice modulo twice the lattice are of this shape when the norm is twice the minimum.
 
 ## Main results
 
-* `LinearMap.BilinForm.encard_le_toENat_rank_of_pairwise_eq_zero`: a set of pairwise orthogonal
-  non-isotropic vectors has at most `dim V` elements.
-* `LinearMap.BilinForm.encard_le_two_mul_toENat_rank_of_pairwise_eq_neg_or_eq_zero`: a set of
-  non-isotropic vectors, any two of which are opposite or orthogonal, has at most `2 · dim V`
-  elements.
+* {forward}`LinearMap.BilinForm.encard_le_toENat_rank_of_pairwise_eq_zero`: a set of pairwise
+  orthogonal non-isotropic vectors has at most $`\dim V` elements.
+* {forward}`LinearMap.BilinForm.encard_le_two_mul_toENat_rank_of_pairwise_eq_neg_or_eq_zero`: a set
+  of non-isotropic vectors, any two of which are opposite or orthogonal, has at most
+  $`2 \cdot \dim V` elements.
 -/
 
 public section

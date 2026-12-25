@@ -10,35 +10,38 @@ public import Mathlib.LinearAlgebra.Dual.Basis
 public import Mathlib.Logic.Equiv.Bool
 public import TauCeti.KnotTheory.Khovanov.CircleTensor
 public import TauCeti.Logic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split maps on circle tensors
 
-The Frobenius pairing on a circle pairs `1` with `X` and `X` with `1`. On a finite set
-of circles it therefore pairs a labelling with its pointwise complement. We construct this
-perfect pairing using `Module.Basis.equiv` and `Module.Basis.dualBasis`, and define the split
-map along a map of circle sets as the adjoint of `PiTensorProduct.fiberwiseMul`. The pairing is
-symmetric, and since complementary labellings have opposite quantum degrees it restricts to a
-perfect pairing between the quantum pieces of degrees `p` and `-p`
-(`TauCeti.Khovanov.circlePieceDuality`).
+The Frobenius pairing on a circle pairs $`1` with $`X` and $`X` with $`1`. On a finite set of
+circles it therefore pairs a labelling with its pointwise complement. We construct this perfect
+pairing using {name}`Module.Basis.equiv` and {name}`Module.Basis.dualBasis`, and define the split
+map along a map of circle sets as the adjoint of {name}`PiTensorProduct.fiberwiseMul`. The pairing
+is symmetric, and since complementary labellings have opposite quantum degrees it restricts to a
+perfect pairing between the quantum pieces of degrees $`p` and $`-p`
+({forward}`TauCeti.Khovanov.circlePieceDuality`).
 
 This construction retains all unaffected circles and makes no choice of circle order. Its
 coefficient formula is the transpose of the merge formula with both labellings complemented.
 Composition is contravariant: successive splittings correspond to composition of the maps
 collapsing the output circles. Empty fibres give deaths, dual to the births of the merge map.
 
-The pairing is the Frobenius form of the algebra `⨂ R[ε]`: it reads the `X ⊗ ⋯ ⊗ X` coordinate of
-the product. Consequently the split map along `f` satisfies the projection formula
-`Δ_f (m_f x * z) = x * Δ_f z`, the Frobenius identity `Δ(a b) = (a ⊗ 1) Δ(b)` for fibres. This
-reduces composites of merges and splits to multiplication by merged splits of the unit; in
-particular, merging and splitting around a commuting square of circle correspondences agree when
-those splits of the unit agree. It also shows that splitting carries `X` on a circle to `X` on
-any one of its output circles.
+The pairing is the Frobenius form of the algebra $`\bigotimes R[\varepsilon]`: it reads the
+$`X \otimes \cdots \otimes X` coordinate of the product. Consequently the split map along $`f`
+satisfies the projection formula $`\Delta_f(m_f(x) \cdot z) = x \cdot \Delta_f(z)`, the Frobenius
+identity $`\Delta(a b) = (a \otimes 1) \Delta(b)` for fibres. This reduces composites of merges and
+splits to multiplication by merged splits of the unit; in particular, merging and splitting around a
+commuting square of circle correspondences agree when those splits of the unit agree. It also shows
+that splitting carries $`X` on a circle to $`X` on any one of its output circles.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §2.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §2.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §2.
 -/
 
@@ -77,7 +80,7 @@ theorem circleDuality_apply_circleBasis (x : CircleTensor R ι) (l : ι → Bool
   simp
 
 /-- On the labelling basis, the circle pairing is the tensor product of the original
-Frobenius forms `(a, b) ↦ counit (a * b)`. -/
+Frobenius forms $`(a, b) \mapsto \operatorname{counit}(a \cdot b)`. -/
 theorem circleDuality_circleBasis (l k : ι → Bool) :
     circleDuality R ι (circleBasis R ι l) (circleBasis R ι k) =
       ∏ i, Coalgebra.counit (R := R) (labelBasis R (l i) * labelBasis R (k i)) := by
@@ -90,9 +93,9 @@ theorem circleDuality_circleBasis (l k : ι → Bool) :
   simp_rw [hf]
   simp [Finset.prod_boole, funext_iff]
 
-/-- The circle pairing is the Frobenius form of the algebra `⨂ R[ε]`: it pairs `x` and `y` by
-reading the coordinate of `x * y` along the labelling with `X` on every circle. This is the
-tensor product of the original counits. -/
+/-- The circle pairing is the Frobenius form of the algebra $`\bigotimes R[\varepsilon]`: it pairs
+{lean}`x` and {lean}`y` by reading the coordinate of $`x \cdot y` along the labelling with $`X` on
+every circle. This is the tensor product of the original counits. -/
 theorem circleDuality_apply_eq_repr_mul (x y : CircleTensor R ι) :
     circleDuality R ι x y = (circleBasis R ι).repr (x * y) fun _ ↦ true := by
   have := LinearMap.ext_basis (circleBasis R ι) (circleBasis R ι)
@@ -109,8 +112,8 @@ theorem circleDuality_comm (x y : CircleTensor R ι) :
     circleDuality R ι x y = circleDuality R ι y x := by
   rw [circleDuality_apply_eq_repr_mul, circleDuality_apply_eq_repr_mul, mul_comm x y]
 
-/-- The split map along `f`, adjoint to multiplication along its fibres. It maps the tensor
-on `τ` to the tensor on `σ`; a two-element fibre splits that circle. -/
+/-- The split map along {lean}`f`, adjoint to multiplication along its fibres. It maps the tensor
+on {lean}`τ` to the tensor on {lean}`σ`; a two-element fibre splits that circle. -/
 noncomputable def fiberwiseSplit {σ τ : Type*} [Fintype σ] [Fintype τ] [DecidableEq τ]
     (f : σ → τ) : CircleTensor R τ →ₗ[R] CircleTensor R σ :=
   (circleDuality R σ).symm.toLinearMap ∘ₗ
@@ -127,8 +130,8 @@ theorem circleDuality_fiberwiseSplit (f : σ → τ) (x : CircleTensor R τ)
       circleDuality R τ x (fiberwiseMul (R := R) (A := fun _ ↦ R[ε]) f y) := by
   simp [fiberwiseSplit, LinearMap.dualMap_apply]
 
-/-- The `l`-coordinate of the split of `x` is the pairing of `x` with the merge of the basis
-tensor labelled by the pointwise complement of `l`. -/
+/-- The {lean}`l`-coordinate of the split of {lean}`x` is the pairing of {lean}`x` with the merge of
+the basis tensor labelled by the pointwise complement of {lean}`l`. -/
 theorem circleBasis_repr_fiberwiseSplit_eq_circleDuality
     (f : σ → τ) (x : CircleTensor R τ) (l : σ → Bool) :
     (circleBasis R σ).repr (fiberwiseSplit f x) l =
@@ -139,8 +142,8 @@ theorem circleBasis_repr_fiberwiseSplit_eq_circleDuality
   simp
 
 /-- The coefficient formula for arbitrary splittings and deaths. At most one output in each
-fibre may carry `1`; a fibre carrying only `X` requires an input `X`, and a fibre carrying one
-`1` requires an input `1`. An empty fibre also requires an input `X`. -/
+fibre may carry $`1`; a fibre carrying only $`X` requires an input $`X`, and a fibre carrying one
+$`1` requires an input $`1`. An empty fibre also requires an input $`X`. -/
 theorem circleBasis_repr_fiberwiseSplit (f : σ → τ) (x : CircleTensor R τ) (l : σ → Bool) :
     (circleBasis R σ).repr (fiberwiseSplit f x) l =
       if ∀ j, #{i | f i = j ∧ (!l i) = true} ≤ 1 then
@@ -195,9 +198,9 @@ theorem fiberwiseSplit_equiv_apply (e : σ ≃ τ) (x : CircleTensor R τ) :
     fiberwiseSplit (R := R) e x = reindex R (fun _ ↦ R[ε]) e.symm x := by
   rw [fiberwiseSplit_equiv, LinearEquiv.coe_toLinearMap]
 
-/-- The split map is natural in the index map: reindexing along bijections of the source and
-target carries the split along `f` to the split along `f'` when the square `eτ ∘ f = f' ∘ eσ`
-commutes. -/
+/-- The split map is natural in the index map: reindexing along bijections of the source and target
+carries the split along {lean}`f` to the split along {lean}`f'` when the square
+{lean}`eτ ∘ f = f' ∘ eσ` commutes. -/
 theorem reindex_fiberwiseSplit {σ' τ' : Type*} [Fintype σ'] [Fintype τ'] [DecidableEq τ']
     (eσ : σ ≃ σ') (eτ : τ ≃ τ') {f : σ → τ} {f' : σ' → τ'} (h : eτ ∘ f = f' ∘ eσ)
     (x : CircleTensor R τ) :
@@ -214,9 +217,10 @@ theorem reindex_fiberwiseSplit {σ' τ' : Type*} [Fintype σ'] [Fintype τ'] [De
   rw [← LinearEquiv.coe_toLinearMap, hσ, ← LinearEquiv.coe_toLinearMap, hτ, ← LinearMap.comp_apply,
     fiberwiseSplit_comp, hcomp, ← fiberwiseSplit_comp, LinearMap.comp_apply]
 
-/-- **The projection formula.** The split map along `f : σ → τ` is linear over the algebra of
-the circles `σ`, which acts on the tensor over `τ` through multiplication along `f`. For a single
-splitting this is the Frobenius identity `Δ(a b) = (a ⊗ 1) Δ(b)`. -/
+/-- *The projection formula.* The split map along $`f : \sigma \to \tau` is linear over the algebra
+of the circles {lean}`σ`, which acts on the tensor over {lean}`τ` through multiplication along
+{lean}`f`. For a single splitting this is the Frobenius identity
+$`\Delta(a b) = (a \otimes 1) \Delta(b)`. -/
 theorem fiberwiseSplit_fiberwiseMul_mul (f : σ → τ) (x : CircleTensor R σ)
     (z : CircleTensor R τ) :
     fiberwiseSplit f (fiberwiseMul (A := fun _ ↦ R[ε]) f x * z) = x * fiberwiseSplit f z := by
@@ -234,8 +238,9 @@ theorem fiberwiseSplit_fiberwiseMul_mul (f : σ → τ) (x : CircleTensor R σ)
         congr 2
         ring
 
-/-- Splitting along `f` carries `X` on the circle `f i` to `X` on the circle `i`. By the
-projection formula, `X` on a split circle may be applied on either output circle. -/
+/-- Splitting along {lean}`f` carries $`X` on the circle {lean}`f i` to $`X` on the circle
+{lean}`i`. By the projection formula, $`X` on a split circle may be applied on either output circle.
+-/
 theorem fiberwiseSplit_circleX [DecidableEq σ] (f : σ → τ) (i : σ) (z : CircleTensor R τ) :
     fiberwiseSplit f (circleX R (f i) z) = circleX R i (fiberwiseSplit f z) := by
   rw [circleX_apply, circleX_apply, ← fiberwiseMul_singleAlgHom (A := fun _ ↦ R[ε]) f i ε,
@@ -245,9 +250,9 @@ section Square
 
 variable {ρ : Type*} [Fintype ρ] [DecidableEq σ]
 
-/-- **Splitting along a surjection is multiplication by the split of `1`.** By the projection
-formula, splitting `x` along a surjection `f` multiplies the split of `1` by `x`, transported to the
-split circles by merging along a section of `f`. -/
+/-- *Splitting along a surjection is multiplication by the split of $`1`.* By the projection
+formula, splitting {lean}`x` along a surjection {lean}`f` multiplies the split of $`1` by {lean}`x`,
+transported to the split circles by merging along a section of {lean}`f`. -/
 theorem fiberwiseSplit_eq_fiberwiseMul_surjInv_mul [DecidableEq ρ] {f : ρ → σ}
     (hf : Function.Surjective f) (x : CircleTensor R σ) :
     fiberwiseSplit f x =
@@ -255,9 +260,9 @@ theorem fiberwiseSplit_eq_fiberwiseMul_surjInv_mul [DecidableEq ρ] {f : ρ → 
   conv_lhs => rw [← fiberwiseMul_fiberwiseMul_surjInv hf x, ← mul_one (fiberwiseMul f _)]
   exact fiberwiseSplit_fiberwiseMul_mul f _ 1
 
-/-- **Splitting and then merging along a factorization.** Split along a surjection `f` and then
-merge along `g = h ∘ f`, which merges every circle split off by `f` back together. The result is
-multiplication by the merge of the split of `1`, after merging along `h`. -/
+/-- *Splitting and then merging along a factorization.* Split along a surjection {lean}`f` and then
+merge along $`g = h \circ f`, which merges every circle split off by {lean}`f` back together. The
+result is multiplication by the merge of the split of $`1`, after merging along {lean}`h`. -/
 theorem fiberwiseMul_fiberwiseSplit [DecidableEq υ] {f : ρ → σ} (hf : Function.Surjective f)
     {g : ρ → υ} {h : σ → υ} (hgh : h ∘ f = g) (x : CircleTensor R σ) :
     fiberwiseMul (A := fun _ ↦ R[ε]) g (fiberwiseSplit f x) =
@@ -269,10 +274,11 @@ theorem fiberwiseMul_fiberwiseSplit [DecidableEq υ] {f : ρ → σ} (hf : Funct
   rw [fiberwiseSplit_eq_fiberwiseMul_surjInv_mul hf, map_mul, ← AlgHom.comp_apply,
     fiberwiseMul_comp, hsec]
 
-/-- **The Frobenius relation for a commuting square of circle correspondences.** Let
-`f ∘ f' = g ∘ g'`, with `f'` surjective, and suppose that splitting `1` along `f'` and merging
-along `g'` gives the split of `1` along `g`. Then merging along `f` and splitting along `g` is
-splitting along `f'` and merging along `g'`. -/
+/-- *The Frobenius relation for a commuting square of circle correspondences.* Let
+$`f \circ f' = g \circ g'`, with {lean}`f'` surjective, and suppose that splitting $`1` along
+{lean}`f'` and merging along {lean}`g'` gives the split of $`1` along {lean}`g`. Then merging along
+{lean}`f` and splitting along {lean}`g` is splitting along {lean}`f'` and merging along {lean}`g'`.
+-/
 theorem fiberwiseSplit_fiberwiseMul_of_comp_eq [Fintype υ] [DecidableEq υ] {f' : ρ → σ}
     (hf' : Function.Surjective f') {g' : ρ → υ} {f : σ → τ} {g : υ → τ}
     (hcomm : f ∘ f' = g ∘ g')
@@ -302,8 +308,9 @@ theorem fiberwiseSplit_comp_fiberwiseMul_equiv_comp [Fintype υ] {τ' : Type*} [
   refine LinearMap.ext fun x ↦ ?_
   simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
 
-/-- Splitting `1` into two circles gives `1 ⊗ X + X ⊗ 1`; splitting `X` gives `X ⊗ X`.
-The two output circles are indexed by `Bool`, and the input by `Unit`. -/
+/-- Splitting $`1` into two circles gives $`1 \otimes X + X \otimes 1`; splitting $`X` gives
+$`X \otimes X`. The two output circles are indexed by {name}`Bool`, and the input by {name}`Unit`.
+-/
 theorem fiberwiseSplit_const_circleBasis (b : Bool) :
     fiberwiseSplit (R := R) (fun _ : Bool ↦ ())
       (circleBasis R Unit fun _ ↦ b) =
@@ -322,9 +329,9 @@ theorem fiberwiseSplit_const_circleBasis (b : Bool) :
     simp [Fintype.univ_bool, Finset.filter_insert, Finset.filter_singleton,
       -circleBasis_const_false]
 
-/-- Splitting along a surjection whose only non-singleton fibre is `{p, q}` obeys
-`Δ X = X ⊗ X` and `Δ 1 = X ⊗ 1 + 1 ⊗ X` on the circles `p` and `q`; every other circle retains
-the label of its image. -/
+/-- Splitting along a surjection whose only non-singleton fibre is {lean}`({p, q} : Set σ)` obeys
+$`\Delta X = X \otimes X` and $`\Delta 1 = X \otimes 1 + 1 \otimes X` on the circles {lean}`p` and
+{lean}`q`; every other circle retains the label of its image. -/
 theorem fiberwiseSplit_circleBasis_of_eq_iff [DecidableEq σ] {f : σ → τ}
     (hf : Function.Surjective f) {p q : σ} (hpq : p ≠ q)
     (hfeq : ∀ a b, f a = f b ↔ a = b ∨ (a = p ∨ a = q) ∧ (b = p ∨ b = q)) (l : τ → Bool) :
@@ -376,8 +383,8 @@ section Grading
 variable (R : Type*) [CommRing R]
 variable {σ τ : Type*} [Fintype σ] [Fintype τ] [DecidableEq τ]
 
-/-- Splitting along `f : σ → τ` has quantum degree `|τ| - |σ|`. Thus an elementary split has
-degree `-1`, and deleting a circle by the counit has degree `+1`. -/
+/-- Splitting along $`f : \sigma \to \tau` has quantum degree $`|\tau| - |\sigma|`. Thus an
+elementary split has degree $`-1`, and deleting a circle by the counit has degree $`+1`. -/
 theorem isHomogeneous_fiberwiseSplit (f : σ → τ) :
     LinearMap.IsHomogeneous (fiberwiseSplit (R := R) f)
       (circleQuantumGrading R τ).piece (circleQuantumGrading R σ).piece
@@ -398,10 +405,10 @@ theorem isHomogeneous_fiberwiseSplit (f : σ → τ) :
 variable {ι : Type*} [Fintype ι]
 
 variable (ι) in
-/-- The Frobenius pairing restricts to a **perfect pairing between the quantum pieces** of
-degrees `p` and `-p` of a circle tensor: complementary labellings have opposite degrees, so the
-basis of the degree-`p` piece is carried to the dual basis of the degree-`-p` piece
-(`TauCeti.Khovanov.circlePieceDuality_apply`). -/
+/-- The Frobenius pairing restricts to a *perfect pairing between the quantum pieces* of degrees
+{lean}`p` and $`-p` of a circle tensor: complementary labellings have opposite degrees, so the basis
+of the degree-{lean}`p` piece is carried to the dual basis of the degree-$`-p` piece
+({forward}`TauCeti.Khovanov.circlePieceDuality_apply`). -/
 noncomputable def circlePieceDuality (p : ℤ) :
     (circleQuantumGrading R ι).piece p ≃ₗ[R]
       Module.Dual R ((circleQuantumGrading R ι).piece (-p)) :=
@@ -411,7 +418,7 @@ noncomputable def circlePieceDuality (p : ℤ) :
       left_inv l := by simp
       right_inv k := by simp }
 
-/-- The pairing of the quantum pieces of degrees `p` and `-p` is the Frobenius pairing of the
+/-- The pairing of the quantum pieces of degrees {lean}`p` and $`-p` is the Frobenius pairing of the
 whole circle tensor. -/
 @[simp]
 theorem circlePieceDuality_apply {p : ℤ} (x : (circleQuantumGrading R ι).piece p)

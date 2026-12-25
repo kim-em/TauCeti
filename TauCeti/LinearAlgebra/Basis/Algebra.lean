@@ -8,14 +8,18 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import TauCeti.LinearAlgebra.Basis.RangeSpan
 import Mathlib.Algebra.Algebra.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra models from coordinates of a basis
 
-For an associative semiring algebra over `A`, an `S`-module basis descends to an `A`-subalgebra
-when the coordinates of its unit and multiplication table belong to the image of `A → S`.
-`Module.Basis.descendSubalgebra` is its `A`-span. If the scalar action of `A` on `S` is faithful,
-`Module.Basis.descendBasis` gives an `A`-basis with the same vectors and coordinates.
+For an associative semiring algebra over $`A`, an $`S`-module basis descends to an $`A`-subalgebra
+when the coordinates of its unit and multiplication table belong to the image of $`A \to S`.
+{forward}`Module.Basis.descendSubalgebra` is its $`A`-span. If the scalar action of $`A` on $`S` is
+faithful, {forward}`Module.Basis.descendBasis` gives an $`A`-basis with the same vectors and
+coordinates.
 
 For commutative semiring algebras, extension of scalars recovers the original algebra without
 requiring faithfulness.
@@ -96,8 +100,9 @@ private theorem coe_descendSubalgebraEquiv_symm_apply
 
 variable [FaithfulSMul A S]
 
-/-- The basis of the descended subalgebra given by the original basis vectors. Faithfulness
-of the scalar action of `A` on `S` ensures that these vectors are `A`-linearly independent. -/
+/-- The basis of the descended subalgebra given by the original basis vectors. Faithfulness of the
+scalar action of {lean}`A` on {lean}`S` ensures that these vectors are {lean}`A`-linearly
+independent. -/
 noncomputable def descendBasis : Basis ι A (b.descendSubalgebra A h₁ hmul) :=
   (Basis.span (b.linearIndependent.restrict_scalars' A)).map
     (descendSubalgebraEquiv (A := A) (b := b) h₁ hmul)
@@ -135,7 +140,7 @@ variable (b : Basis ι S B) (A)
   (hmul : ∀ i j l, b.repr (b i * b j) l ∈ Set.range (algebraMap A S))
 
 /-- Extending scalars from the underlying module of the descended subalgebra recovers the
-original module. Faithfulness of `A → S` is not required. -/
+original module. Faithfulness of $`A \to S` is not required. -/
 theorem isBaseChange_descendSubalgebra :
     IsBaseChange S (b.descendSubalgebra A h₁ hmul).val.toLinearMap := by
   have he : (Submodule.span A (Set.range b)).subtype.comp

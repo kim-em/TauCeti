@@ -7,32 +7,35 @@ module
 
 public import TauCeti.KnotTheory.Khovanov.Merge
 public import TauCeti.KnotTheory.Khovanov.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split maps for actual resolutions of a PD-code
 
-Suppose two states `s` and `t` differ at one crossing `c`, and two circles of `t` meet `c`.
-Exactly one circle of `s` meets `c`, and the saddle correspondence of circles runs from `t` to
-`s`: it collapses the two circles of `t` through `c` onto the circle of `s` through `c` and is a
-bijection on all other circles, including every labelled crossing-free circle. The map
-`TauCeti.PDCode.resolutionSplitMap` applies the comultiplication `Δ` to the factor of the circle
-of `s` through `c` and transports all remaining factors along this correspondence. It is the
-split map `TauCeti.Khovanov.fiberwiseSplit` of the indexed circle tensor along the native
-quotient correspondence, so it involves no ordering of circles or choice of representatives.
+Suppose two states $`s` and $`t` differ at one crossing $`c`, and two circles of $`t` meet $`c`.
+Exactly one circle of $`s` meets $`c`, and the saddle correspondence of circles runs from $`t` to
+$`s`: it collapses the two circles of $`t` through $`c` onto the circle of $`s` through $`c` and is
+a bijection on all other circles, including every labelled crossing-free circle. The map
+{forward}`TauCeti.PDCode.resolutionSplitMap` applies the comultiplication $`\Delta` to the factor of
+the circle of $`s` through $`c` and transports all remaining factors along this correspondence. It
+is the split map {name}`TauCeti.Khovanov.fiberwiseSplit` of the indexed circle tensor along the
+native quotient correspondence, so it involves no ordering of circles or choice of representatives.
 
 The split is the Frobenius adjoint of the merge along the same saddle in the opposite direction
-(`TauCeti.PDCode.circleDuality_resolutionSplitMap`). On the enhanced-state basis it obeys
-`Δ X = X ⊗ X` and `Δ 1 = X ⊗ 1 + 1 ⊗ X`, where the two output circles are those through slots
-`0` and `2` of `c`, and every other label is retained
-(`TauCeti.PDCode.resolutionSplitMap_circleBasis`). The map has quantum degree `-1`, compensating
-for the increase of the state quantum shift along an A-to-B edge. This is the unsigned split block
-of the resolution differential; its cube sign is supplied separately. No planarity assumption is
-needed for a saddle already known to split one circle into two.
+({forward}`TauCeti.PDCode.circleDuality_resolutionSplitMap`). On the enhanced-state basis it obeys
+$`\Delta X = X \otimes X` and $`\Delta 1 = X \otimes 1 + 1 \otimes X`, where the two output circles
+are those through slots $`0` and $`2` of $`c`, and every other label is retained
+({forward}`TauCeti.PDCode.resolutionSplitMap_circleBasis`). The map has quantum degree $`-1`,
+compensating for the increase of the state quantum shift along an A-to-B edge. This is the unsigned
+split block of the resolution differential; its cube sign is supplied separately. No planarity
+assumption is needed for a saddle already known to split one circle into two.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §2.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §2.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §2.
 -/
 
@@ -51,9 +54,9 @@ section Semiring
 
 variable (R : Type u) [CommSemiring R]
 
-/-- Comultiplication on the circle through `c`, splitting it into the two circles of the target
-through `c`, and identity on every other factor of the actual resolved-circle tensor. The
-one-circle source condition follows from the target count. -/
+/-- Comultiplication on the circle through {lean}`c`, splitting it into the two circles of the
+target through {lean}`c`, and identity on every other factor of the actual resolved-circle tensor.
+The one-circle source condition follows from the target count. -/
 noncomputable def resolutionSplitMap :
     Khovanov.CircleTensor R (D.ResolvedCircle s) →ₗ[R]
       Khovanov.CircleTensor R (D.ResolvedCircle t) :=
@@ -85,9 +88,10 @@ section Basis
 
 variable {R : Type u} [CommSemiring R]
 
-/-- On enhanced states the split obeys `Δ X = X ⊗ X` and `Δ 1 = X ⊗ 1 + 1 ⊗ X` on the circle
-through `c`, whose two outputs are the circles through slots `0` and `2`; every other circle
-retains the label of its unchanged source circle. -/
+/-- On enhanced states the split obeys $`\Delta X = X \otimes X` and
+$`\Delta 1 = X \otimes 1 + 1 \otimes X` on the circle through {lean}`c`, whose two outputs are the
+circles through slots $`0` and $`2`; every other circle retains the label of its unchanged source
+circle. -/
 @[simp↓]
 theorem resolutionSplitMap_circleBasis (l : D.ResolvedCircle s → Bool) :
     D.resolutionSplitMap hst hc ht R (Khovanov.circleBasis R _ l) =
@@ -113,8 +117,8 @@ theorem resolutionSplitMap_circleBasis (l : D.ResolvedCircle s → Bool) :
     (D.saddleResolvedCircleMap_eq_iff hts hs),
     (D.saddleResolvedCircleMap_eq_crossing_iff hts hs _).mpr (Or.inl rfl)]
 
-/-- Splitting the unit gives `X ⊗ 1 + 1 ⊗ X` on the two circles through `c`, with `1` on
-every other circle. -/
+/-- Splitting the unit gives $`X \otimes 1 + 1 \otimes X` on the two circles through {lean}`c`, with
+$`1` on every other circle. -/
 @[simp]
 theorem resolutionSplitMap_one :
     D.resolutionSplitMap hst hc ht R 1 =
@@ -129,7 +133,7 @@ end Basis
 
 variable (R : Type u) [CommRing R]
 
-/-- An actual resolution split has quantum degree `-1`. -/
+/-- An actual resolution split has quantum degree $`-1`. -/
 theorem isHomogeneous_resolutionSplitMap :
     LinearMap.IsHomogeneous (D.resolutionSplitMap hst hc ht R)
       (Khovanov.circleQuantumGrading R (D.ResolvedCircle s)).piece

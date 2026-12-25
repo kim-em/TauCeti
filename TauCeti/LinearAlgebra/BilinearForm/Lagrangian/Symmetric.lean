@@ -7,19 +7,24 @@ module
 
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.LinearAlgebra.QuadraticForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An anisotropic vector orthogonal to a hyperbolic family
 
-Let `B` be a nondegenerate symmetric bilinear form on a space of dimension greater than `2n`,
-over a field in which `2` is invertible. A hyperbolic family `e, f` of size `n` has an anisotropic
-vector orthogonal to it (`LinearMap.BilinForm.IsSymm.exists_orthogonal_apply_self_ne_zero`): the
-orthogonal complement of its span is a nonzero subspace on which `B` does not vanish.
-Together with isotropic dual partners (`LinearMap.BilinForm.IsSymm.exists_dual_isotropic_family`),
-this supplies the vectors that extend a basis of a maximal isotropic subspace in odd dimension:
-a hyperbolic family plus one anisotropic vector orthogonal to it, normalized to length `1` when
+Let $`B` be a nondegenerate symmetric bilinear form on a space of dimension greater than $`2n`, over
+a field in which $`2` is invertible. A hyperbolic family $`e, f` of size $`n` has an anisotropic
+vector orthogonal to it
+({forward}`LinearMap.BilinForm.IsSymm.exists_orthogonal_apply_self_ne_zero`): the orthogonal
+complement of its span is a nonzero subspace on which $`B` does not vanish. Together with isotropic
+dual partners
+({name (scope := "TauCeti.LinearAlgebra.BilinearForm.Lagrangian.Basis")}`LinearMap.BilinForm.IsSymm.exists_dual_isotropic_family`),
+this supplies the vectors that extend a basis of a maximal isotropic subspace in odd dimension: a
+hyperbolic family plus one anisotropic vector orthogonal to it, normalized to length $`1` when
 square roots exist (see
-`TauCeti.AntidiagonalSpecialOrthogonal.exists_basis_toMatrix_eq_formMatrix_castLE_eq`).
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.IsotropicBasis")}`TauCeti.AntidiagonalSpecialOrthogonal.exists_basis_toMatrix_eq_formMatrix_castLE_eq`).
 -/
 
 public section
@@ -32,8 +37,8 @@ open Module Submodule
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   {ι : Type*} [Fintype ι] [DecidableEq ι] {B : BilinForm K V}
 
-/-- In dimension greater than `2n`, a hyperbolic family `e, f` of size `n` for a nondegenerate
-symmetric form has an anisotropic vector orthogonal to it, provided `2` is invertible. -/
+/-- In dimension greater than $`2n`, a hyperbolic family $`e, f` of size $`n` for a nondegenerate
+symmetric form has an anisotropic vector orthogonal to it, provided $`2` is invertible. -/
 theorem IsSymm.exists_orthogonal_apply_self_ne_zero [Invertible (2 : K)] (hB : B.IsSymm)
     (hnd : B.Nondegenerate) (e f : ι → V)
     (he : ∀ i j, B (e i) (e j) = 0) (hfe : ∀ i j, B (f i) (e j) = if i = j then 1 else 0)

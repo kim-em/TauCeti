@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Alternating.Basic
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Centered triangles
 
@@ -17,10 +19,13 @@ Two independent vectors together with the negative of their sum form an affine t
 If an alternating map is nonzero on the edge vectors, the vertices can be ordered to make
 its value positive.
 
-Adapted from `Mei/Geometry/Affine/Triangle/Basic.lean` in
+Adapted from [Mei/Geometry/Affine/Triangle/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Affine/Triangle/Basic.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

@@ -9,10 +9,12 @@ public import TauCeti.KnotTheory.PDCode.Alexander.Basic
 public import Mathlib.Algebra.Exact.Basic
 import Mathlib.RingTheory.Localization.Submodule
 
+set_option doc.verso true
+
 /-!
 # Removing the free summand of a diagram's Alexander module
 
-The augmentation sends every Wirtinger generator to `1`. Its kernel is independent of a
+The augmentation sends every Wirtinger generator to $`1`. Its kernel is independent of a
 base arc; choosing a generator splits the Alexander module as this kernel times the Laurent
 polynomial ring. The differences from that generator span the kernel and satisfy the same
 homogeneous crossing relations, with the chosen generator set to zero.
@@ -24,14 +26,15 @@ asserted here, and the construction applies to links as well as knots.
 
 ## References
 
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, Graduate Texts in Mathematics 57,
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, Graduate Texts in Mathematics 57,
   Springer (1977), Chapters VI–VII (augmentation and the Alexander matrix).
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Graduate Texts in Mathematics 175,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Graduate Texts in Mathematics 175,
   Springer (1997), Chapter 6.
 
-The augmentation uses `OrientedPDCode.alexanderLift`. The splitting uses Mathlib's
-`Function.Exact.splitSurjectiveEquiv`, and the Fitting-ideal shift uses
-`TauCeti.fittingIdeal_prod_add_finrank`.
+The augmentation uses
+{name (full := TauCeti.OrientedPDCode.alexanderLift)}`OrientedPDCode.alexanderLift`. The splitting
+uses Mathlib's {name}`Function.Exact.splitSurjectiveEquiv`, and the Fitting-ideal shift uses
+{name}`TauCeti.fittingIdeal_prod_add_finrank`.
 -/
 
 public section
@@ -199,7 +202,7 @@ theorem alexanderSplitting_fst (x : D.AlexanderModule) :
   exact (eq_sub_iff_add_eq.mpr h).trans (D.coe_alexanderReduction g₀ x).symm
 
 /-- The elementary ideals shifted by one are the Fitting ideals of the augmentation kernel,
-including for the empty diagram, where both ideals are `⊤`. -/
+including for the empty diagram, where both ideals are {lean}`(⊤ : Ideal ℤ[T;T⁻¹])`. -/
 theorem elementaryIdeal_succ_eq_fittingIdeal_reduced (k : ℕ) :
     D.elementaryIdeal (k + 1) = fittingIdeal ℤ[T;T⁻¹] D.ReducedAlexanderModule k := by
   classical

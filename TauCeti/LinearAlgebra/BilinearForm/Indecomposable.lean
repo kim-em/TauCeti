@@ -10,59 +10,63 @@ public import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic
 import Mathlib.LinearAlgebra.Finsupp.Span
 import Mathlib.RingTheory.Noetherian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eichler's theorem: the decomposition into indecomposable summands
 
 A positive definite integral lattice is an orthogonal sum of indecomposable sublattices in exactly
-one way. This file proves this for a reflexive bilinear form `B` on an arbitrary `ℤ`-module `M`
-whose values `B x x` on nonzero vectors are positive.
+one way. This file proves this for a reflexive bilinear form $`B` on an arbitrary
+$`\mathbb{Z}`-module $`M` whose values $`B(x, x)` on nonzero vectors are positive.
 
-A vector is *orthogonally irreducible* when it is nonzero and is not the sum of two nonzero
-vectors orthogonal to each other. Since `B (y + z) (y + z) = B y y + B z z` when `y` and `z` are
+A vector is _orthogonally irreducible_ when it is nonzero and is not the sum of two nonzero vectors
+orthogonal to each other. Since $`B(y + z, y + z) = B(y, y) + B(z, z)` when $`y` and $`z` are
 orthogonal, induction on the norm writes every vector as a sum of irreducible vectors. Join two
 irreducible vectors when they are not orthogonal; the spans of the connected components of this
-graph are the *orthogonal components* `LinearMap.BilinForm.orthComponents B`.
+graph are the _orthogonal components_ {forward}`LinearMap.BilinForm.orthComponents` of $`B`.
 
-An irreducible vector of `P ⊔ Q` with `P` and `Q` orthogonal lies in `P` or in `Q`, and two
-non-orthogonal irreducible vectors lie in the same summand. Hence each component of the graph
-lies in one summand of any orthogonal decomposition, which gives both the indecomposability of
-the orthogonal components and the uniqueness of the decomposition.
+An irreducible vector of $`P \sqcup Q` with $`P` and $`Q` orthogonal lies in $`P` or in $`Q`, and
+two non-orthogonal irreducible vectors lie in the same summand. Hence each component of the graph
+lies in one summand of any orthogonal decomposition, which gives both the indecomposability of the
+orthogonal components and the uniqueness of the decomposition.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.IsOrthIrreducible`: a nonzero vector that is not the sum of two nonzero
-  orthogonal vectors.
-* `LinearMap.BilinForm.IsOrthIndecomposable`: a nonzero submodule that is not the sum of two
-  nonzero orthogonal submodules.
-* `LinearMap.BilinForm.orthComponents`: the spans of the connected components of the
+* {forward}`LinearMap.BilinForm.IsOrthIrreducible`: a nonzero vector that is not the sum of two
+  nonzero orthogonal vectors.
+* {forward}`LinearMap.BilinForm.IsOrthIndecomposable`: a nonzero submodule that is not the sum of
+  two nonzero orthogonal submodules.
+* {forward}`LinearMap.BilinForm.orthComponents`: the spans of the connected components of the
   non-orthogonality graph on irreducible vectors.
 
 ## Main results
 
-* `LinearMap.BilinForm.span_setOf_isOrthIrreducible`: for a positive definite integral form the
-  irreducible vectors span.
-* `LinearMap.BilinForm.isOrthIndecomposable_of_mem_orthComponents`,
-  `LinearMap.BilinForm.pairwise_orthComponents` and `LinearMap.BilinForm.sSup_orthComponents`:
-  the orthogonal components are indecomposable, pairwise orthogonal, and span.
-* `LinearMap.BilinForm.eq_orthComponents_iff`: **Eichler's theorem**. A set of submodules is a
-  decomposition of `M` into pairwise orthogonal indecomposable submodules exactly when it is the
+* {forward}`LinearMap.BilinForm.span_setOf_isOrthIrreducible`: for a positive definite integral form
+  the irreducible vectors span.
+* {forward}`LinearMap.BilinForm.isOrthIndecomposable_of_mem_orthComponents`,
+  {forward}`LinearMap.BilinForm.pairwise_orthComponents` and
+  {forward}`LinearMap.BilinForm.sSup_orthComponents`: the orthogonal components are indecomposable,
+  pairwise orthogonal, and span.
+* {forward}`LinearMap.BilinForm.eq_orthComponents_iff`: *Eichler's theorem*. A set of submodules is
+  a decomposition of $`M` into pairwise orthogonal indecomposable submodules exactly when it is the
   set of orthogonal components.
-* `LinearMap.BilinForm.sSupIndep_orthComponents` and
-  `LinearMap.BilinForm.finite_orthComponents`: the sum is direct, and finite for a finitely
+* {forward}`LinearMap.BilinForm.sSupIndep_orthComponents` and
+  {forward}`LinearMap.BilinForm.finite_orthComponents`: the sum is direct, and finite for a finitely
   generated module.
-* `LinearMap.BilinForm.IsOrthIndecomposable.map`: an injective map carrying one form to another
-  preserves orthogonal indecomposability.
-* `LinearMap.BilinForm.isOrthIndecomposable_top_of_connected`: a module spanned by irreducible
-  vectors whose non-orthogonality graph is connected is indecomposable.
-* `LinearMap.BilinForm.IsometryEquiv.image_map_orthComponents`: an isometry carries the orthogonal
-  components onto the orthogonal components.
+* {forward}`LinearMap.BilinForm.IsOrthIndecomposable.map`: an injective map carrying one form to
+  another preserves orthogonal indecomposability.
+* {forward}`LinearMap.BilinForm.isOrthIndecomposable_top_of_connected`: a module spanned by
+  irreducible vectors whose non-orthogonality graph is connected is indecomposable.
+* {forward}`LinearMap.BilinForm.IsometryEquiv.image_map_orthComponents`: an isometry carries the
+  orthogonal components onto the orthogonal components.
 
 ## References
 
-* M. Eichler, *Note zur Theorie der Kristallgitter*, Math. Ann. 125 (1952), 51–55.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, 105:1.
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Chapter II, Theorem 6.4.
+* M. Eichler, _Note zur Theorie der Kristallgitter_, Math. Ann. 125 (1952), 51–55.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, 105:1.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Chapter II, Theorem 6.4.
 -/
 
 public section
@@ -73,13 +77,13 @@ namespace LinearMap.BilinForm
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] (B : LinearMap.BilinForm R M)
 
-/-- A vector is *orthogonally irreducible* for `B` when it is nonzero and is not the sum of two
-nonzero vectors `y`, `z` with `B y z = 0`. -/
+/-- A vector is _orthogonally irreducible_ for {lean}`B` when it is nonzero and is not the sum of
+two nonzero vectors $`y`, $`z` with $`B(y, z) = 0`. -/
 def IsOrthIrreducible (x : M) : Prop :=
   x ≠ 0 ∧ ∀ y z, y + z = x → B y z = 0 → y = 0 ∨ z = 0
 
-/-- A submodule is *orthogonally indecomposable* for `B` when it is nonzero and is not the sum of
-two nonzero submodules orthogonal to each other. -/
+/-- A submodule is _orthogonally indecomposable_ for {lean}`B` when it is nonzero and is not the sum
+of two nonzero submodules orthogonal to each other. -/
 def IsOrthIndecomposable (N : Submodule R M) : Prop :=
   N ≠ ⊥ ∧ ∀ P Q : Submodule R M, P ≤ B.orthogonal Q → P ⊔ Q = N → P = ⊥ ∨ Q = ⊥
 
@@ -88,10 +92,10 @@ orthogonal. -/
 private def orthIrreducibleGraph : SimpleGraph {x : M // B.IsOrthIrreducible x} :=
   SimpleGraph.fromRel fun x y ↦ B x y ≠ 0
 
-/-- The *orthogonal components* of `B`: the spans of the connected components of the graph on
+/-- The _orthogonal components_ of {lean}`B`: the spans of the connected components of the graph on
 orthogonally irreducible vectors in which two vectors are joined when they are not orthogonal.
 For a positive definite integral form these are the summands of the unique decomposition into
-orthogonally indecomposable submodules (`LinearMap.BilinForm.eq_orthComponents_iff`). -/
+orthogonally indecomposable submodules ({forward}`LinearMap.BilinForm.eq_orthComponents_iff`). -/
 def orthComponents : Set (Submodule R M) :=
   Set.range fun c : (orthIrreducibleGraph B).ConnectedComponent ↦
     span R (Subtype.val '' c.supp)
@@ -109,8 +113,8 @@ theorem isOrthIndecomposable_iff {N : Submodule R M} :
       N ≠ ⊥ ∧ ∀ P Q : Submodule R M, P ≤ B.orthogonal Q → P ⊔ Q = N → P = ⊥ ∨ Q = ⊥ :=
   Iff.rfl
 
-/-- An injective linear map carrying `B` to `B'` carries an orthogonally indecomposable submodule
-to an orthogonally indecomposable submodule. -/
+/-- An injective linear map carrying {lean}`B` to {lean}`B'` carries an orthogonally indecomposable
+submodule to an orthogonally indecomposable submodule. -/
 theorem IsOrthIndecomposable.map {M' : Type*} [AddCommMonoid M'] [Module R M']
     {B' : LinearMap.BilinForm R M'} {f : M →ₗ[R] M'} (hf : Function.Injective f)
     (hfB : ∀ x y, B' (f x) (f y) = B x y) {N : Submodule R M} (hN : B.IsOrthIndecomposable N) :
@@ -135,8 +139,8 @@ theorem IsOrthIndecomposable.map {M' : Type*} [AddCommMonoid M'] [Module R M']
 theorem IsOrthIrreducible.ne_zero {x : M} (hx : B.IsOrthIrreducible x) : x ≠ 0 :=
   hx.1
 
-/-- An orthogonally irreducible vector of `P ⊔ Q`, where `P` is orthogonal to `Q`, lies in `P`
-or in `Q`. -/
+/-- An orthogonally irreducible vector of $`P \sqcup Q`, where {lean}`P` is orthogonal to {lean}`Q`,
+lies in {lean}`P` or in {lean}`Q`. -/
 theorem IsOrthIrreducible.mem_or_mem_of_mem_sup {x : M} (hx : B.IsOrthIrreducible x)
     {P Q : Submodule R M} (hPQ : P ≤ B.orthogonal Q) (h : x ∈ P ⊔ Q) : x ∈ P ∨ x ∈ Q := by
   obtain ⟨y, hy, z, hz, rfl⟩ := mem_sup.mp h
@@ -145,7 +149,7 @@ theorem IsOrthIrreducible.mem_or_mem_of_mem_sup {x : M} (hx : B.IsOrthIrreducibl
   · simpa using Or.inr hz
 
 /-- An orthogonally irreducible vector lies in a member of every family of pairwise orthogonal
-submodules spanning `M`. -/
+submodules spanning {lean}`M`. -/
 theorem IsOrthIrreducible.exists_mem_of_sSup_eq_top {x : M} (hx : B.IsOrthIrreducible x)
     {S : Set (Submodule R M)} (hS : S.Pairwise fun N N' ↦ N ≤ B.orthogonal N')
     (htop : sSup S = ⊤) : ∃ N ∈ S, x ∈ N := by
@@ -201,8 +205,8 @@ theorem finite_orthComponents [IsNoetherian R M] (hani : B.toQuadraticMap.Anisot
     B.orthComponents.Finite :=
   WellFoundedGT.finite_of_sSupIndep (sSupIndep_orthComponents hani)
 
-/-- Within a connected component whose vertices all lie in `P` or in `Q`, with no edge from `P`
-to `Q`, every vertex lies in the summand containing a given one. -/
+/-- Within a connected component whose vertices all lie in {lean}`P` or in {lean}`Q`, with no edge
+from {lean}`P` to {lean}`Q`, every vertex lies in the summand containing a given one. -/
 private theorem forall_mem_of_mem {c : (orthIrreducibleGraph B).ConnectedComponent}
     {P Q : Submodule R M} (hmem : ∀ u ∈ c.supp, (u : M) ∈ P ∨ (u : M) ∈ Q)
     (hadj : ∀ u v : {x : M // B.IsOrthIrreducible x}, (u : M) ∈ P → (v : M) ∈ Q →
@@ -249,10 +253,10 @@ theorem isOrthIndecomposable_of_mem_orthComponents (hB : B.IsRefl)
     have hPQ' : P ≤ Q := (le_sup_left.trans hsup.le).trans hle
     exact Or.inl <| eq_bot_of_le_orthogonal hani <| hPQ.trans (orthogonal_le hPQ')
 
-/-- **A form spanned by a connected family of irreducible vectors is indecomposable.** Let `B` be
-reflexive and anisotropic, and let the orthogonally irreducible vectors `v i` span `M`. If the graph
-joining `i` and `j` when `B (v i) (v j) ≠ 0` is connected, then `M` is orthogonally
-indecomposable. -/
+/-- *A form spanned by a connected family of irreducible vectors is indecomposable.* Let {lean}`B`
+be reflexive and anisotropic, and let the orthogonally irreducible vectors $`v(i)` span {lean}`M`.
+If the graph joining $`i` and $`j` when $`B(v(i), v(j)) \ne 0` is connected, then {lean}`M` is
+orthogonally indecomposable. -/
 theorem isOrthIndecomposable_top_of_connected (hB : B.IsRefl)
     (hani : B.toQuadraticMap.Anisotropic) {ι : Type*} {v : ι → M}
     (hv : ∀ i, B.IsOrthIrreducible (v i)) (hspan : span R (Set.range v) = ⊤)
@@ -338,7 +342,7 @@ private theorem span_setOf_isOrthIrreducible_and_mem (hB : B.IsRefl)
   simpa [hb0] using ha
 
 /-- In a decomposition into pairwise orthogonal indecomposable submodules, the member containing
-an irreducible vector `u` is the span of the connected component of `u`. -/
+an irreducible vector {lean}`u` is the span of the connected component of {lean}`u`. -/
 private theorem eq_span_supp (hB : B.IsRefl) (hpos : B.toQuadraticMap.PosDef)
     {S : Set (Submodule ℤ M)} (hind : ∀ N ∈ S, B.IsOrthIndecomposable N)
     (hS : S.Pairwise fun N N' ↦ N ≤ B.orthogonal N') (htop : sSup S = ⊤) {N : Submodule ℤ M}
@@ -375,9 +379,10 @@ private theorem eq_span_supp (hB : B.IsRefl) (hpos : B.toQuadraticMap.PosDef)
   · exact absurd ((mem_bot ℤ).mp (h ▸ subset_span
       ⟨u, SimpleGraph.ConnectedComponent.connectedComponentMk_mem, rfl⟩)) u.property.ne_zero
 
-/-- **Eichler's theorem.** For a reflexive positive definite integral form, a set of submodules
-consists of pairwise orthogonal orthogonally indecomposable submodules spanning `M` exactly when
-it is the set of orthogonal components. In particular such a decomposition exists and is unique. -/
+/-- *Eichler's theorem.* For a reflexive positive definite integral form, a set of submodules
+consists of pairwise orthogonal orthogonally indecomposable submodules spanning {lean}`M` exactly
+when it is the set of orthogonal components. In particular such a decomposition exists and is
+unique. -/
 theorem eq_orthComponents_iff (hB : B.IsRefl) (hpos : B.toQuadraticMap.PosDef)
     {S : Set (Submodule ℤ M)} :
     S = B.orthComponents ↔ (∀ N ∈ S, B.IsOrthIndecomposable N) ∧
@@ -398,17 +403,17 @@ theorem eq_orthComponents_iff (hB : B.IsRefl) (hpos : B.toQuadraticMap.PosDef)
     rw [eq_span_supp hB hpos hind hS htop hN hu] at hN
     exact hN
 
-/-- For a reflexive positive definite integral form, `M` is orthogonally indecomposable exactly
-when it is its only orthogonal component. -/
+/-- For a reflexive positive definite integral form, {lean}`M` is orthogonally indecomposable
+exactly when it is its only orthogonal component. -/
 theorem isOrthIndecomposable_top_iff (hB : B.IsRefl) (hpos : B.toQuadraticMap.PosDef) :
     B.IsOrthIndecomposable ⊤ ↔ B.orthComponents = {⊤} := by
   refine ⟨fun h ↦ ((eq_orthComponents_iff hB hpos).mpr ?_).symm, fun h ↦
     isOrthIndecomposable_of_mem_orthComponents hB hpos.anisotropic (h ▸ Set.mem_singleton ⊤)⟩
   exact ⟨fun N hN ↦ (Set.mem_singleton_iff.mp hN) ▸ h, Set.pairwise_singleton _ _, sSup_singleton⟩
 
-/-- **An isometry permutes the orthogonal components.** For a reflexive positive definite integral
-form `B`, an isometric equivalence from `B` to `B'` carries the orthogonal components of `B` onto
-those of `B'`. -/
+/-- *An isometry permutes the orthogonal components.* For a reflexive positive definite integral
+form {lean}`B`, an isometric equivalence from {lean}`B` to {lean}`B'` carries the orthogonal
+components of {lean}`B` onto those of {lean}`B'`. -/
 theorem IsometryEquiv.image_map_orthComponents {M' : Type*} [AddCommGroup M']
     {B' : LinearMap.BilinForm ℤ M'} (hB : B.IsRefl) (hpos : B.toQuadraticMap.PosDef)
     (e : B.IsometryEquiv B') :

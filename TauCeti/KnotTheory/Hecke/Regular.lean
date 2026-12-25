@@ -10,63 +10,80 @@ public import TauCeti.KnotTheory.Burau.Skein
 public import TauCeti.KnotTheory.Hecke.Homfly
 import TauCeti.RingTheory.Localization.Away.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of the normalized Ocneanu braid trace across zero-factor specializations
 
-For a unit `q : Rˣ` with `u = q - q⁻¹ : Rˣ` and a generic writhe unit `l`, normalizing the Ocneanu
-trace requires strand-number factor `C = (l⁻¹ - l) * u⁻¹` and Markov parameter
-`z = u * ((l⁻¹ - l) * l)⁻¹`. At the two zero-factor specializations `l = 1` and `l = -1`, the
-strand factor `C` vanishes and the parameter `z` has a pole, while their product `C * z = l⁻¹`
-remains regular.
+For a unit $`q : R^x` with $`u = q - q^{-1} : R^x` and a generic writhe unit $`l`, normalizing the
+Ocneanu trace requires strand-number factor $`C = (l^{-1} - l) \cdot u^{-1}` and Markov parameter
+$`z = u \cdot ((l^{-1} - l) \cdot l)^{-1}`. At the two zero-factor specializations $`l = 1` and
+$`l = -1`, the strand factor $`C` vanishes and the parameter $`z` has a pole, while their product
+$`C \cdot z = l^{-1}` remains regular.
 
-Over every commutative ring `R`, `T (-1) - T 1` is regular (`LaurentPolynomial.isRegular_T_sub_T`),
-so `LaurentPolynomial R` embeds injectively into
-`Localization.Away (T (-1) - T 1 : LaurentPolynomial R)`
-(`IsLocalization.Away.injective_iff_isRegular`). Pole cancellation on each finite stage of
-`InfiniteTypeAHeckeAlgebra` (`TauCeti.InfiniteTypeAHeckeAlgebra.pow_mul_ocneanuTrace_map_mem`) shows
-that the generic normalized Ocneanu braid trace `MarkovBraid.heckeUniversalTrace` equals the image
-of a unique Laurent polynomial `MarkovBraid.heckeRegularExtension` in `LaurentPolynomial R`.
+Over every commutative ring $`R`, $`T(-1) - T(1)` is regular
+({name}`LaurentPolynomial.isRegular_T_sub_T`), so {name}`LaurentPolynomial` over $`R` embeds
+injectively into {name}`Localization.Away` at $`T(-1) - T(1)` in the {name}`LaurentPolynomial` ring
+over $`R` ({name}`IsLocalization.Away.injective_iff_isRegular`). Pole cancellation on each finite
+stage of {forward_lean (ns := TauCeti.MarkovBraid)}`InfiniteTypeAHeckeAlgebra`
+({name}`TauCeti.InfiniteTypeAHeckeAlgebra.pow_mul_ocneanuTrace_map_mem`) shows that the generic
+normalized Ocneanu braid trace
+{forward (full := TauCeti.MarkovBraid.heckeUniversalTrace)}`MarkovBraid.heckeUniversalTrace` equals
+the image of a unique Laurent polynomial
+{forward (full := TauCeti.MarkovBraid.heckeRegularExtension)}`MarkovBraid.heckeRegularExtension` in
+{name}`LaurentPolynomial` over $`R`.
 
-Evaluating `heckeRegularExtension` at any writhe unit `l₀ : Rˣ` satisfies the evaluated
-strand-inclusion and skein relations (`MarkovBraid.eval₂_heckeRegularExtension_strandIncl` and
-`MarkovBraid.eval₂_heckeRegularExtension_skein`), and recovers `MarkovBraid.heckeTrace` for any
-normalized Markov trace over `R` (`MarkovBraid.eval₂_heckeRegularExtension_eq_heckeTrace`).
-Specializing to `l₀ = 1` or `l₀ = -1` kills added uncrossed strands (split unknot components) and
-recovers `MarkovBraid.normalizedBurauAlexander`
-(`MarkovBraid.eval₂_one_heckeRegularExtension_eq_normalizedBurauAlexander` and
-`MarkovBraid.eval₂_neg_one_heckeRegularExtension_eq_normalizedBurauAlexander`).
+Evaluating {forward (full := TauCeti.MarkovBraid.heckeRegularExtension)}`heckeRegularExtension` at
+any writhe unit $`l_0 : R^x` satisfies the evaluated strand-inclusion and skein relations
+({forward (full := TauCeti.MarkovBraid.eval₂_heckeRegularExtension_strandIncl)}`MarkovBraid.eval₂_heckeRegularExtension_strandIncl`
+and
+{forward (full := TauCeti.MarkovBraid.eval₂_heckeRegularExtension_skein)}`MarkovBraid.eval₂_heckeRegularExtension_skein`),
+and recovers {name (full := TauCeti.MarkovBraid.heckeTrace)}`MarkovBraid.heckeTrace` for any
+normalized Markov trace over $`R`
+({forward (full := TauCeti.MarkovBraid.eval₂_heckeRegularExtension_eq_heckeTrace)}`MarkovBraid.eval₂_heckeRegularExtension_eq_heckeTrace`).
+Specializing to $`l_0 = 1` or $`l_0 = -1` kills added uncrossed strands (split unknot components)
+and recovers
+{name (full := TauCeti.MarkovBraid.normalizedBurauAlexander)}`MarkovBraid.normalizedBurauAlexander`
+({forward (full := TauCeti.MarkovBraid.eval₂_one_heckeRegularExtension_eq_normalizedBurauAlexander)}`MarkovBraid.eval₂_one_heckeRegularExtension_eq_normalizedBurauAlexander`
+and
+{forward (full := TauCeti.MarkovBraid.eval₂_neg_one_heckeRegularExtension_eq_normalizedBurauAlexander)}`MarkovBraid.eval₂_neg_one_heckeRegularExtension_eq_normalizedBurauAlexander`).
 
 ## Main definitions
 
-* `TauCeti.MarkovBraid.heckeUniversalTrace`: the normalized Ocneanu braid trace at the generic
-  writhe parameter in `Localization.Away (T (-1) - T 1 : LaurentPolynomial R)`.
-* `TauCeti.MarkovBraid.heckeRegularExtension`: the unique regular Laurent polynomial in
-  `LaurentPolynomial R` extending `heckeUniversalTrace` across `T (-1) - T 1 = 0`.
+* {forward}`TauCeti.MarkovBraid.heckeUniversalTrace`: the normalized Ocneanu braid trace at the
+  generic writhe parameter in {name}`Localization.Away` at $`T(-1) - T(1)` in
+  {name}`LaurentPolynomial` over $`R`.
+* {forward}`TauCeti.MarkovBraid.heckeRegularExtension`: the unique regular Laurent polynomial in
+  {name}`LaurentPolynomial` over $`R` extending
+  {forward (full := TauCeti.MarkovBraid.heckeUniversalTrace)}`heckeUniversalTrace` across
+  $`T(-1) - T(1) = 0`.
 
 ## Main results
 
-* `TauCeti.localizationAway_T_sub_T_mul_mul_eq_one` and
-  `TauCeti.localizationAway_T_sub_T_mul_inv_mul_sub_eq_one`: the positive and negative Markov
-  stabilization identities for the universal localization parameters.
-* `TauCeti.MarkovBraid.existsUnique_algebraMap_eq_heckeUniversalTrace`: existence and uniqueness of
-  the regular Laurent polynomial extension across `l = ±1` over any commutative ring.
-* `TauCeti.MarkovBraid.eval₂_heckeRegularExtension_strandIncl`,
-  `TauCeti.MarkovBraid.eval₂_heckeRegularExtension_skein`, and
-  `TauCeti.MarkovBraid.eval₂_heckeRegularExtension_eq_heckeTrace`: strand-inclusion, skein, and
-  universal specialization relations at an arbitrary writhe unit `l₀ : Rˣ`.
-* `TauCeti.MarkovBraid.eval₂_one_heckeRegularExtension_eq_normalizedBurauAlexander`,
-  `TauCeti.MarkovBraid.eval₂_neg_one_heckeRegularExtension_skein`, and
-  `TauCeti.MarkovBraid.eval₂_neg_one_heckeRegularExtension_eq_normalizedBurauAlexander`: evaluations
-  at the two zero-factor specializations `l = 1` and `l = -1`.
+* {forward}`TauCeti.localizationAway_T_sub_T_mul_mul_eq_one` and
+  {forward}`TauCeti.localizationAway_T_sub_T_mul_inv_mul_sub_eq_one`: the positive and negative
+  Markov stabilization identities for the universal localization parameters.
+* {forward}`TauCeti.MarkovBraid.existsUnique_algebraMap_eq_heckeUniversalTrace`: existence and
+  uniqueness of the regular Laurent polynomial extension across $`l = \pm1` over any commutative
+  ring.
+* {forward}`TauCeti.MarkovBraid.eval₂_heckeRegularExtension_strandIncl`,
+  {forward}`TauCeti.MarkovBraid.eval₂_heckeRegularExtension_skein`, and
+  {forward}`TauCeti.MarkovBraid.eval₂_heckeRegularExtension_eq_heckeTrace`: strand-inclusion, skein,
+  and universal specialization relations at an arbitrary writhe unit $`l_0 : R^x`.
+* {forward}`TauCeti.MarkovBraid.eval₂_one_heckeRegularExtension_eq_normalizedBurauAlexander`,
+  {forward}`TauCeti.MarkovBraid.eval₂_neg_one_heckeRegularExtension_skein`, and
+  {forward}`TauCeti.MarkovBraid.eval₂_neg_one_heckeRegularExtension_eq_normalizedBurauAlexander`:
+  evaluations at the two zero-factor specializations $`l = 1` and $`l = -1`.
 
 ## References
 
 * P. Freyd, D. Yetter, J. Hoste, W. B. R. Lickorish, K. Millett, A. Ocneanu, *A new polynomial
   invariant of knots and links*, Bull. Amer. Math. Soc. 12 (1985), 239–246.
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Sections 5–6.
-* C. Kassel and V. Turaev, *Braid Groups*, Springer GTM 247 (2008), Section 4.2.
+* C. Kassel and V. Turaev, _Braid Groups_, Springer GTM 247 (2008), Section 4.2.
 -/
 
 public noncomputable section
@@ -80,21 +97,23 @@ variable {R : Type*} [CommRing R]
 
 section LocalizationSetup
 
-/-- The localization of `LaurentPolynomial R` away from the generic zero-factor element
-`T (-1) - T 1`. -/
+/-- The localization of {lean}`LaurentPolynomial R` away from the generic zero-factor element
+{lean}`(LaurentPolynomial.T (-1) - LaurentPolynomial.T 1 : LaurentPolynomial R)`. -/
 private abbrev Away (R : Type*) [CommRing R] : Type _ :=
   Localization.Away (T (-1) - T 1 : LaurentPolynomial R)
 
-/-- A base-ring unit `q : Rˣ` mapped into `(Away R)ˣ`. -/
+/-- A base-ring unit $`q : R^x` mapped into {lean}`(Away R)ˣ`. -/
 private abbrev scalarUnit (q : Rˣ) : (Away R)ˣ :=
   Units.map (algebraMap R (Away R) : R →* Away R) q
 
-/-- The generic writhe unit `T 1` mapped into `(Away R)ˣ`. -/
+/-- The generic writhe unit {lean}`(T 1 : LaurentPolynomial R)` mapped into {lean}`(Away R)ˣ`. -/
 private abbrev writheUnit (R : Type*) [CommRing R] : (Away R)ˣ :=
   Units.map (algebraMap (LaurentPolynomial R) (Away R) : LaurentPolynomial R →* Away R)
     (genericUnit R)
 
-/-- The inverted Laurent-monomial difference `T (-1) - T 1` as a unit of `Away R`. -/
+/-- The inverted Laurent-monomial difference
+{lean}`(LaurentPolynomial.T (-1) - LaurentPolynomial.T 1 : LaurentPolynomial R)` as a unit of
+{lean}`Away R`. -/
 private noncomputable abbrev diffUnit (R : Type*) [CommRing R] : (Away R)ˣ :=
   (IsLocalization.Away.algebraMap_isUnit (T (-1) - T 1 : LaurentPolynomial R)).unit
 
@@ -148,8 +167,8 @@ private theorem strandFactor_mul_param (u : Rˣ) :
 
 end LocalizationSetup
 
-/-- Positive Markov stabilization identity `C * l * z = 1` for the generic normalization parameters
-in `Localization.Away (T (-1) - T 1 : LaurentPolynomial R)`. -/
+/-- Positive Markov stabilization identity $`C \cdot l \cdot z = 1` for the generic normalization
+parameters in {lean}`Localization.Away (T (-1) - T 1 : LaurentPolynomial R)`. -/
 theorem localizationAway_T_sub_T_mul_mul_eq_one (u : Rˣ) :
     let s : LaurentPolynomial R := T (-1) - T 1
     let S := Localization.Away s
@@ -165,9 +184,9 @@ theorem localizationAway_T_sub_T_mul_mul_eq_one (u : Rˣ) :
   rw [← Units.val_mul, ← Units.val_mul]
   exact (congrArg Units.val hmul).trans Units.val_one
 
-/-- Negative Markov stabilization identity `C * l⁻¹ * (z - (q - q⁻¹)) = 1` for the generic
-normalization parameters in `Localization.Away (T (-1) - T 1 : LaurentPolynomial R)` when
-`u = q - q⁻¹`. -/
+/-- Negative Markov stabilization identity $`C \cdot l^{-1} \cdot (z - (q - q^{-1})) = 1` for the
+generic normalization parameters in {lean}`Localization.Away (T (-1) - T 1 : LaurentPolynomial R)`
+when $`u = q - q^{-1}`. -/
 theorem localizationAway_T_sub_T_mul_inv_mul_sub_eq_one {q u : Rˣ}
     (hu : (u : R) = (q : R) - ↑q⁻¹) :
     let s : LaurentPolynomial R := T (-1) - T 1
@@ -202,17 +221,17 @@ namespace MarkovBraid
 
 open KnotTheory BraidGroup
 
-/-- The normalized Ocneanu braid trace at the generic writhe unit `l = T 1` inside
-`Localization.Away (T (-1) - T 1 : LaurentPolynomial R)`, where the strand factor
-`C = (T (-1) - T 1) * u⁻¹` is invertible and the Ocneanu parameter is
-`z = u * ((T (-1) - T 1) * T 1)⁻¹`. -/
+/-- The normalized Ocneanu braid trace at the generic writhe unit $`l = T(1)` inside
+{lean}`Localization.Away (T (-1) - T 1 : LaurentPolynomial R)`, where the strand factor
+$`C = (T(-1) - T(1)) \cdot u^{-1}` is invertible and the Ocneanu parameter is
+$`z = u \cdot ((T(-1) - T(1)) \cdot T(1))^{-1}`. -/
 def heckeUniversalTrace (β : MarkovBraid) (q u : Rˣ) :
     Localization.Away (T (-1) - T 1 : LaurentPolynomial R) :=
   β.heckeTrace
     (ocneanuTrace (Away R) (scalarUnit q) ↑(scalarUnit u * (diffUnit R * writheUnit R)⁻¹))
     ↑(diffUnit R * (scalarUnit u)⁻¹) (writheUnit R)
 
-/-- Unfolding formula for `MarkovBraid.heckeUniversalTrace`. -/
+/-- Unfolding formula for {name}`MarkovBraid.heckeUniversalTrace`. -/
 theorem heckeUniversalTrace_def (β : MarkovBraid) (q u : Rˣ) :
     β.heckeUniversalTrace q u =
       let s : LaurentPolynomial R := T (-1) - T 1
@@ -224,8 +243,9 @@ theorem heckeUniversalTrace_def (β : MarkovBraid) (q u : Rˣ) :
       let vS : Sˣ := (IsLocalization.Away.algebraMap_isUnit s).unit
       β.heckeTrace (ocneanuTrace S qS ↑(uS * (vS * lS)⁻¹)) ↑(vS * uS⁻¹) lS := (rfl)
 
-/-- Over every commutative ring `R`, `β.heckeUniversalTrace q u` lies in the image of
-`LaurentPolynomial R` inside `Localization.Away (T (-1) - T 1)`. -/
+/-- Over every commutative ring {lean}`R`, {lean}`β.heckeUniversalTrace q u` lies in the image of
+{lean}`LaurentPolynomial R` inside {lean}`Localization.Away (T (-1) - T 1 : LaurentPolynomial R)`.
+-/
 private theorem exists_algebraMap_eq_heckeUniversalTrace (β : MarkovBraid) (q u : Rˣ) :
     ∃ P : LaurentPolynomial R,
       algebraMap (LaurentPolynomial R)
@@ -250,14 +270,15 @@ private theorem exists_algebraMap_eq_heckeUniversalTrace (β : MarkovBraid) (q u
   rw [map_mul, hP, ← coe_writheUnit_zpow, heckeUniversalTrace, heckeTrace_def]
   ring
 
-/-- The unique regular Laurent polynomial in `LaurentPolynomial R` extending
-`MarkovBraid.heckeUniversalTrace` across the zero-factor locus `T (-1) - T 1 = 0`. -/
+/-- The unique regular Laurent polynomial in {lean}`LaurentPolynomial R` extending
+{name}`MarkovBraid.heckeUniversalTrace` across the zero-factor locus
+{lean}`(LaurentPolynomial.T (-1) - LaurentPolynomial.T 1 : LaurentPolynomial R) = 0`. -/
 def heckeRegularExtension (β : MarkovBraid) (q u : Rˣ) : LaurentPolynomial R :=
   (exists_algebraMap_eq_heckeUniversalTrace β q u).choose
 
-/-- **Regularity of the generic normalized Ocneanu trace across `l = ±1`.** Inside
-`Localization.Away (T (-1) - T 1 : LaurentPolynomial R)`, `β.heckeUniversalTrace q u` equals the
-image of `β.heckeRegularExtension q u` over every commutative ring `R`. -/
+/-- *Regularity of the generic normalized Ocneanu trace across $`l = \pm1`.* Inside
+{lean}`Localization.Away (T (-1) - T 1 : LaurentPolynomial R)`, {lean}`β.heckeUniversalTrace q u`
+equals the image of {lean}`β.heckeRegularExtension q u` over every commutative ring {lean}`R`. -/
 @[simp]
 theorem algebraMap_heckeRegularExtension (β : MarkovBraid) (q u : Rˣ) :
     algebraMap (LaurentPolynomial R)
@@ -266,9 +287,9 @@ theorem algebraMap_heckeRegularExtension (β : MarkovBraid) (q u : Rˣ) :
       β.heckeUniversalTrace q u :=
   (exists_algebraMap_eq_heckeUniversalTrace β q u).choose_spec
 
-/-- Any Laurent polynomial in `LaurentPolynomial R` whose image in
-`Localization.Away (T (-1) - T 1)` agrees with `β.heckeUniversalTrace q u` equals
-`β.heckeRegularExtension q u`. -/
+/-- Any Laurent polynomial in {lean}`LaurentPolynomial R` whose image in
+{lean}`Localization.Away (T (-1) - T 1 : LaurentPolynomial R)` agrees with
+{lean}`β.heckeUniversalTrace q u` equals {lean}`β.heckeRegularExtension q u`. -/
 theorem eq_heckeRegularExtension_of_algebraMap_eq {β : MarkovBraid} {q u : Rˣ}
     {P : LaurentPolynomial R}
     (hP : algebraMap (LaurentPolynomial R)
@@ -279,8 +300,10 @@ theorem eq_heckeRegularExtension_of_algebraMap_eq {β : MarkovBraid} {q u : Rˣ}
     (isRegular_T_sub_T (by decide : (-1 : ℤ) ≠ 1))
     (hP.trans (β.algebraMap_heckeRegularExtension q u).symm)
 
-/-- **Existence and uniqueness of the regular Laurent polynomial extension** of the generic
-normalized Ocneanu braid trace across `T (-1) - T 1 = 0`, over every commutative ring `R`. -/
+/-- *Existence and uniqueness of the regular Laurent polynomial extension* of the generic normalized
+Ocneanu braid trace across
+{lean}`(LaurentPolynomial.T (-1) - LaurentPolynomial.T 1 : LaurentPolynomial R) = 0`, over every
+commutative ring {lean}`R`. -/
 theorem existsUnique_algebraMap_eq_heckeUniversalTrace (β : MarkovBraid) (q u : Rˣ) :
     ∃! P : LaurentPolynomial R,
       algebraMap (LaurentPolynomial R)
@@ -289,8 +312,8 @@ theorem existsUnique_algebraMap_eq_heckeUniversalTrace (β : MarkovBraid) (q u :
   ⟨β.heckeRegularExtension q u, β.algebraMap_heckeRegularExtension q u,
     fun _ hP ↦ eq_heckeRegularExtension_of_algebraMap_eq hP⟩
 
-/-- On the `(n + 1)`-strand identity braid, `heckeRegularExtension` is
-`((T (-1) - T 1) * C ↑u⁻¹) ^ n`. -/
+/-- On the $`(n + 1)`-strand identity braid, {name}`heckeRegularExtension` is
+{lean}`((T (-1) - T 1) * C (↑u⁻¹ : R)) ^ n`. -/
 @[simp]
 theorem heckeRegularExtension_one (q u : Rˣ) (n : ℕ) :
     heckeRegularExtension ⟨n, 1⟩ q u = ((T (-1) - T 1) * C (↑u⁻¹ : R)) ^ n := by
@@ -299,7 +322,7 @@ theorem heckeRegularExtension_one (q u : Rˣ) (n : ℕ) :
   rw [map_pow, algebraMap_strandFactor, heckeUniversalTrace]
   exact (heckeTrace_one (isMarkovTrace_ocneanuTrace _).map_one _ _).symm
 
-/-- On a one-strand braid, `heckeRegularExtension` is `1`. -/
+/-- On a one-strand braid, {name}`heckeRegularExtension` is $`1`. -/
 @[simp]
 theorem heckeRegularExtension_one_strand (q u : Rˣ) (b : BraidGroup 1) :
     heckeRegularExtension ⟨0, b⟩ q u = 1 := by
@@ -308,7 +331,8 @@ theorem heckeRegularExtension_one_strand (q u : Rˣ) (b : BraidGroup 1) :
   rw [map_one, heckeUniversalTrace]
   exact (heckeTrace_one_strand (isMarkovTrace_ocneanuTrace _).map_one _ _ b).symm
 
-/-- Adding an uncrossed strand multiplies `heckeRegularExtension` by `(T (-1) - T 1) * C ↑u⁻¹`. -/
+/-- Adding an uncrossed strand multiplies {name}`heckeRegularExtension` by
+{lean}`(T (-1) - T 1) * C (↑u⁻¹ : R)`. -/
 @[simp]
 theorem heckeRegularExtension_strandIncl (q u : Rˣ) {n : ℕ} (b : BraidGroup (n + 1)) :
     heckeRegularExtension ⟨n + 1, strandIncl b⟩ q u =
@@ -319,7 +343,7 @@ theorem heckeRegularExtension_strandIncl (q u : Rˣ) {n : ℕ} (b : BraidGroup (
     heckeUniversalTrace, heckeUniversalTrace]
   exact ((ocneanuTrace (Away R) _ _).heckeTrace_strandIncl _ _ b).symm
 
-/-- Skein relation of `heckeRegularExtension` in `LaurentPolynomial R`. -/
+/-- Skein relation of {name}`heckeRegularExtension` in {lean}`LaurentPolynomial R`. -/
 theorem heckeRegularExtension_skein (q u : Rˣ) {n : ℕ} (b c : BraidGroup (n + 1)) (i : Fin n) :
     T (-1) * heckeRegularExtension ⟨n, b * sigma (n := n + 1) i * c⟩ q u -
         T 1 * heckeRegularExtension ⟨n, b * (sigma (n := n + 1) i)⁻¹ * c⟩ q u =
@@ -333,7 +357,9 @@ theorem heckeRegularExtension_skein (q u : Rˣ) {n : ℕ} (b c : BraidGroup (n +
 
 end MarkovBraid
 
-/-- Markov-equivalent braids have equal `heckeUniversalTrace` when `u = q - q⁻¹`. -/
+/-- Markov-equivalent braids have equal
+{name (full := TauCeti.MarkovBraid.heckeUniversalTrace)}`heckeUniversalTrace` when
+$`u = q - q^{-1}`. -/
 theorem MarkovEquiv.heckeUniversalTrace_eq {β γ : MarkovBraid} (h : MarkovEquiv β γ)
     {q u : Rˣ} (hu : (u : R) = (q : R) - ↑q⁻¹) :
     β.heckeUniversalTrace q u = γ.heckeUniversalTrace q u := by
@@ -342,8 +368,9 @@ theorem MarkovEquiv.heckeUniversalTrace_eq {β γ : MarkovBraid} (h : MarkovEqui
     (localizationAway_T_sub_T_mul_mul_eq_one u)
     (localizationAway_T_sub_T_mul_inv_mul_sub_eq_one hu)
 
-/-- Markov-equivalent braids have equal `heckeRegularExtension` over any commutative ring when
-`u = q - q⁻¹`. -/
+/-- Markov-equivalent braids have equal
+{name (full := TauCeti.MarkovBraid.heckeRegularExtension)}`heckeRegularExtension` over any
+commutative ring when $`u = q - q^{-1}`. -/
 theorem MarkovEquiv.heckeRegularExtension_eq {β γ : MarkovBraid} (h : MarkovEquiv β γ)
     {q u : Rˣ} (hu : (u : R) = (q : R) - ↑q⁻¹) :
     β.heckeRegularExtension q u = γ.heckeRegularExtension q u :=
@@ -354,9 +381,10 @@ namespace MarkovBraid
 
 open KnotTheory BraidGroup
 
-/-- When `R` receives a ring homomorphism `φ` from a field `K` and `u = q - q⁻¹`, the intrinsic
-regular extension `β.heckeRegularExtension q u` agrees with evaluating `β.reducedHomfly K` at inner
-variable `u` and outer variable `(genericUnit R)⁻¹`. -/
+/-- When {lean}`R` receives a ring homomorphism {lean}`φ` from a field {lean}`K` and
+$`u = q - q^{-1}`, the intrinsic regular extension {lean}`β.heckeRegularExtension q u` agrees with
+evaluating {lean}`β.reducedHomfly K` at inner variable {lean}`u` and outer variable
+{lean}`(genericUnit R)⁻¹`. -/
 theorem heckeRegularExtension_eq_eval₂_reducedHomfly {K : Type*} [Field K] (φ : K →+* R)
     {q u : Rˣ} (hu : (u : R) = (q : R) - ↑q⁻¹) (β : MarkovBraid) :
     β.heckeRegularExtension q u =
@@ -389,9 +417,9 @@ theorem heckeRegularExtension_eq_eval₂_reducedHomfly {K : Type*} [Field K] (φ
   exact eval₂_reducedHomfly_eq_heckeTrace β ((algebraMap R (Away R)).comp φ) (scalarUnit q)
     (scalarUnit u) (writheUnit R) (coe_scalarUnit_eq_sub hu) hz
 
-/-- Evaluating `β.heckeRegularExtension q u` at any writhe unit `l₀ : Rˣ` agrees with
-`eval₂ (eval₂ φ u) l₀⁻¹ (β.reducedHomfly K)` whenever `φ : K →+* R` is a ring homomorphism from a
-field `K`. -/
+/-- Evaluating {lean}`β.heckeRegularExtension q u` at any writhe unit $`l_0 : R^x` agrees with
+{lean}`eval₂ (eval₂ φ u) l₀⁻¹ (β.reducedHomfly K)` whenever {lean}`φ : K →+* R` is a ring
+homomorphism from a field {lean}`K`. -/
 theorem eval₂_heckeRegularExtension_eq_eval₂_reducedHomfly {K : Type*} [Field K] (φ : K →+* R)
     {q u : Rˣ} (hu : (u : R) = (q : R) - ↑q⁻¹) (l₀ : Rˣ) (β : MarkovBraid) :
     eval₂ (RingHom.id R) l₀ (β.heckeRegularExtension q u) =
@@ -405,15 +433,16 @@ theorem eval₂_heckeRegularExtension_eq_eval₂_reducedHomfly {K : Type*} [Fiel
     simp
   rw [hom_eval₂, hcomp, hl]
 
-/-- Evaluating `heckeRegularExtension` at an arbitrary writhe unit `l₀ : Rˣ` multiplies by
-`(l₀⁻¹ - l₀) * u⁻¹` when an uncrossed strand is added. -/
+/-- Evaluating {name}`heckeRegularExtension` at an arbitrary writhe unit $`l_0 : R^x` multiplies by
+$`(l_0^{-1} - l_0) \cdot u^{-1}` when an uncrossed strand is added. -/
 theorem eval₂_heckeRegularExtension_strandIncl (q u l₀ : Rˣ) {n : ℕ} (b : BraidGroup (n + 1)) :
     eval₂ (RingHom.id R) l₀ (heckeRegularExtension ⟨n + 1, strandIncl b⟩ q u) =
       ((↑l₀⁻¹ : R) - l₀) * ↑u⁻¹ * eval₂ (RingHom.id R) l₀ (heckeRegularExtension ⟨n, b⟩ q u) := by
   simp
 
-/-- Evaluating `heckeRegularExtension` at an arbitrary writhe unit `l₀ : Rˣ` satisfies the skein
-relation `l₀⁻¹ * F(L₊) - l₀ * F(L₋) = (q - q⁻¹) * F(L₀)` over every commutative ring `R`. -/
+/-- Evaluating {name}`heckeRegularExtension` at an arbitrary writhe unit $`l_0 : R^x` satisfies the
+skein relation $`l_0^{-1} \cdot F(L_+) - l_0 \cdot F(L_-) = (q - q^{-1}) \cdot F(L_0)` over every
+commutative ring {lean}`R`. -/
 theorem eval₂_heckeRegularExtension_skein (q u l₀ : Rˣ) {n : ℕ} (b c : BraidGroup (n + 1))
     (i : Fin n) :
     (↑l₀⁻¹ : R) *
@@ -424,10 +453,11 @@ theorem eval₂_heckeRegularExtension_skein (q u l₀ : Rˣ) {n : ℕ} (b c : Br
   simpa only [map_sub, map_mul, eval₂_T, eval₂_C, zpow_neg_one, zpow_one, RingHom.id_apply] using
     congrArg (eval₂ (RingHom.id R) l₀) (heckeRegularExtension_skein q u b c i)
 
-/-- **Universal specialization of `heckeRegularExtension` back to `heckeTrace`.** Over any
-commutative ring `R`, for any Markov trace `τ` with parameter `z` normalized by `C * l₀ * z = 1`
-and `C * l₀⁻¹ * (z - (q - q⁻¹)) = 1`, where `u = q - q⁻¹` is a unit, evaluating
-`β.heckeRegularExtension q u` at `l₀` recovers `β.heckeTrace τ C l₀`. -/
+/-- *Universal specialization of {name}`heckeRegularExtension` back to {name}`heckeTrace`.* Over any
+commutative ring {lean}`R`, for any Markov trace {lean}`τ` with parameter {lean}`z` normalized by
+$`C \cdot l_0 \cdot z = 1` and $`C \cdot l_0^{-1} \cdot (z - (q - q^{-1})) = 1`, where
+$`u = q - q^{-1}` is a unit, evaluating {lean}`β.heckeRegularExtension q u` at {lean}`l₀` recovers
+{lean}`β.heckeTrace τ C l₀`. -/
 theorem eval₂_heckeRegularExtension_eq_heckeTrace {q u l₀ : Rˣ} {z C : R}
     {τ : InfiniteTypeAHeckeAlgebra R q →ₗ[R] R} (hτ : IsMarkovTrace z τ)
     (hpos : C * (l₀ : R) * z = 1)
@@ -447,14 +477,15 @@ theorem eval₂_heckeRegularExtension_eq_heckeTrace {q u l₀ : Rˣ} {z C : R}
     (fun n b ↦ by rw [eval₂_heckeRegularExtension_strandIncl, hC])
     (by simp)) β
 
-/-- At the `l = 1` zero-factor specialization (`C = 0`), adding an uncrossed strand kills the
-invariant over every commutative ring `R`. -/
+/-- At the $`l = 1` zero-factor specialization ($`C = 0`), adding an uncrossed strand kills the
+invariant over every commutative ring {lean}`R`. -/
 theorem eval₂_one_heckeRegularExtension_strandIncl (q u : Rˣ) {n : ℕ} (b : BraidGroup (n + 1)) :
     eval₂ (RingHom.id R) 1 (heckeRegularExtension ⟨n + 1, strandIncl b⟩ q u) = 0 := by
   simp
 
-/-- At the `l = 1` zero-factor specialization, `heckeRegularExtension` satisfies the Conway skein
-relation `F(L₊) - F(L₋) = (q - q⁻¹) * F(L₀)` over every commutative ring `R`. -/
+/-- At the $`l = 1` zero-factor specialization, {name}`heckeRegularExtension` satisfies the Conway
+skein relation $`F(L_+) - F(L_-) = (q - q^{-1}) \cdot F(L_0)` over every commutative ring {lean}`R`.
+-/
 theorem eval₂_one_heckeRegularExtension_skein (q u : Rˣ) {n : ℕ} (b c : BraidGroup (n + 1))
     (i : Fin n) :
     eval₂ (RingHom.id R) 1 (heckeRegularExtension ⟨n, b * sigma (n := n + 1) i * c⟩ q u) -
@@ -463,9 +494,9 @@ theorem eval₂_one_heckeRegularExtension_skein (q u : Rˣ) {n : ℕ} (b c : Bra
       ((q : R) - ↑q⁻¹) * eval₂ (RingHom.id R) 1 (heckeRegularExtension ⟨n, b * c⟩ q u) := by
   simpa using eval₂_heckeRegularExtension_skein q u 1 b c i
 
-/-- **Comparison with the normalized Burau Alexander invariant at `l = 1`.** Over every commutative
-ring `R`, when `u = q - q⁻¹` and `s⁻¹ - s = q - q⁻¹` (for instance `s = q⁻¹`), evaluating the
-regular extension at `l = 1` recovers `β.normalizedBurauAlexander s`. -/
+/-- *Comparison with the normalized Burau Alexander invariant at $`l = 1`.* Over every commutative
+ring {lean}`R`, when $`u = q - q^{-1}` and $`s^{-1} - s = q - q^{-1}` (for instance $`s = q^{-1}`),
+evaluating the regular extension at $`l = 1` recovers {lean}`β.normalizedBurauAlexander s`. -/
 theorem eval₂_one_heckeRegularExtension_eq_normalizedBurauAlexander {q u s : Rˣ}
     (hu : (u : R) = (q : R) - ↑q⁻¹)
     (hs : ((s⁻¹ : Rˣ) : R) - (s : R) = (q : R) - ↑q⁻¹) (β : MarkovBraid) :
@@ -482,15 +513,16 @@ theorem eval₂_one_heckeRegularExtension_eq_normalizedBurauAlexander {q u s : R
   · simp
   · simp
 
-/-- At the `l = -1` zero-factor specialization (`C = 0`), adding an uncrossed strand kills the
-invariant over every commutative ring `R`. -/
+/-- At the $`l = -1` zero-factor specialization ($`C = 0`), adding an uncrossed strand kills the
+invariant over every commutative ring {lean}`R`. -/
 theorem eval₂_neg_one_heckeRegularExtension_strandIncl (q u : Rˣ) {n : ℕ}
     (b : BraidGroup (n + 1)) :
     eval₂ (RingHom.id R) (-1) (heckeRegularExtension ⟨n + 1, strandIncl b⟩ q u) = 0 := by
   simp
 
-/-- At the `l = -1` zero-factor specialization, `heckeRegularExtension` satisfies the signed Conway
-skein relation `-F(L₊) + F(L₋) = (q - q⁻¹) * F(L₀)` over every commutative ring `R`. -/
+/-- At the $`l = -1` zero-factor specialization, {name}`heckeRegularExtension` satisfies the signed
+Conway skein relation $`-F(L_+) + F(L_-) = (q - q^{-1}) \cdot F(L_0)` over every commutative ring
+{lean}`R`. -/
 theorem eval₂_neg_one_heckeRegularExtension_skein (q u : Rˣ) {n : ℕ} (b c : BraidGroup (n + 1))
     (i : Fin n) :
     -eval₂ (RingHom.id R) (-1) (heckeRegularExtension ⟨n, b * sigma (n := n + 1) i * c⟩ q u) +
@@ -499,9 +531,9 @@ theorem eval₂_neg_one_heckeRegularExtension_skein (q u : Rˣ) {n : ℕ} (b c :
       ((q : R) - ↑q⁻¹) * eval₂ (RingHom.id R) (-1) (heckeRegularExtension ⟨n, b * c⟩ q u) := by
   simpa [sub_neg_eq_add] using eval₂_heckeRegularExtension_skein q u (-1) b c i
 
-/-- **Comparison with the normalized Burau Alexander invariant at `l = -1`.** Over every
-commutative ring `R`, when `u = q - q⁻¹` and `s⁻¹ - s = q⁻¹ - q` (for instance `s = q`),
-evaluating the regular extension at `l = -1` recovers `β.normalizedBurauAlexander s`. -/
+/-- *Comparison with the normalized Burau Alexander invariant at $`l = -1`.* Over every commutative
+ring {lean}`R`, when $`u = q - q^{-1}` and $`s^{-1} - s = q^{-1} - q` (for instance $`s = q`),
+evaluating the regular extension at $`l = -1` recovers {lean}`β.normalizedBurauAlexander s`. -/
 theorem eval₂_neg_one_heckeRegularExtension_eq_normalizedBurauAlexander {q u s : Rˣ}
     (hu : (u : R) = (q : R) - ↑q⁻¹)
     (hs : ((s⁻¹ : Rˣ) : R) - (s : R) = (↑q⁻¹ : R) - q) (β : MarkovBraid) :

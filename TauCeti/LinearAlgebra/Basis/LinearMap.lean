@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Algebra.Module.Torsion.Field
 
+set_option doc.verso true
+
 /-!
 # Semilinear iterates on the elementary basis of linear maps
 
@@ -26,8 +28,8 @@ variable {L V W : Type*} [Field L] [AddCommGroup V] [Module L V]
   {Φ : V →ₛₗ[σ] V} {Ψ : W →ₛₗ[σ] W}
   {H : (V →ₗ[L] W) →ₛₗ[σ] (V →ₗ[L] W)}
 
-/-- An elementary map from a source basis vector of exponent `a` to a target basis vector
-of exponent `b` has exponent `b - a` in the internal Hom. -/
+/-- An elementary map from a source basis vector of exponent {lean}`a` to a target basis vector
+of exponent {lean}`b` has exponent $`b - a` in the internal Hom. -/
 theorem iterate_basis_linearMap {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] {π : L} (hπ : π ≠ 0)
     (hH : ∀ f x, H f (Φ x) = Ψ (f x))

@@ -6,15 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternatization and reindexing of arguments
 
 Alternatizing a multilinear map commutes with reindexing its arguments along an equivalence
-`e : ι ≃ ι'`: `(m.domDomCongr e).alternatization = m.alternatization.domDomCongr e`. The two
-signed permutation sums are matched by conjugating permutations of `ι` by `e`, which preserves
-their signs. This is how a wedge product defined by alternatizing over `Fin (k + l)` is compared
-with `AlternatingMap.domCoprod`, which lives on `Fin k ⊕ Fin l`.
+$`e : \iota \simeq \iota'`; this is
+{forward}`MultilinearMap.alternatization_domDomCongr`.
+The two signed permutation sums are matched by conjugating permutations of $`\iota` by $`e`, which
+preserves their signs. This is how a wedge product defined by alternatizing over
+{forward_lean}`Fin (k + l)` is compared with
+{name (scope := "Mathlib.LinearAlgebra.Alternating.DomCoprod")}`AlternatingMap.domCoprod`, which
+lives on {forward_lean}`Fin k ⊕ Fin l`.
 -/
 
 public section

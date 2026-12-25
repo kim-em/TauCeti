@@ -10,21 +10,24 @@ public import Mathlib.LinearAlgebra.Determinant
 public import TauCeti.Order.Chain
 import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.LinearAlgebra.Basis.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases containing the indicators of a chain
 
-For a chain of sets in a finite ground set `E`, choose one pivot in each successive
+For a chain of sets in a finite ground set $`E`, choose one pivot in each successive
 set difference. Replacing the coordinate vector at each pivot by the corresponding
-indicator is unitriangular. The pivots can avoid a prescribed strict lower bound `I`,
-so all the coordinate vectors in `I` survive. Adjoining `E` to the chain and then
+indicator is unitriangular. The pivots can avoid a prescribed strict lower bound $`I`,
+so all the coordinate vectors in $`I` survive. Adjoining $`E` to the chain and then
 dropping its pivot gives a basis modulo constant functions.
 
 This is the lattice calculation for the cones of Adiprasito, Huh and Katz,
-*Hodge theory for combinatorial geometries*, §§2–3. The same indices work over
-both the integers and the reals. For a matroid on `E`, suppose `I ⊆ E` lies in every
-flat of a flag of proper flats. If the closure of `I` is neither a flag flat nor `E`,
-then `I` is strictly contained in each of these sets, since they are all closed.
+_Hodge theory for combinatorial geometries_, §§2–3. The same indices work over
+both the integers and the reals. For a matroid on $`E`, suppose $`I \subseteq E` lies in every
+flat of a flag of proper flats. If the closure of $`I` is neither a flag flat nor $`E`,
+then $`I` is strictly contained in each of these sets, since they are all closed.
 -/
 
 public section
@@ -35,7 +38,7 @@ universe v
 
 variable {α : Type*} {C : Set (Set α)} {I E : Set α}
 
-/-- At each pivot `p F` replace the coordinate vector by the indicator of `F` on `E`.
+/-- At each pivot $`p(F)` replace the coordinate vector by the indicator of $`F` on {lean}`E`.
 If the pivots record inclusion by membership, the resulting family has determinant one. -/
 theorem Function.Embedding.det_extend_indicator [Fintype E] [DecidableEq E] (p : C ↪ E)
     (hp : ∀ F G : C, (p F).val ∈ G.val ↔ F.val ⊆ G.val) (R : Type*) [CommRing R] :
@@ -68,9 +71,9 @@ theorem Function.Embedding.det_extend_indicator [Fintype E] [DecidableEq E] (p :
   · rw [extend_apply' _ _ _ hi, sub_self]
     exact zero_mem _
 
-/-- The indicators of a chain strictly above `I` extend to a basis of functions on `E`.
+/-- The indicators of a chain strictly above {lean}`I` extend to a basis of functions on {lean}`E`.
 Each pivot first appears in its own set, and nonpivot indices (including all indices
-in `I`) retain their singleton indicators. -/
+in {lean}`I`) retain their singleton indicators. -/
 theorem IsChain.exists_basis_indicator (hC : IsChain (· ⊆ ·) C) (hE : E.Finite)
     (hsub : ∀ F ∈ C, F ⊆ E) (hI : ∀ F ∈ C, I ⊂ F) :
     ∃ p : C ↪ E, (∀ F, (p F).val ∉ I) ∧ (∀ F G : C, (p F).val ∈ G.val ↔ F.val ⊆ G.val) ∧
@@ -91,9 +94,9 @@ theorem IsChain.exists_basis_indicator (hC : IsChain (· ⊆ ·) C) (hE : E.Fini
     rw [Basis.coe_mk, extend_apply' _ _ _ hi]
     simp [Pi.basisFun_apply]
 
-/-- The indicators of a chain strictly between `I` and `E`, together with the coordinate
-vectors of `I`, extend to a basis modulo constants. The omitted index `t` lies outside
-`I` and every set of the chain. The same indexing works over every commutative ring. -/
+/-- The indicators of a chain strictly between {lean}`I` and {lean}`E`, together with the coordinate
+vectors of {lean}`I`, extend to a basis modulo constants. The omitted index $`t` lies outside
+{lean}`I` and every set of the chain. The same indexing works over every commutative ring. -/
 theorem IsChain.exists_basis_quotient_indicator (hC : IsChain (· ⊆ ·) C) (hE : E.Finite)
     (hIE : I ⊂ E) (hsub : ∀ F ∈ C, I ⊂ F ∧ F ⊂ E) :
     ∃ (t : E) (r : (↥I ⊕ ↥C) ↪ ↥({t}ᶜ : Set E)),
@@ -140,9 +143,9 @@ theorem IsChain.exists_basis_quotient_indicator (hC : IsChain (· ⊆ ·) C) (hE
   · exact (hc' (a i)).trans (congrArg Submodule.Quotient.mk (hbn _ fun ⟨G, hG⟩ ↦ ha i G hG.symm))
   · exact (hc' (d F)).trans (congrArg Submodule.Quotient.mk (hbp (j F)))
 
-/-- For a chain strictly between `I` and `E`, the element and chain indicators extend
-modulo constants to a basis indexed by `Fin n`. The indices of the generators are
-common to all coefficient rings, in particular `ℤ` and `ℝ`. -/
+/-- For a chain strictly between {lean}`I` and {lean}`E`, the element and chain indicators extend
+modulo constants to a basis indexed by {forward_lean}`Fin n`. The indices of the generators are
+common to all coefficient rings, in particular $`\mathbb{Z}` and $`\mathbb{R}`. -/
 theorem IsChain.exists_fin_basis_quotient_indicator (hC : IsChain (· ⊆ ·) C) (hE : E.Finite)
     (hIE : I ⊂ E) (hsub : ∀ F ∈ C, I ⊂ F ∧ F ⊂ E) :
     ∃ (n : ℕ) (r : (↥I ⊕ ↥C) ↪ Fin n), ∀ (R : Type v) [CommRing R],

@@ -8,61 +8,69 @@ module
 public import TauCeti.KnotTheory.BraidWord.Jones
 public import TauCeti.KnotTheory.Homfly.Reduced
 import TauCeti.KnotTheory.Markov.Skein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jones specialization of the HOMFLY polynomial
 
-The HOMFLY polynomial `P` of a braid closure (`TauCeti.MarkovBraid.homfly`), with skein relation
-`a P(L₊) - a⁻¹ P(L₋) = z P(L₀)`, specializes to the Jones polynomial: at `a = t⁻¹` and
-`z = t ^ (1/2) - t ^ (-1/2)` its skein relation becomes the Jones skein relation
-`t⁻¹ V(L₊) - t V(L₋) = (t ^ (1/2) - t ^ (-1/2)) V(L₀)`. In the Kauffman bracket variable `A`, with
-`t = A⁻⁴`, the substitution is `a = A⁴` and `z = A⁻² - A²`.
+The HOMFLY polynomial $`P` of a braid closure ({name}`TauCeti.MarkovBraid.homfly`), with skein
+relation $`a P(L_+) - a^{-1} P(L_-) = z P(L_0)`, specializes to the Jones polynomial: at
+$`a = t^{-1}` and $`z = t^{1/2} - t^{-1/2}` its skein relation becomes the Jones skein relation
+$`t^{-1} V(L_+) - t V(L_-) = (t^{1/2} - t^{-1/2}) V(L_0)`. In the Kauffman bracket variable $`A`,
+with $`t = A^{-4}`, the substitution is $`a = A^4` and $`z = A^{-2} - A^2`.
 
 This file proves the specialization for every braid closure, comparing the HOMFLY polynomial with
 the braid route to the Jones polynomial, the writhe-normalized Markov trace of the Jones
-representation `TauCeti.MarkovBraid.jonesTrace`, and through it with the diagram route, the
+representation {name}`TauCeti.MarkovBraid.jonesTrace`, and through it with the diagram route, the
 Jones polynomial of the closed braid diagram. The HOMFLY polynomial lies in
-`K[a, a⁻¹, z, z⁻¹]` for a field `K`, with `z` the inner and `a` the outer Laurent variable. The
-target is any commutative ring `R` receiving a ring homomorphism `φ : K →+* R`, with a unit `A`
-for which `A⁻² - A²` is a unit `u`, so that `z⁻¹` can be evaluated. The substitution is then
-`LaurentPolynomial.eval₂ (LaurentPolynomial.eval₂ φ u) (A ^ 4)`.
+$`K[a, a^{-1}, z, z^{-1}]` for a field $`K`, with $`z` the inner and $`a` the outer Laurent
+variable. The target is any commutative ring $`R` receiving a ring homomorphism $`\varphi` from $`K`
+to $`R`, with a unit $`A` for which $`A^{-2} - A^2` is a unit $`u`, so that $`z^{-1}` can be
+evaluated. The substitution is then
+{forward_lean (ns := TauCeti.KnotTheory)}`LaurentPolynomial.eval₂ (LaurentPolynomial.eval₂ φ u) (A ^ 4)`.
 
-Both sides are Markov invariants satisfying the same skein relation, both are multiplied by the
-loop value `δ = -(A² + A⁻²)` when an uncrossed strand is added, and both take the value `δ` on the
-unknot: the quantum dimension `(a - a⁻¹) z⁻¹` specializes to `δ`
-(`TauCeti.KnotTheory.eval₂_homflyUnknot_jones`). By the uniqueness of skein invariants,
-`TauCeti.MarkovBraid.eq_of_skein`, they agree (`TauCeti.MarkovBraid.eval₂_homfly_jones`).
+Both sides are Markov invariants satisfying the same skein relation, both are multiplied by the loop
+value $`\delta = -(A^2 + A^{-2})` when an uncrossed strand is added, and both take the value
+$`\delta` on the unknot: the quantum dimension $`(a - a^{-1}) z^{-1}` specializes to $`\delta`
+({forward}`TauCeti.KnotTheory.eval₂_homflyUnknot_jones`). By the uniqueness of skein invariants,
+{name}`TauCeti.MarkovBraid.eq_of_skein`, they agree
+({forward}`TauCeti.MarkovBraid.eval₂_homfly_jones`).
 
-The unknot has unreduced HOMFLY polynomial `(a - a⁻¹) z⁻¹` and Jones trace `δ`, while the reduced
-HOMFLY polynomial `TauCeti.MarkovBraid.reducedHomfly` and the Jones polynomial give it the value
-`1`. So for the reduced polynomial the braid comparison reads `δ * P(A⁴, A⁻² - A²) = jonesTrace`
-(`TauCeti.MarkovBraid.jonesDelta_mul_eval₂_reducedHomfly_jones`). The diagram route,
-`TauCeti.BraidWord.jonesTrace_toBraid_eq_eval₂_jonesPolynomial`, is `jonesTrace = δ * V(t)` at
-`t ^ (1/2) = A⁻²` for the Jones polynomial `V` of the closed diagram of a braid word. Cancelling
-`δ` gives the classical statement `P(t⁻¹, t ^ (1/2) - t ^ (-1/2)) = V(t)`
-(`TauCeti.BraidWord.eval₂_reducedHomfly_toBraid`). It holds without any condition on `δ`: the
-cancellation is made in the universal coefficient ring, `K[A, A⁻¹]` with `A⁻² - A²` inverted, which
-is a domain in which `δ ≠ 0`, and the result is then mapped to `R`. Mapping commutes with the
-evaluation of Laurent polynomials by `LaurentPolynomial.hom_eval₂`.
+The unknot has unreduced HOMFLY polynomial $`(a - a^{-1}) z^{-1}` and Jones trace $`\delta`, while
+the reduced HOMFLY polynomial {name}`TauCeti.MarkovBraid.reducedHomfly` and the Jones polynomial
+give it the value $`1`. So for the reduced polynomial the braid comparison reads
+$`\delta \cdot P(A^4, A^{-2} - A^2) = \operatorname{jonesTrace}`
+({forward}`TauCeti.MarkovBraid.jonesDelta_mul_eval₂_reducedHomfly_jones`). The diagram route,
+{name}`TauCeti.BraidWord.jonesTrace_toBraid_eq_eval₂_jonesPolynomial`, is
+$`\operatorname{jonesTrace} = \delta \cdot V(t)` at $`t^{1/2} = A^{-2}` for the Jones polynomial
+$`V` of the closed diagram of a braid word. Cancelling $`\delta` gives the classical statement
+$`P(t^{-1}, t^{1/2} - t^{-1/2}) = V(t)` ({forward}`TauCeti.BraidWord.eval₂_reducedHomfly_toBraid`).
+It holds without any condition on $`\delta`: the cancellation is made in the universal coefficient
+ring, $`K[A, A^{-1}]` with $`A^{-2} - A^2` inverted, which is a domain in which $`\delta \ne 0`, and
+the result is then mapped to $`R`. Mapping commutes with the evaluation of Laurent polynomials by
+{name}`LaurentPolynomial.hom_eval₂`.
 
 ## Main results
 
-* `TauCeti.KnotTheory.eval₂_homflyUnknot_jones`: the quantum dimension specializes to `δ`.
-* `TauCeti.MarkovBraid.eval₂_homfly_jones`: the specialized HOMFLY polynomial of a braid closure
-  is the writhe-normalized Markov trace of the Jones representation.
-* `TauCeti.MarkovBraid.jonesDelta_mul_eval₂_reducedHomfly_jones`: the same for the reduced HOMFLY
-  polynomial, up to the unknot normalization `δ`.
-* `TauCeti.BraidWord.eval₂_reducedHomfly_toBraid`: the specialized reduced HOMFLY polynomial of the
-  closure of a braid word is the Jones polynomial of the closed diagram.
+* {forward}`TauCeti.KnotTheory.eval₂_homflyUnknot_jones`: the quantum dimension specializes to
+  $`\delta`.
+* {forward}`TauCeti.MarkovBraid.eval₂_homfly_jones`: the specialized HOMFLY polynomial of a braid
+  closure is the writhe-normalized Markov trace of the Jones representation.
+* {forward}`TauCeti.MarkovBraid.jonesDelta_mul_eval₂_reducedHomfly_jones`: the same for the reduced
+  HOMFLY polynomial, up to the unknot normalization $`\delta`.
+* {forward}`TauCeti.BraidWord.eval₂_reducedHomfly_toBraid`: the specialized reduced HOMFLY
+  polynomial of the closure of a braid word is the Jones polynomial of the closed diagram.
 
 ## References
 
 * P. Freyd, D. Yetter, J. Hoste, W. B. R. Lickorish, K. Millett, A. Ocneanu, *A new polynomial
   invariant of knots and links*, Bull. Amer. Math. Soc. 12 (1985), 239–246.
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Sections 4–6 (the two-variable polynomial from Hecke
   algebra traces, and its specializations).
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 15 (the
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 15 (the
   HOMFLY polynomial and its specialization to the Jones polynomial).
 -/
 
@@ -78,8 +86,8 @@ variable {K : Type*} [Field K] {R : Type*} [CommRing R]
 
 namespace KnotTheory
 
-/-- **The quantum dimension specializes to the loop value.** At `a = A⁴` and `z = A⁻² - A²` the
-HOMFLY unknot value `(a - a⁻¹) z⁻¹` is `δ = -(A² + A⁻²)`. -/
+/-- *The quantum dimension specializes to the loop value.* At $`a = A^4` and $`z = A^{-2} - A^2` the
+HOMFLY unknot value $`(a - a^{-1}) z^{-1}` is $`\delta = -(A^2 + A^{-2})`. -/
 theorem eval₂_homflyUnknot_jones (φ : K →+* R) (A u : Rˣ)
     (hu : (u : R) = ((A⁻¹ : Rˣ) : R) ^ 2 - (A : R) ^ 2) :
     eval₂ (eval₂ φ u) (A ^ 4) (homflyUnknot K) = jonesDelta A := by
@@ -94,10 +102,10 @@ namespace MarkovBraid
 
 open KnotTheory
 
-/-- **The Jones specialization of the HOMFLY polynomial.** At `a = A⁴` and `z = A⁻² - A²`, that is
-`a = t⁻¹` and `z = t ^ (1/2) - t ^ (-1/2)` for `t = A⁻⁴`, the HOMFLY polynomial of the closure of a
-braid is the writhe-normalized Markov trace of its Jones representation. Both have the value
-`δ = -(A² + A⁻²)` on the unknot. -/
+/-- *The Jones specialization of the HOMFLY polynomial.* At $`a = A^4` and $`z = A^{-2} - A^2`, that
+is $`a = t^{-1}` and $`z = t^{1/2} - t^{-1/2}` for $`t = A^{-4}`, the HOMFLY polynomial of the
+closure of a braid is the writhe-normalized Markov trace of its Jones representation. Both have the
+value $`\delta = -(A^2 + A^{-2})` on the unknot. -/
 theorem eval₂_homfly_jones (φ : K →+* R) (A u : Rˣ)
     (hu : (u : R) = ((A⁻¹ : Rˣ) : R) ^ 2 - (A : R) ^ 2) (β : MarkovBraid) :
     eval₂ (eval₂ φ u) (A ^ 4) (β.homfly K) = β.jonesTrace A := by
@@ -114,9 +122,10 @@ theorem eval₂_homfly_jones (φ : K →+* R) (A u : Rˣ)
   simp only [map_sub, map_mul, eval₂_T, eval₂_C, zpow_one, zpow_neg_one, one_mul] at h
   simpa only [smul_eq_mul, ← hu] using h
 
-/-- **The Jones specialization of the reduced HOMFLY polynomial.** At `a = A⁴` and `z = A⁻² - A²`,
-the reduced HOMFLY polynomial of the closure of a braid, multiplied by the loop value
-`δ = -(A² + A⁻²)`, is the writhe-normalized Markov trace of its Jones representation. -/
+/-- *The Jones specialization of the reduced HOMFLY polynomial.* At $`a = A^4` and
+$`z = A^{-2} - A^2`, the reduced HOMFLY polynomial of the closure of a braid, multiplied by the loop
+value $`\delta = -(A^2 + A^{-2})`, is the writhe-normalized Markov trace of its Jones
+representation. -/
 theorem jonesDelta_mul_eval₂_reducedHomfly_jones (φ : K →+* R) (A u : Rˣ)
     (hu : (u : R) = ((A⁻¹ : Rˣ) : R) ^ 2 - (A : R) ^ 2) (β : MarkovBraid) :
     jonesDelta A * eval₂ (eval₂ φ u) (A ^ 4) (β.reducedHomfly K) = β.jonesTrace A := by
@@ -129,9 +138,9 @@ namespace BraidWord
 
 open KnotTheory
 
-/-- Where the loop value `δ` is not a zero divisor, the specialized reduced HOMFLY polynomial of a
-closed braid word is the evaluated Jones polynomial of the closed diagram: both are `jonesTrace`
-divided by `δ`. -/
+/-- Where the loop value $`\delta` is not a zero divisor, the specialized reduced HOMFLY polynomial
+of a closed braid word is the evaluated Jones polynomial of the closed diagram: both are
+{name (full := TauCeti.MarkovBraid.jonesTrace)}`jonesTrace` divided by $`\delta`. -/
 private theorem eval₂_reducedHomfly_toBraid_of_isLeftRegular (φ : K →+* R) (A u : Rˣ)
     (hu : (u : R) = ((A⁻¹ : Rˣ) : R) ^ 2 - (A : R) ^ 2) (hδ : IsLeftRegular (jonesDelta A))
     {n : ℕ} (w : BraidWord (n + 1)) :
@@ -140,11 +149,12 @@ private theorem eval₂_reducedHomfly_toBraid_of_isLeftRegular (φ : K →+* R) 
   hδ <| (MarkovBraid.jonesDelta_mul_eval₂_reducedHomfly_jones φ A u hu _).trans
     (jonesTrace_toBraid_eq_eval₂_jonesPolynomial A w)
 
-/-- **The reduced HOMFLY polynomial specializes to the Jones polynomial.** At `a = A⁴` and
-`z = A⁻² - A²`, that is `a = t⁻¹` and `z = t ^ (1/2) - t ^ (-1/2)` for `t = A⁻⁴`, the reduced HOMFLY
-polynomial of the closure of the braid represented by a braid word `w` is the Jones polynomial of
-the closed diagram of `w`, evaluated at `t ^ (1/2) = A⁻²`. This holds in every commutative ring
-receiving the coefficient field, with no condition on the loop value `δ = -(A² + A⁻²)`. -/
+/-- *The reduced HOMFLY polynomial specializes to the Jones polynomial.* At $`a = A^4` and
+$`z = A^{-2} - A^2`, that is $`a = t^{-1}` and $`z = t^{1/2} - t^{-1/2}` for $`t = A^{-4}`, the
+reduced HOMFLY polynomial of the closure of the braid represented by a braid word {lean}`w` is the
+Jones polynomial of the closed diagram of {lean}`w`, evaluated at $`t^{1/2} = A^{-2}`. This holds in
+every commutative ring receiving the coefficient field, with no condition on the loop value
+$`\delta = -(A^2 + A^{-2})`. -/
 theorem eval₂_reducedHomfly_toBraid (φ : K →+* R) (A u : Rˣ)
     (hu : (u : R) = ((A⁻¹ : Rˣ) : R) ^ 2 - (A : R) ^ 2) {n : ℕ} (w : BraidWord (n + 1)) :
     eval₂ (eval₂ φ u) (A ^ 4) ((⟨n, w.toBraid⟩ : MarkovBraid).reducedHomfly K) =

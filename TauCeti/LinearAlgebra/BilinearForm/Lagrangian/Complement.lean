@@ -9,26 +9,29 @@ public import TauCeti.LinearAlgebra.BilinearForm.Isotropic
 public import TauCeti.LinearAlgebra.BilinearForm.QuotientDual
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.Prod.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lagrangian complements
 
-Given a Lagrangian `L` in a finite-dimensional symplectic space, a complementary Lagrangian
+Given a Lagrangian $`L` in a finite-dimensional symplectic space, a complementary Lagrangian
 provides the second half of a polarization. Over every field,
-`LinearMap.BilinForm.IsAlt.exists_lagrangianComplement` obtains one as the Lagrangian case of
-`LinearMap.BilinForm.IsAlt.exists_isCompl_orthogonal_le_orthogonal`, which takes the partners of a
-basis of `L` in a symplectic basis.
+{forward}`LinearMap.BilinForm.IsAlt.exists_lagrangianComplement` obtains one as the Lagrangian case
+of {name}`LinearMap.BilinForm.IsAlt.exists_isCompl_orthogonal_le_orthogonal`, which takes the
+partners of a basis of $`L` in a symplectic basis.
 
-When two is invertible, `LinearMap.BilinForm.lagrangianComplement` constructs a Lagrangian
-canonically from a specified vector-space complement `V`. The restricted perfect pairing
-identifies `L` with the dual of `V`. Under this identification the correction `A : V →ₗ[K] L`
-sends `v` to the functional `w ↦ -½ B(v, w)`. Its graph in the ambient space consists
-of the vectors `v + A v`. The two cross terms in their pairing cancel the restriction of
-`B` to `V`, and an isotropic initial complement is fixed.
+When two is invertible, {forward}`LinearMap.BilinForm.lagrangianComplement` constructs a Lagrangian
+canonically from a specified vector-space complement $`V`. The restricted perfect pairing identifies
+$`L` with the dual of $`V`. Under this identification the correction $`A`, a $`K`-linear map from
+$`V` to $`L`, sends $`v` to the functional $`w \mapsto -\tfrac{1}{2} B(v, w)`. Its graph in the
+ambient space consists of the vectors $`v + A(v)`. The two cross terms in their pairing cancel the
+restriction of $`B` to $`V`, and an isotropic initial complement is fixed.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, §8.2, Proposition 8.2, for the
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, §8.2, Proposition 8.2, for the
   graph construction over the reals.
 -/
 
@@ -56,8 +59,8 @@ section Graph
 variable [Invertible (2 : K)] (B) (hnd : B.Nondegenerate) (hL : B.orthogonal L = L)
   (hc : IsCompl L V)
 
-/-- The linear correction sending `v` to the element of `L` that pairs with `w ∈ V` as
-`-½ B(v, w)`. -/
+/-- The linear correction sending $`v` to the element of {lean}`L` that pairs with $`w \in V` as
+$`-\tfrac{1}{2} B(v, w)`. -/
 def lagrangianCorrection : V →ₗ[K] L :=
   let := B.isPerfPair_domRestrict₁₂_of_isCompl_orthogonal hnd (hL.symm ▸ hc)
   (B.domRestrict₁₂ L V).toPerfPair.symm.toLinearMap ∘ₗ (-(⅟(2 : K)) • B.restrict V)
@@ -80,12 +83,12 @@ theorem eq_lagrangianCorrection_iff (A : V →ₗ[K] L) :
   refine LinearMap.ext fun w ↦ ?_
   simpa [domRestrict₁₂_apply] using (h v w).trans (B.apply_lagrangianCorrection hnd hL hc v w).symm
 
-/-- The graph of the correction in the splitting `W = V ⊕ L`. For an alternating form it is
-a Lagrangian complement to `L`. -/
+/-- The graph of the correction in the splitting $`W = V \oplus L`. For an alternating form it is
+a Lagrangian complement to {lean}`L`. -/
 def lagrangianComplement : Submodule K W :=
   (B.lagrangianCorrection hnd hL hc).graph.map (V.prodEquivOfIsCompl L hc.symm).toLinearMap
 
-/-- A vector is in the corrected complement exactly when it is of the form `v + A v`. -/
+/-- A vector is in the corrected complement exactly when it is of the form $`v + A(v)`. -/
 theorem mem_lagrangianComplement_iff {z : W} :
     z ∈ B.lagrangianComplement hnd hL hc ↔
       ∃ v : V, (v : W) + B.lagrangianCorrection hnd hL hc v = z := by

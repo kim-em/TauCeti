@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.PDCode.CrossingInsertion.Basic
 public import TauCeti.KnotTheory.PDCode.Oriented.Reconnect
 
+set_option doc.verso true
+
 /-!
 # Crossing insertion on oriented diagrams
 
@@ -16,9 +18,9 @@ determines which over-strand gives a positive crossing and which reconnection is
 oriented smoothing. These operations give an explicit skein triple of oriented codes.
 They are combinatorial operations; no planarity assumption is imposed.
 
-The construction lifts `PDCode.insertCrossing` using its arc-end computation rules.
-Reference: W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 3,
-Proposition 3.7.
+The construction lifts {name (full := TauCeti.PDCode.insertCrossing)}`PDCode.insertCrossing` using
+its arc-end computation rules. Reference: W. B. R. Lickorish, _An Introduction to Knot Theory_,
+Chapter 3, Proposition 3.7.
 -/
 
 public section
@@ -30,7 +32,7 @@ open PDCode
 variable {n : ℕ}
 
 /-- Insert a crossing between two distinct arcs, retaining their directions.
-The Boolean selects the over-strand as in `PDCode.insertCrossing`. -/
+The Boolean selects the over-strand as in {name}`PDCode.insertCrossing`. -/
 def insertCrossing (D : OrientedPDCode n) (p q : Fin (4 * n)) (b : Bool)
     (hqp : q ≠ p) (hqe : q ≠ D.edgePair.val p) : OrientedPDCode (n + 1) where
   toPDCode := D.toPDCode.insertCrossing p q b

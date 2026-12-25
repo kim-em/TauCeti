@@ -12,27 +12,30 @@ import Mathlib.Algebra.Group.Equiv.TypeTags
 import Mathlib.Tactic.Abel
 import TauCeti.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Homological multitwists and the rank on a transfer kernel
 
-For a finite family of orthogonal directions `u i`, the product of twists of
-multiplicities `c i` adds the sum of `(c i * B x (u i)) • u i` to `x`. We take
-the parameter of the symplectic transvection to be `-c i` because that API
+For a finite family of orthogonal directions $`u(i)`, the product of twists of
+multiplicities $`c(i)` adds the sum of $`(c(i) \cdot B(x, u(i))) \cdot u(i)` to $`x`. We take
+the parameter of the symplectic transvection to be $`-c(i)` because that API
 uses the opposite order of the two arguments of the alternating form.
 
-Suppose `push (u i) = d i • w` with each `d i ≠ 0`, the transfer satisfies
-`transfer w = ∑ i, u i`, and `transfer ∘ₗ push` is self-adjoint for `B`. For
-multiplicities `n / d i`, the displacement commutes with `transfer ∘ₗ push`.
-Assume also that `push (transfer y) = q • y` for every `y`, with
-`q ≠ 0`. If the pairing functionals are independent and `n ≠ 0`, the
-displacement on the kernel of pushforward has rank one less than the number
-of directions. This persists for every power whose exponent is nonzero
-in the coefficient field.
+Suppose {tactic}`push (u i) = d i • w` with each $`d i \ne 0`, the transfer satisfies
+$`\operatorname{transfer}(w) = \sum_i u(i)`, and the composite
+$`\operatorname{transfer} \circ \operatorname{push}` of linear maps is self-adjoint for $`B`. For
+multiplicities $`n / d(i)`, the displacement commutes with the composite
+$`\operatorname{transfer} \circ \operatorname{push}` of linear maps. Assume also that
+{tactic}`push (transfer y) = q • y` for every $`y`, with $`q \ne 0`. If the pairing functionals are
+independent and $`n \ne 0`, the displacement on the kernel of pushforward has rank one less than the
+number of directions. This persists for every power whose exponent is nonzero in the coefficient
+field.
 
 ## References
 
 This is the linear-algebra component of Brian Lawrence and Akshay Venkatesh,
-*Diophantine problems and p-adic period mappings*, Invent. Math. 221 (2020),
+_Diophantine problems and p-adic period mappings_, Invent. Math. 221 (2020),
 §8.3, Lemma 8.2.
 -/
 
@@ -68,7 +71,7 @@ noncomputable def multitwistHom : Multiplicative (ι → R) →* B.isometryGroup
       ((MulEquiv.funMultiplicative ι R).toMonoidHom.comp invMonoidHom)
 
 /-- Product of twists along a finite collection of orthogonal directions,
-with multiplicities using the pairing `B x (u i)`. -/
+with multiplicities using the pairing $`B(x, u(i))`. -/
 noncomputable def multitwist : B.isometryGroup :=
   hB.multitwistHom u hu (Multiplicative.ofAdd c)
 
@@ -269,8 +272,8 @@ theorem map_ker_multitwist_sub_one (hli : LinearIndependent K (B ∘ u))
     hB.range_multitwist_sub_one u hu hli (fun i ↦ div_ne_zero hn (hd i))]
 
 /-- The rank of the displacement of an integral power on the kernel of pushforward.
-A lift with local degrees `d i` contributes multiplicities `n / d i`. Over the
-rationals the conclusion holds for every nonzero power when `n ≠ 0`. -/
+A lift with local degrees $`d(i)` contributes multiplicities $`n / d(i)`. Over the
+rationals the conclusion holds for every nonzero power when $`n \ne 0`. -/
 theorem finrank_map_ker_multitwist_zpow_sub_one (hli : LinearIndependent K (B ∘ u))
     (hd : ∀ i, d i ≠ 0) (hp : ∀ i, push (u i) = d i • w)
     (ht : transfer w = ∑ i, u i) (hq : q ≠ 0)

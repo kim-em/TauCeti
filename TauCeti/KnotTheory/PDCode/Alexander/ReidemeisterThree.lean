@@ -8,30 +8,34 @@ module
 public import TauCeti.KnotTheory.PDCode.Alexander.Basic
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Three.Basic
 import TauCeti.Algebra.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alexander module under the third Reidemeister move
 
-The third Reidemeister move on an oriented PD-code, `TauCeti.OrientedPDCode.reidemeisterThree`,
-replaces the triangular tangle `σ₁ σ₂ σ₁` at three crossings by `σ₂ σ₁ σ₂`. This file shows that,
-whenever the three crossings form a Reidemeister triangle
-(`TauCeti.PDCode.HasReidemeisterThreeTriangle`), the move keeps the Alexander module
-(`TauCeti.OrientedPDCode.AlexanderModule`) up to `ℤ[T;T⁻¹]`-linear equivalence, and therefore every
-elementary ideal. All six height orders of the three strands and all eight orientations are
-covered.
+The third Reidemeister move on an oriented PD-code,
+{name}`TauCeti.OrientedPDCode.reidemeisterThree`, replaces the triangular tangle
+$`\sigma_1 \sigma_2 \sigma_1` at three crossings by $`\sigma_2 \sigma_1 \sigma_2`. This file shows
+that, whenever the three crossings form a Reidemeister triangle
+({name}`TauCeti.PDCode.HasReidemeisterThreeTriangle`), the move keeps the Alexander module
+({name}`TauCeti.OrientedPDCode.AlexanderModule`) up to $`\mathbb{Z}[T;T^{-1}]`-linear equivalence,
+and therefore every elementary ideal. All six height orders of the three strands and all eight
+orientations are covered.
 
-The argument reads each crossing from its slots `0` and `3`. At every crossing of either triangle,
-one strand runs from slot `0` to slot `2` and the other from slot `3` to slot `1`, so the relations
-of the crossing express the generators of slots `2` and `1` as affine combinations
-`w • x + (1 - w) • y` of those of slots `0` and `3`, with weight `w = 1` on the over-strand
-(`TauCeti.OrientedPDCode.alexanderGenerator_crossing_two`). The relations of each triangle thus
-compute the three values leaving the triangle from the three values entering it, passing the three
-crossings in opposite orders before and after the move. The move permutes the weights as it
-permutes the crossing signs (`TauCeti.OrientedPDCode.alexanderWeight_reidemeisterThree`), and the
-strand on top acts on the other two by the same weight, up to inversion when it is read from
-opposite sides; the two computations then agree
-(`TauCeti.smul_add_one_sub_smul_braid_relation`). This is the self-distributivity of the Alexander
-quandle.
+The argument reads each crossing from its slots $`0` and $`3`. At every crossing of either triangle,
+one strand runs from slot $`0` to slot $`2` and the other from slot $`3` to slot $`1`, so the
+relations of the crossing express the generators of slots $`2` and $`1` as affine combinations
+$`w \cdot x + (1 - w) \cdot y` of those of slots $`0` and $`3`, with weight $`w = 1` on the
+over-strand ({name}`TauCeti.OrientedPDCode.alexanderGenerator_crossing_two`). The relations of each
+triangle thus compute the three values leaving the triangle from the three values entering it,
+passing the three crossings in opposite orders before and after the move. The move permutes the
+weights as it permutes the crossing signs
+({forward}`TauCeti.OrientedPDCode.alexanderWeight_reidemeisterThree`), and the strand on top acts on
+the other two by the same weight, up to inversion when it is read from opposite sides; the two
+computations then agree ({name}`TauCeti.smul_add_one_sub_smul_braid_relation`). This is the
+self-distributivity of the Alexander quandle.
 
 The equivalence sends the generator of a half-edge to the generator of the half-edge it is moved
 from, except on the three arcs inside the triangle, whose generators are expressed through the
@@ -39,22 +43,23 @@ relations of the triangle.
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.alexanderModuleReidemeisterThreeEquiv`: the third Reidemeister move keeps
-  the Alexander module.
+* {forward}`TauCeti.OrientedPDCode.alexanderModuleReidemeisterThreeEquiv`: the third Reidemeister
+  move keeps the Alexander module.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.alexanderWeight_reidemeisterThree`: the move exchanges the weights of the
-  first and third crossing of the triangle.
-* `TauCeti.OrientedPDCode.elementaryIdeal_reidemeisterThree`: the move keeps every elementary ideal.
+* {forward}`TauCeti.OrientedPDCode.alexanderWeight_reidemeisterThree`: the move exchanges the
+  weights of the first and third crossing of the triangle.
+* {forward}`TauCeti.OrientedPDCode.elementaryIdeal_reidemeisterThree`: the move keeps every
+  elementary ideal.
 
 ## References
 
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, Graduate Texts in Mathematics 57,
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, Graduate Texts in Mathematics 57,
   Springer (1977), Chapters VI and VII.
-* D. Joyce, *A classifying invariant of knots, the knot quandle*, J. Pure Appl. Algebra 23 (1982),
+* D. Joyce, _A classifying invariant of knots, the knot quandle_, J. Pure Appl. Algebra 23 (1982),
   37–65 (the third Reidemeister move as self-distributivity).
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Graduate Texts in Mathematics 175,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Graduate Texts in Mathematics 175,
   Springer (1997), Chapters 1 and 6.
 -/
 
@@ -83,8 +88,8 @@ private theorem crossing_reidemeisterThree (i : Fin n) (s : Fin 4) :
   rw [toPDCode_reidemeisterThree, reidemeisterThree_crossing]
 
 /-- Along each strand of the triangle, the slots facing the top of the tangle share their
-orientation: the first strand at its two crossings, the second strand at the crossings `c 0`
-and `c 2`, the third strand at the crossings `c 1` and `c 2`. -/
+orientation: the first strand at its two crossings, the second strand at the crossings {lean}`c 0`
+and {lean}`c 2`, the third strand at the crossings {lean}`c 1` and {lean}`c 2`. -/
 private theorem orientation_triangle (h : D.HasReidemeisterThreeTriangleArcs c) :
     D.orientation (D.crossing (c 1) 0) = D.orientation (D.crossing (c 0) 0) ∧
     D.orientation (D.crossing (c 2) 0) = D.orientation (D.crossing (c 0) 3) ∧
@@ -98,7 +103,7 @@ private theorem orientation_triangle (h : D.HasReidemeisterThreeTriangleArcs c) 
   · rw [← hb, D.orientation_edgePair, D.orientation_crossing_of_add_two_eq _ (s := 3) (t := 1) rfl,
       Bool.not_not]
 
-/-- **The oriented third Reidemeister move permutes the weights of the Alexander relations**
+/-- *The oriented third Reidemeister move permutes the weights of the Alexander relations*
 exactly as it permutes the crossing signs: the first and the third crossing of the triangle
 exchange their weights, and every other crossing keeps them. -/
 @[simp]
@@ -120,10 +125,11 @@ theorem alexanderWeight_reidemeisterThree (h : D.HasReidemeisterThreeTriangleArc
     · rw [Equiv.swap_apply_of_ne_of_ne (fun h ↦ hi ⟨0, h.symm⟩) (fun h ↦ hi ⟨2, h.symm⟩),
         orientation_reidemeisterThree_crossing_of_notMem _ _ hi]
 
-/-- The weights of the three crossings of a Reidemeister triangle, by the strand on top: the
-first strand (over at `c 0` and `c 1`), the third strand (over at `c 1` and `c 2`), or the second
-strand (over at `c 0` and `c 2`). The top strand acts on the other two strands by the same weight,
-up to an inversion when it is read from opposite sides at its two crossings. -/
+/-- The weights of the three crossings of a Reidemeister triangle, by the strand on top: the first
+strand (over at {lean}`c 0` and {lean}`c 1`), the third strand (over at {lean}`c 1` and
+{lean}`c 2`), or the second strand (over at {lean}`c 0` and {lean}`c 2`). The top strand acts on the
+other two strands by the same weight, up to an inversion when it is read from opposite sides at its
+two crossings. -/
 private theorem alexanderWeight_triangle (h : D.HasReidemeisterThreeTriangle c) :
     (D.alexanderWeight (c 0) 0 = 1 ∧ D.alexanderWeight (c 1) 0 = 1 ∧
         D.alexanderWeight (c 0) 3 = D.alexanderWeight (c 1) 3 ∧
@@ -169,8 +175,10 @@ section ArcValue
 
 variable {M : Type*} (k₁ k₁' k₂ k₂' k₃ k₃' : Fin (4 * n)) (m₁ m₂ m₃ : M) (f : Fin (4 * n) → M)
 
-/-- The family of values taking the value `m₁` on the arc `{k₁, k₁'}`, `m₂` on `{k₂, k₂'}`, `m₃` on
-`{k₃, k₃'}`, and agreeing with `f` on every other half-edge. -/
+/-- The family of values taking the value {lean}`m₁` on the arc
+{lean}`({k₁, k₁'} : Set (Fin (4 * n)))`, {lean}`m₂` on {lean}`({k₂, k₂'} : Set (Fin (4 * n)))`,
+{lean}`m₃` on {lean}`({k₃, k₃'} : Set (Fin (4 * n)))`, and agreeing with {lean}`f` on every other
+half-edge. -/
 private def arcValue (x : Fin (4 * n)) : M :=
   if x = k₁ ∨ x = k₁' then m₁ else if x = k₂ ∨ x = k₂' then m₂
   else if x = k₃ ∨ x = k₃' then m₃ else f x
@@ -193,8 +201,8 @@ private theorem arcValue_of_not {x : Fin (4 * n)} (hx₁ : ¬(x = k₁ ∨ x = k
     arcValue k₁ k₁' k₂ k₂' k₃ k₃' m₁ m₂ m₃ f x = f x := by
   rw [arcValue, ite_eq_right hx₁, ite_eq_right hx₂, ite_eq_right hx₃]
 
-/-- If the three arcs are arcs of a perfect matching `e` and `f` is constant on the arcs of `e`,
-then so is the family of values. -/
+/-- If the three arcs are arcs of a perfect matching {lean}`e` and {lean}`f` is constant on the arcs
+of {lean}`e`, then so is the family of values. -/
 private theorem arcValue_val (e : PerfectMatching (Fin (4 * n))) (h₁ : e.val k₁ = k₁')
     (h₂ : e.val k₂ = k₂') (h₃ : e.val k₃ = k₃') (hf : ∀ x, f (e.val x) = f x) (x : Fin (4 * n)) :
     arcValue k₁ k₁' k₂ k₂' k₃ k₃' m₁ m₂ m₃ f (e.val x) =
@@ -347,7 +355,7 @@ private theorem fwdValue_boundary {j k : Fin 3} {s t : Fin 4}
   rw [fwdValue, arcValue_of_not _ _ _ _ _ _ _ _ _ _ h₁ h₂ h₃,
     reidemeisterThreePerm_crossing_eq D c hst]
 
-/-- The values `fwdValue` satisfy the relations of the old code at the three crossings of its
+/-- The values {name}`fwdValue` satisfy the relations of the old code at the three crossings of its
 triangle. -/
 private theorem fwdValue_downward (h : D.HasReidemeisterThreeTriangle c) (j : Fin 3) :
     fwdValue D c (D.crossing (c j) 2) =
@@ -489,7 +497,7 @@ private theorem bwdValue_boundary {j k : Fin 3} {s t : Fin 4}
   rw [bwdValue, arcValue_of_not _ _ _ _ _ _ _ _ _ _ h₁ h₂ h₃,
     reidemeisterThreePerm_symm_crossing_eq D c hst]
 
-/-- The values `bwdValue` satisfy the relations of the new code at the three crossings of its
+/-- The values {name}`bwdValue` satisfy the relations of the new code at the three crossings of its
 triangle. -/
 private theorem bwdValue_downward (h : D.HasReidemeisterThreeTriangle c) (j : Fin 3) :
     bwdValue D c (D.crossing (c j) 2) =
@@ -562,7 +570,7 @@ private theorem bwdHom_inl (h : D.HasReidemeisterThreeTriangle c) (x : Fin (4 * 
     bwdHom D c h ((D.reidemeisterThree c).alexanderGenerator (.inl x)) = bwdValue D c x :=
   alexanderLift_alexanderGenerator _ _ _ _ _
 
-/-- Off the three arcs inside the old triangle, `bwdValue` undoes the move of half-edges. -/
+/-- Off the three arcs inside the old triangle, {name}`bwdValue` undoes the move of half-edges. -/
 private theorem bwdValue_reidemeisterThreePerm {x : Fin (4 * n)}
     (h₁ : ¬(x = D.crossing (c 0) 2 ∨ x = D.crossing (c 1) 0))
     (h₂ : ¬(x = D.crossing (c 0) 1 ∨ x = D.crossing (c 2) 0))
@@ -579,7 +587,7 @@ private theorem bwdValue_reidemeisterThreePerm {x : Fin (4 * n)}
   · rwa [e 0 1 1 1 (by simp [reidemeisterThreeSlots_apply]),
       e 1 2 3 3 (by simp [reidemeisterThreeSlots_apply])]
 
-/-- Off the three arcs inside the new triangle, `fwdValue` undoes the inverse move of
+/-- Off the three arcs inside the new triangle, {name}`fwdValue` undoes the inverse move of
 half-edges. -/
 private theorem fwdValue_reidemeisterThreePerm_symm {y : Fin (4 * n)}
     (h₁ : ¬(y = D.crossing (c 1) 2 ∨ y = D.crossing (c 2) 0))
@@ -682,12 +690,13 @@ private theorem fwdHom_bwdValue (h : D.HasReidemeisterThreeTriangle c) (y : Fin 
   rw [bwdValue, arcValue_of_not _ _ _ _ _ _ _ _ _ _ h₁ h₂ h₃, fwdHom_inl,
     fwdValue_reidemeisterThreePerm_symm D c h₁ h₂ h₃]
 
-/-- **The third Reidemeister move keeps the Alexander module**: for three crossings forming a
+/-- *The third Reidemeister move keeps the Alexander module*: for three crossings forming a
 Reidemeister triangle, with any of the six height orders of its strands and any orientations, the
 Alexander modules of the code before and after the move are linearly equivalent over
-`ℤ[T;T⁻¹]`. The equivalence sends the generator of each half-edge outside the three arcs inside the
-triangle to the generator of the half-edge it is moved from
-(`TauCeti.OrientedPDCode.alexanderModuleReidemeisterThreeEquiv_apply_alexanderGenerator`). -/
+{lean}`ℤ[T;T⁻¹]`. The equivalence sends the generator of each half-edge outside the three arcs
+inside the triangle to the generator of the half-edge it is moved from
+({forward}`TauCeti.OrientedPDCode.alexanderModuleReidemeisterThreeEquiv_apply_alexanderGenerator`).
+-/
 def alexanderModuleReidemeisterThreeEquiv (h : D.HasReidemeisterThreeTriangle c) :
     (D.reidemeisterThree c).AlexanderModule ≃ₗ[ℤ[T;T⁻¹]] D.AlexanderModule :=
   LinearEquiv.ofLinearMap (bwdHom D c h) (fwdHom D c h)
@@ -700,8 +709,8 @@ def alexanderModuleReidemeisterThreeEquiv (h : D.HasReidemeisterThreeTriangle c)
       · simp [bwdHom_inl, fwdHom_bwdValue]
       · simp [fwdHom, bwdHom])
 
-/-- The equivalence sends the generator of the half-edge that a half-edge `x` is moved to, for `x`
-outside the three arcs inside the old triangle, to the generator of `x`. -/
+/-- The equivalence sends the generator of the half-edge that a half-edge {lean}`x` is moved to, for
+{lean}`x` outside the three arcs inside the old triangle, to the generator of {lean}`x`. -/
 theorem alexanderModuleReidemeisterThreeEquiv_apply_alexanderGenerator
     (h : D.HasReidemeisterThreeTriangle c) {x : Fin (4 * n)}
     (h₁ : ¬(x = D.crossing (c 0) 2 ∨ x = D.crossing (c 1) 0))
@@ -712,8 +721,8 @@ theorem alexanderModuleReidemeisterThreeEquiv_apply_alexanderGenerator
       D.alexanderGenerator (.inl x) :=
   (bwdHom_inl D c h _).trans (bwdValue_reidemeisterThreePerm D c h₁ h₂ h₃)
 
-/-- The inverse equivalence sends the generator of a half-edge `x` outside the three arcs inside the
-old triangle to the generator of the half-edge it is moved to. -/
+/-- The inverse equivalence sends the generator of a half-edge {lean}`x` outside the three arcs
+inside the old triangle to the generator of the half-edge it is moved to. -/
 theorem alexanderModuleReidemeisterThreeEquiv_symm_apply_alexanderGenerator
     (h : D.HasReidemeisterThreeTriangle c) {x : Fin (4 * n)}
     (h₁ : ¬(x = D.crossing (c 0) 2 ∨ x = D.crossing (c 1) 0))
@@ -744,7 +753,7 @@ theorem alexanderModuleReidemeisterThreeEquiv_symm_apply_alexanderGenerator_inr
       (D.reidemeisterThree c).alexanderGenerator (.inr (Fin.cast (by simp) k)) :=
   alexanderLift_alexanderGenerator _ _ _ _ _
 
-/-- **The third Reidemeister move keeps the elementary ideals**, for every height order of the
+/-- *The third Reidemeister move keeps the elementary ideals*, for every height order of the
 three strands of its triangle. -/
 @[simp]
 theorem elementaryIdeal_reidemeisterThree (h : D.HasReidemeisterThreeTriangle c) (k : ℕ) :

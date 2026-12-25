@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Adjacent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of the resolution saddle correspondence
 
-When one target circle passes through a changed crossing, the saddle correspondence collapses
-all source circles through that crossing and is a bijection elsewhere. This file characterizes
-its fibres and extends it to all resolved circles, retaining every crossing-free circle label.
-The only possible collision is between the source circles in slots `0` and `2`. When these
-circles are distinct, the correspondence is exactly a merge of two circles, and the total
-circle count decreases by one; along any saddle edge it changes by exactly one
-(`TauCeti.PDCode.card_resolvedCircle_of_saddle`). These facts identify the factors multiplied by
-a resolution saddle on indexed circle tensors.
+When one target circle passes through a changed crossing, the saddle correspondence collapses all
+source circles through that crossing and is a bijection elsewhere. This file characterizes its
+fibres and extends it to all resolved circles, retaining every crossing-free circle label. The only
+possible collision is between the source circles in slots $`0` and $`2`. When these circles are
+distinct, the correspondence is exactly a merge of two circles, and the total circle count decreases
+by one; along any saddle edge it changes by exactly one
+({forward}`TauCeti.PDCode.card_resolvedCircle_of_saddle`). These facts identify the factors
+multiplied by a resolution saddle on indexed circle tensors.
 
-More generally, if only one circle of `t` passes through each crossing at which `s` and `t`
-differ, the circle of a half-edge in `s` determines its circle in `t`
-(`TauCeti.PDCode.coarseningResolvedCircleMap`). This compares states two crossings apart around a
-face of the cube of resolutions.
+More generally, if only one circle of $`t` passes through each crossing at which $`s` and $`t`
+differ, the circle of a half-edge in $`s` determines its circle in $`t`
+({forward}`TauCeti.PDCode.coarseningResolvedCircleMap`). This compares states two crossings apart
+around a face of the cube of resolutions.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §2.
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §2.
 -/
 
 public section
@@ -96,7 +99,7 @@ theorem saddleResolvedCircleMap_surjective :
   Sum.map_surjective.mpr ⟨D.saddleCircleMap_surjective hst ht, Function.surjective_id⟩
 
 /-- The only possible distinct circles identified by the full saddle map are the two circles
-through the changed crossing, represented by slots `0` and `2`. -/
+through the changed crossing, represented by slots $`0` and $`2`. -/
 theorem saddleResolvedCircleMap_eq_iff (C C' : D.ResolvedCircle s) :
     D.saddleResolvedCircleMap hst ht C = D.saddleResolvedCircleMap hst ht C' ↔
       C = C' ∨
@@ -106,7 +109,7 @@ theorem saddleResolvedCircleMap_eq_iff (C C' : D.ResolvedCircle s) :
     simp [D.saddleCircleMap_eq_iff hst ht, D.circlesAt_eq_pair, eq_comm]
 
 /-- The fibre over the target circle through the crossing consists of the source circles
-through slots `0` and `2`. -/
+through slots $`0` and $`2`. -/
 theorem saddleResolvedCircleMap_eq_crossing_iff (C : D.ResolvedCircle s) :
     D.saddleResolvedCircleMap hst ht C = .inl ⟦D.crossing c 0⟧ ↔
       C = .inl ⟦D.crossing c 0⟧ ∨ C = .inl ⟦D.crossing c 2⟧ := by
@@ -208,10 +211,11 @@ section Coarsening
 
 variable (h : ∀ j, s j ≠ t j → #(D.circlesAt t j) = 1)
 
-/-- **The circles of a coarser smoothing.** If only one circle of `t` passes through each
-crossing at which `s` and `t` differ, the circle of a half-edge in the smoothing `s` determines
-its circle in the smoothing `t`. Crossing-free circles retain their labels. For one changed
-crossing this is the saddle correspondence `TauCeti.PDCode.saddleResolvedCircleMap`. -/
+/-- *The circles of a coarser smoothing.* If only one circle of {lean}`t` passes through each
+crossing at which {lean}`s` and {lean}`t` differ, the circle of a half-edge in the smoothing
+{lean}`s` determines its circle in the smoothing {lean}`t`. Crossing-free circles retain their
+labels. For one changed crossing this is the saddle correspondence
+{name}`TauCeti.PDCode.saddleResolvedCircleMap`. -/
 def coarseningResolvedCircleMap : D.ResolvedCircle s → D.ResolvedCircle t :=
   Sum.map (Quotient.map' id fun _ _ ↦ D.eqvGen_circleStep_of_forall_card_circlesAt_eq_one h) id
 

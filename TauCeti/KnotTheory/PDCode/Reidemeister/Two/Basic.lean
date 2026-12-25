@@ -11,33 +11,36 @@ import TauCeti.GroupTheory.Perm.SumCongr
 import TauCeti.GroupTheory.Perm.OrbitCount.FinRotate
 import TauCeti.Data.Fin.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second Reidemeister move between a circle and an arc
 
-`PDCode.insertCircleClasp D p b` pushes a new crossing-free circle across the arc ending
-at `p`, creating a cancelling pair of crossings. It is compared with `D.adjoinCircle`:
-the circle becomes a crossing-bearing component, and the other components retain their
-strands. Unlike clasp insertion between two existing arcs, there is no common-face
-hypothesis: the new circle can be placed beside the chosen arc.
+{forward_lean (ns := TauCeti.PDCode)}`PDCode.insertCircleClasp D p b` pushes a new crossing-free
+circle across the arc ending at $`p`, creating a cancelling pair of crossings. It is compared with
+{name}`TauCeti.PDCode.adjoinCircle` of $`D`: the circle becomes a crossing-bearing component, and
+the other components retain their strands. Unlike clasp insertion between two existing arcs, there
+is no common-face hypothesis: the new circle can be placed beside the chosen arc.
 
 The new crossings have opposite over-pair indicators, so the same physical strand is
-over at both crossings. The two internal clasp arcs join slots `2` to `1` and `3` to `0`;
-the outside arc of the circle joins slot `1` of the first crossing to slot `2` of the
+over at both crossings. The two internal clasp arcs join slots $`2` to $`1` and $`3` to $`0`;
+the outside arc of the circle joins slot $`1` of the first crossing to slot $`2` of the
 second. The remaining ports attach to the cut arc. This is the circle-and-arc case;
 clasp insertion between two crossing-free circles is a separate case.
 
-The clasp has the same component count and Kauffman bracket as `D.adjoinCircle`, and
-is planar exactly when `D` is planar. These results allow this local second Reidemeister
-move within planar PD codes while preserving component count and the bracket; together
-with the oriented move's writhe preservation, they give Jones polynomial invariance
-for the circle-and-arc case.
+The clasp has the same component count and Kauffman bracket as {name}`TauCeti.PDCode.adjoinCircle`
+of $`D`, and is planar exactly when $`D` is planar. These results allow this local second
+Reidemeister move within planar PD codes while preserving component count and the bracket; together
+with the oriented move's writhe preservation, they give Jones polynomial invariance for the
+circle-and-arc case.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, GTM 175 (1997), Chapter 1 and
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, GTM 175 (1997), Chapter 1 and
   Chapter 3, Lemma 3.3 (the second Reidemeister move).
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395–407.
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395–407.
 -/
 
 public section
@@ -68,9 +71,9 @@ private def circleMatching (D : PDCode n) (p : Fin (4 * n)) :
       (by rintro (x | x) <;> simp [D.edgePair.apply_apply, circleArcs.apply_apply])
       (by rintro (x | x) <;> simp [D.edgePair.apply_ne, circleArcs.apply_ne]))
 
-/-- Push a new circle across an existing arc, creating a two-crossing Reidemeister clasp.
-The circle is additional to the components of `D`; the result is compared to `D.adjoinCircle`.
-The bit `b` selects the over-strand at the first new crossing. -/
+/-- Push a new circle across an existing arc, creating a two-crossing Reidemeister clasp. The circle
+is additional to the components of {lean}`D`; the result is compared to {lean}`D.adjoinCircle`. The
+bit {lean}`b` selects the over-strand at the first new crossing. -/
 def insertCircleClasp (D : PDCode n) (p : Fin (4 * n)) (b : Bool) : PDCode (n + 2) where
   halfEdge := (circleHalfEdges n).permCongr (Perm.sumCongr D.halfEdge 1)
   edgePair := PerfectMatching.congr (circleHalfEdges n) (circleMatching D p)
@@ -148,7 +151,7 @@ private theorem circleMatching_second (s : Fin 4) :
       ![.inr (.inl 3), .inr (.inl 2), .inr (.inl 1), .inl (D.edgePair.val p)] s := by
   fin_cases s <;> simp [circleMatching, PerfectMatching.congr_val, circleArcs, swap_apply_def]
 
-/-- The arc ending at `p` enters the first crossing at slot `0`. -/
+/-- The arc ending at {lean}`p` enters the first crossing at slot $`0`. -/
 @[simp] theorem insertCircleClasp_edgePair_old_self :
     (D.insertCircleClasp p b).edgePair.val
         (halfEdgeSuccEquiv (n + 1) (.inl (halfEdgeSuccEquiv n (.inl p)))) =
@@ -156,7 +159,7 @@ private theorem circleMatching_second (s : Fin 4) :
   simpa [circleHalfEdges] using edgePair_circleHalfEdges D p b (.inl p) |>.trans
     (congrArg (circleHalfEdges n) (circleMatching_old_self D p))
 
-/-- The other end of the cut arc attaches to slot `3` of the second crossing. -/
+/-- The other end of the cut arc attaches to slot $`3` of the second crossing. -/
 @[simp] theorem insertCircleClasp_edgePair_old_partner :
     (D.insertCircleClasp p b).edgePair.val
         (halfEdgeSuccEquiv (n + 1) (.inl (halfEdgeSuccEquiv n (.inl (D.edgePair.val p))))) =
@@ -331,7 +334,7 @@ private theorem localSmoothingOrbitCount (u v : Bool) : orbitCount
     simp only [↓reduceIte]; omega
 
 /-- The four smoothings leave the original state circles, plus one circle exactly when
-both local slot smoothings agree. The statement uses the actual `A`/`B` state choices. -/
+both local slot smoothings agree. The statement uses the actual $`A`/$`B` state choices. -/
 @[simp] theorem stateLoopCount_insertCircleClasp (s : Fin (n + 2) → Bool) :
     (D.insertCircleClasp p b).stateLoopCount s =
       D.stateLoopCount (Fin.init (Fin.init s)) +
@@ -442,7 +445,7 @@ private theorem orbitCount_circleTraversal_opposite :
     crossingComponentCount_def]
   omega
 
-/-- The circle-and-arc move preserves the component count of `D.adjoinCircle`. -/
+/-- The circle-and-arc move preserves the component count of {lean}`D.adjoinCircle`. -/
 @[simp] theorem componentCount_insertCircleClasp :
     (D.insertCircleClasp p b).componentCount = D.adjoinCircle.componentCount := by
   simp [componentCount_eq, Nat.add_right_comm, Nat.add_assoc]

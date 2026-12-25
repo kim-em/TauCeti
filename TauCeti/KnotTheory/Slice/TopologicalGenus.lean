@@ -6,79 +6,88 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Slice.Genus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological slice genus of a knot
 
-The **topological slice genus** `g_s^top(K)` of a knot `K ⊆ S³` is the least genus of a compact,
-connected, orientable surface *locally flatly* and properly embedded in the four-ball `D⁴` with
-boundary `K`. It is the topological counterpart of the smooth slice genus `TauCeti.sliceGenus`,
-exactly as topological sliceness (`TauCeti.IsTopologicallySlice`) is the counterpart of smooth
-sliceness: it is `0` on topologically slice knots and at most the smooth slice genus, and the gap
-between the two genera is the subject of Freedman's work on topological four-manifolds.
+The *topological slice genus* $`g_s^{\mathrm{top}}(K)` of a knot $`K \subseteq S^3` is the least
+genus of a compact, connected, orientable surface _locally flatly_ and properly embedded in the
+four-ball $`D^4` with boundary $`K`. It is the topological counterpart of the smooth slice genus
+{name}`TauCeti.sliceGenus`, exactly as topological sliceness ({name}`TauCeti.IsTopologicallySlice`)
+is the counterpart of smooth sliceness: it is $`0` on topologically slice knots and at most the
+smooth slice genus, and the gap between the two genera is the subject of Freedman's work on
+topological four-manifolds.
 
-As in `TauCeti.KnotTheory.Slice.Genus`, the knot is a smooth circle embedding `K : S¹ → Sⁿ` into
-the unit sphere of an `(n + 1)`-dimensional real inner product space `E`, with `S³ ⊆ ℝ⁴` the case
-`n = 3`. A **topological slice surface** for `K` (`TauCeti.TopologicalSliceSurface K`) bundles
+As in {module}`TauCeti.KnotTheory.Slice.Genus`, the knot is a smooth circle embedding
+$`K : S^1 \to S^n` into the unit sphere of an $`(n + 1)`-dimensional real inner product space $`E`,
+with $`S^3 \subseteq \mathbb{R}^4` the case $`n = 3`. A *topological slice surface* for $`K`
+({forward}`TauCeti.TopologicalSliceSurface` of $`K`) bundles
 
-* a compact, connected, orientable surface `S` with boundary, modelled on the half-plane
-  `EuclideanHalfSpace 2`;
-* a locally flat embedding `Φ : S → Dⁿ⁺¹` (`TauCeti.IsLocallyFlat`), with tangential model the
-  half-plane and complementary model `ℝⁿ⁻¹`, which is properly embedded (the preimage of the
-  boundary sphere is the boundary of `S`) and carries the boundary of `S` onto the image of `K`.
+* a compact, connected, orientable surface $`S` with boundary, modelled on the half-plane
+  {lean}`EuclideanHalfSpace 2`;
+* a locally flat embedding $`\Phi : S \to D^{n+1}` ({name}`TauCeti.IsLocallyFlat`), with tangential
+  model the half-plane and complementary model $`\mathbb{R}^{n-1}`, which is properly embedded (the
+  preimage of the boundary sphere is the boundary of $`S`) and carries the boundary of $`S` onto the
+  image of $`K`.
 
-Only the embedding is weakened from the smooth case. The abstract surface `S` still carries a
-smooth structure, which is used to state its orientability (`TauCeti.Orientable`). This is no
+Only the embedding is weakened from the smooth case. The abstract surface $`S` still carries a
+smooth structure, which is used to state its orientability ({name}`TauCeti.Orientable`). This is no
 restriction: every compact topological surface is homeomorphic to a smooth one (by Radó's
-triangulation theorem and the classification of surfaces), and the conditions on `Φ` and the
-genus only see the topology of `S`. The same convention is used for locally flat slice discs
-(`TauCeti.IsTopologicalSliceDisc`), whose carrier is the smooth closed unit disc.
+triangulation theorem and the classification of surfaces), and the conditions on $`\Phi` and the
+genus only see the topology of $`S`. The same convention is used for locally flat slice discs
+({name}`TauCeti.IsTopologicalSliceDisc`), whose carrier is the smooth closed unit disc.
 
-A topological slice surface extends the slice surface data `TauCeti.SliceSurfaceData K` shared
-with smooth slice surfaces by the local flatness condition. Its **genus**
-(`TauCeti.SliceSurfaceData.genus`) is thus half the dimension of its first rational homology, as for
-smooth slice surfaces, and the topological slice genus (`TauCeti.topologicalSliceGenus K`) is the
-infimum of these genera in `ℕ∞`.
+A topological slice surface extends the slice surface data {name}`TauCeti.SliceSurfaceData` of $`K`
+shared with smooth slice surfaces by the local flatness condition. Its *genus*
+({name}`TauCeti.SliceSurfaceData.genus`) is thus half the dimension of its first rational homology,
+as for smooth slice surfaces, and the topological slice genus
+({forward}`TauCeti.topologicalSliceGenus` of $`K`) is the infimum of these genera in {lean}`ℕ∞`.
 
 A smooth slice surface is a neat smooth embedding of manifolds with boundary, hence locally flat
-(`TauCeti.IsLocallyFlat.of_isSmoothEmbedding_of_preimage_boundary_of_sub_eq`), so it is a
+({name}`TauCeti.IsLocallyFlat.of_isSmoothEmbedding_of_preimage_boundary_of_sub_eq`), so it is a
 topological slice surface of the same genus
-(`TauCeti.SmoothSliceSurface.toTopologicalSliceSurface`). Hence the topological slice genus is at
-most the smooth one (`TauCeti.topologicalSliceGenus_le_sliceGenus`). A locally flat slice disc is
-a topological slice surface of genus `0`, so topologically slice knots have topological slice genus
-`0`. The converse, that a slice surface of genus `0` is a disc, needs the classification of compact
-surfaces and is not proved here.
+({forward}`TauCeti.SmoothSliceSurface.toTopologicalSliceSurface`). Hence the topological slice genus
+is at most the smooth one ({forward}`TauCeti.topologicalSliceGenus_le_sliceGenus`). A locally flat
+slice disc is a topological slice surface of genus $`0`, so topologically slice knots have
+topological slice genus $`0`. The converse, that a slice surface of genus $`0` is a disc, needs the
+classification of compact surfaces and is not proved here.
 
 ## Main definitions
 
-* `TauCeti.TopologicalSliceSurface K`: a locally flat slice surface for `K`.
-* `TauCeti.topologicalSliceGenus K`: the topological slice genus of `K`, in `ℕ∞`.
-* `TauCeti.SmoothSliceSurface.toTopologicalSliceSurface`: a smooth slice surface, read as a
+* {forward}`TauCeti.TopologicalSliceSurface` of $`K`: a locally flat slice surface for $`K`.
+* {forward}`TauCeti.topologicalSliceGenus` of $`K`: the topological slice genus of $`K`, in
+  {lean}`ℕ∞`.
+* {forward}`TauCeti.SmoothSliceSurface.toTopologicalSliceSurface`: a smooth slice surface, read as a
   topological one.
-* `TauCeti.IsTopologicalSliceDisc.toTopologicalSliceSurface`: a locally flat slice disc as a
-  topological slice surface.
+* {forward}`TauCeti.IsTopologicalSliceDisc.toTopologicalSliceSurface`: a locally flat slice disc as
+  a topological slice surface.
 
 ## Main results
 
-* `TauCeti.topologicalSliceGenus_le_genus`, `TauCeti.le_topologicalSliceGenus_iff`: the
-  topological slice genus is the infimum of the genera of the topological slice surfaces.
-* `TauCeti.topologicalSliceGenus_lt_top_iff`, `TauCeti.exists_genus_eq_topologicalSliceGenus`: it
-  is finite exactly when a topological slice surface exists, and is then attained.
-* `TauCeti.topologicalSliceGenus_le_sliceGenus`: the topological slice genus is at most the smooth
-  slice genus.
-* `TauCeti.topologicalSliceGenus_congr_range`, `TauCeti.topologicalSliceGenus_rotate`,
-  `TauCeti.topologicalSliceGenus_reverse`,
-  `TauCeti.topologicalSliceGenus_congr_linearIsometryEquiv`: it only depends on the image of the
-  knot, and is invariant under linear isometries of the ambient spaces.
-* `TauCeti.IsTopologicallySlice.topologicalSliceGenus_eq_zero`,
-  `TauCeti.topologicalSliceGenus_unknot`: topologically slice knots, and in particular the unknot,
-  have topological slice genus `0`.
+* {forward}`TauCeti.topologicalSliceGenus_le_genus`,
+  {forward}`TauCeti.le_topologicalSliceGenus_iff`: the topological slice genus is the infimum of the
+  genera of the topological slice surfaces.
+* {forward}`TauCeti.topologicalSliceGenus_lt_top_iff`,
+  {forward}`TauCeti.exists_genus_eq_topologicalSliceGenus`: it is finite exactly when a topological
+  slice surface exists, and is then attained.
+* {forward}`TauCeti.topologicalSliceGenus_le_sliceGenus`: the topological slice genus is at most the
+  smooth slice genus.
+* {forward}`TauCeti.topologicalSliceGenus_congr_range`,
+  {forward}`TauCeti.topologicalSliceGenus_rotate`, {forward}`TauCeti.topologicalSliceGenus_reverse`,
+  {forward}`TauCeti.topologicalSliceGenus_congr_linearIsometryEquiv`: it only depends on the image
+  of the knot, and is invariant under linear isometries of the ambient spaces.
+* {forward}`TauCeti.IsTopologicallySlice.topologicalSliceGenus_eq_zero`,
+  {forward}`TauCeti.topologicalSliceGenus_unknot`: topologically slice knots, and in particular the
+  unknot, have topological slice genus $`0`.
 
 ## References
 
-* C. Livingston, *A survey of classical knot concordance*, in *Handbook of Knot Theory* (2005),
+* C. Livingston, _A survey of classical knot concordance_, in _Handbook of Knot Theory_ (2005),
   Section 2, for the smooth and topological four-ball genera.
-* M. Freedman and F. Quinn, *Topology of 4-Manifolds*, Princeton (1990), Section 11.7, for locally
+* M. Freedman and F. Quinn, _Topology of 4-Manifolds_, Princeton (1990), Section 11.7, for locally
   flat surfaces in the four-ball.
 -/
 
@@ -97,13 +106,14 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ
   [Fact (finrank ℝ E = n + 1)] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [Fact (finrank ℝ F = n + 1)]
 
-/-- A **topological slice surface** for a smooth circle embedding `K : S¹ → Sⁿ` in the unit sphere
-of `E`: a compact, connected, orientable surface with boundary, together with a locally flat
-embedding into the closed unit ball of `E`, with tangential model the half-plane and complementary
-model `ℝⁿ⁻¹`, which is properly embedded (the preimage of the boundary sphere is the boundary of the
-surface) and carries the boundary of the surface onto the image of `K`. The surface carries a smooth
-structure only to state its orientability; the embedding is merely locally flat. Its genus is the
-genus `TauCeti.SliceSurfaceData.genus` of the underlying slice surface data. -/
+/-- A *topological slice surface* for a smooth circle embedding $`K : S^1 \to S^n` in the unit
+sphere of {lean}`E`: a compact, connected, orientable surface with boundary, together with a locally
+flat embedding into the closed unit ball of {lean}`E`, with tangential model the half-plane and
+complementary model $`\mathbb{R}^{n-1}`, which is properly embedded (the preimage of the boundary
+sphere is the boundary of the surface) and carries the boundary of the surface onto the image of
+{lean}`K`. The surface carries a smooth structure only to state its orientability; the embedding is
+merely locally flat. Its genus is the genus {name}`TauCeti.SliceSurfaceData.genus` of the underlying
+slice surface data. -/
 structure TopologicalSliceSurface (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1))
     extends SliceSurfaceData K where
   /-- The surface is locally flatly embedded, flat up to the boundary sphere. -/
@@ -113,7 +123,8 @@ namespace TopologicalSliceSurface
 
 variable {K K' : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
 
-/-- A topological slice surface for `K` is one for every knot `K'` with the same image. -/
+/-- A topological slice surface for {lean}`K` is one for every knot {lean}`K'` with the same image.
+-/
 def congrRange (S : TopologicalSliceSurface K) (h : range K = range K') :
     TopologicalSliceSurface K' where
   toSliceSurfaceData := S.toSliceSurfaceData.congrRange h
@@ -125,9 +136,9 @@ theorem genus_congrRange (S : TopologicalSliceSurface K) (h : range K = range K'
     (S.congrRange h).genus = S.genus :=
   S.toSliceSurfaceData.genus_congrRange h
 
-/-- Transport of a topological slice surface for `K` along a linear isometry `e : E ≃ₗᵢ[ℝ] F` of
-the ambient spaces: the same surface, embedded by `e ∘ S.toFun`, is a topological slice surface for
-`K' = e ∘ K`. -/
+/-- Transport of a topological slice surface for {lean}`K` along a linear isometry
+{lean}`e : E ≃ₗᵢ[ℝ] F` of the ambient spaces: the same surface, embedded by
+{lean}`fun x => e (S.toFun x)`, is a topological slice surface for $`K' = e \circ K`. -/
 def mapLinearIsometryEquiv (S : TopologicalSliceSurface K) (e : E ≃ₗᵢ[ℝ] F)
     {K' : SmoothCircleEmbedding (𝓡 n) (sphere (0 : F) 1)} (hK' : ∀ z, (K' z : F) = e (K z)) :
     TopologicalSliceSurface K' where
@@ -151,9 +162,9 @@ open TopologicalSliceSurface
 
 variable {K K' : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
 
-/-- A smooth slice surface for `K`, read as a topological slice surface: a neat smooth embedding of
-manifolds with boundary is locally flat with tangential model the half-plane and complementary
-model `ℝⁿ⁻¹`. -/
+/-- A smooth slice surface for {lean}`K`, read as a topological slice surface: a neat smooth
+embedding of manifolds with boundary is locally flat with tangential model the half-plane and
+complementary model $`\mathbb{R}^{n-1}`. -/
 def SmoothSliceSurface.toTopologicalSliceSurface (S : SmoothSliceSurface K) :
     TopologicalSliceSurface K where
   toSliceSurfaceData := S.toSliceSurfaceData
@@ -166,15 +177,15 @@ theorem SmoothSliceSurface.genus_toTopologicalSliceSurface (S : SmoothSliceSurfa
     S.toTopologicalSliceSurface.genus = S.genus :=
   (rfl)
 
-/-- A locally flat slice disc for `K`, as a topological slice surface whose carrier is the closed
-unit disc: the disc is compact, connected and orientable. -/
+/-- A locally flat slice disc for {lean}`K`, as a topological slice surface whose carrier is the
+closed unit disc: the disc is compact, connected and orientable. -/
 def IsTopologicalSliceDisc.toTopologicalSliceSurface
     {Φ : closedBall (0 : ℂ) 1 → closedBall (0 : E) 1} (h : IsTopologicalSliceDisc K Φ) :
     TopologicalSliceSurface K where
   toSliceSurfaceData := .ofClosedBall Φ h.isEmbedding h.preimage_boundary h.image_range_inclusion
   isLocallyFlat := h.isLocallyFlat
 
-/-- A locally flat slice disc has genus `0`: the disc is contractible, so its first homology
+/-- A locally flat slice disc has genus $`0`: the disc is contractible, so its first homology
 vanishes. -/
 @[simp]
 theorem IsTopologicalSliceDisc.genus_toTopologicalSliceSurface
@@ -182,8 +193,9 @@ theorem IsTopologicalSliceDisc.genus_toTopologicalSliceSurface
     h.toTopologicalSliceSurface.genus = 0 :=
   SliceSurfaceData.genus_ofClosedBall _ h.isEmbedding h.preimage_boundary h.image_range_inclusion
 
-/-- The **topological slice genus** `g_s^top(K)` of a smooth circle embedding `K : S¹ → Sⁿ`: the
-least genus of a topological slice surface for `K`, or `⊤` if there is none. -/
+/-- The *topological slice genus* $`g_s^{\mathrm{top}}(K)` of a smooth circle embedding
+$`K : S^1 \to S^n`: the least genus of a topological slice surface for {lean}`K`, or
+{lean}`(⊤ : ℕ∞)` if there is none. -/
 def topologicalSliceGenus (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) : ℕ∞ :=
   ⨅ S : TopologicalSliceSurface K, (S.genus : ℕ∞)
 
@@ -215,7 +227,7 @@ theorem topologicalSliceGenus_lt_top_iff :
     topologicalSliceGenus K < ⊤ ↔ Nonempty (TopologicalSliceSurface K) :=
   ENat.iInf_natCast_lt_top
 
-/-- **The topological slice genus is at most the smooth slice genus**: every smooth slice surface
+/-- *The topological slice genus is at most the smooth slice genus*: every smooth slice surface
 is a topological slice surface of the same genus. -/
 theorem topologicalSliceGenus_le_sliceGenus : topologicalSliceGenus K ≤ sliceGenus K :=
   le_sliceGenus_iff.2 fun S ↦ by
@@ -242,8 +254,8 @@ theorem topologicalSliceGenus_reverse : topologicalSliceGenus K.reverse = topolo
   topologicalSliceGenus_congr_range K.range_reverse
 
 /-- The topological slice genus is invariant under linear isometries of the ambient spaces: if
-`K' = e ∘ K` for a linear isometry `e : E ≃ₗᵢ[ℝ] F`, then `K'` and `K` have the same topological
-slice genus. -/
+$`K' = e \circ K` for a linear isometry {lean}`e : E ≃ₗᵢ[ℝ] F`, then {lean}`K'` and {lean}`K` have
+the same topological slice genus. -/
 theorem topologicalSliceGenus_congr_linearIsometryEquiv (e : E ≃ₗᵢ[ℝ] F)
     {K' : SmoothCircleEmbedding (𝓡 n) (sphere (0 : F) 1)} (hK' : ∀ z, (K' z : F) = e (K z)) :
     topologicalSliceGenus K' = topologicalSliceGenus K := by
@@ -254,14 +266,14 @@ theorem topologicalSliceGenus_congr_linearIsometryEquiv (e : E ≃ₗᵢ[ℝ] F)
     (le_topologicalSliceGenus_iff.2 fun S ↦ by
       simpa using topologicalSliceGenus_le_genus (S.mapLinearIsometryEquiv e.symm hK))
 
-/-- **Topologically slice knots have topological slice genus `0`.** -/
+/-- *Topologically slice knots have topological slice genus $`0`.* -/
 theorem IsTopologicallySlice.topologicalSliceGenus_eq_zero (h : IsTopologicallySlice K) :
     topologicalSliceGenus K = 0 := by
   obtain ⟨Φ, hΦ⟩ := h.elim
   exact nonpos_iff_eq_zero.1 <| by
     simpa using topologicalSliceGenus_le_genus hΦ.toTopologicalSliceSurface
 
-/-- **The unknot has topological slice genus `0`.** -/
+/-- *The unknot has topological slice genus $`0`.* -/
 @[simp]
 theorem topologicalSliceGenus_unknot : topologicalSliceGenus unknot = 0 :=
   isTopologicallySlice_unknot.topologicalSliceGenus_eq_zero

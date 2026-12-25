@@ -8,23 +8,26 @@ module
 public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.LinearAlgebra.Basis.Defs
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate bounds in a basis over an ordered ring
 
-Over a strictly ordered ring `R`, if a positive scalar multiple `c • z` of a vector `z` is an
-`R`-linear combination `∑ j ∈ s, r j • a j` with coefficients bounded in absolute value by `c`,
-then each coordinate of `z` in a basis `b` has absolute value at most the sum of the absolute
-values of the corresponding coordinates of the generators `a j`. Specializing to natural multiples
-`n • z = ∑ j ∈ s, r j • a j` with `0 < n` and `r j ≤ n` bounds representatives of remainder vectors
-inside a fundamental coordinate box.
+Over a strictly ordered ring $`R`, if a positive scalar multiple $`c \cdot z` of a vector $`z` is an
+$`R`-linear combination $`\sum_{j \in s} r(j) \cdot a(j)` with coefficients bounded in absolute
+value by $`c`, then each coordinate of $`z` in a basis $`b` has absolute value at most the sum of
+the absolute values of the corresponding coordinates of the generators $`a(j)`. Specializing to
+natural multiples $`n \cdot z = \sum_{j \in s} r(j) \cdot a(j)` with $`0 < n` and $`r j \le n`
+bounds representatives of remainder vectors inside a fundamental coordinate box.
 
 ## Main results
 
-* `Module.Basis.abs_repr_le_of_smul_eq_sum`: coordinate bound for `c • z = ∑ j ∈ s, r j • a j`
-  when `0 < c` and `|r j| ≤ c`.
-* `Module.Basis.abs_repr_le_of_nsmul_eq_sum`: specialization to natural multiples
-  `n • z = ∑ j ∈ s, r j • a j` with `0 < n` and `r j ≤ n`.
+* {forward}`Module.Basis.abs_repr_le_of_smul_eq_sum`: coordinate bound for
+  $`c \cdot z = \sum_{j \in s} r(j) \cdot a(j)` when $`0 < c` and $`|r j| \le c`.
+* {forward}`Module.Basis.abs_repr_le_of_nsmul_eq_sum`: specialization to natural multiples
+  $`n \cdot z = \sum_{j \in s} r(j) \cdot a(j)` with $`0 < n` and $`r j \le n`.
 -/
 
 public section
@@ -34,8 +37,9 @@ namespace Module.Basis
 variable {ι κ R M : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
   [AddCommGroup M] [Module R M]
 
-/-- If `c • z = ∑ j ∈ s, r j • a j` with `0 < c` and `|r j| ≤ c` for every `j ∈ s`, then each
-`b`-coordinate of `z` has absolute value at most `∑ j ∈ s, |b.repr (a j) i|`. -/
+/-- If {lean}`c • z = ∑ j ∈ s, r j • a j` with $`0 < c` and $`|r j| \le c` for every $`j \in s`,
+then each {lean}`b`-coordinate of {lean}`z` has absolute value at most
+{lean}`∑ j ∈ s, |b.repr (a j) i|`. -/
 theorem abs_repr_le_of_smul_eq_sum (b : Basis ι R M) {s : Finset κ} {c : R} (hc : 0 < c)
     {a : κ → M} {r : κ → R} (hr : ∀ j ∈ s, |r j| ≤ c) {z : M}
     (hz : c • z = ∑ j ∈ s, r j • a j) (i : ι) :
@@ -52,8 +56,9 @@ theorem abs_repr_le_of_smul_eq_sum (b : Basis ι R M) {s : Finset κ} {c : R} (h
     _ = c * ∑ j ∈ s, |b.repr (a j) i| := (Finset.mul_sum _ _ _).symm
   exact le_of_mul_le_mul_left hle hc
 
-/-- If `n • z = ∑ j ∈ s, r j • a j` with `0 < n` and `r j ≤ n` for every `j ∈ s`, then each
-`b`-coordinate of `z` has absolute value at most `∑ j ∈ s, |b.repr (a j) i|`. -/
+/-- If {lean}`n • z = ∑ j ∈ s, r j • a j` with $`0 < n` and $`r j \le n` for every $`j \in s`, then
+each {lean}`b`-coordinate of {lean}`z` has absolute value at most {lean}`∑ j ∈ s, |b.repr (a j) i|`.
+-/
 theorem abs_repr_le_of_nsmul_eq_sum (b : Basis ι R M) {s : Finset κ} {n : ℕ} (hn : 0 < n)
     {a : κ → M} {r : κ → ℕ} (hr : ∀ j ∈ s, r j ≤ n) {z : M}
     (hz : n • z = ∑ j ∈ s, r j • a j) (i : ι) :

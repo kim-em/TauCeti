@@ -8,21 +8,25 @@ module
 public import TauCeti.KnotTheory.PDCode.DisjointUnion.Basic
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Saddle
 public import TauCeti.KnotTheory.PDCode.RotateCrossing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of the circles of a smoothed PD-code
 
-The circles of a smoothed PD-code (`TauCeti.PDCode.ResolvedCircle`) are built from half-edge
+The circles of a smoothed PD-code ({name}`TauCeti.PDCode.ResolvedCircle`) are built from half-edge
 labels, so two codes describing the same smoothed diagram have different, but canonically
 bijective, circle types. The Khovanov chain groups are tensor products indexed by these circles,
 so every comparison of diagrams has to carry such a bijection along, functorially.
 
-A `TauCeti.PDCode.SmoothingEquiv D s D' s'` is a bijection of half-edges carrying the arcs of `D`
-to the arcs of `D'` and the traversal of `D` smoothed by `s` to the traversal of `D'` smoothed by
-`s'`, together with a bijection between the labels of the crossing-free circles. It induces a
-bijection of resolved circles, `TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr`, sending the
-circle through a half-edge to the circle through its image. Smoothing equivalences form a
-groupoid, and the induced bijections respect identities, inverses and composition.
+A {forward_lean}`TauCeti.PDCode.SmoothingEquiv D s D' s'` is a bijection of half-edges carrying the
+arcs of $`D` to the arcs of $`D'` and the traversal of $`D` smoothed by $`s` to the traversal of
+$`D'` smoothed by $`s'`, together with a bijection between the labels of the crossing-free circles.
+It induces a bijection of resolved circles,
+{forward}`TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr`, sending the circle through a half-edge
+to the circle through its image. Smoothing equivalences form a groupoid, and the induced bijections
+respect identities, inverses and composition.
 
 Transport carrying the slots of a crossing bijectively preserves the circles through that
 crossing and hence their number. When the source and target transports of a saddle use the
@@ -32,55 +36,56 @@ saddle correspondence. This supplies the circle-level naturality square for reso
 The smoothing equivalences provided here are those of the native operations which keep the
 smoothed diagram:
 
-* relabelling half-edges and crossings (`TauCeti.PDCode.relabel`), where the state is read at the
-  old crossing names;
-* mirroring (`TauCeti.PDCode.mirror`), which exchanges the `A`- and `B`-smoothings and so negates
-  the state;
-* reading a crossing from another slot (`TauCeti.PDCode.rotateCrossing`);
+* relabelling half-edges and crossings ({name}`TauCeti.PDCode.relabel`), where the state is read at
+  the old crossing names;
+* mirroring ({name}`TauCeti.PDCode.mirror`), which exchanges the $`A`- and $`B`-smoothings and so
+  negates the state;
+* reading a crossing from another slot ({name}`TauCeti.PDCode.rotateCrossing`);
 * permuting the labels of the crossing-free circles.
 
-A `TauCeti.PDCode.ResolutionEquiv D D'` identifies all smoothings of `D` with those of `D'` at
-once, along a bijection of crossings, by one half-edge bijection and one bijection of crossing-free
-labels. It gives a smoothing equivalence for every state, and so transports the whole cube of
-resolutions. Relabelling, reading a crossing from another slot and permuting the crossing-free
-labels are such identifications.
+A {forward_lean}`TauCeti.PDCode.ResolutionEquiv D D'` identifies all smoothings of $`D` with those
+of $`D'` at once, along a bijection of crossings, by one half-edge bijection and one bijection of
+crossing-free labels. It gives a smoothing equivalence for every state, and so transports the whole
+cube of resolutions. Relabelling, reading a crossing from another slot and permuting the
+crossing-free labels are such identifications.
 
-Finally, the circles of a disjoint union (`TauCeti.PDCode.disjointUnion`) are the circles of the
-two summands, smoothed by the two restrictions of the state
-(`TauCeti.PDCode.disjointUnionResolvedCircleEquiv`).
+Finally, the circles of a disjoint union ({name}`TauCeti.PDCode.disjointUnion`) are the circles of
+the two summands, smoothed by the two restrictions of the state
+({forward}`TauCeti.PDCode.disjointUnionResolvedCircleEquiv`).
 
 ## Main definitions
 
-* `TauCeti.PDCode.SmoothingEquiv`: an isomorphism of smoothed PD-codes.
-* `TauCeti.PDCode.SmoothingEquiv.crossingCircleCongr`,
-  `TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr`: the induced bijections of circles.
-* `TauCeti.PDCode.SmoothingEquiv.relabel`, `TauCeti.PDCode.SmoothingEquiv.mirror`,
-  `TauCeti.PDCode.SmoothingEquiv.rotateCrossing`,
-  `TauCeti.PDCode.SmoothingEquiv.crossinglessPerm`: the smoothing equivalences of the native
-  operations.
-* `TauCeti.PDCode.ResolutionEquiv`: an identification of all smoothings of two codes, with its
-  smoothing equivalences `TauCeti.PDCode.ResolutionEquiv.smoothingEquiv` and the instances
-  `TauCeti.PDCode.ResolutionEquiv.relabel`, `TauCeti.PDCode.ResolutionEquiv.rotateCrossing` and
-  `TauCeti.PDCode.ResolutionEquiv.crossinglessPerm`.
-* `TauCeti.PDCode.disjointUnionResolvedCircleEquiv`: the circles of a disjoint union.
+* {forward}`TauCeti.PDCode.SmoothingEquiv`: an isomorphism of smoothed PD-codes.
+* {forward}`TauCeti.PDCode.SmoothingEquiv.crossingCircleCongr`,
+  {forward}`TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr`: the induced bijections of circles.
+* {forward}`TauCeti.PDCode.SmoothingEquiv.relabel`, {forward}`TauCeti.PDCode.SmoothingEquiv.mirror`,
+  {forward}`TauCeti.PDCode.SmoothingEquiv.rotateCrossing`,
+  {forward}`TauCeti.PDCode.SmoothingEquiv.crossinglessPerm`: the smoothing equivalences of the
+  native operations.
+* {forward}`TauCeti.PDCode.ResolutionEquiv`: an identification of all smoothings of two codes, with
+  its smoothing equivalences {forward}`TauCeti.PDCode.ResolutionEquiv.smoothingEquiv` and the
+  instances {forward}`TauCeti.PDCode.ResolutionEquiv.relabel`,
+  {forward}`TauCeti.PDCode.ResolutionEquiv.rotateCrossing` and
+  {forward}`TauCeti.PDCode.ResolutionEquiv.crossinglessPerm`.
+* {forward}`TauCeti.PDCode.disjointUnionResolvedCircleEquiv`: the circles of a disjoint union.
 
 ## Main results
 
-* `TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr_refl`,
-  `TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr_symm`,
-  `TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr_trans`: the identity, inverse and
+* {forward}`TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr_refl`,
+  {forward}`TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr_symm`,
+  {forward}`TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr_trans`: the identity, inverse and
   composition laws.
-* `TauCeti.PDCode.SmoothingEquiv.image_crossingCircleCongr_circlesAt`,
-  `TauCeti.PDCode.SmoothingEquiv.card_circlesAt_eq`: transport carrying the slots of a crossing
-  bijectively carries the circles through it, and so their number.
-* `TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr_saddleResolvedCircleMap`: induced circle
-  bijections commute with saddle correspondences.
-* `TauCeti.PDCode.eqvGen_circleStep_disjointUnion_iff`: two half-edges of a disjoint union lie on
-  one circle exactly when they do so within one summand.
+* {forward}`TauCeti.PDCode.SmoothingEquiv.image_crossingCircleCongr_circlesAt`,
+  {forward}`TauCeti.PDCode.SmoothingEquiv.card_circlesAt_eq`: transport carrying the slots of a
+  crossing bijectively carries the circles through it, and so their number.
+* {forward}`TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr_saddleResolvedCircleMap`: induced
+  circle bijections commute with saddle correspondences.
+* {forward}`TauCeti.PDCode.eqvGen_circleStep_disjointUnion_iff`: two half-edges of a disjoint union
+  lie on one circle exactly when they do so within one summand.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), 359-426,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), 359-426,
   §2 (the circles of a resolution).
 -/
 
@@ -94,12 +99,12 @@ namespace PDCode
 
 variable {n m r : ℕ}
 
-/-- An isomorphism between the PD-code `D` smoothed according to the state `s` and the PD-code
-`D'` smoothed according to `s'`: a bijection of half-edges carrying the arc matching of `D` to
-that of `D'` and the smoothed traversal `TauCeti.PDCode.statePerm D s` to `D'.statePerm s'`,
-together with a bijection between the labels of the crossing-free circles. It induces a bijection
-between the circles of the two smoothed diagrams
-(`TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr`). -/
+/-- An isomorphism between the PD-code {lean}`D` smoothed according to the state {lean}`s` and the
+PD-code {lean}`D'` smoothed according to {lean}`s'`: a bijection of half-edges carrying the arc
+matching of {lean}`D` to that of {lean}`D'` and the smoothed traversal
+{lean}`TauCeti.PDCode.statePerm D s` to {lean}`D'.statePerm s'`, together with a bijection between
+the labels of the crossing-free circles. It induces a bijection between the circles of the two
+smoothed diagrams ({forward}`TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr`). -/
 @[ext]
 structure SmoothingEquiv (D : PDCode n) (s : Fin n → Bool) (D' : PDCode m) (s' : Fin m → Bool)
     where
@@ -107,10 +112,10 @@ structure SmoothingEquiv (D : PDCode n) (s : Fin n → Bool) (D' : PDCode m) (s'
   halfEdgeEquiv : Fin (4 * n) ≃ Fin (4 * m)
   /-- The bijection between the labels of the crossing-free circles. -/
   crossinglessEquiv : Fin D.crossinglessComponentCount ≃ Fin D'.crossinglessComponentCount
-  /-- The half-edge bijection carries the arc matching of `D` to that of `D'`. -/
+  /-- The half-edge bijection carries the arc matching of {lean}`D` to that of {lean}`D'`. -/
   edgePair_apply (x : Fin (4 * n)) :
     D'.edgePair.val (halfEdgeEquiv x) = halfEdgeEquiv (D.edgePair.val x)
-  /-- The half-edge bijection carries the smoothed traversal of `D` to that of `D'`. -/
+  /-- The half-edge bijection carries the smoothed traversal of {lean}`D` to that of {lean}`D'`. -/
   statePerm_apply (x : Fin (4 * n)) :
     D'.statePerm s' (halfEdgeEquiv x) = halfEdgeEquiv (D.statePerm s x)
 
@@ -229,8 +234,8 @@ theorem statePerm_eq_permCongr (e : D.SmoothingEquiv s D' s') :
   obtain ⟨x, rfl⟩ := e.halfEdgeEquiv.surjective x
   rw [e.statePerm_apply, permCongr_apply, symm_apply_apply]
 
-/-- Two half-edges lie on one circle of the smoothed `D'` exactly when their preimages under a
-smoothing equivalence lie on one circle of the smoothed `D`. -/
+/-- Two half-edges lie on one circle of the smoothed {lean}`D'` exactly when their preimages under a
+smoothing equivalence lie on one circle of the smoothed {lean}`D`. -/
 theorem eqvGen_circleStep_apply_iff (e : D.SmoothingEquiv s D' s') {x y : Fin (4 * n)} :
     Relation.EqvGen (D'.CircleStep s') (e.halfEdgeEquiv x) (e.halfEdgeEquiv y) ↔
       Relation.EqvGen (D.CircleStep s) x y := by
@@ -249,7 +254,7 @@ theorem crossingCircleCongr_mk (e : D.SmoothingEquiv s D' s') (x : Fin (4 * n)) 
     e.crossingCircleCongr ⟦x⟧ = ⟦e.halfEdgeEquiv x⟧ :=
   Quotient.congr_mk _ _ x
 
-/-- **The bijection of circles induced by a smoothing equivalence**: the circle through a
+/-- *The bijection of circles induced by a smoothing equivalence*: the circle through a
 half-edge goes to the circle through its image, and the crossing-free circles are matched by the
 bijection of their labels. -/
 def resolvedCircleCongr (e : D.SmoothingEquiv s D' s') :
@@ -257,7 +262,7 @@ def resolvedCircleCongr (e : D.SmoothingEquiv s D' s') :
   e.crossingCircleCongr.sumCongr e.crossinglessEquiv
 
 /-- On the circles meeting a crossing, the induced bijection is
-`TauCeti.PDCode.SmoothingEquiv.crossingCircleCongr`. -/
+{name}`TauCeti.PDCode.SmoothingEquiv.crossingCircleCongr`. -/
 @[simp]
 theorem resolvedCircleCongr_inl (e : D.SmoothingEquiv s D' s') (c : D.CrossingCircle s) :
     e.resolvedCircleCongr (.inl c) = .inl (e.crossingCircleCongr c) :=
@@ -297,12 +302,12 @@ theorem crossingCircleCongr_trans (e : D.SmoothingEquiv s D' s')
   induction c using Quotient.inductionOn
   simp
 
-/-- **The identity law**: the identity smoothing equivalence induces the identity on circles. -/
+/-- *The identity law*: the identity smoothing equivalence induces the identity on circles. -/
 @[simp]
 theorem resolvedCircleCongr_refl : (refl D s).resolvedCircleCongr = Equiv.refl _ := by
   ext (c | i) <;> simp
 
-/-- **The inverse law**: the inverse smoothing equivalence induces the inverse bijection of
+/-- *The inverse law*: the inverse smoothing equivalence induces the inverse bijection of
 circles. -/
 @[simp]
 theorem resolvedCircleCongr_symm (e : D.SmoothingEquiv s D' s') :
@@ -310,7 +315,7 @@ theorem resolvedCircleCongr_symm (e : D.SmoothingEquiv s D' s') :
   rw [resolvedCircleCongr, resolvedCircleCongr, crossingCircleCongr_symm, symm_crossinglessEquiv,
     Equiv.sumCongr_symm]
 
-/-- **The composition law**: a composite of smoothing equivalences induces the composite
+/-- *The composition law*: a composite of smoothing equivalences induces the composite
 bijection of circles. -/
 @[simp]
 theorem resolvedCircleCongr_trans (e : D.SmoothingEquiv s D' s')
@@ -320,9 +325,9 @@ theorem resolvedCircleCongr_trans (e : D.SmoothingEquiv s D' s')
 
 /-! ### Transport of the circles through a crossing and of saddle correspondences -/
 
-/-- A smoothing equivalence carrying the slots of `c` bijectively to those of `c'` carries
-exactly the circles through `c` to those through `c'`. The slot bijection permits a different
-choice of the first slot at the crossing. -/
+/-- A smoothing equivalence carrying the slots of {lean}`c` bijectively to those of {lean}`c'`
+carries exactly the circles through {lean}`c` to those through {lean}`c'`. The slot bijection
+permits a different choice of the first slot at the crossing. -/
 theorem image_crossingCircleCongr_circlesAt (e : D.SmoothingEquiv s D' s')
     {c : Fin n} {c' : Fin m} (slots : Fin 4 ≃ Fin 4)
     (hcross : ∀ k, e.halfEdgeEquiv (D.crossing c k) = D'.crossing c' (slots k)) :
@@ -364,9 +369,10 @@ theorem resolvedCircleCongr_saddleResolvedCircleMap
 
 /-! ### The smoothing equivalences of the native operations -/
 
-/-- **Relabelling** the half-edges along `half` and the crossings along `cross` is a smoothing
-equivalence from `D` smoothed by `t ∘ cross` to the relabelled code smoothed by `t`: the state is
-read at the old crossing names. The crossing-free circles keep their labels. -/
+/-- *Relabelling* the half-edges along {lean}`half` and the crossings along {lean}`cross` is a
+smoothing equivalence from {lean}`D` smoothed by {lean}`t ∘ cross` to the relabelled code smoothed
+by {lean}`t`: the state is read at the old crossing names. The crossing-free circles keep their
+labels. -/
 def relabel (D : PDCode n) (half : Fin (4 * n) ≃ Fin (4 * m)) (cross : Fin n ≃ Fin m)
     (t : Fin m → Bool) : D.SmoothingEquiv (t ∘ cross) (D.relabel half cross) t where
   halfEdgeEquiv := half
@@ -390,9 +396,9 @@ theorem relabel_crossinglessEquiv (D : PDCode n) (half : Fin (4 * n) ≃ Fin (4 
       finCongr (D.relabel_crossinglessComponentCount half cross).symm :=
   (rfl)
 
-/-- **Mirroring** exchanges the `A`- and `B`-smoothings, so it is a smoothing equivalence from `D`
-smoothed by a state `t` to the mirror smoothed by the complementary state `s`, which is the
-identity on half-edges. -/
+/-- *Mirroring* exchanges the $`A`- and $`B`-smoothings, so it is a smoothing equivalence from
+{lean}`D` smoothed by a state {lean}`t` to the mirror smoothed by the complementary state {lean}`s`,
+which is the identity on half-edges. -/
 def mirror (D : PDCode n) {s t : Fin n → Bool} (h : ∀ i, t i = !s i) :
     D.SmoothingEquiv t D.mirror s where
   halfEdgeEquiv := Equiv.refl _
@@ -412,7 +418,7 @@ theorem mirror_crossinglessEquiv (D : PDCode n) {s t : Fin n → Bool} (h : ∀ 
     (mirror D h).crossinglessEquiv = finCongr D.mirror_crossinglessComponentCount.symm :=
   (rfl)
 
-/-- **Reading a crossing from another slot** does not change the smoothed diagram: it is a
+/-- *Reading a crossing from another slot* does not change the smoothed diagram: it is a
 smoothing equivalence which is the identity on half-edges. -/
 def rotateCrossing (D : PDCode n) (i : Fin n) (s : Fin n → Bool) :
     D.SmoothingEquiv s (D.rotateCrossing i) s where
@@ -434,7 +440,7 @@ theorem rotateCrossing_crossinglessEquiv (D : PDCode n) (i : Fin n) (s : Fin n �
       finCongr (D.rotateCrossing_crossinglessComponentCount i).symm :=
   (rfl)
 
-/-- **Permuting the labels of the crossing-free circles** is a smoothing equivalence of every
+/-- *Permuting the labels of the crossing-free circles* is a smoothing equivalence of every
 smoothed code to itself, which is the identity on half-edges. -/
 def crossinglessPerm (D : PDCode n) (s : Fin n → Bool)
     (σ : Perm (Fin D.crossinglessComponentCount)) : D.SmoothingEquiv s D s where
@@ -450,7 +456,7 @@ theorem crossinglessPerm_halfEdgeEquiv (D : PDCode n) (s : Fin n → Bool)
     (crossinglessPerm D s σ).halfEdgeEquiv = Equiv.refl _ :=
   (rfl)
 
-/-- Permuting the crossing-free labels by `σ` acts on them by `σ`. -/
+/-- Permuting the crossing-free labels by {lean}`σ` acts on them by {lean}`σ`. -/
 @[simp]
 theorem crossinglessPerm_crossinglessEquiv (D : PDCode n) (s : Fin n → Bool)
     (σ : Perm (Fin D.crossinglessComponentCount)) :
@@ -461,20 +467,22 @@ end SmoothingEquiv
 
 /-! ### Transport of all smoothings at once -/
 
-/-- An identification of all the smoothings of `D` with those of `D'` along a bijection of
-crossings: a bijection of half-edges carrying the arcs of `D` to those of `D'`, such that for
-every state `t` of `D'` it carries the traversal of `D` smoothed by `t ∘ crossingEquiv` to the
-traversal of `D'` smoothed by `t`, together with a bijection between the labels of the
-crossing-free circles. It then carries the slots of each crossing `c` bijectively to those of
-`crossingEquiv c` (`TauCeti.PDCode.ResolutionEquiv.exists_slots`). Each state gives a
-smoothing equivalence (`TauCeti.PDCode.ResolutionEquiv.smoothingEquiv`), all with the same
-half-edge and isolated-circle bijections, so these transports commute with every saddle of the
-cube of resolutions.
+/-- An identification of all the smoothings of {lean}`D` with those of {lean}`D'` along a bijection
+of crossings: a bijection of half-edges carrying the arcs of {lean}`D` to those of {lean}`D'`, such
+that for every state $`t` of {lean}`D'` it carries the traversal of {lean}`D` smoothed by
+{forward_lean (ns := TauCeti.PDCode.ResolutionEquiv)}`t ∘ crossingEquiv` to the traversal of
+{lean}`D'` smoothed by $`t`, together with a bijection between the labels of the crossing-free
+circles. It then carries the slots of each crossing $`c` bijectively to those of
+{forward_lean (ns := TauCeti.PDCode.ResolutionEquiv)}`crossingEquiv c`
+({forward}`TauCeti.PDCode.ResolutionEquiv.exists_slots`). Each state gives a smoothing equivalence
+({forward}`TauCeti.PDCode.ResolutionEquiv.smoothingEquiv`), all with the same half-edge and
+isolated-circle bijections, so these transports commute with every saddle of the cube of
+resolutions.
 
-Relabelling (`TauCeti.PDCode.ResolutionEquiv.relabel`), reading a crossing from another slot
-(`TauCeti.PDCode.ResolutionEquiv.rotateCrossing`) and permuting the crossing-free labels
-(`TauCeti.PDCode.ResolutionEquiv.crossinglessPerm`) are such identifications. Mirroring is not:
-it exchanges the `A`- and `B`-smoothings. -/
+Relabelling ({forward}`TauCeti.PDCode.ResolutionEquiv.relabel`), reading a crossing from another
+slot ({forward}`TauCeti.PDCode.ResolutionEquiv.rotateCrossing`) and permuting the crossing-free
+labels ({forward}`TauCeti.PDCode.ResolutionEquiv.crossinglessPerm`) are such identifications.
+Mirroring is not: it exchanges the $`A`- and $`B`-smoothings. -/
 structure ResolutionEquiv (D : PDCode n) (D' : PDCode m) where
   /-- The bijection of crossings. -/
   crossingEquiv : Fin n ≃ Fin m
@@ -482,11 +490,12 @@ structure ResolutionEquiv (D : PDCode n) (D' : PDCode m) where
   halfEdgeEquiv : Fin (4 * n) ≃ Fin (4 * m)
   /-- The bijection between the labels of the crossing-free circles. -/
   crossinglessEquiv : Fin D.crossinglessComponentCount ≃ Fin D'.crossinglessComponentCount
-  /-- The half-edge bijection carries the arc matching of `D` to that of `D'`. -/
+  /-- The half-edge bijection carries the arc matching of {lean}`D` to that of {lean}`D'`. -/
   edgePair_apply (x : Fin (4 * n)) :
     D'.edgePair.val (halfEdgeEquiv x) = halfEdgeEquiv (D.edgePair.val x)
-  /-- The half-edge bijection carries the traversal of `D` smoothed by `t ∘ crossingEquiv` to the
-  traversal of `D'` smoothed by `t`. -/
+  /-- The half-edge bijection carries the traversal of {lean}`D` smoothed by
+  {forward_lean (ns := TauCeti.PDCode.ResolutionEquiv)}`t ∘ crossingEquiv` to the traversal of
+  {lean}`D'` smoothed by {lean}`t`. -/
   statePerm_apply (t : Fin m → Bool) (x : Fin (4 * n)) :
     D'.statePerm t (halfEdgeEquiv x) = halfEdgeEquiv (D.statePerm (t ∘ crossingEquiv) x)
 
@@ -494,8 +503,8 @@ namespace ResolutionEquiv
 
 variable {D : PDCode n} {D' : PDCode m} {D'' : PDCode r}
 
-/-- The half-edge bijection carries the four half-edges of `c` bijectively onto those of
-`crossingEquiv c`, by a slot bijection `Fin 4 ≃ Fin 4`. -/
+/-- The half-edge bijection carries the four half-edges of {lean}`c` bijectively onto those of
+{forward_lean}`crossingEquiv c`, by a slot bijection {lean}`Fin 4 ≃ Fin 4`. -/
 theorem exists_slots (E : D.ResolutionEquiv D') (c : Fin n) :
     ∃ slots : Fin 4 ≃ Fin 4, ∀ k,
       E.halfEdgeEquiv (D.crossing c k) = D'.crossing (E.crossingEquiv c) (slots k) := by
@@ -547,7 +556,7 @@ theorem exists_slots (E : D.ResolutionEquiv D') (c : Fin n) :
 
 /-- Two identifications of all smoothings with the same half-edge and crossing-free bijections
 are equal: the crossing bijection is determined by the half-edge bijection, since
-`crossingEquiv c` is the crossing of the image of any slot of `c`. -/
+{forward_lean}`crossingEquiv c` is the crossing of the image of any slot of $`c`. -/
 @[ext]
 theorem ext {E F : D.ResolutionEquiv D'} (h : E.halfEdgeEquiv = F.halfEdgeEquiv)
     (h' : E.crossinglessEquiv = F.crossinglessEquiv) : E = F := by
@@ -565,8 +574,9 @@ theorem ext {E F : D.ResolutionEquiv D'} (h : E.halfEdgeEquiv = F.halfEdgeEquiv)
   cases h'
   rfl
 
-/-- The smoothing equivalence of an identification of all smoothings, from `D` smoothed by `s` to
-`D'` smoothed by a state `t` which agrees with `s` along the crossing bijection. -/
+/-- The smoothing equivalence of an identification of all smoothings, from {lean}`D` smoothed by
+{lean}`s` to {lean}`D'` smoothed by a state {lean}`t` which agrees with {lean}`s` along the crossing
+bijection. -/
 def smoothingEquiv (E : D.ResolutionEquiv D') {s : Fin n → Bool} {t : Fin m → Bool}
     (h : ∀ i, t (E.crossingEquiv i) = s i) : D.SmoothingEquiv s D' t where
   halfEdgeEquiv := E.halfEdgeEquiv
@@ -591,7 +601,7 @@ theorem smoothingEquiv_crossinglessEquiv (E : D.ResolutionEquiv D') {s : Fin n �
     (E.smoothingEquiv h).crossinglessEquiv = E.crossinglessEquiv :=
   (rfl)
 
-/-- The identity identification of the smoothings of `D`. -/
+/-- The identity identification of the smoothings of {lean}`D`. -/
 def refl (D : PDCode n) : D.ResolutionEquiv D where
   crossingEquiv := Equiv.refl _
   halfEdgeEquiv := Equiv.refl _
@@ -738,8 +748,8 @@ theorem ofEq_crossinglessEquiv {D₁ D₂ : PDCode n} (h : D₁ = D₂) :
     (ofEq h).crossinglessEquiv = finCongr (congrArg crossinglessComponentCount h) :=
   (rfl)
 
-/-- **Relabelling** the half-edges along `half` and the crossings along `cross` identifies the
-smoothings of `D` with those of the relabelled code. The crossing-free circles keep their
+/-- *Relabelling* the half-edges along {lean}`half` and the crossings along {lean}`cross` identifies
+the smoothings of {lean}`D` with those of the relabelled code. The crossing-free circles keep their
 labels. -/
 def relabel (D : PDCode n) (half : Fin (4 * n) ≃ Fin (4 * m)) (cross : Fin n ≃ Fin m) :
     D.ResolutionEquiv (D.relabel half cross) where
@@ -749,13 +759,13 @@ def relabel (D : PDCode n) (half : Fin (4 * n) ≃ Fin (4 * m)) (cross : Fin n �
   edgePair_apply x := by rw [relabel_edgePair, PerfectMatching.congr_val_apply_apply]
   statePerm_apply t := (SmoothingEquiv.relabel D half cross t).statePerm_apply
 
-/-- Relabelling acts on crossings by `cross`. -/
+/-- Relabelling acts on crossings by {lean}`cross`. -/
 @[simp]
 theorem relabel_crossingEquiv (D : PDCode n) (half : Fin (4 * n) ≃ Fin (4 * m))
     (cross : Fin n ≃ Fin m) : (relabel D half cross).crossingEquiv = cross :=
   (rfl)
 
-/-- Relabelling acts on half-edges by `half`. -/
+/-- Relabelling acts on half-edges by {lean}`half`. -/
 @[simp]
 theorem relabel_halfEdgeEquiv (D : PDCode n) (half : Fin (4 * n) ≃ Fin (4 * m))
     (cross : Fin n ≃ Fin m) : (relabel D half cross).halfEdgeEquiv = half :=
@@ -770,7 +780,7 @@ theorem relabel_crossinglessEquiv (D : PDCode n) (half : Fin (4 * n) ≃ Fin (4 
   (rfl)
 
 /-- Relabelling is a smoothing equivalence of every state; it is
-`TauCeti.PDCode.SmoothingEquiv.relabel`. -/
+{name}`TauCeti.PDCode.SmoothingEquiv.relabel`. -/
 @[simp]
 theorem relabel_smoothingEquiv (D : PDCode n) (half : Fin (4 * n) ≃ Fin (4 * m))
     (cross : Fin n ≃ Fin m) (t : Fin m → Bool)
@@ -778,8 +788,8 @@ theorem relabel_smoothingEquiv (D : PDCode n) (half : Fin (4 * n) ≃ Fin (4 * m
     (relabel D half cross).smoothingEquiv h = SmoothingEquiv.relabel D half cross t :=
   (rfl)
 
-/-- **Reading a crossing from another slot** keeps every smoothing: it identifies the smoothings
-of `D` with those of the rotated code, by the identity on crossings and half-edges. -/
+/-- *Reading a crossing from another slot* keeps every smoothing: it identifies the smoothings
+of {lean}`D` with those of the rotated code, by the identity on crossings and half-edges. -/
 def rotateCrossing (D : PDCode n) (i : Fin n) : D.ResolutionEquiv (D.rotateCrossing i) where
   crossingEquiv := Equiv.refl _
   halfEdgeEquiv := Equiv.refl _
@@ -807,14 +817,14 @@ theorem rotateCrossing_crossinglessEquiv (D : PDCode n) (i : Fin n) :
   (rfl)
 
 /-- Reading a crossing from another slot is a smoothing equivalence of every state; it is
-`TauCeti.PDCode.SmoothingEquiv.rotateCrossing`. -/
+{name}`TauCeti.PDCode.SmoothingEquiv.rotateCrossing`. -/
 @[simp]
 theorem rotateCrossing_smoothingEquiv (D : PDCode n) (i : Fin n) (s : Fin n → Bool)
     (h : ∀ j, s ((rotateCrossing D i).crossingEquiv j) = s j) :
     (rotateCrossing D i).smoothingEquiv h = SmoothingEquiv.rotateCrossing D i s :=
   (rfl)
 
-/-- **Permuting the labels of the crossing-free circles** identifies the smoothings of `D` with
+/-- *Permuting the labels of the crossing-free circles* identifies the smoothings of {lean}`D` with
 themselves, by the identity on crossings and half-edges. -/
 def crossinglessPerm (D : PDCode n) (σ : Perm (Fin D.crossinglessComponentCount)) :
     D.ResolutionEquiv D where
@@ -838,7 +848,7 @@ theorem crossinglessPerm_halfEdgeEquiv (D : PDCode n)
     (crossinglessPerm D σ).halfEdgeEquiv = Equiv.refl _ :=
   (rfl)
 
-/-- Permuting the crossing-free labels acts on them by `σ`. -/
+/-- Permuting the crossing-free labels acts on them by {lean}`σ`. -/
 @[simp]
 theorem crossinglessPerm_crossinglessEquiv (D : PDCode n)
     (σ : Perm (Fin D.crossinglessComponentCount)) :
@@ -846,7 +856,7 @@ theorem crossinglessPerm_crossinglessEquiv (D : PDCode n)
   (rfl)
 
 /-- Permuting the crossing-free labels is a smoothing equivalence of every state; it is
-`TauCeti.PDCode.SmoothingEquiv.crossinglessPerm`. -/
+{name}`TauCeti.PDCode.SmoothingEquiv.crossinglessPerm`. -/
 @[simp]
 theorem crossinglessPerm_smoothingEquiv (D : PDCode n)
     (σ : Perm (Fin D.crossinglessComponentCount)) (s : Fin n → Bool)
@@ -916,7 +926,7 @@ theorem disjointUnionCrossingCircleEquiv_mk_inr (y : Fin (4 * m)) :
       .inr ⟦y⟧ := by
   simp [disjointUnionCrossingCircleEquiv]
 
-/-- **The circles of a smoothed disjoint union** are the circles of the two summands, smoothed by
+/-- *The circles of a smoothed disjoint union* are the circles of the two summands, smoothed by
 the two restrictions of the state. The circle through a half-edge of a summand is the circle
 through it in that summand, and the crossing-free circles of the first summand are numbered
 before those of the second. -/

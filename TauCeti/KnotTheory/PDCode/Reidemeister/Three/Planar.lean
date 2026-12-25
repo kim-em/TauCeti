@@ -10,6 +10,8 @@ public import TauCeti.KnotTheory.PDCode.Planar
 import TauCeti.KnotTheory.PDCode.Reidemeister.Three.Local
 import TauCeti.Data.Fin.Basic
 
+set_option doc.verso true
+
 /-!
 # Planarity under the third Reidemeister move
 
@@ -21,8 +23,8 @@ first crossing to the second and the second to the third. The strand heights pla
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1.
-* S. K. Lando and A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1.
+* S. K. Lando and A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer (2004), §1.5.
 -/
 

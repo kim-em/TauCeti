@@ -7,14 +7,17 @@ module
 
 public import TauCeti.KnotTheory.PDCode.Basic
 
+set_option doc.verso true
+
 /-!
 # Orientation-preserving reconnection of diagram arcs
 
-Two arc ends with opposite directions can be joined while keeping every half-edge's
-direction. This lifts `PDCode.reconnect` to oriented codes and supplies the oriented
-smoothing in the Jones skein relation. Reconnection leaves the crossings and writhe unchanged.
+Two arc ends with opposite directions can be joined while keeping every half-edge's direction. This
+lifts {name (full := TauCeti.PDCode.reconnect)}`PDCode.reconnect` to oriented codes and supplies the
+oriented smoothing in the Jones skein relation. Reconnection leaves the crossings and writhe
+unchanged.
 
-Reference: W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 3,
+Reference: W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 3,
 Proposition 3.7 (oriented smoothing).
 -/
 

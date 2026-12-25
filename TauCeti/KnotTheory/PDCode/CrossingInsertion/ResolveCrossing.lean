@@ -8,44 +8,49 @@ module
 public import TauCeti.KnotTheory.PDCode.CrossingInsertion.Basic
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Transport
 public import TauCeti.KnotTheory.PDCode.VertexResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolving an inserted crossing
 
-The crossing `Fin.last n` added by `TauCeti.PDCode.insertCrossing D p q b` between the arc of `D`
-ending at `p` and the distinct arc ending at `q` has two resolutions
-(`TauCeti.PDCode.resolveCrossing`). Each rejoins the four cut ends in two pairs, so it is a
-reconnection of `D` (`TauCeti.PDCode.reconnect`):
+The crossing {forward_lean}`Fin.last n` added by
+{forward_lean}`TauCeti.PDCode.insertCrossing D p q b` between the arc of $`D` ending at $`p` and the
+distinct arc ending at $`q` has two resolutions ({name}`TauCeti.PDCode.resolveCrossing`). Each
+rejoins the four cut ends in two pairs, so it is a reconnection of $`D`
+({name}`TauCeti.PDCode.reconnect`):
 
-* the smoothing `b` joins `p` to `q` and the other ends of the two arcs to each other, giving
-  `D.reconnect p q`;
-* the smoothing `!b` joins `p` to the other end `D.edgePair.val q` of the second arc, and `q` to
-  the other end of the first, giving `D.reconnect p (D.edgePair.val q)`.
+* the smoothing $`b` joins $`p` to $`q` and the other ends of the two arcs to each other, giving
+  $`\operatorname{reconnect}(D, p, q)`;
+* the smoothing {forward_lean}`!b` joins $`p` to the other end $`\operatorname{edgePair}(D)(q)` of
+  the second arc, and $`q` to the other end of the first, giving
+  $`\operatorname{reconnect}(D, p, \operatorname{edgePair}(D)(q))`.
 
 No circle is detached, since no arc joins two slots of the new crossing. As for the first
-Reidemeister move, the half-edges of a resolution are labelled by their positions, so the
-equality is with the relabelling of the reconnected code along `D.halfEdge.symm`.
+Reidemeister move, the half-edges of a resolution are labelled by their positions, so the equality
+is with the relabelling of the reconnected code along {forward_lean}`(D : PDCode n).halfEdge.symm`.
 
 These identifications are the first step in comparing the Khovanov complexes across the second
 Reidemeister move: one resolution of a crossing of a clasp is an inserted crossing.
 
 ## Main definitions
 
-* `TauCeti.PDCode.ResolutionEquiv.resolveCrossingInsertCrossingSelf`,
-  `TauCeti.PDCode.ResolutionEquiv.resolveCrossingInsertCrossingNot`: the corresponding
+* {forward}`TauCeti.PDCode.ResolutionEquiv.resolveCrossingInsertCrossingSelf`,
+  {forward}`TauCeti.PDCode.ResolutionEquiv.resolveCrossingInsertCrossingNot`: the corresponding
   identifications of all smoothings.
 
 ## Main results
 
-* `TauCeti.PDCode.detachedCircleCount_insertCrossing_last`: no circle is detached.
-* `TauCeti.PDCode.resolveCrossing_insertCrossing_last_self`,
-  `TauCeti.PDCode.resolveCrossing_insertCrossing_last_not`: the two resolutions of the new
+* {forward}`TauCeti.PDCode.detachedCircleCount_insertCrossing_last`: no circle is detached.
+* {forward}`TauCeti.PDCode.resolveCrossing_insertCrossing_last_self`,
+  {forward}`TauCeti.PDCode.resolveCrossing_insertCrossing_last_not`: the two resolutions of the new
   crossing.
 
 ## References
 
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395–407.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395–407.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §3.5.
 -/
 
@@ -69,10 +74,10 @@ private theorem insertCrossing_crossing_succAbove_last (i : Fin n) (k : Fin 4) :
       halfEdgeSuccEquiv n (.inl (D.crossing i k)) := by
   simp
 
-/-- An arc through the new crossing: an arc of the code with an inserted crossing from the
-half-edge `x` at the old crossing `i` into slot `m` of the new crossing, continued through the
-smoothing `t` out of the slot `m'` paired with `m` to the half-edge `y` at the old crossing `j`, is
-an arc of the resolution by `t`. -/
+/-- An arc through the new crossing: an arc of the code with an inserted crossing from the half-edge
+{lean}`x` at the old crossing {lean}`i` into slot {lean}`m` of the new crossing, continued through
+the smoothing {lean}`t` out of the slot {lean}`m'` paired with {lean}`m` to the half-edge {lean}`y`
+at the old crossing {lean}`j`, is an arc of the resolution by {lean}`t`. -/
 private theorem resolveCrossing_insertCrossing_edgePair_of_slot (t s : Bool) (hs : (t == b) = s)
     {i j : Fin n} {k l : Fin 4} (m m' : Fin 4) (hm : slotSmoothing s m = m') {x y : Fin (4 * n)}
     (hx : D.crossing i k = x) (hy : D.crossing j l = y)
@@ -91,15 +96,15 @@ private theorem resolveCrossing_insertCrossing_edgePair_of_slot (t s : Bool) (hs
 
 include hqp hqe
 
-/-- **No circle is detached from an inserted crossing**: none of its four arcs returns to it. -/
+/-- *No circle is detached from an inserted crossing*: none of its four arcs returns to it. -/
 theorem detachedCircleCount_insertCrossing_last (t : Bool) :
     (D.insertCrossing p q b).detachedCircleCount (Fin.last n) t = 0 := by
   refine detachedCircleCount_eq_zero _ _ _ fun k l => ?_
   simp only [crossing_apply, crossingSlotEquiv_succ_last, insertCrossing_crossing_last]
   fin_cases k <;> simp [hqp, hqe]
 
-/-- An arc of `D.reconnect p q` is an arc of the resolution of the new crossing by the smoothing
-`b`, which joins slot `0` to slot `1` and slot `2` to slot `3`. -/
+/-- An arc of {lean}`D.reconnect p q` is an arc of the resolution of the new crossing by the
+smoothing {lean}`b`, which joins slot $`0` to slot $`1` and slot $`2` to slot $`3`. -/
 private theorem resolveCrossing_insertCrossing_self_edgePair {i j : Fin n} {k l : Fin 4}
     (hij : (D.edgePair.reconnect p q).val (D.crossing i k) = D.crossing j l) :
     ((D.insertCrossing p q b).resolveCrossing (Fin.last n) b).edgePair.val
@@ -130,10 +135,10 @@ private theorem resolveCrossing_insertCrossing_self_edgePair {i j : Fin n} {k l 
   rw [insertCrossing_crossing_succAbove_last, insertCrossing_edgePair_inl_of_ne _ h₁ h₂ h₃ h₄,
     hij, insertCrossing_crossing_succAbove_last]
 
-/-- **Resolving an inserted crossing by its own smoothing.** Resolving the crossing inserted
-between the arcs ending at `p` and at `q` by the smoothing `b` joins `p` to `q` and the other ends
-of the two arcs to each other: it gives `D.reconnect p q`, with its half-edges labelled by their
-positions. -/
+/-- *Resolving an inserted crossing by its own smoothing.* Resolving the crossing inserted between
+the arcs ending at {lean}`p` and at {lean}`q` by the smoothing {lean}`b` joins {lean}`p` to
+{lean}`q` and the other ends of the two arcs to each other: it gives {lean}`D.reconnect p q`, with
+its half-edges labelled by their positions. -/
 theorem resolveCrossing_insertCrossing_last_self :
     (D.insertCrossing p q b).resolveCrossing (Fin.last n) b =
       (D.reconnect p q).relabel D.halfEdge.symm (Equiv.refl _) := by
@@ -147,8 +152,9 @@ theorem resolveCrossing_insertCrossing_last_self :
   · funext i
     simp [Fin.succAbove_last]
 
-/-- An arc of `D.reconnect p (D.edgePair.val q)` is an arc of the resolution of the new crossing
-by the smoothing `!b`, which joins slot `0` to slot `3` and slot `1` to slot `2`. -/
+/-- An arc of {lean}`D.reconnect p (D.edgePair.val q)` is an arc of the resolution of the new
+crossing by the smoothing {lean}`!b`, which joins slot $`0` to slot $`3` and slot $`1` to slot $`2`.
+-/
 private theorem resolveCrossing_insertCrossing_not_edgePair {i j : Fin n} {k l : Fin 4}
     (hij : (D.edgePair.reconnect p (D.edgePair.val q)).val (D.crossing i k) = D.crossing j l) :
     ((D.insertCrossing p q b).resolveCrossing (Fin.last n) (!b)).edgePair.val
@@ -182,10 +188,10 @@ private theorem resolveCrossing_insertCrossing_not_edgePair {i j : Fin n} {k l :
   rw [insertCrossing_crossing_succAbove_last, insertCrossing_edgePair_inl_of_ne _ h₁ h₄ h₃ h₂,
     hij, insertCrossing_crossing_succAbove_last]
 
-/-- **Resolving an inserted crossing by the other smoothing.** Resolving the crossing inserted
-between the arcs ending at `p` and at `q` by the smoothing `!b` joins `p` to the other end
-`D.edgePair.val q` of the second arc and `q` to the other end of the first: it gives
-`D.reconnect p (D.edgePair.val q)`, with its half-edges labelled by their positions. -/
+/-- *Resolving an inserted crossing by the other smoothing.* Resolving the crossing inserted between
+the arcs ending at {lean}`p` and at {lean}`q` by the smoothing {lean}`!b` joins {lean}`p` to the
+other end {lean}`D.edgePair.val q` of the second arc and {lean}`q` to the other end of the first: it
+gives {lean}`D.reconnect p (D.edgePair.val q)`, with its half-edges labelled by their positions. -/
 theorem resolveCrossing_insertCrossing_last_not :
     (D.insertCrossing p q b).resolveCrossing (Fin.last n) (!b) =
       (D.reconnect p (D.edgePair.val q)).relabel D.halfEdge.symm (Equiv.refl _) := by
@@ -204,9 +210,9 @@ theorem resolveCrossing_insertCrossing_last_not :
 
 namespace ResolutionEquiv
 
-/-- The identification of all smoothings of `D.reconnect p q` with those of the resolution of the
-inserted crossing by the smoothing `b`
-(`TauCeti.PDCode.resolveCrossing_insertCrossing_last_self`). It keeps the crossings and the
+/-- The identification of all smoothings of {lean}`D.reconnect p q` with those of the resolution of
+the inserted crossing by the smoothing {lean}`b`
+({name}`TauCeti.PDCode.resolveCrossing_insertCrossing_last_self`). It keeps the crossings and the
 labels of the crossing-free circles, and sends each half-edge to its position. -/
 def resolveCrossingInsertCrossingSelf :
     (D.reconnect p q).ResolutionEquiv
@@ -214,28 +220,28 @@ def resolveCrossingInsertCrossingSelf :
   (ResolutionEquiv.relabel (D.reconnect p q) D.halfEdge.symm (Equiv.refl _)).trans
     (ofEq (resolveCrossing_insertCrossing_last_self D b hqp hqe).symm)
 
-/-- `resolveCrossingInsertCrossingSelf` keeps the crossings. -/
+/-- {name}`resolveCrossingInsertCrossingSelf` keeps the crossings. -/
 @[simp]
 theorem resolveCrossingInsertCrossingSelf_crossingEquiv :
     (resolveCrossingInsertCrossingSelf D b hqp hqe).crossingEquiv = Equiv.refl _ := by
   simp [resolveCrossingInsertCrossingSelf]
 
-/-- `resolveCrossingInsertCrossingSelf` sends each half-edge to its position. -/
+/-- {name}`resolveCrossingInsertCrossingSelf` sends each half-edge to its position. -/
 @[simp]
 theorem resolveCrossingInsertCrossingSelf_halfEdgeEquiv :
     (resolveCrossingInsertCrossingSelf D b hqp hqe).halfEdgeEquiv = D.halfEdge.symm := by
   simp [resolveCrossingInsertCrossingSelf]
 
-/-- `resolveCrossingInsertCrossingSelf` keeps the labels of the crossing-free circles. -/
+/-- {name}`resolveCrossingInsertCrossingSelf` keeps the labels of the crossing-free circles. -/
 @[simp]
 theorem resolveCrossingInsertCrossingSelf_crossinglessEquiv_val
     (i : Fin (D.reconnect p q).crossinglessComponentCount) :
     ((resolveCrossingInsertCrossingSelf D b hqp hqe).crossinglessEquiv i : ℕ) = i := by
   simp [resolveCrossingInsertCrossingSelf]
 
-/-- The identification of all smoothings of `D.reconnect p (D.edgePair.val q)` with those of the
-resolution of the inserted crossing by the smoothing `!b`
-(`TauCeti.PDCode.resolveCrossing_insertCrossing_last_not`). It keeps the crossings and the
+/-- The identification of all smoothings of {lean}`D.reconnect p (D.edgePair.val q)` with those of
+the resolution of the inserted crossing by the smoothing {lean}`!b`
+({name}`TauCeti.PDCode.resolveCrossing_insertCrossing_last_not`). It keeps the crossings and the
 labels of the crossing-free circles, and sends each half-edge to its position. -/
 def resolveCrossingInsertCrossingNot :
     (D.reconnect p (D.edgePair.val q)).ResolutionEquiv
@@ -243,19 +249,19 @@ def resolveCrossingInsertCrossingNot :
   (ResolutionEquiv.relabel (D.reconnect p (D.edgePair.val q)) D.halfEdge.symm (Equiv.refl _)).trans
     (ofEq (resolveCrossing_insertCrossing_last_not D b hqp hqe).symm)
 
-/-- `resolveCrossingInsertCrossingNot` keeps the crossings. -/
+/-- {name}`resolveCrossingInsertCrossingNot` keeps the crossings. -/
 @[simp]
 theorem resolveCrossingInsertCrossingNot_crossingEquiv :
     (resolveCrossingInsertCrossingNot D b hqp hqe).crossingEquiv = Equiv.refl _ := by
   simp [resolveCrossingInsertCrossingNot]
 
-/-- `resolveCrossingInsertCrossingNot` sends each half-edge to its position. -/
+/-- {name}`resolveCrossingInsertCrossingNot` sends each half-edge to its position. -/
 @[simp]
 theorem resolveCrossingInsertCrossingNot_halfEdgeEquiv :
     (resolveCrossingInsertCrossingNot D b hqp hqe).halfEdgeEquiv = D.halfEdge.symm := by
   simp [resolveCrossingInsertCrossingNot]
 
-/-- `resolveCrossingInsertCrossingNot` keeps the labels of the crossing-free circles. -/
+/-- {name}`resolveCrossingInsertCrossingNot` keeps the labels of the crossing-free circles. -/
 @[simp]
 theorem resolveCrossingInsertCrossingNot_crossinglessEquiv_val
     (i : Fin (D.reconnect p (D.edgePair.val q)).crossinglessComponentCount) :

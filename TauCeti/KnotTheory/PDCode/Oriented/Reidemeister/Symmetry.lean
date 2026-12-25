@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Symmetries of Reidemeister equivalence
 
@@ -22,7 +24,7 @@ and its faces unchanged. Reversal changes directions, including those of crossin
 components, while retaining all crossing information. Neither operation identifies a
 link with its transformed link.
 
-Reference: W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 1 (oriented
+Reference: W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 1 (oriented
 diagrams and Reidemeister moves) and Chapter 8 (the reverse mirror in knot cobordism).
 The proofs use the existing symmetry formulas for the individual PD-code moves.
 -/

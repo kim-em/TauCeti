@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.SeifertMatrix.SEquivalence
 public import TauCeti.KnotTheory.TristramLevine.Enlargement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tristram--Levine signature under S-equivalence
@@ -22,13 +25,13 @@ step needed before the signature can be attached to a geometric knot presentatio
 
 ## Main result
 
-* `TauCeti.KnotTheory.IntegralSquareMatrix.SEquivalent.tristramLevineSignature_eq`:
+* {forward}`TauCeti.KnotTheory.IntegralSquareMatrix.SEquivalent.tristramLevineSignature_eq`:
   S-equivalent integral square matrices have the same Tristram--Levine signature at every complex
   parameter.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 8,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 8,
   Theorem 8.9.
 -/
 
@@ -72,7 +75,7 @@ end IsMove
 
 namespace SEquivalent
 
-/-- **The Tristram--Levine signature is invariant under S-equivalence.** -/
+/-- *The Tristram--Levine signature is invariant under S-equivalence.* -/
 theorem tristramLevineSignature_eq {V W : IntegralSquareMatrix} (h : SEquivalent V W) (omega : ℂ) :
     tristramLevineSignature (V.2.map ((↑) : ℤ → ℝ)) omega =
       tristramLevineSignature (W.2.map ((↑) : ℤ → ℝ)) omega := by

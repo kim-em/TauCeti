@@ -9,43 +9,49 @@ public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.LinearPMap
 import TauCeti.LinearAlgebra.LinearPMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt's extension theorem for alternating forms
 
-Let `B₁` and `B₂` be nondegenerate alternating bilinear forms on finite-dimensional vector spaces
-`V` and `W` of the same dimension, over an arbitrary field `K`. Let `S` be a subspace of `V` and
-`f : S → W` an injective linear map preserving the restricted forms, `B₂ (f x) (f y) = B₁ x y`.
-**Witt's extension theorem** says that `f` is the restriction of an isometry `V ≃ W`
-(`LinearMap.BilinForm.IsAlt.exists_isometryEquiv_extend`). The subspace `S` is arbitrary: the
-restricted form may be degenerate, and no hypothesis on its rank is needed. Nothing divides by two,
-so the field may have characteristic two, and it may be finite.
+Let $`B_1` and $`B_2` be nondegenerate alternating bilinear forms on finite-dimensional vector
+spaces $`V` and $`W` of the same dimension, over an arbitrary field $`K`. Let $`S` be a subspace of
+$`V` and $`f : S \to W` an injective linear map preserving the restricted forms,
+$`B_2(f(x), f(y)) = B_1(x, y)`. *Witt's extension theorem* says that $`f` is the restriction of an
+isometry $`V \simeq W` ({forward}`LinearMap.BilinForm.IsAlt.exists_isometryEquiv_extend`). The
+subspace $`S` is arbitrary: the restricted form may be degenerate, and no hypothesis on its rank is
+needed. Nothing divides by two, so the field may have characteristic two, and it may be finite.
 
-The proof extends `f` one vector at a time, as a partial linear map `V →ₗ.[K] W`, until its domain
-is all of `V`. Write `T` for the image of `f`. Given `v ∉ S`, a vector `v' ∉ T` with
-`B₂ (f s) v' = B₁ s v` for all `s ∈ S` lets `f` extend to `S ⊕ K v` by `v ↦ v'`, injectively and
-isometrically. Such a pair exists for a suitable `v`:
+The proof extends $`f` one vector at a time, as a partial linear map from $`V` to $`W` over $`K`,
+until its domain is all of $`V`. Write $`T` for the image of $`f`. Given $`v \notin S`, a vector
+$`v' \notin T` with $`B_2(f(s), v') = B_1(s, v)` for all $`s \in S` lets $`f` extend to
+$`S \oplus K v` by $`v \mapsto v'`, injectively and isometrically. Such a pair exists for a suitable
+$`v`:
 
-* if the orthogonal complement of `T` is not contained in `T`, any `v ∉ S` works: nondegeneracy
-  of `B₂` gives a `v'` with the prescribed pairings, and adding a vector of the orthogonal
-  complement of `T` outside `T` keeps those pairings and, if needed, moves `v'` out of `T`;
-* otherwise `T ≠ W` by dimension, so the orthogonal complement of `T` contains some nonzero
-  `f s₀ ∈ T`. Pick `v ∉ S` with `B₁ s₀ v ≠ 0`, which exists since `V` is not the union of the
-  proper subspaces `S` and `ker (B₁ s₀)`. Then `v' ∈ T` is impossible, since
-  `B₂ (f s₀) v' = B₁ s₀ v` is nonzero while `f s₀` is orthogonal to `T`.
+* if the orthogonal complement of $`T` is not contained in $`T`, any $`v \notin S` works:
+  nondegeneracy of $`B_2` gives a $`v'` with the prescribed pairings, and adding a vector of the
+  orthogonal complement of $`T` outside $`T` keeps those pairings and, if needed, moves $`v'` out of
+  $`T`;
+* otherwise $`T \ne W` by dimension, so the orthogonal complement of $`T` contains some nonzero
+  $`f s_0 \in T`. Pick $`v \notin S` with $`B_1 s_0 v \ne 0`, which exists since $`V` is not the
+  union of the proper subspaces $`S` and $`\ker(B_1(s_0))`. Then $`v' \in T` is impossible, since
+  $`B_2(f(s_0), v') = B_1(s_0, v)` is nonzero while $`f s_0` is orthogonal to $`T`.
 
-The real symplectic case, `TauCeti.SymplecticForm.exists_isSymplectomorphism_extend`, is derived
-from this theorem. The one-vector-at-a-time extension follows Tau Ceti's original real-field proof
-of that case.
+The real symplectic case,
+{name (scope := "TauCeti.Geometry.Symplectic.WittExtension")}`TauCeti.SymplecticForm.exists_isSymplectomorphism_extend`,
+is derived from this theorem. The one-vector-at-a-time extension follows Tau Ceti's original
+real-field proof of that case.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsAlt.exists_isometryEquiv_extend`: an injective linear map from a
+* {forward}`LinearMap.BilinForm.IsAlt.exists_isometryEquiv_extend`: an injective linear map from a
   subspace preserving the forms extends to an isometry.
 
 ## References
 
-* E. Artin, *Geometric Algebra*, Interscience, 1957, Chapter III, Theorem 3.9 (Witt's theorem).
+* E. Artin, _Geometric Algebra_, Interscience, 1957, Chapter III, Theorem 3.9 (Witt's theorem).
 -/
 
 public section
@@ -63,8 +69,9 @@ section PartialIsometry
 variable (g : V →ₗ.[K] W)
 
 /-- An injective partial map whose domain is not everything, between spaces of the same finite
-dimension with nondegenerate forms, the second one reflexive, admits a vector `v` outside the
-domain `S` and a vector `v'` outside the image `T` with `B₂ (g s) v' = B₁ s v` for all `s ∈ S`. -/
+dimension with nondegenerate forms, the second one reflexive, admits a vector $`v` outside the
+domain $`S` and a vector $`v'` outside the image $`T` with $`B_2(g(s), v') = B_1(s, v)` for all
+$`s \in S`. -/
 private lemma IsRefl.exists_extension_pair [FiniteDimensional K V] (hn₁ : B₁.Nondegenerate)
     (hB₂ : B₂.IsRefl) (hn₂ : B₂.Nondegenerate) (hdim : finrank K V = finrank K W)
     (hinj : Function.Injective g) (htop : g.domain ≠ ⊤) :
@@ -112,8 +119,8 @@ private lemma IsRefl.exists_extension_pair [FiniteDimensional K V] (hn₁ : B₁
         fun s => by simp [hv', huT']⟩
     · exact ⟨v₂, hv₂, v', hv'T, hv'⟩
 
-/-- Extending a form-preserving partial map by `v ↦ v'`, where `v'` has the pairings with the
-image prescribed by `v`, again preserves the forms. -/
+/-- Extending a form-preserving partial map by $`v \mapsto v'`, where {lean}`v'` has the pairings
+with the image prescribed by {lean}`v`, again preserves the forms. -/
 private lemma IsAlt.supSpanSingleton_isometry (hB₁ : B₁.IsAlt) (hB₂ : B₂.IsAlt)
     (hiso : ∀ x y : g.domain, B₂ (g x) (g y) = B₁ x y)
     {v : V} {v' : W} (hv : v ∉ g.domain) (hpair : ∀ s : g.domain, B₂ (g s) v' = B₁ s v)
@@ -129,7 +136,7 @@ private lemma IsAlt.supSpanSingleton_isometry (hB₁ : B₁.IsAlt) (hB₂ : B₂
 end PartialIsometry
 
 /-- The induction behind Witt's theorem: an injective form-preserving partial linear map whose
-domain has codimension `n` extends to a form-preserving linear equivalence. -/
+domain has codimension {lean}`n` extends to a form-preserving linear equivalence. -/
 private theorem IsAlt.exists_extend_aux [FiniteDimensional K V] [FiniteDimensional K W]
     (hB₁ : B₁.IsAlt) (hn₁ : B₁.Nondegenerate) (hB₂ : B₂.IsAlt) (hn₂ : B₂.Nondegenerate)
     (hdim : finrank K V = finrank K W) (n : ℕ) :
@@ -160,11 +167,10 @@ private theorem IsAlt.exists_extend_aux [FiniteDimensional K V] [FiniteDimension
     exact ⟨e, he, fun x => (hext ⟨x, Submodule.mem_sup_left x.property⟩).trans
       (LinearPMap.supSpanSingleton_apply_mk_of_mem g v' hv x.property)⟩
 
-/-- **Witt's extension theorem** for alternating forms over a field. Between two
-finite-dimensional vector spaces of the same dimension with nondegenerate alternating forms, an
-injective linear map from an arbitrary subspace `S` preserving the restricted forms extends to an
-isometry. The restricted form may be degenerate, with no hypothesis on its rank, and the field is
-arbitrary. -/
+/-- *Witt's extension theorem* for alternating forms over a field. Between two finite-dimensional
+vector spaces of the same dimension with nondegenerate alternating forms, an injective linear map
+from an arbitrary subspace {lean}`S` preserving the restricted forms extends to an isometry. The
+restricted form may be degenerate, with no hypothesis on its rank, and the field is arbitrary. -/
 theorem IsAlt.exists_isometryEquiv_extend [FiniteDimensional K V] [FiniteDimensional K W]
     (hB₁ : B₁.IsAlt) (hn₁ : B₁.Nondegenerate) (hB₂ : B₂.IsAlt) (hn₂ : B₂.Nondegenerate)
     (hdim : finrank K V = finrank K W) {S : Submodule K V} (f : S →ₗ[K] W)

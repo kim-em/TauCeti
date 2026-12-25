@@ -9,33 +9,37 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.LinearAlgebra.BilinearForm.Contact
 import Mathlib.LinearAlgebra.Projection
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear normal form of a contact covector
 
-On `Kⁿ × Kⁿ × K`, with coordinates `(q, p, z)`, the **standard contact covector** is `dz`
-(`TauCeti.stdContactCovector`) and the **standard contact bilinear form** is `Σᵢ dqᵢ ∧ dpᵢ`,
-`((q, p, z), (q', p', z')) ↦ q ⬝ᵥ p' - p ⬝ᵥ q'` (`TauCeti.stdContactBilinForm`). These are the
-values at the origin of the standard contact form `dz - Σᵢ pᵢ dqᵢ` and of its exterior derivative.
-The standard covector is contact for the standard form
-(`TauCeti.isContact_stdContactCovector`), with Reeb vector `∂_z = (0, 0, 1)`
-(`TauCeti.reebVector_stdContactCovector`).
+On $`K^n \times K^n \times K`, with coordinates $`(q, p, z)`, the *standard contact covector* is
+$`dz` ({forward}`TauCeti.stdContactCovector`) and the *standard contact bilinear form* is
+$`\Sigma_i dq_i \land dp_i`, $`((q, p, z), (q', p', z')) \mapsto q \cdot p' - p \cdot q'`
+({forward}`TauCeti.stdContactBilinForm`). These are the values at the origin of the standard contact
+form $`dz - \Sigma_i p_i dq_i` and of its exterior derivative. The standard covector is contact for
+the standard form ({forward}`TauCeti.isContact_stdContactCovector`), with Reeb vector
+$`\partial_z = (0, 0, 1)` ({forward}`TauCeti.reebVector_stdContactCovector`).
 
-This file proves that every contact covector is standard in suitable linear coordinates. If `a` is
-contact for an alternating form `B` on a finite-dimensional space `V`, there is a linear
-equivalence `e : V ≃ Kⁿ × Kⁿ × K` with `a = dz ∘ e` and `B = (Σᵢ dqᵢ ∧ dpᵢ) ∘ (e × e)`
-(`Module.Dual.IsContact.exists_linearEquiv_eq_stdContact`). Conversely such coordinates make
-`a` contact for `B` (`Module.Dual.isContact_iff_exists_linearEquiv_eq_stdContact`). Consequently
-any two contact covectors for alternating forms on spaces of the same dimension are carried to each
-other by a linear equivalence that also carries one form to the other
-(`Module.Dual.IsContact.exists_linearEquiv_of_finrank_eq`).
+This file proves that every contact covector is standard in suitable linear coordinates. If $`a` is
+contact for an alternating form $`B` on a finite-dimensional space $`V`, there is a linear
+equivalence $`e : V \simeq K^n \times K^n \times K` with $`a = dz \circ e` and
+$`B = (\Sigma_i dq_i \land dp_i) \circ (e \times e)`
+({forward}`Module.Dual.IsContact.exists_linearEquiv_eq_stdContact`). Conversely such coordinates
+make $`a` contact for $`B` ({forward}`Module.Dual.isContact_iff_exists_linearEquiv_eq_stdContact`).
+Consequently any two contact covectors for alternating forms on spaces of the same dimension are
+carried to each other by a linear equivalence that also carries one form to the other
+({forward}`Module.Dual.IsContact.exists_linearEquiv_of_finrank_eq`).
 
-The coordinates are built from the splitting `V = ker a ⊕ K r` along the Reeb vector `r`, and a
-symplectic basis of the nondegenerate alternating form that `B` restricts to on `ker a`
-(`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`). They map the Reeb vector to `∂_z`, as
-both contactness and the Reeb vector are transported by linear equivalences
-(`Module.Dual.isContact_comp_linearEquiv_compl₁₂_iff`,
-`Module.Dual.IsContact.reebVector_comp_linearEquiv_compl₁₂`).
+The coordinates are built from the splitting $`V = \ker a \oplus K r` along the Reeb vector $`r`,
+and a symplectic basis of the nondegenerate alternating form that $`B` restricts to on $`\ker a`
+({name}`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`). They map the Reeb vector to
+$`\partial_z`, as both contactness and the Reeb vector are transported by linear equivalences
+({name}`Module.Dual.isContact_comp_linearEquiv_compl₁₂_iff`,
+{name}`Module.Dual.IsContact.reebVector_comp_linearEquiv_compl₁₂`).
 
 This is the pointwise normal form underlying the contact Darboux theorem: at a point of a contact
 manifold, the contact form and its exterior derivative take the standard values in a suitable
@@ -43,7 +47,7 @@ basis of the tangent space.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 2.5 (the linear algebra behind the contact Darboux theorem).
 -/
 
@@ -57,8 +61,9 @@ section Model
 
 variable (K : Type*) [CommRing K] (n : ℕ)
 
-/-- The **standard contact covector** `dz` on `Kⁿ × Kⁿ × K`, with coordinates `(q, p, z)`. It is
-the value at the origin of the standard contact form `dz - Σᵢ pᵢ dqᵢ`. -/
+/-- The *standard contact covector* $`dz` on $`K^n \times K^n \times K`, with coordinates
+$`(q, p, z)`. It is the value at the origin of the standard contact form $`dz - \Sigma_i p_i dq_i`.
+-/
 def stdContactCovector : Module.Dual K ((Fin n → K) × (Fin n → K) × K) :=
   LinearMap.snd K (Fin n → K) K ∘ₗ LinearMap.snd K (Fin n → K) ((Fin n → K) × K)
 
@@ -67,9 +72,9 @@ theorem stdContactCovector_apply (x : (Fin n → K) × (Fin n → K) × K) :
     stdContactCovector K n x = x.2.2 :=
   (rfl)
 
-/-- The **standard contact bilinear form** `Σᵢ dqᵢ ∧ dpᵢ` on `Kⁿ × Kⁿ × K`, with coordinates
-`(q, p, z)`: `((q, p, z), (q', p', z')) ↦ q ⬝ᵥ p' - p ⬝ᵥ q'`. It is the exterior derivative of the
-standard contact form `dz - Σᵢ pᵢ dqᵢ`. -/
+/-- The *standard contact bilinear form* $`\Sigma_i dq_i \land dp_i` on $`K^n \times K^n \times K`,
+with coordinates $`(q, p, z)`: $`((q, p, z), (q', p', z')) \mapsto q \cdot p' - p \cdot q'`. It is
+the exterior derivative of the standard contact form $`dz - \Sigma_i p_i dq_i`. -/
 def stdContactBilinForm : LinearMap.BilinForm K ((Fin n → K) × (Fin n → K) × K) :=
   (dotProductBilin K K).compl₁₂ (LinearMap.fst K _ _)
       (LinearMap.fst K _ _ ∘ₗ LinearMap.snd K (Fin n → K) ((Fin n → K) × K)) -
@@ -89,8 +94,8 @@ end Model
 
 variable {K : Type*} [Field K] {n : ℕ}
 
-/-- The standard contact covector `dz` is contact for the standard bilinear form
-`Σᵢ dqᵢ ∧ dpᵢ`. -/
+/-- The standard contact covector $`dz` is contact for the standard bilinear form
+$`\Sigma_i dq_i \land dp_i`. -/
 theorem isContact_stdContactCovector (K : Type*) [Field K] (n : ℕ) :
     (stdContactCovector K n).IsContact (stdContactBilinForm K n) := by
   refine (Module.Dual.isContact_iff_of_isRefl (isAlt_stdContactBilinForm K n).isRefl).2
@@ -102,7 +107,7 @@ theorem isContact_stdContactCovector (K : Type*) [Field K] (n : ℕ) :
     simpa using hvw (Pi.single i 1, 0, 0) rfl
   exact Prod.ext (funext hq) (Prod.ext (funext hp) hv)
 
-/-- The Reeb vector of the standard contact covector is `∂_z = (0, 0, 1)`. -/
+/-- The Reeb vector of the standard contact covector is $`\partial_z = (0, 0, 1)`. -/
 @[simp]
 theorem reebVector_stdContactCovector :
     (stdContactCovector K n).reebVector (stdContactBilinForm K n) = (0, 0, 1) :=
@@ -121,8 +126,8 @@ variable {K V V' : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup 
 
 /-! ### The normal form -/
 
-/-- In the coordinates `Sum.elim p q` of a symplectic basis, the form with matrix `Matrix.J` is
-`q ⬝ᵥ p' - p ⬝ᵥ q'`. -/
+/-- In the coordinates {lean}`Sum.elim p q` of a symplectic basis, the form with matrix
+{name}`Matrix.J` is {lean}`q ⬝ᵥ p' - p ⬝ᵥ q'`. -/
 private theorem sumElim_dotProduct_J_mulVec_sumElim {n : ℕ} (p q p' q' : Fin n → K) :
     Sum.elim p q ⬝ᵥ (Matrix.J (Fin n) K).mulVec (Sum.elim p' q') = q ⬝ᵥ p' - p ⬝ᵥ q' := by
   rw [Matrix.J, Matrix.fromBlocks_mulVec, sumElim_dotProduct_sumElim]
@@ -131,11 +136,13 @@ private theorem sumElim_dotProduct_J_mulVec_sumElim {n : ℕ} (p q p' q' : Fin n
 
 variable [FiniteDimensional K V]
 
-/-- **Linear normal form of a contact covector.** If `a` is contact for an alternating form `B` on
-a finite-dimensional space `V`, there are linear coordinates `e : V ≃ Kⁿ × Kⁿ × K` in which `a` is
-the standard contact covector `dz` and `B` is the standard form `Σᵢ dqᵢ ∧ dpᵢ`. Such coordinates
-send the Reeb vector of `a` to `∂_z` (`Module.Dual.IsContact.reebVector_comp_linearEquiv_compl₁₂`,
-`TauCeti.reebVector_stdContactCovector`). -/
+/-- *Linear normal form of a contact covector.* If {lean}`a` is contact for an alternating form
+{lean}`B` on a finite-dimensional space {lean}`V`, there are linear coordinates
+$`e : V \simeq K^n \times K^n \times K` in which {lean}`a` is the standard contact covector $`dz`
+and {lean}`B` is the standard form $`\Sigma_i dq_i \land dp_i`. Such coordinates send the Reeb
+vector of {lean}`a` to $`\partial_z`
+({name}`Module.Dual.IsContact.reebVector_comp_linearEquiv_compl₁₂`,
+{name}`TauCeti.reebVector_stdContactCovector`). -/
 theorem IsContact.exists_linearEquiv_eq_stdContact (hB : B.IsAlt) (h : a.IsContact B) :
     ∃ (n : ℕ) (e : V ≃ₗ[K] (Fin n → K) × (Fin n → K) × K),
       stdContactCovector K n ∘ₗ (e : V →ₗ[K] _) = a ∧
@@ -184,10 +191,10 @@ theorem IsContact.exists_linearEquiv_eq_stdContact (hB : B.IsAlt) (h : a.IsConta
   · simpa using (ha (f.symm v)).symm
   · simpa using (hB' (f.symm v) (f.symm v')).symm
 
-/-- **Contact covectors are those with standard linear coordinates.** For an alternating form `B`
-on a finite-dimensional space, `a` is contact for `B` exactly when some linear coordinates
-`e : V ≃ Kⁿ × Kⁿ × K` make `a` the standard covector `dz` and `B` the standard form
-`Σᵢ dqᵢ ∧ dpᵢ`. -/
+/-- *Contact covectors are those with standard linear coordinates.* For an alternating form
+{lean}`B` on a finite-dimensional space, {lean}`a` is contact for {lean}`B` exactly when some linear
+coordinates $`e : V \simeq K^n \times K^n \times K` make {lean}`a` the standard covector $`dz` and
+{lean}`B` the standard form $`\Sigma_i dq_i \land dp_i`. -/
 theorem isContact_iff_exists_linearEquiv_eq_stdContact (hB : B.IsAlt) :
     a.IsContact B ↔ ∃ (n : ℕ) (e : V ≃ₗ[K] (Fin n → K) × (Fin n → K) × K),
       stdContactCovector K n ∘ₗ (e : V →ₗ[K] _) = a ∧
@@ -196,7 +203,7 @@ theorem isContact_iff_exists_linearEquiv_eq_stdContact (hB : B.IsAlt) :
   rintro ⟨n, e, rfl, rfl⟩
   exact (isContact_comp_linearEquiv_compl₁₂_iff e).2 (isContact_stdContactCovector K n)
 
-/-- **Uniqueness of linear contact structures.** Two contact covectors for alternating forms, on
+/-- *Uniqueness of linear contact structures.* Two contact covectors for alternating forms, on
 finite-dimensional spaces of the same dimension, are carried to each other by a linear
 equivalence which also carries one form to the other. -/
 theorem IsContact.exists_linearEquiv_of_finrank_eq [FiniteDimensional K V'] (hB : B.IsAlt)

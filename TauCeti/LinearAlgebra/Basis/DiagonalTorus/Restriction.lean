@@ -7,31 +7,36 @@ module
 
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 import Mathlib.Tactic.NormNum.IsSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of the character lattice of a represented torus
 
-Suppose the weights of a representation lie in a sublattice `Λ` of an ambient character
-lattice `P`. Parametrizing the torus by `Hom(P, Rˣ)` gives only the image of restriction to
-`Hom(Λ, Rˣ)`, not necessarily every point of the represented torus. In coordinates, restriction
-is `TauCeti.torusPointMap φ`, where `φ` is the inclusion of character lattices in chosen bases.
+Suppose the weights of a representation lie in a sublattice $`\Lambda` of an ambient character
+lattice $`P`. Parametrizing the torus by $`\operatorname{Hom}(P, R^x)` gives only the image of
+restriction to $`\operatorname{Hom}(\Lambda, R^x)`, not necessarily every point of the represented
+torus. In coordinates, restriction is {name}`TauCeti.torusPointMap` applied to $`\varphi`, the
+inclusion of character lattices in chosen bases.
 
-This file identifies that image inside the automorphisms of a weighted basis. The comparison
-applies to any lattice map, with no finite-index assumption. In particular, over a ring with
-divisible units, an injective lattice map does give the entire point group. Over `ℚ`, doubling
-the character lattice instead gives a proper subgroup: the torus coordinates must be squares.
-For the adjoint `A₁` weights `2, 0, -2` in the full weight lattice, this is precisely the
-distinction between `diag(s², 1, s⁻²)` and the actual torus `diag(a, 1, a⁻¹)`.
+This file identifies that image inside the automorphisms of a weighted basis. The comparison applies
+to any lattice map, with no finite-index assumption. In particular, over a ring with divisible
+units, an injective lattice map does give the entire point group. Over $`\mathbb{Q}`, doubling the
+character lattice instead gives a proper subgroup: the torus coordinates must be squares. For the
+adjoint $`A_1` weights $`2, 0, -2` in the full weight lattice, this is precisely the distinction
+between $`\operatorname{diag}(s^2, 1, s^{-2})` and the actual torus
+$`\operatorname{diag}(a, 1, a^{-1})`.
 
-The lattice-coordinate formula `Module.Basis.weightTorus_submodule` makes the comparison
+The lattice-coordinate formula {forward}`Module.Basis.weightTorus_submodule` makes the comparison
 available for weights in an actual submodule, rather than just for an abstract lattice map.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 28(c).
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 28(c).
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 
-The construction uses `TauCeti.torusPointMap` and its character-evaluation identity; no new
+The construction uses {name}`TauCeti.torusPointMap` and its character-evaluation identity; no new
 torus carrier is introduced.
 -/
 
@@ -114,7 +119,7 @@ theorem weightTorus_mem_range_two_smul_iff (b : Basis ι R M) (wt : ι → κ �
 
 /-- Over the rationals, doubling the weights gives a proper subgroup of the torus whenever the
 original weights span a nonzero character lattice. In rank one this is the full-weight versus
-root-lattice parametrization of the adjoint `A₁` torus. -/
+root-lattice parametrization of the adjoint $`A_1` torus. -/
 theorem range_weightTorus_two_smul_lt_rat {V : Type*} [AddCommGroup V] [Module ℚ V]
     [Nonempty κ] (b : Basis ι ℚ V) (wt : ι → κ → ℤ)
     (hwt : Submodule.span ℤ (Set.range wt) = ⊤) :

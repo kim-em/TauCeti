@@ -10,31 +10,36 @@ public import TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic
 import Mathlib.LinearAlgebra.Center
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forms invariant under the transvections of an alternating form
 
-For an alternating bilinear form `ω` and a vector `v`, the transvection `x ↦ x + ω v x • v`
-(Mathlib's `LinearMap.transvection (ω v) v`) preserves `ω`
-(`LinearMap.BilinForm.IsAlt.isIsometry_transvection`). When `ω` is left-separating over a field,
-these transvections already pin down `ω` up to a scalar: every bilinear form they preserve is a
-multiple of `ω` (`LinearMap.BilinForm.exists_eq_smul_of_forall_isIsometry_transvection`).
-In particular, the invariant bilinear forms of a symplectic group on its standard representation
-are spanned by the symplectic form; this span is a line when the representation is nonzero.
+For an alternating bilinear form $`\omega` and a vector $`v`, the transvection
+$`x \mapsto x + \omega v x \cdot v` (Mathlib's {name}`LinearMap.transvection` of $`\omega v` and
+$`v`) preserves $`\omega`
+({forward}`LinearMap.BilinForm.IsAlt.isIsometry_transvection`). When $`\omega` is left-separating
+over a field, these transvections already pin down $`\omega` up to a scalar: every bilinear form
+they preserve is a multiple of $`\omega`
+({forward}`LinearMap.BilinForm.exists_eq_smul_of_forall_isIsometry_transvection`). In particular,
+the invariant bilinear forms of a symplectic group on its standard representation are spanned by the
+symplectic form; this span is a line when the representation is nonzero.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsAlt.isIsometry_transvection`: the transvections
-  `x ↦ x + (r * ω v x) • v` are isometries of an alternating form `ω`.
-* `LinearMap.BilinForm.exists_eq_smul_of_isIsometry_transvection`: conversely, over a field, a
-  transvection `x ↦ x + f x • u` preserving a bilinear form `ω` with `ω u ≠ 0` has
-  `f = r • ω u` for some scalar `r`.
-* `LinearMap.BilinForm.exists_eq_smul_of_forall_isIsometry_transvection`: a bilinear form
-  preserved by all of them is a scalar multiple of `ω`, when `ω` is left-separating.
+* {forward}`LinearMap.BilinForm.IsAlt.isIsometry_transvection`: the transvections
+  $`x \mapsto x + (r \cdot \omega v x) \cdot v` are isometries of an alternating form $`\omega`.
+* {forward}`LinearMap.BilinForm.exists_eq_smul_of_isIsometry_transvection`: conversely, over a
+  field, a transvection $`x \mapsto x + f x \cdot u` preserving a bilinear form $`\omega` with
+  $`\omega u \ne 0` has $`f = r \cdot \omega u` for some scalar $`r`.
+* {forward}`LinearMap.BilinForm.exists_eq_smul_of_forall_isIsometry_transvection`: a bilinear form
+  preserved by all of them is a scalar multiple of $`\omega`, when $`\omega` is left-separating.
 
 ## References
 
-* E. Artin, *Geometric Algebra* (1957), Chapter III, §§3–5.
+* E. Artin, _Geometric Algebra_ (1957), Chapter III, §§3–5.
 -/
 
 public section
@@ -43,8 +48,9 @@ open TauCeti.BilinForm
 
 namespace LinearMap.BilinForm
 
-/-- **Symplectic transvections are isometries.** For an alternating form `ω`, a vector `v` and a
-scalar `r`, the transvection `x ↦ x + (r * ω v x) • v` preserves `ω`. -/
+/-- *Symplectic transvections are isometries.* For an alternating form {lean}`ω`, a vector {lean}`v`
+and a scalar {lean}`r`, the transvection $`x \mapsto x + (r \cdot \omega v x) \cdot v` preserves
+{lean}`ω`. -/
 theorem IsAlt.isIsometry_transvection {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     {ω : LinearMap.BilinForm R M} (hω : ω.IsAlt) (v : M) (r : R) :
     IsIsometry ω (LinearMap.transvection (r • ω v) v) := by
@@ -54,9 +60,9 @@ theorem IsAlt.isIsometry_transvection {R M : Type*} [CommRing R] [AddCommGroup M
     LinearMap.smul_apply, hω.self_eq_zero, smul_eq_mul, ← hxv]
   ring
 
-/-- **Isometric transvections are symplectic.** Over a field, if the transvection
-`x ↦ x + f x • u` preserves a bilinear form `ω` and `ω u ≠ 0`, then `f = r • ω u` for some
-scalar `r`. -/
+/-- *Isometric transvections are symplectic.* Over a field, if the transvection
+$`x \mapsto x + f x \cdot u` preserves a bilinear form {lean}`ω` and {lean}`ω u ≠ 0`, then
+$`f = r \cdot \omega u` for some scalar $`r`. -/
 theorem exists_eq_smul_of_isIsometry_transvection {K V : Type*} [Field K] [AddCommGroup V]
     [Module K V] {ω : LinearMap.BilinForm K V} {f : Module.Dual K V} {u : V} (hωu : ω u ≠ 0)
     (hg : IsIsometry ω (LinearMap.transvection f u)) : ∃ r : K, f = r • ω u := by
@@ -79,10 +85,11 @@ theorem exists_eq_smul_of_isIsometry_transvection {K V : Type*} [Field K] [AddCo
     exact hωu (by rw [← hc, zero_smul])
   exact ⟨c⁻¹, by rw [← hc, smul_smul, inv_mul_cancel₀ hc0, one_smul]⟩
 
-/-- **Transvections determine a form up to a scalar.** Over a field, a bilinear form `B` preserved
-by every map `x ↦ x + ω v x • v` attached to a left-separating form `ω` is a scalar multiple of
-`ω`. When `ω` is alternating these maps are its transvections, which preserve `ω`
-(`LinearMap.BilinForm.IsAlt.isIsometry_transvection`). -/
+/-- *Transvections determine a form up to a scalar.* Over a field, a bilinear form {lean}`B`
+preserved by every map $`x \mapsto x + \omega v x \cdot v` attached to a left-separating form
+{lean}`ω` is a scalar multiple of {lean}`ω`. When {lean}`ω` is alternating these maps are its
+transvections, which preserve {lean}`ω` ({name}`LinearMap.BilinForm.IsAlt.isIsometry_transvection`).
+-/
 theorem exists_eq_smul_of_forall_isIsometry_transvection {K V : Type*} [Field K] [AddCommGroup V]
     [Module K V] {ω B : LinearMap.BilinForm K V} (hsep : ω.SeparatingLeft)
     (hB : ∀ v, IsIsometry B (LinearMap.transvection (ω v) v)) :

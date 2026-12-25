@@ -7,29 +7,37 @@ module
 
 public import Mathlib.LinearAlgebra.Alternating.Curry
 import TauCeti.Data.Fintype.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms acting on alternating maps as derivations
 
-An endomorphism `f` of `M` acts on alternating maps `ω : M [⋀^ι]→ₗ[R] N` by applying `f` to one
-argument at a time and summing,
-`f.alternatingDerivation ω v = ∑ i, ω (update v i (f (v i)))`.
-This is the infinitesimal form of the action `ω ↦ ω ∘ g` of automorphisms `g` of `M`. The commutator
-of two such derivations is the derivation of the commutator of the endomorphisms, taken in the
-opposite order (`LinearMap.alternatingDerivation_alternatingDerivation_sub`), they commute with
-linear maps of coefficients, and inserting a first argument `x` splits off the term in which `f`
-hits `x` (`LinearMap.curryLeft_alternatingDerivation`).
+An endomorphism $`f` of $`M` acts on $`R`-linear alternating maps $`\omega` from $`M` to $`N` with
+arguments indexed by $`\iota` by applying $`f` to one argument at a time and summing,
+$`\operatorname{alternatingDerivation}(f)(\omega)(v) = \sum_i \omega(\operatorname{update}(v, i, f(v(i))))`.
+This is the infinitesimal form of the action $`\omega \mapsto \omega \circ g` of automorphisms $`g`
+of $`M`. The commutator of two such derivations is the derivation of the commutator of the
+endomorphisms, taken in the opposite order
+({forward}`LinearMap.alternatingDerivation_alternatingDerivation_sub`), they commute with linear
+maps of coefficients, and inserting a first argument $`x` splits off the term in which $`f` hits
+$`x` ({forward}`LinearMap.curryLeft_alternatingDerivation`).
 
-For a Lie algebra acting on `M` and on `N`, these derivations supply the contribution of the
-arguments to the action of the Lie algebra on alternating maps from `M` to `N`: the action of `x`
-is the action on values minus `alternatingDerivation` of the action of `x` on `M`. For `M = L`
-with the adjoint action this is the Lie derivative of Chevalley–Eilenberg cochains.
+For a Lie algebra acting on $`M` and on $`N`, these derivations supply the contribution of the
+arguments to the action of the Lie algebra on alternating maps from $`M` to $`N`: the action of $`x`
+is the action on values minus
+{forward (full := LinearMap.alternatingDerivation)}`alternatingDerivation` of the action of $`x` on
+$`M`. For $`M = L` with the adjoint action this is the Lie derivative of Chevalley–Eilenberg
+cochains.
 
 ## Implementation notes
 
 The definition and the proofs of alternation and of the commutator formula were adapted from the
-continuous real version `ContinuousLinearMap.alternatingDerivation` in
-`TauCeti.Topology.Algebra.Module.Alternating.AlmostComplexType`, which is now built on this file.
+continuous real version
+{name (scope := "TauCeti.Topology.Algebra.Module.Alternating.AlmostComplexType")}`ContinuousLinearMap.alternatingDerivation`
+in {module -checked}`TauCeti.Topology.Algebra.Module.Alternating.AlmostComplexType`, which is now
+built on this file.
 -/
 
 public section
@@ -41,8 +49,8 @@ namespace LinearMap
 variable {R M N N₂ ι : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N] [AddCommMonoid N₂] [Module R N₂] [Fintype ι] [DecidableEq ι]
 
-/-- The sum, over all arguments, of an alternating map with `f` applied to that argument vanishes
-on tuples with two equal entries. -/
+/-- The sum, over all arguments, of an alternating map with {lean}`f` applied to that argument
+vanishes on tuples with two equal entries. -/
 private theorem sum_map_update_eq_zero (f : M →ₗ[R] M) (ω : M [⋀^ι]→ₗ[R] N) (v : ι → M)
     {a b : ι} (hv : v a = v b) (hab : a ≠ b) : ∑ i, ω (update v i (f (v i))) = 0 := by
   rw [Fintype.sum_eq_add a b hab]
@@ -60,7 +68,7 @@ private theorem sum_map_update_eq_zero (f : M →ₗ[R] M) (ω : M [⋀^ι]→�
   · rintro i ⟨hia, hib⟩
     exact ω.map_eq_zero_of_eq _ (by simp [update_of_ne hia.symm, update_of_ne hib.symm, hv]) hab
 
-/-- The multilinear map obtained by applying `f` to the `i`-th argument. -/
+/-- The multilinear map obtained by applying {lean}`f` to the {lean}`i`-th argument. -/
 private def compSlot (f : M →ₗ[R] M) (ω : M [⋀^ι]→ₗ[R] N) (i : ι) :
     MultilinearMap (RingHom.id R) (fun _ : ι ↦ M) N :=
   ω.toMultilinearMap.compLinearMap (update (fun _ ↦ .id) i f)
@@ -74,8 +82,9 @@ private theorem compSlot_apply (f : M →ₗ[R] M) (ω : M [⋀^ι]→ₗ[R] N) 
   · simp
   · simp [update_of_ne hj]
 
-/-- An endomorphism `f` of `M` acts on alternating maps on `M` as a derivation: the result is the
-sum, over all arguments, of the alternating map with `f` applied to that argument. -/
+/-- An endomorphism {lean}`f` of {lean}`M` acts on alternating maps on {lean}`M` as a derivation:
+the result is the sum, over all arguments, of the alternating map with {lean}`f` applied to that
+argument. -/
 def alternatingDerivation (f : M →ₗ[R] M) : (M [⋀^ι]→ₗ[R] N) →ₗ[R] M [⋀^ι]→ₗ[R] N where
   toFun ω :=
     { toMultilinearMap := ∑ i, compSlot f ω i
@@ -88,7 +97,7 @@ def alternatingDerivation (f : M →ₗ[R] M) : (M [⋀^ι]→ₗ[R] N) →ₗ[R
     ext v
     simp [compSlot_apply, Finset.smul_sum]
 
-/-- The value of the derivation: the sum of the values with `f` applied to one argument. -/
+/-- The value of the derivation: the sum of the values with {lean}`f` applied to one argument. -/
 @[simp]
 theorem alternatingDerivation_apply (f : M →ₗ[R] M) (ω : M [⋀^ι]→ₗ[R] N) (v : ι → M) :
     f.alternatingDerivation ω v = ∑ i, ω (update v i (f (v i))) := by
@@ -145,8 +154,8 @@ theorem alternatingDerivation_alternatingDerivation_sub {N : Type*} [AddCommGrou
     Fintype.sum_sum_ite_update_update_comm ω v (fun i ↦ g (v i)) (fun i ↦ f (v i))]
   abel
 
-/-- Inserting `x` as the first argument of `f.alternatingDerivation ω` splits off the term in
-which `f` is applied to `x`. -/
+/-- Inserting {lean}`x` as the first argument of {lean}`f.alternatingDerivation ω` splits off the
+term in which {lean}`f` is applied to {lean}`x`. -/
 theorem curryLeft_alternatingDerivation {n : ℕ} (f : M →ₗ[R] M)
     (ω : M [⋀^Fin (n + 1)]→ₗ[R] N) (x : M) :
     (f.alternatingDerivation ω).curryLeft x =

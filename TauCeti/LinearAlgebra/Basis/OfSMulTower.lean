@@ -7,18 +7,22 @@ module
 
 public import Mathlib.LinearAlgebra.Basis.Defs
 import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing a basis over a larger ring
 
-Let `R` act on a ring `S`, and let `S` act on `M` compatibly. If `b` is a basis of `S` over `R` and
-`v` is a basis of `M` over `S`, then the products `b j • v i` form a basis of `M` over `R`
-(`Module.Basis.smulTower'`). This file proves the converse: if these products form a basis of `M`
-over `R`, then `v` is a basis of `M` over `S`. Neither ring has to be commutative.
+Let $`R` act on a ring $`S`, and let $`S` act on $`M` compatibly. If $`b` is a basis of $`S` over
+$`R` and $`v` is a basis of $`M` over $`S`, then the products $`b j \cdot v i` form a basis of $`M`
+over $`R` ({name (scope := "Mathlib.RingTheory.AlgebraTower")}`Module.Basis.smulTower'`). This file
+proves the converse: if these products form a basis of $`M` over $`R`, then $`v` is a basis of $`M`
+over $`S`. Neither ring has to be commutative.
 
 ## Main definitions
 
-* `Module.Basis.ofSMulTower'`: the family `v`, as a basis of `M` over `S`.
+* {forward}`Module.Basis.ofSMulTower'`: the family $`v`, as a basis of $`M` over $`S`.
 -/
 
 public section
@@ -29,8 +33,8 @@ variable {R S M ι κ : Type*} [Semiring R] [Semiring S] [AddCommMonoid M] [Modu
   [Module S M] [Module R M] [IsScalarTower R S M]
   (b : Basis κ R S) (c : Basis (ι × κ) R M) (v : ι → M)
 
-/-- If the products `b j • v i` form a basis of `M` over `R`, then every element of `M` is a unique
-finite combination of the `v i` with coefficients in `S`. -/
+/-- If the products $`b j \cdot v i` form a basis of {lean}`M` over {lean}`R`, then every element of
+{lean}`M` is a unique finite combination of the $`v i` with coefficients in {lean}`S`. -/
 private theorem bijective_linearCombination (h : ∀ i j, c (i, j) = b j • v i) :
     Function.Bijective (Finsupp.linearCombination S v) := by
   -- Over `R`, the map carries the basis of `ι →₀ S` built from `b` to the basis `c`.
@@ -43,9 +47,10 @@ private theorem bijective_linearCombination (h : ∀ i j, c (i, j) = b j • v i
   rw [← LinearMap.coe_restrictScalars R, hd]
   exact LinearEquiv.bijective _
 
-/-- **The converse of `Module.Basis.smulTower'`.** Let `b` be a basis of `S` over `R`. If the
-products `b j • v i` form a basis `c` of `M` over `R`, then the family `v` is a basis of `M` over
-`S`. -/
+/-- *The converse of {name (scope := "Mathlib.RingTheory.AlgebraTower")}`Module.Basis.smulTower'`.*
+Let {lean}`b` be a basis of {lean}`S` over {lean}`R`. If the products $`b j \cdot v i` form a basis
+{lean}`c` of {lean}`M` over {lean}`R`, then the family {lean}`v` is a basis of {lean}`M` over
+{lean}`S`. -/
 noncomputable def ofSMulTower' (h : ∀ i j, c (i, j) = b j • v i) : Basis ι S M :=
   .ofRepr (LinearEquiv.ofBijective _ (bijective_linearCombination b c v h)).symm
 

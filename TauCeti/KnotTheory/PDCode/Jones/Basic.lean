@@ -15,65 +15,71 @@ public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.One.Basic
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Three.Basic
 public import TauCeti.KnotTheory.PDCode.RotateCrossing
 public import TauCeti.KnotTheory.PDCode.Trefoil
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jones polynomial of an oriented PD-code
 
-Lickorish defines the Jones polynomial of an oriented link diagram `D` from its Kauffman bracket:
-`V(D)` is the writhe-normalized bracket `(-A)^(-3 w(D)) ⟨D⟩` rewritten in `t^(1/2) = A⁻²`. It is a
-Laurent polynomial in `t^(1/2)` with integer coefficients. This file defines it for oriented
-PD-codes, as `TauCeti.OrientedPDCode.jonesPolynomial`, with the generator `T` of `ℤ[T;T⁻¹]`
-standing for `t^(1/2)`.
+Lickorish defines the Jones polynomial of an oriented link diagram $`D` from its Kauffman bracket:
+$`V(D)` is the writhe-normalized bracket $`(-A)^{-3 w(D)} \langle D\rangle` rewritten in
+$`t^{1/2} = A^{-2}`. It is a Laurent polynomial in $`t^{1/2}` with integer coefficients. This file
+defines it for oriented PD-codes, as {forward}`TauCeti.OrientedPDCode.jonesPolynomial`, with the
+generator $`T` of $`\mathbb{Z}[T; T^{-1}]` standing for $`t^{1/2}`.
 
-The substitution is possible because every power of `A` in the normalized bracket is even. Crossing
-by crossing, a positive crossing contributes `A * (-A⁻³) = -t^(1/2)` to a state that smooths it by
-`A` and `A⁻¹ * (-A⁻³) = -t` to one that smooths it by `A⁻¹`. A negative crossing contributes `-t⁻¹`
-and `-t^(-1/2)` instead. The loop value `-(A² + A⁻²)` becomes `-(t^(1/2) + t^(-1/2))`. So the Jones
-polynomial is the state sum `TauCeti.OrientedPDCode.jonesPolynomial` with these weights, and
-evaluating it at `t^(1/2) = A⁻²` recovers the normalized bracket over every commutative ring
-(`TauCeti.OrientedPDCode.eval₂_jonesPolynomial`). The substitution `T ↦ T⁻²` is injective on
-`ℤ[T;T⁻¹]`, so two codes have the same Jones polynomial exactly when they have the same normalized
-bracket (`TauCeti.OrientedPDCode.jonesPolynomial_eq_jonesPolynomial_iff`). Every invariance property
-of the normalized bracket is therefore one of the Jones polynomial.
+The substitution is possible because every power of $`A` in the normalized bracket is even. Crossing
+by crossing, a positive crossing contributes $`A \cdot (-A^{-3}) = -t^{1/2}` to a state that smooths
+it by $`A` and $`A^{-1} \cdot (-A^{-3}) = -t` to one that smooths it by $`A^{-1}`. A negative
+crossing contributes $`-t^{-1}` and $`-t^{-1/2}` instead. The loop value $`-(A^2 + A^{-2})` becomes
+$`-(t^{1/2} + t^{-1/2})`. So the Jones polynomial is the state sum
+{forward}`TauCeti.OrientedPDCode.jonesPolynomial` with these weights, and evaluating it at
+$`t^{1/2} = A^{-2}` recovers the normalized bracket over every commutative ring
+({forward}`TauCeti.OrientedPDCode.eval₂_jonesPolynomial`). The substitution $`T \mapsto T^{-2}` is
+injective on $`\mathbb{Z}[T; T^{-1}]`, so two codes have the same Jones polynomial exactly when they
+have the same normalized bracket
+({forward}`TauCeti.OrientedPDCode.jonesPolynomial_eq_jonesPolynomial_iff`). Every invariance
+property of the normalized bracket is therefore one of the Jones polynomial.
 
 In particular the Jones polynomial is unchanged by the first Reidemeister move, by clasp
 insertion, which along a common face is the second Reidemeister move, by the second-move clasps
 involving crossing-free circles, and by the third Reidemeister move. These are the local moves
 behind its invariance for oriented links (Lickorish, Theorem 3.5).
 Reversing the orientation of every component leaves the Jones polynomial unchanged, and
-mirroring substitutes `t⁻¹` for `t`. The unknot has Jones polynomial `1`, and the right-handed
-trefoil has `t + t³ - t⁴`.
+mirroring substitutes $`t^{-1}` for $`t`. The unknot has Jones polynomial $`1`, and the right-handed
+trefoil has $`t + t^3 - t^4`.
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.jonesStateWeight`: the weight of a state in the Jones state sum.
-* `TauCeti.OrientedPDCode.jonesPolynomial`: the Jones polynomial of an oriented PD-code.
+* {forward}`TauCeti.OrientedPDCode.jonesStateWeight`: the weight of a state in the Jones state sum.
+* {forward}`TauCeti.OrientedPDCode.jonesPolynomial`: the Jones polynomial of an oriented PD-code.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.eval₂_jonesPolynomial`: at `t^(1/2) = A⁻²` the Jones polynomial is
-  the writhe-normalized Kauffman bracket.
-* `TauCeti.OrientedPDCode.jonesPolynomial_eq_jonesPolynomial_iff`: two codes have the same Jones
-  polynomial exactly when they have the same normalized bracket.
-* `TauCeti.OrientedPDCode.jonesPolynomial_reidemeisterOne`,
-  `TauCeti.OrientedPDCode.jonesPolynomial_insertClasp` and
-  `TauCeti.OrientedPDCode.jonesPolynomial_reidemeisterThree`: invariance under the first
+* {forward}`TauCeti.OrientedPDCode.eval₂_jonesPolynomial`: at $`t^{1/2} = A^{-2}` the Jones
+  polynomial is the writhe-normalized Kauffman bracket.
+* {forward}`TauCeti.OrientedPDCode.jonesPolynomial_eq_jonesPolynomial_iff`: two codes have the same
+  Jones polynomial exactly when they have the same normalized bracket.
+* {forward}`TauCeti.OrientedPDCode.jonesPolynomial_reidemeisterOne`,
+  {forward}`TauCeti.OrientedPDCode.jonesPolynomial_insertClasp` and
+  {forward}`TauCeti.OrientedPDCode.jonesPolynomial_reidemeisterThree`: invariance under the first
   Reidemeister move, under clasp insertion and under the third Reidemeister move.
-* `TauCeti.OrientedPDCode.jonesPolynomial_mirror`, `TauCeti.OrientedPDCode.jonesPolynomial_reverse`,
-  `TauCeti.OrientedPDCode.jonesPolynomial_relabel` and
-  `TauCeti.OrientedPDCode.jonesPolynomial_rotateCrossing`: behaviour under reflection, reversal,
-  relabelling and reading a crossing from another slot.
-* `TauCeti.OrientedPDCode.jonesPolynomial_eq_pow`: a code with no crossings and `c` circles has
-  Jones polynomial `(-(t^(1/2) + t^(-1/2))) ^ (c - 1)`, and
-  `TauCeti.OrientedPDCode.jonesPolynomial_unknot`: the unknot has Jones polynomial `1`.
-* `TauCeti.jonesPolynomial_rightHandedTrefoilPDCode`: the right-handed trefoil has Jones polynomial
-  `t + t³ - t⁴`.
+* {forward}`TauCeti.OrientedPDCode.jonesPolynomial_mirror`,
+  {forward}`TauCeti.OrientedPDCode.jonesPolynomial_reverse`,
+  {forward}`TauCeti.OrientedPDCode.jonesPolynomial_relabel` and
+  {forward}`TauCeti.OrientedPDCode.jonesPolynomial_rotateCrossing`: behaviour under reflection,
+  reversal, relabelling and reading a crossing from another slot.
+* {forward}`TauCeti.OrientedPDCode.jonesPolynomial_eq_pow`: a code with no crossings and $`c`
+  circles has Jones polynomial $`(-(t^{1/2} + t^{-1/2}))^{c - 1}`, and
+  {forward}`TauCeti.OrientedPDCode.jonesPolynomial_unknot`: the unknot has Jones polynomial $`1`.
+* {forward}`TauCeti.jonesPolynomial_rightHandedTrefoilPDCode`: the right-handed trefoil has Jones
+  polynomial $`t + t^3 - t^4`.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 3,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 3,
   Theorem 3.5 and Definition 3.6.
-* V. F. R. Jones, *A polynomial invariant for knots via von Neumann algebras*, Bull. Amer. Math.
+* V. F. R. Jones, _A polynomial invariant for knots via von Neumann algebras_, Bull. Amer. Math.
   Soc. 12 (1985), 103-111.
 -/
 
@@ -87,11 +93,11 @@ namespace OrientedPDCode
 
 variable {n : ℕ}
 
-/-- The weight of a state `s` in the Jones state sum, a signed power of `t^(1/2) = T`: each
-positive crossing contributes `-t^(1/2)` when `s` smooths it by `A` and `-t` when by `A⁻¹`, and
-each negative crossing contributes `-t⁻¹` and `-t^(-1/2)` respectively. These are the factors
-`A^(±1) * (-A³)^(-ε)` of the writhe-normalized bracket at a crossing of sign `ε`, rewritten in
-`t^(1/2) = A⁻²`. -/
+/-- The weight of a state {lean}`s` in the Jones state sum, a signed power of $`t^{1/2} = T`: each
+positive crossing contributes $`-t^{1/2}` when {lean}`s` smooths it by $`A` and $`-t` when by
+$`A^{-1}`, and each negative crossing contributes $`-t^{-1}` and $`-t^{-1/2}` respectively. These
+are the factors $`A^{\pm1} \cdot (-A^3)^{-\varepsilon}` of the writhe-normalized bracket at a
+crossing of sign $`\varepsilon`, rewritten in $`t^{1/2} = A^{-2}`. -/
 noncomputable def jonesStateWeight (D : OrientedPDCode n) (s : Fin n → Bool) : ℤ[T;T⁻¹] :=
   ∏ i, -T (if D.crossingSign i = 1 then bif s i then 1 else 2 else bif s i then -2 else -1)
 
@@ -101,12 +107,12 @@ theorem jonesStateWeight_def (D : OrientedPDCode n) (s : Fin n → Bool) :
       ∏ i, -T (if D.crossingSign i = 1 then bif s i then 1 else 2 else bif s i then -2 else -1) :=
   (rfl)
 
-/-- **The Jones polynomial** of an oriented PD-code, as a Laurent polynomial in `t^(1/2) = T`
-with integer coefficients: the sum over all states of the Jones weight of the state times the loop
-value `-(t^(1/2) + t^(-1/2))` raised to one less than the number of circles of the smoothed
-diagram. It is Lickorish's `V(D)`, the writhe-normalized Kauffman bracket at `t^(1/2) = A⁻²`
-(`TauCeti.OrientedPDCode.eval₂_jonesPolynomial`). As for the bracket, the exponent is truncated
-subtraction, so the empty code has Jones polynomial `1`. -/
+/-- *The Jones polynomial* of an oriented PD-code, as a Laurent polynomial in $`t^{1/2} = T` with
+integer coefficients: the sum over all states of the Jones weight of the state times the loop value
+$`-(t^{1/2} + t^{-1/2})` raised to one less than the number of circles of the smoothed diagram. It
+is Lickorish's $`V(D)`, the writhe-normalized Kauffman bracket at $`t^{1/2} = A^{-2}`
+({forward}`TauCeti.OrientedPDCode.eval₂_jonesPolynomial`). As for the bracket, the exponent is
+truncated subtraction, so the empty code has Jones polynomial $`1`. -/
 noncomputable def jonesPolynomial (D : OrientedPDCode n) : ℤ[T;T⁻¹] :=
   ∑ s : Fin n → Bool, D.jonesStateWeight s * (-(T 1 + T (-1))) ^ (D.stateLoopCount s - 1)
 
@@ -120,19 +126,19 @@ section Evaluation
 
 variable {R : Type*} [CommRing R]
 
-/-- At `t^(1/2) = A⁻²`, the Jones loop value is the Kauffman loop value. -/
+/-- At $`t^{1/2} = A^{-2}`, the Jones loop value is the Kauffman loop value. -/
 private theorem eval₂_jonesLoop (a : Rˣ) :
     eval₂ (Int.castRingHom R) (a⁻¹ ^ 2) (-(T 1 + T (-1)) : ℤ[T;T⁻¹]) = jonesDelta a := by
   simp [jonesDelta_def, add_comm]
 
-/-- At `t^(1/2) = A⁻²`, the Jones weight of a crossing of sign `ε` smoothed by `c` is its factor
-`A^(±1) * (-A³)^(-ε)` in the normalized bracket. -/
+/-- At $`t^{1/2} = A^{-2}`, the Jones weight of a crossing of sign {lean}`ε` smoothed by {lean}`c`
+is its factor $`A^{\pm1} \cdot (-A^3)^{-\varepsilon}` in the normalized bracket. -/
 private theorem neg_zpow_jonesExponent (a : Rˣ) {ε : ℤ} (hε : ε = 1 ∨ ε = -1) (c : Bool) :
     -(a⁻¹ ^ 2) ^ (if ε = 1 then bif c then 1 else 2 else bif c then -2 else -1 : ℤ) =
       (-a ^ 3) ^ (-ε) * bif c then a else a⁻¹ := by
   rcases hε with rfl | rfl <;> cases c <;> simp [zpow_neg, neg_mul] <;> group
 
-/-- At `t^(1/2) = A⁻²`, the Jones weight of a state is its Kauffman weight times the writhe
+/-- At $`t^{1/2} = A^{-2}`, the Jones weight of a state is its Kauffman weight times the writhe
 correction. -/
 private theorem eval₂_jonesStateWeight (D : OrientedPDCode n) (a : Rˣ)
     (s : Fin n → Bool) :
@@ -148,9 +154,10 @@ private theorem eval₂_jonesStateWeight (D : OrientedPDCode n) (a : Rˣ)
   rw [← neg_zpow_jonesExponent a (D.crossingSign_eq_one_or_neg_one i), map_neg, eval₂_T,
     Units.val_neg]
 
-/-- **The Jones polynomial is the normalized Kauffman bracket at `t^(1/2) = A⁻²`.** Evaluating
-`TauCeti.OrientedPDCode.jonesPolynomial` at the square of `a⁻¹` gives the writhe-normalized bracket
-at `a`, over every commutative ring. This is Lickorish's definition of the Jones polynomial. -/
+/-- *The Jones polynomial is the normalized Kauffman bracket at $`t^{1/2} = A^{-2}`.* Evaluating
+{name}`TauCeti.OrientedPDCode.jonesPolynomial` at the square of $`a^{-1}` gives the
+writhe-normalized bracket at {lean}`a`, over every commutative ring. This is Lickorish's definition
+of the Jones polynomial. -/
 theorem eval₂_jonesPolynomial (D : OrientedPDCode n) (a : Rˣ) :
     eval₂ (Int.castRingHom R) (a⁻¹ ^ 2) D.jonesPolynomial = D.normalizedKauffmanBracket a := by
   rw [jonesPolynomial_def, normalizedKauffmanBracket_def, PDCode.kauffmanBracket_def,
@@ -162,9 +169,9 @@ end Evaluation
 
 section Injectivity
 
-/-- **The Jones polynomial carries exactly the information of the normalized bracket**: two
-oriented PD-codes have the same Jones polynomial exactly when they have the same writhe-normalized
-Kauffman bracket over `ℤ[A, A⁻¹]`. Every invariance statement for the normalized bracket is
+/-- *The Jones polynomial carries exactly the information of the normalized bracket*: two oriented
+PD-codes have the same Jones polynomial exactly when they have the same writhe-normalized Kauffman
+bracket over $`\mathbb{Z}[A, A^{-1}]`. Every invariance statement for the normalized bracket is
 therefore one for the Jones polynomial. -/
 theorem jonesPolynomial_eq_jonesPolynomial_iff {m : ℕ} (D : OrientedPDCode n)
     (D' : OrientedPDCode m) :
@@ -176,7 +183,7 @@ theorem jonesPolynomial_eq_jonesPolynomial_iff {m : ℕ} (D : OrientedPDCode n)
   · rw [← Subsingleton.elim (Int.castRingHom ℤ[T;T⁻¹]) C, eval₂_jonesPolynomial,
       eval₂_jonesPolynomial, h]
 
-/-- **The first Reidemeister move leaves the Jones polynomial unchanged.** -/
+/-- *The first Reidemeister move leaves the Jones polynomial unchanged.* -/
 @[simp]
 theorem jonesPolynomial_reidemeisterOne (D : OrientedPDCode n) (h : Fin (4 * n)) (b : Bool) :
     (D.reidemeisterOne h b).jonesPolynomial = D.jonesPolynomial :=
@@ -189,7 +196,7 @@ circle, including a circle in an otherwise empty diagram. -/
     (D.adjoinKink o b).jonesPolynomial = (D.adjoinCircle o).jonesPolynomial :=
   (jonesPolynomial_eq_jonesPolynomial_iff _ _).2 (normalizedKauffmanBracket_adjoinKink D o b _)
 
-/-- **Clasp insertion leaves the Jones polynomial unchanged.** Along a common face of the two arcs
+/-- *Clasp insertion leaves the Jones polynomial unchanged.* Along a common face of the two arcs
 this is the second Reidemeister move. -/
 @[simp]
 theorem jonesPolynomial_insertClasp (D : OrientedPDCode n) (p q : Fin (4 * n)) (b : Bool)
@@ -213,7 +220,7 @@ theorem jonesPolynomial_insertClasp (D : OrientedPDCode n) (p q : Fin (4 * n)) (
   (jonesPolynomial_eq_jonesPolynomial_iff _ _).2
     (D.normalizedKauffmanBracket_adjoinTwoCircleClasp o₁ o₂ b _)
 
-/-- **The third Reidemeister move leaves the Jones polynomial unchanged**, for every surrounding
+/-- *The third Reidemeister move leaves the Jones polynomial unchanged*, for every surrounding
 diagram and all six height orders of the three strands. -/
 @[simp]
 theorem jonesPolynomial_reidemeisterThree (D : OrientedPDCode n) (c : Fin 3 ↪ Fin n)
@@ -223,7 +230,7 @@ theorem jonesPolynomial_reidemeisterThree (D : OrientedPDCode n) (c : Fin 3 ↪ 
     normalizedKauffmanBracket_reidemeisterThree (R := ℤ[T;T⁻¹]) D c h _
 
 /-- Adjoining a crossing-free circle to a nonempty oriented diagram multiplies its Jones polynomial
-by the loop value `-(t^(1/2) + t^(-1/2))`. -/
+by the loop value $`-(t^{1/2} + t^{-1/2})`. -/
 @[simp]
 theorem jonesPolynomial_adjoinCircle (D : OrientedPDCode n) (orientation : Bool)
     (h : 0 < D.toPDCode.componentCount) :
@@ -235,7 +242,7 @@ theorem jonesPolynomial_adjoinCircle (D : OrientedPDCode n) (orientation : Bool)
 
 end Injectivity
 
-/-- **Reflection substitutes `t⁻¹` for `t`** in the Jones polynomial. -/
+/-- *Reflection substitutes $`t^{-1}` for $`t`* in the Jones polynomial. -/
 @[simp]
 theorem jonesPolynomial_mirror (D : OrientedPDCode n) :
     D.mirror.jonesPolynomial = invert D.jonesPolynomial := by
@@ -274,15 +281,15 @@ theorem jonesPolynomial_rotateCrossing (D : OrientedPDCode n) (i : Fin n) :
     (D.rotateCrossing i).jonesPolynomial = D.jonesPolynomial := by
   simp [jonesPolynomial_def, jonesStateWeight_def]
 
-/-- A code with no crossings and `c` crossing-free circles has Jones polynomial
-`(-(t^(1/2) + t^(-1/2))) ^ (c - 1)`, the counterpart of
-`TauCeti.PDCode.kauffmanBracket_eq_jonesDelta_pow`. -/
+/-- A code with no crossings and $`c` crossing-free circles has Jones polynomial
+$`(-(t^{1/2} + t^{-1/2}))^{c - 1}`, the counterpart of
+{name}`TauCeti.PDCode.kauffmanBracket_eq_jonesDelta_pow`. -/
 theorem jonesPolynomial_eq_pow (D : OrientedPDCode 0) :
     D.jonesPolynomial = (-(T 1 + T (-1))) ^ (D.crossinglessComponentCount - 1) := by
   rw [jonesPolynomial_def, Fintype.sum_unique]
   simp [jonesStateWeight_def]
 
-/-- **The unknot has Jones polynomial `1`.** -/
+/-- *The unknot has Jones polynomial $`1`.* -/
 @[simp]
 theorem jonesPolynomial_unknot (orientation : Bool) : (unknot orientation).jonesPolynomial = 1 := by
   rw [jonesPolynomial_eq_pow, ← card_crossinglessComponents, crossinglessComponents_unknot]
@@ -298,8 +305,8 @@ orientation and either crossing sign. -/
 
 end OrientedPDCode
 
-/-- **The Jones polynomial of the right-handed trefoil** is `t + t³ - t⁴`, written in
-`t^(1/2) = T`. This pins the convention: Lickorish's `V(D)` with `t^(1/2) = A⁻²`. -/
+/-- *The Jones polynomial of the right-handed trefoil* is $`t + t^3 - t^4`, written in
+$`t^{1/2} = T`. This pins the convention: Lickorish's $`V(D)` with $`t^{1/2} = A^{-2}`. -/
 @[simp]
 theorem jonesPolynomial_rightHandedTrefoilPDCode :
     rightHandedTrefoilPDCode.jonesPolynomial = T 2 + T 6 - T 8 := by

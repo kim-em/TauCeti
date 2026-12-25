@@ -8,28 +8,40 @@ module
 public import TauCeti.KnotTheory.PDCode.Components
 public import TauCeti.Data.Fintype.Fiber
 public import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Labelled components of oriented PD-codes
 
-`OrientedPDCode.Component` consists of the outgoing traversal classes and a separate finite
-set of crossing-free circle labels. Its cardinality is the native component count. The
-constructor `componentOfOutgoing` assigns an outgoing half-edge to its component, independently
-of the point chosen along that traversal.
-`crossingComponentOfHalfEdge` also accepts incoming half-edges, and is invariant
-under arc pairing and passing straight through a crossing. `apply_crossingComponentOfHalfEdge`
-evaluates maps on crossing-bearing components at arbitrary half-edges from their action on
-outgoing half-edges, and `liftCrossingComponent` descends crossing-turn- and arc-invariant
-half-edge functions to `CrossingComponent`.
+{forward (full := TauCeti.OrientedPDCode.Component)}`OrientedPDCode.Component` consists of the
+outgoing traversal classes and a separate finite set of crossing-free circle labels. Its cardinality
+is the native component count. The constructor
+{forward (full := TauCeti.OrientedPDCode.componentOfOutgoing)}`componentOfOutgoing` assigns an
+outgoing half-edge to its component, independently of the point chosen along that traversal.
+{forward (full := TauCeti.OrientedPDCode.crossingComponentOfHalfEdge)}`crossingComponentOfHalfEdge`
+also accepts incoming half-edges, and is invariant under arc pairing and passing straight through a
+crossing.
+{forward (full := TauCeti.OrientedPDCode.apply_crossingComponentOfHalfEdge)}`apply_crossingComponentOfHalfEdge`
+evaluates maps on crossing-bearing components at arbitrary half-edges from their action on outgoing
+half-edges, and
+{forward (full := TauCeti.OrientedPDCode.liftCrossingComponent)}`liftCrossingComponent` descends
+crossing-turn- and arc-invariant half-edge functions to
+{forward (full := TauCeti.OrientedPDCode.CrossingComponent)}`CrossingComponent`.
 
-`componentEquiv` transports these components along an equivalence of outgoing traversals and
-an explicit bijection of crossing-free labels. It preserves identities and composition;
-`relabelComponentEquiv` and `mirrorComponentEquiv` apply it to the native diagram operations.
+{forward (full := TauCeti.OrientedPDCode.componentEquiv)}`componentEquiv` transports these
+components along an equivalence of outgoing traversals and an explicit bijection of crossing-free
+labels. It preserves identities and composition;
+{forward (full := TauCeti.OrientedPDCode.relabelComponentEquiv)}`relabelComponentEquiv` and
+{forward (full := TauCeti.OrientedPDCode.mirrorComponentEquiv)}`mirrorComponentEquiv` apply it to
+the native diagram operations.
 
-`CrossinglessLabeling` decorates the crossing-free labels by the prescribed orientation
-multiset. Such labellings exist and any two differ by a permutation, so choosing labels does
-not lose multiplicities or distinguish circles with equal orientation artificially.
+{forward (full := TauCeti.OrientedPDCode.CrossinglessLabeling)}`CrossinglessLabeling` decorates the
+crossing-free labels by the prescribed orientation multiset. Such labellings exist and any two
+differ by a permutation, so choosing labels does not lose multiplicities or distinguish circles with
+equal orientation artificially.
 
-The component traversal follows M. Mastin, *Links and Planar Diagram Codes*, Definitions 2–3.
+The component traversal follows M. Mastin, _Links and Planar Diagram Codes_, Definitions 2–3.
 No planarity hypothesis is needed for these component constructions.
 -/
 
@@ -155,7 +167,7 @@ theorem apply_crossingComponentOfHalfEdge {α : Sort*} (φ : D.CrossingComponent
     rw [crossingComponentOfHalfEdge_of_incoming D x hx, hout, hedge]
 
 /-- Descend a half-edge function invariant under crossing turns and arc pairing to the
-crossing-bearing components of `D`. -/
+crossing-bearing components of {lean}`D`. -/
 def liftCrossingComponent {α : Sort*} (f : Fin (4 * n) → α)
     (hturn : ∀ x, f (D.crossingTurn x) = f x)
     (hedge : ∀ x, f (D.edgePair.val x) = f x) :
@@ -164,7 +176,7 @@ def liftCrossingComponent {α : Sort*} (f : Fin (4 * n) → α)
     hxy.apply_eq_of_apply_eq (f := fun x ↦ f x.val) fun x ↦ by
       simp only [componentPermOutgoing_apply, PDCode.componentPerm_apply, hturn, hedge]
 
-/-- Evaluating `liftCrossingComponent` on an outgoing traversal class evaluates the underlying
+/-- Evaluating {name}`liftCrossingComponent` on an outgoing traversal class evaluates the underlying
 half-edge function at that representative. -/
 @[simp] theorem liftCrossingComponent_mk {α : Sort*} (f : Fin (4 * n) → α)
     (hturn : ∀ x, f (D.crossingTurn x) = f x)
@@ -173,7 +185,7 @@ half-edge function at that representative. -/
     D.liftCrossingComponent f hturn hedge ⟦h⟧ = f h.val := by
   simp only [liftCrossingComponent, Quotient.lift_mk]
 
-/-- Evaluating `liftCrossingComponent` on the crossing component of any half-edge, incoming or
+/-- Evaluating {name}`liftCrossingComponent` on the crossing component of any half-edge, incoming or
 outgoing, recovers the underlying half-edge function. -/
 @[simp] theorem liftCrossingComponent_crossingComponentOfHalfEdge {α : Sort*}
     (f : Fin (4 * n) → α)

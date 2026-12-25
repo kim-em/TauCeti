@@ -17,23 +17,27 @@ public import Mathlib.Algebra.Order.Algebra
 import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import TauCeti.LinearAlgebra.BilinearForm.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear forms and base change
 
-This file extends bilinear forms to abstract base changes through `IsBaseChange.bilinForm`,
+This file extends bilinear forms to abstract base changes through {forward}`IsBaseChange.bilinForm`,
 using Mathlib's canonical tensor base change and transport along a linear equivalence. It also
 records how nondegeneracy behaves under base change.
 
 Nondegeneracy is not preserved by an arbitrary base change: a form can acquire a kernel when its
-discriminant becomes a zero divisor. On a finite free module it is exactly the nonvanishing of
-that discriminant, so any structure map between integral domains reflects it, and an injective one
-also preserves it. The theorems
-`LinearMap.BilinForm.nondegenerate_of_nondegenerate_baseChange` and
-`LinearMap.BilinForm.nondegenerate_baseChange_iff`, and the computations behind them,
-`LinearMap.BilinForm.toMatrix_baseChange` and `LinearMap.BilinForm.det_toMatrix_baseChange`, say
-that base change acts entrywise on the Gram matrix of a basis and maps its determinant accordingly.
-`IsBaseChange.nondegenerate_bilinForm_iff` transfers the latter to `IsBaseChange.bilinForm`.
+discriminant becomes a zero divisor. On a finite free module it is exactly the nonvanishing of that
+discriminant, so any structure map between integral domains reflects it, and an injective one also
+preserves it. The theorems {forward}`LinearMap.BilinForm.nondegenerate_of_nondegenerate_baseChange`
+and {forward}`LinearMap.BilinForm.nondegenerate_baseChange_iff`, and the computations behind them,
+{forward}`LinearMap.BilinForm.toMatrix_baseChange` and
+{forward}`LinearMap.BilinForm.det_toMatrix_baseChange`, say that base change acts entrywise on the
+Gram matrix of a basis and maps its determinant accordingly.
+{forward}`IsBaseChange.nondegenerate_bilinForm_iff` transfers the latter to
+{forward}`IsBaseChange.bilinForm`.
 
 When the scalar algebra is free over the original semiring, the left kernel of the base-changed
 form is the base change of the left kernel, so base change preserves left separation
@@ -49,62 +53,66 @@ compared with its real extension.
 
 ## Main declarations
 
-* `IsBaseChange.bilinForm`: extension to an abstract base change, characterized by its values
-  on the original module.
-* `IsBaseChange.bilinForm_tmul`: extension commutes with tensor products of bilinear forms.
-* `LinearMap.BilinForm.baseChange_rTensor_rTensor`: the canonical base change is natural along
-  algebra maps of the scalars.
-* `LinearMap.BilinForm.ker_baseChange`: the left kernel of a bilinear form commutes with a free
-  scalar extension.
-* `LinearMap.SeparatingLeft.baseChange`: a free scalar extension preserves left separation.
-* `LinearMap.BilinForm.Nondegenerate.baseChange`: a free scalar extension preserves
+* {forward}`IsBaseChange.bilinForm`: extension to an abstract base change, characterized by its
+  values on the original module.
+* {forward}`IsBaseChange.bilinForm_tmul`: extension commutes with tensor products of bilinear forms.
+* {forward}`LinearMap.BilinForm.baseChange_rTensor_rTensor`: the canonical base change is natural
+  along algebra maps of the scalars.
+* {forward}`LinearMap.BilinForm.ker_baseChange`: the left kernel of a bilinear form commutes with a
+  free scalar extension.
+* {forward}`LinearMap.SeparatingLeft.baseChange`: a free scalar extension preserves left separation.
+* {forward}`LinearMap.BilinForm.Nondegenerate.baseChange`: a free scalar extension preserves
   nondegeneracy, without a finite-dimensionality assumption.
-* `LinearMap.BilinForm.Nondegenerate.baseChange_of_isLocalization`: an injective localization
-  preserves nondegeneracy, without a freeness or finiteness assumption on the module.
-* `LinearMap.BilinForm.baseChange_smul`, `LinearMap.BilinForm.baseChange_add`,
-  `LinearMap.BilinForm.baseChange_neg`, `LinearMap.BilinForm.baseChange_sub`: scalar extension
-  commutes with scalar multiplication, addition, negation and subtraction of forms.
-* `LinearMap.BilinForm.baseChange_compl₁₂`: scalar extension commutes with composing a form with
-  linear maps on both sides.
-* `LinearMap.BilinForm.compl₁₂_baseChange_eq_smul`: a similitude `B.compl₁₂ f f = c • B`
-  base-changes to a similitude of `B.baseChange A` with multiplier `algebraMap R A c`.
-* `LinearMap.BilinForm.baseChange_self_eq_compl₁₂_lid`: scalar extension from `R` to itself is
-  the pullback along `TensorProduct.lid R M : R ⊗[R] M ≃ M`.
-* `LinearMap.BilinForm.baseChange_one_tmul_one_tmul`: scalar extension carries a form along
-  `x ↦ 1 ⊗ₜ x`, with values mapped by `algebraMap`.
-* `LinearMap.BilinForm.IsAlt.baseChange`: scalar extension preserves alternating forms, using
-  `LinearMap.BilinForm.IsSymm.tmul_isAlt` with the algebra's multiplication form.
-* `LinearMap.BilinForm.liftBaseChange`: lifting a form-preserving map preserves the
+* {forward}`LinearMap.BilinForm.Nondegenerate.baseChange_of_isLocalization`: an injective
+  localization preserves nondegeneracy, without a freeness or finiteness assumption on the module.
+* {forward}`LinearMap.BilinForm.baseChange_smul`, {forward}`LinearMap.BilinForm.baseChange_add`,
+  {forward}`LinearMap.BilinForm.baseChange_neg`, {forward}`LinearMap.BilinForm.baseChange_sub`:
+  scalar extension commutes with scalar multiplication, addition, negation and subtraction of forms.
+* {forward}`LinearMap.BilinForm.baseChange_compl₁₂`: scalar extension commutes with composing a form
+  with linear maps on both sides.
+* {forward}`LinearMap.BilinForm.compl₁₂_baseChange_eq_smul`: a similitude
+  $`\operatorname{compl}_{12}(B, f, f) = c \cdot B` base-changes to a similitude of the scalar
+  extension {name}`LinearMap.BilinForm.baseChange` of $`B` to $`A`, with multiplier the image of
+  $`c` under {name}`algebraMap` from $`R` to $`A`.
+* {forward}`LinearMap.BilinForm.baseChange_self_eq_compl₁₂_lid`: scalar extension from $`R` to
+  itself is the pullback along {name}`TensorProduct.lid` for $`R` and $`M`, an equivalence
+  $`R \otimes_R M \simeq M`.
+* {forward}`LinearMap.BilinForm.baseChange_one_tmul_one_tmul`: scalar extension carries a form along
+  $`x \mapsto 1 \otimes x`, with values mapped by {name}`algebraMap`.
+* {forward}`LinearMap.BilinForm.IsAlt.baseChange`: scalar extension preserves alternating forms,
+  using {name}`LinearMap.BilinForm.IsSymm.tmul_isAlt` with the algebra's multiplication form.
+* {forward}`LinearMap.BilinForm.liftBaseChange`: lifting a form-preserving map preserves the
   base-changed form, without assuming the map exhibits a base change.
-* `IsBaseChange.bilinForm_baseChange`: if a bilinear form restricts along a map to a
+* {forward}`IsBaseChange.bilinForm_baseChange`: if a bilinear form restricts along a map to a
   second form, evaluating it through the associated base-change equivalence agrees with the
   canonical base change of the second form.
-* `IsBaseChange.bilinFormIsometryEquiv`: in that situation the base-change equivalence is an
-  isometric equivalence from the canonical base change of the second form.
-* `LinearMap.BilinForm.baseChange_baseChange_baseChange`: base-changed maps preserving a bilinear
-  form preserve its base change.
-* `LinearMap.BilinForm.toMatrix_baseChange`: the Gram matrix of a base-changed form, in the
+* {forward}`IsBaseChange.bilinFormIsometryEquiv`: in that situation the base-change equivalence is
+  an isometric equivalence from the canonical base change of the second form.
+* {forward}`LinearMap.BilinForm.baseChange_baseChange_baseChange`: base-changed maps preserving a
+  bilinear form preserve its base change.
+* {forward}`LinearMap.BilinForm.toMatrix_baseChange`: the Gram matrix of a base-changed form, in the
   base-changed basis, is the entrywise image of the original Gram matrix.
-* `LinearMap.BilinForm.det_toMatrix_baseChange`: the determinant of that Gram matrix is the image of
-  the original determinant.
-* `LinearMap.BilinForm.nondegenerate_of_nondegenerate_baseChange`: a bilinear form on a finite free
-  module over an integral domain is nondegenerate as soon as its base change into a second integral
-  domain is, with no hypothesis on the structure map.
-* `LinearMap.BilinForm.nondegenerate_baseChange_iff`: along an injective structure map between
-  integral domains the implication is an equivalence.
-* `IsBaseChange.nondegenerate_bilinForm_iff`: the same equivalence for `IsBaseChange.bilinForm`.
-* `LinearMap.BilinForm.IsometryEquiv.baseChange`: an isometric equivalence of bilinear forms
-  base-changes to an isometric equivalence of their base changes.
-* `LinearMap.BilinForm.IsometryEquiv.baseChange_refl`,
-  `LinearMap.BilinForm.IsometryEquiv.baseChange_trans` and
-  `LinearMap.BilinForm.IsometryEquiv.baseChange_symm`: base change of isometric equivalences is
-  functorial.
-* `LinearMap.BilinForm.IsometryEquiv.baseChange_map_app` and
-  `LinearMap.BilinForm.IsometryEquiv.baseChange_map_app_tmul`: the base change of the underlying
-  linear equivalence preserves the base-changed forms.
-* `TauCeti.bilinFormBaseChangeProdIsometry`: base change commutes with products of
+* {forward}`LinearMap.BilinForm.det_toMatrix_baseChange`: the determinant of that Gram matrix is the
+  image of the original determinant.
+* {forward}`LinearMap.BilinForm.nondegenerate_of_nondegenerate_baseChange`: a bilinear form on a
+  finite free module over an integral domain is nondegenerate as soon as its base change into a
+  second integral domain is, with no hypothesis on the structure map.
+* {forward}`LinearMap.BilinForm.nondegenerate_baseChange_iff`: along an injective structure map
+  between integral domains the implication is an equivalence.
+* {forward}`IsBaseChange.nondegenerate_bilinForm_iff`: the same equivalence for
+  {forward}`IsBaseChange.bilinForm`.
+* {forward}`LinearMap.BilinForm.IsometryEquiv.baseChange`: an isometric equivalence of bilinear
+  forms base-changes to an isometric equivalence of their base changes.
+* {forward}`LinearMap.BilinForm.IsometryEquiv.baseChange_refl`,
+  {forward}`LinearMap.BilinForm.IsometryEquiv.baseChange_trans` and
+  {forward}`LinearMap.BilinForm.IsometryEquiv.baseChange_symm`: base change of isometric
+  equivalences is functorial.
+* {forward}`LinearMap.BilinForm.IsometryEquiv.baseChange_map_app` and
+  {forward}`LinearMap.BilinForm.IsometryEquiv.baseChange_map_app_tmul`: the base change of the
+  underlying linear equivalence preserves the base-changed forms.
+* {forward}`TauCeti.bilinFormBaseChangeProdIsometry`: base change commutes with products of
   bilinear forms, via the canonical tensor-product equivalence.
-* `LinearMap.BilinForm.posDef_toQuadraticMap_baseChange_iff`: along an order-preserving
+* {forward}`LinearMap.BilinForm.posDef_toQuadraticMap_baseChange_iff`: along an order-preserving
   structure map from an ordered field to a linearly ordered commutative ring, base change preserves
   and reflects positive definiteness of the quadratic map of any finite-dimensional bilinear form.
 -/
@@ -127,9 +135,10 @@ theorem baseChange_flip (B : LinearMap.BilinForm R M) :
   ext x y
   simp
 
-/-- **Scalar extension of a bilinear form is natural in the scalars.** Along an `R`-algebra map
-`f : A → A'`, the base change of `B` to `A'`, evaluated on the images of `x y : A ⊗[R] M`, is the
-image under `f` of its base change to `A`, evaluated on `x` and `y`. -/
+/-- *Scalar extension of a bilinear form is natural in the scalars.* Along an {lean}`R`-algebra map
+$`f : A \to A'`, the base change of {lean}`B` to {lean}`A'`, evaluated on the images of
+$`x y : A \otimes_{R} M`, is the image under {lean}`f` of its base change to {lean}`A`, evaluated on
+{lean}`x` and {lean}`y`. -/
 @[simp]
 theorem baseChange_rTensor_rTensor {A' : Type*} [CommSemiring A'] [Algebra R A'] (f : A →ₐ[R] A')
     (B : LinearMap.BilinForm R M) (x y : A ⊗[R] M) :
@@ -143,10 +152,10 @@ theorem baseChange_rTensor_rTensor {A' : Type*} [CommSemiring A'] [Algebra R A']
     | tmul a' m' => simp [map_mul]
 
 variable (A) in
-/-- **The kernel of a bilinear form commutes with free scalar extension.** The left kernel of the
-base change of `B` to a free `R`-algebra `A` is the base change of the left kernel of `B`, with no
-finiteness assumption on the module carrying the form. In particular this holds for every
-extension of fields, even in infinite dimension. -/
+/-- *The kernel of a bilinear form commutes with free scalar extension.* The left kernel of the base
+change of {lean}`B` to a free {lean}`R`-algebra {lean}`A` is the base change of the left kernel of
+{lean}`B`, with no finiteness assumption on the module carrying the form. In particular this holds
+for every extension of fields, even in infinite dimension. -/
 theorem ker_baseChange [Module.Free R A] (B : LinearMap.BilinForm R M) :
     LinearMap.ker (B.baseChange A) = (LinearMap.ker B).baseChange A := by
   classical
@@ -282,16 +291,16 @@ theorem baseChange_compl₁₂ {M' : Type*} [AddCommMonoid M'] [Module R M']
   ext a x
   simp
 
-/-- A similitude of `B` with multiplier `c` is a similitude of the scalar extension of `B`, with
-multiplier the image of `c`. -/
+/-- A similitude of {lean}`B` with multiplier {lean}`c` is a similitude of the scalar extension of
+{lean}`B`, with multiplier the image of {lean}`c`. -/
 theorem compl₁₂_baseChange_eq_smul {B : LinearMap.BilinForm R M} {f : M →ₗ[R] M} {c : R}
     (h : B.compl₁₂ f f = c • B) :
     (B.baseChange A).compl₁₂ (f.baseChange A) (f.baseChange A) =
       algebraMap R A c • B.baseChange A := by
   rw [← baseChange_compl₁₂, h, baseChange_smul]
 
-/-- Scalar extension from `R` to itself is the pullback of the form along the canonical
-isomorphism `R ⊗[R] M ≃ M`. -/
+/-- Scalar extension from {lean}`R` to itself is the pullback of the form along the canonical
+isomorphism $`R \otimes_{R} M \simeq M`. -/
 theorem baseChange_self_eq_compl₁₂_lid (B : LinearMap.BilinForm R M) :
     B.baseChange R = B.compl₁₂ (TensorProduct.lid R M).toLinearMap
       (TensorProduct.lid R M).toLinearMap := by
@@ -300,14 +309,15 @@ theorem baseChange_self_eq_compl₁₂_lid (B : LinearMap.BilinForm R M) :
     LinearMap.smul_apply, smul_eq_mul]
   ring
 
-/-- Scalar extension from `R` to itself evaluates the form through the canonical isomorphism
-`R ⊗[R] M ≃ M`. -/
+/-- Scalar extension from {lean}`R` to itself evaluates the form through the canonical isomorphism
+$`R \otimes_{R} M \simeq M`. -/
 theorem baseChange_self_apply (B : LinearMap.BilinForm R M) (x y : R ⊗[R] M) :
     B.baseChange R x y = B (TensorProduct.lid R M x) (TensorProduct.lid R M y) :=
   congr($(baseChange_self_eq_compl₁₂_lid B) x y)
 
-/-- Scalar extension carries a bilinear form along `x ↦ 1 ⊗ₜ x`: its value on `1 ⊗ₜ x` and
-`1 ⊗ₜ y` is the image of `B x y` under the structure map. -/
+/-- Scalar extension carries a bilinear form along $`x \mapsto 1 \otimes x`: its value on
+{lean}`(1 : A) ⊗ₜ[R] x` and {lean}`(1 : A) ⊗ₜ[R] y` is the image of {lean}`B x y` under the
+structure map. -/
 theorem baseChange_one_tmul_one_tmul (B : LinearMap.BilinForm R M) (x y : M) :
     B.baseChange A ((1 : A) ⊗ₜ x) ((1 : A) ⊗ₜ y) = algebraMap R A (B x y) := by
   rw [baseChange_tmul, mul_one, Algebra.algebraMap_eq_smul_one]
@@ -403,7 +413,7 @@ theorem bilinForm_apply_symm (h : IsBaseChange A f) (B : LinearMap.BilinForm R M
     congr($(hforms) x y)
 
 /-- Scalar extension commutes with pullback along linear maps, lifted to the base changes.
-Supply the target witness `h` when using this as a simp rule, as it is not determined by the
+Supply the target witness {lean}`h` when using this as a simp rule, as it is not determined by the
 left-hand side. -/
 theorem bilinForm_comp {M' N' : Type*} [AddCommMonoid M'] [Module R M']
     [AddCommMonoid N'] [Module R N'] [Module A N'] [IsScalarTower R A N']
@@ -460,8 +470,9 @@ variable [AddCommMonoid M] [Module R M]
 variable [AddCommMonoid N] [Module A N] [Module R N] [IsScalarTower R A N]
 variable {f : M →ₗ[R] N}
 
-/-- If `B` restricts along `f` to `B'`, evaluating `B` on the images of `f.liftBaseChange A`
-agrees with the canonical base change of `B'`. The map `f` need not exhibit a base change. -/
+/-- If {lean}`B` restricts along {lean}`f` to {lean}`B'`, evaluating {lean}`B` on the images of
+{lean}`f.liftBaseChange A` agrees with the canonical base change of {lean}`B'`. The map {lean}`f`
+need not exhibit a base change. -/
 theorem _root_.LinearMap.BilinForm.liftBaseChange (B' : LinearMap.BilinForm R M)
     (B : LinearMap.BilinForm A N)
     (hB : ∀ x y : M, B (f x) (f y) = algebraMap R A (B' x y)) (x y : A ⊗[R] M) :
@@ -479,16 +490,17 @@ theorem _root_.LinearMap.BilinForm.liftBaseChange (B' : LinearMap.BilinForm R M)
         hB, Algebra.smul_def]
       ring
 
-/-- If `B` restricts along a base-change map to `B'`, its base-change equivalence preserves
-the canonical base change of `B'`. -/
+/-- If {lean}`B` restricts along a base-change map to {lean}`B'`, its base-change equivalence
+preserves the canonical base change of {lean}`B'`. -/
 theorem _root_.IsBaseChange.bilinForm_baseChange (h : IsBaseChange A f)
     (B' : LinearMap.BilinForm R M) (B : LinearMap.BilinForm A N)
     (hB : ∀ x y : M, B (f x) (f y) = algebraMap R A (B' x y)) (x y : A ⊗[R] M) :
     B (h.equiv x) (h.equiv y) = B'.baseChange A x y := by
   simpa only [← h.equiv_toLinearMap, LinearEquiv.coe_toLinearMap] using B'.liftBaseChange B hB x y
 
-/-- If `B` restricts along a base-change map `f` to `B'`, the base-change equivalence
-`A ⊗[R] M ≃ N` is an isometric equivalence from the canonical base change of `B'` to `B`. -/
+/-- If {lean}`B` restricts along a base-change map {lean}`f` to {lean}`B'`, the base-change
+equivalence $`A \otimes_{R} M \simeq N` is an isometric equivalence from the canonical base change
+of {lean}`B'` to {lean}`B`. -/
 noncomputable def _root_.IsBaseChange.bilinFormIsometryEquiv (h : IsBaseChange A f)
     (B' : LinearMap.BilinForm R M) (B : LinearMap.BilinForm A N)
     (hB : ∀ x y : M, B (f x) (f y) = algebraMap R A (B' x y)) :
@@ -496,7 +508,7 @@ noncomputable def _root_.IsBaseChange.bilinFormIsometryEquiv (h : IsBaseChange A
   toLinearEquiv := h.equiv
   map_app' := h.bilinForm_baseChange B' B hB
 
-/-- The isometric equivalence `IsBaseChange.bilinFormIsometryEquiv` is the base-change
+/-- The isometric equivalence {name}`IsBaseChange.bilinFormIsometryEquiv` is the base-change
 equivalence. -/
 @[simp]
 theorem _root_.IsBaseChange.bilinFormIsometryEquiv_apply (h : IsBaseChange A f)
@@ -505,8 +517,9 @@ theorem _root_.IsBaseChange.bilinFormIsometryEquiv_apply (h : IsBaseChange A f)
     h.bilinFormIsometryEquiv B' B hB x = h.equiv x :=
   (rfl)
 
-/-- **Base-changed maps preserving a bilinear form preserve its base change**: if `g` carries `B`
-to `B'`, then `g.baseChange A` carries `B.baseChange A` to `B'.baseChange A`. -/
+/-- *Base-changed maps preserving a bilinear form preserve its base change*: if {lean}`g` carries
+{lean}`B` to {lean}`B'`, then {lean}`g.baseChange A` carries {lean}`B.baseChange A` to
+{lean}`B'.baseChange A`. -/
 theorem _root_.LinearMap.BilinForm.baseChange_baseChange_baseChange {M' : Type*}
     [AddCommMonoid M'] [Module R M'] {B : LinearMap.BilinForm R M}
     {B' : LinearMap.BilinForm R M'} {g : M →ₗ[R] M'} (hg : ∀ v w, B' (g v) (g w) = B v w)
@@ -531,8 +544,9 @@ variable {R A M ι : Type*}
 variable [CommSemiring R] [CommSemiring A] [Algebra R A]
 variable [AddCommMonoid M] [Module R M]
 
-/-- Base change acts entrywise on the Gram matrix of a bilinear form: the matrix of `B.baseChange A`
-in the base-changed basis is the image of the matrix of `B` under the structure map. -/
+/-- Base change acts entrywise on the Gram matrix of a bilinear form: the matrix of
+{lean}`B.baseChange A` in the base-changed basis is the image of the matrix of {lean}`B` under the
+structure map. -/
 @[simp]
 theorem toMatrix_baseChange [Fintype ι] [DecidableEq ι]
     (B : LinearMap.BilinForm R M) (b : Basis ι R M) :
@@ -559,7 +573,7 @@ theorem det_toMatrix_baseChange [Fintype ι] [DecidableEq ι]
   rw [toMatrix_baseChange, ← RingHom.mapMatrix_apply, ← RingHom.map_det]
 
 variable (A) in
-/-- **Nondegeneracy descends along any base change of integral domains.** On a finite free module,
+/-- *Nondegeneracy descends along any base change of integral domains.* On a finite free module,
 nondegeneracy of a bilinear form is nonvanishing of the determinant of its Gram matrix, and the
 structure map sends that determinant to the determinant of the base-changed Gram matrix, so a
 nondegenerate base change forces a nondegenerate form. No hypothesis on the structure map is
@@ -574,7 +588,7 @@ theorem nondegenerate_of_nondegenerate_baseChange [Finite ι] [IsDomain R] [IsDo
   rw [LinearMap.BilinForm.nondegenerate_iff_det_ne_zero b]
   exact fun hdet ↦ h (by rw [hdet, map_zero])
 
-/-- **Nondegeneracy is preserved and reflected by an injective base change of integral domains.**
+/-- *Nondegeneracy is preserved and reflected by an injective base change of integral domains.*
 On a finite free module, nondegeneracy of a bilinear form is nonvanishing of the determinant of its
 Gram matrix, and an injective structure map neither creates nor destroys that. -/
 theorem nondegenerate_baseChange_iff [Finite ι] [IsDomain A] [FaithfulSMul R A]
@@ -602,9 +616,9 @@ variable {R A M N : Type*} [CommRing R] [CommRing A] [Algebra R A]
   [AddCommGroup M] [Module R M] [AddCommMonoid N] [Module R N] [Module A N]
   [IsScalarTower R A N] {f : M →ₗ[R] N}
 
-/-- **Nondegeneracy is preserved and reflected by an injective abstract base change to an integral
-domain.** On a finite free module, `IsBaseChange.bilinForm` is a transport of Mathlib's tensor base
-change, to which `LinearMap.BilinForm.nondegenerate_baseChange_iff` applies. -/
+/-- *Nondegeneracy is preserved and reflected by an injective abstract base change to an integral
+domain.* On a finite free module, {name}`IsBaseChange.bilinForm` is a transport of Mathlib's tensor
+base change, to which {name}`LinearMap.BilinForm.nondegenerate_baseChange_iff` applies. -/
 theorem nondegenerate_bilinForm_iff [Module.Free R M] [Module.Finite R M] [IsDomain A]
     [FaithfulSMul R A] (h : IsBaseChange A f) (B : LinearMap.BilinForm R M) :
     (h.bilinForm B).Nondegenerate ↔ B.Nondegenerate := by
@@ -649,7 +663,7 @@ theorem _root_.LinearMap.BilinForm.IsometryEquiv.toLinearEquiv_baseChange
     (f.baseChange A).toLinearEquiv = (f : M₁ ≃ₗ[R] M₂).baseChange R A M₁ M₂ :=
   (rfl)
 
-/-- **The base change of an isometric equivalence preserves the base-changed forms**, read through
+/-- *The base change of an isometric equivalence preserves the base-changed forms*, read through
 the base change of its underlying linear equivalence. -/
 @[simp]
 theorem _root_.LinearMap.BilinForm.IsometryEquiv.baseChange_map_app (f : B₁.IsometryEquiv B₂)
@@ -659,7 +673,7 @@ theorem _root_.LinearMap.BilinForm.IsometryEquiv.baseChange_map_app (f : B₁.Is
   (f.baseChange A).map_app y x
 
 /-- The base change of an isometric equivalence preserves the base-changed forms against a pure
-tensor, in the simp normal form `a ⊗ₜ f m` of its image. -/
+tensor, in the simp normal form {lean}`a ⊗ₜ[R] f m` of its image. -/
 @[simp]
 theorem _root_.LinearMap.BilinForm.IsometryEquiv.baseChange_map_app_tmul (f : B₁.IsometryEquiv B₂)
     (x : A ⊗[R] M₁) (a : A) (m : M₁) :
@@ -763,11 +777,12 @@ private theorem posDef_toQuadraticMap_baseChange_of_isSymm {B : LinearMap.BilinF
   rw [hQ, QuadraticMap.basisRepr_eq_of_iIsOrtho _ w hortho]
   exact ((QuadraticMap.posDef_weightedSumSquares_iff _).mpr hpos).comp _ w.equivFun.injective
 
-/-- **Positive definiteness is preserved and reflected by an ordered scalar extension.** For a
-bilinear form on a finite-dimensional space over an ordered field `F`, and a linearly ordered
-commutative ring `K` whose structure map from `F` is strictly monotone, the quadratic map of the
-base change of `B` to `K` is positive definite exactly when that of `B` is. No symmetry assumption
-is needed. In particular a rational form is positive definite exactly when its real extension is. -/
+/-- *Positive definiteness is preserved and reflected by an ordered scalar extension.* For a
+bilinear form on a finite-dimensional space over an ordered field {lean}`F`, and a linearly ordered
+commutative ring {lean}`K` whose structure map from {lean}`F` is strictly monotone, the quadratic
+map of the base change of {lean}`B` to {lean}`K` is positive definite exactly when that of {lean}`B`
+is. No symmetry assumption is needed. In particular a rational form is positive definite exactly
+when its real extension is. -/
 theorem posDef_toQuadraticMap_baseChange_iff (B : LinearMap.BilinForm F V) :
     (B.baseChange K).toQuadraticMap.PosDef ↔ B.toQuadraticMap.PosDef := by
   wlog hB : B.IsSymm generalizing B

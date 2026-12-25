@@ -12,56 +12,63 @@ import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Even.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Real
 import TauCeti.LinearAlgebra.QuadraticForm.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Timelike, null, causal and spacelike vectors
 
-For a bilinear form `b` on a module over an ordered ring, a vector `v` is *timelike* if
-`b v v < 0`, *null* if `b v v = 0` and `v ≠ 0`, *causal* if it is timelike or null, and
-*spacelike* if `b v v > 0` or `v = 0`. No symmetry, nondegeneracy, signature or finiteness
+For a bilinear form $`b` on a module over an ordered ring, a vector $`v` is _timelike_ if
+$`b(v, v) < 0`, _null_ if $`b(v, v) = 0` and $`v \ne 0`, _causal_ if it is timelike or null, and
+_spacelike_ if $`b(v, v) > 0` or $`v = 0`. No symmetry, nondegeneracy, signature or finiteness
 hypothesis enters the definitions. The zero vector is spacelike and not causal, and when the order
 on the ring is linear, every vector is exactly one of spacelike and causal.
 
-With the sign convention `(−, +, …, +)`, the timelike vectors of a Lorentzian scalar product are
-those of negative square. For a form on a finite-dimensional space over a linearly ordered field,
-a timelike vector exists exactly when the negative index of inertia is positive, and a nonzero
-spacelike vector exactly when the positive index is positive. A nondegenerate symmetric form has a
-null vector only if both indices are positive; over `ℝ` the converse holds for any form.
+With the sign convention $`(-, +, \ldots, +)`, the timelike vectors of a Lorentzian scalar product
+are those of negative square. For a form on a finite-dimensional space over a linearly ordered
+field, a timelike vector exists exactly when the negative index of inertia is positive, and a
+nonzero spacelike vector exactly when the positive index is positive. A nondegenerate symmetric form
+has a null vector only if both indices are positive; over $`\mathbb{R}` the converse holds for any
+form.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.IsTimelike`, `LinearMap.BilinForm.IsNull`, `LinearMap.BilinForm.IsCausal`
-  and `LinearMap.BilinForm.IsSpacelike`: the causal character of a vector.
+* {forward}`LinearMap.BilinForm.IsTimelike`, {forward}`LinearMap.BilinForm.IsNull`,
+  {forward}`LinearMap.BilinForm.IsCausal` and {forward}`LinearMap.BilinForm.IsSpacelike`: the causal
+  character of a vector.
 
 ## Main results
 
-* `LinearMap.BilinForm.isCausal_iff`: a vector is causal iff it is nonzero of nonpositive square.
-* `LinearMap.BilinForm.isSpacelike_iff_not_isCausal`: spacelike and causal are complementary.
-* `LinearMap.BilinForm.isTimelike_smul_iff` and its companions: over a linearly ordered ring
-  acting without zero divisors, the causal character of a vector is that of every nonzero
+* {forward}`LinearMap.BilinForm.isCausal_iff`: a vector is causal iff it is nonzero of nonpositive
+  square.
+* {forward}`LinearMap.BilinForm.isSpacelike_iff_not_isCausal`: spacelike and causal are
+  complementary.
+* {forward}`LinearMap.BilinForm.isTimelike_smul_iff` and its companions: over a linearly ordered
+  ring acting without zero divisors, the causal character of a vector is that of every nonzero
   multiple.
-* `LinearMap.BilinForm.isTimelike_neg_iff` and its companions: negating the form exchanges
+* {forward}`LinearMap.BilinForm.isTimelike_neg_iff` and its companions: negating the form exchanges
   timelike and nonzero spacelike vectors and keeps null vectors, for any order on the ring
   compatible with addition.
-* `LinearMap.BilinForm.exists_isTimelike_iff` and
-  `LinearMap.BilinForm.exists_isSpacelike_ne_zero_iff`: existence of timelike and nonzero
+* {forward}`LinearMap.BilinForm.exists_isTimelike_iff` and
+  {forward}`LinearMap.BilinForm.exists_isSpacelike_ne_zero_iff`: existence of timelike and nonzero
   spacelike vectors in terms of the indices of inertia.
-* `LinearMap.BilinForm.exists_isTimelike_and_isSpacelike_of_isNull` and
-  `LinearMap.BilinForm.IsNull.sigNeg_pos_and_sigPos_pos`: a symmetric form with a null vector `v`
-  pairing nontrivially with some vector has timelike and nonzero spacelike vectors, so a
+* {forward}`LinearMap.BilinForm.exists_isTimelike_and_isSpacelike_of_isNull` and
+  {forward}`LinearMap.BilinForm.IsNull.sigNeg_pos_and_sigPos_pos`: a symmetric form with a null
+  vector $`v` pairing nontrivially with some vector has timelike and nonzero spacelike vectors, so a
   nondegenerate symmetric form with a null vector has both indices positive.
-* `LinearMap.BilinForm.exists_isNull_of_isTimelike_of_isSpacelike` and
-  `LinearMap.BilinForm.exists_isNull_iff_of_isSymm_of_nondegenerate`: over `ℝ`, a form with a
-  timelike and a nonzero spacelike vector has a null vector; so a nondegenerate symmetric real form
-  on a finite-dimensional space has a null vector exactly when both indices are positive. Both
-  follow from the classification of anisotropic real forms,
-  `QuadraticForm.anisotropic_iff_posDef_or_negDef` and
-  `QuadraticForm.anisotropic_iff_sigNeg_eq_zero_or_sigPos_eq_zero`.
+* {forward}`LinearMap.BilinForm.exists_isNull_of_isTimelike_of_isSpacelike` and
+  {forward}`LinearMap.BilinForm.exists_isNull_iff_of_isSymm_of_nondegenerate`: over $`\mathbb{R}`, a
+  form with a timelike and a nonzero spacelike vector has a null vector; so a nondegenerate
+  symmetric real form on a finite-dimensional space has a null vector exactly when both indices are
+  positive. Both follow from the classification of anisotropic real forms,
+  {name}`QuadraticForm.anisotropic_iff_posDef_or_negDef` and
+  {name}`QuadraticForm.anisotropic_iff_sigNeg_eq_zero_or_sigPos_eq_zero`.
 
 ## References
 
-* E. Minguzzi, *Lorentzian causality theory*, Living Rev. Relativ. 22 (2019), 3, Section 1.3.
-* B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Academic Press, 1983,
+* E. Minguzzi, _Lorentzian causality theory_, Living Rev. Relativ. 22 (2019), 3, Section 1.3.
+* B. O'Neill, _Semi-Riemannian Geometry with Applications to Relativity_, Academic Press, 1983,
   Chapter 2.
 -/
 
@@ -75,33 +82,34 @@ section Defs
 
 variable {R M : Type*} [CommRing R] [PartialOrder R] [AddCommGroup M] [Module R M]
 
-/-- A vector `v` is *timelike* for the bilinear form `b` if `b v v < 0`. -/
+/-- A vector {lean}`v` is _timelike_ for the bilinear form {lean}`b` if {lean}`b v v < 0`. -/
 def IsTimelike (b : LinearMap.BilinForm R M) (v : M) : Prop := b v v < 0
 
-/-- A vector `v` is *null* (lightlike) for the bilinear form `b` if `b v v = 0` and `v ≠ 0`. -/
+/-- A vector {lean}`v` is _null_ (lightlike) for the bilinear form {lean}`b` if {lean}`b v v = 0`
+and $`v \ne 0`. -/
 def IsNull (b : LinearMap.BilinForm R M) (v : M) : Prop := b v v = 0 ∧ v ≠ 0
 
-/-- A vector is *causal* for the bilinear form `b` if it is timelike or null. The zero vector is
-not causal. -/
+/-- A vector is _causal_ for the bilinear form {lean}`b` if it is timelike or null. The zero vector
+is not causal. -/
 def IsCausal (b : LinearMap.BilinForm R M) (v : M) : Prop := b.IsTimelike v ∨ b.IsNull v
 
-/-- A vector `v` is *spacelike* for the bilinear form `b` if `0 < b v v` or `v = 0`. The zero
-vector is spacelike. -/
+/-- A vector {lean}`v` is _spacelike_ for the bilinear form {lean}`b` if {lean}`0 < b v v` or
+$`v = 0`. The zero vector is spacelike. -/
 def IsSpacelike (b : LinearMap.BilinForm R M) (v : M) : Prop := 0 < b v v ∨ v = 0
 
 variable {b : LinearMap.BilinForm R M} {v : M}
 
-/-- Unfolds `IsTimelike`. -/
+/-- Unfolds {name}`IsTimelike`. -/
 theorem isTimelike_iff : b.IsTimelike v ↔ b v v < 0 := Iff.rfl
 
 omit [PartialOrder R] in
-/-- Unfolds `IsNull`. -/
+/-- Unfolds {name}`IsNull`. -/
 theorem isNull_iff : b.IsNull v ↔ b v v = 0 ∧ v ≠ 0 := Iff.rfl
 
-/-- Unfolds `IsCausal`. -/
+/-- Unfolds {name}`IsCausal`. -/
 theorem isCausal_iff_or : b.IsCausal v ↔ b.IsTimelike v ∨ b.IsNull v := Iff.rfl
 
-/-- Unfolds `IsSpacelike`. -/
+/-- Unfolds {name}`IsSpacelike`. -/
 theorem isSpacelike_iff : b.IsSpacelike v ↔ 0 < b v v ∨ v = 0 := Iff.rfl
 
 /-- A timelike vector is nonzero. -/
@@ -321,8 +329,8 @@ theorem exists_isSpacelike_ne_zero_iff :
     simp at hv
 
 omit [FiniteDimensional K M] in
-/-- If a symmetric form has a null vector `v` and pairs `v` nontrivially with some vector, then it
-has both a timelike and a nonzero spacelike vector. -/
+/-- If a symmetric form has a null vector {lean}`v` and pairs {lean}`v` nontrivially with some
+vector, then it has both a timelike and a nonzero spacelike vector. -/
 theorem exists_isTimelike_and_isSpacelike_of_isNull (hb : b.IsSymm) (hv : b.IsNull v) {w : M}
     (hw : b v w ≠ 0) : (∃ u, b.IsTimelike u) ∧ ∃ u, b.IsSpacelike u ∧ u ≠ 0 := by
   obtain ⟨e, f, hef, hee, hff⟩ := hb.exists_hyperbolic_of_apply_self_eq_zero hv.1
@@ -340,7 +348,7 @@ theorem exists_isTimelike_and_isSpacelike_of_isNull (hb : b.IsSymm) (hv : b.IsNu
   rintro h
   simp [h] at hplus
 
-/-- **Null vectors force both indices.** A nondegenerate symmetric form with a null vector has
+/-- *Null vectors force both indices.* A nondegenerate symmetric form with a null vector has
 positive negative and positive indices of inertia. -/
 theorem IsNull.sigNeg_pos_and_sigPos_pos (hb : b.IsSymm) (hnd : b.Nondegenerate)
     (hv : b.IsNull v) : 0 < sigNeg b.toQuadraticMap ∧ 0 < sigPos b.toQuadraticMap := by
@@ -356,8 +364,8 @@ section Real
 
 variable {M : Type*} [AddCommGroup M] [Module ℝ M] {b : LinearMap.BilinForm ℝ M}
 
-/-- Over `ℝ`, a form with a timelike vector and a nonzero spacelike vector has a null vector: an
-anisotropic real form is definite. -/
+/-- Over $`\mathbb{R}`, a form with a timelike vector and a nonzero spacelike vector has a null
+vector: an anisotropic real form is definite. -/
 theorem exists_isNull_of_isTimelike_of_isSpacelike {u w : M} (hu : b.IsTimelike u)
     (hw : b.IsSpacelike w) (hw0 : w ≠ 0) : ∃ v, b.IsNull v := by
   by_contra! h

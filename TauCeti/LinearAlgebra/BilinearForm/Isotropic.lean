@@ -12,54 +12,58 @@ import TauCeti.LinearAlgebra.BilinearForm.Isometry.WittExtension
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.LinearAlgebra.SesquilinearForm.Isotropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropic subspaces of an alternating form and the transitivity of its isometries
 
-A submodule `U` is isotropic for a bilinear form `B` when `U ≤ B.orthogonal U`, and Lagrangian
-when `U = B.orthogonal U`. This file shows that for an alternating form every isotropic subspace
+A submodule $`U` is isotropic for a bilinear form $`B` when $`U \le U^{\perp_B}`, and Lagrangian
+when $`U = U^{\perp_B}`. This file shows that for an alternating form every isotropic subspace
 lies in a Lagrangian one, and that the isometries of a nondegenerate alternating form on a
 finite-dimensional vector space act transitively on the isotropic subspaces of each dimension.
-Together with the bound `2 * dim U ≤ dim V`
-(`LinearMap.BilinForm.two_mul_finrank_le_finrank_of_le_orthogonal`) and the existence of isotropic
-subspaces of every dimension up to half that of `V`, this says that the isotropic subspaces of
-dimension `r` form a single nonempty orbit of the symplectic group when `2 * r ≤ dim V`, and that
-there are none otherwise.
+Together with the bound $`2 \cdot \dim U \le \dim V`
+({name}`LinearMap.BilinForm.two_mul_finrank_le_finrank_of_le_orthogonal`) and the existence of
+isotropic subspaces of every dimension up to half that of $`V`, this says that the isotropic
+subspaces of dimension $`r` form a single nonempty orbit of the symplectic group when
+$`2 \cdot r \le \dim V`, and that there are none otherwise.
 
-An isotropic `U` lies in a maximal isotropic subspace `L`, and `L` is self-orthogonal: a vector of
-the orthogonal complement of `L` outside `L` could be added to it, since an alternating form pairs
-every vector trivially with itself. A basis of `U` extends to a basis of `L`, which extends to a
-symplectic basis of `V` with the basis of `L` as its isotropic half
-(`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_inl_eq`). Transitivity is the totally
+An isotropic $`U` lies in a maximal isotropic subspace $`L`, and $`L` is self-orthogonal: a vector
+of the orthogonal complement of $`L` outside $`L` could be added to it, since an alternating form
+pairs every vector trivially with itself. A basis of $`U` extends to a basis of $`L`, which extends
+to a symplectic basis of $`V` with the basis of $`L` as its isotropic half
+({name}`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_inl_eq`). Transitivity is the totally
 isotropic case of Witt's extension theorem
-(`LinearMap.BilinForm.IsAlt.exists_isometryEquiv_extend`): any linear isomorphism between two
+({name}`LinearMap.BilinForm.IsAlt.exists_isometryEquiv_extend`): any linear isomorphism between two
 isotropic subspaces preserves the form, which vanishes on both, so it extends to an isometry.
 Nothing here divides by two, so all results hold in characteristic two.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsAlt.exists_le_eq_orthogonal`: every isotropic submodule of an alternating
-  form lies in a self-orthogonal one.
-* `LinearMap.BilinForm.eq_orthogonal_iff_two_mul_finrank_eq`: for a nondegenerate form, an
+* {forward}`LinearMap.BilinForm.IsAlt.exists_le_eq_orthogonal`: every isotropic submodule of an
+  alternating form lies in a self-orthogonal one.
+* {forward}`LinearMap.BilinForm.eq_orthogonal_iff_two_mul_finrank_eq`: for a nondegenerate form, an
   isotropic subspace is Lagrangian exactly when it has half the ambient dimension.
-* `LinearMap.BilinForm.IsAlt.span_singleton_le_orthogonal`: every cyclic submodule is isotropic.
-* `LinearMap.BilinForm.range_eq_orthogonal_of_basis`: for a nondegenerate form an injective
+* {forward}`LinearMap.BilinForm.IsAlt.span_singleton_le_orthogonal`: every cyclic submodule is
+  isotropic.
+* {forward}`LinearMap.BilinForm.range_eq_orthogonal_of_basis`: for a nondegenerate form an injective
   image of half the ambient dimension is Lagrangian if its basis images pair to zero.
-* `LinearMap.BilinForm.IsAlt.orthogonal_span_singleton_eq`: for a nondegenerate alternating form
-  on a two-dimensional space, every line is Lagrangian.
-* `LinearMap.BilinForm.IsAlt.exists_le_orthogonal_finrank_eq_of_two_mul_le`: there are isotropic
-  subspaces of every dimension `r` with `2 * r ≤ dim V`.
-* `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_inl_inl_eq`: a basis of an isotropic
-  subspace extends to a symplectic basis.
-* `LinearMap.BilinForm.IsAlt.exists_isCompl_orthogonal_le_orthogonal`: the orthogonal of an
+* {forward}`LinearMap.BilinForm.IsAlt.orthogonal_span_singleton_eq`: for a nondegenerate alternating
+  form on a two-dimensional space, every line is Lagrangian.
+* {forward}`LinearMap.BilinForm.IsAlt.exists_le_orthogonal_finrank_eq_of_two_mul_le`: there are
+  isotropic subspaces of every dimension $`r` with $`2 \cdot r \le \dim V`.
+* {forward}`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_inl_inl_eq`: a basis of an
+  isotropic subspace extends to a symplectic basis.
+* {forward}`LinearMap.BilinForm.IsAlt.exists_isCompl_orthogonal_le_orthogonal`: the orthogonal of an
   isotropic subspace has an isotropic complement, spanned by the partners of a basis of it in a
   symplectic basis.
-* `LinearMap.BilinForm.IsAlt.exists_isometryEquiv_map_eq`: two isotropic subspaces of the same
-  dimension are related by an isometry.
+* {forward}`LinearMap.BilinForm.IsAlt.exists_isometryEquiv_map_eq`: two isotropic subspaces of the
+  same dimension are related by an isometry.
 
 ## References
 
-* E. Artin, *Geometric Algebra* (1957), Chapter III, for symplectic bases and Witt's theorem.
+* E. Artin, _Geometric Algebra_ (1957), Chapter III, for symplectic bases and Witt's theorem.
 -/
 
 public section
@@ -93,7 +97,7 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {B : BilinForm
 /-- Every isotropic submodule of an alternating form lies in a self-orthogonal submodule. A
 maximal isotropic submodule containing it, which exists by Zorn's lemma, is self-orthogonal. No
 finiteness or nondegeneracy is needed. This is the case of scalar values of
-`LinearMap.IsAlt.exists_le_eq_orthogonalBilin`. -/
+{name}`LinearMap.IsAlt.exists_le_eq_orthogonalBilin`. -/
 theorem IsAlt.exists_le_eq_orthogonal (hB : B.IsAlt) {U : Submodule R M}
     (hU : U ≤ B.orthogonal U) : ∃ L, U ≤ L ∧ L = B.orthogonal L := by
   simpa only [orthogonal] using LinearMap.IsAlt.exists_le_eq_orthogonalBilin hB hU
@@ -138,7 +142,7 @@ theorem range_eq_orthogonal_of_basis {U ι : Type*} [AddCommGroup U] [Module K U
     rw [← BilinForm.comp_apply, hz, BilinForm.zero_apply]
   rw [eq_orthogonal_iff_two_mul_finrank_eq hnd hle, finrank_range_of_inj hg, hd]
 
-/-- **Every line is Lagrangian in dimension two.** For a nondegenerate alternating form on a
+/-- *Every line is Lagrangian in dimension two.* For a nondegenerate alternating form on a
 two-dimensional space, the line spanned by a nonzero vector is its own orthogonal complement. -/
 theorem IsAlt.orthogonal_span_singleton_eq (hB : B.IsAlt) (hnd : B.Nondegenerate)
     (hV : finrank K V = 2) {v : V} (hv : v ≠ 0) : B.orthogonal (K ∙ v) = K ∙ v := by
@@ -156,8 +160,9 @@ theorem eq_orthogonal_of_isCompl_of_le_orthogonal (hnd : B.Nondegenerate)
   omega
 
 /-- For an alternating form on a finite-dimensional space, there are isotropic subspaces of every
-dimension `r` with `2 * r ≤ dim V`; the form may be degenerate. For a nondegenerate form,
-`LinearMap.BilinForm.two_mul_finrank_le_finrank_of_le_orthogonal` shows that there are no others. -/
+dimension {lean}`r` with $`2 \cdot r \le \dim V`; the form may be degenerate. For a nondegenerate
+form, {name}`LinearMap.BilinForm.two_mul_finrank_le_finrank_of_le_orthogonal` shows that there are
+no others. -/
 theorem IsAlt.exists_le_orthogonal_finrank_eq_of_two_mul_le (hB : B.IsAlt) {r : ℕ}
     (hr : 2 * r ≤ finrank K V) :
     ∃ U : Submodule K V, U ≤ B.orthogonal U ∧ finrank K U = r := by
@@ -173,10 +178,12 @@ theorem IsAlt.exists_le_orthogonal_finrank_eq_of_two_mul_le (hB : B.IsAlt) {r : 
   exact ⟨_, hvL.trans (hL.le.trans (orthogonal_le hvL)), by
     rw [finrank_span_eq_card hv, Fintype.card_fin]⟩
 
-/-- **Isotropic bases extend to symplectic bases.** Let `B` be a nondegenerate alternating form on
-a space of dimension `2 * (card ι + card κ)`. A basis `e` of an isotropic subspace, indexed by `ι`,
-extends to a basis of the space indexed by `(ι ⊕ κ) ⊕ (ι ⊕ κ)` in which `B` has Gram matrix
-`Matrix.J`; the vectors of `e` occupy the positions `Sum.inl (Sum.inl i)`. -/
+/-- *Isotropic bases extend to symplectic bases.* Let {lean}`B` be a nondegenerate alternating form
+on a space of dimension $`2 \cdot (\operatorname{card} \iota + \operatorname{card} \kappa)`. A basis
+{lean}`e` of an isotropic subspace, indexed by {lean}`ι`, extends to a basis of the space indexed by
+$`(\iota \oplus \kappa) \oplus (\iota \oplus \kappa)` in which {lean}`B` has Gram matrix
+{name}`Matrix.J`; the vectors of {lean}`e` occupy the positions {forward_lean}`Sum.inl (Sum.inl i)`.
+-/
 theorem IsAlt.exists_basis_toMatrix_eq_J_inl_inl_eq (hB : B.IsAlt) (hnd : B.Nondegenerate)
     {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] {U : Submodule K V}
     (e : Basis ι K U) (hU : U ≤ B.orthogonal U)
@@ -201,9 +208,9 @@ theorem IsAlt.exists_basis_toMatrix_eq_J_inl_inl_eq (hB : B.IsAlt) (hnd : B.Nond
   refine ⟨b, hbJ, fun i ↦ ?_⟩
   simp [hb, bL, eU', ← comapSubtypeEquivOfLe_apply_coe hUL]
 
-/-- **The orthogonal of an isotropic subspace has an isotropic complement.** For a nondegenerate
-alternating form on a finite-dimensional space over any field, of any characteristic, the
-orthogonal `I^⊥` of an isotropic subspace `I` has a complement `I'` which is itself isotropic. -/
+/-- *The orthogonal of an isotropic subspace has an isotropic complement.* For a nondegenerate
+alternating form on a finite-dimensional space over any field, of any characteristic, the orthogonal
+$`I^{\perp}` of an isotropic subspace {lean}`I` has a complement $`I'` which is itself isotropic. -/
 theorem IsAlt.exists_isCompl_orthogonal_le_orthogonal (hB : B.IsAlt) (hnd : B.Nondegenerate)
     {I : Submodule K V} (hI : I ≤ B.orthogonal I) :
     ∃ I' : Submodule K V, IsCompl (B.orthogonal I) I' ∧ I' ≤ B.orthogonal I' := by
@@ -234,7 +241,7 @@ theorem IsAlt.exists_isCompl_orthogonal_le_orthogonal (hB : B.IsAlt) (hnd : B.No
   · rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
     simp [f, hbB, Matrix.J]
 
-/-- **Isometries act transitively on isotropic subspaces of each dimension.** For a nondegenerate
+/-- *Isometries act transitively on isotropic subspaces of each dimension.* For a nondegenerate
 alternating form on a finite-dimensional space, any two isotropic subspaces of the same dimension
 are related by an isometry of the form. This is the totally isotropic case of Witt's extension
 theorem; it holds in every characteristic, including two. -/

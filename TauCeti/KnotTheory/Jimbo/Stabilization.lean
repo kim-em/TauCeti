@@ -7,33 +7,36 @@ module
 
 public import TauCeti.KnotTheory.Jimbo.StrandInclusion
 import TauCeti.GroupTheory.SpecificGroups.Braid.HeckeSkein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markov stabilization of the Jimbo weighted trace
 
-Adding a strand and a positive crossing multiplies the weighted trace by `q ^ N`;
-a negative crossing multiplies it by `q ^ (-N)`. These identities hold over any
-commutative ring with a unit parameter, including at `q = 1`, without dividing by
-the quantum dimension or by `q - q⁻¹`.
+Adding a strand and a positive crossing multiplies the weighted trace by $`q^N`;
+a negative crossing multiplies it by $`q^{-N}`. These identities hold over any
+commutative ring with a unit parameter, including at $`q = 1`, without dividing by
+the quantum dimension or by $`q - q^{-1}`.
 
-The added strand keeps its colour under the included braid. Consequently, in the
-diagonal coefficient of a stabilized braid, only the colour-preserving part of the
-last crossing survives. The weighted partial trace of that crossing supplies the
-stabilization factor. These are the two Markov laws needed for writhe normalization.
-Together with the Hecke spanning decomposition of the braid group algebra, they also show
-that the weighted trace of every nonempty braid is divisible by the quantum dimension
-`∑ a : Fin N, jimboWeight q a` over any commutative ring and unit parameter
-(`TauCeti.KnotTheory.sum_jimboWeight_dvd_jimboWeightedTrace`).
+The added strand keeps its colour under the included braid. Consequently, in the diagonal
+coefficient of a stabilized braid, only the colour-preserving part of the last crossing survives.
+The weighted partial trace of that crossing supplies the stabilization factor. These are the two
+Markov laws needed for writhe normalization. Together with the Hecke spanning decomposition of the
+braid group algebra, they also show that the weighted trace of every nonempty braid is divisible by
+the quantum dimension $`\sum_{a \in \operatorname{Fin} N} \operatorname{jimboWeight}(q, a)` over any
+commutative ring and unit parameter
+({forward}`TauCeti.KnotTheory.sum_jimboWeight_dvd_jimboWeightedTrace`).
 
 ## References
 
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math.
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math.
   92 (1988), 527–553 (enhanced Yang-Baxter operators and their weighted traces).
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388.
 
 We use the strand-inclusion coefficient formula and the two-colour partial trace
-from the companion modules `StrandInclusion` and `Enhancement`.
+from the companion modules {module}`TauCeti.KnotTheory.Jimbo.StrandInclusion` and Enhancement.
 -/
 
 public section
@@ -79,7 +82,7 @@ private theorem stabilized_diagonal (q : Rˣ) (b : BraidGroup (n + 1))
       add_apply, smul_apply, smul_eq_mul, jimbo_strandIncl_single_snoc_apply_snoc,
       single_apply, hpair, zero_add, mul_one, mul_comm]
 
-/-- Positive Markov stabilization multiplies the weighted trace by `q ^ N`. -/
+/-- Positive Markov stabilization multiplies the weighted trace by $`q^N`. -/
 @[simp]
 theorem jimboWeightedTrace_stabilize (q : Rˣ) (b : BraidGroup (n + 1)) :
     jimboWeightedTrace (N := N) q
@@ -109,7 +112,7 @@ theorem jimboWeightedTrace_stabilize (q : Rˣ) (b : BraidGroup (n + 1)) :
       ring
     _ = _ := by rw [sum_jimboGenerator_coeff_mul_weight, ite_eq_left rfl]; ring
 
-/-- Negative Markov stabilization multiplies the weighted trace by `q ^ (-N)`. -/
+/-- Negative Markov stabilization multiplies the weighted trace by $`q^{-N}`. -/
 @[simp]
 theorem jimboWeightedTrace_stabilizeInv (q : Rˣ) (b : BraidGroup (n + 1)) :
     jimboWeightedTrace (N := N) q
@@ -120,8 +123,8 @@ theorem jimboWeightedTrace_stabilizeInv (q : Rˣ) (b : BraidGroup (n + 1)) :
   have hs := jimboWeight_sum (N := N) q
   linear_combination -h - jimboWeightedTrace (N := N) q b * hs
 
-/-- Over any commutative ring `R` and at any unit parameter `q : Rˣ`, the unnormalized weighted
-Jimbo trace of a nonempty braid is divisible by the quantum dimension `[N]_q`. -/
+/-- Over any commutative ring {lean}`R` and at any unit parameter $`q : R^x`, the unnormalized
+weighted Jimbo trace of a nonempty braid is divisible by the quantum dimension $`[N]_q`. -/
 theorem sum_jimboWeight_dvd_jimboWeightedTrace (q : Rˣ) (b : BraidGroup (n + 1)) :
     (∑ a : Fin N, jimboWeight q a) ∣ jimboWeightedTrace (N := N) q b := by
   let δ : R := ∑ a : Fin N, jimboWeight q a

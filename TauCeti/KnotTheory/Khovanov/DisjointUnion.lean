@@ -7,32 +7,40 @@ module
 
 public import TauCeti.KnotTheory.Khovanov.Split
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint unions of circle tensors
 
-The native `PiTensorProduct.tmulEquiv` identifies the tensor product of two circle tensors
+The native {name}`PiTensorProduct.tmulEquiv` identifies the tensor product of two circle tensors
 with the tensor indexed by the disjoint union of their circles. Its enhanced-state coordinates
 and Frobenius pairing factor over the two summands. Consequently splitting along a disjoint
 union of circle correspondences acts independently on the two factors, as does multiplication.
 
-For native PD-codes, `PDCode.disjointUnionCircleTensorEquiv` combines this identification with
-the actual disjoint-union correspondence of resolved circles. Crossing-free labels follow that
-correspondence, including their prescribed numbering in the disjoint union.
+For native PD-codes,
+{forward (full := TauCeti.PDCode.disjointUnionCircleTensorEquiv)}`PDCode.disjointUnionCircleTensorEquiv`
+combines this identification with the actual disjoint-union correspondence of resolved circles.
+Crossing-free labels follow that correspondence, including their prescribed numbering in the
+disjoint union.
 
-Adjoining a single circle `()` gives the insertion `insertCircle R b : x ↦ x ⊗ v_b` of that
-circle with the label `b` (`v_false = 1`, `v_true = X`) and the deletion `deleteCircle R b`,
-which reads off the coefficient of the label `b` on it. They satisfy the biproduct relations of
-`CircleTensor R (σ ⊕ Unit) ≅ CircleTensor R σ ⊗ (R·1 ⊕ R·X)`, and shift the quantum degree by
-`±1`. Inserting the label `1` is the birth `fiberwiseMul Sum.inl` and deleting the label `X` is
-the death `fiberwiseSplit Sum.inl` (`TauCeti.Khovanov.insertCircle_false`,
-`TauCeti.Khovanov.deleteCircle_true`). The `X` action commutes with both maps on the other
-circles and relabels the adjoined circle from `1` to `X`, and deleting the label `b` is adjoint
-to inserting the label `!b` for the Frobenius pairings
-(`TauCeti.Khovanov.circleDuality_deleteCircle`).
+Adjoining a single circle {lean}`()` gives the insertion {forward}`TauCeti.Khovanov.insertCircle`
+$`R` $`b` $`: x \mapsto x \otimes v_b` of that circle with the label $`b`
+($`v_{\mathrm{false}} = 1`, $`v_{\mathrm{true}} = X`) and the deletion
+{forward}`TauCeti.Khovanov.deleteCircle` $`R` $`b`, which reads off the coefficient of the label
+$`b` on it. They satisfy the biproduct relations of
+$`\operatorname{CircleTensor}(R, \sigma \oplus \mathrm{Unit}) \cong \operatorname{CircleTensor}(R, \sigma) \otimes (R \cdot 1 \oplus R \cdot X)`,
+and shift the quantum degree by $`\pm1`. Inserting the label $`1` is the birth
+{forward}`TauCeti.Khovanov.fiberwiseMul` along {name}`Sum.inl` and deleting the label $`X` is the
+death {name}`TauCeti.Khovanov.fiberwiseSplit` along {name}`Sum.inl`
+({forward}`TauCeti.Khovanov.insertCircle_false`, {forward}`TauCeti.Khovanov.deleteCircle_true`). The
+$`X` action commutes with both maps on the other circles and relabels the adjoined circle from $`1`
+to $`X`, and deleting the label $`b` is adjoint to inserting the label {forward_lean}`!b` for the
+Frobenius pairings ({forward}`TauCeti.Khovanov.circleDuality_deleteCircle`).
 
 The maps use the ordinary unsigned tensor product, as in M. Khovanov,
-*A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §2.
+_A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §2.
 -/
 
 public section
@@ -89,7 +97,7 @@ section X
 
 variable [DecidableEq σ] [DecidableEq τ]
 
-/-- `X` on a circle of the first summand acts on the first tensor factor. -/
+/-- $`X` on a circle of the first summand acts on the first tensor factor. -/
 theorem circleX_inl_tmulEquiv (i : σ) (x : CircleTensor R σ) (y : CircleTensor R τ) :
     circleX R (.inl i) (tmulEquiv R R[ε] (x ⊗ₜ y)) = tmulEquiv R R[ε] (circleX R i x ⊗ₜ y) := by
   induction x using PiTensorProduct.induction_on with
@@ -104,7 +112,7 @@ theorem circleX_inl_tmulEquiv (i : σ) (x : CircleTensor R σ) (y : CircleTensor
     | add y z hy hz => simp only [TensorProduct.tmul_add, map_add, hy, hz]
   | add x z hx hz => simp only [TensorProduct.add_tmul, map_add, hx, hz]
 
-/-- `X` on a circle of the second summand acts on the second tensor factor. -/
+/-- $`X` on a circle of the second summand acts on the second tensor factor. -/
 theorem circleX_inr_tmulEquiv (i : τ) (x : CircleTensor R σ) (y : CircleTensor R τ) :
     circleX R (.inr i) (tmulEquiv R R[ε] (x ⊗ₜ y)) = tmulEquiv R R[ε] (x ⊗ₜ circleX R i y) := by
   induction x using PiTensorProduct.induction_on with
@@ -200,7 +208,7 @@ theorem isHomogeneous_tmulEquiv_symm :
 
 end Grading
 
-/-! ### Adjoining one circle -/
+/-! ## Adjoining one circle -/
 
 section AdjoinCircle
 
@@ -208,38 +216,40 @@ section Semiring
 
 variable (R : Type*) [CommSemiring R] {σ : Type*}
 
-/-- Adjoining one circle labelled `1` (for `b = false`) or `X` (for `b = true`) to a circle
-tensor: `x ↦ x ⊗ v_b` through the disjoint-union tensor equivalence. For `b = false` this is
-the unit, the birth of a circle. -/
+/-- Adjoining one circle labelled $`1` (for {lean}`b = false`) or $`X` (for {lean}`b = true`) to a
+circle tensor: $`x \mapsto x \otimes v_b` through the disjoint-union tensor equivalence. For
+{lean}`b = false` this is the unit, the birth of a circle. -/
 noncomputable def insertCircle (b : Bool) : CircleTensor R σ →ₗ[R] CircleTensor R (σ ⊕ Unit) :=
   (tmulEquiv R R[ε]).toLinearMap ∘ₗ (TensorProduct.mk R _ _).flip (circleBasis R Unit fun _ ↦ b)
 
-/-- Inserting a circle labelled `b` tensors with the basis vector `b` on the new circle. -/
+/-- Inserting a circle labelled {lean}`b` tensors with the basis vector {lean}`b` on the new circle.
+-/
 theorem insertCircle_apply (b : Bool) (x : CircleTensor R σ) :
     insertCircle R b x = tmulEquiv R R[ε] (x ⊗ₜ circleBasis R Unit fun _ ↦ b) :=
   (rfl)
 
-/-- Inserting a circle labelled `b` extends an enhanced state by the label `b`. -/
+/-- Inserting a circle labelled {lean}`b` extends an enhanced state by the label {lean}`b`. -/
 @[simp↓]
 theorem insertCircle_circleBasis [Finite σ] (b : Bool) (l : σ → Bool) :
     insertCircle R b (circleBasis R σ l) = circleBasis R (σ ⊕ Unit) (Sum.elim l fun _ ↦ b) := by
   rw [insertCircle_apply, tmulEquiv_circleBasis]
 
-/-- The coefficient of the label `b` on the adjoined circle `()`: `x ⊗ y ↦ y_b • x`. For
-`b = true` this is the counit, the death of a circle. -/
+/-- The coefficient of the label {lean}`b` on the adjoined circle {lean}`()`:
+$`x \otimes y \mapsto y_b \cdot x`. For {lean}`b = true` this is the counit, the death of a circle.
+-/
 noncomputable def deleteCircle (b : Bool) : CircleTensor R (σ ⊕ Unit) →ₗ[R] CircleTensor R σ :=
   (TensorProduct.rid R _).toLinearMap ∘ₗ
     TensorProduct.map LinearMap.id ((circleBasis R Unit).coord fun _ ↦ b) ∘ₗ
       (tmulEquiv R R[ε]).symm.toLinearMap
 
-/-- Deleting the adjoined circle reads off the coefficient of the label `b` there. -/
+/-- Deleting the adjoined circle reads off the coefficient of the label {lean}`b` there. -/
 @[simp]
 theorem deleteCircle_tmulEquiv (b : Bool) (x : CircleTensor R σ) (y : CircleTensor R Unit) :
     deleteCircle R b (tmulEquiv R R[ε] (x ⊗ₜ y)) =
       (circleBasis R Unit).repr y (fun _ ↦ b) • x := by
   simp [deleteCircle]
 
-/-- Deleting the adjoined circle keeps the enhanced states labelling it by `b`, restricted to
+/-- Deleting the adjoined circle keeps the enhanced states labelling it by {lean}`b`, restricted to
 the other circles, and kills the others. -/
 @[simp↓]
 theorem deleteCircle_circleBasis [Finite σ] (b : Bool) (l : σ ⊕ Unit → Bool) :
@@ -251,8 +261,8 @@ theorem deleteCircle_circleBasis [Finite σ] (b : Bool) (l : σ ⊕ Unit → Boo
     Module.Basis.repr_self, Finsupp.single_apply]
   simp only [hb, ite_smul, one_smul, zero_smul]
 
-/-- Deleting a circle inserted with the label `b'` returns the tensor for the label `b'` and
-gives zero for the other label. -/
+/-- Deleting a circle inserted with the label {lean}`b'` returns the tensor for the label {lean}`b'`
+and gives zero for the other label. -/
 @[simp]
 theorem deleteCircle_insertCircle (b b' : Bool) (x : CircleTensor R σ) :
     deleteCircle R b (insertCircle R b' x) = if b' = b then x else 0 := by
@@ -262,7 +272,7 @@ theorem deleteCircle_insertCircle (b b' : Bool) (x : CircleTensor R σ) :
   · have h' : (fun _ : Unit ↦ b) ≠ fun _ ↦ b' := fun e ↦ h (congrFun e ()).symm
     simp [h, h']
 
-/-- A circle tensor on the single circle `()` is the combination of its two labellings. -/
+/-- A circle tensor on the single circle {lean}`()` is the combination of its two labellings. -/
 private theorem circleBasis_repr_unit_smul_add (y : CircleTensor R Unit) :
     (circleBasis R Unit).repr y (fun _ ↦ false) • circleBasis R Unit (fun _ ↦ false) +
       (circleBasis R Unit).repr y (fun _ ↦ true) • circleBasis R Unit (fun _ ↦ true) = y := by
@@ -270,8 +280,8 @@ private theorem circleBasis_repr_unit_smul_add (y : CircleTensor R Unit) :
   rw [← (Equiv.funUnique Unit Bool).symm.sum_comp, Fintype.sum_bool, add_comm]
   rfl
 
-/-- A tensor on `σ ⊕ Unit` is the sum of its two parts with the adjoined circle labelled `1`
-and `X`. -/
+/-- A tensor on {lean}`σ ⊕ Unit` is the sum of its two parts with the adjoined circle labelled $`1`
+and $`X`. -/
 theorem insertCircle_deleteCircle_add_insertCircle_deleteCircle
     (z : CircleTensor R (σ ⊕ Unit)) :
     insertCircle R false (deleteCircle R false z) + insertCircle R true (deleteCircle R true z) =
@@ -285,8 +295,8 @@ theorem insertCircle_deleteCircle_add_insertCircle_deleteCircle
   | add w w' hw hw' =>
     rw [map_add, map_add, map_add, map_add, map_add, add_add_add_comm, hw, hw']
 
-/-- The coordinates of a tensor with an inserted circle labelled `b`: the coordinates of the
-tensor on the labellings carrying `b` on the new circle, and zero on the others. -/
+/-- The coordinates of a tensor with an inserted circle labelled {lean}`b`: the coordinates of the
+tensor on the labellings carrying {lean}`b` on the new circle, and zero on the others. -/
 @[simp]
 theorem circleBasis_repr_insertCircle [Finite σ] (b : Bool) (x : CircleTensor R σ)
     (l : σ ⊕ Unit → Bool) :
@@ -297,8 +307,8 @@ theorem circleBasis_repr_insertCircle [Finite σ] (b : Bool) (x : CircleTensor R
   rw [insertCircle_apply, circleBasis_repr_tmulEquiv, Module.Basis.repr_self, Finsupp.single_apply]
   simp only [hb, mul_ite, mul_one, mul_zero]
 
-/-- The coordinates of the coefficient of the label `b` on the adjoined circle are the
-coordinates of the tensor on the labellings extended by `b`. -/
+/-- The coordinates of the coefficient of the label {lean}`b` on the adjoined circle are the
+coordinates of the tensor on the labellings extended by {lean}`b`. -/
 @[simp]
 theorem circleBasis_repr_deleteCircle [Finite σ] (b : Bool) (z : CircleTensor R (σ ⊕ Unit))
     (l : σ → Bool) :
@@ -315,13 +325,14 @@ section X
 
 variable [DecidableEq σ]
 
-/-- `X` on a circle of `σ` commutes with inserting a circle. -/
+/-- $`X` on a circle of {lean}`σ` commutes with inserting a circle. -/
 theorem circleX_inl_insertCircle (b : Bool) (i : σ) (x : CircleTensor R σ) :
     circleX R (.inl i) (insertCircle R b x) = insertCircle R b (circleX R i x) := by
   rw [insertCircle_apply, insertCircle_apply, circleX_inl_tmulEquiv]
 
-/-- `X` on the inserted circle relabels it from `1` to `X`, and kills the label `X`. In
-particular `insertCircle R true` is `X` on the new circle after `insertCircle R false`. -/
+/-- $`X` on the inserted circle relabels it from $`1` to $`X`, and kills the label $`X`. In
+particular {lean}`insertCircle R true` is $`X` on the new circle after {lean}`insertCircle R false`.
+-/
 theorem circleX_inr_insertCircle (b : Bool) (x : CircleTensor R σ) :
     circleX R (.inr ()) (insertCircle R b x) = if b then 0 else insertCircle R true x := by
   rw [insertCircle_apply, circleX_inr_tmulEquiv, circleX_circleBasis]
@@ -330,7 +341,7 @@ theorem circleX_inr_insertCircle (b : Bool) (x : CircleTensor R σ) :
     congr 3
   · simp
 
-/-- `X` on a circle of `σ` commutes with reading off a label on the adjoined circle. -/
+/-- $`X` on a circle of {lean}`σ` commutes with reading off a label on the adjoined circle. -/
 theorem deleteCircle_circleX_inl (b : Bool) (i : σ) (z : CircleTensor R (σ ⊕ Unit)) :
     deleteCircle R b (circleX R (.inl i) z) = circleX R i (deleteCircle R b z) := by
   obtain ⟨w, rfl⟩ := (tmulEquiv R R[ε]).surjective z
@@ -339,9 +350,9 @@ theorem deleteCircle_circleX_inl (b : Bool) (i : σ) (z : CircleTensor R (σ ⊕
     rw [circleX_inl_tmulEquiv, deleteCircle_tmulEquiv, deleteCircle_tmulEquiv, map_smul]
   | add w w' hw hw' => simp only [map_add, hw, hw']
 
-/-- After `X` on the adjoined circle, the coefficient of `X` there is the former coefficient of
-`1`, and the coefficient of `1` vanishes. In particular the coefficient of `1` is the
-coefficient of `X` after `X` on the adjoined circle. -/
+/-- After $`X` on the adjoined circle, the coefficient of $`X` there is the former coefficient of
+$`1`, and the coefficient of $`1` vanishes. In particular the coefficient of $`1` is the
+coefficient of $`X` after $`X` on the adjoined circle. -/
 theorem deleteCircle_circleX_inr (b : Bool) (z : CircleTensor R (σ ⊕ Unit)) :
     deleteCircle R b (circleX R (.inr ()) z) = if b then deleteCircle R false z else 0 := by
   obtain ⟨w, rfl⟩ := (tmulEquiv R R[ε]).surjective z
@@ -359,8 +370,8 @@ theorem deleteCircle_circleX_inr (b : Bool) (z : CircleTensor R (σ ⊕ Unit)) :
 
 end X
 
-/-- **Frobenius adjointness.** For the Frobenius pairings, reading off the label `b` on the
-adjoined circle is adjoint to inserting that circle with the complementary label `!b`. -/
+/-- *Frobenius adjointness.* For the Frobenius pairings, reading off the label {lean}`b` on the
+adjoined circle is adjoint to inserting that circle with the complementary label {lean}`!b`. -/
 theorem circleDuality_deleteCircle [Fintype σ] (b : Bool) (z : CircleTensor R (σ ⊕ Unit))
     (x : CircleTensor R σ) :
     circleDuality R σ (deleteCircle R b z) x =
@@ -373,8 +384,8 @@ theorem circleDuality_deleteCircle [Fintype σ] (b : Bool) (z : CircleTensor R (
     simp only [Bool.not_not]
   | add w w' hw hw' => simp only [map_add, LinearMap.add_apply, hw, hw']
 
-/-- Inserting a circle labelled `1` is the birth of a circle: multiplication along the inclusion
-`σ → σ ⊕ Unit`, whose fibre over the adjoined circle is empty. -/
+/-- Inserting a circle labelled $`1` is the birth of a circle: multiplication along the inclusion
+{lean}`σ → σ ⊕ Unit`, whose fibre over the adjoined circle is empty. -/
 theorem insertCircle_false [Fintype σ] [DecidableEq σ] :
     insertCircle R false =
       (fiberwiseMul (R := R) (A := fun _ ↦ R[ε]) (Sum.inl : σ → σ ⊕ Unit)).toLinearMap := by
@@ -387,8 +398,8 @@ theorem insertCircle_false [Fintype σ] [DecidableEq σ] :
   · cases h : l i <;> simp [h, Finset.filter_eq', Finset.filter_and]
   · simp
 
-/-- Reading off the coefficient of `X` on the adjoined circle is the death of that circle: the
-split map along the inclusion `σ → σ ⊕ Unit`, adjoint to its birth. -/
+/-- Reading off the coefficient of $`X` on the adjoined circle is the death of that circle: the
+split map along the inclusion {lean}`σ → σ ⊕ Unit`, adjoint to its birth. -/
 theorem deleteCircle_true [Fintype σ] [DecidableEq σ] :
     deleteCircle R true = fiberwiseSplit (R := R) (Sum.inl : σ → σ ⊕ Unit) := by
   refine LinearMap.ext fun z ↦ (circleDuality R σ).injective (LinearMap.ext fun y ↦ ?_)
@@ -397,7 +408,7 @@ theorem deleteCircle_true [Fintype σ] [DecidableEq σ] :
 
 variable {R} {ρ τ σ' : Type*}
 
-/-- A birth labelled `1`, reindexings and a merge compose to the merge along the composite of
+/-- A birth labelled $`1`, reindexings and a merge compose to the merge along the composite of
 the circle maps. -/
 theorem reindex_fiberwiseMul_reindex_insertCircle [Fintype σ] [Fintype ρ] [Finite τ]
     [DecidableEq τ] [DecidableEq σ'] (b : σ ⊕ Unit ≃ ρ) (g : ρ → τ) (a : τ ≃ σ')
@@ -411,7 +422,7 @@ theorem reindex_fiberwiseMul_reindex_insertCircle [Fintype σ] [Fintype ρ] [Fin
     ← fiberwiseMul_equiv_apply, ← fiberwiseMul_equiv_apply]
   simp only [← AlgHom.comp_apply, fiberwiseMul_comp]
 
-/-- Reindexings, a split and a death of the label `X` compose to the split along the composite of
+/-- Reindexings, a split and a death of the label $`X` compose to the split along the composite of
 the circle maps. -/
 theorem deleteCircle_reindex_fiberwiseSplit_reindex [Fintype σ] [Fintype ρ] [Fintype τ]
     [DecidableEq τ] [Fintype σ'] [DecidableEq σ'] (a : τ ≃ σ') (g : ρ → τ) (b : σ ⊕ Unit ≃ ρ)
@@ -429,8 +440,8 @@ section Grading
 
 variable (R : Type*) [CommRing R] {σ : Type*} [Fintype σ]
 
-/-- Inserting a circle labelled `1` raises the quantum degree by one, and inserting it labelled
-`X` lowers it by one. -/
+/-- Inserting a circle labelled $`1` raises the quantum degree by one, and inserting it labelled
+$`X` lowers it by one. -/
 theorem isHomogeneous_insertCircle (b : Bool) :
     LinearMap.IsHomogeneous (insertCircle R (σ := σ) b)
       (circleQuantumGrading R σ).piece (circleQuantumGrading R (σ ⊕ Unit)).piece
@@ -446,8 +457,8 @@ theorem isHomogeneous_insertCircle (b : Bool) :
       LinearEquiv.coe_toLinearMap] using (isHomogeneous_tmulEquiv R σ Unit).map_mem
     (InternalGrading.tmul_mem_tensorProduct _ _ hx hb)
 
-/-- Deleting a circle labelled `1` lowers the quantum degree by one, and deleting it labelled
-`X` raises it by one. -/
+/-- Deleting a circle labelled $`1` lowers the quantum degree by one, and deleting it labelled
+$`X` raises it by one. -/
 theorem isHomogeneous_deleteCircle (b : Bool) :
     LinearMap.IsHomogeneous (deleteCircle R (σ := σ) b)
       (circleQuantumGrading R (σ ⊕ Unit)).piece (circleQuantumGrading R σ).piece

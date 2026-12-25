@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.SeifertMatrix.SEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alexander polynomial under S-equivalence
@@ -21,17 +24,17 @@ to knot Seifert matrices without requiring their even-size or intersection-form 
 It is an algebraic invariance result: constructing a Seifert matrix from a knot and proving
 that different Seifert surfaces give S-equivalent matrices are separate geometric questions.
 
-The elementary calculations come from `TauCeti.KnotTheory.Alexander`; the equivalence closure
-is `TauCeti.KnotTheory.IntegralSquareMatrix.SEquivalent`.
+The elementary calculations come from {module}`TauCeti.KnotTheory.Alexander`; the equivalence
+closure is {name}`TauCeti.KnotTheory.IntegralSquareMatrix.SEquivalent`.
 
 ## Main result
 
-* `TauCeti.KnotTheory.IntegralSquareMatrix.SEquivalent.alexander_eq`: S-equivalent integral
+* {forward}`TauCeti.KnotTheory.IntegralSquareMatrix.SEquivalent.alexander_eq`: S-equivalent integral
   matrices have equal normalized Alexander polynomials, even when their sizes differ.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997),
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997),
   Chapters 6 and 8 (Seifert matrices and S-equivalence).
 -/
 
@@ -56,7 +59,7 @@ theorem IsMove.alexander_eq {V W : IntegralSquareMatrix} (h : IsMove V W) :
       simp only [enlargeRowFin_def, alexander_submatrix_equiv_self,
         alexander_enlargeRow]
 
-/-- **The normalized Alexander polynomial is invariant under S-equivalence.** This compares
+/-- *The normalized Alexander polynomial is invariant under S-equivalence.* This compares
 matrices of possibly different sizes and uses equality, rather than association up to a
 Laurent monomial unit. -/
 theorem SEquivalent.alexander_eq {V W : IntegralSquareMatrix} (h : SEquivalent V W) :

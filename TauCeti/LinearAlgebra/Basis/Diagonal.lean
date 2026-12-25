@@ -9,30 +9,34 @@ public import Mathlib.Algebra.Regular.Basic
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.Span.Defs
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps that are diagonal in a pair of bases
 
-Let `b` and `b'` be bases of `M` and `N` indexed by the same type, and let `g : M →ₗ[R] N` send
-each basis vector `b i` to a scalar multiple `w i • b' i`. Over a commutative semiring, the
-coordinates of `g x` in `b'` are those of `x` in `b` multiplied by the weights `w`. Hence `g` is
-injective exactly when every weight is left regular (multiplication by it is injective), its range
-consists of the vectors whose `i`-th coordinate is divisible by `w i`, and `g` is surjective
-exactly when every weight is a unit. No finiteness of the index type is needed.
+Let $`b` and $`b'` be bases of $`M` and $`N` indexed by the same type, and let $`g`, an $`R`-linear
+map from $`M` to $`N`, send each basis vector $`b(i)` to a scalar multiple $`w i \cdot b' i`. Over a
+commutative semiring, the coordinates of $`g(x)` in $`b'` are those of $`x` in $`b` multiplied by
+the weights $`w`. Hence $`g` is injective exactly when every weight is left regular (multiplication
+by it is injective), its range consists of the vectors whose $`i`-th coordinate is divisible by
+$`w(i)`, and $`g` is surjective exactly when every weight is a unit. No finiteness of the index type
+is needed.
 
-A map sending each `b i` to `w i • b' (σ i)` for a permutation `σ` of the indices is of this form
-for the reindexed basis `b'.reindex σ.symm`.
+A map sending each $`b(i)` to $`w(i) \cdot b'(\sigma(i))` for a permutation $`\sigma` of the indices
+is of this form for the basis $`b'` reindexed by $`\sigma^{-1}` (see {name}`Module.Basis.reindex`).
 
 ## Main results
 
-* `Module.Basis.repr_apply_eq_mul_of_apply_eq_smul`: the coordinates of `g x` are `w i` times
-  those of `x`.
-* `Module.Basis.injective_iff_forall_isLeftRegular_of_apply_eq_smul`: `g` is injective if and only
-  if every weight is left regular.
-* `Module.Basis.mem_range_iff_of_apply_eq_smul`: `y` is in the range of `g` if and only if each
-  coordinate `b'.repr y i` is divisible by `w i`.
-* `Module.Basis.surjective_iff_forall_isUnit_of_apply_eq_smul`: `g` is surjective if and only if
-  every weight is a unit.
+* {forward}`Module.Basis.repr_apply_eq_mul_of_apply_eq_smul`: the coordinates of $`g(x)` are $`w(i)`
+  times those of $`x`.
+* {forward}`Module.Basis.injective_iff_forall_isLeftRegular_of_apply_eq_smul`: $`g` is injective if
+  and only if every weight is left regular.
+* {forward}`Module.Basis.mem_range_iff_of_apply_eq_smul`: $`y` is in the range of $`g` if and only
+  if the $`i`-th coordinate of $`y` in $`b'` is divisible by $`w(i)` for each $`i`.
+* {forward}`Module.Basis.surjective_iff_forall_isUnit_of_apply_eq_smul`: $`g` is surjective if and
+  only if every weight is a unit.
 -/
 
 public section
@@ -42,8 +46,9 @@ namespace Module.Basis
 variable {ι R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
   [Module R N] (b : Basis ι R M) (b' : Basis ι R N) {g : M →ₗ[R] N} {w : ι → R}
 
-/-- If a linear map sends each basis vector `b i` to `w i • b' i`, then the `i`-th coordinate of
-`g x` in `b'` is `w i` times the `i`-th coordinate of `x` in `b`. -/
+/-- If a linear map sends each basis vector {lean}`b i` to {lean}`w i • b' i`, then the {lean}`i`-th
+coordinate of {lean}`g x` in {lean}`b'` is {lean}`w i` times the {lean}`i`-th coordinate of
+{lean}`x` in {lean}`b`. -/
 theorem repr_apply_eq_mul_of_apply_eq_smul (hg : ∀ i, g (b i) = w i • b' i) (x : M) (i : ι) :
     b'.repr (g x) i = w i * b.repr x i := by
   have key : FunLike.evalLinearMap _ _ i ∘ₗ b'.repr.toLinearMap ∘ₗ g =
@@ -54,8 +59,8 @@ theorem repr_apply_eq_mul_of_apply_eq_smul (hg : ∀ i, g (b i) = w i • b' i) 
       · simp [hg, hji]
   simpa using LinearMap.congr_fun key x
 
-/-- A linear map sending each basis vector `b i` to `w i • b' i` is injective if and only if
-every weight `w i` is left regular. -/
+/-- A linear map sending each basis vector $`b(i)` to $`w i \cdot b' i` is injective if and only if
+every weight $`w(i)` is left regular. -/
 theorem injective_iff_forall_isLeftRegular_of_apply_eq_smul (hg : ∀ i, g (b i) = w i • b' i) :
     Function.Injective g ↔ ∀ i, IsLeftRegular (w i) := by
   refine ⟨fun h i a c hac => ?_, fun h x y hxy => b.ext_elem fun i => h i ?_⟩
@@ -65,8 +70,9 @@ theorem injective_iff_forall_isLeftRegular_of_apply_eq_smul (hg : ∀ i, g (b i)
     simpa using congrArg (fun x => b.repr x i) (h hgac)
   · simpa [b.repr_apply_eq_mul_of_apply_eq_smul b' hg] using congrArg (fun z => b'.repr z i) hxy
 
-/-- A vector `y` lies in the range of a linear map sending each basis vector `b i` to
-`w i • b' i` if and only if each coordinate `b'.repr y i` is divisible by `w i`. -/
+/-- A vector {lean}`y` lies in the range of a linear map sending each basis vector $`b(i)` to
+$`w i \cdot b' i` if and only if, for each $`i`, the $`i`-th coordinate of {lean}`b'.repr y` is
+divisible by $`w(i)`. -/
 theorem mem_range_iff_of_apply_eq_smul (hg : ∀ i, g (b i) = w i • b' i) (y : N) :
     y ∈ LinearMap.range g ↔ ∀ i, w i ∣ b'.repr y i := by
   refine ⟨?_, fun h => ?_⟩
@@ -78,8 +84,8 @@ theorem mem_range_iff_of_apply_eq_smul (hg : ∀ i, g (b i) = w i • b' i) (y :
     obtain ⟨a, ha⟩ := h i
     exact ⟨a • b i, by rw [map_smul, hg, smul_smul, ha, mul_comm]⟩
 
-/-- A linear map sending each basis vector `b i` to `w i • b' i` is surjective if and only if
-every weight `w i` is a unit. -/
+/-- A linear map sending each basis vector $`b(i)` to $`w i \cdot b' i` is surjective if and only if
+every weight $`w(i)` is a unit. -/
 theorem surjective_iff_forall_isUnit_of_apply_eq_smul (hg : ∀ i, g (b i) = w i • b' i) :
     Function.Surjective g ↔ ∀ i, IsUnit (w i) := by
   rw [← LinearMap.range_eq_top, Submodule.eq_top_iff']

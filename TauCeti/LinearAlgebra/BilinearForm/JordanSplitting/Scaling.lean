@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.JordanSplitting.Basic
 import TauCeti.Algebra.DirectSum.Internal
 
+set_option doc.verso true
+
 /-!
 # Scaling a Jordan splitting
 
@@ -17,7 +19,7 @@ form without choosing a new orthogonal decomposition.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §91C.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §91C.
 -/
 
 public section
@@ -29,7 +31,7 @@ open LinearMap (BilinForm)
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   {B : BilinForm R M} {π : R} {N : ℕ → Submodule R M}
 
-/-- Multiplication by `π` shifts a Jordan splitting up one scale, with zero constituent
+/-- Multiplication by {lean}`π` shifts a Jordan splitting up one scale, with zero constituent
 at scale zero. Neither symmetry nor nondegeneracy is needed for this construction. -/
 theorem IsJordanSplitting.uniformizer_smul (h : B.IsJordanSplitting π N) :
     (π • B).IsJordanSplitting π (fun | 0 => ⊥ | i + 1 => N i) where

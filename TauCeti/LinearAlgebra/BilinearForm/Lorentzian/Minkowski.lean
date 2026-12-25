@@ -8,49 +8,56 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import TauCeti.LinearAlgebra.BilinearForm.CausalCharacter
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Minkowski form
 
-For a real inner product space `E`, the Minkowski form on `ℝ × E` is
-`((t, x), (s, y)) ↦ -t s + ⟪x, y⟫`, the orthogonal sum of the negative-definite form `-t s` on
-the time axis and the inner product on the spatial factor. Its quadratic form is `-t² + ‖x‖²`.
-It is the scalar product of Minkowski space `ℝ^{1+n}` in the signature convention `(−, +, …, +)`,
-and the model of every Lorentzian form: it is Lorentzian exactly when `E` is finite-dimensional.
-The same form, as a continuous bilinear map, is the Lorentz form `TauCeti.lorentzForm`; the
-Minkowski form is its underlying bilinear form.
+For a real inner product space $`E`, the Minkowski form on $`\mathbb{R} \times E` is
+$`((t, x), (s, y)) \mapsto -t s + \langle x, y \rangle`, the orthogonal sum of the negative-definite
+form $`-t s` on the time axis and the inner product on the spatial factor. Its quadratic form is
+$`-t^2 + \|x\|^2`. It is the scalar product of Minkowski space $`\mathbb{R}^{1+n}` in the signature
+convention $`(-, +, \ldots, +)`, and the model of every Lorentzian form: it is Lorentzian exactly
+when $`E` is finite-dimensional. The same form, as a continuous bilinear map, is the Lorentz form
+{forward}`TauCeti.lorentzForm`; the Minkowski form is its underlying bilinear form.
 
 ## Main definitions
 
-* `TauCeti.lorentzForm`: the Lorentz form on `ℝ × E`, as a continuous bilinear map.
-* `TauCeti.minkowskiForm`: the Minkowski form on `ℝ × E`, the bilinear form of `lorentzForm`.
+* {forward}`TauCeti.lorentzForm`: the Lorentz form on $`\mathbb{R} \times E`, as a continuous
+  bilinear map.
+* {forward}`TauCeti.minkowskiForm`: the Minkowski form on $`\mathbb{R} \times E`, the bilinear form
+  of {forward (full := TauCeti.lorentzForm)}`lorentzForm`.
 
 ## Main results
 
-* `TauCeti.toBilinForm_lorentzForm`: the bilinear form of `lorentzForm` is `minkowskiForm E`.
-* `TauCeti.minkowskiForm_apply_self`: `minkowskiForm E v v = -v.1 ^ 2 + ‖v.2‖ ^ 2`.
-* `TauCeti.ker_minkowskiForm`, `TauCeti.nondegenerate_minkowskiForm`: the Minkowski form has
-  trivial radical, so it is nondegenerate, in every dimension.
-* `TauCeti.sigPos_minkowskiForm`, `TauCeti.sigNeg_minkowskiForm`: for finite-dimensional `E` it
-  has signature `(dim E, 1)`.
-* `TauCeti.isLorentzian_minkowskiForm`: the Minkowski form of a finite-dimensional inner product
-  space is Lorentzian.
-* `TauCeti.isLorentzian_minkowskiForm_iff`: the Minkowski form is Lorentzian exactly when `E` is
-  finite-dimensional.
-* `Prod.isTimelike_minkowskiForm_iff`: a vector is timelike exactly when its spatial norm
+* {forward}`TauCeti.toBilinForm_lorentzForm`: the bilinear form of
+  {forward (full := TauCeti.lorentzForm)}`lorentzForm` is {forward}`TauCeti.minkowskiForm` of $`E`.
+* {forward}`TauCeti.minkowskiForm_apply_self`:
+  $`\operatorname{minkowskiForm}(E)(v, v) = -v_1^2 + \|v_2\|^2`.
+* {forward}`TauCeti.ker_minkowskiForm`, {forward}`TauCeti.nondegenerate_minkowskiForm`: the
+  Minkowski form has trivial radical, so it is nondegenerate, in every dimension.
+* {forward}`TauCeti.sigPos_minkowskiForm`, {forward}`TauCeti.sigNeg_minkowskiForm`: for
+  finite-dimensional $`E` it has signature $`(\dim E, 1)`.
+* {forward}`TauCeti.isLorentzian_minkowskiForm`: the Minkowski form of a finite-dimensional inner
+  product space is Lorentzian.
+* {forward}`TauCeti.isLorentzian_minkowskiForm_iff`: the Minkowski form is Lorentzian exactly when
+  $`E` is finite-dimensional.
+* {forward}`Prod.isTimelike_minkowskiForm_iff`: a vector is timelike exactly when its spatial norm
   squared is less than its time coordinate squared.
-* `Prod.isNull_minkowskiForm_iff` and `Prod.isCausal_minkowskiForm_iff`:
+* {forward}`Prod.isNull_minkowskiForm_iff` and {forward}`Prod.isCausal_minkowskiForm_iff`:
   for a nonzero vector, the spatial norm equals or is at most the absolute time coordinate,
   respectively.
-* `Prod.isTimelike_minkowskiForm_and_fst_pos_iff` and
-  `Prod.isCausal_minkowskiForm_and_fst_pos_iff`: the open and closed future cones
-  `‖x‖ < t` and `‖x‖ ≤ t`, `v ≠ 0`.
-* `Prod.isSpacelike_minkowskiForm_iff`: the zero vector and the vectors whose spatial
+* {forward}`Prod.isTimelike_minkowskiForm_and_fst_pos_iff` and
+  {forward}`Prod.isCausal_minkowskiForm_and_fst_pos_iff`: the open and closed future cones
+  $`\|x\| < t` and $`\|x\| \le t`, $`v \ne 0`.
+* {forward}`Prod.isSpacelike_minkowskiForm_iff`: the zero vector and the vectors whose spatial
   norm exceeds the absolute time coordinate are spacelike.
 
 ## References
 
-* E. Minguzzi, *Lorentzian causality theory*, Living Rev. Relativ. **22** (2019), §1.3.
+* E. Minguzzi, _Lorentzian causality theory_, Living Rev. Relativ. *22* (2019), §1.3.
 -/
 
 public section
@@ -61,8 +68,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The Lorentz form with negative time direction on `ℝ × E`, as a continuous bilinear map:
-`((t, x), (s, y)) ↦ ⟪x, y⟫ - t s`. -/
+/-- The Lorentz form with negative time direction on $`\mathbb{R} \times E`, as a continuous
+bilinear map: $`((t, x), (s, y)) \mapsto \langle x, y \rangle - t s`. -/
 noncomputable def lorentzForm : (ℝ × E) →L[ℝ] (ℝ × E) →L[ℝ] ℝ :=
   (innerSL ℝ).bilinearComp (ContinuousLinearMap.snd ℝ ℝ E)
       (ContinuousLinearMap.snd ℝ ℝ E) -
@@ -79,8 +86,9 @@ theorem lorentzForm_comm (p q : ℝ × E) : lorentzForm p q = lorentzForm q p :=
   simp [real_inner_comm, mul_comm]
 
 variable (E) in
-/-- The Minkowski form on `ℝ × E`: `((t, x), (s, y)) ↦ -t s + ⟪x, y⟫`, the bilinear form of the
-Lorentz form `TauCeti.lorentzForm`. -/
+/-- The Minkowski form on $`\mathbb{R} \times E`:
+$`((t, x), (s, y)) \mapsto -t s + \langle x, y \rangle`, the bilinear form of the Lorentz form
+{name}`TauCeti.lorentzForm`. -/
 noncomputable def minkowskiForm : LinearMap.BilinForm ℝ (ℝ × E) :=
   lorentzForm.toBilinForm
 
@@ -93,7 +101,7 @@ theorem minkowskiForm_apply (v w : ℝ × E) :
     minkowskiForm E v w = -(v.1 * w.1) + ⟪v.2, w.2⟫_ℝ := by
   simp [minkowskiForm, neg_add_eq_sub]
 
-/-- The quadratic form of the Minkowski form is `-t² + ‖x‖²`. -/
+/-- The quadratic form of the Minkowski form is $`-t^2 + \|x\|^2`. -/
 theorem minkowskiForm_apply_self (v : ℝ × E) : minkowskiForm E v v = -v.1 ^ 2 + ‖v.2‖ ^ 2 := by
   simp [sq]
 
@@ -118,8 +126,8 @@ theorem nondegenerate_minkowskiForm : (minkowskiForm E).Nondegenerate :=
     (LinearMap.separatingLeft_iff_ker_eq_bot.2 ker_minkowskiForm)
 
 /-- The Minkowski form of a finite-dimensional inner product space is Lorentzian: the time
-direction `(1, 0)` has square `-1` and the form is the inner product on its orthogonal complement
-`0 × E`. -/
+direction $`(1, 0)` has square $`-1` and the form is the inner product on its orthogonal complement
+$`0 \times E`. -/
 theorem isLorentzian_minkowskiForm [FiniteDimensional ℝ E] : (minkowskiForm E).IsLorentzian := by
   refine LinearMap.BilinForm.isLorentzian_iff_exists_apply_self_neg.mpr
     ⟨isSymm_minkowskiForm, (1, 0), by simp, fun w hw hw0 ↦ ?_⟩
@@ -134,8 +142,8 @@ theorem sigNeg_minkowskiForm [FiniteDimensional ℝ E] :
     sigNeg (minkowskiForm E).toQuadraticMap = 1 :=
   isLorentzian_minkowskiForm.sigNeg_eq_one
 
-/-- The Minkowski form of a finite-dimensional inner product space `E` has positive index
-`dim E`: its signature is `(dim E, 1)`. -/
+/-- The Minkowski form of a finite-dimensional inner product space {lean}`E` has positive index
+$`\dim E`: its signature is $`(\dim E, 1)`. -/
 @[simp]
 theorem sigPos_minkowskiForm [FiniteDimensional ℝ E] :
     sigPos (minkowskiForm E).toQuadraticMap = Module.finrank ℝ E := by
@@ -151,7 +159,7 @@ theorem isLorentzian_minkowskiForm_iff :
   exact Module.Finite.of_surjective (LinearMap.snd ℝ ℝ E) LinearMap.snd_surjective
 
 -- Not a `simp` lemma: keep `IsTimelike` abstract unless coordinates are explicitly requested.
-/-- Timelikeness for `minkowskiForm` is equivalent to the spatial norm squared being less than
+/-- Timelikeness for {name}`minkowskiForm` is equivalent to the spatial norm squared being less than
   the time coordinate squared. -/
 theorem _root_.Prod.isTimelike_minkowskiForm_iff (v : ℝ × E) :
     (minkowskiForm E).IsTimelike v ↔ ‖v.2‖ ^ 2 < v.1 ^ 2 := by
@@ -159,36 +167,39 @@ theorem _root_.Prod.isTimelike_minkowskiForm_iff (v : ℝ × E) :
   rw [add_comm]
   norm_num [sub_eq_add_neg]
 
-/-- A vector is null for `minkowskiForm` exactly when it is nonzero and its spatial norm
+/-- A vector is null for {name}`minkowskiForm` exactly when it is nonzero and its spatial norm
 equals the absolute value of its time coordinate.
 
-This is intentionally not @[simp]: keep `IsNull` abstract unless coordinates are requested. -/
+This is intentionally not {attr}`simp`: keep
+{name (full := LinearMap.BilinForm.IsNull)}`IsNull` abstract unless coordinates are requested. -/
 theorem _root_.Prod.isNull_minkowskiForm_iff (v : ℝ × E) :
     (minkowskiForm E).IsNull v ↔ ‖v.2‖ = |v.1| ∧ v ≠ 0 := by
   rw [LinearMap.BilinForm.isNull_iff, minkowskiForm_apply_self, neg_add_eq_sub, sub_eq_zero]
   rw [sq_eq_sq_iff_abs_eq_abs, abs_norm]
 
-/-- A vector is causal for `minkowskiForm` exactly when it is nonzero and its spatial norm
+/-- A vector is causal for {name}`minkowskiForm` exactly when it is nonzero and its spatial norm
 is at most the absolute value of its time coordinate.
 
-This is intentionally not @[simp]: keep `IsCausal` abstract unless coordinates are requested. -/
+This is intentionally not {attr}`simp`: keep
+{name (full := LinearMap.BilinForm.IsCausal)}`IsCausal` abstract unless
+coordinates are requested. -/
 theorem _root_.Prod.isCausal_minkowskiForm_iff (v : ℝ × E) :
     (minkowskiForm E).IsCausal v ↔ ‖v.2‖ ≤ |v.1| ∧ v ≠ 0 := by
   rw [LinearMap.BilinForm.isCausal_iff, minkowskiForm_apply_self, neg_add_eq_sub,
     sub_nonpos]
   rw [sq_le_sq, abs_norm]
 
-/-- A vector is timelike for `minkowskiForm` with positive time coordinate exactly when its
-spatial norm is less than its time coordinate: the open future cone `‖x‖ < t`. -/
+/-- A vector is timelike for {name}`minkowskiForm` with positive time coordinate exactly when its
+spatial norm is less than its time coordinate: the open future cone $`\|x\| < t`. -/
 theorem _root_.Prod.isTimelike_minkowskiForm_and_fst_pos_iff (v : ℝ × E) :
     (minkowskiForm E).IsTimelike v ∧ 0 < v.1 ↔ ‖v.2‖ < v.1 := by
   rw [Prod.isTimelike_minkowskiForm_iff]
   refine ⟨fun ⟨h, h1⟩ ↦ (pow_lt_pow_iff_left₀ (norm_nonneg _) h1.le two_ne_zero).mp h,
     fun h ↦ ⟨pow_lt_pow_left₀ h (norm_nonneg _) two_ne_zero, (norm_nonneg _).trans_lt h⟩⟩
 
-/-- A vector is causal for `minkowskiForm` with positive time coordinate exactly when it is
+/-- A vector is causal for {name}`minkowskiForm` with positive time coordinate exactly when it is
 nonzero and its spatial norm is at most its time coordinate: the closed future cone
-`‖x‖ ≤ t` without the origin. -/
+$`\|x\| \le t` without the origin. -/
 theorem _root_.Prod.isCausal_minkowskiForm_and_fst_pos_iff (v : ℝ × E) :
     (minkowskiForm E).IsCausal v ∧ 0 < v.1 ↔ ‖v.2‖ ≤ v.1 ∧ v ≠ 0 := by
   rw [Prod.isCausal_minkowskiForm_iff]
@@ -202,10 +213,12 @@ theorem _root_.Prod.isCausal_minkowskiForm_and_fst_pos_iff (v : ℝ × E) :
       exact norm_le_zero_iff.mp (h.trans_eq h0.symm)
     exact ⟨⟨h.trans_eq (abs_of_pos h1).symm, hv⟩, h1⟩
 
-/-- A vector is spacelike for `minkowskiForm` exactly when it is zero or its spatial norm
+/-- A vector is spacelike for {name}`minkowskiForm` exactly when it is zero or its spatial norm
 exceeds the absolute value of its time coordinate.
 
-This is intentionally not @[simp]: keep `IsSpacelike` abstract unless coordinates are requested. -/
+This is intentionally not {attr}`simp`: keep
+{name (full := LinearMap.BilinForm.IsSpacelike)}`IsSpacelike` abstract unless
+coordinates are requested. -/
 theorem _root_.Prod.isSpacelike_minkowskiForm_iff (v : ℝ × E) :
     (minkowskiForm E).IsSpacelike v ↔ |v.1| < ‖v.2‖ ∨ v = 0 := by
   rw [LinearMap.BilinForm.isSpacelike_iff, minkowskiForm_apply_self, neg_add_eq_sub,

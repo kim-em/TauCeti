@@ -8,61 +8,68 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.Isometry.InvariantForm
 public import TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup
 public import TauCeti.LinearAlgebra.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic transvections of an alternating form
 
-Let `ω` be an alternating bilinear form on a module `M` over a commutative ring `R`. For a vector
-`v` and a scalar `r`, the **symplectic transvection**
+Let $`\omega` be an alternating bilinear form on a module $`M` over a commutative ring $`R`. For a
+vector $`v` and a scalar $`r`, the *symplectic transvection*
 
-```text
+```
 T_v^r : x ↦ x + r ω(v, x) v
 ```
 
-is Mathlib's transvection `LinearMap.transvection (r • ω v) v`; since `ω(v, v) = 0` it is invertible
-and it preserves `ω`. This file packages `T_v^r` as an element of the isometry group
-`LinearMap.isometryGroup ω`, the symplectic group `Sp(M, ω)` when `ω` is nondegenerate, and proves
-its basic laws:
+is Mathlib's transvection {name}`LinearMap.transvection` with functional $`r \cdot \omega(v)` and
+vector $`v`; since $`\omega(v, v) = 0` it is invertible and it preserves $`\omega`. This file
+packages $`T_v^r` as an element of the isometry group {name}`LinearMap.isometryGroup` of $`\omega`,
+the symplectic group $`\operatorname{Sp}(M, \omega)` when $`\omega` is nondegenerate, and proves its
+basic laws:
 
-* `T_v^r T_v^s = T_v^{r+s}`, `T_v^0 = 1`, `T_0^r = 1` and `(T_v^r)⁻¹ = T_v^{-r}`, so that
-  `r ↦ T_v^r` is a one-parameter subgroup;
-* `T_{cv}^r = T_v^{c²r}`, so in particular `T_{−v}^r = T_v^r`;
-* `T_{x+y}^r T_{x-y}^r = T_x^{2r} T_y^{2r}` for orthogonal `x` and `y`
-  (`LinearMap.BilinForm.IsAlt.symplecticTransvection_parallelogram`);
-* `g T_v^r g⁻¹ = T_{gv}^r` for every isometry `g` of `ω`;
-* `T_v^r` is a transvection in the sense of `LinearEquiv.transvections`, hence unipotent:
-  `(T_v^r - 1)² = 0`.
+* $`T_v^r T_v^s = T_v^{r+s}`, $`T_v^0 = 1`, $`T_0^r = 1` and $`(T_v^r)^{-1} = T_v^{-r}`, so that
+  $`r \mapsto T_v^r` is a one-parameter subgroup;
+* $`T_{cv}^r = T_v^{c^2r}`, so in particular $`T_{-v}^r = T_v^r`;
+* $`T_{x+y}^r T_{x-y}^r = T_x^{2r} T_y^{2r}` for orthogonal $`x` and $`y`
+  ({forward}`LinearMap.BilinForm.IsAlt.symplecticTransvection_parallelogram`);
+* $`g T_v^r g^{-1} = T_{gv}^r` for every isometry $`g` of $`\omega`;
+* $`T_v^r` is a transvection in the sense of {name}`LinearEquiv.transvections`, hence unipotent:
+  $`(T_v^r - 1)^2 = 0`.
 
-Over a field, for `r ≠ 0`, the fixed space of `T_v^r` is the orthogonal `v^⊥ = ker ω(v, ·)` of
-`v`. When `ω v ≠ 0`, this fixed space is a hyperplane and the image of `T_v^r - 1` is the line
-through `v`; the image assertion also holds for `v = 0`. In particular these conclusions apply
-to a left-separating form and a nonzero vector. Conversely, when `ω` is left-separating, every
-isometry of `ω` whose fixed space is a hyperplane is a symplectic transvection
-(`LinearMap.BilinForm.IsAlt.exists_eq_symplecticTransvection`).
+Over a field, for $`r \ne 0`, the fixed space of $`T_v^r` is the orthogonal
+$`v^\perp = \ker \omega(v, \cdot)` of $`v`. When $`\omega v \ne 0`, this fixed space is a hyperplane
+and the image of $`T_v^r - 1` is the line through $`v`; the image assertion also holds for $`v = 0`.
+In particular these conclusions apply to a left-separating form and a nonzero vector. Conversely,
+when $`\omega` is left-separating, every isometry of $`\omega` whose fixed space is a hyperplane is
+a symplectic transvection ({forward}`LinearMap.BilinForm.IsAlt.exists_eq_symplecticTransvection`).
 
-For the standard form `ω(x, y) = xᵀ J y` on `Fin (m + m) → R`, both this `T_v^r` and the matrix
-`TauCeti.GLSymplecticFin.symplecticTransvection v r` of the standard symplectic group are the map
-`LinearMap.transvection (r • ω v) v` (`LinearMap.BilinForm.IsAlt.coe_symplecticTransvection` and
-`TauCeti.GLSymplecticFin.toLin'_symplecticTransvection`), so the coordinate laws proved there are
-the laws below written in a symplectic basis.
+For the standard form $`\omega(x, y) = x^T J y` on {forward_lean}`Fin (m + m) → R`, both this
+$`T_v^r` and the matrix $`\operatorname{symplecticTransvection}(v, r)` of the standard symplectic
+group are the map {name}`LinearMap.transvection` with functional $`r \cdot \omega(v)` and vector
+$`v` ({forward}`LinearMap.BilinForm.IsAlt.coe_symplecticTransvection` and
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Transvection")}`TauCeti.GLSymplecticFin.toLin'_symplecticTransvection`),
+so the coordinate laws proved there are the laws below written in a symplectic basis.
 
 ## Main declarations
 
-* `LinearMap.BilinForm.IsAlt.symplecticTransvection`: the transvection `T_v^r` as an isometry of
-  `ω`, with its action `LinearMap.BilinForm.IsAlt.symplecticTransvection_apply`.
-* `LinearMap.BilinForm.IsAlt.symplecticTransvectionHom`: the one-parameter subgroup `r ↦ T_v^r`.
-* `LinearMap.BilinForm.IsAlt.mul_symplecticTransvection_mul_inv`: the conjugation law.
-* `LinearMap.BilinForm.IsAlt.symplecticTransvection_sub_one_sq_eq_zero`: unipotence.
-* `LinearMap.BilinForm.IsAlt.fixedSubmodule_symplecticTransvection`,
-  `LinearMap.BilinForm.IsAlt.range_sub_one_symplecticTransvection`: the fixed hyperplane and the
-  displacement line.
-* `LinearMap.BilinForm.IsAlt.exists_eq_symplecticTransvection`: the isometries with a
+* {forward}`LinearMap.BilinForm.IsAlt.symplecticTransvection`: the transvection $`T_v^r` as an
+  isometry of $`\omega`, with its action
+  {forward}`LinearMap.BilinForm.IsAlt.symplecticTransvection_apply`.
+* {forward}`LinearMap.BilinForm.IsAlt.symplecticTransvectionHom`: the one-parameter subgroup
+  $`r \mapsto T_v^r`.
+* {forward}`LinearMap.BilinForm.IsAlt.mul_symplecticTransvection_mul_inv`: the conjugation law.
+* {forward}`LinearMap.BilinForm.IsAlt.symplecticTransvection_sub_one_sq_eq_zero`: unipotence.
+* {forward}`LinearMap.BilinForm.IsAlt.fixedSubmodule_symplecticTransvection`,
+  {forward}`LinearMap.BilinForm.IsAlt.range_sub_one_symplecticTransvection`: the fixed hyperplane
+  and the displacement line.
+* {forward}`LinearMap.BilinForm.IsAlt.exists_eq_symplecticTransvection`: the isometries with a
   fixed hyperplane are the symplectic transvections.
 
 ## References
 
-* E. Artin, *Geometric Algebra* (1957), Chapter III, §4.
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, Invent. Math.
+* E. Artin, _Geometric Algebra_ (1957), Chapter III, §4.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, Invent. Math.
   221 (2020), §2.7, (2.4).
 -/
 
@@ -78,26 +85,28 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {ω : LinearMa
   (hω : ω.IsAlt)
 
 include hω in
-/-- The linear form `r ω(v, ·)` vanishes on `v`, so the transvection it defines is invertible. -/
+/-- The linear form $`r \omega(v, \cdot)` vanishes on {lean}`v`, so the transvection it defines is
+invertible. -/
 private theorem smul_apply_self (v : M) (r : R) : (r • ω v) v = 0 := by
   rw [LinearMap.smul_apply, hω.self_eq_zero, smul_zero]
 
-/-- **The symplectic transvection** `T_v^r : x ↦ x + r ω(v, x) v` of an alternating form `ω`, as
-an element of the isometry group of `ω`. As a linear map it is Mathlib's
-`LinearMap.transvection (r • ω v) v` (`LinearMap.BilinForm.IsAlt.coe_symplecticTransvection`). -/
+/-- *The symplectic transvection* $`T_v^r : x \mapsto x + r \omega(v, x) v` of an alternating form
+{lean}`ω`, as an element of the isometry group of {lean}`ω`. As a linear map it is Mathlib's
+{lean}`LinearMap.transvection (r • ω v) v`
+({forward}`LinearMap.BilinForm.IsAlt.coe_symplecticTransvection`). -/
 def symplecticTransvection (v : M) (r : R) : ω.isometryGroup :=
   ⟨LinearEquiv.transvection (hω.smul_apply_self v r),
     LinearMap.mem_isometryGroup_iff.mpr
       (TauCeti.BilinForm.isIsometry_iff.mp (hω.isIsometry_transvection v r))⟩
 
-/-- The symplectic transvection `T_v^r` sends `x` to `x + r ω(v, x) v`. -/
+/-- The symplectic transvection $`T_v^r` sends {lean}`x` to $`x + r \omega(v, x) v`. -/
 @[simp]
 theorem symplecticTransvection_apply (v : M) (r : R) (x : M) :
     (hω.symplecticTransvection v r : M ≃ₗ[R] M) x = x + (r * ω v x) • v :=
   (rfl)
 
-/-- As a linear map, the symplectic transvection `T_v^r` is Mathlib's transvection
-`x ↦ x + f x • v` for the linear form `f = r ω(v, ·)`. -/
+/-- As a linear map, the symplectic transvection $`T_v^r` is Mathlib's transvection
+$`x \mapsto x + f x \cdot v` for the linear form $`f = r \omega(v, \cdot)`. -/
 theorem coe_symplecticTransvection (v : M) (r : R) :
     ((hω.symplecticTransvection v r : M ≃ₗ[R] M) : M →ₗ[R] M) =
       LinearMap.transvection (r • ω v) v :=
@@ -120,7 +129,7 @@ theorem symplecticTransvection_zero_left (r : R) : hω.symplecticTransvection 0 
   hω.symplecticTransvection_eq_one_of_mem_ker (Submodule.zero_mem _) r
 
 /-- Adding parameters multiplies transvections along the same vector:
-`T_v^{r+s} = T_v^r T_v^s`. -/
+$`T_v^{r+s} = T_v^r T_v^s`. -/
 @[simp]
 theorem symplecticTransvection_add (v : M) (r s : R) :
     hω.symplecticTransvection v (r + s) =
@@ -130,15 +139,15 @@ theorem symplecticTransvection_add (v : M) (r s : R) :
       map_smul, hω.self_eq_zero, mul_zero]
     module
 
-/-- Inverting a transvection negates its parameter: `(T_v^r)⁻¹ = T_v^{-r}`. -/
+/-- Inverting a transvection negates its parameter: $`(T_v^r)^{-1} = T_v^{-r}`. -/
 @[simp]
 theorem symplecticTransvection_inv (v : M) (r : R) :
     (hω.symplecticTransvection v r)⁻¹ = hω.symplecticTransvection v (-r) := by
   rw [inv_eq_iff_mul_eq_one, ← symplecticTransvection_add, add_neg_cancel,
     symplecticTransvection_zero_right]
 
-/-- **Rescaling the vector of a transvection** multiplies the parameter by the square of the
-scalar: `T_{cv}^r = T_v^{c²r}`. -/
+/-- *Rescaling the vector of a transvection* multiplies the parameter by the square of the
+scalar: $`T_{cv}^r = T_v^{c^2r}`. -/
 theorem symplecticTransvection_smul (c : R) (v : M) (r : R) :
     hω.symplecticTransvection (c • v) r = hω.symplecticTransvection v (c ^ 2 * r) :=
   Subtype.ext <| LinearEquiv.ext fun x => by
@@ -151,8 +160,8 @@ theorem symplecticTransvection_neg (v : M) (r : R) :
     hω.symplecticTransvection (-v) r = hω.symplecticTransvection v r := by
   rw [← neg_one_smul R v, symplecticTransvection_smul, neg_one_sq, one_mul]
 
-/-- A set containing all symplectic transvections along `v` contains those along
-every scalar multiple of `v`. -/
+/-- A set containing all symplectic transvections along {lean}`v` contains those along
+every scalar multiple of {lean}`v`. -/
 theorem symplecticTransvection_smul_mem {S : Type*} [Membership ω.isometryGroup S]
     {H : S} {v : M} (hv : ∀ t, hω.symplecticTransvection v t ∈ H) (c r : R) :
     hω.symplecticTransvection (c • v) r ∈ H := by
@@ -170,14 +179,14 @@ theorem symplecticTransvection_parallelogram {x y : M} (hxy : ω x y = 0)
     hω.self_eq_zero, hxy, hω.isRefl.eq_zero hxy, mul_zero, add_zero]
   module
 
-/-- The symplectic transvections along a vector `v` form a one-parameter subgroup `r ↦ T_v^r` of
-the isometry group. -/
+/-- The symplectic transvections along a vector {lean}`v` form a one-parameter subgroup
+$`r \mapsto T_v^r` of the isometry group. -/
 def symplecticTransvectionHom (v : M) : Multiplicative R →* ω.isometryGroup where
   toFun r := hω.symplecticTransvection v r.toAdd
   map_one' := hω.symplecticTransvection_zero_right v
   map_mul' r s := hω.symplecticTransvection_add v r.toAdd s.toAdd
 
-/-- The one-parameter subgroup of transvections along `v` sends `r` to `T_v^r`. -/
+/-- The one-parameter subgroup of transvections along {lean}`v` sends {lean}`r` to $`T_v^r`. -/
 @[simp]
 theorem symplecticTransvectionHom_apply (v : M) (r : Multiplicative R) :
     hω.symplecticTransvectionHom v r = hω.symplecticTransvection v r.toAdd :=
@@ -190,8 +199,8 @@ theorem symplecticTransvection_zpow (v : M) (r : R) (n : ℤ) :
   have h := map_zpow (hω.symplecticTransvectionHom v) (Multiplicative.ofAdd r) n
   simpa only [symplecticTransvectionHom_apply, toAdd_zpow, toAdd_ofAdd, zsmul_eq_mul] using h.symm
 
-/-- **Conjugating a symplectic transvection** by an isometry `g` of `ω` moves its vector by `g`:
-`g T_v^r g⁻¹ = T_{gv}^r`. -/
+/-- *Conjugating a symplectic transvection* by an isometry {lean}`g` of {lean}`ω` moves its vector
+by {lean}`g`: $`g T_v^r g^{-1} = T_{gv}^r`. -/
 theorem mul_symplecticTransvection_mul_inv (g : ω.isometryGroup) (v : M) (r : R) :
     g * hω.symplecticTransvection v r * g⁻¹ =
       hω.symplecticTransvection ((g : M ≃ₗ[R] M) v) r := by
@@ -217,13 +226,13 @@ theorem commute_symplecticTransvectionHom {v w : M} (h : ω v w = 0)
   simp only [hω.symplecticTransvectionHom_apply]
   exact hω.commute_symplecticTransvection h _ _
 
-/-- The symplectic transvection `T_v^r` is a transvection in the sense of
-`LinearEquiv.transvections`. -/
+/-- The symplectic transvection $`T_v^r` is a transvection in the sense of
+{name}`LinearEquiv.transvections`. -/
 theorem symplecticTransvection_mem_transvections (v : M) (r : R) :
     (hω.symplecticTransvection v r : M ≃ₗ[R] M) ∈ LinearEquiv.transvections R M :=
   ⟨_, _, hω.smul_apply_self v r, rfl⟩
 
-/-- **Symplectic transvections are unipotent**: `(T_v^r - 1)² = 0`. -/
+/-- *Symplectic transvections are unipotent*: $`(T_v^r - 1)^2 = 0`. -/
 theorem symplecticTransvection_sub_one_sq_eq_zero (v : M) (r : R) :
     (((hω.symplecticTransvection v r : M ≃ₗ[R] M) : Module.End R M) - 1) ^ 2 = 0 :=
   LinearEquiv.sub_one_sq_eq_zero_of_mem_transvections
@@ -236,14 +245,14 @@ section Field
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {ω : LinearMap.BilinForm K V}
   (hω : ω.IsAlt)
 
-/-- A single symplectic transvection sends `x` to `y` when their pairing is nonzero. -/
+/-- A single symplectic transvection sends {lean}`x` to {lean}`y` when their pairing is nonzero. -/
 theorem symplecticTransvection_sub_apply {x y : V} (h : ω y x ≠ 0) :
     (hω.symplecticTransvection (y - x) (ω y x)⁻¹ : V ≃ₗ[K] V) x = y := by
   rw [symplecticTransvection_apply]
   simp [hω.self_eq_zero, h]
 
-/-- **The fixed space of a symplectic transvection.** For `r ≠ 0`, the vectors fixed by `T_v^r`
-are those orthogonal to `v`, the kernel of `ω(v, ·)`. -/
+/-- *The fixed space of a symplectic transvection.* For $`r \ne 0`, the vectors fixed by $`T_v^r`
+are those orthogonal to {lean}`v`, the kernel of $`\omega(v, \cdot)`. -/
 theorem fixedSubmodule_symplecticTransvection (v : V) {r : K} (hr : r ≠ 0) :
     LinearMap.fixedSubmodule ((hω.symplecticTransvection v r : V ≃ₗ[K] V) : V →ₗ[K] V) =
       LinearMap.ker (ω v) := by
@@ -253,8 +262,8 @@ theorem fixedSubmodule_symplecticTransvection (v : V) {r : K} (hr : r ≠ 0) :
   rw [coe_symplecticTransvection, LinearMap.transvection.fixedSubmodule_eq_ker hv,
     LinearMap.ker_smul _ _ hr]
 
-/-- **The fixed space of a symplectic transvection is a hyperplane.** If `ω v ≠ 0` and `r ≠ 0`,
-the fixed space of `T_v^r` has codimension one. -/
+/-- *The fixed space of a symplectic transvection is a hyperplane.* If {lean}`ω v ≠ 0` and
+$`r \ne 0`, the fixed space of $`T_v^r` has codimension one. -/
 theorem finrank_quotient_fixedSubmodule_symplecticTransvection
     {v : V} (hωv : ω v ≠ 0) {r : K} (hr : r ≠ 0) :
     finrank K (V ⧸ LinearMap.fixedSubmodule
@@ -262,8 +271,8 @@ theorem finrank_quotient_fixedSubmodule_symplecticTransvection
   rw [hω.fixedSubmodule_symplecticTransvection v hr, (ω v).quotKerEquivRange.finrank_eq,
     Module.Dual.range_eq_top_of_ne_zero hωv, finrank_top, finrank_self]
 
-/-- **The displacement of a symplectic transvection.** If `r ≠ 0` and either `v = 0` or
-`ω v ≠ 0`, the image of `T_v^r - 1` is the span of `v`. -/
+/-- *The displacement of a symplectic transvection.* If $`r \ne 0` and either $`v = 0` or
+{lean}`ω v ≠ 0`, the image of $`T_v^r - 1` is the span of {lean}`v`. -/
 theorem range_sub_one_symplecticTransvection (v : V) (hωv : v ≠ 0 → ω v ≠ 0) {r : K}
     (hr : r ≠ 0) :
     LinearMap.range (((hω.symplecticTransvection v r : V ≃ₗ[K] V) : Module.End K V) - 1) =
@@ -273,9 +282,9 @@ theorem range_sub_one_symplecticTransvection (v : V) (hωv : v ≠ 0 → ω v �
   rw [coe_symplecticTransvection,
     LinearMap.transvection.range_sub_one (smul_ne_zero hr (hωv hv))]
 
-/-- **Isometries with a fixed hyperplane are symplectic transvections.** Let `ω` be a
-left-separating alternating form. An isometry `g` of `ω` whose fixed space
-has codimension one is `T_v^r` for some `v ≠ 0` and `r ≠ 0`. -/
+/-- *Isometries with a fixed hyperplane are symplectic transvections.* Let {lean}`ω` be a
+left-separating alternating form. An isometry {lean}`g` of {lean}`ω` whose fixed space
+has codimension one is $`T_v^r` for some $`v \ne 0` and $`r \ne 0`. -/
 theorem exists_eq_symplecticTransvection (hsep : ω.SeparatingLeft) {g : ω.isometryGroup}
     (hfix : finrank K (V ⧸ LinearMap.fixedSubmodule ((g : V ≃ₗ[K] V) : V →ₗ[K] V)) = 1) :
     ∃ v ≠ 0, ∃ r ≠ 0, g = hω.symplecticTransvection v r := by

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.Khovanov.Split
 
+set_option doc.verso true
+
 /-!
 # Coefficient change for circle tensors
 
@@ -20,8 +22,8 @@ the homogeneous pieces identifies graded scalar extension with scalar extension 
 underlying circle module, rather than merely comparing their ranks.
 
 The Frobenius algebra and saddle conventions follow M. Khovanov,
-*A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §2.
-The scalar-extension comparisons use Mathlib's `Module.Basis.baseChange`.
+_A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §2.
+The scalar-extension comparisons use Mathlib's {name}`Module.Basis.baseChange`.
 -/
 
 public section
@@ -37,7 +39,7 @@ universe u v w
 variable (R : Type u) (S : Type v) [CommSemiring R] [CommSemiring S] [Algebra R S]
   (ι : Type w) [Finite ι]
 
-/-- Scalar extension of the circle tensor, preserving the labelling by `1` and `X`. -/
+/-- Scalar extension of the circle tensor, preserving the labelling by $`1` and $`X`. -/
 def circleBaseChange : S ⊗[R] CircleTensor R ι ≃ₗ[S] CircleTensor S ι :=
   ((circleBasis R ι).baseChange S).equiv (circleBasis S ι) (Equiv.refl _)
 

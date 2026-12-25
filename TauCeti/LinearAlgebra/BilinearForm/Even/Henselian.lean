@@ -16,52 +16,60 @@ import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.RingTheory.Henselian.Basic
 import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Even unimodular forms over Henselian local rings with residue field `𝔽₂`
+# Even unimodular forms over Henselian local rings with residue field $`\mathbb{F}_2`
 
-Let `R` be a Henselian local ring whose residue field has two elements, for instance `ℤ_[2]`.
-A symmetric bilinear form `B` over `R` is even when `2` divides every value `B x x`. This file
-classifies the even unimodular forms, which are the unimodular Jordan constituents of type II at
-the dyadic prime.
+Let $`R` be a Henselian local ring whose residue field has two elements, for instance
+$`\mathbb{Z}_2`. A symmetric bilinear form $`B` over $`R` is even when $`2` divides every value
+$`B(x, x)`. This file classifies the even unimodular forms, which are the unimodular Jordan
+constituents of type II at the dyadic prime.
 
-The binary forms come first. If `B x y` is a unit, then `B` has a pair `e, f` whose Gram matrix
-is either the hyperbolic plane `!![0, 1; 1, 0]` or `!![2, 1; 1, 2]`. Two orthogonal copies of
-`!![2, 1; 1, 2]` contain a hyperbolic pair, so an even unimodular form of rank at least four splits
-off a hyperbolic plane. Consequently, if `-3` is not a square in `R`, two even unimodular forms of
-the same rank are isometric exactly when the product of their Gram determinants is a square. The
-hypothesis on `-3` separates the two binary forms, whose determinants are `-1` and `3`.
+The binary forms come first. If $`B(x, y)` is a unit, then $`B` has a pair $`e, f` whose Gram matrix
+is either the hyperbolic plane {lean}`!![0, 1; 1, 0]` or {lean}`!![2, 1; 1, 2]`. Two orthogonal
+copies of {lean}`!![2, 1; 1, 2]` contain a hyperbolic pair, so an even unimodular form of rank at
+least four splits off a hyperbolic plane. Consequently, if $`-3` is not a square in $`R`, two even
+unimodular forms of the same rank are isometric exactly when the product of their Gram determinants
+is a square. The hypothesis on $`-3` separates the two binary forms, whose determinants are $`-1`
+and $`3`.
 
-Such a form is determined by its reduction, with no hypothesis on `-3`: if a linear map carries one
-even unimodular form to another modulo `𝔪`, and their self-pairings modulo `2𝔪`, then the forms are
-isometric. This is what makes a dyadic Jordan constituent of type II between neighbours of type II
-unique up to isometry
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_of_equivalent_of_even`).
+Such a form is determined by its reduction, with no hypothesis on $`-3`: if a linear map carries one
+even unimodular form to another modulo $`\mathfrak{m}`, and their self-pairings modulo
+$`2\mathfrak{m}`, then the forms are isometric. This is what makes a dyadic Jordan constituent of
+type II between neighbours of type II unique up to isometry
+({forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_of_equivalent_of_even`).
 
-This is the even half of the classification of unimodular lattices over `ℤ₂`; the odd unimodular
-forms, which are diagonalizable, are not treated here. The analogous statement when `2` is a unit
-is `LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det`.
+This is the even half of the classification of unimodular lattices over $`\mathbb{Z}_2`; the odd
+unimodular forms, which are diagonalizable, are not treated here. The analogous statement when $`2`
+is a unit is
+{name (scope := "TauCeti.LinearAlgebra.BilinearForm.Henselian")}`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det`.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsSymm.exists_hyperbolic_or_exists_two_one_one_two`: a symmetric even form
-  with a unit value `B x y` has a pair with Gram matrix `!![0, 1; 1, 0]` or `!![2, 1; 1, 2]`.
-* `LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det_of_even`: even unimodular forms
-  of the same rank are isometric exactly when the product of their Gram determinants is a square.
-* `LinearMap.BilinForm.IsSymm.equivalent_of_sub_mem_maximalIdeal_of_even`: even unimodular forms
-  which agree up to a linear map modulo `𝔪`, and on the diagonal modulo `2𝔪`, are isometric.
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_of_equivalent_of_even`: a dyadic Jordan
-  constituent of type II whose neighbours are of type II is unique up to isometry.
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_forall_equivalent_restrict_of_even`: forms
-  with a dyadic Jordan splitting all of whose constituents are of type II are isometric exactly
-  when their constituents of each index are.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_hyperbolic_or_exists_two_one_one_two`: a symmetric
+  even form with a unit value $`B(x, y)` has a pair with Gram matrix {lean}`!![0, 1; 1, 0]` or
+  {lean}`!![2, 1; 1, 2]`.
+* {forward}`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det_of_even`: even unimodular
+  forms of the same rank are isometric exactly when the product of their Gram determinants is a
+  square.
+* {forward}`LinearMap.BilinForm.IsSymm.equivalent_of_sub_mem_maximalIdeal_of_even`: even unimodular
+  forms which agree up to a linear map modulo $`\mathfrak{m}`, and on the diagonal modulo
+  $`2\mathfrak{m}`, are isometric.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_of_equivalent_of_even`: a
+  dyadic Jordan constituent of type II whose neighbours are of type II is unique up to isometry.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_iff_forall_equivalent_restrict_of_even`:
+  forms with a dyadic Jordan splitting all of whose constituents are of type II are isometric
+  exactly when their constituents of each index are.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93, for unimodular lattices over dyadic
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93, for unimodular lattices over dyadic
   local rings, and 93:28 for the classification of lattices over unramified dyadic local rings.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8, for integral forms over `ℤ_2`.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7, for
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8, for integral forms over $`\mathbb{Z}_2`.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7, for
   the trains of a 2-adic symbol: a constituent of type II between constituents of type II forms a
   train by itself, so its sign is an invariant.
 -/
@@ -77,7 +85,7 @@ section Blocks
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {B : BilinForm R M}
 
-/-- The Gram matrix of a pair `e, f` with `B e f = 1`. -/
+/-- The Gram matrix of a pair $`e, f` with {lean}`B e f = 1`. -/
 private theorem IsSymm.apply_pair_eq (hB : B.IsSymm) {e f : M} {p q : R} (he : B e e = p)
     (hef : B e f = 1) (hf : B f f = q) :
     ∀ i j, B (![e, f] i) (![e, f] j) = !![p, 1; 1, q] i j := by
@@ -94,8 +102,9 @@ section Binary
 
 variable {B : BilinForm R M}
 
-/-- **The isotropic binary case.** If `B e₀ f₀ = 1`, `B e₀ e₀ = 2a` with `a` in the maximal ideal
-and `B f₀ f₀ = 2c`, then `B` has a hyperbolic pair. Hensel's lemma solves `c t² + t + a = 0`. -/
+/-- *The isotropic binary case.* If {lean}`B e₀ f₀ = 1`, $`B e_0 e_0 = 2a` with {lean}`a` in the
+maximal ideal and $`B f_0 f_0 = 2c`, then {lean}`B` has a hyperbolic pair. Hensel's lemma solves
+$`c t^2 + t + a = 0`. -/
 private theorem IsSymm.exists_hyperbolic_of_mem_maximalIdeal (hB : B.IsSymm) {e₀ f₀ : M}
     {a c : R} (h₁ : B e₀ f₀ = 1) (ha : B e₀ e₀ = 2 * a) (hc : B f₀ f₀ = 2 * c)
     (ham : a ∈ maximalIdeal R) :
@@ -119,9 +128,9 @@ private theorem IsSymm.exists_hyperbolic_of_mem_maximalIdeal (hB : B.IsSymm) {e�
   · simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, hc]
     ring
 
-/-- **The anisotropic binary case.** If `B e₀ f₀ = 1`, `B e₀ e₀ = 2a` and `B f₀ f₀ = 2c` with `a`
-and `c` units, and the residue field has two elements, then `B` has a pair with Gram matrix
-`!![2, 1; 1, 2]`. -/
+/-- *The anisotropic binary case.* If {lean}`B e₀ f₀ = 1`, $`B e_0 e_0 = 2a` and $`B f_0 f_0 = 2c`
+with {lean}`a` and {lean}`c` units, and the residue field has two elements, then {lean}`B` has a
+pair with Gram matrix {lean}`!![2, 1; 1, 2]`. -/
 private theorem IsSymm.exists_two_one_one_two_of_isUnit (hR : Nat.card (ResidueField R) = 2)
     (hB : B.IsSymm) {e₀ f₀ : M} {a c : R} (h₁ : B e₀ f₀ = 1) (ha : B e₀ e₀ = 2 * a)
     (hc : B f₀ f₀ = 2 * c) (hau : IsUnit a) (hcu : IsUnit c) :
@@ -174,10 +183,10 @@ private theorem IsSymm.exists_two_one_one_two_of_isUnit (hR : Nat.card (ResidueF
       hwu, hww]
     linear_combination 2 * hr
 
-/-- **Binary even unimodular forms in residue characteristic two.** Over a Henselian local ring
-whose residue field has two elements, let `B` be a symmetric form with every `B x x` divisible by
-`2`. If `B x y` is a unit, then `B` has a pair `e, f` with `B e f = 1` whose Gram matrix is either
-the hyperbolic plane `!![0, 1; 1, 0]` or `!![2, 1; 1, 2]`. -/
+/-- *Binary even unimodular forms in residue characteristic two.* Over a Henselian local ring whose
+residue field has two elements, let {lean}`B` be a symmetric form with every {lean}`B x x` divisible
+by $`2`. If {lean}`B x y` is a unit, then {lean}`B` has a pair $`e, f` with $`B(e, f) = 1` whose
+Gram matrix is either the hyperbolic plane {lean}`!![0, 1; 1, 0]` or {lean}`!![2, 1; 1, 2]`. -/
 theorem IsSymm.exists_hyperbolic_or_exists_two_one_one_two (hR : Nat.card (ResidueField R) = 2)
     (hB : B.IsSymm) (heven : ∀ x, 2 ∣ B x x) {x y : M} (hxy : IsUnit (B x y)) :
     ∃ e f : M, B e f = 1 ∧ (B e e = 0 ∧ B f f = 0 ∨ B e e = 2 ∧ B f f = 2) := by
@@ -195,8 +204,8 @@ theorem IsSymm.exists_hyperbolic_or_exists_two_one_one_two (hR : Nat.card (Resid
     (notMem_maximalIdeal.mp ham) (notMem_maximalIdeal.mp hcm)
   exact ⟨e, f, h.1, Or.inr h.2⟩
 
-/-- **Two orthogonal copies of `!![2, 1; 1, 2]` contain a hyperbolic pair.** If `t² + t = -2`,
-then `e₁ + t e₂ + f₂` is isotropic and pairs to `1` with `f₁`. -/
+/-- *Two orthogonal copies of {lean}`!![2, 1; 1, 2]` contain a hyperbolic pair.* If $`t^2 + t = -2`,
+then $`e_1 + t e_2 + f_2` is isotropic and pairs to $`1` with {lean}`f₁`. -/
 private theorem IsSymm.exists_hyperbolic_of_two_one_one_two (h2 : (2 : R) ∈ maximalIdeal R)
     (hB : B.IsSymm) {e₁ f₁ e₂ f₂ : M} (h₁ : B e₁ f₁ = 1) (he₁ : B e₁ e₁ = 2)
     (hf₁ : B f₁ f₁ = 2) (h₂ : B e₂ f₂ = 1) (he₂ : B e₂ e₂ = 2) (hf₂ : B f₂ f₂ = 2)
@@ -221,9 +230,10 @@ section Classification
 
 variable {B : BilinForm R M} {C : BilinForm R N}
 
-/-- **Mixed binary blocks.** In rank two, let even unimodular forms `B` and `C` have pairs with
-Gram matrices `!![p, 1; 1, p]` and `!![q, 1; 1, q]` such that `(p * p - 1) * (q * q - 1) = -3`. If
-the product of their Gram determinants is a square, then `-3` is a square. -/
+/-- *Mixed binary blocks.* In rank two, let even unimodular forms {lean}`B` and {name}`C` have pairs
+with Gram matrices {lean}`!![p, 1; 1, p]` and {lean}`!![q, 1; 1, q]` such that
+$`(p \cdot p - 1) \cdot (q \cdot q - 1) = -3`. If the product of their Gram determinants is a
+square, then $`-3` is a square. -/
 private theorem isSquare_neg_three_of_apply_pair_eq (hR : Nat.card (ResidueField R) = 2)
     (hB : B.IsSymm) (hC : C.IsSymm) (b : Basis (Fin 2) R M) (c : Basis (Fin 2) R N)
     (hsq : IsSquare ((B.toMatrix b).det * (C.toMatrix c).det)) {p q : R}
@@ -245,11 +255,11 @@ private theorem isSquare_neg_three_of_apply_pair_eq (hR : Nat.card (ResidueField
   simp [Matrix.det_fin_two_of, ← hpq]
   ring
 
-/-- **Equal binary blocks.** Let `B` and `C` be symmetric forms with unit Gram determinants in
-bases of size `m + 2`, whose product of determinants is a square, having pairs with the same Gram
-matrix `!![p, 1; 1, p]`, where `p * p - 1` is a unit. If the restrictions to the orthogonal
-complements of the pairs are isometric whenever their Gram determinants in bases of size `m` are
-units with square product, then `B` and `C` are isometric. -/
+/-- *Equal binary blocks.* Let {lean}`B` and {name}`C` be symmetric forms with unit Gram
+determinants in bases of size $`m + 2`, whose product of determinants is a square, having pairs with
+the same Gram matrix {lean}`!![p, 1; 1, p]`, where $`p \cdot p - 1` is a unit. If the restrictions
+to the orthogonal complements of the pairs are isometric whenever their Gram determinants in bases
+of size {lean}`m` are units with square product, then {lean}`B` and {name}`C` are isometric. -/
 private theorem equivalent_of_apply_pair_eq (hB : B.IsSymm) (hC : C.IsSymm) {m : ℕ}
     (b : Basis (Fin (m + 2)) R M) (c : Basis (Fin (m + 2)) R N) {p : R} (hp : IsUnit (p * p - 1))
     (hBdet : IsUnit (B.toMatrix b).det) (hCdet : IsUnit (C.toMatrix c).det)
@@ -284,9 +294,10 @@ private theorem equivalent_of_apply_pair_eq (hB : B.IsSymm) (hC : C.IsSymm) {m :
     convert hsq using 1
     ring
 
-/-- **A binary block of an even unimodular form.** If `M` has a basis of size `m + 2` in which the
-Gram determinant of `B` is a unit, then `B` has a pair with Gram matrix `!![0, 1; 1, 0]`, or
-`m = 0` and `B` has a pair with Gram matrix `!![2, 1; 1, 2]`. -/
+/-- *A binary block of an even unimodular form.* If {lean}`M` has a basis of size $`m + 2` in which
+the Gram determinant of {lean}`B` is a unit, then {lean}`B` has a pair with Gram matrix
+{lean}`!![0, 1; 1, 0]`, or $`m = 0` and {lean}`B` has a pair with Gram matrix
+{lean}`!![2, 1; 1, 2]`. -/
 private theorem IsSymm.exists_pair_of_even (hR : Nat.card (ResidueField R) = 2) (hB : B.IsSymm)
     (heven : ∀ x, 2 ∣ B x x) {m : ℕ} (b : Basis (Fin (m + 2)) R M)
     (hdet : IsUnit (B.toMatrix b).det) :
@@ -377,10 +388,10 @@ private theorem equivalent_of_isSquare_det_mul_det_of_even (hR : Nat.card (Resid
       (p := 2) (q := 0) (by ring) hB₁ hC₁ heB hfB heC hfC) h3
   · exact key 2 h3v heB hfB heC hfC
 
-/-- **Classification of even unimodular forms in residue characteristic two.** Let `R` be a
-Henselian local ring whose residue field has two elements and in which `-3` is not a square, for
-instance `ℤ_[2]`. Two symmetric forms with every `B x x` divisible by `2` and with unit Gram
-determinants in bases of the same size are isometric exactly when the product of those
+/-- *Classification of even unimodular forms in residue characteristic two.* Let {lean}`R` be a
+Henselian local ring whose residue field has two elements and in which $`-3` is not a square, for
+instance $`\mathbb{Z}_2`. Two symmetric forms with every $`B(x, x)` divisible by $`2` and with unit
+Gram determinants in bases of the same size are isometric exactly when the product of those
 determinants is a square. -/
 theorem IsSymm.equivalent_iff_isSquare_det_mul_det_of_even (hR : Nat.card (ResidueField R) = 2)
     (h3 : ¬ IsSquare (-3 : R)) (hB : B.IsSymm) (hC : C.IsSymm) (hBeven : ∀ x, 2 ∣ B x x)
@@ -395,10 +406,10 @@ end Classification
 
 section Reduction
 
-/-- **An exact binary block near an approximate one.** Over a Henselian local ring whose residue
-field has two elements, let `q` be `0` or `1`. If `B e₀ f₀ ≡ 1` modulo `𝔪` and
-`B e₀ e₀ ≡ B f₀ f₀ ≡ 2q` modulo `2𝔪`, then the span of `e₀` and `f₀` contains a pair with Gram
-matrix exactly `!![2q, 1; 1, 2q]`. -/
+/-- *An exact binary block near an approximate one.* Over a Henselian local ring whose residue field
+has two elements, let {lean}`q` be $`0` or $`1`. If $`B e_0 f_0 \equiv 1` modulo $`\mathfrak{m}` and
+$`B e_0 e_0 \equiv B f_0 f_0 \equiv 2q` modulo $`2\mathfrak{m}`, then the span of {lean}`e₀` and
+{lean}`f₀` contains a pair with Gram matrix exactly {lean}`!![2 * q, 1; 1, 2 * q]`. -/
 private theorem IsSymm.exists_pair_mem_span_of_sub_mem (hR : Nat.card (ResidueField R) = 2)
     {B : BilinForm R M} (hB : B.IsSymm) {e₀ f₀ : M} {q : R} (hq : q = 0 ∨ q = 1)
     (h₁ : B e₀ f₀ - 1 ∈ maximalIdeal R)
@@ -439,12 +450,14 @@ private theorem IsSymm.exists_pair_mem_span_of_sub_mem (hR : Nat.card (ResidueFi
     exact ⟨e, e.property, f, f.property, by simpa using h.1, by simpa using h.2.1,
         by simpa using h.2.2⟩
 
-/-- **Projecting away from a binary block.** Let `C` be symmetric, let `φ` carry a form `C'` to `C`
-modulo `𝔪`, and the self-pairings modulo `2𝔪`, and let `e, f` in the span of `φ e'` and `φ f'` have
-Gram matrix `!![2q, 1; 1, 2q]` for `C`. Let `T` be orthogonal to `e, f` for `C`, and `T'` orthogonal
-to `e', f'` for `C'`. Then a map `ψ : T' → T` agreeing with `φ` modulo the span of `e` and `f` still
-carries `C'` to `C` modulo `𝔪`, and the self-pairings modulo `2𝔪`: the discarded component of each
-`φ x` has coordinates in `𝔪`. -/
+/-- *Projecting away from a binary block.* Let {name}`C` be symmetric, let {lean}`φ` carry a form
+{lean}`C'` to {name}`C` modulo $`\mathfrak{m}`, and the self-pairings modulo $`2\mathfrak{m}`, and
+let $`e, f` in the span of {lean}`φ e'` and {lean}`φ f'` have Gram matrix
+{lean}`!![2 * q, 1; 1, 2 * q]` for {name}`C`. Let {lean}`T` be orthogonal to $`e, f` for {name}`C`,
+and {lean}`T'` orthogonal to $`e', f'` for {lean}`C'`. Then a map $`\psi : T' \to T` agreeing with
+{lean}`φ` modulo the span of {lean}`e` and {lean}`f` still carries {lean}`C'` to {name}`C` modulo
+$`\mathfrak{m}`, and the self-pairings modulo $`2\mathfrak{m}`: the discarded component of each
+$`\varphi x` has coordinates in $`\mathfrak{m}`. -/
 private theorem IsSymm.sub_mem_restrict_of_sub_mem_span_pair (h2 : (2 : R) ∈ maximalIdeal R)
     {C : BilinForm R M} {C' : BilinForm R N} (hC : C.IsSymm) {φ : N →ₗ[R] M}
     (hφ : ∀ x y, C' x y - C (φ x) (φ y) ∈ maximalIdeal R)
@@ -508,7 +521,8 @@ private theorem IsSymm.sub_mem_restrict_of_sub_mem_span_pair (h2 : (2 : R) ∈ m
     exact (maximalIdeal R).add_mem ((maximalIdeal R).mul_mem_right _ hα)
       ((maximalIdeal R).mul_mem_right _ ((maximalIdeal R).mul_mem_right _ hβ))
 
-/-- The inductive core of `LinearMap.BilinForm.IsSymm.equivalent_of_sub_mem_maximalIdeal_of_even`.
+/-- The inductive core of
+{forward}`LinearMap.BilinForm.IsSymm.equivalent_of_sub_mem_maximalIdeal_of_even`.
 -/
 private theorem equivalent_of_sub_mem_maximalIdeal_of_even_aux (hR : Nat.card (ResidueField R) = 2)
     (n : ℕ) :
@@ -573,16 +587,18 @@ private theorem equivalent_of_sub_mem_maximalIdeal_of_even_aux (hR : Nat.card (R
   · rw [hdetT'] at hdet'
     exact isUnit_of_mul_isUnit_right (isUnit_of_mul_isUnit_right hdet')
 
-/-- **An even unimodular form is determined by its reduction.** Let `R` be a Henselian local ring
-whose residue field has two elements, for instance `ℤ_[2]`, and let `C` and `C'` be symmetric forms
-with unit Gram determinants in bases of the same size, with every `C x x` divisible by `2`. If a
-linear map `φ` carries `C'` to `C` modulo `𝔪`, and the self-pairings modulo `2𝔪`, that is
-`C' x y - C (φ x) (φ y) ∈ 𝔪` and `C' x x - C (φ x) (φ x) ∈ 2𝔪` for all `x` and `y`, then `C` and
-`C'` are isometric. Thus `C` is determined by its reduction modulo `𝔪` together with its
-self-pairings modulo `2𝔪`; when `2` is a non-zero-divisor, as in `ℤ_[2]`, these amount to the
-residue of the quadratic form `x ↦ C x x / 2`.
-The condition on the diagonal cannot be dropped: `!![0, 1; 1, 0]` and `!![2, 1; 1, 2]` agree modulo
-`2`, but they are not isometric over `ℤ_[2]`. -/
+/-- *An even unimodular form is determined by its reduction.* Let {lean}`R` be a Henselian local
+ring whose residue field has two elements, for instance $`\mathbb{Z}_2`, and let {name}`C` and
+{lean}`C'` be symmetric forms with unit Gram determinants in bases of the same size, with every
+$`C(x, x)` divisible by $`2`. If a linear map {lean}`φ` carries {lean}`C'` to {name}`C` modulo
+$`\mathfrak{m}`, and the self-pairings modulo $`2\mathfrak{m}`, that is
+$`C'(x, y) - C(\varphi(x), \varphi(y)) \in \mathfrak{m}` and
+$`C'(x, x) - C(\varphi(x), \varphi(x)) \in 2\mathfrak{m}` for all $`x` and $`y`, then {name}`C` and
+{lean}`C'` are isometric. Thus {name}`C` is determined by its reduction modulo $`\mathfrak{m}`
+together with its self-pairings modulo $`2\mathfrak{m}`; when $`2` is a non-zero-divisor, as in
+$`\mathbb{Z}_2`, these amount to the residue of the quadratic form $`x \mapsto C x x / 2`. The
+condition on the diagonal cannot be dropped: {lean}`!![0, 1; 1, 0]` and {lean}`!![2, 1; 1, 2]` agree
+modulo $`2`, but they are not isometric over $`\mathbb{Z}_2`. -/
 theorem IsSymm.equivalent_of_sub_mem_maximalIdeal_of_even (hR : Nat.card (ResidueField R) = 2)
     {C : BilinForm R M} {C' : BilinForm R N} (hC : C.IsSymm) (hC' : C'.IsSymm)
     (heven : ∀ x, 2 ∣ C x x) {n : ℕ} (b : Basis (Fin n) R M) (b' : Basis (Fin n) R N)
@@ -599,18 +615,21 @@ section JordanSplitting
 variable [IsDomain R] {B : BilinForm R M} {B' : BilinForm R N} {S : ℕ → Submodule R M}
   {S' : ℕ → Submodule R N}
 
-/-- **Dyadic Jordan constituents of type II between constituents of type II are unique.** Let `R`
-be a Henselian local domain whose residue field has two elements and in which `2 ≠ 0`, for instance
-`ℤ_[2]`. Let `B` be a symmetric form on a finite free module, isometric to a form `B'`, and let `S`
-and `S'` be Jordan splittings of `B` and `B'` with respect to `2`. Suppose that the constituent
-`S j` is even at its own scale (of type II), and so are its neighbours `S (j - 1)` and `S (j + 1)`;
-the condition on `S (j - 1)` is vacuous for `j = 0`, and zero constituents are of type II. Then the
-constituents `S j` and `S' j` are isometric.
+/-- *Dyadic Jordan constituents of type II between constituents of type II are unique.* Let
+{lean}`R` be a Henselian local domain whose residue field has two elements and in which $`2 \ne 0`,
+for instance $`\mathbb{Z}_2`. Let {lean}`B` be a symmetric form on a finite free module, isometric
+to a form {lean}`B'`, and let {lean}`S` and {lean}`S'` be Jordan splittings of {lean}`B` and
+{lean}`B'` with respect to $`2`. Suppose that the constituent {lean}`S j` is even at its own scale
+(of type II), and so are its neighbours {lean}`S (j - 1)` and {lean}`S (j + 1)`; the condition on
+{lean}`S (j - 1)` is vacuous for $`j = 0`, and zero constituents are of type II. Then the
+constituents {lean}`S j` and {lean}`S' j` are isometric.
 
-Without the condition on the neighbours, constituents of type II are not unique: over `ℤ_[2]` the
-forms `!![0, 1; 1, 0] ⊥ ⟨2⟩` and `!![2, 1; 1, 2] ⊥ ⟨-6⟩` are isometric, while their constituents
-`!![0, 1; 1, 0]` and `!![2, 1; 1, 2]` of index `0`, both of type II, are not: the ratio `-3` of
-their determinants is not a square. Here the neighbour `⟨2⟩` is of type I. -/
+Without the condition on the neighbours, constituents of type II are not unique: over
+$`\mathbb{Z}_2` the forms $`\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \perp \langle 2 \rangle`
+and $`\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} \perp \langle -6 \rangle` are isometric, while
+their constituents {lean}`!![0, 1; 1, 0]` and {lean}`!![2, 1; 1, 2]` of index $`0`, both of type II,
+are not: the ratio $`-3` of their determinants is not a square. Here the neighbour
+$`\langle2\rangle` is of type I. -/
 theorem IsJordanSplitting.equivalent_restrict_of_equivalent_of_even
     (hR : Nat.card (ResidueField R) = 2) (h20 : (2 : R) ≠ 0) [Module.Free R M] [Module.Finite R M]
     (hS : B.IsJordanSplitting 2 S) (hS' : B'.IsJordanSplitting 2 S') (hB : B.IsSymm)
@@ -631,13 +650,14 @@ theorem IsJordanSplitting.equivalent_restrict_of_equivalent_of_even
     rw [hc]
     exact Ideal.mem_span_singleton_mul.mpr ⟨2 * c, (maximalIdeal R).mul_mem_right c h2, by ring⟩
 
-/-- **Classification of dyadic forms whose Jordan constituents are all of type II.** Let `R` be a
-Henselian local domain whose residue field has two elements and in which `2 ≠ 0`, for instance
-`ℤ_[2]`, and let `B` be a symmetric form on a finite free module with a Jordan splitting `S` with
-respect to `2` in which every constituent is even at its own scale. Then `B` is isometric to a form
-`B'` with a Jordan splitting `S'` exactly when their constituents of each index are isometric. Over
-`ℤ_[2]` the constituents are classified by their rank and determinant square class
-(`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det_of_even`). -/
+/-- *Classification of dyadic forms whose Jordan constituents are all of type II.* Let {lean}`R` be
+a Henselian local domain whose residue field has two elements and in which $`2 \ne 0`, for instance
+$`\mathbb{Z}_2`, and let {lean}`B` be a symmetric form on a finite free module with a Jordan
+splitting {lean}`S` with respect to $`2` in which every constituent is even at its own scale. Then
+{lean}`B` is isometric to a form {lean}`B'` with a Jordan splitting {lean}`S'` exactly when their
+constituents of each index are isometric. Over $`\mathbb{Z}_2` the constituents are classified by
+their rank and determinant square class
+({name}`LinearMap.BilinForm.IsSymm.equivalent_iff_isSquare_det_mul_det_of_even`). -/
 theorem IsJordanSplitting.equivalent_iff_forall_equivalent_restrict_of_even
     (hR : Nat.card (ResidueField R) = 2) (h20 : (2 : R) ≠ 0) [Module.Free R M] [Module.Finite R M]
     (hS : B.IsJordanSplitting 2 S) (hS' : B'.IsJordanSplitting 2 S') (hB : B.IsSymm)

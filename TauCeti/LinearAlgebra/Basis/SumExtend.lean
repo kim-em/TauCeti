@@ -8,13 +8,16 @@ module
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.Dimension.Finite
 
+set_option doc.verso true
+
 /-!
 # Completing linearly independent families
 
-`Module.Basis.sumExtend hs` completes a linearly independent family `v` to a basis indexed by
-`ι ⊕ sumExtendIndex hs`. This file records that the basis restricts to `v` on the left summand, so
-that users need not unfold the construction. An independent family can also be completed using
-only new vectors from a prescribed set that spans together with the original vectors.
+{name}`Module.Basis.sumExtend` applied to $`hs` completes a linearly independent family $`v` to a
+basis indexed by $`\iota \oplus \operatorname{sumExtendIndex}(hs)`. This file records that the basis
+restricts to $`v` on the left summand, so that users need not unfold the construction. An
+independent family can also be completed using only new vectors from a prescribed set that spans
+together with the original vectors.
 -/
 
 public section
@@ -23,7 +26,8 @@ namespace Module.Basis
 
 variable {ι K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V] {v : ι → V}
 
-/-- The extended basis `Module.Basis.sumExtend hs` agrees with `v` on the left summand. -/
+/-- The extended basis {lean}`Module.Basis.sumExtend hs` agrees with {lean}`v` on the left summand.
+-/
 @[simp]
 theorem sumExtend_apply_inl (hs : LinearIndependent K v) (i : ι) :
     sumExtend hs (.inl i) = v i := by

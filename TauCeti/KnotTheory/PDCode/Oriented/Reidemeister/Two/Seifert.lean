@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.PDCode.Oriented.ClaspInsertion
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Seifert
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seifert circles under the second Reidemeister move
@@ -14,46 +17,47 @@ public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Seifert
 Vogel's algorithm turns an oriented link diagram into a closed braid by second Reidemeister moves
 between arcs of different Seifert circles, and the number of strands of the resulting braid is the
 number of Seifert circles of the diagram. This file computes how the oriented clasp insertion
-`TauCeti.OrientedPDCode.insertClasp`, the oriented second Reidemeister move between two arcs,
+{name}`TauCeti.OrientedPDCode.insertClasp`, the oriented second Reidemeister move between two arcs,
 changes the number of Seifert circles.
 
-Let the clasp be inserted into the arc ending at the half-edge `p` and the arc ending at `q`. Both
-new crossings get the same Seifert smoothing, selected by the parity of the orientations of `p` and
-`q`. In terms of states, the Seifert state at the first new crossing compares that parity with the
-over-pair indicator of the clasp (`TauCeti.OrientedPDCode.seifertState_insertClasp_castSucc_last`),
-and the second new crossing, of the opposite sign, gets the opposite state
-(`TauCeti.OrientedPDCode.seifertState_insertClasp_last`).
+Let the clasp be inserted into the arc ending at the half-edge $`p` and the arc ending at $`q`. Both
+new crossings get the same Seifert smoothing, selected by the parity of the orientations of $`p` and
+$`q`. In terms of states, the Seifert state at the first new crossing compares that parity with the
+over-pair indicator of the clasp
+({forward}`TauCeti.OrientedPDCode.seifertState_insertClasp_castSucc_last`), and the second new
+crossing, of the opposite sign, gets the opposite state
+({forward}`TauCeti.OrientedPDCode.seifertState_insertClasp_last`).
 
-* If `p` and `q` have the same orientation, the two arcs run through the clasp in parallel, and
+* If $`p` and $`q` have the same orientation, the two arcs run through the clasp in parallel, and
   the Seifert smoothing of the clasp gives back the two arcs: the Seifert circles are unchanged in
-  number (`TauCeti.OrientedPDCode.card_seifertCircle_insertClasp_of_orientation_eq`).
+  number ({forward}`TauCeti.OrientedPDCode.card_seifertCircle_insertClasp_of_orientation_eq`).
 * If they have opposite orientations, the arcs run through the clasp antiparallel. The Seifert
-  smoothing then cuts off a small circle inside the clasp, and reconnects the cut arcs, `p` to `q`
+  smoothing then cuts off a small circle inside the clasp, and reconnects the cut arcs, $`p` to $`q`
   and the other end of one to the other end of the other. Read as two transpositions of the
-  Seifert traversal (`TauCeti.PerfectMatching.reconnect_val_eq_mul_swap_mul_swap`), this
+  Seifert traversal ({name}`TauCeti.PerfectMatching.reconnect_val_eq_mul_swap_mul_swap`), this
   reconnection merges the Seifert circles through the two arcs when they are different, and splits
   their common circle in two otherwise.
 
 So the number of Seifert circles is unchanged, unless the two arcs are antiparallel on one Seifert
-circle, when it goes up by two (`TauCeti.OrientedPDCode.card_seifertCircle_insertClasp`). In
-particular a clasp between arcs of two different Seifert circles, as in a move of Vogel's
+circle, when it goes up by two ({forward}`TauCeti.OrientedPDCode.card_seifertCircle_insertClasp`).
+In particular a clasp between arcs of two different Seifert circles, as in a move of Vogel's
 algorithm, keeps the number of Seifert circles
-(`TauCeti.OrientedPDCode.card_seifertCircle_insertClasp_of_mk_ne`).
+({forward}`TauCeti.OrientedPDCode.card_seifertCircle_insertClasp_of_mk_ne`).
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.card_seifertCircle_insertClasp`: the number of Seifert circles after the
-  oriented clasp insertion.
-* `TauCeti.OrientedPDCode.card_seifertCircle_insertClasp_of_orientation_eq`: a parallel clasp
-  keeps the number of Seifert circles.
-* `TauCeti.OrientedPDCode.card_seifertCircle_insertClasp_of_mk_ne`: a clasp between two different
-  Seifert circles keeps their number.
+* {forward}`TauCeti.OrientedPDCode.card_seifertCircle_insertClasp`: the number of Seifert circles
+  after the oriented clasp insertion.
+* {forward}`TauCeti.OrientedPDCode.card_seifertCircle_insertClasp_of_orientation_eq`: a parallel
+  clasp keeps the number of Seifert circles.
+* {forward}`TauCeti.OrientedPDCode.card_seifertCircle_insertClasp_of_mk_ne`: a clasp between two
+  different Seifert circles keeps their number.
 
 ## References
 
-* P. Vogel, *Representation of links by braids: a new algorithm*, Comment. Math. Helv. 65 (1990),
+* P. Vogel, _Representation of links by braids: a new algorithm_, Comment. Math. Helv. 65 (1990),
   104-113.
-* S. Yamada, *The minimal number of Seifert circles equals the braid index of a link*, Invent.
+* S. Yamada, _The minimal number of Seifert circles equals the braid index of a link_, Invent.
   Math. 89 (1987), 347-356.
 -/
 
@@ -79,8 +83,8 @@ theorem seifertState_insertClasp_castSucc_castSucc (i : Fin n) :
     crossingSign_insertClasp_castSucc_castSucc]
 
 /-- At the first new crossing, the Seifert state of the oriented clasp insertion selects the
-`A`-smoothing exactly when the parity of the orientations of `p` and `q` is the over-pair
-indicator `b`. -/
+$`A`-smoothing exactly when the parity of the orientations of {lean}`p` and {lean}`q` is the
+over-pair indicator {lean}`b`. -/
 @[simp]
 theorem seifertState_insertClasp_castSucc_last :
     (D.insertClasp p q b hqp hqe).seifertState (Fin.last n).castSucc =
@@ -100,9 +104,9 @@ theorem seifertState_insertClasp_last :
 
 /-! ### Counting the Seifert circles -/
 
-/-- Off the orientation of `p`, the Seifert traversal agrees with the traversal after the
-transposition of `p` with the other end of the arc ending at `q`, which has the orientation of `p`
-when `p` and `q` have opposite orientations. -/
+/-- Off the orientation of {lean}`p`, the Seifert traversal agrees with the traversal after the
+transposition of {lean}`p` with the other end of the arc ending at {lean}`q`, which has the
+orientation of {lean}`p` when {lean}`p` and {lean}`q` have opposite orientations. -/
 private theorem pow_mul_swap_apply_of_orientation_ne (hpq : D.orientation p ≠ D.orientation q)
     {x : Fin (4 * n)} (hx : D.orientation x ≠ D.orientation p) (k : ℕ) :
     ((D.statePerm D.seifertState * swap p (D.edgePair.val q)) ^ k) x =
@@ -122,8 +126,8 @@ private theorem pow_mul_swap_apply_of_orientation_ne (hpq : D.orientation p ≠ 
     rw [pow_succ', Perm.mul_apply, ih, pow_succ', Perm.mul_apply, Perm.mul_apply,
       swap_apply_of_ne_of_ne hne₁ hne₂]
 
-/-- The transposition of `p` with the other end of the arc ending at `q` does not change which
-half-edges of the other orientation lie on one directed orbit of the Seifert traversal. -/
+/-- The transposition of {lean}`p` with the other end of the arc ending at {lean}`q` does not change
+which half-edges of the other orientation lie on one directed orbit of the Seifert traversal. -/
 private theorem sameCycle_mul_swap_iff_of_orientation_ne (hpq : D.orientation p ≠ D.orientation q)
     {x y : Fin (4 * n)} (hx : D.orientation x ≠ D.orientation p) :
     (D.statePerm D.seifertState * swap p (D.edgePair.val q)).SameCycle x y ↔
@@ -134,9 +138,10 @@ private theorem sameCycle_mul_swap_iff_of_orientation_ne (hpq : D.orientation p 
   · rw [← D.pow_mul_swap_apply_of_orientation_ne p q hpq hx]
     exact Perm.sameCycle_pow_right.2 (SameCycle.refl _ x)
 
-/-- For `p` and `q` of opposite orientations, `p` and `q` lie on one Seifert circle exactly when
-`p` and the other end of the arc ending at `q` lie on one directed orbit of the Seifert traversal,
-and exactly when `q` and the other end of the arc ending at `p` do. -/
+/-- For {lean}`p` and {lean}`q` of opposite orientations, {lean}`p` and {lean}`q` lie on one Seifert
+circle exactly when {lean}`p` and the other end of the arc ending at {lean}`q` lie on one directed
+orbit of the Seifert traversal, and exactly when {lean}`q` and the other end of the arc ending at
+{lean}`p` do. -/
 private theorem mk_eq_mk_iff_of_orientation_ne (hpq : D.orientation p ≠ D.orientation q) :
     ((⟦p⟧ : D.CrossingCircle D.seifertState) = ⟦q⟧ ↔
       (D.statePerm D.seifertState).SameCycle p (D.edgePair.val q)) ∧
@@ -153,9 +158,10 @@ private theorem mk_eq_mk_iff_of_orientation_ne (hpq : D.orientation p ≠ D.orie
   · rw [← D.seifertCircle_mk_eq_mk_iff_sameCycle hq, CrossingCircle.mk_edgePair, eq_comm]
 
 include hqe in
-/-- **Directed Seifert orbits after reconnecting antiparallel arcs.** For `p` and `q` of opposite
-orientations, reconnecting the arcs ending at `p` and at `q` in the Seifert traversal adds two
-directed orbits when they lie on one Seifert circle, and removes two otherwise. -/
+/-- *Directed Seifert orbits after reconnecting antiparallel arcs.* For {lean}`p` and {lean}`q` of
+opposite orientations, reconnecting the arcs ending at {lean}`p` and at {lean}`q` in the Seifert
+traversal adds two directed orbits when they lie on one Seifert circle, and removes two otherwise.
+-/
 private theorem orbitCount_reconnect_of_orientation_ne (hpq : D.orientation p ≠ D.orientation q) :
     orbitCount (D.smoothingTurn (D.smoothingChoice D.seifertState) *
         (D.edgePair.reconnect p q).val) + 2 =
@@ -176,9 +182,9 @@ private theorem orbitCount_reconnect_of_orientation_ne (hpq : D.orientation p �
       (mt (D.sameCycle_mul_swap_iff_of_orientation_ne p q hpq hqp').1 (mt h₂.2 h))
     omega
 
-/-- **Seifert circles under the second Reidemeister move.** The oriented clasp insertion into the
-arcs ending at `p` and at `q` keeps the number of Seifert circles, unless `p` and `q` have opposite
-orientations and lie on one Seifert circle, when it adds two. -/
+/-- *Seifert circles under the second Reidemeister move.* The oriented clasp insertion into the arcs
+ending at {lean}`p` and at {lean}`q` keeps the number of Seifert circles, unless {lean}`p` and
+{lean}`q` have opposite orientations and lie on one Seifert circle, when it adds two. -/
 theorem card_seifertCircle_insertClasp :
     Fintype.card (D.insertClasp p q b hqp hqe).SeifertCircle =
       Fintype.card D.SeifertCircle +
@@ -205,14 +211,14 @@ theorem card_seifertCircle_insertClasp :
       Bool.true_eq_false, and_self, ↓reduceIte] <;>
     split_ifs at ho ⊢ <;> omega
 
-/-- **A parallel clasp keeps the number of Seifert circles**: the oriented clasp insertion into
+/-- *A parallel clasp keeps the number of Seifert circles*: the oriented clasp insertion into
 arcs ending at half-edges of the same orientation. -/
 theorem card_seifertCircle_insertClasp_of_orientation_eq (h : D.orientation p = D.orientation q) :
     Fintype.card (D.insertClasp p q b hqp hqe).SeifertCircle = Fintype.card D.SeifertCircle := by
   rw [card_seifertCircle_insertClasp]
   simp [h]
 
-/-- **A clasp between two different Seifert circles keeps the number of Seifert circles**, whatever
+/-- *A clasp between two different Seifert circles keeps the number of Seifert circles*, whatever
 the orientations of its arcs. This is the count behind Vogel's algorithm, whose moves are such
 clasps. -/
 theorem card_seifertCircle_insertClasp_of_mk_ne

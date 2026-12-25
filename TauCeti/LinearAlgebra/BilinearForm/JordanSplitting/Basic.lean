@@ -24,104 +24,113 @@ import TauCeti.LinearAlgebra.PerfectPairing.Basis
 import TauCeti.LinearAlgebra.SesquilinearForm.TorsionFree
 import TauCeti.LinearAlgebra.Submodule.Compl
 import TauCeti.Order.SupIndep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan splittings over a discrete valuation ring
 
-Let `R` be a discrete valuation ring with uniformizer `π`. A **Jordan splitting** of a bilinear
-form `B` on an `R`-module `M` is a decomposition `M = ⊕_i N_i` into pairwise orthogonal
-submodules such that the restriction of `B` to `N_i` is `π ^ i`-modular: `π ^ i` times a perfect
-pairing (`LinearMap.BilinForm.IsJordanSplitting`). Thus each `N_i` carries the form `π ^ i • C_i`
-for a perfect pairing `C_i`; this is the Jordan decomposition of O'Meara 91C.
+Let $`R` be a discrete valuation ring with uniformizer $`\pi`. A *Jordan splitting* of a bilinear
+form $`B` on an $`R`-module $`M` is a decomposition $`M = \bigoplus_i N_i` into pairwise orthogonal
+submodules such that the restriction of $`B` to $`N_i` is $`\pi^i`-modular: $`\pi^i` times a perfect
+pairing ({forward}`LinearMap.BilinForm.IsJordanSplitting`). Thus each $`N_i` carries the form
+$`\pi^i \cdot C_i` for a perfect pairing $`C_i`; this is the Jordan decomposition of O'Meara 91C.
 
-The main result is that every nondegenerate symmetric bilinear form on a finite module has
-a Jordan splitting (`LinearMap.BilinForm.IsSymm.exists_isJordanSplitting`). The constituents
+The main result is that every nondegenerate symmetric bilinear form on a finite module has a Jordan
+splitting ({forward}`LinearMap.BilinForm.IsSymm.exists_isJordanSplitting`). The constituents
 separate the form into its valuation scales, reducing its analysis to perfect pairings at each
 scale. This decomposition supports the local analysis and classification of integral forms,
-including the dyadic case, for instance `R = ℤ_2`, where constituents need not be diagonalizable.
+including the dyadic case, for instance $`R = \mathbb{Z}_2`, where constituents need not be
+diagonalizable.
 
 A Jordan splitting is not unique, but the ranks of its constituents are invariants of the form
-(`LinearMap.BilinForm.IsJordanSplitting.finrank_eq`), and hence of its isometry class
-(`LinearMap.BilinForm.IsJordanSplitting.finrank_eq_of_equivalent`). This holds over every local
-domain `R` and every nonzero non-unit `π`, in particular at the dyadic prime. The vectors `x` with
-`π ^ j ∣ B x y` for all `y` are, modulo `π M`, exactly the sums of vectors of the constituents of
-index at least `j`. By Nakayama's lemma the sum of these constituents therefore has the same rank
-for any two splittings, and the rank of the `j`-th constituent is a difference of two such ranks.
+({forward}`LinearMap.BilinForm.IsJordanSplitting.finrank_eq`), and hence of its isometry class
+({forward}`LinearMap.BilinForm.IsJordanSplitting.finrank_eq_of_equivalent`). This holds over every
+local domain $`R` and every nonzero non-unit $`\pi`, in particular at the dyadic prime. The vectors
+$`x` with $`\pi^j \mid B x y` for all $`y` are, modulo $`\pi M`, exactly the sums of vectors of the
+constituents of index at least $`j`. By Nakayama's lemma the sum of these constituents therefore has
+the same rank for any two splittings, and the rank of the $`j`-th constituent is a difference of two
+such ranks.
 
-On these vectors `x`, the form `B` agrees modulo `π ^ (j + 1)` with its values on the images under
-a linear retraction of `M` onto the constituent `N j`
-(`LinearMap.BilinForm.IsJordanSplitting.exists_pow_succ_dvd_sub`): the form `π ^ (-j) B` modulo `π`
-factors through the residue form of the unimodular rescaling of `N j`. Comparing two splittings
-through these retractions shows that their unimodular rescalings at each index have the same
-residue forms, which reduces the isometry of their constituents to that of these rescalings
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_of_forall_unimodular`).
-For symmetric forms on finite free modules over a Henselian local domain with finite residue field
-and two invertible, this decides their isometry class
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_of_equivalent` in
-`TauCeti.LinearAlgebra.BilinearForm.Henselian`). Without the Henselian hypothesis it fails: over
-`ℤ` localized at `3`, the rank-one forms `⟨1⟩` and `⟨7⟩` have the same residue form but are not
-isometric.
+On these vectors $`x`, the form $`B` agrees modulo $`\pi^{j + 1}` with its values on the images
+under a linear retraction of $`M` onto the constituent $`N(j)`
+({forward}`LinearMap.BilinForm.IsJordanSplitting.exists_pow_succ_dvd_sub`): the form $`\pi^{-j} B`
+modulo $`\pi` factors through the residue form of the unimodular rescaling of $`N(j)`. Comparing two
+splittings through these retractions shows that their unimodular rescalings at each index have the
+same residue forms, which reduces the isometry of their constituents to that of these rescalings
+({forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_of_forall_unimodular`). For
+symmetric forms on finite free modules over a Henselian local domain with finite residue field and
+two invertible, this decides their isometry class
+({name (scope := "TauCeti.LinearAlgebra.BilinearForm.Henselian")}`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_of_equivalent`
+in {module -checked}`TauCeti.LinearAlgebra.BilinearForm.Henselian`). Without the Henselian
+hypothesis it fails: over $`\mathbb{Z}` localized at $`3`, the rank-one forms $`\langle1\rangle` and
+$`\langle7\rangle` have the same residue form but are not isometric.
 
-When the neighbouring constituents `N (j - 1)` and `N (j + 1)` are even at their own scales, the
-self-pairings `B x x` of these vectors also agree with those of their images under the retraction
-modulo `π ^ (j + 2)`. At `π = 2` this is the extra precision that decides the isometry class of a
-dyadic constituent of type II between constituents of type II
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_of_equivalent_of_even` in
-`TauCeti.LinearAlgebra.BilinearForm.Even.Henselian`).
+When the neighbouring constituents $`N(j - 1)` and $`N(j + 1)` are even at their own scales, the
+self-pairings $`B(x, x)` of these vectors also agree with those of their images under the retraction
+modulo $`\pi^{j + 2}`. At $`\pi = 2` this is the extra precision that decides the isometry class of
+a dyadic constituent of type II between constituents of type II
+({name (scope := "TauCeti.LinearAlgebra.BilinearForm.Even.Henselian")}`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_of_equivalent_of_even`
+in {module -checked}`TauCeti.LinearAlgebra.BilinearForm.Even.Henselian`).
 
 ## Main definitions
 
-* `LinearMap.BilinForm.IsJordanSplitting`: a family `N : ℕ → Submodule R M` is a Jordan splitting
-  of `B` with respect to `π`.
-* `LinearMap.BilinForm.IsJordanSplitting.ranks`: the finitely supported ranks of the
+* {forward}`LinearMap.BilinForm.IsJordanSplitting`: a family
+  $`N \colon \mathbb{N} \to \operatorname{Submodule}(R, M)` is a Jordan splitting of $`B` with
+  respect to $`\pi`.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.ranks`: the finitely supported ranks of the
   constituents of a Jordan splitting.
-* `LinearMap.BilinForm.IsJordanSplitting.constituentForm`: the unimodular rescaling of a
-  constituent, unique when `π` is a non-zero-divisor
-  (`LinearMap.BilinForm.IsJordanSplitting.eq_constituentForm_iff`).
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.constituentForm`: the unimodular rescaling of a
+  constituent, unique when $`\pi` is a non-zero-divisor
+  ({forward}`LinearMap.BilinForm.IsJordanSplitting.eq_constituentForm_iff`).
 
 ## Main results
 
-* `LinearMap.BilinForm.IsJordanSplitting.hasFiniteSupport`,
-  `LinearMap.BilinForm.IsJordanSplitting.finite_support_finrank`: a finitely generated module has
-  only finitely many nonzero Jordan constituents, hence only finitely many of nonzero rank.
-* `LinearMap.BilinForm.IsModular.ranks_isJordanSplitting`: a `π ^ i`-modular form, split as a
-  single constituent, has all its rank at scale `π ^ i`.
-* `LinearMap.BilinForm.IsSymm.exists_isJordanSplitting`: Jordan splittings exist.
-* `LinearMap.BilinForm.IsJordanSplitting.finite_of_finrank_eq`: equal constituent ranks transfer
-  finite generation to a splitting with finite free constituents.
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_of_forall_exists_equivalent_restrict`:
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.hasFiniteSupport`,
+  {forward}`LinearMap.BilinForm.IsJordanSplitting.finite_support_finrank`: a finitely generated
+  module has only finitely many nonzero Jordan constituents, hence only finitely many of nonzero
+  rank.
+* {forward}`LinearMap.BilinForm.IsModular.ranks_isJordanSplitting`: a $`\pi^i`-modular form, split
+  as a single constituent, has all its rank at scale $`\pi^i`.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_isJordanSplitting`: Jordan splittings exist.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.finite_of_finrank_eq`: equal constituent ranks
+  transfer finite generation to a splitting with finite free constituents.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_of_forall_exists_equivalent_restrict`:
   prefixwise matching and equal constituent ranks imply isometry.
-* `LinearMap.BilinForm.IsJordanSplitting.finrank_eq`: any two Jordan splittings have constituents
-  of equal rank.
-* `LinearMap.BilinForm.IsJordanSplitting.finrank_eq_of_equivalent`: the ranks of the constituents
-  are invariants of the isometry class of the form.
-* `LinearMap.BilinForm.IsJordanSplitting.finite`, `LinearMap.BilinForm.IsJordanSplitting.free`:
-  the constituents of a Jordan splitting of a finite module are finite, and over a local ring the
-  constituents of a Jordan splitting of a finite flat module are free.
-* `LinearMap.BilinForm.IsJordanSplitting.finrank_biSup_Iic`: the rank of the sum of the
-  constituents of index at most `j` is the sum of their ranks.
-* `LinearMap.BilinForm.IsJordanSplitting.exists_pow_succ_dvd_sub`: on the vectors pairing into
-  `π ^ j R`, the form is congruent modulo `π ^ (j + 1)` to its pullback along a linear retraction
-  of the module onto the `j`-th constituent, and between neighbours even at their own scales its
-  self-pairings are congruent modulo `π ^ (j + 2)`.
-* `LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_of_forall_unimodular`: through these
-  congruences, the isometry of two constituents of isometric forms reduces to that of their
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.finrank_eq`: any two Jordan splittings have
+  constituents of equal rank.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.finrank_eq_of_equivalent`: the ranks of the
+  constituents are invariants of the isometry class of the form.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.finite`,
+  {forward}`LinearMap.BilinForm.IsJordanSplitting.free`: the constituents of a Jordan splitting of a
+  finite module are finite, and over a local ring the constituents of a Jordan splitting of a finite
+  flat module are free.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.finrank_biSup_Iic`: the rank of the sum of the
+  constituents of index at most $`j` is the sum of their ranks.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.exists_pow_succ_dvd_sub`: on the vectors pairing
+  into $`\pi^j R`, the form is congruent modulo $`\pi^{j + 1}` to its pullback along a linear
+  retraction of the module onto the $`j`-th constituent, and between neighbours even at their own
+  scales its self-pairings are congruent modulo $`\pi^{j + 2}`.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_of_forall_unimodular`: through
+  these congruences, the isometry of two constituents of isometric forms reduces to that of their
   unimodular rescalings.
-* `LinearMap.BilinForm.IsJordanSplitting.isCompl_biSup_Iic_biSup_Ici`: the constituents of index
-  at most `j` and those of index above `j` span complementary submodules.
-* `LinearMap.BilinForm.IsJordanSplitting.pow_succ_dvd_sub_apply_projectionOnto` and
-  `LinearMap.BilinForm.IsJordanSplitting.two_mul_pow_succ_dvd_sub_apply_projectionOnto`: projecting
-  to the constituents of index at most `j` preserves the form modulo `π ^ (j + 1)`, and the
-  self-pairings modulo `2 * π ^ (j + 1)` when `2 ∣ π` and the constituent of index `j + 1` is even
-  at its own scale.
-* `LinearMap.BilinForm.IsJordanSplitting.exists_basis_restrict_biSup_Iic`: the constituents of
-  index at most `j` have a Gram matrix `G` and a symmetric `H` with `G * H = π ^ j • 1`.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.isCompl_biSup_Iic_biSup_Ici`: the constituents of
+  index at most $`j` and those of index above $`j` span complementary submodules.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.pow_succ_dvd_sub_apply_projectionOnto` and
+  {forward}`LinearMap.BilinForm.IsJordanSplitting.two_mul_pow_succ_dvd_sub_apply_projectionOnto`:
+  projecting to the constituents of index at most $`j` preserves the form modulo $`\pi^{j + 1}`, and
+  the self-pairings modulo $`2 \cdot \pi^{j + 1}` when $`2 \mid \pi` and the constituent of index
+  $`j + 1` is even at its own scale.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.exists_basis_restrict_biSup_Iic`: the constituents
+  of index at most $`j` have a Gram matrix $`G` and a symmetric $`H` with
+  $`G \cdot H = \pi^j \cdot 1`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §91C, for Jordan splittings, and 91:9, for
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §91C, for Jordan splittings, and 91:9, for
   the invariance of the ranks of their constituents.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8, Lemma 4.1 and Theorem 4.1.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8, Lemma 4.1 and Theorem 4.1.
 -/
 
 public section
@@ -135,15 +144,15 @@ section Basic
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] {B : BilinForm R M}
 
-/-- A family `N` of submodules is a **Jordan splitting** of `B` with respect to `π` when `M` is
-the internal direct sum of the `N i`, these are pairwise orthogonal, and the restriction of `B`
-to `N i` is `π ^ i`-modular. -/
+/-- A family {lean}`N` of submodules is a *Jordan splitting* of {lean}`B` with respect to {lean}`π`
+when {lean}`M` is the internal direct sum of the $`N(i)`, these are pairwise orthogonal, and the
+restriction of {lean}`B` to $`N(i)` is $`\pi^i`-modular. -/
 structure IsJordanSplitting (B : BilinForm R M) (π : R) (N : ℕ → Submodule R M) : Prop where
   /-- The module is the internal direct sum of the constituents. -/
   isInternal : DirectSum.IsInternal N
   /-- Distinct constituents are orthogonal. -/
   apply_eq_zero : ∀ i j, i ≠ j → ∀ x ∈ N i, ∀ y ∈ N j, B x y = 0
-  /-- The `i`-th constituent is `π ^ i`-modular. -/
+  /-- The {lean}`i`-th constituent is $`\pi^i`-modular. -/
   isModular : ∀ i, (B.restrict (N i)).IsModular (π ^ i)
 
 /-- A Jordan splitting is transported by a linear equivalence, mapping every constituent. -/
@@ -190,8 +199,8 @@ theorem IsJordanSplitting.map_isometryEquiv {M' : Type*} [AddCommMonoid M'] [Mod
   have h' := h.congr e.toLinearEquiv
   rwa [he] at h'
 
-/-- Every value of `B` at a vector of the constituent `N i` of a Jordan splitting is divisible by
-`π ^ i`. -/
+/-- Every value of {lean}`B` at a vector of the constituent {lean}`N i` of a Jordan splitting is
+divisible by $`\pi^i`. -/
 theorem IsJordanSplitting.pow_dvd_apply {π : R} {N : ℕ → Submodule R M}
     (h : B.IsJordanSplitting π N) {i : ℕ} {x : M} (hx : x ∈ N i) (y : M) : π ^ i ∣ B x y := by
   induction y using h.isInternal.induction with
@@ -204,8 +213,8 @@ theorem IsJordanSplitting.pow_dvd_apply {π : R} {N : ℕ → Submodule R M}
     · rw [h.apply_eq_zero i k hik x hx y hy]
       exact dvd_zero _
 
-/-- The vectors of the constituents of index at least `j` of a Jordan splitting pair into
-`π ^ j R`. -/
+/-- The vectors of the constituents of index at least {lean}`j` of a Jordan splitting pair into
+$`\pi^j R`. -/
 theorem IsJordanSplitting.pow_dvd_apply_of_mem_biSup {π : R} {N : ℕ → Submodule R M}
     (h : B.IsJordanSplitting π N) {j : ℕ} {x : M} (hx : x ∈ ⨆ i ∈ Set.Ici j, N i) (y : M) :
     π ^ j ∣ B x y := by
@@ -214,7 +223,8 @@ theorem IsJordanSplitting.pow_dvd_apply_of_mem_biSup {π : R} {N : ℕ → Submo
       simpa [Ideal.mem_span_singleton] using (pow_dvd_pow π hi).trans (h.pow_dvd_apply hx y)
   simpa [Ideal.mem_span_singleton] using Submodule.mem_iInf _ |>.mp (hle hx) y
 
-/-- Pairing a recomposed vector with the `i`-th constituent only sees its `i`-th component. -/
+/-- Pairing a recomposed vector with the {lean}`i`-th constituent only sees its {lean}`i`-th
+component. -/
 theorem IsJordanSplitting.apply_dfinsuppSum {π : R} {N : ℕ → Submodule R M}
     [∀ i (x : N i), Decidable (x ≠ 0)]
     (h : B.IsJordanSplitting π N) (f : Π₀ i, N i) (i : ℕ) (y : N i) :
@@ -241,28 +251,28 @@ theorem IsJordanSplitting.finite_support_finrank [Nontrivial R] [Module.Finite R
     rw [Function.mem_support, hbot, finrank_bot] at hi
     exact hi rfl
 
-/-- **The ranks of the constituents of a Jordan splitting**, as a finitely supported function:
-its value at `i` is the rank of the constituent `N i` of scale `π ^ i`. -/
+/-- *The ranks of the constituents of a Jordan splitting*, as a finitely supported function:
+its value at $`i` is the rank of the constituent $`N(i)` of scale $`\pi^i`. -/
 noncomputable def IsJordanSplitting.ranks [Nontrivial R] [Module.Finite R M] {π : R}
     {N : ℕ → Submodule R M} (h : B.IsJordanSplitting π N) : ℕ →₀ ℕ :=
   Finsupp.ofSupportFinite (fun i ↦ finrank R (N i)) h.finite_support_finrank
 
-/-- The rank of the constituent of scale `π ^ i` is the value of the ranks at `i`. -/
+/-- The rank of the constituent of scale $`\pi^i` is the value of the ranks at {lean}`i`. -/
 @[simp]
 theorem IsJordanSplitting.ranks_apply [Nontrivial R] [Module.Finite R M] {π : R}
     {N : ℕ → Submodule R M} (h : B.IsJordanSplitting π N) (i : ℕ) :
     h.ranks i = finrank R (N i) := by
   rw [ranks, Finsupp.ofSupportFinite_coe]
 
-/-- The **unimodular rescaling** of the `i`-th constituent of a Jordan splitting: a perfect
-pairing `h.constituentForm i` with `π ^ i • h.constituentForm i = B.restrict (N i)`. It is the
-unique such form when `π` is a non-zero-divisor
-(`LinearMap.BilinForm.IsJordanSplitting.eq_constituentForm_iff`). -/
+/-- The *unimodular rescaling* of the {lean}`i`-th constituent of a Jordan splitting: a perfect
+pairing {lean}`h.constituentForm i` with {lean}`π ^ i • h.constituentForm i = B.restrict (N i)`. It
+is the unique such form when {lean}`π` is a non-zero-divisor
+({forward}`LinearMap.BilinForm.IsJordanSplitting.eq_constituentForm_iff`). -/
 noncomputable def IsJordanSplitting.constituentForm {π : R} {N : ℕ → Submodule R M}
     (h : B.IsJordanSplitting π N) (i : ℕ) : BilinForm R (N i) :=
   (isModular_def.mp (h.isModular i)).choose
 
-/-- The `i`-th constituent form rescales by `π ^ i` to `B.restrict (N i)`. -/
+/-- The {lean}`i`-th constituent form rescales by $`\pi^i` to {lean}`B.restrict (N i)`. -/
 theorem IsJordanSplitting.pow_smul_constituentForm {π : R} {N : ℕ → Submodule R M}
     (h : B.IsJordanSplitting π N) (i : ℕ) : π ^ i • h.constituentForm i = B.restrict (N i) :=
   (isModular_def.mp (h.isModular i)).choose_spec.1
@@ -278,8 +288,8 @@ section Modular
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {B : BilinForm R M}
 
-/-- When `π` is a non-zero-divisor, the constituent form is the only rescaling: `C` equals
-`h.constituentForm i` if and only if `π ^ i • C = B.restrict (N i)`. -/
+/-- When {lean}`π` is a non-zero-divisor, the constituent form is the only rescaling: {lean}`C`
+equals {lean}`h.constituentForm i` if and only if {lean}`π ^ i • C = B.restrict (N i)`. -/
 theorem IsJordanSplitting.eq_constituentForm_iff {π : R} {N : ℕ → Submodule R M}
     (h : B.IsJordanSplitting π N) (hπ : π ∈ nonZeroDivisors R) {i : ℕ}
     {C : BilinForm R (N i)} : π ^ i • C = B.restrict (N i) ↔ C = h.constituentForm i :=
@@ -287,8 +297,8 @@ theorem IsJordanSplitting.eq_constituentForm_iff {π : R} {N : ℕ → Submodule
       (h.pow_smul_constituentForm i),
     fun hC ↦ hC ▸ h.pow_smul_constituentForm i⟩
 
-/-- **A modular form is its own Jordan splitting.** A `π ^ i`-modular form has the Jordan
-splitting whose constituent of index `i` is the whole module and whose other constituents are
+/-- *A modular form is its own Jordan splitting.* A $`\pi^i`-modular form has the Jordan
+splitting whose constituent of index {lean}`i` is the whole module and whose other constituents are
 zero. -/
 theorem IsModular.isJordanSplitting {π : R} {i : ℕ} (h : B.IsModular (π ^ i)) :
     B.IsJordanSplitting π fun j ↦ if j = i then ⊤ else ⊥ where
@@ -325,8 +335,8 @@ theorem IsModular.isJordanSplitting {π : R} {i : ℕ} (h : B.IsModular (π ^ i)
         infer_instance
       exact isModular_of_subsingleton
 
-/-- A `π ^ i`-modular form, split as a single constituent
-(`LinearMap.BilinForm.IsModular.isJordanSplitting`), has all its rank at scale `π ^ i`. -/
+/-- A $`\pi^i`-modular form, split as a single constituent
+({name}`LinearMap.BilinForm.IsModular.isJordanSplitting`), has all its rank at scale $`\pi^i`. -/
 @[simp]
 theorem IsModular.ranks_isJordanSplitting [Nontrivial R] [Module.Finite R M] {π : R} {i : ℕ}
     (h : B.IsModular (π ^ i)) : h.isJordanSplitting.ranks = Finsupp.single i (finrank R M) := by
@@ -336,9 +346,10 @@ theorem IsModular.ranks_isJordanSplitting [Nontrivial R] [Module.Finite R M] {π
   · rw [ite_eq_left hj, finrank_top, hj, Finsupp.single_eq_same]
   · rw [ite_eq_right hj, finrank_bot, Finsupp.single_apply, ite_eq_right hj]
 
-/-- **Reversing a Jordan splitting.** Let `N` be an internal direct sum decomposition of `M` with
-`N i = ⊥` for `i > m`, and let `D` be a form for which the `N i` are orthogonal and `N (m - k)` is
-`π ^ k`-modular for `k ≤ m`. Then `k ↦ N (m - k)`, extended by `⊥`, is a Jordan splitting of `D`. -/
+/-- *Reversing a Jordan splitting.* Let {lean}`N` be an internal direct sum decomposition of
+{lean}`M` with $`N i = \bot` for $`i > m`, and let {lean}`D` be a form for which the $`N(i)` are
+orthogonal and $`N(m - k)` is $`\pi^k`-modular for $`k \le m`. Then $`k \mapsto N (m - k)`, extended
+by {lean}`(⊥ : Submodule R M)`, is a Jordan splitting of {lean}`D`. -/
 theorem isJordanSplitting_reverse {N : ℕ → Submodule R M} {π : R} (hN : DirectSum.IsInternal N)
     {D : BilinForm R M} {m : ℕ} (htop : ∀ i, m < i → N i = ⊥)
     (horth : ∀ i k, i ≠ k → ∀ x ∈ N i, ∀ y ∈ N k, D x y = 0)
@@ -375,9 +386,9 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {B : BilinForm
 
 variable [IsDomain R] [IsDiscreteValuationRing R]
 
-/-- **Jordan splittings exist.** Over a discrete valuation ring with uniformizer `π`, every
+/-- *Jordan splittings exist.* Over a discrete valuation ring with uniformizer {lean}`π`, every
 nondegenerate symmetric bilinear form on a finite free module is an orthogonal direct sum of
-submodules `N i` on which the form is `π ^ i`-modular. -/
+submodules $`N(i)` on which the form is $`\pi^i`-modular. -/
 private theorem exists_isJordanSplitting_of_free [Free R M] [Module.Finite R M] (hB : B.IsSymm)
     (hnd : B.Nondegenerate) {π : R} (hπ : Irreducible π) :
     ∃ N : ℕ → Submodule R M, B.IsJordanSplitting π N := by
@@ -423,9 +434,10 @@ private theorem exists_isJordanSplitting_of_free [Free R M] [Module.Finite R M] 
       exact hSk.restrict_sup hB (hπ0 i) hNi fun x hx y hy ↦ mem_orthogonal_iff.mp (hNle i hy) x hx
     · rwa [Function.update_of_ne hik]
 
-/-- **Jordan splittings exist.** Over a discrete valuation ring with uniformizer `π`, every
+/-- *Jordan splittings exist.* Over a discrete valuation ring with uniformizer {lean}`π`, every
 nondegenerate symmetric bilinear form on a finite module is an orthogonal direct sum of submodules
-`N i` on which the form is `π ^ i`-modular. Nondegeneracy forces the module to be torsion-free. -/
+$`N(i)` on which the form is $`\pi^i`-modular. Nondegeneracy forces the module to be torsion-free.
+-/
 theorem IsSymm.exists_isJordanSplitting [Module.Finite R M] (hB : B.IsSymm)
     (hnd : B.Nondegenerate) {π : R} (hπ : Irreducible π) :
     ∃ N : ℕ → Submodule R M, B.IsJordanSplitting π N := by
@@ -439,9 +451,10 @@ section Uniqueness
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {B : BilinForm R M} {π : R}
   {N : ℕ → Submodule R M}
 
-/-- **A vector pairing into `π ^ j R` lies in the constituents of index at least `j`, modulo `π`.**
-If `π` is a non-zero-divisor and every value `B x y` is divisible by `π ^ j`, then `x` is the sum
-of a vector of the constituents of index at least `j` of a Jordan splitting and a vector of `π M`.
+/-- *A vector pairing into $`\pi^j R` lies in the constituents of index at least {lean}`j`, modulo
+{lean}`π`.* If {lean}`π` is a non-zero-divisor and every value $`B(x, y)` is divisible by $`\pi^j`,
+then {lean}`x` is the sum of a vector of the constituents of index at least {lean}`j` of a Jordan
+splitting and a vector of $`\pi M`.
 -/
 theorem IsJordanSplitting.mem_biSup_sup_smul_top (h : B.IsJordanSplitting π N)
     (hπ : π ∈ nonZeroDivisors R) {j : ℕ} {x : M} (hx : ∀ y, π ^ j ∣ B x y) :
@@ -463,10 +476,10 @@ theorem IsJordanSplitting.mem_biSup_sup_smul_top (h : B.IsJordanSplitting π N)
   rw [hz, Submodule.coe_smul]
   exact Submodule.smul_mem_smul (Ideal.mem_span_singleton_self π) Submodule.mem_top
 
-/-- The constituents of index at least `j` of a Jordan splitting have rank at most that of the
-constituents of index at least `j` of any other Jordan splitting. By Nakayama's lemma, the second
-family and the constituents of index below `j` of the first one span the module, since they
-already span it modulo `π`. -/
+/-- The constituents of index at least {lean}`j` of a Jordan splitting have rank at most that of the
+constituents of index at least {lean}`j` of any other Jordan splitting. By Nakayama's lemma, the
+second family and the constituents of index below {lean}`j` of the first one span the module, since
+they already span it modulo {lean}`π`. -/
 private theorem IsJordanSplitting.rank_biSup_le [IsDomain R] [IsLocalRing R] [Module.Finite R M]
     {N' : ℕ → Submodule R M} (h : B.IsJordanSplitting π N) (h' : B.IsJordanSplitting π N')
     (hπ : π ≠ 0) (hπ' : ¬IsUnit π) (j : ℕ) :
@@ -495,8 +508,8 @@ private theorem IsJordanSplitting.rank_biSup_le [IsDomain R] [IsLocalRing R] [Mo
   exact (Cardinal.add_le_add_iff_of_lt_aleph0
     ((Submodule.rank_le C).trans_lt (rank_lt_aleph0 R M))).mp hrank'
 
-/-- In a Jordan splitting, the constituents of index at least `j` are the `j`-th constituent and
-those of index at least `j + 1`. -/
+/-- In a Jordan splitting, the constituents of index at least {lean}`j` are the {lean}`j`-th
+constituent and those of index at least $`j + 1`. -/
 private theorem IsJordanSplitting.rank_biSup_Ici [IsDomain R] (h : B.IsJordanSplitting π N)
     (j : ℕ) : Module.rank R ↥(⨆ i ∈ Set.Ici j, N i) =
       Module.rank R (N j) + Module.rank R ↥(⨆ i ∈ Set.Ici (j + 1), N i) := by
@@ -508,9 +521,9 @@ private theorem IsJordanSplitting.rank_biSup_Ici [IsDomain R] (h : B.IsJordanSpl
     omega
   rw [hIci, iSup_insert, ← Submodule.rank_sup_add_rank_inf_eq, hdisj, rank_bot, add_zero]
 
-/-- **The ranks of the constituents of a Jordan splitting are invariants of the form.** Over a
+/-- *The ranks of the constituents of a Jordan splitting are invariants of the form.* Over a
 local domain, any two Jordan splittings of a bilinear form on a finite module with respect to the
-same nonzero non-unit `π` have constituents of equal rank at every index. -/
+same nonzero non-unit {lean}`π` have constituents of equal rank at every index. -/
 theorem IsJordanSplitting.finrank_eq [IsDomain R] [IsLocalRing R] [Module.Finite R M]
     {N' : ℕ → Submodule R M} (h : B.IsJordanSplitting π N) (h' : B.IsJordanSplitting π N')
     (hπ : π ≠ 0) (hπ' : ¬IsUnit π) (j : ℕ) : finrank R (N j) = finrank R (N' j) := by
@@ -523,9 +536,9 @@ theorem IsJordanSplitting.finrank_eq [IsDomain R] [IsLocalRing R] [Module.Finite
     at hj
   rw [finrank, finrank, hj]
 
-/-- **The ranks of the Jordan constituents are isometry invariants.** Over a local domain, if a
-bilinear form is isometric to a bilinear form on a finite module, then Jordan splittings of the
-two forms with respect to the same nonzero non-unit `π` have constituents of equal rank at every
+/-- *The ranks of the Jordan constituents are isometry invariants.* Over a local domain, if a
+bilinear form is isometric to a bilinear form on a finite module, then Jordan splittings of the two
+forms with respect to the same nonzero non-unit {lean}`π` have constituents of equal rank at every
 index. -/
 theorem IsJordanSplitting.finrank_eq_of_equivalent [IsDomain R] [IsLocalRing R] {M' : Type*}
     [AddCommGroup M'] [Module R M'] [Module.Finite R M'] {B' : BilinForm R M'}
@@ -561,7 +574,7 @@ theorem IsJordanSplitting.free [IsLocalRing R] [Module.Flat R M] [Module.Finite 
     (h : B.IsJordanSplitting π N) (j : ℕ) : Module.Free R (N j) :=
   ((N j).finite_free_of_isCompl (h.isCompl_biSup_ne j)).2
 
-/-- The rank of the sum of the constituents of index at most `j` of a Jordan splitting of a
+/-- The rank of the sum of the constituents of index at most {lean}`j` of a Jordan splitting of a
 finite flat module over a local ring is the sum of their ranks. -/
 theorem IsJordanSplitting.finrank_biSup_Iic [IsLocalRing R] [Module.Flat R M] [Module.Finite R M]
     (h : B.IsJordanSplitting π N) (j : ℕ) :
@@ -572,10 +585,10 @@ theorem IsJordanSplitting.finrank_biSup_Iic [IsLocalRing R] [Module.Flat R M] [M
   exact TauCeti.finrank_iSup_eq_sum_finrank_of_iSupIndep (V := fun i : Set.Iic j ↦ N i)
     (h.isInternal.submodule_iSupIndep.comp Subtype.val_injective)
 
-/-- **A modular form has only one Jordan splitting.** Over a local domain, every Jordan splitting
-of a `π ^ i`-modular form on a finite flat module, with respect to a nonzero non-unit `π`, is the
-single constituent `LinearMap.BilinForm.IsModular.isJordanSplitting`: its constituent of index `i`
-is the whole module and the others are zero. -/
+/-- *A modular form has only one Jordan splitting.* Over a local domain, every Jordan splitting of a
+$`\pi^i`-modular form on a finite flat module, with respect to a nonzero non-unit {lean}`π`, is the
+single constituent {name}`LinearMap.BilinForm.IsModular.isJordanSplitting`: its constituent of index
+{lean}`i` is the whole module and the others are zero. -/
 theorem IsModular.eq_ite_of_isJordanSplitting [IsDomain R] [IsLocalRing R] [Module.Flat R M]
     [Module.Finite R M] {i : ℕ} (hmod : B.IsModular (π ^ i)) (h : B.IsJordanSplitting π N)
     (hπ : π ≠ 0) (hπ' : ¬IsUnit π) : N = fun j ↦ if j = i then ⊤ else ⊥ := by
@@ -593,8 +606,8 @@ theorem IsModular.eq_ite_of_isJordanSplitting [IsDomain R] [IsLocalRing R] [Modu
     · exact (hbot k hk).symm ▸ bot_le
   · exact hbot j hj
 
-/-- The constituent `N k` of a Jordan splitting is orthogonal, on both sides, to the constituents of
-index in any set `s` not containing `k`. -/
+/-- The constituent {lean}`N k` of a Jordan splitting is orthogonal, on both sides, to the
+constituents of index in any set {lean}`s` not containing {lean}`k`. -/
 private theorem IsJordanSplitting.apply_eq_zero_of_mem_of_mem_biSup
     (h : B.IsJordanSplitting π N) {k : ℕ} {s : Set ℕ} (hk : k ∉ s) {u v : M} (hu : u ∈ N k)
     (hv : v ∈ ⨆ i ∈ s, N i) : B u v = 0 ∧ B v u = 0 := by
@@ -602,8 +615,8 @@ private theorem IsJordanSplitting.apply_eq_zero_of_mem_of_mem_biSup
   exact ⟨B.apply_eq_zero_of_mem_biSup h.apply_eq_zero hdisj (by simpa using hu) hv,
     B.apply_eq_zero_of_mem_biSup h.apply_eq_zero hdisj.symm hv (by simpa using hu)⟩
 
-/-- A vector of the `π ^ m`-modular constituent `N m` of a Jordan splitting which pairs into
-`π ^ (m + e) R` with the whole constituent is `π ^ e` times a vector of it. -/
+/-- A vector of the $`\pi^m`-modular constituent {lean}`N m` of a Jordan splitting which pairs into
+$`\pi^{m + e} R` with the whole constituent is $`\pi^e` times a vector of it. -/
 private theorem IsJordanSplitting.exists_eq_smul_of_forall_dvd
     (h : B.IsJordanSplitting π N) (hπ : π ∈ nonZeroDivisors R) {m e : ℕ} {u : M} (hu : u ∈ N m)
     (hdvd : ∀ z ∈ N m, π ^ (m + e) ∣ B u z) : ∃ w : N m, u = π ^ e • (w : M) := by
@@ -613,10 +626,10 @@ private theorem IsJordanSplitting.exists_eq_smul_of_forall_dvd
       exact hdvd z z.property
   exact ⟨w, by simpa using congrArg Subtype.val hw⟩
 
-/-- Vectors of the constituents of index below `m` of a Jordan splitting which pair into `π ^ j R`
-with these constituents pair with each other into `π ^ (2 * j + 1 - m) R`: for `m ≤ j` since their
-components of index `i` are divisible by `π ^ (j - i)`, and for `j < m` directly. For `m = j` this
-is `π ^ (j + 1) R`. -/
+/-- Vectors of the constituents of index below {lean}`m` of a Jordan splitting which pair into
+$`\pi^j R` with these constituents pair with each other into $`\pi^{2 \cdot j + 1 - m} R`: for
+$`m \le j` since their components of index $`i` are divisible by $`\pi^{j - i}`, and for $`j < m`
+directly. For $`m = j` this is $`\pi^{j + 1} R`. -/
 private theorem IsJordanSplitting.pow_dvd_apply_of_mem_biSup_Iio
     (h : B.IsJordanSplitting π N) (hπ : π ∈ nonZeroDivisors R) {j m : ℕ} {x y : M}
     (hx : x ∈ ⨆ i ∈ Set.Iio m, N i) (hy : y ∈ ⨆ i ∈ Set.Iio m, N i)
@@ -659,9 +672,9 @@ private theorem IsJordanSplitting.pow_dvd_apply_of_mem_biSup_Iio
     · simpa [h₁ ha hz] using hxz z (Submodule.mem_sup_right hz)
     · simpa [h₁ hb hz] using hyz z (Submodule.mem_sup_right hz)
 
-/-- Vectors of the constituents of index below `j` of a Jordan splitting which pair into `π ^ j R`
-with these constituents have self-pairings in `π ^ (j + 2) R`, provided the constituent of index
-`j - 1` is even at its own scale. -/
+/-- Vectors of the constituents of index below {lean}`j` of a Jordan splitting which pair into
+$`\pi^j R` with these constituents have self-pairings in $`\pi^{j + 2} R`, provided the constituent
+of index $`j - 1` is even at its own scale. -/
 private theorem IsJordanSplitting.pow_add_two_dvd_apply_self_of_mem_biSup_Iio
     (h : B.IsJordanSplitting π N) (hπ : π ∈ nonZeroDivisors R) {j : ℕ}
     (hprev : ∀ w ∈ N (j - 1), π ^ j ∣ B w w) {x : M} (hx : x ∈ ⨆ i ∈ Set.Iio j, N i)
@@ -691,8 +704,8 @@ private theorem IsJordanSplitting.pow_add_two_dvd_apply_self_of_mem_biSup_Iio
     have := h.pow_dvd_apply_of_mem_biSup_Iio hπ (m := k) hx' hx' hxz' hxz'
     rwa [show 2 * (k + 1) + 1 - k = k + 1 + 2 by omega] at this
 
-/-- Vectors of the constituents of index above `j` of a Jordan splitting have self-pairings in
-`π ^ (j + 2) R`, provided the constituent of index `j + 1` is even at its own scale. -/
+/-- Vectors of the constituents of index above {lean}`j` of a Jordan splitting have self-pairings in
+$`\pi^{j + 2} R`, provided the constituent of index $`j + 1` is even at its own scale. -/
 private theorem IsJordanSplitting.pow_add_two_dvd_apply_self_of_mem_biSup_Ici
     (h : B.IsJordanSplitting π N) {j : ℕ} (hnext : ∀ w ∈ N (j + 1), π ^ (j + 2) ∣ B w w) {x : M}
     (hx : x ∈ ⨆ i ∈ Set.Ici (j + 1), N i) : π ^ (j + 2) ∣ B x x := by
@@ -706,9 +719,10 @@ private theorem IsJordanSplitting.pow_add_two_dvd_apply_self_of_mem_biSup_Ici
   simp only [map_add, LinearMap.add_apply, had, hda, add_zero, zero_add]
   exact dvd_add (hnext a ha) (h.pow_dvd_apply_of_mem_biSup hd d)
 
-/-- A vector of a Jordan splitting decomposes into its projection to the constituent `N j`, a
-vector `a` of the constituents of index below `j`, and a vector `d` of those above `j`; if the
-vector pairs into `π ^ j R`, then `a` pairs into `π ^ j R` with the constituents below `j`. -/
+/-- A vector of a Jordan splitting decomposes into its projection to the constituent {lean}`N j`, a
+vector $`a` of the constituents of index below {lean}`j`, and a vector $`d` of those above
+{lean}`j`; if the vector pairs into $`\pi^j R`, then $`a` pairs into $`\pi^j R` with the
+constituents below {lean}`j`. -/
 private theorem IsJordanSplitting.exists_eq_projectionOnto_add_add (h : B.IsJordanSplitting π N)
     (j : ℕ) {x : M} (hx : ∀ z, π ^ j ∣ B x z) :
     ∃ a ∈ ⨆ i ∈ Set.Iio j, N i, ∃ d ∈ ⨆ i ∈ Set.Ici (j + 1), N i,
@@ -734,8 +748,8 @@ private theorem IsJordanSplitting.exists_eq_projectionOnto_add_add (h : B.IsJord
   simpa only [map_add, LinearMap.add_apply, hpz, hdz, zero_add, add_zero] using hxz
 
 /-- The difference between the pairing of two vectors of a Jordan splitting and the pairing of their
-projections to a constituent `N j` is the sum of the pairings of their components of index below
-`j` and the sum of those of index above `j`. -/
+projections to a constituent {lean}`N j` is the sum of the pairings of their components of index
+below {lean}`j` and the sum of those of index above {lean}`j`. -/
 private theorem IsJordanSplitting.apply_sub_apply_projectionOnto (h : B.IsJordanSplitting π N)
     {j : ℕ} {x y a a' d d' : M} (ha : a ∈ ⨆ i ∈ Set.Iio j, N i)
     (ha' : a' ∈ ⨆ i ∈ Set.Iio j, N i) (hd : d ∈ ⨆ i ∈ Set.Ici (j + 1), N i)
@@ -759,18 +773,19 @@ private theorem IsJordanSplitting.apply_sub_apply_projectionOnto (h : B.IsJordan
     orth h₁₂ ha hd', orth h₀₂.symm hd hp', orth h₁₂.symm hd ha']
   ring
 
-/-- **The residue form of a Jordan constituent.** Let `N` be a Jordan splitting of `B` with respect
-to a non-zero-divisor `π`. On the vectors `x` with `π ^ j ∣ B x z` for all `z`, the form `B` agrees
-modulo `π ^ (j + 1)` with its value on the images under a linear retraction `f` of `M` onto the
-constituent `N j`. Thus the form `π ^ (-j) B` modulo `π` on these vectors is pulled back from the
-residue form of the unimodular rescaling of `N j`.
+/-- *The residue form of a Jordan constituent.* Let {lean}`N` be a Jordan splitting of {lean}`B`
+with respect to a non-zero-divisor {lean}`π`. On the vectors $`x` with $`\pi^j \mid B x z` for all
+$`z`, the form {lean}`B` agrees modulo $`\pi^{j + 1}` with its value on the images under a linear
+retraction $`f` of {lean}`M` onto the constituent {lean}`N j`. Thus the form $`\pi^{-j} B` modulo
+{lean}`π` on these vectors is pulled back from the residue form of the unimodular rescaling of
+{lean}`N j`.
 
-If moreover the neighbouring constituents `N (j - 1)` and `N (j + 1)` are even at their own scales
-(the first condition is vacuous for `j = 0`), then the self-pairings `B x x` of these vectors agree
-with those of their images under `f` modulo `π ^ (j + 2)`. At `π = 2` this says that for a
-constituent of type II between two constituents of type II, the quadratic residue form
-`x ↦ 2 ^ (-j - 1) B x x` modulo `2` is also pulled back from that constituent. In general the
-self-pairings need not be divisible by `π ^ (j + 1)`; only their differences are controlled. -/
+If moreover the neighbouring constituents {lean}`N (j - 1)` and {lean}`N (j + 1)` are even at their
+own scales (the first condition is vacuous for $`j = 0`), then the self-pairings $`B(x, x)` of these
+vectors agree with those of their images under $`f` modulo $`\pi^{j + 2}`. At $`\pi = 2` this says
+that for a constituent of type II between two constituents of type II, the quadratic residue form
+$`x \mapsto 2^{-j - 1} B x x` modulo $`2` is also pulled back from that constituent. In general the
+self-pairings need not be divisible by $`\pi^{j + 1}`; only their differences are controlled. -/
 theorem IsJordanSplitting.exists_pow_succ_dvd_sub (h : B.IsJordanSplitting π N)
     (hπ : π ∈ nonZeroDivisors R) (j : ℕ) :
     ∃ f : M →ₗ[R] N j, (∀ x : N j, f x = x) ∧ (∀ x y : M, (∀ z, π ^ j ∣ B x z) →
@@ -792,14 +807,15 @@ theorem IsJordanSplitting.exists_pow_succ_dvd_sub (h : B.IsJordanSplitting π N)
     exact dvd_add (h.pow_add_two_dvd_apply_self_of_mem_biSup_Iio hπ hprev ha hax)
       (h.pow_add_two_dvd_apply_self_of_mem_biSup_Ici hnext hd)
 
-/-- **Comparing Jordan constituents through their unimodular rescalings.** Over a local domain, let
-`B` be a symmetric form on a finite free module, isometric to a form `B'`, and let `N` and `N'` be
-Jordan splittings of `B` and `B'` with respect to the same nonzero non-unit `π`. To show that the
-constituents `N j` and `N' j` are isometric, it suffices to show that their unimodular rescalings
-`C` and `C'` (with `π ^ j C = B` on `N j`) are isometric, knowing that they are symmetric with unit
-Gram determinants in bases of the same size, and that a linear map `φ` (the projection to `N j`
-along the other constituents, pulled back by the isometry) carries `C'` to `C` modulo `π`, and on
-the diagonal modulo `π ^ 2` when the neighbouring constituents of `N j` are even at their own
+/-- *Comparing Jordan constituents through their unimodular rescalings.* Over a local domain, let
+{lean}`B` be a symmetric form on a finite free module, isometric to a form {lean}`B'`, and let
+{lean}`N` and {lean}`N'` be Jordan splittings of {lean}`B` and {lean}`B'` with respect to the same
+nonzero non-unit {lean}`π`. To show that the constituents {lean}`N j` and {lean}`N' j` are
+isometric, it suffices to show that their unimodular rescalings $`C` and $`C'` (with $`\pi^j C = B`
+on {lean}`N j`) are isometric, knowing that they are symmetric with unit Gram determinants in bases
+of the same size, and that a linear map $`\varphi` (the projection to {lean}`N j` along the other
+constituents, pulled back by the isometry) carries $`C'` to $`C` modulo {lean}`π`, and on the
+diagonal modulo $`\pi^2` when the neighbouring constituents of {lean}`N j` are even at their own
 scales. -/
 theorem IsJordanSplitting.equivalent_restrict_of_forall_unimodular [IsDomain R] [IsLocalRing R]
     [Module.Free R M] [Module.Finite R M] {M' : Type*} [AddCommGroup M'] [Module R M']
@@ -858,16 +874,16 @@ theorem IsJordanSplitting.equivalent_restrict_of_forall_unimodular [IsDomain R] 
   rw [← hC, ← hC']
   exact (equivalent_smul_iff (IsRegular.of_ne_zero (pow_ne_zero j hπ))).mpr ⟨u⟩
 
-/-- The sums of the constituents of a Jordan splitting of index at most `j` and at least `j + 1`
-are complementary. -/
+/-- The sums of the constituents of a Jordan splitting of index at most {lean}`j` and at least
+$`j + 1` are complementary. -/
 theorem IsJordanSplitting.isCompl_biSup_Iic_biSup_Ici (h : B.IsJordanSplitting π N)
     (j : ℕ) : IsCompl (⨆ i ∈ Set.Iic j, N i) (⨆ i ∈ Set.Ici (j + 1), N i) := by
   rw [show Set.Ici (j + 1) = (Set.Iic j)ᶜ by ext; simp]
   exact h.isInternal.submodule_iSupIndep.isCompl_biSup_biSup_compl
     h.isInternal.submodule_iSup_eq_top _
 
-/-- Projecting to the constituents of index at most `j`, along those of index above `j`, changes
-the form by its values on the components above `j`. -/
+/-- Projecting to the constituents of index at most {lean}`j`, along those of index above {lean}`j`,
+changes the form by its values on the components above {lean}`j`. -/
 private theorem IsJordanSplitting.sub_apply_projectionOnto (h : B.IsJordanSplitting π N) (j : ℕ)
     (x y : M) :
     x - (⨆ i ∈ Set.Iic j, N i).projectionOnto _ (h.isCompl_biSup_Iic_biSup_Ici j) x ∈
@@ -888,8 +904,8 @@ private theorem IsJordanSplitting.sub_apply_projectionOnto (h : B.IsJordanSplitt
   simp only [map_sub, LinearMap.sub_apply] at h₁ h₂ ⊢
   linear_combination h₁ + h₂
 
-/-- Projecting to the sum of the constituents of index at most `j`, along those of index above `j`,
-preserves the form modulo `π ^ (j + 1)`. -/
+/-- Projecting to the sum of the constituents of index at most {lean}`j`, along those of index above
+{lean}`j`, preserves the form modulo $`\pi^{j + 1}`. -/
 theorem IsJordanSplitting.pow_succ_dvd_sub_apply_projectionOnto (h : B.IsJordanSplitting π N)
     (j : ℕ) (x y : M) :
     π ^ (j + 1) ∣ B x y - B ((⨆ i ∈ Set.Iic j, N i).projectionOnto _
@@ -898,10 +914,10 @@ theorem IsJordanSplitting.pow_succ_dvd_sub_apply_projectionOnto (h : B.IsJordanS
   obtain ⟨hx, hsub⟩ := h.sub_apply_projectionOnto j x y
   exact hsub ▸ h.pow_dvd_apply_of_mem_biSup hx _
 
-/-- When `2 ∣ π` and the constituent of index `j + 1` of a Jordan splitting is even at its own
-scale, the self-pairings of the vectors of the constituents of index above `j` are divisible by
-`2 * π ^ (j + 1)`: the constituent of index `j + 1` is even, and the pairings on the others are
-divisible by `π ^ (j + 2)`. -/
+/-- When $`2 \mid \pi` and the constituent of index $`j + 1` of a Jordan splitting is even at its
+own scale, the self-pairings of the vectors of the constituents of index above {lean}`j` are
+divisible by $`2 \cdot \pi^{j + 1}`: the constituent of index $`j + 1` is even, and the pairings on
+the others are divisible by $`\pi^{j + 2}`. -/
 theorem IsJordanSplitting.two_mul_pow_succ_dvd_apply_self_of_mem_biSup
     (h : B.IsJordanSplitting π N) (h2 : 2 ∣ π) {j : ℕ}
     (hnext : ∀ w ∈ N (j + 1), 2 * π ^ (j + 1) ∣ B w w) {x : M}
@@ -921,9 +937,9 @@ theorem IsJordanSplitting.two_mul_pow_succ_dvd_apply_self_of_mem_biSup
   rw [← pow_succ']
   exact h.pow_dvd_apply_of_mem_biSup hd d
 
-/-- Projecting to the sum of the constituents of index at most `j`, along those of index above `j`,
-preserves the self-pairings modulo `2 * π ^ (j + 1)` when `2 ∣ π` and the constituent of index
-`j + 1` is even at its own scale. -/
+/-- Projecting to the sum of the constituents of index at most {lean}`j`, along those of index above
+{lean}`j`, preserves the self-pairings modulo $`2 \cdot \pi^{j + 1}` when $`2 \mid \pi` and the
+constituent of index $`j + 1` is even at its own scale. -/
 theorem IsJordanSplitting.two_mul_pow_succ_dvd_sub_apply_projectionOnto
     (h : B.IsJordanSplitting π N) (h2 : 2 ∣ π) {j : ℕ}
     (hnext : ∀ w ∈ N (j + 1), 2 * π ^ (j + 1) ∣ B w w) (x : M) :
@@ -933,10 +949,10 @@ theorem IsJordanSplitting.two_mul_pow_succ_dvd_sub_apply_projectionOnto
   obtain ⟨hx, hsub⟩ := h.sub_apply_projectionOnto j x x
   exact hsub ▸ h.two_mul_pow_succ_dvd_apply_self_of_mem_biSup h2 hnext hx
 
-/-- Over a local domain, the sum of the constituents of index at most `j` of a Jordan splitting of
-a symmetric form on a finite free module has a Gram matrix `G` and a symmetric matrix `H` with
-`G * H = π ^ j • 1`. When `2 ∣ π` and the constituent of index `j` is even at its own scale, `H`
-has even diagonal. -/
+/-- Over a local domain, the sum of the constituents of index at most {lean}`j` of a Jordan
+splitting of a symmetric form on a finite free module has a Gram matrix $`G` and a symmetric matrix
+$`H` with $`G \cdot H = \pi^j \cdot 1`. When $`2 \mid \pi` and the constituent of index {lean}`j` is
+even at its own scale, $`H` has even diagonal. -/
 theorem IsJordanSplitting.exists_basis_restrict_biSup_Iic [IsDomain R] [IsLocalRing R]
     [Module.Free R M] [Module.Finite R M] (h : B.IsJordanSplitting π N) (hB : B.IsSymm)
     (hπ : π ≠ 0) (j : ℕ) :

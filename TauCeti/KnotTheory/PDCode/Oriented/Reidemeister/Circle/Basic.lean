@@ -6,25 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.PDCode.Reidemeister.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An oriented Reidemeister kink on a crossing-free circle
 
-`OrientedPDCode.adjoinKink D o b` is the oriented version of `PDCode.adjoinKink`.
-The orientation `o` selects the direction of its isolated component and `b` selects its
-over-strand. The first Reidemeister move relates this diagram to `D.adjoinCircle o`.
+{forward_lean (ns := TauCeti.OrientedPDCode)}`OrientedPDCode.adjoinKink D o b` is the oriented
+version of {name (full := TauCeti.PDCode.adjoinKink)}`PDCode.adjoinKink`. The orientation $`o`
+selects the direction of its isolated component and $`b` selects its over-strand. The first
+Reidemeister move relates this diagram to
+{forward_lean (ns := TauCeti.OrientedPDCode)}`OrientedPDCode.adjoinCircle D o`.
 
-The new crossing has sign `+1` for `b = true` and `-1` for `b = false`, independently of
-`o`. Its writhe correction cancels the Kauffman bracket factor. Thus adjoining an oriented
-kink and adjoining a crossing-free circle give the same normalized bracket, even when `D`
-is empty. The resulting Jones polynomial equality is in `TauCeti.KnotTheory.PDCode.Jones.Basic`.
-The construction commutes with reflection and with reversing all component orientations.
+The new crossing has sign $`+1` for {forward_lean}`b = true` and $`-1` for
+{forward_lean}`b = false`, independently of $`o`. Its writhe correction cancels the Kauffman bracket
+factor. Thus adjoining an oriented kink and adjoining a crossing-free circle give the same
+normalized bracket, even when $`D` is empty. The resulting Jones polynomial equality is in
+{module -checked}`TauCeti.KnotTheory.PDCode.Jones.Basic`. The construction commutes with reflection
+and with reversing all component orientations.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997),
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997),
   Chapters 1 and 3 (oriented Reidemeister moves and the Jones polynomial).
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395–407.
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395–407.
 -/
 
 public section
@@ -36,9 +42,9 @@ open PDCode
 
 variable {n : ℕ}
 
-/-- Adjoin an oriented isolated kink. Its slots `1` and `2` have direction `o`, and slots
-`0` and `3` have the opposite direction. Smoothing away the kink leaves the newly adjoined
-circle in `D.adjoinCircle o`. -/
+/-- Adjoin an oriented isolated kink. Its slots $`1` and $`2` have direction {lean}`o`, and slots
+$`0` and $`3` have the opposite direction. Smoothing away the kink leaves the newly adjoined
+circle in {lean}`D.adjoinCircle o`. -/
 def adjoinKink (D : OrientedPDCode n) (o b : Bool) : OrientedPDCode (n + 1) where
   toPDCode := D.toPDCode.adjoinKink b
   orientation x := Sum.elim D.orientation (fun s => ![!o, o, o, !o] s)

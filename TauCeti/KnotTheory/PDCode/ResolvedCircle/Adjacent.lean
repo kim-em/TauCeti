@@ -7,66 +7,75 @@ module
 
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Basic
 import TauCeti.Logic.Relation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The circles of two smoothings differing at one crossing
 
-An edge of the cube of resolutions of a PD-code joins two states `s` and `t` that agree at every
-crossing except one crossing `c`. This file compares the circles of the two smoothed diagrams.
+An edge of the cube of resolutions of a PD-code joins two states $`s` and $`t` that agree at every
+crossing except one crossing $`c`. This file compares the circles of the two smoothed diagrams.
 
-Smoothing only reconnects the four half-edges `D.crossing c k` at the crossing `c`, so a circle
-avoiding these four half-edges is a circle of both smoothings: it consists of the same half-edges
-in both (`TauCeti.PDCode.eqvGen_circleStep_iff_of_notMem_circlesAt`). This gives the bijection
-`TauCeti.PDCode.unchangedCircleEquiv` between the circles of `s` and of `t` that do not pass
-through `c`. The circles passing through `c`, `TauCeti.PDCode.circlesAt D s c`, are the circles of
-the two half-edges in the opposite slots `0` and `2`, since each local smoothing joins every slot to
-one of its two neighbours. So one or two circles of each smoothing pass through `c`.
+Smoothing only reconnects the four half-edges {forward_lean}`(D : TauCeti.PDCode n).crossing c k` at
+the crossing $`c`, so a circle avoiding these four half-edges is a circle of both smoothings: it
+consists of the same half-edges in both
+({forward}`TauCeti.PDCode.eqvGen_circleStep_iff_of_notMem_circlesAt`). This gives the bijection
+{forward}`TauCeti.PDCode.unchangedCircleEquiv` between the circles of $`s` and of $`t` that do not
+pass through $`c`. The circles passing through $`c`, {forward_lean}`TauCeti.PDCode.circlesAt D s c`,
+are the circles of the two half-edges in the opposite slots $`0` and $`2`, since each local
+smoothing joins every slot to one of its two neighbours. So one or two circles of each smoothing
+pass through $`c`.
 
-They are never two for both smoothings when `s c ≠ t c`
-(`TauCeti.PDCode.card_circlesAt_add_card_circlesAt_le_three`). Delete the smoothing arcs at `c`
-from either smoothed diagram: the half-edge `x = D.crossing c 0` lies on a component of what
-remains, the same for `s` and for `t`. If two circles of each smoothing passed through `c`, that
-component would meet the four half-edges at `c` in `x` alone. It is closed under the arc matching,
-so it has an even number of half-edges, and away from `c` it is closed under the remaining
-smoothing arcs, so it has an even number of half-edges other than `x`; this is impossible.
+They are never two for both smoothings when $`s c \ne t c`
+({forward}`TauCeti.PDCode.card_circlesAt_add_card_circlesAt_le_three`). Delete the smoothing arcs at
+$`c` from either smoothed diagram: the half-edge $`x`, given by
+{forward_lean}`(D : TauCeti.PDCode n).crossing c 0`, lies on a component of what remains, the same
+for $`s` and for $`t`. If two circles of each smoothing passed through $`c`, that component would
+meet the four half-edges at $`c` in $`x` alone. It is closed under the arc matching, so it has an
+even number of half-edges, and away from $`c` it is closed under the remaining smoothing arcs, so it
+has an even number of half-edges other than $`x`; this is impossible.
 
-So the circles passing through `c` change in one of three ways: two circles of `s` merge into one
-circle of `t`, one circle of `s` splits into two circles of `t`, or one circle is replaced by one
-circle. Nothing here uses planarity. For planar codes the last case does not occur, but it does
-for the nonplanar code of two circles meeting in a single crossing. Whenever only one circle of `t`
-passes through `c`, sending the circle of a half-edge to its circle in `t` is a well-defined map
-`TauCeti.PDCode.saddleCircleMap`: it is the unchanged-circle bijection away from `c` and collapses
-the circles of `s` through `c` onto the circle of `t` through `c`. It is the correspondence of
-circles along which the saddle cobordism of a merge acts, and in reverse that of a split.
+So the circles passing through $`c` change in one of three ways: two circles of $`s` merge into one
+circle of $`t`, one circle of $`s` splits into two circles of $`t`, or one circle is replaced by one
+circle. Nothing here uses planarity. For planar codes the last case does not occur, but it does for
+the nonplanar code of two circles meeting in a single crossing. Whenever only one circle of $`t`
+passes through $`c`, sending the circle of a half-edge to its circle in $`t` is a well-defined map
+{forward}`TauCeti.PDCode.saddleCircleMap`: it is the unchanged-circle bijection away from $`c` and
+collapses the circles of $`s` through $`c` onto the circle of $`t` through $`c`. It is the
+correspondence of circles along which the saddle cobordism of a merge acts, and in reverse that of a
+split.
 
 ## Main definitions
 
-* `TauCeti.PDCode.circlesAt`: the circles of a smoothed diagram passing through a crossing.
-* `TauCeti.PDCode.unchangedCircleEquiv`: the circles avoiding the crossing `c` are the same for two
-  states agreeing away from `c`.
-* `TauCeti.PDCode.saddleCircleMap`: the correspondence of circles when one circle of the target
-  passes through `c`.
+* {forward}`TauCeti.PDCode.circlesAt`: the circles of a smoothed diagram passing through a crossing.
+* {forward}`TauCeti.PDCode.unchangedCircleEquiv`: the circles avoiding the crossing $`c` are the
+  same for two states agreeing away from $`c`.
+* {forward}`TauCeti.PDCode.saddleCircleMap`: the correspondence of circles when one circle of the
+  target passes through $`c`.
 
 ## Main results
 
-* `TauCeti.PDCode.circlesAt_eq_pair`: the circles through `c` are those of the half-edges in slots
-  `0` and `2`; in particular there are one or two of them (`TauCeti.PDCode.card_circlesAt_le_two`).
-* `TauCeti.PDCode.card_circlesAt_add_card_circlesAt_le_three`: two states differing exactly at `c`
-  do not both have two circles through `c`; if one has two, the other has one
-  (`TauCeti.PDCode.card_circlesAt_eq_one_of_card_circlesAt_eq_two`).
-* `TauCeti.PDCode.stateLoopCount_add_card_circlesAt`: the change in the number of circles is the
-  change in the number of circles through `c`; in particular it is at most one
-  (`TauCeti.PDCode.stateLoopCount_le_stateLoopCount_add_one`), and it drops by one exactly when two
-  circles pass through `c` (`TauCeti.PDCode.card_circlesAt_eq_two_iff_stateLoopCount_add_one`).
-* `TauCeti.PDCode.eqvGen_circleStep_of_forall_card_circlesAt_eq_one`: if only one circle of `t`
-  passes through each crossing at which `s` and `t` differ, every circle of `s` lies on a circle
-  of `t`.
+* {forward}`TauCeti.PDCode.circlesAt_eq_pair`: the circles through $`c` are those of the half-edges
+  in slots $`0` and $`2`; in particular there are one or two of them
+  ({forward}`TauCeti.PDCode.card_circlesAt_le_two`).
+* {forward}`TauCeti.PDCode.card_circlesAt_add_card_circlesAt_le_three`: two states differing exactly
+  at $`c` do not both have two circles through $`c`; if one has two, the other has one
+  ({forward}`TauCeti.PDCode.card_circlesAt_eq_one_of_card_circlesAt_eq_two`).
+* {forward}`TauCeti.PDCode.stateLoopCount_add_card_circlesAt`: the change in the number of circles
+  is the change in the number of circles through $`c`; in particular it is at most one
+  ({forward}`TauCeti.PDCode.stateLoopCount_le_stateLoopCount_add_one`), and it drops by one exactly
+  when two circles pass through $`c`
+  ({forward}`TauCeti.PDCode.card_circlesAt_eq_two_iff_stateLoopCount_add_one`).
+* {forward}`TauCeti.PDCode.eqvGen_circleStep_of_forall_card_circlesAt_eq_one`: if only one circle of
+  $`t` passes through each crossing at which $`s` and $`t` differ, every circle of $`s` lies on a
+  circle of $`t`.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), 359-426,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), 359-426,
   §2 and §4.2 (the circles of neighbouring resolutions and the merge and split maps).
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*, Algebr. Geom. Topol. 2
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_, Algebr. Geom. Topol. 2
   (2002), 337-370, §2.
 -/
 
@@ -86,25 +95,26 @@ section CirclesAt
 
 variable (D : PDCode n) (s : Fin n → Bool) (c : Fin n)
 
-/-- The circles of the diagram smoothed according to the state `s` that pass through the
-crossing `c`: the circles of the four half-edges at `c`. -/
+/-- The circles of the diagram smoothed according to the state {lean}`s` that pass through the
+crossing {lean}`c`: the circles of the four half-edges at {lean}`c`. -/
 def circlesAt : Finset (D.CrossingCircle s) :=
   univ.image fun k ↦ ⟦D.crossing c k⟧
 
 variable {D s c} in
-/-- A circle passes through the crossing `c` when it is the circle of a half-edge at `c`. -/
+/-- A circle passes through the crossing {lean}`c` when it is the circle of a half-edge at
+{lean}`c`. -/
 theorem mem_circlesAt {C : D.CrossingCircle s} :
     C ∈ D.circlesAt s c ↔ ∃ k, ⟦D.crossing c k⟧ = C := by
   simp [circlesAt]
 
 -- Not `@[simp]`: `TauCeti.PDCode.crossing_apply` rewrites the left-hand side.
-/-- The circle of a half-edge at the crossing `c` passes through `c`. -/
+/-- The circle of a half-edge at the crossing {lean}`c` passes through {lean}`c`. -/
 theorem mk_crossing_mem_circlesAt (k : Fin 4) :
     (⟦D.crossing c k⟧ : D.CrossingCircle s) ∈ D.circlesAt s c :=
   mem_circlesAt.2 ⟨k, rfl⟩
 
-/-- The circles through the crossing `c` are the circles of the half-edges in the opposite
-slots `0` and `2`: each local smoothing joins the other two slots to one of these. -/
+/-- The circles through the crossing {lean}`c` are the circles of the half-edges in the opposite
+slots $`0` and $`2`: each local smoothing joins the other two slots to one of these. -/
 theorem circlesAt_eq_pair :
     D.circlesAt s c = {⟦D.crossing c 0⟧, ⟦D.crossing c 2⟧} := by
   have key : ∀ (b : Bool) (k : Fin 4),
@@ -122,7 +132,7 @@ theorem circlesAt_eq_pair :
     · exact .inr (by rw [← CrossingCircle.mk_crossing_slotSmoothing, h])
   · rintro (rfl | rfl) <;> exact ⟨_, rfl⟩
 
-/-- Some circle passes through the crossing `c`. -/
+/-- Some circle passes through the crossing {lean}`c`. -/
 theorem circlesAt_nonempty : (D.circlesAt s c).Nonempty :=
   ⟨_, D.mk_crossing_mem_circlesAt s c 0⟩
 
@@ -131,15 +141,15 @@ theorem card_circlesAt_le_two : #(D.circlesAt s c) ≤ 2 := by
   rw [circlesAt_eq_pair]
   exact card_le_two
 
-/-- Two circles pass through the crossing `c` exactly when the half-edges in the opposite slots
-`0` and `2` lie on different circles. -/
+/-- Two circles pass through the crossing {lean}`c` exactly when the half-edges in the opposite
+slots $`0` and $`2` lie on different circles. -/
 theorem card_circlesAt_eq_two_iff :
     #(D.circlesAt s c) = 2 ↔
       (⟦D.crossing c 0⟧ : D.CrossingCircle s) ≠ ⟦D.crossing c 2⟧ := by
   rw [circlesAt_eq_pair, card_pair_eq_two_iff]
 
-/-- One circle passes through the crossing `c` exactly when the half-edges in the opposite slots
-`0` and `2` lie on one circle. -/
+/-- One circle passes through the crossing {lean}`c` exactly when the half-edges in the opposite
+slots $`0` and $`2` lie on one circle. -/
 theorem card_circlesAt_eq_one_iff :
     #(D.circlesAt s c) = 1 ↔
       (⟦D.crossing c 0⟧ : D.CrossingCircle s) = ⟦D.crossing c 2⟧ := by
@@ -157,9 +167,10 @@ section Unchanged
 variable (D : PDCode n) {s t : Fin n → Bool} {c : Fin n} (hst : ∀ j, j ≠ c → s j = t j)
 include hst
 
-/-- **A circle avoiding the crossing `c` is a circle of every state agreeing away from `c`.** If
-the circle of `x` in the smoothing `s` does not pass through `c`, then the half-edges on the circle
-of `x` are the same for the smoothings `s` and `t`. -/
+/-- *A circle avoiding the crossing {lean}`c` is a circle of every state agreeing away from
+{lean}`c`.* If the circle of {lean}`x` in the smoothing {lean}`s` does not pass through {lean}`c`,
+then the half-edges on the circle of {lean}`x` are the same for the smoothings {lean}`s` and
+{lean}`t`. -/
 theorem eqvGen_circleStep_iff_of_notMem_circlesAt {x : Fin (4 * n)}
     (hx : (⟦x⟧ : D.CrossingCircle s) ∉ D.circlesAt s c) {y : Fin (4 * n)} :
     EqvGen (D.CircleStep s) x y ↔ EqvGen (D.CircleStep t) x y := by
@@ -171,7 +182,8 @@ theorem eqvGen_circleStep_iff_of_notMem_circlesAt {x : Fin (4 * n)}
     D.smoothingTurn_apply_eq_smoothingTurn_apply
       (fun j hj ↦ D.smoothingChoice_eq_smoothingChoice (hst j hj)) hy']
 
-/-- A circle of `s` avoiding the crossing `c` is a circle of `t` avoiding `c`. -/
+/-- A circle of {lean}`s` avoiding the crossing {lean}`c` is a circle of {lean}`t` avoiding
+{lean}`c`. -/
 theorem mk_notMem_circlesAt_of_notMem {x : Fin (4 * n)}
     (hx : (⟦x⟧ : D.CrossingCircle s) ∉ D.circlesAt s c) :
     (⟦x⟧ : D.CrossingCircle t) ∉ D.circlesAt t c := by
@@ -180,7 +192,8 @@ theorem mk_notMem_circlesAt_of_notMem {x : Fin (4 * n)}
   refine hx (mem_circlesAt.2 ⟨k, (Quotient.sound ?_).symm⟩)
   exact (D.eqvGen_circleStep_iff_of_notMem_circlesAt hst hx).2 (Quotient.exact hk.symm)
 
-/-- The circle of `t` with the same half-edges as a circle of `s` avoiding the crossing `c`. -/
+/-- The circle of {lean}`t` with the same half-edges as a circle of {lean}`s` avoiding the crossing
+{lean}`c`. -/
 private noncomputable def unchangedCircleMap
     (C : {C : D.CrossingCircle s // C ∉ D.circlesAt s c}) :
     {C : D.CrossingCircle t // C ∉ D.circlesAt t c} :=
@@ -195,9 +208,9 @@ private theorem unchangedCircleMap_mk {x : Fin (4 * n)}
   exact (D.eqvGen_circleStep_iff_of_notMem_circlesAt hst hout).1
     (Quotient.exact (Quotient.out_eq (⟦x⟧ : D.CrossingCircle s)))
 
-/-- **The unchanged circles.** For two states agreeing away from the crossing `c`, the circles
-avoiding `c` are the same: the circle of a half-edge in one smoothing corresponds to its circle in
-the other (`TauCeti.PDCode.coe_unchangedCircleEquiv_mk`). -/
+/-- *The unchanged circles.* For two states agreeing away from the crossing {lean}`c`, the circles
+avoiding {lean}`c` are the same: the circle of a half-edge in one smoothing corresponds to its
+circle in the other ({forward}`TauCeti.PDCode.coe_unchangedCircleEquiv_mk`). -/
 noncomputable def unchangedCircleEquiv :
     {C : D.CrossingCircle s // C ∉ D.circlesAt s c} ≃
       {C : D.CrossingCircle t // C ∉ D.circlesAt t c} where
@@ -236,7 +249,7 @@ theorem unchangedCircleEquiv_symm :
   obtain ⟨x, rfl⟩ := Quotient.exists_rep C
   simp
 
-/-- **The number of circles changes as the number of circles through the crossing does.** -/
+/-- *The number of circles changes as the number of circles through the crossing does.* -/
 theorem stateLoopCount_add_card_circlesAt :
     D.stateLoopCount s + #(D.circlesAt t c) = D.stateLoopCount t + #(D.circlesAt s c) := by
   have hcard (u : Fin n → Bool) : Fintype.card (D.CrossingCircle u) =
@@ -248,7 +261,7 @@ theorem stateLoopCount_add_card_circlesAt :
     hcard s, hcard t, Fintype.card_congr (D.unchangedCircleEquiv hst)]
   omega
 
-/-- **The number of circles changes by at most one** along an edge of the cube of resolutions. -/
+/-- *The number of circles changes by at most one* along an edge of the cube of resolutions. -/
 theorem stateLoopCount_le_stateLoopCount_add_one :
     D.stateLoopCount t ≤ D.stateLoopCount s + 1 := by
   have h := D.stateLoopCount_add_card_circlesAt hst
@@ -293,9 +306,10 @@ section Changed
 
 variable (D : PDCode n) {s t : Fin n → Bool} {c : Fin n}
 
-/-- If two circles of `s` and two circles of `t` pass through the crossing `c`, where `s` and `t`
-select different smoothings at `c`, then the only half-edge at `c` on the circles of
-`D.crossing c 0` in both smoothings is `D.crossing c 0` itself. -/
+/-- If two circles of {lean}`s` and two circles of {lean}`t` pass through the crossing {lean}`c`,
+where {lean}`s` and {lean}`t` select different smoothings at {lean}`c`, then the only half-edge at
+{lean}`c` on the circles of {lean}`D.crossing c 0` in both smoothings is {lean}`D.crossing c 0`
+itself. -/
 private theorem eq_zero_of_mk_crossing_eq_mk_crossing
     (hs : (⟦D.crossing c 0⟧ : D.CrossingCircle s) ≠ ⟦D.crossing c 2⟧)
     (ht : (⟦D.crossing c 0⟧ : D.CrossingCircle t) ≠ ⟦D.crossing c 2⟧)
@@ -320,7 +334,7 @@ private theorem eq_zero_of_mk_crossing_eq_mk_crossing
   · rw [h] at et
     exact absurd (et.trans hkt).symm ht
 
-/-- **Two states differing exactly at a crossing do not both have two circles through it.** So
+/-- *Two states differing exactly at a crossing do not both have two circles through it.* So
 along an edge of the cube of resolutions two circles merge into one, one circle splits into two,
 or one circle through the crossing is replaced by one circle. -/
 theorem card_circlesAt_add_card_circlesAt_le_three (hst : ∀ j, j ≠ c → s j = t j)
@@ -366,17 +380,17 @@ theorem card_circlesAt_add_card_circlesAt_le_three (hst : ∀ j, j ≠ c → s j
   rw [← hsum] at hE
   exact Nat.not_even_iff_odd.2 (hE'.add_one) hE
 
-/-- If two circles of `s` pass through the crossing `c` at which `s` and `t` differ, then only one
-circle of `t` does: the two circles of `s` merge. -/
+/-- If two circles of {lean}`s` pass through the crossing {lean}`c` at which {lean}`s` and {lean}`t`
+differ, then only one circle of {lean}`t` does: the two circles of {lean}`s` merge. -/
 theorem card_circlesAt_eq_one_of_card_circlesAt_eq_two (hst : ∀ j, j ≠ c → s j = t j)
     (hc : s c ≠ t c) (hs : #(D.circlesAt s c) = 2) : #(D.circlesAt t c) = 1 := by
   have h := D.card_circlesAt_add_card_circlesAt_le_three hst hc
   have ht := (D.circlesAt_nonempty t c).card_pos
   omega
 
-/-- **Two circles pass through `c` exactly when changing the smoothing at `c` merges them**: for
-states differing exactly at `c`, two circles of `s` pass through `c` if and only if `t` has one
-circle fewer than `s`. -/
+/-- *Two circles pass through {lean}`c` exactly when changing the smoothing at {lean}`c` merges
+them*: for states differing exactly at {lean}`c`, two circles of {lean}`s` pass through {lean}`c` if
+and only if {lean}`t` has one circle fewer than {lean}`s`. -/
 theorem card_circlesAt_eq_two_iff_stateLoopCount_add_one (hst : ∀ j, j ≠ c → s j = t j)
     (hc : s c ≠ t c) :
     #(D.circlesAt s c) = 2 ↔ D.stateLoopCount t + 1 = D.stateLoopCount s := by
@@ -395,8 +409,8 @@ section Coarsening
 
 variable (D : PDCode n) {s t : Fin n → Bool}
 
-/-- If only one circle of `t` passes through each crossing at which `s` and `t` differ, then
-half-edges on one circle of `s` lie on one circle of `t`. -/
+/-- If only one circle of {lean}`t` passes through each crossing at which {lean}`s` and {lean}`t`
+differ, then half-edges on one circle of {lean}`s` lie on one circle of {lean}`t`. -/
 theorem eqvGen_circleStep_of_forall_card_circlesAt_eq_one
     (h : ∀ j, s j ≠ t j → #(D.circlesAt t j) = 1) {x y : Fin (4 * n)}
     (hxy : EqvGen (D.CircleStep s) x y) : EqvGen (D.CircleStep t) x y := by
@@ -431,8 +445,8 @@ variable (D : PDCode n) {s t : Fin n → Bool} {c : Fin n} (hst : ∀ j, j ≠ c
   (ht : #(D.circlesAt t c) = 1)
 include hst ht
 
-/-- If only one circle of `t` passes through the crossing `c`, then half-edges on one circle of
-`s` lie on one circle of `t`. -/
+/-- If only one circle of {lean}`t` passes through the crossing {lean}`c`, then half-edges on one
+circle of {lean}`s` lie on one circle of {lean}`t`. -/
 theorem eqvGen_circleStep_of_card_circlesAt_eq_one {x y : Fin (4 * n)}
     (h : EqvGen (D.CircleStep s) x y) : EqvGen (D.CircleStep t) x y := by
   refine D.eqvGen_circleStep_of_forall_card_circlesAt_eq_one (fun j hj ↦ ?_) h
@@ -440,11 +454,12 @@ theorem eqvGen_circleStep_of_card_circlesAt_eq_one {x y : Fin (4 * n)}
   · exact hjc ▸ ht
   · exact absurd (hst j hjc) hj
 
-/-- **The saddle correspondence of circles.** When only one circle of `t` passes through the
-crossing `c`, the circle of a half-edge in the smoothing `s` determines its circle in the
-smoothing `t` (`TauCeti.PDCode.saddleCircleMap_mk`). This map is the unchanged-circle bijection
-away from `c` (`TauCeti.PDCode.saddleCircleMap_of_notMem`) and sends the circles of `s` through `c`
-onto the circle of `t` through `c` (`TauCeti.PDCode.image_saddleCircleMap_circlesAt`). -/
+/-- *The saddle correspondence of circles.* When only one circle of {lean}`t` passes through the
+crossing {lean}`c`, the circle of a half-edge in the smoothing {lean}`s` determines its circle in
+the smoothing {lean}`t` ({forward}`TauCeti.PDCode.saddleCircleMap_mk`). This map is the
+unchanged-circle bijection away from {lean}`c` ({forward}`TauCeti.PDCode.saddleCircleMap_of_notMem`)
+and sends the circles of {lean}`s` through {lean}`c` onto the circle of {lean}`t` through {lean}`c`
+({forward}`TauCeti.PDCode.image_saddleCircleMap_circlesAt`). -/
 def saddleCircleMap : D.CrossingCircle s → D.CrossingCircle t :=
   Quotient.map' id fun _ _ ↦ D.eqvGen_circleStep_of_card_circlesAt_eq_one hst ht
 

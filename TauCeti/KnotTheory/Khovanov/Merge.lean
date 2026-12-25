@@ -7,26 +7,29 @@ module
 
 public import TauCeti.KnotTheory.Khovanov.CircleTensor
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Saddle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Merge maps for actual resolutions of a PD-code
 
-Suppose two states differ at one crossing and two source circles meet that crossing. Exactly
-one target circle meets it. The map `TauCeti.PDCode.resolutionMergeMap` multiplies the factors
+Suppose two states differ at one crossing and two source circles meet that crossing. Exactly one
+target circle meets it. The map {forward}`TauCeti.PDCode.resolutionMergeMap` multiplies the factors
 of these two source circles and transports all remaining factors, including every labelled
-crossing-free circle. It uses the native quotient correspondence of circles and the indexed
-circle tensor, with no ordering or choice of representatives.
+crossing-free circle. It uses the native quotient correspondence of circles and the indexed circle
+tensor, with no ordering or choice of representatives.
 
-On the enhanced-state basis, two `X` labels on the merged circles give zero. In every other
+On the enhanced-state basis, two $`X` labels on the merged circles give zero. In every other
 case their labels multiply and every other label is retained. The map has quantum degree
-`-1`, compensating for the increase of the state quantum shift along an A-to-B edge. This is
+$`-1`, compensating for the increase of the state quantum shift along an A-to-B edge. This is
 the unsigned merge block of the resolution differential; its cube sign is supplied separately.
 No planarity assumption is needed for a saddle already known to merge two circles.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §2.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §2.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §2.
 -/
 
@@ -46,7 +49,7 @@ section Semiring
 
 variable (R : Type u) [CommSemiring R]
 
-/-- Multiplication on the two circles merged at `c`, and identity on every other factor of the
+/-- Multiplication on the two circles merged at {lean}`c`, and identity on every other factor of the
 actual resolved-circle tensor. The one-circle target condition follows from the source count. -/
 noncomputable def resolutionMergeMap :
     Khovanov.CircleTensor R (D.ResolvedCircle s) →ₐ[R]
@@ -96,8 +99,8 @@ private theorem no_double_label_iff (l : D.ResolvedCircle s → Bool) :
       · exact False.elim (hl ⟨hb.2, ha.2⟩)
       · rfl
 
-/-- On enhanced states the merged labels obey `1·1=1`, `1·X=X·1=X`, and `X·X=0`;
-all other labels follow their unchanged circle. -/
+/-- On enhanced states the merged labels obey $`1\cdot1=1`, $`1\cdot X=X\cdot1=X`, and
+$`X\cdot X=0`; all other labels follow their unchanged circle. -/
 @[simp↓]
 theorem resolutionMergeMap_circleBasis (l : D.ResolvedCircle s → Bool) :
     D.resolutionMergeMap hst hc hs R (Khovanov.circleBasis R _ l) =
@@ -111,7 +114,7 @@ end Semiring
 
 variable (R : Type u) [CommRing R]
 
-/-- An actual resolution merge has quantum degree `-1`. -/
+/-- An actual resolution merge has quantum degree $`-1`. -/
 theorem isHomogeneous_resolutionMergeMap :
     LinearMap.IsHomogeneous (D.resolutionMergeMap hst hc hs R).toLinearMap
       (Khovanov.circleQuantumGrading R (D.ResolvedCircle s)).piece

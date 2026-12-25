@@ -10,58 +10,69 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.Tactic.FinCases
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PD-codes
 
-A PD-code records finite combinatorial crossing data for a link. The `halfEdge` permutation lists
-the four half-edges at each crossing, while the perfect matching `edgePair` joins the two
-half-edges at the ends of each arc. Opposite slots form the two local strands, one of which is
-selected by `overPair`. Crossing-free components are recorded separately.
+A PD-code records finite combinatorial crossing data for a link. The
+{forward (full := TauCeti.PDCode.halfEdge)}`halfEdge` permutation lists the four half-edges at each
+crossing, while the perfect matching {forward (full := TauCeti.PDCode.edgePair)}`edgePair` joins the
+two half-edges at the ends of each arc. Opposite slots form the two local strands, one of which is
+selected by {forward (full := TauCeti.PDCode.overPair)}`overPair`. Crossing-free components are
+recorded separately.
 
-`OrientedPDCode` decorates this data with compatible directions on the arcs and crossing-free
-components. `FramedOrientedPDCode` further assigns an integer framing to every component. The
-forgetful maps between these three presentation layers let results use only the data they need.
+{forward (full := TauCeti.OrientedPDCode)}`OrientedPDCode` decorates this data with compatible
+directions on the arcs and crossing-free components.
+{forward (full := TauCeti.FramedOrientedPDCode)}`FramedOrientedPDCode` further assigns an integer
+framing to every component. The forgetful maps between these three presentation layers let results
+use only the data they need.
 
-This is a code-level presentation: `PDCode` neither imposes planarity nor provides a geometric
-realization, so these must be supplied separately. Keeping the code finite and explicit avoids
-choosing a privileged geometric embedding.
+This is a code-level presentation: {forward (full := TauCeti.PDCode)}`PDCode` neither imposes
+planarity nor provides a geometric realization, so these must be supplied separately. Keeping the
+code finite and explicit avoids choosing a privileged geometric embedding.
 
-The PD-code encoding adapts M. Mastin, *Links and Planar Diagram Codes*, Definitions 2--3,
-which develops the Bar-Natan/KnotTheory PD convention. Mastin lists, at each crossing, the labels of
-the four incident arcs counterclockwise from the incoming under-edge. Here `halfEdge` labels
-half-edges rather than arcs, the four slots of a crossing are read counterclockwise from any
-starting slot, the over-strand is recorded by the separate bit `overPair`, and crossing-free
-components are counted separately. The diagram and crossing-sign conventions
-follow W. B. R. Lickorish, *An Introduction to Knot Theory*, GTM 175, Chapter 1. The framing
-convention follows R. Gompf and A. Stipsicz, *4-Manifolds and Kirby Calculus*, GSM 20, Section 4.5,
-especially Proposition 4.5.8.
+The PD-code encoding adapts M. Mastin, _Links and Planar Diagram Codes_, Definitions 2--3, which
+develops the Bar-Natan/KnotTheory PD convention. Mastin lists, at each crossing, the labels of the
+four incident arcs counterclockwise from the incoming under-edge. Here
+{forward (full := TauCeti.PDCode.halfEdge)}`halfEdge` labels half-edges rather than arcs, the four
+slots of a crossing are read counterclockwise from any starting slot, the over-strand is recorded by
+the separate bit {forward (full := TauCeti.PDCode.overPair)}`overPair`, and crossing-free components
+are counted separately. The diagram and crossing-sign conventions follow W. B. R. Lickorish, _An
+Introduction to Knot Theory_, GTM 175, Chapter 1. The framing convention follows R. Gompf and A.
+Stipsicz, _4-Manifolds and Kirby Calculus_, GSM 20, Section 4.5, especially Proposition 4.5.8.
 
 ## Main definitions
 
-* `TauCeti.PDCode`: an unoriented PD-code with `n` crossings.
-* `TauCeti.OrientedPDCode`: an orientation decoration of a PD-code.
-* `TauCeti.FramedOrientedPDCode`: a framing decoration of an oriented PD-code.
-* `TauCeti.PDCode.halfEdgeSuccEquiv`: the half-edge positions of a code with one crossing more.
-* `TauCeti.PDCode.mirror` and `TauCeti.PDCode.relabel`: reflection and relabelling along
-  equivalences of the finite index types.
-* `TauCeti.PDCode.reconnect`: reconnect the arcs ending at two half-edges, joining them.
-* `TauCeti.PDCode.slotSmoothing`: the two smoothings of the four slots at a crossing.
-* `TauCeti.PDCode.kink`: the one-crossing kink diagram, and `TauCeti.OrientedPDCode.positiveKink`,
-  its orientation with a positive crossing.
-* `TauCeti.OrientedPDCode.reverse`: reversal of every component orientation.
-* `TauCeti.OrientedPDCode.crossingSign`: the sign derived from the local oriented crossing data.
-* `TauCeti.OrientedPDCode.writhe`: the sum of the crossing signs.
-* `TauCeti.OrientedPDCode.positiveCrossingCount`, `TauCeti.OrientedPDCode.negativeCrossingCount`:
-  the numbers `n₊` and `n₋` of positive and negative crossings.
+* {forward}`TauCeti.PDCode`: an unoriented PD-code with $`n` crossings.
+* {forward}`TauCeti.OrientedPDCode`: an orientation decoration of a PD-code.
+* {forward}`TauCeti.FramedOrientedPDCode`: a framing decoration of an oriented PD-code.
+* {forward}`TauCeti.PDCode.halfEdgeSuccEquiv`: the half-edge positions of a code with one crossing
+  more.
+* {forward}`TauCeti.PDCode.mirror` and {forward}`TauCeti.PDCode.relabel`: reflection and relabelling
+  along equivalences of the finite index types.
+* {forward}`TauCeti.PDCode.reconnect`: reconnect the arcs ending at two half-edges, joining them.
+* {forward}`TauCeti.PDCode.slotSmoothing`: the two smoothings of the four slots at a crossing.
+* {forward}`TauCeti.PDCode.kink`: the one-crossing kink diagram, and
+  {forward}`TauCeti.OrientedPDCode.positiveKink`, its orientation with a positive crossing.
+* {forward}`TauCeti.OrientedPDCode.reverse`: reversal of every component orientation.
+* {forward}`TauCeti.OrientedPDCode.crossingSign`: the sign derived from the local oriented crossing
+  data.
+* {forward}`TauCeti.OrientedPDCode.writhe`: the sum of the crossing signs.
+* {forward}`TauCeti.OrientedPDCode.positiveCrossingCount`,
+  {forward}`TauCeti.OrientedPDCode.negativeCrossingCount`: the numbers $`n_+` and $`n_-` of positive
+  and negative crossings.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.crossingSign_eq_one_iff` and
-  `crossingSign_eq_neg_one_iff` characterize the two possible crossing signs.
-* `TauCeti.PDCode.mirror_mirror` and `TauCeti.PDCode.relabel_relabel` give the basic operation
-  laws.
-* `TauCeti.OrientedPDCode.unlinkEquiv` classifies zero-crossing oriented PD-codes.
+* {forward}`TauCeti.OrientedPDCode.crossingSign_eq_one_iff` and
+  {forward (full := TauCeti.OrientedPDCode.crossingSign_eq_neg_one_iff)}`crossingSign_eq_neg_one_iff`
+  characterize the two possible crossing signs.
+* {forward}`TauCeti.PDCode.mirror_mirror` and {forward}`TauCeti.PDCode.relabel_relabel` give the
+  basic operation laws.
+* {forward}`TauCeti.OrientedPDCode.unlinkEquiv` classifies zero-crossing oriented PD-codes.
 -/
 
 public section
@@ -70,22 +81,23 @@ namespace TauCeti
 
 namespace PDCode
 
-/-- The standard equivalence between crossing-slot pairs and the `4 * n` half-edge positions. -/
+/-- The standard equivalence between crossing-slot pairs and the $`4 \cdot n` half-edge positions.
+-/
 def crossingSlotEquiv (n : ℕ) : Fin n × Fin 4 ≃ Fin (4 * n) :=
   finProdFinEquiv.trans (finCongr (Nat.mul_comm n 4))
 
-/-- The crossing-slot equivalence numbers slot `s` at crossing `i` by `s + 4 * i`. -/
+/-- The crossing-slot equivalence numbers slot $`s` at crossing {lean}`i` by $`s + 4 \cdot i`. -/
 @[simp]
 theorem crossingSlotEquiv_apply_val {n : ℕ} (i : Fin n) (slot : Fin 4) :
     (crossingSlotEquiv n (i, slot)).val = slot.val + 4 * i.val :=
   (rfl)
 
-/-- The half-edge positions of a code with one crossing more: the `4 * n` positions of the first
-`n` crossings, followed by the four slots of the new last crossing. -/
+/-- The half-edge positions of a code with one crossing more: the $`4 \cdot n` positions of the
+first {lean}`n` crossings, followed by the four slots of the new last crossing. -/
 def halfEdgeSuccEquiv (n : ℕ) : Fin (4 * n) ⊕ Fin 4 ≃ Fin (4 * (n + 1)) :=
   finSumFinEquiv.trans (finCongr (by omega))
 
-/-- A slot of one of the first `n` crossings keeps its half-edge position when a crossing is
+/-- A slot of one of the first {lean}`n` crossings keeps its half-edge position when a crossing is
 added last. -/
 @[simp]
 theorem crossingSlotEquiv_succ_castSucc {n : ℕ} (i : Fin n) (slot : Fin 4) :
@@ -106,13 +118,15 @@ theorem crossingSlotEquiv_apply_val_mod_four {n : ℕ} (i : Fin n) (slot : Fin 4
   rw [crossingSlotEquiv_apply_val]
   omega
 
-/-- A half-edge position of the first `n` crossings keeps its value when a crossing is added. -/
+/-- A half-edge position of the first {lean}`n` crossings keeps its value when a crossing is added.
+-/
 @[simp]
 theorem halfEdgeSuccEquiv_apply_inl_val {n : ℕ} (x : Fin (4 * n)) :
     (halfEdgeSuccEquiv n (.inl x)).val = x.val :=
   (rfl)
 
-/-- The slots of the added crossing follow the `4 * n` positions of the first `n` crossings. -/
+/-- The slots of the added crossing follow the $`4 \cdot n` positions of the first {lean}`n`
+crossings. -/
 @[simp]
 theorem halfEdgeSuccEquiv_apply_inr_val {n : ℕ} (slot : Fin 4) :
     (halfEdgeSuccEquiv n (.inr slot)).val = slot.val + 4 * n :=
@@ -134,13 +148,13 @@ theorem oppositeCrossingSlot_apply_val (slot : Fin 4) :
     (oppositeCrossingSlot slot).val = (slot + 2).val := by
   rw [oppositeCrossingSlot_apply]
 
-/-- The opposite-slot permutation swaps slots `0`, `2` and slots `1`, `3`. -/
+/-- The opposite-slot permutation swaps slots $`0`, $`2` and slots $`1`, $`3`. -/
 theorem oppositeCrossingSlot_eq_swap_mul_swap :
     oppositeCrossingSlot = Equiv.swap 0 2 * Equiv.swap 1 3 := by
   decide
 
 -- Not `@[simp]`: `oppositeCrossingSlot_apply_val` already rewrites the left-hand side.
-/-- Exactly one of a slot and its opposite slot is one of the last two slots `2`, `3`. -/
+/-- Exactly one of a slot and its opposite slot is one of the last two slots $`2`, $`3`. -/
 theorem two_le_oppositeCrossingSlot_val_iff (slot : Fin 4) :
     2 ≤ (oppositeCrossingSlot slot).val ↔ ¬2 ≤ slot.val := by
   fin_cases slot <;> decide
@@ -152,51 +166,52 @@ theorem oppositeCrossingSlot_apply_oppositeCrossingSlot (slot : Fin 4) :
   fin_cases slot <;> decide
 
 /-- The two smoothings of the four slots at a crossing, indexed by an over-pair indicator.
-`slotSmoothing false` pairs slot `0` with slot `3` and slot `1` with slot `2`, and
-`slotSmoothing true` pairs slot `0` with slot `1` and slot `2` with slot `3`: in both cases each
-slot of the pair indicated is joined to the slot preceding it in the counterclockwise order.
-Applied to `D.overPair i` it is therefore the `A`-smoothing at crossing `i`, the one turning left
-off the over-strand, and applied to `!D.overPair i` the `B`-smoothing. -/
+{lean}`slotSmoothing false` pairs slot $`0` with slot $`3` and slot $`1` with slot $`2`, and
+{lean}`slotSmoothing true` pairs slot $`0` with slot $`1` and slot $`2` with slot $`3`: in both
+cases each slot of the pair indicated is joined to the slot preceding it in the counterclockwise
+order. Applied to the bit {forward (full := TauCeti.PDCode.overPair)}`overPair` of a diagram at
+crossing $`i` it is therefore the $`A`-smoothing at crossing $`i`, the one turning left off the
+over-strand, and applied to the negation of that bit the $`B`-smoothing. -/
 def slotSmoothing (b : Bool) : Equiv.Perm (Fin 4) :=
   if b then Equiv.swap 0 1 * Equiv.swap 2 3 else Equiv.swap 0 3 * Equiv.swap 1 2
 
-/-- The `true` smoothing pairs slots `0`-`1` and `2`-`3`. -/
+/-- The {name}`true` smoothing pairs slots $`0`-$`1` and $`2`-$`3`. -/
 @[simp] theorem slotSmoothing_true :
     slotSmoothing true = Equiv.swap 0 1 * Equiv.swap 2 3 := (rfl)
 
-/-- The `false` smoothing pairs slots `0`-`3` and `1`-`2`. -/
+/-- The {name}`false` smoothing pairs slots $`0`-$`3` and $`1`-$`2`. -/
 @[simp] theorem slotSmoothing_false :
     slotSmoothing false = Equiv.swap 0 3 * Equiv.swap 1 2 := (rfl)
 
-/-- The `true` smoothing joins slot `0` to slot `1`. -/
+/-- The {name}`true` smoothing joins slot $`0` to slot $`1`. -/
 theorem slotSmoothing_true_zero : slotSmoothing true 0 = 1 := by
   rw [slotSmoothing_true]; decide
 
-/-- The `true` smoothing joins slot `1` to slot `0`. -/
+/-- The {name}`true` smoothing joins slot $`1` to slot $`0`. -/
 theorem slotSmoothing_true_one : slotSmoothing true 1 = 0 := by
   rw [slotSmoothing_true]; decide
 
-/-- The `true` smoothing joins slot `2` to slot `3`. -/
+/-- The {name}`true` smoothing joins slot $`2` to slot $`3`. -/
 theorem slotSmoothing_true_two : slotSmoothing true 2 = 3 := by
   rw [slotSmoothing_true]; decide
 
-/-- The `true` smoothing joins slot `3` to slot `2`. -/
+/-- The {name}`true` smoothing joins slot $`3` to slot $`2`. -/
 theorem slotSmoothing_true_three : slotSmoothing true 3 = 2 := by
   rw [slotSmoothing_true]; decide
 
-/-- The `false` smoothing joins slot `0` to slot `3`. -/
+/-- The {name}`false` smoothing joins slot $`0` to slot $`3`. -/
 theorem slotSmoothing_false_zero : slotSmoothing false 0 = 3 := by
   rw [slotSmoothing_false]; decide
 
-/-- The `false` smoothing joins slot `1` to slot `2`. -/
+/-- The {name}`false` smoothing joins slot $`1` to slot $`2`. -/
 theorem slotSmoothing_false_one : slotSmoothing false 1 = 2 := by
   rw [slotSmoothing_false]; decide
 
-/-- The `false` smoothing joins slot `2` to slot `1`. -/
+/-- The {name}`false` smoothing joins slot $`2` to slot $`1`. -/
 theorem slotSmoothing_false_two : slotSmoothing false 2 = 1 := by
   rw [slotSmoothing_false]; decide
 
-/-- The `false` smoothing joins slot `3` to slot `0`. -/
+/-- The {name}`false` smoothing joins slot $`3` to slot $`0`. -/
 theorem slotSmoothing_false_three : slotSmoothing false 3 = 0 := by
   rw [slotSmoothing_false]; decide
 
@@ -228,7 +243,7 @@ theorem slotSmoothing_injective : Function.Injective slotSmoothing := by
 
 /-- A local smoothing never joins a slot to the opposite slot: the two arcs of a smoothing cut
 across the two local strands instead of following them, which is what distinguishes a smoothing
-from `TauCeti.PDCode.crossingTurn`. -/
+from {name (scope := "TauCeti.KnotTheory.PDCode.Components")}`TauCeti.PDCode.crossingTurn`. -/
 theorem slotSmoothing_ne_oppositeCrossingSlot (b : Bool) (slot : Fin 4) :
     slotSmoothing b slot ≠ oppositeCrossingSlot slot := by
   have key : ∀ (c : Bool) (t : Fin 4), (slotSmoothing c t).val ≠ (t + 2).val := by
@@ -280,13 +295,16 @@ theorem orbitCount_oppositeCrossingSlot_mul_slotSmoothing (b : Bool) :
 
 end PDCode
 
-/-- A finite unoriented PD-code with `n` crossings.
+/-- A finite unoriented PD-code with {lean}`n` crossings.
 
-The `4 * n` half-edges are grouped into four slots for each crossing by `halfEdge`, listed
-counterclockwise around the crossing. The perfect matching `edgePair` joins the two half-edges at
-the ends of each arc. Slots `0` and `2` form one local strand, while slots `1` and `3` form the
-other. `crossinglessComponentCount` counts circle components which meet no crossing.
-`overPair i = false` selects the `0`-`2` strand as over, while `true` selects the `1`-`3` strand. -/
+The $`4 \cdot n` half-edges are grouped into four slots for each crossing by
+{forward (full := TauCeti.PDCode.halfEdge)}`halfEdge`, listed counterclockwise around the crossing.
+The perfect matching {forward (full := TauCeti.PDCode.edgePair)}`edgePair` joins the two half-edges
+at the ends of each arc. Slots $`0` and $`2` form one local strand, while slots $`1` and $`3` form
+the other. {forward (full := TauCeti.PDCode.crossinglessComponentCount)}`crossinglessComponentCount`
+counts circle components which meet no crossing.
+{forward_lean}`∀ (D : TauCeti.PDCode n) (i : Fin n), D.overPair i = false` selects the $`0`-$`2`
+strand as over, while {name}`true` selects the $`1`-$`3` strand. -/
 @[ext]
 structure PDCode (n : ℕ) where
   /-- The half-edge labels occupying the four slots of each crossing. -/
@@ -301,7 +319,8 @@ structure PDCode (n : ℕ) where
 /-- An oriented PD-code, consisting of an unoriented code and compatible component directions. -/
 @[ext (flat := false)]
 structure OrientedPDCode (n : ℕ) extends PDCode n where
-  /-- Whether an arc points away from its incident crossing (`true`) or toward it (`false`). -/
+  /-- Whether an arc points away from its incident crossing ({name}`true`) or toward it
+  ({name}`false`). -/
   orientation : Fin (4 * n) → Bool
   /-- The direction on an arc reverses at its paired half-edge. -/
   orientation_edgePair : ∀ h, orientation (edgePair.val h) = !orientation h
@@ -310,18 +329,20 @@ structure OrientedPDCode (n : ℕ) extends PDCode n where
     orientation (halfEdge (PDCode.crossingSlotEquiv n (i, PDCode.oppositeCrossingSlot slot))) =
       !orientation (halfEdge (PDCode.crossingSlotEquiv n (i, slot)))
   /-- The orientations of the circle components which meet no crossing, one entry per component.
-  For such a circle, `true` and `false` simply label its two orientations, which
-  `TauCeti.OrientedPDCode.reverse` exchanges. -/
+  For such a circle, {name}`true` and {name}`false` simply label its two orientations, which
+  {forward}`TauCeti.OrientedPDCode.reverse` exchanges. -/
   crossinglessComponents : Multiset Bool
   /-- The orientation multiset has one entry per crossing-free component of the underlying code. -/
   card_crossinglessComponents : crossinglessComponents.card = crossinglessComponentCount
 
 /-- A framed oriented PD-code.
 
-On a component meeting a crossing, `framing` is an integer constant along arc pairings and local
-strands. For crossing-free components, `crossinglessFramings` keeps each orientation paired with
-its framing integer. These integers measure the chosen framing relative to the Seifert (`0`-)
-framing. The diagram's blackboard framing instead has coefficient equal to the component writhe. -/
+On a component meeting a crossing, {forward (full := TauCeti.FramedOrientedPDCode.framing)}`framing`
+is an integer constant along arc pairings and local strands. For crossing-free components,
+{forward (full := TauCeti.FramedOrientedPDCode.crossinglessFramings)}`crossinglessFramings` keeps
+each orientation paired with its framing integer. These integers measure the chosen framing relative
+to the Seifert ($`0`-) framing. The diagram's blackboard framing instead has coefficient equal to
+the component writhe. -/
 @[ext (flat := false)]
 structure FramedOrientedPDCode (n : ℕ) extends OrientedPDCode n where
   /-- The Seifert-relative framing coefficient of the component through each half-edge. -/
@@ -362,11 +383,11 @@ theorem crossing_eq_crossing_iff (D : PDCode n) {i j : Fin n} {k l : Fin 4} :
     D.crossing i k = D.crossing j l ↔ i = j ∧ k = l := by
   simp
 
-/-- Let `D'` be a code with one crossing more than `D`, whose first `n` crossings keep the
-half-edges of `D` and whose last crossing takes the four new half-edge positions. A permutation of
-the half-edges of `D'` that acts at each crossing `i` by the local permutation `f i` of its slots
-is the permutation of the half-edges of `D` acting at each crossing `i` by `f i.castSucc`,
-together with `f (Fin.last n)` on the four new slots. -/
+/-- Let {lean}`D'` be a code with one crossing more than {lean}`D`, whose first {lean}`n` crossings
+keep the half-edges of {lean}`D` and whose last crossing takes the four new half-edge positions. A
+permutation of the half-edges of {lean}`D'` that acts at each crossing $`i` by the local permutation
+$`f(i)` of its slots is the permutation of the half-edges of {lean}`D` acting at each crossing $`i`
+by $`f(\operatorname{castSucc}(i))`, together with {lean}`f (Fin.last n)` on the four new slots. -/
 theorem eq_permCongr_sumCongr_of_halfEdge_eq {D : PDCode n} {D' : PDCode (n + 1)}
     (hD : D'.halfEdge = (halfEdgeSuccEquiv n).permCongr (Equiv.Perm.sumCongr D.halfEdge 1))
     {σ : Equiv.Perm (Fin (4 * n))} {τ : Equiv.Perm (Fin (4 * (n + 1)))}
@@ -473,13 +494,14 @@ theorem mirror_eq_self_of_zero_crossings (D : PDCode 0) : D.mirror = D :=
 
 section Reconnect
 
-/-- **Reconnecting two arcs.** Cut the arc of `D` ending at the half-edge `p` and the arc ending
-at `q`, and join `p` to `q` and the other end `D.edgePair.val p` of the first arc to the other end
-`D.edgePair.val q` of the second (`TauCeti.PerfectMatching.reconnect`). The crossings, their
-over-strands and the crossing-free circles are unchanged. This is how a smoothing of a crossing
-added by `TauCeti.PDCode.insertCrossing` reconnects the cut arcs. The two arcs are distinct when
-`q ≠ p` and `q ≠ D.edgePair.val p`; when `q = D.edgePair.val p` both choices name the same arc and
-the code is left unchanged. -/
+/-- *Reconnecting two arcs.* Cut the arc of {lean}`D` ending at the half-edge {lean}`p` and the arc
+ending at {lean}`q`, and join {lean}`p` to {lean}`q` and the other end {lean}`D.edgePair.val p` of
+the first arc to the other end {lean}`D.edgePair.val q` of the second
+({name}`TauCeti.PerfectMatching.reconnect`). The crossings, their over-strands and the crossing-free
+circles are unchanged. This is how a smoothing of a crossing added by
+{name (scope := "TauCeti.KnotTheory.PDCode.CrossingInsertion.Basic")}`TauCeti.PDCode.insertCrossing`
+reconnects the cut arcs. The two arcs are distinct when $`q \ne p` and {lean}`q ≠ D.edgePair.val p`;
+when {lean}`q = D.edgePair.val p` both choices name the same arc and the code is left unchanged. -/
 def reconnect (D : PDCode n) (p q : Fin (4 * n)) : PDCode n where
   halfEdge := D.halfEdge
   edgePair := D.edgePair.reconnect p q
@@ -505,19 +527,19 @@ section
 
 variable {p q}
 
-/-- In the code reconnected at the distinct half-edges `p` and `q`, the half-edge `p` is joined to
-`q`. -/
+/-- In the code reconnected at the distinct half-edges {lean}`p` and {lean}`q`, the half-edge
+{lean}`p` is joined to {lean}`q`. -/
 theorem reconnect_edgePair_val_self (h : q ≠ p) : (D.reconnect p q).edgePair.val p = q := by
   rw [reconnect_edgePair, PerfectMatching.reconnect_val_self h]
 
-/-- In the code reconnected at the distinct half-edges `p` and `q`, the other end of the old arc
-at `p` is joined to the other end of the old arc at `q`. -/
+/-- In the code reconnected at the distinct half-edges {lean}`p` and {lean}`q`, the other end of the
+old arc at {lean}`p` is joined to the other end of the old arc at {lean}`q`. -/
 theorem reconnect_edgePair_val_edgePair_val_self (h : q ≠ p) :
     (D.reconnect p q).edgePair.val (D.edgePair.val p) = D.edgePair.val q := by
   rw [reconnect_edgePair, PerfectMatching.reconnect_val_val_self h]
 
-/-- In the code reconnected at the distinct half-edges `p` and `q`, the other end of the old arc
-at `q` is joined to the other end of the old arc at `p`. -/
+/-- In the code reconnected at the distinct half-edges {lean}`p` and {lean}`q`, the other end of the
+old arc at {lean}`q` is joined to the other end of the old arc at {lean}`p`. -/
 theorem reconnect_edgePair_val_edgePair_val_right (h : q ≠ p) :
     (D.reconnect p q).edgePair.val (D.edgePair.val q) = D.edgePair.val p := by
   rw [reconnect_edgePair, PerfectMatching.reconnect_val_val_right h]
@@ -528,8 +550,8 @@ theorem reconnect_edgePair_val_of_ne {x : Fin (4 * n)} (hxp : x ≠ p) (hxq : x 
     (D.reconnect p q).edgePair.val x = D.edgePair.val x := by
   rw [reconnect_edgePair, PerfectMatching.reconnect_val_of_ne hxp hxq hxp' hxq']
 
-/-- Reconnecting `p` with the other end of the arc at `q` joins `q` to the other end of the arc
-at `p`. -/
+/-- Reconnecting {lean}`p` with the other end of the arc at {lean}`q` joins {lean}`q` to the other
+end of the arc at {lean}`p`. -/
 theorem reconnect_edgePair_val_edgePair_val_of_ne (h : q ≠ D.edgePair.val p) :
     (D.reconnect p (D.edgePair.val q)).edgePair.val q = D.edgePair.val p := by
   rw [reconnect_edgePair, PerfectMatching.reconnect_val_val_of_ne h]
@@ -545,7 +567,7 @@ end
   apply PDCode.ext <;> simp
 
 /-- The arcs of the reconnected code are the old arcs conjugated by the transposition of
-`D.edgePair.val p` with `q`. -/
+{lean}`D.edgePair.val p` with {lean}`q`. -/
 theorem reconnect_edgePair_val :
     (D.reconnect p q).edgePair.val = (Equiv.swap (D.edgePair.val p) q).permCongr D.edgePair.val :=
   PerfectMatching.reconnect_val _ _ _
@@ -601,7 +623,7 @@ theorem crossingBlockEquiv_trans {m r : ℕ} (cross₁ : Fin n ≃ Fin m) (cross
   simp
 
 /-- Renaming the crossings of a code with one crossing added last by the cyclic rotation sends
-slot `s` of the old crossing `j` to slot `s` of crossing `j + 1`. -/
+slot {lean}`s` of the old crossing {lean}`j` to slot {lean}`s` of crossing $`j + 1`. -/
 theorem crossingBlockEquiv_finRotate_halfEdgeSuccEquiv_inl {m : ℕ} (j : Fin m) (s : Fin 4) :
     crossingBlockEquiv (finRotate (m + 1))
         (halfEdgeSuccEquiv m (.inl (crossingSlotEquiv m (j, s)))) =
@@ -610,18 +632,19 @@ theorem crossingBlockEquiv_finRotate_halfEdgeSuccEquiv_inl {m : ℕ} (j : Fin m)
     Fin.finRotate_castSucc]
 
 /-- Renaming the crossings of a code with one crossing added last by the cyclic rotation sends
-slot `s` of the added crossing to slot `s` of crossing `0`. -/
+slot {lean}`s` of the added crossing to slot {lean}`s` of crossing $`0`. -/
 theorem crossingBlockEquiv_finRotate_halfEdgeSuccEquiv_inr {m : ℕ} (s : Fin 4) :
     crossingBlockEquiv (finRotate (m + 1)) (halfEdgeSuccEquiv m (.inr s)) =
       crossingSlotEquiv (m + 1) (0, s) := by
   rw [← crossingSlotEquiv_succ_last, crossingBlockEquiv_apply_crossingSlotEquiv, finRotate_last]
 
 /-- Relabel the half-edges and crossings of a code along equivalences of their index types: the
-half-edge `h` becomes `half h` and the crossing `j` becomes `cross j`. Slots are kept, so the
-half-edge in slot `s` of crossing `cross j` is `half` of the half-edge in slot `s` of crossing `j`;
-arcs join the images of the half-edges they joined, the over-strand choice at `cross j` is the one
-at `j`, and the number of crossing-free components is unchanged. The half-edge equivalence need
-not be the one induced by the crossing equivalence. -/
+half-edge $`h` becomes $`\operatorname{half}(h)` and the crossing $`j` becomes
+$`\operatorname{cross}(j)`. Slots are kept, so the half-edge in slot $`s` of crossing
+$`\operatorname{cross}(j)` is {lean}`half` of the half-edge in slot $`s` of crossing $`j`; arcs join
+the images of the half-edges they joined, the over-strand choice at $`\operatorname{cross}(j)` is
+the one at $`j`, and the number of crossing-free components is unchanged. The half-edge equivalence
+need not be the one induced by the crossing equivalence. -/
 def relabel {m : ℕ} (D : PDCode n) (half : Fin (4 * n) ≃ Fin (4 * m))
     (cross : Fin n ≃ Fin m) : PDCode m where
   halfEdge := (crossingBlockEquiv cross).equivCongr half D.halfEdge
@@ -634,8 +657,9 @@ section Relabel
 variable {m : ℕ} (D : PDCode n) (half : Fin (4 * n) ≃ Fin (4 * m)) (cross : Fin n ≃ Fin m)
 
 /-- The half-edge permutation of a relabelled code is
-`half ∘ D.halfEdge ∘ (crossingBlockEquiv cross).symm`: the half-edge in slot `s` of crossing
-`cross j` is `half` of the half-edge of `D` in slot `s` of crossing `j`. -/
+{lean}`half ∘ D.halfEdge ∘ (crossingBlockEquiv cross).symm`: the half-edge in slot $`s` of crossing
+$`\operatorname{cross}(j)` is {lean}`half` of the half-edge of {lean}`D` in slot $`s` of crossing
+$`j`. -/
 @[simp] theorem relabel_halfEdge : (D.relabel half cross).halfEdge =
     (crossingBlockEquiv cross).equivCongr half D.halfEdge := (rfl)
 
@@ -688,8 +712,8 @@ theorem relabel_halfEdge_symm_halfEdge :
   ext x
   simp [crossingBlockEquiv_refl]
 
-/-- A matching of the positions of the half-edges of `D` is the relabelled matching of `D` once
-it joins the positions of every arc of `D`. -/
+/-- A matching of the positions of the half-edges of {lean}`D` is the relabelled matching of
+{lean}`D` once it joins the positions of every arc of {lean}`D`. -/
 theorem eq_relabel_edgePair_of_crossing {M : PerfectMatching (Fin (4 * n))}
     (hM : ∀ i j k l, D.edgePair.val (D.crossing i k) = D.crossing j l →
       M.val (crossingSlotEquiv n (i, k)) = crossingSlotEquiv n (j, l)) :
@@ -706,8 +730,8 @@ theorem eq_relabel_edgePair_of_crossing {M : PerfectMatching (Fin (4 * n))}
 
 end Relabel
 
-/-- The one-crossing knot diagram: a single kink. Its single crossing has the slot pair `1`-`3`
-as its over-strand, and its two arcs join slot `0` to slot `1` and slot `2` to slot `3`, so the
+/-- The one-crossing knot diagram: a single kink. Its single crossing has the slot pair $`1`-$`3`
+as its over-strand, and its two arcs join slot $`0` to slot $`1` and slot $`2` to slot $`3`, so the
 strand doubles back on itself, as in the first Reidemeister move. -/
 def kink : PDCode 1 where
   halfEdge := 1
@@ -723,7 +747,7 @@ def kink : PDCode 1 where
 /-- The kink has no crossing-free component. -/
 @[simp] theorem kink_crossinglessComponentCount : kink.crossinglessComponentCount = 0 := (rfl)
 
-/-- The over-strand of the kink is the slot pair `1`-`3`. -/
+/-- The over-strand of the kink is the slot pair $`1`-$`3`. -/
 @[simp] theorem kink_overPair (i : Fin 1) : kink.overPair i = true := (rfl)
 
 /-- The half-edge of the kink in a given crossing slot is that slot. -/
@@ -749,15 +773,15 @@ namespace OrientedPDCode
 
 variable {n : ℕ}
 
-/-- The orientation reverses between two opposite slots `s` and `t = s + 2` of a crossing. -/
+/-- The orientation reverses between two opposite slots {lean}`s` and $`t = s + 2` of a crossing. -/
 theorem orientation_crossing_of_add_two_eq (D : OrientedPDCode n) (i : Fin n) {s t : Fin 4}
     (hst : s + 2 = t) :
     D.orientation (D.crossing i t) = !D.orientation (D.crossing i s) := by
   rw [← hst, ← PDCode.oppositeCrossingSlot_apply, PDCode.crossing_apply, PDCode.crossing_apply,
     D.orientation_oppositeCrossingSlot]
 
-/-- The orientations at the four slots of a crossing are determined by those at the slots `0`
-and `1`, since the orientation reverses between opposite slots. -/
+/-- The orientations at the four slots of a crossing are determined by those at the slots $`0`
+and $`1`, since the orientation reverses between opposite slots. -/
 theorem orientation_crossing_eq (D : OrientedPDCode n) (i : Fin n) (k : Fin 4) :
     D.orientation (D.crossing i k) =
       ![D.orientation (D.crossing i 0), D.orientation (D.crossing i 1),
@@ -774,12 +798,13 @@ theorem ne_edgePair_of_orientation_eq (D : OrientedPDCode n) {x y : Fin (4 * n)}
   rintro rfl
   simp at h
 
-/-- The sign of crossing `i`:`1` if the crossing is right-handed and `-1` if it is left-handed,
-as in Lickorish, Chapter 1. The slots are read counterclockwise in the oriented plane and
-`orientation` is `true` at the half-edges where the strands leave the crossing. The crossing is
-right-handed when a counterclockwise quarter turn takes the direction of the over-strand to that
-of the under-strand; in terms of the code, the sign is `1` exactly when `overPair i` records
-whether the orientations at slots `0` and `1` differ. -/
+/-- The sign of crossing {lean}`i`:$`1` if the crossing is right-handed and $`-1` if it is
+left-handed, as in Lickorish, Chapter 1. The slots are read counterclockwise in the oriented plane
+and {name}`orientation` is {name}`true` at the half-edges where the strands leave the crossing. The
+crossing is right-handed when a counterclockwise quarter turn takes the direction of the over-strand
+to that of the under-strand; in terms of the code, the sign is $`1` exactly when
+{forward_lean (ns := TauCeti.PDCode)}`overPair i` records whether the orientations at slots $`0` and
+$`1` differ. -/
 def crossingSign (D : OrientedPDCode n) (i : Fin n) : ℤ :=
   if Bool.xor (D.orientation (D.crossing i 0)) (D.orientation (D.crossing i 1)) =
       D.overPair i then 1 else -1
@@ -819,26 +844,26 @@ def writhe (D : OrientedPDCode n) : ℤ :=
 theorem writhe_def (D : OrientedPDCode n) : D.writhe = ∑ i : Fin n, D.crossingSign i := (rfl)
 
 open Finset in
-/-- The number `n₊` of positive crossings of an oriented code. -/
+/-- The number $`n_+` of positive crossings of an oriented code. -/
 def positiveCrossingCount (D : OrientedPDCode n) : ℕ :=
   #{i | D.crossingSign i = 1}
 
 open Finset in
-/-- The number `n₋` of negative crossings of an oriented code. -/
+/-- The number $`n_-` of negative crossings of an oriented code. -/
 def negativeCrossingCount (D : OrientedPDCode n) : ℕ :=
   #{i | D.crossingSign i = -1}
 
 open Finset in
-/-- Expand `n₊` as the number of crossings of sign `1`. -/
+/-- Expand $`n_+` as the number of crossings of sign $`1`. -/
 theorem positiveCrossingCount_def (D : OrientedPDCode n) :
     D.positiveCrossingCount = #{i | D.crossingSign i = 1} := (rfl)
 
 open Finset in
-/-- Expand `n₋` as the number of crossings of sign `-1`. -/
+/-- Expand $`n_-` as the number of crossings of sign $`-1`. -/
 theorem negativeCrossingCount_def (D : OrientedPDCode n) :
     D.negativeCrossingCount = #{i | D.crossingSign i = -1} := (rfl)
 
-/-- Every crossing is positive or negative: `n₊ + n₋ = n`. -/
+/-- Every crossing is positive or negative: $`n_+ + n_- = n`. -/
 theorem positiveCrossingCount_add_negativeCrossingCount (D : OrientedPDCode n) :
     D.positiveCrossingCount + D.negativeCrossingCount = n := by
   have h : ∀ i, ¬D.crossingSign i = 1 ↔ D.crossingSign i = -1 := fun i ↦
@@ -968,13 +993,13 @@ theorem relabel_relabel {r : ℕ} (half₂ : Fin (4 * m) ≃ Fin (4 * r)) (cross
   simp only [writhe_def, crossingSign_relabel]
   exact Equiv.sum_comp cross.symm D.crossingSign
 
-/-- Relabelling matches the crossings bijectively, so it preserves `n₊`. -/
+/-- Relabelling matches the crossings bijectively, so it preserves $`n_+`. -/
 @[simp] theorem positiveCrossingCount_relabel :
     (D.relabel half cross).positiveCrossingCount = D.positiveCrossingCount := by
   simp only [positiveCrossingCount_def, crossingSign_relabel]
   exact Finset.card_equiv cross.symm (by simp)
 
-/-- Relabelling matches the crossings bijectively, so it preserves `n₋`. -/
+/-- Relabelling matches the crossings bijectively, so it preserves $`n_-`. -/
 @[simp] theorem negativeCrossingCount_relabel :
     (D.relabel half cross).negativeCrossingCount = D.negativeCrossingCount := by
   simp only [negativeCrossingCount_def, crossingSign_relabel]
@@ -1000,12 +1025,12 @@ end Relabel
     D.mirror.negativeCrossingCount = D.positiveCrossingCount := by
   simp [positiveCrossingCount_def, negativeCrossingCount_def]
 
-/-- Reversing every component orientation preserves `n₊`. -/
+/-- Reversing every component orientation preserves $`n_+`. -/
 @[simp] theorem positiveCrossingCount_reverse (D : OrientedPDCode n) :
     D.reverse.positiveCrossingCount = D.positiveCrossingCount := by
   simp [positiveCrossingCount_def]
 
-/-- Reversing every component orientation preserves `n₋`. -/
+/-- Reversing every component orientation preserves $`n_-`. -/
 @[simp] theorem negativeCrossingCount_reverse (D : OrientedPDCode n) :
     D.reverse.negativeCrossingCount = D.negativeCrossingCount := by
   simp [negativeCrossingCount_def]
@@ -1188,7 +1213,8 @@ def unlinkEquiv : Multiset Bool ≃ OrientedPDCode 0 where
   left_inv := crossinglessComponents_unlink
   right_inv := fun D => (eq_unlink D).symm
 
-/-- The inverse of `unlinkEquiv` reads off the orientations of the crossing-free components. -/
+/-- The inverse of {name}`unlinkEquiv` reads off the orientations of the crossing-free components.
+-/
 @[simp]
 theorem unlinkEquiv_symm_apply (D : OrientedPDCode 0) :
     unlinkEquiv.symm D = D.crossinglessComponents :=
@@ -1227,7 +1253,7 @@ theorem mirror_eq_self_of_zero_crossings (D : OrientedPDCode 0) :
     D.mirror = D :=
   OrientedPDCode.ext (by simp) (by simp) (by simp)
 
-/-- The kink `TauCeti.PDCode.kink`, oriented so that its crossing is positive.
+/-- The kink {name}`TauCeti.PDCode.kink`, oriented so that its crossing is positive.
 
 This concrete code is a semantic witness that the presentation permits a genuine positive
 crossing, not only crossing-free links. -/
@@ -1244,12 +1270,12 @@ def positiveKink : OrientedPDCode 1 where
   crossinglessComponents := 0
   card_crossinglessComponents := by simp
 
-/-- The underlying PD-code of `positiveKink` is the kink. -/
+/-- The underlying PD-code of {name}`positiveKink` is the kink. -/
 @[simp]
 theorem toPDCode_positiveKink : positiveKink.toPDCode = PDCode.kink :=
   (rfl)
 
-/-- The arcs of `positiveKink` point away from the crossing exactly at slots `1` and `2`. -/
+/-- The arcs of {name}`positiveKink` point away from the crossing exactly at slots $`1` and $`2`. -/
 @[simp]
 theorem orientation_positiveKink (h : Fin (4 * 1)) :
     positiveKink.orientation h = decide (h = 1 ∨ h = 2) :=
@@ -1260,7 +1286,7 @@ theorem orientation_positiveKink (h : Fin (4 * 1)) :
 theorem crossinglessComponents_positiveKink : positiveKink.crossinglessComponents = 0 :=
   (rfl)
 
-/-- The crossing of `positiveKink` has positive sign. -/
+/-- The crossing of {name}`positiveKink` has positive sign. -/
 @[simp]
 theorem crossingSign_positiveKink (i : Fin 1) :
     positiveKink.crossingSign i = 1 := by

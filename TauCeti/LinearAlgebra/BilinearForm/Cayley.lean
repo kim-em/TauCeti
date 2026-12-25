@@ -8,43 +8,52 @@ module
 public import Mathlib.Algebra.Lie.SkewAdjoint
 public import TauCeti.Algebra.Ring.CayleyChart
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cayley transform for a bilinear form
 
-Let `B` be a bilinear form on a module `M` over a commutative ring `R`. The **Cayley transform**
-of an endomorphism `h` with `1 + h` invertible is
+Let $`B` be a bilinear form on a module $`M` over a commutative ring $`R`. The *Cayley transform*
+of an endomorphism $`h` with $`1 + h` invertible is
 
-`C = (1 - h)(1 + h)⁻¹` (`TauCeti.cayleyCoord 1 h`).
+$`C = (1 - h)(1 + h)^{-1}` ({name}`TauCeti.cayleyCoord` applied to $`1` and $`h`).
 
-Writing `v = (1 + h) u` and `w = (1 + h) u'`, so that `C v = (1 - h) u` and `C w = (1 - h) u'`,
+Writing $`v = (1 + h)(u)` and $`w = (1 + h)(u')`, so that $`C(v) = (1 - h)(u)` and
+$`C(w) = (1 - h)(u')`,
 
-`B (C v) w + B v (C w) = 2 (B u u' - B (h u) (h u'))`.
+$`B(C(v), w) + B(v, C(w)) = 2 (B(u, u') - B(h(u), h(u')))`.
 
-So when `2` is a unit, `h` preserves `B` (`LinearMap.IsOrthogonal`) exactly when `C` is
-skew-adjoint for `B`, an element of `skewAdjointLieSubalgebra B`
-(`LinearMap.BilinForm.cayleyCoord_one_mem_skewAdjointLieSubalgebra_iff_isOrthogonal`).
-Conversely, for `X` skew-adjoint with `1 + X` invertible,
-`B ((1 - X) u) ((1 - X) u') = B ((1 + X) u) ((1 + X) u')`, so the Cayley transform of `X`
-preserves `B`, with no hypothesis on `2` (`LinearMap.BilinForm.isOrthogonal_cayleyCoord_one`).
-These are the bilinear-form analogues, with trivial `star`, of the matrix lemmas
-`Matrix.star_cayleyCoord_one_mul_add_mul_cayleyCoord_one` and
-`Matrix.star_cayleyCoord_one_mul_mul_cayleyCoord_one`. For a symplectic form they say that the
-Cayley transform exchanges the linear symplectic maps `h` with `1 + h` invertible and the elements
-`X` of `sp(V, ω)` with `1 + X` invertible; through the linear diagonal chart
-`TauCeti.SymplecticForm.diagonalChart` this is the statement that the graph of `h` is isotropic
-exactly when its image, the graph of `a ↦ ω(2 C a, ·)`, is the graph of a symmetric pairing.
+So when $`2` is a unit, $`h` preserves $`B` ({name}`LinearMap.IsOrthogonal`) exactly when $`C` is
+skew-adjoint for $`B`, an element of $`\operatorname{skewAdjointLieSubalgebra}(B)`
+({forward}`LinearMap.BilinForm.cayleyCoord_one_mem_skewAdjointLieSubalgebra_iff_isOrthogonal`).
+Conversely, for $`X` skew-adjoint with $`1 + X` invertible,
+$`B((1 - X)(u), (1 - X)(u')) = B((1 + X)(u), (1 + X)(u'))`, so the Cayley transform of $`X`
+preserves $`B`, with no hypothesis on $`2`
+({forward}`LinearMap.BilinForm.isOrthogonal_cayleyCoord_one`). These are the bilinear-form
+analogues, with trivial {name}`star`, of the matrix lemmas
+{name (scope := "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Cayley")}`Matrix.star_cayleyCoord_one_mul_add_mul_cayleyCoord_one`
+and
+{name (scope := "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Cayley")}`Matrix.star_cayleyCoord_one_mul_mul_cayleyCoord_one`.
+For a symplectic form they say that the Cayley transform exchanges the linear symplectic maps $`h`
+with $`1 + h` invertible and the elements $`X` of $`sp(V, \omega)` with $`1 + X` invertible; through
+the linear diagonal chart
+{name (scope := "TauCeti.Geometry.Symplectic.Cotangent.DiagonalChart")}`TauCeti.SymplecticForm.diagonalChart`
+this is the statement that the graph of $`h` is isotropic exactly when its image, the graph of
+$`a \mapsto \omega(2 C a, \cdot)`, is the graph of a symmetric pairing.
 
 ## Main results
 
-* `LinearMap.BilinForm.cayleyCoord_one_mem_skewAdjointLieSubalgebra_iff_isOrthogonal`: if `2` and
-  `1 + h` are units, `h` preserves `B` exactly when its Cayley transform is skew-adjoint for `B`.
-* `LinearMap.BilinForm.isOrthogonal_cayleyCoord_one`: the Cayley transform of a skew-adjoint `X`
-  with `1 + X` invertible preserves `B`.
+* {forward}`LinearMap.BilinForm.cayleyCoord_one_mem_skewAdjointLieSubalgebra_iff_isOrthogonal`: if
+  $`2` and $`1 + h` are units, $`h` preserves $`B` exactly when its Cayley transform is skew-adjoint
+  for $`B`.
+* {forward}`LinearMap.BilinForm.isOrthogonal_cayleyCoord_one`: the Cayley transform of a
+  skew-adjoint $`X` with $`1 + X` invertible preserves $`B`.
 
 ## References
 
-* H. Weyl, *The Classical Groups*, Princeton University Press, 1939, Chapter II, §10 (Cayley's
+* H. Weyl, _The Classical Groups_, Princeton University Press, 1939, Chapter II, §10 (Cayley's
   rational parametrization).
 -/
 
@@ -57,9 +66,9 @@ namespace LinearMap.BilinForm
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {B : LinearMap.BilinForm R M}
   {h : Module.End R M}
 
-/-- **Form-preserving endomorphisms are the Cayley transforms of skew-adjoint ones.** If `2` and
-`1 + h` are units, `h` preserves `B` exactly when its Cayley transform `(1 - h)(1 + h)⁻¹` is
-skew-adjoint for `B`. -/
+/-- *Form-preserving endomorphisms are the Cayley transforms of skew-adjoint ones.* If $`2` and
+$`1 + h` are units, {lean}`h` preserves {lean}`B` exactly when its Cayley transform
+$`(1 - h)(1 + h)^{-1}` is skew-adjoint for {lean}`B`. -/
 theorem cayleyCoord_one_mem_skewAdjointLieSubalgebra_iff_isOrthogonal (h2 : IsUnit (2 : R))
     (hh : IsUnit (1 + h)) :
     cayleyCoord 1 h ∈ skewAdjointLieSubalgebra B ↔ B.IsOrthogonal h := by
@@ -81,9 +90,9 @@ theorem cayleyCoord_one_mem_skewAdjointLieSubalgebra_iff_isOrthogonal (h2 : IsUn
     simp only [LinearMap.add_apply, one_apply_eq_self]
     rw [Pi.neg_apply, map_neg, ← add_eq_zero_iff_eq_neg, key, hh', sub_self, mul_zero]
 
-/-- **The Cayley transform of a skew-adjoint endomorphism preserves the form.** For `X`
-skew-adjoint for `B` with `1 + X` invertible, the Cayley transform `(1 - X)(1 + X)⁻¹` preserves
-`B`. -/
+/-- *The Cayley transform of a skew-adjoint endomorphism preserves the form.* For {lean}`X`
+skew-adjoint for {lean}`B` with $`1 + X` invertible, the Cayley transform $`(1 - X)(1 + X)^{-1}`
+preserves {lean}`B`. -/
 theorem isOrthogonal_cayleyCoord_one {X : Module.End R M}
     (hX : X ∈ skewAdjointLieSubalgebra B) (h1 : IsUnit (1 + X)) :
     B.IsOrthogonal (cayleyCoord 1 X : Module.End R M) := by

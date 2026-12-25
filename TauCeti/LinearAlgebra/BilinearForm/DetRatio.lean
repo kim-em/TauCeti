@@ -9,17 +9,20 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import TauCeti.LinearAlgebra.Matrix.BilinearForm
 public import TauCeti.LinearAlgebra.BilinearForm.Prod
 import Mathlib.LinearAlgebra.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ratios of Gram determinants
 
-`LinearMap.BilinForm.detRatio B B'` is the Gram determinant ratio `det B' / det B`,
-comparing a bilinear form `B'` against a reference form `B`. A change of basis multiplies both
-determinants by the same nonzero square, so the ratio
-is basis independent. For positive-definite symmetric forms it is positive; for a nondegenerate
-form its self ratio is one. This provides a basis- and orientation-free comparison of bilinear
-forms; its square root gives
-`Bundle.ContMDiffRiemannianMetric.relativeVolumeDensity` for Riemannian metrics.
+{forward}`LinearMap.BilinForm.detRatio` of $`B` and $`B'` is the Gram determinant ratio
+$`\det B' / \det B`, comparing a bilinear form $`B'` against a reference form $`B`. A change of
+basis multiplies both determinants by the same nonzero square, so the ratio is basis independent.
+For positive-definite symmetric forms it is positive; for a nondegenerate form its self ratio is
+one. This provides a basis- and orientation-free comparison of bilinear forms; its square root gives
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Basic")}`Bundle.ContMDiffRiemannianMetric.relativeVolumeDensity`
+for Riemannian metrics.
 -/
 
 public section
@@ -43,15 +46,15 @@ theorem Module.Basis.det_bilinFormToMatrix_pos {ι : Type*} [Fintype ι] [Decida
 
 variable {K : Type*} [Field K] [Module K V] [Module.Finite K V]
 
-/-- The ratio `det B' / det B` of the Gram determinants of two bilinear forms on a
-finite-dimensional vector space, computed in the basis `Module.finBasis K V`. It does not
-depend on the basis: see `Module.Basis.bilinFormDetRatio_eq`. -/
+/-- The ratio $`\det B' / \det B` of the Gram determinants of two bilinear forms on a
+finite-dimensional vector space, computed in the basis {lean}`Module.finBasis K V`. It does not
+depend on the basis: see {forward}`Module.Basis.bilinFormDetRatio_eq`. -/
 def LinearMap.BilinForm.detRatio (B B' : BilinForm K V) : K :=
   (BilinForm.toMatrix (Module.finBasis K V) B').det /
     (BilinForm.toMatrix (Module.finBasis K V) B).det
 
-/-- **Basis independence of the Gram determinant ratio.** In any basis `b`, the determinant
-ratio is the ratio of the Gram determinants of `B'` and `B`. -/
+/-- *Basis independence of the Gram determinant ratio.* In any basis {lean}`b`, the determinant
+ratio is the ratio of the Gram determinants of {lean}`B'` and {lean}`B`. -/
 theorem Module.Basis.bilinFormDetRatio_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι K V)
     (B B' : BilinForm K V) :
@@ -67,8 +70,8 @@ theorem Module.Basis.bilinFormDetRatio_eq {ι : Type*} [Fintype ι] [DecidableEq
     BilinForm.det_toMatrix_eq_det_sq_mul_det b₀ b, BilinForm.det_toMatrix_eq_det_sq_mul_det b₀ b,
     mul_div_mul_left _ _ (pow_ne_zero 2 hP)]
 
-/-- In a basis in which `B` has the identity Gram matrix, `BilinForm.detRatio B B'` is the Gram
-determinant of `B'`. -/
+/-- In a basis in which {lean}`B` has the identity Gram matrix, {lean}`BilinForm.detRatio B B'` is
+the Gram determinant of {lean}`B'`. -/
 theorem Module.Basis.bilinFormDetRatio_eq_det_bilinFormToMatrix_of_eq_one
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι K V) {B : BilinForm K V} (hB : BilinForm.toMatrix b B = 1)

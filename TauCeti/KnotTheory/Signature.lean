@@ -7,54 +7,61 @@ module
 
 public import TauCeti.KnotTheory.Alexander
 public import TauCeti.LinearAlgebra.Matrix.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signature of a Seifert matrix
 
-The *signature* of a knot is the signature of the symmetrised Seifert matrix `V + Vᵀ` of any
-Seifert surface for it. Because `Matrix.signature` reads only the quadratic form
-`x ↦ x ⬝ᵥ V *ᵥ x`, which sees `V` only through `V + Vᵀ`, that invariant is `Matrix.signature V`
-on the nose (`Matrix.signature_add_transpose`), and no separate definition is introduced here.
+The _signature_ of a knot is the signature of the symmetrised Seifert matrix $`V + V^T` of any
+Seifert surface for it. Because {name}`Matrix.signature` reads only the quadratic form
+$`x \mapsto x \cdot (V x)`, which sees $`V` only through $`V + V^T`, that invariant is
+{forward_lean}`Matrix.signature (V : Matrix (Fin 2) (Fin 2) ℚ)` on the nose
+({name}`Matrix.signature_add_transpose`), and no separate definition is introduced here.
 
-What makes it an invariant of the knot rather than of the chosen surface is that it is unchanged
-by the two moves generating S-equivalence of Seifert matrices: congruence `V ↦ P * V * Pᵀ` by a
-matrix with unit determinant — over `ℤ` exactly a change of basis of the first homology of the
-surface — and the two enlargements `TauCeti.KnotTheory.enlargeColumn` and
-`TauCeti.KnotTheory.enlargeRow` that record adding a tube to the surface. Congruence invariance is
-already `Matrix.signature_congr`; the enlargements are the content of this file. An enlargement
-adds a hyperbolic plane, which is what makes it invisible to the signature even though it changes
-the size of the matrix by two.
+What makes it an invariant of the knot rather than of the chosen surface is that it is unchanged by
+the two moves generating S-equivalence of Seifert matrices: congruence
+$`V \mapsto P \cdot V \cdot P^T` by a matrix with unit determinant — over $`\mathbb{Z}` exactly a
+change of basis of the first homology of the surface — and the two enlargements
+{name}`TauCeti.KnotTheory.enlargeColumn` and {name}`TauCeti.KnotTheory.enlargeRow` that record
+adding a tube to the surface. Congruence invariance is already {name}`Matrix.signature_congr`; the
+enlargements are the content of this file. An enlargement adds a hyperbolic plane, which is what
+makes it invisible to the signature even though it changes the size of the matrix by two.
 
 The normalisation is pinned by the same two examples as the Alexander polynomial: the trefoil has
-signature `-2` and the figure-eight knot signature `0`. Together with `Matrix.signature_of_isEmpty`
-for the unknot, these show the invariant is not vacuous, and already distinguish the trefoil from
-the unknot and from the figure-eight knot. The mirror image, whose Seifert matrix is `-Vᵀ`,
-negates the signature.
+signature $`-2` and the figure-eight knot signature $`0`. Together with
+{name}`Matrix.signature_of_isEmpty` for the unknot, these show the invariant is not vacuous, and
+already distinguish the trefoil from the unknot and from the figure-eight knot. The mirror image,
+whose Seifert matrix is $`-V^T`, negates the signature.
 
-This is the classical (Murasugi) signature, that is the Tristram--Levine signature at `ω = -1`;
-the whole Tristram--Levine family lives over `ℂ` and needs the Hermitian form
-`(1 - ω) V + (1 - star ω) Vᵀ`, which is not built here.
+This is the classical (Murasugi) signature, that is the Tristram--Levine signature at
+$`\omega = -1`; the whole Tristram--Levine family lives over $`\mathbb{C}` and needs the Hermitian
+form $`(1 - \omega)(V) + (1 - \operatorname{star}(\omega))(V^T)`, which is not built here.
 
 The block identities behind the enlargements hold over an arbitrary commutative ring, and the
-signature statements over an arbitrary linearly ordered field; the knot-theoretic case is a
-Seifert matrix over `ℤ` read in `ℚ` or `ℝ`, and the two example theorems are stated that way.
+signature statements over an arbitrary linearly ordered field; the knot-theoretic case is a Seifert
+matrix over $`\mathbb{Z}` read in $`\mathbb{Q}` or $`\mathbb{R}`, and the two example theorems are
+stated that way.
 
 ## Main results
 
-* `TauCeti.KnotTheory.add_transpose_enlargeColumn`: the symmetrisation of a column enlargement,
-  in blocks.
-* `TauCeti.KnotTheory.signature_enlargeColumn` and `TauCeti.KnotTheory.signature_enlargeRow`: the
-  signature is unchanged by the two enlargements of a Seifert matrix.
-* `TauCeti.KnotTheory.signature_trefoilSeifertMatrix` and
-  `TauCeti.KnotTheory.signature_figureEightSeifertMatrix`: the classical values `-2` and `0`.
+* {forward}`TauCeti.KnotTheory.add_transpose_enlargeColumn`: the symmetrisation of a column
+  enlargement, in blocks.
+* {forward}`TauCeti.KnotTheory.signature_enlargeColumn` and
+  {forward}`TauCeti.KnotTheory.signature_enlargeRow`: the signature is unchanged by the two
+  enlargements of a Seifert matrix.
+* {forward}`TauCeti.KnotTheory.signature_trefoilSeifertMatrix` and
+  {forward}`TauCeti.KnotTheory.signature_figureEightSeifertMatrix`: the classical values $`-2` and
+  $`0`.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 8
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 8
   (the signature of a knot and its invariance under S-equivalence).
-* H. Murasugi, *On a certain numerical invariant of link types*, Trans. Amer. Math. Soc. 117
+* H. Murasugi, _On a certain numerical invariant of link types_, Trans. Amer. Math. Soc. 117
   (1965), 387--422.
-* C. Livingston, *A survey of classical knot concordance*, in *Handbook of Knot Theory* (2005).
+* C. Livingston, _A survey of classical knot concordance_, in _Handbook of Knot Theory_ (2005).
 -/
 
 public section
@@ -97,7 +104,7 @@ variable {ι : Type*} [Fintype ι]
 
 section Enlargement
 
-/-- **The signature is unchanged by a column enlargement of a Seifert matrix.** The enlargement
+/-- *The signature is unchanged by a column enlargement of a Seifert matrix.* The enlargement
 adds a hyperbolic plane, which contributes nothing to the signature. -/
 @[simp]
 theorem signature_enlargeColumn (V : Matrix ι ι 𝕜) (ξ : ι → 𝕜) :
@@ -133,7 +140,7 @@ theorem signature_enlargeColumn (V : Matrix ι ι 𝕜) (ξ : ι → 𝕜) :
     hcong, Matrix.signature_fromBlocks_zero, hH, Matrix.signature_hyperbolicGram, add_zero,
     Matrix.signature_add_transpose]
 
-/-- **The signature is unchanged by a row enlargement of a Seifert matrix.** -/
+/-- *The signature is unchanged by a row enlargement of a Seifert matrix.* -/
 @[simp]
 theorem signature_enlargeRow (V : Matrix ι ι 𝕜) (η : ι → 𝕜) :
     Matrix.signature (enlargeRow V η) = Matrix.signature V := by
@@ -144,8 +151,8 @@ end Enlargement
 
 section Examples
 
-/-- **The signature of the trefoil is `-2`.** Its symmetrised Seifert matrix `!![-2, 1; 1, -2]`
-is negative definite, being congruent to `diagonal ![-2, -3/2]`. -/
+/-- *The signature of the trefoil is $`-2`.* Its symmetrised Seifert matrix {lean}`!![-2, 1; 1, -2]`
+is negative definite, being congruent to {lean}`diagonal ![-2, -3/2]`. -/
 theorem signature_trefoilSeifertMatrix :
     Matrix.signature (trefoilSeifertMatrix.map ((↑) : ℤ → 𝕜)) = -2 := by
   have hA : trefoilSeifertMatrix.map ((↑) : ℤ → 𝕜) + (trefoilSeifertMatrix.map ((↑) : ℤ → 𝕜))ᵀ
@@ -167,8 +174,8 @@ theorem signature_trefoilSeifertMatrix :
   norm_num
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- **The signature of the figure-eight knot is `0`.** Its Seifert matrix `!![1, 1; 0, -1]` is
-congruent to its own negative, by the unimodular change of basis `!![0, 1; 1, 1]`. -/
+/-- *The signature of the figure-eight knot is $`0`.* Its Seifert matrix {lean}`!![1, 1; 0, -1]` is
+congruent to its own negative, by the unimodular change of basis {lean}`!![0, 1; 1, 1]`. -/
 theorem signature_figureEightSeifertMatrix :
     Matrix.signature (figureEightSeifertMatrix.map ((↑) : ℤ → 𝕜)) = 0 := by
   have hP : IsUnit (!![(0 : 𝕜), 1; 1, 1]).det := by

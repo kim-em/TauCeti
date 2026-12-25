@@ -14,65 +14,72 @@ import TauCeti.Algebra.Group.Subgroup.Conjugates
 import TauCeti.GroupTheory.GroupAction.Free
 import TauCeti.GroupTheory.GroupAction.Regular.Stabilizer
 import TauCeti.GroupTheory.GroupAction.Transitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroups of the affine group containing the translations
 
-For a ring `K`, a `K`-module `V` and an affine space `P` over `V`, the group `P ≃ᵃ[K] P` of affine
-automorphisms of `P` acts on `P` by evaluation (`AffineEquiv.applyMulAction`), and its linear part
-`AffineEquiv.linearHom` is a surjective homomorphism onto `V ≃ₗ[K] V` whose kernel is the group of
-translations, the range of `AffineEquiv.constVAddHom K P`. For a subgroup `H` of `V ≃ₗ[K] V`, the
-preimage `H.comap AffineEquiv.linearHom` consists of the affine automorphisms with linear part in
-`H`; it is the group written `V ⋊ H` when `P` is `V`, and is then
-`AffineEquiv.semidirectSubgroup H ⊤` (`AffineEquiv.semidirectSubgroup_top`). This file describes
-these preimages.
+For a ring $`K`, a $`K`-module $`V` and an affine space $`P` over $`V`, the group
+$`P \simeq^{\mathrm{a}}_{K} P` of affine automorphisms of $`P` acts on $`P` by evaluation
+({name}`AffineEquiv.applyMulAction`), and its linear part {name}`AffineEquiv.linearHom` is a
+surjective homomorphism onto $`V \simeq_{K} V` whose kernel is the group of translations, the range
+of {name}`AffineEquiv.constVAddHom` applied to $`K` and $`P`. For a subgroup $`H` of
+$`V \simeq_{K} V`, the preimage {name}`Subgroup.comap` of $`H` along {name}`AffineEquiv.linearHom`
+consists of the affine automorphisms with linear part in $`H`; it is the group written
+$`V \rtimes H` when $`P` is $`V`, and is then {name}`AffineEquiv.semidirectSubgroup` applied to $`H`
+and $`\top` ({name}`AffineEquiv.semidirectSubgroup_top`). This file describes these preimages.
 
-* They are exactly the subgroups of `P ≃ᵃ[K] P` containing every translation, and two of them are
-  conjugate in `P ≃ᵃ[K] P` if and only if the two groups of linear automorphisms are conjugate in
-  `V ≃ₗ[K] V`.
-* The preimage of `H` is transitive on `P`, and taking linear parts identifies the stabilizer of a
-  point `a` in it with `H`: the stabilizer consists of the maps `AffineEquiv.ofLinearEquiv e a a`
-  with `e ∈ H`, which for `P = V` and `a = 0` are the maps `e.toAffineEquiv`. Like every subgroup
-  of `P ≃ᵃ[K] P`, it acts faithfully on `P`, by `AffineEquiv.applyFaithfulSMul`.
-* The preimage of `H` is `(k + 1)`-pretransitive on `P` if and only if `H` is `k`-pretransitive on
-  the nonzero vectors of `V`, which form `SubMulAction.complFixedPoint H (0 : V) smul_zero`. For
-  `k = 1`: it is 2-pretransitive if and only if any nonzero vector is carried to any other by an
-  element of `H`.
-* The preimage of `H` is preprimitive on `P` if and only if `⊥` and `⊤` are the only additive
-  subgroups of `V` mapped into themselves by every element of `H`. The condition is on additive
-  subgroups, not on `K`-submodules: for the field `K = V` with four elements and `H = ⊥`, the prime
-  field is such an additive subgroup, and the group of translations is not preprimitive.
+* They are exactly the subgroups of {forward_lean}`P ≃ᵃ[K] P` containing every translation, and two
+  of them are conjugate in {forward_lean}`P ≃ᵃ[K] P` if and only if the two groups of linear
+  automorphisms are conjugate in {forward_lean}`V ≃ₗ[K] V`.
+* The preimage of $`H` is transitive on $`P`, and taking linear parts identifies the stabilizer of a
+  point $`a` in it with $`H`: the stabilizer consists of the maps {name}`AffineEquiv.ofLinearEquiv`
+  applied to $`e`, $`a` and $`a` with $`e \in H`, which for $`P = V` and $`a = 0` are the maps
+  {name}`LinearEquiv.toAffineEquiv` of $`e`. Like every subgroup of {forward_lean}`P ≃ᵃ[K] P`, it
+  acts faithfully on $`P`, by {name}`AffineEquiv.applyFaithfulSMul`.
+* The preimage of $`H` is $`(k + 1)`-pretransitive on $`P` if and only if $`H` is $`k`-pretransitive
+  on the nonzero vectors of $`V`, which form {name}`SubMulAction.complFixedPoint` applied to $`H`,
+  the zero $`0` of $`V` and {name}`smul_zero`. For $`k = 1`: it is 2-pretransitive if and only if
+  any nonzero vector is carried to any other by an element of $`H`.
+* The preimage of $`H` is preprimitive on $`P` if and only if $`\bot` and $`\top` are the only
+  additive subgroups of $`V` mapped into themselves by every element of $`H`. The condition is on
+  additive subgroups, not on $`K`-submodules: for the field $`K = V` with four elements and
+  $`H = \bot`, the prime field is such an additive subgroup, and the group of translations is not
+  preprimitive.
 
-Transitivity and primitivity are Mathlib's `MulAction.IsMultiplyPretransitive` and
-`MulAction.IsPreprimitive`, which ask for no minimum number of points.
+Transitivity and primitivity are Mathlib's {name}`MulAction.IsMultiplyPretransitive` and
+{name}`MulAction.IsPreprimitive`, which ask for no minimum number of points.
 
 ## Main definitions
 
-* `TauCeti.affineEquivComapLinearHomOrderIso`: the order isomorphism from the subgroups of
-  `V ≃ₗ[K] V` to the subgroups of `P ≃ᵃ[K] P` containing the translations.
-* `Subgroup.stabilizerComapLinearHomMulEquiv`: the isomorphism from the stabilizer of a point in
-  `H.comap AffineEquiv.linearHom` to `H`.
+* {forward}`TauCeti.affineEquivComapLinearHomOrderIso`: the order isomorphism from the subgroups of
+  {forward_lean}`V ≃ₗ[K] V` to the subgroups of {forward_lean}`P ≃ᵃ[K] P` containing the
+  translations.
+* {forward}`Subgroup.stabilizerComapLinearHomMulEquiv`: the isomorphism from the stabilizer of a
+  point in {name}`Subgroup.comap` of $`H` along {name}`AffineEquiv.linearHom` to $`H`.
 
 ## Main results
 
-* `Subgroup.range_constVAddHom_le_comap_linearHom`, `Subgroup.comap_map_linearHom_eq_self`: the
-  preimage of `H` contains the translations, and a subgroup containing the translations is the
-  preimage of its group of linear parts.
-* `Subgroup.exists_map_conj_comap_linearHom_eq_iff`: the criterion for conjugacy.
-* `Subgroup.coe_map_subtype_stabilizer_comap_linearHom`,
-  `Subgroup.coe_map_subtype_stabilizer_comap_linearHom_zero`: the elements of the stabilizer of a
-  point.
-* `Subgroup.isPretransitive_comap_linearHom`: the preimage of `H` is transitive.
-* `Subgroup.isMultiplyPretransitive_succ_comap_linearHom_iff`,
-  `Subgroup.isMultiplyPretransitive_two_comap_linearHom_iff`: the criteria for multiple
+* {forward}`Subgroup.range_constVAddHom_le_comap_linearHom`,
+  {forward}`Subgroup.comap_map_linearHom_eq_self`: the preimage of $`H` contains the translations,
+  and a subgroup containing the translations is the preimage of its group of linear parts.
+* {forward}`Subgroup.exists_map_conj_comap_linearHom_eq_iff`: the criterion for conjugacy.
+* {forward}`Subgroup.coe_map_subtype_stabilizer_comap_linearHom`,
+  {forward}`Subgroup.coe_map_subtype_stabilizer_comap_linearHom_zero`: the elements of the
+  stabilizer of a point.
+* {forward}`Subgroup.isPretransitive_comap_linearHom`: the preimage of $`H` is transitive.
+* {forward}`Subgroup.isMultiplyPretransitive_succ_comap_linearHom_iff`,
+  {forward}`Subgroup.isMultiplyPretransitive_two_comap_linearHom_iff`: the criteria for multiple
   transitivity.
-* `Subgroup.isPreprimitive_comap_linearHom_iff`: the criterion for primitivity.
+* {forward}`Subgroup.isPreprimitive_comap_linearHom_iff`: the criterion for primitivity.
 
 ## References
 
-* P. J. Cameron, *Permutation Groups*, London Mathematical Society Student Texts 45, Cambridge
+* P. J. Cameron, _Permutation Groups_, London Mathematical Society Student Texts 45, Cambridge
   University Press, 1999, §1.7.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, Exercise 1.6.16 and §7.2.
 -/
 
@@ -84,20 +91,22 @@ namespace Subgroup
 
 variable {K V P : Type*} [Ring K] [AddCommGroup V] [Module K V] [AddTorsor V P]
 
-/-- For a group `H` of linear automorphisms of a `K`-module `V` and an affine space `P` over `V`,
-the affine automorphisms of `P` with linear part in `H` include every translation. -/
+/-- For a group {lean}`H` of linear automorphisms of a {lean}`K`-module {lean}`V` and an affine
+space {lean}`P` over {lean}`V`, the affine automorphisms of {lean}`P` with linear part in {lean}`H`
+include every translation. -/
 theorem range_constVAddHom_le_comap_linearHom (H : Subgroup (V ≃ₗ[K] V)) :
     (constVAddHom K P).range ≤ H.comap (linearHom : (P ≃ᵃ[K] P) →* V ≃ₗ[K] V) :=
   ker_linearHom K P ▸ linearHom.ker_le_comap H
 
-/-- A group `G` of affine automorphisms of `P` containing every translation consists of the affine
-automorphisms whose linear part is the linear part of an element of `G`. -/
+/-- A group {lean}`G` of affine automorphisms of {lean}`P` containing every translation consists of
+the affine automorphisms whose linear part is the linear part of an element of {lean}`G`. -/
 theorem comap_map_linearHom_eq_self {G : Subgroup (P ≃ᵃ[K] P)}
     (hG : (constVAddHom K P).range ≤ G) : (G.map linearHom).comap linearHom = G :=
   comap_map_eq_self (ker_linearHom K P ▸ hG)
 
-/-- For groups `H` and `H'` of linear automorphisms of `V`, the groups of affine automorphisms of
-`P` with linear part in `H` and in `H'` are conjugate if and only if `H` and `H'` are conjugate. -/
+/-- For groups {lean}`H` and {lean}`H'` of linear automorphisms of {lean}`V`, the groups of affine
+automorphisms of {lean}`P` with linear part in {lean}`H` and in {lean}`H'` are conjugate if and only
+if {lean}`H` and {lean}`H'` are conjugate. -/
 theorem exists_map_conj_comap_linearHom_eq_iff {H H' : Subgroup (V ≃ₗ[K] V)} :
     (∃ g : P ≃ᵃ[K] P, (H.comap linearHom).map (MulAut.conj g : (P ≃ᵃ[K] P) →* P ≃ᵃ[K] P) =
         H'.comap linearHom) ↔
@@ -108,10 +117,11 @@ section Stabilizer
 
 variable (H : Subgroup (V ≃ₗ[K] V)) (a : P)
 
-/-- Taking linear parts is an isomorphism from the stabilizer of a point `a` in the group of affine
-automorphisms of `P` with linear part in `H` onto `H`. Its inverse sends `e` to
-`AffineEquiv.ofLinearEquiv e a a`, the affine automorphism with linear part `e` fixing `a`. For
-the stabilizer in the whole group `P ≃ᵃ[K] P` this is `TauCeti.affineEquivStabilizerMulEquiv`. -/
+/-- Taking linear parts is an isomorphism from the stabilizer of a point {lean}`a` in the group of
+affine automorphisms of {lean}`P` with linear part in {lean}`H` onto {lean}`H`. Its inverse is
+{lean}`fun e : V ≃ₗ[K] V ↦ AffineEquiv.ofLinearEquiv e a a`, sending $`e` to the affine automorphism
+with linear part $`e` fixing {lean}`a`. For the stabilizer in the whole group {lean}`P ≃ᵃ[K] P`
+this is {name}`TauCeti.affineEquivStabilizerMulEquiv`. -/
 def stabilizerComapLinearHomMulEquiv :
     stabilizer (H.comap (linearHom : (P ≃ᵃ[K] P) →* V ≃ₗ[K] V)) a ≃* H where
   toFun g := linearHom.subgroupComap H g.val
@@ -126,16 +136,17 @@ def stabilizerComapLinearHomMulEquiv :
 
 variable {H a}
 
-/-- `Subgroup.stabilizerComapLinearHomMulEquiv` sends an affine automorphism fixing `a` to its
-linear part. -/
+/-- {name}`Subgroup.stabilizerComapLinearHomMulEquiv` sends an affine automorphism fixing {lean}`a`
+to its linear part. -/
 @[simp]
 theorem coe_stabilizerComapLinearHomMulEquiv_apply
     (g : stabilizer (H.comap (linearHom : (P ≃ᵃ[K] P) →* V ≃ₗ[K] V)) a) :
     (stabilizerComapLinearHomMulEquiv H a g : V ≃ₗ[K] V) = (g.val : P ≃ᵃ[K] P).linear :=
   (rfl)
 
-/-- The inverse of `Subgroup.stabilizerComapLinearHomMulEquiv` sends a linear automorphism `e` in
-`H` to the affine automorphism `AffineEquiv.ofLinearEquiv e a a`. -/
+/-- The inverse of {name}`Subgroup.stabilizerComapLinearHomMulEquiv` sends a linear automorphism
+{lean}`e` in {lean}`H` to the affine automorphism {name}`AffineEquiv.ofLinearEquiv` applied to $`e`,
+$`a` and $`a`. -/
 @[simp]
 theorem coe_stabilizerComapLinearHomMulEquiv_symm_apply (e : H) :
     (((stabilizerComapLinearHomMulEquiv H a).symm e).val : P ≃ᵃ[K] P) = ofLinearEquiv e a a :=
@@ -143,8 +154,9 @@ theorem coe_stabilizerComapLinearHomMulEquiv_symm_apply (e : H) :
 
 variable (H a)
 
-/-- The stabilizer of a point `a` in the group of affine automorphisms of `P` with linear part in
-`H` consists of the maps `AffineEquiv.ofLinearEquiv e a a` for `e` in `H`. -/
+/-- The stabilizer of a point {lean}`a` in the group of affine automorphisms of {lean}`P` with
+linear part in {lean}`H` consists of the maps {name}`AffineEquiv.ofLinearEquiv` applied to $`e`,
+$`a` and $`a` for $`e` in {lean}`H`. -/
 theorem coe_map_subtype_stabilizer_comap_linearHom :
     ((stabilizer (H.comap (linearHom : (P ≃ᵃ[K] P) →* V ≃ₗ[K] V)) a).map
         (H.comap linearHom).subtype : Set (P ≃ᵃ[K] P)) =
@@ -154,9 +166,9 @@ theorem coe_map_subtype_stabilizer_comap_linearHom :
   refine congrArg _ (Set.ext fun e ↦ ?_)
   rw [Set.mem_preimage, Set.mem_preimage, linearHom_apply, linear_ofLinearEquiv]
 
-/-- For a module `V` as an affine space over itself, the stabilizer of `0` in the group of affine
-automorphisms with linear part in `H` consists of the elements of `H`, as affine maps: it is the
-image of `H` under `LinearEquiv.toAffineEquiv`. -/
+/-- For a module {lean}`V` as an affine space over itself, the stabilizer of $`0` in the group of
+affine automorphisms with linear part in {lean}`H` consists of the elements of {lean}`H`, as affine
+maps: it is the image of {lean}`H` under {name}`LinearEquiv.toAffineEquiv`. -/
 theorem coe_map_subtype_stabilizer_comap_linearHom_zero :
     ((stabilizer (H.comap (linearHom : (V ≃ᵃ[K] V) →* V ≃ₗ[K] V)) (0 : V)).map
         (H.comap (linearHom : (V ≃ᵃ[K] V) →* V ≃ₗ[K] V)).subtype : Set (V ≃ᵃ[K] V)) =
@@ -165,16 +177,17 @@ theorem coe_map_subtype_stabilizer_comap_linearHom_zero :
 
 end Stabilizer
 
-/-- For a group `H` of linear automorphisms of `V`, the affine automorphisms of `P` with linear
-part in `H` are transitive on `P`, since they include the translations. -/
+/-- For a group {lean}`H` of linear automorphisms of {lean}`V`, the affine automorphisms of
+{lean}`P` with linear part in {lean}`H` are transitive on {lean}`P`, since they include the
+translations. -/
 instance isPretransitive_comap_linearHom (H : Subgroup (V ≃ₗ[K] V)) :
     IsPretransitive (H.comap (linearHom : (P ≃ᵃ[K] P) →* V ≃ₗ[K] V)) P :=
   .of_le H.range_constVAddHom_le_comap_linearHom
 
-/-- The group of affine automorphisms of `P` with linear part in a group `H` of linear
-automorphisms of `V` is `(k + 1)`-pretransitive on `P` (Mathlib's
-`MulAction.IsMultiplyPretransitive`, which asks for no minimum number of points) if and only if
-`H` is `k`-pretransitive on the nonzero vectors of `V`. -/
+/-- The group of affine automorphisms of {lean}`P` with linear part in a group {lean}`H` of linear
+automorphisms of {lean}`V` is $`(k + 1)`-pretransitive on {lean}`P` (Mathlib's
+{name}`MulAction.IsMultiplyPretransitive`, which asks for no minimum number of points) if and only
+if {lean}`H` is {lean}`k`-pretransitive on the nonzero vectors of {lean}`V`. -/
 theorem isMultiplyPretransitive_succ_comap_linearHom_iff {H : Subgroup (V ≃ₗ[K] V)} (k : ℕ) :
     IsMultiplyPretransitive (H.comap (linearHom : (P ≃ᵃ[K] P) →* V ≃ₗ[K] V)) P (k + 1) ↔
       IsMultiplyPretransitive H (SubMulAction.complFixedPoint H (0 : V) smul_zero) k := by
@@ -197,10 +210,10 @@ theorem isMultiplyPretransitive_succ_comap_linearHom_iff {H : Subgroup (V ≃ₗ
     (IsPretransitive.of_embedding_congr (H.stabilizerComapLinearHomMulEquiv a).surjective
       (f := f) φ.bijective)
 
-/-- The group of affine automorphisms of `P` with linear part in a group `H` of linear
-automorphisms of `V` is 2-pretransitive on `P` (Mathlib's `MulAction.IsMultiplyPretransitive`,
-which asks for no minimum number of points) if and only if any nonzero vector of `V` is carried to
-any other by an element of `H`. -/
+/-- The group of affine automorphisms of {lean}`P` with linear part in a group {lean}`H` of linear
+automorphisms of {lean}`V` is 2-pretransitive on {lean}`P` (Mathlib's
+{name}`MulAction.IsMultiplyPretransitive`, which asks for no minimum number of points) if and only
+if any nonzero vector of {lean}`V` is carried to any other by an element of {lean}`H`. -/
 theorem isMultiplyPretransitive_two_comap_linearHom_iff {H : Subgroup (V ≃ₗ[K] V)} :
     IsMultiplyPretransitive (H.comap (linearHom : (P ≃ᵃ[K] P) →* V ≃ₗ[K] V)) P 2 ↔
       ∀ v w : V, v ≠ 0 → w ≠ 0 → ∃ h ∈ H, h v = w := by
@@ -209,10 +222,10 @@ theorem isMultiplyPretransitive_two_comap_linearHom_iff {H : Subgroup (V ≃ₗ[
   simp only [SubMulAction.mem_complFixedPoint, Subtype.exists, Subgroup.mk_smul,
     LinearEquiv.smul_def, exists_prop]
 
-/-- The group of affine automorphisms of `P` with linear part in a group `H` of linear
-automorphisms of `V` is preprimitive on `P` (Mathlib's `MulAction.IsPreprimitive`, which holds for
-an action on at most one point) if and only if `⊥` and `⊤` are the only additive subgroups of `V`
-that every element of `H` maps into themselves. -/
+/-- The group of affine automorphisms of {lean}`P` with linear part in a group {lean}`H` of linear
+automorphisms of {lean}`V` is preprimitive on {lean}`P` (Mathlib's {name}`MulAction.IsPreprimitive`,
+which holds for an action on at most one point) if and only if $`\bot` and $`\top` are the only
+additive subgroups of {lean}`V` that every element of {lean}`H` maps into themselves. -/
 theorem isPreprimitive_comap_linearHom_iff {H : Subgroup (V ≃ₗ[K] V)} :
     IsPreprimitive (H.comap (linearHom : (P ≃ᵃ[K] P) →* V ≃ₗ[K] V)) P ↔
       ∀ W : AddSubgroup V, (∀ h ∈ H, ∀ w ∈ W, h w ∈ W) → W = ⊥ ∨ W = ⊤ := by
@@ -253,27 +266,27 @@ namespace TauCeti
 variable {K V P : Type*} [Ring K] [AddCommGroup V] [Module K V] [AddTorsor V P]
 
 variable (K P) in
-/-- The groups of linear automorphisms of `V` correspond to the groups of affine automorphisms of
-an affine space `P` over `V` that contain every translation: a group `H` of linear automorphisms
-goes to the group of affine automorphisms with linear part in `H`, and a group `G` containing the
-translations goes back to the group of linear parts of its elements. This is the correspondence
-`MonoidHom.subgroupComapOrderIsoOfSurjective` for the linear part `AffineEquiv.linearHom`, whose
-kernel is the group of translations. -/
+/-- The groups of linear automorphisms of {lean}`V` correspond to the groups of affine automorphisms
+of an affine space {lean}`P` over {lean}`V` that contain every translation: a group $`H` of linear
+automorphisms goes to the group of affine automorphisms with linear part in $`H`, and a group $`G`
+containing the translations goes back to the group of linear parts of its elements. This is the
+correspondence {name}`MonoidHom.subgroupComapOrderIsoOfSurjective` for the linear part
+{name}`AffineEquiv.linearHom`, whose kernel is the group of translations. -/
 def affineEquivComapLinearHomOrderIso :
     Subgroup (V ≃ₗ[K] V) ≃o Set.Ici (constVAddHom K P).range :=
   (linearHom.subgroupComapOrderIsoOfSurjective (linearHom_surjective K P)).trans
     (Set.orderIsoOfEq _ _ (congrArg Set.Ici (ker_linearHom K P)))
 
-/-- The correspondence `TauCeti.affineEquivComapLinearHomOrderIso` sends a group `H` of linear
-automorphisms to the group of affine automorphisms with linear part in `H`. -/
+/-- The correspondence {name}`TauCeti.affineEquivComapLinearHomOrderIso` sends a group {lean}`H` of
+linear automorphisms to the group of affine automorphisms with linear part in {lean}`H`. -/
 @[simp]
 theorem coe_affineEquivComapLinearHomOrderIso_apply (H : Subgroup (V ≃ₗ[K] V)) :
     (affineEquivComapLinearHomOrderIso K P H : Subgroup (P ≃ᵃ[K] P)) = H.comap linearHom := by
   simp [affineEquivComapLinearHomOrderIso]
 
-/-- The inverse of the correspondence `TauCeti.affineEquivComapLinearHomOrderIso` sends a group
-`G` of affine automorphisms containing the translations to the group of linear parts of its
-elements. -/
+/-- The inverse of the correspondence {name}`TauCeti.affineEquivComapLinearHomOrderIso` sends a
+group {lean}`G` of affine automorphisms containing the translations to the group of linear parts of
+its elements. -/
 @[simp]
 theorem affineEquivComapLinearHomOrderIso_symm_apply (G : Set.Ici (constVAddHom K P).range) :
     (affineEquivComapLinearHomOrderIso K P).symm G = G.val.map linearHom :=

@@ -8,26 +8,29 @@ module
 public import TauCeti.Algebra.Polynomial.Laurent.Detection
 public import TauCeti.FieldTheory.RatFunc.Transcendental
 
+set_option doc.verso true
+
 /-!
 # Uniqueness from the HOMFLY specializations
 
-The substitutions `a = q ^ N` and `z = q - q⁻¹`, for positive integers `N`, jointly
+The substitutions $`a = q^N` and $`z = q - q^{-1}`, for positive integers $`N`, jointly
 detect two-variable Laurent polynomials over any field. These are the substitutions
-relating HOMFLY to its `sl_N` specializations, as obtained from enhanced Jimbo traces.
+relating HOMFLY to its $`sl_N` specializations, as obtained from enhanced Jimbo traces.
 Thus, if a two-variable Laurent polynomial realizing the specializations exists, it
 is unique. This file proves uniqueness, without asserting the existence of that polynomial.
 
-We represent `K[a, a⁻¹, z, z⁻¹]` by `LaurentPolynomial (LaurentPolynomial K)`,
-with `z` the inner variable and `a` the outer variable. Values lie in `RatFunc K`,
-where `q` is `RatFunc.X`. Using rational functions permits negative powers of `z`;
-`q - q⁻¹` is transcendental and hence nonzero. No characteristic restriction is needed.
+We represent $`K[a, a^{-1}, z, z^{-1}]` as a {name}`LaurentPolynomial` over the
+{name}`LaurentPolynomial` ring over $`K`, with $`z` the inner variable and $`a` the outer
+variable. Values lie in the field {name}`RatFunc` of rational functions over $`K`,
+where $`q` is {name}`RatFunc.X`. Using rational functions permits negative powers of $`z`;
+$`q - q^{-1}` is transcendental and hence nonzero. No characteristic restriction is needed.
 In fact, any infinite set of ranks suffices for uniqueness.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388 (the HOMFLY specialization of braid traces).
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math.
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math.
   92 (1988), 527–553 (enhanced representations).
 -/
 
@@ -42,8 +45,8 @@ open scoped Polynomial
 
 variable (K : Type*) [Field K]
 
-/-- The HOMFLY substitution `a ↦ q ^ N`, `z ↦ q - q⁻¹` into `K(q)`.
-The inner Laurent variable is `z` and the outer one is `a`. -/
+/-- The HOMFLY substitution $`a \mapsto q^N`, $`z \mapsto q - q^{-1}` into $`K(q)`.
+The inner Laurent variable is $`z` and the outer one is $`a`. -/
 def homflySpecialization (N : ℕ) :
     LaurentPolynomial (LaurentPolynomial K) →+* RatFunc K :=
   eval₂
@@ -61,7 +64,7 @@ theorem homflySpecialization_def (N : ℕ) (p : LaurentPolynomial (LaurentPolyno
             (transcendental_ratFunc_X_sub_inv K).ne_zero))
         (Units.mk0 RatFunc.X RatFunc.X_ne_zero ^ N) p := (rfl)
 
-/-- The constant coefficient polynomial is evaluated at `z = q - q⁻¹`. -/
+/-- The constant coefficient polynomial is evaluated at $`z = q - q^{-1}`. -/
 @[simp]
 theorem homflySpecialization_C (N : ℕ) (p : LaurentPolynomial K) :
     homflySpecialization K N (C p) =
@@ -70,7 +73,7 @@ theorem homflySpecialization_C (N : ℕ) (p : LaurentPolynomial K) :
           (transcendental_ratFunc_X_sub_inv K).ne_zero) p := by
   simp [homflySpecialization_def]
 
-/-- The outer Laurent variable is evaluated at `a = q ^ N`. -/
+/-- The outer Laurent variable is evaluated at $`a = q^N`. -/
 @[simp]
 theorem homflySpecialization_T (N : ℕ) (i : ℤ) :
     homflySpecialization K N (T i) = RatFunc.X ^ ((N : ℤ) * i) := by

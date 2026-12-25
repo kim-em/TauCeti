@@ -9,12 +9,14 @@ public import TauCeti.KnotTheory.Jimbo.Normalization
 public import TauCeti.KnotTheory.TemperleyLieb
 import Mathlib.Logic.Equiv.Bool
 
+set_option doc.verso true
+
 /-!
 # Comparing the two-colour Jimbo and Temperley–Lieb traces
 
 The spin model of the Jones representation is the two-colour Jimbo representation at
-`q = a²`, after reversing the names of the two colours and multiplying each positive
-crossing by `a`. The enhancement weights differ by a minus sign on each strand.
+$`q = a^2`, after reversing the names of the two colours and multiplying each positive
+crossing by $`a`. The enhancement weights differ by a minus sign on each strand.
 These changes account for the exact sign relating the two writhe-normalized traces.
 
 The comparison works over arbitrary commutative rings, including parameters where the
@@ -23,13 +25,14 @@ geometric classification theorem for braid closures.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388.
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math.
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math.
   92 (1988), 527–553.
 
-The comparison uses the spin model `TemperleyLieb.spinRep` and the canonical-word
-Jimbo representation, with Mathlib's `LinearMap.toMatrixAlgEquiv` to compare operators.
+The comparison uses the spin model
+{name (full := TauCeti.TemperleyLieb.spinRep)}`TemperleyLieb.spinRep` and the canonical-word Jimbo
+representation, with Mathlib's {name}`LinearMap.toMatrixAlgEquiv` to compare operators.
 -/
 
 public section
@@ -44,7 +47,7 @@ open TemperleyLieb
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- Reverse the two colours so that the spin `true` has colour zero. -/
+/-- Reverse the two colours so that the spin {name}`true` has colour zero. -/
 private def spinColour : Bool ≃ Fin 2 := Equiv.boolNot.trans finTwoEquiv.symm
 
 private def spinWord : (Fin n → Bool) ≃ (Fin n → Fin 2) :=
@@ -152,8 +155,8 @@ private theorem jimbo_matrix_eq_twistedSpinJones (a : Rˣ) :
   simpa [twistedSpinJones_apply, crossing_def, hj, hk] using
     jimboGenerator_spinBasis a (BraidGroup.strand i) (BraidGroup.strandSucc i)
 
-/-- At `q = a²`, reversing the two colours identifies the Jimbo coefficient of any braid
-with its Jones spin-model coefficient times `a` raised to the exponent sum. -/
+/-- At $`q = a^2`, reversing the two colours identifies the Jimbo coefficient of any braid
+with its Jones spin-model coefficient times {lean}`a` raised to the exponent sum. -/
 theorem jimbo_apply_single_eq_spinRep_jones (a : Rˣ) (b : BraidGroup n)
     (s t : Fin n → Bool) :
     (jimbo (Fin 2) (a ^ 2) b : Module.End R ((Fin n → Fin 2) →₀ R))
@@ -172,7 +175,7 @@ private theorem jimboWeight_spin (q : Rˣ) (b : Bool) :
   cases b <;> simp [jimboWeight_def]
 
 /-- The two-colour Jimbo weighted trace equals the Jones spin trace, with the factor
-`a` for each unit of exponent sum and a minus sign for each strand. -/
+{lean}`a` for each unit of exponent sum and a minus sign for each strand. -/
 theorem jimboWeightedTrace_eq_markovTrace_jones (a : Rˣ) (b : BraidGroup n) :
     jimboWeightedTrace (N := 2) (a ^ 2) b =
       (-1 : R) ^ n * (↑(a ^ Multiplicative.toAdd (ArtinGroup.exponentSum _ b)) : R) *
@@ -196,8 +199,8 @@ open KnotTheory TemperleyLieb
 
 variable {R : Type*} [CommRing R]
 
-/-- The Temperley–Lieb Jones trace and the two-colour Jimbo trace at `q = a²` agree
-up to the sign `(-1)^(number of strands - exponent sum)`. The sign includes their
+/-- The Temperley–Lieb Jones trace and the two-colour Jimbo trace at $`q = a^2` agree
+up to the sign $`(-1)^{\text{number of strands} - \text{exponent sum}}`. The sign includes their
 opposite unknot values; no invertibility of that value is required. -/
 theorem jonesTrace_eq_jimboTrace_two (β : MarkovBraid) (a : Rˣ) :
     β.jonesTrace a =

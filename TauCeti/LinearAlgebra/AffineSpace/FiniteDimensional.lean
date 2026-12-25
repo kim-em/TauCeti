@@ -8,24 +8,30 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 import TauCeti.LinearAlgebra.AffineSpace.Independent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional affine spans and bases
 
-Adding one or two points to an affine subspace preserves properness when its
-codimension exceeds the number of added points. The ambient affine space is over
-an arbitrary division ring; no topology is needed. An affine subspace whose direction has
-dimension one is the line `AffineSubspace.mk' p (k ∙ v)` through a point `p` in a nonzero
-direction `v` (`AffineSubspace.exists_eq_mk'_span_singleton`), whose points are the points
-`t • v +ᵥ p` (`AffineSubspace.mem_mk'_span_singleton_iff`), each for a single parameter `t`
-(`TauCeti.smul_vadd_left_injective`).
+Adding one or two points to an affine subspace preserves properness when its codimension exceeds the
+number of added points. The ambient affine space is over an arbitrary division ring; no topology is
+needed. An affine subspace whose direction has dimension one is the line
+{forward_lean}`AffineSubspace.mk' p (k ∙ v)` through a point $`p` in a nonzero direction $`v`
+({forward}`AffineSubspace.exists_eq_mk'_span_singleton`), whose points are the points
+$`t \cdot v +_{v} p` ({forward}`AffineSubspace.mem_mk'_span_singleton_iff`), each for a single
+parameter $`t` ({forward}`TauCeti.smul_vadd_left_injective`).
 
-`TauCeti.exists_affineBasis_range_eq_insert` extends a translated affine basis of the kernel of a
-linear functional by a transverse point to an affine basis of the ambient space.
+{forward}`TauCeti.exists_affineBasis_range_eq_insert` extends a translated affine basis of the
+kernel of a linear functional by a transverse point to an affine basis of the ambient space.
 
-Adapted from `Mei/Geometry/Affine/Generic.lean` at commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
-Source: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Affine/Generic.lean
+Adapted from [Mei/Geometry/Affine/Generic.lean][Generic] at commit
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7] (Apache 2.0). Source:
+https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Affine/Generic.lean
+
+[Generic]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Affine/Generic.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section
@@ -72,7 +78,7 @@ theorem exists_eq_mk'_span_singleton {s : AffineSubspace k P}
   obtain ⟨p, hp⟩ := (nonempty_iff_ne_bot s).2 fun h ↦ hne (h ▸ direction_bot k V P)
   exact ⟨p, v, hv0, by rw [← eq_span_singleton_of_mem_of_finrank_eq_one hs hv hv0, mk'_eq hp]⟩
 
-/-- The points of the line `mk' p (k ∙ v)` are the points `t • v +ᵥ p`. -/
+/-- The points of the line {lean}`mk' p (k ∙ v)` are the points $`t \cdot v +_{v} p`. -/
 theorem mem_mk'_span_singleton_iff {p q : P} {v : V} :
     q ∈ mk' p (k ∙ v) ↔ ∃ t : k, t • v +ᵥ p = q := by
   rw [mem_mk', Submodule.mem_span_singleton]
@@ -88,7 +94,8 @@ section Line
 
 variable {k V P : Type*} [DivisionRing k] [AddCommGroup V] [Module k V] [AffineSpace V P]
 
-/-- Along a nonzero direction `v`, the parametrisation `t ↦ t • v +ᵥ p` of a line is injective. -/
+/-- Along a nonzero direction {lean}`v`, the parametrisation {lean}`fun t : k ↦ t • v +ᵥ p` of a
+line is injective. -/
 theorem smul_vadd_left_injective {v : V} (hv : v ≠ 0) (p : P) :
     Function.Injective fun t : k ↦ t • v +ᵥ p :=
   (vadd_right_injective p).comp (smul_left_injective k hv)
@@ -97,8 +104,9 @@ end Line
 
 variable {k E : Type*} [DivisionRing k] [AddCommGroup E] [Module k E]
 
-/-- The cone on a translate `x + b₀` of an affine basis `b₀` of the hyperplane direction `ker ℓ`,
-with apex `x + δ • v` off the hyperplane, is spanned by an affine basis of `E`. -/
+/-- The cone on a translate $`x + b_0` of an affine basis {lean}`b₀` of the hyperplane direction
+$`\ker \mathcal{l}`, with apex $`x + \delta \cdot v` off the hyperplane, is spanned by an affine
+basis of {lean}`E`. -/
 theorem exists_affineBasis_range_eq_insert {ℓ : E →ₗ[k] k} {v : E} (hv : ℓ v = 1)
     (x : E) {δ : k} (hδ : δ ≠ 0)
     (b₀ : AffineBasis (Fin (finrank k (LinearMap.ker ℓ) + 1)) k

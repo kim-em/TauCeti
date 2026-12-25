@@ -7,46 +7,62 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending an independent family to a basis from a spanning set
 
-In a finite-dimensional vector space `V` over a division ring `K`, any finite linearly independent
-family `y : ι → V` can be completed to a basis `b : Module.Basis (ι ⊕ Fin n') K V` by appending
-`n'` vectors `z : Fin n' → V` chosen from any given spanning set `S` (`Submodule.span K S = ⊤`),
-with `Module.finrank K V = Fintype.card ι + n'`
-(`LinearIndependent.exists_basis_sumElim_of_span_eq_top`).
+In a finite-dimensional vector space $`V` over a division ring $`K`, any finite linearly independent
+family $`y : \iota \to V` can be completed to a basis
+$`b : \operatorname{Basis}(\iota \oplus \operatorname{Fin}(n'), K, V)` by appending $`n'` vectors
+$`z : \operatorname{Fin}(n') \to V` chosen from any given spanning set $`S`
+($`\operatorname{span}_K(S) = \top`), with
+$`\operatorname{finrank}_K(V) = \operatorname{card}(\iota) + n'`
+({forward}`LinearIndependent.exists_basis_sumElim_of_span_eq_top`).
 
-More generally, in any (possibly infinite-dimensional) space `V`, a finite-dimensional submodule
-`W = Submodule.span K S` admits the corresponding completion of any finite independent family
-`y : ι → V` taking values in `W` to a basis of `W` using vectors from `S`
-(`LinearIndependent.exists_basis_sumElim_of_span_eq` and
-`LinearIndependent.exists_sumElim_mem_of_span_eq`).
+More generally, in any (possibly infinite-dimensional) space $`V`, a finite-dimensional submodule
+$`W = \operatorname{span}_K(S)` admits the corresponding completion of any finite independent family
+$`y : \iota \to V` taking values in $`W` to a basis of $`W` using vectors from $`S`
+({forward}`LinearIndependent.exists_basis_sumElim_of_span_eq` and
+{forward}`LinearIndependent.exists_sumElim_mem_of_span_eq`).
 
 For an arbitrary spanning family, a basis can retain all indices in a prescribed
 independent subset. This statement has no finiteness assumption.
 
 ## Main results
 
-* `LinearIndepOn.exists_basis_of_span_range_eq_top` extends the prescribed set of
+* {forward}`LinearIndepOn.exists_basis_of_span_range_eq_top` extends the prescribed set of
   indices to a basis drawn from the same family.
 
-* `LinearIndependent.exists_basis_sumElim_of_span_eq_top`: completes a finite linearly independent
-  family `y : ι → V` to a `Module.Basis (ι ⊕ Fin n') K V` using vectors from a spanning set `S`.
-* `LinearIndependent.exists_sumElim_mem_of_span_eq_top`: unpacks the extended family
-  `Sum.elim y z` with linear independence, spanning property, and `finrank` identity.
-* `LinearIndependent.exists_basis_sumElim_of_span_eq`: submodule version completing an independent
-  family in a finite-dimensional `W = Submodule.span K S` to a `Module.Basis (ι ⊕ Fin n') K W`.
-* `LinearIndependent.exists_sumElim_mem_of_span_eq`: unpacked submodule version for `Sum.elim y z`.
+* {forward}`LinearIndependent.exists_basis_sumElim_of_span_eq_top`: completes a finite linearly
+  independent family $`y : \iota \to V` to a basis of $`V` over $`K` indexed by
+  $`\iota \oplus \operatorname{Fin}(n')` using vectors from a spanning set $`S`.
+* {forward}`LinearIndependent.exists_sumElim_mem_of_span_eq_top`: unpacks the extended family
+  {forward_lean}`Sum.elim y z` with linear independence, spanning property, and
+  {name}`Module.finrank` identity.
+* {forward}`LinearIndependent.exists_basis_sumElim_of_span_eq`: submodule version completing an
+  independent family in a finite-dimensional $`W = \operatorname{span}_K(S)` to a
+  basis of $`W` over $`K` indexed by $`\iota \oplus \operatorname{Fin}(n')`.
+* {forward}`LinearIndependent.exists_sumElim_mem_of_span_eq`: unpacked submodule version for
+  {forward_lean}`Sum.elim y z`.
 
 ## Provenance
 
-Adapted and generalized (from `ℂ` and `Fin n` to arbitrary `[DivisionRing K]` and `[Fintype ι]`,
-constructing the `Module.Basis (ι ⊕ Fin n') K V` directly and adding the submodule versions for
-finite-dimensional `W` in an arbitrary ambient space `V`) from
-`New.exists_extend_basis_of_span_eq_top` in `grh/src/Lib/General/LinearAlgebra/GramDeterminant.lean`
-of `lsernau/grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized (from $`\mathbb{C}` and {forward_lean}`Fin n` to arbitrary
+{forward_lean}`[DivisionRing K]` and {forward_lean}`[Fintype ι]`, constructing the basis of $`V`
+over $`K` indexed by $`\iota \oplus \operatorname{Fin}(n')` directly and adding the submodule
+versions for finite-dimensional $`W` in an arbitrary ambient space $`V`) from
+[New.exists_extend_basis_of_span_eq_top][GramDeterminant-34] in
+[grh/src/Lib/General/LinearAlgebra/GramDeterminant.lean][GramDeterminant] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[GramDeterminant]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/GramDeterminant.lean
+[GramDeterminant-34]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/GramDeterminant.lean#L34
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -60,8 +76,10 @@ section Top
 variable [Module.Finite K V]
 
 /-- In a finite-dimensional space over a division ring, a finite linearly independent family
-`y : ι → V` can be completed to a basis `b : Module.Basis (ι ⊕ Fin n') K V` by `n'` vectors
-`z : Fin n' → V` chosen from a spanning set `S`, with `Module.finrank K V = Fintype.card ι + n'`. -/
+$`y : \iota \to V` can be completed to a basis
+$`b : \operatorname{Basis}(\iota \oplus \operatorname{Fin}(n'), K, V)` by $`n'` vectors
+$`z : \operatorname{Fin}(n') \to V` chosen from a spanning set {lean}`S`, with
+$`\operatorname{finrank}_K(V) = \operatorname{card}(\iota) + n'`. -/
 theorem exists_basis_sumElim_of_span_eq_top {S : Set V} {y : ι → V} (hy : LinearIndependent K y)
     (hS : Submodule.span K S = ⊤) :
     ∃ (n' : ℕ) (z : Fin n' → V) (b : Module.Basis (ι ⊕ Fin n') K V),
@@ -89,9 +107,9 @@ theorem exists_basis_sumElim_of_span_eq_top {S : Set V} {y : ι → V} (hy : Lin
   exact ⟨_, z, b, hz, fun i ↦ by simp [b], fun j ↦ by simp [b], h_rank⟩
 
 /-- In a finite-dimensional space over a division ring, a finite linearly independent family
-`y : ι → V` can be extended by `n'` vectors `z : Fin n' → V` in a spanning set `S` so that
-`Sum.elim y z` is a spanning linearly independent family with
-`Module.finrank K V = Fintype.card ι + n'`. -/
+$`y : \iota \to V` can be extended by $`n'` vectors $`z : \operatorname{Fin}(n') \to V` in a
+spanning set {lean}`S` so that {forward_lean}`Sum.elim y z` is a spanning linearly independent
+family with $`\operatorname{finrank}_K(V) = \operatorname{card}(\iota) + n'`. -/
 theorem exists_sumElim_mem_of_span_eq_top {S : Set V} {y : ι → V} (hy : LinearIndependent K y)
     (hS : Submodule.span K S = ⊤) :
     ∃ (n' : ℕ) (z : Fin n' → V),
@@ -110,10 +128,12 @@ end Top
 
 section Submodule
 
-/-- Submodule version of `LinearIndependent.exists_basis_sumElim_of_span_eq_top`: if `y : ι → V`
-is a finite linearly independent family in a finite-dimensional submodule `W = Submodule.span K S`,
-then `y` can be completed to a basis `b : Module.Basis (ι ⊕ Fin n') K W` by `n'` vectors
-`z : Fin n' → V` chosen from `S`, with `Module.finrank K W = Fintype.card ι + n'`. -/
+/-- Submodule version of {name}`LinearIndependent.exists_basis_sumElim_of_span_eq_top`: if
+$`y : \iota \to V` is a finite linearly independent family in a finite-dimensional submodule
+{lean}`W = Submodule.span K S`, then {lean}`y` can be completed to a basis
+$`b : \operatorname{Basis}(\iota \oplus \operatorname{Fin}(n'), K, W)` by $`n'` vectors
+$`z : \operatorname{Fin}(n') \to V` chosen from {lean}`S`, with
+$`\operatorname{finrank}_K(W) = \operatorname{card}(\iota) + n'`. -/
 theorem exists_basis_sumElim_of_span_eq {W : Submodule K V} [Module.Finite K W] {S : Set V}
     {y : ι → V} (hy : LinearIndependent K y) (hyW : ∀ i, y i ∈ W) (hS : Submodule.span K S = W) :
     ∃ (n' : ℕ) (z : Fin n' → V) (b : Module.Basis (ι ⊕ Fin n') K W),
@@ -130,11 +150,12 @@ theorem exists_basis_sumElim_of_span_eq {W : Submodule K V} [Module.Finite K W] 
   exact ⟨n', fun j ↦ (z' j : V), b, hz', fun i ↦ congrArg Subtype.val (hbl i),
     fun j ↦ congrArg Subtype.val (hbr j), h_rank⟩
 
-/-- Unpacked submodule version of `LinearIndependent.exists_basis_sumElim_of_span_eq`: if
-`y : ι → V` is a finite linearly independent family in a finite-dimensional submodule
-`W = Submodule.span K S`, then `y` can be completed by `n'` vectors `z : Fin n' → V` chosen from
-`S` so that `Sum.elim y z` is linearly independent and spans `W`, with
-`Module.finrank K W = Fintype.card ι + n'`. -/
+/-- Unpacked submodule version of {name}`LinearIndependent.exists_basis_sumElim_of_span_eq`: if
+$`y : \iota \to V` is a finite linearly independent family in a finite-dimensional submodule
+{lean}`W = Submodule.span K S`, then {lean}`y` can be completed by $`n'` vectors
+$`z : \operatorname{Fin}(n') \to V` chosen from {lean}`S` so that {forward_lean}`Sum.elim y z` is
+linearly independent and spans {lean}`W`, with
+$`\operatorname{finrank}_K(W) = \operatorname{card}(\iota) + n'`. -/
 theorem exists_sumElim_mem_of_span_eq {W : Submodule K V} [Module.Finite K W] {S : Set V}
     {y : ι → V} (hy : LinearIndependent K y) (hyW : ∀ i, y i ∈ W) (hS : Submodule.span K S = W) :
     ∃ (n' : ℕ) (z : Fin n' → V),

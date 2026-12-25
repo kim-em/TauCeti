@@ -8,28 +8,33 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.Basis
 public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
 import TauCeti.LinearAlgebra.AffineSpace.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The barycentric coordinates of a spanning simplex
 
 The vertices of a simplex whose affine span is the whole space form an affine basis
-(`Affine.Simplex.affineBasis`), and the barycentric coordinates of a point relative to the simplex
-are its coordinates `(s.affineBasis hs).coord i` relative to that basis: affine functions on the
-whole space with `λᵢ(vⱼ) = δᵢⱼ` and `∑ᵢ λᵢ = 1`.
+({forward}`Affine.Simplex.affineBasis`), and the barycentric coordinates of a point relative to the
+simplex are its coordinates {name}`AffineBasis.coord` $`i` of the basis
+{forward}`Affine.Simplex.affineBasis` built from $`s` and $`hs` relative to that basis: affine
+functions on the whole space with $`\lambda_i(v_j) = \delta_{ij}` and $`\sum_i \lambda_i = 1`.
 
 The coordinates of an affine combination of the vertices are its weights
-(`Affine.Simplex.coord_affineBasis_affineCombination`), every point is the affine combination of
-the vertices with its coordinates as weights (`Affine.Simplex.affineCombination_coord_affineBasis`),
-and the affine span of a face is cut out
-by the vanishing of the coordinates at the vertices outside the face
-(`Affine.Simplex.mem_affineSpan_face_iff`, `Affine.Simplex.mem_affineSpan_faceOpposite_iff`). In
-particular the `i`-th coordinate vanishes on the closed facet opposite the vertex `vᵢ`
-(`Affine.Simplex.coord_affineBasis_eq_zero_of_mem_closedInterior_faceOpposite`).
-Over an ordered ring, the closed simplex is cut out by the nonnegativity of the coordinates
-(`Affine.Simplex.mem_closedInterior_iff_coord_nonneg`), the open simplex by their positivity
-(`Affine.Simplex.mem_interior_iff_coord_pos`), and a closed facet by the nonnegativity of the
-coordinates together with the vanishing of the coordinate of the opposite vertex
-(`Affine.Simplex.mem_closedInterior_faceOpposite_iff_coord`).
+({forward}`Affine.Simplex.coord_affineBasis_affineCombination`), every point is the affine
+combination of the vertices with its coordinates as weights
+({forward}`Affine.Simplex.affineCombination_coord_affineBasis`), and the affine span of a face is
+cut out by the vanishing of the coordinates at the vertices outside the face
+({forward}`Affine.Simplex.mem_affineSpan_face_iff`,
+{forward}`Affine.Simplex.mem_affineSpan_faceOpposite_iff`). In particular the $`i`-th coordinate
+vanishes on the closed facet opposite the vertex $`v_i`
+({forward}`Affine.Simplex.coord_affineBasis_eq_zero_of_mem_closedInterior_faceOpposite`). Over an
+ordered ring, the closed simplex is cut out by the nonnegativity of the coordinates
+({forward}`Affine.Simplex.mem_closedInterior_iff_coord_nonneg`), the open simplex by their
+positivity ({forward}`Affine.Simplex.mem_interior_iff_coord_pos`), and a closed facet by the
+nonnegativity of the coordinates together with the vanishing of the coordinate of the opposite
+vertex ({forward}`Affine.Simplex.mem_closedInterior_faceOpposite_iff_coord`).
 -/
 
 public section
@@ -71,7 +76,7 @@ theorem mem_affineSpan_face_iff [Nontrivial k] {fs : Finset (Fin (n + 1))} {m : 
   rw [range_face_points, ← s.coe_affineBasis hs, AffineBasis.mem_affineSpan_image_iff]
   simp
 
-/-- A point lies in the affine span of the facet opposite the vertex `vᵢ` iff its `i`-th
+/-- A point lies in the affine span of the facet opposite the vertex $`v_i` iff its {lean}`i`-th
 barycentric coordinate vanishes. -/
 theorem mem_affineSpan_faceOpposite_iff [Nontrivial k] [NeZero n] (i : Fin (n + 1)) {x : P} :
     x ∈ affineSpan k (Set.range (s.faceOpposite i).points) ↔
@@ -79,7 +84,8 @@ theorem mem_affineSpan_faceOpposite_iff [Nontrivial k] [NeZero n] (i : Fin (n + 
   rw [range_faceOpposite_points, ← s.coe_affineBasis hs, AffineBasis.mem_affineSpan_image_iff]
   simp
 
-/-- The `i`-th barycentric coordinate vanishes on the closed facet opposite the vertex `vᵢ`. -/
+/-- The {lean}`i`-th barycentric coordinate vanishes on the closed facet opposite the vertex $`v_i`.
+-/
 theorem coord_affineBasis_eq_zero_of_mem_closedInterior_faceOpposite [Nontrivial k]
     [PartialOrder k] [NeZero n] {i : Fin (n + 1)} {x : P}
     (hx : x ∈ (s.faceOpposite i).closedInterior) : (s.affineBasis hs).coord i x = 0 :=
@@ -100,8 +106,8 @@ theorem mem_closedInterior_iff_coord_nonneg {x : P} :
   rw [← b.sum_coord_apply_eq_one x]
   exact single_le_sum (fun j _ ↦ h j) (mem_univ i)
 
-/-- A point lies in the closed facet opposite the vertex `vᵢ` iff its barycentric coordinates are
-nonnegative and its `i`-th coordinate vanishes. -/
+/-- A point lies in the closed facet opposite the vertex $`v_i` iff its barycentric coordinates are
+nonnegative and its {lean}`i`-th coordinate vanishes. -/
 theorem mem_closedInterior_faceOpposite_iff_coord [NeZero n] (i : Fin (n + 1)) {x : P} :
     x ∈ (s.faceOpposite i).closedInterior ↔
       (∀ j, 0 ≤ (s.affineBasis hs).coord j x) ∧ (s.affineBasis hs).coord i x = 0 := by

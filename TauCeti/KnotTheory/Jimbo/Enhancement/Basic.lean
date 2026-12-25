@@ -13,30 +13,33 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Turaev's enhancement of the Jimbo R-matrix
 
-The diagonal operator with eigenvalues `q ^ (N - 1 - 2 * a)` on colours `a : Fin N`
-enhances the Jimbo R-matrix. On words its tensor powers commute with every crossing.
-The weighted partial trace over the second colour of a positive crossing is `q ^ N`
-times the identity; for a negative crossing it is `q ^ (-N)` times the identity.
-These are the local identities used to normalize a weighted braid trace under Markov
-stabilization. The partial traces are stated as matrix-coefficient sums in the canonical
-word basis, so they apply over any commutative ring and require no choice of basis.
-The weights themselves are defined in any monoid, their summation identities hold in any
-ring, and the diagonal enhancement and its inverse are defined over any commutative semiring.
+The diagonal operator with eigenvalues $`q^{N - 1 - 2 \cdot a}` on colours
+{forward_lean (ns := TauCeti.KnotTheory)}`(a : Fin N)` enhances the Jimbo R-matrix. On words its
+tensor powers commute with every crossing. The weighted partial trace over the second colour of a
+positive crossing is $`q^N` times the identity; for a negative crossing it is $`q^{-N}` times the
+identity. These are the local identities used to normalize a weighted braid trace under Markov
+stabilization. The partial traces are stated as matrix-coefficient sums in the canonical word basis,
+so they apply over any commutative ring and require no choice of basis. The weights themselves are
+defined in any monoid, their summation identities hold in any ring, and the diagonal enhancement and
+its inverse are defined over any commutative semiring.
 
 ## References
 
-* M. Jimbo, *A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation*,
+* M. Jimbo, _A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation_,
   Lett. Math. Phys. 11 (1986), 247-252.
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math.
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math.
   92 (1988), 527-553.
 * G. Massuyeau, F. F. Nichita, *Yang-Baxter operators arising from algebra structures
   and the Alexander polynomial of knots*, Comm. Algebra 33 (2005), 2375-2385,
   Definition 3.1 (the enhancement conditions).
 
-The R-matrix is `jimboGenerator`; `jimboUnit` bundles an adjacent crossing with its inverse.
+The R-matrix is {name}`TauCeti.KnotTheory.jimboGenerator`; {name}`TauCeti.KnotTheory.jimboUnit`
+bundles an adjacent crossing with its inverse.
 -/
 
 public section
@@ -52,7 +55,7 @@ section Monoid
 
 variable [Monoid R]
 
-/-- The diagonal eigenvalue of Turaev's enhancement on the colour `a`. The exponent is
+/-- The diagonal eigenvalue of Turaev's enhancement on the colour {lean}`a`. The exponent is
 an integer, and the parameter is a unit, so this is defined in any monoid. -/
 def jimboWeight (q : Rˣ) (a : Fin N) : R :=
   ↑(q ^ ((N : ℤ) - 1 - 2 * (a : ℕ)))
@@ -61,12 +64,12 @@ def jimboWeight (q : Rˣ) (a : Fin N) : R :=
 theorem jimboWeight_def (q : Rˣ) (a : Fin N) :
     jimboWeight q a = ↑(q ^ ((N : ℤ) - 1 - 2 * (a : ℕ))) := (rfl)
 
-/-- The enhancement at `q = 1` assigns weight one to every colour. -/
+/-- The enhancement at $`q = 1` assigns weight one to every colour. -/
 @[simp]
 theorem jimboWeight_one (a : Fin N) : jimboWeight (1 : Rˣ) a = 1 := by
   simp [jimboWeight_def]
 
-/-- Replacing `q` by its inverse gives the inverse enhancement weight. -/
+/-- Replacing {lean}`q` by its inverse gives the inverse enhancement weight. -/
 @[simp]
 theorem jimboWeight_mul_inv (q : Rˣ) (a : Fin N) :
     jimboWeight q a * jimboWeight q⁻¹ a = 1 := by
@@ -80,15 +83,15 @@ theorem jimboWeight_rev (q : Rˣ) (a : Fin N) : jimboWeight q a.rev = jimboWeigh
   have := a.isLt
   omega
 
-/-- Monoid homomorphisms commute with the Jimbo enhancement weights along `Units.map`. -/
+/-- Monoid homomorphisms commute with the Jimbo enhancement weights along {name}`Units.map`. -/
 @[simp]
 theorem _root_.MonoidHom.map_jimboWeight {S : Type*} [Monoid S]
     (f : R →* S) (q : Rˣ) (a : Fin N) :
     f (jimboWeight q a) = jimboWeight (Units.map f q) a := by
   simp only [jimboWeight_def, ← map_zpow, Units.coe_map]
 
-/-- For any involutive unit `q` (`q ^ 2 = 1`), every `N`-colour enhancement weight equals
-`q ^ (N - 1)`. -/
+/-- For any involutive unit {lean}`q` ($`q^2 = 1`), every {lean}`N`-colour enhancement weight equals
+$`q^{N - 1}`. -/
 theorem jimboWeight_of_sq_eq_one {q : Rˣ} (hq : q ^ 2 = 1) (a : Fin N) :
     jimboWeight q a = ↑(q ^ (N - 1)) := by
   have he : (N : ℤ) - 1 - 2 * (a : ℕ) = ((N - 1 : ℕ) : ℤ) - 2 * (a : ℤ) := by
@@ -103,7 +106,7 @@ section Semiring
 
 variable [Semiring R]
 
-/-- Ring homomorphisms commute with the Jimbo enhancement weights along `Units.map`. -/
+/-- Ring homomorphisms commute with the Jimbo enhancement weights along {name}`Units.map`. -/
 @[simp]
 theorem _root_.RingHom.map_jimboWeight {S : Type*} [Semiring S]
     (f : R →+* S) (q : Rˣ) (a : Fin N) :
@@ -139,7 +142,7 @@ theorem jimboEnhancement_apply (q : Rˣ) (v : (Fin n → Fin N) →₀ R) (w : F
     jimboEnhancement q v w = (∏ i, jimboWeight q (w i)) * v w :=
   productDensity_apply _ v w
 
-/-- At `q = 1` the enhancement is the identity. -/
+/-- At $`q = 1` the enhancement is the identity. -/
 @[simp]
 theorem jimboEnhancement_one : jimboEnhancement (N := N) (n := n) (1 : Rˣ) = 1 := by
   rw [jimboEnhancement, show jimboWeight (1 : Rˣ) = (1 : Fin N → R) from funext jimboWeight_one,
@@ -199,7 +202,7 @@ section Ring
 
 variable [Ring R]
 
-/-- At `q = -1`, every enhancement weight equals `(-1) ^ (N - 1)`. -/
+/-- At $`q = -1`, every enhancement weight equals $`(-1)^{N - 1}`. -/
 @[simp]
 theorem jimboWeight_neg_one (a : Fin N) :
     jimboWeight (-1 : Rˣ) a = (-1 : R) ^ (N - 1) := by
@@ -223,7 +226,7 @@ private theorem weight_prefix (q : Rˣ) (m : ℕ) :
   simpa using Finset.sum_range_sub' (fun a ↦ (↑(q ^ ((N : ℤ) - 2 * a)) : R)) m
 
 /-- Summing the enhancement weights below a colour gives the positive stabilization factor.
-This formula involves no division by `q - q⁻¹`, so it also holds at `q = ±1`. -/
+This formula involves no division by $`q - q^{-1}`, so it also holds at $`q = \pm1`. -/
 theorem jimboWeight_sum_lt (q : Rˣ) (a : Fin N) :
     (q : R) * jimboWeight q a + ((q : R) - ↑(q⁻¹)) *
       (∑ c : Fin N, if c < a then jimboWeight q c else 0) = ↑(q ^ N) := by

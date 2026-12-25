@@ -17,69 +17,77 @@ public import Mathlib.LinearAlgebra.Basis.SMul
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import TauCeti.Algebra.BigOperators.ZPow
 public import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal torus attached to a weighted basis
 
-A basis `b : Basis ι R M` and a family of units `w : ι → Rˣ` determine the automorphism of `M`
-scaling the `i`-th basis vector by `w i`. Letting `w` range over all such families realizes the
-group `ι → Rˣ` — the `R`-points of the split torus `𝔾ₘ^ι` — inside the automorphism group of `M`.
+A basis $`b : \operatorname{Basis}(\iota, R, M)` and a family of units $`w : \iota \to R^x`
+determine the automorphism of $`M` scaling the $`i`-th basis vector by $`w(i)`. Letting $`w` range
+over all such families realizes the group $`\iota \to R^x` — the $`R`-points of the split torus
+$`\mathbb{G}_m^{\iota}` — inside the automorphism group of $`M`.
 
-Weights cut this down to a torus of smaller rank. A weight function `wt : ι → κ → ℤ` assigns to
-each basis vector a character of `𝔾ₘ^κ`, and evaluating those characters at a point
-`s : κ → Rˣ` gives the family of units the diagonal automorphism is built from. The resulting
-homomorphism `TauCeti.basisWeightTorus` is the split maximal torus of a Chevalley group written
-in a weight basis of an admissible lattice, and `TauCeti.basisDiagonal_apply_of_repr_eq_zero` is
+Weights cut this down to a torus of smaller rank. A weight function
+$`wt : \iota \to \kappa \to \mathbb{Z}` assigns to each basis vector a character of
+$`\mathbb{G}_m^{\kappa}`, and evaluating those characters at a point $`s : \kappa \to R^x` gives the
+family of units the diagonal automorphism is built from. The resulting homomorphism
+{forward}`TauCeti.basisWeightTorus` is the split maximal torus of a Chevalley group written in a
+weight basis of an admissible lattice, and {forward}`TauCeti.basisDiagonal_apply_of_repr_eq_zero` is
 the statement that it acts on a weight vector by the corresponding character — which is what makes
 the conjugation formula against a root subgroup come out.
 
 Fixing the weight instead of the point turns a character into a homomorphism
-`TauCeti.weightChar` on the points of the torus, which is the form in which a weight indexes a
-joint eigenspace. Whether that indexing is faithful depends on the coefficients: over `𝔽₂` the
-torus has a single point, so every weight gives the trivial character, while over an infinite
-field distinct weights stay distinct (`TauCeti.weightChar_injective`).
+{forward}`TauCeti.weightChar` on the points of the torus, which is the form in which a weight
+indexes a joint eigenspace. Whether that indexing is faithful depends on the coefficients: over
+$`\mathbb{F}_2` the torus has a single point, so every weight gives the trivial character, while
+over an infinite field distinct weights stay distinct ({forward}`TauCeti.weightChar_injective`).
 
 ## Main definitions
 
-* `TauCeti.torusCharacter`: the value at `s : κ → Rˣ` of the character `μ : κ → ℤ` of `𝔾ₘ^κ`.
-* `TauCeti.weightChar`: that character with the weight fixed, as a homomorphism on the points of
-  the torus.
-* `TauCeti.weylReflectTorusPoint`: the multiplicative reflection of split-torus points dual to a
-  reflection of their character lattice.
-* `TauCeti.basisDiagonal`: the automorphism scaling each basis vector by a prescribed unit.
-* `TauCeti.basisDiagonalHom`: the resulting homomorphism from `ι → Rˣ`.
-* `TauCeti.basisWeightTorus`: the homomorphism from `κ → Rˣ` determined by a weight function.
+* {forward}`TauCeti.torusCharacter`: the value at $`s : \kappa \to R^x` of the character
+  $`\mu : \kappa \to \mathbb{Z}` of $`\mathbb{G}_m^{\kappa}`.
+* {forward}`TauCeti.weightChar`: that character with the weight fixed, as a homomorphism on the
+  points of the torus.
+* {forward}`TauCeti.weylReflectTorusPoint`: the multiplicative reflection of split-torus points dual
+  to a reflection of their character lattice.
+* {forward}`TauCeti.basisDiagonal`: the automorphism scaling each basis vector by a prescribed unit.
+* {forward}`TauCeti.basisDiagonalHom`: the resulting homomorphism from $`\iota \to R^x`.
+* {forward}`TauCeti.basisWeightTorus`: the homomorphism from $`\kappa \to R^x` determined by a
+  weight function.
 
 ## Main results
 
-* `TauCeti.basisDiagonal_apply_of_repr_eq_zero`: a diagonal automorphism acts by a single scalar
-  on any vector whose coordinates are supported where that scalar is attained.
-* `TauCeti.basisWeightTorus_apply_of_repr_eq_zero`: the special case for a weight vector.
-* `TauCeti.conj_basisWeightTorus_of_map_basis`: a compatible monomial basis automorphism
+* {forward}`TauCeti.basisDiagonal_apply_of_repr_eq_zero`: a diagonal automorphism acts by a single
+  scalar on any vector whose coordinates are supported where that scalar is attained.
+* {forward}`TauCeti.basisWeightTorus_apply_of_repr_eq_zero`: the special case for a weight vector.
+* {forward}`TauCeti.conj_basisWeightTorus_of_map_basis`: a compatible monomial basis automorphism
   conjugates represented torus points by coordinate reindexing.
-* `TauCeti.map_basisWeightTorus_range_conj_of_map_basis`: such an automorphism normalizes the
-  represented weight torus.
-* `TauCeti.mul_inv_weylReflectTorusPoint`: a point divided by its reflection is supported at the
-  reflecting coordinate, with value there the root character.
-* `TauCeti.torusCharacter_weylReflectTorusPoint`: evaluation at a reflected point agrees with
-  evaluation of the reflected character.
-* `TauCeti.torusCharacter_surjective`: every nonzero character is surjective on points when the
-  coefficient ring has divisible units, even when the character is not primitive.
-* `TauCeti.exists_torusCharacter_eq_of_sum_mul_eq_one`: a weight whose coordinates have a
-  `ℤ`-linear combination equal to one takes every unit as a value.
-* `TauCeti.weightChar_injective`: over an infinite field, distinct weights give distinct
-  characters of the torus; `TauCeti.weightChar_injective_of_algebraRat` specializes this to
-  fields that are `ℚ`-algebras, and `TauCeti.exists_torusCharacter_ne` reads it pointwise.
-* `TauCeti.eq_of_span_eq_top_of_torusCharacter_eq`: dually, weights generating the whole character
-  lattice separate the points of the torus, over any coefficient ring.
-* `TauCeti.basisDiagonalHom_injective` and `TauCeti.basisWeightTorus_injective`: a diagonal
-  automorphism determines its scaling units, so spanning weights make the represented weight torus
-  a monomorphism.
+* {forward}`TauCeti.map_basisWeightTorus_range_conj_of_map_basis`: such an automorphism normalizes
+  the represented weight torus.
+* {forward}`TauCeti.mul_inv_weylReflectTorusPoint`: a point divided by its reflection is supported
+  at the reflecting coordinate, with value there the root character.
+* {forward}`TauCeti.torusCharacter_weylReflectTorusPoint`: evaluation at a reflected point agrees
+  with evaluation of the reflected character.
+* {forward}`TauCeti.torusCharacter_surjective`: every nonzero character is surjective on points when
+  the coefficient ring has divisible units, even when the character is not primitive.
+* {forward}`TauCeti.exists_torusCharacter_eq_of_sum_mul_eq_one`: a weight whose coordinates have a
+  $`\mathbb{Z}`-linear combination equal to one takes every unit as a value.
+* {forward}`TauCeti.weightChar_injective`: over an infinite field, distinct weights give distinct
+  characters of the torus; {forward}`TauCeti.weightChar_injective_of_algebraRat` specializes this to
+  fields that are $`\mathbb{Q}`-algebras, and {forward}`TauCeti.exists_torusCharacter_ne` reads it
+  pointwise.
+* {forward}`TauCeti.eq_of_span_eq_top_of_torusCharacter_eq`: dually, weights generating the whole
+  character lattice separate the points of the torus, over any coefficient ring.
+* {forward}`TauCeti.basisDiagonalHom_injective` and {forward}`TauCeti.basisWeightTorus_injective`: a
+  diagonal automorphism determines its scaling units, so spanning weights make the represented
+  weight torus a monomorphism.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4, §7.1, and §12.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4, §7.1, and §12.2.
 -/
 
 public section
@@ -99,9 +107,9 @@ section TorusCharacter
 
 variable [Fintype κ]
 
-/-- The value at the point `s` of the character `μ` of the split torus `𝔾ₘ^κ`, namely
-`∏ j, s j ^ μ j`. Weights of a representation are exactly such characters, so this is the scalar
-by which a torus point acts on a weight vector. -/
+/-- The value at the point {lean}`s` of the character {lean}`μ` of the split torus
+$`\mathbb{G}_m^{\kappa}`, namely {lean}`∏ j, s j ^ μ j`. Weights of a representation are exactly
+such characters, so this is the scalar by which a torus point acts on a weight vector. -/
 def torusCharacter (s : κ → Rˣ) (μ : κ → ℤ) : Rˣ := ∏ j, s j ^ μ j
 
 /-- A split-torus character evaluates as the product of its coordinate powers. -/
@@ -109,8 +117,8 @@ theorem torusCharacter_def (s : κ → Rˣ) (μ : κ → ℤ) :
     torusCharacter s μ = ∏ j, s j ^ μ j :=
   (rfl)
 
-/-- Evaluating a character at a point reindexed by `σ` is the same as precomposing the
-character with `σ`. -/
+/-- Evaluating a character at a point reindexed by {lean}`σ` is the same as precomposing the
+character with {lean}`σ`. -/
 @[simp]
 theorem torusCharacter_mulEquivArrowCongr (σ : Equiv.Perm κ) (s : κ → Rˣ) (μ : κ → ℤ) :
     torusCharacter (MulEquiv.arrowCongr σ (MulEquiv.refl Rˣ) s) μ =
@@ -189,28 +197,29 @@ theorem torusCharacter_inv (s : κ → Rˣ) (μ : κ → ℤ) :
     torusCharacter s⁻¹ μ = (torusCharacter s μ)⁻¹ := by
   simp [torusCharacter, prod_inv_distrib]
 
-/-- At a point supported on the single coordinate `c`, a character is the `μ c`-th power of the
-value there: the other coordinates contribute the factor `1`. -/
+/-- At a point supported on the single coordinate {lean}`c`, a character is the {lean}`μ c`-th power
+of the value there: the other coordinates contribute the factor $`1`. -/
 @[simp] theorem torusCharacter_mulSingle [DecidableEq κ] (c : κ) (z : Rˣ) (μ : κ → ℤ) :
     torusCharacter (Pi.mulSingle c z) μ = z ^ μ c := by
   rw [torusCharacter, prod_eq_single c (fun j _ hj => by rw [Pi.mulSingle_eq_of_ne hj,
     _root_.one_zpow])
     fun hc => absurd (mem_univ c) hc, Pi.mulSingle_eq_same]
 
-/-- The character of the weight `z • e_c` is the `z`-th power of the `c`-th coordinate. -/
+/-- The character of the weight $`z \cdot e_c` is the {lean}`z`-th power of the {lean}`c`-th
+coordinate. -/
 @[simp] theorem torusCharacter_single [DecidableEq κ] (s : κ → Rˣ) (c : κ) (z : ℤ) :
     torusCharacter s (Pi.single c z) = s c ^ z := by
   rw [torusCharacter, prod_eq_single c (fun j _ hj => by rw [Pi.single_eq_of_ne hj,
     _root_.zpow_zero])
     fun hc => absurd (mem_univ c) hc, Pi.single_eq_same]
 
-/-- **A unimodular weight is surjective on points.** If the coordinates of `μ` have a `ℤ`-linear
-combination equal to one, then every unit is the value of the character `μ` at some point of the
-torus: the point whose `j`-th coordinate is `u ^ m j` works, because the character collapses the
-resulting product of powers to `u ^ ∑ j, μ j * m j`.
+/-- *A unimodular weight is surjective on points.* If the coordinates of {lean}`μ` have a
+$`\mathbb{Z}`-linear combination equal to one, then every unit is the value of the character
+{lean}`μ` at some point of the torus: the point whose $`j`-th coordinate is $`u^m j` works, because
+the character collapses the resulting product of powers to {lean}`u ^ ∑ j, μ j * m j`.
 
-The hypothesis says that the coordinates of `μ` are setwise coprime. It is needed: the weight `2`
-on a rank-one torus attains only the squares. -/
+The hypothesis says that the coordinates of {lean}`μ` are setwise coprime. It is needed: the weight
+$`2` on a rank-one torus attains only the squares. -/
 theorem exists_torusCharacter_eq_of_sum_mul_eq_one {μ m : κ → ℤ} (hm : ∑ j, μ j * m j = 1)
     (u : Rˣ) : ∃ s : κ → Rˣ, torusCharacter s μ = u := by
   refine ⟨fun j => u ^ m j, ?_⟩
@@ -239,9 +248,10 @@ section Reflect
 
 variable [DecidableEq κ]
 
-/-- The multiplicative reflection `s_α` on points of the split torus `𝔾ₘ^κ`. Here `c` is the
-Cartan index of the coroot `α^∨`; the reflection divides the `c`-th coordinate of a point `s` by
-the value `α(s)` and leaves the others unchanged. -/
+/-- The multiplicative reflection $`s_{\alpha}` on points of the split torus
+$`\mathbb{G}_m^{\kappa}`. Here {lean}`c` is the Cartan index of the coroot $`\alpha^\vee`; the
+reflection divides the {lean}`c`-th coordinate of a point $`s` by the value $`\alpha(s)` and leaves
+the others unchanged. -/
 def weylReflectTorusPoint (α : κ → ℤ) (c : κ) : (κ → Rˣ) →* (κ → Rˣ) where
   toFun s := s * Pi.mulSingle c (torusCharacter s α)⁻¹
   map_one' := by simp
@@ -268,22 +278,23 @@ theorem weylReflectTorusPoint_apply_of_ne (α : κ → ℤ) {c j : κ} (hcj : j 
   rw [weylReflectTorusPoint_apply]
   simp [hcj]
 
-/-- **A point divided by its reflection is supported at the reflecting coordinate.** The reflection
-changes only the `c`-th coordinate, dividing it by the value `α(s)`, so the quotient is the point
-with `c`-th coordinate `α(s)` and all others `1`. -/
+/-- *A point divided by its reflection is supported at the reflecting coordinate.* The reflection
+changes only the {lean}`c`-th coordinate, dividing it by the value $`\alpha(s)`, so the quotient is
+the point with {lean}`c`-th coordinate $`\alpha(s)` and all others $`1`. -/
 theorem mul_inv_weylReflectTorusPoint (α : κ → ℤ) (c : κ) (s : κ → Rˣ) :
     s * (weylReflectTorusPoint α c s)⁻¹ = Pi.mulSingle c (torusCharacter s α) := by
   rw [weylReflectTorusPoint_apply, mul_inv, mul_inv_cancel_left, Pi.mulSingle_inv, inv_inv]
 
-/-- **The reflected point computes the reflected character.** The character `μ` takes at the
-reflected point the value that `μ - μ(c) α`, the reflection `s_α μ`, takes at the original one. -/
+/-- *The reflected point computes the reflected character.* The character {lean}`μ` takes at the
+reflected point the value that $`\mu - \mu(c) \alpha`, the reflection $`s_{\alpha} \mu`, takes at
+the original one. -/
 @[simp]
 theorem torusCharacter_weylReflectTorusPoint (α : κ → ℤ) (c : κ) (s : κ → Rˣ) (μ : κ → ℤ) :
     torusCharacter (weylReflectTorusPoint α c s) μ = torusCharacter s (μ - μ c • α) := by
   rw [weylReflectTorusPoint_apply, torusCharacter_mul, torusCharacter_mulSingle,
     torusCharacter_sub, torusCharacter_zsmul, inv_zpow, div_eq_mul_inv]
 
-/-- **The reflection of points is an involution**, as soon as the root takes the value two at its
+/-- *The reflection of points is an involution*, as soon as the root takes the value two at its
 own coroot. -/
 theorem weylReflectTorusPoint_weylReflectTorusPoint (α : κ → ℤ) {c : κ} (hαc : α c = 2)
     (s : κ → Rˣ) : weylReflectTorusPoint α c (weylReflectTorusPoint α c s) = s := by
@@ -296,7 +307,7 @@ theorem weylReflectTorusPoint_weylReflectTorusPoint (α : κ → ℤ) {c : κ} (
 end Reflect
 
 /-- The family of characters attached to a weight function, as a homomorphism from the points of
-the split torus `𝔾ₘ^κ` to families of units indexed by the basis. -/
+the split torus $`\mathbb{G}_m^{\kappa}` to families of units indexed by the basis. -/
 def torusCharacterHom (wt : ι → κ → ℤ) : (κ → Rˣ) →* (ι → Rˣ) where
   toFun s i := torusCharacter s (wt i)
   map_one' := funext fun i => torusCharacter_one (R := R) (wt i)
@@ -318,17 +329,19 @@ section WeightChar
 
 variable (R)
 
-/-- The character `μ` of the split torus `𝔾ₘ^κ` read as a homomorphism `(κ → Rˣ) →* Rˣ`: the
-value `TauCeti.torusCharacter s μ` with the weight `μ` fixed and the point `s` varying. This is the
-form in which a weight indexes a joint eigenspace of the torus. -/
+/-- The character {lean}`μ` of the split torus $`\mathbb{G}_m^{\kappa}` read as a homomorphism
+{lean}`(κ → Rˣ) →* Rˣ`: the value {name}`TauCeti.torusCharacter` applied to $`s` and {lean}`μ` with
+the weight {lean}`μ` fixed and the point $`s` varying. This is the form in which a weight indexes a
+joint eigenspace of the torus.
+-/
 def weightChar (μ : κ → ℤ) : (κ → Rˣ) →* Rˣ where
   toFun s := torusCharacter s μ
   map_one' := torusCharacter_one μ
   map_mul' s t := torusCharacter_mul s t μ
 
 /-- A weight character evaluates as the split-torus character of its weight, with the arguments in
-the order the weight-space API uses. Every arithmetic property of `TauCeti.weightChar` reduces
-through this to the `TauCeti.torusCharacter` lemmas. -/
+the order the weight-space API uses. Every arithmetic property of {name}`TauCeti.weightChar` reduces
+through this to the {name}`TauCeti.torusCharacter` lemmas. -/
 theorem weightChar_apply (μ : κ → ℤ) (s : κ → Rˣ) : weightChar R μ s = torusCharacter s μ :=
   (rfl)
 
@@ -346,8 +359,8 @@ theorem weightChar_add (μ ν : κ → ℤ) :
 theorem weightChar_neg (μ : κ → ℤ) : weightChar R (-μ) = (weightChar R μ)⁻¹ :=
   MonoidHom.ext fun s ↦ torusCharacter_neg s μ
 
-/-- The character of `Pi.single c 1` is the `c`-th coordinate: this is the weight carried by the
-`c`-th basis vector of a weight basis. -/
+/-- The character of {lean}`(Pi.single c 1 : κ → ℤ)` is the {lean}`c`-th coordinate: this is the
+weight carried by the {lean}`c`-th basis vector of a weight basis. -/
 @[simp]
 theorem weightChar_single [DecidableEq κ] (c : κ) (s : κ → Rˣ) :
     weightChar R (Pi.single c 1) s = s c := by
@@ -373,11 +386,11 @@ end WeightChar
 
 /-! ## Separating weights -/
 
-/-- In an infinite field no nonzero exponent kills every unit: the units killed by `d` are roots
-of `X ^ |d| - 1`, hence finitely many, while the nonzero elements are infinite in number. This is
-the one arithmetic input to `TauCeti.weightChar_injective`. No single unit need have infinite
-order — over the algebraic closure of `𝔽ₚ` none does — so the exponent has to be beaten by a unit
-depending on it. -/
+/-- In an infinite field no nonzero exponent kills every unit: the units killed by {lean}`d` are
+roots of $`X^{|d|} - 1`, hence finitely many, while the nonzero elements are infinite in number.
+This is the one arithmetic input to {forward}`TauCeti.weightChar_injective`. No single unit need
+have infinite order — over the algebraic closure of $`\mathbb{F}_p` none does — so the exponent has
+to be beaten by a unit depending on it. -/
 private theorem exists_zpow_ne_one (K : Type*) [Field K] [Infinite K] {d : ℤ} (hd : d ≠ 0) :
     ∃ u : Kˣ, u ^ d ≠ 1 := by
   by_contra hcon
@@ -393,10 +406,10 @@ private theorem exists_zpow_ne_one (K : Type*) [Field K] [Infinite K] {d : ℤ} 
   exact Set.infinite_univ
     (((Polynomial.nthRootsFinset d.natAbs (1 : K)).finite_toSet.insert 0).subset hsub)
 
-/-- **Distinct weights give distinct characters of the split torus**, over an infinite field. Some
-hypothesis on the coefficients is needed: over `𝔽₂` the torus `𝔾ₘ^κ` has a single point and every
-weight gives the trivial character. A field of characteristic zero is infinite
-(`CharZero.infinite`), so that case is a specialisation. -/
+/-- *Distinct weights give distinct characters of the split torus*, over an infinite field. Some
+hypothesis on the coefficients is needed: over $`\mathbb{F}_2` the torus $`\mathbb{G}_m^{\kappa}`
+has a single point and every weight gives the trivial character. A field of characteristic zero is
+infinite ({name}`CharZero.infinite`), so that case is a specialisation. -/
 theorem weightChar_injective {K : Type*} [Field K] [Infinite K] :
     Function.Injective (weightChar K (κ := κ)) := by
   classical
@@ -410,14 +423,14 @@ theorem weightChar_injective {K : Type*} [Field K] [Infinite K] :
   rw [_root_.zpow_sub, hval, mul_inv_cancel]
 
 /-- Over an infinite field, two distinct weights take different values at some point of the split
-torus. This is `TauCeti.weightChar_injective` read pointwise. -/
+torus. This is {name}`TauCeti.weightChar_injective` read pointwise. -/
 theorem exists_torusCharacter_ne {K : Type*} [Field K] [Infinite K] {μ ν : κ → ℤ}
     (h : μ ≠ ν) : ∃ s : κ → Kˣ, torusCharacter s μ ≠ torusCharacter s ν := by
   simpa only [weightChar_apply] using DFunLike.ne_iff.mp (weightChar_injective.ne h)
 
-/-- **Kernel inclusion between split-torus characters over an infinite field forces rational
-proportionality.** If every torus point killed by `ξ` is also killed by `η`, then `d • η = m • ξ`
-for some integer `m` and positive natural number `d`. -/
+/-- *Kernel inclusion between split-torus characters over an infinite field forces rational
+proportionality.* If every torus point killed by {lean}`ξ` is also killed by {lean}`η`, then
+$`d \cdot \eta = m \cdot \xi` for some integer $`m` and positive natural number $`d`. -/
 theorem exists_nsmul_eq_zsmul_of_torusCharacter_eq_one_imp {K : Type*} [Field K] [Infinite K]
     {ξ η : κ → ℤ} (hker : ∀ s : κ → Kˣ, torusCharacter s ξ = 1 → torusCharacter s η = 1) :
     ∃ d : ℕ, 0 < d ∧ ∃ m : ℤ, d • η = m • ξ := by
@@ -451,8 +464,8 @@ theorem exists_nsmul_eq_zsmul_of_torusCharacter_eq_one_imp {K : Type*} [Field K]
   · refine ⟨(ξ i₀).toNat, Int.lt_toNat.mpr hpos, η i₀, ?_⟩
     rw [← natCast_zsmul, Int.toNat_of_nonneg hpos.le, hprop]
 
-/-- The weight characters of a field that is a `ℚ`-algebra separate weights: such a field has
-characteristic zero, hence infinitely many elements. -/
+/-- The weight characters of a field that is a $`\mathbb{Q}`-algebra separate weights: such a field
+has characteristic zero, hence infinitely many elements. -/
 theorem weightChar_injective_of_algebraRat (k : Type*) [Field k] [Algebra ℚ k] :
     Function.Injective (weightChar k (κ := κ)) := by
   have : CharZero k := charZero_of_injective_algebraMap (algebraMap ℚ k).injective
@@ -460,12 +473,12 @@ theorem weightChar_injective_of_algebraRat (k : Type*) [Field k] [Algebra ℚ k]
 
 /-! ## Separating torus points -/
 
-/-- **Spanning weights separate the points of the split torus.** If a family of characters
-generates the whole character lattice `κ → ℤ`, then two points at which every one of them takes
-the same value are equal.
+/-- *Spanning weights separate the points of the split torus.* If a family of characters generates
+the whole character lattice $`\kappa \to \mathbb{Z}`, then two points at which every one of them
+takes the same value are equal.
 
-This and `TauCeti.weightChar_injective` separate in opposite variables, and their hypotheses are
-not comparable: here the family of weights is asked to be plentiful and the coefficient ring is
+This and {name}`TauCeti.weightChar_injective` separate in opposite variables, and their hypotheses
+are not comparable: here the family of weights is asked to be plentiful and the coefficient ring is
 arbitrary, there a single pair of weights is separated at the cost of an infinite field. -/
 theorem eq_of_span_eq_top_of_torusCharacter_eq {wt : ι → κ → ℤ}
     (hwt : Submodule.span ℤ (Set.range wt) = ⊤) {s t : κ → Rˣ}
@@ -483,7 +496,7 @@ theorem eq_of_span_eq_top_of_torusCharacter_eq {wt : ι → κ → ℤ}
   have hc := key (Pi.single c 1)
   rwa [← weightChar_apply R, ← weightChar_apply R, weightChar_single, weightChar_single] at hc
 
-/-- **Spanning weights make the family of characters of the split torus injective on points.** -/
+/-- *Spanning weights make the family of characters of the split torus injective on points.* -/
 theorem torusCharacterHom_injective {wt : ι → κ → ℤ}
     (hwt : Submodule.span ℤ (Set.range wt) = ⊤) :
     Function.Injective (torusCharacterHom (R := R) wt) := fun _ _ hst =>
@@ -493,7 +506,8 @@ end TorusCharacter
 
 /-! ## Diagonal automorphisms -/
 
-/-- The automorphism of `M` scaling the `i`-th vector of the basis `b` by the unit `w i`. -/
+/-- The automorphism of {lean}`M` scaling the $`i`-th vector of the basis {lean}`b` by the unit
+$`w(i)`. -/
 noncomputable def basisDiagonal (b : Basis ι R M) (w : ι → Rˣ) : M ≃ₗ[R] M :=
   b.equiv (b.unitsSMul w) (Equiv.refl ι)
 
@@ -522,7 +536,7 @@ theorem conj_basisDiagonal_of_map_basis (b : Basis ι R M) (v w : ι → Rˣ) (c
   rw [mul_inv_eq_iff_eq_mul]
   exact basisDiagonal_intertwine_of_map_basis b v w c τ θ hθ hvw
 
-/-- The diagonal automorphism attached to the constant family `1` is the identity. -/
+/-- The diagonal automorphism attached to the constant family $`1` is the identity. -/
 @[simp] theorem basisDiagonal_one (b : Basis ι R M) : basisDiagonal b 1 = 1 := by
   refine LinearEquiv.toLinearMap_injective (b.ext fun i => ?_)
   simp
@@ -541,12 +555,12 @@ noncomputable def basisDiagonalHom (b : Basis ι R M) : (ι → Rˣ) →* (M ≃
   map_one' := basisDiagonal_one b
   map_mul' := basisDiagonal_mul b
 
-/-- The homomorphism of diagonal automorphisms evaluates to `TauCeti.basisDiagonal`. -/
+/-- The homomorphism of diagonal automorphisms evaluates to {name}`TauCeti.basisDiagonal`. -/
 @[simp] theorem basisDiagonalHom_apply (b : Basis ι R M) (w : ι → Rˣ) :
     basisDiagonalHom b w = basisDiagonal b w := (rfl)
 
-/-- **A diagonal automorphism determines its scaling units**: reading off the `i`-th coordinate of
-the image of the `i`-th basis vector recovers the `i`-th unit. -/
+/-- *A diagonal automorphism determines its scaling units*: reading off the $`i`-th coordinate of
+the image of the $`i`-th basis vector recovers the $`i`-th unit. -/
 theorem basisDiagonalHom_injective (b : Basis ι R M) :
     Function.Injective (basisDiagonalHom b) := by
   intro v w hvw
@@ -602,8 +616,9 @@ section WeightTorus
 
 variable [Fintype κ]
 
-/-- The split torus of rank `κ` acting on `M` through a weight function on a basis: the point
-`s` acts on the `i`-th basis vector by the value at `s` of the character `wt i`.
+/-- The split torus of rank {lean}`κ` acting on {lean}`M` through a weight function on a basis: the
+point $`s` acts on the $`i`-th basis vector by the value at $`s` of the character
+$`\operatorname{wt}(i)`.
 
 This is how the split maximal torus of a Chevalley group acts on an admissible lattice written in
 a weight basis. -/
@@ -615,7 +630,8 @@ noncomputable def basisWeightTorus (b : Basis ι R M) (wt : ι → κ → ℤ) :
 theorem basisWeightTorus_apply (b : Basis ι R M) (wt : ι → κ → ℤ) (s : κ → Rˣ) :
     basisWeightTorus b wt s = basisDiagonal b fun i => torusCharacter s (wt i) := (rfl)
 
-/-- A torus point scales the `i`-th basis vector by the value at it of the character `wt i`. -/
+/-- A torus point scales the {lean}`i`-th basis vector by the value at it of the character
+{lean}`wt i`. -/
 @[simp] theorem basisWeightTorus_basis (b : Basis ι R M) (wt : ι → κ → ℤ) (s : κ → Rˣ) (i : ι) :
     basisWeightTorus b wt s (b i) = (torusCharacter s (wt i) : R) • b i :=
   basisDiagonal_basis b _ i
@@ -639,7 +655,7 @@ theorem basisWeightTorus_intertwine_of_map_basis (b : Basis ι R M) (wt : ι →
 
 /-- Conjugating a represented weight-torus point by a compatible basis automorphism
 reindexes that point. This is the normalizer form of
-`basisWeightTorus_intertwine_of_map_basis`. -/
+{name}`basisWeightTorus_intertwine_of_map_basis`. -/
 theorem conj_basisWeightTorus_of_map_basis (b : Basis ι R M) (wt : ι → κ → ℤ)
     (τ : ι → ι) (σ : Equiv.Perm κ) (θ : M ≃ₗ[R] M) (c : ι → R)
     (hθ : ∀ i, θ (b i) = c i • b (τ i))
@@ -649,8 +665,9 @@ theorem conj_basisWeightTorus_of_map_basis (b : Basis ι R M) (wt : ι → κ �
   rw [mul_inv_eq_iff_eq_mul]
   exact basisWeightTorus_intertwine_of_map_basis b wt τ σ θ c hθ hwt s
 
-/-- **A compatible basis symmetry acting by scalar multiples normalizes the represented weight
-torus.** Conjugation by `θ` maps its range onto itself by reindexing torus points through `σ`. -/
+/-- *A compatible basis symmetry acting by scalar multiples normalizes the represented weight
+torus.* Conjugation by {lean}`θ` maps its range onto itself by reindexing torus points through
+{lean}`σ`. -/
 theorem map_basisWeightTorus_range_conj_of_map_basis (b : Basis ι R M) (wt : ι → κ → ℤ)
     (τ : ι → ι) (σ : Equiv.Perm κ) (θ : M ≃ₗ[R] M) (c : ι → R)
     (hθ : ∀ i, θ (b i) = c i • b (τ i))
@@ -671,8 +688,8 @@ theorem basisWeightTorus_apply_of_repr_eq_zero (b : Basis ι R M) (wt : ι → �
   rw [basisWeightTorus_apply]
   exact basisDiagonal_apply_of_repr_eq_zero b _ fun i hi => hm i fun hwt => hi (by rw [hwt])
 
-/-- **Spanning weights make the represented weight torus a monomorphism**: distinct points of
-`𝔾ₘ^κ` then act by distinct automorphisms of `M`. -/
+/-- *Spanning weights make the represented weight torus a monomorphism*: distinct points of
+$`\mathbb{G}_m^{\kappa}` then act by distinct automorphisms of {lean}`M`. -/
 theorem basisWeightTorus_injective (b : Basis ι R M) {wt : ι → κ → ℤ}
     (hwt : Submodule.span ℤ (Set.range wt) = ⊤) :
     Function.Injective (basisWeightTorus b wt) :=

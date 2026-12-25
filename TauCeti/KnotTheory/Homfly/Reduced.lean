@@ -8,23 +8,26 @@ module
 public import TauCeti.KnotTheory.Homfly.Existence
 public import TauCeti.KnotTheory.Jimbo.ReducedTrace
 import TauCeti.KnotTheory.Markov.Skein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The HOMFLY polynomial with unknot value one
 
-The unreduced HOMFLY polynomial of a nonempty braid closure is divisible by the quantum
-dimension `(a - a⁻¹) / z`. Its quotient, `TauCeti.MarkovBraid.reducedHomfly`, is a Laurent
+The unreduced HOMFLY polynomial of a nonempty braid closure is divisible by the quantum dimension
+$`(a - a^{-1}) / z`. Its quotient, {forward}`TauCeti.MarkovBraid.reducedHomfly`, is a Laurent
 polynomial with unknot value one. It is invariant under Markov equivalence and satisfies
-`a P(L₊) - a⁻¹ P(L₋) = z P(L₀)`. Adding an uncrossed strand multiplies it by the quantum
-dimension, so the unlink on `n + 1` components has value `((a - a⁻¹) / z) ^ n`.
+$`a P(L_+) - a^{-1} P(L_-) = z P(L_0)`. Adding an uncrossed strand multiplies it by the quantum
+dimension, so the unlink on $`n + 1` components has value $`((a - a^{-1}) / z)^n`.
 
 The quotient is constructed in the Laurent polynomial ring, without inverting the quantum
 dimension or requiring its specializations to be nonzero. It is characterized by multiplication
-by that dimension; its positive-rank `sl_N` specializations recover the existing reduced
-Jimbo traces, and over any commutative ring where `q - q⁻¹` is a unit `u` its specialization at
-`a = q ^ N`, `z = u` agrees with `TauCeti.MarkovBraid.jimboReducedLaurent` without any
-nonvanishing assumption on `[N]_q`
-(`TauCeti.MarkovBraid.eval₂_reducedHomfly_eq_eval₂_jimboReducedLaurent`).
+by that dimension; its positive-rank $`sl_N` specializations recover the existing reduced
+Jimbo traces, and over any commutative ring where $`q - q^{-1}` is a unit $`u` its specialization at
+$`a = q^N`, $`z = u` agrees with {name}`TauCeti.MarkovBraid.jimboReducedLaurent` without any
+nonvanishing assumption on $`[N]_q`
+({forward}`TauCeti.MarkovBraid.eval₂_reducedHomfly_eq_eval₂_jimboReducedLaurent`).
 
 The divisibility comes from the same Hecke spanning argument as the unreduced interpolation,
 with its submodule restricted to polynomials divisible by the unknot value. No choice of a
@@ -33,9 +36,9 @@ geometric knots by Markov equivalence is asserted.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Sections 4–6.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 3.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 3.
 -/
 
 public noncomputable section
@@ -51,7 +54,7 @@ open KnotTheory
 variable (K : Type*) [Field K]
 
 /-- The classical HOMFLY polynomial of a braid closure, normalized to have unknot value one.
-It is the Laurent polynomial quotient of `homfly` by `(a - a⁻¹) / z`. -/
+It is the Laurent polynomial quotient of {name}`homfly` by $`(a - a^{-1}) / z`. -/
 def reducedHomfly (β : MarkovBraid) : LaurentPolynomial (LaurentPolynomial K) :=
   (homflyUnknot_dvd_homfly K β).choose
 
@@ -70,7 +73,7 @@ theorem reducedHomfly_eq_iff {β : MarkovBraid}
   rw [← homflyUnknot_mul_reducedHomfly, mul_right_inj' (homflyUnknot_ne_zero K)]
   exact eq_comm
 
-/-- Every positive-rank `sl_N` specialization of the reduced HOMFLY polynomial is the
+/-- Every positive-rank $`sl_N` specialization of the reduced HOMFLY polynomial is the
 reduced Jimbo trace at the rational-function variable. -/
 @[simp]
 theorem homflySpecialization_reducedHomfly (β : MarkovBraid) (N : ℕ) :
@@ -93,7 +96,7 @@ theorem reducedHomfly_eq_of_homflySpecialization_eq {β : MarkovBraid}
   funext N
   simpa only [homflySpecialization_reducedHomfly] using (h N).symm
 
-/-- The reduced HOMFLY polynomial of the unlink on `n + 1` components. In particular, the
+/-- The reduced HOMFLY polynomial of the unlink on $`n + 1` components. In particular, the
 one-strand unknot has value one. -/
 @[simp]
 theorem reducedHomfly_one (n : ℕ) : reducedHomfly K ⟨n, 1⟩ = homflyUnknot K ^ n := by
@@ -132,11 +135,11 @@ open KnotTheory
 
 variable (K : Type*) [Field K]
 
-/-- **Regularity of the `sl_N` HOMFLY specialization at quantum roots of unity.** Whenever
-`q - q⁻¹` is a unit `u : Rˣ` (in particular at quantum roots of unity where `[N]_q = 0`),
-evaluating `β.reducedHomfly K` at `a = q ^ N` and `z = u` agrees with evaluating the universal
-Laurent polynomial `β.jimboReducedLaurent N` at `q`, with no nonvanishing assumption on
-`[N]_q`. -/
+/-- *Regularity of the $`sl_N` HOMFLY specialization at quantum roots of unity.* Whenever
+$`q - q^{-1}` is a unit $`u : R^x` (in particular at quantum roots of unity where $`[N]_q = 0`),
+evaluating {lean}`β.reducedHomfly K` at $`a = q^N` and $`z = u` agrees with evaluating the universal
+Laurent polynomial {lean}`β.jimboReducedLaurent N` at {lean}`q`, with no nonvanishing assumption on
+$`[N]_q`. -/
 theorem eval₂_reducedHomfly_eq_eval₂_jimboReducedLaurent {R : Type*} [CommRing R]
     (β : MarkovBraid) (φ : K →+* R) (q u : Rˣ) (hu : (u : R) = (q : R) - ↑q⁻¹) (N : ℕ)
     [NeZero N] :
@@ -178,7 +181,7 @@ theorem reducedHomfly_sigma_pow_two : reducedHomfly K ⟨1, (BraidGroup.sigma (n
       norm_num
 
 /-- The HOMFLY polynomial of the right-handed trefoil, presented by the cube of the
-positive two-strand generator, is `a⁻² z² + 2 a⁻² - a⁻⁴`. -/
+positive two-strand generator, is $`a^{-2} z^2 + 2 a^{-2} - a^{-4}`. -/
 theorem reducedHomfly_sigma_pow_three : reducedHomfly K ⟨1, (BraidGroup.sigma (n := 2) 0) ^ 3⟩ =
     T (-2) * C (T 2) + 2 * T (-2) - T (-4) := by
   have h₂ := reducedHomfly_sigma_pow_two K

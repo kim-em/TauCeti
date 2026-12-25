@@ -9,31 +9,33 @@ public import TauCeti.KnotTheory.Alexander
 public import TauCeti.Algebra.Polynomial.Laurent.SignedInversion
 public import TauCeti.LinearAlgebra.Matrix.CornerMinor
 
+set_option doc.verso true
+
 /-!
 # The Seifert determinant and its Conway skein calculation
 
-The determinant of `s V - s⁻¹ Vᵀ` makes sense for Seifert matrices of both odd and even size.
-Here `s` is a Laurent variable representing the square root of the Alexander variable. For
+The determinant of $`s V - s^{-1} V^T` makes sense for Seifert matrices of both odd and even size.
+Here $`s` is a Laurent variable representing the square root of the Alexander variable. For
 an even matrix it is the existing normalized Alexander polynomial after doubling exponents.
 Allowing odd sizes is essential: smoothing a crossing changes the rank of a Seifert surface's
 first homology by one.
 
-Changing a diagonal entry of `V` by `r` changes this determinant by
-`r (s - s⁻¹)` times the determinant for the matrix with that row and column deleted.
+Changing a diagonal entry of $`V` by $`r` changes this determinant by
+$`r (s - s^{-1})` times the determinant for the matrix with that row and column deleted.
 This is the algebraic calculation underlying the Conway skein relation. For the negative-normal
-push-off convention, decreasing that entry by one gives the factor `s⁻¹ - s`. No construction
+push-off convention, decreasing that entry by one gives the factor $`s^{-1} - s`. No construction
 of Seifert surfaces for a diagram skein triple is asserted here.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997),
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997),
   Chapters 6 and 8, especially Theorem 8.6 (the Conway-normalized skein relation).
 
-The determinant is unchanged by reindexing and by a congruence `V ↦ P V Pᵀ` with
-`(det P)² = 1`, such as an integral change of basis of the first homology of the surface.
+The determinant is unchanged by reindexing and by a congruence $`V \mapsto P V P^T` with
+$`(\det P)^2 = 1`, such as an integral change of basis of the first homology of the surface.
 
-The normalization comparison uses `TauCeti.KnotTheory.alexander`. The minor calculation uses
-`Matrix.det_updateCol_last_single` and Mathlib's column multilinearity of the determinant.
+The normalization comparison uses {name}`TauCeti.KnotTheory.alexander`. The minor calculation uses
+{name}`Matrix.det_updateCol_last_single` and Mathlib's column multilinearity of the determinant.
 -/
 
 public section
@@ -45,7 +47,7 @@ namespace Matrix
 
 variable {R : Type*} [CommRing R] {ι : Type*}
 
-/-- The matrix `s V - s⁻¹ Vᵀ` over Laurent polynomials, with `s` representing the square root
+/-- The matrix $`s V - s^{-1} V^T` over Laurent polynomials, with $`s` representing the square root
 of the Alexander variable. Unlike genus normalization, this formula allows odd matrix sizes. -/
 noncomputable def seifertConwayMatrix (V : Matrix ι ι R) : Matrix ι ι R[T;T⁻¹] :=
   (T 1 : R[T;T⁻¹]) • V.map C - (T (-1) : R[T;T⁻¹]) • (V.map C)ᵀ
@@ -63,7 +65,7 @@ theorem seifertConwayMatrix_submatrix {κ : Type*} (V : Matrix ι ι R) (e : κ 
   ext i j : 2
   simp
 
-/-- Evaluating the half-power Seifert matrix at a unit `s` gives `s V - s⁻¹ Vᵀ`,
+/-- Evaluating the half-power Seifert matrix at a unit {lean}`s` gives $`s V - s^{-1} V^T`,
 with coefficients transported by the chosen ring homomorphism. -/
 @[simp]
 theorem map_eval₂_seifertConwayMatrix {S : Type*} [CommRing S]
@@ -75,8 +77,8 @@ theorem map_eval₂_seifertConwayMatrix {S : Type*} [CommRing S]
     seifertConwayMatrix_apply, map_sub, map_mul, eval₂_T, eval₂_C, _root_.zpow_one,
     _root_.zpow_neg_one]
 
-/-- Doubling Laurent exponents in the Alexander matrix and multiplying by `s⁻¹` gives
-`s V - s⁻¹ Vᵀ`. -/
+/-- Doubling Laurent exponents in the Alexander matrix and multiplying by $`s^{-1}` gives
+$`s V - s^{-1} V^T`. -/
 private theorem seifertConwayMatrix_eq_smul_map_alexanderMatrix (V : Matrix ι ι R) :
     V.seifertConwayMatrix = (T (-1) : R[T;T⁻¹]) •
       (TauCeti.KnotTheory.alexanderMatrix V).map
@@ -104,8 +106,8 @@ private theorem seifertConwayMatrix_eq_smul_map_alexanderMatrix (V : Matrix ι �
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- The Laurent determinant `det(s V - s⁻¹ Vᵀ)`. This is the Seifert-matrix expression used
-in the Conway skein calculation; no polynomial in `s - s⁻¹` is chosen by this definition. -/
+/-- The Laurent determinant $`\det(s V - s^{-1} V^T)`. This is the Seifert-matrix expression used
+in the Conway skein calculation; no polynomial in $`s - s^{-1}` is chosen by this definition. -/
 noncomputable def seifertConwayDeterminant (V : Matrix ι ι R) : R[T;T⁻¹] :=
   V.seifertConwayMatrix.det
 
@@ -115,7 +117,7 @@ theorem seifertConwayDeterminant_def (V : Matrix ι ι R) :
   (rfl)
 
 /-- Evaluation of the Seifert determinant at a unit parameter is the determinant of
-`s V - s⁻¹ Vᵀ`. -/
+$`s V - s^{-1} V^T`. -/
 @[simp]
 theorem eval₂_seifertConwayDeterminant {S : Type*} [CommRing S]
     (V : Matrix ι ι R) (f : R →+* S) (s : Sˣ) :
@@ -140,8 +142,8 @@ theorem seifertConwayDeterminant_submatrix_equiv_self {κ : Type*} [Fintype κ] 
     seifertConwayDeterminant_def]
 
 omit [DecidableEq ι] in
-/-- A change of basis of the Seifert form, `V ↦ P V Pᵀ`, acts on the half-power Seifert matrix
-by the same congruence. -/
+/-- A change of basis of the Seifert form, $`V \mapsto P V P^T`, acts on the half-power Seifert
+matrix by the same congruence. -/
 theorem seifertConwayMatrix_mul_mul_transpose (P V : Matrix ι ι R) :
     (P * V * Pᵀ).seifertConwayMatrix =
       P.map C * V.seifertConwayMatrix * (P.map C)ᵀ := by
@@ -157,27 +159,27 @@ theorem seifertConwayDeterminant_congruence (P V : Matrix ι ι R) :
     det_transpose, ← RingHom.mapMatrix_apply, ← RingHom.map_det, seifertConwayDeterminant_def]
   ring
 
-/-- **The Seifert determinant is a congruence invariant** as soon as the determinant of the
-congruence matrix squares to `1`, as it does for a change of basis over `ℤ`. -/
+/-- *The Seifert determinant is a congruence invariant* as soon as the determinant of the
+congruence matrix squares to $`1`, as it does for a change of basis over $`\mathbb{Z}`. -/
 theorem seifertConwayDeterminant_congruence_of_det_sq_eq_one {P : Matrix ι ι R}
     (V : Matrix ι ι R) (hP : P.det ^ 2 = 1) :
     (P * V * Pᵀ).seifertConwayDeterminant = V.seifertConwayDeterminant := by
   rw [seifertConwayDeterminant_congruence, ← map_pow, hP, map_one, one_mul]
 
-/-- The half-power Seifert determinant is fixed by `s ↦ -s⁻¹`, in every matrix size. -/
+/-- The half-power Seifert determinant is fixed by $`s \mapsto -s^{-1}`, in every matrix size. -/
 @[simp] theorem signedInvert_seifertConwayDeterminant (V : Matrix ι ι R) :
     signedInvert V.seifertConwayDeterminant = V.seifertConwayDeterminant := by
   rw [seifertConwayDeterminant_def, RingHom.map_det, RingHom.mapMatrix_apply,
     map_signedInvert_seifertConwayMatrix, det_transpose]
 
-/-- Every half-power Seifert determinant is a polynomial in `s⁻¹ - s`, including
+/-- Every half-power Seifert determinant is a polynomial in $`s^{-1} - s`, including
 odd-size matrices, with coefficients in the original commutative ring. -/
 theorem exists_polynomial_eval₂_eq_seifertConwayDeterminant (V : Matrix ι ι R) :
     ∃ p : R[X], Polynomial.eval₂ C (T (-1) - T 1) p = V.seifertConwayDeterminant :=
   exists_eval₂_T_neg_sub_T (signedInvert_seifertConwayDeterminant V)
 
-/-- For a matrix of size `2g`, the half-power determinant is the normalized Alexander
-polynomial with its exponents doubled: `det(s V - s⁻¹ Vᵀ) = Δ_V(s²)`. -/
+/-- For a matrix of size $`2g`, the half-power determinant is the normalized Alexander
+polynomial with its exponents doubled: $`\det(s V - s^{-1} V^T) = \Delta_V(s^2)`. -/
 theorem seifertConwayDeterminant_eq_map_alexander (V : Matrix ι ι R) {g : ℕ}
     (hcard : Fintype.card ι = 2 * g) :
     V.seifertConwayDeterminant =
@@ -193,8 +195,8 @@ theorem seifertConwayDeterminant_eq_map_alexander (V : Matrix ι ι R) {g : ℕ}
   simp only [hcard, Nat.cast_mul, Nat.cast_ofNat]
   omega
 
-/-- Changing a diagonal entry by `r` changes the half-power Seifert matrix in that entry
-by `r (s - s⁻¹)`. -/
+/-- Changing a diagonal entry by {lean}`r` changes the half-power Seifert matrix in that entry
+by $`r (s - s^{-1})`. -/
 private theorem seifertConwayMatrix_add_diagonal_single {n : ℕ}
     (V : Matrix (Fin (n + 1)) (Fin (n + 1)) R) (r : R) :
     (V + diagonal (Pi.single (Fin.last n) r)).seifertConwayMatrix =
@@ -215,7 +217,7 @@ private theorem seifertConwayMatrix_add_diagonal_single {n : ℕ}
       simp [seifertConwayMatrix_apply, hj]
     · simp [seifertConwayMatrix_apply, hi, Ne.symm hi, hj]
 
-/-- The skein calculation for the last diagonal entry of a matrix indexed by `Fin (n + 1)`. -/
+/-- The skein calculation for the last diagonal entry of a matrix indexed by {lean}`Fin (n + 1)`. -/
 private theorem seifertConwayDeterminant_add_diagonal_single_last {n : ℕ}
     (V : Matrix (Fin (n + 1)) (Fin (n + 1)) R) (r : R) :
     (V + diagonal (Pi.single (Fin.last n) r)).seifertConwayDeterminant -
@@ -234,10 +236,10 @@ private theorem seifertConwayDeterminant_add_diagonal_single_last {n : ℕ}
     seifertConwayDeterminant_def, seifertConwayMatrix_submatrix]
   abel
 
-/-- **The Seifert determinant skein calculation.** Increasing the diagonal entry of `V` at `x`
-by `r` changes `det(s V - s⁻¹ Vᵀ)` by `r (s - s⁻¹)` times the determinant of the minor with the
-row and column of `x` deleted. This includes rank one, where the minor is empty and its
-determinant is one. -/
+/-- *The Seifert determinant skein calculation.* Increasing the diagonal entry of {lean}`V` at
+{lean}`x` by {lean}`r` changes $`\det(s V - s^{-1} V^T)` by $`r (s - s^{-1})` times the determinant
+of the minor with the row and column of {lean}`x` deleted. This includes rank one, where the minor
+is empty and its determinant is one. -/
 theorem seifertConwayDeterminant_add_diagonal_single (V : Matrix ι ι R) (x : ι) (r : R) :
     (V + diagonal (Pi.single x r)).seifertConwayDeterminant - V.seifertConwayDeterminant =
       (T 1 - T (-1)) * C r *

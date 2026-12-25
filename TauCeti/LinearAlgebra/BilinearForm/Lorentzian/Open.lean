@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Matrix.Hermitian.Signature.Continuity
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.Basic
 public import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lorentzian forms are open among symmetric forms
@@ -21,10 +24,10 @@ perturbations of a metric.
 
 ## Main results
 
-* `ContinuousAt.eventually_toBilinForm_isLorentzian`: a continuous family of continuous bilinear
-  forms, Lorentzian at `x`, is Lorentzian near `x` wherever it is symmetric.
-* `ContinuousLinearMap.isOpen_setOf_isLorentzian_toBilinForm`: the Lorentzian forms are open in
-  the space of symmetric continuous bilinear forms.
+* {forward}`ContinuousAt.eventually_toBilinForm_isLorentzian`: a continuous family of continuous
+  bilinear forms, Lorentzian at $`x`, is Lorentzian near $`x` wherever it is symmetric.
+* {forward}`ContinuousLinearMap.isOpen_setOf_isLorentzian_toBilinForm`: the Lorentzian forms are
+  open in the space of symmetric continuous bilinear forms.
 -/
 
 public section
@@ -33,8 +36,8 @@ open Filter Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A continuous family of continuous bilinear forms which is Lorentzian at `x` is Lorentzian at
-every parameter near `x` where it is symmetric. -/
+/-- A continuous family of continuous bilinear forms which is Lorentzian at {lean}`x` is Lorentzian
+at every parameter near {lean}`x` where it is symmetric. -/
 theorem ContinuousAt.eventually_toBilinForm_isLorentzian {X : Type*} [TopologicalSpace X]
     {g : X → E →L[ℝ] E →L[ℝ] ℝ} {x : X} (hg : ContinuousAt g x)
     (hx : (g x).toBilinForm.IsLorentzian) :
@@ -45,7 +48,7 @@ theorem ContinuousAt.eventually_toBilinForm_isLorentzian {X : Type*} [Topologica
       hx.nondegenerate] with y hnd hneg hsymm
   exact ⟨hsymm, hnd, hneg.trans hx.sigNeg_eq_one⟩
 
-/-- **The Lorentzian forms are open among the symmetric forms.** In the space of symmetric
+/-- *The Lorentzian forms are open among the symmetric forms.* In the space of symmetric
 continuous bilinear forms on a normed real space, the Lorentzian ones form an open set. -/
 theorem ContinuousLinearMap.isOpen_setOf_isLorentzian_toBilinForm :
     IsOpen {B : {B : E →L[ℝ] E →L[ℝ] ℝ // B.toBilinForm.IsSymm} |

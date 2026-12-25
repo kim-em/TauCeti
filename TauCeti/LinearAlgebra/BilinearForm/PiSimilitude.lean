@@ -8,37 +8,43 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.Prod
 public import TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup
 import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Similitudes of a family of bilinear forms with one common multiplier
 
-For a family `ψ i` of bilinear forms on modules `V i` over a commutative semiring `K`, and a
-monoid `S` acting on `K`, the group `LinearMap.BilinForm.piSimilitudeGroup ψ S` consists of the
-pairs `(g, c)` of a family `g i` of linear automorphisms of the `V i` and one unit `c : Sˣ` with
-`ψ i (g i x) (g i y) = c • ψ i x y` for every `i`: each `(g i, c)` is a similitude of `ψ i`
-(`LinearMap.similitudeGroup`), and all of them share the multiplier `c`.
+For a family $`\psi i` of bilinear forms on modules `V i` over a commutative semiring $`K`, and a
+monoid $`S` acting on $`K`, the group `LinearMap.BilinForm.piSimilitudeGroup ψ S` consists of the
+pairs $`(g, c)` of a family `g i` of linear automorphisms of the `V i` and one unit $`c : S^x` with
+`ψ i (g i x) (g i y) = c • ψ i x y` for every $`i`: each `(g i, c)` is a similitude of $`\psi i`
+({name}`LinearMap.similitudeGroup`), and all of them share the multiplier $`c`.
 
-When the index type is nonempty this is the subgroup of the product of the similitude groups of
-the `ψ i` on which the multipliers agree (`LinearMap.BilinForm.piSimilitudeGroupToPi_injective`,
-`LinearMap.BilinForm.mem_range_piSimilitudeGroupToPi_iff`). Recording the common multiplier as
-data, as `LinearMap.similitudeGroup` does, keeps the construction meaningful for the empty family:
-there it is `Sˣ`.
+When the index type is nonempty this is the subgroup of the product of the similitude groups of the
+$`\psi i` on which the multipliers agree
+({forward}`LinearMap.BilinForm.piSimilitudeGroupToPi_injective`,
+{forward}`LinearMap.BilinForm.mem_range_piSimilitudeGroupToPi_iff`). Recording the common multiplier
+as data, as {name}`LinearMap.similitudeGroup` does, keeps the construction meaningful for the empty
+family: there it is $`S^x`.
 
 Acting block-diagonally embeds this group into the similitude group of the orthogonal sum
-`LinearMap.BilinForm.pi ψ` (`LinearMap.BilinForm.piSimilitudeHom`), and its image consists of the
-similitudes of the orthogonal sum that are block diagonal. Followed by restriction of scalars
+`LinearMap.BilinForm.pi ψ` ({forward}`LinearMap.BilinForm.piSimilitudeHom`), and its image consists
+of the similitudes of the orthogonal sum that are block diagonal. Followed by restriction of scalars
 along a trace, this is the restriction-of-scalars embedding of a product of symplectic similitude
 groups with a common multiplier into a symplectic similitude group; see
-`TauCeti.LinearAlgebra.BilinearForm.Transfer`.
+{module -checked}`TauCeti.LinearAlgebra.BilinearForm.Transfer`.
 
 ## Main declarations
 
-* `LinearMap.BilinForm.piSimilitudeGroup`: the family similitudes with one common multiplier.
-* `LinearMap.BilinForm.piSimilitudeGroupToPi`: its map to the product of the similitude groups,
-  injective for a nonempty family, with image the families of similitudes with equal multipliers.
-* `LinearMap.BilinForm.piSimilitudeHom`: the block-diagonal embedding into the similitude group of
-  the orthogonal sum, with `LinearMap.BilinForm.mem_range_piSimilitudeHom_iff`: its image consists
-  of the block-diagonal similitudes.
+* {forward}`LinearMap.BilinForm.piSimilitudeGroup`: the family similitudes with one common
+  multiplier.
+* {forward}`LinearMap.BilinForm.piSimilitudeGroupToPi`: its map to the product of the similitude
+  groups, injective for a nonempty family, with image the families of similitudes with equal
+  multipliers.
+* {forward}`LinearMap.BilinForm.piSimilitudeHom`: the block-diagonal embedding into the similitude
+  group of the orthogonal sum, with {forward}`LinearMap.BilinForm.mem_range_piSimilitudeHom_iff`:
+  its image consists of the block-diagonal similitudes.
 -/
 
 public section
@@ -49,22 +55,22 @@ variable {K : Type*} [CommSemiring K] {ι : Type*} {V : ι → Type*} [∀ i, Ad
   [∀ i, Module K (V i)] (ψ : ∀ i, LinearMap.BilinForm K (V i)) (S : Type*) [Monoid S]
   [DistribMulAction S K]
 
-/-- The similitudes of a family of bilinear forms with one common multiplier: the pairs `(g, c)` of
-a family of linear automorphisms `g i` of the `V i` and a unit `c` of `S` such that every
-`(g i, c)` is a similitude of `ψ i`, that is `ψ i (g i x) (g i y) = c • ψ i x y`. -/
+/-- The similitudes of a family of bilinear forms with one common multiplier: the pairs $`(g, c)` of
+a family of linear automorphisms `g i` of the `V i` and a unit $`c` of {lean}`S` such that every
+`(g i, c)` is a similitude of $`\psi i`, that is `ψ i (g i x) (g i y) = c • ψ i x y`. -/
 def piSimilitudeGroup : Subgroup ((∀ i, V i ≃ₗ[K] V i) × Sˣ) :=
   ⨅ i, ((ψ i).similitudeGroup S).comap
     ((Pi.evalMonoidHom (fun i ↦ V i ≃ₗ[K] V i) i).prodMap (MonoidHom.id Sˣ))
 
 variable {ψ S} in
-/-- A pair `(g, c)` is a similitude of the family `ψ` exactly when every `(g i, c)` is a similitude
-of `ψ i`. -/
+/-- A pair $`(g, c)` is a similitude of the family {lean}`ψ` exactly when every `(g i, c)` is a
+similitude of $`\psi i`. -/
 @[simp]
 theorem mem_piSimilitudeGroup_iff {p : (∀ i, V i ≃ₗ[K] V i) × Sˣ} :
     p ∈ piSimilitudeGroup ψ S ↔ ∀ i, (p.1 i, p.2) ∈ (ψ i).similitudeGroup S := by
   simp [piSimilitudeGroup, Subgroup.mem_iInf]
 
-/-- A similitude of the family `ψ` scales every member by the common multiplier. -/
+/-- A similitude of the family {lean}`ψ` scales every member by the common multiplier. -/
 theorem piSimilitudeGroup_map_app (p : piSimilitudeGroup ψ S) (i : ι) (x y : V i) :
     ψ i ((p : (∀ i, V i ≃ₗ[K] V i) × Sˣ).1 i x) ((p : (∀ i, V i ≃ₗ[K] V i) × Sˣ).1 i y) =
       (p : (∀ i, V i ≃ₗ[K] V i) × Sˣ).2 • ψ i x y :=
@@ -72,7 +78,8 @@ theorem piSimilitudeGroup_map_app (p : piSimilitudeGroup ψ S) (i : ι) (x y : V
 
 /-! ### The product of the similitude groups -/
 
-/-- A similitude of the family `ψ`, viewed as a family of similitudes of the members `ψ i`. -/
+/-- A similitude of the family {lean}`ψ`, viewed as a family of similitudes of the members
+$`\psi i`. -/
 def piSimilitudeGroupToPi : piSimilitudeGroup ψ S →* ∀ i, (ψ i).similitudeGroup S where
   toFun p i := ⟨((p : (∀ i, V i ≃ₗ[K] V i) × Sˣ).1 i, (p : (∀ i, V i ≃ₗ[K] V i) × Sˣ).2),
     mem_piSimilitudeGroup_iff.1 p.property i⟩
@@ -94,7 +101,7 @@ theorem piSimilitudeGroupToPi_injective [Nonempty ι] :
   simp only [coe_piSimilitudeGroupToPi_apply, Prod.mk.injEq] at h'
   exact Subtype.ext (Prod.ext (funext fun i ↦ (h' i).1) (h' (Classical.arbitrary ι)).2)
 
-/-- **Common multipliers.** A family of similitudes of the members `ψ i` comes from a similitude
+/-- *Common multipliers.* A family of similitudes of the members $`\psi i` comes from a similitude
 of the family exactly when all of their multipliers agree. -/
 theorem mem_range_piSimilitudeGroupToPi_iff {x : ∀ i, (ψ i).similitudeGroup S} :
     x ∈ (piSimilitudeGroupToPi ψ S).range ↔
@@ -115,16 +122,16 @@ theorem mem_range_piSimilitudeGroupToPi_iff {x : ∀ i, (ψ i).similitudeGroup S
 
 variable [Fintype ι]
 
-/-- A similitude `(g, c)` of the family `ψ` acts block-diagonally on `∀ i, V i` as a similitude of
-the orthogonal sum `pi ψ` with the same multiplier. -/
+/-- A similitude $`(g, c)` of the family {lean}`ψ` acts block-diagonally on {lean}`∀ i, V i` as a
+similitude of the orthogonal sum {lean}`pi ψ` with the same multiplier. -/
 theorem piCongrRight_mem_similitudeGroup_pi (p : piSimilitudeGroup ψ S) :
     (LinearEquiv.piCongrRight (p : (∀ i, V i ≃ₗ[K] V i) × Sˣ).1,
       (p : (∀ i, V i ≃ₗ[K] V i) × Sˣ).2) ∈ (pi ψ).similitudeGroup S := by
   refine mem_similitudeGroup_iff.2 fun x y ↦ ?_
   simp [piSimilitudeGroup_map_app, Finset.smul_sum]
 
-/-- The block-diagonal embedding `(g, c) ↦ (∏ᵢ g i, c)` of the similitudes of the family `ψ` into
-the similitude group of the orthogonal sum `pi ψ`. -/
+/-- The block-diagonal embedding `(g, c) ↦ (∏ᵢ g i, c)` of the similitudes of the family {lean}`ψ`
+into the similitude group of the orthogonal sum {lean}`pi ψ`. -/
 def piSimilitudeHom : piSimilitudeGroup ψ S →* (pi ψ).similitudeGroup S where
   toFun p := ⟨_, piCongrRight_mem_similitudeGroup_pi ψ S p⟩
   map_one' := rfl
@@ -147,9 +154,10 @@ theorem piSimilitudeHom_injective : Function.Injective (piSimilitudeHom ψ S) :=
   refine Subtype.ext (Prod.ext (funext fun i ↦ LinearEquiv.ext fun x ↦ ?_) h'.2)
   simpa using congrArg (· i) (LinearEquiv.congr_fun h'.1 (Pi.single i x))
 
-/-- **Block-diagonal similitudes.** A similitude of the orthogonal sum `pi ψ` comes from a
-similitude of the family `ψ` exactly when it acts block-diagonally, by a family of automorphisms
-of the `V i`; the multiplier of that family is then the multiplier of the similitude. -/
+/-- *Block-diagonal similitudes.* A similitude of the orthogonal sum {lean}`pi ψ` comes from a
+similitude of the family {lean}`ψ` exactly when it acts block-diagonally, by a family of
+automorphisms of the `V i`; the multiplier of that family is then the multiplier of the similitude.
+-/
 theorem mem_range_piSimilitudeHom_iff {p : (pi ψ).similitudeGroup S} :
     p ∈ (piSimilitudeHom ψ S).range ↔
       ∃ g : ∀ i, V i ≃ₗ[K] V i,

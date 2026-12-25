@@ -10,30 +10,36 @@ public import Mathlib.LinearAlgebra.Basis.Prod
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual bases of product bases along orthogonal decompositions
 
-Let `B` be a bilinear form on a vector space `V` and let `V = V₁ ⊕ V₂` be a decomposition into
-complementary subspaces. A basis `b₁` of `V₁` and a basis `b₂` of `V₂` give the basis `(b₁, b₂)` of
-`V`: Mathlib's `Basis.prod` mapped along `Submodule.prodEquivOfIsCompl`. This file computes the
-`B`-dual basis (Mathlib's `LinearMap.BilinForm.dualBasis`, see also
-`TauCeti.LinearAlgebra.BilinearForm.Dual.Basis`) of such a basis when the decomposition is
-`B`-orthogonal, that is `B (V₁, V₂) = B (V₂, V₁) = 0`, or `V₂ ≤ V₁^⊥` and `V₁ ≤ V₂^⊥` for Mathlib's
-`Submodule.orthogonalBilin`.
+Let $`B` be a bilinear form on a vector space $`V` and let $`V = V_1 \oplus V_2` be a decomposition
+into complementary subspaces. A basis $`b_1` of $`V_1` and a basis $`b_2` of $`V_2` give the basis
+$`(b_1, b_2)` of $`V`: Mathlib's {name (full := Module.Basis.prod)}`Basis.prod` mapped along
+{name}`Submodule.prodEquivOfIsCompl`. This file computes the $`B`-dual basis (Mathlib's
+{name}`LinearMap.BilinForm.dualBasis`, see also
+{module -checked}`TauCeti.LinearAlgebra.BilinearForm.Dual.Basis`) of such a basis when the
+decomposition is $`B`-orthogonal, that is $`B (V_1, V_2) = B (V_2, V_1) = 0`, or
+$`V_2 \le V_1^\perp` and $`V_1 \le V_2^\perp` for Mathlib's {name}`Submodule.orthogonalBilin`.
 
-* If `B` is nondegenerate, `V₂` is finite-dimensional and `B (V₂, V₁) = 0` (that is `V₁ ≤ V₂^⊥`),
-  then the restriction of `B` to `V₂` is nondegenerate, so it has dual bases. Mathlib's
-  `nondegenerate_restrict_of_disjoint_orthogonal` asks instead for `B` reflexive.
-* For a `B`-orthogonal decomposition, the `B`-dual basis of `(b₁, b₂)` is made of the dual bases of
-  `b₁` and `b₂` for the restrictions of `B` to `V₁` and `V₂`.
+* If $`B` is nondegenerate, $`V_2` is finite-dimensional and $`B (V_2, V_1) = 0` (that is
+  $`V_1 \le V_2^\perp`), then the restriction of $`B` to $`V_2` is nondegenerate, so it has dual
+  bases. Mathlib's
+  {name (full := LinearMap.nondegenerate_restrict_of_disjoint_orthogonal)}`nondegenerate_restrict_of_disjoint_orthogonal`
+  asks instead for $`B` reflexive.
+* For a $`B`-orthogonal decomposition, the $`B`-dual basis of $`(b_1, b_2)` is made of the dual
+  bases of $`b_1` and $`b_2` for the restrictions of $`B` to $`V_1` and $`V_2`.
 
 ## Main results
 
-* `LinearMap.BilinForm.nondegenerate_restrict_of_le_orthogonalBilin`: nondegeneracy of the
+* {forward}`LinearMap.BilinForm.nondegenerate_restrict_of_le_orthogonalBilin`: nondegeneracy of the
   restriction to a summand.
-* `LinearMap.BilinForm.dualBasis_prod_map_prodEquivOfIsCompl`: the dual basis of a basis adapted to
-  a `B`-orthogonal decomposition.
+* {forward}`LinearMap.BilinForm.dualBasis_prod_map_prodEquivOfIsCompl`: the dual basis of a basis
+  adapted to a $`B`-orthogonal decomposition.
 -/
 
 public section
@@ -45,8 +51,9 @@ namespace LinearMap.BilinForm
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {B : LinearMap.BilinForm K V}
   {V₁ V₂ : Submodule K V}
 
-/-- For a nondegenerate `B` and a decomposition `V = V₁ ⊕ V₂` with `B (V₂, V₁) = 0` (that is
-`V₁ ≤ V₂^⊥`) and `V₂` finite-dimensional, the restriction of `B` to `V₂` is nondegenerate. -/
+/-- For a nondegenerate {lean}`B` and a decomposition $`V = V_1 \oplus V_2` with $`B (V_2, V_1) = 0`
+(that is $`V_1 \le V_2^\perp`) and {lean}`V₂` finite-dimensional, the restriction of {lean}`B` to
+{lean}`V₂` is nondegenerate. -/
 theorem nondegenerate_restrict_of_le_orthogonalBilin [FiniteDimensional K V₂]
     (hB : B.Nondegenerate) (h : IsCompl V₁ V₂) (h₂₁ : V₁ ≤ V₂.orthogonalBilin B) :
     (B.restrict V₂).Nondegenerate := by
@@ -56,9 +63,10 @@ theorem nondegenerate_restrict_of_le_orthogonalBilin [FiniteDimensional K V₂]
     h₂₁ (projection_apply_mem h w) u u.property, zero_add]
   exact hu ⟨_, projection_apply_mem h.symm w⟩
 
-/-- For a nondegenerate `B` and a `B`-orthogonal decomposition `V = V₁ ⊕ V₂`, the `B`-dual basis of
-the basis `(b₁, b₂)` of `V` is `(c₁, c₂)`, made of the dual bases of `b₁` and `b₂` for the
-restrictions of `B` to `V₁` and `V₂`. -/
+/-- For a nondegenerate {lean}`B` and a {lean}`B`-orthogonal decomposition $`V = V_1 \oplus V_2`,
+the {lean}`B`-dual basis of the basis $`(b_1, b_2)` of {lean}`V` is $`(c_1, c_2)`, made of the dual
+bases of {lean}`b₁` and {lean}`b₂` for the restrictions of {lean}`B` to {lean}`V₁` and {lean}`V₂`.
+-/
 theorem dualBasis_prod_map_prodEquivOfIsCompl {ι κ : Type*} [Finite ι] [Finite κ] [DecidableEq ι]
     [DecidableEq κ] (hB : B.Nondegenerate) (h : IsCompl V₁ V₂)
     (h₁₂ : V₂ ≤ V₁.orthogonalBilin B) (h₂₁ : V₁ ≤ V₂.orthogonalBilin B)

@@ -8,62 +8,78 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import TauCeti.KnotTheory.Khovanov.Homology
 public import TauCeti.KnotTheory.Khovanov.Resolution.Skein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skein long exact sequence of Khovanov homology
 
-Let `D` be a planar oriented PD-code with `n + 1` crossings and `c` one of its crossings. Its two
-resolutions at `c` are `D.toPDCode.resolveCrossing c true`, the `A`-smoothing (the `0`-face of the
-cube), and `D.toPDCode.resolveCrossing c false`, the `B`-smoothing (the `1`-face). Unlike the
-unnormalized complex, the normalized complex needs an orientation, and only one of the two
-smoothings inherits the orientation of `D`. So this file takes arbitrary oriented codes `D₀` and
-`D₁` whose underlying codes are these two resolutions: the unnormalized complex does not depend on
-the orientations, and the sequence below is stated for every choice of them.
+Let $`D` be a planar oriented PD-code with $`n + 1` crossings and $`c` one of its crossings. Its two
+resolutions at $`c` are
+{forward_lean (ns := TauCeti)}`(D : OrientedPDCode (n + 1)).toPDCode.resolveCrossing c true`, the
+$`A`-smoothing (the $`0`-face of the cube), and
+{forward_lean (ns := TauCeti)}`(D : OrientedPDCode (n + 1)).toPDCode.resolveCrossing c false`, the
+$`B`-smoothing (the $`1`-face). Unlike the unnormalized complex, the normalized complex needs an
+orientation, and only one of the two smoothings inherits the orientation of $`D`. So this file takes
+arbitrary oriented codes $`D_0` and $`D_1` whose underlying codes are these two resolutions: the
+unnormalized complex does not depend on the orientations, and the sequence below is stated for every
+choice of them.
 
-Writing `n₊` and `n₋` for the numbers of positive and negative crossings, set
+Writing $`n_+` and $`n_-` for the numbers of positive and negative crossings, set
 
-* `a₀ = n₋(D) - n₋(D₀)` and `b₀ = n₊(D) - 2n₋(D) - n₊(D₀) + 2n₋(D₀)`,
-* `a₁ = n₋(D) - n₋(D₁) - 1` and `b₁ = 1 + n₊(D) - 2n₋(D) - n₊(D₁) + 2n₋(D₁)`.
+* $`a_0 = n_-(D) - n_-(D_0)` and $`b_0 = n_+(D) - 2n_-(D) - n_+(D_0) + 2n_-(D_0)`,
+* $`a_1 = n_-(D) - n_-(D_1) - 1` and $`b_1 = 1 + n_+(D) - 2n_-(D) - n_+(D_1) + 2n_-(D_1)`.
 
-The skein triangle of the unnormalized complex (`TauCeti.PDCode.khovanovBracketSkeinTriangle`)
-gives, in each quantum degree `j`, the long exact sequence
+The skein triangle of the unnormalized complex ({name}`TauCeti.PDCode.khovanovBracketSkeinTriangle`)
+gives, in each quantum degree $`j`, the long exact sequence
 
-`⋯ ⟶ Khⁱ⁺ᵃ¹ʲ⁻ᵇ¹(D₁) ⟶ Khⁱʲ(D) ⟶ Khⁱ⁺ᵃ⁰ʲ⁻ᵇ⁰(D₀) ⟶ Khⁱ⁺¹⁺ᵃ¹ʲ⁻ᵇ¹(D₁) ⟶ ⋯`
+$`\cdots \to \operatorname{Kh}^{i+a_1,\, j-b_1}(D_1) \to \operatorname{Kh}^{i,j}(D) \to \operatorname{Kh}^{i+a_0,\, j-b_0}(D_0) \to \operatorname{Kh}^{i+1+a_1,\, j-b_1}(D_1) \to \cdots`
 
-of normalized Khovanov homology. The map out of `Kh(D₀)` is induced by the saddle map at `c`
-(`TauCeti.OrientedPDCode.khovanovHomologySkeinδ_eq`). The other two maps come from the inclusion
-of the `B`-face into the cube of `D` and the projection onto the `A`-face.
+of normalized Khovanov homology. The map out of $`\operatorname{Kh}(D_0)` is induced by the saddle
+map at $`c` ({forward}`TauCeti.OrientedPDCode.khovanovHomologySkeinδ_eq`). The other two maps come
+from the inclusion of the $`B`-face into the cube of $`D` and the projection onto the $`A`-face.
 
 Each map takes bidegrees as explicit arguments together with hypotheses relating them, stated
-through the cube heights `i + n₋` and the bracket quantum degrees `j - n₊ + 2n₋`: the maps between
-`Kh(D)` and `Kh(D₀)` preserve both, the cube height of `D` exceeds that of `D₁` by one, the
-connecting map preserves the cube height, and the bracket quantum degree of `D₁` is one less than
-that of `D` and of `D₀`. These hypotheses are equivalent to the displayed shifts by `aᵣ` and `bᵣ`,
-but leave the bidegrees free, so no index needs to be rewritten when the maps are composed.
+through the cube heights $`i + n_-` and the bracket quantum degrees $`j - n_+ + 2n_-`: the maps
+between $`\operatorname{Kh}(D)` and $`\operatorname{Kh}(D_0)` preserve both, the cube height of $`D`
+exceeds that of $`D_1` by one, the connecting map preserves the cube height, and the bracket quantum
+degree of $`D_1` is one less than that of $`D` and of $`D_0`. These hypotheses are equivalent to the
+displayed shifts by $`a_r` and $`b_r`, but leave the bidegrees free, so no index needs to be
+rewritten when the maps are composed.
 
 ## Main definitions
 
-All in the namespace `TauCeti.OrientedPDCode`:
+All in the namespace {name}`TauCeti.OrientedPDCode`:
 
-* `khovanovHomologySkeinι`: the map `Khⁱ⁺ᵃ¹ʲ⁻ᵇ¹(D₁) ⟶ Khⁱʲ(D)`.
-* `khovanovHomologySkeinπ`: the map `Khⁱʲ(D) ⟶ Khⁱ⁺ᵃ⁰ʲ⁻ᵇ⁰(D₀)`.
-* `khovanovHomologySkeinδ`: the map `Khⁱ⁺ᵃ⁰ʲ⁻ᵇ⁰(D₀) ⟶ Khⁱ⁺¹⁺ᵃ¹ʲ⁻ᵇ¹(D₁)` induced by the
-  saddle map.
+* {forward (full := TauCeti.OrientedPDCode.khovanovHomologySkeinι)}`khovanovHomologySkeinι`: the map
+  $`\operatorname{Kh}^{i+a_1,\, j-b_1}(D_1) \to \operatorname{Kh}^{i,j}(D)`.
+* {forward (full := TauCeti.OrientedPDCode.khovanovHomologySkeinπ)}`khovanovHomologySkeinπ`: the map
+  $`\operatorname{Kh}^{i,j}(D) \to \operatorname{Kh}^{i+a_0,\, j-b_0}(D_0)`.
+* {forward (full := TauCeti.OrientedPDCode.khovanovHomologySkeinδ)}`khovanovHomologySkeinδ`: the map
+  $`\operatorname{Kh}^{i+a_0,\, j-b_0}(D_0) \to \operatorname{Kh}^{i+1+a_1,\, j-b_1}(D_1)` induced
+  by the saddle map.
 
 ## Main results
 
-* `khovanovHomologySkein_exact₂`: exactness at `Kh(D)`.
-* `khovanovHomologySkein_exact₃`: exactness at `Kh(D₀)`.
-* `khovanovHomologySkein_exact₁`: exactness at `Kh(D₁)`.
-* `khovanovHomologySkeinδ_eq`: the map out of `Kh(D₀)` is the saddle map on the cohomology of
-  the cube complexes.
-* `khovanovHomologySkeinι_eq`, `khovanovHomologySkeinπ_eq`: the other two maps are the inclusion
-  of the `B`-face and the projection onto the `A`-face of the mapping cone of the saddle map.
+* {forward (full := TauCeti.OrientedPDCode.khovanovHomologySkein_exact₂)}`khovanovHomologySkein_exact₂`:
+  exactness at $`\operatorname{Kh}(D)`.
+* {forward (full := TauCeti.OrientedPDCode.khovanovHomologySkein_exact₃)}`khovanovHomologySkein_exact₃`:
+  exactness at $`\operatorname{Kh}(D_0)`.
+* {forward (full := TauCeti.OrientedPDCode.khovanovHomologySkein_exact₁)}`khovanovHomologySkein_exact₁`:
+  exactness at $`\operatorname{Kh}(D_1)`.
+* {forward (full := TauCeti.OrientedPDCode.khovanovHomologySkeinδ_eq)}`khovanovHomologySkeinδ_eq`:
+  the map out of $`\operatorname{Kh}(D_0)` is the saddle map on the cohomology of the cube
+  complexes.
+* {forward (full := TauCeti.OrientedPDCode.khovanovHomologySkeinι_eq)}`khovanovHomologySkeinι_eq`,
+  {forward (full := TauCeti.OrientedPDCode.khovanovHomologySkeinπ_eq)}`khovanovHomologySkeinπ_eq`:
+  the other two maps are the inclusion of the $`B`-face and the projection onto the $`A`-face of the
+  mapping cone of the saddle map.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §3.4.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §3.4.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §3.1.
 -/
 
@@ -81,8 +97,9 @@ variable {n : ℕ} (D : OrientedPDCode (n + 1)) (hD : D.toPDCode.IsPlanar) (c : 
   {D₀ D₁ : OrientedPDCode n} (h₀ : D₀.toPDCode = D.toPDCode.resolveCrossing c true)
   (h₁ : D₁.toPDCode = D.toPDCode.resolveCrossing c false) (R : Type u) [CommRing R]
 
-/-- `Kh(D₀)` as the cohomology of the first object of the skein triangle, which is by definition
-the cube complex of the `A`-resolution (`TauCeti.PDCode.khovanovBracketSkeinTriangle_obj₁`). -/
+/-- $`\operatorname{Kh}(D_0)` as the cohomology of the first object of the skein triangle, which is
+by definition the cube complex of the $`A`-resolution
+({name}`TauCeti.PDCode.khovanovBracketSkeinTriangle_obj₁`). -/
 private def skeinIso₁ (i₀ j₀ J a : ℤ)
     (hJ : J = j₀ - D₀.positiveCrossingCount + 2 * D₀.negativeCrossingCount)
     (ha : a = i₀ + D₀.negativeCrossingCount) :
@@ -90,8 +107,10 @@ private def skeinIso₁ (i₀ j₀ J a : ℤ)
       (D.toPDCode.khovanovBracketSkeinTriangle c hD R J).obj₁.homology a :=
   D₀.khovanovHomologyIsoCubeComplexHomology _ R (hD.resolveCrossing _ c true) h₀ i₀ j₀ hJ ha
 
-/-- `Kh(D₁)` as the cohomology of the second object of the skein triangle, which is by definition
-the cube complex of the `B`-resolution (`TauCeti.PDCode.khovanovBracketSkeinTriangle_obj₂`). -/
+/-- $`\operatorname{Kh}(D_1)` as the cohomology of the second object of the skein triangle, which is
+by definition the cube complex of the $`B`-resolution
+({name}`TauCeti.PDCode.khovanovBracketSkeinTriangle_obj₂`).
+-/
 private def skeinIso₂ (i₁ j₁ J a : ℤ)
     (hJ : J = j₁ - D₁.positiveCrossingCount + 2 * D₁.negativeCrossingCount + 1)
     (ha : a = i₁ + D₁.negativeCrossingCount) :
@@ -100,9 +119,9 @@ private def skeinIso₂ (i₁ j₁ J a : ℤ)
   D₁.khovanovHomologyIsoCubeComplexHomology _ R (hD.resolveCrossing _ c false) h₁ i₁ j₁
     (k := J - 1) (by lia) ha
 
-/-- `Khⁱʲ(D)` as the cohomology in degree `i + n₋ - 1` of the third object `⟦D⟧⟦1⟧` of the skein
-triangle in bracket quantum degree `j - n₊ + 2n₋`
-(`TauCeti.PDCode.khovanovBracketSkeinTriangle_obj₃`). -/
+/-- $`\operatorname{Kh}^{i,j}(D)` as the cohomology in degree $`i + n_- - 1` of the third object
+$`[\![D]\!][\![1]\!]` of the skein triangle in bracket quantum degree $`j - n_+ + 2n_-`
+({name}`TauCeti.PDCode.khovanovBracketSkeinTriangle_obj₃`). -/
 private def skeinIso₃ (i j : ℤ) :
     D.khovanovHomology hD R i j ≅
       (D.toPDCode.khovanovBracketSkeinTriangle c hD R
@@ -120,10 +139,12 @@ private theorem khovanovBracketSkeinTriangle_distinguished_derived (J : ℤ)
   isomorphic_distinguished _ (DerivedCategory.mappingCone_triangle_distinguished _) _
     (DerivedCategory.Q.mapTriangle.mapIso (D.toPDCode.khovanovBracketSkeinTriangleIso c hD R J))
 
-/-- **The `B`-face map of the skein sequence**, `Khⁱ⁺ᵃ¹ʲ⁻ᵇ¹(D₁) ⟶ Khⁱʲ(D)`, where
-`a₁ = n₋(D) - n₋(D₁) - 1` and `b₁ = 1 + n₊(D) - 2n₋(D) - n₊(D₁) + 2n₋(D₁)`. The hypotheses `hi`
-and `hj` say `i₁ = i + a₁` and `j₁ = j - b₁`. It is induced by the inclusion of the cube of `D₁`
-as the `B`-face of the cube of `D` at `c`, the second map of the skein triangle. -/
+/-- *The $`B`-face map of the skein sequence*,
+$`\operatorname{Kh}^{i+a_1,\, j-b_1}(D_1) \to \operatorname{Kh}^{i,j}(D)`, where
+$`a_1 = n_-(D) - n_-(D_1) - 1` and $`b_1 = 1 + n_+(D) - 2n_-(D) - n_+(D_1) + 2n_-(D_1)`. The
+hypotheses {lean}`hi` and {lean}`hj` say $`i_1 = i + a_1` and $`j_1 = j - b_1`. It is induced by the
+inclusion of the cube of {lean}`D₁` as the $`B`-face of the cube of {lean}`D` at {lean}`c`, the
+second map of the skein triangle. -/
 def khovanovHomologySkeinι (i j i₁ j₁ : ℤ)
     (hi : i₁ + D₁.negativeCrossingCount + 1 = i + D.negativeCrossingCount)
     (hj : j₁ - D₁.positiveCrossingCount + 2 * D₁.negativeCrossingCount + 1 =
@@ -134,10 +155,11 @@ def khovanovHomologySkeinι (i j i₁ j₁ : ℤ)
     homologyMap (D.toPDCode.khovanovBracketSkeinTriangle c hD R _).mor₂ _ ≫
     (D.skeinIso₃ hD c R i j).inv
 
-/-- **The `A`-face map of the skein sequence**, `Khⁱʲ(D) ⟶ Khⁱ⁺ᵃ⁰ʲ⁻ᵇ⁰(D₀)`, where
-`a₀ = n₋(D) - n₋(D₀)` and `b₀ = n₊(D) - 2n₋(D) - n₊(D₀) + 2n₋(D₀)`. The hypotheses `hi` and `hj`
-say `i₀ = i + a₀` and `j₀ = j - b₀`. It is induced by the projection of the cube of `D` onto its
-`A`-face at `c`, the third map of the skein triangle. -/
+/-- *The $`A`-face map of the skein sequence*,
+$`\operatorname{Kh}^{i,j}(D) \to \operatorname{Kh}^{i+a_0,\, j-b_0}(D_0)`, where
+$`a_0 = n_-(D) - n_-(D_0)` and $`b_0 = n_+(D) - 2n_-(D) - n_+(D_0) + 2n_-(D_0)`. The hypotheses
+{lean}`hi` and {lean}`hj` say $`i_0 = i + a_0` and $`j_0 = j - b_0`. It is induced by the projection
+of the cube of {lean}`D` onto its $`A`-face at {lean}`c`, the third map of the skein triangle. -/
 def khovanovHomologySkeinπ (i j i₀ j₀ : ℤ)
     (hi : i₀ + D₀.negativeCrossingCount = i + D.negativeCrossingCount)
     (hj : j₀ - D₀.positiveCrossingCount + 2 * D₀.negativeCrossingCount =
@@ -148,11 +170,13 @@ def khovanovHomologySkeinπ (i j i₀ j₀ : ℤ)
     CochainComplex.homologyδOfTriangle _ _ (i + D.negativeCrossingCount) ≫
     (D.skeinIso₁ hD c h₀ R i₀ j₀ _ _ hj.symm hi.symm).inv
 
-/-- **The connecting map of the skein sequence**, `Khⁱ⁺ᵃ⁰ʲ⁻ᵇ⁰(D₀) ⟶ Khⁱ⁺¹⁺ᵃ¹ʲ⁻ᵇ¹(D₁)`. The
-hypotheses `hi` and `hj` say that the cube heights agree and that the bracket quantum degree of
-`D₁` is one less than that of `D₀`. It is induced by the saddle map at `c` from the cube of `D₀`
-to the cube of `D₁` (`TauCeti.OrientedPDCode.khovanovHomologySkeinδ_eq`), the first map of the
-skein triangle. -/
+/-- *The connecting map of the skein sequence*,
+$`\operatorname{Kh}^{i+a_0,\, j-b_0}(D_0) \to \operatorname{Kh}^{i+1+a_1,\, j-b_1}(D_1)`. The
+hypotheses {lean}`hi` and {lean}`hj` say that the cube heights agree and that the bracket quantum
+degree of {lean}`D₁` is one less than that of {lean}`D₀`. It is induced by the saddle map at
+{lean}`c` from the cube of {lean}`D₀` to the cube of {lean}`D₁`
+({forward}`TauCeti.OrientedPDCode.khovanovHomologySkeinδ_eq`), the first map of the skein triangle.
+-/
 def khovanovHomologySkeinδ (i₀ j₀ i₁ j₁ : ℤ)
     (hi : i₁ + D₁.negativeCrossingCount = i₀ + D₀.negativeCrossingCount)
     (hj : j₁ - D₁.positiveCrossingCount + 2 * D₁.negativeCrossingCount + 1 =
@@ -163,10 +187,10 @@ def khovanovHomologySkeinδ (i₀ j₀ i₁ j₁ : ℤ)
     homologyMap (D.toPDCode.khovanovBracketSkeinTriangle c hD R _).mor₁ _ ≫
     (D.skeinIso₂ hD c h₁ R i₁ j₁ _ _ hj.symm hi.symm).inv
 
-/-- The connecting map of the skein sequence, read through any bracket quantum degree `J` and cube
-height `a` matching its source bidegree. This is `khovanovHomologySkeinδ_eq` with the cohomology
-groups typed as those of the objects of the skein triangle, the form in which it composes with the
-homology sequence of that triangle. -/
+/-- The connecting map of the skein sequence, read through any bracket quantum degree {lean}`J` and
+cube height {lean}`a` matching its source bidegree. This is {forward}`khovanovHomologySkeinδ_eq`
+with the cohomology groups typed as those of the objects of the skein triangle, the form in which it
+composes with the homology sequence of that triangle. -/
 private theorem khovanovHomologySkeinδ_eq_skeinIso (i₀ j₀ i₁ j₁ : ℤ)
     (hi : i₁ + D₁.negativeCrossingCount = i₀ + D₀.negativeCrossingCount)
     (hj : j₁ - D₁.positiveCrossingCount + 2 * D₁.negativeCrossingCount + 1 =
@@ -180,10 +204,11 @@ private theorem khovanovHomologySkeinδ_eq_skeinIso (i₀ j₀ i₁ j₁ : ℤ)
   subst hJ ha
   rfl
 
-/-- **The connecting map of the skein sequence is the saddle map.** Through the identifications
-of Khovanov homology with the cohomology of the cube complexes of the two resolutions, at any
-bracket quantum degree `J` and cube height `a` matching the source bidegree, the map
-`Kh(D₀) ⟶ Kh(D₁)` is induced by the saddle map `TauCeti.PDCode.resolveCrossingSaddle` at `c`. -/
+/-- *The connecting map of the skein sequence is the saddle map.* Through the identifications of
+Khovanov homology with the cohomology of the cube complexes of the two resolutions, at any bracket
+quantum degree {lean}`J` and cube height {lean}`a` matching the source bidegree, the map
+$`\operatorname{Kh}(D_0) \to \operatorname{Kh}(D_1)` is induced by the saddle map
+{name}`TauCeti.PDCode.resolveCrossingSaddle` at {lean}`c`. -/
 theorem khovanovHomologySkeinδ_eq (i₀ j₀ i₁ j₁ : ℤ)
     (hi : i₁ + D₁.negativeCrossingCount = i₀ + D₀.negativeCrossingCount)
     (hj : j₁ - D₁.positiveCrossingCount + 2 * D₁.negativeCrossingCount + 1 =
@@ -198,11 +223,12 @@ theorem khovanovHomologySkeinδ_eq (i₀ j₀ i₁ j₁ : ℤ)
           (k := J - 1) (by lia) (by lia)).inv :=
   D.khovanovHomologySkeinδ_eq_skeinIso hD c h₀ h₁ R i₀ j₀ i₁ j₁ hi hj J a hJ ha
 
-/-- **The `B`-face map of the skein sequence is the inclusion of the `B`-face.** Through the
-identifications of Khovanov homology with the cohomology of the cube complex of the `B`-resolution
-and of the bracket of `D`, the map `Kh(D₁) ⟶ Kh(D)` is induced by the inclusion
-`mappingCone.inr` of the cube complex of the `B`-resolution into the mapping cone of the saddle
-map, identified with `⟦D⟧⟦1⟧` by `TauCeti.PDCode.khovanovBracketMappingConeIso`. -/
+/-- *The $`B`-face map of the skein sequence is the inclusion of the $`B`-face.* Through the
+identifications of Khovanov homology with the cohomology of the cube complex of the $`B`-resolution
+and of the bracket of {lean}`D`, the map $`\operatorname{Kh}(D_1) \to \operatorname{Kh}(D)` is
+induced by the inclusion {name (full := CochainComplex.mappingCone.inr)}`mappingCone.inr` of the
+cube complex of the $`B`-resolution into the mapping cone of the saddle map, identified with
+$`[\![D]\!][\![1]\!]` by {name}`TauCeti.PDCode.khovanovBracketMappingConeIso`. -/
 theorem khovanovHomologySkeinι_eq (i j i₁ j₁ : ℤ)
     (hi : i₁ + D₁.negativeCrossingCount + 1 = i + D.negativeCrossingCount)
     (hj : j₁ - D₁.positiveCrossingCount + 2 * D₁.negativeCrossingCount + 1 =
@@ -222,12 +248,12 @@ theorem khovanovHomologySkeinι_eq (i j i₁ j₁ : ℤ)
         (D.khovanovHomologyBracketIso hD R i j).inv :=
   (rfl)
 
-/-- **The `A`-face map of the skein sequence is the projection onto the `A`-face.** Through the
-identifications of Khovanov homology with the cohomology of the bracket of `D` and of the cube
-complex of the `A`-resolution, the map `Kh(D) ⟶ Kh(D₀)` is induced by the third map of the
-mapping cone triangle of the saddle map, which projects the mapping cone, identified with
-`⟦D⟧⟦1⟧` by `TauCeti.PDCode.khovanovBracketMappingConeIso`, onto the shifted cube complex of the
-`A`-resolution. -/
+/-- *The $`A`-face map of the skein sequence is the projection onto the $`A`-face.* Through the
+identifications of Khovanov homology with the cohomology of the bracket of {lean}`D` and of the cube
+complex of the $`A`-resolution, the map $`\operatorname{Kh}(D) \to \operatorname{Kh}(D_0)` is
+induced by the third map of the mapping cone triangle of the saddle map, which projects the mapping
+cone, identified with $`[\![D]\!][\![1]\!]` by {name}`TauCeti.PDCode.khovanovBracketMappingConeIso`,
+onto the shifted cube complex of the $`A`-resolution. -/
 theorem khovanovHomologySkeinπ_eq (i j i₀ j₀ : ℤ)
     (hi : i₀ + D₀.negativeCrossingCount = i + D.negativeCrossingCount)
     (hj : j₀ - D₀.positiveCrossingCount + 2 * D₀.negativeCrossingCount =
@@ -249,7 +275,7 @@ theorem khovanovHomologySkeinπ_eq (i j i₀ j₀ : ℤ)
           (a := i + D.negativeCrossingCount) hj.symm hi.symm).inv :=
   (rfl)
 
-/-- The composite of the two maps of the skein sequence through `Kh(D)` vanishes. -/
+/-- The composite of the two maps of the skein sequence through $`\operatorname{Kh}(D)` vanishes. -/
 @[reassoc (attr := simp)]
 theorem khovanovHomologySkeinι_comp_khovanovHomologySkeinπ (i j i₀ j₀ i₁ j₁ : ℤ)
     (hi : i₁ + D₁.negativeCrossingCount + 1 = i + D.negativeCrossingCount)
@@ -267,7 +293,8 @@ theorem khovanovHomologySkeinι_comp_khovanovHomologySkeinπ (i j i₀ j₀ i₁
       (i + D.negativeCrossingCount - 1) (i + D.negativeCrossingCount) (by lia), zero_comp,
     comp_zero]
 
-/-- The composite of the two maps of the skein sequence through `Kh(D₀)` vanishes. -/
+/-- The composite of the two maps of the skein sequence through $`\operatorname{Kh}(D_0)` vanishes.
+-/
 @[reassoc (attr := simp)]
 theorem khovanovHomologySkeinπ_comp_khovanovHomologySkeinδ (i j i₀ j₀ i₁ j₁ : ℤ)
     (hi : i₀ + D₀.negativeCrossingCount = i + D.negativeCrossingCount)
@@ -286,7 +313,8 @@ theorem khovanovHomologySkeinπ_comp_khovanovHomologySkeinδ (i j i₀ j₀ i₁
       (i + D.negativeCrossingCount - 1) (i + D.negativeCrossingCount) (by lia), zero_comp,
     comp_zero]
 
-/-- The composite of the two maps of the skein sequence through `Kh(D₁)` vanishes. -/
+/-- The composite of the two maps of the skein sequence through $`\operatorname{Kh}(D_1)` vanishes.
+-/
 @[reassoc (attr := simp)]
 theorem khovanovHomologySkeinδ_comp_khovanovHomologySkeinι (i j i₀ j₀ i₁ j₁ : ℤ)
     (hi : i₁ + D₁.negativeCrossingCount = i₀ + D₀.negativeCrossingCount)
@@ -305,7 +333,7 @@ theorem khovanovHomologySkeinδ_comp_khovanovHomologySkeinι (i j i₀ j₀ i₁
     CochainComplex.homologyMap_comp_eq_zero_of_distTriang_assoc _
       (D.khovanovBracketSkeinTriangle_distinguished_derived hD c R _), zero_comp, comp_zero]
 
-/-- **Exactness of the skein sequence at `Kh(D)`.** -/
+/-- *Exactness of the skein sequence at $`\operatorname{Kh}(D)`.* -/
 theorem khovanovHomologySkein_exact₂ (i j i₀ j₀ i₁ j₁ : ℤ)
     (hi : i₁ + D₁.negativeCrossingCount + 1 = i + D.negativeCrossingCount)
     (hj : j₁ - D₁.positiveCrossingCount + 2 * D₁.negativeCrossingCount + 1 =
@@ -324,7 +352,7 @@ theorem khovanovHomologySkein_exact₂ (i j i₀ j₀ i₁ j₁ : ℤ)
       (D.khovanovBracketSkeinTriangle_distinguished_derived hD c R _)
       (i + D.negativeCrossingCount - 1) (i + D.negativeCrossingCount) (by lia))
 
-/-- **Exactness of the skein sequence at `Kh(D₀)`.** -/
+/-- *Exactness of the skein sequence at $`\operatorname{Kh}(D_0)`.* -/
 theorem khovanovHomologySkein_exact₃ (i j i₀ j₀ i₁ j₁ : ℤ)
     (hi : i₀ + D₀.negativeCrossingCount = i + D.negativeCrossingCount)
     (hj : j₀ - D₀.positiveCrossingCount + 2 * D₀.negativeCrossingCount =
@@ -345,7 +373,7 @@ theorem khovanovHomologySkein_exact₃ (i j i₀ j₀ i₁ j₁ : ℤ)
       (D.khovanovBracketSkeinTriangle_distinguished_derived hD c R _)
       (i + D.negativeCrossingCount - 1) (i + D.negativeCrossingCount) (by lia))
 
-/-- **Exactness of the skein sequence at `Kh(D₁)`.** -/
+/-- *Exactness of the skein sequence at $`\operatorname{Kh}(D_1)`.* -/
 theorem khovanovHomologySkein_exact₁ (i j i₀ j₀ i₁ j₁ : ℤ)
     (hi : i₁ + D₁.negativeCrossingCount = i₀ + D₀.negativeCrossingCount)
     (hj : j₁ - D₁.positiveCrossingCount + 2 * D₁.negativeCrossingCount + 1 =

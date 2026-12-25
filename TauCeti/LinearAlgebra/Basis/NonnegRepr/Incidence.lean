@@ -9,6 +9,8 @@ public import Mathlib.Data.Fintype.Sets
 public import TauCeti.LinearAlgebra.Basis.NonnegRepr.Facet
 import TauCeti.LinearAlgebra.Basis.Basic
 
+set_option doc.verso true
+
 /-!
 # Incidence of dual faces with chambers
 
@@ -51,8 +53,8 @@ theorem span_range_eq_map_dualCoannihilator_of_dualFace_eq (h : b.dualFace s = D
       (span R D).dualCoannihilator.map V.subtype := by
   simp [← h, map_span, Set.image_image, Set.range_comp]
 
-/-- The basis of the normal space supplied by a chamber containing the face `D`.
-Taking the normal space in `V` first keeps it independent of the chamber. -/
+/-- The basis of the normal space supplied by a chamber containing the face {lean}`D`.
+Taking the normal space in {lean}`V` first keeps it independent of the chamber. -/
 noncomputable def dualFaceNormalBasis (h : b.dualFace s = D) :
     Basis s R ((span R D).dualCoannihilator.map V.subtype) :=
   ofSpanEq (b.linearIndependent_coe_basis.comp _ Subtype.val_injective)
@@ -106,7 +108,7 @@ section Flags
 variable {P : Type*} {J : P → Type*} [∀ p, Fintype (J p)] [∀ p, DecidableEq (J p)]
   (b : ∀ p, Basis (J p) R M) (D : Set (M →ₗ[R] R))
 
-/-- The chambers presenting the face `D`, each tagged with its free indices. -/
+/-- The chambers presenting the face {lean}`D`, each tagged with its free indices. -/
 abbrev DualFaceFiber [LE R] :=
   {u : Σ p, Finset (J p) // (b u.1).dualFace ↑(u.2ᶜ) = D}
 
@@ -156,8 +158,8 @@ private theorem mem_range_toFlag_of_dualFacet_eq {v w : Σ p, J p}
 variable [Nontrivial R] (τ : Equiv.Perm (Σ p, J p))
 
 /-- A permutation of flags preserving the crossed facets induces a permutation of the
-flags over `D`. These are precisely the flags at incident chambers whose distinguished
-vector vanishes under every functional in `D`. -/
+flags over {lean}`D`. These are precisely the flags at incident chambers whose distinguished
+vector vanishes under every functional in {lean}`D`. -/
 noncomputable def dualFacePerm (hf : ∀ u, (b u.1).dualFacet u.2 = (b (τ u).1).dualFacet (τ u).2) :
     Equiv.Perm (Σ u : DualFaceFiber b D, ↥(u.val.2ᶜ)) :=
   (Equiv.ofInjective _ (toFlag_injective b D)).symm.permCongr (τ.subtypeEquiv fun v ↦

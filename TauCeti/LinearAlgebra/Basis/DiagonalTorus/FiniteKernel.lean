@@ -9,28 +9,30 @@ public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite kernels of maps of split-torus points
 
-For an integral character map `φ`, the kernel of `TauCeti.torusPointMap φ` consists of the
-points annihilating its image. If that image has finite index `c`, every coordinate of a kernel
-point is a `c`-th root of unity. Consequently the kernel is finite over every integral domain,
-without algebraic closure or a restriction on the characteristic. In particular this applies
+For an integral character map $`\varphi`, the kernel of $`\operatorname{torusPointMap}(\varphi)`
+consists of the points annihilating its image. If that image has finite index $`c`, every coordinate
+of a kernel point is a $`c`-th root of unity. Consequently the kernel is finite over every integral
+domain, without algebraic closure or a restriction on the characteristic. In particular this applies
 to injective maps between character lattices of equal finite rank.
 
 This supplies the torus part of finiteness of the kernel in comparisons of Chevalley groups
 with different weight lattices. It concerns groups of points, not the order or reducedness of
 the scheme-theoretic kernel: in characteristic two the squaring map has trivial kernel on
-field-valued points although its group-scheme kernel is the nonreduced group `μ₂`.
+field-valued points although its group-scheme kernel is the nonreduced group $`\mu_2`.
 
-The construction uses `TauCeti.torusCharacter_torusPointMap`, Mathlib's finite-index lattice
-criterion `Submodule.finiteQuotientOfFreeOfRankEq`, and its finiteness of roots of unity.
+The construction uses {name}`TauCeti.torusCharacter_torusPointMap`, Mathlib's finite-index lattice
+criterion {name}`Submodule.finiteQuotientOfFreeOfRankEq`, and its finiteness of roots of unity.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 28(c) and Corollary 5 to
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 28(c) and Corollary 5 to
   Theorem 4′ (comparison of weight lattices).
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.9(b) (character cokernels and kernels
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.9(b) (character cokernels and kernels
   of diagonalizable groups).
 -/
 
@@ -42,7 +44,7 @@ variable {ι κ R : Type*} [Finite ι] [Fintype κ] [DecidableEq ι]
 variable [CommRing R] (φ : (ι → ℤ) →ₗ[ℤ] (κ → ℤ))
 
 /-- Each coordinate of a kernel point is killed by the index of the character image. When
-the index is zero this is the usual identity `s ^ 0 = 1`; the useful case is finite index. -/
+the index is zero this is the usual identity $`s^0 = 1`; the useful case is finite index. -/
 theorem pow_index_eq_one_of_mem_ker_torusPointMap {s : κ → Rˣ}
     (hs : s ∈ (torusPointMap φ).ker) (j : κ) :
     s j ^ (LinearMap.range φ).toAddSubgroup.index = 1 := by

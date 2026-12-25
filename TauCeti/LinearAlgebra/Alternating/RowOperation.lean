@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating maps under elementary row operations
 
-Adding multiples of one argument `w k` of an alternating map to its other arguments does not
-change its value (`AlternatingMap.map_eq_of_forall_eq_add_smul`): each added multiple repeats an
-argument. This is the alternating-map form of Mathlib's
-`Matrix.det_eq_of_forall_row_eq_smul_add_const`, for alternating maps with values in any module
-over any semiring. It is the step that computes a wedge of differentials after a
-change of affine coordinates.
+Adding multiples of one argument $`w(k)` of an alternating map to its other arguments does not
+change its value ({forward}`AlternatingMap.map_eq_of_forall_eq_add_smul`): each added multiple
+repeats an argument. This is the alternating-map form of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Matrix.Determinant.Basic")}`Matrix.det_eq_of_forall_row_eq_smul_add_const`,
+for alternating maps with values in any module over any semiring. It is the step that computes a
+wedge of differentials after a change of affine coordinates.
 -/
 
 public section
@@ -25,8 +28,9 @@ namespace AlternatingMap
 variable {R M N ι : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
   [Module R N]
 
-/-- **Adding multiples of one argument to the others.** If `v i = w i + c i • w k` for every `i`,
-with `c k = 0`, then an alternating map takes the same value on `v` and on `w`. -/
+/-- *Adding multiples of one argument to the others.* If $`v i = w i + c i \cdot w k` for every
+$`i`, with {lean}`c k = 0`, then an alternating map takes the same value on {lean}`v` and on
+{lean}`w`. -/
 theorem map_eq_of_forall_eq_add_smul [Finite ι] (f : M [⋀^ι]→ₗ[R] N)
     {v w : ι → M} (c : ι → R) (k : ι) (hk : c k = 0) (h : ∀ i, v i = w i + c i • w k) :
     f v = f w := by

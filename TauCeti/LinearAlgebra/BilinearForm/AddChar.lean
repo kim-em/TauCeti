@@ -7,14 +7,18 @@ module
 
 public import Mathlib.Algebra.Group.AddChar
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character sums of a bilinear form over a subspace
 
-For a bilinear form `ω` on a vector space `V` over a field `k`, a nontrivial additive character
-`ψ` of `k` with values in a domain, and a finite subspace `A`, the sum `∑_{a ∈ A} ψ(ω(a, v))` is
-`|A|` when `v` lies in the orthogonal `ω.orthogonal A` and vanishes otherwise
-(`LinearMap.BilinForm.sum_addChar_apply_eq_ite`).
+For a bilinear form $`\omega` on a vector space $`V` over a field $`k`, a nontrivial additive
+character $`\psi` of $`k` with values in a domain, and a finite subspace $`A`, the sum
+$`\sum_{a \in A} \psi(\omega(a, v))` is $`|A|` when $`v` lies in the orthogonal
+{lean}`fun {k V : Type} [Field k] [AddCommGroup V] [Module k V] (ω : LinearMap.BilinForm k V) (A : Submodule k V) => ω.orthogonal A`
+and vanishes otherwise ({forward}`LinearMap.BilinForm.sum_addChar_apply_eq_ite`).
 -/
 
 public section
@@ -25,9 +29,10 @@ namespace LinearMap.BilinForm
 
 variable {k V K : Type*} [Field k] [AddCommGroup V] [Module k V] [CommSemiring K] [IsDomain K]
 
-/-- **Character sums over a subspace**: for a nontrivial additive character `ψ` of `k` with values
-in a domain and a finite subspace `A`, the sum `∑_{a ∈ A} ψ(ω(a, v))` is `|A|` when `v` is
-orthogonal to `A` and `0` otherwise. -/
+/-- *Character sums over a subspace*: for a nontrivial additive character {lean}`ψ` of {lean}`k`
+with values in a domain and a finite subspace {lean}`A`, the sum
+$`\sum_{a \in A} \psi(\omega(a, v))` is $`|A|` when {lean}`v` is orthogonal to {lean}`A` and $`0`
+otherwise. -/
 theorem sum_addChar_apply_eq_ite {ψ : AddChar k K} (hψ : ψ ≠ 1) (ω : BilinForm k V)
     (A : Submodule k V) [Fintype A] (v : V) [Decidable (v ∈ ω.orthogonal A)] :
     ∑ a : A, ψ (ω a v) = if v ∈ ω.orthogonal A then (Fintype.card A : K) else 0 := by

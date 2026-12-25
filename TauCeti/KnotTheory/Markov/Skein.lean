@@ -10,38 +10,41 @@ public import TauCeti.KnotTheory.Markov.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import TauCeti.Algebra.MonoidAlgebra.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skein relations determine Markov invariants
 
-A function `F` on braids of any width with values in a module over a commutative ring is a skein
-invariant with parameters `x`, `z` and `d` when it is constant along Markov equivalence, satisfies
-the skein relation
-`x • F(σᵢ c) - x⁻¹ • F(σᵢ⁻¹ c) = z • F(c)` and is scaled by `d` when an uncrossed strand is added.
-The HOMFLY polynomial (`x = a`) and the writhe-normalized Kauffman bracket (`x = A⁴`) are of this
-kind. This file proves that such a function is determined by its value on the trivial braid on one
-strand (`TauCeti.MarkovBraid.eq_of_skein`), the closed-braid form of the uniqueness half of the
-skein-theoretic characterization of these polynomials. No hypothesis on `x`, `z` or `d` beyond
-`x` being a unit is needed.
+A function $`F` on braids of any width with values in a module over a commutative ring is a skein
+invariant with parameters $`x`, $`z` and $`d` when it is constant along Markov equivalence,
+satisfies the skein relation
+$`x \cdot F(\sigma_i c) - x^{-1} \cdot F(\sigma_i^{-1} c) = z \cdot F(c)` and is scaled by $`d` when
+an uncrossed strand is added. The HOMFLY polynomial ($`x = a`) and the writhe-normalized Kauffman
+bracket ($`x = A^4`) are of this kind. This file proves that such a function is determined by its
+value on the trivial braid on one strand ({forward}`TauCeti.MarkovBraid.eq_of_skein`), the
+closed-braid form of the uniqueness half of the skein-theoretic characterization of these
+polynomials. No hypothesis on $`x`, $`z` or $`d` beyond $`x` being a unit is needed.
 
-The proof weights `F` by `x ^ e`, for `e` the exponent sum of the braid, which turns the skein
-relation into the Hecke skein relation `f(b σᵢ c) - f(b σᵢ⁻¹ c) = z • f(b c)` in every braid
-context.
-Modulo the Hecke skein relation every braid on `n + 2` strands is a combination of the braids `ι b`
-and `ι b * σ * ι c` (`TauCeti.BraidGroup.strandSpan_sup_heckeSkein_eq_top`); the first kind is
-handled by the strand factor `d` and the second, conjugate to a stabilization of `c * b`, by Markov
+The proof weights $`F` by $`x^e`, for $`e` the exponent sum of the braid, which turns the skein
+relation into the Hecke skein relation $`f(b \sigma_i c) - f(b \sigma_i^{-1} c) = z \cdot f(b c)` in
+every braid context. Modulo the Hecke skein relation every braid on $`n + 2` strands is a
+combination of the braids $`\iota b` and $`\iota(b) \cdot \sigma \cdot \iota(c)`
+({name}`TauCeti.BraidGroup.strandSpan_sup_heckeSkein_eq_top`); the first kind is handled by the
+strand factor $`d` and the second, conjugate to a stabilization of $`c \cdot b`, by Markov
 invariance. Induction on the number of strands then concludes.
 
 ## Main results
 
-* `TauCeti.MarkovBraid.eq_of_skein`: two skein invariants with the same parameters agreeing on the
-  one-strand trivial braid are equal.
+* {forward}`TauCeti.MarkovBraid.eq_of_skein`: two skein invariants with the same parameters agreeing
+  on the one-strand trivial braid are equal.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Sections 4–6.
-* C. Kassel, V. Turaev, *Braid Groups*, Graduate Texts in Mathematics 247, Springer (2008),
+* C. Kassel, V. Turaev, _Braid Groups_, Graduate Texts in Mathematics 247, Springer (2008),
   Section 4.2.
 -/
 
@@ -53,14 +56,14 @@ open BraidGroup MonoidAlgebra
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- The weight `x ^ e` of a braid with exponent sum `e`, as a homomorphism to the units. -/
+/-- The weight $`x^e` of a braid with exponent sum $`e`, as a homomorphism to the units. -/
 private noncomputable def weight (x : Rˣ) (n : ℕ) : BraidGroup n →* Rˣ :=
   (zpowersHom Rˣ x).comp (ArtinGroup.exponentSum _)
 
 private theorem weight_sigma (x : Rˣ) {n : ℕ} (i : Fin (n - 1)) : weight x n (sigma i) = x := by
   simp [weight]
 
-/-- A Markov invariant satisfying the skein relation, weighted by `x ^ e` for the exponent sum `e`,
+/-- A Markov invariant satisfying the skein relation, weighted by $`x^e` for the exponent sum $`e`,
 satisfies the Hecke skein relation in every braid context. -/
 private theorem weight_skein (x : Rˣ) (z : R) {F : MarkovBraid → M}
     (hF : ∀ β γ, MarkovEquiv β γ → F β = F γ)
@@ -85,11 +88,11 @@ private theorem weight_skein (x : Rˣ) (z : R) {F : MarkovBraid → M}
   simp only [Units.smul_def, Units.val_mul]
   linear_combination (norm := module) ((weight x _ (c * b) : Rˣ) : R) • hs n (c * b) i
 
-/-- **Skein invariants are determined by the unknot.** Let `F` and `G` take values in a module over
-a commutative ring. Suppose they are constant along Markov equivalence, satisfy the skein relation
-`x • F(σᵢ c) - x⁻¹ • F(σᵢ⁻¹ c) = z • F(c)` for the same unit `x` and the same `z`, and are scaled
-by the same `d` when an uncrossed strand is added. If they agree on the trivial braid on one strand,
-they are equal. -/
+/-- *Skein invariants are determined by the unknot.* Let {lean}`F` and {lean}`G` take values in a
+module over a commutative ring. Suppose they are constant along Markov equivalence, satisfy the
+skein relation $`x \cdot F(\sigma_i c) - x^{-1} \cdot F(\sigma_i^{-1} c) = z \cdot F(c)` for the
+same unit {lean}`x` and the same {lean}`z`, and are scaled by the same {lean}`d` when an uncrossed
+strand is added. If they agree on the trivial braid on one strand, they are equal. -/
 theorem eq_of_skein (x : Rˣ) (z d : R) {F G : MarkovBraid → M}
     (hF : ∀ β γ, MarkovEquiv β γ → F β = F γ) (hG : ∀ β γ, MarkovEquiv β γ → G β = G γ)
     (hFs : ∀ n (c : BraidGroup (n + 1)) (i : Fin n),

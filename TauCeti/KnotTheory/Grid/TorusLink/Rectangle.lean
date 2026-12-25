@@ -25,8 +25,8 @@ $`X`-marked squares
 ({forward (full := TauCeti.GridDiagram.unblockedRectangles_torusLink_X)}`unblockedRectangles_torusLink_X`),
 and each grid state has none or two of them
 ({forward (full := TauCeti.GridDiagram.even_card_unblockedRectangles_torusLink_X)}`even_card_unblockedRectangles_torusLink_X`).
-This parity is the hypothesis under which the class of {name}`TauCeti.GridDiagram.X` in unblocked grid homology is not
-torsion.
+This parity is the hypothesis under which the class of {name}`TauCeti.GridDiagram.X` in unblocked
+grid homology is not torsion.
 
 ## Main results
 

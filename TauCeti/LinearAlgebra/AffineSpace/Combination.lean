@@ -8,21 +8,26 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Module.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vectors in the span of the differences of a finite set
 
-In a module `V` over a ring `k`, the `vectorSpan` of a finite set `s` consists of the linear
-combinations `∑ x ∈ s, w x • x` whose weights sum to `0`. Mathlib's
-`mem_vectorSpan_iff_eq_weightedVSub` gives the same description for an indexed family of points of
-an affine space, with weights on a finite subset of the index type; the form here takes the
-weights as a function on `V` and sums over `s` itself, as needed to compare the weights of
-combinations over a finite set and over a subset of it.
+In a module $`V` over a ring $`k`, the {name}`vectorSpan` of a finite set $`s` consists of the
+linear combinations $`\sum_{x \in s} w(x) \cdot x` whose weights sum to $`0`. Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.AffineSpace.Combination")}`mem_vectorSpan_iff_eq_weightedVSub`
+gives the same description for an indexed family of points of an affine space, with weights on a
+finite subset of the index type; the form here takes the weights as a function on $`V` and sums over
+$`s` itself, as needed to compare the weights of combinations over a finite set and over a subset of
+it.
 
 ## Main statements
 
-* `TauCeti.mem_vectorSpan_finset_iff`: a vector lies in `vectorSpan k s` exactly when it is
-  `∑ x ∈ s, w x • x` for weights `w` with `∑ x ∈ s, w x = 0`.
+* {forward}`TauCeti.mem_vectorSpan_finset_iff`: a vector lies in $`\operatorname{vectorSpan}(k, s)`
+  exactly when it is $`\sum_{x \in s} w(x) \cdot x` for weights $`w` with
+  $`\sum_{x \in s} w(x) = 0`.
 -/
 
 public section
@@ -31,8 +36,9 @@ namespace TauCeti
 
 variable {k V : Type*} [Ring k] [AddCommGroup V] [Module k V]
 
-/-- A vector lies in the `vectorSpan` of a finite set `s` of a module exactly when it is a linear
-combination `∑ x ∈ s, w x • x` of the points of `s` whose weights sum to `0`. -/
+/-- A vector lies in the {name}`vectorSpan` of a finite set {lean}`s` of a module exactly when it is
+a linear combination $`\sum_{x \in s} w(x) \cdot x` of the points of {lean}`s` whose weights sum to
+$`0`. -/
 theorem mem_vectorSpan_finset_iff {s : Finset V} {v : V} :
     v ∈ vectorSpan k (s : Set V) ↔ ∃ w : V → k, ∑ x ∈ s, w x = 0 ∧ ∑ x ∈ s, w x • x = v := by
   classical

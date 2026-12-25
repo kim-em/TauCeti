@@ -12,47 +12,51 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 public import TauCeti.LinearAlgebra.BilinearForm.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic vectors of symmetric bilinear forms
 
-Let `B` be a symmetric bilinear form over a commutative ring `R`. A vector `w` is
-*characteristic* for `B` when `B w x ≡ B x x` modulo `2` for every `x`.
+Let $`B` be a symmetric bilinear form over a commutative ring $`R`. A vector $`w` is
+_characteristic_ for $`B` when $`B w x \equiv B x x` modulo $`2` for every $`x`.
 
-Suppose that `c ^ 2 ≡ c` modulo `2` for every `c : R`, as for `ℤ` and `ℤ_[2]`. Then
-`x ↦ B x x` is linear modulo `2`, so a perfect symmetric form on a free module has a
-characteristic vector. Any two characteristic vectors differ by twice a vector, and therefore
-their self-pairings agree modulo `8`. If `b` is an orthogonal basis, then `∑ i, b i` is
-characteristic, and its self-pairing is the trace `∑ i, B (b i) (b i)` of the diagonal Gram matrix.
-Consequently that trace modulo `8` is an isometry invariant of a perfect symmetric form with an
-orthogonal basis. Over `ℤ_[2]` these are the odd unimodular forms, and the invariant is their
-*oddity*, one of the entries of the Conway–Sloane `2`-adic symbol.
+Suppose that $`c^2 \equiv c` modulo $`2` for every $`c : R`, as for $`\mathbb{Z}` and
+$`\mathbb{Z}_{2}`. Then $`x \mapsto B x x` is linear modulo $`2`, so a perfect symmetric form on a
+free module has a characteristic vector. Any two characteristic vectors differ by twice a vector,
+and therefore their self-pairings agree modulo $`8`. If $`b` is an orthogonal basis, then
+$`\sum_i b(i)` is characteristic, and its self-pairing is the trace $`\sum_i B(b(i), b(i))` of the
+diagonal Gram matrix. Consequently that trace modulo $`8` is an isometry invariant of a perfect
+symmetric form with an orthogonal basis. Over $`\mathbb{Z}_{2}` these are the odd unimodular forms,
+and the invariant is their _oddity_, one of the entries of the Conway–Sloane $`2`-adic symbol.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.IsCharacteristic`: `w` is characteristic for `B`.
+* {forward}`LinearMap.BilinForm.IsCharacteristic`: $`w` is characteristic for $`B`.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsSymm.exists_isCharacteristic`: a perfect symmetric form on a free module
-  has a characteristic vector.
-* `LinearMap.BilinForm.Equivalent.forall_two_dvd_apply_self_iff`: isometric forms are even
+* {forward}`LinearMap.BilinForm.IsSymm.exists_isCharacteristic`: a perfect symmetric form on a free
+  module has a characteristic vector.
+* {forward}`LinearMap.BilinForm.Equivalent.forall_two_dvd_apply_self_iff`: isometric forms are even
   together.
-* `LinearMap.BilinForm.isCharacteristic_of_isOfFinAddOrder_sub_two_smul`: for an even form with
-  torsion-free values, a vector congruent to twice a vector modulo torsion is characteristic.
-* `LinearMap.BilinForm.IsCharacteristic.isCharacteristic_iff_exists_eq_add_two_smul`: the
+* {forward}`LinearMap.BilinForm.isCharacteristic_of_isOfFinAddOrder_sub_two_smul`: for an even form
+  with torsion-free values, a vector congruent to twice a vector modulo torsion is characteristic.
+* {forward}`LinearMap.BilinForm.IsCharacteristic.isCharacteristic_iff_exists_eq_add_two_smul`: the
   characteristic vectors form a single coset of twice the module.
-* `LinearMap.BilinForm.IsCharacteristic.eight_dvd_apply_self_sub_apply_self`: characteristic
-  vectors have the same self-pairing modulo `8`.
-* `LinearMap.BilinForm.IsCharacteristic.eight_dvd_apply_self_of_forall_two_dvd`: for an even form
-  these self-pairings are divisible by `8`.
-* `LinearMap.BilinForm.Equivalent.eight_dvd_sum_apply_self_sub_sum_apply_self`: isometric perfect
-  symmetric forms with orthogonal bases have diagonal Gram matrices with the same trace modulo `8`.
+* {forward}`LinearMap.BilinForm.IsCharacteristic.eight_dvd_apply_self_sub_apply_self`:
+  characteristic vectors have the same self-pairing modulo $`8`.
+* {forward}`LinearMap.BilinForm.IsCharacteristic.eight_dvd_apply_self_of_forall_two_dvd`: for an
+  even form these self-pairings are divisible by $`8`.
+* {forward}`LinearMap.BilinForm.Equivalent.eight_dvd_sum_apply_self_sub_sum_apply_self`: isometric
+  perfect symmetric forms with orthogonal bases have diagonal Gram matrices with the same trace
+  modulo $`8`.
 
 ## References
 
-* J. Milnor and D. Husemoller, *Symmetric Bilinear Forms*, Chapter II and Appendix 4.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
+* J. Milnor and D. Husemoller, _Symmetric Bilinear Forms_, Chapter II and Appendix 4.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
 -/
 
 public section
@@ -65,8 +69,8 @@ namespace LinearMap.BilinForm
 variable {R M M' : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup M']
   [Module R M'] {B : BilinForm R M} {w w' : M}
 
-/-- A vector `w` is *characteristic* for `B` when `B w x` is congruent to `B x x` modulo `2` for
-every `x`. -/
+/-- A vector {lean}`w` is _characteristic_ for {lean}`B` when $`B(w, x)` is congruent to $`B(x, x)`
+modulo $`2` for every $`x`. -/
 def IsCharacteristic (B : BilinForm R M) (w : M) : Prop :=
   ∀ x, (2 : R) ∣ B w x - B x x
 
@@ -83,7 +87,8 @@ theorem isCharacteristic_prod_iff {C : BilinForm R M'} {p : M × M'} :
   · simpa using h (0, y)
   · simpa only [prod_apply, add_sub_add_comm] using dvd_add (hB x.1) (hC x.2)
 
-/-- The vector `1` is characteristic for multiplication when every scalar is idempotent modulo `2`.
+/-- The vector $`1` is characteristic for multiplication when every scalar is idempotent modulo
+$`2`.
 -/
 theorem isCharacteristic_mul_one (h : ∀ x : R, (2 : R) ∣ x ^ 2 - x) :
     IsCharacteristic (LinearMap.mul R R) 1 := by
@@ -123,9 +128,9 @@ theorem isCharacteristic_add_two_smul_iff (v : M) :
   refine ⟨fun h ↦ ?_, fun h ↦ h.add_two_smul v⟩
   simpa [smul_neg, add_assoc] using h.add_two_smul (-v)
 
-/-- **On an even form, twice a vector modulo torsion is characteristic.** If `2` divides every
-`B x x` and the values of `B` are additively torsion free, then a vector `w` that agrees with
-`2 • y` up to an element of finite additive order is characteristic. -/
+/-- *On an even form, twice a vector modulo torsion is characteristic.* If $`2` divides every
+{lean}`B x x` and the values of {lean}`B` are additively torsion free, then a vector {lean}`w` that
+agrees with $`2 \cdot y` up to an element of finite additive order is characteristic. -/
 theorem isCharacteristic_of_isOfFinAddOrder_sub_two_smul [IsAddTorsionFree R]
     (heven : ∀ x, (2 : R) ∣ B x x) {y : M} (h : IsOfFinAddOrder (w - (2 : R) • y)) :
     B.IsCharacteristic w := by
@@ -158,17 +163,17 @@ theorem IsometryEquiv.isCharacteristic_apply_iff {C : BilinForm R M'} (f : B.Iso
   obtain ⟨y, rfl⟩ := EquivLike.surjective f x
   simpa using h y
 
-/-- **Isometric forms are even together.** `0` is characteristic for `B` exactly when it is for
-an isometric form, so `2` divides every `B x x` exactly when it divides every `C y y`. -/
+/-- *Isometric forms are even together.* $`0` is characteristic for {lean}`B` exactly when it is for
+an isometric form, so $`2` divides every $`B(x, x)` exactly when it divides every $`C(y, y)`. -/
 theorem Equivalent.forall_two_dvd_apply_self_iff {C : BilinForm R M'} (h : B.Equivalent C) :
     (∀ x, (2 : R) ∣ B x x) ↔ ∀ y, (2 : R) ∣ C y y := by
   obtain ⟨f⟩ := h
   have := f.isCharacteristic_apply_iff (w := 0)
   rwa [map_zero, isCharacteristic_zero_iff, isCharacteristic_zero_iff, Iff.comm] at this
 
-/-- **Characteristic vectors are tested on a basis.** If `c ^ 2 ≡ c` modulo `2` for every `c : R`,
-then for a symmetric form it suffices to test the characteristic condition on the vectors of a
-basis. -/
+/-- *Characteristic vectors are tested on a basis.* If $`c^2 \equiv c` modulo $`2` for every
+$`c : R`, then for a symmetric form it suffices to test the characteristic condition on the vectors
+of a basis. -/
 theorem IsSymm.isCharacteristic_iff_forall_basis (hB : B.IsSymm)
     (h2 : ∀ c : R, (2 : R) ∣ c ^ 2 - c) {ι : Type*} (b : Basis ι R M) :
     B.IsCharacteristic w ↔ ∀ i, (2 : R) ∣ B w (b i) - B (b i) (b i) := by
@@ -192,7 +197,7 @@ theorem IsSymm.isCharacteristic_iff_forall_basis (hB : B.IsSymm)
     rw [hcx]
     exact dvd_sub (dvd_mul_of_dvd_right hx _) (dvd_mul_of_dvd_left (h2 c) _)
 
-/-- **Existence of characteristic vectors.** If `c ^ 2 ≡ c` modulo `2` for every `c : R`, then a
+/-- *Existence of characteristic vectors.* If $`c^2 \equiv c` modulo $`2` for every $`c : R`, then a
 perfect symmetric form on a free module has a characteristic vector. -/
 theorem IsSymm.exists_isCharacteristic [Free R M] [B.IsPerfPair] (hB : B.IsSymm)
     (h2 : ∀ c : R, (2 : R) ∣ c ^ 2 - c) : ∃ w, B.IsCharacteristic w := by
@@ -201,7 +206,7 @@ theorem IsSymm.exists_isCharacteristic [Free R M] [B.IsPerfPair] (hB : B.IsSymm)
   refine ⟨B.toPerfPair.symm φ, (hB.isCharacteristic_iff_forall_basis h2 b).2 fun i ↦ ?_⟩
   simp [φ]
 
-/-- **Two characteristic vectors differ by twice a vector** when the form is perfect and the
+/-- *Two characteristic vectors differ by twice a vector* when the form is perfect and the
 module is free. -/
 theorem IsCharacteristic.exists_eq_add_two_smul [Free R M] [B.IsPerfPair]
     (hw : B.IsCharacteristic w) (hw' : B.IsCharacteristic w') : ∃ v, w' = w + (2 : R) • v := by
@@ -213,9 +218,9 @@ theorem IsCharacteristic.exists_eq_add_two_smul [Free R M] [B.IsPerfPair]
   refine b.ext fun i ↦ ?_
   simpa using hc i
 
-/-- **The characteristic vectors form a coset of twice the module.** For a perfect form on a free
-module, once `w` is characteristic, the characteristic vectors are exactly the vectors
-`w + 2 • v`. -/
+/-- *The characteristic vectors form a coset of twice the module.* For a perfect form on a free
+module, once {lean}`w` is characteristic, the characteristic vectors are exactly the vectors
+$`w + 2 \cdot v`. -/
 theorem IsCharacteristic.isCharacteristic_iff_exists_eq_add_two_smul [Free R M] [B.IsPerfPair]
     (hw : B.IsCharacteristic w) : B.IsCharacteristic w' ↔ ∃ v, w' = w + (2 : R) • v := by
   refine ⟨hw.exists_eq_add_two_smul, ?_⟩
@@ -223,7 +228,7 @@ theorem IsCharacteristic.isCharacteristic_iff_exists_eq_add_two_smul [Free R M] 
   exact hw.add_two_smul v
 
 /-- Translating a characteristic vector by twice a vector changes its self-pairing by a multiple
-of `8`. -/
+of $`8`. -/
 theorem IsSymm.eight_dvd_apply_add_two_smul_sub (hB : B.IsSymm) (hw : B.IsCharacteristic w)
     (v : M) : (8 : R) ∣ B (w + (2 : R) • v) (w + (2 : R) • v) - B w w := by
   obtain ⟨k, hk⟩ := hw v
@@ -232,18 +237,18 @@ theorem IsSymm.eight_dvd_apply_add_two_smul_sub (hB : B.IsSymm) (hw : B.IsCharac
     hB.eq v w]
   linear_combination 4 * hk
 
-/-- **The self-pairing of a characteristic vector is well defined modulo `8`.** For a perfect
+/-- *The self-pairing of a characteristic vector is well defined modulo $`8`.* For a perfect
 symmetric form on a free module, any two characteristic vectors have self-pairings congruent
-modulo `8`. -/
+modulo $`8`. -/
 theorem IsCharacteristic.eight_dvd_apply_self_sub_apply_self [Free R M] [B.IsPerfPair]
     (hB : B.IsSymm) (hw : B.IsCharacteristic w) (hw' : B.IsCharacteristic w') :
     (8 : R) ∣ B w' w' - B w w := by
   obtain ⟨v, rfl⟩ := hw.exists_eq_add_two_smul hw'
   exact hB.eight_dvd_apply_add_two_smul_sub hw v
 
-/-- **Even forms have characteristic norms divisible by `8`.** If `2` divides every `B x x`, then
-`0` is characteristic, so for a perfect form on a free module every characteristic vector has
-self-pairing divisible by `8`. -/
+/-- *Even forms have characteristic norms divisible by $`8`.* If $`2` divides every $`B(x, x)`, then
+$`0` is characteristic, so for a perfect form on a free module every characteristic vector has
+self-pairing divisible by $`8`. -/
 theorem IsCharacteristic.eight_dvd_apply_self_of_forall_two_dvd [Free R M] [B.IsPerfPair]
     (hw : B.IsCharacteristic w) (heven : ∀ x, (2 : R) ∣ B x x) :
     (8 : R) ∣ B w w := by
@@ -255,8 +260,8 @@ section Orthogonal
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The sum of an orthogonal basis is characteristic** when `c ^ 2 ≡ c` modulo `2` for every
-`c : R`. -/
+/-- *The sum of an orthogonal basis is characteristic* when $`c^2 \equiv c` modulo $`2` for every
+$`c : R`. -/
 theorem iIsOrtho.isCharacteristic_sum (h2 : ∀ c : R, (2 : R) ∣ c ^ 2 - c)
     {b : Basis ι R M} (hb : B.iIsOrtho b) : B.IsCharacteristic (∑ i, b i) := by
   classical
@@ -265,11 +270,12 @@ theorem iIsOrtho.isCharacteristic_sum (h2 : ∀ c : R, (2 : R) ∣ c ^ 2 - c)
     Finset.sum_eq_single i (fun j _ hji ↦ (iIsOrtho_def.mp hb) j i hji) (by simp), sub_self]
   exact dvd_zero _
 
-/-- **The trace of a diagonal Gram matrix modulo `8` is an isometry invariant.** Let `c ^ 2 ≡ c`
-modulo `2` for every `c : R`, as over `ℤ` and `ℤ_[2]`. If a perfect form `B` is isometric to
-`C`, and `b` and `c` are orthogonal bases for `B` and `C`, then the traces
-`∑ i, B (b i) (b i)` and `∑ j, C (c j) (c j)` agree modulo `8`. Over `ℤ_[2]` this is the invariance
-of the oddity of an odd unimodular form. -/
+/-- *The trace of a diagonal Gram matrix modulo $`8` is an isometry invariant.* Let $`c^2 \equiv c`
+modulo $`2` for every $`c : R`, as over $`\mathbb{Z}` and $`\mathbb{Z}_{2}`. If a perfect form
+{lean}`B` is isometric to {lean}`C`, and {lean}`b` and {lean}`c` are orthogonal bases for {lean}`B`
+and {lean}`C`, then the traces {lean}`∑ i, B (b i) (b i)` and {lean}`∑ j, C (c j) (c j)` agree
+modulo $`8`. Over $`\mathbb{Z}_{2}` this is the invariance of the oddity of an odd unimodular form.
+-/
 theorem Equivalent.eight_dvd_sum_apply_self_sub_sum_apply_self {C : BilinForm R M'}
     (h : B.Equivalent C) [B.IsPerfPair] (h2 : ∀ c : R, (2 : R) ∣ c ^ 2 - c)
     {κ : Type*} [Fintype κ] {b : Basis ι R M} {c : Basis κ R M'} (hb : B.iIsOrtho b)

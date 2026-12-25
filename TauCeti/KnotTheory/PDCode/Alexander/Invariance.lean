@@ -10,25 +10,30 @@ public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Circle.Basic
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.One.Basic
 public import TauCeti.KnotTheory.PDCode.RotateCrossing
 import TauCeti.Algebra.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alexander module under planar isotopy and the first Reidemeister move
 
-The Alexander module of an oriented PD-code (`TauCeti.OrientedPDCode.AlexanderModule`) is
+The Alexander module of an oriented PD-code ({name}`TauCeti.OrientedPDCode.AlexanderModule`) is
 presented by one generator for each half-edge and each crossing-free component, subject to the
-abelianized Fox derivatives of the Wirtinger relations. This file shows that the generating moves
-of Reidemeister equivalence (`TauCeti.OrientedPDCode.IsReidemeisterMove`) that involve a single
-crossing keep the module up to `ℤ[T;T⁻¹]`-linear equivalence: relabelling half-edges and
-crossings, reading a crossing from another slot, and the first Reidemeister move, both on an arc
-and on a crossing-free circle. The elementary ideals, the Fitting ideals of the module, are
-therefore unchanged by these moves.
+abelianized Fox derivatives of the Wirtinger relations. This file shows that the generating moves of
+Reidemeister equivalence
+({name (scope := "TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Equivalence")}`TauCeti.OrientedPDCode.IsReidemeisterMove`)
+that involve a single crossing keep the module up to $`\mathbb{Z}[T;T^{-1}]`-linear equivalence:
+relabelling half-edges and crossings, reading a crossing from another slot, and the first
+Reidemeister move, both on an arc and on a crossing-free circle. The elementary ideals, the Fitting
+ideals of the module, are therefore unchanged by these moves.
 
 Relabelling and rotation only rename the generators and the relations. The first move adds four
-half-edges, which the relations of the new crossing identify with the arc that the kink is cut
-into: the loop of the kink joins two of them, the over-strand joins the loop to one end, and the
-under-strand relation `x = t ^ ε • y + (1 - t ^ ε) • x`, whose incoming and outgoing arcs are both
-the loop, forces `x = y` because `t ^ ε` is a unit. On a crossing-free circle the two arcs of the
-kink and its over-strand identify the four half-edges with the single generator of the circle.
+half-edges, which the relations of the new crossing identify with the arc that the kink is cut into:
+the loop of the kink joins two of them, the over-strand joins the loop to one end, and the
+under-strand relation $`x = t^{\varepsilon} \cdot y + (1 - t^{\varepsilon}) \cdot x`, whose incoming
+and outgoing arcs are both the loop, forces $`x = y` because $`t^{\varepsilon}` is a unit. On a
+crossing-free circle the two arcs of the kink and its over-strand identify the four half-edges with
+the single generator of the circle.
 
 Classically the elementary ideals are shown to be link invariants through the invariance of the
 link group and the invariance of elementary ideals under Tietze transformations; here each move
@@ -37,27 +42,30 @@ moves are not treated in this file.
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.alexanderModuleRelabelEquiv`: relabelling keeps the Alexander module.
-* `TauCeti.OrientedPDCode.alexanderModuleRotateCrossingEquiv`: so does reading a crossing from
-  another slot.
-* `TauCeti.OrientedPDCode.alexanderModuleReidemeisterOneEquiv`: so does adding a kink to an arc.
-* `TauCeti.OrientedPDCode.alexanderModuleAdjoinKinkEquiv`: an isolated kink and a crossing-free
-  circle give the same Alexander module.
+* {forward}`TauCeti.OrientedPDCode.alexanderModuleRelabelEquiv`: relabelling keeps the Alexander
+  module.
+* {forward}`TauCeti.OrientedPDCode.alexanderModuleRotateCrossingEquiv`: so does reading a crossing
+  from another slot.
+* {forward}`TauCeti.OrientedPDCode.alexanderModuleReidemeisterOneEquiv`: so does adding a kink to an
+  arc.
+* {forward}`TauCeti.OrientedPDCode.alexanderModuleAdjoinKinkEquiv`: an isolated kink and a
+  crossing-free circle give the same Alexander module.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.elementaryIdeal_relabel`,
-  `TauCeti.OrientedPDCode.elementaryIdeal_rotateCrossing`,
-  `TauCeti.OrientedPDCode.elementaryIdeal_reidemeisterOne` and
-  `TauCeti.OrientedPDCode.elementaryIdeal_adjoinKink`: these moves keep every elementary ideal.
-* `TauCeti.OrientedPDCode.alexanderGenerator_reidemeisterOne_inr`: the four half-edges of a kink
-  give the generator of the arc it is cut into.
+* {forward}`TauCeti.OrientedPDCode.elementaryIdeal_relabel`,
+  {forward}`TauCeti.OrientedPDCode.elementaryIdeal_rotateCrossing`,
+  {forward}`TauCeti.OrientedPDCode.elementaryIdeal_reidemeisterOne` and
+  {forward}`TauCeti.OrientedPDCode.elementaryIdeal_adjoinKink`: these moves keep every elementary
+  ideal.
+* {forward}`TauCeti.OrientedPDCode.alexanderGenerator_reidemeisterOne_inr`: the four half-edges of a
+  kink give the generator of the arc it is cut into.
 
 ## References
 
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, Graduate Texts in Mathematics 57,
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, Graduate Texts in Mathematics 57,
   Springer (1977), Chapters VI and VII.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Graduate Texts in Mathematics 175,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Graduate Texts in Mathematics 175,
   Springer (1997), Chapters 1 and 6.
 -/
 
@@ -126,7 +134,7 @@ private theorem relabelInvHom_alexanderGenerator (g) :
         (fun j ↦ (D.relabel half cross).alexanderGenerator (.inr (Fin.cast (by simp) j))) g :=
   alexanderLift_alexanderGenerator _ _ _ _ _
 
-/-- **Relabelling keeps the Alexander module**: the generator of a half-edge of the relabelled
+/-- *Relabelling keeps the Alexander module*: the generator of a half-edge of the relabelled
 code corresponds to the generator of its old name. -/
 def alexanderModuleRelabelEquiv :
     (D.relabel half cross).AlexanderModule ≃ₗ[ℤ[T;T⁻¹]] D.AlexanderModule :=
@@ -153,7 +161,7 @@ theorem alexanderModuleRelabelEquiv_symm_apply_alexanderGenerator
         (fun j ↦ (D.relabel half cross).alexanderGenerator (.inr (Fin.cast (by simp) j))) g :=
   relabelInvHom_alexanderGenerator D half cross g
 
-/-- **Relabelling keeps the elementary ideals.** -/
+/-- *Relabelling keeps the elementary ideals.* -/
 @[simp]
 theorem elementaryIdeal_relabel (k : ℕ) :
     (D.relabel half cross).elementaryIdeal k = D.elementaryIdeal k := by
@@ -168,7 +176,7 @@ section RotateCrossing
 
 variable (D : OrientedPDCode n) (i : Fin n)
 
-/-- The weight of a slot of the rotated crossing is the weight of the next slot in `D`. -/
+/-- The weight of a slot of the rotated crossing is the weight of the next slot in {lean}`D`. -/
 @[simp]
 theorem alexanderWeight_rotateCrossing_self (slot : Fin 4) :
     (D.rotateCrossing i).alexanderWeight i slot = D.alexanderWeight i (slot + 1) := by
@@ -238,8 +246,8 @@ private theorem rotateCrossingInvHom_alexanderGenerator (g) :
         (fun j ↦ (D.rotateCrossing i).alexanderGenerator (.inr (Fin.cast (by simp) j))) g :=
   alexanderLift_alexanderGenerator _ _ _ _ _
 
-/-- **Reading a crossing from another slot keeps the Alexander module**: the half-edges are
-unchanged, and the relations at the rotated crossing are those of `D` read one slot further. -/
+/-- *Reading a crossing from another slot keeps the Alexander module*: the half-edges are unchanged,
+and the relations at the rotated crossing are those of {lean}`D` read one slot further. -/
 def alexanderModuleRotateCrossingEquiv :
     (D.rotateCrossing i).AlexanderModule ≃ₗ[ℤ[T;T⁻¹]] D.AlexanderModule :=
   LinearEquiv.ofLinearMap (rotateCrossingHom D i) (rotateCrossingInvHom D i)
@@ -268,7 +276,7 @@ theorem alexanderModuleRotateCrossingEquiv_symm_apply_alexanderGenerator
         (fun j ↦ (D.rotateCrossing i).alexanderGenerator (.inr (Fin.cast (by simp) j))) g :=
   rotateCrossingInvHom_alexanderGenerator D i g
 
-/-- **Reading a crossing from another slot keeps the elementary ideals.** -/
+/-- *Reading a crossing from another slot keeps the elementary ideals.* -/
 @[simp]
 theorem elementaryIdeal_rotateCrossing (k : ℕ) :
     (D.rotateCrossing i).elementaryIdeal k = D.elementaryIdeal k := by
@@ -414,7 +422,7 @@ private theorem reidemeisterOneInvHom_alexanderGenerator (g) :
         (fun j ↦ (D.reidemeisterOne h b).alexanderGenerator (.inr (Fin.cast (by simp) j))) g :=
   alexanderLift_alexanderGenerator _ _ _ _ _
 
-/-- **The first Reidemeister move keeps the Alexander module**: the four half-edges of the kink
+/-- *The first Reidemeister move keeps the Alexander module*: the four half-edges of the kink
 correspond to the generator of the arc it is cut into, and the old half-edges to themselves. -/
 def alexanderModuleReidemeisterOneEquiv :
     (D.reidemeisterOne h b).AlexanderModule ≃ₗ[ℤ[T;T⁻¹]] D.AlexanderModule :=
@@ -430,7 +438,7 @@ def alexanderModuleReidemeisterOneEquiv :
       · simp [reidemeisterOneHom_alexanderGenerator, reidemeisterOneInvHom_alexanderGenerator])
 
 /-- The equivalence sends the old half-edges to themselves and the four half-edges of the kink to
-the half-edge `h` whose arc the kink is cut into. -/
+the half-edge {lean}`h` whose arc the kink is cut into. -/
 @[simp]
 theorem alexanderModuleReidemeisterOneEquiv_apply_alexanderGenerator
     (g : Fin (4 * (n + 1)) ⊕ Fin (D.reidemeisterOne h b).crossinglessComponentCount) :
@@ -452,7 +460,7 @@ theorem alexanderModuleReidemeisterOneEquiv_symm_apply_alexanderGenerator
         (fun j ↦ (D.reidemeisterOne h b).alexanderGenerator (.inr (Fin.cast (by simp) j))) g :=
   reidemeisterOneInvHom_alexanderGenerator D h b g
 
-/-- **The first Reidemeister move keeps the elementary ideals.** -/
+/-- *The first Reidemeister move keeps the elementary ideals.* -/
 @[simp]
 theorem elementaryIdeal_reidemeisterOne (k : ℕ) :
     (D.reidemeisterOne h b).elementaryIdeal k = D.elementaryIdeal k := by
@@ -588,7 +596,7 @@ private theorem adjoinKinkInvHom_alexanderGenerator (g) :
           (Fin.cast (m := D.crossinglessComponentCount + 1) (by simp) j)) g :=
   alexanderLift_alexanderGenerator _ _ _ _ _
 
-/-- **The first Reidemeister move on a crossing-free circle keeps the Alexander module**: the
+/-- *The first Reidemeister move on a crossing-free circle keeps the Alexander module*: the
 four half-edges of an isolated kink correspond to the generator of the circle it replaces. -/
 def alexanderModuleAdjoinKinkEquiv :
     (D.adjoinKink o b).AlexanderModule ≃ₗ[ℤ[T;T⁻¹]] (D.adjoinCircle o).AlexanderModule :=
@@ -607,7 +615,7 @@ def alexanderModuleAdjoinKinkEquiv :
         · simp [adjoinKinkHom_alexanderGenerator, adjoinKinkInvHom_alexanderGenerator]
       · simp [adjoinKinkHom_alexanderGenerator, adjoinKinkInvHom_alexanderGenerator])
 
-/-- The equivalence sends the old half-edges and the crossing-free components of `D` to
+/-- The equivalence sends the old half-edges and the crossing-free components of {lean}`D` to
 themselves, and the four half-edges of the kink to the new circle. -/
 @[simp]
 theorem alexanderModuleAdjoinKinkEquiv_apply_alexanderGenerator
@@ -637,7 +645,7 @@ theorem alexanderModuleAdjoinKinkEquiv_symm_apply_alexanderGenerator
           (Fin.cast (m := D.crossinglessComponentCount + 1) (by simp) j)) g :=
   adjoinKinkInvHom_alexanderGenerator D o b g
 
-/-- **The first Reidemeister move on a crossing-free circle keeps the elementary ideals.** -/
+/-- *The first Reidemeister move on a crossing-free circle keeps the elementary ideals.* -/
 @[simp]
 theorem elementaryIdeal_adjoinKink (k : ℕ) :
     (D.adjoinKink o b).elementaryIdeal k = (D.adjoinCircle o).elementaryIdeal k := by

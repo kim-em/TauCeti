@@ -8,23 +8,27 @@ module
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic
 public import Mathlib.Algebra.Group.AddChar
 public import Mathlib.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus points annihilating a character sublattice
 
-For a sublattice `Q` of the character lattice `ℤ^κ`, the torus points on which every character
-in `Q` is one form a subgroup. This subgroup is naturally the group of characters of `ℤ^κ / Q`
-with values in the units of the coefficient ring. In particular, taking `Q` to be the root
-lattice gives the torus part of the centre of a Chevalley group.
+For a sublattice $`Q` of the character lattice $`\mathbb{Z}^{\kappa}`, the torus points on which
+every character in $`Q` is one form a subgroup. This subgroup is naturally the group of characters
+of $`\mathbb{Z}^{\kappa} / Q` with values in the units of the coefficient ring. In particular,
+taking $`Q` to be the root lattice gives the torus part of the centre of a Chevalley group.
 
-The equivalence `torusAnnihilatorEquiv` sends a quotient character to its values on the standard
-basis classes. Its inverse retains the evaluation equation on arbitrary quotient classes.
-No divisibility of the units, saturation of `Q`, or field hypothesis is needed.
+The equivalence {forward (full := TauCeti.torusAnnihilatorEquiv)}`torusAnnihilatorEquiv` sends a
+quotient character to its values on the standard basis classes. Its inverse retains the evaluation
+equation on arbitrary quotient classes. No divisibility of the units, saturation of $`Q`, or field
+hypothesis is needed.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 28(d).
-* R. W. Carter, *Simple Groups of Lie Type*, §7.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 28(d).
+* R. W. Carter, _Simple Groups of Lie Type_, §7.1.
 -/
 
 public section

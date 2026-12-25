@@ -7,34 +7,40 @@ module
 
 public import TauCeti.Algebra.Polynomial.Laurent.Basic
 public import TauCeti.KnotTheory.Jimbo.Enhancement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic Laurent unit evaluations of Jimbo enhancement weights
 
-Specializing Turaev's enhancement weights `TauCeti.KnotTheory.jimboWeight` at the universal unit
-`LaurentPolynomial.genericUnit R` of `R[T;T⁻¹]` gives the Laurent monomials `T ^ (N - 1 - 2 * a)`
-and the generic quantum dimension `[N]_T = ∑ a : Fin N, jimboWeight T a`.
+Specializing Turaev's enhancement weights {name}`TauCeti.KnotTheory.jimboWeight` at the universal
+unit {name}`LaurentPolynomial.genericUnit` (over $`R`) of $`R[T;T^{-1}]` gives the Laurent monomials
+$`T^{N - 1 - 2 \cdot a}` and the generic quantum dimension
+$`[N]_T = \sum_{a : \operatorname{Fin} N} \operatorname{jimboWeight}(T, a)`.
 
-For every positive `N` over a nontrivial semiring `R`, the generic quantum dimension `[N]_T` is
-nonzero because the coefficient of `T ^ (N - 1)` is `1`
-(`TauCeti.KnotTheory.jimboWeight_sum_genericUnit_ne_zero`). Evaluating the generic weights and
-their sum along `LaurentPolynomial.eval₂ f q` recovers `jimboWeight q a` and `[N]_q` at any unit
-`q : Sˣ` (`TauCeti.KnotTheory.eval₂_jimboWeight_genericUnit`,
-`TauCeti.KnotTheory.eval₂_sum_jimboWeight_genericUnit`).
+For every positive $`N` over a nontrivial semiring $`R`, the generic quantum dimension $`[N]_T` is
+nonzero because the coefficient of $`T^{N - 1}` is $`1`
+({forward}`TauCeti.KnotTheory.jimboWeight_sum_genericUnit_ne_zero`). Evaluating the generic weights
+and their sum along {name}`LaurentPolynomial.eval₂` with $`f` and $`q` recovers
+$`\operatorname{jimboWeight}(q, a)` and $`[N]_q` at any unit $`q : S^x`
+({forward}`TauCeti.KnotTheory.eval₂_jimboWeight_genericUnit`,
+{forward}`TauCeti.KnotTheory.eval₂_sum_jimboWeight_genericUnit`).
 
 ## Main results
 
-* `TauCeti.KnotTheory.jimboWeight_sum_genericUnit_ne_zero`: for positive `N` over a nontrivial
-  semiring, the generic quantum dimension `[N]_T` is nonzero in `R[T;T⁻¹]`.
-* `TauCeti.KnotTheory.eval₂_jimboWeight_genericUnit` and
-  `TauCeti.KnotTheory.eval₂_sum_jimboWeight_genericUnit`: evaluating the generic enhancement
-  weights and their sum along `LaurentPolynomial.eval₂ f q` recovers the weights at `q`.
+* {forward}`TauCeti.KnotTheory.jimboWeight_sum_genericUnit_ne_zero`: for positive $`N` over a
+  nontrivial semiring, the generic quantum dimension $`[N]_T` is nonzero in $`R[T;T^{-1}]`.
+* {forward}`TauCeti.KnotTheory.eval₂_jimboWeight_genericUnit` and
+  {forward}`TauCeti.KnotTheory.eval₂_sum_jimboWeight_genericUnit`: evaluating the generic
+  enhancement weights and their sum along {name}`LaurentPolynomial.eval₂` with $`f` and $`q`
+  recovers the weights at $`q`.
 
 ## References
 
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math. 92 (1988),
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math. 92 (1988),
   527–553.
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*, Ann. of
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_, Ann. of
   Math. 126 (1987), 335–388.
 -/
 
@@ -46,8 +52,8 @@ namespace TauCeti.KnotTheory
 
 variable {N : ℕ}
 
-/-- For positive `N` over a nontrivial semiring, the generic quantum dimension `[N]_T` in
-`R[T;T⁻¹]` is nonzero. -/
+/-- For positive {lean}`N` over a nontrivial semiring, the generic quantum dimension $`[N]_T` in
+$`R[T;T^{-1}]` is nonzero. -/
 theorem jimboWeight_sum_genericUnit_ne_zero (R : Type*) [Semiring R] [Nontrivial R]
     (N : ℕ) [NeZero N] :
     (∑ a : Fin N, jimboWeight (LaurentPolynomial.genericUnit R) a) ≠ 0 := by
@@ -71,16 +77,16 @@ theorem jimboWeight_sum_genericUnit_ne_zero (R : Type*) [Semiring R] [Nontrivial
   simp_rw [hterm] at hc
   simp at hc
 
-/-- Evaluating a generic-unit Jimbo weight at a unit `q` along any ring homomorphism gives the
-Jimbo weight at `q`. -/
+/-- Evaluating a generic-unit Jimbo weight at a unit {lean}`q` along any ring homomorphism gives the
+Jimbo weight at {lean}`q`. -/
 theorem eval₂_jimboWeight_genericUnit {R S : Type*} [CommSemiring R] [CommSemiring S]
     (f : R →+* S) (q : Sˣ) (a : Fin N) :
     LaurentPolynomial.eval₂ f q (jimboWeight (LaurentPolynomial.genericUnit R) a) =
       jimboWeight q a := by
   simp [jimboWeight_def]
 
-/-- Evaluating the generic quantum dimension `[N]_T` at a unit `q` along any ring homomorphism
-recovers `[N]_q`. -/
+/-- Evaluating the generic quantum dimension $`[N]_T` at a unit {lean}`q` along any ring
+homomorphism recovers $`[N]_q`. -/
 theorem eval₂_sum_jimboWeight_genericUnit {R S : Type*} [CommSemiring R] [CommSemiring S]
     (f : R →+* S) (q : Sˣ) (N : ℕ) :
     LaurentPolynomial.eval₂ f q (∑ a : Fin N, jimboWeight (LaurentPolynomial.genericUnit R) a) =

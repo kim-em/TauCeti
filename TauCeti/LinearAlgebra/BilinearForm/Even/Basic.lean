@@ -10,6 +10,9 @@ public import Mathlib.Algebra.DirectSum.Module
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.Submodule.Compl
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary decomposition of even unimodular forms
@@ -20,22 +23,22 @@ when two is not a unit. Each summand comes with a two-element basis, so this is 
 of the actual module, not just an equality of ranks. In
 particular its rank is even. The empty decomposition covers the zero module.
 
-An isotropic vector pairing to `1` with a vector of even norm completes to a hyperbolic pair
-(`LinearMap.BilinForm.IsSymm.exists_hyperbolic_of_apply_self_eq_zero`).
+An isotropic vector pairing to $`1` with a vector of even norm completes to a hyperbolic pair
+({forward}`LinearMap.BilinForm.IsSymm.exists_hyperbolic_of_apply_self_eq_zero`).
 
 These binary constituents are the inputs to the classification of even unimodular dyadic
 lattices. No inverse of two, domain hypothesis, or completeness assumption is used here.
 
 The binary splitting step reuses
-`LinearMap.BilinForm.IsSymm.exists_binary_isPerfPair_isCompl_orthogonal_of_dual_apply_eq_one`
+{name}`LinearMap.BilinForm.IsSymm.exists_binary_isPerfPair_isCompl_orthogonal_of_dual_apply_eq_one`
 from the local-ring API. The construction uses the unit-Gram criterion
-`LinearMap.BilinForm.isModular_restrict_span_range` and the perfect-restriction splitting theorem
-`LinearMap.BilinForm.isCompl_orthogonal_of_restrict_bijective`.
+{name}`LinearMap.BilinForm.isModular_restrict_span_range` and the perfect-restriction splitting
+theorem {name}`LinearMap.BilinForm.isCompl_orthogonal_of_restrict_bijective`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93A.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8, Lemma 4.1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93A.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8, Lemma 4.1.
 -/
 
 public section
@@ -44,8 +47,8 @@ namespace LinearMap.BilinForm
 
 open Module
 
-/-- An isotropic vector `u` with `B u w = 1` completes to a hyperbolic pair when `B w w` is even:
-subtract `d • u` from `w` when `B w w = 2 * d`. -/
+/-- An isotropic vector {lean}`u` with {lean}`B u w = 1` completes to a hyperbolic pair when
+{lean}`B w w` is even: subtract $`d \cdot u` from {lean}`w` when {lean}`B w w = 2 * d`. -/
 theorem IsSymm.exists_hyperbolic_of_apply_self_eq_zero {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] {B : LinearMap.BilinForm R M} (hB : B.IsSymm) {u w : M} {d : R}
     (hu : B u u = 0) (huw : B u w = 1) (hw : B w w = 2 * d) :

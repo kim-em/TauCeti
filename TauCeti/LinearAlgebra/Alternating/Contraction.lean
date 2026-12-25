@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Alternating.Conormal.Basic
 public import TauCeti.LinearAlgebra.Alternating.Curry
 public import TauCeti.LinearAlgebra.Alternating.TopDegree
 
+set_option doc.verso true
+
 /-!
 # Contraction of conormal orientations
 
@@ -16,16 +18,19 @@ Contracting a top-degree conormal form by a vector outside the tangent subspace
 produces a nonzero conormal form for the enlarged tangent subspace. This is the
 orientation operation for a transverse polyhedral sweep.
 
-The construction uses Mathlib's `AlternatingMap.curryLeft`, the top-degree vanishing criterion
-`AlternatingMap.eq_zero_of_curryLeft_eq_zero`, and descent through
-`Submodule.conormalFormsEquiv` to the normal quotient.
+The construction uses Mathlib's {name}`AlternatingMap.curryLeft`, the top-degree vanishing criterion
+{name}`AlternatingMap.eq_zero_of_curryLeft_eq_zero`, and descent through
+{name}`Submodule.conormalFormsEquiv` to the normal quotient.
 
 ## Attribution
 
-Adapted from `Mei/LinearAlgebra/Alternating/Contraction.lean` in
+Adapted from [Mei/LinearAlgebra/Alternating/Contraction.lean][Contraction] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0).
+[9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0).
 Original author: Codex; original copyright: Mei contributors.
+
+[Contraction]: https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/LinearAlgebra/Alternating/Contraction.lean
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
 -/
 
 public section

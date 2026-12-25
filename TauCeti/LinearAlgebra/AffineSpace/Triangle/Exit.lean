@@ -11,27 +11,31 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leaving a triangle along a segment
 
-Read a segment `s ↦ σ s`, `s ∈ [0, 1]`, in the barycentric coordinates `f₀`, `f₁`, `f₂` of a
-triangle `ABC`: these are affine functions of the parameter with sum `1`, and the triangle is
-where all three are nonnegative. If the segment crosses the open side `AB` at `s₀ ∈ (0, 1)`, its
-endpoints lie outside the triangle, and it avoids the three vertices, then it leaves the triangle
-across the open side `AC` or `CB` at a single parameter `s₁ ∈ (0, 1)`, and runs inside the triangle
-between `s₀` and `s₁` (`TauCeti.exists_triangle_exit`). This is how a strand of a knot diagram
-crossing one side of the projected triangle of a Δ-move is seen to cross the projections of the
-two new edges exactly once.
+Read a segment $`s \mapsto \sigma s`, $`s \in [0, 1]`, in the barycentric coordinates $`f_0`,
+$`f_1`, $`f_2` of a triangle $`ABC`: these are affine functions of the parameter with sum $`1`, and
+the triangle is where all three are nonnegative. If the segment crosses the open side $`AB` at
+$`s_0 \in (0, 1)`, its endpoints lie outside the triangle, and it avoids the three vertices, then it
+leaves the triangle across the open side $`AC` or $`CB` at a single parameter $`s_1 \in (0, 1)`, and
+runs inside the triangle between $`s_0` and $`s_1` ({forward}`TauCeti.exists_triangle_exit`). This
+is how a strand of a knot diagram crossing one side of the projected triangle of a Δ-move is seen to
+cross the projections of the two new edges exactly once.
 
 ## Main results
 
-* `TauCeti.exists_triangle_exit`: a segment crossing one side of a triangle, with endpoints outside
-  it and avoiding its vertices, leaves it across one of the other two sides, at a single point.
+* {forward}`TauCeti.exists_triangle_exit`: a segment crossing one side of a triangle, with endpoints
+  outside it and avoiding its vertices, leaves it across one of the other two sides, at a single
+  point.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1,
   pp. 2–4, for triangle moves and their effect on link diagrams.
 -/
 
@@ -43,7 +47,7 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
-/-- A segment entering a triangle across one side, along which the barycentric coordinate `f₂`
+/-- A segment entering a triangle across one side, along which the barycentric coordinate {lean}`f₂`
 opposite that side increases, leaves it across one of the other two sides. -/
 private theorem exists_exit_of_pos {f₀ f₁ f₂ : 𝕜 →ᵃ[𝕜] 𝕜} {s₀ : 𝕜} (hs₀ : s₀ ∈ Ioo (0 : 𝕜) 1)
     (h₂ : f₂ s₀ = 0) (h₂' : 0 < f₂ 1) (h₀ : 0 < f₀ s₀) (h₁ : 0 < f₁ s₀)
@@ -100,9 +104,9 @@ private theorem exists_exit_of_pos {f₀ f₁ f₂ : 𝕜 →ᵃ[𝕜] 𝕜} {s�
       (hnn (hz₁s s hsI)).2 (hs.2.trans (min_le_right _ _)),
       (hf₂nn s).2 hs.1⟩
 
-/-- A segment entering a triangle across one side, along which the barycentric coordinate `f₂`
+/-- A segment entering a triangle across one side, along which the barycentric coordinate {lean}`f₂`
 opposite that side decreases, leaves it across one of the other two sides: run the segment
-backwards and apply `exists_exit_of_pos`. -/
+backwards and apply {name}`exists_exit_of_pos`. -/
 private theorem exists_exit_of_neg {f₀ f₁ f₂ : 𝕜 →ᵃ[𝕜] 𝕜} {s₀ : 𝕜} (hs₀ : s₀ ∈ Ioo (0 : 𝕜) 1)
     (h₂ : f₂ s₀ = 0) (h₀ : 0 < f₀ s₀) (h₁ : 0 < f₁ s₀) (hκ : f₂ 1 - f₂ 0 < 0)
     (hout₀ : ¬ (0 ≤ f₀ 0 ∧ 0 ≤ f₁ 0 ∧ 0 ≤ f₂ 0))
@@ -139,9 +143,9 @@ private theorem exists_exit_of_neg {f₀ f₁ f₂ : 𝕜 →ᵃ[𝕜] 𝕜} {s�
       rcases (mem_uIcc.1 hs) with h | h <;> constructor <;> linarith [hs₁.1])
     simpa only [AffineMap.comp_apply, hrr] using this
 
-/-- The barycentric coordinate `f₂` of a segment crossing the open side `AB` at `s₀` is not
-constant: otherwise the segment runs along the line `AB`, outside the triangle at both ends, and
-so meets a vertex. -/
+/-- The barycentric coordinate {lean}`f₂` of a segment crossing the open side $`AB` at {lean}`s₀` is
+not constant: otherwise the segment runs along the line $`AB`, outside the triangle at both ends,
+and so meets a vertex. -/
 private theorem false_of_apply_one_sub_eq_zero {f₀ f₁ f₂ : 𝕜 →ᵃ[𝕜] 𝕜}
     (hsum : ∀ s, f₀ s + f₁ s + f₂ s = 1) {s₀ : 𝕜} (hs₀ : s₀ ∈ Ioo (0 : 𝕜) 1) (h₂ : f₂ s₀ = 0)
     (h₀ : 0 < f₀ s₀) (h₁ : 0 < f₁ s₀) (hκ : f₂ 1 - f₂ 0 = 0)
@@ -183,12 +187,12 @@ private theorem false_of_apply_one_sub_eq_zero {f₀ f₁ f₂ : 𝕜 →ᵃ[�
     field_simp
     ring
 
-/-- **A segment crossing one side of a triangle leaves it across another.** Read a segment
-`s ↦ σ s`, `s ∈ [0, 1]`, in the barycentric coordinates `f₀`, `f₁`, `f₂` of a triangle `ABC`.
-Suppose that it crosses the open side `AB` at `s₀ ∈ (0, 1)`, that its endpoints lie outside the
-triangle, and that it avoids the three vertices. Then it leaves the triangle at another parameter
-`s₁ ∈ (0, 1)`, in the open side `AC` or `CB`; it meets those two sides only there, and it runs
-inside the triangle between `s₀` and `s₁`. -/
+/-- *A segment crossing one side of a triangle leaves it across another.* Read a segment
+$`s \mapsto \sigma s`, $`s \in [0, 1]`, in the barycentric coordinates {lean}`f₀`, {lean}`f₁`,
+{lean}`f₂` of a triangle $`ABC`. Suppose that it crosses the open side $`AB` at $`s_0 \in (0, 1)`,
+that its endpoints lie outside the triangle, and that it avoids the three vertices. Then it leaves
+the triangle at another parameter $`s_1 \in (0, 1)`, in the open side $`AC` or $`CB`; it meets those
+two sides only there, and it runs inside the triangle between {lean}`s₀` and $`s_1`. -/
 theorem exists_triangle_exit {f₀ f₁ f₂ : 𝕜 →ᵃ[𝕜] 𝕜} (hsum : ∀ s, f₀ s + f₁ s + f₂ s = 1)
     {s₀ : 𝕜} (hs₀ : s₀ ∈ Ioo (0 : 𝕜) 1) (h₂ : f₂ s₀ = 0) (h₀ : 0 < f₀ s₀) (h₁ : 0 < f₁ s₀)
     (hout : ∀ s ∈ ({0, 1} : Set 𝕜), ¬ (0 ≤ f₀ s ∧ 0 ≤ f₁ s ∧ 0 ≤ f₂ s))

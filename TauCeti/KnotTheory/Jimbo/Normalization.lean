@@ -8,33 +8,37 @@ module
 public import TauCeti.KnotTheory.Jimbo.Stabilization
 public import TauCeti.KnotTheory.Markov.Basic
 import TauCeti.KnotTheory.Markov.Skein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Writhe normalization of the Jimbo trace
 
-Multiplying the weighted trace of a braid of exponent sum `e` by `(q ^ N) ^ (-e)`
-cancels both Markov stabilization factors. The result is constant on ordinary
-unframed Markov equivalence, on the existing braid presentation `MarkovBraid`.
+Multiplying the weighted trace of a braid of exponent sum $`e` by $`(q^N)^{-e}` cancels both Markov
+stabilization factors. The result is constant on ordinary unframed Markov equivalence, on the
+existing braid presentation {forward_lean (ns := TauCeti.MarkovBraid)}`MarkovBraid`.
 
-This is the `sl_N` specialization of the enhanced braid-trace construction of
-HOMFLY. Our normalization assigns the quantum dimension `∑ a, jimboWeight q a`
-to the one-strand unknot, rather than one. The normalized trace satisfies the
-oriented HOMFLY skein relation with `a = q ^ N` and `z = q - q⁻¹`.
-No invertibility of that sum is assumed, so the construction works over arbitrary
-commutative rings and at `q = 1`. Moreover, the normalized trace of every braid closure is
-divisible by the quantum dimension (`MarkovBraid.sum_jimboWeight_dvd_jimboTrace`).
+This is the $`sl_N` specialization of the enhanced braid-trace construction of HOMFLY. Our
+normalization assigns the quantum dimension $`\sum_a \operatorname{jimboWeight}(q, a)` to the
+one-strand unknot, rather than one. The normalized trace satisfies the oriented HOMFLY skein
+relation with $`a = q^N` and $`z = q - q^{-1}`. No invertibility of that sum is assumed, so the
+construction works over arbitrary commutative rings and at $`q = 1`. Moreover, the normalized trace
+of every braid closure is divisible by the quantum dimension
+({forward (full := TauCeti.MarkovBraid.sum_jimboWeight_dvd_jimboTrace)}`MarkovBraid.sum_jimboWeight_dvd_jimboTrace`).
 No geometric-to-diagram or Markov classification theorem is asserted here.
 
 ## References
 
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math.
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math.
   92 (1988), 527–553 (writhe normalization of enhanced braid traces).
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388.
 
 The normalization and Markov-equivalence induction follow the existing
-`MarkovBraid.jonesTrace` construction in `TauCeti.KnotTheory.TemperleyLieb`, with
-the Jimbo stabilization factors in place of the Jones factors.
+{name (scope := "TauCeti.KnotTheory.TemperleyLieb")}`TauCeti.MarkovBraid.jonesTrace` construction in
+{module -checked}`TauCeti.KnotTheory.TemperleyLieb`, with the Jimbo stabilization factors in place
+of the Jones factors.
 -/
 
 public section
@@ -47,7 +51,7 @@ variable {R : Type*} [CommRing R] {N n : ℕ}
 
 namespace MarkovBraid
 
-/-- The writhe-normalized Jimbo trace with `N` colours. Its one-strand unknot value
+/-- The writhe-normalized Jimbo trace with {lean}`N` colours. Its one-strand unknot value
 is the quantum dimension, with no division by that value. -/
 noncomputable def jimboTrace (β : MarkovBraid) (q : Rˣ) : R :=
   ↑((q ^ N) ^ (-Multiplicative.toAdd (ArtinGroup.exponentSum _ β.braid))) *
@@ -88,8 +92,8 @@ theorem jimboTrace_stabilizeInv (q : Rˣ) (b : BraidGroup (n + 1)) :
     neg_add, neg_neg, zpow_add, zpow_one, Units.val_mul, inv_pow]
   rw [mul_assoc _ _ (_ * _), ← mul_assoc _ (↑((q ^ N)⁻¹) : R), Units.mul_inv, one_mul]
 
-/-- The identity braid on `n + 1` strands has normalized trace equal to the
-`(n + 1)`-st power of the quantum dimension. In particular the unknot value is
+/-- The identity braid on $`n + 1` strands has normalized trace equal to the
+$`(n + 1)`-st power of the quantum dimension. In particular the unknot value is
 that dimension itself. -/
 @[simp]
 theorem jimboTrace_one (q : Rˣ) :
@@ -107,7 +111,7 @@ theorem jimboTrace_strandIncl (q : Rˣ) (b : BraidGroup (n + 1)) :
   ring
 
 /-- The writhe-normalized Jimbo trace satisfies the oriented HOMFLY skein relation
-with `a = q ^ N` and `z = q - q⁻¹`, in any braid context. -/
+with $`a = q^N` and $`z = q - q^{-1}`, in any braid context. -/
 theorem jimboTrace_skein (q : Rˣ) (b c : BraidGroup (n + 1)) (i : Fin n) :
     ↑(q ^ N) * jimboTrace (N := N) ⟨n, b * BraidGroup.sigma (n := n + 1) i * c⟩ q -
         ↑((q⁻¹) ^ N) * jimboTrace (N := N) ⟨n, b * (BraidGroup.sigma (n := n + 1) i)⁻¹ * c⟩ q =
@@ -144,7 +148,7 @@ theorem MarkovEquiv.jimboTrace_eq {β γ : MarkovBraid} (h : MarkovEquiv β γ) 
 namespace MarkovBraid
 
 /-- Ring homomorphisms commute with the writhe-normalized Jimbo trace, mapping the parameter unit
-along `Units.map`. -/
+along {name}`Units.map`. -/
 @[simp]
 theorem map_jimboTrace {S : Type*} [CommRing S] (β : MarkovBraid)
     (f : R →+* S) (q : Rˣ) :
@@ -171,8 +175,8 @@ theorem map_jimboTrace {S : Type*} [CommRing S] (β : MarkovBraid)
     simp [smul_eq_mul]
   · simp [hsum]
 
-/-- Over any commutative ring `R` and at any unit parameter `q : Rˣ`, the writhe-normalized
-`N`-colour Jimbo trace is divisible by the quantum dimension `[N]_q`. -/
+/-- Over any commutative ring {lean}`R` and at any unit parameter $`q : R^x`, the writhe-normalized
+{lean}`N`-colour Jimbo trace is divisible by the quantum dimension $`[N]_q`. -/
 theorem sum_jimboWeight_dvd_jimboTrace (β : MarkovBraid) (q : Rˣ) :
     (∑ a : Fin N, jimboWeight q a) ∣ β.jimboTrace (N := N) q := by
   rw [jimboTrace_def]

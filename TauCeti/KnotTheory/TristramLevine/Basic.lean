@@ -8,61 +8,69 @@ module
 public import TauCeti.Analysis.Matrix.Hermitian.Signature.Basic
 public import TauCeti.KnotTheory.Signature
 import TauCeti.LinearAlgebra.Matrix.OfReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tristram--Levine signature of a Seifert matrix
 
-For a Seifert matrix `V` and a parameter `ω` on the unit circle, the *Tristram--Levine form* is
-the Hermitian matrix `(1 - ω) V + (1 - conj ω) Vᵀ` over `ℂ`, and the *Tristram--Levine signature*
-`σ_ω(V)` is its signature. It is a one-parameter extension of the classical (Murasugi)
-signature, recovered at `ω = -1`
-(`TauCeti.KnotTheory.tristramLevineSignature_neg_one`), and the family is not constant: for the
-trefoil the value changes from `-2` at `ω = -1` to `0` at the unit-circle point `(3 + 4i)/5`,
-both computed below.
+For a Seifert matrix $`V` and a parameter $`\omega` on the unit circle, the _Tristram--Levine form_
+is the Hermitian matrix $`(1 - \omega)(V) + (1 - \operatorname{conj}(\omega))(V^T)` over
+$`\mathbb{C}`, and the _Tristram--Levine signature_ $`\sigma_{\omega}(V)` is its signature. It is a
+one-parameter extension of the classical (Murasugi) signature, recovered at $`\omega = -1`
+({forward}`TauCeti.KnotTheory.tristramLevineSignature_neg_one`), and the family is not constant: for
+the trefoil the value changes from $`-2` at $`\omega = -1` to $`0` at the unit-circle point
+$`(3 + 4i)/5`, both computed below.
 
-The form is Hermitian for every `ω : ℂ`, so no hypothesis on `ω` is imposed here. This file
-constructs an invariant of a chosen Seifert matrix and proves congruence invariance.
-The enlargement identities are proved in `TristramLevine.Enlargement`; the passage to knots
-and knot concordance is separate. Classically, the ordinary signature at
-unit-circle parameters away from the relevant Alexander-polynomial roots is a knot-concordance
-invariant; values at roots require an additional convention such as the averaged signature. The
-value at `ω = 1` is `0` for every `V`.
+The form is Hermitian for every $`\omega : \mathbb{C}`, so no hypothesis on $`\omega` is imposed
+here. This file constructs an invariant of a chosen Seifert matrix and proves congruence invariance.
+The enlargement identities are proved in
+{module -checked}`TauCeti.KnotTheory.TristramLevine.Enlargement`; the passage to knots and knot
+concordance is separate. Classically, the ordinary signature at unit-circle parameters away from the
+relevant Alexander-polynomial roots is a knot-concordance invariant; values at roots require an
+additional convention such as the averaged signature. The value at $`\omega = 1` is $`0` for every
+$`V`.
 
-Congruence `V ↦ P * V * Pᵀ` by a matrix with unit determinant — over `ℤ` a change of basis of
-the first homology of the Seifert surface — leaves `σ_ω` unchanged
-(`TauCeti.KnotTheory.tristramLevineSignature_congr`). Invariance under the two enlargements
-`TauCeti.KnotTheory.enlargeColumn` and `TauCeti.KnotTheory.enlargeRow` is proved in
-`TristramLevine.Enlargement`.
+Congruence $`V \mapsto P \cdot V \cdot P^T` by a matrix with unit determinant — over $`\mathbb{Z}` a
+change of basis of the first homology of the Seifert surface — leaves $`\sigma_{\omega}` unchanged
+({forward}`TauCeti.KnotTheory.tristramLevineSignature_congr`). Invariance under the two enlargements
+{name}`TauCeti.KnotTheory.enlargeColumn` and {name}`TauCeti.KnotTheory.enlargeRow` is proved in
+the companion file TristramLevine.Enlargement.
 
 ## Main definitions
 
-* `TauCeti.KnotTheory.tristramLevineForm`: the Hermitian form `(1 - ω) V + (1 - conj ω) Vᵀ`.
-* `TauCeti.KnotTheory.tristramLevineSignature`: its signature.
+* {forward}`TauCeti.KnotTheory.tristramLevineForm`: the Hermitian form
+  $`(1 - \omega)(V) + (1 - \operatorname{conj}(\omega))(V^T)`.
+* {forward}`TauCeti.KnotTheory.tristramLevineSignature`: its signature.
 
 ## Main results
 
-* `TauCeti.KnotTheory.isHermitian_tristramLevineForm`: the form is Hermitian.
-* `TauCeti.KnotTheory.tristramLevineSignature_neg_one`: at `ω = -1` the classical signature.
-* `TauCeti.KnotTheory.tristramLevineSignature_one`: at `ω = 1` the signature vanishes.
-* `TauCeti.KnotTheory.tristramLevineSignature_congr`: invariance under congruence.
-* `TauCeti.KnotTheory.tristramLevineSignature_conj`: `ω` and `conj ω` give the same signature.
-* `TauCeti.KnotTheory.tristramLevineSignature_neg_transpose`: the mirror image, whose Seifert
-  matrix is `-Vᵀ`, has the negated signature.
-* `TauCeti.KnotTheory.tristramLevineSignature_neg`: so does the reverse mirror image, whose
-  Seifert matrix is `-V`.
-* `TauCeti.KnotTheory.tristramLevineSignature_fromBlocks_zero`: additivity along a block
+* {forward}`TauCeti.KnotTheory.isHermitian_tristramLevineForm`: the form is Hermitian.
+* {forward}`TauCeti.KnotTheory.tristramLevineSignature_neg_one`: at $`\omega = -1` the classical
+  signature.
+* {forward}`TauCeti.KnotTheory.tristramLevineSignature_one`: at $`\omega = 1` the signature
+  vanishes.
+* {forward}`TauCeti.KnotTheory.tristramLevineSignature_congr`: invariance under congruence.
+* {forward}`TauCeti.KnotTheory.tristramLevineSignature_conj`: $`\omega` and
+  $`\operatorname{conj}(\omega)` give the same signature.
+* {forward}`TauCeti.KnotTheory.tristramLevineSignature_neg_transpose`: the mirror image, whose
+  Seifert matrix is $`-V^T`, has the negated signature.
+* {forward}`TauCeti.KnotTheory.tristramLevineSignature_neg`: so does the reverse mirror image, whose
+  Seifert matrix is $`-V`.
+* {forward}`TauCeti.KnotTheory.tristramLevineSignature_fromBlocks_zero`: additivity along a block
   diagonal.
-* `TauCeti.KnotTheory.exists_tristramLevineSignature_trefoilSeifertMatrix_ne`: the trefoil's
-  signature is not constant on the unit circle.
+* {forward}`TauCeti.KnotTheory.exists_tristramLevineSignature_trefoilSeifertMatrix_ne`: the
+  trefoil's signature is not constant on the unit circle.
 
 ## References
 
-* A. G. Tristram, *Some cobordism invariants for links*, Proc. Cambridge Philos. Soc. 66
+* A. G. Tristram, _Some cobordism invariants for links_, Proc. Cambridge Philos. Soc. 66
   (1969), 251--264.
-* J. Levine, *Invariants of knot cobordism*, Invent. Math. 8 (1969), 98--110.
-* C. Livingston, *A survey of classical knot concordance*, in *Handbook of Knot Theory* (2005),
+* J. Levine, _Invariants of knot cobordism_, Invent. Math. 8 (1969), 98--110.
+* C. Livingston, _A survey of classical knot concordance_, in _Handbook of Knot Theory_ (2005),
   for the conventions used here.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 8.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 8.
 -/
 
 public section
@@ -74,8 +82,8 @@ namespace TauCeti.KnotTheory
 
 variable {ι : Type*}
 
-/-- The Tristram--Levine form of a Seifert matrix `V` at `ω`, the Hermitian matrix
-`(1 - ω) V + (1 - conj ω) Vᵀ` over `ℂ`. -/
+/-- The Tristram--Levine form of a Seifert matrix {lean}`V` at {lean}`ω`, the Hermitian matrix
+$`(1 - \omega)(V) + (1 - \operatorname{conj}(\omega))(V^T)` over $`\mathbb{C}`. -/
 def tristramLevineForm (V : Matrix ι ι ℝ) (ω : ℂ) : Matrix ι ι ℂ :=
   (1 - ω) • V.map ((↑) : ℝ → ℂ) + (1 - conj ω) • (Vᵀ).map ((↑) : ℝ → ℂ)
 
@@ -84,8 +92,8 @@ theorem tristramLevineForm_apply (V : Matrix ι ι ℝ) (ω : ℂ) (i j : ι) :
     tristramLevineForm V ω i j = (1 - ω) * V i j + (1 - conj ω) * V j i := by
   simp [tristramLevineForm]
 
-/-- **The Tristram--Levine form is Hermitian**, for every `ω`: conjugating an entry exchanges
-the roles of `ω` and `conj ω`, which is what transposing `V` does. -/
+/-- *The Tristram--Levine form is Hermitian*, for every {lean}`ω`: conjugating an entry exchanges
+the roles of {lean}`ω` and {lean}`conj ω`, which is what transposing {lean}`V` does. -/
 theorem isHermitian_tristramLevineForm (V : Matrix ι ι ℝ) (ω : ℂ) :
     (tristramLevineForm V ω).IsHermitian := by
   have h : tristramLevineForm V ω =
@@ -101,12 +109,12 @@ theorem tristramLevineForm_zero_matrix (ω : ℂ) :
     tristramLevineForm (0 : Matrix ι ι ℝ) ω = 0 := by
   simp [tristramLevineForm]
 
-/-- The Tristram--Levine form vanishes at `ω = 1`. -/
+/-- The Tristram--Levine form vanishes at $`\omega = 1`. -/
 @[simp]
 theorem tristramLevineForm_one (V : Matrix ι ι ℝ) : tristramLevineForm V 1 = 0 := by
   simp [tristramLevineForm]
 
-/-- At `ω = -1` the Tristram--Levine form is twice the symmetrised Seifert matrix. -/
+/-- At $`\omega = -1` the Tristram--Levine form is twice the symmetrised Seifert matrix. -/
 @[simp]
 theorem tristramLevineForm_neg_one (V : Matrix ι ι ℝ) :
     tristramLevineForm V (-1) = ((2 : ℝ) • (V + Vᵀ)).map (algebraMap ℝ ℂ) := by
@@ -114,7 +122,7 @@ theorem tristramLevineForm_neg_one (V : Matrix ι ι ℝ) :
   simp [Matrix.transpose_apply]
   ring
 
-/-- Replacing `ω` by `conj ω` conjugates the Tristram--Levine form entrywise. -/
+/-- Replacing {lean}`ω` by {lean}`conj ω` conjugates the Tristram--Levine form entrywise. -/
 @[simp]
 theorem tristramLevineForm_conj (V : Matrix ι ι ℝ) (ω : ℂ) :
     tristramLevineForm V (conj ω) = (tristramLevineForm V ω).map (starRingEnd ℂ) := by
@@ -128,7 +136,7 @@ theorem tristramLevineForm_transpose (V : Matrix ι ι ℝ) (ω : ℂ) :
   ext i j
   simp [Matrix.transpose_apply, add_comm]
 
-/-- The Seifert matrix `-Vᵀ` of the mirror image has the negated form at the conjugate
+/-- The Seifert matrix $`-V^T` of the mirror image has the negated form at the conjugate
 parameter. -/
 theorem tristramLevineForm_neg_transpose (V : Matrix ι ι ℝ) (ω : ℂ) :
     tristramLevineForm (-Vᵀ) ω = -tristramLevineForm V (conj ω) := by
@@ -150,7 +158,7 @@ theorem tristramLevineForm_submatrix {κ : Type*} (f : κ → ι) (V : Matrix ι
   ext i j
   simp
 
-/-- Congruence of Seifert matrices becomes `*`-congruence of Tristram--Levine forms. -/
+/-- Congruence of Seifert matrices becomes $`*`-congruence of Tristram--Levine forms. -/
 theorem tristramLevineForm_congr [Fintype ι] (P V : Matrix ι ι ℝ) (ω : ℂ) :
     tristramLevineForm (P * V * Pᵀ) ω =
       P.map ((↑) : ℝ → ℂ) * tristramLevineForm V ω * (P.map ((↑) : ℝ → ℂ))ᴴ := by
@@ -174,8 +182,8 @@ section Signature
 
 variable [Fintype ι]
 
-/-- The Tristram--Levine signature of a Seifert matrix `V` at `ω`: the signature of the
-Hermitian form `(1 - ω) V + (1 - conj ω) Vᵀ`. -/
+/-- The Tristram--Levine signature of a Seifert matrix {lean}`V` at {lean}`ω`: the signature of the
+Hermitian form $`(1 - \omega)(V) + (1 - \operatorname{conj}(\omega))(V^T)`. -/
 noncomputable def tristramLevineSignature (V : Matrix ι ι ℝ) (ω : ℂ) : ℤ :=
   (isHermitian_tristramLevineForm V ω).signature
 
@@ -184,7 +192,7 @@ theorem tristramLevineSignature_def (V : Matrix ι ι ℝ) (ω : ℂ) :
     tristramLevineSignature V ω = (isHermitian_tristramLevineForm V ω).signature := by
   rw [tristramLevineSignature]
 
-/-- **The Tristram--Levine signature vanishes at `ω = 1`**, where the form itself vanishes. -/
+/-- *The Tristram--Levine signature vanishes at $`\omega = 1`*, where the form itself vanishes. -/
 @[simp]
 theorem tristramLevineSignature_one (V : Matrix ι ι ℝ) : tristramLevineSignature V 1 = 0 := by
   unfold tristramLevineSignature
@@ -198,7 +206,7 @@ theorem tristramLevineSignature_zero_matrix (ω : ℂ) :
   unfold tristramLevineSignature
   simpa only [tristramLevineForm_zero_matrix] using (Matrix.IsHermitian.signature_zero (ι := ι))
 
-/-- **At `ω = -1` the Tristram--Levine signature is the classical signature** of the Seifert
+/-- *At $`\omega = -1` the Tristram--Levine signature is the classical signature* of the Seifert
 matrix. -/
 @[simp]
 theorem tristramLevineSignature_neg_one (V : Matrix ι ι ℝ) :
@@ -211,9 +219,9 @@ theorem tristramLevineSignature_neg_one (V : Matrix ι ι ℝ) :
     Matrix.signature_smul_of_pos two_pos, Matrix.signature_add_transpose] at h
   omega
 
-/-- **Congruence invariance of the Tristram--Levine signature.** Replacing `V` by `P * V * Pᵀ`
-for a matrix `P` with unit determinant does not change it; over `ℤ` this is a change of basis of
-the first homology of the Seifert surface. -/
+/-- *Congruence invariance of the Tristram--Levine signature.* Replacing {lean}`V` by
+$`P \cdot V \cdot P^T` for a matrix {lean}`P` with unit determinant does not change it; over
+$`\mathbb{Z}` this is a change of basis of the first homology of the Seifert surface. -/
 theorem tristramLevineSignature_congr [DecidableEq ι] {P : Matrix ι ι ℝ} (hP : IsUnit P.det)
     (V : Matrix ι ι ℝ) (ω : ℂ) :
     tristramLevineSignature (P * V * Pᵀ) ω = tristramLevineSignature V ω := by
@@ -224,7 +232,7 @@ theorem tristramLevineSignature_congr [DecidableEq ι] {P : Matrix ι ι ℝ} (h
   simpa only [tristramLevineForm_congr] using
     (isHermitian_tristramLevineForm V ω).signature_congr hP'
 
-/-- **Conjugate parameters give the same Tristram--Levine signature**, so the family is
+/-- *Conjugate parameters give the same Tristram--Levine signature*, so the family is
 determined by the upper half of the unit circle. -/
 @[simp]
 theorem tristramLevineSignature_conj (V : Matrix ι ι ℝ) (ω : ℂ) :
@@ -242,8 +250,8 @@ theorem tristramLevineSignature_transpose (V : Matrix ι ι ℝ) (ω : ℂ) :
     simp only [tristramLevineForm_transpose]
   exact h.trans (tristramLevineSignature_conj V ω)
 
-/-- **The mirror image negates the Tristram--Levine signature.** The mirror of a knot has
-Seifert matrix `-Vᵀ`. -/
+/-- *The mirror image negates the Tristram--Levine signature.* The mirror of a knot has
+Seifert matrix $`-V^T`. -/
 theorem tristramLevineSignature_neg_transpose (V : Matrix ι ι ℝ) (ω : ℂ) :
     tristramLevineSignature (-Vᵀ) ω = -tristramLevineSignature V ω := by
   calc
@@ -253,21 +261,21 @@ theorem tristramLevineSignature_neg_transpose (V : Matrix ι ι ℝ) (ω : ℂ) 
         (isHermitian_tristramLevineForm V (conj ω)).signature_neg
     _ = -tristramLevineSignature V ω := by rw [tristramLevineSignature_conj]
 
-/-- **Negating a Seifert matrix negates its Tristram--Levine signature.** The reverse of the
-mirror image of a knot, its inverse in the concordance group, has Seifert matrix `-V`. -/
+/-- *Negating a Seifert matrix negates its Tristram--Levine signature.* The reverse of the
+mirror image of a knot, its inverse in the concordance group, has Seifert matrix $`-V`. -/
 @[simp]
 theorem tristramLevineSignature_neg (V : Matrix ι ι ℝ) (ω : ℂ) :
     tristramLevineSignature (-V) ω = -tristramLevineSignature V ω := by
   unfold tristramLevineSignature
   simpa only [tristramLevineForm_neg] using (isHermitian_tristramLevineForm V ω).signature_neg
 
-/-- The singular parameters of `-V` are those of `V`. -/
+/-- The singular parameters of $`-V` are those of {lean}`V`. -/
 theorem det_tristramLevineForm_neg_ne_zero_iff [DecidableEq ι] (V : Matrix ι ι ℝ) (ω : ℂ) :
     (tristramLevineForm (-V) ω).det ≠ 0 ↔ (tristramLevineForm V ω).det ≠ 0 := by
   rw [tristramLevineForm_neg, det_neg]
   simp
 
-/-- **Additivity of the Tristram--Levine signature along a block diagonal**, the Seifert matrix
+/-- *Additivity of the Tristram--Levine signature along a block diagonal*, the Seifert matrix
 of a connected sum. -/
 @[simp]
 theorem tristramLevineSignature_fromBlocks_zero {κ : Type*} [Fintype κ]
@@ -294,9 +302,9 @@ end Signature
 
 section Examples
 
-/-- **The Tristram--Levine signature of the trefoil is not constant on the unit circle.** The
-witness is the rational point `(3 + 4i)/5`, where the symmetrised form becomes indefinite and the
-signature changes from `-2` to `0`. -/
+/-- *The Tristram--Levine signature of the trefoil is not constant on the unit circle.* The
+witness is the rational point $`(3 + 4i)/5`, where the symmetrised form becomes indefinite and the
+signature changes from $`-2` to $`0`. -/
 theorem exists_tristramLevineSignature_trefoilSeifertMatrix_ne :
     ∃ ω : ℂ, ‖ω‖ = 1 ∧
       tristramLevineSignature (trefoilSeifertMatrix.map ((↑) : ℤ → ℝ)) ω ≠

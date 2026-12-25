@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
 public import Mathlib.LinearAlgebra.Projection
 import TauCeti.LinearAlgebra.AffineSpace.Span
 
+set_option doc.verso true
+
 /-!
 # Conormal forms on transverse simplices
 
@@ -19,12 +21,15 @@ two this allows a transverse triangular boundary to be ordered positively for a
 prescribed conormal orientation.
 
 The proof uses Mathlib's basis of a linearly independent span and
-`Submodule.quotientEquivOfIsCompl`, together with
-`Submodule.conormalFormsEquiv` to descend the form to the normal quotient.
+{name}`Submodule.quotientEquivOfIsCompl`, together with
+{name}`Submodule.conormalFormsEquiv` to descend the form to the normal quotient.
 
-Adapted from `Mei/Geometry/Affine/Simplex/Conormal.lean` in
+Adapted from [Mei/Geometry/Affine/Simplex/Conormal.lean][Conormal] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+commit [a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Conormal]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Affine/Simplex/Conormal.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

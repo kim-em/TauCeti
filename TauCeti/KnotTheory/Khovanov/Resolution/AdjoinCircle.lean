@@ -9,65 +9,80 @@ public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
 public import TauCeti.KnotTheory.Khovanov.DisjointUnion
 public import TauCeti.KnotTheory.Khovanov.Resolution.Cube
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.AdjoinCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Khovanov complex of a diagram with an adjoined circle
 
-Adjoining a crossing-free circle `O` to a planar PD-code `D` tensors its unnormalized Khovanov
-complex with the circle module `V = R·1 ⊕ R·X`, where `1` has quantum degree `1` and `X` has
-quantum degree `-1`. In quantum degree `j` this is the splitting
+Adjoining a crossing-free circle $`O` to a planar PD-code $`D` tensors its unnormalized Khovanov
+complex with the circle module $`V = R\cdot1 \oplus R\cdot X`, where $`1` has quantum degree $`1`
+and $`X` has quantum degree $`-1`. In quantum degree $`j` this is the splitting
 
-`⟦D ⊔ O⟧ʲ ≅ ⟦D⟧ʲ⁻¹ ⊞ ⟦D⟧ʲ⁺¹`
+$`[\![D \sqcup O]\!]^{j} \cong [\![D]\!]^{j-1} \boxplus [\![D]\!]^{j+1}`
 
-(`TauCeti.PDCode.khovanovBracketAdjoinCircleIso`), the first summand carrying the label `1` on
-the adjoined circle and the second the label `X`.
+({forward}`TauCeti.PDCode.khovanovBracketAdjoinCircleIso`), the first summand carrying the label
+$`1` on the adjoined circle and the second the label $`X`.
 
-In every smoothing the circles of `D.adjoinCircle` are those of `D` and the adjoined one
-(`TauCeti.PDCode.adjoinCircleResolvedCircleEquiv`), which meets no crossing. So every saddle of
-`D.adjoinCircle` is the saddle of `D` tensored with the identity on the adjoined circle
-(`TauCeti.PDCode.reindex_adjoinCircleResolvedCircleEquiv_resolutionEdgeMap_tmulEquiv`). Hence
-inserting the adjoined circle with a fixed label (`TauCeti.PDCode.adjoinCircleInsert`, from
-`TauCeti.Khovanov.insertCircle`) and reading off the coefficient of a label on it
-(`TauCeti.PDCode.adjoinCircleDelete`, from `TauCeti.Khovanov.deleteCircle`) commute with all
-saddles. Both shift the quantum degree by `±1`, so `TauCeti.PDCode.resolutionCubeHom` makes them
-maps of cubes of resolutions, `TauCeti.PDCode.adjoinCircleCubeInsert` and
-`TauCeti.PDCode.adjoinCircleCubeDelete`.
-For the label `1`, insertion is the birth of a circle; for the label `X`, deletion is its death.
-These maps exhibit the cube of `D.adjoinCircle` as a biproduct of two shifted copies of the cube of
-`D`, and totalization turns this into the splitting of complexes.
+In every smoothing the circles of $`D \sqcup O` ({name}`TauCeti.PDCode.adjoinCircle` applied to
+$`D`) are those of $`D` and the adjoined one
+({name}`TauCeti.PDCode.adjoinCircleResolvedCircleEquiv`), which meets no crossing. So every saddle
+of $`D \sqcup O` is the saddle of $`D` tensored with the identity on the adjoined circle
+({forward}`TauCeti.PDCode.reindex_adjoinCircleResolvedCircleEquiv_resolutionEdgeMap_tmulEquiv`).
+Hence inserting the adjoined circle with a fixed label
+({forward}`TauCeti.PDCode.adjoinCircleInsert`, from {name}`TauCeti.Khovanov.insertCircle`) and
+reading off the coefficient of a label on it ({forward}`TauCeti.PDCode.adjoinCircleDelete`, from
+{name}`TauCeti.Khovanov.deleteCircle`) commute with all saddles. Both shift the quantum degree by
+$`\pm1`, so {name}`TauCeti.PDCode.resolutionCubeHom` makes them maps of cubes of resolutions,
+{forward}`TauCeti.PDCode.adjoinCircleCubeInsert` and
+{forward}`TauCeti.PDCode.adjoinCircleCubeDelete`. For the label $`1`, insertion is the birth of a
+circle; for the label $`X`, deletion is its death. These maps exhibit the cube of $`D \sqcup O`
+as a biproduct of two shifted copies of the cube of $`D`, and totalization turns this into the
+splitting of complexes.
 
 This is the algebra behind the first Reidemeister move: one of the two resolutions of the crossing
-of a kink is `D` with an adjoined circle.
+of a kink is $`D` with an adjoined circle.
 
 ## Main definitions
 
-All in the namespace `TauCeti.PDCode`:
+All in the namespace {name}`TauCeti.PDCode`:
 
-* `adjoinCircleInsert D R s b`, `adjoinCircleDelete D R s b`: inserting the adjoined circle with
-  the label `b`, and reading off the coefficient of the label `b` on it, on the circle tensors of
-  the smoothings `s` of `D` and of `D.adjoinCircle`.
-* `adjoinCircleCubeInsert D hD R b hj`: inserting the adjoined circle labelled `b`, a map of cubes
-  from the cube of `D` in quantum degree `j'` to that of `D.adjoinCircle` in quantum degree
-  `j = j' ± 1`.
-* `adjoinCircleCubeDelete D hD R b hj`: the coefficient of the label `b` on the adjoined circle,
-  a map of cubes in the opposite direction.
-* `khovanovBracketAdjoinCircleIso D hD R j`: the splitting `⟦D ⊔ O⟧ʲ ≅ ⟦D⟧ʲ⁻¹ ⊞ ⟦D⟧ʲ⁺¹`.
+* {forward}`TauCeti.PDCode.adjoinCircleInsert` applied to $`D`, $`R`, $`s`, $`b`,
+  {forward}`TauCeti.PDCode.adjoinCircleDelete` applied to $`D`, $`R`, $`s`, $`b`: inserting the
+  adjoined circle with the label $`b`, and reading off the coefficient of the label $`b` on it, on
+  the circle tensors of the smoothings $`s` of $`D` and of $`D \sqcup O`.
+* {forward}`TauCeti.PDCode.adjoinCircleCubeInsert` applied to $`D`, the planarity proof hD, $`R`,
+  $`b` and the degree proof hj: inserting the adjoined circle labelled $`b`, a map of cubes from the
+  cube of $`D` in quantum degree $`j'` to that of $`D \sqcup O` in quantum degree
+  $`j = j' \pm 1`.
+* {forward}`TauCeti.PDCode.adjoinCircleCubeDelete` applied to $`D`, the planarity proof hD, $`R`,
+  $`b` and the degree proof hj: the coefficient of the label $`b` on the adjoined circle, a map of
+  cubes in the opposite direction.
+* {forward}`TauCeti.PDCode.khovanovBracketAdjoinCircleIso` applied to $`D`, the planarity proof hD,
+  $`R` and $`j`: the splitting
+  $`[\![D \sqcup O]\!]^{j} \cong [\![D]\!]^{j-1} \boxplus [\![D]\!]^{j+1}`.
 
 ## Main results
 
-* `reindex_adjoinCircleResolvedCircleEquiv_resolutionEdgeMap_tmulEquiv`: the saddles of
-  `D.adjoinCircle` are those of `D`, tensored with the identity on the adjoined circle.
-* `resolutionEdgeMap_adjoinCircleInsert`, `adjoinCircleDelete_resolutionEdgeMap`: inserting and
-  deleting the adjoined circle commute with the saddles.
-* `isHomogeneous_adjoinCircleInsert`, `isHomogeneous_adjoinCircleDelete`: their quantum degrees.
-* `adjoinCircleCubeInsert_comp_adjoinCircleCubeDelete`,
-  `adjoinCircleCubeInsert_comp_adjoinCircleCubeDelete_of_ne`,
-  `adjoinCircleCubeDelete_comp_adjoinCircleCubeInsert_add`: the biproduct relations.
+* {forward (full := TauCeti.PDCode.reindex_adjoinCircleResolvedCircleEquiv_resolutionEdgeMap_tmulEquiv)}`reindex_adjoinCircleResolvedCircleEquiv_resolutionEdgeMap_tmulEquiv`:
+  the saddles of $`D \sqcup O` are those of $`D`, tensored with the identity on the adjoined
+  circle.
+* {forward (full := TauCeti.PDCode.resolutionEdgeMap_adjoinCircleInsert)}`resolutionEdgeMap_adjoinCircleInsert`,
+  {forward (full := TauCeti.PDCode.adjoinCircleDelete_resolutionEdgeMap)}`adjoinCircleDelete_resolutionEdgeMap`:
+  inserting and deleting the adjoined circle commute with the saddles.
+* {forward (full := TauCeti.PDCode.isHomogeneous_adjoinCircleInsert)}`isHomogeneous_adjoinCircleInsert`,
+  {forward (full := TauCeti.PDCode.isHomogeneous_adjoinCircleDelete)}`isHomogeneous_adjoinCircleDelete`:
+  their quantum degrees.
+* {forward (full := TauCeti.PDCode.adjoinCircleCubeInsert_comp_adjoinCircleCubeDelete)}`adjoinCircleCubeInsert_comp_adjoinCircleCubeDelete`,
+  {forward (full := TauCeti.PDCode.adjoinCircleCubeInsert_comp_adjoinCircleCubeDelete_of_ne)}`adjoinCircleCubeInsert_comp_adjoinCircleCubeDelete_of_ne`,
+  {forward (full := TauCeti.PDCode.adjoinCircleCubeDelete_comp_adjoinCircleCubeInsert_add)}`adjoinCircleCubeDelete_comp_adjoinCircleCubeInsert_add`:
+  the biproduct relations.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §5.2.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §5.2.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §3.5.
 -/
 
@@ -90,16 +105,17 @@ section InsertDelete
 
 variable (R : Type u) [CommSemiring R]
 
-/-- Inserting the adjoined circle of `D.adjoinCircle` smoothed by `s`, labelled `b`: the circle
-tensor of `D` smoothed by `s` maps to that of `D.adjoinCircle` by `x ↦ x ⊗ v_b`. -/
+/-- Inserting the adjoined circle of {lean}`D.adjoinCircle` smoothed by {lean}`s`, labelled
+{lean}`b`: the circle tensor of {lean}`D` smoothed by {lean}`s` maps to that of
+{lean}`D.adjoinCircle` by $`x \mapsto x \otimes v_b`. -/
 def adjoinCircleInsert (s : Fin n → Bool) (b : Bool) :
     Khovanov.CircleTensor R (D.ResolvedCircle s) →ₗ[R]
       Khovanov.CircleTensor R (D.adjoinCircle.ResolvedCircle s) :=
   (reindex R (fun _ ↦ R[ε]) (D.adjoinCircleResolvedCircleEquiv s)).symm.toLinearMap ∘ₗ
     Khovanov.insertCircle R b
 
-/-- Inserting the adjoined circle is `TauCeti.Khovanov.insertCircle` through the identification
-of the circles. -/
+/-- Inserting the adjoined circle is {name}`TauCeti.Khovanov.insertCircle` through the
+identification of the circles. -/
 theorem adjoinCircleInsert_apply (s : Fin n → Bool) (b : Bool)
     (x : Khovanov.CircleTensor R (D.ResolvedCircle s)) :
     D.adjoinCircleInsert R s b x =
@@ -107,15 +123,16 @@ theorem adjoinCircleInsert_apply (s : Fin n → Bool) (b : Bool)
         (Khovanov.insertCircle R b x) :=
   (rfl)
 
-/-- Reading off the coefficient of the label `b` on the adjoined circle of `D.adjoinCircle`
-smoothed by `s`, a map to the circle tensor of `D` smoothed by `s`. -/
+/-- Reading off the coefficient of the label {lean}`b` on the adjoined circle of
+{lean}`D.adjoinCircle` smoothed by {lean}`s`, a map to the circle tensor of {lean}`D` smoothed by
+{lean}`s`. -/
 def adjoinCircleDelete (s : Fin n → Bool) (b : Bool) :
     Khovanov.CircleTensor R (D.adjoinCircle.ResolvedCircle s) →ₗ[R]
       Khovanov.CircleTensor R (D.ResolvedCircle s) :=
   Khovanov.deleteCircle R b ∘ₗ
     (reindex R (fun _ ↦ R[ε]) (D.adjoinCircleResolvedCircleEquiv s)).toLinearMap
 
-/-- Deleting the adjoined circle is `TauCeti.Khovanov.deleteCircle` through the identification
+/-- Deleting the adjoined circle is {name}`TauCeti.Khovanov.deleteCircle` through the identification
 of the circles. -/
 theorem adjoinCircleDelete_apply (s : Fin n → Bool) (b : Bool)
     (z : Khovanov.CircleTensor R (D.adjoinCircle.ResolvedCircle s)) :
@@ -124,8 +141,8 @@ theorem adjoinCircleDelete_apply (s : Fin n → Bool) (b : Bool)
         (reindex R (fun _ ↦ R[ε]) (D.adjoinCircleResolvedCircleEquiv s) z) :=
   (rfl)
 
-/-- Deleting the adjoined circle just inserted with the label `b'` returns the tensor for the
-label `b'` and gives zero for the other label. -/
+/-- Deleting the adjoined circle just inserted with the label {lean}`b'` returns the tensor for the
+label {lean}`b'` and gives zero for the other label. -/
 @[simp]
 theorem adjoinCircleDelete_adjoinCircleInsert (s : Fin n → Bool) (b b' : Bool)
     (x : Khovanov.CircleTensor R (D.ResolvedCircle s)) :
@@ -133,8 +150,8 @@ theorem adjoinCircleDelete_adjoinCircleInsert (s : Fin n → Bool) (b b' : Bool)
   rw [adjoinCircleDelete_apply, adjoinCircleInsert_apply, LinearEquiv.apply_symm_apply,
     Khovanov.deleteCircle_insertCircle]
 
-/-- Every tensor of `D.adjoinCircle` is the sum of its parts with the adjoined circle labelled
-`1` and `X`. -/
+/-- Every tensor of {lean}`D.adjoinCircle` is the sum of its parts with the adjoined circle labelled
+$`1` and $`X`. -/
 theorem adjoinCircleInsert_adjoinCircleDelete_add_adjoinCircleInsert_adjoinCircleDelete
     (s : Fin n → Bool) (z : Khovanov.CircleTensor R (D.adjoinCircle.ResolvedCircle s)) :
     D.adjoinCircleInsert R s false (D.adjoinCircleDelete R s false z) +
@@ -153,10 +170,10 @@ section Saddle
 variable {s t : Fin n → Bool} {c : Fin n} (hst : ∀ j, j ≠ c → s j = t j) (hc : s c ≠ t c)
   (R : Type u) [CommSemiring R]
 
-/-- **The adjoined circle is untouched by every saddle.** Through the identification of the
-circles of `D.adjoinCircle` with those of `D` and the adjoined circle, a saddle of
-`D.adjoinCircle` acts as the saddle of `D` on the circles of `D` and as the identity on the
-adjoined circle. -/
+/-- *The adjoined circle is untouched by every saddle.* Through the identification of the circles of
+{lean}`D.adjoinCircle` with those of {lean}`D` and the adjoined circle, a saddle of
+{lean}`D.adjoinCircle` acts as the saddle of {lean}`D` on the circles of {lean}`D` and as the
+identity on the adjoined circle. -/
 theorem reindex_adjoinCircleResolvedCircleEquiv_resolutionEdgeMap_tmulEquiv
     (h : #(D.circlesAt s c) = 2 ∨ #(D.circlesAt t c) = 2)
     (h' : #(D.adjoinCircle.circlesAt s c) = 2 ∨ #(D.adjoinCircle.circlesAt t c) = 2)
@@ -227,8 +244,8 @@ section Cube
 
 variable (hD : D.IsPlanar) (R : Type u) [CommRing R] {j j' : ℤ}
 
-/-- Inserting the adjoined circle labelled `1` raises the quantum degree by one, and inserting it
-labelled `X` lowers it by one. -/
+/-- Inserting the adjoined circle labelled $`1` raises the quantum degree by one, and inserting it
+labelled $`X` lowers it by one. -/
 theorem isHomogeneous_adjoinCircleInsert (s : Fin n → Bool) (b : Bool) :
     LinearMap.IsHomogeneous (D.adjoinCircleInsert R s b)
       (Khovanov.circleQuantumGrading R (D.ResolvedCircle s)).piece
@@ -238,8 +255,8 @@ theorem isHomogeneous_adjoinCircleInsert (s : Fin n → Bool) (b : Bool) :
   simpa only [add_zero] using
     (Khovanov.isHomogeneous_reindex (R := R) _).comp (Khovanov.isHomogeneous_insertCircle R b)
 
-/-- Reading off the coefficient of `1` on the adjoined circle lowers the quantum degree by one,
-and reading off the coefficient of `X` raises it by one. -/
+/-- Reading off the coefficient of $`1` on the adjoined circle lowers the quantum degree by one,
+and reading off the coefficient of $`X` raises it by one. -/
 theorem isHomogeneous_adjoinCircleDelete (s : Fin n → Bool) (b : Bool) :
     LinearMap.IsHomogeneous (D.adjoinCircleDelete R s b)
       (Khovanov.circleQuantumGrading R (D.adjoinCircle.ResolvedCircle s)).piece
@@ -249,11 +266,11 @@ theorem isHomogeneous_adjoinCircleDelete (s : Fin n → Bool) (b : Bool) :
   simpa only [zero_add] using
     (Khovanov.isHomogeneous_deleteCircle R b).comp (Khovanov.isHomogeneous_reindex (R := R) _)
 
-/-- **Inserting the adjoined circle as a map of cubes.** On the vertex `S` it tensors with the
-label `b` on the adjoined circle: for `b = false` it is the birth of the circle labelled `1`,
-from the cube of `D` in quantum degree `j' = j - 1` to that of `D.adjoinCircle` in quantum degree
-`j`, and for `b = true` it inserts the circle labelled `X`, with `j' = j + 1`. It is a map of
-cubes because the adjoined circle is untouched by every saddle. -/
+/-- *Inserting the adjoined circle as a map of cubes.* On the vertex $`S` it tensors with the label
+{lean}`b` on the adjoined circle: for {lean}`b = false` it is the birth of the circle labelled $`1`,
+from the cube of {lean}`D` in quantum degree $`j' = j - 1` to that of {lean}`D.adjoinCircle` in
+quantum degree {lean}`j`, and for {lean}`b = true` it inserts the circle labelled $`X`, with
+$`j' = j + 1`. It is a map of cubes because the adjoined circle is untouched by every saddle. -/
 def adjoinCircleCubeInsert (b : Bool) (hj : j = j' + bif b then -1 else 1) :
     D.resolutionCube hD R j' ⟶
       D.adjoinCircle.resolutionCube (D.isPlanar_adjoinCircle_iff.2 hD) R j :=
@@ -261,7 +278,8 @@ def adjoinCircleCubeInsert (b : Bool) (hj : j = j' + bif b then -1 else 1) :
     (fun s ↦ D.isHomogeneous_adjoinCircleInsert R s b)
     (fun _ _ _ hst hc h h' x ↦ D.resolutionEdgeMap_adjoinCircleInsert hst hc R h h' b x) hj
 
-/-- On the vertex `S`, inserting the adjoined circle tensors with the label `b` on it. -/
+/-- On the vertex {lean}`S`, inserting the adjoined circle tensors with the label {lean}`b` on it.
+-/
 @[reassoc]
 theorem adjoinCircleCubeInsert_app_comp_resolutionCubeι (b : Bool)
     (hj : j = j' + bif b then -1 else 1) (S : Finset (Fin n)) :
@@ -270,10 +288,11 @@ theorem adjoinCircleCubeInsert_app_comp_resolutionCubeι (b : Bool)
       D.resolutionCubeι hD R j' S ≫ ModuleCat.ofHom (D.adjoinCircleInsert R (cubeState S) b) :=
   resolutionCubeHom_app_comp_resolutionCubeι ..
 
-/-- **Deleting the adjoined circle as a map of cubes.** On the vertex `S` it reads off the
-coefficient of the label `b` on the adjoined circle: for `b = true` it is the death of the
-circle, from the cube of `D.adjoinCircle` in quantum degree `j` to that of `D` in quantum degree
-`j' = j + 1`, and for `b = false` it reads off the coefficient of `1`, with `j' = j - 1`. -/
+/-- *Deleting the adjoined circle as a map of cubes.* On the vertex $`S` it reads off the
+coefficient of the label {lean}`b` on the adjoined circle: for {lean}`b = true` it is the death of
+the circle, from the cube of {lean}`D.adjoinCircle` in quantum degree {lean}`j` to that of {lean}`D`
+in quantum degree $`j' = j + 1`, and for {lean}`b = false` it reads off the coefficient of $`1`,
+with $`j' = j - 1`. -/
 def adjoinCircleCubeDelete (b : Bool) (hj : j = j' + bif b then -1 else 1) :
     D.adjoinCircle.resolutionCube (D.isPlanar_adjoinCircle_iff.2 hD) R j ⟶
       D.resolutionCube hD R j' :=
@@ -282,8 +301,8 @@ def adjoinCircleCubeDelete (b : Bool) (hj : j = j' + bif b then -1 else 1) :
     (fun _ _ _ hst hc h h' x ↦ (D.adjoinCircleDelete_resolutionEdgeMap hst hc R h' h b x).symm)
     (by rw [hj]; ring)
 
-/-- On the vertex `S`, deleting the adjoined circle reads off the coefficient of the label `b`
-on it. -/
+/-- On the vertex {lean}`S`, deleting the adjoined circle reads off the coefficient of the label
+{lean}`b` on it. -/
 @[reassoc]
 theorem adjoinCircleCubeDelete_app_comp_resolutionCubeι (b : Bool)
     (hj : j = j' + bif b then -1 else 1) (S : Finset (Fin n)) :
@@ -316,8 +335,8 @@ theorem adjoinCircleCubeInsert_comp_adjoinCircleCubeDelete_of_ne {j'' : ℤ} {b 
   ext x
   simp [hb]
 
-/-- Every element of the cube of `D.adjoinCircle` is the sum of its parts with the adjoined
-circle labelled `1` and `X`. -/
+/-- Every element of the cube of {lean}`D.adjoinCircle` is the sum of its parts with the adjoined
+circle labelled $`1` and $`X`. -/
 theorem adjoinCircleCubeDelete_comp_adjoinCircleCubeInsert_add {j₀ j₁ : ℤ} (h₀ : j = j₀ + 1)
     (h₁ : j = j₁ - 1) :
     D.adjoinCircleCubeDelete hD R false (j := j) (j' := j₀) (by simpa using h₀) ≫
@@ -344,11 +363,11 @@ end Cube
 
 variable (hD : D.IsPlanar) (R : Type u) [CommRing R] (j : ℤ)
 
-/-- **The Khovanov complex of a diagram with an adjoined circle** is two shifted copies of the
-complex of the diagram: `⟦D ⊔ O⟧ʲ ≅ ⟦D⟧ʲ⁻¹ ⊞ ⟦D⟧ʲ⁺¹`, that is `⟦D ⊔ O⟧ ≅ ⟦D⟧ ⊗ V` with
-`V = R·1 ⊕ R·X`. Its components are the cochain maps induced by reading off the coefficients of
-the labels `1` and `X` on the adjoined circle, and its inverse inserts the adjoined circle with
-these labels. -/
+/-- *The Khovanov complex of a diagram with an adjoined circle* is two shifted copies of the complex
+of the diagram: $`[\![D \sqcup O]\!]^{j} \cong [\![D]\!]^{j-1} \boxplus [\![D]\!]^{j+1}`, that is
+$`[\![D \sqcup O]\!] \cong [\![D]\!] \otimes V` with $`V = R\cdot1 \oplus R\cdot X`. Its components
+are the cochain maps induced by reading off the coefficients of the labels $`1` and $`X` on the
+adjoined circle, and its inverse inserts the adjoined circle with these labels. -/
 def khovanovBracketAdjoinCircleIso :
     D.adjoinCircle.khovanovBracket (D.isPlanar_adjoinCircle_iff.2 hD) R j ≅
       D.khovanovBracket hD R (j - 1) ⊞ D.khovanovBracket hD R (j + 1) :=
@@ -377,8 +396,8 @@ def khovanovBracketAdjoinCircleIso :
       (eqToIso (D.khovanovBracket_apply hD R (j + 1)).symm)
 
 
-/-- The first component of `TauCeti.PDCode.khovanovBracketAdjoinCircleIso` reads off the
-coefficient of the label `1` on the adjoined circle. -/
+/-- The first component of {name}`TauCeti.PDCode.khovanovBracketAdjoinCircleIso` reads off the
+coefficient of the label $`1` on the adjoined circle. -/
 @[reassoc (attr := simp)]
 theorem khovanovBracketAdjoinCircleIso_hom_fst :
     (D.khovanovBracketAdjoinCircleIso hD R j).hom ≫ biprod.fst =
@@ -387,8 +406,8 @@ theorem khovanovBracketAdjoinCircleIso_hom_fst :
           eqToHom (D.khovanovBracket_apply hD R (j - 1)).symm := by
   simp [khovanovBracketAdjoinCircleIso]
 
-/-- The second component of `TauCeti.PDCode.khovanovBracketAdjoinCircleIso` reads off the
-coefficient of the label `X` on the adjoined circle. -/
+/-- The second component of {name}`TauCeti.PDCode.khovanovBracketAdjoinCircleIso` reads off the
+coefficient of the label $`X` on the adjoined circle. -/
 @[reassoc (attr := simp)]
 theorem khovanovBracketAdjoinCircleIso_hom_snd :
     (D.khovanovBracketAdjoinCircleIso hD R j).hom ≫ biprod.snd =
@@ -397,8 +416,8 @@ theorem khovanovBracketAdjoinCircleIso_hom_snd :
           eqToHom (D.khovanovBracket_apply hD R (j + 1)).symm := by
   simp [khovanovBracketAdjoinCircleIso]
 
-/-- On the first summand, the inverse of `TauCeti.PDCode.khovanovBracketAdjoinCircleIso` inserts
-the adjoined circle labelled `1`. -/
+/-- On the first summand, the inverse of {name}`TauCeti.PDCode.khovanovBracketAdjoinCircleIso`
+inserts the adjoined circle labelled $`1`. -/
 @[reassoc (attr := simp)]
 theorem inl_khovanovBracketAdjoinCircleIso_inv :
     biprod.inl ≫ (D.khovanovBracketAdjoinCircleIso hD R j).inv =
@@ -407,8 +426,8 @@ theorem inl_khovanovBracketAdjoinCircleIso_inv :
           eqToHom (D.adjoinCircle.khovanovBracket_apply _ R j).symm := by
   simp [khovanovBracketAdjoinCircleIso]
 
-/-- On the second summand, the inverse of `TauCeti.PDCode.khovanovBracketAdjoinCircleIso` inserts
-the adjoined circle labelled `X`. -/
+/-- On the second summand, the inverse of {name}`TauCeti.PDCode.khovanovBracketAdjoinCircleIso`
+inserts the adjoined circle labelled $`X`. -/
 @[reassoc (attr := simp)]
 theorem inr_khovanovBracketAdjoinCircleIso_inv :
     biprod.inr ≫ (D.khovanovBracketAdjoinCircleIso hD R j).inv =

@@ -8,78 +8,90 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Concordance
 public import TauCeti.KnotTheory.SmoothCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conway mutation of knots
 
-Let `K` be a knot in a three-manifold and `B` a smoothly embedded closed three-ball whose boundary
-sphere meets `K` in four points, through which `K` crosses from the inside of `B` to its outside.
-Such a sphere is a *Conway sphere* for `K`. A *Conway mutant* of `K` is obtained by cutting out the
-two-string tangle `K ∩ B` and gluing it back after one of the three half-turns of `B` that preserve
-the four boundary points. Its orientation is fixed by local agreement with `K` on an outside arc.
+Let $`K` be a knot in a three-manifold and $`B` a smoothly embedded closed three-ball whose boundary
+sphere meets $`K` in four points, through which $`K` crosses from the inside of $`B` to its outside.
+Such a sphere is a _Conway sphere_ for $`K`. A _Conway mutant_ of $`K` is obtained by cutting out
+the two-string tangle $`K \cap B` and gluing it back after one of the three half-turns of $`B` that
+preserve the four boundary points. Its orientation is fixed by local agreement with $`K` on an
+outside arc.
 
 The construction is stated on the geometric presentation of a knot, a smooth circle embedding
-`K : S¹ → M` (`TauCeti.SmoothCircleEmbedding`), with the ball given by a smooth embedding
-`e : ℝ³ → M` as the image `e (D³)` of the closed unit ball. A choice of `e`, after an isotopy of
-`K` supported near the sphere, brings every Conway sphere into the following standard position:
+$`K : S^1 \to M` ({name}`TauCeti.SmoothCircleEmbedding`), with the ball given by a smooth embedding
+$`e : \mathbb{R}^3 \to M` as the image $`e (D^3)` of the closed unit ball. A choice of $`e`, after
+an isotopy of $`K` supported near the sphere, brings every Conway sphere into the following standard
+position:
 
-* the four points are `TauCeti.conwayPoints`, the points `(±1/√2, ±1/√2, 0)` of the unit sphere;
-* the half-turns are `TauCeti.conwayHalfTurn i`, the rotations by `π` about the three coordinate
-  axes, each of which permutes the four points without fixed points;
+* the four points are {forward}`TauCeti.conwayPoints`, the points
+  $`(\pm1/\sqrt{2}, \pm1/\sqrt{2}, 0)` of the unit sphere;
+* the half-turns are {forward_lean}`TauCeti.conwayHalfTurn i`, the rotations by $`\pi` about the
+  three coordinate axes, each of which permutes the four points without fixed points;
 * near the sphere the knot is invariant under the chosen half-turn. Then rotating the tangle inside
-  `B` leaves the knot unchanged near `∂B`, so the mutated set is again a smooth curve there.
+  $`B` leaves the knot unchanged near $`\partial B`, so the mutated set is again a smooth curve
+  there.
 
-The mutated set (`TauCeti.conwayMutation`) is `(K \ B) ∪ ρ(K ∩ B)`, read through `e`. Being a
-mutant (`TauCeti.IsConwayMutant K K'`) is a relation between parametrized knots, rather than an
-operation, because the mutated set must be reparametrized as a circle: `K'` is a mutant of `K` when
-its image is the mutated set of `K` along some Conway sphere and half-turn, and when it agrees with
-`K` near some point outside the ball up to an orientation-preserving change of parameter. For a
-knot, this local agreement fixes the orientation of the mutant; the definition imposes agreement
-only near the chosen point on its outside arc.
+The mutated set ({forward}`TauCeti.conwayMutation`) is $`(K \setminus B) \cup \rho(K \cap B)`, read
+through $`e`. Being a mutant ({forward}`TauCeti.IsConwayMutant` of $`K` and $`K'`) is a relation
+between parametrized knots, rather than an operation, because the mutated set must be reparametrized
+as a circle: $`K'` is a mutant of $`K` when its image is the mutated set of $`K` along some Conway
+sphere and half-turn, and when it agrees with $`K` near some point outside the ball up to an
+orientation-preserving change of parameter. For a knot, this local agreement fixes the orientation
+of the mutant; the definition imposes agreement only near the chosen point on its outside arc.
 
-Mutation is symmetric (`TauCeti.IsConwayMutant.symm`): rotating the mutated tangle back recovers
-`K` along the same Conway sphere. It is compatible with ambient diffeomorphisms, and a knot whose
-tangle is itself invariant under the half-turn is a mutant of itself. The unknot in `S³` has Conway
-spheres in standard position for all three half-turns, so the definitions apply to actual knots.
+Mutation is symmetric ({forward}`TauCeti.IsConwayMutant.symm`): rotating the mutated tangle back
+recovers $`K` along the same Conway sphere. It is compatible with ambient diffeomorphisms, and a
+knot whose tangle is itself invariant under the half-turn is a mutant of itself. The unknot in
+$`S^3` has Conway spheres in standard position for all three half-turns, so the definitions apply to
+actual knots.
 
 Mutants share many invariants: they have the same Alexander, Jones and HOMFLY polynomials. They need
 not be concordant, however. Kirk and Livingston found infinite families of knots that are not even
 topologically concordant to their positive mutants, answering Kirby's problem 1.53.
-`TauCeti.KirkLivingstonMutationTheorem` records the resulting statement in the smooth category: some
-knot in `S³` is not smoothly concordant to some Conway mutant. It is stated, not proved.
+{forward}`TauCeti.KirkLivingstonMutationTheorem` records the resulting statement in the smooth
+category: some knot in $`S^3` is not smoothly concordant to some Conway mutant. It is stated, not
+proved.
 
 ## Main definitions
 
-* `TauCeti.conwayHalfTurn i`: the half-turn of `ℝ³` about the `i`-th coordinate axis.
-* `TauCeti.conwayPoints`: the four points `(±1/√2, ±1/√2, 0)` of the unit sphere of `ℝ³`.
-* `TauCeti.IsConwaySphere K e i`: the ball `e (D³)` meets `K` in a Conway sphere in standard
-  position for the half-turn `i`.
-* `TauCeti.conwayMutation e i S`: the set obtained from `S ⊆ M` by rotating its part inside the
-  ball `e (D³)` by the half-turn `i`.
-* `TauCeti.IsConwayMutant K K'`: `K'` is a Conway mutant of `K`.
-* `TauCeti.KirkLivingstonMutationTheorem`: some knot in `S³` is not smoothly concordant to one of
-  its Conway mutants.
+* {forward_lean}`TauCeti.conwayHalfTurn i`: the half-turn of $`\mathbb{R}^3` about the $`i`-th
+  coordinate axis.
+* {forward}`TauCeti.conwayPoints`: the four points $`(\pm1/\sqrt{2}, \pm1/\sqrt{2}, 0)` of the unit
+  sphere of $`\mathbb{R}^3`.
+* {forward}`TauCeti.IsConwaySphere` of $`K`, $`e` and $`i`: the ball $`e (D^3)` meets $`K` in a
+  Conway sphere in standard position for the half-turn $`i`.
+* {forward_lean}`TauCeti.conwayMutation e i S`: the set obtained from $`S \subseteq M` by rotating
+  its part inside the ball $`e (D^3)` by the half-turn $`i`.
+* {forward}`TauCeti.IsConwayMutant` of $`K` and $`K'`: $`K'` is a Conway mutant of $`K`.
+* {forward}`TauCeti.KirkLivingstonMutationTheorem`: some knot in $`S^3` is not smoothly concordant
+  to one of its Conway mutants.
 
 ## Main results
 
-* `TauCeti.conwayMutation_conwayMutation`: mutating twice along the same ball and half-turn is the
-  identity.
-* `TauCeti.IsConwaySphere.of_range_eq_conwayMutation`: the Conway sphere of `K` is a Conway sphere
-  of every mutant along it.
-* `TauCeti.IsConwayMutant.symm`: mutation is a symmetric relation.
-* `TauCeti.IsConwayMutant.transDiffeomorph`: mutation is preserved by ambient diffeomorphisms.
-* `TauCeti.exists_isConwaySphere_unknot`: the unknot in `S³` has a Conway sphere in standard
-  position for each half-turn; in a suitable ball chart it is an ellipse crossing the unit sphere
-  at the four Conway points.
+* {forward}`TauCeti.conwayMutation_conwayMutation`: mutating twice along the same ball and half-turn
+  is the identity.
+* {forward}`TauCeti.IsConwaySphere.of_range_eq_conwayMutation`: the Conway sphere of $`K` is a
+  Conway sphere of every mutant along it.
+* {forward}`TauCeti.IsConwayMutant.symm`: mutation is a symmetric relation.
+* {forward}`TauCeti.IsConwayMutant.transDiffeomorph`: mutation is preserved by ambient
+  diffeomorphisms.
+* {forward}`TauCeti.exists_isConwaySphere_unknot`: the unknot in $`S^3` has a Conway sphere in
+  standard position for each half-turn; in a suitable ball chart it is an ellipse crossing the unit
+  sphere at the four Conway points.
 
 ## References
 
-* J. H. Conway, *An enumeration of knots and links, and some of their algebraic properties*, in
-  *Computational Problems in Abstract Algebra* (1970), 329–358.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 3
+* J. H. Conway, _An enumeration of knots and links, and some of their algebraic properties_, in
+  _Computational Problems in Abstract Algebra_ (1970), 329–358.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 3
   (mutation and the Jones polynomial).
-* P. Kirk and C. Livingston, *Concordance and mutation*, Geom. Topol. 5 (2001), 831–883.
-* R. Kirby (ed.), *Problems in Low-Dimensional Topology*, Problem 1.53, in *Geometric Topology*,
+* P. Kirk and C. Livingston, _Concordance and mutation_, Geom. Topol. 5 (2001), 831–883.
+* R. Kirby (ed.), _Problems in Low-Dimensional Topology_, Problem 1.53, in _Geometric Topology_,
   AMS/IP Stud. Adv. Math. 2.2 (1997).
 -/
 
@@ -94,8 +106,8 @@ open scoped _root_.Manifold ContDiff
 
 /-! ### The standard Conway sphere -/
 
-/-- The half-turn of `ℝ³` about the `i`-th coordinate axis: the rotation by `π` which fixes the
-`i`-th coordinate and negates the other two. -/
+/-- The half-turn of $`\mathbb{R}^3` about the {lean}`i`-th coordinate axis: the rotation by $`\pi`
+which fixes the {lean}`i`-th coordinate and negates the other two. -/
 def conwayHalfTurn (i : Fin 3) : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3) :=
   LinearIsometryEquiv.piLpCongrRight 2 fun j ↦
     if j = i then LinearIsometryEquiv.refl ℝ ℝ else LinearIsometryEquiv.neg ℝ
@@ -117,12 +129,12 @@ theorem conwayHalfTurn_conwayHalfTurn (i : Fin 3) (x : EuclideanSpace ℝ (Fin 3
 theorem conwayHalfTurn_symm (i : Fin 3) : (conwayHalfTurn i).symm = conwayHalfTurn i :=
   LinearIsometryEquiv.ext fun x ↦ (conwayHalfTurn i).symm_apply_eq.2 (by simp)
 
-/-- The four points `(±1/√2, ±1/√2, 0)` of the unit sphere of `ℝ³` along which a knot in standard
-position crosses its Conway sphere. -/
+/-- The four points $`(\pm1/\sqrt{2}, \pm1/\sqrt{2}, 0)` of the unit sphere of $`\mathbb{R}^3` along
+which a knot in standard position crosses its Conway sphere. -/
 def conwayPoints : Set (EuclideanSpace ℝ (Fin 3)) :=
   {x | x 0 ^ 2 = 1 / 2 ∧ x 1 ^ 2 = 1 / 2 ∧ x 2 = 0}
 
-/-- A point is a Conway point when its first two coordinates square to `1 / 2` and its last
+/-- A point is a Conway point when its first two coordinates square to $`1 / 2` and its last
 vanishes. -/
 @[simp]
 theorem mem_conwayPoints {x : EuclideanSpace ℝ (Fin 3)} :
@@ -168,9 +180,9 @@ private theorem conwayHalfTurn_mem_closedBall_iff (i : Fin 3) {x : EuclideanSpac
 
 /-! ### Conway mutation of a set -/
 
-/-- The **Conway mutation** of a set `S ⊆ M` along the ball `e (D³)` and the half-turn
-`conwayHalfTurn i`: the part of `S` outside the ball is kept, and the part inside it is rotated by
-the half-turn. -/
+/-- The *Conway mutation* of a set $`S \subseteq M` along the ball $`e (D^3)` and the half-turn
+{lean}`conwayHalfTurn i`: the part of {lean}`S` outside the ball is kept, and the part inside it is
+rotated by the half-turn. -/
 def conwayMutation {M : Type*} (e : EuclideanSpace ℝ (Fin 3) → M) (i : Fin 3) (S : Set M) :
     Set M :=
   (S \ e '' closedBall 0 1) ∪ e '' (conwayHalfTurn i '' (e ⁻¹' S ∩ closedBall 0 1))
@@ -220,7 +232,8 @@ theorem apply_mem_conwayMutation_of_mem_closedBall {x : EuclideanSpace ℝ (Fin 
     · rwa [← he hxx']
   · exact fun hS ↦ Or.inr ⟨x, hx, rfl, hS⟩
 
-/-- Outside the unit ball, a Conway mutation agrees with the original set, read through `e`. -/
+/-- Outside the unit ball, a Conway mutation agrees with the original set, read through {lean}`e`.
+-/
 @[simp]
 theorem apply_mem_conwayMutation_of_one_lt_norm {x : EuclideanSpace ℝ (Fin 3)} (hx : 1 < ‖x‖) :
     e x ∈ conwayMutation e i S ↔ e x ∈ S := by
@@ -240,7 +253,7 @@ theorem conwayMutation_conwayMutation : conwayMutation e i (conwayMutation e i S
       conwayHalfTurn_conwayHalfTurn]
   · rw [mem_conwayMutation_of_notMem_image hy, mem_conwayMutation_of_notMem_image hy]
 
-/-- Near the sphere `e (S²)`, a Conway mutation of a set which is invariant there under the
+/-- Near the sphere $`e (S^2)`, a Conway mutation of a set which is invariant there under the
 half-turn agrees with the set. -/
 theorem apply_mem_conwayMutation_iff_of_invariant {ε : ℝ}
     (hS : ∀ x : EuclideanSpace ℝ (Fin 3), 1 - ε < ‖x‖ → ‖x‖ < 1 + ε →
@@ -266,13 +279,13 @@ end Mutation
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
 
-/-- The ball `e (D³)` meets the knot `K` in a **Conway sphere in standard position** for the
-half-turn `conwayHalfTurn i`:
+/-- The ball $`e (D^3)` meets the knot {lean}`K` in a *Conway sphere in standard position* for the
+half-turn {lean}`conwayHalfTurn i`:
 
-* the sphere `e (S²)` meets `K` exactly in the four Conway points;
-* `K` crosses the sphere at each of them, accumulating there both from inside and from outside
+* the sphere $`e (S^2)` meets {lean}`K` exactly in the four Conway points;
+* {lean}`K` crosses the sphere at each of them, accumulating there both from inside and from outside
   the ball;
-* on a neighbourhood of the sphere, `K` is invariant under the half-turn. -/
+* on a neighbourhood of the sphere, {lean}`K` is invariant under the half-turn. -/
 structure IsConwaySphere (K : SmoothCircleEmbedding (𝓡 3) M)
     (e : SmoothEmbedding (𝓡 3) (𝓡 3) ∞ (EuclideanSpace ℝ (Fin 3)) M) (i : Fin 3) : Prop where
   /-- The sphere meets the knot exactly in the four Conway points. -/
@@ -300,8 +313,9 @@ theorem isConwaySphere_rotate_iff {K : SmoothCircleEmbedding (𝓡 3) M} (a : Ci
       fun x hx ↦ by simpa only [SmoothCircleEmbedding.range_rotate] using ho x hx,
       by simpa only [SmoothCircleEmbedding.range_rotate] using hv⟩
 
-/-- A Conway sphere of `K` in standard position for a half-turn is also one for every knot whose
-image is the mutation of `K` along it: near the sphere the mutation does not change the knot. -/
+/-- A Conway sphere of {lean}`K` in standard position for a half-turn is also one for every knot
+whose image is the mutation of {lean}`K` along it: near the sphere the mutation does not change the
+knot. -/
 theorem IsConwaySphere.of_range_eq_conwayMutation {K K' : SmoothCircleEmbedding (𝓡 3) M}
     (hK : IsConwaySphere K e i) (hK' : range K' = conwayMutation e i (range K)) :
     IsConwaySphere K' e i := by
@@ -337,14 +351,15 @@ theorem IsConwaySphere.of_range_eq_conwayMutation {K K' : SmoothCircleEmbedding 
     rw [hagree _ hρ, hagree x ⟨h₁, h₂⟩]
     exact hinv x h₁ h₂
 
-/-- `K'` is a **Conway mutant** of `K`: there is a Conway sphere `e (S²)` of `K` in standard
-position for a half-turn `conwayHalfTurn i` such that
+/-- {lean}`K'` is a *Conway mutant* of {lean}`K`: there is a Conway sphere $`e (S^2)` of {lean}`K`
+in standard position for a half-turn {forward_lean}`conwayHalfTurn i` such that
 
-* the image of `K'` is the mutation of the image of `K` along it, and
-* at some parameter `θ` where `K` lies outside the ball, `K'` agrees with `K` up to an
-  orientation-preserving change of parameter locally on the outside arc containing `θ`.
+* the image of {lean}`K'` is the mutation of the image of {lean}`K` along it, and
+* at some parameter $`\theta` where {lean}`K` lies outside the ball, {lean}`K'` agrees with
+  {lean}`K` up to an orientation-preserving change of parameter locally on the outside arc
+  containing $`\theta`.
 
-Here `t ↦ K (Circle.exp t)` reads `K` as a `2π`-periodic curve. -/
+Here {lean}`fun t : ℝ ↦ K (Circle.exp t)` reads {lean}`K` as a $`2\pi`-periodic curve. -/
 def IsConwayMutant (K K' : SmoothCircleEmbedding (𝓡 3) M) : Prop :=
   ∃ (e : SmoothEmbedding (𝓡 3) (𝓡 3) ∞ (EuclideanSpace ℝ (Fin 3)) M) (i : Fin 3),
     IsConwaySphere K e i ∧ range K' = conwayMutation e i (range K) ∧
@@ -362,7 +377,7 @@ theorem isConwayMutant_iff : IsConwayMutant K K' ↔
           ∃ h : ℝ ≃o ℝ, ∀ᶠ t in 𝓝 θ, K' (Circle.exp (h t)) = K (Circle.exp t) :=
   Iff.rfl
 
-/-- **Mutation is symmetric**: rotating the tangle of a mutant back along the same Conway sphere
+/-- *Mutation is symmetric*: rotating the tangle of a mutant back along the same Conway sphere
 recovers the original knot. -/
 theorem IsConwayMutant.symm (h : IsConwayMutant K K') : IsConwayMutant K' K := by
   obtain ⟨e, i, hK, hK', θ, hθ, h, hh⟩ := h
@@ -450,7 +465,7 @@ theorem IsConwaySphere.transDiffeomorph (hK : IsConwaySphere K e i)
   · rw [← mem_preimage, h, ← mem_preimage (f := e.transDiffeomorph Φ), h]
     exact hinv x h₁ h₂
 
-/-- **Mutation is preserved by ambient diffeomorphisms.** -/
+/-- *Mutation is preserved by ambient diffeomorphisms.* -/
 theorem IsConwayMutant.transDiffeomorph (h : IsConwayMutant K K')
     (Φ : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N) :
     IsConwayMutant (K.transDiffeomorph Φ) (K'.transDiffeomorph Φ) := by
@@ -473,26 +488,28 @@ section Unknot
 open Module
 
 
-/-- The dimension of `ℝ⁴`, in the form the stereographic charts of `S³` take it. -/
+/-- The dimension of $`\mathbb{R}^4`, in the form the stereographic charts of $`S^3` take it. -/
 private theorem fact_finrank_euclideanSpace_four :
     Fact (finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
 
 attribute [local instance] fact_finrank_euclideanSpace_four
 
-/-- The point `(0, 0, 0, 1)` of `S³`, from which the chart below projects. -/
+/-- The point $`(0, 0, 0, 1)` of $`S^3`, from which the chart below projects. -/
 private def northPole : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
   ⟨EuclideanSpace.single 3 1, by simp⟩
 
-/-- The orthogonal complement of `northPole` is the hyperplane of vanishing last coordinate. -/
+/-- The orthogonal complement of {name}`northPole` is the hyperplane of vanishing last coordinate.
+-/
 private theorem mem_orthogonal_northPole {y : EuclideanSpace ℝ (Fin 4)} :
     y ∈ (ℝ ∙ (northPole : EuclideanSpace ℝ (Fin 4)))ᗮ ↔ y 3 = 0 := by
   rw [Submodule.mem_orthogonal_singleton_iff_inner_right]
   simp [northPole, EuclideanSpace.inner_single_left]
 
-/-- The linear isomorphism `w ↦ (√2 w₀, √6 w₁, w₂, 0)` onto the orthogonal complement of
-`northPole`. It turns the ellipse `w₀² + 3 w₁² = 2, w₂ = 0` into the circle of radius `2` that the
-stereographic projection from `northPole` makes of the unknot. -/
+/-- The linear isomorphism $`w \mapsto (\sqrt{2} w_0, \sqrt{6} w_1, w_2, 0)` onto the orthogonal
+complement of {name}`northPole`. It turns the ellipse $`w_0^2 + 3 w_1^2 = 2, w_2 = 0` into the
+circle of radius $`2` that the stereographic projection from {name}`northPole` makes of the unknot.
+-/
 private def ellipseCoord :
     EuclideanSpace ℝ (Fin 3) ≃ₗ[ℝ] (ℝ ∙ (northPole : EuclideanSpace ℝ (Fin 4)))ᗮ where
   toFun w := ⟨!₂[√2 * w 0, √6 * w 1, w 2, 0], mem_orthogonal_northPole.2 (by simp)⟩
@@ -514,21 +531,22 @@ private theorem norm_sq_ellipseCoord (w : EuclideanSpace ℝ (Fin 3)) :
   rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_four]
   simp [ellipseCoord, mul_pow]
 
-/-- `ellipseCoord`, read in the model space of the stereographic chart at `northPole`. -/
+/-- {name}`ellipseCoord`, read in the model space of the stereographic chart at {name}`northPole`.
+-/
 private def ellipseChart : EuclideanSpace ℝ (Fin 3) ≃L[ℝ] EuclideanSpace ℝ (Fin 3) :=
   ellipseCoord.toContinuousLinearEquiv.trans
     (OrthonormalBasis.fromOrthogonalSpanSingleton 3
       (ne_zero_of_mem_unit_sphere northPole)).repr.toContinuousLinearEquiv
 
-/-- A ball chart of `S³` in which the unknot is the ellipse `w₀² + 3 w₁² = 2, w₂ = 0`: the inverse
-stereographic projection from `northPole`, precomposed with `ellipseChart`. -/
+/-- A ball chart of $`S^3` in which the unknot is the ellipse $`w_0^2 + 3 w_1^2 = 2, w_2 = 0`: the
+inverse stereographic projection from {name}`northPole`, precomposed with {name}`ellipseChart`. -/
 private def unknotConwayBall : SmoothEmbedding (𝓡 3) (𝓡 3) ∞ (EuclideanSpace ℝ (Fin 3))
     (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :=
   SmoothEmbedding.ofIsSmoothEmbedding ((stereographic' 3 northPole).symm ∘ ellipseChart)
     (isSmoothEmbedding_comp_diffeomorph ellipseChart.toDiffeomorph
       (isSmoothEmbedding_stereographic'_symm northPole))
 
-/-- The ball chart in the coordinates of `ℝ⁴`. -/
+/-- The ball chart in the coordinates of $`\mathbb{R}^4`. -/
 private theorem coe_unknotConwayBall_apply (w : EuclideanSpace ℝ (Fin 3)) :
     (unknotConwayBall w : EuclideanSpace ℝ (Fin 4)) =
       (2 * w 0 ^ 2 + 6 * w 1 ^ 2 + w 2 ^ 2 + 4)⁻¹ • (4 : ℝ) •
@@ -545,7 +563,7 @@ private theorem coe_unknotConwayBall_apply (w : EuclideanSpace ℝ (Fin 3)) :
   rw [he, ← hN]
   exact h
 
-/-- In the ball chart, the unknot is the ellipse `w₀² + 3 w₁² = 2, w₂ = 0`. -/
+/-- In the ball chart, the unknot is the ellipse $`w_0^2 + 3 w_1^2 = 2, w_2 = 0`. -/
 private theorem unknotConwayBall_mem_range_unknot_iff (w : EuclideanSpace ℝ (Fin 3)) :
     unknotConwayBall w ∈ range unknot ↔ w 2 = 0 ∧ w 0 ^ 2 + 3 * w 1 ^ 2 = 2 := by
   have hc := coe_unknotConwayBall_apply w
@@ -578,8 +596,8 @@ private theorem unknotConwayBall_mem_range_unknot_iff (w : EuclideanSpace ℝ (F
     ext j
     fin_cases j <;> simp [ellipseCoord, h2] <;> ring
 
-/-- An arc of the ellipse `w₀² + 3 w₁² = 2` in the plane `w₂ = 0` through a Conway point `x`,
-reached at the parameter `(√2)⁻¹`. -/
+/-- An arc of the ellipse $`w_0^2 + 3 w_1^2 = 2` in the plane $`w_2 = 0` through a Conway point
+{lean}`x`, reached at the parameter $`(\sqrt{2})^{-1}`. -/
 private def ellipseArc (x : EuclideanSpace ℝ (Fin 3)) (t : ℝ) : EuclideanSpace ℝ (Fin 3) :=
   !₂[x 0 * (√2 * √(2 - 3 * t ^ 2)), x 1 * (√2 * t), 0]
 
@@ -589,7 +607,7 @@ private theorem continuous_ellipseArc (x : EuclideanSpace ℝ (Fin 3)) :
   unfold ellipseArc
   fun_prop
 
-/-- The arc passes through its Conway point at the parameter `(√2)⁻¹`. -/
+/-- The arc passes through its Conway point at the parameter $`(\sqrt{2})^{-1}`. -/
 private theorem ellipseArc_sqrt_two_inv {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ conwayPoints) :
     ellipseArc x (√2)⁻¹ = x := by
   obtain ⟨-, -, h2⟩ := hx
@@ -599,7 +617,7 @@ private theorem ellipseArc_sqrt_two_inv {x : EuclideanSpace ℝ (Fin 3)} (hx : x
   ext j
   fin_cases j <;> simp [ellipseArc, h, h2]
 
-/-- The arc lies on the ellipse, and its squared distance to the origin is `2 - 2 t²`. -/
+/-- The arc lies on the ellipse, and its squared distance to the origin is $`2 - 2 t^2`. -/
 private theorem ellipseArc_mem {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ conwayPoints) {t : ℝ}
     (ht : t ^ 2 ≤ 2 / 3) :
     unknotConwayBall (ellipseArc x t) ∈ range unknot ∧ ‖ellipseArc x t‖ ^ 2 = 2 - 2 * t ^ 2 := by
@@ -671,13 +689,13 @@ private theorem isConwaySphere_unknotConwayBall (i : Fin 3) :
   · simp only [unknotConwayBall_mem_range_unknot_iff, conwayHalfTurn_apply]
     split_ifs <;> simp
 
-/-- The unknot in `S³` has a Conway sphere in standard position for each half-turn. -/
+/-- The unknot in $`S^3` has a Conway sphere in standard position for each half-turn. -/
 theorem exists_isConwaySphere_unknot (i : Fin 3) :
     ∃ e : SmoothEmbedding (𝓡 3) (𝓡 3) ∞ (EuclideanSpace ℝ (Fin 3))
       (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1), IsConwaySphere unknot e i :=
   ⟨_, isConwaySphere_unknotConwayBall i⟩
 
-/-- The unknot in `S³` is a Conway mutant of itself, along a Conway sphere whose whole tangle is
+/-- The unknot in $`S^3` is a Conway mutant of itself, along a Conway sphere whose whole tangle is
 invariant under the half-turn. -/
 theorem isConwayMutant_unknot_self : IsConwayMutant unknot unknot :=
   (isConwaySphere_unknotConwayBall 0).isConwayMutant_self fun x _ ↦ by
@@ -688,7 +706,7 @@ end Unknot
 
 /-! ### Mutation and concordance -/
 
-/-- **Mutation does not preserve concordance** (Kirk–Livingston). Some knot in `S³` is not smoothly
+/-- *Mutation does not preserve concordance* (Kirk–Livingston). Some knot in $`S^3` is not smoothly
 concordant to one of its Conway mutants.
 
 Kirk and Livingston exhibit infinite families of knots that are not even topologically
@@ -699,7 +717,7 @@ def KirkLivingstonMutationTheorem : Prop :=
   ∃ K K' : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1),
     IsConwayMutant K K' ∧ ¬ SmoothEmbedding.Concordant K K'
 
-/-- The Kirk–Livingston theorem spelled out: some knot in `S³` is not smoothly concordant to
+/-- The Kirk–Livingston theorem spelled out: some knot in $`S^3` is not smoothly concordant to
 one of its Conway mutants. -/
 theorem kirkLivingstonMutationTheorem_iff :
     KirkLivingstonMutationTheorem ↔
@@ -707,7 +725,7 @@ theorem kirkLivingstonMutationTheorem_iff :
         IsConwayMutant K K' ∧ ¬ SmoothEmbedding.Concordant K K' :=
   Iff.rfl
 
-/-- By the Kirk–Livingston theorem, smooth concordance of knots in `S³` is not invariant under
+/-- By the Kirk–Livingston theorem, smooth concordance of knots in $`S^3` is not invariant under
 Conway mutation. -/
 theorem KirkLivingstonMutationTheorem.not_forall_concordant (h : KirkLivingstonMutationTheorem) :
     ¬ ∀ K K' : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1),

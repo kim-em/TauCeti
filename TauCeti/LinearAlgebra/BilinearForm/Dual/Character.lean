@@ -8,11 +8,13 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.DualLattice
 public import TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
 
+set_option doc.verso true
+
 /-!
 # Dual submodules and the real Fourier character
 
-A real bilinear form `B` pairs `x` and `y` by `exp(2πi B(x,y))`. The dual submodule of `M`
-consists of the vectors whose pairing is trivial on `M`. This criterion detects the kernel
+A real bilinear form $`B` pairs $`x` and $`y` by $`\exp(2\pi i B(x,y))`. The dual submodule of $`M`
+consists of the vectors whose pairing is trivial on $`M`. This criterion detects the kernel
 when descending the pairing to lattice quotients.
 -/
 
@@ -22,8 +24,8 @@ namespace LinearMap.BilinForm
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- A vector belongs to the dual submodule of `M` exactly when its Fourier pairing with
-every element of `M` is trivial. -/
+/-- A vector belongs to the dual submodule of {lean}`M` exactly when its Fourier pairing with
+every element of {lean}`M` is trivial. -/
 theorem mem_dualSubmodule_iff_forall_fourierChar_eq_one (B : LinearMap.BilinForm ℝ V)
     {M : Submodule ℤ V} {x : V} :
     x ∈ B.dualSubmodule M ↔ ∀ y ∈ M, Real.fourierChar (B x y) = 1 := by

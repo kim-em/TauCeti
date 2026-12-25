@@ -7,62 +7,72 @@ module
 
 public import TauCeti.Algebra.Homology.Cube.MappingCone
 public import TauCeti.KnotTheory.Khovanov.Resolution.ResolveCrossing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skein mapping cone of the unnormalized Khovanov complex
 
-Let `D` be a planar PD-code with `n + 1` crossings and `c` one of its crossings, with resolutions
-`D_A = D.resolveCrossing c true` and `D_B = D.resolveCrossing c false`. The cube of resolutions of
-`D` splits into the face where `c` carries the `A`-smoothing, which is the cube of `D_A`, and the
-face where `c` carries the `B`-smoothing, which is the cube of `D_B` with every height raised by
-one, so in quantum degree `j` it is the cube of `D_B` in quantum degree `j - 1`
-(`TauCeti.PDCode.resolveCrossingCubeIso`). The edges of the cube of `D` in the direction of `c` are
-the saddle maps at `c`, and they form a map of cubes between the two faces,
-`TauCeti.PDCode.resolveCrossingSaddle`. It acts on the circle tensors as the saddle map of `D` at
-`c`, merging the two circles through `c` or splitting the circle through `c`
-(`TauCeti.PDCode.resolveCrossingSaddle_app_comp_resolutionCubeι`).
+Let $`D` be a planar PD-code with $`n + 1` crossings and $`c` one of its crossings, with resolutions
+$`D_A = \operatorname{resolveCrossing}(D, c, \mathrm{true})` and
+$`D_B = \operatorname{resolveCrossing}(D, c, \mathrm{false})`. The cube of resolutions of $`D`
+splits into the face where $`c` carries the $`A`-smoothing, which is the cube of $`D_A`, and the
+face where $`c` carries the $`B`-smoothing, which is the cube of $`D_B` with every height raised by
+one, so in quantum degree $`j` it is the cube of $`D_B` in quantum degree $`j - 1`
+({name}`TauCeti.PDCode.resolveCrossingCubeIso`). The edges of the cube of $`D` in the direction of
+$`c` are the saddle maps at $`c`, and they form a map of cubes between the two faces,
+{forward}`TauCeti.PDCode.resolveCrossingSaddle`. It acts on the circle tensors as the saddle map of
+$`D` at $`c`, merging the two circles through $`c` or splitting the circle through $`c`
+({forward}`TauCeti.PDCode.resolveCrossingSaddle_app_comp_resolutionCubeι`).
 
-Totalizing, the unnormalized Khovanov complex of `D` is, up to a shift by one, the mapping cone
-of the induced cochain map `⟦D_A⟧ʲ ⟶ ⟦D_B⟧ʲ⁻¹`, `TauCeti.PDCode.khovanovBracketMappingConeIso`.
-Hence the skein triangle `⟦D_A⟧ʲ ⟶ ⟦D_B⟧ʲ⁻¹ ⟶ ⟦D⟧ʲ⟦1⟧ ⟶ ⟦D_A⟧ʲ⟦1⟧` is distinguished in the
-homotopy category (`TauCeti.PDCode.khovanovBracketSkeinTriangle_distinguished`). Rotated, it is
-the degreewise split sequence `⟦D_B⟧ʲ⁻¹⟦-1⟧ ⟶ ⟦D⟧ʲ ⟶ ⟦D_A⟧ʲ` with connecting map the saddle map;
-in terms of the quantum shift, the `B`-term is `⟦D_B⟧⟨1⟩[-1]`. Any homological functor, such as
-cohomology, turns it into a long exact sequence.
+Totalizing, the unnormalized Khovanov complex of $`D` is, up to a shift by one, the mapping cone of
+the induced cochain map $`[\![D_A]\!]^j \to [\![D_B]\!]^{j-1}`,
+{forward}`TauCeti.PDCode.khovanovBracketMappingConeIso`. Hence the skein triangle
+$`[\![D_A]\!]^j \to [\![D_B]\!]^{j-1} \to [\![D]\!]^j[1] \to [\![D_A]\!]^j[1]` is distinguished in
+the homotopy category ({forward}`TauCeti.PDCode.khovanovBracketSkeinTriangle_distinguished`).
+Rotated, it is the degreewise split sequence
+$`[\![D_B]\!]^{j-1}[-1] \to [\![D]\!]^j \to [\![D_A]\!]^j` with connecting map the saddle map; in
+terms of the quantum shift, the $`B`-term is $`[\![D_B]\!]\langle 1\rangle[-1]`. Any homological
+functor, such as cohomology, turns it into a long exact sequence.
 
-The crossing `c` need not be the first one: the identification moves `c` to the front of the
-crossing order, and the vertex `S` of the `B`-face then carries the sign
-`-(-1) ^ #{a ∈ S | a.castSucc < c}` (`TauCeti.PDCode.inr_f_khovanovBracketMappingConeIso_hom_f`),
-while the vertices of the `A`-face carry no sign
-(`TauCeti.PDCode.inl_v_khovanovBracketMappingConeIso_hom_f`).
+The crossing $`c` need not be the first one: the identification moves $`c` to the front of the
+crossing order, and the vertex $`S` of the $`B`-face then carries the sign
+$`-(-1)^{\#\{a \in S \mid \operatorname{castSucc}(a) < c\}}`
+({forward}`TauCeti.PDCode.inr_f_khovanovBracketMappingConeIso_hom_f`), while the vertices of the
+$`A`-face carry no sign ({forward}`TauCeti.PDCode.inl_v_khovanovBracketMappingConeIso_hom_f`).
 
 ## Main definitions
 
-All in the namespace `TauCeti.PDCode`:
+All in the namespace {name}`TauCeti.PDCode`:
 
-* `resolveCrossingSaddle D c hD R j`: the map of cubes from the cube of resolutions of `D_A` in
-  quantum degree `j` to that of `D_B` in quantum degree `j - 1`, given by the saddle maps of `D`
-  at `c`.
-* `khovanovBracketMappingConeIso D c hD R j`: the mapping cone of the cochain map induced by
-  `resolveCrossingSaddle D c hD R j` is the degree-`j` component of `⟦D⟧` shifted by one.
-* `khovanovBracketSkeinTriangle D c hD R j`: the skein triangle
-  `⟦D_A⟧ʲ ⟶ ⟦D_B⟧ʲ⁻¹ ⟶ ⟦D⟧ʲ⟦1⟧ ⟶ ⟦D_A⟧ʲ⟦1⟧`.
+* {forward}`TauCeti.PDCode.resolveCrossingSaddle` applied to $`D`, $`c`, $`hD`, $`R`, $`j`: the map
+  of cubes from the cube of resolutions of $`D_A` in quantum degree $`j` to that of $`D_B` in
+  quantum degree $`j - 1`, given by the saddle maps of $`D` at $`c`.
+* {forward}`TauCeti.PDCode.khovanovBracketMappingConeIso` applied to $`D`, $`c`, $`hD`, $`R`, $`j`:
+  the mapping cone of the cochain map induced by {forward}`TauCeti.PDCode.resolveCrossingSaddle`
+  applied to $`D`, $`c`, $`hD`, $`R`, $`j` is the degree-$`j` component of {forward_lean}`⟦D⟧`
+  shifted by one.
+* {forward}`TauCeti.PDCode.khovanovBracketSkeinTriangle` applied to $`D`, $`c`, $`hD`, $`R`, $`j`:
+  the skein triangle $`[\![D_A]\!]^j \to [\![D_B]\!]^{j-1} \to [\![D]\!]^j[1] \to [\![D_A]\!]^j[1]`.
 
 ## Main results
 
-* `resolveCrossingSaddle_app`: the component of the saddle map at a vertex is the edge map of the
-  cube of `D` in the direction of `c`, through the identifications of the two faces.
-* `resolveCrossingSaddle_app_comp_resolutionCubeι`: the saddle map acts on circle tensors as the
-  merge or split of `D` at `c`.
-* `inl_v_khovanovBracketMappingConeIso_hom_f`, `inr_f_khovanovBracketMappingConeIso_hom_f`: the
-  mapping cone identification on the vertices of the two faces.
-* `khovanovBracketSkeinTriangle_distinguished`: the skein triangle is distinguished in the
-  homotopy category.
+* {forward (full := TauCeti.PDCode.resolveCrossingSaddle_app)}`resolveCrossingSaddle_app`: the
+  component of the saddle map at a vertex is the edge map of the cube of $`D` in the direction of
+  $`c`, through the identifications of the two faces.
+* {forward (full := TauCeti.PDCode.resolveCrossingSaddle_app_comp_resolutionCubeι)}`resolveCrossingSaddle_app_comp_resolutionCubeι`:
+  the saddle map acts on circle tensors as the merge or split of $`D` at $`c`.
+* {forward (full := TauCeti.PDCode.inl_v_khovanovBracketMappingConeIso_hom_f)}`inl_v_khovanovBracketMappingConeIso_hom_f`,
+  {forward (full := TauCeti.PDCode.inr_f_khovanovBracketMappingConeIso_hom_f)}`inr_f_khovanovBracketMappingConeIso_hom_f`:
+  the mapping cone identification on the vertices of the two faces.
+* {forward (full := TauCeti.PDCode.khovanovBracketSkeinTriangle_distinguished)}`khovanovBracketSkeinTriangle_distinguished`:
+  the skein triangle is distinguished in the homotopy category.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §3.4.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §3.4.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §3.1.
 -/
 
@@ -81,8 +91,8 @@ variable {n : ℕ} (D : PDCode (n + 1)) (c : Fin (n + 1)) (hD : D.IsPlanar) (R :
 
 /-! ### The faces at a crossing -/
 
-/-- The cube of resolutions of `D_A` in quantum degree `j`, as the `0`-face at `c` of the cube of
-resolutions of `D` in quantum degree `j`. -/
+/-- The cube of resolutions of $`D_A` in quantum degree {lean}`j`, as the $`0`-face at {lean}`c` of
+the cube of resolutions of {lean}`D` in quantum degree {lean}`j`. -/
 private def resolveCrossingFaceZeroIso :
     (D.resolveCrossing c true).resolutionCube (hD.resolveCrossing _ c true) R j ≅
       (D.resolutionCube hD R j).cubeFaceZeroAt c :=
@@ -93,8 +103,8 @@ private def resolveCrossingFaceZeroIso :
         simp only [Functor.comp_map, Functor.mapIso_hom, ← Functor.map_comp]
         exact congrArg _ (Subsingleton.elim _ _)
 
-/-- The cube of resolutions of `D_B` in quantum degree `j - 1`, as the `1`-face at `c` of the
-cube of resolutions of `D` in quantum degree `j`. -/
+/-- The cube of resolutions of $`D_B` in quantum degree $`j - 1`, as the $`1`-face at {lean}`c` of
+the cube of resolutions of {lean}`D` in quantum degree {lean}`j`. -/
 private def resolveCrossingFaceOneIso :
     (D.resolveCrossing c false).resolutionCube (hD.resolveCrossing _ c false) R (j - 1) ≅
       (D.resolutionCube hD R j).cubeFaceOneAt c :=
@@ -108,21 +118,21 @@ private def resolveCrossingFaceOneIso :
 
 /-! ### The saddle map at a crossing -/
 
-/-- **The saddle map at a crossing**, as a map of cubes from the cube of resolutions of
-`D.resolveCrossing c true` in quantum degree `j` to the cube of resolutions of
-`D.resolveCrossing c false` in quantum degree `j - 1`. Under the identifications of these cubes
-with the two faces of the cube of resolutions of `D` at `c`, it is given by the edges of the cube
-of `D` in the direction of `c`, which are the saddle maps of `D` at `c`
-(`TauCeti.PDCode.resolveCrossingSaddle_app_comp_resolutionCubeι`). -/
+/-- *The saddle map at a crossing*, as a map of cubes from the cube of resolutions of
+{lean}`D.resolveCrossing c true` in quantum degree {lean}`j` to the cube of resolutions of
+{lean}`D.resolveCrossing c false` in quantum degree $`j - 1`. Under the identifications of these
+cubes with the two faces of the cube of resolutions of {lean}`D` at {lean}`c`, it is given by the
+edges of the cube of {lean}`D` in the direction of {lean}`c`, which are the saddle maps of {lean}`D`
+at {lean}`c` ({forward}`TauCeti.PDCode.resolveCrossingSaddle_app_comp_resolutionCubeι`). -/
 def resolveCrossingSaddle :
     (D.resolveCrossing c true).resolutionCube (hD.resolveCrossing _ c true) R j ⟶
       (D.resolveCrossing c false).resolutionCube (hD.resolveCrossing _ c false) R (j - 1) :=
   (D.resolveCrossingFaceZeroIso c hD R j).hom ≫ (D.resolutionCube hD R j).cubeFaceMapAt c ≫
     (D.resolveCrossingFaceOneIso c hD R j).inv
 
-/-- The component of the saddle map at the vertex `S`, read through the identifications of the
-two cubes with the faces of the cube of `D`, is the edge map of the cube of `D` from the vertex
-over `S` on the `A`-face to the vertex over `S` on the `B`-face. -/
+/-- The component of the saddle map at the vertex {lean}`S`, read through the identifications of the
+two cubes with the faces of the cube of {lean}`D`, is the edge map of the cube of {lean}`D` from the
+vertex over {lean}`S` on the $`A`-face to the vertex over {lean}`S` on the $`B`-face. -/
 @[reassoc]
 theorem resolveCrossingSaddle_app (S : Finset (Fin n)) :
     (D.resolveCrossingSaddle c hD R j).app S =
@@ -138,11 +148,13 @@ theorem resolveCrossingSaddle_app (S : Finset (Fin n)) :
   -- The two composites of morphisms of the preorder category of subsets agree.
   congr 3
 
-/-- **The saddle map at a crossing is the saddle map of `D`.** Reindexing the circle tensors of
-the two resolutions at the vertex `S` along `TauCeti.PDCode.resolveCrossingCubeCircleEquiv`, the
-component of `TauCeti.PDCode.resolveCrossingSaddle` at `S` is the saddle map
-`TauCeti.PDCode.resolutionEdgeMap` of `D` at `c`, between the states of the vertices over `S`
-on the two faces: it merges the two circles through `c` or splits the circle through `c`. -/
+/-- *The saddle map at a crossing is the saddle map of {lean}`D`.* Reindexing the circle tensors of
+the two resolutions at the vertex {lean}`S` along
+{name}`TauCeti.PDCode.resolveCrossingCubeCircleEquiv`, the component of
+{name}`TauCeti.PDCode.resolveCrossingSaddle` at {lean}`S` is the saddle map
+{name}`TauCeti.PDCode.resolutionEdgeMap` of {lean}`D` at {lean}`c`, between the states of the
+vertices over {lean}`S` on the two faces: it merges the two circles through {lean}`c` or splits the
+circle through {lean}`c`. -/
 theorem resolveCrossingSaddle_app_comp_resolutionCubeι (S : Finset (Fin n))
     (hst : ∀ i, i ≠ c → cubeState (resolveCrossingVertex c true S) i =
       cubeState (resolveCrossingVertex c false S) i)
@@ -169,14 +181,15 @@ theorem resolveCrossingSaddle_app_comp_resolutionCubeι (S : Finset (Fin n))
 
 /-! ### The mapping cone -/
 
-/-- **The skein mapping cone of the unnormalized Khovanov complex.** For a crossing `c` of a
-planar code `D`, the mapping cone of the cochain map `⟦D_A⟧ʲ ⟶ ⟦D_B⟧ʲ⁻¹` induced by the saddle
-map `TauCeti.PDCode.resolveCrossingSaddle` is the degree-`j` component of the unnormalized
-Khovanov complex `⟦D⟧` shifted by one, where `D_A` and `D_B` are the resolutions of `D` at `c`.
-A vertex of `⟦D_A⟧` is sent to the vertex over it in `⟦D⟧`
-(`TauCeti.PDCode.inl_v_khovanovBracketMappingConeIso_hom_f`), and a vertex `S` of `⟦D_B⟧` to the
-vertex over it with the sign `-(-1) ^ #{a ∈ S | a.castSucc < c}`
-(`TauCeti.PDCode.inr_f_khovanovBracketMappingConeIso_hom_f`). -/
+/-- *The skein mapping cone of the unnormalized Khovanov complex.* For a crossing {lean}`c` of a
+planar code {lean}`D`, the mapping cone of the cochain map $`[\![D_A]\!]^j \to [\![D_B]\!]^{j-1}`
+induced by the saddle map {name}`TauCeti.PDCode.resolveCrossingSaddle` is the degree-{lean}`j`
+component of the unnormalized Khovanov complex {lean}`⟦D⟧` shifted by one, where $`D_A` and $`D_B`
+are the resolutions of {lean}`D` at {lean}`c`. A vertex of $`[\![D_A]\!]` is sent to the vertex over
+it in {lean}`⟦D⟧` ({forward}`TauCeti.PDCode.inl_v_khovanovBracketMappingConeIso_hom_f`), and a
+vertex $`S` of $`[\![D_B]\!]` to the vertex over it with the sign
+$`-(-1)^{\#\{a \in S \mid \operatorname{castSucc}(a) < c\}}`
+({forward}`TauCeti.PDCode.inr_f_khovanovBracketMappingConeIso_hom_f`). -/
 def khovanovBracketMappingConeIso :
     mappingCone (NatTrans.cubeComplexMap (D.resolveCrossingSaddle c hD R j)) ≅
       (D.khovanovBracket hD R j)⟦(1 : ℤ)⟧ :=
@@ -187,10 +200,10 @@ def khovanovBracketMappingConeIso :
     (D.resolutionCube hD R j).cubeComplexMappingConeIsoAt c ≪≫
     (CategoryTheory.shiftFunctor _ (1 : ℤ)).mapIso (eqToIso (D.khovanovBracket_apply hD R j).symm)
 
-/-- The isomorphism `TauCeti.PDCode.khovanovBracketMappingConeIso` sends a vertex `S` of `⟦D_A⟧`,
-placed in the mapping cone by `mappingCone.inl`, to the vertex over `S` in `⟦D⟧`, by the
-identification `TauCeti.PDCode.resolveCrossingCubeIso` of the cube of `D_A` with the `A`-face of
-the cube of `D`. -/
+/-- The isomorphism {name}`TauCeti.PDCode.khovanovBracketMappingConeIso` sends a vertex {lean}`S` of
+$`[\![D_A]\!]`, placed in the mapping cone by {name}`mappingCone.inl`, to the vertex over {lean}`S`
+in {lean}`⟦D⟧`, by the identification {name}`TauCeti.PDCode.resolveCrossingCubeIso` of the cube of
+$`D_A` with the $`A`-face of the cube of {lean}`D`. -/
 @[reassoc]
 theorem inl_v_khovanovBracketMappingConeIso_hom_f (p : ℤ)
     (S : {S : Finset (Fin n) // (#S : ℤ) = p + 1}) :
@@ -206,10 +219,11 @@ theorem inl_v_khovanovBracketMappingConeIso_hom_f (p : ℤ)
   dsimp only [khovanovBracketMappingConeIso, cubeComplexFunctor, Functor.mapIso]
   simp [resolveCrossingFaceZeroIso, eqToHom_map, Functor.eqToHom_comp_cubeComplexι_assoc]
 
-/-- The isomorphism `TauCeti.PDCode.khovanovBracketMappingConeIso` sends a vertex `S` of `⟦D_B⟧`,
-placed in the mapping cone by `mappingCone.inr`, to the vertex over `S` in `⟦D⟧`, by the
-identification `TauCeti.PDCode.resolveCrossingCubeIso` of the cube of `D_B` with the `B`-face of
-the cube of `D`, with the sign `-(-1) ^ #{a ∈ S | a.castSucc < c}`. -/
+/-- The isomorphism {name}`TauCeti.PDCode.khovanovBracketMappingConeIso` sends a vertex {lean}`S` of
+$`[\![D_B]\!]`, placed in the mapping cone by {name}`mappingCone.inr`, to the vertex over {lean}`S`
+in {lean}`⟦D⟧`, by the identification {name}`TauCeti.PDCode.resolveCrossingCubeIso` of the cube of
+$`D_B` with the $`B`-face of the cube of {lean}`D`, with the sign
+$`-(-1)^{\#\{a \in S \mid \operatorname{castSucc}(a) < c\}}`. -/
 @[reassoc]
 theorem inr_f_khovanovBracketMappingConeIso_hom_f (p : ℤ)
     (S : {S : Finset (Fin n) // (#S : ℤ) = p}) :
@@ -228,11 +242,13 @@ theorem inr_f_khovanovBracketMappingConeIso_hom_f (p : ℤ)
 
 /-! ### The skein triangle -/
 
-/-- **The skein triangle** `⟦D_A⟧ʲ ⟶ ⟦D_B⟧ʲ⁻¹ ⟶ ⟦D⟧ʲ⟦1⟧ ⟶ ⟦D_A⟧ʲ⟦1⟧` of a crossing `c` of a
-planar code `D`, whose first map is the saddle map at `c`. It is the standard triangle of the
-mapping cone of the saddle map, with the mapping cone replaced by `⟦D⟧ʲ⟦1⟧` along
-`TauCeti.PDCode.khovanovBracketMappingConeIso`; its image in the homotopy category is
-distinguished (`TauCeti.PDCode.khovanovBracketSkeinTriangle_distinguished`). -/
+/-- *The skein triangle*
+$`[\![D_A]\!]^j \to [\![D_B]\!]^{j-1} \to [\![D]\!]^j[1] \to [\![D_A]\!]^j[1]` of a crossing
+{lean}`c` of a planar code {lean}`D`, whose first map is the saddle map at {lean}`c`. It is the
+standard triangle of the mapping cone of the saddle map, with the mapping cone replaced by
+$`[\![D]\!]^j[1]` along {name}`TauCeti.PDCode.khovanovBracketMappingConeIso`; its image in the
+homotopy category is distinguished
+({forward}`TauCeti.PDCode.khovanovBracketSkeinTriangle_distinguished`). -/
 @[expose, simps! obj₁ obj₂ obj₃ mor₁ mor₂ mor₃]
 def khovanovBracketSkeinTriangle : Pretriangulated.Triangle (CochainComplex (ModuleCat.{u} R) ℤ) :=
   Pretriangulated.Triangle.mk (NatTrans.cubeComplexMap (D.resolveCrossingSaddle c hD R j))
@@ -248,10 +264,11 @@ def khovanovBracketSkeinTriangleIso :
     (D.khovanovBracketMappingConeIso c hD R j).symm (by simp [khovanovBracketSkeinTriangle])
     (by simp [khovanovBracketSkeinTriangle]) (by simp [khovanovBracketSkeinTriangle])
 
-/-- **The skein triangle is distinguished.** In the homotopy category, the triangle
-`⟦D_A⟧ʲ ⟶ ⟦D_B⟧ʲ⁻¹ ⟶ ⟦D⟧ʲ⟦1⟧ ⟶ ⟦D_A⟧ʲ⟦1⟧` formed by the saddle map at a crossing `c` of a planar
-code `D` is distinguished. Applying a homological functor such as homology gives the skein long
-exact sequence of the unnormalized Khovanov complex. -/
+/-- *The skein triangle is distinguished.* In the homotopy category, the triangle
+$`[\![D_A]\!]^j \to [\![D_B]\!]^{j-1} \to [\![D]\!]^j[1] \to [\![D_A]\!]^j[1]` formed by the saddle
+map at a crossing {lean}`c` of a planar code {lean}`D` is distinguished. Applying a homological
+functor such as homology gives the skein long exact sequence of the unnormalized Khovanov complex.
+-/
 theorem khovanovBracketSkeinTriangle_distinguished :
     (HomotopyCategory.quotient (ModuleCat.{u} R) (ComplexShape.up ℤ)).mapTriangle.obj
         (D.khovanovBracketSkeinTriangle c hD R j) ∈ distTriang _ :=

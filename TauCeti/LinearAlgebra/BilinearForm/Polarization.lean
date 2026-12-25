@@ -6,42 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-skew and polarization identities for bilinear maps
 
-For an alternating bilinear map `ω` with `2` invertible, halving `ω` gives a bilinear map whose
-skew part `⅟2 • ω - (⅟2 • ω)ᵀ` recovers `ω` itself (`LinearMap.IsAlt.invOf_two_smul_sub_flip`).
+For an alternating bilinear map $`\omega` with $`2` invertible, halving $`\omega` gives a bilinear
+map whose skew part `⅟2 • ω - (⅟2 • ω)ᵀ` recovers $`\omega` itself
+({forward}`LinearMap.IsAlt.invOf_two_smul_sub_flip`).
 
-For a general bilinear map `B` with `2` invertible, half of its skew part `ω = B - Bᵀ` and its
-quadratic diagonal `q x = ⅟2 • B x x` satisfy the coboundary relation
-`⅟2 • ω x y + q (x + y) = B x y + q x + q y` (`LinearMap.BilinMap.polarization_cocycle`).
+For a general bilinear map $`B` with $`2` invertible, half of its skew part $`\omega = B - B^T` and
+its quadratic diagonal `q x = ⅟2 • B x x` satisfy the coboundary relation
+`⅟2 • ω x y + q (x + y) = B x y + q x + q y` ({forward}`LinearMap.BilinMap.polarization_cocycle`).
 
-A pairing `B : X × Y → C` gives such a `B` on `W = X × Y`, its **polarized form**
-`((x, y), (x', y')) ↦ B x y'` (`LinearMap.polarizedForm`). Its skew part
-`((x, y), (x', y')) ↦ B x y' - B x' y` is alternating, and it is the symplectic form of `W` for
-which `X` and `Y` are complementary Lagrangians when `B` is a perfect pairing; the polarized
-form is the bilinear map of the polarized coordinates of the Heisenberg group of `W`.
+A pairing $`B : X \times Y \to C` gives such a $`B` on $`W = X \times Y`, its *polarized form*
+$`((x, y), (x', y')) \mapsto B x y'` ({forward}`LinearMap.polarizedForm`). Its skew part
+$`((x, y), (x', y')) \mapsto B x y' - B x' y` is alternating, and it is the symplectic form of $`W`
+for which $`X` and $`Y` are complementary Lagrangians when $`B` is a perfect pairing; the polarized
+form is the bilinear map of the polarized coordinates of the Heisenberg group of $`W`.
 
 ## Main definitions
 
-* `LinearMap.polarizedForm`: the bilinear map `((x, y), (x', y')) ↦ B x y'` on `X × Y` of a
-  pairing `B : X × Y → C`.
+* {forward}`LinearMap.polarizedForm`: the bilinear map $`((x, y), (x', y')) \mapsto B x y'` on
+  $`X \times Y` of a pairing $`B : X \times Y \to C`.
 
 ## Main results
 
-* `LinearMap.IsAlt.invOf_two_smul_sub_flip`: `⅟2 • ω - (⅟2 • ω)ᵀ = ω` for alternating `ω` when
-  `2` is invertible.
-* `LinearMap.BilinMap.polarization_cocycle`: `⅟2 • (B - Bᵀ) x y + q (x + y) = B x y + q x + q y`
-  for `q x = ⅟2 • B x x` when `2` is invertible.
-* `LinearMap.isAlt_polarizedForm_sub_flip`: the skew part of a polarized form is alternating.
-* `LinearMap.separatingLeft_polarizedForm_sub_flip`: the skew part of the polarized form of a
-  nondegenerate pairing is left-separating.
+* {forward}`LinearMap.IsAlt.invOf_two_smul_sub_flip`: `⅟2 • ω - (⅟2 • ω)ᵀ = ω` for alternating
+  $`\omega` when $`2` is invertible.
+* {forward}`LinearMap.BilinMap.polarization_cocycle`:
+  `⅟2 • (B - Bᵀ) x y + q (x + y) = B x y + q x + q y` for `q x = ⅟2 • B x x` when $`2` is
+  invertible.
+* {forward}`LinearMap.isAlt_polarizedForm_sub_flip`: the skew part of a polarized form is
+  alternating.
+* {forward}`LinearMap.separatingLeft_polarizedForm_sub_flip`: the skew part of the polarized form of
+  a nondegenerate pairing is left-separating.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), I.§3.
-* S. Kudla, *Notes on the local theta correspondence* (1996), I.2, for polarized coordinates.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), I.§3.
+* S. Kudla, _Notes on the local theta correspondence_ (1996), I.2, for polarized coordinates.
 -/
 
 public section
@@ -51,8 +57,8 @@ namespace LinearMap.IsAlt
 variable {R W C : Type*} [CommSemiring R] [AddCommMonoid W] [Module R W]
   [AddCommGroup C] [Module R C]
 
-/-- **The skew part of the half-form `ω / 2` is `ω` itself**: for an alternating bilinear map `ω`
-with `2` invertible, `⅟2 • ω - (⅟2 • ω)ᵀ = ω`. -/
+/-- *The skew part of the half-form $`\omega / 2` is {lean}`ω` itself*: for an alternating bilinear
+map {lean}`ω` with $`2` invertible, `⅟2 • ω - (⅟2 • ω)ᵀ = ω`. -/
 @[simp]
 theorem invOf_two_smul_sub_flip [Invertible (2 : R)] {ω : LinearMap.BilinMap R W C}
     (hω : ω.IsAlt) :
@@ -68,14 +74,14 @@ namespace LinearMap.BilinMap
 variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommGroup N] [Module R N]
 
-/-- **The polarization cocycle identity.** For a bilinear map `B` with `2` invertible, half of
+/-- *The polarization cocycle identity.* For a bilinear map {lean}`B` with $`2` invertible, half of
 its skew part and its quadratic diagonal satisfy the coboundary relation
-`(ω x y)/2 + q(x+y) = B x y + q x + q y`, where `ω = B - Bᵀ` and `q x = B x x / 2`.
+$`(\omega x y)/2 + q(x+y) = B x y + q x + q y`, where $`\omega = B - B^T` and `q x = B x x / 2`.
 
-Only the additive monoid structure of the source is needed: expanding `B (x + y) (x + y)` by
-biadditivity (`LinearMap.map_add`) lets the skew part cancel the mixed term `B y x`, leaving both
-diagonal terms `B x x` and `B y y` and combining the two copies of `B x y`. Subtraction is used
-only in the target. -/
+Only the additive monoid structure of the source is needed: expanding {lean}`B (x + y) (x + y)` by
+biadditivity ({name}`LinearMap.map_add`) lets the skew part cancel the mixed term {lean}`B y x`,
+leaving both diagonal terms {lean}`B x x` and {lean}`B y y` and combining the two copies of
+{lean}`B x y`. Subtraction is used only in the target. -/
 theorem polarization_cocycle (B : LinearMap.BilinMap R M N) [Invertible (2 : R)] (x y : M) :
     (⅟(2 : R) • (B - B.flip)) x y + ⅟(2 : R) • B (x + y) (x + y)
       = B x y + ⅟(2 : R) • B x x + ⅟(2 : R) • B y y := by
@@ -102,10 +108,10 @@ section AddCommMonoid
 
 variable [AddCommMonoid C] [Module R C]
 
-/-- The **polarized form** of a pairing `B : X × Y → C`: the bilinear map
-`((x, y), (x', y')) ↦ B x y'` on `X × Y`. Its skew part `((x, y), (x', y')) ↦ B x y' - B x' y`
-is alternating, and is the symplectic form of the polarization `X × Y` when `B` is a perfect
-pairing. -/
+/-- The *polarized form* of a pairing $`B : X \times Y \to C`: the bilinear map
+$`((x, y), (x', y')) \mapsto B x y'` on $`X \times Y`. Its skew part
+$`((x, y), (x', y')) \mapsto B x y' - B x' y` is alternating, and is the symplectic form of the
+polarization $`X \times Y` when {lean}`B` is a perfect pairing. -/
 def polarizedForm (B : X →ₗ[R] Y →ₗ[R] C) : LinearMap.BilinMap R (X × Y) C :=
   B.compl₁₂ (LinearMap.fst R X Y) (LinearMap.snd R X Y)
 
@@ -116,13 +122,14 @@ theorem polarizedForm_apply (B : X →ₗ[R] Y →ₗ[R] C) (w v : X × Y) :
 
 end AddCommMonoid
 
-/-- The skew part `((x, y), (x', y')) ↦ B x y' - B x' y` of a polarized form is alternating. -/
+/-- The skew part $`((x, y), (x', y')) \mapsto B x y' - B x' y` of a polarized form is alternating.
+-/
 theorem isAlt_polarizedForm_sub_flip [AddCommGroup C] [Module R C] (B : X →ₗ[R] Y →ₗ[R] C) :
     (B.polarizedForm - B.polarizedForm.flip).IsAlt := fun w ↦ by
   simp
 
-/-- The skew part `((x, y), (x', y')) ↦ B x y' - B x' y` of the polarized form of a
-nondegenerate pairing is left-separating: `X` and `Y` are complementary Lagrangians of a
+/-- The skew part $`((x, y), (x', y')) \mapsto B x y' - B x' y` of the polarized form of a
+nondegenerate pairing is left-separating: {lean}`X` and {lean}`Y` are complementary Lagrangians of a
 nondegenerate symplectic form. -/
 theorem separatingLeft_polarizedForm_sub_flip [AddCommGroup C] [Module R C]
     {B : X →ₗ[R] Y →ₗ[R] C} (hB : B.Nondegenerate) :

@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.Algebra.Module.BigOperators
 import TauCeti.LinearAlgebra.Alternating.RowOperation
 
+set_option doc.verso true
+
 /-!
 # Alternating maps on the edge frames of a simplex and its faces
 
@@ -17,10 +19,13 @@ The evaluation on a vector from an affine combination to its opposite face, foll
 that face's edge frame, is the evaluation on the full edge frame times the omitted
 barycentric coordinate and the sign of the face in the simplicial boundary.
 
-Adapted from `Mei/LinearAlgebra/Alternating/EdgeFrame.lean` in
+Adapted from [Mei/LinearAlgebra/Alternating/EdgeFrame.lean][EdgeFrame] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright: Mei contributors.
+
+[EdgeFrame]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/LinearAlgebra/Alternating/EdgeFrame.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -32,8 +37,8 @@ namespace AlternatingMap
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {n : ℕ}
 
-/-- Prepending the displacement from vertex `l` to the first vertex opposite it to that
-face's edge frame gives the full edge-frame evaluation times `(-1)^l`. -/
+/-- Prepending the displacement from vertex {lean}`l` to the first vertex opposite it to that
+face's edge frame gives the full edge-frame evaluation times $`(-1)^l`. -/
 theorem map_vecCons_sub_succAbove_zero (f : M [⋀^Fin (n + 1)]→ₗ[R] N)
     (v : Fin (n + 2) → M) (l : Fin (n + 2)) :
     f (Matrix.vecCons (v (l.succAbove 0) - v l)
@@ -58,8 +63,8 @@ theorem map_vecCons_sub_succAbove_zero (f : M [⋀^Fin (n + 1)]→ₗ[R] N)
     simp only [he, Fin.val_succ, pow_succ, mul_comm ((-1 : R) ^ (j : ℕ)), mul_smul,
       neg_one_smul, ← Int.cast_smul_eq_zsmul R, Int.cast_pow, Int.cast_neg, Int.cast_one]
 
-/-- On the edge frame of face `l`, prepending the vector from an affine combination to a
-point of the face evaluates to `(-1)^l` times the omitted weight times the full evaluation. -/
+/-- On the edge frame of face {lean}`l`, prepending the vector from an affine combination to a
+point of the face evaluates to $`(-1)^l` times the omitted weight times the full evaluation. -/
 theorem map_vecCons_sub_sum_smul_succAbove (f : M [⋀^Fin (n + 1)]→ₗ[R] N) (v : Fin (n + 2) → M)
     (l : Fin (n + 2)) {b : Fin (n + 2) → R} (hb : ∑ j, b j = 1) {y : M}
     (hy : y ∈ affineSpan R (range (v ∘ l.succAbove))) :

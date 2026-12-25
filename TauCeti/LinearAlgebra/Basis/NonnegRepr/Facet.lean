@@ -11,20 +11,23 @@ public import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Pi
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases defining a common face in the dual space
 
-The inequalities `0 ≤ φ (b k)` cut out a chamber in the dual space. If two such chambers
+The inequalities $`0 \le \varphi(b(k))` cut out a chamber in the dual space. If two such chambers
 share a face, the corresponding normal spans agree. Modulo this span, the
 remaining basis vectors agree up to reindexing and positive scaling.
 
-`Module.Basis.exists_equiv_of_dualFacet_eq` gives the change of coordinates directly.
-As in `Module.Basis.exists_equiv_apply_eq_of_repr_nonneg`, one reads the coordinates of
-one basis in itself through the other. Here the rows of the normal vectors can have
-arbitrary signs. Their contributions to the free coordinates vanish because the faces agree.
-`Module.Basis.exists_equiv_of_dualFace_eq` extends any matching of the normal indices to
-a matching of the bases with positive diagonal entries on the free coordinates.
+{forward}`Module.Basis.exists_equiv_of_dualFacet_eq` gives the change of coordinates directly. As in
+{name (scope := "TauCeti.LinearAlgebra.Basis.NonnegRepr.Basic")}`Module.Basis.exists_equiv_apply_eq_of_repr_nonneg`,
+one reads the coordinates of one basis in itself through the other. Here the rows of the normal
+vectors can have arbitrary signs. Their contributions to the free coordinates vanish because the
+faces agree. {forward}`Module.Basis.exists_equiv_of_dualFace_eq` extends any matching of the normal
+indices to a matching of the bases with positive diagonal entries on the free coordinates.
 -/
 
 public section
@@ -38,14 +41,15 @@ section Facet
 
 variable [LE R]
 
-/-- The closed face of the dual chamber cut out by vanishing on the vectors indexed by `s`. -/
+/-- The closed face of the dual chamber cut out by vanishing on the vectors indexed by {lean}`s`. -/
 def dualFace (s : Set ι) : Set (M →ₗ[R] R) :=
   {φ | (∀ i ∈ s, φ (b i) = 0) ∧ ∀ k, 0 ≤ φ (b k)}
 
 @[simp] theorem mem_dualFace_iff {φ : M →ₗ[R] R} :
     φ ∈ b.dualFace s ↔ (∀ i ∈ s, φ (b i) = 0) ∧ ∀ k, 0 ≤ φ (b k) := (Iff.rfl)
 
-/-- The closed facet of the dual chamber of `b` on which evaluation at `b i` vanishes. -/
+/-- The closed facet of the dual chamber of {lean}`b` on which evaluation at {lean}`b i` vanishes.
+-/
 def dualFacet (i : ι) : Set (M →ₗ[R] R) :=
   {φ | φ (b i) = 0 ∧ ∀ k, 0 ≤ φ (b k)}
 
@@ -69,8 +73,8 @@ def dualFacet (i : ι) : Set (M →ₗ[R] R) :=
 
 end Facet
 
-/-- If `f` identifies the basis `d` with a subfamily of `b`, restriction takes the
-corresponding closed facet onto the facet of `d`. The extension in the reverse direction
+/-- If {lean}`f` identifies the basis {lean}`d` with a subfamily of {lean}`b`, restriction takes the
+corresponding closed facet onto the facet of {lean}`d`. The extension in the reverse direction
 sets all omitted coordinates to zero. -/
 theorem image_dualFacet {R M N : Type*} [CommSemiring R] [LE R]
     [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
@@ -99,9 +103,9 @@ section Flags
 variable {P : Type*} {J : P → Type*} [LE R] (b : ∀ p, Basis (J p) R M)
   (τ : Equiv.Perm (Σ p, J p))
 
-/-- Crossing a facet through `η` permutes the flags of the chambers containing `η`
-whose distinguished vector is killed by `η`. A flag is a basis together with one
-of its indices. The permutation `τ` is required to preserve the associated dual facet. -/
+/-- Crossing a facet through {lean}`η` permutes the flags of the chambers containing {lean}`η`
+whose distinguished vector is killed by {lean}`η`. A flag is a basis together with one
+of its indices. The permutation {lean}`τ` is required to preserve the associated dual facet. -/
 def dualFacetPerm (hf : ∀ u, (b u.1).dualFacet u.2 = (b (τ u).1).dualFacet (τ u).2)
     (η : M →ₗ[R] R) :
     Equiv.Perm (Σ p : {p // ∀ i, 0 ≤ η (b p i)}, {i // η (b p.val i) = 0}) :=
@@ -228,7 +232,7 @@ private theorem exists_index_of_dualFace_eq (h : b.dualFace s = c.dualFace t)
   by_contra hn
   exact (mul_pos hpos (((hrow m hm).2 l).lt_of_ne (Ne.symm hn))).ne' hz
 
-/-- **Matching across a common face.** Any matching of the vanishing indices extends
+/-- *Matching across a common face.* Any matching of the vanishing indices extends
 to one of all the basis vectors. Outside the vanishing rows the change of basis is
 diagonal, with positive diagonal entries. -/
 theorem exists_equiv_of_dualFace_eq (h : b.dualFace s = c.dualFace t) (n : s ≃ t) :
@@ -243,7 +247,7 @@ theorem exists_equiv_of_dualFace_eq (h : b.dualFace s = c.dualFace t) (n : s ≃
   rw [hgf] at hp
   exact hp
 
-/-- **Matching across a common facet.** After matching the normals, the change of basis
+/-- *Matching across a common facet.* After matching the normals, the change of basis
 is diagonal with positive diagonal entries away from the normal row. In particular,
 each remaining vector is a positive multiple of its match modulo the normal. -/
 theorem exists_equiv_of_dualFacet_eq (h : b.dualFacet i = c.dualFacet j) :

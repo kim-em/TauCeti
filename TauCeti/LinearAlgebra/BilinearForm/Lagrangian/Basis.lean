@@ -12,36 +12,40 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.BilinearForm.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic bases extending a prescribed Lagrangian basis
 
 Every basis of a Lagrangian subspace of a finite-dimensional symplectic space extends to a
-symplectic basis, with the original vectors at the `Sum.inl` positions. In particular, an
+symplectic basis, with the original vectors at the {name}`Sum.inl` positions. In particular, an
 ordered basis adapted to a flag in the Lagrangian retains that flag after the extension.
 This allows a triangularizing basis on an invariant Lagrangian to be used as the isotropic
 half of symplectic coordinates.
 
 The construction works in every characteristic. First extend the coordinate functionals of
-the prescribed basis to the ambient space using Mathlib's `Subspace.dualLift`, then use
-`LinearMap.BilinForm.toDual` to find dual partners. Correct the partners by a strictly
+the prescribed basis to the ambient space using Mathlib's {name}`Subspace.dualLift`, then use
+{name}`LinearMap.BilinForm.toDual` to find dual partners. Correct the partners by a strictly
 triangular combination of the original vectors to make them isotropic. The correction uses
 no division by two and is proved over a commutative ring.
 
-The resulting family has Gram matrix `Matrix.J`, so it is a basis by
-`LinearMap.BilinForm.linearIndependent_of_apply_eq_J` and dimension counting.
+The resulting family has Gram matrix {name}`Matrix.J`, so it is a basis by
+{name}`LinearMap.BilinForm.linearIndependent_of_apply_eq_J` and dimension counting.
 
-Our convention is Mathlib's `Matrix.J`: the dual vector pairs to `1` with its prescribed
-partner, and the prescribed vector pairs to `-1` with its dual.
+Our convention is Mathlib's {name}`Matrix.J`: the dual vector pairs to $`1` with its prescribed
+partner, and the prescribed vector pairs to $`-1` with its dual.
 
-For a symmetric form over a ring in which `2` is invertible, dual partners of an isotropic family
-can likewise be chosen isotropic (`LinearMap.BilinForm.IsSymm.exists_dual_isotropic_family`),
-with half of each diagonal pairing in the correction.
+For a symmetric form over a ring in which $`2` is invertible, dual partners of an isotropic family
+can likewise be chosen isotropic
+({forward}`LinearMap.BilinForm.IsSymm.exists_dual_isotropic_family`), with half of each diagonal
+pairing in the correction.
 
 ## References
 
-* E. Artin, *Geometric Algebra* (1957), Theorem 3.7.
-* J. S. Milne, *Algebraic Groups* (2017), §24.6 (symplectic groups and isotropic flags).
+* E. Artin, _Geometric Algebra_ (1957), Theorem 3.7.
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6 (symplectic groups and isotropic flags).
 -/
 
 public section
@@ -57,7 +61,7 @@ variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
   {ι : Type*} [Finite ι] [DecidableEq ι] {B : BilinForm R V}
 
 /-- Dual partners of an isotropic family can be chosen isotropic, over any commutative ring.
-Here `B (f i) (e j) = δᵢⱼ` fixes the signs to agree with `Matrix.J`. -/
+Here $`B(f(i), e(j)) = \delta_{ij}` fixes the signs to agree with {name}`Matrix.J`. -/
 theorem IsAlt.exists_dual_isotropic_family (hB : B.IsAlt) (e f : ι → V)
     (he : ∀ i j, B (e i) (e j) = 0)
     (hfe : ∀ i j, B (f i) (e j) = if i = j then 1 else 0) :
@@ -87,7 +91,8 @@ theorem IsAlt.exists_dual_isotropic_family (hB : B.IsAlt) (e f : ι → V)
   · simp [c, hji, not_lt_of_gt hji]
 
 /-- Dual partners of an isotropic family can be chosen isotropic for a symmetric form, over any
-commutative ring in which `2` is invertible: `B (f i) (e j) = δᵢⱼ` and `B (f i) (f j) = 0`. -/
+commutative ring in which $`2` is invertible: $`B(f(i), e(j)) = \delta_{ij}` and
+{lean}`∀ i j, B (f i) (f j) = 0`. -/
 theorem IsSymm.exists_dual_isotropic_family [Invertible (2 : R)] (hB : B.IsSymm) (e f : ι → V)
     (he : ∀ i j, B (e i) (e j) = 0)
     (hfe : ∀ i j, B (f i) (e j) = if i = j then 1 else 0) :
@@ -127,7 +132,7 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensiona
   {ι : Type*} [Fintype ι] [DecidableEq ι] {B : BilinForm K V}
 
 /-- A prescribed basis of an isotropic subspace of half the ambient dimension extends to a
-symplectic basis. The original basis vectors occupy the `Sum.inl` positions, in their given
+symplectic basis. The original basis vectors occupy the {name}`Sum.inl` positions, in their given
 order; the result holds in characteristic two as well. -/
 theorem IsAlt.exists_basis_toMatrix_eq_J_inl_eq_of_finrank
     (hB : B.IsAlt) (hnd : B.Nondegenerate) {U : Submodule K V} (e : Basis ι K U)
@@ -159,8 +164,8 @@ theorem IsAlt.exists_basis_toMatrix_eq_J_inl_eq_of_finrank
   · rw [hb]
     rfl
 
-/-- Every prescribed basis of a Lagrangian subspace extends to a symplectic basis, with
-the prescribed vectors as its isotropic half. A Lagrangian is expressed by `U = B.orthogonal U`;
+/-- Every prescribed basis of a Lagrangian subspace extends to a symplectic basis, with the
+prescribed vectors as its isotropic half. A Lagrangian is expressed by {lean}`U = B.orthogonal U`;
 no restriction on the characteristic or on the finite basis index type is needed. -/
 theorem IsAlt.exists_basis_toMatrix_eq_J_inl_eq
     (hB : B.IsAlt) (hnd : B.Nondegenerate) {U : Submodule K V} (e : Basis ι K U)

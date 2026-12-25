@@ -10,13 +10,16 @@ public import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
 public import TauCeti.RingTheory.TensorProduct.CentralBaseChange
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Central base change of a bilinear form
 
-For commutative `R`-algebras `E` and `A`, an `E`-bilinear form on `M` induces an
-`A ⊗[R] E`-bilinear form on `A ⊗[R] M`. We use the action of `TauCeti.CentralBaseChange`
-so that the extended form and the ordinary base change of its trace have the same domain.
-On pure tensors the pairing sends `(a ⊗ x, b ⊗ y)` to `ab ⊗ B(x, y)`.
+For commutative $`R`-algebras $`E` and $`A`, an $`E`-bilinear form on $`M` induces an
+$`A \otimes_{R} E`-bilinear form on $`A \otimes_{R} M`. We use the action of
+{forward}`TauCeti.CentralBaseChange` so that the extended form and the ordinary base change of its
+trace have the same domain. On pure tensors the pairing sends $`(a \otimes x, b \otimes y)` to
+$`ab \otimes B(x, y)`.
 -/
 
 public section
@@ -50,7 +53,8 @@ private theorem baseChange_restrictScalars_smul (B : LinearMap.BilinForm E M) (t
         simp [smul_eq_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_assoc, mul_left_comm]
 
 variable (R A) in
-/-- Central base change of an `E`-bilinear form along `R → A`, with values in `A ⊗[R] E`. -/
+/-- Central base change of an {lean}`E`-bilinear form along $`R \to A`, with values in
+$`A \otimes_{R} E`. -/
 noncomputable def centralBaseChange (B : LinearMap.BilinForm E M) :
     LinearMap.BilinForm (A ⊗[R] E) (A ⊗[R] M) :=
   let C := BilinMap.baseChange A (B.restrictScalars₁₂ R R)
@@ -60,7 +64,7 @@ noncomputable def centralBaseChange (B : LinearMap.BilinForm E M) :
     (fun x y z ↦ map_add (C x) y z)
     (fun t x y ↦ (baseChange_restrictScalars_smul B t x y).2)
 
-/-- The extended pairing on pure tensors multiplies the coefficients in `A`. -/
+/-- The extended pairing on pure tensors multiplies the coefficients in {lean}`A`. -/
 @[simp]
 theorem centralBaseChange_tmul (B : LinearMap.BilinForm E M) (a b : A) (x y : M) :
     B.centralBaseChange R A (a ⊗ₜ[R] x) (b ⊗ₜ[R] y) = (a * b) ⊗ₜ[R] B x y :=

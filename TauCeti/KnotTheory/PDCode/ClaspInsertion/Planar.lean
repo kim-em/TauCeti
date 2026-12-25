@@ -7,21 +7,25 @@ module
 
 public import TauCeti.KnotTheory.PDCode.ClaspInsertion.Basic
 
+set_option doc.verso true
+
 /-!
 # Planarity of two-arc Reidemeister clasps
 
-A clasp on two distinct arcs is planar exactly when its input is planar and
-its arcs either border the same face on the chosen sides or belong to different connected
-components of the crossing graph. This is the incidence condition in the two-arc generator
-of `TauCeti.OrientedPDCode.IsReidemeisterMove`. It includes joining two crossing-bearing components,
-which the same-face criterion alone does not cover.
+A clasp on two distinct arcs is planar exactly when its input is planar and its arcs either border
+the same face on the chosen sides or belong to different connected components of the crossing graph.
+This is the incidence condition in the two-arc generator of
+{name (scope := "TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Equivalence")}`TauCeti.OrientedPDCode.IsReidemeisterMove`.
+It includes joining two crossing-bearing components, which the same-face criterion alone does not
+cover.
 
 The crossing-graph component calculation and the face counts are supplied by
-`PDCode.card_monodromyOrbit_insertClasp_add_one_of_not_mem_orbit` and the clasp-insertion API.
-Crossing-free circles are unaffected; insertions involving such circles use separate operations.
+{name (full := TauCeti.PDCode.card_monodromyOrbit_insertClasp_add_one_of_not_mem_orbit)}`PDCode.card_monodromyOrbit_insertClasp_add_one_of_not_mem_orbit`
+and the clasp-insertion API. Crossing-free circles are unaffected; insertions involving such circles
+use separate operations.
 
-Reference: W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 1, the second
-Reidemeister move; S. K. Lando and A. K. Zvonkin, *Graphs on Surfaces and Their Applications*,
+Reference: W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 1, the second
+Reidemeister move; S. K. Lando and A. K. Zvonkin, _Graphs on Surfaces and Their Applications_,
 §1.3, rotation systems and faces.
 -/
 

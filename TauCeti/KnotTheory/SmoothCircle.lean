@@ -11,50 +11,60 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 import Mathlib.Geometry.Manifold.Algebra.SMul
 import Mathlib.Tactic.FinCases
 import TauCeti.Geometry.Manifold.Algebra.LieGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth circle presentations
 
-The geometric presentation of an oriented knot in a manifold is a smooth embedding of the
-standard oriented circle into that manifold.  This file specializes `TauCeti.SmoothEmbedding` to
-that source, without introducing a privileged `Knot` type, and supplies the two canonical kinds
-of reparametrization of the circle:
+The geometric presentation of an oriented knot in a manifold is a smooth embedding of the standard
+oriented circle into that manifold. This file specializes {name}`TauCeti.SmoothEmbedding` to that
+source, without introducing a privileged type of knots, and supplies the two canonical kinds of
+reparametrization of the circle:
 
-* rotation by `a : Circle`, which preserves the standard orientation;
+* rotation by $`a` in {name}`Circle`, which preserves the standard orientation;
 * complex conjugation, which reverses it.
 
 The rotations use Mathlib's smooth scalar-action diffeomorphisms for the analytic Lie group
-`Circle`; reflection is the smooth inversion map of that group.  The resulting operations on
-`TauCeti.SmoothCircleEmbedding` are instances of the general source-reparametrization operation
-`TauCeti.SmoothEmbedding.compDiffeomorph`.  In particular, they preserve the image and commute
-with transport by a diffeomorphism of the ambient manifold.
+{name}`Circle`; reflection is the smooth inversion map of that group. The resulting operations on
+{forward}`TauCeti.SmoothCircleEmbedding` are instances of the general source-reparametrization
+operation {name}`TauCeti.SmoothEmbedding.compDiffeomorph`. In particular, they preserve the image
+and commute with transport by a diffeomorphism of the ambient manifold.
 
 A parametrization gives the image circle its orientation.  A framing is deliberately not included
 here: defining a push-off as a framing requires the tubular-neighbourhood interface.  The
 unoriented presentation is likewise a later quotient by orientation-reversing reparametrizations,
 rather than a second bundled embedding type.
 
-The first concrete presentations are the **great circles** of a unit sphere: a linear isometry
-`ι : ℂ →ₗᵢ[ℝ] E` carries the standard circle onto the great circle of the sphere of `E` cut out by
-the plane `ι ℂ`, and the resulting smooth embedding `TauCeti.SmoothCircleEmbedding.greatCircle ι`
-is a smooth circle presentation.  The **unknot** is the great circle of `S³ ⊆ ℝ⁴` cut out by the
-first coordinate plane, with the orientation of the standard circle.
+The first concrete presentations are the *great circles* of a unit sphere: a linear isometry
+$`\iota`, a {name}`LinearIsometry` from $`\mathbb{C}` to $`E` over $`\mathbb{R}` carries the
+standard circle onto the great circle of the sphere of $`E` cut out by the plane
+$`\iota \mathbb{C}`, and the resulting smooth embedding
+{forward}`TauCeti.SmoothCircleEmbedding.greatCircle` applied to $`\iota` is a smooth circle
+presentation. The *unknot* is the
+great circle of $`S^3 \subseteq \mathbb{R}^4` cut out by the first coordinate plane, with the
+orientation of the standard circle.
 
 ## Main definitions
 
-* `TauCeti.circleRotationHom`: the smooth rotation action of `Circle` on itself.
-* `TauCeti.circleReflection`: complex conjugation as a self-diffeomorphism of `Circle`.
-* `TauCeti.SmoothCircleEmbedding`: smooth embeddings of the standard circle into a manifold.
-* `TauCeti.SmoothCircleEmbedding.rotate`: orientation-preserving reparametrization by a rotation.
-* `TauCeti.SmoothCircleEmbedding.reverse`: orientation-reversing reparametrization by conjugation.
-* `TauCeti.SmoothCircleEmbedding.greatCircle`: the great circle cut out of a unit sphere by a
-  linear isometric copy of the complex plane.
-* `TauCeti.unknot`: the unknot in `S³`, the great circle of the first coordinate plane of `ℝ⁴`
-  (`TauCeti.unknot_eq_greatCircle`).
+* {forward}`TauCeti.circleRotationHom`: the smooth rotation action of {name}`Circle` on itself.
+* {forward}`TauCeti.circleReflection`: complex conjugation as a self-diffeomorphism of
+  {name}`Circle`.
+* {forward}`TauCeti.SmoothCircleEmbedding`: smooth embeddings of the standard circle into a
+  manifold.
+* {forward}`TauCeti.SmoothCircleEmbedding.rotate`: orientation-preserving reparametrization by a
+  rotation.
+* {forward}`TauCeti.SmoothCircleEmbedding.reverse`: orientation-reversing reparametrization by
+  conjugation.
+* {forward}`TauCeti.SmoothCircleEmbedding.greatCircle`: the great circle cut out of a unit sphere by
+  a linear isometric copy of the complex plane.
+* {forward}`TauCeti.unknot`: the unknot in $`S^3`, the great circle of the first coordinate plane of
+  $`\mathbb{R}^4` ({forward}`TauCeti.unknot_eq_greatCircle`).
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1.
 -/
 
 public section
@@ -106,7 +116,7 @@ theorem circleReflection_mul_self : circleReflection * circleReflection = 1 := b
 theorem circleReflection_inv : circleReflection⁻¹ = circleReflection := by
   exact inv_eq_of_mul_eq_one_right circleReflection_mul_self
 
-/-- Reflection conjugates rotation by `a` to rotation by `a⁻¹`. -/
+/-- Reflection conjugates rotation by {lean}`a` to rotation by $`a^{-1}`. -/
 @[simp]
 theorem circleReflection_mul_circleRotationHom (a : Circle) :
     circleReflection * circleRotationHom a = circleRotationHom (a⁻¹) * circleReflection := by
@@ -115,7 +125,7 @@ theorem circleReflection_mul_circleRotationHom (a : Circle) :
   simp only [Diffeomorph.mul_apply, circleReflection_apply, circleRotationHom_apply_apply,
     mul_inv_rev, mul_comm]
 
-/-- A smooth circle presentation in a manifold modelled on `I` is a smooth embedding of the
+/-- A smooth circle presentation in a manifold modelled on {lean}`I` is a smooth embedding of the
 standard complex unit circle into the manifold.  Its parametrization orients the image circle. -/
 abbrev SmoothCircleEmbedding
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -129,8 +139,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- Reparametrize a smooth circle embedding by the orientation-preserving rotation `x ↦ a * x`.
-This changes the marked parametrization but not the oriented image. -/
+/-- Reparametrize a smooth circle embedding by the orientation-preserving rotation
+$`x \mapsto a \cdot x`. This changes the marked parametrization but not the oriented image. -/
 def rotate (f : SmoothCircleEmbedding I M) (a : Circle) : SmoothCircleEmbedding I M :=
   f.compDiffeomorph (circleRotationHom a)
 
@@ -141,7 +151,7 @@ theorem rotate_apply (f : SmoothCircleEmbedding I M) (a x : Circle) :
     f.rotate a x = f (a * x) := by
   rw [rotate.eq_def, SmoothEmbedding.compDiffeomorph_apply, circleRotationHom_apply_apply]
 
-/-- Rotation by `1` does not change a smooth circle embedding. -/
+/-- Rotation by $`1` does not change a smooth circle embedding. -/
 @[simp]
 theorem rotate_one (f : SmoothCircleEmbedding I M) : f.rotate 1 = f := by
   apply SmoothEmbedding.ext
@@ -179,7 +189,7 @@ conjugation. -/
 def reverse (f : SmoothCircleEmbedding I M) : SmoothCircleEmbedding I M :=
   f.compDiffeomorph circleReflection
 
-/-- Reversing a smooth circle presentation sends the parameter `x` to `x⁻¹`. -/
+/-- Reversing a smooth circle presentation sends the parameter {lean}`x` to $`x^{-1}`. -/
 @[simp]
 theorem reverse_apply (f : SmoothCircleEmbedding I M) (x : Circle) :
     f.reverse x = f x⁻¹ := by
@@ -197,7 +207,7 @@ theorem reverse_reverse (f : SmoothCircleEmbedding I M) : f.reverse.reverse = f 
 theorem range_reverse (f : SmoothCircleEmbedding I M) : range f.reverse = range f :=
   SmoothEmbedding.range_compDiffeomorph f circleReflection
 
-/-- Reversing after rotation by `a` is rotating the reversed presentation by `a⁻¹`. -/
+/-- Reversing after rotation by {lean}`a` is rotating the reversed presentation by $`a^{-1}`. -/
 @[simp]
 theorem reverse_rotate (f : SmoothCircleEmbedding I M) (a : Circle) :
     (f.rotate a).reverse = f.reverse.rotate (a⁻¹) := by
@@ -238,8 +248,9 @@ attribute [local instance] finrank_real_complex_fact'
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- The **great circle** of the unit sphere of `E` cut out by a linear isometric copy
-`ι : ℂ →ₗᵢ[ℝ] E` of the complex plane, parametrized by the standard circle through `ι`. -/
+/-- The *great circle* of the unit sphere of {lean}`E` cut out by a linear isometric copy
+{lean}`ι : ℂ →ₗᵢ[ℝ] E` of the complex plane, parametrized by the standard circle through {lean}`ι`.
+-/
 def greatCircle (ι : ℂ →ₗᵢ[ℝ] E) : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1) :=
   SmoothEmbedding.ofIsSmoothEmbedding
     (fun z : Circle ↦ ι.unitSphereMap ⟨z, mem_sphere_zero_iff_norm.2 (Circle.norm_coe z)⟩)
@@ -248,7 +259,7 @@ def greatCircle (ι : ℂ →ₗᵢ[ℝ] E) : SmoothCircleEmbedding (𝓡 n) (sp
     -- `ι.unitSphereMap` applies verbatim.
     ι.isSmoothEmbedding_unitSphereMap
 
-/-- A great circle sends a point `z` of the standard circle to `ι z`. -/
+/-- A great circle sends a point {lean}`z` of the standard circle to {lean}`ι z`. -/
 @[simp]
 theorem coe_greatCircle_apply (ι : ℂ →ₗᵢ[ℝ] E) (z : Circle) :
     (greatCircle (n := n) ι z : E) = ι z :=
@@ -263,8 +274,8 @@ end SmoothCircleEmbedding
 
 open Metric Module
 
-/-- The standard isometric inclusion of the complex plane into `ℝ⁴` as the first coordinate plane,
-`z ↦ (Re z, Im z, 0, 0)`. -/
+/-- The standard isometric inclusion of the complex plane into $`\mathbb{R}^4` as the first
+coordinate plane, $`z \mapsto (\operatorname{Re} z, \operatorname{Im} z, 0, 0)`. -/
 def complexToEuclideanFour : ℂ →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4) where
   toLinearMap := Complex.reLm.smulRight (EuclideanSpace.single 0 1) +
     Complex.imLm.smulRight (EuclideanSpace.single 1 1)
@@ -281,24 +292,25 @@ theorem complexToEuclideanFour_apply (z : ℂ) :
       z.re • EuclideanSpace.single 0 1 + z.im • EuclideanSpace.single 1 1 :=
   (rfl)
 
-/-- The first coordinate plane of `ℝ⁴` is the image of the first factor of `ℂ²` under
-`TauCeti.complexProdToEuclideanFour`. -/
+/-- The first coordinate plane of $`\mathbb{R}^4` is the image of the first factor of
+$`\mathbb{C}^2` under {name}`TauCeti.complexProdToEuclideanFour`. -/
 theorem complexProdToEuclideanFour_toLp_zero (z : ℂ) :
     complexProdToEuclideanFour (WithLp.toLp 2 (z, 0)) = complexToEuclideanFour z := by
   ext i
   fin_cases i <;> simp
 
-/-- The **unknot** in `S³`: the great circle cut out by the first coordinate plane of `ℝ⁴`, with the
-orientation of the standard circle. -/
+/-- The *unknot* in $`S^3`: the great circle cut out by the first coordinate plane of
+$`\mathbb{R}^4`, with the orientation of the standard circle. -/
 def unknot : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :=
   SmoothCircleEmbedding.greatCircle complexToEuclideanFour
 
-/-- The unknot is the great circle cut out by the first coordinate plane of `ℝ⁴`. -/
+/-- The unknot is the great circle cut out by the first coordinate plane of $`\mathbb{R}^4`. -/
 theorem unknot_eq_greatCircle :
     unknot = SmoothCircleEmbedding.greatCircle complexToEuclideanFour :=
   (rfl)
 
-/-- The unknot sends a point `z` of the standard circle to `(Re z, Im z, 0, 0)`. -/
+/-- The unknot sends a point {lean}`z` of the standard circle to
+$`(\operatorname{Re} z, \operatorname{Im} z, 0, 0)`. -/
 @[simp]
 theorem coe_unknot_apply (z : Circle) :
     (unknot z : EuclideanSpace ℝ (Fin 4)) =

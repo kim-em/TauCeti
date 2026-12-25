@@ -12,56 +12,63 @@ import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.Matrix.GaussSum
 import TauCeti.LinearAlgebra.Matrix.Symmetric
 import TauCeti.LinearAlgebra.Submodule.Compl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss sum of the lower constituents of a Jordan splitting
 
-Let `B` be a symmetric form on a finite free module `M` over a local ring, with a Jordan splitting
-`N` with respect to `π`, where `2 ∣ π`. Reduce the Gram matrix `G` of the sum `L₍ⱼ₎` of the
-constituents of index at most `j` along a ring homomorphism `f` to a finite ring `S` that kills
-`2 π ^ (j + 1)`, and form the Gauss sum `∑_x ψ(xᵀ f(G) x)` for an additive character `ψ` of `S`.
-If the constituent `N (j + 1)` is even at its own scale (of type II, possibly zero), this Gauss
-sum is an isometry invariant of `B`, although `L₍ⱼ₎` is not
-(`LinearMap.BilinForm.IsJordanSplitting.sum_addChar_dotProduct_toMatrix_mulVec_eq_of_equivalent`).
-Over `ℤ_[2]`, with `f` the reduction modulo `2 ^ (j + 2)` and `ψ` the standard character of
-`ℤ/2 ^ (j + 2)`, this is the Gauss sum `∑_x e(xᵀ G x / 2 ^ (j + 2))` over `(ℤ/2 ^ (j + 2))ⁿ`.
+Let $`B` be a symmetric form on a finite free module $`M` over a local ring, with a Jordan splitting
+$`N` with respect to $`\pi`, where $`2 \mid \pi`. Reduce the Gram matrix $`G` of the sum $`L_{(j)}`
+of the constituents of index at most $`j` along a ring homomorphism $`f` to a finite ring $`S` that
+kills $`2 \pi^{j + 1}`, and form the Gauss sum $`\sum_x \psi(x^T f(G) x)` for an additive character
+$`\psi` of $`S`. If the constituent $`N(j + 1)` is even at its own scale (of type II, possibly
+zero), this Gauss sum is an isometry invariant of $`B`, although $`L_{(j)}` is not
+({forward}`LinearMap.BilinForm.IsJordanSplitting.sum_addChar_dotProduct_toMatrix_mulVec_eq_of_equivalent`).
+Over $`\mathbb{Z}_2`, with $`f` the reduction modulo $`2^{j + 2}` and $`\psi` the standard character
+of $`\mathbb{Z}/2^{j + 2}`, this is the Gauss sum $`\sum_x e(x^T G x / 2^{j + 2})` over
+$`(\mathbb{Z}/2^{j + 2})^n`.
 
-This invariant sees the oddity, which the determinant of `L₍ⱼ₎` does not. Over `ℤ_[2]`, a unit `u`
-has `∑_{x ∈ ℤ/4} e(u x² / 4) = 2 (1 + i ^ u)`, so the lower constituents `⟨1, 1⟩` and `⟨3, 3⟩` of
-`⟨1, 1⟩ ⊥ 2 !![0, 1; 1, 0]` and `⟨3, 3⟩ ⊥ 2 !![0, 1; 1, 0]` have the Gauss sums `8i` and `-8i`
-modulo `4`, while their determinants `1` and `9` are both squares. So these two lattices are not
-isometric. On the other hand, the sign walking `⟨1⟩ ⊥ 2 !![0, 1; 1, 0] ≅ ⟨5⟩ ⊥ 2 !![2, 1; 1, 2]`
-(`TauCeti.equivalent_toBilin'_unary_two_hyperbolic`) changes the lower constituent from `⟨1⟩` to
-`⟨5⟩`, and both have the Gauss sum `2 (1 + i)` modulo `4`. Conditions on the partial sums `L₍ⱼ₎`
-beyond their determinants enter O'Meara's classification of lattices over dyadic local fields
-(93:28), and this Gauss sum is such a condition for lattices over `ℤ_[2]`, complementing the
-determinant condition of
-`LinearMap.BilinForm.IsJordanSplitting.exists_sq_mul_det_toMatrix_eq_of_equivalent`.
+This invariant sees the oddity, which the determinant of $`L_{(j)}` does not. Over $`\mathbb{Z}_2`,
+a unit $`u` has $`\sum_{x \in \mathbb{Z}/4} e(u x^2 / 4) = 2 (1 + i^u)`, so the lower constituents
+$`\langle1, 1\rangle` and $`\langle3, 3\rangle` of
+$`\langle1, 1\rangle \bot 2 \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}` and
+$`\langle3, 3\rangle \bot 2 \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}` have the Gauss sums $`8i`
+and $`-8i` modulo $`4`, while their determinants $`1` and $`9` are both squares. So these two
+lattices are not isometric. On the other hand, the sign walking
+$`\langle1\rangle \bot 2 \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \cong \langle5\rangle \bot 2 \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}`
+({name (scope := "TauCeti.NumberTheory.Padics.BilinearForm.MixedSignWalking.Basic")}`TauCeti.equivalent_toBilin'_unary_two_hyperbolic`)
+changes the lower constituent from $`\langle1\rangle` to $`\langle5\rangle`, and both have the Gauss
+sum $`2 (1 + i)` modulo $`4`. Conditions on the partial sums $`L_{(j)}` beyond their determinants
+enter O'Meara's classification of lattices over dyadic local fields (93:28), and this Gauss sum is
+such a condition for lattices over $`\mathbb{Z}_2`, complementing the determinant condition of
+{name (scope := "TauCeti.LinearAlgebra.BilinearForm.JordanSplitting.Determinant")}`LinearMap.BilinForm.IsJordanSplitting.exists_sq_mul_det_toMatrix_eq_of_equivalent`.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsJordanSplitting.sum_addChar_dotProduct_toMatrix_mulVec_eq_of_equivalent`:
-  if `N (j + 1)` is even at its own scale, then the Gauss sums of the sums of the constituents of
-  index at most `j` of Jordan splittings of isometric forms agree.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.sum_addChar_dotProduct_toMatrix_mulVec_eq_of_equivalent`:
+  if $`N(j + 1)` is even at its own scale, then the Gauss sums of the sums of the constituents of
+  index at most $`j` of Jordan splittings of isometric forms agree.
 
 ## Implementation notes
 
-In a basis of `M` adapted to the decomposition `M = L₍ⱼ₎ ⊕ U`, with `U` the sum of the
-constituents of index above `j`, the Gram matrix of `B` is block diagonal, so its Gauss sum is the
-product of the Gauss sums of `L₍ⱼ₎` and of `U`
-(`Matrix.sum_addChar_dotProduct_fromBlocks_zero_zero_mulVec`). The Gram matrix of `U` is
-`π ^ (j + 1) (D + Dᵀ)` for some `D`, because its entries are divisible by `π ^ (j + 1)` and its
-diagonal by `2 π ^ (j + 1)`
-(`LinearMap.BilinForm.IsJordanSplitting.two_mul_pow_succ_dvd_apply_self_of_mem_biSup`). So its
-quadratic form vanishes modulo `2 π ^ (j + 1)`, and its Gauss sum is the number of vectors. The
-Gauss sum of the Gram matrix of `B` does not depend on the basis
-(`LinearMap.BilinForm.sum_addChar_dotProduct_toMatrix_map_mulVec_eq`), and that of `U` is the same
-for both splittings, because the ranks agree.
+In a basis of $`M` adapted to the decomposition $`M = L_{(j)} \oplus U`, with $`U` the sum of the
+constituents of index above $`j`, the Gram matrix of $`B` is block diagonal, so its Gauss sum is the
+product of the Gauss sums of $`L_{(j)}` and of $`U`
+({name}`Matrix.sum_addChar_dotProduct_fromBlocks_zero_zero_mulVec`). The Gram matrix of $`U` is
+$`\pi^{j + 1} (D + D^T)` for some $`D`, because its entries are divisible by $`\pi^{j + 1}` and its
+diagonal by $`2 \pi^{j + 1}`
+({name}`LinearMap.BilinForm.IsJordanSplitting.two_mul_pow_succ_dvd_apply_self_of_mem_biSup`). So its
+quadratic form vanishes modulo $`2 \pi^{j + 1}`, and its Gauss sum is the number of vectors. The
+Gauss sum of the Gram matrix of $`B` does not depend on the basis
+({name}`LinearMap.BilinForm.sum_addChar_dotProduct_toMatrix_map_mulVec_eq`), and that of $`U` is the
+same for both splittings, because the ranks agree.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93, in particular 93:28.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93, in particular 93:28.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
 -/
 
 public section
@@ -76,10 +83,10 @@ variable {R M M' S T : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCom
   [Module R M'] [CommRing S] [Fintype S] [CommRing T] {B : BilinForm R M}
   {N : ℕ → Submodule R M} {π : R}
 
-/-- The Gauss sum of the Gram matrix of `B` in a basis adapted to the decomposition into the
-constituents of index at most `j` and those above `j` is `#S ^ #κ` times the Gauss sum of the
-constituents of index at most `j`, when `f` kills `2 π ^ (j + 1)` and `N (j + 1)` is even at its
-own scale. -/
+/-- The Gauss sum of the Gram matrix of {lean}`B` in a basis adapted to the decomposition into the
+constituents of index at most {lean}`j` and those above {lean}`j` is
+{lean}`Fintype.card S ^ Fintype.card κ` times the Gauss sum of the constituents of index at most
+{lean}`j`, when {lean}`f` kills $`2 \pi^{j + 1}` and {lean}`N (j + 1)` is even at its own scale. -/
 private theorem IsJordanSplitting.sum_addChar_toMatrix_map_prod (h : B.IsJordanSplitting π N)
     (hB : B.IsSymm) (h2 : 2 ∣ π) {j : ℕ} (hnext : ∀ w ∈ N (j + 1), 2 * π ^ (j + 1) ∣ B w w)
     (f : R →+* S) (hf : f (2 * π ^ (j + 1)) = 0) (ψ : AddChar S T) {ι κ : Type*} [Fintype ι]
@@ -125,21 +132,25 @@ private theorem IsJordanSplitting.sum_addChar_toMatrix_map_prod (h : B.IsJordanS
     mul_comm]
   simp [hU]
 
-/-- **The Gauss sum of the lower constituents of a Jordan splitting.** Let `R` be a local ring and
-`π ∈ R` a non-zero-divisor with `2 ∣ π`, for instance `ℤ_[2]` with `π = 2`. Let `B` be a symmetric
-form on a finite free module, isometric to a form `B'`, and let `N` and `N'` be Jordan splittings
-of `B` and `B'` with respect to `π`. Suppose that `N (j + 1)` is even at its own scale (of type II,
-possibly zero). Let `f : R →+* S` be a ring homomorphism to a finite ring that kills
-`2 * π ^ (j + 1)`, and `ψ` an additive character of `S` with values in a domain of characteristic
-zero. Then in any bases of the sums of the constituents of index at most `j` of the two
-splittings, the Gram matrices `G` and `G'` have the same Gauss sum
-`∑_x ψ(xᵀ f(G) x) = ∑_x ψ(xᵀ f(G') x)`.
+/-- *The Gauss sum of the lower constituents of a Jordan splitting.* Let {lean}`R` be a local ring
+and $`\pi \in R` a non-zero-divisor with $`2 \mid \pi`, for instance $`\mathbb{Z}_2` with
+$`\pi = 2`. Let {lean}`B` be a symmetric form on a finite free module, isometric to a form
+{lean}`B'`, and let {lean}`N` and {lean}`N'` be Jordan splittings of {lean}`B` and {lean}`B'` with
+respect to {lean}`π`. Suppose that {lean}`N (j + 1)` is even at its own scale (of type II, possibly
+zero). Let {lean}`f : R →+* S` be a ring homomorphism to a finite ring that kills
+$`2 \cdot \pi^{j + 1}`, and {lean}`ψ` an additive character of {lean}`S` with values in a domain of
+characteristic zero. Then in any bases of the sums of the constituents of index at most {lean}`j` of
+the two splittings, the Gram matrices $`G` and $`G'` have the same Gauss sum
+$`\sum_x \psi(x^T f(G) x) = \sum_x \psi(x^T f(G') x)`.
 
-Over `ℤ_[2]`, with `f` the reduction modulo `2 ^ (j + 2)`, this invariant detects the oddity:
-`⟨1, 1⟩ ⊥ 2 !![0, 1; 1, 0]` and `⟨3, 3⟩ ⊥ 2 !![0, 1; 1, 0]` are not isometric, since `⟨1, 1⟩` and
-`⟨3, 3⟩` have the Gauss sums `8i` and `-8i` modulo `4`. The parity hypothesis cannot be dropped:
-`⟨1⟩ ⊥ ⟨2⟩ ≅ ⟨3⟩ ⊥ ⟨6⟩`, while `⟨1⟩` and `⟨3⟩` have the Gauss sums `2 (1 + i)` and `2 (1 - i)`
-modulo `4`. -/
+Over $`\mathbb{Z}_2`, with {lean}`f` the reduction modulo $`2^{j + 2}`, this invariant detects the
+oddity: $`\langle1, 1\rangle \bot 2 \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}` and
+$`\langle3, 3\rangle \bot 2 \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}` are not isometric, since
+$`\langle1, 1\rangle` and $`\langle3, 3\rangle` have the Gauss sums $`8i` and $`-8i` modulo $`4`.
+The parity hypothesis cannot be dropped:
+$`\langle1\rangle \bot \langle2\rangle \cong \langle3\rangle \bot \langle6\rangle`, while
+$`\langle1\rangle` and $`\langle3\rangle` have the Gauss sums $`2 (1 + i)` and $`2 (1 - i)` modulo
+$`4`. -/
 theorem IsJordanSplitting.sum_addChar_dotProduct_toMatrix_mulVec_eq_of_equivalent
     [IsLocalRing R] [Module.Free R M] [Module.Finite R M] [IsDomain T] [CharZero T]
     {B' : BilinForm R M'} {N' : ℕ → Submodule R M'} (h : B.IsJordanSplitting π N)

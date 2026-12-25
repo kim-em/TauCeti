@@ -7,26 +7,31 @@ module
 
 public import Mathlib.LinearAlgebra.Basis.Basic
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate subspaces of a basis
 
-For a basis `e` of a module `M` indexed by `ι` and a set `s` of indices, the *coordinate subspace*
-`span R (e '' s)` consists of the vectors whose coordinates vanish outside `s`. For the basis of
-`ι →₀ R` it is `Finsupp.supported R R s`, and for the standard basis of `ι → R` it is
-`Pi.spanSubset R s`. Coordinate subspaces meet in the coordinate subspace of the common indices,
-the analogue of `Finsupp.supported_inter`. This holds for the spans of the subfamilies of any
-linearly independent family (`LinearIndependent.span_image_inter`, in
-`TauCeti.LinearAlgebra.LinearIndependent.Basic`).
+For a basis $`e` of a module $`M` indexed by $`\iota` and a set $`s` of indices, the _coordinate
+subspace_ $`\operatorname{span}(R, e '' s)` consists of the vectors whose coordinates vanish outside
+$`s`. For the basis of the finitely supported functions from $`\iota` to $`R` it is
+{name}`Finsupp.supported` applied to $`R`, $`R` and $`s`, and for the standard basis of
+$`\iota \to R` it is {name}`Pi.spanSubset` applied to $`R` and $`s`. Coordinate subspaces meet in
+the coordinate subspace of the common indices, the analogue of {name}`Finsupp.supported_inter`.
+This holds for the spans of the subfamilies of any linearly independent family
+({name (scope := "TauCeti.LinearAlgebra.LinearIndependent.Basic")}`LinearIndependent.span_image_inter`,
+in {module -checked}`TauCeti.LinearAlgebra.LinearIndependent.Basic`).
 
-A *monomial* linear map sends each basis vector `e k` into the line of a basis vector `e' (σ k)`
-of the target. If it is injective, the preimage of a coordinate subspace is again a coordinate
-subspace: the preimage of the span of the `e' j` with `j ∈ s` is the span of the `e k` with
-`σ k ∈ s`.
+A _monomial_ linear map sends each basis vector $`e(k)` into the line of a basis vector
+$`e'(\sigma(k))` of the target. If it is injective, the preimage of a coordinate subspace is again a
+coordinate subspace: the preimage of the span of the $`e'(j)` with $`j \in s` is the span of the
+$`e(k)` with $`\sigma k \in s`.
 
 ## Main results
 
-* `Module.Basis.comap_span_image_of_apply_mem_span_singleton`: the preimage of a coordinate
+* {forward}`Module.Basis.comap_span_image_of_apply_mem_span_singleton`: the preimage of a coordinate
   subspace under an injective monomial map is a coordinate subspace.
 -/
 
@@ -39,9 +44,11 @@ variable {ι κ R M N : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [AddC
 
 namespace Module.Basis
 
-/-- **Preimages of coordinate subspaces under injective monomial maps.** If an injective linear map
-`f` sends each basis vector `e k` into the line of `e' (σ k)`, then the preimage under `f` of the
-span of the `e' j` with `j ∈ s` is the span of the `e k` with `σ k ∈ s`. -/
+/-- *Preimages of coordinate subspaces under injective monomial maps.* If an injective linear map
+{lean}`f` sends each basis vector $`e(k)` into the line of $`e'(\sigma(k))`, then the preimage under
+{lean}`f` of the span of the $`e'(j)` with $`j \in s` is the span of the $`e(k)` with
+$`\sigma k \in s`.
+-/
 theorem comap_span_image_of_apply_mem_span_singleton (e : Basis ι R M) (e' : Basis κ R N)
     {f : M →ₗ[R] N} (hf : Function.Injective f) {σ : ι → κ} (h : ∀ k, f (e k) ∈ R ∙ e' (σ k))
     (s : Set κ) : (span R (e' '' s)).comap f = span R (e '' (σ ⁻¹' s)) := by

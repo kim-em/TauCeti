@@ -9,75 +9,85 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jimbo representation of the braid group
 
-Let `ι` be a linearly ordered type of colours and `q` a unit of a commutative ring `R`. The
-*q-tensor space* on `n` strands is the free `R`-module `(Fin n → ι) →₀ R` on the words of length
-`n` in `ι`; for `ι = Fin N` it is the `n`-th tensor power of `R ^ N`. The Jimbo R-matrix acts on
-two strands `j` and `k` of a word `w`, depending only on how the colours `a = w j` and `b = w k`
+Let $`\iota` be a linearly ordered type of colours and $`q` a unit of a commutative ring $`R`. The
+_q-tensor space_ on $`n` strands is the free $`R`-module
+$`(\operatorname{Fin}(n) \to \iota) \to_0 R` on the words of length $`n` in $`\iota`; for
+{forward_lean}`ι = Fin N` it is the $`n`-th tensor power of $`R^N`. The Jimbo R-matrix acts on two
+strands $`j` and $`k` of a word $`w`, depending only on how the colours $`a = w(j)` and $`b = w(k)`
 compare:
 
-* if `a = b`, the word is multiplied by `q`;
-* if `a < b`, the two colours are exchanged;
-* if `b < a`, the two colours are exchanged, and `(q - q⁻¹)` times the word is added.
+* if $`a = b`, the word is multiplied by $`q`;
+* if $`a < b`, the two colours are exchanged;
+* if $`b < a`, the two colours are exchanged, and $`(q - q^{-1})` times the word is added.
 
-This is `TauCeti.KnotTheory.jimboGenerator q j k`. It satisfies the Hecke quadratic relation
-`T * T = (q - q⁻¹) • T + 1`, equivalently `(T - q) * (T + q⁻¹) = 0`, so it is invertible with
-inverse `T + (q⁻¹ - q)`; operators on disjoint pairs of strands commute; and operators on two pairs
-sharing a strand satisfy the braid relation, which is the Yang-Baxter equation for this R-matrix.
-Hence the adjacent operators define a representation `TauCeti.KnotTheory.jimbo ι q` of the braid
-group `TauCeti.BraidGroup n` on the q-tensor space, in which every elementary braid satisfies the
-Hecke relation. The representation therefore factors through the Iwahori-Hecke algebra of type
-`A`; for `ι = Fin N` it is the action of that algebra on the `n`-th tensor power of the vector
-representation of `U_q(gl_N)` in quantum Schur-Weyl duality.
+This is {forward}`TauCeti.KnotTheory.jimboGenerator` applied to $`q`, $`j` and $`k`. It satisfies
+the Hecke quadratic relation $`T \cdot T = (q - q^{-1}) \cdot T + 1`, equivalently
+$`(T - q) \cdot (T + q^{-1}) = 0`, so it is invertible with inverse $`T + (q^{-1} - q)`; operators
+on disjoint pairs of strands commute; and operators on two pairs sharing a strand satisfy the braid
+relation, which is the Yang-Baxter equation for this R-matrix. Hence the adjacent operators define a
+representation {forward_lean}`TauCeti.KnotTheory.jimbo ι q` of the braid group
+{forward_lean}`TauCeti.BraidGroup n` on the q-tensor space, in which every elementary braid
+satisfies the Hecke relation. The representation therefore factors through the Iwahori-Hecke algebra
+of type $`A`; for {forward_lean}`ι = Fin N` it is the action of that algebra on the $`n`-th tensor
+power of the vector representation of $`U_q(gl_N)` in quantum Schur-Weyl duality.
 
-For `ι = Fin N`, Turaev's enhancement of the R-matrix gives a weighted trace of this
+For {forward_lean}`ι = Fin N`, Turaev's enhancement of the R-matrix gives a weighted trace of this
 representation. The weighted trace alone is not a Markov invariant: positive and negative
-stabilization multiply it by `α * β` and `α⁻¹ * β`, where `α` and `β` are the constants of the
-enhancement (for this R-matrix `α` is `q ^ N`, up to the choice of orientation conventions).
-Turaev's invariant of a braid on `n` strands with exponent sum (writhe) `e` is the weighted trace
-multiplied by `α ^ (-e) * β ^ (-n)`. It is a Markov invariant of braids, the `sl_N`
-specialization of the HOMFLY polynomial at `z = q - q⁻¹` and `a = q ^ N`; these specializations,
-over all `N`, determine the HOMFLY polynomial. The weighted trace is constructed in
-`TauCeti/KnotTheory/Jimbo/Trace.lean`; its stabilization laws and writhe normalization are
-constructed in `TauCeti/KnotTheory/Jimbo/Stabilization.lean` and
-`TauCeti/KnotTheory/Jimbo/Normalization.lean`.
-For `N = 2` this is the vertex-model route to the Jones polynomial, which
-`TauCeti.TemperleyLieb.markovTrace` follows through the Temperley-Lieb algebra.
+stabilization multiply it by $`\alpha \cdot \beta` and $`\alpha^{-1} \cdot \beta`, where $`\alpha`
+and $`\beta` are the constants of the enhancement (for this R-matrix $`\alpha` is $`q^N`, up to the
+choice of orientation conventions). Turaev's invariant of a braid on $`n` strands with exponent sum
+(writhe) $`e` is the weighted trace multiplied by $`\alpha^{-e} \cdot \beta^{-n}`. It is a Markov
+invariant of braids, the $`sl_N` specialization of the HOMFLY polynomial at $`z = q - q^{-1}` and
+$`a = q^N`; these specializations, over all $`N`, determine the HOMFLY polynomial. The weighted
+trace is constructed in {module -checked}`TauCeti.KnotTheory.Jimbo.Trace`; its stabilization laws
+and writhe normalization are constructed in
+{module -checked}`TauCeti.KnotTheory.Jimbo.Stabilization` and
+{module -checked}`TauCeti.KnotTheory.Jimbo.Normalization`. For $`N = 2` this is the vertex-model
+route to the Jones polynomial, which
+{name (scope := "TauCeti.Algebra.TemperleyLieb.MarkovTrace")}`TauCeti.TemperleyLieb.markovTrace`
+follows through the Temperley-Lieb algebra.
 
-At `q = 1` the correction term vanishes, and the representation is the permutation action of
-braids on the positions of the letters of a word (`TauCeti.KnotTheory.jimbo_one_apply_single`), so
+At $`q = 1` the correction term vanishes, and the representation is the permutation action of braids
+on the positions of the letters of a word ({forward}`TauCeti.KnotTheory.jimbo_one_apply_single`), so
 the Jimbo representation is a one-parameter deformation of the permutation representation.
 
 ## Main definitions
 
-* `TauCeti.KnotTheory.jimboGenerator`: the Jimbo R-matrix acting on two strands of the q-tensor
-  space.
-* `TauCeti.KnotTheory.jimboUnit`: the R-matrix on two adjacent strands, as a unit.
-* `TauCeti.KnotTheory.jimbo`: the Jimbo representation
-  `BraidGroup n →* (Module.End R ((Fin n → ι) →₀ R))ˣ`.
+* {forward}`TauCeti.KnotTheory.jimboGenerator`: the Jimbo R-matrix acting on two strands of the
+  q-tensor space.
+* {forward}`TauCeti.KnotTheory.jimboUnit`: the R-matrix on two adjacent strands, as a unit.
+* {forward}`TauCeti.KnotTheory.jimbo`: the Jimbo representation a monoid homomorphism from
+  {forward_lean}`TauCeti.BraidGroup n` to the units of the endomorphism ring of the $`R`-module of
+  finitely supported functions from $`\operatorname{Fin}(n) \to \iota` to $`R`.
 
 ## Main results
 
-* `TauCeti.KnotTheory.jimboGenerator_mul_self`: the Hecke quadratic relation
-  `T * T = (q - q⁻¹) • T + 1`.
-* `TauCeti.KnotTheory.jimboGenerator_mul_comm`: operators on disjoint pairs of strands commute.
-* `TauCeti.KnotTheory.jimboGenerator_braid`: the braid relation (Yang-Baxter equation).
-* `TauCeti.KnotTheory.jimbo_sigma`: the representation takes `σ i` to the R-matrix on the strands
-  `i` and `i + 1`.
-* `TauCeti.KnotTheory.val_jimbo_sigma_eq_val_inv_add`: the skein relation `σ = σ⁻¹ + (q - q⁻¹)`
-  in the representation.
-* `TauCeti.KnotTheory.jimbo_one_apply_single`: at `q = 1` it is the permutation action on words.
+* {forward}`TauCeti.KnotTheory.jimboGenerator_mul_self`: the Hecke quadratic relation
+  $`T \cdot T = (q - q^{-1}) \cdot T + 1`.
+* {forward}`TauCeti.KnotTheory.jimboGenerator_mul_comm`: operators on disjoint pairs of strands
+  commute.
+* {forward}`TauCeti.KnotTheory.jimboGenerator_braid`: the braid relation (Yang-Baxter equation).
+* {forward}`TauCeti.KnotTheory.jimbo_sigma`: the representation takes $`\sigma i` to the R-matrix on
+  the strands $`i` and $`i + 1`.
+* {forward}`TauCeti.KnotTheory.val_jimbo_sigma_eq_val_inv_add`: the skein relation
+  $`\sigma = \sigma^{-1} + (q - q^{-1})` in the representation.
+* {forward}`TauCeti.KnotTheory.jimbo_one_apply_single`: at $`q = 1` it is the permutation action on
+  words.
 
 ## References
 
-* M. Jimbo, *A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation*, Lett.
+* M. Jimbo, _A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation_, Lett.
   Math. Phys. 11 (1986), 247-252.
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*, Ann. of
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_, Ann. of
   Math. 126 (1987), 335-388.
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math. 92 (1988),
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math. 92 (1988),
   527-553.
 -/
 
@@ -89,9 +99,10 @@ namespace TauCeti.KnotTheory
 
 variable {R : Type*} [CommRing R] {ι : Type*} [LinearOrder ι] {n : ℕ}
 
-/-- The Jimbo R-matrix acting on the strands `j` and `k` of the q-tensor space `(Fin n → ι) →₀ R`.
-On a basis word `w`, it multiplies `w` by `q` if `w j = w k`; it exchanges the letters at `j` and
-`k` if `w j < w k`; and if `w k < w j` it exchanges them and adds `(q - q⁻¹)` times `w`. -/
+/-- The Jimbo R-matrix acting on the strands {lean}`j` and {lean}`k` of the q-tensor space
+{lean}`(Fin n → ι) →₀ R`. On a basis word $`w`, it multiplies $`w` by {lean}`q` if $`w(j) = w(k)`;
+it exchanges the letters at {lean}`j` and {lean}`k` if $`w(j) < w(k)`; and if $`w(k) < w(j)` it
+exchanges them and adds $`(q - q^{-1})` times $`w`. -/
 noncomputable def jimboGenerator (q : Rˣ) (j k : Fin n) : Module.End R ((Fin n → ι) →₀ R) :=
   linearCombination R fun w ↦
     if w j = w k then (q : R) • single w 1
@@ -107,8 +118,8 @@ theorem jimboGenerator_single_one (q : Rˣ) (j k : Fin n) (w : Fin n → ι) :
       else single (w ∘ Equiv.swap j k) 1 + ((q : R) - ((q⁻¹ : Rˣ) : R)) • single w 1 := by
   simp [jimboGenerator]
 
-/-- The value of the Jimbo R-matrix on the strands `j` and `k` on a basis word whose letters at
-`j` and `k` are `x` and `y`. -/
+/-- The value of the Jimbo R-matrix on the strands {lean}`j` and {lean}`k` on a basis word whose
+letters at {lean}`j` and {lean}`k` are {lean}`x` and {lean}`y`. -/
 theorem jimboGenerator_single_update_update (q : Rˣ) {j k : Fin n} (hjk : j ≠ k)
     (w : Fin n → ι) (x y : ι) :
     jimboGenerator q j k (single (update (update w j x) k y) 1) =
@@ -122,7 +133,7 @@ theorem jimboGenerator_single_update_update (q : Rˣ) {j k : Fin n} (hjk : j ≠
   rw [jimboGenerator_single_one, hswap]
   simp only [update_of_ne hjk, Function.update_self]
 
-/-- The Hecke quadratic relation `T * T = (q - q⁻¹) • T + 1` for the Jimbo R-matrix. -/
+/-- The Hecke quadratic relation $`T \cdot T = (q - q^{-1}) \cdot T + 1` for the Jimbo R-matrix. -/
 theorem jimboGenerator_mul_self (q : Rˣ) {j k : Fin n} (hjk : j ≠ k) :
     jimboGenerator (ι := ι) q j k * jimboGenerator q j k =
       ((q : R) - ((q⁻¹ : Rˣ) : R)) • jimboGenerator q j k + 1 := by
@@ -139,13 +150,13 @@ theorem jimboGenerator_mul_self (q : Rˣ) {j k : Fin n} (hjk : j ≠ k) :
     simp only [map_add, map_smul, ne_of_lt, ne_of_gt, lt_asymm, *, ↓reduceIte] <;>
     match_scalars <;> grind
 
-/-- The Jimbo R-matrix is invertible, with right inverse `T + (q⁻¹ - q)`. -/
+/-- The Jimbo R-matrix is invertible, with right inverse $`T + (q^{-1} - q)`. -/
 theorem jimboGenerator_mul_add (q : Rˣ) {j k : Fin n} (hjk : j ≠ k) :
     jimboGenerator (ι := ι) q j k * (jimboGenerator q j k + (((q⁻¹ : Rˣ) : R) - q) • 1) = 1 := by
   rw [mul_add, jimboGenerator_mul_self q hjk, mul_smul_comm, mul_one]
   module
 
-/-- The Jimbo R-matrix is invertible, with left inverse `T + (q⁻¹ - q)`. -/
+/-- The Jimbo R-matrix is invertible, with left inverse $`T + (q^{-1} - q)`. -/
 theorem add_mul_jimboGenerator (q : Rˣ) {j k : Fin n} (hjk : j ≠ k) :
     (jimboGenerator (ι := ι) q j k + (((q⁻¹ : Rˣ) : R) - q) • 1) * jimboGenerator q j k = 1 := by
   rw [add_mul, jimboGenerator_mul_self q hjk, smul_mul_assoc, one_mul]
@@ -183,8 +194,8 @@ theorem jimboGenerator_mul_comm (q : Rˣ) {j k l m : Fin n} (h : [j, k, l, m].No
     simp only [map_add, map_smul, ne_of_lt, ne_of_gt, lt_asymm, *, ↓reduceIte] <;>
     module
 
-/-- The braid relation for Jimbo R-matrices on two pairs of strands sharing the strand `k`. This is
-the Yang-Baxter equation for the Jimbo R-matrix. -/
+/-- The braid relation for Jimbo R-matrices on two pairs of strands sharing the strand {lean}`k`.
+This is the Yang-Baxter equation for the Jimbo R-matrix. -/
 theorem jimboGenerator_braid (q : Rˣ) {j k l : Fin n} (hjk : j ≠ k) (hkl : k ≠ l) (hjl : j ≠ l) :
     jimboGenerator (ι := ι) q j k * jimboGenerator q k l * jimboGenerator q j k =
       jimboGenerator q k l * jimboGenerator q j k * jimboGenerator q k l := by
@@ -215,7 +226,7 @@ theorem jimboGenerator_braid (q : Rˣ) {j k l : Fin n} (hjk : j ≠ k) (hkl : k 
     simp only [map_add, map_smul, ne_of_lt, ne_of_gt, lt_asymm, *, ↓reduceIte] <;>
     match_scalars <;> grind
 
-/-- At `q = 1` the Jimbo R-matrix exchanges the letters at the strands `j` and `k`. -/
+/-- At $`q = 1` the Jimbo R-matrix exchanges the letters at the strands {lean}`j` and {lean}`k`. -/
 @[simp]
 theorem jimboGenerator_one_apply_single (j k : Fin n) (w : Fin n → ι) (c : R) :
     jimboGenerator (1 : Rˣ) j k (single w c) = single (w ∘ Equiv.swap j k) c := by
@@ -228,8 +239,8 @@ theorem jimboGenerator_one_apply_single (j k : Fin n) (w : Fin n → ι) (c : R)
 
 variable (q : Rˣ)
 
-/-- The Jimbo R-matrix on the two strands crossed by the elementary braid `σ i`, as a unit, with
-inverse `T + (q⁻¹ - q)`. -/
+/-- The Jimbo R-matrix on the two strands crossed by the elementary braid $`\sigma i`, as a unit,
+with inverse $`T + (q^{-1} - q)`. -/
 noncomputable def jimboUnit (i : Fin (n - 1)) : (Module.End R ((Fin n → ι) →₀ R))ˣ where
   val := jimboGenerator q (BraidGroup.strand i) (BraidGroup.strandSucc i)
   inv := jimboGenerator q (BraidGroup.strand i) (BraidGroup.strandSucc i) +
@@ -237,13 +248,13 @@ noncomputable def jimboUnit (i : Fin (n - 1)) : (Module.End R ((Fin n → ι) �
   val_inv := jimboGenerator_mul_add q (BraidGroup.strand_ne_strandSucc i)
   inv_val := add_mul_jimboGenerator q (BraidGroup.strand_ne_strandSucc i)
 
-/-- The value of the unit `TauCeti.KnotTheory.jimboUnit`. -/
+/-- The value of the unit {name}`TauCeti.KnotTheory.jimboUnit`. -/
 @[simp]
 theorem jimboUnit_val (i : Fin (n - 1)) :
     ((jimboUnit q i : (Module.End R ((Fin n → ι) →₀ R))ˣ) : Module.End R ((Fin n → ι) →₀ R)) =
       jimboGenerator q (BraidGroup.strand i) (BraidGroup.strandSucc i) := (rfl)
 
-/-- The value of the inverse of the unit `TauCeti.KnotTheory.jimboUnit`. -/
+/-- The value of the inverse of the unit {name}`TauCeti.KnotTheory.jimboUnit`. -/
 @[simp]
 theorem jimboUnit_inv_val (i : Fin (n - 1)) :
     (((jimboUnit q i : (Module.End R ((Fin n → ι) →₀ R))ˣ)⁻¹ :
@@ -252,8 +263,8 @@ theorem jimboUnit_inv_val (i : Fin (n - 1)) :
         (((q⁻¹ : Rˣ) : R) - q) • 1 := (rfl)
 
 variable (ι) in
-/-- The Jimbo representation of the braid group on the q-tensor space `(Fin n → ι) →₀ R`: the
-elementary braid `σ i` acts by the Jimbo R-matrix on the strands `i` and `i + 1`. -/
+/-- The Jimbo representation of the braid group on the q-tensor space {lean}`(Fin n → ι) →₀ R`: the
+elementary braid $`\sigma i` acts by the Jimbo R-matrix on the strands $`i` and $`i + 1`. -/
 noncomputable def jimbo : BraidGroup n →* (Module.End R ((Fin n → ι) →₀ R))ˣ :=
   BraidGroup.lift (jimboUnit q)
     (fun h ↦ Units.ext <| by
@@ -273,14 +284,14 @@ noncomputable def jimbo : BraidGroup n →* (Module.End R ((Fin n → ι) →₀
           (BraidGroup.strandSucc_ne_strandSucc hij.symm)
           (BraidGroup.strand_ne_strandSucc_of_succ h)).symm)
 
-/-- The Jimbo representation takes the elementary braid `σ i` to the Jimbo R-matrix on the strands
-`i` and `i + 1`. -/
+/-- The Jimbo representation takes the elementary braid $`\sigma i` to the Jimbo R-matrix on the
+strands {lean}`i` and $`i + 1`. -/
 @[simp]
 theorem jimbo_sigma (i : Fin (n - 1)) : jimbo ι q (BraidGroup.sigma i) = jimboUnit q i :=
   BraidGroup.lift_sigma _ _ _ i
 
-/-- The skein relation `T = T⁻¹ + (q - q⁻¹)` of an elementary braid in the Jimbo representation,
-the relation behind the HOMFLY skein relation. -/
+/-- The skein relation $`T = T^{-1} + (q - q^{-1})` of an elementary braid in the Jimbo
+representation, the relation behind the HOMFLY skein relation. -/
 theorem val_jimbo_sigma_eq_val_inv_add (i : Fin (n - 1)) :
     (jimbo ι q (BraidGroup.sigma i) : Module.End R ((Fin n → ι) →₀ R)) =
       ((jimbo ι q (BraidGroup.sigma i))⁻¹ : (Module.End R ((Fin n → ι) →₀ R))ˣ) +
@@ -288,8 +299,9 @@ theorem val_jimbo_sigma_eq_val_inv_add (i : Fin (n - 1)) :
   rw [jimbo_sigma, jimboUnit_val, jimboUnit_inv_val]
   module
 
-/-- At `q = 1` the Jimbo representation is the permutation action of braids on words: a braid `b`
-sends the word `w` to `w ∘ π⁻¹`, where `π` is the permutation of the strands underlying `b`. -/
+/-- At $`q = 1` the Jimbo representation is the permutation action of braids on words: a braid
+{lean}`b` sends the word {lean}`w` to $`w \circ \pi^{-1}`, where $`\pi` is the permutation of the
+strands underlying {lean}`b`. -/
 @[simp]
 theorem jimbo_one_apply_single (b : BraidGroup n) (w : Fin n → ι) (c : R) :
     (jimbo ι (1 : Rˣ) b : Module.End R ((Fin n → ι) →₀ R)) (single w c) =

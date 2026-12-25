@@ -18,44 +18,49 @@ set_option doc.verso true
 # The center complex of a stabilized grid is a polynomial extension
 
 Let $`G` be a grid diagram of size $`n`, let $`s` be a column, and let
-`{forward_lean (ns := TauCeti)}`G' = G.stabilizeX s.castSucc (G.X s).castSucc s`` be the stabilization splitting the $`X`-marking of
-column $`s`. Write $`A = R[V_0, \ldots, V_{n-1}]` and $`S = R[V_0, \ldots, V_n]` for the coefficient
-rings of `$`GC^-(G)`` and `$`GC^-(G')``. The columns of $`G` become the columns `$`\operatorname{succAbove}(\operatorname{castSucc}(s), c)`` of
-$`G'`; the remaining column `{name}`Fin.castSucc` of $`s`` carries the new $`O`-marking, and the old $`O`-marking of
-column $`s` now sits in column `{name}`Fin.succ` of $`s``. Renaming the variables accordingly makes $`S` an
+{forward_lean (ns := TauCeti)}`G' = GridDiagram.stabilizeX G (Fin.castSucc s) (Fin.castSucc (G.X s)) s`
+be the stabilization splitting the $`X`-marking of column $`s`. Write
+$`A = R[V_0, \ldots, V_{n-1}]` and $`S = R[V_0, \ldots, V_n]` for the coefficient rings of
+$`GC^-(G)` and $`GC^-(G')`. The columns of $`G` become the columns
+$`\operatorname{succAbove}(\operatorname{castSucc}(s), c)` of $`G'`; the remaining column
+$`\operatorname{castSucc}(s)` carries the new $`O`-marking, and the old $`O`-marking of column $`s`
+now sits in column $`\operatorname{succ}(s)`. Renaming the variables accordingly makes $`S` an
 $`A`-algebra, and singling out the new variable identifies $`S` with the polynomial ring $`A[X]`,
-with `X = V_{s.castSucc}` ({name}`MvPolynomial.finSuccEquiv'`).
+with $`X = V_{\operatorname{castSucc}(s)}` ({name}`MvPolynomial.finSuccEquiv'`).
 
-By {module}`TauCeti.KnotTheory.Grid.Stabilization.Cone`, `$`GC^-(G')`` is the mapping cone of the
+By {module}`TauCeti.KnotTheory.Grid.Stabilization.Cone`, $`GC^-(G')` is the mapping cone of the
 connecting map from the _center complex_ $`I`, spanned by the grid states of $`G`, whose
-differential is that of `$`GC^-(G)`` with the variables renamed into $`S`. This file shows that, after
-restricting scalars from $`S` to $`A`, $`I` is the polynomial extension `$`A[X] \otimes_A GC^-(G)``
-({forward (full := TauCeti.GridDiagram.polynomialExtensionIsoStabilizeXCenter)}`polynomialExtensionIsoStabilizeXCenter`),
+differential is that of $`GC^-(G)` with the variables renamed into $`S`. This file shows that, after
+restricting scalars from $`S` to $`A`, $`I` is the polynomial extension $`A[X] \otimes_A GC^-(G)`
+({forward}`TauCeti.GridDiagram.polynomialExtensionIsoStabilizeXCenter`),
 with multiplication by a polynomial $`q` on the extension corresponding to multiplication by its
 image in $`S`.
 
-Under this identification multiplication by `V_{s.succ} + V_{s.castSucc}` on $`I` is multiplication
-by $`X - V_s` on `$`A[X] \otimes_A GC^-(G)``, because the ring has characteristic two. The mapping cone of
-the latter is homotopy equivalent to `$`GC^-(G)``
+Under this identification multiplication by
+$`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}` on $`I` is multiplication by
+$`X - V_s` on $`A[X] \otimes_A GC^-(G)`, because the ring has characteristic two. The
+mapping cone of the latter is homotopy equivalent to $`GC^-(G)`
 ({name}`HomologicalComplex.polynomialExtensionMulXSubCHomotopyEquiv`), so the mapping cone of
-multiplication by `$`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}`` on $`I` is homotopy equivalent to `$`GC^-(G)`` as a
-complex of $`A`-modules
+multiplication by $`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}` on $`I` is
+homotopy equivalent to $`GC^-(G)` as a complex of $`A`-modules
 ({forward (full := TauCeti.GridDiagram.stabilizeXCenterConeHomotopyEquiv)}`stabilizeXCenterConeHomotopyEquiv`).
 On the summand $`I` of that cone the equivalence is evaluation at $`X = V_s`, which merges the
-variables `$`V_{\operatorname{castSucc}(s)}`` and `V_{s.succ}` of $`G'` into the variable $`V_s` of $`G`.
+variables $`V_{\operatorname{castSucc}(s)}` and $`V_{\operatorname{succ}(s)}` of $`G'` into the
+variable $`V_s` of $`G`.
 
 This is the cone to which the pair $`(𝟙, H_I^N)` of
-{module -checked}`TauCeti.KnotTheory.Grid.Stabilization.XHomotopy` maps `GC⁻(G') = Cone(∂_I^N)`, so
-the equivalence here is the step comparing that cone with `$`GC^-(G)`` in the proof of stabilization
-invariance of `$`GH^-``.
+{module -checked}`TauCeti.KnotTheory.Grid.Stabilization.XHomotopy` maps
+$`GC^-(G') = \operatorname{Cone}(\partial_I^N)`, so the equivalence here is the step comparing that
+cone with $`GC^-(G)` in the proof of stabilization invariance of $`GH^-`.
 
 ## Main definitions
 
 * {forward}`TauCeti.GridDiagram.polynomialExtensionIsoStabilizeXCenter`: the isomorphism of
-  complexes of $`A`-modules between `$`A[X] \otimes_A GC^-(G)`` and the center complex.
+  complexes of $`A`-modules between $`A[X] \otimes_A GC^-(G)` and the center complex.
 * {forward}`TauCeti.GridDiagram.stabilizeXCenterConeHomotopyEquiv`: the homotopy equivalence between
-  the mapping cone of multiplication by `$`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}`` on the center complex and
-  `$`GC^-(G)``.
+  the mapping cone of multiplication by
+  $`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}` on the center complex and
+  $`GC^-(G)`.
 
 ## Main results
 
@@ -67,13 +72,13 @@ invariance of `$`GH^-``.
   $`S`.
 * {forward}`TauCeti.GridDiagram.map_inr_comp_stabilizeXCenterConeHomotopyEquiv_hom` and
   {forward}`TauCeti.GridDiagram.stabilizeXCenterConeHomotopyEquiv_inv`: the equivalence is
-  evaluation at $`V_s` on the summand $`I` of the cone, and its inverse includes `$`GC^-(G)`` into that
-  summand as the constant polynomials.
+  evaluation at $`V_s` on the summand $`I` of the cone, and its inverse includes $`GC^-(G)` into
+  that summand as the constant polynomials.
 
 ## References
 
-The identification of the center complex with the polynomial extension `$`GC^-(G)[V_1]``, and of the
-cone of $`V_1 - V_2` on it with `$`GC^-(G)``, are steps of the stabilization argument in
+The identification of the center complex with the polynomial extension $`GC^-(G)[V_1]`, and of the
+cone of $`V_1 - V_2` on it with $`GC^-(G)`, are steps of the stabilization argument in
 Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.2, and
 Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.2. The
 comparison of the whole stabilized complex with that cone is not carried out here.
@@ -97,7 +102,8 @@ local notation "S" => MvPolynomial (Fin (n + 1)) R
 /-! ### The underlying modules -/
 
 /-- Coefficientwise, the identification $`A[X] \simeq S` singling out the new variable, as an
-$`A`-linear map to the restriction of scalars of `GridState n →₀ S`. -/
+$`A`-linear map to the restriction of scalars of
+{lean}`GridState n →₀ MvPolynomial (Fin (n + 1)) R`. -/
 private noncomputable def centerCoefficientEquiv :
     (GridState n →₀ Polynomial A) ≃ₗ[A]
       (ModuleCat.restrictScalars
@@ -119,8 +125,8 @@ private noncomputable def centerCoefficientEquiv :
   right_inv g := Finsupp.ext fun x =>
     (finSuccEquiv' R s.castSucc).symm_apply_apply ((show GridState n →₀ S from g) x)
 
-/-- The $`A`-linear identification of `$`A[X] \otimes_A GC^-(G)`` with the restriction of scalars of the
-chain module of the center complex. -/
+/-- The $`A`-linear identification of $`A[X] \otimes_A GC^-(G)` with the restriction of scalars of
+the chain module of the center complex. -/
 private noncomputable def centerExtensionEquiv :
     Polynomial A ⊗[A] GridChainMinus R n ≃ₗ[A]
       (ModuleCat.restrictScalars
@@ -155,7 +161,7 @@ private theorem centerExtensionEquiv_mul_tmul (q p : Polynomial A) (f : GridChai
   -- The `S`-action on the restriction of scalars is, by definition, the original one.
   rfl
 
-/-- {name}`centerExtensionEquiv` as an isomorphism in `ModuleCat A`. -/
+/-- {name}`centerExtensionEquiv` as an isomorphism in {lean}`ModuleCat (MvPolynomial (Fin n) R)`. -/
 private noncomputable def centerExtensionIso :
     ModuleCat.of A (Polynomial A ⊗[A] GridChainMinus R n) ≅
       (ModuleCat.restrictScalars
@@ -217,11 +223,12 @@ private theorem polynomialExtensionXIso_hom :
             (eqToHom (G.stabilizeXCenterComplex_X s R ()).symm) :=
   rfl
 
-/-- *The center complex is the polynomial extension of `$`GC^-(G)``.* After restricting scalars from
+/-- *The center complex is the polynomial extension of $`GC^-(G)`.* After restricting scalars from
 $`S = R[V_0, \ldots, V_n]` to $`A = R[V_0, \ldots, V_{n-1}]` along the renaming of the columns of
 {lean}`G` into those of the stabilization, the complex of center states is isomorphic to
-`$`A[X] \otimes_A GC^-(G)``. The isomorphism sends $`p \otimes x`, for $`x` a grid state of {lean}`G`, to the
-image of $`p` in $`S` under `X ↦ V_{s.castSucc}` times the center state $`x`. -/
+$`A[X] \otimes_A GC^-(G)`. The isomorphism sends $`p \otimes x`, for $`x` a grid state of
+{lean}`G`, to the image of $`p` in $`S` under $`X \mapsto V_{\operatorname{castSucc}(s)}` times the
+center state $`x`. -/
 noncomputable def polynomialExtensionIsoStabilizeXCenter :
     (G.unblockedComplex R).polynomialExtension ≅
       ((ModuleCat.restrictScalars
@@ -243,10 +250,10 @@ private theorem polynomialExtensionIsoStabilizeXCenter_hom_f_eq :
       (centerExtensionIso s R).hom := by
   simp [polynomialExtensionIsoStabilizeXCenter, polynomialExtensionXIso_hom]
 
-/-- On a pure tensor $`p \otimes f`, the identification of `$`A[X] \otimes_A GC^-(G)`` with the center
-complex is the image of {lean}`p` in $`S` times {lean}`f` with its coefficients renamed into $`S`.
-The {name}`eqToHom`s identify the chain modules of `GC⁻(G)` and of the center complex with their
-underlying free modules. -/
+/-- On a pure tensor $`p \otimes f`, the identification of $`A[X] \otimes_A GC^-(G)` with the
+center complex is the image of {lean}`p` in $`S` times {lean}`f` with its coefficients renamed into
+$`S`. The {name}`eqToHom`s identify the chain modules of $`GC^-(G)` and of the center complex with
+their underlying free modules. -/
 theorem polynomialExtensionIsoStabilizeXCenter_hom_f_tmul (p : Polynomial A)
     (f : GridChainMinus R n) :
     (ModuleCat.of A (Polynomial A) ◁ eqToHom (G.unblockedComplex_X R ()).symm ≫
@@ -259,9 +266,9 @@ theorem polynomialExtensionIsoStabilizeXCenter_hom_f_tmul (p : Polynomial A)
   rw [polynomialExtensionIsoStabilizeXCenter_hom_f_eq]
   exact centerExtensionEquiv_tmul s R p f
 
-/-- The identification of the center complex with the polynomial extension of `GC⁻(G)`
+/-- The identification of the center complex with the polynomial extension of $`GC^-(G)`
 intertwines multiplication by a polynomial $`q : A[X]` with multiplication by its image in $`S`
-under `X ↦ V_{s.castSucc}`. -/
+under $`X \mapsto V_{\operatorname{castSucc}(s)}`. -/
 @[reassoc]
 theorem polynomialExtensionMul_comp_polynomialExtensionIsoStabilizeXCenter_hom
     (q : Polynomial A) :
@@ -276,14 +283,15 @@ theorem polynomialExtensionMul_comp_polynomialExtensionIsoStabilizeXCenter_hom
   simp [polynomialExtensionIsoStabilizeXCenter, polynomialExtensionXIso_hom,
     reassoc_of% whiskerRight_mulLeft_comp_centerExtensionIso_hom, ← Functor.map_comp]
 
-/-! ### The mapping cone of `V_{s.succ} + V_{s.castSucc}` -/
+/-! ### The mapping cone of $`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}` -/
 
-/-- *The cone of `V_{s.succ} + V_{s.castSucc}` on the center complex is `$`GC^-(G)``.* After
-restricting scalars to $`A = R[V_0, \ldots, V_{n-1}]`, the mapping cone of multiplication by
-`$`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}`` on the complex of center states of the stabilization is homotopy
-equivalent to `$`GC^-(G)``. In characteristic two this multiplication is multiplication by
-$`X - V_s` on the polynomial extension `$`A[X] \otimes_A GC^-(G)``, whose cone is homotopy equivalent to
-`GC⁻(G)` by evaluation at $`V_s`. -/
+/-- *The cone of $`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}` on the center
+complex is $`GC^-(G)`.* After restricting scalars to $`A = R[V_0, \ldots, V_{n-1}]`, the mapping
+cone of multiplication by $`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}` on the
+complex of center states of the stabilization is homotopy equivalent to $`GC^-(G)`. In
+characteristic two this multiplication is multiplication by $`X - V_s` on the polynomial extension
+$`A[X] \otimes_A GC^-(G)`, whose cone is homotopy equivalent to $`GC^-(G)` by evaluation at
+$`V_s`. -/
 noncomputable def stabilizeXCenterConeHomotopyEquiv :
     HomotopyEquiv
       (((ModuleCat.restrictScalars
@@ -306,7 +314,7 @@ noncomputable def stabilizeXCenterConeHomotopyEquiv :
 
 /-- On the summand of the cone given by the center complex, the homotopy equivalence
 {name}`stabilizeXCenterConeHomotopyEquiv` is evaluation at $`X = V_s` on the polynomial extension of
-`GC⁻(G)`. -/
+$`GC^-(G)`. -/
 @[reassoc (attr := simp)]
 theorem map_inr_comp_stabilizeXCenterConeHomotopyEquiv_hom :
     ((ModuleCat.restrictScalars
@@ -364,7 +372,7 @@ theorem map_inr_comp_stabilizeXCenterConeHomotopyEquiv_hom :
   rw [hc]
   simp
 
-/-- The homotopy inverse of {name}`stabilizeXCenterConeHomotopyEquiv` includes `GC⁻(G)` into the
+/-- The homotopy inverse of {name}`stabilizeXCenterConeHomotopyEquiv` includes $`GC^-(G)` into the
 summand of the cone given by the center complex, as the constant polynomials of its polynomial
 extension. -/
 @[simp]

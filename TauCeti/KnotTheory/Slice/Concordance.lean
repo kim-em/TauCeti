@@ -23,121 +23,129 @@ import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import TauCeti.Geometry.Manifold.Instances.ClosedBall.Collar
 import TauCeti.Geometry.Manifold.Instances.ClosedBall.Immersion
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sliceness and concordance
 
 A knot is slice when it bounds a disc in the four-ball, and two knots are concordant when they
-cobound an annulus in `S³ × [0, 1]`. Gluing a slice disc of one knot to a concordance annulus gives
-a slice disc of the other knot, so sliceness is constant on concordance classes. In particular a
-knot concordant to the unknot is slice, which is one half of the statement that the slice knots form
-the identity class of the knot concordance group.
+cobound an annulus in $`S^3 \times [0, 1]`. Gluing a slice disc of one knot to a concordance annulus
+gives a slice disc of the other knot, so sliceness is constant on concordance classes. In particular
+a knot concordant to the unknot is slice, which is one half of the statement that the slice knots
+form the identity class of the knot concordance group.
 
 This file proves it for topological concordance and topological sliceness: if a smooth circle
-embedding `K₀ : S¹ → Sⁿ` in the unit sphere of an `(n + 1)`-dimensional real inner product space
-`E` bounds a locally flat disc in the closed unit ball (`TauCeti.IsTopologicallySlice`), and is
-topologically concordant (`TauCeti.TopologicallyConcordant`) to `K`, then `K` bounds one too. The
-concordance may use any real normed model spaces of the right dimensions, `1` for the circle and
-`n - 1` for its normal directions. Taking for `K₀` a great circle `ι S¹`, which bounds the flat
-disc `ι D²`, a knot concordant to a great circle is topologically slice.
+embedding $`K_0 : S^1 \to S^n` in the unit sphere of an $`(n + 1)`-dimensional real inner product
+space $`E` bounds a locally flat disc in the closed unit ball
+({name}`TauCeti.IsTopologicallySlice`), and is topologically concordant
+({name}`TauCeti.TopologicallyConcordant`) to $`K`, then $`K` bounds one too. The concordance may use
+any real normed model spaces of the right dimensions, $`1` for the circle and $`n - 1` for its
+normal directions. Taking for $`K_0` a great circle $`\iota S^1`, which bounds the flat disc
+$`\iota D^2`, a knot concordant to a great circle is topologically slice.
 
 The new disc is built in polar coordinates. A topological concordance is a locally flat collared
-track `Φ : S¹ × ℝ → Sⁿ × ℝ`: it is the product of `K₀` with the identity for times close to `0` and
-below, and the product of `K` with the identity for times close to `1` and beyond. Reading the time
-`t` as the radius `exp (t - 1)` on both sides turns the track into a map from the punctured plane to
-the complement of the origin in `E`, which over the punctured unit disc lands in the punctured unit
-ball and meets the unit sphere exactly over the unit circle. Inside the circle of radius
-`exp (-1)` it is replaced by a slice disc `Ψ` of `K₀`, shrunk by the factor `exp (-1)`. The glued
-disc is locally flat for a different reason in each of three regions:
+track $`\Phi : S^1 \times \mathbb{R} \to S^n \times \mathbb{R}`: it is the product of $`K_0` with
+the identity for times close to $`0` and below, and the product of $`K` with the identity for times
+close to $`1` and beyond. Reading the time $`t` as the radius $`\exp (t - 1)` on both sides turns
+the track into a map from the punctured plane to the complement of the origin in $`E`, which over
+the punctured unit disc lands in the punctured unit ball and meets the unit sphere exactly over the
+unit circle. Inside the circle of radius $`\exp (-1)` it is replaced by a slice disc $`\Psi` of
+$`K_0`, shrunk by the factor $`\exp (-1)`. The glued disc is locally flat for a different reason in
+each of three regions:
 
-* near the seam circle of radius `exp (-1)`, and inside it, it is the shrunk **cone extension** of
-  `Ψ`: the map of the plane which is `Ψ` on the unit disc and the cone `r • K₀ u` on the knot for
-  `r ≥ 1`. A chart `φ` flattening `Ψ` near a point of the unit sphere sends the sphere into the
-  boundary hyperplane of the half-space model, by invariance of domain
-  (`OpenPartialHomeomorph.coe_fst_apply_zero_eq_zero_of_notMem_interior`). So it extends past the
-  sphere, by `r • v ↦ φ v - log r • e₀` for `r ≥ 1` and `v` on the sphere, to a continuous injection
-  of an open subset of `E`, which by invariance of domain again is an open embedding. It carries the
-  cone extension onto the coordinate plane, so the cone extension is locally flat;
+* near the seam circle of radius $`\exp (-1)`, and inside it, it is the shrunk *cone extension* of
+  $`\Psi`: the map of the plane which is $`\Psi` on the unit disc and the cone $`r \cdot K_0 u` on
+  the knot for $`r \ge 1`. A chart $`\varphi` flattening $`\Psi` near a point of the unit sphere
+  sends the sphere into the boundary hyperplane of the half-space model, by invariance of domain
+  ({name}`OpenPartialHomeomorph.coe_fst_apply_zero_eq_zero_of_notMem_interior`). So it extends past
+  the sphere, by $`r \cdot v \mapsto \varphi v - \log r \cdot e_0` for $`r \ge 1` and $`v` on the
+  sphere, to a continuous injection of an open subset of $`E`, which by invariance of domain again
+  is an open embedding. It carries the cone extension onto the coordinate plane, so the cone
+  extension is locally flat;
 * over the open annulus between the seam and the unit circle it is the track read in polar
   coordinates, locally flat with tangential model the plane, which embeds openly in the half-plane
-  (`TauCeti.IsLocallyFlat.transIsOpenEmbedding`);
-* near the boundary circle it is the cone `r • K u` over `K`. In the radial collar
-  `(u, s) ↦ exp (-s) • u` of the boundary sphere of the ball, modelled on the half-line
-  `EuclideanHalfSpace 1`, the cone is the product of `K` with the identity of the half-line, and
-  `K` is locally flat in the sphere because it is smooth
-  (`TauCeti.IsLocallyFlat.of_isSmoothEmbedding_of_sub_eq`). So the disc is flat up to the boundary
-  sphere.
+  ({name}`TauCeti.IsLocallyFlat.transIsOpenEmbedding`);
+* near the boundary circle it is the cone $`r \cdot K u` over $`K`. In the radial collar
+  $`(u, s) \mapsto \exp (-s) \cdot u` of the boundary sphere of the ball, modelled on the half-line
+  {lean}`EuclideanHalfSpace 1`, the cone is the product of $`K` with the identity of the half-line,
+  and $`K` is locally flat in the sphere because it is smooth
+  ({name}`TauCeti.IsLocallyFlat.of_isSmoothEmbedding_of_sub_eq`). So the disc is flat up to the
+  boundary sphere.
 
 The converse of the great-circle case, that a topologically slice knot is topologically concordant
 to the unknot, needs a ball about an interior point of the slice disc whose complement is a
 product, and is not proved here.
 
-For a smooth concordance (`TauCeti.SmoothEmbedding.Concordance`) from a great circle to `K`, the
-same cone is a smooth embedding of the whole plane into `E`
-(`TauCeti.SmoothEmbedding.Concordance.exists_isSmoothEmbedding_cap`). Near the origin it is the
-linear isometry `ι`. Away from the origin, precomposing it with exponential polar coordinates of
-the plane, a local diffeomorphism, gives the track followed by exponential polar coordinates of
-`E`, another local diffeomorphism (`TauCeti.isLocalDiffeomorph_polar`); so it is smooth with
-injective differential there. It preserves the norm outside the unit disc, so it is proper, hence
-a closed embedding. Near the unit circle and beyond it is the cone `s • K u` over `K`. Its
-restriction to the closed unit disc is a smooth slice disc of `K`, so **a knot smoothly concordant
-to a great circle is smoothly slice** (`TauCeti.SmoothEmbedding.Concordant.isSmoothlySlice`). It is
-an immersion of manifolds with boundary for a different reason at the two kinds of points:
+For a smooth concordance ({name}`TauCeti.SmoothEmbedding.Concordance`) from a great circle to $`K`,
+the same cone is a smooth embedding of the whole plane into $`E`
+({forward}`TauCeti.SmoothEmbedding.Concordance.exists_isSmoothEmbedding_cap`). Near the origin it is
+the linear isometry $`\iota`. Away from the origin, precomposing it with exponential polar
+coordinates of the plane, a local diffeomorphism, gives the track followed by exponential polar
+coordinates of $`E`, another local diffeomorphism ({name}`TauCeti.isLocalDiffeomorph_polar`); so it
+is smooth with injective differential there. It preserves the norm outside the unit disc, so it is
+proper, hence a closed embedding. Near the unit circle and beyond it is the cone $`s \cdot K u` over
+$`K`. Its restriction to the closed unit disc is a smooth slice disc of $`K`, so *a knot smoothly
+concordant to a great circle is smoothly slice*
+({forward}`TauCeti.SmoothEmbedding.Concordant.isSmoothlySlice`). It is an immersion of manifolds
+with boundary for a different reason at the two kinds of points:
 
 * at a point of the open disc, which it maps into the open ball, because the cap is an immersion
-  of the ambient spaces there (`TauCeti.isImmersionAt_closedBall_of_norm_lt_one`);
+  of the ambient spaces there ({name}`TauCeti.isImmersionAt_closedBall_of_norm_lt_one`);
 * at a point of the boundary circle, because in the radial collars of the disc and of the ball it
-  is the product of `K` with the identity of the half-line
-  (`TauCeti.isImmersionAt_of_comp_ballCollar_eventuallyEq_prodMap`).
+  is the product of $`K` with the identity of the half-line
+  ({name}`TauCeti.isImmersionAt_of_comp_ballCollar_eventuallyEq_prodMap`).
 
 Conversely, a cap gives back a concordance
-(`TauCeti.SmoothCircleEmbedding.concordant_greatCircle_of_isSmoothEmbedding`): if a smooth
-embedding `c` of the plane into `E` is `ι` on a disc around the origin, the cone `s • K u` over `K`
-for radii `s ≥ r` with `r < 1`, and maps the open unit disc into the open unit ball, then reading
-`c` in exponential polar coordinates on both sides, with time rescaled by a large factor `a`, is a
-smooth concordance from `ι S¹` to `K`. Exponential polar coordinates are local diffeomorphisms on
-both sides, so the track is a smooth immersion, and it is an embedding because `c` is. The flat
-disc and the cone give the two collars once `exp (-a)` is smaller than the radius of the flat disc,
-and the times in `(0, 1)` stay in `(0, 1)` once `exp (-a)` is also smaller than the minimum of
-`‖c‖` on the compact annulus between the flat disc and the unit circle. So smooth concordance to a
-great circle is equivalent to the existence of such a cap
-(`TauCeti.SmoothCircleEmbedding.concordant_greatCircle_iff_exists_isSmoothEmbedding`).
+({forward}`TauCeti.SmoothCircleEmbedding.concordant_greatCircle_of_isSmoothEmbedding`): if a smooth
+embedding $`c` of the plane into $`E` is $`\iota` on a disc around the origin, the cone
+$`s \cdot K u` over $`K` for radii $`s \ge r` with $`r < 1`, and maps the open unit disc into the
+open unit ball, then reading $`c` in exponential polar coordinates on both sides, with time rescaled
+by a large factor $`a`, is a smooth concordance from $`\iota S^1` to $`K`. Exponential polar
+coordinates are local diffeomorphisms on both sides, so the track is a smooth immersion, and it is
+an embedding because $`c` is. The flat disc and the cone give the two collars once $`\exp (-a)` is
+smaller than the radius of the flat disc, and the times in $`(0, 1)` stay in $`(0, 1)` once
+$`\exp (-a)` is also smaller than the minimum of $`\|c\|` on the compact annulus between the flat
+disc and the unit circle. So smooth concordance to a great circle is equivalent to the existence of
+such a cap
+({forward}`TauCeti.SmoothCircleEmbedding.concordant_greatCircle_iff_exists_isSmoothEmbedding`).
 
 As in the topological case, the converse of the sliceness statement, that a smoothly slice knot is
 smoothly concordant to the unknot, is not proved here: it remains to turn a smooth slice disc into
-a cap, by making it the cone over `K` near the boundary sphere and a flat disc near an interior
+a cap, by making it the cone over $`K` near the boundary sphere and a flat disc near an interior
 point.
 
 ## Main results
 
-* `TauCeti.IsTopologicallySlice.of_topologicallyConcordant`: a knot topologically concordant to a
-  topologically slice knot is topologically slice.
-* `TauCeti.TopologicallyConcordant.isTopologicallySlice_iff`: topologically concordant knots are
-  topologically slice together.
-* `TauCeti.TopologicallyConcordant.isTopologicallySlice`: a knot topologically concordant to a
-  great circle is topologically slice.
-* `TauCeti.isTopologicallySlice_of_topologicallyConcordant_unknot`: a knot in `S³` topologically
-  concordant to the unknot is topologically slice.
-* `TauCeti.SmoothEmbedding.Concordance.exists_isSmoothEmbedding_cap`: the cap of a smooth
-  concordance from a great circle to `K` is a smooth embedding of the plane, equal to `ι` near the
-  origin and to the cone over `K` near the unit circle and beyond.
-* `TauCeti.SmoothEmbedding.Concordant.isSmoothlySlice`: a knot smoothly concordant to a great
-  circle is smoothly slice.
-* `TauCeti.isSmoothlySlice_of_concordant_unknot`: a knot in `S³` smoothly concordant to the unknot
-  is smoothly slice.
-* `TauCeti.SmoothCircleEmbedding.concordant_greatCircle_of_isSmoothEmbedding`: a knot with a cap,
-  a smooth embedding of the plane which is `ι` near the origin and the cone over the knot near the
-  unit circle and beyond, is smoothly concordant to the great circle `ι S¹`.
-* `TauCeti.SmoothCircleEmbedding.concordant_greatCircle_iff_exists_isSmoothEmbedding`: a knot is
-  smoothly concordant to a great circle exactly when it has a cap.
+* {forward}`TauCeti.IsTopologicallySlice.of_topologicallyConcordant`: a knot topologically
+  concordant to a topologically slice knot is topologically slice.
+* {forward}`TauCeti.TopologicallyConcordant.isTopologicallySlice_iff`: topologically concordant
+  knots are topologically slice together.
+* {forward}`TauCeti.TopologicallyConcordant.isTopologicallySlice`: a knot topologically concordant
+  to a great circle is topologically slice.
+* {forward}`TauCeti.isTopologicallySlice_of_topologicallyConcordant_unknot`: a knot in $`S^3`
+  topologically concordant to the unknot is topologically slice.
+* {forward}`TauCeti.SmoothEmbedding.Concordance.exists_isSmoothEmbedding_cap`: the cap of a smooth
+  concordance from a great circle to $`K` is a smooth embedding of the plane, equal to $`\iota` near
+  the origin and to the cone over $`K` near the unit circle and beyond.
+* {forward}`TauCeti.SmoothEmbedding.Concordant.isSmoothlySlice`: a knot smoothly concordant to a
+  great circle is smoothly slice.
+* {forward}`TauCeti.isSmoothlySlice_of_concordant_unknot`: a knot in $`S^3` smoothly concordant to
+  the unknot is smoothly slice.
+* {forward}`TauCeti.SmoothCircleEmbedding.concordant_greatCircle_of_isSmoothEmbedding`: a knot with
+  a cap, a smooth embedding of the plane which is $`\iota` near the origin and the cone over the
+  knot near the unit circle and beyond, is smoothly concordant to the great circle $`\iota S^1`.
+* {forward}`TauCeti.SmoothCircleEmbedding.concordant_greatCircle_iff_exists_isSmoothEmbedding`: a
+  knot is smoothly concordant to a great circle exactly when it has a cap.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 8, for
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 8, for
   slice knots and knot cobordism (concordance).
-* C. Livingston, *A survey of classical knot concordance*, in *Handbook of Knot Theory* (2005),
+* C. Livingston, _A survey of classical knot concordance_, in _Handbook of Knot Theory_ (2005),
   Section 2, for the concordance group and its identity class.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Theorem 2B.3, for invariance
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), Theorem 2B.3, for invariance
   of domain.
 -/
 
@@ -154,9 +162,10 @@ namespace TauCeti
 
 section Cap
 
-/-- The polar coordinates `TauCeti.polar` of the punctured plane, read on the standard circle.
-The `Circle`-typed adapters below let `rw` match without unfolding `Circle` to the complex sphere
-at its restricted transparency level. Their proofs reuse the generic radial-coordinate API. -/
+/-- The polar coordinates {name}`TauCeti.polar` of the punctured plane, read on the standard circle.
+The {name}`Circle`-typed adapters below let {tactic}`rw` match without unfolding {name}`Circle` to
+the complex sphere at its restricted transparency level. Their proofs reuse the generic
+radial-coordinate API. -/
 private def polarC (q : Circle × ℝ) : ℂ :=
   polar (V := ℂ) q
 
@@ -175,8 +184,8 @@ private theorem isOpenEmbedding_polarC : IsOpenEmbedding polarC :=
 private theorem mem_range_polarC {z : ℂ} (hz : z ≠ 0) : z ∈ range polarC :=
   mem_range_polar hz
 
-/-- The radial collar `TauCeti.ballCollar` of the boundary circle of the closed unit disc, read on
-the standard circle. -/
+/-- The radial collar {name}`TauCeti.ballCollar` of the boundary circle of the closed unit disc,
+read on the standard circle. -/
 private def ballCollarC (q : Circle × EuclideanHalfSpace 1) : closedBall (0 : ℂ) 1 :=
   ballCollar (V := ℂ) q
 
@@ -193,8 +202,9 @@ private theorem isOpenEmbedding_ballCollarC : IsOpenEmbedding ballCollarC :=
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 open scoped Classical in
-/-- The cone on a track `Φ : S¹ × ℝ → S × ℝ`, read in polar coordinates on both sides: the point
-`polarC q` of the plane goes to `polar (Φ q)`, and the origin to the origin. -/
+/-- The cone on a track $`\Phi : S^1 \times \mathbb{R} \to S \times \mathbb{R}`, read in polar
+coordinates on both sides: the point {name}`polarC` $`q` of the plane goes to
+$`\operatorname{polar}(\Phi(q))`, and the origin to the origin. -/
 private def capMap (Φ : Circle × ℝ → sphere (0 : E) 1 × ℝ) (z : ℂ) : E :=
   if h : z ∈ range polarC then
     polar (Φ (isOpenEmbedding_polarC.isEmbedding.toHomeomorph.symm ⟨z, h⟩))
@@ -233,13 +243,13 @@ private theorem capMap_injective (hΦ : Function.Injective Φ) : Function.Inject
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)]
   {K₀ K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
 
-/-- A collared track stays below time `1` exactly below time `1`. -/
+/-- A collared track stays below time $`1` exactly below time $`1`. -/
 private theorem snd_le_one_iff (hΦ : IsCollaredTrack K₀ K Φ) (x : Circle) (t : ℝ) :
     (Φ (x, t)).2 ≤ 1 ↔ t ≤ 1 := by
   have h1 : (1 : ℝ) ∉ Ioo 0 1 := fun h => lt_irrefl _ h.2
   simpa only [not_lt] using (hΦ.lt_snd_apply_iff x (t := t) h1).not
 
-/-- A collared track reaches time `1` exactly at time `1`. -/
+/-- A collared track reaches time $`1` exactly at time $`1`. -/
 private theorem snd_eq_one_iff (hΦ : IsCollaredTrack K₀ K Φ) (x : Circle) (t : ℝ) :
     (Φ (x, t)).2 = 1 ↔ t = 1 := by
   have h1 : (1 : ℝ) ∉ Ioo 0 1 := fun h => lt_irrefl _ h.2
@@ -267,8 +277,8 @@ private theorem norm_capMap_eq_one_iff (hΦ : IsCollaredTrack K₀ K Φ) (z : �
   rw [capMap_polarC, norm_polar, norm_polarC, Real.exp_eq_one_iff, Real.exp_eq_one_iff,
     sub_eq_zero, sub_eq_zero, snd_eq_one_iff hΦ]
 
-/-- Outside the circle of radius `exp (-1)`, the cone on a collared track stays outside the ball of
-radius `exp (-1)`: the track keeps positive times positive. -/
+/-- Outside the circle of radius $`\exp (-1)`, the cone on a collared track stays outside the ball
+of radius $`\exp (-1)`: the track keeps positive times positive. -/
 private theorem exp_neg_one_lt_norm_capMap (hΦ : IsCollaredTrack K₀ K Φ) {z : ℂ}
     (hz : Real.exp (-1) < ‖z‖) : Real.exp (-1) < ‖capMap Φ z‖ := by
   have hz0 : z ≠ 0 := norm_pos_iff.1 ((Real.exp_pos _).trans hz)
@@ -299,8 +309,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] {K₀ : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
   {Ψ : closedBall (0 : ℂ) 1 → closedBall (0 : E) 1}
 
-/-- The extension of a disc `Ψ` by the cone on its boundary: `Ψ` on the closed unit disc, and
-`r • Ψ u` at the point `r • u` for `r ≥ 1` and `u` on the unit circle. -/
+/-- The extension of a disc {lean}`Ψ` by the cone on its boundary: {lean}`Ψ` on the closed unit
+disc, and $`r \cdot \Psi u` at the point $`r \cdot u` for $`r \ge 1` and $`u` on the unit circle. -/
 private def coneExt (Ψ : closedBall (0 : ℂ) 1 → closedBall (0 : E) 1) (z : ℂ) : E :=
   max ‖z‖ 1 • (Ψ (radialRetractionToClosedBall zero_le_one z) : E)
 
@@ -308,7 +318,7 @@ private theorem continuous_coneExt (hΨ : Continuous Ψ) : Continuous (coneExt �
   (continuous_norm.max continuous_const).smul
     (continuous_subtypeVal.comp (hΨ.comp (continuous_radialRetractionToClosedBall zero_le_one)))
 
-/-- For a slice disc, the cone extension has `max ‖·‖ 1` equal to that of its argument. -/
+/-- For a slice disc, the cone extension has $`\max \|\cdot\| 1` equal to that of its argument. -/
 private theorem max_norm_coneExt (hΨ : IsTopologicalSliceDisc K₀ Ψ) (z : ℂ) :
     max ‖coneExt Ψ z‖ 1 = max ‖z‖ 1 := by
   have hle : ‖(Ψ (radialRetractionToClosedBall zero_le_one z) : E)‖ ≤ 1 :=
@@ -366,8 +376,8 @@ private theorem isClosedEmbedding_coneExt (hΨ : IsTopologicalSliceDisc K₀ Ψ)
       _ ≤ max R 1 := max_le_max hzR le_rfl
   exact .of_continuous_injective_isClosedMap hc (coneExt_injective hΨ) hproper.isClosedMap
 
-/-- A space with a locally flat disc in the closed unit ball of `E` has dimension at least `2`: an
-open disc of the plane embeds in `E`. -/
+/-- A space with a locally flat disc in the closed unit ball of {lean}`E` has dimension at least
+$`2`: an open disc of the plane embeds in {lean}`E`. -/
 private theorem one_le_of_isTopologicalSliceDisc (hΨ : IsTopologicalSliceDisc K₀ Ψ) : 1 ≤ n := by
   have : FiniteDimensional ℝ E := Module.finite_of_finrank_eq_succ (Fact.out : finrank ℝ E = n + 1)
   have : Nonempty (ball (0 : ℂ) 1) := ⟨⟨0, mem_ball_self one_pos⟩⟩
@@ -378,9 +388,10 @@ private theorem one_le_of_isTopologicalSliceDisc (hΨ : IsTopologicalSliceDisc K
   omega
 
 omit [Fact (finrank ℝ E = n + 1)] in
-/-- The extended slice chart `y ↦ (φ (r y) - log (max ‖y‖ 1) • e₀, ...)` is injective on the set of
-points `y` retracting into the source of the slice chart `φ`: its zeroth coordinate recovers
-`log (max ‖y‖ 1)`, because `φ` sends the unit sphere into the boundary hyperplane. -/
+/-- The extended slice chart $`y \mapsto (\varphi(r(y)) - \log(\max(\|y\|, 1)) \cdot e_0, \ldots)`
+is injective on the set of points $`y` retracting into the source of the slice chart {lean}`φ`: its
+zeroth coordinate recovers $`\log (\max \|y\| 1)`, because {lean}`φ` sends the unit sphere into the
+boundary hyperplane. -/
 private theorem injOn_extendedSliceChart [FiniteDimensional ℝ E]
     (hdim : finrank ℝ E = 2 + finrank ℝ (EuclideanSpace ℝ (Fin (n - 1))))
     {φ : OpenPartialHomeomorph (closedBall (0 : E) 1)
@@ -430,10 +441,11 @@ private theorem injOn_extendedSliceChart [FiniteDimensional ℝ E]
   rw [← max_norm_one_smul_radialRetraction_one y, ← max_norm_one_smul_radialRetraction_one y',
     hr, hm]
 
-/-- The invariance-of-domain step of `isLocallyFlat_coneExt`: if the extended chart `Θ` is an open
-embedding on an open set `W` and its last coordinates vanish on the cone extension, then the cone
-extension is locally flat near every `z` whose image lies in `W`. The first coordinates of `Θ`
-then flatten the cone extension to the coordinate plane. -/
+/-- The invariance-of-domain step of {forward}`TauCeti.isLocallyFlat_coneExt`: if the extended chart
+{lean}`Θ` is an open embedding on an open set {lean}`W` and its last coordinates vanish on the cone
+extension, then the cone extension is locally flat near every {lean}`z` whose image lies in
+{lean}`W`. The first coordinates of {lean}`Θ` then flatten the cone extension to the coordinate
+plane. -/
 private theorem exists_isLocallyFlat_coneExt_comp_coe_of_isOpenEmbedding
     (hΨ : IsTopologicalSliceDisc K₀ Ψ) {z : ℂ} {W : Set E} (hW : IsOpen W)
     {Θ : E → EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin (n - 1))}
@@ -478,12 +490,12 @@ private theorem exists_isLocallyFlat_coneExt_comp_coe_of_isOpenEmbedding
   exact ⟨U, hU, hz,
     h2.transIsOpenEmbedding (EuclideanHalfSpace.isOpenEmbedding_interiorEmbedding 1)⟩
 
-/-- Near every point of the plane, the cone extension of a slice disc is locally flat. A
-flattening chart `φ` of the ball at the point `Ψ (radialRetractionToClosedBall zero_le_one z)`
+/-- Near every point of the plane, the cone extension of a slice disc is locally flat. A flattening
+chart $`\varphi` of the ball at the point {lean}`Ψ (radialRetractionToClosedBall zero_le_one z)`
 sends the sphere into the boundary hyperplane of the half-space
-(`OpenPartialHomeomorph.coe_fst_apply_zero_eq_zero_of_notMem_interior`), so it extends past the
-sphere by `r • v ↦ φ v - log r • e₀`. By invariance of domain this extension is an open
-embedding, and it carries the cone extension to the coordinate plane. -/
+({name}`OpenPartialHomeomorph.coe_fst_apply_zero_eq_zero_of_notMem_interior`), so it extends past
+the sphere by $`r \cdot v \mapsto \varphi v - \log r \cdot e_0`. By invariance of domain this
+extension is an open embedding, and it carries the cone extension to the coordinate plane. -/
 private theorem exists_isLocallyFlat_coneExt_comp_coe (hΨ : IsTopologicalSliceDisc K₀ Ψ)
     (z : ℂ) :
     ∃ U : Set ℂ, IsOpen U ∧ z ∈ U ∧
@@ -529,9 +541,9 @@ private theorem exists_isLocallyFlat_coneExt_comp_coe (hΨ : IsTopologicalSliceD
   exact exists_isLocallyFlat_coneExt_comp_coe_of_isOpenEmbedding hΨ hW hΘW hslice
     (by simpa only [W, mem_preimage, radialRetractionToClosedBall_coneExt hΨ] using hφz)
 
-/-- **The cone extension of a locally flat slice disc is locally flat.** Extending a locally flat
-slice disc `Ψ` of `K₀` beyond the unit circle by the cone `r • K₀ u`, `r ≥ 1`, gives a locally
-flat embedding of the plane into `E`. -/
+/-- *The cone extension of a locally flat slice disc is locally flat.* Extending a locally flat
+slice disc {lean}`Ψ` of {lean}`K₀` beyond the unit circle by the cone $`r \cdot K_0 u`, $`r \ge 1`,
+gives a locally flat embedding of the plane into {lean}`E`. -/
 private theorem isLocallyFlat_coneExt (hΨ : IsTopologicalSliceDisc K₀ Ψ) :
     IsLocallyFlat (EuclideanHalfSpace 2) (EuclideanSpace ℝ (Fin (n - 1))) (coneExt Ψ) :=
   .of_forall_exists_isOpen (isClosedEmbedding_coneExt hΨ).isEmbedding
@@ -549,8 +561,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   {Ψ : closedBall (0 : ℂ) 1 → closedBall (0 : E) 1}
 
 /-- On an open subset of the open punctured disc the capped disc is the track read in polar
-coordinates, hence locally flat; its tangential model `F × ℝ ≅ ℝ²` sits openly in the
-half-plane. -/
+coordinates, hence locally flat; its tangential model $`F \times \mathbb{R} \cong \mathbb{R}^2` sits
+openly in the half-plane. -/
 private theorem isLocallyFlat_capDisc_comp_coe_of_pos_of_lt (hF : finrank ℝ F = 1)
     (hΦ : IsCollaredTrack K₀ K Φ)
     (hΦ' : IsLocallyFlat (F × ℝ) (EuclideanSpace ℝ (Fin (n - 1))) Φ)
@@ -582,10 +594,10 @@ private theorem isLocallyFlat_capDisc_comp_coe_of_pos_of_lt (hF : finrank ℝ F 
   exact IsLocallyFlat.of_coe_closedBall hmem (h2.transIsOpenEmbedding
     ((EuclideanHalfSpace.isOpenEmbedding_interiorEmbedding 1).comp L.toHomeomorph.isOpenEmbedding))
 
-/-- Near the boundary circle the capped disc is the cone `r • K u` over the knot, which is locally
-flat up to the boundary sphere: in the radial collar of the ball it is the product of `K`, locally
-flat in the sphere, with the identity of the half-line. The neighbourhood can be taken outside the
-circle of radius `exp (-1)`. -/
+/-- Near the boundary circle the capped disc is the cone $`r \cdot K u` over the knot, which is
+locally flat up to the boundary sphere: in the radial collar of the ball it is the product of
+{lean}`K`, locally flat in the sphere, with the identity of the half-line. The neighbourhood can be
+taken outside the circle of radius $`\exp (-1)`. -/
 private theorem exists_isLocallyFlat_capDisc_comp_coe_of_norm_eq_one
     (hΦ : IsCollaredTrack K₀ K Φ) {x : closedBall (0 : ℂ) 1} (hx : ‖(x : ℂ)‖ = 1) :
     ∃ U : Set (closedBall (0 : ℂ) 1), IsOpen U ∧ x ∈ U ∧
@@ -632,8 +644,9 @@ private theorem exists_isLocallyFlat_capDisc_comp_coe_of_norm_eq_one
   exact (congrArg Subtype.val (hc.isEmbedding.toHomeomorph.apply_symm_apply u)).symm
 
 open scoped Classical in
-/-- The disc glued from a slice disc `Ψ` for `K₀`, shrunk into the ball of radius `exp (-1)`, and
-the cone on a collared track `Φ` from `K₀` to `K`, read in polar coordinates outside that ball. -/
+/-- The disc glued from a slice disc {lean}`Ψ` for $`K_0`, shrunk into the ball of radius
+$`\exp (-1)`, and the cone on a collared track {lean}`Φ` from $`K_0` to $`K`, read in polar
+coordinates outside that ball. -/
 private def glueMap (Ψ : closedBall (0 : ℂ) 1 → closedBall (0 : E) 1)
     (Φ : Circle × ℝ → sphere (0 : E) 1 × ℝ) (z : ℂ) : E :=
   if ‖z‖ ≤ Real.exp (-1) then Real.exp (-1) • coneExt Ψ (Real.exp 1 • z) else capMap Φ z
@@ -658,8 +671,8 @@ private theorem norm_glueMap_le_exp_neg_one (hΨ : IsTopologicalSliceDisc K₀ �
           (Real.exp_pos _).le
     _ = Real.exp (-1) := mul_one _
 
-/-- Inside the circle of radius `exp (ε - 1)`, `ε ≤ 1` a collar width of the initial end, the glued
-disc is the cone extension of the slice disc, shrunk by `exp (-1)`. -/
+/-- Inside the circle of radius $`\exp (\varepsilon - 1)`, $`\varepsilon \le 1` a collar width of
+the initial end, the glued disc is the cone extension of the slice disc, shrunk by $`\exp (-1)`. -/
 private theorem glueMap_eq_of_norm_le {ε : ℝ} (hΨ : IsTopologicalSliceDisc K₀ Ψ)
     (hΦ : ∀ (x : Circle) (t : ℝ), t ≤ ε → Φ (x, t) = (K₀ x, t)) {z : ℂ}
     (hz : ‖z‖ ≤ Real.exp (ε - 1)) :
@@ -731,7 +744,7 @@ private theorem coe_glueDisc (hΨ : IsTopologicalSliceDisc K₀ Ψ) (hΦ : IsCol
     (z : closedBall (0 : ℂ) 1) : (glueDisc hΨ hΦ z : E) = glueMap Ψ Φ z :=
   (rfl)
 
-/-- Outside the circle of radius `exp (-1)` the glued disc is the capped disc. -/
+/-- Outside the circle of radius $`\exp (-1)` the glued disc is the capped disc. -/
 private theorem glueDisc_eq_capDisc (hΨ : IsTopologicalSliceDisc K₀ Ψ)
     (hΦ : IsCollaredTrack K₀ K Φ) {U : Set (closedBall (0 : ℂ) 1)}
     (hU : ∀ z ∈ U, Real.exp (-1) < ‖(z : ℂ)‖) :
@@ -785,9 +798,9 @@ private theorem exists_isLocallyFlat_glueDisc_comp_coe (hF : finrank ℝ F = 1)
     (le_antisymm (mem_closedBall_zero_iff.1 x.property) (not_lt.1 h1))
   exact ⟨U, hU, hxU, glueDisc_eq_capDisc hΨ hΦ hUe ▸ hflat⟩
 
-/-- **Gluing a slice disc to a concordance.** If `Ψ` is a locally flat slice disc for `K₀` and `Φ`
-is a locally flat collared track from `K₀` to `K`, then the glued disc is a locally flat slice disc
-for `K`. -/
+/-- *Gluing a slice disc to a concordance.* If {lean}`Ψ` is a locally flat slice disc for {lean}`K₀`
+and {lean}`Φ` is a locally flat collared track from {lean}`K₀` to {lean}`K`, then the glued disc is
+a locally flat slice disc for {lean}`K`. -/
 private theorem isTopologicalSliceDisc_glueDisc (hF : finrank ℝ F = 1)
     (hΨ : IsTopologicalSliceDisc K₀ Ψ) (hΦ : IsCollaredTrack K₀ K Φ)
     (hΦ' : IsLocallyFlat (F × ℝ) (EuclideanSpace ℝ (Fin (n - 1))) Φ) :
@@ -822,10 +835,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimensional ℝ F']
   {K₀ K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
 
-/-- **A knot topologically concordant to a topologically slice knot is topologically slice.** If
-`K₀` is topologically slice and topologically concordant to `K`, for real normed model spaces `F` of
-the circle and `F'` of its normal directions, of dimensions `1` and `n - 1`, then `K` bounds a
-locally flat disc in `Dⁿ⁺¹`: glue a slice disc of `K₀` to the concordance. -/
+/-- *A knot topologically concordant to a topologically slice knot is topologically slice.* If
+{lean}`K₀` is topologically slice and topologically concordant to {lean}`K`, for real normed model
+spaces {lean}`F` of the circle and {lean}`F'` of its normal directions, of dimensions $`1` and
+$`n - 1`, then {lean}`K` bounds a locally flat disc in $`D^{n+1}`: glue a slice disc of {lean}`K₀`
+to the concordance. -/
 theorem IsTopologicallySlice.of_topologicallyConcordant (hF : finrank ℝ F = 1)
     (hF' : finrank ℝ F' = n - 1) (h₀ : IsTopologicallySlice K₀)
     (h : TopologicallyConcordant F F' K₀ K) : IsTopologicallySlice K := by
@@ -836,24 +850,25 @@ theorem IsTopologicallySlice.of_topologicallyConcordant (hF : finrank ℝ F = 1)
   exact (isTopologicalSliceDisc_glueDisc hF hΨ Φ.isCollaredTrack
     (Φ.isLocallyFlat.transHomeomorph L.toHomeomorph (by simp))).isTopologicallySlice
 
-/-- **Topological sliceness is invariant under topological concordance.** -/
+/-- *Topological sliceness is invariant under topological concordance.* -/
 theorem TopologicallyConcordant.isTopologicallySlice_iff (hF : finrank ℝ F = 1)
     (hF' : finrank ℝ F' = n - 1) (h : TopologicallyConcordant F F' K₀ K) :
     IsTopologicallySlice K₀ ↔ IsTopologicallySlice K :=
   ⟨fun h₀ => h₀.of_topologicallyConcordant hF hF' h,
     fun h₁ => h₁.of_topologicallyConcordant hF hF' h.symm⟩
 
-/-- **A knot topologically concordant to a great circle is topologically slice.** If `K` is
-topologically concordant to the great circle `ι S¹` of `Sⁿ`, for real normed model spaces `F` of
-the circle and `F'` of its normal directions, of dimensions `1` and `n - 1`, then `K` bounds a
-locally flat disc in `Dⁿ⁺¹`: cap the concordance off with the flat disc `ι D²`. -/
+/-- *A knot topologically concordant to a great circle is topologically slice.* If {lean}`K` is
+topologically concordant to the great circle $`\iota S^1` of $`S^n`, for real normed model spaces
+{lean}`F` of the circle and {lean}`F'` of its normal directions, of dimensions $`1` and $`n - 1`,
+then {lean}`K` bounds a locally flat disc in $`D^{n+1}`: cap the concordance off with the flat disc
+$`\iota D^2`. -/
 theorem TopologicallyConcordant.isTopologicallySlice (hF : finrank ℝ F = 1)
     (hF' : finrank ℝ F' = n - 1) {ι : ℂ →ₗᵢ[ℝ] E}
     (h : TopologicallyConcordant F F' (SmoothCircleEmbedding.greatCircle (n := n) ι) K) :
     IsTopologicallySlice K :=
   (isTopologicallySlice_greatCircle ι).of_topologicallyConcordant hF hF' h
 
-/-- **A knot in `S³` topologically concordant to the unknot is topologically slice.** -/
+/-- *A knot in $`S^3` topologically concordant to the unknot is topologically slice.* -/
 theorem isTopologicallySlice_of_topologicallyConcordant_unknot (hF : finrank ℝ F = 1)
     (hF' : finrank ℝ F' = 2)
     {K : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)}
@@ -871,8 +886,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] {ι : ℂ →ₗᵢ[ℝ] E} {K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
   {Φ : Circle × ℝ → sphere (0 : E) 1 × ℝ}
 
-/-- Near the origin the cone on a track starting at the great circle `ι S¹` is the flat disc
-`ι D²`: the track is the product of the great circle with the identity for times `t ≤ 0`. -/
+/-- Near the origin the cone on a track starting at the great circle $`\iota S^1` is the flat disc
+$`\iota D^2`: the track is the product of the great circle with the identity for times $`t \le 0`.
+-/
 private theorem capMap_eq_of_norm_le
     (hΦ : IsCollaredTrack (SmoothCircleEmbedding.greatCircle (n := n) ι) K Φ) {z : ℂ}
     (hz : ‖z‖ ≤ Real.exp (-1)) : capMap Φ z = ι z := by
@@ -889,15 +905,15 @@ private theorem capMap_eq_of_norm_le
 private theorem capMap_comp_polarC : capMap Φ ∘ polarC = polar ∘ Φ :=
   funext capMap_polarC
 
-/-- Near the origin the cone on a track starting at the great circle `ι S¹` is `ι`. -/
+/-- Near the origin the cone on a track starting at the great circle $`\iota S^1` is {lean}`ι`. -/
 private theorem capMap_eventuallyEq_of_norm_lt
     (hΦ : IsCollaredTrack (SmoothCircleEmbedding.greatCircle (n := n) ι) K Φ) {w : ℂ}
     (hw : ‖w‖ < Real.exp (-1)) : capMap Φ =ᶠ[𝓝 w] ι :=
   Filter.mem_of_superset ((isOpen_lt continuous_norm continuous_const).mem_nhds hw)
     fun _ hz => capMap_eq_of_norm_le hΦ (le_of_lt hz)
 
-/-- Beyond the collar width `ε` of the final end, the cone on a track ending at `K` is the cone
-`s • K u` over `K`. -/
+/-- Beyond the collar width {lean}`ε` of the final end, the cone on a track ending at {lean}`K` is
+the cone $`s \cdot K u` over {lean}`K`. -/
 private theorem capMap_smul_of_exp_neg_le {ε : ℝ}
     (hε : ∀ (x : Circle) (t : ℝ), 1 - ε ≤ t → Φ (x, t) = (K x, t)) (u : Circle) {s : ℝ}
     (hs : Real.exp (-ε) ≤ s) : capMap Φ (s • (u : ℂ)) = s • (K u : E) := by
@@ -908,7 +924,7 @@ private theorem capMap_smul_of_exp_neg_le {ε : ℝ}
     rw [polarC_apply, add_sub_cancel_left, Real.exp_log hs0]
   rw [h, capMap_polarC, hε u _ (by linarith), polar_apply, add_sub_cancel_left, Real.exp_log hs0]
 
-/-- Outside the open unit disc the cone on a track ending at `K` preserves the norm. -/
+/-- Outside the open unit disc the cone on a track ending at {lean}`K` preserves the norm. -/
 private theorem norm_capMap_of_one_le
     (hΦ : IsCollaredTrack (SmoothCircleEmbedding.greatCircle (n := n) ι) K Φ) {z : ℂ}
     (hz : 1 ≤ ‖z‖) : ‖capMap Φ z‖ = ‖z‖ := by
@@ -916,7 +932,7 @@ private theorem norm_capMap_of_one_le
   rw [norm_polarC, Real.one_le_exp_iff, sub_nonneg] at hz
   rw [capMap_polarC, hΦ.apply_of_one_le x hz, norm_polar, norm_polarC]
 
-/-- The cone on an injective collared track ending at `K` is a closed embedding: it is proper,
+/-- The cone on an injective collared track ending at {lean}`K` is a closed embedding: it is proper,
 since it preserves the norm outside the unit disc. -/
 private theorem isClosedEmbedding_capMap
     (hΦ : IsCollaredTrack (SmoothCircleEmbedding.greatCircle (n := n) ι) K Φ)
@@ -933,7 +949,7 @@ variable (F : SmoothEmbedding.Concordance (SmoothCircleEmbedding.greatCircle (n 
 
 /-- Away from the origin the cone on a smooth concordance is smooth with injective differential:
 precomposed with polar coordinates of the plane, a local diffeomorphism, it is the track followed
-by polar coordinates of `E`, a local diffeomorphism. -/
+by polar coordinates of {lean}`E`, a local diffeomorphism. -/
 private theorem contMDiffAt_capMap_and_injective_mfderiv {w : ℂ} (hw : w ≠ 0) :
     ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (capMap F) w ∧
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (capMap F) w) := by
@@ -950,7 +966,7 @@ private theorem contMDiffAt_capMap_and_injective_mfderiv {w : ℂ} (hw : w ≠ 0
       (F.toSmoothEmbedding.isImmersion.isDiffImmersionAt (by simp) q)
 
 /-- The cone on a smooth concordance is an immersion at every point: near the origin it is the
-linear isometry `ι`, and away from the origin its differential is injective. -/
+linear isometry {lean}`ι`, and away from the origin its differential is injective. -/
 private theorem isImmersionAt_capMap (w : ℂ) :
     IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (capMap F) w := by
   have : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
@@ -973,20 +989,20 @@ private theorem isImmersionAt_capMap (w : ℂ) :
     exact (hon.isImmersionAt_iff_injective_mfderiv isOpen_compl_singleton hw0 (by simp)).2
       (contMDiffAt_capMap_and_injective_mfderiv F hw0).2
 
-/-- **The cap of a smooth concordance from a great circle is a smooth embedding of the plane.**
-If `F` is a smooth concordance from the great circle `ι S¹` to a knot `K` in `Sⁿ`, there is a
-smooth embedding `c : ℂ → E` such that
+/-- *The cap of a smooth concordance from a great circle is a smooth embedding of the plane.* If
+{lean}`F` is a smooth concordance from the great circle $`\iota S^1` to a knot {lean}`K` in $`S^n`,
+there is a smooth embedding $`c : \mathbb{C} \to E` such that
 
-* near the origin, on the closed disc of radius `exp (-1)`, `c` is the linear isometry `ι`;
-* for some `r < 1` and all radii `s ≥ r`, `c (s • u) = s • K u`: near the unit circle and beyond,
-  `c` is the cone over `K`;
-* `c` meets the closed unit ball exactly over the closed unit disc, and the unit sphere exactly
+* near the origin, on the closed disc of radius $`\exp (-1)`, $`c` is the linear isometry {lean}`ι`;
+* for some $`r < 1` and all radii $`s \ge r`, $`c (s \cdot u) = s \cdot K u`: near the unit circle
+  and beyond, $`c` is the cone over {lean}`K`;
+* $`c` meets the closed unit ball exactly over the closed unit disc, and the unit sphere exactly
   over the unit circle.
 
-The witness is constructed from the track of `F` read in exponential polar coordinates
-`(u, t) ↦ exp (t - 1) • u` (see the module docstring), but the statement only records the
-properties above: on the closed unit disc, `c` is `ι` on the disc of radius `exp (-1)` and the cone
-over `K` on the annulus `r ≤ ‖z‖ ≤ 1`. -/
+The witness is constructed from the track of {lean}`F` read in exponential polar coordinates
+$`(u, t) \mapsto \exp (t - 1) \cdot u` (see the module docstring), but the statement only records
+the properties above: on the closed unit disc, $`c` is {lean}`ι` on the disc of radius $`\exp (-1)`
+and the cone over {lean}`K` on the annulus $`r \le \|z\| \le 1`. -/
 theorem SmoothEmbedding.Concordance.exists_isSmoothEmbedding_cap
     (F : SmoothEmbedding.Concordance (SmoothCircleEmbedding.greatCircle (n := n) ι) K) :
     ∃ c : ℂ → E, IsSmoothEmbedding 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ c ∧
@@ -1004,10 +1020,11 @@ theorem SmoothEmbedding.Concordance.exists_isSmoothEmbedding_cap
       capMap_smul_of_exp_neg_le hεF u hs⟩, norm_capMap_le_one_iff hΦ, norm_capMap_eq_one_iff hΦ⟩
   simpa using hε
 
-/-- **A knot smoothly concordant to a great circle is smoothly slice.** If a knot `K` in the unit
-sphere `Sⁿ` of `E` is smoothly concordant to the great circle `ι S¹`, then `K` bounds a smooth slice
-disc in the closed unit ball `Dⁿ⁺¹`: the restriction of the cap of the concordance
-(`TauCeti.SmoothEmbedding.Concordance.exists_isSmoothEmbedding_cap`) to the closed unit disc. -/
+/-- *A knot smoothly concordant to a great circle is smoothly slice.* If a knot {lean}`K` in the
+unit sphere $`S^n` of {lean}`E` is smoothly concordant to the great circle $`\iota S^1`, then
+{lean}`K` bounds a smooth slice disc in the closed unit ball $`D^{n+1}`: the restriction of the cap
+of the concordance ({name}`TauCeti.SmoothEmbedding.Concordance.exists_isSmoothEmbedding_cap`) to the
+closed unit disc. -/
 theorem SmoothEmbedding.Concordant.isSmoothlySlice
     (h : SmoothEmbedding.Concordant (SmoothCircleEmbedding.greatCircle (n := n) ι) K) :
     IsSmoothlySlice K := by
@@ -1045,7 +1062,7 @@ theorem SmoothEmbedding.Concordant.isSmoothlySlice
   · rw [hΦ, Set.coe_inclusion sphere_subset_closedBall]
     simpa using hcone z 1 hr.le
 
-/-- **A knot in `S³` smoothly concordant to the unknot is smoothly slice.** -/
+/-- *A knot in $`S^3` smoothly concordant to the unknot is smoothly slice.* -/
 theorem isSmoothlySlice_of_concordant_unknot
     {K : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)}
     (h : SmoothEmbedding.Concordant unknot K) : IsSmoothlySlice K := by
@@ -1062,9 +1079,10 @@ private theorem isLocalDiffeomorph_polarC :
     IsLocalDiffeomorph ((𝓡 1).prod 𝓘(ℝ)) 𝓘(ℝ, ℂ) ∞ polarC :=
   isLocalDiffeomorph_polar (V := ℂ) (n := 1)
 
-/-- The track of a map `c` of the plane which does not vanish off the origin: the point `q` of the
-cylinder `S¹ × ℝ` goes to the exponential polar coordinates of `c (polarC q)`, computed by the
-inverse of the polar coordinates `TauCeti.sphereProdRealDiffeomorph` shifted by `1` in time. -/
+/-- The track of a map {lean}`c` of the plane which does not vanish off the origin: the point
+{lean}`q` of the cylinder $`S^1 \times \mathbb{R}` goes to the exponential polar coordinates of
+{lean}`c (polarC q)`, computed by the inverse of the polar coordinates
+{name}`TauCeti.sphereProdRealDiffeomorph` shifted by $`1` in time. -/
 private def uncapMap (hc : ∀ z : ℂ, z ≠ 0 → c z ≠ 0) (q : Circle × ℝ) : sphere (0 : E) 1 × ℝ :=
   let p := (sphereProdRealDiffeomorph (n := n)).symm
     ⟨c (polarC q), mem_puncturedSpace.2 (hc _ (polarC_ne_zero q))⟩
@@ -1076,7 +1094,7 @@ private theorem snd_uncapMap (q : Circle × ℝ) :
     (uncapMap (n := n) hc0 q).2 = Real.log ‖c (polarC q)‖ + 1 := by
   simp [uncapMap]
 
-/-- Read in polar coordinates, the track of `c` is `c` read in polar coordinates. -/
+/-- Read in polar coordinates, the track of {lean}`c` is {lean}`c` read in polar coordinates. -/
 private theorem polar_comp_uncapMap : polar ∘ uncapMap (n := n) hc0 = c ∘ polarC := by
   funext q
   have h := congrArg Subtype.val ((sphereProdRealDiffeomorph (n := n) (V := E)).apply_symm_apply
@@ -1084,13 +1102,14 @@ private theorem polar_comp_uncapMap : polar ∘ uncapMap (n := n) hc0 = c ∘ po
   rw [coe_sphereProdRealDiffeomorph_apply] at h
   simpa [uncapMap, polar_apply] using h
 
-/-- The track of `c` takes the value `p` at `q` as soon as `polar p = c (polarC q)`. -/
+/-- The track of {lean}`c` takes the value {lean}`p` at {lean}`q` as soon as
+{lean}`polar p = c (polarC q)`. -/
 private theorem uncapMap_eq_of_polar_eq {q : Circle × ℝ} {p : sphere (0 : E) 1 × ℝ}
     (h : polar p = c (polarC q)) : uncapMap (n := n) hc0 q = p :=
   isOpenEmbedding_polar.injective ((congrFun (polar_comp_uncapMap (n := n) hc0) q).trans h.symm)
 
-/-- Where `c` is the linear isometry `ι`, its track is the product of the great circle `ι S¹` with
-the identity. -/
+/-- Where {lean}`c` is the linear isometry {lean}`ι`, its track is the product of the great circle
+$`\iota S^1` with the identity. -/
 private theorem uncapMap_of_exp_le {δ : ℝ} (hcι : ∀ z : ℂ, ‖z‖ ≤ δ → c z = ι z) (x : Circle)
     {τ : ℝ} (hτ : Real.exp (τ - 1) ≤ δ) :
     uncapMap (n := n) hc0 (x, τ) = (SmoothCircleEmbedding.greatCircle (n := n) ι x, τ) := by
@@ -1098,7 +1117,8 @@ private theorem uncapMap_of_exp_le {δ : ℝ} (hcι : ∀ z : ℂ, ‖z‖ ≤ �
   rw [hcι _ (by rwa [norm_polarC]), polarC_apply, LinearIsometry.map_smul]
   simp [polar_apply]
 
-/-- Where `c` is the cone `s • K u` over `K`, its track is the product of `K` with the identity. -/
+/-- Where {lean}`c` is the cone $`s \cdot K u` over {lean}`K`, its track is the product of {lean}`K`
+with the identity. -/
 private theorem uncapMap_of_le_exp {r : ℝ}
     (hcK : ∀ (u : Circle) (s : ℝ), r ≤ s → c (s • (u : ℂ)) = s • (K u : E)) (x : Circle) {τ : ℝ}
     (hτ : r ≤ Real.exp (τ - 1)) : uncapMap (n := n) hc0 (x, τ) = (K x, τ) := by
@@ -1107,23 +1127,23 @@ private theorem uncapMap_of_le_exp {r : ℝ}
 
 variable {hc0}
 
-/-- The track of a smooth embedding `c` is an embedding: so is its composite with polar
-coordinates, which is `c` read in polar coordinates. -/
+/-- The track of a smooth embedding {lean}`c` is an embedding: so is its composite with polar
+coordinates, which is {lean}`c` read in polar coordinates. -/
 private theorem isEmbedding_uncapMap (hc : IsSmoothEmbedding 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ c) :
     IsEmbedding (uncapMap (n := n) hc0) := by
   rw [← isOpenEmbedding_polar.isEmbedding.of_comp_iff, polar_comp_uncapMap]
   exact hc.isEmbedding.comp isOpenEmbedding_polarC.isEmbedding
 
-/-- The track of a smooth embedding `c` is smooth: so is its composite with polar coordinates, a
-local diffeomorphism. -/
+/-- The track of a smooth embedding {lean}`c` is smooth: so is its composite with polar coordinates,
+a local diffeomorphism. -/
 private theorem contMDiff_uncapMap (hc : IsSmoothEmbedding 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ c) :
     ContMDiff ((𝓡 1).prod 𝓘(ℝ)) ((𝓡 n).prod 𝓘(ℝ)) ∞ (uncapMap (n := n) hc0) := by
   refine (isLocalDiffeomorph_polar.comp_contMDiff_iff (isEmbedding_uncapMap hc).continuous).1 ?_
   rw [polar_comp_uncapMap]
   exact hc.isImmersion.contMDiff.comp isLocalDiffeomorph_polarC.contMDiff
 
-/-- The track of a smooth embedding `c` is an immersion: read in polar coordinates on both sides,
-which are local diffeomorphisms, it is the immersion `c`. -/
+/-- The track of a smooth embedding {lean}`c` is an immersion: read in polar coordinates on both
+sides, which are local diffeomorphisms, it is the immersion {lean}`c`. -/
 private theorem isImmersion_uncapMap (hc : IsSmoothEmbedding 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ c) :
     IsImmersion ((𝓡 1).prod 𝓘(ℝ)) ((𝓡 n).prod 𝓘(ℝ)) ∞ (uncapMap (n := n) hc0) := by
   refine (contMDiff_uncapMap hc).isImmersion_of_injective_mfderiv (by simp) fun q => ?_
@@ -1135,16 +1155,17 @@ private theorem isImmersion_uncapMap (hc : IsSmoothEmbedding 𝓘(ℝ, ℂ) 𝓘
     (isEmbedding_uncapMap hc).continuous.continuousAt (isLocalDiffeomorph_polar _)
     (by simp)).2 h).mfderiv_injective
 
-/-- The track of a smooth embedding `c`, as a smooth embedding of the cylinder. -/
+/-- The track of a smooth embedding {lean}`c`, as a smooth embedding of the cylinder. -/
 private def uncapEmbedding (hc : IsSmoothEmbedding 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ c) :
     SmoothEmbedding ((𝓡 1).prod 𝓘(ℝ)) ((𝓡 n).prod 𝓘(ℝ)) ∞ (Circle × ℝ) (sphere (0 : E) 1 × ℝ) :=
   .ofIsSmoothEmbedding (uncapMap (n := n) hc0) ⟨isImmersion_uncapMap hc, isEmbedding_uncapMap hc⟩
 
-/-- The track of `c` with time rescaled by `t ↦ a * t + (1 - a)` is a collared track from the great
-circle `ι S¹` to `K`: at time `t` it reads `c` on the circle of radius `exp (a * (t - 1))`. For
-`t` near `0` and below this circle lies in the disc on which `c` is `ι`, for `t` near `1` and beyond
-in the region where `c` is the cone over `K`, and for `0 < t < 1` the radius lies in
-`(exp (-a), 1)`, where `c` keeps the norm in the same interval. -/
+/-- The track of {lean}`c` with time rescaled by $`t \mapsto a \cdot t + (1 - a)` is a collared
+track from the great circle $`\iota S^1` to {lean}`K`: at time $`t` it reads {lean}`c` on the circle
+of radius $`\exp (a \cdot (t - 1))`. For $`t` near $`0` and below this circle lies in the disc on
+which {lean}`c` is {lean}`ι`, for $`t` near $`1` and beyond in the region where {lean}`c` is the
+cone over {lean}`K`, and for $`0 < t < 1` the radius lies in $`(\exp (-a), 1)`, where {lean}`c`
+keeps the norm in the same interval. -/
 private theorem isCollaredTrack_conjTime_uncapMap {a δ r : ℝ} (ha : 0 < a)
     (hδ : Real.exp (-a) < δ) (hcι : ∀ z : ℂ, ‖z‖ ≤ δ → c z = ι z) (hr0 : 0 < r) (hr1 : r < 1)
     (hcK : ∀ (u : Circle) (s : ℝ), r ≤ s → c (s • (u : ℂ)) = s • (K u : E))
@@ -1175,16 +1196,17 @@ private theorem isCollaredTrack_conjTime_uncapMap {a δ r : ℝ} (ha : 0 < a)
     rw [conjTime_apply, snd_uncapMap]
     exact ⟨div_pos (by linarith) ha, (div_lt_one ha).2 (by linarith)⟩
 
-/-- **A knot with a cap is smoothly concordant to a great circle.** Let `c : ℂ → E` be a smooth
-embedding of the plane which is the linear isometry `ι` on a disc around the origin, the cone
-`s • K u` over a knot `K` in `Sⁿ` for all radii `s ≥ r`, for some `r < 1`, and which maps the open
-unit disc into the open unit ball. Then `K` is smoothly concordant to the great circle `ι S¹`.
+/-- *A knot with a cap is smoothly concordant to a great circle.* Let $`c : \mathbb{C} \to E` be a
+smooth embedding of the plane which is the linear isometry {lean}`ι` on a disc around the origin,
+the cone $`s \cdot K u` over a knot {lean}`K` in $`S^n` for all radii $`s \ge r`, for some $`r < 1`,
+and which maps the open unit disc into the open unit ball. Then {lean}`K` is smoothly concordant to
+the great circle $`\iota S^1`.
 
-This is the converse of `TauCeti.SmoothEmbedding.Concordance.exists_isSmoothEmbedding_cap`. The
-concordance is the restriction of `c` to the punctured plane, read in exponential polar
-coordinates on both sides, with time rescaled so that the disc on which `c` is `ι` covers the
-times `t ≤ 0` and the cone covers the times `t ≥ 1`. The bound on the open unit disc keeps the
-times in `(0, 1)` inside `(0, 1)`. -/
+This is the converse of {name}`TauCeti.SmoothEmbedding.Concordance.exists_isSmoothEmbedding_cap`.
+The concordance is the restriction of {lean}`c` to the punctured plane, read in exponential polar
+coordinates on both sides, with time rescaled so that the disc on which {lean}`c` is {lean}`ι`
+covers the times $`t \le 0` and the cone covers the times $`t \ge 1`. The bound on the open unit
+disc keeps the times in $`(0, 1)` inside $`(0, 1)`. -/
 theorem SmoothCircleEmbedding.concordant_greatCircle_of_isSmoothEmbedding
     (hc : IsSmoothEmbedding 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ c) {δ : ℝ} (hδ : 0 < δ)
     (hcι : ∀ z : ℂ, ‖z‖ ≤ δ → c z = ι z) {r : ℝ} (hr : r < 1)
@@ -1226,10 +1248,11 @@ theorem SmoothCircleEmbedding.concordant_greatCircle_of_isSmoothEmbedding
     (lt_max_of_lt_right one_half_pos) (max_lt hr one_half_lt_one)
     (fun u s hs => hcK u s ((le_max_left _ _).trans hs)) hshell
 
-/-- **Smooth concordance to a great circle is the existence of a cap.** A knot `K` in `Sⁿ` is
-smoothly concordant to the great circle `ι S¹` exactly when there is a smooth embedding of the plane
-into `E` which is `ι` on a disc around the origin, the cone `s • K u` over `K` for all radii `s ≥ r`
-with `r < 1`, and which maps the open unit disc into the open unit ball. -/
+/-- *Smooth concordance to a great circle is the existence of a cap.* A knot {lean}`K` in $`S^n` is
+smoothly concordant to the great circle $`\iota S^1` exactly when there is a smooth embedding of the
+plane into {lean}`E` which is {lean}`ι` on a disc around the origin, the cone $`s \cdot K u` over
+{lean}`K` for all radii $`s \ge r` with $`r < 1`, and which maps the open unit disc into the open
+unit ball. -/
 theorem SmoothCircleEmbedding.concordant_greatCircle_iff_exists_isSmoothEmbedding :
     SmoothEmbedding.Concordant (SmoothCircleEmbedding.greatCircle (n := n) ι) K ↔
       ∃ c : ℂ → E, IsSmoothEmbedding 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ c ∧

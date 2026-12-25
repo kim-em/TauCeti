@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import TauCeti.LinearAlgebra.BilinearForm.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal products of continuous bilinear forms
 
-The orthogonal product `((v, w), (v', w')) ↦ B v v' + B' w w'` of continuous bilinear forms `B`
-on `V` and `B'` on `W` is a continuous bilinear form on `V × W`. Its underlying bilinear form is
-the block-diagonal product `LinearMap.BilinForm.prod`, so the symmetry, nondegeneracy and
-quadratic-form results for that product apply to it.
+The orthogonal product $`((v, w), (v', w')) \mapsto B v v' + B' w w'` of continuous bilinear forms
+$`B` on $`V` and $`B'` on $`W` is a continuous bilinear form on $`V \times W`. Its underlying
+bilinear form is the block-diagonal product {name}`LinearMap.BilinForm.prod`, so the symmetry,
+nondegeneracy and quadratic-form results for that product apply to it.
 
 ## Main declarations
 
-* `ContinuousLinearMap.prodForm`: the orthogonal product of two continuous bilinear forms.
-* `ContinuousLinearMap.toBilinForm_prodForm`: its bilinear form is the product
-  `LinearMap.BilinForm.prod` of the two bilinear forms.
+* {forward}`ContinuousLinearMap.prodForm`: the orthogonal product of two continuous bilinear forms.
+* {forward}`ContinuousLinearMap.toBilinForm_prodForm`: its bilinear form is the product
+  {name}`LinearMap.BilinForm.prod` of the two bilinear forms.
 -/
 
 public section
@@ -32,7 +35,7 @@ namespace ContinuousLinearMap
 variable {𝕜 V W : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup V]
   [NormedSpace 𝕜 V] [SeminormedAddCommGroup W] [NormedSpace 𝕜 W]
 
-/-- The orthogonal product `((v, w), (v', w')) ↦ B v v' + B' w w'` of two continuous bilinear
+/-- The orthogonal product $`((v, w), (v', w')) \mapsto B v v' + B' w w'` of two continuous bilinear
 forms. -/
 def prodForm (B : V →L[𝕜] V →L[𝕜] 𝕜) (B' : W →L[𝕜] W →L[𝕜] 𝕜) :
     V × W →L[𝕜] V × W →L[𝕜] 𝕜 :=

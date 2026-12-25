@@ -15,111 +15,123 @@ import Mathlib.Logic.Equiv.Fin.Basic
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 import TauCeti.GroupTheory.Perm.SumCongr
 import TauCeti.GroupTheory.Perm.SwapFactors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolving a crossing of a PD-code
 
-Smoothing one crossing `c` of a PD-code `D` with `n + 1` crossings, and leaving the others
-alone, gives a PD-code with `n` crossings: `TauCeti.PDCode.resolveCrossing D c t`, with `t = true`
-for the `A`-smoothing and `t = false` for the `B`-smoothing, the same convention as a state.
-This is the vertex resolution behind the skein relations of the Kauffman bracket and of the
-Khovanov complex: the two resolutions of `c` are the diagrams `D_A` and `D_B` of
-`⟨D⟩ = A ⟨D_A⟩ + A⁻¹ ⟨D_B⟩`.
+Smoothing one crossing $`c` of a PD-code $`D` with $`n + 1` crossings, and leaving the others alone,
+gives a PD-code with $`n` crossings: {forward_lean}`TauCeti.PDCode.resolveCrossing D c t`, with
+{forward_lean}`t = true` for the $`A`-smoothing and {forward_lean}`t = false` for the
+$`B`-smoothing, the same convention as a state. This is the vertex resolution behind the skein
+relations of the Kauffman bracket and of the Khovanov complex: the two resolutions of $`c` are the
+diagrams $`D_A` and $`D_B` of
+$`\langle D\rangle = A \langle D_A\rangle + A^{-1} \langle D_B\rangle`.
 
-The local smoothing joins the four slots of `c` in two pairs. An arc of `D` arriving at a slot of
-`c` is continued through the smoothing and, if it arrives at `c` again, through the smoothing once
+The local smoothing joins the four slots of $`c` in two pairs. An arc of $`D` arriving at a slot of
+$`c` is continued through the smoothing and, if it arrives at $`c` again, through the smoothing once
 more, until it reaches another crossing; the resulting arcs form the perfect matching of the
-resolved code. A circle of the smoothing that never leaves `c` becomes a crossing-free circle of
-the resolved code, so the degree-two vertices left by the smoothing are suppressed and every
-newly detached circle is counted (`TauCeti.PDCode.detachedCircleCount`). Such circles arise when
-an arc of `D` joins two slots of `c`, as at a kink.
+resolved code. A circle of the smoothing that never leaves $`c` becomes a crossing-free circle of
+the resolved code, so the degree-two vertices left by the smoothing are suppressed and every newly
+detached circle is counted ({forward}`TauCeti.PDCode.detachedCircleCount`). Such circles arise when
+an arc of $`D` joins two slots of $`c`, as at a kink.
 
-The remaining crossings keep their order: crossing `i` of the resolved code is crossing
-`c.succAbove i` of `D`, with the same over-strand. The half-edges of the resolved code are labelled
-by their positions, so its `halfEdge` permutation is the identity.
+The remaining crossings keep their order: crossing $`i` of the resolved code is crossing
+{name}`Fin.succAbove` applied to $`c` and $`i` of $`D`, with the same over-strand. The half-edges of
+the resolved code are labelled by their positions, so its
+{forward_lean (ns := TauCeti.PDCode.IsPlanar)}`halfEdge` permutation is the identity.
 
-The arcs are built on `Fin (4 * n) ⊕ Fin 4`, the positions of the other crossings followed by the
-slots of `c`. Reconnecting the arcs of `D` so that they join the two ends of each smoothing arc
-(`TauCeti.PerfectMatching.reconnect`) cuts each smoothing arc off as a two-point circle of its own,
-and what remains on the other positions is the resolved matching
-(`TauCeti.PerfectMatching.restrictInl`). A smoothing arc whose two ends are already joined when it
-is cut off is a detached circle.
+The arcs are built on {forward_lean}`Fin (4 * n) ⊕ Fin 4`, the positions of the other crossings
+followed by the slots of $`c`. Reconnecting the arcs of $`D` so that they join the two ends of each
+smoothing arc ({name}`TauCeti.PerfectMatching.reconnect`) cuts each smoothing arc off as a two-point
+circle of its own, and what remains on the other positions is the resolved matching
+({name}`TauCeti.PerfectMatching.restrictInl`). A smoothing arc whose two ends are already joined
+when it is cut off is a detached circle.
 
-A state of `D` leaves as many circles as its restriction to the other crossings leaves in the
-resolution chosen by its value at `c` (`TauCeti.PDCode.stateLoopCount_insertNth`). Summing over
-states gives the skein relation of the Kauffman bracket at an arbitrary crossing,
-`TauCeti.PDCode.kauffmanBracket_eq_resolveCrossing`, including crossings to which an arc returns,
-which `TauCeti.PDCode.kauffmanBracket_insertCrossing` excludes.
+A state of $`D` leaves as many circles as its restriction to the other crossings leaves in the
+resolution chosen by its value at $`c` ({forward}`TauCeti.PDCode.stateLoopCount_insertNth`). Summing
+over states gives the skein relation of the Kauffman bracket at an arbitrary crossing,
+{forward}`TauCeti.PDCode.kauffmanBracket_eq_resolveCrossing`, including crossings to which an arc
+returns, which
+{name (scope := "TauCeti.KnotTheory.PDCode.CrossingInsertion.Basic")}`TauCeti.PDCode.kauffmanBracket_insertCrossing`
+excludes.
 
-The two smoothed diagrams are in fact the same circles: the resolved circles of the restricted
-state correspond to those of the state of `D`
-(`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv`). A circle through a half-edge of the
-resolution is the circle of `D` through the same half-edge, a crossing-free circle of `D` keeps its
-label, and a detached circle is the circle of `D` through slot `0` or slot `2` of `c`. The
-correspondence carries the circles through each other crossing onto those of `D`, and commutes
-with the saddle correspondences in the directions of the other crossings. This is the comparison
-of resolved circles behind the identification of the two faces of the cube of resolutions of `D`
-in the direction of `c` with the cubes of resolutions of its two resolutions, from which the
-Khovanov skein exact sequence is built.
+The two smoothed diagrams are in fact the same circles: the resolved circles of the restricted state
+correspond to those of the state of $`D`
+({forward}`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv`). A circle through a half-edge of the
+resolution is the circle of $`D` through the same half-edge, a crossing-free circle of $`D` keeps
+its label, and a detached circle is the circle of $`D` through slot $`0` or slot $`2` of $`c`. The
+correspondence carries the circles through each other crossing onto those of $`D`, and commutes with
+the saddle correspondences in the directions of the other crossings. This is the comparison of
+resolved circles behind the identification of the two faces of the cube of resolutions of $`D` in
+the direction of $`c` with the cubes of resolutions of its two resolutions, from which the Khovanov
+skein exact sequence is built.
 
-The components behave like the circles, with the opposite-slot pairing at `c` in place of a
-smoothing. The arcs of `D` and the opposite slots at the other crossings pair off the four slots of
-`c` (`TauCeti.PerfectMatching.exists_orbitCount_sumCongr_mul_add`); closing these paths by the
-opposite-slot pairing gives the components of `D`, and closing them by a smoothing those of the
-resolution. So resolving `c` either removes one component for both smoothings, or adds one for
-one smoothing and none for the other (`TauCeti.PDCode.componentCount_resolveCrossing_cases`).
-Summing over states then gives `∑ₛ (-2) ^ k(s) = (-1) ^ (n + c) 2 ^ c` for a code with `n`
-crossings and `c` components (`TauCeti.PDCode.sum_neg_two_pow_stateLoopCount`).
+The components behave like the circles, with the opposite-slot pairing at $`c` in place of a
+smoothing. The arcs of $`D` and the opposite slots at the other crossings pair off the four slots of
+$`c` ({name}`TauCeti.PerfectMatching.exists_orbitCount_sumCongr_mul_add`); closing these paths by
+the opposite-slot pairing gives the components of $`D`, and closing them by a smoothing those of the
+resolution. So resolving $`c` either removes one component for both smoothings, or adds one for one
+smoothing and none for the other ({forward}`TauCeti.PDCode.componentCount_resolveCrossing_cases`).
+Summing over states then gives $`\sum_s (-2)^{k(s)} = (-1)^{n + c} 2^c` for a code with $`n`
+crossings and $`c` components ({forward}`TauCeti.PDCode.sum_neg_two_pow_stateLoopCount`).
 
-Both resolutions of a planar code are planar (`TauCeti.PDCode.IsPlanar.resolveCrossing`), so
-they have cubes of resolutions of their own. In the underlying ribbon graph, smoothing `c`
-replaces the vertex `c` by two vertices of degree two, one on each smoothing arc, and cutting off
+Both resolutions of a planar code are planar ({forward}`TauCeti.PDCode.IsPlanar.resolveCrossing`),
+so they have cubes of resolutions of their own. In the underlying ribbon graph, smoothing $`c`
+replaces the vertex $`c` by two vertices of degree two, one on each smoothing arc, and cutting off
 the smoothing arcs suppresses them; neither step raises the genus.
 
 ## Main definitions
 
-* `TauCeti.PDCode.detachedCircleCount D c t`: the circles of the smoothing of `c` that meet no
-  other crossing.
-* `TauCeti.PDCode.resolveCrossing D c t`: the code with the crossing `c` smoothed.
-* `TauCeti.PDCode.resolvedTurn D c t`: the half-edge matching smoothing `c` and following
-  `crossingTurn` at every other crossing. See `TauCeti.KnotTheory.PDCode.ResolvedTurn`.
-* `TauCeti.PDCode.resolveCrossingResolvedCircleEquiv D c t s`: the resolved circles of a state of
-  the resolution are those of `D` smoothed by the extended state `c.insertNth t s`.
+* {forward_lean}`TauCeti.PDCode.detachedCircleCount D c t`: the circles of the smoothing of $`c`
+  that meet no other crossing.
+* {forward_lean}`TauCeti.PDCode.resolveCrossing D c t`: the code with the crossing $`c` smoothed.
+* {forward_lean}`TauCeti.PDCode.resolvedTurn D c t`: the half-edge matching smoothing $`c` and
+  following {forward_lean (ns := TauCeti.PDCode.IsPlanar)}`crossingTurn` at every other crossing.
+  See {module}`TauCeti.KnotTheory.PDCode.ResolvedTurn`.
+* {forward_lean}`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv D c t s`: the resolved circles of
+  a state of the resolution are those of $`D` smoothed by the extended state {name}`Fin.insertNth`
+  applied to $`c`, $`t` and $`s`.
 
 ## Main results
 
-* `TauCeti.PDCode.stateLoopCount_insertNth`: a state of `D` leaves as many circles as its
+* {forward}`TauCeti.PDCode.stateLoopCount_insertNth`: a state of $`D` leaves as many circles as its
   restriction leaves in the corresponding resolution.
-* `TauCeti.PDCode.two_mul_componentCount_resolveCrossing`: twice the component count of a
-  resolution is the orbit count of `resolvedTurn * edgePair` plus twice the crossing-free
-  component count of `D`.
-* `TauCeti.PDCode.kauffmanBracket_eq_resolveCrossing`: the skein relation of the Kauffman bracket.
-* `TauCeti.PDCode.componentCount_resolveCrossing_cases`: the numbers of components of the two
-  resolutions are both one less than that of `D`, or one more and the same in some order.
-* `TauCeti.PDCode.sum_neg_two_pow_stateLoopCount`: the state sum with loop value `-2`.
-* `TauCeti.PDCode.resolveCrossing_edgePair_val_of_edgePair_val_eq`,
-  `TauCeti.PDCode.resolveCrossing_edgePair_val_of_edgePair_val_eq_crossing` and
-  `TauCeti.PDCode.resolveCrossing_edgePair_val_of_edgePair_val_eq_crossing_twice`: the arcs of the
-  resolution that avoid `c`, and those passing once or twice through its smoothing.
-* `TauCeti.PDCode.detachedCircleCount_eq`: the detached circles in terms of the arcs of `D`.
-* `TauCeti.PDCode.mirror_resolveCrossing`: mirroring exchanges the two resolutions.
-* `TauCeti.PDCode.detachedCircleCount_eq_zero`: no circle is detached when no arc of `D` joins
-  two slots of `c`; on the other hand the two resolutions of the kink consist of two and of one
-  crossing-free circles (`TauCeti.PDCode.crossinglessComponentCount_resolveCrossing_kink_true`).
-* `TauCeti.PDCode.card_circlesAt_resolveCrossing`: a crossing of a resolution meets as many
-  circles as the corresponding crossing of `D`.
-* `TauCeti.PDCode.resolveCrossingResolvedCircleEquiv_saddleResolvedCircleMap`: the circle
+* {forward}`TauCeti.PDCode.two_mul_componentCount_resolveCrossing`: twice the component count of a
+  resolution is the orbit count of {forward}`TauCeti.PDCode.resolvedTurn` composed with
+  {name}`TauCeti.PDCode.edgePair` plus twice the crossing-free component count of $`D`.
+* {forward}`TauCeti.PDCode.kauffmanBracket_eq_resolveCrossing`: the skein relation of the Kauffman
+  bracket.
+* {forward}`TauCeti.PDCode.componentCount_resolveCrossing_cases`: the numbers of components of the
+  two resolutions are both one less than that of $`D`, or one more and the same in some order.
+* {forward}`TauCeti.PDCode.sum_neg_two_pow_stateLoopCount`: the state sum with loop value $`-2`.
+* {forward}`TauCeti.PDCode.resolveCrossing_edgePair_val_of_edgePair_val_eq`,
+  {forward}`TauCeti.PDCode.resolveCrossing_edgePair_val_of_edgePair_val_eq_crossing` and
+  {forward}`TauCeti.PDCode.resolveCrossing_edgePair_val_of_edgePair_val_eq_crossing_twice`: the arcs
+  of the resolution that avoid $`c`, and those passing once or twice through its smoothing.
+* {forward}`TauCeti.PDCode.detachedCircleCount_eq`: the detached circles in terms of the arcs of
+  $`D`.
+* {forward}`TauCeti.PDCode.mirror_resolveCrossing`: mirroring exchanges the two resolutions.
+* {forward}`TauCeti.PDCode.detachedCircleCount_eq_zero`: no circle is detached when no arc of $`D`
+  joins two slots of $`c`; on the other hand the two resolutions of the kink consist of two and of
+  one crossing-free circles
+  ({forward}`TauCeti.PDCode.crossinglessComponentCount_resolveCrossing_kink_true`).
+* {forward}`TauCeti.PDCode.card_circlesAt_resolveCrossing`: a crossing of a resolution meets as many
+  circles as the corresponding crossing of $`D`.
+* {forward}`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv_saddleResolvedCircleMap`: the circle
   correspondence commutes with the saddles at the other crossings.
-* `TauCeti.PDCode.IsPlanar.resolveCrossing`: the resolutions of a planar code are planar.
+* {forward}`TauCeti.PDCode.IsPlanar.resolveCrossing`: the resolutions of a planar code are planar.
 
 ## References
 
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395-407.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 3,
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395-407.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 3,
   Definition 3.1 (the skein relation defining the bracket).
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), 359-426,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), 359-426,
   §3 (the cube of resolutions).
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.3 (rotation systems and their faces).
 -/
 
@@ -135,8 +147,8 @@ variable {n : ℕ} (D : PDCode (n + 1)) (c : Fin (n + 1))
 
 /-! ### The positions around a crossing -/
 
-/-- The half-edges of `D`, indexed by the positions of the crossings other than `c`, in their
-order, followed by the four slots of `c`. -/
+/-- The half-edges of {lean}`D`, indexed by the positions of the crossings other than {lean}`c`, in
+their order, followed by the four slots of {lean}`c`. -/
 private def slotEquiv : Fin (4 * n) ⊕ Fin 4 ≃ Fin (4 * (n + 1)) :=
   ((Equiv.sumCongr (crossingSlotEquiv n).symm (Equiv.punitProd (Fin 4)).symm).trans
     ((Equiv.sumProdDistrib (Fin n) PUnit.{1} (Fin 4)).symm.trans
@@ -151,7 +163,7 @@ private theorem slotEquiv_inl (i : Fin n) (k : Fin 4) :
 private theorem slotEquiv_inr (k : Fin 4) : D.slotEquiv c (.inr k) = D.crossing c k := by
   simp [slotEquiv]
 
-/-- The arcs of `D` on the positions of the other crossings and the slots of `c`. -/
+/-- The arcs of {lean}`D` on the positions of the other crossings and the slots of {lean}`c`. -/
 private def slotMatching : PerfectMatching (Fin (4 * n) ⊕ Fin 4) :=
   PerfectMatching.congr (D.slotEquiv c).symm D.edgePair
 
@@ -159,27 +171,27 @@ private theorem slotMatching_val :
     (D.slotMatching c).val = (D.slotEquiv c).symm.permCongr D.edgePair.val :=
   PerfectMatching.congr_val _ _
 
-/-- The arc of `D` at a slot of a crossing other than `c`. -/
+/-- The arc of {lean}`D` at a slot of a crossing other than {lean}`c`. -/
 private theorem slotMatching_val_inl_eq_iff (i : Fin n) (k : Fin 4) {y : Fin (4 * n) ⊕ Fin 4} :
     (D.slotMatching c).val (.inl (crossingSlotEquiv n (i, k))) = y ↔
       D.edgePair.val (D.crossing (c.succAbove i) k) = D.slotEquiv c y := by
   rw [slotMatching_val, permCongr_apply, symm_symm, slotEquiv_inl, Equiv.symm_apply_eq]
 
-/-- The arc of `D` at a slot of `c`. -/
+/-- The arc of {lean}`D` at a slot of {lean}`c`. -/
 private theorem slotMatching_val_inr_eq_iff (k : Fin 4) {y : Fin (4 * n) ⊕ Fin 4} :
     (D.slotMatching c).val (.inr k) = y ↔ D.edgePair.val (D.crossing c k) = D.slotEquiv c y := by
   rw [slotMatching_val, permCongr_apply, symm_symm, slotEquiv_inr, Equiv.symm_apply_eq]
 
-/-- The local smoothing selecting the `A`-smoothing of `c` for `t = true` and the `B`-smoothing
-for `t = false`. -/
+/-- The local smoothing selecting the $`A`-smoothing of {lean}`c` for {lean}`t = true` and the
+$`B`-smoothing for {lean}`t = false`. -/
 private def localSmoothing (t : Bool) : Perm (Fin 4) :=
   slotSmoothing (bif t then D.overPair c else !D.overPair c)
 
-/-- The arcs of `D` with the first smoothing arc, at slot `0`, cut off. -/
+/-- The arcs of {lean}`D` with the first smoothing arc, at slot $`0`, cut off. -/
 private def pinchedOnce (t : Bool) : PerfectMatching (Fin (4 * n) ⊕ Fin 4) :=
   (D.slotMatching c).reconnect (.inr 0) (.inr (D.localSmoothing c t 0))
 
-/-- The arcs of `D` with both smoothing arcs, at slots `0` and `2`, cut off. -/
+/-- The arcs of {lean}`D` with both smoothing arcs, at slots $`0` and $`2`, cut off. -/
 private def pinchedTwice (t : Bool) : PerfectMatching (Fin (4 * n) ⊕ Fin 4) :=
   (D.pinchedOnce c t).reconnect (.inr 2) (.inr (D.localSmoothing c t 2))
 
@@ -187,7 +199,8 @@ private theorem localSmoothing_apply_apply (t : Bool) (m : Fin 4) :
     D.localSmoothing c t (D.localSmoothing c t m) = m :=
   slotSmoothing_apply_apply _ m
 
-/-- The slots of `c` are `0`, `2` and their smoothing partners, and these four are distinct. -/
+/-- The slots of {lean}`c` are $`0`, $`2` and their smoothing partners, and these four are distinct.
+-/
 private theorem localSmoothing_facts (t : Bool) :
     D.localSmoothing c t 0 ≠ 0 ∧ D.localSmoothing c t 2 ≠ 2 ∧ D.localSmoothing c t 0 ≠ 2 ∧
       D.localSmoothing c t 2 ≠ 0 ∧ D.localSmoothing c t 0 ≠ D.localSmoothing c t 2 ∧
@@ -199,7 +212,7 @@ private theorem localSmoothing_facts (t : Bool) :
     simp only [slotSmoothing_true, slotSmoothing_false, Perm.mul_apply, swap_apply_def] <;>
     exact ⟨by decide, by decide, by decide, by decide⟩
 
-/-- The smoothing arcs at slots `0` and `2` are disjoint. -/
+/-- The smoothing arcs at slots $`0` and $`2` are disjoint. -/
 private theorem ne_of_localSmoothing {t : Bool} {p r : Fin 4}
     (hp : p = 0 ∨ p = D.localSmoothing c t 0) (hr : r = 2 ∨ r = D.localSmoothing c t 2) :
     r ≠ p := by
@@ -209,8 +222,8 @@ private theorem ne_of_localSmoothing {t : Bool} {p r : Fin 4}
   cases b <;>
     simp only [slotSmoothing_true, slotSmoothing_false, Perm.mul_apply, swap_apply_def] <;> decide
 
-/-- Two slots `m` and `m'` of `c`, with `m'` neither `m` nor its smoothing partner, lie on the two
-different smoothing arcs. -/
+/-- Two slots {lean}`m` and {lean}`m'` of {lean}`c`, with {lean}`m'` neither {lean}`m` nor its
+smoothing partner, lie on the two different smoothing arcs. -/
 private theorem localSmoothing_pair {t : Bool} {m m' : Fin 4} (h : m' ≠ m)
     (h' : m' ≠ D.localSmoothing c t m) :
     (m = 0 ∨ m = D.localSmoothing c t 0) ∧ (m' = 2 ∨ m' = D.localSmoothing c t 2) ∨
@@ -243,7 +256,7 @@ private theorem pinchedTwice_inr (t : Bool) (k : Fin 4) :
   · rw [hSS]
     exact PerfectMatching.reconnect_val_right h2'
 
-/-- The first reconnection continues an arc arriving at slot `0`, or at its smoothing partner,
+/-- The first reconnection continues an arc arriving at slot $`0`, or at its smoothing partner,
 through the smoothing. -/
 private theorem pinchedOnce_val_of_val_eq_inr {t : Bool} {x : Fin (4 * n) ⊕ Fin 4} {m : Fin 4}
     (hx : (D.slotMatching c).val x = .inr m) (hm : m = 0 ∨ m = D.localSmoothing c t 0) :
@@ -256,7 +269,7 @@ private theorem pinchedOnce_val_of_val_eq_inr {t : Bool} {x : Fin (4 * n) ⊕ Fi
   · rw [localSmoothing_apply_apply]
     exact PerfectMatching.reconnect_val_val_right h0
 
-/-- The second reconnection continues an arc arriving at slot `2`, or at its smoothing partner,
+/-- The second reconnection continues an arc arriving at slot $`2`, or at its smoothing partner,
 through the smoothing. -/
 private theorem pinchedTwice_val_of_val_eq_inr {t : Bool} {x : Fin (4 * n) ⊕ Fin 4} {m : Fin 4}
     (hx : (D.pinchedOnce c t).val x = .inr m) (hm : m = 2 ∨ m = D.localSmoothing c t 2) :
@@ -276,7 +289,7 @@ private theorem localSmoothing_mem_pair {t : Bool} {k m : Fin 4}
   rcases hm with rfl | rfl
   exacts [.inr rfl, .inl (D.localSmoothing_apply_apply c t _)]
 
-/-- The first reconnection keeps an arc from another crossing to the smoothing arc at slot `2`. -/
+/-- The first reconnection keeps an arc from another crossing to the smoothing arc at slot $`2`. -/
 private theorem pinchedOnce_val_inl_of_val_eq_inr_two {t : Bool} {y : Fin (4 * n)} {m : Fin 4}
     (hx : (D.slotMatching c).val (.inl y) = .inr m) (hm : m = 2 ∨ m = D.localSmoothing c t 2) :
     (D.pinchedOnce c t).val (.inl y) = .inr m :=
@@ -284,7 +297,7 @@ private theorem pinchedOnce_val_inl_of_val_eq_inr_two {t : Bool} {y : Fin (4 * n
     (by simpa using D.ne_of_localSmoothing c (.inl rfl) hm)
     (by simpa using D.ne_of_localSmoothing c (.inr rfl) hm)
 
-/-- The first reconnection keeps an arc from the smoothing arc at slot `2` to another crossing. -/
+/-- The first reconnection keeps an arc from the smoothing arc at slot $`2` to another crossing. -/
 private theorem pinchedOnce_val_inr_of_val_eq_inl_two {t : Bool} {y : Fin (4 * n)} {m : Fin 4}
     (hx : (D.slotMatching c).val (.inr m) = .inl y) (hm : m = 2 ∨ m = D.localSmoothing c t 2) :
     (D.pinchedOnce c t).val (.inr m) = .inl y :=
@@ -297,21 +310,21 @@ private theorem isRight_pinchedTwice (t : Bool) (k : Fin 4) :
 
 /-! ### The resolution -/
 
-/-- The number of circles of the smoothing of the crossing `c` that meet no other crossing, for the
-`A`-smoothing when `t = true` and the `B`-smoothing when `t = false`. The smoothing arc at slot `0`
-closes into such a circle when the arc of `D` at slot `0` returns to its smoothing partner; once
-that arc has been cut off, the smoothing arc at slot `2` closes into such a circle when the
-remaining arcs join its two ends. There are at most two such circles. -/
+/-- The number of circles of the smoothing of the crossing {lean}`c` that meet no other crossing,
+for the $`A`-smoothing when {lean}`t = true` and the $`B`-smoothing when {lean}`t = false`. The
+smoothing arc at slot $`0` closes into such a circle when the arc of {lean}`D` at slot $`0` returns
+to its smoothing partner; once that arc has been cut off, the smoothing arc at slot $`2` closes into
+such a circle when the remaining arcs join its two ends. There are at most two such circles. -/
 def detachedCircleCount (t : Bool) : ℕ :=
   (if (D.slotMatching c).val (.inr 0) = .inr (D.localSmoothing c t 0) then 1 else 0) +
     if (D.pinchedOnce c t).val (.inr 2) = .inr (D.localSmoothing c t 2) then 1 else 0
 
-/-- **Resolving a crossing.** The PD-code with `n` crossings obtained from `D` by smoothing the
-crossing `c`, by its `A`-smoothing when `t = true` and its `B`-smoothing when `t = false`. Its
-crossing `i` is the crossing `c.succAbove i` of `D` with the same over-strand, its half-edges are
-labelled by their positions, its arcs follow the arcs of `D` through the smoothing of `c`, and its
-crossing-free circles are those of `D` together with the circles of the smoothing that meet no
-other crossing. -/
+/-- *Resolving a crossing.* The PD-code with {lean}`n` crossings obtained from {lean}`D` by
+smoothing the crossing {lean}`c`, by its $`A`-smoothing when {lean}`t = true` and its $`B`-smoothing
+when {lean}`t = false`. Its crossing $`i` is the crossing {name}`Fin.succAbove` applied to $`c` and
+$`i` of {lean}`D` with the same over-strand, its half-edges are labelled by their positions, its
+arcs follow the arcs of {lean}`D` through the smoothing of {lean}`c`, and its crossing-free circles
+are those of {lean}`D` together with the circles of the smoothing that meet no other crossing. -/
 def resolveCrossing (t : Bool) : PDCode n where
   halfEdge := 1
   edgePair := PerfectMatching.restrictInl (D.pinchedTwice c t) (D.isRight_pinchedTwice c t)
@@ -324,12 +337,13 @@ variable (t : Bool)
 @[simp] theorem resolveCrossing_halfEdge : (D.resolveCrossing c t).halfEdge = 1 := (rfl)
 
 -- Not `@[simp]`: `crossing_apply` and `resolveCrossing_halfEdge` already prove it.
-/-- The half-edge in slot `k` of crossing `i` of a resolution is its position. -/
+/-- The half-edge in slot {lean}`k` of crossing {lean}`i` of a resolution is its position. -/
 theorem crossing_resolveCrossing (i : Fin n) (k : Fin 4) :
     (D.resolveCrossing c t).crossing i k = crossingSlotEquiv n (i, k) := by
   rw [crossing_apply, resolveCrossing_halfEdge, Perm.one_apply]
 
-/-- Crossing `i` of a resolution has the over-strand of crossing `c.succAbove i` of `D`. -/
+/-- Crossing {lean}`i` of a resolution has the over-strand of crossing {lean}`c.succAbove i` of
+{lean}`D`. -/
 @[simp] theorem resolveCrossing_overPair (i : Fin n) :
     (D.resolveCrossing c t).overPair i = D.overPair (c.succAbove i) := (rfl)
 
@@ -343,8 +357,8 @@ private theorem resolveCrossing_edgePair_val :
     (D.resolveCrossing c t).edgePair.val =
       (PerfectMatching.restrictInl (D.pinchedTwice c t) (D.isRight_pinchedTwice c t)).val := (rfl)
 
-/-- The smoothing of the crossing `c` with the arcs cut off is the resolved matching on the
-other positions together with the local smoothing on the slots of `c`. -/
+/-- The smoothing of the crossing {lean}`c` with the arcs cut off is the resolved matching on the
+other positions together with the local smoothing on the slots of {lean}`c`. -/
 private theorem pinchedTwice_val :
     (D.pinchedTwice c t).val =
       Perm.sumCongr (D.resolveCrossing c t).edgePair.val (D.localSmoothing c t) := by
@@ -354,7 +368,8 @@ private theorem pinchedTwice_val :
       PerfectMatching.inl_restrictInl_val]
   · rw [Perm.sumCongr_apply, Sum.map_inr, pinchedTwice_inr]
 
-/-- An arc of `D` between two crossings other than `c` is an arc of every resolution of `c`. -/
+/-- An arc of {lean}`D` between two crossings other than {lean}`c` is an arc of every resolution of
+{lean}`c`. -/
 theorem resolveCrossing_edgePair_val_of_edgePair_val_eq {i j : Fin n} {k l : Fin 4}
     (h : D.edgePair.val (D.crossing (c.succAbove i) k) = D.crossing (c.succAbove j) l) :
     (D.resolveCrossing c t).edgePair.val (crossingSlotEquiv n (i, k)) =
@@ -374,16 +389,16 @@ theorem resolveCrossing_edgePair_val_of_edgePair_val_eq {i j : Fin n} {k l : Fin
       crossingSlotEquiv n (i, slotSmoothing (b i) k) := by
   simpa using (D.resolveCrossing c t).smoothingTurn_crossing b i k
 
-/-- At a crossing other than `c`, a state of `D` selects the smoothing its restriction selects in
-a resolution of `c`. -/
+/-- At a crossing other than {lean}`c`, a state of {lean}`D` selects the smoothing its restriction
+selects in a resolution of {lean}`c`. -/
 theorem smoothingChoice_insertNth_succAbove (s : Fin n → Bool) (i : Fin n) :
     D.smoothingChoice (c.insertNth t s) (c.succAbove i) =
       (D.resolveCrossing c t).smoothingChoice s i := by
   cases hs : s i <;> simp [hs]
 
-/-- Smoothing the crossings of `D` according to a state is, on the positions of the other
-crossings, smoothing the resolution of `c` chosen by the state at `c`, and on the slots of `c`,
-the local smoothing chosen there. -/
+/-- Smoothing the crossings of {lean}`D` according to a state is, on the positions of the other
+crossings, smoothing the resolution of {lean}`c` chosen by the state at {lean}`c`, and on the slots
+of {lean}`c`, the local smoothing chosen there. -/
 private theorem permCongr_smoothingTurn (s : Fin n → Bool) :
     (D.slotEquiv c).symm.permCongr (D.smoothingTurn (D.smoothingChoice (c.insertNth t s))) =
       Perm.sumCongr ((D.resolveCrossing c t).smoothingTurn
@@ -401,9 +416,9 @@ private theorem localSmoothing_mul_self : D.localSmoothing c t * D.localSmoothin
   ext k : 1
   simp [localSmoothing]
 
-/-- One reconnection of the arcs of `D` at a slot `k` of `c`, joining `k` to its smoothing
-partner, gains the two traversals of a new circle unless the arc at `k` already returns to that
-partner. -/
+/-- One reconnection of the arcs of {lean}`D` at a slot {lean}`k` of {lean}`c`, joining {lean}`k` to
+its smoothing partner, gains the two traversals of a new circle unless the arc at {lean}`k` already
+returns to that partner. -/
 private theorem orbitCount_mul_reconnect_inr (P : Perm (Fin (4 * n)))
     (M : PerfectMatching (Fin (4 * n) ⊕ Fin 4)) (k : Fin 4) :
     orbitCount (Perm.sumCongr P (D.localSmoothing c t) *
@@ -416,10 +431,10 @@ private theorem orbitCount_mul_reconnect_inr (P : Perm (Fin (4 * n)))
     exact M.orbitCount_mul_reconnect (a := .inr k) (by simp [localSmoothing])
       (by simpa using hk) h
 
-/-- Cutting off the two smoothing arcs at `c`. Closing the arcs of `D` by a permutation `P` of
-the positions of the other crossings and by the smoothing at `c` gives the directed traversals of
-the arcs of the resolution of `c` closed by `P`, together with the two traversals of each detached
-circle. -/
+/-- Cutting off the two smoothing arcs at {lean}`c`. Closing the arcs of {lean}`D` by a permutation
+{lean}`P` of the positions of the other crossings and by the smoothing at {lean}`c` gives the
+directed traversals of the arcs of the resolution of {lean}`c` closed by {lean}`P`, together with
+the two traversals of each detached circle. -/
 private theorem orbitCount_mul_add_detachedCircleCount (P : Perm (Fin (4 * n))) :
     orbitCount (P * (D.resolveCrossing c t).edgePair.val) + 2 * D.detachedCircleCount c t =
       orbitCount (Perm.sumCongr P (D.localSmoothing c t) * (D.slotMatching c).val) := by
@@ -438,8 +453,9 @@ private theorem orbitCount_mul_add_detachedCircleCount (P : Perm (Fin (4 * n))) 
   rw [detachedCircleCount]
   split_ifs at h₁ h₂ ⊢ <;> omega
 
-/-- **Circles after resolving a crossing.** A state of `D` leaves as many circles as its
-restriction to the other crossings leaves in the resolution of `c` chosen by its value at `c`. -/
+/-- *Circles after resolving a crossing.* A state of {lean}`D` leaves as many circles as its
+restriction to the other crossings leaves in the resolution of {lean}`c` chosen by its value at
+{lean}`c`. -/
 theorem stateLoopCount_insertNth (s : Fin n → Bool) :
     D.stateLoopCount (c.insertNth t s) = (D.resolveCrossing c t).stateLoopCount s := by
   set R := D.resolveCrossing c t
@@ -452,8 +468,8 @@ theorem stateLoopCount_insertNth (s : Fin n → Bool) :
   obtain ⟨r, hr⟩ := R.even_orbitCount_statePerm s
   omega
 
-/-- On `Fin (4 * n) ⊕ Fin 4`, `resolvedTurn` acts by `crossingTurn` on the resolution of `c` and
-by the local smoothing on the four slots of `c`. -/
+/-- On {lean}`Fin (4 * n) ⊕ Fin 4`, {name}`resolvedTurn` acts by {name}`crossingTurn` on the
+resolution of {lean}`c` and by the local smoothing on the four slots of {lean}`c`. -/
 private theorem permCongr_resolvedTurn :
     (D.slotEquiv c).symm.permCongr (D.resolvedTurn c t) =
       Perm.sumCongr (D.resolveCrossing c t).crossingTurn (D.localSmoothing c t) := by
@@ -468,10 +484,10 @@ private theorem permCongr_resolvedTurn :
   · rw [permCongr_apply, symm_symm, Equiv.symm_apply_eq]
     simp [slotEquiv_inr, localSmoothing]
 
-/-- **Component count after resolving a crossing.** Twice the component count of
-`D.resolveCrossing c t` equals the number of directed traversal orbits of
-`D.resolvedTurn c t * D.edgePair.val` plus twice the crossing-free component count of `D`,
-accounting for any detached circles at `c`. -/
+/-- *Component count after resolving a crossing.* Twice the component count of
+{lean}`D.resolveCrossing c t` equals the number of directed traversal orbits of
+{lean}`D.resolvedTurn c t * D.edgePair.val` plus twice the crossing-free component count of
+{lean}`D`, accounting for any detached circles at {lean}`c`. -/
 theorem two_mul_componentCount_resolveCrossing :
     2 * (D.resolveCrossing c t).componentCount =
       orbitCount (D.resolvedTurn c t * D.edgePair.val) + 2 * D.crossinglessComponentCount := by
@@ -486,9 +502,9 @@ theorem two_mul_componentCount_resolveCrossing :
   obtain ⟨r, hr⟩ := R.even_orbitCount_componentPerm
   omega
 
-/-- **The skein relation of the Kauffman bracket** at a crossing `c`: the bracket of `D` is `a`
-times the bracket of the `A`-resolution of `c` plus `a⁻¹` times the bracket of its
-`B`-resolution. -/
+/-- *The skein relation of the Kauffman bracket* at a crossing {lean}`c`: the bracket of {lean}`D`
+is {lean}`a` times the bracket of the $`A`-resolution of {lean}`c` plus $`a^{-1}` times the bracket
+of its $`B`-resolution. -/
 theorem kauffmanBracket_eq_resolveCrossing {R : Type*} [CommRing R] (a : Rˣ) :
     D.kauffmanBracket a =
       a * (D.resolveCrossing c true).kauffmanBracket a +
@@ -512,9 +528,9 @@ theorem crossinglessComponentCount_resolveCrossing_eq_stateLoopCount (D : PDCode
 
 /-! ### The components of a resolution -/
 
-/-- Moving to the opposite slot at the crossings of `D` is, on the positions of the other
-crossings, moving to the opposite slot in a resolution of `c`, and on the slots of `c`, moving to
-the opposite slot of `c`. -/
+/-- Moving to the opposite slot at the crossings of {lean}`D` is, on the positions of the other
+crossings, moving to the opposite slot in a resolution of {lean}`c`, and on the slots of {lean}`c`,
+moving to the opposite slot of {lean}`c`. -/
 private theorem permCongr_crossingTurn :
     (D.slotEquiv c).symm.permCongr D.crossingTurn =
       Perm.sumCongr (D.resolveCrossing c t).crossingTurn oppositeCrossingSlot := by
@@ -526,12 +542,12 @@ private theorem permCongr_crossingTurn :
   · rw [permCongr_apply, symm_symm, Equiv.symm_apply_eq]
     simp [slotEquiv_inr, crossingTurn_def]
 
-/-- The local smoothing pairs off the four slots of `c`. -/
+/-- The local smoothing pairs off the four slots of {lean}`c`. -/
 private theorem isPerfectMatching_localSmoothing : IsPerfectMatching (D.localSmoothing c t) :=
   isPerfectMatching_slotSmoothing _
 
 /-- A resolution labels its half-edges by their positions, so moving to the opposite slot of a
-crossing of a resolution does not depend on `D`, `c` or the smoothing. -/
+crossing of a resolution does not depend on {lean}`D`, {lean}`c` or the smoothing. -/
 @[simp] theorem crossingTurn_resolveCrossing :
     (D.resolveCrossing c t).crossingTurn =
       (crossingSlotEquiv n).permCongr
@@ -539,8 +555,8 @@ crossing of a resolution does not depend on `D`, `c` or the smoothing. -/
   ext x : 1
   simp [crossingTurn_def]
 
-/-- The directed traversals of the components of `D` are those of the arcs of `D` closed by the
-opposite-slot pairing at every crossing, `c` included. -/
+/-- The directed traversals of the components of {lean}`D` are those of the arcs of {lean}`D` closed
+by the opposite-slot pairing at every crossing, {lean}`c` included. -/
 private theorem orbitCount_componentPerm :
     orbitCount D.componentPerm =
       orbitCount (Perm.sumCongr (D.resolveCrossing c t).crossingTurn oppositeCrossingSlot *
@@ -548,22 +564,23 @@ private theorem orbitCount_componentPerm :
   rw [componentPerm_def, ← Equiv.orbitCount_permCongr (D.slotEquiv c).symm, Equiv.permCongr_mul,
     permCongr_crossingTurn D c t, slotMatching_val]
 
-/-- The directed traversals of the components of a resolution of `c`, together with the two
-traversals of each detached circle, are those of the arcs of `D` closed by the opposite-slot
-pairing at the other crossings and by the smoothing at `c`. -/
+/-- The directed traversals of the components of a resolution of {lean}`c`, together with the two
+traversals of each detached circle, are those of the arcs of {lean}`D` closed by the opposite-slot
+pairing at the other crossings and by the smoothing at {lean}`c`. -/
 private theorem orbitCount_componentPerm_resolveCrossing :
     orbitCount (D.resolveCrossing c t).componentPerm + 2 * D.detachedCircleCount c t =
       orbitCount (Perm.sumCongr (D.resolveCrossing c t).crossingTurn (D.localSmoothing c t) *
         (D.slotMatching c).val) := by
   rw [componentPerm_def, orbitCount_mul_add_detachedCircleCount]
 
-/-- **The components of the two resolutions of a crossing.** Resolving a crossing `c` of `D`
-either removes one component for both smoothings, or adds one component for one smoothing and
-keeps the number of components for the other.
+/-- *The components of the two resolutions of a crossing.* Resolving a crossing {lean}`c` of
+{lean}`D` either removes one component for both smoothings, or adds one component for one smoothing
+and keeps the number of components for the other.
 
-Which case occurs is decided by the pairing of the four slots of `c` along the rest of the diagram
-(`TauCeti.PerfectMatching.exists_orbitCount_sumCongr_mul_add`): closing it by the opposite-slot
-pairing gives the components of `D`, and closing it by a smoothing those of the resolution. -/
+Which case occurs is decided by the pairing of the four slots of {lean}`c` along the rest of the
+diagram ({name}`TauCeti.PerfectMatching.exists_orbitCount_sumCongr_mul_add`): closing it by the
+opposite-slot pairing gives the components of {lean}`D`, and closing it by a smoothing those of the
+resolution. -/
 theorem componentCount_resolveCrossing_cases :
     ((D.resolveCrossing c true).componentCount + 1 = D.componentCount ∧
         (D.resolveCrossing c false).componentCount + 1 = D.componentCount) ∨
@@ -602,10 +619,10 @@ theorem componentCount_resolveCrossing_cases :
       ↓reduceIte] at hD hA hB <;>
     omega
 
-/-- **The state sum at loop value `-2`.** For a PD-code with `n` crossings and `c` components, the
-sum over all states `s` of `(-2) ^ k(s)`, where `k(s)` is the number of circles of the smoothing
-by `s`, is `(-1) ^ (n + c) 2 ^ c`. The loop value `-2` is that of the Kauffman bracket at `A = 1`.
-No planarity is assumed. -/
+/-- *The state sum at loop value $`-2`.* For a PD-code with {lean}`n` crossings and $`c` components,
+the sum over all states $`s` of $`(-2)^k(s)`, where $`k(s)` is the number of circles of the
+smoothing by $`s`, is $`(-1)^{n + c} 2^c`. The loop value $`-2` is that of the Kauffman bracket at
+$`A = 1`. No planarity is assumed. -/
 theorem sum_neg_two_pow_stateLoopCount {n : ℕ} (D : PDCode n) :
     ∑ s : Fin n → Bool, (-2 : ℤ) ^ D.stateLoopCount s =
       (-1) ^ (n + D.componentCount) * 2 ^ D.componentCount := by
@@ -628,7 +645,7 @@ theorem sum_neg_two_pow_stateLoopCount {n : ℕ} (D : PDCode n) :
       ring
 
 /-- Mirroring a resolution resolves the mirror code by the other smoothing: mirroring exchanges
-the `A`- and `B`-smoothings. -/
+the $`A`- and $`B`-smoothings. -/
 @[simp] theorem mirror_resolveCrossing :
     (D.resolveCrossing c t).mirror = D.mirror.resolveCrossing c !t := by
   have hS : D.mirror.localSmoothing c (!t) = D.localSmoothing c t := by
@@ -649,7 +666,7 @@ the `A`- and `B`-smoothings. -/
   · funext i
     simp
 
-/-- Mirroring exchanges the detached circle counts of the two resolutions of `c`. -/
+/-- Mirroring exchanges the detached circle counts of the two resolutions of {lean}`c`. -/
 @[simp] theorem detachedCircleCount_mirror :
     D.mirror.detachedCircleCount c t = D.detachedCircleCount c !t := by
   have h := congrArg PDCode.crossinglessComponentCount (D.mirror_resolveCrossing c (!t))
@@ -657,15 +674,15 @@ the `A`- and `B`-smoothings. -/
     Bool.not_not] at h
   omega
 
-/-- An arc of `D` joining two slots of `c`. -/
+/-- An arc of {lean}`D` joining two slots of {lean}`c`. -/
 private theorem slotMatching_val_inr_eq_inr_iff (k l : Fin 4) :
     (D.slotMatching c).val (.inr k) = .inr l ↔
       D.edgePair.val (D.crossing c k) = D.crossing c l := by
   rw [slotMatching_val_inr_eq_iff, slotEquiv_inr]
 
-/-- Once the smoothing arc at slot `0` is cut off, the remaining arcs join the two ends of the
-smoothing arc at slot `2` exactly when an arc of `D` joins them, either directly or through the
-smoothing arc at slot `0`. -/
+/-- Once the smoothing arc at slot $`0` is cut off, the remaining arcs join the two ends of the
+smoothing arc at slot $`2` exactly when an arc of {lean}`D` joins them, either directly or through
+the smoothing arc at slot $`0`. -/
 private theorem pinchedOnce_val_inr_two_eq_iff :
     (D.pinchedOnce c t).val (.inr 2) = .inr (D.localSmoothing c t 2) ↔
       (D.slotMatching c).val (.inr 2) = .inr (D.localSmoothing c t 2) ∨
@@ -693,10 +710,10 @@ private theorem pinchedOnce_val_inr_two_eq_iff :
     (fun h ↦ hA (M.apply_eq_of_apply_eq h.symm)) (fun h ↦ hB (M.apply_eq_of_apply_eq h.symm))]
   simp [hA, hB]
 
-/-- The circles of the smoothing of `c` that meet no other crossing, in terms of the arcs of `D`:
-the smoothing arc at slot `0` is detached when the arc of `D` at slot `0` returns to its smoothing
-partner, and the smoothing arc at slot `2` when the arc of `D` at slot `2` returns to its smoothing
-partner, either directly or through the smoothing arc at slot `0`. -/
+/-- The circles of the smoothing of {lean}`c` that meet no other crossing, in terms of the arcs of
+{lean}`D`: the smoothing arc at slot $`0` is detached when the arc of {lean}`D` at slot $`0` returns
+to its smoothing partner, and the smoothing arc at slot $`2` when the arc of {lean}`D` at slot $`2`
+returns to its smoothing partner, either directly or through the smoothing arc at slot $`0`. -/
 theorem detachedCircleCount_eq :
     D.detachedCircleCount c t =
       (if D.edgePair.val (D.crossing c 0) =
@@ -717,13 +734,15 @@ theorem detachedCircleCount_eq :
   simp only [pinchedOnce_val_inr_two_eq_iff]
   simp only [slotMatching_val_inr_eq_inr_iff, localSmoothing]
 
-/-- No circle of the smoothing of `c` is detached when no arc of `D` joins two slots of `c`. -/
+/-- No circle of the smoothing of {lean}`c` is detached when no arc of {lean}`D` joins two slots of
+{lean}`c`. -/
 theorem detachedCircleCount_eq_zero (h : ∀ k l, D.edgePair.val (D.crossing c k) ≠ D.crossing c l) :
     D.detachedCircleCount c t = 0 := by
   simp only [detachedCircleCount_eq, h, false_and, or_self, ↓reduceIte, add_zero]
 
-/-- An arc of `D` from a crossing other than `c` to a slot `m` of `c`, continued through the
-smoothing of `c` to another crossing other than `c`, is an arc of the resolution. -/
+/-- An arc of {lean}`D` from a crossing other than {lean}`c` to a slot {lean}`m` of {lean}`c`,
+continued through the smoothing of {lean}`c` to another crossing other than {lean}`c`, is an arc of
+the resolution. -/
 theorem resolveCrossing_edgePair_val_of_edgePair_val_eq_crossing {i j : Fin n} {k l m : Fin 4}
     (h₁ : D.edgePair.val (D.crossing (c.succAbove i) k) = D.crossing c m)
     (h₂ : D.edgePair.val
@@ -750,9 +769,9 @@ theorem resolveCrossing_edgePair_val_of_edgePair_val_eq_crossing {i j : Fin n} {
     rw [D.pinchedTwice_val_of_val_eq_inr c (D.pinchedOnce_val_inl_of_val_eq_inr_two c hM₁ hB) hB]
     exact D.pinchedOnce_val_inr_of_val_eq_inl_two c hM₂ (D.localSmoothing_mem_pair c hB)
 
-/-- An arc of `D` from a crossing other than `c` to a slot `m` of `c`, continued through the
-smoothing of `c` to a slot `m'` of `c`, and through the smoothing once more to another crossing
-other than `c`, is an arc of the resolution. -/
+/-- An arc of {lean}`D` from a crossing other than {lean}`c` to a slot {lean}`m` of {lean}`c`,
+continued through the smoothing of {lean}`c` to a slot {lean}`m'` of {lean}`c`, and through the
+smoothing once more to another crossing other than {lean}`c`, is an arc of the resolution. -/
 theorem resolveCrossing_edgePair_val_of_edgePair_val_eq_crossing_twice {i j : Fin n}
     {k l m m' : Fin 4} (h₁ : D.edgePair.val (D.crossing (c.succAbove i) k) = D.crossing c m)
     (h₂ : D.edgePair.val
@@ -787,7 +806,7 @@ theorem resolveCrossing_edgePair_val_of_edgePair_val_eq_crossing_twice {i j : Fi
     rw [D.pinchedTwice_val_of_val_eq_inr c (D.pinchedOnce_val_inl_of_val_eq_inr_two c hM₁ hB) hB,
       D.pinchedOnce_val_of_val_eq_inr c hM₂ hA, hM₃]
 
-/-- No fifth slot can avoid two disjoint local-smoothing pairs on `Fin 4`. -/
+/-- No fifth slot can avoid two disjoint local-smoothing pairs on {lean}`Fin 4`. -/
 private theorem slotSmoothing_exhaust (b : Bool) (l₁ l₂ l₃ : Fin 4)
     (hl₂₁ : l₂ ≠ l₁) (hl₂S₁ : l₂ ≠ slotSmoothing b l₁)
     (hl₃₁ : l₃ ≠ l₁) (hl₃S₁ : l₃ ≠ slotSmoothing b l₁)
@@ -806,8 +825,8 @@ private theorem slotSmoothing_exhaust (b : Bool) (l₁ l₂ l₃ : Fin 4)
   have := Fin.val_ne_of_ne hl₃S₂
   omega
 
-/-- Following `D.edgePair` and `slotSmoothing b` from a crossing `c.succAbove i ≠ c` through `c`
-twice cannot land at `c` a third time. -/
+/-- Following {lean}`D.edgePair` and {lean}`slotSmoothing b` from a crossing
+{lean}`c.succAbove i ≠ c` through {lean}`c` twice cannot land at {lean}`c` a third time. -/
 theorem crossing_ne_of_slotSmoothing_twice {b : Bool} {i : Fin n} {k l₁ l₂ l₃ : Fin 4}
     {j₃ : Fin (n + 1)}
     (h₁ : D.edgePair.val (D.crossing (c.succAbove i) k) = D.crossing c l₁)
@@ -841,18 +860,18 @@ theorem crossing_ne_of_slotSmoothing_twice {b : Bool} {i : Fin n} {k l₁ l₂ l
 
 /-! ### Planarity of a resolution
 
-On the positions `Fin (4 * n) ⊕ Fin 4`, the crossing rotation of `D` is the crossing rotation of
-the resolution beside the rotation of the four slots of `c`. Exchanging two opposite slots after
-that rotation gives the local smoothing: in the underlying ribbon graph, the vertex `c` is
-smoothed into two vertices of degree two. Cutting off the two smoothing arcs then suppresses these
-vertices, leaving the resolution beside two loops. Each step keeps the Euler bound
-`Equiv.Perm.orbitCount_add_orbitCount_add_orbitCount_mul_le` attained, so a planar code has planar
-resolutions. -/
+On the positions {forward_lean}`Fin (4 * n) ⊕ Fin 4`, the crossing rotation of $`D` is the crossing
+rotation of the resolution beside the rotation of the four slots of $`c`. Exchanging two opposite
+slots after that rotation gives the local smoothing: in the underlying ribbon graph, the vertex $`c`
+is smoothed into two vertices of degree two. Cutting off the two smoothing arcs then suppresses
+these vertices, leaving the resolution beside two loops. Each step keeps the Euler bound
+{name}`Equiv.Perm.orbitCount_add_orbitCount_add_orbitCount_mul_le` attained, so a planar code has
+planar resolutions. -/
 
 section Planar
 
-/-- On the positions, the crossing rotation of `D` is the crossing rotation of a resolution
-beside the rotation of the slots of `c`. -/
+/-- On the positions, the crossing rotation of {lean}`D` is the crossing rotation of a resolution
+beside the rotation of the slots of {lean}`c`. -/
 private theorem permCongr_crossingRotation :
     (D.slotEquiv c).symm.permCongr D.crossingRotation =
       Perm.sumCongr (D.resolveCrossing c t).crossingRotation (finRotate 4) := by
@@ -865,8 +884,8 @@ private theorem permCongr_crossingRotation :
     simp [Equiv.symm_apply_eq, hR, slotEquiv_inl, crossing_apply]
   · simp [Equiv.symm_apply_eq, slotEquiv_inr, crossing_apply]
 
-/-- The local smoothing at `c` is the rotation of its slots followed by the transposition of two
-opposite slots. -/
+/-- The local smoothing at {lean}`c` is the rotation of its slots followed by the transposition of
+two opposite slots. -/
 private theorem exists_localSmoothing_eq_swap_mul_finRotate :
     ∃ p q : Fin 4, p ≠ q ∧ (finRotate 4).SameCycle p q ∧
       D.localSmoothing c t = swap p q * finRotate 4 := by
@@ -933,9 +952,9 @@ private theorem orbitCount_add_orbitCount_add_orbitCount_mul_slot_eq (hD : D.IsP
   simp only [orbitCount_permCongr, Nat.card_sum, Nat.card_fin] at hbound ⊢
   omega
 
-/-- The code `R` beside four slots permuted by `S`, on the positions `Fin (4 * m) ⊕ Fin 4`, has at
-least as many components as `R` has graph components and `S` has cycles: each of these is a union
-of components. -/
+/-- The code {lean}`R` beside four slots permuted by {lean}`S`, on the positions
+{lean}`Fin (4 * m) ⊕ Fin 4`, has at least as many components as {lean}`R` has graph components and
+{lean}`S` has cycles: each of these is a union of components. -/
 private theorem card_monodromyOrbit_add_orbitCount_le {m : ℕ} (R : PDCode m) (S : Perm (Fin 4)) :
     Nat.card R.toPermutationTriple.MonodromyOrbit + orbitCount S ≤
       Nat.card (MulAction.orbitRel.Quotient
@@ -957,7 +976,7 @@ private theorem card_monodromyOrbit_add_orbitCount_le {m : ℕ} (R : PDCode m) (
   exact MulAction.card_le_card_orbitRelQuotient_closure_of_surjective (f := f) hf
     (Sum.map_surjective.2 ⟨Quotient.mk_surjective, Quotient.mk_surjective⟩)
 
-/-- **Resolving a crossing keeps a code planar.** Smoothing one crossing of a planar PD-code, by
+/-- *Resolving a crossing keeps a code planar.* Smoothing one crossing of a planar PD-code, by
 either of its two smoothings, gives a planar code. -/
 theorem IsPlanar.resolveCrossing (hD : D.IsPlanar) : (D.resolveCrossing c t).IsPlanar := by
   obtain ⟨p, q, _, hcyc, hS⟩ := D.exists_localSmoothing_eq_swap_mul_finRotate c t
@@ -991,21 +1010,21 @@ end Planar
 
 /-! ### The circles of a resolution
 
-A state `s` of a resolution of `c`, extended by the chosen smoothing `t` at `c`, is a state
-`c.insertNth t s` of `D`, and the two smoothed diagrams are the same collection of circles. A
-circle of the resolution meeting a crossing is the circle of `D` through the same half-edge, an
-old crossing-free circle keeps its label, and a detached circle is the circle of `D` through
-slot `0` or `2` of `c` that meets no other crossing. -/
+A state $`s` of a resolution of $`c`, extended by the chosen smoothing $`t` at $`c`, is a state
+{name}`Fin.insertNth` applied to $`c`, $`t` and $`s` of $`D`, and the two smoothed diagrams are the
+same collection of circles. A circle of the resolution meeting a crossing is the circle of $`D`
+through the same half-edge, an old crossing-free circle keeps its label, and a detached circle is
+the circle of $`D` through slot $`0` or $`2` of $`c` that meets no other crossing. -/
 
 section ResolvedCircle
 
 variable (s : Fin n → Bool)
 
-/-- The circle of the smoothing of `D` through the half-edge at a position. -/
+/-- The circle of the smoothing of {lean}`D` through the half-edge at a position. -/
 private def positionCircle (x : Fin (4 * n) ⊕ Fin 4) : D.CrossingCircle (c.insertNth t s) :=
   ⟦D.slotEquiv c x⟧
 
-/-- The two ends of an arc of `D` lie on one circle. -/
+/-- The two ends of an arc of {lean}`D` lie on one circle. -/
 private theorem positionCircle_slotMatching (x : Fin (4 * n) ⊕ Fin 4) :
     D.positionCircle c t s ((D.slotMatching c).val x) = D.positionCircle c t s x := by
   rw [positionCircle, positionCircle, slotMatching_val, permCongr_apply, symm_symm,
@@ -1019,12 +1038,12 @@ private theorem positionCircle_sumCongr (x : Fin (4 * n) ⊕ Fin 4) :
   rw [← permCongr_smoothingTurn, positionCircle, positionCircle, permCongr_apply, symm_symm,
     apply_symm_apply, CrossingCircle.mk_smoothingTurn]
 
-/-- The two slots of `c` joined by the local smoothing lie on one circle. -/
+/-- The two slots of {lean}`c` joined by the local smoothing lie on one circle. -/
 private theorem positionCircle_localSmoothing (k : Fin 4) :
     D.positionCircle c t s (.inr (D.localSmoothing c t k)) = D.positionCircle c t s (.inr k) := by
   simpa using D.positionCircle_sumCongr c t s (.inr k)
 
-/-- The two ends of an arc of `D` with the smoothing arcs cut off lie on one circle. -/
+/-- The two ends of an arc of {lean}`D` with the smoothing arcs cut off lie on one circle. -/
 private theorem positionCircle_pinchedTwice (x : Fin (4 * n) ⊕ Fin 4) :
     D.positionCircle c t s ((D.pinchedTwice c t).val x) = D.positionCircle c t s x :=
   PerfectMatching.apply_reconnect_val
@@ -1032,7 +1051,7 @@ private theorem positionCircle_pinchedTwice (x : Fin (4 * n) ⊕ Fin 4) :
       (D.positionCircle_localSmoothing c t s 0).symm)
     (D.positionCircle_localSmoothing c t s 2).symm x
 
-/-- The circles of a resolution meeting a crossing, as circles of `D`. -/
+/-- The circles of a resolution meeting a crossing, as circles of {lean}`D`. -/
 private def crossingCircleMap :
     (D.resolveCrossing c t).CrossingCircle s → D.CrossingCircle (c.insertNth t s) :=
   Quotient.lift (fun y ↦ D.positionCircle c t s (.inl y)) fun _ _ h ↦ by
@@ -1049,13 +1068,13 @@ private def crossingCircleMap :
 private theorem crossingCircleMap_mk (y : Fin (4 * n)) :
     D.crossingCircleMap c t s ⟦y⟧ = D.positionCircle c t s (.inl y) := (rfl)
 
-/-- The slot of `c` through which the detached circle with index `j` passes: slot `0` for the
-first one when the arc of `D` at slot `0` returns to its smoothing partner, and slot `2`
-otherwise. -/
+/-- The slot of {lean}`c` through which the detached circle with index {lean}`j` passes: slot $`0`
+for the first one when the arc of {lean}`D` at slot $`0` returns to its smoothing partner, and slot
+$`2` otherwise. -/
 private def detachedSlot (j : Fin (D.detachedCircleCount c t)) : Fin 4 :=
   if (j : ℕ) = 0 ∧ (D.slotMatching c).val (.inr 0) = .inr (D.localSmoothing c t 0) then 0 else 2
 
-/-- The map underlying `TauCeti.PDCode.resolveCrossingResolvedCircleEquiv`. -/
+/-- The map underlying {forward}`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv`. -/
 private def resolvedCircleMap :
     (D.resolveCrossing c t).ResolvedCircle s → D.ResolvedCircle (c.insertNth t s) :=
   Sum.elim (fun C ↦ .inl (D.crossingCircleMap c t s C))
@@ -1076,15 +1095,15 @@ private theorem resolvedCircleMap_inr_natAdd (j : Fin (D.detachedCircleCount c t
   Fin.addCases_right (motive := fun _ ↦ D.ResolvedCircle (c.insertNth t s)) (left := fun i ↦ .inr i)
     (right := fun j ↦ .inl (D.positionCircle c t s (.inr (D.detachedSlot c t j)))) j
 
-/-- A circle of `D` through a slot of `c` whose arc runs to another crossing is the image of
-the circle of the resolution through that crossing. -/
+/-- A circle of {lean}`D` through a slot of {lean}`c` whose arc runs to another crossing is the
+image of the circle of the resolution through that crossing. -/
 private theorem exists_resolvedCircleMap_eq_of_inl {k : Fin 4} {y : Fin (4 * n)}
     (hy : (D.slotMatching c).val (.inr k) = .inl y) :
     ∃ C, D.resolvedCircleMap c t s C = .inl (D.positionCircle c t s (.inr k)) :=
   ⟨.inl ⟦y⟧, by rw [resolvedCircleMap_inl_mk, ← hy, positionCircle_slotMatching]⟩
 
-/-- The circle of `D` through slot `0` of `c` is the first detached circle when the arc of `D`
-there returns to its smoothing partner. -/
+/-- The circle of {lean}`D` through slot $`0` of {lean}`c` is the first detached circle when the arc
+of {lean}`D` there returns to its smoothing partner. -/
 private theorem exists_resolvedCircleMap_eq_zero_of
     (h : (D.slotMatching c).val (.inr 0) = .inr (D.localSmoothing c t 0)) :
     ∃ C, D.resolvedCircleMap c t s C = .inl (D.positionCircle c t s (.inr 0)) := by
@@ -1095,9 +1114,9 @@ private theorem exists_resolvedCircleMap_eq_zero_of
   rw [resolvedCircleMap_inr_natAdd]
   simp [detachedSlot, h]
 
-/-- The circle of `D` through slot `2` of `c` is the last detached circle when, after cutting off
-the smoothing arc at slot `0`, the remaining arcs join the two ends of the smoothing arc at
-slot `2`. -/
+/-- The circle of {lean}`D` through slot $`2` of {lean}`c` is the last detached circle when, after
+cutting off the smoothing arc at slot $`0`, the remaining arcs join the two ends of the smoothing
+arc at slot $`2`. -/
 private theorem exists_resolvedCircleMap_eq_two_of
     (h : (D.pinchedOnce c t).val (.inr 2) = .inr (D.localSmoothing c t 2)) :
     ∃ C, D.resolvedCircleMap c t s C = .inl (D.positionCircle c t s (.inr 2)) := by
@@ -1109,9 +1128,9 @@ private theorem exists_resolvedCircleMap_eq_two_of
   rw [resolvedCircleMap_inr_natAdd, detachedSlot]
   split_ifs <;> simp_all
 
-/-- If the arc of `D` at slot `2` of `c` ends at a slot `m` of the smoothing arc at slot `0`, and
-the arc at the other end `S m` of that smoothing arc ends at a slot `m'` of `c`, then `m'` is the
-smoothing partner of slot `2`. -/
+/-- If the arc of {lean}`D` at slot $`2` of {lean}`c` ends at a slot {lean}`m` of the smoothing arc
+at slot $`0`, and the arc at the other end $`S(m)` of that smoothing arc ends at a slot {lean}`m'`
+of {lean}`c`, then {lean}`m'` is the smoothing partner of slot $`2`. -/
 private theorem eq_localSmoothing_two_of_slotMatching {m m' : Fin 4}
     (hA : m = 0 ∨ m = D.localSmoothing c t 0)
     (hM : (D.slotMatching c).val (.inr 2) = .inr m)
@@ -1140,7 +1159,7 @@ private theorem eq_localSmoothing_two_of_slotMatching {m m' : Fin 4}
   · exact absurd h hne₃
   · exact h
 
-/-- The circle of `D` through slot `2` of `c` is a circle of the resolution. -/
+/-- The circle of {lean}`D` through slot $`2` of {lean}`c` is a circle of the resolution. -/
 private theorem exists_resolvedCircleMap_eq_two :
     ∃ C, D.resolvedCircleMap c t s C = .inl (D.positionCircle c t s (.inr 2)) := by
   rcases hM : (D.slotMatching c).val (.inr 2) with y | m
@@ -1170,7 +1189,7 @@ private theorem exists_resolvedCircleMap_eq_two :
       exact D.exists_resolvedCircleMap_eq_two_of c t s
         ((D.pinchedOnce_val_inr_two_eq_iff c t).2 (.inl hM))
 
-/-- The circle of `D` through slot `0` of `c` is a circle of the resolution. -/
+/-- The circle of {lean}`D` through slot $`0` of {lean}`c` is a circle of the resolution. -/
 private theorem exists_resolvedCircleMap_eq_zero :
     ∃ C, D.resolvedCircleMap c t s C = .inl (D.positionCircle c t s (.inr 0)) := by
   rcases hM : (D.slotMatching c).val (.inr 0) with y | m
@@ -1189,7 +1208,7 @@ private theorem exists_resolvedCircleMap_eq_zero :
     rw [e]
     exact D.exists_resolvedCircleMap_eq_two c t s
 
-/-- The circle of `D` through a slot of `c` is a circle of the resolution. -/
+/-- The circle of {lean}`D` through a slot of {lean}`c` is a circle of the resolution. -/
 private theorem exists_resolvedCircleMap_eq (k : Fin 4) :
     ∃ C, D.resolvedCircleMap c t s C = .inl (D.positionCircle c t s (.inr k)) := by
   rcases (D.localSmoothing_facts c t).2.2.2.2.2 k with rfl | rfl | rfl | rfl
@@ -1209,14 +1228,15 @@ private theorem resolvedCircleMap_surjective : Function.Surjective (D.resolvedCi
     · exact D.exists_resolvedCircleMap_eq c t s k
   · exact ⟨.inr (Fin.castAdd _ i), D.resolvedCircleMap_inr_castAdd c t s i⟩
 
-/-- **The circles of a resolution.** The diagram obtained by smoothing every crossing of a
-resolution of `c` according to `s` has the same circles as `D` smoothed according to `s` and the
-chosen smoothing `t` at `c`. A circle through a half-edge of the resolution is the circle of `D`
-through the same half-edge (`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv_inl_mk`), the
-crossing-free circles of `D` keep their labels
-(`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv_inr_castAdd`), and each detached circle is a
-circle of `D` through a slot of `c`
-(`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv_inr_natAdd`). -/
+/-- *The circles of a resolution.* The diagram obtained by smoothing every crossing of a resolution
+of {lean}`c` according to {lean}`s` has the same circles as {lean}`D` smoothed according to
+{lean}`s` and the chosen smoothing {lean}`t` at {lean}`c`. A circle through a half-edge of the
+resolution is the circle of {lean}`D` through the same half-edge
+({forward}`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv_inl_mk`), the crossing-free circles of
+{lean}`D` keep their labels
+({forward}`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv_inr_castAdd`), and each detached circle
+is a circle of {lean}`D` through a slot of {lean}`c`
+({forward}`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv_inr_natAdd`). -/
 noncomputable def resolveCrossingResolvedCircleEquiv :
     (D.resolveCrossing c t).ResolvedCircle s ≃ D.ResolvedCircle (c.insertNth t s) :=
   Equiv.ofBijective (D.resolvedCircleMap c t s) <|
@@ -1227,8 +1247,9 @@ private theorem resolveCrossingResolvedCircleEquiv_apply
     (C : (D.resolveCrossing c t).ResolvedCircle s) :
     D.resolveCrossingResolvedCircleEquiv c t s C = D.resolvedCircleMap c t s C := (rfl)
 
-/-- The circle of the resolution through the half-edge in slot `k` of its crossing `i` is the
-circle of `D` through the half-edge in slot `k` of the crossing `c.succAbove i`. -/
+/-- The circle of the resolution through the half-edge in slot {lean}`k` of its crossing {lean}`i`
+is the circle of {lean}`D` through the half-edge in slot {lean}`k` of the crossing
+{lean}`c.succAbove i`. -/
 @[simp]
 theorem resolveCrossingResolvedCircleEquiv_inl_mk (i : Fin n) (k : Fin 4) :
     D.resolveCrossingResolvedCircleEquiv c t s (.inl ⟦crossingSlotEquiv n (i, k)⟧) =
@@ -1236,7 +1257,7 @@ theorem resolveCrossingResolvedCircleEquiv_inl_mk (i : Fin n) (k : Fin 4) :
   rw [resolveCrossingResolvedCircleEquiv_apply, resolvedCircleMap_inl_mk, positionCircle,
     slotEquiv_inl]
 
-/-- The crossing-free circles of `D` keep their labels in every resolution. -/
+/-- The crossing-free circles of {lean}`D` keep their labels in every resolution. -/
 @[simp]
 theorem resolveCrossingResolvedCircleEquiv_inr_castAdd (i : Fin D.crossinglessComponentCount) :
     D.resolveCrossingResolvedCircleEquiv c t s
@@ -1244,9 +1265,9 @@ theorem resolveCrossingResolvedCircleEquiv_inr_castAdd (i : Fin D.crossinglessCo
           (D.resolveCrossing_crossinglessComponentCount c t).symm)) = .inr i :=
   D.resolvedCircleMap_inr_castAdd c t s i
 
-/-- The detached circle with index `j` is the circle of `D` through slot `0` of `c` when `j = 0`
-and the arc of `D` at slot `0` returns to its smoothing partner, and through slot `2`
-otherwise. -/
+/-- The detached circle with index {lean}`j` is the circle of {lean}`D` through slot $`0` of
+{lean}`c` when $`j = 0` and the arc of {lean}`D` at slot $`0` returns to its smoothing partner, and
+through slot $`2` otherwise. -/
 @[simp]
 theorem resolveCrossingResolvedCircleEquiv_inr_natAdd (j : Fin (D.detachedCircleCount c t)) :
     D.resolveCrossingResolvedCircleEquiv c t s
@@ -1260,14 +1281,14 @@ theorem resolveCrossingResolvedCircleEquiv_inr_natAdd (j : Fin (D.detachedCircle
     localSmoothing]
 
 -- Not `@[simp]`: `TauCeti.PDCode.crossing_apply` rewrites the left-hand side.
-/-- The circle of `D` through the half-edge in slot `k` of a crossing other than `c` is the circle
-of the resolution through the corresponding half-edge. -/
+/-- The circle of {lean}`D` through the half-edge in slot {lean}`k` of a crossing other than
+{lean}`c` is the circle of the resolution through the corresponding half-edge. -/
 theorem resolveCrossingResolvedCircleEquiv_symm_inl_mk (i : Fin n) (k : Fin 4) :
     (D.resolveCrossingResolvedCircleEquiv c t s).symm (.inl ⟦D.crossing (c.succAbove i) k⟧) =
       .inl ⟦crossingSlotEquiv n (i, k)⟧ := by
   rw [Equiv.symm_apply_eq, resolveCrossingResolvedCircleEquiv_inl_mk]
 
-/-- A crossing-free circle of `D` is a crossing-free circle of every resolution, with the same
+/-- A crossing-free circle of {lean}`D` is a crossing-free circle of every resolution, with the same
 label. -/
 @[simp]
 theorem resolveCrossingResolvedCircleEquiv_symm_inr (i : Fin D.crossinglessComponentCount) :
@@ -1277,8 +1298,8 @@ theorem resolveCrossingResolvedCircleEquiv_symm_inr (i : Fin D.crossinglessCompo
   rw [Equiv.symm_apply_eq, resolveCrossingResolvedCircleEquiv_inr_castAdd]
 
 open Finset in
-/-- A crossing of a resolution meets as many circles as the corresponding crossing of `D`, so the
-edges of the two cubes of resolutions in its direction are merges, or splits, together. -/
+/-- A crossing of a resolution meets as many circles as the corresponding crossing of {lean}`D`, so
+the edges of the two cubes of resolutions in its direction are merges, or splits, together. -/
 theorem card_circlesAt_resolveCrossing (i : Fin n) :
     #((D.resolveCrossing c t).circlesAt s i) =
       #(D.circlesAt (c.insertNth t s) (c.succAbove i)) := by
@@ -1292,7 +1313,7 @@ theorem card_circlesAt_resolveCrossing (i : Fin n) :
   simp only [mem_image, mem_circlesAt, exists_exists_eq_and, crossing_resolveCrossing,
     crossingCircleMap_mk, positionCircle, slotEquiv_inl]
 
-/-- A crossing-free circle of a resolution is a crossing-free circle of `D` or a detached
+/-- A crossing-free circle of a resolution is a crossing-free circle of {lean}`D` or a detached
 circle. -/
 private theorem resolveCrossing_crossinglessComponentCount_cases
     (j : Fin (D.resolveCrossing c t).crossinglessComponentCount) :
@@ -1305,9 +1326,9 @@ private theorem resolveCrossing_crossinglessComponentCount_cases
   | right i => exact .inr ⟨i, rfl⟩
 
 open Finset in
-/-- **Saddles commute with resolving another crossing.** The saddle correspondence of a
-resolution in the direction of its crossing `i` is the saddle correspondence of `D` in the
-direction of `c.succAbove i`, every crossing-free and detached circle included. -/
+/-- *Saddles commute with resolving another crossing.* The saddle correspondence of a resolution in
+the direction of its crossing {lean}`i` is the saddle correspondence of {lean}`D` in the direction
+of {lean}`c.succAbove i`, every crossing-free and detached circle included. -/
 theorem resolveCrossingResolvedCircleEquiv_saddleResolvedCircleMap {s s' : Fin n → Bool}
     {i : Fin n} (h : ∀ j, j ≠ i → s j = s' j) (hs' : #((D.resolveCrossing c t).circlesAt s' i) = 1)
     (hD : ∀ j, j ≠ c.succAbove i →
@@ -1328,12 +1349,12 @@ theorem resolveCrossingResolvedCircleEquiv_saddleResolvedCircleMap {s s' : Fin n
 
 end ResolvedCircle
 
-/-- The `A`-resolution of the kink consists of two crossing-free circles. -/
+/-- The $`A`-resolution of the kink consists of two crossing-free circles. -/
 theorem crossinglessComponentCount_resolveCrossing_kink_true :
     (kink.resolveCrossing 0 true).crossinglessComponentCount = 2 := by
   rw [crossinglessComponentCount_resolveCrossing_eq_stateLoopCount, stateLoopCount_kink_true]
 
-/-- The `B`-resolution of the kink consists of one crossing-free circle. -/
+/-- The $`B`-resolution of the kink consists of one crossing-free circle. -/
 theorem crossinglessComponentCount_resolveCrossing_kink_false :
     (kink.resolveCrossing 0 false).crossinglessComponentCount = 1 := by
   rw [crossinglessComponentCount_resolveCrossing_eq_stateLoopCount, stateLoopCount_kink_false]

@@ -7,65 +7,75 @@ module
 
 public import TauCeti.KnotTheory.PDCode.Kauffman
 import TauCeti.GroupTheory.Perm.SumCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossing insertion and the skein relation of the Kauffman bracket
 
-Kauffman's bracket satisfies the skein relation: at a crossing of a diagram `D`,
-`⟨D⟩ = A ⟨D_A⟩ + A⁻¹ ⟨D_B⟩`, where `D_A` and `D_B` are the diagrams obtained by smoothing that
-crossing in its two ways. Together with its value on the unknot and its behaviour under adding a
-disjoint circle, this determines the bracket. This file proves the relation for the state-sum
-bracket `TauCeti.PDCode.kauffmanBracket` of PD-codes, at a crossing none of whose four arcs returns
-to it.
+Kauffman's bracket satisfies the skein relation: at a crossing of a diagram $`D`,
+$`\langle D\rangle = A \langle D_A\rangle + A^{-1} \langle D_B\rangle`, where $`D_A` and $`D_B` are
+the diagrams obtained by smoothing that crossing in its two ways. Together with its value on the
+unknot and its behaviour under adding a disjoint circle, this determines the bracket. This file
+proves the relation for the state-sum bracket {name}`TauCeti.PDCode.kauffmanBracket` of PD-codes, at
+a crossing none of whose four arcs returns to it.
 
-On a PD-code `D` with `n` crossings, `TauCeti.PDCode.insertCrossing D p q b` adds such a crossing:
-it cuts the arc `P` ending at the half-edge `p` and the arc `Q` ending at the half-edge `q`, and
-routes them across each other through one new crossing, the last one, `Fin.last n`. With the slots
-of a crossing in counterclockwise order, its slot `0` is joined to `p`, slot `1` to `q`, slot `2` to
-the other end `D.edgePair.val p` of `P` and slot `3` to the other end `D.edgePair.val q` of `Q`, so
-that `P` runs through slots `0` and `2` and `Q` through slots `1` and `3`. The Boolean `b` is the
-over-pair indicator of the new crossing: with `b = false` the strand along `P` is over. The
-insertion is meaningful for two distinct arcs, that is, for `q ≠ p` and `q ≠ D.edgePair.val p`,
-and the results below assume this. Like `TauCeti.PDCode.insertClasp`, it is an algebraic operation
-on the code: it makes no claim about planarity.
+On a PD-code $`D` with $`n` crossings, {forward_lean}`TauCeti.PDCode.insertCrossing D p q b` adds
+such a crossing: it cuts the arc $`P` ending at the half-edge $`p` and the arc $`Q` ending at the
+half-edge $`q`, and routes them across each other through one new crossing, the last one,
+{forward_lean}`Fin.last n`. With the slots of a crossing in counterclockwise order, its slot $`0` is
+joined to $`p`, slot $`1` to $`q`, slot $`2` to the other end
+{forward_lean}`(D : TauCeti.PDCode n).edgePair.val p` of $`P` and slot $`3` to the other end
+{forward_lean}`(D : TauCeti.PDCode n).edgePair.val q` of $`Q`, so that $`P` runs through slots $`0`
+and $`2` and $`Q` through slots $`1` and $`3`. The Boolean $`b` is the over-pair indicator of the
+new crossing: with {forward_lean}`b = false` the strand along $`P` is over. The insertion is
+meaningful for two distinct arcs, that is, for $`q \ne p` and $`q` different from the partner of
+$`p` under the arcs of $`D`, and the results below assume this. Like
+{name (scope := "TauCeti.KnotTheory.PDCode.ClaspInsertion.Basic")}`TauCeti.PDCode.insertClasp`, it
+is an algebraic operation on the code: it makes no claim about planarity.
 
 A smoothing of the new crossing joins the four cut ends in two pairs without crossing. One of them
-joins `p` to `q` and `D.edgePair.val p` to `D.edgePair.val q`; this is the code
-`TauCeti.PDCode.reconnect D p q`, in which only these two arcs of `D` change. The other joins `p`
-to `D.edgePair.val q` and `q` to `D.edgePair.val p`, which is `D.reconnect p (D.edgePair.val q)`.
-A state of the new code is a state of `D` together with a choice at the new crossing, and its
-smoothed diagram is the smoothed diagram of the corresponding reconnection of `D`
-(`TauCeti.PDCode.stateLoopCount_insertCrossing`). Summing over the states gives the **skein
-relation** `TauCeti.PDCode.kauffmanBracket_insertCrossing`: the bracket of the new code is `a`
-times the bracket of the reconnection by its `A`-smoothing plus `a⁻¹` times that of the
-reconnection by its `B`-smoothing. Comparing the two crossings with opposite over-strands
-eliminates one reconnection, `TauCeti.PDCode.kauffmanBracket_insertCrossing_sub`. Following the
-strands instead of a smoothing, both of them go straight through the new crossing, so the
-insertion keeps the number of components.
+joins $`p` to $`q` and {forward_lean}`(D : TauCeti.PDCode n).edgePair.val p` to
+{forward_lean}`(D : TauCeti.PDCode n).edgePair.val q`; this is the code
+{forward_lean}`TauCeti.PDCode.reconnect D p q`, in which only these two arcs of $`D` change. The
+other joins $`p` to {forward_lean}`(D : TauCeti.PDCode n).edgePair.val q` and $`q` to
+{forward_lean}`(D : TauCeti.PDCode n).edgePair.val p`, which is
+{forward_lean}`TauCeti.PDCode.reconnect D p (D.edgePair.val q)`. A state of the new code is a state
+of $`D` together with a choice at the new crossing, and its smoothed diagram is the smoothed diagram
+of the corresponding reconnection of $`D` ({forward}`TauCeti.PDCode.stateLoopCount_insertCrossing`).
+Summing over the states gives the *skein relation*
+{forward}`TauCeti.PDCode.kauffmanBracket_insertCrossing`: the bracket of the new code is $`a` times
+the bracket of the reconnection by its $`A`-smoothing plus $`a^{-1}` times that of the reconnection
+by its $`B`-smoothing. Comparing the two crossings with opposite over-strands eliminates one
+reconnection, {forward}`TauCeti.PDCode.kauffmanBracket_insertCrossing_sub`. Following the strands
+instead of a smoothing, both of them go straight through the new crossing, so the insertion keeps
+the number of components.
 
 ## Main definitions
 
-* `TauCeti.PDCode.insertCrossing`: route two arcs across each other through a new crossing.
+* {forward}`TauCeti.PDCode.insertCrossing`: route two arcs across each other through a new crossing.
 
 ## Main results
 
-* `TauCeti.PDCode.stateLoopCount_insertCrossing`: a state of the new code leaves as many circles
-  as the corresponding reconnection of the old code.
-* `TauCeti.PDCode.kauffmanBracket_insertCrossing`: the skein relation of the Kauffman bracket.
-* `TauCeti.PDCode.kauffmanBracket_insertCrossing_sub`: `a` times the bracket with the strand along
-  `Q` over, minus `a⁻¹` times the bracket with the strand along `P` over, is a multiple of the
-  bracket of `D.reconnect p q`.
-* `TauCeti.PDCode.crossingComponentCount_insertCrossing`: the insertion keeps the number of
+* {forward}`TauCeti.PDCode.stateLoopCount_insertCrossing`: a state of the new code leaves as many
+  circles as the corresponding reconnection of the old code.
+* {forward}`TauCeti.PDCode.kauffmanBracket_insertCrossing`: the skein relation of the Kauffman
+  bracket.
+* {forward}`TauCeti.PDCode.kauffmanBracket_insertCrossing_sub`: $`a` times the bracket with the
+  strand along $`Q` over, minus $`a^{-1}` times the bracket with the strand along $`P` over, is a
+  multiple of the bracket of {forward_lean}`TauCeti.PDCode.reconnect D p q`.
+* {forward}`TauCeti.PDCode.crossingComponentCount_insertCrossing`: the insertion keeps the number of
   components.
-* `TauCeti.PDCode.mirror_insertCrossing`: mirroring the new code inserts the crossing with the
-  other strand over into the mirror code.
+* {forward}`TauCeti.PDCode.mirror_insertCrossing`: mirroring the new code inserts the crossing with
+  the other strand over into the mirror code.
 
 ## References
 
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395-407.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 3,
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395-407.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 3,
   Definition 3.1 (the skein relation defining the bracket).
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2-3 (the PD convention).
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2-3 (the PD convention).
 -/
 
 public section
@@ -82,14 +92,16 @@ section Splice
 
 /-! ### The arcs of an inserted crossing, on the old half-edges and the new slots
 
-The arcs of a code with a crossing inserted are built as a perfect matching of `α ⊕ Fin 4`: `α`
-holds the old half-edges and `Fin 4` the four slots of the new crossing. With `E` the old arcs, the
-arcs from `p` to `E.val p` and from `q` to `E.val q` are cut and joined to the slots. These helpers
-serve only the proofs in this file. -/
+The arcs of a code with a crossing inserted are built as a perfect matching of
+{forward_lean}`α ⊕ Fin 4`: $`\alpha` holds the old half-edges and {lean}`Fin 4` the four slots of
+the new crossing. With $`E` the old arcs, the arcs from $`p` to
+{forward_lean}`(E : PerfectMatching α).val p` and from $`q` to
+{forward_lean}`(E : PerfectMatching α).val q` are cut and joined to the slots. These helpers serve
+only the proofs in this file. -/
 
 variable {α : Type*} [DecidableEq α] {p q : α}
 
-/-- The old arcs together with the two local strands `0`-`2` and `1`-`3` of the new crossing. -/
+/-- The old arcs together with the two local strands $`0`-$`2` and $`1`-$`3` of the new crossing. -/
 private def strandMatching (E : PerfectMatching α) : PerfectMatching (α ⊕ Fin 4) :=
   PerfectMatching.mk (Perm.sumCongr E.val oppositeCrossingSlot)
     (fun x => by
@@ -100,10 +112,11 @@ private def strandMatching (E : PerfectMatching α) : PerfectMatching (α ⊕ Fi
       · exact E.apply_ne x (Sum.inl_injective hx)
       · exact Fin.oppositeCrossingSlot_ne t (Sum.inr_injective hx))
 
-/-- The arcs of the code with a crossing inserted at the arcs ending at `p` and `q`: `p`, `q`,
-`E.val p` and `E.val q` are joined to slots `0`, `1`, `2` and `3`, and every other half-edge to its
-old partner. It is `TauCeti.PDCode.strandMatching` transported along the transpositions exchanging
-`E.val p` with slot `0` and `E.val q` with slot `1`. -/
+/-- The arcs of the code with a crossing inserted at the arcs ending at {lean}`p` and {lean}`q`:
+{lean}`p`, {lean}`q`, {lean}`E.val p` and {lean}`E.val q` are joined to slots $`0`, $`1`, $`2` and
+$`3`, and every other half-edge to its old partner. It is {name}`TauCeti.PDCode.strandMatching`
+transported along the transpositions exchanging {lean}`E.val p` with slot $`0` and {lean}`E.val q`
+with slot $`1`. -/
 private def crossingMatching (E : PerfectMatching α) (p q : α) : PerfectMatching (α ⊕ Fin 4) :=
   PerfectMatching.congr (swap (.inl (E.val p)) (.inr 0) * swap (.inl (E.val q)) (.inr 1))
     (strandMatching E)
@@ -157,8 +170,9 @@ private theorem crossing_ext {F G : Perm (α ⊕ Fin 4)}
 variable (hqp : q ≠ p) (hqe : q ≠ E.val p)
 include hqp hqe
 
-/-- Smoothing the new crossing by `slotSmoothing true` joins `p` to `q` and `E.val p` to `E.val q`:
-it is the traversal reconnected that way, with the four new slots spliced in. -/
+/-- Smoothing the new crossing by {lean}`slotSmoothing true` joins {lean}`p` to {lean}`q` and
+{lean}`E.val p` to {lean}`E.val q`: it is the traversal reconnected that way, with the four new
+slots spliced in. -/
 private theorem sumCongr_slotSmoothing_true_mul_crossingMatching (T : Perm α) :
     Perm.sumCongr T (slotSmoothing true) * (crossingMatching E p q).val =
       Perm.sumCongr (T * (swap (E.val p) q).permCongr E.val) 1 * swap (.inl p) (.inr 1) *
@@ -170,8 +184,9 @@ private theorem sumCongr_slotSmoothing_true_mul_crossingMatching (T : Perm α) :
   all_goals (try fin_cases i) <;> simp [crossingMatching_val_apply, swap_apply_def,
     oppositeCrossingSlot_eq_swap_mul_swap, *]
 
-/-- Smoothing the new crossing by `slotSmoothing false` joins `p` to `E.val q` and `q` to `E.val p`:
-it is the traversal reconnected that way, with the four new slots spliced in. -/
+/-- Smoothing the new crossing by {lean}`slotSmoothing false` joins {lean}`p` to {lean}`E.val q` and
+{lean}`q` to {lean}`E.val p`: it is the traversal reconnected that way, with the four new slots
+spliced in. -/
 private theorem sumCongr_slotSmoothing_false_mul_crossingMatching (T : Perm α) :
     Perm.sumCongr T (slotSmoothing false) * (crossingMatching E p q).val =
       Perm.sumCongr (T * (swap (E.val p) (E.val q)).permCongr E.val) 1 * swap (.inl p) (.inr 3) *
@@ -184,7 +199,7 @@ private theorem sumCongr_slotSmoothing_false_mul_crossingMatching (T : Perm α) 
     oppositeCrossingSlot_eq_swap_mul_swap, *]
 
 /-- Following the strands through the new crossing restores the two cut arcs: it is the old
-traversal `C * E.val` with the four new slots spliced in. -/
+traversal {lean}`C * E.val` with the four new slots spliced in. -/
 private theorem sumCongr_oppositeCrossingSlot_mul_crossingMatching (C : Perm α) :
     Perm.sumCongr C oppositeCrossingSlot * (crossingMatching E p q).val =
       Perm.sumCongr (C * E.val) 1 * swap (.inl p) (.inr 2) * swap (.inl q) (.inr 3) *
@@ -201,13 +216,13 @@ end Splice
 
 section Insert
 
-/-- **Crossing insertion**: route the arc of `D` ending at the half-edge `p` and the arc ending at
-`q` across each other through a new crossing, with over-pair indicator `b`. The new crossing is
-`Fin.last n`; its slots `0`, `1`, `2` and `3` are joined to `p`, `q`, `D.edgePair.val p` and
-`D.edgePair.val q`, so the first arc runs through slots `0` and `2`, and the second through slots
-`1` and `3`. With `b = false` the strand along the first arc is over, with `b = true` the strand
-along the second. The insertion is meaningful for two distinct arcs, `q ≠ p` and
-`q ≠ D.edgePair.val p`. -/
+/-- *Crossing insertion*: route the arc of {lean}`D` ending at the half-edge {lean}`p` and the arc
+ending at {lean}`q` across each other through a new crossing, with over-pair indicator {lean}`b`.
+The new crossing is {lean}`Fin.last n`; its slots $`0`, $`1`, $`2` and $`3` are joined to {lean}`p`,
+{lean}`q`, {lean}`D.edgePair.val p` and {lean}`D.edgePair.val q`, so the first arc runs through
+slots $`0` and $`2`, and the second through slots $`1` and $`3`. With {lean}`b = false` the strand
+along the first arc is over, with {lean}`b = true` the strand along the second. The insertion is
+meaningful for two distinct arcs, $`q \ne p` and {lean}`q ≠ D.edgePair.val p`. -/
 def insertCrossing (D : PDCode n) (p q : Fin (4 * n)) (b : Bool) : PDCode (n + 1) where
   halfEdge := (halfEdgeSuccEquiv n).permCongr (Perm.sumCongr D.halfEdge 1)
   edgePair := PerfectMatching.congr (halfEdgeSuccEquiv n) (crossingMatching D.edgePair p q)
@@ -234,7 +249,7 @@ variable (D : PDCode n) (p q : Fin (4 * n)) (b : Bool)
     (D.insertCrossing p q b).overPair i.castSucc = D.overPair i := by
   simp [insertCrossing]
 
-/-- The over-pair indicator of the new crossing is `b`. -/
+/-- The over-pair indicator of the new crossing is {lean}`b`. -/
 @[simp] theorem insertCrossing_overPair_last :
     (D.insertCrossing p q b).overPair (Fin.last n) = b := by
   simp [insertCrossing]
@@ -277,7 +292,7 @@ section EdgePair
 variable {D p q} (hqp : q ≠ p) (hqe : q ≠ D.edgePair.val p)
 include hqp hqe
 
-/-- The half-edge `p` is joined to slot `0` of the new crossing. -/
+/-- The half-edge {lean}`p` is joined to slot $`0` of the new crossing. -/
 @[simp] theorem insertCrossing_edgePair_inl_self :
     (D.insertCrossing p q b).edgePair.val (halfEdgeSuccEquiv n (.inl p)) =
       halfEdgeSuccEquiv n (.inr 0) := by
@@ -285,7 +300,7 @@ include hqp hqe
   rw [insertCrossing_edgePair_apply, crossingMatching_val_apply]
   simp [swap_apply_def, oppositeCrossingSlot_eq_swap_mul_swap, *]
 
-/-- Slot `0` of the new crossing is joined to the half-edge `p`. -/
+/-- Slot $`0` of the new crossing is joined to the half-edge {lean}`p`. -/
 @[simp] theorem insertCrossing_edgePair_inr_zero :
     (D.insertCrossing p q b).edgePair.val (halfEdgeSuccEquiv n (.inr 0)) =
       halfEdgeSuccEquiv n (.inl p) := by
@@ -293,7 +308,7 @@ include hqp hqe
   rw [insertCrossing_edgePair_apply, crossingMatching_val_apply]
   simp [swap_apply_def, oppositeCrossingSlot_eq_swap_mul_swap, *]
 
-/-- The half-edge `q` is joined to slot `1` of the new crossing. -/
+/-- The half-edge {lean}`q` is joined to slot $`1` of the new crossing. -/
 @[simp] theorem insertCrossing_edgePair_inl_right :
     (D.insertCrossing p q b).edgePair.val (halfEdgeSuccEquiv n (.inl q)) =
       halfEdgeSuccEquiv n (.inr 1) := by
@@ -301,7 +316,7 @@ include hqp hqe
   rw [insertCrossing_edgePair_apply, crossingMatching_val_apply]
   simp [swap_apply_def, oppositeCrossingSlot_eq_swap_mul_swap, *]
 
-/-- Slot `1` of the new crossing is joined to the half-edge `q`. -/
+/-- Slot $`1` of the new crossing is joined to the half-edge {lean}`q`. -/
 @[simp] theorem insertCrossing_edgePair_inr_one :
     (D.insertCrossing p q b).edgePair.val (halfEdgeSuccEquiv n (.inr 1)) =
       halfEdgeSuccEquiv n (.inl q) := by
@@ -309,7 +324,7 @@ include hqp hqe
   rw [insertCrossing_edgePair_apply, crossingMatching_val_apply]
   simp [swap_apply_def, oppositeCrossingSlot_eq_swap_mul_swap, *]
 
-/-- The other end of the first cut arc is joined to slot `2` of the new crossing. -/
+/-- The other end of the first cut arc is joined to slot $`2` of the new crossing. -/
 @[simp] theorem insertCrossing_edgePair_inl_edgePair_self :
     (D.insertCrossing p q b).edgePair.val (halfEdgeSuccEquiv n (.inl (D.edgePair.val p))) =
       halfEdgeSuccEquiv n (.inr 2) := by
@@ -317,7 +332,7 @@ include hqp hqe
   rw [insertCrossing_edgePair_apply, crossingMatching_val_apply]
   simp [swap_apply_def, oppositeCrossingSlot_eq_swap_mul_swap, *]
 
-/-- Slot `2` of the new crossing is joined to the other end of the first cut arc. -/
+/-- Slot $`2` of the new crossing is joined to the other end of the first cut arc. -/
 @[simp] theorem insertCrossing_edgePair_inr_two :
     (D.insertCrossing p q b).edgePair.val (halfEdgeSuccEquiv n (.inr 2)) =
       halfEdgeSuccEquiv n (.inl (D.edgePair.val p)) := by
@@ -325,7 +340,7 @@ include hqp hqe
   rw [insertCrossing_edgePair_apply, crossingMatching_val_apply]
   simp [swap_apply_def, oppositeCrossingSlot_eq_swap_mul_swap, *]
 
-/-- The other end of the second cut arc is joined to slot `3` of the new crossing. -/
+/-- The other end of the second cut arc is joined to slot $`3` of the new crossing. -/
 @[simp] theorem insertCrossing_edgePair_inl_edgePair_right :
     (D.insertCrossing p q b).edgePair.val (halfEdgeSuccEquiv n (.inl (D.edgePair.val q))) =
       halfEdgeSuccEquiv n (.inr 3) := by
@@ -333,7 +348,7 @@ include hqp hqe
   rw [insertCrossing_edgePair_apply, crossingMatching_val_apply]
   simp [swap_apply_def, oppositeCrossingSlot_eq_swap_mul_swap, *]
 
-/-- Slot `3` of the new crossing is joined to the other end of the second cut arc. -/
+/-- Slot $`3` of the new crossing is joined to the other end of the second cut arc. -/
 @[simp] theorem insertCrossing_edgePair_inr_three :
     (D.insertCrossing p q b).edgePair.val (halfEdgeSuccEquiv n (.inr 3)) =
       halfEdgeSuccEquiv n (.inl (D.edgePair.val q)) := by
@@ -357,10 +372,10 @@ end EdgePair
 variable {D p q b} (hqp : q ≠ p) (hqe : q ≠ D.edgePair.val p)
 include hqp hqe
 
-/-- **Circles after a crossing insertion.** A state of the new code leaves as many circles as its
+/-- *Circles after a crossing insertion.* A state of the new code leaves as many circles as its
 restriction to the old crossings leaves in the reconnection of the old code by its smoothing at
-the new crossing: `D.reconnect p q` when that choice is `b`, and
-`D.reconnect p (D.edgePair.val q)` otherwise. -/
+the new crossing: {lean}`D.reconnect p q` when that choice is {lean}`b`, and
+{lean}`D.reconnect p (D.edgePair.val q)` otherwise. -/
 @[simp] theorem stateLoopCount_insertCrossing (s : Fin (n + 1) → Bool) :
     (D.insertCrossing p q b).stateLoopCount s =
       (D.reconnect p (if s (Fin.last n) = b then q else D.edgePair.val q)).stateLoopCount
@@ -385,10 +400,11 @@ the new crossing: `D.reconnect p q` when that choice is `b`, and
       Perm.orbitCount_sumCongr_one_mul_swap_mul_swap_mul_swap_mul_swap _ _ _ _ _ (by decide)
         (by decide) (by decide) (by decide) (by decide) (by decide)]
 
-/-- **The skein relation of the Kauffman bracket.** The bracket of a code with a crossing
-inserted is `a` times the bracket of the reconnection by the `A`-smoothing of the new crossing plus
-`a⁻¹` times the bracket of the reconnection by its `B`-smoothing. With `b = true` the
-`A`-smoothing joins `p` to `q`, with `b = false` it joins `p` to `D.edgePair.val q`. -/
+/-- *The skein relation of the Kauffman bracket.* The bracket of a code with a crossing inserted is
+{lean}`a` times the bracket of the reconnection by the $`A`-smoothing of the new crossing plus
+$`a^{-1}` times the bracket of the reconnection by its $`B`-smoothing. With {lean}`b = true` the
+$`A`-smoothing joins {lean}`p` to {lean}`q`, with {lean}`b = false` it joins {lean}`p` to
+{lean}`D.edgePair.val q`. -/
 theorem kauffmanBracket_insertCrossing {R : Type*} [CommRing R] (a : Rˣ) :
     (D.insertCrossing p q b).kauffmanBracket a =
       a * (D.reconnect p (bif b then q else D.edgePair.val q)).kauffmanBracket a +
@@ -405,11 +421,11 @@ theorem kauffmanBracket_insertCrossing {R : Type*} [CommRing R] (a : Rˣ) :
   cases b <;> simp only [Bool.cond_true, Bool.cond_false, Bool.true_eq_false, Bool.false_eq_true,
     ↓reduceIte] <;> ring
 
-/-- **Comparing the two crossings.** `a` times the bracket of `D.insertCrossing p q true`, whose
-new crossing has the strand along the second arc over, minus `a⁻¹` times the bracket of
-`D.insertCrossing p q false`, whose new crossing has the strand along the first arc over, is
-`a ^ 2 - a⁻¹ ^ 2` times the bracket of `D.reconnect p q`: the reconnection joining `p` to
-`D.edgePair.val q` cancels. -/
+/-- *Comparing the two crossings.* {lean}`a` times the bracket of {lean}`D.insertCrossing p q true`,
+whose new crossing has the strand along the second arc over, minus $`a^{-1}` times the bracket of
+{lean}`D.insertCrossing p q false`, whose new crossing has the strand along the first arc over, is
+$`a^2 - {a^{-1}}^2` times the bracket of {lean}`D.reconnect p q`: the reconnection joining {lean}`p`
+to {lean}`D.edgePair.val q` cancels. -/
 theorem kauffmanBracket_insertCrossing_sub {R : Type*} [CommRing R] (a : Rˣ) :
     a * (D.insertCrossing p q true).kauffmanBracket a -
         ((a⁻¹ : Rˣ) : R) * (D.insertCrossing p q false).kauffmanBracket a =
@@ -418,7 +434,7 @@ theorem kauffmanBracket_insertCrossing_sub {R : Type*} [CommRing R] (a : Rˣ) :
   simp only [Bool.cond_true, Bool.cond_false]
   ring
 
-/-- **Crossing insertion keeps the number of components**: both strands go straight through the
+/-- *Crossing insertion keeps the number of components*: both strands go straight through the
 new crossing. -/
 @[simp] theorem crossingComponentCount_insertCrossing :
     (D.insertCrossing p q b).crossingComponentCount = D.crossingComponentCount := by

@@ -13,6 +13,9 @@ import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.PerfectPairing.Basis
 import TauCeti.LinearAlgebra.Submodule.Compl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear forms over local rings
@@ -26,25 +29,26 @@ vector has nonunit self-pairing, or two orthogonal vectors with unit self-pairin
 
 ## Main results
 
-* `LinearMap.BilinForm.exists_index_ne_zero_isUnit_apply_of_not_isUnit_diag_of_isUnit_det` finds
-  a unit off-diagonal entry from a nonunit diagonal entry.
-* `LinearMap.BilinForm.IsSymm.exists_mem_maximalIdeal_of_mem_span_pair`: a vector of the span of
-  a pair with unit mutual pairing and one self-pairing in `𝔪`, pairing into `𝔪` with the pair, has
-  coordinates in `𝔪`.
-* `LinearMap.BilinForm.IsSymm.exists_binary_isPerfPair_isCompl_orthogonal_of_dual_apply_eq_one`
+* {forward}`LinearMap.BilinForm.exists_index_ne_zero_isUnit_apply_of_not_isUnit_diag_of_isUnit_det`
+  finds a unit off-diagonal entry from a nonunit diagonal entry.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_mem_maximalIdeal_of_mem_span_pair`: a vector of the
+  span of a pair with unit mutual pairing and one self-pairing in $`\mathfrak{m}`, pairing into
+  $`\mathfrak{m}` with the pair, has coordinates in $`\mathfrak{m}`.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_binary_isPerfPair_isCompl_orthogonal_of_dual_apply_eq_one`
   splits a binary perfect summand from a perfect pairing, given a vector with nonunit self-pairing
   and a functional taking it to one.
-* `LinearMap.BilinForm.IsSymm.exists_binary_isPerfPair_isCompl_orthogonal` splits a perfect binary
-  summand from a symmetric perfect pairing of rank at least two.
-* `LinearMap.BilinForm.IsSymm.exists_basis_orthogonal` splits off the span of a family with unit
-  Gram determinant, with a basis of the complement and the resulting factorization of the Gram
+* {forward}`LinearMap.BilinForm.IsSymm.exists_binary_isPerfPair_isCompl_orthogonal` splits a perfect
+  binary summand from a symmetric perfect pairing of rank at least two.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_basis_orthogonal` splits off the span of a family with
+  unit Gram determinant, with a basis of the complement and the resulting factorization of the Gram
   determinant.
-* `LinearMap.BilinForm.IsSymm.exists_basis_orthogonal_span_singleton_isUnit_det`: in particular,
-  the orthogonal complement of a vector with unit self-pairing in a unimodular form is unimodular.
-* `LinearMap.BilinForm.IsSymm.equivalent_of_equivalent_restrict_orthogonal` recombines two such
-  splittings with the same Gram matrix into an isometry.
-* `LinearMap.BilinForm.IsSymm.exists_orthogonal_isUnit_det_of_isModular`: in a modular form, a
-  block whose Gram matrix has unit determinant up to the modularity factor has an orthogonal
+* {forward}`LinearMap.BilinForm.IsSymm.exists_basis_orthogonal_span_singleton_isUnit_det`: in
+  particular, the orthogonal complement of a vector with unit self-pairing in a unimodular form is
+  unimodular.
+* {forward}`LinearMap.BilinForm.IsSymm.equivalent_of_equivalent_restrict_orthogonal` recombines two
+  such splittings with the same Gram matrix into an isometry.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_orthogonal_isUnit_det_of_isModular`: in a modular
+  form, a block whose Gram matrix has unit determinant up to the modularity factor has an orthogonal
   complementary family of the same kind.
 -/
 
@@ -60,9 +64,10 @@ section Blocks
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   {B : BilinForm R M} {C : BilinForm R N}
 
-/-- **Recombining blocks.** If families `v` in `M` and `v'` in `N` have the same Gram matrix `G` of
-unit determinant, and the restrictions of `B` and `C` to the orthogonal complements of their
-spans are isometric, then `B` and `C` are isometric. -/
+/-- *Recombining blocks.* If families {lean}`v` in {lean}`M` and {lean}`v'` in {lean}`N` have the
+same Gram matrix {lean}`G` of unit determinant, and the restrictions of {lean}`B` and {lean}`C` to
+the orthogonal complements of their spans are isometric, then {lean}`B` and {lean}`C` are isometric.
+-/
 theorem IsSymm.equivalent_of_equivalent_restrict_orthogonal {ι : Type*} [Fintype ι]
     [DecidableEq ι] (hB : B.IsSymm) (hC : C.IsSymm) {v : ι → M} {v' : ι → N}
     {G : Matrix ι ι R} (hG : ∀ i j, B (v i) (v j) = G i j) (hG' : ∀ i j, C (v' i) (v' j) = G i j)
@@ -118,10 +123,10 @@ theorem IsSymm.equivalent_of_equivalent_restrict_orthogonal {ι : Type*} [Fintyp
 
 variable [IsLocalRing R]
 
-/-- **Splitting off a block.** If the Gram matrix `G` of a family `v` of `k` vectors has unit
-determinant, the span `S` of `v` is complementary to its orthogonal complement `T`. If `M` has a
-basis of size `m + k`, then `T` has a basis `t` of size `m`, and the Gram determinant of `B` is
-`w ^ 2 * det G * det (B|_T)` for a unit `w`. -/
+/-- *Splitting off a block.* If the Gram matrix {lean}`G` of a family {lean}`v` of {lean}`k` vectors
+has unit determinant, the span $`S` of {lean}`v` is complementary to its orthogonal complement $`T`.
+If {lean}`M` has a basis of size $`m + k`, then $`T` has a basis $`t` of size {lean}`m`, and the
+Gram determinant of {lean}`B` is $`w^2 \cdot \det G \cdot \det (B|_T)` for a unit $`w`. -/
 theorem IsSymm.exists_basis_orthogonal (hB : B.IsSymm) {m k : ℕ}
     (b : Basis (Fin (m + k)) R M) {v : Fin k → M} {G : Matrix (Fin k) (Fin k) R}
     (hG : ∀ i j, B (v i) (v j) = G i j) (hdet : IsUnit G.det) :
@@ -168,9 +173,9 @@ theorem IsSymm.exists_basis_orthogonal (hB : B.IsSymm) {m k : ℕ}
   rw [← det_toMatrix_reindex b e.symm, det_toMatrix_eq_det_sq_mul_det c, hblock,
     Matrix.det_fromBlocks_zero₂₁]
 
-/-- The orthogonal complement of a vector `x` with unit self-pairing, for a symmetric form whose
-Gram determinant in a basis of size `n + 1` is a unit, has a basis of size `n` in which the Gram
-determinant of the restricted form is a unit. -/
+/-- The orthogonal complement of a vector {lean}`x` with unit self-pairing, for a symmetric form
+whose Gram determinant in a basis of size $`n + 1` is a unit, has a basis of size {lean}`n` in which
+the Gram determinant of the restricted form is a unit. -/
 theorem IsSymm.exists_basis_orthogonal_span_singleton_isUnit_det (hB : B.IsSymm) {n : ℕ}
     (b : Basis (Fin (n + 1)) R M) (hdet : IsUnit (B.toMatrix b).det) {x : M}
     (hx : IsUnit (B x x)) :
@@ -188,10 +193,11 @@ theorem IsSymm.exists_basis_orthogonal_span_singleton_isUnit_det (hB : B.IsSymm)
   have hvspan : Submodule.span R (Set.range v) = R ∙ x := by simp [v]
   exact hvspan ▸ ⟨t, hTdet⟩
 
-/-- **The complement of a block in a modular form.** Let `B` be an `a`-modular symmetric form on a
-finite free module over a local ring, with `a` a non-zero-divisor, and let `v` be a family whose
-Gram matrix is `a * A` with `A` of unit determinant. Then `v` together with a family `t` orthogonal
-to it spans the module, and the Gram matrix of `t` is `a * G` with `G` of unit determinant. -/
+/-- *The complement of a block in a modular form.* Let {lean}`B` be an {lean}`a`-modular symmetric
+form on a finite free module over a local ring, with {lean}`a` a non-zero-divisor, and let {lean}`v`
+be a family whose Gram matrix is $`a \cdot A` with {lean}`A` of unit determinant. Then {lean}`v`
+together with a family $`t` orthogonal to it spans the module, and the Gram matrix of $`t` is
+$`a \cdot G` with $`G` of unit determinant. -/
 theorem IsSymm.exists_orthogonal_isUnit_det_of_isModular [Module.Free R M] [Module.Finite R M]
     (hB : B.IsSymm) {a : R} (ha : a ∈ nonZeroDivisors R) (hmod : B.IsModular a) {k : ℕ}
     {v : Fin k → M} {A : Matrix (Fin k) (Fin k) R} (hA : ∀ i j, B (v i) (v j) = a * A i j)
@@ -244,8 +250,8 @@ theorem exists_index_ne_zero_isUnit_apply_of_not_isUnit_diag_of_isUnit_det
     exact hdiag hu
   exact ⟨j, hj0, hu⟩
 
-/-- In a symmetric form over a local ring where `2` is not a unit, two vectors have a unit Gram
-determinant if their mutual pairing is a unit and one self-pairing is divisible by `2`. -/
+/-- In a symmetric form over a local ring where $`2` is not a unit, two vectors have a unit Gram
+determinant if their mutual pairing is a unit and one self-pairing is divisible by $`2`. -/
 theorem IsSymm.isUnit_pairGramDet_of_dvd_apply_self (hB : B.IsSymm) {x y : M}
     (hxx2 : (2 : R) ∣ B x x) (h2 : ¬ IsUnit (2 : R))
     (hxy : IsUnit (B x y)) :
@@ -268,9 +274,9 @@ theorem IsSymm.isUnit_pairGramDet_of_dvd_apply_self (hB : B.IsSymm) {x y : M}
   simpa [Matrix.det_fin_two] using hunit
 
 variable {B} in
-/-- In a symmetric form over a local ring, let `e, f` have unit mutual pairing and `f` a
-self-pairing in the maximal ideal. A vector `s` of their span pairing into the maximal ideal with
-both `e` and `f` has both coordinates in the maximal ideal. -/
+/-- In a symmetric form over a local ring, let $`e, f` have unit mutual pairing and {lean}`f` a
+self-pairing in the maximal ideal. A vector {lean}`s` of their span pairing into the maximal ideal
+with both {lean}`e` and {lean}`f` has both coordinates in the maximal ideal. -/
 theorem IsSymm.exists_mem_maximalIdeal_of_mem_span_pair (hB : B.IsSymm) {e f : M}
     (h₁ : IsUnit (B e f)) (hf : B f f ∈ IsLocalRing.maximalIdeal R) {s : M}
     (hs : s ∈ Submodule.span R {e, f}) (hse : B s e ∈ IsLocalRing.maximalIdeal R)
@@ -310,10 +316,10 @@ theorem IsSymm.exists_binary_isPerfPair_isCompl_orthogonal_of_dual_apply_eq_one
     B.isCompl_orthogonal_of_restrict_bijective _ (hB.restrict _)
       (LinearMap.IsPerfPair.bijective_left _)⟩
 
-/-- **Symmetric perfect pairings split off a perfect binary summand.** Over a local ring, a
+/-- *Symmetric perfect pairings split off a perfect binary summand.* Over a local ring, a
 symmetric perfect pairing on a finite free module of rank at least two has a rank-two submodule
 which carries a perfect restriction of the form and is complementary to its orthogonal
-complement. Neither evenness nor any condition on `2` is needed. -/
+complement. Neither evenness nor any condition on $`2` is needed. -/
 theorem IsSymm.exists_binary_isPerfPair_isCompl_orthogonal [Module.Free R M] [Module.Finite R M]
     [B.IsPerfPair] (hB : B.IsSymm) (hrank : 2 ≤ finrank R M) :
     ∃ S : Submodule R M,

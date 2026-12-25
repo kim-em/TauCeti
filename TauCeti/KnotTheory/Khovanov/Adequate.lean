@@ -9,45 +9,49 @@ public import TauCeti.Algebra.Homology.HomologicalComplex.ZeroDifferential
 public import TauCeti.KnotTheory.Khovanov.Homology
 public import TauCeti.KnotTheory.Khovanov.Resolution.Support
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Adequate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Khovanov homology of adequate diagrams in the extreme degrees
 
-Let `D` be a planar diagram with `n` crossings, whose all-A and all-B smoothings have `kA` and
-`kB` circles. The Khovanov complex has quantum support in `[-kA, n + kB]`
-(`TauCeti.PDCode.isZero_khovanovBracket_X_of_quantum_notMem_Icc`). In cochain height `0` the only
-state is the all-A state, and its only labelling of quantum degree `-kA` labels every circle by
-`X`; in height `n` the only state is the all-B state, and its only labelling of quantum degree
-`n + kB` labels every circle by `1`.
+Let $`D` be a planar diagram with $`n` crossings, whose all-A and all-B smoothings have $`k_A` and
+$`k_B` circles. The Khovanov complex has quantum support in $`[-k_A, n + k_B]`
+({name}`TauCeti.PDCode.isZero_khovanovBracket_X_of_quantum_notMem_Icc`). In cochain height $`0` the
+only state is the all-A state, and its only labelling of quantum degree $`-k_A` labels every circle
+by $`X`; in height $`n` the only state is the all-B state, and its only labelling of quantum degree
+$`n + k_B` labels every circle by $`1`.
 
-If `D` is A-adequate, every state adjacent to the all-A state has `kA - 1` circles, so no
-enhanced state of height `1` reaches quantum degree `-kA`. Nothing lies below height `0`, so the
-single all-`X` generator survives in homology: `H⁰` of the bracket in quantum degree `-kA` is free
-of rank one. Dually, if `D` is B-adequate, no
-enhanced state of height `n - 1` reaches quantum degree `n + kB`, and the all-`1` generator of the
-all-B state spans `Hⁿ` in that quantum degree.
+If $`D` is A-adequate, every state adjacent to the all-A state has $`k_A - 1` circles, so no
+enhanced state of height $`1` reaches quantum degree $`-k_A`. Nothing lies below height $`0`, so the
+single all-$`X` generator survives in homology: $`H^0` of the bracket in quantum degree $`-k_A` is
+free of rank one. Dually, if $`D` is B-adequate, no enhanced state of height $`n - 1` reaches
+quantum degree $`n + k_B`, and the all-$`1` generator of the all-B state spans $`H^n` in that
+quantum degree.
 
-After normalization these are the bidegrees `(-n₋, n₊ - 2n₋ - kA)` and
-`(n₊, n₊ - 2n₋ + n + kB)`, the two extreme cochain degrees `-n₋` and `n₊` of the normalized
+After normalization these are the bidegrees $`(-n_-, n_+ - 2n_- - k_A)` and
+$`(n_+, n_+ - 2n_- + n + k_B)`, the two extreme cochain degrees $`-n_-` and $`n_+` of the normalized
 complex. So the Khovanov homology of an adequate diagram is nonzero in both extreme cochain
 degrees; this is the input to the crossing-number bound for adequate diagrams.
 
 ## Main results
 
-* `TauCeti.PDCode.khovanovBracketHomologyAllAIso`,
-  `TauCeti.PDCode.khovanovBracketHomologyAllBIso`: the bracket homology of an A-adequate
-  (B-adequate) diagram in its lowest (highest) quantum degree and extreme height is `R`.
-* `TauCeti.OrientedPDCode.khovanovHomologyAllAIso`,
-  `TauCeti.OrientedPDCode.khovanovHomologyAllBIso`: the normalized versions,
-  `Kh^{-n₋, n₊ - 2n₋ - kA}(D; R) ≅ R` and `Kh^{n₊, n₊ - 2n₋ + n + kB}(D; R) ≅ R`.
-* `TauCeti.OrientedPDCode.not_isZero_khovanovHomology_of_isAAdequate`,
-  `TauCeti.OrientedPDCode.not_isZero_khovanovHomology_of_isBAdequate`: over a nontrivial ring
-  these groups are nonzero.
+* {forward}`TauCeti.PDCode.khovanovBracketHomologyAllAIso`,
+  {forward}`TauCeti.PDCode.khovanovBracketHomologyAllBIso`: the bracket homology of an A-adequate
+  (B-adequate) diagram in its lowest (highest) quantum degree and extreme height is $`R`.
+* {forward}`TauCeti.OrientedPDCode.khovanovHomologyAllAIso`,
+  {forward}`TauCeti.OrientedPDCode.khovanovHomologyAllBIso`: the normalized versions,
+  $`\operatorname{Kh}^{-n_-, n_+ - 2n_- - k_A}(D; R) \cong R` and
+  $`\operatorname{Kh}^{n_+, n_+ - 2n_- + n + k_B}(D; R) \cong R`.
+* {forward}`TauCeti.OrientedPDCode.not_isZero_khovanovHomology_of_isAAdequate`,
+  {forward}`TauCeti.OrientedPDCode.not_isZero_khovanovHomology_of_isBAdequate`: over a nontrivial
+  ring these groups are nonzero.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §7.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §7.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §2.2.
 -/
 
@@ -65,8 +69,8 @@ universe u
 
 variable {n : ℕ} {D : PDCode n} (hD : D.IsPlanar) (R : Type u) [CommRing R]
 
-/-- **No enhanced state of height `1` reaches the lowest quantum degree** of an A-adequate
-diagram: the bracket vanishes in height `1` and quantum degree `-kA`. -/
+/-- *No enhanced state of height $`1` reaches the lowest quantum degree* of an A-adequate
+diagram: the bracket vanishes in height $`1` and quantum degree $`-k_A`. -/
 theorem IsAAdequate.isZero_khovanovBracket_X_one (hA : D.IsAAdequate) :
     IsZero ((D.khovanovBracket hD R (-(D.stateLoopCount (cubeState ∅) : ℤ))).X 1) := by
   rw [khovanovBracket_apply, Functor.isZero_cubeComplex_X_iff]
@@ -83,8 +87,8 @@ theorem IsAAdequate.isZero_khovanovBracket_X_one (hA : D.IsAAdequate) :
   rw [card_singleton] at hl
   omega
 
-/-- **No enhanced state of height `n - 1` reaches the highest quantum degree** of a B-adequate
-diagram: the bracket vanishes in height `n - 1` and quantum degree `n + kB`. -/
+/-- *No enhanced state of height $`n - 1` reaches the highest quantum degree* of a B-adequate
+diagram: the bracket vanishes in height $`n - 1` and quantum degree $`n + k_B`. -/
 theorem IsBAdequate.isZero_khovanovBracket_X_sub_one (hB : D.IsBAdequate) :
     IsZero ((D.khovanovBracket hD R (n + D.stateLoopCount (cubeState univ))).X (n - 1)) := by
   rw [khovanovBracket_apply, Functor.isZero_cubeComplex_X_iff]
@@ -105,8 +109,9 @@ theorem IsBAdequate.isZero_khovanovBracket_X_sub_one (hB : D.IsBAdequate) :
   rw [card_resolvedCircle, abs_le] at hlabel
   omega
 
-/-- **The lowest quantum degree of an A-adequate diagram**: its bracket homology in height `0` and
-quantum degree `-kA` is `R`, spanned by the all-A state labelled `X` on every circle. -/
+/-- *The lowest quantum degree of an A-adequate diagram*: its bracket homology in height $`0` and
+quantum degree $`-k_A` is {lean}`R`, spanned by the all-A state labelled {name}`X` on every circle.
+-/
 def khovanovBracketHomologyAllAIso (hA : D.IsAAdequate) :
     (D.khovanovBracket hD R (-(D.stateLoopCount (cubeState ∅) : ℤ))).homology 0 ≅
       ModuleCat.of R R :=
@@ -124,8 +129,8 @@ def khovanovBracketHomologyAllAIso (hA : D.IsAAdequate) :
       rw [card_empty, Nat.cast_zero, sub_zero, ← card_resolvedCircle,
         Khovanov.labelingQuantumDegree_eq_neg_card_iff]).toModuleIso
 
-/-- The identification of the lowest-degree bracket homology of an A-adequate diagram with `R`
-reads off the coefficient of a cocycle along the all-A state labelled `X` on every circle. -/
+/-- The identification of the lowest-degree bracket homology of an A-adequate diagram with {lean}`R`
+reads off the coefficient of a cocycle along the all-A state labelled {name}`X` on every circle. -/
 @[reassoc (attr := simp)]
 theorem homologyπ_khovanovBracketHomologyAllAIso_hom (hA : D.IsAAdequate) :
     (D.khovanovBracket hD R (-(D.stateLoopCount (cubeState ∅) : ℤ))).homologyπ 0 ≫
@@ -143,8 +148,10 @@ theorem homologyπ_khovanovBracketHomologyAllAIso_hom (hA : D.IsAAdequate) :
       LinearEquiv.coe_toLinearMap,
     Khovanov.circlePieceEquivOfUnique_apply, Module.Basis.coord_apply, Submodule.subtype_apply]
 
-/-- **The highest quantum degree of a B-adequate diagram**: its bracket homology in height `n` and
-quantum degree `n + kB` is `R`, spanned by the all-B state labelled `1` on every circle. -/
+/-- *The highest quantum degree of a B-adequate diagram*: its bracket homology in height {lean}`n`
+and quantum degree $`n + k_B` is {lean}`R`, spanned by the all-B state labelled $`1` on every
+circle.
+-/
 def khovanovBracketHomologyAllBIso (hB : D.IsBAdequate) :
     (D.khovanovBracket hD R (n + D.stateLoopCount (cubeState univ))).homology n ≅
       ModuleCat.of R R :=
@@ -164,8 +171,8 @@ def khovanovBracketHomologyAllBIso (hB : D.IsBAdequate) :
       rw [card_univ, Fintype.card_fin, add_sub_cancel_left, ← card_resolvedCircle,
         Khovanov.labelingQuantumDegree_eq_card_iff]).toModuleIso
 
-/-- The identification of the highest-degree bracket homology of a B-adequate diagram with `R`
-reads off the coefficient of a cocycle along the all-B state labelled `1` on every circle. -/
+/-- The identification of the highest-degree bracket homology of a B-adequate diagram with {lean}`R`
+reads off the coefficient of a cocycle along the all-B state labelled $`1` on every circle. -/
 @[reassoc (attr := simp)]
 theorem homologyπ_khovanovBracketHomologyAllBIso_hom (hB : D.IsBAdequate) :
     (D.khovanovBracket hD R (n + D.stateLoopCount (cubeState univ))).homologyπ n ≫
@@ -193,8 +200,10 @@ universe u
 
 variable {n : ℕ} (D : OrientedPDCode n) (hD : D.toPDCode.IsPlanar) (R : Type u) [CommRing R]
 
-/-- **Khovanov homology of an A-adequate diagram in its lowest cochain degree**: in bidegree
-`(-n₋, n₊ - 2n₋ - kA)`, where `kA` is the number of circles of the all-A smoothing, it is `R`. -/
+/-- *Khovanov homology of an A-adequate diagram in its lowest cochain degree*: in bidegree
+$`(-n_-, n_+ - 2n_- - k_A)`, where $`k_A` is the number of circles of the all-A smoothing, it is
+{lean}`R`.
+-/
 def khovanovHomologyAllAIso (hA : D.toPDCode.IsAAdequate) :
     D.khovanovHomology hD R (-D.negativeCrossingCount)
         (D.positiveCrossingCount - 2 * D.negativeCrossingCount -
@@ -206,9 +215,9 @@ def khovanovHomologyAllAIso (hA : D.toPDCode.IsAAdequate) :
     eqToIso (by rw [PDCode.khovanovBracket_apply]) ≪≫
     PDCode.khovanovBracketHomologyAllAIso hD R hA
 
-/-- **Khovanov homology of a B-adequate diagram in its highest cochain degree**: in bidegree
-`(n₊, n₊ - 2n₋ + n + kB)`, where `kB` is the number of circles of the all-B smoothing, it is
-`R`. -/
+/-- *Khovanov homology of a B-adequate diagram in its highest cochain degree*: in bidegree
+$`(n_+, n_+ - 2n_- + n + k_B)`, where $`k_B` is the number of circles of the all-B smoothing, it is
+{lean}`R`. -/
 def khovanovHomologyAllBIso (hB : D.toPDCode.IsBAdequate) :
     D.khovanovHomology hD R D.positiveCrossingCount
         (D.positiveCrossingCount - 2 * D.negativeCrossingCount + n +
@@ -220,8 +229,8 @@ def khovanovHomologyAllBIso (hB : D.toPDCode.IsBAdequate) :
     eqToIso (by rw [PDCode.khovanovBracket_apply]) ≪≫
     PDCode.khovanovBracketHomologyAllBIso hD R hB
 
-/-- **The Khovanov homology of an A-adequate diagram is nonzero in its lowest cochain degree**
-`-n₋`, over every nontrivial coefficient ring. -/
+/-- *The Khovanov homology of an A-adequate diagram is nonzero in its lowest cochain degree*
+$`-n_-`, over every nontrivial coefficient ring. -/
 theorem not_isZero_khovanovHomology_of_isAAdequate [Nontrivial R]
     (hA : D.toPDCode.IsAAdequate) :
     ¬ IsZero (D.khovanovHomology hD R (-D.negativeCrossingCount)
@@ -230,8 +239,8 @@ theorem not_isZero_khovanovHomology_of_isAAdequate [Nontrivial R]
   not_subsingleton R (ModuleCat.isZero_of_iff_subsingleton.1
     (h.of_iso (D.khovanovHomologyAllAIso hD R hA).symm))
 
-/-- **The Khovanov homology of a B-adequate diagram is nonzero in its highest cochain degree**
-`n₊`, over every nontrivial coefficient ring. -/
+/-- *The Khovanov homology of a B-adequate diagram is nonzero in its highest cochain degree*
+$`n_+`, over every nontrivial coefficient ring. -/
 theorem not_isZero_khovanovHomology_of_isBAdequate [Nontrivial R]
     (hB : D.toPDCode.IsBAdequate) :
     ¬ IsZero (D.khovanovHomology hD R D.positiveCrossingCount

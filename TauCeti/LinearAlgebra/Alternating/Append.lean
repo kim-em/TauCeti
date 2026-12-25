@@ -10,37 +10,42 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import TauCeti.GroupTheory.Perm.Inversion
 import TauCeti.LinearAlgebra.Alternating.LinearDependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchanging two blocks of arguments of an alternating map
 
-An alternating map `f` in `a + b + (c + d)` arguments is evaluated on the concatenation
-`(x, y, z, w)` of four families of lengths `a`, `b`, `c` and `d`. Exchanging the two middle
-blocks `y` and `z` permutes the arguments by a block swap, which has `b * c` inversions; hence
-`f (x, z, y, w) = (-1) ^ (b * c) • f (x, y, z, w)`
-(`AlternatingMap.map_append_append_comm`). Iterating this exchange on six concatenated blocks
-`(x₁, y₁, x₂, y₂, x₃, y₃)` gives `AlternatingMap.map_append_append_append_comm`. These are the
-Koszul sign rules for reordering blocks of vectors in a determinant, as in the multiplicativity of
-the torsion of chain complexes.
+An alternating map $`f` in $`a + b + (c + d)` arguments is evaluated on the concatenation
+$`(x, y, z, w)` of four families of lengths $`a`, $`b`, $`c` and $`d`. Exchanging the two middle
+blocks $`y` and $`z` permutes the arguments by a block swap, which has $`b \cdot c` inversions;
+hence $`f (x, z, y, w) = (-1)^{b \cdot c} \cdot f (x, y, z, w)`
+({forward}`AlternatingMap.map_append_append_comm`). Iterating this exchange on six concatenated
+blocks $`(x_1, y_1, x_2, y_2, x_3, y_3)` gives
+{forward}`AlternatingMap.map_append_append_append_comm`. These are the Koszul sign rules for
+reordering blocks of vectors in a determinant, as in the multiplicativity of the torsion of chain
+complexes.
 
-Exchanging the two blocks of a concatenation `(x, y)` of families of lengths `a` and `b` is a
-block swap with `a * b` inversions, so `f (y, x) = (-1) ^ (a * b) • f (x, y)`
-(`AlternatingMap.map_append_comm`).
-Reversing the order of three blocks `(x, y, z)` of lengths `a`, `b` and `c` exchanges every pair of
-blocks once, so `f (z, y, x) = (-1) ^ (a * b + a * c + b * c) • f (x, y, z)`
-(`AlternatingMap.map_append_append_rev`).
+Exchanging the two blocks of a concatenation $`(x, y)` of families of lengths $`a` and $`b` is a
+block swap with $`a \cdot b` inversions, so $`f (y, x) = (-1)^{a \cdot b} \cdot f (x, y)`
+({forward}`AlternatingMap.map_append_comm`). Reversing the order of three blocks $`(x, y, z)` of
+lengths $`a`, $`b` and $`c` exchanges every pair of blocks once, so
+$`f (z, y, x) = (-1)^{a \cdot b + a \cdot c + b \cdot c} \cdot f (x, y, z)`
+({forward}`AlternatingMap.map_append_append_rev`).
 
-Similarly, multiplying each vector `y l` of the last block of a concatenation `(x, y)` of families
-of lengths `a` and `b` by a scalar `r l` multiplies the value of an alternating map by `∏ l, r l`
-(`AlternatingMap.map_append_smul_pi`), and so multiplying the whole block by `r` multiplies it by
-`r ^ b` (`AlternatingMap.map_append_smul`); for `r = -1` this is the sign `(-1) ^ b` of the
-negated differential of a shifted chain complex (`AlternatingMap.map_append_neg`).
+Similarly, multiplying each vector $`y(l)` of the last block of a concatenation $`(x, y)` of
+families of lengths $`a` and $`b` by a scalar $`r(l)` multiplies the value of an alternating map by
+$`\prod_l r(l)` ({forward}`AlternatingMap.map_append_smul_pi`), and so multiplying the whole block
+by $`r` multiplies it by $`r^b` ({forward}`AlternatingMap.map_append_smul`); for $`r = -1` this is
+the sign $`(-1)^b` of the negated differential of a shifted chain complex
+({forward}`AlternatingMap.map_append_neg`).
 
-Finally, since an alternating map vanishes when one argument is replaced by a linear combination
-of the others (`AlternatingMap.map_update_eq_zero_of_mem_span`), adding to the first block `x` of a
-concatenation `(x, y)` a family `w` of linear combinations of the second block `y` does not change
-its value: `f (x + w, y) = f (x, y)` (`AlternatingMap.map_append_add_of_mem_span`). This is the
-invariance of a determinant with a block triangular matrix under the off-diagonal block.
+Finally, since an alternating map vanishes when one argument is replaced by a linear combination of
+the others ({name}`AlternatingMap.map_update_eq_zero_of_mem_span`), adding to the first block $`x`
+of a concatenation $`(x, y)` a family $`w` of linear combinations of the second block $`y` does not
+change its value: $`f(x + w, y) = f(x, y)` ({forward}`AlternatingMap.map_append_add_of_mem_span`).
+This is the invariance of a determinant with a block triangular matrix under the off-diagonal block.
 -/
 
 public section
@@ -50,8 +55,9 @@ namespace AlternatingMap
 variable {R M N : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommGroup N] [Module R N]
   {a b c d : ℕ}
 
-/-- Exchanging the two middle blocks of arguments, of lengths `b` and `c`, of an alternating map
-evaluated on a concatenation of four families multiplies its value by `(-1) ^ (b * c)`. -/
+/-- Exchanging the two middle blocks of arguments, of lengths {lean}`b` and {lean}`c`, of an
+alternating map evaluated on a concatenation of four families multiplies its value by
+$`(-1)^{b \cdot c}`. -/
 theorem map_append_append_comm (f : M [⋀^Fin (a + b + (c + d))]→ₗ[R] N) (x : Fin a → M)
     (y : Fin b → M) (z : Fin c → M) (w : Fin d → M) :
     f (Fin.append (Fin.append x z) (Fin.append y w) ∘ Fin.cast (by omega)) =
@@ -108,8 +114,8 @@ theorem map_append_append_comm (f : M [⋀^Fin (a + b + (c + d))]→ₗ[R] N) (x
     | right q => induction q using Fin.addCases <;> simp only [Function.comp_apply, h₃, h₄] <;> simp
   rw [← hv, f.map_perm, hsign]
 
-/-- Exchanging the two blocks of arguments, of lengths `a` and `b`, of an alternating map
-evaluated on a concatenation of two families multiplies its value by `(-1) ^ (a * b)`. -/
+/-- Exchanging the two blocks of arguments, of lengths {lean}`a` and {lean}`b`, of an alternating
+map evaluated on a concatenation of two families multiplies its value by $`(-1)^{a \cdot b}`. -/
 theorem map_append_comm (f : M [⋀^Fin (a + b)]→ₗ[R] N) (x : Fin a → M) (y : Fin b → M) :
     f (Fin.append y x ∘ Fin.cast (add_comm a b)) = (-1 : ℤˣ) ^ (a * b) • f (Fin.append x y) := by
   -- The block swap `σ` of `Fin (a + b)` carries the arguments `(y, x)` to `(x, y)`.
@@ -123,9 +129,10 @@ theorem map_append_comm (f : M [⋀^Fin (a + b)]→ₗ[R] N) (x : Fin a → M) (
     induction j using Fin.addCases <;> simp [σ, finAddFlip_apply_castAdd, finAddFlip_apply_natAdd]
   rw [← hv, f.map_perm, hsign]
 
-/-- Reordering six concatenated blocks `(x₁, y₁, x₂, y₂, x₃, y₃)` of lengths `a₁`, `b₁`, `a₂`,
-`b₂`, `a₃` and `b₃` into `(x₁, x₂, x₃, y₁, y₂, y₃)` inside an alternating map multiplies its value
-by `(-1) ^ (b₁ * a₂ + (b₁ + b₂) * a₃)`: first `x₂` crosses `y₁`, then `x₃` crosses `(y₁, y₂)`. -/
+/-- Reordering six concatenated blocks $`(x_1, y_1, x_2, y_2, x_3, y_3)` of lengths {lean}`a₁`,
+{lean}`b₁`, {lean}`a₂`, {lean}`b₂`, {lean}`a₃` and {lean}`b₃` into $`(x_1, x_2, x_3, y_1, y_2, y_3)`
+inside an alternating map multiplies its value by $`(-1)^{b_1 \cdot a_2 + (b_1 + b_2) \cdot a_3}`:
+first {lean}`x₂` crosses {lean}`y₁`, then {lean}`x₃` crosses $`(y_1, y_2)`. -/
 theorem map_append_append_append_comm {a₁ a₂ a₃ b₁ b₂ b₃ : ℕ}
     (f : M [⋀^Fin (a₁ + a₂ + a₃ + (b₁ + b₂ + b₃))]→ₗ[R] N)
     (x₁ : Fin a₁ → M) (x₂ : Fin a₂ → M) (x₃ : Fin a₃ → M)
@@ -153,9 +160,9 @@ theorem map_append_append_append_comm {a₁ a₂ a₃ b₁ b₂ b₃ : ℕ}
   rw [h₁, hsw₁, h₂, f.map_append_append_comm (Fin.append x₁ x₂) x₃ (Fin.append y₁ y₂) y₃,
     smul_smul, ← pow_add, mul_comm a₂, mul_comm a₃]
 
-/-- Reversing the order of three concatenated blocks of arguments `(x, y, z)`, of lengths `a`, `b`
-and `c`, of an alternating map multiplies its value by `(-1) ^ (a * b + a * c + b * c)`: each pair
-of blocks is exchanged once. -/
+/-- Reversing the order of three concatenated blocks of arguments $`(x, y, z)`, of lengths
+{lean}`a`, {lean}`b` and {lean}`c`, of an alternating map multiplies its value by
+$`(-1)^{a \cdot b + a \cdot c + b \cdot c}`: each pair of blocks is exchanged once. -/
 theorem map_append_append_rev (f : M [⋀^Fin (a + b + c)]→ₗ[R] N) (x : Fin a → M)
     (y : Fin b → M) (z : Fin c → M) :
     f (Fin.append (Fin.append z y) x ∘ Fin.cast (by omega)) =
@@ -179,8 +186,8 @@ theorem map_append_append_rev (f : M [⋀^Fin (a + b + c)]→ₗ[R] N) (x : Fin 
   congr 2
   ring
 
-/-- Multiplying each argument `y l` of the last block of an alternating map evaluated on a
-concatenation of two families by a scalar `r l` multiplies its value by `∏ l, r l`. -/
+/-- Multiplying each argument $`y(l)` of the last block of an alternating map evaluated on a
+concatenation of two families by a scalar $`r(l)` multiplies its value by {lean}`∏ l, r l`. -/
 theorem map_append_smul_pi {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     [AddCommMonoid N] [Module R N] {a b : ℕ} (f : M [⋀^Fin (a + b)]→ₗ[R] N) (x : Fin a → M)
     (r : Fin b → R) (y : Fin b → M) :
@@ -192,15 +199,15 @@ theorem map_append_smul_pi {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [M
   rw [hv, map_smul_univ, Fin.prod_univ_add]
   simp
 
-/-- Multiplying the last block of arguments, of length `b`, of an alternating map evaluated on a
-concatenation of two families by a scalar `r` multiplies its value by `r ^ b`. -/
+/-- Multiplying the last block of arguments, of length {lean}`b`, of an alternating map evaluated on
+a concatenation of two families by a scalar {lean}`r` multiplies its value by $`r^b`. -/
 theorem map_append_smul {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     [AddCommMonoid N] [Module R N] {a b : ℕ} (f : M [⋀^Fin (a + b)]→ₗ[R] N) (x : Fin a → M)
     (r : R) (y : Fin b → M) : f (Fin.append x (r • y)) = r ^ b • f (Fin.append x y) := by
   simpa [Pi.smul_def] using f.map_append_smul_pi x (fun _ ↦ r) y
 
-/-- Negating the last block of arguments, of length `b`, of an alternating map evaluated on a
-concatenation of two families multiplies its value by `(-1) ^ b`. -/
+/-- Negating the last block of arguments, of length {lean}`b`, of an alternating map evaluated on a
+concatenation of two families multiplies its value by $`(-1)^b`. -/
 theorem map_append_neg {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] {a b : ℕ} (f : M [⋀^Fin (a + b)]→ₗ[R] N) (x : Fin a → M)
     (y : Fin b → M) : f (Fin.append x (-y)) = (-1 : R) ^ b • f (Fin.append x y) := by
@@ -211,9 +218,9 @@ section Span
 variable {R M N : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
   [Module R N]
 
-/-- Adding to the first block `x` of arguments of an alternating map, evaluated on a concatenation
-`(x, y)` of two families, a family `w` of linear combinations of the second block `y` does not
-change its value. -/
+/-- Adding to the first block {lean}`x` of arguments of an alternating map, evaluated on a
+concatenation $`(x, y)` of two families, a family {lean}`w` of linear combinations of the second
+block {lean}`y` does not change its value. -/
 theorem map_append_add_of_mem_span {a b : ℕ} (f : M [⋀^Fin (a + b)]→ₗ[R] N) (x w : Fin a → M)
     (y : Fin b → M) (hw : ∀ k, w k ∈ Submodule.span R (Set.range y)) :
     f (Fin.append (x + w) y) = f (Fin.append x y) := by

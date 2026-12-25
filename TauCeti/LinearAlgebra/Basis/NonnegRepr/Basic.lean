@@ -11,25 +11,28 @@ import Mathlib.Algebra.BigOperators.Finsupp.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral bases with nonnegative coordinates in each other
 
-Let `b` and `b'` be two bases of a free `ℤ`-module `M` such that every vector of each basis has
-nonnegative coordinates in the other basis. Then the two bases consist of the same vectors: there
-is an equivalence `e` of their index sets with `b' (e k) = b k`
-(`Module.Basis.exists_equiv_apply_eq_of_repr_nonneg`).
+Let $`b` and $`b'` be two bases of a free $`\mathbb{Z}`-module $`M` such that every vector of each
+basis has nonnegative coordinates in the other basis. Then the two bases consist of the same
+vectors: there is an equivalence $`e` of their index sets with $`b'(e(k)) = b(k)`
+({forward}`Module.Basis.exists_equiv_apply_eq_of_repr_nonneg`).
 
 Equivalently, the change-of-basis matrices are mutually inverse matrices with nonnegative integer
 entries, and such matrices are permutation matrices. The proof reads the coordinates of a vector
-`b' l` in `b'` through `b`: they are `δ_(l l') = ∑ k, c k * d k l'`, where `c k ≥ 0` are the
-coordinates of `b' l` in `b` and `d k l' ≥ 0` those of `b k` in `b'`. The equation for `l' = l`
-singles out one `k₀` with `c k₀ = 1`, and every other `k` with `c k ≠ 0` would have `d k = 0`,
-that is `b k = 0`. So `b' l = b k₀`.
+$`b'(l)` in $`b'` through $`b`: they are $`\delta_{l l'} = \sum_k c(k) \, d(k, l')`, where
+$`c k \ge 0` are the coordinates of $`b'(l)` in $`b` and $`d k l' \ge 0` those of $`b(k)` in $`b'`.
+The equation for $`l' = l` singles out one $`k_0` with $`c k_0 = 1`, and every other $`k` with
+$`c k \ne 0` would have $`d(k) = 0`, that is $`b(k) = 0`. So $`b' l = b k_0`.
 
-Over `ℝ` the conclusion fails, since `b'` may rescale `b` by positive factors. For the simplicial
-cones of a smooth vertex of a Delzant polytope this is the statement that the cone determines its
-primitive inward normals.
+Over $`\mathbb{R}` the conclusion fails, since $`b'` may rescale $`b` by positive factors. For the
+simplicial cones of a smooth vertex of a Delzant polytope this is the statement that the cone
+determines its primitive inward normals.
 -/
 
 public section
@@ -38,8 +41,9 @@ namespace Module.Basis
 
 variable {ι κ M : Type*} [AddCommGroup M]
 
-/-- If every vector of `b` has nonnegative coordinates in `b'` and every vector of `b'` has
-nonnegative coordinates in `b`, then each vector of `b'` is a vector of `b`. -/
+/-- If every vector of {lean}`b` has nonnegative coordinates in {lean}`b'` and every vector of
+{lean}`b'` has nonnegative coordinates in {lean}`b`, then each vector of {lean}`b'` is a vector of
+{lean}`b`. -/
 private theorem exists_apply_eq_of_repr_nonneg [Finite ι] (b : Basis ι ℤ M)
     (b' : Basis κ ℤ M) (h : ∀ l k, 0 ≤ b.repr (b' l) k) (h' : ∀ k l, 0 ≤ b'.repr (b k) l)
     (l : κ) : ∃ k, b' l = b k := by
@@ -88,10 +92,10 @@ private theorem exists_apply_eq_of_repr_nonneg [Finite ι] (b : Basis ι ℤ M)
   rw [hc, Finset.sum_eq_single k₀ (fun k _ hk ↦ by rw [hc0 k hk, zero_smul]) (by simp), hck₀,
     one_smul]
 
-/-- **Integral bases with nonnegative coordinates in each other agree up to reindexing.** If
-every vector of the basis `b` of a `ℤ`-module has nonnegative coordinates in the basis `b'`, and
-every vector of `b'` has nonnegative coordinates in `b`, then there is an equivalence `e` of the
-index sets with `b' (e k) = b k` for every `k`. -/
+/-- *Integral bases with nonnegative coordinates in each other agree up to reindexing.* If every
+vector of the basis {lean}`b` of a $`\mathbb{Z}`-module has nonnegative coordinates in the basis
+{lean}`b'`, and every vector of {lean}`b'` has nonnegative coordinates in {lean}`b`, then there is
+an equivalence $`e` of the index sets with $`b'(e(k)) = b(k)` for every $`k`. -/
 theorem exists_equiv_apply_eq_of_repr_nonneg [Finite ι] [Finite κ] (b : Basis ι ℤ M)
     (b' : Basis κ ℤ M) (h : ∀ l k, 0 ≤ b.repr (b' l) k) (h' : ∀ k l, 0 ≤ b'.repr (b k) l) :
     ∃ e : ι ≃ κ, ∀ k, b' (e k) = b k := by

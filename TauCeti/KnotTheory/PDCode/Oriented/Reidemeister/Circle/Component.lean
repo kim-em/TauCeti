@@ -7,17 +7,22 @@ module
 
 public import TauCeti.KnotTheory.PDCode.Oriented.Component
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Component transport for an isolated first Reidemeister move
 
-`OrientedPDCode.adjoinKinkComponentEquiv` identifies the labelled components of
-`D.adjoinCircle o` with those of `D.adjoinKink o b`. It sends the last crossing-free label
-to the component of the new crossing, preserves the old crossing-free labels, and carries
-each old outgoing half-edge to its inclusion. This remains valid for the empty surrounding
-diagram and for either orientation and either crossing sign.
+{forward (full := TauCeti.OrientedPDCode.adjoinKinkComponentEquiv)}`OrientedPDCode.adjoinKinkComponentEquiv`
+identifies the labelled components of
+{forward_lean (ns := TauCeti)}`(D : OrientedPDCode n).adjoinCircle o` with those of
+{forward_lean (ns := TauCeti)}`(D : OrientedPDCode n).adjoinKink o b`. It sends the last
+crossing-free label to the component of the new crossing, preserves the old crossing-free labels,
+and carries each old outgoing half-edge to its inclusion. This remains valid for the empty
+surrounding diagram and for either orientation and either crossing sign.
 
-The label convention matters: the added circle has label `Fin.last`, even if other circles
+The label convention matters: the added circle has label {name}`Fin.last`, even if other circles
 have the same orientation. The transport is a bijection of actual traversal classes, not
 merely an equality of component counts. Its inverse collapses the new crossing-bearing
 component back to that particular label. These bijections allow a marked component to be
@@ -185,8 +190,8 @@ private theorem adjoinKinkComponentEquiv_symm_apply (c : (D.adjoinKink o b).Comp
   rw [← Equiv.eq_symm_apply, adjoinKinkComponentEquiv_symm_apply]
   exact (collapseKinkComponent_old D o b ⟨x.val, by simpa using x.property⟩).symm
 
-/-- The added-circle label goes to the new crossing's component, represented by slot `1`
-when `o = true` and slot `0` otherwise. These slots are always outgoing. -/
+/-- The added-circle label goes to the new crossing's component, represented by slot $`1`
+when {lean}`o = true` and slot $`0` otherwise. These slots are always outgoing. -/
 @[simp] theorem adjoinKinkComponentEquiv_last :
     D.adjoinKinkComponentEquiv o b
         (Sum.inr (Fin.cast (by simp) (Fin.last D.crossinglessComponentCount))) =

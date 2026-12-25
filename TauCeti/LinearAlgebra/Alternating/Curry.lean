@@ -6,32 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Currying and uncurrying alternating maps
 
-Mathlib's `AlternatingMap.curryLeft` turns an alternating map `f` in `n + 2` arguments into a
-linear family `x ↦ f.curryLeft x` of alternating maps in `n + 1` arguments, and every member of
-that family vanishes once its first argument is `x` again (`AlternatingMap.curryLeft_same`). This
-file constructs the inverse: a linear family `g` of alternating maps with `(g x).curryLeft x = 0`
-for every `x` assembles into the alternating map `AlternatingMap.uncurryLeft g hg` with
-`uncurryLeft g hg v = g (v 0) (Fin.tail v)`.
+Mathlib's {name}`AlternatingMap.curryLeft` turns an alternating map $`f` in $`n + 2` arguments into
+a linear family $`x \mapsto \operatorname{curryLeft}(f)(x)` of alternating maps in $`n + 1`
+arguments, and every member of that family vanishes once its first argument is $`x` again
+({name}`AlternatingMap.curryLeft_same`). This file constructs the inverse: a linear family $`g` of
+alternating maps with $`\operatorname{curryLeft}(g(x))(x) = 0` for every $`x` assembles into the
+alternating map {forward}`AlternatingMap.uncurryLeft` applied to $`g` and $`hg` with
+$`\operatorname{uncurryLeft}(g, hg)(v) = g(v_0)(\operatorname{tail}(v))`, where
+$`\operatorname{tail}(v)` drops the first argument.
 
-So an alternating map may be defined by giving its value with the first argument fixed, and
-checking only that it vanishes when the first two arguments agree. This is how the
-Chevalley–Eilenberg differential, defined degree by degree through its interior products, is
-shown to be alternating. The file also records that alternating maps are determined by their
-interior products (`AlternatingMap.curryLeft_injective`) and that interior products anticommute
-(`AlternatingMap.curryLeft_curryLeft_eq_neg`). If `ι_x f = 0`, then `f` vanishes on every family
-with `x` in some slot (`AlternatingMap.map_eq_zero_of_curryLeft_eq_zero`) and does not see the
-components of its arguments along `x` (`AlternatingMap.map_add_smul_of_curryLeft_eq_zero`): this
-is how a form whose contraction with a vector field vanishes descends along that field.
+So an alternating map may be defined by giving its value with the first argument fixed, and checking
+only that it vanishes when the first two arguments agree. This is how the Chevalley–Eilenberg
+differential, defined degree by degree through its interior products, is shown to be alternating.
+The file also records that alternating maps are determined by their interior products
+({forward}`AlternatingMap.curryLeft_injective`) and that interior products anticommute
+({forward}`AlternatingMap.curryLeft_curryLeft_eq_neg`). If $`\iota_x f = 0`, then $`f` vanishes on
+every family with $`x` in some slot ({forward}`AlternatingMap.map_eq_zero_of_curryLeft_eq_zero`) and
+does not see the components of its arguments along $`x`
+({forward}`AlternatingMap.map_add_smul_of_curryLeft_eq_zero`): this is how a form whose contraction
+with a vector field vanishes descends along that field.
 
-Fixing the arguments of an alternating map `f` on `ι ⊕ κ` indexed by `ι` leaves an alternating map
-of the arguments indexed by `κ`, and this depends alternatingly on the fixed arguments:
-`AlternatingMap.currySum f` is the resulting alternating map with values in alternating maps, with
-`f.currySum x v = f (Sum.elim x v)`. It is linear in `f` (`AlternatingMap.currySumLinearMap`) and
-injective (`AlternatingMap.currySum_injective`).
+Fixing the arguments of an alternating map $`f` on $`\iota \oplus \kappa` indexed by $`\iota` leaves
+an alternating map of the arguments indexed by $`\kappa`, and this depends alternatingly on the
+fixed arguments: {forward}`AlternatingMap.currySum` of $`f` is the resulting alternating map with
+values in alternating maps, with
+$`\operatorname{currySum}(f)(x)(v) = f(\operatorname{Sum.elim}(x, v))`. It is linear in $`f`
+({forward}`AlternatingMap.currySumLinearMap`) and injective
+({forward}`AlternatingMap.currySum_injective`).
 -/
 
 public section
@@ -63,9 +71,9 @@ theorem curryLeft_curryLeft_eq_neg {N : Type*} [AddCommGroup N] [Module R N]
   rw [← f.map_swap (Matrix.vecCons y (Matrix.vecCons x r)) (zero_ne_one' (Fin (n + 2)))]
   rw [Matrix.cons_cons_comp_swap_zero_one]
 
-/-- A linear family `g` of alternating maps in `n + 1` arguments, each vanishing when its first
-argument equals the parameter, assembles into an alternating map in `n + 2` arguments whose first
-argument is the parameter. This inverts `AlternatingMap.curryLeft`. -/
+/-- A linear family {lean}`g` of alternating maps in $`n + 1` arguments, each vanishing when its
+first argument equals the parameter, assembles into an alternating map in $`n + 2` arguments whose
+first argument is the parameter. This inverts {name}`AlternatingMap.curryLeft`. -/
 def uncurryLeft (g : M →ₗ[R] M [⋀^Fin (n + 1)]→ₗ[R] N) (hg : ∀ x, (g x).curryLeft x = 0) :
     M [⋀^Fin (n + 2)]→ₗ[R] N where
   toMultilinearMap := (toMultilinearMapLM ∘ₗ g).uncurryLeft
@@ -88,20 +96,20 @@ def uncurryLeft (g : M →ₗ[R] M [⋀^Fin (n + 1)]→ₗ[R] N) (hg : ∀ x, (g
     · obtain ⟨j, rfl⟩ := Fin.exists_succ_eq.2 (Fin.ne_zero_of_lt hle)
       exact (g (v 0)).map_eq_zero_of_eq (tail v) hv (ne_of_apply_ne succ hij)
 
-/-- The first argument of `uncurryLeft g hg` selects the member of the family `g`. -/
+/-- The first argument of {lean}`uncurryLeft g hg` selects the member of the family {lean}`g`. -/
 @[simp]
 theorem uncurryLeft_apply (g : M →ₗ[R] M [⋀^Fin (n + 1)]→ₗ[R] N)
     (hg : ∀ x, (g x).curryLeft x = 0) (v : Fin (n + 2) → M) :
     uncurryLeft g hg v = g (v 0) (tail v) := (rfl)
 
-/-- Currying `uncurryLeft g hg` recovers the family `g`. -/
+/-- Currying {lean}`uncurryLeft g hg` recovers the family {lean}`g`. -/
 @[simp]
 theorem curryLeft_uncurryLeft (g : M →ₗ[R] M [⋀^Fin (n + 1)]→ₗ[R] N)
     (hg : ∀ x, (g x).curryLeft x = 0) : (uncurryLeft g hg).curryLeft = g := by
   ext x v
   simp
 
-/-- Uncurrying the interior products of `f` recovers `f`. -/
+/-- Uncurrying the interior products of {lean}`f` recovers {lean}`f`. -/
 @[simp]
 theorem uncurryLeft_curryLeft (f : M [⋀^Fin (n + 2)]→ₗ[R] N) :
     uncurryLeft f.curryLeft f.curryLeft_same = f := by
@@ -109,8 +117,8 @@ theorem uncurryLeft_curryLeft (f : M [⋀^Fin (n + 2)]→ₗ[R] N) :
   rw [uncurryLeft_apply, curryLeft_apply_apply]
   exact congrArg f (cons_self_tail v)
 
-/-- If the interior product `ι_x f` vanishes, then `f` vanishes on every family of vectors with
-`x` in some slot, not only in the first one. -/
+/-- If the interior product $`\iota_x f` vanishes, then {lean}`f` vanishes on every family of
+vectors with {lean}`x` in some slot, not only in the first one. -/
 theorem map_eq_zero_of_curryLeft_eq_zero {f : M [⋀^Fin (n + 1)]→ₗ[R] N} {x : M}
     (hx : f.curryLeft x = 0) {v : Fin (n + 1) → M} {j : Fin (n + 1)} (hv : v j = x) :
     f v = 0 := by
@@ -122,8 +130,8 @@ theorem map_eq_zero_of_curryLeft_eq_zero {f : M [⋀^Fin (n + 1)]→ₗ[R] N} {x
   · have h := f.map_swap_add v hj.symm
     rwa [hfront (v ∘ Equiv.swap 0 j) (by simpa using hv), zero_add] at h
 
-/-- If the interior product `ι_x f` vanishes, then `f` does not see the components of its
-arguments along `x`: `f (v₀ + a₀ x, …, vₙ + aₙ x) = f (v₀, …, vₙ)`. -/
+/-- If the interior product $`\iota_x f` vanishes, then {lean}`f` does not see the components of its
+arguments along {lean}`x`: $`f(v_0 + a_0 x, \ldots, v_n + a_n x) = f(v_0, \ldots, v_n)`. -/
 theorem map_add_smul_of_curryLeft_eq_zero {f : M [⋀^Fin (n + 1)]→ₗ[R] N} {x : M}
     (hx : f.curryLeft x = 0) (v : Fin (n + 1) → M) (a : Fin (n + 1) → R) :
     f (fun i ↦ v i + a i • x) = f v := by
@@ -146,8 +154,8 @@ theorem map_add_smul_of_curryLeft_eq_zero {f : M [⋀^Fin (n + 1)]→ₗ[R] N} {
       rw [Finset.sum_eq_single Finset.univ (fun s _ hs ↦ hterm s hs) (by simp)]
       simp
 
-/-- An alternating map in `n + 1` arguments is `A`-homogeneous in every coordinate if and only if
-its first-argument currying `curryLeft` is `A`-homogeneous. -/
+/-- An alternating map in $`n + 1` arguments is {lean}`A`-homogeneous in every coordinate if and
+only if its first-argument currying {name}`curryLeft` is {lean}`A`-homogeneous. -/
 theorem forall_map_update_smul_iff_curryLeft_apply_smul (A : Type*) [SMul A M] [DistribSMul A N]
     (f : M [⋀^Fin (n + 1)]→ₗ[R] N) :
     (∀ (v : Fin (n + 1) → M) (i : Fin (n + 1)) (a : A) (m : M),
@@ -175,8 +183,8 @@ section CurrySum
 
 variable {ι κ : Type*}
 
-/-- An alternating map on `ι ⊕ κ` as an alternating map of the arguments indexed by `ι`, with
-values in alternating maps of the arguments indexed by `κ`. -/
+/-- An alternating map on $`\iota \oplus \kappa` as an alternating map of the arguments indexed by
+{lean}`ι`, with values in alternating maps of the arguments indexed by {lean}`κ`. -/
 def currySum (f : M [⋀^ι ⊕ κ]→ₗ[R] N) : M [⋀^ι]→ₗ[R] M [⋀^κ]→ₗ[R] N where
   toFun x :=
     { f.toMultilinearMap.currySum x with
@@ -192,12 +200,14 @@ def currySum (f : M [⋀^ι ⊕ κ]→ₗ[R] N) : M [⋀^ι]→ₗ[R] M [⋀^κ]
     ext v
     exact f.map_eq_zero_of_eq _ (i := .inl i) (j := .inl j) (by simpa using hx) (by simpa using hij)
 
-/-- `f.currySum x v` evaluates `f` on the arguments `x` followed by the arguments `v`. -/
+/-- {lean}`f.currySum x v` evaluates {lean}`f` on the arguments {lean}`x` followed by the arguments
+{lean}`v`. -/
 @[simp]
 theorem currySum_apply (f : M [⋀^ι ⊕ κ]→ₗ[R] N) (x : ι → M) (v : κ → M) :
     f.currySum x v = f (Sum.elim x v) := (rfl)
 
-/-- As a multilinear map, `f.currySum x` is the multilinear currying of `f` at `x`. -/
+/-- As a multilinear map, {lean}`f.currySum x` is the multilinear currying of {lean}`f` at
+{lean}`x`. -/
 @[simp]
 theorem currySum_apply_toMultilinearMap (f : M [⋀^ι ⊕ κ]→ₗ[R] N) (x : ι → M) :
     (f.currySum x).toMultilinearMap = f.toMultilinearMap.currySum x := (rfl)
@@ -220,18 +230,18 @@ theorem currySum_smul (r : R) (f : M [⋀^ι ⊕ κ]→ₗ[R] N) : (r • f).cur
   ext x v
   simp
 
-/-- `AlternatingMap.currySum` as a linear map. -/
+/-- {name}`AlternatingMap.currySum` as a linear map. -/
 def currySumLinearMap : (M [⋀^ι ⊕ κ]→ₗ[R] N) →ₗ[R] M [⋀^ι]→ₗ[R] M [⋀^κ]→ₗ[R] N where
   toFun f := f.currySum
   map_add' := currySum_add
   map_smul' := currySum_smul
 
-/-- `AlternatingMap.currySumLinearMap` applies `AlternatingMap.currySum`. -/
+/-- {name}`AlternatingMap.currySumLinearMap` applies {name}`AlternatingMap.currySum`. -/
 @[simp]
 theorem currySumLinearMap_apply (f : M [⋀^ι ⊕ κ]→ₗ[R] N) : currySumLinearMap f = f.currySum :=
   (rfl)
 
-/-- An alternating map on `ι ⊕ κ` is determined by its currying along the sum. -/
+/-- An alternating map on $`\iota \oplus \kappa` is determined by its currying along the sum. -/
 theorem currySum_injective :
     Function.Injective (currySum : M [⋀^ι ⊕ κ]→ₗ[R] N → M [⋀^ι]→ₗ[R] M [⋀^κ]→ₗ[R] N) := by
   intro f g h
@@ -239,12 +249,13 @@ theorem currySum_injective :
   have hw := congr(($h (w ∘ Sum.inl)) (w ∘ Sum.inr))
   rwa [currySum_apply, currySum_apply, Sum.elim_comp_inl_inr] at hw
 
-/-- Two alternating maps on `ι ⊕ κ` agree if and only if their curryings along the sum agree. -/
+/-- Two alternating maps on $`\iota \oplus \kappa` agree if and only if their curryings along the
+sum agree. -/
 @[simp]
 theorem currySum_inj {f g : M [⋀^ι ⊕ κ]→ₗ[R] N} : f.currySum = g.currySum ↔ f = g :=
   currySum_injective.eq_iff
 
-/-- The currying of `f` along the sum vanishes if and only if `f` does. -/
+/-- The currying of {lean}`f` along the sum vanishes if and only if {lean}`f` does. -/
 @[simp]
 theorem currySum_eq_zero {f : M [⋀^ι ⊕ κ]→ₗ[R] N} : f.currySum = 0 ↔ f = 0 := by
   rw [← currySum_zero, currySum_inj]

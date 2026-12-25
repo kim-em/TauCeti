@@ -9,53 +9,61 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Real
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.QuadraticForm.LightCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lorentzian bilinear forms
 
-A real bilinear form `b` is *Lorentzian* when it is symmetric, nondegenerate and of negative
-index one, that is, of signature `(n, 1)` with the convention `(−, +, …, +)`. These are the
+A real bilinear form $`b` is _Lorentzian_ when it is symmetric, nondegenerate and of negative
+index one, that is, of signature $`(n, 1)` with the convention $`(-, +, \ldots, +)`. These are the
 scalar products of the tangent spaces of a Lorentzian manifold, the setting of general relativity
-and of causality theory. A vector `v` with `b v v < 0` is called timelike.
+and of causality theory. A vector $`v` with $`b(v, v) < 0` is called timelike.
 
-The definition reads the negative index off Mathlib's `sigNeg`, which is `0` on an
+The definition reads the negative index off Mathlib's {name}`sigNeg`, which is $`0` on an
 infinite-dimensional space, so a Lorentzian form lives on a finite-dimensional space. This file
 proves three characterizations of Lorentzian forms on a finite-dimensional space:
 
-* by a normal form: some basis `e₀, …, eₙ` has Gram matrix `η = diag(−1, 1, …, 1)`, which is
-  Sylvester's law of inertia for this signature;
-* by a timelike vector: `b` is symmetric and positive definite on the `b`-orthogonal complement of
-  some vector `v` with `b v v < 0`; for a Lorentzian form this then holds for every such `v`;
-* by the Gram determinant: a symmetric `b` is Lorentzian exactly when the determinant of its Gram
-  matrix in some (equivalently, any) basis is negative and `b` is negative definite on no
+* by a normal form: some basis $`e_0, \ldots, e_n` has Gram matrix
+  $`\eta = \operatorname{diag}(-1, 1, \ldots, 1)`, which is Sylvester's law of inertia for this
+  signature;
+* by a timelike vector: $`b` is symmetric and positive definite on the $`b`-orthogonal complement of
+  some vector $`v` with $`b(v, v) < 0`; for a Lorentzian form this then holds for every such $`v`;
+* by the Gram determinant: a symmetric $`b` is Lorentzian exactly when the determinant of its Gram
+  matrix in some (equivalently, any) basis is negative and $`b` is negative definite on no
   two-dimensional subspace. In dimension one the second condition is empty. It cannot be dropped
-  in general: `diag(−1, −1, −1)` has negative determinant.
+  in general: $`\operatorname{diag}(-1, -1, -1)` has negative determinant.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.IsLorentzian`: a symmetric nondegenerate real bilinear form of negative
-  index one.
+* {forward}`LinearMap.BilinForm.IsLorentzian`: a symmetric nondegenerate real bilinear form of
+  negative index one.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsLorentzian.finiteDimensional`: a Lorentzian form lives on a
+* {forward}`LinearMap.BilinForm.IsLorentzian.finiteDimensional`: a Lorentzian form lives on a
   finite-dimensional space.
-* `LinearMap.BilinForm.IsLorentzian.sigPos_add_one`: its positive index is the dimension minus one.
-* `LinearMap.BilinForm.IsLorentzian.apply_self_pos_of_apply_eq_zero`: a Lorentzian form is
+* {forward}`LinearMap.BilinForm.IsLorentzian.sigPos_add_one`: its positive index is the dimension
+  minus one.
+* {forward}`LinearMap.BilinForm.IsLorentzian.apply_self_pos_of_apply_eq_zero`: a Lorentzian form is
   positive definite on the orthogonal complement of any timelike vector.
-* `LinearMap.BilinForm.IsLorentzian.exists_mem_ne_zero_and_apply_self_nonneg`: a Lorentzian form is
-  not negative definite on any subspace of dimension at least two.
-* `LinearMap.BilinForm.isLorentzian_iff_exists_basis_toMatrix_eq_diagonal`: the normal form.
-* `LinearMap.BilinForm.isLorentzian_iff_exists_apply_self_neg`: the timelike-vector criterion.
-* `LinearMap.BilinForm.isLorentzian_iff_det_toMatrix_neg`: the determinant criterion, and
-  `LinearMap.BilinForm.isLorentzian_iff_det_toMatrix_neg_of_finrank_eq_one` in dimension one.
-* `LinearMap.BilinForm.isLorentzian_neg_mul`: the form `-st` on `ℝ`, the metric of the time line,
-  is Lorentzian.
+* {forward}`LinearMap.BilinForm.IsLorentzian.exists_mem_ne_zero_and_apply_self_nonneg`: a Lorentzian
+  form is not negative definite on any subspace of dimension at least two.
+* {forward}`LinearMap.BilinForm.isLorentzian_iff_exists_basis_toMatrix_eq_diagonal`: the normal
+  form.
+* {forward}`LinearMap.BilinForm.isLorentzian_iff_exists_apply_self_neg`: the timelike-vector
+  criterion.
+* {forward}`LinearMap.BilinForm.isLorentzian_iff_det_toMatrix_neg`: the determinant criterion, and
+  {forward}`LinearMap.BilinForm.isLorentzian_iff_det_toMatrix_neg_of_finrank_eq_one` in dimension
+  one.
+* {forward}`LinearMap.BilinForm.isLorentzian_neg_mul`: the form $`-st` on $`\mathbb{R}`, the metric
+  of the time line, is Lorentzian.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press, 1983, Chapter 5.
-* E. Minguzzi, *Lorentzian causality theory*, Living Rev. Relativ. **22** (2019), §1.3.
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press, 1983, Chapter 5.
+* E. Minguzzi, _Lorentzian causality theory_, Living Rev. Relativ. *22* (2019), §1.3.
 -/
 
 public section
@@ -66,10 +74,10 @@ namespace LinearMap.BilinForm
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {b : LinearMap.BilinForm ℝ V}
 
-/-- A real bilinear form is *Lorentzian* when it is symmetric, nondegenerate and its negative index
-of inertia is one: it has signature `(n, 1)`. Since `sigNeg` vanishes on infinite-dimensional
+/-- A real bilinear form is _Lorentzian_ when it is symmetric, nondegenerate and its negative index
+of inertia is one: it has signature $`(n, 1)`. Since {name}`sigNeg` vanishes on infinite-dimensional
 spaces, a Lorentzian form lives on a finite-dimensional space
-(`LinearMap.BilinForm.IsLorentzian.finiteDimensional`). -/
+({forward}`LinearMap.BilinForm.IsLorentzian.finiteDimensional`). -/
 structure IsLorentzian (b : LinearMap.BilinForm ℝ V) : Prop where
   /-- A Lorentzian form is symmetric. -/
   isSymm : b.IsSymm
@@ -86,7 +94,7 @@ theorem isLorentzian_iff :
 namespace IsLorentzian
 
 /-- A Lorentzian form lives on a finite-dimensional space: on an infinite-dimensional space the
-negative index is `0`. -/
+negative index is $`0`. -/
 theorem finiteDimensional (hb : b.IsLorentzian) : FiniteDimensional ℝ V := by
   by_contra h
   have h1 := hb.sigNeg_eq_one
@@ -98,7 +106,7 @@ theorem nondegenerate_toQuadraticMap (hb : b.IsLorentzian) : b.toQuadraticMap.No
   hb.nondegenerate.toQuadraticMap (isSymm_iff_flip.mp hb.isSymm)
 
 /-- The positive index of a Lorentzian form is one less than the dimension: its signature is
-`(n, 1)` on a space of dimension `n + 1`. -/
+$`(n, 1)` on a space of dimension $`n + 1`. -/
 theorem sigPos_add_one (hb : b.IsLorentzian) : sigPos b.toQuadraticMap + 1 = finrank ℝ V := by
   rw [← hb.sigNeg_eq_one]
   exact QuadraticForm.sigPos_add_sigNeg_of_nondegenerate _ hb.nondegenerate_toQuadraticMap
@@ -116,8 +124,8 @@ theorem exists_apply_self_neg (hb : b.IsLorentzian) : ∃ v, b v v < 0 := by
   rw [hb.sigNeg_eq_one] at h0
   exact one_ne_zero h0
 
-/-- **The orthogonal complement of a timelike vector is spacelike.** A Lorentzian form is positive
-definite on the orthogonal complement of any vector `v` with `b v v < 0`. -/
+/-- *The orthogonal complement of a timelike vector is spacelike.* A Lorentzian form is positive
+definite on the orthogonal complement of any vector {lean}`v` with {lean}`b v v < 0`. -/
 theorem apply_self_pos_of_apply_eq_zero (hb : b.IsLorentzian) {v w : V} (hv : b v v < 0)
     (hvw : b v w = 0) (hw : w ≠ 0) : 0 < b w w := by
   have := hb.finiteDimensional
@@ -131,23 +139,23 @@ theorem apply_self_pos_of_apply_eq_zero (hb : b.IsLorentzian) {v w : V} (hv : b 
       LinearMap.add_apply, hb.isSymm.eq w v, hvw]
     ring
 
-/-- A Lorentzian form is positive semidefinite on the orthogonal complement of a vector `v` with
-`b v v < 0`. -/
+/-- A Lorentzian form is positive semidefinite on the orthogonal complement of a vector {lean}`v`
+with {lean}`b v v < 0`. -/
 theorem apply_self_nonneg_of_apply_eq_zero (hb : b.IsLorentzian) {v w : V} (hv : b v v < 0)
     (hvw : b v w = 0) : 0 ≤ b w w := by
   rcases eq_or_ne w 0 with rfl | hw
   · simp
   · exact (hb.apply_self_pos_of_apply_eq_zero hv hvw hw).le
 
-/-- For a Lorentzian form, the only vector `w` orthogonal to a vector `v` with `b v v < 0` and
-satisfying `b w w ≤ 0` is zero. -/
+/-- For a Lorentzian form, the only vector {lean}`w` orthogonal to a vector {lean}`v` with
+{lean}`b v v < 0` and satisfying {lean}`b w w ≤ 0` is zero. -/
 theorem eq_zero_of_apply_eq_zero_of_apply_self_nonpos (hb : b.IsLorentzian) {v w : V}
     (hv : b v v < 0) (hvw : b v w = 0) (hw : b w w ≤ 0) : w = 0 := by
   by_contra hw0
   exact (hb.apply_self_pos_of_apply_eq_zero hv hvw hw0).not_ge hw
 
 /-- A Lorentzian form is negative definite on no subspace of dimension at least two: such a
-subspace contains a nonzero vector `w` with `b w w ≥ 0`. -/
+subspace contains a nonzero vector $`w` with $`b w w \ge 0`. -/
 theorem exists_mem_ne_zero_and_apply_self_nonneg (hb : b.IsLorentzian) {W : Submodule ℝ V}
     (hW : 2 ≤ finrank ℝ W) : ∃ w ∈ W, w ≠ 0 ∧ 0 ≤ b w w := by
   have := hb.finiteDimensional
@@ -159,8 +167,9 @@ theorem exists_mem_ne_zero_and_apply_self_nonneg (hb : b.IsLorentzian) {W : Subm
 
 end IsLorentzian
 
-/-- **Normal form of a Lorentzian form.** A real bilinear form is Lorentzian exactly when some
-basis `e₀, …, eₙ` has Gram matrix `η = diag(−1, 1, …, 1)`, that is, `b (e i) (e j) = η i j`. -/
+/-- *Normal form of a Lorentzian form.* A real bilinear form is Lorentzian exactly when some basis
+$`e_0, \ldots, e_n` has Gram matrix $`\eta = \operatorname{diag}(-1, 1, \ldots, 1)`, that is,
+$`b(e_i, e_j) = \eta_{ij}`. -/
 theorem isLorentzian_iff_exists_basis_toMatrix_eq_diagonal :
     b.IsLorentzian ↔ ∃ (n : ℕ) (e : Basis (Fin (n + 1)) ℝ V),
       b.toMatrix e = Matrix.diagonal (Fin.cons (-1) fun _ ↦ 1) := by
@@ -186,10 +195,10 @@ theorem isLorentzian_iff_exists_basis_toMatrix_eq_diagonal :
       ext i
       cases i using Fin.cases <;> simp [Fin.succ_ne_zero]
 
-/-- **Timelike-vector criterion.** On a finite-dimensional space, a real bilinear form is
-Lorentzian exactly when it is symmetric and positive definite on the orthogonal complement of some
-vector `v` with `b v v < 0`. By `LinearMap.BilinForm.IsLorentzian.apply_self_pos_of_apply_eq_zero`,
-the positivity then holds on the orthogonal complement of every such `v`. -/
+/-- *Timelike-vector criterion.* On a finite-dimensional space, a real bilinear form is Lorentzian
+exactly when it is symmetric and positive definite on the orthogonal complement of some vector $`v`
+with $`b(v, v) < 0`. By {name}`LinearMap.BilinForm.IsLorentzian.apply_self_pos_of_apply_eq_zero`,
+the positivity then holds on the orthogonal complement of every such $`v`. -/
 theorem isLorentzian_iff_exists_apply_self_neg [FiniteDimensional ℝ V] :
     b.IsLorentzian ↔ b.IsSymm ∧ ∃ v, b v v < 0 ∧ ∀ w, b v w = 0 → w ≠ 0 → 0 < b w w := by
   refine ⟨fun hb ↦ ⟨hb.isSymm, ?_⟩, ?_⟩
@@ -222,9 +231,9 @@ theorem isLorentzian_iff_exists_apply_self_neg [FiniteDimensional ℝ V] :
       · simp
       · exact (hpos x ((mem_orthogonal_iff.mp hx) v (Submodule.mem_span_singleton_self v)) hx0).le
 
-/-- **Determinant criterion.** A symmetric real bilinear form is Lorentzian exactly when the
-determinant of its Gram matrix in a basis `e` is negative and the form is negative definite on no
-two-dimensional subspace. In dimension one the second condition is empty. -/
+/-- *Determinant criterion.* A symmetric real bilinear form is Lorentzian exactly when the
+determinant of its Gram matrix in a basis {lean}`e` is negative and the form is negative definite on
+no two-dimensional subspace. In dimension one the second condition is empty. -/
 theorem isLorentzian_iff_det_toMatrix_neg {ι : Type*} [Fintype ι] [DecidableEq ι]
     (e : Basis ι ℝ V) (hsymm : b.IsSymm) :
     b.IsLorentzian ↔ (b.toMatrix e).det < 0 ∧
@@ -257,8 +266,8 @@ theorem isLorentzian_iff_det_toMatrix_neg {ι : Type*} [Fintype ι] [DecidableEq
       exact absurd h (by decide)
     · exact ho.pos
 
-/-- **Determinant criterion in dimension one.** On a one-dimensional space, a symmetric real
-bilinear form is Lorentzian exactly when the determinant of its Gram matrix in a basis `e` is
+/-- *Determinant criterion in dimension one.* On a one-dimensional space, a symmetric real
+bilinear form is Lorentzian exactly when the determinant of its Gram matrix in a basis {lean}`e` is
 negative. -/
 theorem isLorentzian_iff_det_toMatrix_neg_of_finrank_eq_one {ι : Type*} [Fintype ι]
     [DecidableEq ι] (e : Basis ι ℝ V) (hsymm : b.IsSymm) (h : finrank ℝ V = 1) :
@@ -270,8 +279,8 @@ theorem isLorentzian_iff_det_toMatrix_neg_of_finrank_eq_one {ι : Type*} [Fintyp
   have := W.finrank_le
   omega
 
-/-- **The time line is Lorentzian.** The form `-st` on `ℝ`, the metric `-dt²` of the time line, is
-Lorentzian: `1` is timelike and its orthogonal complement is zero. -/
+/-- *The time line is Lorentzian.* The form $`-st` on $`\mathbb{R}`, the metric $`-dt^2` of the time
+line, is Lorentzian: $`1` is timelike and its orthogonal complement is zero. -/
 theorem isLorentzian_neg_mul : IsLorentzian (-LinearMap.mul ℝ ℝ : LinearMap.BilinForm ℝ ℝ) :=
   isLorentzian_iff_exists_apply_self_neg.mpr
     ⟨⟨fun s t ↦ by simp [mul_comm]⟩, 1, by simp, fun w hw hw0 ↦ absurd (by simpa using hw) hw0⟩

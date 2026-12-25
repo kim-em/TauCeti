@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.BilinearForm.DualLattice
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import TauCeti.Algebra.Module.Lattice
 import TauCeti.Algebra.Module.LocalizedModule.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual submodules of lattices
@@ -18,30 +21,33 @@ nondegenerate bilinear form over a fraction field.
 
 ## Main declarations
 
-* `LinearMap.BilinForm.dualSubmoduleToDual_surjective`: surjectivity of
-  `dualSubmoduleToDual` for a full lattice and nondegenerate bilinear form.
-* `LinearMap.BilinForm.dualSubmoduleEquivDual`: the canonical linear equivalence
-  `B.dualSubmodule N ≃ₗ[R] Module.Dual R N`.
-* `LinearMap.BilinForm.dualSubmoduleEquivDual_apply`: evaluation of
-  `dualSubmoduleEquivDual` is `B.dualSubmoduleToDual N`.
-* `LinearMap.BilinForm.dualSubmodule_dualSubmodule_flip`: double duality for free
-  full lattices using `B.flip`.
-* `LinearMap.BilinForm.dualSubmodule_flip_dualSubmodule`: double duality for free
-  full lattices with `B.flip` on the outside.
-* `LinearMap.BilinForm.isFullLattice_dualSubmodule`: the dual of a free full lattice is a full
-  lattice.
-* `LinearMap.BilinForm.fg_of_le_dualSubmodule`: over a Noetherian ring, a submodule which spans
-  the ambient finite-dimensional space and lies in its own dual is finitely generated.
+* {forward}`LinearMap.BilinForm.dualSubmoduleToDual_surjective`: surjectivity of
+  {name (full := LinearMap.BilinForm.dualSubmoduleToDual)}`dualSubmoduleToDual` for a full lattice
+  and nondegenerate bilinear form.
+* {forward}`LinearMap.BilinForm.dualSubmoduleEquivDual`: the canonical linear equivalence
+  {forward_lean (ns := LinearMap.BilinForm)}`∀ {R K V : Type} [CommRing R] [Field K] [Algebra R K] [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V] (B : LinearMap.BilinForm K V) (N : Submodule R V), Nonempty (B.dualSubmodule N ≃ₗ[R] Module.Dual R N)`.
+* {forward}`LinearMap.BilinForm.dualSubmoduleEquivDual_apply`: evaluation of
+  {forward (full := LinearMap.BilinForm.dualSubmoduleEquivDual)}`dualSubmoduleEquivDual` is
+  {name}`LinearMap.BilinForm.dualSubmoduleToDual` applied to $`B` and $`N` (written
+  B.dualSubmoduleToDual N).
+* {forward}`LinearMap.BilinForm.dualSubmodule_dualSubmodule_flip`: double duality for free
+  full lattices using {name}`LinearMap.flip` of $`B` (written B.flip).
+* {forward}`LinearMap.BilinForm.dualSubmodule_flip_dualSubmodule`: double duality for free
+  full lattices with {name}`LinearMap.flip` of $`B` (written B.flip) on the outside.
+* {forward}`LinearMap.BilinForm.isFullLattice_dualSubmodule`: the dual of a free full lattice is a
+  full lattice.
+* {forward}`LinearMap.BilinForm.fg_of_le_dualSubmodule`: over a Noetherian ring, a submodule which
+  spans the ambient finite-dimensional space and lies in its own dual is finitely generated.
 
-* `LinearMap.BilinForm.dualSubmodule_anti`: dualizing reverses inclusions.
-* `LinearMap.BilinForm.dualSubmodule_neg`: the dual for `-B` is the dual for `B`.
-* `LinearMap.BilinForm.dualSubmodule_le_of_nsmul_mem`: if `L₀ ⊇ n⁻¹ L`, then the dual of `L₀` for
-  `n • B` lies in the dual of `L` for `B`.
-* `LinearMap.BilinForm.dualSubmodule_nsmul_eq`: if `L₀ = n⁻¹ L`, then the dual of `L₀` for `n • B`
-  is the dual of `L` for `B`.
-* `LinearMap.BilinForm.det_toMatrix_smul_mem_span`: Cramer's rule for dual lattices; if the Gram
-  matrix of a basis `b` has entries in `R`, then its determinant times any element of the dual of
-  `span R b` lies in `span R b`.
+* {forward}`LinearMap.BilinForm.dualSubmodule_anti`: dualizing reverses inclusions.
+* {forward}`LinearMap.BilinForm.dualSubmodule_neg`: the dual for $`-B` is the dual for $`B`.
+* {forward}`LinearMap.BilinForm.dualSubmodule_le_of_nsmul_mem`: if $`L_0 \supseteq n^{-1} L`, then
+  the dual of $`L_0` for $`n \cdot B` lies in the dual of $`L` for $`B`.
+* {forward}`LinearMap.BilinForm.dualSubmodule_nsmul_eq`: if $`L_0 = n^{-1} L`, then the dual of
+  $`L_0` for $`n \cdot B` is the dual of $`L` for $`B`.
+* {forward}`LinearMap.BilinForm.det_toMatrix_smul_mem_span`: Cramer's rule for dual lattices; if the
+  Gram matrix of a basis $`b` has entries in $`R`, then its determinant times any element of the
+  dual of $`\operatorname{span}(R, b)` lies in $`\operatorname{span}(R, b)`.
 -/
 
 public section
@@ -62,16 +68,16 @@ theorem dualSubmodule_anti (B : LinearMap.BilinForm K V) :
     Antitone (B.dualSubmodule (R := R)) :=
   fun _ _ h _ hx y hy => hx y (h hy)
 
-/-- The dual of a submodule for `-B` is its dual for `B`, the submodule `1` of integral scalars
-being closed under negation. -/
+/-- The dual of a submodule for $`-B` is its dual for {lean}`B`, the submodule $`1` of integral
+scalars being closed under negation. -/
 @[simp]
 theorem dualSubmodule_neg (B : LinearMap.BilinForm K V) (N : Submodule R V) :
     (-B).dualSubmodule N = B.dualSubmodule N := by
   ext x
   simp only [mem_dualSubmodule, LinearMap.neg_apply, neg_mem_iff]
 
-/-- If `(n : K) ≠ 0` and `L₀` contains every `u` with `n • u ∈ L`, then the dual of `L₀` for
-`n • B` lies in the dual of `L` for `B`. -/
+/-- If $`(n : K) \ne 0` and {lean}`L₀` contains every $`u` with $`n \cdot u \in L`, then the dual of
+{lean}`L₀` for $`n \cdot B` lies in the dual of {lean}`L` for {lean}`B`. -/
 theorem dualSubmodule_le_of_nsmul_mem (B : LinearMap.BilinForm K V) {n : ℕ} (hn : (n : K) ≠ 0)
     {L L₀ : Submodule R V} (hL₀ : ∀ u : V, n • u ∈ L → u ∈ L₀) :
     (n • B).dualSubmodule L₀ ≤ B.dualSubmodule L := by
@@ -81,7 +87,8 @@ theorem dualSubmodule_le_of_nsmul_mem (B : LinearMap.BilinForm K V) {n : ℕ} (h
   have h := hu _ (hL₀ _ (hl'.symm ▸ hl))
   rwa [LinearMap.smul_apply, LinearMap.smul_apply, ← map_nsmul, hl'] at h
 
-/-- If `(n : K) ≠ 0` and `L₀ = {u | n • u ∈ L}`, the dual of `L₀` for `n • B` is that of `L`. -/
+/-- If $`(n : K) \ne 0` and {lean}`(L₀ : Set V) = {u | n • u ∈ L}`, the dual of {lean}`L₀` for
+$`n \cdot B` is that of {lean}`L`. -/
 theorem dualSubmodule_nsmul_eq (B : LinearMap.BilinForm K V) {n : ℕ} (hn : (n : K) ≠ 0)
     {L L₀ : Submodule R V} (hL₀ : ∀ u : V, u ∈ L₀ ↔ n • u ∈ L) :
     (n • B).dualSubmodule L₀ = B.dualSubmodule L := by
@@ -90,14 +97,16 @@ theorem dualSubmodule_nsmul_eq (B : LinearMap.BilinForm K V) {n : ℕ} (hn : (n 
   rw [LinearMap.smul_apply, LinearMap.smul_apply, ← map_nsmul]
   exact (mem_dualSubmodule B).mp hu _ ((hL₀ l).mp hl)
 
-/-- **Cramer's rule for dual lattices.** Let `b` be a basis of `V` over the field `K` such that
-every Gram matrix entry `B (b i) (b j)` lies in `R`. Then the Gram determinant
-`r = det (B (b i) (b j))` multiplies the dual of the `R`-span of `b` into that span: `r • x` lies in
-the `R`-span of `b` whenever every `B x (b j)` lies in `R`. When `B` is nondegenerate, `r ≠ 0`
-(`LinearMap.BilinForm.nondegenerate_iff_det_ne_zero`), so the dual lattice lies in
-`r⁻¹ • span R (Set.range b)`.
+/-- *Cramer's rule for dual lattices.* Let {lean}`b` be a basis of {lean}`V` over the field
+{lean}`K` such that every Gram matrix entry $`B(b(i), b(j))` lies in {lean}`R`. Then the Gram
+determinant $`r = \det(B(b(i), b(j)))` multiplies the dual of the {lean}`R`-span of {lean}`b` into
+that span: $`r \cdot x` lies in the {lean}`R`-span of {lean}`b` whenever every $`B(x, b(j))` lies in
+{lean}`R`. When {lean}`B` is nondegenerate, $`r \ne 0`
+({name}`LinearMap.BilinForm.nondegenerate_iff_det_ne_zero`), so the dual lattice lies in
+$`r^{-1} \cdot \operatorname{span}(R, \operatorname{range}(b))`.
 
-The adjugate argument is adapted from Mathlib's `Algebra.discr_mul_isIntegral_mem_adjoin`, which
+The adjugate argument is adapted from Mathlib's
+{name (scope := "Mathlib.RingTheory.Discriminant")}`Algebra.discr_mul_isIntegral_mem_adjoin`, which
 treats the trace form of a separable field extension and a power basis; here it is stated for an
 arbitrary bilinear form and basis. -/
 theorem det_toMatrix_smul_mem_span (B : LinearMap.BilinForm K V)
@@ -135,9 +144,9 @@ variable {R K V : Type*} [CommRing R] [IsDomain R]
 variable [Field K] [Algebra R K] [IsFractionRing R K] [Module.IsTorsionFree R K]
 variable [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V]
 
-/-- For a nondegenerate bilinear form `B` over the fraction field and a full lattice `N`, Mathlib's
-canonical pairing `B.dualSubmoduleToDual N` from the dual lattice to the dual of `N` is
-surjective. No lattice basis is needed. -/
+/-- For a nondegenerate bilinear form {lean}`B` over the fraction field and a full lattice
+{lean}`N`, Mathlib's canonical pairing {lean}`B.dualSubmoduleToDual N` from the dual lattice to the
+dual of {lean}`N` is surjective. No lattice basis is needed. -/
 theorem dualSubmoduleToDual_surjective
     (B : LinearMap.BilinForm K V) (hB : B.Nondegenerate)
     (N : Submodule R V) [N.IsFullLattice K] :
@@ -164,7 +173,7 @@ theorem dualSubmoduleToDual_surjective
     LinearMap.BilinForm.dualSubmodulePairing_spec]
   exact (B.apply_toDual_symm_apply fK n).trans (hfK n)
 
-/-- The dual submodule of a full lattice is canonically isomorphic to its `R`-linear dual
+/-- The dual submodule of a full lattice is canonically isomorphic to its {lean}`R`-linear dual
 whenever the ambient bilinear form is nondegenerate. -/
 noncomputable def dualSubmoduleEquivDual
     (B : LinearMap.BilinForm K V) (hB : B.Nondegenerate)
@@ -174,7 +183,8 @@ noncomputable def dualSubmoduleEquivDual
     ⟨B.dualSubmoduleToDual_injective hB N hN.span_eq_top,
       LinearMap.BilinForm.dualSubmoduleToDual_surjective B hB N⟩
 
-/-- The underlying linear map of `dualSubmoduleEquivDual` is `B.dualSubmoduleToDual N`. -/
+/-- The underlying linear map of {name}`dualSubmoduleEquivDual` is {lean}`B.dualSubmoduleToDual N`.
+-/
 @[simp]
 theorem dualSubmoduleEquivDual_apply
     (B : LinearMap.BilinForm K V) (hB : B.Nondegenerate)
@@ -183,7 +193,7 @@ theorem dualSubmoduleEquivDual_apply
   LinearEquiv.ofBijective_apply (B.dualSubmoduleToDual N) x
 
 omit [IsDomain R] [Module.IsTorsionFree R K] [IsFractionRing R K] in
-/-- Dualizing by `B.flip` and then by `B` recovers the original free full lattice. -/
+/-- Dualizing by {lean}`B.flip` and then by {lean}`B` recovers the original free full lattice. -/
 theorem dualSubmodule_dualSubmodule_flip
     (B : LinearMap.BilinForm K V) (hB : B.Nondegenerate)
     (N : Submodule R V) [N.IsFullLattice K] [Module.Free R N] :
@@ -201,7 +211,7 @@ theorem dualSubmodule_dualSubmodule_flip
     _ = N := b.span_range_extendOfIsFullLattice (K := K)
 
 omit [IsDomain R] [Module.IsTorsionFree R K] [IsFractionRing R K] in
-/-- Dualizing by `B` and then by `B.flip` recovers the original free full lattice. -/
+/-- Dualizing by {lean}`B` and then by {lean}`B.flip` recovers the original free full lattice. -/
 theorem dualSubmodule_flip_dualSubmodule
     (B : LinearMap.BilinForm K V) (hB : B.Nondegenerate)
     (N : Submodule R V) [N.IsFullLattice K] [Module.Free R N] :
@@ -229,9 +239,10 @@ section FG
 variable {A K M : Type*} [CommRing A] [Field K] [AddCommGroup M] [Algebra A K] [Module A M]
   [Module K M] [IsScalarTower A K M] [FiniteDimensional K M]
 
-/-- Over a Noetherian ring `A`, a submodule `N` which spans a finite-dimensional `K`-vector space
-`M` and lies in its own dual for a nondegenerate bilinear form `B` is finitely generated: it lies
-in the `A`-span of the dual basis of a basis of `M` chosen inside `N`. -/
+/-- Over a Noetherian ring {lean}`A`, a submodule {lean}`N` which spans a finite-dimensional
+{lean}`K`-vector space {lean}`M` and lies in its own dual for a nondegenerate bilinear form
+{lean}`B` is finitely generated: it lies in the {lean}`A`-span of the dual basis of a basis of
+{lean}`M` chosen inside {lean}`N`. -/
 theorem fg_of_le_dualSubmodule [IsNoetherianRing A]
     {B : LinearMap.BilinForm K M}
     (hB : B.Nondegenerate) {N : Submodule A M} (hspan : Submodule.span K (N : Set M) = ⊤)

@@ -10,63 +10,71 @@ public import TauCeti.KnotTheory.Homfly.Specialization
 public import TauCeti.KnotTheory.Jimbo.Normalization
 import Mathlib.Algebra.MonoidAlgebra.Lift
 import TauCeti.KnotTheory.Markov.Skein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of the HOMFLY polynomial
 
-For every braid, the weighted traces of the Jimbo representations with `N` colours, for all `N`,
-are the specializations `a = q ^ N`, `z = q - q⁻¹` of a single two-variable Laurent polynomial
-(`TauCeti.KnotTheory.exists_homflySpecialization_eq_jimboWeightedTrace`). Writhe normalization
-then gives the HOMFLY polynomial of a braid closure, `TauCeti.MarkovBraid.homfly`, as an element
-of `K[a, a⁻¹, z, z⁻¹]`, represented as in `TauCeti.KnotTheory.homflySpecialization` with `z` the
-inner and `a` the outer Laurent variable. It is characterized by its `sl_N` specializations, which
-are the writhe-normalized Jimbo traces `TauCeti.MarkovBraid.jimboTrace`; it is invariant under
-Markov equivalence and satisfies the oriented HOMFLY skein relation
-`a P(L₊) - a⁻¹ P(L₋) = z P(L₀)`.
+For every braid, the weighted traces of the Jimbo representations with $`N` colours, for all $`N`,
+are the specializations $`a = q^N`, $`z = q - q^{-1}` of a single two-variable Laurent polynomial
+({forward}`TauCeti.KnotTheory.exists_homflySpecialization_eq_jimboWeightedTrace`). Writhe
+normalization then gives the HOMFLY polynomial of a braid closure,
+{forward}`TauCeti.MarkovBraid.homfly`, as an element of $`K[a, a^{-1}, z, z^{-1}]`, represented as
+in {name}`TauCeti.KnotTheory.homflySpecialization` with $`z` the inner and $`a` the outer Laurent
+variable. It is characterized by its $`sl_N` specializations, which are the writhe-normalized Jimbo
+traces {name}`TauCeti.MarkovBraid.jimboTrace`; it is invariant under Markov equivalence and
+satisfies the oriented HOMFLY skein relation $`a P(L_+) - a^{-1} P(L_-) = z P(L_0)`.
 
 The normalization is the unreduced one inherited from the Jimbo traces: the one-strand unknot has
-value `(a - a⁻¹) z⁻¹` (`TauCeti.KnotTheory.homflyUnknot`), the quantum dimension, rather than one.
-Every interpolating polynomial constructed here is divisible by this value; the quotient
-normalization is developed in `TauCeti.KnotTheory.Homfly.Reduced`.
+value $`(a - a^{-1}) z^{-1}` ({forward}`TauCeti.KnotTheory.homflyUnknot`), the quantum dimension,
+rather than one. Every interpolating polynomial constructed here is divisible by this value; the
+quotient normalization is developed in {module -checked}`TauCeti.KnotTheory.Homfly.Reduced`.
 
 The existence proof is Jones's trace argument. Modulo the Hecke skein relation, every braid on
-`n + 2` strands is a combination of braids `ι b` and `ι b * σ * ι c`, where `ι` adds an uncrossed
-strand and `σ` is the last elementary braid (`TauCeti.BraidGroup.strandSpan_sup_heckeSkein_eq_top`).
-The weighted traces kill the Hecke skein relators, multiply by the quantum dimension under `ι`, and
-send `ι b * σ * ι c` to `q ^ N` times the trace of `c * b`. Every coefficient arising this way is
-the specialization of a fixed two-variable Laurent polynomial, so induction on the number of
-strands produces the interpolating polynomial. Uniqueness is
-`TauCeti.KnotTheory.homflySpecialization_jointly_injective`.
+$`n + 2` strands is a combination of braids $`\iota b` and $`\iota(b) \cdot \sigma \cdot \iota(c)`,
+where $`\iota` adds an uncrossed strand and $`\sigma` is the last elementary braid
+({name}`TauCeti.BraidGroup.strandSpan_sup_heckeSkein_eq_top`). The weighted traces kill the Hecke
+skein relators, multiply by the quantum dimension under $`\iota`, and send
+$`\iota(b) \cdot \sigma \cdot \iota(c)` to $`q^N` times the trace of $`c \cdot b`. Every coefficient
+arising this way is the specialization of a fixed two-variable Laurent polynomial, so induction on
+the number of strands produces the interpolating polynomial. Uniqueness is
+{name}`TauCeti.KnotTheory.homflySpecialization_jointly_injective`.
 
 ## Main definitions
 
-* `TauCeti.KnotTheory.homflyUnknot K`: the unknot value `(a - a⁻¹) z⁻¹`.
-* `TauCeti.MarkovBraid.homfly K β`: the HOMFLY polynomial of the closure of `β`.
+* {forward}`TauCeti.KnotTheory.homflyUnknot` applied to $`K`: the unknot value
+  $`(a - a^{-1}) z^{-1}`.
+* {forward}`TauCeti.MarkovBraid.homfly` applied to $`K` and $`\beta` (β): the HOMFLY polynomial of
+  the closure of $`\beta`.
 
 ## Main results
 
-* `TauCeti.KnotTheory.exists_homflySpecialization_eq_jimboWeightedTrace`: the weighted Jimbo
-  traces of a braid interpolate to a two-variable Laurent polynomial.
-* `TauCeti.KnotTheory.eval₂_homflyUnknot` and `TauCeti.KnotTheory.eval₂_homflyUnknot_pow`:
-  evaluation of the unknot factor `(a - a⁻¹) z⁻¹` over any commutative ring and its `sl_N`
-  specialization to the quantum dimension.
-* `TauCeti.MarkovBraid.homflySpecialization_homfly`,
-  `TauCeti.MarkovBraid.homfly_eq_of_homflySpecialization_eq`, and
-  `TauCeti.MarkovBraid.eval₂_homfly_eq_jimboTrace`: the HOMFLY polynomial is the unique Laurent
-  polynomial specializing to the normalized Jimbo traces, and evaluates to `jimboTrace` over any
-  commutative ring whenever `q - q⁻¹` is a unit.
-* `TauCeti.MarkovEquiv.homfly_eq`: Markov-equivalent braids have the same HOMFLY polynomial.
-* `TauCeti.MarkovBraid.homfly_skein` and `TauCeti.MarkovBraid.homfly_one`: the skein relation and
-  the values on trivial braids.
+* {forward}`TauCeti.KnotTheory.exists_homflySpecialization_eq_jimboWeightedTrace`: the weighted
+  Jimbo traces of a braid interpolate to a two-variable Laurent polynomial.
+* {forward}`TauCeti.KnotTheory.eval₂_homflyUnknot` and
+  {forward}`TauCeti.KnotTheory.eval₂_homflyUnknot_pow`: evaluation of the unknot factor
+  $`(a - a^{-1}) z^{-1}` over any commutative ring and its $`sl_N` specialization to the quantum
+  dimension.
+* {forward}`TauCeti.MarkovBraid.homflySpecialization_homfly`,
+  {forward}`TauCeti.MarkovBraid.homfly_eq_of_homflySpecialization_eq`, and
+  {forward}`TauCeti.MarkovBraid.eval₂_homfly_eq_jimboTrace`: the HOMFLY polynomial is the unique
+  Laurent polynomial specializing to the normalized Jimbo traces, and evaluates to
+  {name}`TauCeti.MarkovBraid.jimboTrace` over any commutative ring whenever $`q - q^{-1}` is a unit.
+* {forward}`TauCeti.MarkovEquiv.homfly_eq`: Markov-equivalent braids have the same HOMFLY
+  polynomial.
+* {forward}`TauCeti.MarkovBraid.homfly_skein` and {forward}`TauCeti.MarkovBraid.homfly_one`: the
+  skein relation and the values on trivial braids.
 
 ## References
 
 * P. Freyd, D. Yetter, J. Hoste, W. B. R. Lickorish, K. Millett, A. Ocneanu, *A new polynomial
   invariant of knots and links*, Bull. Amer. Math. Soc. 12 (1985), 239–246.
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Sections 4–6 (the trace construction of HOMFLY).
-* V. G. Turaev, *The Yang-Baxter equation and invariants of links*, Invent. Math.
-  92 (1988), 527–553 (the `sl_N` specializations as enhanced Jimbo traces).
+* V. G. Turaev, _The Yang-Baxter equation and invariants of links_, Invent. Math.
+  92 (1988), 527–553 (the $`sl_N` specializations as enhanced Jimbo traces).
 -/
 
 public section
@@ -81,9 +89,9 @@ namespace KnotTheory
 
 variable (K : Type*) [Field K]
 
-/-- The value `(a - a⁻¹) z⁻¹` of the unreduced HOMFLY polynomial on the unknot, in
-`K[a, a⁻¹, z, z⁻¹]` with `z` the inner and `a` the outer Laurent variable. Its `sl_N`
-specialization is the quantum dimension `[N]_q`. -/
+/-- The value $`(a - a^{-1}) z^{-1}` of the unreduced HOMFLY polynomial on the unknot, in
+$`K[a, a^{-1}, z, z^{-1}]` with $`z` the inner and $`a` the outer Laurent variable. Its $`sl_N`
+specialization is the quantum dimension $`[N]_q`. -/
 def homflyUnknot : LaurentPolynomial (LaurentPolynomial K) :=
   (T 1 - T (-1)) * C (T (-1))
 
@@ -92,26 +100,26 @@ theorem homflyUnknot_def : homflyUnknot K = (T 1 - T (-1)) * C (T (-1)) := (rfl)
 
 variable {K}
 
-/-- Evaluating the HOMFLY unknot polynomial `(a - a⁻¹) z⁻¹` at `z = u` and `a` gives
-`(a - a⁻¹) * u⁻¹`. -/
+/-- Evaluating the HOMFLY unknot polynomial $`(a - a^{-1}) z^{-1}` at $`z = u` and {lean}`a` gives
+$`(a - a^{-1}) \cdot u^{-1}`. -/
 @[simp]
 theorem eval₂_homflyUnknot {R : Type*} [CommRing R] (f : K →+* R) (u a : Rˣ) :
     eval₂ (eval₂ f u) a (homflyUnknot K) = ((a : R) - ↑a⁻¹) * ↑u⁻¹ := by
   simp [homflyUnknot_def]
 
-/-- The outer variable `a` specializes to `q ^ N`. -/
+/-- The outer variable $`a` specializes to $`q^N`. -/
 private theorem homflySpecialization_T_one (N : ℕ) :
     homflySpecialization K N (T 1) =
       ↑((Units.mk0 (RatFunc.X : RatFunc K) RatFunc.X_ne_zero) ^ N) := by
   simp
 
-/-- The inverse outer variable `a⁻¹` specializes to `q⁻¹ ^ N`. -/
+/-- The inverse outer variable $`a^{-1}` specializes to $`{q^{-1}}^N`. -/
 private theorem homflySpecialization_T_neg_one (N : ℕ) :
     homflySpecialization K N (T (-1)) =
       ↑((Units.mk0 (RatFunc.X : RatFunc K) RatFunc.X_ne_zero)⁻¹ ^ N) := by
   simp [← zpow_natCast]
 
-/-- The inner variable `z` specializes to `q - q⁻¹`. -/
+/-- The inner variable $`z` specializes to $`q - q^{-1}`. -/
 private theorem homflySpecialization_C_T_one (N : ℕ) :
     homflySpecialization K N (C (T 1)) =
       ↑(Units.mk0 (RatFunc.X : RatFunc K) RatFunc.X_ne_zero) -
@@ -160,9 +168,9 @@ theorem homflyUnknot_ne_zero (K : Type*) [Field K] : homflyUnknot K ≠ 0 := by
   have hspec := homflySpecialization_homflyUnknot (K := K) 1
   simp [h, jimboWeight_def] at hspec
 
-/-- Whenever `q - q⁻¹` is a unit `u : Rˣ`, evaluating `homflyUnknot K` at `a = q ^ N` and `z = u`
-produces the `N`-colour quantum dimension `∑ a : Fin N, jimboWeight q a`, with no nonvanishing
-assumption on that sum. -/
+/-- Whenever $`q - q^{-1}` is a unit $`u : R^x`, evaluating {lean}`homflyUnknot K` at $`a = q^N` and
+$`z = u` produces the {lean}`N`-colour quantum dimension {lean}`∑ a : Fin N, jimboWeight q a`, with
+no nonvanishing assumption on that sum. -/
 theorem eval₂_homflyUnknot_pow (K : Type*) [Field K] {R : Type*} [CommRing R]
     (φ : K →+* R) (q u : Rˣ) (hu : (u : R) = (q : R) - ↑q⁻¹) (N : ℕ) :
     eval₂ (eval₂ φ u) (q ^ N) (homflyUnknot K) = ∑ a : Fin N, jimboWeight q a := by
@@ -172,8 +180,8 @@ theorem eval₂_homflyUnknot_pow (K : Type*) [Field K] {R : Type*} [CommRing R]
 /-! ### Interpolating the weighted traces -/
 
 variable (K) in
-/-- The weighted Jimbo trace with `N` colours at `q = X`, extended linearly over the
-`N`-th HOMFLY specialization to the group algebra with HOMFLY coefficients. -/
+/-- The weighted Jimbo trace with {lean}`N` colours at $`q = X`, extended linearly over the
+{lean}`N`-th HOMFLY specialization to the group algebra with HOMFLY coefficients. -/
 private def traceEval (N n : ℕ) :
     (LaurentPolynomial (LaurentPolynomial K))[BraidGroup n] →+ RatFunc K :=
   liftNC (homflySpecialization K N).toAddMonoidHom fun b ↦
@@ -193,7 +201,7 @@ private theorem traceEval_smul (N n : ℕ) (c : LaurentPolynomial (LaurentPolyno
   | add x x' hx hx' => rw [smul_add, map_add, map_add, hx, hx', mul_add]
   | smul r x hx => rw [smul_smul, hx, hx, map_mul, mul_assoc]
 
-/-- The weighted traces kill the Hecke skein relators with parameter `z`. -/
+/-- The weighted traces kill the Hecke skein relators with parameter $`z`. -/
 private theorem traceEval_heckeRelator (N n : ℕ) (b c : BraidGroup n) (i : Fin (n - 1)) :
     traceEval K N n (BraidGroup.heckeRelator _ (C (T 1)) b c i) = 0 := by
   rw [BraidGroup.heckeRelator_def, map_sub, map_sub, traceEval_single, traceEval_single,
@@ -201,7 +209,7 @@ private theorem traceEval_heckeRelator (N n : ℕ) (b c : BraidGroup n) (i : Fin
   simp
 
 variable (K) in
-/-- The elements of the group algebra whose extended weighted traces are, for all `N`
+/-- The elements of the group algebra whose extended weighted traces are, for all $`N`
 simultaneously, the specializations of a two-variable Laurent polynomial divisible by the
 unknot value. -/
 private def realizable (n : ℕ) :
@@ -224,9 +232,9 @@ private theorem single_mem_realizable_iff {n : ℕ} (b : BraidGroup n) :
       jimboWeightedTrace (N := N) (Units.mk0 (RatFunc.X : RatFunc K) RatFunc.X_ne_zero) b := by
   simp [realizable, traceEval_single]
 
-/-- **The weighted Jimbo traces interpolate.** For every braid there is a two-variable Laurent
-polynomial whose specialization `a = q ^ N`, `z = q - q⁻¹` is the weighted trace of the braid in
-the Jimbo representation with `N` colours, for every `N`. The polynomial is divisible by
+/-- *The weighted Jimbo traces interpolate.* For every braid there is a two-variable Laurent
+polynomial whose specialization $`a = q^N`, $`z = q - q^{-1}` is the weighted trace of the braid in
+the Jimbo representation with $`N` colours, for every $`N`. The polynomial is divisible by
 the unknot value, so dividing by that value still gives a Laurent polynomial. -/
 theorem exists_homflySpecialization_eq_jimboWeightedTrace {n : ℕ} (b : BraidGroup (n + 1)) :
     ∃ P : LaurentPolynomial (LaurentPolynomial K), homflyUnknot K ∣ P ∧
@@ -269,11 +277,11 @@ open KnotTheory
 
 variable (K : Type*) [Field K]
 
-/-- The HOMFLY polynomial of the closure of a braid, in `K[a, a⁻¹, z, z⁻¹]` with `z` the inner
-and `a` the outer Laurent variable. It is the writhe normalization `a ^ (-e)`, for exponent sum
-`e`, of the interpolation of the weighted Jimbo traces, so its `sl_N` specializations are the
-normalized Jimbo traces (`homflySpecialization_homfly`), which determine it. The unknot has value
-`(a - a⁻¹) z⁻¹`. -/
+/-- The HOMFLY polynomial of the closure of a braid, in $`K[a, a^{-1}, z, z^{-1}]` with $`z` the
+inner and $`a` the outer Laurent variable. It is the writhe normalization $`a^{-e}`, for exponent
+sum $`e`, of the interpolation of the weighted Jimbo traces, so its $`sl_N` specializations are the
+normalized Jimbo traces ({forward}`homflySpecialization_homfly`), which determine it. The unknot has
+value $`(a - a^{-1}) z^{-1}`. -/
 def homfly (β : MarkovBraid) : LaurentPolynomial (LaurentPolynomial K) :=
   T (-Multiplicative.toAdd (ArtinGroup.exponentSum _ β.braid)) *
     (exists_homflySpecialization_eq_jimboWeightedTrace (K := K) β.braid).choose
@@ -285,8 +293,8 @@ theorem homflyUnknot_dvd_homfly (β : MarkovBraid) : homflyUnknot K ∣ β.homfl
   exact dvd_mul_of_dvd_right
     (exists_homflySpecialization_eq_jimboWeightedTrace (K := K) β.braid).choose_spec.1 _
 
-/-- **The `sl_N` specializations of the HOMFLY polynomial** are the writhe-normalized Jimbo
-traces with `N` colours at `q = X`. -/
+/-- *The $`sl_N` specializations of the HOMFLY polynomial* are the writhe-normalized Jimbo
+traces with {lean}`N` colours at $`q = X`. -/
 @[simp]
 theorem homflySpecialization_homfly (β : MarkovBraid) (N : ℕ) :
     homflySpecialization K N (β.homfly K) =
@@ -295,7 +303,7 @@ theorem homflySpecialization_homfly (β : MarkovBraid) (N : ℕ) :
     jimboTrace_def, homflySpecialization_T]
   simp [← zpow_natCast, ← zpow_mul]
 
-/-- **Uniqueness of the HOMFLY polynomial**: a two-variable Laurent polynomial whose
+/-- *Uniqueness of the HOMFLY polynomial*: a two-variable Laurent polynomial whose
 positive-rank specializations are the normalized Jimbo traces of a braid is its HOMFLY
 polynomial. -/
 theorem homfly_eq_of_homflySpecialization_eq {β : MarkovBraid}
@@ -306,8 +314,8 @@ theorem homfly_eq_of_homflySpecialization_eq {β : MarkovBraid}
   homflySpecialization_jointly_injective K <| funext fun N ↦
     (homflySpecialization_homfly K β (N + 1)).trans (h N).symm
 
-/-- The HOMFLY polynomial of the trivial braid on `n + 1` strands, whose closure is the
-`(n + 1)`-component unlink. -/
+/-- The HOMFLY polynomial of the trivial braid on $`n + 1` strands, whose closure is the
+$`(n + 1)`-component unlink. -/
 @[simp]
 theorem homfly_one (n : ℕ) : homfly K ⟨n, 1⟩ = homflyUnknot K ^ (n + 1) :=
   homfly_eq_of_homflySpecialization_eq K fun N ↦ by
@@ -326,7 +334,7 @@ theorem homfly_strandIncl {n : ℕ} (b : BraidGroup (n + 1)) :
   rw [BraidGroup.exponentSum_strandIncl, jimboWeightedTrace_strandIncl]
   ring
 
-/-- **The HOMFLY skein relation** `a P(L₊) - a⁻¹ P(L₋) = z P(L₀)`, for a crossing in any braid
+/-- *The HOMFLY skein relation* $`a P(L_+) - a^{-1} P(L_-) = z P(L_0)`, for a crossing in any braid
 context. -/
 theorem homfly_skein {n : ℕ} (b c : BraidGroup (n + 1)) (i : Fin n) :
     T 1 * homfly K ⟨n, b * BraidGroup.sigma (n := n + 1) i * c⟩ -
@@ -339,7 +347,7 @@ theorem homfly_skein {n : ℕ} (b c : BraidGroup (n + 1)) (i : Fin n) :
 
 end MarkovBraid
 
-/-- **The HOMFLY polynomial is a link invariant on braid closures**: Markov-equivalent braids
+/-- *The HOMFLY polynomial is a link invariant on braid closures*: Markov-equivalent braids
 have the same HOMFLY polynomial. -/
 theorem MarkovEquiv.homfly_eq (K : Type*) [Field K] {β γ : MarkovBraid} (h : MarkovEquiv β γ) :
     β.homfly K = γ.homfly K :=
@@ -350,10 +358,10 @@ namespace MarkovBraid
 
 open KnotTheory
 
-/-- Whenever `q - q⁻¹` is a unit `u : Rˣ`, evaluating the unreduced HOMFLY polynomial `β.homfly K`
-at `a = q ^ N` and `z = u` equals the writhe-normalized `N`-colour Jimbo trace `β.jimboTrace q`,
-for every `N : ℕ` (including `N = 0`) and with no nonvanishing assumption on the quantum
-dimension. -/
+/-- Whenever $`q - q^{-1}` is a unit $`u : R^x`, evaluating the unreduced HOMFLY polynomial
+{lean}`β.homfly K` at $`a = q^N` and $`z = u` equals the writhe-normalized {lean}`N`-colour Jimbo
+trace {lean}`β.jimboTrace q`, for every $`N : \mathbb{N}` (including $`N = 0`) and with no
+nonvanishing assumption on the quantum dimension. -/
 theorem eval₂_homfly_eq_jimboTrace (K : Type*) [Field K] {R : Type*} [CommRing R]
     (β : MarkovBraid) (φ : K →+* R) (q u : Rˣ) (hu : (u : R) = (q : R) - ↑q⁻¹) (N : ℕ) :
     eval₂ (eval₂ φ u) (q ^ N) (β.homfly K) = β.jimboTrace (N := N) q := by

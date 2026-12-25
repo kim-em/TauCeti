@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.SmoothLink.Basic
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.SmoothAmbientIsotopy.Basic
 
+set_option doc.verso true
+
 /-! # Smooth ambient isotopy of smooth links
 
 This file specializes the smooth ambient-isotopy relation to labeled smooth links.  A single
@@ -16,9 +18,9 @@ relation used for equivalence of geometric link presentations.
 
 ## References
 
-* G. Burde and H. Zieschang, *Knots*, 2nd ed., Chapter 1, for ambient isotopy as
+* G. Burde and H. Zieschang, _Knots_, 2nd ed., Chapter 1, for ambient isotopy as
   knot and link equivalence.
-* M. Hirsch, *Differential Topology*, Chapter 8, for smooth isotopies.
+* M. Hirsch, _Differential Topology_, Chapter 8, for smooth isotopies.
 -/
 
 public section

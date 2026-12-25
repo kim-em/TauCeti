@@ -7,17 +7,20 @@ module
 
 public import Mathlib.LinearAlgebra.Alternating.Curry
 public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating maps on translated arguments
 
-Subtracting a common vector `b` from every argument of an alternating map only produces the terms
-in which `b` replaces a single argument, since every term containing `b` twice vanishes
-(`AlternatingMap.map_sub_const`). Applied to the edge vectors `w i.succ - w 0` of a simplex with
-vertices `w 0, …, w n`, this gives the alternating sum of the values on the faces
-`Fin.removeNth j w` (`AlternatingMap.map_succ_sub_zero`). This is how a form evaluated on the edges
-of the face opposite the origin of the standard simplex splits into its coordinate coefficients, in
-the boundary term of Stokes' theorem for simplices.
+Subtracting a common vector $`b` from every argument of an alternating map only produces the terms
+in which $`b` replaces a single argument, since every term containing $`b` twice vanishes
+({forward}`AlternatingMap.map_sub_const`). Applied to the edge vectors $`w(i + 1) - w(0)` of a
+simplex with vertices $`w 0, \ldots, w n`, this gives the alternating sum of the values on the faces
+{forward_lean}`Fin.removeNth j w` ({forward}`AlternatingMap.map_succ_sub_zero`). This is how a form
+evaluated on the edges of the face opposite the origin of the standard simplex splits into its
+coordinate coefficients, in the boundary term of Stokes' theorem for simplices.
 -/
 
 public section
@@ -29,8 +32,8 @@ namespace AlternatingMap
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N]
 
-/-- Subtracting a common vector `b` from every argument of an alternating map leaves the original
-value minus the values in which `b` replaces one argument. -/
+/-- Subtracting a common vector {lean}`b` from every argument of an alternating map leaves the
+original value minus the values in which {lean}`b` replaces one argument. -/
 theorem map_sub_const {ι : Type*} [Fintype ι] [DecidableEq ι] (f : M [⋀^ι]→ₗ[R] N) (v : ι → M)
     (b : M) : f (fun i ↦ v i - b) = f v - ∑ i, f (update v i b) := by
   -- Index the arguments by `Fin n` along `Fintype.equivFin ι`, and induct on `n`.
@@ -64,8 +67,9 @@ theorem map_sub_const {ι : Type*} [Fintype ι] [DecidableEq ι] (f : M [⋀^ι]
     rw [← Fin.update_cons_zero (x := v 0), Fin.cons_self_tail]
     abel
 
-/-- An alternating map evaluated on the edge vectors `w i.succ - w 0` of a simplex with vertices
-`w 0, …, w n` is the alternating sum of its values on the faces `Fin.removeNth j w`. -/
+/-- An alternating map evaluated on the edge vectors $`w(i + 1) - w(0)` of a simplex with vertices
+$`w 0, \ldots, w n` is the alternating sum of its values on the faces
+{forward_lean}`Fin.removeNth j w`. -/
 theorem map_succ_sub_zero {n : ℕ} (f : M [⋀^Fin n]→ₗ[R] N) (w : Fin (n + 1) → M) :
     f (fun i ↦ w i.succ - w 0) = ∑ j : Fin (n + 1), (-1 : R) ^ (j : ℕ) • f (j.removeNth w) := by
   rw [map_sub_const, Fin.sum_univ_succ, Fin.removeNth_zero]

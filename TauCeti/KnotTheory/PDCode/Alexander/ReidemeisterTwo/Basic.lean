@@ -8,52 +8,57 @@ module
 public import TauCeti.KnotTheory.PDCode.Alexander.Basic
 public import TauCeti.KnotTheory.PDCode.Alexander.ReidemeisterTwo.Clasp
 public import TauCeti.KnotTheory.PDCode.Oriented.ClaspInsertion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alexander module under the second Reidemeister move
 
-The second Reidemeister move between two distinct arcs of an oriented PD-code is the clasp
-insertion `TauCeti.OrientedPDCode.insertClasp`: the arc ending at the half-edge `p` and the arc
-ending at `q` are cut open and routed through two new crossings, one strand over the other at
-both. This file shows that the insertion keeps the Alexander module
-(`TauCeti.OrientedPDCode.AlexanderModule`) up to `ℤ[T;T⁻¹]`-linear equivalence, and therefore
-every elementary ideal.
+The second Reidemeister move between two distinct arcs of an oriented PD-code is the clasp insertion
+{name}`TauCeti.OrientedPDCode.insertClasp`: the arc ending at the half-edge $`p` and the arc ending
+at $`q` are cut open and routed through two new crossings, one strand over the other at both. This
+file shows that the insertion keeps the Alexander module
+({name}`TauCeti.OrientedPDCode.AlexanderModule`) up to $`\mathbb{Z}[T, T^{-1}]`-linear equivalence,
+and therefore every elementary ideal.
 
-Each cut arc is split into three: from its old end to the first new crossing, between the two
-new crossings, and from the second new crossing back to its other old end. On the over-strand the
-three pieces are identified by the relations of the two crossings. On the under-strand the middle
-piece is an affine combination `w • x + (1 - w) • y` of the incoming under-arc `x` and the
-over-arc `y`, and the relation at the second crossing applies the inverse weight `w⁻¹`, since the
-two new crossings have opposite signs (`TauCeti.OrientedPDCode.crossingSign_insertClasp_last`).
-It therefore returns the incoming under-arc: the last piece of each cut arc gives the same
-generator as its first piece. Sending the middle pieces to these affine combinations and every
-other half-edge to itself identifies the two Alexander modules.
+Each cut arc is split into three: from its old end to the first new crossing, between the two new
+crossings, and from the second new crossing back to its other old end. On the over-strand the three
+pieces are identified by the relations of the two crossings. On the under-strand the middle piece is
+an affine combination $`w \cdot x + (1 - w) \cdot y` of the incoming under-arc $`x` and the over-arc
+$`y`, and the relation at the second crossing applies the inverse weight $`w^{-1}`, since the two
+new crossings have opposite signs ({name}`TauCeti.OrientedPDCode.crossingSign_insertClasp_last`). It
+therefore returns the incoming under-arc: the last piece of each cut arc gives the same generator as
+its first piece. Sending the middle pieces to these affine combinations and every other half-edge to
+itself identifies the two Alexander modules.
 
 The two-circle case is treated in
-`TauCeti.KnotTheory.PDCode.Alexander.ReidemeisterTwo.Circles`, and the circle-and-arc insertion
-`TauCeti.OrientedPDCode.insertCircleClasp` in
-`TauCeti.KnotTheory.PDCode.Alexander.ReidemeisterTwo.CircleArc`.
+{module -checked}`TauCeti.KnotTheory.PDCode.Alexander.ReidemeisterTwo.Circles`, and the
+circle-and-arc insertion
+{name (scope := "TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Two.Basic")}`TauCeti.OrientedPDCode.insertCircleClasp`
+in {module -checked}`TauCeti.KnotTheory.PDCode.Alexander.ReidemeisterTwo.CircleArc`.
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.alexanderModuleInsertClaspEquiv`: the clasp insertion keeps the
+* {forward}`TauCeti.OrientedPDCode.alexanderModuleInsertClaspEquiv`: the clasp insertion keeps the
   Alexander module.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.elementaryIdeal_insertClasp`: the clasp insertion, in particular the
-  second Reidemeister move between two arcs, keeps every elementary ideal.
-* `TauCeti.OrientedPDCode.alexanderGenerator_insertClasp_inl_inl_apply_self` and
-  `TauCeti.OrientedPDCode.alexanderGenerator_insertClasp_inl_inl_apply_right`: after the
+* {forward}`TauCeti.OrientedPDCode.elementaryIdeal_insertClasp`: the clasp insertion, in particular
+  the second Reidemeister move between two arcs, keeps every elementary ideal.
+* {forward}`TauCeti.OrientedPDCode.alexanderGenerator_insertClasp_inl_inl_apply_self` and
+  {forward}`TauCeti.OrientedPDCode.alexanderGenerator_insertClasp_inl_inl_apply_right`: after the
   insertion, the two old ends of each cut arc still give the same generator.
-* `TauCeti.OrientedPDCode.alexanderWeight_insertClasp_castSucc_last` and
-  `TauCeti.OrientedPDCode.alexanderWeight_insertClasp_last`: the weights of the two new crossings.
+* {forward}`TauCeti.OrientedPDCode.alexanderWeight_insertClasp_castSucc_last` and
+  {forward}`TauCeti.OrientedPDCode.alexanderWeight_insertClasp_last`: the weights of the two new
+  crossings.
 
 ## References
 
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, Graduate Texts in Mathematics 57,
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, Graduate Texts in Mathematics 57,
   Springer (1977), Chapters VI and VII.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Graduate Texts in Mathematics 175,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Graduate Texts in Mathematics 175,
   Springer (1997), Chapters 1 and 6.
 -/
 
@@ -96,9 +101,9 @@ theorem alexanderWeight_insertClasp_castSucc_castSucc (i : Fin n) (slot : Fin 4)
       D.alexanderWeight i slot := by
   simp [alexanderWeight_def, PDCode.isOver_def]
 
-/-- The weights of the first new crossing. The over-strand has weight `1`, and the under-strand has
-the weight `t` or `t⁻¹` of the meridian of the over-strand: the strand through `q` when `b` holds,
-and the strand through `p` otherwise. -/
+/-- The weights of the first new crossing. The over-strand has weight $`1`, and the under-strand has
+the weight $`t` or $`t^{-1}` of the meridian of the over-strand: the strand through {lean}`q` when
+{lean}`b` holds, and the strand through {lean}`p` otherwise. -/
 @[simp]
 theorem alexanderWeight_insertClasp_castSucc_last (slot : Fin 4) :
     (D.insertClasp p q b hqp hqe).alexanderWeight (Fin.last n).castSucc slot =
@@ -126,8 +131,8 @@ theorem alexanderWeight_insertClasp_last (slot : Fin 4) :
   cases b <;> cases hp : D.orientation p <;> cases hq : D.orientation q <;> fin_cases slot <;>
     simp [PDCode.isOver_def, hp, hq]
 
-/-- Along the strand through `q`, the weight of slot `0` of the second new crossing is inverse to
-the weight of slot `1` of the first. -/
+/-- Along the strand through {lean}`q`, the weight of slot $`0` of the second new crossing is
+inverse to the weight of slot $`1` of the first. -/
 private theorem alexanderWeight_insertClasp_last_zero_mul :
     (D.insertClasp p q b hqp hqe).alexanderWeight (Fin.last (n + 1)) 0 *
       (D.insertClasp p q b hqp hqe).alexanderWeight (Fin.last n).castSucc 1 = 1 := by
@@ -136,8 +141,8 @@ private theorem alexanderWeight_insertClasp_last_zero_mul :
     simp only [Bool.false_eq_true, ↓reduceIte, Matrix.cons_val_zero, Matrix.cons_val_one, mul_one,
       ← T_add, neg_add_cancel, add_neg_cancel, T_zero]
 
-/-- Along the strand through `p`, the weight of slot `1` of the second new crossing is inverse to
-the weight of slot `0` of the first. -/
+/-- Along the strand through {lean}`p`, the weight of slot $`1` of the second new crossing is
+inverse to the weight of slot $`0` of the first. -/
 private theorem alexanderWeight_insertClasp_last_one_mul :
     (D.insertClasp p q b hqp hqe).alexanderWeight (Fin.last (n + 1)) 1 *
       (D.insertClasp p q b hqp hqe).alexanderWeight (Fin.last n).castSucc 0 = 1 := by
@@ -146,8 +151,9 @@ private theorem alexanderWeight_insertClasp_last_one_mul :
     simp only [Bool.false_eq_true, ↓reduceIte, Matrix.cons_val_zero, Matrix.cons_val_one, mul_one,
       ← T_add, neg_add_cancel, add_neg_cancel, T_zero]
 
-/-- The same strand is over at both new crossings: the strand through `p` (slots `0` of the first
-and `1` of the second) or the strand through `q` (slots `1` of the first and `0` of the second). -/
+/-- The same strand is over at both new crossings: the strand through {lean}`p` (slots $`0` of the
+first and $`1` of the second) or the strand through {lean}`q` (slots $`1` of the first and $`0` of
+the second). -/
 private theorem alexanderWeight_insertClasp_over :
     ((D.insertClasp p q b hqp hqe).alexanderWeight (Fin.last n).castSucc 0 = 1 ∧
         (D.insertClasp p q b hqp hqe).alexanderWeight (Fin.last (n + 1)) 1 = 1) ∨
@@ -157,8 +163,8 @@ private theorem alexanderWeight_insertClasp_over :
 
 /-! ### The generators of the cut arcs -/
 
-/-- In the code with the clasp, the relations of the two new crossings identify slots `2` and `3`
-of the second crossing with slots `1` and `0` of the first. -/
+/-- In the code with the clasp, the relations of the two new crossings identify slots $`2` and $`3`
+of the second crossing with slots $`1` and $`0` of the first. -/
 private theorem alexanderGenerator_insertClasp_inr_two_three :
     (D.insertClasp p q b hqp hqe).alexanderGenerator (.inl (halfEdgeSuccEquiv (n + 1) (.inr 2))) =
         (D.insertClasp p q b hqp hqe).alexanderGenerator
@@ -186,7 +192,7 @@ private theorem alexanderGenerator_insertClasp_inr_two_three :
   refine ⟨rB₀.trans h₀, ?_⟩
   rw [rB₁, rB₀, h₀, h₁]
 
-/-- After the clasp is inserted, the two old ends of the arc cut at `p` still give the same
+/-- After the clasp is inserted, the two old ends of the arc cut at {lean}`p` still give the same
 generator of the Alexander module. -/
 @[simp]
 theorem alexanderGenerator_insertClasp_inl_inl_apply_self :
@@ -202,7 +208,7 @@ theorem alexanderGenerator_insertClasp_inl_inl_apply_self :
     insertClasp_edgePair_inl_inr_zero] at hend hstart
   rw [hend, hstart, (alexanderGenerator_insertClasp_inr_two_three D p q b hqp hqe).2]
 
-/-- After the clasp is inserted, the two old ends of the arc cut at `q` still give the same
+/-- After the clasp is inserted, the two old ends of the arc cut at {lean}`q` still give the same
 generator of the Alexander module. -/
 @[simp]
 theorem alexanderGenerator_insertClasp_inl_inl_apply_right :
@@ -220,8 +226,9 @@ theorem alexanderGenerator_insertClasp_inl_inl_apply_right :
 
 /-! ### The equivalence of Alexander modules -/
 
-/-- The images of the slots of the first new crossing: the arcs at `p` and `q`, and the affine
-combinations that the relations at its slots `0` and `1` prescribe for slots `2` and `3`. -/
+/-- The images of the slots of the first new crossing: the arcs at {lean}`p` and {lean}`q`, and the
+affine combinations that the relations at its slots $`0` and $`1` prescribe for slots $`2` and $`3`.
+-/
 private def claspFirst : Fin 4 → D.AlexanderModule :=
   claspValue ((D.insertClasp p q b hqp hqe).alexanderWeight (Fin.last n).castSucc 0)
     ((D.insertClasp p q b hqp hqe).alexanderWeight (Fin.last n).castSucc 1)
@@ -240,7 +247,7 @@ private theorem claspSecond_eq :
   funext s
   fin_cases s <;> simp [claspSecond, claspFirst]
 
-/-- The images of the generators of the code with the clasp in the Alexander module of `D`. -/
+/-- The images of the generators of the code with the clasp in the Alexander module of {lean}`D`. -/
 private def insertClaspValue :
     Fin (4 * (n + 2)) ⊕ Fin (D.insertClasp p q b hqp hqe).crossinglessComponentCount →
       D.AlexanderModule :=
@@ -251,8 +258,8 @@ private def insertClaspValue :
       (claspSecond D p q b hqp hqe) ((halfEdgeSuccEquiv (n + 1)).symm x))
     fun j ↦ D.alexanderGenerator (.inr (Fin.cast (by simp) j))
 
-/-- The images of the slots of the second new crossing satisfy its relations at slots `0`
-and `1`. -/
+/-- The images of the slots of the second new crossing satisfy its relations at slots $`0`
+and $`1`. -/
 private theorem claspSecond_relations :
     claspSecond D p q b hqp hqe 2 =
         (D.insertClasp p q b hqp hqe).alexanderWeight (Fin.last (n + 1)) 0 •
@@ -271,7 +278,7 @@ private theorem claspSecond_relations :
     (D.alexanderGenerator (.inl p)) (D.alexanderGenerator (.inl q))
 
 /-- The map from the Alexander module of the code with the clasp, sending the old half-edges to
-themselves and the new ones to `claspFirst` and `claspSecond`. -/
+themselves and the new ones to {name}`claspFirst` and {name}`claspSecond`. -/
 private def insertClaspHom :
     (D.insertClasp p q b hqp hqe).AlexanderModule →ₗ[ℤ[T;T⁻¹]] D.AlexanderModule :=
   (D.insertClasp p q b hqp hqe).alexanderLift (insertClaspValue D p q b hqp hqe)
@@ -377,9 +384,9 @@ private theorem insertClaspInvHom_claspFirst (s : Fin 4) :
     simp [-alexanderWeight_insertClasp_castSucc_last, claspFirst,
       insertClaspInvHom_alexanderGenerator, D', arc₀, arc₁, rA₀, rA₁]
 
-/-- **The second Reidemeister move keeps the Alexander module**: inserting a clasp into two
-distinct arcs gives a code whose Alexander module is `ℤ[T;T⁻¹]`-linearly equivalent to that of
-`D`. The inverse sends every generator of `D` to the generator of the same half-edge or
+/-- *The second Reidemeister move keeps the Alexander module*: inserting a clasp into two
+distinct arcs gives a code whose Alexander module is {lean}`ℤ[T;T⁻¹]`-linearly equivalent to that of
+{lean}`D`. The inverse sends every generator of {lean}`D` to the generator of the same half-edge or
 component. -/
 def alexanderModuleInsertClaspEquiv :
     (D.insertClasp p q b hqp hqe).AlexanderModule ≃ₗ[ℤ[T;T⁻¹]] D.AlexanderModule :=
@@ -421,9 +428,9 @@ theorem alexanderModuleInsertClaspEquiv_apply_alexanderGenerator_inl_inl (x : Fi
       D.alexanderGenerator (.inl x) := by
   simp [alexanderModuleInsertClaspEquiv, insertClaspHom_alexanderGenerator, insertClaspValue]
 
-/-- The equivalence sends the generators of the slots of the first new crossing to the generators
-of the half-edges `p` and `q` at slots `0` and `1`, and at slots `2` and `3` to the combinations
-of these that the relations at slots `0` and `1` of that crossing prescribe. -/
+/-- The equivalence sends the generators of the slots of the first new crossing to the generators of
+the half-edges {lean}`p` and {lean}`q` at slots $`0` and $`1`, and at slots $`2` and $`3` to the
+combinations of these that the relations at slots $`0` and $`1` of that crossing prescribe. -/
 @[simp]
 theorem alexanderModuleInsertClaspEquiv_apply_alexanderGenerator_inl_inl_inr (s : Fin 4) :
     D.alexanderModuleInsertClaspEquiv p q b hqp hqe
@@ -445,9 +452,9 @@ theorem alexanderModuleInsertClaspEquiv_apply_alexanderGenerator_inl_inl_inr (s 
     simp [alexanderModuleInsertClaspEquiv, insertClaspHom_alexanderGenerator, insertClaspValue,
     claspFirst]
 
-/-- The equivalence sends the generators of the slots of the second new crossing at slots `0` and
-`1` to the images of slots `3` and `2` of the first new crossing, to which they are joined, and at
-slots `2` and `3` to the generators of the half-edges `q` and `p`. -/
+/-- The equivalence sends the generators of the slots of the second new crossing at slots $`0` and
+$`1` to the images of slots $`3` and $`2` of the first new crossing, to which they are joined, and
+at slots $`2` and $`3` to the generators of the half-edges {lean}`q` and {lean}`p`. -/
 @[simp]
 theorem alexanderModuleInsertClaspEquiv_apply_alexanderGenerator_inl_inr (s : Fin 4) :
     D.alexanderModuleInsertClaspEquiv p q b hqp hqe
@@ -491,7 +498,7 @@ theorem alexanderModuleInsertClaspEquiv_symm_apply_alexanderGenerator
         g :=
   insertClaspInvHom_alexanderGenerator D p q b hqp hqe g
 
-/-- **The second Reidemeister move keeps the elementary ideals**: inserting a clasp into two
+/-- *The second Reidemeister move keeps the elementary ideals*: inserting a clasp into two
 distinct arcs leaves every elementary ideal unchanged. -/
 @[simp]
 theorem elementaryIdeal_insertClasp (k : ℕ) :

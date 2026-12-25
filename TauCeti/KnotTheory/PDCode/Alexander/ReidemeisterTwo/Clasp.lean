@@ -10,16 +10,19 @@ public import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shared Alexander clasp algebra
 
-The slot assignment `TauCeti.claspValue` and cancellation lemma `TauCeti.clasp_relations`
-supply the same local algebra for the two-arc and two-circle second Reidemeister moves,
-over any ring and module, independently of PD codes or Laurent coefficients.
-The hypotheses of `clasp_relations` say that each second-crossing weight inverts the
-first-crossing weight at the slot joined to it by a clasp arc, and that the same strand
-is over at both crossings (with weight `1`).
+The slot assignment {forward}`TauCeti.claspValue` and cancellation lemma
+{forward}`TauCeti.clasp_relations` supply the same local algebra for the two-arc and two-circle
+second Reidemeister moves, over any ring and module, independently of PD codes or Laurent
+coefficients. The hypotheses of {forward (full := TauCeti.clasp_relations)}`clasp_relations` say
+that each second-crossing weight inverts the first-crossing weight at the slot joined to it by a
+clasp arc, and that the same strand is over at both crossings (with weight $`1`).
 -/
 
 public section
@@ -28,10 +31,10 @@ namespace TauCeti
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- The values at the slots of a clasp. The scalars `w₀`, `w₁` are the first crossing's
-weights at slots `0`, `1`, whose values are `x`, `y`. The index `i` selects one of the two
-crossings and `s` one of its four slots. The first crossing's relations determine slots
-`2`, `3`; slots `0`, `1` of the second crossing join slots `3`, `2` of the first. -/
+/-- The values at the slots of a clasp. The scalars {lean}`w₀`, {lean}`w₁` are the first crossing's
+weights at slots $`0`, $`1`, whose values are {lean}`x`, {lean}`y`. The index {lean}`i` selects one
+of the two crossings and {lean}`s` one of its four slots. The first crossing's relations determine
+slots $`2`, $`3`; slots $`0`, $`1` of the second crossing join slots $`3`, $`2` of the first. -/
 def claspValue (w₀ w₁ : R) (x y : M) (i : Fin 2) (s : Fin 4) : M :=
   let u := w₀ • x + (1 - w₀) • y
   let v := w₁ • y + (1 - w₁) • u
@@ -39,39 +42,39 @@ def claspValue (w₀ w₁ : R) (x y : M) (i : Fin 2) (s : Fin 4) : M :=
 
 variable (w₀ w₁ : R) (x y : M)
 
-/-- Slot `0` of the first crossing carries the first incoming value. -/
+/-- Slot $`0` of the first crossing carries the first incoming value. -/
 @[simp]
 theorem claspValue_zero_zero : claspValue w₀ w₁ x y 0 0 = x := by rfl
 
-/-- Slot `1` of the first crossing carries the second incoming value. -/
+/-- Slot $`1` of the first crossing carries the second incoming value. -/
 @[simp]
 theorem claspValue_zero_one : claspValue w₀ w₁ x y 0 1 = y := by rfl
 
-/-- The first crossing's slot `0` relation prescribes slot `2`. -/
+/-- The first crossing's slot $`0` relation prescribes slot $`2`. -/
 @[simp]
 theorem claspValue_zero_two :
     claspValue w₀ w₁ x y 0 2 = w₀ • x + (1 - w₀) • y := by rfl
 
-/-- The first crossing's slot `1` relation prescribes slot `3`. -/
+/-- The first crossing's slot $`1` relation prescribes slot $`3`. -/
 @[simp]
 theorem claspValue_zero_three :
     claspValue w₀ w₁ x y 0 3 = w₁ • y + (1 - w₁) • claspValue w₀ w₁ x y 0 2 := by rfl
 
-/-- Slot `0` of the second crossing joins slot `3` of the first. -/
+/-- Slot $`0` of the second crossing joins slot $`3` of the first. -/
 @[simp]
 theorem claspValue_one_zero :
     claspValue w₀ w₁ x y 1 0 = claspValue w₀ w₁ x y 0 3 := by rfl
 
-/-- Slot `1` of the second crossing joins slot `2` of the first. -/
+/-- Slot $`1` of the second crossing joins slot $`2` of the first. -/
 @[simp]
 theorem claspValue_one_one :
     claspValue w₀ w₁ x y 1 1 = claspValue w₀ w₁ x y 0 2 := by rfl
 
-/-- Slot `2` of the second crossing joins slot `1` of the first. -/
+/-- Slot $`2` of the second crossing joins slot $`1` of the first. -/
 @[simp]
 theorem claspValue_one_two : claspValue w₀ w₁ x y 1 2 = y := by rfl
 
-/-- Slot `3` of the second crossing joins slot `0` of the first. -/
+/-- Slot $`3` of the second crossing joins slot $`0` of the first. -/
 @[simp]
 theorem claspValue_one_three : claspValue w₀ w₁ x y 1 3 = x := by rfl
 
@@ -80,9 +83,9 @@ theorem claspValue_rev_rev (i : Fin 2) (s : Fin 4) :
     claspValue w₀ w₁ x y (Fin.rev i) (Fin.rev s) = claspValue w₀ w₁ x y i s := by
   fin_cases i <;> fin_cases s <;> simp [Fin.rev]
 
-/-- If the first crossing prescribes `x₂` and `x₃`, the second returns `x₁` and `x₀`:
-`c₀` inverts `a₁` and `c₁` inverts `a₀`, the first-crossing weights at the slots joined
-by clasp arcs, and the same strand has weight `1` at both crossings. -/
+/-- If the first crossing prescribes {lean}`x₂` and {lean}`x₃`, the second returns {lean}`x₁` and
+{lean}`x₀`: {lean}`c₀` inverts {lean}`a₁` and {lean}`c₁` inverts {lean}`a₀`, the first-crossing
+weights at the slots joined by clasp arcs, and the same strand has weight $`1` at both crossings. -/
 theorem clasp_relations {a₀ a₁ c₀ c₁ : R} {x₀ x₁ x₂ x₃ : M}
     (h₀ : c₀ * a₁ = 1) (h₁ : c₁ * a₀ = 1)
     (hover : (a₀ = 1 ∧ c₁ = 1) ∨ (a₁ = 1 ∧ c₀ = 1))

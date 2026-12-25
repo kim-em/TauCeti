@@ -8,51 +8,57 @@ module
 public import TauCeti.KnotTheory.PDCode.Kauffman
 import Mathlib.Tactic.LinearCombination
 import TauCeti.GroupTheory.Perm.SumCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Reidemeister move on PD-codes
 
-The first Reidemeister move adds a kink to an arc of a diagram: the arc is cut open and a small
-loop crossing itself once is spliced in. On a PD-code with `n` crossings,
-`TauCeti.PDCode.reidemeisterOne D h b` adds this kink to the arc ending at the half-edge `h`. The
-new crossing is the last one, `Fin.last n`, and its four slots take the last four half-edge
-positions (`TauCeti.PDCode.halfEdgeSuccEquiv`). Slot `0` is joined to `h`, slot `1` to the other
-end of the old arc, and slots `2` and `3` to each other. So the strand coming from `h` enters at
-slot `0`, leaves through slot `2`, comes back round the loop into slot `3`, and leaves through
-slot `1`. The Boolean `b` is the over-pair indicator of the new crossing. With `b = true` the
-crossing looks like the one of `TauCeti.PDCode.kink`, which is the kink added to a crossing-free
-circle instead.
+The first Reidemeister move adds a kink to an arc of a diagram: the arc is cut open and a small loop
+crossing itself once is spliced in. On a PD-code with $`n` crossings,
+{forward_lean}`TauCeti.PDCode.reidemeisterOne D h b` adds this kink to the arc ending at the
+half-edge $`h`. The new crossing is the last one, {forward_lean}`Fin.last n`, and its four slots
+take the last four half-edge positions ({name}`TauCeti.PDCode.halfEdgeSuccEquiv`). Slot $`0` is
+joined to $`h`, slot $`1` to the other end of the old arc, and slots $`2` and $`3` to each other. So
+the strand coming from $`h` enters at slot $`0`, leaves through slot $`2`, comes back round the loop
+into slot $`3`, and leaves through slot $`1`. The Boolean $`b` is the over-pair indicator of the new
+crossing. With {forward_lean}`b = true` the crossing looks like the one of
+{name}`TauCeti.PDCode.kink`, which is the kink added to a crossing-free circle instead.
 
 The move keeps the number of components. A state of the new code leaves the circles of its
 restriction to the old crossings, plus one more exactly when its smoothing at the new crossing joins
-slot `2` to slot `3` and so cuts the loop off; the other smoothing runs along the kink. That first
-smoothing is the `A`-smoothing when `b = true` and the `B`-smoothing when `b = false`, so the
-Kauffman bracket gets multiplied by `a * δ + a⁻¹ = -a ^ 3` when `b = true` and by
-`a + a⁻¹ * δ = -a⁻¹ ^ 3` when `b = false`, where `δ = -(a ^ 2 + a⁻¹ ^ 2)`. Up to this framing factor
-the bracket is invariant under the first Reidemeister move. The writhe of an oriented code corrects
-that factor, and the second and third moves leave the bracket unchanged; neither is treated here.
+slot $`2` to slot $`3` and so cuts the loop off; the other smoothing runs along the kink. That first
+smoothing is the $`A`-smoothing when {forward_lean}`b = true` and the $`B`-smoothing when
+{forward_lean}`b = false`, so the Kauffman bracket gets multiplied by
+$`a \cdot \delta + a^{-1} = -a^3` when {forward_lean}`b = true` and by
+$`a + a^{-1} \cdot \delta = -{a^{-1}}^3` when {forward_lean}`b = false`, where
+$`\delta = -(a^2 + {a^{-1}}^2)`. Up to this framing factor the bracket is invariant under the first
+Reidemeister move. The writhe of an oriented code corrects that factor, and the second and third
+moves leave the bracket unchanged; neither is treated here.
 
 ## Main definitions
 
-* `TauCeti.PDCode.reidemeisterOne`: add a kink to an arc of a PD-code.
+* {forward}`TauCeti.PDCode.reidemeisterOne`: add a kink to an arc of a PD-code.
 
 ## Main results
 
-* `TauCeti.PDCode.stateLoopCount_reidemeisterOne`: a state of the new code leaves one circle more
-  than its restriction to the old crossings exactly when it cuts off the loop of the kink.
-* `TauCeti.PDCode.crossingComponentCount_reidemeisterOne`: the move keeps the number of
+* {forward}`TauCeti.PDCode.stateLoopCount_reidemeisterOne`: a state of the new code leaves one
+  circle more than its restriction to the old crossings exactly when it cuts off the loop of the
+  kink.
+* {forward}`TauCeti.PDCode.crossingComponentCount_reidemeisterOne`: the move keeps the number of
   components.
-* `TauCeti.PDCode.kauffmanBracket_reidemeisterOne`: the move multiplies the Kauffman bracket by
-  `-a ^ 3` or `-a⁻¹ ^ 3`, depending on the crossing it adds.
-* `TauCeti.PDCode.mirror_reidemeisterOne`: mirroring the new code adds the mirror kink to the
-  mirror code.
+* {forward}`TauCeti.PDCode.kauffmanBracket_reidemeisterOne`: the move multiplies the Kauffman
+  bracket by $`-a^3` or $`-{a^{-1}}^3`, depending on the crossing it adds.
+* {forward}`TauCeti.PDCode.mirror_reidemeisterOne`: mirroring the new code adds the mirror kink to
+  the mirror code.
 
 ## References
 
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395-407.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1 (the
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395-407.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1 (the
   Reidemeister moves) and Chapter 3 (the bracket under the Reidemeister moves).
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2-3 (the PD convention).
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2-3 (the PD convention).
 -/
 
 public section
@@ -69,17 +75,17 @@ section Kink
 
 /-! ### The arcs of a kink, on the sum of the old half-edges and the new slots
 
-A kink's arcs are built as a permutation of `α ⊕ Fin 4`: `α` holds the old half-edges and
-`Fin 4` the four slots of the new crossing. With `e` the old arcs and `h` a half-edge, the
-arc from `h` to `e h` is cut and spliced through the slots. This helper and the orbit counts
-below serve only the proofs in this file. -/
+A kink's arcs are built as a permutation of {forward_lean}`α ⊕ Fin 4`: $`\alpha` holds the old
+half-edges and {lean}`Fin 4` the four slots of the new crossing. With {name}`e` the old arcs and
+$`h` a half-edge, the arc from $`h` to $`e(h)` is cut and spliced through the slots. This helper and
+the orbit counts below serve only the proofs in this file. -/
 
 variable {α : Type*} [DecidableEq α] {e : Perm α} {h : α}
 
-/-- The arcs of the code with a kink added at `h`: slot `0` is joined to `h`, slot `1` to `e h`,
-slot `2` to slot `3`, and every other half-edge to its old partner. It is `e` together with the
-arcs `0`-`1` and `2`-`3` of `TauCeti.PDCode.kink`, conjugated by the transposition of `e h` with
-slot `0`. -/
+/-- The arcs of the code with a kink added at {lean}`h`: slot $`0` is joined to {lean}`h`, slot $`1`
+to {lean}`e h`, slot $`2` to slot $`3`, and every other half-edge to its old partner. It is
+{name}`e` together with the arcs $`0`-$`1` and $`2`-$`3` of {name}`TauCeti.PDCode.kink`, conjugated
+by the transposition of {lean}`e h` with slot $`0`. -/
 private def kinkPerm (e : Perm α) (h : α) : Perm (α ⊕ Fin 4) :=
   swap (.inl (e h)) (.inr 0) * Perm.sumCongr e (slotSmoothing true) * swap (.inl (e h)) (.inr 0)
 
@@ -107,9 +113,11 @@ private theorem kinkPerm_inl_of_ne {x : α} (hx : x ≠ h) (hx' : x ≠ e h) :
   have h₁ : e x ≠ e h := fun hxh => hx (e.injective hxh)
   simp [kinkPerm, swap_apply_of_ne_of_ne, hx', h₁]
 
-/-- For any permutation `r` of the four slots, `Perm.sumCongr T r * kinkPerm e h` is
-`Perm.sumCongr (T * e) (r * slotSmoothing true)` (that is, `slotSmoothing true` followed by `r` on
-the slots), multiplied on the right by `swap (.inl h) (.inr 1)` and `swap (.inl (e h)) (.inr 0)`. -/
+/-- For any permutation {lean}`r` of the four slots, {lean}`Perm.sumCongr T r * kinkPerm e h` is
+{lean}`Perm.sumCongr (T * e) (r * slotSmoothing true)` (that is, {lean}`slotSmoothing true` followed
+by {lean}`r` on the slots), multiplied on the right by
+{lean}`(swap (.inl h) (.inr 1) : Perm (α ⊕ Fin 4))` and
+{lean}`(swap (.inl (e h)) (.inr 0) : Perm (α ⊕ Fin 4))`. -/
 private theorem sumCongr_mul_kinkPerm (T : Perm α) (r : Perm (Fin 4)) :
     Perm.sumCongr T r * kinkPerm e h =
       Perm.sumCongr (T * e) (r * slotSmoothing true) * swap (.inl h) (.inr 1) *
@@ -122,9 +130,10 @@ private theorem sumCongr_mul_kinkPerm (T : Perm α) (r : Perm (Fin 4)) :
       swap (.inl (e h)) (.inr 0) := by rw [kinkPerm, key]
   rw [hk, ← mul_assoc, ← mul_assoc, ← Perm.sumCongr_mul]
 
-/-- Closing the new crossing by a perfect matching `τ` of its four slots, after the arcs of the
-kink, leaves the orbits of the old traversal `T * e`, plus two more exactly when `τ` is the
-`true` smoothing `slotSmoothing true`, which pairs slots `0`-`1` and `2`-`3`. -/
+/-- Closing the new crossing by a perfect matching {lean}`τ` of its four slots, after the arcs of
+the kink, leaves the orbits of the old traversal $`T \cdot e`, plus two more exactly when {lean}`τ`
+is the {name}`true` smoothing {lean}`slotSmoothing true`, which pairs slots $`0`-$`1` and $`2`-$`3`.
+-/
 private theorem orbitCount_sumCongr_mul_kinkPerm [Finite α] (T : Perm α) {τ : Perm (Fin 4)}
     (hτ : IsPerfectMatching τ) :
     orbitCount (Perm.sumCongr T τ * kinkPerm e h) =
@@ -140,8 +149,8 @@ private theorem orbitCount_sumCongr_mul_kinkPerm [Finite α] (T : Perm α) {τ :
 
 end Kink
 
-/-- The arcs of a code with a kink added at `h`, as a perfect matching of the old half-edges and
-the four new slots. -/
+/-- The arcs of a code with a kink added at {lean}`h`, as a perfect matching of the old half-edges
+and the four new slots. -/
 private def kinkMatching (e : PerfectMatching (Fin (4 * n))) (h : Fin (4 * n)) :
     PerfectMatching (Fin (4 * n) ⊕ Fin 4) :=
   PerfectMatching.mk (kinkPerm e.val h)
@@ -159,10 +168,10 @@ private def kinkMatching (e : PerfectMatching (Fin (4 * n))) (h : Fin (4 * n)) :
       · rw [hy, Perm.sumCongr_apply, Sum.map_inr] at hx
         exact slotSmoothing_ne true t (Sum.inr_injective hx))
 
-/-- **The first Reidemeister move**: add a kink, with over-pair indicator `b`, to the arc of `D`
-ending at the half-edge `h`. The new crossing is `Fin.last n`. Its slot `0` is joined to `h`, its
-slot `1` to the other end `D.edgePair.val h` of the old arc, and its slots `2` and `3` to each
-other. -/
+/-- *The first Reidemeister move*: add a kink, with over-pair indicator {lean}`b`, to the arc of
+{lean}`D` ending at the half-edge {lean}`h`. The new crossing is {lean}`Fin.last n`. Its slot $`0`
+is joined to {lean}`h`, its slot $`1` to the other end {lean}`D.edgePair.val h` of the old arc, and
+its slots $`2` and $`3` to each other. -/
 def reidemeisterOne (D : PDCode n) (h : Fin (4 * n)) (b : Bool) : PDCode (n + 1) where
   halfEdge := (halfEdgeSuccEquiv n).permCongr (Perm.sumCongr D.halfEdge 1)
   edgePair := PerfectMatching.congr (halfEdgeSuccEquiv n) (kinkMatching D.edgePair h)
@@ -189,7 +198,7 @@ variable (D : PDCode n) (h : Fin (4 * n)) (b : Bool)
     (D.reidemeisterOne h b).overPair i.castSucc = D.overPair i := by
   simp [reidemeisterOne]
 
-/-- The over-pair indicator of the new crossing is `b`. -/
+/-- The over-pair indicator of the new crossing is {lean}`b`. -/
 @[simp] theorem reidemeisterOne_overPair_last :
     (D.reidemeisterOne h b).overPair (Fin.last n) = b := by
   simp [reidemeisterOne]
@@ -213,39 +222,39 @@ private theorem reidemeisterOne_edgePair_val :
       (halfEdgeSuccEquiv n).permCongr (kinkPerm D.edgePair.val h) := by
   simp [reidemeisterOne, kinkMatching, PerfectMatching.congr_val, PerfectMatching.val_mk]
 
-/-- The half-edge `h` is joined to slot `0` of the new crossing. -/
+/-- The half-edge {lean}`h` is joined to slot $`0` of the new crossing. -/
 @[simp] theorem reidemeisterOne_edgePair_inl_self :
     (D.reidemeisterOne h b).edgePair.val (halfEdgeSuccEquiv n (.inl h)) =
       halfEdgeSuccEquiv n (.inr 0) := by
   simp [reidemeisterOne_edgePair_val, Equiv.permCongr_apply,
     kinkPerm_inl_self (D.edgePair.apply_ne h)]
 
-/-- Slot `0` of the new crossing is joined to the half-edge `h`. -/
+/-- Slot $`0` of the new crossing is joined to the half-edge {lean}`h`. -/
 @[simp] theorem reidemeisterOne_edgePair_inr_zero :
     (D.reidemeisterOne h b).edgePair.val (halfEdgeSuccEquiv n (.inr 0)) =
       halfEdgeSuccEquiv n (.inl h) := by
   simp [reidemeisterOne_edgePair_val, Equiv.permCongr_apply,
     kinkPerm_inr_zero (D.edgePair.apply_apply h) (D.edgePair.apply_ne h)]
 
-/-- The other end of the old arc is joined to slot `1` of the new crossing. -/
+/-- The other end of the old arc is joined to slot $`1` of the new crossing. -/
 @[simp] theorem reidemeisterOne_edgePair_inl_edgePair :
     (D.reidemeisterOne h b).edgePair.val (halfEdgeSuccEquiv n (.inl (D.edgePair.val h))) =
       halfEdgeSuccEquiv n (.inr 1) := by
   simp [reidemeisterOne_edgePair_val, Equiv.permCongr_apply, kinkPerm_inl_apply_self]
 
-/-- Slot `1` of the new crossing is joined to the other end of the old arc. -/
+/-- Slot $`1` of the new crossing is joined to the other end of the old arc. -/
 @[simp] theorem reidemeisterOne_edgePair_inr_one :
     (D.reidemeisterOne h b).edgePair.val (halfEdgeSuccEquiv n (.inr 1)) =
       halfEdgeSuccEquiv n (.inl (D.edgePair.val h)) := by
   simp [reidemeisterOne_edgePair_val, Equiv.permCongr_apply, kinkPerm_inr_one]
 
-/-- Slot `2` of the new crossing is joined to slot `3`: this arc is the loop of the kink. -/
+/-- Slot $`2` of the new crossing is joined to slot $`3`: this arc is the loop of the kink. -/
 @[simp] theorem reidemeisterOne_edgePair_inr_two :
     (D.reidemeisterOne h b).edgePair.val (halfEdgeSuccEquiv n (.inr 2)) =
       halfEdgeSuccEquiv n (.inr 3) := by
   simp [reidemeisterOne_edgePair_val, Equiv.permCongr_apply, kinkPerm_inr_two]
 
-/-- Slot `3` of the new crossing is joined to slot `2`. -/
+/-- Slot $`3` of the new crossing is joined to slot $`2`. -/
 @[simp] theorem reidemeisterOne_edgePair_inr_three :
     (D.reidemeisterOne h b).edgePair.val (halfEdgeSuccEquiv n (.inr 3)) =
       halfEdgeSuccEquiv n (.inr 2) := by
@@ -281,8 +290,8 @@ private theorem orbitCount_statePerm_reidemeisterOne (s : Fin (n + 1) → Bool) 
     orbitCount_sumCongr_mul_kinkPerm _ (isPerfectMatching_slotSmoothing _)]
   simp only [slotSmoothing_inj, beq_iff_eq]
 
-/-- **Circles after the first Reidemeister move.** A state of the new code leaves one circle more
-than its restriction to the old crossings when its choice at the new crossing is `b`, the
+/-- *Circles after the first Reidemeister move.* A state of the new code leaves one circle more
+than its restriction to the old crossings when its choice at the new crossing is {lean}`b`, the
 smoothing that cuts off the loop of the kink, and the same number of circles otherwise. -/
 @[simp] theorem stateLoopCount_reidemeisterOne (s : Fin (n + 1) → Bool) :
     (D.reidemeisterOne h b).stateLoopCount s =
@@ -291,7 +300,7 @@ smoothing that cuts off the loop of the kink, and the same number of circles oth
     reidemeisterOne_crossinglessComponentCount]
   split_ifs <;> omega
 
-/-- **The first Reidemeister move keeps the number of components.** -/
+/-- *The first Reidemeister move keeps the number of components.* -/
 @[simp] theorem crossingComponentCount_reidemeisterOne :
     (D.reidemeisterOne h b).crossingComponentCount = D.crossingComponentCount := by
   rw [crossingComponentCount_def, crossingComponentCount_def, componentPerm_def,
@@ -300,8 +309,9 @@ smoothing that cuts off the loop of the kink, and the same number of circles oth
     orbitCount_sumCongr_mul_kinkPerm _ isPerfectMatching_oppositeCrossingSlot]
   simp only [oppositeCrossingSlot_ne_slotSmoothing, ite_false, add_zero]
 
-/-- **The Kauffman bracket under the first Reidemeister move.** Adding a kink with over-pair
-indicator `b` multiplies the bracket by `-a ^ 3` if `b = true` and by `-a⁻¹ ^ 3` if `b = false`. -/
+/-- *The Kauffman bracket under the first Reidemeister move.* Adding a kink with over-pair indicator
+{lean}`b` multiplies the bracket by $`-a^3` if {lean}`b = true` and by $`-{a^{-1}}^3` if
+{lean}`b = false`. -/
 @[simp] theorem kauffmanBracket_reidemeisterOne {R : Type*} [CommRing R] (a : Rˣ) :
     (D.reidemeisterOne h b).kauffmanBracket a =
       -(((bif b then a else a⁻¹ : Rˣ) : R) ^ 3) * D.kauffmanBracket a := by

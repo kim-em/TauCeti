@@ -7,26 +7,29 @@ module
 
 public import TauCeti.KnotTheory.PDCode.Oriented.Component
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.One.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Component transport across an arc first Reidemeister move
 
-`OrientedPDCode.reidemeisterOneComponentEquiv` tracks individual link components when
-inserting a kink into an arc. Every old half-edge stays on its original component,
-all four slots of the kink belong to the component of the cut arc, and each
-crossing-free circle keeps its label. Both orientations of the cut arc and both
-over-strand choices are included. Planarity is not needed for this correspondence.
+{forward (full := TauCeti.OrientedPDCode.reidemeisterOneComponentEquiv)}`OrientedPDCode.reidemeisterOneComponentEquiv`
+tracks individual link components when inserting a kink into an arc. Every old half-edge stays on
+its original component, all four slots of the kink belong to the component of the cut arc, and each
+crossing-free circle keeps its label. Both orientations of the cut arc and both over-strand choices
+are included. Planarity is not needed for this correspondence.
 
 The construction collapses the new kink to its cut arc on outgoing traversal
 classes. The native component-count theorem proves that this explicit surjective
 collapse is a bijection. The inverse is the component transport for kink insertion;
-its identity and inverse-composition laws are the native `Equiv` laws.
+its identity and inverse-composition laws are the native {name}`Equiv` laws.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 1
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 1
   (the first Reidemeister move).
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2–3
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2–3
   (oriented component traversal).
 -/
 

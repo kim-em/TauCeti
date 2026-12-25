@@ -7,26 +7,32 @@ module
 
 public import TauCeti.LinearAlgebra.Alternating.Contraction
 public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending conormal forms by a linear functional
 
-The exterior product of a functional with a form conormal to `W` is conormal
-to the intersection of `W` with the functional's kernel. Contraction by a
-vector in `W` recovers the original form, multiplied by the functional's value.
+The exterior product of a functional with a form conormal to $`W` is conormal
+to the intersection of $`W` with the functional's kernel. Contraction by a
+vector in $`W` recovers the original form, multiplied by the functional's value.
 These formulas extend a conormal orientation to the boundary of a polyhedron.
-`Module.Ray.wedgeCovector` packages the extension as an orientation, with
+{forward}`Module.Ray.wedgeCovector` packages the extension as an orientation, with
 conormality, contraction and orientation-reversal laws.
 
-The exterior product is Mathlib's `AlternatingMap.alternatizeUncurryFin`
-applied to `LinearMap.smulRight`.
+The exterior product is Mathlib's {name}`AlternatingMap.alternatizeUncurryFin`
+applied to {name}`LinearMap.smulRight`.
 
 ## Attribution
 
-Adapted from `Mei/LinearAlgebra/Alternating/Extension.lean` in
+Adapted from [Mei/LinearAlgebra/Alternating/Extension.lean][Extension] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original author: Codex. Original copyright: Mei contributors.
+
+[Extension]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/LinearAlgebra/Alternating/Extension.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

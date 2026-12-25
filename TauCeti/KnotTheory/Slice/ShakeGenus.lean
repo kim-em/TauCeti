@@ -14,120 +14,143 @@ import TauCeti.AlgebraicTopology.Singular.Sphere
 import TauCeti.Analysis.Convex.Contractible
 import TauCeti.Geometry.Manifold.Instances.ClosedBall.Boundary
 import TauCeti.LowDimTopology.DehnSurgery.Unknot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `0`-shake genus of a knot
+# The $`0`-shake genus of a knot
 
-Let `K ⊆ S³` be a knot and `X₀(K)` its `0`-trace, the `4`-manifold obtained from the four-ball by
-attaching a `2`-handle along `K` with the Seifert (`0`-) framing, so that `H₂(X₀(K); ℤ) ≅ ℤ`. The
-**`0`-shake genus** `g_sh⁰(K)` of `K` is the least genus of a closed, connected, orientable surface
-smoothly embedded in `X₀(K)` representing a generator of `H₂(X₀(K); ℤ)`. Capping a slice surface
-of `K` by the core of the handle gives such a surface, so `g_sh⁰(K) ≤ g_s(K)`. Akbulut and Kirby
-asked whether the two are always equal (Kirby's problem 1.41 (A), with the remark *probably not*).
-Piccirillo proved that they are not: some knots have `0`-shake genus strictly smaller than their
-slice genus (`TauCeti.PiccirilloShakeGenusTheorem`, stated and not proved).
+Let $`K \subseteq S^3` be a knot and $`X_0(K)` its $`0`-trace, the $`4`-manifold obtained from the
+four-ball by attaching a $`2`-handle along $`K` with the Seifert ($`0`-) framing, so that
+$`H_2(X_0(K); \mathbb{Z}) \cong \mathbb{Z}`. The *$`0`-shake genus* $`g_{\mathrm{sh}}^0(K)` of $`K`
+is the least genus of a closed, connected, orientable surface smoothly embedded in $`X_0(K)`
+representing a generator of $`H_2(X_0(K); \mathbb{Z})`. Capping a slice surface of $`K` by the core
+of the handle gives such a surface, so $`g_{\mathrm{sh}}^0(K) \le g_s(K)`. Akbulut and Kirby asked
+whether the two are always equal (Kirby's problem 1.41 (A), with the remark _probably not_).
+Piccirillo proved that they are not: some knots have $`0`-shake genus strictly smaller than their
+slice genus ({forward}`TauCeti.PiccirilloShakeGenusTheorem`, stated and not proved).
 
 The trace is not constructed here. Instead the shake genus is read off surfaces in the four-ball,
-following Akbulut's description through shaken knots. Make a generating surface `F ⊆ X₀(K)`
-transverse to the cocore of the handle `D² × D²`; after an isotopy it meets the handle in parallel
-copies `D² × {c}` of the core, for finitely many points `c` of the cocore disc. What remains is a
-compact, connected, orientable surface in `D⁴`, of the same genus, whose boundary consists of the
-parallel copies `{c} × S¹` of `K` in the `0`-framed solid torus neighbourhood of `K`, and the class
-of `F` is the sum of these copies with the signs of their boundary orientations. Conversely, such
-a surface in `D⁴` whose signed boundary sums to `±[K]` is capped off by the cores of the handle to
-a generating surface. So the shake genus is the least genus of the following surfaces.
+following Akbulut's description through shaken knots. Make a generating surface
+$`F \subseteq X_0(K)` transverse to the cocore of the handle $`D^2 \times D^2`; after an isotopy it
+meets the handle in parallel copies $`D^2 \times \{c\}` of the core, for finitely many points $`c`
+of the cocore disc. What remains is a compact, connected, orientable surface in $`D^4`, of the same
+genus, whose boundary consists of the parallel copies $`\{c\} \times S^1` of $`K` in the $`0`-framed
+solid torus neighbourhood of $`K`, and the class of $`F` is the sum of these copies with the signs
+of their boundary orientations. Conversely, such a surface in $`D^4` whose signed boundary sums to
+$`\pm[K]` is capped off by the cores of the handle to a generating surface. So the shake genus is
+the least genus of the following surfaces.
 
-A **`0`-shake surface** for `K` (`TauCeti.ZeroShakeSurface K`) bundles
+A *$`0`-shake surface* for $`K` ({forward}`TauCeti.ZeroShakeSurface` of $`K`) bundles
 
-* a compact, connected, orientable smooth surface `S` with boundary, smoothly and properly embedded
-  in `D⁴`, as for smooth slice surfaces (`TauCeti.SmoothSliceSurface`);
-* a solid torus neighbourhood `Ψ : D² × S¹ → S³` of `K` (`TauCeti.IsSolidTorusNeighborhood`) with
-  the `0`-framing: its longitude `z ↦ Ψ (1, z)` is null-homologous in the knot complement, that is,
-  the framing number of `Ψ` vanishes (`TauCeti.ZeroShakeSurface.framingNumber_eq_zero`);
-* a finite set `C` of points of the open disc, `‖c‖ < 1`, such that the embedding carries the
-  boundary of `S` onto the parallel copies `Ψ ({c} × S¹)`, `c ∈ C`, recorded by the continuous map
-  `∂S → D² × S¹` reading the boundary through `Ψ`, whose image is `C × S¹`;
-* the condition that the signed boundary of `S` is a generator: the classes in `H₁(∂S; ℤ)` that
-  vanish in `H₁(S; ℤ)` are sent onto `H₁(S¹; ℤ)` by the projection of `∂S` to the core circle.
+* a compact, connected, orientable smooth surface $`S` with boundary, smoothly and properly embedded
+  in $`D^4`, as for smooth slice surfaces ({name}`TauCeti.SmoothSliceSurface`);
+* a solid torus neighbourhood $`\Psi : D^2 \times S^1 \to S^3` of $`K`
+  ({name}`TauCeti.IsSolidTorusNeighborhood`) with the $`0`-framing: its longitude
+  $`z \mapsto \Psi (1, z)` is null-homologous in the knot complement, that is, the framing number of
+  $`\Psi` vanishes ({forward}`TauCeti.ZeroShakeSurface.framingNumber_eq_zero`);
+* a finite set $`C` of points of the open disc, $`\|c\| < 1`, such that the embedding carries the
+  boundary of $`S` onto the parallel copies $`\Psi(\{c\} \times S^1)`, $`c \in C`, recorded by the
+  continuous map $`\partial S \to D^2 \times S^1` reading the boundary through $`\Psi`, whose image
+  is $`C \times S^1`;
+* the condition that the signed boundary of $`S` is a generator: the classes in
+  $`H_1(\partial S; \mathbb{Z})` that vanish in $`H_1(S; \mathbb{Z})` are sent onto
+  $`H_1(S^1; \mathbb{Z})` by the projection of $`\partial S` to the core circle.
 
 The last condition encodes the signs without choosing orientations. For a compact, connected,
-orientable surface the kernel of `H₁(∂S; ℤ) → H₁(S; ℤ)` is generated by the sum of the boundary
-circles, each with its boundary orientation; each copy `{c} × S¹` projects with degree `±1` to the
-core, so the kernel is sent onto `H₁(S¹; ℤ)` exactly when the signed count of the copies is `±1`.
-With `k + 1` copies of one sign and `k` of the other this is Akbulut's `0`-shaken knot.
-The neighbourhood `Ψ` is only a topological embedding and is part of the data, so the shake genus
-is also an infimum over the choice of `Ψ`; a smooth surface can only be bounded by copies that are
-smooth curves. The copies are taken in the interior of the solid torus, where `Ψ` is open, rather
-than on its boundary torus, which for a merely topological `Ψ` need not be tame.
+orientable surface the kernel of $`H_1(\partial S; \mathbb{Z}) \to H_1(S; \mathbb{Z})` is generated
+by the sum of the boundary circles, each with its boundary orientation; each copy
+$`\{c\} \times S^1` projects with degree $`\pm1` to the core, so the kernel is sent onto
+$`H_1(S^1; \mathbb{Z})` exactly when the signed count of the copies is $`\pm1`. With $`k + 1` copies
+of one sign and $`k` of the other this is Akbulut's $`0`-shaken knot. The neighbourhood $`\Psi` is
+only a topological embedding and is part of the data, so the shake genus is also an infimum over the
+choice of $`\Psi`; a smooth surface can only be bounded by copies that are smooth curves. The copies
+are taken in the interior of the solid torus, where $`\Psi` is open, rather than on its boundary
+torus, which for a merely topological $`\Psi` need not be tame.
 
-The **genus** of a `0`-shake surface (`TauCeti.ZeroShakeSurface.genus`) is read off its rational
-homology, as for slice surfaces: a compact, connected, orientable surface of genus `g` with `b`
-boundary circles has `H₁(S; ℚ) ≅ ℚ²ᵍ⁺ᵇ⁻¹`, and here `b` is the number of points of `C`, because the
-embedding identifies the boundary of `S` with the disjoint copies `Ψ ({c} × S¹)`. The `0`-shake
-genus (`TauCeti.zeroShakeGenus K`) is the infimum of the genera of the `0`-shake surfaces of `K`,
-valued in `ℕ∞` so that it is `⊤` should there be none.
+The *genus* of a $`0`-shake surface ({forward}`TauCeti.ZeroShakeSurface.genus`) is read off its
+rational homology, as for slice surfaces: a compact, connected, orientable surface of genus $`g`
+with $`b` boundary circles has $`H_1(S; \mathbb{Q}) \cong \mathbb{Q}^{2g+b-1}`, and here $`b` is the
+number of points of $`C`, because the embedding identifies the boundary of $`S` with the disjoint
+copies $`\Psi(\{c\} \times S^1)`. The $`0`-shake genus ({forward}`TauCeti.zeroShakeGenus` of $`K`)
+is the infimum of the genera of the $`0`-shake surfaces of $`K`, valued in {lean}`ℕ∞` so that it is
+{lean}`(⊤ : ℕ∞)` should there be none.
 
-The `0`-shake genus depends only on the image of the knot and is invariant under linear isometries
-of the ambient space (`TauCeti.zeroShakeGenus_congr_range`,
-`TauCeti.zeroShakeGenus_congr_linearIsometryEquiv`). A knot with the same image is a
-reparametrization `K ∘ g` by a homeomorphism `g` of the circle, and a `0`-shake surface is carried
-along by reparametrizing its solid torus, `(w, z) ↦ Ψ (w, g z)`. This keeps the longitude
-null-homologous: on the boundary torus, `id × g` sends the `(0, 1)` curve to a `(0, q)` curve
-(`TauCeti.IsSolidTorusNeighborhood.boundaryHomologyMap_basis_one_eq_zero_of_map`).
+The $`0`-shake genus depends only on the image of the knot and is invariant under linear isometries
+of the ambient space ({forward}`TauCeti.zeroShakeGenus_congr_range`,
+{forward}`TauCeti.zeroShakeGenus_congr_linearIsometryEquiv`). A knot with the same image is a
+reparametrization $`K \circ g` by a homeomorphism $`g` of the circle, and a $`0`-shake surface is
+carried along by reparametrizing its solid torus, $`(w, z) \mapsto \Psi(w, g(z))`. This keeps the
+longitude null-homologous: on the boundary torus, $`id \times g` sends the $`(0, 1)` curve to a
+$`(0, q)` curve
+({name}`TauCeti.IsSolidTorusNeighborhood.boundaryHomologyMap_basis_one_eq_zero_of_map`).
 
-A smooth slice disc of `K` together with a `0`-framed solid torus neighbourhood is a `0`-shake
-surface of genus `0`, with `C = {0}`, the knot itself
-(`TauCeti.IsSmoothSliceDisc.toZeroShakeSurface`). So the unknot has `0`-shake genus `0`
-(`TauCeti.zeroShakeGenus_unknot`), equal to its slice genus. The general inequality
-`g_sh⁰(K) ≤ g_s(K)` needs the fact that the boundary circle of a compact orientable surface with one
-boundary component is null-homologous in it, which is not formalized here.
+A smooth slice disc of $`K` together with a $`0`-framed solid torus neighbourhood is a $`0`-shake
+surface of genus $`0`, with $`C = \{0\}`, the knot itself
+({forward}`TauCeti.IsSmoothSliceDisc.toZeroShakeSurface`). So the unknot has $`0`-shake genus $`0`
+({forward}`TauCeti.zeroShakeGenus_unknot`), equal to its slice genus. The general inequality
+$`g_{\mathrm{sh}}^0(K) \le g_s(K)` needs the fact that the boundary circle of a compact orientable
+surface with one boundary component is null-homologous in it, which is not formalized here.
 
 ## Main definitions
 
-* `TauCeti.ZeroShakeSurface K`: a surface in `D⁴` bounded by `0`-framed parallel copies of `K`
-  whose signed sum is a generator.
-* `TauCeti.ZeroShakeSurface.genus`: its genus `(dim H₁(S; ℚ) + 1 - b) / 2`, `b` the number of
-  copies.
-* `TauCeti.zeroShakeGenus K`: the `0`-shake genus of `K`, in `ℕ∞`.
-* `TauCeti.ZeroShakeSurface.congrRange`, `TauCeti.ZeroShakeSurface.mapLinearIsometryEquiv`:
-  transport of `0`-shake surfaces to a knot with the same image and along a linear isometry.
-* `TauCeti.IsSmoothSliceDisc.toZeroShakeSurface`: a smooth slice disc as a `0`-shake surface.
-* `TauCeti.PiccirilloShakeGenusTheorem`: some knot in `S³` has `0`-shake genus less than its slice
-  genus.
+* {forward}`TauCeti.ZeroShakeSurface` of $`K`: a surface in $`D^4` bounded by $`0`-framed parallel
+  copies of $`K` whose signed sum is a generator.
+* {forward}`TauCeti.ZeroShakeSurface.genus`: its genus $`(\dim H_1(S; \mathbb{Q}) + 1 - b) / 2`,
+  $`b` the number of copies.
+* {forward}`TauCeti.zeroShakeGenus` of $`K`: the $`0`-shake genus of $`K`, in {lean}`ℕ∞`.
+* {forward}`TauCeti.ZeroShakeSurface.congrRange`,
+  {forward}`TauCeti.ZeroShakeSurface.mapLinearIsometryEquiv`: transport of $`0`-shake surfaces to a
+  knot with the same image and along a linear isometry.
+* {forward}`TauCeti.IsSmoothSliceDisc.toZeroShakeSurface`: a smooth slice disc as a $`0`-shake
+  surface.
+* {forward}`TauCeti.PiccirilloShakeGenusTheorem`: some knot in $`S^3` has $`0`-shake genus less than
+  its slice genus.
 
 ## Main results
 
-* `TauCeti.ZeroShakeSurface.framingNumber_eq_zero`: the solid torus neighbourhood of a `0`-shake
-  surface has framing number `0`.
-* `TauCeti.zeroShakeGenus_le_genus`, `TauCeti.le_zeroShakeGenus_iff`,
-  `TauCeti.zeroShakeGenus_lt_top_iff`, `TauCeti.exists_genus_eq_zeroShakeGenus`: the `0`-shake
-  genus is the infimum of the genera of the `0`-shake surfaces, attained when finite.
-* `TauCeti.zeroShakeGenus_congr_range`, `TauCeti.zeroShakeGenus_rotate`,
-  `TauCeti.zeroShakeGenus_reverse`, `TauCeti.zeroShakeGenus_congr_linearIsometryEquiv`: the
-  `0`-shake genus depends only on the image of the knot, up to linear isometries.
-* `TauCeti.ZeroShakeSurface.solidTorus_congrRange_apply`,
-  `TauCeti.ZeroShakeSurface.coe_solidTorus_mapLinearIsometryEquiv`,
-  `TauCeti.IsSmoothSliceDisc.solidTorus_toZeroShakeSurface` and the companion `carrier_`,
-  `range_toFun_` and `parallels_` lemmas: the transported and constructed `0`-shake surfaces in
-  terms of their inputs.
-* `TauCeti.IsSmoothSliceDisc.genus_toZeroShakeSurface`: a slice disc has genus `0`.
-* `TauCeti.IsSmoothlySlice.zeroShakeGenus_eq_zero`, `TauCeti.zeroShakeGenus_unknot`: a smoothly
-  slice knot with a `0`-framed solid torus neighbourhood, in particular the unknot, has `0`-shake
-  genus `0`.
-* `TauCeti.piccirilloShakeGenusTheorem_iff`: the defining characterization of Piccirillo's
+* {forward}`TauCeti.ZeroShakeSurface.framingNumber_eq_zero`: the solid torus neighbourhood of a
+  $`0`-shake surface has framing number $`0`.
+* {forward}`TauCeti.zeroShakeGenus_le_genus`, {forward}`TauCeti.le_zeroShakeGenus_iff`,
+  {forward}`TauCeti.zeroShakeGenus_lt_top_iff`, {forward}`TauCeti.exists_genus_eq_zeroShakeGenus`:
+  the $`0`-shake genus is the infimum of the genera of the $`0`-shake surfaces, attained when
+  finite.
+* {forward}`TauCeti.zeroShakeGenus_congr_range`, {forward}`TauCeti.zeroShakeGenus_rotate`,
+  {forward}`TauCeti.zeroShakeGenus_reverse`,
+  {forward}`TauCeti.zeroShakeGenus_congr_linearIsometryEquiv`: the $`0`-shake genus depends only on
+  the image of the knot, up to linear isometries.
+* {forward}`TauCeti.ZeroShakeSurface.solidTorus_congrRange_apply`,
+  {forward}`TauCeti.ZeroShakeSurface.coe_solidTorus_mapLinearIsometryEquiv`,
+  {forward}`TauCeti.IsSmoothSliceDisc.solidTorus_toZeroShakeSurface` and the companion lemmas
+  {forward}`TauCeti.ZeroShakeSurface.carrier_congrRange`,
+  {forward}`TauCeti.ZeroShakeSurface.range_toFun_congrRange`,
+  {forward}`TauCeti.ZeroShakeSurface.parallels_congrRange`,
+  {forward}`TauCeti.ZeroShakeSurface.carrier_mapLinearIsometryEquiv`,
+  {forward}`TauCeti.ZeroShakeSurface.range_toFun_mapLinearIsometryEquiv`,
+  {forward}`TauCeti.ZeroShakeSurface.parallels_mapLinearIsometryEquiv`,
+  {forward}`TauCeti.IsSmoothSliceDisc.carrier_toZeroShakeSurface`,
+  {forward}`TauCeti.IsSmoothSliceDisc.range_toFun_toZeroShakeSurface` and
+  {forward}`TauCeti.IsSmoothSliceDisc.parallels_toZeroShakeSurface`: the transported and
+  constructed $`0`-shake surfaces in terms of their inputs.
+* {forward}`TauCeti.IsSmoothSliceDisc.genus_toZeroShakeSurface`: a slice disc has genus $`0`.
+* {forward}`TauCeti.IsSmoothlySlice.zeroShakeGenus_eq_zero`,
+  {forward}`TauCeti.zeroShakeGenus_unknot`: a smoothly slice knot with a $`0`-framed solid torus
+  neighbourhood, in particular the unknot, has $`0`-shake genus $`0`.
+* {forward}`TauCeti.piccirilloShakeGenusTheorem_iff`: the defining characterization of Piccirillo's
   theorem.
-* `TauCeti.PiccirilloShakeGenusTheorem.exists_not_isSmoothlySlice`: a knot witnessing
-  Piccirillo's theorem bounds a `0`-shake surface, has positive slice genus and is not smoothly
+* {forward}`TauCeti.PiccirilloShakeGenusTheorem.exists_not_isSmoothlySlice`: a knot witnessing
+  Piccirillo's theorem bounds a $`0`-shake surface, has positive slice genus and is not smoothly
   slice.
 
 ## References
 
-* R. Kirby (ed.), *Problems in Low-Dimensional Topology*, Problem 1.41, in *Geometric Topology*,
+* R. Kirby (ed.), _Problems in Low-Dimensional Topology_, Problem 1.41, in _Geometric Topology_,
   AMS/IP Stud. Adv. Math. 2.2 (1997).
-* S. Akbulut, *On 2-dimensional homology classes of 4-manifolds*, Math. Proc. Cambridge Philos.
+* S. Akbulut, _On 2-dimensional homology classes of 4-manifolds_, Math. Proc. Cambridge Philos.
   Soc. 82 (1977), 99–106, for shaken knots and the shake genus.
-* L. Piccirillo, *Shake genus and slice genus*, Geom. Topol. 23 (2019), 2665–2684.
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Section 2E, for the preferred framing.
+* L. Piccirillo, _Shake genus and slice genus_, Geom. Topol. 23 (2019), 2665–2684.
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Section 2E, for the preferred framing.
 -/
 
 public section
@@ -143,21 +166,24 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fact (finrank ℝ E = 3 + 1)]
 
-/-- A **`0`-shake surface** for a knot `K : S¹ → S³` in the unit sphere of the four-dimensional
-space `E`: a compact, connected, orientable smooth surface `S` with boundary, smoothly and properly
-embedded in the closed unit ball `D⁴`, together with a solid torus neighbourhood `Ψ` of `K` whose
-longitude is null-homologous in the knot complement (the `0`-framing) and a finite set `C` of points
-of the open disc, such that
+/-- A *$`0`-shake surface* for a knot $`K : S^1 \to S^3` in the unit sphere of the four-dimensional
+space {lean}`E`: a compact, connected, orientable smooth surface $`S` with boundary, smoothly and
+properly embedded in the closed unit ball $`D^4`, together with a solid torus neighbourhood $`\Psi`
+of {lean}`K` whose longitude is null-homologous in the knot complement (the $`0`-framing) and a
+finite set $`C` of points of the open disc, such that
 
-* the embedding carries the boundary of `S` onto the parallel copies `Ψ ({c} × S¹)` of `K`,
-  `c ∈ C`: the continuous map `boundaryMap : ∂S → D² × S¹` reads the boundary through `Ψ`, and its
-  image is `C × S¹`;
-* the classes of `H₁(∂S; ℤ)` vanishing in `H₁(S; ℤ)` are carried onto `H₁(S¹; ℤ)` by the projection
-  of `∂S` to the core circle. Equivalently, the parallel copies, with their boundary orientations,
-  sum to a generator of the homology of the solid torus.
+* the embedding carries the boundary of $`S` onto the parallel copies $`\Psi(\{c\} \times S^1)` of
+  {lean}`K`, $`c \in C`: the continuous map
+  {forward}`TauCeti.ZeroShakeSurface.boundaryMap` $`\partial S \to D^2 \times S^1` reads the
+  boundary through $`\Psi`, and its image is $`C \times S^1`;
+* the classes of $`H_1(\partial S; \mathbb{Z})` vanishing in $`H_1(S; \mathbb{Z})` are carried onto
+  $`H_1(S^1; \mathbb{Z})` by the projection of $`\partial S` to the core circle. Equivalently, the
+  parallel copies, with their boundary orientations, sum to a generator of the homology of the solid
+  torus.
 
-Capping the copies by parallel cores of a `2`-handle attached along `K` with framing `0` turns `S`
-into a closed surface of the same genus generating the second homology of the `0`-trace of `K`. -/
+Capping the copies by parallel cores of a $`2`-handle attached along {lean}`K` with framing $`0`
+turns $`S` into a closed surface of the same genus generating the second homology of the $`0`-trace
+of {lean}`K`. -/
 structure ZeroShakeSurface (K : SmoothCircleEmbedding (𝓡 3) (sphere (0 : E) 1)) where
   /-- The underlying surface. -/
   carrier : Type
@@ -182,9 +208,9 @@ structure ZeroShakeSurface (K : SmoothCircleEmbedding (𝓡 3) (sphere (0 : E) 1
     toFun ⁻¹' (𝓡∂ (3 + 1)).boundary (closedBall (0 : E) 1) = (𝓡∂ 2).boundary carrier
   /-- The solid torus neighbourhood of the knot along which the copies are taken. -/
   solidTorus : SolidTorus → sphere (0 : E) 1
-  /-- It is a solid torus neighbourhood of `K`. -/
+  /-- It is a solid torus neighbourhood of {lean}`K`. -/
   isSolidTorusNeighborhood : IsSolidTorusNeighborhood K solidTorus
-  /-- The solid torus has the `0`-framing: its longitude is null-homologous in the complement. -/
+  /-- The solid torus has the $`0`-framing: its longitude is null-homologous in the complement. -/
   boundaryHomologyMap_longitude :
     isSolidTorusNeighborhood.boundaryHomologyMap
       (isSolidTorusNeighborhood.framedBoundaryTorus.basis 1) = 0
@@ -194,10 +220,12 @@ structure ZeroShakeSurface (K : SmoothCircleEmbedding (𝓡 3) (sphere (0 : E) 1
   norm_lt_one_of_mem_parallels {c : closedBall (0 : ℂ) 1} (hc : c ∈ parallels) : ‖(c : ℂ)‖ < 1
   /-- The boundary of the surface, read through the solid torus. -/
   boundaryMap : C((𝓡∂ 2).boundary carrier, SolidTorus)
-  /-- The boundary of the surface lies on the solid torus as recorded by `boundaryMap`. -/
+  /-- The boundary of the surface lies on the solid torus as recorded by
+  {name (full := TauCeti.ZeroShakeSurface.boundaryMap)}`boundaryMap`. -/
   solidTorus_boundaryMap (x : (𝓡∂ 2).boundary carrier) :
     (solidTorus (boundaryMap x) : E) = toFun x
-  /-- The boundary of the surface is the union of the parallel copies `{c} × S¹`, `c ∈ C`. -/
+  /-- The boundary of the surface is the union of the parallel copies $`\{c\} \times S^1`,
+  $`c \in C`. -/
   range_boundaryMap : range boundaryMap = (parallels : Set (closedBall (0 : ℂ) 1)) ×ˢ univ
   /-- The signed sum of the boundary circles generates the homology of the core circle. -/
   map_ker_eq_top :
@@ -211,24 +239,25 @@ attribute [instance] topologicalSpace chartedSpace isManifold compactSpace conne
 
 variable {K : SmoothCircleEmbedding (𝓡 3) (sphere (0 : E) 1)}
 
-/-- The first singular homology `H₁(S; ℚ)` of a `0`-shake surface, with rational coefficients. -/
+/-- The first singular homology $`H_1(S; \mathbb{Q})` of a $`0`-shake surface, with rational
+coefficients. -/
 abbrev firstHomology (S : ZeroShakeSurface K) : Type :=
   ((singularHomologyFunctor (ModuleCat.{0} ℚ) 1).obj (ModuleCat.of ℚ ℚ)).obj (TopCat.of S.carrier)
 
-/-- The **genus** of a `0`-shake surface: `(dim H₁(S; ℚ) + 1 - b) / 2`, `b` the number of parallel
-copies of the knot bounding it. A compact, connected, orientable surface of genus `g` with `b`
-boundary circles has `H₁(S; ℚ) ≅ ℚ²ᵍ⁺ᵇ⁻¹`, and the embedding identifies the boundary of `S` with
-the `b` disjoint copies. -/
+/-- The *genus* of a $`0`-shake surface: $`(\dim H_1(S; \mathbb{Q}) + 1 - b) / 2`, $`b` the number
+of parallel copies of the knot bounding it. A compact, connected, orientable surface of genus $`g`
+with $`b` boundary circles has $`H_1(S; \mathbb{Q}) \cong \mathbb{Q}^{2g+b-1}`, and the embedding
+identifies the boundary of {lean}`S` with the $`b` disjoint copies. -/
 def genus (S : ZeroShakeSurface K) : ℕ :=
   (finrank ℚ S.firstHomology + 1 - S.parallels.card) / 2
 
-/-- The genus of a `0`-shake surface in terms of its first rational homology and its number of
+/-- The genus of a $`0`-shake surface in terms of its first rational homology and its number of
 boundary circles. -/
 theorem genus_def (S : ZeroShakeSurface K) :
     S.genus = (finrank ℚ S.firstHomology + 1 - S.parallels.card) / 2 :=
   (rfl)
 
-/-- The solid torus neighbourhood of a `0`-shake surface has framing number `0`, for any proofs
+/-- The solid torus neighbourhood of a $`0`-shake surface has framing number $`0`, for any proofs
 that the first and second reduced integral homology of the sphere vanish. -/
 theorem framingNumber_eq_zero (S : ZeroShakeSurface K)
     (h₁ : IsZero ((reducedSingularHomologyFunctor (ModuleCat.of ℤ ℤ) 1).obj
@@ -242,8 +271,9 @@ theorem framingNumber_eq_zero (S : ZeroShakeSurface K)
 
 variable {K' : SmoothCircleEmbedding (𝓡 3) (sphere (0 : E) 1)}
 
-/-- Reparametrization of a `0`-shake surface along a homeomorphism `g` of the circle with
-`K' = K ∘ g`: the same surface and copies, in the solid torus `(w, z) ↦ Ψ (w, g z)`. -/
+/-- Reparametrization of a $`0`-shake surface along a homeomorphism {lean}`g` of the circle with
+$`K' = K \circ g`: the same surface and copies, in the solid torus $`(w, z) \mapsto \Psi(w, g(z))`.
+-/
 private def reparam (S : ZeroShakeSurface K) (g : Circle ≃ₜ Circle) (hg : ⇑K' = K ∘ g) :
     ZeroShakeSurface K' where
   carrier := S.carrier
@@ -278,21 +308,21 @@ private def reparam (S : ZeroShakeSurface K) (g : Circle ≃ₜ Circle) (hg : �
     exact (ContinuousMap.HomotopyEquiv.bijective_singularHomologyMap ℤ 1
       g.symm.toHomotopyEquiv).2
 
-/-- The reparametrized solid torus sends `(w, z)` to `Ψ (w, g z)`. -/
+/-- The reparametrized solid torus sends $`(w, z)` to $`\Psi(w, g(z))`. -/
 private theorem solidTorus_reparam_apply (S : ZeroShakeSurface K) (g : Circle ≃ₜ Circle)
     (hg : ⇑K' = K ∘ g) (w : closedBall (0 : ℂ) 1) (z : Circle) :
     (S.reparam g hg).solidTorus (w, z) = S.solidTorus (w, g z) :=
   (rfl)
 
-/-- Reparametrizing a `0`-shake surface keeps its genus: the surface and the copies are
+/-- Reparametrizing a $`0`-shake surface keeps its genus: the surface and the copies are
 unchanged. -/
 private theorem genus_reparam (S : ZeroShakeSurface K) (g : Circle ≃ₜ Circle)
     (hg : ⇑K' = K ∘ g) : (S.reparam g hg).genus = S.genus :=
   (rfl)
 
-/-- A `0`-shake surface for `K` is one for every knot `K'` with the same image: `K'` is `K`
-reparametrized by a homeomorphism `g` of the circle, and the solid torus neighbourhood is
-reparametrized along `g`, `(w, z) ↦ Ψ (w, g z)`. -/
+/-- A $`0`-shake surface for {lean}`K` is one for every knot {lean}`K'` with the same image:
+{lean}`K'` is {lean}`K` reparametrized by a homeomorphism $`g` of the circle, and the solid torus
+neighbourhood is reparametrized along $`g`, $`(w, z) \mapsto \Psi(w, g(z))`. -/
 def congrRange (S : ZeroShakeSurface K) (h : range K = range K') : ZeroShakeSurface K' :=
   S.reparam (K'.isEmbedding.toHomeomorph.trans
     ((Homeomorph.setCongr h.symm).trans K.isEmbedding.toHomeomorph.symm)) <| funext fun z ↦ by
@@ -301,19 +331,19 @@ def congrRange (S : ZeroShakeSurface K) (h : range K = range K') : ZeroShakeSurf
       -- `Homeomorph.setCongr` does not change the underlying point.
       exact (K'.isEmbedding.toHomeomorph_apply_coe z).symm
 
-/-- Transporting a `0`-shake surface to a knot with the same image keeps the surface. -/
+/-- Transporting a $`0`-shake surface to a knot with the same image keeps the surface. -/
 theorem carrier_congrRange (S : ZeroShakeSurface K) (h : range K = range K') :
     (S.congrRange h).carrier = S.carrier :=
   (rfl)
 
-/-- Transporting a `0`-shake surface to a knot with the same image keeps its embedded image. -/
+/-- Transporting a $`0`-shake surface to a knot with the same image keeps its embedded image. -/
 @[simp]
 theorem range_toFun_congrRange (S : ZeroShakeSurface K) (h : range K = range K') :
     range (S.congrRange h).toFun = range S.toFun :=
   (rfl)
 
-/-- Transporting a `0`-shake surface to a knot with the same image reparametrizes its solid torus:
-the point `(w, z)` goes to `Ψ (w, z')`, where `K z' = K' z`. -/
+/-- Transporting a $`0`-shake surface to a knot with the same image reparametrizes its solid torus:
+the point $`(w, z)` goes to $`\Psi (w, z')`, where {lean}`K z' = K' z`. -/
 theorem solidTorus_congrRange_apply (S : ZeroShakeSurface K) (h : range K = range K')
     (w : closedBall (0 : ℂ) 1) {z z' : Circle} (hz : K z' = K' z) :
     (S.congrRange h).solidTorus (w, z) = S.solidTorus (w, z') := by
@@ -324,13 +354,13 @@ theorem solidTorus_congrRange_apply (S : ZeroShakeSurface K) (h : range K = rang
   -- `Homeomorph.setCongr` does not change the underlying point.
   exact K'.isEmbedding.toHomeomorph_apply_coe z
 
-/-- Transporting a `0`-shake surface to a knot with the same image keeps its parallel copies. -/
+/-- Transporting a $`0`-shake surface to a knot with the same image keeps its parallel copies. -/
 @[simp]
 theorem parallels_congrRange (S : ZeroShakeSurface K) (h : range K = range K') :
     (S.congrRange h).parallels = S.parallels :=
   (rfl)
 
-/-- Transporting a `0`-shake surface to a knot with the same image keeps its genus. -/
+/-- Transporting a $`0`-shake surface to a knot with the same image keeps its genus. -/
 @[simp]
 theorem genus_congrRange (S : ZeroShakeSurface K) (h : range K = range K') :
     (S.congrRange h).genus = S.genus :=
@@ -338,9 +368,10 @@ theorem genus_congrRange (S : ZeroShakeSurface K) (h : range K = range K') :
 
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [Fact (finrank ℝ F = 3 + 1)]
 
-/-- Transport of a `0`-shake surface for `K` along a linear isometry `e : E ≃ₗᵢ[ℝ] F` of the ambient
-spaces: the same surface, embedded by `e ∘ S.toFun`, with the solid torus `e ∘ Ψ` and the same
-parallel copies, is a `0`-shake surface for `K' = e ∘ K`. -/
+/-- Transport of a $`0`-shake surface for {lean}`K` along a linear isometry {lean}`e : E ≃ₗᵢ[ℝ] F`
+of the ambient spaces: the same surface, embedded by $`e \circ S`
+({lean}`e.toLinearIsometry.unitClosedBallMap ∘ S.toFun`), with the solid torus $`e \circ \Psi`
+and the same parallel copies, is a $`0`-shake surface for $`K' = e \circ K`. -/
 def mapLinearIsometryEquiv (S : ZeroShakeSurface K) (e : E ≃ₗᵢ[ℝ] F)
     {K' : SmoothCircleEmbedding (𝓡 3) (sphere (0 : F) 1)} (hK' : ∀ z, (K' z : F) = e (K z)) :
     ZeroShakeSurface K' where
@@ -377,15 +408,15 @@ def mapLinearIsometryEquiv (S : ZeroShakeSurface K) (e : E ≃ₗᵢ[ℝ] F)
   range_boundaryMap := S.range_boundaryMap
   map_ker_eq_top := S.map_ker_eq_top
 
-/-- Transporting a `0`-shake surface along a linear isometry of the ambient spaces keeps the
+/-- Transporting a $`0`-shake surface along a linear isometry of the ambient spaces keeps the
 surface. -/
 theorem carrier_mapLinearIsometryEquiv (S : ZeroShakeSurface K) (e : E ≃ₗᵢ[ℝ] F)
     {K' : SmoothCircleEmbedding (𝓡 3) (sphere (0 : F) 1)} (hK' : ∀ z, (K' z : F) = e (K z)) :
     (S.mapLinearIsometryEquiv e hK').carrier = S.carrier :=
   (rfl)
 
-/-- Transporting a `0`-shake surface along a linear isometry `e` composes its embedding with `e`,
-so its embedded image is the image under `e`. -/
+/-- Transporting a $`0`-shake surface along a linear isometry {lean}`e` composes its embedding with
+{lean}`e`, so its embedded image is the image under {lean}`e`. -/
 @[simp]
 theorem range_toFun_mapLinearIsometryEquiv (S : ZeroShakeSurface K) (e : E ≃ₗᵢ[ℝ] F)
     {K' : SmoothCircleEmbedding (𝓡 3) (sphere (0 : F) 1)} (hK' : ∀ z, (K' z : F) = e (K z)) :
@@ -393,15 +424,15 @@ theorem range_toFun_mapLinearIsometryEquiv (S : ZeroShakeSurface K) (e : E ≃�
       e.toLinearIsometry.unitClosedBallMap '' range S.toFun :=
   (range_comp e.toLinearIsometry.unitClosedBallMap S.toFun)
 
-/-- Transporting a `0`-shake surface along a linear isometry `e` composes its solid torus with
-`e`. -/
+/-- Transporting a $`0`-shake surface along a linear isometry {lean}`e` composes its solid torus
+with {lean}`e`. -/
 @[simp]
 theorem coe_solidTorus_mapLinearIsometryEquiv (S : ZeroShakeSurface K) (e : E ≃ₗᵢ[ℝ] F)
     {K' : SmoothCircleEmbedding (𝓡 3) (sphere (0 : F) 1)} (hK' : ∀ z, (K' z : F) = e (K z))
     (p : SolidTorus) : ((S.mapLinearIsometryEquiv e hK').solidTorus p : F) = e (S.solidTorus p) :=
   e.coe_unitSphereIsometryEquiv_apply _
 
-/-- Transporting a `0`-shake surface along a linear isometry of the ambient spaces keeps its
+/-- Transporting a $`0`-shake surface along a linear isometry of the ambient spaces keeps its
 parallel copies. -/
 @[simp]
 theorem parallels_mapLinearIsometryEquiv (S : ZeroShakeSurface K) (e : E ≃ₗᵢ[ℝ] F)
@@ -409,7 +440,7 @@ theorem parallels_mapLinearIsometryEquiv (S : ZeroShakeSurface K) (e : E ≃ₗ�
     (S.mapLinearIsometryEquiv e hK').parallels = S.parallels :=
   (rfl)
 
-/-- Transporting a `0`-shake surface along a linear isometry of the ambient spaces keeps its
+/-- Transporting a $`0`-shake surface along a linear isometry of the ambient spaces keeps its
 genus. -/
 @[simp]
 theorem genus_mapLinearIsometryEquiv (S : ZeroShakeSurface K) (e : E ≃ₗᵢ[ℝ] F)
@@ -419,59 +450,60 @@ theorem genus_mapLinearIsometryEquiv (S : ZeroShakeSurface K) (e : E ≃ₗᵢ[�
 
 end ZeroShakeSurface
 
-/-- The **`0`-shake genus** `g_sh⁰(K)` of a knot `K : S¹ → S³`: the least genus of a `0`-shake
-surface for `K`, or `⊤` if there is none. It is the least genus of a closed, connected, orientable
-surface smoothly embedded in the `0`-trace of `K` and representing a generator of its second
-homology. -/
+/-- The *$`0`-shake genus* $`g_{\mathrm{sh}}^0(K)` of a knot $`K : S^1 \to S^3`: the least genus of
+a $`0`-shake surface for {lean}`K`, or {lean}`(⊤ : ℕ∞)` if there is none. It is the least genus of a
+closed, connected, orientable surface smoothly embedded in the $`0`-trace of {lean}`K` and
+representing a generator of its second homology. -/
 def zeroShakeGenus (K : SmoothCircleEmbedding (𝓡 3) (sphere (0 : E) 1)) : ℕ∞ :=
   ⨅ S : ZeroShakeSurface K, (S.genus : ℕ∞)
 
 variable {K K' : SmoothCircleEmbedding (𝓡 3) (sphere (0 : E) 1)}
 
-/-- The `0`-shake genus is the infimum of the genera of all `0`-shake surfaces. -/
+/-- The $`0`-shake genus is the infimum of the genera of all $`0`-shake surfaces. -/
 theorem zeroShakeGenus_def : zeroShakeGenus K = ⨅ S : ZeroShakeSurface K, (S.genus : ℕ∞) :=
   (rfl)
 
-/-- The `0`-shake genus is at most the genus of any `0`-shake surface. -/
+/-- The $`0`-shake genus is at most the genus of any $`0`-shake surface. -/
 theorem zeroShakeGenus_le_genus (S : ZeroShakeSurface K) : zeroShakeGenus K ≤ S.genus :=
   iInf_le _ S
 
-/-- A lower bound for the `0`-shake genus is a lower bound for the genus of every `0`-shake
+/-- A lower bound for the $`0`-shake genus is a lower bound for the genus of every $`0`-shake
 surface. -/
 @[simp]
 theorem le_zeroShakeGenus_iff {m : ℕ∞} :
     m ≤ zeroShakeGenus K ↔ ∀ S : ZeroShakeSurface K, m ≤ S.genus :=
   le_iInf_iff
 
-/-- The `0`-shake genus is attained when a `0`-shake surface exists. -/
+/-- The $`0`-shake genus is attained when a $`0`-shake surface exists. -/
 theorem exists_genus_eq_zeroShakeGenus [Nonempty (ZeroShakeSurface K)] :
     ∃ S : ZeroShakeSurface K, (S.genus : ℕ∞) = zeroShakeGenus K :=
   ENat.exists_eq_iInf _
 
-/-- The `0`-shake genus is finite exactly when a `0`-shake surface exists. -/
+/-- The $`0`-shake genus is finite exactly when a $`0`-shake surface exists. -/
 @[simp]
 theorem zeroShakeGenus_lt_top_iff : zeroShakeGenus K < ⊤ ↔ Nonempty (ZeroShakeSurface K) :=
   ENat.iInf_natCast_lt_top
 
-/-- Two knots with the same image have the same `0`-shake genus. -/
+/-- Two knots with the same image have the same $`0`-shake genus. -/
 theorem zeroShakeGenus_congr_range (h : range K = range K') :
     zeroShakeGenus K = zeroShakeGenus K' :=
   le_antisymm
     (le_zeroShakeGenus_iff.2 fun S ↦ by simpa using zeroShakeGenus_le_genus (S.congrRange h.symm))
     (le_zeroShakeGenus_iff.2 fun S ↦ by simpa using zeroShakeGenus_le_genus (S.congrRange h))
 
-/-- The `0`-shake genus does not depend on the rotation of the parametrization. -/
+/-- The $`0`-shake genus does not depend on the rotation of the parametrization. -/
 @[simp]
 theorem zeroShakeGenus_rotate (a : Circle) : zeroShakeGenus (K.rotate a) = zeroShakeGenus K :=
   zeroShakeGenus_congr_range (K.range_rotate a)
 
-/-- The `0`-shake genus does not depend on the orientation of the knot. -/
+/-- The $`0`-shake genus does not depend on the orientation of the knot. -/
 @[simp]
 theorem zeroShakeGenus_reverse : zeroShakeGenus K.reverse = zeroShakeGenus K :=
   zeroShakeGenus_congr_range K.range_reverse
 
-/-- The `0`-shake genus is invariant under linear isometries of the ambient spaces: if `K' = e ∘ K`
-for a linear isometry `e : E ≃ₗᵢ[ℝ] F`, then `K'` and `K` have the same `0`-shake genus. -/
+/-- The $`0`-shake genus is invariant under linear isometries of the ambient spaces: if
+$`K' = e \circ K` for a linear isometry {lean}`e : E ≃ₗᵢ[ℝ] F`, then {lean}`K'` and {lean}`K` have
+the same $`0`-shake genus. -/
 theorem zeroShakeGenus_congr_linearIsometryEquiv {F : Type} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [Fact (finrank ℝ F = 3 + 1)] (e : E ≃ₗᵢ[ℝ] F)
     {K' : SmoothCircleEmbedding (𝓡 3) (sphere (0 : F) 1)} (hK' : ∀ z, (K' z : F) = e (K z)) :
@@ -487,10 +519,10 @@ theorem zeroShakeGenus_congr_linearIsometryEquiv {F : Type} [NormedAddCommGroup 
 
 variable {Φ : closedBall (0 : ℂ) 1 → closedBall (0 : E) 1} {Ψ : SolidTorus → sphere (0 : E) 1}
 
-/-- A smooth slice disc `Φ` for `K`, together with a solid torus neighbourhood `Ψ` of `K` with the
-`0`-framing, is a `0`-shake surface: the disc is bounded by the single copy `Ψ ({0} × S¹)`, the knot
-itself. Its boundary circle projects homeomorphically onto the core circle, and the first homology
-of the disc vanishes, so its boundary circle is a generator. -/
+/-- A smooth slice disc {lean}`Φ` for {lean}`K`, together with a solid torus neighbourhood {lean}`Ψ`
+of {lean}`K` with the $`0`-framing, is a $`0`-shake surface: the disc is bounded by the single copy
+$`\Psi(\{0\} \times S^1)`, the knot itself. Its boundary circle projects homeomorphically onto the
+core circle, and the first homology of the disc vanishes, so its boundary circle is a generator. -/
 def IsSmoothSliceDisc.toZeroShakeSurface (h : IsSmoothSliceDisc K Φ)
     (hΨ : IsSolidTorusNeighborhood K Ψ)
     (hl : hΨ.boundaryHomologyMap (hΨ.framedBoundaryTorus.basis 1) = 0) : ZeroShakeSurface K where
@@ -530,14 +562,14 @@ def IsSmoothSliceDisc.toZeroShakeSurface (h : IsSmoothSliceDisc K Φ)
     exact (ContinuousMap.HomotopyEquiv.bijective_singularHomologyMap ℤ 1
       circleHomeomorphBoundaryClosedBall.symm.toHomotopyEquiv).2
 
-/-- A smooth slice disc, as a `0`-shake surface, is carried by the closed unit disc. -/
+/-- A smooth slice disc, as a $`0`-shake surface, is carried by the closed unit disc. -/
 theorem IsSmoothSliceDisc.carrier_toZeroShakeSurface (h : IsSmoothSliceDisc K Φ)
     (hΨ : IsSolidTorusNeighborhood K Ψ)
     (hl : hΨ.boundaryHomologyMap (hΨ.framedBoundaryTorus.basis 1) = 0) :
     (h.toZeroShakeSurface hΨ hl).carrier = closedBall (0 : ℂ) 1 :=
   (rfl)
 
-/-- A smooth slice disc, as a `0`-shake surface, is embedded by the slice disc. -/
+/-- A smooth slice disc, as a $`0`-shake surface, is embedded by the slice disc. -/
 @[simp]
 theorem IsSmoothSliceDisc.range_toFun_toZeroShakeSurface (h : IsSmoothSliceDisc K Φ)
     (hΨ : IsSolidTorusNeighborhood K Ψ)
@@ -545,7 +577,7 @@ theorem IsSmoothSliceDisc.range_toFun_toZeroShakeSurface (h : IsSmoothSliceDisc 
     range (h.toZeroShakeSurface hΨ hl).toFun = range Φ :=
   (rfl)
 
-/-- A smooth slice disc, as a `0`-shake surface, has the given solid torus neighbourhood. -/
+/-- A smooth slice disc, as a $`0`-shake surface, has the given solid torus neighbourhood. -/
 @[simp]
 theorem IsSmoothSliceDisc.solidTorus_toZeroShakeSurface (h : IsSmoothSliceDisc K Φ)
     (hΨ : IsSolidTorusNeighborhood K Ψ)
@@ -553,7 +585,7 @@ theorem IsSmoothSliceDisc.solidTorus_toZeroShakeSurface (h : IsSmoothSliceDisc K
     (h.toZeroShakeSurface hΨ hl).solidTorus = Ψ :=
   (rfl)
 
-/-- A smooth slice disc, as a `0`-shake surface, is bounded by the single copy at the centre. -/
+/-- A smooth slice disc, as a $`0`-shake surface, is bounded by the single copy at the centre. -/
 @[simp]
 theorem IsSmoothSliceDisc.parallels_toZeroShakeSurface (h : IsSmoothSliceDisc K Φ)
     (hΨ : IsSolidTorusNeighborhood K Ψ)
@@ -561,7 +593,7 @@ theorem IsSmoothSliceDisc.parallels_toZeroShakeSurface (h : IsSmoothSliceDisc K 
     (h.toZeroShakeSurface hΨ hl).parallels = {0} :=
   (rfl)
 
-/-- A smooth slice disc, as a `0`-shake surface, has genus `0`: the disc is contractible and has a
+/-- A smooth slice disc, as a $`0`-shake surface, has genus $`0`: the disc is contractible and has a
 single boundary circle. -/
 @[simp]
 theorem IsSmoothSliceDisc.genus_toZeroShakeSurface (h : IsSmoothSliceDisc K Φ)
@@ -575,8 +607,8 @@ theorem IsSmoothSliceDisc.genus_toZeroShakeSurface (h : IsSmoothSliceDisc K Φ)
   rw [ZeroShakeSurface.genus_def, finrank_zero_of_subsingleton]
   simp
 
-/-- **Smoothly slice knots with a `0`-framed solid torus neighbourhood have `0`-shake genus
-`0`.** -/
+/-- *Smoothly slice knots with a $`0`-framed solid torus neighbourhood have $`0`-shake genus
+$`0`.* -/
 theorem IsSmoothlySlice.zeroShakeGenus_eq_zero (h : IsSmoothlySlice K)
     (hΨ : IsSolidTorusNeighborhood K Ψ)
     (hl : hΨ.boundaryHomologyMap (hΨ.framedBoundaryTorus.basis 1) = 0) :
@@ -585,8 +617,8 @@ theorem IsSmoothlySlice.zeroShakeGenus_eq_zero (h : IsSmoothlySlice K)
   exact nonpos_iff_eq_zero.1 <| by
     simpa using zeroShakeGenus_le_genus (hΦ.toZeroShakeSurface hΨ hl)
 
-/-- **The unknot has `0`-shake genus `0`**, equal to its slice genus: it bounds a flat disc, and its
-standard solid torus neighbourhood has the `0`-framing. -/
+/-- *The unknot has $`0`-shake genus $`0`*, equal to its slice genus: it bounds a flat disc, and its
+standard solid torus neighbourhood has the $`0`-framing. -/
 @[simp]
 theorem zeroShakeGenus_unknot : zeroShakeGenus unknot = 0 := by
   have hU := isSolidTorusNeighborhood_unknotSolidTorus
@@ -597,15 +629,15 @@ theorem zeroShakeGenus_unknot : zeroShakeGenus unknot = 0 := by
 
 /-! ### Kirby's problem 1.41 (A) -/
 
-/-- **Piccirillo's theorem** on Kirby's problem 1.41 (A): the `0`-shake genus of a knot in `S³` can
+/-- *Piccirillo's theorem* on Kirby's problem 1.41 (A): the $`0`-shake genus of a knot in $`S^3` can
 be strictly smaller than its slice genus. Akbulut and Kirby asked whether the two always agree;
-Piccirillo constructed knots `K` with `g_sh⁰(K) < g_s(K)`. Both genera are taken in the smooth
-category. The statement is recorded, not proved. -/
+Piccirillo constructed knots $`K` with $`g_{\mathrm{sh}}^0(K) < g_s(K)`. Both genera are taken in
+the smooth category. The statement is recorded, not proved. -/
 def PiccirilloShakeGenusTheorem : Prop :=
   ∃ K : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1),
     zeroShakeGenus K < sliceGenus K
 
-/-- The defining characterization of **Piccirillo's theorem**: some knot has `0`-shake genus
+/-- The defining characterization of *Piccirillo's theorem*: some knot has $`0`-shake genus
 strictly smaller than its slice genus. -/
 theorem piccirilloShakeGenusTheorem_iff :
     PiccirilloShakeGenusTheorem ↔
@@ -613,7 +645,7 @@ theorem piccirilloShakeGenusTheorem_iff :
         zeroShakeGenus K < sliceGenus K :=
   Iff.rfl
 
-/-- A knot witnessing **Piccirillo's theorem** bounds a `0`-shake surface, since its `0`-shake
+/-- A knot witnessing *Piccirillo's theorem* bounds a $`0`-shake surface, since its $`0`-shake
 genus is finite, and has positive slice genus, so it is not smoothly slice. -/
 theorem PiccirilloShakeGenusTheorem.exists_not_isSmoothlySlice (h : PiccirilloShakeGenusTheorem) :
     ∃ K : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1),

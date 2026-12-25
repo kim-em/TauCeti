@@ -10,66 +10,75 @@ public import TauCeti.Algebra.Homology.EulerCharacteristic.Shift
 public import TauCeti.KnotTheory.Khovanov.Homology
 public import TauCeti.KnotTheory.Khovanov.Unlink
 import TauCeti.KnotTheory.Khovanov.EnhancedState.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Khovanov homology and its graded Euler characteristic
 
-The Khovanov homology `Khⁱʲ(D; R)` of a planar oriented code `D`, defined in
-`TauCeti.KnotTheory.Khovanov.Homology`, is the cohomology in cochain degree `i` of the quantum
-component `j` of the normalized Khovanov complex `TauCeti.OrientedPDCode.khovanovComplex`.
-Its graded Euler characteristic is the Laurent polynomial
+The Khovanov homology $`\operatorname{Kh}^{i,j}(D; R)` of a planar oriented code $`D`, defined in
+{module}`TauCeti.KnotTheory.Khovanov.Homology`, is the cohomology in cochain degree $`i` of the
+quantum component $`j` of the normalized Khovanov complex
+{name}`TauCeti.OrientedPDCode.khovanovComplex`. Its graded Euler characteristic is the Laurent
+polynomial
 
-`χ_q Kh(D; R) = ∑ⱼ (∑ᵢ (-1) ^ i rank Khⁱʲ(D; R)) qʲ`,
+$`\chi_q \operatorname{Kh}(D; R) = \sum_j \left(\sum_i (-1)^i \operatorname{rank} \operatorname{Kh}^{i,j}(D; R)\right) q^j`,
 
-with `q = T` (`TauCeti.OrientedPDCode.khovanovEulerChar`). Its coefficients are Mathlib's homology
-Euler characteristics `HomologicalComplex.homologyEulerChar` of the quantum components of the
-normalized Khovanov complex. Only finitely many of them are nonzero, because the bracket has
-finite quantum support.
+with $`q = T` ({forward}`TauCeti.OrientedPDCode.khovanovEulerChar`). Its coefficients are Mathlib's
+homology Euler characteristics {name}`HomologicalComplex.homologyEulerChar` of the quantum
+components of the normalized Khovanov complex. Only finitely many of them are nonzero, because the
+bracket has finite quantum support.
 
-Over a Noetherian ring with the rank-nullity property, such as `ℤ` or a field, the ranks are the
-ranks of finitely generated modules, the free ranks in the case of `ℤ`. Euler–Poincaré then
-computes each coefficient from the terms of the complex instead of its homology, and the
-normalized complex is a cochain shift of the bracket by `n₋`, so the coefficient of `qʲ` is the
-signed count of enhanced states of quantum degree `j`. In other words, `χ_q Kh(D; R)` is the
-enhanced state sum (`TauCeti.OrientedPDCode.khovanovEulerChar_eq_enhancedStateSum`). For a
-nonempty diagram this is Khovanov's theorem that the graded Euler characteristic is `(q + q⁻¹)`
-times the Jones polynomial at `t ^ (1/2) = -q`
-(`TauCeti.OrientedPDCode.khovanovEulerChar_eq_mul_eval₂_jonesPolynomial`). The empty diagram has
-graded Euler characteristic `1`. At `q = 1`, `χ_q Kh(D; R)` evaluates to `2 ^ c`, hence is nonzero
-and has a nonzero coefficient in some quantum degree `j ≡ c (mod 2)` for every planar diagram,
-including the empty diagram.
+Over a Noetherian ring with the rank-nullity property, such as $`\mathbb{Z}` or a field, the ranks
+are the ranks of finitely generated modules, the free ranks in the case of $`\mathbb{Z}`.
+Euler–Poincaré then computes each coefficient from the terms of the complex instead of its homology,
+and the normalized complex is a cochain shift of the bracket by $`n_-`, so the coefficient of $`q^j`
+is the signed count of enhanced states of quantum degree $`j`. In other words,
+$`\chi_q \operatorname{Kh}(D; R)` is the enhanced state sum
+({forward}`TauCeti.OrientedPDCode.khovanovEulerChar_eq_enhancedStateSum`). For a nonempty diagram
+this is Khovanov's theorem that the graded Euler characteristic is $`(q + q^{-1})` times the Jones
+polynomial at $`t^{1/2} = -q`
+({forward}`TauCeti.OrientedPDCode.khovanovEulerChar_eq_mul_eval₂_jonesPolynomial`). The empty
+diagram has graded Euler characteristic $`1`. At $`q = 1`, $`\chi_q \operatorname{Kh}(D; R)`
+evaluates to $`2^c`, hence is nonzero and has a nonzero coefficient in some quantum degree
+$`j \equiv c(\operatorname{mod}(2))` for every planar diagram, including the empty diagram.
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.khovanovEulerChar D hD R`: the graded Euler characteristic of the
-  Khovanov homology of `D` with coefficients in `R`.
+* {forward}`TauCeti.OrientedPDCode.khovanovEulerChar` (applied to a diagram $`D`, a proof that it
+  is planar and a ring $`R`): the graded Euler characteristic of the Khovanov homology of $`D`
+  with coefficients in $`R`.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.homologyEulerChar_khovanovComplex_eq_negOnePow_mul`: normalization
-  multiplies the bracket homology Euler characteristic by `(-1)^n₋` and translates the quantum
-  index.
-* `TauCeti.OrientedPDCode.coeff_khovanovEulerChar_eq_sum`: each coefficient is the finite
-  alternating sum of homology ranks over the cochain interval `[-n₋, n₊]`.
-* `TauCeti.OrientedPDCode.coeff_khovanovEulerChar_eq_zero_of_mod_two_ne`: over any nontrivial
-  commutative ring, the coefficient of `qʲ` vanishes when `j % 2 ≠ D.componentCount % 2`.
-* `TauCeti.OrientedPDCode.homologyEulerChar_khovanovComplex`: Euler–Poincaré for each quantum
-  component, whose Euler characteristic is the coefficient of `qʲ` in the enhanced state sum.
-* `TauCeti.OrientedPDCode.khovanovEulerChar_eq_enhancedStateSum`: `χ_q Kh(D; R)` is the enhanced
-  state sum.
-* `TauCeti.OrientedPDCode.khovanovEulerChar_eq_mul_eval₂_jonesPolynomial`: for a nonempty diagram,
-  `χ_q Kh(D; R) = (q + q⁻¹) J(D)|_{t ^ (1/2) = -q}`.
-* `TauCeti.OrientedPDCode.khovanovEulerChar_empty`: the empty diagram has `χ_q Kh = 1`.
-* `TauCeti.OrientedPDCode.eval₂_one_khovanovEulerChar`,
-  `TauCeti.OrientedPDCode.khovanovEulerChar_ne_zero`, and
-  `TauCeti.OrientedPDCode.exists_coeff_khovanovEulerChar_ne_zero`: `χ_q Kh(D; R)` evaluates
-  to `2 ^ c` at `q = 1`, is nonzero, and has a nonzero coefficient in some parity-compatible quantum
-  degree.
+* {forward}`TauCeti.OrientedPDCode.homologyEulerChar_khovanovComplex_eq_negOnePow_mul`:
+  normalization multiplies the bracket homology Euler characteristic by $`(-1)^n_-` and translates
+  the quantum index.
+* {forward}`TauCeti.OrientedPDCode.coeff_khovanovEulerChar_eq_sum`: each coefficient is the finite
+  alternating sum of homology ranks over the cochain interval $`[-n_-, n_+]`.
+* {forward}`TauCeti.OrientedPDCode.coeff_khovanovEulerChar_eq_zero_of_mod_two_ne`: over any
+  nontrivial commutative ring, the coefficient of $`q^j` vanishes when
+  $`j \bmod 2 \ne \operatorname{componentCount}(D) \bmod 2`.
+* {forward}`TauCeti.OrientedPDCode.homologyEulerChar_khovanovComplex`: Euler–Poincaré for each
+  quantum component, whose Euler characteristic is the coefficient of $`q^j` in the enhanced state
+  sum.
+* {forward}`TauCeti.OrientedPDCode.khovanovEulerChar_eq_enhancedStateSum`:
+  $`\chi_q \operatorname{Kh}(D; R)` is the enhanced state sum.
+* {forward}`TauCeti.OrientedPDCode.khovanovEulerChar_eq_mul_eval₂_jonesPolynomial`: for a nonempty
+  diagram, $`\chi_q \operatorname{Kh}(D; R) = (q + q^{-1})\, J(D)|_{t^{1/2} = -q}`.
+* {forward}`TauCeti.OrientedPDCode.khovanovEulerChar_empty`: the empty diagram has
+  $`\chi_q \operatorname{Kh} = 1`.
+* {forward}`TauCeti.OrientedPDCode.eval₂_one_khovanovEulerChar`,
+  {forward}`TauCeti.OrientedPDCode.khovanovEulerChar_ne_zero`, and
+  {forward}`TauCeti.OrientedPDCode.exists_coeff_khovanovEulerChar_ne_zero`:
+  $`\chi_q \operatorname{Kh}(D; R)` evaluates to $`2^c` at $`q = 1`, is nonzero, and has a nonzero
+  coefficient in some parity-compatible quantum degree.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000).
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*, Algebr. Geom. Topol. 2
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000).
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_, Algebr. Geom. Topol. 2
   (2002), §1.3 and §2.2.
 -/
 
@@ -87,7 +96,7 @@ section Ring
 
 variable {n : ℕ} (D : OrientedPDCode n) (hD : D.toPDCode.IsPlanar) (R : Type u) [CommRing R]
 
-/-- Normalization multiplies the homology Euler characteristic by `(-1)^n₋` and translates
+/-- Normalization multiplies the homology Euler characteristic by $`(-1)^n_-` and translates
 the quantum index. This is an equality of alternating ranks of actual cohomology modules. -/
 theorem homologyEulerChar_khovanovComplex_eq_negOnePow_mul (j : ℤ) :
     (D.khovanovComplex hD R j).homologyEulerChar =
@@ -108,8 +117,9 @@ theorem homologyEulerChar_khovanovComplex_eq_negOnePow_mul (j : ℤ) :
     simp
   rw [← mul_assoc, ← Units.val_mul, hs]
 
-/-- The Euler characteristic of the terms of the quantum component `j` of the normalized Khovanov
-complex is `(-1) ^ n₋` times that of the quantum component `j - (n₊ - 2n₋)` of the bracket. -/
+/-- The Euler characteristic of the terms of the quantum component {lean}`j` of the normalized
+Khovanov complex is $`(-1)^n_-` times that of the quantum component $`j - (n_+ - 2n_-)` of the
+bracket. -/
 theorem eulerChar_khovanovComplex (j : ℤ) :
     (D.khovanovComplex hD R j).eulerChar = ((D.negativeCrossingCount : ℤ).negOnePow : ℤ) *
       (D.toPDCode.khovanovBracket hD R
@@ -134,24 +144,25 @@ theorem finite_support_homologyEulerChar_khovanovComplex :
       (ExactAt.of_isZero ((eval _ _ i).map_isZero hK)).isZero_homology,
       Nat.cast_zero, mul_zero]
 
-/-- **The graded Euler characteristic of Khovanov homology** `χ_q Kh(D; R)` of a planar oriented
-code `D`: the Laurent polynomial in `q = T` whose coefficient of `qʲ` is the alternating sum
-`∑ᵢ (-1) ^ i rank Khⁱʲ(D; R)`, Mathlib's homology Euler characteristic of the quantum component `j`
-of the normalized Khovanov complex. -/
+/-- *The graded Euler characteristic of Khovanov homology* $`\chi_q \operatorname{Kh}(D; R)` of a
+planar oriented code {lean}`D`: the Laurent polynomial in $`q = T` whose coefficient of $`q^j` is
+the alternating sum $`\sum_i (-1)^i \operatorname{rank} \operatorname{Kh}^{i,j}(D; R)`, Mathlib's
+homology Euler characteristic of the quantum component $`j` of the normalized Khovanov complex. -/
 def khovanovEulerChar : ℤ[T;T⁻¹] :=
   AddMonoidAlgebra.ofCoeff <| Finsupp.ofSupportFinite
     (fun j ↦ (D.khovanovComplex hD R j).homologyEulerChar)
     (D.finite_support_homologyEulerChar_khovanovComplex hD R)
 
-/-- The coefficient of `qʲ` in the graded Euler characteristic of Khovanov homology is the
-homology Euler characteristic of the quantum component `j` of the normalized Khovanov complex. -/
+/-- The coefficient of $`q^j` in the graded Euler characteristic of Khovanov homology is the
+homology Euler characteristic of the quantum component {lean}`j` of the normalized Khovanov complex.
+-/
 @[simp]
 theorem coeff_khovanovEulerChar (j : ℤ) :
     (D.khovanovEulerChar hD R).coeff j = (D.khovanovComplex hD R j).homologyEulerChar := by
   rw [khovanovEulerChar, AddMonoidAlgebra.coeff_ofCoeff, Finsupp.ofSupportFinite_coe]
 
-/-- The coefficient formula as an honest finite alternating sum of ranks of `Khⁱʲ`.
-Over a field these ranks are dimensions. -/
+/-- The coefficient formula as an honest finite alternating sum of ranks of
+$`\operatorname{Kh}^{i,j}`. Over a field these ranks are dimensions. -/
 theorem coeff_khovanovEulerChar_eq_sum (j : ℤ) :
     (D.khovanovEulerChar hD R).coeff j =
       ∑ i ∈ Finset.Icc (-(D.negativeCrossingCount : ℤ)) D.positiveCrossingCount,
@@ -164,8 +175,8 @@ theorem coeff_khovanovEulerChar_eq_sum (j : ℤ) :
   intro i _
   simp only [ComplexShape.eulerCharSignsUpInt_χ]
 
-/-- Over any nontrivial commutative ring `R`, the coefficient of `q ^ j` in
-`D.khovanovEulerChar hD R` vanishes whenever `j % 2 ≠ D.componentCount % 2`. -/
+/-- Over any nontrivial commutative ring {lean}`R`, the coefficient of $`q^j` in
+{lean}`D.khovanovEulerChar hD R` vanishes whenever {lean}`j % 2 ≠ D.componentCount % 2`. -/
 theorem coeff_khovanovEulerChar_eq_zero_of_mod_two_ne {j : ℤ}
     (hj : j % 2 ≠ (D.componentCount : ℤ) % 2) :
     (D.khovanovEulerChar hD R).coeff j = 0 := by
@@ -174,7 +185,7 @@ theorem coeff_khovanovEulerChar_eq_zero_of_mod_two_ne {j : ℤ}
   rw [ModuleCat.finrank_eq_zero_of_isZero (D.isZero_khovanovHomology_of_mod_two_ne hD R i hj),
     Nat.cast_zero, mul_zero]
 
-/-- The empty diagram has graded Euler characteristic `1` over every nontrivial
+/-- The empty diagram has graded Euler characteristic $`1` over every nontrivial
 commutative ring. -/
 @[simp]
 theorem khovanovEulerChar_empty (h : (empty : OrientedPDCode 0).toPDCode.IsPlanar) :
@@ -197,10 +208,10 @@ end Nontrivial
 
 variable [IsNoetherianRing R] [HasRankNullity.{u} R]
 
-/-- **Euler–Poincaré for Khovanov homology**: over a Noetherian ring with the rank-nullity property,
-such as `ℤ` or a field, the homology Euler characteristic of the quantum component `j` of the
-normalized Khovanov complex is the coefficient of `qʲ` in the enhanced state sum, the signed count
-of enhanced states of quantum degree `j`. -/
+/-- *Euler–Poincaré for Khovanov homology*: over a Noetherian ring with the rank-nullity property,
+such as $`\mathbb{Z}` or a field, the homology Euler characteristic of the quantum component
+{lean}`j` of the normalized Khovanov complex is the coefficient of $`q^j` in the enhanced state sum,
+the signed count of enhanced states of quantum degree {lean}`j`. -/
 theorem homologyEulerChar_khovanovComplex (j : ℤ) :
     (D.khovanovComplex hD R j).homologyEulerChar = D.enhancedStateSum.coeff j := by
   rw [coeff_enhancedStateSum_eq_homologyEulerChar_khovanovBracket D hD R,
@@ -211,30 +222,31 @@ theorem homologyEulerChar_khovanovComplex (j : ℤ) :
       (fun _ ↦ inferInstance)
       (-D.negativeCrossingCount) D.positiveCrossingCount]
 
-/-- **The graded Euler characteristic of Khovanov homology is the enhanced state sum**, over a
-Noetherian ring with the rank-nullity property, such as `ℤ` or a field. -/
+/-- *The graded Euler characteristic of Khovanov homology is the enhanced state sum*, over a
+Noetherian ring with the rank-nullity property, such as $`\mathbb{Z}` or a field. -/
 theorem khovanovEulerChar_eq_enhancedStateSum : D.khovanovEulerChar hD R = D.enhancedStateSum :=
   AddMonoidAlgebra.coeff_injective <| Finsupp.ext fun j ↦ by
     rw [coeff_khovanovEulerChar, homologyEulerChar_khovanovComplex]
 
-/-- **Khovanov's theorem**: the graded Euler characteristic of the Khovanov homology of a nonempty
-planar oriented code is `(q + q⁻¹)` times its Jones polynomial at `t ^ (1/2) = -q`, over a
-Noetherian ring with the rank-nullity property, such as `ℤ` or a field. The hypothesis
-`0 < componentCount` says that the diagram is nonempty; the empty diagram has graded Euler
-characteristic `1` (`TauCeti.OrientedPDCode.khovanovEulerChar_empty`). -/
+/-- *Khovanov's theorem*: the graded Euler characteristic of the Khovanov homology of a nonempty
+planar oriented code is $`(q + q^{-1})` times its Jones polynomial at $`t^{1/2} = -q`, over a
+Noetherian ring with the rank-nullity property, such as $`\mathbb{Z}` or a field. The hypothesis
+{lean}`0 < D.componentCount` says that the diagram is nonempty; the empty diagram has graded Euler
+characteristic $`1` ({name}`TauCeti.OrientedPDCode.khovanovEulerChar_empty`). -/
 theorem khovanovEulerChar_eq_mul_eval₂_jonesPolynomial (h : 0 < D.toPDCode.componentCount) :
     D.khovanovEulerChar hD R =
       (T 1 + T (-1)) * eval₂ (Int.castRingHom ℤ[T;T⁻¹]) (-genericUnit ℤ) D.jonesPolynomial := by
   rw [khovanovEulerChar_eq_enhancedStateSum, enhancedStateSum_eq_mul_eval₂_jonesPolynomial D h]
 
-/-- **At `q = 1`, the graded Euler characteristic `χ_q Kh(D; R)` equals `2 ^ c`**, for every
-planar oriented diagram over any Noetherian commutative ring `R` satisfying rank-nullity. -/
+/-- *At $`q = 1`, the graded Euler characteristic $`\chi_q \operatorname{Kh}(D; R)` equals $`2^c`*,
+for every planar oriented diagram over any Noetherian commutative ring {lean}`R` satisfying
+rank-nullity. -/
 @[simp] theorem eval₂_one_khovanovEulerChar :
     eval₂ (RingHom.id ℤ) 1 (D.khovanovEulerChar hD R) = (2 : ℤ) ^ D.componentCount := by
   rw [D.khovanovEulerChar_eq_enhancedStateSum hD R, D.eval₂_one_enhancedStateSum_eq_two_pow hD]
 
-/-- **The graded Euler characteristic of Khovanov homology is nonzero** for every planar oriented
-diagram (including the empty diagram) over any Noetherian commutative ring `R` satisfying
+/-- *The graded Euler characteristic of Khovanov homology is nonzero* for every planar oriented
+diagram (including the empty diagram) over any Noetherian commutative ring {lean}`R` satisfying
 rank-nullity. -/
 theorem khovanovEulerChar_ne_zero : D.khovanovEulerChar hD R ≠ 0 := by
   intro hzero
@@ -242,8 +254,9 @@ theorem khovanovEulerChar_ne_zero : D.khovanovEulerChar hD R ≠ 0 := by
   rw [hzero, map_zero] at heval
   exact (by positivity : (0 : ℤ) < (2 : ℤ) ^ D.componentCount).ne heval
 
-/-- For every planar oriented PD-code `D`, some quantum degree `j ≡ D.componentCount (mod 2)` has a
-nonzero coefficient in `D.khovanovEulerChar hD R`. -/
+/-- For every planar oriented PD-code {lean}`D`, some quantum degree $`j \equiv`
+{lean}`D.componentCount` $`\pmod 2` has a nonzero coefficient in {lean}`D.khovanovEulerChar hD R`.
+-/
 theorem exists_coeff_khovanovEulerChar_ne_zero :
     ∃ j : ℤ, j % 2 = (D.componentCount : ℤ) % 2 ∧ (D.khovanovEulerChar hD R).coeff j ≠ 0 := by
   have ⟨j, hj⟩ := Finsupp.ne_iff.mp

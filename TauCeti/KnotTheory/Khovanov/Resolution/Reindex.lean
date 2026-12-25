@@ -8,58 +8,65 @@ module
 public import TauCeti.Algebra.Homology.Cube.Reindex
 public import TauCeti.KnotTheory.Khovanov.Resolution.Cube
 public import TauCeti.KnotTheory.Khovanov.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabelling the Khovanov cube of resolutions
 
-The cube of resolutions of a planar PD-code `D` (`TauCeti.PDCode.resolutionCube`) and its signed
-totalization, the unnormalized Khovanov complex `TauCeti.PDCode.khovanovBracket`, are built from
-the labels of the code: its crossings index the cube, their order fixes the signs of the
+The cube of resolutions of a planar PD-code $`D` ({name}`TauCeti.PDCode.resolutionCube`) and its
+signed totalization, the unnormalized Khovanov complex {name}`TauCeti.PDCode.khovanovBracket`, are
+built from the labels of the code: its crossings index the cube, their order fixes the signs of the
 differential, and its half-edges name the circles of each resolution. This file shows that codes
 whose smoothings are identified give isomorphic complexes.
 
-An identification `E : D.ResolutionEquiv D'` of all smoothings of `D` with those of `D'`, along a
-bijection of crossings `E.crossingEquiv`, carries the vertex `S` of the cube of `D` to the vertex
-`S.map E.crossingEquiv` of the cube of `D'`, by reindexing the circle tensor along the induced
-bijection of resolved circles (`TauCeti.PDCode.ResolutionEquiv.resolutionCubeIso`). These vertex
-isomorphisms commute with the saddle maps on the edges, so the reordering isomorphism of cube
-complexes (`CategoryTheory.Functor.cubeComplexReindexIso`) gives an isomorphism of unnormalized
-Khovanov complexes `TauCeti.PDCode.ResolutionEquiv.khovanovBracketIso`, in every quantum degree.
-On the vertex `S` it acts by the vertex isomorphism with the sign
-`(-1) ^ #(S.inversions E.crossingEquiv)` of the permutation of `S` comparing the two crossing
-orders. It is the identity for the identity identification and is compatible with composition
-and inversion.
+An identification $`E`, a {name}`TauCeti.PDCode.ResolutionEquiv` from $`D` to $`D'` of all
+smoothings of $`D` with those of $`D'`, along a bijection of crossings
+{name}`TauCeti.PDCode.ResolutionEquiv.crossingEquiv` of $`E`, carries the vertex $`S` of the cube of
+$`D` to the vertex $`\operatorname{map}(e, S)` of the cube of $`D'`, by reindexing the circle tensor
+along the induced bijection of resolved circles
+({forward}`TauCeti.PDCode.ResolutionEquiv.resolutionCubeIso`). These vertex isomorphisms commute
+with the saddle maps on the edges, so the reordering isomorphism of cube complexes
+({name}`CategoryTheory.Functor.cubeComplexReindexIso`) gives an isomorphism of unnormalized Khovanov
+complexes {forward}`TauCeti.PDCode.ResolutionEquiv.khovanovBracketIso`, in every quantum degree. On
+the vertex $`S` it acts by the vertex isomorphism with the sign
+$`(-1)^{\#\operatorname{inversions}(S)}` of the permutation of $`S` comparing the two crossing
+orders. It is the identity for the identity identification and is compatible with composition and
+inversion.
 
-When `E` keeps the crossings, the vertex isomorphisms form an isomorphism of the cubes of
-resolutions themselves (`TauCeti.PDCode.ResolutionEquiv.resolutionCubeNatIso`), so that maps of
-cubes can be transported along `E` before totalizing.
+When $`E` keeps the crossings, the vertex isomorphisms form an isomorphism of the cubes of
+resolutions themselves ({forward}`TauCeti.PDCode.ResolutionEquiv.resolutionCubeNatIso`), so that
+maps of cubes can be transported along $`E` before totalizing.
 
-This applies to relabelling the half-edges and crossings of a code (`TauCeti.PDCode.relabel`), in
-particular to reordering its crossings, to reading a crossing from another slot
-(`TauCeti.PDCode.rotateCrossing`) and to permuting the labels of its crossing-free circles.
+This applies to relabelling the half-edges and crossings of a code ({name}`TauCeti.PDCode.relabel`),
+in particular to reordering its crossings, to reading a crossing from another slot
+({name}`TauCeti.PDCode.rotateCrossing`) and to permuting the labels of its crossing-free circles.
 
 ## Main definitions
 
-* `TauCeti.PDCode.ResolutionEquiv.resolutionCubeIso`: the vertex isomorphisms of the cubes of
-  resolutions, characterized by `ResolutionEquiv.resolutionCubeIso_hom_comp_resolutionCubeι`.
-* `TauCeti.PDCode.ResolutionEquiv.khovanovBracketIso`: the isomorphism of unnormalized Khovanov
-  complexes, given in each quantum degree by `ResolutionEquiv.khovanovBracketIso_hom_apply`.
-* `TauCeti.PDCode.ResolutionEquiv.resolutionCubeNatIso`: for an identification keeping the
+* {forward}`TauCeti.PDCode.ResolutionEquiv.resolutionCubeIso`: the vertex isomorphisms of the cubes
+  of resolutions, characterized by
+  {forward (full := TauCeti.PDCode.ResolutionEquiv.resolutionCubeIso_hom_comp_resolutionCubeι)}`ResolutionEquiv.resolutionCubeIso_hom_comp_resolutionCubeι`.
+* {forward}`TauCeti.PDCode.ResolutionEquiv.khovanovBracketIso`: the isomorphism of unnormalized
+  Khovanov complexes, given in each quantum degree by
+  {forward (full := TauCeti.PDCode.ResolutionEquiv.khovanovBracketIso_hom_apply)}`ResolutionEquiv.khovanovBracketIso_hom_apply`.
+* {forward}`TauCeti.PDCode.ResolutionEquiv.resolutionCubeNatIso`: for an identification keeping the
   crossings, the isomorphism of cubes of resolutions, characterized by
-  `ResolutionEquiv.resolutionCubeNatIso_hom_app_comp_resolutionCubeι`.
+  {forward (full := TauCeti.PDCode.ResolutionEquiv.resolutionCubeNatIso_hom_app_comp_resolutionCubeι)}`ResolutionEquiv.resolutionCubeNatIso_hom_app_comp_resolutionCubeι`.
 
 ## Main results
 
-* `TauCeti.PDCode.ResolutionEquiv.isCubeReindexCompatible`: the vertex isomorphisms commute with
-  the saddle maps.
-* `TauCeti.PDCode.ResolutionEquiv.refl_khovanovBracketIso`,
-  `TauCeti.PDCode.ResolutionEquiv.trans_khovanovBracketIso`,
-  `TauCeti.PDCode.ResolutionEquiv.symm_khovanovBracketIso`: the identity, composition and
+* {forward}`TauCeti.PDCode.ResolutionEquiv.isCubeReindexCompatible`: the vertex isomorphisms commute
+  with the saddle maps.
+* {forward}`TauCeti.PDCode.ResolutionEquiv.refl_khovanovBracketIso`,
+  {forward}`TauCeti.PDCode.ResolutionEquiv.trans_khovanovBracketIso`,
+  {forward}`TauCeti.PDCode.ResolutionEquiv.symm_khovanovBracketIso`: the identity, composition and
   inverse laws.
 
 ## References
 
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §2 (independence of the complex from the crossing order).
 -/
 
@@ -80,9 +87,11 @@ namespace ResolutionEquiv
 variable {D : PDCode n} {D' : PDCode m} {D'' : PDCode r} (E : D.ResolutionEquiv D')
   (hD : D.IsPlanar) (hD' : D'.IsPlanar) (R : Type u) [CommRing R] (j : ℤ)
 
-/-- The vertex isomorphism from the vertex `S` of the degree-`j` cube of resolutions of `D` to the
-vertex `S.map E.crossingEquiv` of that of `D'`: it reindexes the circle tensor of the resolution
-of `S` along the bijection of resolved circles induced by `E`. -/
+/-- The vertex isomorphism from the vertex {lean}`S` of the degree-{lean}`j` cube of resolutions of
+{lean}`D` to the vertex {lean}`S.map E.crossingEquiv.toEmbedding` of that of {lean}`D'`: it
+reindexes the circle tensor of the resolution of {lean}`S` along the bijection of resolved circles
+induced by {lean}`E`.
+-/
 def resolutionCubeIso (S : Finset (Fin n)) :
     (D.resolutionCube hD R j).obj S ≅
       (D'.resolutionCube hD' R j).obj (S.map E.crossingEquiv.toEmbedding) :=
@@ -91,7 +100,7 @@ def resolutionCubeIso (S : Finset (Fin n)) :
     (by rw [card_map])).toModuleIso
 
 /-- The vertex isomorphism reindexes the circle tensor along the bijection of resolved circles
-induced by `E`. -/
+induced by {lean}`E`. -/
 @[reassoc]
 theorem resolutionCubeIso_hom_comp_resolutionCubeι (S : Finset (Fin n)) :
     (E.resolutionCubeIso hD hD' R j S).hom ≫
@@ -102,9 +111,9 @@ theorem resolutionCubeIso_hom_comp_resolutionCubeι (S : Finset (Fin n)) :
   ext x
   exact D.resolutionCubeι_resolutionCubeObjCongr hD R j hD' _ _ x
 
-/-- The vertex isomorphism, followed by an identification of its target vertex with an equal
-vertex `T`, reindexes the circle tensor along the bijection of resolved circles induced by `E`
-between the resolutions of `S` and `T`. -/
+/-- The vertex isomorphism, followed by an identification of its target vertex with an equal vertex
+{lean}`T`, reindexes the circle tensor along the bijection of resolved circles induced by {lean}`E`
+between the resolutions of {lean}`S` and {lean}`T`. -/
 private theorem resolutionCubeIso_hom_comp_eqToHom_comp_resolutionCubeι {S : Finset (Fin n)}
     {T : Finset (Fin m)} (hT : S.map E.crossingEquiv.toEmbedding = T)
     (h : ∀ i, cubeState T (E.crossingEquiv i) = cubeState S i) :
@@ -115,10 +124,10 @@ private theorem resolutionCubeIso_hom_comp_eqToHom_comp_resolutionCubeι {S : Fi
   subst hT
   rw [eqToHom_refl, Category.id_comp, resolutionCubeIso_hom_comp_resolutionCubeι]
 
-/-- **The vertex isomorphisms commute with the saddle maps.** Along the edge from `S` to
-`S ∪ {a}`, reindexing the circle tensors of the two resolutions commutes with the saddle map at
-`a` of `D` and the saddle map at `E.crossingEquiv a` of `D'`, because the two reindexings use the
-same bijections of half-edges and of crossing-free labels. -/
+/-- *The vertex isomorphisms commute with the saddle maps.* Along the edge from {lean}`S` to
+{lean}`S ∪ {a}`, reindexing the circle tensors of the two resolutions commutes with the saddle map
+at {lean}`a` of {lean}`D` and the saddle map at {lean}`E.crossingEquiv a` of {lean}`D'`, because the
+two reindexings use the same bijections of half-edges and of crossing-free labels. -/
 theorem isCubeReindexCompatible :
     Functor.IsCubeReindexCompatible (D.resolutionCube hD R j) (D'.resolutionCube hD' R j)
       E.crossingEquiv (E.resolutionCubeIso hD hD' R j) := by
@@ -146,7 +155,7 @@ theorem isCubeReindexCompatible :
     (by simp) (by simp) slots (by simpa using hslots) _ _ _ _ _ _ R _
 
 /-- The vertex isomorphisms of the identity identification are the identifications
-`S = S.map id` of vertices. -/
+$`S = \operatorname{map}(\operatorname{id}, S)` of vertices. -/
 theorem refl_resolutionCubeIso (S : Finset (Fin n)) :
     (refl D).resolutionCubeIso hD hD R j S =
       eqToIso (congrArg (D.resolutionCube hD R j).obj (by simp)) := by
@@ -160,7 +169,8 @@ theorem refl_resolutionCubeIso (S : Finset (Fin n)) :
   simp
 
 /-- The vertex isomorphisms of a composite identification are the composites of the vertex
-isomorphisms, followed by the identification `(S.map e₁).map e₂ = S.map (e₁.trans e₂)`. -/
+isomorphisms, followed by the identification
+$`\operatorname{map}(e_2, \operatorname{map}(e_1, S)) = \operatorname{map}(e_2 \circ e_1, S)`. -/
 theorem trans_resolutionCubeIso (F : D'.ResolutionEquiv D'') (hD'' : D''.IsPlanar)
     (S : Finset (Fin n)) :
     (E.trans F).resolutionCubeIso hD hD'' R j S =
@@ -186,21 +196,22 @@ theorem trans_resolutionCubeIso (F : D'.ResolutionEquiv D'') (hD'' : D''.IsPlana
     resolutionCubeIso_hom_comp_resolutionCubeι_assoc, hreindex]
   simp only [LinearEquiv.coe_trans, ModuleCat.ofHom_comp]
 
-/-- **Relabelling the unnormalized Khovanov complex.** An identification of all smoothings of
-`D` with those of `D'` gives an isomorphism of their unnormalized Khovanov complexes, in every
-quantum degree. In degree `j` it is the reordering isomorphism of the cube complexes along the
-crossing bijection, with the vertex isomorphisms `E.resolutionCubeIso`
-(`ResolutionEquiv.khovanovBracketIso_hom_apply`). -/
+/-- *Relabelling the unnormalized Khovanov complex.* An identification of all smoothings of
+{lean}`D` with those of {lean}`D'` gives an isomorphism of their unnormalized Khovanov complexes, in
+every quantum degree. In degree $`j` it is the reordering isomorphism of the cube complexes along
+the crossing bijection, with the vertex isomorphisms {lean}`E.resolutionCubeIso`
+({forward}`ResolutionEquiv.khovanovBracketIso_hom_apply`). -/
 def khovanovBracketIso : D.khovanovBracket hD R ≅ D'.khovanovBracket hD' R :=
   GradedObject.isoMk _ _ fun j ↦ eqToIso (D.khovanovBracket_apply hD R j) ≪≫
     (D.resolutionCube hD R j).cubeComplexReindexIso E.crossingEquiv (E.resolutionCubeIso hD hD' R j)
       (E.isCubeReindexCompatible hD hD' R j) ≪≫ eqToIso (D'.khovanovBracket_apply hD' R j).symm
 
-/-- In quantum degree `j`, the isomorphism of unnormalized Khovanov complexes is the reordering
-isomorphism of the cube complexes with the vertex isomorphisms `E.resolutionCubeIso`. On the
-vertex `S` it acts by `E.resolutionCubeIso` with the sign
-`(-1) ^ #(S.inversions E.crossingEquiv)`
-(`CategoryTheory.Functor.ι_cubeComplexReindexIso_hom_f`). -/
+/-- In quantum degree {lean}`j`, the isomorphism of unnormalized Khovanov complexes is the
+reordering isomorphism of the cube complexes with the vertex isomorphisms
+{lean}`E.resolutionCubeIso`. On the vertex $`S` it acts by {lean}`E.resolutionCubeIso` with the sign
+$`(-1)^{\#\operatorname{inversions}(S)}`, with the inversions taken along
+{name}`TauCeti.PDCode.ResolutionEquiv.crossingEquiv` of $`E`
+({name}`CategoryTheory.Functor.ι_cubeComplexReindexIso_hom_f`). -/
 theorem khovanovBracketIso_hom_apply :
     (E.khovanovBracketIso hD hD' R).hom j =
       eqToHom (D.khovanovBracket_apply hD R j) ≫
@@ -209,7 +220,7 @@ theorem khovanovBracketIso_hom_apply :
           eqToHom (D'.khovanovBracket_apply hD' R j).symm := by
   simp [khovanovBracketIso]
 
-/-- In quantum degree `j`, the inverse isomorphism of unnormalized Khovanov complexes is the
+/-- In quantum degree {lean}`j`, the inverse isomorphism of unnormalized Khovanov complexes is the
 inverse of the reordering isomorphism of the cube complexes. -/
 theorem khovanovBracketIso_inv_apply :
     (E.khovanovBracketIso hD hD' R).inv j =
@@ -271,8 +282,8 @@ private theorem apply_crossingEquiv_of_eq_refl (s : Fin n → Bool) (i : Fin n) 
     s (E.crossingEquiv i) = s i := by
   rw [hE, Equiv.refl_apply]
 
-/-- The map of cubes of resolutions reindexing every circle tensor along `E`, when `E` keeps
-the crossings. -/
+/-- The map of cubes of resolutions reindexing every circle tensor along {lean}`E`, when {lean}`E`
+keeps the crossings. -/
 private noncomputable def resolutionCubeHomOfEqRefl :
     D₁.resolutionCube hD₁ R j ⟶ D₂.resolutionCube hD₂ R j :=
   resolutionCubeHom hD₁ R j hD₂
@@ -302,7 +313,7 @@ include hE in
 private theorem symm_crossingEquiv_eq_refl : E.symm.crossingEquiv = Equiv.refl _ := by
   rw [symm_crossingEquiv, hE, Equiv.refl_symm]
 
-/-- The circle bijections of `E.symm` are the inverses of those of `E`. -/
+/-- The circle bijections of {lean}`E.symm` are the inverses of those of {lean}`E`. -/
 private theorem resolvedCircleCongr_symm_smoothingEquiv (s : Fin n → Bool) :
     (E.symm.smoothingEquiv (E.symm.apply_crossingEquiv_of_eq_refl
       (E.symm_crossingEquiv_eq_refl hE) s)).resolvedCircleCongr =
@@ -320,11 +331,11 @@ private theorem resolutionCubeHomOfEqRefl_comp_symm :
   ext x
   simp
 
-/-- **The cubes of resolutions of codes identified with the same crossings.** An identification
-`E` of all smoothings of `D₁` with those of `D₂` which keeps the crossings gives an isomorphism of
-their cubes of resolutions in every quantum degree, reindexing the circle tensor of each vertex
-along the bijection of resolved circles induced by `E`
-(`ResolutionEquiv.resolutionCubeNatIso_hom_app_comp_resolutionCubeι`). -/
+/-- *The cubes of resolutions of codes identified with the same crossings.* An identification
+{lean}`E` of all smoothings of {lean}`D₁` with those of {lean}`D₂` which keeps the crossings gives
+an isomorphism of their cubes of resolutions in every quantum degree, reindexing the circle tensor
+of each vertex along the bijection of resolved circles induced by {lean}`E`
+({forward}`ResolutionEquiv.resolutionCubeNatIso_hom_app_comp_resolutionCubeι`). -/
 noncomputable def resolutionCubeNatIso : D₁.resolutionCube hD₁ R j ≅ D₂.resolutionCube hD₂ R j where
   hom := E.resolutionCubeHomOfEqRefl hE hD₁ hD₂ R j
   inv := E.symm.resolutionCubeHomOfEqRefl (E.symm_crossingEquiv_eq_refl hE) hD₂ hD₁ R j
@@ -333,8 +344,8 @@ noncomputable def resolutionCubeNatIso : D₁.resolutionCube hD₁ R j ≅ D₂.
     simpa using E.symm.resolutionCubeHomOfEqRefl_comp_symm (E.symm_crossingEquiv_eq_refl hE) hD₂
       hD₁ R j
 
-/-- On the vertex `S`, `ResolutionEquiv.resolutionCubeNatIso` reindexes the circle tensor along
-the bijection of resolved circles induced by `E`. -/
+/-- On the vertex {lean}`S`, {name}`ResolutionEquiv.resolutionCubeNatIso` reindexes the circle
+tensor along the bijection of resolved circles induced by {lean}`E`. -/
 @[reassoc]
 theorem resolutionCubeNatIso_hom_app_comp_resolutionCubeι (S : Finset (Fin n))
     (h : ∀ i, cubeState S (E.crossingEquiv i) = cubeState S i) :
@@ -343,8 +354,8 @@ theorem resolutionCubeNatIso_hom_app_comp_resolutionCubeι (S : Finset (Fin n))
         (reindex R (fun _ ↦ R[ε]) (E.smoothingEquiv h).resolvedCircleCongr).toLinearMap :=
   E.resolutionCubeHomOfEqRefl_app_comp_resolutionCubeι hE hD₁ hD₂ R j S
 
-/-- On the vertex `S`, the inverse of `ResolutionEquiv.resolutionCubeNatIso` reindexes the circle
-tensor along the inverse of the bijection of resolved circles induced by `E`. -/
+/-- On the vertex {lean}`S`, the inverse of {name}`ResolutionEquiv.resolutionCubeNatIso` reindexes
+the circle tensor along the inverse of the bijection of resolved circles induced by {lean}`E`. -/
 @[reassoc]
 theorem resolutionCubeNatIso_inv_app_comp_resolutionCubeι (S : Finset (Fin n))
     (h : ∀ i, cubeState S (E.crossingEquiv i) = cubeState S i) :

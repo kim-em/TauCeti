@@ -12,32 +12,35 @@ import Mathlib.Algebra.Order.Ring.Cast
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.Basis.NonnegRepr.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases and covector families with nonnegative integral coordinates
 
-Two bases of a free `ℤ`-module, each with nonnegative coordinates in the other, consist of the same
-vectors (`Module.Basis.exists_equiv_apply_eq_of_repr_nonneg`). For vector spaces over a linearly
-ordered field `K` such as `ℝ` this fails, since a basis may be rescaled by positive factors; it
-holds again when the coordinates are moreover integral
-(`Module.Basis.exists_equiv_apply_eq_of_repr_nonneg_of_repr_mem_range_intCast`): then both bases
-are `ℤ`-bases of the `ℤ`-span of either.
+Two bases of a free $`\mathbb{Z}`-module, each with nonnegative coordinates in the other, consist of
+the same vectors ({name}`Module.Basis.exists_equiv_apply_eq_of_repr_nonneg`). For vector spaces over
+a linearly ordered field $`K` such as $`\mathbb{R}` this fails, since a basis may be rescaled by
+positive factors; it holds again when the coordinates are moreover integral
+({forward}`Module.Basis.exists_equiv_apply_eq_of_repr_nonneg_of_repr_mem_range_intCast`): then both
+bases are $`\mathbb{Z}`-bases of the $`\mathbb{Z}`-span of either.
 
-The second result is the form in which this is used for the weights of a torus action. Let `a` and
-`b` be finite families of covectors on a finite-dimensional vector space `V` over `K`, indexed by
-types of the same cardinality, each separating the points of `V` and with at most `dim V` nonzero
-members. If every member of each family is a nonnegative combination of the members of the other,
-so that they generate the same convex cone, and a vector takes integral values on all `a i`
-exactly when it takes integral values on all `b j`, then the two families agree after reindexing
-(`TauCeti.exists_equiv_apply_eq_of_eq_sum_nonneg_of_mem_range_intCast_iff`). The nonzero members
-of each family form a basis of the dual space, and the integrality condition says that the
-coordinates of either basis in the other are integers. The bound on the number of nonzero members
-is needed: the families `(1, 1)` and `(1, 0)` of covectors on `K` generate the same cone and the
+The second result is the form in which this is used for the weights of a torus action. Let $`a` and
+$`b` be finite families of covectors on a finite-dimensional vector space $`V` over $`K`, indexed by
+types of the same cardinality, each separating the points of $`V` and with at most $`\dim V` nonzero
+members. If every member of each family is a nonnegative combination of the members of the other, so
+that they generate the same convex cone, and a vector takes integral values on all $`a(i)` exactly
+when it takes integral values on all $`b(j)`, then the two families agree after reindexing
+({forward}`TauCeti.exists_equiv_apply_eq_of_eq_sum_nonneg_of_mem_range_intCast_iff`). The nonzero
+members of each family form a basis of the dual space, and the integrality condition says that the
+coordinates of either basis in the other are integers. The bound on the number of nonzero members is
+needed: the families $`(1, 1)` and $`(1, 0)` of covectors on $`K` generate the same cone and the
 same integral points.
 
-For the weights of a compact torus acting linearly and symplectically on a vector space, the cone
-is the local cone of the moment map and the integral points are the period lattice of the torus.
-So in the toric case, where at most `dim 𝔤` weights are nonzero, these two data determine the
+For the weights of a compact torus acting linearly and symplectically on a vector space, the cone is
+the local cone of the moment map and the integral points are the period lattice of the torus. So in
+the toric case, where at most $`\dim \mathfrak{g}` weights are nonzero, these two data determine the
 weights.
 -/
 
@@ -51,11 +54,11 @@ namespace Module.Basis
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Bases with nonnegative integral coordinates in each other agree up to reindexing.** Let `b`
-and `b'` be bases of a vector space over a linearly ordered field. If every vector of `b` has
-nonnegative integral coordinates in `b'`, and every vector of `b'` has nonnegative integral
-coordinates in `b`, then `b' (e k) = b k` for an equivalence `e` of the index sets. Without
-integrality `b'` could rescale `b`. -/
+/-- *Bases with nonnegative integral coordinates in each other agree up to reindexing.* Let
+{lean}`b` and {lean}`b'` be bases of a vector space over a linearly ordered field. If every vector
+of {lean}`b` has nonnegative integral coordinates in {lean}`b'`, and every vector of {lean}`b'` has
+nonnegative integral coordinates in {lean}`b`, then $`b'(e(k)) = b(k)` for an equivalence $`e` of
+the index sets. Without integrality {lean}`b'` could rescale {lean}`b`. -/
 theorem exists_equiv_apply_eq_of_repr_nonneg_of_repr_mem_range_intCast [Finite ι] [Finite κ]
     (b : Basis ι K V) (b' : Basis κ K V) (h : ∀ l k, 0 ≤ b.repr (b' l) k)
     (h' : ∀ k l, 0 ≤ b'.repr (b k) l) (hi : ∀ l k, b.repr (b' l) k ∈ Set.range Int.cast)
@@ -104,9 +107,9 @@ private theorem injective_pi_nonzero (ha : ∀ v, (∀ i, a i v = 0) → v = 0) 
   · exact congrFun hv ⟨i, hi⟩
 
 open Classical in
-/-- The values `v ↦ (a i v)_i` of the nonzero members of a family of covectors which separates
-points and has at most `dim V` nonzero members form a linear isomorphism
-`V ≃ K^{i | a i ≠ 0}`. -/
+/-- The values $`v \mapsto (a i v)_i` of the nonzero members of a family of covectors which
+separates points and has at most $`\dim V` nonzero members form a linear isomorphism
+$`V \simeq K^{i | a i \ne 0}`. -/
 private noncomputable def nonzeroEval (ha : ∀ v, (∀ i, a i v = 0) → v = 0)
     (ha' : Nat.card {i // a i ≠ 0} ≤ finrank K V) :
     V ≃ₗ[K] ({i // a i ≠ 0} → K) :=
@@ -120,8 +123,8 @@ private theorem nonzeroEval_apply (ha : ∀ v, (∀ i, a i v = 0) → v = 0)
   rw [nonzeroEval, LinearMap.linearEquivOfInjective_apply, LinearMap.pi_apply]
 
 open Classical in
-/-- The vector `v_s` on which the nonzero member `a s` takes the value `1` and every other member
-of the family vanishes. -/
+/-- The vector $`v_s` on which the nonzero member {lean}`a s` takes the value $`1` and every other
+member of the family vanishes. -/
 private theorem apply_nonzeroEval_symm_single (ha : ∀ v, (∀ i, a i v = 0) → v = 0)
     (ha' : Nat.card {i // a i ≠ 0} ≤ finrank K V) (s : {i // a i ≠ 0}) (i : ι) :
     a i ((nonzeroEval ha ha').symm (Pi.single s 1)) = if i = s then 1 else 0 := by
@@ -136,8 +139,8 @@ private theorem apply_nonzeroEval_symm_single (ha : ∀ v, (∀ i, a i v = 0) �
     exact if_congr Subtype.ext_iff rfl rfl
 
 open Classical in
-/-- The nonzero members of a family of covectors which separates points and has at most `dim V`
-nonzero members form a basis of the dual space: the dual basis of the basis `v_s` of `V`. -/
+/-- The nonzero members of a family of covectors which separates points and has at most $`\dim V`
+nonzero members form a basis of the dual space: the dual basis of the basis $`v_s` of {lean}`V`. -/
 private noncomputable def nonzeroBasis (ha : ∀ v, (∀ i, a i v = 0) → v = 0)
     (ha' : Nat.card {i // a i ≠ 0} ≤ finrank K V) :
     Basis {i // a i ≠ 0} K (Dual K V) :=
@@ -151,9 +154,9 @@ private theorem nonzeroBasis_apply (ha : ∀ v, (∀ i, a i v = 0) → v = 0)
 
 variable [LinearOrder K]
 
-/-- The coordinates of a nonzero member `b l` of a second family in the basis of nonzero members of
-`a` are nonnegative if `b l` is a nonnegative combination of the `a i`, and integral if every
-integral point of `a` is an integral point of `b`. -/
+/-- The coordinates of a nonzero member {lean}`b l` of a second family in the basis of nonzero
+members of {lean}`a` are nonnegative if {lean}`b l` is a nonnegative combination of the $`a(i)`, and
+integral if every integral point of {lean}`a` is an integral point of {lean}`b`. -/
 private theorem nonzeroBasis_repr_nonneg_and_mem_range_intCast [Fintype κ] {b : κ → Dual K V}
     (ha : ∀ v, (∀ i, a i v = 0) → v = 0) (ha' : Nat.card {i // a i ≠ 0} ≤ finrank K V)
     (hb : ∀ v, (∀ j, b j v = 0) → v = 0) (hb' : Nat.card {j // b j ≠ 0} ≤ finrank K V)
@@ -175,16 +178,16 @@ private theorem nonzeroBasis_repr_nonneg_and_mem_range_intCast [Fintype κ] {b :
 
 end Covector
 
-/-- **Families of covectors with the same cone and the same integral points agree.** Let `a` and
-`b` be two families of covectors on a finite-dimensional vector space `V` over a linearly ordered
-field `K`, indexed by finite types of the same cardinality. Suppose that each family separates the
-points of `V` and has at most `dim V` nonzero members, that every member of each family is a
-nonnegative combination of the members of the other, and that a vector of `V` takes integral values
-on every `a i` exactly when it takes integral values on every `b j`. Then `b (e i) = a i` for an
-equivalence `e` of the index types.
+/-- *Families of covectors with the same cone and the same integral points agree.* Let {lean}`a` and
+{lean}`b` be two families of covectors on a finite-dimensional vector space {lean}`V` over a
+linearly ordered field {lean}`K`, indexed by finite types of the same cardinality. Suppose that each
+family separates the points of {lean}`V` and has at most $`\dim V` nonzero members, that every
+member of each family is a nonnegative combination of the members of the other, and that a vector of
+{lean}`V` takes integral values on every $`a(i)` exactly when it takes integral values on every
+$`b(j)`. Then $`b(e(i)) = a(i)` for an equivalence $`e` of the index types.
 
-The bound on the number of nonzero members is needed: the families `(1, 1)` and `(1, 0)` of
-covectors on `K` generate the same cone and the same integral points. -/
+The bound on the number of nonzero members is needed: the families $`(1, 1)` and $`(1, 0)` of
+covectors on {lean}`K` generate the same cone and the same integral points. -/
 theorem exists_equiv_apply_eq_of_eq_sum_nonneg_of_mem_range_intCast_iff [LinearOrder K]
     [IsStrictOrderedRing K] [FiniteDimensional K V] [Fintype ι] [Fintype κ] {a : ι → Dual K V}
     {b : κ → Dual K V}

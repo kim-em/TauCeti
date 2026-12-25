@@ -11,30 +11,34 @@ public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Equivalence
 import TauCeti.KnotTheory.BraidWord.Cyclic
 import TauCeti.KnotTheory.BraidWord.FreeCancellation.Closure
 import TauCeti.KnotTheory.BraidWord.Stabilization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markov-equivalent braids have Reidemeister-equivalent closures
 
-The closure of a braid on `n + 1` strands is read from any braid word representing it, and by
-`TauCeti.BraidWord.reidemeisterEquiv_closure_of_toBraid_eq` the choice of word only matters up to
-Reidemeister moves. The Markov moves preserve the closure up to Reidemeister moves too:
-conjugation `c * b * c⁻¹` becomes a cyclic rotation of a word, and stabilization adds a first
-Reidemeister kink (`TauCeti.BraidWord.reidemeisterEquiv_closure_stabilize`). So the oriented
-closures of Markov-equivalent braids, read from arbitrary words, are Reidemeister equivalent.
+The closure of a braid on $`n + 1` strands is read from any braid word representing it, and by
+{name}`TauCeti.BraidWord.reidemeisterEquiv_closure_of_toBraid_eq` the choice of word only matters up
+to Reidemeister moves. The Markov moves preserve the closure up to Reidemeister moves too:
+conjugation $`c \cdot b \cdot c^{-1}` becomes a cyclic rotation of a word, and stabilization adds a
+first Reidemeister kink ({name}`TauCeti.BraidWord.reidemeisterEquiv_closure_stabilize`). So the
+oriented closures of Markov-equivalent braids, read from arbitrary words, are Reidemeister
+equivalent.
 
 This is the elementary direction of Markov's theorem, from braids to diagrams; the converse, that
 braids with isotopic closures are Markov equivalent, is not formalized here.
 
 ## Main results
 
-* `TauCeti.MarkovEquiv.reidemeisterEquiv_closure`: the oriented closures of words representing
-  Markov-equivalent braids are Reidemeister equivalent.
+* {forward}`TauCeti.MarkovEquiv.reidemeisterEquiv_closure`: the oriented closures of words
+  representing Markov-equivalent braids are Reidemeister equivalent.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Chapter 2 (Markov's theorem, Theorem 2.3).
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1.
 -/
 
 public section
@@ -73,7 +77,7 @@ theorem IsMarkovMove.reidemeisterEquiv_closure {β γ : MarkovBraid} (h : IsMark
       reidemeisterEquiv_closure_of_toBraid_eq (by rw [hw, toBraid_stabilize, hw']; simp)
     exact hstab.trans (reidemeisterEquiv_closure_stabilize w' (-1))
 
-/-- **Markov-equivalent braids have Reidemeister-equivalent closures.** For any braid words
+/-- *Markov-equivalent braids have Reidemeister-equivalent closures.* For any braid words
 representing two Markov-equivalent braids, their oriented closures are Reidemeister
 equivalent. -/
 theorem MarkovEquiv.reidemeisterEquiv_closure {β γ : MarkovBraid} (h : MarkovEquiv β γ)

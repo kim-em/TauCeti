@@ -12,14 +12,16 @@ public import Mathlib.LinearAlgebra.Orientation
 
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # The positive real plane of a period
 
-For a symmetric real bilinear form `B`, a period line determines a positive definite
+For a symmetric real bilinear form $`B`, a period line determines a positive definite
 two-dimensional real subspace. Its real and imaginary parts give a basis of that subspace.
-The subspace is `Projectivization.realSpan`, defined on the line itself, so it does not depend
-on the nonzero representative used to compute it. A period belongs to the hyperplane of `δ`
-exactly when its real plane is orthogonal to `δ`.
+The subspace is {name}`Projectivization.realSpan`, defined on the line itself, so it does not depend
+on the nonzero representative used to compute it. A period belongs to the hyperplane of $`\delta`
+exactly when its real plane is orthogonal to $`\delta`.
 
 The ordered real and imaginary parts orient the plane. Any nonzero representative gives
 the same orientation, since the change of real basis has determinant equal to the positive
@@ -29,7 +31,7 @@ This is the linear algebra underlying the positive-plane description of periods 
 
 ## References
 
-* D. Huybrechts, *Lectures on K3 surfaces*, Chapter 6, Proposition 1.5.
+* D. Huybrechts, _Lectures on K3 surfaces_, Chapter 6, Proposition 1.5.
 -/
 
 public section
@@ -134,7 +136,8 @@ theorem periodPlaneOrientation_eq_orientation (hB : B.IsSymm) (hp : p ∈ B.peri
   simp [Complex.normSq_apply] at hcpos
   simpa [Complex.normSq_apply, pow_two] using hcpos
 
-/-- A period lies on the hyperplane of `δ` exactly when its real plane is orthogonal to `δ`. -/
+/-- A period lies on the hyperplane of {lean}`δ` exactly when its real plane is orthogonal to
+{lean}`δ`. -/
 theorem mem_periodHyperplane_iff_realSpan_le_orthogonal
     (hB : B.IsSymm) (hp : p ∈ B.periodDomain) (δ : W) :
     p ∈ B.periodHyperplane δ ↔

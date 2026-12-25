@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension bounds for intersections of affine subspaces
@@ -20,28 +23,33 @@ affine map whose linear image has larger dimension; only the subspace direction
 needs to be finite-dimensional.
 
 A nonconstant affine functional vanishing on a codimension-one set has the direction of its affine
-span as linear kernel, by Mathlib's `Module.Dual.finrank_ker_add_one_of_ne_zero`.
+span as linear kernel, by Mathlib's {name}`Module.Dual.finrank_ker_add_one_of_ne_zero`.
 
 These bounds control intersections of codimension-one walls: two walls whose affine spans have
 different directions meet in codimension at least two, so a generic path can avoid them.
 
 ## Main results
 
-* `AffineSubspace.finrank_direction_inf_add_one_lt`: two codimension-one affine subspaces with
-  different directions meet in codimension at least two.
-* `AffineSubspace.finrank_direction_inf_lt_of_eq_of_ne`: intersecting equal-dimensional affine
-  subspaces with different directions lowers the direction dimension.
-* `AffineSubspace.comap_ne_top_of_finrank_lt`: an affine subspace of smaller dimension cannot
-  contain the image of an affine map.
-* `AffineMap.direction_affineSpan_eq_ker_linear`: a nonconstant affine functional vanishing on a
-  codimension-one set has the direction of its affine span as linear kernel.
+* {forward}`AffineSubspace.finrank_direction_inf_add_one_lt`: two codimension-one affine subspaces
+  with different directions meet in codimension at least two.
+* {forward}`AffineSubspace.finrank_direction_inf_lt_of_eq_of_ne`: intersecting equal-dimensional
+  affine subspaces with different directions lowers the direction dimension.
+* {forward}`AffineSubspace.comap_ne_top_of_finrank_lt`: an affine subspace of smaller dimension
+  cannot contain the image of an affine map.
+* {forward}`AffineMap.direction_affineSpan_eq_ker_linear`: a nonconstant affine functional vanishing
+  on a codimension-one set has the direction of its affine span as linear kernel.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Affine/Codimension.lean` in Mei at commit
-`68536122a97fed8e87bc6870b9427151971b9ab2`. Original copyright and author credit are retained.
+Adapted from [Mei/Geometry/Affine/Codimension.lean][Codimension] in Mei at commit
+[68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612]. Original copyright and author credit are
+retained.
 
-Source: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Geometry/Affine/Codimension.lean
+Source:
+https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Geometry/Affine/Codimension.lean
+
+[Codimension]: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Geometry/Affine/Codimension.lean
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section

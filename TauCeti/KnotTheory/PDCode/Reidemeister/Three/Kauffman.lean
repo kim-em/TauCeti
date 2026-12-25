@@ -10,23 +10,27 @@ public import TauCeti.KnotTheory.PDCode.Kauffman
 import TauCeti.KnotTheory.PDCode.Reidemeister.Three.Local
 import TauCeti.Algebra.BigOperators.Fin
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of the Kauffman bracket under the third Reidemeister move
 
-The eight local smoothings are reduced to the five noncrossing matchings of the six boundary
-ports (six ports have fifteen perfect matchings; these five are the planar ones). The reduction
-inserts six internal vertices into the traversal, except for the middle smoothing, which leaves
-an additional circle. The middle smoothing is the raw over-pair choice `![false, true, false]` at
-the three crossings, whose reading as an `A`- or `B`-smoothing depends on the heights. The
-surrounding diagram is arbitrary.
-The crossing weights cancel for each of the six acyclic height orders;
-`kauffmanBracket_reidemeisterThree` states the resulting invariance.
+The eight local smoothings are reduced to the five noncrossing matchings of the six boundary ports
+(six ports have fifteen perfect matchings; these five are the planar ones). The reduction inserts
+six internal vertices into the traversal, except for the middle smoothing, which leaves an
+additional circle. The middle smoothing is the raw over-pair choice {lean}`![false, true, false]` at
+the three crossings, whose reading as an $`A`- or $`B`-smoothing depends on the heights. The
+surrounding diagram is arbitrary. The crossing weights cancel for each of the six acyclic height
+orders;
+{forward (full := TauCeti.PDCode.kauffmanBracket_reidemeisterThree)}`kauffmanBracket_reidemeisterThree`
+states the resulting invariance.
 
 ## References
 
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395-407.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 3.
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395-407.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 3.
 -/
 
 public section
@@ -256,8 +260,8 @@ private theorem assembleState_prod {M : Type*} [CommMonoid M] (q : Fin 3 → Boo
 private noncomputable def rawLoopCount (u : Fin n → Bool) : ℕ :=
   orbitCount (D.smoothingTurn u * D.edgePair.val) / 2 + D.crossinglessComponentCount
 
-/-- The state whose smoothing choice is `u` is `D.smoothingChoice u`, as `smoothingChoice` is an
-involution; its loop count is `rawLoopCount D u`. -/
+/-- The state whose smoothing choice is {lean}`u` is {lean}`D.smoothingChoice u`, as
+{name}`smoothingChoice` is an involution; its loop count is {lean}`rawLoopCount D u`. -/
 private theorem rawLoopCount_eq (u : Fin n → Bool) :
     rawLoopCount D u = D.stateLoopCount (D.smoothingChoice u) := by
   rw [stateLoopCount_def, statePerm_def, smoothingChoice_smoothingChoice]

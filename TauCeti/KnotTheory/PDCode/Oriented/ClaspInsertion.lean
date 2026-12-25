@@ -7,12 +7,15 @@ module
 
 public import TauCeti.KnotTheory.PDCode.ClaspInsertion.Planar
 public import TauCeti.KnotTheory.PDCode.Oriented.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clasp insertion on oriented PD-codes
 
-`TauCeti.PDCode.insertClasp` cuts two arcs of a PD-code open and routes them through a clasp of
-two new crossings; when the two arcs border a common face this is the second Reidemeister move.
+{name}`TauCeti.PDCode.insertClasp` cuts two arcs of a PD-code open and routes them through a clasp
+of two new crossings; when the two arcs border a common face this is the second Reidemeister move.
 This file lifts the insertion to oriented codes. Each cut arc keeps its direction, which fixes the
 orientations of the eight new half-edges, so the oriented insertion takes no data beyond the
 unoriented one.
@@ -20,36 +23,37 @@ unoriented one.
 Whatever the directions of the two arcs, the two new crossings have opposite signs: they have the
 same orientation parity, and the same strand is over at both, which with the slot conventions of a
 clasp means opposite over-pair indicators. The insertion therefore keeps the writhe. Together with
-the invariance of the Kauffman bracket (`TauCeti.PDCode.kauffmanBracket_insertClasp`), this makes
-the writhe-normalized Kauffman bracket invariant under the oriented insertion, and in particular
-under the oriented second Reidemeister move.
+the invariance of the Kauffman bracket ({name}`TauCeti.PDCode.kauffmanBracket_insertClasp`), this
+makes the writhe-normalized Kauffman bracket invariant under the oriented insertion, and in
+particular under the oriented second Reidemeister move.
 
-`TauCeti.OrientedPDCode.insertClaspComponentEquiv` tracks individual link components across the
-insertion: every old half-edge stays on its original component, the slots along each cut arc belong
-to that arc's component, and each crossing-free circle label is fixed.
+{forward}`TauCeti.OrientedPDCode.insertClaspComponentEquiv` tracks individual link components across
+the insertion: every old half-edge stays on its original component, the slots along each cut arc
+belong to that arc's component, and each crossing-free circle label is fixed.
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.insertClasp`: insert a clasp into two arcs of an oriented code.
-* `TauCeti.OrientedPDCode.insertClaspComponentEquiv`: the labelled component bijection across an
-  oriented clasp insertion.
+* {forward}`TauCeti.OrientedPDCode.insertClasp`: insert a clasp into two arcs of an oriented code.
+* {forward}`TauCeti.OrientedPDCode.insertClaspComponentEquiv`: the labelled component bijection
+  across an oriented clasp insertion.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.crossingSign_insertClasp_last`: the two new crossings have opposite
-  signs.
-* `TauCeti.OrientedPDCode.writhe_insertClasp`: the insertion keeps the writhe.
-* `TauCeti.OrientedPDCode.normalizedKauffmanBracket_insertClasp`: the writhe-normalized Kauffman
-  bracket is invariant under the insertion.
-* `TauCeti.OrientedPDCode.mirror_insertClasp` and `TauCeti.OrientedPDCode.reverse_insertClasp`:
-  the insertion commutes with reflection and with reversal.
+* {forward}`TauCeti.OrientedPDCode.crossingSign_insertClasp_last`: the two new crossings have
+  opposite signs.
+* {forward}`TauCeti.OrientedPDCode.writhe_insertClasp`: the insertion keeps the writhe.
+* {forward}`TauCeti.OrientedPDCode.normalizedKauffmanBracket_insertClasp`: the writhe-normalized
+  Kauffman bracket is invariant under the insertion.
+* {forward}`TauCeti.OrientedPDCode.mirror_insertClasp` and
+  {forward}`TauCeti.OrientedPDCode.reverse_insertClasp`: the insertion commutes with reflection and
+  with reversal.
 
 ## References
 
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395-407.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 3
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395-407.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 3
   (the writhe and the Jones polynomial from the bracket).
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2–3 (oriented component traversal).
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2–3 (oriented component traversal).
 -/
 
 public section
@@ -62,12 +66,12 @@ open Equiv Equiv.Perm PDCode
 
 variable {n : ℕ}
 
-/-- **Clasp insertion on an oriented PD-code**: the clasp insertion
-`TauCeti.PDCode.insertClasp` into the arc ending at `p` and the distinct arc ending at `q`, with
-each cut arc keeping its direction. Along the arc ending at `p`, the new half-edges at slots `0`
-and `2` of the first new crossing and at slots `1` and `3` of the second alternate between the
-orientations `!D.orientation p` and `D.orientation p`, and likewise along the arc ending at `q`
-through slots `1` and `3` of the first new crossing and slots `0` and `2` of the second. -/
+/-- *Clasp insertion on an oriented PD-code*: the clasp insertion {name}`TauCeti.PDCode.insertClasp`
+into the arc ending at {lean}`p` and the distinct arc ending at {lean}`q`, with each cut arc keeping
+its direction. Along the arc ending at {lean}`p`, the new half-edges at slots $`0` and $`2` of the
+first new crossing and at slots $`1` and $`3` of the second alternate between the orientations
+{lean}`!D.orientation p` and {lean}`D.orientation p`, and likewise along the arc ending at {lean}`q`
+through slots $`1` and $`3` of the first new crossing and slots $`0` and $`2` of the second. -/
 def insertClasp (D : OrientedPDCode n) (p q : Fin (4 * n)) (b : Bool) (hqp : q ≠ p)
     (hqe : q ≠ D.edgePair.val p) : OrientedPDCode (n + 2) where
   toPDCode := D.toPDCode.insertClasp p q b hqp hqe
@@ -127,8 +131,8 @@ theorem orientation_insertClasp_inl_inl (x : Fin (4 * n)) :
       D.orientation x := by
   simp [insertClasp]
 
-/-- The orientations of the slots of the first new crossing: slots `0` and `2` lie on the arc
-ending at `p`, slots `1` and `3` on the arc ending at `q`. -/
+/-- The orientations of the slots of the first new crossing: slots $`0` and $`2` lie on the arc
+ending at {lean}`p`, slots $`1` and $`3` on the arc ending at {lean}`q`. -/
 @[simp]
 theorem orientation_insertClasp_inl_inr (slot : Fin 4) :
     (D.insertClasp p q b hqp hqe).orientation
@@ -136,8 +140,8 @@ theorem orientation_insertClasp_inl_inr (slot : Fin 4) :
       ![!D.orientation p, !D.orientation q, D.orientation p, D.orientation q] slot := by
   simp [insertClasp]
 
-/-- The orientations of the slots of the second new crossing: slots `0` and `2` lie on the arc
-ending at `q`, slots `1` and `3` on the arc ending at `p`. -/
+/-- The orientations of the slots of the second new crossing: slots $`0` and $`2` lie on the arc
+ending at {lean}`q`, slots $`1` and $`3` on the arc ending at {lean}`p`. -/
 @[simp]
 theorem orientation_insertClasp_inr (slot : Fin 4) :
     (D.insertClasp p q b hqp hqe).orientation (halfEdgeSuccEquiv (n + 1) (.inr slot)) =
@@ -157,14 +161,14 @@ theorem crossingSign_insertClasp_castSucc_castSucc (i : Fin n) :
   simp [crossingSign_def, crossing_apply]
 
 /-- The first new crossing is positive exactly when the parity of the directions of the two cut
-arcs is its over-pair indicator `b`. -/
+arcs is its over-pair indicator {lean}`b`. -/
 @[simp]
 theorem crossingSign_insertClasp_castSucc_last :
     (D.insertClasp p q b hqp hqe).crossingSign (Fin.last n).castSucc =
       if (D.orientation p ^^ D.orientation q) = b then 1 else -1 := by
   simp [crossingSign_def, crossing_apply]
 
-/-- **The two new crossings of an oriented clasp have opposite signs.** -/
+/-- *The two new crossings of an oriented clasp have opposite signs.* -/
 @[simp]
 theorem crossingSign_insertClasp_last :
     (D.insertClasp p q b hqp hqe).crossingSign (Fin.last (n + 1)) =
@@ -176,14 +180,14 @@ theorem crossingSign_insertClasp_last :
   generalize D.orientation q = y
   cases x <;> cases y <;> cases b <;> simp
 
-/-- **The oriented clasp insertion keeps the writhe.** -/
+/-- *The oriented clasp insertion keeps the writhe.* -/
 @[simp]
 theorem writhe_insertClasp : (D.insertClasp p q b hqp hqe).writhe = D.writhe := by
   rw [writhe_def, writhe_def, Fin.sum_univ_castSucc, Fin.sum_univ_castSucc,
     crossingSign_insertClasp_last]
   simp
 
-/-- **The writhe-normalized Kauffman bracket is invariant under the oriented clasp insertion**,
+/-- *The writhe-normalized Kauffman bracket is invariant under the oriented clasp insertion*,
 in particular under the oriented second Reidemeister move. -/
 @[simp]
 theorem normalizedKauffmanBracket_insertClasp {R : Type*} [CommRing R] (a : Rˣ) :
@@ -356,8 +360,8 @@ theorem insertClaspComponentEquiv_symm_componentOfOutgoing_old (x : Fin (4 * n))
   simpa only [← inl_crossingComponentOfHalfEdge] using
     D.insertClaspComponentEquiv_symm_inl_old p q b hqp hqe x
 
-/-- At the first new crossing, slots `0` and `2` belong to the component of `p` and slots `1` and
-`3` belong to the component of `q`. -/
+/-- At the first new crossing, slots $`0` and $`2` belong to the component of {lean}`p` and slots
+$`1` and $`3` belong to the component of {lean}`q`. -/
 @[simp]
 theorem insertClaspComponentEquiv_symm_inl_first (s : Fin 4) :
     (D.insertClaspComponentEquiv p q b hqp hqe).symm
@@ -368,8 +372,8 @@ theorem insertClaspComponentEquiv_symm_inl_first (s : Fin 4) :
   simp [insertClaspComponentEquiv, collapseClaspCrossingComponentEquiv,
     collapseClaspCrossingComponent, collapseClaspHalfEdge]
 
-/-- At the first new crossing, an outgoing slot collapses to the component of `p` at slots `0` and
-`2`, and to the component of `q` at slots `1` and `3`. -/
+/-- At the first new crossing, an outgoing slot collapses to the component of {lean}`p` at slots
+$`0` and $`2`, and to the component of {lean}`q` at slots $`1` and $`3`. -/
 @[simp]
 theorem insertClaspComponentEquiv_symm_componentOfOutgoing_first (s : Fin 4)
     (hs : (D.insertClasp p q b hqp hqe).orientation
@@ -382,8 +386,8 @@ theorem insertClaspComponentEquiv_symm_componentOfOutgoing_first (s : Fin 4)
   simpa only [← inl_crossingComponentOfHalfEdge] using
     D.insertClaspComponentEquiv_symm_inl_first p q b hqp hqe s
 
-/-- At the second new crossing, slots `0` and `2` belong to the component of `q` and slots `1` and
-`3` belong to the component of `p`. -/
+/-- At the second new crossing, slots $`0` and $`2` belong to the component of {lean}`q` and slots
+$`1` and $`3` belong to the component of {lean}`p`. -/
 @[simp]
 theorem insertClaspComponentEquiv_symm_inl_second (s : Fin 4) :
     (D.insertClaspComponentEquiv p q b hqp hqe).symm
@@ -394,8 +398,8 @@ theorem insertClaspComponentEquiv_symm_inl_second (s : Fin 4) :
   simp [insertClaspComponentEquiv, collapseClaspCrossingComponentEquiv,
     collapseClaspCrossingComponent, collapseClaspHalfEdge]
 
-/-- At the second new crossing, an outgoing slot collapses to the component of `q` at slots `0` and
-`2`, and to the component of `p` at slots `1` and `3`. -/
+/-- At the second new crossing, an outgoing slot collapses to the component of {lean}`q` at slots
+$`0` and $`2`, and to the component of {lean}`p` at slots $`1` and $`3`. -/
 @[simp]
 theorem insertClaspComponentEquiv_symm_componentOfOutgoing_second (s : Fin 4)
     (hs : (D.insertClasp p q b hqp hqe).orientation (halfEdgeSuccEquiv (n + 1) (.inr s)) = true) :

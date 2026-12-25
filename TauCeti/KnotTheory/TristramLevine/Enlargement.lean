@@ -7,22 +7,24 @@ module
 
 public import TauCeti.KnotTheory.TristramLevine.Basic
 
+set_option doc.verso true
+
 /-!
 # Tristram--Levine signature under Seifert-matrix enlargement
 
 The two elementary enlargements of a Seifert matrix preserve its Tristram--Levine signature.
 Together with congruence invariance, these are the algebraic identities needed for invariance
-under S-equivalence. The statements hold for every complex parameter, including `ω = 1`,
+under S-equivalence. The statements hold for every complex parameter, including $`\omega = 1`,
 where the form vanishes; no condition on the Alexander polynomial is needed.
 
 The input remains a real matrix: this does not construct a Seifert surface or assert
 knot-concordance invariance at roots of the Alexander polynomial.
 
-The calculation follows W. B. R. Lickorish, *An Introduction to Knot Theory*, GTM 175,
+The calculation follows W. B. R. Lickorish, _An Introduction to Knot Theory_, GTM 175,
 Chapter 8, Theorem 8.9.
 
-Formal source: `TauCeti.KnotTheory.signature_enlargeColumn` in
-`TauCeti.KnotTheory.Signature`.
+Formal source: {name}`TauCeti.KnotTheory.signature_enlargeColumn` in
+{module}`TauCeti.KnotTheory.Signature`.
 -/
 
 public section

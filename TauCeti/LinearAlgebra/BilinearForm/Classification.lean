@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.Diagonalization
 import TauCeti.LinearAlgebra.BilinearForm.Isometry
 
+set_option doc.verso true
+
 /-!
 # Classification of symmetric forms when every scalar is a square
 
@@ -19,7 +21,7 @@ two-groups.
 
 ## References
 
-* J. Milnor, D. Husemoller, *Symmetric Bilinear Forms*, Chapter I.
+* J. Milnor, D. Husemoller, _Symmetric Bilinear Forms_, Chapter I.
 -/
 
 public section

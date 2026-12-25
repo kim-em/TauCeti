@@ -8,29 +8,32 @@ module
 public import TauCeti.KnotTheory.TristramLevine.Basic
 public import Mathlib.Analysis.Complex.Circle
 public import TauCeti.Algebra.Polynomial.Laurent.Detection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alexander roots and the Tristram--Levine form
 
-At a unit-circle parameter different from `1`, the Tristram--Levine form is nonsingular
+At a unit-circle parameter different from $`1`, the Tristram--Levine form is nonsingular
 exactly when the Alexander polynomial does not vanish. This identifies the exceptional
 parameters in the signature obstruction to sliceness and in concordance invariance.
 The assertions here concern a chosen real Seifert matrix; assigning such a matrix to a
 geometric knot is a separate construction.
 
-For a matrix of size `2 * g`, the determinant is
-`(-‖ω - 1‖²)^g * Δ(ω)`, with the Conway normalization of `alexander`.
-The general-size formula and nonsingularity criterion also apply to odd-sized matrices.
-In size zero the determinant is `1`, including at `ω = 1`.
+For a matrix of size $`2 \cdot g`, the determinant is $`(-\|\omega - 1\|^2)^g \cdot \Delta(\omega)`,
+with the Conway normalization of {name}`TauCeti.KnotTheory.alexander`. The general-size formula and
+nonsingularity criterion also apply to odd-sized matrices. In size zero the determinant is $`1`,
+including at $`\omega = 1`.
 
-When the Alexander polynomial is nonzero it has finitely many roots, so the singular parameters
-on the circle are isolated (`TauCeti.KnotTheory.eventually_det_tristramLevineForm_ne_zero`).
+When the Alexander polynomial is nonzero it has finitely many roots, so the singular parameters on
+the circle are isolated ({forward}`TauCeti.KnotTheory.eventually_det_tristramLevineForm_ne_zero`).
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, GTM 175 (1997), Chapter 8,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, GTM 175 (1997), Chapter 8,
   Definition 8.8 and Theorem 8.19 (the signature obstruction away from Alexander roots).
-* C. Livingston, *A survey of classical knot concordance*, in *Handbook of Knot Theory*
+* C. Livingston, _A survey of classical knot concordance_, in _Handbook of Knot Theory_
   (2005), for signature invariants and their exceptional parameters.
 -/
 
@@ -60,7 +63,8 @@ theorem tristramLevineForm_eq_smul_alexanderMatrix (V : Matrix ι ι ℝ) (ω : 
 variable [Fintype ι] [DecidableEq ι]
 
 /-- The determinant formula for arbitrary finite size: the normalization contributes
-`ω^(card ι / 2)` and the scalar multiple contributes `(conj ω - 1)^(card ι)`. -/
+$`\omega^{\operatorname{card} \iota / 2}` and the scalar multiple contributes
+{lean}`(conj (ω : ℂ) - 1) ^ (Fintype.card ι)`. -/
 theorem det_tristramLevineForm (V : Matrix ι ι ℝ) (ω : Circle) :
     (tristramLevineForm V ω).det =
       (conj (ω : ℂ) - 1) ^ Fintype.card ι * (ω : ℂ) ^ (Fintype.card ι / 2) *
@@ -75,8 +79,8 @@ theorem det_tristramLevineForm (V : Matrix ι ι ℝ) (ω : Circle) :
   rw [heval, mul_assoc, ← mul_assoc ((ω : ℂ) ^ _), hcancel, one_mul]
   rw [map_eval₂_alexanderMatrix]
 
-/-- In even size the determinant factor is real and has sign `(-1)^g`:
-`det H(ω) = (-‖ω - 1‖²)^g * Δ(ω)`. -/
+/-- In even size the determinant factor is real and has sign $`(-1)^g`:
+$`\det H(\omega) = (-\|\omega - 1\|^2)^g \cdot \Delta(\omega)`. -/
 theorem det_tristramLevineForm_of_card {g : ℕ} (V : Matrix ι ι ℝ)
     (hcard : Fintype.card ι = 2 * g) (ω : Circle) :
     (tristramLevineForm V ω).det =
@@ -95,7 +99,7 @@ theorem det_tristramLevineForm_of_card {g : ℕ} (V : Matrix ι ι ℝ)
   simp only [Nat.mul_div_cancel_left _ (by norm_num : 0 < 2), pow_mul,
     ← mul_pow, hfactor]
 
-/-- Away from `1`, the Tristram--Levine form is nonsingular exactly away from roots
+/-- Away from $`1`, the Tristram--Levine form is nonsingular exactly away from roots
 of the Alexander polynomial. No even-size or unimodularity assumption is needed. -/
 @[simp]
 theorem det_tristramLevineForm_ne_zero_iff (V : Matrix ι ι ℝ) (ω : Circle)
@@ -112,8 +116,8 @@ theorem det_tristramLevineForm_ne_zero_iff (V : Matrix ι ι ℝ) (ω : Circle)
   rw [det_tristramLevineForm]
   simp [hconj, ω.coe_ne_zero]
 
-/-- **The singular parameters of the Tristram--Levine form on the unit circle are isolated** when
-the Alexander polynomial is nonzero: they are `1` and the finitely many roots of the Alexander
+/-- *The singular parameters of the Tristram--Levine form on the unit circle are isolated* when
+the Alexander polynomial is nonzero: they are $`1` and the finitely many roots of the Alexander
 polynomial on the circle. -/
 theorem eventually_det_tristramLevineForm_ne_zero {V : Matrix ι ι ℝ} (hΔ : alexander V ≠ 0)
     (ω : Circle) : ∀ᶠ z : Circle in 𝓝[≠] ω, (tristramLevineForm V z).det ≠ 0 := by
@@ -141,8 +145,8 @@ theorem det_tristramLevineForm_int_ne_zero_iff (V : Matrix ι ι ℤ) (ω : Circ
     RingHom.ext_int _ _
   rw [det_tristramLevineForm_ne_zero_iff _ ω hω, eval₂_alexander_map, hcast]
 
-/-- The figure-eight Alexander polynomial has positive real value everywhere on the
-unit circle: `Δ(ω) = 3 - 2 * re ω ≥ 1`. In particular it has no unit-circle roots. -/
+/-- The figure-eight Alexander polynomial has positive real value everywhere on the unit circle:
+$`\Delta(\omega) = 3 - 2 \cdot re(\omega) \ge 1`. In particular it has no unit-circle roots. -/
 theorem one_le_re_eval₂_alexander_figureEightSeifertMatrix (ω : Circle) :
     1 ≤ (eval₂ (Int.castRingHom ℂ) (Circle.toUnits ω)
       (alexander figureEightSeifertMatrix)).re := by
@@ -156,7 +160,7 @@ theorem one_le_re_eval₂_alexander_figureEightSeifertMatrix (ω : Circle) :
     Complex.conj_re]
   linarith
 
-/-- Every unit-circle parameter other than `1` gives a nonsingular Tristram--Levine
+/-- Every unit-circle parameter other than $`1` gives a nonsingular Tristram--Levine
 form for the figure-eight Seifert matrix. -/
 theorem det_tristramLevineForm_figureEightSeifertMatrix_ne_zero (ω : Circle)
     (hω : ω ≠ 1) :
@@ -167,8 +171,8 @@ theorem det_tristramLevineForm_figureEightSeifertMatrix_ne_zero (ω : Circle)
   rw [h, Complex.zero_re] at hre
   norm_num at hre
 
-/-- For the trefoil, the exceptional parameters other than `1` are exactly the two
-unit-circle points with real part `1 / 2`, the roots of `t - 1 + t⁻¹`. -/
+/-- For the trefoil, the exceptional parameters other than $`1` are exactly the two
+unit-circle points with real part $`1 / 2`, the roots of $`t - 1 + t^{-1}`. -/
 theorem det_tristramLevineForm_trefoilSeifertMatrix_ne_zero_iff (ω : Circle)
     (hω : ω ≠ 1) :
     (tristramLevineForm (trefoilSeifertMatrix.map (Int.castRingHom ℝ)) ω).det ≠ 0 ↔

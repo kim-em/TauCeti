@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Algebra.Torsor.Basic
 public import Mathlib.Algebra.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalars of an affine space with two distinct points
 
-If an affine space over a module `V` over a ring `R` has two distinct points, then `R` is
-nontrivial (`AddTorsor.nontrivial_of_ne`): over the zero ring every module, hence every torsor
-under it, has at most one point.
+If an affine space over a module $`V` over a ring $`R` has two distinct points, then $`R` is
+nontrivial ({forward}`AddTorsor.nontrivial_of_ne`): over the zero ring every module, hence every
+torsor under it, has at most one point.
 
 ## Main results
 
-* `AddTorsor.nontrivial_of_ne`: a ring acting on a space with two distinct points is nontrivial.
+* {forward}`AddTorsor.nontrivial_of_ne`: a ring acting on a space with two distinct points is
+  nontrivial.
 -/
 
 public section

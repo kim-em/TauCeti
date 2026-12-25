@@ -12,68 +12,74 @@ import Mathlib.Algebra.EuclideanDomain.Int
 import TauCeti.KnotTheory.Khovanov.EnhancedState.Evaluation
 import TauCeti.KnotTheory.Khovanov.EnhancedState.Parity
 import TauCeti.KnotTheory.PDCode.ResolvedCircle.Planar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The enhanced-state Euler sum and nonvanishing of Khovanov homology
 
 This file records invariance, smoothing recurrences, and evaluations for the normalized
-enhanced-state Euler sum `TauCeti.OrientedPDCode.enhancedStateEulerSum` (defined in
-`TauCeti.KnotTheory.Khovanov.EnhancedState.Basic` as the `q = 1` specialization of
-`TauCeti.OrientedPDCode.enhancedStateSum`), together with the parity-qualified nonvanishing of
+enhanced-state Euler sum {name}`TauCeti.OrientedPDCode.enhancedStateEulerSum` (defined in
+{module}`TauCeti.KnotTheory.Khovanov.EnhancedState.Basic` as the $`q = 1` specialization of
+{name}`TauCeti.OrientedPDCode.enhancedStateSum`), together with the parity-qualified nonvanishing of
 Khovanov homology:
 
-`E(D) = ∑_s (-1) ^ (|s| + n₋) 2 ^ k(s)`,
+$`E(D) = \sum_s (-1)^{|s| + n_-} 2^k(s)`,
 
-where `|s| = #{i | s i = false}` is the number of `B`-smoothings selected by `s`, `n₋` is the
-number of negative crossings of `D`, and `k(s)` is the number of resolved circles of `s`.
+where $`|s| = \#\{i \mid s(i) = \mathrm{false}\}` is the number of $`B`-smoothings selected by $`s`,
+$`n_-` is the number of negative crossings of $`D`, and $`k(s)` is the number of resolved circles of
+$`s`.
 
-Without any planarity hypothesis, `E(D)` is invariant under crossing changes: flipping the
-smoothing bit at `i` via `TauCeti.bitFlip` preserves `k(s)` on `D.changeCrossing i`
-while preserving the parity of `|s| + n₋`
-(`TauCeti.OrientedPDCode.enhancedStateEulerSum_changeCrossing`).
+Without any planarity hypothesis, $`E(D)` is invariant under crossing changes: flipping the
+smoothing bit at $`i` via {name}`TauCeti.bitFlip` preserves $`k(s)` on
+{name}`TauCeti.OrientedPDCode.changeCrossing` of $`D` at $`i` while preserving the parity of
+$`|s| + n_-` ({forward}`TauCeti.OrientedPDCode.enhancedStateEulerSum_changeCrossing`).
 
-When `D` is planar with `c` link components, the quantum-grading parity theorem
-`TauCeti.OrientedPDCode.stateQuantumShift_add_stateLoopCount_mod_two` shows two things:
+When $`D` is planar with $`c` link components, the quantum-grading parity theorem
+{name}`TauCeti.OrientedPDCode.stateQuantumShift_add_stateLoopCount_mod_two` shows two things:
 
-* `E(D)` depends only on the underlying unoriented planar diagram, so reorienting any subset of
-  components leaves `E(D)` unchanged
-  (`TauCeti.OrientedPDCode.enhancedStateEulerSum_congr_toPDCode`);
-* resolving any crossing `c₀` into planar oriented diagrams `D_A` and `D_B` (with any choice of
+* $`E(D)` depends only on the underlying unoriented planar diagram, so reorienting any subset of
+  components leaves $`E(D)` unchanged
+  ({forward}`TauCeti.OrientedPDCode.enhancedStateEulerSum_congr_toPDCode`);
+* resolving any crossing $`c_0` into planar oriented diagrams $`D_A` and $`D_B` (with any choice of
   component orientations on the two smoothings) satisfies the normalized parity recurrence
-  `E(D) = -(-1) ^ c * ((-1) ^ c_A * E(D_A) + (-1) ^ c_B * E(D_B))`
-  (`TauCeti.OrientedPDCode.enhancedStateEulerSum_eq_of_toPDCode_resolveCrossing`).
+  $`E(D) = -(-1)^c \cdot ((-1)^c_A \cdot E(D_A) + (-1)^c_B \cdot E(D_B))`
+  ({forward}`TauCeti.OrientedPDCode.enhancedStateEulerSum_eq_of_toPDCode_resolveCrossing`).
 
-Over every Noetherian commutative ring `R` satisfying rank-nullity—and in particular over `ℤ` and
-`ℚ`—the graded Euler characteristic `χ_q Kh(D; R)` has a nonzero coefficient in some quantum degree
-`j ≡ c (mod 2)` (`TauCeti.OrientedPDCode.exists_coeff_khovanovEulerChar_ne_zero` in
-`TauCeti.KnotTheory.Khovanov.EulerCharacteristic`), so `Khⁱʲ(D; R)` is nonzero in at least one
-parity-compatible bidegree `(i, j)` with `i ∈ [-n₋, n₊]` and `j ≡ c (mod 2)` for every planar
-link diagram, including the empty diagram.
+Over every Noetherian commutative ring $`R` satisfying rank-nullity—and in particular over
+$`\mathbb{Z}` and $`\mathbb{Q}`—the graded Euler characteristic $`\chi_q \operatorname{Kh}(D; R)`
+has a nonzero coefficient in some quantum degree $`j \equiv c(\operatorname{mod}(2))`
+({name}`TauCeti.OrientedPDCode.exists_coeff_khovanovEulerChar_ne_zero` in
+{module}`TauCeti.KnotTheory.Khovanov.EulerCharacteristic`), so $`\operatorname{Kh}^{i,j}(D; R)` is
+nonzero in at least one parity-compatible bidegree $`(i, j)` with $`i \in [-n_-, n_+]` and
+$`j \equiv c(\operatorname{mod}(2))` for every planar link diagram, including the empty diagram.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.enhancedStateEulerSum_changeCrossing`: crossing-change invariance of
-  `E(D)`.
-* `TauCeti.OrientedPDCode.enhancedStateEulerSum_congr_toPDCode`: reorientation invariance of `E(D)`
-  for planar diagrams.
-* `TauCeti.OrientedPDCode.enhancedStateEulerSum_eq_of_toPDCode_resolveCrossing` and
-  `TauCeti.OrientedPDCode.enhancedStateEulerSum_eq_resolveCrossingOriented`: the normalized parity
-  recurrence across arbitrary oriented smoothings of a crossing.
-* `TauCeti.OrientedPDCode.eval₂_neg_one_jonesPolynomial`: for a nonempty planar code, evaluating
-  the Jones polynomial at `t ^ (1/2) = -1` gives `2 ^ (c - 1)`.
-* `TauCeti.OrientedPDCode.exists_finrank_khovanovHomology_pos` and
-  `TauCeti.OrientedPDCode.exists_not_isZero_khovanovHomology` (with explicit specializations to `ℤ`
-  and `ℚ`): Khovanov homology is nonzero in some parity-compatible bidegree `(i, j)` with
-  `i ∈ [-n₋, n₊]` and `j ≡ c (mod 2)` for every planar oriented link diagram, including the empty
+* {forward}`TauCeti.OrientedPDCode.enhancedStateEulerSum_changeCrossing`: crossing-change invariance
+  of $`E(D)`.
+* {forward}`TauCeti.OrientedPDCode.enhancedStateEulerSum_congr_toPDCode`: reorientation invariance
+  of $`E(D)` for planar diagrams.
+* {forward}`TauCeti.OrientedPDCode.enhancedStateEulerSum_eq_of_toPDCode_resolveCrossing` and
+  {forward}`TauCeti.OrientedPDCode.enhancedStateEulerSum_eq_resolveCrossingOriented`: the normalized
+  parity recurrence across arbitrary oriented smoothings of a crossing.
+* {forward}`TauCeti.OrientedPDCode.eval₂_neg_one_jonesPolynomial`: for a nonempty planar code,
+  evaluating the Jones polynomial at $`t^{1/2} = -1` gives $`2^{c - 1}`.
+* {forward}`TauCeti.OrientedPDCode.exists_finrank_khovanovHomology_pos` and
+  {forward}`TauCeti.OrientedPDCode.exists_not_isZero_khovanovHomology` (with explicit
+  specializations to $`\mathbb{Z}` and $`\mathbb{Q}`): Khovanov homology is nonzero in some
+  parity-compatible bidegree $`(i, j)` with $`i \in [-n_-, n_+]` and
+  $`j \equiv c(\operatorname{mod}(2))` for every planar oriented link diagram, including the empty
   diagram.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), 359–426.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*, Algebr. Geom. Topol. 2
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), 359–426.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_, Algebr. Geom. Topol. 2
   (2002), 337–370.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 3.
-* V. F. R. Jones, *A polynomial invariant for knots via von Neumann algebras*, Bull. Amer. Math.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 3.
+* V. F. R. Jones, _A polynomial invariant for knots via von Neumann algebras_, Bull. Amer. Math.
   Soc. 12 (1985), 103–111, Theorems 14–15 (p. 107).
 -/
 
@@ -89,8 +95,8 @@ variable {n : ℕ}
 
 /-! ### Crossing-change invariance -/
 
-/-- **Crossing-change invariance of `E(D)`.** Switching crossing `i` between over and under leaves
-`E(D)` unchanged, without any planarity assumption. -/
+/-- *Crossing-change invariance of $`E(D)`.* Switching crossing {lean}`i` between over and under
+leaves $`E(D)` unchanged, without any planarity assumption. -/
 @[simp] theorem enhancedStateEulerSum_changeCrossing (D : OrientedPDCode n) (i : Fin n) :
     (D.changeCrossing i).enhancedStateEulerSum = D.enhancedStateEulerSum := by
   rw [enhancedStateEulerSum_def, enhancedStateEulerSum_def,
@@ -102,7 +108,7 @@ variable {n : ℕ}
 
 /-! ### Planar parity, reorientation invariance, and the normalized recurrence -/
 
-/-- **Reorientation invariance of `E(D)` for planar diagrams.** Two oriented PD-codes sharing the
+/-- *Reorientation invariance of $`E(D)` for planar diagrams.* Two oriented PD-codes sharing the
 same underlying planar PD-code have the same enhanced-state Euler sum. -/
 theorem enhancedStateEulerSum_congr_toPDCode {D₁ D₂ : OrientedPDCode n}
     (hD₁ : D₁.toPDCode.IsPlanar) (h : D₁.toPDCode = D₂.toPDCode) :
@@ -114,10 +120,10 @@ theorem enhancedStateEulerSum_congr_toPDCode {D₁ D₂ : OrientedPDCode n}
   congr 1
   exact neg_one_pow_congr (by simp only [Nat.even_iff]; omega)
 
-/-- At a single smoothing branch `t : Bool` of crossing `c` of a planar diagram `D`, the signed
-state sum over states sending `c ↦ t` equals
-`-(-1) ^ D.componentCount * (-1) ^ E.componentCount * E.enhancedStateEulerSum` for **any**
-orientation `E` of `D.toPDCode.resolveCrossing c t`. -/
+/-- At a single smoothing branch {lean}`t : Bool` of crossing {lean}`c` of a planar diagram
+{lean}`D`, the signed state sum over states sending $`c \mapsto t` equals
+{lean}`-(-1) ^ D.componentCount * (-1) ^ E.componentCount * E.enhancedStateEulerSum` for *any*
+orientation {lean}`E` of {lean}`D.toPDCode.resolveCrossing c t`. -/
 private theorem sum_insertNth_eq_of_toPDCode_resolveCrossing
     (D : OrientedPDCode (n + 1)) (hD : D.toPDCode.IsPlanar) (c : Fin (n + 1)) (t : Bool)
     {E : OrientedPDCode n} (hE : E.toPDCode = D.toPDCode.resolveCrossing c t) :
@@ -148,12 +154,12 @@ private theorem sum_insertNth_eq_of_toPDCode_resolveCrossing
   rw [hsign, hloop, pow_add, pow_add, pow_add, pow_one]
   ring
 
-/-- **Normalized parity recurrence for `E(D)` across arbitrary oriented smoothings.** For any
-planar oriented diagram `D` with `n + 1` crossings, any crossing `c`, and any oriented diagrams
-`D_A` and `D_B` whose underlying unoriented codes are the `A`- and `B`-resolutions of `c`
-(regardless of how their components are reoriented),
-`E(D) = -(-1) ^ D.componentCount * ((-1) ^ D_A.componentCount * E(D_A) +`
-`(-1) ^ D_B.componentCount * E(D_B))`. -/
+/-- *Normalized parity recurrence for $`E(D)` across arbitrary oriented smoothings.* For any planar
+oriented diagram {lean}`D` with $`n + 1` crossings, any crossing {lean}`c`, and any oriented
+diagrams {lean}`D_A` and {lean}`D_B` whose underlying unoriented codes are the $`A`- and
+$`B`-resolutions of {lean}`c` (regardless of how their components are reoriented),
+$`E(D) = -(-1)^{\operatorname{componentCount}(D)} \cdot ((-1)^{\operatorname{componentCount}(D_A)} \cdot E(D_A) +`
+$`(-1)^{\operatorname{componentCount}(D_B)} \cdot E(D_B))`. -/
 theorem enhancedStateEulerSum_eq_of_toPDCode_resolveCrossing
     (D : OrientedPDCode (n + 1)) (hD : D.toPDCode.IsPlanar) (c : Fin (n + 1))
     {D_A D_B : OrientedPDCode n}
@@ -168,8 +174,9 @@ theorem enhancedStateEulerSum_eq_of_toPDCode_resolveCrossing
     D.sum_insertNth_eq_of_toPDCode_resolveCrossing hD c true hA,
     D.sum_insertNth_eq_of_toPDCode_resolveCrossing hD c false hB, mul_add]
 
-/-- Specialization of `TauCeti.OrientedPDCode.enhancedStateEulerSum_eq_of_toPDCode_resolveCrossing`
-to `TauCeti.OrientedPDCode.resolveCrossingOriented`. -/
+/-- Specialization of
+{name}`TauCeti.OrientedPDCode.enhancedStateEulerSum_eq_of_toPDCode_resolveCrossing` to
+{name}`TauCeti.OrientedPDCode.resolveCrossingOriented`. -/
 theorem enhancedStateEulerSum_eq_resolveCrossingOriented
     (D : OrientedPDCode (n + 1)) (hD : D.toPDCode.IsPlanar) (c : Fin (n + 1))
     (detachedA : Multiset Bool) (hA : detachedA.card = D.toPDCode.detachedCircleCount c true)
@@ -186,8 +193,8 @@ theorem enhancedStateEulerSum_eq_resolveCrossingOriented
 
 /-! ### Jones polynomial evaluation -/
 
-/-- **Evaluating the Jones polynomial of a nonempty planar diagram at `t ^ (1/2) = -1` gives
-`2 ^ (c - 1)`** (Jones 1985, Theorems 14–15; Lickorish 1997, Chapter 3). -/
+/-- *Evaluating the Jones polynomial of a nonempty planar diagram at $`t^{1/2} = -1` gives
+$`2^{c - 1}`* (Jones 1985, Theorems 14–15; Lickorish 1997, Chapter 3). -/
 theorem eval₂_neg_one_jonesPolynomial (D : OrientedPDCode n) (hD : D.toPDCode.IsPlanar)
     (hpos : 0 < D.toPDCode.componentCount) :
     eval₂ (RingHom.id ℤ) (-1 : ℤˣ) D.jonesPolynomial = (2 : ℤ) ^ (D.componentCount - 1) := by
@@ -216,9 +223,10 @@ section Homology
 variable (D : OrientedPDCode n) (hD : D.toPDCode.IsPlanar)
 variable (R : Type u) [CommRing R] [IsNoetherianRing R] [HasRankNullity.{u} R]
 
-/-- **Khovanov homology has positive rank in at least one parity-compatible bidegree `(i, j)`**
-with `i ∈ [-n₋, n₊]` and `j ≡ D.componentCount (mod 2)`, for every planar oriented diagram
-(including the empty diagram) over any Noetherian commutative ring `R` satisfying rank-nullity. -/
+/-- *Khovanov homology has positive rank in at least one parity-compatible bidegree $`(i, j)`* with
+$`i \in [-n_-, n_+]` and $`j \equiv` {lean}`D.componentCount` $`\pmod{2}`, for every planar oriented
+diagram (including the empty diagram) over any Noetherian commutative ring {lean}`R` satisfying
+rank-nullity. -/
 theorem exists_finrank_khovanovHomology_pos :
     ∃ i ∈ Finset.Icc (-(D.negativeCrossingCount : ℤ)) D.positiveCrossingCount,
       ∃ j : ℤ, j % 2 = (D.componentCount : ℤ) % 2 ∧
@@ -229,10 +237,10 @@ theorem exists_finrank_khovanovHomology_pos :
   refine ⟨i, hi, j, hj, Nat.pos_of_ne_zero fun hz ↦ hi_ne ?_⟩
   simp [hz]
 
-/-- **Nonvanishing of Khovanov homology**: for every planar oriented diagram (including the empty
-diagram) over any Noetherian commutative ring `R` satisfying rank-nullity, `Khⁱʲ(D; R)` is nonzero
-in at least one parity-compatible bidegree `(i, j)` with `i ∈ [-n₋, n₊]` and
-`j ≡ D.componentCount (mod 2)`. -/
+/-- *Nonvanishing of Khovanov homology*: for every planar oriented diagram (including the empty
+diagram) over any Noetherian commutative ring {lean}`R` satisfying rank-nullity,
+$`\operatorname{Kh}^{i,j}(D; R)` is nonzero in at least one parity-compatible bidegree $`(i, j)`
+with $`i \in [-n_-, n_+]` and $`j \equiv` {lean}`D.componentCount` $`\pmod{2}`. -/
 theorem exists_not_isZero_khovanovHomology :
     ∃ i ∈ Finset.Icc (-(D.negativeCrossingCount : ℤ)) D.positiveCrossingCount,
       ∃ j : ℤ, j % 2 = (D.componentCount : ℤ) % 2 ∧
@@ -246,36 +254,36 @@ section IntAndRat
 
 variable (D : OrientedPDCode n) (hD : D.toPDCode.IsPlanar)
 
-/-- **Integral Khovanov homology has positive free rank in some parity-compatible bidegree
-`(i, j)`** with `i ∈ [-n₋, n₊]` and `j ≡ D.componentCount (mod 2)`, for every planar oriented
-diagram including the empty diagram. -/
+/-- *Integral Khovanov homology has positive free rank in some parity-compatible bidegree $`(i, j)`*
+with $`i \in [-n_-, n_+]` and $`j \equiv` {lean}`D.componentCount` $`\pmod{2}`, for every planar
+oriented diagram including the empty diagram. -/
 theorem exists_finrank_khovanovHomology_int_pos :
     ∃ i ∈ Finset.Icc (-(D.negativeCrossingCount : ℤ)) D.positiveCrossingCount,
       ∃ j : ℤ, j % 2 = (D.componentCount : ℤ) % 2 ∧
         0 < Module.finrank ℤ (D.khovanovHomology hD ℤ i j) :=
   D.exists_finrank_khovanovHomology_pos hD ℤ
 
-/-- **Integral Khovanov homology is nonzero** in some parity-compatible bidegree `(i, j)` with
-`i ∈ [-n₋, n₊]` and `j ≡ D.componentCount (mod 2)`, for every planar oriented diagram including the
-empty diagram. -/
+/-- *Integral Khovanov homology is nonzero* in some parity-compatible bidegree $`(i, j)` with
+$`i \in [-n_-, n_+]` and $`j \equiv` {lean}`D.componentCount` $`\pmod{2}`, for every planar oriented
+diagram including the empty diagram. -/
 theorem exists_not_isZero_khovanovHomology_int :
     ∃ i ∈ Finset.Icc (-(D.negativeCrossingCount : ℤ)) D.positiveCrossingCount,
       ∃ j : ℤ, j % 2 = (D.componentCount : ℤ) % 2 ∧
         ¬IsZero (D.khovanovHomology hD ℤ i j) :=
   D.exists_not_isZero_khovanovHomology hD ℤ
 
-/-- **Rational Khovanov homology has positive dimension in some parity-compatible bidegree
-`(i, j)`** with `i ∈ [-n₋, n₊]` and `j ≡ D.componentCount (mod 2)`, for every planar oriented
-diagram including the empty diagram. -/
+/-- *Rational Khovanov homology has positive dimension in some parity-compatible bidegree $`(i, j)`*
+with $`i \in [-n_-, n_+]` and $`j \equiv` {lean}`D.componentCount` $`\pmod{2}`, for every planar
+oriented diagram including the empty diagram. -/
 theorem exists_finrank_khovanovHomology_rat_pos :
     ∃ i ∈ Finset.Icc (-(D.negativeCrossingCount : ℤ)) D.positiveCrossingCount,
       ∃ j : ℤ, j % 2 = (D.componentCount : ℤ) % 2 ∧
         0 < Module.finrank ℚ (D.khovanovHomology hD ℚ i j) :=
   D.exists_finrank_khovanovHomology_pos hD ℚ
 
-/-- **Rational Khovanov homology is nonzero** in some parity-compatible bidegree `(i, j)` with
-`i ∈ [-n₋, n₊]` and `j ≡ D.componentCount (mod 2)`, for every planar oriented diagram including the
-empty diagram. -/
+/-- *Rational Khovanov homology is nonzero* in some parity-compatible bidegree $`(i, j)` with
+$`i \in [-n_-, n_+]` and $`j \equiv` {lean}`D.componentCount` $`\pmod{2}`, for every planar oriented
+diagram including the empty diagram. -/
 theorem exists_not_isZero_khovanovHomology_rat :
     ∃ i ∈ Finset.Icc (-(D.negativeCrossingCount : ℤ)) D.positiveCrossingCount,
       ∃ j : ℤ, j % 2 = (D.componentCount : ℤ) % 2 ∧

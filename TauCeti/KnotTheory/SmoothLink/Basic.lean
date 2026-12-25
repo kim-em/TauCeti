@@ -7,37 +7,42 @@ module
 
 public import TauCeti.KnotTheory.SmoothCircle
 public import TauCeti.Order.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth link presentations
 
-A labeled oriented smooth link with `n` components in a manifold is a family of `n` smooth
-circle embeddings whose images are pairwise disjoint.  The parametrization of each circle gives
-that component its orientation; the `Fin n` index records a component labeling.  This file bundles
-exactly those data and develops their basic transformations.
+A labeled oriented smooth link with $`n` components in a manifold is a family of $`n` smooth circle
+embeddings whose images are pairwise disjoint. The parametrization of each circle gives that
+component its orientation; the {forward_lean}`Fin n` index records a component labeling. This file
+bundles exactly those data and develops their basic transformations.
 
-Component relabeling changes only the `Fin n` labels.  Orientation reversal is performed on every
-component, while an ambient diffeomorphism transports all components at once.  Relabeling and
-orientation reversal preserve the underlying subset of the ambient manifold, while ambient
-transport carries it to its image under the diffeomorphism.  The zero-component link and the
+Component relabeling changes only the {forward_lean}`Fin n` labels. Orientation reversal is
+performed on every component, while an ambient diffeomorphism transports all components at once.
+Relabeling and orientation reversal preserve the underlying subset of the ambient manifold, while
+ambient transport carries it to its image under the diffeomorphism. The zero-component link and the
 one-component link show that this presentation includes the empty link and recovers
-`SmoothCircleEmbedding` exactly.
+{name}`TauCeti.SmoothCircleEmbedding` exactly.
 
 Framings are not part of this presentation: a smooth framing is separate normal-bundle data.
 
 ## Main definitions
 
-* `TauCeti.SmoothLinkEmbedding`: labeled oriented smooth links with a prescribed number of
+* {forward}`TauCeti.SmoothLinkEmbedding`: labeled oriented smooth links with a prescribed number of
   components.
-* `TauCeti.SmoothLinkEmbedding.relabel`: transport the component labels along a permutation.
-* `TauCeti.SmoothLinkEmbedding.reverse`: reverse every component orientation.
-* `TauCeti.SmoothLinkEmbedding.transDiffeomorph`: transport a link by an ambient diffeomorphism.
-* `TauCeti.SmoothLinkEmbedding.singletonEquiv`: the identification of one-component links with
-  smooth circle embeddings.
+* {forward}`TauCeti.SmoothLinkEmbedding.relabel`: transport the component labels along a
+  permutation.
+* {forward}`TauCeti.SmoothLinkEmbedding.reverse`: reverse every component orientation.
+* {forward}`TauCeti.SmoothLinkEmbedding.transDiffeomorph`: transport a link by an ambient
+  diffeomorphism.
+* {forward}`TauCeti.SmoothLinkEmbedding.singletonEquiv`: the identification of one-component links
+  with smooth circle embeddings.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1.
 -/
 
 public section
@@ -54,10 +59,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n : ℕ}
 
-/-- A labeled oriented smooth link with `n` components in a manifold.
+/-- A labeled oriented smooth link with {lean}`n` components in a manifold.
 
-The components are smooth embeddings of the standard oriented circle, and distinct components
-have disjoint images.  The index `Fin n` is part of the presentation and labels the components. -/
+The components are smooth embeddings of the standard oriented circle, and distinct components have
+disjoint images. The index {lean}`Fin n` is part of the presentation and labels the components. -/
 structure SmoothLinkEmbedding (I : ModelWithCorners ℝ E H)
     (M : Type*) [TopologicalSpace M] [ChartedSpace H M] (n : ℕ) where
   /-- The smooth circle embedding presenting each labeled component. -/
@@ -70,7 +75,7 @@ namespace SmoothLinkEmbedding
 
 variable {L K : SmoothLinkEmbedding I M n}
 
-/-- A smooth link coerces to its `Fin n`-indexed family of component embeddings. -/
+/-- A smooth link coerces to its {lean}`Fin n`-indexed family of component embeddings. -/
 instance instFunLike : FunLike (SmoothLinkEmbedding I M n) (Fin n) (SmoothCircleEmbedding I M) where
   coe L := L.component
   coe_injective L K h := by
@@ -183,8 +188,9 @@ theorem singletonEquiv_symm_apply (L : SmoothLinkEmbedding I M 1) :
 
 /-! ### Component relabeling -/
 
-/-- Relabel the components of a smooth link along a permutation.  If `e` sends an old label to a
-new label, then the component at the new label `i` is the old component at `e.symm i`. -/
+/-- Relabel the components of a smooth link along a permutation. If {lean}`e` sends an old label to
+a new label, then the component at the new label $`i` is the old component at {lean}`e.symm` applied
+to $`i`. -/
 def relabel (L : SmoothLinkEmbedding I M n) (e : Equiv.Perm (Fin n)) :
     SmoothLinkEmbedding I M n where
   component i := L (e.symm i)

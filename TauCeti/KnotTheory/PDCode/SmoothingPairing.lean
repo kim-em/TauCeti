@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.PDCode.Basic
 
+set_option doc.verso true
+
 /-!
 # Four-endpoint closures of a smoothing
 
@@ -15,17 +17,18 @@ There are three possible perfect matchings: the two native smoothings and the op
 pairing. Closing either smoothing by an exterior pairing produces two circles when the
 pairings agree and one otherwise. Circles entirely in the exterior do not enter these counts.
 
-The two smoothing closures have equal circle counts exactly for the opposite-slot exterior
-pairing. The other two cases give a merge or a split, with their directions determined here.
-These are finite matching statements: no planar realization or exclusion of the opposite-slot
-pairing is assumed or proved. The exterior pairing of a diagram comes from
-`TauCeti.PerfectMatching.exists_orbitCount_sumCongr_mul_add`, and
-`TauCeti.PDCode.componentCount_resolveCrossing_cases` applies these closures to the components of
-a resolution.
+The two smoothing closures have equal circle counts exactly for the opposite-slot exterior pairing.
+The other two cases give a merge or a split, with their directions determined here. These are finite
+matching statements: no planar realization or exclusion of the opposite-slot pairing is assumed or
+proved. The exterior pairing of a diagram comes from
+{name (scope := "TauCeti.Combinatorics.Enumerative.PerfectMatching.ExteriorPairing")}`TauCeti.PerfectMatching.exists_orbitCount_sumCongr_mul_add`,
+and
+{name (scope := "TauCeti.KnotTheory.PDCode.VertexResolution")}`TauCeti.PDCode.componentCount_resolveCrossing_cases`
+applies these closures to the components of a resolution.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, §2, for the local merge/split
+* M. Khovanov, _A categorification of the Jones polynomial_, §2, for the local merge/split
   alternatives in the resolution cube.
 -/
 
@@ -55,8 +58,8 @@ agree, and one otherwise. The native orbit count counts both traversal direction
   · rw [ite_eq_left h.symm, ite_eq_left h]
   · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
 
-/-- Changing smoothing `b` to its alternative merges two local circles precisely when the
-exterior pairing is smoothing `b`. Reversing `b` gives the split criterion. -/
+/-- Changing smoothing {lean}`b` to its alternative merges two local circles precisely when the
+exterior pairing is smoothing {lean}`b`. Reversing {lean}`b` gives the split criterion. -/
 theorem orbitCount_slotSmoothing_not_mul_div_two_add_one_eq_iff (b : Bool) (p : Perm (Fin 4))
     (hp : IsPerfectMatching p) :
     orbitCount (slotSmoothing (!b) * p) / 2 + 1 =

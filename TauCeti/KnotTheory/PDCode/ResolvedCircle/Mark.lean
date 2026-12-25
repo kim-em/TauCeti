@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Saddle
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Transport
 
+set_option doc.verso true
+
 /-!
 # Marks and their resolution circles
 
@@ -24,7 +26,7 @@ transport through a crossing-changing Reidemeister move is asserted here.
 
 ## References
 
-* M. Khovanov, *Patterns in knot cohomology I*, §3 (marked-component reduction).
+* M. Khovanov, _Patterns in knot cohomology I_, §3 (marked-component reduction).
 -/
 
 public section
@@ -130,7 +132,7 @@ theorem saddleResolvedCircleMap_resolvedCircle (p : D.Mark) {s t : Fin n → Boo
 
 end Mark
 
-/-- There is one mark for each of the `2 * n` arcs and each labelled crossing-free circle. -/
+/-- There is one mark for each of the $`2 \cdot n` arcs and each labelled crossing-free circle. -/
 theorem card_mark (D : PDCode n) :
     Fintype.card D.Mark = 2 * n + D.crossinglessComponentCount := by
   rw [Fintype.card_eq_nat_card, Mark, Nat.card_sum, Nat.card_fin, ← orbitCount_def,

@@ -9,75 +9,82 @@ public import TauCeti.KnotTheory.PDCode.Components
 public import TauCeti.KnotTheory.TemperleyLieb
 import Mathlib.Logic.Equiv.Prod
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kauffman bracket of a PD-code
 
-Smoothing every crossing of a diagram in one of its two ways turns the diagram into a disjoint
-union of circles. A **state** of a PD-code with `n` crossings is such a choice at each crossing,
-recorded as `s : Fin n → Bool`, with `s i = true` selecting the `A`-smoothing at crossing `i`:
-the smoothing that turns left off the over-strand, equivalently the one joining the two regions
-swept out when the over-strand is rotated counterclockwise. With the four slots of a crossing in
-counterclockwise order that smoothing takes each over-slot to the preceding slot, which is
-`TauCeti.PDCode.slotSmoothing` applied to the code's own over-pair indicator; the `B`-smoothing
-is the same construction applied to the complementary indicator.
+Smoothing every crossing of a diagram in one of its two ways turns the diagram into a disjoint union
+of circles. A *state* of a PD-code with $`n` crossings is such a choice at each crossing, recorded
+as $`s : \operatorname{Fin}(n) \to \operatorname{Bool}`, with $`s(i) = \operatorname{true}`
+selecting the $`A`-smoothing at crossing $`i`: the smoothing that turns left off the over-strand,
+equivalently the one joining the two regions swept out when the over-strand is rotated
+counterclockwise. With the four slots of a crossing in counterclockwise order that smoothing takes
+each over-slot to the preceding slot, which is {name}`TauCeti.PDCode.slotSmoothing` applied to the
+code's own over-pair indicator; the $`B`-smoothing is the same construction applied to the
+complementary indicator.
 
-Reconnecting the half-edges accordingly gives `TauCeti.PDCode.statePerm`, the traversal of the
-smoothed diagram: cross an arc, then follow the smoothing at the crossing reached. Exactly as for
-`TauCeti.PDCode.componentPerm`, each circle of the smoothed diagram carries two of its orbits, one
-for each direction of travel, so `TauCeti.PDCode.stateLoopCount` halves the orbit count and adds
-the crossing-free circles that the code records separately.
+Reconnecting the half-edges accordingly gives {forward}`TauCeti.PDCode.statePerm`, the traversal of
+the smoothed diagram: cross an arc, then follow the smoothing at the crossing reached. Exactly as
+for {name}`TauCeti.PDCode.componentPerm`, each circle of the smoothed diagram carries two of its
+orbits, one for each direction of travel, so {forward}`TauCeti.PDCode.stateLoopCount` halves the
+orbit count and adds the crossing-free circles that the code records separately.
 
-The **Kauffman bracket** is the resulting state sum `∑ s, a ^ (A(s) - B(s)) * δ ^ (loops s - 1)`,
-formed
-over a commutative ring with a distinguished unit `a` at the loop value
-`δ = -(a ^ 2 + a⁻¹ ^ 2)` (`TauCeti.TemperleyLieb.jonesDelta`), which is the value at which the
-Kauffman-bracket expansion of a crossing is invertible. This is Kauffman's `⟨·⟩` with Lickorish's
-normalisation `⟨unknot⟩ = 1`: a code with no crossings and `c ≥ 1` circles has bracket
-`δ ^ (c - 1)`. The exponent is truncated subtraction, so the empty code has bracket `1`; every
-code with a crossing has at least one circle in each state (`TauCeti.PDCode.one_le_stateLoopCount`),
-so this affects only the empty code.
+The *Kauffman bracket* is the resulting state sum
+$`\sum_s a^{A(s) - B(s)} \delta^{\operatorname{loops}(s) - 1}`, formed over a commutative ring with
+a distinguished unit $`a` at the loop value $`\delta = -(a^2 + {a^{-1}}^2)`
+({name}`TauCeti.TemperleyLieb.jonesDelta`), which is the value at which the Kauffman-bracket
+expansion of a crossing is invertible. This is Kauffman's $`\langle \cdot \rangle` with Lickorish's
+normalisation $`\langle \text{unknot} \rangle = 1`: a code with no crossings and $`c \ge 1` circles
+has bracket $`\delta^{c - 1}`. The exponent is truncated subtraction, so the empty code has bracket
+$`1`; every code with a crossing has at least one circle in each state
+({forward}`TauCeti.PDCode.one_le_stateLoopCount`), so this affects only the empty code.
 
 The bracket depends on a PD-code only through its relabelling class, and mirroring a code inverts
-the unit `a`. On the one-crossing kink diagram `TauCeti.PDCode.kink` it takes the value
-`-a ^ 3`, the framing factor of the first Reidemeister move. Whether the bracket descends from
+the unit $`a`. On the one-crossing kink diagram {name}`TauCeti.PDCode.kink` it takes the value
+$`-a^3`, the framing factor of the first Reidemeister move. Whether the bracket descends from
 diagrams to knots is the question of its behaviour under the Reidemeister moves, which are
 separate constructions on PD-codes; the first move is in
-`TauCeti/KnotTheory/PDCode/Reidemeister/One.lean`.
+the module TauCeti.KnotTheory.PDCode.Reidemeister.One.
 
-For an oriented PD-code, `TauCeti.OrientedPDCode.normalizedKauffmanBracket` multiplies the bracket
-by the writhe correction `(-a ^ 3) ^ (-writhe)`. This is the normalization used to obtain the
-Jones polynomial from the bracket.
+For an oriented PD-code, {forward}`TauCeti.OrientedPDCode.normalizedKauffmanBracket` multiplies the
+bracket by the writhe correction $`(-a^3)^{-\operatorname{writhe}}`. This is the normalization used
+to obtain the Jones polynomial from the bracket.
 
 ## Main definitions
 
-* `TauCeti.PDCode.smoothingTurn`: the reconnection of the half-edges smoothing every crossing.
-* `TauCeti.PDCode.smoothingChoice`: the over-pair indicator a state selects at each crossing.
-* `TauCeti.PDCode.statePerm`: the traversal of the smoothed diagram.
-* `TauCeti.PDCode.stateLoopCount`: the number of circles of the smoothed diagram.
-* `TauCeti.PDCode.stateWeight`: the weight `a ^ (A(s) - B(s))` of a state.
-* `TauCeti.PDCode.kauffmanBracket`: the Kauffman bracket state sum.
-* `TauCeti.OrientedPDCode.normalizedKauffmanBracket`: the writhe-normalized bracket.
+* {forward}`TauCeti.PDCode.smoothingTurn`: the reconnection of the half-edges smoothing every
+  crossing.
+* {forward}`TauCeti.PDCode.smoothingChoice`: the over-pair indicator a state selects at each
+  crossing.
+* {forward}`TauCeti.PDCode.statePerm`: the traversal of the smoothed diagram.
+* {forward}`TauCeti.PDCode.stateLoopCount`: the number of circles of the smoothed diagram.
+* {forward}`TauCeti.PDCode.stateWeight`: the weight $`a^{A(s) - B(s)}` of a state.
+* {forward}`TauCeti.PDCode.kauffmanBracket`: the Kauffman bracket state sum.
+* {forward}`TauCeti.OrientedPDCode.normalizedKauffmanBracket`: the writhe-normalized bracket.
 
 ## Main results
 
-* `TauCeti.PDCode.even_orbitCount_statePerm`: the traversal orbits of a smoothed diagram come in
-  pairs, and `TauCeti.PDCode.one_le_stateLoopCount`: a code with a crossing leaves at least one
-  circle in every state.
-* `TauCeti.PDCode.kauffmanBracket_relabel`: the bracket is invariant under relabelling.
-* `TauCeti.PDCode.kauffmanBracket_mirror`: mirroring the code inverts the unit.
-* `TauCeti.PDCode.kauffmanBracket_eq_jonesDelta_pow`: a code with no crossings and `c` circles has
-  bracket `δ ^ (c - 1)`.
-* `TauCeti.PDCode.stateLoopCount_kink_true`, `TauCeti.PDCode.stateLoopCount_kink_false`: the two
-  smoothings of a kink leave two circles and one circle.
-* `TauCeti.PDCode.kauffmanBracket_kink`: the kink diagram has bracket `-a ^ 3`.
+* {forward}`TauCeti.PDCode.even_orbitCount_statePerm`: the traversal orbits of a smoothed diagram
+  come in pairs, and {forward}`TauCeti.PDCode.one_le_stateLoopCount`: a code with a crossing leaves
+  at least one circle in every state.
+* {forward}`TauCeti.PDCode.kauffmanBracket_relabel`: the bracket is invariant under relabelling.
+* {forward}`TauCeti.PDCode.kauffmanBracket_mirror`: mirroring the code inverts the unit.
+* {forward}`TauCeti.PDCode.kauffmanBracket_eq_jonesDelta_pow`: a code with no crossings and $`c`
+  circles has bracket $`\delta^{c - 1}`.
+* {forward}`TauCeti.PDCode.stateLoopCount_kink_true`,
+  {forward}`TauCeti.PDCode.stateLoopCount_kink_false`: the two smoothings of a kink leave two
+  circles and one circle.
+* {forward}`TauCeti.PDCode.kauffmanBracket_kink`: the kink diagram has bracket $`-a^3`.
 
 ## References
 
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395-407.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 3
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395-407.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 3
   (the Kauffman bracket and the Jones polynomial).
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2-3 (the PD convention).
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2-3 (the PD convention).
 -/
 
 
@@ -91,9 +98,9 @@ namespace PDCode
 
 variable {n : ℕ}
 
-/-- Smooth every crossing of a PD-code, using at crossing `i` the local smoothing
-`slotSmoothing (b i)`. This is the smoothing counterpart of `TauCeti.PDCode.crossingTurn`, which
-instead follows a local strand through a crossing. -/
+/-- Smooth every crossing of a PD-code, using at crossing $`i` the local smoothing
+$`\operatorname{slotSmoothing}(b(i))`. This is the smoothing counterpart of
+{name}`TauCeti.PDCode.crossingTurn`, which instead follows a local strand through a crossing. -/
 def smoothingTurn (D : PDCode n) (b : Fin n → Bool) : Equiv.Perm (Fin (4 * n)) :=
   D.halfEdge.permCongr
     ((crossingSlotEquiv n).permCongr (Equiv.prodCongrRight fun i ↦ slotSmoothing (b i)))
@@ -118,7 +125,7 @@ theorem smoothingTurn_def (D : PDCode n) (b : Fin n → Bool) :
   simp [smoothingTurn]
 
 /-- Mirroring a code does not change how a prescribed family of local smoothings reconnects its
-half-edges; only which of them is the `A`-smoothing changes. -/
+half-edges; only which of them is the $`A`-smoothing changes. -/
 @[simp] theorem smoothingTurn_mirror (D : PDCode n) (b : Fin n → Bool) :
     D.mirror.smoothingTurn b = D.smoothingTurn b := by
   simp [smoothingTurn]
@@ -145,8 +152,8 @@ of local smoothings along the crossing relabelling. -/
   rw [he, smoothingTurn_crossing, crossing_relabel]
   simp
 
-/-- Two families of local smoothings agreeing away from the crossing `c` smooth every half-edge
-away from `c` in the same way. -/
+/-- Two families of local smoothings agreeing away from the crossing {lean}`c` smooth every
+half-edge away from {lean}`c` in the same way. -/
 theorem smoothingTurn_apply_eq_smoothingTurn_apply (D : PDCode n) {c : Fin n} {b b' : Fin n → Bool}
     (hb : ∀ j, j ≠ c → b j = b' j) {x : Fin (4 * n)} (hx : ∀ k, D.crossing c k ≠ x) :
     D.smoothingTurn b x = D.smoothingTurn b' x := by
@@ -157,7 +164,7 @@ theorem smoothingTurn_apply_eq_smoothingTurn_apply (D : PDCode n) {c : Fin n} {b
     exact hx k (D.crossing_apply i k)
   simp [hb i hi]
 
-/-- Smoothing keeps a half-edge away from the crossing `c` away from `c`. -/
+/-- Smoothing keeps a half-edge away from the crossing {lean}`c` away from {lean}`c`. -/
 theorem crossing_ne_smoothingTurn (D : PDCode n) {c : Fin n} (b : Fin n → Bool) {x : Fin (4 * n)}
     (hx : ∀ k, D.crossing c k ≠ x) (k : Fin 4) : D.crossing c k ≠ D.smoothingTurn b x := by
   intro h
@@ -166,25 +173,25 @@ theorem crossing_ne_smoothingTurn (D : PDCode n) {c : Fin n} (b : Fin n → Bool
   simp
 
 /-- The over-pair indicator of the local smoothing that a state selects at a crossing: the code's
-own indicator where the state chooses the `A`-smoothing, and the complementary one where it
-chooses the `B`-smoothing. -/
+own indicator where the state chooses the $`A`-smoothing, and the complementary one where it
+chooses the $`B`-smoothing. -/
 def smoothingChoice (D : PDCode n) (s : Fin n → Bool) (i : Fin n) : Bool :=
   bif s i then D.overPair i else !D.overPair i
 
-/-- Where a state is `true` it selects the `A`-smoothing, the one built from the code's own
+/-- Where a state is {name}`true` it selects the $`A`-smoothing, the one built from the code's own
 over-pair indicator. -/
 @[simp] theorem smoothingChoice_of_true (D : PDCode n) {s : Fin n → Bool} {i : Fin n}
     (hs : s i = true) : D.smoothingChoice s i = D.overPair i := by
   simp [smoothingChoice, hs]
 
-/-- Where a state is `false` it selects the `B`-smoothing, the one built from the complementary
-over-pair indicator. -/
+/-- Where a state is {name}`false` it selects the $`B`-smoothing, the one built from the
+complementary over-pair indicator. -/
 @[simp] theorem smoothingChoice_of_false (D : PDCode n) {s : Fin n → Bool} {i : Fin n}
     (hs : s i = false) : D.smoothingChoice s i = !D.overPair i := by
   simp [smoothingChoice, hs]
 
 /-- Reading the over-pair indicators selected by a state as a state again selects the original
-one: `smoothingChoice` is an involution on states. -/
+one: {name}`smoothingChoice` is an involution on states. -/
 @[simp] theorem smoothingChoice_smoothingChoice (D : PDCode n) (s : Fin n → Bool) :
     D.smoothingChoice (D.smoothingChoice s) = s := by
   funext i
@@ -193,7 +200,7 @@ one: `smoothingChoice` is an involution on states. -/
 theorem smoothingChoice_involutive (D : PDCode n) : Function.Involutive D.smoothingChoice :=
   D.smoothingChoice_smoothingChoice
 
-/-- Mirroring a code exchanges the `A`- and `B`-smoothings, so it acts on states by negation. -/
+/-- Mirroring a code exchanges the $`A`- and $`B`-smoothings, so it acts on states by negation. -/
 @[simp] theorem smoothingChoice_mirror (D : PDCode n) (s : Fin n → Bool) :
     D.mirror.smoothingChoice s = D.smoothingChoice fun j ↦ !(s j) := by
   funext i
@@ -213,19 +220,20 @@ theorem smoothingChoice_involutive (D : PDCode n) : Function.Involutive D.smooth
   funext i
   simp [smoothingChoice]
 
-/-- Two states agreeing at the crossing `j` select the same local smoothing there. -/
+/-- Two states agreeing at the crossing {lean}`j` select the same local smoothing there. -/
 theorem smoothingChoice_eq_smoothingChoice (D : PDCode n) {s t : Fin n → Bool} {j : Fin n}
     (h : s j = t j) : D.smoothingChoice s j = D.smoothingChoice t j := by
   simp [smoothingChoice, h]
 
-/-- Two states differing at the crossing `c` select the two different local smoothings there. -/
+/-- Two states differing at the crossing {lean}`c` select the two different local smoothings there.
+-/
 theorem smoothingChoice_eq_not_smoothingChoice (D : PDCode n) {c : Fin n} {s t : Fin n → Bool}
     (hc : s c ≠ t c) : D.smoothingChoice t c = !D.smoothingChoice s c := by
   cases hs : s c <;> cases ht : t c <;> simp_all
 
-/-- The traversal of the diagram smoothed according to the state `s`: cross an arc, then follow
-the chosen smoothing at the crossing reached. Its orbits are the two directed traversals of each
-circle of the smoothed diagram. -/
+/-- The traversal of the diagram smoothed according to the state {lean}`s`: cross an arc, then
+follow the chosen smoothing at the crossing reached. Its orbits are the two directed traversals of
+each circle of the smoothed diagram. -/
 def statePerm (D : PDCode n) (s : Fin n → Bool) : Equiv.Perm (Fin (4 * n)) :=
   D.smoothingTurn (D.smoothingChoice s) * D.edgePair.val
 
@@ -258,15 +266,15 @@ section AddCrossing
 
 /-! ### Codes with one crossing more
 
-Let `D'` be a code with one crossing more than `D`, whose first `n` crossings keep the half-edges
-and over-strands of `D`, and whose last crossing takes the four new half-edge positions and has
-over-pair indicator `b`. Crossing insertion and the first Reidemeister move build such codes. A
-state of `D'` is a state of `D` together with a choice at the new crossing, and the lemmas below
+Let $`D'` be a code with one crossing more than $`D`, whose first $`n` crossings keep the half-edges
+and over-strands of $`D`, and whose last crossing takes the four new half-edge positions and has
+over-pair indicator $`b`. Crossing insertion and the first Reidemeister move build such codes. A
+state of $`D'` is a state of $`D` together with a choice at the new crossing, and the lemmas below
 split its smoothing accordingly. -/
 
 variable {D : PDCode n} {D' : PDCode (n + 1)}
 
-/-- Smoothing `D'` is smoothing `D` together with the chosen local smoothing of the new
+/-- Smoothing {lean}`D'` is smoothing {lean}`D` together with the chosen local smoothing of the new
 crossing. -/
 theorem smoothingTurn_eq_permCongr_sumCongr
     (hD : D'.halfEdge = (halfEdgeSuccEquiv n).permCongr (Perm.sumCongr D.halfEdge 1))
@@ -280,25 +288,25 @@ theorem smoothingTurn_eq_permCongr_sumCongr
 variable {b : Bool} (hO : D'.overPair = Fin.snoc (α := fun _ => Bool) D.overPair b)
 include hO
 
-/-- At the old crossings, a state of `D'` selects the smoothings its restriction selects
-in `D`. -/
+/-- At the old crossings, a state of {lean}`D'` selects the smoothings its restriction selects
+in {lean}`D`. -/
 theorem init_smoothingChoice_of_overPair_eq (s : Fin (n + 1) → Bool) :
     Fin.init (D'.smoothingChoice s) = D.smoothingChoice (Fin.init s) := by
   funext i
   cases hs : s i.castSucc <;> simp [Fin.init, hs, hO]
 
-/-- At the new crossing, a state of `D'` selects the local smoothing `slotSmoothing true` exactly
-when its choice there is `b`. -/
+/-- At the new crossing, a state of {lean}`D'` selects the local smoothing
+{lean}`slotSmoothing true` exactly when its choice there is {lean}`b`. -/
 theorem smoothingChoice_last_of_overPair_eq (s : Fin (n + 1) → Bool) :
     D'.smoothingChoice s (Fin.last n) = (s (Fin.last n) == b) := by
   cases hs : s (Fin.last n) <;> cases b <;> simp [hs, hO]
 
 end AddCrossing
 
-/-- The number of circles of the diagram smoothed according to the state `s`, the crossing-free
-circles of the code included. Each circle meeting a crossing is represented by the two directed
-orbits of `TauCeti.PDCode.statePerm`, one for each direction of travel, exactly as for
-`TauCeti.PDCode.crossingComponentCount`. -/
+/-- The number of circles of the diagram smoothed according to the state {lean}`s`, the
+crossing-free circles of the code included. Each circle meeting a crossing is represented by the two
+directed orbits of {name}`TauCeti.PDCode.statePerm`, one for each direction of travel, exactly as
+for {name}`TauCeti.PDCode.crossingComponentCount`. -/
 noncomputable def stateLoopCount (D : PDCode n) (s : Fin n → Bool) : ℕ :=
   orbitCount (D.statePerm s) / 2 + D.crossinglessComponentCount
 
@@ -342,7 +350,7 @@ theorem isPerfectMatching_smoothingTurn_mul_crossingTurn (D : PDCode n) (b : Fin
     exact (hlocal (b i)).apply_ne k (D.crossing_eq_crossing_iff.mp he').2
 
 /-- The directed traversal orbits of a smoothed diagram come in pairs, as the halving in
-`TauCeti.PDCode.stateLoopCount` presumes: smoothed traversal is a product of two perfect
+{name}`TauCeti.PDCode.stateLoopCount` presumes: smoothed traversal is a product of two perfect
 matchings. -/
 theorem even_orbitCount_statePerm (D : PDCode n) (s : Fin n → Bool) :
     Even (orbitCount (D.statePerm s)) :=
@@ -391,8 +399,9 @@ section StateWeight
 
 variable {R : Type*} [CommMonoid R]
 
-/-- The weight of a state: the unit `a` at each `A`-smoothing and `a⁻¹` at each `B`-smoothing, so
-that a state with `p` of the former and `q` of the latter has weight `a ^ (p - q)`. -/
+/-- The weight of a state: the unit {lean}`a` at each $`A`-smoothing and $`a^{-1}` at each
+$`B`-smoothing, so that a state with $`p` of the former and $`q` of the latter has weight
+$`a^{p - q}`. -/
 def stateWeight (s : Fin n → Bool) (a : Rˣ) : Rˣ :=
   ∏ i, bif s i then a else a⁻¹
 
@@ -406,7 +415,7 @@ theorem stateWeight_append {m : ℕ} (s : Fin n → Bool) (t : Fin m → Bool) (
     stateWeight (Fin.append s t) a = stateWeight s a * stateWeight t a := by
   simp [stateWeight_def, Fin.prod_univ_add]
 
-/-- Negating a state inverts its weight, since it exchanges the `A`- and `B`-smoothings. -/
+/-- Negating a state inverts its weight, since it exchanges the $`A`- and $`B`-smoothings. -/
 @[simp] theorem stateWeight_not (s : Fin n → Bool) (a : Rˣ) :
     stateWeight (fun i ↦ !(s i)) a = (stateWeight s a)⁻¹ := by
   rw [stateWeight, stateWeight, ← Finset.prod_inv_distrib]
@@ -433,8 +442,8 @@ that choice. -/
       stateWeight s a * bif c then a else a⁻¹ := by
   simp [stateWeight_def, Fin.prod_univ_castSucc]
 
-/-- Extending a state by a choice at an inserted crossing `i` multiplies its weight by the weight
-of that choice. -/
+/-- Extending a state by a choice at an inserted crossing {lean}`i` multiplies its weight by the
+weight of that choice. -/
 @[simp] theorem stateWeight_insertNth (i : Fin (n + 1)) (c : Bool) (s : Fin n → Bool) (a : Rˣ) :
     stateWeight (Fin.insertNth (α := fun _ ↦ Bool) i c s) a =
       (bif c then a else a⁻¹) * stateWeight s a := by
@@ -446,10 +455,11 @@ section Bracket
 
 variable {R : Type*} [CommRing R]
 
-/-- **The Kauffman bracket** of a PD-code at a unit `a`: the sum, over all `2 ^ n` states, of the
-weight of the state times the loop value `TauCeti.TemperleyLieb.jonesDelta a` raised to one less
-than the number of circles of the smoothed diagram. This is Lickorish's normalisation
-`⟨unknot⟩ = 1`; with truncated subtraction the empty diagram also has bracket `1`. -/
+/-- *The Kauffman bracket* of a PD-code at a unit {lean}`a`: the sum, over all $`2^n` states, of the
+weight of the state times the loop value {lean}`TauCeti.TemperleyLieb.jonesDelta a` raised to one
+less than the number of circles of the smoothed diagram. This is Lickorish's normalisation
+$`\langle \text{unknot} \rangle = 1`; with truncated subtraction the empty diagram also has bracket
+$`1`. -/
 noncomputable def kauffmanBracket (D : PDCode n) (a : Rˣ) : R :=
   ∑ s : Fin n → Bool, (stateWeight s a : R) * jonesDelta a ^ (D.stateLoopCount s - 1)
 
@@ -481,9 +491,9 @@ theorem kauffmanBracket_def (D : PDCode n) (a : Rˣ) :
     (Function.Involutive.bijective fun s ↦ by funext i; simp) _ _ fun s ↦ ?_
   rw [stateLoopCount_mirror, stateWeight_inv, stateWeight_not, inv_inv, jonesDelta_inv]
 
-/-- A PD-code with no crossings and `c` crossing-free circles has Kauffman bracket `δ ^ (c - 1)`.
-This pins the normalisation of `TauCeti.PDCode.kauffmanBracket`: the unknot has bracket `1`, and
-each further circle contributes one factor of the loop value. -/
+/-- A PD-code with no crossings and $`c` crossing-free circles has Kauffman bracket
+$`\delta^{c - 1}`. This pins the normalisation of {name}`TauCeti.PDCode.kauffmanBracket`: the unknot
+has bracket $`1`, and each further circle contributes one factor of the loop value. -/
 theorem kauffmanBracket_eq_jonesDelta_pow (D : PDCode 0) (a : Rˣ) :
     D.kauffmanBracket a = jonesDelta a ^ (D.crossinglessComponentCount - 1) := by
   rw [kauffmanBracket, Fintype.sum_unique]
@@ -497,7 +507,7 @@ theorem kauffmanBracket_eq_jonesDelta_pow (D : PDCode 0) (a : Rˣ) :
   rw [kink_halfEdge] at h
   simpa using h
 
-/-- The `A`-smoothing of the kink undoes its arcs, separating the strand into two circles. -/
+/-- The $`A`-smoothing of the kink undoes its arcs, separating the strand into two circles. -/
 private theorem kink_statePerm_true : kink.statePerm (fun _ ↦ true) = 1 := by
   refine Equiv.ext fun h ↦ ?_
   obtain ⟨⟨i, slot⟩, rfl⟩ := (crossingSlotEquiv 1).surjective h
@@ -505,7 +515,7 @@ private theorem kink_statePerm_true : kink.statePerm (fun _ ↦ true) = 1 := by
   simp only [smoothingChoice, kink_overPair, Bool.cond_true, one_apply]
   exact congrArg (crossingSlotEquiv 1) (Prod.ext rfl (slotSmoothing_apply_apply true slot))
 
-/-- The `B`-smoothing of the kink leaves a single circle. -/
+/-- The $`B`-smoothing of the kink leaves a single circle. -/
 private theorem kink_statePerm_false : kink.statePerm (fun _ ↦ false) =
     (crossingSlotEquiv 1).permCongr
       (Equiv.prodCongrRight fun _ : Fin 1 ↦ slotSmoothing false * slotSmoothing true) := by
@@ -514,12 +524,12 @@ private theorem kink_statePerm_false : kink.statePerm (fun _ ↦ false) =
   rw [statePerm_apply, kink_edgePair_apply, kink_smoothingTurn]
   simp [Equiv.Perm.mul_apply]
 
-/-- **The `A`-smoothing of the kink leaves two circles.** -/
+/-- *The $`A`-smoothing of the kink leaves two circles.* -/
 theorem stateLoopCount_kink_true : kink.stateLoopCount (fun _ ↦ true) = 2 := by
   rw [stateLoopCount_def, kink_statePerm_true, orbitCount_one, kink_crossinglessComponentCount]
   simp
 
-/-- **The `B`-smoothing of the kink leaves one circle.** -/
+/-- *The $`B`-smoothing of the kink leaves one circle.* -/
 theorem stateLoopCount_kink_false : kink.stateLoopCount (fun _ ↦ false) = 1 := by
   rw [stateLoopCount_def, kink_statePerm_false, Equiv.orbitCount_permCongr,
     kink_crossinglessComponentCount]
@@ -539,9 +549,9 @@ theorem stateLoopCount_kink_false : kink.stateLoopCount (fun _ ↦ false) = 1 :=
   rw [hperm]
   omega
 
-/-- **The Kauffman bracket of the kink is `-a ^ 3`**, that is, `-a ^ 3` times that of the unknot.
-The two smoothings of the single crossing contribute `a * δ` and `a⁻¹`, and the loop value
-collapses their sum to `-a ^ 3`: this is the framing factor by which the bracket fails to be
+/-- *The Kauffman bracket of the kink is $`-a^3`*, that is, $`-a^3` times that of the unknot. The
+two smoothings of the single crossing contribute $`a \cdot \delta` and $`a^{-1}`, and the loop value
+collapses their sum to $`-a^3`: this is the framing factor by which the bracket fails to be
 invariant under the first Reidemeister move. -/
 theorem kauffmanBracket_kink (a : Rˣ) :
     kink.kauffmanBracket a = -((a : R) ^ 3) := by

@@ -12,51 +12,61 @@ public import TauCeti.Algebra.Homology.LinearHomComplex.Single
 public import TauCeti.KnotTheory.Khovanov.Homology
 public import TauCeti.KnotTheory.Khovanov.Mirror
 import Mathlib.Algebra.Category.ModuleCat.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality of Khovanov homology under mirroring
 
-The normalized Khovanov complex of the mirror `D.mirror` of a planar oriented code `D` in quantum
-degree `j` is the dual `Hom(C(D)_{-j}, R)` of the Khovanov complex of `D` in quantum degree `-j`
-(`TauCeti.OrientedPDCode.khovanovComplexMirrorIso`). The universal coefficient sequence of a dual
-complex (`TauCeti.Algebra.Homology.LinearHomComplex.Single`) turns this into statements about
+The normalized Khovanov complex of the mirror $`\operatorname{mirror}(D)` of a planar oriented code
+$`D` in quantum degree $`j` is the dual $`\operatorname{Hom}(C(D)_{-j}, R)` of the Khovanov complex
+of $`D` in quantum degree $`-j` ({name}`TauCeti.OrientedPDCode.khovanovComplexMirrorIso`). The
+universal coefficient sequence of a dual complex
+({module}`TauCeti.Algebra.Homology.LinearHomComplex.Single`) turns this into statements about
 Khovanov homology. The Kronecker map
 
-`Khⁱʲ(D.mirror; R) →ₗ[R] (Kh^{-i,-j}(D; R) ⟶ R)`
+from $`\operatorname{Kh}^{i,j}(\operatorname{mirror}(D); R)` to
+$`\operatorname{Hom}(\operatorname{Kh}^{-i,-j}(D; R), R)`, which is $`R`-linear,
 
-evaluates a class of the mirror on classes of `D` through the Frobenius pairing of complementary
-states (`TauCeti.OrientedPDCode.khovanovHomologyMirrorKronecker`).
+evaluates a class of the mirror on classes of $`D` through the Frobenius pairing of complementary
+states ({forward}`TauCeti.OrientedPDCode.khovanovHomologyMirrorKronecker`).
 
 * Over a self-injective coefficient ring, for instance a field, it is an isomorphism:
-  `Khⁱʲ(D.mirror; R)` is the dual of `Kh^{-i,-j}(D; R)`
-  (`TauCeti.OrientedPDCode.khovanovHomologyMirrorEquivDual`).
-* Over a hereditary coefficient ring, for instance `ℤ`, it is surjective with kernel
-  `Ext¹(Kh^{1-i,-j}(D; R), R)`: the sequence
+  $`\operatorname{Kh}^{i,j}(\operatorname{mirror}(D); R)` is the dual of
+  $`\operatorname{Kh}^{-i,-j}(D; R)`
+  ({forward}`TauCeti.OrientedPDCode.khovanovHomologyMirrorEquivDual`).
+* Over a hereditary coefficient ring, for instance $`\mathbb{Z}`, it is surjective with kernel
+  $`\operatorname{Ext}^1(\operatorname{Kh}^{1-i,-j}(D; R), R)`: the sequence
 
-  `0 ⟶ Ext¹(Kh^{1-i,-j}(D; R), R) ⟶ Khⁱʲ(D.mirror; R) ⟶ Hom(Kh^{-i,-j}(D; R), R) ⟶ 0`
+  $`0 \to \operatorname{Ext}^1(\operatorname{Kh}^{1-i,-j}(D; R), R) \to \operatorname{Kh}^{i,j}(\operatorname{mirror}(D); R) \to \operatorname{Hom}(\operatorname{Kh}^{-i,-j}(D; R), R) \to 0`
 
-  is exact. Over `ℤ`, the quotient `Hom(Kh^{-i,-j}(D), ℤ)` of `Khⁱʲ(D.mirror)` only sees the
-  free part of `Kh^{-i,-j}(D)`, while the submodule `Ext¹(Kh^{1-i,-j}(D), ℤ)` only sees the
-  torsion of `Kh^{1-i,-j}(D)`, which is one cochain degree higher.
+  is exact. Over $`\mathbb{Z}`, the quotient
+  $`\operatorname{Hom}(\operatorname{Kh}^{-i,-j}(D), \mathbb{Z})` of
+  $`\operatorname{Kh}^{i,j}(\operatorname{mirror}(D))` only sees the free part of
+  $`\operatorname{Kh}^{-i,-j}(D)`, while the submodule
+  $`\operatorname{Ext}^1(\operatorname{Kh}^{1-i,-j}(D), \mathbb{Z})` only sees the torsion of
+  $`\operatorname{Kh}^{1-i,-j}(D)`, which is one cochain degree higher.
 
 ## Main definitions and results
 
-* `TauCeti.OrientedPDCode.khovanovHomologyMirrorKronecker`: the Kronecker map of the mirror,
-  characterized by `TauCeti.OrientedPDCode.homologyπ_khovanovHomologyMirrorKronecker`.
-* `TauCeti.OrientedPDCode.khovanovHomologyMirrorKronecker_bijective` and
-  `TauCeti.OrientedPDCode.khovanovHomologyMirrorEquivDual`: duality over a self-injective ring.
-* `TauCeti.OrientedPDCode.khovanovHomologyMirrorExtToHomology`, characterized by
-  `TauCeti.OrientedPDCode.khovanovHomologyMirrorExtToHomology_extClass_comp_mk₀`,
-  `TauCeti.OrientedPDCode.khovanovHomologyMirrorExtToHomology_injective`,
-  `TauCeti.OrientedPDCode.exact_khovanovHomologyMirrorExtToHomology_khovanovHomologyMirrorKronecker`
-  and
-  `TauCeti.OrientedPDCode.khovanovHomologyMirrorKronecker_surjective`: the short exact sequence over
-  a hereditary ring.
+* {forward}`TauCeti.OrientedPDCode.khovanovHomologyMirrorKronecker`: the Kronecker map of the
+  mirror, characterized by
+  {forward}`TauCeti.OrientedPDCode.homologyπ_khovanovHomologyMirrorKronecker`.
+* {forward}`TauCeti.OrientedPDCode.khovanovHomologyMirrorKronecker_bijective` and
+  {forward}`TauCeti.OrientedPDCode.khovanovHomologyMirrorEquivDual`: duality over a self-injective
+  ring.
+* {forward}`TauCeti.OrientedPDCode.khovanovHomologyMirrorExtToHomology`, characterized by
+  {forward}`TauCeti.OrientedPDCode.khovanovHomologyMirrorExtToHomology_extClass_comp_mk₀`,
+  {forward}`TauCeti.OrientedPDCode.khovanovHomologyMirrorExtToHomology_injective`,
+  {forward}`TauCeti.OrientedPDCode.exact_khovanovHomologyMirrorExtToHomology_khovanovHomologyMirrorKronecker`
+  and {forward}`TauCeti.OrientedPDCode.khovanovHomologyMirrorKronecker_surjective`: the short exact
+  sequence over a hereditary ring.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §7.3.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §7.3.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §3.
 -/
 
@@ -73,30 +83,31 @@ universe u
 variable {n : ℕ} (D : OrientedPDCode n) (hD : D.toPDCode.IsPlanar)
   (hD' : D.mirror.toPDCode.IsPlanar) (R : Type u) [CommRing R]
 
-/-- Khovanov homology of the mirror is the cohomology of the dual of the Khovanov complex of `D`,
-through `TauCeti.OrientedPDCode.khovanovComplexMirrorIso`. -/
+/-- Khovanov homology of the mirror is the cohomology of the dual of the Khovanov complex of
+{lean}`D`, through {name}`TauCeti.OrientedPDCode.khovanovComplexMirrorIso`. -/
 private def mirrorHomologyEquiv (i j : ℤ) :
     D.mirror.khovanovHomology hD' R i j ≃ₗ[R]
       (linearHomComplex R (D.khovanovComplex hD R (-j))
         ((singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R))).homology i :=
   ((homologyFunctor _ _ i).mapIso (D.khovanovComplexMirrorIso hD R j hD')).toLinearEquiv
 
-/-- **The Kronecker map of the mirror**: Khovanov homology of the mirror `D.mirror` in bidegree
-`(i, j)` maps to the linear forms on Khovanov homology of `D` in bidegree `(-i, -j)`. A cocycle
-of the mirror complex is identified with a cocycle of the dual complex `Hom(C(D)_{-j}, R)` by
-`TauCeti.OrientedPDCode.khovanovComplexMirrorIso`, which is a linear form on `C(D)^{-i}_{-j}`
-vanishing on coboundaries; its restriction to cocycles descends to homology
-(`TauCeti.OrientedPDCode.homologyπ_khovanovHomologyMirrorKronecker`). -/
+/-- *The Kronecker map of the mirror*: Khovanov homology of the mirror {lean}`D.mirror` in bidegree
+$`(i, j)` maps to the linear forms on Khovanov homology of {lean}`D` in bidegree $`(-i, -j)`. A
+cocycle of the mirror complex is identified with a cocycle of the dual complex
+$`\operatorname{Hom}(C(D)_{-j}, R)` by {name}`TauCeti.OrientedPDCode.khovanovComplexMirrorIso`,
+which is a linear form on $`C(D)^{-i}_{-j}` vanishing on coboundaries; its restriction to cocycles
+descends to homology ({forward}`TauCeti.OrientedPDCode.homologyπ_khovanovHomologyMirrorKronecker`).
+-/
 def khovanovHomologyMirrorKronecker (i j : ℤ) :
     D.mirror.khovanovHomology hD' R i j →ₗ[R]
       (D.khovanovHomology hD R (-i) (-j) ⟶ ModuleCat.of R R) :=
   linearHomComplexSingleKronecker R _ _ i ∘ₗ (mirrorHomologyEquiv D hD hD' R i j).toLinearMap
 
-/-- **The Kronecker map of the mirror on classes**: the class of a cocycle `z` of the mirror
-complex evaluates on the class of a cocycle of `D` of degree `-i` as the linear form
-`C(D)^{-i}_{-j} ⟶ R` underlying the image of `z` under the mirror isomorphism, which
-`TauCeti.OrientedPDCode.khovanovComplexMirrorIso_hom_f_apply` computes by the Frobenius pairing of
-complementary states. -/
+/-- *The Kronecker map of the mirror on classes*: the class of a cocycle {lean}`z` of the mirror
+complex evaluates on the class of a cocycle of {lean}`D` of degree $`-i` as the linear form
+$`C(D)^{-i}_{-j} \longrightarrow R` underlying the image of {lean}`z` under the mirror isomorphism,
+which {name}`TauCeti.OrientedPDCode.khovanovComplexMirrorIso_hom_f_apply` computes by the Frobenius
+pairing of complementary states. -/
 @[reassoc (attr := simp)]
 lemma homologyπ_khovanovHomologyMirrorKronecker (i j : ℤ)
     (z : (D.mirror.khovanovComplex hD' R j).cycles i) :
@@ -114,25 +125,27 @@ section Injective
 
 variable [Module.Injective R R]
 
-/-- **Duality of Khovanov homology under mirroring** over a self-injective coefficient ring, for
-instance a field: the Kronecker map `Khⁱʲ(D.mirror; R) →ₗ[R] (Kh^{-i,-j}(D; R) ⟶ R)` is
-bijective. -/
+/-- *Duality of Khovanov homology under mirroring* over a self-injective coefficient ring, for
+instance a field: the $`R`-linear Kronecker map
+$`\mathrm{Kh}^{i,j}(D^{\mathrm{mirror}}; R) \to_{R} \operatorname{Hom}_R(\mathrm{Kh}^{-i,-j}(D; R), R)`
+is bijective. -/
 theorem khovanovHomologyMirrorKronecker_bijective (i j : ℤ) :
     Function.Bijective (D.khovanovHomologyMirrorKronecker hD hD' R i j) := by
   have := Module.injective_object_of_injective_module R R
   rw [khovanovHomologyMirrorKronecker, LinearMap.coe_comp]
   exact (linearHomComplexSingleKronecker_bijective _ _ i).comp (LinearEquiv.bijective _)
 
-/-- **Khovanov homology of the mirror is the dual of Khovanov homology** over a self-injective
-coefficient ring `R`, for instance a field (`Module.injective_of_isSemisimpleRing`):
-`Khⁱʲ(D.mirror; R) ≃ₗ[R] Hom(Kh^{-i,-j}(D; R), R)`, given by the Kronecker map
-`TauCeti.OrientedPDCode.khovanovHomologyMirrorKronecker`. -/
+/-- *Khovanov homology of the mirror is the dual of Khovanov homology* over a self-injective
+coefficient ring {lean}`R`, for instance a field ({name}`Module.injective_of_isSemisimpleRing`):
+$`\operatorname{Kh}^{i,j}(\operatorname{mirror}(D); R) \simeq_{R} \operatorname{Hom}(\operatorname{Kh}^{-i,-j}(D; R), R)`
+(an $`R`-linear isomorphism), given by the Kronecker map
+{name}`TauCeti.OrientedPDCode.khovanovHomologyMirrorKronecker`. -/
 def khovanovHomologyMirrorEquivDual (i j : ℤ) :
     D.mirror.khovanovHomology hD' R i j ≃ₗ[R] Module.Dual R (D.khovanovHomology hD R (-i) (-j)) :=
   (LinearEquiv.ofBijective _ (D.khovanovHomologyMirrorKronecker_bijective hD hD' R i j)).trans
     ModuleCat.homLinearEquiv
 
-/-- The duality `TauCeti.OrientedPDCode.khovanovHomologyMirrorEquivDual` is the Kronecker map,
+/-- The duality {name}`TauCeti.OrientedPDCode.khovanovHomologyMirrorEquivDual` is the Kronecker map,
 read as a linear form. -/
 @[simp]
 lemma khovanovHomologyMirrorEquivDual_apply (i j : ℤ) (x : D.mirror.khovanovHomology hD' R i j) :
@@ -146,22 +159,25 @@ section Hereditary
 
 variable [∀ V : ModuleCat.{u} R, HasProjectiveDimensionLE V 1]
 
-/-- **The `Ext` term of the mirror duality sequence** over a hereditary coefficient ring `R`, for
-instance `ℤ` or any principal ideal domain: the `R`-linear map
-`Ext¹(Kh^{1-i,-j}(D; R), R) →ₗ[R] Khⁱʲ(D.mirror; R)`. It is the `Ext¹` term of the universal
-coefficient sequence of the dual complex (`CochainComplex.linearHomComplexSingleExtToHomology`)
-transported along the mirror isomorphism `TauCeti.OrientedPDCode.khovanovComplexMirrorIso`. -/
+/-- *The $`\operatorname{Ext}` term of the mirror duality sequence* over a hereditary coefficient
+ring {lean}`R`, for instance $`\mathbb{Z}` or any principal ideal domain: the {lean}`R`-linear map
+from $`\operatorname{Ext}^1(\operatorname{Kh}^{1-i,-j}(D; R), R)` to
+$`\operatorname{Kh}^{i,j}(\operatorname{mirror}(D); R)`. It is the $`\operatorname{Ext}^1` term of
+the universal coefficient sequence of the dual complex
+({name}`CochainComplex.linearHomComplexSingleExtToHomology`) transported along the mirror
+isomorphism {name}`TauCeti.OrientedPDCode.khovanovComplexMirrorIso`. -/
 def khovanovHomologyMirrorExtToHomology (i j : ℤ) :
     Ext.{u} (D.khovanovHomology hD R (1 - i) (-j)) (ModuleCat.of R R) 1 →ₗ[R]
       D.mirror.khovanovHomology hD' R i j :=
   (mirrorHomologyEquiv D hD hD' R i j).symm.toLinearMap ∘ₗ
     linearHomComplexSingleExtToHomology R _ _ i
 
-/-- **The characterization of `TauCeti.OrientedPDCode.khovanovHomologyMirrorExtToHomology`**: the
-class in `Ext¹(Kh^{1-i,-j}(D; R), R)` of a linear form `β` on the coboundaries of `C(D)_{-j}` in
-cochain degree `1 - i` goes to the class of a cocycle `z` of the mirror complex whose linear form
-on `C(D)^{-i}_{-j}`, under the mirror isomorphism
-`TauCeti.OrientedPDCode.khovanovComplexMirrorIso`, is the differential followed by `β`. -/
+/-- *The characterization of {name}`TauCeti.OrientedPDCode.khovanovHomologyMirrorExtToHomology`*:
+the class in $`\operatorname{Ext}^1(\operatorname{Kh}^{1-i,-j}(D; R), R)` of a linear form {lean}`β`
+on the coboundaries of $`C(D)_{-j}` in cochain degree $`1 - i` goes to the class of a cocycle
+{lean}`z` of the mirror complex whose linear form on $`C(D)^{-i}_{-j}`, under the mirror isomorphism
+{name}`TauCeti.OrientedPDCode.khovanovComplexMirrorIso`, is the differential followed by {lean}`β`.
+-/
 lemma khovanovHomologyMirrorExtToHomology_extClass_comp_mk₀ (i j : ℤ)
     (β : kernel ((D.khovanovComplex hD R (-j)).homologyπ (1 - i)) ⟶ ModuleCat.of R R)
     (z : (D.mirror.khovanovComplex hD' R j).cycles i)
@@ -179,16 +195,18 @@ lemma khovanovHomologyMirrorExtToHomology_extClass_comp_mk₀ (i j : ℤ)
       (moduleCat_homologyMap_homologyπ _ i z).symm)
   rw [moduleCat_iCycles_cyclesMap_apply, hz]
 
-/-- **Injectivity in the mirror duality sequence**: over a hereditary coefficient ring the map
-`Ext¹(Kh^{1-i,-j}(D; R), R) →ₗ[R] Khⁱʲ(D.mirror; R)` is injective. -/
+/-- *Injectivity in the mirror duality sequence*: over a hereditary coefficient ring the map from
+$`\operatorname{Ext}^1(\operatorname{Kh}^{1-i,-j}(D; R), R)` to
+$`\operatorname{Kh}^{i,j}(\operatorname{mirror}(D); R)` is injective. -/
 theorem khovanovHomologyMirrorExtToHomology_injective (i j : ℤ) :
     Function.Injective (D.khovanovHomologyMirrorExtToHomology hD hD' R i j) := by
   rw [khovanovHomologyMirrorExtToHomology, LinearMap.coe_comp]
   exact (LinearEquiv.injective _).comp (linearHomComplexSingleExtToHomology_injective _ _ i)
 
-/-- **Exactness in the middle of the mirror duality sequence**: over a hereditary coefficient
-ring, a class in `Khⁱʲ(D.mirror; R)` evaluates to zero on `Kh^{-i,-j}(D; R)` exactly when it comes
-from `Ext¹(Kh^{1-i,-j}(D; R), R)`. -/
+/-- *Exactness in the middle of the mirror duality sequence*: over a hereditary coefficient ring, a
+class in $`\operatorname{Kh}^{i,j}(\operatorname{mirror}(D); R)` evaluates to zero on
+$`\operatorname{Kh}^{-i,-j}(D; R)` exactly when it comes from
+$`\operatorname{Ext}^1(\operatorname{Kh}^{1-i,-j}(D; R), R)`. -/
 theorem exact_khovanovHomologyMirrorExtToHomology_khovanovHomologyMirrorKronecker (i j : ℤ) :
     Function.Exact (D.khovanovHomologyMirrorExtToHomology hD hD' R i j)
       (D.khovanovHomologyMirrorKronecker hD hD' R i j) := by
@@ -196,8 +214,9 @@ theorem exact_khovanovHomologyMirrorExtToHomology_khovanovHomologyMirrorKronecke
     LinearEquiv.conj_symm_exact_iff_exact]
   exact exact_linearHomComplexSingleExtToHomology_linearHomComplexSingleKronecker _ _ i
 
-/-- **Surjectivity in the mirror duality sequence**: over a hereditary coefficient ring every
-linear form on `Kh^{-i,-j}(D; R)` is the evaluation of a class of `Khⁱʲ(D.mirror; R)`. -/
+/-- *Surjectivity in the mirror duality sequence*: over a hereditary coefficient ring every linear
+form on $`\operatorname{Kh}^{-i,-j}(D; R)` is the evaluation of a class of
+$`\operatorname{Kh}^{i,j}(\operatorname{mirror}(D); R)`. -/
 theorem khovanovHomologyMirrorKronecker_surjective (i j : ℤ) :
     Function.Surjective (D.khovanovHomologyMirrorKronecker hD hD' R i j) := by
   rw [khovanovHomologyMirrorKronecker, LinearMap.coe_comp]

@@ -9,26 +9,29 @@ public import Mathlib.LinearAlgebra.AffineSpace.Independent
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine independence of small and coned families, and affine interpolation
 
 ## Main results
 
-* `TauCeti.affineIndependent_iff_linearIndependent_vsub_vsub`: three points of an affine space
-  are affinely independent iff the two vectors from the middle point to the outer points are
+* {forward}`TauCeti.affineIndependent_iff_linearIndependent_vsub_vsub`: three points of an affine
+  space are affinely independent iff the two vectors from the middle point to the outer points are
   linearly independent.
-* `TauCeti.affineIndependent_fin_cons`: adding a point in front of a family keeps it affinely
-  independent exactly when the point lies outside the affine span of the family. This is the
-  affine form of Mathlib's `linearIndependent_fin_cons`; it shows that the cone on a simplex
-  with an apex outside its affine span is again a simplex.
-* `AffineIndependent.exists_affineMap_apply_eq`: arbitrary values at the points of an affinely
-  independent family extend to an affine map.
-* `TauCeti.affineIndependent_iff_forall_exists_affineMap`: a family is affinely independent
+* {forward}`TauCeti.affineIndependent_fin_cons`: adding a point in front of a family keeps it
+  affinely independent exactly when the point lies outside the affine span of the family. This is
+  the affine form of Mathlib's {name}`linearIndependent_finCons`; it shows that the cone on a
+  simplex with an apex outside its affine span is again a simplex.
+* {forward}`AffineIndependent.exists_affineMap_apply_eq`: arbitrary values at the points of an
+  affinely independent family extend to an affine map.
+* {forward}`TauCeti.affineIndependent_iff_forall_exists_affineMap`: a family is affinely independent
   exactly when arbitrary scalar values at its points extend to an affine function.
-* `TauCeti.affineInterpolationSubmodule k F s`: the functions that agree on `s` with an affine map.
-  For scalar functions it is everything exactly when `s` is affinely independent
-  (`TauCeti.affineInterpolationSubmodule_eq_top_iff`).
+* {forward}`TauCeti.affineInterpolationSubmodule` applied to $`k`, $`F` and $`s`: the functions that
+  agree on $`s` with an affine map. For scalar functions it is everything exactly when $`s` is
+  affinely independent ({forward}`TauCeti.affineInterpolationSubmodule_eq_top_iff`).
 -/
 
 public section
@@ -74,9 +77,10 @@ theorem affineIndependent_fin_cons {n : ℕ} {q : P} {p : Fin n → P} :
   have h0 := h.notMem_affineSpan_sdiff 0 Set.univ
   rwa [← Set.compl_eq_univ_sdiff, Set.compl_singleton_eq, himg, Fin.cons_zero] at h0
 
-/-- Arbitrary values at the points of an affinely independent family extend to an affine map of
-the ambient space. For a continuous extension see
-`AffineIndependent.exists_continuousAffineMap_eqOn`. -/
+/-- Arbitrary values at the points of an affinely independent family extend to an affine map of the
+ambient space. For a continuous extension see
+{name (scope := "TauCeti.Analysis.Normed.Affine.Interpolation")}`AffineIndependent.exists_continuousAffineMap_eqOn`.
+-/
 theorem _root_.AffineIndependent.exists_affineMap_apply_eq {ι F : Type*} [AddCommGroup F]
     [Module k F] {p : ι → P} (hp : AffineIndependent k p) (f : ι → F) :
     ∃ A : P →ᵃ[k] F, ∀ i, A (p i) = f i := by
@@ -113,23 +117,23 @@ section InterpolationSubmodule
 
 variable {V P : Type*} [AddCommGroup V] [AddTorsor V P]
 
-/-- The functions `P → F` that agree on the set `s` with an affine map, as a submodule of all
-functions: those whose restriction to `s` is the restriction of an affine map. -/
+/-- The functions $`P \to F` that agree on the set {lean}`s` with an affine map, as a submodule of
+all functions: those whose restriction to {lean}`s` is the restriction of an affine map. -/
 def affineInterpolationSubmodule (k F : Type*) [CommRing k] [Module k V] [AddCommGroup F]
     [Module k F] (s : Set P) : Submodule k (P → F) :=
   (LinearMap.funLeft k F ((↑) : s → P) ∘ₗ FunLike.coeLinearMap k (P →ᵃ[k] F)).range.comap
     (LinearMap.funLeft k F ((↑) : s → P))
 
-/-- Membership in `affineInterpolationSubmodule`: some affine map agrees with the function on
-`s`. -/
+/-- Membership in {name}`affineInterpolationSubmodule`: some affine map agrees with the function on
+{lean}`s`. -/
 @[simp]
 theorem mem_affineInterpolationSubmodule {k F : Type*} [CommRing k] [Module k V]
     [AddCommGroup F] [Module k F] {s : Set P} {f : P → F} :
     f ∈ affineInterpolationSubmodule k F s ↔ ∃ g : P →ᵃ[k] F, Set.EqOn g f s := by
   simp [affineInterpolationSubmodule, funext_iff, LinearMap.funLeft_apply, Set.EqOn]
 
-/-- Every scalar function agrees on `s` with an affine function exactly when `s` is affinely
-independent. -/
+/-- Every scalar function agrees on {lean}`s` with an affine function exactly when {lean}`s` is
+affinely independent. -/
 @[simp]
 theorem affineInterpolationSubmodule_eq_top_iff {k : Type*} [Field k] [Module k V] {s : Set P} :
     affineInterpolationSubmodule k k s = ⊤ ↔ AffineIndependent k ((↑) : s → P) := by

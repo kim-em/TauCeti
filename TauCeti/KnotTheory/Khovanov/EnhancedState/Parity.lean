@@ -7,34 +7,40 @@ module
 
 public import TauCeti.KnotTheory.Khovanov.EnhancedState.Basic
 import TauCeti.KnotTheory.PDCode.ResolvedCircle.Planar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Component parity of enhanced-state quantum degrees
 
-For an oriented planar diagram with `c` link components, every enhanced state has quantum
-degree congruent to `c` modulo two. Consequently the coefficients of `enhancedStateSum` vanish in
-quantum degrees of the opposite parity.
+For an oriented planar diagram with $`c` link components, every enhanced state has quantum degree
+congruent to $`c` modulo two. Consequently the coefficients of
+{forward_lean (ns := TauCeti.OrientedPDCode)}`enhancedStateSum` vanish in quantum degrees of the
+opposite parity.
 
 The planar normalization-sign parity
-`TauCeti.OrientedPDCode.card_false_add_negativeCrossingCount_add_stateLoopCount_mod_two`
-gives `(|S(s)| + n₋ + k(s)) % 2 = (n + c) % 2`. Together with `n = n₊ + n₋`, this implies
-`(stateQuantumShift s + k(s)) % 2 = c % 2`. Labelling a circle by `X` instead of `1` changes the
-degree by two. Crossing-free circles are counted throughout, including for the empty diagram.
+{name}`TauCeti.OrientedPDCode.card_false_add_negativeCrossingCount_add_stateLoopCount_mod_two` gives
+$`(|S(s)| + n_- + k(s)) \bmod 2 = (n + c) \bmod 2`. Together with $`n = n_+ + n_-`, this implies
+$`(\operatorname{stateQuantumShift}(s) + k(s)) \bmod 2 = c \bmod 2`. Labelling a circle by $`X`
+instead of $`1` changes the degree by two. Crossing-free circles are counted throughout, including
+for the empty diagram.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.stateQuantumShift_add_stateLoopCount_mod_two`: the normalized quantum
-  shift plus the number of resolution circles has the parity of `D.componentCount`.
-* `TauCeti.OrientedPDCode.enhancedQuantumDegree_mod_two`: every enhanced state of a planar
-  diagram has quantum degree congruent modulo two to `D.componentCount`.
-* `TauCeti.OrientedPDCode.coeff_enhancedStateSum_eq_zero_of_mod_two_ne`: every coefficient of
-  `D.enhancedStateSum` in a quantum degree of the opposite parity vanishes.
+* {forward}`TauCeti.OrientedPDCode.stateQuantumShift_add_stateLoopCount_mod_two`: the normalized
+  quantum shift plus the number of resolution circles has the parity of
+  $`\operatorname{componentCount}(D)`.
+* {forward}`TauCeti.OrientedPDCode.enhancedQuantumDegree_mod_two`: every enhanced state of a planar
+  diagram has quantum degree congruent modulo two to {name}`TauCeti.PDCode.componentCount` of $`D`.
+* {forward}`TauCeti.OrientedPDCode.coeff_enhancedStateSum_eq_zero_of_mod_two_ne`: every coefficient
+  of $`\operatorname{enhancedStateSum}(D)` in a quantum degree of the opposite parity vanishes.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000),
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000),
   §§2–3 (enhanced states and their grading).
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §2 (the parity of the quantum grading).
 -/
 
@@ -66,8 +72,8 @@ theorem enhancedQuantumDegree_mod_two (hD : D.toPDCode.IsPlanar)
     PDCode.card_resolvedCircle]
   omega
 
-/-- Every coefficient of `D.enhancedStateSum` in a quantum degree whose parity differs from
-`D.componentCount` vanishes. -/
+/-- Every coefficient of {lean}`D.enhancedStateSum` in a quantum degree whose parity differs from
+{lean}`D.componentCount` vanishes. -/
 theorem coeff_enhancedStateSum_eq_zero_of_mod_two_ne (hD : D.toPDCode.IsPlanar) {j : ℤ}
     (hj : j % 2 ≠ (D.componentCount : ℤ) % 2) :
     D.enhancedStateSum.coeff j = 0 := by

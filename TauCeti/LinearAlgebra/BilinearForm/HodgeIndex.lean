@@ -9,49 +9,58 @@ public import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 import TauCeti.LinearAlgebra.BilinearForm.PosSemidef
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric forms that are negative semidefinite on a hyperplane
 
-Let `B` be a symmetric bilinear form on a module `M` over a linearly ordered commutative ring.
-This file studies the condition that `B` is negative semidefinite on the orthogonal complement
-`h^⊥ = {d | B d h = 0}` of a vector `h`. It is the shape of the Hodge index theorem for the
-intersection form on the Picard group of a projective surface, where `h` is a divisor class of
+Let $`B` be a symmetric bilinear form on a module $`M` over a linearly ordered commutative ring.
+This file studies the condition that $`B` is negative semidefinite on the orthogonal complement
+$`h^\perp = \{d \mid B(d, h) = 0\}` of a vector $`h`. It is the shape of the Hodge index theorem for
+the intersection form on the Picard group of a projective surface, where $`h` is a divisor class of
 positive square, for instance an ample one. The facts below are the lattice-theoretic half of that
 theorem:
 
-* negativity on one hyperplane propagates: if `B` is negative semidefinite on `a^⊥` for one vector
-  `a`, then it is negative semidefinite on `h^⊥` for every `h` with `B h h > 0`
-  (`LinearMap.BilinForm.apply_self_nonpos_of_apply_eq_zero`). For a surface this deduces the
-  Hodge index theorem for every class of positive square from the theorem for one ample class;
-* on such a hyperplane the Cauchy–Schwarz inequality of the semidefinite form `-B` holds,
-  `B x y ^ 2 ≤ B x x * B y y` (`LinearMap.BilinForm.apply_sq_le_of_apply_eq_zero`); this is the
-  inequality behind the Castelnuovo–Severi bound and Weil's bound for curves over finite fields;
-* when `B h h ≠ 0`, a vector of `h^⊥` with `B d d = 0` lies in the radical of `B`
-  (`LinearMap.BilinForm.apply_eq_zero_of_apply_self_eq_zero`); for a surface this is the equality
-  case of the Hodge index theorem: a class orthogonal to `h` with zero square is numerically
-  trivial;
-* the Hodge inequality `B h h * B d d ≤ B h d ^ 2` for `B h h ≥ 0`, a reversed Cauchy–Schwarz
-  inequality (`LinearMap.BilinForm.apply_mul_apply_le_sq`), and its converse: for `B a a > 0`,
-  negativity on `a^⊥` is equivalent to the Hodge inequality for all pairs
-  (`LinearMap.BilinForm.forall_apply_self_nonpos_iff`);
-* when `B h h > 0`, two vectors of nonnegative square that pair nonnegatively with `h` pair
-  nonnegatively with each other (`LinearMap.BilinForm.apply_nonneg_of_apply_self_nonneg`): the
-  closure of the component of the positive cone containing `h` pairs nonnegatively with itself.
+* negativity on one hyperplane propagates: if $`B` is negative semidefinite on $`a^\perp` for one
+  vector $`a`, then it is negative semidefinite on $`h^\perp` for every $`h` with $`B(h, h) > 0`
+  ({forward}`LinearMap.BilinForm.apply_self_nonpos_of_apply_eq_zero`). For a surface this deduces
+  the Hodge index theorem for every class of positive square from the theorem for one ample class;
+* on such a hyperplane the Cauchy–Schwarz inequality of the semidefinite form $`-B` holds,
+  $`B(x, y)^2 \le B(x, x) \cdot B(y, y)`
+  ({forward}`LinearMap.BilinForm.apply_sq_le_of_apply_eq_zero`); this is the inequality behind the
+  Castelnuovo–Severi bound and Weil's bound for curves over finite fields;
+* when $`B h h \ne 0`, a vector of $`h^\perp` with $`B(d, d) = 0` lies in the radical of $`B`
+  ({forward}`LinearMap.BilinForm.apply_eq_zero_of_apply_self_eq_zero`); for a surface this is the
+  equality case of the Hodge index theorem: a class orthogonal to $`h` with zero square is
+  numerically trivial;
+* the Hodge inequality $`B(h, h) \cdot B(d, d) \le B(h, d)^2` for $`B h h \ge 0`, a reversed
+  Cauchy–Schwarz inequality ({forward}`LinearMap.BilinForm.apply_mul_apply_le_sq`), and its
+  converse: for $`B(a, a) > 0`, negativity on $`a^\perp` is equivalent to the Hodge inequality for
+  all pairs ({forward}`LinearMap.BilinForm.forall_apply_self_nonpos_iff`);
+* when $`B(h, h) > 0`, two vectors of nonnegative square that pair nonnegatively with $`h` pair
+  nonnegatively with each other ({forward}`LinearMap.BilinForm.apply_nonneg_of_apply_self_nonneg`):
+  the closure of the component of the positive cone containing $`h` pairs nonnegatively with itself.
 
-Nothing here assumes that `B` is nondegenerate or that `M` is finite free: the intersection form on
-a Picard group is degenerate in general and the Picard group may have torsion. For a nondegenerate
-form on a finite-dimensional real space, the condition at some `h` with `B h h > 0` says that `-B`
-is Lorentzian (`LinearMap.BilinForm.IsLorentzian`).
+Nothing here assumes that $`B` is nondegenerate or that $`M` is finite free: the intersection form
+on a Picard group is degenerate in general and the Picard group may have torsion. For a
+nondegenerate form on a finite-dimensional real space, the condition at some $`h` with
+$`B(h, h) > 0` says that $`-B` is Lorentzian
+({name (scope := "TauCeti.LinearAlgebra.BilinearForm.Lorentzian.Basic")}`LinearMap.BilinForm.IsLorentzian`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Springer, 1977, Chapter V, Theorem 1.9, Remark 1.9.1 and
+* R. Hartshorne, _Algebraic Geometry_, Springer, 1977, Chapter V, Theorem 1.9, Remark 1.9.1 and
   Exercise 1.9.
 * The nonnegative pairing on the closed positive cone is the hyperplane form, over an ordered ring
-  and without nondegeneracy, of `polar_nonneg_of_mem_closure_connectedComponentIn_pos` in
-  [QPainleve's positive cone file](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/Topology/Algebra/QuadraticForm/PositiveCone.lean)
+  and without nondegeneracy, of
+  [polar\_nonneg\_of\_mem\_closure\_connectedComponentIn\_pos][QPainleve-121] in
+  [QPainleve's positive cone
+  file](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/Topology/Algebra/QuadraticForm/PositiveCone.lean)
   (Apache-2.0), stated there for nondegenerate real quadratic forms of positive index one.
+
+[QPainleve-121]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/Topology/Algebra/QuadraticForm/PositiveCone.lean#L121
 -/
 
 public section
@@ -61,9 +70,9 @@ namespace LinearMap.BilinForm
 variable {R M : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M]
   [Module R M] {B : LinearMap.BilinForm R M}
 
-/-- **Cauchy–Schwarz on a negative hyperplane.** If a symmetric form `B` is negative semidefinite
-on `h^⊥ = {d | B d h = 0}`, then any two vectors `x`, `y` of `h^⊥` satisfy
-`B x y ^ 2 ≤ B x x * B y y`. -/
+/-- *Cauchy–Schwarz on a negative hyperplane.* If a symmetric form {lean}`B` is negative
+semidefinite on $`h^\perp = \{d \mid B(d, h) = 0\}`, then any two vectors {lean}`x`, {lean}`y` of
+$`h^\perp` satisfy {lean}`B x y ^ 2 ≤ B x x * B y y`. -/
 theorem apply_sq_le_of_apply_eq_zero (hB : B.IsSymm) {h : M}
     (hneg : ∀ d, B d h = 0 → B d d ≤ 0) {x y : M} (hx : B x h = 0) (hy : B y h = 0) :
     B x y ^ 2 ≤ B x x * B y y := by
@@ -76,9 +85,10 @@ theorem apply_sq_le_of_apply_eq_zero (hB : B.IsSymm) {h : M}
     ⟨y, LinearMap.mem_ker.mpr hy⟩
   simpa using h
 
-/-- **Isotropic vectors of a negative hyperplane are in the radical.** Let `B` be symmetric and
-negative semidefinite on `h^⊥ = {d | B d h = 0}`, where `B h h ≠ 0`. A vector `d` of `h^⊥` with
-`B d d = 0` then satisfies `B d m = 0` for every `m`. -/
+/-- *Isotropic vectors of a negative hyperplane are in the radical.* Let {lean}`B` be symmetric and
+negative semidefinite on $`h^\perp = \{d \mid B(d, h) = 0\}`, where {lean}`B h h ≠ 0`. A vector
+{lean}`d` of $`h^\perp` with {lean}`B d d = 0` then satisfies {lean}`B d m = 0` for every {lean}`m`.
+-/
 theorem apply_eq_zero_of_apply_self_eq_zero (hB : B.IsSymm) {h : M} (hh : B h h ≠ 0)
     (hneg : ∀ d, B d h = 0 → B d d ≤ 0) {d : M} (hd : B d h = 0) (hdd : B d d = 0) (m : M) :
     B d m = 0 := by
@@ -95,12 +105,13 @@ theorem apply_eq_zero_of_apply_self_eq_zero (hB : B.IsSymm) {h : M} (hh : B h h 
   rw [hB.eq]
   exact hzero.resolve_left hh
 
-/-- **Negativity on one hyperplane propagates.** Let `B` be symmetric and negative semidefinite on
-`a^⊥ = {d | B d a = 0}` for some vector `a`. Then `B` is negative semidefinite on `h^⊥` for every
-`h` with `B h h > 0`: a vector `d` with `B d h = 0` has `B d d ≤ 0`.
+/-- *Negativity on one hyperplane propagates.* Let {lean}`B` be symmetric and negative semidefinite
+on $`a^\perp = \{d \mid B(d, a) = 0\}` for some vector {lean}`a`. Then {lean}`B` is negative
+semidefinite on $`h^\perp` for every {lean}`h` with {lean}`B h h > 0`: a vector {lean}`d` with
+{lean}`B d h = 0` has {lean}`B d d ≤ 0`.
 
 For the intersection form of a projective surface, this deduces the Hodge index theorem for every
-class `h` of positive square from the theorem for one ample class `a`. -/
+class {lean}`h` of positive square from the theorem for one ample class {lean}`a`. -/
 theorem apply_self_nonpos_of_apply_eq_zero (hB : B.IsSymm) {a : M}
     (hneg : ∀ d, B d a = 0 → B d d ≤ 0) {h : M} (hh : 0 < B h h) {d : M} (hd : B d h = 0) :
     B d d ≤ 0 := by
@@ -117,10 +128,11 @@ theorem apply_self_nonpos_of_apply_eq_zero (hB : B.IsSymm) {a : M}
     mul_zero, sub_zero, zero_sub] at hee
   nlinarith [mul_nonneg (mul_self_nonneg (B d a)) hh.le, mul_pos (mul_self_pos.mpr hha) hdd]
 
-/-- **The Hodge inequality.** Let `B` be symmetric and negative semidefinite on
-`h^⊥ = {d | B d h = 0}`, where `B h h ≥ 0`. Then `B h h * B d d ≤ B h d ^ 2` for every `d`. This is
-a reversed Cauchy–Schwarz inequality; `LinearMap.BilinForm.IsLorentzian.apply_mul_apply_le_sq` is
-the nondegenerate real case, with the opposite sign convention. -/
+/-- *The Hodge inequality.* Let {lean}`B` be symmetric and negative semidefinite on
+$`h^\perp = \{d \mid B(d, h) = 0\}`, where {lean}`B h h ≥ 0`. Then {lean}`B h h * B d d ≤ B h d ^ 2`
+for every {lean}`d`. This is a reversed Cauchy–Schwarz inequality;
+{name (scope := "TauCeti.LinearAlgebra.BilinearForm.Lorentzian.TimeCone")}`LinearMap.BilinForm.IsLorentzian.apply_mul_apply_le_sq`
+is the nondegenerate real case, with the opposite sign convention. -/
 theorem apply_mul_apply_le_sq (hB : B.IsSymm) {h : M} (hh : 0 ≤ B h h)
     (hneg : ∀ d, B d h = 0 → B d d ≤ 0) (d : M) : B h h * B d d ≤ B h d ^ 2 := by
   rcases hh.eq_or_lt with hh | hh
@@ -131,9 +143,11 @@ theorem apply_mul_apply_le_sq (hB : B.IsSymm) {h : M} (hh : 0 ≤ B h h)
   rw [apply_smul_sub_smul_sub_eq, hB.eq d h] at hneg'
   nlinarith
 
-/-- **Negativity on a hyperplane is the Hodge inequality.** Let `B` be symmetric and `a` a vector
-with `B a a > 0`. Then `B` is negative semidefinite on `a^⊥ = {d | B d a = 0}` exactly when
-`B h h * B d d ≤ B h d ^ 2` for all `d` and all `h` with `B h h ≥ 0`. -/
+/-- *Negativity on a hyperplane is the Hodge inequality.* Let {lean}`B` be symmetric and {lean}`a` a
+vector with {lean}`B a a > 0`. Then {lean}`B` is negative semidefinite on
+$`a^\perp = \{d \mid B(d, a) = 0\}` exactly when $`B(h, h) \cdot B(d, d) \le B(h, d)^2` for all $`d`
+and all $`h` with $`B h h \ge 0`.
+-/
 theorem forall_apply_self_nonpos_iff (hB : B.IsSymm) {a : M} (ha : 0 < B a a) :
     (∀ d, B d a = 0 → B d d ≤ 0) ↔
       ∀ d h, 0 ≤ B h h → B h h * B d d ≤ B h d ^ 2 := by
@@ -147,13 +161,14 @@ theorem forall_apply_self_nonpos_iff (hB : B.IsSymm) {a : M} (ha : 0 < B a a) :
     rw [hB.eq a d, hd, sq, zero_mul] at h
     exact nonpos_of_mul_nonpos_right h ha
 
-/-- **The closed positive cone pairs nonnegatively.** Let `B` be symmetric and negative
-semidefinite on `h^⊥ = {d | B d h = 0}`, where `B h h > 0`. If `x` and `y` both have nonnegative
-square and pair nonnegatively with `h`, then `B x y ≥ 0`.
+/-- *The closed positive cone pairs nonnegatively.* Let {lean}`B` be symmetric and negative
+semidefinite on $`h^\perp = \{d \mid B(d, h) = 0\}`, where {lean}`B h h > 0`. If {lean}`x` and
+{lean}`y` both have nonnegative square and pair nonnegatively with {lean}`h`, then
+{lean}`B x y ≥ 0`.
 
-For the intersection form of a surface and an ample class `h`, the vectors in question form the
-closure of the component of the positive cone containing `h`. It contains the classes of the curves
-of nonnegative square, since such a curve meets `h` positively. -/
+For the intersection form of a surface and an ample class {lean}`h`, the vectors in question form
+the closure of the component of the positive cone containing {lean}`h`. It contains the classes of
+the curves of nonnegative square, since such a curve meets {lean}`h` positively. -/
 theorem apply_nonneg_of_apply_self_nonneg (hB : B.IsSymm) {h : M} (hh : 0 < B h h)
     (hneg : ∀ d, B d h = 0 → B d d ≤ 0) {x y : M} (hx : 0 ≤ B x x) (hy : 0 ≤ B y y)
     (hxh : 0 ≤ B x h) (hyh : 0 ≤ B y h) : 0 ≤ B x y := by

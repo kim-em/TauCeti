@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.Markov.Basic
 import TauCeti.GroupTheory.Perm.Splice
 
+set_option doc.verso true
+
 /-!
 # Transporting braid-closure components through Markov moves
 
@@ -20,8 +22,8 @@ For framed closures the coefficients are relative to the Seifert framing. Transp
 these coefficients preserves them on each corresponding component, for either sign of
 stabilization. They are independent of the blackboard framing, which stabilization changes.
 
-Reference: J. Birman, *Braids, Links, and Mapping Class Groups*, Theorem 2.3, for Markov
-moves; R. Gompf and A. Stipsicz, *4-Manifolds and Kirby Calculus*, Section 4.5, for integer
+Reference: J. Birman, _Braids, Links, and Mapping Class Groups_, Theorem 2.3, for Markov
+moves; R. Gompf and A. Stipsicz, _4-Manifolds and Kirby Calculus_, Section 4.5, for integer
 framing coefficients relative to the Seifert framing.
 -/
 

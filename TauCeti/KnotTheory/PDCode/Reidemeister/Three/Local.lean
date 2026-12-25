@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.PDCode.Reidemeister.Three.Basic
 
+set_option doc.verso true
+
 /-!
 # Local permutation calculus for the third Reidemeister move
 
@@ -223,10 +225,10 @@ theorem localLift_slots :
       triangleEmbedding_apply, reidemeisterThreePerm_apply_crossing]
   · rw [localLift_fixed D c _ hi, reidemeisterThreePerm_crossing_of_notMem D c hi]
 
-/-- Conjugating `L * exteriorSlots D c slots * (D.reidemeisterThreePerm c).permCongr E` by
-`(D.reidemeisterThreePerm c).symm` conjugates `L` by the inverse of the half-edge permutation of
-the move, leaves the exterior slot permutation `exteriorSlots D c slots` fixed (it commutes with
-that half-edge permutation), and untwists `E`. -/
+/-- Conjugating {lean}`L * exteriorSlots D c slots * (D.reidemeisterThreePerm c).permCongr E` by
+{lean}`(D.reidemeisterThreePerm c).symm` conjugates {lean}`L` by the inverse of the half-edge
+permutation of the move, leaves the exterior slot permutation {lean}`exteriorSlots D c slots` fixed
+(it commutes with that half-edge permutation), and untwists {lean}`E`. -/
 theorem reidemeisterThreePerm_symm_permCongr_mul (L : Perm (Fin (4 * n)))
     (slots : Fin n → Perm (Fin 4)) (E : Perm (Fin (4 * n))) :
     (D.reidemeisterThreePerm c).symm.permCongr

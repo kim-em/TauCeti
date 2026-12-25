@@ -7,94 +7,103 @@ module
 
 public import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 public import TauCeti.GroupTheory.SpecificGroups.Braid.Word
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markov moves and Markov equivalence of braids
 
-Closing up a braid on `n` strands, by joining the `i`-th endpoint at the top to the `i`-th
+Closing up a braid on $`n` strands, by joining the $`i`-th endpoint at the top to the $`i`-th
 endpoint at the bottom, presents an oriented link. After forgetting its framing, two such braids,
 possibly on different numbers of strands, close to isotopic oriented links exactly when they are
-related by a chain of the two *Markov moves*:
-conjugation `b ↦ c * b * c⁻¹` inside a fixed braid group, and stabilization
-`b ↦ strandIncl b * (σ_last)^(±1)`, which adds a strand and crosses it once, in either sense,
-with the previous one. That is Markov's theorem; only the moves, not the theorem, are formalized
-here, since the link presentation the theorem is stated against does not exist yet.
+related by a chain of the two _Markov moves_: conjugation $`b \mapsto c \cdot b \cdot c^{-1}` inside
+a fixed braid group, and stabilization
+$`b \mapsto \operatorname{strandIncl}(b) \cdot (\sigma_{\mathrm{last}})^{\pm 1}`, which adds a
+strand and crosses it once, in either sense, with the previous one. That is Markov's theorem; only
+the moves, not the theorem, are formalized here, since the link presentation the theorem is stated
+against does not exist yet.
 
 This file introduces framed braid-closure data and its forgetful map, the unframed
 braids-of-any-width that the ordinary Markov moves act on, the equivalence relation
-`TauCeti.MarkovEquiv` they generate, and the first invariant of that relation: the number of
-components of the closure. The framing-preserving equivalence on framed braid closures is
-constructed in `TauCeti.KnotTheory.Markov.Framed`, using Seifert-relative coefficients rather
-than blackboard writhe. `TauCeti.MarkovBraid.liftWord` descends word-independent functions to
-braids; invariance under word rotation and both stabilizations then gives Markov invariance.
-This shared descent abstracts the signature construction in
-`TauCeti.KnotTheory.Markov.TristramLevine`.
+{forward}`TauCeti.MarkovEquiv` they generate, and the first invariant of that relation: the number
+of components of the closure. The framing-preserving equivalence on framed braid closures is
+constructed in {module -checked}`TauCeti.KnotTheory.Markov.Framed`, using Seifert-relative
+coefficients rather than blackboard writhe. {forward}`TauCeti.MarkovBraid.liftWord` descends
+word-independent functions to braids; invariance under word rotation and both stabilizations then
+gives Markov invariance. This shared descent abstracts the signature construction in
+{module -checked}`TauCeti.KnotTheory.Markov.TristramLevine`.
 
 ## Main definitions
 
-* `TauCeti.MarkovBraid`: a braid together with the number of strands it is a braid on.
-* `TauCeti.FramedMarkovBraid`: a braid closure with an integer framing coefficient on each
-  component; its `forgetFraming` projection drops those coefficients.
-* `TauCeti.MarkovBraid.liftWord`: descend a word-independent function to braids.
-* `TauCeti.MarkovBraid.componentCount`: the number of components of the closure of the braid,
-  computed as the number of orbits of the underlying permutation of the strands.
-* `TauCeti.IsMarkovMove`: the generating moves, three constructors for the two moves —
+* {forward}`TauCeti.MarkovBraid`: a braid together with the number of strands it is a braid on.
+* {forward}`TauCeti.FramedMarkovBraid`: a braid closure with an integer framing coefficient on each
+  component; its {forward (full := TauCeti.FramedMarkovBraid.forgetFraming)}`forgetFraming`
+  projection drops those coefficients.
+* {forward}`TauCeti.MarkovBraid.liftWord`: descend a word-independent function to braids.
+* {forward}`TauCeti.MarkovBraid.componentCount`: the number of components of the closure of the
+  braid, computed as the number of orbits of the underlying permutation of the strands.
+* {forward}`TauCeti.IsMarkovMove`: the generating moves, three constructors for the two moves —
   conjugation, and stabilization in each of its two signs.
-* `TauCeti.MarkovEquiv`: Markov equivalence, the equivalence relation they generate.
+* {forward}`TauCeti.MarkovEquiv`: Markov equivalence, the equivalence relation they generate.
 
 ## Main results
 
-* `TauCeti.IsMarkovMove.liftWord_eq` and `TauCeti.MarkovEquiv.liftWord_eq`: word independence,
-  rotation invariance, and stabilization invariance give a Markov invariant.
-* `TauCeti.MarkovBraid.componentCount_pos`, `TauCeti.MarkovBraid.componentCount_strandIncl`, and
-  `TauCeti.MarkovBraid.componentCount_mul_sigma_inv_mul`: every braid closure has at least one
-  component, an uncrossed strand adds one, and reversing a crossing sign preserves the count.
-* `TauCeti.MarkovBraid.neg_one_pow_componentCount_sub_one`: the number of components minus one
-  has the parity of the strand count minus one plus the exponent sum.
-* `TauCeti.MarkovBraid.componentCount_conj`, `TauCeti.MarkovBraid.componentCount_stabilize` and
-  `TauCeti.MarkovBraid.componentCount_stabilizeInv`: each move separately preserves the number of
-  components of the closure.
-* `TauCeti.MarkovEquiv.componentCount_eq`: Markov-equivalent braids have closures with the same
-  number of components. This is the invariant that keeps the relation from being everything.
-* `TauCeti.markovEquiv_sigma_last_one_one` and `TauCeti.markovEquiv_sigma_last_inv_one_one`:
-  the trivial braid on one strand and either single crossing `σ₀^(±1)` on two strands are Markov
-  equivalent.
-* `TauCeti.not_markovEquiv_one_of_ne`: trivial braids on different numbers of strands are *not*
-  Markov equivalent.
-* `TauCeti.not_markovEquiv_sigma_last_one_two`: the single crossing and the trivial braid on two
-  strands are not Markov equivalent.
-* `TauCeti.MarkovEquiv.equivalence`: Markov equivalence is an equivalence relation.
-* `TauCeti.MarkovEquiv.induction`: the induction principle that makes the `Prop`-valued
-  definition of Markov equivalence usable outside this file.
+* {forward}`TauCeti.IsMarkovMove.liftWord_eq` and {forward}`TauCeti.MarkovEquiv.liftWord_eq`: word
+  independence, rotation invariance, and stabilization invariance give a Markov invariant.
+* {forward}`TauCeti.MarkovBraid.componentCount_pos`,
+  {forward}`TauCeti.MarkovBraid.componentCount_strandIncl`, and
+  {forward}`TauCeti.MarkovBraid.componentCount_mul_sigma_inv_mul`: every braid closure has at least
+  one component, an uncrossed strand adds one, and reversing a crossing sign preserves the count.
+* {forward}`TauCeti.MarkovBraid.neg_one_pow_componentCount_sub_one`: the number of components minus
+  one has the parity of the strand count minus one plus the exponent sum.
+* {forward}`TauCeti.MarkovBraid.componentCount_conj`,
+  {forward}`TauCeti.MarkovBraid.componentCount_stabilize` and
+  {forward}`TauCeti.MarkovBraid.componentCount_stabilizeInv`: each move separately preserves the
+  number of components of the closure.
+* {forward}`TauCeti.MarkovEquiv.componentCount_eq`: Markov-equivalent braids have closures with the
+  same number of components. This is the invariant that keeps the relation from being everything.
+* {forward}`TauCeti.markovEquiv_sigma_last_one_one` and
+  {forward}`TauCeti.markovEquiv_sigma_last_inv_one_one`: the trivial braid on one strand and either
+  single crossing $`\sigma_0^{\pm1}` on two strands are Markov equivalent.
+* {forward}`TauCeti.not_markovEquiv_one_of_ne`: trivial braids on different numbers of strands are
+  _not_ Markov equivalent.
+* {forward}`TauCeti.not_markovEquiv_sigma_last_one_two`: the single crossing and the trivial braid
+  on two strands are not Markov equivalent.
+* {forward}`TauCeti.MarkovEquiv.equivalence`: Markov equivalence is an equivalence relation.
+* {forward}`TauCeti.MarkovEquiv.induction`: the induction principle that makes the
+  {lean}`Prop`-valued definition of Markov equivalence usable outside this file.
 
 ## Implementation notes
 
-A braid on `n` strands is `TauCeti.BraidGroup n`, a different type for each `n`, while the
-stabilization move leaves that type; so the moves are stated on the total space
-`TauCeti.MarkovBraid`, whose field `predStrands` records the strand count minus one. Every link
-that is a braid closure is the closure of a braid on at least one strand, and the stabilization
-move needs a strand to cross the new one with, so `predStrands + 1` rather than `predStrands` is
-the strand count.
+A braid on $`n` strands is {forward_lean}`TauCeti.BraidGroup n`, a different type for each $`n`,
+while the stabilization move leaves that type; so the moves are stated on the total space
+{forward}`TauCeti.MarkovBraid`, whose field
+{forward (full := TauCeti.MarkovBraid.predStrands)}`predStrands` records the strand count minus one.
+Every link that is a braid closure is the closure of a braid on at least one strand, and the
+stabilization move needs a strand to cross the new one with, so
+{forward_lean (ns := TauCeti.MarkovBraid)}`predStrands + 1` rather than
+{forward (full := TauCeti.MarkovBraid.predStrands)}`predStrands` is the strand count.
 
-The component count is read off the underlying permutation `TauCeti.BraidGroup.permHom`: in the
-closure, the strand ending at position `i` is joined to the strand starting at position `i`, so
-the components of the closure are exactly the orbits of that permutation on the strands. Its
+The component count is read off the underlying permutation {name}`TauCeti.BraidGroup.permHom`: in
+the closure, the strand ending at position $`i` is joined to the strand starting at position $`i`,
+so the components of the closure are exactly the orbits of that permutation on the strands. Its
 invariance under stabilization is where the work is, and it is supplied by
-`TauCeti/GroupTheory/Perm/OrbitCount/Basic.lean`: stabilization adjoins a fixed point to the
+{module}`TauCeti.GroupTheory.Perm.OrbitCount.Basic`: stabilization adjoins a fixed point to the
 underlying permutation and immediately splices it into an existing orbit.
 
 ## References
 
-* A. A. Markov, *Über die freie Äquivalenz der geschlossenen Zöpfe*, Rec. Math. Moscou 1 (1935),
+* A. A. Markov, _Über die freie Äquivalenz der geschlossenen Zöpfe_, Rec. Math. Moscou 1 (1935),
   73-78.
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Theorem 2.3.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1
   (printed p. 10) and Proposition 16.10 (Chapter 16).
 
 The relation in this file is the ordinary unframed relation after applying
-`TauCeti.FramedMarkovBraid.forgetFraming`; framing-preserving Markov equivalence is developed in
-`TauCeti.KnotTheory.Markov.Framed`.
+{forward}`TauCeti.FramedMarkovBraid.forgetFraming`; framing-preserving Markov equivalence is
+developed in {module -checked}`TauCeti.KnotTheory.Markov.Framed`.
 -/
 
 public section
@@ -105,23 +114,24 @@ open BraidGroup
 
 /-- A braid together with the number of strands it is a braid on. The Markov moves relate braids
 on different numbers of strands, so they are stated on this total space rather than on a single
-`TauCeti.BraidGroup n`. -/
+{forward_lean}`TauCeti.BraidGroup n`. -/
 structure MarkovBraid where
   /-- The number of strands, minus one. Every braid closure is the closure of a braid on at least
   one strand, and stabilization needs a strand to cross the new one with. -/
   predStrands : ℕ
-  /-- The braid itself, on `predStrands + 1` strands. -/
+  /-- The braid itself, on {forward_lean (ns := TauCeti.MarkovBraid)}`predStrands + 1` strands. -/
   braid : BraidGroup (predStrands + 1)
 
 /-- The components of a braid closure are the orbits of its strand permutation. -/
 abbrev MarkovBraid.Components (β : MarkovBraid) :=
   Quotient (Equiv.Perm.SameCycle.setoid (permHom (β.predStrands + 1) β.braid))
 
-/-- A framed oriented braid-closure presentation. The braid direction supplies the orientation.
-A framing of an oriented link in `S³`, relative to the Seifert framing, is specified by one
-integer coefficient on each component; the components of a braid closure are the orbits of its
-underlying permutation. The projection `forgetFraming` drops this data to the ordinary unframed
-braid on which `TauCeti.MarkovEquiv` is defined. -/
+/-- A framed oriented braid-closure presentation. The braid direction supplies the orientation. A
+framing of an oriented link in $`S^3`, relative to the Seifert framing, is specified by one integer
+coefficient on each component; the components of a braid closure are the orbits of its underlying
+permutation. The projection
+{forward (full := TauCeti.FramedMarkovBraid.forgetFraming)}`forgetFraming` drops this data to the
+ordinary unframed braid on which {forward}`TauCeti.MarkovEquiv` is defined. -/
 structure FramedMarkovBraid where
   /-- Forget the framing coefficients, retaining the underlying braid and its strand count. -/
   forgetFraming : MarkovBraid
@@ -131,15 +141,15 @@ structure FramedMarkovBraid where
 namespace MarkovBraid
 
 /-- The number of components of the closure of a braid. In the closure, the strand arriving at
-position `i` is joined to the strand leaving position `i`, so two strands lie on the same
-component exactly when the underlying permutation `TauCeti.BraidGroup.permHom` carries one to the
-other; the components are therefore its orbits, and this is their number. (The closure itself is
+position $`i` is joined to the strand leaving position $`i`, so two strands lie on the same
+component exactly when the underlying permutation {name}`TauCeti.BraidGroup.permHom` carries one to
+the other; the components are therefore its orbits, and this is their number. (The closure itself is
 a link, which the library cannot yet express; this is the count read off the braid.) -/
 noncomputable def componentCount (β : MarkovBraid) : ℕ :=
   orbitCount (permHom (β.predStrands + 1) β.braid)
 
-/-- The trivial braid on `n + 1` strands has component count `n + 1`. Informally, its closure is
-the `(n + 1)`-component unlink. -/
+/-- The trivial braid on $`n + 1` strands has component count $`n + 1`. Informally, its closure is
+the $`(n + 1)`-component unlink. -/
 @[simp]
 theorem componentCount_one (n : ℕ) : componentCount ⟨n, 1⟩ = n + 1 := by
   unfold componentCount
@@ -176,10 +186,10 @@ theorem componentCount_mul_sigma_inv_mul {n : ℕ} (b c : BraidGroup (n + 1)) (i
   unfold componentCount
   simp only [map_mul, map_inv, permHom_sigma, transposition_eq_swap, Equiv.swap_inv]
 
-/-- **The parity of the number of components.** For a braid on `n + 1` strands with exponent sum
-`w`, the closure has `c` components with `(-1) ^ (c - 1) = (-1) ^ (n + w)`. The strand permutation
-has `c` orbits on `n + 1` points, so its sign is `(-1) ^ (n + 1 - c)`, and its sign is also
-`(-1) ^ w` (`TauCeti.BraidGroup.sign_permHom`). -/
+/-- *The parity of the number of components.* For a braid on $`n + 1` strands with exponent sum
+$`w`, the closure has $`c` components with $`(-1)^{c - 1} = (-1)^{n + w}`. The strand permutation
+has $`c` orbits on $`n + 1` points, so its sign is $`(-1)^{n + 1 - c}`, and its sign is also
+$`(-1)^w` ({name}`TauCeti.BraidGroup.sign_permHom`). -/
 theorem neg_one_pow_componentCount_sub_one (β : MarkovBraid) :
     (-1 : ℤˣ) ^ (β.componentCount - 1) =
       (-1) ^ β.predStrands * (-1) ^ Multiplicative.toAdd (ArtinGroup.exponentSum _ β.braid) := by
@@ -214,7 +224,7 @@ private theorem orbitCount_permHom_strandIncl_mul_swap {n : ℕ} (b : BraidGroup
 
 namespace MarkovBraid
 
-/-- **Positive stabilization does not change the number of components of the closure.** -/
+/-- *Positive stabilization does not change the number of components of the closure.* -/
 @[simp]
 theorem componentCount_stabilize {n : ℕ} (b : BraidGroup (n + 1)) :
     componentCount ⟨n + 1, strandIncl b * sigma (Fin.last n)⟩ = componentCount ⟨n, b⟩ := by
@@ -222,7 +232,7 @@ theorem componentCount_stabilize {n : ℕ} (b : BraidGroup (n + 1)) :
   rw [map_mul, permHom_sigma_last]
   exact orbitCount_permHom_strandIncl_mul_swap b
 
-/-- **Negative stabilization does not change the number of components of the closure.** The sign
+/-- *Negative stabilization does not change the number of components of the closure.* The sign
 of the new crossing is irrelevant here, a transposition being its own inverse. -/
 @[simp]
 theorem componentCount_stabilizeInv {n : ℕ} (b : BraidGroup (n + 1)) :
@@ -233,10 +243,10 @@ theorem componentCount_stabilizeInv {n : ℕ} (b : BraidGroup (n + 1)) :
 
 end MarkovBraid
 
-/-- The three generating **Markov moves** on braids. The first is conjugation inside a fixed braid
+/-- The three generating *Markov moves* on braids. The first is conjugation inside a fixed braid
 group; the other two add a strand and cross it once, positively or negatively, with the strand
-below it. Each is stated as a move from the larger or conjugated braid *to* the smaller one; the
-equivalence relation `TauCeti.MarkovEquiv` they generate is symmetric. -/
+below it. Each is stated as a move from the larger or conjugated braid _to_ the smaller one; the
+equivalence relation {forward}`TauCeti.MarkovEquiv` they generate is symmetric. -/
 inductive IsMarkovMove : MarkovBraid → MarkovBraid → Prop
   /-- Markov move I: conjugation. -/
   | conj {n : ℕ} (b c : BraidGroup (n + 1)) : IsMarkovMove ⟨n, c * b * c⁻¹⟩ ⟨n, b⟩
@@ -249,11 +259,10 @@ inductive IsMarkovMove : MarkovBraid → MarkovBraid → Prop
   | stabilizeInv {n : ℕ} (b : BraidGroup (n + 1)) :
       IsMarkovMove ⟨n + 1, strandIncl b * (sigma (Fin.last n))⁻¹⟩ ⟨n, b⟩
 
-/-- **Unframed Markov equivalence**: the equivalence relation generated by the ordinary Markov
-moves. By Markov's theorem (not formalized here), two braids are Markov equivalent exactly when
-their closures are isotopic oriented links after forgetting framing. This is not the
-framing-preserving relation on `TauCeti.FramedMarkovBraid`: stabilization changes the blackboard
-framing. -/
+/-- *Unframed Markov equivalence*: the equivalence relation generated by the ordinary Markov moves.
+By Markov's theorem (not formalized here), two braids are Markov equivalent exactly when their
+closures are isotopic oriented links after forgetting framing. This is not the framing-preserving
+relation on {name}`TauCeti.FramedMarkovBraid`: stabilization changes the blackboard framing. -/
 def MarkovEquiv : MarkovBraid → MarkovBraid → Prop := Relation.EqvGen IsMarkovMove
 
 namespace MarkovEquiv
@@ -273,8 +282,8 @@ theorem symm {β γ : MarkovBraid} (h : MarkovEquiv β γ) : MarkovEquiv γ β :
 theorem trans {β γ δ : MarkovBraid} (h : MarkovEquiv β γ) (h' : MarkovEquiv γ δ) :
     MarkovEquiv β δ := Relation.EqvGen.trans _ _ _ h h'
 
-/-- The induction principle for Markov equivalence. A `Prop`-valued definition does not unfold
-outside the file that introduces it, so this is what makes `TauCeti.MarkovEquiv` usable: a
+/-- The induction principle for Markov equivalence. A {lean}`Prop`-valued definition does not unfold
+outside the file that introduces it, so this is what makes {name}`TauCeti.MarkovEquiv` usable: a
 property holding of every single move and closed under reflexivity, symmetry and transitivity
 holds of every Markov-equivalent pair. -/
 theorem induction {motive : MarkovBraid → MarkovBraid → Prop}
@@ -304,7 +313,7 @@ theorem IsMarkovMove.componentCount_eq {β γ : MarkovBraid} (h : IsMarkovMove �
   | stabilize b => exact MarkovBraid.componentCount_stabilize b
   | stabilizeInv b => exact MarkovBraid.componentCount_stabilizeInv b
 
-/-- **The number of components of the closure is a Markov invariant.** -/
+/-- *The number of components of the closure is a Markov invariant.* -/
 theorem MarkovEquiv.componentCount_eq {β γ : MarkovBraid} (h : MarkovEquiv β γ) :
     β.componentCount = γ.componentCount :=
   h.induction (fun hmove ↦ hmove.componentCount_eq) (fun _ ↦ rfl) (fun _ ih ↦ ih.symm)
@@ -317,12 +326,12 @@ namespace MarkovBraid
 variable {α : Sort*} (f : ∀ {n}, BraidWord (n + 1) → α)
 
 /-- Evaluate a word function on a chosen representative of a braid. For a word-independent
-function, `liftWord_eq_of_toBraid_eq` computes this value using any representative. -/
+function, {forward}`liftWord_eq_of_toBraid_eq` computes this value using any representative. -/
 noncomputable def liftWord (β : MarkovBraid) : α :=
   f (BraidWord.toBraid_surjective β.braid).choose
 
-/-- The chosen-word formula for the lifted function. Use `liftWord_eq_of_toBraid_eq` to compute
-it without reference to this choice when the function is word-independent. -/
+/-- The chosen-word formula for the lifted function. Use {forward}`liftWord_eq_of_toBraid_eq` to
+compute it without reference to this choice when the function is word-independent. -/
 theorem liftWord_def (β : MarkovBraid) :
     liftWord f β = f (BraidWord.toBraid_surjective β.braid).choose := (rfl)
 
@@ -399,7 +408,7 @@ theorem markovEquiv_sigma_last_inv_one_one :
   have h := (IsMarkovMove.stabilizeInv (1 : BraidGroup 1)).markovEquiv
   rwa [map_one, one_mul] at h
 
-/-- **Markov equivalence is not the total relation.** Trivial braids on different numbers of
+/-- *Markov equivalence is not the total relation.* Trivial braids on different numbers of
 strands have different component counts, so they are never Markov equivalent. Informally, their
 closures are unlinks with different numbers of components. -/
 theorem not_markovEquiv_one_of_ne {m n : ℕ} (hmn : m ≠ n) :

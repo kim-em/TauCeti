@@ -10,71 +10,79 @@ public import TauCeti.KnotTheory.Markov.Basic
 public import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.Algebra.Group.Units.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The braid invariant of a Hecke Markov trace
 
-Let `τ` be a normalized Markov trace with parameter `z` on the infinite type-A Hecke
-algebra. The positive and negative stabilization constants are respectively `z` and
-`z - (q - q⁻¹)`. Given `C : R` and `l : Rˣ` satisfying
-`C * l * z = 1` and `C * l⁻¹ * (z - (q - q⁻¹)) = 1`, the expression
+Let $`\tau` be a normalized Markov trace with parameter $`z` on the infinite type-A Hecke
+algebra. The positive and negative stabilization constants are respectively $`z` and
+$`z - (q - q^{-1})`. Given $`C : R` and $`l : R^x` satisfying
+$`C \cdot l \cdot z = 1` and $`C \cdot l^{-1} \cdot (z - (q - q^{-1})) = 1`, the expression
 
-`C ^ (n - 1) * l ^ writhe(b) * τ(γ_n(b))`
+$`C^{n-1} \cdot l^{\operatorname{writhe}(b)} \cdot \tau(\gamma_n(b))`
 
-is unchanged by both stabilizations and conjugation. Here `γ_n` is the canonical braid
-representation in the universal Hecke algebra, not a tensor representation. The construction
-works over a commutative ring once the normalization parameters have been chosen; when the two
-stabilization constants `z` and `z - (q - q⁻¹)` are units of `R`, adjoining a square root of their
-ratio via `AdjoinRoot (X ^ 2 - C (b * a⁻¹))` embeds `R` injectively into a commutative ring over
-which `(C, l)` exist (`TauCeti.injective_algebraMap_and_exists_isHeckeNormalization`).
+is unchanged by both stabilizations and conjugation. Here $`\gamma_n` is the canonical braid
+representation in the universal Hecke algebra, not a tensor representation. The construction works
+over a commutative ring once the normalization parameters have been chosen; when the two
+stabilization constants $`z` and $`z - (q - q^{-1})` are units of $`R`, adjoining a square root of
+their ratio via $`\operatorname{AdjoinRoot}(X^2 - C(b \cdot a^{-1}))` embeds $`R` injectively into a
+commutative ring over which $`(C, l)` exist
+({forward}`TauCeti.injective_algebraMap_and_exists_isHeckeNormalization`).
 
-`MarkovBraid.heckeTrace` is this normalized expression, and `heckeBraidInvariant` is its descent
-to the quotient by ordinary unframed Markov equivalence. The unknot value (both on one strand and
-on either single-crossing two-strand closure) is one, the `n`-component unlink value is
-`C ^ (n - 1)`, and the skein coefficients are `(l⁻¹, -l, -(q - q⁻¹))`. No geometric link carrier
-or geometric Markov theorem is used.
+{forward (full := TauCeti.MarkovBraid.heckeTrace)}`MarkovBraid.heckeTrace` is this normalized
+expression, and {forward (full := TauCeti.heckeBraidInvariant)}`heckeBraidInvariant` is its descent
+to the quotient by ordinary unframed Markov equivalence. The unknot value (both on one strand and on
+either single-crossing two-strand closure) is one, the $`n`-component unlink value is $`C^{n - 1}`,
+and the skein coefficients are $`(l^{-1}, -l, -(q - q^{-1}))`. No geometric link carrier or
+geometric Markov theorem is used.
 
 ## Main definitions
 
-* `TauCeti.MarkovBraid.heckeTrace`: the normalized braid trace of the universal Hecke
+* {forward}`TauCeti.MarkovBraid.heckeTrace`: the normalized braid trace of the universal Hecke
   representation.
-* `TauCeti.heckeBraidInvariant`: its descent to `Quot TauCeti.MarkovEquiv`.
-* `TauCeti.IsHeckeNormalization`: the predicate bundling the positive and negative Markov
-  normalization equations `C * l * z = 1` and `C * l⁻¹ * (z - (q - q⁻¹)) = 1`.
+* {forward}`TauCeti.heckeBraidInvariant`: its descent to {lean}`Quot TauCeti.MarkovEquiv`.
+* {forward}`TauCeti.IsHeckeNormalization`: the predicate bundling the positive and negative Markov
+  normalization equations $`C \cdot l \cdot z = 1` and
+  $`C \cdot l^{-1} \cdot (z - (q - q^{-1})) = 1`.
 
 ## Main results
 
-* `LinearMap.heckeTrace_strandIncl` and
-  `TauCeti.MarkovBraid.heckeTrace_one_strand`: the split-unknot factor and unknot value.
-* `TauCeti.MarkovBraid.heckeTrace_two_strand_one`,
-  `TauCeti.MarkovBraid.heckeTrace_sigma_two`, and
-  `TauCeti.MarkovBraid.heckeTrace_sigma_two_inv`: explicit values on the two-strand unlink and
-  both single-crossing closures.
-* `LinearMap.heckeTrace_skein_of_eq_zero`: the skein relation attached to a linear
+* {forward}`LinearMap.heckeTrace_strandIncl` and
+  {forward}`TauCeti.MarkovBraid.heckeTrace_one_strand`: the split-unknot factor and unknot value.
+* {forward}`TauCeti.MarkovBraid.heckeTrace_two_strand_one`,
+  {forward}`TauCeti.MarkovBraid.heckeTrace_sigma_two`, and
+  {forward}`TauCeti.MarkovBraid.heckeTrace_sigma_two_inv`: explicit values on the two-strand unlink
+  and both single-crossing closures.
+* {forward}`LinearMap.heckeTrace_skein_of_eq_zero`: the skein relation attached to a linear
   relation between a generator and its inverse.
-* `TauCeti.IsHeckeNormalization.mul_sub_inv_eq_inv_sub`,
-  `TauCeti.IsHeckeNormalization.sq_mul_eq_sub`, `TauCeti.isHeckeNormalization_iff`, and
-  `TauCeti.injective_algebraMap_and_exists_isHeckeNormalization`: consequences of the
-  normalization equations and the quadratic coefficient extension supplying the root `l`.
-* `TauCeti.MarkovBraid.heckeTrace_neg` and `TauCeti.isHeckeNormalization_neg_iff`: the other
-  choice of root, `(C, l) ↦ (-C, -l)`, again solves the normalization equations and multiplies the
-  trace of a braid on `n + 1` strands with exponent sum `w` by `(-1) ^ (n + w)`, which is
-  `(-1) ^ (c - 1)` for the number `c` of components of the closure.
-* `TauCeti.MarkovBraid.heckeTrace_stabilize_eq_mul` and
-  `TauCeti.MarkovBraid.heckeTrace_stabilizeInv_eq_mul`: general positive and negative stabilization
-  formulas before imposing the normalization equations.
-* `TauCeti.MarkovEquiv.heckeTrace_eq_of_sq_mul`: Markov invariance when `z` is a unit `a` and
-  `l ^ 2 * z = z - (q - q⁻¹)`.
+* {forward}`TauCeti.IsHeckeNormalization.mul_sub_inv_eq_inv_sub`,
+  {forward}`TauCeti.IsHeckeNormalization.sq_mul_eq_sub`,
+  {forward}`TauCeti.isHeckeNormalization_iff`, and
+  {forward}`TauCeti.injective_algebraMap_and_exists_isHeckeNormalization`: consequences of the
+  normalization equations and the quadratic coefficient extension supplying the root $`l`.
+* {forward}`TauCeti.MarkovBraid.heckeTrace_neg` and {forward}`TauCeti.isHeckeNormalization_neg_iff`:
+  the other choice of root, $`(C, l) \mapsto (-C, -l)`, again solves the normalization equations and
+  multiplies the trace of a braid on $`n + 1` strands with exponent sum $`w` by $`(-1)^{n + w}`,
+  which is $`(-1)^{c - 1}` for the number $`c` of components of the closure.
+* {forward}`TauCeti.MarkovBraid.heckeTrace_stabilize_eq_mul` and
+  {forward}`TauCeti.MarkovBraid.heckeTrace_stabilizeInv_eq_mul`: general positive and negative
+  stabilization formulas before imposing the normalization equations.
+* {forward}`TauCeti.MarkovEquiv.heckeTrace_eq_of_sq_mul`: Markov invariance when $`z` is a unit $`a`
+  and $`l^2 \cdot z = z - (q - q^{-1})`.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Sections 5–6.
-* C. Kassel and V. Turaev, *Braid Groups*, Springer GTM 247 (2008), Section 4.2.
+* C. Kassel and V. Turaev, _Braid Groups_, Springer GTM 247 (2008), Section 4.2.
 
-The writhe calculation follows the native `MarkovBraid.jimboTrace` normalization in
-`TauCeti.KnotTheory.Jimbo.Normalization`, with a separate strand-number factor to accommodate
-the two arbitrary stabilization constants.
+The writhe calculation follows the native
+{name (scope := "TauCeti.KnotTheory.Jimbo.Normalization")}`TauCeti.MarkovBraid.jimboTrace`
+normalization in {module -checked}`TauCeti.KnotTheory.Jimbo.Normalization`, with a separate
+strand-number factor to accommodate the two arbitrary stabilization constants.
 -/
 
 public section
@@ -91,7 +99,8 @@ namespace MarkovBraid
 open BraidGroup
 
 /-- The normalized braid trace of the universal Hecke representation. The strand count is
-`β.predStrands + 1`; `l` supplies the writhe normalization and `C` the unlink factor. -/
+{lean}`β.predStrands + 1`; {lean}`l` supplies the writhe normalization and {lean}`C` the unlink
+factor. -/
 def heckeTrace (β : MarkovBraid) (τ : InfiniteTypeAHeckeAlgebra R q →ₗ[R] R)
     (C : R) (l : Rˣ) : R :=
   C ^ β.predStrands * ↑(l ^ Multiplicative.toAdd (ArtinGroup.exponentSum _ β.braid)) *
@@ -103,13 +112,13 @@ theorem heckeTrace_def (β : MarkovBraid) (C : R) (l : Rˣ) :
       C ^ β.predStrands * ↑(l ^ Multiplicative.toAdd (ArtinGroup.exponentSum _ β.braid)) *
         τ (braidHom R q (β.predStrands + 1) β.braid) := (rfl)
 
-/-- The identity braid on `n + 1` strands has value `C ^ n`. In particular the one-strand
-unknot has value one and the two-strand unlink has value `C`. -/
+/-- The identity braid on $`n + 1` strands has value $`C^n`. In particular the one-strand
+unknot has value one and the two-strand unlink has value {lean}`C`. -/
 theorem heckeTrace_one (h₁ : τ 1 = 1) (C : R) (l : Rˣ) :
     heckeTrace ⟨n, 1⟩ τ C l = C ^ n := by
   simp [heckeTrace_def, h₁]
 
-/-- **Adding an uncrossed strand multiplies the normalized trace by `C`**: the closure gains a
+/-- *Adding an uncrossed strand multiplies the normalized trace by {lean}`C`*: the closure gains a
 split unknot. -/
 theorem _root_.LinearMap.heckeTrace_strandIncl (τ : InfiniteTypeAHeckeAlgebra R q →ₗ[R] R)
     (C : R) (l : Rˣ) (b : BraidGroup (n + 1)) :
@@ -118,15 +127,16 @@ theorem _root_.LinearMap.heckeTrace_strandIncl (τ : InfiniteTypeAHeckeAlgebra R
   ring
 
 /-- The only braid on one strand is trivial, and its closure, the unknot, has normalized
-trace `1`. -/
+trace $`1`. -/
 theorem heckeTrace_one_strand (h₁ : τ 1 = 1) (C : R) (l : Rˣ)
     (b : BraidGroup 1) : heckeTrace ⟨0, b⟩ τ C l = 1 := by
   rw [eq_one_of_le_one le_rfl b, heckeTrace_one h₁, pow_zero]
 
-/-- **The sign rule for the other choice of root.** Replacing the normalization `(C, l)` by
-`(-C, -l)` multiplies the normalized trace of a braid on `n + 1` strands with exponent sum `w` by
-`(-1) ^ (n + w)`, which is `(-1) ^ (c - 1)` for the number `c` of components of its closure
-(`TauCeti.MarkovBraid.neg_one_pow_componentCount_sub_one`). No hypothesis on `τ` is needed. -/
+/-- *The sign rule for the other choice of root.* Replacing the normalization $`(C, l)` by
+$`(-C, -l)` multiplies the normalized trace of a braid on $`n + 1` strands with exponent sum $`w` by
+$`(-1)^{n + w}`, which is $`(-1)^{c - 1}` for the number $`c` of components of its closure
+({name}`TauCeti.MarkovBraid.neg_one_pow_componentCount_sub_one`). No hypothesis on {lean}`τ` is
+needed. -/
 theorem heckeTrace_neg (β : MarkovBraid) (τ : InfiniteTypeAHeckeAlgebra R q →ₗ[R] R) (C : R)
     (l : Rˣ) :
     β.heckeTrace τ (-C) (-l) = (-1) ^ (β.componentCount - 1) * β.heckeTrace τ C l := by
@@ -146,7 +156,7 @@ theorem heckeTrace_conj (htr : ∀ x y, τ (x * y) = τ (y * x)) (C : R) (l : R�
   rw [map_braidHom_conj htr]
   simp [map_mul, map_inv]
 
-/-- Positive Markov stabilization multiplies the normalized Hecke trace by `C * l * z`. -/
+/-- Positive Markov stabilization multiplies the normalized Hecke trace by $`C \cdot l \cdot z`. -/
 theorem heckeTrace_stabilize_eq_mul (hτ : IsMarkovTrace z τ) (C : R) (l : Rˣ)
     (b : BraidGroup (n + 1)) :
     heckeTrace ⟨n + 1, BraidGroup.strandIncl b * BraidGroup.sigma (Fin.last n)⟩ τ C l =
@@ -159,7 +169,7 @@ theorem heckeTrace_stabilize_eq_mul (hτ : IsMarkovTrace z τ) (C : R) (l : Rˣ)
   ring
 
 /-- Negative Markov stabilization multiplies the normalized Hecke trace by
-`C * l⁻¹ * (z - (q - q⁻¹))`. -/
+$`C \cdot l^{-1} \cdot (z - (q - q^{-1}))`. -/
 theorem heckeTrace_stabilizeInv_eq_mul (hτ : IsMarkovTrace z τ) (C : R) (l : Rˣ)
     (b : BraidGroup (n + 1)) :
     heckeTrace ⟨n + 1, BraidGroup.strandIncl b * (BraidGroup.sigma (Fin.last n))⁻¹⟩ τ C l =
@@ -172,7 +182,7 @@ theorem heckeTrace_stabilizeInv_eq_mul (hτ : IsMarkovTrace z τ) (C : R) (l : R
   ring
 
 /-- Positive Markov stabilization preserves the normalized Hecke trace when
-`C * l * z = 1`. -/
+$`C \cdot l \cdot z = 1`. -/
 theorem heckeTrace_stabilize (hτ : IsMarkovTrace z τ) (C : R) (l : Rˣ)
     (hpos : C * (l : R) * z = 1) (b : BraidGroup (n + 1)) :
     heckeTrace ⟨n + 1, BraidGroup.strandIncl b * BraidGroup.sigma (Fin.last n)⟩ τ C l =
@@ -180,7 +190,7 @@ theorem heckeTrace_stabilize (hτ : IsMarkovTrace z τ) (C : R) (l : Rˣ)
   rw [heckeTrace_stabilize_eq_mul hτ, hpos, one_mul]
 
 /-- Negative Markov stabilization preserves the normalized Hecke trace when
-`C * l⁻¹ * (z - (q - q⁻¹)) = 1`. -/
+$`C \cdot l^{-1} \cdot (z - (q - q^{-1})) = 1`. -/
 theorem heckeTrace_stabilizeInv (hτ : IsMarkovTrace z τ) (C : R) (l : Rˣ)
     (hneg : C * (↑l⁻¹ : R) * (z - ((q : R) - ↑q⁻¹)) = 1)
     (b : BraidGroup (n + 1)) :
@@ -188,13 +198,13 @@ theorem heckeTrace_stabilizeInv (hτ : IsMarkovTrace z τ) (C : R) (l : Rˣ)
       heckeTrace ⟨n, b⟩ τ C l := by
   rw [heckeTrace_stabilizeInv_eq_mul hτ, hneg, one_mul]
 
-/-- The two-strand unlink closure `⟨1, 1⟩` has normalized Hecke trace `C`. -/
+/-- The two-strand unlink closure $`\langle1, 1\rangle` has normalized Hecke trace {lean}`C`. -/
 theorem heckeTrace_two_strand_one (h₁ : τ 1 = 1) (C : R) (l : Rˣ) :
     heckeTrace ⟨1, 1⟩ τ C l = C := by
   simpa using heckeTrace_one (n := 1) h₁ C l
 
-/-- Before imposing `C * l * z = 1`, the single positive crossing on two strands has normalized
-Hecke trace `C * l * z`. -/
+/-- Before imposing $`C \cdot l \cdot z = 1`, the single positive crossing on two strands has
+normalized Hecke trace $`C \cdot l \cdot z`. -/
 theorem heckeTrace_sigma_two_eq (hτ : IsMarkovTrace z τ) (C : R) (l : Rˣ) :
     heckeTrace ⟨1, sigma (n := 2) 0⟩ τ C l = C * (l : R) * z := by
   have hT : τ (T q 0) = z := by
@@ -203,14 +213,14 @@ theorem heckeTrace_sigma_two_eq (hτ : IsMarkovTrace z τ) (C : R) (l : Rˣ) :
       Multiplicative.ofAdd 1 := exponentSum_sigma (0 : Fin (2 - 1))
   simp [heckeTrace_def, hexp, val_unitT, hT]
 
-/-- When `C * l * z = 1`, the single positive crossing on two strands closes to `1`. -/
+/-- When $`C \cdot l \cdot z = 1`, the single positive crossing on two strands closes to $`1`. -/
 theorem heckeTrace_sigma_two (hτ : IsMarkovTrace z τ) (C : R) (l : Rˣ)
     (hpos : C * (l : R) * z = 1) :
     heckeTrace ⟨1, sigma (n := 2) 0⟩ τ C l = 1 := by
   rw [heckeTrace_sigma_two_eq hτ, hpos]
 
-/-- Before imposing `C * l⁻¹ * (z - (q - q⁻¹)) = 1`, the single negative crossing on two strands
-has normalized Hecke trace `C * l⁻¹ * (z - (q - q⁻¹))`. -/
+/-- Before imposing $`C \cdot l^{-1} \cdot (z - (q - q^{-1})) = 1`, the single negative crossing on
+two strands has normalized Hecke trace $`C \cdot l^{-1} \cdot (z - (q - q^{-1}))`. -/
 theorem heckeTrace_sigma_two_inv_eq (hτ : IsMarkovTrace z τ) (C : R) (l : Rˣ) :
     heckeTrace ⟨1, (sigma (n := 2) 0)⁻¹⟩ τ C l =
       C * (↑l⁻¹ : R) * (z - ((q : R) - ↑q⁻¹)) := by
@@ -222,17 +232,18 @@ theorem heckeTrace_sigma_two_inv_eq (hτ : IsMarkovTrace z τ) (C : R) (l : Rˣ)
   simp only [heckeTrace_def, pow_one, map_inv, hexp, toAdd_inv, toAdd_ofAdd, zpow_neg_one,
     braidHom_sigma, Fin.val_zero, hT]
 
-/-- When `C * l⁻¹ * (z - (q - q⁻¹)) = 1`, the single negative crossing on two strands closes to
-`1`. -/
+/-- When $`C \cdot l^{-1} \cdot (z - (q - q^{-1})) = 1`, the single negative crossing on two strands
+closes to $`1`. -/
 theorem heckeTrace_sigma_two_inv (hτ : IsMarkovTrace z τ) (C : R) (l : Rˣ)
     (hneg : C * (↑l⁻¹ : R) * (z - ((q : R) - ↑q⁻¹)) = 1) :
     heckeTrace ⟨1, (sigma (n := 2) 0)⁻¹⟩ τ C l = 1 := by
   rw [heckeTrace_sigma_two_inv_eq hτ, hneg]
 
-/-- **The skein relation attached to a linear relation between a generator and its inverse.** If
-`x • T i + y • (T i)⁻¹ + s • 1 = 0` in the Hecke algebra, then for a crossing `σ i` in any braid
-context the normalized traces of the positive crossing `L₊`, the negative crossing `L₋` and the
-smoothing `L₀` satisfy `x * l⁻¹ * F(L₊) + y * l * F(L₋) + s * F(L₀) = 0`. -/
+/-- *The skein relation attached to a linear relation between a generator and its inverse.* If
+$`x \cdot T i + y \cdot (T i)^{-1} + s \cdot 1 = 0` in the Hecke algebra, then for a crossing
+$`\sigma i` in any braid context the normalized traces of the positive crossing $`L_+`, the negative
+crossing $`L_-` and the smoothing $`L_0` satisfy
+$`x \cdot l^{-1} \cdot F(L_+) + y \cdot l \cdot F(L_-) + s \cdot F(L_0) = 0`. -/
 theorem _root_.LinearMap.heckeTrace_skein_of_eq_zero (τ : InfiniteTypeAHeckeAlgebra R q →ₗ[R] R)
     (C : R) (l : Rˣ) {x y s : R} (i : Fin n)
     (h : x • T q i + y • (↑(unitT q i)⁻¹ : InfiniteTypeAHeckeAlgebra R q) + s • 1 = 0)
@@ -311,19 +322,20 @@ theorem heckeBraidInvariant_mk (hτ : IsMarkovTrace z τ) (C : R) (l : Rˣ)
 
 /-! ### Normalization equations and quadratic root-choice extension -/
 
-/-- A pair `(C, l)` satisfies the **Hecke Markov normalization equations** for Hecke parameter
-`q : Rˣ` and Markov parameter `z : R` when `C * l * z = 1` and
-`C * l⁻¹ * (z - (q - q⁻¹)) = 1`. These are the two stabilization equations making
-`MarkovBraid.heckeTrace τ C l` invariant under positive and negative Markov stabilization. -/
+/-- A pair $`(C, l)` satisfies the *Hecke Markov normalization equations* for Hecke parameter
+$`q : R^x` and Markov parameter $`z : R` when $`C \cdot l \cdot z = 1` and
+$`C \cdot l^{-1} \cdot (z - (q - q^{-1})) = 1`. These are the two stabilization equations making
+{name}`MarkovBraid.heckeTrace` with parameters {lean}`C` and {lean}`l` invariant under positive and
+negative Markov stabilization. -/
 structure IsHeckeNormalization (q : Rˣ) (z C : R) (l : Rˣ) : Prop where
-  /-- Positive stabilization equation `C * l * z = 1`. -/
+  /-- Positive stabilization equation $`C \cdot l \cdot z = 1`. -/
   stabilize : C * (l : R) * z = 1
-  /-- Negative stabilization equation `C * l⁻¹ * (z - (q - q⁻¹)) = 1`. -/
+  /-- Negative stabilization equation $`C \cdot l^{-1} \cdot (z - (q - q^{-1})) = 1`. -/
   stabilizeInv : C * (↑l⁻¹ : R) * (z - ((q : R) - ↑q⁻¹)) = 1
 
-/-- The normalization equations are unchanged by the simultaneous sign change `(C, l) ↦ (-C, -l)`,
-the other choice of the root `l` of `l ^ 2 * z = z - (q - q⁻¹)` together with its matching unlink
-factor. -/
+/-- The normalization equations are unchanged by the simultaneous sign change
+$`(C, l) \mapsto (-C, -l)`, the other choice of the root {lean}`l` of
+$`l^2 \cdot z = z - (q - q^{-1})` together with its matching unlink factor. -/
 @[simp]
 theorem isHeckeNormalization_neg_iff {C : R} {l : Rˣ} :
     IsHeckeNormalization q z (-C) (-l) ↔ IsHeckeNormalization q z C l := by
@@ -333,23 +345,24 @@ theorem isHeckeNormalization_neg_iff {C : R} {l : Rˣ} :
       by simpa only [inv_neg, Units.val_neg, neg_mul_neg] using h.stabilizeInv⟩
   exact ⟨fun h ↦ by simpa only [neg_neg] using key h, key⟩
 
-/-- Under the two Markov normalization equations `C * l * z = 1` and
-`C * l⁻¹ * (z - (q - q⁻¹)) = 1`, the unlink factor satisfies `C * (q - q⁻¹) = l⁻¹ - l`. -/
+/-- Under the two Markov normalization equations $`C \cdot l \cdot z = 1` and
+$`C \cdot l^{-1} \cdot (z - (q - q^{-1})) = 1`, the unlink factor satisfies
+$`C \cdot (q - q^{-1}) = l^{-1} - l`. -/
 theorem IsHeckeNormalization.mul_sub_inv_eq_inv_sub {C : R} {l : Rˣ}
     (h : IsHeckeNormalization q z C l) :
     C * ((q : R) - ↑q⁻¹) = (↑l⁻¹ : R) - (l : R) := by
   linear_combination (↑l⁻¹ : R) * h.stabilize - (l : R) * h.stabilizeInv -
     C * ((q : R) - ↑q⁻¹) * l.inv_mul
 
-/-- Under the two Markov normalization equations, `l ^ 2 * z = z - (q - q⁻¹)`. -/
+/-- Under the two Markov normalization equations, $`l^2 \cdot z = z - (q - q^{-1})`. -/
 theorem IsHeckeNormalization.sq_mul_eq_sub {C : R} {l : Rˣ}
     (h : IsHeckeNormalization q z C l) :
     (l : R) ^ 2 * z = z - ((q : R) - ↑q⁻¹) := by
   linear_combination -((l : R) ^ 2 * z) * h.stabilizeInv + (z - ((q : R) - ↑q⁻¹)) * h.stabilize +
     C * z * (z - ((q : R) - ↑q⁻¹)) * (l : R) * l.mul_inv
 
-/-- The two Markov normalization equations are equivalent to the positive equation `C * l * z = 1`
-together with the root equation `l ^ 2 * z = z - (q - q⁻¹)`. -/
+/-- The two Markov normalization equations are equivalent to the positive equation
+$`C \cdot l \cdot z = 1` together with the root equation $`l^2 \cdot z = z - (q - q^{-1})`. -/
 theorem isHeckeNormalization_iff {C : R} {l : Rˣ} :
     IsHeckeNormalization q z C l ↔
       C * (l : R) * z = 1 ∧ (l : R) ^ 2 * z = z - ((q : R) - ↑q⁻¹) := by
@@ -357,11 +370,13 @@ theorem isHeckeNormalization_iff {C : R} {l : Rˣ} :
   rw [← hsq]
   linear_combination (C * z * (l : R)) * l.inv_mul + hpos
 
-/-- **Quadratic coefficient extension for choosing the normalization root.** When the positive and
-negative stabilization constants `a = z` and `b = z - (q - q⁻¹)` are units of `R`, the monic
-quadratic extension `S = AdjoinRoot (X ^ 2 - C (b * a⁻¹))` embeds `R` injectively and supplies a
-unit `l : Sˣ` (whose underlying element is the adjoined square root `AdjoinRoot.root _`) and scalar
-`C : S` solving both Markov normalization equations over `S`. -/
+/-- *Quadratic coefficient extension for choosing the normalization root.* When the positive and
+negative stabilization constants $`a = z` and $`b = z - (q - q^{-1})` are units of {lean}`R`, the
+monic quadratic extension $`S` =
+{lean}`AdjoinRoot (Polynomial.X ^ 2 - Polynomial.C (↑(b * a⁻¹) : R))` embeds {lean}`R` injectively
+and supplies a unit $`l : S^x` (whose underlying element is the adjoined square root
+{lean}`AdjoinRoot.root (Polynomial.X ^ 2 - Polynomial.C (↑(b * a⁻¹) : R))`) and scalar $`C : S`
+solving both Markov normalization equations over $`S`. -/
 theorem injective_algebraMap_and_exists_isHeckeNormalization (a b : Rˣ) (ha : (a : R) = z)
     (hb : (b : R) = z - ((q : R) - ↑q⁻¹)) :
     let g : Polynomial R := Polynomial.X ^ 2 - Polynomial.C (↑(b * a⁻¹) : R)
@@ -402,8 +417,8 @@ theorem injective_algebraMap_and_exists_isHeckeNormalization (a b : Rˣ) (ha : (
     exact (isHeckeNormalization_iff (q := qS)
       (z := algebraMap R (AdjoinRoot g) z)).mpr ⟨hpos, hsq⟩
 
-/-- Markov invariance of `MarkovBraid.heckeTrace` for `C = (l * a)⁻¹` whenever `(a : R) = z` and
-`l ^ 2 * z = z - (q - q⁻¹)`. -/
+/-- Markov invariance of {name}`MarkovBraid.heckeTrace` for $`C = (l \cdot a)^{-1}` whenever
+$`(a : R) = z` and $`l^2 \cdot z = z - (q - q^{-1})`. -/
 theorem MarkovEquiv.heckeTrace_eq_of_sq_mul {β γ : MarkovBraid} (h : MarkovEquiv β γ)
     (hτ : IsMarkovTrace z τ) (a l : Rˣ) (ha : (a : R) = z)
     (hl : (l : R) ^ 2 * z = z - ((q : R) - ↑q⁻¹)) :

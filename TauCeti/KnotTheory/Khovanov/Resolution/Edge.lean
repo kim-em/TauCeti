@@ -7,39 +7,47 @@ module
 
 public import TauCeti.KnotTheory.Khovanov.Resolution.Face
 public import TauCeti.KnotTheory.Khovanov.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge maps of the cube of resolutions
 
-Let `s` and `t` be states of a PD-code differing exactly at the crossing `c`. The edge from `s` to
-`t` is a *saddle* when two circles pass through `c` in one of the two smoothings; then exactly one
-circle passes through `c` in the other, and the edge merges two circles or splits one. The map
-`TauCeti.PDCode.resolutionEdgeMap` is the merge `TauCeti.PDCode.resolutionMergeMap` in the first
-case and the split `TauCeti.PDCode.resolutionSplitMap` in the second. These are the unsigned
-blocks of the Khovanov differential; the cube signs are supplied by the signed totalization
-`CategoryTheory.Functor.cubeComplex`.
+Let $`s` and $`t` be states of a PD-code differing exactly at the crossing $`c`. The edge from $`s`
+to $`t` is a _saddle_ when two circles pass through $`c` in one of the two smoothings; then exactly
+one circle passes through $`c` in the other, and the edge merges two circles or splits one. The map
+{forward}`TauCeti.PDCode.resolutionEdgeMap` is the merge {name}`TauCeti.PDCode.resolutionMergeMap`
+in the first case and the split {name}`TauCeti.PDCode.resolutionSplitMap` in the second. These are
+the unsigned blocks of the Khovanov differential; the cube signs are supplied by the signed
+totalization
+{name (scope := "TauCeti.Algebra.Homology.Cube.Basic")}`CategoryTheory.Functor.cubeComplex`.
 
 Every edge of the cube of a planar code is a saddle, while a nonplanar code may have an edge
-replacing one circle through `c` by another, on which no map is defined here.
+replacing one circle through $`c` by another, on which no map is defined here.
 
 ## Main results
 
-All in the namespace `TauCeti.PDCode`:
+All in the namespace {name}`TauCeti.PDCode`:
 
-* `resolutionEdgeMap_eq_resolutionMergeMap`, `resolutionEdgeMap_eq_resolutionSplitMap`: the edge
-  map is the merge or the split, according to the smoothing with two circles through `c`.
-* `isHomogeneous_resolutionEdgeMap`: every edge map has quantum degree `-1`.
-* `circleDuality_resolutionEdgeMap`: the edge maps in the two directions of an edge are adjoint
-  for the Frobenius pairing of circle tensors.
-* `SmoothingEquiv.reindex_resolutionEdgeMap`: edge maps commute with transport of the smoothed
-  diagrams.
-* `resolutionEdgeMap_comp_resolutionEdgeMap_comm`: **the faces of the cube commute.** If all four
-  edges of a face are saddles, the two composites around it agree.
+* {forward (full := TauCeti.PDCode.resolutionEdgeMap_eq_resolutionMergeMap)}`resolutionEdgeMap_eq_resolutionMergeMap`,
+  {forward (full := TauCeti.PDCode.resolutionEdgeMap_eq_resolutionSplitMap)}`resolutionEdgeMap_eq_resolutionSplitMap`:
+  the edge map is the merge or the split, according to the smoothing with two circles through $`c`.
+* {forward (full := TauCeti.PDCode.isHomogeneous_resolutionEdgeMap)}`isHomogeneous_resolutionEdgeMap`:
+  every edge map has quantum degree $`-1`.
+* {forward (full := TauCeti.PDCode.circleDuality_resolutionEdgeMap)}`circleDuality_resolutionEdgeMap`:
+  the edge maps in the two directions of an edge are adjoint for the Frobenius pairing of circle
+  tensors.
+* {forward (full := TauCeti.PDCode.SmoothingEquiv.reindex_resolutionEdgeMap)}`SmoothingEquiv.reindex_resolutionEdgeMap`:
+  edge maps commute with transport of the smoothed diagrams.
+* {forward (full := TauCeti.PDCode.resolutionEdgeMap_comp_resolutionEdgeMap_comm)}`resolutionEdgeMap_comp_resolutionEdgeMap_comm`:
+  *the faces of the cube commute.* If all four edges of a face are saddles, the two composites
+  around it agree.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §2.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §2.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §2.
 -/
 
@@ -61,16 +69,18 @@ section Semiring
 
 variable (R : Type u) [CommSemiring R]
 
-/-- The map on resolved-circle tensors along a saddle edge of the cube of resolutions: the merge
-at `c` when two circles of `s` pass through `c`, and the split at `c` when two circles of `t` do.
-Every other factor, including each crossing-free circle, is transported unchanged. -/
+/-- The map on resolved-circle tensors along a saddle edge of the cube of resolutions: the merge at
+{lean}`c` when two circles of {lean}`s` pass through {lean}`c`, and the split at {lean}`c` when two
+circles of {lean}`t` do. Every other factor, including each crossing-free circle, is transported
+unchanged. -/
 noncomputable def resolutionEdgeMap :
     Khovanov.CircleTensor R (D.ResolvedCircle s) →ₗ[R]
       Khovanov.CircleTensor R (D.ResolvedCircle t) :=
   if hs : #(D.circlesAt s c) = 2 then (D.resolutionMergeMap hst hc hs R).toLinearMap
   else D.resolutionSplitMap hst hc (h.resolve_left hs) R
 
-/-- The edge map merges when two circles of the source pass through `c`, and splits otherwise. -/
+/-- The edge map merges when two circles of the source pass through {lean}`c`, and splits otherwise.
+-/
 theorem resolutionEdgeMap_def :
     D.resolutionEdgeMap hst hc h R =
       if hs : #(D.circlesAt s c) = 2 then (D.resolutionMergeMap hst hc hs R).toLinearMap
@@ -90,9 +100,9 @@ theorem resolutionEdgeMap_eq_resolutionSplitMap (ht : #(D.circlesAt t c) = 2) :
     hc.symm ht
   exact dite_eq_right (by omega)
 
-/-- **Edge maps are Frobenius self-adjoint.** For the pairing of circle tensors, the edge map
-from `s` to `t` is adjoint to the edge map from `t` to `s` at the same crossing: a merge is
-adjoint to the split in the opposite direction, and a split to the merge. -/
+/-- *Edge maps are Frobenius self-adjoint.* For the pairing of circle tensors, the edge map from
+{lean}`s` to {lean}`t` is adjoint to the edge map from {lean}`t` to {lean}`s` at the same crossing:
+a merge is adjoint to the split in the opposite direction, and a split to the merge. -/
 theorem circleDuality_resolutionEdgeMap (x : Khovanov.CircleTensor R (D.ResolvedCircle s))
     (y : Khovanov.CircleTensor R (D.ResolvedCircle t)) :
     Khovanov.circleDuality R _ (D.resolutionEdgeMap hst hc h R x) y =
@@ -110,7 +120,7 @@ theorem circleDuality_resolutionEdgeMap (x : Khovanov.CircleTensor R (D.Resolved
 
 end Semiring
 
-/-- An actual resolution edge map has quantum degree `-1`. -/
+/-- An actual resolution edge map has quantum degree $`-1`. -/
 theorem isHomogeneous_resolutionEdgeMap (R : Type u) [CommRing R] :
     LinearMap.IsHomogeneous (D.resolutionEdgeMap hst hc h R)
       (Khovanov.circleQuantumGrading R (D.ResolvedCircle s)).piece
@@ -136,10 +146,10 @@ variable {n : ℕ} (D : PDCode n) {s t₁ t₂ u : Fin n → Bool} {c c' : Fin n
   (h₂' : #(D.circlesAt t₂ c) = 2 ∨ #(D.circlesAt u c) = 2)
   (R : Type u) [CommSemiring R]
 
-/-- **The faces of the cube of resolutions commute.** Let `s`, `t₁`, `t₂`, `u` be the states of a
-face, where `t₁` changes `s` at `c`, `t₂` changes `s` at `c'`, and `u` changes both. If all four
-edges are saddles, the composite of the edge maps through `t₁` equals the composite through
-`t₂`. -/
+/-- *The faces of the cube of resolutions commute.* Let {lean}`s`, {lean}`t₁`, {lean}`t₂`, {lean}`u`
+be the states of a face, where {lean}`t₁` changes {lean}`s` at {lean}`c`, {lean}`t₂` changes
+{lean}`s` at {lean}`c'`, and {lean}`u` changes both. If all four edges are saddles, the composite of
+the edge maps through {lean}`t₁` equals the composite through {lean}`t₂`. -/
 theorem resolutionEdgeMap_comp_resolutionEdgeMap_comm :
     D.resolutionEdgeMap ht₁u hc₁' h₁' R ∘ₗ D.resolutionEdgeMap hst₁ hc₁ h₁ R =
       D.resolutionEdgeMap ht₂u hc₂' h₂' R ∘ₗ D.resolutionEdgeMap hst₂ hc₂ h₂ R := by
@@ -211,7 +221,7 @@ variable {n m : ℕ} {D : PDCode n} {D' : PDCode m}
 include hhalf hisolated hcross in
 /-- Reindexing the source and target circles commutes with an actual resolution edge map, when
 the transports at the two endpoints use the same half-edge and isolated-circle bijections and
-carry the slots of `c` to those of `c'`. -/
+carry the slots of {lean}`c` to those of {lean}`c'`. -/
 theorem reindex_resolutionEdgeMap (x : Khovanov.CircleTensor R (D.ResolvedCircle s)) :
     reindex R (fun _ ↦ R[ε]) et.resolvedCircleCongr (D.resolutionEdgeMap hst hc h R x) =
       D'.resolutionEdgeMap hst' hc' h' R

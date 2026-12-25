@@ -7,11 +7,13 @@ module
 
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
+set_option doc.verso true
+
 /-!
 # Matching the indices of finite bases
 
 For two finite bases over a semiring with invariant basis number,
-`Module.Basis.indexEquiv` gives an abstract equivalence of their index types.
+{name}`Module.Basis.indexEquiv` gives an abstract equivalence of their index types.
 If we need a particular matching of the vectors, it suffices to give an injection.
 -/
 

@@ -9,41 +9,45 @@ public import TauCeti.KnotTheory.PDCode.Alexander.Invariance
 public import TauCeti.KnotTheory.PDCode.Alexander.DisjointUnion
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Two.Circles
 public import TauCeti.KnotTheory.PDCode.Alexander.ReidemeisterTwo.Clasp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alexander invariance of the second Reidemeister move on two circles
 
 Replacing two crossing-free circles by a cancelling clasp preserves the Alexander module,
 and hence every elementary ideal, in any surrounding oriented diagram. The equivalence
-identifies the old generators and sends slots `0` and `1` of the first clasp crossing to the
+identifies the old generators and sends slots $`0` and $`1` of the first clasp crossing to the
 two new circle generators; its inverse reverses this correspondence. The first crossing
 relations determine its remaining slots, and arc matching determines the second crossing slots.
 Both choices of over-component and all component orientations are allowed.
 
 The construction uses the presentation and lifting API of
-`TauCeti.OrientedPDCode.alexanderLift`, following the same generator-elimination method as
-`TauCeti.OrientedPDCode.alexanderModuleAdjoinKinkEquiv`.
+{name}`TauCeti.OrientedPDCode.alexanderLift`, following the same generator-elimination method as
+{name}`TauCeti.OrientedPDCode.alexanderModuleAdjoinKinkEquiv`.
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.alexanderModuleAdjoinTwoCircleClaspEquiv`: the equivalence between
-  the Alexander modules of the clasped diagram and the diagram with two additional circles.
+* {forward}`TauCeti.OrientedPDCode.alexanderModuleAdjoinTwoCircleClaspEquiv`: the equivalence
+  between the Alexander modules of the clasped diagram and the diagram with two additional circles.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.elementaryIdeal_adjoinTwoCircleClasp`: invariance of every elementary
-  ideal under the two-circle second Reidemeister move.
-* `TauCeti.OrientedPDCode.alexanderWeight_twoCircleClasp`: explicit clasp weights.
-* `alexanderModuleAdjoinTwoCircleClaspEquiv_apply_alexanderGenerator_inl_inl`,
-  `alexanderModuleAdjoinTwoCircleClaspEquiv_apply_alexanderGenerator_inl_inr`,
-  `alexanderModuleAdjoinTwoCircleClaspEquiv_apply_alexanderGenerator_inr`,
-  and `alexanderModuleAdjoinTwoCircleClaspEquiv_symm_apply_alexanderGenerator`:
+* {forward}`TauCeti.OrientedPDCode.elementaryIdeal_adjoinTwoCircleClasp`: invariance of every
+  elementary ideal under the two-circle second Reidemeister move.
+* {forward}`TauCeti.OrientedPDCode.alexanderWeight_twoCircleClasp`: explicit clasp weights.
+* {forward (full := TauCeti.OrientedPDCode.alexanderModuleAdjoinTwoCircleClaspEquiv_apply_alexanderGenerator_inl_inl)}`alexanderModuleAdjoinTwoCircleClaspEquiv_apply_alexanderGenerator_inl_inl`,
+  {forward (full := TauCeti.OrientedPDCode.alexanderModuleAdjoinTwoCircleClaspEquiv_apply_alexanderGenerator_inl_inr)}`alexanderModuleAdjoinTwoCircleClaspEquiv_apply_alexanderGenerator_inl_inr`,
+  {forward (full := TauCeti.OrientedPDCode.alexanderModuleAdjoinTwoCircleClaspEquiv_apply_alexanderGenerator_inr)}`alexanderModuleAdjoinTwoCircleClaspEquiv_apply_alexanderGenerator_inr`,
+  and
+  {forward (full := TauCeti.OrientedPDCode.alexanderModuleAdjoinTwoCircleClaspEquiv_symm_apply_alexanderGenerator)}`alexanderModuleAdjoinTwoCircleClaspEquiv_symm_apply_alexanderGenerator`:
   generator formulas in both directions.
 
 ## References
 
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, GTM 57, Chapters VI–VII.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, GTM 175, Chapters 1 and 6.
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, GTM 57, Chapters VI–VII.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, GTM 175, Chapters 1 and 6.
 -/
 
 public section
@@ -58,8 +62,8 @@ variable (o₁ o₂ b : Bool)
 
 /-- The explicit weights of the closed clasp. The second crossing reverses the slot order
 and the crossing sign, so its under-strand weights invert those of the first.
-The over-strand has weight `1`; the under-strand weight is the meridian `t^{±1}` of the
-over-component, oriented by `o₂` when `b` holds and by `o₁` otherwise. -/
+The over-strand has weight $`1`; the under-strand weight is the meridian $`t^{\pm1}` of the
+over-component, oriented by {lean}`o₂` when {lean}`b` holds and by {lean}`o₁` otherwise. -/
 @[simp]
 theorem alexanderWeight_twoCircleClasp (i : Fin 2) (s : Fin 4) :
     (twoCircleClasp o₁ o₂ b).alexanderWeight i s =
@@ -82,7 +86,7 @@ theorem alexanderWeight_twoCircleClasp (i : Fin 2) (s : Fin 4) :
       PDCode.twoCircleClasp_overPair, orientation_twoCircleClasp]
     cases o₁ <;> cases o₂ <;> cases b <;> fin_cases s <;> simp
 
-/-- The second crossing's slot `0` weight inverts the first crossing's slot `1` weight. -/
+/-- The second crossing's slot $`0` weight inverts the first crossing's slot $`1` weight. -/
 private theorem alexanderWeight_twoCircleClasp_one_zero_mul :
     (twoCircleClasp o₁ o₂ b).alexanderWeight 1 0 *
       (twoCircleClasp o₁ o₂ b).alexanderWeight 0 1 = 1 := by
@@ -92,7 +96,7 @@ private theorem alexanderWeight_twoCircleClasp_one_zero_mul :
     simp only [alexanderWeight_twoCircleClasp, Fin.reduceAdd, Fin.reduceEq,
       Bool.false_eq_true, ↓reduceIte, Matrix.cons_val]
 
-/-- The second crossing's slot `1` weight inverts the first crossing's slot `0` weight. -/
+/-- The second crossing's slot $`1` weight inverts the first crossing's slot $`0` weight. -/
 private theorem alexanderWeight_twoCircleClasp_one_one_mul :
     (twoCircleClasp o₁ o₂ b).alexanderWeight 1 1 *
       (twoCircleClasp o₁ o₂ b).alexanderWeight 0 0 = 1 := by
@@ -150,8 +154,8 @@ theorem alexanderWeight_adjoinTwoCircleClasp_natAdd (i : Fin 2) (s : Fin 4) :
       (twoCircleClasp o₁ o₂ b).alexanderWeight i s := by
   simp [adjoinTwoCircleClasp_def]
 
-/-- The generator of the `j`-th newly adjoined circle:
-`0` has orientation `o₁`, `1` has `o₂`. -/
+/-- The generator of the {lean}`j`-th newly adjoined circle:
+$`0` has orientation {lean}`o₁`, $`1` has {lean}`o₂`. -/
 private def circleGenerator (j : Fin 2) :
     ((D.adjoinCircle o₁).adjoinCircle o₂).AlexanderModule :=
   ((D.adjoinCircle o₁).adjoinCircle o₂).alexanderGenerator
@@ -213,7 +217,8 @@ private theorem adjoinTwoCircleClaspHom_alexanderGenerator (g) :
       adjoinTwoCircleClaspValue o₁ o₂ b D g :=
   alexanderLift_alexanderGenerator _ _ _ _ _
 
-/-- The generator of slot `s` of new crossing `i`, with `0` the first clasp crossing. -/
+/-- The generator of slot {lean}`s` of new crossing {lean}`i`, with $`0` the first clasp crossing.
+-/
 private def claspGenerator (i : Fin 2) (s : Fin 4) :
     (D.adjoinTwoCircleClasp o₁ o₂ b).AlexanderModule :=
   (D.adjoinTwoCircleClasp o₁ o₂ b).alexanderGenerator
@@ -232,7 +237,7 @@ private def adjoinTwoCircleClaspInvValue :
       (Fin.cast (m := D.crossinglessComponentCount + 2) (by simp) j))
 
 /-- The map from the circle module sending the new circles
-to slots `0`, `1` of crossing `0`. -/
+to slots $`0`, $`1` of crossing $`0`. -/
 private def adjoinTwoCircleClaspInvHom :
     ((D.adjoinCircle o₁).adjoinCircle o₂).AlexanderModule →ₗ[ℤ[T;T⁻¹]]
       (D.adjoinTwoCircleClasp o₁ o₂ b).AlexanderModule :=
@@ -276,7 +281,7 @@ private theorem claspGenerator_crossing_add_two (i : Fin 2) (s : Fin 4) :
   simpa only [claspGenerator, crossing_apply, toPDCode_twoCircleClasp,
     PDCode.twoCircleClasp_halfEdge, Equiv.Perm.one_apply] using h
 
-/-- The first crossing determines its four slots from slots `0` and `1`; the arc matching
+/-- The first crossing determines its four slots from slots $`0` and $`1`; the arc matching
 then determines all four slots of the second crossing. -/
 private theorem claspGenerator_eq_claspValue (i : Fin 2) (s : Fin 4) :
     claspGenerator o₁ o₂ b D i s =
@@ -384,7 +389,7 @@ theorem alexanderModuleAdjoinTwoCircleClaspEquiv_apply_alexanderGenerator_inr
   simp [alexanderModuleAdjoinTwoCircleClaspEquiv, adjoinTwoCircleClaspHom_alexanderGenerator,
     adjoinTwoCircleClaspValue]
 
-/-- The inverse fixes the old generators and sends the two new circles to slots `0` and `1`
+/-- The inverse fixes the old generators and sends the two new circles to slots $`0` and $`1`
 of the first clasp crossing. -/
 @[simp]
 theorem alexanderModuleAdjoinTwoCircleClaspEquiv_symm_apply_alexanderGenerator

@@ -16,54 +16,66 @@ import Mathlib.LinearAlgebra.Projection
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs of affine functions on intervals and half-spaces
 
-An affine function `g` on a linearly ordered field, positive at `a`, stays positive on `[a, b]`
+An affine function $`g` on a linearly ordered field, positive at $`a`, stays positive on $`[a, b]`
 until its first zero, and vanishes there only
-(`AffineMap.exists_forall_pos_iff_lt_of_pos`). Similarly, `AffineMap.lineMap u v` stays
-nonnegative at the endpoints of an interval containing a positive interior point whenever it has no
-zeros on the open interval
-(`AffineMap.lineMap_nonneg_endpoints_of_pos_of_forall_ne_zero`), and `[0, 1]` can be subdivided
-at the zeros of finitely many linear functionals along a segment starting outside their kernels
-(`AffineMap.exists_orderEmbedding_fin_forall_lineMap_ne_zero`).
+({forward}`AffineMap.exists_forall_pos_iff_lt_of_pos`). Similarly, {name}`AffineMap.lineMap` from
+$`u` to $`v` stays nonnegative at the endpoints of an interval containing a positive interior point
+whenever it has no zeros on the open interval
+({forward}`AffineMap.lineMap_nonneg_endpoints_of_pos_of_forall_ne_zero`), and $`[0, 1]` can be
+subdivided at the zeros of finitely many linear functionals along a segment starting outside their
+kernels ({forward}`AffineMap.exists_orderEmbedding_fin_forall_lineMap_ne_zero`).
 
 Finitely many affine functions of a nonnegative parameter, all initially positive and at least
 one decreasing, have a common positive exit parameter. All functions are nonnegative exactly
 up to that parameter and strictly positive exactly before it. The proof uses
-`Finset.exists_min_image` on the times at which decreasing functions vanish.
+{name}`Finset.exists_min_image` on the times at which decreasing functions vanish.
 
-Along a segment `t ↦ lineMap a b t` of the line, the sign at `t ∈ (0, 1]` is the sign of `b` once
-the sign of `a` is `0` or the sign of `b` (`AffineMap.sign_lineMap_eq_sign_right`). Conversely, a
-constant sign `σ` on `(0, 1]` forces the sign of `a` to be `0` or `σ`
-(`AffineMap.sign_eq_zero_or_of_forall_sign_lineMap`), and a segment with no zero on `[s, t]` has
-the same sign at `s` and `t` (`AffineMap.sign_lineMap_eq_of_forall_ne_zero`).
+Along a segment $`t \mapsto \operatorname{lineMap}(a, b, t)` of the line, the sign at
+$`t \in (0, 1]` is the sign of $`b` once the sign of $`a` is $`0` or the sign of $`b`
+({forward}`AffineMap.sign_lineMap_eq_sign_right`). Conversely, a constant sign $`\sigma` on
+$`(0, 1]` forces the sign of $`a` to be $`0` or $`\sigma`
+({forward}`AffineMap.sign_eq_zero_or_of_forall_sign_lineMap`), and a segment with no zero on
+$`[s, t]` has the same sign at $`s` and $`t`
+({forward}`AffineMap.sign_lineMap_eq_of_forall_ne_zero`).
 
 ## Main results
 
-* `AffineMap.exists_forall_pos_iff_lt_of_pos`: the threshold `z > a` such that, on `[a, b]`, an
-  affine function positive at `a` is positive exactly before `z` and vanishes exactly at `z`.
-* `AffineMap.lineMap_nonneg_left_of_pos_of_forall_ne_zero` and
-  `AffineMap.lineMap_nonneg_endpoints_of_pos_of_forall_ne_zero`: sign preservation on an open
-  interval `(a, b)` for `AffineMap.lineMap u v` when it is positive at an interior point and never
-  vanishes on `(a, b)`.
-* `AffineMap.exists_orderEmbedding_fin_forall_lineMap_ne_zero`: subdivide `[0, 1]` at the
-  crossing times where any functional in a finite family vanishes along `AffineMap.lineMap p q`.
-* `Finset.exists_pos_forall_nonneg_add_mul_iff`: the positive exit parameter for a finite
+* {forward}`AffineMap.exists_forall_pos_iff_lt_of_pos`: the threshold $`z > a` such that, on
+  $`[a, b]`, an affine function positive at $`a` is positive exactly before $`z` and vanishes
+  exactly at $`z`.
+* {forward}`AffineMap.lineMap_nonneg_left_of_pos_of_forall_ne_zero` and
+  {forward}`AffineMap.lineMap_nonneg_endpoints_of_pos_of_forall_ne_zero`: sign preservation on an
+  open interval $`(a, b)` for {name}`AffineMap.lineMap` from $`u` to $`v` when it is positive at an
+  interior point and never vanishes on $`(a, b)`.
+* {forward}`AffineMap.exists_orderEmbedding_fin_forall_lineMap_ne_zero`: subdivide $`[0, 1]` at the
+  crossing times where any functional in a finite family vanishes along {name}`AffineMap.lineMap`
+  from $`p` to $`q`.
+* {forward}`Finset.exists_pos_forall_nonneg_add_mul_iff`: the positive exit parameter for a finite
   family of initially positive affine functions, at least one of which decreases.
 
-A complementary affine slice through a facet of `P` meets the closed inward half-space
-inside `affineSpan 𝕜 P` in a ray (`AffineMap.exists_lineMap_iff_halfSpace`).
-This result is adapted from
-`Mei/Geometry/Convex/Polyhedron/Face/Local.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original copyright: Mei contributors.
+A complementary affine slice through a facet of $`P` meets the closed inward half-space inside
+$`\operatorname{affineSpan}(\mathbb{k}, P)` in a ray
+({forward}`AffineMap.exists_lineMap_iff_halfSpace`). This result is adapted from
+[Mei/Geometry/Convex/Polyhedron/Face/Local.lean][Local] in
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original copyright: Mei
+contributors.
 
-The finite-family theorem is adapted from `Mei/Algebra/Order/Field/Finite.lean` in
+The finite-family theorem is adapted from [Mei/Algebra/Order/Field/Finite.lean][Finite] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `97304cc1bd51a202db1a705709fb4763f61e190a` (Apache 2.0).
+commit [97304cc1bd51a202db1a705709fb4763f61e190a][Mei-97304cc] (Apache 2.0).
+
+[Local]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Face/Local.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[Finite]: https://github.com/yuma-mizuno-lean/Mei/blob/97304cc1bd51a202db1a705709fb4763f61e190a/Mei/Algebra/Order/Field/Finite.lean
+[Mei-97304cc]: https://github.com/yuma-mizuno-lean/Mei/tree/97304cc1bd51a202db1a705709fb4763f61e190a
 -/
 
 public section
@@ -83,9 +95,9 @@ theorem apply_lineMap_mem_Ioo {k V P : Type*} [Field k] [LinearOrder k]
 
 variable {k : Type*} [Field k] [LinearOrder k] [IsStrictOrderedRing k]
 
-/-- **The first zero of an affine function.** If an affine function `g` on the line is positive
-at `a < b`, there is a threshold `z > a`, lying in `(a, b]` exactly when `g b ≤ 0`, such that on
-`[a, b]` the function is positive exactly before `z` and vanishes exactly at `z`. -/
+/-- *The first zero of an affine function.* If an affine function {lean}`g` on the line is positive
+at $`a < b`, there is a threshold $`z > a`, lying in $`(a, b]` exactly when {lean}`g b ≤ 0`, such
+that on $`[a, b]` the function is positive exactly before $`z` and vanishes exactly at $`z`. -/
 theorem exists_forall_pos_iff_lt_of_pos (g : k →ᵃ[k] k) {a b : k} (hab : a < b) (hg : 0 < g a) :
     ∃ z, a < z ∧ (z ≤ b ↔ g b ≤ 0) ∧ ∀ s ∈ Icc a b, (0 < g s ↔ s < z) ∧ (g s = 0 ↔ s = z) := by
   -- `g` has constant slope `m`.
@@ -112,8 +124,8 @@ theorem exists_forall_pos_iff_lt_of_pos (g : k →ᵃ[k] k) {a b : k} (hab : a <
     · exact ⟨⟨fun _ ↦ by linarith [hs.2], fun _ ↦ hpos hs.1⟩,
         ⟨fun h ↦ ((hpos hs.1).ne' h).elim, fun h ↦ by linarith [hs.2]⟩⟩
 
-/-- One-sided affine sign preservation at the left endpoint of `(a, m]` for
-`AffineMap.lineMap u v`. -/
+/-- One-sided affine sign preservation at the left endpoint of $`(a, m]` for
+{name}`AffineMap.lineMap` from $`u` to $`v`. -/
 theorem lineMap_nonneg_left_of_pos_of_forall_ne_zero {a m u v : k} (ham : a < m)
     (hm : 0 < lineMap u v m) (hno : ∀ t ∈ Ioo a m, lineMap u v t ≠ 0) :
     0 ≤ lineMap u v a := by
@@ -125,9 +137,9 @@ theorem lineMap_nonneg_left_of_pos_of_forall_ne_zero {a m u v : k} (ham : a < m)
   rw [openSegment_eq_Ioo ham] at ht
   exact hno t ht hzero
 
-/-- Affine sign preservation for `AffineMap.lineMap u v`: if `lineMap u v` is strictly positive at
-an interior point `m ∈ (a, b)` and never vanishes on `(a, b)`, then `0 ≤ lineMap u v a` and
-`0 ≤ lineMap u v b`. -/
+/-- Affine sign preservation for {name}`AffineMap.lineMap` from $`u` to $`v`: if
+$`\operatorname{lineMap}(u, v)` is strictly positive at an interior point $`m \in (a, b)` and never
+vanishes on $`(a, b)`, then {lean}`0 ≤ lineMap u v a` and {lean}`0 ≤ lineMap u v b`. -/
 theorem lineMap_nonneg_endpoints_of_pos_of_forall_ne_zero {a m b u v : k} (ham : a < m)
     (hmb : m < b) (hm : 0 < lineMap u v m) (hno : ∀ t ∈ Ioo a b, lineMap u v t ≠ 0) :
     0 ≤ lineMap u v a ∧ 0 ≤ lineMap u v b := by
@@ -139,8 +151,8 @@ theorem lineMap_nonneg_endpoints_of_pos_of_forall_ne_zero {a m b u v : k} (ham :
   rw [← lineMap_apply_one_sub u v t]
   exact hno (1 - t) ⟨ham.trans (by linarith [ht.2]), by linarith [ht.1]⟩
 
-/-- Subdivide `[0, 1]` at the crossing times where any functional in `Φ` vanishes along the
-segment `AffineMap.lineMap p q`. -/
+/-- Subdivide $`[0, 1]` at the crossing times where any functional in {lean}`Φ` vanishes along the
+segment {name}`AffineMap.lineMap` from $`p` to $`q`. -/
 theorem exists_orderEmbedding_fin_forall_lineMap_ne_zero {V : Type*} [AddCommGroup V] [Module k V]
     (Φ : Finset (V →ₗ[k] k)) {p q : V} (hp : ∀ φ ∈ Φ, φ p ≠ 0) :
     ∃ (m : ℕ) (c : Fin (m + 2) ↪o k),
@@ -190,8 +202,8 @@ theorem exists_orderEmbedding_fin_forall_lineMap_ne_zero {V : Type*} [AddCommGro
     have h2 : (i : ℕ) < (j : ℕ) + 1 := c.lt_iff_lt.mp (hi.symm ▸ ht.right)
     omega
 
-/-- On the segment from `a` to `b`, the points other than `a` have the sign of `b`, provided the
-sign of `a` is `0` or the sign of `b`. -/
+/-- On the segment from {lean}`a` to {lean}`b`, the points other than {lean}`a` have the sign of
+{lean}`b`, provided the sign of {lean}`a` is $`0` or the sign of {lean}`b`. -/
 theorem sign_lineMap_eq_sign_right {a b t : k}
     (h : SignType.sign a = 0 ∨ SignType.sign a = SignType.sign b) (ht : t ∈ Ioc 0 1) :
     SignType.sign (lineMap a b t) = SignType.sign b := by
@@ -208,7 +220,7 @@ theorem sign_lineMap_eq_sign_right {a b t : k}
   · simp [sign_pos ha, hb] at h
   · rw [sign_pos hb, sign_pos (by nlinarith)]
 
-/-- A segment which vanishes nowhere between the parameters `s ≤ t` has the same sign at both
+/-- A segment which vanishes nowhere between the parameters $`s \le t` has the same sign at both
 ends. -/
 theorem sign_lineMap_eq_of_forall_ne_zero {a b s t : k} (hst : s ≤ t)
     (h : ∀ r ∈ Icc s t, lineMap a b r ≠ 0) :
@@ -233,8 +245,8 @@ theorem sign_lineMap_eq_of_forall_ne_zero {a b s t : k} (hst : s ≤ t)
     · rw [div_le_iff₀ hab]; nlinarith
   · rw [sign_pos hs', sign_pos ht']
 
-/-- If the points of the segment from `a` to `b` other than `a` all have the sign `σ`, the sign
-of `a` is `0` or `σ`. -/
+/-- If the points of the segment from {lean}`a` to {lean}`b` other than {lean}`a` all have the sign
+{lean}`σ`, the sign of {lean}`a` is $`0` or {lean}`σ`. -/
 theorem sign_eq_zero_or_of_forall_sign_lineMap {a b : k} {σ : SignType}
     (h : ∀ t ∈ Ioc (0 : k) 1, SignType.sign (lineMap a b t) = σ) :
     SignType.sign a = 0 ∨ SignType.sign a = σ := by
@@ -294,8 +306,8 @@ private theorem exists_projected_inward (g : V →ᵃ[𝕜] 𝕜) {p : V} (hp : 
 
 variable [IsStrictOrderedRing 𝕜]
 
-/-- A complementary affine slice through a point of a facet of `P` meets the closed inward
-half-space inside `affineSpan 𝕜 P` in a ray. Strictly positive parameters of the ray avoid
+/-- A complementary affine slice through a point of a facet of {lean}`P` meets the closed inward
+half-space inside {lean}`affineSpan 𝕜 P` in a ray. Strictly positive parameters of the ray avoid
 the facet. -/
 theorem exists_lineMap_iff_halfSpace (g : V →ᵃ[𝕜] 𝕜)
     (hg : ∀ x ∈ P, g x ≤ 0) (hface : F = {x ∈ P | g x = 0})

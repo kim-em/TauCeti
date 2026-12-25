@@ -7,48 +7,58 @@ module
 
 public import TauCeti.KnotTheory.PDCode.RotateCrossing
 public import TauCeti.Logic.Equiv.BitFlip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Switching a crossing of a PD-code
 
-Switching the over- and under-strands at a single crossing `i` of a PD-code while keeping the
+Switching the over- and under-strands at a single crossing $`i` of a PD-code while keeping the
 half-edges in their slots, the arcs, the crossing-free circles, and all other crossings unchanged
-gives `TauCeti.PDCode.changeCrossing D i`. Unlike `TauCeti.PDCode.rotateCrossing`, which shifts the
-slots of `i` and flips `overPair i` together so as to describe the same diagram, `changeCrossing`
-keeps the slot numbering and flips `overPair i` alone, performing an actual crossing change.
+gives {forward_lean}`TauCeti.PDCode.changeCrossing D i`. Unlike
+{name}`TauCeti.PDCode.rotateCrossing`, which shifts the slots of $`i` and flips
+{forward_lean (ns := TauCeti.PDCode)}`overPair i` together so as to describe the same diagram,
+{forward_lean (ns := TauCeti.PDCode)}`changeCrossing` keeps the slot numbering and flips
+{forward_lean (ns := TauCeti.PDCode)}`overPair i` alone, performing an actual crossing change.
 
-Changing a crossing preserves the underlying `4`-valent graph, its faces, planarity, and the
-component traversal. At the switched crossing the `A`- and `B`-smoothings exchange roles, so
-flipping the state bit at `i` (`TauCeti.bitFlip i`) matches the smoothed diagrams and
-their circle counts bijectively. On an oriented code (`TauCeti.OrientedPDCode.changeCrossing`),
-switching crossing `i` negates `crossingSign i`, leaves all other crossing signs unchanged, shifts
-`negativeCrossingCount` by `±1`, and therefore preserves the parity of
-`#{j | s j = false} + negativeCrossingCount` along `bitFlip i`.
+Changing a crossing preserves the underlying $`4`-valent graph, its faces, planarity, and the
+component traversal. At the switched crossing the $`A`- and $`B`-smoothings exchange roles, so
+flipping the state bit at $`i` ({name}`TauCeti.bitFlip` applied to $`i`) matches the smoothed
+diagrams and their circle counts bijectively. On an oriented code
+({forward}`TauCeti.OrientedPDCode.changeCrossing`), switching crossing $`i` negates
+{forward_lean (ns := TauCeti.OrientedPDCode)}`crossingSign i`, leaves all other crossing signs
+unchanged, shifts {forward_lean (ns := TauCeti.OrientedPDCode)}`negativeCrossingCount` by $`\pm1`,
+and therefore preserves the parity of
+$`\#\{j \mid s(j) = \mathrm{false}\} + \operatorname{negativeCrossingCount}` along
+$`\operatorname{bitFlip}(i)`.
 
 ## Main definitions
 
-* `TauCeti.PDCode.changeCrossing`: switch the over- and under-strands at one crossing of a PD-code.
-* `TauCeti.OrientedPDCode.changeCrossing`: switch one crossing of an oriented PD-code, keeping
-  every arc and crossing-free circle orientation.
+* {forward}`TauCeti.PDCode.changeCrossing`: switch the over- and under-strands at one crossing of a
+  PD-code.
+* {forward}`TauCeti.OrientedPDCode.changeCrossing`: switch one crossing of an oriented PD-code,
+  keeping every arc and crossing-free circle orientation.
 
 ## Main results
 
-* `TauCeti.PDCode.toPermutationTriple_changeCrossing`,
-  `TauCeti.PDCode.isPlanar_changeCrossing`, and `TauCeti.PDCode.componentCount_changeCrossing`:
-  switching a crossing preserves the underlying graph, planarity, and the number of components.
-* `TauCeti.PDCode.statePerm_changeCrossing_bitFlip` and
-  `TauCeti.PDCode.stateLoopCount_changeCrossing_bitFlip`: flipping the state bit at `i`
-  identifies the smoothed diagrams before and after switching crossing `i`.
-* `TauCeti.OrientedPDCode.crossingSign_changeCrossing_self` and
-  `TauCeti.OrientedPDCode.crossingSign_changeCrossing_of_ne`: switching crossing `i` negates its
-  sign and preserves every other crossing sign.
-* `OrientedPDCode.card_false_bitFlip_add_negativeCrossingCount_changeCrossing_mod_two`:
-  flipping the state bit at `i` preserves the parity of `#{j | s j = false} + n₋` across a
-  crossing change.
+* {forward}`TauCeti.PDCode.toPermutationTriple_changeCrossing`,
+  {forward}`TauCeti.PDCode.isPlanar_changeCrossing`, and
+  {forward}`TauCeti.PDCode.componentCount_changeCrossing`: switching a crossing preserves the
+  underlying graph, planarity, and the number of components.
+* {forward}`TauCeti.PDCode.statePerm_changeCrossing_bitFlip` and
+  {forward}`TauCeti.PDCode.stateLoopCount_changeCrossing_bitFlip`: flipping the state bit at $`i`
+  identifies the smoothed diagrams before and after switching crossing $`i`.
+* {forward}`TauCeti.OrientedPDCode.crossingSign_changeCrossing_self` and
+  {forward}`TauCeti.OrientedPDCode.crossingSign_changeCrossing_of_ne`: switching crossing $`i`
+  negates its sign and preserves every other crossing sign.
+* {forward (full := TauCeti.OrientedPDCode.card_false_bitFlip_add_negativeCrossingCount_changeCrossing_mod_two)}`OrientedPDCode.card_false_bitFlip_add_negativeCrossingCount_changeCrossing_mod_two`:
+  flipping the state bit at $`i` preserves the parity of $`\#\{j \mid s(j) = \mathrm{false}\} + n_-`
+  across a crossing change.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1
   (crossing changes and crossing signs).
 -/
 
@@ -62,7 +72,7 @@ namespace PDCode
 
 variable {n : ℕ}
 
-/-- Switch the over- and under-strands at crossing `i` of a PD-code, keeping the half-edges in
+/-- Switch the over- and under-strands at crossing {lean}`i` of a PD-code, keeping the half-edges in
 their slots, the arcs, the crossing-free circles, and every other crossing unchanged. -/
 def changeCrossing (D : PDCode n) (i : Fin n) : PDCode n where
   halfEdge := D.halfEdge
@@ -84,7 +94,8 @@ variable (D : PDCode n) (i : Fin n)
 @[simp] theorem changeCrossing_crossinglessComponentCount :
     (D.changeCrossing i).crossinglessComponentCount = D.crossinglessComponentCount := (rfl)
 
-/-- The over-pair function of `D.changeCrossing i` updates `D.overPair` at `i` by negation. -/
+/-- The over-pair function of {lean}`D.changeCrossing i` updates {lean}`D.overPair` at {lean}`i` by
+negation. -/
 theorem changeCrossing_overPair :
     (D.changeCrossing i).overPair = Function.update D.overPair i (!D.overPair i) := (rfl)
 
@@ -189,7 +200,7 @@ theorem changeCrossing_comm (j : Fin n) :
 @[simp] theorem faceCount_changeCrossing : (D.changeCrossing i).faceCount = D.faceCount := by
   simp [faceCount_def]
 
-/-- Switching a crossing keeps the permutation triple of the underlying `4`-valent graph. -/
+/-- Switching a crossing keeps the permutation triple of the underlying $`4`-valent graph. -/
 @[simp] theorem toPermutationTriple_changeCrossing :
     (D.changeCrossing i).toPermutationTriple = D.toPermutationTriple :=
   PermutationTriple.ext_of_two (by simp) (by simp)
@@ -220,13 +231,13 @@ theorem componentCount_changeCrossing :
   simp [componentCount_eq]
 
 /-- Switching a crossing does not change how a prescribed family of local smoothings reconnects the
-half-edges; only which of the two local smoothings at `i` is the `A`-smoothing flips. -/
+half-edges; only which of the two local smoothings at {lean}`i` is the $`A`-smoothing flips. -/
 @[simp] theorem smoothingTurn_changeCrossing (b : Fin n → Bool) :
     (D.changeCrossing i).smoothingTurn b = D.smoothingTurn b := by
   simp [smoothingTurn_def]
 
-/-- On `D.changeCrossing i`, a state `s` selects the same local smoothings as `bitFlip i s`
-on `D`. -/
+/-- On {lean}`D.changeCrossing i`, a state {lean}`s` selects the same local smoothings as
+{lean}`bitFlip i s` on {lean}`D`. -/
 @[simp] theorem smoothingChoice_changeCrossing (s : Fin n → Bool) :
     (D.changeCrossing i).smoothingChoice s = D.smoothingChoice (bitFlip i s) := by
   funext j
@@ -235,30 +246,31 @@ on `D`. -/
     cases hs : s j <;> simp [hs]
   · cases hs : s j <;> simp [hs, hj]
 
-/-- Flipping the state bit at `i` matches the local smoothings of `D.changeCrossing i` with those
-of `D`. -/
+/-- Flipping the state bit at {lean}`i` matches the local smoothings of {lean}`D.changeCrossing i`
+with those of {lean}`D`. -/
 theorem smoothingChoice_changeCrossing_bitFlip (s : Fin n → Bool) :
     (D.changeCrossing i).smoothingChoice (bitFlip i s) = D.smoothingChoice s := by
   simp
 
-/-- On `D.changeCrossing i`, a state `s` traverses the same smoothed circles as
-`bitFlip i s` on `D`. -/
+/-- On {lean}`D.changeCrossing i`, a state {lean}`s` traverses the same smoothed circles as
+{lean}`bitFlip i s` on {lean}`D`. -/
 @[simp] theorem statePerm_changeCrossing (s : Fin n → Bool) :
     (D.changeCrossing i).statePerm s = D.statePerm (bitFlip i s) := by
   simp [statePerm_def]
 
-/-- Flipping the state bit at `i` preserves the smoothed traversal across a crossing change. -/
+/-- Flipping the state bit at {lean}`i` preserves the smoothed traversal across a crossing change.
+-/
 theorem statePerm_changeCrossing_bitFlip (s : Fin n → Bool) :
     (D.changeCrossing i).statePerm (bitFlip i s) = D.statePerm s := by
   simp
 
-/-- On `D.changeCrossing i`, a state `s` produces the same number of circles as
-`bitFlip i s` on `D`. -/
+/-- On {lean}`D.changeCrossing i`, a state {lean}`s` produces the same number of circles as
+{lean}`bitFlip i s` on {lean}`D`. -/
 @[simp] theorem stateLoopCount_changeCrossing (s : Fin n → Bool) :
     (D.changeCrossing i).stateLoopCount s = D.stateLoopCount (bitFlip i s) := by
   simp [stateLoopCount_def]
 
-/-- Flipping the state bit at `i` preserves the circle count across a crossing change. -/
+/-- Flipping the state bit at {lean}`i` preserves the circle count across a crossing change. -/
 theorem stateLoopCount_changeCrossing_bitFlip (s : Fin n → Bool) :
     (D.changeCrossing i).stateLoopCount (bitFlip i s) = D.stateLoopCount s := by
   simp
@@ -271,7 +283,7 @@ namespace OrientedPDCode
 
 variable {n : ℕ}
 
-/-- Switch the over- and under-strands at crossing `i` of an oriented PD-code, keeping the
+/-- Switch the over- and under-strands at crossing {lean}`i` of an oriented PD-code, keeping the
 orientation of every half-edge and crossing-free circle. -/
 def changeCrossing (D : OrientedPDCode n) (i : Fin n) : OrientedPDCode n where
   toPDCode := D.toPDCode.changeCrossing i
@@ -340,7 +352,7 @@ theorem changeCrossing_comm (j : Fin n) :
     (D.changeCrossing i).rotateCrossing j = (D.rotateCrossing j).changeCrossing i := by
   apply OrientedPDCode.ext <;> simp
 
-/-- **Switching crossing `i` negates its crossing sign.** -/
+/-- *Switching crossing {lean}`i` negates its crossing sign.* -/
 @[simp] theorem crossingSign_changeCrossing_self :
     (D.changeCrossing i).crossingSign i = -D.crossingSign i := by
   rw [crossingSign_def, crossingSign_def]
@@ -349,12 +361,12 @@ theorem changeCrossing_comm (j : Fin n) :
   cases Bool.xor (D.orientation (D.crossing i 0)) (D.orientation (D.crossing i 1)) <;>
     cases D.overPair i <;> simp
 
-/-- **Switching crossing `i` leaves the sign of every other crossing unchanged.** -/
+/-- *Switching crossing {lean}`i` leaves the sign of every other crossing unchanged.* -/
 @[simp] theorem crossingSign_changeCrossing_of_ne {j : Fin n} (hj : j ≠ i) :
     (D.changeCrossing i).crossingSign j = D.crossingSign j := by
   simp [crossingSign_def, hj]
 
-/-- Switching crossing `i` shifts the writhe by `-2 * D.crossingSign i`. -/
+/-- Switching crossing {lean}`i` shifts the writhe by {lean}`-2 * D.crossingSign i`. -/
 theorem writhe_changeCrossing :
     (D.changeCrossing i).writhe = D.writhe - 2 * D.crossingSign i := by
   have h0 := Finset.add_sum_erase univ (D.changeCrossing i).crossingSign (mem_univ i)
@@ -365,7 +377,7 @@ theorem writhe_changeCrossing :
   rw [writhe_def, writhe_def, ← h0, ← h1, herase, crossingSign_changeCrossing_self]
   ring
 
-/-- Switching a positive crossing increases `negativeCrossingCount` by one. -/
+/-- Switching a positive crossing increases {name}`negativeCrossingCount` by one. -/
 theorem negativeCrossingCount_changeCrossing_of_eq_one (hi : D.crossingSign i = 1) :
     (D.changeCrossing i).negativeCrossingCount = D.negativeCrossingCount + 1 := by
   rw [negativeCrossingCount_def, negativeCrossingCount_def]
@@ -383,13 +395,13 @@ theorem negativeCrossingCount_changeCrossing_of_eq_one (hi : D.crossingSign i = 
         D.crossingSign_changeCrossing_of_ne i hj]
   rw [hset, card_insert_of_notMem hmem]
 
-/-- Switching a negative crossing decreases `negativeCrossingCount` by one. -/
+/-- Switching a negative crossing decreases {name}`negativeCrossingCount` by one. -/
 theorem negativeCrossingCount_changeCrossing_add_one_of_eq_neg_one (hi : D.crossingSign i = -1) :
     (D.changeCrossing i).negativeCrossingCount + 1 = D.negativeCrossingCount := by
   have h := (D.changeCrossing i).negativeCrossingCount_changeCrossing_of_eq_one i (by simp [hi])
   simpa using h.symm
 
-/-- Switching a positive crossing decreases `positiveCrossingCount` by one. -/
+/-- Switching a positive crossing decreases {name}`positiveCrossingCount` by one. -/
 theorem positiveCrossingCount_changeCrossing_add_one_of_eq_one (hi : D.crossingSign i = 1) :
     (D.changeCrossing i).positiveCrossingCount + 1 = D.positiveCrossingCount := by
   have h1 := D.positiveCrossingCount_add_negativeCrossingCount
@@ -397,7 +409,7 @@ theorem positiveCrossingCount_changeCrossing_add_one_of_eq_one (hi : D.crossingS
   have hneg := D.negativeCrossingCount_changeCrossing_of_eq_one i hi
   omega
 
-/-- Switching a negative crossing increases `positiveCrossingCount` by one. -/
+/-- Switching a negative crossing increases {name}`positiveCrossingCount` by one. -/
 theorem positiveCrossingCount_changeCrossing_of_eq_neg_one (hi : D.crossingSign i = -1) :
     (D.changeCrossing i).positiveCrossingCount = D.positiveCrossingCount + 1 := by
   have h1 := D.positiveCrossingCount_add_negativeCrossingCount
@@ -405,8 +417,8 @@ theorem positiveCrossingCount_changeCrossing_of_eq_neg_one (hi : D.crossingSign 
   have hneg := D.negativeCrossingCount_changeCrossing_add_one_of_eq_neg_one i hi
   omega
 
-/-- **Across a crossing change, flipping the state bit at `i` preserves the parity of
-`#{j | s j = false} + n₋`.** -/
+/-- *Across a crossing change, flipping the state bit at {lean}`i` preserves the parity of
+$`\#\{j \mid s(j) = \mathrm{false}\} + n_-`.* -/
 theorem card_false_bitFlip_add_negativeCrossingCount_changeCrossing_mod_two
     (s : Fin n → Bool) :
     (#{j | bitFlip i s j = false} + (D.changeCrossing i).negativeCrossingCount) % 2 =

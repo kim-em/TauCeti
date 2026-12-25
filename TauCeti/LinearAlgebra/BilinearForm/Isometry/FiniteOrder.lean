@@ -7,29 +7,35 @@ module
 
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometries of finite order fixing a coisotropic subspace
 
-Let `B` be a bilinear form on a module `M` in which `n • v = 0` with `n : ℕ` nonzero forces `v = 0`
-(`HasUniqueDiv M`), e.g. any `ℚ`- or `ℝ`-vector space, and let `L` be a submodule containing its
-`B`-orthogonal, `B.orthogonal L ≤ L`; for a symplectic form this says that `L` is coisotropic, and
-a Lagrangian subspace is the main example. This file proves that an isometry `f` of `B` which fixes
-`L` pointwise and has finite order is the identity
-(`LinearMap.IsOrthogonal.eq_one_of_isOfFinOrder`).
+Let $`B` be a bilinear form on a module $`M` in which $`n \cdot v = 0` with $`n : \mathbb{N}`
+nonzero forces $`v = 0` ({name}`HasUniqueDiv` for $`M`), e.g. any $`\mathbb{Q}`- or
+$`\mathbb{R}`-vector space, and let $`L` be a submodule containing its $`B`-orthogonal, the
+{name}`LinearMap.BilinForm.orthogonal` of $`L` with respect to $`B` satisfies $`B^{\perp}(L) \le L`;
+for a symplectic form this says that $`L` is coisotropic, and a Lagrangian subspace is the main
+example. This file proves that an isometry $`f` of $`B` which fixes $`L` pointwise and has finite
+order is the identity ({forward}`LinearMap.IsOrthogonal.eq_one_of_isOfFinOrder`).
 
-Write `N = f - 1`. For `n ∈ L` and any `v`, `B n (N v) = B (f n) (f v) - B n v = 0`, so `N` maps
-`M` into `B.orthogonal L ≤ L`, which `N` kills; hence `N² = 0` and `f ^ k = 1 + k N` for every
-`k`. If `f ^ m = 1` with `m ≠ 0`, then `m N = 0`, and `N = 0` by `HasUniqueDiv M`.
+Write $`N = f - 1`. For $`n \in L` and any $`v`, $`B(n, N(v)) = B(f(n), f(v)) - B(n, v) = 0`, so
+$`N` maps $`M` into the {name}`LinearMap.BilinForm.orthogonal` of $`L` with respect to $`B`
+satisfies $`B^{\perp}(L) \le L`, which $`N` kills; hence $`N^2 = 0` and $`f^k = 1 + k N` for every
+$`k`. If $`f^m = 1` with $`m \ne 0`, then $`m \cdot N = 0`, and $`N = 0` by {name}`HasUniqueDiv` for
+$`M`.
 
-The geometric use is a symplectic toric manifold: the differential at `x` of an element of the
-stabilizer of `x` is a linear symplectic map fixing the orbit tangent space, which is Lagrangian
-when the action is locally free at `x`, and it has finite order since that stabilizer is finite.
+The geometric use is a symplectic toric manifold: the differential at $`x` of an element of the
+stabilizer of $`x` is a linear symplectic map fixing the orbit tangent space, which is Lagrangian
+when the action is locally free at $`x`, and it has finite order since that stabilizer is finite.
 
 ## Main results
 
-* `LinearMap.IsOrthogonal.eq_one_of_isOfFinOrder`: an isometry of finite order fixing pointwise a
-  submodule that contains its orthogonal is the identity.
+* {forward}`LinearMap.IsOrthogonal.eq_one_of_isOfFinOrder`: an isometry of finite order fixing
+  pointwise a submodule that contains its orthogonal is the identity.
 -/
 
 public section
@@ -39,10 +45,11 @@ namespace LinearMap.IsOrthogonal
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [HasUniqueDiv M]
   {B : LinearMap.BilinForm R M} {f : Module.End R M} {L : Submodule R M}
 
-/-- **Isometries of finite order fixing a coisotropic subspace are trivial.** Let `B` be a bilinear
-form on a module in which `n • v = 0` with `n : ℕ` nonzero forces `v = 0` (`HasUniqueDiv`), e.g.
-any `ℚ`- or `ℝ`-vector space, and `L` a submodule containing its `B`-orthogonal. An isometry of `B`
-of finite order which fixes every vector of `L` is the identity. -/
+/-- *Isometries of finite order fixing a coisotropic subspace are trivial.* Let {lean}`B` be a
+bilinear form on a module in which $`n \cdot v = 0` with $`n : \mathbb{N}` nonzero forces $`v = 0`
+({name}`HasUniqueDiv`), e.g. any $`\mathbb{Q}`- or $`\mathbb{R}`-vector space, and {lean}`L` a
+submodule containing its {lean}`B`-orthogonal. An isometry of {lean}`B` of finite order which fixes
+every vector of {lean}`L` is the identity. -/
 theorem eq_one_of_isOfFinOrder (hf : B.IsOrthogonal f) (hL : B.orthogonal L ≤ L)
     (hfL : ∀ v ∈ L, f v = v) (hfin : IsOfFinOrder f) : f = 1 := by
   -- `f v - v` is `B`-orthogonal to `L`, hence lies in `L` and is fixed by `f`.

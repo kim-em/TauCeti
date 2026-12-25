@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.PDCode.Reidemeister.Two.Circles
 public import TauCeti.KnotTheory.PDCode.Oriented.DisjointUnion
 
+set_option doc.verso true
+
 /-!
 # Oriented Reidemeister clasps between two crossing-free circles
 
@@ -16,15 +18,16 @@ are opposite, and its writhe is zero. Adjoining this clasp to any oriented diagr
 same normalized bracket and Jones polynomial as adjoining the two oriented crossing-free
 circles. Both over-component choices and all four component orientations are included.
 
-The slot orientations follow those of `OrientedPDCode.insertCircleClasp`, with both outside
-arcs closed. Disjoint union transports the local polynomial identity into the surrounding
-code without assuming that it is nonempty or planar.
+The slot orientations follow those of
+{name (scope := "TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Two.Basic")}`OrientedPDCode.insertCircleClasp`,
+with both outside arcs closed. Disjoint union transports the local polynomial identity into the
+surrounding code without assuming that it is nonempty or planar.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, GTM 175 (1997), Chapter 3,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, GTM 175 (1997), Chapter 3,
   Lemma 3.3 and Theorem 3.5.
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395–407.
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395–407.
 -/
 
 public section
@@ -33,9 +36,9 @@ namespace TauCeti.OrientedPDCode
 
 open PDCode
 
-/-- Orient the two circles of the closed Reidemeister clasp by `o₁` and `o₂`.
-At its first crossing, slots `2` and `3` have directions `o₁` and `o₂`, respectively.
-The bit `b` selects its over-strand. -/
+/-- Orient the two circles of the closed Reidemeister clasp by {lean}`o₁` and {lean}`o₂`.
+At its first crossing, slots $`2` and $`3` have directions {lean}`o₁` and {lean}`o₂`, respectively.
+The bit {lean}`b` selects its over-strand. -/
 def twoCircleClasp (o₁ o₂ b : Bool) : OrientedPDCode 2 where
   toPDCode := PDCode.twoCircleClasp b
   orientation x :=
@@ -59,7 +62,7 @@ def twoCircleClasp (o₁ o₂ b : Bool) : OrientedPDCode 2 where
 @[simp] theorem toPDCode_twoCircleClasp (o₁ o₂ b : Bool) :
     (twoCircleClasp o₁ o₂ b).toPDCode = PDCode.twoCircleClasp b := (rfl)
 
-/-- The first component has direction `o₁`, and the second has direction `o₂`. -/
+/-- The first component has direction {lean}`o₁`, and the second has direction {lean}`o₂`. -/
 @[simp] theorem orientation_twoCircleClasp (o₁ o₂ b : Bool) (i : Fin 2) (s : Fin 4) :
     (twoCircleClasp o₁ o₂ b).orientation (crossingSlotEquiv 2 (i, s)) =
       (if i = 0 then ![!o₁, !o₂, o₁, o₂] else ![!o₂, !o₁, o₂, o₁]) s := by
@@ -104,7 +107,7 @@ def twoCircleClasp (o₁ o₂ b : Bool) : OrientedPDCode 2 where
   · simp
 
 /-- Adjoin a cancelling clasp between two additional oriented circles in a disc disjoint
-from `D`. Compare it with `(D.adjoinCircle o₁).adjoinCircle o₂`. -/
+from {lean}`D`. Compare it with {lean}`(D.adjoinCircle o₁).adjoinCircle o₂`. -/
 def adjoinTwoCircleClasp {n : ℕ} (D : OrientedPDCode n) (o₁ o₂ b : Bool) : OrientedPDCode (n + 2) :=
   D.disjointUnion (twoCircleClasp o₁ o₂ b)
 

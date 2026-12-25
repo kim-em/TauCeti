@@ -8,32 +8,40 @@ module
 public import Mathlib.LinearAlgebra.Alternating.Curry
 import Mathlib.Algebra.Group.Action.FunLike
 import TauCeti.LinearAlgebra.Alternating.Curry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars for alternating maps
 
-Given an `A`-alternating map `f : M [⋀^ι]→ₗ[A] N` and a compatible action of `R` on `A`, `M`,
-and `N`, `AlternatingMap.restrictScalars R f` reinterprets `f` as an `R`-alternating map
-`M [⋀^ι]→ₗ[R] N` with the same underlying function. This is the alternating counterpart of
-`MultilinearMap.restrictScalars`.
+Given an $`A`-alternating map {forward_lean}``f : M [⋀^ι]→ₗ[A] N`` and a compatible action of
+$`R` on $`A`, $`M`, and $`N`, {forward_lean}`AlternatingMap.restrictScalars R f` reinterprets
+$`f` as an $`R`-alternating map {forward_lean}``M [⋀^ι]→ₗ[R] N`` with the same underlying
+function. This is the alternating counterpart of
+{name}`MultilinearMap.restrictScalars`.
 
 ## Main definitions
 
-* `AlternatingMap.instIsScalarTower`: pointwise `IsScalarTower` instance on `M [⋀^ι]→ₗ[R] N`.
-* `AlternatingMap.restrictScalars`: scalar restriction `M [⋀^ι]→ₗ[A] N → M [⋀^ι]→ₗ[R] N`.
-* `AlternatingMap.restrictScalarsₗ`: `AlternatingMap.restrictScalars` bundled as a linear map.
-* `AlternatingMap.ofRestrictScalars`: upgrade an `R`-alternating map that is `A`-homogeneous in
-  each coordinate to an `A`-alternating map `M [⋀^ι]→ₗ[A] N`.
-* `AlternatingMap.ofRestrictScalarsOfCurryLeftApplySMul`: upgrade an `R`-alternating map in `n + 1`
-  arguments that is `A`-homogeneous in its first argument (`curryLeft`) to
-  `M [⋀^Fin (n + 1)]→ₗ[A] N`.
+* {forward}`AlternatingMap.instIsScalarTower`: pointwise {name}`IsScalarTower` instance on
+  from $`M` to $`N` over $`R` indexed by $`\iota`.
+* {forward}`AlternatingMap.restrictScalars`: scalar restriction from alternating maps from $`M` to
+  $`N` over $`A` indexed by $`\iota` to those over $`R`.
+* {forward}`AlternatingMap.restrictScalarsₗ`: {forward}`AlternatingMap.restrictScalars` bundled as a
+  linear map.
+* {forward}`AlternatingMap.ofRestrictScalars`: upgrade an $`R`-alternating map that is
+  $`A`-homogeneous in each coordinate to an $`A`-alternating map from $`M` to $`N` over $`A` indexed
+  by $`\iota`.
+* {forward}`AlternatingMap.ofRestrictScalarsOfCurryLeftApplySMul`: upgrade an $`R`-alternating map
+  in $`n + 1` arguments that is $`A`-homogeneous in its first argument
+  ({name}`AlternatingMap.curryLeft`) to {forward_lean}``M [⋀^Fin (n + 1)]→ₗ[A] N``.
 -/
 
 public section
 
 namespace AlternatingMap
 
-/-- Pointwise `IsScalarTower` instance on `M [⋀^ι]→ₗ[R] N`. -/
+/-- Pointwise {name}`IsScalarTower` instance on {lean}`M [⋀^ι]→ₗ[R] N`. -/
 instance instIsScalarTower {R M N ι S T : Type*} [Semiring R] [AddCommMonoid M] [AddCommMonoid N]
     [Module R M] [Module R N] [Monoid S] [Monoid T] [DistribMulAction S N] [DistribMulAction T N]
     [SMulCommClass R S N] [SMulCommClass R T N] [SMul S T] [IsScalarTower S T N] :
@@ -46,8 +54,8 @@ variable (R : Type*) {A M N ι : Type*} [Semiring R] [Semiring A] [SMul R A]
   [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module A M] [IsScalarTower R A M]
   [Module R N] [Module A N] [IsScalarTower R A N]
 
-/-- Reinterpret an `A`-alternating map as an `R`-alternating map when the actions of `R` and `A`
-form scalar towers on the domain and codomain. -/
+/-- Reinterpret an {lean}`A`-alternating map as an {lean}`R`-alternating map when the actions of
+{lean}`R` and {lean}`A` form scalar towers on the domain and codomain. -/
 def restrictScalars (f : M [⋀^ι]→ₗ[A] N) : M [⋀^ι]→ₗ[R] N where
   toMultilinearMap := f.toMultilinearMap.restrictScalars R
   map_eq_zero_of_eq' := f.map_eq_zero_of_eq'
@@ -84,7 +92,7 @@ theorem restrictScalars_smul {S : Type*} [Monoid S] [DistribMulAction S N]
     [SMulCommClass A S N] [SMulCommClass R S N] (c : S) (f : M [⋀^ι]→ₗ[A] N) :
     (c • f).restrictScalars R = c • f.restrictScalars R := ext fun _ ↦ rfl
 
-/-- `AlternatingMap.restrictScalars` as an `S`-linear map. -/
+/-- {name}`AlternatingMap.restrictScalars` as an {lean}`S`-linear map. -/
 def restrictScalarsₗ (S : Type*) [Semiring S] [Module S N]
     [SMulCommClass A S N] [SMulCommClass R S N] :
     (M [⋀^ι]→ₗ[A] N) →ₗ[S] M [⋀^ι]→ₗ[R] N where
@@ -105,8 +113,8 @@ variable (A : Type*) {R M N ι : Type*} [Semiring R] [Semiring A]
   [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module A M]
   [Module R N] [Module A N]
 
-/-- Upgrade an `R`-alternating map `g` to an `A`-alternating map given `A`-homogeneity in each
-coordinate. -/
+/-- Upgrade an {lean}`R`-alternating map {lean}`g` to an {lean}`A`-alternating map given
+{lean}`A`-homogeneity in each coordinate. -/
 def ofRestrictScalars [hdec₀ : DecidableEq ι] (g : M [⋀^ι]→ₗ[R] N)
     (h : ∀ (v : ι → M) (i : ι) (a : A) (x : M),
       g (Function.update v i (a • x)) = a • g (Function.update v i x)) :
@@ -173,8 +181,8 @@ variable (R : Type*) {A M N : Type*} [CommSemiring R] [CommSemiring A] [SMul R A
 theorem curryLeft_restrictScalars {n : ℕ} (f : M [⋀^Fin (n + 1)]→ₗ[A] N) (x : M) :
     (f.restrictScalars R).curryLeft x = (f.curryLeft x).restrictScalars R := ext fun _ ↦ rfl
 
-/-- Currying an `A`-multilinear alternating map after scalar restriction commutes with `A`-scalar
-multiplication in the first argument. -/
+/-- Currying an {lean}`A`-multilinear alternating map after scalar restriction commutes with
+{lean}`A`-scalar multiplication in the first argument. -/
 theorem curryLeft_restrictScalars_apply_smul [SMulCommClass R A N] {n : ℕ}
     (f : M [⋀^Fin (n + 1)]→ₗ[A] N) (a : A) (m : M) :
     (f.restrictScalars R).curryLeft (a • m) = a • (f.curryLeft m).restrictScalars R := by
@@ -188,8 +196,8 @@ variable (A : Type*) {R M N : Type*} [CommSemiring R] [Semiring A]
   [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module A M] [Module R N] [Module A N]
   {n : ℕ}
 
-/-- Upgrade an `R`-alternating map `f` to an `A`-alternating map given `A`-homogeneity in its
-first argument (`curryLeft`). -/
+/-- Upgrade an {lean}`R`-alternating map {lean}`f` to an {lean}`A`-alternating map given
+{lean}`A`-homogeneity in its first argument ({name}`curryLeft`). -/
 def ofRestrictScalarsOfCurryLeftApplySMul (f : M [⋀^Fin (n + 1)]→ₗ[R] N)
     (hf : ∀ (a : A) (m : M) (w : Fin n → M), f.curryLeft (a • m) w = a • f.curryLeft m w) :
     M [⋀^Fin (n + 1)]→ₗ[A] N :=
@@ -222,8 +230,9 @@ theorem ofRestrictScalarsOfCurryLeftApplySMul_restrictScalars {R A M N : Type*}
       (f.restrictScalars R).curryLeft (a • m) w = a • (f.restrictScalars R).curryLeft m w) :
     (f.restrictScalars R).ofRestrictScalarsOfCurryLeftApplySMul A hf = f := ext fun _ ↦ rfl
 
-/-- An `R`-alternating map in `n + 1` variables lifts uniquely along `restrictScalars R` to an
-`A`-alternating map if and only if it is `A`-homogeneous in its first argument (`curryLeft`). -/
+/-- An {lean}`R`-alternating map in $`n + 1` variables lifts uniquely along {name}`restrictScalars`
+{lean}`R` to an {lean}`A`-alternating map if and only if it is {lean}`A`-homogeneous in its first
+argument ({name}`curryLeft`). -/
 theorem existsUnique_restrictScalars_eq_iff_curryLeft_apply_smul (A : Type*) {R M N : Type*}
     [CommSemiring R] [Semiring A] [SMul R A] [AddCommMonoid M] [AddCommMonoid N]
     [Module R M] [Module A M] [IsScalarTower R A M] [Module R N] [Module A N] [IsScalarTower R A N]

@@ -11,65 +11,76 @@ public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
 import TauCeti.Algebra.Module.LinearMap.CompHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting coordinates along a ring homomorphism
 
-Let `σ : R →+* S` be a ring homomorphism, `b` a basis of an `R`-module `M` and `b'` a basis of an
-`S`-module `M'`, indexed by the same type. Applying `σ` to the coordinates in `b` and reading the
-result in `b'` gives the `σ`-semilinear map
+Let $`\sigma : R \to S` be a ring homomorphism, $`b` a basis of an $`R`-module $`M` and $`b'` a
+basis of an $`S`-module $`M'`, indexed by the same type. Applying $`\sigma` to the coordinates in
+$`b` and reading the result in $`b'` gives the $`\sigma`-semilinear map
+{forward}`Module.Basis.semilinearMap` of $`\sigma`, $`b` and $`b'`,
 
-`Module.Basis.semilinearMap σ b b' : ∑ₖ aₖ bₖ ↦ ∑ₖ σ(aₖ) b'ₖ`.
+$$`\sum_k a_k b_k \mapsto \sum_k \sigma(a_k) b'_k`.
 
-This is the comparison map between a based module and its scalar extension along `σ`, presented by
-a basis of the extension rather than by a tensor product. It applies `σ` to the matrices of linear
-maps and to determinants: a linear map `g` is intertwined with a linear map `f` exactly when its
-matrix in the bases `b'` is the image under `σ` of the matrix of `f` in the bases `b`, and the
-determinant in `b'` of the image of a family is `σ` of its determinant in `b`. When `σ` is
-injective and `S` is a domain, a family is linearly independent exactly when its image is. This is
-how invariants computed from matrices, such as the torsion of a based chain complex, are compared
-along a homomorphism of fields.
+This is the comparison map between a based module and its scalar extension along $`\sigma`,
+presented by a basis of the extension rather than by a tensor product. It applies $`\sigma` to the
+matrices of linear maps and to determinants: a linear map $`g` is intertwined with a linear map $`f`
+exactly when its matrix in the bases $`b'` is the image under $`\sigma` of the matrix of $`f` in the
+bases $`b`, and the determinant in $`b'` of the image of a family is $`\sigma` of its determinant in
+$`b`. When $`\sigma` is injective and $`S` is a domain, a family is linearly independent exactly
+when its image is. This is how invariants computed from matrices, such as the torsion of a based
+chain complex, are compared along a homomorphism of fields.
 
-When `σ` is invertible, a `σ`-semilinear equivalence `f : M ≃ₛₗ[σ] M'` carries a basis `b` of `M`
-to the basis `f ∘ b` of `M'` (`Module.Basis.mapₛₗ`), and so preserves `finrank`
-(`LinearEquiv.finrank_eqₛₗ`). For instance, a conjugate-linear equivalence of complex vector spaces
-carries complex bases to complex bases. Over any commutative star semiring, a finite basis `b`
-induces the conjugate-linear coordinate equivalence `Module.Basis.conjEquivFun`, and any basis
-induces the conjugation of the coordinates `Module.Basis.coordConj`, the involutive equivalence
-form of `Module.Basis.semilinearMap (starRingEnd R) b b`, which conjugates determinants.
+When $`\sigma` is invertible, a $`\sigma`-semilinear equivalence $`f` from $`M` to $`M'` carries a
+basis $`b` of $`M` to the basis $`f \circ b` of $`M'` ({forward}`Module.Basis.mapₛₗ`), and so
+preserves {forward_lean (ns := Module.Basis)}`finrank` ({forward}`LinearEquiv.finrank_eqₛₗ`). For
+instance, a conjugate-linear equivalence of complex vector spaces carries complex bases to complex
+bases. Over any commutative star semiring, a finite basis $`b` induces the conjugate-linear
+coordinate equivalence {forward}`Module.Basis.conjEquivFun`, and any basis induces the conjugation
+of the coordinates {forward}`Module.Basis.coordConj`, the involutive equivalence form of
+{forward}`Module.Basis.semilinearMap` of the conjugation {name}`starRingEnd` of $`R`, $`b` and
+$`b`, which conjugates determinants.
 
 ## Main declarations
 
-* `Module.Basis.semilinearMap`: the `σ`-semilinear map sending each `b k` to `b' k`.
-* `Module.Basis.repr_semilinearMap_apply`: its coordinates are the images of the coordinates under
-  `σ`.
-* `LinearMap.toMatrix_eq_map_toMatrix_iff`: it intertwines two linear maps exactly when their
-  matrices correspond under `σ`.
-* `Module.Basis.det_comp_semilinearMap`: the determinant of the image of a family is the image of
-  its determinant.
-* `Module.Basis.linearIndependent_semilinearMap_comp_iff`: along an injective homomorphism into a
-  domain, a family is linearly independent exactly when its image is.
-* `Module.Basis.mapₛₗ`: the image of a basis under a semilinear equivalence.
-* `Module.Basis.conjEquivFun`: the conjugate-linear coordinate equivalence `M ≃ₛₗ[starRingEnd R]
-  (ι → R)` of a finite basis.
-* `Module.Basis.coordConj`: the conjugation of the coordinates in a basis.
-* `Module.Basis.eq_coordConj_of_forall_map_eq`: a conjugate-linear map fixing the basis vectors
-  is the conjugation of the coordinates.
-* `Module.Basis.repr_map_of_forall_map_eq`: a conjugate-linear map fixing the basis vectors
+* {forward}`Module.Basis.semilinearMap`: the $`\sigma`-semilinear map sending each $`b(k)` to
+  $`b'(k)`.
+* {forward}`Module.Basis.repr_semilinearMap_apply`: its coordinates are the images of the
+  coordinates under $`\sigma`.
+* {forward}`LinearMap.toMatrix_eq_map_toMatrix_iff`: it intertwines two linear maps exactly when
+  their matrices correspond under $`\sigma`.
+* {forward}`Module.Basis.det_comp_semilinearMap`: the determinant of the image of a family is the
+  image of its determinant.
+* {forward}`Module.Basis.linearIndependent_semilinearMap_comp_iff`: along an injective homomorphism
+  into a domain, a family is linearly independent exactly when its image is.
+* {forward}`Module.Basis.mapₛₗ`: the image of a basis under a semilinear equivalence.
+* {forward}`Module.Basis.conjEquivFun`: the conjugate-linear coordinate equivalence
+  from $`M` to $`\iota \to R` of a finite basis.
+* {forward}`Module.Basis.coordConj`: the conjugation of the coordinates in a basis.
+* {forward}`Module.Basis.eq_coordConj_of_forall_map_eq`: a conjugate-linear map fixing the basis
+  vectors is the conjugation of the coordinates.
+* {forward}`Module.Basis.repr_map_of_forall_map_eq`: a conjugate-linear map fixing the basis vectors
   conjugates the coordinates.
-* `Module.Basis.det_coordConj_comp_comp_coordConj`: conjugating an endomorphism by it conjugates
-  the determinant.
-* `LinearEquiv.finrank_eqₛₗ`: semilinear equivalences along ring isomorphisms preserve `finrank`.
-* `LinearMap.map_sum_smul_eq_of_eq_single`: a `σ`-semilinear map to `ι → S` sending a family to
-  the standard basis applies `σ` to the coefficients of a linear combination of the family.
-* `Module.Basis.semilinearMapEquivFun`: evaluating `σ`-semilinear maps on a basis gives a
-  `K`-linear equivalence `(M →ₛₗ[σ] M') ≃ₗ[K] (ι → M')` for any commuting scalar action of `K`.
+* {forward}`Module.Basis.det_coordConj_comp_comp_coordConj`: conjugating an endomorphism by it
+  conjugates the determinant.
+* {forward}`LinearEquiv.finrank_eqₛₗ`: semilinear equivalences along ring isomorphisms preserve
+  {forward_lean (ns := Module.Basis)}`finrank`.
+* {forward}`LinearMap.map_sum_smul_eq_of_eq_single`: a $`\sigma`-semilinear map to $`\iota \to S`
+  sending a family to the standard basis applies $`\sigma` to the coefficients of a linear
+  combination of the family.
+* {forward}`Module.Basis.semilinearMapEquivFun`: evaluating $`\sigma`-semilinear maps on a basis
+  gives a $`K`-linear equivalence between the $`\sigma`-semilinear maps from $`M` to $`M'` and the
+  functions $`\iota \to M'` for any commuting scalar action of $`K`.
 
 ## References
 
-* `Module.Basis.semilinearMapEquivFun` is adapted and generalized from `New.Period.evalOnBasis` in
-  `grh/src/Lib/PadicHodge/Crystalline/HodgeTateForms.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* {forward}`Module.Basis.semilinearMapEquivFun` is adapted and generalized from the source's
+  evaluation-on-basis definition in
+  [grh/src/Lib/PadicHodge/Crystalline/HodgeTateForms.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/PadicHodge/Crystalline/HodgeTateForms.lean)
+  of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -84,8 +95,9 @@ variable {ι R S M M' : Type*} [Semiring R] [Semiring S] (σ : R →+* S)
   [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module S M']
   (b : Basis ι R M) (b' : Basis ι S M')
 
-/-- The `σ`-semilinear map `∑ₖ aₖ bₖ ↦ ∑ₖ σ(aₖ) b'ₖ`, which applies the ring homomorphism `σ` to
-the coordinates in the basis `b` and reads the result in the basis `b'`. -/
+/-- The {lean}`σ`-semilinear map $`\sum_k a_k b_k \mapsto \sum_k \sigma(a_k) b'_k`, which applies
+the ring homomorphism {lean}`σ` to the coordinates in the basis {lean}`b` and reads the result in
+the basis {lean}`b'`. -/
 def semilinearMap : M →ₛₗ[σ] M' :=
   b'.repr.symm.toLinearMap ∘ₛₗ Finsupp.mapRange.linearMap σ.toSemilinearMap ∘ₛₗ b.repr.toLinearMap
 
@@ -95,7 +107,7 @@ theorem repr_semilinearMap_apply (x : M) (k : ι) :
     b'.repr (b.semilinearMap σ b' x) k = σ (b.repr x k) := by
   simp [semilinearMap]
 
-/-- The map `semilinearMap σ b b'` sends the basis vector `b k` to `b' k`. -/
+/-- The map {lean}`semilinearMap σ b b'` sends the basis vector {lean}`b k` to {lean}`b' k`. -/
 @[simp]
 theorem semilinearMap_apply_self (k : ι) : b.semilinearMap σ b' (b k) = b' k :=
   b'.repr.injective <| Finsupp.ext fun l ↦ by
@@ -111,13 +123,13 @@ variable {ι R S M M' : Type*} [Semiring R] [Semiring S] (K : Type*) [Semiring K
   [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module S M'] [Module K M']
   [SMulCommClass S K M'] (b : Basis ι R M) (σ : R →+* S)
 
-/-- Evaluating a `σ`-semilinear map `M →ₛₗ[σ] M'` on an `R`-basis `b : Basis ι R M` gives a
-`K`-linear equivalence `(M →ₛₗ[σ] M') ≃ₗ[K] (ι → M')` for any semiring `K` whose scalar action on
-`M'` commutes with `S`.
+/-- Evaluating a {lean}`σ`-semilinear map {lean}`M →ₛₗ[σ] M'` on an {lean}`R`-basis
+{lean}`b : Basis ι R M` gives a {lean}`K`-linear equivalence {lean}`(M →ₛₗ[σ] M') ≃ₗ[K] (ι → M')`
+for any semiring {lean}`K` whose scalar action on {lean}`M'` commutes with {lean}`S`.
 
-Adapted and generalized from `New.Period.evalOnBasis` in
-`grh/src/Lib/PadicHodge/Crystalline/HodgeTateForms.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). -/
+Adapted and generalized from the source's evaluation-on-basis definition in
+[grh/src/Lib/PadicHodge/Crystalline/HodgeTateForms.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/PadicHodge/Crystalline/HodgeTateForms.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). -/
 def semilinearMapEquivFun : (M →ₛₗ[σ] M') ≃ₗ[K] (ι → M') :=
   letI : Module R M' := Module.compHom M' σ
   have hM' : ∀ (a : R) (m : M'), a • m = σ a • m := fun a m ↦
@@ -126,24 +138,24 @@ def semilinearMapEquivFun : (M →ₛₗ[σ] M') ≃ₗ[K] (ι → M') :=
     ⟨fun r k m ↦ by rw [hM', hM', smul_comm]⟩
   (LinearMap.semilinearEquivLinearOfCompHom K hM').trans (b.constr K).symm
 
-/-- Forward evaluation of `Module.Basis.semilinearMapEquivFun` evaluates the semilinear map on the
-basis vectors. -/
+/-- Forward evaluation of {name}`Module.Basis.semilinearMapEquivFun` evaluates the semilinear map on
+the basis vectors. -/
 @[simp]
 theorem semilinearMapEquivFun_apply (f : M →ₛₗ[σ] M') (i : ι) :
     b.semilinearMapEquivFun K σ f i = f (b i) := by
   simp only [semilinearMapEquivFun, LinearEquiv.trans_apply, b.constr_symm_apply,
     LinearMap.semilinearEquivLinearOfCompHom_apply]
 
-/-- Applying the inverse of `Module.Basis.semilinearMapEquivFun` to a tuple `v` gives a semilinear
-map taking `b i` to `v i`. -/
+/-- Applying the inverse of {name}`Module.Basis.semilinearMapEquivFun` to a tuple {lean}`v` gives a
+semilinear map taking {lean}`b i` to {lean}`v i`. -/
 @[simp]
 theorem semilinearMapEquivFun_symm_apply_basis (v : ι → M') (i : ι) :
     (b.semilinearMapEquivFun K σ).symm v (b i) = v i := by
   simpa only [semilinearMapEquivFun_apply] using
     congrFun ((b.semilinearMapEquivFun K σ).apply_symm_apply v) i
 
-/-- Coordinate formula for the inverse of `Module.Basis.semilinearMapEquivFun` at an arbitrary
-vector `x : M`. -/
+/-- Coordinate formula for the inverse of {name}`Module.Basis.semilinearMapEquivFun` at an arbitrary
+vector $`x : M`. -/
 theorem semilinearMapEquivFun_symm_apply (v : ι → M') (x : M) :
     (b.semilinearMapEquivFun K σ).symm v x = (b.repr x).sum fun i r ↦ σ r • v i := by
   conv_lhs => rw [← b.linearCombination_repr x, Finsupp.linearCombination_apply]
@@ -151,8 +163,8 @@ theorem semilinearMapEquivFun_symm_apply (v : ι → M') (x : M) :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [map_smulₛₗ, semilinearMapEquivFun_symm_apply_basis]
 
-/-- Evaluating the inverse of `Module.Basis.semilinearMapEquivFun` on a single-entry tuple
-`Pi.single i m'` scales `m'` by `σ (b.repr x i)`. -/
+/-- Evaluating the inverse of {name}`Module.Basis.semilinearMapEquivFun` on a single-entry tuple
+{lean}`(Pi.single i m' : ι → M')` scales {lean}`m'` by {lean}`σ (b.repr x i)`. -/
 @[simp]
 theorem semilinearMapEquivFun_symm_single_apply [DecidableEq ι] (i : ι) (m' : M') (x : M) :
     (b.semilinearMapEquivFun K σ).symm (Pi.single i m') x = σ (b.repr x i) • m' := by
@@ -169,8 +181,8 @@ section CommRing
 variable {ι R S M M' : Type*} [CommRing R] [CommRing S] (σ : R →+* S)
   [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module S M'] [Fintype ι] [DecidableEq ι]
 
-/-- The determinant in the basis `b'` of the image of a family `v` is the image under `σ` of the
-determinant of `v` in the basis `b`. -/
+/-- The determinant in the basis {lean}`b'` of the image of a family {lean}`v` is the image under
+{lean}`σ` of the determinant of {lean}`v` in the basis {lean}`b`. -/
 theorem det_comp_semilinearMap (b : Basis ι R M) (b' : Basis ι S M') (v : ι → M) :
     b'.det (b.semilinearMap σ b' ∘ v) = σ (b.det v) := by
   rw [det_apply, det_apply, RingHom.map_det]
@@ -185,8 +197,8 @@ section Domain
 variable {ι K L M M' : Type*} [CommRing K] [CommRing L] [IsDomain L] (σ : K →+* L)
   [AddCommGroup M] [Module K M] [AddCommGroup M'] [Module L M'] [Finite ι]
 
-/-- Along an injective ring homomorphism `σ` into a domain, a family `v` of vectors is linearly
-independent exactly when its image under `semilinearMap σ b b'` is. -/
+/-- Along an injective ring homomorphism {lean}`σ` into a domain, a family {lean}`v` of vectors is
+linearly independent exactly when its image under {lean}`semilinearMap σ b b'` is. -/
 theorem linearIndependent_semilinearMap_comp_iff (hσ : Function.Injective σ) (b : Basis ι K M)
     (b' : Basis ι L M') {κ : Type*} {v : κ → M} :
     LinearIndependent L (b.semilinearMap σ b' ∘ v) ↔ LinearIndependent K v := by
@@ -210,21 +222,22 @@ variable {ι R S M M' : Type*} [Semiring R] [Semiring S] {σ : R →+* S} {σ' :
   [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
   [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module S M']
 
-/-- The image `f ∘ b` of a basis `b` under a `σ`-semilinear equivalence `f`, a basis over the
-target scalars. This is the semilinear version of `Module.Basis.map`. -/
+/-- The image $`f \circ b` of a basis {lean}`b` under a {lean}`σ`-semilinear equivalence {lean}`f`,
+a basis over the target scalars. This is the semilinear version of {name}`Module.Basis.map`. -/
 def mapₛₗ (b : Basis ι R M) (f : M ≃ₛₗ[σ] M') : Basis ι S M' :=
   let e : R ≃ₛₗ[σ] S :=
     { (RingHomInvPair.toRingEquiv σ σ').toAddEquiv with
       map_smul' := fun r x ↦ by simp }
   Basis.ofRepr (f.symm.trans (b.repr.trans (Finsupp.mapRange.linearEquiv e)))
 
-/-- The mapped basis `b.mapₛₗ f` consists of the images `f (b i)` of the basis vectors. -/
+/-- The mapped basis {lean}`b.mapₛₗ f` consists of the images {lean}`f (b i)` of the basis vectors.
+-/
 @[simp]
 theorem mapₛₗ_apply (b : Basis ι R M) (f : M ≃ₛₗ[σ] M') (i : ι) : b.mapₛₗ f i = f (b i) := by
   simp [mapₛₗ]
 
-/-- The coordinates of a vector in the mapped basis `b.mapₛₗ f` are the `σ`-images of the
-coordinates of `f.symm x` in `b`. -/
+/-- The coordinates of a vector in the mapped basis {lean}`b.mapₛₗ f` are the {lean}`σ`-images of
+the coordinates of {lean}`f.symm x` in {lean}`b`. -/
 @[simp]
 theorem mapₛₗ_repr (b : Basis ι R M) (f : M ≃ₛₗ[σ] M') (x : M') (i : ι) :
     (b.mapₛₗ f).repr x i = σ (b.repr (f.symm x) i) := by
@@ -236,23 +249,25 @@ section ConjEquivFun
 
 variable {ι R M : Type*} [CommSemiring R] [StarRing R] [AddCommMonoid M] [Module R M]
 
-/-- The conjugate-linear equivalence `M ≃ₛₗ[starRingEnd R] (ι → R)` sending a vector to the
-entrywise conjugate of its coordinate tuple in the basis `b`, dual to `Module.Basis.equivFun`. -/
+/-- The conjugate-linear equivalence {lean}`M ≃ₛₗ[starRingEnd R] (ι → R)` sending a vector to the
+entrywise conjugate of its coordinate tuple in the basis {lean}`b`, dual to
+{name}`Module.Basis.equivFun`. -/
 def conjEquivFun [Finite ι] (b : Basis ι R M) : M ≃ₛₗ[starRingEnd R] (ι → R) :=
   b.equivFun.trans (starLinearEquiv R)
 
-/-- Evaluating `b.conjEquivFun` at a vector returns its conjugated coordinate tuple. -/
+/-- Evaluating {lean}`b.conjEquivFun` at a vector returns its conjugated coordinate tuple. -/
 @[simp]
 theorem conjEquivFun_apply [Finite ι] (b : Basis ι R M) (m : M) (i : ι) :
     b.conjEquivFun m i = star (b.repr m i) := by
   simp [conjEquivFun]
 
-/-- Evaluating `b.conjEquivFun.symm` reconstructs a vector from conjugated coordinates. -/
+/-- Evaluating {lean}`b.conjEquivFun.symm` reconstructs a vector from conjugated coordinates. -/
 theorem conjEquivFun_symm_apply [Fintype ι] (b : Basis ι R M) (x : ι → R) :
     b.conjEquivFun.symm x = ∑ i, star (x i) • b i := by
   simp [conjEquivFun, equivFun_symm_apply]
 
-/-- `b.conjEquivFun` sends the `j`-th basis vector to the `j`-th standard basis vector. -/
+/-- {lean}`b.conjEquivFun` sends the {lean}`j`-th basis vector to the {lean}`j`-th standard basis
+vector. -/
 @[simp]
 theorem conjEquivFun_self [Finite ι] (b : Basis ι R M) (j : ι) :
     b.conjEquivFun (b j) = Pi.basisFun R ι j := by
@@ -268,13 +283,14 @@ section CoordConj
 variable {ι R M : Type*} [CommSemiring R] [StarRing R] [AddCommMonoid M] [Module R M]
   (b : Basis ι R M)
 
-/-- The **conjugation of the coordinates** in a basis `b`, the conjugate-linear involution
-`∑ₖ aₖ bₖ ↦ ∑ₖ star(aₖ) bₖ`. It is `Module.Basis.semilinearMap (starRingEnd R) b b` as an
-equivalence. -/
+/-- The *conjugation of the coordinates* in a basis {lean}`b`, the conjugate-linear involution
+$`\sum_k a_k b_k \mapsto \sum_k \operatorname{star}(a_k) b_k`. It is
+{lean}`Module.Basis.semilinearMap (starRingEnd R) b b` as an equivalence. -/
 def coordConj : M ≃ₛₗ[starRingEnd R] M :=
   .ofInvolutive (b.semilinearMap (starRingEnd R) b) fun m ↦ b.ext_elem fun i ↦ by simp
 
-/-- As a function, the conjugation of the coordinates is `semilinearMap (starRingEnd R) b b`. -/
+/-- As a function, the conjugation of the coordinates is {lean}`semilinearMap (starRingEnd R) b b`.
+-/
 theorem coe_coordConj : ⇑b.coordConj = b.semilinearMap (starRingEnd R) b :=
   LinearEquiv.coe_ofInvolutive _ _
 
@@ -283,7 +299,7 @@ theorem coe_coordConj : ⇑b.coordConj = b.semilinearMap (starRingEnd R) b :=
 theorem repr_coordConj (m : M) (i : ι) : b.repr (b.coordConj m) i = star (b.repr m i) := by
   simp [coe_coordConj, starRingEnd_apply]
 
-/-- The conjugation of the coordinates conjugates the coefficients of the expansion in `b`. -/
+/-- The conjugation of the coordinates conjugates the coefficients of the expansion in {lean}`b`. -/
 theorem coordConj_apply [Fintype ι] (m : M) : b.coordConj m = ∑ i, star (b.repr m i) • b i := by
   conv_lhs => rw [← b.sum_repr (b.coordConj m)]
   simp
@@ -303,14 +319,14 @@ theorem coordConj_coordConj (m : M) : b.coordConj (b.coordConj m) = m :=
 theorem coordConj_symm : b.coordConj.symm = b.coordConj :=
   LinearEquiv.ext fun m ↦ b.coordConj.injective (by simp)
 
-/-- A conjugate-linear map fixing every vector of the basis `b` is the conjugation of the
-coordinates in `b`. -/
+/-- A conjugate-linear map fixing every vector of the basis {lean}`b` is the conjugation of the
+coordinates in {lean}`b`. -/
 theorem eq_coordConj_of_forall_map_eq (f : M →ₛₗ[starRingEnd R] M) (hf : ∀ i, f (b i) = b i) :
     f = b.coordConj.toLinearMap :=
   b.ext fun i ↦ by simp [hf]
 
-/-- A conjugate-linear map fixing every vector of the basis `b` conjugates the coordinates
-in `b`. -/
+/-- A conjugate-linear map fixing every vector of the basis {lean}`b` conjugates the coordinates
+in {lean}`b`. -/
 theorem repr_map_of_forall_map_eq (f : M →ₛₗ[starRingEnd R] M) (hf : ∀ i, f (b i) = b i) (m : M)
     (i : ι) : b.repr (f m) i = star (b.repr m i) := by
   rw [b.eq_coordConj_of_forall_map_eq f hf]
@@ -322,8 +338,9 @@ section CoordConjDet
 
 variable {ι R M : Type*} [CommRing R] [StarRing R] [AddCommGroup M] [Module R M] [Finite ι]
 
-/-- **Conjugating an endomorphism by the conjugation of the coordinates conjugates its
-determinant**: the matrix of `κ ∘ f ∘ κ` in the basis is the conjugate of the matrix of `f`. -/
+/-- *Conjugating an endomorphism by the conjugation of the coordinates conjugates its determinant*:
+the matrix of $`\kappa \circ f \circ \kappa` in the basis is the conjugate of the matrix of
+{lean}`f`. -/
 @[simp]
 theorem det_coordConj_comp_comp_coordConj (b : Basis ι R M) (f : M →ₗ[R] M) :
     LinearMap.det (b.coordConj.toLinearMap ∘ₛₗ f ∘ₛₗ b.coordConj.toLinearMap) =
@@ -347,8 +364,9 @@ variable {R S M M' : Type*} [Semiring R] [Semiring S] {σ : R →+* S} {σ' : S 
   [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
   [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module S M']
 
-/-- A semilinear equivalence along a ring isomorphism preserves `finrank`. This is the semilinear
-version of `LinearEquiv.finrank_eq`. -/
+/-- A semilinear equivalence along a ring isomorphism preserves
+{forward_lean (ns := Module.Basis)}`finrank`. This is the semilinear version of
+{name}`LinearEquiv.finrank_eq`. -/
 theorem finrank_eqₛₗ (f : M ≃ₛₗ[σ] M') : Module.finrank R M = Module.finrank S M' := by
   have := lift_rank_eq_of_equiv_equiv σ f.toAddEquiv
     ⟨fun r s h ↦ by simpa using congrArg σ' h, fun r ↦ ⟨σ' r, by simp⟩⟩ (map_smulₛₗ f)
@@ -365,10 +383,10 @@ variable {ι κ R S M M' N N' : Type*} [CommSemiring R] [CommSemiring S] {σ : R
   [AddCommMonoid N] [Module R N] [AddCommMonoid N'] [Module S N']
   [Fintype ι] [DecidableEq ι] [Finite κ]
 
-/-- Let `f : M → N` and `g : M' → N'` be linear maps. The matrix of `g` in the bases `b'` and `c'`
-is the image under `σ` of the matrix of `f` in the bases `b` and `c` exactly when `g` is
-intertwined with `f` by the maps `Module.Basis.semilinearMap σ b b'` and
-`Module.Basis.semilinearMap σ c c'`. -/
+/-- Let $`f : M \to N` and $`g : M' \to N'` be linear maps. The matrix of {lean}`g` in the bases
+{lean}`b'` and {lean}`c'` is the image under {lean}`σ` of the matrix of {lean}`f` in the bases
+{lean}`b` and {lean}`c` exactly when {lean}`g` is intertwined with {lean}`f` by the maps
+{lean}`Module.Basis.semilinearMap σ b b'` and {lean}`Module.Basis.semilinearMap σ c c'`. -/
 theorem toMatrix_eq_map_toMatrix_iff {b : Module.Basis ι R M} {b' : Module.Basis ι S M'}
     {c : Module.Basis κ R N} {c' : Module.Basis κ S N'} {f : M →ₗ[R] N} {g : M' →ₗ[S] N'} :
     toMatrix b' c' g = (toMatrix b c f).map σ ↔
@@ -385,8 +403,9 @@ end ToMatrix
 variable {ι R S M : Type*} [Semiring R] [Semiring S] {σ : R →+* S} [AddCommMonoid M] [Module R M]
   [Fintype ι] [DecidableEq ι]
 
-/-- A `σ`-semilinear map `f` to `ι → S` sending a family `e` to the standard basis sends
-`∑ᵢ cᵢ • eᵢ` to the family of images `σ (cᵢ)` of the coefficients. -/
+/-- A {lean}`σ`-semilinear map {lean}`f` to $`\iota \to S` sending a family {lean}`e` to the
+standard basis sends $`\sum_i c_i \cdot e_i` to the family of images $`\sigma (c_i)` of the
+coefficients. -/
 theorem map_sum_smul_eq_of_eq_single (f : M →ₛₗ[σ] ι → S) {e : ι → M}
     (he : ∀ i, f (e i) = Pi.single i 1) (c : ι → R) : f (∑ i, c i • e i) = fun i ↦ σ (c i) := by
   ext j

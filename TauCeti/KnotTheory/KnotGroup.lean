@@ -14,62 +14,68 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 public import TauCeti.Geometry.Sphere.Circle
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.SmoothAmbientIsotopy.Basic
 public import TauCeti.KnotTheory.SmoothCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The knot group
 
-The **knot group** of a knot `K : S¹ → M` is the fundamental group of its complement
-`M \ K(S¹)` (`TauCeti.SmoothCircleEmbedding.KnotGroup`). It is the classical invariant through
-which the Alexander module of a knot in `S³` is read: the commutator subgroup `π'` of the knot group
-is the kernel of the abelianization `π → H₁(S³ \ K) ≅ ℤ`, so it is the fundamental group of the
-infinite cyclic cover `X∞` of the complement, and the Alexander module `H₁(X∞)` is `π' / π''`.
+The *knot group* of a knot $`K : S^1 \to M` is the fundamental group of its complement
+$`M \setminus K(S^1)` ({forward}`TauCeti.SmoothCircleEmbedding.KnotGroup`). It is the classical
+invariant through which the Alexander module of a knot in $`S^3` is read: the commutator subgroup
+$`\pi'` of the knot group is the kernel of the abelianization
+$`\pi \to H_1(S^3 \setminus K) \cong \mathbb{Z}`, so it is the fundamental group of the infinite
+cyclic cover $`X_\infty` of the complement, and the Alexander module $`H_1(X_\infty)` is
+$`\pi' / \pi''`.
 
-A knot **has perfect commutator subgroup**
-(`TauCeti.SmoothCircleEmbedding.HasPerfectCommutatorSubgroup`) when `π'' = π'` at every basepoint
-of the complement, that is, when the Alexander module vanishes. For a knot in `S³`, or more
-generally in a homology `3`-sphere, the Alexander module is presented by the square matrix
-`tV - Vᵀ` of a Seifert matrix `V`, so it vanishes exactly when its order ideal is the unit ideal:
-the condition is equivalent to the Alexander polynomial being `1` (Crowell; see Freedman–Quinn,
-Theorem 11.7B). This is the hypothesis of Freedman's theorem that such knots are topologically
-slice.
+A knot *has perfect commutator subgroup*
+({forward}`TauCeti.SmoothCircleEmbedding.HasPerfectCommutatorSubgroup`) when $`\pi'' = \pi'` at
+every basepoint of the complement, that is, when the Alexander module vanishes. For a knot in
+$`S^3`, or more generally in a homology $`3`-sphere, the Alexander module is presented by the square
+matrix $`tV - V^T` of a Seifert matrix $`V`, so it vanishes exactly when its order ideal is the unit
+ideal: the condition is equivalent to the Alexander polynomial being $`1` (Crowell; see
+Freedman–Quinn, Theorem 11.7B). This is the hypothesis of Freedman's theorem that such knots are
+topologically slice.
 
 The knot group is invariant under ambient diffeomorphisms
-(`TauCeti.SmoothCircleEmbedding.knotGroupTransDiffeomorphMulEquiv`), and the condition depends only
-on the image of the knot, so it is unchanged by reparametrization. For a great circle of the
-three-sphere the complement deformation retracts onto the complementary great circle
-(`TauCeti.sphereDiffHomotopyEquiv`), so the knot group is infinite cyclic
-(`TauCeti.SmoothCircleEmbedding.knotGroupGreatCircleMulEquiv`). In particular the unknot has abelian
-knot group, hence trivial commutator subgroup, and it has perfect commutator subgroup.
+({forward}`TauCeti.SmoothCircleEmbedding.knotGroupTransDiffeomorphMulEquiv`), and the condition
+depends only on the image of the knot, so it is unchanged by reparametrization. For a great circle
+of the three-sphere the complement deformation retracts onto the complementary great circle
+({name}`TauCeti.sphereDiffHomotopyEquiv`), so the knot group is infinite cyclic
+({forward}`TauCeti.SmoothCircleEmbedding.knotGroupGreatCircleMulEquiv`). In particular the unknot
+has abelian knot group, hence trivial commutator subgroup, and it has perfect commutator subgroup.
 
 ## Main definitions
 
-* `TauCeti.SmoothCircleEmbedding.KnotGroup`: the fundamental group of the complement of a knot.
-* `TauCeti.SmoothCircleEmbedding.HasPerfectCommutatorSubgroup`: the commutator subgroup of the
-  knot group is perfect at every basepoint.
+* {forward}`TauCeti.SmoothCircleEmbedding.KnotGroup`: the fundamental group of the complement of a
+  knot.
+* {forward}`TauCeti.SmoothCircleEmbedding.HasPerfectCommutatorSubgroup`: the commutator subgroup of
+  the knot group is perfect at every basepoint.
 
 ## Main results
 
-* `TauCeti.SmoothCircleEmbedding.knotGroupTransDiffeomorphMulEquiv`: an ambient diffeomorphism
-  induces an isomorphism of knot groups.
-* `TauCeti.SmoothCircleEmbedding.hasPerfectCommutatorSubgroup_transDiffeomorph_iff`,
-  `TauCeti.SmoothCircleEmbedding.hasPerfectCommutatorSubgroup_rotate_iff` and
-  `TauCeti.SmoothCircleEmbedding.hasPerfectCommutatorSubgroup_reverse_iff`: the condition is
-  invariant under ambient diffeomorphisms and reparametrizations.
-* `TauCeti.SmoothCircleEmbedding.hasPerfectCommutatorSubgroup_smoothAmbientIsotopic_iff`: the
-  condition descends through the smooth geometric-presentation equivalence.
-* `TauCeti.SmoothCircleEmbedding.knotGroupGreatCircleMulEquiv`: the knot group of a great circle in
-  the three-sphere is infinite cyclic.
-* `TauCeti.SmoothCircleEmbedding.hasPerfectCommutatorSubgroup_greatCircle` and
-  `TauCeti.hasPerfectCommutatorSubgroup_unknot`: great circles, and in particular the unknot, have
-  perfect commutator subgroup.
+* {forward}`TauCeti.SmoothCircleEmbedding.knotGroupTransDiffeomorphMulEquiv`: an ambient
+  diffeomorphism induces an isomorphism of knot groups.
+* {forward}`TauCeti.SmoothCircleEmbedding.hasPerfectCommutatorSubgroup_transDiffeomorph_iff`,
+  {forward}`TauCeti.SmoothCircleEmbedding.hasPerfectCommutatorSubgroup_rotate_iff` and
+  {forward}`TauCeti.SmoothCircleEmbedding.hasPerfectCommutatorSubgroup_reverse_iff`: the condition
+  is invariant under ambient diffeomorphisms and reparametrizations.
+* {forward}`TauCeti.SmoothCircleEmbedding.hasPerfectCommutatorSubgroup_smoothAmbientIsotopic_iff`:
+  the condition descends through the smooth geometric-presentation equivalence.
+* {forward}`TauCeti.SmoothCircleEmbedding.knotGroupGreatCircleMulEquiv`: the knot group of a great
+  circle in the three-sphere is infinite cyclic.
+* {forward}`TauCeti.SmoothCircleEmbedding.hasPerfectCommutatorSubgroup_greatCircle` and
+  {forward}`TauCeti.hasPerfectCommutatorSubgroup_unknot`: great circles, and in particular the
+  unknot, have perfect commutator subgroup.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Chapter 3 (knot groups) and Chapter 7
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Chapter 3 (knot groups) and Chapter 7
   (the infinite cyclic cover and the Alexander module).
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 6
-  (the Alexander module and its presentation by `tV - Vᵀ`).
-* M. Freedman and F. Quinn, *Topology of 4-Manifolds*, Princeton (1990), Theorem 11.7B, for the
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 6
+  (the Alexander module and its presentation by $`tV - V^T`).
+* M. Freedman and F. Quinn, _Topology of 4-Manifolds_, Princeton (1990), Theorem 11.7B, for the
   equivalence of a perfect commutator subgroup with Alexander polynomial one, attributed there to
   Crowell.
 -/
@@ -91,17 +97,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The **knot group** of a smooth circle embedding `K : S¹ → M` at a basepoint `x` of the
-complement: the fundamental group of `M \ K(S¹)` at `x`. -/
+/-- The *knot group* of a smooth circle embedding $`K : S^1 \to M` at a basepoint {lean}`x` of the
+complement: the fundamental group of $`M \setminus K(S^1)` at {lean}`x`. -/
 abbrev KnotGroup (K : SmoothCircleEmbedding I M) (x : ((range K)ᶜ : Set M)) : Type _ :=
   FundamentalGroup ((range K)ᶜ : Set M) x
 
-/-- A knot `K` **has perfect commutator subgroup** if at every basepoint of its complement the
-commutator subgroup `π' = [π, π]` of the knot group `π` is perfect, `[π', π'] = π'`. Equivalently,
-the abelian group `π' / [π', π']`, the Alexander module of a knot in `S³`, is trivial. For a knot in
-a homology `3`-sphere, `π'` is the kernel of the abelianization `π → ℤ`, and this condition is
-equivalent to the knot having Alexander polynomial `1` (Freedman–Quinn, Theorem 11.7B, after
-Crowell). -/
+/-- A knot {lean}`K` *has perfect commutator subgroup* if at every basepoint of its complement the
+commutator subgroup $`\pi' = [\pi, \pi]` of the knot group $`\pi` is perfect,
+$`[\pi', \pi'] = \pi'`. Equivalently, the abelian group $`\pi' / [\pi', \pi']`, the Alexander module
+of a knot in $`S^3`, is trivial. For a knot in a homology $`3`-sphere, $`\pi'` is the kernel of the
+abelianization $`\pi \to \mathbb{Z}`, and this condition is equivalent to the knot having Alexander
+polynomial $`1` (Freedman–Quinn, Theorem 11.7B, after Crowell). -/
 def HasPerfectCommutatorSubgroup (K : SmoothCircleEmbedding I M) : Prop :=
   ∀ x, Group.IsPerfect (commutator (K.KnotGroup x))
 
@@ -137,8 +143,8 @@ section Ambient
 variable {P : Type*} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
   (K : SmoothCircleEmbedding I M) (e : M ≃ₘ⟮I, I⟯ P)
 
-/-- An ambient diffeomorphism `e` carries the complement of `K` homeomorphically onto the
-complement of `e ∘ K`. -/
+/-- An ambient diffeomorphism {lean}`e` carries the complement of {lean}`K` homeomorphically onto
+the complement of $`e \circ K`. -/
 def complHomeomorphTransDiffeomorph :
     ((range K)ᶜ : Set M) ≃ₜ ((range (SmoothEmbedding.transDiffeomorph K e))ᶜ : Set P) :=
   e.toHomeomorph.subtype fun x => by
@@ -151,9 +157,9 @@ theorem coe_complHomeomorphTransDiffeomorph_apply (x : ((range K)ᶜ : Set M)) :
     (complHomeomorphTransDiffeomorph K e x : P) = e x :=
   (rfl)
 
-/-- **The knot group is invariant under ambient diffeomorphisms.** A diffeomorphism `e` of the
-ambient manifold induces an isomorphism from the knot group of `K` at `x` to that of `e ∘ K` at
-`e x`. -/
+/-- *The knot group is invariant under ambient diffeomorphisms.* A diffeomorphism {lean}`e` of the
+ambient manifold induces an isomorphism from the knot group of {lean}`K` at {lean}`x` to that of
+$`e \circ K` at {lean}`e x`. -/
 def knotGroupTransDiffeomorphMulEquiv (x : ((range K)ᶜ : Set M)) :
     K.KnotGroup x ≃*
       KnotGroup (SmoothEmbedding.transDiffeomorph K e) (complHomeomorphTransDiffeomorph K e x) :=
@@ -208,8 +214,8 @@ attribute [local instance] finrank_real_complex_fact'
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [Fact (finrank ℝ F = 3 + 1)]
   (ι : ℂ →ₗᵢ[ℝ] F)
 
-/-- The complement of a great circle `ι S¹` in the unit sphere consists of the unit vectors
-outside the plane `ι ℂ`. -/
+/-- The complement of a great circle $`\iota S^1` in the unit sphere consists of the unit vectors
+outside the plane $`\iota \mathbb{C}`. -/
 theorem compl_range_greatCircle :
     ((range (greatCircle (n := 3) ι))ᶜ : Set (sphere (0 : F) 1)) =
       ({x | (x : F) ∉ LinearMap.range ι.toLinearMap} : Set (sphere (0 : F) 1)) := by
@@ -227,8 +233,9 @@ theorem compl_range_greatCircle :
     exact ⟨⟨w, by simp [Submonoid.unitSphere, hn]⟩,
       Subtype.ext ((coe_greatCircle_apply ι _).trans hw')⟩
 
-/-- The complement of a great circle `ι S¹` in the three-sphere is homotopy equivalent to a circle:
-it deformation retracts onto the complementary great circle, the unit sphere of `(ι ℂ)ᗮ`. -/
+/-- The complement of a great circle $`\iota S^1` in the three-sphere is homotopy equivalent to a
+circle: it deformation retracts onto the complementary great circle, the unit sphere of
+$`(\iota \mathbb{C})^\perp`. -/
 def complRangeGreatCircleHomotopyEquiv :
     ((range (greatCircle (n := 3) ι))ᶜ : Set (sphere (0 : F) 1)) ≃ₕ Circle :=
   have : FiniteDimensional ℝ F := .of_fact_finrank_eq_succ 3
@@ -241,9 +248,10 @@ def complRangeGreatCircleHomotopyEquiv :
               (Fact.out : finrank ℝ F = 3 + 1)])))).repr).toHomeomorph.trans
         EuclideanSpace.sphereHomeomorphCircle).toHomotopyEquiv)
 
-/-- **The knot group of a great circle in the three-sphere is infinite cyclic.** For a linear
-isometric copy `ι ℂ` of the plane in a four-dimensional real inner product space, the fundamental
-group of the complement of the great circle `ι S¹` in the unit sphere is `ℤ` at every basepoint. -/
+/-- *The knot group of a great circle in the three-sphere is infinite cyclic.* For a linear
+isometric copy $`\iota \mathbb{C}` of the plane in a four-dimensional real inner product space, the
+fundamental group of the complement of the great circle $`\iota S^1` in the unit sphere is
+$`\mathbb{Z}` at every basepoint. -/
 def knotGroupGreatCircleMulEquiv
     (x : ((range (greatCircle (n := 3) ι))ᶜ : Set (sphere (0 : F) 1))) :
     (greatCircle (n := 3) ι).KnotGroup x ≃* Multiplicative ℤ :=
@@ -267,7 +275,7 @@ end GreatCircle
 
 end SmoothCircleEmbedding
 
-/-- **The unknot has perfect commutator subgroup**: its knot group is infinite cyclic. -/
+/-- *The unknot has perfect commutator subgroup*: its knot group is infinite cyclic. -/
 theorem hasPerfectCommutatorSubgroup_unknot : unknot.HasPerfectCommutatorSubgroup := by
   have h : unknot = SmoothCircleEmbedding.greatCircle complexToEuclideanFour :=
     SmoothEmbedding.ext fun z => Subtype.ext (by simp)

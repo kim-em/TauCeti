@@ -8,59 +8,68 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.JordanSplitting.Basic
 import TauCeti.LinearAlgebra.BilinearForm.JordanSplitting.Parity
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of the lower constituents of a Jordan splitting
 
-Let `B` be a symmetric form on a finite free module over a local domain, with a Jordan splitting
-`N` with respect to `π`, where `2 ∣ π`. The sum `L₍ⱼ₎` of the constituents of index at most `j` is
-not an isometry invariant of `B` when `π = 2`, and neither is its Gram determinant up to squares.
-Over `ℤ_[2]`, `⟨1⟩ ⊥ ⟨2⟩ ≅ ⟨3⟩ ⊥ ⟨6⟩`, as the vectors `(1, 1)` and `(-2, 1)` show, while
-`3` is not a square. But if one of the constituents `N j` and `N (j + 1)` is even at its own scale
-(of type II, possibly zero), then the Gram determinant of `L₍ⱼ₎` is an isometry invariant up to
-squares and a factor in `1 + 2πR`
-(`LinearMap.BilinForm.IsJordanSplitting.exists_sq_mul_det_toMatrix_eq_of_equivalent`). Over
-`ℤ_[2]` the unit part of the determinant of `L₍ⱼ₎` is then an invariant modulo `4`. Conditions on
-the determinants of the partial sums `L₍ⱼ₎` of this kind enter O'Meara's classification of
-lattices over dyadic local fields (93:28). In the Conway–Sloane calculus of 2-adic symbols, sign
-walking across such a `j` multiplies the determinant of `L₍ⱼ₎` by `5`, which is `1` modulo `4`.
+Let $`B` be a symmetric form on a finite free module over a local domain, with a Jordan splitting
+$`N` with respect to $`\pi`, where $`2 \mid \pi`. The sum $`L_{(j)}` of the constituents of index at
+most $`j` is not an isometry invariant of $`B` when $`\pi = 2`, and neither is its Gram determinant
+up to squares. Over $`\mathbb{Z}_2`,
+$`\langle1\rangle \bot \langle2\rangle \cong \langle3\rangle \bot \langle6\rangle`, as the vectors
+$`(1, 1)` and $`(-2, 1)` show, while $`3` is not a square. But if one of the constituents $`N(j)`
+and $`N(j + 1)` is even at its own scale (of type II, possibly zero), then the Gram determinant of
+$`L_{(j)}` is an isometry invariant up to squares and a factor in $`1 + 2\pi R`
+({forward}`LinearMap.BilinForm.IsJordanSplitting.exists_sq_mul_det_toMatrix_eq_of_equivalent`). Over
+$`\mathbb{Z}_2` the unit part of the determinant of $`L_{(j)}` is then an invariant modulo $`4`.
+Conditions on the determinants of the partial sums $`L_{(j)}` of this kind enter O'Meara's
+classification of lattices over dyadic local fields (93:28). In the Conway–Sloane calculus of 2-adic
+symbols, sign walking across such a $`j` multiplies the determinant of $`L_{(j)}` by $`5`, which is
+$`1` modulo $`4`.
 
-The factor `1 + 2πR` cannot be dropped, even though, when `R` is `π`-adically complete, the sum
-of the constituents of index at most `j` is an isometry invariant when both `N j` and `N (j + 1)`
-are of type II
-(`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_biSup_Iic_of_equivalent`). Over
-`ℤ_[2]`, `⟨1⟩ ⊥ 2 !![0, 1; 1, 0] ≅ ⟨5⟩ ⊥ 2 !![2, 1; 1, 2]`
-(`TauCeti.equivalent_toBilin'_unary_two_hyperbolic`) has its constituent of index `1` of type II,
-and `!![0, 1; 1, 0] ⊥ ⟨2⟩ ≅ !![2, 1; 1, 2] ⊥ ⟨-6⟩` has its constituent of index `0` of type II;
-in both, the determinants `1, 5` and `-1, 3` of the constituents of index `0` differ by the
-nonsquare `5` modulo squares.
+The factor $`1 + 2\pi R` cannot be dropped, even though, when $`R` is $`\pi`-adically complete, the
+sum of the constituents of index at most $`j` is an isometry invariant when both $`N(j)` and
+$`N(j + 1)` are of type II
+({name (scope := "TauCeti.LinearAlgebra.BilinearForm.JordanSplitting.AdicComplete")}`LinearMap.BilinForm.IsJordanSplitting.equivalent_restrict_biSup_Iic_of_equivalent`).
+Over $`\mathbb{Z}_2`,
+$`\langle1\rangle \bot 2 \begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix} \cong \langle5\rangle \bot 2 \begin{pmatrix}2 & 1 \\ 1 & 2\end{pmatrix}`
+({name (scope := "TauCeti.NumberTheory.Padics.BilinearForm.MixedSignWalking.Basic")}`TauCeti.equivalent_toBilin'_unary_two_hyperbolic`)
+has its constituent of index $`1` of type II, and
+$`\begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix} \bot \langle2\rangle \cong \begin{pmatrix}2 & 1 \\ 1 & 2\end{pmatrix} \bot \langle-6\rangle`
+has its constituent of index $`0` of type II; in both, the determinants $`1, 5` and $`-1, 3` of the
+constituents of index $`0` differ by the nonsquare $`5` modulo squares.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsJordanSplitting.exists_sq_mul_det_toMatrix_eq_of_equivalent`: if `N j`
-  or `N (j + 1)` is even at its own scale, then the Gram determinants of the sums of the
-  constituents of index at most `j` of Jordan splittings of isometric forms agree up to a square
-  and a factor in `1 + 2πR`.
+* {forward}`LinearMap.BilinForm.IsJordanSplitting.exists_sq_mul_det_toMatrix_eq_of_equivalent`: if
+  $`N(j)` or $`N(j + 1)` is even at its own scale, then the Gram determinants of the sums of the
+  constituents of index at most $`j` of Jordan splittings of isometric forms agree up to a square
+  and a factor in $`1 + 2\pi R`.
 
 ## Implementation notes
 
-Let `ε : B ≅ B'`, let `L₍ⱼ₎` and `K₍ⱼ₎` be the sums of the constituents of index at most `j` of the
-two splittings, and let `p` be the projection to `L₍ⱼ₎` along the constituents of index above `j`.
-Then `φ = p ∘ ε⁻¹` carries `B'` on `K₍ⱼ₎` to `B` on `L₍ⱼ₎` modulo `π ^ (j + 1)`, and the
-self-pairings modulo `2 π ^ (j + 1)` when `N (j + 1)` is of type II
-(`LinearMap.BilinForm.IsJordanSplitting.pow_succ_dvd_sub_apply_projectionOnto` and
-`LinearMap.BilinForm.IsJordanSplitting.two_mul_pow_succ_dvd_sub_apply_projectionOnto`). So
-`Pᵀ G P = G' - π ^ (j + 1) • E` for the Gram matrices `G` and `G'`, the matrix `P` of `φ`, and a
-symmetric `E`, with even diagonal when `N (j + 1)` is of type II. The Gram matrix `G'` has a
-symmetric partner `H` with `G' * H = π ^ j • 1`, with even diagonal when `N j` is of type II
-(`LinearMap.BilinForm.IsJordanSplitting.exists_basis_restrict_biSup_Iic`), and
-`LinearMap.BilinForm.IsSymm.exists_sq_mul_det_toMatrix_eq_of_dvd_sub`, with `a = π ^ j` and
-`r = π`, compares the determinants.
+Let $`\varepsilon : B \cong B'`, let $`L_{(j)}` and $`K_{(j)}` be the sums of the constituents of
+index at most $`j` of the two splittings, and let $`p` be the projection to $`L_{(j)}` along the
+constituents of index above $`j`. Then $`\varphi = p \circ \varepsilon^{-1}` carries $`B'` on
+$`K_{(j)}` to $`B` on $`L_{(j)}` modulo $`\pi^{j + 1}`, and the self-pairings modulo
+$`2 \pi^{j + 1}` when $`N(j + 1)` is of type II
+({name}`LinearMap.BilinForm.IsJordanSplitting.pow_succ_dvd_sub_apply_projectionOnto` and
+{name}`LinearMap.BilinForm.IsJordanSplitting.two_mul_pow_succ_dvd_sub_apply_projectionOnto`). So
+$`P^T G P = G' - \pi^{j + 1} \cdot E` for the Gram matrices $`G` and $`G'`, the matrix $`P` of
+$`\varphi`, and a symmetric $`E`, with even diagonal when $`N(j + 1)` is of type II. The Gram matrix
+$`G'` has a symmetric partner $`H` with $`G' \cdot H = \pi^j \cdot 1`, with even diagonal when
+$`N(j)` is of type II
+({name}`LinearMap.BilinForm.IsJordanSplitting.exists_basis_restrict_biSup_Iic`), and
+{name}`LinearMap.BilinForm.IsSymm.exists_sq_mul_det_toMatrix_eq_of_dvd_sub`, with $`a = \pi^j` and
+$`r = \pi`, compares the determinants.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93, in particular 93:28.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 15, §7.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93, in particular 93:28.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 15, §7.
 -/
 
 public section
@@ -74,19 +83,22 @@ variable {R M M' : Type*} [CommRing R] [IsDomain R] [IsLocalRing R] [AddCommGrou
   [Module R M] [AddCommGroup M'] [Module R M'] {B : BilinForm R M} {N : ℕ → Submodule R M}
   {π : R}
 
-/-- **The determinant of the lower constituents of a Jordan splitting.** Let `R` be a local
-domain, `π ≠ 0` with `2 ∣ π`, for instance `ℤ_[2]` with `π = 2`. Let `B` be a symmetric form on a
-finite free module, isometric to a form `B'`, and let `N` and `N'` be Jordan splittings of `B` and
-`B'` with respect to `π`. Suppose that `N j` or `N (j + 1)` is even at its own scale (of type II,
-possibly zero). Then in any bases of the sums of the constituents of index at most `j` of the two
-splittings, the Gram determinant `d` of the first and `d'` of the second satisfy
-`c ^ 2 * d = (1 + 2 π t) * d'` for some `c` and `t`. Over `ℤ_[2]` the two sums have constituents
-of the same ranks, so `d = 2 ^ e u` and `d' = 2 ^ e u'` with units `u` and `u'`, and this says
-`u ≡ u'` modulo `4`, since unit squares are `1` modulo `8`.
+/-- *The determinant of the lower constituents of a Jordan splitting.* Let {lean}`R` be a local
+domain, $`\pi \ne 0` with $`2 \mid \pi`, for instance $`\mathbb{Z}_2` with $`\pi = 2`. Let {lean}`B`
+be a symmetric form on a finite free module, isometric to a form {lean}`B'`, and let {lean}`N` and
+{lean}`N'` be Jordan splittings of {lean}`B` and {lean}`B'` with respect to {lean}`π`. Suppose that
+{lean}`N j` or {lean}`N (j + 1)` is even at its own scale (of type II, possibly zero). Then in any
+bases of the sums of the constituents of index at most {lean}`j` of the two splittings, the Gram
+determinant $`d` of the first and $`d'` of the second satisfy $`c^2 d = (1 + 2 \pi t) d'` for some
+$`c` and $`t`. Over $`\mathbb{Z}_2` the two sums have constituents of the same ranks, so
+$`d = 2^e u` and $`d' = 2^e u'` with units $`u` and $`u'`, and this says $`u \equiv u'` modulo $`4`,
+since unit squares are $`1` modulo $`8`.
 
-Neither the hypothesis nor the factor `1 + 2 π t` can be dropped: over `ℤ_[2]`,
-`⟨1⟩ ⊥ ⟨2⟩ ≅ ⟨3⟩ ⊥ ⟨6⟩`, both constituents of index `0` and `1` being of type I, and
-`⟨1⟩ ⊥ 2 !![0, 1; 1, 0] ≅ ⟨5⟩ ⊥ 2 !![2, 1; 1, 2]`, while `3` and `5` are not squares. -/
+Neither the hypothesis nor the factor $`1 + 2 \pi t` can be dropped: over $`\mathbb{Z}_2`,
+$`\langle1\rangle \bot \langle2\rangle \cong \langle3\rangle \bot \langle6\rangle`, both
+constituents of index $`0` and $`1` being of type I, and
+$`\langle1\rangle \bot 2 \begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix} \cong \langle5\rangle \bot 2 \begin{pmatrix}2 & 1 \\ 1 & 2\end{pmatrix}`,
+while $`3` and $`5` are not squares. -/
 theorem IsJordanSplitting.exists_sq_mul_det_toMatrix_eq_of_equivalent [Module.Free R M]
     [Module.Finite R M] {B' : BilinForm R M'} {N' : ℕ → Submodule R M'}
     (h : B.IsJordanSplitting π N) (h' : B'.IsJordanSplitting π N') (hB : B.IsSymm)

@@ -9,23 +9,27 @@ public import TauCeti.KnotTheory.PDCode.Jones.Basic
 public import TauCeti.KnotTheory.PDCode.Oriented.CrossingInsertion
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # The oriented Jones skein relation
 
-Insert a positive or negative crossing between any two distinct arcs of an oriented code.
-Their Jones polynomials satisfy
-`t⁻¹ V₊ - t V₋ = (t^(1/2) - t^(-1/2)) V₀`, where `V₀` is the oriented smoothing.
-The Laurent generator is `T = t^(1/2)`, so the coefficients are `T (-2)`, `T 2`,
-and `T 1 - T (-1)`.
+Insert a positive or negative crossing between any two distinct arcs of an oriented code. Their
+Jones polynomials satisfy $`t^{-1} V_+ - t V_- = (t^{1/2} - t^{-1/2}) V_0`, where $`V_0` is the
+oriented smoothing. The Laurent generator is $`T = t^{1/2}`, so the coefficients are $`T(-2)`,
+{lean}`(LaurentPolynomial.T 2 : LaurentPolynomial ℤ)`, and
+{lean}`(LaurentPolynomial.T 1 - LaurentPolynomial.T (-1) : LaurentPolynomial ℤ)`.
 
 This gives the diagram algorithm's skein identity for crossings whose four arc ends are
 attached to other crossings. Crossing-free circles are retained throughout. It does not
 provide crossing deletion or a skein uniqueness theorem for arbitrary diagrams.
 
-The proof uses `PDCode.kauffmanBracket_insertCrossing` and the existing injective
-substitution `T ↦ A⁻²` relating the Jones state sum to the normalized bracket.
+The proof uses
+{name (full := TauCeti.PDCode.kauffmanBracket_insertCrossing)}`PDCode.kauffmanBracket_insertCrossing`
+and the existing injective substitution $`T \mapsto A^{-2}` relating the Jones state sum to the
+normalized bracket.
 
-Reference: W. B. R. Lickorish, *An Introduction to Knot Theory*, GTM 175 (1997),
+Reference: W. B. R. Lickorish, _An Introduction to Knot Theory_, GTM 175 (1997),
 Chapter 3, Proposition 3.7.
 -/
 
@@ -69,9 +73,9 @@ theorem normalizedKauffmanBracket_insertCrossing_skein {R : Type*} [CommRing R] 
       ((↑(a⁻¹) : R) ^ 2 - (a : R) ^ 2) * (↑((-a ^ 3) ^ (-D.writhe)) : R) *
         (D.toPDCode.reconnect p q).kauffmanBracket a * hc
 
-/-- **The Jones skein relation** for a crossing inserted between distinct diagram arcs.
+/-- *The Jones skein relation* for a crossing inserted between distinct diagram arcs.
 The first insertion has positive sign, the second negative sign, and the right side uses
-their orientation-preserving smoothing. Here `T = t^(1/2)`. -/
+their orientation-preserving smoothing. Here $`T = t^{1/2}`. -/
 theorem jonesPolynomial_insertCrossing_skein :
     T (-2) * (D.insertCrossing p q (D.orientation p ^^ D.orientation q) hqp hqe).jonesPolynomial -
       T 2 * (D.insertCrossing p q (!(D.orientation p ^^ D.orientation q)) hqp hqe).jonesPolynomial =

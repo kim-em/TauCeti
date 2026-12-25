@@ -7,23 +7,27 @@ module
 
 public import TauCeti.KnotTheory.PDCode.Oriented.Component
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Three.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labelled components under the third Reidemeister move
 
 The local half-edge rewire restricts to an equivalence of outgoing half-edges and conjugates
-outgoing traversal. It therefore induces `OrientedPDCode.reidemeisterThreeComponentEquiv`,
-a bijection of actual link components, not just an equality of component counts. Every
-crossing-free label is fixed individually. The representative formulas in both directions
-specify the transport, including its identity action outside the three selected crossings.
+outgoing traversal. It therefore induces
+{forward (full := TauCeti.OrientedPDCode.reidemeisterThreeComponentEquiv)}`OrientedPDCode.reidemeisterThreeComponentEquiv`,
+a bijection of actual link components, not just an equality of component counts. Every crossing-free
+label is fixed individually. The representative formulas in both directions specify the transport,
+including its identity action outside the three selected crossings.
 
-The transport is defined for the native rewire at any three distinct crossings. When they
-satisfy `PDCode.HasReidemeisterThreeTriangle`, it is the component correspondence of a third
-Reidemeister move. Neither planarity nor the triangle's height order is needed for the
-traversal conjugacy itself.
+The transport is defined for the native rewire at any three distinct crossings. When they satisfy
+{name (full := TauCeti.PDCode.HasReidemeisterThreeTriangle)}`PDCode.HasReidemeisterThreeTriangle`,
+it is the component correspondence of a third Reidemeister move. Neither planarity nor the
+triangle's height order is needed for the traversal conjugacy itself.
 
-The diagram and move conventions follow M. Mastin, *Links and Planar Diagram Codes*,
-Definitions 2–3, and W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 1.
+The diagram and move conventions follow M. Mastin, _Links and Planar Diagram Codes_,
+Definitions 2–3, and W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 1.
 -/
 
 public section

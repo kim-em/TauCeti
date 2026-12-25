@@ -9,75 +9,86 @@ public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic
 public import TauCeti.LinearAlgebra.End.Basic
 -- Baer's criterion for divisible groups, used only in `torusPointMap_surjective_of_injective`.
 import Mathlib.Algebra.Category.Grp.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character maps of endomorphisms of a split torus
 
-A homomorphism `φ : (ι → ℤ) →ₗ[ℤ] (κ → ℤ)` of character lattices determines a homomorphism of
-the points of the split tori in the opposite direction,
-`TauCeti.torusPointMap φ : (κ → Rˣ) →* (ι → Rˣ)`, whose `i`-th coordinate at `s` is the value of
-the character `φ eᵢ` at `s`. It is characterized by
-`torusCharacter (torusPointMap φ s) χ = torusCharacter s (φ χ)`: evaluating a character at the
-image point is evaluating its image under `φ` at the original point, so `φ` is the pullback of
-characters along `torusPointMap φ`. It is `TauCeti.torusCharacterHom` applied to the images of the
-basic characters, and its coordinates are the Laurent monomials that also describe the points of
-the scheme morphism `TauCeti.SplitTorus.ofLinearMap`
-(`TauCeti.SplitTorus.schemePointsMulEquiv_ofLinearMap`). This file works with the points
-`κ → Rˣ` directly, which is how the Chevalley carriers parametrize their tori.
+A homomorphism {forward_lean (ns := TauCeti)}`(φ : (ι → ℤ) →ₗ[ℤ] (κ → ℤ))` of character lattices
+determines a homomorphism of the points of the split tori in the opposite direction, the monoid
+homomorphism
+$`\operatorname{torusPointMap}(\varphi) : (\kappa \to R^\times) \to (\iota \to R^\times)`
+({forward}`TauCeti.torusPointMap`), whose $`i`-th coordinate at $`s` is the value of the character
+$`\varphi e_i` at $`s`. It is characterized by
+$`\operatorname{torusCharacter}(\operatorname{torusPointMap}(\varphi, s), \chi) = \operatorname{torusCharacter}(s, \varphi(\chi))`:
+evaluating a character at the image point is evaluating its image under $`\varphi` at the original
+point, so $`\varphi` is the pullback of characters along $`\operatorname{torusPointMap}(\varphi)`.
+It is {name}`TauCeti.torusCharacterHom` applied to the images of the basic characters, and its
+coordinates are the Laurent monomials that also describe the points of the scheme morphism
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.SplitTorus.LinearMap")}`TauCeti.SplitTorus.ofLinearMap`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.SplitTorus.LinearMap")}`TauCeti.SplitTorus.schemePointsMulEquiv_ofLinearMap`).
+This file works with the points $`\kappa \to R^x` directly, which is how the Chevalley carriers
+parametrize their tori.
 
-For a group `G` with a parametrized torus `T : (κ → Rˣ) →* G`, an endomorphism `F` of `G` and an
-endomorphism `φ` of the character lattice `κ → ℤ`, the predicate `TauCeti.IsCharacterMap T F φ`
-says that `F` preserves the torus and acts on its points through `φ`:
-`F (T s) = T (torusPointMap φ s)`. The character map is data supplied with `F` and checked, not a
-function of `F`. An abstract endomorphism that preserves the torus need not act on it through
-characters at all: entrywise complex conjugation preserves the diagonal torus of `SL₂(ℂ)` and acts
-on its coordinate by `z ↦ conj z`, which is not an integer power. And when `R` is a finite field the
-character map of `F` need not be unique, since distinct characters can agree as functions on the
-finitely many torus points.
+For a group $`G` with a parametrized torus $`T`, a monoid homomorphism from $`\kappa \to R^\times`
+to $`G`, an endomorphism $`F` of $`G` and an endomorphism $`\varphi` of the character lattice
+$`\kappa \to \mathbb{Z}`, the predicate {forward}`TauCeti.IsCharacterMap` applied to $`T`, $`F`
+and $`\varphi` says that $`F` preserves the torus and acts on its points through $`\varphi`:
+$`F(T(s)) = T(\operatorname{torusPointMap}(\varphi, s))`. The character map is data supplied with
+$`F` and checked, not a function of $`F`. An abstract endomorphism that preserves the torus need not
+act on it through characters at all: entrywise complex conjugation preserves the diagonal torus of
+$`\operatorname{SL}_2(\mathbb{C})` and acts on its coordinate by
+$`z \mapsto \operatorname{conj}(z)`, which is not an integer power. And when $`R` is a finite field
+the character map of $`F` need not be unique, since distinct characters can agree as functions on
+the finitely many torus points.
 
 The results proved here are the general properties of character maps that Steinberg
 endomorphisms of groups of Lie type use:
 
 * character maps compose contravariantly;
 * over an infinite field and for an injective parametrization, the character map is unique;
-* if the units of `R` are divisible, as over an algebraically closed field, an endomorphism with an
+* if the units of $`R` are divisible, as over an algebraically closed field, an endomorphism with an
   injective character map maps the torus onto itself, because a divisible group is an injective
-  `ℤ`-module (Mathlib's `Module.Baer.of_isDivisibleBy`) and so the dual of an injective map of
-  lattices is surjective;
-* **Lang's equation on the torus**: under the same divisibility hypothesis, if `1 - φ` is
-  injective then every torus point is `T u * (F (T u))⁻¹` for some `u`. This holds in particular
-  when `φ ^ n = m • 1` for an integer `m ≠ 1`, which covers the `q`-power Frobenius
-  (`φ = q • 1`) and every Steinberg endomorphism of a torus over the algebraic closure of a finite
-  field. It is the torus case of the Lang–Steinberg theorem.
+  $`\mathbb{Z}`-module (Mathlib's {name}`Module.Baer.of_isDivisibleBy`) and so the dual of an
+  injective map of lattices is surjective;
+* *Lang's equation on the torus*: under the same divisibility hypothesis, if $`1 - \varphi` is
+  injective then every torus point is $`T(u) \cdot F(T(u))^{-1}` for some $`u`. This holds in
+  particular when $`\varphi^n = m \cdot 1` for an integer $`m \ne 1`, which covers the $`q`-power
+  Frobenius ($`\varphi = q \cdot 1`) and every Steinberg endomorphism of a torus over the algebraic
+  closure of a finite field. It is the torus case of the Lang–Steinberg theorem.
 
 ## Main definitions
 
-* `TauCeti.torusPointMap`: the homomorphism of split-torus points dual to a homomorphism of
+* {forward}`TauCeti.torusPointMap`: the homomorphism of split-torus points dual to a homomorphism of
   character lattices.
-* `TauCeti.IsCharacterMap`: an endomorphism acts on a parametrized torus through a given
+* {forward}`TauCeti.IsCharacterMap`: an endomorphism acts on a parametrized torus through a given
   endomorphism of the character lattice.
 
 ## Main results
 
-* `TauCeti.torusCharacter_torusPointMap`: the characterizing equation of `torusPointMap`.
-* `TauCeti.torusPointMap_comp`, `TauCeti.torusPointMap_sub`, `TauCeti.torusPointMap_nsmul`:
-  `torusPointMap` is contravariant and additive in the lattice map.
-* `TauCeti.torusPointMap_injective`: over an infinite field, the lattice map is determined by the
-  map on points.
-* `TauCeti.torusPointMap_surjective_of_injective`: if the units of `R` are divisible, the dual of
-  an injective lattice map is surjective on points.
-* `TauCeti.IsCharacterMap.comp` and `TauCeti.IsCharacterMap.unique`: composition and uniqueness of
-  character maps.
-* `TauCeti.IsCharacterMap.map_range_eq`: an injective character map makes the endomorphism map
-  the torus onto itself.
-* `TauCeti.IsCharacterMap.exists_eq_mul_inv`: Lang's equation on the torus, with
-  `TauCeti.injective_one_sub_of_pow_eq_smul_one` supplying its hypothesis.
+* {forward}`TauCeti.torusCharacter_torusPointMap`: the characterizing equation of
+  {forward (full := TauCeti.torusPointMap)}`torusPointMap`.
+* {forward}`TauCeti.torusPointMap_comp`, {forward}`TauCeti.torusPointMap_sub`,
+  {forward}`TauCeti.torusPointMap_nsmul`: {forward (full := TauCeti.torusPointMap)}`torusPointMap`
+  is contravariant and additive in the lattice map.
+* {forward}`TauCeti.torusPointMap_injective`: over an infinite field, the lattice map is determined
+  by the map on points.
+* {forward}`TauCeti.torusPointMap_surjective_of_injective`: if the units of $`R` are divisible, the
+  dual of an injective lattice map is surjective on points.
+* {forward}`TauCeti.IsCharacterMap.comp` and {forward}`TauCeti.IsCharacterMap.unique`: composition
+  and uniqueness of character maps.
+* {forward}`TauCeti.IsCharacterMap.map_range_eq`: an injective character map makes the endomorphism
+  map the torus onto itself.
+* {forward}`TauCeti.IsCharacterMap.exists_eq_mul_inv`: Lang's equation on the torus, with
+  {name}`TauCeti.injective_one_sub_of_pow_eq_smul_one` supplying its hypothesis.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Mem. Amer. Math. Soc. **80** (1968),
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Mem. Amer. Math. Soc. *80* (1968),
   Theorem 10.1 (the Lang–Steinberg theorem).
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
 -/
 
 public section
@@ -92,10 +103,11 @@ section TorusPointMap
 
 variable [Fintype κ] [DecidableEq ι]
 
-/-- **The homomorphism of split-torus points dual to a homomorphism of character lattices.** For
-`φ : (ι → ℤ) →ₗ[ℤ] (κ → ℤ)`, the point `s : κ → Rˣ` of `𝔾ₘ^κ` is sent to the point of `𝔾ₘ^ι` whose
-`i`-th coordinate is the value at `s` of the character `φ eᵢ`. Pulling characters back along it is
-`φ` (`TauCeti.torusCharacter_torusPointMap`). -/
+/-- *The homomorphism of split-torus points dual to a homomorphism of character lattices.* For
+{lean}`φ : (ι → ℤ) →ₗ[ℤ] (κ → ℤ)`, the point $`s : \kappa \to R^x` of $`\mathbb{G}_m^{\kappa}` is
+sent to the point of $`\mathbb{G}_m^{\iota}` whose $`i`-th coordinate is the value at $`s` of the
+character $`\varphi e_i`. Pulling characters back along it is {lean}`φ`
+({forward}`TauCeti.torusCharacter_torusPointMap`). -/
 def torusPointMap (φ : (ι → ℤ) →ₗ[ℤ] (κ → ℤ)) : (κ → Rˣ) →* (ι → Rˣ) :=
   torusCharacterHom fun i => φ (Pi.single i 1)
 
@@ -117,8 +129,8 @@ theorem torusPointMap_funCongrLeft [Fintype ι] [DecidableEq κ] (σ : ι ≃ κ
   rw [torusPointMap_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.funCongrLeft_apply,
     hsingle, torusCharacter_single, zpow_one]
 
-/-- **Characters pull back along `torusPointMap φ` by `φ`.** The value of a character `χ` at the
-image of `s` is the value of `φ χ` at `s`. -/
+/-- *Characters pull back along $`\operatorname{torusPointMap}(\varphi)` by {lean}`φ`.* The value of
+a character {lean}`χ` at the image of {lean}`s` is the value of {lean}`φ χ` at {lean}`s`. -/
 @[simp]
 theorem torusCharacter_torusPointMap [Fintype ι] (φ : (ι → ℤ) →ₗ[ℤ] (κ → ℤ)) (s : κ → Rˣ)
     (χ : ι → ℤ) : torusCharacter (torusPointMap φ s) χ = torusCharacter s (φ χ) := by
@@ -146,26 +158,26 @@ theorem torusPointMap_id [Fintype ι] :
   refine MonoidHom.ext fun s => funext fun i => ?_
   simp
 
-/-- **`torusPointMap` is contravariant.** -/
+/-- *{name}`torusPointMap` is contravariant.* -/
 theorem torusPointMap_comp [Fintype ν] [DecidableEq κ] (ψ : (κ → ℤ) →ₗ[ℤ] (ν → ℤ))
     (φ : (ι → ℤ) →ₗ[ℤ] (κ → ℤ)) :
     torusPointMap (R := R) (ψ ∘ₗ φ) = (torusPointMap φ).comp (torusPointMap ψ) := by
   refine MonoidHom.ext fun s => funext fun i => ?_
   simp
 
-/-- `torusPointMap` turns sums of lattice maps into products of point maps. -/
+/-- {name}`torusPointMap` turns sums of lattice maps into products of point maps. -/
 theorem torusPointMap_add (φ ψ : (ι → ℤ) →ₗ[ℤ] (κ → ℤ)) :
     torusPointMap (R := R) (φ + ψ) = torusPointMap φ * torusPointMap ψ := by
   refine MonoidHom.ext fun s => funext fun i => ?_
   simp [torusCharacter_add]
 
-/-- `torusPointMap` turns differences of lattice maps into quotients of point maps. -/
+/-- {name}`torusPointMap` turns differences of lattice maps into quotients of point maps. -/
 theorem torusPointMap_sub (φ ψ : (ι → ℤ) →ₗ[ℤ] (κ → ℤ)) :
     torusPointMap (R := R) (φ - ψ) = torusPointMap φ / torusPointMap ψ := by
   refine MonoidHom.ext fun s => funext fun i => ?_
   simp [torusCharacter_sub]
 
-/-- `torusPointMap` turns multiples of lattice maps into powers of point maps. -/
+/-- {name}`torusPointMap` turns multiples of lattice maps into powers of point maps. -/
 theorem torusPointMap_nsmul (n : ℕ) (φ : (ι → ℤ) →ₗ[ℤ] (κ → ℤ)) :
     torusPointMap (R := R) (n • φ) = torusPointMap φ ^ n := by
   refine MonoidHom.ext fun s => funext fun i => ?_
@@ -177,13 +189,13 @@ theorem torusPointMap_one [Fintype ι] :
     torusPointMap (R := R) (1 : Module.End ℤ (ι → ℤ)) = MonoidHom.id (ι → Rˣ) :=
   torusPointMap_id
 
-/-- **`torusPointMap` reverses products in the endomorphism ring of the character lattice.** -/
+/-- *{name}`torusPointMap` reverses products in the endomorphism ring of the character lattice.* -/
 theorem torusPointMap_mul [Fintype ι] (φ ψ : Module.End ℤ (ι → ℤ)) :
     torusPointMap (R := R) (ψ * φ) = (torusPointMap φ).comp (torusPointMap ψ) :=
   torusPointMap_comp ψ φ
 
-/-- **Over an infinite field the lattice map is determined by the map on torus points.** Some
-hypothesis is needed: over `𝔽₂` the torus has a single point. -/
+/-- *Over an infinite field the lattice map is determined by the map on torus points.* Some
+hypothesis is needed: over $`\mathbb{F}_2` the torus has a single point. -/
 theorem torusPointMap_injective [Finite ι] {K : Type*} [Field K] [Infinite K] :
     Function.Injective (torusPointMap (R := K) (ι := ι) (κ := κ)) := by
   intro φ ψ h
@@ -204,10 +216,10 @@ theorem torusPointMap_surjective_of_leftInverse [Finite ι]
   rw [← MonoidHom.comp_apply, ← torusPointMap_comp, h, torusPointMap_id,
     MonoidHom.id_apply]
 
-/-- **The dual of an injective lattice map is surjective on torus points when the units are
-divisible**, for instance over an algebraically closed field. The units form a divisible, hence
-injective, `ℤ`-module, so every character of the source lattice, read as a homomorphism into the
-units, extends along `φ`. -/
+/-- *The dual of an injective lattice map is surjective on torus points when the units are
+divisible*, for instance over an algebraically closed field. The units form a divisible, hence
+injective, $`\mathbb{Z}`-module, so every character of the source lattice, read as a homomorphism
+into the units, extends along {lean}`φ`. -/
 theorem torusPointMap_surjective_of_injective [IsRootableBy Rˣ ℕ]
     {φ : (ι → ℤ) →ₗ[ℤ] (κ → ℤ)} (hφ : Function.Injective φ) :
     Function.Surjective (torusPointMap (R := R) φ) := by
@@ -251,26 +263,29 @@ section Monoid
 
 variable [Monoid G]
 
-/-- **`φ` is a character map of `F` on the torus `T`**: the endomorphism `F` of `G` preserves the
-image of the torus parametrization `T` and acts on its points through the endomorphism `φ` of the
-character lattice, `F (T s) = T (torusPointMap φ s)`. By
-`TauCeti.torusCharacter_torusPointMap`, a character `χ` evaluated at the parameter of `F (T s)` is
-`φ χ` evaluated at `s`, so `φ` is the pullback of characters along `F`.
+/-- *{lean}`φ` is a character map of {lean}`F` on the torus {lean}`T`*: the endomorphism {lean}`F`
+of {lean}`G` preserves the image of the torus parametrization {lean}`T` and acts on its points
+through the endomorphism {lean}`φ` of the character lattice,
+$`F(T(s)) = T(\operatorname{torusPointMap}(\varphi, s))`. By
+{name}`TauCeti.torusCharacter_torusPointMap`, a character $`\chi` evaluated at the parameter of
+$`F(T(s))` is $`\varphi \chi` evaluated at $`s`, so {lean}`φ` is the pullback of characters along
+{lean}`F`.
 
-The character map is data supplied together with `F`: over a finite field it is not determined
-by `F`, and an endomorphism preserving the torus need not have one. -/
+The character map is data supplied together with {lean}`F`: over a finite field it is not determined
+by {lean}`F`, and an endomorphism preserving the torus need not have one. -/
 def IsCharacterMap (T : (κ → Rˣ) →* G) (F : G →* G) (φ : Module.End ℤ (κ → ℤ)) : Prop :=
   ∀ s, F (T s) = T (torusPointMap φ s)
 
 variable {T : (κ → Rˣ) →* G} {F F' : G →* G} {φ ψ : Module.End ℤ (κ → ℤ)}
 
-/-- Unfolding `TauCeti.IsCharacterMap`: the endomorphism acts on each torus point through the
+/-- Unfolding {name}`TauCeti.IsCharacterMap`: the endomorphism acts on each torus point through the
 point map dual to the character map. -/
 theorem isCharacterMap_iff :
     IsCharacterMap T F φ ↔ ∀ s, F (T s) = T (torusPointMap φ s) :=
   Iff.rfl
 
-/-- Raising every torus parameter to the `n`-th power pulls characters back by `n • id`. -/
+/-- Raising every torus parameter to the {lean}`n`-th power pulls characters back by $`n \cdot id`.
+-/
 theorem IsCharacterMap.of_map_eq_pow {n : ℕ} (h : ∀ s, F (T s) = T (s ^ n)) :
     IsCharacterMap T F (n • LinearMap.id) := by
   rw [isCharacterMap_iff]
@@ -293,9 +308,9 @@ variable (T) in
 /-- The identity has the identity as character map. -/
 theorem isCharacterMap_id : IsCharacterMap T (MonoidHom.id G) 1 := fun s => by simp
 
-/-- **Character maps compose contravariantly.** If `φ` is a character map of `F` and `ψ` one of
-`F'`, then `ψ * φ` is a character map of `F ∘ F'`, since characters pull back along `F'` after
-pulling back along `F`. -/
+/-- *Character maps compose contravariantly.* If {lean}`φ` is a character map of {lean}`F` and
+{lean}`ψ` one of {lean}`F'`, then $`\psi \cdot \varphi` is a character map of $`F \circ F'`, since
+characters pull back along {lean}`F'` after pulling back along {lean}`F`. -/
 theorem IsCharacterMap.comp (hF : IsCharacterMap T F φ) (hF' : IsCharacterMap T F' ψ) :
     IsCharacterMap T (F.comp F') (ψ * φ) := fun s => by
   rw [MonoidHom.comp_apply, hF', hF, torusPointMap_mul, MonoidHom.comp_apply]
@@ -311,7 +326,7 @@ theorem IsCharacterMap.pow {F : Monoid.End G} (hF : IsCharacterMap T F φ) (n : 
       rw [pow_succ', pow_succ]
       exact hF.comp ih
 
-/-- **Uniqueness of character maps over an infinite field.** If the torus parametrization is
+/-- *Uniqueness of character maps over an infinite field.* If the torus parametrization is
 injective, an endomorphism has at most one character map. Over a finite field this fails, which
 is why a character map is data rather than a function of the endomorphism. -/
 theorem IsCharacterMap.unique {K : Type*} [Field K] [Infinite K] {T : (κ → Kˣ) →* G}
@@ -325,20 +340,20 @@ section Group
 
 variable [Group G] {T : (κ → Rˣ) →* G} {F : G →* G} {φ : Module.End ℤ (κ → ℤ)}
 
-/-- **An injective character map makes the endomorphism map the torus onto itself**, when the
-units of `R` are divisible, for instance over an algebraically closed field: the image under `F` of
-the image of `T` is the image of `T`. -/
+/-- *An injective character map makes the endomorphism map the torus onto itself*, when the units of
+{lean}`R` are divisible, for instance over an algebraically closed field: the image under {lean}`F`
+of the image of {lean}`T` is the image of {lean}`T`. -/
 theorem IsCharacterMap.map_range_eq [IsRootableBy Rˣ ℕ] (h : IsCharacterMap T F φ)
     (hφ : Function.Injective φ) : T.range.map F = T.range := by
   rw [MonoidHom.map_range, isCharacterMap_iff_comp.mp h, ← MonoidHom.map_range,
     MonoidHom.range_eq_top.mpr (torusPointMap_surjective_of_injective hφ),
     ← MonoidHom.range_eq_map]
 
-/-- **Lang's equation on the torus.** If the units of `R` are divisible and `1 - φ` is injective,
-then every torus point is `T u * (F (T u))⁻¹` for some torus point `T u`: the homomorphism
-`t ↦ t * F(t)⁻¹` of the torus is surjective. Its character map is `1 - φ`, whose dual is
-surjective. `TauCeti.injective_one_sub_of_pow_eq_smul_one` supplies the hypothesis for the
-Steinberg endomorphisms. -/
+/-- *Lang's equation on the torus.* If the units of {lean}`R` are divisible and $`1 - \varphi` is
+injective, then every torus point is $`T(u) \cdot F(T(u))^{-1}` for some torus point $`T(u)`: the
+homomorphism $`t \mapsto t \cdot F(t)^{-1}` of the torus is surjective. Its character map is
+$`1 - \varphi`, whose dual is surjective. {name}`TauCeti.injective_one_sub_of_pow_eq_smul_one`
+supplies the hypothesis for the Steinberg endomorphisms. -/
 theorem IsCharacterMap.exists_eq_mul_inv [IsRootableBy Rˣ ℕ] (h : IsCharacterMap T F φ)
     (hφ : Function.Injective ⇑(1 - φ)) (s : κ → Rˣ) : ∃ u, T s = T u * (F (T u))⁻¹ := by
   obtain ⟨u, rfl⟩ := torusPointMap_surjective_of_injective hφ s

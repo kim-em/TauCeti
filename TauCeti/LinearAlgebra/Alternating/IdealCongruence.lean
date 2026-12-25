@@ -11,29 +11,36 @@ public import Mathlib.RingTheory.Ideal.Operations
 import TauCeti.LinearAlgebra.ExteriorPower.Basis
 import TauCeti.LinearAlgebra.Multilinear.Quotient
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal congruences for alternating maps
 
-This file establishes determinant-scaling congruence theorems modulo an ideal `I : Ideal R` for
-alternating maps over a commutative ring `R`.
+This file establishes determinant-scaling congruence theorems modulo an ideal $`I \subseteq R` for
+alternating maps over a commutative ring $`R`.
 
 ## Main results
 
-* `AlternatingMap.sub_det_smul_mem_smul_span_range` and
-  `AlternatingMap.sub_smul_mem_smul_span_range_of_det_sub_mem`: if `f ≡ N g (mod I • ⊤)` and
-  `N.det ≡ c (mod I)`, then `ω f - c • ω g ∈ I • Submodule.span R (Set.range ω)`.
-* `AlternatingMap.map_apply_eq_map_smul_of_sub_mem`: under the same congruences, any additive map
-  `φ` annihilating `r • ω m` for `r ∈ I` satisfies `φ (ω f) = φ (c • ω g)`.
-* `AlternatingMap.sub_smul_mem_smul_span_range_pi` and
-  `AlternatingMap.map_apply_eq_map_smul_pi_of_sub_mem`: specializations to coordinate spaces
-  `κ → R` for finite `κ`.
+* {forward}`AlternatingMap.sub_det_smul_mem_smul_span_range` and
+  {forward}`AlternatingMap.sub_smul_mem_smul_span_range_of_det_sub_mem`: if
+  $`f \equiv N(g, \operatorname{mod}(I) \cdot \top)` and $`\det N \equiv c \pmod{I}`, then
+  $`\omega(f) - c \cdot \omega(g) \in I \cdot \operatorname{span}_R(\operatorname{range}(\omega))`.
+* {forward}`AlternatingMap.map_apply_eq_map_smul_of_sub_mem`: under the same congruences, any
+  additive map $`\varphi` annihilating $`r \cdot \omega m` for $`r \in I` satisfies
+  $`\varphi(\omega(f)) = \varphi(c \cdot \omega(g))`.
+* {forward}`AlternatingMap.sub_smul_mem_smul_span_range_pi` and
+  {forward}`AlternatingMap.map_apply_eq_map_smul_pi_of_sub_mem`: specializations to coordinate
+  spaces $`\kappa \to R` for finite $`\kappa`.
 
 ## Provenance
 
-Adapted and generalized from `New.Variety.grothendieckSymbol_transformation` in `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `e4a38e1fd292c45690e455458c58cca52d646a87`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), file `src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean`.
+Adapted and generalized from the source's Grothendieck-symbol transformation lemma in grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[e4a38e1fd292c45690e455458c58cca52d646a87](https://github.com/lsernau/grh-lean/commit/e4a38e1fd292c45690e455458c58cca52d646a87), Apache
+2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean](https://github.com/lsernau/grh-lean/blob/e4a38e1fd292c45690e455458c58cca52d646a87/src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean).
 -/
 
 public section
@@ -48,16 +55,16 @@ section Module
 
 variable {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- If `f i - ∑ j, N i j • g j ∈ I • ⊤` for all `i`, then
-`ω f - N.det • ω g ∈ I • Submodule.span R (Set.range ω)`. -/
+/-- If {lean}`∀ i, f i - ∑ j, N i j • g j ∈ I • (⊤ : Submodule R M)` for all $`i`, then
+{lean}`ω f - N.det • ω g ∈ I • Submodule.span R (Set.range ω)`. -/
 theorem sub_det_smul_mem_smul_span_range (ω : M [⋀^ι]→ₗ[R] P) (I : Ideal R) (N : Matrix ι ι R)
     {f g : ι → M} (h : ∀ i, f i - ∑ j, N i j • g j ∈ I • (⊤ : Submodule R M)) :
     ω f - N.det • ω g ∈ I • Submodule.span R (Set.range ω) := by
   rw [← ω.map_sum_smul N g]
   exact ω.toMultilinearMap.sub_mem_smul_span_range_of_sub_mem I h
 
-/-- If `f i - ∑ j, N i j • g j ∈ I • ⊤` for all `i` and `N.det - c ∈ I`, then
-`ω f - c • ω g ∈ I • Submodule.span R (Set.range ω)`. -/
+/-- If {lean}`∀ i, f i - ∑ j, N i j • g j ∈ I • (⊤ : Submodule R M)` for all $`i` and
+{lean}`N.det - c ∈ I`, then {lean}`ω f - c • ω g ∈ I • Submodule.span R (Set.range ω)`. -/
 theorem sub_smul_mem_smul_span_range_of_det_sub_mem (ω : M [⋀^ι]→ₗ[R] P) (I : Ideal R)
     (N : Matrix ι ι R) {c : R} {f g : ι → M}
     (h : ∀ i, f i - ∑ j, N i j • g j ∈ I • (⊤ : Submodule R M)) (hc : N.det - c ∈ I) :
@@ -67,8 +74,9 @@ theorem sub_smul_mem_smul_span_range_of_det_sub_mem (ω : M [⋀^ι]→ₗ[R] P)
   exact hsplit ▸ Submodule.add_mem _ (ω.sub_det_smul_mem_smul_span_range I N h)
     (Submodule.smul_mem_smul hc (Submodule.subset_span ⟨g, rfl⟩))
 
-/-- If `φ : P →+ Q` annihilates `r • ω m` for `r ∈ I`, then `f ≡ N g (mod I • ⊤)` and
-`N.det ≡ c (mod I)` imply `φ (ω f) = φ (c • ω g)`. -/
+/-- If {lean}`φ : P →+ Q` annihilates $`r \cdot \omega m` for $`r \in I`, then
+$`f \equiv N(g, \operatorname{mod}(I) \cdot \top)` and $`\det N \equiv c \pmod{I}` imply
+{lean}`φ (ω f) = φ (c • ω g)`. -/
 theorem map_apply_eq_map_smul_of_sub_mem {Q : Type*} [AddCommMonoid Q]
     (ω : M [⋀^ι]→ₗ[R] P) (I : Ideal R) (φ : P →+ Q)
     (hφ : ∀ r ∈ I, ∀ m : ι → M, φ (r • ω m) = 0)
@@ -84,9 +92,9 @@ theorem map_apply_eq_map_smul_of_sub_mem {Q : Type*} [AddCommMonoid Q]
 
 end Module
 
-/-- Coordinate-space specialization of `sub_smul_mem_smul_span_range_of_det_sub_mem` for finite `κ`:
-if `f i k - ∑ j, N i j * g j k ∈ I` and `N.det - c ∈ I`, then
-`ω f - c • ω g ∈ I • Submodule.span R (Set.range ω)`. -/
+/-- Coordinate-space specialization of {name}`sub_smul_mem_smul_span_range_of_det_sub_mem` for
+finite {lean}`κ`: if {lean}`∀ i k, f i k - ∑ j, N i j * g j k ∈ I` and {lean}`N.det - c ∈ I`, then
+{lean}`ω f - c • ω g ∈ I • Submodule.span R (Set.range ω)`. -/
 theorem sub_smul_mem_smul_span_range_pi {κ : Type*} [Finite κ]
     (ω : (κ → R) [⋀^ι]→ₗ[R] P) (I : Ideal R) (N : Matrix ι ι R) {c : R} {f g : ι → κ → R}
     (h : ∀ i k, f i k - ∑ j, N i j * g j k ∈ I) (hc : N.det - c ∈ I) :
@@ -95,9 +103,10 @@ theorem sub_smul_mem_smul_span_range_pi {κ : Type*} [Finite κ]
     (fun i ↦ (Ideal.mem_smul_top_pi_iff I).mpr fun k ↦ by
       simpa [Finset.sum_apply, Ideal.smul_eq_mul, Ideal.mul_top] using h i k) hc
 
-/-- Coordinate-space specialization of `map_apply_eq_map_smul_of_sub_mem` for finite `κ`: if
-`φ : P →+ Q` annihilates `r • ω m` for `r ∈ I`, then `f i k ≡ ∑ j, N i j * g j k (mod I)` and
-`N.det ≡ c (mod I)` imply `φ (ω f) = φ (c • ω g)`. -/
+/-- Coordinate-space specialization of {name}`map_apply_eq_map_smul_of_sub_mem` for finite
+{lean}`κ`: if {lean}`φ : P →+ Q` annihilates $`r \cdot \omega m` for $`r \in I`, then
+$`f(i, k) \equiv \sum_j N(i, j) \cdot g(j, k) \pmod{I}` and $`\det N \equiv c \pmod{I}` imply
+{lean}`φ (ω f) = φ (c • ω g)`. -/
 theorem map_apply_eq_map_smul_pi_of_sub_mem {κ Q : Type*} [Finite κ] [AddCommMonoid Q]
     (ω : (κ → R) [⋀^ι]→ₗ[R] P) (I : Ideal R) (φ : P →+ Q)
     (hφ : ∀ r ∈ I, ∀ m : ι → κ → R, φ (r • ω m) = 0)

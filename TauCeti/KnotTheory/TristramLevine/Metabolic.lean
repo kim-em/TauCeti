@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.Matrix.Hermitian.Signature.Metabolic
 public import TauCeti.KnotTheory.TristramLevine.Alexander
 
+set_option doc.verso true
+
 /-!
 # The signature obstruction for metabolic Seifert matrices
 
 A Seifert matrix with a half-size zero block has zero Tristram--Levine signature whenever
 its Hermitian form is nonsingular. The same conclusion holds after a change of basis.
-On the unit circle, the exceptional parameters are precisely the Alexander roots and `1`;
-the signature at `1` always vanishes.
+On the unit circle, the exceptional parameters are precisely the Alexander roots and $`1`;
+the signature at $`1` always vanishes.
 
 The zero block records vanishing of the Seifert pairing on the first half of a basis,
 the matrix normal form of a metabolizer. This is an algebraic result about a chosen matrix:
@@ -24,13 +26,14 @@ signature at Alexander roots.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, GTM 175 (1997), Chapter 8,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, GTM 175 (1997), Chapter 8,
   Theorem 8.19 (vanishing of the signature of a slice knot away from Alexander roots).
-* C. Livingston, *A survey of classical knot concordance*, in *Handbook of Knot Theory*
+* C. Livingston, _A survey of classical knot concordance_, in _Handbook of Knot Theory_
   (2005), Section 3.1 (metabolic forms and signature obstructions).
 
-The proof combines `Matrix.IsHermitian.signature_eq_zero_of_fromBlocks_zero₁₁` with
-`tristramLevineForm_congr` and `det_tristramLevineForm_ne_zero_iff`.
+The proof combines {name}`Matrix.IsHermitian.signature_eq_zero_of_fromBlocks_zero₁₁` with
+{name (full := TauCeti.KnotTheory.tristramLevineForm_congr)}`tristramLevineForm_congr` and
+{name (full := TauCeti.KnotTheory.det_tristramLevineForm_ne_zero_iff)}`det_tristramLevineForm_ne_zero_iff`.
 -/
 
 public section
@@ -80,7 +83,7 @@ theorem tristramLevineSignature_eq_zero_of_congr_zero_block_of_det_ne_zero
   exact tristramLevineSignature_eq_zero_of_zero_block _ hzero ω hdet'
 
 /-- If a change of basis puts the Seifert pairing in metabolic block form, its
-Tristram--Levine signature vanishes away from the Alexander roots, including at `1`. -/
+Tristram--Levine signature vanishes away from the Alexander roots, including at $`1`. -/
 theorem tristramLevineSignature_eq_zero_of_congr_zero_block
     (V P : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) (hP : IsUnit P.det)
     (hzero : (P * V * Pᵀ).toBlocks₁₁ = 0) (ω : Circle)

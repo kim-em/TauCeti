@@ -11,62 +11,69 @@ import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 import TauCeti.GroupTheory.Perm.SigmaCongr
 import TauCeti.GroupTheory.Perm.SwapFactors
 import TauCeti.KnotTheory.PDCode.ResolvedCircle.Seifert
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Planar cube edges merge or split circles
 
-Along an edge of the cube of resolutions, from a state `s` to the state `t` differing from it
-only at the crossing `c`, two circles of `s` through `c` merge into one circle of `t`, one circle
-of `s` through `c` splits into two circles of `t`, or one circle through `c` is replaced by one
-circle (`TauCeti.PDCode.card_circlesAt_add_card_circlesAt_le_three`). The last case occurs for
+Along an edge of the cube of resolutions, from a state $`s` to the state $`t` differing from it only
+at the crossing $`c`, two circles of $`s` through $`c` merge into one circle of $`t`, one circle of
+$`s` through $`c` splits into two circles of $`t`, or one circle through $`c` is replaced by one
+circle ({name}`TauCeti.PDCode.card_circlesAt_add_card_circlesAt_le_three`). The last case occurs for
 the nonplanar code of two circles meeting in a single crossing. This file proves that it never
-occurs for a planar code: then exactly three circles pass through `c` in the two smoothings
-together (`TauCeti.PDCode.IsPlanar.card_circlesAt_add_card_circlesAt_eq_three`), so every edge of
-the cube of resolutions is a merge or a split, and the number of circles changes by exactly one.
-These are the two kinds of edges carrying the merge and split maps of the Khovanov complex.
+occurs for a planar code: then exactly three circles pass through $`c` in the two smoothings
+together ({forward}`TauCeti.PDCode.IsPlanar.card_circlesAt_add_card_circlesAt_eq_three`), so every
+edge of the cube of resolutions is a merge or a split, and the number of circles changes by exactly
+one. These are the two kinds of edges carrying the merge and split maps of the Khovanov complex.
 
 ## Main results
 
-* `TauCeti.PDCode.IsPlanar.card_circlesAt_add_card_circlesAt_eq_three`: for a planar code, three
-  circles pass through the crossing at which two states differ, in the two smoothings together.
-* `TauCeti.PDCode.IsPlanar.card_circlesAt_eq_two_or_card_circlesAt_eq_two`: every edge of the
-  cube of resolutions of a planar code is a merge or a split.
-* `TauCeti.PDCode.IsPlanar.stateLoopCount_eq_add_one_or_stateLoopCount_eq_add_one`: along every
-  edge the number of circles changes by exactly one.
-* `TauCeti.OrientedPDCode.negativeCrossingCount_mod_two_congr_toPDCode`: two oriented PD-codes
-  sharing the same underlying planar PD-code have the same number of negative crossings modulo `2`.
-* `TauCeti.OrientedPDCode.card_false_add_negativeCrossingCount_add_stateLoopCount_mod_two` and
-  `TauCeti.OrientedPDCode.neg_one_pow_card_false_add_negativeCrossingCount`: parity of
-  `|S(s)| + n₋ + k(s)` and the resulting normalization-sign identity on a planar oriented PD-code.
+* {forward}`TauCeti.PDCode.IsPlanar.card_circlesAt_add_card_circlesAt_eq_three`: for a planar code,
+  three circles pass through the crossing at which two states differ, in the two smoothings
+  together.
+* {forward}`TauCeti.PDCode.IsPlanar.card_circlesAt_eq_two_or_card_circlesAt_eq_two`: every edge of
+  the cube of resolutions of a planar code is a merge or a split.
+* {forward}`TauCeti.PDCode.IsPlanar.stateLoopCount_eq_add_one_or_stateLoopCount_eq_add_one`: along
+  every edge the number of circles changes by exactly one.
+* {forward}`TauCeti.OrientedPDCode.negativeCrossingCount_mod_two_congr_toPDCode`: two oriented
+  PD-codes sharing the same underlying planar PD-code have the same number of negative crossings
+  modulo $`2`.
+* {forward}`TauCeti.OrientedPDCode.card_false_add_negativeCrossingCount_add_stateLoopCount_mod_two`
+  and {forward}`TauCeti.OrientedPDCode.neg_one_pow_card_false_add_negativeCrossingCount`: parity of
+  $`|S(s)| + n_- + k(s)` and the resulting normalization-sign identity on a planar oriented PD-code.
 
 ## Implementation notes
 
 The proof is a finite Euler-characteristic count, read off from the transposition bound
-`TauCeti.card_add_orbitCount_le_length_add_two_mul_card_orbits`. Smoothing the crossings
-according to `s` gives the perfect matching `σ` of the half-edges, and the rotation `ρ` to the
-next slot at each crossing is `σ * (σ * ρ)`, where `σ * ρ` transposes two opposite slots at each
-crossing. So the face permutation `α * ρ` of the underlying graph, with `α` the arc matching, is
-conjugate to `(σ * ρ) * (α * σ)`, and `α * σ` is the inverse of the traversal
-`TauCeti.PDCode.statePerm`, whose cycles are the circles of `s` in both directions of travel.
-Writing this product with `n` transpositions for `σ * ρ`, and `2 * n` each for `α` and `σ`, the
-bound is Euler's bound `TauCeti.PDCode.faceCount_le`, attained exactly by planar codes.
+{name}`TauCeti.card_add_orbitCount_le_length_add_two_mul_card_orbits`. Smoothing the crossings
+according to $`s` gives the perfect matching $`\sigma` of the half-edges, and the rotation $`\rho`
+to the next slot at each crossing is $`\sigma \cdot (\sigma \cdot \rho)`, where $`\sigma \cdot \rho`
+transposes two opposite slots at each crossing. So the face permutation $`\alpha \cdot \rho` of the
+underlying graph, with $`\alpha` the arc matching, is conjugate to
+$`(\sigma \cdot \rho) \cdot (\alpha \cdot \sigma)`, and $`\alpha \cdot \sigma` is the inverse of the
+traversal {name}`TauCeti.PDCode.statePerm`, whose cycles are the circles of $`s` in both directions
+of travel. Writing this product with $`n` transpositions for $`\sigma \cdot \rho`, and $`2 \cdot n`
+each for $`\alpha` and $`\sigma`, the bound is Euler's bound {name}`TauCeti.PDCode.faceCount_le`,
+attained exactly by planar codes.
 
-Now suppose one circle of `s` and one circle of `t` pass through `c`. Then the two slots `x` and
-`y` transposed by `σ * ρ` at `c` lie on one circle of `s`, but they do not lie on one directed
-traversal orbit: otherwise, the reversal of directed orbits along the smoothing would put the
-other two slots at `c` on one other directed orbit, and resmoothing `c` would split both, leaving
-`t` one circle more than `s`. A transposition joining two directed orbits of one circle merges two
-faces without joining two components, so the bound is not attained
-(`TauCeti.card_add_orbitCount_add_two_le_length_add_two_mul_card_orbits`), and the code is not
+Now suppose one circle of $`s` and one circle of $`t` pass through $`c`. Then the two slots $`x` and
+$`y` transposed by $`\sigma \cdot \rho` at $`c` lie on one circle of $`s`, but they do not lie on
+one directed traversal orbit: otherwise, the reversal of directed orbits along the smoothing would
+put the other two slots at $`c` on one other directed orbit, and resmoothing $`c` would split both,
+leaving $`t` one circle more than $`s`. A transposition joining two directed orbits of one circle
+merges two faces without joining two components, so the bound is not attained
+({name}`TauCeti.card_add_orbitCount_add_two_le_length_add_two_mul_card_orbits`), and the code is not
 planar.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), 359-426,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), 359-426,
   §2 and §4.2 (the merge and split maps on the edges of the cube).
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*, Algebr. Geom. Topol. 2
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_, Algebr. Geom. Topol. 2
   (2002), 337-370, §2.
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, §1.3 (faces of rotation systems).
 -/
 
@@ -82,8 +89,8 @@ variable {n : ℕ} (D : PDCode n)
 
 /-! ### The crossing transpositions of a smoothing -/
 
-/-- Turning to the next slot and then following the smoothing `b` acts at each crossing by a local
-permutation of the slots. -/
+/-- Turning to the next slot and then following the smoothing {lean}`b` acts at each crossing by a
+local permutation of the slots. -/
 private theorem smoothingTurn_mul_crossingRotation_crossing (b : Fin n → Bool) (i : Fin n)
     (k : Fin 4) :
     (D.smoothingTurn b * D.crossingRotation) (D.crossing i k) =
@@ -103,7 +110,7 @@ private theorem slotSmoothing_mul_finRotate (β : Bool) :
     decide
 
 /-- Turning to the next slot and then following a smoothing transposes two opposite slots at each
-crossing, so it has `3` orbits for each crossing. -/
+crossing, so it has $`3` orbits for each crossing. -/
 private theorem orbitCount_smoothingTurn_mul_crossingRotation (b : Fin n → Bool) :
     orbitCount (D.smoothingTurn b * D.crossingRotation) = 3 * n := by
   have h : D.smoothingTurn b * D.crossingRotation =
@@ -126,8 +133,8 @@ private theorem orbitCount_smoothingTurn_mul_crossingRotation (b : Fin n → Boo
     orbitCount_sigmaCongrRight]
   simp [hfiber, mul_comm]
 
-/-- The face permutation is conjugate to the crossing transpositions of a smoothing `b`, followed
-by the arc matching and the smoothing. -/
+/-- The face permutation is conjugate to the crossing transpositions of a smoothing {lean}`b`,
+followed by the arc matching and the smoothing. -/
 private theorem faceCount_eq_orbitCount_smoothingTurn_mul_crossingRotation_mul (b : Fin n → Bool) :
     D.faceCount = orbitCount ((D.smoothingTurn b * D.crossingRotation) *
       (D.edgePair.val * D.smoothingTurn b)) := by
@@ -135,8 +142,8 @@ private theorem faceCount_eq_orbitCount_smoothingTurn_mul_crossingRotation_mul (
   rw [faceCount_def, facePerm_def, orbitCount_mul_comm (D.smoothingTurn b * D.crossingRotation),
     mul_assoc, ← mul_assoc (D.smoothingTurn b), hσ, one_mul]
 
-/-- Two half-edges on one circle of `s` are connected by every subgroup containing the arc
-matching and the smoothing of `s`. -/
+/-- Two half-edges on one circle of {lean}`s` are connected by every subgroup containing the arc
+matching and the smoothing of {lean}`s`. -/
 private theorem mem_orbit_of_mk_eq_mk {s : Fin n → Bool} {H : Subgroup (Perm (Fin (4 * n)))}
     (hα : D.edgePair.val ∈ H) (hσ : D.smoothingTurn (D.smoothingChoice s) ∈ H)
     {x y : Fin (4 * n)} (h : (⟦x⟧ : D.CrossingCircle s) = ⟦y⟧) : y ∈ MulAction.orbit H x := by
@@ -156,11 +163,12 @@ private theorem mem_orbit_of_mk_eq_mk {s : Fin n → Bool} {H : Subgroup (Perm (
 
 /-! ### Joining two directed orbits of a circle is not planar -/
 
-/-- Let `σ` be an involution and `τ = σ * crossingRotation`. Take lists `LT`, `Lα`, `Lσ` of
-permutations with products `τ * swap x y`, the edge pairing `α` and `σ`. Then the entries of the
-three lists, together with `swap x y`, generate a subgroup containing the monodromy group of the
-underlying graph. The intended application takes `σ` to be the smoothing turn and the lists to be
-factorizations into transpositions. -/
+/-- Let {lean}`σ` be an involution and {forward_lean}`τ = σ * crossingRotation`. Take lists
+{name}`LT`, {lean}`Lα`, {lean}`Lσ` of permutations with products
+$`\tau \cdot \operatorname{swap}(x, y)`, the edge pairing $`\alpha` and {lean}`σ`. Then the entries
+of the three lists, together with $`\operatorname{swap}(x, y)`, generate a subgroup containing the
+monodromy group of the underlying graph. The intended application takes {lean}`σ` to be the
+smoothing turn and the lists to be factorizations into transpositions. -/
 private theorem monodromyGroup_toPermutationTriple_le_closure {x y : Fin (4 * n)}
     {σ τ : Perm (Fin (4 * n))} {LT Lα Lσ : List (Perm (Fin (4 * n)))}
     (hLTprod : LT.prod = τ * swap x y) (hLαprod : Lα.prod = D.edgePair.val)
@@ -186,9 +194,9 @@ private theorem monodromyGroup_toPermutationTriple_le_closure {x y : Fin (4 * n)
   · rw [toPermutationTriple_σ1]
     exact hαmem
 
-/-- If the two slots `x` and `y` exchanged at their crossing by turning to the next slot and then
-following the smoothing of `s` lie on one circle of `s`, but on different directed traversal
-orbits, then the code is not planar. -/
+/-- If the two slots {lean}`x` and {lean}`y` exchanged at their crossing by turning to the next slot
+and then following the smoothing of {lean}`s` lie on one circle of {lean}`s`, but on different
+directed traversal orbits, then the code is not planar. -/
 private theorem not_isPlanar_of_not_sameCycle {s : Fin n → Bool} {x y : Fin (4 * n)}
     (hxy : (D.smoothingTurn (D.smoothingChoice s) * D.crossingRotation) x = y) (hne : x ≠ y)
     (hcirc : (⟦x⟧ : D.CrossingCircle s) = ⟦y⟧) (hcyc : ¬ (D.statePerm s).SameCycle x y) :
@@ -252,9 +260,9 @@ private theorem not_isPlanar_of_not_sameCycle {s : Fin n → Bool} {x y : Fin (4
 
 variable {D} {s t : Fin n → Bool} {c : Fin n}
 
-/-- The slots `u` and `u + 2` exchanged at a crossing by turning to the next slot and following
-the local smoothing `β`, and their partners under `β`: the other local smoothing pairs the slots as
-`β` does, followed by the transpositions of these two pairs. -/
+/-- The slots {lean}`u` and $`u + 2` exchanged at a crossing by turning to the next slot and
+following the local smoothing {lean}`β`, and their partners under {lean}`β`: the other local
+smoothing pairs the slots as {lean}`β` does, followed by the transpositions of these two pairs. -/
 private theorem slotSmoothing_not_apply {β : Bool} {u : Fin 4} (hu : u = bif β then 1 else 0)
     (k : Fin 4) :
     slotSmoothing (!β) k = swap (slotSmoothing β u) (slotSmoothing β (u + 2))
@@ -264,9 +272,9 @@ private theorem slotSmoothing_not_apply {β : Bool} {u : Fin 4} (hu : u = bif β
   cases β <;> simp only [Bool.not_false, Bool.not_true, slotSmoothing_true,
     slotSmoothing_false, Bool.cond_true, Bool.cond_false] <;> decide
 
-/-- Changing the smoothing at `c` transposes the two pairs of slots there: the slots `u` and
-`u + 2` exchanged by turning to the next slot and following the smoothing of `s`, and their
-partners under that smoothing. -/
+/-- Changing the smoothing at {lean}`c` transposes the two pairs of slots there: the slots {lean}`u`
+and $`u + 2` exchanged by turning to the next slot and following the smoothing of {lean}`s`, and
+their partners under that smoothing. -/
 private theorem smoothingTurn_smoothingChoice_eq_swap_mul_swap_mul (hst : ∀ j, j ≠ c → s j = t j)
     (hc : s c ≠ t c) {u : Fin 4} (hu : u = bif D.smoothingChoice s c then 1 else 0) :
     D.smoothingTurn (D.smoothingChoice t) =
@@ -292,9 +300,9 @@ private theorem smoothingTurn_smoothingChoice_eq_swap_mul_swap_mul (hst : ∀ j,
     rw [swap_apply_of_ne_of_ne (hne _ _) (hne _ _), swap_apply_of_ne_of_ne (hne _ _) (hne _ _),
       D.smoothingChoice_eq_smoothingChoice (hst j hj)]
 
-/-- If one circle passes through `c` in both smoothings, then the two slots at `c` exchanged by
-turning to the next slot and following the smoothing of `s` lie on different directed traversal
-orbits of `s`. -/
+/-- If one circle passes through {lean}`c` in both smoothings, then the two slots at {lean}`c`
+exchanged by turning to the next slot and following the smoothing of {lean}`s` lie on different
+directed traversal orbits of {lean}`s`. -/
 private theorem not_sameCycle_statePerm_crossing (hst : ∀ j, j ≠ c → s j = t j) (hc : s c ≠ t c)
     (hs : #(D.circlesAt s c) = 1) (ht : #(D.circlesAt t c) = 1) {u : Fin 4}
     (hu : u = bif D.smoothingChoice s c then 1 else 0) :
@@ -353,9 +361,9 @@ private theorem not_sameCycle_statePerm_crossing (hst : ∀ j, j ≠ c → s j =
 
 /-! ### Planar cube edges -/
 
-/-- **Every edge of the cube of resolutions of a planar code is a merge or a split.** If two
-states differ exactly at the crossing `c` of a planar code, then three circles pass through `c` in
-the two smoothings together: two circles of one smoothing and one circle of the other. -/
+/-- *Every edge of the cube of resolutions of a planar code is a merge or a split.* If two states
+differ exactly at the crossing {lean}`c` of a planar code, then three circles pass through {lean}`c`
+in the two smoothings together: two circles of one smoothing and one circle of the other. -/
 theorem IsPlanar.card_circlesAt_add_card_circlesAt_eq_three (hD : D.IsPlanar)
     (hst : ∀ j, j ≠ c → s j = t j) (hc : s c ≠ t c) :
     #(D.circlesAt s c) + #(D.circlesAt t c) = 3 := by
@@ -378,10 +386,10 @@ theorem IsPlanar.card_circlesAt_add_card_circlesAt_eq_three (hD : D.IsPlanar)
     ((hmem u).trans (hmem (u + 2)).symm) (not_sameCycle_statePerm_crossing hst hc hs ht hu) hD
   rw [smoothingTurn_mul_crossingRotation_crossing, hslots.1]
 
-/-- **Every edge of the cube of resolutions of a planar code is a merge or a split.** If two
-states differ exactly at the crossing `c` of a planar code, then two circles pass through `c` in
-one of the two smoothings: two circles of `s` merge into one circle of `t`, or one circle of `s`
-splits into two circles of `t`. -/
+/-- *Every edge of the cube of resolutions of a planar code is a merge or a split.* If two states
+differ exactly at the crossing {lean}`c` of a planar code, then two circles pass through {lean}`c`
+in one of the two smoothings: two circles of {lean}`s` merge into one circle of {lean}`t`, or one
+circle of {lean}`s` splits into two circles of {lean}`t`. -/
 theorem IsPlanar.card_circlesAt_eq_two_or_card_circlesAt_eq_two (hD : D.IsPlanar)
     (hst : ∀ j, j ≠ c → s j = t j) (hc : s c ≠ t c) :
     #(D.circlesAt s c) = 2 ∨ #(D.circlesAt t c) = 2 := by
@@ -390,8 +398,8 @@ theorem IsPlanar.card_circlesAt_eq_two_or_card_circlesAt_eq_two (hD : D.IsPlanar
   have ht := D.card_circlesAt_le_two t c
   omega
 
-/-- **Along every edge of the cube of resolutions of a planar code, the number of circles changes
-by exactly one.** -/
+/-- *Along every edge of the cube of resolutions of a planar code, the number of circles changes
+by exactly one.* -/
 theorem IsPlanar.stateLoopCount_eq_add_one_or_stateLoopCount_eq_add_one (hD : D.IsPlanar)
     (hst : ∀ j, j ≠ c → s j = t j) (hc : s c ≠ t c) :
     D.stateLoopCount s = D.stateLoopCount t + 1 ∨ D.stateLoopCount t = D.stateLoopCount s + 1 := by
@@ -431,8 +439,9 @@ end PDCode
 
 namespace OrientedPDCode
 
-/-- For a planar oriented PD-code `D`, the parity of `#{i | s i = false} + D.negativeCrossingCount +
-D.stateLoopCount s` equals that of `n + D.componentCount`, independently of the state `s`. -/
+/-- For a planar oriented PD-code {lean}`D`, the parity of
+{lean}`#{i | s i = false} + D.negativeCrossingCount + D.stateLoopCount s` equals that of
+{lean}`n + D.componentCount`, independently of the state {lean}`s`. -/
 theorem card_false_add_negativeCrossingCount_add_stateLoopCount_mod_two {n : ℕ}
     (D : OrientedPDCode n) (hD : D.toPDCode.IsPlanar) (s : Fin n → Bool) :
     (#{i | s i = false} + D.negativeCrossingCount + D.toPDCode.stateLoopCount s) % 2 =
@@ -445,7 +454,7 @@ theorem card_false_add_negativeCrossingCount_add_stateLoopCount_mod_two {n : ℕ
   omega
 
 /-- Two oriented PD-codes sharing the same underlying planar PD-code have the same number of
-negative crossings modulo `2`. -/
+negative crossings modulo $`2`. -/
 theorem negativeCrossingCount_mod_two_congr_toPDCode {n : ℕ} {D₁ D₂ : OrientedPDCode n}
     (hD₁ : D₁.toPDCode.IsPlanar) (h : D₁.toPDCode = D₂.toPDCode) :
     D₁.negativeCrossingCount % 2 = D₂.negativeCrossingCount % 2 := by
@@ -458,8 +467,9 @@ theorem negativeCrossingCount_mod_two_congr_toPDCode {n : ℕ} {D₁ D₂ : Orie
   simp only [Bool.true_eq_false, filter_false, card_empty, zero_add] at h₁ h₂
   omega
 
-/-- For a planar oriented PD-code `D`, the normalization sign `(-1) ^ (|S(s)| + n₋)` equals
-`(-1) ^ (n + D.componentCount + k(s))` over any monoid `R` with distributive negation. -/
+/-- For a planar oriented PD-code {lean}`D`, the normalization sign $`(-1)^{|S(s)| + n_-}` equals
+$`(-1)^{n + c + k(s)}`, where $`c` is {lean}`D.componentCount` over any monoid {lean}`R` with
+distributive negation. -/
 theorem neg_one_pow_card_false_add_negativeCrossingCount {n : ℕ} {R : Type*} [Monoid R]
     [HasDistribNeg R] (D : OrientedPDCode n) (hD : D.toPDCode.IsPlanar) (s : Fin n → Bool) :
     (-1 : R) ^ (#{i | s i = false} + D.negativeCrossingCount) =

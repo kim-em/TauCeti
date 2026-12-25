@@ -13,18 +13,21 @@ import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.RankOne
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zariski closure of powers of a symplectic transvection
 
-For an alternating form `ω`, the symplectic transvections `T_v(r)` along one vector
-are affine in the parameter `r` as endomorphisms. Their linear part sends `r` to
-`x ↦ r ω(v,x) v` (`symplecticTransvectionAffineMap_linear_apply`).
-Off the radical the parameter can be
-recovered by a linear functional, giving a closed embedding for the polynomial Zariski
-topologies. The induced map on polynomial functions is surjective, the coordinate-ring
-criterion for a closed immersion in finite dimension. In characteristic zero the powers
-of any `T_v(r)` with `r ≠ 0` have closure the whole one-parameter subgroup. This closure
+For an alternating form $`\omega`, the symplectic transvections $`T_v(r)` along one vector are
+affine in the parameter $`r` as endomorphisms. Their linear part sends $`r` to
+$`x \mapsto r \omega(v,x) v`
+({forward (full := LinearMap.BilinForm.IsAlt.symplecticTransvectionAffineMap_linear_apply)}`symplecticTransvectionAffineMap_linear_apply`).
+Off the radical the parameter can be recovered by a linear functional, giving a closed embedding for
+the polynomial Zariski topologies. The induced map on polynomial functions is surjective, the
+coordinate-ring criterion for a closed immersion in finite dimension. In characteristic zero the
+powers of any $`T_v(r)` with $`r \ne 0` have closure the whole one-parameter subgroup. This closure
 equality also holds on the radical, where the subgroup is trivial.
 
 We use the polynomial Zariski topology on endomorphisms and its pullback to the
@@ -32,7 +35,7 @@ isometry group. No choice of coordinates or finite-dimensionality is needed.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, Invent. Math.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, Invent. Math.
   221 (2020), §2.7, proof of Lemma 2.13.
 -/
 
@@ -57,13 +60,14 @@ def symplecticTransvectionAffineMap (v : M) : R →ᵃ[R] Module.End R M where
       LinearMap.add_apply, smulRight_apply, id_apply, LinearMap.smul_apply]
     module
 
-/-- At parameter `r` the affine map gives the underlying linear map of `T_v(r)`. -/
+/-- At parameter {lean}`r` the affine map gives the underlying linear map of $`T_v(r)`. -/
 @[simp]
 theorem symplecticTransvectionAffineMap_apply (v : M) (r : R) :
     hω.symplecticTransvectionAffineMap v r =
       (hω.symplecticTransvection v r : M ≃ₗ[R] M).toLinearMap := (rfl)
 
-/-- The linear part at parameter `r` is `r` times the rank-at-most-one transvection generator. -/
+/-- The linear part at parameter {lean}`r` is {lean}`r` times the rank-at-most-one transvection
+generator. -/
 @[simp]
 theorem symplecticTransvectionAffineMap_linear_apply (v : M) (r : R) :
     (hω.symplecticTransvectionAffineMap v).linear r = r • (ω v).smulRight v :=
@@ -99,7 +103,7 @@ theorem symplecticTransvectionComap_ι (v : M) (ℓ : Module.Dual R (Module.End 
     symplecticTransvectionAffineMap_linear_apply,
     one_smul, symplecticTransvectionAffineMap_zero, ← Polynomial.C_eq_algebraMap]
 
-/-- Pullback followed by specialization at `r` evaluates at the actual transvection. -/
+/-- Pullback followed by specialization at {lean}`r` evaluates at the actual transvection. -/
 theorem aeval_comp_symplecticTransvectionComap (v : M) (r : R) :
     (Polynomial.aeval r).comp (hω.symplecticTransvectionComap v) =
       SymmetricAlgebra.lift (Module.Dual.eval R (Module.End R M)
@@ -123,7 +127,7 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
   {ω : LinearMap.BilinForm K V} (hω : ω.IsAlt)
 
 /-- Off the radical a single matrix coefficient recovers the parameter. For
-`ω(v,u) = 1`, take `A ↦ -ω(u, Au)`. -/
+$`\omega(v,u) = 1`, take $`A \mapsto -\omega(u, Au)`. -/
 theorem exists_dual_leftInverse_symplecticTransvectionAffineMap {v : V} (hv : ω v ≠ 0) :
     ∃ ℓ : Module.Dual K (Module.End K V), Function.LeftInverse ℓ
       (hω.symplecticTransvectionAffineMap v) := by

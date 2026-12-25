@@ -8,59 +8,68 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.Lagrangian.Leray.Basic
 public import TauCeti.LinearAlgebra.SesquilinearForm.SymplecticNormal
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leray quadratic form of a triple of Lagrangians
 
-Let `B` be a nondegenerate reflexive form on a finite-dimensional vector space `W`, and let
-`L₀`, `L₁`, `L₂` be Lagrangians (`B.orthogonal L = L`). They need not be pairwise transverse.
-Their **Leray radical** `R = (L₀ ∩ L₁) + (L₁ ∩ L₂) + (L₂ ∩ L₀)` (`Submodule.lerayRadical`) is
-isotropic, and on the symplectic normal space `R^⊥ ⧸ R` (`LinearMap.SymplecticNormal B R`) the
-images `L'ᵢ = ((Lᵢ ∩ R^⊥) + R) ⧸ R` of the three Lagrangians
-(`LinearMap.symplecticNormalSubmodule`) are pairwise complementary
-(`LinearMap.BilinForm.isCompl_symplecticNormalSubmodule_lerayRadical`). This is the
+Let $`B` be a nondegenerate reflexive form on a finite-dimensional vector space $`W`, and let
+$`L_0`, $`L_1`, $`L_2` be Lagrangians ({name}`LinearMap.BilinForm.orthogonal` of $`L` with respect
+to $`B` equal to $`L`, i.e. $`L^{\perp} = L`). They need not be pairwise transverse. Their *Leray
+radical* $`R = (L_0 \cap L_1) + (L_1 \cap L_2) + (L_2 \cap L_0)` ({forward}`Submodule.lerayRadical`)
+is isotropic, and on the symplectic normal space $`R^{\perp} / R`
+({name}`LinearMap.SymplecticNormal` of $`B` and $`R`) the images
+$`L'_i = ((L_i \cap R^{\perp}) + R) / R` of the three Lagrangians
+({name}`LinearMap.symplecticNormalSubmodule`) are pairwise complementary
+({forward}`LinearMap.BilinForm.isCompl_symplecticNormalSubmodule_lerayRadical`). This is the
 reduction of a general triple to a transverse one.
 
-The **Leray form** of the triple (`LinearMap.BilinForm.lerayForm`) is the Leray graph form
-`y ↦ ½ B(y, T y)` of the reduced triple, a quadratic form on `L'₁`
-(`LinearMap.BilinForm.lerayForm_eq_lerayGraphForm`). In terms of the original space: for
-`y ∈ L₁ ∩ R^⊥` and any `z ∈ L₀ ∩ R^⊥` with `y + z ∈ L₂ + R`, its value at the class of `y` is
-`½ B(y, z)` (`LinearMap.BilinForm.lerayForm_mk`), and such a `z` exists
-(`LinearMap.BilinForm.exists_lerayForm_mk_eq`). For an alternating `B`, the Leray form is
-nondegenerate (`LinearMap.BilinForm.nondegenerate_polarBilin_lerayForm`), so it is a
-nondegenerate quadratic space attached to every triple of Lagrangians, as needed for the Weil index
-of the triple.
+The *Leray form* of the triple ({forward}`LinearMap.BilinForm.lerayForm`) is the Leray graph form
+$`y \mapsto \tfrac{1}{2} B(y, T(y))` of the reduced triple, a quadratic form on $`L'_1`
+({forward}`LinearMap.BilinForm.lerayForm_eq_lerayGraphForm`). In terms of the original space: for
+$`y \in L_1 \cap R^{\perp}` and any $`z \in L_0 \cap R^{\perp}` with $`y + z \in L_2 + R`, its value
+at the class of $`y` is $`\tfrac{1}{2} B(y, z)` ({forward}`LinearMap.BilinForm.lerayForm_mk`), and
+such a $`z` exists ({forward}`LinearMap.BilinForm.exists_lerayForm_mk_eq`). For an alternating $`B`,
+the Leray form is nondegenerate ({forward}`LinearMap.BilinForm.nondegenerate_polarBilin_lerayForm`),
+so it is a nondegenerate quadratic space attached to every triple of Lagrangians, as needed for the
+Weil index of the triple.
 
-When `L₀` and `L₂` are transverse, the Leray form at the class of `y ∈ L₁ ∩ R^⊥` is the Leray
-graph form of the triple at `y` (`LinearMap.BilinForm.lerayForm_mk_eq_lerayGraphForm`); for a
-pairwise transverse triple `R = 0` (`Submodule.lerayRadical_eq_bot`). An isometry `e` induces an
-isometry `[y] ↦ [e y]` from the Leray form of a triple to that of its image
-(`LinearMap.BilinForm.lerayFormIsometryEquiv`, `LinearMap.BilinForm.lerayForm_map`). If
-`L₁ ⊆ L₀`, then `L'₁ = 0` and the Leray form is zero
-(`LinearMap.BilinForm.lerayForm_eq_zero_of_le`).
+When $`L_0` and $`L_2` are transverse, the Leray form at the class of $`y \in L_1 \cap R^{\perp}` is
+the Leray graph form of the triple at $`y`
+({forward}`LinearMap.BilinForm.lerayForm_mk_eq_lerayGraphForm`); for a pairwise transverse triple
+$`R = 0` ({forward}`Submodule.lerayRadical_eq_bot`). An isometry $`e` induces an isometry
+$`[y] \mapsto [e y]` from the Leray form of a triple to that of its image
+({forward}`LinearMap.BilinForm.lerayFormIsometryEquiv`,
+{forward}`LinearMap.BilinForm.lerayForm_map`). If $`L_1 \subseteq L_0`, then $`L'_1 = 0` and the
+Leray form is zero ({forward}`LinearMap.BilinForm.lerayForm_eq_zero_of_le`).
 
 ## Main definitions
 
-* `Submodule.lerayRadical L₀ L₁ L₂`: the submodule `(L₀ ∩ L₁) + (L₁ ∩ L₂) + (L₂ ∩ L₀)`.
-* `LinearMap.BilinForm.lerayForm`: the Leray quadratic form of a triple of Lagrangians.
-* `LinearMap.BilinForm.lerayFormIsometryEquiv`: the isometry of Leray forms induced by an isometry.
+* $`\operatorname{lerayRadical}(L_0, L_1, L_2)`: the submodule
+  $`(L_0 \cap L_1) + (L_1 \cap L_2) + (L_2 \cap L_0)`.
+* {forward}`LinearMap.BilinForm.lerayForm`: the Leray quadratic form of a triple of Lagrangians.
+* {forward}`LinearMap.BilinForm.lerayFormIsometryEquiv`: the isometry of Leray forms induced by an
+  isometry.
 
 ## Main results
 
-* `Submodule.lerayRadical_le_orthogonalBilin`: the Leray radical of isotropic submodules is
+* {forward}`Submodule.lerayRadical_le_orthogonalBilin`: the Leray radical of isotropic submodules is
   isotropic.
-* `LinearMap.BilinForm.isCompl_symplecticNormalSubmodule_lerayRadical`: the reduced Lagrangians
-  are pairwise complementary.
-* `LinearMap.BilinForm.lerayForm_mk`, `LinearMap.BilinForm.exists_lerayForm_mk_eq`: the values
-  of the Leray form.
-* `LinearMap.BilinForm.nondegenerate_polarBilin_lerayForm`: the Leray form is nondegenerate.
-* `LinearMap.BilinForm.lerayForm_mk_eq_lerayGraphForm`: when `L₀` and `L₂` are transverse it is
-  the Leray graph form.
-* `LinearMap.BilinForm.lerayForm_map`: invariance under isometries.
+* {forward}`LinearMap.BilinForm.isCompl_symplecticNormalSubmodule_lerayRadical`: the reduced
+  Lagrangians are pairwise complementary.
+* {forward}`LinearMap.BilinForm.lerayForm_mk`,
+  {forward}`LinearMap.BilinForm.exists_lerayForm_mk_eq`: the values of the Leray form.
+* {forward}`LinearMap.BilinForm.nondegenerate_polarBilin_lerayForm`: the Leray form is
+  nondegenerate.
+* {forward}`LinearMap.BilinForm.lerayForm_mk_eq_lerayGraphForm`: when $`L_0` and $`L_2` are
+  transverse it is the Leray graph form.
+* {forward}`LinearMap.BilinForm.lerayForm_map`: invariance under isometries.
 
 ## References
 
-* S. Kudla, *Notes on the local theta correspondence* (1996), I.3, pp. 11–13.
+* S. Kudla, _Notes on the local theta correspondence_ (1996), I.3, pp. 11–13.
 -/
 
 public section
@@ -73,8 +82,9 @@ namespace Submodule
 variable {R W : Type*} [Semiring R] [AddCommMonoid W] [Module R W] {L₀ L₁ L₂ : Submodule R W}
 
 variable (L₀ L₁ L₂) in
-/-- The **Leray radical** `(L₀ ∩ L₁) + (L₁ ∩ L₂) + (L₂ ∩ L₀)` of a triple of submodules. The Leray
-form of a triple of Lagrangians lives on the symplectic normal space of this submodule. -/
+/-- The *Leray radical* $`(L_0 \cap L_1) + (L_1 \cap L_2) + (L_2 \cap L_0)` of a triple of
+submodules. The Leray form of a triple of Lagrangians lives on the symplectic normal space of this
+submodule. -/
 def lerayRadical : Submodule R W :=
   L₀ ⊓ L₁ ⊔ L₁ ⊓ L₂ ⊔ L₂ ⊓ L₀
 
@@ -91,11 +101,11 @@ theorem lerayRadical_swap : lerayRadical L₀ L₂ L₁ = lerayRadical L₀ L₁
   simp only [lerayRadical_def, inf_comm L₂ L₁, inf_comm L₀ L₂, inf_comm L₁ L₀]
   ac_rfl
 
-/-- `L₀ ∩ L₁` is contained in the Leray radical. -/
+/-- $`L_0 \cap L_1` is contained in the Leray radical. -/
 theorem inf_le_lerayRadical : L₀ ⊓ L₁ ≤ lerayRadical L₀ L₁ L₂ :=
   le_sup_left.trans le_sup_left
 
-/-- The Leray radical is spanned by its intersections with `L₀` and `L₁`. -/
+/-- The Leray radical is spanned by its intersections with {lean}`L₀` and {lean}`L₁`. -/
 theorem lerayRadical_le_inf_sup_inf :
     lerayRadical L₀ L₁ L₂ ≤ L₀ ⊓ lerayRadical L₀ L₁ L₂ ⊔ L₁ ⊓ lerayRadical L₀ L₁ L₂ := by
   have h₀₁ : L₀ ⊓ L₁ ≤ lerayRadical L₀ L₁ L₂ := inf_le_lerayRadical
@@ -143,8 +153,9 @@ namespace Submodule
 variable {R W Q : Type*} [CommSemiring R] [AddCommMonoid W] [Module R W] [AddCommMonoid Q]
   [Module R Q] {L₀ L₁ L₂ : Submodule R W}
 
-/-- **The Leray radical is isotropic.** If `L₀`, `L₁`, `L₂` are isotropic for a bilinear map `B`,
-so is their Leray radical: each two of its three summands lie in a common `Lᵢ`. -/
+/-- *The Leray radical is isotropic.* If {lean}`L₀`, {lean}`L₁`, {lean}`L₂` are isotropic for a
+bilinear map {lean}`B`, so is their Leray radical: each two of its three summands lie in a common
+$`L_i`. -/
 theorem lerayRadical_le_orthogonalBilin {B : W →ₗ[R] W →ₗ[R] Q}
     (h₀ : L₀ ≤ L₀.orthogonalBilin B) (h₁ : L₁ ≤ L₁.orthogonalBilin B)
     (h₂ : L₂ ≤ L₂.orthogonalBilin B) :
@@ -170,10 +181,10 @@ namespace LinearMap.BilinForm
 variable {K W : Type*} [Field K] [AddCommGroup W] [Module K W] [FiniteDimensional K W]
   {B : BilinForm K W} {L₀ L₁ L₂ : Submodule K W}
 
-/-- **The reduced Lagrangians are complementary.** For Lagrangians `L₀`, `L₂` and an isotropic
-`L₁` of a nondegenerate form, the images of `L₀` and `L₂` in the symplectic normal space of the
-Leray radical are complementary. Since the Leray radical is symmetric in the triple, the same
-holds for every pair of Lagrangians of the triple. -/
+/-- *The reduced Lagrangians are complementary.* For Lagrangians {lean}`L₀`, {lean}`L₂` and an
+isotropic {lean}`L₁` of a nondegenerate form, the images of {lean}`L₀` and {lean}`L₂` in the
+symplectic normal space of the Leray radical are complementary. Since the Leray radical is symmetric
+in the triple, the same holds for every pair of Lagrangians of the triple. -/
 theorem isCompl_symplecticNormalSubmodule_lerayRadical (hnd : B.Nondegenerate)
     (h₀ : B.orthogonal L₀ = L₀) (h₁ : L₁ ≤ B.orthogonal L₁) (h₂ : B.orthogonal L₂ = L₂) :
     IsCompl (symplecticNormalSubmodule B (lerayRadical L₀ L₁ L₂) L₀)
@@ -195,10 +206,11 @@ theorem isCompl_symplecticNormalSubmodule_lerayRadical (hnd : B.Nondegenerate)
 
 variable [Invertible (2 : K)]
 
-/-- The **Leray form** of a triple `(L₀, L₁, L₂)` of Lagrangians of a nondegenerate reflexive form:
-the Leray graph form `y ↦ ½ B(y, T y)` of the images of the triple in the symplectic normal space
-`R^⊥ ⧸ R` of the Leray radical `R = (L₀ ∩ L₁) + (L₁ ∩ L₂) + (L₂ ∩ L₀)`, a quadratic form on the
-image of `L₁`. For `L₁` only isotropy is needed. -/
+/-- The *Leray form* of a triple $`(L_0, L_1, L_2)` of Lagrangians of a nondegenerate reflexive
+form: the Leray graph form $`y \mapsto \tfrac{1}{2} B(y, T(y))` of the images of the triple in the
+symplectic normal space $`R^{\perp} / R` of the Leray radical
+$`R = (L_0 \cap L_1) + (L_1 \cap L_2) + (L_2 \cap L_0)`, a quadratic form on the image of
+{lean}`L₁`. For {lean}`L₁` only isotropy is needed. -/
 noncomputable def lerayForm (hB : LinearMap.IsRefl B) (hnd : B.Nondegenerate)
     (h₀ : B.orthogonal L₀ = L₀) (h₁ : L₁ ≤ B.orthogonal L₁) (h₂ : B.orthogonal L₂ = L₂) :
     QuadraticForm K (symplecticNormalSubmodule B (lerayRadical L₀ L₁ L₂) L₁) :=
@@ -208,15 +220,16 @@ noncomputable def lerayForm (hB : LinearMap.IsRefl B) (hnd : B.Nondegenerate)
 variable {hB : LinearMap.IsRefl B} {hnd : B.Nondegenerate} {h₀ : B.orthogonal L₀ = L₀}
   {h₁ : L₁ ≤ B.orthogonal L₁} {h₂ : B.orthogonal L₂ = L₂}
 
-/-- **Reduction to a transverse triple.** The Leray form of a triple is the Leray graph form of its
+/-- *Reduction to a transverse triple.* The Leray form of a triple is the Leray graph form of its
 image in the symplectic normal space of the Leray radical. -/
 theorem lerayForm_eq_lerayGraphForm :
     lerayForm hB hnd h₀ h₁ h₂ = lerayGraphForm (hB.symplecticNormalForm _)
       (isCompl_symplecticNormalSubmodule_lerayRadical hnd h₀ h₁ h₂) _ :=
   (rfl)
 
-/-- **Values of the Leray form.** For `y ∈ L₁ ∩ R^⊥` and `z ∈ L₀ ∩ R^⊥` with `y + z ∈ L₂ + R`,
-where `R` is the Leray radical, the Leray form at the class of `y` is `½ B(y, z)`. -/
+/-- *Values of the Leray form.* For $`y \in L_1 \cap R^{\perp}` and $`z \in L_0 \cap R^{\perp}` with
+$`y + z \in L_2 + R`, where $`R` is the Leray radical, the Leray form at the class of {lean}`y` is
+$`\tfrac{1}{2} B(y, z)`. -/
 theorem lerayForm_mk {y z : W} (hyR : y ∈ B.orthogonal (lerayRadical L₀ L₁ L₂)) (hy : y ∈ L₁)
     (hzR : z ∈ B.orthogonal (lerayRadical L₀ L₁ L₂)) (hz : z ∈ L₀)
     (hyz : y + z ∈ L₂ ⊔ lerayRadical L₀ L₁ L₂) :
@@ -233,9 +246,10 @@ theorem lerayForm_mk {y z : W} (hyR : y ∈ B.orthogonal (lerayRadical L₀ L₁
   rw [lerayForm_eq_lerayGraphForm, lerayGraphForm_apply, hT]
   simp only [IsRefl.symplecticNormalForm_mk]
 
-/-- **Every value of the Leray form is of the form `½ B(y, z)`.** For `y ∈ L₁ ∩ R^⊥`, where `R`
-is the Leray radical, there is `z ∈ L₀ ∩ R^⊥` with `y + z ∈ L₂ + R`; for any such `z` the Leray
-form at the class of `y` is `½ B(y, z)` (`LinearMap.BilinForm.lerayForm_mk`). -/
+/-- *Every value of the Leray form is of the form $`\tfrac{1}{2} B(y, z)`.* For
+$`y \in L_1 \cap R^{\perp}`, where $`R` is the Leray radical, there is $`z \in L_0 \cap R^{\perp}`
+with $`y + z \in L_2 + R`; for any such $`z` the Leray form at the class of {lean}`y` is
+$`\tfrac{1}{2} B(y, z)` ({name}`LinearMap.BilinForm.lerayForm_mk`). -/
 theorem exists_lerayForm_mk_eq {y : W} (hyR : y ∈ B.orthogonal (lerayRadical L₀ L₁ L₂))
     (hy : y ∈ L₁) :
     ∃ z ∈ L₀, z ∈ B.orthogonal (lerayRadical L₀ L₁ L₂) ∧
@@ -252,9 +266,10 @@ theorem exists_lerayForm_mk_eq {y : W} (hyR : y ∈ B.orthogonal (lerayRadical L
     mk_mem_symplecticNormalSubmodule_iff_of_le hR] at hyz
   exact ⟨z, hz, z.property, hyz, lerayForm_mk hyR hy z.property hz hyz⟩
 
-/-- **The transverse case.** If `L₀` and `L₂` are complementary, the Leray form at the class of
-`y ∈ L₁ ∩ R^⊥` is the Leray graph form of the triple at `y`. For a pairwise transverse triple the
-Leray radical `R` is zero (`Submodule.lerayRadical_eq_bot`), so this covers every `y ∈ L₁`. -/
+/-- *The transverse case.* If {lean}`L₀` and {lean}`L₂` are complementary, the Leray form at the
+class of $`y \in L_1 \cap R^{\perp}` is the Leray graph form of the triple at {lean}`y`. For a
+pairwise transverse triple the Leray radical $`R` is zero ({name}`Submodule.lerayRadical_eq_bot`),
+so this covers every $`y \in L_1`. -/
 theorem lerayForm_mk_eq_lerayGraphForm (h : IsCompl L₀ L₂) {y : W}
     (hyR : y ∈ B.orthogonal (lerayRadical L₀ L₁ L₂)) (hy : y ∈ L₁) :
     lerayForm hB hnd h₀ h₁ h₂
@@ -279,8 +294,8 @@ theorem lerayForm_mk_eq_lerayGraphForm (h : IsCompl L₀ L₂) {y : W}
   rw [lerayGraphForm_apply, lerayForm_mk hyR hy hzR (lerayGraphMap h L₁ ⟨y, hy⟩).property
     (mem_sup_left hyz)]
 
-/-- **The Leray form vanishes when `L₁ ⊆ L₀`.** Then `L₁` lies in the Leray radical, so its image
-in the symplectic normal space is zero. -/
+/-- *The Leray form vanishes when $`L_1 \subseteq L_0`.* Then {lean}`L₁` lies in the Leray radical,
+so its image in the symplectic normal space is zero. -/
 theorem lerayForm_eq_zero_of_le (h : L₁ ≤ L₀) : lerayForm hB hnd h₀ h₁ h₂ = 0 := by
   ext ⟨x, hx⟩
   obtain ⟨u, hu, rfl⟩ := mem_symplecticNormalSubmodule.mp hx
@@ -291,8 +306,8 @@ theorem lerayForm_eq_zero_of_le (h : L₁ ≤ L₀) : lerayForm hB hnd h₀ h₁
       symplecticNormalSubmodule B (lerayRadical L₀ L₁ L₂) L₁) = 0 := Subtype.ext hu0
   rw [hx0, map_zero, _root_.zero_apply]
 
-/-- **Nondegeneracy of the Leray form.** For a nondegenerate alternating form and Lagrangians
-`L₀`, `L₁`, `L₂`, the polar bilinear form of the Leray form is nondegenerate. -/
+/-- *Nondegeneracy of the Leray form.* For a nondegenerate alternating form and Lagrangians
+{lean}`L₀`, {lean}`L₁`, {lean}`L₂`, the polar bilinear form of the Leray form is nondegenerate. -/
 theorem nondegenerate_polarBilin_lerayForm (hB : LinearMap.IsAlt B) (hnd : B.Nondegenerate)
     (h₀ : B.orthogonal L₀ = L₀) (h₁ : B.orthogonal L₁ = L₁) (h₂ : B.orthogonal L₂ = L₂) :
     (QuadraticMap.polarBilin (lerayForm hB.isRefl hnd h₀ h₁.ge h₂)).Nondegenerate := by
@@ -329,8 +344,8 @@ theorem map_orthogonalBilin_lerayRadical :
     (fun u v ↦ e.map_app v u) _
 
 omit [FiniteDimensional K W] [Invertible (2 : K)] [FiniteDimensional K W'] in
-/-- An isometry carries `R^⊥` for the Leray radical `R` of a triple to `R'^⊥` for the Leray radical
-`R'` of the image triple. -/
+/-- An isometry carries $`R^{\perp}` for the Leray radical $`R` of a triple to $`R'^{\perp}` for the
+Leray radical $`R'` of the image triple. -/
 theorem apply_mem_orthogonal_lerayRadical {y : W}
     (hyR : y ∈ B.orthogonal (lerayRadical L₀ L₁ L₂)) :
     e y ∈ B'.orthogonal (lerayRadical (L₀.map e.toLinearEquiv.toLinearMap)
@@ -342,9 +357,9 @@ variable {hB' : LinearMap.IsRefl B'} {hnd' : B'.Nondegenerate}
   {h₁' : L₁.map e.toLinearEquiv.toLinearMap ≤ B'.orthogonal (L₁.map e.toLinearEquiv.toLinearMap)}
   {h₂' : B'.orthogonal (L₂.map e.toLinearEquiv.toLinearMap) = L₂.map e.toLinearEquiv.toLinearMap}
 
-/-- **Isometry invariance.** An isometry `e` from `B` to `B'` carries the Leray form of
-`(L₀, L₁, L₂)` to that of `(e L₀, e L₁, e L₂)`: the value at the class of `e y` is the value at
-the class of `y`. -/
+/-- *Isometry invariance.* An isometry {lean}`e` from {lean}`B` to {lean}`B'` carries the Leray form
+of $`(L_0, L_1, L_2)` to that of $`(e L_0, e L_1, e L_2)`: the value at the class of {lean}`e y` is
+the value at the class of {lean}`y`. -/
 theorem lerayForm_map {y : W} (hyR : y ∈ B.orthogonal (lerayRadical L₀ L₁ L₂)) (hy : y ∈ L₁) :
     lerayForm hB' hnd' h₀' h₁' h₂'
         ⟨Submodule.Quotient.mk ⟨e y, apply_mem_orthogonal_lerayRadical e hyR⟩,
@@ -362,9 +377,9 @@ theorem lerayForm_map {y : W} (hyR : y ∈ B.orthogonal (lerayRadical L₀ L₁ 
     (apply_mem_orthogonal_lerayRadical e hzR) (mem_map_of_mem hz) hyz', IsometryEquiv.map_app]
 
 variable (hB hnd h₀ h₁ h₂ hB' hnd' h₀' h₁' h₂') in
-/-- **Isometry invariance, bundled.** An isometry `e` from `B` to `B'` induces the isometry
-`[y] ↦ [e y]` from the Leray form of `(L₀, L₁, L₂)` to that of `(e L₀, e L₁, e L₂)`
-(`LinearMap.BilinForm.coe_lerayFormIsometryEquiv_mk`). -/
+/-- *Isometry invariance, bundled.* An isometry {lean}`e` from {lean}`B` to {lean}`B'` induces the
+isometry $`[y] \mapsto [e y]` from the Leray form of $`(L_0, L_1, L_2)` to that of
+$`(e L_0, e L_1, e L_2)` ({forward}`LinearMap.BilinForm.coe_lerayFormIsometryEquiv_mk`). -/
 noncomputable def lerayFormIsometryEquiv :
     (lerayForm hB hnd h₀ h₁ h₂).IsometryEquiv (lerayForm hB' hnd' h₀' h₁' h₂') where
   toLinearEquiv :=
@@ -378,7 +393,8 @@ noncomputable def lerayFormIsometryEquiv :
     ext
     simp
 
-/-- The isometry `lerayFormIsometryEquiv` sends the class of `y` to the class of `e y`. -/
+/-- The isometry {name}`lerayFormIsometryEquiv` sends the class of {lean}`y` to the class of
+{lean}`e y`. -/
 @[simp]
 theorem coe_lerayFormIsometryEquiv_mk {y : W} (hyR : y ∈ B.orthogonal (lerayRadical L₀ L₁ L₂))
     (hy : y ∈ L₁) :

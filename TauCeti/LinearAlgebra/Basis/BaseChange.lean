@@ -8,27 +8,32 @@ module
 public import Mathlib.Basic.Finite.Sum
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates in base-changed bases adapted to a submodule
 
-Let `A` be an `R`-algebra, `U` a submodule of an `R`-module `M`, and write `M_A = A ⊗[R] M`.
-For a basis `e` of `M` adapted to `U`, this file computes the coordinates in the base-changed
-bases `e.baseChange A` of the scalar extensions `U_A → M_A` and `M_A → (M ⧸ U)_A` of the inclusion
-and of the projection. When the vectors of a basis of `U` are the `κ`-vectors of a basis `e` of `M`
-indexed by `ι ⊕ κ`, the image of `u ∈ U_A` has coordinates `(0, u)`; when the `κ`-vectors of `e`
-lie in `U` and the images of its `ι`-vectors form a basis of `M ⧸ U`, the image of `y ∈ M_A` in
-`(M ⧸ U)_A` has the `ι`-coordinates of `y`.
+Let $`A` be an $`R`-algebra, $`U` a submodule of an $`R`-module $`M`, and write
+$`M_A = A \otimes_{R} M`. For a basis $`e` of $`M` adapted to $`U`, this file computes the
+coordinates in the base-changed bases {name (full := Module.Basis.baseChange)}`baseChange` of $`e`
+to $`A` of the scalar extensions $`U_A \to M_A` and $`M_A \to (M / U)_A` of the inclusion
+and of the projection. When the vectors of a basis of $`U` are the $`\kappa`-vectors
+of a basis $`e` of $`M` indexed by $`\iota \oplus \kappa`, the image of
+$`u \in U_A` has coordinates $`(0, u)`; when the $`\kappa`-vectors of $`e` lie in $`U` and the
+images of its $`\iota`-vectors form a basis of $`M / U`, the image of $`y \in M_A` in $`(M / U)_A`
+has the $`\iota`-coordinates of $`y`.
 
 ## Main results
 
-* `Module.Basis.baseChange_equivFun_baseChange_subtype`: the coordinates of the image of `u ∈ U_A`
-  for a basis of `U` whose vectors are vectors of `e`.
-* `Module.Basis.baseChange_equivFun_baseChange_subtype_inl`,
-  `Module.Basis.baseChange_equivFun_baseChange_subtype_inr`: the same when the basis of `U` is the
-  `ι`-part or the `κ`-part of a basis indexed by `ι ⊕ κ`.
-* `Module.Basis.baseChange_equivFun_baseChange_mkQ`: the coordinates of the image of `y ∈ M_A` in
-  `(M ⧸ U)_A`.
+* {forward}`Module.Basis.baseChange_equivFun_baseChange_subtype`: the coordinates of the image of
+  $`u \in U_A` for a basis of $`U` whose vectors are vectors of $`e`.
+* {forward}`Module.Basis.baseChange_equivFun_baseChange_subtype_inl`,
+  {forward}`Module.Basis.baseChange_equivFun_baseChange_subtype_inr`: the same when the basis of
+  $`U` is the $`\iota`-part or the $`\kappa`-part of a basis indexed by $`\iota \oplus \kappa`.
+* {forward}`Module.Basis.baseChange_equivFun_baseChange_mkQ`: the coordinates of the image of
+  $`y \in M_A` in $`(M / U)_A`.
 -/
 
 public section
@@ -40,8 +45,8 @@ namespace Module.Basis
 variable {R A M : Type*} [CommRing R] [CommRing A] [Algebra R A] [AddCommGroup M] [Module R M]
   {ι κ η : Type*} {U : Submodule R M}
 
-/-- The coordinates in `e.baseChange A` of the image in `M_A` of `u ∈ U_A`, for a basis `eU` of
-`U` whose vectors are those of `e` along `σ`. -/
+/-- The coordinates in {lean}`e.baseChange A` of the image in $`M_A` of $`u \in U_A`, for a basis
+{lean}`eU` of {lean}`U` whose vectors are those of {lean}`e` along {lean}`σ`. -/
 theorem baseChange_equivFun_baseChange_subtype [Finite η] [Fintype κ] [DecidableEq η]
     (e : Basis η R M) (eU : Basis κ R U) {σ : κ → η} (he : ∀ k, (eU k : M) = e (σ k))
     (u : A ⊗[R] U) (j : η) :
@@ -53,8 +58,9 @@ theorem baseChange_equivFun_baseChange_subtype [Finite η] [Fintype κ] [Decidab
   simp only [map_sum, map_smul, h, equivFun_self, Finset.sum_apply, Pi.smul_apply,
     smul_eq_mul, mul_ite, mul_one, mul_zero]
 
-/-- If the vectors of a basis `eU` of `U` are the `κ`-vectors of a basis `e` of `M`, the image of
-`u ∈ U_A` in `M_A` has coordinates `(0, u)` in `e.baseChange A`. -/
+/-- If the vectors of a basis {lean}`eU` of {lean}`U` are the {lean}`κ`-vectors of a basis {lean}`e`
+of {lean}`M`, the image of $`u \in U_A` in $`M_A` has coordinates $`(0, u)` in
+{lean}`e.baseChange A`. -/
 theorem baseChange_equivFun_baseChange_subtype_inr [Finite ι] [Finite κ] (e : Basis (ι ⊕ κ) R M)
     (eU : Basis κ R U) (he : ∀ k, (eU k : M) = e (.inr k)) (u : A ⊗[R] U) :
     (e.baseChange A).equivFun (U.subtype.baseChange A u) =
@@ -64,8 +70,9 @@ theorem baseChange_equivFun_baseChange_subtype_inr [Finite ι] [Finite κ] (e : 
   funext j
   rcases j with i | k <;> simp [baseChange_equivFun_baseChange_subtype e eU he]
 
-/-- If the vectors of a basis `eU` of `U` are the `ι`-vectors of a basis `e` of `M`, the image of
-`u ∈ U_A` in `M_A` has coordinates `(u, 0)` in `e.baseChange A`. -/
+/-- If the vectors of a basis {lean}`eU` of {lean}`U` are the {lean}`ι`-vectors of a basis {lean}`e`
+of {lean}`M`, the image of $`u \in U_A` in $`M_A` has coordinates $`(u, 0)` in
+{lean}`e.baseChange A`. -/
 theorem baseChange_equivFun_baseChange_subtype_inl [Finite ι] [Finite κ] (e : Basis (ι ⊕ κ) R M)
     (eU : Basis ι R U) (he : ∀ i, (eU i : M) = e (.inl i)) (u : A ⊗[R] U) :
     (e.baseChange A).equivFun (U.subtype.baseChange A u) =
@@ -75,9 +82,10 @@ theorem baseChange_equivFun_baseChange_subtype_inl [Finite ι] [Finite κ] (e : 
   funext j
   rcases j with i | k <;> simp [baseChange_equivFun_baseChange_subtype e eU he]
 
-/-- If the `κ`-vectors of a basis `e` of `M` lie in `U` and the images of its `ι`-vectors form a
-basis `q` of `M ⧸ U`, the image of `y ∈ M_A` in `(M ⧸ U)_A` has the `ι`-coordinates of `y` in
-`e.baseChange A` as its coordinates in `q.baseChange A`. -/
+/-- If the {lean}`κ`-vectors of a basis {lean}`e` of {lean}`M` lie in {lean}`U` and the images of
+its {lean}`ι`-vectors form a basis {lean}`q` of $`M / U`, the image of $`y \in M_A` in $`(M / U)_A`
+has the {lean}`ι`-coordinates of {lean}`y` in {lean}`e.baseChange A` as its coordinates in
+{lean}`q.baseChange A`. -/
 theorem baseChange_equivFun_baseChange_mkQ [Finite ι] [Finite κ] (e : Basis (ι ⊕ κ) R M)
     (q : Basis ι R (M ⧸ U)) (hq : ∀ i, q i = U.mkQ (e (.inl i))) (hU : ∀ k, e (.inr k) ∈ U)
     (y : A ⊗[R] M) :

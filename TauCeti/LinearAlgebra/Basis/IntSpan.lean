@@ -7,19 +7,24 @@ module
 
 public import Mathlib.LinearAlgebra.StdBasis
 import TauCeti.LinearAlgebra.Basis.RangeSpan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integer span of the standard basis
 
-For a ring `R` and a finite index type `ι`, the `ℤ`-span of the standard basis
-`Pi.basisFun R ι` of `ι → R` is the set of vectors with integer coordinates: the range of the
-coordinatewise cast `(Int.castAddHom R).compLeft ι : (ι → ℤ) →+ (ι → R)`. For `R = ℝ` this is
-the standard lattice `ℤ^ι` in `ℝ^ι`.
+For a ring $`R` and a finite index type $`\iota`, the $`\mathbb{Z}`-span of the standard basis
+{name}`Pi.basisFun` of $`\iota \to R` is the set of vectors with integer coordinates: the range of
+the coordinatewise cast, the additive monoid homomorphism
+$`(\iota \to \mathbb{Z}) \to (\iota \to R)` obtained as {name}`AddMonoidHom.compLeft` of
+{name}`Int.castAddHom`. For $`R = \mathbb{R}` this
+is the standard lattice $`\mathbb{Z}^{\iota}` in $`\mathbb{R}^{\iota}`.
 
 ## Main statements
 
-* `Pi.coe_span_int_basisFun`: the `ℤ`-span of `Pi.basisFun R ι` is the range of the
-  coordinatewise cast from `ι → ℤ`.
+* {forward}`Pi.coe_span_int_basisFun`: the $`\mathbb{Z}`-span of {name}`Pi.basisFun` is the range of
+  the coordinatewise cast from $`\iota \to \mathbb{Z}`.
 -/
 
 public section
@@ -28,8 +33,9 @@ namespace Pi
 
 variable (R ι : Type*) [Ring R] [Finite ι]
 
-/-- The `ℤ`-span of the standard basis of `ι → R` consists of the vectors with integer
-coordinates: it is the range of the coordinatewise cast `ι → ℤ` to `ι → R`. -/
+/-- The $`\mathbb{Z}`-span of the standard basis of $`\iota \to R` consists of the vectors with
+integer coordinates: it is the range of the coordinatewise cast $`\iota \to \mathbb{Z}` to
+$`\iota \to R`. -/
 theorem coe_span_int_basisFun :
     (Submodule.span ℤ (Set.range (Pi.basisFun R ι)) : Set (ι → R)) =
       Set.range ((Int.castAddHom R).compLeft ι) := by

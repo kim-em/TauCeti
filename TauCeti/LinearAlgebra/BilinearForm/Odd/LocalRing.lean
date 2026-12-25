@@ -12,13 +12,16 @@ import TauCeti.LinearAlgebra.BilinearForm.Diagonalization
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.BilinearForm.Prod
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Odd unimodular forms over local rings
 
-A symmetric unimodular form over a local ring is **odd** when it represents a unit. Such a form
+A symmetric unimodular form over a local ring is *odd* when it represents a unit. Such a form
 has an orthogonal basis whose self-pairings are all units. This is the diagonalization step for
-odd unimodular lattices over `ℤ₂`.
+odd unimodular lattices over $`\mathbb{Z}_2`.
 
 The key point in residue characteristic two is that splitting off an arbitrary unit-norm vector
 can leave an even orthogonal complement. When that happens, a unit off-diagonal entry in the
@@ -27,24 +30,24 @@ Induction can therefore continue without assuming that two is invertible.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsSymm.exists_orthogonal_isUnit_pair`: an odd unimodular form of rank at
-  least two represents units on two orthogonal vectors.
-* `LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_isUnit_of_exists_isUnit_apply_self`: an odd
-  unimodular form has a unit-diagonal orthogonal basis.
-* `LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_isUnit_prod_mul`: adding a unit line to a
-  unimodular symmetric form gives a unit-diagonal orthogonal basis.
-* `LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_isUnit_orthogonal_span_singleton`: so does
-  the orthogonal complement of a unit vector, once that complement represents a unit.
-* `LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_isUnit_of_isUnit_det`: when `2` is a unit,
-  every symmetric form with unit Gram determinant has a unit-diagonal orthogonal basis, since a
-  unit Gram entry gives a unit self-pairing.
-* `LinearMap.BilinForm.IsSymm.exists_equivalent_weightedSumSquares_of_isUnit_det`: such a form is
-  isometric to a unit diagonal quadratic form, with a determinant change-of-basis equation.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_orthogonal_isUnit_pair`: an odd unimodular form of
+  rank at least two represents units on two orthogonal vectors.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_isUnit_of_exists_isUnit_apply_self`:
+  an odd unimodular form has a unit-diagonal orthogonal basis.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_isUnit_prod_mul`: adding a unit line
+  to a unimodular symmetric form gives a unit-diagonal orthogonal basis.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_isUnit_orthogonal_span_singleton`: so
+  does the orthogonal complement of a unit vector, once that complement represents a unit.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_isUnit_of_isUnit_det`: when $`2` is a
+  unit, every symmetric form with unit Gram determinant has a unit-diagonal orthogonal basis, since
+  a unit Gram entry gives a unit self-pairing.
+* {forward}`LinearMap.BilinForm.IsSymm.exists_equivalent_weightedSumSquares_of_isUnit_det`: such a
+  form is isometric to a unit diagonal quadratic form, with a determinant change-of-basis equation.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 8.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 8.
 -/
 
 public section
@@ -56,7 +59,7 @@ open Module TauCeti
 variable {R M : Type*} [CommRing R] [IsLocalRing R] [AddCommGroup M] [Module R M]
   {B : LinearMap.BilinForm R M}
 
-/-- **Two orthogonal unit values in an odd unimodular form.** A symmetric form of rank at least
+/-- *Two orthogonal unit values in an odd unimodular form.* A symmetric form of rank at least
 two whose Gram determinant is a unit and which represents a unit has two orthogonal vectors with
 unit self-pairings. The result needs no inverse of two. -/
 theorem IsSymm.exists_orthogonal_isUnit_pair (hB : B.IsSymm) {n : ℕ}
@@ -116,12 +119,12 @@ theorem IsSymm.exists_orthogonal_isUnit_pair (hB : B.IsSymm) {n : ℕ}
       isUnit_sub_of_not_isUnit_of_isUnit hff (hau.mul hyfu)
     exact ⟨y, z, hyy, hzz, hyz⟩
 
-/-- **Odd unimodular forms are diagonalizable over a local ring.** If a symmetric form has a
+/-- *Odd unimodular forms are diagonalizable over a local ring.* If a symmetric form has a
 unit Gram determinant and represents a unit, then it has an orthogonal basis all of whose
 self-pairings are units.
 
 This is the odd counterpart of binary-block decomposition for even forms. In particular it
-applies to type-I unimodular Jordan constituents over `ℤ₂`. -/
+applies to type-I unimodular Jordan constituents over $`\mathbb{Z}_2`. -/
 theorem IsSymm.exists_orthogonal_basis_isUnit_of_exists_isUnit_apply_self (hB : B.IsSymm)
     {n : ℕ} (b : Basis (Fin n) R M) (hdet : IsUnit (B.toMatrix b).det)
     (hodd : ∃ x, IsUnit (B x x)) :
@@ -149,8 +152,8 @@ theorem IsSymm.exists_orthogonal_basis_isUnit_of_exists_isUnit_apply_self (hB : 
         hB.isRefl.exists_orthogonal_basis_isUnit_apply_self_eq_cons hx hd hdu
       exact ⟨c, hc, hcu⟩
 
-/-- Adding the rank-one form `⟨1⟩` to a unimodular symmetric form over a local ring gives a form
-with a unit diagonal orthogonal basis. -/
+/-- Adding the rank-one form $`\langle1\rangle` to a unimodular symmetric form over a local ring
+gives a form with a unit diagonal orthogonal basis. -/
 theorem IsSymm.exists_orthogonal_basis_isUnit_prod_mul {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hB : B.IsSymm) (b : Basis ι R M) (hdet : IsUnit (B.toMatrix b).det) :
     ∃ c : Basis (Fin (Fintype.card (ι ⊕ Unit))) R (M × R),
@@ -165,14 +168,14 @@ theorem IsSymm.exists_orthogonal_basis_isUnit_prod_mul {ι : Type*} [Fintype ι]
   exact hDs.exists_orthogonal_basis_isUnit_of_exists_isUnit_apply_self e
     (hedet ▸ hdet) ⟨(0, 1), by simp [D, prod_apply]⟩
 
-/-- **The orthogonal complement of a unit vector in an odd unimodular form.** Let `B` be a
-symmetric form whose Gram determinant in a basis of size `n + 1` is a unit over a local ring. If
-`x` has unit self-pairing and is orthogonal to a vector `y` with unit self-pairing, then the
-orthogonal complement of `x` has an orthogonal basis of size `n` all of whose self-pairings are
-units.
+/-- *The orthogonal complement of a unit vector in an odd unimodular form.* Let {lean}`B` be a
+symmetric form whose Gram determinant in a basis of size $`n + 1` is a unit over a local ring. If
+{lean}`x` has unit self-pairing and is orthogonal to a vector {lean}`y` with unit self-pairing, then
+the orthogonal complement of {lean}`x` has an orthogonal basis of size {lean}`n` all of whose
+self-pairings are units.
 
-Together with `LinearMap.BilinForm.IsRefl.exists_orthogonal_basis_isUnit_apply_self_eq_cons`,
-this extends `x` to a unit-diagonal orthogonal basis of the whole module. -/
+Together with {name}`LinearMap.BilinForm.IsRefl.exists_orthogonal_basis_isUnit_apply_self_eq_cons`,
+this extends {lean}`x` to a unit-diagonal orthogonal basis of the whole module. -/
 theorem IsSymm.exists_orthogonal_basis_isUnit_orthogonal_span_singleton (hB : B.IsSymm)
     {n : ℕ} (b : Basis (Fin (n + 1)) R M) (hdet : IsUnit (B.toMatrix b).det) {x y : M}
     (hx : IsUnit (B x x)) (hy : IsUnit (B y y)) (hxy : B x y = 0) :

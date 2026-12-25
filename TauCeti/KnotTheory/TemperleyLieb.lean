@@ -9,70 +9,85 @@ public import TauCeti.Algebra.TemperleyLieb.MarkovTrace
 public import TauCeti.KnotTheory.Markov.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jones representation of the braid group
 
-For a unit `a : Rˣ`, set the Temperley-Lieb loop value to
-`δ = -(a ^ 2 + a⁻¹ ^ 2)`. The Kauffman-bracket assignment
+For a unit $`a : R^x`, set the Temperley-Lieb loop value to
+$`\delta = -(a^2 + {a^{-1}}^2)`. The Kauffman-bracket assignment
 
-`σ i ↦ a • 1 + a⁻¹ • e i`
+$`\sigma i \mapsto a \cdot 1 + a^{-1} \cdot e i`
 
-satisfies the braid relations and defines `TauCeti.TemperleyLieb.jones`, a representation of
-`TauCeti.BraidGroup n` in the units of `TemperleyLieb R δ n`. At this loop value the
-coefficient-swapped element `a⁻¹ • 1 + a • e i` is the inverse of the assigned crossing.
-Composing this representation with the Markov trace `TauCeti.TemperleyLieb.markovTrace` of the
-Temperley-Lieb algebra, at `q = a ^ 2`, is the braid route to the Jones polynomial. For a braid `b`
-on `n + 1` strands with exponent sum `w`, `TauCeti.MarkovBraid.jonesTrace` is the writhe-normalized
-trace `(-a ^ 3) ^ (-w) * tr (jones b)`. The trace property makes it invariant under conjugation.
-Under stabilization the new crossing `a • 1 + a⁻¹ • e` contributes `a * δ + a⁻¹ = -a ^ 3` to the
-trace, by the two compatibilities of the Markov trace with adding a strand, and the writhe
-normalization absorbs this factor; the negative crossing contributes `-a⁻¹ ^ 3` in the same way.
-So `jonesTrace` is constant along Markov equivalence (`TauCeti.MarkovEquiv.jonesTrace_eq`); by
-Markov's theorem, which is not formalized, it is an invariant of the closed braid as an oriented
-link. With the normalization `tr 1 = δ ^ (n + 1)` of the Markov trace, the closure of the trivial
-one-strand braid, the unknot, has value `δ`, and the closure of `σ₀ ^ 3`, the right-handed trefoil,
-has value `δ * (A⁻⁴ + A⁻¹² - A⁻¹⁶)` at `a = A`. This is `δ` times the writhe-normalized Kauffman
-bracket `TauCeti.normalizedKauffmanBracket_rightHandedTrefoilPDCode` of a PD-code of the trefoil, so
-the braid route and the diagram route agree on it.
+satisfies the braid relations and defines {forward}`TauCeti.TemperleyLieb.jones`, a representation
+of {forward_lean}`TauCeti.BraidGroup n` in the units of
+$`\operatorname{TemperleyLieb}(R, \delta, n)`. At this loop value the coefficient-swapped element
+$`a^{-1} \cdot 1 + a \cdot e i` is the inverse of the assigned crossing. Composing this
+representation with the Markov trace {name}`TauCeti.TemperleyLieb.markovTrace` of the Temperley-Lieb
+algebra, at $`q = a^2`, is the braid route to the Jones polynomial. For a braid $`b` on $`n + 1`
+strands with exponent sum $`w`, {forward}`TauCeti.MarkovBraid.jonesTrace` is the writhe-normalized
+trace $`(-a^3)^{-w} \cdot \operatorname{tr}(\operatorname{jones}(b))`. The trace property makes it
+invariant under conjugation. Under stabilization the new crossing $`a \cdot 1 + a^{-1} \cdot e`
+contributes $`a \cdot \delta + a^{-1} = -a^3` to the trace, by the two compatibilities of the Markov
+trace with adding a strand, and the writhe normalization absorbs this factor; the negative crossing
+contributes $`-{a^{-1}}^3` in the same way. So
+{forward (full := TauCeti.MarkovBraid.jonesTrace)}`jonesTrace` is constant along Markov equivalence
+({forward}`TauCeti.MarkovEquiv.jonesTrace_eq`); by Markov's theorem, which is not formalized, it is
+an invariant of the closed braid as an oriented link. With the normalization
+$`tr 1 = \delta^{n + 1}` of the Markov trace, the closure of the trivial one-strand braid, the
+unknot, has value $`\delta`, and the closure of $`\sigma_0^3`, the right-handed trefoil, has value
+$`\delta \cdot (A^{-4} + A^{-12} - A^{-16})` at $`a = A`. This is $`\delta` times the
+writhe-normalized Kauffman bracket
+{name (scope := "TauCeti.KnotTheory.PDCode.Trefoil")}`TauCeti.normalizedKauffmanBracket_rightHandedTrefoilPDCode`
+of a PD-code of the trefoil, so the braid route and the diagram route agree on it.
 
 ## Main definitions
 
-* `TauCeti.TemperleyLieb.jonesDelta`: the loop value `-(a ^ 2 + a⁻¹ ^ 2)`.
-* `TauCeti.TemperleyLieb.jonesUnit`: the Kauffman-bracket expansion of one crossing as a unit.
-* `TauCeti.TemperleyLieb.jones`: the Jones representation
-  `BraidGroup n →* (TemperleyLieb R (jonesDelta a) n)ˣ`.
-* `TauCeti.MarkovBraid.jonesTrace`: the writhe-normalized Markov trace of the Jones
+* {forward}`TauCeti.TemperleyLieb.jonesDelta`: the loop value $`-(a^2 + {a^{-1}}^2)`.
+* {forward}`TauCeti.TemperleyLieb.jonesUnit`: the Kauffman-bracket expansion of one crossing as a
+  unit.
+* {forward}`TauCeti.TemperleyLieb.jones`: the Jones representation, a monoid homomorphism from
+  {forward_lean}`TauCeti.BraidGroup n` to the units of
+  $`\operatorname{TemperleyLieb}(R, \operatorname{jonesDelta}(a), n)`.
+* {forward}`TauCeti.MarkovBraid.jonesTrace`: the writhe-normalized Markov trace of the Jones
   representation of a braid.
 
 ## Main results
 
-* `TauCeti.TemperleyLieb.jonesDelta_inv`: the loop value is unchanged by inverting the unit.
-* `TauCeti.TemperleyLieb.mul_jonesDelta_add_inv` and `TauCeti.TemperleyLieb.inv_mul_jonesDelta_add`:
-  closing up the two smoothings of a positive or negative crossing on a new strand multiplies by
-  `-a ^ 3` or by its inverse, the identities behind invariance under stabilization.
-* `TauCeti.TemperleyLieb.jones_sigma`: the representation sends `sigma i` to `jonesUnit a i`.
-* `TauCeti.TemperleyLieb.jonesUnit_mul_jonesUnit_comm`: units for disjoint crossings satisfy the
-  distant-generator braid relation.
-* `TauCeti.TemperleyLieb.jonesUnit_braid`: units for adjacent crossings satisfy the braid relation
-  corresponding to the third Reidemeister move.
-* `TauCeti.TemperleyLieb.jones_sigma_ne_one_two`: the representation is nontrivial on two
+* {forward}`TauCeti.TemperleyLieb.jonesDelta_inv`: the loop value is unchanged by inverting the
+  unit.
+* {forward}`TauCeti.TemperleyLieb.mul_jonesDelta_add_inv` and
+  {forward}`TauCeti.TemperleyLieb.inv_mul_jonesDelta_add`: closing up the two smoothings of a
+  positive or negative crossing on a new strand multiplies by $`-a^3` or by its inverse, the
+  identities behind invariance under stabilization.
+* {forward}`TauCeti.TemperleyLieb.jones_sigma`: the representation sends $`\operatorname{sigma}(i)`
+  to $`\operatorname{jonesUnit}(a, i)`.
+* {forward}`TauCeti.TemperleyLieb.jonesUnit_mul_jonesUnit_comm`: units for disjoint crossings
+  satisfy the distant-generator braid relation.
+* {forward}`TauCeti.TemperleyLieb.jonesUnit_braid`: units for adjacent crossings satisfy the braid
+  relation corresponding to the third Reidemeister move.
+* {forward}`TauCeti.TemperleyLieb.jones_sigma_ne_one_two`: the representation is nontrivial on two
   strands over a nontrivial base ring.
-* `TauCeti.TemperleyLieb.jones_strandIncl`: the representation commutes with adding a strand.
-* `TauCeti.MarkovEquiv.jonesTrace_eq`: the writhe-normalized trace is a Markov invariant.
-* `TauCeti.MarkovBraid.jonesTrace_skein` and `TauCeti.MarkovBraid.jonesTrace_strandIncl`: it
-  satisfies the Jones skein relation and is multiplied by `δ` when an uncrossed strand is added.
-* `TauCeti.MarkovBraid.jonesTrace_one_strand` and `TauCeti.MarkovBraid.jonesTrace_sigma_pow_three`:
-  its values on the unknot and the trefoil braids.
+* {forward}`TauCeti.TemperleyLieb.jones_strandIncl`: the representation commutes with adding a
+  strand.
+* {forward}`TauCeti.MarkovEquiv.jonesTrace_eq`: the writhe-normalized trace is a Markov invariant.
+* {forward}`TauCeti.MarkovBraid.jonesTrace_skein` and
+  {forward}`TauCeti.MarkovBraid.jonesTrace_strandIncl`: it satisfies the Jones skein relation and is
+  multiplied by $`\delta` when an uncrossed strand is added.
+* {forward}`TauCeti.MarkovBraid.jonesTrace_one_strand` and
+  {forward}`TauCeti.MarkovBraid.jonesTrace_sigma_pow_three`: its values on the unknot and the
+  trefoil braids.
 
 ## References
 
-* V. F. R. Jones, *A polynomial invariant for knots via von Neumann algebras*, Bull. Amer. Math.
+* V. F. R. Jones, _A polynomial invariant for knots via von Neumann algebras_, Bull. Amer. Math.
   Soc. 12 (1985), 103-111.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 3
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 3
   (the Kauffman bracket and Jones polynomial).
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395-407.
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*, Ann. of
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395-407.
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_, Ann. of
   Math. 126 (1987), 335-388 (the link invariant from the Markov trace).
 -/
 
@@ -83,7 +98,7 @@ namespace TauCeti.TemperleyLieb
 variable (R : Type*) [CommRing R] (n : ℕ)
 variable {R n}
 
-/-- The loop value `-(a ^ 2 + a⁻¹ ^ 2)` at which the Jones representation is defined. -/
+/-- The loop value $`-(a^2 + {a^{-1}}^2)` at which the Jones representation is defined. -/
 def jonesDelta (a : Rˣ) : R := -((a : R) ^ 2 + ((a⁻¹ : Rˣ) : R) ^ 2)
 
 /-- The defining equation of the Jones loop value. -/
@@ -91,8 +106,8 @@ def jonesDelta (a : Rˣ) : R := -((a : R) ^ 2 + ((a⁻¹ : Rˣ) : R) ^ 2)
 theorem jonesDelta_def (a : Rˣ) :
     jonesDelta a = -((a : R) ^ 2 + ((a⁻¹ : Rˣ) : R) ^ 2) := (rfl)
 
-/-- The Jones loop value is symmetric in `a` and `a⁻¹`, which is what lets the two coefficients
-of a crossing be swapped. -/
+/-- The Jones loop value is symmetric in {lean}`a` and $`a^{-1}`, which is what lets the two
+coefficients of a crossing be swapped. -/
 theorem jonesDelta_eq_neg_inv_sq_add_sq (a : Rˣ) :
     jonesDelta a = -((((a⁻¹ : Rˣ) : R)) ^ 2 + (a : R) ^ 2) := by
   rw [jonesDelta_def]
@@ -102,9 +117,10 @@ theorem jonesDelta_eq_neg_inv_sq_add_sq (a : Rˣ) :
 theorem jonesDelta_inv (a : Rˣ) : jonesDelta a⁻¹ = jonesDelta a := by
   rw [jonesDelta_def, inv_inv, ← jonesDelta_eq_neg_inv_sq_add_sq]
 
-/-- The Jones loop value is `p + p⁻¹` for the unit `p = -a⁻²`, which is the Hecke parameter whose
-Temperley-Lieb quotient carries the Jones representation
-(`TauCeti.TypeAHeckeAlgebra.toTemperleyLieb_braidHom`). -/
+/-- The Jones loop value is $`p + p^{-1}` for the unit $`p = -a^{-2}`, which is the Hecke parameter
+whose Temperley-Lieb quotient carries the Jones representation
+({name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.TemperleyLieb")}`TauCeti.TypeAHeckeAlgebra.toTemperleyLieb_braidHom`).
+-/
 theorem jonesDelta_eq_add_inv (a : Rˣ) :
     jonesDelta a = ((-a⁻¹ ^ 2 : Rˣ) : R) + ((-a⁻¹ ^ 2 : Rˣ)⁻¹ : Rˣ) := by
   simp only [jonesDelta_def, Units.val_neg, inv_neg, Units.val_pow_eq_pow_val, inv_pow, inv_inv]
@@ -112,7 +128,7 @@ theorem jonesDelta_eq_add_inv (a : Rˣ) :
   ring
 
 /-- The Kauffman-bracket expansion of an elementary braid, as a unit of the Temperley-Lieb
-algebra: `a • 1 + a⁻¹ • e i`, with inverse `a⁻¹ • 1 + a • e i`. -/
+algebra: $`a \cdot 1 + a^{-1} \cdot e i`, with inverse $`a^{-1} \cdot 1 + a \cdot e i`. -/
 def jonesUnit (a : Rˣ) (i : Fin (n - 1)) : (TemperleyLieb R (jonesDelta a) n)ˣ where
   val := crossing (jonesDelta a) (a : R) ((a⁻¹ : Rˣ) : R) i
   inv := crossing (jonesDelta a) ((a⁻¹ : Rˣ) : R) (a : R) i
@@ -141,8 +157,8 @@ private theorem jones_braid_coeff (a : Rˣ) :
 
 variable (n) in
 /-- The Jones representation of the braid group in the units of the Temperley-Lieb algebra: the
-elementary braid `σ i` goes to the Kauffman-bracket expansion `a • 1 + a⁻¹ • e i` of a crossing.
-Composing it with the Markov trace is the braid route to the Jones polynomial. -/
+elementary braid $`\sigma i` goes to the Kauffman-bracket expansion $`a \cdot 1 + a^{-1} \cdot e i`
+of a crossing. Composing it with the Markov trace is the braid route to the Jones polynomial. -/
 def jones (a : Rˣ) : BraidGroup n →* (TemperleyLieb R (jonesDelta a) n)ˣ :=
   BraidGroup.lift (fun i => jonesUnit a i)
     (fun h => Units.ext <| by
@@ -185,21 +201,21 @@ theorem jones_sigma_ne_one_two [Nontrivial R] (a : Rˣ) (i : Fin (2 - 1)) :
   have hmat := congrArg (fun x => twoStrandRep (jonesDelta a) x 1 0) hval
   simp [hone] at hmat
 
-/-- The Jones loop value is `-(q + q⁻¹)` for the unit `q = a ^ 2`, the form in which the Markov
-trace `TauCeti.TemperleyLieb.markovTrace` is built. -/
+/-- The Jones loop value is $`-(q + q^{-1})` for the unit $`q = a^2`, the form in which the Markov
+trace {name}`TauCeti.TemperleyLieb.markovTrace` is built. -/
 theorem jonesDelta_eq_neg_sq_add_inv_sq (a : Rˣ) :
     jonesDelta a = -((↑(a ^ 2) : R) + ((a ^ 2)⁻¹ : Rˣ)) := by
   simp
 
 /-- The two smoothings of a positive crossing on a new strand, closed up by the Markov trace,
-contribute `a * δ + a⁻¹ = -a ^ 3`. -/
+contribute $`a \cdot \delta + a^{-1} = -a^3`. -/
 theorem mul_jonesDelta_add_inv (a : Rˣ) :
     (a : R) * jonesDelta a + ((a⁻¹ : Rˣ) : R) = ((-a ^ 3 : Rˣ) : R) := by
   simp only [jonesDelta_def, Units.val_neg, Units.val_pow_eq_pow_val]
   linear_combination (-((a⁻¹ : Rˣ) : R)) * a.mul_inv
 
 /-- The two smoothings of a negative crossing on a new strand, closed up by the Markov trace,
-contribute `a⁻¹ * δ + a = -a⁻¹ ^ 3`. -/
+contribute $`a^{-1} \cdot \delta + a = -{a^{-1}}^3`. -/
 theorem inv_mul_jonesDelta_add (a : Rˣ) :
     ((a⁻¹ : Rˣ) : R) * jonesDelta a + (a : R) = ((-a ^ 3 : Rˣ)⁻¹ : Rˣ) := by
   have h := mul_jonesDelta_add_inv a⁻¹
@@ -208,7 +224,7 @@ theorem inv_mul_jonesDelta_add (a : Rˣ) :
 
 /-- Adding a straight last strand commutes with the Jones representation: the braid with an added
 uncrossed strand goes to the image of its Jones representative under
-`TauCeti.TemperleyLieb.strandIncl`. -/
+{name}`TauCeti.TemperleyLieb.strandIncl`. -/
 @[simp]
 theorem jones_strandIncl (a : Rˣ) (b : BraidGroup (n + 1)) :
     (jones (n + 2) a (BraidGroup.strandIncl b) : TemperleyLieb R (jonesDelta a) (n + 2)) =
@@ -227,11 +243,12 @@ open TemperleyLieb
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- The writhe-normalized Markov trace of the Jones representation of a braid: for a braid `b` on
-`n + 1` strands with exponent sum `w` it is `(-a ^ 3) ^ (-w) * tr (jones b)`, where `tr` is the
-Markov trace `TauCeti.TemperleyLieb.markovTrace` at `q = a ^ 2`, normalized by `tr 1 = δ ^ (n + 1)`.
-It is a Markov invariant (`TauCeti.MarkovEquiv.jonesTrace_eq`), and the unknot braid has value `δ`
-(`TauCeti.MarkovBraid.jonesTrace_one_strand`). -/
+/-- The writhe-normalized Markov trace of the Jones representation of a braid: for a braid $`b` on
+$`n + 1` strands with exponent sum $`w` it is
+$`(-a^3)^{-w} \cdot \operatorname{tr}(\operatorname{jones}(b))`, where $`\operatorname{tr}` is the
+Markov trace {name}`TauCeti.TemperleyLieb.markovTrace` at $`q = a^2`, normalized by
+$`tr 1 = \delta^{n + 1}`. It is a Markov invariant ({forward}`TauCeti.MarkovEquiv.jonesTrace_eq`),
+and the unknot braid has value $`\delta` ({forward}`TauCeti.MarkovBraid.jonesTrace_one_strand`). -/
 def jonesTrace (β : MarkovBraid) (a : Rˣ) : R :=
   (((-a ^ 3) ^ (-Multiplicative.toAdd (ArtinGroup.exponentSum _ β.braid)) : Rˣ) : R) *
     markovTrace (a ^ 2) (jonesDelta_eq_neg_sq_add_inv_sq a)
@@ -246,15 +263,15 @@ theorem jonesTrace_def (β : MarkovBraid) (a : Rˣ) :
           (jones (β.predStrands + 1) a β.braid :
             TemperleyLieb R (jonesDelta a) (β.predStrands + 1)) := (rfl)
 
-/-- **Markov move I leaves the writhe-normalized trace unchanged**, by the trace property. -/
+/-- *Markov move I leaves the writhe-normalized trace unchanged*, by the trace property. -/
 theorem jonesTrace_conj (a : Rˣ) (b c : BraidGroup (n + 1)) :
     jonesTrace ⟨n, c * b * c⁻¹⟩ a = jonesTrace (R := R) ⟨n, b⟩ a := by
   simp only [jonesTrace_def, map_mul, map_inv, Units.val_mul]
   rw [markovTrace_mul_comm, ← mul_assoc, ← Units.val_mul, inv_mul_cancel, Units.val_one,
     one_mul, mul_comm (ArtinGroup.exponentSum _ c), mul_assoc, mul_inv_cancel, mul_one]
 
-/-- The Markov trace of the Jones representation after adding a strand and crossing it once with
-the previous one: the two smoothings of the new crossing contribute `a * δ` and `a⁻¹`. -/
+/-- The Markov trace of the Jones representation after adding a strand and crossing it once with the
+previous one: the two smoothings of the new crossing contribute $`a \cdot \delta` and $`a^{-1}`. -/
 private theorem markovTrace_jones_strandIncl_mul (a : Rˣ) (b : BraidGroup (n + 1))
     (c : BraidGroup (n + 2)) (x y : R)
     (hc : (jones (n + 2) a c : TemperleyLieb R (jonesDelta a) (n + 2)) =
@@ -269,8 +286,8 @@ private theorem markovTrace_jones_strandIncl_mul (a : Rˣ) (b : BraidGroup (n + 
     markovTrace_strandIncl_mul_e_last, smul_eq_mul, smul_eq_mul]
   ring
 
-/-- **Positive stabilization leaves the writhe-normalized trace unchanged.** The new crossing
-multiplies the trace by `-a ^ 3` and raises the exponent sum by one. -/
+/-- *Positive stabilization leaves the writhe-normalized trace unchanged.* The new crossing
+multiplies the trace by $`-a^3` and raises the exponent sum by one. -/
 theorem jonesTrace_stabilize (a : Rˣ) (b : BraidGroup (n + 1)) :
     jonesTrace ⟨n + 1, BraidGroup.strandIncl b * BraidGroup.sigma (Fin.last n)⟩ a =
       jonesTrace (R := R) ⟨n, b⟩ a := by
@@ -281,8 +298,8 @@ theorem jonesTrace_stabilize (a : Rˣ) (b : BraidGroup (n + 1)) :
   rw [mul_jonesDelta_add_inv, mul_assoc _ _ (_ * _), ← mul_assoc _ (((-a ^ 3 : Rˣ) : R)),
     Units.inv_mul, one_mul]
 
-/-- **Negative stabilization leaves the writhe-normalized trace unchanged.** The new crossing
-multiplies the trace by `-a⁻¹ ^ 3` and lowers the exponent sum by one. -/
+/-- *Negative stabilization leaves the writhe-normalized trace unchanged.* The new crossing
+multiplies the trace by $`-{a^{-1}}^3` and lowers the exponent sum by one. -/
 theorem jonesTrace_stabilizeInv (a : Rˣ) (b : BraidGroup (n + 1)) :
     jonesTrace ⟨n + 1, BraidGroup.strandIncl b * (BraidGroup.sigma (Fin.last n))⁻¹⟩ a =
       jonesTrace (R := R) ⟨n, b⟩ a := by
@@ -293,8 +310,8 @@ theorem jonesTrace_stabilizeInv (a : Rˣ) (b : BraidGroup (n + 1)) :
   rw [inv_mul_jonesDelta_add, mul_assoc _ _ (_ * _), ← mul_assoc (((-a ^ 3 : Rˣ) : R)),
     Units.mul_inv, one_mul]
 
-/-- **Adding an uncrossed strand multiplies the writhe-normalized trace by `δ`**: the closure gains
-a split unknot. -/
+/-- *Adding an uncrossed strand multiplies the writhe-normalized trace by $`\delta`*: the closure
+gains a split unknot. -/
 theorem jonesTrace_strandIncl (a : Rˣ) (b : BraidGroup (n + 1)) :
     jonesTrace ⟨n + 1, BraidGroup.strandIncl b⟩ a =
       jonesDelta a * jonesTrace (R := R) ⟨n, b⟩ a := by
@@ -302,8 +319,8 @@ theorem jonesTrace_strandIncl (a : Rˣ) (b : BraidGroup (n + 1)) :
     BraidGroup.exponentSum_strandIncl]
   ring
 
-/-- **The skein relation of the writhe-normalized trace**: with `t = a⁻⁴`, it is the Jones skein
-relation `t⁻¹ V(L₊) - t V(L₋) = (t ^ (1/2) - t ^ (-1/2)) V(L₀)`, for a crossing in any braid
+/-- *The skein relation of the writhe-normalized trace*: with $`t = a^{-4}`, it is the Jones skein
+relation $`t^{-1} V(L_+) - t V(L_-) = (t^{1/2} - t^{-1/2}) V(L_0)`, for a crossing in any braid
 context. -/
 theorem jonesTrace_skein (a : Rˣ) (b c : BraidGroup (n + 1)) (i : Fin n) :
     (a : R) ^ 4 * jonesTrace ⟨n, b * BraidGroup.sigma (n := n + 1) i * c⟩ a -
@@ -337,17 +354,18 @@ theorem jonesTrace_skein (a : Rˣ) (b c : BraidGroup (n + 1)) (i : Fin n) :
     ((a : R) ^ 2 * ((a⁻¹ : Rˣ) : R) ^ 2 + (a : R) * ((a⁻¹ : Rˣ) : R) + 1) * a.mul_inv
 
 /-- On one strand the only braid is trivial, and its closure, the unknot, has writhe-normalized
-trace `δ`. -/
+trace $`\delta`. -/
 @[simp]
 theorem jonesTrace_one_strand (a : Rˣ) (b : BraidGroup 1) :
     jonesTrace (R := R) ⟨0, b⟩ a = jonesDelta a := by
   rw [BraidGroup.eq_one_of_le_one le_rfl b, jonesTrace_def]
   simp [markovTrace_one]
 
-/-- **The trefoil.** The closure of `σ₀ ^ 3` on two strands is the right-handed trefoil, and its
-writhe-normalized trace is `δ * (a⁻⁴ + a⁻¹² - a⁻¹⁶)`: `δ` times the writhe-normalized Kauffman
-bracket of the trefoil computed from a PD-code in
-`TauCeti.normalizedKauffmanBracket_rightHandedTrefoilPDCode`. -/
+/-- *The trefoil.* The closure of $`\sigma_0^3` on two strands is the right-handed trefoil, and its
+writhe-normalized trace is $`\delta \cdot (a^{-4} + a^{-12} - a^{-16})`: $`\delta` times the
+writhe-normalized Kauffman bracket of the trefoil computed from a PD-code in
+{name (scope := "TauCeti.KnotTheory.PDCode.Trefoil")}`TauCeti.normalizedKauffmanBracket_rightHandedTrefoilPDCode`.
+-/
 theorem jonesTrace_sigma_pow_three (a : Rˣ) :
     jonesTrace (R := R) ⟨1, BraidGroup.sigma 0 ^ 3⟩ a =
       jonesDelta a * (((a⁻¹ : Rˣ) : R) ^ 4 + ((a⁻¹ : Rˣ) : R) ^ 12 - ((a⁻¹ : Rˣ) : R) ^ 16) := by
@@ -397,7 +415,7 @@ theorem IsMarkovMove.jonesTrace_eq {β γ : MarkovBraid} (h : IsMarkovMove β γ
   | stabilize b => exact MarkovBraid.jonesTrace_stabilize a b
   | stabilizeInv b => exact MarkovBraid.jonesTrace_stabilizeInv a b
 
-/-- **The writhe-normalized Markov trace of the Jones representation is a Markov invariant.** By
+/-- *The writhe-normalized Markov trace of the Jones representation is a Markov invariant.* By
 Markov's theorem this makes it an invariant of the oriented link obtained by closing the braid. -/
 theorem MarkovEquiv.jonesTrace_eq {β γ : MarkovBraid} (h : MarkovEquiv β γ) (a : Rˣ) :
     β.jonesTrace a = γ.jonesTrace (R := R) a :=

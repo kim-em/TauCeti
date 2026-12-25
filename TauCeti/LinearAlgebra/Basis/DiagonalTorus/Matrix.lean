@@ -7,11 +7,13 @@ module
 
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.Basic
 
+set_option doc.verso true
+
 /-!
 # Weight-homogeneous matrices and diagonal tori
 
-A matrix supported on entries whose row and column weights differ by `α` intertwines the
-diagonal weight-torus action with its rescaling by the character `α`. This entrywise criterion
+A matrix supported on entries whose row and column weights differ by $`\alpha` intertwines the
+diagonal weight-torus action with its rescaling by the character $`\alpha`. This entrywise criterion
 works over any commutative ring, so it also applies to polynomial root-group coefficients over
 nonreduced value algebras.
 -/
@@ -20,8 +22,8 @@ public section
 
 namespace Matrix
 
-/-- A matrix supported in weight difference `α` intertwines the diagonal torus action with
-its rescaling through `α`. -/
+/-- A matrix supported in weight difference {lean}`α` intertwines the diagonal torus action with
+its rescaling through {lean}`α`. -/
 theorem diagonal_torusCharacter_mul_of_support
     {ι κ A : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [CommRing A]
     (X : Matrix ι ι A) (wt : ι → κ → ℤ) (α : κ → ℤ)

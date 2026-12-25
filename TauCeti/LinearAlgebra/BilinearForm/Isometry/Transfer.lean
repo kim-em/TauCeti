@@ -9,23 +9,24 @@ public import TauCeti.LinearAlgebra.BilinearForm.Isometry.Transvection.Basic
 public import TauCeti.LinearAlgebra.BilinearForm.Restrict
 public import TauCeti.LinearAlgebra.Projection.LeftInverse
 
+set_option doc.verso true
+
 /-!
 # Primitive intersection numbers and the two lifts of a twist
 
-Let `transfer` and `push` be adjoint for bilinear forms upstairs and downstairs.
-Assume the upstairs form is reflexive and that pushing forward a transferred
-class multiplies it by a unit `q`. The projection
-onto the **primitive part** `ker push` along `range transfer` subtracts
-`q⁻¹` times the transfer of the pushforward. The pairing of projected
-vectors is thus the original pairing minus `q⁻¹` times the pairing
-of their pushforwards, as in Lawrence–Venkatesh (8.6).
+Let $`\operatorname{transfer}` and {tactic}`push` be adjoint for bilinear forms upstairs and
+downstairs. Assume the upstairs form is reflexive and that pushing forward a transferred class
+multiplies it by a unit $`q`. The projection onto the *primitive part* $`\ker(\operatorname{push})`
+along $`\operatorname{range}(\operatorname{transfer})` subtracts $`q^{-1}` times the transfer of the
+pushforward. The pairing of projected vectors is thus the original pairing minus $`q^{-1}` times the
+pairing of their pushforwards, as in Lawrence–Venkatesh (8.6).
 
-For a degree-one lift `v`, suppose the lift of degree `q - 1` has class `z`,
-so that `transfer (push v) = v + z`. The two twists of multiplicities
-`q - 1` and `1` act on the primitive part by a single transvection along
-the projection of `v`. Its parameter is `-q` because the transvection API
+For a degree-one lift $`v`, suppose the lift of degree $`q - 1` has class $`z`,
+so that $`\operatorname{transfer}(\operatorname{push}(v)) = v + z`. The two twists of multiplicities
+$`q - 1` and $`1` act on the primitive part by a single transvection along
+the projection of $`v`. Its parameter is $`-q` because the transvection API
 pairs its direction with the argument in that order. The projection is
-nonzero precisely when `z ≠ (q - 1) • v`. Orthogonality of the lifts already
+nonzero precisely when $`z \ne (q - 1) \cdot v`. Orthogonality of the lifts already
 follows over a commutative semiring when the degree is regular.
 
 ## References
@@ -83,9 +84,9 @@ variable {R V W : Type*} [CommSemiring R] [AddCommMonoid V] [Module R V]
 
 include hq hdeg hlift hadj hB
 
-/-- When the transfer of the pushforward of `v` is the sum of two lifts
-`v` and `z`, the lifts are orthogonal for the alternating form upstairs.
-Only the degree relation at `push v` is needed, and the degree can be
+/-- When the transfer of the pushforward of {lean}`v` is the sum of two lifts
+{lean}`v` and {lean}`z`, the lifts are orthogonal for the alternating form upstairs.
+Only the degree relation at {lean}`push v` is needed, and the degree can be
 any regular scalar. -/
 theorem IsAdjointPair.apply_eq_zero_of_transfer_eq_add : B v z = 0 := by
   have hp : B (transfer (push v)) (transfer (push v)) = 0 := hB.self_eq_zero _
@@ -127,8 +128,8 @@ variable (hB : B.IsAlt)
 
 include hB hlift
 
-/-- Two twists of multiplicities `q - 1` and `1` on a pair of lifts act on
-the primitive part as a single transvection with parameter `-q` along the
+/-- Two twists of multiplicities $`q - 1` and $`1` on a pair of lifts act on
+the primitive part as a single transvection with parameter $`-q` along the
 projection of the first lift. -/
 theorem BilinForm.IsAlt.symplecticTransvection_mul_apply_ker (x : ker push) :
     (hB.symplecticTransvection v (1 - (q : R)) *

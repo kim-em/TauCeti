@@ -7,43 +7,51 @@ module
 
 public import TauCeti.Algebra.Homology.Cube.Dual.Basic
 public import TauCeti.KnotTheory.Khovanov.Resolution.Cube
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cube of resolutions of the mirror diagram
 
-Mirroring a PD-code `D` with `n` crossings exchanges the over- and under-strands, hence the `A`-
-and `B`-smoothings at every crossing: the vertex `S` of the cube of resolutions of `D.mirror` has
-the same resolved circles as the complementary vertex `Sᶜ` of the cube of `D`, and an edge
-`S ⟶ S ∪ {a}` of the mirror cube runs backwards along the edge `Sᶜ \ {a} ⟶ Sᶜ` of the cube of
-`D`, so a merge of `D` becomes a split of `D.mirror` and conversely.
+Mirroring a PD-code $`D` with $`n` crossings exchanges the over- and under-strands, hence the $`A`-
+and $`B`-smoothings at every crossing: the vertex $`S` of the cube of resolutions of
+{forward_lean (ns := TauCeti)}`(D : PDCode n).mirror` has the same resolved circles as the
+complementary vertex $`S^c` of the cube of $`D`, and an edge $`S \to S \cup \{a\}` of the mirror
+cube runs backwards along the edge $`S^c \setminus \{a\} \to S^c` of the cube of $`D`, so a merge of
+$`D` becomes a split of {forward_lean (ns := TauCeti)}`(D : PDCode n).mirror` and conversely.
 
-The Frobenius pairing of circle tensors identifies these reversed cubes. It is perfect between
-the quantum pieces of degrees `p` and `-p` (`TauCeti.Khovanov.circlePieceDuality`), and a merge
+The Frobenius pairing of circle tensors identifies these reversed cubes. It is perfect between the
+quantum pieces of degrees $`p` and $`-p` ({name}`TauCeti.Khovanov.circlePieceDuality`), and a merge
 is adjoint to the split in the opposite direction
-(`TauCeti.PDCode.circleDuality_resolutionEdgeMap`). Since the vertex `S` of the degree-`j` cube
-of `D.mirror` is the degree `j - |S|` piece of the circle tensor, and the vertex `Sᶜ` of the
-degree-`(n - j)` cube of `D` is the degree `(n - j) - (n - |S|) = -(j - |S|)` piece, the pairing
-is a natural isomorphism from the degree-`j` cube of resolutions of `D.mirror` to the dual cube
-(`CategoryTheory.Functor.dualCube`) of the degree-`(n - j)` cube of resolutions of `D`,
-`TauCeti.PDCode.mirrorResolutionCubeIso`. Totalizing, the unnormalized Khovanov complex of the
-mirror in quantum degree `j` is the signed totalization of this dual cube
-(`TauCeti.PDCode.mirrorKhovanovBracketIso`). This is the cube-level form of the duality between
-the Khovanov homology of a link and that of its mirror image.
+({name}`TauCeti.PDCode.circleDuality_resolutionEdgeMap`). Since the vertex $`S` of the degree-$`j`
+cube of {forward_lean (ns := TauCeti)}`(D : PDCode n).mirror` is the degree $`j - |S|` piece of the
+circle tensor, and the vertex $`S^c` of the degree-$`(n - j)` cube of $`D` is the degree
+$`(n - j) - (n - |S|) = -(j - |S|)` piece, the pairing is a natural isomorphism from the
+degree-$`j` cube of resolutions of {forward_lean (ns := TauCeti)}`(D : PDCode n).mirror` to the dual
+cube ({name}`CategoryTheory.Functor.dualCube`) of the degree-$`(n - j)` cube of resolutions of $`D`,
+{forward}`TauCeti.PDCode.mirrorResolutionCubeIso`. Totalizing, the unnormalized Khovanov complex of
+the mirror in quantum degree $`j` is the signed totalization of this dual cube
+({forward}`TauCeti.PDCode.mirrorKhovanovBracketIso`). This is the cube-level form of the duality
+between the Khovanov homology of a link and that of its mirror image.
 
 ## Main definitions
 
-All in the namespace `TauCeti.PDCode`:
+All in the namespace {name}`TauCeti.PDCode`:
 
-* `mirrorResolutionCubeIso D hD R j`: the isomorphism from the degree-`j` cube of resolutions of
-  `D.mirror` to the dual cube of the degree-`(n - j)` cube of resolutions of `D`, characterized by
-  `mirrorResolutionCubeIso_hom_app_apply`.
-* `mirrorKhovanovBracketIso D hD R j`: the induced isomorphism from the degree-`j` component of
-  the unnormalized Khovanov complex of `D.mirror` to the totalization of that dual cube.
+* {forward}`TauCeti.PDCode.mirrorResolutionCubeIso` applied to $`D`, $`hD`, $`R` and $`j`: the
+  isomorphism from the degree-$`j` cube of resolutions of
+  {forward_lean (ns := TauCeti)}`(D : PDCode n).mirror` to the dual cube of the degree-$`(n - j)`
+  cube of resolutions of $`D`, characterized by
+  {forward (full := TauCeti.PDCode.mirrorResolutionCubeIso_hom_app_apply)}`mirrorResolutionCubeIso_hom_app_apply`.
+* {forward}`TauCeti.PDCode.mirrorKhovanovBracketIso` applied to $`D`, $`hD`, $`R` and $`j`: the
+  induced isomorphism from the degree-$`j` component of the unnormalized Khovanov complex of
+  {forward_lean (ns := TauCeti)}`(D : PDCode n).mirror` to the totalization of that dual cube.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §7.3.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §7.3.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §3.
 -/
 
@@ -59,8 +67,8 @@ universe u
 
 variable {n : ℕ} (D : PDCode n) (hD : D.IsPlanar) (R : Type u) [CommRing R] (j : ℤ)
 
-/-- The vertex `S` of the degree-`j` mirror cube, carried to the degree `j - |S|` piece of the
-circle tensor of the resolution of `D` at `Sᶜ`. -/
+/-- The vertex {lean}`S` of the degree-{lean}`j` mirror cube, carried to the degree $`j - |S|` piece
+of the circle tensor of the resolution of {lean}`D` at $`S^c`. -/
 private def mirrorVertexEquiv (S : Finset (Fin n)) :
     (D.mirror.resolutionCube ((isPlanar_mirror D).2 hD) R j).obj S ≃ₗ[R]
       (Khovanov.circleQuantumGrading R (D.ResolvedCircle (cubeState Sᶜ))).piece (j - #S) :=
@@ -70,8 +78,8 @@ private def mirrorVertexEquiv (S : Finset (Fin n)) :
         (SmoothingEquiv.mirror D (cubeState_compl S)).symm.resolvedCircleCongr).ofSubmodules _ _
         (Khovanov.map_reindex_circleQuantumGrading_piece _ _)
 
-/-- The vertex `Sᶜ` of the degree-`(n - j)` cube of `D`, as the degree `-(j - |S|)` piece of
-the circle tensor of its resolution. -/
+/-- The vertex $`S^c` of the degree-$`(n - j)` cube of {lean}`D`, as the degree $`-(j - |S|)` piece
+of the circle tensor of its resolution. -/
 private def complVertexEquiv (S : Finset (Fin n)) :
     (D.resolutionCube hD R (n - j)).obj Sᶜ ≃ₗ[R]
       (Khovanov.circleQuantumGrading R (D.ResolvedCircle (cubeState Sᶜ))).piece (-(j - #S)) :=
@@ -84,8 +92,9 @@ private def complVertexEquiv (S : Finset (Fin n)) :
       rw [Fintype.card_fin] at h
       omega)
 
-/-- The vertex isomorphism of `mirrorResolutionCubeIso`: the Frobenius pairing of the vertex `S`
-of the mirror cube with the complementary vertex `Sᶜ` of the cube of `D`. -/
+/-- The vertex isomorphism of {forward}`mirrorResolutionCubeIso`: the Frobenius pairing of the
+vertex {lean}`S` of the mirror cube with the complementary vertex $`S^c` of the cube of {lean}`D`.
+-/
 private def mirrorResolutionCubeLinearEquiv (S : Finset (Fin n)) :
     (D.mirror.resolutionCube ((isPlanar_mirror D).2 hD) R j).obj S ≃ₗ[R]
       Module.Dual R ((D.resolutionCube hD R (n - j)).obj Sᶜ) :=
@@ -103,8 +112,9 @@ private theorem mirrorResolutionCubeLinearEquiv_apply (S : Finset (Fin n))
   simp [mirrorResolutionCubeLinearEquiv, mirrorVertexEquiv, complVertexEquiv,
     LinearEquiv.dualMap_apply]
 
-/-- The vertex isomorphisms commute with the edge maps: along an edge `S ⋖ T` of the mirror cube,
-the saddle map of `D.mirror` is the transpose of the saddle map of `D` along `Tᶜ ⋖ Sᶜ`. -/
+/-- The vertex isomorphisms commute with the edge maps: along an edge {lean}`S ⋖ T` of the mirror
+cube, the saddle map of {lean}`D.mirror` is the transpose of the saddle map of {lean}`D` along
+{lean}`Tᶜ ⋖ Sᶜ`. -/
 private theorem mirrorResolutionCubeLinearEquiv_naturality {S T : Finset (Fin n)} (h : S ⋖ T) :
     (D.mirror.resolutionCube ((isPlanar_mirror D).2 hD) R j).map (homOfLE h.le) ≫
         (mirrorResolutionCubeLinearEquiv D hD R j T).toModuleIso.hom =
@@ -143,11 +153,11 @@ private theorem mirrorResolutionCubeLinearEquiv_naturality {S T : Finset (Fin n)
     LinearMap.dualMap_apply, mirrorResolutionCubeLinearEquiv_apply]
   rw [hx, hreindex, circleDuality_resolutionEdgeMap, hy]
 
-/-- **The cube of resolutions of the mirror is the dual cube.** For a planar code `D` with `n`
-crossings, the Frobenius pairing of circle tensors is a natural isomorphism from the degree-`j`
-cube of resolutions of `D.mirror` to the dual cube of the degree-`(n - j)` cube of resolutions of
-`D`: the vertex `S` of the mirror cube is paired with the complementary vertex `Sᶜ` of the cube
-of `D`, whose resolution has the same circles. -/
+/-- *The cube of resolutions of the mirror is the dual cube.* For a planar code {lean}`D` with
+{lean}`n` crossings, the Frobenius pairing of circle tensors is a natural isomorphism from the
+degree-{lean}`j` cube of resolutions of {lean}`D.mirror` to the dual cube of the degree-$`(n - j)`
+cube of resolutions of {lean}`D`: the vertex $`S` of the mirror cube is paired with the
+complementary vertex $`S^c` of the cube of {lean}`D`, whose resolution has the same circles. -/
 def mirrorResolutionCubeIso :
     D.mirror.resolutionCube ((isPlanar_mirror D).2 hD) R j ≅
       (D.resolutionCube hD R (n - j)).dualCube :=
@@ -159,9 +169,9 @@ def mirrorResolutionCubeIso :
         (fun S ↦ (mirrorResolutionCubeLinearEquiv D hD R j S).toModuleIso.hom)
         fun _ _ h ↦ mirrorResolutionCubeLinearEquiv_naturality D hD R j h).naturality f
 
-/-- The isomorphism from the mirror cube to the dual cube pairs an element `x` of the vertex `S`
-of the mirror cube with an element `y` of the vertex `Sᶜ` of the cube of `D` by the Frobenius
-pairing of circle tensors, after identifying the circles of the two resolutions. -/
+/-- The isomorphism from the mirror cube to the dual cube pairs an element {lean}`x` of the vertex
+{lean}`S` of the mirror cube with an element {lean}`y` of the vertex $`S^c` of the cube of {lean}`D`
+by the Frobenius pairing of circle tensors, after identifying the circles of the two resolutions. -/
 @[simp]
 theorem mirrorResolutionCubeIso_hom_app_apply (S : Finset (Fin n))
     (x : (D.mirror.resolutionCube ((isPlanar_mirror D).2 hD) R j).obj S)
@@ -173,9 +183,9 @@ theorem mirrorResolutionCubeIso_hom_app_apply (S : Finset (Fin n))
         ((D.resolutionCubeι hD R (n - j) Sᶜ).hom y) := by
   simp [mirrorResolutionCubeIso, mirrorResolutionCubeLinearEquiv_apply]
 
-/-- **The unnormalized Khovanov complex of the mirror** of a planar code `D` with `n` crossings,
-in quantum degree `j`, is the signed totalization of the dual cube of the degree-`(n - j)` cube of
-resolutions of `D`. -/
+/-- *The unnormalized Khovanov complex of the mirror* of a planar code {lean}`D` with {lean}`n`
+crossings, in quantum degree {lean}`j`, is the signed totalization of the dual cube of the
+degree-$`(n - j)` cube of resolutions of {lean}`D`. -/
 def mirrorKhovanovBracketIso :
     D.mirror.khovanovBracket ((isPlanar_mirror D).2 hD) R j ≅
       (D.resolutionCube hD R (n - j)).dualCube.cubeComplex :=

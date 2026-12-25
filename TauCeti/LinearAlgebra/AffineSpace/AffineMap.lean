@@ -13,34 +13,42 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine maps and line maps
 
 Affine-map uniqueness, computations, left inverses, and affine-subspace
-avoidance for `AffineMap.lineMap`.
+avoidance for {name}`AffineMap.lineMap`.
 
 ## Main results
 
-* `AffineMap.ext_of_ne`: affine maps from a division ring that agree at two distinct points are
-  equal.
-* `AffineMap.apply_eq_linear_add_apply_zero`: an affine map is its linear part plus its value at
-  `0`.
-* `AffineMap.map_sum_smul_of_sum_eq_one`: an affine map preserves weighted sums of total weight `1`.
-* `AffineMap.apply_eq_add_mul_sub`: an affine function on the line is
-  `s ↦ f 0 + s * (f 1 - f 0)`.
-* `AffineMap.apply_apply_eq_self_of_apply_eq_sub_smul`: an affine map `x ↦ x - ℓ x • v` with
-  `ℓ.linear v = 2`, such as an affine reflection, is an involution.
-* `AffineMap.ne_const_zero_of_linear_eq_two`: when `2 ≠ 0`, an affine functional `ℓ` with
-  `ℓ.linear v = 2` is not the zero functional.
-* `AffineMap.lineMap_vsub_lineMap_eq_vsub_add_smul_sub_smul`: the difference of points on two
-  segments, at independent parameters, in terms of the endpoints.
-* `AffineMap.exists_leftInvOn_of_injOn`: over a division ring, an affine map injective on an
-  affine subspace has an affine left inverse there.
+* {forward}`AffineMap.ext_of_ne`: affine maps from a division ring that agree at two distinct points
+  are equal.
+* {forward}`AffineMap.apply_eq_linear_add_apply_zero`: an affine map is its linear part plus its
+  value at $`0`.
+* {forward}`AffineMap.map_sum_smul_of_sum_eq_one`: an affine map preserves weighted sums of total
+  weight $`1`.
+* {forward}`AffineMap.apply_eq_add_mul_sub`: an affine function on the line is
+  $`s \mapsto f(0) + s \cdot (f(1) - f(0))`.
+* {forward}`AffineMap.apply_apply_eq_self_of_apply_eq_sub_smul`: an affine map
+  $`x \mapsto x - \mathcal{l} x \cdot v` with $`\mathcal{l}.\operatorname{linear}(v) = 2`, such as
+  an affine reflection, is an involution.
+* {forward}`AffineMap.ne_const_zero_of_linear_eq_two`: when $`2 \ne 0`, an affine functional
+  $`\mathcal{l}` with $`\mathcal{l}.\operatorname{linear}(v) = 2` is not the zero functional.
+* {forward}`AffineMap.lineMap_vsub_lineMap_eq_vsub_add_smul_sub_smul`: the difference of points on
+  two segments, at independent parameters, in terms of the endpoints.
+* {forward}`AffineMap.exists_leftInvOn_of_injOn`: over a division ring, an affine map injective on
+  an affine subspace has an affine left inverse there.
 
-The affine-subspace avoidance lemmas are adapted from `Mei/Geometry/Affine/Generic.lean`
-at commit `7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
-Source: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Affine/Generic.lean
+The affine-subspace avoidance lemmas are adapted from [Mei/Geometry/Affine/Generic.lean][Generic] at
+commit [7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7] (Apache 2.0). Source:
+https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Affine/Generic.lean
+
+[Generic]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Affine/Generic.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section
@@ -57,13 +65,13 @@ theorem ext_of_ne {k V P : Type*} [DivisionRing k] [AddCommGroup V] [Module k V]
     exact (sub_add_cancel c a).symm
   rw [hc, f.apply_lineMap, g.apply_lineMap, ha, hb]
 
-/-- An affine map on a module is its linear part plus its value at `0`. -/
+/-- An affine map on a module is its linear part plus its value at $`0`. -/
 theorem apply_eq_linear_add_apply_zero {k V W : Type*} [Ring k] [AddCommGroup V] [Module k V]
     [AddCommGroup W] [Module k W] (f : V →ᵃ[k] W) (x : V) : f x = f.linear x + f 0 := by
   simpa using congrFun f.decomp x
 
-/-- An affine map between modules preserves the weighted sums `∑ i ∈ s, w i • p i` of total
-weight `1`. -/
+/-- An affine map between modules preserves the weighted sums {lean}`∑ i ∈ s, w i • p i` of total
+weight $`1`. -/
 theorem map_sum_smul_of_sum_eq_one {k V W ι : Type*} [Ring k] [AddCommGroup V] [Module k V]
     [AddCommGroup W] [Module k W] (f : V →ᵃ[k] W) (s : Finset ι) {w : ι → k} (p : ι → V)
     (hw : ∑ i ∈ s, w i = 1) : f (∑ i ∈ s, w i • p i) = ∑ i ∈ s, w i • f (p i) := by
@@ -71,8 +79,8 @@ theorem map_sum_smul_of_sum_eq_one {k V W ι : Type*} [Ring k] [AddCommGroup V] 
   rwa [s.affineCombination_eq_linear_combination _ _ hw,
     s.affineCombination_eq_linear_combination _ _ hw] at hf
 
-/-- An affine map `x ↦ x - ℓ x • v` with `ℓ.linear v = 2`, such as an affine reflection with
-equation `ℓ`, is an involution. -/
+/-- An affine map $`x \mapsto x - \mathcal{l} x \cdot v` with {lean}`ℓ.linear v = 2`, such as an
+affine reflection with equation {lean}`ℓ`, is an involution. -/
 theorem apply_apply_eq_self_of_apply_eq_sub_smul {k V : Type*} [Ring k] [AddCommGroup V]
     [Module k V] {ℓ : V →ᵃ[k] k} {v : V} (hv : ℓ.linear v = 2) {g : V →ᵃ[k] V}
     (hg : ∀ x, g x = x - ℓ x • v) (x : V) : g (g x) = x := by
@@ -82,15 +90,15 @@ theorem apply_apply_eq_self_of_apply_eq_sub_smul {k V : Type*} [Ring k] [AddComm
     noncomm_ring
   rw [hg (g x), h, hg x, neg_smul, sub_neg_eq_add, sub_add_cancel]
 
-/-- When `2 ≠ 0`, an affine functional `ℓ` with `ℓ.linear v = 2`, such as the equation of an
-affine reflection, is not the zero functional. -/
+/-- When $`2 \ne 0`, an affine functional {lean}`ℓ` with {lean}`ℓ.linear v = 2`, such as the
+equation of an affine reflection, is not the zero functional. -/
 theorem ne_const_zero_of_linear_eq_two {k V : Type*} [Ring k] [NeZero (2 : k)] [AddCommGroup V]
     [Module k V] {ℓ : V →ᵃ[k] k} {v : V} (hv : ℓ.linear v = 2) : ℓ ≠ const k V 0 := by
   rintro rfl
   rw [const_linear, LinearMap.zero_apply] at hv
   exact two_ne_zero hv.symm
 
-/-- An affine function on the line is determined by its values at `0` and `1`. -/
+/-- An affine function on the line is determined by its values at $`0` and $`1`. -/
 theorem apply_eq_add_mul_sub {k : Type*} [CommRing k] (f : k →ᵃ[k] k) (s : k) :
     f s = f 0 + s * (f 1 - f 0) := by
   have h := f.apply_lineMap (0 : k) 1 s
@@ -99,19 +107,21 @@ theorem apply_eq_add_mul_sub {k : Type*} [CommRing k] (f : k →ᵃ[k] k) (s : k
   rw [h]
   ring
 
-/-- The difference of a point at parameter `s` on the segment `p₀ p₁` and a point at parameter
-`t` on the segment `q₀ q₁`. Unlike `AffineMap.lineMap_vsub_lineMap`, the two parameters may
-differ. -/
+/-- The difference of a point at parameter {lean}`s` on the segment $`p_0 p_1` and a point at
+parameter {lean}`t` on the segment $`q_0 q_1`. Unlike {name}`AffineMap.lineMap_vsub_lineMap`, the
+two parameters may differ. -/
 theorem lineMap_vsub_lineMap_eq_vsub_add_smul_sub_smul {k V P : Type*} [Ring k] [AddCommGroup V]
     [Module k V] [AddTorsor V P] (p₀ p₁ q₀ q₁ : P) (s t : k) :
     lineMap p₀ p₁ s -ᵥ lineMap q₀ q₁ t = (p₀ -ᵥ q₀) + s • (p₁ -ᵥ p₀) - t • (q₁ -ᵥ q₀) := by
   rw [lineMap_apply, lineMap_apply, vadd_vsub_vadd_comm]
   abel
 
-/-- Over a division ring, an affine map which is injective on an affine subspace `S` has an affine
-left inverse on `S`. For a continuous affine left inverse on the affine span of a set where the
-original map is injective and has affinely independent image, with the original map's target a
-finite-dimensional normed space, see `AffineMap.exists_leftInvOn_affineSpan`. -/
+/-- Over a division ring, an affine map which is injective on an affine subspace {lean}`S` has an
+affine left inverse on {lean}`S`. For a continuous affine left inverse on the affine span of a set
+where the original map is injective and has affinely independent image, with the original map's
+target a finite-dimensional normed space, see
+{name (scope := "TauCeti.Analysis.Normed.Affine.Interpolation")}`AffineMap.exists_leftInvOn_affineSpan`.
+-/
 theorem exists_leftInvOn_of_injOn {k V₁ P₁ V₂ P₂ : Type*} [DivisionRing k] [AddCommGroup V₁]
     [Module k V₁] [AddTorsor V₁ P₁] [AddCommGroup V₂] [Module k V₂] [AddTorsor V₂ P₂]
     (f : P₁ →ᵃ[k] P₂) {S : AffineSubspace k P₁} (hf : Set.InjOn f S) :

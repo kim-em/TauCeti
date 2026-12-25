@@ -13,71 +13,84 @@ public import TauCeti.KnotTheory.Khovanov.Resolution.Reindex
 public import TauCeti.KnotTheory.Khovanov.Resolution.Skein
 public import TauCeti.KnotTheory.PDCode.Reidemeister.One.Planar
 public import TauCeti.KnotTheory.PDCode.Reidemeister.One.ResolveCrossing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unnormalized Khovanov complex under the first Reidemeister move
 
-Let `D` be a planar PD-code and `D' = D.reidemeisterOne h b` the code obtained by inserting a kink
-into the arc of `D` ending at the half-edge `h`, with new crossing `c = Fin.last n`. The smoothing
-`b` of `c` cuts off the loop of the kink, so the two resolutions of `D'` at `c` are `D` and `D`
-with an adjoined crossing-free circle `O` (`TauCeti.PDCode.resolveCrossing_reidemeisterOne_last_not`
-and `TauCeti.PDCode.resolveCrossing_reidemeisterOne_last_self`). This file shows that, in every
-quantum degree, the unnormalized Khovanov complex `⟦D'⟧` is homotopy equivalent to a shift of
-`⟦D⟧`:
+Let $`D` be a planar PD-code and $`D' = \operatorname{reidemeisterOne}(D, h, b)` the code obtained
+by inserting a kink into the arc of $`D` ending at the half-edge $`h`, with new crossing
+$`c = \operatorname{Fin.last}(n)`. The smoothing $`b` of $`c` cuts off the loop of the kink, so
+the two resolutions of $`D'` at $`c` are $`D` and $`D` with an adjoined crossing-free circle $`O`
+({name}`TauCeti.PDCode.resolveCrossing_reidemeisterOne_last_not` and
+{name}`TauCeti.PDCode.resolveCrossing_reidemeisterOne_last_self`). This file shows that, in every
+quantum degree, the unnormalized Khovanov complex {forward_lean}`⟦D'⟧` is homotopy equivalent to a
+shift of {forward_lean}`⟦D⟧`:
 
-* for `b = true`, `⟦D'⟧ʲ ≃ ⟦D⟧ʲ⁺¹`
-  (`TauCeti.PDCode.khovanovBracketReidemeisterOneTrueHomotopyEquiv`);
-* for `b = false`, `⟦D'⟧ʲ ≃ ⟦D⟧ʲ⁻²⟦-1⟧`, that is, with the cochain degree raised by one
-  (`TauCeti.PDCode.khovanovBracketReidemeisterOneFalseHomotopyEquiv`).
+* for {forward_lean}`b = true`, $`[\![D']\!]^j \simeq [\![D]\!]^{j+1}`
+  ({forward}`TauCeti.PDCode.khovanovBracketReidemeisterOneTrueHomotopyEquiv`);
+* for {forward_lean}`b = false`, $`[\![D']\!]^j \simeq [\![D]\!]^{j-2}[\![-1]\!]`, that is, with the
+  cochain degree raised by one
+  ({forward}`TauCeti.PDCode.khovanovBracketReidemeisterOneFalseHomotopyEquiv`).
 
-The same cancellation applies to an isolated kink `D.adjoinKink b`. Its two faces are
-`D.adjoinCircle` and `D.adjoinCircle.adjoinCircle`, so the surviving complex is that of
-`D.adjoinCircle`, with the same shifts. This includes diagrams without any crossings.
+The same cancellation applies to an isolated kink {name}`TauCeti.PDCode.adjoinKink` applied to $`D`
+and $`b`. Its two faces are
+{name (scope := "TauCeti.KnotTheory.PDCode.Circle")}`TauCeti.PDCode.adjoinCircle` of $`D` and
+{name (scope := "TauCeti.KnotTheory.PDCode.Circle")}`TauCeti.PDCode.adjoinCircle` applied twice to
+$`D`, so the surviving complex is that of $`\operatorname{adjoinCircle}(D)`, with the same shifts.
+This includes diagrams without any crossings.
 
-By the skein mapping cone (`TauCeti.PDCode.khovanovBracketMappingConeIso`), `⟦D'⟧ʲ⟦1⟧` is the
-mapping cone of the saddle map `⟦D'_A⟧ʲ ⟶ ⟦D'_B⟧ʲ⁻¹` at `c`. The complex of the resolution with
-the loop splits as the direct sum of two copies of the complex of `D`, for the labels `1` and `X`
-of the loop (`TauCeti.PDCode.khovanovBracketAdjoinCircleIso`). The loop passes through `c`, so the
-saddle merges it into the other circle through the crossing, or splits it off that circle, and is
-a relabelling of circles on every other circle.
+By the skein mapping cone ({name}`TauCeti.PDCode.khovanovBracketMappingConeIso`),
+$`[\![D']\!]^j[\![1]\!]` is the mapping cone of the saddle map
+$`[\![D'_A]\!]^j \to [\![D'_B]\!]^{j-1}` at $`c`. The complex of the resolution with the loop splits
+as the direct sum of two copies of the complex of $`D`, for the labels $`1` and $`X` of the loop
+({name}`TauCeti.PDCode.khovanovBracketAdjoinCircleIso`). The loop passes through $`c`, so the saddle
+merges it into the other circle through the crossing, or splits it off that circle, and is a
+relabelling of circles on every other circle.
 
-* For `b = true` the saddle is the merge from the `A`-resolution `D ⊔ O` to `D`. A birth labelled
-  `1` followed by this merge relabels the circles, so the saddle is an isomorphism on the summand
-  with the loop labelled `1`. By Gaussian elimination
-  (`CategoryTheory.ShortComplex.Splitting.ofIsIsoInlComp`) the saddle is a split epimorphism whose
-  kernel is the summand with the loop labelled `X`, and its mapping cone is that summand shifted by
-  one (`CategoryTheory.ShortComplex.Splitting.mappingConeGHomotopyEquiv`).
-* For `b = false` the saddle is the split from `D` to the `B`-resolution `D ⊔ O`. This split
-  followed by the death of the loop, reading off the coefficient of `X`, relabels the circles. By
-  Gaussian elimination (`CategoryTheory.ShortComplex.Splitting.ofIsIsoCompSnd`) the saddle is a
-  split monomorphism whose cokernel is the summand with the loop labelled `1`, and its mapping cone
-  is that summand (`CategoryTheory.ShortComplex.Splitting.homotopyCofiberHomotopyEquiv`).
+* For {forward_lean}`b = true` the saddle is the merge from the $`A`-resolution $`D \sqcup O` to
+  $`D`. A birth labelled $`1` followed by this merge relabels the circles, so the saddle is an
+  isomorphism on the summand with the loop labelled $`1`. By Gaussian elimination
+  ({name}`CategoryTheory.ShortComplex.Splitting.ofIsIsoInlComp`) the saddle is a split epimorphism
+  whose kernel is the summand with the loop labelled $`X`, and its mapping cone is that summand
+  shifted by one ({name}`CategoryTheory.ShortComplex.Splitting.mappingConeGHomotopyEquiv`).
+* For {forward_lean}`b = false` the saddle is the split from $`D` to the $`B`-resolution
+  $`D \sqcup O`. This split followed by the death of the loop, reading off the coefficient of $`X`,
+  relabels the circles. By Gaussian elimination
+  ({name}`CategoryTheory.ShortComplex.Splitting.ofIsIsoCompSnd`) the saddle is a split monomorphism
+  whose cokernel is the summand with the loop labelled $`1`, and its mapping cone is that summand
+  ({name}`CategoryTheory.ShortComplex.Splitting.homotopyCofiberHomotopyEquiv`).
 
 The splittings are constructed on the cubes of resolutions and carried to the complexes by the
-additive totalization functor. The identifications of the cubes of the resolutions of `D'` with
-those of `D` and `D ⊔ O` keep the crossings
-(`TauCeti.PDCode.ResolutionEquiv.resolutionCubeNatIso`). The combinatorial input is that the
-saddle correspondence at `c`, restricted to the circles of `D`, is injective, since the loop of the
-kink passes through `c` and two circles pass through `c` on the face where it is cut off.
+additive totalization functor. The identifications of the cubes of the resolutions of $`D'` with
+those of $`D` and $`D \sqcup O` keep the crossings
+({name}`TauCeti.PDCode.ResolutionEquiv.resolutionCubeNatIso`). The combinatorial input is that the
+saddle correspondence at $`c`, restricted to the circles of $`D`, is injective, since the loop of
+the kink passes through $`c` and two circles pass through $`c` on the face where it is cut off.
 
 ## Main definitions
 
-* `TauCeti.PDCode.khovanovBracketReidemeisterOneTrueHomotopyEquiv`: `⟦D.reidemeisterOne h true⟧ʲ`
-  is homotopy equivalent to `⟦D⟧ʲ⁺¹`.
-* `TauCeti.PDCode.khovanovBracketReidemeisterOneFalseHomotopyEquiv`:
-  `⟦D.reidemeisterOne h false⟧ʲ` is homotopy equivalent to `⟦D⟧ʲ⁻²⟦-1⟧`.
+* {forward}`TauCeti.PDCode.khovanovBracketReidemeisterOneTrueHomotopyEquiv`:
+  $`[\![\operatorname{reidemeisterOne}(D, h, \mathrm{true})]\!]^j` is homotopy equivalent to
+  $`[\![D]\!]^{j+1}`.
+* {forward}`TauCeti.PDCode.khovanovBracketReidemeisterOneFalseHomotopyEquiv`:
+  $`[\![\operatorname{reidemeisterOne}(D, h, \mathrm{false})]\!]^j` is homotopy equivalent to
+  $`[\![D]\!]^{j-2}[\![-1]\!]`.
 
-* `TauCeti.PDCode.khovanovBracketAdjoinKinkTrueHomotopyEquiv` and
-  `TauCeti.PDCode.khovanovBracketAdjoinKinkFalseHomotopyEquiv`: the corresponding cancellation
-  for an isolated kink adjoined to `D`, with surviving diagram `D.adjoinCircle`.
+* {forward}`TauCeti.PDCode.khovanovBracketAdjoinKinkTrueHomotopyEquiv` and
+  {forward}`TauCeti.PDCode.khovanovBracketAdjoinKinkFalseHomotopyEquiv`: the corresponding
+  cancellation for an isolated kink adjoined to $`D`, with surviving diagram
+  {name (scope := "TauCeti.KnotTheory.PDCode.Circle")}`TauCeti.PDCode.adjoinCircle` of $`D`.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §§5.1–5.2
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §§5.1–5.2
   (invariance under the first Reidemeister move).
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §3.5.
-* D. Bar-Natan, *Fast Khovanov homology computations*, J. Knot Theory Ramifications 16 (2007),
+* D. Bar-Natan, _Fast Khovanov homology computations_, J. Knot Theory Ramifications 16 (2007),
   243--255, Lemma 4.2 (Gaussian elimination).
 -/
 
@@ -106,9 +119,9 @@ variable {n : ℕ} (D : PDCode n)
 
 /-! ### The circles of the two faces of the kink -/
 
-/-- The circles of `D` smoothed at the vertex `S`, together with the loop of the kink, as the
-circles of the kink diagram at the vertex over `S` on the face `b`, where the smoothing of the new
-crossing cuts off the loop. -/
+/-- The circles of {lean}`D` smoothed at the vertex {lean}`S`, together with the loop of the kink,
+as the circles of the kink diagram at the vertex over {lean}`S` on the face {lean}`b`, where the
+smoothing of the new crossing cuts off the loop. -/
 private def kinkLoopCircleEquiv (A : KinkFaces D) (b : Bool) (S : Finset (Fin n)) :
     D.ResolvedCircle (cubeState S) ⊕ Unit ≃
       (A.code b).ResolvedCircle
@@ -118,8 +131,9 @@ private def kinkLoopCircleEquiv (A : KinkFaces D) (b : Bool) (S : Finset (Fin n)
       (fun i ↦ by simp)).resolvedCircleCongr).trans
       ((A.code b).resolveCrossingCubeCircleEquiv (Fin.last n) b S))
 
-/-- The circles of `D` smoothed at the vertex `S`, as the circles of the kink diagram at the vertex
-over `S` on the face `!b`, where the smoothing of the new crossing runs along the kink. -/
+/-- The circles of {lean}`D` smoothed at the vertex {lean}`S`, as the circles of the kink diagram at
+the vertex over {lean}`S` on the face {lean}`!b`, where the smoothing of the new crossing runs along
+the kink. -/
 private def kinkCircleEquiv (A : KinkFaces D) (b : Bool) (S : Finset (Fin n)) :
     D.ResolvedCircle (cubeState S) ≃
       (A.code b).ResolvedCircle
@@ -135,7 +149,7 @@ private def KinkFaces.loopAt (A : KinkFaces D) : Prop :=
     D.kinkLoopCircleEquiv A b S (.inr ()) =
       .inl ⟦(A.code b).crossing (Fin.last n) 2⟧
 
-/-- On the face `b`, where the loop of the kink is cut off, two circles pass through the new
+/-- On the face {lean}`b`, where the loop of the kink is cut off, two circles pass through the new
 crossing: the loop and the other circle meeting the new crossing. -/
 private theorem card_circlesAt_kink (A : KinkFaces D) (b : Bool) (S : Finset (Fin n)) :
     #((A.code b).circlesAt (cubeState (resolveCrossingVertex (Fin.last n) b S))
@@ -155,8 +169,8 @@ private theorem card_circlesAt_kink (A : KinkFaces D) (b : Bool) (S : Finset (Fi
     (cubeState (resolveCrossingVertex (Fin.last n) (!b) S)) (Fin.last n)).card_pos
   omega
 
-/-- The saddle correspondence at the new crossing, from the face `b` to the face `!b`, is
-injective on the circles of `D`: it only merges the extra loop into the other circle
+/-- The saddle correspondence at the new crossing, from the face {lean}`b` to the face {lean}`!b`,
+is injective on the circles of {lean}`D`: it only merges the extra loop into the other circle
 through that crossing. -/
 private theorem injective_saddleResolvedCircleMap_kinkLoopCircleEquiv_inl (A : KinkFaces D)
     (hloop : KinkFaces.loopAt D A) (b : Bool) (S : Finset (Fin n))
@@ -178,7 +192,8 @@ private theorem injective_saddleResolvedCircleMap_kinkLoopCircleEquiv_inl (A : K
     rcases hx with hx | hx <;> rcases hy with hy | hy <;>
     first | exact absurd hx hox | exact absurd hy hoy | exact hx.trans hy.symm
 
-/-- The circles of `D` at `S`, carried across the saddle at the new crossing and back. -/
+/-- The circles of {lean}`D` at {lean}`S`, carried across the saddle at the new crossing and back.
+-/
 private def kinkSaddleCircleMap (A : KinkFaces D) (b : Bool) (S : Finset (Fin n))
     (hst : ∀ j, j ≠ Fin.last n → cubeState (resolveCrossingVertex (Fin.last n) b S) j =
       cubeState (resolveCrossingVertex (Fin.last n) (!b) S) j)
@@ -202,7 +217,7 @@ private theorem bijective_kinkSaddleCircleMap (A : KinkFaces D)
 
 section Kink
 
-/-- On the face `!b`, where the smoothing of the new crossing runs along the kink, one circle
+/-- On the face {lean}`!b`, where the smoothing of the new crossing runs along the kink, one circle
 passes through the new crossing. -/
 private theorem card_circlesAt_kinkNot (A : KinkFaces D) (b : Bool) (S : Finset (Fin n)) :
     #((A.code b).circlesAt (cubeState (resolveCrossingVertex (Fin.last n) (!b) S))
@@ -211,7 +226,8 @@ private theorem card_circlesAt_kinkNot (A : KinkFaces D) (b : Bool) (S : Finset 
     (cubeState_resolveCrossingVertex_of_ne (Fin.last n) b S (!b))
     (cubeState_resolveCrossingVertex_self_ne (Fin.last n) b S) (D.card_circlesAt_kink A b S)
 
-/-- The cube of the surviving diagram as the cube of the face `!b` of `A.code b`. -/
+/-- The cube of the surviving diagram as the cube of the face {lean}`!b` of the kink
+{name}`KinkFaces.code` of $`A` at $`b`. -/
 private def kinkNotIso (A : KinkFaces D) (b : Bool)
     (hD : D.IsPlanar) (R : Type u) [CommRing R] (k : ℤ) :
     D.resolutionCube hD R k ≅
@@ -219,8 +235,8 @@ private def kinkNotIso (A : KinkFaces D) (b : Bool)
         ((A.planar b hD).resolveCrossing _ _ (!b)) R k :=
   (A.notEquiv b).resolutionCubeNatIso (by simp) hD _ R k
 
-/-- The cube of `D` with an adjoined circle as the cube of the resolution `b` of the kink
-`A.code b`, which cuts off the loop. -/
+/-- The cube of {lean}`D` with an adjoined circle as the cube of the resolution {lean}`b` of the
+kink {name}`KinkFaces.code` of $`A` at $`b`, which cuts off the loop. -/
 private def kinkSelfIso (A : KinkFaces D) (b : Bool)
     (hD : D.IsPlanar) (R : Type u) [CommRing R] (k : ℤ) :
     D.adjoinCircle.resolutionCube ((isPlanar_adjoinCircle_iff D).2 hD) R k ≅
@@ -229,11 +245,12 @@ private def kinkSelfIso (A : KinkFaces D) (b : Bool)
   (A.selfEquiv b).resolutionCubeNatIso (by simp) _ _
     R k
 
-/-- The cube of the resolution `b` of the kink `A.code b`, which cuts off the loop, is
-the biproduct of two copies of the cube of `D`, for the labels `1` and `X` of the loop: the
-biproduct decomposition of the cube of `D.adjoinCircle`, transported along `kinkSelfIso`.
-It is reducible so that its point is reducibly the target of the saddle map of the kink when
-`b = false`, which instance search needs for the invertibility of the saddle followed by `snd`. -/
+/-- The cube of the resolution {lean}`b` of the kink {name}`KinkFaces.code` of $`A` at $`b`, which
+cuts off the loop, is the biproduct of two copies of the cube of {lean}`D`, for the labels $`1` and
+$`X` of the loop: the biproduct decomposition of the cube of {lean}`D.adjoinCircle`, transported
+along {name}`kinkSelfIso`. It is reducible so that its point is reducibly the target of the saddle
+map of the kink when {lean}`b = false`, which instance search needs for the invertibility of the
+saddle followed by {name (full := CategoryTheory.Limits.BinaryBicone.snd)}`snd`. -/
 @[reducible] private def kinkBicone (A : KinkFaces D) (b : Bool)
     (hD : D.IsPlanar) (R : Type u) [CommRing R] {k k₀ k₁ : ℤ} (h₀ : k = k₀ + 1) (h₁ : k = k₁ - 1) :
     BinaryBicone (D.resolutionCube hD R k₀) (D.resolutionCube hD R k₁) where
@@ -265,12 +282,12 @@ private theorem kinkBicone_total (A : KinkFaces D) (b : Bool)
 
 end Kink
 
-/-! ### The merge at a kink whose `A`-smoothing cuts off the loop -/
+/-! ### The merge at a kink whose $`A`-smoothing cuts off the loop -/
 
 section Merge
 
-/-- The saddle at the kink, restricted to the summand with the loop labelled `1` and read on the
-cube of `D`. -/
+/-- The saddle at the kink, restricted to the summand with the loop labelled $`1` and read on the
+cube of {lean}`D`. -/
 private def kinkMergeTrue (A : KinkFaces D)
     (hD : D.IsPlanar) (R : Type u) [CommRing R] (j : ℤ) :
     D.resolutionCube hD R (j - 1) ⟶ D.resolutionCube hD R (j - 1) :=
@@ -324,7 +341,7 @@ private theorem isIso_kinkMergeTrue (A : KinkFaces D) (hloop : KinkFaces.loopAt 
     fun S ↦ by
       rw [kinkMergeTrue_app_comp_resolutionCubeι, ← toLinearMap_fiberwiseMul_equiv]
 
-/-- On the summand with the loop labelled `1`, the saddle at the kink is `kinkMergeTrue`. -/
+/-- On the summand with the loop labelled $`1`, the saddle at the kink is {name}`kinkMergeTrue`. -/
 private theorem kinkBicone_inl_comp_resolveCrossingSaddle_true (A : KinkFaces D)
     (hD : D.IsPlanar) (R : Type u) [CommRing R] (j : ℤ) :
     (D.kinkBicone A true hD R (sub_add_cancel j 1).symm (add_sub_cancel_right j 1).symm).inl ≫
@@ -345,7 +362,7 @@ private theorem isIso_kinkBicone_inl_comp_resolveCrossingSaddle_true (A : KinkFa
   infer_instance
 
 /-- The skein sequence at the kink, split at the cube level by the summand with the loop
-labelled `1`. -/
+labelled $`1`. -/
 private def kinkSplittingTrue (A : KinkFaces D) (hloop : KinkFaces.loopAt D A)
     (hD : D.IsPlanar) (R : Type u) [CommRing R] (j : ℤ) :=
   letI := D.isIso_kinkBicone_inl_comp_resolveCrossingSaddle_true A hloop hD R j
@@ -355,8 +372,8 @@ private def kinkSplittingTrue (A : KinkFaces D) (hloop : KinkFaces.loopAt D A)
     ((A.code true).resolveCrossingSaddle (Fin.last n)
       (A.planar true hD) R j)
 
-/-- If the `A`-smoothing cuts off the loop, the bracket in quantum degree `j` is homotopy
-equivalent to the surviving bracket in quantum degree `j + 1`. -/
+/-- If the {lean}`A`-smoothing cuts off the loop, the bracket in quantum degree {lean}`j` is
+homotopy equivalent to the surviving bracket in quantum degree $`j + 1`. -/
 private def khovanovBracketKinkTrueHomotopyEquiv (A : KinkFaces D) (hloop : KinkFaces.loopAt D A)
     (hD : D.IsPlanar) (R : Type u) [CommRing R] (j : ℤ) :
     HomotopyEquiv
@@ -377,15 +394,15 @@ private def khovanovBracketKinkTrueHomotopyEquiv (A : KinkFaces D) (hloop : Kink
 
 end Merge
 
-/-! ### The split at a kink whose `B`-smoothing cuts off the loop -/
+/-! ### The split at a kink whose $`B`-smoothing cuts off the loop -/
 
 private theorem sub_one_eq_sub_two_add_one (j : ℤ) : j - 1 = j - 2 + 1 := by
   ring
 
 section Split
 
-/-- The saddle at the kink, followed by the coefficient of the label `X` on the loop, read on the
-cube of `D`. -/
+/-- The saddle at the kink, followed by the coefficient of the label $`X` on the loop, read on the
+cube of {lean}`D`. -/
 private def kinkSplitFalse (A : KinkFaces D)
     (hD : D.IsPlanar) (R : Type u) [CommRing R] (j : ℤ) :
     D.resolutionCube hD R j ⟶ D.resolutionCube hD R j :=
@@ -440,7 +457,7 @@ private theorem isIso_kinkSplitFalse (A : KinkFaces D) (hloop : KinkFaces.loopAt
     fun S ↦ by
       rw [kinkSplitFalse_app_comp_resolutionCubeι, ← Khovanov.fiberwiseSplit_equiv]
 
-/-- On the summand with the loop labelled `X`, the saddle at the kink is `kinkSplitFalse`. -/
+/-- On the summand with the loop labelled $`X`, the saddle at the kink is {name}`kinkSplitFalse`. -/
 private theorem kinkNotIso_hom_comp_resolveCrossingSaddle_comp_kinkBicone_snd (A : KinkFaces D)
     (hD : D.IsPlanar) (R : Type u) [CommRing R] (j : ℤ) :
     (D.kinkNotIso A false hD R j).hom ≫
@@ -466,7 +483,7 @@ private theorem isIso_resolveCrossingSaddle_comp_kinkBicone_snd_false (A : KinkF
   exact IsIso.of_isIso_comp_left (D.kinkNotIso A false hD R j).hom _
 
 /-- The skein sequence at the kink, split at the cube level by the summand with the loop
-labelled `X`. -/
+labelled $`X`. -/
 private def kinkSplittingFalse (A : KinkFaces D) (hloop : KinkFaces.loopAt D A)
     (hD : D.IsPlanar) (R : Type u) [CommRing R] (j : ℤ) :=
   letI := D.isIso_resolveCrossingSaddle_comp_kinkBicone_snd_false A hloop hD R j
@@ -476,8 +493,8 @@ private def kinkSplittingFalse (A : KinkFaces D) (hloop : KinkFaces.loopAt D A)
     ((A.code false).resolveCrossingSaddle (Fin.last n)
       (A.planar false hD) R j)
 
-/-- If the `B`-smoothing cuts off the loop, the bracket in quantum degree `j` is homotopy
-equivalent to the surviving bracket in quantum degree `j - 2`, with native shift `-1`. -/
+/-- If the $`B`-smoothing cuts off the loop, the bracket in quantum degree {lean}`j` is homotopy
+equivalent to the surviving bracket in quantum degree $`j - 2`, with native shift $`-1`. -/
 private def khovanovBracketKinkFalseHomotopyEquiv (A : KinkFaces D) (hloop : KinkFaces.loopAt D A)
     (hD : D.IsPlanar) (R : Type u) [CommRing R] (j : ℤ) :
     HomotopyEquiv
@@ -554,8 +571,8 @@ private theorem adjoinKinkFaces_loopAt :
 
 variable (h : Fin (4 * n)) (hD : D.IsPlanar) (R : Type u) [CommRing R] (j : ℤ)
 
-/-- The degree-`j` bracket of a kink inserted into an arc whose `A`-smoothing cuts off its
-loop is homotopy equivalent to the degree-`j + 1` bracket of the original diagram. -/
+/-- The degree-{lean}`j` bracket of a kink inserted into an arc whose $`A`-smoothing cuts off its
+loop is homotopy equivalent to the degree-$`j + 1` bracket of the original diagram. -/
 def khovanovBracketReidemeisterOneTrueHomotopyEquiv :
     HomotopyEquiv
       ((D.reidemeisterOne h true).khovanovBracket ((isPlanar_reidemeisterOne D h true).2 hD) R j)
@@ -563,9 +580,9 @@ def khovanovBracketReidemeisterOneTrueHomotopyEquiv :
   D.khovanovBracketKinkTrueHomotopyEquiv (D.reidemeisterOneFaces h)
     (D.reidemeisterOneFaces_loopAt h) hD R j
 
-/-- The degree-`j` bracket of a kink inserted into an arc whose `B`-smoothing cuts off its
-loop is homotopy equivalent to the degree-`j - 2` bracket of the original diagram
-shifted by `-1`. -/
+/-- The degree-{lean}`j` bracket of a kink inserted into an arc whose $`B`-smoothing cuts off its
+loop is homotopy equivalent to the degree-$`j - 2` bracket of the original diagram
+shifted by $`-1`. -/
 def khovanovBracketReidemeisterOneFalseHomotopyEquiv :
     HomotopyEquiv
       ((D.reidemeisterOne h false).khovanovBracket ((isPlanar_reidemeisterOne D h false).2 hD) R j)
@@ -573,8 +590,9 @@ def khovanovBracketReidemeisterOneFalseHomotopyEquiv :
   D.khovanovBracketKinkFalseHomotopyEquiv (D.reidemeisterOneFaces h)
     (D.reidemeisterOneFaces_loopAt h) hD R j
 
-/-- The degree-`j` bracket of an isolated kink whose `A`-smoothing cuts off its loop is homotopy
-equivalent to the degree-`j + 1` bracket of the original diagram with an adjoined circle. -/
+/-- The degree-{lean}`j` bracket of an isolated kink whose $`A`-smoothing cuts off its loop is
+homotopy equivalent to the degree-$`j + 1` bracket of the original diagram with an adjoined circle.
+-/
 def khovanovBracketAdjoinKinkTrueHomotopyEquiv :
     HomotopyEquiv
       ((D.adjoinKink true).khovanovBracket ((isPlanar_adjoinKink_iff D true).2 hD) R j)
@@ -582,9 +600,9 @@ def khovanovBracketAdjoinKinkTrueHomotopyEquiv :
   D.adjoinCircle.khovanovBracketKinkTrueHomotopyEquiv D.adjoinKinkFaces
     D.adjoinKinkFaces_loopAt ((isPlanar_adjoinCircle_iff D).2 hD) R j
 
-/-- The degree-`j` bracket of an isolated kink whose `B`-smoothing cuts off its loop is homotopy
-equivalent to the degree-`j - 2` bracket of the original diagram with an adjoined circle, shifted
-by `-1`. -/
+/-- The degree-{lean}`j` bracket of an isolated kink whose $`B`-smoothing cuts off its loop is
+homotopy equivalent to the degree-$`j - 2` bracket of the original diagram with an adjoined circle,
+shifted by $`-1`. -/
 def khovanovBracketAdjoinKinkFalseHomotopyEquiv :
     HomotopyEquiv
       ((D.adjoinKink false).khovanovBracket ((isPlanar_adjoinKink_iff D false).2 hD) R j)

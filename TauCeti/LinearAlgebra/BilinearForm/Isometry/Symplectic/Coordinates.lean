@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.BilinearForm.Isometry.Symplectic.Generation
 public import TauCeti.LinearAlgebra.GeneralLinearGroup.Unipotent
 public import Mathlib.LinearAlgebra.FixedSubmodule
 import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coordinates for symplectic isometries
@@ -19,11 +22,12 @@ preserves unipotence and the dimension of the fixed submodule.
 
 ## Main declarations
 
-* `LinearMap.BilinForm.toLin_isometryGroupEquivGLSymplecticFin`: the coordinate action is conjugate
-  to the original action.
-* `LinearMap.BilinForm.isUnipotent_isometryGroupEquivGLSymplecticFin_iff`: unipotence is invariant.
-* `LinearMap.BilinForm.finrank_fixedSubmodule_isometryGroupEquivGLSymplecticFin`: fixed dimensions
-  are invariant.
+* {forward}`LinearMap.BilinForm.toLin_isometryGroupEquivGLSymplecticFin`: the coordinate action is
+  conjugate to the original action.
+* {forward}`LinearMap.BilinForm.isUnipotent_isometryGroupEquivGLSymplecticFin_iff`: unipotence is
+  invariant.
+* {forward}`LinearMap.BilinForm.finrank_fixedSubmodule_isometryGroupEquivGLSymplecticFin`: fixed
+  dimensions are invariant.
 -/
 
 public section

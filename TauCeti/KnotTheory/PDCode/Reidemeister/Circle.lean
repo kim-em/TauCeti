@@ -10,29 +10,38 @@ public import TauCeti.KnotTheory.PDCode.Planar
 import TauCeti.GroupTheory.Perm.SumCongr
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Reidemeister kink on a crossing-free circle
 
-`PDCode.adjoinKink D b` adjoins an isolated one-crossing component to `D`. Its two arcs
-join slots `0`–`1` and `2`–`3`, as in `PDCode.kink`, and `b` chooses the over-strand.
-It is the result of applying the first Reidemeister move to the new circle in
-`PDCode.adjoinCircle D`. This complements arc-based kink insertion, whose half-edge argument
-cannot select a crossing-free component.
+{forward_lean (ns := TauCeti.PDCode)}`PDCode.adjoinKink D b` adjoins an isolated one-crossing
+component to $`D`. Its two arcs join slots $`0`–$`1` and $`2`–$`3`, as in
+{name (full := TauCeti.PDCode.kink)}`PDCode.kink`, and $`b` chooses the over-strand. It is the
+result of applying the first Reidemeister move to the new circle in
+{forward_lean (ns := TauCeti.PDCode)}`PDCode.adjoinCircle D`. This complements arc-based kink
+insertion, whose half-edge argument cannot select a crossing-free component.
 
-The state-circle formula includes the empty surrounding diagram. Consequently the bracket
-formula compares the kink with `D.adjoinCircle`, with no nonemptiness assumption on `D`.
-The kink contributes one graph component and three faces, so adjoining it preserves planarity.
-The Kauffman bracket of `D.adjoinKink b` is the bracket of `D.adjoinCircle` multiplied by
-`-a³` when `b = true` and by `-a⁻³` when `b = false`.
+The state-circle formula includes the empty surrounding diagram. Consequently the bracket formula
+compares the kink with
+{name (scope := "TauCeti.KnotTheory.PDCode.Circle")}`TauCeti.PDCode.adjoinCircle` of $`D`, with no
+nonemptiness assumption on $`D`. The kink contributes one graph component and three faces, so
+adjoining it preserves planarity. The Kauffman bracket of
+{forward_lean (ns := TauCeti.PDCode)}`adjoinKink D b` is the bracket of
+$`\operatorname{adjoinCircle}(D)` multiplied by $`-a^3` when {forward_lean}`b = true` and by
+$`-a^{-3}` when {forward_lean}`b = false`.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997),
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997),
   Chapters 1 and 3 (Reidemeister moves and the Kauffman bracket).
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395–407.
-* Formalization sources: `PDCode.kauffmanBracket_reidemeisterOne` and
-  `PDCode.stateLoopCount_adjoinCircle`.
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395–407.
+* Formalization sources:
+  {name (scope := "TauCeti.KnotTheory.PDCode.Reidemeister.One.Basic")}`TauCeti.PDCode.kauffmanBracket_reidemeisterOne`
+  and
+  {name (full := TauCeti.PDCode.stateLoopCount_adjoinCircle)}`PDCode.stateLoopCount_adjoinCircle`.
 -/
 
 public section
@@ -44,8 +53,8 @@ open Equiv Equiv.Perm TemperleyLieb
 
 variable {n : ℕ}
 
-/-- Adjoin an isolated kink with over-pair indicator `b`. Compared with `D.adjoinCircle`,
-the new circle has acquired one crossing by a first Reidemeister move. -/
+/-- Adjoin an isolated kink with over-pair indicator {lean}`b`. Compared with
+{lean}`D.adjoinCircle`, the new circle has acquired one crossing by a first Reidemeister move. -/
 def adjoinKink (D : PDCode n) (b : Bool) : PDCode (n + 1) where
   halfEdge := (halfEdgeSuccEquiv n).permCongr (Perm.sumCongr D.halfEdge 1)
   edgePair := PerfectMatching.congr (halfEdgeSuccEquiv n)
@@ -76,7 +85,7 @@ theorem adjoinKink_edgePair_val (D : PDCode n) (b : Bool) :
 @[simp] theorem adjoinKink_crossinglessComponentCount (D : PDCode n) (b : Bool) :
     (D.adjoinKink b).crossinglessComponentCount = D.crossinglessComponentCount := (rfl)
 
-/-- The new crossing has over-pair indicator `b`; the old indicators are unchanged. -/
+/-- The new crossing has over-pair indicator {lean}`b`; the old indicators are unchanged. -/
 @[simp] theorem adjoinKink_overPair (D : PDCode n) (b : Bool) :
     (D.adjoinKink b).overPair = Fin.snoc D.overPair b := (rfl)
 
@@ -99,7 +108,7 @@ theorem adjoinKink_edgePair_val (D : PDCode n) (b : Bool) :
       halfEdgeSuccEquiv n (.inl (D.edgePair.val x)) := by
   simp [adjoinKink_edgePair_val, Equiv.permCongr_apply]
 
-/-- The new arcs pair slots `0`–`1` and `2`–`3`, independently of the old diagram. -/
+/-- The new arcs pair slots $`0`–$`1` and $`2`–$`3`, independently of the old diagram. -/
 @[simp] theorem adjoinKink_edgePair_inr (D : PDCode n) (b : Bool) (s : Fin 4) :
     (D.adjoinKink b).edgePair.val (halfEdgeSuccEquiv n (.inr s)) =
       halfEdgeSuccEquiv n (.inr (slotSmoothing true s)) := by

@@ -8,26 +8,32 @@ module
 public import TauCeti.KnotTheory.Khovanov.Complex
 public import TauCeti.KnotTheory.Khovanov.Resolution.EulerCharacteristic
 public import TauCeti.Algebra.Homology.ShortComplex.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantum-component Khovanov cohomology
 
 The homology of each quantum component of the normalized complex defines
-`TauCeti.OrientedPDCode.khovanovHomology`. The normalized complex has finite free terms over
-every commutative ring, and its homology is finitely generated over a Noetherian ring (in
+{forward}`TauCeti.OrientedPDCode.khovanovHomology`. The normalized complex has finite free terms
+over every commutative ring, and its homology is finitely generated over a Noetherian ring (in
 particular over the integers), hence finite-dimensional over a field. Both gradings have finite
-support and vanish in quantum degrees whose parity differs from `D.componentCount`, uniformly in
-the coefficient ring, including the zero ring and the empty diagram.
+support and vanish in quantum degrees whose parity differs from
+{name}`TauCeti.PDCode.componentCount` of the diagram $`D`, uniformly in the coefficient ring,
+including the zero ring and the empty diagram.
 
-`khovanovHomologyBracketIso` compares the normalized groups with bracket homology at the
-translated bidegree. It uses the signed native-shift comparison, not an unsigned identification
-of differentials. `khovanovHomologyIsoCubeComplexHomology` is the same comparison for any code
-equal to the underlying code and any equal indices. No Reidemeister invariance is asserted here.
+{forward (full := TauCeti.OrientedPDCode.khovanovHomologyBracketIso)}`khovanovHomologyBracketIso`
+compares the normalized groups with bracket homology at the translated bidegree. It uses the signed
+native-shift comparison, not an unsigned identification of differentials.
+{forward (full := TauCeti.OrientedPDCode.khovanovHomologyIsoCubeComplexHomology)}`khovanovHomologyIsoCubeComplexHomology`
+is the same comparison for any code equal to the underlying code and any equal indices. No
+Reidemeister invariance is asserted here.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §3.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §3.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §2.2.
 -/
 
@@ -44,20 +50,21 @@ universe u
 variable {n : ℕ} (D : OrientedPDCode n) (hD : D.toPDCode.IsPlanar)
   (R : Type u) [CommRing R]
 
-/-- **Khovanov homology** `Khⁱʲ(D; R)` of a planar oriented code `D`: the cohomology in cochain
-degree `i` of the quantum component `j` of the normalized Khovanov complex. -/
+/-- *Khovanov homology* $`\operatorname{Kh}^{ij}(D; R)` of a planar oriented code {lean}`D`: the
+cohomology in cochain degree {lean}`i` of the quantum component {lean}`j` of the normalized Khovanov
+complex. -/
 abbrev khovanovHomology (i j : ℤ) : ModuleCat.{u} R :=
   (D.khovanovComplex hD R j).homology i
 
-/-- Khovanov homology in bidegree `(i, j)` is the cohomology in degree `i` of the quantum
-component `j` of the normalized Khovanov complex. -/
+/-- Khovanov homology in bidegree $`(i, j)` is the cohomology in degree {lean}`i` of the quantum
+component {lean}`j` of the normalized Khovanov complex. -/
 theorem khovanovHomology_def (i j : ℤ) :
     D.khovanovHomology hD R i j = (D.khovanovComplex hD R j).homology i :=
   (rfl)
 
-/-- `Khⁱʲ(D; R)` is isomorphic to bracket homology in cochain degree `i + n₋` and quantum
-degree `j - n₊ + 2n₋`.
-The comparison retains the degreewise sign in `khovanovComplexShiftIso`. -/
+/-- $`\operatorname{Kh}^{ij}(D; R)` is isomorphic to bracket homology in cochain degree $`i + n_-`
+and quantum degree $`j - n_+ + 2n_-`. The comparison retains the degreewise sign in
+{name}`khovanovComplexShiftIso`. -/
 def khovanovHomologyBracketIso (i j : ℤ) :
     D.khovanovHomology hD R i j ≅
       (D.toPDCode.khovanovBracket hD R
@@ -67,11 +74,11 @@ def khovanovHomologyBracketIso (i j : ℤ) :
     (CochainComplex.ShiftSequence.shiftIso (ModuleCat.{u} R)
       D.negativeCrossingCount i (i + D.negativeCrossingCount) (by omega)).app _
 
-/-- `Khⁱʲ(D; R)` is the cohomology of the cube complex of any code `Q` equal to the underlying code
-of `D`, at any cube height `a = i + n₋` and bracket quantum degree `k = j - n₊ + 2n₋`. This is
-`khovanovHomologyBracketIso` with the code and the indices replaced by equal ones, as needed for
-the resolutions of a crossing, which are the underlying codes of oriented codes only up to
-equality. -/
+/-- $`\operatorname{Kh}^{ij}(D; R)` is the cohomology of the cube complex of any code {lean}`Q`
+equal to the underlying code of {lean}`D`, at any cube height $`a = i + n_-` and bracket quantum
+degree $`k = j - n_+ + 2n_-`. This is {name}`khovanovHomologyBracketIso` with the code and the
+indices replaced by equal ones, as needed for the resolutions of a crossing, which are the
+underlying codes of oriented codes only up to equality. -/
 def khovanovHomologyIsoCubeComplexHomology {Q : PDCode n} (hQ : Q.IsPlanar)
     (hDQ : D.toPDCode = Q) (i j : ℤ) {k a : ℤ}
     (hk : k = j - D.positiveCrossingCount + 2 * D.negativeCrossingCount)
@@ -80,7 +87,8 @@ def khovanovHomologyIsoCubeComplexHomology {Q : PDCode n} (hQ : Q.IsPlanar)
   D.khovanovHomologyBracketIso hD R i j ≪≫
     eqToIso (by subst hDQ hk ha; rw [PDCode.khovanovBracket_apply])
 
-/-- Every term of the normalized complex is free, without a nontriviality assumption on `R`. -/
+/-- Every term of the normalized complex is free, without a nontriviality assumption on {lean}`R`.
+-/
 instance (i j : ℤ) : Module.Free R ((D.khovanovComplex hD R j).X i) := by
   rw [khovanovComplex_X, ← PDCode.khovanovBracket_apply]
   infer_instance
@@ -98,7 +106,7 @@ instance [IsNoetherianRing R] (i j : ℤ) :
     inferInstanceAs (Module.Finite R ((D.khovanovComplex hD R j).X i))
   exact ((D.khovanovComplex hD R j).sc i).finite_homology
 
-/-- Khovanov cohomology vanishes outside the normalized cochain interval `[-n₋, n₊]`. -/
+/-- Khovanov cohomology vanishes outside the normalized cochain interval $`[-n_-, n_+]`. -/
 theorem isZero_khovanovHomology_of_cochain_notMem_Icc {i : ℤ}
     (hi : i ∉ Set.Icc (-(D.negativeCrossingCount : ℤ)) D.positiveCrossingCount) (j : ℤ) :
     IsZero (D.khovanovHomology hD R i j) :=
@@ -128,8 +136,9 @@ theorem isZero_khovanovHomology_of_quantum_notMem_Icc {j : ℤ}
   (ExactAt.of_isZero
     (D.isZero_khovanovComplex_X_of_quantum_notMem_Icc hD R hj i)).isZero_homology
 
-/-- **Quantum-parity vanishing of Khovanov homology**: `Khⁱʲ(D; R)` is zero whenever `j` does not
-have the parity of `D.componentCount`, over any commutative coefficient ring `R`. -/
+/-- *Quantum-parity vanishing of Khovanov homology*: $`\operatorname{Kh}^{ij}(D; R)` is zero
+whenever {lean}`j` does not have the parity of {lean}`D.componentCount`, over any commutative
+coefficient ring {lean}`R`. -/
 theorem isZero_khovanovHomology_of_mod_two_ne (i : ℤ) {j : ℤ}
     (hj : j % 2 ≠ (D.componentCount : ℤ) % 2) :
     IsZero (D.khovanovHomology hD R i j) :=

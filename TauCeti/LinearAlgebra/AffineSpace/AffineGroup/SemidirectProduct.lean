@@ -9,52 +9,60 @@ public import Mathlib.GroupTheory.SemidirectProduct
 public import TauCeti.Algebra.GroupAction.TypeTags
 public import TauCeti.GroupTheory.SemidirectProduct.Action
 public import TauCeti.LinearAlgebra.AffineSpace.AffineEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine group as a semidirect product
 
-For an affine space `P` over a module `V` over a ring `K`, each point `a` of `P` identifies the
-group `P ≃ᵃ[K] P` of affine automorphisms of `P` with the semidirect product of the additive group
-of `V` by the group `V ≃ₗ[K] V` of linear automorphisms, acting on `V` by evaluation. The
-coordinates of an affine automorphism `g` are the displacement `g a -ᵥ a` of the base point and
-the linear part of `g`, and the pair `(v, e)` is the affine map `x ↦ v +ᵥ (e (x -ᵥ a) +ᵥ a)`, so
-that `(v, e) (w, f) = (v + e w, e f)`. When `P` is the module `V` itself and `a = 0`, the
-coordinates are `(g 0, g.linear)` and the pair `(v, e)` is the map `x ↦ v + e x`.
+For an affine space $`P` over a module $`V` over a ring $`K`, each point $`a` of $`P` identifies the
+group $`P \simeq^{\mathrm{a}}_{K} P` of affine automorphisms of $`P` with the semidirect product of
+the additive group of $`V` by the group $`V \simeq_{K\text{-lin}} V` of linear automorphisms, acting
+on $`V` by evaluation. The coordinates of an affine automorphism $`g` are the displacement
+$`g(a) -_{\mathrm{v}} a` of the base point and the linear part of $`g`, and the pair $`(v, e)` is
+the affine map $`x \mapsto v +_{\mathrm{v}} (e(x -_{\mathrm{v}} a) +_{\mathrm{v}} a)`, so that
+$`(v, e)(w, f) = (v + e(w), e f)`. When $`P` is the module $`V` itself and $`a = 0`, the coordinates
+are $`(g(0), \ell)`, with $`\ell` the linear part {name}`AffineEquiv.linear` of $`g` and the pair
+$`(v, e)` is the map $`x \mapsto v + e x`.
 
-The additive group of `V` enters through `Multiplicative V`, and the homomorphism to
-`MulAut (Multiplicative V)` required by Mathlib's `SemidirectProduct` is
-`MulDistribMulAction.toMulAut`, for the action of `V ≃ₗ[K] V` on `Multiplicative V` transported
-from its action on `V`.
+The additive group of $`V` enters through {forward_lean}`Multiplicative V`, and the homomorphism to
+{name}`MulAut` of {forward_lean}`Multiplicative V` required by Mathlib's {name}`SemidirectProduct`
+is {name}`MulDistribMulAction.toMulAut`, for the action of $`V \simeq_{K\text{-lin}} V` on
+{forward_lean}`Multiplicative V` transported from its action on $`V`.
 
-Under this isomorphism the action of `P ≃ᵃ[K] P` on `P` by evaluation is the action of a
-semidirect product on its normal factor (Dixon and Mortimer, §7.2), read through the bijection
-`v ↦ v +ᵥ a` from `V` to `P`: the translations are the normal factor, acting regularly, and the
-stabilizer of `a` is the other factor.
+Under this isomorphism the action of $`P \simeq^{\mathrm{a}}_{K} P` on $`P` by evaluation is the
+action of a semidirect product on its normal factor (Dixon and Mortimer, §7.2), read through the
+bijection $`v \mapsto v +_{\mathrm{v}} a` from $`V` to $`P`: the translations are the normal factor,
+acting regularly, and the stabilizer of $`a` is the other factor.
 
-The construction follows `AffineIsometryEquiv.semidirectProductMulEquiv`, the decomposition of the
-group of affine isometries of a normed space into translations and linear isometries, which has the
-same coordinates for the base point `0`.
+The construction follows
+{name (scope := "TauCeti.Analysis.Normed.Affine.Isometry.SemidirectProduct")}`AffineIsometryEquiv.semidirectProductMulEquiv`,
+the decomposition of the group of affine isometries of a normed space into translations and linear
+isometries, which has the same coordinates for the base point $`0`.
 
 ## Main definitions
 
-* `TauCeti.affineEquivSemidirectProductMulEquiv`: the isomorphism from `P ≃ᵃ[K] P` to the
-  semidirect product of `Multiplicative V` by `V ≃ₗ[K] V` determined by a base point.
+* {forward}`TauCeti.affineEquivSemidirectProductMulEquiv`: the isomorphism from
+  $`P \simeq^{\mathrm{a}}_{K} P` to the semidirect product of {forward_lean}`Multiplicative V` by
+  $`V \simeq_{K\text{-lin}} V` determined by a base point.
 
 ## Main results
 
-* `TauCeti.affineEquivSemidirectProductMulEquiv_constVAdd`,
-  `TauCeti.affineEquivSemidirectProductMulEquiv_ofLinearEquiv`,
-  `TauCeti.affineEquivSemidirectProductMulEquiv_zero_toAffineEquiv`: translations and affine
-  automorphisms fixing the base point correspond to the two factors.
-* `TauCeti.toAdd_affineEquivSemidirectProductMulEquiv_smul_vadd`: the isomorphism carries
+* {forward}`TauCeti.affineEquivSemidirectProductMulEquiv_constVAdd`,
+  {forward}`TauCeti.affineEquivSemidirectProductMulEquiv_ofLinearEquiv`,
+  {forward}`TauCeti.affineEquivSemidirectProductMulEquiv_zero_toAffineEquiv`: translations and
+  affine automorphisms fixing the base point correspond to the two factors.
+* {forward}`TauCeti.toAdd_affineEquivSemidirectProductMulEquiv_smul_vadd`: the isomorphism carries
   evaluation to the action of the semidirect product on its normal factor.
-* `TauCeti.natCard_affineEquiv`: `Nat.card (P ≃ᵃ[K] P) = Nat.card V * Nat.card (V ≃ₗ[K] V)`.
+* {forward}`TauCeti.natCard_affineEquiv`:
+  $`\#(P \simeq^{\mathrm{a}}_{K} P) = \#V \cdot \#(V \simeq_{K\text{-lin}} V)`.
 
 ## References
 
-* P. J. Cameron, *Permutation Groups*, London Mathematical Society Student Texts 45, Cambridge
+* P. J. Cameron, _Permutation Groups_, London Mathematical Society Student Texts 45, Cambridge
   University Press, 1999, §1.7.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, Exercise 1.6.16 and §7.2.
 -/
 
@@ -68,10 +76,12 @@ section Torsor
 
 variable (K : Type*) {V P : Type*} [Ring K] [AddCommGroup V] [Module K V] [AddTorsor V P]
 
-/-- A point `a` of an affine space `P` over `V` identifies the group of affine automorphisms of
-`P` with the semidirect product of the additive group of `V` by the group of linear automorphisms
-of `V`. The coordinates of `g` are `(g a -ᵥ a, g.linear)`. This is the analogue of
-`AffineIsometryEquiv.semidirectProductMulEquiv`. -/
+/-- A point {lean}`a` of an affine space {lean}`P` over {lean}`V` identifies the group of affine
+automorphisms of {lean}`P` with the semidirect product of the additive group of {lean}`V` by the
+group of linear automorphisms of {lean}`V`. The coordinates of $`g` are
+{lean}`fun g : P ≃ᵃ[K] P => (g a -ᵥ a, g.linear)`. This is the analogue of
+{name (scope := "TauCeti.Analysis.Normed.Affine.Isometry.SemidirectProduct")}`AffineIsometryEquiv.semidirectProductMulEquiv`.
+-/
 def affineEquivSemidirectProductMulEquiv (a : P) :
     (P ≃ᵃ[K] P) ≃*
       Multiplicative V ⋊[MulDistribMulAction.toMulAut (V ≃ₗ[K] V) (Multiplicative V)]
@@ -102,9 +112,9 @@ theorem affineEquivSemidirectProductMulEquiv_left (a : P) (g : P ≃ᵃ[K] P) :
 theorem affineEquivSemidirectProductMulEquiv_right (a : P) (g : P ≃ᵃ[K] P) :
     (affineEquivSemidirectProductMulEquiv K a g).right = g.linear := (rfl)
 
-/-- The affine automorphism with coordinates `(v, e)` at the base point `a` is the translation by
-`v` composed with the affine automorphism with linear part `e` fixing `a`; it sends `x` to
-`v +ᵥ (e (x -ᵥ a) +ᵥ a)`. -/
+/-- The affine automorphism with coordinates $`(v, e)` at the base point {lean}`a` is the
+translation by $`v` composed with the affine automorphism with linear part $`e` fixing {lean}`a`; it
+sends $`x` to $`v +_{\mathrm{v}} (e(x -_{\mathrm{v}} a) +_{\mathrm{v}} a)`. -/
 @[simp]
 theorem affineEquivSemidirectProductMulEquiv_symm_apply (a : P)
     (p : Multiplicative V ⋊[MulDistribMulAction.toMulAut (V ≃ₗ[K] V) (Multiplicative V)]
@@ -112,21 +122,22 @@ theorem affineEquivSemidirectProductMulEquiv_symm_apply (a : P)
     (affineEquivSemidirectProductMulEquiv K a).symm p =
       constVAdd K P p.left.toAdd * ofLinearEquiv p.right a a := (rfl)
 
-/-- The translation by `v` has coordinates `(v, 1)`. -/
+/-- The translation by {lean}`v` has coordinates $`(v, 1)`. -/
 @[simp]
 theorem affineEquivSemidirectProductMulEquiv_constVAdd (a : P) (v : V) :
     affineEquivSemidirectProductMulEquiv K a (constVAdd K P v) =
       SemidirectProduct.inl (Multiplicative.ofAdd v) :=
   SemidirectProduct.ext (by simp) (by simp [LinearEquiv.one_eq_refl])
 
-/-- The affine automorphism with linear part `e` fixing the base point `a` has coordinates
-`(0, e)`. -/
+/-- The affine automorphism with linear part {lean}`e` fixing the base point {lean}`a` has
+coordinates $`(0, e)`. -/
 @[simp]
 theorem affineEquivSemidirectProductMulEquiv_ofLinearEquiv (a : P) (e : V ≃ₗ[K] V) :
     affineEquivSemidirectProductMulEquiv K a (ofLinearEquiv e a a) = SemidirectProduct.inr e :=
   SemidirectProduct.ext (by simp) (by simp)
 
-/-- For a module `V` with base point `0`, a linear automorphism `e` has coordinates `(0, e)`. -/
+/-- For a module {lean}`V` with base point $`0`, a linear automorphism {lean}`e` has coordinates
+$`(0, e)`. -/
 @[simp]
 theorem affineEquivSemidirectProductMulEquiv_zero_toAffineEquiv {V : Type*} [AddCommGroup V]
     [Module K V] (e : V ≃ₗ[K] V) :
@@ -134,10 +145,11 @@ theorem affineEquivSemidirectProductMulEquiv_zero_toAffineEquiv {V : Type*} [Add
   rw [← ofLinearEquiv_zero_zero, affineEquivSemidirectProductMulEquiv_ofLinearEquiv]
 
 open scoped SemidirectProduct.AffineAction in
-/-- The isomorphism `TauCeti.affineEquivSemidirectProductMulEquiv K a` carries the action of
-`P ≃ᵃ[K] P` on `P` by evaluation to the action of the semidirect product on its normal factor
-`Multiplicative V` (the scoped instance of `SemidirectProduct.AffineAction`), read through the
-bijection `v ↦ v +ᵥ a` from `V` to `P`. -/
+/-- The isomorphism {lean}`TauCeti.affineEquivSemidirectProductMulEquiv K a` carries the action of
+{lean}`P ≃ᵃ[K] P` on {lean}`P` by evaluation to the action of the semidirect product on its normal
+factor {lean}`Multiplicative V` (the scoped instance
+{name}`SemidirectProduct.AffineAction.instSMul`), read through the bijection
+$`v \mapsto v +_{\mathrm{v}} a` from {lean}`V` to {lean}`P`. -/
 theorem toAdd_affineEquivSemidirectProductMulEquiv_smul_vadd (a : P) (g : P ≃ᵃ[K] P)
     (x : Multiplicative V) :
     (affineEquivSemidirectProductMulEquiv K a g • x).toAdd +ᵥ a = g • (x.toAdd +ᵥ a) := by
@@ -146,9 +158,9 @@ theorem toAdd_affineEquivSemidirectProductMulEquiv_smul_vadd (a : P) (g : P ≃�
   simp [-toAdd_vadd, SemidirectProduct.smul_def, add_comm (g a -ᵥ a), add_vadd]
 
 variable (K P) in
-/-- The group of affine automorphisms of an affine space `P` over `V` has
-`Nat.card V * Nat.card (V ≃ₗ[K] V)` elements. No finiteness is assumed: if `V` is infinite both
-sides are `0`. -/
+/-- The group of affine automorphisms of an affine space {lean}`P` over {lean}`V` has
+{lean}`Nat.card V * Nat.card (V ≃ₗ[K] V)` elements. No finiteness is assumed: if {lean}`V` is
+infinite both sides are $`0`. -/
 theorem natCard_affineEquiv : Nat.card (P ≃ᵃ[K] P) = Nat.card V * Nat.card (V ≃ₗ[K] V) := by
   obtain ⟨a⟩ := AddTorsor.nonempty (G := V) (P := P)
   rw [Nat.card_congr (affineEquivSemidirectProductMulEquiv K a).toEquiv, SemidirectProduct.card,

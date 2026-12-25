@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 public import TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup
 
+set_option doc.verso true
+
 /-!
 # Pointwise stabilizers and orthogonal complements
 
@@ -22,7 +24,7 @@ namespace LinearMap.BilinForm
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   (B : LinearMap.BilinForm R M) {W : Submodule R M} {g : B.isometryGroup} {x : M}
 
-/-- An isometry fixing `W` pointwise preserves its orthogonal complement. -/
+/-- An isometry fixing {lean}`W` pointwise preserves its orthogonal complement. -/
 theorem apply_mem_orthogonal_of_mem_fixingSubgroup
     (hg : g ∈ fixingSubgroup B.isometryGroup (W : Set M)) (hx : x ∈ B.orthogonal W) :
     (g : M ≃ₗ[R] M) x ∈ B.orthogonal W := by
@@ -31,8 +33,8 @@ theorem apply_mem_orthogonal_of_mem_fixingSubgroup
   rw [← hgy, LinearMap.isometryGroup_map_app]
   exact mem_orthogonal_iff.mp hx y hy
 
-/-- If `W` and its orthogonal complement span the ambient module of a reflexive,
-right-separating form, fixing the complement pointwise preserves `W`. -/
+/-- If {lean}`W` and its orthogonal complement span the ambient module of a reflexive,
+right-separating form, fixing the complement pointwise preserves {lean}`W`. -/
 theorem apply_mem_of_mem_fixingSubgroup_orthogonal_of_sup_eq_top
     (hB : B.IsRefl) (hsep : B.SeparatingRight) (hW : W ⊔ B.orthogonal W = ⊤)
     (hg : g ∈ fixingSubgroup B.isometryGroup (B.orthogonal W : Set M)) (hx : x ∈ W) :

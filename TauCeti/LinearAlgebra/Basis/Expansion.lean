@@ -7,18 +7,22 @@ module
 
 public import Mathlib.LinearAlgebra.Basis.Defs
 import TauCeti.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expanding a vector in a basis over a finite set of indices
 
-A vector `x` is the sum of `b.coord l x • b l` over any finite set `T` of indices containing the
-support of its coordinates in the basis `b`. Mathlib's `Module.Basis.sum_repr` is the case of a
-finite index type and `T = univ`.
+A vector $`x` is the sum of $`\operatorname{coord}_b(l, x) \cdot b(l)` over any finite set $`T` of
+indices containing the support of its coordinates in the basis $`b`. Mathlib's
+{name}`Module.Basis.sum_repr` is the case of a finite index type and $`T = \operatorname{univ}`.
 
 ## Main results
 
-* `Module.Basis.sum_coord_smul_of_support_subset`: `∑ l ∈ T, b.coord l x • b l = x` when the
-  coordinates of `x` vanish outside `T`.
+* {forward}`Module.Basis.sum_coord_smul_of_support_subset`:
+  $`\sum_{l \in T} \operatorname{coord}_b(l, x) \cdot b(l) = x` when the coordinates of $`x` vanish
+  outside $`T`.
 -/
 
 public section

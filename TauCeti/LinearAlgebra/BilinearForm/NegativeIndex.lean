@@ -11,47 +11,51 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 public import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.Algebra.Module.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative index of a bilinear form
 
-The negative index is the supremum, in `ℕ∞`, of the dimensions of finite-dimensional subspaces
-on which the diagonal of a bilinear form over a linearly ordered field is strictly negative
-away from zero. This definition also applies to infinite-dimensional spaces. Restricting the
-admissible vectors to a submodule gives `LinearMap.BilinForm.negativeIndexOn`. In finite dimension
-the index agrees with the negative index of inertia of the associated quadratic form.
+The negative index is the supremum, in {lean}`ℕ∞`, of the dimensions of finite-dimensional subspaces
+on which the diagonal of a bilinear form over a linearly ordered field is strictly negative away
+from zero. This definition also applies to infinite-dimensional spaces. Restricting the admissible
+vectors to a submodule gives {forward}`LinearMap.BilinForm.negativeIndexOn`. In finite dimension the
+index agrees with the negative index of inertia of the associated quadratic form.
 
 The index is monotone in the admissible submodule and commutes with directed unions. These
 facts give the algebraic part of defining the Morse index by compactly supported variations and
 computing it along an exhaustion.
 
-The index is unchanged by positive scaling of the form and by linear isomorphisms, and pulling
-the form back along a linear map computes the index on the image; so it is monotone under
-inclusion of test spaces. If `C` is orthogonal to `A` on both sides and the form is
-nonnegative on `C`, the index on `A ⊔ C` is the index on `A`
-(`LinearMap.BilinForm.negativeIndexOn_sup_eq_left`). This is the algebraic step of the finite
-reduction in the proof of the Morse index theorem: the index form on fields along a geodesic
+The index is unchanged by positive scaling of the form and by linear isomorphisms, and pulling the
+form back along a linear map computes the index on the image; so it is monotone under inclusion of
+test spaces. If $`C` is orthogonal to $`A` on both sides and the form is nonnegative on $`C`, the
+index on $`A \sqcup C` is the index on $`A`
+({forward}`LinearMap.BilinForm.negativeIndexOn_sup_eq_left`). This is the algebraic step of the
+finite reduction in the proof of the Morse index theorem: the index form on fields along a geodesic
 vanishing at its ends splits into broken Jacobi fields, a finite-dimensional space, and fields
-vanishing at the break points, on which the form is positive. The companion statement for
-nullity is `LinearMap.BilinForm.finrank_ker_restrict_sup`.
+vanishing at the break points, on which the form is positive. The companion statement for nullity is
+{name (scope := "TauCeti.LinearAlgebra.BilinearForm.Orthogonal")}`LinearMap.BilinForm.finrank_ker_restrict_sup`.
 
 ## Main definitions and results
 
-* `LinearMap.BilinForm.negativeIndexOn` and `LinearMap.BilinForm.negativeIndex`: the negative
-  index on an admissible submodule and on the whole space.
-* `LinearMap.BilinForm.negativeIndex_eq_sigNeg` and
-  `LinearMap.BilinForm.negativeIndexOn_eq_sigNeg_restrict`: in finite dimension the index is the
-  negative index of inertia.
-* `LinearMap.BilinForm.negativeIndexOn_comp`,
-  `LinearMap.BilinForm.negativeIndex_congr`, `LinearMap.BilinForm.negativeIndex_restrict` and
-  `LinearMap.BilinForm.negativeIndexOn_smul_of_pos`: transport along linear maps and
+* {forward}`LinearMap.BilinForm.negativeIndexOn` and {forward}`LinearMap.BilinForm.negativeIndex`:
+  the negative index on an admissible submodule and on the whole space.
+* {forward}`LinearMap.BilinForm.negativeIndex_eq_sigNeg` and
+  {forward}`LinearMap.BilinForm.negativeIndexOn_eq_sigNeg_restrict`: in finite dimension the index
+  is the negative index of inertia.
+* {forward}`LinearMap.BilinForm.negativeIndexOn_comp`,
+  {forward}`LinearMap.BilinForm.negativeIndex_congr`,
+  {forward}`LinearMap.BilinForm.negativeIndex_restrict` and
+  {forward}`LinearMap.BilinForm.negativeIndexOn_smul_of_pos`: transport along linear maps and
   isomorphisms, restriction and positive scaling.
-* `LinearMap.BilinForm.negativeIndexOn_sup_eq_left`: the index on an orthogonal sum with a
+* {forward}`LinearMap.BilinForm.negativeIndexOn_sup_eq_left`: the index on an orthogonal sum with a
   nonnegative summand.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press (1963),
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press (1963),
   §15.
 -/
 
@@ -330,8 +334,9 @@ section Splitting
 
 variable {A C : Submodule 𝕜 V}
 
-/-- **Index reduction.** If `C` is orthogonal to `A` on both sides and the form is nonnegative on
-`C`, then the negative index on `A ⊔ C` is the negative index on `A`. -/
+/-- *Index reduction.* If {lean}`C` is orthogonal to {lean}`A` on both sides and the form is
+nonnegative on {lean}`C`, then the negative index on $`A \sqcup C` is the negative index on
+{lean}`A`. -/
 theorem negativeIndexOn_sup_eq_left (hAC : ∀ a ∈ A, ∀ c ∈ C, B a c = 0)
     (hCA : ∀ c ∈ C, ∀ a ∈ A, B c a = 0) (hC : ∀ c ∈ C, 0 ≤ B c c) :
     B.negativeIndexOn (A ⊔ C) = B.negativeIndexOn A := by

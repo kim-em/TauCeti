@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.Centroid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Displacements to the centroid of a finite family
 
-For a nonempty finite family of points `p i`, `i ∈ s`, in an affine space over a division ring of
-characteristic zero, the vector from any point `q` to the centroid `s.centroid k p` is the average
-of the vectors from `q` to the points `p i`. This is the `Finset` analogue of Mathlib's
-`Affine.Simplex.centroid_vsub_eq`.
+For a nonempty finite family of points $`p(i)`, $`i \in s`, in an affine space over a division ring
+of characteristic zero, the vector from any point $`q` to the centroid {name}`Finset.centroid`
+$`s.\operatorname{centroid}(k, p)` of $`s` over $`k` weighted by $`p` is the average of the vectors
+from $`q` to the points $`p(i)`. This is the {name}`Finset` analogue of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.AffineSpace.Simplex.Centroid")}`Affine.Simplex.centroid_vsub_eq`.
 
 ## Main results
 
-* `Finset.centroid_vsub_eq_smul_sum_vsub`: the vector from a point to the centroid is the average
-  of the vectors from that point to the members of the family.
+* {forward}`Finset.centroid_vsub_eq_smul_sum_vsub`: the vector from a point to the centroid is the
+  average of the vectors from that point to the members of the family.
 -/
 
 public section

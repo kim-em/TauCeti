@@ -8,11 +8,14 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import TauCeti.LinearAlgebra.BilinearForm.Isotropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arnold charts for Lagrangians
 
-Given a symplectic basis with pairs `(e i, f i)`, the coordinate Lagrangians are the spans
+Given a symplectic basis with pairs $`(e_i, f_i)`, the coordinate Lagrangians are the spans
 of families choosing one vector from each pair. Every Lagrangian is transverse to one of
 them. More generally, over a commutative ring without zero divisors, suppose the first
 family is isotropic and the cross-pairing is diagonal with nonzero diagonal entries.
@@ -21,16 +24,16 @@ images in the quotient are independent.
 
 ## Main results
 
-* `LinearMap.BilinForm.exists_linearIndependent_mkQ_piecewise` gives independent choices
+* {forward}`LinearMap.BilinForm.exists_linearIndependent_mkQ_piecewise` gives independent choices
   modulo an isotropic subspace.
-* `LinearMap.BilinForm.span_piecewise_eq_orthogonal_of_toMatrix_eq_J` shows that each
+* {forward}`LinearMap.BilinForm.span_piecewise_eq_orthogonal_of_toMatrix_eq_J` shows that each
   coordinate choice spans a Lagrangian.
-* `LinearMap.BilinForm.exists_isCompl_span_piecewise_of_toMatrix_eq_J` provides a coordinate
-  complement to a given Lagrangian.
+* {forward}`LinearMap.BilinForm.exists_isCompl_span_piecewise_of_toMatrix_eq_J` provides a
+  coordinate complement to a given Lagrangian.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Chapter 8,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Chapter 8,
   theorem following Figure 175, for transversality to a coordinate Lagrangian over the reals.
   The proof over fields is original.
 -/
@@ -157,7 +160,7 @@ theorem span_piecewise_eq_orthogonal_of_toMatrix_eq_J
 variable [Fintype ι] [DecidableEq ι] {b : Basis (ι ⊕ ι) K V}
 
 open Classical in
-/-- **Arnold chart cover.** Every Lagrangian admits a coordinate Lagrangian complement in
+/-- *Arnold chart cover.* Every Lagrangian admits a coordinate Lagrangian complement in
 any given symplectic basis. This holds over arbitrary fields, including characteristic two. -/
 theorem exists_isCompl_span_piecewise_of_toMatrix_eq_J
     (hb : B.toMatrix b = Matrix.J ι K) (hW : W = B.orthogonal W) :

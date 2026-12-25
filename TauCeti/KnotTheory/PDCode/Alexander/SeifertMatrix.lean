@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.PDCode.Alexander.Reduced
 public import TauCeti.KnotTheory.SeifertMatrix.FittingIdeal
 
+set_option doc.verso true
+
 /-!
 # Comparing diagram and Seifert Alexander ideals
 

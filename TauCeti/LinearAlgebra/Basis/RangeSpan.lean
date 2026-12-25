@@ -8,15 +8,17 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.RingTheory.IsTensorProduct
 
+set_option doc.verso true
+
 /-!
 # Spans of families in the span of a basis
 
-Over a coefficient algebra `A` of the scalars, the `A`-span of a family lies in the `A`-span of a
-basis `b` exactly when every coordinate of the family in `b` lies in the image of `A`; in
-particular, a linear endomorphism maps the `A`-span of `b` into itself exactly when its matrix in
-`b` has entries in the image of `A`.
+Over a coefficient algebra $`A` of the scalars, the $`A`-span of a family lies in the $`A`-span of a
+basis $`b` exactly when every coordinate of the family in $`b` lies in the image of $`A`; in
+particular, a linear endomorphism maps the $`A`-span of $`b` into itself exactly when its matrix in
+$`b` has entries in the image of $`A`.
 
-Extending scalars from the `A`-span of `b` recovers the original module, even when `A → S`
+Extending scalars from the $`A`-span of $`b` recovers the original module, even when $`A \to S`
 is not injective.
 -/
 
@@ -81,9 +83,9 @@ theorem mem_span_range_iff_forall_repr_mem
     rw [← ha, algebraMap_smul]
     exact Submodule.smul_mem _ a (Submodule.subset_span ⟨i, rfl⟩)
 
-/-- The `A`-span of a family `v` lies in the `A`-span of a basis `b` exactly when every
-coordinate of `v` in `b`, that is every entry of the change-of-basis matrix from `b` to `v`, lies
-in the image of `A`. -/
+/-- The {lean}`A`-span of a family {lean}`v` lies in the {lean}`A`-span of a basis {lean}`b` exactly
+when every coordinate of {lean}`v` in {lean}`b`, that is every entry of the change-of-basis matrix
+from {lean}`b` to {lean}`v`, lies in the image of {lean}`A`. -/
 theorem span_range_le_span_range_iff_forall_toMatrix_mem
     {A S N ι ι' : Type*} [CommSemiring A] [CommSemiring S] [Algebra A S]
     [AddCommMonoid N] [Module S N] [Module A N] [IsScalarTower A S N]
@@ -94,8 +96,8 @@ theorem span_range_le_span_range_iff_forall_toMatrix_mem
     mem_span_range_iff_forall_repr_mem, toMatrix_apply]
   exact forall_comm
 
-/-- A linear endomorphism maps the `A`-span of a basis `b` into itself exactly when every entry of
-its matrix in `b` lies in the image of `A`. -/
+/-- A linear endomorphism maps the {lean}`A`-span of a basis {lean}`b` into itself exactly when
+every entry of its matrix in {lean}`b` lies in the image of {lean}`A`. -/
 theorem mapsTo_span_range_iff_forall_toMatrix_mem
     {A S N ι : Type*} [CommSemiring A] [CommSemiring S] [Algebra A S]
     [AddCommMonoid N] [Module S N] [Module A N] [IsScalarTower A S N]

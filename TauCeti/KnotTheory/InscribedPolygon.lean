@@ -9,38 +9,43 @@ public import TauCeti.Geometry.Manifold.Instances.Icc
 public import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 public import TauCeti.Geometry.Manifold.SmoothIsotopy.Basic
 public import TauCeti.Geometry.Polygon.Inscribed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inscribed polygons of a smooth knot
 
-A smooth embedding of the circle into a real normed space, read through `Circle.exp`, has simple
-inscribed polygons (`TauCeti.SmoothEmbedding.eventually_isSimple_inscribed`), and any two of them
-with enough vertices are combinatorially equivalent
-(`TauCeti.SmoothEmbedding.exists_combinatoriallyEquivalent_inscribed`). So a smooth knot determines
-a polygonal knot (`TauCeti.SimplePolygon`) up to combinatorial equivalence. The fine inscribed
-polygons are moreover ambient isotopic to the smooth knot, as in Crowell and Fox, Appendix I
-(`TauCeti.SmoothEmbedding.eventually_exists_ambientIsotopy_image_inscribed`): a smooth knot is tame.
-The polygonal knot only depends on the smooth knot up to smooth isotopy through embeddings
-(`TauCeti.SmoothEmbedding.exists_combinatoriallyEquivalent_inscribed_of_smoothIsotopic`): the
-isotopy, read through a smooth step in time, is a `C¹` isotopy of loops in the sense of
-`Polygon.exists_combinatoriallyEquivalent_inscribed_of_isotopy`. That it only depends on the smooth
-knot up to ambient isotopy is not proved here.
+A smooth embedding of the circle into a real normed space, read through {name}`Circle.exp`, has
+simple inscribed polygons ({forward}`TauCeti.SmoothEmbedding.eventually_isSimple_inscribed`), and
+any two of them with enough vertices are combinatorially equivalent
+({forward}`TauCeti.SmoothEmbedding.exists_combinatoriallyEquivalent_inscribed`). So a smooth knot
+determines a polygonal knot ({name}`TauCeti.SimplePolygon`) up to combinatorial equivalence. The
+fine inscribed polygons are moreover ambient isotopic to the smooth knot, as in Crowell and Fox,
+Appendix I ({forward}`TauCeti.SmoothEmbedding.eventually_exists_ambientIsotopy_image_inscribed`): a
+smooth knot is tame. The polygonal knot only depends on the smooth knot up to smooth isotopy through
+embeddings
+({forward}`TauCeti.SmoothEmbedding.exists_combinatoriallyEquivalent_inscribed_of_smoothIsotopic`):
+the isotopy, read through a smooth step in time, is a $`C^1` isotopy of loops in the sense of
+{name}`Polygon.exists_combinatoriallyEquivalent_inscribed_of_isotopy`. That it only depends on the
+smooth knot up to ambient isotopy is not proved here.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.eventually_isSimple_inscribed`: the inscribed polygons of a smooth
-  embedding of the circle into a real normed space are eventually simple.
-* `TauCeti.SmoothEmbedding.exists_combinatoriallyEquivalent_inscribed`: any two of them with enough
-  vertices are combinatorially equivalent.
-* `TauCeti.SmoothEmbedding.exists_combinatoriallyEquivalent_inscribed_of_smoothIsotopic`: so are
-  fine inscribed polygons of two smoothly isotopic smooth knots.
-* `TauCeti.SmoothEmbedding.eventually_exists_ambientIsotopy_image_inscribed`: an ambient isotopy of
-  the ambient space carries a smooth knot onto each of its inscribed polygons with enough vertices.
+* {forward}`TauCeti.SmoothEmbedding.eventually_isSimple_inscribed`: the inscribed polygons of a
+  smooth embedding of the circle into a real normed space are eventually simple.
+* {forward}`TauCeti.SmoothEmbedding.exists_combinatoriallyEquivalent_inscribed`: any two of them
+  with enough vertices are combinatorially equivalent.
+* {forward}`TauCeti.SmoothEmbedding.exists_combinatoriallyEquivalent_inscribed_of_smoothIsotopic`:
+  so are fine inscribed polygons of two smoothly isotopic smooth knots.
+* {forward}`TauCeti.SmoothEmbedding.eventually_exists_ambientIsotopy_image_inscribed`: an ambient
+  isotopy of the ambient space carries a smooth knot onto each of its inscribed polygons with enough
+  vertices.
 
 ## References
 
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, Springer GTM 57 (1977), Appendix I, for
-  inscribed polygons of a knot of class `C¹`.
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, Springer GTM 57 (1977), Appendix I, for
+  inscribed polygons of a knot of class $`C^1`.
 -/
 
 public section
@@ -52,8 +57,8 @@ namespace TauCeti.SmoothEmbedding
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ∞ω}
 
-/-- A `C^n` embedding `K : S¹ → E`, `n ≥ 1`, read through `Circle.exp`, is a `C¹` loop of period
-`2π`, injective modulo `2π`, with nowhere vanishing derivative. -/
+/-- A $`C^n` embedding $`K : S^1 \to E`, $`n \ge 1`, read through {name}`Circle.exp`, is a $`C^1`
+loop of period $`2\pi`, injective modulo $`2\pi`, with nowhere vanishing derivative. -/
 private theorem comp_circleExp (K : SmoothEmbedding (𝓡 1) 𝓘(ℝ, E) n Circle E) (hn : 1 ≤ n) :
     ContDiff ℝ 1 (K ∘ Circle.exp) ∧ Periodic (K ∘ Circle.exp) (2 * Real.pi) ∧
       (∀ s t, (K ∘ Circle.exp) s = (K ∘ Circle.exp) t → ∃ k : ℤ, s = t + k * (2 * Real.pi)) ∧
@@ -65,21 +70,23 @@ private theorem comp_circleExp (K : SmoothEmbedding (𝓡 1) 𝓘(ℝ, E) n Circ
     (deriv_comp_circleExp_ne_zero_and_range_mfderiv
       (K.isImmersion.mfderiv_injective hn0 _)).1⟩
 
-/-- **Inscribed polygons of a smooth knot are eventually simple.** For a `C^n` embedding
-`K : S¹ → E`, `n ≥ 1`, of the circle into a real normed space, read through `Circle.exp` as a loop
-of period `2π`, the polygon with vertices `K (exp (2πk / m))` is simple for all large `m`. For
-`E = ℝ³` these are polygonal knots (`TauCeti.SimplePolygon`) inscribed in the smooth knot `K`. -/
+/-- *Inscribed polygons of a smooth knot are eventually simple.* For a $`C^n` embedding
+$`K : S^1 \to E`, $`n \ge 1`, of the circle into a real normed space, read through
+{name}`Circle.exp` as a loop of period $`2\pi`, the polygon with vertices $`K(\exp(2\pi k / m))` is
+simple for all large $`m`. For $`E = \mathbb{R}^3` these are polygonal knots
+({name}`TauCeti.SimplePolygon`) inscribed in the smooth knot {lean}`K`. -/
 theorem eventually_isSimple_inscribed (K : SmoothEmbedding (𝓡 1) 𝓘(ℝ, E) n Circle E)
     (hn : 1 ≤ n) :
     ∀ᶠ m in atTop, (Polygon.inscribed (K ∘ Circle.exp) (2 * Real.pi) m).IsSimple ℝ :=
   have ⟨hγ, hper, hinj, hderiv⟩ := comp_circleExp K hn
   Polygon.eventually_isSimple_inscribed Real.two_pi_pos hγ hper hinj hderiv
 
-/-- **Fine inscribed polygons of a smooth knot are combinatorially equivalent.** For a `C^n`
-embedding `K : S¹ → E`, `n ≥ 1`, of the circle into a real normed space, read through `Circle.exp`
-as a loop of period `2π`, the simple polygons inscribed in `K` with `m` and with `m'` vertices are
-related by Δ-moves and subdivisions of edges for all large `m` and `m'`. So the smooth knot `K`
-determines its inscribed polygonal knot up to combinatorial equivalence. -/
+/-- *Fine inscribed polygons of a smooth knot are combinatorially equivalent.* For a $`C^n`
+embedding $`K : S^1 \to E`, $`n \ge 1`, of the circle into a real normed space, read through
+{name}`Circle.exp` as a loop of period $`2\pi`, the simple polygons inscribed in {lean}`K` with $`m`
+and with $`m'` vertices are related by Δ-moves and subdivisions of edges for all large $`m` and
+$`m'`. So the smooth knot {lean}`K` determines its inscribed polygonal knot up to combinatorial
+equivalence. -/
 theorem exists_combinatoriallyEquivalent_inscribed
     (K : SmoothEmbedding (𝓡 1) 𝓘(ℝ, E) n Circle E) (hn : 1 ≤ n) :
     ∃ N, ∀ m m' : ℕ, ∀ [NeZero m] [NeZero m'], N ≤ m → N ≤ m' →
@@ -89,12 +96,12 @@ theorem exists_combinatoriallyEquivalent_inscribed
   have ⟨hγ, hper, hinj, hderiv⟩ := comp_circleExp K hn
   Polygon.exists_combinatoriallyEquivalent_inscribed Real.two_pi_pos hγ hper hinj hderiv
 
-/-- **Fine inscribed polygons of smoothly isotopic knots are combinatorially equivalent.** Let
-`K₀, K₁ : S¹ → E` be `C^n` embeddings, `n ≥ 1`, of the circle into a real normed space, joined by
-a smooth isotopy through embeddings (`TauCeti.SmoothIsotopic`). Then for all large `m` and `m'` the
-simple polygons inscribed in `K₀` with `m` vertices and in `K₁` with `m'` vertices, read through
-`Circle.exp`, are related by Δ-moves and subdivisions of edges. So the polygonal knot inscribed in a
-smooth knot only depends on its smooth isotopy class. -/
+/-- *Fine inscribed polygons of smoothly isotopic knots are combinatorially equivalent.* Let
+$`K_0, K_1 : S^1 \to E` be $`C^n` embeddings, $`n \ge 1`, of the circle into a real normed space,
+joined by a smooth isotopy through embeddings ({name}`TauCeti.SmoothIsotopic`). Then for all large
+$`m` and $`m'` the simple polygons inscribed in {lean}`K₀` with $`m` vertices and in {lean}`K₁` with
+$`m'` vertices, read through {name}`Circle.exp`, are related by Δ-moves and subdivisions of edges.
+So the polygonal knot inscribed in a smooth knot only depends on its smooth isotopy class. -/
 theorem exists_combinatoriallyEquivalent_inscribed_of_smoothIsotopic
     {K₀ K₁ : SmoothEmbedding (𝓡 1) 𝓘(ℝ, E) n Circle E} (hn : 1 ≤ n)
     (h : SmoothIsotopic K₀.toContMDiffMap K₁.toContMDiffMap) :
@@ -128,10 +135,10 @@ theorem exists_combinatoriallyEquivalent_inscribed_of_smoothIsotopic
   rw [hΓ₀, hΓ₁] at hN
   exact ⟨N, hN⟩
 
-/-- **A smooth knot is ambient isotopic to its fine inscribed polygons.** For a `C^n` embedding
-`K : S¹ → E`, `n ≥ 1`, of the circle into a real normed space, read through `Circle.exp` as a loop
-of period `2π`, for all large `m` some ambient isotopy of `E` carries the image of `K` onto the
-polygon with vertices `K (exp (2πk / m))`. -/
+/-- *A smooth knot is ambient isotopic to its fine inscribed polygons.* For a $`C^n` embedding
+$`K : S^1 \to E`, $`n \ge 1`, of the circle into a real normed space, read through
+{name}`Circle.exp` as a loop of period $`2\pi`, for all large $`m` some ambient isotopy of {lean}`E`
+carries the image of {lean}`K` onto the polygon with vertices $`K(\exp(2\pi k / m))`. -/
 theorem eventually_exists_ambientIsotopy_image_inscribed
     (K : SmoothEmbedding (𝓡 1) 𝓘(ℝ, E) n Circle E) (hn : 1 ≤ n) :
     ∀ᶠ m in atTop, ∃ Φ : AmbientIsotopy E,

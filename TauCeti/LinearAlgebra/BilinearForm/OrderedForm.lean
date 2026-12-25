@@ -11,50 +11,54 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.LinearAlgebra.BilinearMap.Multilinear
 import TauCeti.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered bilinear forms for finite sequences of vectors
 
-Given a finite linearly ordered sequence `v : ι → N` of vectors in an `R`-module `N` equipped
-with a bilinear form `ω`, the *ordered form* on `ι → R` is the bilinear form associated to the
-upper-triangular matrix whose `(i, l)` entry is `ω (v i) (v l)` for `i < l`, `1` on the diagonal
-`i = l`, and `0` for `i > l`.
+Given a finite linearly ordered sequence $`v : \iota \to N` of vectors in an $`R`-module $`N`
+equipped with a bilinear form $`\omega`, the _ordered form_ on $`\iota \to R` is the bilinear form
+associated to the upper-triangular matrix whose $`(i, l)` entry is $`\omega(v(i), v(l))` for
+$`i < l`, $`1` on the diagonal $`i = l`, and $`0` for $`i > l`.
 
-When `ω` is alternating, the skew-symmetrization
-`ω.orderedForm v x y - ω.orderedForm v y x` equals `ω (V x) (V y)`, where
-`V = Fintype.linearCombination R v` sends `x` to `∑ i, x i • v i`. In particular,
-`ω.orderedForm v` restricts to a symmetric bilinear form on `ker V` and is reversed with `ω`
-negated under order reversal.
+When $`\omega` is alternating, the skew-symmetrization
+$`\operatorname{orderedForm}(\omega, v)(x, y) - \operatorname{orderedForm}(\omega, v)(y, x)` equals
+$`\omega(V(x), V(y))`, where $`V` = {name}`Fintype.linearCombination` applied to $`R` and $`v` sends
+$`x` to $`\sum_i x(i) \bullet v(i)`. In particular, the ordered form
+{forward}`LinearMap.BilinForm.orderedForm` of $`\omega` and $`v` restricts to a symmetric bilinear
+form on $`\ker V` and is reversed with $`\omega` negated under order reversal.
 
-For any bilinear form, cyclic rotations (`finRotate`) preserve the ordered form on `ker V`.
-For any bilinear form, reindexing preserves the ordered form when it preserves the relative
-order of pairs with nonzero pairing. If `ω` is alternating and `v` factors monotonically through a
-sequence `u : κ → N`,
-`ω.orderedForm (u ∘ j) x y` equals the diagonal pairing `∑ i, x i * y i` plus the
-upper-triangular pairing over `a < c` in `κ` of the block sums of `x` and `y` against
-`ω (u a) (u c)`.
+For any bilinear form, cyclic rotations ({name}`finRotate`) preserve the ordered form on $`\ker V`.
+For any bilinear form, reindexing preserves the ordered form when it preserves the relative order of
+pairs with nonzero pairing. If $`\omega` is alternating and $`v` factors monotonically through a
+sequence $`u : \kappa \to N`, $`\operatorname{orderedForm}(\omega, u \circ j)(x, y)` equals the
+diagonal pairing $`\sum_i x(i) y(i)` plus the upper-triangular pairing over $`a < c` in $`\kappa` of
+the block sums of $`x` and $`y` against $`\omega(u(a), u(c))`.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.orderedFormMatrix`: the matrix of the ordered form.
-* `LinearMap.BilinForm.orderedForm`: the ordered bilinear form on `ι → R`.
+* {forward}`LinearMap.BilinForm.orderedFormMatrix`: the matrix of the ordered form.
+* {forward}`LinearMap.BilinForm.orderedForm`: the ordered bilinear form on $`\iota \to R`.
 
 ## Main results
 
-* `LinearMap.BilinForm.orderedForm_sub_swap`:
-  `ω.orderedForm v x y - ω.orderedForm v y x = ω (V x) (V y)`.
-* `LinearMap.BilinForm.isSymm_orderedForm_restrict_ker`: `ω.orderedForm v` is symmetric on
-  `ker V`.
-* `LinearMap.BilinForm.orderedForm_comp_equiv`, `LinearMap.BilinForm.orderedForm_comp_orderIso`,
-  `LinearMap.BilinForm.orderedForm_comp_rev`, and
-  `LinearMap.BilinForm.orderedForm_comp_finRotate_pow_of_mem_ker`: behaviour under reindexing,
-  order isomorphisms, reversal, and cyclic rotations.
-* `LinearMap.BilinForm.orderedForm_comp_monotone`: diagonal plus upper-triangular block-sum
-  formula for monotone factorizations with alternating `ω`.
+* {forward}`LinearMap.BilinForm.orderedForm_sub_swap`:
+  $`\operatorname{orderedForm}(\omega, v)(x, y) - \operatorname{orderedForm}(\omega, v)(y, x) = \omega(V(x), V(y))`.
+* {forward}`LinearMap.BilinForm.isSymm_orderedForm_restrict_ker`: the ordered form
+  {forward}`LinearMap.BilinForm.orderedForm` of $`\omega` and $`v` is symmetric on $`\ker V`.
+* {forward}`LinearMap.BilinForm.orderedForm_comp_equiv`,
+  {forward}`LinearMap.BilinForm.orderedForm_comp_orderIso`,
+  {forward}`LinearMap.BilinForm.orderedForm_comp_rev`, and
+  {forward}`LinearMap.BilinForm.orderedForm_comp_finRotate_pow_of_mem_ker`: behaviour under
+  reindexing, order isomorphisms, reversal, and cyclic rotations.
+* {forward}`LinearMap.BilinForm.orderedForm_comp_monotone`: diagonal plus upper-triangular block-sum
+  formula for monotone factorizations with alternating $`\omega`.
 
 ## References
 
-* Y. Mizuno, *q-Painlevé equations on cluster Poisson varieties via toric geometry*, Selecta Math.
+* Y. Mizuno, _q-Painlevé equations on cluster Poisson varieties via toric geometry_, Selecta Math.
   (N.S.) 30 (2024), article 19, Proposition 3.8.
 -/
 
@@ -69,8 +73,8 @@ section Basic
 variable {R N ι : Type*} [CommSemiring R] [AddCommMonoid N] [Module R N]
   [Fintype ι] [LinearOrder ι]
 
-/-- The matrix representing the ordered form attached to a sequence `v : ι → N` and bilinear form
-`ω`: `ω (v i) (v l)` for `i < l`, `1` for `i = l`, and `0` for `i > l`. -/
+/-- The matrix representing the ordered form attached to a sequence $`v : \iota \to N` and bilinear
+form {lean}`ω`: $`\omega(v(i), v(l))` for $`i < l`, $`1` for $`i = l`, and $`0` for $`i > l`. -/
 def orderedFormMatrix (ω : LinearMap.BilinForm R N) (v : ι → N) : Matrix ι ι R :=
   Matrix.of fun i l ↦ if i < l then ω (v i) (v l) else if i = l then 1 else 0
 
@@ -97,7 +101,7 @@ theorem orderedFormMatrix_apply_of_gt (ω : LinearMap.BilinForm R N) (v : ι →
     (h : l < i) : ω.orderedFormMatrix v i l = 0 := by
   simp [orderedFormMatrix_apply, not_lt_of_gt h, ne_of_gt h]
 
-/-- The ordered bilinear form on `ι → R` attached to `v : ι → N` and `ω`. -/
+/-- The ordered bilinear form on $`\iota \to R` attached to $`v : \iota \to N` and {lean}`ω`. -/
 def orderedForm (ω : LinearMap.BilinForm R N) (v : ι → N) : LinearMap.BilinForm R (ι → R) :=
   (ω.orderedFormMatrix v).toBilin'
 
@@ -112,7 +116,7 @@ theorem toMatrix'_orderedForm (ω : LinearMap.BilinForm R N) (v : ι → N) :
   BilinForm.toMatrix'_toBilin' _
 
 /-- Explicit sum formula for the ordered bilinear form: the diagonal dot product plus the upper
-triangular `ω`-weighted sum. -/
+triangular {lean}`ω`-weighted sum. -/
 theorem orderedForm_apply (ω : LinearMap.BilinForm R N) (v : ι → N) (x y : ι → R) :
     ω.orderedForm v x y = (∑ i, x i * y i) +
       ∑ i, ∑ l ∈ Finset.univ.filter (i < ·), x i * y l * ω (v i) (v l) := by
@@ -160,18 +164,18 @@ section SkewSymmetrization
 variable {R N ι : Type*} [CommRing R] [AddCommGroup N] [Module R N]
   [Fintype ι] [LinearOrder ι]
 
-/-- Adding the ordered forms of `ω` and `-ω` cancels the upper-triangular terms and gives
-twice the standard diagonal pairing. -/
+/-- Adding the ordered forms of {lean}`ω` and $`-\omega` cancels the upper-triangular terms and
+gives twice the standard diagonal pairing. -/
 theorem orderedForm_add_neg (ω : LinearMap.BilinForm R N) (v : ι → N) (x y : ι → R) :
     ω.orderedForm v x y + (-ω).orderedForm v x y = 2 * ∑ i, x i * y i := by
   simp only [orderedForm_apply, LinearMap.neg_apply, mul_neg, Finset.sum_neg_distrib]
   ring
 
-/-! ### Skew-symmetrization and symmetry on `ker V` -/
+/-! ### Skew-symmetrization and symmetry on $`\ker V` -/
 
 omit [Fintype ι] in
 /-- Subtracting the transpose from the ordered-form matrix gives the Gram matrix of alternating
-`ω` on `v`. -/
+{lean}`ω` on {lean}`v`. -/
 theorem orderedFormMatrix_sub_transpose {ω : LinearMap.BilinForm R N} (hω : ω.IsAlt)
     (v : ι → N) :
     ω.orderedFormMatrix v - (ω.orderedFormMatrix v)ᵀ = BilinForm.toMatrixAux v ω := by
@@ -182,8 +186,8 @@ theorem orderedFormMatrix_sub_transpose {ω : LinearMap.BilinForm R N} (hω : ω
   · simp [hω.self_eq_zero]
   · simp [h, not_lt_of_gt h, ne_of_gt h, hω.neg_eq]
 
-/-- For alternating `ω`, the ordered form minus its flip is the pullback of `ω` along
-`Fintype.linearCombination R v` in both arguments. -/
+/-- For alternating {lean}`ω`, the ordered form minus its flip is the pullback of {lean}`ω` along
+{lean}`Fintype.linearCombination R v` in both arguments. -/
 theorem orderedForm_sub_flip {ω : LinearMap.BilinForm R N} (hω : ω.IsAlt) (v : ι → N) :
     ω.orderedForm v - (ω.orderedForm v).flip =
       ω.comp (Fintype.linearCombination R v) (Fintype.linearCombination R v) :=
@@ -194,22 +198,24 @@ theorem orderedForm_sub_flip {ω : LinearMap.BilinForm R N} (hω : ω.IsAlt) (v 
       orderedForm_single, orderedFormMatrix_apply] using
       congrArg (fun M : Matrix ι ι R ↦ M i j) (orderedFormMatrix_sub_transpose hω v)
 
-/-- For alternating `ω`, the difference `ω.orderedForm v x y - ω.orderedForm v y x` equals
-`ω` evaluated on the linear combinations `V x` and `V y`. -/
+/-- For alternating {lean}`ω`, the difference {lean}`ω.orderedForm v x y - ω.orderedForm v y x`
+equals {lean}`ω` evaluated on the linear combinations $`V(x)` =
+{lean}`Fintype.linearCombination R v x` and $`V(y)` = {lean}`Fintype.linearCombination R v y`. -/
 theorem orderedForm_sub_swap {ω : LinearMap.BilinForm R N} (hω : ω.IsAlt) (v : ι → N)
     (x y : ι → R) :
     ω.orderedForm v x y - ω.orderedForm v y x =
       ω (Fintype.linearCombination R v x) (Fintype.linearCombination R v y) := by
   exact congrArg (fun B : LinearMap.BilinForm R (ι → R) ↦ B x y) (orderedForm_sub_flip hω v)
 
-/-- If `x` lies in `ker V`, then `ω.orderedForm v x y = ω.orderedForm v y x` for every `y`. -/
+/-- If {lean}`x` lies in $`\ker V`, then {lean}`ω.orderedForm v x y = ω.orderedForm v y x` for every
+{lean}`y`. -/
 theorem orderedForm_comm_of_mem_ker_left {ω : LinearMap.BilinForm R N} (hω : ω.IsAlt) (v : ι → N)
     {x : ι → R} (hx : x ∈ LinearMap.ker (Fintype.linearCombination R v)) (y : ι → R) :
     ω.orderedForm v x y = ω.orderedForm v y x := by
   rw [← sub_eq_zero, orderedForm_sub_swap hω v x y, LinearMap.mem_ker.mp hx, map_zero,
     LinearMap.zero_apply]
 
-/-- Restricted to `ker V`, the ordered form is symmetric. -/
+/-- Restricted to $`\ker V`, the ordered form is symmetric. -/
 theorem isSymm_orderedForm_restrict_ker {ω : LinearMap.BilinForm R N} (hω : ω.IsAlt)
     (v : ι → N) :
     ((ω.orderedForm v).restrict (LinearMap.ker (Fintype.linearCombination R v))).IsSymm :=
@@ -223,8 +229,8 @@ section Reindex
 
 variable {R N : Type*} [CommSemiring R] [AddCommMonoid N] [Module R N]
 
-/-- Reindexing `v` along an equivalence `e` preserves `orderedForm` whenever `e` preserves the
-relative order of pairs with nonzero `ω`-pairing. -/
+/-- Reindexing {lean}`v` along an equivalence {lean}`e` preserves {name}`orderedForm` whenever
+{lean}`e` preserves the relative order of pairs with nonzero {lean}`ω`-pairing. -/
 theorem orderedForm_comp_equiv {ι κ : Type*} [Fintype ι] [Fintype κ]
     [LinearOrder ι] [LinearOrder κ] (ω : LinearMap.BilinForm R N) (v : ι → N) (e : κ ≃ ι)
     (he : ∀ i l, ω (v (e i)) (v (e l)) ≠ 0 → (i < l ↔ e i < e l)) (x y : ι → R) :
@@ -238,7 +244,7 @@ theorem orderedForm_comp_equiv {ι κ : Type*} [Fintype ι] [Fintype κ]
     · simp [h]
     · simp only [he i l h]
 
-/-- Reindexing along an order isomorphism preserves `orderedForm`. -/
+/-- Reindexing along an order isomorphism preserves {name}`orderedForm`. -/
 theorem orderedForm_comp_orderIso {ι κ : Type*} [Fintype ι] [Fintype κ]
     [LinearOrder ι] [LinearOrder κ] (ω : LinearMap.BilinForm R N) (v : ι → N) (e : κ ≃o ι)
     (x y : ι → R) :
@@ -272,8 +278,8 @@ section Rotation
 
 variable {R N : Type*} [CommRing R] [AddCommGroup N] [Module R N]
 
-/-- Reversing the order on `Fin m` negates alternating `ω` and swaps `x` and `y` in
-`orderedForm`. -/
+/-- Reversing the order on {lean}`Fin m` negates alternating {lean}`ω` and swaps {lean}`x` and
+{lean}`y` in {name}`orderedForm`. -/
 theorem orderedForm_comp_rev {ω : LinearMap.BilinForm R N} (hω : ω.IsAlt) {m : ℕ}
     (v : Fin m → N) (x y : Fin m → R) :
     ω.orderedForm (v ∘ Fin.rev) (x ∘ Fin.rev) (y ∘ Fin.rev) = (-ω).orderedForm v y x := by
@@ -330,8 +336,8 @@ private theorem sum_succ_eq_neg_of_mem_ker {n : ℕ} {v : Fin (n + 1) → N}
   rw [Fintype.linearCombination_apply, Fin.sum_univ_succ] at h
   exact eq_neg_of_add_eq_zero_right h
 
-/-- Cyclic rotation by one step (`finRotate m`) preserves `orderedForm` on `ker V`, without
-even requiring `ω` to be alternating. -/
+/-- Cyclic rotation by one step ({lean}`finRotate m`) preserves {name}`orderedForm` on $`\ker V`,
+without even requiring {lean}`ω` to be alternating. -/
 theorem orderedForm_comp_finRotate_of_mem_ker {m : ℕ} (ω : LinearMap.BilinForm R N)
     (v : Fin m → N) {x y : Fin m → R}
     (hx : x ∈ LinearMap.ker (Fintype.linearCombination R v))
@@ -350,7 +356,7 @@ theorem orderedForm_comp_finRotate_of_mem_ker {m : ℕ} (ω : LinearMap.BilinFor
       rw [sum_upper_finRotate_succ ω v x y hker_x, sum_upper_succ ω v x y hker_y]
       simp [map_neg, add_comm]
 
-/-- Iterated cyclic rotations preserve `orderedForm` on `ker V`. -/
+/-- Iterated cyclic rotations preserve {name}`orderedForm` on $`\ker V`. -/
 theorem orderedForm_comp_finRotate_pow_of_mem_ker {m : ℕ} (ω : LinearMap.BilinForm R N)
     (v : Fin m → N) (k : ℕ) {x y : Fin m → R}
     (hx : x ∈ LinearMap.ker (Fintype.linearCombination R v))
@@ -376,8 +382,8 @@ section Monotone
 
 variable {R N : Type*} [CommSemiring R] [AddCommMonoid N] [Module R N]
 
-/-- If `ω` is alternating and `j` is monotone, `ω.orderedForm (u ∘ j) x y` is the diagonal
-pairing plus the upper-triangular pairing of block sums over `κ`. -/
+/-- If {lean}`ω` is alternating and {lean}`j` is monotone, {lean}`ω.orderedForm (u ∘ j) x y` is the
+diagonal pairing plus the upper-triangular pairing of block sums over {lean}`κ`. -/
 theorem orderedForm_comp_monotone {ι κ : Type*} [Fintype ι] [Fintype κ]
     [LinearOrder ι] [LinearOrder κ] {ω : LinearMap.BilinForm R N} (hω : ω.IsAlt)
     {j : ι → κ} (hj : Monotone j) (u : κ → N) (x y : ι → R) :

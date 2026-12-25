@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Adjacent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adequate diagrams
 
-A diagram is *A-adequate* if, in its all-A smoothing, the two arcs left at each crossing lie on
-two different circles; it is *B-adequate* if the same holds in its all-B smoothing. In the native
-convention the all-A state is the constant state `true` and the all-B state the constant state
-`false`. Changing the smoothing of one crossing `c` either merges the circles through `c` or
-splits the circle through `c`, so adequacy says that every edge of the cube of resolutions leaving
+A diagram is _A-adequate_ if, in its all-A smoothing, the two arcs left at each crossing lie on
+two different circles; it is _B-adequate_ if the same holds in its all-B smoothing. In the native
+convention the all-A state is the constant state {name}`true` and the all-B state the constant state
+{name}`false`. Changing the smoothing of one crossing $`c` either merges the circles through $`c` or
+splits the circle through $`c`, so adequacy says that every edge of the cube of resolutions leaving
 the all-A vertex is a merge, and every edge arriving at the all-B vertex is a split
-(`TauCeti.PDCode.isAAdequate_iff`, `TauCeti.PDCode.isBAdequate_iff`).
+({forward}`TauCeti.PDCode.isAAdequate_iff`, {forward}`TauCeti.PDCode.isBAdequate_iff`).
 
 These are the conditions under which the extreme states of the Khovanov complex survive in
 homology: they control the extreme quantum degrees, and hence the cochain support used in the
@@ -24,23 +27,26 @@ crossing-number bound for adequate diagrams.
 
 ## Main definitions
 
-* `TauCeti.PDCode.IsAAdequate`: two circles of the all-A smoothing pass through every crossing.
-* `TauCeti.PDCode.IsBAdequate`: two circles of the all-B smoothing pass through every crossing.
+* {forward}`TauCeti.PDCode.IsAAdequate`: two circles of the all-A smoothing pass through every
+  crossing.
+* {forward}`TauCeti.PDCode.IsBAdequate`: two circles of the all-B smoothing pass through every
+  crossing.
 
 ## Main results
 
-* `TauCeti.PDCode.isAAdequate_def`, `TauCeti.PDCode.isBAdequate_def`: the defining
+* {forward}`TauCeti.PDCode.isAAdequate_def`, {forward}`TauCeti.PDCode.isBAdequate_def`: the defining
   circle-incidence conditions.
-* `TauCeti.PDCode.isAAdequate_iff`, `TauCeti.PDCode.isBAdequate_iff`: adequacy says that changing
-  any single crossing of the extreme smoothing lowers the number of circles by one.
-* `TauCeti.PDCode.IsAAdequate.stateLoopCount_add_one`,
-  `TauCeti.PDCode.IsBAdequate.stateLoopCount_add_one`: the circle count of every state adjacent to
-  the extreme state.
+* {forward}`TauCeti.PDCode.isAAdequate_iff`, {forward}`TauCeti.PDCode.isBAdequate_iff`: adequacy
+  says that changing any single crossing of the extreme smoothing lowers the number of circles by
+  one.
+* {forward}`TauCeti.PDCode.IsAAdequate.stateLoopCount_add_one`,
+  {forward}`TauCeti.PDCode.IsBAdequate.stateLoopCount_add_one`: the circle count of every state
+  adjacent to the extreme state.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 5.
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §7.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 5.
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §7.
 -/
 
 public section
@@ -53,13 +59,13 @@ namespace PDCode
 
 variable {n : ℕ} (D : PDCode n)
 
-/-- A PD code is **A-adequate** if two different circles of its all-A smoothing pass through every
+/-- A PD code is *A-adequate* if two different circles of its all-A smoothing pass through every
 crossing: changing any single crossing of the all-A smoothing to its B-smoothing merges two
 circles. -/
 def IsAAdequate : Prop :=
   ∀ c, #(D.circlesAt (fun _ ↦ true) c) = 2
 
-/-- A PD code is **B-adequate** if two different circles of its all-B smoothing pass through every
+/-- A PD code is *B-adequate* if two different circles of its all-B smoothing pass through every
 crossing: changing any single crossing of the all-B smoothing to its A-smoothing merges two
 circles. -/
 def IsBAdequate : Prop :=

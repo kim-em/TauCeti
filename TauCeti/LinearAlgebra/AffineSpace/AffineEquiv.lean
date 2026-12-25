@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine equivalences
@@ -19,69 +22,86 @@ This file records computations with affine equivalences. In particular, identify
 commutator of two homotheties as a translation supports affine representations that detect
 infinite-order elements, such as those used for Euclidean triangle groups.
 
-The group `P ≃ᵃ[k] P` of affine automorphisms of an affine space `P` over a `k`-module `V` acts on
-`P` by evaluation, as `Equiv.Perm.applyMulAction` and `Homeomorph.applyMulAction` do for
-permutations and homeomorphisms. The translations `AffineEquiv.constVAdd k P v` form a copy of
-`V` in it, the kernel of the linear part `AffineEquiv.linearHom`, and they act on `P` transitively
-and freely. The corresponding statements for integral affine maps of a lattice are
-`IntegralAffineEquiv.constVAddHom_injective` and `IntegralAffineEquiv.ker_latticeEquivHom`.
-An affine automorphism `g` fixes a point `a` exactly when `g = AffineEquiv.ofLinearEquiv g.linear
-a a`, so taking linear parts identifies the stabilizer of `a` with `V ≃ₗ[k] V`; when `P` is the
-module `V` itself and `a = 0`, the stabilizer consists of the maps `e.toAffineEquiv`.
+The group $`P \simeq^{a}_{k} P` of affine automorphisms of an affine space $`P` over a $`k`-module
+$`V` acts on $`P` by evaluation, as {name}`Equiv.Perm.applyMulAction` and
+{name (scope := "Mathlib.Topology.Algebra.ConstMulAction")}`Homeomorph.applyMulAction` do for
+permutations and homeomorphisms. The translations {name}`AffineEquiv.constVAdd` applied to $`k`,
+$`P` and $`v` form a copy of $`V` in it, the kernel of the linear part
+{name}`AffineEquiv.linearHom`, and they act on $`P` transitively and freely. The corresponding
+statements for integral affine maps of a lattice are
+{name (scope := "TauCeti.Geometry.Toric.Algebraic.IntegralAffine")}`IntegralAffineEquiv.constVAddHom_injective`
+and
+{name (scope := "TauCeti.Geometry.Toric.Algebraic.IntegralAffine")}`IntegralAffineEquiv.ker_latticeEquivHom`.
+An affine automorphism $`g` fixes a point $`a` exactly when $`g` equals
+{name}`AffineEquiv.ofLinearEquiv` applied to the linear part ({name}`AffineEquiv.linear`) of $`g`,
+$`a` and $`a`, so taking linear parts identifies the stabilizer of $`a` with the group of
+$`k`-linear automorphisms of $`V`; when $`P` is the module $`V` itself and $`a = 0`, the stabilizer
+consists of the maps {name}`LinearEquiv.toAffineEquiv` of $`e`, for $`e` a linear automorphism of
+$`V`.
 
 ## Main definitions
 
-* `AffineEquiv.semidirectSubgroup`: for a group `W` of linear automorphisms of a module `V` and a
-  `W`-stable additive subgroup `L`, the affine automorphisms with linear part in `W` and
-  translation part in `L`, a copy of the semidirect product `L ⋊ W` in the affine group.
-* `AffineEquiv.applyMulAction`: the action of the group `P ≃ᵃ[k] P` of affine automorphisms of an
-  affine space `P` on `P` by evaluation, with `AffineEquiv.smul_def`. It is faithful
-  (`AffineEquiv.applyFaithfulSMul`) and transitive.
-* `TauCeti.affineEquivStabilizerMulEquiv`: the isomorphism from the stabilizer of a point in
-  `P ≃ᵃ[k] P` to `V ≃ₗ[k] V`.
-* `AffineEquiv.equivProdUnits`: the affine self-equivalences `x ↦ a * x + b` of a commutative ring
-  `R` correspond to their coefficients `(b, a) : R × Rˣ`.
-* `AffineEquiv.toGL`: the embedding of the affine group of a commutative ring `R` into
-  `GL (Fin 2) R` sending `x ↦ a * x + b` to the matrix `!![a, b; 0, 1]`.
+* {forward}`AffineEquiv.semidirectSubgroup`: for a group $`W` of linear automorphisms of a module
+  $`V` and a $`W`-stable additive subgroup $`L`, the affine automorphisms with linear part in $`W`
+  and translation part in $`L`, a copy of the semidirect product $`L \rtimes W` in the affine group.
+* {forward}`AffineEquiv.applyMulAction`: the action of the group $`P \simeq^{a}_{k} P` of affine
+  automorphisms of an affine space $`P` on $`P` by evaluation, with {forward}`AffineEquiv.smul_def`.
+  It is faithful ({forward}`AffineEquiv.applyFaithfulSMul`) and transitive.
+* {forward}`TauCeti.affineEquivStabilizerMulEquiv`: the isomorphism from the stabilizer of a point
+  in $`P \simeq^{a}_{k} P` to the group of $`k`-linear automorphisms of $`V`.
+* {forward}`AffineEquiv.equivProdUnits`: the affine self-equivalences $`x \mapsto a \cdot x + b` of
+  a commutative ring $`R` correspond to their coefficients $`(b, a) : R \times R^x`.
+* {forward}`AffineEquiv.toGL`: the embedding of the affine group of a commutative ring $`R` into
+  $`\operatorname{GL}(\operatorname{Fin}(2), R)` sending $`x \mapsto a \cdot x + b` to the matrix
+  {forward_lean}`!![a, b; 0, 1]`.
 
 ## Main results
 
-* `AffineEquiv.semidirectSubgroup_top`: `AffineEquiv.semidirectSubgroup W ⊤` is the preimage of
-  `W` under the linear part.
-* `AffineEquiv.apply_eq_linear_vsub_vadd`: an affine equivalence is determined by its linear part
-  and its value at a base point, `f x = f.linear (x -ᵥ a) +ᵥ f a`.
-* `AffineEquiv.apply_eq_linear_add`: an affine equivalence between modules is its linear part
-  followed by the translation by the image of `0`.
-* `AffineEquiv.toAffineEquiv_linear_eq_self_iff`: an affine equivalence `g` between modules is
-  `g.linear.toAffineEquiv` if and only if `g 0 = 0`.
-* `AffineEquiv.ofLinearEquiv_linear_eq_self_iff`: an affine automorphism `g` sends `a` to `b` if
-  and only if `g = AffineEquiv.ofLinearEquiv g.linear a b`.
-* `AffineEquiv.constVAddHom_injective`, `AffineEquiv.ker_linearHom`: the translations form a copy
-  of `V`, which is the kernel of the linear part; it is a normal subgroup.
-* The instances `MulAction.IsPretransitive (AffineEquiv.constVAddHom k P).range P` and
-  `IsCancelSMul (AffineEquiv.constVAddHom k P).range P`: the translations act regularly on `P`.
-* `AffineEquiv.linearHom_surjective`: every linear automorphism is a linear part.
-* `AffineEquiv.mul_mul_inv_apply_of_apply_eq_sub_smul`: conjugation by `g` carries the affine
-  reflection `x ↦ x - ℓ x • v` to the one with equation `ℓ ∘ g⁻¹` and direction `g.linear v`.
-* `AffineEquiv.mul_constVAdd_mul_inv`: conjugation by `g` carries the translation by `v` to the
-  translation by `g.linear v`.
-* `AffineEquiv.autCongr`: conjugation by an affine equivalence `e : P₁ ≃ᵃ[k] P₂`, as an isomorphism
-  `(P₁ ≃ᵃ[k] P₁) ≃* (P₂ ≃ᵃ[k] P₂)`. It carries the translation by `v` to the translation by
-  `e.linear v` (`AffineEquiv.autCongr_constVAdd`), and the group of translations of `P₁` onto that
-  of `P₂` (`AffineEquiv.map_autCongr_range_constVAddHom`).
-* `AffineEquiv.dotAction`: the dot action `f ⬝ x = f (x + ρ) - ρ` on affine automorphisms of a
-  module, the conjugation by the translation by `-ρ`; it keeps linear parts
-  (`AffineEquiv.linear_dotAction`) and fixes translations (`AffineEquiv.dotAction_constVAdd`).
-* `TauCeti.coe_stabilizer_affineEquiv`, `TauCeti.coe_stabilizer_affineEquiv_zero`: the stabilizer
-  of `a` in `P ≃ᵃ[k] P` is the range of `e ↦ AffineEquiv.ofLinearEquiv e a a`, and the stabilizer
-  of `0` in `V ≃ᵃ[k] V` is the range of `LinearEquiv.toAffineEquiv`.
-* `AffineEquiv.apply_eq_linear_one_mul_add`: an affine self-equivalence of a commutative ring is
-  `x ↦ a * x + b`.
-* `AffineEquiv.linear_mul_apply_one`: the linear coefficients `a` of affine self-equivalences of a
-  commutative ring multiply as the maps compose.
-* `AffineEquiv.eq_homothetyUnitsMulHom_of_linear_one_ne_one`: an affine self-equivalence
-  `x ↦ a * x + b` of a field with `a ≠ 1` is a homothety about its fixed point.
-* `TauCeti.AffineEquiv.commutatorElement_homothetyUnitsMulHom`: the commutator of
+* {forward}`AffineEquiv.semidirectSubgroup_top`: {forward}`AffineEquiv.semidirectSubgroup` for $`W`
+  and $`L = \top` is the preimage of $`W` under the linear part.
+* {forward}`AffineEquiv.apply_eq_linear_vsub_vadd`: an affine equivalence is determined by its
+  linear part and its value at a base point,
+  $`f(x) = \operatorname{linear}(f)(x \mathbin{-_v} a) \mathbin{+_v} f(a)`.
+* {forward}`AffineEquiv.apply_eq_linear_add`: an affine equivalence between modules is its linear
+  part followed by the translation by the image of $`0`.
+* {forward}`AffineEquiv.toAffineEquiv_linear_eq_self_iff`: an affine equivalence $`g` between
+  modules is the image of the linear part of $`g` under {name}`LinearEquiv.toAffineEquiv` if and
+  only if $`g(0) = 0`.
+* {forward}`AffineEquiv.ofLinearEquiv_linear_eq_self_iff`: an affine automorphism $`g` sends $`a` to
+  $`b` if and only if $`g` is {name}`AffineEquiv.ofLinearEquiv` applied to its linear part, $`a`
+  and $`b`.
+* {forward}`AffineEquiv.constVAddHom_injective`, {forward}`AffineEquiv.ker_linearHom`: the
+  translations form a copy of $`V`, which is the kernel of the linear part; it is a normal subgroup.
+* The instances {name}`MulAction.IsPretransitive` and {name}`IsCancelSMul` for the action on $`P`
+  of the range of {name}`AffineEquiv.constVAddHom`: the translations act regularly on $`P`.
+* {forward}`AffineEquiv.linearHom_surjective`: every linear automorphism is a linear part.
+* {forward}`AffineEquiv.mul_mul_inv_apply_of_apply_eq_sub_smul`: conjugation by $`g` carries the
+  affine reflection $`x \mapsto x - \mathcal{l} x \cdot v` to the one with equation
+  $`\mathcal{l} \circ g^{-1}` and direction the image of $`v` under the linear part
+  {name}`AffineEquiv.linear` of $`g`.
+* {forward}`AffineEquiv.mul_constVAdd_mul_inv`: conjugation by $`g` carries the translation by $`v`
+  to the translation by the image of $`v` under the linear part {name}`AffineEquiv.linear` of $`g`.
+* {forward}`AffineEquiv.autCongr`: conjugation by an affine equivalence $`e` from $`P_1` to $`P_2`,
+  as an isomorphism $`(P_1 \simeq^{a}_{k} P_1) \simeq_{*} (P_2 \simeq^{a}_{k} P_2)`. It carries the
+  translation by $`v` to the translation by the image of $`v` under the linear part
+  {name}`AffineEquiv.linear` of $`e` ({forward}`AffineEquiv.autCongr_constVAdd`), and the group of
+  translations of $`P_1` onto that of $`P_2`
+  ({forward}`AffineEquiv.map_autCongr_range_constVAddHom`).
+* {forward}`AffineEquiv.dotAction`: the dot action $`f \cdot x = f (x + \rho) - \rho` on affine
+  automorphisms of a module, the conjugation by the translation by $`-\rho`; it keeps linear parts
+  ({forward}`AffineEquiv.linear_dotAction`) and fixes translations
+  ({forward}`AffineEquiv.dotAction_constVAdd`).
+* {forward}`TauCeti.coe_stabilizer_affineEquiv`, {forward}`TauCeti.coe_stabilizer_affineEquiv_zero`:
+  the stabilizer of $`a` in $`P \simeq^{a}_{k} P` is the range of
+  $`e \mapsto \operatorname{ofLinearEquiv}(e, a, a)`, and the stabilizer of $`0` in
+  $`V \simeq^{a}_{k} V` is the range of {name}`LinearEquiv.toAffineEquiv`.
+* {forward}`AffineEquiv.apply_eq_linear_one_mul_add`: an affine self-equivalence of a commutative
+  ring is $`x \mapsto a \cdot x + b`.
+* {forward}`AffineEquiv.linear_mul_apply_one`: the linear coefficients $`a` of affine
+  self-equivalences of a commutative ring multiply as the maps compose.
+* {forward}`AffineEquiv.eq_homothetyUnitsMulHom_of_linear_one_ne_one`: an affine self-equivalence
+  $`x \mapsto a \cdot x + b` of a field with $`a \ne 1` is a homothety about its fixed point.
+* {forward}`TauCeti.AffineEquiv.commutatorElement_homothetyUnitsMulHom`: the commutator of
   homotheties about two points is a translation.
 -/
 
@@ -94,25 +114,26 @@ namespace AffineEquiv
 variable {k V₁ V₂ : Type*} [Ring k] [AddCommGroup V₁] [Module k V₁] [AddCommGroup V₂]
   [Module k V₂]
 
-/-- An affine equivalence is determined by its linear part and its value at a base point `a`:
-`f x = f.linear (x -ᵥ a) +ᵥ f a`. -/
+/-- An affine equivalence is determined by its linear part and its value at a base point {lean}`a`:
+{lean}`f x = f.linear (x -ᵥ a) +ᵥ f a`. -/
 theorem apply_eq_linear_vsub_vadd {P₁ P₂ : Type*} [AddTorsor V₁ P₁] [AddTorsor V₂ P₂]
     (f : P₁ ≃ᵃ[k] P₂) (a x : P₁) : f x = f.linear (x -ᵥ a) +ᵥ f a := by
   rw [← f.map_vadd, vsub_vadd]
 
 /-- An affine equivalence between modules is its linear part followed by the translation by
-`f 0`; this is `AffineMap.decomp` evaluated at a point. -/
+{lean}`f 0`; this is {name}`AffineMap.decomp` evaluated at a point. -/
 theorem apply_eq_linear_add (f : V₁ ≃ᵃ[k] V₂) (x : V₁) : f x = f.linear x + f 0 :=
   congrFun f.toAffineMap.decomp x
 
-/-- The inverse of an affine equivalence `f` between modules sends `0` to
-`f.linear.symm (-f 0)`. -/
+/-- The inverse of an affine equivalence {lean}`f` between modules sends $`0` to
+{lean}`f.linear.symm (-f 0)`. -/
 theorem symm_apply_zero (f : V₁ ≃ᵃ[k] V₂) : f.symm 0 = f.linear.symm (-f 0) := by
   rw [LinearEquiv.eq_symm_apply]
   exact eq_neg_of_add_eq_zero_left (by rw [← apply_eq_linear_add, apply_symm_apply])
 
-/-- Conjugating an affine map `x ↦ x - ℓ x • v` of a module, such as the affine reflection with
-equation `ℓ`, by an affine automorphism `g` gives the map `x ↦ x - ℓ (g.symm x) • g.linear v`. -/
+/-- Conjugating an affine map $`x \mapsto x - \mathcal{l} x \cdot v` of a module, such as the affine
+reflection with equation {lean}`ℓ`, by an affine automorphism {lean}`g` gives the map
+{lean}`fun x ↦ x - ℓ (g.symm x) • g.linear v`. -/
 theorem mul_mul_inv_apply_of_apply_eq_sub_smul (g : V₁ ≃ᵃ[k] V₁) (ℓ : V₁ →ᵃ[k] k) (v : V₁)
     {s : V₁ ≃ᵃ[k] V₁} (hs : ∀ x, s x = x - ℓ x • v) (x : V₁) :
     (g * s * g⁻¹) x = x - ℓ (g.symm x) • g.linear v :=
@@ -121,9 +142,10 @@ theorem mul_mul_inv_apply_of_apply_eq_sub_smul (g : V₁ ≃ᵃ[k] V₁) (ℓ : 
       rw [apply_eq_linear_add, map_sub, map_smul, sub_add_eq_add_sub, ← apply_eq_linear_add,
         apply_symm_apply]
 
-/-- **The semidirect product `L ⋊ W` in the affine group.** For a group `W` of linear automorphisms
-of a module `V` and an additive subgroup `L` stable under `W`, the affine automorphisms of `V`
-whose linear part lies in `W` and whose translation part `f 0` lies in `L`. -/
+/-- *The semidirect product $`L \rtimes W` in the affine group.* For a group {lean}`W` of linear
+automorphisms of a module $`V` and an additive subgroup {lean}`L` stable under {lean}`W`, the affine
+automorphisms of $`V` whose linear part lies in {lean}`W` and whose translation part $`f(0)` lies in
+{lean}`L`. -/
 def semidirectSubgroup (W : Subgroup (V₁ ≃ₗ[k] V₁)) (L : AddSubgroup V₁)
     (hL : ∀ w ∈ W, ∀ v ∈ L, w v ∈ L) : Subgroup (V₁ ≃ᵃ[k] V₁) where
   carrier := {f | f.linear ∈ W ∧ f 0 ∈ L}
@@ -146,9 +168,9 @@ theorem mem_semidirectSubgroup_iff {W : Subgroup (V₁ ≃ₗ[k] V₁)} {L : Add
     f ∈ semidirectSubgroup W L hL ↔ f.linear ∈ W ∧ f 0 ∈ L :=
   Iff.rfl
 
-/-- When every translation part is allowed, `AffineEquiv.semidirectSubgroup W ⊤` is the group of
-affine automorphisms with linear part in `W`, the preimage of `W` under the linear part
-`AffineEquiv.linearHom`. -/
+/-- When every translation part is allowed, {lean}`AffineEquiv.semidirectSubgroup W ⊤` is the group
+of affine automorphisms with linear part in {lean}`W`, the preimage of {lean}`W` under the linear
+part {name}`AffineEquiv.linearHom`. -/
 @[simp]
 theorem semidirectSubgroup_top {W : Subgroup (V₁ ≃ₗ[k] V₁)}
     {hL : ∀ w ∈ W, ∀ v ∈ (⊤ : AddSubgroup V₁), w v ∈ (⊤ : AddSubgroup V₁)} :
@@ -157,8 +179,8 @@ theorem semidirectSubgroup_top {W : Subgroup (V₁ ≃ₗ[k] V₁)}
     rw [mem_semidirectSubgroup_iff, Subgroup.mem_comap, linearHom_apply,
       and_iff_left (AddSubgroup.mem_top _)]
 
-/-- An affine equivalence `g` between modules is the affine map of its linear part if and only if
-it sends `0` to `0`. -/
+/-- An affine equivalence {lean}`g` between modules is the affine map of its linear part if and only
+if it sends $`0` to $`0`. -/
 @[simp]
 theorem toAffineEquiv_linear_eq_self_iff {g : V₁ ≃ᵃ[k] V₂} :
     g.linear.toAffineEquiv = g ↔ g 0 = 0 := by
@@ -170,19 +192,20 @@ section Action
 
 variable {V P : Type*} [AddCommGroup V] [Module k V] [AddTorsor V P]
 
-/-- The group `P ≃ᵃ[k] P` of affine automorphisms of an affine space `P` acts on `P` by
-evaluation. This is the analogue of `Equiv.Perm.applyMulAction` and
-`Homeomorph.applyMulAction`. -/
+/-- The group {lean}`P ≃ᵃ[k] P` of affine automorphisms of an affine space {lean}`P` acts on
+{lean}`P` by evaluation. This is the analogue of {name}`Equiv.Perm.applyMulAction` and
+{name (scope := "Mathlib.Topology.Algebra.ConstMulAction")}`Homeomorph.applyMulAction`. -/
 instance applyMulAction : MulAction (P ≃ᵃ[k] P) P where
   smul g x := g x
   one_smul x := congrFun (coe_one (k := k) (P₁ := P)) x
   mul_smul g h x := congrFun (coe_mul g h) x
 
-/-- An affine automorphism `g` of `P` acts on a point `x` by `g • x = g x`. -/
+/-- An affine automorphism {lean}`g` of {lean}`P` acts on a point {lean}`x` by {lean}`g • x = g x`.
+-/
 @[simp]
 theorem smul_def (g : P ≃ᵃ[k] P) (x : P) : g • x = g x := (rfl)
 
-/-- `AffineEquiv.applyMulAction` is faithful. -/
+/-- {name}`AffineEquiv.applyMulAction` is faithful. -/
 instance applyFaithfulSMul : FaithfulSMul (P ≃ᵃ[k] P) P where
   eq_of_smul_eq_smul h := AffineEquiv.ext fun x ↦ by simpa only [smul_def] using h x
 
@@ -192,13 +215,14 @@ section Translation
 
 variable {V P : Type*} [AddCommGroup V] [Module k V] [AddTorsor V P]
 
-/-- The affine automorphism `AffineEquiv.ofLinearEquiv e a b` with linear part `e` sends the point
-`a` to the point `b`. -/
+/-- The affine automorphism {lean}`AffineEquiv.ofLinearEquiv e a b` with linear part {lean}`e` sends
+the point {lean}`a` to the point {lean}`b`. -/
 theorem ofLinearEquiv_apply_self (e : V ≃ₗ[k] V) (a b : P) : ofLinearEquiv e a b a = b := by
   rw [ofLinearEquiv_apply, vsub_self, map_zero, zero_vadd]
 
-/-- An affine automorphism `g` of an affine space sends a point `a` to a point `b` if and only if
-it is the affine automorphism with linear part `g.linear` sending `a` to `b`. -/
+/-- An affine automorphism {lean}`g` of an affine space sends a point {lean}`a` to a point {lean}`b`
+if and only if it is the affine automorphism with linear part {lean}`g.linear` sending {lean}`a` to
+{lean}`b`. -/
 @[simp]
 theorem ofLinearEquiv_linear_eq_self_iff {g : P ≃ᵃ[k] P} {a b : P} :
     ofLinearEquiv g.linear a b = g ↔ g a = b := by
@@ -209,8 +233,8 @@ theorem ofLinearEquiv_linear_eq_self_iff {g : P ≃ᵃ[k] P} {a b : P} :
 
 variable (k P)
 
-/-- The homomorphism `AffineEquiv.constVAddHom k P` sending a vector `v` to the translation of
-the affine space `P` by `v` is injective. -/
+/-- The homomorphism {lean}`AffineEquiv.constVAddHom k P` sending a vector $`v` to the translation
+of the affine space {lean}`P` by $`v` is injective. -/
 theorem constVAddHom_injective : Function.Injective (constVAddHom k P) := by
   intro v w h
   obtain ⟨x⟩ := AddTorsor.nonempty (G := V) (P := P)
@@ -218,8 +242,9 @@ theorem constVAddHom_injective : Function.Injective (constVAddHom k P) := by
     simpa only [constVAddHom_apply, constVAdd_apply] using DFunLike.congr_fun h x
   exact Multiplicative.toAdd.injective (vadd_right_cancel x hx)
 
-/-- The kernel of the linear part `AffineEquiv.linearHom` on the affine automorphisms of an
-affine space `P` is the group of translations, the range of `AffineEquiv.constVAddHom k P`. -/
+/-- The kernel of the linear part {name}`AffineEquiv.linearHom` on the affine automorphisms of an
+affine space {lean}`P` is the group of translations, the range of
+{lean}`AffineEquiv.constVAddHom k P`. -/
 theorem ker_linearHom :
     (linearHom : (P ≃ᵃ[k] P) →* V ≃ₗ[k] V).ker = (constVAddHom k P).range := by
   ext g
@@ -263,8 +288,8 @@ instance : IsCancelSMul (constVAddHom k P).range P :=
     have h1 : v = 1 := Multiplicative.toAdd.injective (vadd_right_cancel x hx)
     exact Subtype.ext (by rw [← hv, h1, map_one, Subgroup.coe_one])
 
-/-- Every linear automorphism of `V` is the linear part of an affine automorphism of an affine
-space `P` over `V`. -/
+/-- Every linear automorphism of {lean}`V` is the linear part of an affine automorphism of an affine
+space {lean}`P` over {lean}`V`. -/
 theorem linearHom_surjective :
     Function.Surjective (linearHom : (P ≃ᵃ[k] P) →* V ≃ₗ[k] V) := fun e ↦ by
   obtain ⟨a⟩ := AddTorsor.nonempty (G := V) (P := P)
@@ -272,8 +297,8 @@ theorem linearHom_surjective :
 
 variable {k P}
 
-/-- Conjugating the translation by `v` by an affine automorphism `g` of an affine space gives the
-translation by `g.linear v`. -/
+/-- Conjugating the translation by {lean}`v` by an affine automorphism {lean}`g` of an affine space
+gives the translation by {lean}`g.linear v`. -/
 @[simp]
 theorem mul_constVAdd_mul_inv (g : P ≃ᵃ[k] P) (v : V) :
     g * constVAdd k P v * g⁻¹ = constVAdd k P (g.linear v) := by
@@ -286,9 +311,11 @@ section AutCongr
 
 variable {P₁ P₂ : Type*} [AddTorsor V₁ P₁] [AddTorsor V₂ P₂]
 
-/-- Conjugation by an affine equivalence `e : P₁ ≃ᵃ[k] P₂`, as an isomorphism between the groups
-of affine automorphisms of `P₁` and of `P₂`: `f` is sent to `e ∘ f ∘ e.symm`. It is the counterpart
-for affine equivalences of `LinearEquiv.autCongr` and of Mathlib's `Equiv.permCongrHom`. -/
+/-- Conjugation by an affine equivalence {lean}`e : P₁ ≃ᵃ[k] P₂`, as an isomorphism between the
+groups of affine automorphisms of {lean}`P₁` and of {lean}`P₂`: $`f` is sent to
+$`e \circ f \circ e^{-1}`. It is the counterpart for affine equivalences of
+{name (scope := "TauCeti.Algebra.Module.Equiv.AutCongr")}`LinearEquiv.autCongr` and of Mathlib's
+{name}`Equiv.permCongrHom`. -/
 def autCongr (e : P₁ ≃ᵃ[k] P₂) : (P₁ ≃ᵃ[k] P₁) ≃* (P₂ ≃ᵃ[k] P₂) where
   toFun f := (e.symm.trans f).trans e
   invFun g := (e.trans g).trans e.symm
@@ -296,13 +323,13 @@ def autCongr (e : P₁ ≃ᵃ[k] P₂) : (P₁ ≃ᵃ[k] P₁) ≃* (P₂ ≃ᵃ
   right_inv g := by ext; simp
   map_mul' f g := by ext; simp
 
-/-- Conjugating `f` by `e` sends `x` to `e (f (e.symm x))`. -/
+/-- Conjugating {lean}`f` by {lean}`e` sends {lean}`x` to {lean}`e (f (e.symm x))`. -/
 @[simp]
 theorem autCongr_apply_apply (e : P₁ ≃ᵃ[k] P₂) (f : P₁ ≃ᵃ[k] P₁) (x : P₂) :
     autCongr e f x = e (f (e.symm x)) :=
   (rfl)
 
-/-- The inverse of conjugation by `e` is conjugation by `e.symm`. -/
+/-- The inverse of conjugation by {lean}`e` is conjugation by {lean}`e.symm`. -/
 @[simp]
 theorem autCongr_symm (e : P₁ ≃ᵃ[k] P₂) : (autCongr e).symm = autCongr e.symm :=
   (rfl)
@@ -313,7 +340,8 @@ theorem autCongr_refl : autCongr (refl k P₁) = MulEquiv.refl (P₁ ≃ᵃ[k] P
   ext
   simp
 
-/-- Conjugating by `e₁` and then by `e₂` is conjugating by the composite `e₁.trans e₂`. -/
+/-- Conjugating by {lean}`e₁` and then by {lean}`e₂` is conjugating by the composite
+{lean}`e₁.trans e₂`. -/
 @[simp]
 theorem autCongr_trans {V₃ P₃ : Type*} [AddCommGroup V₃] [Module k V₃] [AddTorsor V₃ P₃]
     (e₁ : P₁ ≃ᵃ[k] P₂) (e₂ : P₂ ≃ᵃ[k] P₃) :
@@ -322,23 +350,23 @@ theorem autCongr_trans {V₃ P₃ : Type*} [AddCommGroup V₃] [Module k V₃] [
   -- Both sides send `x` to `e₂ (e₁ (f (e₁.symm (e₂.symm x))))`.
   rfl
 
-/-- The linear part of the conjugate of `f` by `e` sends `v` to
-`e.linear (f.linear (e.linear.symm v))`. -/
+/-- The linear part of the conjugate of {lean}`f` by {lean}`e` sends {lean}`v` to
+{lean}`e.linear (f.linear (e.linear.symm v))`. -/
 @[simp]
 theorem linear_autCongr_apply (e : P₁ ≃ᵃ[k] P₂) (f : P₁ ≃ᵃ[k] P₁) (v : V₂) :
     (autCongr e f).linear v = e.linear (f.linear (e.linear.symm v)) :=
   (rfl)
 
-/-- Conjugating the translation by `v` by an affine equivalence `e` gives the translation by
-`e.linear v`. -/
+/-- Conjugating the translation by {lean}`v` by an affine equivalence {lean}`e` gives the
+translation by {lean}`e.linear v`. -/
 @[simp]
 theorem autCongr_constVAdd (e : P₁ ≃ᵃ[k] P₂) (v : V₁) :
     autCongr e (constVAdd k P₁ v) = constVAdd k P₂ (e.linear v) := by
   ext x
   simp
 
-/-- Conjugation by an affine equivalence from `P₁` to `P₂` carries the group of translations of
-`P₁` onto the group of translations of `P₂`. -/
+/-- Conjugation by an affine equivalence from {lean}`P₁` to {lean}`P₂` carries the group of
+translations of {lean}`P₁` onto the group of translations of {lean}`P₂`. -/
 @[simp]
 theorem map_autCongr_range_constVAddHom (e : P₁ ≃ᵃ[k] P₂) :
     (constVAddHom k P₁).range.map (autCongr e : (P₁ ≃ᵃ[k] P₁) →* P₂ ≃ᵃ[k] P₂) =
@@ -355,8 +383,8 @@ section DotAction
 
 variable {V : Type*} [AddCommGroup V] [Module k V]
 
-/-- **The dot action** `f ⬝ x = f (x + ρ) - ρ` of an affine automorphism of a module: `f`
-conjugated by the translation by `-ρ`, as a group homomorphism. -/
+/-- *The dot action* $`f \cdot x = f (x + \rho) - \rho` of an affine automorphism of a module: $`f`
+conjugated by the translation by $`-\rho`, as a group homomorphism. -/
 def dotAction (ρ : V) : (V ≃ᵃ[k] V) →* (V ≃ᵃ[k] V) :=
   (autCongr (constVAdd k V (-ρ))).toMonoidHom
 
@@ -382,7 +410,7 @@ section Ring
 
 variable {R : Type*}
 
-/-- The linear coefficient `f.linear 1` of an affine self-equivalence of a nontrivial ring is
+/-- The linear coefficient {lean}`f.linear 1` of an affine self-equivalence of a nontrivial ring is
 nonzero. -/
 theorem linear_one_ne_zero [Ring R] [Nontrivial R] (f : R ≃ᵃ[R] R) : f.linear 1 ≠ 0 :=
   f.linear.map_ne_zero_iff.2 one_ne_zero
@@ -390,17 +418,17 @@ theorem linear_one_ne_zero [Ring R] [Nontrivial R] (f : R ≃ᵃ[R] R) : f.linea
 variable [CommRing R]
 
 /-- The linear part of an affine self-equivalence of a commutative ring is multiplication by
-`f.linear 1`. -/
+{lean}`f.linear 1`. -/
 theorem linear_apply_eq_linear_one_mul (f : R ≃ᵃ[R] R) (x : R) : f.linear x = f.linear 1 * x := by
   simpa [mul_comm] using f.linear.map_smul x 1
 
-/-- An affine self-equivalence of a commutative ring is `x ↦ a * x + b`, with `a = f.linear 1` and
-`b = f 0`. -/
+/-- An affine self-equivalence of a commutative ring is $`x \mapsto a \cdot x + b`, with
+$`a` = {lean}`f.linear 1` and $`b` = {lean}`f 0`. -/
 theorem apply_eq_linear_one_mul_add (f : R ≃ᵃ[R] R) (x : R) : f x = f.linear 1 * x + f 0 := by
   rw [apply_eq_linear_add f x, linear_apply_eq_linear_one_mul]
 
-/-- The linear coefficient `f.linear 1` of an affine self-equivalence of a commutative ring is a
-unit, with inverse `f.linear.symm 1`. -/
+/-- The linear coefficient {lean}`f.linear 1` of an affine self-equivalence of a commutative ring is
+a unit, with inverse {lean}`f.linear.symm 1`. -/
 theorem isUnit_linear_one (f : R ≃ᵃ[R] R) : IsUnit (f.linear 1) :=
   IsUnit.of_mul_eq_one (f.linear.symm 1) <| by
     rw [← linear_apply_eq_linear_one_mul, LinearEquiv.apply_symm_apply]
@@ -410,15 +438,16 @@ compose. -/
 theorem linear_mul_apply_one (f g : R ≃ᵃ[R] R) : (f * g).linear 1 = f.linear 1 * g.linear 1 :=
   linear_apply_eq_linear_one_mul f (g.linear 1)
 
-/-- The homothety with ratio `a` about `c` in a commutative ring is `z ↦ c + a * (z - c)`. -/
+/-- The homothety with ratio {lean}`a` about {lean}`c` in a commutative ring is
+$`z \mapsto c + a \cdot (z - c)`. -/
 theorem homothetyUnitsMulHom_apply_ring (c : R) (a : Rˣ) (z : R) :
     homothetyUnitsMulHom c a z = c + a * (z - c) := by
   rw [coe_homothetyUnitsMulHom_apply, AffineMap.homothety_apply, vsub_eq_sub, vadd_eq_add,
     smul_eq_mul, add_comm]
 
-/-- **The coefficients of an affine self-equivalence of a commutative ring.** The affine
-self-equivalences of `R` are the maps `x ↦ a * x + b` with `a` a unit, and this equivalence sends
-such a map to `(b, a)` (`AffineEquiv.equivProdUnits_symm_apply`). -/
+/-- *The coefficients of an affine self-equivalence of a commutative ring.* The affine
+self-equivalences of {lean}`R` are the maps $`x \mapsto a \cdot x + b` with $`a` a unit, and this
+equivalence sends such a map to $`(b, a)` ({forward}`AffineEquiv.equivProdUnits_symm_apply`). -/
 noncomputable def equivProdUnits : (R ≃ᵃ[R] R) ≃ R × Rˣ where
   toFun f := (f 0, f.isUnit_linear_one.unit)
   invFun p := constVAdd R R p.1 * homothetyUnitsMulHom 0 p.2
@@ -433,25 +462,28 @@ noncomputable def equivProdUnits : (R ≃ᵃ[R] R) ≃ R × Rˣ where
     have h1 : f.linear 1 = p.2 := by simpa [hf] using (f.apply_eq_linear_one_mul_add 1).symm
     exact Prod.ext (by simp) (Units.ext h1)
 
-/-- The translation coefficient of an affine self-equivalence `x ↦ a * x + b` is `b = f 0`. -/
+/-- The translation coefficient of an affine self-equivalence $`x \mapsto a \cdot x + b` is
+$`b` = {lean}`f 0`. -/
 @[simp]
 theorem equivProdUnits_apply_fst (f : R ≃ᵃ[R] R) : (equivProdUnits f).1 = f 0 :=
   (rfl)
 
-/-- The linear coefficient of an affine self-equivalence `x ↦ a * x + b` is `a = f.linear 1`. -/
+/-- The linear coefficient of an affine self-equivalence $`x \mapsto a \cdot x + b` is
+$`a` = {lean}`f.linear 1`. -/
 @[simp]
 theorem coe_equivProdUnits_apply_snd (f : R ≃ᵃ[R] R) :
     ((equivProdUnits f).2 : R) = f.linear 1 :=
   (rfl)
 
-/-- The affine self-equivalence with coefficients `(b, a)` is `x ↦ a * x + b`. -/
+/-- The affine self-equivalence with coefficients $`(b, a)` is $`x \mapsto a \cdot x + b`. -/
 @[simp]
 theorem equivProdUnits_symm_apply (p : R × Rˣ) (x : R) :
     equivProdUnits.symm p x = p.2 * x + p.1 := by
   simp [equivProdUnits, AffineMap.homothety_apply, add_comm]
 
-/-- The invertible matrix `!![a, b; 0, 1]` of an affine self-equivalence `x ↦ a * x + b` of a
-commutative ring. The matrices of affine maps multiply as the maps compose. -/
+/-- The invertible matrix {forward_lean}`!![a, b; 0, 1]` of an affine self-equivalence
+$`x \mapsto a \cdot x + b` of a commutative ring. The matrices of affine maps multiply as the maps
+compose. -/
 noncomputable def toGL : (R ≃ᵃ[R] R) →* GL (Fin 2) R where
   toFun f := Matrix.GeneralLinearGroup.mk'' !![f.linear 1, f 0; 0, 1]
     (by simpa [Matrix.det_fin_two_of] using f.isUnit_linear_one)
@@ -465,7 +497,8 @@ noncomputable def toGL : (R ≃ᵃ[R] R) →* GL (Fin 2) R where
     fin_cases i <;> fin_cases j <;>
       simp [linear_mul_apply_one, h0, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- The matrix of an affine self-equivalence `x ↦ a * x + b` is `!![a, b; 0, 1]`. -/
+/-- The matrix of an affine self-equivalence $`x \mapsto a \cdot x + b` is
+{forward_lean}`!![a, b; 0, 1]`. -/
 @[simp]
 theorem coe_toGL (f : R ≃ᵃ[R] R) :
     (toGL f : Matrix (Fin 2) (Fin 2) R) = !![f.linear 1, f 0; 0, 1] := by
@@ -477,8 +510,8 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- An affine self-equivalence `x ↦ a * x + b` of a field with `a ≠ 1` is the homothety with ratio
-`a` about its fixed point `b / (1 - a)`. -/
+/-- An affine self-equivalence $`x \mapsto a \cdot x + b` of a field with $`a \ne 1` is the
+homothety with ratio $`a` about its fixed point $`b / (1 - a)`. -/
 theorem eq_homothetyUnitsMulHom_of_linear_one_ne_one (f : K ≃ᵃ[K] K) (hf : f.linear 1 ≠ 1) :
     f = homothetyUnitsMulHom (f 0 / (1 - f.linear 1)) (Units.mk0 _ f.linear_one_ne_zero) := by
   ext z
@@ -487,8 +520,8 @@ theorem eq_homothetyUnitsMulHom_of_linear_one_ne_one (f : K ≃ᵃ[K] K) (hf : f
 
 end Field
 
-/-- For a module as an affine space over itself, the affine automorphism with linear part `e`
-fixing `0` is `e.toAffineEquiv`. -/
+/-- For a module as an affine space over itself, the affine automorphism with linear part {lean}`e`
+fixing $`0` is {lean}`e.toAffineEquiv`. -/
 @[simp]
 theorem ofLinearEquiv_zero_zero {k V : Type*} [Ring k] [AddCommGroup V] [Module k V]
     (e : V ≃ₗ[k] V) : ofLinearEquiv e (0 : V) 0 = e.toAffineEquiv := by
@@ -503,10 +536,11 @@ section Stabilizer
 
 variable (k : Type*) {V P : Type*} [Ring k] [AddCommGroup V] [Module k V] [AddTorsor V P]
 
-/-- Taking linear parts is an isomorphism from the stabilizer of a point `a` in the group of
-affine automorphisms of an affine space `P` over `V` onto the group of linear automorphisms of
-`V`. Its inverse sends `e` to `AffineEquiv.ofLinearEquiv e a a`, the affine automorphism with
-linear part `e` fixing `a`. -/
+/-- Taking linear parts is an isomorphism from the stabilizer of a point {lean}`a` in the group of
+affine automorphisms of an affine space {lean}`P` over {lean}`V` onto the group of linear
+automorphisms of {lean}`V`. Its inverse is
+{lean}`fun e : V ≃ₗ[k] V => AffineEquiv.ofLinearEquiv e a a`, sending $`e` to the affine
+automorphism with linear part $`e` fixing {lean}`a`. -/
 def affineEquivStabilizerMulEquiv (a : P) :
     MulAction.stabilizer (P ≃ᵃ[k] P) a ≃* (V ≃ₗ[k] V) where
   toFun g := (g : P ≃ᵃ[k] P).linear
@@ -521,23 +555,23 @@ def affineEquivStabilizerMulEquiv (a : P) :
 
 variable {k}
 
-/-- `TauCeti.affineEquivStabilizerMulEquiv` sends an affine automorphism fixing `a` to its linear
-part. -/
+/-- {name}`TauCeti.affineEquivStabilizerMulEquiv` sends an affine automorphism fixing {lean}`a` to
+its linear part. -/
 @[simp]
 theorem affineEquivStabilizerMulEquiv_apply {a : P} (g : MulAction.stabilizer (P ≃ᵃ[k] P) a) :
     affineEquivStabilizerMulEquiv k a g = (g : P ≃ᵃ[k] P).linear := (rfl)
 
-/-- The inverse of `TauCeti.affineEquivStabilizerMulEquiv` sends a linear automorphism `e` to the
-affine automorphism `AffineEquiv.ofLinearEquiv e a a`. -/
+/-- The inverse of {name}`TauCeti.affineEquivStabilizerMulEquiv` sends a linear automorphism
+{lean}`e` to the affine automorphism {lean}`AffineEquiv.ofLinearEquiv e a a`. -/
 @[simp]
 theorem coe_affineEquivStabilizerMulEquiv_symm_apply (a : P) (e : V ≃ₗ[k] V) :
     ((affineEquivStabilizerMulEquiv k a).symm e : P ≃ᵃ[k] P) =
       AffineEquiv.ofLinearEquiv e a a := (rfl)
 
 variable (k) in
-/-- The stabilizer of a point `a` in the group of affine automorphisms of an affine space `P`
-over `V` consists of the maps `AffineEquiv.ofLinearEquiv e a a` for `e` a linear automorphism of
-`V`. -/
+/-- The stabilizer of a point {lean}`a` in the group of affine automorphisms of an affine space
+{lean}`P` over {lean}`V` consists of the maps {name}`AffineEquiv.ofLinearEquiv` applied to $`e`,
+{lean}`a` and {lean}`a` for $`e` a linear automorphism of {lean}`V`. -/
 theorem coe_stabilizer_affineEquiv (a : P) :
     (MulAction.stabilizer (P ≃ᵃ[k] P) a : Set (P ≃ᵃ[k] P)) =
       Set.range fun e : V ≃ₗ[k] V ↦ AffineEquiv.ofLinearEquiv e a a := by
@@ -548,8 +582,8 @@ theorem coe_stabilizer_affineEquiv (a : P) :
 
 end Stabilizer
 
-/-- The stabilizer of `0` in the group of affine automorphisms of a module `V` consists of the
-linear automorphisms of `V`: it is the range of `LinearEquiv.toAffineEquiv`. -/
+/-- The stabilizer of $`0` in the group of affine automorphisms of a module {lean}`V` consists of
+the linear automorphisms of {lean}`V`: it is the range of {name}`LinearEquiv.toAffineEquiv`. -/
 theorem coe_stabilizer_affineEquiv_zero (k V : Type*) [Ring k] [AddCommGroup V] [Module k V] :
     (MulAction.stabilizer (V ≃ᵃ[k] V) (0 : V) : Set (V ≃ᵃ[k] V)) =
       Set.range LinearEquiv.toAffineEquiv := by
@@ -559,8 +593,8 @@ namespace AffineEquiv
 
 variable {R V P : Type*} [CommRing R] [AddCommGroup V] [Module R V] [AddTorsor V P]
 
-/-- The commutator of homotheties with ratios `ω` and `η` about `p` and `q`, respectively, is
-translation by `((ω - 1) * (1 - η)) • (q -ᵥ p)`. -/
+/-- The commutator of homotheties with ratios {lean}`ω` and {lean}`η` about {lean}`p` and {lean}`q`,
+respectively, is translation by {lean}`(((ω : R) - 1) * (1 - η)) • (q -ᵥ p)`. -/
 @[simp]
 theorem commutatorElement_homothetyUnitsMulHom (p q : P) (ω η : Rˣ) :
     ⁅_root_.AffineEquiv.homothetyUnitsMulHom p ω, _root_.AffineEquiv.homothetyUnitsMulHom q η⁆ =

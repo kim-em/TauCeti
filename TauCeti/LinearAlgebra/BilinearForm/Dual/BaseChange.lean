@@ -9,25 +9,30 @@ public import Mathlib.LinearAlgebra.BilinearForm.DualLattice
 public import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 
 import TauCeti.LinearAlgebra.BilinearForm.Dual.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of dual lattices
 
-Let `A → K` and `A' → K'` be maps from rings to fields, with compatible maps `A → A'` and
-`K → K'`. A lattice spanned over `A` by a `K`-basis becomes the `A'`-span of its image
-in `K' ⊗[K] V`. Taking its dual for a nondegenerate bilinear form commutes with this
-extension. No flatness of `A'` over `A` is required: the assertion follows from the
+Let $`A \to K` and $`A' \to K'` be maps from rings to fields, with compatible maps $`A \to A'` and
+$`K \to K'`. A lattice spanned over $`A` by a $`K`-basis becomes the $`A'`-span of its image
+in $`K' \otimes_{K} V`. Taking its dual for a nondegenerate bilinear form commutes with this
+extension. No flatness of $`A'` over $`A` is required: the assertion follows from the
 dual bases over the two fields.
 
-Over an arbitrary commutative `K`-algebra `R`, pairing with the base change of a `B`-dual basis
-reads off coordinates (`LinearMap.BilinForm.baseChange_one_tmul_dualBasis`), so the base change of
-a nondegenerate form on a finite-dimensional space is a perfect pairing: `y ↦ B_R (·, y)` is a
-bijection onto the `R`-linear dual (`LinearMap.BilinForm.bijective_flip_baseChange`). For `τ` with
-`B (τ x) y = B y x`, `τ_R` exchanges the coordinates in the base changes of the `B.flip`-dual and
-the `B`-dual bases (`LinearMap.BilinForm.equivFun_baseChange_apply_of_transpose`), and
-`B_R x y = ∑ᵢ xᵢ yᵢ` in the coordinates of a base-changed `B`-dual pair of bases
-(`LinearMap.BilinForm.baseChange_eq_sum_dualBasis`). Here `R` need not be a field or a domain, for
-instance the adele ring of a number field.
+Over an arbitrary commutative $`K`-algebra $`R`, pairing with the base change of a $`B`-dual basis
+reads off coordinates ({forward}`LinearMap.BilinForm.baseChange_one_tmul_dualBasis`), so the base
+change of a nondegenerate form on a finite-dimensional space is a perfect pairing:
+$`y \mapsto B_R (\cdot, y)` is a bijection onto the $`R`-linear dual
+({forward}`LinearMap.BilinForm.bijective_flip_baseChange`). For $`\tau` with
+$`B(\tau(x), y) = B(y, x)`, $`\tau_R` exchanges the coordinates in the base changes of the
+$`B`-flipped ({name}`LinearMap.flip`)-dual and the $`B`-dual bases
+({forward}`LinearMap.BilinForm.equivFun_baseChange_apply_of_transpose`), and
+$`B_R(x, y) = \sum_i x_i y_i` in the coordinates of a base-changed $`B`-dual pair of bases
+({forward}`LinearMap.BilinForm.baseChange_eq_sum_dualBasis`). Here $`R` need not be a field or a
+domain, for instance the adele ring of a number field.
 
 Applied to a trace form, this compares complementary modules under scalar extension,
 including the semilocal scalar extensions used to study differents at completed places.
@@ -58,8 +63,8 @@ section Ring
 
 variable {R : Type*} [CommRing R] [Algebra K R]
 
-/-- Pairing against the base change of a `B`-dual basis reads off the coordinates in the base
-change of the basis, over any commutative `K`-algebra `R`. -/
+/-- Pairing against the base change of a {lean}`B`-dual basis reads off the coordinates in the base
+change of the basis, over any commutative {lean}`K`-algebra {lean}`R`. -/
 theorem baseChange_one_tmul_dualBasis (B : LinearMap.BilinForm K V) (hB : B.Nondegenerate)
     (b : Basis ι K V) (y : R ⊗[K] V) (i : ι) :
     B.baseChange R (1 ⊗ₜ B.dualBasis hB b i) y = (b.baseChange R).repr y i := by
@@ -69,9 +74,10 @@ theorem baseChange_one_tmul_dualBasis (B : LinearMap.BilinForm K V) (hB : B.Nond
   exact LinearMap.congr_fun h y
 
 omit [Finite ι] [DecidableEq ι] in
-/-- **Base change of a nondegenerate form is a perfect pairing**: for a nondegenerate bilinear
-form `B` on a finite-dimensional `K`-vector space and any commutative `K`-algebra `R`, the map
-`y ↦ B_R (·, y)` is a bijection from `R ⊗[K] V` onto its `R`-linear dual. -/
+/-- *Base change of a nondegenerate form is a perfect pairing*: for a nondegenerate bilinear form
+{lean}`B` on a finite-dimensional {lean}`K`-vector space and any commutative {lean}`K`-algebra
+{lean}`R`, the map $`y \mapsto B_R (\cdot, y)` is a bijection from $`R \otimes_{K} V` onto its
+{lean}`R`-linear dual. -/
 theorem bijective_flip_baseChange [FiniteDimensional K V] {B : LinearMap.BilinForm K V}
     (hB : B.Nondegenerate) : Function.Bijective (B.baseChange R).flip := by
   classical
@@ -87,9 +93,10 @@ theorem bijective_flip_baseChange [FiniteDimensional K V] {B : LinearMap.BilinFo
     rw [Basis.baseChange_apply]
     exact h
 
-/-- **Coordinates and the transpose after base change**: if `τ` satisfies `B (τ x) y = B y x`, the
-coordinates of `τ_R z` in the base change of the `B`-dual basis of `b` are those of `z` in the base
-change of the `B.flip`-dual basis of `b`, over any commutative `K`-algebra `R`. -/
+/-- *Coordinates and the transpose after base change*: if {lean}`τ` satisfies
+$`B(\tau(x), y) = B(y, x)`, the coordinates of $`\tau_R z` in the base change of the {lean}`B`-dual
+basis of {lean}`b` are those of {lean}`z` in the base change of the {lean}`B.flip`-dual basis of
+{lean}`b`, over any commutative {lean}`K`-algebra {lean}`R`. -/
 theorem equivFun_baseChange_apply_of_transpose {B : LinearMap.BilinForm K V}
     (hB : B.Nondegenerate) {τ : V →ₗ[K] V} (hτ : ∀ x y, B (τ x) y = B y x) (b : Basis ι K V)
     (z : R ⊗[K] V) :
@@ -106,9 +113,10 @@ theorem equivFun_baseChange_apply_of_transpose {B : LinearMap.BilinForm K V}
     simp_all [Basis.baseChange_repr_tmul]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- **The base-changed form in coordinates**: for a basis `b` of `V` and its `B`-dual basis `c`,
-`B_R x y = ∑ᵢ xᵢ yᵢ`, where `xᵢ` are the coordinates of `x` in the base change of `c` and `yᵢ`
-those of `y` in the base change of `b`, over any commutative `K`-algebra `R`. -/
+/-- *The base-changed form in coordinates*: for a basis {lean}`b` of {lean}`V` and its
+{lean}`B`-dual basis $`c`, $`B_R(x, y) = \sum_i x_i y_i`, where $`x_i` are the coordinates of
+{lean}`x` in the base change of $`c` and $`y_i` those of {lean}`y` in the base change of {lean}`b`,
+over any commutative {lean}`K`-algebra {lean}`R`. -/
 theorem baseChange_eq_sum_dualBasis {κ : Type*} [Fintype κ] [DecidableEq κ]
     {B : LinearMap.BilinForm K V} (hB : B.Nondegenerate) (b : Basis κ K V) (x y : R ⊗[K] V) :
     B.baseChange R x y = ∑ i, ((B.dualBasis hB b).baseChange R).equivFun x i *
@@ -126,7 +134,7 @@ variable {A A' : Type*} [CommRing A] [CommRing A']
 
 omit [DecidableEq ι] in
 /-- The dual of a lattice commutes with extending scalars, when the lattice is spanned
-by a basis of its ambient vector space. The extension is taken inside `K' ⊗[K] V`. -/
+by a basis of its ambient vector space. The extension is taken inside $`K' \otimes_{K} V`. -/
 theorem dualSubmodule_baseChange_of_basis (B : LinearMap.BilinForm K V) (hB : B.Nondegenerate)
     (N : Submodule A V) (b : Basis ι K V) (hb : N = Submodule.span A (Set.range b)) :
     (B.baseChange K').dualSubmodule

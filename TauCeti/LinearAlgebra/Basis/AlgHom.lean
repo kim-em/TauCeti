@@ -8,21 +8,25 @@ module
 public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.LinearAlgebra.Basis.Defs
 import Mathlib.LinearAlgebra.BilinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending characters along basis-preserving maps
 
-Let `f : k →+* k'` be a ring homomorphism of commutative semirings and `F : A →+* A'` a ring
-homomorphism from a `k`-algebra to a `k'`-algebra that is compatible with `f` on scalars and carries
-a `k`-basis of `A` to a `k'`-basis of `A'`. Every `k`-algebra homomorphism `A → k` then extends
-uniquely to a `k'`-algebra homomorphism `A' → k'`: it is the `k'`-linear map with the transported
-values on the basis, and it is multiplicative because the two bilinear maps `(x, y) ↦ ψ (x * y)` and
-`(x, y) ↦ ψ x * ψ y` agree on pairs of basis vectors.
+Let $`f`, a ring homomorphism from $`k` to $`k'`, be a ring homomorphism of commutative semirings
+and $`F : A \to A'` a ring homomorphism from a $`k`-algebra to a $`k'`-algebra that is compatible
+with $`f` on scalars and carries a $`k`-basis of $`A` to a $`k'`-basis of $`A'`. Every $`k`-algebra
+homomorphism $`A \to k` then extends uniquely to a $`k'`-algebra homomorphism $`A' \to k'`: it is
+the $`k'`-linear map with the transported values on the basis, and it is multiplicative because the
+two bilinear maps $`(x, y) \mapsto \psi(x \cdot y)` and $`(x, y) \mapsto \psi(x) \cdot \psi(y)`
+agree on pairs of basis vectors.
 
 ## Main results
 
-* `TauCeti.existsUnique_algHom_comp_eq_of_basis`: the unique extension `φ'` with
-  `φ' (F x) = f (φ x)`.
+* {forward}`TauCeti.existsUnique_algHom_comp_eq_of_basis`: the unique extension $`\varphi'` with
+  $`\varphi'(F(x)) = f(\varphi(x))`.
 -/
 
 public section
@@ -32,11 +36,13 @@ namespace TauCeti
 variable {k k' A A' ι : Type*} [CommSemiring k] [CommSemiring k'] [Semiring A] [Algebra k A]
   [Semiring A'] [Algebra k' A']
 
-/-- **Extending a character along a basis-preserving map.** Let `f : k →+* k'` be a ring
-homomorphism, `F : A →+* A'` a ring homomorphism with `F(algebraMap r) = algebraMap (f r)`,
-carrying a `k`-basis `v` of `A` to a `k'`-basis `v'` of `A'`. Every `k`-algebra homomorphism
-`φ : A → k` extends to a unique `k'`-algebra homomorphism `φ' : A' → k'` with
-`φ'(F x) = f(φ(x))`: `φ'` takes the value `f(φ(v i))` at `v' i`. -/
+/-- *Extending a character along a basis-preserving map.* Let {lean}`f : k →+* k'` be a ring
+homomorphism, {lean}`F : A →+* A'` a ring homomorphism with
+{lean}`∀ r, F (algebraMap k A r) = algebraMap k' A' (f r)`, carrying a {lean}`k`-basis {lean}`v` of
+{lean}`A` to a {lean}`k'`-basis {lean}`v'` of {lean}`A'`. Every {lean}`k`-algebra homomorphism
+$`\varphi : A \to k` extends to a unique {lean}`k'`-algebra homomorphism $`\varphi' : A' \to k'`
+with $`\varphi'(F x) = f(\varphi(x))`: $`\varphi'` takes the value $`f(\varphi(v i))` at $`v'(i)`.
+-/
 theorem existsUnique_algHom_comp_eq_of_basis (f : k →+* k') (F : A →+* A')
     (hF : ∀ r, F (algebraMap k A r) = algebraMap k' A' (f r)) (v : Module.Basis ι k A)
     (v' : Module.Basis ι k' A') (hv : ∀ i, F (v i) = v' i) (φ : A →ₐ[k] k) :

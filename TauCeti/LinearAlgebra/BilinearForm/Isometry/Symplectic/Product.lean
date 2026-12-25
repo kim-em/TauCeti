@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.Isometry.Symplectic.Coordinates
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Subdirect
 
+set_option doc.verso true
+
 /-!
 # Unbalanced unipotent pairs in symplectic spaces
 

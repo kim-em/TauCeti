@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.PDCode.Kauffman
 public import TauCeti.GroupTheory.Perm.SumCongr
 
+set_option doc.verso true
+
 /-!
 # Disjoint unions of PD-codes
 
@@ -15,16 +17,17 @@ Placing two diagrams in disjoint discs concatenates their crossings and arcs. Cr
 circles are retained separately. This operation allows a local diagram replacement on an isolated
 component to be used in the presence of an arbitrary surrounding diagram.
 
-The number of link components and the number of circles in each smoothing are additive. For
-nonempty diagrams the normalized convention `⟨unknot⟩ = 1` gives
-`⟨D ⊔ E⟩ = δ ⟨D⟩ ⟨E⟩`, where `δ = -(a² + a⁻²)`. The nonemptiness conditions matter:
-the empty diagram has bracket `1`, and adjoining it contributes no factor of `δ`.
+The number of link components and the number of circles in each smoothing are additive. For nonempty
+diagrams the normalized convention $`\langle \text{unknot} \rangle = 1` gives
+$`\langle D \sqcup E\rangle = \delta \langle D\rangle \langle E\rangle`, where
+$`\delta = -(a^2 + a^{-2})`. The nonemptiness conditions matter: the empty diagram has bracket $`1`,
+and adjoining it contributes no factor of $`\delta`.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 3
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 3
   (the state sum and its circle normalization).
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395–407.
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395–407.
 -/
 
 public section

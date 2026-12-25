@@ -6,42 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kulkarni–Nomizu product of bilinear forms
 
-The Kulkarni–Nomizu product of two bilinear forms `h` and `k` on a module `M` is the
+The Kulkarni–Nomizu product of two bilinear forms $`h` and $`k` on a module $`M` is the
 quadrilinear form
 
-`(h ⊙ k)(x, y, z, w) = h(x, w) k(y, z) + h(y, z) k(x, w) - h(x, z) k(y, w) - h(y, w) k(x, z)`.
+$`(h \odot k)(x, y, z, w) = h(x, w) k(y, z) + h(y, z) k(x, w) - h(x, z) k(y, w) - h(y, w) k(x, z)`.
 
 It is the basic way to build curvature-type tensors out of symmetric bilinear forms: with the
-convention `Rm(x, y, z, w) = ⟨R(x, y)z, w⟩`, the curvature tensor of a space of constant
-sectional curvature `κ` is `(κ / 2) (g ⊙ g)`, and the Weyl tensor of a Riemannian metric is the
-part of `Rm` left after removing the Kulkarni–Nomizu product of the Schouten tensor with `g`.
+convention $`\operatorname{Rm}(x, y, z, w) = \langle R(x, y)z, w \rangle`, the curvature tensor of a
+space of constant sectional curvature $`\kappa` is $`(\kappa / 2) (g \odot g)`, and the Weyl tensor
+of a Riemannian metric is the part of $`\operatorname{Rm}` left after removing the Kulkarni–Nomizu
+product of the Schouten tensor with $`g`.
 
 The product is bilinear and commutative, and is always alternating in its first and in its last
 pair of arguments: it vanishes when the two arguments of either pair coincide. In particular it is
-antisymmetric in each pair; alternation is the stronger property when `2` is a zero divisor in the
-scalar ring. For symmetric `h` and `k` it is moreover symmetric under interchanging the two pairs
+antisymmetric in each pair; alternation is the stronger property when $`2` is a zero divisor in the
+scalar ring. For symmetric $`h` and $`k` it is moreover symmetric under interchanging the two pairs
 and satisfies the first Bianchi identity, so it has all the algebraic symmetries of a Riemann
 curvature tensor.
 
 ## Main declarations
 
-* `LinearMap.BilinForm.kulkarniNomizu`: the Kulkarni–Nomizu product, as a bilinear map.
-* `LinearMap.BilinForm.kulkarniNomizu_comm`: the product is commutative.
-* `LinearMap.BilinForm.kulkarniNomizu_self_first` and
-  `LinearMap.BilinForm.kulkarniNomizu_self_last`: the product is alternating in its first and in
-  its last pair of arguments.
-* `LinearMap.BilinForm.IsSymm.kulkarniNomizu_swap_pairs` and
-  `LinearMap.BilinForm.IsSymm.kulkarniNomizu_cyclic_eq_zero`: pair interchange and the first
-  Bianchi identity for symmetric factors.
+* {forward}`LinearMap.BilinForm.kulkarniNomizu`: the Kulkarni–Nomizu product, as a bilinear map.
+* {forward}`LinearMap.BilinForm.kulkarniNomizu_comm`: the product is commutative.
+* {forward}`LinearMap.BilinForm.kulkarniNomizu_self_first` and
+  {forward}`LinearMap.BilinForm.kulkarniNomizu_self_last`: the product is alternating in its first
+  and in its last pair of arguments.
+* {forward}`LinearMap.BilinForm.IsSymm.kulkarniNomizu_swap_pairs` and
+  {forward}`LinearMap.BilinForm.IsSymm.kulkarniNomizu_cyclic_eq_zero`: pair interchange and the
+  first Bianchi identity for symmetric factors.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.G.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.G.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 7.
 -/
 
@@ -56,7 +60,8 @@ namespace LinearMap.BilinForm
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-- The Kulkarni–Nomizu product of two bilinear forms, bundled as a bilinear map:
-`(h ⊙ k)(x, y, z, w) = h(x, w) k(y, z) + h(y, z) k(x, w) - h(x, z) k(y, w) - h(y, w) k(x, z)`. -/
+$`(h \odot k)(x, y, z, w) = h(x, w) k(y, z) + h(y, z) k(x, w) - h(x, z) k(y, w) - h(y, w) k(x, z)`.
+-/
 def kulkarniNomizu :
     BilinForm R M →ₗ[R] BilinForm R M →ₗ[R] M →ₗ[R] M →ₗ[R] M →ₗ[R] M →ₗ[R] R :=
   LinearMap.mk₂ R

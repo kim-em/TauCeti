@@ -8,24 +8,29 @@ module
 public import TauCeti.KnotTheory.Khovanov.Computational
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import TauCeti.LinearAlgebra.Finsupp.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting the quantum grading of the Khovanov complex
 
-The ordinary complex is the native `GradedObject.total` of the quantum components.
-Its degreewise enhanced-state coordinates have no quantum constraint: each enhanced state
-belongs to exactly one quantum component. `quantumComplexDirectSumIso` identifies the ordinary
-coefficient-vector complex with this total as actual cochain complexes, retaining the signed
-saddle differential. In particular, maps, homotopies and homology can be transported along it
-using the native homological-complex API.
+The ordinary complex is the native
+{name (full := CategoryTheory.GradedObject.total)}`GradedObject.total` of the quantum components.
+Its degreewise enhanced-state coordinates have no quantum constraint: each enhanced state belongs to
+exactly one quantum component.
+{forward (full := TauCeti.OrientedPDCode.quantumComplexDirectSumIso)}`quantumComplexDirectSumIso`
+identifies the ordinary coefficient-vector complex with this total as actual cochain complexes,
+retaining the signed saddle differential. In particular, maps, homotopies and homology can be
+transported along it using the native homological-complex API.
 
 The construction uses categorical coproducts, not products over quantum degrees, so its terms
 remain finitely supported even without choosing a bound on quantum support.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §§2–3.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §§2–3.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §2.2.
 -/
 
@@ -45,7 +50,7 @@ variable {n : ℕ} (D : OrientedPDCode n)
 abbrev TotalEnhancedStateAt (i : ℤ) :=
   {e : D.toPDCode.EnhancedState // D.stateCochainDegree e.1 = i}
 
-/-- Every enhanced state in cochain degree `i` lies in exactly one quantum component. -/
+/-- Every enhanced state in cochain degree {lean}`i` lies in exactly one quantum component. -/
 def totalEnhancedStateAtEquiv (i : ℤ) :
     (Σ j : ℤ, D.EnhancedStateAt i j) ≃ D.TotalEnhancedStateAt i :=
   (Equiv.sigmaCongrRight fun j ↦ (D.enhancedStateAtEquiv i j).trans
@@ -71,8 +76,8 @@ variable (hD : D.toPDCode.IsPlanar) (R : Type u) [CommRing R]
 abbrev khovanovTotalComplex : CochainComplex (ModuleCat.{u} R) ℤ :=
   ∐ D.khovanovComplex hD R
 
-/-- Cochain complexes of `R`-modules have coproducts indexed by `Type`, as required by
-`GradedObject.total`. -/
+/-- Cochain complexes of {lean}`R`-modules have coproducts indexed by {lean}`Type`, as required by
+{name}`GradedObject.total`. -/
 instance : HasCoproducts.{0} (CochainComplex (ModuleCat.{u} R) ℤ) := .mk fun _ ↦ inferInstance
 
 /-- The ordinary complex is the native quantum total, not a product completion. -/
@@ -133,8 +138,9 @@ theorem quantumComplexDirectSumXIso_inv_single (i j : ℤ) (e : D.EnhancedStateA
   rw [← D.quantumComplexDirectSumXIso_hom_ι_basis hD R i j e]
   exact ModuleCat.inv_hom_apply _ _
 
-/-- The ordinary enhanced-state complex, with terms `TotalEnhancedStateAt i →₀ R` and
-differential conjugate to the signed tensor differential. -/
+/-- The ordinary enhanced-state complex, with terms
+$`\operatorname{TotalEnhancedStateAt}(i) \to_0 R` and differential conjugate to the signed tensor
+differential. -/
 -- Expose the body so term carriers elaborate as coefficient vectors in importing modules.
 @[expose] def khovanovTotalEnhancedComplex : CochainComplex (ModuleCat.{u} R) ℤ where
   X i := ModuleCat.of R (D.TotalEnhancedStateAt i →₀ R)

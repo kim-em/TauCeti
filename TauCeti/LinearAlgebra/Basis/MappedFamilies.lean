@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Dimension.Finite
 import TauCeti.LinearAlgebra.Basis.Basic
 
+set_option doc.verso true
+
 /-!
 # Bases selected from mapped generating families
 
@@ -16,8 +18,9 @@ from the images of the generators themselves. Index the basis in blocks by the m
 its vectors come. This makes it possible to use pointwise bounds on the generators and, for the
 same basis, bounds on whole blocks belonging to an individual map.
 
-This is the linear-algebra selection used in `New.star_inequality` in
-`grh/src/New/Reduction/MainInequality.lean` of lsernau/grh-lean (`72fead1`).
+This is the linear-algebra selection used in the source's star-inequality theorem in
+[grh/src/New/Reduction/MainInequality.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/MainInequality.lean)
+of lsernau/grh-lean (commit 72fead1).
 -/
 
 public section
@@ -26,8 +29,8 @@ open Module Set
 
 namespace TauCeti
 
-/-- Choose a basis of the sum of the images of the spans of `s i`, grouped by the originating map
-`f i`. Each basis vector is the image of an actual generator in `s i`, not a linear combination
+/-- Choose a basis of the sum of the images of the spans of $`s(i)`, grouped by the originating map
+$`f(i)`. Each basis vector is the image of an actual generator in $`s(i)`, not a linear combination
 of generators. Only the sum of images needs to be finite-dimensional. -/
 theorem exists_basis_iSup_map {K ι W : Type*} [DivisionRing K] [AddCommMonoid W] [Module K W]
     {V : ι → Type*} [∀ i, AddCommMonoid (V i)] [∀ i, Module K (V i)]

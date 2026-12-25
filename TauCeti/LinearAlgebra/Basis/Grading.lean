@@ -9,13 +9,15 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import TauCeti.Algebra.Module.GradedModule.HomogeneousPart
 
+set_option doc.verso true
+
 /-!
 # Coordinates in a homogeneous basis over a graded ring
 
-If a basis vector has degree `d`, its coordinate functional has degree `-d`.
+If a basis vector has degree $`d`, its coordinate functional has degree $`-d`.
 The coefficient ring may have nonzero graded pieces away from degree zero. Thus a
-homogeneous vector of degree `p` has its corresponding coordinate in degree `p-d`,
-rather than a coordinate that necessarily vanishes when `p ≠ d`.
+homogeneous vector of degree $`p` has its corresponding coordinate in degree $`p-d`,
+rather than a coordinate that necessarily vanishes when $`p \ne d`.
 -/
 
 public section

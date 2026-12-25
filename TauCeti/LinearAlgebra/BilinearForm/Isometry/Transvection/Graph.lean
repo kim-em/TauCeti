@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.Isometry.Symplectic.Generation
 public import TauCeti.LinearAlgebra.Span.Preconnected
 
+set_option doc.verso true
+
 /-!
 # Generating transvections along a connected graph
 
@@ -30,7 +32,8 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
   {ω : LinearMap.BilinForm K V} (hω : ω.IsAlt)
   {S : Type*} [SetLike S ω.isometryGroup] [SubmonoidClass S ω.isometryGroup] {H : S}
 
-/-- Perturb `x` by `z` in the old subspace, add `y`, then remove the perturbation. -/
+/-- Perturb {lean}`x` by {lean}`z` in the old subspace, add {lean}`y`, then remove the perturbation.
+-/
 private theorem transvection_add_of_neighbor {U : Submodule K V}
     (hU : ∀ u ∈ U, ∀ t, hω.symplecticTransvection u t ∈ H)
     {x y z : V} (hx : x ∈ U) (hz : z ∈ U)
@@ -82,7 +85,7 @@ private theorem transvection_sup_span_singleton {U : Submodule K V}
     exact hω.transvection_add_of_neighbor hU hx hz hy' hxy hzy hn t
   exact hω.symplecticTransvection_add_mem_of_pairing_ne_zero (hU _ hx) hy' hxy t
 
-/-- **Transvections along a connected graph.** If the pairing is nonzero along each edge
+/-- *Transvections along a connected graph.* If the pairing is nonzero along each edge
 of a preconnected graph, a submonoid containing the transvection subgroup at each vertex
 contains all transvections along the span. Neither the span nor the ambient space needs
 to be nondegenerate. -/

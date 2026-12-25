@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.CausalCharacter
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.Basic
 
+set_option doc.verso true
+
 /-!
 # Orthogonal complements of timelike vectors
 
@@ -21,8 +23,8 @@ namespace LinearMap.BilinForm.IsLorentzian
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {b : LinearMap.BilinForm ℝ V} {v : V}
 
-/-- For a Lorentzian form `b` and a timelike vector `v`, the restriction of `b` to the
-orthogonal complement of the line spanned by `v` has positive definite quadratic form. -/
+/-- For a Lorentzian form {lean}`b` and a timelike vector {lean}`v`, the restriction of {lean}`b` to
+the orthogonal complement of the line spanned by {lean}`v` has positive definite quadratic form. -/
 theorem posDef_restrict_orthogonal_span_singleton (hb : b.IsLorentzian) (hv : b.IsTimelike v) :
     (b.restrict (b.orthogonal (Submodule.span ℝ ({v} : Set V)))).toQuadraticMap.PosDef := by
   intro w hw

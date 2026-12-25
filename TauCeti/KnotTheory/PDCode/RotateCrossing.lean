@@ -8,24 +8,27 @@ module
 public import TauCeti.KnotTheory.PDCode.Kauffman
 public import TauCeti.KnotTheory.PDCode.Oriented.Component
 public import TauCeti.KnotTheory.PDCode.Planar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reading a crossing of a PD-code from another slot
 
 A PD-code lists the four half-edges at each crossing counterclockwise, starting from an arbitrary
-slot. Reading the crossing `i` from its next slot counterclockwise instead gives another code for
-the same diagram, `TauCeti.PDCode.rotateCrossing D i`: slot `k` of crossing `i` in the new code is
-slot `k + 1` in the old one, and every other crossing is read as before. The two local strands at
-`i` exchange the parities of their slots, so the over-pair indicator of `i` flips. Relabelling
-(`TauCeti.PDCode.relabel`) renames half-edges and crossings but keeps the slot of every
-half-edge, so it cannot change where the reading of a crossing starts; relabellings and these
-rotations together are the isomorphisms of PD-codes. Local moves such as the third Reidemeister
-move fix the slots at which their tangle meets each crossing, and the rotations let them apply to
-a tangle however its crossings happen to be read.
+slot. Reading the crossing $`i` from its next slot counterclockwise instead gives another code for
+the same diagram, {forward_lean}`TauCeti.PDCode.rotateCrossing D i`: slot $`k` of crossing $`i` in
+the new code is slot $`k + 1` in the old one, and every other crossing is read as before. The two
+local strands at $`i` exchange the parities of their slots, so the over-pair indicator of $`i`
+flips. Relabelling ({name}`TauCeti.PDCode.relabel`) renames half-edges and crossings but keeps the
+slot of every half-edge, so it cannot change where the reading of a crossing starts; relabellings
+and these rotations together are the isomorphisms of PD-codes. Local moves such as the third
+Reidemeister move fix the slots at which their tangle meets each crossing, and the rotations let
+them apply to a tangle however its crossings happen to be read.
 
-The rotation leaves the underlying `4`-valent graph unchanged: it keeps the crossing rotation, and
+The rotation leaves the underlying $`4`-valent graph unchanged: it keeps the crossing rotation, and
 so the faces and planarity, and the crossing turn, and so the components. It exchanges the two
-local smoothings at `i` exactly as it flips the over-pair indicator, so every state smooths the
+local smoothings at $`i` exactly as it flips the over-pair indicator, so every state smooths the
 diagram into the same circles, and the Kauffman bracket is unchanged. On an oriented code it keeps
 the orientation of every half-edge and the sign of every crossing, so the writhe-normalized bracket
 is unchanged too, and every link component keeps its half-edge representatives and crossing-free
@@ -33,24 +36,26 @@ label.
 
 ## Main definitions
 
-* `TauCeti.PDCode.rotateCrossing`: read one crossing of a PD-code from its next slot.
-* `TauCeti.OrientedPDCode.rotateCrossing`: the same for an oriented PD-code.
-* `TauCeti.OrientedPDCode.rotateCrossingComponentEquiv`: the labelled component bijection across a
-  crossing-slot rotation.
+* {forward}`TauCeti.PDCode.rotateCrossing`: read one crossing of a PD-code from its next slot.
+* {forward}`TauCeti.OrientedPDCode.rotateCrossing`: the same for an oriented PD-code.
+* {forward}`TauCeti.OrientedPDCode.rotateCrossingComponentEquiv`: the labelled component bijection
+  across a crossing-slot rotation.
 
 ## Main results
 
-* `TauCeti.PDCode.toPermutationTriple_rotateCrossing` and
-  `TauCeti.PDCode.isPlanar_rotateCrossing`: the rotation keeps the underlying graph and planarity.
-* `TauCeti.PDCode.componentCount_rotateCrossing`: the rotation keeps the number of components.
-* `TauCeti.PDCode.kauffmanBracket_rotateCrossing`: the rotation keeps the Kauffman bracket.
-* `TauCeti.OrientedPDCode.crossingSign_rotateCrossing` and
-  `TauCeti.OrientedPDCode.normalizedKauffmanBracket_rotateCrossing`: the rotation keeps every
-  crossing sign and the writhe-normalized bracket.
+* {forward}`TauCeti.PDCode.toPermutationTriple_rotateCrossing` and
+  {forward}`TauCeti.PDCode.isPlanar_rotateCrossing`: the rotation keeps the underlying graph and
+  planarity.
+* {forward}`TauCeti.PDCode.componentCount_rotateCrossing`: the rotation keeps the number of
+  components.
+* {forward}`TauCeti.PDCode.kauffmanBracket_rotateCrossing`: the rotation keeps the Kauffman bracket.
+* {forward}`TauCeti.OrientedPDCode.crossingSign_rotateCrossing` and
+  {forward}`TauCeti.OrientedPDCode.normalizedKauffmanBracket_rotateCrossing`: the rotation keeps
+  every crossing sign and the writhe-normalized bracket.
 
 ## References
 
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2-3 (the PD convention, reading each
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2-3 (the PD convention, reading each
   crossing counterclockwise).
 -/
 
@@ -64,9 +69,10 @@ namespace PDCode
 
 variable {n : ℕ}
 
-/-- Read the crossing `i` of a PD-code from its next slot counterclockwise: slot `k` of `i` in the
-new code is slot `k + 1` in `D`. The local strand on slots `0` and `2` becomes the one on slots
-`1` and `3`, so the over-pair indicator of `i` flips. The new code describes the same diagram. -/
+/-- Read the crossing {lean}`i` of a PD-code from its next slot counterclockwise: slot $`k` of
+{lean}`i` in the new code is slot $`k + 1` in {lean}`D`. The local strand on slots $`0` and $`2`
+becomes the one on slots $`1` and $`3`, so the over-pair indicator of {lean}`i` flips. The new code
+describes the same diagram. -/
 def rotateCrossing (D : PDCode n) (i : Fin n) : PDCode n where
   halfEdge := D.halfEdge * (crossingSlotEquiv n).permCongr
     (prodCongrRight fun j ↦ if j = i then finRotate 4 else 1)
@@ -78,7 +84,7 @@ section RotateCrossing
 
 variable (D : PDCode n) (i : Fin n)
 
-/-- Slot `k` of the rotated crossing is slot `k + 1` of the old one. -/
+/-- Slot $`k` of the rotated crossing is slot $`k + 1` of the old one. -/
 @[simp] theorem rotateCrossing_crossing_self (slot : Fin 4) :
     (D.rotateCrossing i).halfEdge (crossingSlotEquiv n (i, slot)) =
       D.halfEdge (crossingSlotEquiv n (i, slot + 1)) := by
@@ -107,7 +113,7 @@ variable (D : PDCode n) (i : Fin n)
     (D.rotateCrossing i).overPair j = D.overPair j := by
   simp [rotateCrossing, hj]
 
-/-- Rotating a crossing `k` times shifts the slots of that crossing by `k • 1`. -/
+/-- Rotating a crossing {lean}`k` times shifts the slots of that crossing by $`k \cdot 1`. -/
 @[simp] theorem iterate_rotateCrossing_crossing_self (k : ℕ) (slot : Fin 4) :
     ((fun E : PDCode n ↦ E.rotateCrossing i)^[k] D).halfEdge (crossingSlotEquiv n (i, slot)) =
       D.halfEdge (crossingSlotEquiv n (i, slot + k • 1)) := by
@@ -117,7 +123,7 @@ variable (D : PDCode n) (i : Fin n)
     rw [Function.iterate_succ_apply', rotateCrossing_crossing_self, ih, succ_nsmul, add_assoc,
       add_comm 1]
 
-/-- Rotating a crossing `k` times keeps the slots of all other crossings. -/
+/-- Rotating a crossing {lean}`k` times keeps the slots of all other crossings. -/
 @[simp] theorem iterate_rotateCrossing_crossing_of_ne (k : ℕ) {j : Fin n} (hj : j ≠ i)
     (slot : Fin 4) :
     ((fun E : PDCode n ↦ E.rotateCrossing i)^[k] D).halfEdge (crossingSlotEquiv n (j, slot)) =
@@ -126,20 +132,20 @@ variable (D : PDCode n) (i : Fin n)
     (g := fun E : PDCode n ↦ E.halfEdge (crossingSlotEquiv n (j, slot)))
     (funext fun E ↦ rotateCrossing_crossing_of_ne E i hj slot) k) D
 
-/-- Rotating a crossing `k` times keeps the arc pairing. -/
+/-- Rotating a crossing {lean}`k` times keeps the arc pairing. -/
 @[simp] theorem iterate_rotateCrossing_edgePair (k : ℕ) :
     ((fun E : PDCode n ↦ E.rotateCrossing i)^[k] D).edgePair = D.edgePair :=
   congrFun (Function.iterate_invariant (g := fun E : PDCode n ↦ E.edgePair)
     (funext fun E ↦ rotateCrossing_edgePair E i) k) D
 
-/-- Rotating a crossing `k` times keeps the crossing-free component count. -/
+/-- Rotating a crossing {lean}`k` times keeps the crossing-free component count. -/
 @[simp] theorem iterate_rotateCrossing_crossinglessComponentCount (k : ℕ) :
     ((fun E : PDCode n ↦ E.rotateCrossing i)^[k] D).crossinglessComponentCount =
       D.crossinglessComponentCount :=
   congrFun (Function.iterate_invariant (g := fun E : PDCode n ↦ E.crossinglessComponentCount)
     (funext fun E ↦ rotateCrossing_crossinglessComponentCount E i) k) D
 
-/-- Rotating a crossing `k` times flips its over-pair indicator when `k` is odd. -/
+/-- Rotating a crossing {lean}`k` times flips its over-pair indicator when {lean}`k` is odd. -/
 @[simp] theorem iterate_rotateCrossing_overPair_self (k : ℕ) :
     ((fun E : PDCode n ↦ E.rotateCrossing i)^[k] D).overPair i =
       (D.overPair i ^^ decide (k % 2 = 1)) := by
@@ -150,14 +156,14 @@ variable (D : PDCode n) (i : Fin n)
     rcases Nat.mod_two_eq_zero_or_one k with h | h <;>
       simp [h, Nat.succ_mod_two_eq_one_iff]
 
-/-- Rotating a crossing `k` times keeps the over-pair indicators of all other crossings. -/
+/-- Rotating a crossing {lean}`k` times keeps the over-pair indicators of all other crossings. -/
 @[simp] theorem iterate_rotateCrossing_overPair_of_ne (k : ℕ) {j : Fin n} (hj : j ≠ i) :
     ((fun E : PDCode n ↦ E.rotateCrossing i)^[k] D).overPair j = D.overPair j :=
   congrFun (Function.iterate_invariant (g := fun E : PDCode n ↦ E.overPair j)
     (funext fun E ↦ rotateCrossing_overPair_of_ne E i hj) k) D
 
-/-- Every half-edge of the rotated code is the one in a slot of `D`, read at the same crossing;
-the rotation only shifts the slots of `i`. -/
+/-- Every half-edge of the rotated code is the one in a slot of {lean}`D`, read at the same
+crossing; the rotation only shifts the slots of {lean}`i`. -/
 private theorem rotateCrossing_halfEdge (j : Fin n) (slot : Fin 4) :
     (D.rotateCrossing i).halfEdge (crossingSlotEquiv n (j, slot)) =
       D.halfEdge (crossingSlotEquiv n (j, if j = i then slot + 1 else slot)) := by
@@ -232,8 +238,8 @@ private theorem slotSmoothing_not_add_one (c : Bool) (slot : Fin 4) :
   cases c <;> simp only [Bool.not_false, Bool.not_true, slotSmoothing_true, slotSmoothing_false] <;>
     decide
 
-/-- Smoothing the rotated code by a family of local smoothings is smoothing `D` by the family with
-the other local smoothing at `i`. -/
+/-- Smoothing the rotated code by a family of local smoothings is smoothing {lean}`D` by the family
+with the other local smoothing at {lean}`i`. -/
 theorem smoothingTurn_rotateCrossing (b : Fin n → Bool) :
     (D.rotateCrossing i).smoothingTurn b = D.smoothingTurn (Function.update b i (!b i)) := by
   ext h
@@ -256,19 +262,19 @@ theorem smoothingChoice_rotateCrossing (s : Fin n → Bool) :
     cases hs : s j <;> simp [hs]
   · cases hs : s j <;> simp [hs, hj]
 
-/-- Every state smooths the rotated code into the same circles as `D`. -/
+/-- Every state smooths the rotated code into the same circles as {lean}`D`. -/
 @[simp] theorem statePerm_rotateCrossing (s : Fin n → Bool) :
     (D.rotateCrossing i).statePerm s = D.statePerm s := by
   rw [statePerm_def, statePerm_def, smoothingTurn_rotateCrossing, smoothingChoice_rotateCrossing,
     rotateCrossing_edgePair]
   simp
 
-/-- Every state leaves as many circles in the rotated code as in `D`. -/
+/-- Every state leaves as many circles in the rotated code as in {lean}`D`. -/
 @[simp] theorem stateLoopCount_rotateCrossing (s : Fin n → Bool) :
     (D.rotateCrossing i).stateLoopCount s = D.stateLoopCount s := by
   simp [stateLoopCount_def]
 
-/-- **The rotation keeps the Kauffman bracket.** -/
+/-- *The rotation keeps the Kauffman bracket.* -/
 @[simp] theorem kauffmanBracket_rotateCrossing {R : Type*} [CommRing R] (a : Rˣ) :
     (D.rotateCrossing i).kauffmanBracket a = D.kauffmanBracket a := by
   simp [kauffmanBracket_def]
@@ -287,8 +293,8 @@ private theorem oppositeCrossingSlot_add_one (slot : Fin 4) :
   simp only [PDCode.oppositeCrossingSlot_apply]
   abel
 
-/-- Read the crossing `i` of an oriented PD-code from its next slot counterclockwise, keeping the
-orientation of every half-edge. -/
+/-- Read the crossing {lean}`i` of an oriented PD-code from its next slot counterclockwise, keeping
+the orientation of every half-edge. -/
 def rotateCrossing (D : OrientedPDCode n) (i : Fin n) : OrientedPDCode n where
   toPDCode := D.toPDCode.rotateCrossing i
   orientation := D.orientation
@@ -317,20 +323,20 @@ variable (D : OrientedPDCode n) (i : Fin n)
 @[simp] theorem rotateCrossing_crossinglessComponents :
     (D.rotateCrossing i).crossinglessComponents = D.crossinglessComponents := (rfl)
 
-/-- Forgetting orientation commutes with rotating a crossing `k` times. -/
+/-- Forgetting orientation commutes with rotating a crossing {lean}`k` times. -/
 @[simp] theorem toPDCode_iterate_rotateCrossing (k : ℕ) :
     ((fun E : OrientedPDCode n ↦ E.rotateCrossing i)^[k] D).toPDCode =
       (fun E : PDCode n ↦ E.rotateCrossing i)^[k] D.toPDCode :=
   Function.Semiconj.iterate_right (f := OrientedPDCode.toPDCode)
     (fun E ↦ toPDCode_rotateCrossing E i) k D
 
-/-- Rotating a crossing `k` times keeps the orientation of every half-edge. -/
+/-- Rotating a crossing {lean}`k` times keeps the orientation of every half-edge. -/
 @[simp] theorem iterate_rotateCrossing_orientation (k : ℕ) :
     ((fun E : OrientedPDCode n ↦ E.rotateCrossing i)^[k] D).orientation = D.orientation :=
   congrFun (Function.iterate_invariant (g := fun E : OrientedPDCode n ↦ E.orientation)
     (funext fun E ↦ rotateCrossing_orientation E i) k) D
 
-/-- Rotating a crossing `k` times keeps the oriented crossing-free circles. -/
+/-- Rotating a crossing {lean}`k` times keeps the oriented crossing-free circles. -/
 @[simp] theorem iterate_rotateCrossing_crossinglessComponents (k : ℕ) :
     ((fun E : OrientedPDCode n ↦ E.rotateCrossing i)^[k] D).crossinglessComponents =
       D.crossinglessComponents :=
@@ -350,8 +356,8 @@ variable (D : OrientedPDCode n) (i : Fin n)
   · funext x; simp
   · simp
 
-/-- **The rotation keeps every crossing sign.** At the rotated crossing both the orientation
-parity of slots `0` and `1` and the over-pair indicator flip. -/
+/-- *The rotation keeps every crossing sign.* At the rotated crossing both the orientation
+parity of slots $`0` and $`1` and the over-pair indicator flip. -/
 @[simp] theorem crossingSign_rotateCrossing (j : Fin n) :
     (D.rotateCrossing i).crossingSign j = D.crossingSign j := by
   by_cases hj : j = i
@@ -372,7 +378,7 @@ parity of slots `0` and `1` and the over-pair indicator flip. -/
 @[simp] theorem writhe_rotateCrossing : (D.rotateCrossing i).writhe = D.writhe := by
   simp [writhe_def]
 
-/-- **The rotation keeps the writhe-normalized Kauffman bracket.** -/
+/-- *The rotation keeps the writhe-normalized Kauffman bracket.* -/
 @[simp] theorem normalizedKauffmanBracket_rotateCrossing {R : Type*} [CommRing R] (a : Rˣ) :
     (D.rotateCrossing i).normalizedKauffmanBracket a = D.normalizedKauffmanBracket a := by
   simp [normalizedKauffmanBracket_def]

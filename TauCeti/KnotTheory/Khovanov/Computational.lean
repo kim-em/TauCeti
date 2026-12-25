@@ -7,26 +7,31 @@ module
 
 public import TauCeti.KnotTheory.Khovanov.Complex
 public import Mathlib.LinearAlgebra.StdBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Enhanced-state coordinates for the Khovanov complex
 
 Each quantum component of the normalized tensor complex has a finite basis of enhanced states.
-We index a state by its subset of B-smoothings and label its actual resolved circles by `1` and
-`X`. The two degree constraints are built into the index, so this also covers absent bidegrees
+We index a state by its subset of B-smoothings and label its actual resolved circles by $`1` and
+$`X`. The two degree constraints are built into the index, so this also covers absent bidegrees
 and the empty diagram without exceptional choices of basis.
 
-`khovanovEnhancedBasis` gives this basis, and `khovanovEnhancedComplex` is the native cochain
-complex of finitely supported coefficient vectors in it. The comparison
-`khovanovEnhancedComplexIso` is a cochain isomorphism, not just an equality of ranks. Its
-coordinate formula reads the circle-basis coefficients of each state projection. Thus the
-computational model retains the original signed saddle differential, and can be used to
-transport maps and homology from the tensor model.
+{forward (full := TauCeti.OrientedPDCode.khovanovEnhancedBasis)}`khovanovEnhancedBasis` gives this
+basis, and
+{forward (full := TauCeti.OrientedPDCode.khovanovEnhancedComplex)}`khovanovEnhancedComplex` is the
+native cochain complex of finitely supported coefficient vectors in it. The comparison
+{forward (full := TauCeti.OrientedPDCode.khovanovEnhancedComplexIso)}`khovanovEnhancedComplexIso` is
+a cochain isomorphism, not just an equality of ranks. Its coordinate formula reads the circle-basis
+coefficients of each state projection. Thus the computational model retains the original signed
+saddle differential, and can be used to transport maps and homology from the tensor model.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §§2–3.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §§2–3.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §2.2.
 -/
 
@@ -42,8 +47,8 @@ universe u
 
 variable {n : ℕ} (D : OrientedPDCode n)
 
-/-- Enhanced states of normalized bidegree `(i,j)`, indexed by their B-smoothing subsets.
-`false` labels a circle by `1`, and `true` labels it by `X`. -/
+/-- Enhanced states of normalized bidegree $`(i,j)`, indexed by their B-smoothing subsets.
+{name}`false` labels a circle by $`1`, and {name}`true` labels it by $`X`. -/
 abbrev EnhancedStateAt (i j : ℤ) :=
   Σ S : {S : Finset (Fin n) // (#S : ℤ) = i + D.negativeCrossingCount},
     {l : D.toPDCode.ResolvedCircle (PDCode.cubeState S.val) → Bool //
@@ -84,7 +89,7 @@ theorem EnhancedStateAt.enhancedQuantumDegree_toEnhancedState {i j : ℤ}
   simp only [EnhancedStateAt.toEnhancedState_def, enhancedQuantumDegree_def, e.2.property]
   omega
 
-/-- Cube-subset indexing gives exactly the native enhanced states of bidegree `(i,j)`. -/
+/-- Cube-subset indexing gives exactly the native enhanced states of bidegree $`(i,j)`. -/
 def enhancedStateAtEquiv (i j : ℤ) :
     D.EnhancedStateAt i j ≃
       {e : D.toPDCode.EnhancedState //
@@ -234,9 +239,11 @@ theorem khovanovEnhancedComplexIso_inv_f (i : ℤ) :
     (D.khovanovEnhancedComplexIso hD R j).inv.f i =
       ModuleCat.ofHom (D.khovanovEnhancedBasis hD R j i).repr.symm.toLinearMap := (rfl)
 
-/-- In enhanced-state coordinates the differential on a homogeneous state vector is the
-sum over the missing crossings, with the original cube signs. Each cube edge in this formula
-is the actual merge or split by `resolutionCube_map_homOfLE_insert_comp_resolutionCubeι`. -/
+/-- In enhanced-state coordinates the differential on a homogeneous state vector is the sum over the
+missing crossings, with the original cube signs. Each cube edge in this formula is the actual merge
+or split by
+{name (full := TauCeti.PDCode.resolutionCube_map_homOfLE_insert_comp_resolutionCubeι)}`resolutionCube_map_homOfLE_insert_comp_resolutionCubeι`.
+-/
 theorem khovanovEnhancedComplex_d_repr_ι {i : ℤ}
     (S : {S : Finset (Fin n) // (#S : ℤ) = i + D.negativeCrossingCount})
     (x : (D.toPDCode.resolutionCube hD R

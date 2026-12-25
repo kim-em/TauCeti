@@ -6,43 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.PDCode.Reidemeister.Three.Kauffman
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The third Reidemeister move on oriented PD-codes
 
-`TauCeti.PDCode.reidemeisterThree` replaces the triangular tangle `σ₁ σ₂ σ₁` at three crossings of
-a PD-code by `σ₂ σ₁ σ₂`, moving the twelve local half-edges by the permutation
-`TauCeti.PDCode.reidemeisterThreePerm`. This file lifts the move to oriented codes. Each of the
-three strands of the tangle keeps its direction, so every half-edge takes the orientation of the
-half-edge it is moved from, and the oriented move takes no data beyond the unoriented one. The
-strands may be oriented in any of the eight ways.
+{name}`TauCeti.PDCode.reidemeisterThree` replaces the triangular tangle
+$`\sigma_1 \sigma_2 \sigma_1` at three crossings of a PD-code by $`\sigma_2 \sigma_1 \sigma_2`,
+moving the twelve local half-edges by the permutation {name}`TauCeti.PDCode.reidemeisterThreePerm`.
+This file lifts the move to oriented codes. Each of the three strands of the tangle keeps its
+direction, so every half-edge takes the orientation of the half-edge it is moved from, and the
+oriented move takes no data beyond the unoriented one. The strands may be oriented in any of the
+eight ways.
 
-The three crossings of the new tangle carry the signs of the old ones, with the first and the
-third crossing exchanging their signs, exactly as they exchange their over-pair indicators. So the
-move keeps the writhe. Together with the invariance of the Kauffman bracket
-(`TauCeti.PDCode.kauffmanBracket_reidemeisterThree`), this makes the writhe-normalized Kauffman
-bracket invariant under the oriented third Reidemeister move. The sign and writhe statements only
-use the three internal arcs of the triangle, not the height order of its strands.
+The three crossings of the new tangle carry the signs of the old ones, with the first and the third
+crossing exchanging their signs, exactly as they exchange their over-pair indicators. So the move
+keeps the writhe. Together with the invariance of the Kauffman bracket
+({name}`TauCeti.PDCode.kauffmanBracket_reidemeisterThree`), this makes the writhe-normalized
+Kauffman bracket invariant under the oriented third Reidemeister move. The sign and writhe
+statements only use the three internal arcs of the triangle, not the height order of its strands.
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.reidemeisterThree`: the third Reidemeister move on an oriented code.
+* {forward}`TauCeti.OrientedPDCode.reidemeisterThree`: the third Reidemeister move on an oriented
+  code.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.crossingSign_reidemeisterThree`: the move exchanges the signs of the
-  first and third crossing of the triangle and keeps every other sign.
-* `TauCeti.OrientedPDCode.writhe_reidemeisterThree`: the move keeps the writhe.
-* `TauCeti.OrientedPDCode.normalizedKauffmanBracket_reidemeisterThree`: the writhe-normalized
-  Kauffman bracket is invariant under the move.
-* `TauCeti.OrientedPDCode.mirror_reidemeisterThree` and
-  `TauCeti.OrientedPDCode.reverse_reidemeisterThree`: the move commutes with reflection and with
-  reversal.
+* {forward}`TauCeti.OrientedPDCode.crossingSign_reidemeisterThree`: the move exchanges the signs of
+  the first and third crossing of the triangle and keeps every other sign.
+* {forward}`TauCeti.OrientedPDCode.writhe_reidemeisterThree`: the move keeps the writhe.
+* {forward}`TauCeti.OrientedPDCode.normalizedKauffmanBracket_reidemeisterThree`: the
+  writhe-normalized Kauffman bracket is invariant under the move.
+* {forward}`TauCeti.OrientedPDCode.mirror_reidemeisterThree` and
+  {forward}`TauCeti.OrientedPDCode.reverse_reidemeisterThree`: the move commutes with reflection and
+  with reversal.
 
 ## References
 
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395-407.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395-407.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1
   (oriented Reidemeister moves) and Chapter 3 (the writhe and the Jones polynomial from the
   bracket).
 -/
@@ -57,11 +62,11 @@ open PDCode
 
 variable {n : ℕ}
 
-/-- **The third Reidemeister move on an oriented PD-code**: the rewire
-`TauCeti.PDCode.reidemeisterThree` at the crossings `c 0`, `c 1`, `c 2`, with every half-edge
-oriented as the half-edge that `TauCeti.PDCode.reidemeisterThreePerm` moves to it, so that each
-strand of the tangle keeps its direction. It is a Reidemeister move when the three crossings
-satisfy `TauCeti.PDCode.HasReidemeisterThreeTriangle`. -/
+/-- *The third Reidemeister move on an oriented PD-code*: the rewire
+{name}`TauCeti.PDCode.reidemeisterThree` at the crossings {lean}`c 0`, {lean}`c 1`, {lean}`c 2`,
+with every half-edge oriented as the half-edge that {name}`TauCeti.PDCode.reidemeisterThreePerm`
+moves to it, so that each strand of the tangle keeps its direction. It is a Reidemeister move when
+the three crossings satisfy {name}`TauCeti.PDCode.HasReidemeisterThreeTriangle`. -/
 def reidemeisterThree (D : OrientedPDCode n) (c : Fin 3 ↪ Fin n) : OrientedPDCode n where
   toPDCode := D.toPDCode.reidemeisterThree c
   orientation x := D.orientation ((D.reidemeisterThreePerm c).symm x)
@@ -186,7 +191,7 @@ private theorem crossingSign_reidemeisterThree_triangle (h : D.HasReidemeisterTh
   · exact hsign 2 0 1 2 0 2 (by decide) (hslot _ _ _ _ rfl) (hslot _ _ _ _ rfl)
       (by simp only [h₁₀, h₂₂])
 
-/-- **The oriented third Reidemeister move permutes the crossing signs**: the first and the third
+/-- *The oriented third Reidemeister move permutes the crossing signs*: the first and the third
 crossing of the triangle exchange their signs, and every other crossing keeps its sign. Only the
 three internal arcs of the triangle are needed, not the height order of its strands. -/
 @[simp]
@@ -202,15 +207,15 @@ theorem crossingSign_reidemeisterThree (h : D.HasReidemeisterThreeTriangleArcs c
       orientation_reidemeisterThree_crossing_of_notMem D c hi, reidemeisterThree_overPair,
       Equiv.swap_apply_of_ne_of_ne h₀ h₂]
 
-/-- **The oriented third Reidemeister move keeps the writhe.** -/
+/-- *The oriented third Reidemeister move keeps the writhe.* -/
 @[simp]
 theorem writhe_reidemeisterThree (h : D.HasReidemeisterThreeTriangleArcs c) :
     (D.reidemeisterThree c).writhe = D.writhe := by
   simp only [writhe_def, crossingSign_reidemeisterThree D c h]
   exact Equiv.sum_comp (Equiv.swap (c 0) (c 2)) D.crossingSign
 
-/-- **The writhe-normalized Kauffman bracket is invariant under the oriented third Reidemeister
-move**, for every surrounding diagram and all six height orders of the three strands. -/
+/-- *The writhe-normalized Kauffman bracket is invariant under the oriented third Reidemeister
+move*, for every surrounding diagram and all six height orders of the three strands. -/
 @[simp]
 theorem normalizedKauffmanBracket_reidemeisterThree (h : D.HasReidemeisterThreeTriangle c)
     {R : Type*} [CommRing R] (a : Rˣ) :

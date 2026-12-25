@@ -7,22 +7,26 @@ module
 
 public import TauCeti.LinearAlgebra.BilinearForm.JordanSplitting.Basic
 import TauCeti.LinearAlgebra.Submodule.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan splittings of orthogonal sums
 
 Jordan splittings of two forms combine scale by scale into a Jordan splitting of their orthogonal
-sum: if `N` is a Jordan splitting of a form `B` on `M` and `N'` one of a form `C`
-on `M'`, then the products `N i × N' i` form a Jordan splitting of the block-diagonal form
-`B.prod C` on `M × M'` (`LinearMap.BilinForm.IsJordanSplitting.prod`). This is how the Jordan
-data of an orthogonal sum of lattices are read off those of the summands. In particular, for
-units `a` and `b` the diagonal form `⟨π ^ k * a⟩ ⊕ ⟨π ^ l * b⟩` has the Jordan splitting whose
-constituents of scales `π ^ k` and `π ^ l` are its two summands
-(`LinearMap.BilinForm.isJordanSplitting_prod_toBilin'`).
+sum: if $`N` is a Jordan splitting of a form $`B` on $`M` and $`N'` one of a form $`C` on $`M'`,
+then the products $`N i \times N' i` form a Jordan splitting of the block-diagonal form
+{name}`LinearMap.BilinForm.prod` of $`B` and $`C` on $`M \times M'`
+({forward}`LinearMap.BilinForm.IsJordanSplitting.prod`). This is how the Jordan data of an
+orthogonal sum of lattices are read off those of the summands. In particular, for units $`a` and
+$`b` the diagonal form $`\langle\pi^k \cdot a\rangle \oplus \langle\pi^l \cdot b\rangle` has the
+Jordan splitting whose constituents of scales $`\pi^k` and $`\pi^l` are its two summands
+({forward}`LinearMap.BilinForm.isJordanSplitting_prod_toBilin'`).
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §91C.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §91C.
 -/
 
 public section
@@ -35,9 +39,9 @@ variable {R M M' : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGro
   [Module R M'] {B : BilinForm R M} {C : BilinForm R M'} {π : R} {N : ℕ → Submodule R M}
   {N' : ℕ → Submodule R M'}
 
-/-- **Jordan splittings of an orthogonal sum.** If `N` and `N'` are Jordan splittings of the
-forms `B` and `C` with respect to `π`, then the products `N i × N' i` form a Jordan splitting of
-the block-diagonal form `B.prod C`. -/
+/-- *Jordan splittings of an orthogonal sum.* If {lean}`N` and {lean}`N'` are Jordan splittings of
+the forms {lean}`B` and {lean}`C` with respect to {lean}`π`, then the products $`N i \times N' i`
+form a Jordan splitting of the block-diagonal form {lean}`B.prod C`. -/
 theorem IsJordanSplitting.prod (h : B.IsJordanSplitting π N) (h' : C.IsJordanSplitting π N') :
     (B.prod C).IsJordanSplitting π (fun i ↦ (N i).prod (N' i)) where
   isInternal := by
@@ -53,8 +57,10 @@ theorem IsJordanSplitting.prod (h : B.IsJordanSplitting π N) (h' : C.IsJordanSp
       add_zero]
   isModular i := (h.isModular i).restrict_prod (h'.isModular i)
 
-/-- **The diagonal Jordan splitting of `⟨π ^ k * a⟩ ⊕ ⟨π ^ l * b⟩`.** For units `a` and `b`, the
-two summands are the constituents of scales `π ^ k` and `π ^ l` of a Jordan splitting. -/
+/-- *The diagonal Jordan splitting of
+$`\langle\pi^k \cdot a\rangle \oplus \langle\pi^l \cdot b\rangle`.* For units {lean}`a` and
+{lean}`b`, the two summands are the constituents of scales $`\pi^k` and $`\pi^l` of a Jordan
+splitting. -/
 theorem isJordanSplitting_prod_toBilin' {a b c d : R} (ha : IsUnit a) (hb : IsUnit b) {k l : ℕ}
     (hc : c = π ^ k * a) (hd : d = π ^ l * b) :
     ((Matrix.toBilin' !![c]).prod (Matrix.toBilin' !![d])).IsJordanSplitting π

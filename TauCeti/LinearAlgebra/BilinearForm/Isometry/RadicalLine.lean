@@ -10,20 +10,22 @@ public import Mathlib.LinearAlgebra.Quotient.Bilinear
 public import Mathlib.GroupTheory.GroupExtension.Basic
 public import TauCeti.LinearAlgebra.Dual.Line
 
+set_option doc.verso true
+
 /-!
 # Isometries fixing a vector in the radical
 
-Let `b` be a radical vector of a reflexive bilinear form and choose a linear
-functional taking the value one on `b`. The stabilizer of `b` in the isometry
+Let $`b` be a radical vector of a reflexive bilinear form and choose a linear
+functional taking the value one on $`b`. The stabilizer of $`b` in the isometry
 group acts on the quotient by its span. This gives a split extension of
 the quotient's isometry group by the additive dual of the quotient.
 
-The kernel consists of shears `x ↦ x + μ([x]) • b`. It acts simply transitively
-on the linear forms taking the value one on `b`. For alternating forms, the
-difference between transvections along `v + b` and `v` realizes such a shear.
+The kernel consists of shears $`x \mapsto x + \mu([x]) \cdot b`. It acts simply transitively
+on the linear forms taking the value one on $`b`. For alternating forms, the
+difference between transvections along $`v + b` and $`v` realizes such a shear.
 
-Over the integers, assume there is a functional taking the value one on `b`
-and the induced pairing maps the quotient by `ℤ ∙ b` onto its dual. A subgroup
+Over the integers, assume there is a functional taking the value one on $`b`
+and the induced pairing maps the quotient by $`\mathbb{Z} \cdot b` onto its dual. A subgroup
 of the stabilizer is then the whole stabilizer if it surjects onto the quotient
 isometry group and contains the paired transvections for a family of directions
 spanning the quotient. The motivating example is the integral homology of a
@@ -35,7 +37,7 @@ intersection pairing on the quotient.
 
 The kernel, paired transvections and action on normalized covectors generalize
 the algebraic argument in Brian Lawrence and Akshay Venkatesh,
-*Diophantine problems and p-adic period mappings*, Invent. Math. 221 (2020),
+_Diophantine problems and p-adic period mappings_, Invent. Math. 221 (2020),
 §8.4, Lemma 8.4.
 -/
 
@@ -184,9 +186,9 @@ noncomputable def radicalLineSection (hf : f b = 1) :
   | _ x =>
     rw [radicalLineReduction_apply_mk, radicalLineSection_apply, Dual.mk_lineLift]
 
-/-- The extension of the isometry group of the quotient by its additive dual.
-The normalization `f b = 1` makes `r ↦ r • b` injective, so the shears identify the dual
-of the quotient with the kernel of reduction. -/
+/-- The extension of the isometry group of the quotient by its additive dual. The normalization
+{lean}`f b = 1` makes $`r \mapsto r \cdot b` injective, so the shears identify the dual of the
+quotient with the kernel of reduction. -/
 noncomputable def radicalLineExtension (hf : f b = 1) :
     GroupExtension (Multiplicative (Dual R (M ⧸ R ∙ b)))
       (MulAction.stabilizer B.isometryGroup b)
@@ -245,7 +247,7 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   (hω : B.IsAlt) (hb : R ∙ b ≤ LinearMap.ker B)
 
 /-- Sliding a transvection direction along the radical vector adds exactly a
-shear. We use the convention `T_v^r(x) = x + (r • B(v,x)) • v`. -/
+shear. We use the convention $`T_v^r(x) = x + (r \cdot B(v,x)) \cdot v`. -/
 theorem symplecticTransvection_add_radical_mul_inv (v : M) (r : R) :
     hω.symplecticTransvection (v + b) r * (hω.symplecticTransvection v r)⁻¹ =
       ((LinearMap.IsAlt.isRefl hω).radicalLineShear hb
@@ -298,10 +300,10 @@ private theorem shear_span
     rw [map_zsmul, ofAdd_zsmul, map_zpow]
     exact H.zpow_mem hy n
 
-/-- Suppose an integral linear functional takes the value one on the radical vector
-`u` and the induced pairing maps the quotient by `ℤ ∙ u` onto its dual. A subgroup
-of the stabilizer of `u` is the entire stabilizer if it surjects onto the quotient
-isometry group and contains the paired twists for a family spanning the quotient. -/
+/-- Suppose an integral linear functional takes the value one on the radical vector {lean}`u` and
+the induced pairing maps the quotient by $`\mathbb{Z} \cdot u` onto its dual. A subgroup of the
+stabilizer of {lean}`u` is the entire stabilizer if it surjects onto the quotient isometry group and
+contains the paired twists for a family spanning the quotient. -/
 theorem eq_top_of_map_radicalLineReduction_of_transvections
     {l : Dual ℤ V} (hl : l u = 1)
     (hpairing : Function.Surjective

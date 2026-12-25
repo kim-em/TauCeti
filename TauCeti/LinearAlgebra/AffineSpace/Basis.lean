@@ -6,36 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine equivalences between affine bases
 
 Two affine bases indexed by the same type are related by an affine equivalence: there is an affine
 equivalence sending the points of one basis to the corresponding points of the other
-(`AffineBasis.exists_affineEquiv_apply_eq`), and every affine map that does so preserves
-barycentric coordinates (`AffineBasis.coord_apply_of_forall_apply_eq`). This is how a statement
-about barycentric coordinates relative to an arbitrary affine basis is reduced to one about a
-fixed reference basis.
+({forward}`AffineBasis.exists_affineEquiv_apply_eq`), and every affine map that does so preserves
+barycentric coordinates ({forward}`AffineBasis.coord_apply_of_forall_apply_eq`). This is how a
+statement about barycentric coordinates relative to an arbitrary affine basis is reduced to one
+about a fixed reference basis.
 
 The file also computes the barycentric coordinates of a point after a homothety about the centroid
-of an affine basis (`AffineBasis.coord_homothety_centroid`), which describes the homothetic images
-of the simplex spanned by the basis, and those of a point of the segment between two points of the
-basis (`AffineBasis.coord_lineMap`). Finally, it describes the affine span of some of the points
-of an affine basis by the vanishing of the other barycentric coordinates
-(`AffineBasis.mem_affineSpan_image_iff`), the coordinate description of the faces of the simplex
-spanned by the basis.
+of an affine basis ({forward}`AffineBasis.coord_homothety_centroid`), which describes the homothetic
+images of the simplex spanned by the basis, and those of a point of the segment between two points
+of the basis ({forward}`AffineBasis.coord_lineMap`). Finally, it describes the affine span of some
+of the points of an affine basis by the vanishing of the other barycentric coordinates
+({forward}`AffineBasis.mem_affineSpan_image_iff`), the coordinate description of the faces of the
+simplex spanned by the basis.
 
 ## Main statements
 
-* `AffineBasis.coord_apply_of_forall_apply_eq`: an affine map sending the affine basis `b` to the
-  affine basis `b₂` carries barycentric coordinates relative to `b` to those relative to `b₂`;
-* `AffineBasis.exists_affineEquiv_apply_eq`: there is an affine equivalence sending `b` to `b₂`;
-* `AffineBasis.coord_homothety_centroid`: the barycentric coordinates of the image of a point under
-  a homothety about the centroid of an affine basis;
-* `AffineBasis.coord_lineMap`: the barycentric coordinates of a point of the segment between two
-  points of an affine basis;
-* `AffineBasis.mem_affineSpan_image_iff`: a point lies in the affine span of the points `b i`,
-  `i ∈ s`, iff its barycentric coordinates outside `s` vanish.
+* {forward}`AffineBasis.coord_apply_of_forall_apply_eq`: an affine map sending the affine basis $`b`
+  to the affine basis $`b_2` carries barycentric coordinates relative to $`b` to those relative to
+  $`b_2`;
+* {forward}`AffineBasis.exists_affineEquiv_apply_eq`: there is an affine equivalence sending $`b` to
+  $`b_2`;
+* {forward}`AffineBasis.coord_homothety_centroid`: the barycentric coordinates of the image of a
+  point under a homothety about the centroid of an affine basis;
+* {forward}`AffineBasis.coord_lineMap`: the barycentric coordinates of a point of the segment
+  between two points of an affine basis;
+* {forward}`AffineBasis.mem_affineSpan_image_iff`: a point lies in the affine span of the points
+  $`b(i)`, $`i \in s`, iff its barycentric coordinates outside $`s` vanish.
 -/
 
 public section
@@ -48,8 +53,8 @@ variable {ι k V P V₂ P₂ : Type*} [Ring k] [AddCommGroup V] [Module k V] [Ad
   [AddCommGroup V₂] [Module k V₂] [AddTorsor V₂ P₂] (b : AffineBasis ι k P)
   (b₂ : AffineBasis ι k P₂)
 
-/-- An affine map sending each point `b i` of an affine basis to the point `b₂ i` of another affine
-basis preserves barycentric coordinates. -/
+/-- An affine map sending each point {lean}`b i` of an affine basis to the point {lean}`b₂ i` of
+another affine basis preserves barycentric coordinates. -/
 theorem coord_apply_of_forall_apply_eq {f : P →ᵃ[k] P₂} (hf : ∀ i, f (b i) = b₂ i) (i : ι)
     (x : P) : b₂.coord i (f x) = b.coord i x := by
   classical
@@ -72,9 +77,10 @@ theorem exists_affineEquiv_apply_eq : ∃ T : P ≃ᵃ[k] P₂, ∀ i, T (b i) =
       simpa using (b.basisOf i₀).equiv_apply ⟨i, hi⟩ (b₂.basisOf i₀) (Equiv.refl _)
     simp [hL]
 
-/-- The barycentric coordinates relative to an affine basis `b` of a point of the segment between
-two of its points: coordinate `i` of `lineMap (b j) (b l) t` is the point at `t` of the segment
-between the `i`-th coordinates of `b j` and `b l`, each `1` or `0`. -/
+/-- The barycentric coordinates relative to an affine basis {lean}`b` of a point of the segment
+between two of its points: coordinate {lean}`i` of $`\operatorname{lineMap}(b(j), b(l), t)` is the
+point at {lean}`t` of the segment between the {lean}`i`-th coordinates of {lean}`b j` and
+{lean}`b l`, each $`1` or $`0`. -/
 theorem coord_lineMap [DecidableEq ι] (i j l : ι) (t : k) :
     b.coord i (AffineMap.lineMap (b j) (b l) t) =
       AffineMap.lineMap (if i = j then (1 : k) else 0) (if i = l then 1 else 0) t := by
@@ -87,8 +93,8 @@ section Nontrivial
 variable {ι k V P : Type*} [Finite ι] [Ring k] [Nontrivial k] [AddCommGroup V] [Module k V]
   [AddTorsor V P] (b : AffineBasis ι k P)
 
-/-- A point lies in the affine span of the points `b i`, `i ∈ s`, of an affine basis `b` iff its
-barycentric coordinates relative to `b` vanish outside `s`. -/
+/-- A point lies in the affine span of the points $`b(i)`, $`i \in s`, of an affine basis {lean}`b`
+iff its barycentric coordinates relative to {lean}`b` vanish outside {lean}`s`. -/
 theorem mem_affineSpan_image_iff {s : Set ι} {x : P} :
     x ∈ affineSpan k (b '' s) ↔ ∀ i ∉ s, b.coord i x = 0 := by
   have := Fintype.ofFinite ι
@@ -104,9 +110,10 @@ section Field
 variable {ι k V P : Type*} [Fintype ι] [Field k] [CharZero k] [AddCommGroup V] [Module k V]
   [AddTorsor V P] (b : AffineBasis ι k P)
 
-/-- The barycentric coordinates relative to an affine basis `b` of the image of a point `z` under
-the homothety of ratio `t` about the centroid of `b`: the homothety moves each coordinate
-`b.coord i z` towards the centroid's coordinate `1 / card ι` by the factor `t`. -/
+/-- The barycentric coordinates relative to an affine basis {lean}`b` of the image of a point
+{lean}`z` under the homothety of ratio {lean}`t` about the centroid of {lean}`b`: the homothety
+moves each coordinate {lean}`b.coord i z` towards the centroid's coordinate
+$`1 / \operatorname{card} \iota` by the factor {lean}`t`. -/
 theorem coord_homothety_centroid (t : k) (z : P) (i : ι) :
     b.coord i (AffineMap.homothety (Finset.univ.centroid k b) t z) =
       (1 - t) / Fintype.card ι + t * b.coord i z := by

@@ -15,83 +15,90 @@ import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.LinearAlgebra.BilinearForm.HodgeIndex
 import TauCeti.LinearAlgebra.QuadraticForm.LightCone
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time cones of a Lorentzian form and the reverse inequalities
 
-For a real bilinear form `b` and a vector `v`, the *time cone* of `v` is the set
-`b.timeCone v = {w | b w w < 0 ∧ b v w < 0}` of timelike vectors pairing negatively with `v`.
-For a Lorentzian form `b` and a timelike `v`, the timelike vectors split into the two time cones
-`b.timeCone v` and `b.timeCone (-v) = -b.timeCone v`; on a finite-dimensional Hausdorff
+For a real bilinear form $`b` and a vector $`v`, the _time cone_ of $`v` is the set
+{forward_lean (ns := LinearMap.BilinForm)}`∀ (V : Type) [AddCommGroup V] [Module ℝ V] (b : LinearMap.BilinForm ℝ V) (v : V), b.timeCone v = {w | b w w < 0 ∧ b v w < 0}`
+of timelike vectors pairing negatively with $`v`. For a Lorentzian form $`b` and a timelike $`v`,
+the timelike vectors split into the two time cones $`\operatorname{timeCone}_b(v)` and
+$`\operatorname{timeCone}_b(-v) = -\operatorname{timeCone}_b(v)`; on a finite-dimensional Hausdorff
 topological vector space these are open, convex, and the two connected components of the set of
 timelike vectors. Choosing one of them is choosing a time orientation of the vector space: the
 vectors of the chosen cone are the future-directed timelike vectors, and the causal vectors of its
 closure are the future-directed causal vectors.
 
-The basic fact is the light-cone lemma of `QuadraticForm.sign_polar_eq_sign_polar`: a causal
-vector `x` pairs with the timelike vectors of one time cone with a constant sign. So timelike `u`,
-`v`, `w` with `b u v < 0` and `b v w < 0` have `b u w < 0`
-(`LinearMap.BilinForm.IsLorentzian.neg_of_neg_of_neg`), and two timelike vectors lie in the same
-time cone exactly when they pair negatively.
+The basic fact is the light-cone lemma of {name}`QuadraticForm.sign_polar_eq_sign_polar`: a causal
+vector $`x` pairs with the timelike vectors of one time cone with a constant sign. So timelike $`u`,
+$`v`, $`w` with $`b(u, v) < 0` and $`b(v, w) < 0` have $`b(u, w) < 0`
+({forward}`LinearMap.BilinForm.IsLorentzian.neg_of_neg_of_neg`), and two timelike vectors lie in the
+same time cone exactly when they pair negatively.
 
-The Lorentzian reverses of the Cauchy–Schwarz and triangle inequalities follow. For a timelike
-`v` the orthogonal complement of `v` is spacelike, and writing `w` as a multiple of `v` plus a
-vector orthogonal to `v` gives `b v v * b w w ≤ (b v w) ^ 2`, with equality exactly when `w` is a
-multiple of `v`. With the Lorentzian length `|v| = √(-b v v)` of a causal vector, two causal
-vectors in the closure of one time cone satisfy `|v| |w| ≤ -b v w` and `|v| + |w| ≤ |v + w|`.
-For timelike `v`, `w` in one cone this defines their hyperbolic angle `φ ≥ 0`, with
-`-b v w = |v| |w| cosh φ`.
+The Lorentzian reverses of the Cauchy–Schwarz and triangle inequalities follow. For a timelike $`v`
+the orthogonal complement of $`v` is spacelike, and writing $`w` as a multiple of $`v` plus a vector
+orthogonal to $`v` gives $`b(v, v) \, b(w, w) \le b(v, w)^2`, with equality exactly when $`w` is a
+multiple of $`v`. With the Lorentzian length $`|v| = \sqrt{-b v v}` of a causal vector, two causal
+vectors in the closure of one time cone satisfy $`|v| |w| \le -b v w` and $`|v| + |w| \le |v + w|`.
+For timelike $`v`, $`w` in one cone this defines their hyperbolic angle $`\varphi \ge 0`, with
+$`-b(v, w) = |v| |w| \cosh \varphi`.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.timeCone`: the time cone `{w | b w w < 0 ∧ b v w < 0}` of `v`.
+* {forward}`LinearMap.BilinForm.timeCone`: the time cone $`\{w \mid b(w, w) < 0 \land b(v, w) < 0\}`
+  of $`v`.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsLorentzian.apply_ne_zero`: a timelike vector is orthogonal to no causal
-  vector.
-* `LinearMap.BilinForm.IsLorentzian.neg_of_neg_of_neg`: lying in the same time cone is
-  transitive, and `LinearMap.BilinForm.IsLorentzian.timeCone_eq_timeCone_iff`: two timelike
+* {forward}`LinearMap.BilinForm.IsLorentzian.apply_ne_zero`: a timelike vector is orthogonal to no
+  causal vector.
+* {forward}`LinearMap.BilinForm.IsLorentzian.neg_of_neg_of_neg`: lying in the same time cone is
+  transitive, and {forward}`LinearMap.BilinForm.IsLorentzian.timeCone_eq_timeCone_iff`: two timelike
   vectors have the same time cone exactly when they pair negatively.
-* `LinearMap.BilinForm.IsLorentzian.timeCone_eq_timeCone_of_mem` and
-  `LinearMap.BilinForm.IsLorentzian.timeCone_eq_or_eq_neg`: each vector of the time cone of a
-  `v` with `b v v ≤ 0` has that time cone, and the time cone of a causal vector is the time cone
-  of a causal `v` or of `-v`.
-* `LinearMap.BilinForm.IsLorentzian.setOf_isTimelike_eq_union`: the timelike vectors are the
-  union of the two disjoint time cones of a causal vector and its negative.
-* `LinearMap.BilinForm.IsLorentzian.convex_timeCone`, `LinearMap.BilinForm.isOpen_timeCone` and
-  `LinearMap.BilinForm.IsLorentzian.connectedComponentIn_setOf_isTimelike`: the time cones are
-  open and convex, and they are the connected components of the timelike vectors.
-* `LinearMap.BilinForm.closure_timeCone` and
-  `LinearMap.BilinForm.IsLorentzian.mem_closure_timeCone_iff`: the closure of the time cone of a
-  timelike `v` consists of the vectors `w` with `b w w ≤ 0` and `b v w ≤ 0`, and a causal `w` lies
-  in it exactly when `b v w < 0`, so in the closure of exactly one of the two time cones.
-* `LinearMap.BilinForm.IsLorentzian.apply_mul_apply_le_sq`: the reverse Cauchy–Schwarz
-  inequality `b v v * b w w ≤ (b v w) ^ 2` for `b v v ≤ 0`, with its equality case
-  `LinearMap.BilinForm.IsLorentzian.apply_mul_apply_eq_sq_iff`.
-* `LinearMap.BilinForm.IsLorentzian.apply_mul_apply_lt_two_mul_sq` and
-  `LinearMap.BilinForm.IsLorentzian.posDef_add_two_smul_linMulLin`: for timelike `v` and `w ≠ 0`,
-  `b v v * b w w < 2 * (b v w) ^ 2`, so `b + 2 • v^♭ ⊗ v^♭` is positive definite when
-  `b v v = -1`.
-* `LinearMap.BilinForm.IsLorentzian.sqrt_mul_sqrt_le_neg_apply` and
-  `LinearMap.BilinForm.IsLorentzian.exists_unique_neg_apply_eq_mul_cosh`: the reverse
+* {forward}`LinearMap.BilinForm.IsLorentzian.timeCone_eq_timeCone_of_mem` and
+  {forward}`LinearMap.BilinForm.IsLorentzian.timeCone_eq_or_eq_neg`: each vector of the time cone of
+  a $`v` with $`b v v \le 0` has that time cone, and the time cone of a causal vector is the time
+  cone of a causal $`v` or of $`-v`.
+* {forward}`LinearMap.BilinForm.IsLorentzian.setOf_isTimelike_eq_union`: the timelike vectors are
+  the union of the two disjoint time cones of a causal vector and its negative.
+* {forward}`LinearMap.BilinForm.IsLorentzian.convex_timeCone`,
+  {forward}`LinearMap.BilinForm.isOpen_timeCone` and
+  {forward}`LinearMap.BilinForm.IsLorentzian.connectedComponentIn_setOf_isTimelike`: the time cones
+  are open and convex, and they are the connected components of the timelike vectors.
+* {forward}`LinearMap.BilinForm.closure_timeCone` and
+  {forward}`LinearMap.BilinForm.IsLorentzian.mem_closure_timeCone_iff`: the closure of the time cone
+  of a timelike $`v` consists of the vectors $`w` with $`b w w \le 0` and $`b v w \le 0`, and a
+  causal $`w` lies in it exactly when $`b(v, w) < 0`, so in the closure of exactly one of the two
+  time cones.
+* {forward}`LinearMap.BilinForm.IsLorentzian.apply_mul_apply_le_sq`: the reverse Cauchy–Schwarz
+  inequality $`b(v, v) \, b(w, w) \le b(v, w)^2` for $`b v v \le 0`, with its equality case
+  {forward}`LinearMap.BilinForm.IsLorentzian.apply_mul_apply_eq_sq_iff`.
+* {forward}`LinearMap.BilinForm.IsLorentzian.apply_mul_apply_lt_two_mul_sq` and
+  {forward}`LinearMap.BilinForm.IsLorentzian.posDef_add_two_smul_linMulLin`: for timelike $`v` and
+  $`w \ne 0`, $`b(v, v) \, b(w, w) < 2 \, b(v, w)^2`, so $`b + 2 \, v^\flat \otimes v^\flat` is
+  positive definite when $`b(v, v) = -1`.
+* {forward}`LinearMap.BilinForm.IsLorentzian.sqrt_mul_sqrt_le_neg_apply` and
+  {forward}`LinearMap.BilinForm.IsLorentzian.exists_unique_neg_apply_eq_mul_cosh`: the reverse
   Cauchy–Schwarz inequality for Lorentzian lengths, and the hyperbolic angle.
-* `LinearMap.BilinForm.IsLorentzian.sqrt_add_sqrt_le_sqrt_neg_apply_add`: the reverse triangle
-  inequality, with its equality case
-  `LinearMap.BilinForm.IsLorentzian.sqrt_add_sqrt_eq_sqrt_neg_apply_add_iff`.
-* `LinearMap.BilinForm.IsLorentzian.apply_nonpos_of_apply_neg_of_apply_neg`: causal vectors in
-  the closure of one time cone pair nonpositively, and
-  `LinearMap.BilinForm.IsLorentzian.apply_eq_zero_iff_of_apply_neg_of_apply_neg`: they are
+* {forward}`LinearMap.BilinForm.IsLorentzian.sqrt_add_sqrt_le_sqrt_neg_apply_add`: the reverse
+  triangle inequality, with its equality case
+  {forward}`LinearMap.BilinForm.IsLorentzian.sqrt_add_sqrt_eq_sqrt_neg_apply_add_iff`.
+* {forward}`LinearMap.BilinForm.IsLorentzian.apply_nonpos_of_apply_neg_of_apply_neg`: causal vectors
+  in the closure of one time cone pair nonpositively, and
+  {forward}`LinearMap.BilinForm.IsLorentzian.apply_eq_zero_iff_of_apply_neg_of_apply_neg`: they are
   orthogonal exactly when they are proportional null vectors.
-* `LinearMap.BilinForm.IsLorentzian.isCausal_add_of_apply_neg_of_apply_neg` and
-  `LinearMap.BilinForm.IsLorentzian.add_mem_timeCone_of_apply_neg`: the sum of two causal
+* {forward}`LinearMap.BilinForm.IsLorentzian.isCausal_add_of_apply_neg_of_apply_neg` and
+  {forward}`LinearMap.BilinForm.IsLorentzian.add_mem_timeCone_of_apply_neg`: the sum of two causal
   vectors in the closure of one time cone is causal, and adding one of them to a vector of the
   time cone stays in the time cone.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press, 1983, Chapter 5, the section on timecones.
-* E. Minguzzi, *Lorentzian causality theory*, Living Rev. Relativ. **22** (2019), §1.3,
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press, 1983, Chapter 5, the section on timecones.
+* E. Minguzzi, _Lorentzian causality theory_, Living Rev. Relativ. *22* (2019), §1.3,
   Theorems 1.2 and 1.3.
 -/
 
@@ -104,10 +111,10 @@ namespace LinearMap.BilinForm
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {b : LinearMap.BilinForm ℝ V} {u v w : V}
 
-/-- The *time cone* of `v` for a real bilinear form `b`: the timelike vectors `w` with
-`b v w < 0`. For a Lorentzian form and a timelike `v` it is the connected component of the
-timelike vectors containing `v`
-(`LinearMap.BilinForm.IsLorentzian.connectedComponentIn_setOf_isTimelike`). -/
+/-- The _time cone_ of {lean}`v` for a real bilinear form {lean}`b`: the timelike vectors $`w` with
+$`b(v, w) < 0`. For a Lorentzian form and a timelike {lean}`v` it is the connected component of the
+timelike vectors containing {lean}`v`
+({forward}`LinearMap.BilinForm.IsLorentzian.connectedComponentIn_setOf_isTimelike`). -/
 def timeCone (b : LinearMap.BilinForm ℝ V) (v : V) : Set V :=
   {w | b.IsTimelike w ∧ b v w < 0}
 
@@ -119,7 +126,7 @@ theorem mem_timeCone : w ∈ b.timeCone v ↔ b.IsTimelike w ∧ b v w < 0 :=
 theorem mem_timeCone_self : v ∈ b.timeCone v ↔ b.IsTimelike v := by
   rw [mem_timeCone, isTimelike_iff, and_self]
 
-/-- The time cone of `-v` is the negative of the time cone of `v`. -/
+/-- The time cone of $`-v` is the negative of the time cone of {lean}`v`. -/
 theorem timeCone_neg (b : LinearMap.BilinForm ℝ V) (v : V) :
     b.timeCone (-v) = -b.timeCone v := by
   ext w
@@ -133,12 +140,12 @@ theorem smul_mem_timeCone {c : ℝ} (hc : 0 < c) (hw : w ∈ b.timeCone v) :
   exact ⟨mul_neg_of_pos_of_neg hc (mul_neg_of_pos_of_neg hc hw.1),
     mul_neg_of_pos_of_neg hc hw.2⟩
 
-/-- Rescaling `v` by a positive scalar does not change its time cone. -/
+/-- Rescaling {lean}`v` by a positive scalar does not change its time cone. -/
 theorem timeCone_smul {c : ℝ} (hc : 0 < c) (v : V) : b.timeCone (c • v) = b.timeCone v := by
   ext w
   simp [mul_neg_iff, hc, hc.not_gt]
 
-/-- The time cones of `v` and of `-v` are disjoint. -/
+/-- The time cones of {lean}`v` and of $`-v` are disjoint. -/
 theorem disjoint_timeCone_neg (b : LinearMap.BilinForm ℝ V) (v : V) :
     Disjoint (b.timeCone v) (b.timeCone (-v)) := by
   refine Set.disjoint_left.mpr fun w hw hw' ↦ ?_
@@ -146,22 +153,22 @@ theorem disjoint_timeCone_neg (b : LinearMap.BilinForm ℝ V) (v : V) :
   simp only [map_neg, LinearMap.neg_apply, neg_lt_zero] at hw'
   exact hw.2.not_gt hw'.2
 
-/-- A nonempty time cone of `v` is not the time cone of `-v`, since the two are disjoint. -/
+/-- A nonempty time cone of {lean}`v` is not the time cone of $`-v`, since the two are disjoint. -/
 theorem timeCone_ne_timeCone_neg (hv : (b.timeCone v).Nonempty) :
     b.timeCone v ≠ b.timeCone (-v) :=
   (b.disjoint_timeCone_neg v).ne hv.ne_empty
 
 namespace IsLorentzian
 
-/-- **The light-cone lemma.** For a Lorentzian form, a timelike vector is orthogonal to no causal
+/-- *The light-cone lemma.* For a Lorentzian form, a timelike vector is orthogonal to no causal
 vector. -/
 theorem apply_ne_zero (hb : b.IsLorentzian) (hv : b.IsTimelike v) (hw : b.IsCausal w) :
     b v w ≠ 0 := fun hvw ↦ (isCausal_iff.mp hw).1.not_gt
   (hb.apply_self_pos_of_apply_eq_zero (isTimelike_iff.mp hv) hvw hw.ne_zero)
 
-/-- **A causal vector pairs with constant sign on a time cone.** If `y` and `z` are timelike with
-`b y z < 0`, so that they lie in one time cone, then a causal `x` pairs negatively with `y` exactly
-when it pairs negatively with `z`. -/
+/-- *A causal vector pairs with constant sign on a time cone.* If {lean}`y` and {lean}`z` are
+timelike with {lean}`b y z < 0`, so that they lie in one time cone, then a causal {lean}`x` pairs
+negatively with {lean}`y` exactly when it pairs negatively with {lean}`z`. -/
 theorem apply_neg_iff_apply_neg (hb : b.IsLorentzian) {x y z : V} (hx : b.IsCausal x)
     (hy : b.IsTimelike y) (hz : b.IsTimelike z) (hyz : b y z < 0) :
     b x y < 0 ↔ b x z < 0 := by
@@ -183,8 +190,9 @@ theorem apply_neg_iff_apply_neg (hb : b.IsLorentzian) {x y z : V} (hx : b.IsCaus
     constructor <;> intro <;> linarith
   rw [key, key, h]
 
-/-- **Lying in the same time cone is transitive.** For a Lorentzian form, a causal `u` and
-timelike `v`, `w` with `b u v < 0` and `b v w < 0` satisfy `b u w < 0`. -/
+/-- *Lying in the same time cone is transitive.* For a Lorentzian form, a causal {lean}`u` and
+timelike {lean}`v`, {lean}`w` with {lean}`b u v < 0` and {lean}`b v w < 0` satisfy
+{lean}`b u w < 0`. -/
 theorem neg_of_neg_of_neg (hb : b.IsLorentzian) (hu : b.IsCausal u) (hv : b.IsTimelike v)
     (hw : b.IsTimelike w) (huv : b u v < 0) (hvw : b v w < 0) : b u w < 0 :=
   (hb.apply_neg_iff_apply_neg hu hv hw hvw).mp huv
@@ -209,7 +217,7 @@ theorem add_mem_timeCone (hb : b.IsLorentzian) (hv : b.IsCausal v) {w₁ w₂ : 
   simp only [map_add, LinearMap.add_apply, hb.isSymm.eq w₂ w₁]
   constructor <;> linarith [hw₁.1, hw₂.1]
 
-/-- **Time cones are convex.** -/
+/-- *Time cones are convex.* -/
 theorem convex_timeCone (hb : b.IsLorentzian) (hv : b.IsCausal v) :
     Convex ℝ (b.timeCone v) :=
   convex_iff_forall_pos.mpr fun _ hw₁ _ hw₂ _ _ ha hb' _ ↦
@@ -223,9 +231,9 @@ theorem timeCone_nonempty (hb : b.IsLorentzian) (hv : b.IsCausal v) :
   · exact ⟨t, isTimelike_iff.mpr ht, by rwa [hb.isSymm.eq]⟩
   · exact ⟨-t, by simpa [isTimelike_iff] using ht, by simpa [hb.isSymm.eq v t] using h⟩
 
-/-- **The timelike vectors are the union of two time cones.** For a Lorentzian form and a causal
-`v`, every timelike vector lies in the time cone of `v` or in that of `-v`; these are disjoint by
-`LinearMap.BilinForm.disjoint_timeCone_neg`. -/
+/-- *The timelike vectors are the union of two time cones.* For a Lorentzian form and a causal
+{lean}`v`, every timelike vector lies in the time cone of {lean}`v` or in that of $`-v`; these are
+disjoint by {name}`LinearMap.BilinForm.disjoint_timeCone_neg`. -/
 theorem setOf_isTimelike_eq_union (hb : b.IsLorentzian) (hv : b.IsCausal v) :
     {w | b.IsTimelike w} = b.timeCone v ∪ b.timeCone (-v) := by
   ext w
@@ -234,7 +242,7 @@ theorem setOf_isTimelike_eq_union (hb : b.IsLorentzian) (hv : b.IsCausal v) :
   rw [hb.isSymm.eq v w]
   exact (hb.apply_ne_zero hw hv).lt_or_gt.imp (⟨hw, ·⟩) (⟨hw, ·⟩)
 
-/-- **Two timelike vectors lie in the same time cone exactly when they pair negatively.** -/
+/-- *Two timelike vectors lie in the same time cone exactly when they pair negatively.* -/
 theorem timeCone_eq_timeCone_iff (hb : b.IsLorentzian) (hv : b.IsTimelike v)
     (hw : b.IsTimelike w) : b.timeCone v = b.timeCone w ↔ b v w < 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -246,8 +254,9 @@ theorem timeCone_eq_timeCone_iff (hb : b.IsLorentzian) (hv : b.IsTimelike v)
     rw [hb.isSymm.eq v x, hb.isSymm.eq w x]
     exact hb.apply_neg_iff_apply_neg hx.isCausal hv hw h
 
-/-- **The time cone of a vector depends only on the cone.** For a Lorentzian form and a vector
-`v` with `b v v ≤ 0`, each vector `w` of the time cone of `v` has the same time cone as `v`. -/
+/-- *The time cone of a vector depends only on the cone.* For a Lorentzian form and a vector
+{lean}`v` with {lean}`b v v ≤ 0`, each vector {lean}`w` of the time cone of {lean}`v` has the same
+time cone as {lean}`v`. -/
 theorem timeCone_eq_timeCone_of_mem (hb : b.IsLorentzian) (hv : b v v ≤ 0)
     (hw : w ∈ b.timeCone v) : b.timeCone w = b.timeCone v := by
   replace hv : b.IsCausal v := isCausal_iff.mpr ⟨hv, by rintro rfl; simp at hw⟩
@@ -258,8 +267,8 @@ theorem timeCone_eq_timeCone_of_mem (hb : b.IsLorentzian) (hv : b v v ≤ 0)
   exact ⟨hb.neg_of_neg_of_neg hv hw.1 hx hw.2,
     fun hvx ↦ hb.apply_neg_of_mem_timeCone hv (mem_timeCone.mpr hw) (mem_timeCone.mpr ⟨hx, hvx⟩)⟩
 
-/-- For a Lorentzian form and a causal `v`, the time cone of a causal `u` is the time cone of `v`
-or the time cone of `-v`. -/
+/-- For a Lorentzian form and a causal {lean}`v`, the time cone of a causal {lean}`u` is the time
+cone of {lean}`v` or the time cone of $`-v`. -/
 theorem timeCone_eq_or_eq_neg (hb : b.IsLorentzian) {u : V} (hu : b.IsCausal u)
     (hv : b.IsCausal v) : b.timeCone u = b.timeCone v ∨ b.timeCone u = b.timeCone (-v) := by
   obtain ⟨t, ht⟩ := hb.timeCone_nonempty hu
@@ -271,8 +280,8 @@ theorem timeCone_eq_or_eq_neg (hb : b.IsLorentzian) {u : V} (hu : b.IsCausal u)
   · exact Or.inl (htu.symm.trans (hb.timeCone_eq_timeCone_of_mem hvv ht'))
   · exact Or.inr (htu.symm.trans (hb.timeCone_eq_timeCone_of_mem (by simpa using hvv) ht'))
 
-/-- **Reverse Cauchy–Schwarz inequality.** For a Lorentzian form and a vector `v` with
-`b v v ≤ 0`, every `w` satisfies `b v v * b w w ≤ (b v w) ^ 2`. -/
+/-- *Reverse Cauchy–Schwarz inequality.* For a Lorentzian form and a vector {lean}`v` with
+{lean}`b v v ≤ 0`, every {lean}`w` satisfies {lean}`b v v * b w w ≤ (b v w) ^ 2`. -/
 theorem apply_mul_apply_le_sq (hb : b.IsLorentzian) (hv : b v v ≤ 0) (w : V) :
     b v v * b w w ≤ b v w ^ 2 := by
   rcases hv.lt_or_eq with hv | hv
@@ -284,8 +293,8 @@ theorem apply_mul_apply_le_sq (hb : b.IsLorentzian) (hv : b v v ≤ 0) (w : V) :
   · rw [hv, zero_mul]
     exact sq_nonneg _
 
-/-- **Equality in the reverse Cauchy–Schwarz inequality.** For a Lorentzian form and a timelike
-`v`, `b v v * b w w = (b v w) ^ 2` exactly when `w` is a multiple of `v`. -/
+/-- *Equality in the reverse Cauchy–Schwarz inequality.* For a Lorentzian form and a timelike
+{lean}`v`, {lean}`b v v * b w w = (b v w) ^ 2` exactly when {lean}`w` is a multiple of {lean}`v`. -/
 theorem apply_mul_apply_eq_sq_iff (hb : b.IsLorentzian) (hv : b.IsTimelike v) :
     b v v * b w w = b v w ^ 2 ↔ w ∈ ℝ ∙ v := by
   rw [isTimelike_iff] at hv
@@ -301,16 +310,18 @@ theorem apply_mul_apply_eq_sq_iff (hb : b.IsLorentzian) (hv : b.IsTimelike v) :
     simp only [map_smul, LinearMap.smul_apply, smul_eq_mul]
     ring
 
-/-- **Strict reverse Cauchy–Schwarz inequality.** For a Lorentzian form and a timelike `v`,
-`b v v * b w w < (b v w) ^ 2` exactly when `v` and `w` are linearly independent. -/
+/-- *Strict reverse Cauchy–Schwarz inequality.* For a Lorentzian form and a timelike {lean}`v`,
+{lean}`b v v * b w w < (b v w) ^ 2` exactly when {lean}`v` and {lean}`w` are linearly independent.
+-/
 theorem apply_mul_apply_lt_sq_iff_linearIndependent (hb : b.IsLorentzian)
     (hv : b.IsTimelike v) : b v v * b w w < b v w ^ 2 ↔ LinearIndependent ℝ ![v, w] := by
   rw [LinearIndependent.pair_iff' hv.ne_zero,
     (hb.apply_mul_apply_le_sq (isTimelike_iff.mp hv).le w).lt_iff_ne, ne_eq,
     hb.apply_mul_apply_eq_sq_iff hv, Submodule.mem_span_singleton, not_exists]
 
-/-- For a Lorentzian form, a timelike `v` and `w ≠ 0`, `b v v * b w w < 2 * (b v w) ^ 2`: the
-form `b - (2 / b v v) • v^♭ ⊗ v^♭` is positive definite. -/
+/-- For a Lorentzian form, a timelike {lean}`v` and $`w \ne 0`,
+{lean}`b v v * b w w < 2 * (b v w) ^ 2`: the form
+$`b - \frac{2}{b(v, v)} \, v^\flat \otimes v^\flat` is positive definite. -/
 theorem apply_mul_apply_lt_two_mul_sq (hb : b.IsLorentzian) (hv : b.IsTimelike v) (hw : w ≠ 0) :
     b v v * b w w < 2 * b v w ^ 2 := by
   rw [isTimelike_iff] at hv
@@ -319,8 +330,9 @@ theorem apply_mul_apply_lt_two_mul_sq (hb : b.IsLorentzian) (hv : b.IsTimelike v
     nlinarith [hb.apply_self_pos_of_apply_eq_zero hv h hw]
   · nlinarith [hb.apply_mul_apply_le_sq hv.le w, sq_pos_of_ne_zero h]
 
-/-- For a Lorentzian form and `b v v = -1`, the form `b + 2 • v^♭ ⊗ v^♭` is positive definite: it
-is the Riemannian metric `h_v` that the unit timelike vector `v` induces. -/
+/-- For a Lorentzian form and {lean}`b v v = -1`, the form $`b + 2 \, v^\flat \otimes v^\flat` is
+positive definite: it is the Riemannian metric $`h_v` that the unit timelike vector {lean}`v`
+induces. -/
 theorem posDef_add_two_smul_linMulLin (hb : b.IsLorentzian) (hv : b v v = -1) :
     (b + (2 : ℝ) • linMulLin (b v) (b v)).toQuadraticMap.PosDef := by
   intro w hw
@@ -330,9 +342,9 @@ theorem posDef_add_two_smul_linMulLin (hb : b.IsLorentzian) (hv : b v v = -1) :
   rw [hv] at h
   nlinarith
 
-/-- **Reverse Cauchy–Schwarz inequality for Lorentzian lengths.** For a Lorentzian form, vectors
-`v`, `w` with `b v w ≤ 0` satisfy `√(-b v v) * √(-b w w) ≤ -b v w`. In particular this applies
-to causal `v`, `w` in the closure of one time cone. -/
+/-- *Reverse Cauchy–Schwarz inequality for Lorentzian lengths.* For a Lorentzian form, vectors
+{lean}`v`, {lean}`w` with {lean}`b v w ≤ 0` satisfy {lean}`√(-b v v) * √(-b w w) ≤ -b v w`. In
+particular this applies to causal {lean}`v`, {lean}`w` in the closure of one time cone. -/
 theorem sqrt_mul_sqrt_le_neg_apply (hb : b.IsLorentzian) (hvw : b v w ≤ 0) :
     √(-b v v) * √(-b w w) ≤ -b v w := by
   rcases le_or_gt (b v v) 0 with hv | hv
@@ -341,8 +353,9 @@ theorem sqrt_mul_sqrt_le_neg_apply (hb : b.IsLorentzian) (hvw : b v w ≤ 0) :
   · rw [Real.sqrt_eq_zero_of_nonpos (by linarith), zero_mul]
     linarith
 
-/-- **The hyperbolic angle.** For a Lorentzian form and timelike `v`, `w` with `b v w ≤ 0`, there
-is a unique `φ ≥ 0` with `-b v w = √(-b v v) * √(-b w w) * cosh φ`. -/
+/-- *The hyperbolic angle.* For a Lorentzian form and timelike {lean}`v`, {lean}`w` with
+{lean}`b v w ≤ 0`, there is a unique $`\varphi \ge 0` with
+$`-b(v, w) = \sqrt{-b(v, v)} \sqrt{-b(w, w)} \cosh \varphi`. -/
 theorem exists_unique_neg_apply_eq_mul_cosh (hb : b.IsLorentzian) (hv : b.IsTimelike v)
     (hw : b.IsTimelike w) (hvw : b v w ≤ 0) :
     ∃! φ : ℝ, 0 ≤ φ ∧ -b v w = √(-b v v) * √(-b w w) * Real.cosh φ := by
@@ -358,9 +371,9 @@ theorem exists_unique_neg_apply_eq_mul_cosh (hb : b.IsLorentzian) (hv : b.IsTime
     ⟨Real.arcosh_nonneg hle, (heq _).mpr (Real.cosh_arcosh hle)⟩, fun φ ⟨hφ, h⟩ ↦ ?_⟩
   rw [← (heq φ).mp h, Real.arcosh_cosh hφ]
 
-/-- **Reverse triangle inequality.** For a Lorentzian form and vectors `v`, `w` with
-`b v v ≤ 0`, `b w w ≤ 0` and `b v w ≤ 0` (these hypotheses include causal vectors in the
-closure of one time cone), `√(-b v v) + √(-b w w) ≤ √(-b (v + w) (v + w))`. -/
+/-- *Reverse triangle inequality.* For a Lorentzian form and vectors {lean}`v`, {lean}`w` with
+{lean}`b v v ≤ 0`, {lean}`b w w ≤ 0` and {lean}`b v w ≤ 0` (these hypotheses include causal vectors
+in the closure of one time cone), {lean}`√(-b v v) + √(-b w w) ≤ √(-b (v + w) (v + w))`. -/
 theorem sqrt_add_sqrt_le_sqrt_neg_apply_add (hb : b.IsLorentzian) (hv : b v v ≤ 0)
     (hw : b w w ≤ 0) (hvw : b v w ≤ 0) :
     √(-b v v) + √(-b w w) ≤ √(-b (v + w) (v + w)) := by
@@ -369,9 +382,9 @@ theorem sqrt_add_sqrt_le_sqrt_neg_apply_add (hb : b.IsLorentzian) (hv : b v v �
   simp only [map_add, LinearMap.add_apply, hb.isSymm.eq w v]
   nlinarith [Real.sq_sqrt (neg_nonneg.mpr hv), Real.sq_sqrt (neg_nonneg.mpr hw)]
 
-/-- **Equality in the reverse triangle inequality.** For a Lorentzian form and timelike `v`, `w`
-with `b v w ≤ 0`, `√(-b v v) + √(-b w w) = √(-b (v + w) (v + w))` exactly when `w` is a multiple
-of `v`. -/
+/-- *Equality in the reverse triangle inequality.* For a Lorentzian form and timelike {lean}`v`,
+{lean}`w` with {lean}`b v w ≤ 0`, {lean}`√(-b v v) + √(-b w w) = √(-b (v + w) (v + w))` exactly when
+{lean}`w` is a multiple of {lean}`v`. -/
 theorem sqrt_add_sqrt_eq_sqrt_neg_apply_add_iff (hb : b.IsLorentzian) (hv : b.IsTimelike v)
     (hw : b.IsTimelike w) (hvw : b v w ≤ 0) :
     √(-b v v) + √(-b w w) = √(-b (v + w) (v + w)) ↔ w ∈ ℝ ∙ v := by
@@ -396,10 +409,11 @@ theorem sqrt_add_sqrt_eq_sqrt_neg_apply_add_iff (hb : b.IsLorentzian) (hv : b.Is
     rw [← neg_sq (b v w), sq_eq_sq₀ hac (by linarith)] at h
     linarith
 
-/-- **Causal vectors in the closure of one time cone pair nonpositively.** For a Lorentzian form
-and a timelike `u`, vectors `v`, `w` with `b v v ≤ 0`, `b w w ≤ 0`, `b u v < 0` and `b u w < 0`
-satisfy `b v w ≤ 0`. For causal `v`, `w` the hypotheses say that both lie in the closure of the
-time cone of `u` (`LinearMap.BilinForm.IsLorentzian.mem_closure_timeCone_iff`). -/
+/-- *Causal vectors in the closure of one time cone pair nonpositively.* For a Lorentzian form and a
+timelike {lean}`u`, vectors {lean}`v`, {lean}`w` with {lean}`b v v ≤ 0`, {lean}`b w w ≤ 0`,
+{lean}`b u v < 0` and {lean}`b u w < 0` satisfy {lean}`b v w ≤ 0`. For causal {lean}`v`, {lean}`w`
+the hypotheses say that both lie in the closure of the time cone of {lean}`u`
+({forward}`LinearMap.BilinForm.IsLorentzian.mem_closure_timeCone_iff`). -/
 theorem apply_nonpos_of_apply_neg_of_apply_neg (hb : b.IsLorentzian) (hu : b.IsTimelike u)
     (hv : b v v ≤ 0) (hw : b w w ≤ 0) (huv : b u v < 0) (huw : b u w < 0) : b v w ≤ 0 := by
   rw [isTimelike_iff] at hu
@@ -410,9 +424,9 @@ theorem apply_nonpos_of_apply_neg_of_apply_neg (hb : b.IsLorentzian) (hu : b.IsT
     (by simpa using hu) hneg (by simpa using hv) (by simpa using hw)
     (by simpa [hb.isSymm.eq v u] using huv.le) (by simpa [hb.isSymm.eq w u] using huw.le)
 
-/-- **The sum of two causal vectors in the closure of one time cone is causal.** For a
-Lorentzian form and a timelike `u`, vectors `v`, `w` with `b v v ≤ 0`, `b w w ≤ 0`, `b u v < 0`
-and `b u w < 0` have a causal sum. -/
+/-- *The sum of two causal vectors in the closure of one time cone is causal.* For a Lorentzian form
+and a timelike {lean}`u`, vectors {lean}`v`, {lean}`w` with {lean}`b v v ≤ 0`, {lean}`b w w ≤ 0`,
+{lean}`b u v < 0` and {lean}`b u w < 0` have a causal sum. -/
 theorem isCausal_add_of_apply_neg_of_apply_neg (hb : b.IsLorentzian) (hu : b.IsTimelike u)
     (hv : b v v ≤ 0) (hw : b w w ≤ 0) (huv : b u v < 0) (huw : b u w < 0) :
     b.IsCausal (v + w) := by
@@ -424,9 +438,9 @@ theorem isCausal_add_of_apply_neg_of_apply_neg (hb : b.IsLorentzian) (hu : b.IsT
   rw [hb.isSymm.apply_add_self v w]
   linarith
 
-/-- **Adding a causal vector of the closed time cone stays in the time cone.** For a Lorentzian
-form and a timelike `u`, a vector `w₁` of the time cone of `u` and a vector `w₂` with
-`b w₂ w₂ ≤ 0` and `b u w₂ < 0` have `w₁ + w₂` in the time cone of `u`. -/
+/-- *Adding a causal vector of the closed time cone stays in the time cone.* For a Lorentzian form
+and a timelike {lean}`u`, a vector {lean}`w₁` of the time cone of {lean}`u` and a vector {lean}`w₂`
+with {lean}`b w₂ w₂ ≤ 0` and {lean}`b u w₂ < 0` have $`w_1 + w_2` in the time cone of {lean}`u`. -/
 theorem add_mem_timeCone_of_apply_neg (hb : b.IsLorentzian) (hu : b.IsTimelike u) {w₁ w₂ : V}
     (hw₁ : w₁ ∈ b.timeCone u) (hw₂ : b w₂ w₂ ≤ 0) (huw₂ : b u w₂ < 0) :
     w₁ + w₂ ∈ b.timeCone u := by
@@ -437,9 +451,10 @@ theorem add_mem_timeCone_of_apply_neg (hb : b.IsLorentzian) (hu : b.IsTimelike u
   rw [mem_timeCone, isTimelike_iff, hb.isSymm.apply_add_self w₁ w₂, map_add]
   constructor <;> linarith [hb.isSymm.eq w₂ w₁]
 
-/-- **Orthogonal causal vectors in the closure of one time cone.** For a Lorentzian form, a
-timelike `u` and vectors `v`, `w` with `b v v ≤ 0`, `b w w ≤ 0`, `b u v < 0` and `b u w < 0`,
-`b v w = 0` exactly when `v` and `w` are null and `w` is a multiple of `v`. -/
+/-- *Orthogonal causal vectors in the closure of one time cone.* For a Lorentzian form, a timelike
+{lean}`u` and vectors {lean}`v`, {lean}`w` with {lean}`b v v ≤ 0`, {lean}`b w w ≤ 0`,
+{lean}`b u v < 0` and {lean}`b u w < 0`, {lean}`b v w = 0` exactly when {lean}`v` and {lean}`w` are
+null and {lean}`w` is a multiple of {lean}`v`. -/
 theorem apply_eq_zero_iff_of_apply_neg_of_apply_neg (hb : b.IsLorentzian) (hu : b.IsTimelike u)
     (hv : b v v ≤ 0) (hw : b w w ≤ 0) (huv : b u v < 0) (huw : b u w < 0) :
     b v w = 0 ↔ b.IsNull v ∧ b.IsNull w ∧ w ∈ ℝ ∙ v := by
@@ -481,9 +496,9 @@ theorem isOpen_timeCone [FiniteDimensional ℝ V] (b : LinearMap.BilinForm ℝ V
   (isOpen_setOf_isTimelike b).inter
     (isOpen_lt (b v).continuous_of_finiteDimensional continuous_const)
 
-/-- **The closure of a time cone.** For a symmetric bilinear form on a finite-dimensional
-Hausdorff topological vector space and a timelike `v`, the closure of the time cone of `v`
-consists of the vectors `w` with `b w w ≤ 0` and `b v w ≤ 0`. -/
+/-- *The closure of a time cone.* For a symmetric bilinear form on a finite-dimensional Hausdorff
+topological vector space and a timelike {lean}`v`, the closure of the time cone of {lean}`v`
+consists of the vectors $`w` with $`b w w \le 0` and $`b v w \le 0`. -/
 theorem closure_timeCone [FiniteDimensional ℝ V] (hb : b.IsSymm) (hv : b.IsTimelike v) :
     closure (b.timeCone v) = {w | b w w ≤ 0 ∧ b v w ≤ 0} := by
   rw [isTimelike_iff] at hv
@@ -505,14 +520,14 @@ theorem closure_timeCone [FiniteDimensional ℝ V] (hb : b.IsSymm) (hv : b.IsTim
 namespace IsLorentzian
 
 omit [T2Space V] in
-/-- **Time cones are connected.** -/
+/-- *Time cones are connected.* -/
 theorem isConnected_timeCone (hb : b.IsLorentzian) (hv : b.IsCausal v) :
     IsConnected (b.timeCone v) :=
   ⟨hb.timeCone_nonempty hv, (hb.convex_timeCone hv).isPreconnected⟩
 
-/-- **The time cones are the connected components of the timelike vectors.** For a Lorentzian
-form on a Hausdorff topological vector space and a causal `v`, the connected component of the
-timelike vectors containing a vector `w` of the time cone of `v` is that time cone. -/
+/-- *The time cones are the connected components of the timelike vectors.* For a Lorentzian
+form on a Hausdorff topological vector space and a causal {lean}`v`, the connected component of the
+timelike vectors containing a vector {lean}`w` of the time cone of {lean}`v` is that time cone. -/
 theorem connectedComponentIn_setOf_isTimelike (hb : b.IsLorentzian) (hv : b.IsCausal v)
     (hw : w ∈ b.timeCone v) : connectedComponentIn {x | b.IsTimelike x} w = b.timeCone v := by
   have := hb.finiteDimensional
@@ -524,18 +539,18 @@ theorem connectedComponentIn_setOf_isTimelike (hb : b.IsLorentzian) (hv : b.IsCa
     (isOpen_timeCone b (-v)) (b.disjoint_timeCone_neg v) hsub
     ⟨w, mem_connectedComponentIn (Or.inl hw), hw⟩
 
-/-- **The closure of a time cone, on causal vectors.** For a Lorentzian form on a Hausdorff
-topological vector space, a timelike `v` and a causal `w`, `w` lies in the closure of the time cone
-of `v` exactly when `b v w < 0`. -/
+/-- *The closure of a time cone, on causal vectors.* For a Lorentzian form on a Hausdorff
+topological vector space, a timelike {lean}`v` and a causal {lean}`w`, {lean}`w` lies in the closure
+of the time cone of {lean}`v` exactly when {lean}`b v w < 0`. -/
 theorem mem_closure_timeCone_iff (hb : b.IsLorentzian) (hv : b.IsTimelike v)
     (hw : b.IsCausal w) : w ∈ closure (b.timeCone v) ↔ b v w < 0 := by
   have := hb.finiteDimensional
   rw [closure_timeCone hb.isSymm hv, mem_ofPred_eq, and_iff_right (isCausal_iff.mp hw).1]
   exact (hb.apply_ne_zero hv hw).le_iff_lt
 
-/-- **A causal vector lies in the closure of exactly one of the two time cones.** For a Lorentzian
-form on a Hausdorff topological vector space, a timelike `v` and a causal `w`, `w` lies in the
-closure of the time cone of `-v` exactly when it does not lie in that of `v`. -/
+/-- *A causal vector lies in the closure of exactly one of the two time cones.* For a Lorentzian
+form on a Hausdorff topological vector space, a timelike {lean}`v` and a causal {lean}`w`, {lean}`w`
+lies in the closure of the time cone of $`-v` exactly when it does not lie in that of {lean}`v`. -/
 theorem mem_closure_timeCone_neg_iff (hb : b.IsLorentzian) (hv : b.IsTimelike v)
     (hw : b.IsCausal w) : w ∈ closure (b.timeCone (-v)) ↔ w ∉ closure (b.timeCone v) := by
   rw [hb.mem_closure_timeCone_iff (by simpa [isTimelike_iff] using hv) hw,

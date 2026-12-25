@@ -12,23 +12,26 @@ public import TauCeti.Algebra.Module.GradedModule.TensorProduct.GradedObject
 import Mathlib.LinearAlgebra.TensorProduct.Submodule
 import TauCeti.CategoryTheory.GradedObject.MonObj
 
+set_option doc.verso true
+
 /-!
 # Quantum-graded Frobenius maps
 
-The merge, split, birth and death maps of the Khovanov Frobenius algebra are morphisms of
-native graded objects into shifted targets. Their tensor source or target is Mathlib's
-`GradedObject.Monoidal.tensorObj`, and its symmetry is the unsigned native braiding.
-The maps are characterized on homogeneous elements and on the labels `1` and `X`.
+The merge, split, birth and death maps of the Khovanov Frobenius algebra are morphisms of native
+graded objects into shifted targets. Their tensor source or target is Mathlib's
+{name (full := CategoryTheory.GradedObject.Monoidal.tensorObj)}`GradedObject.Monoidal.tensorObj`,
+and its symmetry is the unsigned native braiding. The maps are characterized on homogeneous elements
+and on the labels $`1` and $`X`.
 
-Here the native categorical shift `[n]` has component `X[p+n]`. Thus the quantum shift
-`⟨k⟩`, whose component is `X[p-k]`, is the categorical shift `[-k]`: merge and split
-land in `[−1] = ⟨1⟩`, while birth and death land in `[1] = ⟨−1⟩`.
+Here the native categorical shift $`[n]` has component $`X[p+n]`. Thus the quantum shift
+$`\langle k\rangle`, whose component is $`X[p-k]`, is the categorical shift $`[-k]`: merge and split
+land in $`[-1] = \langle1\rangle`, while birth and death land in $`[1] = \langle-1\rangle`.
 The evaluation of the native tensor in the ungraded tensor identifies these maps with the
-multiplication, comultiplication, algebra map and counit already defined on `R[ε]`.
+multiplication, comultiplication, algebra map and counit already defined on $`R[\varepsilon]`.
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §2.
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §2.
 -/
 
 public section
@@ -50,10 +53,10 @@ noncomputable abbrev quantumTensorObject : GradedObject ℤ (ModuleCat.{u} R) :=
 /-- The native graded tensor unit, concentrated in quantum degree zero. -/
 noncomputable abbrev quantumUnitObject : GradedObject ℤ (ModuleCat.{u} R) := tensorUnit
 
-/-- The circle label `1`, in quantum degree `1`. -/
+/-- The circle label $`1`, in quantum degree $`1`. -/
 def quantumOne : quantumGradedObject R 1 := ⟨1, one_mem_quantumGrading_piece_one⟩
 
-/-- The circle label `X`, in quantum degree `−1`. -/
+/-- The circle label $`X`, in quantum degree $`-1`. -/
 def quantumX : quantumGradedObject R (-1) := ⟨ε, eps_mem_quantumGrading_piece_neg_one⟩
 
 @[simp] theorem coe_quantumOne : (quantumOne R : R[ε]) = 1 := (rfl)
@@ -188,7 +191,7 @@ private noncomputable def quantumMulSummand (p q n : ℤ) (h : p + q = n) :
     simpa only [← h, sub_eq_add_neg] using mul_mem_quantumGrading_piece hx hy)) ∘ₗ
       Submodule.mulMap' ((quantumGrading R).piece p) ((quantumGrading R).piece q)
 
-/-- Merge has degree `−1`, expressed as a degree-zero map to the categorical shift `[−1]`. -/
+/-- Merge has degree $`-1`, expressed as a degree-zero map to the categorical shift $`[-1]`. -/
 noncomputable def quantumMul : quantumTensorObject R ⟶
     (shiftFunctor (GradedObjectWithShift (1 : ℤ) (ModuleCat R)) (-1)).obj
       (quantumGradedObject R) :=
@@ -215,7 +218,7 @@ theorem quantumMul_comp_subtype (n : ℤ) :
   intro x y
   rfl
 
-/-- Split has degree `−1`, with its values constructed in the native graded tensor. -/
+/-- Split has degree $`-1`, with its values constructed in the native graded tensor. -/
 noncomputable def quantumComul : quantumGradedObject R ⟶
     (shiftFunctor (GradedObjectWithShift (1 : ℤ) (ModuleCat R)) (-1)).obj
       (quantumTensorObject R) := fun p ↦ by
@@ -247,7 +250,7 @@ theorem quantumComul_eq_zero {p : ℤ} (hp : p ≠ 1) (hm : p ≠ -1) :
     quantumComul R p = 0 := by
   simp [quantumComul, hp, hm]
 
-/-- The split of `1` in the actual native tensor component of degree zero. -/
+/-- The split of $`1` in the actual native tensor component of degree zero. -/
 @[simp↓]
 theorem quantumComul_quantumOne : quantumComul R 1 (quantumOne R) =
     quantumTensor R (by norm_num) (quantumOne R) (quantumX R) +
@@ -255,7 +258,7 @@ theorem quantumComul_quantumOne : quantumComul R 1 (quantumOne R) =
   rw [quantumComul_apply_one]
   simp
 
-/-- The split of `X` in the actual native tensor component of degree `−2`. -/
+/-- The split of $`X` in the actual native tensor component of degree $`-2`. -/
 @[simp↓]
 theorem quantumComul_quantumX : quantumComul R (-1) (quantumX R) =
     quantumTensor R (by norm_num) (quantumX R) (quantumX R) := by
@@ -286,7 +289,7 @@ theorem quantumTensorEval_quantumComul (p : ℤ) (x : quantumGradedObject R p) :
         exact (Submodule.mem_bot R).mp ((quantumGrading_piece_eq_bot (R := R) hp hm) ▸ x.property)
       simp [hx, quantumComul, hp, hm]
 
-/-- The birth map has degree `1`, from the native tensor unit to the circle shifted by `[1]`. -/
+/-- The birth map has degree $`1`, from the native tensor unit to the circle shifted by $`[1]`. -/
 noncomputable def quantumUnit : quantumUnitObject R ⟶
     (shiftFunctor (GradedObjectWithShift (1 : ℤ) (ModuleCat R)) (1 : ℤ)).obj
       (quantumGradedObject R) :=
@@ -318,14 +321,14 @@ theorem coe_quantumUnit_quantumScalar (r : R) :
   unfold quantumScalar
   rw [ModuleCat.hom_inv_apply]
 
-/-- Birth sends the scalar `1` to the homogeneous label `1`. -/
+/-- Birth sends the scalar $`1` to the homogeneous label $`1`. -/
 @[simp↓]
 theorem quantumUnit_quantumScalar_one :
     quantumUnit R 0 (quantumScalar R 1) = quantumOne R := by
   apply Subtype.ext
   exact (coe_quantumUnit_quantumScalar R 1).trans (map_one _)
 
-/-- Death has degree `1`, to the native tensor unit shifted by `[1]`. -/
+/-- Death has degree $`1`, to the native tensor unit shifted by $`[1]`. -/
 noncomputable def quantumCounit : quantumGradedObject R ⟶
     (shiftFunctor (GradedObjectWithShift (1 : ℤ) (ModuleCat R)) (1 : ℤ)).obj
       (quantumUnitObject R) := fun p ↦ by
@@ -335,18 +338,18 @@ noncomputable def quantumCounit : quantumGradedObject R ⟶
       (tensorUnit₀ (C := ModuleCat R) (I := ℤ)).inv
   · exact 0
 
-/-- On the degree `−1` piece, death is the chosen ungraded counit. -/
+/-- On the degree $`-1` piece, death is the chosen ungraded counit. -/
 @[simp↓]
 theorem quantumCounit_neg_one (x : quantumGradedObject R (-1)) :
     quantumCounit R (-1) x = quantumScalar R (Coalgebra.counit (R := R) (x : R[ε])) := by
   simp [quantumCounit, quantumScalar]
 
-/-- Death evaluates `X` to the unit scalar. -/
+/-- Death evaluates $`X` to the unit scalar. -/
 theorem quantumCounit_quantumX :
     quantumCounit R (-1) (quantumX R) = quantumScalar R 1 :=
   quantumCounit_neg_one R (quantumX R)
 
-/-- Death vanishes on all homogeneous pieces except degree `−1`. -/
+/-- Death vanishes on all homogeneous pieces except degree $`-1`. -/
 @[simp]
 theorem quantumCounit_eq_zero {p : ℤ} (hp : p ≠ -1) : quantumCounit R p = 0 := by
   simp [quantumCounit, hp]

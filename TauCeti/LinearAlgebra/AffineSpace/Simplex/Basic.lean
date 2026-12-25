@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Centroid
 
+set_option doc.verso true
+
 /-!
 # Vertex sets and faces of simplices
 
@@ -59,8 +61,8 @@ theorem exists_reindex_eq_of_range_points_eq {k V P : Type*} [Ring k] [Nontrivia
   rw [Equiv.apply_ofInjective_symm s.independent.injective]
   simp [et]
 
-/-- The convex hull of the vertices other than `i`, indexed by `i.succAbove`, is the
-closed interior of the face opposite vertex `i`. -/
+/-- The convex hull of the vertices other than {lean}`i`, indexed by {lean}`i.succAbove`, is the
+closed interior of the face opposite vertex {lean}`i`. -/
 theorem convexHull_range_comp_succAbove {𝕜 V : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsOrderedRing 𝕜]
     [AddCommGroup V] [Module 𝕜 V] {n : ℕ} [NeZero n] (s : Simplex 𝕜 V n) (i : Fin (n + 1)) :
     convexHull 𝕜 (Set.range (s.points ∘ i.succAbove)) = (s.faceOpposite i).closedInterior := by

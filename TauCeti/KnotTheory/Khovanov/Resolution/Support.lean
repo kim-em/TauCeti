@@ -10,13 +10,16 @@ public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Data.Int.Interval
 import TauCeti.KnotTheory.Khovanov.EnhancedState.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantum support of the Khovanov bracket
 
-The bracket has finite support in both cochain and quantum degree. If `kA` and `kB` are the
-numbers of circles in the all-A and all-B resolutions of an `n`-crossing diagram, every quantum
-degree of the bracket lies in `[-kA, n + kB]`. This includes the crossing-free components and
+The bracket has finite support in both cochain and quantum degree. If $`k_A` and $`k_B` are the
+numbers of circles in the all-A and all-B resolutions of an $`n`-crossing diagram, every quantum
+degree of the bracket lies in $`[-k_A, n + k_B]`. This includes the crossing-free components and
 the empty diagram. The bound is uniform in the cochain degree and in the coefficient ring,
 so the family of quantum components can be totalized using only finitely many nonzero pieces.
 The same bound holds for its homology.
@@ -25,16 +28,16 @@ Over a nontrivial coefficient ring, a term is nonzero exactly when there is an e
 of its bidegree. This describes chain groups, rather than asserting that every such state
 survives in homology.
 
-For an oriented planar diagram with `c` link components, every enhanced state has quantum degree
-congruent to `c` modulo two (`TauCeti.OrientedPDCode.enhancedQuantumDegree_mod_two` in
-`TauCeti.KnotTheory.Khovanov.EnhancedState.Parity`). Consequently the shifted resolution modules
-vanish in quantum degrees of the opposite parity, over every commutative coefficient ring
-(`TauCeti.OrientedPDCode.circleQuantumGrading_piece_eq_bot_of_mod_two_ne`).
+For an oriented planar diagram with $`c` link components, every enhanced state has quantum degree
+congruent to $`c` modulo two ({name}`TauCeti.OrientedPDCode.enhancedQuantumDegree_mod_two` in
+{module}`TauCeti.KnotTheory.Khovanov.EnhancedState.Parity`). Consequently the shifted resolution
+modules vanish in quantum degrees of the opposite parity, over every commutative coefficient ring
+({forward}`TauCeti.OrientedPDCode.circleQuantumGrading_piece_eq_bot_of_mod_two_ne`).
 
 ## References
 
-* M. Khovanov, *A categorification of the Jones polynomial*, Duke Math. J. 101 (2000), §§2–3.
-* D. Bar-Natan, *On Khovanov's categorification of the Jones polynomial*,
+* M. Khovanov, _A categorification of the Jones polynomial_, Duke Math. J. 101 (2000), §§2–3.
+* D. Bar-Natan, _On Khovanov's categorification of the Jones polynomial_,
   Algebr. Geom. Topol. 2 (2002), §2.2.
 -/
 

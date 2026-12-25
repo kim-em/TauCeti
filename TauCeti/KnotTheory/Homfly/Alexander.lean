@@ -9,31 +9,33 @@ public import TauCeti.KnotTheory.Burau.Skein
 public import TauCeti.KnotTheory.Homfly.Reduced
 import TauCeti.KnotTheory.Markov.Skein
 
+set_option doc.verso true
+
 /-!
 # The Alexander specialization of HOMFLY
 
-The classical, unknot-normalized HOMFLY polynomial specializes at `a = 1` and
-`z = s⁻¹ - s` to the normalized Burau Alexander invariant, with Alexander parameter
-`s²`. This identifies the determinant algorithm with the Conway skein specialization
+The classical, unknot-normalized HOMFLY polynomial specializes at $`a = 1` and
+$`z = s^{-1} - s` to the normalized Burau Alexander invariant, with Alexander parameter
+$`s^2`. This identifies the determinant algorithm with the Conway skein specialization
 for every braid closure, not just for particular knots. It does not require the
 geometric Markov theorem.
 
 HOMFLY is stored as a Laurent polynomial in both variables. Consequently its evaluation
-requires `z` to be a unit. The comparison is stated for a coefficient homomorphism into
-any commutative ring and units `s`, `z` with `z = s⁻¹ - s`; it applies, for example, in the
-rational function field at an indeterminate `s`. It does not assert an evaluation of the
-Laurent HOMFLY polynomial at `z = 0`.
+requires $`z` to be a unit. The comparison is stated for a coefficient homomorphism into
+any commutative ring and units $`s`, $`z` with $`z = s^{-1} - s`; it applies, for example, in the
+rational function field at an indeterminate $`s`. It does not assert an evaluation of the
+Laurent HOMFLY polynomial at $`z = 0`.
 
 Among Markov-invariant functions on braids, unknot value one, vanishing on adding an
 uncrossed strand, and the Conway skein relation characterize the specialized invariant.
 The unreduced HOMFLY polynomial cannot be used here: its unknot value vanishes at
-`a = 1`.
+$`a = 1`.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997),
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997),
   Chapters 3, 6 and 8 (HOMFLY and the Conway-normalized Alexander polynomial).
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82,
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82,
   Princeton University Press (1974), Chapter 3 (the Burau Alexander formula).
 -/
 
@@ -45,9 +47,9 @@ open LaurentPolynomial KnotTheory BraidGroup
 
 variable {K R : Type*} [Field K] [CommRing R]
 
-/-- **The Alexander specialization of HOMFLY.** At `a = 1` and `z = s⁻¹ - s`, the
+/-- *The Alexander specialization of HOMFLY.* At $`a = 1` and $`z = s^{-1} - s`, the
 unknot-normalized HOMFLY polynomial equals the normalized Burau invariant at Alexander
-parameter `s²`. The unit `z` permits evaluation of the inner Laurent variable. -/
+parameter $`s^2`. The unit {lean}`z` permits evaluation of the inner Laurent variable. -/
 theorem eval₂_reducedHomfly_eq_normalizedBurauAlexander (β : MarkovBraid)
     (f : K →+* R) (s z : Rˣ) (hz : (z : R) = ((s⁻¹ : Rˣ) : R) - (s : R)) :
     eval₂ (eval₂ f z) 1 (β.reducedHomfly K) = β.normalizedBurauAlexander s := by

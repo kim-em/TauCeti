@@ -7,19 +7,23 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directions of affine spans under preimages and products
 
 Under an affine map, the direction of the affine span of an image is the linear image of the
-original direction (Mathlib's `AffineMap.map_vectorSpan`). This file adds the corresponding
+original direction (Mathlib's {name}`AffineMap.map_vectorSpan`). This file adds the corresponding
 statements for preimages under linear surjections and for products.
 
-For a linear surjection `A : V → V'` and a nonempty set `S ⊆ V'`, the differences of points of
-`A⁻¹(S)` are exactly the preimage of the differences of points of `S`, so by Mathlib's
-`Submodule.span_preimage_eq` the direction of the affine span of `A⁻¹(S)` is the preimage of the
-direction of the affine span of `S`. Taking the product with a fixed nonempty set preserves and
-reflects equality of affine spans, and for nonempty sets also equality of their directions.
+For a linear surjection $`A : V \to V'` and a nonempty set $`S \subseteq V'`, the differences of
+points of $`A^{-1}(S)` are exactly the preimage of the differences of points of $`S`, so by
+Mathlib's {name}`Submodule.span_preimage_eq` the direction of the affine span of $`A^{-1}(S)` is the
+preimage of the direction of the affine span of $`S`. Taking the product with a fixed nonempty set
+preserves and reflects equality of affine spans, and for nonempty sets also equality of their
+directions.
 
 A predicate describing a set can be restricted to its own affine span without changing that set.
 
@@ -28,30 +32,39 @@ The vector span of a Minkowski sum of nonempty sets is the sum of the vector spa
 The vector span of a finite family of points is spanned by its edge vectors from the initial
 point.
 
-A linear map whose kernel contains the direction of a set is constant on that set. If `f` is
-constant on a nonempty set `W₁` whose affine span is a fiber of `ν`, then `ker ν ≤ ker f`.
+A linear map whose kernel contains the direction of a set is constant on that set. If $`f` is
+constant on a nonempty set $`W_1` whose affine span is a fiber of $`\nu`, then
+$`\ker \nu \le \ker f`.
 
 ## Main results
 
-* `LinearMap.direction_affineSpan_preimage`: under a linear surjection, the direction of the affine
-  span of the preimage of a nonempty set is the preimage of its direction.
-* `TauCeti.affineSpan_prod_eq_iff`: for a nonempty `u`, `affineSpan (s ×ˢ u) = affineSpan (t ×ˢ u)`
-  if and only if `affineSpan s = affineSpan t`.
-* `TauCeti.direction_affineSpan_prod_eq_iff`: the same for directions, for nonempty `s`, `t`
-  and `u`.
-* `TauCeti.span_range_succ_vsub_zero_eq_vectorSpan`: the edge vectors `p j.succ -ᵥ p 0` of a
-  family `p : Fin (n + 1) → P` span its vector span.
-* `TauCeti.vectorSpan_add`: the vector span of the Minkowski sum of two nonempty sets is the sum
-  of their vector spans.
-* `LinearMap.map_eq_zero_of_affineSpan_eq`: if `f` is constant on a set `W₁` containing a point
-  `y`, and `affineSpan W₁ = affineSpan W₂` is a fiber of `ν`, then `ν q = 0` implies `f q = 0`.
+* {forward}`LinearMap.direction_affineSpan_preimage`: under a linear surjection, the direction of
+  the affine span of the preimage of a nonempty set is the preimage of its direction.
+* {forward}`TauCeti.affineSpan_prod_eq_iff`: for a nonempty $`u`,
+  $`\operatorname{affineSpan}(s \times u) = \operatorname{affineSpan}(t \times u)` if and only if
+  $`\operatorname{affineSpan}(s) = \operatorname{affineSpan}(t)`.
+* {forward}`TauCeti.direction_affineSpan_prod_eq_iff`: the same for directions, for nonempty $`s`,
+  $`t` and $`u`.
+* {forward}`TauCeti.span_range_succ_vsub_zero_eq_vectorSpan`: the edge vectors
+  $`p(\operatorname{succ}(j)) -_{v} p(0)` of a family $`p : \operatorname{Fin}(n + 1) \to P` span
+  its vector span.
+* {forward}`TauCeti.vectorSpan_add`: the vector span of the Minkowski sum of two nonempty sets is
+  the sum of their vector spans.
+* {forward}`LinearMap.map_eq_zero_of_affineSpan_eq`: if $`f` is constant on a set $`W_1` containing
+  a point $`y`, and $`\operatorname{affineSpan}(W_1) = \operatorname{affineSpan}(W_2)` is a fiber of
+  $`\nu`, then $`\nu q = 0` implies $`f(q) = 0`.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Affine/Span.lean` in Mei at commit
-`68536122a97fed8e87bc6870b9427151971b9ab2`. Original copyright and author credit are retained.
+Adapted from [Mei/Geometry/Affine/Span.lean][Span] in Mei at commit
+[68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612]. Original copyright and author credit are
+retained.
 
-Source: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Geometry/Affine/Span.lean
+Source:
+https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Geometry/Affine/Span.lean
+
+[Span]: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Geometry/Affine/Span.lean
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section
@@ -69,10 +82,11 @@ theorem apply_eq_of_direction_le_ker {K V W : Type*} [Ring K] [AddCommGroup V] [
     (subset_affineSpan K P hy))
   rwa [LinearMap.mem_ker, vsub_eq_sub, map_sub, sub_eq_zero] at hd
 
-/-- Let `f` be constant, with value `c`, on a set `W₁` containing the point `y`, and let the
-affine span of `W₁` equal that of `W₂`, which is the fiber `ν = b`. Then every vector in the
-kernel of `ν` is in the kernel of `f`. The point `y` makes `W₁` nonempty, which is needed: for
-empty sets the fiber hypothesis can hold with `ν = 0`. -/
+/-- Let {lean}`f` be constant, with value {lean}`c`, on a set {lean}`W₁` containing the point
+{lean}`y`, and let the affine span of {lean}`W₁` equal that of {lean}`W₂`, which is the fiber
+$`\nu = b`. Then every vector in the kernel of {lean}`ν` is in the kernel of {lean}`f`. The point
+{lean}`y` makes {lean}`W₁` nonempty, which is needed: for empty sets the fiber hypothesis can hold
+with $`\nu = 0`. -/
 theorem map_eq_zero_of_affineSpan_eq {K V E F : Type*} [Ring K] [AddCommGroup V] [Module K V]
     [AddCommGroup E] [Module K E] [AddCommGroup F] [Module K F]
     {W₁ W₂ : Set V} (f : V →ₗ[K] E) (ν : V →ₗ[K] F) {c : E} {b : F}
@@ -134,7 +148,7 @@ theorem span_range_succ_vsub_zero_eq_vectorSpan {n : ℕ} (p : Fin (n + 1) → P
       (fun j : {j : Fin (n + 1) // j ≠ 0} => p j -ᵥ p 0)
 
 /-- Taking the product with a fixed nonempty set preserves and reflects equality of affine spans,
-including for empty `s` and `t`. -/
+including for empty {lean}`s` and {lean}`t`. -/
 theorem affineSpan_prod_eq_iff {s t : Set P} {u : Set Q} (hu : u.Nonempty) :
     affineSpan k (s ×ˢ u) = affineSpan k (t ×ˢ u) ↔ affineSpan k s = affineSpan k t := by
   rw [affineSpan_prod_eq, affineSpan_prod_eq, ← SetLike.coe_set_eq, AffineSubspace.coe_prod,

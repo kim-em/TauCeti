@@ -12,64 +12,69 @@ import Mathlib.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.TimeCone
 import TauCeti.LinearAlgebra.BilinearForm.NullHyperplane
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The causal type of a subspace for a Lorentzian form
 
-Let `b` be a Lorentzian form on `V` and `W` a subspace. Exactly one of the following holds:
+Let $`b` be a Lorentzian form on $`V` and $`W` a subspace. Exactly one of the following holds:
 
-* `W` is *spacelike*: every vector of `W` is spacelike, so `b` is positive definite on `W`;
-* `W` is *timelike*: `W` contains a timelike vector; equivalently, the restriction of `b` to `W` is
-  again Lorentzian (nondegenerate of index one);
-* `W` is *null*: the restriction of `b` to `W` is degenerate.
+* $`W` is _spacelike_: every vector of $`W` is spacelike, so $`b` is positive definite on $`W`;
+* $`W` is _timelike_: $`W` contains a timelike vector; equivalently, the restriction of $`b` to $`W`
+  is again Lorentzian (nondegenerate of index one);
+* $`W` is _null_: the restriction of $`b` to $`W` is degenerate.
 
-The first two cases are the nondegenerate restrictions. In the null case `b` is positive
-semidefinite on `W`, the radical `W ⊓ W^⊥` of the restriction is a line spanned by a null vector,
-and the null vectors of `W` are exactly the nonzero vectors of this line. For every subspace, the
-radical of the restriction has dimension at most one. A subspace is null
-exactly when it contains a null vector and no timelike vector. The orthogonal complement exchanges
-the first two types and preserves the third: `W` is timelike exactly when `W^⊥` is spacelike, and
-null exactly when `W^⊥` is (`LinearMap.BilinForm.restrict_orthogonal_nondegenerate_iff`).
+The first two cases are the nondegenerate restrictions. In the null case $`b` is positive
+semidefinite on $`W`, the radical $`W \sqcap W^\perp` of the restriction is a line spanned by a null
+vector, and the null vectors of $`W` are exactly the nonzero vectors of this line. For every
+subspace, the radical of the restriction has dimension at most one. A subspace is null exactly when
+it contains a null vector and no timelike vector. The orthogonal complement exchanges the first two
+types and preserves the third: $`W` is timelike exactly when $`W^\perp` is spacelike, and null
+exactly when $`W^\perp` is ({name}`LinearMap.BilinForm.restrict_orthogonal_nondegenerate_iff`).
 
-For a covector `ξ`, write `ξ^♯ = (b.toDual _).symm ξ`, so that `ker ξ = (ℝ ξ^♯)^⊥`. The hyperplane
-`ker ξ` is spacelike exactly when `ξ^♯` is timelike, and, for `ξ ≠ 0`, timelike exactly when
-`ξ^♯` has positive square; it is null exactly when `ξ^♯` is null
-(`LinearMap.BilinForm.restrict_ker_nondegenerate_iff`), and then its radical is the line
-`ℝ ξ^♯` (`LinearMap.BilinForm.map_subtype_ker_restrict_ker_eq_span`). These classify the
-hypersurfaces of a Lorentzian manifold by the causal type of their tangent spaces.
+For a covector $`\xi`, write $`\xi^\sharp`, the image of $`\xi` under the inverse of
+{name}`LinearMap.BilinForm.toDual` for $`b`, so that $`\ker \xi = (\mathbb{R}\,\xi^\sharp)^\perp`.
+The hyperplane $`\ker \xi` is spacelike exactly when $`\xi^\sharp` is timelike, and, for
+$`\xi \ne 0`, timelike exactly when $`\xi^\sharp` has positive square; it is null exactly when
+$`\xi^\sharp` is null ({name}`LinearMap.BilinForm.restrict_ker_nondegenerate_iff`), and then its
+radical is the line $`\mathbb{R}\,\xi^\sharp`
+({name}`LinearMap.BilinForm.map_subtype_ker_restrict_ker_eq_span`). These classify the hypersurfaces
+of a Lorentzian manifold by the causal type of their tangent spaces.
 
-The basic tool is the description of the vectors orthogonal to a null vector `u`: such a vector
-of nonpositive square is a multiple of `u`.
+The basic tool is the description of the vectors orthogonal to a null vector $`u`: such a vector
+of nonpositive square is a multiple of $`u`.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsLorentzian.mem_span_singleton_of_apply_eq_zero`: a vector orthogonal to a
-  null vector `u` is spacelike or a multiple of `u`.
-* `LinearMap.BilinForm.IsLorentzian.isLorentzian_restrict_iff`: the restriction to `W` is
-  Lorentzian exactly when `W` contains a timelike vector.
-* `LinearMap.BilinForm.IsLorentzian.restrict_nondegenerate_iff`: the restriction to `W` is
-  nondegenerate exactly when `W` is spacelike or timelike.
-* `LinearMap.BilinForm.IsLorentzian.not_restrict_nondegenerate_iff`: `W` is null exactly when it
-  contains a null vector and no timelike vector.
-* `LinearMap.BilinForm.IsLorentzian.isPosSemidef_restrict_of_not_nondegenerate`,
-  `LinearMap.BilinForm.IsLorentzian.exists_isNull_and_inf_orthogonal_eq_span` and
-  `LinearMap.BilinForm.IsLorentzian.isNull_iff_mem_span_singleton`: a null subspace is positive
-  semidefinite, its radical is a null line, and its null vectors are the nonzero vectors of that
-  line.
-* `LinearMap.BilinForm.IsLorentzian.finrank_ker_restrict_le_one` and
-  `LinearMap.BilinForm.IsLorentzian.finrank_ker_restrict_eq_one_of_not_nondegenerate`: the radical
-  of every restriction has dimension at most one, and exactly one for a null subspace.
-* `LinearMap.BilinForm.IsLorentzian.forall_isSpacelike_orthogonal_iff` and
-  `LinearMap.BilinForm.IsLorentzian.exists_isTimelike_orthogonal_iff`: `W^⊥` is spacelike exactly
-  when `W` is timelike, and timelike exactly when `W` is spacelike.
-* `LinearMap.BilinForm.IsLorentzian.forall_isSpacelike_ker_iff` and
-  `LinearMap.BilinForm.IsLorentzian.exists_isTimelike_ker_iff`: the hyperplane trichotomy.
+* {forward}`LinearMap.BilinForm.IsLorentzian.mem_span_singleton_of_apply_eq_zero`: a vector
+  orthogonal to a null vector $`u` is spacelike or a multiple of $`u`.
+* {forward}`LinearMap.BilinForm.IsLorentzian.isLorentzian_restrict_iff`: the restriction to $`W` is
+  Lorentzian exactly when $`W` contains a timelike vector.
+* {forward}`LinearMap.BilinForm.IsLorentzian.restrict_nondegenerate_iff`: the restriction to $`W` is
+  nondegenerate exactly when $`W` is spacelike or timelike.
+* {forward}`LinearMap.BilinForm.IsLorentzian.not_restrict_nondegenerate_iff`: $`W` is null exactly
+  when it contains a null vector and no timelike vector.
+* {forward}`LinearMap.BilinForm.IsLorentzian.isPosSemidef_restrict_of_not_nondegenerate`,
+  {forward}`LinearMap.BilinForm.IsLorentzian.exists_isNull_and_inf_orthogonal_eq_span` and
+  {forward}`LinearMap.BilinForm.IsLorentzian.isNull_iff_mem_span_singleton`: a null subspace is
+  positive semidefinite, its radical is a null line, and its null vectors are the nonzero vectors of
+  that line.
+* {forward}`LinearMap.BilinForm.IsLorentzian.finrank_ker_restrict_le_one` and
+  {forward}`LinearMap.BilinForm.IsLorentzian.finrank_ker_restrict_eq_one_of_not_nondegenerate`: the
+  radical of every restriction has dimension at most one, and exactly one for a null subspace.
+* {forward}`LinearMap.BilinForm.IsLorentzian.forall_isSpacelike_orthogonal_iff` and
+  {forward}`LinearMap.BilinForm.IsLorentzian.exists_isTimelike_orthogonal_iff`: $`W^\perp` is
+  spacelike exactly when $`W` is timelike, and timelike exactly when $`W` is spacelike.
+* {forward}`LinearMap.BilinForm.IsLorentzian.forall_isSpacelike_ker_iff` and
+  {forward}`LinearMap.BilinForm.IsLorentzian.exists_isTimelike_ker_iff`: the hyperplane trichotomy.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press, 1983, Chapter 5, the section on causal
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press, 1983, Chapter 5, the section on causal
   character.
-* E. Minguzzi, *Lorentzian causality theory*, Living Rev. Relativ. **22** (2019), §1.3.
+* E. Minguzzi, _Lorentzian causality theory_, Living Rev. Relativ. *22* (2019), §1.3.
 -/
 
 public section
@@ -79,9 +84,9 @@ namespace LinearMap.BilinForm.IsLorentzian
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {b : LinearMap.BilinForm ℝ V}
   {W : Submodule ℝ V} {u w : V}
 
-/-- **Vectors orthogonal to a null vector.** For a Lorentzian form, a vector `w` orthogonal to a
-null vector `u` with `b w w ≤ 0` is a multiple of `u`. So the vectors orthogonal to `u` are the
-multiples of `u` and spacelike vectors. -/
+/-- *Vectors orthogonal to a null vector.* For a Lorentzian form, a vector {lean}`w` orthogonal to a
+null vector {lean}`u` with {lean}`b w w ≤ 0` is a multiple of {lean}`u`. So the vectors orthogonal
+to {lean}`u` are the multiples of {lean}`u` and spacelike vectors. -/
 theorem mem_span_singleton_of_apply_eq_zero (hb : b.IsLorentzian) (hu : b.IsNull u)
     (huw : b u w = 0) (hw : b w w ≤ 0) : w ∈ ℝ ∙ u := by
   obtain ⟨v, hv⟩ := hb.exists_apply_self_neg
@@ -92,8 +97,9 @@ theorem mem_span_singleton_of_apply_eq_zero (hb : b.IsLorentzian) (hu : b.IsNull
   rw [sub_eq_zero] at hz
   exact hz ▸ Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self u)
 
-/-- **Timelike subspaces.** The restriction of a Lorentzian form to a subspace `W` is Lorentzian,
-that is, nondegenerate of index one, exactly when `W` contains a timelike vector. -/
+/-- *Timelike subspaces.* The restriction of a Lorentzian form to a subspace {lean}`W` is
+Lorentzian, that is, nondegenerate of index one, exactly when {lean}`W` contains a timelike vector.
+-/
 theorem isLorentzian_restrict_iff (hb : b.IsLorentzian) :
     (b.restrict W).IsLorentzian ↔ ∃ w ∈ W, b.IsTimelike w := by
   have := hb.finiteDimensional
@@ -104,8 +110,8 @@ theorem isLorentzian_restrict_iff (hb : b.IsLorentzian) :
       isTimelike_iff.mp (isTimelike_restrict.mpr hw), fun x hx hx0 ↦ ?_⟩
     exact hb.apply_self_pos_of_apply_eq_zero (isTimelike_iff.mp hw) hx (by simpa using hx0)
 
-/-- **Nondegenerate subspaces.** The restriction of a Lorentzian form to a subspace `W` is
-nondegenerate exactly when `W` is spacelike (all its vectors are spacelike) or timelike (it
+/-- *Nondegenerate subspaces.* The restriction of a Lorentzian form to a subspace {lean}`W` is
+nondegenerate exactly when {lean}`W` is spacelike (all its vectors are spacelike) or timelike (it
 contains a timelike vector). -/
 theorem restrict_nondegenerate_iff (hb : b.IsLorentzian) :
     (b.restrict W).Nondegenerate ↔ (∀ w ∈ W, b.IsSpacelike w) ∨ ∃ w ∈ W, b.IsTimelike w := by
@@ -140,8 +146,8 @@ theorem isPosSemidef_restrict_of_not_nondegenerate
   exact not_lt.mp fun hx ↦
     (hb.apply_self_pos_of_apply_eq_zero hx hzx hzV).ne' (horth z z hz)
 
-/-- **Null subspaces.** The restriction of a Lorentzian form to a subspace `W` is degenerate exactly
-when `W` contains a null vector and no timelike vector. -/
+/-- *Null subspaces.* The restriction of a Lorentzian form to a subspace {lean}`W` is degenerate
+exactly when {lean}`W` contains a null vector and no timelike vector. -/
 theorem not_restrict_nondegenerate_iff (hb : b.IsLorentzian) :
     ¬(b.restrict W).Nondegenerate ↔ (∃ w ∈ W, b.IsNull w) ∧ ∀ w ∈ W, ¬b.IsTimelike w := by
   refine ⟨fun hW ↦ ⟨?_, fun w hw ↦ isTimelike_iff.not.mpr <| not_lt.mpr <|
@@ -157,8 +163,8 @@ theorem not_restrict_nondegenerate_iff (hb : b.IsLorentzian) :
     · exact hw.not_isSpacelike (h w hwW)
     · exact hT v hv hvT
 
-/-- In a subspace `W` to which the restriction of a Lorentzian form is degenerate, the null vectors
-are the nonzero vectors of the radical `W ⊓ W^⊥`. -/
+/-- In a subspace {lean}`W` to which the restriction of a Lorentzian form is degenerate, the null
+vectors are the nonzero vectors of the radical $`W \sqcap W^\perp`. -/
 theorem isNull_iff_mem_orthogonal (hb : b.IsLorentzian) (hW : ¬(b.restrict W).Nondegenerate)
     (hw : w ∈ W) : b.IsNull w ↔ w ∈ b.orthogonal W ∧ w ≠ 0 :=
   ⟨fun h ↦ ⟨hb.isSymm.mem_orthogonal_of_apply_self_eq_zero
@@ -167,8 +173,8 @@ theorem isNull_iff_mem_orthogonal (hb : b.IsLorentzian) (hW : ¬(b.restrict W).N
       h.ne_zero⟩,
     fun h ↦ isNull_iff.mpr ⟨h.1 w hw, h.2⟩⟩
 
-/-- In a subspace `W` to which the restriction of a Lorentzian form is degenerate, the null vectors
-are the nonzero multiples of any one null vector `u` of `W`. -/
+/-- In a subspace {lean}`W` to which the restriction of a Lorentzian form is degenerate, the null
+vectors are the nonzero multiples of any one null vector {lean}`u` of {lean}`W`. -/
 theorem isNull_iff_mem_span_singleton (hb : b.IsLorentzian) (hW : ¬(b.restrict W).Nondegenerate)
     (huW : u ∈ W) (hu : b.IsNull u) (hw : w ∈ W) : b.IsNull w ↔ w ∈ ℝ ∙ u ∧ w ≠ 0 := by
   refine ⟨fun h ↦ ⟨hb.mem_span_singleton_of_apply_eq_zero hu ?_ (isNull_iff.mp h).1.le,
@@ -177,8 +183,8 @@ theorem isNull_iff_mem_span_singleton (hb : b.IsLorentzian) (hW : ¬(b.restrict 
   · obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp h
     exact (isNull_smul_iff (left_ne_zero_of_smul hw0)).mpr hu
 
-/-- **The radical of a null subspace is a null line.** If the restriction of a Lorentzian form to
-`W` is degenerate, its radical `W ⊓ W^⊥` is the line spanned by a null vector. -/
+/-- *The radical of a null subspace is a null line.* If the restriction of a Lorentzian form to
+{lean}`W` is degenerate, its radical $`W \sqcap W^\perp` is the line spanned by a null vector. -/
 theorem exists_isNull_and_inf_orthogonal_eq_span (hb : b.IsLorentzian)
     (hW : ¬(b.restrict W).Nondegenerate) : ∃ u, b.IsNull u ∧ W ⊓ b.orthogonal W = ℝ ∙ u := by
   obtain ⟨⟨u, huW, hu⟩, -⟩ := hb.not_restrict_nondegenerate_iff.mp hW
@@ -218,8 +224,8 @@ theorem finrank_ker_restrict_eq_one_of_not_nondegenerate
     Nat.pos_of_ne_zero (mt Submodule.finrank_eq_zero.mp hrad)
   exact le_antisymm hle hpos
 
-/-- **The orthogonal complement of a timelike subspace is spacelike.** For a Lorentzian form, all
-vectors of `W^⊥` are spacelike exactly when `W` contains a timelike vector. -/
+/-- *The orthogonal complement of a timelike subspace is spacelike.* For a Lorentzian form, all
+vectors of $`W^\perp` are spacelike exactly when {lean}`W` contains a timelike vector. -/
 theorem forall_isSpacelike_orthogonal_iff (hb : b.IsLorentzian) :
     (∀ w ∈ b.orthogonal W, b.IsSpacelike w) ↔ ∃ w ∈ W, b.IsTimelike w := by
   have := hb.finiteDimensional
@@ -241,16 +247,17 @@ theorem forall_isSpacelike_orthogonal_iff (hb : b.IsLorentzian) :
     · exact isSpacelike_iff.mpr
         (Or.inl (hb.apply_self_pos_of_apply_eq_zero (isTimelike_iff.mp hv) (hw v hvW) hw0))
 
-/-- **The orthogonal complement of a spacelike subspace is timelike.** For a Lorentzian form, `W^⊥`
-contains a timelike vector exactly when all vectors of `W` are spacelike. -/
+/-- *The orthogonal complement of a spacelike subspace is timelike.* For a Lorentzian form,
+$`W^\perp` contains a timelike vector exactly when all vectors of {lean}`W` are spacelike. -/
 theorem exists_isTimelike_orthogonal_iff (hb : b.IsLorentzian) :
     (∃ w ∈ b.orthogonal W, b.IsTimelike w) ↔ ∀ w ∈ W, b.IsSpacelike w := by
   have := hb.finiteDimensional
   rw [← hb.forall_isSpacelike_orthogonal_iff, orthogonal_orthogonal hb.nondegenerate
     hb.isSymm.isRefl]
 
-/-- **Spacelike hyperplanes.** For a Lorentzian form, the kernel of a covector `ξ` is spacelike
-exactly when `ξ^♯ = (b.toDual _).symm ξ` is timelike. -/
+/-- *Spacelike hyperplanes.* For a Lorentzian form, the kernel of a covector {lean}`ξ` is spacelike
+exactly when $`\xi^\sharp`, the image of $`\xi` under the inverse of
+{name}`LinearMap.BilinForm.toDual` for $`b` is timelike. -/
 theorem forall_isSpacelike_ker_iff [FiniteDimensional ℝ V] (hb : b.IsLorentzian)
     (ξ : Module.Dual ℝ V) :
     (∀ w ∈ LinearMap.ker ξ, b.IsSpacelike w) ↔
@@ -260,8 +267,10 @@ theorem forall_isSpacelike_ker_iff [FiniteDimensional ℝ V] (hb : b.IsLorentzia
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hw
   exact (isTimelike_smul_iff (left_ne_zero_of_smul hwT.ne_zero)).mp hwT
 
-/-- **Timelike hyperplanes.** For a Lorentzian form and a nonzero covector `ξ`, the kernel of `ξ`
-contains a timelike vector exactly when `ξ^♯ = (b.toDual _).symm ξ` has positive square. -/
+/-- *Timelike hyperplanes.* For a Lorentzian form and a nonzero covector {lean}`ξ`, the kernel of
+{lean}`ξ` contains a timelike vector exactly when $`\xi^\sharp`, the image of $`\xi` under the
+inverse of {name}`LinearMap.BilinForm.toDual` for $`b` has positive square.
+-/
 theorem exists_isTimelike_ker_iff [FiniteDimensional ℝ V] (hb : b.IsLorentzian)
     {ξ : Module.Dual ℝ V} (hξ : ξ ≠ 0) :
     (∃ w ∈ LinearMap.ker ξ, b.IsTimelike w) ↔

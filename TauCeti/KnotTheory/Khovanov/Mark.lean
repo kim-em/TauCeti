@@ -7,29 +7,32 @@ module
 
 public import TauCeti.KnotTheory.Khovanov.Complex
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Mark
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `X` action at a mark
+# The $`X` action at a mark
 
-A mark `p` on a PD-code, on an arc or on a labelled crossing-free circle, selects in every
-complete smoothing `s` the resolved circle `p.resolvedCircle s` through it. Multiplying the
-factor of that circle by `X` is the endomorphism `TauCeti.Khovanov.circleX` of the circle tensor,
-of quantum degree `-2` and with square zero.
+A mark $`p` on a PD-code, on an arc or on a labelled crossing-free circle, selects in every complete
+smoothing $`s` the resolved circle $`\operatorname{resolvedCircle}_p(s)` through it. Multiplying the
+factor of that circle by $`X` is the endomorphism {name}`TauCeti.Khovanov.circleX` of the circle
+tensor, of quantum degree $`-2` and with square zero.
 
-The saddle correspondence of an edge of the cube carries the circle through `p` to the circle
-through `p`. Hence the action commutes with every merge and every split
-(`TauCeti.PDCode.resolutionEdgeMap_circleX`): for a merge because the merge is multiplicative,
-and for a split by the Frobenius projection formula `Δ(m(a) z) = a Δ(z)`.
+The saddle correspondence of an edge of the cube carries the circle through $`p` to the circle
+through $`p`. Hence the action commutes with every merge and every split
+({forward}`TauCeti.PDCode.resolutionEdgeMap_circleX`): for a merge because the merge is
+multiplicative, and for a split by the Frobenius projection formula $`\Delta(m(a) z) = a \Delta(z)`.
 
-Consequently the action at `p` is a map of cubes of resolutions
-`TauCeti.PDCode.resolutionCubeMarkX` from quantum degree `j` to quantum degree `j - 2`, and a
-cochain map `TauCeti.OrientedPDCode.khovanovComplexMarkX` of bidegree `(0, -2)` on the normalized
-Khovanov complex. Both square to zero. This is Khovanov's action of a marked circle, from which
-the reduced complex of a marked diagram is formed.
+Consequently the action at $`p` is a map of cubes of resolutions
+{forward}`TauCeti.PDCode.resolutionCubeMarkX` from quantum degree $`j` to quantum degree $`j - 2`,
+and a cochain map {forward}`TauCeti.OrientedPDCode.khovanovComplexMarkX` of bidegree $`(0, -2)` on
+the normalized Khovanov complex. Both square to zero. This is Khovanov's action of a marked circle,
+from which the reduced complex of a marked diagram is formed.
 
 ## References
 
-* M. Khovanov, *Patterns in knot cohomology I*, Experiment. Math. 12 (2003), §3.
+* M. Khovanov, _Patterns in knot cohomology I_, Experiment. Math. 12 (2003), §3.
 -/
 
 public section
@@ -49,7 +52,7 @@ section Saddle
 variable {s t : Fin n → Bool} {c : Fin n} (hst : ∀ j, j ≠ c → s j = t j) (hc : s c ≠ t c)
   (R : Type u) [CommSemiring R]
 
-/-- A resolution merge carries `X` on the circle through a mark to `X` on the circle through the
+/-- A resolution merge carries $`X` on the circle through a mark to $`X` on the circle through the
 same mark. -/
 theorem resolutionMergeMap_circleX (hs : #(D.circlesAt s c) = 2)
     (x : Khovanov.CircleTensor R (D.ResolvedCircle s)) :
@@ -58,7 +61,7 @@ theorem resolutionMergeMap_circleX (hs : #(D.circlesAt s c) = 2)
   rw [resolutionMergeMap_def, Khovanov.fiberwiseMul_circleX,
     Mark.saddleResolvedCircleMap_resolvedCircle]
 
-/-- A resolution split carries `X` on the circle through a mark to `X` on the circle through the
+/-- A resolution split carries $`X` on the circle through a mark to $`X` on the circle through the
 same mark. -/
 theorem resolutionSplitMap_circleX (ht : #(D.circlesAt t c) = 2)
     (x : Khovanov.CircleTensor R (D.ResolvedCircle s)) :
@@ -69,9 +72,9 @@ theorem resolutionSplitMap_circleX (ht : #(D.circlesAt t c) = 2)
     (D.card_circlesAt_eq_one_of_card_circlesAt_eq_two hts hc.symm ht),
     Khovanov.fiberwiseSplit_circleX]
 
-/-- **The `X` action at a mark commutes with every saddle.** Along an edge of the cube that
-merges two circles or splits one, `X` on the circle through `p` before the saddle is `X` on the
-circle through `p` after it. -/
+/-- *The $`X` action at a mark commutes with every saddle.* Along an edge of the cube that merges
+two circles or splits one, $`X` on the circle through {lean}`p` before the saddle is $`X` on the
+circle through {lean}`p` after it. -/
 theorem resolutionEdgeMap_circleX (h : #(D.circlesAt s c) = 2 ∨ #(D.circlesAt t c) = 2)
     (x : Khovanov.CircleTensor R (D.ResolvedCircle s)) :
     D.resolutionEdgeMap hst hc h R (Khovanov.circleX R (p.resolvedCircle s) x) =
@@ -87,16 +90,17 @@ end Saddle
 
 variable (hD : D.IsPlanar) (R : Type u) [CommRing R] {j j' j'' : ℤ}
 
-/-- **The `X` action at a mark on the cube of resolutions.** On the vertex `S` it multiplies the
-factor of the circle through `p` by `X`, mapping the degree-`j` cube to the degree-`j'` cube
-for `j' = j - 2`. It is a map of cubes because it commutes with every saddle. -/
+/-- *The $`X` action at a mark on the cube of resolutions.* On the vertex $`S` it multiplies the
+factor of the circle through {lean}`p` by $`X`, mapping the degree-{lean}`j` cube to the
+degree-{lean}`j'` cube for $`j' = j - 2`. It is a map of cubes because it commutes with every
+saddle. -/
 def resolutionCubeMarkX (hj : j' = j - 2) : D.resolutionCube hD R j ⟶ D.resolutionCube hD R j' :=
   resolutionCubeHom hD R j hD (fun s ↦ Khovanov.circleX R (p.resolvedCircle s))
     (fun s ↦ Khovanov.isHomogeneous_circleX (p.resolvedCircle s))
     (fun _ _ _ hst hc h _ x ↦ D.resolutionEdgeMap_circleX p hst hc R h x) (by omega)
 
-/-- On the vertex `S`, the `X` action at `p` multiplies the factor of the circle through `p` in the
-resolution of `S` by `X`. -/
+/-- On the vertex {lean}`S`, the $`X` action at {lean}`p` multiplies the factor of the circle
+through {lean}`p` in the resolution of {lean}`S` by $`X`. -/
 @[reassoc]
 theorem resolutionCubeMarkX_app_comp_resolutionCubeι (hj : j' = j - 2) (S : Finset (Fin n)) :
     (D.resolutionCubeMarkX p hD R hj).app S ≫ D.resolutionCubeι hD R j' S =
@@ -104,7 +108,7 @@ theorem resolutionCubeMarkX_app_comp_resolutionCubeι (hj : j' = j - 2) (S : Fin
         ModuleCat.ofHom (Khovanov.circleX R (p.resolvedCircle (cubeState S))) :=
   resolutionCubeHom_app_comp_resolutionCubeι ..
 
-/-- The `X` action at a mark on the cube of resolutions squares to zero. -/
+/-- The $`X` action at a mark on the cube of resolutions squares to zero. -/
 @[reassoc (attr := simp)]
 theorem resolutionCubeMarkX_comp_resolutionCubeMarkX (hj : j' = j - 2) (hj' : j'' = j' - 2) :
     D.resolutionCubeMarkX p hD R hj ≫ D.resolutionCubeMarkX p hD R hj' = 0 := by
@@ -124,10 +128,10 @@ universe u
 variable {n : ℕ} (D : OrientedPDCode n) (p : D.toPDCode.Mark) (hD : D.toPDCode.IsPlanar)
   (R : Type u) [CommRing R] {j j' j'' : ℤ}
 
-/-- **The `X` chain action at a mark** on the normalized Khovanov complex, from quantum degree `j`
-to quantum degree `j' = j - 2`. It is the index translation of the cochain map of signed cube
-complexes induced by `TauCeti.PDCode.resolutionCubeMarkX`; on each state it multiplies the factor
-of the circle through `p` by `X`. -/
+/-- *The $`X` chain action at a mark* on the normalized Khovanov complex, from quantum degree
+{lean}`j` to quantum degree $`j' = j - 2`. It is the index translation of the cochain map of signed
+cube complexes induced by {name}`TauCeti.PDCode.resolutionCubeMarkX`; on each state it multiplies
+the factor of the circle through {lean}`p` by $`X`. -/
 def khovanovComplexMarkX (hj : j' = j - 2) :
     D.khovanovComplex hD R j ⟶ D.khovanovComplex hD R j' :=
   eqToHom (D.khovanovComplex_apply hD R j) ≫
@@ -138,8 +142,8 @@ def khovanovComplexMarkX (hj : j' = j - 2) :
             2 * D.negativeCrossingCount) (by omega))) ≫
     eqToHom (D.khovanovComplex_apply hD R j').symm
 
-/-- On a state summand, the `X` chain action at `p` is the `X` action at `p` on the corresponding
-vertex of the cube of resolutions. -/
+/-- On a state summand, the $`X` chain action at {lean}`p` is the $`X` action at {lean}`p` on the
+corresponding vertex of the cube of resolutions. -/
 @[reassoc (attr := simp)]
 theorem khovanovComplexι_khovanovComplexMarkX_f (hj : j' = j - 2) {i : ℤ}
     (S : {S : Finset (Fin n) // (#S : ℤ) = i + D.negativeCrossingCount}) :
@@ -154,7 +158,7 @@ theorem khovanovComplexι_khovanovComplexMarkX_f (hj : j' = j - 2) {i : ℤ}
     eqToHom_trans_assoc, Category.assoc, eqToHom_refl, Category.id_comp,
     NatTrans.ι_cubeComplexMap_f_assoc]
 
-/-- Projecting the marked `X` chain action onto a state gives the marked `X` action of that
+/-- Projecting the marked $`X` chain action onto a state gives the marked $`X` action of that
 state. -/
 @[reassoc (attr := simp)]
 theorem khovanovComplexMarkX_f_khovanovComplexπ (hj : j' = j - 2) {i : ℤ}
@@ -168,7 +172,7 @@ theorem khovanovComplexMarkX_f_khovanovComplexπ (hj : j' = j - 2) {i : ℤ}
     simp
   · simp [h]
 
-/-- The `X` chain action at a mark squares to zero. -/
+/-- The $`X` chain action at a mark squares to zero. -/
 @[reassoc (attr := simp)]
 theorem khovanovComplexMarkX_comp_khovanovComplexMarkX (hj : j' = j - 2) (hj' : j'' = j' - 2) :
     D.khovanovComplexMarkX p hD R hj ≫ D.khovanovComplexMarkX p hD R hj' = 0 := by

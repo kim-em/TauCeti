@@ -9,56 +9,59 @@ public import Mathlib.LinearAlgebra.BilinearForm.Hom
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.Minkowski
 import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.TimeCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy–momentum tensor of a wave at a point
 
-Let `b` be a real bilinear form on `V`, the value of a Lorentzian metric `g` at a point. For a
-real wave `u` with gradient `w = grad u` and mass term `s = m u` at that point, the
-*energy–momentum tensor* (or stress–energy tensor) of the Klein–Gordon field is the symmetric
-bilinear form
-`T(X, Y) = b(w, X) b(w, Y) − ½ b(X, Y) (b(w, w) + s²)`
-(`LinearMap.BilinForm.stressForm`). With `X = ∂ₜ` on Minkowski space it is the energy density
-`½(u_t² + |∇ₓu|² + m²u²)` (`TauCeti.stressForm_minkowskiForm_one_zero`).
+Let $`b` be a real bilinear form on $`V`, the value of a Lorentzian metric $`g` at a point. For a
+real wave $`u` with gradient $`w = \operatorname{grad}(u)` and mass term $`s = m u` at that point,
+the _energy–momentum tensor_ (or stress–energy tensor) of the Klein–Gordon field is the symmetric
+bilinear form $`T(X, Y) = b(w, X) b(w, Y) - \tfrac{1}{2} b(X, Y) (b(w, w) + s^2)`
+({forward}`LinearMap.BilinForm.stressForm`). With $`X = \partial_t` on Minkowski space it is the
+energy density $`\tfrac{1}{2}(u_t^2 + |\nabla_x u|^2 + m^2 u^2)`
+({forward}`TauCeti.stressForm_minkowskiForm_one_zero`).
 
-For a Lorentzian form, `T` satisfies the **dominant energy condition**: `T(X, Y) ≥ 0` for causal
-`X`, `Y` in the closure of one time cone
-(`LinearMap.BilinForm.IsLorentzian.stressForm_nonneg`). In a timelike direction `X` the energy
-density `T(X, X)` vanishes only when `w = 0` and `s = 0`
-(`LinearMap.BilinForm.IsLorentzian.stressForm_self_eq_zero_iff`). For `b(X, X) = −1` it is
-`½(h_X(w, w) + s²)` with `h_X = b + 2 X^♭ ⊗ X^♭`
-(`LinearMap.BilinForm.stressForm_self_of_eq_neg_one`), and `h_X` is positive definite
-(`LinearMap.BilinForm.IsLorentzian.posDef_add_two_smul_linMulLin`). These are the pointwise
+For a Lorentzian form, $`T` satisfies the *dominant energy condition*: $`T(X, Y) \ge 0` for causal
+$`X`, $`Y` in the closure of one time cone
+({forward}`LinearMap.BilinForm.IsLorentzian.stressForm_nonneg`). In a timelike direction $`X` the
+energy density $`T(X, X)` vanishes only when $`w = 0` and $`s = 0`
+({forward}`LinearMap.BilinForm.IsLorentzian.stressForm_self_eq_zero_iff`). For $`b(X, X) = -1` it is
+$`\tfrac{1}{2}(h_X(w, w) + s^2)` with $`h_X = b + 2 X^\flat \otimes X^\flat`
+({forward}`LinearMap.BilinForm.stressForm_self_of_eq_neg_one`), and $`h_X` is positive definite
+({name}`LinearMap.BilinForm.IsLorentzian.posDef_add_two_smul_linMulLin`). These are the pointwise
 inputs of the energy estimates for wave equations: integrated over a spacelike hypersurface, the
 dominant energy condition makes the energy flux nonnegative, and positivity of the energy density
 makes the energy control the wave.
 
 The proof of the dominant energy condition uses the reverse Cauchy–Schwarz inequality
-`b(V, V) b(Z, Z) ≤ b(V, Z)²` for `V = X + Y` and
-`Z = b(w, Y) X + b(w, X) Y − b(X, Y) w`, which satisfies `b(Z, X) = b(w, Y) b(X, X)` and
-`b(Z, Y) = b(w, X) b(Y, Y)`. When `b(X, Y) = 0`, the vectors `X`, `Y` are proportional null
+$`b(V, V) b(Z, Z) \le b(V, Z)^2` for $`V = X + Y` and
+$`Z = b(w, Y) X + b(w, X) Y - b(X, Y) w`, which satisfies $`b(Z, X) = b(w, Y) b(X, X)` and
+$`b(Z, Y) = b(w, X) b(Y, Y)`. When $`b(X, Y) = 0`, the vectors $`X`, $`Y` are proportional null
 vectors.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.stressForm`: the energy–momentum tensor
-  `T(X, Y) = b(w, X) b(w, Y) − ½ b(X, Y) (b(w, w) + s²)`.
+* {forward}`LinearMap.BilinForm.stressForm`: the energy–momentum tensor
+  $`T(X, Y) = b(w, X) b(w, Y) - \tfrac{1}{2} b(X, Y) (b(w, w) + s^2)`.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsLorentzian.stressForm_nonneg`: the dominant energy condition.
-* `LinearMap.BilinForm.stressForm_self_of_eq_neg_one`: the energy density in a unit timelike
-  direction.
-* `LinearMap.BilinForm.IsLorentzian.stressForm_self_eq_zero_iff`: the energy density in a
-  timelike direction vanishes only for `w = 0` and `s = 0`.
+* {forward}`LinearMap.BilinForm.IsLorentzian.stressForm_nonneg`: the dominant energy condition.
+* {forward}`LinearMap.BilinForm.stressForm_self_of_eq_neg_one`: the energy density in a unit
+  timelike direction.
+* {forward}`LinearMap.BilinForm.IsLorentzian.stressForm_self_eq_zero_iff`: the energy density in a
+  timelike direction vanishes only for $`w = 0` and $`s = 0`.
 
 ## References
 
-* S. W. Hawking and G. F. R. Ellis, *The Large Scale Structure of Space-Time*, Cambridge
+* S. W. Hawking and G. F. R. Ellis, _The Large Scale Structure of Space-Time_, Cambridge
   University Press, 1973, §4.3 (the dominant energy condition).
-* D. Christodoulou, *The Action Principle and Partial Differential Equations*, Annals of
+* D. Christodoulou, _The Action Principle and Partial Differential Equations_, Annals of
   Mathematics Studies 146, Princeton University Press, 2000.
-* S. Alinhac, *Geometric Analysis of Hyperbolic Differential Equations: An Introduction*, London
+* S. Alinhac, _Geometric Analysis of Hyperbolic Differential Equations: An Introduction_, London
   Mathematical Society Lecture Note Series 374, Cambridge University Press, 2010.
 -/
 
@@ -68,9 +71,10 @@ namespace LinearMap.BilinForm
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {b : LinearMap.BilinForm ℝ V} {e w X Y : V}
 
-/-- The **energy–momentum tensor** of a real wave at a point,
-`T(X, Y) = b(w, X) b(w, Y) − ½ b(X, Y) (b(w, w) + s²)`, where `b` is the metric at the point,
-`w = grad u` the gradient of the wave and `s = m u` its mass term. -/
+/-- The *energy–momentum tensor* of a real wave at a point,
+$`T(X, Y) = b(w, X) b(w, Y) - \tfrac{1}{2} b(X, Y) (b(w, w) + s^2)`, where {lean}`b` is the metric
+at the point, $`w = \operatorname{grad}(u)` the gradient of the wave and $`s = m u` its mass term.
+-/
 noncomputable def stressForm (b : LinearMap.BilinForm ℝ V) (w : V) (s : ℝ) :
     LinearMap.BilinForm ℝ V :=
   linMulLin (b w) (b w) - ((1 / 2) * (b w w + s ^ 2)) • b
@@ -85,9 +89,9 @@ theorem stressForm_apply (b : LinearMap.BilinForm ℝ V) (w : V) (s : ℝ) (X Y 
 theorem IsSymm.isSymm_stressForm (hb : b.IsSymm) (w : V) (s : ℝ) : (b.stressForm w s).IsSymm :=
   ⟨fun X Y ↦ by simp only [stressForm_apply, hb.eq X Y]; ring⟩
 
-/-- **The energy density in a unit timelike direction.** For `b(X, X) = −1`,
-`T(X, X) = ½(b(w, w) + 2 b(w, X)² + s²)`, that is, `½(h_X(w, w) + s²)` with
-`h_X = b + 2 X^♭ ⊗ X^♭`. -/
+/-- *The energy density in a unit timelike direction.* For $`b(X, X) = -1`,
+$`T(X, X) = \tfrac{1}{2}(b(w, w) + 2 b(w, X)^2 + s^2)`, that is, $`\tfrac{1}{2}(h_X(w, w) + s^2)`
+with $`h_X = b + 2 X^\flat \otimes X^\flat`. -/
 theorem stressForm_self_of_eq_neg_one (b : LinearMap.BilinForm ℝ V) (hX : b X X = -1) (w : V)
     (s : ℝ) : b.stressForm w s X X = (1 / 2) * (b w w + 2 * b w X ^ 2 + s ^ 2) := by
   rw [stressForm_apply, hX]
@@ -95,9 +99,9 @@ theorem stressForm_self_of_eq_neg_one (b : LinearMap.BilinForm ℝ V) (hX : b X 
 
 namespace IsLorentzian
 
-/-- The quadratic part of the dominant energy condition when `b(X, Y) < 0`: with
-`V = X + Y` and `Z = b(w, Y) X + b(w, X) Y − b(X, Y) w`, the reverse Cauchy–Schwarz inequality
-`b(V, V) b(Z, Z) ≤ b(V, Z)²` gives `b(X, Y) b(V, V) T ≥ 0` for the `s = 0` part `T` of the
+/-- The quadratic part of the dominant energy condition when $`b(X, Y) < 0`: with
+$`V = X + Y` and $`Z = b(w, Y) X + b(w, X) Y - b(X, Y) w`, the reverse Cauchy–Schwarz inequality
+$`b(V, V) b(Z, Z) \le b(V, Z)^2` gives $`b(X, Y) b(V, V) T \ge 0` for the $`s = 0` part $`T` of the
 energy–momentum tensor. -/
 private theorem mul_sub_mul_apply_self_nonneg (hb : b.IsLorentzian) (hXX : b X X ≤ 0)
     (hYY : b Y Y ≤ 0) (hXY : b X Y < 0) (w : V) :
@@ -121,8 +125,9 @@ private theorem mul_sub_mul_apply_self_nonneg (hb : b.IsLorentzian) (hXX : b X X
     nlinarith
   exact nonneg_of_mul_nonneg_right h₃ (mul_pos_of_neg_of_neg hXY hD)
 
-/-- **The dominant energy condition.** For a Lorentzian form, the energy–momentum tensor
-satisfies `T(X, Y) ≥ 0` for causal `X`, `Y` in the closure of the time cone of a timelike `e`. -/
+/-- *The dominant energy condition.* For a Lorentzian form, the energy–momentum tensor satisfies
+$`T(X, Y) \ge 0` for causal {lean}`X`, {lean}`Y` in the closure of the time cone of a timelike
+{lean}`e`. -/
 theorem stressForm_nonneg (hb : b.IsLorentzian) (he : b.IsTimelike e) (hX : b.IsCausal X)
     (hY : b.IsCausal Y) (hXe : b e X < 0) (hYe : b e Y < 0) (w : V) (s : ℝ) :
     0 ≤ b.stressForm w s X Y := by
@@ -145,8 +150,8 @@ theorem stressForm_nonneg (hb : b.IsLorentzian) (he : b.IsTimelike e) (hX : b.Is
     have hc : 0 < c := pos_of_mul_neg_left hYe hXe.le
     nlinarith [sq_nonneg (b w X)]
 
-/-- **The energy density in a timelike direction.** For a Lorentzian form and a timelike `X`,
-`T(X, X) = 0` exactly when `w = 0` and `s = 0`. -/
+/-- *The energy density in a timelike direction.* For a Lorentzian form and a timelike {lean}`X`,
+$`T(X, X) = 0` exactly when $`w = 0` and $`s = 0`. -/
 theorem stressForm_self_eq_zero_iff (hb : b.IsLorentzian) (hX : b.IsTimelike X) (w : V)
     (s : ℝ) : b.stressForm w s X X = 0 ↔ w = 0 ∧ s = 0 := by
   refine ⟨fun h ↦ ?_, fun ⟨hw, hs⟩ ↦ by simp [hw, hs]⟩
@@ -167,9 +172,10 @@ namespace TauCeti
 
 open LinearMap.BilinForm
 
-/-- **The energy density on Minkowski space.** For the Minkowski form and the unit time vector
-`∂ₜ = (1, 0)`, `T(∂ₜ, ∂ₜ) = ½(w.1² + ‖w.2‖² + s²)`; for `w = grad u = (-∂ₜu, ∇ₓu)` and `s = m u`
-this is the energy density `½(u_t² + |∇ₓu|² + m²u²)` of the Klein–Gordon field. -/
+/-- *The energy density on Minkowski space.* For the Minkowski form and the unit time vector
+$`\partial_t = (1, 0)`, $`T(\partial_t, \partial_t) = \tfrac{1}{2}(w_1^2 + \|w_2\|^2 + s^2)`; for
+$`w = \operatorname{grad}(u) = (-\partial_t u, \nabla_x u)` and $`s = m u` this is the energy
+density $`\tfrac{1}{2}(u_t^2 + |\nabla_x u|^2 + m^2 u^2)` of the Klein–Gordon field. -/
 theorem stressForm_minkowskiForm_one_zero {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (w : ℝ × E) (s : ℝ) :
     (minkowskiForm E).stressForm w s (1, 0) (1, 0) = (1 / 2) * (w.1 ^ 2 + ‖w.2‖ ^ 2 + s ^ 2) := by

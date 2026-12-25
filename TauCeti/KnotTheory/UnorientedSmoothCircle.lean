@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.SmoothCircle
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unoriented smooth circle presentations
@@ -16,34 +19,36 @@ that orientation identifies a presentation with the presentation obtained by pre
 complex conjugation.  This file packages that identification as a quotient, rather than introducing
 a second kind of embedded-circle structure.
 
-The relation records the two canonical choices of orientation supplied by `SmoothCircle`: two
-representatives are related when they are equal or when one is the reverse of the other.  Since
-`reverse` is an involution, this is an equivalence relation.  The quotient therefore has a small,
-canonical API: a projection from
-oriented presentations, an exact equality criterion for quotient classes, and the image of an
-unoriented presentation in the ambient manifold.  The image is well defined because reversing a
-circle parametrization does not change its range.
+The relation records the two canonical choices of orientation supplied by
+{module}`TauCeti.KnotTheory.SmoothCircle`: two representatives are related when they are equal or
+when one is the reverse of the other. Since reversal is an involution, this is an equivalence
+relation. The quotient therefore has a small, canonical API: a projection from oriented
+presentations, an exact equality criterion for quotient classes, and the image of an unoriented
+presentation in the ambient manifold. The image is well defined because reversing a circle
+parametrization does not change its range.
 
 Framing, multi-component links, and the comparison with diagram presentations are separate
 constructions.
 
 ## Main definitions
 
-* `TauCeti.UnorientedSmoothCircleEmbedding`: smooth circle embeddings modulo orientation reversal.
-* `TauCeti.SmoothCircleEmbedding.forgetOrientation`: the quotient projection.
-* `TauCeti.UnorientedSmoothCircleEmbedding.range`: the underlying embedded circle as a set.
+* {forward}`TauCeti.UnorientedSmoothCircleEmbedding`: smooth circle embeddings modulo orientation
+  reversal.
+* {forward}`TauCeti.SmoothCircleEmbedding.forgetOrientation`: the quotient projection.
+* {forward}`TauCeti.UnorientedSmoothCircleEmbedding.range`: the underlying embedded circle as a set.
 
 ## Main results
 
-* `SmoothCircleEmbedding.forgetOrientation_eq_iff`: the quotient equality criterion.
-* `SmoothCircleEmbedding.forgetOrientation_reverse`: reversing orientation does not change the
-  unoriented presentation.
-* `UnorientedSmoothCircleEmbedding.range_forgetOrientation`: the quotient image is the range of
-  any oriented representative.
+* {forward (full := TauCeti.SmoothCircleEmbedding.forgetOrientation_eq_iff)}`SmoothCircleEmbedding.forgetOrientation_eq_iff`:
+  the quotient equality criterion.
+* {forward (full := TauCeti.SmoothCircleEmbedding.forgetOrientation_reverse)}`SmoothCircleEmbedding.forgetOrientation_reverse`:
+  reversing orientation does not change the unoriented presentation.
+* {forward (full := TauCeti.UnorientedSmoothCircleEmbedding.range_forgetOrientation)}`UnorientedSmoothCircleEmbedding.range_forgetOrientation`:
+  the quotient image is the range of any oriented representative.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1.
 -/
 
 public section

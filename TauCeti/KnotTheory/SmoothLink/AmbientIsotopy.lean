@@ -9,16 +9,19 @@ public import TauCeti.KnotTheory.SmoothLink.Isotopy
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.SmoothAmbientIsotopy.Basic
 public import TauCeti.Topology.Homotopy.AmbientIsotopic.Complement
 public import TauCeti.Topology.Homotopy.AmbientIsotopic.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ambient isotopy of smooth link presentations
 
-A smooth link is a finite labelled family of embedded oriented circles. Its geometric
-equivalence moves every component by one smooth ambient isotopy: a single `Diffeotopy` of the
-ambient manifold carries all corresponding components at time one. Allowing a separate witness
-for each component would lose the complement data that knot invariants detect. The smooth
-relation specializes the existing diffeotopy witness componentwise and agrees with smooth ambient
-isotopy of embeddings for singleton links.
+A smooth link is a finite labelled family of embedded oriented circles. Its geometric equivalence
+moves every component by one smooth ambient isotopy: a single {name}`TauCeti.Diffeotopy` of the
+ambient manifold carries all corresponding components at time one. Allowing a separate witness for
+each component would lose the complement data that knot invariants detect. The smooth relation
+specializes the existing diffeotopy witness componentwise and agrees with smooth ambient isotopy of
+embeddings for singleton links.
 
 The auxiliary continuous relation specializes general continuous ambient isotopy to the map from
 the disjoint union of component circles. Forgetting smoothness maps the smooth relation to this
@@ -26,17 +29,17 @@ continuous relation, so its complement-preservation theorem applies to smooth li
 
 ## Main definitions
 
-* `TauCeti.SmoothLinkEmbedding.toContinuousMap`: the map from the disjoint union of the link's
+* {name}`TauCeti.SmoothLinkEmbedding.toContinuousMap`: the map from the disjoint union of the link's
   component circles into the ambient manifold.
-* `TauCeti.SmoothLinkEmbedding.ContinuousAmbientIsotopic`: simultaneous continuous ambient
+* {forward}`TauCeti.SmoothLinkEmbedding.ContinuousAmbientIsotopic`: simultaneous continuous ambient
   isotopy of labelled smooth links.
-* `TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`: simultaneous smooth ambient isotopy.
-* `TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic.setoid`: the smooth geometric-presentation
-  equivalence packaged as a setoid.
+* {name}`TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`: simultaneous smooth ambient isotopy.
+* {name}`TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic.setoid`: the smooth
+  geometric-presentation equivalence packaged as a setoid.
 
 ## References
 
-* G. Burde and H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* G. Burde and H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1, especially Definition 1.2 and the discussion of knot complements.
 -/
 
@@ -231,7 +234,7 @@ theorem equivalence :
   AmbientIsotopic.equivalence.comap SmoothLinkEmbedding.toContinuousMap
 
 /-- The ambient-isotopy equivalence relation on smooth link presentations, packaged as a
-`Setoid`. -/
+{name}`Setoid`. -/
 def setoid (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] (n : ℕ) : Setoid (SmoothLinkEmbedding I M n) :=
   (AmbientIsotopic.setoid (Σ _ : Fin n, Circle) M).comap

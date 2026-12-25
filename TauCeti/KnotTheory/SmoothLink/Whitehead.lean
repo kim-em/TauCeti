@@ -10,65 +10,77 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Geometry.Manifold.Immersion.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Whitehead link
 
-The **Whitehead link** is the two-component link obtained from an unknot `U` and a curve `P` in
-the solid torus `V = S³ ∖ U` that runs once around `V`, comes back along a parallel strand, and is
-closed up by a clasp. Its component `P` has linking number `0` with `U`, yet the two do not come
-apart. This file presents it on the geometric side, as a smooth link in `S³ ⊆ ℂ² = ℝ⁴`
-(`TauCeti.whiteheadLink`), with explicit formulas, so that constructions read off a link, such as
-its exterior and the Dehn surgeries on it, apply to it; the Weeks manifold, for instance, is a
-Dehn surgery on the Whitehead link.
+The *Whitehead link* is the two-component link obtained from an unknot $`U` and a curve $`P` in the
+solid torus $`V = S^3 \setminus U` that runs once around $`V`, comes back along a parallel strand,
+and is closed up by a clasp. Its component $`P` has linking number $`0` with $`U`, yet the two do
+not come apart. This file presents it on the geometric side, as a smooth link in
+$`S^3 \subseteq \mathbb{C}^2 = \mathbb{R}^4` ({forward}`TauCeti.whiteheadLink`), with explicit
+formulas, so that constructions read off a link, such as its exterior and the Dehn surgeries on it,
+apply to it; the Weeks manifold, for instance, is a Dehn surgery on the Whitehead link.
 
-The component `0` is the unknot `TauCeti.unknot`, the circle `w = 0` of `S³`. Its complement is
-the open solid torus `w ≠ 0`, with coordinates `(z, w / ‖w‖)` in the open unit disc times the
-circle; the curve `z = 0` is its core, and the product longitudes `z = const` are its Seifert
-longitudes. The component `1` is the **Whitehead curve** `TauCeti.whiteheadCurve`, which sends
-`ζ = x + y i` on the unit circle to
+The component $`0` is the unknot {name}`TauCeti.unknot`, the circle $`w = 0` of $`S^3`. Its
+complement is the open solid torus $`w \ne 0`, with coordinates $`(z, w / \|w\|)` in the open unit
+disc times the circle; the curve $`z = 0` is its core, and the product longitudes
+$`z = \mathrm{const}` are its Seifert longitudes. The component $`1` is the *Whitehead curve*
+{forward}`TauCeti.whiteheadCurve`, which sends $`\zeta = x + y i` on the unit circle to
 
-`(x / 2 + x y i, √(1 - x² / 4 - x² y²) · exp (3π y i / 2))`.
+$`\left(x / 2 + x y i, \sqrt{1 - x^2 / 4 - x^2 y^2} \cdot \exp(3\pi y i / 2)\right)`.
 
-So its disc coordinate traces the figure eight `ζ ↦ x / 2 + x y i`, which stays in the disc of
-radius `1 / √2` (`TauCeti.norm_fst_complexProdToEuclideanFour_symm_whiteheadCurve_sq_le`), and its
-angle around the solid torus is `3π y / 2`. Writing `ζ = exp (t i)`, the half `x > 0` of the curve
-winds forward through the angle `3π`, from `-3π / 2` to `3π / 2`, and the half `x < 0` winds back,
-so the curve has winding number `0` around the solid torus. It is an embedding: the figure eight is
-injective except at `ζ = ±i`, whose angles `±3π / 2` differ modulo `2π`.
+So its disc coordinate traces the figure eight $`\zeta \mapsto x / 2 + x y i`, which stays in the
+disc of radius $`1 / \sqrt{2}`
+({forward}`TauCeti.norm_fst_complexProdToEuclideanFour_symm_whiteheadCurve_sq_le`), and its angle
+around the solid torus is $`3\pi y / 2`. Writing $`\zeta = \exp(t(i))`, the half $`x > 0` of the
+curve winds forward through the angle $`3\pi`, from $`-3\pi / 2` to $`3\pi / 2`, and the half
+$`x < 0` winds back, so the curve has winding number $`0` around the solid torus. It is an
+embedding: the figure eight is injective except at $`\zeta = \pm i`, whose angles $`\pm3\pi / 2`
+differ modulo $`2\pi`.
 
-Its diagram on the annulus, the projection `(z, w) ↦ (Re z, w / ‖w‖)` that forgets `Im z`, has
-exactly two crossings, at the pairs `{ζ, conj ζ}` with `Im ζ = ±2 / 3`
-(`TauCeti.whiteheadCurve_crossing_iff`); the two halves `Re z > 0` and `Re z < 0` meet nowhere
-else, so the band they bound is untwisted. Over a crossing the point higher in `Im z = x y` is the
-one with `Im (ζ²) > 0`: at the crossing with `Re ζ > 0` it is the point near `i`, and at the
-crossing with `Re ζ < 0` the point near `-i`. So each of the two turning arcs of the curve, through
-`ζ = i` and through `ζ = -i`, passes once over the other and once under it: they hook through each
-other and the two crossings form a clasp. For the orientation of `S³` as the boundary of the unit
-ball of `ℝ⁴` both crossings are positive, whichever way the curve is oriented. This is the diagram
-of the untwisted Whitehead double pattern with a positive clasp, and the core of the complementary
-solid torus completes it to the Whitehead link. That identification with the link of the knot
-tables is read off this diagram; it is not formalized, as there is no isotopy classification of
-links here. On its own the Whitehead curve is unknotted in `S³`.
+Its diagram on the annulus, the projection $`(z, w) \mapsto (\operatorname{Re} z, w / \|w\|)` that
+forgets $`\operatorname{Im} z`, has exactly two crossings, at the pairs
+$`\{\zeta, \overline{\zeta}\}` with $`\operatorname{Im} \zeta = \pm2 / 3`
+({forward}`TauCeti.whiteheadCurve_crossing_iff`); the two halves $`\operatorname{Re} z > 0` and
+$`\operatorname{Re} z < 0` meet nowhere else, so the band they bound is untwisted. Over a crossing
+the point higher in $`\operatorname{Im} z = x y` is the one with $`\operatorname{Im} (\zeta^2) > 0`:
+at the crossing with $`\operatorname{Re} \zeta > 0` it is the point near $`i`, and at the crossing
+with $`\operatorname{Re} \zeta < 0` the point near $`-i`. So each of the two turning arcs of the
+curve, through $`\zeta = i` and through $`\zeta = -i`, passes once over the other and once under it:
+they hook through each other and the two crossings form a clasp. For the orientation of $`S^3` as
+the boundary of the unit ball of $`\mathbb{R}^4` both crossings are positive, whichever way the
+curve is oriented. This is the diagram of the untwisted Whitehead double pattern with a positive
+clasp, and the core of the complementary solid torus completes it to the Whitehead link. That
+identification with the link of the knot tables is read off this diagram; it is not formalized, as
+there is no isotopy classification of links here. On its own the Whitehead curve is unknotted in
+$`S^3`.
 
 ## Main definitions
 
-* `TauCeti.whiteheadCurve`: the Whitehead curve, a smooth embedding of the circle into `S³`.
-* `TauCeti.whiteheadLink`: the Whitehead link, the unknot together with the Whitehead curve.
+* {forward}`TauCeti.whiteheadCurve`: the Whitehead curve, a smooth embedding of the circle into
+  $`S^3`.
+* {forward}`TauCeti.whiteheadLink`: the Whitehead link, the unknot together with the Whitehead
+  curve.
 
 ## Main results
 
-* `TauCeti.complexProdToEuclideanFour_symm_whiteheadCurve`, `TauCeti.coe_whiteheadCurve_apply`:
-  the formula of the Whitehead curve in the complex coordinates of `ℝ⁴`.
-* `TauCeti.norm_fst_complexProdToEuclideanFour_symm_whiteheadCurve_sq_le`: the Whitehead curve
-  lies in the solid torus `‖z‖² ≤ 1 / 2`, away from the unknot.
-* `TauCeti.whiteheadCurve_crossing_iff`: its diagram on the annulus has exactly two crossings.
+* {forward}`TauCeti.complexProdToEuclideanFour_symm_whiteheadCurve`,
+  {forward}`TauCeti.coe_whiteheadCurve_apply`: the formula of the Whitehead curve in the complex
+  coordinates of $`\mathbb{R}^4`.
+* {forward}`TauCeti.norm_fst_complexProdToEuclideanFour_symm_whiteheadCurve_sq_le`: the Whitehead
+  curve lies in the solid torus $`\|z\|^2 \le 1 / 2`, away from the unknot.
+* {forward}`TauCeti.whiteheadCurve_crossing_iff`: its diagram on the annulus has exactly two
+  crossings.
 
 ## References
 
-* J. H. C. Whitehead, *A certain open manifold whose group is unity*, Quart. J. Math. Oxford 6
+* J. H. C. Whitehead, _A certain open manifold whose group is unity_, Quart. J. Math. Oxford 6
   (1935), 268--279, where the link first appears.
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Appendix C, the link `5²₁`.
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Appendix C, the link $`5^2_1`.
 -/
 
 public section
@@ -82,10 +94,11 @@ namespace TauCeti
 
 attribute [local instance] finrank_euclideanSpace_fin_succ_fact finrank_real_complex_fact'
 
-/-! ### The curve in `ℂ²` -/
+/-! ### The curve in $`\mathbb{C}^2` -/
 
-/-- The disc coordinate of the Whitehead curve, `ζ ↦ (Re ζ / 2, Re ζ Im ζ)`. On the unit circle
-it traces a figure eight whose only double point is the image `0` of `±i`. -/
+/-- The disc coordinate of the Whitehead curve,
+$`\zeta \mapsto (\operatorname{Re} \zeta / 2, \operatorname{Re} \zeta \operatorname{Im} \zeta)`. On
+the unit circle it traces a figure eight whose only double point is the image $`0` of $`\pm i`. -/
 private def whiteheadDisc (ζ : ℂ) : ℂ :=
   ((ζ.re / 2 : ℝ) : ℂ) + ((ζ.re * ζ.im : ℝ) : ℂ) * I
 
@@ -96,14 +109,14 @@ private theorem norm_whiteheadDisc_sq (ζ : ℂ) :
   simp [whiteheadDisc]
   ring
 
-/-- On the unit circle the disc coordinate stays in the disc of radius `1 / √2`. -/
+/-- On the unit circle the disc coordinate stays in the disc of radius $`1 / \sqrt{2}`. -/
 private theorem norm_whiteheadDisc_sq_le (z : Circle) : ‖whiteheadDisc z‖ ^ 2 ≤ 1 / 2 := by
   have h := Circle.normSq_coe z
   rw [normSq_apply] at h
   rw [norm_whiteheadDisc_sq]
   nlinarith [sq_nonneg ((z : ℂ).re ^ 2 - (z : ℂ).im ^ 2), sq_nonneg (z : ℂ).im]
 
-/-- The modulus of the second coordinate, making the point of `ℂ²` a unit vector. -/
+/-- The modulus of the second coordinate, making the point of $`\mathbb{C}^2` a unit vector. -/
 private def whiteheadRadius (ζ : ℂ) : ℝ :=
   √(1 - (ζ.re / 2) ^ 2 - (ζ.re * ζ.im) ^ 2)
 
@@ -120,19 +133,20 @@ private theorem whiteheadRadius_pos (z : Circle) : 0 < whiteheadRadius z := by
   rw [whiteheadRadius, Real.sqrt_pos]
   linarith
 
-/-- The angle of the second coordinate, `3π / 2` times `Im ζ`. -/
+/-- The angle of the second coordinate, $`3\pi / 2` times $`\operatorname{Im} \zeta`. -/
 private def whiteheadAngle (ζ : ℂ) : ℝ :=
   3 * π / 2 * ζ.im
 
-/-- The Whitehead curve in the coordinates of `ℂ²`. -/
+/-- The Whitehead curve in the coordinates of $`\mathbb{C}^2`. -/
 private def whiteheadComplexMap (ζ : ℂ) : ℂ × ℂ :=
   (whiteheadDisc ζ, (whiteheadRadius ζ : ℂ) * exp (whiteheadAngle ζ * I))
 
-/-- The Whitehead curve, as a map from the plane to `ℝ⁴`. -/
+/-- The Whitehead curve, as a map from the plane to $`\mathbb{R}^4`. -/
 private def whiteheadMap (ζ : ℂ) : EuclideanSpace ℝ (Fin 4) :=
   complexProdToEuclideanFour (WithLp.toLp 2 (whiteheadComplexMap ζ))
 
-/-- The map to `ℝ⁴` is the map to `ℂ × ℂ` followed by a continuous linear equivalence. -/
+/-- The map to $`\mathbb{R}^4` is the map to $`\mathbb{C} \times \mathbb{C}` followed by a
+continuous linear equivalence. -/
 private theorem whiteheadMap_eq_comp : whiteheadMap =
     ⇑((WithLp.prodContinuousLinearEquiv 2 ℝ ℂ ℂ).symm.trans
       complexProdToEuclideanFour.toContinuousLinearEquiv) ∘ whiteheadComplexMap :=
@@ -178,8 +192,8 @@ private theorem contMDiff_whiteheadMap :
 
 /-! ### Injectivity -/
 
-/-- The angle `3π / 2 · y` and its negative have the same exponential exactly when `3 y` is an
-even integer. -/
+/-- The angle $`3\pi / 2 \cdot y` and its negative have the same exponential exactly when $`3 y` is
+an even integer. -/
 private theorem exp_whiteheadAngle_eq_exp_neg_iff (y : ℝ) :
     exp ((3 * π / 2 * y : ℝ) * I) = exp ((3 * π / 2 * -y : ℝ) * I) ↔ ∃ n : ℤ, 3 * y = 2 * n := by
   rw [exp_eq_exp_iff_exists_int]
@@ -191,7 +205,7 @@ private theorem exp_whiteheadAngle_eq_exp_neg_iff (y : ℝ) :
   constructor <;> intro h <;> nlinarith [Real.pi_pos]
 
 /-- The Whitehead curve on the circle is injective: the disc coordinate separates all points but
-`±i`, and the angles `±3π / 2` separate those. -/
+$`\pm i`, and the angles $`\pm3\pi / 2` separate those. -/
 private theorem whiteheadMap_injective : Injective fun z : Circle ↦ whiteheadMap z := by
   intro z w h
   simp only [whiteheadMap_eq_comp, comp_apply] at h
@@ -231,7 +245,9 @@ private theorem whiteheadMap_injective : Injective fun z : Circle ↦ whiteheadM
 
 /-! ### The immersion property -/
 
-/-- The derivative of the disc coordinate: `w ↦ (Re w / 2, Re ζ Im w + Re w Im ζ)`. -/
+/-- The derivative of the disc coordinate:
+$`w \mapsto (\operatorname{Re} w / 2, \operatorname{Re} \zeta \operatorname{Im} w + \operatorname{Re} w \operatorname{Im} \zeta)`.
+-/
 private theorem hasFDerivAt_whiteheadDisc (ζ : ℂ) :
     HasFDerivAt whiteheadDisc
       ((ofRealCLM.comp ((1 / 2 : ℝ) • reCLM)) +
@@ -245,15 +261,15 @@ private theorem hasFDerivAt_whiteheadDisc (ζ : ℂ) :
     simp
     ring
 
-/-- The derivative of the disc coordinate at `ζ`, applied to `w`. -/
+/-- The derivative of the disc coordinate at {lean}`ζ`, applied to {lean}`w`. -/
 private theorem fderiv_whiteheadDisc_apply (ζ w : ℂ) :
     fderiv ℝ whiteheadDisc ζ w =
       ((w.re / 2 : ℝ) : ℂ) + ((ζ.re * w.im + w.re * ζ.im : ℝ) : ℂ) * I := by
   rw [(hasFDerivAt_whiteheadDisc ζ).fderiv]
   simp [div_eq_inv_mul, mul_comm]
 
-/-- The derivative of the Whitehead curve is injective on the tangent line `(ℝ ζ)ᗮ` of the circle
-at `ζ`: already the disc coordinate is. -/
+/-- The derivative of the Whitehead curve is injective on the tangent line
+$`(\mathbb{R} \zeta)^\perp` of the circle at $`\zeta`: already the disc coordinate is. -/
 private theorem fderiv_whiteheadMap_eq_zero {z : Circle} {w : ℂ} (hw : inner ℝ (z : ℂ) w = 0)
     (h : fderiv ℝ whiteheadMap z w = 0) : w = 0 := by
   have hF := (contDiffAt_whiteheadComplexMap z).differentiableAt (by simp)
@@ -279,7 +295,7 @@ private theorem fderiv_whiteheadMap_eq_zero {z : Circle} {w : ℂ} (hw : inner �
     linear_combination (w.im) * hz.symm + (z : ℂ).re * him + (z : ℂ).im * hw
   exact Complex.ext hre him0
 
-/-- The Whitehead curve, as a map into the unit sphere of `ℝ⁴`. -/
+/-- The Whitehead curve, as a map into the unit sphere of $`\mathbb{R}^4`. -/
 private def whiteheadSphereMap (z : Circle) : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
   ⟨whiteheadMap z, mem_sphere_zero_iff_norm.2 (norm_whiteheadMap z)⟩
 
@@ -329,8 +345,9 @@ private theorem isSmoothEmbedding_whiteheadSphereMap :
     (Submodule.mem_orthogonal_singleton_iff_inner_right.1 hmem) hv'
   exact injective_mvfderiv_subtypeVal_sphere z' (h0.trans (map_zero _).symm)
 
-/-- Two distinct points of the circle have the same real part and the same angle `3π / 2 · Im`
-exactly when they are complex conjugates with imaginary parts `±2 / 3`. -/
+/-- Two distinct points of the circle have the same real part and the same angle
+$`3\pi / 2 \cdot \operatorname{Im}` exactly when they are complex conjugates with imaginary parts
+$`\pm2 / 3`. -/
 private theorem re_eq_and_exp_whiteheadAngle_eq_iff {z z' : Circle} (h : z ≠ z') :
     ((z : ℂ).re = (z' : ℂ).re ∧
         exp (whiteheadAngle z * I) = exp (whiteheadAngle z' * I)) ↔
@@ -379,13 +396,14 @@ private theorem re_eq_and_exp_whiteheadAngle_eq_iff {z z' : Circle} (h : z ≠ z
 
 /-! ### The Whitehead link -/
 
-/-- The **Whitehead curve**, the second component of `TauCeti.whiteheadLink`: the smooth embedding
-of the circle into the unit sphere of `ℂ² = ℝ⁴` sending `ζ = x + y i` to
-`((x / 2) + x y i, √(1 - x² / 4 - x² y²) · exp (3π y i / 2))`. -/
+/-- The *Whitehead curve*, the second component of {forward}`TauCeti.whiteheadLink`: the smooth
+embedding of the circle into the unit sphere of $`\mathbb{C}^2 = \mathbb{R}^4` sending
+$`\zeta = x + y i` to
+$`\left((x / 2) + x y i, \sqrt{1 - x^2 / 4 - x^2 y^2} \cdot \exp(3\pi y i / 2)\right)`. -/
 def whiteheadCurve : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :=
   SmoothEmbedding.ofIsSmoothEmbedding whiteheadSphereMap isSmoothEmbedding_whiteheadSphereMap
 
-/-- The Whitehead curve in the complex coordinates of `ℝ⁴ = ℂ²`. -/
+/-- The Whitehead curve in the complex coordinates of $`\mathbb{R}^4 = \mathbb{C}^2`. -/
 theorem complexProdToEuclideanFour_symm_whiteheadCurve (z : Circle) :
     complexProdToEuclideanFour.symm (whiteheadCurve z) =
       WithLp.toLp 2 ((((z : ℂ).re / 2 : ℝ) : ℂ) + (((z : ℂ).re * (z : ℂ).im : ℝ) : ℂ) * I,
@@ -397,7 +415,8 @@ theorem complexProdToEuclideanFour_symm_whiteheadCurve (z : Circle) :
   -- `whiteheadComplexMap z` with `whiteheadDisc`, `whiteheadRadius` and `whiteheadAngle` unfolded.
   rfl
 
-/-- The Whitehead curve as a point of `ℝ⁴`, through the real coordinates of `ℂ²`. -/
+/-- The Whitehead curve as a point of $`\mathbb{R}^4`, through the real coordinates of
+$`\mathbb{C}^2`. -/
 @[simp]
 theorem coe_whiteheadCurve_apply (z : Circle) :
     (whiteheadCurve z : EuclideanSpace ℝ (Fin 4)) =
@@ -407,17 +426,20 @@ theorem coe_whiteheadCurve_apply (z : Circle) :
             exp ((3 * π / 2 * (z : ℂ).im : ℝ) * I))) :=
   complexProdToEuclideanFour.symm_apply_eq.1 (complexProdToEuclideanFour_symm_whiteheadCurve z)
 
-/-- The Whitehead curve lies in the solid torus `‖z‖² ≤ 1 / 2` of `S³ ⊆ ℂ²`, the closed complement
-of an open tubular neighbourhood of the unknot `TauCeti.unknot`. -/
+/-- The Whitehead curve lies in the solid torus $`\|z\|^2 \le 1 / 2` of
+$`S^3 \subseteq \mathbb{C}^2`, the closed complement of an open tubular neighbourhood of the unknot
+{name}`TauCeti.unknot`. -/
 theorem norm_fst_complexProdToEuclideanFour_symm_whiteheadCurve_sq_le (z : Circle) :
     ‖(complexProdToEuclideanFour.symm (whiteheadCurve z)).fst‖ ^ 2 ≤ 1 / 2 := by
   rw [complexProdToEuclideanFour_symm_whiteheadCurve]
   exact norm_whiteheadDisc_sq_le z
 
-/-- **The crossings of the Whitehead curve.** Project the complement of the unknot in `S³ ⊆ ℂ²`
-to the annulus by `(z, w) ↦ (Re z, w / ‖w‖)`. Two distinct points `ζ ≠ ζ'` of the circle are sent
-by the Whitehead curve to points with the same projection exactly when `ζ' = ζ⁻¹ = conj ζ` and
-`Im ζ = ±2 / 3`. So the diagram of the Whitehead curve on the annulus has exactly two crossings. -/
+/-- *The crossings of the Whitehead curve.* Project the complement of the unknot in
+$`S^3 \subseteq \mathbb{C}^2` to the annulus by $`(z, w) \mapsto (\operatorname{Re} z, w / \|w\|)`.
+Two distinct points $`\zeta \ne \zeta'` of the circle are sent by the Whitehead curve to points with
+the same projection exactly when $`\zeta' = \zeta^{-1} = \operatorname{conj}(\zeta)` and
+$`\operatorname{Im} \zeta = \pm2 / 3`. So the diagram of the Whitehead curve on the annulus has
+exactly two crossings. -/
 theorem whiteheadCurve_crossing_iff {z z' : Circle} (h : z ≠ z') :
     ((complexProdToEuclideanFour.symm (whiteheadCurve z)).fst.re =
           (complexProdToEuclideanFour.symm (whiteheadCurve z')).fst.re ∧
@@ -441,7 +463,7 @@ theorem whiteheadCurve_crossing_iff {z z' : Circle} (h : z ≠ z') :
     mul_one, sub_self, add_zero]
   constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨by linarith, h2⟩
 
-/-- The unknot lies in the plane `w = 0` of `ℂ²`, which the Whitehead curve misses. -/
+/-- The unknot lies in the plane $`w = 0` of $`\mathbb{C}^2`, which the Whitehead curve misses. -/
 private theorem disjoint_range_unknot_whiteheadCurve :
     Disjoint (range unknot) (range whiteheadCurve) := by
   refine Set.disjoint_range_iff.2 fun z z' h ↦ ?_
@@ -452,9 +474,10 @@ private theorem disjoint_range_unknot_whiteheadCurve :
     at h'
   exact mul_ne_zero (ofReal_ne_zero.2 (whiteheadRadius_pos z').ne') (exp_ne_zero _) h'.symm
 
-/-- The **Whitehead link** in `S³ ⊆ ℂ²`: its component `0` is the unknot `TauCeti.unknot`, the
-circle `w = 0`, and its component `1` is the Whitehead curve `TauCeti.whiteheadCurve`, which lies
-in the complementary solid torus, winds around it and back, and clasps itself. -/
+/-- The *Whitehead link* in $`S^3 \subseteq \mathbb{C}^2`: its component $`0` is the unknot
+{name}`TauCeti.unknot`, the circle $`w = 0`, and its component $`1` is the Whitehead curve
+{name}`TauCeti.whiteheadCurve`, which lies in the complementary solid torus, winds around it and
+back, and clasps itself. -/
 def whiteheadLink : SmoothLinkEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 2 where
   component := ![unknot, whiteheadCurve]
   pairwiseDisjoint_range := by
@@ -465,12 +488,12 @@ def whiteheadLink : SmoothLinkEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ
     · exact disjoint_range_unknot_whiteheadCurve.symm
     · exact absurd rfl hij
 
-/-- The component `0` of the Whitehead link is the unknot. -/
+/-- The component $`0` of the Whitehead link is the unknot. -/
 @[simp]
 theorem whiteheadLink_zero : whiteheadLink 0 = unknot :=
   (rfl)
 
-/-- The component `1` of the Whitehead link is the Whitehead curve. -/
+/-- The component $`1` of the Whitehead link is the Whitehead curve. -/
 @[simp]
 theorem whiteheadLink_one : whiteheadLink 1 = whiteheadCurve :=
   (rfl)

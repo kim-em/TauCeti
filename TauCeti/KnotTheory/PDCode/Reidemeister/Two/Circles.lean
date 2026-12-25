@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.PDCode.DisjointUnion.Planar
 public import TauCeti.KnotTheory.PDCode.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reidemeister clasps between two crossing-free circles
@@ -15,17 +18,18 @@ The closed two-crossing clasp has two link components and four faces. Its two cr
 have complementary over-pair indicators, so one component passes over the other twice.
 Its Kauffman bracket is the circle value, just as for the two-component unlink.
 
-`PDCode.adjoinTwoCircleClasp` places this clasp beside any surrounding diagram. It is
-compared with adjoining two crossing-free circles, including when the surrounding diagram
-is empty. This supplies the second Reidemeister move whose two participating components
-have no half-edges before the move. The matching closes the four ports of the local clasp
-used by `PDCode.insertCircleClasp`.
+{forward (full := TauCeti.PDCode.adjoinTwoCircleClasp)}`PDCode.adjoinTwoCircleClasp` places this
+clasp beside any surrounding diagram. It is compared with adjoining two crossing-free circles,
+including when the surrounding diagram is empty. This supplies the second Reidemeister move whose
+two participating components have no half-edges before the move. The matching closes the four ports
+of the local clasp used by
+{name (scope := "TauCeti.KnotTheory.PDCode.Reidemeister.Two.Basic")}`TauCeti.PDCode.insertCircleClasp`.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, GTM 175 (1997), Chapter 1 and
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, GTM 175 (1997), Chapter 1 and
   Chapter 3, Lemma 3.3.
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395–407.
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395–407.
 -/
 
 public section
@@ -34,9 +38,9 @@ namespace TauCeti.PDCode
 
 open Equiv Equiv.Perm TemperleyLieb
 
-/-- The closed Reidemeister II clasp on two circles. The arcs pair labels `x` and `7 - x`:
-slots `2`–`1` and `3`–`0` form the bigon, and slots `0`–`3` and `1`–`2` close its ports.
-The bit `b` selects the over-strand at the first crossing. -/
+/-- The closed Reidemeister II clasp on two circles. The arcs pair labels $`x` and $`7 - x`:
+slots $`2`–$`1` and $`3`–$`0` form the bigon, and slots $`0`–$`3` and $`1`–$`2` close its ports.
+The bit {lean}`b` selects the over-strand at the first crossing. -/
 def twoCircleClasp (b : Bool) : PDCode 2 where
   halfEdge := 1
   edgePair := PerfectMatching.congr (crossingSlotEquiv 2)
@@ -191,8 +195,8 @@ private theorem smoothingTurn_mul_claspMatching (c₀ c₁ : Bool) :
   simp [jonesDelta_def]
   ring
 
-/-- Adjoin a cancelling clasp between two additional circles in a disc disjoint from `D`.
-It replaces the two circles of `D.adjoinCircle.adjoinCircle` by crossing-bearing circles. -/
+/-- Adjoin a cancelling clasp between two additional circles in a disc disjoint from {lean}`D`.
+It replaces the two circles of {lean}`D.adjoinCircle.adjoinCircle` by crossing-bearing circles. -/
 def adjoinTwoCircleClasp {n : ℕ} (D : PDCode n) (b : Bool) : PDCode (n + 2) :=
   D.disjointUnion (twoCircleClasp b)
 

@@ -12,40 +12,45 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 -- Non-public: Artin's independence of characters, used only inside the proof of
 -- `TauCeti.linearIndependent_weightCharHom`.
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent functions on a split torus
 
-The characters of the split torus `𝔾ₘ^κ` span a subalgebra of the `R`-valued functions on its
-points, the **Laurent functions** `TauCeti.laurentFunctions R κ`: over a field these are exactly
-the functions given by a Laurent polynomial in the coordinates. This file builds that subalgebra
-and proves that the characters spanning it are linearly independent.
+The characters of the split torus $`\mathbb{G}_m^{\kappa}` span a subalgebra of the $`R`-valued
+functions on its points, the *Laurent functions* ({forward}`TauCeti.laurentFunctions` applied to
+$`R` and $`\kappa`): over a field these are exactly the functions given by a Laurent polynomial in
+the coordinates. This file builds that
+subalgebra and proves that the characters spanning it are linearly independent.
 
-Independence is what makes the construction useful. Distinct characters of a monoid with values in
-a domain are linearly independent (Artin), so `TauCeti.linearIndependent_weightCharHom` turns an
-identity between two Laurent expansions into an identity between their coefficients. This is the
-mechanism by which a weight is read off an expansion, and it is why the weight spaces of a
-rational representation of `GL n k` are what they are; the restriction of a rational function to
-the diagonal torus, which is where that argument starts, is in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.LaurentFunctions`.
+Independence is what makes the construction useful. Distinct characters of a monoid with values in a
+domain are linearly independent (Artin), so {forward}`TauCeti.linearIndependent_weightCharHom` turns
+an identity between two Laurent expansions into an identity between their coefficients. This is the
+mechanism by which a weight is read off an expansion, and it is why the weight spaces of a rational
+representation of $`\operatorname{GL}(n, k)` are what they are; the restriction of a rational
+function to the diagonal torus, which is where that argument starts, is in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.LaurentFunctions`.
 
 The value ring is a commutative ring throughout, except where separating characters forces an
-infinite field: over `𝔽₂` the torus has a single point and all characters coincide.
+infinite field: over $`\mathbb{F}_2` the torus has a single point and all characters coincide.
 
 ## Main definitions
 
-* `TauCeti.weightCharHom`: a character of the split torus, with values read in `R` rather than in
-  `Rˣ`.
-* `TauCeti.laurentFunctions`: the subalgebra of functions on the torus spanned by the characters.
+* {forward}`TauCeti.weightCharHom`: a character of the split torus, with values read in $`R` rather
+  than in $`R^x`.
+* {forward}`TauCeti.laurentFunctions`: the subalgebra of functions on the torus spanned by the
+  characters.
 
 ## Main results
 
-* `TauCeti.linearIndependent_weightCharHom`: over an infinite field the characters of the split
-  torus are linearly independent, so a Laurent expansion determines its coefficients.
+* {forward}`TauCeti.linearIndependent_weightCharHom`: over an infinite field the characters of the
+  split torus are linearly independent, so a Laurent expansion determines its coefficients.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15.
 -/
 
 public section
@@ -58,9 +63,9 @@ section WeightCharHom
 
 variable (R : Type u) [CommRing R] {κ : Type v} [Fintype κ]
 
-/-- A character of the split torus `𝔾ₘ^κ` with its values read in `R` rather than in `Rˣ`. This
-is the form in which a character is a *function* on the torus, so that families of characters can
-be asked to be linearly independent and their span can be taken. -/
+/-- A character of the split torus $`\mathbb{G}_m^{\kappa}` with its values read in {lean}`R` rather
+than in $`R^x`. This is the form in which a character is a _function_ on the torus, so that families
+of characters can be asked to be linearly independent and their span can be taken. -/
 def weightCharHom (μ : κ → ℤ) : (κ → Rˣ) →* R :=
   (Units.coeHom R).comp (weightChar R μ)
 
@@ -69,7 +74,7 @@ theorem weightCharHom_apply (μ : κ → ℤ) (s : κ → Rˣ) :
     weightCharHom R μ s = ((weightChar R μ s : Rˣ) : R) :=
   (rfl)
 
-/-- The trivial character is the constant function `1`. -/
+/-- The trivial character is the constant function $`1`. -/
 @[simp]
 theorem coe_weightCharHom_zero : ⇑(weightCharHom R (0 : κ → ℤ)) = 1 := by
   funext s
@@ -84,9 +89,9 @@ theorem coe_weightCharHom_add (μ ν : κ → ℤ) :
     weightChar_add]
   simp
 
-/-- The character of `Pi.single c 1` is the `c`-th coordinate function. Not a `simp` lemma:
-`TauCeti.weightCharHom_apply` and `TauCeti.weightChar_single` already reduce the left-hand side,
-so tagging it would make it simp-redundant. -/
+/-- The character of {lean}`(Pi.single c 1 : κ → ℤ)` is the {lean}`c`-th coordinate function. Not a
+{tactic}`simp` lemma: {name}`TauCeti.weightCharHom_apply` and {name}`TauCeti.weightChar_single`
+already reduce the left-hand side, so tagging it would make it simp-redundant. -/
 theorem weightCharHom_single [DecidableEq κ] (c : κ) (s : κ → Rˣ) :
     weightCharHom R (Pi.single c 1) s = (s c : R) := by
   rw [weightCharHom_apply, weightChar_single]
@@ -99,7 +104,7 @@ theorem weightCharHom_const (z : ℤ) (s : κ → Rˣ) :
 
 variable (κ)
 
-/-- The span of the characters, as a submodule; `TauCeti.laurentFunctions` upgrades it to a
+/-- The span of the characters, as a submodule; {forward}`TauCeti.laurentFunctions` upgrades it to a
 subalgebra once the two closure lemmas below are available. -/
 private def charSpan : Submodule R ((κ → Rˣ) → R) :=
   Submodule.span R (Set.range fun μ : κ → ℤ ↦ ⇑(weightCharHom R μ))
@@ -135,9 +140,9 @@ private theorem mul_mem_charSpan {f g : (κ → Rˣ) → R} (hf : f ∈ charSpan
 
 variable (κ)
 
-/-- **The Laurent functions on the split torus `𝔾ₘ^κ`**: the `R`-subalgebra of functions on its
-points spanned by the characters. Over a field these are the functions given by a Laurent
-polynomial in the coordinates; the characters are the Laurent monomials. -/
+/-- *The Laurent functions on the split torus $`\mathbb{G}_m^{\kappa}`*: the {lean}`R`-subalgebra of
+functions on its points spanned by the characters. Over a field these are the functions given by a
+Laurent polynomial in the coordinates; the characters are the Laurent monomials. -/
 def laurentFunctions : Subalgebra R ((κ → Rˣ) → R) where
   carrier := ↑(charSpan R κ)
   mul_mem' := fun hf hg ↦ mul_mem_charSpan R hf hg
@@ -151,8 +156,8 @@ def laurentFunctions : Subalgebra R ((κ → Rˣ) → R) where
     rw [h]
     exact Submodule.smul_mem _ r (one_mem_charSpan R)
 
-/-- **Membership in the Laurent functions** is membership in the span of the characters: every
-Laurent function is a finite `R`-linear combination of characters. -/
+/-- *Membership in the Laurent functions* is membership in the span of the characters: every
+Laurent function is a finite {lean}`R`-linear combination of characters. -/
 theorem mem_laurentFunctions_iff {f : (κ → Rˣ) → R} :
     f ∈ laurentFunctions R κ ↔
       f ∈ Submodule.span R (Set.range fun μ : κ → ℤ ↦ ⇑(weightCharHom R μ)) :=
@@ -172,7 +177,7 @@ section LinearIndependent
 
 variable (K : Type u) [Field K] [Infinite K] {κ : Type v} [Fintype κ]
 
-/-- Distinct weights give distinct `K`-valued characters of the split torus, over an infinite
+/-- Distinct weights give distinct {lean}`K`-valued characters of the split torus, over an infinite
 field. -/
 theorem weightCharHom_injective : Function.Injective (weightCharHom K (κ := κ)) := by
   intro μ ν h
@@ -181,10 +186,10 @@ theorem weightCharHom_injective : Function.Injective (weightCharHom K (κ := κ)
   exact weightChar_injective (K := K) (κ := κ)
     (MonoidHom.ext fun s ↦ Units.ext (hval s))
 
-/-- **Artin's independence of characters for a split torus**: over an infinite field the
-characters of `𝔾ₘ^κ`, read as `K`-valued functions on its points, are linearly independent. This
-is what makes the coefficients of a Laurent expansion well defined, and hence what makes a weight
-readable off the action of the torus. -/
+/-- *Artin's independence of characters for a split torus*: over an infinite field the characters of
+$`\mathbb{G}_m^{\kappa}`, read as {lean}`K`-valued functions on its points, are linearly
+independent. This is what makes the coefficients of a Laurent expansion well defined, and hence what
+makes a weight readable off the action of the torus. -/
 theorem linearIndependent_weightCharHom :
     LinearIndependent K fun μ : κ → ℤ ↦ ⇑(weightCharHom K μ) := by
   have h : LinearIndependent K fun f : (κ → Kˣ) →* K ↦ (f : (κ → Kˣ) → K) :=

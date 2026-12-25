@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric endomorphisms of a bilinear form
@@ -18,28 +21,26 @@ public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 This file defines the predicate that an endomorphism preserves a bilinear form and provides its
 elementary API, including the bridge to Mathlib's bundled isometric maps. The underlying linear
 equivalence determines an isometric equivalence
-(`LinearMap.BilinForm.IsometryEquiv.toLinearEquiv_injective`).
-It also records that
-scaling two forms by the same regular scalar preserves whether they are isometric
-(`LinearMap.BilinForm.equivalent_smul_iff`), and gives the underlying-equivalence and evaluation
-lemmas `LinearMap.BilinForm.IsometryEquiv.toLinearEquiv_refl`,
-`LinearMap.BilinForm.IsometryEquiv.toLinearEquiv_symm`,
-`LinearMap.BilinForm.IsometryEquiv.coe_symm_toLinearEquiv`,
-`LinearMap.BilinForm.IsometryEquiv.toLinearEquiv_trans`,
-`LinearMap.BilinForm.IsometryEquiv.refl_apply`,
-`LinearMap.BilinForm.IsometryEquiv.trans_apply`,
-`LinearMap.BilinForm.IsometryEquiv.symm_apply_apply` and
-`LinearMap.BilinForm.IsometryEquiv.apply_symm_apply` for Mathlib's isometric equivalences, which
-map kernels and orthogonal complements
-(`LinearMap.BilinForm.IsometryEquiv.map_ker`, `LinearMap.BilinForm.IsometryEquiv.map_orthogonal`)
-and preserve reflexivity and positive definiteness
-(`LinearMap.BilinForm.IsometryEquiv.isRefl_iff`,
-`LinearMap.BilinForm.IsometryEquiv.posDef_toQuadraticMap_iff`).
-Isometric bilinear forms have isometric associated quadratic maps
-(`LinearMap.BilinForm.Equivalent.toQuadraticMap`); for symmetric forms the converse holds when `2`
-is a non-zero-divisor (`LinearMap.BilinForm.IsSymm.equivalent_iff_toQuadraticMap_equivalent`).
-The isometry group and the determinant, base-change, and orthogonal-complement API for
-endomorphisms are developed in `TauCeti.LinearAlgebra.BilinearForm.Isometry`.
+({forward}`LinearMap.BilinForm.IsometryEquiv.toLinearEquiv_injective`). It also records that scaling
+two forms by the same regular scalar preserves whether they are isometric
+({forward}`LinearMap.BilinForm.equivalent_smul_iff`), and gives the underlying-equivalence and
+evaluation lemmas {forward}`LinearMap.BilinForm.IsometryEquiv.toLinearEquiv_refl`,
+{forward}`LinearMap.BilinForm.IsometryEquiv.toLinearEquiv_symm`,
+{forward}`LinearMap.BilinForm.IsometryEquiv.coe_symm_toLinearEquiv`,
+{forward}`LinearMap.BilinForm.IsometryEquiv.toLinearEquiv_trans`,
+{forward}`LinearMap.BilinForm.IsometryEquiv.refl_apply`,
+{forward}`LinearMap.BilinForm.IsometryEquiv.trans_apply`,
+{forward}`LinearMap.BilinForm.IsometryEquiv.symm_apply_apply` and
+{forward}`LinearMap.BilinForm.IsometryEquiv.apply_symm_apply` for Mathlib's isometric equivalences,
+which map kernels and orthogonal complements ({forward}`LinearMap.BilinForm.IsometryEquiv.map_ker`,
+{forward}`LinearMap.BilinForm.IsometryEquiv.map_orthogonal`) and preserve reflexivity and positive
+definiteness ({forward}`LinearMap.BilinForm.IsometryEquiv.isRefl_iff`,
+{forward}`LinearMap.BilinForm.IsometryEquiv.posDef_toQuadraticMap_iff`). Isometric bilinear forms
+have isometric associated quadratic maps ({forward}`LinearMap.BilinForm.Equivalent.toQuadraticMap`);
+for symmetric forms the converse holds when $`2` is a non-zero-divisor
+({forward}`LinearMap.BilinForm.IsSymm.equivalent_iff_toQuadraticMap_equivalent`). The isometry group
+and the determinant, base-change, and orthogonal-complement API for endomorphisms are developed in
+{module -checked}`TauCeti.LinearAlgebra.BilinearForm.Isometry`.
 -/
 
 public section
@@ -54,38 +55,41 @@ section CommSemiring
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- An endomorphism `f` of `M` is an *isometry* of the bilinear form `B` when it preserves `B`,
-that is, when `B (f x) (f y) = B x y` for all `x` and `y`.
+/-- An endomorphism {lean}`f` of {lean}`M` is an _isometry_ of the bilinear form {lean}`B` when it
+preserves {lean}`B`, that is, when {lean}`∀ x y, B (f x) (f y) = B x y` for all $`x` and $`y`.
 
-Isometric endomorphisms form a monoid, not a group: for the zero form on `ℤ ^ 2` every endomorphism
-is one. For a finite free `ℤ`-module `V` and a left-separating integral form `Q` an isometric
-endomorphism is automatically invertible (`TauCeti.BilinForm.IsIsometry.toIsometryGroup`), and the
-resulting automorphisms are the arithmetic group `Aut(V, Q)`; see
-`LinearMap.isometryGroup`. -/
+Isometric endomorphisms form a monoid, not a group: for the zero form on $`\mathbb{Z}^2` every
+endomorphism is one. For a finite free $`\mathbb{Z}`-module $`V` and a left-separating integral form
+$`Q` an isometric endomorphism is automatically invertible
+({name (scope := "TauCeti.LinearAlgebra.BilinearForm.Isometry")}`TauCeti.BilinForm.IsIsometry.toIsometryGroup`),
+and the resulting automorphisms are the arithmetic group $`\operatorname{Aut}(V, Q)`; see
+{name (scope := "TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup")}`LinearMap.isometryGroup`.
+-/
 def IsIsometry (B : BilinForm R M) (f : M →ₗ[R] M) : Prop :=
   ∀ x y, B (f x) (f y) = B x y
 
 variable {B : BilinForm R M} {f g : M →ₗ[R] M}
 
-/-- An endomorphism is an isometry of `B` exactly when it preserves `B` pointwise. -/
+/-- An endomorphism is an isometry of {lean}`B` exactly when it preserves {lean}`B` pointwise. -/
 theorem isIsometry_iff : IsIsometry B f ↔ ∀ x y, B (f x) (f y) = B x y := (Iff.rfl)
 
-/-- An endomorphism is an isometry of `B` exactly when precomposing `B` with it on both sides
-returns `B`. -/
+/-- An endomorphism is an isometry of {lean}`B` exactly when precomposing {lean}`B` with it on both
+sides returns {lean}`B`. -/
 theorem isIsometry_iff_comp : IsIsometry B f ↔ B.comp f f = B := by
   simp [LinearMap.BilinForm.ext_iff, isIsometry_iff]
 
-/-- The underlying map of one of Mathlib's isometric maps `B →bᵢ B` is an isometry. -/
+/-- The underlying map of one of Mathlib's isometric maps $`B \to b_i B` is an isometry. -/
 theorem isIsometry_toLinearMap (φ : B →bᵢ B) : IsIsometry B φ.toLinearMap := φ.map_app
 
 namespace IsIsometry
 
-/-- An isometry takes the same value under `B` after applying the endomorphism to both inputs. -/
+/-- An isometry takes the same value under {lean}`B` after applying the endomorphism to both inputs.
+-/
 @[grind =]
 protected theorem apply (hf : IsIsometry B f) (x y : M) : B (f x) (f y) = B x y :=
   isIsometry_iff.mp hf x y
 
-/-- An isometry, bundled as one of Mathlib's isometric maps `B →bᵢ B`. -/
+/-- An isometry, bundled as one of Mathlib's isometric maps $`B \to b_i B`. -/
 def toIsometry (hf : IsIsometry B f) : B →bᵢ B := ⟨f, hf⟩
 
 @[simp]
@@ -108,10 +112,10 @@ section AddCommGroup
 variable {R M : Type*} [CommSemiring R] [AddCommGroup M] [Module R M]
   {B : BilinForm R M} {f : M →ₗ[R] M}
 
-/-- **Unipotent isometries of anisotropic forms are trivial.** If `f` preserves a bilinear form
-`B` with `B v v ≠ 0` for every `v ≠ 0`, such as a positive definite real form, and `f - 1` is
-nilpotent, then `f = 1`. A nontrivial transvection such as the shear `(q, p) ↦ (q + p, p)`
-therefore preserves no inner product. -/
+/-- *Unipotent isometries of anisotropic forms are trivial.* If {lean}`f` preserves a bilinear form
+{lean}`B` with $`B v v \ne 0` for every $`v \ne 0`, such as a positive definite real form, and
+$`f - 1` is nilpotent, then $`f = 1`. A nontrivial transvection such as the shear
+$`(q, p) \mapsto (q + p, p)` therefore preserves no inner product. -/
 theorem IsIsometry.eq_one_of_isNilpotent_sub_one (hf : IsIsometry B f)
     (hB : B.toQuadraticMap.Anisotropic) (hN : IsNilpotent (f - 1)) : f = 1 := by
   -- A vector `w = f u - u` fixed by `f` vanishes: `B w w = B (f u) w + B (-u) w`, and
@@ -150,9 +154,9 @@ open LinearMap (BilinForm)
 variable {R M M' : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M']
   [Module R M'] {C : BilinForm R M} {C' : BilinForm R M'} {a : R}
 
-/-- Scaling two bilinear forms by the same regular scalar `a` neither creates nor destroys an
-isometry between them. In particular the constituents `a • C` and `a • C'` of two Jordan splittings
-are isometric exactly when their unimodular rescalings `C` and `C'` are. -/
+/-- Scaling two bilinear forms by the same regular scalar {lean}`a` neither creates nor destroys an
+isometry between them. In particular the constituents $`a \cdot C` and $`a \cdot C'` of two Jordan
+splittings are isometric exactly when their unimodular rescalings {lean}`C` and {lean}`C'` are. -/
 @[simp] theorem equivalent_smul_iff (ha : IsRegular a) :
     (a • C).Equivalent (a • C') ↔ C.Equivalent C' :=
   ⟨fun ⟨e⟩ ↦ ⟨⟨e.toLinearEquiv, fun x y ↦ ha.left (by simpa using e.map_app y x)⟩⟩,
@@ -263,18 +267,19 @@ theorem posDef_toQuadraticMap_iff [PartialOrder R] (f : B₁.IsometryEquiv B₂)
 
 end IsometryEquiv
 
-/-- Isometric bilinear forms have isometric associated quadratic maps `x ↦ B x x`. -/
+/-- Isometric bilinear forms have isometric associated quadratic maps $`x \mapsto B x x`. -/
 theorem Equivalent.toQuadraticMap {R M₁ M₂ : Type*} [CommSemiring R] [AddCommMonoid M₁]
     [AddCommMonoid M₂] [Module R M₁] [Module R M₂] {B₁ : BilinForm R M₁} {B₂ : BilinForm R M₂}
     (h : B₁.Equivalent B₂) : B₁.toQuadraticMap.Equivalent B₂.toQuadraticMap :=
   h.map fun f ↦ { f.toLinearEquiv with map_app' := fun x ↦ by simp }
 
-/-- When `2` is a non-zero-divisor, symmetric bilinear forms are equivalent exactly when their
+/-- When $`2` is a non-zero-divisor, symmetric bilinear forms are equivalent exactly when their
 associated quadratic maps are equivalent. The underlying modules need not be finite or free. Some
-hypothesis on `2` is needed: over `ZMod 2`, the identity matrix and the all-ones matrix on
-`Fin 2 → ZMod 2` define symmetric forms with the same quadratic map `x 0 + x 1`, and only the
-first is nondegenerate. The scalars need only form a commutative semiring, provided `M` is an
-additive group, so that every value of `B` has an additive inverse. -/
+hypothesis on $`2` is needed: over {lean}`ZMod 2`, the identity matrix and the all-ones matrix on
+{lean}`Fin 2 → ZMod 2` define symmetric forms with the same quadratic map
+{lean}`fun x : Fin 2 → ZMod 2 => x 0 + x 1`, and only the first is nondegenerate. The scalars need
+only form a commutative semiring, provided {lean}`M` is an additive group, so that every value of
+{lean}`B` has an additive inverse. -/
 theorem IsSymm.equivalent_iff_toQuadraticMap_equivalent
     {R M N : Type*} [CommSemiring R] [AddCommGroup M] [Module R M] [AddCommMonoid N] [Module R N]
     {B : BilinForm R M} {C : BilinForm R N} (hB : B.IsSymm) (hC : C.IsSymm)

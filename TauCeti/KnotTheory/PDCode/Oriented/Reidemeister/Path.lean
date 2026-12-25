@@ -7,39 +7,47 @@ module
 
 public import TauCeti.Combinatorics.Quiver.Reachable
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reidemeister moves as data, and words of moves
 
-`TauCeti.OrientedPDCode.IsReidemeisterMove` records only that two oriented PD-codes are related by
-a generating move. Constructions that act along a move, such as transporting link components or
-the maps between invariants attached to the two codes, need the move itself: which generator
-was used, and its parameters. `TauCeti.OrientedPDCode.ReidemeisterMove x y` is the type of these
-moves. It has one constructor for each constructor of `IsReidemeisterMove`, with the same
+{name}`TauCeti.OrientedPDCode.IsReidemeisterMove` records only that two oriented PD-codes are
+related by a generating move. Constructions that act along a move, such as transporting link
+components or the maps between invariants attached to the two codes, need the move itself: which
+generator was used, and its parameters. {forward_lean}`TauCeti.OrientedPDCode.ReidemeisterMove x y`
+is the type of these moves. It has one constructor for each constructor of
+{forward_lean (ns := TauCeti.OrientedPDCode.IsReidemeisterMove)}`IsReidemeisterMove`, with the same
 arguments, so a move retains the relabelling, the crossing read from another slot, the half-edges
 and over-strand choice of a kink or clasp, the orientations of crossing-free circles, and the
 triangle of a third move, together with the hypotheses under which the generator applies.
 
 The moves are the arrows of a quiver on the oriented PD-codes with any numbers of crossings,
-`TauCeti.OrientedPDCode.ReidemeisterQuiver`. A finite word of moves, each applied forwards or
-backwards, is a path in its symmetrization (`Quiver.Symmetrify`), and
-`TauCeti.OrientedPDCode.ReidemeisterPath x y` is the type of these words. Concatenation, reversal
-and length of words, and their laws, are those of `Quiver.Path`. Forgetting the data of a word
-gives a Reidemeister equivalence, and every Reidemeister equivalence arises from a word.
+{forward}`TauCeti.OrientedPDCode.ReidemeisterQuiver`. A finite word of moves, each applied forwards
+or backwards, is a path in its symmetrization ({name}`Quiver.Symmetrify`), and
+{forward_lean}`TauCeti.OrientedPDCode.ReidemeisterPath x y` is the type of these words.
+Concatenation, reversal and length of words, and their laws, are those of {name}`Quiver.Path`.
+Forgetting the data of a word gives a Reidemeister equivalence, and every Reidemeister equivalence
+arises from a word.
 
 ## Main definitions
 
-* `TauCeti.OrientedPDCode.ReidemeisterMove`: a generating move together with its parameters.
-* `TauCeti.OrientedPDCode.ReidemeisterQuiver`: the oriented PD-codes with these moves as arrows.
-* `TauCeti.OrientedPDCode.ReidemeisterPath`: a finite word of moves, each forwards or backwards.
+* {forward}`TauCeti.OrientedPDCode.ReidemeisterMove`: a generating move together with its
+  parameters.
+* {forward}`TauCeti.OrientedPDCode.ReidemeisterQuiver`: the oriented PD-codes with these moves as
+  arrows.
+* {forward}`TauCeti.OrientedPDCode.ReidemeisterPath`: a finite word of moves, each forwards or
+  backwards.
 
 ## Main results
 
-* `TauCeti.OrientedPDCode.isReidemeisterMove_iff_nonempty_reidemeisterMove`: two codes are
+* {forward}`TauCeti.OrientedPDCode.isReidemeisterMove_iff_nonempty_reidemeisterMove`: two codes are
   related by a generating move exactly when there is a move between them.
-* `TauCeti.OrientedPDCode.ReidemeisterPath.reidemeisterEquiv`: a word of moves relates
+* {forward}`TauCeti.OrientedPDCode.ReidemeisterPath.reidemeisterEquiv`: a word of moves relates
   Reidemeister equivalent codes.
-* `TauCeti.OrientedPDCode.reidemeisterEquiv_iff_nonempty_reidemeisterPath`: two codes are
+* {forward}`TauCeti.OrientedPDCode.reidemeisterEquiv_iff_nonempty_reidemeisterPath`: two codes are
   Reidemeister equivalent exactly when a word of moves joins them.
 -/
 
@@ -49,10 +57,10 @@ namespace TauCeti
 
 namespace OrientedPDCode
 
-/-- A **Reidemeister move** between oriented PD-codes with any numbers of crossings, as data: the
-generator of `TauCeti.OrientedPDCode.IsReidemeisterMove` used, together with its parameters and
-the hypotheses under which it applies. The constructors are those of `IsReidemeisterMove`, with
-the same arguments. A move that adds crossings goes in the direction that adds them. -/
+/-- A *Reidemeister move* between oriented PD-codes with any numbers of crossings, as data: the
+generator of {name}`TauCeti.OrientedPDCode.IsReidemeisterMove` used, together with its parameters
+and the hypotheses under which it applies. The constructors are those of {name}`IsReidemeisterMove`,
+with the same arguments. A move that adds crossings goes in the direction that adds them. -/
 inductive ReidemeisterMove : (Σ n, OrientedPDCode n) → (Σ n, OrientedPDCode n) → Type
   /-- Relabelling the half-edges and the crossings. -/
   | relabel {n m : ℕ} (D : OrientedPDCode n) (half : Fin (4 * n) ≃ Fin (4 * m))
@@ -118,23 +126,24 @@ theorem isReidemeisterMove_iff_nonempty_reidemeisterMove :
     IsReidemeisterMove x y ↔ Nonempty (ReidemeisterMove x y) :=
   ⟨IsReidemeisterMove.nonempty_reidemeisterMove, fun ⟨e⟩ ↦ e.isReidemeisterMove⟩
 
-/-- The oriented PD-codes with any numbers of crossings, as the vertices of the quiver whose
-arrows are the Reidemeister moves `TauCeti.OrientedPDCode.ReidemeisterMove`. This type synonym of
-`Σ n, OrientedPDCode n` carries the quiver structure. -/
+/-- The oriented PD-codes with any numbers of crossings, as the vertices of the quiver whose arrows
+are the Reidemeister moves {name}`TauCeti.OrientedPDCode.ReidemeisterMove`. This type synonym of
+{lean}`Σ n, OrientedPDCode n` carries the quiver structure. -/
 @[expose] def ReidemeisterQuiver : Type := Σ n, OrientedPDCode n
 
-/-- The arrows from `x` to `y` are the Reidemeister moves from `x` to `y`. -/
+/-- The arrows from $`x` to $`y` are the Reidemeister moves from $`x` to $`y`. -/
 instance : Quiver ReidemeisterQuiver := ⟨ReidemeisterMove⟩
 
-/-- A **word of Reidemeister moves** from `x` to `y`: a finite sequence of moves, each applied
-forwards or backwards, that starts at `x` and ends at `y`. It is a path in the symmetrization of
-`TauCeti.OrientedPDCode.ReidemeisterQuiver`, so words are concatenated with `Quiver.Path.comp`,
-reversed with `Quiver.Path.reverse` and measured with `Quiver.Path.length`. -/
+/-- A *word of Reidemeister moves* from {lean}`x` to {lean}`y`: a finite sequence of moves, each
+applied forwards or backwards, that starts at {lean}`x` and ends at {lean}`y`. It is a path in the
+symmetrization of {name}`TauCeti.OrientedPDCode.ReidemeisterQuiver`, so words are concatenated with
+{name}`Quiver.Path.comp`, reversed with {name}`Quiver.Path.reverse` and measured with
+{name}`Quiver.Path.length`. -/
 abbrev ReidemeisterPath (x y : Σ n, OrientedPDCode n) : Type :=
   Quiver.Path (V := Quiver.Symmetrify ReidemeisterQuiver) x y
 
-/-- The word consisting of a single move, applied forwards. Its reverse, `e.toPath.reverse`, is
-the word applying the move backwards. -/
+/-- The word consisting of a single move, applied forwards. Its reverse, {lean}`e.toPath.reverse`,
+is the word applying the move backwards. -/
 def ReidemeisterMove.toPath (e : ReidemeisterMove x y) : ReidemeisterPath x y :=
   (Quiver.Hom.toPos (V := ReidemeisterQuiver) e).toPath
 
@@ -149,7 +158,7 @@ theorem ReidemeisterMove.toPath_def (e : ReidemeisterMove x y) :
 theorem ReidemeisterMove.length_toPath (e : ReidemeisterMove x y) : e.toPath.length = 1 :=
   (rfl)
 
-/-- **Words of moves witness Reidemeister equivalence**: two codes are Reidemeister equivalent
+/-- *Words of moves witness Reidemeister equivalence*: two codes are Reidemeister equivalent
 exactly when some word of moves joins them. -/
 theorem reidemeisterEquiv_iff_nonempty_reidemeisterPath {n m : ℕ} {D : OrientedPDCode n}
     {D' : OrientedPDCode m} :
