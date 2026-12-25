@@ -7,25 +7,28 @@ module
 
 public import TauCeti.NumberTheory.NumberField.NarrowClassGroup.Basic
 public import TauCeti.NumberTheory.NumberField.Units.Signature.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The narrow class group and the signatures of units
 
-Let `K` be a number field. Every sign pattern at the real places is the signature of an element of
-`Kˣ` (`NumberField.fieldUnitSignature_surjective`), but the units of `𝓞 K` may realize fewer
-sign patterns. This file shows that the gap is detected by the narrow class group: the forgetful
-map `Cl⁺(K) → Cl(K)` is injective exactly when the integer-unit signature
-`NumberField.unitSignature` is surjective.
+Let $`K` be a number field. Every sign pattern at the real places is the signature of an element of
+$`K^x` ({name}`NumberField.fieldUnitSignature_surjective`), but the units of $`\mathcal{O} K` may
+realize fewer sign patterns. This file shows that the gap is detected by the narrow class group: the
+forgetful map $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` is injective exactly when the
+integer-unit signature {name}`NumberField.unitSignature` is surjective.
 
 ## Main results
 
-* `TauCeti.NumberField.NarrowClassGroup.toClassGroup_injective_iff_unitSignature_surjective`:
-  the narrow and ordinary class groups agree exactly when the units of `𝓞 K` realize every sign
-  pattern at the real places.
+* {forward}`TauCeti.NumberField.NarrowClassGroup.toClassGroup_injective_iff_unitSignature_surjective`:
+  the narrow and ordinary class groups agree exactly when the units of $`\mathcal{O} K` realize
+  every sign pattern at the real places.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section
@@ -36,10 +39,10 @@ namespace TauCeti.NumberField.NarrowClassGroup
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The narrow and ordinary class groups agree exactly when the units realize every sign
-pattern.** The forgetful map `Cl⁺(K) → Cl(K)` is injective if and only if the signature map on the
-units of `𝓞 K` is surjective. So a field whose units miss a sign pattern at the real places has a
-narrow class group strictly larger than its class group. -/
+/-- *The narrow and ordinary class groups agree exactly when the units realize every sign pattern.*
+The forgetful map $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` is injective if and only if the
+signature map on the units of {lean}`𝓞 K` is surjective. So a field whose units miss a sign pattern
+at the real places has a narrow class group strictly larger than its class group. -/
 theorem toClassGroup_injective_iff_unitSignature_surjective :
     Function.Injective (toClassGroup (K := K)) ↔ Function.Surjective (unitSignature (K := K)) := by
   -- By exactness of `Kˣ → Cl⁺(K) → Cl(K) → 1`, injectivity says every principal narrow class

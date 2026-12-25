@@ -10,26 +10,28 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.MaximalRealSubfield
 import TauCeti.NumberTheory.NumberField.AutomorphismAction
 import TauCeti.NumberTheory.NumberField.Ideal.Norm
 
+set_option doc.verso true
+
 /-!
 # The root-of-unity factor in Stickelberger's relation
 
-For `m ≥ 2` and an integer `α` in the `m`-th cyclotomic field, the Stickelberger product is
-`α ^ γ = ∏ σ, (σ⁻¹ α) ^ c(σ)`, where `c(σ)` is the representative of the cyclotomic
-character in `[1, m)`. Its squared absolute value at every complex embedding is
-`|N α| ^ m`. When the norm of `α` is prime to `m`, the unit relating it to the
-Gauss sum power `Φ((α))` is therefore a root of unity. This separates the
-ideal-theoretic relation from the primary-element normalization of the unit.
+For $`m \ge 2` and an integer $`\alpha` in the $`m`-th cyclotomic field, the Stickelberger product
+is `α ^ γ = ∏ σ, (σ⁻¹ α) ^ c(σ)`, where $`c(\sigma)` is the representative of the cyclotomic
+character in $`[1, m)`. Its squared absolute value at every complex embedding is $`|N \alpha|^m`.
+When the norm of $`\alpha` is prime to $`m`, the unit relating it to the Gauss sum power
+$`\Phi((\alpha))` is therefore a root of unity. This separates the ideal-theoretic relation from the
+primary-element normalization of the unit.
 
-The argument uses `Ideal.span_stickelbergerPhi_span_singleton` and
-`Ideal.stickelbergerPhi_norm_sq`, followed by Mathlib's torsion criterion
-`NumberField.Units.mem_torsion`. The final theorem expresses
-the unit as `±ζ ^ i`, with `i < m`, using Mathlib's cyclotomic roots-of-unity API.
+The argument uses {name}`Ideal.span_stickelbergerPhi_span_singleton` and
+{name}`Ideal.stickelbergerPhi_norm_sq`, followed by Mathlib's torsion criterion
+{name}`NumberField.Units.mem_torsion`. The final theorem expresses
+the unit as $`\pm\zeta^i`, with $`i < m`, using Mathlib's cyclotomic roots-of-unity API.
 
 ## References
 
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §4,
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §4,
   Propositions 4.4(iv) and 4.5.
-* N. Xu, *Reciprocity Laws*, §6, Lemmas 6.14–6.16 and Proposition 6.17.
+* N. Xu, _Reciprocity Laws_, §6, Lemmas 6.14–6.16 and Proposition 6.17.
 -/
 
 public section
@@ -41,7 +43,8 @@ namespace TauCeti
 variable {K : Type*} [Field K] [NumberField K] (m : ℕ) [NeZero m]
   [IsCyclotomicExtension {m} ℚ K]
 
-/-- At each complex embedding the squared absolute value of `α ^ γ` is `|N α| ^ m`. -/
+/-- At each complex embedding the squared absolute value of $`\alpha^{\gamma}` is $`|N \alpha|^m`.
+-/
 theorem norm_stickelbergerProduct_sq (hm : 2 ≤ m) (α : 𝓞 K) (φ : K →+* ℂ) :
     ‖φ (stickelbergerProduct m α)‖ ^ 2 = (Ideal.absNorm (Ideal.span {α}) : ℝ) ^ m := by
   classical
@@ -120,9 +123,9 @@ namespace IsPrimitiveRoot
 variable {K : Type*} [Field K] [NumberField K] {m : ℕ} [NeZero m]
   [IsCyclotomicExtension {m} ℚ K] [HasEnoughRootsOfUnity (𝓞 K) m] {ζ : K}
 
-/-- **The root-of-unity factor in Stickelberger's relation.** For a cyclotomic integer
-`α` of norm prime to `m`, the Gauss sum power `Φ((α))` is `α ^ γ` times a root of unity
-`±ζ ^ i`, with `0 ≤ i < m`. -/
+/-- *The root-of-unity factor in Stickelberger's relation.* For a cyclotomic integer {lean}`α` of
+norm prime to {lean}`m`, the Gauss sum power $`\Phi((\alpha))` is $`\alpha^{\gamma}` times a root of
+unity $`\pm\zeta^i`, with $`0 \le i < m`. -/
 theorem exists_stickelbergerPhi_eq_pow_mul_or_neg_pow_mul (hζ : IsPrimitiveRoot ζ m)
     (hm : 2 ≤ m) {α : 𝓞 K} (hα : (Ideal.absNorm (Ideal.span {α})).Coprime m) :
     ∃ i : ℕ, i < m ∧

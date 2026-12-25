@@ -9,23 +9,25 @@ public import TauCeti.NumberTheory.NumberField.PowerResidueSymbol.StickelbergerP
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.EisensteinPrimary
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.RootsOfUnity
 
+set_option doc.verso true
+
 /-!
 # Stickelberger's relation for primary cyclotomic integers
 
-For an odd prime `p` and a primary integer `α` of `ℚ(ζ_p)`, the root-of-unity factor
-in Stickelberger's relation is a sign: `Φ((α)) = ±α ^ γ`.
+For an odd prime $`p` and a primary integer $`\alpha` of $`\mathbb{Q}(\zeta_p)`, the root-of-unity
+factor in Stickelberger's relation is a sign: $`\Phi((\alpha)) = \pm\alpha^{\gamma}`.
 
-Both the Stickelberger product and the Gauss sum power are primary. The former follows
-from Galois invariance and multiplicativity of the primary normalization, and the latter
-from `Φ(A) ≡ ±1 (mod p)`. Uniqueness of the primary multiple by a power of `ζ_p` then
-removes that power from the root-of-unity factor. This is the normalization needed to
-compare the power residue symbols of a primary integer and a rational integer.
+Both the Stickelberger product and the Gauss sum power are primary. The former follows from Galois
+invariance and multiplicativity of the primary normalization, and the latter from
+$`\Phi(A) \equiv \pm1 (\operatorname{mod}(p))`. Uniqueness of the primary multiple by a power of
+$`\zeta_p` then removes that power from the root-of-unity factor. This is the normalization needed
+to compare the power residue symbols of a primary integer and a rational integer.
 
 ## References
 
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §4,
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §4,
   Proposition 4.6 and (24).
-* N. Xu, *Reciprocity Laws*, §6, Lemma 6.18 and Proposition 6.19.
+* N. Xu, _Reciprocity Laws_, §6, Lemma 6.18 and Proposition 6.19.
 -/
 
 public section
@@ -49,7 +51,7 @@ theorem isEisensteinPrimary_stickelbergerProduct [NeZero p] {α : 𝓞 K}
 
 variable [Fact p.Prime]
 
-/-- The Gauss sum power of an ideal prime to `p` is primary when `p` is odd. -/
+/-- The Gauss sum power of an ideal prime to {lean}`p` is primary when {lean}`p` is odd. -/
 theorem isEisensteinPrimary_stickelbergerPhi (hp2 : p ≠ 2) {A : Ideal (𝓞 K)}
     (hA : (absNorm A).Coprime p) :
     TauCeti.IsEisensteinPrimary hζ.toInteger (stickelbergerPhi A p) := by
@@ -68,7 +70,7 @@ theorem isEisensteinPrimary_stickelbergerPhi (hp2 : p ≠ 2) {A : Ideal (𝓞 K)
   exact hζ.zeta_sub_one_prime'.not_isUnit
     (isUnit_of_dvd_unit hsign (isUnit_neg_one.pow _))
 
-/-- **Stickelberger's relation for a primary cyclotomic integer.** The root-of-unity
+/-- *Stickelberger's relation for a primary cyclotomic integer.* The root-of-unity
 factor is a sign, rather than an arbitrary power of the primitive root. -/
 theorem stickelbergerPhi_eq_or_eq_neg_stickelbergerProduct (hp2 : p ≠ 2) {α : 𝓞 K}
     (hα : TauCeti.IsEisensteinPrimary hζ.toInteger α) :

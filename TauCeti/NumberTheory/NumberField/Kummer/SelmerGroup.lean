@@ -8,29 +8,33 @@ module
 public import TauCeti.NumberTheory.DedekindDomain.Kummer.SelmerGroup
 public import TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.NumberField
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finiteness of the Kummer classes unramified outside `S`
+# Finiteness of the Kummer classes unramified outside $`S`
 
-Over a Dedekind domain with finite residue fields, the classes of `H¹(G_K, μₙ)` unramified outside
-`S` are the Kummer classes of the Selmer group `K(S, n)` once `S` contains the primes dividing `n`
-(`TauCeti.mem_unramifiedOutsideKummerCohomology_iff_exists`). For a number field `K` and a finite
-`S`, the group `K(S, n)` is finite by the finiteness of the class group and Dirichlet's unit
-theorem (`IsDedekindDomain.finite_selmerGroup_of_numberField`), so the classes of `H¹(G_K, μₙ)`
-unramified outside `S` form a finite group (`TauCeti.finite_unramifiedOutsideKummerCohomology`).
-This is the Kummer-theoretic step in the finiteness of the Selmer groups of an elliptic curve over
-a number field: over a field containing the `n`-torsion, the Weil pairing reduces
-`H¹(G_K, E[n])` to copies of `H¹(G_K, μₙ)`, and the Selmer classes land in the classes unramified
-outside the primes of bad reduction and those dividing `n`.
+Over a Dedekind domain with finite residue fields, the classes of $`H^1(G_K, \mu_n)` unramified
+outside $`S` are the Kummer classes of the Selmer group $`K(S, n)` once $`S` contains the primes
+dividing $`n` ({name}`TauCeti.mem_unramifiedOutsideKummerCohomology_iff_exists`). For a number field
+$`K` and a finite $`S`, the group $`K(S, n)` is finite by the finiteness of the class group and
+Dirichlet's unit theorem ({name}`IsDedekindDomain.finite_selmerGroup_of_numberField`), so the
+classes of $`H^1(G_K, \mu_n)` unramified outside $`S` form a finite group
+({forward}`TauCeti.finite_unramifiedOutsideKummerCohomology`). This is the Kummer-theoretic step in
+the finiteness of the Selmer groups of an elliptic curve over a number field: over a field
+containing the $`n`-torsion, the Weil pairing reduces $`H^1(G_K, E[n])` to copies of
+$`H^1(G_K, \mu_n)`, and the Selmer classes land in the classes unramified outside the primes of bad
+reduction and those dividing $`n`.
 
 ## Main results
 
-* `TauCeti.finite_unramifiedOutsideKummerCohomology`: over a number field and for finite `S`, there
-  are finitely many classes unramified outside `S`.
+* {forward}`TauCeti.finite_unramifiedOutsideKummerCohomology`: over a number field and for finite
+  $`S`, there are finitely many classes unramified outside $`S`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.1, the proof of
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.1, the proof of
   Proposition VIII.1.6, and X.4.
 -/
 
@@ -47,10 +51,11 @@ variable {K : Type*} [Field K] [NumberField K]
     SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K)}
   {S : Set (HeightOneSpectrum (𝓞 K))} {n : ℕ}
 
-/-- **Finiteness of the Kummer classes unramified outside `S`.** Over a number field `K`, if `n` is
-invertible in `K` and `S` is a finite set of finite places, only finitely many classes of
-`H¹(G_K, μₙ)` are unramified outside `S`. This follows by enlarging `S` by the finitely many places
-dividing `n`, where the classes are the Kummer classes of the finite group `K(S, n)`. -/
+/-- *Finiteness of the Kummer classes unramified outside {lean}`S`.* Over a number field {lean}`K`,
+if {lean}`n` is invertible in {lean}`K` and {lean}`S` is a finite set of finite places, only
+finitely many classes of $`H^1(G_K, \mu_n)` are unramified outside {lean}`S`. This follows by
+enlarging {lean}`S` by the finitely many places dividing {lean}`n`, where the classes are the Kummer
+classes of the finite group $`K(S, n)`. -/
 theorem finite_unramifiedOutsideKummerCohomology (hSf : S.Finite) (hn : IsUnit (n : K)) :
     Finite (unramifiedOutsideKummerCohomology τ S n) := by
   have : NeZero n := ⟨fun h ↦ by simp [h] at hn⟩

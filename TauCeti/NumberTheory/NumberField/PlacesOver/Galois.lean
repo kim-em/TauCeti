@@ -13,46 +13,59 @@ import Mathlib.FieldTheory.Galois.IsGaloisGroup
 import Mathlib.NumberTheory.RamificationInertia.Galois
 import TauCeti.NumberTheory.NumberField.AutomorphismAction
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate absolute values over a place
 
-Let `F / K` be a Galois extension and `v` a place of `K`. The Galois group `F ≃ₐ[K] F` acts on the
-absolute values of `F` by `σ • w = w ∘ σ⁻¹` (`AbsoluteValue.instMulAction`), preserving
-those that lie over `v`. This file proves that it permutes them transitively:
+Let $`F / K` be a Galois extension and $`v` a place of $`K`. The Galois group
+$`\operatorname{Gal}(F/K)` acts on the absolute values of $`F` by
+$`\sigma \cdot w = w \circ \sigma^{-1}` ({name}`AbsoluteValue.instMulAction`), preserving those that
+lie over $`v`. This file proves that it permutes them transitively:
 
-* Above an infinite place `v` (for any Galois field extension `F / K`), any two absolute values of
-  `F` lying over `v` are infinite places of `F` with the same restriction to `K`, hence conjugate
-  under `F ≃ₐ[K] F` (`NumberField.exists_smul_eq_of_liesOver_infinitePlace`,
-  `NumberField.setOf_liesOver_infinitePlace_eq_orbit`).
-* Above a finite place `v` of a number field `K`, any two absolute values of `F` lying over `v`
-  are conjugate (`NumberField.exists_smul_eq_of_liesOver_finitePlace`,
-  `NumberField.setOf_liesOver_finitePlace_eq_orbit`), even though they are in general real powers
-  of finite places of `F` rather than finite places themselves.
-* Together these give `NumberField.exists_smul_eq_of_liesOver` and
-  `NumberField.setOf_liesOver_eq_orbit` for any base place satisfying
-  `IsInfinitePlace v ∨ IsFinitePlace v`.
-* For any extension of number fields, `NumberField.conjPair w' u` selects the place `v` of `K`
-  below an infinite or finite place `u` of `F` (`NumberField.InfinitePlace.conjPair_fst`,
-  `NumberField.FinitePlace.conjPair_fst`). If `F / K` is Galois and `w' v` lies over `v`, it also
-  chooses an automorphism carrying `w' v` to the infinite place itself
-  (`NumberField.conjPair_infinitePlace`) or to the local-degree root `W.relativeAbsValue K` of a
-  finite place `W` (`NumberField.conjPair_finitePlace`).
+* Above an infinite place $`v` (for any Galois field extension $`F / K`), any two absolute values of
+  $`F` lying over $`v` are infinite places of $`F` with the same restriction to $`K`, hence
+  conjugate under $`\operatorname{Gal}(F/K)` (the group of $`K`-algebra automorphisms of $`F`)
+  ({forward}`NumberField.exists_smul_eq_of_liesOver_infinitePlace`,
+  {forward}`NumberField.setOf_liesOver_infinitePlace_eq_orbit`).
+* Above a finite place $`v` of a number field $`K`, any two absolute values of $`F` lying over $`v`
+  are conjugate ({forward}`NumberField.exists_smul_eq_of_liesOver_finitePlace`,
+  {forward}`NumberField.setOf_liesOver_finitePlace_eq_orbit`), even though they are in general real
+  powers of finite places of $`F` rather than finite places themselves.
+* Together these give {forward}`NumberField.exists_smul_eq_of_liesOver` and
+  {forward}`NumberField.setOf_liesOver_eq_orbit` for any base place satisfying
+  that $`v` is an infinite place or a finite place.
+* For any extension of number fields, {forward}`NumberField.conjPair` applied to $`w'` and $`u`
+  selects the place $`v` of $`K` below an infinite or finite place $`u` of $`F`
+  ({forward}`NumberField.InfinitePlace.conjPair_fst`,
+  {forward}`NumberField.FinitePlace.conjPair_fst`). If $`F / K` is Galois and $`w'(v)` lies over
+  $`v`, it also chooses an automorphism carrying $`w'(v)` to the infinite place itself
+  ({forward}`NumberField.conjPair_infinitePlace`) or to the local-degree root
+  $`\operatorname{relativeAbsValue}_K(W)` of a finite place $`W`
+  ({forward}`NumberField.conjPair_finitePlace`).
 
 ## Implementation notes
 
-At a finite place `v = FinitePlace.mk 𝔭`, an absolute value `w` lying over `v` is determined by
-its prime `{y ∈ 𝓞 F | w y < 1}` (`NumberField.eq_of_liesOver_of_forall_apply_lt_one_iff`), and the
-prime of `σ • w` is the image under `σ` of the prime of `w`, reducing transitivity to
-`Ideal.exists_smul_eq_of_isGaloisGroup`. The finite-place transitivity statement along this route
-follows Ralf Stephan's `rwst/Subspace-Theorems` at `09835cb23557ae5ae0cf55a9c4ab9055f5d60338`,
-file `DiophantineApproximation/ConjugatePlaces.lean` (Apache 2.0). At an infinite place,
-`NumberField.existsUnique_infinitePlace_of_liesOver` reduces directly to Mathlib's
-`NumberField.InfinitePlace.exists_smul_eq_of_comap_eq` via `NumberField.InfinitePlace.coe_smul`.
+At a finite place $`v = \operatorname{FinitePlace.mk}(\mathfrak{p})`
+({name}`NumberField.FinitePlace.mk`), an absolute value $`w` lying over $`v` is determined by
+its prime $`\{y \in \mathcal{O}_F \mid w(y) < 1\}`
+({name}`NumberField.eq_of_liesOver_of_forall_apply_lt_one_iff`), and the prime of $`\sigma \cdot w`
+is the image under $`\sigma` of the prime of $`w`, reducing transitivity to
+{name}`Ideal.exists_smul_eq_of_isGaloisGroup`. The finite-place transitivity statement along this
+route follows Ralf Stephan's [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) at
+commit
+[09835cb23557ae5ae0cf55a9c4ab9055f5d60338](https://github.com/rwst/Subspace-Theorems/commit/09835cb23557ae5ae0cf55a9c4ab9055f5d60338),
+file
+[DiophantineApproximation/ConjugatePlaces.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/ConjugatePlaces.lean)
+(Apache 2.0). At an infinite place, {name}`NumberField.existsUnique_infinitePlace_of_liesOver`
+reduces directly to Mathlib's {name}`NumberField.InfinitePlace.exists_smul_eq_of_comap_eq` via
+{name}`NumberField.InfinitePlace.coe_smul`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   §1.3, Corollaries 1.3.2 and 1.3.5.
 -/
 
@@ -66,9 +79,9 @@ section Field
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] [IsGalois K F]
 
-/-- **Conjugate absolute values over an infinite place.** Let `F / K` be a Galois field extension
-and `v` an infinite place of `K`. Any two absolute values of `F` lying over `v` are conjugate
-under `F ≃ₐ[K] F`. -/
+/-- *Conjugate absolute values over an infinite place.* Let $`F / K` be a Galois field extension and
+{lean}`v` an infinite place of {lean}`K`. Any two absolute values of {lean}`F` lying over {lean}`v`
+are conjugate under {lean}`F ≃ₐ[K] F`. -/
 theorem exists_smul_eq_of_liesOver_infinitePlace (v : InfinitePlace K)
     (w₁ w₂ : AbsoluteValue F ℝ) [w₁.LiesOver v.val] [w₂.LiesOver v.val] :
     ∃ σ : F ≃ₐ[K] F, σ • w₁ = w₂ := by
@@ -78,8 +91,8 @@ theorem exists_smul_eq_of_liesOver_infinitePlace (v : InfinitePlace K)
     ((InfinitePlace.LiesOver.comap_eq u₁ v).trans (InfinitePlace.LiesOver.comap_eq u₂ v).symm)
   exact ⟨σ, (InfinitePlace.coe_smul σ u₁).symm⟩
 
-/-- Let `F / K` be a Galois field extension and `v` an infinite place of `K`. The absolute values
-of `F` lying over `v` form a single orbit of `F ≃ₐ[K] F`. -/
+/-- Let $`F / K` be a Galois field extension and {lean}`v` an infinite place of {lean}`K`. The
+absolute values of {lean}`F` lying over {lean}`v` form a single orbit of {lean}`F ≃ₐ[K] F`. -/
 theorem setOf_liesOver_infinitePlace_eq_orbit (v : InfinitePlace K)
     (w : AbsoluteValue F ℝ) [w.LiesOver v.val] :
     {w' : AbsoluteValue F ℝ | w'.LiesOver v.val} = MulAction.orbit (F ≃ₐ[K] F) w := by
@@ -95,9 +108,9 @@ section NumberField
 
 variable {K F : Type*} [Field K] [Field F] [NumberField K] [NumberField F] [Algebra K F]
 
-/-- **Conjugate absolute values over a finite place.** Let `F / K` be a Galois extension of number
-fields and `v` a finite place of `K`. Any two absolute values of `F` lying over `v` are conjugate
-under `F ≃ₐ[K] F`. -/
+/-- *Conjugate absolute values over a finite place.* Let $`F / K` be a Galois extension of number
+fields and {lean}`v` a finite place of {lean}`K`. Any two absolute values of {lean}`F` lying over
+{lean}`v` are conjugate under {lean}`F ≃ₐ[K] F`. -/
 theorem exists_smul_eq_of_liesOver_finitePlace [IsGalois K F] (v : FinitePlace K)
     (w₁ w₂ : AbsoluteValue F ℝ) [w₁.LiesOver v.val] [w₂.LiesOver v.val] :
     ∃ σ : F ≃ₐ[K] F, σ • w₁ = w₂ := by
@@ -113,8 +126,8 @@ theorem exists_smul_eq_of_liesOver_finitePlace [IsGalois K F] (v : FinitePlace K
   simp only [AbsoluteValue.smul_apply, AlgEquiv.smul_def, AlgEquiv.aut_inv,
     algebraMap_smul_eq_apply]
 
-/-- Let `F / K` be a Galois extension of number fields and `v` a finite place of `K`. The absolute
-values of `F` lying over `v` form a single orbit of `F ≃ₐ[K] F`. -/
+/-- Let $`F / K` be a Galois extension of number fields and {lean}`v` a finite place of {lean}`K`.
+The absolute values of {lean}`F` lying over {lean}`v` form a single orbit of {lean}`F ≃ₐ[K] F`. -/
 theorem setOf_liesOver_finitePlace_eq_orbit [IsGalois K F] (v : FinitePlace K)
     (w : AbsoluteValue F ℝ) [w.LiesOver v.val] :
     {w' : AbsoluteValue F ℝ | w'.LiesOver v.val} = MulAction.orbit (F ≃ₐ[K] F) w := by
@@ -124,9 +137,9 @@ theorem setOf_liesOver_finitePlace_eq_orbit [IsGalois K F] (v : FinitePlace K)
   rintro ⟨σ, rfl⟩
   infer_instance
 
-/-- **Conjugate absolute values over a place.** In a Galois extension `F / K` of number fields, any
-two absolute values of `F` lying over the same infinite or finite place of `K` are conjugate under
-`F ≃ₐ[K] F`. -/
+/-- *Conjugate absolute values over a place.* In a Galois extension $`F / K` of number fields, any
+two absolute values of {lean}`F` lying over the same infinite or finite place of {lean}`K` are
+conjugate under {lean}`F ≃ₐ[K] F`. -/
 theorem exists_smul_eq_of_liesOver [IsGalois K F] {v : AbsoluteValue K ℝ}
     (hv : IsInfinitePlace v ∨ IsFinitePlace v)
     (w₁ w₂ : AbsoluteValue F ℝ) [w₁.LiesOver v] [w₂.LiesOver v] :
@@ -137,8 +150,8 @@ theorem exists_smul_eq_of_liesOver [IsGalois K F] {v : AbsoluteValue K ℝ}
   · obtain ⟨v', rfl⟩ := (isFinitePlace_iff v).mp hfin
     exact exists_smul_eq_of_liesOver_finitePlace v' w₁ w₂
 
-/-- In a Galois extension `F / K` of number fields, the absolute values of `F` lying over a given
-infinite or finite place of `K` form a single orbit of `F ≃ₐ[K] F`. -/
+/-- In a Galois extension $`F / K` of number fields, the absolute values of {lean}`F` lying over a
+given infinite or finite place of {lean}`K` form a single orbit of {lean}`F ≃ₐ[K] F`. -/
 theorem setOf_liesOver_eq_orbit [IsGalois K F] {v : AbsoluteValue K ℝ}
     (hv : IsInfinitePlace v ∨ IsFinitePlace v)
     (w : AbsoluteValue F ℝ) [w.LiesOver v] :
@@ -154,11 +167,12 @@ theorem setOf_liesOver_eq_orbit [IsGalois K F] {v : AbsoluteValue K ℝ}
 section conjPair
 
 open Classical in
-/-- At an infinite or finite place `u` of `F`, the first component is the place `v` of `K` below
-it. The second component is an automorphism of `F / K` carrying `w' v` to the absolute value
-that `u` induces over `v`, when one exists. The target is `u` itself at an infinite place and
-its local-degree root at a finite place. The second component defaults to the identity, and
-the first component at an absolute value outside the two kinds of places is `u.under K`. -/
+/-- At an infinite or finite place {lean}`u` of {lean}`F`, the first component is the place $`v` of
+{lean}`K` below it. The second component is an automorphism of $`F / K` carrying $`w'(v)` to the
+absolute value that {lean}`u` induces over $`v`, when one exists. The target is {lean}`u` itself at
+an infinite place and its local-degree root at a finite place. The second component defaults to the
+identity, and the first component at an absolute value outside the two kinds of places is
+{lean}`u.under K`. -/
 noncomputable def conjPair (w' : AbsoluteValue K ℝ → AbsoluteValue F ℝ) (u : AbsoluteValue F ℝ) :
     AbsoluteValue K ℝ × (F ≃ₐ[K] F) :=
   if h : ∃ p : AbsoluteValue K ℝ × (F ≃ₐ[K] F),
@@ -172,7 +186,7 @@ noncomputable def conjPair (w' : AbsoluteValue K ℝ → AbsoluteValue F ℝ) (u
 
 variable {w' : AbsoluteValue K ℝ → AbsoluteValue F ℝ}
 
-/-- The defining property of `conjPair` at an absolute value for which some pair exists. -/
+/-- The defining property of {name}`conjPair` at an absolute value for which some pair exists. -/
 private theorem conjPair_spec {u : AbsoluteValue F ℝ}
     (h : ∃ p : AbsoluteValue K ℝ × (F ≃ₐ[K] F),
       (∃ (W : InfinitePlace F) (v : InfinitePlace K), W.val = u ∧ v.val = p.1 ∧ W.LiesOver v ∧
@@ -187,7 +201,8 @@ private theorem conjPair_spec {u : AbsoluteValue F ℝ}
   split_ifs
   exact h.choose_spec
 
-/-- At an infinite place `W` above `v`, the first component of `conjPair` is `v`. -/
+/-- At an infinite place {lean}`W` above {lean}`v`, the first component of {name}`conjPair` is
+{lean}`v`. -/
 theorem InfinitePlace.conjPair_fst (W : InfinitePlace F) (v : InfinitePlace K) [W.LiesOver v] :
     (conjPair w' W.val).1 = v.val := by
   unfold conjPair
@@ -205,7 +220,8 @@ theorem InfinitePlace.conjPair_fst (W : InfinitePlace F) (v : InfinitePlace K) [
       exact (FinitePlace.val_ne_infinitePlace_val hfin.choose W hfin.choose_spec).elim
     · exact AbsoluteValue.LiesOver.under_eq W.val v.val
 
-/-- At a finite place `W` above `v`, the first component of `conjPair` is `v`. -/
+/-- At a finite place {lean}`W` above {lean}`v`, the first component of {name}`conjPair` is
+{lean}`v`. -/
 theorem FinitePlace.conjPair_fst (W : FinitePlace F) (v : FinitePlace K) [W.LiesOver v] :
     (conjPair w' W.val).1 = v.val := by
   unfold conjPair
@@ -219,8 +235,9 @@ theorem FinitePlace.conjPair_fst (W : FinitePlace F) (v : FinitePlace K) [W.Lies
     rw [dite_eq_left hfin, Subtype.ext hfin.choose_spec,
       FinitePlace.eq_of_liesOver (w := W) (v₁ := W.under K) (v₂ := v)]
 
-/-- At an infinite place `W` of `F` above `v`, with `w' v` lying over `v`, the place of `K` chosen
-by `conjPair` is `v`, and its automorphism carries `w' v` to `W`. -/
+/-- At an infinite place {lean}`W` of {lean}`F` above {lean}`v`, with $`w'(v)` lying over {lean}`v`,
+the place of {lean}`K` chosen by {name}`conjPair` is {lean}`v`, and its automorphism carries
+$`w'(v)` to {lean}`W`. -/
 theorem conjPair_infinitePlace [IsGalois K F] (W : InfinitePlace F) (v : InfinitePlace K)
     [W.LiesOver v] (hw : (w' v.val).LiesOver v.val) :
     (conjPair w' W.val).1 = v.val ∧ (conjPair w' W.val).2 • w' v.val = W.val := by
@@ -232,8 +249,9 @@ theorem conjPair_infinitePlace [IsGalois K F] (W : InfinitePlace F) (v : Infinit
   · simpa only [hW, hv.trans hbase] using hσ₀
   · exact absurd hW (FinitePlace.val_ne_infinitePlace_val W₀ W)
 
-/-- At a finite place `W` of `F` above `v`, with `w' v` lying over `v`, the place of `K` chosen by
-`conjPair` is `v`, and its automorphism carries `w' v` to the local-degree root of `W`. -/
+/-- At a finite place {lean}`W` of {lean}`F` above {lean}`v`, with $`w'(v)` lying over {lean}`v`,
+the place of {lean}`K` chosen by {name}`conjPair` is {lean}`v`, and its automorphism carries
+$`w'(v)` to the local-degree root of {lean}`W`. -/
 theorem conjPair_finitePlace [IsGalois K F] (W : FinitePlace F) (v : FinitePlace K) [W.LiesOver v]
     (hw : (w' v.val).LiesOver v.val) :
     (conjPair w' W.val).1 = v.val ∧ (conjPair w' W.val).2 • w' v.val = W.relativeAbsValue K := by

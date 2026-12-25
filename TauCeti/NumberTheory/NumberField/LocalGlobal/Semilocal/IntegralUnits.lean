@@ -9,23 +9,25 @@ public import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.GaloisActio
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.GaloisAction
 import Mathlib.Tactic.DSimpPercent
 
+set_option doc.verso true
+
 /-!
 # Coinduction of semi-local integral units
 
-For a finite Galois extension `L/K` and a finite place `v` of `K`, the subgroup of
-`(K_v ⊗[K] L)ˣ` integral and invertible in every component is coinduced from `𝒪[L_w]ˣ`
-for any place `w` above `v`. The decomposition group acts on that component through its
-canonical action on `L_w`.
+For a finite Galois extension $`L/K` and a finite place $`v` of $`K`, the subgroup of
+$`(K_v \otimes_{K} L)^x` integral and invertible in every component is coinduced from
+$`\mathcal{O}[L_w]^x` for any place $`w` above $`v`. The decomposition group acts on that component
+through its canonical action on $`L_w`.
 
 The subgroup is defined using the depth-zero unit filtrations in the actual completions.
-Its coinduction isomorphism is the restriction of `TauCeti.semilocalUnitsCoindIso`.
+Its coinduction isomorphism is the restriction of {name}`TauCeti.semilocalUnitsCoindIso`.
 This comparison lets Shapiro's lemma compute the integral factors outside a finite set
-of places in the cohomology of ideles, rather than replacing those factors by `L_wˣ`.
+of places in the cohomology of ideles, rather than replacing those factors by $`L_w^x`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §2.
+* J. S. Milne, _Class Field Theory_, Chapter VII, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §2.
 -/
 
 public noncomputable section
@@ -40,8 +42,8 @@ universe u
 
 variable {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
-/-- The units of `K_v ⊗[K] L` whose components belong to the integer-unit groups
-of every completion above `v`. -/
+/-- The units of $`K_v \otimes_{K} L` whose components belong to the integer-unit groups
+of every completion above {lean}`v`. -/
 def semilocalIntegralUnits (L : Type u) [Field L] [NumberField L] [Algebra K L]
     (v : HeightOneSpectrum (𝓞 K)) : Subgroup (v.adicCompletion K ⊗[K] L)ˣ :=
   ⨅ w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal},
@@ -123,7 +125,7 @@ theorem semilocalIntegralUnitsIncl_apply (v : HeightOneSpectrum (𝓞 K))
 variable (v : HeightOneSpectrum (𝓞 K)) (w : HeightOneSpectrum (𝓞 L))
   [w.asIdeal.LiesOver v.asIdeal]
 
-/-- The integer-unit group of `L_w`, with the action of its decomposition group. -/
+/-- The integer-unit group of $`L_w`, with the action of its decomposition group. -/
 abbrev decompositionIntegralUnitsRep : Rep ℤ (MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal) :=
   Rep.res (decompositionHom v w)
     (Rep.ofMulDistribMulAction (w.adicCompletion L ≃ₐ[v.adicCompletion K] w.adicCompletion L)
@@ -156,15 +158,15 @@ private def integralUnitsComponent :
     (d : L ≃ₐ[K] L) (MulAction.mem_stabilizer_iff.mp d.property).symm _).trans
       (DFunLike.congr_fun (decompositionHom_apply d) _).symm
 
-/-- The coinduction map sends an integral semi-local unit `y` to the function
-`g ↦ ((id ⊗ g)y)_w`, now valued in the integer-unit group of `L_w`. -/
+/-- The coinduction map sends an integral semi-local unit $`y` to the function
+$`g \mapsto ((id \otimes g)y)_w`, now valued in the integer-unit group of $`L_w`. -/
 def semilocalIntegralUnitsToCoind :
     semilocalIntegralUnitsRep L v ⟶
       Rep.coind (MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal).subtype
         (decompositionIntegralUnitsRep v w) :=
   Rep.resCoindToHom _ _ _ (integralUnitsComponent v w)
 
-/-- The coinduction map evaluated at an automorphism is its component at `w`. -/
+/-- The coinduction map evaluated at an automorphism is its component at {lean}`w`. -/
 theorem semilocalIntegralUnitsToCoind_apply (y : semilocalIntegralUnits L v)
     (g : L ≃ₐ[K] L) :
     (((((semilocalIntegralUnitsToCoind v w).hom (Additive.ofMul y)).val g).toMul.val :
@@ -268,7 +270,7 @@ private theorem semilocalIntegralUnitsToCoind_bijective [IsGalois K L] :
     refine ⟨Additive.ofMul ⟨u, hint⟩, integralUnitsCoindIncl_injective v w ?_⟩
     exact (integralUnitsToCoind_incl v w ⟨u, hint⟩).trans hy
 
-/-- **Semi-local integral units are coinduced from local integral units.** For a Galois
+/-- *Semi-local integral units are coinduced from local integral units.* For a Galois
 extension, projection to one completion identifies the representation on all integral
 semi-local units with coinduction from the decomposition group of that completion. -/
 def semilocalIntegralUnitsCoindIso [IsGalois K L] :
@@ -278,7 +280,7 @@ def semilocalIntegralUnitsCoindIso [IsGalois K L] :
   Rep.mkIso ((semilocalIntegralUnitsToCoind v w).hom.ofBijective
     (semilocalIntegralUnitsToCoind_bijective v w))
 
-/-- The coinduction isomorphism is the map obtained by projection to `w`. -/
+/-- The coinduction isomorphism is the map obtained by projection to {lean}`w`. -/
 @[simp]
 theorem semilocalIntegralUnitsCoindIso_hom [IsGalois K L] :
     (semilocalIntegralUnitsCoindIso v w).hom = semilocalIntegralUnitsToCoind v w :=

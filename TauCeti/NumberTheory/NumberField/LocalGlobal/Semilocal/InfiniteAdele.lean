@@ -9,53 +9,63 @@ public import TauCeti.Algebra.TensorProduct.BaseChange
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.InfiniteBaseChange
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.GaloisAction
 public import TauCeti.NumberTheory.NumberField.Global.Places.Semilocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-local component of an infinite adele
 
-Let `L/K` be an extension of number fields and `v` an infinite place of `K`. An infinite adele
-`a` of `L` has a component `a_w ∈ L_w` at each of the places `w` of `L` above `v`. Read through
-the semi-local decomposition `K_v ⊗[K] L ≃ ∏_{w ∣ v} L_w`
-(`TauCeti.GlobalNumberFields.infiniteSemilocalEquiv`), this family is an element of the scalar
-extension `K_v ⊗[K] L`, and
+Let $`L/K` be an extension of number fields and $`v` an infinite place of $`K`. An infinite adele
+$`a` of $`L` has a component $`a_w \in L_w` at each of the places $`w` of $`L` above $`v`. Read
+through the semi-local decomposition $`K_v \otimes_{K} L \simeq \prod_{w \mid v} L_w`
+({name}`TauCeti.GlobalNumberFields.infiniteSemilocalEquiv`), this family is an element of the scalar
+extension $`K_v \otimes_{K} L`, and
 
-```text
+```
 infiniteAdeleSemilocalHom L v : L_∞ → K_v ⊗[K] L
 ```
 
-is a ring homomorphism. It sends a diagonal field element `x ∈ L` to `1 ⊗ x`, and it is natural:
-it carries the extension map of infinite adeles along a tower `L ⊆ M` to `id ⊗ (L → M)`, and the
-transport of infinite adeles along a `K`-isomorphism `e` to `id ⊗ e`. This is the archimedean
-counterpart of `TauCeti.finiteAdeleSemilocalHom`: it is how the components above `v` of adeles
-are mapped into extensions of `K_v`, for instance into a separable closure of `K_v`.
+is a ring homomorphism. It sends a diagonal field element $`x \in L` to $`1 \otimes x`, and it is
+natural: it carries the extension map of infinite adeles along a tower $`L \subseteq M` to
+$`id \otimes (L \to M)`, and the transport of infinite adeles along a $`K`-isomorphism $`e` to
+$`id \otimes e`. This is the archimedean counterpart of
+{name (scope := "TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.FiniteAdele")}`TauCeti.finiteAdeleSemilocalHom`:
+it is how the components above $`v` of adeles are mapped into extensions of $`K_v`, for instance
+into a separable closure of $`K_v`.
 
-Taken over all infinite places `v` of `K` at once, these components identify the infinite adeles
-of `L` with `∏_v K_v ⊗[K] L` (`infiniteAdeleSemilocalEquiv`), and the Galois action of
-`σ ∈ Aut(L/K)` on infinite adeles becomes `id ⊗ σ` on every factor. This is the decomposition of
-the infinite ideles `L_∞ˣ` into the semi-local units `(K_v ⊗[K] L)ˣ`.
+Taken over all infinite places $`v` of $`K` at once, these components identify the infinite adeles
+of $`L` with $`\prod_v K_v \otimes_{K} L`
+({forward (full := TauCeti.GlobalNumberFields.infiniteAdeleSemilocalEquiv)}`infiniteAdeleSemilocalEquiv`),
+and the Galois action of $`\sigma \in \operatorname{Aut}(L/K)` on infinite adeles becomes
+$`id \otimes \sigma` on every factor. This is the decomposition of the infinite ideles
+$`L_{\infty}^x` into the semi-local units $`(K_v \otimes_{K} L)^x`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.infiniteAdeleSemilocalHom L v`: the components above `v` of an
-  infinite adele of `L`, as an element of `K_v ⊗[K] L`.
-* `TauCeti.GlobalNumberFields.infiniteAdeleSemilocalEquiv K L`: the ring isomorphism
-  `L_∞ ≃ ∏_v K_v ⊗[K] L` given by the semi-local components above every infinite place of `K`.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleSemilocalHom` applied to $`L` and $`v`: the
+  components above $`v` of an infinite adele of $`L`, as an element of $`K_v \otimes_{K} L`.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleSemilocalEquiv` applied to $`K` and $`L`: the
+  ring isomorphism $`L_{\infty} \simeq \prod_v K_v \otimes_{K} L` given by the semi-local components
+  above every infinite place of $`K`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.infiniteSemilocalEquiv_infiniteAdeleSemilocalHom`: under the
-  semi-local decomposition it is the family of components above `v`.
-* `TauCeti.GlobalNumberFields.infiniteAdeleSemilocalHom_algebraMap`: it sends `x ∈ L` to `1 ⊗ x`.
-* `TauCeti.GlobalNumberFields.infiniteAdeleSemilocalHom_infiniteAdeleExtension`: naturality along
-  a tower `L ⊆ M`.
-* `TauCeti.GlobalNumberFields.infiniteAdeleSemilocalHom_infiniteAdeleEquiv`: naturality under
-  `K`-isomorphisms.
-* `TauCeti.GlobalNumberFields.infiniteAdeleSemilocalEquiv_infiniteAdeleGaloisAction`: under
-  `infiniteAdeleSemilocalEquiv`, the Galois action is `id ⊗ σ` on each factor.
+* {forward}`TauCeti.GlobalNumberFields.infiniteSemilocalEquiv_infiniteAdeleSemilocalHom`: under the
+  semi-local decomposition it is the family of components above $`v`.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleSemilocalHom_algebraMap`: it sends $`x \in L` to
+  $`1 \otimes x`.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleSemilocalHom_infiniteAdeleExtension`: naturality
+  along a tower $`L \subseteq M`.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleSemilocalHom_infiniteAdeleEquiv`: naturality
+  under $`K`-isomorphisms.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleSemilocalEquiv_infiniteAdeleGaloisAction`: under
+  {forward (full := TauCeti.GlobalNumberFields.infiniteAdeleSemilocalEquiv)}`infiniteAdeleSemilocalEquiv`,
+  the Galois action is $`id \otimes \sigma` on each factor.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter II, Proposition (8.3), and
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter II, Proposition (8.3), and
   Chapter VI, §2.
 -/
 
@@ -71,9 +81,10 @@ namespace TauCeti.GlobalNumberFields
 variable {K : Type*} [Field K] [NumberField K] (L : Type*) [Field L] [NumberField L] [Algebra K L]
   (v : InfinitePlace K)
 
-/-- **The semi-local component of an infinite adele.** The components `a_w` of an infinite adele
-`a` of `L` at the places `w` of `L` above the infinite place `v` of `K`, read in `K_v ⊗[K] L`
-through the semi-local decomposition `K_v ⊗[K] L ≃ ∏_{w ∣ v} L_w`. -/
+/-- *The semi-local component of an infinite adele.* The components $`a_w` of an infinite adele $`a`
+of {lean}`L` at the places $`w` of {lean}`L` above the infinite place {lean}`v` of {lean}`K`, read
+in $`K_v \otimes_{K} L` through the semi-local decomposition
+$`K_v \otimes_{K} L \simeq \prod_{w \mid v} L_w`. -/
 def infiniteAdeleSemilocalHom : InfiniteAdeleRing L →+* v.Completion ⊗[K] L :=
   (infiniteSemilocalEquiv L v).symm.toRingHom.comp
     (RingHom.pi fun w : {w : InfinitePlace L // w.LiesOver v} ↦ Pi.evalRingHom _ w.val)
@@ -81,21 +92,21 @@ def infiniteAdeleSemilocalHom : InfiniteAdeleRing L →+* v.Completion ⊗[K] L 
 variable {L v}
 
 /-- The semi-local component of an infinite adele is the inverse semi-local decomposition of its
-family of components at the places above `v`. -/
+family of components at the places above {lean}`v`. -/
 theorem infiniteAdeleSemilocalHom_apply (a : InfiniteAdeleRing L) :
     infiniteAdeleSemilocalHom L v a =
       (infiniteSemilocalEquiv L v).symm fun w : {w : InfinitePlace L // w.LiesOver v} ↦ a w.val :=
   (rfl)
 
 /-- Under the semi-local decomposition, the semi-local component of an infinite adele is its
-family of components at the places above `v`. -/
+family of components at the places above {lean}`v`. -/
 @[simp]
 theorem infiniteSemilocalEquiv_infiniteAdeleSemilocalHom (a : InfiniteAdeleRing L) :
     infiniteSemilocalEquiv L v (infiniteAdeleSemilocalHom L v a) =
       fun w : {w : InfinitePlace L // w.LiesOver v} ↦ a w.val := by
   rw [infiniteAdeleSemilocalHom_apply, AlgEquiv.apply_symm_apply]
 
-/-- The semi-local component of a diagonal field element `x` is `1 ⊗ x`. -/
+/-- The semi-local component of a diagonal field element {lean}`x` is $`1 \otimes x`. -/
 @[simp]
 theorem infiniteAdeleSemilocalHom_algebraMap (x : L) :
     infiniteAdeleSemilocalHom L v (algebraMap L _ x) = 1 ⊗ₜ[K] x := by
@@ -108,24 +119,24 @@ theorem infiniteAdeleSemilocalHom_algebraMap (x : L) :
 /-! ### The product over all infinite places -/
 
 variable (K L) in
-/-- **The infinite adeles are the product of the semi-local algebras.** Grouping the infinite
-places of `L` by the infinite place of `K` below them (`infiniteAdelePiLiesOverEquiv`), the
-semi-local components identify the infinite adeles of `L` with `∏_v K_v ⊗[K] L`, the product
-over the infinite places `v` of `K`. -/
+/-- *The infinite adeles are the product of the semi-local algebras.* Grouping the infinite places
+of {lean}`L` by the infinite place of {lean}`K` below them ({name}`infiniteAdelePiLiesOverEquiv`),
+the semi-local components identify the infinite adeles of {lean}`L` with
+$`\prod_v K_v \otimes_{K} L`, the product over the infinite places $`v` of {lean}`K`. -/
 def infiniteAdeleSemilocalEquiv :
     InfiniteAdeleRing L ≃+* ∀ v : InfinitePlace K, v.Completion ⊗[K] L :=
   (infiniteAdelePiLiesOverEquiv K L).trans
     (RingEquiv.piCongrRight fun v ↦ (infiniteSemilocalEquiv L v).symm.toRingEquiv)
 
-/-- The component at `v` of `infiniteAdeleSemilocalEquiv` is the semi-local component above
-`v`. -/
+/-- The component at {lean}`v` of {name}`infiniteAdeleSemilocalEquiv` is the semi-local component
+above {lean}`v`. -/
 @[simp]
 theorem infiniteAdeleSemilocalEquiv_apply (a : InfiniteAdeleRing L) (v : InfinitePlace K) :
     infiniteAdeleSemilocalEquiv K L a v = infiniteAdeleSemilocalHom L v a := by
   simp [infiniteAdeleSemilocalEquiv, infiniteAdeleSemilocalHom_apply, funext_iff]
 
-/-- The inverse of `infiniteAdeleSemilocalEquiv` reads the component at a place `w` of `L` off the
-semi-local factor at the place below `w`. -/
+/-- The inverse of {name}`infiniteAdeleSemilocalEquiv` reads the component at a place {lean}`w` of
+{lean}`L` off the semi-local factor at the place below {lean}`w`. -/
 @[simp]
 theorem infiniteAdeleSemilocalEquiv_symm_apply (y : ∀ v : InfinitePlace K, v.Completion ⊗[K] L)
     (w : InfinitePlace L) :
@@ -139,9 +150,9 @@ section Naturality
 
 variable {M : Type*} [Field M] [NumberField M] [Algebra K M]
 
-/-- A `K_v`-linear map `K_v ⊗[K] L → K_v ⊗[K] M` applied to semi-local components is continuous
-on the infinite adeles of `L`, after the semi-local decomposition of `K_v ⊗[K] M`: both tensor
-products are finite-dimensional over `K_v`. -/
+/-- A $`K_v`-linear map $`K_v \otimes_{K} L \to K_v \otimes_{K} M` applied to semi-local components
+is continuous on the infinite adeles of {lean}`L`, after the semi-local decomposition of
+$`K_v \otimes_{K} M`: both tensor products are finite-dimensional over $`K_v`. -/
 private theorem continuous_infiniteSemilocalEquiv_linearMap_infiniteAdeleSemilocalHom
     (φ : v.Completion ⊗[K] L →ₗ[v.Completion] v.Completion ⊗[K] M) :
     Continuous fun a : InfiniteAdeleRing L ↦
@@ -162,8 +173,9 @@ private theorem continuous_infiniteSemilocalEquiv_linearMap_infiniteAdeleSemiloc
     infiniteAdeleSemilocalHom_apply]
 
 omit [Algebra K L] in
-/-- Two ring homomorphisms from the infinite adeles of `L` to `K_v ⊗[K] M` agree once they agree
-on `L` and are continuous after the semi-local decomposition, because `L` is dense in `L_∞`. -/
+/-- Two ring homomorphisms from the infinite adeles of {lean}`L` to $`K_v \otimes_{K} M` agree once
+they agree on {lean}`L` and are continuous after the semi-local decomposition, because {lean}`L` is
+dense in $`L_{\infty}`. -/
 private theorem infiniteAdeleSemilocal_ringHom_ext
     {f g : InfiniteAdeleRing L →+* v.Completion ⊗[K] M}
     (hf : Continuous fun a ↦ infiniteSemilocalEquiv M v (f a))
@@ -174,9 +186,9 @@ private theorem infiniteAdeleSemilocal_ringHom_ext
       (funext fun x ↦ congrArg (infiniteSemilocalEquiv M v) (h x))) a
 
 variable (v) in
-/-- **Naturality under isomorphisms**: transporting an infinite adele of `L` along a `K`-algebra
-isomorphism `e : L ≃ M`, for instance a `K`-automorphism of `L`, applies `id ⊗ e` to its
-semi-local component. -/
+/-- *Naturality under isomorphisms*: transporting an infinite adele of {lean}`L` along a
+{lean}`K`-algebra isomorphism $`e : L \simeq M`, for instance a {lean}`K`-automorphism of {lean}`L`,
+applies $`id \otimes e` to its semi-local component. -/
 theorem infiniteAdeleSemilocalHom_infiniteAdeleEquiv (e : L ≃ₐ[K] M) (a : InfiniteAdeleRing L) :
     infiniteAdeleSemilocalHom M v (infiniteAdeleEquiv L M e.toRingEquiv a) =
       Algebra.TensorProduct.map (AlgHom.id v.Completion v.Completion) (e : L →ₐ[K] M)
@@ -202,8 +214,9 @@ theorem infiniteAdeleSemilocalHom_infiniteAdeleEquiv (e : L ≃ₐ[K] M) (a : In
 variable [Algebra L M] [IsScalarTower K L M]
 
 variable (v) in
-/-- **Naturality along a tower `L ⊆ M`**: the semi-local component of the extension to `M` of an
-infinite adele of `L` is the image of its semi-local component under `id ⊗ (L → M)`. -/
+/-- *Naturality along a tower $`L \subseteq M`*: the semi-local component of the extension to
+{lean}`M` of an infinite adele of {lean}`L` is the image of its semi-local component under
+$`id \otimes (L \to M)`. -/
 theorem infiniteAdeleSemilocalHom_infiniteAdeleExtension (a : InfiniteAdeleRing L) :
     infiniteAdeleSemilocalHom M v (infiniteAdeleExtension L M a) =
       Algebra.TensorProduct.map (AlgHom.id v.Completion v.Completion)
@@ -227,9 +240,9 @@ theorem infiniteAdeleSemilocalHom_infiniteAdeleExtension (a : InfiniteAdeleRing 
 
 end Naturality
 
-/-- **The Galois action on the semi-local decomposition.** Under `infiniteAdeleSemilocalEquiv`,
-the Galois action of `σ ∈ Aut(L/K)` on infinite adeles applies the base change `id ⊗ σ` to each
-semi-local factor `K_v ⊗[K] L`. -/
+/-- *The Galois action on the semi-local decomposition.* Under {name}`infiniteAdeleSemilocalEquiv`,
+the Galois action of $`\sigma \in \operatorname{Aut}(L/K)` on infinite adeles applies the base
+change $`id \otimes \sigma` to each semi-local factor $`K_v \otimes_{K} L`. -/
 theorem infiniteAdeleSemilocalEquiv_infiniteAdeleGaloisAction (σ : L ≃ₐ[K] L)
     (a : InfiniteAdeleRing L) (v : InfinitePlace K) :
     infiniteAdeleSemilocalEquiv K L (infiniteAdeleGaloisAction K L σ a) v =

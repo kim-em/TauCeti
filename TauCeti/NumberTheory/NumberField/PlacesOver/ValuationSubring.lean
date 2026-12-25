@@ -17,69 +17,80 @@ import TauCeti.NumberTheory.NumberField.PlacesOver.Place
 import TauCeti.RingTheory.Valuation.CharZero
 import TauCeti.RingTheory.Valuation.InfiniteGalois
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite places of algebraic extensions of `ℚ` as valuation subrings
+# Finite places of algebraic extensions of $`\mathbb{Q}` as valuation subrings
 
-Let `L` be a field algebraic over `ℚ`. A finite place `w` of `L` (an `AbsoluteValue.Place L` with
-`IsNonarchimedean w.val`) has the valuation subring `A_w = {x | w x ≤ 1}`
-(`AbsoluteValue.valuationSubring`). This file proves that `w ↦ A_w` is a bijection from the finite
-places of `L` onto the valuation subrings of `L` other than `L`
-(`AbsoluteValue.Place.finitePlaceEquivValuationSubring`), and deduces the existence and the
-conjugacy of the places above a given place.
+Let $`L` be a field algebraic over $`\mathbb{Q}`. A finite place $`w` of $`L` (an
+{name}`AbsoluteValue.Place` of $`L` with $`w` nonarchimedean ({name}`IsNonarchimedean`)) has the
+valuation subring $`A_w = \{x \mid w(x) \le 1\}` ({name}`AbsoluteValue.valuationSubring`). This file
+proves that $`w \mapsto A_w` is a bijection from the finite places of $`L` onto the valuation
+subrings of $`L` other than $`L` ({forward}`AbsoluteValue.Place.finitePlaceEquivValuationSubring`),
+and deduces the existence and the conjugacy of the places above a given place.
 
-* **Injectivity** holds for any field of characteristic zero: equal valuation subrings make the
-  places equivalent (`AbsoluteValue.isEquiv_iff_valuationSubring`), and equivalent places are equal
-  (`AbsoluteValue.Place.eq_of_isEquiv`).
-* **Surjectivity.** A valuation subring `A ≠ L` meets `ℤ` in a nonzero prime `pℤ`: if every nonzero
-  integer were a unit of `A`, then `A` would contain `ℚ` and every element of `L`, since a nonzero
-  integer multiple of an algebraic element is integral over `ℤ`
-  (`ValuationSubring.exists_prime_natCast_mem_nonunits`). Embed `L` into `ℚ^alg` over `ℚ`
-  and extend `A` to a valuation subring `A'` of `ℚ^alg` (`ValuationSubring.exists_comap_eq`). The
-  norm of `PadicAlgCl p` pulled back along a `ℚ`-embedding of `ℚ^alg` is a place `w₀` above `p`
-  (`AbsoluteValue.Place.exists_under_eq_padic`). Both `A'` and `A_{w₀}` meet `ℚ` in the
-  localization of `ℤ` at `p` (`ValuationSubring.comap_algebraMap_rat_eq_of_natCast_mem_nonunits`),
-  so they are conjugate under `Gal(ℚ^alg/ℚ)`
-  (`ValuationSubring.exists_algEquiv_smul_eq_of_comap_eq_of_isGalois`); so `A'` is the valuation
-  subring of a conjugate of `w₀`, and `A` that of its restriction to `L`.
-* **Places above a place.** For fields `K ⊆ L` with `L` algebraic over `ℚ`, every place of `K` is
-  the restriction of a place of `L` (`AbsoluteValue.Place.exists_under_eq`): over a finite place
-  extend its valuation subring to `L`, over an infinite place use Tau Ceti's
-  `NumberField.nonempty_setOf_liesOver_infinitePlace`. For `L / K` Galois, possibly infinite,
-  `L ≃ₐ[K] L` is transitive on the places of `L` with a given restriction to `K`
-  (`AbsoluteValue.Place.exists_smul_eq_of_under_eq`), with no algebraicity hypothesis over `ℚ`:
-  over a finite place through the conjugacy of the valuation subrings, over an infinite place by
-  Tau Ceti's `NumberField.exists_smul_eq_of_liesOver_infinitePlace`. The same holds for a group
-  acting on `L` that maps onto `L ≃ₐ[K] L`
-  (`AbsoluteValue.Place.exists_smul_eq_of_under_eq_of_surjective`); Mathlib's `IsGaloisGroup` is
-  not enough when `L / K` is infinite, since a countable dense subgroup of `Gal(ℚ^alg/ℚ)` has
-  countable orbits, while `ℚ^alg` has uncountably many places above each place of `ℚ`.
+* *Injectivity* holds for any field of characteristic zero: equal valuation subrings make the places
+  equivalent ({name}`AbsoluteValue.isEquiv_iff_valuationSubring`), and equivalent places are equal
+  ({name}`AbsoluteValue.Place.eq_of_isEquiv`).
+* *Surjectivity.* A valuation subring $`A \ne L` meets $`\mathbb{Z}` in a nonzero prime
+  $`p\mathbb{Z}`: if every nonzero integer were a unit of $`A`, then $`A` would contain
+  $`\mathbb{Q}` and every element of $`L`, since a nonzero integer multiple of an algebraic element
+  is integral over $`\mathbb{Z}` ({name}`ValuationSubring.exists_prime_natCast_mem_nonunits`). Embed
+  $`L` into $`\mathbb{Q}^{\mathrm{alg}}` over $`\mathbb{Q}` and extend $`A` to a valuation subring
+  $`A'` of $`\mathbb{Q}^{\mathrm{alg}}` ({name}`ValuationSubring.exists_comap_eq`). The norm of
+  {name}`PadicAlgCl` at $`p` pulled back along a $`\mathbb{Q}`-embedding of
+  $`\mathbb{Q}^{\mathrm{alg}}` is a place $`w_0` above $`p`
+  ({forward}`AbsoluteValue.Place.exists_under_eq_padic`). Both $`A'` and $`A_{w_0}` meet
+  $`\mathbb{Q}` in the localization of $`\mathbb{Z}` at $`p`
+  ({name}`ValuationSubring.comap_algebraMap_rat_eq_of_natCast_mem_nonunits`), so they are conjugate
+  under $`\operatorname{Gal}(\mathbb{Q}^{\mathrm{alg}}/\mathbb{Q})`
+  ({name}`ValuationSubring.exists_algEquiv_smul_eq_of_comap_eq_of_isGalois`); so $`A'` is the
+  valuation subring of a conjugate of $`w_0`, and $`A` that of its restriction to $`L`.
+* *Places above a place.* For fields $`K \subseteq L` with $`L` algebraic over $`\mathbb{Q}`, every
+  place of $`K` is the restriction of a place of $`L`
+  ({forward}`AbsoluteValue.Place.exists_under_eq`): over a finite place extend its valuation subring
+  to $`L`, over an infinite place use Tau Ceti's
+  {name}`NumberField.nonempty_setOf_liesOver_infinitePlace`. For $`L / K` Galois, possibly infinite,
+  the group of $`K`-algebra automorphisms of $`L` ({name}`AlgEquiv`) is transitive on the places of
+  $`L` with a given restriction to $`K` ({forward}`AbsoluteValue.Place.exists_smul_eq_of_under_eq`),
+  with no algebraicity hypothesis over $`\mathbb{Q}`: over a finite place through the conjugacy of
+  the valuation subrings, over an infinite place by Tau Ceti's
+  {name}`NumberField.exists_smul_eq_of_liesOver_infinitePlace`. The same holds for a group acting on
+  $`L` that maps onto the group of $`K`-algebra automorphisms of $`L` ({name}`AlgEquiv`)
+  ({forward}`AbsoluteValue.Place.exists_smul_eq_of_under_eq_of_surjective`); Mathlib's
+  {name (scope := "Mathlib.RingTheory.IsGaloisGroup.Defs")}`IsGaloisGroup` is not enough when
+  $`L / K` is infinite, since a countable dense subgroup of
+  $`\operatorname{Gal}(\mathbb{Q}^{\mathrm{alg}}/\mathbb{Q})` has countable orbits, while
+  $`\mathbb{Q}^{\mathrm{alg}}` has uncountably many places above each place of $`\mathbb{Q}`.
 
 ## Main results
 
-* `AbsoluteValue.Place.eq_of_valuationSubring_eq`: a finite place is determined by its valuation
-  subring.
-* `AbsoluteValue.Place.exists_valuationSubring_eq`: for `L` algebraic over `ℚ`, every valuation
-  subring of `L` other than `L` is that of a finite place.
-* `AbsoluteValue.Place.finitePlaceEquivValuationSubring`: the bijection.
-* `AbsoluteValue.Place.exists_under_eq_padic`: a place above each prime number.
-* `AbsoluteValue.Place.exists_under_eq`, `AbsoluteValue.Place.exists_smul_eq_of_under_eq`,
-  `AbsoluteValue.Place.exists_smul_eq_of_under_eq_of_surjective`: existence and conjugacy of
-  places above a place.
+* {forward}`AbsoluteValue.Place.eq_of_valuationSubring_eq`: a finite place is determined by its
+  valuation subring.
+* {forward}`AbsoluteValue.Place.exists_valuationSubring_eq`: for $`L` algebraic over $`\mathbb{Q}`,
+  every valuation subring of $`L` other than $`L` is that of a finite place.
+* {forward}`AbsoluteValue.Place.finitePlaceEquivValuationSubring`: the bijection.
+* {forward}`AbsoluteValue.Place.exists_under_eq_padic`: a place above each prime number.
+* {forward}`AbsoluteValue.Place.exists_under_eq`,
+  {forward}`AbsoluteValue.Place.exists_smul_eq_of_under_eq`,
+  {forward}`AbsoluteValue.Place.exists_smul_eq_of_under_eq_of_surjective`: existence and conjugacy
+  of places above a place.
 
 ## Acknowledgments
 
-Using absolute values for the places of algebraic extensions of `ℚ`, so that finite and infinite
-places are one type, follows the advice of Thomas Browning and Jz Pan on the Lean Zulip, in the
-Riemann-Hypothesis channel, topic Library design discrepancies between RH/Mathlib/TauCeti:
-<https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Library.20design.20discrepancies.20between.20RH.2FMathlib.2FTauCeti/near/643780662>
+Using absolute values for the places of algebraic extensions of $`\mathbb{Q}`, so that finite and
+infinite places are one type, follows the advice of Thomas Browning and Jz Pan on the Lean Zulip, in
+the Riemann-Hypothesis channel, topic Library design discrepancies between RH/Mathlib/TauCeti:
+{url}`https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Library.20design.20discrepancies.20between.20RH.2FMathlib.2FTauCeti/near/643780662`
 and
-<https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Library.20design.20discrepancies.20between.20RH.2FMathlib.2FTauCeti/near/643806146>.
+{url}`https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Library.20design.20discrepancies.20between.20RH.2FMathlib.2FTauCeti/near/643806146`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Springer, 1999, Chapter II, §§3, 8 and 9.
-* A. J. Engler and A. Prestel, *Valued Fields*, Springer Monographs in Mathematics, 2005, §3.2.
+* J. Neukirch, _Algebraic Number Theory_, Springer, 1999, Chapter II, §§3, 8 and 9.
+* A. J. Engler and A. Prestel, _Valued Fields_, Springer Monographs in Mathematics, 2005, §3.2.
 -/
 
 public section
@@ -92,7 +103,7 @@ namespace AbsoluteValue.Place
 
 variable {L : Type*} [Field L] [CharZero L]
 
-/-- **A finite place is determined by its valuation subring.** -/
+/-- *A finite place is determined by its valuation subring.* -/
 theorem eq_of_valuationSubring_eq {v w : Place L} (hv : IsNonarchimedean v.val)
     (hw : IsNonarchimedean w.val) (h : v.val.valuationSubring hv = w.val.valuationSubring hw) :
     v = w :=
@@ -110,8 +121,9 @@ private theorem valuationSubring_smul_eq {G : Type*} [Group G] [MulSemiringActio
   -- `(g • w).val` is `g • w.val` by definition (`Place.val_smul` is `rfl`)
   AbsoluteValue.valuationSubring_smul (w := w.val) g hw
 
-/-- **A place above each prime number.** A field algebraic over `ℚ` has a place restricting to the
-`p`-adic absolute value on `ℚ`: the norm of `PadicAlgCl p` pulled back along a `ℚ`-embedding. -/
+/-- *A place above each prime number.* A field algebraic over $`\mathbb{Q}` has a place restricting
+to the {lean}`p`-adic absolute value on $`\mathbb{Q}`: the norm of {lean}`PadicAlgCl p` pulled back
+along a $`\mathbb{Q}`-embedding. -/
 theorem exists_under_eq_padic [Algebra.IsAlgebraic ℚ L] (p : ℕ) [Fact p.Prime] :
     ∃ w : Place L, w.val.under ℚ = Rat.AbsoluteValue.padic p := by
   let φ : L →ₐ[ℚ] PadicAlgCl p := IsAlgClosed.lift
@@ -126,8 +138,9 @@ theorem exists_under_eq_padic [Algebra.IsAlgebraic ℚ L] (p : ℕ) [Fact p.Prim
   rw [← val_under, under_comap, val_under]
   exact hu
 
-/-- **Every proper valuation subring is that of a finite place.** For `L` algebraic over `ℚ`, a
-valuation subring of `L` other than `L` is the valuation subring of a finite place of `L`. -/
+/-- *Every proper valuation subring is that of a finite place.* For {lean}`L` algebraic over
+$`\mathbb{Q}`, a valuation subring of {lean}`L` other than {lean}`L` is the valuation subring of a
+finite place of {lean}`L`. -/
 theorem exists_valuationSubring_eq [Algebra.IsAlgebraic ℚ L] {A : ValuationSubring L}
     (hA : A ≠ ⊤) :
     ∃ (w : Place L) (hw : IsNonarchimedean w.val), w.val.valuationSubring hw = A := by
@@ -157,8 +170,9 @@ theorem exists_valuationSubring_eq [Algebra.IsAlgebraic ℚ L] {A : ValuationSub
   exact val_comap ..
 
 variable (L) in
-/-- **Finite places are proper valuation subrings.** For `L` algebraic over `ℚ`, `w ↦ A_w` is a
-bijection from the finite places of `L` onto the valuation subrings of `L` other than `L`. -/
+/-- *Finite places are proper valuation subrings.* For {lean}`L` algebraic over $`\mathbb{Q}`,
+$`w \mapsto A_w` is a bijection from the finite places of {lean}`L` onto the valuation subrings of
+{lean}`L` other than {lean}`L`. -/
 noncomputable def finitePlaceEquivValuationSubring [Algebra.IsAlgebraic ℚ L] :
     {w : Place L // IsNonarchimedean w.val} ≃ {A : ValuationSubring L // A ≠ ⊤} :=
   .ofBijective (fun w ↦ ⟨w.val.val.valuationSubring w.property, valuationSubring_ne_top _ _⟩)
@@ -175,7 +189,8 @@ theorem coe_finitePlaceEquivValuationSubring_apply [Algebra.IsAlgebraic ℚ L]
       w.val.val.valuationSubring w.property :=
   (rfl)
 
-/-- The finite place corresponding to a proper valuation subring `A` has valuation subring `A`. -/
+/-- The finite place corresponding to a proper valuation subring {lean}`A` has valuation subring
+{lean}`A`. -/
 @[simp]
 theorem valuationSubring_finitePlaceEquivValuationSubring_symm_apply [Algebra.IsAlgebraic ℚ L]
     (A : {A : ValuationSubring L // A ≠ ⊤}) :
@@ -189,8 +204,8 @@ section Extension
 
 variable {K : Type*} [Field K] [CharZero K] [Algebra K L]
 
-/-- **Every place extends.** For fields `K ⊆ L` with `L` algebraic over `ℚ`, every place of `K` is
-the restriction of a place of `L`. -/
+/-- *Every place extends.* For fields $`K \subseteq L` with {lean}`L` algebraic over $`\mathbb{Q}`,
+every place of {lean}`K` is the restriction of a place of {lean}`L`. -/
 theorem exists_under_eq [Algebra.IsAlgebraic ℚ L] (v : Place K) :
     ∃ w : Place L, w.under K = v := by
   by_cases hv : IsNonarchimedean v.val
@@ -214,8 +229,8 @@ theorem exists_under_eq [Algebra.IsAlgebraic ℚ L] (v : Place K) :
       exact v.isStandard_under
     exact ⟨⟨w, hstd⟩, (liesOver_iff_under_eq K).mp hw'⟩
 
-/-- **Conjugacy of places above a place.** For a Galois extension `L / K`, possibly infinite,
-two places of `L` with the same restriction to `K` are conjugate under `L ≃ₐ[K] L`. -/
+/-- *Conjugacy of places above a place.* For a Galois extension $`L / K`, possibly infinite, two
+places of {lean}`L` with the same restriction to {lean}`K` are conjugate under {lean}`L ≃ₐ[K] L`. -/
 theorem exists_smul_eq_of_under_eq [IsGalois K L] {w w' : Place L} (h : w.under K = w'.under K) :
     ∃ σ : L ≃ₐ[K] L, σ • w = w' := by
   by_cases hw : IsNonarchimedean w.val
@@ -240,9 +255,10 @@ theorem exists_smul_eq_of_under_eq [IsGalois K L] {w w' : Place L} (h : w.under 
     obtain ⟨σ, hσ⟩ := NumberField.exists_smul_eq_of_liesOver_infinitePlace u w.val w'.val
     exact ⟨σ, val_injective hσ⟩
 
-/-- **Conjugacy under a group mapping onto the Galois group.** For `L / K` Galois and a group `G`
-acting on `L` by automorphisms fixing `K` such that every `K`-automorphism of `L` is the action of
-an element of `G`, two places of `L` with the same restriction to `K` are conjugate under `G`. -/
+/-- *Conjugacy under a group mapping onto the Galois group.* For $`L / K` Galois and a group
+{lean}`G` acting on {lean}`L` by automorphisms fixing {lean}`K` such that every
+{lean}`K`-automorphism of {lean}`L` is the action of an element of {lean}`G`, two places of
+{lean}`L` with the same restriction to {lean}`K` are conjugate under {lean}`G`. -/
 theorem exists_smul_eq_of_under_eq_of_surjective [IsGalois K L] {G : Type*} [Group G]
     [MulSemiringAction G L] [SMulCommClass G K L]
     (hG : Function.Surjective (MulSemiringAction.toAlgAut G K L)) {w w' : Place L}

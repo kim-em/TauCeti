@@ -8,15 +8,17 @@ module
 public import TauCeti.NumberTheory.NumberField.Index.DedekindCubic.Order
 import TauCeti.NumberTheory.NumberField.Index.Basic
 
+set_option doc.verso true
+
 /-!
 # The index of Dedekind's cubic order
 
-The order with basis `(1, θ, (θ² - θ)/2)` is a full-rank lattice in the ring of
-integers when `θ` generates the cubic field. Thus its additive quotient is finite,
+The order with basis $`(1, \theta, (\theta^2 - \theta)/2)` is a full-rank lattice in the ring of
+integers when $`\theta` generates the cubic field. Thus its additive quotient is finite,
 and its index is a positive natural number. The index is one exactly when the
 order is the full ring of integers.
 
-The argument follows Neukirch, *Algebraic Number Theory*, Chapter III, §2, Exercise 1.
+The argument follows Neukirch, _Algebraic Number Theory_, Chapter III, §2, Exercise 1.
 -/
 
 public section
@@ -44,7 +46,8 @@ section NumberField
 
 variable [NumberField K]
 
-/-- Dedekind's cubic order has finite index in the full ring of integers when `θ` generates `K`. -/
+/-- Dedekind's cubic order has finite index in the full ring of integers when {lean}`θ` generates
+{lean}`K`. -/
 theorem finite_quotient_dedekindOrder
     (hθ : θ ^ 3 - θ ^ 2 - 2 * θ - 8 = 0)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
@@ -62,7 +65,7 @@ theorem finite_quotient_dedekindOrder
     exact (mem_dedekindOrder_iff hθ θ).2 ⟨0, 1, 0, by simp⟩
   exact Finite.of_surjective (Submodule.factor hle) (Submodule.factor_surjective hle)
 
-/-- The index of Dedekind's cubic order is positive when `θ` generates `K`. -/
+/-- The index of Dedekind's cubic order is positive when {lean}`θ` generates {lean}`K`. -/
 theorem dedekindOrderIndex_pos
     (hθ : θ ^ 3 - θ ^ 2 - 2 * θ - 8 = 0)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :

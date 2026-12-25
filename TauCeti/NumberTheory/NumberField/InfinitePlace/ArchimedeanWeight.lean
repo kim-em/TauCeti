@@ -8,52 +8,60 @@ module
 public import TauCeti.Algebra.BigOperators.ProperFace
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Mult
 import TauCeti.Algebra.Order.BigOperators.ProperFace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Archimedean weights of a number field
 
-Let `F` be a number field of signature `(r₁, r₂)` and degree `d = r₁ + 2 r₂`. A weight of a
-Hilbert or Bianchi modular form for `SL₂` over `F` is an *archimedean weight*: an even integer
-`κ_v ≥ 2` at every infinite place `v`. Its size is measured by
-`Δ(κ) = ∏_{v real} κ_v · ∏_{v complex} κ_v² = ∏_v κ_v ^ m_v`, where `m_v ∈ {1, 2}` is the
-multiplicity of `v`.
+Let $`F` be a number field of signature $`(r_1, r_2)` and degree $`d = r_1 + 2 r_2`. A weight of a
+Hilbert or Bianchi modular form for $`\operatorname{SL}_2` over $`F` is an _archimedean weight_: an
+even integer $`\kappa_v \ge 2` at every infinite place $`v`. Its size is measured by
+$`\Delta(\kappa) = \prod_{v \text{ real}} \kappa_v \cdot \prod_{v \text{ complex}} \kappa_v^2 = \prod_v \kappa_v^{m_v}`,
+where $`m_v \in \{1, 2\}` is the multiplicity of $`v`.
 
-The coefficient system of weight `κ` is the algebraic representation
-`⨂_{v real} Sym^{κ_v - 2}(ℂ²) ⊗ ⨂_{v complex} (Sym^{κ_v/2 - 1}(ℂ²) ⊗ conj Sym^{κ_v/2 - 1}(ℂ²))`.
-It has one tensor factor for each of the `d` complex embeddings `σ` of `F`, with exponent
-`t_σ = κ_v - 2` when `σ` is the real embedding of a real place `v` and `t_σ = κ_v / 2 - 1` when
-`σ` is one of the two embeddings of a complex place `v`. The tuple `t` is the *embedding tuple*
-of `κ`, and the coefficient system has dimension `D(t + 1) = ∏_σ (t_σ + 1)`.
+The coefficient system of weight $`\kappa` is the algebraic representation
+$`\bigotimes_{v \text{ real}} \operatorname{Sym}^{\kappa_v - 2}(\mathbb{C}^2) \otimes \bigotimes_{v \text{ complex}} \left(\operatorname{Sym}^{\kappa_v/2 - 1}(\mathbb{C}^2) \otimes \operatorname{conj} \operatorname{Sym}^{\kappa_v/2 - 1}(\mathbb{C}^2)\right)`.
+It has one tensor factor for each of the $`d` complex embeddings $`\sigma` of $`F`, with exponent
+$`t_{\sigma} = \kappa_v - 2` when $`\sigma` is the real embedding of a real place $`v` and
+$`t_{\sigma} = \kappa_v / 2 - 1` when $`\sigma` is one of the two embeddings of a complex place
+$`v`. The tuple $`t` is the _embedding tuple_ of $`\kappa`, and the coefficient system has dimension
+$`D(t + 1) = \prod_{\sigma} (t_{\sigma} + 1)`.
 
-This file records how the embedding tuple compares with `κ`: `D(t + 1) ≤ Δ(κ)`, and every
-coordinate `t_σ + 1` is at least `κ_v / 2` for the place `v` of `σ`, hence at least half the
-smallest weight. Combined with the saving at a missing coordinate for proper-face sums, an error
-term `B_c(t + 1)` of total degree below `d` is therefore at most a constant times
-`Δ(κ) / min_v κ_v`, which is the shape of Fu's sharp bound for cusp forms of weight `κ`.
+This file records how the embedding tuple compares with $`\kappa`: $`D(t + 1) \le \Delta(\kappa)`,
+and every coordinate $`t_{\sigma} + 1` is at least $`\kappa_v / 2` for the place $`v` of $`\sigma`,
+hence at least half the smallest weight. Combined with the saving at a missing coordinate for
+proper-face sums, an error term $`B_c(t + 1)` of total degree below $`d` is therefore at most a
+constant times $`\Delta(\kappa) / \min_v \kappa_v`, which is the shape of Fu's sharp bound for cusp
+forms of weight $`\kappa`.
 
 ## Main definitions
 
-* `TauCeti.ArchimedeanWeight F`: the archimedean weights of `F`.
-* `TauCeti.ArchimedeanWeight.delta`: the size `Δ(κ) = ∏_v κ_v ^ m_v`.
-* `TauCeti.ArchimedeanWeight.embeddingTuple`: the exponent `t_σ` at each complex embedding `σ`.
+* {forward}`TauCeti.ArchimedeanWeight` of $`F`: the archimedean weights of $`F`.
+* {forward}`TauCeti.ArchimedeanWeight.delta`: the size $`\Delta(\kappa) = \prod_v \kappa_v^{m_v}`.
+* {forward}`TauCeti.ArchimedeanWeight.embeddingTuple`: the exponent $`t_{\sigma}` at each complex
+  embedding $`\sigma`.
 
 ## Main results
 
-* `TauCeti.ArchimedeanWeight.prod_embeddingTuple_add_one`:
-  `∏_σ (t_σ + 1) = ∏_{v real} (κ_v - 1) · ∏_{v complex} (κ_v / 2)²`.
-* `TauCeti.ArchimedeanWeight.prod_embeddingTuple_add_one_le_delta`: `∏_σ (t_σ + 1) ≤ Δ(κ)`.
-* `TauCeti.ArchimedeanWeight.le_two_mul_embeddingTuple_add_one`: `κ_v ≤ 2 (t_σ + 1)` for the
-  place `v` of `σ`.
-* `TauCeti.ArchimedeanWeight.embeddingTuple_eq_zero_iff`: `t = 0` exactly at `κ = (2, …, 2)`.
-* `TauCeti.ArchimedeanWeight.mul_properFaceSum_embeddingTuple_add_one_le`: if `a ≤ κ_v` for
-  every `v`, then `a · B_c(t + 1) ≤ 2 (∑_s c_s) Δ(κ)`.
+* {forward}`TauCeti.ArchimedeanWeight.prod_embeddingTuple_add_one`:
+  $`\prod_{\sigma} (t_{\sigma} + 1) = \prod_{v \text{ real}} (\kappa_v - 1) \cdot \prod_{v \text{ complex}} (\kappa_v / 2)^2`.
+* {forward}`TauCeti.ArchimedeanWeight.prod_embeddingTuple_add_one_le_delta`:
+  $`\prod_{\sigma} (t_{\sigma} + 1) \le \Delta(\kappa)`.
+* {forward}`TauCeti.ArchimedeanWeight.le_two_mul_embeddingTuple_add_one`:
+  $`\kappa_v \le 2 (t_{\sigma} + 1)` for the place $`v` of $`\sigma`.
+* {forward}`TauCeti.ArchimedeanWeight.embeddingTuple_eq_zero_iff`: $`t = 0` exactly at
+  $`\kappa = (2, \ldots, 2)`.
+* {forward}`TauCeti.ArchimedeanWeight.mul_properFaceSum_embeddingTuple_add_one_le`: if
+  $`a \le \kappa_v` for every $`v`, then $`a \cdot B_c(t + 1) \le 2 (\sum_s c_s) \Delta(\kappa)`.
 
 ## References
 
-* W. Fu, *Sharp bounds for multiplicities of Bianchi modular forms*, Ann. of Math. (2) 200
+* W. Fu, _Sharp bounds for multiplicities of Bianchi modular forms_, Ann. of Math. (2) 200
   (2024), 123–152, §1 and §7.
-* S. Marshall, *Bounds for the multiplicities of cohomological automorphic forms on `GL₂`*, Ann.
-  of Math. (2) 175 (2012), 1629–1651, §2.1.
+* S. Marshall, _Bounds for the multiplicities of cohomological automorphic forms on
+  $`\operatorname{GL}_2`_, Ann. of Math. (2) 175 (2012), 1629–1651, §2.1.
 -/
 
 public section
@@ -64,15 +72,16 @@ namespace TauCeti
 
 variable (F : Type*) [Field F]
 
-/-- An archimedean weight of the number field `F`: an even integer `κ_v ≥ 2` at every infinite
-place `v` of `F`. These are the weights of holomorphic Hilbert modular forms at the real places and
-of cohomological forms at the complex places of `SL₂` over `F`. -/
+/-- An archimedean weight of the number field {lean}`F`: an even integer $`\kappa_v \ge 2` at every
+infinite place $`v` of {lean}`F`. These are the weights of holomorphic Hilbert modular forms at the
+real places and of cohomological forms at the complex places of $`\operatorname{SL}_2` over
+{lean}`F`. -/
 structure ArchimedeanWeight where
-  /-- The weight `κ_v` at the infinite place `v`. -/
+  /-- The weight $`\kappa_v` at the infinite place $`v`. -/
   toFun : InfinitePlace F → ℕ
-  /-- Every weight `κ_v` is even. -/
+  /-- Every weight $`\kappa_v` is even. -/
   even' : ∀ v, Even (toFun v)
-  /-- Every weight `κ_v` is at least `2`. -/
+  /-- Every weight $`\kappa_v` is at least $`2`. -/
   two_le' : ∀ v, 2 ≤ toFun v
 
 namespace ArchimedeanWeight
@@ -101,24 +110,24 @@ theorem toFun_eq_coe : κ.toFun = κ :=
 theorem ext {κ κ' : ArchimedeanWeight F} (h : ∀ v, κ v = κ' v) : κ = κ' :=
   DFunLike.ext _ _ h
 
-/-- Every weight `κ_v` is even. -/
+/-- Every weight $`\kappa_v` is even. -/
 theorem even (v : InfinitePlace F) : Even (κ v) :=
   κ.even' v
 
-/-- Every weight `κ_v` is at least `2`. -/
+/-- Every weight $`\kappa_v` is at least $`2`. -/
 theorem two_le (v : InfinitePlace F) : 2 ≤ κ v :=
   κ.two_le' v
 
-/-- Twice half of a weight `κ_v` is `κ_v`, since `κ_v` is even. -/
+/-- Twice half of a weight $`\kappa_v` is $`\kappa_v`, since $`\kappa_v` is even. -/
 theorem two_mul_div_two (v : InfinitePlace F) : 2 * (κ v / 2) = κ v :=
   Nat.two_mul_div_two_of_even (κ.even v)
 
 variable (F) in
-/-- The parallel archimedean weight `(n, …, n)`, for an even integer `n ≥ 2`. -/
+/-- The parallel archimedean weight $`(n, \ldots, n)`, for an even integer $`n \ge 2`. -/
 def const (n : ℕ) (hn : Even n) (h2 : 2 ≤ n) : ArchimedeanWeight F :=
   ⟨fun _ ↦ n, fun _ ↦ hn, fun _ ↦ h2⟩
 
-/-- The parallel weight `(n, …, n)` is `n` at every place. -/
+/-- The parallel weight $`(n, \ldots, n)` is {lean}`n` at every place. -/
 @[simp]
 theorem const_apply (n : ℕ) (hn : Even n) (h2 : 2 ≤ n) (v : InfinitePlace F) :
     const F n hn h2 v = n :=
@@ -127,34 +136,34 @@ theorem const_apply (n : ℕ) (hn : Even n) (h2 : 2 ≤ n) (v : InfinitePlace F)
 /-! ### The embedding tuple -/
 
 open scoped Classical in
-/-- The embedding tuple of an archimedean weight `κ`: the exponent `t_σ` of the symmetric power at
-the complex embedding `σ` in the coefficient system of weight `κ`. It is `κ_v - 2` when the place
-`v` of `σ` is real and `κ_v / 2 - 1` when it is complex, so that the two conjugate embeddings of a
-complex place carry the same exponent. -/
+/-- The embedding tuple of an archimedean weight {lean}`κ`: the exponent $`t_{\sigma}` of the
+symmetric power at the complex embedding {lean}`σ` in the coefficient system of weight {lean}`κ`. It
+is $`\kappa_v - 2` when the place $`v` of {lean}`σ` is real and $`\kappa_v / 2 - 1` when it is
+complex, so that the two conjugate embeddings of a complex place carry the same exponent. -/
 noncomputable def embeddingTuple (σ : F →+* ℂ) : ℕ :=
   if (InfinitePlace.mk σ).IsReal then κ (InfinitePlace.mk σ) - 2
   else κ (InfinitePlace.mk σ) / 2 - 1
 
-/-- At a real embedding, `t_σ = κ_v - 2`. -/
+/-- At a real embedding, $`t_{\sigma} = \kappa_v - 2`. -/
 theorem embeddingTuple_of_isReal {σ : F →+* ℂ} (h : (InfinitePlace.mk σ).IsReal) :
     κ.embeddingTuple σ = κ (InfinitePlace.mk σ) - 2 := by
   classical
   simp [embeddingTuple, h]
 
-/-- At an embedding of a complex place, `t_σ = κ_v / 2 - 1`. -/
+/-- At an embedding of a complex place, $`t_{\sigma} = \kappa_v / 2 - 1`. -/
 theorem embeddingTuple_of_isComplex {σ : F →+* ℂ} (h : (InfinitePlace.mk σ).IsComplex) :
     κ.embeddingTuple σ = κ (InfinitePlace.mk σ) / 2 - 1 := by
   classical
   simp [embeddingTuple, not_isReal_iff_isComplex.2 h]
 
-/-- At a real embedding, `t_σ + 1 = κ_v - 1`. -/
+/-- At a real embedding, $`t_{\sigma} + 1 = \kappa_v - 1`. -/
 theorem embeddingTuple_add_one_of_isReal {σ : F →+* ℂ} (h : (InfinitePlace.mk σ).IsReal) :
     κ.embeddingTuple σ + 1 = κ (InfinitePlace.mk σ) - 1 := by
   have := κ.two_le (InfinitePlace.mk σ)
   rw [κ.embeddingTuple_of_isReal h]
   omega
 
-/-- At an embedding of a complex place, `t_σ + 1 = κ_v / 2`. -/
+/-- At an embedding of a complex place, $`t_{\sigma} + 1 = \kappa_v / 2`. -/
 theorem embeddingTuple_add_one_of_isComplex {σ : F →+* ℂ} (h : (InfinitePlace.mk σ).IsComplex) :
     κ.embeddingTuple σ + 1 = κ (InfinitePlace.mk σ) / 2 := by
   have := κ.two_mul_div_two (InfinitePlace.mk σ)
@@ -171,7 +180,7 @@ theorem embeddingTuple_conjugate (σ : F →+* ℂ) :
   · rw [κ.embeddingTuple_of_isReal hσ, κ.embeddingTuple_of_isReal (h ▸ hσ), h]
   · rw [κ.embeddingTuple_of_isComplex hσ, κ.embeddingTuple_of_isComplex (h ▸ hσ), h]
 
-/-- Each coordinate `t_σ + 1` is at most the weight at the place of `σ`. -/
+/-- Each coordinate $`t_{\sigma} + 1` is at most the weight at the place of {lean}`σ`. -/
 theorem embeddingTuple_add_one_le (σ : F →+* ℂ) :
     κ.embeddingTuple σ + 1 ≤ κ (InfinitePlace.mk σ) := by
   rcases isReal_or_isComplex (InfinitePlace.mk σ) with h | h
@@ -180,7 +189,7 @@ theorem embeddingTuple_add_one_le (σ : F →+* ℂ) :
   · rw [κ.embeddingTuple_add_one_of_isComplex h]
     exact Nat.div_le_self _ _
 
-/-- Each coordinate `t_σ + 1` is at least half the weight at the place of `σ`. -/
+/-- Each coordinate $`t_{\sigma} + 1` is at least half the weight at the place of {lean}`σ`. -/
 theorem le_two_mul_embeddingTuple_add_one (σ : F →+* ℂ) :
     κ (InfinitePlace.mk σ) ≤ 2 * (κ.embeddingTuple σ + 1) := by
   have := κ.two_le (InfinitePlace.mk σ)
@@ -189,8 +198,8 @@ theorem le_two_mul_embeddingTuple_add_one (σ : F →+* ℂ) :
     omega
   · rw [κ.embeddingTuple_add_one_of_isComplex h, κ.two_mul_div_two]
 
-/-- The embedding tuple vanishes exactly at the weight `(2, …, 2)`, whose coefficient system is
-trivial. -/
+/-- The embedding tuple vanishes exactly at the weight $`(2, \ldots, 2)`, whose coefficient system
+is trivial. -/
 theorem embeddingTuple_eq_zero_iff : κ.embeddingTuple = 0 ↔ ∀ v, κ v = 2 := by
   refine ⟨fun h v ↦ ?_, fun h ↦ funext fun σ ↦ ?_⟩
   · have h₁ := κ.le_two_mul_embeddingTuple_add_one v.embedding
@@ -202,34 +211,36 @@ theorem embeddingTuple_eq_zero_iff : κ.embeddingTuple = 0 ↔ ∀ v, κ v = 2 :
     · simp [κ.embeddingTuple_of_isComplex hc, h]
 
 open scoped Classical in
-/-- The parallel weight `(n, …, n)` has exponent `n - 2` at a real embedding and `n / 2 - 1` at an
-embedding of a complex place. -/
+/-- The parallel weight $`(n, \ldots, n)` has exponent $`n - 2` at a real embedding and $`n / 2 - 1`
+at an embedding of a complex place. -/
 @[simp]
 theorem embeddingTuple_const (n : ℕ) (hn : Even n) (h2 : 2 ≤ n) (σ : F →+* ℂ) :
     (const F n hn h2).embeddingTuple σ =
       if (InfinitePlace.mk σ).IsReal then n - 2 else n / 2 - 1 := by
   simp [embeddingTuple]
 
-/-- The weight `(2, …, 2)` has embedding tuple `0`. -/
+/-- The weight $`(2, \ldots, 2)` has embedding tuple $`0`. -/
 @[simp]
 theorem embeddingTuple_const_two : (const F 2 even_two le_rfl).embeddingTuple = 0 := by
   ext σ
   simp
 
-/-! ### The size `Δ(κ)` -/
+/-! ### The size $`\Delta(\kappa)` -/
 
 variable [NumberField F]
 
-/-- The size `Δ(κ) = ∏_{v real} κ_v · ∏_{v complex} κ_v²` of an archimedean weight, written as
-`∏_v κ_v ^ m_v` with `m_v` the multiplicity of the infinite place `v`. -/
+/-- The size
+$`\Delta(\kappa) = \prod_{v \text{ real}} \kappa_v \cdot \prod_{v \text{ complex}} \kappa_v^2` of an
+archimedean weight, written as $`\prod_v \kappa_v^{m_v}` with $`m_v` the multiplicity of the
+infinite place $`v`. -/
 noncomputable def delta : ℕ :=
   ∏ v, κ v ^ v.mult
 
-/-- The size `Δ(κ)` is `∏_v κ_v ^ m_v`. -/
+/-- The size $`\Delta(\kappa)` is $`\prod_v \kappa_v^{m_v}`. -/
 theorem delta_def : κ.delta = ∏ v, κ v ^ v.mult :=
   (rfl)
 
-/-- The size of the parallel weight `(n, …, n)` is `n ^ [F : ℚ]`. -/
+/-- The size of the parallel weight $`(n, \ldots, n)` is $`n^{[F : \mathbb{Q}]}`. -/
 @[simp]
 theorem delta_const (n : ℕ) (hn : Even n) (h2 : 2 ≤ n) :
     (const F n hn h2).delta = n ^ Module.finrank ℚ F := by
@@ -237,8 +248,9 @@ theorem delta_const (n : ℕ) (hn : Even n) (h2 : 2 ≤ n) :
   rw [prod_pow_eq_pow_sum, sum_mult_eq]
 
 open scoped Classical in
-/-- The dimension `D(t + 1) = ∏_σ (t_σ + 1)` of the coefficient system of weight `κ` is
-`∏_{v real} (κ_v - 1) · ∏_{v complex} (κ_v / 2)²`. -/
+/-- The dimension $`D(t + 1) = \prod_{\sigma} (t_{\sigma} + 1)` of the coefficient system of weight
+{lean}`κ` is
+$`\prod_{v \text{ real}} (\kappa_v - 1) \cdot \prod_{v \text{ complex}} (\kappa_v / 2)^2`. -/
 theorem prod_embeddingTuple_add_one :
     ∏ σ, (κ.embeddingTuple σ + 1) =
       (∏ v with v.IsReal, (κ v - 1)) * ∏ v with v.IsComplex, (κ v / 2) ^ 2 := by
@@ -257,8 +269,8 @@ theorem prod_embeddingTuple_add_one :
     have hv : v.IsComplex := (mem_filter.1 hv).2
     simp [g, not_isReal_iff_isComplex.2 hv, hv.mult_eq_two]
 
-/-- The dimension `D(t + 1) = ∏_σ (t_σ + 1)` of the coefficient system of weight `κ` is at most
-the size `Δ(κ)`. -/
+/-- The dimension $`D(t + 1) = \prod_{\sigma} (t_{\sigma} + 1)` of the coefficient system of weight
+{lean}`κ` is at most the size $`\Delta(\kappa)`. -/
 theorem prod_embeddingTuple_add_one_le_delta : ∏ σ, (κ.embeddingTuple σ + 1) ≤ κ.delta :=
   calc ∏ σ, (κ.embeddingTuple σ + 1) ≤ ∏ σ : F →+* ℂ, κ (InfinitePlace.mk σ) :=
         prod_le_prod fun σ _ ↦ κ.embeddingTuple_add_one_le σ
@@ -266,10 +278,12 @@ theorem prod_embeddingTuple_add_one_le_delta : ∏ σ, (κ.embeddingTuple σ + 1
 
 /-! ### Saving against the smallest weight -/
 
-/-- **The saving at the smallest weight.** For nonnegative proper-face coefficients `c` indexed by
-the complex embeddings of `F` and any `a` with `a ≤ κ_v` at every infinite place, the proper-face
-sum at `x = t + 1` satisfies `a · B_c(t + 1) ≤ 2 (∑_{s ⊊ ι} c_s) Δ(κ)`. Taking `a = min_v κ_v`,
-an error controlled by `c` is at most `2 (∑ c_s) Δ(κ) / min_v κ_v`. -/
+/-- *The saving at the smallest weight.* For nonnegative proper-face coefficients {lean}`c` indexed
+by the complex embeddings of {lean}`F` and any {lean}`a` with $`a \le \kappa_v` at every infinite
+place, the proper-face sum at $`x = t + 1` satisfies
+$`a \cdot B_c(t + 1) \le 2 (\sum_{s \subsetneq \iota} c_s) \Delta(\kappa)`. Taking
+$`a = \min_v \kappa_v`, an error controlled by {lean}`c` is at most
+$`2 (\sum c_s) \Delta(\kappa) / \min_v \kappa_v`. -/
 theorem mul_properFaceSum_embeddingTuple_add_one_le [DecidableEq (F →+* ℂ)] {R : Type*}
     [CommSemiring R] [PartialOrder R] [IsOrderedRing R] {c : Finset (F →+* ℂ) → R}
     (hc : ∀ s ⊂ univ, 0 ≤ c s) {a : R} (ha : ∀ v, a ≤ κ v) :

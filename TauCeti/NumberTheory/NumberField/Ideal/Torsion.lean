@@ -10,17 +10,22 @@ public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.NumberTheory.NumberField.FractionalIdeal.Basic
 import TauCeti.RingTheory.FractionalIdeal.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `I`-torsion of `E ⧸ 𝓞_E`
+# The $`I`-torsion of $`E / \mathcal{O}_E`
 
-For an ideal `I` of the ring of integers `𝓞_E` of a number field `E`, the elements of `E ⧸ 𝓞_E`
-killed by `I` are as many as the absolute norm `N(I)`. For `I ≠ 0` they form `I⁻¹ ⧸ 𝓞_E`. For
-`I = 0` they form all of `E ⧸ 𝓞_E`, which is infinite, so `Nat.card` gives `0 = N(0)`.
+For an ideal $`I` of the ring of integers $`\mathcal{O}_E` of a number field $`E`, the elements of
+$`E / \mathcal{O}_E` killed by $`I` are as many as the absolute norm $`N(I)`. For $`I \ne 0` they
+form $`I^{-1} / \mathcal{O}_E`. For $`I = 0` they form all of $`E / \mathcal{O}_E`, which is
+infinite, so {name}`Nat.card` gives $`0 = N(0)`.
 
 ## Main results
 
-* `Ideal.natCard_torsionBySet_quotient_one`: the `I`-torsion of `E ⧸ 𝓞_E` has `N(I)` elements.
+* {forward}`Ideal.natCard_torsionBySet_quotient_one`: the $`I`-torsion of $`E / \mathcal{O}_E` has
+  $`N(I)` elements.
 -/
 
 public section
@@ -33,8 +38,8 @@ open NumberField
 
 variable {E : Type*} [Field E] [NumberField E]
 
-/-- For a nonzero ideal `I`, the `I`-torsion of `E ⧸ 𝓞_E` is `I⁻¹ ⧸ 𝓞_E`, whose index is
-`N(𝓞_E) / N(I⁻¹) = N(I)`. -/
+/-- For a nonzero ideal {lean}`I`, the {lean}`I`-torsion of $`E / \mathcal{O}_E` is
+$`I^{-1} / \mathcal{O}_E`, whose index is $`N(\mathcal{O}_E) / N(I^{-1}) = N(I)`. -/
 private theorem natCard_torsionBySet_quotient_one_of_ne_bot {I : Ideal (𝓞 E)} (hI : I ≠ ⊥) :
     Nat.card (Submodule.torsionBySet (𝓞 E) (E ⧸ (1 : Submodule (𝓞 E) E)) I) = absNorm I := by
   have hI' : (I : FractionalIdeal (𝓞 E)⁰ E) ≠ 0 := FractionalIdeal.coeIdeal_ne_zero.mpr hI
@@ -47,8 +52,8 @@ private theorem natCard_torsionBySet_quotient_one_of_ne_bot {I : Ideal (𝓞 E)}
   rw [FractionalIdeal.natCard_torsionBySet_quotient_one hI]
   exact_mod_cast h
 
-/-- `E ⧸ 𝓞_E` is infinite: it contains the `P ^ k`-torsion, with `N(P) ^ k` elements, for a
-maximal ideal `P` and every `k`. -/
+/-- $`E / \mathcal{O}_E` is infinite: it contains the $`P^k`-torsion, with $`N(P)^k` elements, for a
+maximal ideal $`P` and every $`k`. -/
 private theorem natCard_torsionBySet_quotient_one_bot :
     Nat.card (Submodule.torsionBySet (𝓞 E) (E ⧸ (1 : Submodule (𝓞 E) E))
       ((⊥ : Ideal (𝓞 E)) : Set (𝓞 E))) = 0 := by
@@ -68,9 +73,10 @@ private theorem natCard_torsionBySet_quotient_one_bot :
   rw [natCard_torsionBySet_quotient_one_of_ne_bot (pow_ne_zero N hP0), map_pow] at hcard
   exact (Nat.lt_pow_self h1).not_ge hcard
 
-/-- **The `I`-torsion of `E ⧸ 𝓞_E` has `N(I)` elements**, for every ideal `I` of the ring of
-integers `𝓞_E` of a number field `E`. For `I = 0` both sides are `0`: the whole of `E ⧸ 𝓞_E` is
-infinite, and `Nat.card` of an infinite type is `0`. -/
+/-- *The {lean}`I`-torsion of $`E / \mathcal{O}_E` has $`N(I)` elements*, for every ideal {lean}`I`
+of the ring of integers $`\mathcal{O}_E` of a number field {lean}`E`. For $`I = 0` both sides are
+$`0`: the whole of $`E / \mathcal{O}_E` is infinite, and {name}`Nat.card` of an infinite type is
+$`0`. -/
 theorem natCard_torsionBySet_quotient_one (I : Ideal (𝓞 E)) :
     Nat.card (Submodule.torsionBySet (𝓞 E) (E ⧸ (1 : Submodule (𝓞 E) E)) I) = absNorm I := by
   rcases eq_or_ne I ⊥ with rfl | hI

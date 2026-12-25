@@ -7,21 +7,25 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.Places.Basic
 public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completions indexed by all places
 
-`TauCeti.GlobalNumberFields.Place.Completion` selects Mathlib's completion of a number field `K`
-at a place: the adic completion `v.adicCompletion K` at a finite place `v`, and the archimedean
-completion `w.Completion` at an infinite place `w`. Families of local conditions ranging over all
-places of `K`, such as those cutting out the Shafarevich–Tate group of an elliptic curve, are
-indexed by `Place K` with these fields. Each completion carries its topology as a topological
-ring, so that products of completions over sets of places, such as those in which strong
-approximation takes place, are topological rings.
+{forward}`TauCeti.GlobalNumberFields.Place.Completion` selects Mathlib's completion of a number
+field $`K` at a place: the adic completion $`K_v` at a finite place $`v`, and the archimedean
+completion {name}`NumberField.InfinitePlace.Completion` of $`w` at an infinite place $`w`. Families
+of local conditions ranging over all places of $`K`, such as those cutting out the Shafarevich–Tate
+group of an elliptic curve, are indexed by {forward}`TauCeti.GlobalNumberFields.Place` of $`K` with
+these fields. Each completion carries its topology as a topological ring, so that products of
+completions over sets of places, such as those in which strong approximation takes place, are
+topological rings.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II.
 -/
 
 public section
@@ -33,7 +37,7 @@ open scoped NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The completion of `K` at a finite or infinite place, using the existing completion in each
+/-- The completion of {lean}`K` at a finite or infinite place, using the existing completion in each
 case. -/
 abbrev Completion : Place K → Type _
   | .inl v => v.adicCompletion K

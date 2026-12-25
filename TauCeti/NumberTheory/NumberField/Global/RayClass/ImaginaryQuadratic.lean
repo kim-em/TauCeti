@@ -9,25 +9,31 @@ public import TauCeti.NumberTheory.NumberField.Global.RayClass.PurelyFinite
 import TauCeti.NumberTheory.NumberField.Quadratic.CongruenceUnits
 import TauCeti.NumberTheory.NumberField.Quadratic.Units
 import TauCeti.Algebra.CharZero.OrderOfNegOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruence unit subgroups for imaginary quadratic fields
 
-For an imaginary quadratic field `K` (`[IsTotallyComplex K]`, `finrank ℚ K = 2`) of discriminant
-`D = NumberField.discr K`, this file determines the unit congruence subgroup
-`unitsCongruenceSubgroup (Modulus.spanNat K N)` and its index in `(𝓞 K)ˣ`:
+For an imaginary quadratic field $`K` ({name}`NumberField.IsTotallyComplex` $`K`,
+$`\operatorname{finrank}(\mathbb{Q}, K) = 2`) of discriminant $`D` = {name}`NumberField.discr` $`K`,
+this file determines the unit congruence subgroup
+{name}`TauCeti.GlobalNumberFields.unitsCongruenceSubgroup` of
+{name}`TauCeti.GlobalNumberFields.Modulus.spanNat` $`K` $`N` and its index in $`(\mathcal{O} K)^x`:
 
-* `TauCeti.GlobalNumberFields.unitsCongruenceSubgroup_spanNat`: `⊤` at `N = 1`, `{±1}` at `N = 2`,
-  and `⊥` for `3 ≤ N`.
-* `TauCeti.GlobalNumberFields.index_unitsCongruenceSubgroup_spanNat_two`: `2` at `D = -4`, `3` at
-  `D = -3`, and `1` for `D < -4`.
-* `TauCeti.GlobalNumberFields.index_unitsCongruenceSubgroup_spanNat_of_three_le`: `#(𝓞 K)ˣ` (`4` at
-  `D = -4`, `6` at `D = -3`, and `2` for `D < -4`) for `3 ≤ N`.
+* {forward}`TauCeti.GlobalNumberFields.unitsCongruenceSubgroup_spanNat`: $`\top` at $`N = 1`,
+  $`\{\pm 1\}` at $`N = 2`, and $`\bot` for $`3 \le N`.
+* {forward}`TauCeti.GlobalNumberFields.index_unitsCongruenceSubgroup_spanNat_two`: $`2` at
+  $`D = -4`, $`3` at $`D = -3`, and $`1` for $`D < -4`.
+* {forward}`TauCeti.GlobalNumberFields.index_unitsCongruenceSubgroup_spanNat_of_three_le`:
+  $`\#(\mathcal{O} K)^\times` ($`4` at $`D = -4`, $`6` at $`D = -3`, and $`2` for $`D < -4`) for
+  $`3 \le N`.
 
 ## References
 
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §§2, 4.
-* D. A. Cox, *Primes of the Form x² + ny²*, §7.
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §§2, 4.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7.
 -/
 
 public section
@@ -39,8 +45,8 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K] [IsTotallyComplex K]
 
-/-- **Congruence subgroup of global units modulo `(N)` in an imaginary quadratic field**: `⊤` at
-`N = 1`, `Subgroup.zpowers (-1)` at `N = 2`, and `⊥` for `3 ≤ N`. -/
+/-- *Congruence subgroup of global units modulo $`(N)` in an imaginary quadratic field*: $`\top` at
+$`N = 1`, {lean}`Subgroup.zpowers (-1 : (𝓞 K)ˣ)` at $`N = 2`, and $`\bot` for $`3 \le N`. -/
 theorem unitsCongruenceSubgroup_spanNat (hK : finrank ℚ K = 2) (N : ℕ) [NeZero N] :
     unitsCongruenceSubgroup (Modulus.spanNat K N) =
       if N = 1 then ⊤ else if N = 2 then Subgroup.zpowers (-1) else ⊥ := by
@@ -48,8 +54,8 @@ theorem unitsCongruenceSubgroup_spanNat (hK : finrank ℚ K = 2) (N : ℕ) [NeZe
     Modulus.spanNat_finitePart,
     TauCeti.NumberField.ker_unitsMap_ringOfIntegers_quotient_span_natCast hK (NeZero.ne N)]
 
-/-- **Index of `unitsCongruenceSubgroup (Modulus.spanNat K 2)`**: `2` at `D = -4`, `3` at `D = -3`,
-and `1` for all `D < -4`. -/
+/-- *Index of {lean}`unitsCongruenceSubgroup (Modulus.spanNat K 2)`*: $`2` at $`D = -4`, $`3` at
+$`D = -3`, and $`1` for all $`D < -4`. -/
 theorem index_unitsCongruenceSubgroup_spanNat_two (hK : finrank ℚ K = 2) :
     (unitsCongruenceSubgroup (Modulus.spanNat K 2)).index =
       if discr K = -4 then 2 else if discr K = -3 then 3 else 1 := by
@@ -60,9 +66,9 @@ theorem index_unitsCongruenceSubgroup_spanNat_two (hK : finrank ℚ K = 2) :
     TauCeti.NumberField.Units.card_units_of_isTotallyComplex_of_discr hK] at hmul
   split_ifs at hmul ⊢ <;> omega
 
-/-- **Index of `unitsCongruenceSubgroup (Modulus.spanNat K N)` for `3 ≤ N`**: no unit other than
-`1` is congruent to `1` modulo `(N)`, so the index is `#(𝓞 K)ˣ` (`4` at `D = -4`, `6` at `D = -3`,
-and `2` for `D < -4`). -/
+/-- *Index of {lean}`unitsCongruenceSubgroup (Modulus.spanNat K N)` for $`3 \le N`*: no unit other
+than $`1` is congruent to $`1` modulo $`(N)`, so the index is $`\#(\mathcal{O} K)^\times` ($`4` at
+$`D = -4`, $`6` at $`D = -3`, and $`2` for $`D < -4`). -/
 theorem index_unitsCongruenceSubgroup_spanNat_of_three_le (hK : finrank ℚ K = 2) {N : ℕ}
     [NeZero N] (hN : 3 ≤ N) :
     (unitsCongruenceSubgroup (Modulus.spanNat K N)).index =

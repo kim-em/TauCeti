@@ -14,19 +14,22 @@ import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
 import TauCeti.RingTheory.FractionalIdeal.Norm
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 
+set_option doc.verso true
+
 /-!
 # Arakelov degree from a generic section
 
-A nonzero generic section `t` of a hermitian line `E` determines the fractional ideal
-`I = {a : K | a • t ∈ E}`. The degree is `-log N(I) - Σ_σ log ‖t‖_σ`, with one term for
-each complex embedding. This permits degree computations with a rational trivialization,
-even when the chosen section has denominators.
+A nonzero generic section $`t` of a hermitian line $`E` determines the fractional ideal
+$`I = \{a : K \mid a \bullet t \in E\}`. The degree is
+$`-\log N(I) - \Sigma_{\sigma} \log \|t\|_{\sigma}`, with one term for each complex embedding. This
+permits degree computations with a rational trivialization, even when the chosen section has
+denominators.
 
 ## References
 
-* P. Deligne, *Preuve des conjectures de Tate et de Shafarevitch (d'après G. Faltings)*,
+* P. Deligne, _Preuve des conjectures de Tate et de Shafarevitch (d'après G. Faltings)_,
   Séminaire Bourbaki 616, §1.1.
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127, §1.1–1.2.
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127, §1.1–1.2.
 -/
 
 public noncomputable section
@@ -41,7 +44,7 @@ variable {K E : Type*} [Field K] [AddCommGroup E] [Module (𝓞 K) E]
 
 variable [NumberField K] [Module.Finite (𝓞 K) E] [Module.Flat (𝓞 K) E]
 
-/-- The Arakelov degree from a nonzero generic section `t` is the negative logarithm of the
+/-- The Arakelov degree from a nonzero generic section {lean}`t` is the negative logarithm of the
 absolute norm of its coefficient ideal, minus the sum of its logarithmic norms. -/
 theorem lineDegree_eq_neg_log_absNorm_ofSection_sub_sum_log_genericNorm
     (hE : Module.finrank K (K ⊗[𝓞 K] E) = 1) {t : K ⊗[𝓞 K] E} (ht : t ≠ 0) :

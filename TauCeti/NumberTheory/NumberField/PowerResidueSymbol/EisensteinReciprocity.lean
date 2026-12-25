@@ -14,64 +14,75 @@ import TauCeti.NumberTheory.NumberField.PowerResidueSymbol.Cyclotomic
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.RingTheory.Ideal.Quotient.Coprime
 import TauCeti.RingTheory.Ideal.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Eisenstein reciprocity law
 
-Let `p` be an odd prime, `K = ℚ(ζ_p)` the `p`-th cyclotomic field, and `ζ` a primitive `p`-th root
-of unity, so that `𝓞 K = ℤ[ζ]`. Recall that `α ∈ 𝓞 K` is *primary* (`TauCeti.IsEisensteinPrimary`)
-if it is coprime to `ζ - 1` and congruent to a rational integer modulo `(ζ - 1) ^ 2`. Write
-`(x / 𝔞)_p` for the `p`-th power residue symbol `Ideal.powerResidueSymbolIdeal 𝔞 p` at an ideal `𝔞`
-of `𝓞 K`.
+Let $`p` be an odd prime, $`K = \mathbb{Q}(\zeta_p)` the $`p`-th cyclotomic field, and $`\zeta` a
+primitive $`p`-th root of unity, so that $`\mathcal{O} K = \mathbb{Z}[\zeta]`. Recall that
+$`\alpha \in \mathcal{O} K` is _primary_ ({name}`TauCeti.IsEisensteinPrimary`) if it is coprime to
+$`\zeta - 1` and congruent to a rational integer modulo $`(\zeta - 1)^2`. Write
+$`(x / \mathfrak{a})_p` for the $`p`-th power residue symbol `Ideal.powerResidueSymbolIdeal 𝔞 p` at
+an ideal $`\mathfrak{a}` of $`\mathcal{O} K`.
 
-**The Eisenstein reciprocity law** states that for every primary `α ∈ 𝓞 K` and every rational
-integer `a` not divisible by `p`,
+*The Eisenstein reciprocity law* states that for every primary $`\alpha \in \mathcal{O} K` and every
+rational integer $`a` not divisible by $`p`,
 
-  `(α / a)_p = (a / α)_p`,
+  $`(\alpha / a)_p = (a / \alpha)_p`,
 
-the two `p`-th power residue symbols being taken at the principal ideals `a 𝓞 K` and `α 𝓞 K`
-(`IsPrimitiveRoot.eisenstein_reciprocity`). The integer `a` may be negative, composite, `±1`, or
-non-coprime to `α` (in which case both symbols vanish); similarly `α` may be a primary unit.
+the two $`p`-th power residue symbols being taken at the principal ideals $`a \mathcal{O} K` and
+$`\alpha \mathcal{O} K` ({forward}`IsPrimitiveRoot.eisenstein_reciprocity`). The integer $`a` may be
+negative, composite, $`\pm1`, or non-coprime to $`\alpha` (in which case both symbols vanish);
+similarly $`\alpha` may be a primary unit.
 
-Before passing to rational integers, the law holds at the absolute norm of any ideal `B` of `𝓞 K`
-whose norm is prime to `p` (`IsPrimitiveRoot.eisenstein_reciprocity_absNorm`):
+Before passing to rational integers, the law holds at the absolute norm of any ideal $`B` of
+$`\mathcal{O} K` whose norm is prime to $`p`
+({forward}`IsPrimitiveRoot.eisenstein_reciprocity_absNorm`):
 
-  `(α / N B)_p = (N B / α)_p`.
+  $`(\alpha / N B)_p = (N B / \alpha)_p`.
 
-At a maximal ideal `P` coprime to `α`, the Gauss sum power `Φ((α))` satisfies both
-`Φ((α)) = ±α ^ γ` (`IsPrimitiveRoot.stickelbergerPhi_eq_or_eq_neg_stickelbergerProduct`) and
-`(Φ((α)) / P)_p = (N P / α)_p` (`Ideal.powerResidueSymbol_stickelbergerPhi`), while Galois
-equivariance of the symbol and the conjugate-product identity for `N P` give
-`(α ^ γ / P)_p = (α / N P)_p` (`Ideal.powerResidueSymbol_stickelbergerProduct`). At a rational
-prime `q ≠ p`, choosing a prime `P` of `𝓞 K` above `q` of residue degree `f ∣ p - 1` yields
-`(α / q)_p ^ f = (q / α)_p ^ f`, and since `p ∤ f` both `p`-th roots of unity agree. Multiplicative
-extension and oddness of `p` then give all rational integers `a` prime to `p`.
+At a maximal ideal $`P` coprime to $`\alpha`, the Gauss sum power $`\Phi((\alpha))` satisfies both
+$`\Phi((\alpha)) = \pm\alpha^{\gamma}`
+({name}`IsPrimitiveRoot.stickelbergerPhi_eq_or_eq_neg_stickelbergerProduct`) and
+$`(\Phi((\alpha)) / P)_p = (N P / \alpha)_p` ({name}`Ideal.powerResidueSymbol_stickelbergerPhi`),
+while Galois equivariance of the symbol and the conjugate-product identity for $`N P` give
+$`(\alpha^{\gamma} / P)_p = (\alpha / N P)_p`
+({name}`Ideal.powerResidueSymbol_stickelbergerProduct`). At a rational prime $`q \ne p`, choosing a
+prime $`P` of $`\mathcal{O} K` above $`q` of residue degree $`f \mid p - 1` yields
+$`(\alpha / q)_p^f = (q / \alpha)_p^f`, and since $`p \nmid f` both $`p`-th roots of unity agree.
+Multiplicative extension and oddness of $`p` then give all rational integers $`a` prime to $`p`.
 
-Replacing a primary `α` by the non-primary associate `ζ ^ c * α` multiplies `(α / a)_p` by
-`ζ ^ (c (|a| ^ (p - 1) - 1) / p)` while leaving `(a / α)_p` unchanged
-(`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger_pow_mul`). In particular, when
-`α` and `a` are coprime, `ζ * α` satisfies reciprocity against `a` if and only if the Fermat
-quotient vanishes modulo `p`, that is `|a| ^ (p - 1) ≡ 1 (mod p ^ 2)`
-(`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger_mul_eq_iff`).
+Replacing a primary $`\alpha` by the non-primary associate $`\zeta^c \cdot \alpha` multiplies
+$`(\alpha / a)_p` by $`\zeta^{c (|a|^{p - 1} - 1) / p}` while leaving $`(a / \alpha)_p` unchanged
+({forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger_pow_mul`). In
+particular, when $`\alpha` and $`a` are coprime, $`\zeta \cdot \alpha` satisfies reciprocity against
+$`a` if and only if the Fermat quotient vanishes modulo $`p`, that is
+$`|a|^{p - 1} \equiv 1 \pmod{p^2}`
+({forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger_mul_eq_iff`).
 
 ## Main results
 
-* `IsPrimitiveRoot.eisenstein_reciprocity_absNorm`: `(α / N B)_p = (N B / α)_p` for primary `α` and
-  an ideal `B` of `𝓞 K` whose norm is prime to `p`.
-* `IsPrimitiveRoot.eisenstein_reciprocity_natCast`: `(α / n)_p = (n / α)_p` for primary `α` and a
-  natural number `n` not divisible by `p`.
-* `IsPrimitiveRoot.eisenstein_reciprocity`: **the Eisenstein reciprocity law**
-  `(α / a)_p = (a / α)_p` for primary `α` and an integer `a` not divisible by `p`.
-* `IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger_pow_mul`:
-  `((ζ ^ c * α) / a)_p = ζ ^ (c (|a| ^ (p - 1) - 1) / p) · (a / (ζ ^ c * α))_p`.
-* `IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger_mul_eq_iff`: for `α` coprime
-  to `a`, `((ζ * α) / a)_p = (a / (ζ * α))_p ↔ |a| ^ (p - 1) ≡ 1 (mod p ^ 2)`.
+* {forward}`IsPrimitiveRoot.eisenstein_reciprocity_absNorm`: $`(\alpha / N B)_p = (N B / \alpha)_p`
+  for primary $`\alpha` and an ideal $`B` of $`\mathcal{O} K` whose norm is prime to $`p`.
+* {forward}`IsPrimitiveRoot.eisenstein_reciprocity_natCast`: $`(\alpha / n)_p = (n / \alpha)_p` for
+  primary $`\alpha` and a natural number $`n` not divisible by $`p`.
+* {forward}`IsPrimitiveRoot.eisenstein_reciprocity`: *the Eisenstein reciprocity law*
+  $`(\alpha / a)_p = (a / \alpha)_p` for primary $`\alpha` and an integer $`a` not divisible by
+  $`p`.
+* {forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger_pow_mul`:
+  $`((\zeta^c \cdot \alpha) / a)_p = \zeta^{c (|a|^{p - 1} - 1) / p} \cdot (a / (\zeta^c \cdot \alpha))_p`.
+* {forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger_mul_eq_iff`: for
+  $`\alpha` coprime to $`a`,
+  $`((\zeta \cdot \alpha) / a)_p = (a / (\zeta \cdot \alpha))_p \iff |a|^{p - 1} \equiv 1 \pmod{p^2}`.
 
 ## References
 
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §4, Theorem 4.1 and (25).
-* N. Xu, *Reciprocity Laws*, §6, Theorem 6.9 and Corollary 6.13.
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 14, §2,
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §4, Theorem 4.1 and (25).
+* N. Xu, _Reciprocity Laws_, §6, Theorem 6.9 and Corollary 6.13.
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 14, §2,
   Theorem 1.
 -/
 
@@ -84,8 +95,8 @@ namespace IsPrimitiveRoot
 variable {p : ℕ} [Fact p.Prime] {K : Type*} [Field K] [NumberField K]
   [IsCyclotomicExtension {p} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ p)
 
-/-- Eisenstein reciprocity at the norm of a maximal ideal `P` whose norm is prime to `p`:
-`(α / N P)_p = (N P / α)_p`. -/
+/-- Eisenstein reciprocity at the norm of a maximal ideal {lean}`P` whose norm is prime to
+{lean}`p`: $`(\alpha / N P)_p = (N P / \alpha)_p`. -/
 private theorem eisenstein_reciprocity_absNorm_of_isMaximal (hp2 : p ≠ 2) {α : 𝓞 K}
     (hα : TauCeti.IsEisensteinPrimary hζ.toInteger α) {P : Ideal (𝓞 K)} [P.IsMaximal]
     (hP : (absNorm P).Coprime p) :
@@ -104,10 +115,10 @@ private theorem eisenstein_reciprocity_absNorm_of_isMaximal (hp2 : p ≠ 2) {α 
   · rw [powerResidueSymbolIdeal_mk_eq_zero_iff.mpr hcop,
       powerResidueSymbolIdeal_mk_eq_zero_iff.mpr (mt IsCoprime.symm hcop)]
 
-/-- **Eisenstein reciprocity at the norm of an ideal.** Let `p` be an odd prime, `K = ℚ(ζ_p)`,
-`α ∈ 𝓞 K` primary, and `B` an ideal of `𝓞 K` whose norm is prime to `p`. Then
-`(α / N B)_p = (N B / α)_p`, the symbols being taken at the principal ideals `(N B) 𝓞 K` and
-`α 𝓞 K`. -/
+/-- *Eisenstein reciprocity at the norm of an ideal.* Let {lean}`p` be an odd prime,
+$`K = \mathbb{Q}(\zeta_p)`, $`\alpha \in \mathcal{O} K` primary, and {lean}`B` an ideal of
+{lean}`𝓞 K` whose norm is prime to {lean}`p`. Then $`(\alpha / N B)_p = (N B / \alpha)_p`, the
+symbols being taken at the principal ideals $`(N B) \mathcal{O} K` and $`\alpha \mathcal{O} K`. -/
 theorem eisenstein_reciprocity_absNorm (hp2 : p ≠ 2) {α : 𝓞 K}
     (hα : TauCeti.IsEisensteinPrimary hζ.toInteger α) {B : Ideal (𝓞 K)}
     (hB : (absNorm B).Coprime p) :
@@ -134,8 +145,8 @@ theorem eisenstein_reciprocity_absNorm (hp2 : p ≠ 2) {α : 𝓞 K}
     rw [hspan, powerResidueSymbolIdeal_mul_right hNP hNB, map_mul, Nat.cast_mul, map_mul, map_mul,
       hζ.eisenstein_reciprocity_absNorm_of_isMaximal hp2 hα hB.1, ih hB.2]
 
-/-- Eisenstein reciprocity between a primary `α ∈ 𝓞 K` and a rational prime `q ≠ p`:
-`(α / q)_p = (q / α)_p`. -/
+/-- Eisenstein reciprocity between a primary $`\alpha \in \mathcal{O} K` and a rational prime
+$`q \ne p`: $`(\alpha / q)_p = (q / \alpha)_p`. -/
 private theorem eisenstein_reciprocity_natPrime (hp2 : p ≠ 2) {α : 𝓞 K}
     (hα : TauCeti.IsEisensteinPrimary hζ.toInteger α) {q : ℕ} (hq : q.Prime) (hqp : ¬ p ∣ q) :
     powerResidueSymbolIdeal (span {(q : 𝓞 K)}) p (Ideal.Quotient.mk _ α) =
@@ -167,9 +178,10 @@ private theorem eisenstein_reciprocity_natPrime (hp2 : p ≠ 2) {α : 𝓞 K}
   exact (TauCeti.pow_left_inj_of_pow_eq_one_of_coprime (powerResidueSymbolIdeal_pow_eq_one hu₁)
     (powerResidueSymbolIdeal_pow_eq_one hu₂) (hp.coprime_iff_not_dvd.mpr hpf)).mp hrec
 
-/-- **Eisenstein reciprocity for natural numbers.** Let `p` be an odd prime, `K = ℚ(ζ_p)`,
-`α ∈ 𝓞 K` primary, and `n` a natural number not divisible by `p`. Then `(α / n)_p = (n / α)_p`,
-the symbols being taken at the principal ideals `n 𝓞 K` and `α 𝓞 K`. -/
+/-- *Eisenstein reciprocity for natural numbers.* Let {lean}`p` be an odd prime,
+$`K = \mathbb{Q}(\zeta_p)`, $`\alpha \in \mathcal{O} K` primary, and {lean}`n` a natural number not
+divisible by {lean}`p`. Then $`(\alpha / n)_p = (n / \alpha)_p`, the symbols being taken at the
+principal ideals $`n \mathcal{O} K` and $`\alpha \mathcal{O} K`. -/
 theorem eisenstein_reciprocity_natCast (hp2 : p ≠ 2) {α : 𝓞 K}
     (hα : TauCeti.IsEisensteinPrimary hζ.toInteger α) {n : ℕ} (hn : ¬ p ∣ n) :
     powerResidueSymbolIdeal (span {(n : 𝓞 K)}) p (Ideal.Quotient.mk _ α) =
@@ -192,10 +204,11 @@ theorem eisenstein_reciprocity_natCast (hp2 : p ≠ 2) {α : 𝓞 K}
     rw [hspan, powerResidueSymbolIdeal_mul_right hq_ne hm_ne, Nat.cast_mul, map_mul, map_mul,
       hζ.eisenstein_reciprocity_natPrime hp2 hα hq hqp, ih m hmn hmp]
 
-/-- **The Eisenstein reciprocity law.** Let `p` be an odd prime, `K = ℚ(ζ_p)`, `α ∈ 𝓞 K` primary,
-and `a` a rational integer not divisible by `p`. Then `(α / a)_p = (a / α)_p`, the `p`-th power
-residue symbols being taken at the principal ideals `a 𝓞 K` and `α 𝓞 K`. The integer `a` may be
-negative, composite, `±1`, or not coprime to `α` (in which case both sides vanish). -/
+/-- *The Eisenstein reciprocity law.* Let {lean}`p` be an odd prime, $`K = \mathbb{Q}(\zeta_p)`,
+$`\alpha \in \mathcal{O} K` primary, and {lean}`a` a rational integer not divisible by {lean}`p`.
+Then $`(\alpha / a)_p = (a / \alpha)_p`, the {lean}`p`-th power residue symbols being taken at the
+principal ideals $`a \mathcal{O} K` and $`\alpha \mathcal{O} K`. The integer {lean}`a` may be
+negative, composite, $`\pm1`, or not coprime to {lean}`α` (in which case both sides vanish). -/
 theorem eisenstein_reciprocity (hp2 : p ≠ 2) {α : 𝓞 K}
     (hα : TauCeti.IsEisensteinPrimary hζ.toInteger α) {a : ℤ} (ha : ¬ (p : ℤ) ∣ a) :
     powerResidueSymbolIdeal (span {(a : 𝓞 K)}) p (Ideal.Quotient.mk _ α) =
@@ -208,9 +221,10 @@ theorem eisenstein_reciprocity (hp2 : p ≠ 2) {α : 𝓞 K}
   · conv_rhs => rw [h, Int.cast_neg, Int.cast_natCast]
     rw [map_neg, powerResidueSymbolIdeal_neg (hp.odd_of_ne_two hp2)]
 
-/-- **Eisenstein reciprocity for a `ζ`-power associate of a primary element.** Replacing a primary
-`α` by `ζ ^ c * α` multiplies `(α / a)_p` by `ζ ^ (c (|a| ^ (p - 1) - 1) / p)` while leaving the
-ideal `α 𝓞 K` and hence `(a / α)_p` unchanged. -/
+/-- *Eisenstein reciprocity for a {lean}`ζ`-power associate of a primary element.* Replacing a
+primary {lean}`α` by $`\zeta^c \cdot \alpha` multiplies $`(\alpha / a)_p` by
+$`\zeta^{c (|a|^{p - 1} - 1) / p}` while leaving the ideal $`\alpha \mathcal{O} K` and hence
+$`(a / \alpha)_p` unchanged. -/
 theorem powerResidueSymbolIdeal_span_intCast_mk_toInteger_pow_mul (hp2 : p ≠ 2) {α : 𝓞 K}
     (hα : TauCeti.IsEisensteinPrimary hζ.toInteger α) {a : ℤ} (ha : ¬ (p : ℤ) ∣ a) (c : ℕ) :
     powerResidueSymbolIdeal (span {(a : 𝓞 K)}) p (Ideal.Quotient.mk _ (hζ.toInteger ^ c * α)) =
@@ -226,9 +240,10 @@ theorem powerResidueSymbolIdeal_span_intCast_mk_toInteger_pow_mul (hp2 : p ≠ 2
     hζ.powerResidueSymbolIdeal_span_intCast_mk_toInteger_of_coprime hna, Nat.totient_prime hp,
     ← pow_mul, mul_comm _ c, hζ.eisenstein_reciprocity hp2 hα ha]
 
-/-- **When the non-primary associate `ζ * α` satisfies reciprocity against `a`.** For primary `α`
-coprime to a rational integer `a` with `p ∤ a`, the equality `((ζ * α) / a)_p = (a / (ζ * α))_p`
-holds if and only if `|a| ^ (p - 1) ≡ 1 (mod p ^ 2)`. -/
+/-- *When the non-primary associate $`\zeta \cdot \alpha` satisfies reciprocity against {lean}`a`.*
+For primary {lean}`α` coprime to a rational integer {lean}`a` with $`p \nmid a`, the equality
+$`((\zeta \cdot \alpha) / a)_p = (a / (\zeta \cdot \alpha))_p` holds if and only if
+$`|a|^{p - 1} \equiv 1 \pmod{p^2}`. -/
 theorem powerResidueSymbolIdeal_span_intCast_mk_toInteger_mul_eq_iff (hp2 : p ≠ 2) {α : 𝓞 K}
     (hα : TauCeti.IsEisensteinPrimary hζ.toInteger α) {a : ℤ} (ha : ¬ (p : ℤ) ∣ a)
     (hcop : IsCoprime (span {α}) (span {(a : 𝓞 K)})) :
@@ -267,7 +282,8 @@ section Cubic
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {3} ℚ K]
   {ζ : K} (hζ : IsPrimitiveRoot ζ 3)
 
-/-- The element `π = -1 - 3ω` of `ℤ[ω]` (of norm `7`) is Eisenstein-primary. -/
+/-- The element $`\pi = -1 - 3\omega` of $`\mathbb{Z}[\omega]` (of norm $`7`) is Eisenstein-primary.
+-/
 private theorem isEisensteinPrimary_neg_one_sub_three_mul :
     TauCeti.IsEisensteinPrimary hζ.toInteger ((-1 : 𝓞 K) - 3 * hζ.toInteger) := by
   have hx : ¬ hζ.toInteger - 1 ∣ (-1 : 𝓞 K) - 3 * hζ.toInteger := by
@@ -284,7 +300,7 @@ private theorem isEisensteinPrimary_neg_one_sub_three_mul :
     push_cast; ring
   simpa using (hζ.isEisensteinPrimary_toInteger_pow_mul_iff (by decide) hx hab 0).mpr (by decide)
 
-/-- The cubic residue symbol `((-1 - 3ω) / 2)_3` equals `ω ^ 2`. -/
+/-- The cubic residue symbol $`((-1 - 3\omega) / 2)_3` equals $`\omega^2`. -/
 private theorem powerResidueSymbolIdeal_two_neg_one_sub_three_mul :
     powerResidueSymbolIdeal (span {((2 : ℤ) : 𝓞 K)}) 3
         (Ideal.Quotient.mk _ ((-1 : 𝓞 K) - 3 * hζ.toInteger)) =

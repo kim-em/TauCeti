@@ -8,18 +8,21 @@ module
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.Different.Exponent
 public import TauCeti.NumberTheory.NumberField.FixedField
 public import TauCeti.RingTheory.DedekindDomain.Different.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The different exponent in a fixed field
 
-For a finite Galois extension `L/K`, the coefficient of the different of a fixed field `Lᴴ/K`
-at the prime below `Q` is determined by how many elements of each ramification group at `Q`
-lie outside `H`. The ramification index of `Q` over that prime clears the denominator in this
+For a finite Galois extension $`L/K`, the coefficient of the different of a fixed field $`L^H/K`
+at the prime below $`Q` is determined by how many elements of each ramification group at $`Q`
+lie outside $`H`. The ramification index of $`Q` over that prime clears the denominator in this
 formula. It follows from Hilbert's different formula and transitivity of the different.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IV, §§1–2.
+* J.-P. Serre, _Local Fields_, Chapter IV, §§1–2.
 -/
 
 public section
@@ -36,7 +39,7 @@ variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
   [Algebra K L] [IsGalois K L]
 
 /-- The two families of ramification group cardinalities that occur in
-`ramificationIdx_mul_multiplicity_differentIdeal_fixedField` have finite support. -/
+{forward}`ramificationIdx_mul_multiplicity_differentIdeal_fixedField` have finite support. -/
 private theorem hasFiniteSupport_card_ramificationGroup_sub
     (w : HeightOneSpectrum (𝓞 L)) (H : Subgroup (L ≃ₐ[K] L)) :
     Function.HasFiniteSupport (fun i : ℕ ↦
@@ -57,8 +60,8 @@ private theorem hasFiniteSupport_card_ramificationGroup_sub
     exact hi (hg i (Nat.le_of_not_lt hlt))
   refine ⟨key _ fun i hiN ↦ ?_, key _ fun i hiN ↦ ?_⟩ <;> rw [hN i hiN] <;> simp
 
-/-- The sum over the ramification groups of `L/K` of the cardinalities minus one splits into the
-sum for the subgroup `H` and the sum of the numbers of elements outside `H`. -/
+/-- The sum over the ramification groups of $`L/K` of the cardinalities minus one splits into the
+sum for the subgroup {lean}`H` and the sum of the numbers of elements outside {lean}`H`. -/
 private theorem finsum_card_ramificationGroup_sub_one_eq_add
     (w : HeightOneSpectrum (𝓞 L)) (H : Subgroup (L ≃ₐ[K] L)) :
     (∑ᶠ i : ℕ, (Nat.card (w.asIdeal.ramificationGroup (L ≃ₐ[K] L) i) - 1)) =
@@ -81,8 +84,8 @@ private theorem finsum_card_ramificationGroup_sub_one_eq_add
   omega
 
 omit [IsGalois K L] in
-/-- The different exponent of `L` over the fixed field `Lᴴ` at `w` is the sum of the cardinalities
-minus one of the ramification groups of `w` inside `H`. -/
+/-- The different exponent of {lean}`L` over the fixed field $`L^H` at {lean}`w` is the sum of the
+cardinalities minus one of the ramification groups of {lean}`w` inside {lean}`H`. -/
 private theorem multiplicity_differentIdeal_fixedField_top
     (w : HeightOneSpectrum (𝓞 L)) (H : Subgroup (L ≃ₐ[K] L)) :
     multiplicity w.asIdeal (differentIdeal (𝓞 ↥(fixedField H)) (𝓞 L)) =
@@ -98,9 +101,9 @@ private theorem multiplicity_differentIdeal_fixedField_top
     congrArg (fun n : ℕ => n - 1)
       (Ideal.card_inertia_fixedField_eq_card_inf (w.asIdeal ^ (i + 1)) H)
 
-/-- **The different exponent of a fixed field from its permutation action.** The ramification
-index over the selected prime of `Lᴴ` times its different exponent is the sum, over the lower
-ramification groups at `Q`, of the numbers of elements outside `H`. -/
+/-- *The different exponent of a fixed field from its permutation action.* The ramification
+index over the selected prime of $`L^H` times its different exponent is the sum, over the lower
+ramification groups at $`Q`, of the numbers of elements outside {lean}`H`. -/
 theorem ramificationIdx_mul_multiplicity_differentIdeal_fixedField
     (w : HeightOneSpectrum (𝓞 L)) (H : Subgroup (L ≃ₐ[K] L)) :
     w.asIdeal.ramificationIdx (𝓞 ↥(fixedField H)) *

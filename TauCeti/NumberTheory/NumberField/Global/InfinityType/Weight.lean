@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.InfinityType.Units
 import TauCeti.Algebra.BigOperators.Perm
 import TauCeti.NumberTheory.NumberField.Embeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight of an infinity type from one norm value
@@ -19,13 +22,13 @@ conjugation of the algebraic embeddings.
 
 ## Main results
 
-* `eq_of_forall_add_apply_conjugate_eq_of_norm_embeddingCharacter_eq`
+* {forward (full := TauCeti.GlobalNumberFields.AlgebraicInfinityType.eq_of_forall_add_apply_conjugate_eq_of_norm_embeddingCharacter_eq)}`eq_of_forall_add_apply_conjugate_eq_of_norm_embeddingCharacter_eq`
   identifies an arbitrary common conjugate-pair weight from a single norm value.
-* `forall_add_apply_conjugate_eq_of_finiteIndex_of_norm_embeddingCharacter_eq`
+* {forward (full := TauCeti.GlobalNumberFields.AlgebraicInfinityType.forall_add_apply_conjugate_eq_of_finiteIndex_of_norm_embeddingCharacter_eq)}`forall_add_apply_conjugate_eq_of_finiteIndex_of_norm_embeddingCharacter_eq`
   determines the weight for the complex embeddings.
-* `eq_of_forall_add_apply_comp_eq_of_forall_add_apply_conjugate_eq`
+* {forward (full := TauCeti.GlobalNumberFields.AlgebraicInfinityType.eq_of_forall_add_apply_comp_eq_of_forall_add_apply_conjugate_eq)}`eq_of_forall_add_apply_comp_eq_of_forall_add_apply_conjugate_eq`
   identifies common sums transported by an endomorphism and by complex conjugation.
-* `forall_add_apply_comp_eq_of_finiteIndex_of_norm_embeddingCharacter_eq`
+* {forward (full := TauCeti.GlobalNumberFields.AlgebraicInfinityType.forall_add_apply_comp_eq_of_finiteIndex_of_norm_embeddingCharacter_eq)}`forall_add_apply_comp_eq_of_finiteIndex_of_norm_embeddingCharacter_eq`
   gives the conjugation relation for embeddings into an algebraically closed field.
 -/
 

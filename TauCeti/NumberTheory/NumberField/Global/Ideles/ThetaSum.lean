@@ -25,11 +25,12 @@ set_option doc.verso true
 # Idelic theta sums as Riemann sums
 
 Let $`K` be a number field, $`d` a finite idele and $`r` real. The *adelic tent* at an idele $`x` is
-`tent_{d,r}(x) = max (r - dist (x_∞, 1)) 0` if `d (x_f - 1) ∈ Ô_K` and $`0` otherwise, with
-$`x_{\infty}` read in the mixed space $`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}` with its sup norm.
-The *idelic theta sum* of an idele $`b` is `Θ_r(b) = ∑_{γ ∈ Kˣ} tent_{d,r}(γ b)`, the sum of the
-tent over the coset of $`b` modulo the principal ideles. It has finitely many nonzero terms and is
-invariant under the principal ideles. The main theorem says that for $`r \le 1` the theta sum
+$`\operatorname{tent}_{d,r}(x) = \max(r - \operatorname{dist}(x_{\infty}, 1), 0)` if
+$`d(x_f - 1) \in \hat{O}_K` and $`0` otherwise, with $`x_{\infty}` read in the mixed space
+$`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}` with its sup norm. The *idelic theta sum* of an idele
+$`b` is $`\Theta_r(b) = \sum_{\gamma \in K^{\times}} \operatorname{tent}_{d,r}(\gamma b)`, the sum
+of the tent over the coset of $`b` modulo the principal ideles. It has finitely many nonzero terms
+and is invariant under the principal ideles. The main theorem says that for $`r \le 1` the theta sum
 depends, up to an error, only on the module $`|b|` of $`b`: there are $`\delta > 0` and $`C > 0`
 such that for every $`l \ge 0` some real $`i` satisfies
 
@@ -42,11 +43,14 @@ character against a tent to a neighbourhood of $`s = 1` without Poisson summatio
 analytic at $`s = 1` only when the character cancels the main term, which depends only on the
 module; for the trivial character it can have a pole there.
 
-The $`\gamma \in K` with `d (γ b_f - 1) ∈ Ô_K` form a coset of the fractional ideal $`\mathfrak{a}`
-of $`(d b_f)^{-1}`, nonempty by strong approximation, so the points $`b_{\infty} \sigma(\gamma)`
-with `tent_{d,r}(γ b) ≠ 0` lie in a translate of the lattice $`\Lambda = b_{\infty} \mathfrak{a}`,
-of covolume $`|b| \cdot [d]^{-1} \cdot 2^{-r_2} \sqrt{|}d_K|`, where $`|b|` is the module of $`b`
-and `[d] = FiniteAdeleRing.genIndex K d` is the generalized index of $`d`. Hence these $`\gamma` are
+The $`\gamma \in K` with $`d(\gamma b_f - 1) \in \hat{O}_K` form a coset of the fractional ideal
+$`\mathfrak{a}` of $`(d b_f)^{-1}`, nonempty by strong approximation, so the points
+$`b_{\infty} \sigma(\gamma)` with $`\operatorname{tent}_{d,r}(\gamma b) \ne 0` lie in a translate of
+the lattice $`\Lambda = b_{\infty} \mathfrak{a}`, of covolume
+$`|b| \cdot [d]^{-1} \cdot 2^{-r_2} \sqrt{|}d_K|`, where $`|b|` is the module of $`b` and
+$`[d] = \operatorname{genIndex}(K, d)`
+({name (full := NumberField.FiniteAdeleRing.genIndex)}`FiniteAdeleRing.genIndex`) is the
+generalized index of $`d`. Hence these $`\gamma` are
 finitely many, and by Minkowski's theorem for the unit ball
 ({name}`ZLattice.exists_ne_zero_mem_norm_le`) $`\Lambda` has a nonzero vector of norm
 $`O(|b|^{1/n})`, where
@@ -65,7 +69,7 @@ $`r \le 1`. For larger $`h` the bound holds with $`i = 0`, as $`\Theta_{r/3} \le
 
 ## Main definitions
 
-* {forward}`TauCeti.GlobalNumberFields.adelicTent`: the adelic tent `tent_{d,r}`.
+* {forward}`TauCeti.GlobalNumberFields.adelicTent`: the adelic tent $`\operatorname{tent}_{d,r}`.
 * {forward}`TauCeti.GlobalNumberFields.thetaSum`: the idelic theta sum $`\Theta_r`.
 
 ## Main results
@@ -107,13 +111,13 @@ Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
 [grh/src/Lib/ClassField/HeckeL/IdelicThetaSum.lean][IdelicThetaSum], declarations
 {forward (full := TauCeti.GlobalNumberFields.adelicTent)}`adelicTent`,
-`dist_le_and_mem_of_adelicTent_ne_zero`,
+{forward}`TauCeti.GlobalNumberFields.dist_le_and_mem_of_adelicTent_ne_zero`,
 {forward (full := TauCeti.GlobalNumberFields.thetaSum)}`thetaSum`,
 {forward (full := TauCeti.GlobalNumberFields.exists_abs_sub_thetaSum_le_mul_rpow)}`exists_abs_sub_thetaSum_le_mul_rpow`
-and `exists_abs_sub_thetaSum_le`: the route of the Riemann-sum estimate, whose boundary terms at
-radius $`r/3` are bounded by the sum at radius $`r`, is theirs. The theta sum, its invariance and
-the Riemann-sum estimate are based on https://github.com/TauCetiProject/TauCeti/pull/47174 by
-Dharmavati213.
+and {forward}`TauCeti.GlobalNumberFields.exists_abs_sub_thetaSum_le`: the route of the Riemann-sum
+estimate, whose boundary terms at radius $`r/3` are bounded by the sum at radius $`r`, is theirs.
+The theta sum, its invariance and the Riemann-sum estimate are based on
+https://github.com/TauCetiProject/TauCeti/pull/47174 by Dharmavati213.
 
 [IdelicThetaSum]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeL/IdelicThetaSum.lean
 -/
@@ -202,7 +206,7 @@ private theorem mem_thetaIdeal {d : 𝔸ᶠ[K]ˣ} {b : 𝕀} {α : K} :
   rw [thetaIdeal, ← FiniteAdeleRing.algebraMap_mem_finiteAdelicIdeal_iff,
     FiniteAdeleRing.mem_finiteAdelicIdeal_iff _ rfl, inv_inv]
 
-/-- The finite condition of the tent at $`\gamma b` reads `d b_f γ - d ∈ Ô`. -/
+/-- The finite condition of the tent at $`\gamma b` reads $`d b_f \gamma - d \in \hat{O}`. -/
 private theorem mul_sub_one_unitEmbedding_mul (d : 𝔸ᶠ[K]ˣ) (γ : Kˣ) (b : 𝕀) :
     (d : 𝔸ᶠ[K]) * (((IdeleGroup.unitEmbedding (𝓞 K) K γ * b : 𝕀) : 𝔸[K]).2 - 1) =
       ((d * IdeleGroup.toFiniteIdele (𝓞 K) K b : 𝔸ᶠ[K]ˣ) : 𝔸ᶠ[K]) * algebraMap K _ γ - d := by
@@ -220,7 +224,7 @@ private theorem ringEquiv_mixedSpace_unitEmbedding_mul (γ : Kˣ) (b : 𝕀) :
     IdeleGroup.coe_toMixedUnits, mul_comm]
 
 /-- The $`\gamma \in K` for which the idele $`\gamma b` satisfies the finite condition of the tent,
-`d (γ b_f - 1) = d b_f γ - d ∈ Ô`: a coset of $`\mathfrak{a}`. -/
+$`d(\gamma b_f - 1) = d b_f \gamma - d \in \hat{O}`: a coset of $`\mathfrak{a}`. -/
 private def thetaCoset (d : 𝔸ᶠ[K]ˣ) (b : 𝕀) : Set K :=
   {γ | ((d * IdeleGroup.toFiniteIdele (𝓞 K) K b : 𝔸ᶠ[K]ˣ) : 𝔸ᶠ[K]) * algebraMap K _ γ - d ∈
     FiniteAdeleRing.integralAdeles (𝓞 K) K}
@@ -253,7 +257,8 @@ private theorem add_mem_thetaCoset {d : 𝔸ᶠ[K]ˣ} {b : 𝕀} {γ₀ α : K}
   rw [sub_add_eq_add_sub, ← mul_add, ← map_add] at h
   exact mem_thetaCoset.2 h
 
-/-- By strong approximation the coset is nonempty: some $`\gamma \in K` has `d b_f γ - d ∈ Ô`. -/
+/-- By strong approximation the coset is nonempty: some $`\gamma \in K` has
+$`d b_f \gamma - d \in \hat{O}`. -/
 private theorem nonempty_thetaCoset (d : 𝔸ᶠ[K]ˣ) (b : 𝕀) : (thetaCoset d b).Nonempty := by
   set e := d * IdeleGroup.toFiniteIdele (𝓞 K) K b
   obtain ⟨γ, hγ⟩ := FiniteAdeleRing.exists_sub_algebraMap_mem_finiteAdelicIdeal
@@ -292,8 +297,9 @@ private theorem mem_thetaLattice {d : 𝔸ᶠ[K]ˣ} {b : 𝕀} {y : mixedSpace K
     mixedSpaceMulIdele_apply, map_inv]
   rw [eq_comm, Units.inv_mul_eq_iff_eq_mul, eq_comm]
 
-/-- The constant $`[d]^{-1} \cdot 2^{-r_2} \sqrt{|}d_K|`, with `[d] = FiniteAdeleRing.genIndex K d`:
-the covolume of $`\Lambda = b_{\infty} \mathfrak{a}` is $`|b|` times it. -/
+/-- The constant $`[d]^{-1} \cdot 2^{-r_2} \sqrt{|}d_K|`, with
+$`[d] = \operatorname{genIndex}(K, d)` ({name}`FiniteAdeleRing.genIndex`): the covolume of
+$`\Lambda = b_{\infty} \mathfrak{a}` is $`|b|` times it. -/
 private def thetaCovolumeConst (d : 𝔸ᶠ[K]ˣ) : ℝ :=
   (FiniteAdeleRing.genIndex K d : ℝ)⁻¹ *
     ((2⁻¹ : ℝ) ^ InfinitePlace.nrComplexPlaces K * √|(discr K : ℝ)|)
@@ -306,7 +312,7 @@ private theorem thetaCovolumeConst_pos (d : 𝔸ᶠ[K]ˣ) : 0 < thetaCovolumeCon
   positivity
 
 /-- The norm of $`\mathfrak{a}` is $`N(\mathfrak{a}) = [d]^{-1} |b_f|`, with
-`[d] = FiniteAdeleRing.genIndex K d`. -/
+$`[d] = \operatorname{genIndex}(K, d)` ({name}`FiniteAdeleRing.genIndex`). -/
 private theorem absNorm_thetaIdeal (d : 𝔸ᶠ[K]ˣ) (b : 𝕀) :
     (FractionalIdeal.absNorm (thetaIdeal d b : FractionalIdeal (𝓞 K)⁰ K) : ℝ) =
       (FiniteAdeleRing.genIndex K d : ℝ)⁻¹ *
@@ -320,7 +326,8 @@ private theorem absNorm_thetaIdeal (d : 𝔸ᶠ[K]ˣ) (b : 𝕀) :
 open scoped Classical in
 /-- The covolume of $`\Lambda = b_{\infty} \mathfrak{a}` is
 $`|N(b_{\infty})| \cdot N(\mathfrak{a}) \cdot 2^{-r_2} \sqrt{|}d_K|`, with
-$`N(\mathfrak{a}) = [d]^{-1} |b_f|` and `[d] = FiniteAdeleRing.genIndex K d`. -/
+$`N(\mathfrak{a}) = [d]^{-1} |b_f|` and $`[d] = \operatorname{genIndex}(K, d)`
+({name}`FiniteAdeleRing.genIndex`). -/
 private theorem covolume_thetaLattice (d : 𝔸ᶠ[K]ˣ) (b : 𝕀) :
     ZLattice.covolume (thetaLattice d b) = ((ideleNorm b : ℝ≥0) : ℝ) * thetaCovolumeConst d := by
   have hdet : |(mixedSpaceMulIdele K b⁻¹).toLinearMap.det| =
@@ -366,8 +373,8 @@ theorem exists_ne_zero_norm_mul_mixedEmbedding_le (d : 𝔸ᶠ[K]ˣ) :
   rwa [← IdeleGroup.coe_toMixedUnits, ← Real.mul_rpow hA.le hl.le]
 
 /-- *The tents at the $`\gamma b` have finite support*: the points $`b_{\infty} \sigma(\gamma)` of
-the $`\gamma \in K^x` with `tent_{d,r}(γ b) ≠ 0` lie in a translate of the discrete lattice
-$`b_{\infty} \mathfrak{a}` and in the ball of radius {lean}`r` about $`1`. -/
+the $`\gamma \in K^x` with $`\operatorname{tent}_{d,r}(\gamma b) \ne 0` lie in a translate of the
+discrete lattice $`b_{\infty} \mathfrak{a}` and in the ball of radius {lean}`r` about $`1`. -/
 theorem hasFiniteSupport_adelicTent_unitEmbedding_mul (d : 𝔸ᶠ[K]ˣ) (r : ℝ) (b : 𝕀) :
     HasFiniteSupport fun γ : Kˣ ↦ adelicTent d r (IdeleGroup.unitEmbedding (𝓞 K) K γ * b) := by
   classical
@@ -396,9 +403,10 @@ theorem summable_adelicTent_unitEmbedding_mul (d : 𝔸ᶠ[K]ˣ) (r : ℝ) (b : 
 
 /-! ### The theta sum -/
 
-/-- *The idelic theta sum* `Θ_r(b) = ∑_{γ ∈ Kˣ} tent_{d,r}(γ b)`: the sum of the adelic tent over
-the coset of {lean}`b` modulo the principal ideles. Only finitely many terms are nonzero
-({name}`TauCeti.GlobalNumberFields.hasFiniteSupport_adelicTent_unitEmbedding_mul`). -/
+/-- *The idelic theta sum*
+$`\Theta_r(b) = \sum_{\gamma \in K^{\times}} \operatorname{tent}_{d,r}(\gamma b)`: the sum of the
+adelic tent over the coset of {lean}`b` modulo the principal ideles. Only finitely many terms are
+nonzero ({name}`TauCeti.GlobalNumberFields.hasFiniteSupport_adelicTent_unitEmbedding_mul`). -/
 def thetaSum (d : 𝔸ᶠ[K]ˣ) (r : ℝ) (b : 𝕀) : ℝ :=
   ∑' γ : Kˣ, adelicTent d r (IdeleGroup.unitEmbedding (𝓞 K) K γ * b)
 
@@ -623,8 +631,8 @@ theorem exists_abs_thetaSum_sub_thetaSum_le_mul_rpow (d : 𝔸ᶠ[K]ˣ) {r : ℝ
         exact add_le_add (hi b rfl) (hi b' (by rw [hb]))
 
 open scoped Classical in
-/-- The adelic tent {lean}`adelicTent d r` is the indicator of `{x | d * (x_f - 1) ∈ Ô_K}` times the
-archimedean tent function. -/
+/-- The adelic tent {lean}`adelicTent d r` is the indicator of
+$`\{x \mid d (x_f - 1) \in \hat{O}_K\}` times the archimedean tent function. -/
 theorem adelicTent_eq_indicator (d : 𝔸ᶠ[K]ˣ) (r : ℝ) :
     adelicTent d r =
       Set.indicator
@@ -635,7 +643,7 @@ theorem adelicTent_eq_indicator (d : 𝔸ᶠ[K]ˣ) (r : ℝ) :
   simp [adelicTent, Set.indicator_apply]
 
 open scoped Classical in
-/-- The adelic tent function {lean}`adelicTent d r` is measurable on `𝔸_K^×`. -/
+/-- The adelic tent function {lean}`adelicTent d r` is measurable on $`\mathbb{A}_K^{\times}`. -/
 theorem measurable_adelicTent (d : 𝔸ᶠ[K]ˣ) (r : ℝ) : Measurable (adelicTent d r) := by
   rw [adelicTent_eq_indicator]
   have hopen :
@@ -649,7 +657,7 @@ theorem measurable_adelicTent (d : 𝔸ᶠ[K]ˣ) (r : ℝ) : Measurable (adelicT
         (continuous_fst.comp Units.continuous_val)).dist continuous_const)).max continuous_const
   exact hcont.measurable.indicator hopen.measurableSet
 
-/-- The idelic theta sum {lean}`thetaSum d r` is measurable on `𝔸_K^×`. -/
+/-- The idelic theta sum {lean}`thetaSum d r` is measurable on $`\mathbb{A}_K^{\times}`. -/
 theorem measurable_thetaSum (d : 𝔸ᶠ[K]ˣ) (r : ℝ) : Measurable (thetaSum d r) := by
   have : Countable Kˣ := Units.val_injective.countable
   have hdef : thetaSum d r = fun b ↦
@@ -659,8 +667,8 @@ theorem measurable_thetaSum (d : 𝔸ᶠ[K]ˣ) (r : ℝ) : Measurable (thetaSum 
   exact Measurable.tsum fun γ ↦
     (measurable_adelicTent d r).comp (continuous_const.mul continuous_id).measurable
 
-/-- Summing `adelicTent d r (γ * b)` over `γ ∈ IdeleGroup.principalSubgroup (𝓞 K) K` gives
-{lean}`thetaSum d r b`. -/
+/-- Summing $`\operatorname{adelicTent}(d, r, \gamma b)` over $`\gamma` in
+{lean}`IdeleGroup.principalSubgroup (𝓞 K) K` gives {lean}`thetaSum d r b`. -/
 theorem tsum_principalSubgroup_adelicTent (d : 𝔸ᶠ[K]ˣ) (r : ℝ) (b : 𝕀) :
     (∑' γ : IdeleGroup.principalSubgroup (𝓞 K) K, adelicTent d r ((γ : 𝕀) * b)) =
       thetaSum d r b := by

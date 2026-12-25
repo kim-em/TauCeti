@@ -10,14 +10,16 @@ import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # The extra integer in Dedekind's cubic field
 
-For an algebraic integer `θ` satisfying `θ³ - θ² - 2θ - 8 = 0`, the element
-`β = (θ² - θ)/2` is integral. Its monic equation and the multiplication relations among
-`1`, `θ`, and `β` are the first ingredients in the integral order with basis `(1, θ, β)`.
-The factor of `2` in its denominator is why reduction of the polynomial modulo `2` does not
-describe the splitting of `2` in this field.
+For an algebraic integer $`\theta` satisfying $`\theta^3 - \theta^2 - 2\theta - 8 = 0`, the element
+$`\beta = (\theta^2 - \theta)/2` is integral. Its monic equation and the multiplication relations
+among $`1`, $`\theta`, and $`\beta` are the first ingredients in the integral order with basis
+$`(1, \theta, \beta)`. The factor of $`2` in its denominator is why reduction of the polynomial
+modulo $`2` does not describe the splitting of $`2` in this field.
 
 The calculation follows the standard Dedekind cubic example in Neukirch, *Algebraic Number
 Theory*, III §2, Exercise 1.
@@ -49,7 +51,7 @@ private theorem dedekindCubic_relation_in_field
 
 variable [CharZero K]
 
-/-- A field generated over `ℚ` by a root of Dedekind's cubic has degree three. -/
+/-- A field generated over $`\mathbb{Q}` by a root of Dedekind's cubic has degree three. -/
 theorem dedekindCubic_finrank_eq_three
     (hmin : minpoly ℤ θ = X ^ 3 - X ^ 2 - C 2 * X - C 8)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
@@ -69,12 +71,12 @@ private theorem beta_relation_in_field
     dedekindCubic_relation_in_field hθ
 
 /-- The half-integral element used in the integral basis of Dedekind's cubic field. Its
-equation is `β³ - 2β² + 3β - 10 = 0`. -/
+equation is $`\beta^3 - 2\beta^2 + 3\beta - 10 = 0`. -/
 def dedekindBeta (hθ : θ ^ 3 - θ ^ 2 - 2 * θ - 8 = 0) : 𝓞 K :=
   ⟨((θ : K) ^ 2 - θ) / 2, X ^ 3 - C 2 * X ^ 2 + C 3 * X - C 10, by monicity!,
     by simpa using beta_relation_in_field hθ⟩
 
-/-- The extra algebraic integer is `(θ² - θ)/2` in the ambient field. -/
+/-- The extra algebraic integer is $`(\theta^2 - \theta)/2` in the ambient field. -/
 @[simp] theorem coe_dedekindBeta
     (hθ : θ ^ 3 - θ ^ 2 - 2 * θ - 8 = 0) :
     (dedekindBeta hθ : K) = ((θ : K) ^ 2 - θ) / 2 :=
@@ -89,8 +91,8 @@ theorem dedekindBeta_relation
     simpa only [map_sub, map_add, map_pow, map_mul, map_ofNat, map_zero, coe_dedekindBeta] using
       beta_relation_in_field hθ
 
-/-- The relation `θ² = θ + 2β` in the integral order. It is not a `simp` lemma, because its
-left-hand side does not determine the hypothesis `hθ`. -/
+/-- The relation $`\theta^2 = \theta + 2\beta` in the integral order. It is not a {tactic}`simp`
+lemma, because its left-hand side does not determine the hypothesis {lean}`hθ`. -/
 theorem dedekindCubic_theta_sq
     (hθ : θ ^ 3 - θ ^ 2 - 2 * θ - 8 = 0) :
     θ ^ 2 = θ + 2 * dedekindBeta hθ :=
@@ -98,7 +100,7 @@ theorem dedekindCubic_theta_sq
     simp only [map_pow, map_add, map_mul, map_ofNat, coe_dedekindBeta]
     ring
 
-/-- The product `θβ` in the integral order. -/
+/-- The product $`\theta\beta` in the integral order. -/
 @[simp] theorem dedekindCubic_theta_mul_beta
     (hθ : θ ^ 3 - θ ^ 2 - 2 * θ - 8 = 0) :
     θ * dedekindBeta hθ = θ + 4 :=
@@ -106,7 +108,7 @@ theorem dedekindCubic_theta_sq
     simp only [map_mul, map_add, map_ofNat, coe_dedekindBeta]
     linear_combination (1 / 2 : K) * dedekindCubic_relation_in_field hθ
 
-/-- The square `β²` in the integral order. -/
+/-- The square $`\beta^2` in the integral order. -/
 @[simp] theorem dedekindCubic_beta_sq
     (hθ : θ ^ 3 - θ ^ 2 - 2 * θ - 8 = 0) :
     dedekindBeta hθ ^ 2 = dedekindBeta hθ + 2 * θ - 2 :=

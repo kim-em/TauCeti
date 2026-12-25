@@ -9,40 +9,45 @@ public import Mathlib.NumberTheory.NumberField.Completion.Ramification
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.FieldTheory.Galois.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinite places in a normal tower
 
-For a tower `K ⊆ F ⊆ L` with `F / K` normal, restriction of automorphisms along
-`AlgEquiv.restrictNormal` is compatible with the Galois action on infinite places: moving a
-place of `L` by `σ` and then inducing a place of `F` gives the same place as inducing first and
-then moving by the restricted automorphism.
+For a tower $`K \subseteq F \subseteq L` with $`F / K` normal, restriction of automorphisms along
+{name}`AlgEquiv.restrictNormal` is compatible with the Galois action on infinite places: moving a
+place of $`L` by $`\sigma` and then inducing a place of $`F` gives the same place as inducing first
+and then moving by the restricted automorphism.
 
 The general tower API also identifies places over a fixed base place with pairs of successive
 places through the intermediate field. Two consequences of the Galois-action compatibility are
-recorded here too. A place of `F` induced by a place
-of `L` ramified over `K` is itself ramified over `K` as soon as it stays complex, because both
-places lie over the same place of `K`. And an automorphism restricting trivially to `F` is
-itself trivial whenever it fixes a place that is unramified over `F`, because such a place has
-trivial stabilizer in `Gal(L/F)`.
+recorded here too. A place of $`F` induced by a place
+of $`L` ramified over $`K` is itself ramified over $`K` as soon as it stays complex, because both
+places lie over the same place of $`K`. And an automorphism restricting trivially to $`F` is
+itself trivial whenever it fixes a place that is unramified over $`F`, because such a place has
+trivial stabilizer in $`\operatorname{Gal}(L/F)`.
 
 Nothing here mentions complex conjugation: these are general facts about the action on places,
-used by `TauCeti/NumberTheory/NumberField/ComplexConjugation/Basic.lean`.
+used by {module -checked}`TauCeti.NumberTheory.NumberField.ComplexConjugation.Basic`.
 
 ## Main results
 
-* `AlgEquiv.restrictNormal_smul_comap`: the action is equivariant along the tower.
-* `AlgEquiv.isUnramified_smul_iff`, `AlgEquiv.infinitePlace_inertiaDeg_smul`: ramification and the
-  local degree over a normal subextension are invariant under the automorphisms of the top field.
-* `NumberField.InfinitePlace.liesOverTowerEquiv`: places over a fixed place correspond to pairs of
-  successive places through an intermediate field.
-* `TauCeti.NumberField.isRamified_comap_of_isComplex`: a complex induced place is itself ramified.
-* `TauCeti.NumberField.eq_one_of_restrictNormal_eq_one`: an automorphism restricting trivially
-  to `F` and fixing a place unramified over `F` is the identity.
+* {forward}`AlgEquiv.restrictNormal_smul_comap`: the action is equivariant along the tower.
+* {forward}`AlgEquiv.isUnramified_smul_iff`, {forward}`AlgEquiv.infinitePlace_inertiaDeg_smul`:
+  ramification and the local degree over a normal subextension are invariant under the automorphisms
+  of the top field.
+* {forward}`NumberField.InfinitePlace.liesOverTowerEquiv`: places over a fixed place correspond to
+  pairs of successive places through an intermediate field.
+* {forward}`TauCeti.NumberField.isRamified_comap_of_isComplex`: a complex induced place is itself
+  ramified.
+* {forward}`TauCeti.NumberField.eq_one_of_restrictNormal_eq_one`: an automorphism restricting
+  trivially to $`F` and fixing a place unramified over $`F` is the identity.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter III, §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter III, §3.
 -/
 
 public section
@@ -54,7 +59,7 @@ namespace NumberField.InfinitePlace
 variable {K L M : Type*} [Field K] [Field L] [Field M] [Algebra K L] [Algebra L M]
   [Algebra K M] [IsScalarTower K L M]
 
-/-- Infinite places over `v` correspond to pairs of successive infinite places through an
+/-- Infinite places over {lean}`v` correspond to pairs of successive infinite places through an
 intermediate field. -/
 def liesOverTowerEquiv (v : InfinitePlace K) :
     (Σ w : {w : InfinitePlace L // w.LiesOver v},
@@ -88,14 +93,15 @@ theorem liesOverTowerEquiv_apply (v : InfinitePlace K)
     (liesOverTowerEquiv (L := L) (M := M) v p).val = p.2.val :=
   by simp [liesOverTowerEquiv]
 
-/-- The inverse of `liesOverTowerEquiv` passes through the place `u` induces on `L`. -/
+/-- The inverse of {name}`liesOverTowerEquiv` passes through the place {lean}`u` induces on
+{lean}`L`. -/
 @[simp]
 theorem liesOverTowerEquiv_symm_apply_fst (v : InfinitePlace K)
     (u : {u : InfinitePlace M // u.LiesOver v}) :
     ((liesOverTowerEquiv (L := L) v).symm u).1.val = u.val.comap (algebraMap L M) :=
   by simp [liesOverTowerEquiv]
 
-/-- The inverse of `liesOverTowerEquiv` keeps `u` as the top place. -/
+/-- The inverse of {name}`liesOverTowerEquiv` keeps {lean}`u` as the top place. -/
 @[simp]
 theorem liesOverTowerEquiv_symm_apply_snd (v : InfinitePlace K)
     (u : {u : InfinitePlace M // u.LiesOver v}) :
@@ -109,9 +115,9 @@ namespace TauCeti.NumberField
 variable (K : Type*) [Field K] {L : Type*} [Field L] [Algebra K L]
   {F : Type*} [Field F] [Algebra K F] [Algebra F L] [IsScalarTower K F L]
 
-/-- **The Galois action on infinite places is equivariant along a normal tower.** Restricting `σ`
-to `F` and then moving the place `w` induces on `F` gives the same place as moving `w` by `σ` and
-inducing afterwards. -/
+/-- *The Galois action on infinite places is equivariant along a normal tower.* Restricting
+{lean}`σ` to {lean}`F` and then moving the place {lean}`w` induces on {lean}`F` gives the same place
+as moving {lean}`w` by {lean}`σ` and inducing afterwards. -/
 @[simp]
 theorem _root_.AlgEquiv.restrictNormal_smul_comap [Normal K F] (σ : L ≃ₐ[K] L)
     (w : InfinitePlace L) :
@@ -130,9 +136,9 @@ theorem _root_.AlgEquiv.restrictNormal_smul_comap [Normal K F] (σ : L ≃ₐ[K]
   simp only [smul_eq_comap, comap_apply, RingHom.coe_coe]
   exact congrArg w (bridge x)
 
-/-- **A complex induced place above a real place is ramified.** The place `w` induces on `F` lies
-over the same place of `K` that `w` does, so if that place is real and the induced place is
-complex, then the induced place is ramified over `K`. -/
+/-- *A complex induced place above a real place is ramified.* The place {lean}`w` induces on
+{lean}`F` lies over the same place of {lean}`K` that {lean}`w` does, so if that place is real and
+the induced place is complex, then the induced place is ramified over {lean}`K`. -/
 theorem isRamified_comap_of_isComplex {w : InfinitePlace L}
     (hreal : (w.comap (algebraMap K L)).IsReal)
     (hv : (w.comap (algebraMap F L)).IsComplex) :
@@ -142,8 +148,8 @@ theorem isRamified_comap_of_isComplex {w : InfinitePlace L}
   rw [← comap_comp, ← IsScalarTower.algebraMap_eq]
   exact hreal
 
-/-- An automorphism restricting trivially to `F` and fixing a place unramified over `F` is the
-identity. -/
+/-- An automorphism restricting trivially to {lean}`F` and fixing a place unramified over {lean}`F`
+is the identity. -/
 theorem eq_one_of_restrictNormal_eq_one [Normal K F] {w : InfinitePlace L}
     (hu : w.IsUnramified F) {σ : L ≃ₐ[K] L} (hσ : σ • w = w)
     (h1 : σ.restrictNormal F = 1) : σ = 1 := by
@@ -169,7 +175,8 @@ namespace AlgEquiv
 variable {F K L : Type*} [Field F] [Field K] [Field L] [Algebra F K] [Algebra F L] [Algebra K L]
   [IsScalarTower F K L] [Normal F K]
 
-/-- An automorphism of `L` over `F` preserves ramification over the normal subextension `K`. -/
+/-- An automorphism of {lean}`L` over {lean}`F` preserves ramification over the normal subextension
+{lean}`K`. -/
 @[simp]
 theorem isUnramified_smul_iff (σ : L ≃ₐ[F] L) (w : InfinitePlace L) :
     (σ • w).IsUnramified K ↔ w.IsUnramified K := by
@@ -177,9 +184,9 @@ theorem isUnramified_smul_iff (σ : L ≃ₐ[F] L) (w : InfinitePlace L) :
     ← restrictNormal_smul_comap F (F := K), InfinitePlace.isReal_smul_iff,
     InfinitePlace.isComplex_smul_iff]
 
-/-- An automorphism `σ` of `L` over `F` preserves local degrees at infinite places: the degree of
-`σ • w` over `σ.restrictNormal K • v` equals the degree of `w` over `v`. Both are zero if `w` does
-not lie over `v`. -/
+/-- An automorphism {lean}`σ` of {lean}`L` over {lean}`F` preserves local degrees at infinite
+places: the degree of $`\sigma \cdot w` over {lean}`σ.restrictNormal K • v` equals the degree of
+{lean}`w` over {lean}`v`. Both are zero if {lean}`w` does not lie over {lean}`v`. -/
 @[simp]
 theorem infinitePlace_inertiaDeg_smul (σ : L ≃ₐ[F] L) (v : InfinitePlace K) (w : InfinitePlace L) :
     (σ.restrictNormal K • v).inertiaDeg (σ • w) = v.inertiaDeg w := by

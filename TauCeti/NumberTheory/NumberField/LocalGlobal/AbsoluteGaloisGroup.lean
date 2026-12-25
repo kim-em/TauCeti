@@ -12,52 +12,62 @@ public import TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosur
 public import TauCeti.NumberTheory.NumberField.Discriminant.RamifiedSupport.Basic
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Basic
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposition groups inside the image of a local absolute Galois group
 
-Let `K ⊆ F ⊆ E` be number fields, let `ι : E →ₐ[K] Kˢ` embed `E` in the
-separable closure `Kˢ` of `K`, and let `w` be a finite place of `E` above a place of `F` above the
-finite place `v` of `K`. An embedding of separable closures `τ : Kˢ →ₐ[K] K_vˢ` gives the map
-`TauCeti.absoluteGaloisGroupMap τ : G_{K_v} → G_K`. This file shows that for a suitable `τ` every
-element `σ` of the decomposition group of `w` in `Gal(E/F)` is read off along `ι` from the image of
-some `g ∈ G_{K_v}`: `absoluteGaloisGroupMap τ g (ι x) = ι (σ x)` for every `x ∈ E`
-(`AlgHom.exists_absoluteGaloisGroupMap_apply_eq_of_mem_stabilizer`). Such an image fixes `ι(F)`
-pointwise, so it lies in the subgroup of `G_K` cut out by `F`.
+Let $`K \subseteq F \subseteq E` be number fields, let $`\iota` (a $`K`-algebra map from $`E` to
+$`K^s`) embed $`E` in the separable closure $`K^s` of $`K`, and let $`w` be a finite place of $`E`
+above a place of $`F` above the finite place $`v` of $`K`. An embedding of separable closures
+$`\tau` (a $`K`-algebra map from $`K^s` to $`K_v^s`) gives the map
+$`\operatorname{absoluteGaloisGroupMap}(\tau) \colon G_{K_v} \to G_K`. This file shows that for a
+suitable $`\tau` every element $`\sigma` of the decomposition group of $`w` in
+$`\operatorname{Gal}(E/F)` is read off along $`\iota` from the image of some $`g \in G_{K_v}`:
+$`\operatorname{absoluteGaloisGroupMap}(\tau, g, \iota(x)) = \iota(\sigma(x))` for every $`x \in E`
+({forward}`AlgHom.exists_absoluteGaloisGroupMap_apply_eq_of_mem_stabilizer`). Such an image fixes
+$`\iota(F)` pointwise, so it lies in the subgroup of $`G_K` cut out by $`F`.
 
-Let `u` be the place of `F` below `w`. The embedding `τ` is chosen so that its restriction to `E`
-factors through the completion `E_w`: embed `F_u` in `K_vˢ` over `K_v`, which makes `K_vˢ` a
-separable closure of `F_u`, embed `E_w` in it over `F_u`, and extend `E → E_w → K_vˢ` to `Kˢ`.
-An element `σ` of the decomposition group extends by continuity to an automorphism of `E_w/F_u`
-(`IsDedekindDomain.HeightOneSpectrum.decompositionHom`), which in turn extends to an automorphism
-of `K_vˢ` over `F_u`, since `K_vˢ/F_u` is normal (no normality of `E/F` is needed); that
-automorphism is in particular an element `g` of `G_{K_v}`, and `absoluteGaloisGroupMap τ g` acts
-as `σ` on `ι(E)`.
+Let $`u` be the place of $`F` below $`w`. The embedding $`\tau` is chosen so that its restriction to
+$`E` factors through the completion $`E_w`: embed $`F_u` in $`K_v^s` over $`K_v`, which makes
+$`K_v^s` a separable closure of $`F_u`, embed $`E_w` in it over $`F_u`, and extend
+$`E \to E_w \to K_v^s` to $`K^s`. An element $`\sigma` of the decomposition group extends by
+continuity to an automorphism of $`E_w/F_u`
+({name}`IsDedekindDomain.HeightOneSpectrum.decompositionHom`), which in turn extends to an
+automorphism of $`K_v^s` over $`F_u`, since $`K_v^s/F_u` is normal (no normality of $`E/F` is
+needed); that automorphism is in particular an element $`g` of $`G_{K_v}`, and
+$`\operatorname{absoluteGaloisGroupMap}(\tau, g)` acts as $`\sigma` on $`\iota(E)`.
 
-For `F = K` this says that the decomposition group of `w` in `Gal(E/K)` lies in the image of
-`G_{K_v}` (`AlgHom.exists_stabilizer_le_range_restrictNormalHom_comp_absoluteGaloisGroupMap`). So a
-place whose decomposition group is the whole Galois group yields an embedding `τ` along which
-`G_{K_v}` maps onto it. This is how the existence of a place of full local degree, a statement
-about prime ideals, becomes a statement about the decomposition maps `G_{K_v} → G_K` used by
+For $`F = K` this says that the decomposition group of $`w` in $`\operatorname{Gal}(E/K)` lies in
+the image of $`G_{K_v}`
+({forward}`AlgHom.exists_stabilizer_le_range_restrictNormalHom_comp_absoluteGaloisGroupMap`). So a
+place whose decomposition group is the whole Galois group yields an embedding $`\tau` along which
+$`G_{K_v}` maps onto it. This is how the existence of a place of full local degree, a statement
+about prime ideals, becomes a statement about the decomposition maps $`G_{K_v} \to G_K` used by
 Galois cohomology.
 
 ## Main results
 
-* `AlgHom.exists_absoluteGaloisGroupMap_apply_eq_of_mem_stabilizer`: for some embedding
-  `τ : Kˢ →ₐ[K] K_vˢ`, every element of the decomposition group of `w` in `Gal(E/F)` agrees on
-  `ι(E)` with the image of an element of `G_{K_v}`.
-* `AlgHom.exists_stabilizer_le_range_restrictNormalHom_comp_absoluteGaloisGroupMap`: the case
-  `F = K`, for some embedding `τ : Kˢ →ₐ[K] K_vˢ`, every element of the decomposition group of `w`
-  is the restriction to `E` of the image of an element of `G_{K_v}`.
-* `IntermediateField.absoluteGaloisGroupMap_mem_fixingSubgroup_of_notMem_ramifiedSupport`:
+* {forward}`AlgHom.exists_absoluteGaloisGroupMap_apply_eq_of_mem_stabilizer`: for some embedding
+  $`\tau` (a $`K`-algebra map from $`K^s` to $`K_v^s`), every element of the decomposition group of
+  $`w` in $`\operatorname{Gal}(E/F)` agrees on $`\iota(E)` with the image of an element of
+  $`G_{K_v}`.
+* {forward}`AlgHom.exists_stabilizer_le_range_restrictNormalHom_comp_absoluteGaloisGroupMap`: the
+  case $`F = K`, for some embedding $`\tau` (a $`K`-algebra map from $`K^s` to $`K_v^s`), every
+  element of the decomposition group of $`w` is the restriction to $`E` of the image of an element
+  of $`G_{K_v}`.
+* {forward}`IntermediateField.absoluteGaloisGroupMap_mem_fixingSubgroup_of_notMem_ramifiedSupport`:
   away from a finite subextension's ramified support, local inertia fixes that subextension
   along every embedding of separable closures.
-* `AlgHom.mem_fixingSubgroup_fieldRange_of_forall_apply_algebraMap`: an automorphism over `K_v`
-  fixing the image of a number field `L` under `τ' : L_w →ₐ[K_v] Ω` fixes all of `τ'.fieldRange`.
+* {forward}`AlgHom.mem_fixingSubgroup_fieldRange_of_forall_apply_algebraMap`: an automorphism over
+  $`K_v` fixing the image of a number field $`L` under $`\tau'` (a $`K_v`-algebra map from $`L_w` to
+  $`\Omega`) fixes all of its field range $`\tau'(L_w)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §9 (decomposition groups and completions).
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §9 (decomposition groups and completions).
 -/
 
 public section
@@ -74,12 +84,14 @@ open TauCeti
 variable {K F E : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Field E]
   [NumberField E] [Algebra K F] [Algebra K E] [Algebra F E] [IsScalarTower K F E]
 
-/-- **The decomposition group acts through the local absolute Galois group.** Let `K ⊆ F ⊆ E` be
-number fields, `ι : E →ₐ[K] Kˢ` an embedding into the separable closure of `K`,
-and `w` a finite place of `E` above a finite place `u` of `F` above the finite place `v` of `K`. For
-some embedding of separable closures `τ : Kˢ →ₐ[K] K_vˢ`, every element `σ` of the decomposition
-group of `w` in `Gal(E/F)` satisfies `absoluteGaloisGroupMap τ g (ι x) = ι (σ x)` for some
-`g ∈ G_{K_v}` and every `x ∈ E`. -/
+/-- *The decomposition group acts through the local absolute Galois group.* Let
+$`K \subseteq F \subseteq E` be number fields, $`\iota` (a $`K`-algebra map from $`E` to $`K^s`) an
+embedding into the separable closure of {lean}`K`, and {lean}`w` a finite place of {lean}`E` above a
+finite place {lean}`u` of {lean}`F` above the finite place {lean}`v` of {lean}`K`. For some
+embedding of separable closures $`\tau` (a $`K`-algebra map from $`K^s` to $`K_v^s`), every element
+$`\sigma` of the decomposition group of {lean}`w` in $`\operatorname{Gal}(E/F)` satisfies
+$`\operatorname{absoluteGaloisGroupMap}(\tau, g, \iota(x)) = \iota(\sigma(x))` for some
+$`g \in G_{K_v}` and every $`x \in E`. -/
 theorem exists_absoluteGaloisGroupMap_apply_eq_of_mem_stabilizer
     (ι : E →ₐ[K] SeparableClosure K) {v : HeightOneSpectrum (𝓞 K)}
     {u : HeightOneSpectrum (𝓞 F)} [hu : u.asIdeal.LiesOver v.asIdeal]
@@ -148,11 +160,12 @@ theorem exists_absoluteGaloisGroupMap_apply_eq_of_mem_stabilizer
       (congrArg τ' (HeightOneSpectrum.decompositionHom_algebraMap (v := u) ⟨σ, hσ⟩ x))
   exact τ.injective h
 
-/-- **The decomposition group lies in the image of the local absolute Galois group.** Let `E/K`
-be a Galois extension of number fields, `ι : E →ₐ[K] Kˢ` an embedding into the separable closure
-of `K`, and `w` a finite place of `E` above the finite place `v` of `K`. For some embedding of
-separable closures `τ : Kˢ →ₐ[K] K_vˢ`, every element of the decomposition group of `w` is the
-restriction along `ι` of `absoluteGaloisGroupMap τ g` for some `g ∈ G_{K_v}`. -/
+/-- *The decomposition group lies in the image of the local absolute Galois group.* Let $`E/K` be a
+Galois extension of number fields, $`\iota` (a $`K`-algebra map from $`E` to $`K^s`) an embedding
+into the separable closure of {lean}`K`, and {lean}`w` a finite place of {lean}`E` above the finite
+place {lean}`v` of {lean}`K`. For some embedding of separable closures $`\tau` (a $`K`-algebra map
+from $`K^s` to $`K_v^s`), every element of the decomposition group of {lean}`w` is the restriction
+along {lean}`ι` of $`\operatorname{absoluteGaloisGroupMap}(\tau, g)` for some $`g \in G_{K_v}`. -/
 theorem exists_stabilizer_le_range_restrictNormalHom_comp_absoluteGaloisGroupMap [IsGalois K E]
     (ι : E →ₐ[K] SeparableClosure K) {v : HeightOneSpectrum (𝓞 K)}
     (w : HeightOneSpectrum (𝓞 E)) [w.asIdeal.LiesOver v.asIdeal] :
@@ -164,8 +177,9 @@ theorem exists_stabilizer_le_range_restrictNormalHom_comp_absoluteGaloisGroupMap
     (hu := ⟨(Ideal.comap_id v.asIdeal).symm⟩)
   exact ⟨τ, fun σ hσ ↦ (hτ σ hσ).imp fun g hg ↦ ι.restrictNormalHom_eq_iff.2 hg⟩
 
-/-- If `g : Ω ≃ₐ[K_v] Ω` fixes the image of the number field `L` under `τ' : L_w →ₐ[K_v] Ω`,
-then `g` lies in the fixing subgroup of `τ'.fieldRange`. -/
+/-- If $`g` (a $`K_v`-algebra automorphism of $`\Omega`) fixes the image of the number field
+{lean}`L` under $`\tau'` (a $`K_v`-algebra map from $`L_w` to $`\Omega`), then {lean}`g` lies in the
+fixing subgroup of {lean}`τ'.fieldRange`. -/
 theorem mem_fixingSubgroup_fieldRange_of_forall_apply_algebraMap {K L Ω : Type*} [Field K]
     [NumberField K] [Field L] [NumberField L] [Algebra K L] {v : HeightOneSpectrum (𝓞 K)}
     (w : HeightOneSpectrum (𝓞 L)) [w.asIdeal.LiesOver v.asIdeal] [Field Ω]
@@ -197,7 +211,7 @@ open TauCeti
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- Away from the ramified support of a finite subextension of `Kˢ/K`, every local inertia
+/-- Away from the ramified support of a finite subextension of $`K^s/K`, every local inertia
 element fixes that subextension, for any embedding of separable closures. -/
 theorem absoluteGaloisGroupMap_mem_fixingSubgroup_of_notMem_ramifiedSupport
     (E : IntermediateField K (SeparableClosure K)) [NumberField E]

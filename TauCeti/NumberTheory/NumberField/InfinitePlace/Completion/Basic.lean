@@ -8,37 +8,43 @@ module
 public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
 public import TauCeti.Analysis.Normed.Ring.WithAbs
 import TauCeti.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized absolute values on archimedean completions
 
-`NumberField.InfinitePlace.completionNormalizedAbsValue` is the norm on `w.Completion` raised to
-`w.mult`, as a multiplicative map with zero. The exponent is one at real places and two at complex
-places. For a number field, its restriction agrees with the normalization in
-`NumberField.prod_abs_eq_one`; these completion-side maps supply the archimedean factors of the
-idele norm.
+{forward}`NumberField.InfinitePlace.completionNormalizedAbsValue` is the norm on
+{name}`NumberField.InfinitePlace.Completion` of $`w` raised to
+{name}`NumberField.InfinitePlace.mult` of $`w`, as a multiplicative map with zero. The exponent is
+one at real places and two at complex places. For a number field, its restriction agrees with the
+normalization in
+{name (scope := "Mathlib.NumberTheory.NumberField.ProductFormula")}`NumberField.prod_abs_eq_one`;
+these completion-side maps supply the archimedean factors of the idele norm.
 
-`NumberField.InfinitePlace.Completion.norm_extensionEmbedding` and
-`NumberField.InfinitePlace.Completion.abs_extensionEmbeddingOfIsReal` say that the embeddings of
-the completion into `ℂ` and, at a real place, into `ℝ` preserve norms.
-`NumberField.InfinitePlace.Completion.norm_algebraMap` compares the completion norm with the place
-absolute value on the dense base field (so natural numbers and numerals keep their usual
-absolute value, `NumberField.InfinitePlace.Completion.norm_natCast`), and
-`NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal_algebraMap` the real embedding of
-the completion at a real place with the real embedding of the place. Moreover
-`NumberField.InfinitePlace.Completion.funext_of_continuous` says that continuous maps out of the
-completion are determined by their values on it. The normalized value is continuous.
+{forward}`NumberField.InfinitePlace.Completion.norm_extensionEmbedding` and
+{forward}`NumberField.InfinitePlace.Completion.abs_extensionEmbeddingOfIsReal` say that the
+embeddings of the completion into $`\mathbb{C}` and, at a real place, into $`\mathbb{R}` preserve
+norms. {forward}`NumberField.InfinitePlace.Completion.norm_algebraMap` compares the completion norm
+with the place absolute value on the dense base field (so natural numbers and numerals keep their
+usual absolute value, {forward}`NumberField.InfinitePlace.Completion.norm_natCast`), and
+{forward}`NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal_algebraMap` the real
+embedding of the completion at a real place with the real embedding of the place. Moreover
+{forward}`NumberField.InfinitePlace.Completion.funext_of_continuous` says that continuous maps out
+of the completion are determined by their values on it. The normalized value is continuous.
 
 Archimedean completions are nontrivially normed fields of characteristic zero, second countable
-since they are isometric to `ℝ` or `ℂ`, and the diagonal embeddings form scalar towers over any
-commutative semiring base.
+since they are isometric to $`\mathbb{R}` or $`\mathbb{C}`, and the diagonal embeddings form scalar
+towers over any commutative semiring base.
 
-Since there is no ring homomorphism `ℂ →+* ℝ`, the completion at a real place is not isomorphic
-to `ℂ` (`NumberField.InfinitePlace.IsReal.not_nonempty_ringEquiv_complex`).
+Since there is no ring homomorphism {lean}`ℂ →+* ℝ`, the completion at a real place is not
+isomorphic to $`\mathbb{C}`
+({forward}`NumberField.InfinitePlace.IsReal.not_nonempty_ringEquiv_complex`).
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter II.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter II.
 -/
 
 public section
@@ -60,14 +66,14 @@ instance Completion.instNontriviallyNormedField (v : InfinitePlace K) :
       (map_zero _), map_ofNat]
     norm_num
 
-/-- The embedding of the completion at an infinite place into `ℂ` preserves norms. -/
+/-- The embedding of the completion at an infinite place into $`\mathbb{C}` preserves norms. -/
 @[simp]
 theorem Completion.norm_extensionEmbedding (w : InfinitePlace K) (x : w.Completion) :
     ‖Completion.extensionEmbedding w x‖ = ‖x‖ :=
   (Completion.isometry_extensionEmbedding w).norm_map_of_map_zero (map_zero _) x
 
-/-- The embedding of the completion at a real place into `ℝ` preserves norms: the absolute value
-of the image of `x` is `‖x‖`. -/
+/-- The embedding of the completion at a real place into $`\mathbb{R}` preserves norms: the absolute
+value of the image of {lean}`x` is $`\|x\|`. -/
 @[simp]
 theorem Completion.abs_extensionEmbeddingOfIsReal {w : InfinitePlace K} (hw : w.IsReal)
     (x : w.Completion) : |Completion.extensionEmbeddingOfIsReal hw x| = ‖x‖ :=
@@ -78,7 +84,8 @@ theorem Completion.abs_extensionEmbeddingOfIsReal {w : InfinitePlace K} (hw : w.
 instance Completion.instCharZero (w : InfinitePlace K) : CharZero w.Completion :=
   (Completion.extensionEmbedding w).charZero
 
-/-- An archimedean completion is second countable, being isometric to `ℝ` or `ℂ`. -/
+/-- An archimedean completion is second countable, being isometric to $`\mathbb{R}` or
+$`\mathbb{C}`. -/
 instance Completion.instSecondCountableTopology (w : InfinitePlace K) :
     SecondCountableTopology w.Completion := by
   by_cases hw : w.IsReal
@@ -86,14 +93,14 @@ instance Completion.instSecondCountableTopology (w : InfinitePlace K) :
   · exact (Completion.isometryEquivComplexOfIsComplex
       (not_isReal_iff_isComplex.mp hw)).toHomeomorph.secondCountableTopology
 
-/-- The algebra map of `K` into its completion at an infinite place is the coercion. -/
+/-- The algebra map of {lean}`K` into its completion at an infinite place is the coercion. -/
 theorem Completion.algebraMap_apply_eq_coe (w : InfinitePlace K) (x : K) :
     algebraMap K w.Completion x = (x : w.Completion) := by
   rw [AbsoluteValue.Completion.algebraMap_def, WithAbs.algebraMap_right_apply,
     Algebra.algebraMap_self_apply]
 
-/-- At a real place `w`, the real embedding of the completion `K_w` restricts on `K` to the real
-embedding of `w`. -/
+/-- At a real place {lean}`w`, the real embedding of the completion $`K_w` restricts on {lean}`K` to
+the real embedding of {lean}`w`. -/
 @[simp]
 theorem Completion.extensionEmbeddingOfIsReal_algebraMap {w : InfinitePlace K} (hw : w.IsReal)
     (x : K) :
@@ -114,7 +121,7 @@ instance {R : Type*} [CommSemiring R] [Algebra R K] (w : InfinitePlace K) :
 def completionNormalizedAbsValue (w : InfinitePlace K) : w.Completion →*₀ ℝ :=
   (powMonoidWithZeroHom (InfinitePlace.mult_ne_zero (w := w))).comp normHom
 
-/-- Evaluating the normalized absolute value at `x` gives `‖x‖ ^ w.mult`. -/
+/-- Evaluating the normalized absolute value at {lean}`x` gives {lean}`‖x‖ ^ w.mult`. -/
 @[simp]
 theorem completionNormalizedAbsValue_apply (w : InfinitePlace K) (x : w.Completion) :
     completionNormalizedAbsValue w x = ‖x‖ ^ w.mult :=
@@ -138,8 +145,8 @@ theorem Completion.norm_ofNat (w : InfinitePlace K) (n : ℕ) [n.AtLeastTwo] :
     ‖(ofNat(n) : w.Completion)‖ = ofNat(n) :=
   Completion.norm_natCast w n
 
-/-- Two continuous maps out of an archimedean completion `K_w` into a Hausdorff space agree once
-they agree on `K`. -/
+/-- Two continuous maps out of an archimedean completion $`K_w` into a Hausdorff space agree once
+they agree on {lean}`K`. -/
 theorem Completion.funext_of_continuous {w : InfinitePlace K} {B : Type*} [TopologicalSpace B]
     [T2Space B] {f g : w.Completion → B} (hf : Continuous f) (hg : Continuous g)
     (h : ∀ x : K, f (algebraMap K w.Completion x) = g (algebraMap K w.Completion x)) : f = g := by
@@ -149,19 +156,19 @@ theorem Completion.funext_of_continuous {w : InfinitePlace K} {B : Type*} [Topol
   | ih a =>
     simpa only [Completion.algebraMap_apply_eq_coe, WithAbs.toAbs_ofAbs] using h a.ofAbs
 
-/-- On the dense copy of `K`, the infinite completion value is the normalized
+/-- On the dense copy of {lean}`K`, the infinite completion value is the normalized
 infinite-place value. -/
 theorem completionNormalizedAbsValue_algebraMap (w : InfinitePlace K) (x : K) :
     completionNormalizedAbsValue w (algebraMap K w.Completion x) = w x ^ w.mult := by
   rw [completionNormalizedAbsValue_apply, Completion.norm_algebraMap]
 
-/-- On the dense copy of `K`, a real place contributes its ordinary absolute value. -/
+/-- On the dense copy of {lean}`K`, a real place contributes its ordinary absolute value. -/
 theorem completionNormalizedAbsValue_algebraMap_of_isReal
     (w : InfinitePlace K) (hw : w.IsReal) (x : K) :
     completionNormalizedAbsValue w (algebraMap K w.Completion x) = w x := by
   rw [completionNormalizedAbsValue_algebraMap, hw.mult_eq_one, pow_one]
 
-/-- On the dense copy of `K`, a complex place contributes the square of its absolute value. -/
+/-- On the dense copy of {lean}`K`, a complex place contributes the square of its absolute value. -/
 theorem completionNormalizedAbsValue_algebraMap_of_isComplex
     (w : InfinitePlace K) (hw : w.IsComplex) (x : K) :
     completionNormalizedAbsValue w (algebraMap K w.Completion x) = w x ^ 2 := by
@@ -188,7 +195,7 @@ theorem continuous_completionNormalizedAbsValue (w : InfinitePlace K) :
   ext x
   exact completionNormalizedAbsValue_apply w x
 
-/-- The completion of a field at a real place is not isomorphic to `ℂ` as a ring. -/
+/-- The completion of a field at a real place is not isomorphic to $`\mathbb{C}` as a ring. -/
 theorem IsReal.not_nonempty_ringEquiv_complex {w : InfinitePlace K} (hw : w.IsReal) :
     ¬ Nonempty (w.val.Completion ≃+* ℂ) := fun ⟨e⟩ =>
   IsEmpty.false ((Completion.ringEquivRealOfIsReal hw).toRingHom.comp e.symm.toRingHom)

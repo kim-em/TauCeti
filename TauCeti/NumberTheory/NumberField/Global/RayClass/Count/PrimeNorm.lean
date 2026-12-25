@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.NumberField.ResidueDegree
 import TauCeti.NumberTheory.EffectiveBounds.IdealCount.NormFiber
 import TauCeti.NumberTheory.NumberField.TotallyPositive
 
+set_option doc.verso true
+
 /-!
 # Prime norms from the trivial ray class
 
@@ -20,8 +22,10 @@ interval, counting distinct represented rational primes rather than degree-one p
 the trivial ray class costs at most the field degree. This transfers lower bounds for counts of
 degree-one primes in the trivial ray class to lower bounds for represented primes.
 
-The generator criterion is `idealClass_eq_one_iff_exists_generator`, and the bound on the number
-of ideals of a given prime norm comes from `card_absNormFiber_le_finrank_pow_cardFactors`.
+The generator criterion is
+{name (full := TauCeti.GlobalNumberFields.idealClass_eq_one_iff_exists_generator)}`idealClass_eq_one_iff_exists_generator`,
+and the bound on the number of ideals of a given prime norm comes from
+{name (full := TauCeti.card_absNormFiber_le_finrank_pow_cardFactors)}`card_absNormFiber_le_finrank_pow_cardFactors`.
 -/
 
 public section
@@ -62,8 +66,8 @@ theorem exists_absNorm_eq_and_idealClass_eq_one_iff (𝔪 : Modulus K) {p : ℕ}
     exact ⟨v, hp', hcop, (idealClass_eq_one_iff_exists_generator _).mpr
       ⟨α, hα, by simp, rfl⟩⟩
 
-/-- The count of degree-one prime ideals in the trivial ray class with norm in `(x, y]` is at
-most `[K : ℚ]` times the number of distinct rational primes represented by norms of integers
+/-- The count of degree-one prime ideals in the trivial ray class with norm in $`(x, y]` is at most
+$`[K : \mathbb{Q}]` times the number of distinct rational primes represented by norms of integers
 congruent to one in this interval. In the imaginary quadratic case the factor is two. -/
 theorem primeCount_idealClass_eq_one_degreeOne_le_finrank_mul_ncard (𝔪 : Modulus K) (x y : ℝ) :
     primeCount K {v | x < (Ideal.absNorm v.asIdeal : ℝ) ∧ v ∉ higherDegreePrimes K ∧

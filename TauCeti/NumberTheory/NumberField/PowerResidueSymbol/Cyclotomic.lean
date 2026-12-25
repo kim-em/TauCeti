@@ -10,36 +10,45 @@ public import TauCeti.NumberTheory.NumberField.Cyclotomic.RootsOfUnity
 public import TauCeti.NumberTheory.NumberField.PowerResidueSymbol.Ideal
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Finrank
 import TauCeti.RingTheory.Ideal.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power residue symbols in cyclotomic fields
 
-Let `K` be the `n`-th cyclotomic field over `ℚ`. This file collects elementary properties of the
-`n`-th power residue symbol specific to `𝓞 K`:
+Let $`K` be the $`n`-th cyclotomic field over $`\mathbb{Q}`. This file collects elementary
+properties of the $`n`-th power residue symbol specific to $`\mathcal{O} K`:
 
-* Let `σ` be complex conjugation, the automorphism acting on the `n`-th roots of unity by
-  `ζ ↦ ζ⁻¹`. Since `σ` fixes every rational integer `m`, Galois equivariance of the power residue
-  symbol shows that, for `m` prime to an ideal `𝔞`, the symbol of `m` at the conjugate ideal `σ 𝔞`
-  is the inverse of its symbol at `𝔞`: `(m / σ 𝔞)_n (m / 𝔞)_n = 1`. This is how conjugate ideals
-  are paired off in the reciprocity laws involving rational integers: for instance, the symbol of
-  an integer `m` prime to `p` at a rational prime that splits as `p = π (σ π)` is `1`.
-* Since `absNorm (m 𝓞 K) = m ^ φ(n)`, evaluating `Ideal.powerResidueSymbolIdeal_mk_of_pow_eq_one`
-  on a primitive `n`-th root of unity `ζ` gives `(ζ / a)_n = ζ ^ ((|a| ^ φ(n) - 1) / n)` for every
-  natural number or rational integer `a` coprime to `n`.
+* Let $`\sigma` be complex conjugation, the automorphism acting on the $`n`-th roots of unity by
+  $`\zeta \mapsto \zeta^{-1}`. Since $`\sigma` fixes every rational integer $`m`, Galois
+  equivariance of the power residue symbol shows that, for $`m` prime to an ideal $`\mathfrak{a}`,
+  the symbol of $`m` at the conjugate ideal $`\sigma \mathfrak{a}` is the inverse of its symbol at
+  $`\mathfrak{a}`: $`(m / \sigma \mathfrak{a})_n (m / \mathfrak{a})_n = 1`. This is how conjugate
+  ideals are paired off in the reciprocity laws involving rational integers: for instance, the
+  symbol of an integer $`m` prime to $`p` at a rational prime that splits as $`p = \pi (\sigma \pi)`
+  is $`1`.
+* Since $`\operatorname{absNorm}(m(\mathcal{O}, K)) = m^{\varphi}(n)`, evaluating
+  {name}`Ideal.powerResidueSymbolIdeal_mk_of_pow_eq_one` on a primitive $`n`-th root of unity
+  $`\zeta` gives $`(\zeta / a)_n = \zeta^{(|a|^{\varphi}(n) - 1) / n}` for every natural number or
+  rational integer $`a` coprime to $`n`.
 
 ## Main results
 
-* `Ideal.powerResidueSymbolIdeal_pow_val_galEquivZMod`: `((α / 𝔞)_n) ^ c(σ) = (σ α / σ 𝔞)_n` for
-  `n ≥ 2`, `σ ∈ Gal(K/ℚ)`, and any ideal `𝔞` and element `α ∈ 𝓞 K`.
-* `Ideal.powerResidueSymbolIdeal_map_intCast_mul_eq_one`: `(m / σ 𝔞)_n (m / 𝔞)_n = 1` for complex
-  conjugation `σ` and an integer `m` prime to `𝔞`.
-* `IsPrimitiveRoot.powerResidueSymbolIdeal_span_natCast_mk_toInteger_of_coprime` and
-  `IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger_of_coprime`:
-  `(ζ / a)_n = ζ ^ ((|a| ^ φ(n) - 1) / n)` for `a` coprime to `n`.
+* {forward}`Ideal.powerResidueSymbolIdeal_pow_val_galEquivZMod`:
+  $`((\alpha / \mathfrak{a})_n)^c(\sigma) = (\sigma \alpha / \sigma \mathfrak{a})_n` for $`n \ge 2`,
+  $`\sigma \in \operatorname{Gal}(K/\mathbb{Q})`, and any ideal $`\mathfrak{a}` and element
+  $`\alpha \in \mathcal{O} K`.
+* {forward}`Ideal.powerResidueSymbolIdeal_map_intCast_mul_eq_one`:
+  $`(m / \sigma \mathfrak{a})_n (m / \mathfrak{a})_n = 1` for complex conjugation $`\sigma` and an
+  integer $`m` prime to $`\mathfrak{a}`.
+* {forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_natCast_mk_toInteger_of_coprime` and
+  {forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger_of_coprime`:
+  $`(\zeta / a)_n = \zeta^{(|a|^{\varphi}(n) - 1) / n}` for $`a` coprime to $`n`.
 
 ## References
 
-* N. Xu, *Reciprocity Laws*, §5, proof of Proposition 5.10, and §6.
+* N. Xu, _Reciprocity Laws_, §5, proof of Proposition 5.10, and §6.
 -/
 
 public section
@@ -52,9 +61,11 @@ namespace Ideal
 variable {n : ℕ} [NeZero n] {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {n} ℚ K]
   [HasEnoughRootsOfUnity (𝓞 K) n]
 
-/-- **Galois action via the cyclotomic character.** In an `n`-th cyclotomic field over `ℚ` with
-`n ≥ 2`, raising `(α / 𝔞)_n` to the representative `c(σ) ∈ [1, n)` of `σ ∈ Gal(K/ℚ)` in
-`(ZMod n)ˣ` gives `(σ α / σ 𝔞)_n`, for every ideal `𝔞` of `𝓞 K` and every `α : 𝓞 K`. -/
+/-- *Galois action via the cyclotomic character.* In an {lean}`n`-th cyclotomic field over
+$`\mathbb{Q}` with $`n \ge 2`, raising $`(\alpha / \mathfrak{a})_n` to the representative
+$`c(\sigma) \in [1, n)` of $`\sigma \in \operatorname{Gal}(K/\mathbb{Q})` in {lean}`(ZMod n)ˣ` gives
+$`(\sigma \alpha / \sigma \mathfrak{a})_n`, for every ideal {lean}`𝔞` of {lean}`𝓞 K` and every
+{lean}`α : 𝓞 K`. -/
 theorem powerResidueSymbolIdeal_pow_val_galEquivZMod (𝔞 : Ideal (𝓞 K)) (hn : 2 ≤ n)
     (σ : Gal(K/ℚ)) (α : 𝓞 K) :
     powerResidueSymbolIdeal 𝔞 n (Quotient.mk 𝔞 α) ^ (galEquivZMod n K σ : ZMod n).val =
@@ -73,10 +84,11 @@ theorem powerResidueSymbolIdeal_pow_val_galEquivZMod (𝔞 : Ideal (𝓞 K)) (hn
     · exact (galEquivZMod_smul_of_pow_eq n K σ h1).symm
   rw [hpow, map_powerResidueSymbolIdeal 𝔞 τ α, MulSemiringAction.toRingEquiv_apply_apply, hτ𝔞]
 
-/-- **Complex conjugation inverts the symbol of a rational integer.** In the `n`-th cyclotomic
-field, let `σ` be complex conjugation, the automorphism corresponding to `-1 ∈ (ZMod n)ˣ`. For an
-integer `m` prime to an ideal `𝔞` of `𝓞 K`, the symbols of `m` at `𝔞` and at its conjugate `σ 𝔞`
-are inverse `n`-th roots of unity: `(m / σ 𝔞)_n (m / 𝔞)_n = 1`. -/
+/-- *Complex conjugation inverts the symbol of a rational integer.* In the {lean}`n`-th cyclotomic
+field, let {lean}`σ` be complex conjugation, the automorphism corresponding to
+{lean}`(-1 : (ZMod n)ˣ)`. For an integer {lean}`m` prime to an ideal {lean}`𝔞` of {lean}`𝓞 K`, the
+symbols of {lean}`m` at {lean}`𝔞` and at its conjugate $`\sigma \mathfrak{a}` are inverse
+{lean}`n`-th roots of unity: $`(m / \sigma \mathfrak{a})_n (m / \mathfrak{a})_n = 1`. -/
 theorem powerResidueSymbolIdeal_map_intCast_mul_eq_one {σ : Gal(K/ℚ)}
     (hσ : galEquivZMod n K σ = -1) (𝔞 : Ideal (𝓞 K)) {m : ℤ} (hm : IsUnit (m : 𝓞 K ⧸ 𝔞)) :
     powerResidueSymbolIdeal (𝔞.map (MulSemiringAction.toRingEquiv Gal(K/ℚ) (𝓞 K) σ)) n m *
@@ -104,9 +116,9 @@ open Ideal
 variable {n : ℕ} [NeZero n] {K : Type*} [Field K] [NumberField K]
   [IsCyclotomicExtension {n} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ n)
 
-/-- **The `n`-th power residue symbol of `ζ` at a natural number.** In the `n`-th cyclotomic
-field `K`, for `m` coprime to `n`, the symbol of `ζ` at `m 𝓞 K` is
-`ζ ^ ((m ^ φ(n) - 1) / n)`. -/
+/-- *The {lean}`n`-th power residue symbol of {lean}`ζ` at a natural number.* In the {lean}`n`-th
+cyclotomic field {lean}`K`, for {lean}`m` coprime to {lean}`n`, the symbol of {lean}`ζ` at
+$`m \mathcal{O} K` is $`\zeta^{(m^{\varphi}(n) - 1) / n}`. -/
 theorem powerResidueSymbolIdeal_span_natCast_mk_toInteger_of_coprime {m : ℕ} (hm : m.Coprime n) :
     powerResidueSymbolIdeal (span {(m : 𝓞 K)}) n (Ideal.Quotient.mk _ hζ.toInteger) =
       hζ.toInteger ^ ((m ^ n.totient - 1) / n) := by
@@ -115,9 +127,9 @@ theorem powerResidueSymbolIdeal_span_natCast_mk_toInteger_of_coprime {m : ℕ} (
   rw [powerResidueSymbolIdeal_mk_of_pow_eq_one (hN ▸ hm.pow_left _)
     hζ.toInteger_isPrimitiveRoot.pow_eq_one, hN]
 
-/-- **The `n`-th power residue symbol of `ζ` at a rational integer.** In the `n`-th cyclotomic
-field `K`, for an integer `a` with `|a|` coprime to `n`, the symbol of `ζ` at `a 𝓞 K` is
-`ζ ^ ((|a| ^ φ(n) - 1) / n)`. -/
+/-- *The {lean}`n`-th power residue symbol of {lean}`ζ` at a rational integer.* In the {lean}`n`-th
+cyclotomic field {lean}`K`, for an integer {lean}`a` with $`|a|` coprime to {lean}`n`, the symbol of
+{lean}`ζ` at $`a \mathcal{O} K` is $`\zeta^{(|a|^{\varphi}(n) - 1) / n}`. -/
 theorem powerResidueSymbolIdeal_span_intCast_mk_toInteger_of_coprime {a : ℤ}
     (ha : a.natAbs.Coprime n) :
     powerResidueSymbolIdeal (span {(a : 𝓞 K)}) n (Ideal.Quotient.mk _ hζ.toInteger) =

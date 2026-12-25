@@ -12,41 +12,50 @@ public import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import Mathlib.NumberTheory.NumberField.ProductFormula
 import TauCeti.Analysis.AbsoluteValue.Equivalence
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite places of the rational numbers
 
-Every finite place of `ℚ` is exactly a `p`-adic absolute value, and every prime gives such a
-place. The equalities use Mathlib's `Rat.HeightOneSpectrum.primesEquiv` to identify the prime
-of a place and preserve normalization, not just equivalence of absolute values. This is
-needed to translate products over finite places into the products of `padicNorm` occurring in
+Every finite place of $`\mathbb{Q}` is exactly a $`p`-adic absolute value, and every prime gives
+such a place. The equalities use Mathlib's {name}`Rat.HeightOneSpectrum.primesEquiv` to identify the
+prime of a place and preserve normalization, not just equivalence of absolute values. This is needed
+to translate products over finite places into the products of {name}`padicNorm` occurring in
 Ridout's theorem.
 
-Ostrowski's theorem supplies equivalence with a `p`-adic absolute value. The known value at
-the rational prime generating the place's maximal ideal then fixes the prime and exponent.
-The inverse dictionary uses `primesEquiv.symm` to supply the corresponding finite place.
-The local-value formulas `Rat.HeightOneSpectrum.finitePlace_mk_natGenerator` and
-`Rat.HeightOneSpectrum.finitePlace_mk_inv_natGenerator` evaluate a place at its generating prime
-and its inverse. Accordingly, an absolute value of a field over `ℚ` lying over the `p`-adic
-absolute value lies over the finite place of `ℚ` at the prime corresponding to `p`
-(`AbsoluteValue.liesOver_finitePlace_mk_primesEquiv_symm`), which is how such an absolute value
-enters the classification of the absolute values over a finite place.
+Ostrowski's theorem supplies equivalence with a $`p`-adic absolute value. The known value at the
+rational prime generating the place's maximal ideal then fixes the prime and exponent. The inverse
+dictionary uses {lean}`(Rat.HeightOneSpectrum.primesEquiv (R := NumberField.RingOfIntegers ℚ)).symm`
+to supply the corresponding finite place. The local-value formulas
+{forward}`Rat.HeightOneSpectrum.finitePlace_mk_natGenerator` and
+{forward}`Rat.HeightOneSpectrum.finitePlace_mk_inv_natGenerator` evaluate a place at its generating
+prime and its inverse. Accordingly, an absolute value of a field over $`\mathbb{Q}` lying over the
+$`p`-adic absolute value lies over the finite place of $`\mathbb{Q}` at the prime corresponding to
+$`p` ({forward}`AbsoluteValue.liesOver_finitePlace_mk_primesEquiv_symm`), which is how such an
+absolute value enters the classification of the absolute values over a finite place.
 
-This file also identifies the height-one primes of `ℤ` with `NumberField.FinitePlace ℚ`
-(`NumberField.HeightOneSpectrum.finitePlaceRatEquiv`), shows that
-`NumberField.HeightOneSpectrum.adicAbv ℚ v` agrees with the corresponding finite place
-(`NumberField.HeightOneSpectrum.adicAbv_eq_finitePlaceRatEquiv`), and transfers finite
-multiplicative support (`NumberField.HeightOneSpectrum.hasFiniteMulSupport_adicAbv_rat`) and the
-product formula `|q| · ∏ᶠ v : HeightOneSpectrum ℤ, |q|_v = 1`
-(`NumberField.HeightOneSpectrum.abs_mul_finprod_adicAbv_rat`) to `HeightOneSpectrum ℤ`.
+This file also identifies the height-one primes of $`\mathbb{Z}` with
+{lean}`NumberField.FinitePlace ℚ` ({forward}`NumberField.HeightOneSpectrum.finitePlaceRatEquiv`),
+shows that
+{lean}`fun v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ) => NumberField.HeightOneSpectrum.adicAbv ℚ v`
+agrees with the corresponding finite place
+({forward}`NumberField.HeightOneSpectrum.adicAbv_eq_finitePlaceRatEquiv`), and transfers finite
+multiplicative support ({forward}`NumberField.HeightOneSpectrum.hasFiniteMulSupport_adicAbv_rat`)
+and the product formula
+$`|q| \cdot \prod_{v \in \operatorname{HeightOneSpectrum}(\mathbb{Z})} |q|_v = 1`
+({forward}`NumberField.HeightOneSpectrum.abs_mul_finprod_adicAbv_rat`) to
+{lean}`IsDedekindDomain.HeightOneSpectrum ℤ`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, §6.2.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, §6.2.
 * The original height-based normalization argument followed Ralf Stephan's
-  `DiophantineApproximation/RationalPlaces.lean` in `rwst/Subspace-Theorems`, revision
-  `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0). Here the existing local-value
-  formulas replace that height computation.
+  [DiophantineApproximation/RationalPlaces.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/RationalPlaces.lean)
+  in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), revision
+  [09835cb23557ae5ae0cf55a9c4ab9055f5d60338](https://github.com/rwst/Subspace-Theorems/commit/09835cb23557ae5ae0cf55a9c4ab9055f5d60338)
+  (Apache 2.0). Here the existing local-value formulas replace that height computation.
 -/
 
 public section
@@ -57,15 +66,16 @@ namespace Rat.HeightOneSpectrum
 
 variable (v : HeightOneSpectrum (𝓞 ℚ))
 
-/-- The absolute value of the rational prime of `v` at the finite place `v` is its inverse. -/
+/-- The absolute value of the rational prime of {lean}`v` at the finite place {lean}`v` is its
+inverse. -/
 theorem finitePlace_mk_natGenerator :
     FinitePlace.mk v (natGenerator v) = ((natGenerator v : ℕ) : ℝ)⁻¹ := by
   rw [FinitePlace.mk_apply, FinitePlace.norm_embedding', valuation_natGenerator,
     WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero, WithZero.log_exp]
   simp
 
-/-- The absolute value of the inverse of the rational prime of `v` at the finite place `v` is
-the prime. -/
+/-- The absolute value of the inverse of the rational prime of {lean}`v` at the finite place
+{lean}`v` is the prime. -/
 theorem finitePlace_mk_inv_natGenerator :
     FinitePlace.mk v ((natGenerator v : ℚ)⁻¹) = natGenerator v := by
   rw [map_inv₀, finitePlace_mk_natGenerator, inv_inv]
@@ -74,8 +84,9 @@ end Rat.HeightOneSpectrum
 
 namespace NumberField.FinitePlace
 
-/-- A finite place of `ℚ` is the usual `p`-adic absolute value at its canonical prime under
-`Rat.HeightOneSpectrum.primesEquiv`, not merely a positive power of that absolute value. -/
+/-- A finite place of $`\mathbb{Q}` is the usual $`p`-adic absolute value at its canonical prime
+under {name}`Rat.HeightOneSpectrum.primesEquiv`, not merely a positive power of that absolute value.
+-/
 theorem val_eq_padic (v : FinitePlace ℚ) :
     letI : Fact (primesEquiv v.maximalIdeal : ℕ).Prime := ⟨(primesEquiv v.maximalIdeal).property⟩
     v.val = Rat.AbsoluteValue.padic (primesEquiv v.maximalIdeal) := by
@@ -105,8 +116,8 @@ theorem val_eq_padic (v : FinitePlace ℚ) :
   rw [hvp, Rat.AbsoluteValue.padic_eq_padicNorm, padicNorm.padicNorm_p_of_prime]
   simp only [Rat.cast_inv, Rat.cast_natCast]
 
-/-- A finite place of `ℚ`, evaluated at a rational number, is `padicNorm` at its canonical
-prime under `Rat.HeightOneSpectrum.primesEquiv`. -/
+/-- A finite place of $`\mathbb{Q}`, evaluated at a rational number, is {name}`padicNorm` at its
+canonical prime under {name}`Rat.HeightOneSpectrum.primesEquiv`. -/
 theorem apply_eq_padicNorm (v : FinitePlace ℚ) (x : ℚ) :
     v x = (padicNorm (primesEquiv v.maximalIdeal) x : ℝ) := by
   let : Fact (primesEquiv v.maximalIdeal : ℕ).Prime :=
@@ -117,15 +128,16 @@ end NumberField.FinitePlace
 
 namespace Nat.Primes
 
-/-- The finite place corresponding to a prime under `Rat.HeightOneSpectrum.primesEquiv.symm`
-has exactly the usual `p`-adic absolute value. -/
+/-- The finite place corresponding to a prime under
+{lean}`(Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).symm` has exactly the usual {lean}`p`-adic
+absolute value. -/
 theorem finitePlace_mk_val_eq_padic (p : Nat.Primes) :
     letI : Fact (p : ℕ).Prime := ⟨p.property⟩
     (FinitePlace.mk ((primesEquiv (R := 𝓞 ℚ)).symm p)).val = Rat.AbsoluteValue.padic p := by
   simpa only [FinitePlace.maximalIdeal_mk, Equiv.apply_symm_apply] using
     (FinitePlace.mk ((primesEquiv (R := 𝓞 ℚ)).symm p)).val_eq_padic
 
-/-- The finite place constructed from a prime evaluates to the usual `padicNorm`. -/
+/-- The finite place constructed from a prime evaluates to the usual {name}`padicNorm`. -/
 theorem finitePlace_mk_apply (p : Nat.Primes) (x : ℚ) :
     FinitePlace.mk ((primesEquiv (R := 𝓞 ℚ)).symm p) x = (padicNorm p x : ℝ) := by
   simpa only [FinitePlace.maximalIdeal_mk, Equiv.apply_symm_apply] using
@@ -135,9 +147,10 @@ end Nat.Primes
 
 namespace AbsoluteValue
 
-/-- An absolute value of a field over `ℚ` that lies over the `p`-adic absolute value lies over the
-finite place of `ℚ` at the prime corresponding to `p` under `Rat.HeightOneSpectrum.primesEquiv`,
-which is the same absolute value of `ℚ` (`Nat.Primes.finitePlace_mk_val_eq_padic`). -/
+/-- An absolute value of a field over $`\mathbb{Q}` that lies over the {lean}`p`-adic absolute value
+lies over the finite place of $`\mathbb{Q}` at the prime corresponding to {lean}`p` under
+{name}`Rat.HeightOneSpectrum.primesEquiv`, which is the same absolute value of $`\mathbb{Q}`
+({name}`Nat.Primes.finitePlace_mk_val_eq_padic`). -/
 theorem liesOver_finitePlace_mk_primesEquiv_symm {K : Type*} [Field K] [Algebra ℚ K]
     (w : AbsoluteValue K ℝ) (p : ℕ) [Fact p.Prime] [w.LiesOver (Rat.AbsoluteValue.padic p)] :
     w.LiesOver (FinitePlace.mk ((primesEquiv (R := 𝓞 ℚ)).symm ⟨p, Fact.out⟩)).val :=
@@ -148,30 +161,31 @@ end AbsoluteValue
 
 namespace NumberField.HeightOneSpectrum
 
-/-- Equivalence between height-one primes of `ℤ` and `NumberField.FinitePlace ℚ`, transporting
-along `Rat.ringOfIntegersEquiv : 𝓞 ℚ ≃+* ℤ`. -/
+/-- Equivalence between height-one primes of $`\mathbb{Z}` and {lean}`NumberField.FinitePlace ℚ`,
+transporting along {lean}`Rat.ringOfIntegersEquiv : 𝓞 ℚ ≃+* ℤ`. -/
 noncomputable def finitePlaceRatEquiv :
     IsDedekindDomain.HeightOneSpectrum ℤ ≃ FinitePlace ℚ :=
   (IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv Rat.ringOfIntegersEquiv).symm.trans
     FinitePlace.equivHeightOneSpectrum.symm
 
-/-- `finitePlaceRatEquiv` sends a height-one prime of `ℤ` to the finite place of `ℚ` associated
-to its transported prime in `𝓞 ℚ`. -/
+/-- {name}`finitePlaceRatEquiv` sends a height-one prime of $`\mathbb{Z}` to the finite place of
+$`\mathbb{Q}` associated to its transported prime in {lean}`𝓞 ℚ`. -/
 theorem finitePlaceRatEquiv_apply (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     finitePlaceRatEquiv v =
       FinitePlace.mk
         ((IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv Rat.ringOfIntegersEquiv).symm v) :=
   (rfl)
 
-/-- The inverse of `finitePlaceRatEquiv` transports `w.maximalIdeal` from `𝓞 ℚ` to `ℤ` along
-`Rat.ringOfIntegersEquiv`. -/
+/-- The inverse of {name}`finitePlaceRatEquiv` transports {lean}`w.maximalIdeal` from {lean}`𝓞 ℚ` to
+$`\mathbb{Z}` along {name}`Rat.ringOfIntegersEquiv`. -/
 theorem finitePlaceRatEquiv_symm_apply (w : FinitePlace ℚ) :
     finitePlaceRatEquiv.symm w =
       IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv Rat.ringOfIntegersEquiv
         w.maximalIdeal :=
   (rfl)
 
-/-- At every height-one prime `v` of `ℤ`, `adicAbv ℚ v` agrees with `finitePlaceRatEquiv v`. -/
+/-- At every height-one prime {lean}`v` of $`\mathbb{Z}`, {lean}`adicAbv ℚ v` agrees with
+{lean}`finitePlaceRatEquiv v`. -/
 theorem adicAbv_eq_finitePlaceRatEquiv (v : IsDedekindDomain.HeightOneSpectrum ℤ) (q : ℚ) :
     adicAbv ℚ v q = finitePlaceRatEquiv v q := by
   let w : IsDedekindDomain.HeightOneSpectrum (𝓞 ℚ) :=
@@ -200,15 +214,16 @@ theorem adicAbv_eq_finitePlaceRatEquiv (v : IsDedekindDomain.HeightOneSpectrum �
     push_cast
     rw [hnorm, hval]
 
-/-- A nonzero rational number has nontrivial `v`-adic absolute value at only finitely many
-height-one primes of `ℤ`. -/
+/-- A nonzero rational number has nontrivial $`v`-adic absolute value at only finitely many
+height-one primes of $`\mathbb{Z}`. -/
 theorem hasFiniteMulSupport_adicAbv_rat {q : ℚ} (hq : q ≠ 0) :
     (fun v : IsDedekindDomain.HeightOneSpectrum ℤ ↦ adicAbv ℚ v q).HasFiniteMulSupport := by
   simp_rw [adicAbv_eq_finitePlaceRatEquiv]
   exact (FinitePlace.hasFiniteMulSupport hq).comp_of_injective finitePlaceRatEquiv.injective
 
-/-- The product formula over `ℚ` indexed by `HeightOneSpectrum ℤ`: for any nonzero `q ∈ ℚ`,
-`|q| · ∏ᶠ v : HeightOneSpectrum ℤ, |q|_v = 1`. -/
+/-- The product formula over $`\mathbb{Q}` indexed by {lean}`HeightOneSpectrum ℤ`: for any nonzero
+$`q \in \mathbb{Q}`,
+$`|q| \cdot \prod_{v \in \operatorname{HeightOneSpectrum}(\mathbb{Z})} |q|_v = 1`. -/
 theorem abs_mul_finprod_adicAbv_rat {q : ℚ} (hq : q ≠ 0) :
     |(q : ℝ)| * ∏ᶠ v : IsDedekindDomain.HeightOneSpectrum ℤ, adicAbv ℚ v q = 1 := by
   simp_rw [adicAbv_eq_finitePlaceRatEquiv]

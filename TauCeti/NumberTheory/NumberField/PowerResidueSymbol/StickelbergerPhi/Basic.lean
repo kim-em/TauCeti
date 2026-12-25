@@ -17,68 +17,76 @@ import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Embeddings
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.RingTheory.IntegralClosure.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Gauss sum power `Φ(P) = g(P)^m`
+# The Gauss sum power $`\Phi(P) = g(P)^m`
 
-Let `K` be a number field whose ring of integers contains a primitive `m`-th root of unity, with
-`m ≥ 2`, and let `P` be a prime of `𝓞 K` whose norm `N P` is prime to `m`. On the residue field
-`F = 𝓞 K ⧸ P` let `χ_P = (· / P)_m⁻¹` be the inverse of the `m`-th power residue character, and
-let `ψ` be a nontrivial additive character of `F`, such as `t ↦ ζ_p ^ Tr(t)`. The Gauss sum
-`g(P) = g(χ_P, ψ)` lives in a field containing `K` and the `p`-th roots of unity, but its `m`-th
-power `Φ(P) = g(P)^m` lies in `𝓞 K` and does not depend on `ψ`. Extended multiplicatively to
-ideals, `Φ` is the element whose principal ideal Stickelberger's relation factors, and from which
-the Eisenstein reciprocity law is deduced. For `m = l` prime, `Φ(P) ≡ -1 (mod l)`, hence
-`Φ(A) ≡ ±1 (mod l)` for every ideal `A` whose norm is prime to `l`.
+Let $`K` be a number field whose ring of integers contains a primitive $`m`-th root of unity, with
+$`m \ge 2`, and let $`P` be a prime of $`\mathcal{O} K` whose norm `N P` is prime to $`m`. On the
+residue field $`F = \mathcal{O} K / P` let $`\chi_P = (\cdot / P)_m^{-1}` be the inverse of the
+$`m`-th power residue character, and let $`\psi` be a nontrivial additive character of $`F`, such as
+`t ↦ ζ_p ^ Tr(t)`. The Gauss sum $`g(P) = g(\chi_P, \psi)` lives in a field containing $`K` and the
+$`p`-th roots of unity, but its $`m`-th power $`\Phi(P) = g(P)^m` lies in $`\mathcal{O} K` and does
+not depend on $`\psi`. Extended multiplicatively to ideals, $`\Phi` is the element whose principal
+ideal Stickelberger's relation factors, and from which the Eisenstein reciprocity law is deduced.
+For $`m = l` prime, $`\Phi(P) \equiv -1 (\operatorname{mod}(l))`, hence
+$`\Phi(A) \equiv \pm1 (\operatorname{mod}(l))` for every ideal $`A` whose norm is prime to $`l`.
 
-We define `Φ(P)` directly in `𝓞 K` by Mathlib's expansion of the `m`-th power of a Gauss sum of
-a character of order `m` into Jacobi sums (`gaussSum_pow_eq_prod_jacobiSum`):
-`Φ(P) = χ_P(-1) · N P · ∏_{1 ≤ i < m - 1} J(χ_P, χ_P ^ i)`.
-The defining property, that `Φ(P)` is `g(χ_P, ψ)^m` in every domain into which `𝓞 K` embeds and
-for every primitive `ψ`, is `Ideal.stickelbergerPhi_prime`. For an ideal `A = P₁ ⋯ Pᵣ` factored
-into primes, `Φ(A) = ∏ᵢ Φ(Pᵢ)`; the primes whose norm is not prime to `m` contribute `1`, so that
-`Φ(A)` is the value at the part of `A` prime to `m`.
+We define $`\Phi(P)` directly in $`\mathcal{O} K` by Mathlib's expansion of the $`m`-th power of a
+Gauss sum of a character of order $`m` into Jacobi sums ({name}`gaussSum_pow_eq_prod_jacobiSum`):
+$`\Phi(P) = \chi_P(-1) \cdot N P \cdot \prod_{1 \le i < m - 1} J(\chi_P, \chi_P^i)`. The defining
+property, that $`\Phi(P)` is $`g(\chi_P, \psi)^m` in every domain into which $`\mathcal{O} K` embeds
+and for every primitive $`\psi`, is {forward}`Ideal.stickelbergerPhi_prime`. For an ideal
+$`A = P_1 \cdots P_r` factored into primes, `Φ(A) = ∏ᵢ Φ(Pᵢ)`; the primes whose norm is not prime to
+$`m` contribute $`1`, so that $`\Phi(A)` is the value at the part of $`A` prime to $`m`.
 
-The residue symbol of `Φ(A)` at a second prime `P'`, with `N P'` prime to `m` and to `N A`, is
-`(Φ(A) / P')_m = (N P' / A)_m`. At a prime `A = P`, with `q = N P'`, the `q`-th power of the
-Gauss sum is computed in two ways modulo a prime over `P'`: it is `g(P) ^ q = (q / P)_m g(P)`
-because the `q`-th power map is additive in characteristic `p'`, and
-`g(P) ^ (q - 1) = Φ(P) ^ ((q - 1) / m) ≡ (Φ(P) / P')_m`. This identity is the input from `Φ` to
-the Eisenstein reciprocity law.
+The residue symbol of $`\Phi(A)` at a second prime $`P'`, with `N P'` prime to $`m` and to `N A`, is
+$`(\Phi(A) / P')_m = (N P' / A)_m`. At a prime $`A = P`, with `q = N P'`, the $`q`-th power of the
+Gauss sum is computed in two ways modulo a prime over $`P'`: it is $`g(P)^q = (q / P)_m g(P)`
+because the $`q`-th power map is additive in characteristic $`p'`, and
+$`g(P)^{q - 1} = \Phi(P)^{(q - 1) / m} \equiv (\Phi(P) / P')_m`. This identity is the input from
+$`\Phi` to the Eisenstein reciprocity law.
 
 ## Main definitions and results
 
-* `Ideal.stickelbergerPhi A m`: the Gauss sum power `Φ(A) ∈ 𝓞 K`.
-* `Ideal.stickelbergerPhi_eq_mul_prod_jacobiSum`: the Jacobi-sum expression of `Φ(P)` at a prime
-  `P` whose norm is prime to `m`.
-* `Ideal.stickelbergerPhi_prime`: `Φ(P) = g(χ_P, ψ)^m`, read in any domain containing `𝓞 K`.
-* `Ideal.stickelbergerPhi_mul`: `Φ(A B) = Φ(A) Φ(B)` for nonzero `A` and `B`.
-* `Ideal.stickelbergerPhi_top`: `Φ(𝓞 K) = 1`.
-* `Ideal.stickelbergerPhi_norm_sq`: `|σ(Φ(A))|² = N(A)^m` for every complex embedding `σ` of `K`
-  and every ideal `A` whose norm is prime to `m`.
-* `Ideal.map_stickelbergerPhi`: `σ (Φ(A)) = Φ(σ A)` for every ring isomorphism `σ` of rings of
-  integers, in particular for every automorphism of `K`.
-* `Ideal.apply_stickelbergerPhi_eq_gaussSum_pow`: `σ (Φ(P)) = g(χ_P ^ c, ψ)^m` for an automorphism
-  `σ` of `𝓞 K` raising the `m`-th roots of unity to the power `c`.
-* `Ideal.stickelbergerPhi_mul_apply_eq_absNorm_pow`: `Φ(A) σ(Φ(A)) = N(A)^m` for an ideal `A`
-  whose norm is prime to `m` and an automorphism `σ` inverting the `m`-th roots of unity.
-* `Ideal.stickelbergerPhi_modEq`: `Φ(P) ≡ -1 (mod m)` for `m` prime and every maximal ideal `P`
-  whose norm is prime to `m`.
-* `Ideal.stickelbergerPhi_modEq_neg_one_pow`: `Φ(A) ≡ (-1)^r (mod m)` for `m` prime and every ideal
-  `A` whose norm is prime to `m`, where `r` is the number of prime factors of `A`, counted with
-  multiplicity.
-* `Ideal.powerResidueSymbol_stickelbergerPhi`: `(Φ(A) / P')_m = (N P' / A)_m` for `m ≥ 2`, a
-  maximal ideal `P'` whose norm is prime to `m`, and an ideal `A` whose norm is prime to `N P'`.
-* `Ideal.powerResidueSymbolIdeal_stickelbergerPhi`: `(Φ(A) / B)_m = (N B / A)_m` for `m ≥ 2` and
-  ideals `A`, `B` with `N B` prime to `m` and `N A` prime to `N B`.
+* `Ideal.stickelbergerPhi A m`: the Gauss sum power $`\Phi(A) \in \mathcal{O} K`.
+* {forward}`Ideal.stickelbergerPhi_eq_mul_prod_jacobiSum`: the Jacobi-sum expression of $`\Phi(P)`
+  at a prime $`P` whose norm is prime to $`m`.
+* {forward}`Ideal.stickelbergerPhi_prime`: $`\Phi(P) = g(\chi_P, \psi)^m`, read in any domain
+  containing $`\mathcal{O} K`.
+* {forward}`Ideal.stickelbergerPhi_mul`: $`\Phi(A B) = \Phi(A) \Phi(B)` for nonzero $`A` and $`B`.
+* {forward}`Ideal.stickelbergerPhi_top`: $`\Phi(\mathcal{O} K) = 1`.
+* {forward}`Ideal.stickelbergerPhi_norm_sq`: `|σ(Φ(A))|² = N(A)^m` for every complex embedding
+  $`\sigma` of $`K` and every ideal $`A` whose norm is prime to $`m`.
+* {forward}`Ideal.map_stickelbergerPhi`: $`\sigma (\Phi(A)) = \Phi(\sigma A)` for every ring
+  isomorphism $`\sigma` of rings of integers, in particular for every automorphism of $`K`.
+* {forward}`Ideal.apply_stickelbergerPhi_eq_gaussSum_pow`: $`\sigma (\Phi(P)) = g(\chi_P^c, \psi)^m`
+  for an automorphism $`\sigma` of $`\mathcal{O} K` raising the $`m`-th roots of unity to the power
+  $`c`.
+* {forward}`Ideal.stickelbergerPhi_mul_apply_eq_absNorm_pow`: $`\Phi(A) \sigma(\Phi(A)) = N(A)^m`
+  for an ideal $`A` whose norm is prime to $`m` and an automorphism $`\sigma` inverting the $`m`-th
+  roots of unity.
+* {forward}`Ideal.stickelbergerPhi_modEq`: $`\Phi(P) \equiv -1 (\operatorname{mod}(m))` for $`m`
+  prime and every maximal ideal $`P` whose norm is prime to $`m`.
+* {forward}`Ideal.stickelbergerPhi_modEq_neg_one_pow`: `Φ(A) ≡ (-1)^r (mod m)` for $`m` prime and
+  every ideal $`A` whose norm is prime to $`m`, where $`r` is the number of prime factors of $`A`,
+  counted with multiplicity.
+* {forward}`Ideal.powerResidueSymbol_stickelbergerPhi`: $`(\Phi(A) / P')_m = (N P' / A)_m` for
+  $`m \ge 2`, a maximal ideal $`P'` whose norm is prime to $`m`, and an ideal $`A` whose norm is
+  prime to `N P'`.
+* {forward}`Ideal.powerResidueSymbolIdeal_stickelbergerPhi`: $`(\Phi(A) / B)_m = (N B / A)_m` for
+  $`m \ge 2` and ideals $`A`, $`B` with `N B` prime to $`m` and `N A` prime to `N B`.
 
 ## References
 
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §4, Proposition 4.2, and
-  the relation `(Φ(P) / P')_l = (N P' / P)_l` before (25).
-* N. Xu, *Reciprocity Laws*, §6, Proposition 6.12.
-* S. A. Katre, *Gauss–Jacobi sums and Stickelberger's theorem*, §1, Proposition 1.
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 14, §5.
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §4, Proposition 4.2, and
+  the relation $`(\Phi(P) / P')_l = (N P' / P)_l` before (25).
+* N. Xu, _Reciprocity Laws_, §6, Proposition 6.12.
+* S. A. Katre, _Gauss–Jacobi sums and Stickelberger's theorem_, §1, Proposition 1.
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 14, §5.
 -/
 
 public section
@@ -91,8 +99,8 @@ variable {K : Type*} [Field K] [NumberField K] {m : ℕ} [NeZero m] [HasEnoughRo
 
 open scoped Classical in
 variable (m) in
-/-- The value of `Φ` at a maximal ideal `P` whose norm is prime to `m`, written through Jacobi
-sums of `χ_P = (· / P)_m⁻¹`; `1` at every other ideal. -/
+/-- The value of $`\Phi` at a maximal ideal {lean}`P` whose norm is prime to {lean}`m`, written
+through Jacobi sums of $`\chi_P = (\cdot / P)_m^{-1}`; $`1` at every other ideal. -/
 private noncomputable def stickelbergerPhiAt (P : Ideal (𝓞 K)) : 𝓞 K :=
   if h : P.IsMaximal ∧ (absNorm P).Coprime m then
     letI := h.1
@@ -102,17 +110,18 @@ private noncomputable def stickelbergerPhiAt (P : Ideal (𝓞 K)) : 𝓞 K :=
         jacobiSum (powerResidueSymbol P m)⁻¹ ((powerResidueSymbol P m)⁻¹ ^ i)
   else 1
 
-/-- **The Gauss sum power** `Φ(A) ∈ 𝓞 K` of an ideal `A` of `𝓞 K`. If `A = P₁ ⋯ Pᵣ` is the
-factorisation of `A` into maximal ideals, `Φ(A)` is the product of the `Φ(Pᵢ)` over the factors
-whose norm is prime to `m`. For `m ≥ 2`, `Φ(P) = g(χ_P, ψ)^m` is the `m`-th power of the Gauss
-sum of `χ_P = (· / P)_m⁻¹` with any primitive additive character `ψ`
-(`Ideal.stickelbergerPhi_prime`); for `m = 1`, `Φ(P)` is just the Jacobi-sum expression of
-`Ideal.stickelbergerPhi_eq_mul_prod_jacobiSum`. -/
+/-- *The Gauss sum power* $`\Phi(A) \in \mathcal{O} K` of an ideal {lean}`A` of {lean}`𝓞 K`. If
+$`A = P_1 \cdots P_r` is the factorisation of {lean}`A` into maximal ideals, $`\Phi(A)` is the
+product of the $`\Phi(P_i)` over the factors whose norm is prime to {lean}`m`. For $`m \ge 2`,
+$`\Phi(P) = g(\chi_P, \psi)^m` is the {lean}`m`-th power of the Gauss sum of
+$`\chi_P = (\cdot / P)_m^{-1}` with any primitive additive character $`\psi`
+({forward}`Ideal.stickelbergerPhi_prime`); for $`m = 1`, $`\Phi(P)` is just the Jacobi-sum
+expression of {forward}`Ideal.stickelbergerPhi_eq_mul_prod_jacobiSum`. -/
 noncomputable def stickelbergerPhi (A : Ideal (𝓞 K)) (m : ℕ) [NeZero m]
     [HasEnoughRootsOfUnity (𝓞 K) m] : 𝓞 K :=
   ((normalizedFactors A).map (stickelbergerPhiAt m)).prod
 
-/-- At a maximal ideal, `Φ` is its local factor. -/
+/-- At a maximal ideal, $`\Phi` is its local factor. -/
 private theorem stickelbergerPhi_of_isMaximal (P : Ideal (𝓞 K)) [P.IsMaximal] :
     stickelbergerPhi P m = stickelbergerPhiAt m P := by
   have hP : P ≠ ⊥ := Ring.ne_bot_of_isMaximal_of_not_isField ‹_› (RingOfIntegers.not_isField K)
@@ -120,8 +129,10 @@ private theorem stickelbergerPhi_of_isMaximal (P : Ideal (𝓞 K)) [P.IsMaximal]
     (prime_of_isPrime hP inferInstance).irreducible, normalize_eq, Multiset.map_singleton,
     Multiset.prod_singleton]
 
-/-- **The Jacobi-sum expression of `Φ(P)`.** If the norm of the maximal ideal `P` is prime to
-`m`, then `Φ(P) = χ_P(-1) · N P · ∏_{1 ≤ i < m - 1} J(χ_P, χ_P ^ i)` with `χ_P = (· / P)_m⁻¹`. -/
+/-- *The Jacobi-sum expression of $`\Phi(P)`.* If the norm of the maximal ideal {lean}`P` is prime
+to {lean}`m`, then
+$`\Phi(P) = \chi_P(-1) \cdot N P \cdot \prod_{1 \le i < m - 1} J(\chi_P, \chi_P^i)` with
+$`\chi_P = (\cdot / P)_m^{-1}`. -/
 theorem stickelbergerPhi_eq_mul_prod_jacobiSum (P : Ideal (𝓞 K)) [P.IsMaximal]
     [Fintype (𝓞 K ⧸ P)] (hP : (absNorm P).Coprime m) :
     stickelbergerPhi P m = (powerResidueSymbol P m)⁻¹ (-1) * absNorm P *
@@ -131,15 +142,17 @@ theorem stickelbergerPhi_eq_mul_prod_jacobiSum (P : Ideal (𝓞 K)) [P.IsMaximal
   -- The local factor sums over `Fintype.ofFinite`; identify it with the given instance.
   congr!
 
-/-- At a maximal ideal whose norm is not prime to `m`, `Φ` is `1` by convention. -/
+/-- At a maximal ideal whose norm is not prime to {lean}`m`, $`\Phi` is $`1` by convention. -/
 theorem stickelbergerPhi_of_not_coprime (P : Ideal (𝓞 K)) [P.IsMaximal]
     (hP : ¬(absNorm P).Coprime m) : stickelbergerPhi P m = 1 := by
   rw [stickelbergerPhi_of_isMaximal, stickelbergerPhiAt, dite_eq_right (not_and_of_not_right _ hP)]
 
-/-- **`Φ(P)` is the `m`-th power of the Gauss sum of `χ_P = (· / P)_m⁻¹`.** Let `m ≥ 2` and let
-`P` be a maximal ideal whose norm is prime to `m`. For every injective ring homomorphism `f` from
-`𝓞 K` to a domain `R` and every primitive additive character `ψ` of `𝓞 K ⧸ P` with values in `R`,
-`f (Φ(P)) = g(χ_P, ψ)^m`, the character `χ_P` being pushed to `R` along `f`. -/
+/-- *$`\Phi(P)` is the {lean}`m`-th power of the Gauss sum of $`\chi_P = (\cdot / P)_m^{-1}`.* Let
+$`m \ge 2` and let {lean}`P` be a maximal ideal whose norm is prime to {lean}`m`. For every
+injective ring homomorphism {lean}`f` from {lean}`𝓞 K` to a domain {lean}`R` and every primitive
+additive character {lean}`ψ` of {lean}`𝓞 K ⧸ P` with values in {lean}`R`,
+$`f (\Phi(P)) = g(\chi_P, \psi)^m`, the character $`\chi_P` being pushed to {lean}`R` along
+{lean}`f`. -/
 theorem stickelbergerPhi_prime (P : Ideal (𝓞 K)) [P.IsMaximal] [Fintype (𝓞 K ⧸ P)]
     (hP : (absNorm P).Coprime m) (hm : 2 ≤ m) {R : Type*} [CommRing R] [IsDomain R]
     {f : 𝓞 K →+* R} (hf : Function.Injective f) {ψ : AddChar (𝓞 K ⧸ P) R}
@@ -153,25 +166,26 @@ theorem stickelbergerPhi_prime (P : Ideal (𝓞 K)) [P.IsMaximal] [Fintype (𝓞
   rw [h, stickelbergerPhi_eq_mul_prod_jacobiSum P hP]
   simp [MulChar.ringHomComp_pow, jacobiSum_ringHomComp, absNorm_eq_natCard]
 
-/-- **Multiplicativity of `Φ`.** `Φ(A B) = Φ(A) Φ(B)` for nonzero ideals `A` and `B`. -/
+/-- *Multiplicativity of $`\Phi`.* $`\Phi(A B) = \Phi(A) \Phi(B)` for nonzero ideals {lean}`A` and
+{lean}`B`. -/
 theorem stickelbergerPhi_mul {A B : Ideal (𝓞 K)} (hA : A ≠ ⊥) (hB : B ≠ ⊥) :
     stickelbergerPhi (A * B) m = stickelbergerPhi A m * stickelbergerPhi B m := by
   rw [stickelbergerPhi, normalizedFactors_mul hA hB, Multiset.map_add, Multiset.prod_add,
     stickelbergerPhi, stickelbergerPhi]
 
-/-- `Φ(𝓞 K) = 1`. -/
+/-- $`\Phi(\mathcal{O} K) = 1`. -/
 @[simp]
 theorem stickelbergerPhi_top : stickelbergerPhi (⊤ : Ideal (𝓞 K)) m = 1 := by
   rw [stickelbergerPhi, ← one_eq_top, normalizedFactors_one, Multiset.map_zero,
     Multiset.prod_zero]
 
-/-- The zero ideal has no prime factors, so `Φ(0) = 1` by convention. -/
+/-- The zero ideal has no prime factors, so $`\Phi(0) = 1` by convention. -/
 @[simp]
 theorem stickelbergerPhi_bot : stickelbergerPhi (⊥ : Ideal (𝓞 K)) m = 1 := by
   rw [stickelbergerPhi, ← zero_eq_bot, normalizedFactors_zero, Multiset.map_zero,
     Multiset.prod_zero]
 
-/-- `|σ(Φ(P))|² = N(P)^m` at a maximal ideal `P` whose norm is prime to `m`. -/
+/-- `|σ(Φ(P))|² = N(P)^m` at a maximal ideal {lean}`P` whose norm is prime to {lean}`m`. -/
 private theorem stickelbergerPhi_norm_sq_of_isMaximal (P : Ideal (𝓞 K)) [P.IsMaximal]
     (hP : (absNorm P).Coprime m) (hm : 2 ≤ m) (σ : K →+* ℂ) :
     ‖σ (stickelbergerPhi P m)‖ ^ 2 = (absNorm P : ℝ) ^ m := by
@@ -197,8 +211,8 @@ private theorem stickelbergerPhi_norm_sq_of_isMaximal (P : Ideal (𝓞 K)) [P.Is
         rw [TauCeti.norm_gaussSum hχ hψ, Real.sq_sqrt (Nat.cast_nonneg _)]
         simp [absNorm_eq_natCard]
 
-/-- **The absolute value of `Φ(A)`.** If `m ≥ 2` and the norm of `A` is prime to `m`, then
-`|σ(Φ(A))|² = N(A)^m` for every complex embedding `σ` of `K`. -/
+/-- *The absolute value of $`\Phi(A)`.* If $`m \ge 2` and the norm of {lean}`A` is prime to
+{lean}`m`, then `|σ(Φ(A))|² = N(A)^m` for every complex embedding {lean}`σ` of {lean}`K`. -/
 theorem stickelbergerPhi_norm_sq {A : Ideal (𝓞 K)} (hA : (absNorm A).Coprime m) (hm : 2 ≤ m)
     (σ : K →+* ℂ) : ‖σ (stickelbergerPhi A m)‖ ^ 2 = (absNorm A : ℝ) ^ m := by
   induction A using induction_on_prime with
@@ -214,7 +228,7 @@ theorem stickelbergerPhi_norm_sq {A : Ideal (𝓞 K)} (hA : (absNorm A).Coprime 
     simp only [stickelbergerPhi_mul hP.ne_zero hA₀, map_mul, norm_mul, mul_pow, Nat.cast_mul]
     rw [ih hA.2, stickelbergerPhi_norm_sq_of_isMaximal P hA.1 hm]
 
-/-- `Φ(A)` is nonzero when `m ≥ 2` and the norm of `A` is prime to `m`. -/
+/-- $`\Phi(A)` is nonzero when $`m \ge 2` and the norm of {lean}`A` is prime to {lean}`m`. -/
 theorem stickelbergerPhi_ne_zero {A : Ideal (𝓞 K)} (hA : (absNorm A).Coprime m) (hm : 2 ≤ m) :
     stickelbergerPhi A m ≠ 0 := by
   have hA₀ : absNorm A ≠ 0 := by
@@ -230,7 +244,7 @@ section Galois
 
 variable {L : Type*} [Field L] [NumberField L] [HasEnoughRootsOfUnity (𝓞 L) m]
 
-/-- `σ (Φ(P)) = Φ(σ P)` at a maximal ideal `P`. -/
+/-- $`\sigma (\Phi(P)) = \Phi(\sigma P)` at a maximal ideal {lean}`P`. -/
 private theorem map_stickelbergerPhi_of_isMaximal (P : Ideal (𝓞 K)) [P.IsMaximal]
     (σ : 𝓞 K ≃+* 𝓞 L) :
     σ (stickelbergerPhi P m) = stickelbergerPhi (P.map (σ : 𝓞 K →+* 𝓞 L)) m := by
@@ -254,10 +268,11 @@ private theorem map_stickelbergerPhi_of_isMaximal (P : Ideal (𝓞 K)) [P.IsMaxi
   · rw [stickelbergerPhi_of_not_coprime P hP,
       stickelbergerPhi_of_not_coprime (P.map (σ : 𝓞 K →+* 𝓞 L)) (hN ▸ hP), map_one]
 
-/-- **Galois equivariance of `Φ`.** A ring isomorphism `σ : 𝓞 K ≃+* 𝓞 L` carries `Φ(A)` to
-`Φ(σ A)`. Taking `L = K`, this applies to every ring automorphism of `𝓞 K`, in particular to the
-restriction of every automorphism of `K`. No hypothesis on `A` is needed: `σ` preserves norms, so
-the primes whose norm is not prime to `m` contribute `1` on both sides. -/
+/-- *Galois equivariance of $`\Phi`.* A ring isomorphism {lean}`σ : 𝓞 K ≃+* 𝓞 L` carries $`\Phi(A)`
+to $`\Phi(\sigma A)`. Taking $`L = K`, this applies to every ring automorphism of {lean}`𝓞 K`, in
+particular to the restriction of every automorphism of {lean}`K`. No hypothesis on {lean}`A` is
+needed: {lean}`σ` preserves norms, so the primes whose norm is not prime to {lean}`m` contribute
+$`1` on both sides. -/
 theorem map_stickelbergerPhi (A : Ideal (𝓞 K)) (σ : 𝓞 K ≃+* 𝓞 L) :
     σ (stickelbergerPhi A m) = stickelbergerPhi (A.map (σ : 𝓞 K →+* 𝓞 L)) m := by
   have hσ {B : Ideal (𝓞 K)} (hB : B ≠ ⊥) : B.map (σ : 𝓞 K →+* 𝓞 L) ≠ ⊥ :=
@@ -272,11 +287,11 @@ theorem map_stickelbergerPhi (A : Ideal (𝓞 K)) (σ : 𝓞 K ≃+* 𝓞 L) :
 
 end Galois
 
-/-- **`Φ(P)` under an automorphism acting on roots of unity by a power.** Let `σ` be a ring
-automorphism of `𝓞 K` with `σ ζ = ζ ^ c` for every `m`-th root of unity `ζ`, such as the element
-`σ_c` of the Galois group of a cyclotomic field. Under the hypotheses of
-`Ideal.stickelbergerPhi_prime`, `f (σ (Φ(P))) = g(χ_P ^ c, ψ)^m`, the character `χ_P ^ c` being
-pushed to `R` along `f`. -/
+/-- *$`\Phi(P)` under an automorphism acting on roots of unity by a power.* Let {lean}`σ` be a ring
+automorphism of {lean}`𝓞 K` with $`\sigma \zeta = \zeta^c` for every {lean}`m`-th root of unity
+$`\zeta`, such as the element $`\sigma_c` of the Galois group of a cyclotomic field. Under the
+hypotheses of {name}`Ideal.stickelbergerPhi_prime`, $`f (\sigma (\Phi(P))) = g(\chi_P^c, \psi)^m`,
+the character $`\chi_P^c` being pushed to {lean}`R` along {lean}`f`. -/
 theorem apply_stickelbergerPhi_eq_gaussSum_pow (P : Ideal (𝓞 K)) [P.IsMaximal]
     [Fintype (𝓞 K ⧸ P)] (hP : (absNorm P).Coprime m) (hm : 2 ≤ m) (σ : 𝓞 K ≃+* 𝓞 K) {c : ℕ}
     (hσ : ∀ ζ : 𝓞 K, ζ ^ m = 1 → σ ζ = ζ ^ c) {R : Type*} [CommRing R] [IsDomain R]
@@ -299,7 +314,7 @@ theorem apply_stickelbergerPhi_eq_gaussSum_pow (P : Ideal (𝓞 K)) [P.IsMaximal
   rw [MulChar.ringHomComp_apply, MulChar.ringHomComp_apply, RingHom.comp_apply,
     RingHom.coe_coe, hσ _ hu, MulChar.pow_apply_coe]
 
-/-- The case of a maximal ideal in `Ideal.stickelbergerPhi_mul_apply_eq_absNorm_pow`. -/
+/-- The case of a maximal ideal in {forward}`Ideal.stickelbergerPhi_mul_apply_eq_absNorm_pow`. -/
 private theorem stickelbergerPhi_mul_apply_eq_absNorm_pow_of_isMaximal (P : Ideal (𝓞 K))
     [P.IsMaximal] (hP : (absNorm P).Coprime m) (hm : 2 ≤ m) (σ : 𝓞 K ≃+* 𝓞 K)
     (hσ : ∀ ζ : 𝓞 K, ζ ^ m = 1 → σ ζ = ζ ^ (m - 1)) :
@@ -326,9 +341,10 @@ private theorem stickelbergerPhi_mul_apply_eq_absNorm_pow_of_isMaximal (P : Idea
     ← hχ, pow_orderOf_eq_one, MulChar.one_apply (isUnit_one.neg), one_mul, map_pow, map_natCast,
     absNorm_eq_natCard, Nat.card_eq_fintype_card]
 
-/-- **`Φ(A)` times its conjugate.** Let `σ` be a ring automorphism of `𝓞 K` inverting every
-`m`-th root of unity, such as complex conjugation on a cyclotomic field. If `m ≥ 2` and the norm
-of the ideal `A` is prime to `m`, then `Φ(A) σ(Φ(A)) = N(A)^m`. -/
+/-- *$`\Phi(A)` times its conjugate.* Let {lean}`σ` be a ring automorphism of {lean}`𝓞 K` inverting
+every {lean}`m`-th root of unity, such as complex conjugation on a cyclotomic field. If $`m \ge 2`
+and the norm of the ideal {lean}`A` is prime to {lean}`m`, then $`\Phi(A) \sigma(\Phi(A)) = N(A)^m`.
+-/
 theorem stickelbergerPhi_mul_apply_eq_absNorm_pow {A : Ideal (𝓞 K)}
     (hA : (absNorm A).Coprime m) (hm : 2 ≤ m) (σ : 𝓞 K ≃+* 𝓞 K)
     (hσ : ∀ ζ : 𝓞 K, ζ ^ m = 1 → σ ζ = ζ ^ (m - 1)) :
@@ -347,8 +363,8 @@ theorem stickelbergerPhi_mul_apply_eq_absNorm_pow {A : Ideal (𝓞 K)}
       ← stickelbergerPhi_mul_apply_eq_absNorm_pow_of_isMaximal P hA.1 hm σ hσ, ← ih hA.2]
     ring
 
-/-- **`Φ(P)` is `-1` modulo `m`.** If `m` is prime and `P` is a maximal ideal whose norm is prime
-to `m`, then `Φ(P) ≡ -1` modulo `m 𝓞 K`. -/
+/-- *$`\Phi(P)` is $`-1` modulo {lean}`m`.* If {lean}`m` is prime and {lean}`P` is a maximal ideal
+whose norm is prime to {lean}`m`, then $`\Phi(P) \equiv -1` modulo $`m \mathcal{O} K`. -/
 theorem stickelbergerPhi_modEq [Fact m.Prime] (P : Ideal (𝓞 K)) [P.IsMaximal]
     (hP : (absNorm P).Coprime m) :
     stickelbergerPhi P m ≡ -1 [SMOD Ideal.span {(m : 𝓞 K)}] := by
@@ -389,9 +405,9 @@ theorem stickelbergerPhi_modEq [Fact m.Prime] (P : Ideal (𝓞 K)) [P.IsMaximal]
   refine ⟨z, RingOfIntegers.coe_injective ?_⟩
   rw [map_mul, hz', map_natCast, div_mul_cancel₀ _ (Nat.cast_ne_zero.mpr hm.ne_zero)]
 
-/-- **`Φ(A)` is `±1` modulo `m`.** If `m` is prime and the norm of `A` is prime to `m`, then
-`Φ(A) ≡ (-1)^r` modulo `m 𝓞 K`, where `r` is the number of prime factors of `A` counted with
-multiplicity. -/
+/-- *$`\Phi(A)` is $`\pm1` modulo {lean}`m`.* If {lean}`m` is prime and the norm of {lean}`A` is
+prime to {lean}`m`, then $`\Phi(A) \equiv (-1)^r` modulo $`m \mathcal{O} K`, where $`r` is the
+number of prime factors of {lean}`A` counted with multiplicity. -/
 theorem stickelbergerPhi_modEq_neg_one_pow [Fact m.Prime] {A : Ideal (𝓞 K)}
     (hA : (absNorm A).Coprime m) :
     stickelbergerPhi A m ≡ (-1) ^ (normalizedFactors A).card [SMOD Ideal.span {(m : 𝓞 K)}] := by
@@ -412,10 +428,10 @@ theorem stickelbergerPhi_modEq_neg_one_pow [Fact m.Prime] {A : Ideal (𝓞 K)}
 
 section SecondPrime
 
-/-- The image of the Gauss sum of the inverse power residue symbol of a maximal ideal `P`, in the
-quotient ring `R ⧸ I` of a domain `R` containing `𝓞 K` and the values of a primitive additive
-character of `𝓞 K ⧸ P`, is nonzero when the ideal `I` lies over a maximal ideal `P'` whose norm is
-prime to that of `P`. -/
+/-- The image of the Gauss sum of the inverse power residue symbol of a maximal ideal {lean}`P`, in
+the quotient ring $`R / I` of a domain {lean}`R` containing {lean}`𝓞 K` and the values of a
+primitive additive character of {lean}`𝓞 K ⧸ P`, is nonzero when the ideal {lean}`I` lies over a
+maximal ideal {lean}`P'` whose norm is prime to that of {lean}`P`. -/
 private theorem quotientMk_gaussSum_ne_zero (P P' : Ideal (𝓞 K)) [P.IsMaximal] [P'.IsMaximal]
     [Fintype (𝓞 K ⧸ P)]
     (hP : (absNorm P).Coprime m) (hPP' : (absNorm P).Coprime (absNorm P')) (hm : 2 ≤ m)
@@ -435,9 +451,9 @@ private theorem quotientMk_gaussSum_ne_zero (P P' : Ideal (𝓞 K)) [P.IsMaximal
   rw [← map_natCast f, ← mem_comap, hI] at h'
   exact natCast_notMem_of_coprime_absNorm IsPrime.ne_top' hPP' h'
 
-/-- The case of a maximal ideal `P` in `powerResidueSymbol_stickelbergerPhi`, read through a domain
-`R` containing `𝓞 K` and the values of a primitive additive character of `𝓞 K ⧸ P`, and through a
-prime `I` of `R` over `P'`. -/
+/-- The case of a maximal ideal {lean}`P` in {forward}`powerResidueSymbol_stickelbergerPhi`, read
+through a domain {lean}`R` containing {lean}`𝓞 K` and the values of a primitive additive character
+of {lean}`𝓞 K ⧸ P`, and through a prime {lean}`I` of {lean}`R` over {lean}`P'`. -/
 private theorem powerResidueSymbol_stickelbergerPhi_of_comap (P P' : Ideal (𝓞 K)) [P.IsMaximal]
     [P'.IsMaximal] (hP' : (absNorm P').Coprime m) (hPP' : (absNorm P).Coprime (absNorm P'))
     (hm : 2 ≤ m) {R : Type*} [CommRing R] [IsDomain R] {f : 𝓞 K →+* R}
@@ -498,7 +514,7 @@ private theorem powerResidueSymbol_stickelbergerPhi_of_comap (P P' : Ideal (𝓞
   rw [mk_powerResidueSymbol hP', map_pow, quotientMap_mk, quotientMap_mk, hΦ, map_pow,
     ← pow_mul, Nat.mul_div_cancel' hmq, hgq]
 
-/-- `(Φ(P) / P')_m = (N P' / P)_m` at a maximal ideal `P`. -/
+/-- $`(\Phi(P) / P')_m = (N P' / P)_m` at a maximal ideal {lean}`P`. -/
 private theorem powerResidueSymbol_stickelbergerPhi_of_isMaximal (P P' : Ideal (𝓞 K)) [P.IsMaximal]
     [P'.IsMaximal]
     (hP' : (absNorm P').Coprime m) (hPP' : (absNorm P).Coprime (absNorm P')) (hm : 2 ≤ m) :
@@ -513,11 +529,11 @@ private theorem powerResidueSymbol_stickelbergerPhi_of_isMaximal (P P' : Ideal (
   exact powerResidueSymbol_stickelbergerPhi_of_comap P P' hP' hPP' hm
     (TauCeti.IsIntegralClosure.map_injective _ _ hinj) hψ I hIP'
 
-/-- **The residue symbol of `Φ(A)` at a second prime.** Let `m ≥ 2`, let `P'` be a maximal ideal of
-`𝓞 K` whose norm is prime to `m`, and let `A` be an ideal whose norm is prime to that of `P'`.
-Then `(Φ(A) / P')_m = (N P' / A)_m`, the right side being the symbol at the ideal `A`. For a
-maximal ideal `A = P` this is `(Φ(P) / P')_m = (N P' / P)_m`
-(`Ideal.powerResidueSymbolIdeal_of_isMaximal`). -/
+/-- *The residue symbol of $`\Phi(A)` at a second prime.* Let $`m \ge 2`, let {lean}`P'` be a
+maximal ideal of {lean}`𝓞 K` whose norm is prime to {lean}`m`, and let {lean}`A` be an ideal whose
+norm is prime to that of {lean}`P'`. Then $`(\Phi(A) / P')_m = (N P' / A)_m`, the right side being
+the symbol at the ideal {lean}`A`. For a maximal ideal $`A = P` this is
+$`(\Phi(P) / P')_m = (N P' / P)_m` ({name}`Ideal.powerResidueSymbolIdeal_of_isMaximal`). -/
 theorem powerResidueSymbol_stickelbergerPhi (A P' : Ideal (𝓞 K)) [P'.IsMaximal]
     (hP' : (absNorm P').Coprime m) (hAP' : (absNorm A).Coprime (absNorm P')) (hm : 2 ≤ m) :
     powerResidueSymbol P' m (Quotient.mk P' (stickelbergerPhi A m)) =
@@ -536,10 +552,11 @@ theorem powerResidueSymbol_stickelbergerPhi (A P' : Ideal (𝓞 K)) [P'.IsMaxima
       powerResidueSymbolIdeal_mul_right hP.ne_zero hA₀, powerResidueSymbolIdeal_of_isMaximal,
       powerResidueSymbol_stickelbergerPhi_of_isMaximal P P' hP' hAP'.1 hm, ih hAP'.2]
 
-/-- **The residue symbol of `Φ(A)` at an ideal.** Let `m ≥ 2`, let `B` be an ideal of `𝓞 K` whose
-norm is prime to `m`, and let `A` be an ideal whose norm is prime to `N B`. Then
-`(Φ(A) / B)_m = (N B / A)_m`, extending `Ideal.powerResidueSymbol_stickelbergerPhi` from a maximal
-ideal `P'` to a composite ideal `B` by multiplicativity in `B`. -/
+/-- *The residue symbol of $`\Phi(A)` at an ideal.* Let $`m \ge 2`, let {lean}`B` be an ideal of
+{lean}`𝓞 K` whose norm is prime to {lean}`m`, and let {lean}`A` be an ideal whose norm is prime to
+`N B`. Then $`(\Phi(A) / B)_m = (N B / A)_m`, extending
+{name}`Ideal.powerResidueSymbol_stickelbergerPhi` from a maximal ideal $`P'` to a composite ideal
+{lean}`B` by multiplicativity in {lean}`B`. -/
 theorem powerResidueSymbolIdeal_stickelbergerPhi (A B : Ideal (𝓞 K))
     (hB : (absNorm B).Coprime m) (hAB : (absNorm A).Coprime (absNorm B)) (hm : 2 ≤ m) :
     powerResidueSymbolIdeal B m (Quotient.mk B (stickelbergerPhi A m)) =

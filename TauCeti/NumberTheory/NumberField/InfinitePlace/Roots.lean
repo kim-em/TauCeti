@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of rational polynomials at infinite places
 
-Let `p` be a rational polynomial that splits in a characteristic-zero field `L`, such as a number
-field. At every infinite place `w` of `L`, the embedding `w.embedding : L →+* ℂ` carries the roots
-of `p` in `L` bijectively, with multiplicity, onto the complex roots of `p`. Consequently the
-multiset of the absolute values `w r` of the roots `r` of `p` in `L` is the multiset of the norms
-of the complex roots of `p`. Every symmetric function of these absolute values, such as the root
-product `∏ max 1 ‖z‖` appearing in the Mahler measure of `p`, can therefore be computed in `L`.
+Let $`p` be a rational polynomial that splits in a characteristic-zero field $`L`, such as a number
+field. At every infinite place $`w` of $`L`, the embedding
+{name}`NumberField.InfinitePlace.embedding` of $`w`, a ring homomorphism from $`L` to $`ℂ` carries
+the roots of $`p` in $`L` bijectively, with multiplicity, onto the complex roots of $`p`.
+Consequently the multiset of the absolute values $`w(r)` of the roots $`r` of $`p` in $`L` is the
+multiset of the norms of the complex roots of $`p`. Every symmetric function of these absolute
+values, such as the root product $`\prod \max(1, \|z\|)` appearing in the Mahler measure of $`p`,
+can therefore be computed in $`L`.
 
 ## Main results
 
-* `NumberField.InfinitePlace.map_aroots_eq_map_norm_aroots`: the absolute values at `w` of the
-  roots of `p` in `L` are the norms of the complex roots of `p`, with multiplicity.
+* {forward}`NumberField.InfinitePlace.map_aroots_eq_map_norm_aroots`: the absolute values at $`w` of
+  the roots of $`p` in $`L` are the norms of the complex roots of $`p`, with multiplicity.
 -/
 
 public section
@@ -31,9 +36,9 @@ namespace NumberField.InfinitePlace
 
 variable {L : Type*} [Field L] [CharZero L]
 
-/-- If `p` splits in the characteristic-zero field `L`, then at every infinite place `w` of `L` the
-absolute values `w r` of the roots `r` of `p` in `L` are, with multiplicity, the norms of the
-complex roots of `p`. -/
+/-- If {lean}`p` splits in the characteristic-zero field {lean}`L`, then at every infinite place
+{lean}`w` of {lean}`L` the absolute values $`w(r)` of the roots $`r` of {lean}`p` in {lean}`L` are,
+with multiplicity, the norms of the complex roots of {lean}`p`. -/
 theorem map_aroots_eq_map_norm_aroots (w : InfinitePlace L) {p : ℚ[X]}
     (hs : (p.map (algebraMap ℚ L)).Splits) :
     (p.aroots L).map w = (p.aroots ℂ).map (‖·‖) := by

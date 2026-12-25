@@ -8,59 +8,66 @@ module
 public import TauCeti.NumberTheory.NumberField.Ideal.ArtinMap
 public import TauCeti.RingTheory.FractionalIdeal.RelNorm
 import TauCeti.NumberTheory.NumberField.Frobenius.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of base field for the ideal-theoretic Artin map
 
-Let `F` be a number field, `H / F` a finite abelian extension and `K / F` a finite extension.
-Their compositum `L = H K` is presented abstractly: `L` is a Galois extension of `K` containing
-`H`, over `F`, such that restriction `σ ↦ σ|_H` is injective on `Gal(L/K)`. That restriction is
-Mathlib's `IntermediateField.restrictRestrictAlgEquivMapHom F H K L : Gal(L/K) →* Gal(H/F)`, and
-`IntermediateField.restrictRestrictAlgEquivMapHom_injective` gives its injectivity when `H` and
-`K` are intermediate fields of a common extension whose supremum is everything.
+Let $`F` be a number field, $`H / F` a finite abelian extension and $`K / F` a finite extension.
+Their compositum $`L = H K` is presented abstractly: $`L` is a Galois extension of $`K` containing
+$`H`, over $`F`, such that restriction $`\sigma \mapsto \sigma|_H` is injective on
+$`\operatorname{Gal}(L/K)`. That restriction is Mathlib's
+{name}`IntermediateField.restrictRestrictAlgEquivMapHom` applied to $`F`, $`H`, $`K`, $`L`, a group
+homomorphism $`\operatorname{Gal}(L/K) \to \operatorname{Gal}(H/F)`, and
+{name}`IntermediateField.restrictRestrictAlgEquivMapHom_injective` gives its injectivity when $`H`
+and $`K` are intermediate fields of a common extension whose supremum is everything.
 
-Let `S` be a finite set of primes of `𝓞 F` outside which `H / F` is unramified, and `T` a finite
-set of primes of `𝓞 K` containing every prime over a prime of `S`. Then:
+Let $`S` be a finite set of primes of $`\mathcal{O} F` outside which $`H / F` is unramified, and
+$`T` a finite set of primes of $`\mathcal{O} K` containing every prime over a prime of $`S`. Then:
 
-* `L / K` is abelian and unramified at every prime outside `T`, so the Artin map
-  `artinHomAway T` of `L / K` is defined; neither is assumed. A prime of `𝓞 L` is unramified over
-  `𝓞 K` as soon as the prime below it in `𝓞 H` is unramified over `𝓞 F`, because restriction
-  carries inertia into inertia and is injective;
-* for every fractional ideal `𝔞` of `K` away from `T`,
+* $`L / K` is abelian and unramified at every prime outside $`T`, so the Artin map
+  $`\operatorname{artinHomAway}(T)` of $`L / K` is defined; neither is assumed. A prime of
+  $`\mathcal{O} L` is unramified over $`\mathcal{O} K` as soon as the prime below it in
+  $`\mathcal{O} H` is unramified over $`\mathcal{O} F`, because restriction carries inertia into
+  inertia and is injective;
+* for every fractional ideal $`\mathfrak{a}` of $`K` away from $`T`,
 
-  ```text
+  ```
   (artinHomAway T (L/K) 𝔞)|_H = artinHomAway S (H/F) (N_{K/F} 𝔞),
   ```
 
-  where `N_{K/F}` is the relative norm of fractional ideals `FractionalIdeal.relNorm`.
+  where $`N_{K/F}` is the relative norm of fractional ideals {name}`FractionalIdeal.relNorm`.
 
-Nothing is assumed of `K / F`: it need not be Galois, and primes of `K` outside `T` may ramify
-over `F`. Taking for `T` exactly the primes over `S` gives the classical statement.
+Nothing is assumed of $`K / F`: it need not be Galois, and primes of $`K` outside $`T` may ramify
+over $`F`. Taking for $`T` exactly the primes over $`S` gives the classical statement.
 
-The identity reduces to a prime `𝔓` of `K` outside `T`, over `𝔭` in `F` with residue degree `f`,
-whose norm is `𝔭 ^ f`. An arithmetic Frobenius of `L / K` at a prime `Q` over `𝔓` acts on the
-residues of `𝓞 L` modulo `Q` as the power `N𝔭 ^ f`, so its restriction to `H` acts on the residues
-of `𝓞 H` modulo `Q ∩ 𝓞 H` as the `f`-th power of a Frobenius of `H / F` does; since `H / F` is
+The identity reduces to a prime $`\mathfrak{P}` of $`K` outside $`T`, over $`\mathfrak{p}` in $`F`
+with residue degree $`f`, whose norm is $`\mathfrak{p}^f`. An arithmetic Frobenius of $`L / K` at a
+prime $`Q` over $`\mathfrak{P}` acts on the residues of $`\mathcal{O} L` modulo $`Q` as the power
+$`N\mathfrak{p}^f`, so its restriction to $`H` acts on the residues of $`\mathcal{O} H` modulo
+$`Q \cap \mathcal{O} H` as the $`f`-th power of a Frobenius of $`H / F` does; since $`H / F` is
 unramified there, the two automorphisms agree
-(`NumberField.restrictRestrictAlgEquivMapHom_eq_pow_inertiaDeg`).
+({name}`NumberField.restrictRestrictAlgEquivMapHom_eq_pow_inertiaDeg`).
 
 The two facts about restriction used here, transfer of unramifiedness
-(`NumberField.isUnramifiedAt_of_injective_restrictRestrictAlgEquivMapHom`) and the Frobenius
-power, live in `TauCeti.NumberTheory.NumberField.Frobenius.Restriction`.
+({name}`NumberField.isUnramifiedAt_of_injective_restrictRestrictAlgEquivMapHom`) and the Frobenius
+power, live in {module}`TauCeti.NumberTheory.NumberField.Frobenius.Restriction`.
 
 ## Main results
 
-* `TauCeti.NumberFieldArithmetic.isUnramifiedAway_of_injective_restrictRestrictAlgEquivMapHom`:
-  `L / K` is unramified outside `T`.
-* `TauCeti.NumberFieldArithmetic.restrictRestrictAlgEquivMapHom_comp_artinHomAway`: the Artin map
-  of `L / K` restricts to the Artin map of `H / F` composed with the relative norm;
-  `TauCeti.NumberFieldArithmetic.restrictRestrictAlgEquivMapHom_artinHomAway` is its pointwise
-  form.
+* {forward}`TauCeti.NumberFieldArithmetic.isUnramifiedAway_of_injective_restrictRestrictAlgEquivMapHom`:
+  $`L / K` is unramified outside $`T`.
+* {forward}`TauCeti.NumberFieldArithmetic.restrictRestrictAlgEquivMapHom_comp_artinHomAway`: the
+  Artin map of $`L / K` restricts to the Artin map of $`H / F` composed with the relative norm;
+  {forward}`TauCeti.NumberFieldArithmetic.restrictRestrictAlgEquivMapHom_artinHomAway` is its
+  pointwise form.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V, Proposition 3.3, which treats the case
-  `K ⊆ H`; the residue-degree argument given there is the one used here for the compositum.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V, Proposition 3.3, which treats the case
+  $`K \subseteq H`; the residue-degree argument given there is the one used here for the compositum.
 -/
 
 public section
@@ -84,10 +91,11 @@ variable {F K H L : Type*} [Field F] [NumberField F] [Field K] [NumberField K]
 
 omit [NumberField F] [NumberField K] in
 include hinj hur hST in
-/-- **The compositum is unramified over `K` outside `T`.** If `H / F` is unramified outside `S`,
-restriction `Gal(L/K) → Gal(H/F)` is injective, and `T` contains every prime of `𝓞 K` over a prime
-of `S`, then `L / K` is unramified at every prime of `𝓞 L` over a prime of `𝓞 K` outside `T`. This
-is the hypothesis under which `artinHomAway T` is defined for `L / K`. -/
+/-- *The compositum is unramified over {lean}`K` outside {lean}`T`.* If $`H / F` is unramified
+outside {lean}`S`, restriction $`\operatorname{Gal}(L/K) \to \operatorname{Gal}(H/F)` is injective,
+and {lean}`T` contains every prime of {lean}`𝓞 K` over a prime of {lean}`S`, then $`L / K` is
+unramified at every prime of {lean}`𝓞 L` over a prime of {lean}`𝓞 K` outside {lean}`T`. This is the
+hypothesis under which $`\operatorname{artinHomAway}(T)` is defined for $`L / K`. -/
 theorem isUnramifiedAway_of_injective_restrictRestrictAlgEquivMapHom :
     ∀ w : HeightOneSpectrum (𝓞 K), w ∉ T →
       ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver w.asIdeal], Algebra.IsUnramifiedAt (𝓞 K) Q := by
@@ -96,14 +104,15 @@ theorem isUnramifiedAway_of_injective_restrictRestrictAlgEquivMapHom :
   have := hur _ (fun h ↦ hw (hST w h)) (Q.under (𝓞 H))
   exact NumberField.isUnramifiedAt_of_injective_restrictRestrictAlgEquivMapHom hinj Q
 
-/-- **Change of base field for the Artin map.** Let `H / F` be a finite abelian extension of number
-fields, unramified outside `S`, and `L ⊇ H` a Galois extension of a finite extension `K / F` such
-that restriction `Gal(L/K) → Gal(H/F)` is injective, as for the compositum `L = H K`. Let `T`
-contain every prime of `𝓞 K` over a prime of `S`. Then for every fractional ideal `𝔞` of `K` away
-from `T`, the restriction to `H` of the Artin symbol of `𝔞` in `L / K` is the Artin symbol in
-`H / F` of the relative norm `N_{K/F} 𝔞`.
+/-- *Change of base field for the Artin map.* Let $`H / F` be a finite abelian extension of number
+fields, unramified outside {lean}`S`, and $`L \supseteq H` a Galois extension of a finite extension
+$`K / F` such that restriction $`\operatorname{Gal}(L/K) \to \operatorname{Gal}(H/F)` is injective,
+as for the compositum $`L = H K`. Let {lean}`T` contain every prime of {lean}`𝓞 K` over a prime of
+{lean}`S`. Then for every fractional ideal $`\mathfrak{a}` of {lean}`K` away from {lean}`T`, the
+restriction to {lean}`H` of the Artin symbol of $`\mathfrak{a}` in $`L / K` is the Artin symbol in
+$`H / F` of the relative norm $`N_{K/F} \mathfrak{a}`.
 
-The commutativity and unramifiedness hypotheses for `L / K` are derived from those for `H / F`. -/
+The commutativity and unramifiedness hypotheses for $`L / K` are derived from those for $`H / F`. -/
 theorem restrictRestrictAlgEquivMapHom_comp_artinHomAway :
     (restrictRestrictAlgEquivMapHom F H K L).comp
         (artinHomAway (L := L) (fun _ _ ↦ (hab _ _).of_map hinj) T
@@ -135,9 +144,10 @@ theorem restrictRestrictAlgEquivMapHom_comp_artinHomAway :
     artinHomAway_apply_prime hab S hur J _ (coe_unitOfPrime _ _) (Q.under (𝓞 H)) τ hτ,
     NumberField.restrictRestrictAlgEquivMapHom_eq_pow_inertiaDeg hσ hτ, hQw]
 
-/-- **Change of base field for the Artin map, pointwise.** For a fractional ideal `𝔞` of `K` away
-from `T`, `(artinHomAway T (L/K) 𝔞)|_H = artinHomAway S (H/F) (N_{K/F} 𝔞)`; see
-`TauCeti.NumberFieldArithmetic.restrictRestrictAlgEquivMapHom_comp_artinHomAway`. -/
+/-- *Change of base field for the Artin map, pointwise.* For a fractional ideal $`\mathfrak{a}` of
+{lean}`K` away from {lean}`T`,
+$`\operatorname{artinHomAway}_T(L/K)(\mathfrak{a})|_H = \operatorname{artinHomAway}_S(H/F)(N_{K/F} \mathfrak{a})`;
+see {name}`TauCeti.NumberFieldArithmetic.restrictRestrictAlgEquivMapHom_comp_artinHomAway`. -/
 theorem restrictRestrictAlgEquivMapHom_artinHomAway (I : idealsAway K T) :
     restrictRestrictAlgEquivMapHom F H K L
         (artinHomAway (L := L) (fun _ _ ↦ (hab _ _).of_map hinj) T

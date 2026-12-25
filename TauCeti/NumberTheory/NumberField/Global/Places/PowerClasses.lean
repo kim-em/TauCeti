@@ -14,51 +14,59 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.Algebra.GroupWithZero.Units.Basic
 import TauCeti.Analysis.Real.PowerClasses
 import TauCeti.FieldTheory.IsAlgClosed.PowerClasses
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power classes at the places of a number field
 
-Let `K` be a number field and `n ≥ 1`. At every place `v` of `K`, finite or infinite, the number
-of `n`-th power classes of the completion is
+Let $`K` be a number field and $`n \ge 1`. At every place $`v` of $`K`, finite or infinite, the
+number of $`n`-th power classes of the completion is
 
-`#(K_vˣ ⧸ (K_vˣ)ⁿ) · ‖n‖_v = n · #μ_n(K_v)`,
+$`\#(K_v^\times / (K_v^\times)^n) \cdot \|n\|_v = n \cdot \#\mu_n(K_v)`,
 
-where `‖·‖_v` is the normalized absolute value `TauCeti.GlobalNumberFields.normalizedAbsValue` and
-`μ_n(K_v)` is the group of `n`-th roots of unity of `K_v`. At a finite place this is the local count
-`TauCeti.card_powerClasses_eq_mul_inv_normalizedAbsoluteValue`, once the norm of `K_v` is
-identified with the normalized absolute value of `K_v` as a nonarchimedean local field. At a real
-place it is `TauCeti.card_powerClasses_real`, `#(ℝˣ ⧸ (ℝˣ)ⁿ) = #μ_n(ℝ)`, and at a complex place it
-is `TauCeti.card_powerClasses_of_isAlgClosed`: every unit is an `n`-th power.
+where $`\|\cdot\|_v` is the normalized absolute value
+{name}`TauCeti.GlobalNumberFields.normalizedAbsValue` and $`\mu_n(K_v)` is the group of $`n`-th
+roots of unity of $`K_v`. At a finite place this is the local count
+{name}`TauCeti.card_powerClasses_eq_mul_inv_normalizedAbsoluteValue`, once the norm of $`K_v` is
+identified with the normalized absolute value of $`K_v` as a nonarchimedean local field. At a real
+place it is {name}`TauCeti.card_powerClasses_real`,
+$`\#(\mathbb{R}^\times / (\mathbb{R}^\times)^n) = \#\mu_n(\mathbb{R})`, and at a complex place it is
+{name}`TauCeti.card_powerClasses_of_isAlgClosed`: every unit is an $`n`-th power.
 
-If `K` contains the `n`-th roots of unity, every factor `#μ_n(K_v)` is `n`. Let `S` be a finite
-set of finite places containing those above the primes dividing `n`. Then `‖n‖_v = 1` at the finite
-places outside `S`, so the product formula turns the local counts into the global identity
+If $`K` contains the $`n`-th roots of unity, every factor $`\#\mu_n(K_v)` is $`n`. Let $`S` be a
+finite set of finite places containing those above the primes dividing $`n`. Then $`\|n\|_v = 1` at
+the finite places outside $`S`, so the product formula turns the local counts into the global
+identity
 
-`∏_{v ∈ S} #(K_vˣ ⧸ (K_vˣ)ⁿ) · ∏_{w | ∞} #(K_wˣ ⧸ (K_wˣ)ⁿ) = n ^ (2 (#S + r₁ + r₂))`.
+$`\prod_{v \in S} \#(K_v^\times / (K_v^\times)^n) \cdot \prod_{w \mid \infty} \#(K_w^\times / (K_w^\times)^n) = n^{2(\#S + r_1 + r_2)}`.
 
-The left side is the index, in the `S`-ideles, of the subgroup of ideles that are `n`-th powers at
-the places of `S` and at the infinite places and units elsewhere. That index is the local input to
+The left side is the index, in the $`S`-ideles, of the subgroup of ideles that are $`n`-th powers at
+the places of $`S` and at the infinite places and units elsewhere. That index is the local input to
 the Kummer case of the second fundamental inequality and of the global existence theorem, where it
-is compared with the index `n ^ (#S + r₁ + r₂)` of the `n`-th powers in the `S`-units.
+is compared with the index $`n^{\#S + r_1 + r_2}` of the $`n`-th powers in the $`S`-units.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.card_powerClasses_adicCompletion_mul_normalizedAbsValue`
-  and `NumberField.InfinitePlace.card_powerClasses_completion_mul_normalizedAbsValue`: the local
-  count `#(K_vˣ ⧸ (K_vˣ)ⁿ) · ‖n‖_v = n · #μ_n(K_v)` at a finite and at an infinite place.
-* `IsDedekindDomain.HeightOneSpectrum.card_powerClasses_adicCompletion_le`: with no assumption on
-  the roots of unity, `#(K_vˣ ⧸ (K_vˣ)ⁿ) ≤ n² · N(v) ^ a` at a finite place `v`, where `a` is the
-  exponent of `v` in `(n)`; in absolute-value form
-  `card_powerClasses_adicCompletion_mul_normalizedAbsValue_le`.
-* `TauCeti.GlobalNumberFields.prod_card_powerClasses_adicCompletion_le`: for `n ≠ 0` and any finite
-  set `S` of finite places, `∏_{v ∈ S} #(K_vˣ ⧸ (K_vˣ)ⁿ) ≤ n ^ (2 #S + [K : ℚ])`.
-* `TauCeti.GlobalNumberFields.prod_card_powerClasses`: the product of the local counts over `S`
-  and the infinite places is `n ^ (2 (#S + r₁ + r₂))` when `μ_n ⊆ K`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.card_powerClasses_adicCompletion_mul_normalizedAbsValue`
+  and {forward}`NumberField.InfinitePlace.card_powerClasses_completion_mul_normalizedAbsValue`: the
+  local count $`\#(K_v^\times / (K_v^\times)^n) \cdot \|n\|_v = n \cdot \#\mu_n(K_v)` at a finite
+  and at an infinite place.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.card_powerClasses_adicCompletion_le`: with no
+  assumption on the roots of unity, $`\#(K_v^\times / (K_v^\times)^n) \le n^2 \cdot N(v)^a` at a
+  finite place $`v`, where $`a` is the exponent of $`v` in $`(n)`; in absolute-value form
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.card_powerClasses_adicCompletion_mul_normalizedAbsValue_le)}`card_powerClasses_adicCompletion_mul_normalizedAbsValue_le`.
+* {forward}`TauCeti.GlobalNumberFields.prod_card_powerClasses_adicCompletion_le`: for $`n \ne 0` and
+  any finite set $`S` of finite places,
+  $`\prod_{v \in S} \#(K_v^\times / (K_v^\times)^n) \le n^{2\#S + [K : \mathbb{Q}]}`.
+* {forward}`TauCeti.GlobalNumberFields.prod_card_powerClasses`: the product of the local counts over
+  $`S` and the infinite places is $`n^{2(\#S + r_1 + r_2)}` when $`\mu_n \subseteq K`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, VII, §5 (the second inequality in the Kummer case).
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter VII, §6.
+* J. S. Milne, _Class Field Theory_, VII, §5 (the second inequality in the Kummer case).
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter VII, §6.
 -/
 
 public section
@@ -70,8 +78,8 @@ namespace IsDedekindDomain.HeightOneSpectrum
 variable {K : Type*} [Field K] [NumberField K]
 
 open TauCeti TauCeti.GlobalNumberFields in
-/-- **The power classes at a finite place.** For `n ≠ 0` and a finite place `v` of a number field
-`K`, `#(K_vˣ ⧸ (K_vˣ)ⁿ) · ‖n‖_v = n · #μ_n(K_v)`. -/
+/-- *The power classes at a finite place.* For $`n \ne 0` and a finite place {lean}`v` of a number
+field {lean}`K`, $`\#(K_v^\times / (K_v^\times)^n) \cdot \|n\|_v = n \cdot \#\mu_n(K_v)`. -/
 theorem card_powerClasses_adicCompletion_mul_normalizedAbsValue (v : HeightOneSpectrum (𝓞 K))
     {n : ℕ} (hn : n ≠ 0) :
     (Nat.card ((v.adicCompletion K)ˣ ⧸ (powMonoidHom n : (v.adicCompletion K)ˣ →* _).range) : ℝ) *
@@ -89,8 +97,9 @@ theorem card_powerClasses_adicCompletion_mul_normalizedAbsValue (v : HeightOneSp
     inv_mul_cancel₀ h0, mul_one]
 
 open TauCeti.GlobalNumberFields in
-/-- **The power classes at a finite place, bound with the absolute value.** For every `n` and
-every finite place `v` of a number field `K`, `#(K_vˣ ⧸ (K_vˣ)ⁿ) · ‖n‖_v ≤ n²`. -/
+/-- *The power classes at a finite place, bound with the absolute value.* For every {lean}`n` and
+every finite place {lean}`v` of a number field {lean}`K`,
+$`\#(K_v^\times / (K_v^\times)^n) \cdot \|n\|_v \le n^2`. -/
 theorem card_powerClasses_adicCompletion_mul_normalizedAbsValue_le (v : HeightOneSpectrum (𝓞 K))
     (n : ℕ) :
     (Nat.card ((v.adicCompletion K)ˣ ⧸ (powMonoidHom n : (v.adicCompletion K)ˣ →* _).range) : ℝ) *
@@ -103,10 +112,11 @@ theorem card_powerClasses_adicCompletion_mul_normalizedAbsValue_le (v : HeightOn
   exact_mod_cast card_rootsOfUnity _ n
 
 open TauCeti.GlobalNumberFields in
-/-- **The power classes at a finite place, bound with the norm.** For every `n` and every finite
-place `v` of a number field `K`, `#(K_vˣ ⧸ (K_vˣ)ⁿ) ≤ n² · N(v) ^ a`, where `a` is the exponent of
-`v` in the ideal `(n)` of `𝓞 K`. For `n ≠ 0` the left side is nonzero, since `(K_vˣ)ⁿ` has finite
-index (`TauCeti.finiteIndex_range_powMonoidHom`); for `n = 0` both sides are `0`. -/
+/-- *The power classes at a finite place, bound with the norm.* For every {lean}`n` and every finite
+place {lean}`v` of a number field {lean}`K`,
+$`\#(K_v^\times / (K_v^\times)^n) \le n^2 \cdot N(v)^a`, where $`a` is the exponent of {lean}`v` in
+the ideal $`(n)` of {lean}`𝓞 K`. For $`n \ne 0` the left side is nonzero, since $`(K_v^x)^n` has
+finite index ({name}`TauCeti.finiteIndex_range_powMonoidHom`); for $`n = 0` both sides are $`0`. -/
 theorem card_powerClasses_adicCompletion_le (v : HeightOneSpectrum (𝓞 K)) (n : ℕ) :
     Nat.card ((v.adicCompletion K)ˣ ⧸ (powMonoidHom n : (v.adicCompletion K)ˣ →* _).range) ≤
       n ^ 2 * Ideal.absNorm v.asIdeal ^ multiplicity v.asIdeal (Ideal.span {(n : 𝓞 K)}) := by
@@ -133,9 +143,9 @@ namespace NumberField.InfinitePlace
 variable {K : Type*} [Field K] [NumberField K]
 
 open TauCeti TauCeti.GlobalNumberFields in
-/-- **The power classes at an infinite place.** For `n ≠ 0` and an infinite place `w` of a number
-field `K`, `#(K_wˣ ⧸ (K_wˣ)ⁿ) · ‖n‖_w = n · #μ_n(K_w)`, where `‖n‖_w` is `n` at a real place and
-`n ^ 2` at a complex place. -/
+/-- *The power classes at an infinite place.* For $`n \ne 0` and an infinite place {lean}`w` of a
+number field {lean}`K`, $`\#(K_w^\times / (K_w^\times)^n) \cdot \|n\|_w = n \cdot \#\mu_n(K_w)`,
+where $`\|n\|_w` is {lean}`n` at a real place and $`n^2` at a complex place. -/
 theorem card_powerClasses_completion_mul_normalizedAbsValue (w : InfinitePlace K) {n : ℕ}
     (hn : n ≠ 0) :
     (Nat.card (w.Completionˣ ⧸ (powMonoidHom n : w.Completionˣ →* _).range) : ℝ) *
@@ -170,9 +180,10 @@ namespace GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The product of the local power indices, bounded.** For `n ≠ 0` and a finite set `S` of
-finite places of a number field `K`, `∏_{v ∈ S} #(K_vˣ ⧸ (K_vˣ)ⁿ) ≤ n ^ (2 #S + [K : ℚ])`. No
-assumption is made on the roots of unity in `K` or on the places in `S`. -/
+/-- *The product of the local power indices, bounded.* For $`n \ne 0` and a finite set {lean}`S` of
+finite places of a number field {lean}`K`,
+$`\prod_{v \in S} \#(K_v^\times / (K_v^\times)^n) \le n^{2\#S + [K : \mathbb{Q}]}`. No assumption is
+made on the roots of unity in {lean}`K` or on the places in {lean}`S`. -/
 theorem prod_card_powerClasses_adicCompletion_le (S : Finset (HeightOneSpectrum (𝓞 K))) {n : ℕ}
     (hn : n ≠ 0) :
     ∏ v ∈ S, Nat.card ((v.adicCompletion K)ˣ ⧸
@@ -201,11 +212,12 @@ theorem prod_card_powerClasses_adicCompletion_le (S : Finset (HeightOneSpectrum 
     (hup.trans (mul_le_mul_of_nonneg_left hinv (by positivity))).trans_eq (by ring)
   exact_mod_cast key
 
-/-- **The product of the local power indices.** Let `K` be a number field containing the `n`-th
-roots of unity and let `S` be a finite set of finite places of `K` containing every place above a
-prime dividing `n`. Then the product of the numbers of `n`-th power classes of the completions of
-`K` at the places of `S` and at the infinite places is `n ^ (2 (#S + r₁ + r₂))`, where
-`r₁ + r₂` is the number of infinite places. -/
+/-- *The product of the local power indices.* Let {lean}`K` be a number field containing the
+{lean}`n`-th roots of unity and let {lean}`S` be a finite set of finite places of {lean}`K`
+containing every place above a prime dividing {lean}`n`. Then the product of the numbers of
+{lean}`n`-th power classes of the completions of {lean}`K` at the places of {lean}`S` and at the
+infinite places is $`n^{2(\#S + r_1 + r_2)}`, where $`r_1 + r_2` is the number of infinite places.
+-/
 theorem prod_card_powerClasses (n : ℕ) [NeZero n] [HasEnoughRootsOfUnity K n]
     (S : Finset (HeightOneSpectrum (𝓞 K)))
     (hS : ∀ v : HeightOneSpectrum (𝓞 K), (n : 𝓞 K) ∈ v.asIdeal → v ∈ S) :

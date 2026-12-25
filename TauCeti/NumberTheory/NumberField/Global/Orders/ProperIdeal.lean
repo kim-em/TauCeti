@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Basic
 public import Mathlib.RingTheory.FractionalIdeal.Inverse
 
+set_option doc.verso true
+
 /-!
 # Proper fractional ideals of a number-field order
 
@@ -20,7 +22,7 @@ noninvertible proper ideals in the ideal class monoid.
 
 ## References
 
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
 -/
 
 public section
@@ -32,7 +34,7 @@ namespace NumberFieldOrder
 
 variable {K : Type*} [Field K] [NumberField K] (O : NumberFieldOrder K)
 
-/-- The subring of `K` consisting of elements that preserve a fractional `O`-ideal under
+/-- The subring of {lean}`K` consisting of elements that preserve a fractional {lean}`O`-ideal under
 multiplication. -/
 def multiplierRing (I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K) : Subring K where
   carrier := (I : Submodule O.toSubalgebra K) / (I : Submodule O.toSubalgebra K)
@@ -58,7 +60,7 @@ theorem order_le_multiplierRing (I : FractionalIdeal (nonZeroDivisors O.toSubalg
   have h := (I : Submodule O.toSubalgebra K).smul_mem a hy
   simpa [a, Algebra.smul_def] using h
 
-/-- An element preserving `I` also preserves every product `I * J`. -/
+/-- An element preserving {lean}`I` also preserves every product $`I \cdot J`. -/
 theorem multiplierRing_le_multiplierRing_mul
     (I J : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K) :
     O.multiplierRing I ≤ O.multiplierRing (I * J) := by
@@ -172,13 +174,13 @@ theorem isProperFractionalIdeal_of_isUnit
     (O.isProperFractionalIdeal_mul_isUnit 1 I hI).mpr O.isProperFractionalIdeal_one
 
 /-- The group of invertible fractional ideals of an order. Its elements are proper fractional
-ideals, by `NumberFieldOrder.isProperFractionalIdeal_of_isUnit`. -/
+ideals, by {name}`NumberFieldOrder.isProperFractionalIdeal_of_isUnit`. -/
 abbrev invertibleProperFractionalIdeals (O : NumberFieldOrder K) :=
   (FractionalIdeal (nonZeroDivisors O.toSubalgebra) K)ˣ
 
 /-- The proper fractional ideals of an order. Every invertible fractional ideal is proper, but for
 a non-Gorenstein order some proper fractional ideals are not invertible, so this carrier is larger
-than `NumberFieldOrder.invertibleProperFractionalIdeals`. -/
+than {name}`NumberFieldOrder.invertibleProperFractionalIdeals`. -/
 abbrev properFractionalIdeals (O : NumberFieldOrder K) :=
   {I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K // O.IsProperFractionalIdeal I}
 

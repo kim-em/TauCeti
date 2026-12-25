@@ -15,91 +15,103 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport
 import TauCeti.FieldTheory.Kummer.Degree
 import TauCeti.NumberTheory.NumberField.Frobenius.FixedField.Inertia
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.IntegersExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The decomposition group acts on the completion
 
-Let `L/K` be an extension of number fields, `v` a finite place of `K`, and `w` a finite place of
-`L` above `v`. An automorphism `σ ∈ Aut(L/K)` carries `w` to the place `σ • w`, and extends by
-continuity to an isomorphism of completions `L_w ≃ₐ[K_v] L_{σ • w}`. This file constructs that
-isomorphism, `completionCongr`, and restricts it to the decomposition group, the stabilizer of
-`w`, to obtain the homomorphism
+Let $`L/K` be an extension of number fields, $`v` a finite place of $`K`, and $`w` a finite place of
+$`L` above $`v`. An automorphism $`\sigma \in \operatorname{Aut}(L/K)` carries $`w` to the place
+$`\sigma \cdot w`, and extends by continuity to an isomorphism of completions
+$`L_w \simeq_{K_v} L_{\sigma \cdot w}` of $`K_v`-algebras. This file constructs that isomorphism,
+{forward (full := IsDedekindDomain.HeightOneSpectrum.completionCongr)}`completionCongr`, and
+restricts it to the decomposition group, the stabilizer of $`w`, to obtain the homomorphism
 
-```text
-decompositionHom v w : MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal →* (L_w ≃ₐ[K_v] L_w).
-```
+$$`\operatorname{decompositionHom}(v, w) : \operatorname{Stab}_{L \simeq_K L}(w.\mathrm{asIdeal}) \to (L_w \simeq_{K_v} L_w).`
 
-When `L/K` is Galois this homomorphism is an isomorphism, `decompositionEquiv`: the
-decomposition group of `w` *is* the Galois group of the local extension `L_w/K_v`. Injectivity
-is density of `L` in `L_w`; surjectivity is a count. The decomposition group has `e(w ∣ v) ·
-f(w ∣ v)` elements, that product is the local degree `[L_w : K_v]`, and a finite extension of
-fields has at most `[L_w : K_v]` automorphisms, so the embedding is already onto. The same count
-shows that `L_w/K_v` is itself Galois.
+When $`L/K` is Galois this homomorphism is an isomorphism,
+{forward (full := IsDedekindDomain.HeightOneSpectrum.decompositionEquiv)}`decompositionEquiv`: the
+decomposition group of $`w` _is_ the Galois group of the local extension $`L_w/K_v`. Injectivity is
+density of $`L` in $`L_w`; surjectivity is a count. The decomposition group has
+$`e(w \mid v) \cdot f(w \mid v)` elements, that product is the local degree $`[L_w : K_v]`, and a
+finite extension of fields has at most $`[L_w : K_v]` automorphisms, so the embedding is already
+onto. The same count shows that $`L_w/K_v` is itself Galois.
 
-The target place of `completionCongr` is an arbitrary `w'` together with the equation
-`w'.asIdeal = σ • w.asIdeal`, so that no transport along an equality of places is needed.
-Both completions carry the canonical `K_v`-algebra structure of `completionAlgHom`, which is
-available in the `AdicCompletionExtension` scope.
+The target place of
+{forward (full := IsDedekindDomain.HeightOneSpectrum.completionCongr)}`completionCongr` is an
+arbitrary $`w'` together with the equation saying that the ideal of $`w'` is $`\sigma` applied to
+the ideal of $`w`, so that no transport along an equality of places is needed. Both completions
+carry the canonical $`K_v`-algebra structure of
+{name (full := IsDedekindDomain.HeightOneSpectrum.completionAlgHom)}`completionAlgHom`, which is
+available after {lit}`open scoped AdicCompletionExtension`.
 
 ## Main definitions
 
-* `IsDedekindDomain.HeightOneSpectrum.completionCongr`: the isomorphism `L_w ≃ₐ[K_v] L_{w'}`
-  induced by `σ` when `w' = σ • w`.
-* `IsDedekindDomain.HeightOneSpectrum.decompositionHom`: the action of the decomposition group
-  of `w` on `L_w`.
-* `IsDedekindDomain.HeightOneSpectrum.decompositionEquiv`: that action, as an isomorphism onto
-  the local Galois group, when `L/K` is Galois.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.completionCongr`: the isomorphism
+  $`L_w \simeq_{K_v} L_{w'}` of $`K_v`-algebras induced by $`\sigma` when $`w' = \sigma \cdot w`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.decompositionHom`: the action of the decomposition
+  group of $`w` on $`L_w`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.decompositionEquiv`: that action, as an isomorphism
+  onto the local Galois group, when $`L/K` is Galois.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.valuation_apply_eq_of_asIdeal_eq_smul`: `σ` carries the
-  `w`-adic valuation to the `σ • w`-adic valuation.
-* `IsDedekindDomain.HeightOneSpectrum.completionCongr_algebraMap` and
-  `IsDedekindDomain.HeightOneSpectrum.eq_completionCongr_of_continuous`: `completionCongr`
-  extends `σ`, uniquely among continuous ring homomorphisms.
-* `IsDedekindDomain.HeightOneSpectrum.valued_completionCongr`: `completionCongr` preserves the
-  completion valuations.
-* `IsDedekindDomain.HeightOneSpectrum.decompositionHom_algebraMap`: the defining property
-  `decompositionHom v w τ x = τ x` for `x ∈ L`; `decompositionHom_algebraMap_ringOfIntegers` is
-  its form on `𝓞 L`, and `valued_decompositionHom` says the action preserves the valuation;
-  `restrictNormalHom_restrictScalarsHom_decompositionHom` says that restricting the action back
-  to `L` recovers the automorphism.
-* `IsDedekindDomain.HeightOneSpectrum.decompositionHom_injective`: the decomposition group
-  embeds into `Aut(L_w/K_v)`.
-* `IsDedekindDomain.HeightOneSpectrum.decompositionHom_conj`: compatibility with the action of
-  `Aut(L/K)` on the places above `v`; conjugating by `σ` corresponds to transporting along
-  `completionCongr σ`.
-* `IsDedekindDomain.HeightOneSpectrum.forall_pow_ne_algebraMap_adicCompletion_of_apply_ne`: if
-  `K` contains the `n`-th roots of unity and an element of the decomposition group of `w` moves an
-  `n`-th root in `L` of `a ∈ K`, then `a` is not an `n`-th power in `K_v`.
-* `IsDedekindDomain.HeightOneSpectrum.stabilizer_eq_bot_of_adjoin_eq_top`: the decomposition
-  group is trivial when `L` is generated over `K` by elements whose images in `L_w` come from
-  `K_v`; for `L/K` Galois the local degree is then one
-  (`IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion_eq_one_of_adjoin_eq_top`).
-* `IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion_eq_one_of_stabilizer_eq_bot`,
-  `IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension_bijective_of_stabilizer_eq_bot`, and
-  `HeightOneSpectrum.adicCompletionIntegersExtension_surjective_of_stabilizer_eq_bot`: for `L/K`
-  Galois, a place with trivial decomposition group has local degree `1`, a bijective completion
-  map, and a surjective completed-integer map.
-* `IsDedekindDomain.HeightOneSpectrum.decompositionHom_surjective` and
-  `IsDedekindDomain.HeightOneSpectrum.decompositionEquiv`: for `L/K` Galois the decomposition
-  group of `w` is the Galois group of `L_w/K_v`.
-* `IsDedekindDomain.HeightOneSpectrum.isGalois_adicCompletion`: for `L/K` Galois the local
-  extension `L_w/K_v` is Galois, and
-  `IsDedekindDomain.HeightOneSpectrum.isAbelianGalois_adicCompletion`: for `L/K` abelian it is
-  abelian; and
-  `IsDedekindDomain.HeightOneSpectrum.card_algEquiv_adicCompletion`: a locally Galois completion
-  has `e(w ∣ v) · f(w ∣ v)` automorphisms.
-* `IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion_fixedField`: for a subgroup `H` of
-  `Gal(L/K)`, the local degree of `L ^ H` at the place below `w` is `[D(w) : D(w) ∩ H]`; and
-  `IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion_fixedField_eq_one_iff`: it is one
-  exactly when `D(w) ≤ H`.
-* `IsDedekindDomain.HeightOneSpectrum.isCyclic_algEquiv_adicCompletion_of_isUnramifiedAt`: at an
-  unramified place the local Galois group is cyclic of order `f(w ∣ v)`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.valuation_apply_eq_of_asIdeal_eq_smul`: $`\sigma`
+  carries the $`w`-adic valuation to the $`\sigma \cdot w`-adic valuation.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.completionCongr_algebraMap` and
+  {forward}`IsDedekindDomain.HeightOneSpectrum.eq_completionCongr_of_continuous`:
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.completionCongr)}`completionCongr` extends
+  $`\sigma`, uniquely among continuous ring homomorphisms.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.valued_completionCongr`:
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.completionCongr)}`completionCongr` preserves
+  the completion valuations.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.decompositionHom_algebraMap`: the defining property
+  $`\operatorname{decompositionHom}(v, w, \tau)(x) = \tau(x)` for $`x \in L`;
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.decompositionHom_algebraMap_ringOfIntegers)}`decompositionHom_algebraMap_ringOfIntegers`
+  is its form on $`\mathcal{O} L`, and
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.valued_decompositionHom)}`valued_decompositionHom`
+  says the action preserves the valuation;
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.restrictNormalHom_restrictScalarsHom_decompositionHom)}`restrictNormalHom_restrictScalarsHom_decompositionHom`
+  says that restricting the action back to $`L` recovers the automorphism.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.decompositionHom_injective`: the decomposition group
+  embeds into $`\operatorname{Aut}(L_w/K_v)`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.decompositionHom_conj`: compatibility with the action
+  of $`\operatorname{Aut}(L/K)` on the places above $`v`; conjugating by $`\sigma` corresponds to
+  transporting along $`\operatorname{completionCongr}(\sigma)`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.forall_pow_ne_algebraMap_adicCompletion_of_apply_ne`:
+  if $`K` contains the $`n`-th roots of unity and an element of the decomposition group of $`w`
+  moves an $`n`-th root in $`L` of $`a \in K`, then $`a` is not an $`n`-th power in $`K_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.stabilizer_eq_bot_of_adjoin_eq_top`: the
+  decomposition group is trivial when $`L` is generated over $`K` by elements whose images in $`L_w`
+  come from $`K_v`; for $`L/K` Galois the local degree is then one
+  ({forward}`IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion_eq_one_of_adjoin_eq_top`).
+* {forward}`IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion_eq_one_of_stabilizer_eq_bot`,
+  {forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension_bijective_of_stabilizer_eq_bot`,
+  and
+  {forward (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersExtension_surjective_of_stabilizer_eq_bot)}`HeightOneSpectrum.adicCompletionIntegersExtension_surjective_of_stabilizer_eq_bot`:
+  for $`L/K` Galois, a place with trivial decomposition group has local degree $`1`, a bijective
+  completion map, and a surjective completed-integer map.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.decompositionHom_surjective` and
+  {forward}`IsDedekindDomain.HeightOneSpectrum.decompositionEquiv`: for $`L/K` Galois the
+  decomposition group of $`w` is the Galois group of $`L_w/K_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isGalois_adicCompletion`: for $`L/K` Galois the local
+  extension $`L_w/K_v` is Galois, and
+  {forward}`IsDedekindDomain.HeightOneSpectrum.isAbelianGalois_adicCompletion`: for $`L/K` abelian
+  it is abelian; and {forward}`IsDedekindDomain.HeightOneSpectrum.card_algEquiv_adicCompletion`: a
+  locally Galois completion has $`e(w \mid v) \cdot f(w \mid v)` automorphisms.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion_fixedField`: for a subgroup
+  $`H` of $`\operatorname{Gal}(L/K)`, the local degree of $`L^H` at the place below $`w` is
+  $`[D(w) : D(w) \cap H]`; and
+  {forward}`IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion_fixedField_eq_one_iff`: it is
+  one exactly when $`D(w) \le H`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isCyclic_algEquiv_adicCompletion_of_isUnramifiedAt`:
+  at an unramified place the local Galois group is cyclic of order $`f(w \mid v)`.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter II, §9.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter II, §9.
 -/
 
 public section
@@ -114,8 +126,8 @@ local notation "𝒪" => _root_.NumberField.RingOfIntegers
 
 variable {K L : Type*} [Field K] [Field L] [NumberField L] [Algebra K L]
 
-/-- An automorphism `σ` of `L/K` carries the `w`-adic valuation to the `w'`-adic valuation
-when `w' = σ • w`. -/
+/-- An automorphism {lean}`σ` of $`L/K` carries the {lean}`w`-adic valuation to the {lean}`w'`-adic
+valuation when $`w' = \sigma \cdot w`. -/
 theorem valuation_apply_eq_of_asIdeal_eq_smul (σ : L ≃ₐ[K] L)
     {w w' : HeightOneSpectrum (𝒪 L)} (h : w'.asIdeal = σ • w.asIdeal) (x : L) :
     w'.valuation L (σ x) = w.valuation L x := by
@@ -133,8 +145,9 @@ theorem valuation_apply_eq_of_asIdeal_eq_smul (σ : L ≃ₐ[K] L)
 
 variable [NumberField K] (v : HeightOneSpectrum (𝒪 K))
 
-/-- The isomorphism of completions `L_w ≃ₐ[K_v] L_{w'}` induced by an automorphism `σ` of `L/K`
-carrying `w` to `w'`: the continuous extension of `σ`. -/
+/-- The isomorphism of completions $`L_w \simeq_{K_v} L_{w'}` of $`K_v`-algebras induced by an
+automorphism {lean}`σ` of $`L/K` carrying {lean}`w` to {lean}`w'`: the continuous extension of
+{lean}`σ`. -/
 def completionCongr (σ : L ≃ₐ[K] L) {w w' : HeightOneSpectrum (𝒪 L)}
     [w.asIdeal.LiesOver v.asIdeal] [w'.asIdeal.LiesOver v.asIdeal]
     (h : w'.asIdeal = σ • w.asIdeal) :
@@ -158,7 +171,7 @@ section completionCongr
 variable {w w' : HeightOneSpectrum (𝒪 L)} [w.asIdeal.LiesOver v.asIdeal]
   [w'.asIdeal.LiesOver v.asIdeal]
 
-/-- `completionCongr v σ h` extends `σ`. -/
+/-- {lean}`completionCongr v σ h` extends {lean}`σ`. -/
 @[simp]
 theorem completionCongr_algebraMap (σ : L ≃ₐ[K] L) (h : w'.asIdeal = σ • w.asIdeal) (x : L) :
     completionCongr v σ h (algebraMap L (w.adicCompletion L) x) =
@@ -167,12 +180,13 @@ theorem completionCongr_algebraMap (σ : L ≃ₐ[K] L) (h : w'.asIdeal = σ •
     AlgEquiv.coe_toRingEquiv]
 
 variable (v) in
-/-- `completionCongr` is continuous. -/
+/-- {name}`completionCongr` is continuous. -/
 theorem continuous_completionCongr (σ : L ≃ₐ[K] L) (h : w'.asIdeal = σ • w.asIdeal) :
     Continuous (completionCongr v σ h) :=
   continuous_adicCompletionCongr _
 
-/-- `completionCongr` is the only continuous ring homomorphism `L_w →+* L_{w'}` extending `σ`. -/
+/-- {name}`completionCongr` is the only continuous ring homomorphism from $`L_w` to $`L_{w'}`
+extending {lean}`σ`. -/
 theorem eq_completionCongr_of_continuous (σ : L ≃ₐ[K] L)
     (h : w'.asIdeal = σ • w.asIdeal) {f : w.adicCompletion L →+* w'.adicCompletion L}
     (hf : Continuous f)
@@ -182,30 +196,30 @@ theorem eq_completionCongr_of_continuous (σ : L ≃ₐ[K] L)
   · exact hf
   · exact hfL
 
-/-- `completionCongr` preserves the valuations of the completions. -/
+/-- {name}`completionCongr` preserves the valuations of the completions. -/
 @[simp]
 theorem valued_completionCongr (σ : L ≃ₐ[K] L) (h : w'.asIdeal = σ • w.asIdeal)
     (x : w.adicCompletion L) :
     Valued.v (completionCongr v σ h x) = Valued.v x :=
   valued_adicCompletionCongr _ x
 
-/-- `completionCongr` depends only on the automorphism, not on the proof that it carries `w`
-to `w'`. -/
+/-- {name}`completionCongr` depends only on the automorphism, not on the proof that it carries
+{lean}`w` to {lean}`w'`. -/
 private theorem completionCongr_congr {σ σ' : L ≃ₐ[K] L} (hσσ' : σ = σ')
     (h : w'.asIdeal = σ • w.asIdeal) (h' : w'.asIdeal = σ' • w.asIdeal) :
     completionCongr v σ h = completionCongr v σ' h' := by
   subst hσσ'
   rfl
 
-/-- `completionCongr` of the identity is the identity. -/
+/-- {name}`completionCongr` of the identity is the identity. -/
 @[simp]
 theorem completionCongr_one :
     completionCongr (w := w) (w' := w) v (1 : L ≃ₐ[K] L)
       (by simp) = AlgEquiv.refl :=
   AlgEquiv.toRingEquiv_injective adicCompletionCongr_one
 
-/-- `completionCongr` is multiplicative: transporting along `σ` and then along `τ` is
-transporting along `τ * σ`. -/
+/-- {name}`completionCongr` is multiplicative: transporting along {lean}`σ` and then along {lean}`τ`
+is transporting along $`\tau \cdot \sigma`. -/
 @[simp]
 theorem completionCongr_trans {w'' : HeightOneSpectrum (𝒪 L)} [w''.asIdeal.LiesOver v.asIdeal]
     (σ τ : L ≃ₐ[K] L) (hσ : w'.asIdeal = σ • w.asIdeal) (hτ : w''.asIdeal = τ • w'.asIdeal) :
@@ -213,7 +227,7 @@ theorem completionCongr_trans {w'' : HeightOneSpectrum (𝒪 L)} [w''.asIdeal.Li
       completionCongr v (τ * σ) (by rw [hτ, hσ, mul_smul]) :=
   AlgEquiv.toRingEquiv_injective (adicCompletionCongr_trans _ _ _ _)
 
-/-- The inverse of `completionCongr v σ h` is `completionCongr` of `σ⁻¹`. -/
+/-- The inverse of {lean}`completionCongr v σ h` is {name}`completionCongr` of $`\sigma^{-1}`. -/
 @[simp]
 theorem completionCongr_symm (σ : L ≃ₐ[K] L) (h : w'.asIdeal = σ • w.asIdeal) :
     (completionCongr v σ h).symm =
@@ -225,8 +239,8 @@ end completionCongr
 
 variable (v) (w : HeightOneSpectrum (𝒪 L)) [w.asIdeal.LiesOver v.asIdeal]
 
-/-- The action of the decomposition group of `w` on the completion `L_w`: each element of the
-stabilizer of `w` extends by continuity to a `K_v`-algebra automorphism of `L_w`. -/
+/-- The action of the decomposition group of {lean}`w` on the completion $`L_w`: each element of the
+stabilizer of {lean}`w` extends by continuity to a $`K_v`-algebra automorphism of $`L_w`. -/
 def decompositionHom :
     MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal →* (w.adicCompletion L ≃ₐ[v.adicCompletion K]
       w.adicCompletion L) where
@@ -238,22 +252,24 @@ def decompositionHom :
 
 variable {v w}
 
-/-- An element of the decomposition group acts on `L_w` by `completionCongr`. -/
+/-- An element of the decomposition group acts on $`L_w` by {name}`completionCongr`. -/
 theorem decompositionHom_apply (τ : MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal) :
     decompositionHom v w τ =
       completionCongr v (τ : L ≃ₐ[K] L) (MulAction.mem_stabilizer_iff.mp τ.property).symm :=
   (rfl)
 
-/-- The defining property of `decompositionHom`: on `L` it is the action of the automorphism. -/
+/-- The defining property of {name}`decompositionHom`: on {lean}`L` it is the action of the
+automorphism. -/
 @[simp]
 theorem decompositionHom_algebraMap (τ : MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal) (x : L) :
     decompositionHom v w τ (algebraMap L (w.adicCompletion L) x) =
       algebraMap L (w.adicCompletion L) ((τ : L ≃ₐ[K] L) x) := by
   rw [decompositionHom_apply, completionCongr_algebraMap]
 
-/-- Restricting the action of an element of the decomposition group on `L_w` back to `L` recovers
-the element: composing `decompositionHom` with restriction `Aut(L_w/K_v) → Aut(L/K)` recovers the
-inclusion of the decomposition subgroup into `Aut(L/K)`. -/
+/-- Restricting the action of an element of the decomposition group on $`L_w` back to {lean}`L`
+recovers the element: composing {name}`decompositionHom` with restriction
+$`\operatorname{Aut}(L_w/K_v) \to \operatorname{Aut}(L/K)` recovers the inclusion of the
+decomposition subgroup into $`\operatorname{Aut}(L/K)`. -/
 @[simp]
 theorem restrictNormalHom_restrictScalarsHom_decompositionHom [Normal K L]
     (τ : MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal) :
@@ -264,7 +280,8 @@ theorem restrictNormalHom_restrictScalarsHom_decompositionHom [Normal K L]
     (AlgEquiv.restrictNormal_commutes ((decompositionHom v w τ).restrictScalars K) L x).trans
       (decompositionHom_algebraMap (v := v) τ x)
 
-/-- On the ring of integers of `L`, `decompositionHom` is the action of the automorphism. -/
+/-- On the ring of integers of {lean}`L`, {name}`decompositionHom` is the action of the
+automorphism. -/
 theorem decompositionHom_algebraMap_ringOfIntegers
     (τ : MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal) (x : 𝒪 L) :
     decompositionHom v w τ (algebraMap (𝒪 L) (w.adicCompletion L) x) =
@@ -273,7 +290,7 @@ theorem decompositionHom_algebraMap_ringOfIntegers
     IsScalarTower.algebraMap_apply (𝒪 L) L (w.adicCompletion L) (_ • x),
     decompositionHom_algebraMap, NumberField.algebraMap_smul_eq_apply]
 
-/-- The action of the decomposition group on `L_w` preserves the valuation of `L_w`. -/
+/-- The action of the decomposition group on $`L_w` preserves the valuation of $`L_w`. -/
 @[simp]
 theorem valued_decompositionHom (τ : MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal)
     (x : w.adicCompletion L) :
@@ -281,14 +298,14 @@ theorem valued_decompositionHom (τ : MulAction.stabilizer (L ≃ₐ[K] L) w.asI
   rw [decompositionHom_apply, valued_completionCongr]
 
 variable (v) in
-/-- Each element of the decomposition group acts continuously on `L_w`. -/
+/-- Each element of the decomposition group acts continuously on $`L_w`. -/
 theorem continuous_decompositionHom (τ : MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal) :
     Continuous (decompositionHom v w τ) := by
   rw [decompositionHom_apply]
   exact continuous_completionCongr v _ _
 
 variable (v w) in
-/-- The decomposition group of `w` acts faithfully on `L_w`. -/
+/-- The decomposition group of {lean}`w` acts faithfully on $`L_w`. -/
 theorem decompositionHom_injective : Function.Injective (decompositionHom v w) := by
   rw [injective_iff_map_eq_one]
   intro τ hτ
@@ -297,9 +314,10 @@ theorem decompositionHom_injective : Function.Injective (decompositionHom v w) :
   rw [decompositionHom_algebraMap, AlgEquiv.one_apply] at this
   exact (algebraMap L (w.adicCompletion L)).injective this
 
-/-- **Compatibility of `decompositionHom` with the action on places.** If `σ` carries `w` to
-`w'` and `τ` stabilizes `w`, then the action of `σ τ σ⁻¹` on `L_{w'}` is the action of `τ` on
-`L_w` transported along `completionCongr σ`. -/
+/-- *Compatibility of {name}`decompositionHom` with the action on places.* If {lean}`σ` carries
+{lean}`w` to {lean}`w'` and {lean}`τ` stabilizes {lean}`w`, then the action of
+$`\sigma \tau \sigma^{-1}` on $`L_{w'}` is the action of {lean}`τ` on $`L_w` transported along
+$`\operatorname{completionCongr}(\sigma)`. -/
 theorem decompositionHom_conj {w' : HeightOneSpectrum (𝒪 L)} [w'.asIdeal.LiesOver v.asIdeal]
     (σ : L ≃ₐ[K] L) (h : w'.asIdeal = σ • w.asIdeal)
     (τ : MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal)
@@ -312,8 +330,8 @@ theorem decompositionHom_conj {w' : HeightOneSpectrum (𝒪 L)} [w'.asIdeal.Lies
     completionCongr_trans]
   exact completionCongr_congr (by rw [hτ, mul_assoc]) _ _
 
-/-- An element of the decomposition group of `w` fixes every `x ∈ L` whose image in `L_w` comes
-from `K_v`: its action on `L_w` is `K_v`-linear and extends its action on `L`. -/
+/-- An element of the decomposition group of {lean}`w` fixes every $`x \in L` whose image in $`L_w`
+comes from $`K_v`: its action on $`L_w` is $`K_v`-linear and extends its action on {lean}`L`. -/
 theorem apply_eq_self_of_algebraMap_mem_range (τ : MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal)
     {x : L} (hx : algebraMap L (w.adicCompletion L) x ∈
       (algebraMap (v.adicCompletion K) (w.adicCompletion L)).range) :
@@ -322,9 +340,10 @@ theorem apply_eq_self_of_algebraMap_mem_range (τ : MulAction.stabilizer (L ≃�
   apply (algebraMap L (w.adicCompletion L)).injective
   rw [← decompositionHom_algebraMap (v := v), ← hc, AlgEquiv.commutes]
 
-/-- **Local power obstruction from a decomposition automorphism.** If `K` contains the `n`-th
-roots of unity, `τ` lies in the decomposition group of a prime `w` of `L` above `v`, and `τ`
-moves an `n`-th root `r ∈ L` of `a ∈ K`, then `a` is not an `n`-th power in `K_v`. -/
+/-- *Local power obstruction from a decomposition automorphism.* If {lean}`K` contains the
+{lean}`n`-th roots of unity, {lean}`τ` lies in the decomposition group of a prime {lean}`w` of
+{lean}`L` above {lean}`v`, and {lean}`τ` moves an {lean}`n`-th root $`r \in L` of $`a \in K`, then
+{lean}`a` is not an {lean}`n`-th power in $`K_v`. -/
 theorem forall_pow_ne_algebraMap_adicCompletion_of_apply_ne
     (τ : MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal) {n : ℕ} [NeZero n]
     [HasEnoughRootsOfUnity K n] {a : K} {r : L} (hr : r ^ n = algebraMap K L a)
@@ -335,9 +354,9 @@ theorem forall_pow_ne_algebraMap_adicCompletion_of_apply_ne
       (M := w.adicCompletion L) (a := a)
       (by rw [← map_pow, hr, ← IsScalarTower.algebraMap_apply K L (w.adicCompletion L)]) hc
 
-/-- **The decomposition group is trivial when `L` is generated by elements of `K_v`.** If `L` is
-generated over `K` by elements whose images in `L_w` come from `K_v`, then the decomposition group
-of `w` is trivial. -/
+/-- *The decomposition group is trivial when {lean}`L` is generated by elements of $`K_v`.* If
+{lean}`L` is generated over {lean}`K` by elements whose images in $`L_w` come from $`K_v`, then the
+decomposition group of {lean}`w` is trivial. -/
 theorem stabilizer_eq_bot_of_adjoin_eq_top {s : Set L} (hs : IntermediateField.adjoin K s = ⊤)
     (h : ∀ x ∈ s, algebraMap L (w.adicCompletion L) x ∈
       (algebraMap (v.adicCompletion K) (w.adicCompletion L)).range) :
@@ -352,9 +371,9 @@ section IsGalois
 
 variable (v w) [IsGalois K L]
 
-/-- **The decomposition group of `w` has order the local degree.** For `L/K` Galois the
-decomposition group of `w` has `e(w ∣ v) · f(w ∣ v)` elements, and that product is the degree
-of `L_w` over `K_v`. -/
+/-- *The decomposition group of {lean}`w` has order the local degree.* For $`L/K` Galois the
+decomposition group of {lean}`w` has $`e(w \mid v) \cdot f(w \mid v)` elements, and that product is
+the degree of $`L_w` over $`K_v`. -/
 theorem card_stabilizer_eq_finrank_adicCompletion :
     Nat.card (MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal) =
       finrank (v.adicCompletion K) (w.adicCompletion L) := by
@@ -363,16 +382,16 @@ theorem card_stabilizer_eq_finrank_adicCompletion :
     Ideal.card_stabilizer_eq_ramificationIdx_mul_inertiaDeg
       (R := 𝒪 K) (G := L ≃ₐ[K] L) w.asIdeal]
 
-/-- **Local degree one from trivial decomposition group.** For `L/K` Galois, if the
-decomposition group of `w` in `Gal(L/K)` is trivial, then the local completion extension
-`L_w / K_v` has degree `1`. -/
+/-- *Local degree one from trivial decomposition group.* For $`L/K` Galois, if the decomposition
+group of {lean}`w` in $`\operatorname{Gal}(L/K)` is trivial, then the local completion extension
+$`L_w / K_v` has degree $`1`. -/
 theorem finrank_adicCompletion_eq_one_of_stabilizer_eq_bot
     (h : MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal = ⊥) :
     finrank (v.adicCompletion K) (w.adicCompletion L) = 1 := by
   rw [← card_stabilizer_eq_finrank_adicCompletion v w, h, Subgroup.card_bot]
 
-/-- **Local degree one.** If the Galois extension `L/K` is generated by elements whose images in
-`L_w` come from `K_v`, then `L_w = K_v`: the local degree `[L_w : K_v]` is one. -/
+/-- *Local degree one.* If the Galois extension $`L/K` is generated by elements whose images in
+$`L_w` come from $`K_v`, then $`L_w = K_v`: the local degree $`[L_w : K_v]` is one. -/
 theorem finrank_adicCompletion_eq_one_of_adjoin_eq_top {s : Set L}
     (hs : IntermediateField.adjoin K s = ⊤)
     (h : ∀ x ∈ s, algebraMap L (w.adicCompletion L) x ∈
@@ -380,16 +399,17 @@ theorem finrank_adicCompletion_eq_one_of_adjoin_eq_top {s : Set L}
     finrank (v.adicCompletion K) (w.adicCompletion L) = 1 :=
   finrank_adicCompletion_eq_one_of_stabilizer_eq_bot v w (stabilizer_eq_bot_of_adjoin_eq_top hs h)
 
-/-- For `L/K` Galois, if the decomposition group of `w` in `Gal(L/K)` is trivial, then the
-canonical completion map `K_v →+* L_w` is bijective. -/
+/-- For $`L/K` Galois, if the decomposition group of {lean}`w` in $`\operatorname{Gal}(L/K)` is
+trivial, then the canonical completion map from $`K_v` to $`L_w` is bijective. -/
 theorem adicCompletionExtension_bijective_of_stabilizer_eq_bot
     (h : MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal = ⊥) :
     Function.Bijective (adicCompletionExtension K L v w) :=
   adicCompletionExtension_bijective_of_finrank_eq_one v w
     (finrank_adicCompletion_eq_one_of_stabilizer_eq_bot v w h)
 
-/-- For `L/K` Galois, if the decomposition group of `w` in `Gal(L/K)` is trivial, then the
-canonical map `𝒪_v →+* 𝒪_w` on completed rings of integers is surjective. -/
+/-- For $`L/K` Galois, if the decomposition group of {lean}`w` in $`\operatorname{Gal}(L/K)` is
+trivial, then the canonical map from $`\mathcal{O}_v` to $`\mathcal{O}_w` on completed rings of
+integers is surjective. -/
 theorem adicCompletionIntegersExtension_surjective_of_stabilizer_eq_bot
     (h : MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal = ⊥) :
     Function.Surjective (adicCompletionIntegersExtension K L v w) :=
@@ -397,10 +417,11 @@ theorem adicCompletionIntegersExtension_surjective_of_stabilizer_eq_bot
     (adicCompletionExtension_bijective_of_stabilizer_eq_bot v w h).2
 
 omit [w.asIdeal.LiesOver v.asIdeal] in
-/-- **The local degree of a fixed field.** Let `L/K` be Galois, `H` a subgroup of `Gal(L/K)` and
-`E = L ^ H`. For a place `u` of `E` between `v` and `w`, the local degree `[E_u : K_v]` is the
-index `[D(w) : D(w) ∩ H]` of `D(w) ∩ H` in the decomposition group of `w`. In particular `u` has
-local degree one over `v` exactly when `D(w) ≤ H` (`finrank_adicCompletion_fixedField_eq_one_iff`).
+/-- *The local degree of a fixed field.* Let $`L/K` be Galois, {lean}`H` a subgroup of
+$`\operatorname{Gal}(L/K)` and $`E = L^H`. For a place {lean}`u` of $`E` between {lean}`v` and
+{lean}`w`, the local degree $`[E_u : K_v]` is the index $`[D(w) : D(w) \cap H]` of $`D(w) \cap H` in
+the decomposition group of {lean}`w`. In particular {lean}`u` has local degree one over {lean}`v`
+exactly when $`D(w) \le H` ({forward}`finrank_adicCompletion_fixedField_eq_one_iff`).
 -/
 theorem finrank_adicCompletion_fixedField (H : Subgroup (L ≃ₐ[K] L))
     (u : HeightOneSpectrum (𝒪 (IntermediateField.fixedField H))) [u.asIdeal.LiesOver v.asIdeal]
@@ -413,10 +434,10 @@ theorem finrank_adicCompletion_fixedField (H : Subgroup (L ≃ₐ[K] L))
     Ideal.ramificationIdx_mul_inertiaDeg_under_fixedField_eq_relIndex]
 
 omit [w.asIdeal.LiesOver v.asIdeal] in
-/-- **A fixed field has local degree one exactly when its defining subgroup contains the
-decomposition group.** Let `L/K` be Galois, `H` a subgroup of `Gal(L/K)` and `E = L ^ H`. For a
-place `u` of `E` between `v` and `w`, the local degree `[E_u : K_v]` is one if and only if
-`D(w) ≤ H`. -/
+/-- *A fixed field has local degree one exactly when its defining subgroup contains the
+decomposition group.* Let $`L/K` be Galois, {lean}`H` a subgroup of $`\operatorname{Gal}(L/K)` and
+$`E = L^H`. For a place {lean}`u` of $`E` between {lean}`v` and {lean}`w`, the local degree
+$`[E_u : K_v]` is one if and only if $`D(w) \le H`. -/
 theorem finrank_adicCompletion_fixedField_eq_one_iff (H : Subgroup (L ≃ₐ[K] L))
     (u : HeightOneSpectrum (𝒪 (IntermediateField.fixedField H))) [u.asIdeal.LiesOver v.asIdeal]
     [w.asIdeal.LiesOver u.asIdeal] :
@@ -424,9 +445,9 @@ theorem finrank_adicCompletion_fixedField_eq_one_iff (H : Subgroup (L ≃ₐ[K] 
       MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal ≤ H := by
   rw [finrank_adicCompletion_fixedField v w H u, Subgroup.relIndex_eq_one]
 
-/-- **The decomposition group of `w` exhausts `Aut(L_w/K_v)`.** For `L/K` Galois every
-`K_v`-algebra automorphism of `L_w` is the continuous extension of an automorphism of `L/K`
-stabilizing `w`. -/
+/-- *The decomposition group of {lean}`w` exhausts $`\operatorname{Aut}(L_w/K_v)`.* For $`L/K`
+Galois every $`K_v`-algebra automorphism of $`L_w` is the continuous extension of an automorphism of
+$`L/K` stabilizing {lean}`w`. -/
 -- The decomposition group has `[L_w : K_v]` elements and a finite extension of fields has at
 -- most that many automorphisms, so the injection of the previous lemma is already onto.
 theorem decompositionHom_surjective : Function.Surjective (decompositionHom v w) := by
@@ -436,7 +457,7 @@ theorem decompositionHom_surjective : Function.Surjective (decompositionHom v w)
   · rw [card_stabilizer_eq_finrank_adicCompletion v w]
     exact Nat.card_eq_fintype_card.trans_le AlgEquiv.card_le
 
-/-- **The decomposition group of `w` is the Galois group of `L_w/K_v`.** -/
+/-- *The decomposition group of {lean}`w` is the Galois group of $`L_w/K_v`.* -/
 def decompositionEquiv :
     MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal ≃*
       (w.adicCompletion L ≃ₐ[v.adicCompletion K] w.adicCompletion L) :=
@@ -446,8 +467,8 @@ def decompositionEquiv :
 @[simp]
 theorem coe_decompositionEquiv : ⇑(decompositionEquiv v w) = decompositionHom v w := (rfl)
 
-/-- **A completion of a Galois extension is Galois.** For `L/K` Galois the local extension
-`L_w/K_v` at a finite place `w` of `L` is a Galois extension. -/
+/-- *A completion of a Galois extension is Galois.* For $`L/K` Galois the local extension
+$`L_w/K_v` at a finite place {lean}`w` of {lean}`L` is a Galois extension. -/
 -- The decomposition group of `w` already supplies `[L_w : K_v]` automorphisms.
 theorem isGalois_adicCompletion : IsGalois (v.adicCompletion K) (w.adicCompletion L) :=
   IsGalois.of_card_aut_eq_finrank _ _
@@ -463,8 +484,8 @@ section IsAbelianGalois
 
 variable (v w) [IsAbelianGalois K L]
 
-/-- **A completion of an abelian extension is abelian.** For `L/K` abelian the local extension
-`L_w/K_v` at a finite place `w` of `L` is an abelian Galois extension. -/
+/-- *A completion of an abelian extension is abelian.* For $`L/K` abelian the local extension
+$`L_w/K_v` at a finite place {lean}`w` of {lean}`L` is an abelian Galois extension. -/
 -- The Galois group of `L_w/K_v` is the decomposition group of `w`, a subgroup of `Gal(L/K)`.
 theorem isAbelianGalois_adicCompletion :
     IsAbelianGalois (v.adicCompletion K) (w.adicCompletion L) :=
@@ -480,7 +501,7 @@ section IsGaloisAdicCompletion
 
 variable (v w) [IsGalois (v.adicCompletion K) (w.adicCompletion L)]
 
-/-- **The local Galois group at `w` has order `e(w ∣ v) · f(w ∣ v)`.** -/
+/-- *The local Galois group at {lean}`w` has order $`e(w \mid v) \cdot f(w \mid v)`.* -/
 theorem card_algEquiv_adicCompletion :
     Nat.card (w.adicCompletion L ≃ₐ[v.adicCompletion K] w.adicCompletion L) =
       w.asIdeal.ramificationIdx (𝒪 K) * w.asIdeal.inertiaDeg (𝒪 K) := by
@@ -495,7 +516,7 @@ section IsUnramifiedAt
 variable (v w) [IsGalois (v.adicCompletion K) (w.adicCompletion L)]
   [Algebra.IsUnramifiedAt (𝒪 K) w.asIdeal]
 
-/-- **The local Galois group at an unramified place has order `f(w ∣ v)`.** -/
+/-- *The local Galois group at an unramified place has order $`f(w \mid v)`.* -/
 theorem card_algEquiv_adicCompletion_of_isUnramifiedAt :
     Nat.card (w.adicCompletion L ≃ₐ[v.adicCompletion K] w.adicCompletion L) =
       w.asIdeal.inertiaDeg (𝒪 K) := by
@@ -507,7 +528,7 @@ section IsGaloisUnramifiedAt
 
 variable (v w) [IsGalois K L] [Algebra.IsUnramifiedAt (𝒪 K) w.asIdeal]
 
-/-- **The local Galois group at an unramified place is cyclic.** -/
+/-- *The local Galois group at an unramified place is cyclic.* -/
 -- It is the image of the decomposition group of `w`, which an arithmetic Frobenius generates.
 theorem isCyclic_algEquiv_adicCompletion_of_isUnramifiedAt :
     IsCyclic (w.adicCompletion L ≃ₐ[v.adicCompletion K] w.adicCompletion L) :=

@@ -11,36 +11,45 @@ public import Mathlib.Data.ZMod.Basic
 import Mathlib.FieldTheory.Perfect
 import TauCeti.NumberTheory.NumberField.Discriminant.OfIntegralBasis
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index formula
 
-For an integral primitive element `θ` of a number field `K`, the discriminant of the minimal
-polynomial of `θ` over `ℤ`, the index `[𝓞 K : ℤ[θ]]` and the discriminant of `K` are related by
+For an integral primitive element $`\theta` of a number field $`K`, the discriminant of the minimal
+polynomial of $`\theta` over $`\mathbb{Z}`, the index $`[\mathcal{O} K : \mathbb{Z}[\theta]]` and
+the discriminant of $`K` are related by
 
-`disc (minpoly ℤ θ) = [𝓞 K : ℤ[θ]]² · disc K`.
+$`\operatorname{disc}(\operatorname{minpoly}(\mathbb{Z}, \theta)) = [\mathcal{O} K : \mathbb{Z}[\theta]]^2 \cdot \operatorname{disc}(K)`.
 
-The formula compares the discriminants of two `ℚ`-bases of `K`: the power basis
-`1, θ, …, θ ^ (n - 1)`, whose discriminant is `disc (minpoly ℤ θ)`
-(`discr_powerBasis_eq_minpoly_discr`), and an integral basis of `𝓞 K`, whose discriminant is
-`disc K`. The change-of-basis matrix between them has integer entries, and its determinant is
-`±[𝓞 K : ℤ[θ]]` (`Submodule.natAbs_det_basis_change`); the square of that determinant is the
-factor relating the two discriminants.
+The formula compares the discriminants of two $`\mathbb{Q}`-bases of $`K`: the power basis
+$`1, \theta, \ldots, \theta^{n - 1}`, whose discriminant is
+$`\operatorname{disc}(\operatorname{minpoly}(\mathbb{Z}, \theta))`
+({name}`TauCeti.NumberField.IntegralPrimitiveElement.discr_powerBasis_eq_minpoly_discr`), and an
+integral basis of $`\mathcal{O} K`, whose discriminant is $`\operatorname{disc}(K)`. The
+change-of-basis matrix between them has integer entries, and its determinant is
+$`\pm[\mathcal{O} K : \mathbb{Z}[\theta]]` ({name}`Submodule.natAbs_det_basis_change`); the square
+of that determinant is the factor relating the two discriminants.
 
 ## Main results
 
-* `TauCeti.NumberField.IntegralPrimitiveElement.discr_minpoly_eq_index_sq_mul_discr`: the index
-  formula `disc (minpoly ℤ θ) = [𝓞 K : ℤ[θ]]² · disc K`.
-* `TauCeti.NumberField.IntegralPrimitiveElement.index_eq_one_of_squarefree_discr`: a squarefree
-  polynomial discriminant forces index `1`.
-* `TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_index_of_not_dvd_discr_minpoly`: a
-  natural number not dividing `disc (minpoly ℤ θ)` does not divide the index.
-* `TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_index_of_squarefree_map`: a prime modulo
-  which `minpoly ℤ θ` is squarefree does not divide the index.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.discr_minpoly_eq_index_sq_mul_discr`: the
+  index formula
+  $`\operatorname{disc}(\operatorname{minpoly}(\mathbb{Z}, \theta)) = [\mathcal{O} K : \mathbb{Z}[\theta]]^2 \cdot \operatorname{disc}(K)`.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.index_eq_one_of_squarefree_discr`: a
+  squarefree polynomial discriminant forces index $`1`.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_index_of_not_dvd_discr_minpoly`: a
+  natural number not dividing $`\operatorname{disc}(\operatorname{minpoly}(\mathbb{Z}, \theta))`
+  does not divide the index.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_index_of_squarefree_map`: a prime
+  modulo which $`\operatorname{minpoly}(\mathbb{Z}, \theta)` is squarefree does not divide the
+  index.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, Proposition (2.12).
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, Proposition (2.12).
 -/
 
 public section
@@ -52,9 +61,9 @@ namespace TauCeti.NumberField.IntegralPrimitiveElement
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The index formula.** For an integral primitive element `θ` of a number field `K`, the
-discriminant of `minpoly ℤ θ` is the square of the index `[𝓞 K : ℤ[θ]]` times the discriminant
-of `K`. -/
+/-- *The index formula.* For an integral primitive element {lean}`θ` of a number field {lean}`K`,
+the discriminant of $`\operatorname{minpoly}(\mathbb{Z}, \theta)` is the square of the index
+$`[\mathcal{O} K : \mathbb{Z}[\theta]]` times the discriminant of {lean}`K`. -/
 theorem discr_minpoly_eq_index_sq_mul_discr (θ : IntegralPrimitiveElement K) :
     (minpoly ℤ θ.val).discr = (θ.index : ℤ) ^ 2 * NumberField.discr K := by
   classical
@@ -86,8 +95,8 @@ theorem discr_minpoly_eq_index_sq_mul_discr (θ : IntegralPrimitiveElement K) :
   rfl
 
 
-/-- A natural number not dividing the discriminant of `minpoly ℤ θ` does not divide the index
-`[𝓞 K : ℤ[θ]]`. -/
+/-- A natural number not dividing the discriminant of $`\operatorname{minpoly}(\mathbb{Z}, \theta)`
+does not divide the index $`[\mathcal{O} K : \mathbb{Z}[\theta]]`. -/
 theorem not_dvd_index_of_not_dvd_discr_minpoly (θ : IntegralPrimitiveElement K) {p : ℕ}
     (hp : ¬ (p : ℤ) ∣ (minpoly ℤ θ.val).discr) : ¬ p ∣ θ.index := by
   intro h
@@ -96,9 +105,10 @@ theorem not_dvd_index_of_not_dvd_discr_minpoly (θ : IntegralPrimitiveElement K)
   exact (dvd_pow (Int.natCast_dvd_natCast.mpr h) two_ne_zero).mul_right _
 
 -- The corollary is the squarefree case of Dedekind's criterion.
-/-- **A prime modulo which the minimal polynomial is squarefree does not divide the index.**
-If `minpoly ℤ θ` is squarefree modulo the prime `p`, then its discriminant is nonzero modulo `p`,
-so `p` does not divide `[𝓞 K : ℤ[θ]]` by the index formula. -/
+/-- *A prime modulo which the minimal polynomial is squarefree does not divide the index.* If
+$`\operatorname{minpoly}(\mathbb{Z}, \theta)` is squarefree modulo the prime {lean}`p`, then its
+discriminant is nonzero modulo {lean}`p`, so {lean}`p` does not divide
+$`[\mathcal{O} K : \mathbb{Z}[\theta]]` by the index formula. -/
 theorem not_dvd_index_of_squarefree_map (θ : IntegralPrimitiveElement K) {p : ℕ} [Fact p.Prime]
     (hsq : Squarefree ((minpoly ℤ θ.val).map (Int.castRingHom (ZMod p)))) : ¬ p ∣ θ.index := by
   apply θ.not_dvd_index_of_not_dvd_discr_minpoly
@@ -107,8 +117,9 @@ theorem not_dvd_index_of_squarefree_map (θ : IntegralPrimitiveElement K) {p : �
   exact ((minpoly.monic θ.val.isIntegral).map _).discr_ne_zero_iff.mpr
     (PerfectField.separable_iff_squarefree.mpr hsq)
 
-/-- **A squarefree polynomial discriminant forces index `1`.** If the discriminant of
-`minpoly ℤ θ` is squarefree, then `ℤ[θ] = 𝓞 K`. -/
+/-- *A squarefree polynomial discriminant forces index $`1`.* If the discriminant of
+$`\operatorname{minpoly}(\mathbb{Z}, \theta)` is squarefree, then
+$`\mathbb{Z}[\theta] = \mathcal{O} K`. -/
 theorem index_eq_one_of_squarefree_discr (θ : IntegralPrimitiveElement K)
     (hsq : Squarefree (minpoly ℤ θ.val).discr) : θ.index = 1 := by
   have hu : IsUnit (θ.index : ℤ) :=

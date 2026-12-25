@@ -13,19 +13,23 @@ import TauCeti.RingTheory.FractionalIdeal.Norm
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Rounding divisibility gains into a fractional ideal
 
-Given real targets `t v` at the prime ideals `v` of a finite set `S`, the rounded division ideal
-`roundedDivisionIdeal S t` is the product of the reciprocal prime-ideal powers `v ^ (-⌊t v⌋)`.
-Dividing a lattice by the integral powers `v ^ ⌊t v⌋` amounts to multiplying it by this
-fractional ideal. In the divided-source slope comparison for theta chains, `t v` is the
-ramification index of `v` times a gain expressed in rational-prime units.
+Given real targets $`t(v)` at the prime ideals $`v` of a finite set $`S`, the rounded division ideal
+{forward}`TauCeti.roundedDivisionIdeal` of $`S` and $`t` is the product of the reciprocal
+prime-ideal powers $`v^{-\lfloor t v\rfloor}`. Dividing a lattice by the integral powers
+$`v^{\lfloor t(v)\rfloor}` amounts to multiplying it by this fractional ideal. In the divided-source
+slope comparison for theta chains, $`t(v)` is the ramification index of $`v` times a gain expressed
+in rational-prime units.
 
-The shift computed from the logarithmic norm of this fractional ideal is smaller than the
-unrounded shift. Its error costs at most twice `log p` per rational prime `p`, even when multiple
-places above `p` contribute. This is the rounding term in the divided-source slope comparison.
-The rational scalar analogue is `Finset.log_inverseGainFactor_sub_mem_Icc`.
+The shift computed from the logarithmic norm of this fractional ideal is smaller than the unrounded
+shift. Its error costs at most twice $`\log p` per rational prime $`p`, even when multiple places
+above $`p` contribute. This is the rounding term in the divided-source slope comparison. The
+rational scalar analogue is
+{name (scope := "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.GainFactor")}`TauCeti.Finset.log_inverseGainFactor_sub_mem_Icc`.
 -/
 
 public section
@@ -37,13 +41,14 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The rounded division ideal `∏ v ∈ S, v ^ (-⌊t v⌋)` of real targets `t` on a finite set `S`
-of prime ideals. Multiplying a lattice by it divides the lattice by `v ^ ⌊t v⌋` at each `v`. -/
+/-- The rounded division ideal $`\prod_{v \in S} v^{-\lfloor t(v)\rfloor}` of real targets {lean}`t`
+on a finite set {lean}`S` of prime ideals. Multiplying a lattice by it divides the lattice by
+$`v^{\lfloor t(v)\rfloor}` at each $`v`. -/
 noncomputable def roundedDivisionIdeal (S : Finset (HeightOneSpectrum (𝓞 K)))
     (t : HeightOneSpectrum (𝓞 K) → ℝ) : FractionalIdeal (𝓞 K)⁰ K :=
   ∏ v ∈ S, (v.asIdeal : FractionalIdeal (𝓞 K)⁰ K) ^ (-⌊t v⌋)
 
-/-- Unfold `roundedDivisionIdeal` into its defining product. -/
+/-- Unfold {name}`roundedDivisionIdeal` into its defining product. -/
 theorem roundedDivisionIdeal_eq_prod (S : Finset (HeightOneSpectrum (𝓞 K)))
     (t : HeightOneSpectrum (𝓞 K) → ℝ) :
     roundedDivisionIdeal S t = ∏ v ∈ S, (v.asIdeal : FractionalIdeal (𝓞 K)⁰ K) ^ (-⌊t v⌋) := by
@@ -60,10 +65,11 @@ theorem log_absNorm_roundedDivisionIdeal (S : Finset (HeightOneSpectrum (𝓞 K)
   · intro v _ _
     simpa using v.ne_bot
 
-/-- The unrounded degree-normalized shift `∑ v ∈ S, (2 log(N v) / [K : ℚ]) * t v` exceeds the
-shift `-2 log N(I) / [K : ℚ]` of the rounded division ideal `I` by the sum of weighted fractional
-parts. The weight is `2 log(N v) / [K : ℚ]`, in the convention that uses twice the normalized
-slope. The targets `t v` may have either sign. -/
+/-- The unrounded degree-normalized shift
+$`\sum_{v \in S} (2 \log(N v) / [K : \mathbb{Q}]) \cdot t(v)` exceeds the shift
+$`-2 \log N(I) / [K : \mathbb{Q}]` of the rounded division ideal $`I` by the sum of weighted
+fractional parts. The weight is $`2 \log(N v) / [K : \mathbb{Q}]`, in the convention that uses twice
+the normalized slope. The targets $`t(v)` may have either sign. -/
 theorem sum_add_log_absNorm_roundedDivisionIdeal_eq_sum_fract
     (S : Finset (HeightOneSpectrum (𝓞 K))) (t : HeightOneSpectrum (𝓞 K) → ℝ) :
     (∑ v ∈ S, (2 * Real.log v.asIdeal.absNorm / Module.finrank ℚ K) * t v) +
@@ -75,10 +81,10 @@ theorem sum_add_log_absNorm_roundedDivisionIdeal_eq_sum_fract
   exact sum_congr rfl fun v _ ↦ by rw [Int.fract]; ring
 
 open scoped Classical in
-/-- The excess of the unrounded shift over the shift of the rounded division ideal lies between
-`0` and twice the Chebyshev mass up to `X` plus twice the log mass of a finite set `E` of
-exceptions. Only prime ideals in `S` whose rational prime exceeds `X` need to be covered by `E`.
-No disjointness between the small primes and `E` is required. -/
+/-- The excess of the unrounded shift over the shift of the rounded division ideal lies between $`0`
+and twice the Chebyshev mass up to {lean}`X` plus twice the log mass of a finite set {lean}`E` of
+exceptions. Only prime ideals in {lean}`S` whose rational prime exceeds {lean}`X` need to be covered
+by {lean}`E`. No disjointness between the small primes and {lean}`E` is required. -/
 theorem sum_add_log_absNorm_roundedDivisionIdeal_mem_Icc
     (S : Finset (HeightOneSpectrum (𝓞 K))) (t : HeightOneSpectrum (𝓞 K) → ℝ) {X : ℝ}
     (E : Finset ℕ) (hE : ∀ v ∈ S, X < (rationalPrimeBelow v : ℝ) → rationalPrimeBelow v ∈ E) :

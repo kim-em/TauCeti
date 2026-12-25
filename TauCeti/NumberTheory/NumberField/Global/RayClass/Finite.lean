@@ -7,42 +7,53 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Residue
 public import Mathlib.NumberTheory.NumberField.ClassNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ray class group of a modulus is finite
 
-Let `𝔪` be a modulus of a number field `K`.  This file proves that `RayClassGroup 𝔪` is finite.
+Let $`\mathfrak{m}` be a modulus of a number field $`K`. This file proves that
+$`\operatorname{RayClassGroup}(\mathfrak{m})` is finite.
 
 The argument runs along the two steps of the ray class exact sequence. The transition map to the
 ordinary class group has finite image because the class group of a number field is finite, and its
-kernel is the group of *principal* ideals prime to `𝔪`, modulo the ray.  That kernel is a quotient
-of `primeToSubgroup 𝔪 ⧸ congruenceSubgroup 𝔪`, so everything rests on
+kernel is the group of _principal_ ideals prime to $`\mathfrak{m}`, modulo the ray. That kernel is a
+quotient of
+$`\operatorname{primeToSubgroup}(\mathfrak{m}) / \operatorname{congruenceSubgroup}(\mathfrak{m})`,
+so everything rests on
 
-`TauCeti.GlobalNumberFields.congruenceSubgroup_finiteIndex`: the elements congruent to one modulo
-`𝔪` have finite index among the elements that are units at the primes dividing the finite part.
+{forward}`TauCeti.GlobalNumberFields.congruenceSubgroup_finiteIndex`: the elements congruent to one
+modulo $`\mathfrak{m}` have finite index among the elements that are units at the primes dividing
+the finite part.
 
-That relative finite-index statement uses the reduction homomorphism `residueHom 𝔪` constructed in
-`TauCeti.NumberTheory.NumberField.Global.RayClass.Residue`: an element that reduces to one and is
-totally positive is congruent to one modulo `𝔪`.
+That relative finite-index statement uses the reduction homomorphism
+$`\operatorname{residueHom}(\mathfrak{m})` constructed in
+{module}`TauCeti.NumberTheory.NumberField.Global.RayClass.Residue`: an element that reduces to one
+and is totally positive is congruent to one modulo $`\mathfrak{m}`.
 
-The unit-group form `unitsCongruenceSubgroup_finiteIndex` — the units of `𝓞 K` congruent to one
-modulo `𝔪` have finite index in `(𝓞 K)ˣ` — is the same statement pulled back along
-`(𝓞 K)ˣ → Kˣ`; it is the unit correction appearing in the ray class number formula, and the
-finite-index input to the geometry-of-numbers count of ideals in a ray class.
+The unit-group form
+{forward (full := TauCeti.GlobalNumberFields.unitsCongruenceSubgroup_finiteIndex)}`unitsCongruenceSubgroup_finiteIndex`
+— the units of $`\mathcal{O} K` congruent to one modulo $`\mathfrak{m}` have finite index in
+$`(\mathcal{O} K)^x` — is the same statement pulled back along $`(\mathcal{O} K)^x \to K^x`; it is
+the unit correction appearing in the ray class number formula, and the finite-index input to the
+geometry-of-numbers count of ideals in a ray class.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.congruenceSubgroup_finiteIndex` and
-  `TauCeti.GlobalNumberFields.unitsCongruenceSubgroup_finiteIndex`: the two finite-index
+* {forward}`TauCeti.GlobalNumberFields.congruenceSubgroup_finiteIndex` and
+  {forward}`TauCeti.GlobalNumberFields.unitsCongruenceSubgroup_finiteIndex`: the two finite-index
   statements.
-* `TauCeti.GlobalNumberFields.finiteIndex_ray`: the ray has finite index in the group of
+* {forward}`TauCeti.GlobalNumberFields.finiteIndex_ray`: the ray has finite index in the group of
   invertible fractional ideals prime to the modulus.
-* `TauCeti.GlobalNumberFields.finite_rayClassGroup`: the ray class group of a modulus is finite.
+* {forward}`TauCeti.GlobalNumberFields.finite_rayClassGroup`: the ray class group of a modulus is
+  finite.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* S. Lang, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* S. Lang, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section
@@ -56,8 +67,8 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### Finiteness of the index -/
 
-/-- **The elements congruent to one modulo `𝔪` have finite index among the elements that are units
-at the primes dividing the finite part.**  This relative finite index is the arithmetic content
+/-- *The elements congruent to one modulo {lean}`𝔪` have finite index among the elements that are
+units at the primes dividing the finite part.* This relative finite index is the arithmetic content
 behind the finiteness of the ray class group. -/
 instance congruenceSubgroup_finiteIndex (𝔪 : Modulus K) :
     ((congruenceSubgroup 𝔪).subgroupOf (primeToSubgroup 𝔪)).FiniteIndex := by
@@ -73,9 +84,9 @@ instance congruenceSubgroup_finiteIndex (𝔪 : Modulus K) :
     rw [← coe_residueHom 𝔪 ⟨x, hx⟩, MonoidHom.mem_ker.mp h1, Units.val_one]
   exact Subgroup.finiteIndex_of_le hle
 
-/-- **The units congruent to one modulo `𝔪` have finite index in `(𝓞 K)ˣ`.**  This is the unit
-correction in the ray class number formula, and the input that makes the implied constants of the
-ray-class ideal count uniform in the class. -/
+/-- *The units congruent to one modulo {lean}`𝔪` have finite index in {lean}`(𝓞 K)ˣ`.* This is the
+unit correction in the ray class number formula, and the input that makes the implied constants of
+the ray-class ideal count uniform in the class. -/
 instance unitsCongruenceSubgroup_finiteIndex (𝔪 : Modulus K) :
     (unitsCongruenceSubgroup 𝔪).FiniteIndex := by
   have hcomap : ((congruenceSubgroup 𝔪).subgroupOf (primeToSubgroup 𝔪)).comap
@@ -89,7 +100,7 @@ instance unitsCongruenceSubgroup_finiteIndex (𝔪 : Modulus K) :
 /-! ### Finiteness of the ray class group -/
 
 /-- The principal ideal of an element that is a unit at the finite part, viewed in the kernel of
-`idealsPrimeToClassGroup`. -/
+{name}`idealsPrimeToClassGroup`. -/
 private noncomputable def principalIdealHom (𝔪 : Modulus K) :
     primeToSubgroup 𝔪 →* (idealsPrimeToClassGroup 𝔪).ker :=
   MonoidHom.codRestrict (NumberFieldArithmetic.principalIdealAway K 𝔪.support)
@@ -115,8 +126,8 @@ private theorem principalIdealHom_surjective (𝔪 : Modulus K) :
   obtain ⟨x, hx⟩ := hI
   exact ⟨x, Subtype.ext hx⟩
 
-/-- **The ray has finite index in the invertible fractional ideals prime to `𝔪`.**  This index is
-the ray class number, and its finiteness is what makes `RayClassGroup 𝔪` a finite group. -/
+/-- *The ray has finite index in the invertible fractional ideals prime to {lean}`𝔪`.* This index is
+the ray class number, and its finiteness is what makes {lean}`RayClassGroup 𝔪` a finite group. -/
 instance finiteIndex_ray (𝔪 : Modulus K) : (ray 𝔪).FiniteIndex := by
   refine ⟨?_⟩
   have hle : ray 𝔪 ≤ (idealsPrimeToClassGroup 𝔪).ker := by
@@ -150,7 +161,7 @@ instance finiteIndex_ray (𝔪 : Modulus K) : (ray 𝔪).FiniteIndex := by
   rw [← Subgroup.relIndex_mul_index hle]
   exact mul_ne_zero hrel hkerindex
 
-/-- **The ray class group of a modulus is finite.**  This is the finiteness underlying the ray class
+/-- *The ray class group of a modulus is finite.*  This is the finiteness underlying the ray class
 number, and what makes a ray class character a character of a finite abelian group. -/
 instance finite_rayClassGroup (𝔪 : Modulus K) : Finite (RayClassGroup 𝔪) := by
   have hquot : Finite (idealsPrimeTo 𝔪 ⧸ ray 𝔪) := Subgroup.finite_quotient_of_finiteIndex

@@ -12,20 +12,22 @@ import TauCeti.RingTheory.FractionalIdeal.Projective
 import TauCeti.RingTheory.Localization.Submodule
 import TauCeti.RingTheory.PicardGroup.CardQuot
 
+set_option doc.verso true
+
 /-!
 # Indices of ideal products away from the conductor
 
-Let `O` be an order in a number field `K`. If a nonzero integral ideal `q` of the maximal order
-is coprime to the conductor, its contraction to `O` has the same quotient ring. Multiplication by
-this contraction on an invertible fractional ideal of `O` therefore has additive index `q.absNorm`.
-When `q` has squarefree norm `n`, this supplies the index-`n` inclusion of complex multiplication
-lattices behind the level-`n` modular equation for the two ideal classes. Prime norm is a special
-case.
+Let $`O` be an order in a number field $`K`. If a nonzero integral ideal $`q` of the maximal order
+is coprime to the conductor, its contraction to $`O` has the same quotient ring. Multiplication by
+this contraction on an invertible fractional ideal of $`O` therefore has additive index
+{name}`Ideal.absNorm` of $`q`. When $`q` has squarefree norm $`n`, this supplies the index-$`n`
+inclusion of complex multiplication lattices behind the level-$`n` modular equation for the two
+ideal classes. Prime norm is a special case.
 
 ## Provenance
 
 The formula adapts Xiangmiao Yin’s [formalization for invertible ideals][orders] of
-D. A. Cox, *Primes of the Form x² + ny²*, Lemma 11.26, p. 236.
+D. A. Cox, _Primes of the Form x² + ny²_, Lemma 11.26, p. 236.
 
 [orders]: https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Orders.lean#L2133-L2179
 -/

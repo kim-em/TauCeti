@@ -6,34 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.Ideal.ArtinMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin map of an everywhere-unramified extension
 
-For an abelian Galois extension of number fields `L / K` which is unramified at every finite
-prime, the ideal-theoretic Artin map is defined on the full group of invertible fractional ideals
-of `K`. This file packages that specialization of `artinHomAway` without an artificial excluded
-set.
+For an abelian Galois extension of number fields $`L / K` which is unramified at every finite prime,
+the ideal-theoretic Artin map is defined on the full group of invertible fractional ideals of $`K`.
+This file packages that specialization of
+{name (full := TauCeti.NumberFieldArithmetic.artinHomAway)}`artinHomAway` without an artificial
+excluded set.
 
-The equivalence `idealsAwayEmptyEquiv` identifies ideals away from the empty set with all
-invertible fractional ideals. Transporting `artinHomAway` across it gives `unramifiedArtinHom`.
-Its API records the product formula, its value on a prime, determination by those prime values,
+The equivalence
+{name (full := TauCeti.NumberFieldArithmetic.idealsAwayEmptyEquiv)}`idealsAwayEmptyEquiv` identifies
+ideals away from the empty set with all invertible fractional ideals. Transporting
+{name (full := TauCeti.NumberFieldArithmetic.artinHomAway)}`artinHomAway` across it gives
+{forward (full := TauCeti.NumberFieldArithmetic.unramifiedArtinHom)}`unramifiedArtinHom`. Its API
+records the product formula, its value on a prime, determination by those prime values,
 functoriality under restriction to an intermediate field, and the restriction to nonzero integral
 ideals.
 
 This is the natural Artin map for Hilbert and genus fields: their extensions over the base field
 are unramified at every finite prime, so every ideal has an Artin automorphism.
 
-The construction follows Jürgen Neukirch, *Algebraic Number Theory*, Chapter VI, §7.
+The construction follows Jürgen Neukirch, _Algebraic Number Theory_, Chapter VI, §7.
 
 ## Main definitions
 
-* `TauCeti.NumberFieldArithmetic.idealsAwayEmptyEquiv`: ideals away from no primes are all
+* {name}`TauCeti.NumberFieldArithmetic.idealsAwayEmptyEquiv`: ideals away from no primes are all
   invertible fractional ideals.
-* `TauCeti.NumberFieldArithmetic.unramifiedArtinHom`: the Artin map on all invertible fractional
-  ideals in an everywhere-unramified abelian extension.
-* `TauCeti.NumberFieldArithmetic.unramifiedArtinHomIntegral`: its restriction to nonzero integral
-  ideals.
+* {forward}`TauCeti.NumberFieldArithmetic.unramifiedArtinHom`: the Artin map on all invertible
+  fractional ideals in an everywhere-unramified abelian extension.
+* {forward}`TauCeti.NumberFieldArithmetic.unramifiedArtinHomIntegral`: its restriction to nonzero
+  integral ideals.
 -/
 
 public section
@@ -54,7 +61,7 @@ variable {L : Type*} [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
   (hur : ∀ (v : HeightOneSpectrum (𝓞 K)) (Q : Ideal (𝓞 L)) [Q.IsPrime]
     [Q.LiesOver v.asIdeal], Algebra.IsUnramifiedAt (𝓞 K) Q)
 
-/-- **The Artin map of an everywhere-unramified abelian extension.** This is the Artin map away
+/-- *The Artin map of an everywhere-unramified abelian extension.* This is the Artin map away
 from the empty set, transported to the full group of invertible fractional ideals. -/
 noncomputable def unramifiedArtinHom :
     (FractionalIdeal (𝓞 K)⁰ K)ˣ →* (L ≃ₐ[K] L) :=
@@ -69,7 +76,7 @@ theorem unramifiedArtinHom_apply (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
         ((idealsAwayEmptyEquiv K).symm I) :=
   (rfl)
 
-/-- **The unrestricted Artin map is the product of local Artin automorphisms.** The exponent at a
+/-- *The unrestricted Artin map is the product of local Artin automorphisms.* The exponent at a
 finite prime is its multiplicity in the fractional ideal. -/
 theorem unramifiedArtinHom_apply_eq_finprod (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     unramifiedArtinHom (L := L) hab hur I =
@@ -84,7 +91,7 @@ theorem unramifiedArtinHom_apply_eq_finprod (I : (FractionalIdeal (𝓞 K)⁰ K)
   intro v
   rw [artinElementAway_eq_artinElement hab ∅ (fun w _ Q _ _ ↦ hur w Q) (by simp)]
 
-/-- **The unrestricted Artin map sends a prime ideal to its Frobenius.** -/
+/-- *The unrestricted Artin map sends a prime ideal to its Frobenius.* -/
 theorem unramifiedArtinHom_apply_prime (v : HeightOneSpectrum (𝓞 K))
     (Q : Ideal (𝓞 L)) [Q.LiesOver v.asIdeal]
     (σ : L ≃ₐ[K] L) (hσ : IsArithFrobAt (𝓞 K) σ Q) :
@@ -101,7 +108,7 @@ theorem unramifiedArtinHom_apply_prime (v : HeightOneSpectrum (𝓞 K))
     ((idealsAwayEmptyEquiv K).symm (v.unitOfPrime K)) v
     hprime Q σ hσ
 
-/-- **Prime values determine the unrestricted Artin map.** A homomorphism on fractional ideals
+/-- *Prime values determine the unrestricted Artin map.* A homomorphism on fractional ideals
 which takes every prime ideal to its Frobenius is the Artin map. -/
 theorem unramifiedArtinHom_eq_of_apply_prime
     (φ : (FractionalIdeal (𝓞 K)⁰ K)ˣ →* (L ≃ₐ[K] L))
@@ -135,8 +142,8 @@ variable {L : Type*} [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
   (hur : ∀ (v : HeightOneSpectrum (𝓞 K)) (Q : Ideal (𝓞 L)) [Q.IsPrime]
     [Q.LiesOver v.asIdeal], Algebra.IsUnramifiedAt (𝓞 K) Q)
 
-/-- **The unrestricted Artin map is functorial in the top field.** Restricting automorphisms to a
-normal intermediate field carries the Artin map of `L / K` to that of the intermediate field. -/
+/-- *The unrestricted Artin map is functorial in the top field.* Restricting automorphisms to a
+normal intermediate field carries the Artin map of $`L / K` to that of the intermediate field. -/
 theorem unramifiedArtinHom_restrict (M : Type*) [Field M] [NumberField M] [Algebra K M]
     [Algebra M L] [IsScalarTower K M L] [IsGalois K M] :
     (AlgEquiv.restrictNormalHom (F := K) (K₁ := L) M).comp
@@ -175,7 +182,7 @@ theorem unramifiedArtinHomIntegral_apply (I : (Ideal (𝓞 K))⁰) :
       unramifiedArtinHom (L := L) hab hur (FractionalIdeal.mk0 K I) :=
   (rfl)
 
-/-- **The integral unrestricted Artin map sends a prime ideal to its Frobenius.** -/
+/-- *The integral unrestricted Artin map sends a prime ideal to its Frobenius.* -/
 theorem unramifiedArtinHomIntegral_apply_prime (v : HeightOneSpectrum (𝓞 K))
     (Q : Ideal (𝓞 L)) [Q.LiesOver v.asIdeal]
     (σ : L ≃ₐ[K] L) (hσ : IsArithFrobAt (𝓞 K) σ Q) :

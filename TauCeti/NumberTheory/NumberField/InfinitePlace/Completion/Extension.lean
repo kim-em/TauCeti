@@ -10,35 +10,40 @@ public import Mathlib.NumberTheory.NumberField.Completion.Ramification
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Basic
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 
+set_option doc.verso true
+
 /-!
 # Normalized archimedean absolute values under field extension
 
-For infinite places `w ∣ v`, the completion map raises the normalized absolute value to the
-local degree `[L_w : K_v]`. The underlying ordinary norms agree, but a complex place above a
-real place doubles the normalization exponent. Multiplying over all places above `v` gives
-the global degree `[L : K]`. These are the archimedean factors in the degree formula for
+For infinite places $`w \mid v`, the completion map raises the normalized absolute value to the
+local degree $`[L_w : K_v]`. The underlying ordinary norms agree, but a complex place above a
+real place doubles the normalization exponent. Multiplying over all places above $`v` gives
+the global degree $`[L : K]`. These are the archimedean factors in the degree formula for
 extension of ideles.
 
-Throughout, `L_w` carries Mathlib's `K_v`-algebra structure
-`AbsoluteValue.Completion.algebraOfLiesOver` as a local instance whenever `w` lies over `v`.
+Throughout, $`L_w` carries Mathlib's $`K_v`-algebra structure
+{name}`AbsoluteValue.Completion.algebraOfLiesOver` as a local instance whenever $`w` lies over $`v`.
 Completed extensions at infinite places are finite dimensional, with degree one or two. A place
-indexed by the places above `v` carries its proof of lying over `v` as an instance.
+indexed by the places above $`v` carries its proof of lying over $`v` as an instance.
 
-The formulas are in `NumberField.InfinitePlace`, alongside
-`completionNormalizedAbsValue`. For the ordinary norm, use
-`AbsoluteValue.Completion.norm_map x`. For the normalized value, use
-`completionNormalizedAbsValue_completionMap (w := w) x` for a completion element,
-and `prod_completionNormalizedAbsValue_completionMap (L := L) v x` for the product
-over places above `v`. Both are pre-simplification rules: `simp` applies them before
-expanding the normalized absolute value into a power of the norm.
+The formulas are in {name}`NumberField.InfinitePlace`, alongside
+{name (full := NumberField.InfinitePlace.completionNormalizedAbsValue)}`completionNormalizedAbsValue`.
+For the ordinary norm, use {name}`AbsoluteValue.Completion.norm_map` applied to $`x`. For the
+normalized value, use
+{name (full := NumberField.InfinitePlace.completionNormalizedAbsValue_completionMap)}`completionNormalizedAbsValue_completionMap`
+applied to $`x`, with the named argument $`w` set to $`w` for a completion element, and
+{forward}`NumberField.InfinitePlace.prod_completionNormalizedAbsValue_completionMap`, with the
+named argument $`L` set to $`L` and applied to $`v` and $`x`, for the product over places above
+$`v`. Both are pre-simplification rules: {tactic}`simp` applies them before expanding the normalized
+absolute value into a power of the norm.
 
 The degree and multiplicity identities are Mathlib's
-`NumberField.InfinitePlace.mult_mul_finrank` and
-`NumberField.InfinitePlace.sum_inertiaDeg_eq_finrank`.
+{name}`NumberField.InfinitePlace.mult_mul_finrank` and
+{name}`NumberField.InfinitePlace.sum_inertiaDeg_eq_finrank`.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter II, §8.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter II, §8.
 -/
 
 public section
@@ -52,7 +57,8 @@ namespace NumberField.InfinitePlace
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- A place indexed by the places above `v` carries its proof of lying over `v` as an instance. -/
+/-- A place indexed by the places above {lean}`v` carries its proof of lying over {lean}`v` as an
+instance. -/
 instance instLiesOverSubtype (v : InfinitePlace K)
     (w : {w : InfinitePlace L // w.LiesOver v}) : w.val.LiesOver v := w.property
 
@@ -77,8 +83,8 @@ theorem completionNormalizedAbsValue_completionMap
 variable [NumberField L]
 
 open Classical in
-/-- The product of normalized absolute values over the infinite places above `v` is the
-normalized absolute value at `v` raised to the global degree. -/
+/-- The product of normalized absolute values over the infinite places above {lean}`v` is the
+normalized absolute value at {lean}`v` raised to the global degree. -/
 @[simp↓]
 theorem prod_completionNormalizedAbsValue_completionMap
     (v : InfinitePlace K) (x : v.Completion) :

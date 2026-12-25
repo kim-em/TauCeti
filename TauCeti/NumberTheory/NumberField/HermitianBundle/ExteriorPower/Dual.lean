@@ -8,34 +8,42 @@ module
 public import TauCeti.LinearAlgebra.ExteriorPower.PairingDual
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Dual
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.ExteriorPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers and determinants of duals of hermitian vector bundles
 
-For a hermitian vector bundle `Ē` over `Spec O_K`, the `n`-th exterior power of the dual is the
-dual of the `n`-th exterior power, isometrically: `Λⁿ (Ē^∨) ≅ (Λⁿ Ē)^∨`. In top degree this is
-`det (Ē^∨) ≅ (det Ē)^∨`.
+For a hermitian vector bundle {forward_lean}`Ē` over $`\operatorname{Spec} O_K`, the $`n`-th
+exterior power of the dual is the dual of the $`n`-th exterior power, isometrically:
+$`\Lambda^n(\bar{E}^\vee) \cong (\Lambda^n \bar{E})^\vee`. In top degree this is
+$`\det(\bar{E}^\vee) \cong (\det \bar{E})^\vee`.
 
-The underlying linear equivalence is `exteriorPower.pairingDualEquiv`,
-`φ₁ ∧ ⋯ ∧ φₙ ↦ (x₁ ∧ ⋯ ∧ xₙ ↦ det (φⱼ xᵢ))`. The metric statement reduces to the Riesz vectors:
-the Riesz vector, for `⋀ⁿ h`, of `1 ⊗ (φ₁ ∧ ⋯ ∧ φₙ)` is the wedge `u₁ ∧ ⋯ ∧ uₙ` of the Riesz
-vectors `uᵢ` of the `1 ⊗ φᵢ` (`TauCeti.HermitianMetric.exteriorPower_dualVector_one_tmul`),
-because both pair with `1 ⊗ (x₁ ∧ ⋯ ∧ xₙ)` to `det (σ (φᵢ xⱼ))`. Both dual forms are then Gram
-determinants of the same Riesz vectors.
+The underlying linear equivalence is {name}`exteriorPower.pairingDualEquiv`,
+$`\varphi_1 \land \cdots \land \varphi_n \mapsto (x_1 \land \cdots \land x_n \mapsto \det(\varphi_j(x_i)))`.
+The metric statement reduces to the Riesz vectors: the Riesz vector, for $`\bigwedge^n h`, of
+$`1 \otimes (\varphi_1 \land \cdots \land \varphi_n)` is the wedge $`u_1 \land \cdots \land u_n` of
+the Riesz vectors $`u_i` of the $`1 \otimes \varphi_i`
+({forward}`TauCeti.HermitianMetric.exteriorPower_dualVector_one_tmul`), because both pair with
+$`1 \otimes (x_1 \land \cdots \land x_n)` to $`\det(\sigma(\varphi_i(x_j)))`. Both dual forms are
+then Gram determinants of the same Riesz vectors.
 
 ## Main definitions
 
-* `TauCeti.HermitianMetric.isometryEquivExteriorPowerDual`: the isometry `⋀ⁿ (E^∨) ≅ (⋀ⁿ E)^∨`.
-* `TauCeti.HermitianBundle.isometryEquivDetDual`: the isometry `det (Ē^∨) ≅ (det Ē)^∨`.
+* {forward}`TauCeti.HermitianMetric.isometryEquivExteriorPowerDual`: the isometry
+  $`\bigwedge^n(E^\vee) \cong (\bigwedge^n E)^\vee`.
+* {forward}`TauCeti.HermitianBundle.isometryEquivDetDual`: the isometry
+  $`\det(\bar{E}^\vee) \cong (\det \bar{E})^\vee`.
 
 ## Main results
 
-* `TauCeti.HermitianMetric.exteriorPower_dualVector_one_tmul`: the Riesz vector of a decomposable
-  element of `⋀ⁿ (E^∨)` is the wedge of the Riesz vectors of its factors.
+* {forward}`TauCeti.HermitianMetric.exteriorPower_dualVector_one_tmul`: the Riesz vector of a
+  decomposable element of $`\bigwedge^n(E^\vee)` is the wedge of the Riesz vectors of its factors.
 
 ## References
 
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795, Appendice A.2–A.3.
 -/
 
@@ -52,9 +60,11 @@ namespace HermitianMetric
 variable {K : Type*} [Field K] {E : Type*} [AddCommGroup E] [Module (𝓞 K) E]
   [Module.Finite (𝓞 K) E] [Module.Projective (𝓞 K) E] (h : HermitianMetric K E)
 
-/-- The Riesz vector, for the exterior power metric `⋀ⁿ h`, of `1 ⊗ (φ₁ ∧ ⋯ ∧ φₙ)` (viewed in
-`(⋀ⁿ E)^∨` through `exteriorPower.pairingDualEquiv`) is the wedge of the Riesz vectors of the
-`1 ⊗ φᵢ`, transported to the complex fibre of `⋀ⁿ E` by `Codomain.exteriorPowerEquiv`. -/
+/-- The Riesz vector, for the exterior power metric $`\bigwedge^n h`, of
+$`1 \otimes (\varphi_1 \land \cdots \land \varphi_n)` (viewed in $`(\bigwedge^n E)^\vee` through
+{name}`exteriorPower.pairingDualEquiv`) is the wedge of the Riesz vectors of the
+$`1 \otimes \varphi_i`, transported to the complex fibre of $`\bigwedge^n E` by
+{name}`Codomain.exteriorPowerEquiv`. -/
 theorem exteriorPower_dualVector_one_tmul (σ : K →+* ℂ) {n : ℕ}
     (φ : Fin n → Module.Dual (𝓞 K) E) :
     (h.exteriorPower n).dualVector σ
@@ -81,9 +91,11 @@ theorem exteriorPower_dualVector_one_tmul (σ : K →+* ℂ) {n : ℕ}
   -- `(i, j)` entry `σ (φ j (x i))` by definition, so `congr 1` closes it by `rfl`.
   congr 1
 
-/-- **`⋀ⁿ (E^∨) ≅ (⋀ⁿ E)^∨` isometrically**: the pairing `exteriorPower.pairingDualEquiv`,
-`φ₁ ∧ ⋯ ∧ φₙ ↦ (x₁ ∧ ⋯ ∧ xₙ ↦ det (φⱼ xᵢ))`, is an isometry from the exterior power of the dual
-metric to the dual of the exterior power metric. -/
+/-- *$`\bigwedge^n(E^\vee) \cong (\bigwedge^n E)^\vee` isometrically*: the pairing
+{name}`exteriorPower.pairingDualEquiv`,
+$`\varphi_1 \land \cdots \land \varphi_n \mapsto (x_1 \land \cdots \land x_n \mapsto \det(\varphi_j(x_i)))`,
+is an isometry from the exterior power of the dual metric to the dual of the exterior power metric.
+-/
 def isometryEquivExteriorPowerDual (n : ℕ) :
     IsometryEquiv (h.dual.exteriorPower n) (h.exteriorPower n).dual where
   toLinearEquiv := exteriorPower.pairingDualEquiv (𝓞 K) E n
@@ -95,23 +107,25 @@ def isometryEquivExteriorPowerDual (n : ℕ) :
     ext i j
     rw [Matrix.transpose_apply, Matrix.of_apply, Matrix.of_apply, dual_form_apply]
 
-/-- The underlying linear equivalence of `⋀ⁿ (E^∨) ≅ (⋀ⁿ E)^∨` is
-`exteriorPower.pairingDualEquiv`. -/
+/-- The underlying linear equivalence of $`\bigwedge^n(E^\vee) \cong (\bigwedge^n E)^\vee` is
+{name}`exteriorPower.pairingDualEquiv`. -/
 @[simp]
 theorem toLinearEquiv_isometryEquivExteriorPowerDual (n : ℕ) :
     (h.isometryEquivExteriorPowerDual n).toLinearEquiv =
       exteriorPower.pairingDualEquiv (𝓞 K) E n :=
   (rfl)
 
-/-- The isometry `⋀ⁿ (E^∨) ≅ (⋀ⁿ E)^∨` is `exteriorPower.pairingDualEquiv`. -/
+/-- The isometry $`\bigwedge^n(E^\vee) \cong (\bigwedge^n E)^\vee` is
+{name}`exteriorPower.pairingDualEquiv`. -/
 @[simp]
 theorem isometryEquivExteriorPowerDual_apply (n : ℕ)
     (t : ⋀[𝓞 K]^n (Module.Dual (𝓞 K) E)) :
     h.isometryEquivExteriorPowerDual n t = exteriorPower.pairingDualEquiv (𝓞 K) E n t :=
   (rfl)
 
-/-- The isometry `⋀ⁿ (E^∨) ≅ (⋀ⁿ E)^∨` sends `φ₁ ∧ ⋯ ∧ φₙ` to
-`x₁ ∧ ⋯ ∧ xₙ ↦ det (φⱼ xᵢ)`. -/
+/-- The isometry $`\bigwedge^n(E^\vee) \cong (\bigwedge^n E)^\vee` sends
+$`\varphi_1 \land \cdots \land \varphi_n` to
+$`x_1 \land \cdots \land x_n \mapsto \det(\varphi_j(x_i))`. -/
 theorem isometryEquivExteriorPowerDual_ιMulti_ιMulti {n : ℕ} (φ : Fin n → Module.Dual (𝓞 K) E)
     (x : Fin n → E) :
     h.isometryEquivExteriorPowerDual n (exteriorPower.ιMulti (𝓞 K) n φ)
@@ -127,37 +141,41 @@ universe u v
 
 variable {K : Type u} [Field K]
 
-/-- **`Λⁿ (Ē^∨) ≅ (Λⁿ Ē)^∨` isometrically**, by `exteriorPower.pairingDualEquiv`. -/
+/-- *$`\Lambda^n(\bar{E}^\vee) \cong (\Lambda^n \bar{E})^\vee` isometrically*, by
+{name}`exteriorPower.pairingDualEquiv`. -/
 def isometryEquivExteriorPowerDual (Ē : HermitianBundle.{u, v} K) (n : ℕ) :
     HermitianMetric.IsometryEquiv (Ē.dual.exteriorPower n).metric
       (Ē.exteriorPower n).dual.metric :=
   Ē.metric.isometryEquivExteriorPowerDual n
 
-/-- The underlying linear equivalence of `Λⁿ (Ē^∨) ≅ (Λⁿ Ē)^∨` is
-`exteriorPower.pairingDualEquiv`. -/
+/-- The underlying linear equivalence of $`\Lambda^n(\bar{E}^\vee) \cong (\Lambda^n \bar{E})^\vee`
+is {name}`exteriorPower.pairingDualEquiv`. -/
 @[simp]
 theorem toLinearEquiv_isometryEquivExteriorPowerDual (Ē : HermitianBundle.{u, v} K) (n : ℕ) :
     (Ē.isometryEquivExteriorPowerDual n).toLinearEquiv =
       exteriorPower.pairingDualEquiv (𝓞 K) Ē n :=
   (rfl)
 
-/-- The isometry `Λⁿ (Ē^∨) ≅ (Λⁿ Ē)^∨` is `exteriorPower.pairingDualEquiv`. -/
+/-- The isometry $`\Lambda^n(\bar{E}^\vee) \cong (\Lambda^n \bar{E})^\vee` is
+{name}`exteriorPower.pairingDualEquiv`. -/
 @[simp]
 theorem isometryEquivExteriorPowerDual_apply (Ē : HermitianBundle.{u, v} K) (n : ℕ)
     (t : ⋀[𝓞 K]^n (Module.Dual (𝓞 K) Ē)) :
     Ē.isometryEquivExteriorPowerDual n t = exteriorPower.pairingDualEquiv (𝓞 K) Ē n t :=
   (rfl)
 
-/-- **`det (Ē^∨) ≅ (det Ē)^∨` isometrically**: the identification of `⋀^{rank Ē^∨}` with
-`⋀^{rank Ē}` (`rank_dual`) followed by `exteriorPower.pairingDualEquiv` in top degree. -/
+/-- *$`\det(\bar{E}^\vee) \cong (\det \bar{E})^\vee` isometrically*: the identification of
+$`\bigwedge^{\operatorname{rank} \bar{E}^\vee}` with $`\bigwedge^{\operatorname{rank} \bar{E}}`
+({name}`rank_dual`) followed by {name}`exteriorPower.pairingDualEquiv` in top degree. -/
 def isometryEquivDetDual (Ē : HermitianBundle.{u, v} K) :
     HermitianMetric.IsometryEquiv Ē.dual.det.metric Ē.det.dual.metric :=
   (Ē.metric.dual.isometryEquivExteriorPowerOfEq Ē.rank_dual).trans
     (Ē.metric.isometryEquivExteriorPowerDual Ē.rank)
 
-/-- The underlying linear equivalence of `det (Ē^∨) ≅ (det Ē)^∨` renumbers the factors by
-`rank Ē^∨ = rank Ē` and then applies `exteriorPower.pairingDualEquiv`, which sends
-`φ₁ ∧ ⋯ ∧ φᵣ` to `x₁ ∧ ⋯ ∧ xᵣ ↦ det (φⱼ xᵢ)`. -/
+/-- The underlying linear equivalence of $`\det(\bar{E}^\vee) \cong (\det \bar{E})^\vee` renumbers
+the factors by {lean}`Ē.dual.rank = Ē.rank` and then applies {name}`exteriorPower.pairingDualEquiv`,
+which sends $`\varphi_1 \land \cdots \land \varphi_r` to
+$`x_1 \land \cdots \land x_r \mapsto \det(\varphi_j(x_i))`. -/
 @[simp]
 theorem toLinearEquiv_isometryEquivDetDual (Ē : HermitianBundle.{u, v} K) :
     Ē.isometryEquivDetDual.toLinearEquiv =
@@ -172,8 +190,8 @@ theorem toLinearEquiv_isometryEquivDetDual (Ē : HermitianBundle.{u, v} K) :
   -- exterior-power and `Module.Dual` instances these bundle fields are defined to be.
   rfl
 
-/-- The isometry `det (Ē^∨) ≅ (det Ē)^∨` renumbers the factors by `rank Ē^∨ = rank Ē` and then
-applies `exteriorPower.pairingDualEquiv`. -/
+/-- The isometry $`\det(\bar{E}^\vee) \cong (\det \bar{E})^\vee` renumbers the factors by
+{lean}`Ē.dual.rank = Ē.rank` and then applies {name}`exteriorPower.pairingDualEquiv`. -/
 @[simp]
 theorem isometryEquivDetDual_apply (Ē : HermitianBundle.{u, v} K)
     (t : ⋀[𝓞 K]^Ē.dual.rank (Module.Dual (𝓞 K) Ē)) :

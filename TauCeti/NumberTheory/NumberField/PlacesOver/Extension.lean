@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.NumberField.PlacesOver.Basic
 public import Mathlib.Analysis.AbsoluteValue.Equivalence
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending absolute values above places
@@ -15,20 +18,20 @@ import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 An absolute value of a field lying over an infinite or finite place of a base field extends to
 further algebraic / number-field extensions, with its normalization preserved on the nose:
 
-* Above an infinite place, `w` is itself an infinite place
-  (`NumberField.isInfinitePlace_of_liesOver`) and extends to every algebraic extension
-  (`NumberField.InfinitePlace.exists_liesOver_of_liesOver`).
-* Above a finite place, `w` is in general a positive root of a finite place rather than a finite
+* Above an infinite place, $`w` is itself an infinite place
+  ({name}`NumberField.isInfinitePlace_of_liesOver`) and extends to every algebraic extension
+  ({forward}`NumberField.InfinitePlace.exists_liesOver_of_liesOver`).
+* Above a finite place, $`w` is in general a positive root of a finite place rather than a finite
   place itself; extending that finite place to a further number field and taking the same positive
-  real power via `AbsoluteValue.nonarchRpow` preserves `w` exactly
-  (`NumberField.FinitePlace.exists_liesOver_of_isEquiv`,
-  `NumberField.FinitePlace.exists_liesOver_of_liesOver`).
-* Together these give `NumberField.exists_liesOver_of_liesOver` for any base place satisfying
-  `IsInfinitePlace v ∨ IsFinitePlace v`.
+  real power via {name}`AbsoluteValue.nonarchRpow` preserves $`w` exactly
+  ({forward}`NumberField.FinitePlace.exists_liesOver_of_isEquiv`,
+  {forward}`NumberField.FinitePlace.exists_liesOver_of_liesOver`).
+* Together these give {forward}`NumberField.exists_liesOver_of_liesOver` for any base place
+  $`v` satisfying {name}`NumberField.IsInfinitePlace` or {name}`NumberField.IsFinitePlace`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, §1.3.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, §1.3.
 -/
 
 public section
@@ -39,8 +42,8 @@ namespace NumberField
 
 section Infinite
 
-/-- An absolute value of `F` lying over an infinite place of `K` extends to every algebraic
-extension `E / F`. -/
+/-- An absolute value of {lean}`F` lying over an infinite place of {lean}`K` extends to every
+algebraic extension $`E / F`. -/
 theorem InfinitePlace.exists_liesOver_of_liesOver {K F E : Type*} [Field K] [Field F] [Field E]
     [Algebra K F] [Algebra F E] [Algebra.IsAlgebraic F E]
     (v : InfinitePlace K) (w : AbsoluteValue F ℝ) [w.LiesOver v.val] :
@@ -77,8 +80,9 @@ theorem FinitePlace.exists_liesOver_of_liesOver {K : Type*} [Field K] [NumberFie
   apply (FinitePlace.mk 𝔓).exists_liesOver_of_isEquiv
   exact isEquiv_iff_exists_rpow_eq.mpr ⟨t, ht, funext hw |>.symm⟩
 
-/-- An absolute value of a number field `F` lying over an infinite or finite place of a smaller
-number field `K` extends to every further number field `E`, restricting to `w` on `F` exactly. -/
+/-- An absolute value of a number field {lean}`F` lying over an infinite or finite place of a
+smaller number field {lean}`K` extends to every further number field {lean}`E`, restricting to
+{lean}`w` on {lean}`F` exactly. -/
 theorem exists_liesOver_of_liesOver {K : Type*} [Field K] [NumberField K] [Algebra K F]
     {v : AbsoluteValue K ℝ} (hv : IsInfinitePlace v ∨ IsFinitePlace v)
     (w : AbsoluteValue F ℝ) [w.LiesOver v] :

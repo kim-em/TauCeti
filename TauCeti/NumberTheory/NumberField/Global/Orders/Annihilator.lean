@@ -9,24 +9,31 @@ public import TauCeti.NumberTheory.NumberField.Global.Orders.Discriminant
 import Mathlib.RingTheory.Ideal.Colon
 import Mathlib.Algebra.Algebra.Subalgebra.Tower
 
+set_option doc.verso true
+
 /-!
 # The conductor as an annihilator
 
-For an order `O`, the normalization quotient `𝓞 K / O` is a finite module over `O`, not
-in general a module over `𝓞 K`. We use `O.toRingOfIntegers` as the copy of the order in the
-maximal order. The submodule `1` over this ring is precisely the image of the order, so
-`𝓞 K ⧸ (1 : Submodule O.toRingOfIntegers (𝓞 K))` is the normalization quotient.
+For an order $`O`, the normalization quotient $`\mathcal{O} K / O` is a finite module over $`O`, not
+in general a module over $`\mathcal{O} K`. We use
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Orders.Basic")}`NumberFieldOrder.toRingOfIntegers`
+of $`O` as the copy of the order in the maximal order. The submodule $`1` over this ring is
+precisely the image of the order, so $`\mathcal{O} K / 1`, with $`1` the unit submodule of
+$`\mathcal{O} K` over
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Orders.Basic")}`NumberFieldOrder.toRingOfIntegers`
+of $`O`, is the normalization quotient.
 
-Its annihilator is the conductor contracted to the order. Extending that annihilator back
-to the maximal order recovers the conductor itself. The cardinality of the quotient is
-`O.index`, agreeing with the additive quotient used to define the index.
+Its annihilator is the conductor contracted to the order. Extending that annihilator back to the
+maximal order recovers the conductor itself. The cardinality of the quotient is
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Orders.Discriminant")}`NumberFieldOrder.index`
+of $`O`, agreeing with the additive quotient used to define the index.
 
-The annihilator calculation uses Mathlib's `Submodule.annihilator_quotient`, which identifies
+The annihilator calculation uses Mathlib's {name}`Submodule.annihilator_quotient`, which identifies
 the annihilator with a colon ideal.
 
 ## References
 
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
 -/
 
 public section
@@ -50,7 +57,7 @@ theorem annihilator_quotient_eq_conductor_comap :
   simp [Submodule.mem_colon, mem_conductor_iff, Algebra.smul_def,
     Subalgebra.algebraMap_eq]
 
-/-- Extending the annihilator of `𝓞 K / O` to `𝓞 K` recovers the conductor. -/
+/-- Extending the annihilator of $`\mathcal{O} K / O` to {lean}`𝓞 K` recovers the conductor. -/
 theorem conductor_eq_map_annihilator_quotient :
     O.conductor =
       (Module.annihilator O.toRingOfIntegers

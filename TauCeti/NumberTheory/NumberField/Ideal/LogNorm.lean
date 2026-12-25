@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.NumberField.Ideal.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.BigOperators.Associated
 
+set_option doc.verso true
+
 /-!
 # Logarithmic norms of prime divisors of an ideal
 
@@ -24,8 +26,8 @@ open scoped NumberField
 namespace TauCeti
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The absolute norms of distinct primes dividing a nonzero ideal `I` multiply to at most
-`N(I)`. -/
+/-- The absolute norms of distinct primes dividing a nonzero ideal {lean}`I` multiply to at most
+$`N(I)`. -/
 theorem prod_absNorm_le_absNorm {I : Ideal (𝓞 K)} (hI : I ≠ ⊥)
     {s : Finset (Ideal (𝓞 K))} (hprime : ∀ P ∈ s, Prime P) (hdvd : ∀ P ∈ s, P ∣ I) :
     ∏ P ∈ s, Ideal.absNorm P ≤ Ideal.absNorm I := by

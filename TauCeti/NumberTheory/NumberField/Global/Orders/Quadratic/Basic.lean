@@ -9,41 +9,48 @@ public import TauCeti.NumberTheory.NumberField.Global.Orders.IdealClassMonoid
 import Mathlib.RingTheory.FractionalIdeal.Operations
 import TauCeti.Data.Rat.PrimitiveDenominator
 import TauCeti.NumberTheory.NumberField.Global.Orders.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper ideals of quadratic orders are invertible
 
-In an order `O` of a quadratic number field `K`, a fractional ideal is proper (its multiplier ring
-is exactly `O`) if and only if it is invertible. In higher degree only the implication from
-invertible to proper survives; the cubic order `ℤ + 2ℤ∛2 + 2ℤ∛4` has a proper noninvertible ideal.
-So for quadratic orders the Picard group `Pic O` sees every proper ideal class, which is what
-lets the ring class group of a quadratic order be described by proper ideals or, equivalently,
-by primitive binary quadratic forms.
+In an order $`O` of a quadratic number field $`K`, a fractional ideal is proper (its multiplier ring
+is exactly $`O`) if and only if it is invertible. In higher degree only the implication from
+invertible to proper survives; the cubic order
+$`\mathbb{Z} + 2\mathbb{Z}\sqrt[3]{2} + 2\mathbb{Z}\sqrt[3]{4}` has a proper noninvertible ideal. So
+for quadratic orders the Picard group $`\operatorname{Pic} O` sees every proper ideal class, which
+is what lets the ring class group of a quadratic order be described by proper ideals or,
+equivalently, by primitive binary quadratic forms.
 
-The proof is Cox's. Write a nonzero fractional ideal as a lattice `I = ℤα + ℤβ` and put
-`τ = β / α`, a root of a primitive integral quadratic `a τ² - b τ - e = 0` (`gcd (a, b, e) = 1`).
-Then `a τ` preserves `I`, so it lies in `O` when `I` is proper. With `τ' = b / a - τ` the
-conjugate of `τ`, the elements `a / α` and `a τ' / α` carry `I` into `O`, and the products of
-`α, β ∈ I` with them are `a`, `b` and `-e` up to integer combinations. Since `a`, `b` and `e`
-generate the unit ideal of `ℤ`, the product of `I` with `1 / I = (O : I)` contains `1`, so it is
-the unit ideal.
+The proof is Cox's. Write a nonzero fractional ideal as a lattice
+$`I = \mathbb{Z}\alpha + \mathbb{Z}\beta` and put $`\tau = \beta / \alpha`, a root of a primitive
+integral quadratic $`a \tau^2 - b \tau - e = 0` ($`\gcd (a, b, e) = 1`). Then $`a \tau` preserves
+$`I`, so it lies in $`O` when $`I` is proper. With $`\tau' = b / a - \tau` the conjugate of $`\tau`,
+the elements $`a / \alpha` and $`a \tau' / \alpha` carry $`I` into $`O`, and the products of
+$`\alpha, \beta \in I` with them are $`a`, $`b` and $`-e` up to integer combinations. Since $`a`,
+$`b` and $`e` generate the unit ideal of $`\mathbb{Z}`, the product of $`I` with $`1 / I = (O : I)`
+contains $`1`, so it is the unit ideal.
 
 ## Main results
 
-In the namespace `TauCeti.GlobalNumberFields.NumberFieldOrder`:
+In the namespace {name}`TauCeti.GlobalNumberFields.NumberFieldOrder`:
 
-* `IsProperFractionalIdeal.isUnit_of_finrank_eq_two`: a proper fractional ideal of an order in a
-  quadratic field is invertible.
-* `isProperFractionalIdeal_iff_isUnit_of_finrank_eq_two`: for an order in a quadratic field,
-  proper and invertible fractional ideals coincide.
+* {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.IsProperFractionalIdeal.isUnit_of_finrank_eq_two)}`IsProperFractionalIdeal.isUnit_of_finrank_eq_two`:
+  a proper fractional ideal of an order in a quadratic field is invertible.
+* {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.isProperFractionalIdeal_iff_isUnit_of_finrank_eq_two)}`isProperFractionalIdeal_iff_isUnit_of_finrank_eq_two`:
+  for an order in a quadratic field, proper and invertible fractional ideals coincide.
 
-and `IdealClassMonoid.isProper_iff_isUnit_of_finrank_eq_two`: the proper classes of the ideal class
-monoid of a quadratic order are its units, the classes of the Picard group.
+and
+{forward (full := TauCeti.GlobalNumberFields.IdealClassMonoid.isProper_iff_isUnit_of_finrank_eq_two)}`IdealClassMonoid.isProper_iff_isUnit_of_finrank_eq_two`:
+the proper classes of the ideal class monoid of a quadratic order are its units, the classes of the
+Picard group.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Lemma 7.5.
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Lemma 7.5.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
 -/
 
 public section
@@ -55,8 +62,9 @@ namespace NumberFieldOrder
 
 variable {K : Type*} [Field K] [NumberField K] {O : NumberFieldOrder K}
 
-/-- A nonzero fractional ideal of an order in a quadratic field is a lattice `ℤα + ℤβ` whose two
-generators form a `ℚ`-basis of the field. -/
+/-- A nonzero fractional ideal of an order in a quadratic field is a lattice
+$`\mathbb{Z}\alpha + \mathbb{Z}\beta` whose two generators form a $`\mathbb{Q}`-basis of the field.
+-/
 private theorem exists_eq_lattice_of_finrank_eq_two (hK : Module.finrank ℚ K = 2)
     {I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K} (hI : I ≠ 0) :
     ∃ α β : K, α ≠ 0 ∧ (∀ y : K, ∃ c d : ℚ, c • α + d • β = y) ∧
@@ -74,9 +82,10 @@ private theorem exists_eq_lattice_of_finrank_eq_two (hK : Module.finrank ℚ K =
     · rintro ⟨m, n, rfl⟩
       exact ⟨![m, n], by simp [Fin.sum_univ_two]⟩
 
-/-- In Cox's proof, `a τ = a β / α` preserves a proper lattice `I = ℤα + ℤβ`, so it lies in the
-order. Here `β² = c α² + d α β` and `a c = e`, `a d = b` are the relations of the primitive
-quadratic. -/
+/-- In Cox's proof, $`a \tau = a \beta / \alpha` preserves a proper lattice
+$`I = \mathbb{Z}\alpha + \mathbb{Z}\beta`, so it lies in the order. Here
+$`\beta^2 = c \alpha^2 + d \alpha \beta` and $`a c = e`, $`a d = b` are the relations of the
+primitive quadratic. -/
 private theorem smul_div_mem_of_isProperFractionalIdeal
     {I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K} (hI : O.IsProperFractionalIdeal I)
     {α β c d : K} {a b e : ℤ} (hα : α ≠ 0)
@@ -91,8 +100,9 @@ private theorem smul_div_mem_of_isProperFractionalIdeal
   field_simp
   linear_combination (a : K) * n * hrel + n * α ^ 2 * he' + n * α * β * hb'
 
-/-- In Cox's proof, the elements `a / α` and `(b - a τ) / α` carry the lattice `I = ℤα + ℤβ` into
-`O`, once `a τ ∈ O`; that is, they lie in `1 / I`. -/
+/-- In Cox's proof, the elements $`a / \alpha` and $`(b - a \tau) / \alpha` carry the lattice
+$`I = \mathbb{Z}\alpha + \mathbb{Z}\beta` into {lean}`O`, once $`a \tau \in O`; that is, they lie in
+$`1 / I`. -/
 private theorem div_mem_one_div_of_smul_div_mem
     {I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K} (hI₀ : I ≠ 0)
     {α β c d : K} {a b e : ℤ} (hα : α ≠ 0)
@@ -117,7 +127,7 @@ private theorem div_mem_one_div_of_smul_div_mem
     field_simp
     linear_combination (-(a : K) * n) * hrel - n * α ^ 2 * he' - n * α * β * hb'
 
-/-- **A proper fractional ideal of a quadratic order is invertible** (Cox, Lemma 7.5). -/
+/-- *A proper fractional ideal of a quadratic order is invertible* (Cox, Lemma 7.5). -/
 theorem IsProperFractionalIdeal.isUnit_of_finrank_eq_two (hK : Module.finrank ℚ K = 2)
     {I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K} (hI : O.IsProperFractionalIdeal I) :
     IsUnit I := by
@@ -158,7 +168,7 @@ theorem IsProperFractionalIdeal.isUnit_of_finrank_eq_two (hK : Module.finrank �
   exact IsUnit.of_mul_eq_one (1 / I)
     (le_antisymm FractionalIdeal.mul_one_div_le_one (FractionalIdeal.one_le.mpr h₁))
 
-/-- **Proper and invertible fractional ideals coincide in a quadratic order.** In higher degree
+/-- *Proper and invertible fractional ideals coincide in a quadratic order.* In higher degree
 only invertible ideals are guaranteed to be proper. -/
 theorem isProperFractionalIdeal_iff_isUnit_of_finrank_eq_two (O : NumberFieldOrder K)
     (hK : Module.finrank ℚ K = 2) (I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K) :
@@ -171,7 +181,7 @@ namespace IdealClassMonoid
 
 variable {K : Type*} [Field K] [NumberField K] {O : NumberFieldOrder K}
 
-/-- **Proper and invertible ideal classes coincide for a quadratic order**: a class of the ideal
+/-- *Proper and invertible ideal classes coincide for a quadratic order*: a class of the ideal
 class monoid is proper exactly when it is a unit. -/
 theorem isProper_iff_isUnit_of_finrank_eq_two (hK : Module.finrank ℚ K = 2)
     (c : IdealClassMonoid O) : c.IsProper ↔ IsUnit c := by

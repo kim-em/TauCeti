@@ -8,11 +8,13 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Discriminant
 import Mathlib.LinearAlgebra.Unimodular
 
+set_option doc.verso true
+
 /-!
 # The conductor form of quadratic orders
 
-Every order `O` in a quadratic number field has the form `ℤ + f 𝓞 K`, where
-`f = [𝓞 K : O]`, and its conductor is the principal ideal `f 𝓞 K`. This is the
+Every order $`O` in a quadratic number field has the form $`\mathbb{Z} + f \mathcal{O} K`, where
+$`f = [\mathcal{O} K : O]`, and its conductor is the principal ideal $`f \mathcal{O} K`. This is the
 arithmetic description used to express the Picard group of a quadratic order as a
 congruence quotient of maximal-order ideals.
 
@@ -21,7 +23,7 @@ hypothesis is essential: orders in higher-degree fields need not have this form.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Proposition 7.2.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Proposition 7.2.
 -/
 
 public section
@@ -84,8 +86,9 @@ private theorem exists_basis_coord_index (hK : Module.finrank ℚ K = 2) :
   refine ⟨b, hb, fun x ↦ ?_⟩
   rw [O.mem_iff_coord_mem b hb x, hJ, Ideal.mem_span_singleton]
 
-/-- An element of the maximal order lies in a quadratic order exactly when it is an integer
-plus the index of the order times an algebraic integer: `O = ℤ + [𝓞 K : O] 𝓞 K`. -/
+/-- An element of the maximal order lies in a quadratic order exactly when it is an integer plus the
+index of the order times an algebraic integer:
+$`O = \mathbb{Z} + [\mathcal{O} K : O] \mathcal{O} K`. -/
 theorem mem_toRingOfIntegers_iff_exists_int_add_index_mul (hK : Module.finrank ℚ K = 2)
     (x : 𝓞 K) :
     x ∈ O.toRingOfIntegers ↔ ∃ a : ℤ, ∃ y : 𝓞 K, x = a + O.index * y := by

@@ -14,44 +14,54 @@ import Mathlib.RingTheory.Coprime.Lemmas
 import TauCeti.RingTheory.ClassGroup.CoprimeRepresentative
 import TauCeti.RingTheory.FractionalIdeal.Operations
 import TauCeti.RingTheory.Ideal.Quotient.Semilocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideals of an order away from its conductor
 
-Let `O` be an order in a number field `K` with conductor `𝔣`. Extension `I ↦ I 𝓞 K` and
-contraction `J ↦ J ∩ O` are inverse monoid isomorphisms between the nonzero ideals of `O`
-coprime to `𝔣` and the nonzero ideals of `𝓞 K` coprime to `𝔣`. On the maximal-order side the
-carrier is the integral prime-to monoid `integralIdealsPrimeTo` of the conductor viewed as a
-modulus, `NumberFieldOrder.conductorModulus`, the same monoid the ray class group is built on.
+Let $`O` be an order in a number field $`K` with conductor $`\mathfrak{f}`. Extension
+$`I \mapsto I \mathcal{O} K` and contraction $`J \mapsto J \cap O` are inverse monoid isomorphisms
+between the nonzero ideals of $`O` coprime to $`\mathfrak{f}` and the nonzero ideals of
+$`\mathcal{O} K` coprime to $`\mathfrak{f}`. On the maximal-order side the carrier is the integral
+prime-to monoid
+{name (full := TauCeti.GlobalNumberFields.integralIdealsPrimeTo)}`integralIdealsPrimeTo` of the
+conductor viewed as a modulus,
+{forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.conductorModulus)}`NumberFieldOrder.conductorModulus`,
+the same monoid the ray class group is built on.
 
-Every nonzero ideal of `O` coprime to `𝔣` is invertible, even though `O` need not be a Dedekind
-domain. These ideals therefore map injectively to the group of invertible fractional ideals of
-`O`, whose classes modulo principal ideals form the Picard group `Pic O` (via `mkPic`); they are
-the order-side ideals used to describe `Pic O` by ideals prime to the conductor. Here `O` is
-represented by its copy `O.toRingOfIntegers` inside `𝓞 K`, and an ideal of `O` is coprime to `𝔣`
-when it is coprime to the contraction
-`O.conductor.comap (O.toRingOfIntegers.val : O.toRingOfIntegers →+* 𝓞 K)` of `𝔣` to `O`. Every
-class of `Pic O` is the class of such an ideal, because that contraction is a nonzero ideal of `O`,
-so it has finite quotient and lies in only finitely many maximal ideals of `O`
-(`ClassGroup.exists_mk_eq_and_sup_eq_top`).
+Every nonzero ideal of $`O` coprime to $`\mathfrak{f}` is invertible, even though $`O` need not be a
+Dedekind domain. These ideals therefore map injectively to the group of invertible fractional ideals
+of $`O`, whose classes modulo principal ideals form the Picard group $`\operatorname{Pic} O` (via
+{name (full := TauCeti.GlobalNumberFields.NumberFieldOrder.mkPic)}`mkPic`); they are the order-side
+ideals used to describe $`\operatorname{Pic} O` by ideals prime to the conductor. Here $`O` is
+represented by its copy
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Orders.Basic")}`TauCeti.GlobalNumberFields.NumberFieldOrder.toRingOfIntegers`
+of $`O` inside $`\mathcal{O} K`, and an ideal of $`O` is coprime to $`\mathfrak{f}` when it is
+coprime to the contraction $`\operatorname{comap}_{O \hookrightarrow \mathcal{O} K}(\mathfrak{f})`
+of $`\mathfrak{f}` to $`O`. Every class of $`\operatorname{Pic} O` is the class of such an ideal,
+because that contraction is a nonzero ideal of $`O`, so it has finite quotient and lies in only
+finitely many maximal ideals of $`O` ({name}`ClassGroup.exists_mk_eq_and_sup_eq_top`).
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.conductorModulus`: the conductor of an order as a
-  modulus without real places.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.integralIdealsAwayConductor`: the monoid of nonzero
-  ideals of an order coprime to its conductor.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.integralIdealsAwayConductorEquiv`: extension and
-  contraction between ideals of the order and of the maximal order away from the conductor.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.integralIdealsAwayConductorToInvertible`: the
-  invertible fractional ideal of an ideal of the order coprime to the conductor.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.conductorModulus`: the conductor of an order
+  as a modulus without real places.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.integralIdealsAwayConductor`: the monoid of
+  nonzero ideals of an order coprime to its conductor.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.integralIdealsAwayConductorEquiv`: extension
+  and contraction between ideals of the order and of the maximal order away from the conductor.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.integralIdealsAwayConductorToInvertible`:
+  the invertible fractional ideal of an ideal of the order coprime to the conductor.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.isUnit_coeIdeal_of_mem_integralIdealsAwayConductor`:
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.isUnit_coeIdeal_of_mem_integralIdealsAwayConductor`:
   a nonzero ideal of an order coprime to the conductor is an invertible fractional ideal.
-* `NumberFieldOrder.mkPic_comp_integralIdealsAwayConductorToInvertible_surjective`:
-  every class of `Pic O` is the class of a nonzero ideal of `O` coprime to the conductor.
+* {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.mkPic_comp_integralIdealsAwayConductorToInvertible_surjective)}`NumberFieldOrder.mkPic_comp_integralIdealsAwayConductorToInvertible_surjective`:
+  every class of $`\operatorname{Pic} O` is the class of a nonzero ideal of $`O` coprime to the
+  conductor.
 
 ## Provenance
 
@@ -62,9 +72,9 @@ coprimality lemmas used in the norm criterion in
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §12, Proposition 12.10.
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Proposition 7.20 (the quadratic case).
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §12, Proposition 12.10.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Proposition 7.20 (the quadratic case).
 -/
 
 public section
@@ -81,8 +91,8 @@ variable {K : Type*} [Field K] [NumberField K] (O : NumberFieldOrder K)
 
 /-! ### The conductor as a modulus -/
 
-/-- The conductor of an order as a modulus of `K`, with no real places. Its integral prime-to
-monoid consists of the nonzero ideals of `𝓞 K` coprime to the conductor. -/
+/-- The conductor of an order as a modulus of {lean}`K`, with no real places. Its integral prime-to
+monoid consists of the nonzero ideals of {lean}`𝓞 K` coprime to the conductor. -/
 def conductorModulus : Modulus K :=
   Modulus.ofIdeal O.conductor O.conductor_ne_bot
 
@@ -106,7 +116,7 @@ theorem conductorModulus_dvd_conductorModulus {O O' : NumberFieldOrder K}
     (h : O.toSubalgebra ≤ O'.toSubalgebra) : O'.conductorModulus ∣ O.conductorModulus :=
   Modulus.dvd_iff.mpr ⟨Ideal.dvd_iff_le.mpr (conductor_mono h), by simp⟩
 
-/-- An ideal of `𝓞 K` is prime to the conductor modulus exactly when it is nonzero and coprime
+/-- An ideal of {lean}`𝓞 K` is prime to the conductor modulus exactly when it is nonzero and coprime
 to the conductor. -/
 theorem mem_integralIdealsPrimeTo_conductorModulus_iff {J : Ideal (𝓞 K)} :
     J ∈ integralIdealsPrimeTo O.conductorModulus ↔ J ≠ ⊥ ∧ J ⊔ O.conductor = ⊤ :=
@@ -165,8 +175,9 @@ theorem mem_integralIdealsPrimeTo_conductorModulus_of_liesOver_span_natPrime
 
 /-! ### Ideals of the order coprime to the conductor -/
 
-/-- The monoid of nonzero ideals of an order coprime to its conductor. The order is represented
-by its copy `O.toRingOfIntegers` inside `𝓞 K`, and the conductor by its contraction to it. -/
+/-- The monoid of nonzero ideals of an order coprime to its conductor. The order is represented by
+its copy {lean}`O.toRingOfIntegers` inside {lean}`𝓞 K`, and the conductor by its contraction to it.
+-/
 def integralIdealsAwayConductor : Submonoid (Ideal O.toRingOfIntegers) where
   carrier := {I | I ≠ ⊥ ∧
     I ⊔ O.conductor.comap (O.toRingOfIntegers.val : O.toRingOfIntegers →+* 𝓞 K) = ⊤}
@@ -180,9 +191,9 @@ theorem mem_integralIdealsAwayConductor_iff {I : Ideal O.toRingOfIntegers} :
       I ⊔ O.conductor.comap (O.toRingOfIntegers.val : O.toRingOfIntegers →+* 𝓞 K) = ⊤ :=
   Iff.rfl
 
-/-- **Extension and contraction away from the conductor.** Extending ideals from an order to
-`𝓞 K` is a monoid isomorphism from the nonzero ideals of the order coprime to the conductor onto
-the nonzero ideals of `𝓞 K` coprime to the conductor, whose inverse is contraction. -/
+/-- *Extension and contraction away from the conductor.* Extending ideals from an order to
+{lean}`𝓞 K` is a monoid isomorphism from the nonzero ideals of the order coprime to the conductor
+onto the nonzero ideals of {lean}`𝓞 K` coprime to the conductor, whose inverse is contraction. -/
 def integralIdealsAwayConductorEquiv :
     O.integralIdealsAwayConductor ≃* integralIdealsPrimeTo O.conductorModulus where
   toFun I := ⟨I.val.map (O.toRingOfIntegers.val : O.toRingOfIntegers →+* 𝓞 K), by
@@ -209,7 +220,8 @@ def integralIdealsAwayConductorEquiv :
           J.property).2
   map_mul' I J := Subtype.ext (Ideal.map_mul _ _ _)
 
-/-- The isomorphism `integralIdealsAwayConductorEquiv` extends an ideal of the order to `𝓞 K`. -/
+/-- The isomorphism {name}`integralIdealsAwayConductorEquiv` extends an ideal of the order to
+{lean}`𝓞 K`. -/
 @[simp]
 theorem coe_integralIdealsAwayConductorEquiv_apply (I : O.integralIdealsAwayConductor) :
     (O.integralIdealsAwayConductorEquiv I : Ideal (𝓞 K)) =
@@ -217,7 +229,7 @@ theorem coe_integralIdealsAwayConductorEquiv_apply (I : O.integralIdealsAwayCond
         (O.toRingOfIntegers.val : O.toRingOfIntegers →+* 𝓞 K) :=
   (rfl)
 
-/-- The inverse of `integralIdealsAwayConductorEquiv` contracts an ideal of `𝓞 K` to the
+/-- The inverse of {name}`integralIdealsAwayConductorEquiv` contracts an ideal of {lean}`𝓞 K` to the
 order. -/
 @[simp]
 theorem coe_integralIdealsAwayConductorEquiv_symm_apply
@@ -230,7 +242,8 @@ theorem coe_integralIdealsAwayConductorEquiv_symm_apply
 
 variable {O}
 
-/-- Over `ℤ`, an ideal `I` of the order coprime to the conductor `𝔣` satisfies `I + 𝔣 = O`. -/
+/-- Over $`\mathbb{Z}`, an ideal {lean}`I` of the order coprime to the conductor $`\mathfrak{f}`
+satisfies $`I + \mathfrak{f} = O`. -/
 private theorem restrictScalars_coeIdeal_sup_conductor {I : Ideal O.toRingOfIntegers}
     (hI : I ⊔ O.conductor.comap (O.toRingOfIntegers.val : O.toRingOfIntegers →+* 𝓞 K) = ⊤) :
     (((I.map O.toRingOfIntegersEquiv : Ideal O.toSubalgebra) :
@@ -260,7 +273,7 @@ private theorem restrictScalars_coeIdeal_sup_conductor {I : Ideal O.toRingOfInte
       (mem_coeIdeal_map_toRingOfIntegersEquiv.mpr ⟨_, I.mul_mem_left a' hu, rfl⟩) ?_
     exact (FractionalIdeal.mem_coeIdeal (𝓞 K)⁰).mpr ⟨_, O.conductor.mul_mem_left _ hc, rfl⟩
 
-/-- **Ideals coprime to the conductor are invertible.** A nonzero ideal of an order coprime to
+/-- *Ideals coprime to the conductor are invertible.* A nonzero ideal of an order coprime to
 its conductor is an invertible fractional ideal of the order. -/
 theorem isUnit_coeIdeal_of_mem_integralIdealsAwayConductor {I : Ideal O.toRingOfIntegers}
     (hI : I ∈ O.integralIdealsAwayConductor) :
@@ -308,8 +321,8 @@ def integralIdealsAwayConductorToInvertible :
   map_one' := Units.ext <| by simp [Ideal.map_top]
   map_mul' I J := Units.ext <| by simp [Ideal.map_mul, FractionalIdeal.coeIdeal_mul]
 
-/-- The invertible fractional ideal attached to `I` is `I` itself, as a fractional ideal of the
-order. -/
+/-- The invertible fractional ideal attached to {lean}`I` is {lean}`I` itself, as a fractional ideal
+of the order. -/
 @[simp]
 theorem coe_integralIdealsAwayConductorToInvertible_apply (I : O.integralIdealsAwayConductor) :
     (O.integralIdealsAwayConductorToInvertible I :
@@ -340,8 +353,8 @@ private theorem comap_conductor_ne_bot :
   refine (Submodule.ne_bot_iff _).mpr ⟨⟨x, O.conductor_le_toRingOfIntegers hx⟩, hx, ?_⟩
   exact fun h => hx0 (congrArg Subtype.val h)
 
-/-- **Every Picard class has a representative coprime to the conductor.** Every class in the
-wide Picard group `Pic O` is the class of a nonzero ideal of `O` coprime to its conductor. -/
+/-- *Every Picard class has a representative coprime to the conductor.* Every class in the wide
+Picard group {lean}`Pic O` is the class of a nonzero ideal of {lean}`O` coprime to its conductor. -/
 theorem mkPic_comp_integralIdealsAwayConductorToInvertible_surjective :
     Function.Surjective (O.mkPic.comp O.integralIdealsAwayConductorToInvertible) := by
   intro c

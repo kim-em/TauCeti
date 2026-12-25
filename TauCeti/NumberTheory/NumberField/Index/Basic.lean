@@ -11,14 +11,18 @@ public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.NumberTheory.NumberField.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of an integral primitive element
 
-An integral primitive element `θ` of a number field `K` generates a full-rank subring
-`ℤ[θ]` of the ring of integers `𝓞 K`. Its *index* is the finite cardinality
+An integral primitive element $`\theta` of a number field $`K` generates a full-rank subring
+$`\mathbb{Z}[\theta]` of the ring of integers $`\mathcal{O} K`. Its _index_ is the finite
+cardinality
 
-`[𝓞 K : ℤ[θ]] = #(𝓞 K / ℤ[θ])`.
+$`[\mathcal{O} K : \mathbb{Z}[\theta]] = \#(\mathcal{O} K / \mathbb{Z}[\theta])`.
 
 This file defines integral primitive elements and their index, shows that every number field
 has one, proves that the defining quotient is finite (and hence that the index is positive), and
@@ -26,36 +30,42 @@ establishes the exact invariances under translating the generator by an integer 
 
 ## Main definitions
 
-* `TauCeti.NumberField.IntegralPrimitiveElement K`: integral elements generating `K` over `ℚ`.
-* `TauCeti.NumberField.IntegralPrimitiveElement.index`: the index of `ℤ[θ]` in `𝓞 K`.
-* `TauCeti.NumberField.IntegralPrimitiveElement.ofAdjoinEqTop`: an element generating `𝓞 K` as a
-  `ℤ`-algebra, as an integral primitive element.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement` $`K`: integral elements generating $`K`
+  over $`\mathbb{Q}`.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.index`: the index of $`\mathbb{Z}[\theta]`
+  in $`\mathcal{O} K`.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.ofAdjoinEqTop`: an element generating
+  $`\mathcal{O} K` as a $`\mathbb{Z}`-algebra, as an integral primitive element.
 
 ## Main results
 
-* `TauCeti.NumberField.IntegralPrimitiveElement.natDegree_minpoly`: the minimal polynomial of
-  `θ` over `ℤ` has degree `[K : ℚ]`.
-* `TauCeti.NumberField.IntegralPrimitiveElement.finrank_adjoin`: `ℤ[θ]` has full rank in `𝓞 K`.
-* `TauCeti.NumberField.IntegralPrimitiveElement.index_pos`: the index is positive.
-* `TauCeti.NumberField.IntegralPrimitiveElement.index_eq_one_iff`: the index is `1` exactly when
-  `ℤ[θ]` is all of `𝓞 K`.
-* `TauCeti.NumberField.IntegralPrimitiveElement.index_eq_one_of_finrank_eq_one`: in a number field
-  of degree one, in particular in `ℚ` (`IntegralPrimitiveElement.index_rat`), every index is `1`.
-* `TauCeti.NumberField.adjoin_rat_eq_top_of_adjoin_int_eq_top`: an element generating `𝓞 K` over
-  `ℤ` generates `K` over `ℚ`.
-* `TauCeti.NumberField.IntegralPrimitiveElement.index_addIntCast`: integer translation preserves
-  the index.
-* `TauCeti.NumberField.IntegralPrimitiveElement.index_neg`: negation preserves the index.
-* `TauCeti.NumberField.IntegralPrimitiveElement.mem_adjoin_iff`: the elements of `ℤ[θ]` are the
-  polynomial expressions in `θ`.
-* `TauCeti.NumberField.IntegralPrimitiveElement.mkQ_eq_zero_iff`: an element vanishes in
-  `𝓞 K / ℤ[θ]` exactly when it lies in `ℤ[θ]`.
-* `TauCeti.NumberField.IntegralPrimitiveElement.dvd_index_of_natCast_mul_mem_adjoin`: if some
-  `β ∉ ℤ[θ]` has `p β ∈ ℤ[θ]` for a prime `p`, then `p` divides the index.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.natDegree_minpoly`: the minimal polynomial
+  of $`\theta` over $`\mathbb{Z}` has degree $`[K : \mathbb{Q}]`.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.finrank_adjoin`: $`\mathbb{Z}[\theta]` has
+  full rank in $`\mathcal{O} K`.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.index_pos`: the index is positive.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.index_eq_one_iff`: the index is $`1`
+  exactly when $`\mathbb{Z}[\theta]` is all of $`\mathcal{O} K`.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.index_eq_one_of_finrank_eq_one`: in a
+  number field of degree one, in particular in $`\mathbb{Q}`
+  ({forward (full := TauCeti.NumberField.IntegralPrimitiveElement.index_rat)}`IntegralPrimitiveElement.index_rat`),
+  every index is $`1`.
+* {forward}`TauCeti.NumberField.adjoin_rat_eq_top_of_adjoin_int_eq_top`: an element generating
+  $`\mathcal{O} K` over $`\mathbb{Z}` generates $`K` over $`\mathbb{Q}`.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.index_addIntCast`: integer translation
+  preserves the index.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.index_neg`: negation preserves the index.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.mem_adjoin_iff`: the elements of
+  $`\mathbb{Z}[\theta]` are the polynomial expressions in $`\theta`.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.mkQ_eq_zero_iff`: an element vanishes in
+  $`\mathcal{O} K / \mathbb{Z}[\theta]` exactly when it lies in $`\mathbb{Z}[\theta]`.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.dvd_index_of_natCast_mul_mem_adjoin`: if
+  some $`\beta \notin \mathbb{Z}[\theta]` has $`p \beta \in \mathbb{Z}[\theta]` for a prime $`p`,
+  then $`p` divides the index.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §2.
 -/
 
 public section
@@ -66,13 +76,14 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- An integral primitive element of a number field `K`: an element of `𝓞 K` whose image in
-`K` generates `K` as a `ℚ`-algebra. -/
+/-- An integral primitive element of a number field {lean}`K`: an element of {lean}`𝓞 K` whose image
+in {lean}`K` generates {lean}`K` as a $`\mathbb{Q}`-algebra. -/
 @[expose]
 def IntegralPrimitiveElement (K : Type*) [Field K] [NumberField K] : Type _ :=
   {θ : 𝓞 K // Algebra.adjoin ℚ {(θ : K)} = ⊤}
 
-/-- An element whose order `ℤ[θ]` is all of `𝓞 K` generates `K` over `ℚ`. -/
+/-- An element whose order $`\mathbb{Z}[\theta]` is all of {lean}`𝓞 K` generates {lean}`K` over
+$`\mathbb{Q}`. -/
 theorem adjoin_rat_eq_top_of_adjoin_int_eq_top {θ : 𝓞 K}
     (h : Algebra.adjoin ℤ {θ} = (⊤ : Subalgebra ℤ (𝓞 K))) :
     Algebra.adjoin ℚ {(θ : K)} = ⊤ := by
@@ -85,7 +96,7 @@ instance : Coe (IntegralPrimitiveElement K) (𝓞 K) :=
   ⟨Subtype.val⟩
 
 /-- Every number field has an integral primitive element: an integer multiple of a primitive
-element is integral and still generates `K`. -/
+element is integral and still generates {lean}`K`. -/
 instance : Nonempty (IntegralPrimitiveElement K) := by
   obtain ⟨x, hx⟩ := Field.exists_primitive_element ℚ K
   obtain ⟨y, hy0, hy⟩ := exists_integral_multiples ℤ ℚ {x}
@@ -97,31 +108,32 @@ instance : Nonempty (IntegralPrimitiveElement K) := by
     IntermediateField.adjoin_simple_mul_algebraMap _ _ (Int.cast_ne_zero.mpr hy0), hx,
     IntermediateField.top_toSubalgebra]
 
-/-- The `ℤ`-subalgebra of `𝓞 K` generated by an integral primitive element. -/
+/-- The $`\mathbb{Z}`-subalgebra of {lean}`𝓞 K` generated by an integral primitive element. -/
 def adjoin (θ : IntegralPrimitiveElement K) : Subalgebra ℤ (𝓞 K) :=
   Algebra.adjoin ℤ {θ.val}
 
-/-- The generated order is the `ℤ`-subalgebra generated by the underlying ring integer. -/
+/-- The generated order is the $`\mathbb{Z}`-subalgebra generated by the underlying ring integer. -/
 theorem adjoin_def (θ : IntegralPrimitiveElement K) :
     θ.adjoin = Algebra.adjoin ℤ {θ.val} :=
   (rfl)
 
-/-- The elements of `ℤ[θ]` are the polynomial expressions in `θ`. -/
+/-- The elements of $`\mathbb{Z}[\theta]` are the polynomial expressions in {lean}`θ`. -/
 theorem mem_adjoin_iff (θ : IntegralPrimitiveElement K) (x : 𝓞 K) :
     x ∈ θ.adjoin ↔ ∃ G : Polynomial ℤ, Polynomial.aeval θ.val G = x := by
   rw [adjoin_def, Algebra.adjoin_singleton_eq_range_aeval, AlgHom.mem_range]
 
-/-- Every polynomial expression in `θ` lies in `ℤ[θ]`. -/
+/-- Every polynomial expression in {lean}`θ` lies in $`\mathbb{Z}[\theta]`. -/
 @[simp]
 theorem aeval_mem_adjoin (θ : IntegralPrimitiveElement K) (G : Polynomial ℤ) :
     Polynomial.aeval θ.val G ∈ θ.adjoin :=
   (θ.mem_adjoin_iff _).mpr ⟨G, rfl⟩
 
-/-- The additive quotient of `𝓞 K` by the order `ℤ[θ]`. -/
+/-- The additive quotient of {lean}`𝓞 K` by the order $`\mathbb{Z}[\theta]`. -/
 abbrev Quotient (θ : IntegralPrimitiveElement K) :=
   𝓞 K ⧸ θ.adjoin.toSubmodule
 
-/-- The index `[𝓞 K : ℤ[θ]]`, defined as the cardinality of the additive quotient. -/
+/-- The index $`[\mathcal{O} K : \mathbb{Z}[\theta]]`, defined as the cardinality of the additive
+quotient. -/
 noncomputable def index (θ : IntegralPrimitiveElement K) : ℕ :=
   θ.adjoin.toSubmodule.cardQuot
 
@@ -130,21 +142,22 @@ theorem index_def (θ : IntegralPrimitiveElement K) :
     θ.index = Nat.card (𝓞 K ⧸ θ.adjoin.toSubmodule) :=
   Submodule.cardQuot_apply θ.adjoin.toSubmodule
 
-/-- An element vanishes in the quotient `𝓞 K / ℤ[θ]` exactly when it lies in the order `ℤ[θ]`. -/
+/-- An element vanishes in the quotient $`\mathcal{O} K / \mathbb{Z}[\theta]` exactly when it lies
+in the order $`\mathbb{Z}[\theta]`. -/
 -- Not a `simp` lemma: `simp` already proves it from `Submodule.mkQ_apply`,
 -- `Submodule.Quotient.mk_eq_zero` and `Subalgebra.mem_toSubmodule`, so `simpNF` rejects the tag.
 theorem mkQ_eq_zero_iff (θ : IntegralPrimitiveElement K) (b : 𝓞 K) :
     (θ.adjoin.toSubmodule.mkQ b : θ.Quotient) = 0 ↔ b ∈ θ.adjoin := by
   rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero, Subalgebra.mem_toSubmodule]
 
-/-- A multiple `n • b` vanishes in the quotient `𝓞 K / ℤ[θ]` exactly when `n * b` lies in the
-order `ℤ[θ]`. -/
+/-- A multiple $`n \cdot b` vanishes in the quotient $`\mathcal{O} K / \mathbb{Z}[\theta]` exactly
+when $`n \cdot b` lies in the order $`\mathbb{Z}[\theta]`. -/
 theorem nsmul_mkQ_eq_zero_iff (θ : IntegralPrimitiveElement K) (n : ℕ) (b : 𝓞 K) :
     (n • θ.adjoin.toSubmodule.mkQ b : θ.Quotient) = 0 ↔ (n : 𝓞 K) * b ∈ θ.adjoin := by
   rw [← map_nsmul, mkQ_eq_zero_iff, nsmul_eq_mul]
 
-/-- For a prime `p`, if some `β ∈ 𝓞 K` outside `ℤ[θ]` has `p β ∈ ℤ[θ]`, then `p` divides the index
-of `ℤ[θ]`. -/
+/-- For a prime {lean}`p`, if some $`\beta \in \mathcal{O} K` outside $`\mathbb{Z}[\theta]` has
+$`p \beta \in \mathbb{Z}[\theta]`, then {lean}`p` divides the index of $`\mathbb{Z}[\theta]`. -/
 theorem dvd_index_of_natCast_mul_mem_adjoin (θ : IntegralPrimitiveElement K) {p : ℕ}
     [Fact p.Prime] {β : 𝓞 K} (hβ : β ∉ θ.adjoin) (hpβ : (p : 𝓞 K) * β ∈ θ.adjoin) :
     p ∣ θ.index := by
@@ -157,7 +170,8 @@ theorem dvd_index_of_natCast_mul_mem_adjoin (θ : IntegralPrimitiveElement K) {p
   rw [index_def, ← addOrderOf_eq_prime hpq hq0]
   exact addOrderOf_dvd_natCard _
 
-/-- The minimal polynomial over `ℤ` of an integral primitive element has degree `[K : ℚ]`. -/
+/-- The minimal polynomial over $`\mathbb{Z}` of an integral primitive element has degree
+$`[K : \mathbb{Q}]`. -/
 theorem natDegree_minpoly (θ : IntegralPrimitiveElement K) :
     (minpoly ℤ θ.val).natDegree = Module.finrank ℚ K := by
   have hθ : IntermediateField.adjoin ℚ {(θ.val : K)} = ⊤ := by
@@ -167,14 +181,15 @@ theorem natDegree_minpoly (θ : IntegralPrimitiveElement K) :
     ← _root_.NumberField.RingOfIntegers.minpoly_rat_coe]
   exact (Field.primitive_element_iff_minpoly_natDegree_eq ℚ (θ.val : K)).mp hθ
 
-/-- The order `ℤ[θ]` generated by an integral primitive element has full rank in `𝓞 K`. -/
+/-- The order $`\mathbb{Z}[\theta]` generated by an integral primitive element has full rank in
+{lean}`𝓞 K`. -/
 theorem finrank_adjoin (θ : IntegralPrimitiveElement K) :
     Module.finrank ℤ θ.adjoin = Module.finrank ℤ (𝓞 K) := by
   rw [adjoin_def, (Algebra.adjoin.powerBasis' θ.val.isIntegral).finrank,
     Algebra.adjoin.powerBasis'_dim, natDegree_minpoly,
     _root_.NumberField.RingOfIntegers.rank]
 
-/-- The quotient `𝓞 K / ℤ[θ]` is finite. -/
+/-- The quotient $`\mathcal{O} K / \mathbb{Z}[\theta]` is finite. -/
 instance finite_quotient (θ : IntegralPrimitiveElement K) : Finite θ.Quotient :=
   Submodule.finiteQuotientOfFreeOfRankEq θ.adjoin.toSubmodule θ.finrank_adjoin
 
@@ -183,13 +198,14 @@ theorem index_pos (θ : IntegralPrimitiveElement K) : 0 < θ.index := by
   rw [index, Submodule.cardQuot_apply]
   exact Nat.card_pos
 
-/-- The index of an integral primitive element `θ` is `1` exactly when the order `ℤ[θ]` is all of
-`𝓞 K`. -/
+/-- The index of an integral primitive element {lean}`θ` is $`1` exactly when the order
+$`\mathbb{Z}[\theta]` is all of {lean}`𝓞 K`. -/
 @[simp]
 theorem index_eq_one_iff (θ : IntegralPrimitiveElement K) : θ.index = 1 ↔ θ.adjoin = ⊤ := by
   rw [index, Submodule.cardQuot_eq_one_iff, Algebra.toSubmodule_eq_top]
 
-/-- An element generating `𝓞 K` as a `ℤ`-algebra, as an integral primitive element. -/
+/-- An element generating {lean}`𝓞 K` as a $`\mathbb{Z}`-algebra, as an integral primitive element.
+-/
 def ofAdjoinEqTop {θ : 𝓞 K} (h : Algebra.adjoin ℤ {θ} = (⊤ : Subalgebra ℤ (𝓞 K))) :
     IntegralPrimitiveElement K :=
   ⟨θ, adjoin_rat_eq_top_of_adjoin_int_eq_top h⟩
@@ -199,19 +215,20 @@ theorem coe_ofAdjoinEqTop {θ : 𝓞 K} (h : Algebra.adjoin ℤ {θ} = (⊤ : Su
     (ofAdjoinEqTop h : 𝓞 K) = θ :=
   (rfl)
 
-/-- The order generated by `ofAdjoinEqTop h` is all of `𝓞 K`, by construction. -/
+/-- The order generated by {lean}`ofAdjoinEqTop h` is all of {lean}`𝓞 K`, by construction. -/
 @[simp]
 theorem adjoin_ofAdjoinEqTop {θ : 𝓞 K} (h : Algebra.adjoin ℤ {θ} = (⊤ : Subalgebra ℤ (𝓞 K))) :
     (ofAdjoinEqTop h).adjoin = ⊤ :=
   h
 
-/-- An element generating `𝓞 K` as a `ℤ`-algebra has index `1`. -/
+/-- An element generating {lean}`𝓞 K` as a $`\mathbb{Z}`-algebra has index $`1`. -/
 @[simp]
 theorem index_ofAdjoinEqTop {θ : 𝓞 K} (h : Algebra.adjoin ℤ {θ} = (⊤ : Subalgebra ℤ (𝓞 K))) :
     (ofAdjoinEqTop h).index = 1 :=
   (index_eq_one_iff _).mpr (adjoin_ofAdjoinEqTop h)
 
-/-- In a number field of degree one over `ℚ`, every integral primitive element has index `1`. -/
+/-- In a number field of degree one over $`\mathbb{Q}`, every integral primitive element has index
+$`1`. -/
 theorem index_eq_one_of_finrank_eq_one (h : Module.finrank ℚ K = 1)
     (θ : IntegralPrimitiveElement K) : θ.index = 1 := by
   have hbij : Function.Bijective (algebraMap ℤ (𝓞 K)) :=
@@ -221,7 +238,7 @@ theorem index_eq_one_of_finrank_eq_one (h : Module.finrank ℚ K = 1)
   obtain ⟨n, rfl⟩ := hbij.2 x
   exact Subalgebra.algebraMap_mem _ n
 
-/-- Every integral primitive element of `ℚ` has index `1`. -/
+/-- Every integral primitive element of $`\mathbb{Q}` has index $`1`. -/
 @[simp]
 theorem index_rat (θ : IntegralPrimitiveElement ℚ) : θ.index = 1 :=
   index_eq_one_of_finrank_eq_one (Module.finrank_self ℚ) θ
@@ -258,7 +275,7 @@ theorem coe_addIntCast (θ : IntegralPrimitiveElement K) (n : ℤ) :
     (θ.addIntCast n : 𝓞 K) = θ.val + algebraMap ℤ (𝓞 K) n :=
   (rfl)
 
-/-- Integer translation does not change the generated `ℤ`-subalgebra. -/
+/-- Integer translation does not change the generated $`\mathbb{Z}`-subalgebra. -/
 @[simp]
 theorem adjoin_addIntCast (θ : IntegralPrimitiveElement K) (n : ℤ) :
     (θ.addIntCast n).adjoin = θ.adjoin := by
@@ -303,7 +320,7 @@ theorem coe_neg (θ : IntegralPrimitiveElement K) :
     ((-θ : IntegralPrimitiveElement K) : 𝓞 K) = -θ.val :=
   (rfl)
 
-/-- Negation does not change the generated `ℤ`-subalgebra. -/
+/-- Negation does not change the generated $`\mathbb{Z}`-subalgebra. -/
 @[simp]
 theorem adjoin_neg (θ : IntegralPrimitiveElement K) : (-θ).adjoin = θ.adjoin := by
   simp only [adjoin_def, coe_neg]

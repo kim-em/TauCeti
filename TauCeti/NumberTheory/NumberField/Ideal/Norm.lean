@@ -10,21 +10,25 @@ public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import Mathlib.Analysis.Complex.Norm
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.RingTheory.Ideal.Norm.RelNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute norms of number-field ideals
 
 In a Galois number field, the product of the complex absolute values of the conjugates of
 an algebraic integer is the absolute norm of its principal ideal. This combines
-`Algebra.norm_eq_prod_automorphisms` with `Ideal.absNorm_span_singleton`.
+{name}`Algebra.norm_eq_prod_automorphisms` with {name}`Ideal.absNorm_span_singleton`.
 
-In degree at most two, a nonzero absolute ideal norm below `2 ^ [K : ℚ]` forces the ideal to
-contain `2` or `3`.
+In degree at most two, a nonzero absolute ideal norm below $`2^{[K : \mathbb{Q}]}` forces the ideal
+to contain $`2` or $`3`.
 
-For an extension `F / K` of number fields, extending an ideal `v` of `𝓞 K` to `𝓞 F` raises its
-absolute norm to the power `[F : K]` (`Ideal.absNorm_algebraMap_ringOfIntegers`), so `𝓞 F ⧸ v 𝓞 F`
-has `N(v) ^ [F : K]` elements (`Ideal.natCard_quotient_algebraMap_ringOfIntegers`). For a prime `v`
-that stays prime in `F`, this is the size of the residue field of `v 𝓞 F`.
+For an extension $`F / K` of number fields, extending an ideal $`v` of $`\mathcal{O} K` to
+$`\mathcal{O} F` raises its absolute norm to the power $`[F : K]`
+({forward}`Ideal.absNorm_algebraMap_ringOfIntegers`), so $`\mathcal{O} F / v \mathcal{O} F` has
+$`N(v)^{[F : K]}` elements ({forward}`Ideal.natCard_quotient_algebraMap_ringOfIntegers`). For a
+prime $`v` that stays prime in $`F`, this is the size of the residue field of $`v \mathcal{O} F`.
 -/
 
 public section
@@ -52,8 +56,8 @@ end RingHom
 
 namespace Ideal
 
-/-- In a number field of degree at most two, an ideal containing neither `2` nor `3` has
-absolute norm zero or at least `2 ^ [K : ℚ]`. -/
+/-- In a number field of degree at most two, an ideal containing neither $`2` nor $`3` has
+absolute norm zero or at least $`2^{[K : \mathbb{Q}]}`. -/
 theorem absNorm_eq_zero_or_pow_finrank_le_of_finrank_le_two {K : Type*} [Field K] [NumberField K]
     (I : Ideal (𝓞 K)) (hK : Module.finrank ℚ K ≤ 2) (h₂ : (2 : 𝓞 K) ∉ I) (h₃ : (3 : 𝓞 K) ∉ I) :
     I.absNorm = 0 ∨ 2 ^ Module.finrank ℚ K ≤ I.absNorm := by
@@ -71,14 +75,14 @@ theorem absNorm_eq_zero_or_pow_finrank_le_of_finrank_le_two {K : Type*} [Field K
 
 variable {K F : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Algebra K F]
 
-/-- Extending an ideal `v` of `𝓞 K` to an extension `F` of number fields raises its absolute norm
-to the power `[F : K]`. -/
+/-- Extending an ideal {lean}`v` of {lean}`𝓞 K` to an extension {lean}`F` of number fields raises
+its absolute norm to the power $`[F : K]`. -/
 theorem absNorm_algebraMap_ringOfIntegers (v : Ideal (𝓞 K)) :
     absNorm (v.map (algebraMap (𝓞 K) (𝓞 F))) = absNorm v ^ Module.finrank K F := by
   rw [absNorm_algebraMap, IsFractionRing.finrank_eq (𝓞 K) K (𝓞 F) F]
 
-/-- For an ideal `v` of `𝓞 K` and an extension `F` of number fields, `𝓞 F ⧸ v 𝓞 F` has
-`N(v) ^ [F : K]` elements. -/
+/-- For an ideal {lean}`v` of {lean}`𝓞 K` and an extension {lean}`F` of number fields,
+$`\mathcal{O} F / v \mathcal{O} F` has $`N(v)^{[F : K]}` elements. -/
 theorem natCard_quotient_algebraMap_ringOfIntegers (v : Ideal (𝓞 K)) :
     Nat.card (𝓞 F ⧸ v.map (algebraMap (𝓞 K) (𝓞 F))) = absNorm v ^ Module.finrank K F := by
   rw [← absNorm_eq_natCard, absNorm_algebraMap_ringOfIntegers]

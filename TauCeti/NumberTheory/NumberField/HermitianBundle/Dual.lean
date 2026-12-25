@@ -9,44 +9,56 @@ public import TauCeti.LinearAlgebra.Dual.BaseChange
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Basic
 
 import TauCeti.LinearAlgebra.SesquilinearForm.Separating
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual of a hermitian vector bundle
 
-Let `Ē = (E, (h_σ)_σ)` be a hermitian vector bundle over `Spec O_K`. Its dual is
-`Ē^∨ = (Hom_{O_K}(E, O_K), (h^∨_σ)_σ)`, where `h^∨_σ` is the dual hermitian form on the complex
-fibre of `E^∨` at `σ`.
+Let $`\bar{E} = (E, (h_{\sigma})_{\sigma})` be a hermitian vector bundle over
+$`\operatorname{Spec} O_K`. Its dual is
+$`\bar{E}^{\vee} = (\operatorname{Hom}_{O_K}(E, O_K), (h^{\vee}_{\sigma})_{\sigma})`, where
+$`h^{\vee}_{\sigma}` is the dual hermitian form on the complex fibre of $`E^{\vee}` at $`\sigma`.
 
-For a finitely generated projective `𝓞 K`-module `E`, the complex fibre
-`Codomain σ ⊗[𝓞 K] E^∨` of the dual is identified with the complex dual of the fibre
-`Codomain σ ⊗[𝓞 K] E` by `c ⊗ f ↦ (d ⊗ x ↦ c d σ(f x))`
-(`TauCeti.Module.Dual.baseChangeEvaluationEquiv`). The form `h_σ` is nondegenerate on the
-finite-dimensional fibre, so every complex linear functional `φ` on the fibre is `h_σ(u_φ, ·)` for
-a unique vector `u_φ` (the Riesz vector, `TauCeti.HermitianMetric.dualVector`). The dual form is
-`h^∨_σ(a, b) = h_σ(u_b, u_a)`, so that the Riesz correspondence is antiunitary. Complex
-conjugation `c ⊗ x ↦ conj c ⊗ x` from the fibre at `σ` to the fibre at `conj σ`
-(`TauCeti.HermitianMetric.fiberConj`) carries the Riesz vector of `1 ⊗ f` at `σ` to that at
-`conj σ`, which gives the conjugation condition of the dual metric. The dual norm of `a` is the
-norm of `u_a`; on a line this gives `‖f‖_σ ‖s‖_σ = |σ(f s)|`
-(`TauCeti.HermitianMetric.norm_dual_one_tmul_mul_norm`).
+For a finitely generated projective $`\mathcal{O} K`-module $`E`, the complex fibre
+$`\operatorname{Codomain}(\sigma) \otimes_{\mathcal{O} K} E^{\vee}` of the dual is identified with
+the complex dual of the fibre $`\operatorname{Codomain}(\sigma) \otimes_{\mathcal{O} K} E` by
+$`c \otimes f \mapsto (d \otimes x \mapsto c d \sigma(f x))`
+({name}`TauCeti.Module.Dual.baseChangeEvaluationEquiv`). The form $`h_{\sigma}` is nondegenerate on
+the finite-dimensional fibre, so every complex linear functional $`\varphi` on the fibre is
+$`h_{\sigma}(u_{\varphi}, \cdot)` for a unique vector $`u_{\varphi}` (the Riesz vector,
+{forward}`TauCeti.HermitianMetric.dualVector`). The dual form is
+$`h^{\vee}_{\sigma}(a, b) = h_{\sigma}(u_b, u_a)`, so that the Riesz correspondence is antiunitary.
+Complex conjugation $`c \otimes x \mapsto \operatorname{conj}(c) \otimes x` from the fibre at
+$`\sigma` to the fibre at $`\operatorname{conj}(\sigma)` ({name}`TauCeti.HermitianMetric.fiberConj`)
+carries the Riesz vector of $`1 \otimes f` at $`\sigma` to that at $`\operatorname{conj}(\sigma)`,
+which gives the conjugation condition of the dual metric. The dual norm of $`a` is the norm of
+$`u_a`; on a line this gives $`\|f\|_{\sigma} \|s\|_{\sigma} = |\sigma(f s)|`
+({forward}`TauCeti.HermitianMetric.norm_dual_one_tmul_mul_norm`).
 
 ## Main definitions
 
-* `TauCeti.HermitianMetric.dualPairing σ`: the scalar-extended evaluation
-  `TauCeti.Module.Dual.baseChangeEvaluation`, viewed as a complex linear map from the fibre of
-  `E^∨` at `σ` to the complex dual of the fibre of `E` at `σ`.
-* `TauCeti.HermitianMetric.dualPairingEquiv σ`: `dualPairing σ` as a complex linear equivalence,
-  for finitely generated projective `E`.
-* `TauCeti.HermitianMetric.dualVector`: the Riesz vector `u_a` of an element `a` of the fibre of
-  `E^∨`, characterized by `h_σ(u_a, w) = a(w)` (`TauCeti.HermitianMetric.form_dualVector`).
-* `TauCeti.HermitianMetric.dual`: the dual hermitian metric on `Module.Dual (𝓞 K) E`.
-* `TauCeti.HermitianMetric.isometryEquivDualDual`: the isometry `Ē ≅ Ē^∨∨` given by evaluation.
-* `TauCeti.HermitianMetric.isometryEquivDualTrivial`: the isometry `Ō_K^∨ ≅ Ō_K`, `f ↦ f 1`.
-* `TauCeti.HermitianBundle.dual`: the dual hermitian vector bundle.
+* {forward}`TauCeti.HermitianMetric.dualPairing` σ: the scalar-extended evaluation
+  {name}`TauCeti.Module.Dual.baseChangeEvaluation`, viewed as a complex linear map from the fibre of
+  $`E^{\vee}` at $`\sigma` to the complex dual of the fibre of $`E` at $`\sigma`.
+* {forward}`TauCeti.HermitianMetric.dualPairingEquiv` σ:
+  {forward}`TauCeti.HermitianMetric.dualPairing` σ as a complex linear equivalence, for finitely
+  generated projective $`E`.
+* {forward}`TauCeti.HermitianMetric.dualVector`: the Riesz vector $`u_a` of an element $`a` of the
+  fibre of $`E^{\vee}`, characterized by $`h_{\sigma}(u_a, w) = a(w)`
+  ({forward}`TauCeti.HermitianMetric.form_dualVector`).
+* {forward}`TauCeti.HermitianMetric.dual`: the dual hermitian metric on
+  $`E^{\vee} = \operatorname{Hom}_{\mathcal{O} K}(E, \mathcal{O} K)`.
+* {forward}`TauCeti.HermitianMetric.isometryEquivDualDual`: the isometry
+  $`\bar{E} \cong \bar{E}^{\vee\vee}` given by evaluation.
+* {forward}`TauCeti.HermitianMetric.isometryEquivDualTrivial`: the isometry
+  $`\bar{O}_K^{\vee} \cong \bar{O}_K`, $`f \mapsto f 1`.
+* {forward}`TauCeti.HermitianBundle.dual`: the dual hermitian vector bundle.
 
 ## References
 
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795, Appendice A.2–A.3.
 -/
 
@@ -65,11 +77,12 @@ variable {K : Type*} [Field K] {E : Type*} [AddCommGroup E] [Module (𝓞 K) E] 
 /-! ### The fibre of the dual module -/
 
 variable (E) in
-/-- The scalar-extended evaluation `TauCeti.Module.Dual.baseChangeEvaluation` from the complex
-fibre `Codomain σ ⊗[𝓞 K] E^∨` of the dual module to the complex dual of the fibre
-`Codomain σ ⊗[𝓞 K] E`, viewed as a complex linear map through `Codomain.equiv σ`:
-`c ⊗ f ↦ (d ⊗ x ↦ c d σ(f x))` (`TauCeti.HermitianMetric.dualPairing_tmul_tmul`). For finitely
-generated projective `E` it is an equivalence (`TauCeti.HermitianMetric.dualPairingEquiv`). -/
+/-- The scalar-extended evaluation {name}`TauCeti.Module.Dual.baseChangeEvaluation` from the complex
+fibre $`\operatorname{Codomain}(\sigma) \otimes_{\mathcal{O} K} E^{\vee}` of the dual module to the
+complex dual of the fibre {lean}`Codomain σ ⊗[𝓞 K] E`, viewed as a complex linear map through
+{lean}`Codomain.equiv σ`: $`c \otimes f \mapsto (d \otimes x \mapsto c d \sigma(f x))`
+({forward}`TauCeti.HermitianMetric.dualPairing_tmul_tmul`). For finitely generated projective
+{lean}`E` it is an equivalence ({forward}`TauCeti.HermitianMetric.dualPairingEquiv`). -/
 def dualPairing :
     Codomain σ ⊗[𝓞 K] Module.Dual (𝓞 K) E →ₗ[ℂ] Module.Dual ℂ (Codomain σ ⊗[𝓞 K] E) :=
   LinearMap.compRight ℂ (Codomain.equiv σ).toLinearMap ∘ₗ
@@ -89,9 +102,9 @@ theorem dualPairing_tmul_tmul (c d : Codomain σ) (f : Module.Dual (𝓞 K) E) (
   rw [dualPairing_apply, TauCeti.Module.Dual.baseChangeEvaluation_tmul, map_mul, map_mul,
     Codomain.equiv_algebraMap_ringOfIntegers, mul_assoc]
 
-/-- For finitely generated projective `E`, `dualPairing` identifies the complex fibre of `E^∨`
-with the complex dual of the fibre of `E`; it is
-`TauCeti.Module.Dual.baseChangeEvaluationEquiv` followed by `Codomain.equiv σ`. -/
+/-- For finitely generated projective {lean}`E`, {name}`dualPairing` identifies the complex fibre of
+$`E^{\vee}` with the complex dual of the fibre of {lean}`E`; it is
+{name}`TauCeti.Module.Dual.baseChangeEvaluationEquiv` followed by {lean}`Codomain.equiv σ`. -/
 def dualPairingEquiv [Module.Finite (𝓞 K) E] [Module.Projective (𝓞 K) E] :
     Codomain σ ⊗[𝓞 K] Module.Dual (𝓞 K) E ≃ₗ[ℂ] Module.Dual ℂ (Codomain σ ⊗[𝓞 K] E) :=
   LinearEquiv.ofBijective (dualPairing E σ) <| by
@@ -116,8 +129,9 @@ theorem dualPairingEquiv_apply [Module.Finite (𝓞 K) E] [Module.Projective (�
     (a : Codomain σ ⊗[𝓞 K] Module.Dual (𝓞 K) E) : dualPairingEquiv σ a = dualPairing E σ a :=
   (rfl)
 
-/-- Pairing the element `1 ⊗ eval x` of the fibre of the double dual with an element `b` of the
-fibre of the dual is pairing `b` with `1 ⊗ x`. -/
+/-- Pairing the element {lean}`(1 : Codomain σ) ⊗ₜ[𝓞 K] Module.Dual.eval (𝓞 K) E x` of the fibre of
+the double dual with an element {lean}`b` of the fibre of the dual is pairing {lean}`b` with
+$`1 \otimes x`. -/
 theorem dualPairing_one_tmul_eval (x : E) (b : Codomain σ ⊗[𝓞 K] Module.Dual (𝓞 K) E) :
     dualPairing (Module.Dual (𝓞 K) E) σ (1 ⊗ₜ Module.Dual.eval (𝓞 K) E x) b =
       dualPairing E σ b (1 ⊗ₜ x) := by
@@ -127,8 +141,9 @@ theorem dualPairing_one_tmul_eval (x : E) (b : Codomain σ ⊗[𝓞 K] Module.Du
     rw [dualPairing_tmul_tmul, dualPairing_tmul_tmul, Module.Dual.eval_apply]
     simp only [map_one, one_mul]
 
-/-- Pairing `1 ⊗ f` with the conjugate `TauCeti.HermitianMetric.fiberConj` of `w` at the conjugate
-embedding is the complex conjugate of pairing `1 ⊗ f` with `w` at `σ`. -/
+/-- Pairing $`1 \otimes f` with the conjugate {name}`TauCeti.HermitianMetric.fiberConj` of {lean}`w`
+at the conjugate embedding is the complex conjugate of pairing $`1 \otimes f` with {lean}`w` at
+{lean}`σ`. -/
 private theorem dualPairing_fiberConj (f : Module.Dual (𝓞 K) E) (w : Codomain σ ⊗[𝓞 K] E) :
     dualPairing E (conjugate σ) (1 ⊗ₜ f) (fiberConj E σ w) =
       conj (dualPairing E σ (1 ⊗ₜ f) w) := by
@@ -143,18 +158,18 @@ variable (h : HermitianMetric K E)
 
 /-! ### Riesz vectors -/
 
-/-- On a finite-dimensional complex fibre, the positive definite form `h_σ` identifies the fibre
-conjugate-linearly with its complex dual, `u ↦ h_σ(u, ·)`. -/
+/-- On a finite-dimensional complex fibre, the positive definite form $`h_{\sigma}` identifies the
+fibre conjugate-linearly with its complex dual, $`u \mapsto h_{\sigma}(u, \cdot)`. -/
 theorem form_bijective [Module.Finite (𝓞 K) E] : Function.Bijective (h.form σ) := by
   have : Module.Finite ℂ (Codomain σ ⊗[𝓞 K] E) := Module.Finite.trans (Codomain σ) _
   exact LinearMap.bijective_of_apply_self_ne_zero fun _ hu h0 ↦ hu (h.form_self_eq_zero_iff.1 h0)
 
 variable [Module.Finite (𝓞 K) E]
 
-/-- The **Riesz vector** `u_a` of an element `a` of the complex fibre of `E^∨` at `σ`: the unique
-vector of the fibre of `E` with `h_σ(u_a, w) = a(w)` for every `w`
-(`TauCeti.HermitianMetric.form_dualVector`, `TauCeti.HermitianMetric.dualVector_eq_iff`). It is
-conjugate-linear in `a`. -/
+/-- The *Riesz vector* $`u_a` of an element $`a` of the complex fibre of $`E^{\vee}` at {lean}`σ`:
+the unique vector of the fibre of {lean}`E` with $`h_{\sigma}(u_a, w) = a(w)` for every $`w`
+({forward}`TauCeti.HermitianMetric.form_dualVector`,
+{forward}`TauCeti.HermitianMetric.dualVector_eq_iff`). It is conjugate-linear in $`a`. -/
 def dualVector :
     Codomain σ ⊗[𝓞 K] Module.Dual (𝓞 K) E →ₗ⋆[ℂ] Codomain σ ⊗[𝓞 K] E :=
   (LinearEquiv.ofBijective (h.form σ) (h.form_bijective σ)).symm.toLinearMap.comp
@@ -180,8 +195,8 @@ theorem dualVector_injective [Module.Projective (𝓞 K) E] :
   (LinearEquiv.ofBijective (h.form σ) (h.form_bijective σ)).symm.injective.comp
     (dualPairingEquiv σ).injective
 
-/-- Conjugation of fibres carries the Riesz vector of `1 ⊗ f` at `σ` to the Riesz vector of
-`1 ⊗ f` at the conjugate embedding. -/
+/-- Conjugation of fibres carries the Riesz vector of $`1 \otimes f` at {lean}`σ` to the Riesz
+vector of $`1 \otimes f` at the conjugate embedding. -/
 private theorem dualVector_conjugate (f : Module.Dual (𝓞 K) E) :
     h.dualVector (conjugate σ) (1 ⊗ₜ f) = fiberConj E σ (h.dualVector σ (1 ⊗ₜ f)) := by
   rw [dualVector_eq_iff]
@@ -196,9 +211,10 @@ private theorem dualVector_conjugate (f : Module.Dual (𝓞 K) E) :
 
 variable [Module.Projective (𝓞 K) E]
 
-/-- The **dual hermitian metric** on `E^∨ = Module.Dual (𝓞 K) E` of a hermitian metric on a
-finitely generated projective `𝓞 K`-module: `h^∨_σ(a, b) = h_σ(u_b, u_a)` for the Riesz vectors
-`u_a, u_b` (`TauCeti.HermitianMetric.dual_form_apply`), so that `a ↦ u_a` is antiunitary. -/
+/-- The *dual hermitian metric* on $`E^{\vee}` = {lean}`Module.Dual (𝓞 K) E` of a hermitian metric
+on a finitely generated projective {lean}`𝓞 K`-module:
+$`h^{\vee}_{\sigma}(a, b) = h_{\sigma}(u_b, u_a)` for the Riesz vectors $`u_a, u_b`
+({forward}`TauCeti.HermitianMetric.dual_form_apply`), so that $`a \mapsto u_a` is antiunitary. -/
 def dual : HermitianMetric K (Module.Dual (𝓞 K) E) where
   form σ := LinearMap.mk₂'ₛₗ (starRingEnd ℂ) (RingHom.id ℂ)
     (fun a b ↦ h.form σ (h.dualVector σ b) (h.dualVector σ a))
@@ -221,14 +237,15 @@ theorem dual_form_apply (a b : Codomain σ ⊗[𝓞 K] Module.Dual (𝓞 K) E) :
     h.dual.form σ a b = h.form σ (h.dualVector σ b) (h.dualVector σ a) :=
   (rfl)
 
-/-- The Riesz vector, for `h`, of the element of the fibre of `E^∨` corresponding to the
-functional `h_σ(u, ·)` is `u`. -/
+/-- The Riesz vector, for {lean}`h`, of the element of the fibre of $`E^{\vee}` corresponding to the
+functional $`h_{\sigma}(u, \cdot)` is {lean}`u`. -/
 theorem dualVector_symm_form (u : Codomain σ ⊗[𝓞 K] E) :
     h.dualVector σ ((dualPairingEquiv σ).symm (h.form σ u)) = u := by
   rw [dualVector_eq_iff, ← dualPairingEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- The Riesz vector, for the dual metric, of `1 ⊗ eval x` is the element of the fibre of `E^∨`
-corresponding to the functional `h_σ(1 ⊗ x, ·)`. -/
+/-- The Riesz vector, for the dual metric, of
+{lean}`(1 : Codomain σ) ⊗ₜ[𝓞 K] Module.Dual.eval (𝓞 K) E x` is the element of the fibre of
+$`E^{\vee}` corresponding to the functional $`h_{\sigma}(1 \otimes x, \cdot)`. -/
 theorem dualVector_dual_one_tmul_eval (x : E) :
     h.dual.dualVector σ (1 ⊗ₜ Module.Dual.eval (𝓞 K) E x) =
       (dualPairingEquiv σ).symm (h.form σ (1 ⊗ₜ x)) := by
@@ -237,13 +254,14 @@ theorem dualVector_dual_one_tmul_eval (x : E) :
   ext b
   rw [dual_form_apply, ha, form_dualVector, dualPairing_one_tmul_eval]
 
-/-- The dual norm of `a` is the norm of its Riesz vector. -/
+/-- The dual norm of {lean}`a` is the norm of its Riesz vector. -/
 theorem norm_dual_eq_norm_dualVector (a : Codomain σ ⊗[𝓞 K] Module.Dual (𝓞 K) E) :
     h.dual.norm σ a = h.norm σ (h.dualVector σ a) := by
   rw [norm_def, norm_def, dual_form_apply]
 
-/-- **The dual norm on a line**: if `E` has generic rank one, then `‖f‖_σ ‖s‖_σ = |σ(f s)|` for
-every section `s` and functional `f`. -/
+/-- *The dual norm on a line*: if {lean}`E` has generic rank one, then
+$`\|f\|_{\sigma} \|s\|_{\sigma} = |\sigma(f s)|` for every section {lean}`s` and functional
+{lean}`f`. -/
 theorem norm_dual_one_tmul_mul_norm [NumberField K] (hE : Module.finrank K (K ⊗[𝓞 K] E) = 1)
     (s : E) (f : Module.Dual (𝓞 K) E) :
     h.dual.norm σ (1 ⊗ₜ f) * h.norm σ (1 ⊗ₜ s) = ‖σ (f s)‖ := by
@@ -258,8 +276,8 @@ theorem norm_dual_one_tmul_mul_norm [NumberField K] (hE : Module.finrank K (K �
     Complex.norm_real, Real.norm_of_nonneg (sq_nonneg _)]
   ring
 
-/-- **`Ē ≅ Ē^∨∨` isometrically**: evaluation `E ≃ E^∨∨` is an isometry from a hermitian metric to
-its double dual. -/
+/-- *$`\bar{E} \cong \bar{E}^{\vee\vee}` isometrically*: evaluation $`E \simeq E^{\vee\vee}` is an
+isometry from a hermitian metric to its double dual. -/
 def isometryEquivDualDual : IsometryEquiv h h.dual.dual where
   toLinearEquiv := Module.evalEquiv (𝓞 K) E
   form_tmul σ x y := by
@@ -277,7 +295,8 @@ section NumberField
 
 variable [NumberField K]
 
-/-- The Riesz vector of `1 ⊗ f` for the trivial line is `conj (σ (f 1)) ⊗ 1`. -/
+/-- The Riesz vector of $`1 \otimes f` for the trivial line is
+$`\operatorname{conj}(\sigma(f(1))) \otimes 1`. -/
 theorem trivial_dualVector_one_tmul (f : Module.Dual (𝓞 K) (𝓞 K)) :
     (trivial K).dualVector σ (1 ⊗ₜ f) = (Codomain.equiv σ).symm (conj (σ (f 1))) ⊗ₜ 1 := by
   rw [dualVector_eq_iff]
@@ -291,8 +310,8 @@ theorem trivial_dualVector_one_tmul (f : Module.Dual (𝓞 K) (𝓞 K)) :
     ring
 
 variable (K) in
-/-- **The dual of `Ō_K` is `Ō_K`**: `f ↦ f 1` is an isometry from the dual of the trivial
-hermitian line to the trivial line. -/
+/-- *The dual of $`\bar{O}_K` is $`\bar{O}_K`*: $`f \mapsto f 1` is an isometry from the dual of the
+trivial hermitian line to the trivial line. -/
 def isometryEquivDualTrivial : IsometryEquiv (trivial K).dual (trivial K) where
   toLinearEquiv := LinearMap.ringLmapEquivSelf (𝓞 K) (𝓞 K) (𝓞 K)
   form_tmul σ f g := by
@@ -315,7 +334,8 @@ universe u v
 
 variable {K : Type u} [Field K]
 
-/-- The **dual hermitian vector bundle** `Ē^∨ = (Hom_{O_K}(E, O_K), h^∨)`. -/
+/-- The *dual hermitian vector bundle*
+$`\bar{E}^{\vee} = (\operatorname{Hom}_{O_K}(E, O_K), h^{\vee})`. -/
 @[expose] def dual (Ē : HermitianBundle.{u, v} K) : HermitianBundle.{u, max u v} K where
   carrier := Module.Dual (𝓞 K) Ē
   metric := Ē.metric.dual

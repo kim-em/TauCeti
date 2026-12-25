@@ -12,48 +12,56 @@ import TauCeti.NumberTheory.NumberField.Ideal.Norm
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Transport
 import TauCeti.NumberTheory.RamificationInertia.NumberField
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Special inert primes of an extension of number fields
 
-Let `F / K` be an extension of number fields. A prime `v` of `𝓞 K` is *special inert* in `F`
-(`Ideal.IsSpecialInert`) when its absolute norm is an odd rational prime `p`, the prime `p` is
-unramified in `F`, and the extended ideal `v 𝓞 F` is again prime. For a CM extension `F / F⁺`
-these are the special inert places of Liu–Tian–Xiao–Zhang–Zhu: the places of `F⁺` inert in `F`,
-over an odd prime `p` unramified in `F`, with completion `F⁺_v ≅ ℚ_p`. Arithmetic level raising
-for unitary Shimura varieties takes place at such a place, where the unitary group is
-unramified and its local integral models are smooth or strictly semistable.
+Let $`F / K` be an extension of number fields. A prime $`v` of $`\mathcal{O} K` is _special inert_
+in $`F` ({forward}`Ideal.IsSpecialInert`) when its absolute norm is an odd rational prime $`p`, the
+prime $`p` is unramified in $`F`, and the extended ideal $`v \mathcal{O} F` is again prime. For a CM
+extension $`F / F^+` these are the special inert places of Liu–Tian–Xiao–Zhang–Zhu: the places of
+$`F^+` inert in $`F`, over an odd prime $`p` unramified in $`F`, with completion
+$`F^+_v \cong \mathbb{Q}_p`. Arithmetic level raising for unitary Shimura varieties takes place at
+such a place, where the unitary group is unramified and its local integral models are smooth or
+strictly semistable.
 
-The definition asks only that the absolute norm of `v` be prime; this already forces `v` to be a
-nonzero maximal ideal (`Ideal.IsSpecialInert.ne_bot`, `Ideal.IsSpecialInert.isMaximal`) lying over
-`p` (`Ideal.IsSpecialInert.liesOver`) with residue degree one over `ℤ`. The local invariants of a
-special inert prime are then those of an unramified local extension: `v` is unramified of residue
-degree one over `p`, so `F⁺_v ≅ ℚ_p`, and the prime `w = v 𝓞 F` above it is unramified over `v`
-with residue degree `[F : K]`. For a CM extension this is residue degree two, so `F_w` is the
-unramified quadratic extension of `ℚ_p`, with residue field of `p²` elements
-(`Ideal.natCard_quotient_algebraMap_ringOfIntegers`).
+The definition asks only that the absolute norm of $`v` be prime; this already forces $`v` to be a
+nonzero maximal ideal ({forward}`Ideal.IsSpecialInert.ne_bot`,
+{forward}`Ideal.IsSpecialInert.isMaximal`) lying over $`p`
+({forward}`Ideal.IsSpecialInert.liesOver`) with residue degree one over $`\mathbb{Z}`. The local
+invariants of a special inert prime are then those of an unramified local extension: $`v` is
+unramified of residue degree one over $`p`, so $`F^+_v \cong \mathbb{Q}_p`, and the prime
+$`w = v \mathcal{O} F` above it is unramified over $`v` with residue degree $`[F : K]`. For a CM
+extension this is residue degree two, so $`F_w` is the unramified quadratic extension of
+$`\mathbb{Q}_p`, with residue field of $`p^2` elements
+({name}`Ideal.natCard_quotient_algebraMap_ringOfIntegers`).
 
-Conversely `v` stays prime in `F` as soon as some prime above it has full residue degree
-`[F : K]` (`Ideal.map_algebraMap_eq_of_inertiaDeg_eq_finrank`), which gives the introduction rule
-`Ideal.IsSpecialInert.of_inertiaDeg_eq_finrank`. The predicate is transported along
-compatible isomorphisms of the base and the extension (`Ideal.isSpecialInert_map_ringEquiv_iff`),
-for instance along an isomorphism of CM fields, which respects complex conjugation and hence
-maps maximal real subfields to each other.
+Conversely $`v` stays prime in $`F` as soon as some prime above it has full residue degree
+$`[F : K]` ({name}`Ideal.map_algebraMap_eq_of_inertiaDeg_eq_finrank`), which gives the introduction
+rule {forward}`Ideal.IsSpecialInert.of_inertiaDeg_eq_finrank`. The predicate is transported along
+compatible isomorphisms of the base and the extension
+({forward}`Ideal.isSpecialInert_map_ringEquiv_iff`), for instance along an isomorphism of CM fields,
+which respects complex conjugation and hence maps maximal real subfields to each other.
 
 ## Main definitions
 
-* `Ideal.IsSpecialInert v F`: the prime `v` of `𝓞 K` is special inert in `F`.
+* {forward}`Ideal.IsSpecialInert` $`v` $`F`: the prime $`v` of $`\mathcal{O} K` is special inert in
+  $`F`.
 
 ## Main results
 
-* `Ideal.IsSpecialInert.inertiaDeg_int_eq_one`,
-  `Ideal.IsSpecialInert.ramificationIdx_int_eq_one`: a special inert prime has residue degree one
-  and is unramified over `ℤ`.
-* `Ideal.IsSpecialInert.inertiaDeg_map`, `Ideal.IsSpecialInert.ramificationIdx_map`: the prime
-  `v 𝓞 F` has residue degree `[F : K]` and ramification index one over `v`.
-* `Ideal.IsSpecialInert.of_inertiaDeg_eq_finrank`: special inertness from a prime above `v` of
-  full residue degree.
-* `Ideal.isSpecialInert_map_ringEquiv_iff`: transport along compatible isomorphisms.
+* {forward}`Ideal.IsSpecialInert.inertiaDeg_int_eq_one`,
+  {forward}`Ideal.IsSpecialInert.ramificationIdx_int_eq_one`: a special inert prime has residue
+  degree one and is unramified over $`\mathbb{Z}`.
+* {forward}`Ideal.IsSpecialInert.inertiaDeg_map`,
+  {forward}`Ideal.IsSpecialInert.ramificationIdx_map`: the prime $`v \mathcal{O} F` has residue
+  degree $`[F : K]` and ramification index one over $`v`.
+* {forward}`Ideal.IsSpecialInert.of_inertiaDeg_eq_finrank`: special inertness from a prime above
+  $`v` of full residue degree.
+* {forward}`Ideal.isSpecialInert_map_ringEquiv_iff`: transport along compatible isomorphisms.
 
 ## References
 
@@ -69,22 +77,23 @@ namespace Ideal
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- A prime `v` of a number field `K` is *special inert* in an extension `F` of `K` if its
-absolute norm is an odd rational prime `p`, the prime `p` is unramified in `F`, and `v` stays
-prime in `𝓞 F`. Prime absolute norm makes `v` a nonzero prime of residue degree one over `p`
-(`Ideal.IsSpecialInert.isMaximal`, `Ideal.IsSpecialInert.inertiaDeg_int_eq_one`).
+/-- A prime {lean}`v` of a number field {lean}`K` is _special inert_ in an extension {lean}`F` of
+{lean}`K` if its absolute norm is an odd rational prime $`p`, the prime $`p` is unramified in
+{lean}`F`, and {lean}`v` stays prime in {lean}`𝓞 F`. Prime absolute norm makes {lean}`v` a nonzero
+prime of residue degree one over $`p` ({forward}`Ideal.IsSpecialInert.isMaximal`,
+{forward}`Ideal.IsSpecialInert.inertiaDeg_int_eq_one`).
 
-For a CM field `F` over its maximal real subfield `F⁺ = K` these are the special inert places of
-Liu–Tian–Xiao–Zhang–Zhu, Definition 3.3.4: places of `F⁺` inert in `F`, over an odd prime `p`
-unramified in `F`, with `F⁺_v ≅ ℚ_p`. -/
+For a CM field {lean}`F` over its maximal real subfield $`F^+ = K` these are the special inert
+places of Liu–Tian–Xiao–Zhang–Zhu, Definition 3.3.4: places of $`F^+` inert in {lean}`F`, over an
+odd prime $`p` unramified in {lean}`F`, with $`F^+_v \cong \mathbb{Q}_p`. -/
 structure IsSpecialInert (v : Ideal (𝓞 K)) (F : Type*) [Field F] [Algebra K F] : Prop where
-  /-- The absolute norm of `v` is a rational prime `p`. -/
+  /-- The absolute norm of {lean}`v` is a rational prime $`p`. -/
   prime_absNorm : (absNorm v).Prime
-  /-- The rational prime `p` below `v` is odd. -/
+  /-- The rational prime $`p` below {lean}`v` is odd. -/
   absNorm_ne_two : absNorm v ≠ 2
-  /-- The rational prime `p` below `v` is unramified in `F`. -/
+  /-- The rational prime $`p` below {lean}`v` is unramified in {lean}`F`. -/
   isUnramifiedIn : Algebra.IsUnramifiedIn (𝓞 F) (span {(absNorm v : ℤ)})
-  /-- The prime `v` stays prime in `F`. -/
+  /-- The prime {lean}`v` stays prime in {lean}`F`. -/
   isPrime_map : (v.map (algebraMap (𝓞 K) (𝓞 F))).IsPrime
 
 namespace IsSpecialInert
@@ -107,11 +116,12 @@ theorem odd_absNorm (h : v.IsSpecialInert F) : Odd (absNorm v) :=
 theorem liesOver (h : v.IsSpecialInert F) : v.LiesOver (span {(absNorm v : ℤ)}) :=
   liesOver_span_absNorm_of_prime h.prime_absNorm
 
-/-- A special inert prime has residue degree one over `ℤ`: its residue field is `𝔽_p`. -/
+/-- A special inert prime has residue degree one over $`\mathbb{Z}`: its residue field is
+$`\mathbb{F}_p`. -/
 theorem inertiaDeg_int_eq_one (h : v.IsSpecialInert F) : v.inertiaDeg ℤ = 1 :=
   inertiaDeg_int_eq_one_of_prime_absNorm h.prime_absNorm
 
-/-- The prime `v 𝓞 F` above a special inert prime `v` lies over `v`. -/
+/-- The prime $`v \mathcal{O} F` above a special inert prime {lean}`v` lies over {lean}`v`. -/
 theorem liesOver_map (h : v.IsSpecialInert F) :
     (v.map (algebraMap (𝓞 K) (𝓞 F))).LiesOver v :=
   have := h.isMaximal
@@ -119,7 +129,8 @@ theorem liesOver_map (h : v.IsSpecialInert F) :
 
 variable [NumberField F]
 
-/-- The prime `v 𝓞 F` above a special inert prime `v` is unramified over `ℤ`. -/
+/-- The prime $`v \mathcal{O} F` above a special inert prime {lean}`v` is unramified over
+$`\mathbb{Z}`. -/
 theorem ramificationIdx_int_map (h : v.IsSpecialInert F) :
     (v.map (algebraMap (𝓞 K) (𝓞 F))).ramificationIdx ℤ = 1 := by
   have := h.isPrime_map
@@ -128,14 +139,15 @@ theorem ramificationIdx_int_map (h : v.IsSpecialInert F) :
   exact h.isUnramifiedIn.ramificationIdx_eq_one
     (LiesOver.trans (v.map (algebraMap (𝓞 K) (𝓞 F))) v _)
 
-/-- A special inert prime is unramified over `ℤ`. -/
+/-- A special inert prime is unramified over $`\mathbb{Z}`. -/
 theorem ramificationIdx_int_eq_one (h : v.IsSpecialInert F) : v.ramificationIdx ℤ = 1 := by
   have := h.liesOver_map
   exact Nat.eq_one_of_mul_eq_one_right
     ((ramificationIdx_tower v (v.map (algebraMap (𝓞 K) (𝓞 F)))).symm.trans
       h.ramificationIdx_int_map)
 
-/-- The prime `v 𝓞 F` above a special inert prime `v` is unramified over `v`. -/
+/-- The prime $`v \mathcal{O} F` above a special inert prime {lean}`v` is unramified over {lean}`v`.
+-/
 theorem ramificationIdx_map (h : v.IsSpecialInert F) :
     (v.map (algebraMap (𝓞 K) (𝓞 F))).ramificationIdx (𝓞 K) = 1 := by
   have := h.liesOver_map
@@ -143,24 +155,25 @@ theorem ramificationIdx_map (h : v.IsSpecialInert F) :
     ((ramificationIdx_tower v (v.map (algebraMap (𝓞 K) (𝓞 F)))).symm.trans
       h.ramificationIdx_int_map)
 
-/-- The prime `v 𝓞 F` above a special inert prime `v` has residue degree `[F : K]` over `v`; see
-`Ideal.inertiaDeg_map_of_isPrime_map`. -/
+/-- The prime $`v \mathcal{O} F` above a special inert prime {lean}`v` has residue degree $`[F : K]`
+over {lean}`v`; see {name}`Ideal.inertiaDeg_map_of_isPrime_map`. -/
 theorem inertiaDeg_map (h : v.IsSpecialInert F) :
     (v.map (algebraMap (𝓞 K) (𝓞 F))).inertiaDeg (𝓞 K) = finrank K F := by
   have := h.isMaximal
   have := h.isPrime_map
   exact inertiaDeg_map_of_isPrime_map v
 
-/-- The prime `v 𝓞 F` above a special inert prime `v` has residue degree `[F : K]` over `ℤ`. -/
+/-- The prime $`v \mathcal{O} F` above a special inert prime {lean}`v` has residue degree $`[F : K]`
+over $`\mathbb{Z}`. -/
 theorem inertiaDeg_int_map (h : v.IsSpecialInert F) :
     (v.map (algebraMap (𝓞 K) (𝓞 F))).inertiaDeg ℤ = finrank K F := by
   have := h.liesOver_map
   rw [inertiaDeg_tower v (v.map (algebraMap (𝓞 K) (𝓞 F))), h.inertiaDeg_int_eq_one, one_mul,
     h.inertiaDeg_map]
 
-/-- **Special inertness from residue degrees.** A prime `v` of odd prime absolute norm `p`, with
-`p` unramified in `F`, is special inert in `F` as soon as some prime of `𝓞 F` above `v` has
-residue degree `[F : K]` over `v`. -/
+/-- *Special inertness from residue degrees.* A prime {lean}`v` of odd prime absolute norm $`p`,
+with $`p` unramified in {lean}`F`, is special inert in {lean}`F` as soon as some prime of
+{lean}`𝓞 F` above {lean}`v` has residue degree $`[F : K]` over {lean}`v`. -/
 theorem of_inertiaDeg_eq_finrank (hp : (absNorm v).Prime) (h₂ : absNorm v ≠ 2)
     (hunr : Algebra.IsUnramifiedIn (𝓞 F) (span {(absNorm v : ℤ)})) (P : Ideal (𝓞 F)) [P.IsPrime]
     [P.LiesOver v] (hP : P.inertiaDeg (𝓞 K) = finrank K F) : v.IsSpecialInert F := by
@@ -172,8 +185,8 @@ end IsSpecialInert
 variable {F : Type*} [Field F] [NumberField F] [Algebra K F]
   {K' F' : Type*} [Field K'] [NumberField K'] [Field F'] [NumberField F'] [Algebra K' F']
 
-/-- Special inertness is transported along an isomorphism `τ : K ≃ K'` of base fields and a
-compatible isomorphism `σ : F ≃ F'` of extensions. -/
+/-- Special inertness is transported along an isomorphism $`\tau : K \simeq K'` of base fields and a
+compatible isomorphism $`\sigma : F \simeq F'` of extensions. -/
 theorem IsSpecialInert.map_ringEquiv {v : Ideal (𝓞 K)} (h : v.IsSpecialInert F) (τ : K ≃+* K')
     (σ : F ≃+* F') (hστ : ∀ x, σ (algebraMap K F x) = algebraMap K' F' (τ x)) :
     (v.map (RingOfIntegers.mapRingEquiv τ : 𝓞 K →+* 𝓞 K')).IsSpecialInert F' := by
@@ -192,8 +205,8 @@ theorem IsSpecialInert.map_ringEquiv {v : Ideal (𝓞 K)} (h : v.IsSpecialInert 
     have := h.isPrime_map
     exact map_isPrime_of_equiv _
 
-/-- Special inertness is invariant under an isomorphism `τ : K ≃ K'` of base fields together with
-a compatible isomorphism `σ : F ≃ F'` of extensions. -/
+/-- Special inertness is invariant under an isomorphism $`\tau : K \simeq K'` of base fields
+together with a compatible isomorphism $`\sigma : F \simeq F'` of extensions. -/
 theorem isSpecialInert_map_ringEquiv_iff {v : Ideal (𝓞 K)} (τ : K ≃+* K') (σ : F ≃+* F')
     (hστ : ∀ x, σ (algebraMap K F x) = algebraMap K' F' (τ x)) :
     (v.map (RingOfIntegers.mapRingEquiv τ : 𝓞 K →+* 𝓞 K')).IsSpecialInert F' ↔

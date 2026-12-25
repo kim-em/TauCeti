@@ -12,54 +12,61 @@ public import TauCeti.LinearAlgebra.ExteriorPower.Invertible
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.BaseChange
 
 import TauCeti.LinearAlgebra.ExteriorPower.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers and determinants of hermitian vector bundles
 
-For a hermitian metric `h` on an `𝓞 K`-module `E`, the exterior power
-`⋀ⁿ E` carries the metric whose form at each complex embedding `σ` is the Gram form of `h_σ` on
-the complex fibre `(⋀ⁿ E)_σ = ⋀ⁿ_ℂ E_σ`, identified by
-`NumberField.ComplexEmbedding.Codomain.exteriorPowerEquiv`; the Gram form is
-`(innerₛₗ ℂ).sesqExteriorPower n`. On decomposable vectors it is the Gram determinant
+For a hermitian metric $`h` on an $`\mathcal{O} K`-module $`E`, the exterior power $`\bigwedge^n E`
+carries the metric whose form at each complex embedding $`\sigma` is the Gram form of $`h_{\sigma}`
+on the complex fibre $`(\bigwedge^n E)_{\sigma} = \bigwedge^n_{\mathbb{C}} E_{\sigma}`, identified
+by {name}`NumberField.ComplexEmbedding.Codomain.exteriorPowerEquiv`; the Gram form is
+{name}`LinearMap.sesqExteriorPower` of the complex inner product {name}`innerₛₗ` in degree $`n`.
+On decomposable vectors it is the Gram determinant
 
-  `(⋀ⁿ h)_σ(x₁ ∧ ⋯ ∧ xₙ, y₁ ∧ ⋯ ∧ yₙ) = det (h_σ(xᵢ, yⱼ))`,
+  $`(\bigwedge^n h)_{\sigma}(x_1 \land \cdots \land x_n, y_1 \land \cdots \land y_n) = \det(h_{\sigma}(x_i, y_j))`,
 
-and these values determine it. The top exterior power of a hermitian vector bundle `Ē` of rank `r`
-is the hermitian line `det Ē = Λʳ Ē`, the input for defining the Arakelov degree of a hermitian
-vector bundle of higher rank.
+and these values determine it. The top exterior power of a hermitian vector bundle {forward_lean}`Ē`
+of rank $`r` is the hermitian line $`\det \bar{E} = \Lambda^r \bar{E}`, the input for defining the
+Arakelov degree of a hermitian vector bundle of higher rank.
 
 ## Main definitions
 
-* `TauCeti.HermitianMetric.exteriorPower`: the metric on `⋀ⁿ E`.
-* `TauCeti.HermitianMetric.IsometryEquiv.exteriorPower`: the isometry `⋀ⁿ E ≅ ⋀ⁿ F` induced by an
-  isometry `E ≅ F`.
-* `TauCeti.HermitianBundle.exteriorPower`, `TauCeti.HermitianBundle.det`: the exterior powers
-  `Λⁿ Ē`, of rank `(rank Ē).choose n`, and the determinant `det Ē = Λ^{rank Ē} Ē`, a hermitian
-  line.
+* {forward}`TauCeti.HermitianMetric.exteriorPower`: the metric on $`\bigwedge^n E`.
+* {forward}`TauCeti.HermitianMetric.IsometryEquiv.exteriorPower`: the isometry
+  $`\bigwedge^n E \cong \bigwedge^n F` induced by an isometry $`E \cong F`.
+* {forward}`TauCeti.HermitianBundle.exteriorPower`, {forward}`TauCeti.HermitianBundle.det`: the
+  exterior powers $`\Lambda^n \bar{E}`, of rank $`\binom{\operatorname{rank} \bar{E}}{n}`, and the
+  determinant $`\det \bar{E} = \Lambda^{\operatorname{rank} \bar{E}} \bar{E}`, a hermitian line.
 
 ## Main results
 
-* `TauCeti.HermitianMetric.exteriorPower_form_tmul_ιMulti`: the Gram-determinant formula.
-* `TauCeti.HermitianMetric.ext_ιMulti`: metrics on `⋀ⁿ E` are determined by their values on
-  decomposable vectors.
-* `TauCeti.HermitianMetric.form_tmul_map_tmul_map_eq_mul_of_ιMulti`: a form pulled back to
-  `⋀ⁿ E` is a multiple of the form of a metric once it is so on decomposable vectors.
-* `TauCeti.HermitianMetric.exteriorPower_rescale`: `⋀ⁿ (Ē(c)) = (⋀ⁿ Ē)(n c)`.
-* `TauCeti.HermitianBundle.rank_det`: the determinant of a hermitian vector bundle is a line.
-* `TauCeti.HermitianBundle.instInvertibleDet`: the determinant of a hermitian vector bundle is an
-  invertible module.
-* `TauCeti.HermitianMetric.isometryEquivExteriorPowerBaseChange`: the canonical comparison
-  `exteriorPower.baseChangeEquiv` preserves the Gram metrics after scalar extension.
-* `TauCeti.HermitianBundle.isometryEquivDetBaseChange`: the top-degree exterior-power comparison and
-  `TauCeti.HermitianBundle.rank_baseChange` identify the determinant before and after base change.
-  The formula `TauCeti.HermitianBundle.isometryEquivDetBaseChange_tmul_ιMulti` computes this
-  isometry on pure wedges.
+* {forward}`TauCeti.HermitianMetric.exteriorPower_form_tmul_ιMulti`: the Gram-determinant formula.
+* {forward}`TauCeti.HermitianMetric.ext_ιMulti`: metrics on $`\bigwedge^n E` are determined by their
+  values on decomposable vectors.
+* {forward}`TauCeti.HermitianMetric.form_tmul_map_tmul_map_eq_mul_of_ιMulti`: a form pulled back to
+  $`\bigwedge^n E` is a multiple of the form of a metric once it is so on decomposable vectors.
+* {forward}`TauCeti.HermitianMetric.exteriorPower_rescale`:
+  $`\bigwedge^n (\bar{E}(c)) = (\bigwedge^n \bar{E})(n c)`.
+* {forward}`TauCeti.HermitianBundle.rank_det`: the determinant of a hermitian vector bundle is a
+  line.
+* {forward}`TauCeti.HermitianBundle.instInvertibleDet`: the determinant of a hermitian vector bundle
+  is an invertible module.
+* {forward}`TauCeti.HermitianMetric.isometryEquivExteriorPowerBaseChange`: the canonical comparison
+  {name}`exteriorPower.baseChangeEquiv` preserves the Gram metrics after scalar extension.
+* {forward}`TauCeti.HermitianBundle.isometryEquivDetBaseChange`: the top-degree exterior-power
+  comparison and {name}`TauCeti.HermitianBundle.rank_baseChange` identify the determinant before and
+  after base change. The formula
+  {forward}`TauCeti.HermitianBundle.isometryEquivDetBaseChange_tmul_ιMulti` computes this isometry
+  on pure wedges.
 
 ## References
 
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795, Appendice A.2–A.3.
-* P. Deligne, *Preuves des conjectures de Tate et de Shafarevitch*, Séminaire Bourbaki 616,
+* P. Deligne, _Preuves des conjectures de Tate et de Shafarevitch_, Séminaire Bourbaki 616,
   §2.1.
 -/
 
@@ -79,20 +86,22 @@ variable (h : HermitianMetric K E)
 
 section Gram
 
-/-- The complex fibre of `E` at `σ` as a normed group, with the norm of `h_σ`. -/
+/-- The complex fibre of {lean}`E` at {lean}`σ` as a normed group, with the norm of $`h_{\sigma}`.
+-/
 private abbrev fiberNormedAddCommGroup (σ : K →+* ℂ) : NormedAddCommGroup (Codomain σ ⊗[𝓞 K] E) :=
   (h.toCore σ).toNormedAddCommGroup
 
-/-- The complex fibre of `E` at `σ` as an inner product space, with the inner product `h_σ`. -/
+/-- The complex fibre of {lean}`E` at {lean}`σ` as an inner product space, with the inner product
+$`h_{\sigma}`. -/
 private abbrev fiberInnerProductSpace (σ : K →+* ℂ) :
     letI := h.fiberNormedAddCommGroup σ
     InnerProductSpace ℂ (Codomain σ ⊗[𝓞 K] E) :=
   .ofCore (h.toCore σ).toCore
 
-/-- The Gram form of `h_σ` on the `n`-th complex exterior power of the complex fibre of `E`.
-This definition and the lemmas below about it all install the same fibre instances
-`fiberNormedAddCommGroup` and `fiberInnerProductSpace`, so the Gram-form lemmas apply to it as
-stated. -/
+/-- The Gram form of $`h_{\sigma}` on the {lean}`n`-th complex exterior power of the complex fibre
+of {lean}`E`. This definition and the lemmas below about it all install the same fibre instances
+{name}`fiberNormedAddCommGroup` and {name}`fiberInnerProductSpace`, so the Gram-form lemmas apply to
+it as stated. -/
 private def fiberGram (σ : K →+* ℂ) (n : ℕ) :
     ⋀[ℂ]^n (Codomain σ ⊗[𝓞 K] E) →ₗ⋆[ℂ] ⋀[ℂ]^n (Codomain σ ⊗[𝓞 K] E) →ₗ[ℂ] ℂ :=
   letI := h.fiberNormedAddCommGroup σ
@@ -120,7 +129,8 @@ private theorem fiberGram_self_pos (σ : K →+* ℂ) {n : ℕ} {u : ⋀[ℂ]^n 
   letI := h.fiberInnerProductSpace σ
   exteriorPower.sesqExteriorPower_innerₛₗ_self_pos hu
 
-/-- The Gram form at `σ` on vectors `1 ⊗ (x₁ ∧ ⋯ ∧ xₙ)` of the complex fibre of `⋀ⁿ E`. -/
+/-- The Gram form at {lean}`σ` on vectors $`1 \otimes (x_1 \land \cdots \land x_n)` of the complex
+fibre of $`\bigwedge^n E`. -/
 private theorem fiberGram_exteriorPowerEquiv_tmul_ιMulti (σ : K →+* ℂ) {n : ℕ}
     (x y : Fin n → E) :
     h.fiberGram σ n (Codomain.exteriorPowerEquiv σ E n (1 ⊗ₜ exteriorPower.ιMulti (𝓞 K) n x))
@@ -128,7 +138,7 @@ private theorem fiberGram_exteriorPowerEquiv_tmul_ιMulti (σ : K →+* ℂ) {n 
       (Matrix.of fun i j ↦ h.form σ (1 ⊗ₜ x i) (1 ⊗ₜ y j)).det := by
   simp only [Codomain.exteriorPowerEquiv_tmul_ιMulti, map_one, one_smul, fiberGram_ιMulti_ιMulti]
 
-/-- The Gram forms at complex conjugate embeddings are complex conjugate on `⋀ⁿ E`. -/
+/-- The Gram forms at complex conjugate embeddings are complex conjugate on $`\bigwedge^n E`. -/
 private theorem fiberGram_conjugate (σ : K →+* ℂ) {n : ℕ} (x y : ⋀[𝓞 K]^n E) :
     h.fiberGram (conjugate σ) n (Codomain.exteriorPowerEquiv _ E n (1 ⊗ₜ x))
         (Codomain.exteriorPowerEquiv _ E n (1 ⊗ₜ y)) =
@@ -157,10 +167,11 @@ private theorem fiberGram_conjugate (σ : K →+* ℂ) {n : ℕ} (x y : ⋀[𝓞
 
 end Gram
 
-/-- The **exterior power** of a hermitian metric `h` on `E`: the metric on `⋀ⁿ E` whose form at
-`σ` is the Gram form of `h_σ` on the complex fibre `(⋀ⁿ E)_σ = ⋀ⁿ_ℂ E_σ`, determined by
-`(⋀ⁿ h)_σ(x₁ ∧ ⋯ ∧ xₙ, y₁ ∧ ⋯ ∧ yₙ) = det (h_σ(xᵢ, yⱼ))`
-(`TauCeti.HermitianMetric.exteriorPower_form_tmul_ιMulti`). -/
+/-- The *exterior power* of a hermitian metric {lean}`h` on {lean}`E`: the metric on
+$`\bigwedge^n E` whose form at $`\sigma` is the Gram form of $`h_{\sigma}` on the complex fibre
+$`(\bigwedge^n E)_{\sigma} = \bigwedge^n_{\mathbb{C}} E_{\sigma}`, determined by
+$`(\bigwedge^n h)_{\sigma}(x_1 \land \cdots \land x_n, y_1 \land \cdots \land y_n) = \det(h_{\sigma}(x_i, y_j))`
+({forward}`TauCeti.HermitianMetric.exteriorPower_form_tmul_ιMulti`). -/
 def exteriorPower (n : ℕ) : HermitianMetric K (⋀[𝓞 K]^n E) where
   form σ := (h.fiberGram σ n ∘ₛₗ (Codomain.exteriorPowerEquiv σ E n).toLinearMap).compl₂
     (Codomain.exteriorPowerEquiv σ E n).toLinearMap
@@ -169,8 +180,8 @@ def exteriorPower (n : ℕ) : HermitianMetric K (⋀[𝓞 K]^n E) where
     h.fiberGram_self_pos σ ((Codomain.exteriorPowerEquiv σ E n).map_ne_zero_iff.mpr hu)
   form_conjugate_tmul σ x y := h.fiberGram_conjugate σ x y
 
-/-- The form of `⋀ⁿ h` is the Gram form of `h_σ` read through `Codomain.exteriorPowerEquiv`;
-this unfolds the definition of `exteriorPower`. -/
+/-- The form of $`\bigwedge^n h` is the Gram form of $`h_{\sigma}` read through
+{name}`Codomain.exteriorPowerEquiv`; this unfolds the definition of {name}`exteriorPower`. -/
 private theorem exteriorPower_form_apply (σ : K →+* ℂ) {n : ℕ}
     (u v : Codomain σ ⊗[𝓞 K] ⋀[𝓞 K]^n E) :
     (h.exteriorPower n).form σ u v =
@@ -178,8 +189,9 @@ private theorem exteriorPower_form_apply (σ : K →+* ℂ) {n : ℕ}
         (Codomain.exteriorPowerEquiv σ E n v) :=
   (rfl)
 
-/-- **The Gram-determinant formula**:
-`(⋀ⁿ h)_σ(x₁ ∧ ⋯ ∧ xₙ, y₁ ∧ ⋯ ∧ yₙ) = det (h_σ(xᵢ, yⱼ))`. -/
+/-- *The Gram-determinant formula*:
+$`(\bigwedge^n h)_{\sigma}(x_1 \land \cdots \land x_n, y_1 \land \cdots \land y_n) = \det(h_{\sigma}(x_i, y_j))`.
+-/
 @[simp]
 theorem exteriorPower_form_tmul_ιMulti (σ : K →+* ℂ) {n : ℕ} (x y : Fin n → E) :
     (h.exteriorPower n).form σ (1 ⊗ₜ exteriorPower.ιMulti (𝓞 K) n x)
@@ -187,9 +199,10 @@ theorem exteriorPower_form_tmul_ιMulti (σ : K →+* ℂ) {n : ℕ} (x y : Fin 
       (Matrix.of fun i j ↦ h.form σ (1 ⊗ₜ x i) (1 ⊗ₜ y j)).det := by
   rw [exteriorPower_form_apply, fiberGram_exteriorPowerEquiv_tmul_ιMulti]
 
-/-- The Gram-determinant formula on the whole complex fibre: for vectors `uᵢ, vⱼ` of the complex
-fibre of `E` at `σ`, the form of `⋀ⁿ h` on the elements of the complex fibre of `⋀ⁿ E`
-corresponding to `u₁ ∧ ⋯ ∧ uₙ` and `v₁ ∧ ⋯ ∧ vₙ` is `det (h_σ(uᵢ, vⱼ))`. -/
+/-- The Gram-determinant formula on the whole complex fibre: for vectors $`u_i, v_j` of the complex
+fibre of {lean}`E` at {lean}`σ`, the form of $`\bigwedge^n h` on the elements of the complex fibre
+of $`\bigwedge^n E` corresponding to $`u_1 \land \cdots \land u_n` and $`v_1 \land \cdots \land v_n`
+is $`\det (h_{\sigma}(u_i, v_j))`. -/
 theorem exteriorPower_form_exteriorPowerEquiv_symm_ιMulti (σ : K →+* ℂ) {n : ℕ}
     (u v : Fin n → Codomain σ ⊗[𝓞 K] E) :
     (h.exteriorPower n).form σ
@@ -199,15 +212,17 @@ theorem exteriorPower_form_exteriorPowerEquiv_symm_ιMulti (σ : K →+* ℂ) {n
   rw [exteriorPower_form_apply, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply,
     fiberGram_ιMulti_ιMulti]
 
-/-- The squared norm of `1 ⊗ (x₁ ∧ ⋯ ∧ xₙ)` is the Gram determinant `det (h_σ(xᵢ, xⱼ))`. -/
+/-- The squared norm of $`1 \otimes (x_1 \land \cdots \land x_n)` is the Gram determinant
+$`\det (h_{\sigma}(x_i, x_j))`. -/
 theorem norm_exteriorPower_tmul_ιMulti_sq (σ : K →+* ℂ) {n : ℕ} (x : Fin n → E) :
     (h.exteriorPower n).norm σ (1 ⊗ₜ exteriorPower.ιMulti (𝓞 K) n x) ^ 2 =
       (Matrix.of fun i j ↦ h.form σ (1 ⊗ₜ x i) (1 ⊗ₜ x j)).det.re := by
   rw [norm_sq, exteriorPower_form_tmul_ιMulti]
 
-/-- Let `g` be a metric on `⋀ⁿ E` and `g'` a metric on `F`. If the form of `g'`, pulled back along
-linear maps `f, f' : ⋀ⁿ E → F` in its two arguments, is `c` times the form of `g` on
-decomposable vectors, then it is so on all of `⋀ⁿ E`. -/
+/-- Let {lean}`g` be a metric on $`\bigwedge^n E` and {lean}`g'` a metric on {lean}`F`. If the form
+of {lean}`g'`, pulled back along linear maps $`f, f' : \bigwedge^n E \to F` in its two arguments, is
+{lean}`c` times the form of {lean}`g` on decomposable vectors, then it is so on all of
+$`\bigwedge^n E`. -/
 theorem form_tmul_map_tmul_map_eq_mul_of_ιMulti {n : ℕ} {g : HermitianMetric K (⋀[𝓞 K]^n E)}
     {g' : HermitianMetric K F} (f f' : ⋀[𝓞 K]^n E →ₗ[𝓞 K] F) (σ : K →+* ℂ) (c : ℂ)
     (hf : ∀ a b : Fin n → E,
@@ -220,8 +235,9 @@ theorem form_tmul_map_tmul_map_eq_mul_of_ιMulti {n : ℕ} {g : HermitianMetric 
   exact form_tmul_map_tmul_map_eq_mul_of_span_eq_top f f' σ c
     (exteriorPower.ιMulti_span (𝓞 K) n E) hf x y
 
-/-- The forms of a metric on `⋀ⁿ E` and of a metric on `F`, pulled back along a linear map
-`f : ⋀ⁿ E → F`, agree on all of `⋀ⁿ E` once they agree on decomposable vectors. -/
+/-- The forms of a metric on $`\bigwedge^n E` and of a metric on {lean}`F`, pulled back along a
+linear map $`f : \bigwedge^n E \to F`, agree on all of $`\bigwedge^n E` once they agree on
+decomposable vectors. -/
 theorem form_tmul_map_eq_of_ιMulti {n : ℕ} {g : HermitianMetric K (⋀[𝓞 K]^n E)}
     {g' : HermitianMetric K F} (f : ⋀[𝓞 K]^n E →ₗ[𝓞 K] F) (σ : K →+* ℂ)
     (hf : ∀ a b : Fin n → E,
@@ -232,7 +248,8 @@ theorem form_tmul_map_eq_of_ιMulti {n : ℕ} {g : HermitianMetric K (⋀[𝓞 K
     g'.form σ (1 ⊗ₜ f x) (1 ⊗ₜ f y) = g.form σ (1 ⊗ₜ x) (1 ⊗ₜ y) := by
   simpa using form_tmul_map_tmul_map_eq_mul_of_ιMulti f f σ 1 (by simpa using hf) x y
 
-/-- Two hermitian metrics on `⋀ⁿ E` are equal when their forms agree on decomposable vectors. -/
+/-- Two hermitian metrics on $`\bigwedge^n E` are equal when their forms agree on decomposable
+vectors. -/
 theorem ext_ιMulti {n : ℕ} {g g' : HermitianMetric K (⋀[𝓞 K]^n E)}
     (hg : ∀ σ (a b : Fin n → E),
       g.form σ (1 ⊗ₜ exteriorPower.ιMulti (𝓞 K) n a) (1 ⊗ₜ exteriorPower.ιMulti (𝓞 K) n b) =
@@ -241,8 +258,8 @@ theorem ext_ιMulti {n : ℕ} {g g' : HermitianMetric K (⋀[𝓞 K]^n E)}
   ext_tmul _ fun σ x y ↦
     (form_tmul_map_eq_of_ιMulti LinearMap.id σ (fun a b ↦ (hg σ a b).symm) x y).symm
 
-/-- Rescaling the metric by `c` rescales its `n`-th exterior power by `n c`: the norm of a
-decomposable `n`-vector is multiplied by `e^{-n c}`. -/
+/-- Rescaling the metric by {lean}`c` rescales its {lean}`n`-th exterior power by {lean}`n * c`: the
+norm of a decomposable {lean}`n`-vector is multiplied by $`e^{-n c}`. -/
 theorem exteriorPower_rescale (c : ℝ) (n : ℕ) :
     (h.rescale c).exteriorPower n = (h.exteriorPower n).rescale (n * c) := by
   refine ext_ιMulti fun σ a b ↦ ?_
@@ -254,8 +271,8 @@ theorem exteriorPower_rescale (c : ℝ) (n : ℕ) :
     Matrix.det_smul, Fintype.card_fin, ← Complex.ofReal_pow, ← Real.exp_natCast_mul,
     show (n : ℝ) * (-2 * c) = -2 * (n * c) by ring]
 
-/-- The zeroth exterior power of any hermitian metric is the trivial line: `⋀⁰ E ≅ Ō_K` through
-`exteriorPower.zeroEquiv`. -/
+/-- The zeroth exterior power of any hermitian metric is the trivial line:
+$`\bigwedge^0 E \cong \bar{O}_K` through {name}`exteriorPower.zeroEquiv`. -/
 def isometryEquivExteriorPowerZero [NumberField K] :
     IsometryEquiv (h.exteriorPower 0) (trivial K) where
   toLinearEquiv := exteriorPower.zeroEquiv (𝓞 K) E
@@ -267,8 +284,8 @@ theorem isometryEquivExteriorPowerZero_apply [NumberField K] (x : ⋀[𝓞 K]^0 
     h.isometryEquivExteriorPowerZero x = exteriorPower.zeroEquiv (𝓞 K) E x :=
   (rfl)
 
-/-- The first exterior power of a hermitian metric is the metric itself: `⋀¹ E ≅ E` through
-`exteriorPower.oneEquiv`. -/
+/-- The first exterior power of a hermitian metric is the metric itself: $`\bigwedge^1 E \cong E`
+through {name}`exteriorPower.oneEquiv`. -/
 def isometryEquivExteriorPowerOne : IsometryEquiv (h.exteriorPower 1) h where
   toLinearEquiv := exteriorPower.oneEquiv (𝓞 K) E
   form_tmul σ := form_tmul_map_eq_of_ιMulti _ σ fun a b ↦ by
@@ -359,8 +376,8 @@ namespace IsometryEquiv
 
 variable {h} {h' : HermitianMetric K F}
 
-/-- The isometry `⋀ⁿ E ≅ ⋀ⁿ F` induced by an isometry `e : E ≅ F`, sending
-`x₁ ∧ ⋯ ∧ xₙ` to `e x₁ ∧ ⋯ ∧ e xₙ`. -/
+/-- The isometry $`\bigwedge^n E \cong \bigwedge^n F` induced by an isometry $`e : E \cong F`,
+sending $`x_1 \land \cdots \land x_n` to $`e x_1 \land \cdots \land e x_n`. -/
 def exteriorPower (e : IsometryEquiv h h') (n : ℕ) :
     IsometryEquiv (h.exteriorPower n) (h'.exteriorPower n) where
   toLinearEquiv := e.toLinearEquiv.exteriorPower n
@@ -390,8 +407,8 @@ universe u v
 
 variable {K : Type u} [Field K]
 
-/-- The **`n`-th exterior power** `Λⁿ Ē` of a hermitian vector bundle: the module `⋀ⁿ Ē` with the
-exterior power metric. -/
+/-- The *{lean}`n`-th exterior power* $`\Lambda^n \bar{E}` of a hermitian vector bundle: the module
+$`\bigwedge^n \bar{E}` with the exterior power metric. -/
 @[expose] def exteriorPower (Ē : HermitianBundle.{u, v} K) (n : ℕ) :
     HermitianBundle.{u, max u v} K where
   carrier := ⋀[𝓞 K]^n Ē
@@ -401,7 +418,7 @@ theorem exteriorPower_metric (Ē : HermitianBundle.{u, v} K) (n : ℕ) :
     (Ē.exteriorPower n).metric = Ē.metric.exteriorPower n :=
   (rfl)
 
-/-- The rank of `Λⁿ Ē` is `(rank Ē).choose n`. -/
+/-- The rank of $`\Lambda^n \bar{E}` is {lean}`(rank Ē).choose n`. -/
 @[simp]
 theorem rank_exteriorPower (Ē : HermitianBundle.{u, v} K) (n : ℕ) :
     (Ē.exteriorPower n).rank = Ē.rank.choose n := by
@@ -409,8 +426,8 @@ theorem rank_exteriorPower (Ē : HermitianBundle.{u, v} K) (n : ℕ) :
   exact ((TensorProduct.isBaseChange (𝓞 K) Ē K).exteriorPowerEquiv n).finrank_eq.trans
     (exteriorPower.finrank_eq (R := K) (M := K ⊗[𝓞 K] Ē) (n := n))
 
-/-- The **determinant** `det Ē = Λ^{rank Ē} Ē` of a hermitian vector bundle, a hermitian line
-(`TauCeti.HermitianBundle.rank_det`). -/
+/-- The *determinant* $`\det \bar{E} = \Lambda^{\operatorname{rank} \bar{E}} \bar{E}` of a hermitian
+vector bundle, a hermitian line ({forward}`TauCeti.HermitianBundle.rank_det`). -/
 @[expose] def det (Ē : HermitianBundle.{u, v} K) : HermitianBundle.{u, max u v} K :=
   Ē.exteriorPower Ē.rank
 
@@ -422,8 +439,8 @@ theorem det_def (Ē : HermitianBundle.{u, v} K) : Ē.det = Ē.exteriorPower Ē.r
 theorem rank_det (Ē : HermitianBundle.{u, v} K) : Ē.det.rank = 1 := by
   rw [det_def, rank_exteriorPower, Nat.choose_self]
 
-/-- **The determinant of a hermitian vector bundle is invertible**: the top exterior power of a
-finite projective module of constant rank over the domain `𝓞 K`. -/
+/-- *The determinant of a hermitian vector bundle is invertible*: the top exterior power of a
+finite projective module of constant rank over the domain {lean}`𝓞 K`. -/
 instance instInvertibleDet (E : HermitianBundle.{u, v} K) : Module.Invertible (𝓞 K) E.det :=
   exteriorPower.invertible_of_rankAtStalk_eq fun p ↦ by
     rw [Module.rankAtStalk_eq, p.asIdeal.finrank_fiber_eq_finrank, rank_def]

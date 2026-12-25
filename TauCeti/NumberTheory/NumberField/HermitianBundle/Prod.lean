@@ -8,30 +8,36 @@ module
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Basic
 
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal sums of hermitian vector bundles
 
-For hermitian metrics `h` on `E` and `h'` on `F` over the ring of integers `O_K` of a number
-field, the orthogonal sum metric on `E × F` has, at every complex embedding `σ`, the form
-`h_σ(u₁, v₁) + h'_σ(u₂, v₂)` on the complex fibre `(E × F)_σ = E_σ × F_σ`. This makes `E ⊕ F` a
-hermitian vector bundle, in which `E` and `F` are orthogonal and `‖(x, y)‖_σ² = ‖x‖_σ² + ‖y‖_σ²`.
-The Hodge line of a product of abelian varieties is computed from the orthogonal sum of their
-invariant differentials, and the Arakelov degree is additive along orthogonal sums.
+For hermitian metrics $`h` on $`E` and $`h'` on $`F` over the ring of integers $`O_K` of a number
+field, the orthogonal sum metric on $`E \times F` has, at every complex embedding $`\sigma`, the
+form $`h_{\sigma}(u_1, v_1) + h'_{\sigma}(u_2, v_2)` on the complex fibre
+$`(E \times F)_{\sigma} = E_{\sigma} \times F_{\sigma}`. This makes $`E \oplus F` a hermitian vector
+bundle, in which $`E` and $`F` are orthogonal and
+$`\|(x, y)\|_{\sigma}^2 = \|x\|_{\sigma}^2 + \|y\|_{\sigma}^2`. The Hodge line of a product of
+abelian varieties is computed from the orthogonal sum of their invariant differentials, and the
+Arakelov degree is additive along orthogonal sums.
 
 ## Main definitions
 
-* `TauCeti.HermitianMetric.prod`: the orthogonal sum metric on `E × F`.
-* `TauCeti.HermitianMetric.IsometryEquiv.prod`: the orthogonal sum of two isometries.
-* `TauCeti.HermitianMetric.IsometryEquiv.prodComm`: `E ⊕ F ≅ F ⊕ E`.
-* `TauCeti.HermitianBundle.prod`: the orthogonal sum `E ⊕ F` of hermitian vector bundles, of rank
-  `rank E + rank F` (`TauCeti.HermitianBundle.rank_prod`).
+* {forward}`TauCeti.HermitianMetric.prod`: the orthogonal sum metric on $`E \times F`.
+* {forward}`TauCeti.HermitianMetric.IsometryEquiv.prod`: the orthogonal sum of two isometries.
+* {forward}`TauCeti.HermitianMetric.IsometryEquiv.prodComm`: $`E \oplus F \cong F \oplus E`.
+* {forward}`TauCeti.HermitianBundle.prod`: the orthogonal sum $`E \oplus F` of hermitian vector
+  bundles, of rank $`\operatorname{rank} E + \operatorname{rank} F`
+  ({forward}`TauCeti.HermitianBundle.rank_prod`).
 
 ## References
 
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795, Appendice A.2–A.3.
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127, §1.2.
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127, §1.2.
 -/
 
 public noncomputable section
@@ -49,8 +55,9 @@ variable {E F E' F' : Type*} [AddCommGroup E] [Module (𝓞 K) E] [AddCommGroup 
   [AddCommGroup E'] [Module (𝓞 K) E'] [AddCommGroup F'] [Module (𝓞 K) F']
 variable (h : HermitianMetric K E) (h' : HermitianMetric K F)
 
-/-- The **orthogonal sum** of hermitian metrics on `E` and `F`: the metric on `E × F` whose form at
-`σ` is `h_σ(u₁, v₁) + h'_σ(u₂, v₂)` on the complex fibre `E_σ × F_σ`. -/
+/-- The *orthogonal sum* of hermitian metrics on {lean}`E` and {lean}`F`: the metric on
+$`E \times F` whose form at $`\sigma` is $`h_{\sigma}(u_1, v_1) + h'_{\sigma}(u_2, v_2)` on the
+complex fibre $`E_{\sigma} \times F_{\sigma}`. -/
 def prod : HermitianMetric K (E × F) where
   form σ :=
     (h.form σ ∘ₛₗ (LinearMap.fst ℂ _ _ ∘ₗ (Codomain.prodEquiv σ E F).toLinearMap)).compl₂
@@ -74,26 +81,29 @@ def prod : HermitianMetric K (E × F) where
           LinearMap.snd_apply,
       map_add, h.form_conjugate_tmul, h'.form_conjugate_tmul]
 
-/-- The form of the orthogonal sum at `σ`, through the identification `(E × F)_σ = E_σ × F_σ`. -/
+/-- The form of the orthogonal sum at {lean}`σ`, through the identification
+$`(E \times F)_{\sigma} = E_{\sigma} \times F_{\sigma}`. -/
 theorem prod_form_apply (σ : K →+* ℂ) (u v : Codomain σ ⊗[𝓞 K] (E × F)) :
     (h.prod h').form σ u v =
       h.form σ (Codomain.prodEquiv σ E F u).1 (Codomain.prodEquiv σ E F v).1 +
         h'.form σ (Codomain.prodEquiv σ E F u).2 (Codomain.prodEquiv σ E F v).2 :=
   (rfl)
 
-/-- On vectors of `E × F`, the orthogonal sum form is `h_σ(x₁, y₁) + h'_σ(x₂, y₂)`. -/
+/-- On vectors of $`E \times F`, the orthogonal sum form is
+$`h_{\sigma}(x_1, y_1) + h'_{\sigma}(x_2, y_2)`. -/
 @[simp]
 theorem prod_form_tmul (σ : K →+* ℂ) (x y : E × F) :
     (h.prod h').form σ (1 ⊗ₜ x) (1 ⊗ₜ y) =
       h.form σ (1 ⊗ₜ x.1) (1 ⊗ₜ y.1) + h'.form σ (1 ⊗ₜ x.2) (1 ⊗ₜ y.2) := by
   rw [prod_form_apply, Codomain.prodEquiv_tmul, Codomain.prodEquiv_tmul]
 
-/-- In the orthogonal sum, `‖(x, y)‖_σ² = ‖x‖_σ² + ‖y‖_σ²`. -/
+/-- In the orthogonal sum, $`\|(x, y)\|_{\sigma}^2 = \|x\|_{\sigma}^2 + \|y\|_{\sigma}^2`. -/
 theorem norm_prod_tmul_sq (σ : K →+* ℂ) (x : E × F) :
     (h.prod h').norm σ (1 ⊗ₜ x) ^ 2 = h.norm σ (1 ⊗ₜ x.1) ^ 2 + h'.norm σ (1 ⊗ₜ x.2) ^ 2 := by
   simp only [norm_sq, prod_form_tmul, Complex.add_re]
 
-/-- In the orthogonal sum, `‖(x, y)‖_v² = ‖x‖_v² + ‖y‖_v²` at every infinite place `v`. -/
+/-- In the orthogonal sum, $`\|(x, y)\|_{v}^2 = \|x\|_{v}^2 + \|y\|_{v}^2` at every infinite place
+{lean}`v`. -/
 theorem placeNorm_prod_sq (v : InfinitePlace K) (x : E × F) :
     (h.prod h').placeNorm v x ^ 2 = h.placeNorm v x.1 ^ 2 + h'.placeNorm v x.2 ^ 2 := by
   rw [← InfinitePlace.mk_embedding v]
@@ -107,7 +117,7 @@ namespace IsometryEquiv
 
 variable {h h'} {g : HermitianMetric K E'} {g' : HermitianMetric K F'}
 
-/-- The orthogonal sum `e × e'` of two isometries. -/
+/-- The orthogonal sum $`e \times e'` of two isometries. -/
 def prod (e : IsometryEquiv h g) (e' : IsometryEquiv h' g') :
     IsometryEquiv (h.prod h') (g.prod g') where
   toLinearEquiv := e.toLinearEquiv.prodCongr e'.toLinearEquiv
@@ -121,7 +131,7 @@ theorem prod_apply (e : IsometryEquiv h g) (e' : IsometryEquiv h' g') (x : E × 
   (rfl)
 
 variable (h h') in
-/-- The orthogonal sums `E ⊕ F` and `F ⊕ E` are isometric, by swapping the factors. -/
+/-- The orthogonal sums $`E \oplus F` and $`F \oplus E` are isometric, by swapping the factors. -/
 def prodComm : IsometryEquiv (h.prod h') (h'.prod h) where
   toLinearEquiv := LinearEquiv.prodComm (𝓞 K) E F
   form_tmul σ x y := by
@@ -141,8 +151,8 @@ universe u v
 
 variable {K : Type u} [Field K]
 
-/-- The **orthogonal sum** `E ⊕ F` of hermitian vector bundles: the module `E × F` with the
-orthogonal sum metric. -/
+/-- The *orthogonal sum* $`E \oplus F` of hermitian vector bundles: the module $`E \times F` with
+the orthogonal sum metric. -/
 @[expose] def prod (E F : HermitianBundle.{u, v} K) : HermitianBundle.{u, v} K where
   carrier := E × F
   metric := E.metric.prod F.metric

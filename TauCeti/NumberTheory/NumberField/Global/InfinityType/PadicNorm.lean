@@ -8,13 +8,15 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.InfinityType.Basic
 public import TauCeti.NumberTheory.NumberField.FinitePlace.Padic.Norm
 
+set_option doc.verso true
+
 /-!
 # Infinity types from weighted local norms
 
-An embedding of an algebraically closed extension of `ℚ_p` into `ℂ` identifies the embeddings
-of a number field into these fields. An integer at each place above `p` therefore defines an
-algebraic infinity type. Under the chosen embedding, the product of the corresponding powers of
-the local norms is its embedding character on principal elements.
+An embedding of an algebraically closed extension of $`\mathbb{Q}_p` into $`\mathbb{C}` identifies
+the embeddings of a number field into these fields. An integer at each place above $`p` therefore
+defines an algebraic infinity type. Under the chosen embedding, the product of the corresponding
+powers of the local norms is its embedding character on principal elements.
 
 The formula is used in the global purity argument in Lawrence–Venkatesh, §2.4.
 -/
@@ -39,7 +41,7 @@ local notation "𝒱" => {w : HeightOneSpectrum (𝓞 K) //
 
 attribute [local instance] IsDedekindDomain.HeightOneSpectrum.finitePadicExtensionOfLiesOver
 
-/-- Transport the weights at places above `p` to an algebraic infinity type. The transport is
+/-- Transport the weights at places above {lean}`p` to an algebraic infinity type. The transport is
 additive in the weights. -/
 def ofPadicWeights (ι : Ω →+* ℂ) : (𝒱 → ℤ) →+ AlgebraicInfinityType K :=
   letI : CharZero Ω := charZero_of_injective_algebraMap (algebraMap ℚ_[p] Ω).injective

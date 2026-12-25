@@ -7,46 +7,54 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Index.Exponent
 public import TauCeti.RingTheory.Polynomial.Monic.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common index divisors
 
-A prime `p` is a *common index divisor* of a number field `K` when it divides the index
-`[𝓞 K : ℤ[θ]]` of **every** integral primitive element `θ`. Such a prime obstructs monogenicity:
-`𝓞 K = ℤ[θ]` would force `index θ = 1`.
+A prime $`p` is a _common index divisor_ of a number field $`K` when it divides the index
+$`[\mathcal{O} K : \mathbb{Z}[\theta]]` of *every* integral primitive element $`\theta`. Such a
+prime obstructs monogenicity: $`\mathcal{O} K = \mathbb{Z}[\theta]` would force
+$`\operatorname{index}(\theta) = 1`.
 
-The obstruction is a counting argument. Kummer–Dedekind puts the primes of `𝓞 K` above `p` in
-bijection with the distinct monic irreducible factors of `minpoly ℤ θ` modulo `p`, matching the
-residue degree of a prime with the degree of its factor — but only for a `θ` whose conductor
-exponent is prime to `p`. So if `p` has more primes of residue degree `d` than there are monic
-irreducible polynomials of degree `d` available over `𝔽_p`, no `θ` can satisfy that hypothesis,
-and then `p` divides `exponent θ`, hence `index θ`.
+The obstruction is a counting argument. Kummer–Dedekind puts the primes of $`\mathcal{O} K` above
+$`p` in bijection with the distinct monic irreducible factors of
+$`\operatorname{minpoly}(\mathbb{Z}, \theta)` modulo $`p`, matching the residue degree of a prime
+with the degree of its factor — but only for a $`\theta` whose conductor exponent is prime to $`p`.
+So if $`p` has more primes of residue degree $`d` than there are monic irreducible polynomials of
+degree $`d` available over $`\mathbb{F}_p`, no $`\theta` can satisfy that hypothesis, and then $`p`
+divides $`\operatorname{exponent}(\theta)`, hence $`\operatorname{index}(\theta)`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.IsCommonIndexDivisor`: `p` divides the index of every integral primitive
-  element.
-* `TauCeti.NumberField.primesOverOfInertiaDeg`: the primes above `p` of a fixed residue degree.
+* {forward}`TauCeti.NumberField.IsCommonIndexDivisor`: $`p` divides the index of every integral
+  primitive element.
+* {forward}`TauCeti.NumberField.primesOverOfInertiaDeg`: the primes above $`p` of a fixed residue
+  degree.
 
 ## Main results
 
-* `TauCeti.NumberField.IsCommonIndexDivisor.dvd_index`: the elimination form, extracting the
-  divisibility at a given integral primitive element.
-* `TauCeti.NumberField.IsCommonIndexDivisor.not_exists_index_eq_one`: a common index divisor
-  rules out an element of index `1`, so it obstructs monogenicity.
-* `TauCeti.NumberField.IsCommonIndexDivisor.adjoin_ne_top`: equivalently, no order `ℤ[θ]` is all
-  of `𝓞 K`.
-* `TauCeti.NumberField.ncard_primesOverOfInertiaDeg_le`: the Kummer–Dedekind counting bound.
-* `TauCeti.NumberField.card_filter_monicFactorsMod_le`: the factors of `minpoly ℤ θ` of degree
-  `d` are among the degree-`d` monic irreducibles over `𝔽_p`.
-* `TauCeti.NumberField.isCommonIndexDivisor_of_ncard_lt_ncard`: the counting obstruction.
+* {forward}`TauCeti.NumberField.IsCommonIndexDivisor.dvd_index`: the elimination form, extracting
+  the divisibility at a given integral primitive element.
+* {forward}`TauCeti.NumberField.IsCommonIndexDivisor.not_exists_index_eq_one`: a common index
+  divisor rules out an element of index $`1`, so it obstructs monogenicity.
+* {forward}`TauCeti.NumberField.IsCommonIndexDivisor.adjoin_ne_top`: equivalently, no order
+  $`\mathbb{Z}[\theta]` is all of $`\mathcal{O} K`.
+* {forward}`TauCeti.NumberField.ncard_primesOverOfInertiaDeg_le`: the Kummer–Dedekind counting
+  bound.
+* {forward}`TauCeti.NumberField.card_filter_monicFactorsMod_le`: the factors of
+  $`\operatorname{minpoly}(\mathbb{Z}, \theta)` of degree $`d` are among the degree-$`d` monic
+  irreducibles over $`\mathbb{F}_p`.
+* {forward}`TauCeti.NumberField.isCommonIndexDivisor_of_ncard_lt_ncard`: the counting obstruction.
 
 The converse is Hensel's criterion — the common index divisors are exactly the primes whose
-splitting type is not realizable modulo `p` — and is deliberately not proved here.
+splitting type is not realizable modulo $`p` — and is deliberately not proved here.
 
 ## References
 
-* [J. Neukirch, *Algebraic number theory*][Neukirch1992], III §2 Exercise 1.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic number theory_], III §2 Exercise 1.
 -/
 
 public section
@@ -58,17 +66,18 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- `p` is a **common index divisor** of `K` when it divides the index `[𝓞 K : ℤ[θ]]` of every
-integral primitive element `θ` of `K`.
+/-- {lean}`p` is a *common index divisor* of {lean}`K` when it divides the index
+$`[\mathcal{O} K : \mathbb{Z}[\theta]]` of every integral primitive element $`\theta` of {lean}`K`.
 
-A common index divisor obstructs monogenicity. If `K` admits no integral primitive element the
-condition holds vacuously, so the predicate carries content only when such a `θ` exists. -/
+A common index divisor obstructs monogenicity. If {lean}`K` admits no integral primitive element the
+condition holds vacuously, so the predicate carries content only when such a $`\theta` exists. -/
 def IsCommonIndexDivisor (p : ℕ) (K : Type*) [Field K] [NumberField K] : Prop :=
   ∀ θ : IntegralPrimitiveElement K, p ∣ θ.index
 
-/-- **Being a common index divisor is exactly divisibility of every index.** The body of
-`IsCommonIndexDivisor` is not exposed across module boundaries, so this is the characterisation
-downstream code uses to prove the predicate or to extract a divisibility from it. -/
+/-- *Being a common index divisor is exactly divisibility of every index.* The body of
+{name}`IsCommonIndexDivisor` is not exposed across module boundaries, so this is the
+characterisation downstream code uses to prove the predicate or to extract a divisibility from it.
+-/
 theorem isCommonIndexDivisor_iff {p : ℕ} :
     IsCommonIndexDivisor p K ↔ ∀ θ : IntegralPrimitiveElement K, p ∣ θ.index :=
   Iff.rfl
@@ -77,24 +86,24 @@ namespace IsCommonIndexDivisor
 
 variable {p : ℕ}
 
-/-- **A common index divisor divides every index.** The elimination form of the predicate: it
+/-- *A common index divisor divides every index.* The elimination form of the predicate: it
 extracts the divisibility at a given integral primitive element, so a consumer never has to
 unfold a definition whose body is not exposed across module boundaries. -/
 theorem dvd_index (h : IsCommonIndexDivisor p K) (θ : IntegralPrimitiveElement K) :
     p ∣ θ.index :=
   isCommonIndexDivisor_iff.mp h θ
 
-/-- **A common index divisor obstructs monogenicity.** No integral primitive element has index
-`1`, since `p` divides every index and `p ≠ 1`.
+/-- *A common index divisor obstructs monogenicity.* No integral primitive element has index
+$`1`, since {lean}`p` divides every index and $`p \ne 1`.
 
-Primality is not needed: any `p ≠ 1` dividing every index gives the same obstruction. -/
+Primality is not needed: any $`p \ne 1` dividing every index gives the same obstruction. -/
 theorem not_exists_index_eq_one (hp : p ≠ 1) (h : IsCommonIndexDivisor p K) :
     ¬ ∃ θ : IntegralPrimitiveElement K, θ.index = 1 := by
   rintro ⟨θ, hθ⟩
   exact hp (Nat.dvd_one.mp (hθ ▸ h θ))
 
-/-- The same obstruction stated on orders: no `ℤ[θ]` generated by an integral primitive element
-is all of `𝓞 K`. -/
+/-- The same obstruction stated on orders: no $`\mathbb{Z}[\theta]` generated by an integral
+primitive element is all of {lean}`𝓞 K`. -/
 theorem adjoin_ne_top (hp : p ≠ 1) (h : IsCommonIndexDivisor p K)
     (θ : IntegralPrimitiveElement K) : θ.adjoin ≠ ⊤ := fun hadj =>
   h.not_exists_index_eq_one hp ⟨θ, (IntegralPrimitiveElement.index_eq_one_iff θ).mpr hadj⟩
@@ -106,12 +115,13 @@ section Prime
 variable (p : ℕ) [Fact p.Prime]
 
 variable (K) in
-/-- The primes of `𝓞 K` above `p` whose residue degree over `ℤ` is `d`. -/
+/-- The primes of {lean}`𝓞 K` above {lean}`p` whose residue degree over $`\mathbb{Z}` is {lean}`d`.
+-/
 def primesOverOfInertiaDeg (d : ℕ) : Set ((span {(p : ℤ)}).primesOver (𝓞 K)) :=
   {Q | (Q : Ideal (𝓞 K)).inertiaDeg ℤ = d}
 
 omit [NumberField K] [Fact (Nat.Prime p)] in
-/-- Membership in `primesOverOfInertiaDeg` is the residue-degree condition defining it. -/
+/-- Membership in {name}`primesOverOfInertiaDeg` is the residue-degree condition defining it. -/
 @[simp]
 theorem mem_primesOverOfInertiaDeg_iff {d : ℕ}
     {Q : (span {(p : ℤ)}).primesOver (𝓞 K)} :
@@ -119,8 +129,8 @@ theorem mem_primesOverOfInertiaDeg_iff {d : ℕ}
   Iff.rfl
 
 omit [NumberField K] in
-/-- The degree-`d` monic irreducible factors of `minpoly ℤ θ` modulo `p` are among the degree-`d`
-monic irreducibles over `𝔽_p`, so they are no more numerous. -/
+/-- The degree-{lean}`d` monic irreducible factors of {lean}`minpoly ℤ θ` modulo {lean}`p` are among
+the degree-{lean}`d` monic irreducibles over $`\mathbb{F}_p`, so they are no more numerous. -/
 theorem card_filter_monicFactorsMod_le {θ : 𝓞 K} (d : ℕ) :
     ((NumberField.RingOfIntegers.monicFactorsMod θ p).filter fun Q => Q.natDegree = d).card ≤
       (monicIrreduciblesOfDegree (ZMod p) d).ncard := by
@@ -140,8 +150,8 @@ theorem card_filter_monicFactorsMod_le {θ : 𝓞 K} (d : ℕ) :
   rw [← Set.ncard_coe_finset]
   exact Set.ncard_le_ncard hsub (finite_monicIrreduciblesOfDegree (ZMod p) d)
 
-/-- A prime above `p` of residue degree `d` is sent to a degree-`d` factor. Plumbing for the
-counting bound. -/
+/-- A prime above {lean}`p` of residue degree {lean}`d` is sent to a degree-{lean}`d` factor.
+Plumbing for the counting bound. -/
 private theorem mem_filter_monicFactorsMod_of_mem_primesOverOfInertiaDeg {θ : 𝓞 K}
     (hp : ¬ p ∣ NumberField.RingOfIntegers.exponent θ) {d : ℕ}
     (Q : (span {(p : ℤ)}).primesOver (𝓞 K))
@@ -152,9 +162,10 @@ private theorem mem_filter_monicFactorsMod_of_mem_primesOverOfInertiaDeg {θ : �
   refine Finset.mem_filter.mpr ⟨(primesOverSpanEquivMonicFactorsMod hp Q).property, ?_⟩
   exact (inertiaDeg_primesOverSpanEquivMonicFactorsMod_apply hp Q) ▸ hQ
 
-/-- **The Kummer–Dedekind counting bound.** For a `θ` whose conductor exponent is prime to `p`,
-the primes of `𝓞 K` above `p` with residue degree `d` are no more numerous than the degree-`d`
-monic irreducible factors of `minpoly ℤ θ` modulo `p`. -/
+/-- *The Kummer–Dedekind counting bound.* For a {lean}`θ` whose conductor exponent is prime to
+{lean}`p`, the primes of {lean}`𝓞 K` above {lean}`p` with residue degree {lean}`d` are no more
+numerous than the degree-{lean}`d` monic irreducible factors of {lean}`minpoly ℤ θ` modulo
+{lean}`p`. -/
 theorem ncard_primesOverOfInertiaDeg_le {θ : 𝓞 K} (hp : ¬ p ∣ NumberField.RingOfIntegers.exponent
     θ) (d : ℕ) :
     (primesOverOfInertiaDeg K p d).ncard ≤
@@ -170,12 +181,13 @@ theorem ncard_primesOverOfInertiaDeg_le {θ : 𝓞 K} (hp : ¬ p ∣ NumberField
     (mem_filter_monicFactorsMod_of_mem_primesOverOfInertiaDeg p hp) hinj
     (Finset.finite_toSet _)
 
-/-- **The counting obstruction.** If `p` has more primes of residue degree `d` than there are
-monic irreducible polynomials of degree `d` over `𝔽_p`, then `p` divides the index of every
-integral primitive element.
+/-- *The counting obstruction.* If {lean}`p` has more primes of residue degree {lean}`d` than there
+are monic irreducible polynomials of degree {lean}`d` over $`\mathbb{F}_p`, then {lean}`p` divides
+the index of every integral primitive element.
 
-Both counts are intrinsic to `p`, `d` and `K`: no bound is assumed, because the degree-`d` monic
-irreducibles over `𝔽_p` are a fixed finite set independent of any generator. -/
+Both counts are intrinsic to {lean}`p`, {lean}`d` and {lean}`K`: no bound is assumed, because the
+degree-{lean}`d` monic irreducibles over $`\mathbb{F}_p` are a fixed finite set independent of any
+generator. -/
 theorem isCommonIndexDivisor_of_ncard_lt_ncard {d : ℕ}
     (hlt : (monicIrreduciblesOfDegree (ZMod p) d).ncard <
       (primesOverOfInertiaDeg K p d).ncard) :

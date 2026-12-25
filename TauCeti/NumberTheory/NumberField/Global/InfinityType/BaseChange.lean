@@ -24,10 +24,11 @@ infinity types.
 
 * {forward (full := TauCeti.GlobalNumberFields.ContinuousInfinityType.baseChange)}`ContinuousInfinityType.baseChange`:
   at a real place $`w` over the real place $`v` the parameters $`(s_v, \varepsilon_v)` are
-  unchanged. At a complex place $`w` over a real place $`v`, the norm is `z ↦ |z|²`, so the modulus
-  exponent doubles to $`2 s_v` and the angular frequency is $`0`. At a complex place $`w` over a
-  complex place $`v`, the modulus exponent $`s_v` is unchanged and the angular frequency is $`k_v`
-  or $`-k_v`, according as `w.embedding` or its conjugate extends `v.embedding`.
+  unchanged. At a complex place $`w` over a real place $`v`, the norm is $`z \mapsto |z|^2`, so the
+  modulus exponent doubles to $`2 s_v` and the angular frequency is $`0`. At a complex place $`w`
+  over a complex place $`v`, the modulus exponent $`s_v` is unchanged and the angular frequency is
+  $`k_v` or $`-k_v`, according as {name}`NumberField.InfinitePlace.embedding` of $`w` or its
+  conjugate extends {name}`NumberField.InfinitePlace.embedding` of $`v`.
 * {forward (full := TauCeti.GlobalNumberFields.AlgebraicInfinityType.baseChange)}`AlgebraicInfinityType.baseChange`:
   the exponent at an embedding $`\tau : L \to \mathbb{C}` is the exponent at its restriction
   $`\tau|_K`.
@@ -79,7 +80,9 @@ open scoped Classical in
 parameters of the pullback of a character along the local norms. At a complex place $`w` of
 {lean}`L` over a real place the modulus exponent doubles and the angular frequency vanishes. At a
 complex place over a complex place the angular frequency changes sign exactly when the conjugate of
-`w.embedding`, rather than `w.embedding`, extends the embedding of the place below. -/
+{name}`NumberField.InfinitePlace.embedding` of $`w`, rather than
+{name}`NumberField.InfinitePlace.embedding` of $`w` itself, extends the embedding of the place
+below. -/
 def baseChange : ContinuousInfinityType K →+ ContinuousInfinityType L where
   toFun t :=
     { realExponent := fun w ↦ t.realExponent ⟨w.val.comap (algebraMap K L), w.property.comap _⟩
@@ -140,8 +143,9 @@ theorem baseChange_complexAngularFrequency_of_isReal (t : ContinuousInfinityType
     (baseChange L t).complexAngularFrequency w = 0 := by
   simp [baseChange, h]
 
-/-- At a complex place {lean}`w` over a complex place whose embedding is extended by `w.embedding`,
-the base-changed angular frequency is the angular frequency below. -/
+/-- At a complex place {lean}`w` over a complex place whose embedding is extended by
+{name}`NumberField.InfinitePlace.embedding` of $`w`, the base-changed angular frequency is the
+angular frequency below. -/
 theorem baseChange_complexAngularFrequency_of_comp_eq (t : ContinuousInfinityType K)
     (w : {w : InfinitePlace L // w.IsComplex}) (h : (w.val.comap (algebraMap K L)).IsComplex)
     (he : w.val.embedding.comp (algebraMap K L) = (w.val.comap (algebraMap K L)).embedding) :
@@ -149,7 +153,8 @@ theorem baseChange_complexAngularFrequency_of_comp_eq (t : ContinuousInfinityTyp
   simp [baseChange, not_isReal_iff_isComplex.mpr h, he]
 
 /-- At a complex place {lean}`w` over a complex place whose embedding is extended by the conjugate
-of `w.embedding`, the base-changed angular frequency is the negated angular frequency below. -/
+of {name}`NumberField.InfinitePlace.embedding` of $`w`, the base-changed angular frequency is the
+negated angular frequency below. -/
 theorem baseChange_complexAngularFrequency_of_conjugate_comp_eq (t : ContinuousInfinityType K)
     (w : {w : InfinitePlace L // w.IsComplex}) (h : (w.val.comap (algebraMap K L)).IsComplex)
     (he : (conjugate w.val.embedding).comp (algebraMap K L) =

@@ -7,46 +7,51 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Exact
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ray class characters
 
-A ray class character of a modulus `𝔪` is a multiplicative character of its finite ray class
-group with values in the complex units.  Composing with `idealClass 𝔪` evaluates it on the
-nonzero integral ideals prime to the finite part of `𝔪`; the coprimality proof remains in the
-domain because `idealClass 𝔪` is defined only on those ideals.
+A ray class character of a modulus $`\mathfrak{m}` is a multiplicative character of its finite ray
+class group with values in the complex units. Composing with
+$`\operatorname{idealClass}(\mathfrak{m})` evaluates it on the nonzero integral ideals prime to the
+finite part of $`\mathfrak{m}`; the coprimality proof remains in the domain because
+$`\operatorname{idealClass}(\mathfrak{m})` is defined only on those ideals.
 
-When `𝔪 ∣ 𝔫`, pullback along the surjective transition `classMap : Cl_𝔫 → Cl_𝔪` induces a
-character of the larger modulus.  These pullbacks are injective, compose along chains of moduli,
-and agree with the inclusion of integral ideals prime to the larger modulus.  This is the finite
-character API used in ray-class counting and in the factorization of cyclotomic Galois
+When $`\mathfrak{m} \mid \mathfrak{n}`, pullback along the surjective transition
+$`\operatorname{classMap} : \operatorname{Cl}_{\mathfrak{n}} \to \operatorname{Cl}_{\mathfrak{m}}`
+induces a character of the larger modulus. These pullbacks are injective, compose along chains of
+moduli, and agree with the inclusion of integral ideals prime to the larger modulus. This is the
+finite character API used in ray-class counting and in the factorization of cyclotomic Galois
 characters.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.RayClassCharacter`: multiplicative complex-unit characters of a
-  ray class group;
-* `TauCeti.GlobalNumberFields.RayClassCharacter.onIdeals`: evaluation on integral ideals prime
-  to the modulus;
-* `TauCeti.GlobalNumberFields.RayClassCharacter.induced`: pullback of a character along a change
-  of modulus.
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter`: multiplicative complex-unit characters of
+  a ray class group;
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.onIdeals`: evaluation on integral ideals
+  prime to the modulus;
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.induced`: pullback of a character along a
+  change of modulus.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.RayClassCharacter.ext`: a ray class character is
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.ext`: a ray class character is
   determined by its values on integral ideals;
-* `TauCeti.GlobalNumberFields.RayClassCharacter.induced_injective`: increasing the modulus does
-  not identify distinct characters;
-* `TauCeti.GlobalNumberFields.RayClassCharacter.onIdeals_induced`: change of modulus commutes
-  with evaluation on ideals;
-* `TauCeti.GlobalNumberFields.RayClassCharacter.exists_induced_eq_iff_of_finitePart_eq`: a
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.induced_injective`: increasing the modulus
+  does not identify distinct characters;
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.onIdeals_induced`: change of modulus
+  commutes with evaluation on ideals;
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.exists_induced_eq_iff_of_finitePart_eq`: a
   character is induced from a modulus with the same finite part exactly when it is trivial on the
   sign classes of the forgotten real places.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* S. Lang, *Algebraic Number Theory*, Chapter VII, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* S. Lang, _Algebraic Number Theory_, Chapter VII, §1.
 -/
 
 public section
@@ -57,7 +62,7 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- A **ray class character** of `𝔪`: a multiplicative character of `RayClassGroup 𝔪`
+/-- A *ray class character* of {lean}`𝔪`: a multiplicative character of {lean}`RayClassGroup 𝔪`
 with values in the complex units. -/
 abbrev RayClassCharacter (𝔪 : Modulus K) := RayClassGroup 𝔪 →* ℂˣ
 
@@ -67,7 +72,7 @@ variable {𝔪 𝔫 𝔬 : Modulus K}
 
 /-- Evaluate a ray class character on nonzero integral ideals prime to its modulus.
 
-The domain is `integralIdealsPrimeTo 𝔪`, rather than all integral ideals, because an ideal
+The domain is {lean}`integralIdealsPrimeTo 𝔪`, rather than all integral ideals, because an ideal
 meeting the finite part of the modulus has no ray class and hence no character value. -/
 noncomputable def onIdeals (χ : RayClassCharacter 𝔪) : integralIdealsPrimeTo 𝔪 →* ℂˣ :=
   χ.comp (idealClass 𝔪)
@@ -87,7 +92,8 @@ theorem ext {χ ψ : RayClassCharacter 𝔪}
   obtain ⟨I, rfl⟩ := idealClass_surjective 𝔪 c
   simpa only [onIdeals_apply] using h I
 
-/-- Pullback of ray class characters from a modulus `𝔪` to a multiple `𝔫` of that modulus. -/
+/-- Pullback of ray class characters from a modulus {lean}`𝔪` to a multiple {lean}`𝔫` of that
+modulus. -/
 noncomputable def induced (h : 𝔪 ∣ 𝔫) : RayClassCharacter 𝔪 →* RayClassCharacter 𝔫 :=
   (classMap h).compHom'
 
@@ -134,17 +140,18 @@ theorem induced_eq_one_iff (h : 𝔪 ∣ 𝔫) (χ : RayClassCharacter 𝔪) :
   · rintro rfl
     exact map_one (induced h)
 
-/-- Change of modulus commutes with evaluation on integral ideals: the induced character at an
-ideal prime to `𝔫` is the original character at the same ideal viewed as prime to `𝔪`. -/
+/-- Change of modulus commutes with evaluation on integral ideals: the induced character at an ideal
+prime to {lean}`𝔫` is the original character at the same ideal viewed as prime to {lean}`𝔪`. -/
 theorem onIdeals_induced (h : 𝔪 ∣ 𝔫) (χ : RayClassCharacter 𝔪)
     (I : integralIdealsPrimeTo 𝔫) :
     (χ.induced h).onIdeals I = χ.onIdeals (integralIdealsPrimeToInclusion h I) := by
   simp
 
-/-- **Inducing from a modulus with the same finite part is a condition on sign classes.**  When
-`𝔪 ∣ 𝔫` have the same finite part, a ray class character of `𝔫` is induced from `𝔪` exactly when
-it is trivial on the classes `residueSignRayClass 𝔫 (1, s)` of every pattern of signs `s` trivial
-at the real places of `𝔪`. -/
+/-- *Inducing from a modulus with the same finite part is a condition on sign classes.* When
+$`\mathfrak{m} \mid \mathfrak{n}` have the same finite part, a ray class character of {lean}`𝔫` is
+induced from {lean}`𝔪` exactly when it is trivial on the classes
+$`\operatorname{residueSignRayClass}(\mathfrak{n}, (1, s))` of every pattern of signs $`s` trivial
+at the real places of {lean}`𝔪`. -/
 theorem exists_induced_eq_iff_of_finitePart_eq (h : 𝔪 ∣ 𝔫) (hfin : 𝔪.finitePart = 𝔫.finitePart)
     (η : RayClassCharacter 𝔫) :
     (∃ ψ : RayClassCharacter 𝔪, ψ.induced h = η) ↔

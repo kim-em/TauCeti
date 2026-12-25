@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.PlacesOver.Ramification
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 
+set_option doc.verso true
+
 /-!
 # Relative absolute values at finite places
 
@@ -16,13 +18,16 @@ its positive local-degree root therefore gives an absolute value restricting to 
 place exactly. This normalization is needed when measuring algebraic coefficients at a place
 of the field of rational points.
 
-The construction follows the local-degree root used in the finite-place classification in
-Ralf Stephan's `DiophantineApproximation/PlacesOverFinite.lean` in
-`rwst/Subspace-Theorems` at `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0).
+The construction follows the local-degree root used in the finite-place classification in Ralf
+Stephan's
+[DiophantineApproximation/PlacesOverFinite.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/PlacesOverFinite.lean)
+in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) at commit
+[09835cb23557ae5ae0cf55a9c4ab9055f5d60338](https://github.com/rwst/Subspace-Theorems/commit/09835cb23557ae5ae0cf55a9c4ab9055f5d60338)
+(Apache 2.0).
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, §1.3.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, §1.3.
 -/
 
 public section
@@ -32,7 +37,7 @@ namespace NumberField.FinitePlace
 variable {K F : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Algebra K F]
 
 /-- The absolute value of a finite place, raised to the reciprocal of its local degree over
-`K`. Unlike the finite place itself, it restricts to the base place without a power. -/
+{lean}`K`. Unlike the finite place itself, it restricts to the base place without a power. -/
 noncomputable def relativeAbsValue (w : FinitePlace F) (K : Type*) [Field K] [NumberField K]
     [Algebra K F] : AbsoluteValue F ℝ :=
   w.val.nonarchRpow w.add_le (inv_pos.mpr (Nat.cast_pos.mpr (w.localDegree_pos (K := K))))

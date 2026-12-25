@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.Global.Orders.NarrowPic
 import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.InfinitePlace
 import TauCeti.RingTheory.FractionalIdeal.Operations
 
+set_option doc.verso true
+
 /-!
 # Positive-norm generators for quadratic narrow ideal classes
 
@@ -20,7 +22,7 @@ in the correspondence with primitive binary forms.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Theorem 7.7 and the narrow analogue.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Theorem 7.7 and the narrow analogue.
 -/
 
 public section

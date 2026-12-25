@@ -33,93 +33,102 @@ import TauCeti.RingTheory.NormTrace.BaseChange
 import TauCeti.RingTheory.NormTrace.Pi
 import TauCeti.Topology.Algebra.Algebra.Norm
 import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral `p`-adic algebra of a number field
+# The integral $`p`-adic algebra of a number field
 
-For a number field `K` and a prime `p`, the **integral `p`-adic algebra** of `K` is
+For a number field $`K` and a prime $`p`, the *integral $`p`-adic algebra* of $`K` is
 
-```text
+```
 O_p = ℤ_p ⊗[ℤ] 𝓞 K,
 ```
 
-with the scalars `ℤ_p` on the left, as a topological ring for the module topology over `ℤ_p`
-(`TauCeti.NumberField.PadicIntegralAlgebra K p`). It is the ring on whose unit group the
-`p`-adic weight characters of Hilbert modular forms live: a weight is a continuous character
-of `O_pˣ`, and the norm `O_pˣ → ℤ_pˣ` produces the central weight factor.
+with the scalars $`\mathbb{Z}_p` on the left, as a topological ring for the module topology over
+$`\mathbb{Z}_p` ({forward}`TauCeti.NumberField.PadicIntegralAlgebra` applied to $`K` and $`p`). It
+is the ring on whose unit group the $`p`-adic weight characters of Hilbert modular forms live: a
+weight is a continuous character of $`O_p^x`, and the norm $`O_p^x \to \mathbb{Z}_p^x` produces the
+central weight factor.
 
-No hypothesis on the splitting or ramification of `p` in `K` is made. The algebra is free of rank
-`[K : ℚ]` over `ℤ_p` (`TauCeti.NumberField.PadicIntegralAlgebra.finrank_eq`), even when `p` ramifies
-in `K`, where `O_p` is not a product of copies of `ℤ_p`. Its topology is the coordinate topology
-of any `ℤ_p`-basis; it is compact and Hausdorff, multiplication and every `ℤ_p`-linear map are
-continuous (`IsModuleTopology.continuous_of_linearMap`), and the powers of `p` tend to `0`.
+No hypothesis on the splitting or ramification of $`p` in $`K` is made. The algebra is free of rank
+$`[K : \mathbb{Q}]` over $`\mathbb{Z}_p`
+({forward}`TauCeti.NumberField.PadicIntegralAlgebra.finrank_eq`), even when $`p` ramifies in $`K`,
+where $`O_p` is not a product of copies of $`\mathbb{Z}_p`. Its topology is the coordinate topology
+of any $`\mathbb{Z}_p`-basis; it is compact and Hausdorff, multiplication and every
+$`\mathbb{Z}_p`-linear map are continuous ({name}`IsModuleTopology.continuous_of_linearMap`), and
+the powers of $`p` tend to $`0`.
 
-The norm of `O_p` is `Algebra.norm ℤ_p`, the determinant of multiplication, and the norm on units
-is `TauCeti.Algebra.normUnits ℤ_p`. On the image of the ring of integers the norm is the global
-norm: `N(1 ⊗ x) = N_{K/ℚ}(x)`, also on global units
-(`TauCeti.NumberField.PadicIntegralAlgebra.normUnits_unitsMap_algebraMap`). The inclusion
-`𝓞 K → O_p`, `x ↦ 1 ⊗ x`, is injective, so a global unit other than `1` stays different from `1`
-in `O_p`, even when its norm is `1`.
+The norm of $`O_p` is {name}`Algebra.norm` over $`\mathbb{Z}_p`, the determinant of multiplication,
+and the norm on units is {name}`TauCeti.Algebra.normUnits` over $`\mathbb{Z}_p`. On the image of the
+ring of integers the norm is the global norm: $`N(1 \otimes x) = N_{K/\mathbb{Q}}(x)`, also on
+global units ({forward}`TauCeti.NumberField.PadicIntegralAlgebra.normUnits_unitsMap_algebraMap`).
+The inclusion $`\mathcal{O} K \to O_p`, $`x \mapsto 1 \otimes x`, is injective, so a global unit
+other than $`1` stays different from $`1` in $`O_p`, even when its norm is $`1`.
 
-A `ℤ_p`-algebra map `O_p → E` is the same as a ring map `σ : 𝓞 K → E`
-(`TauCeti.NumberField.PadicIntegralAlgebra.liftEquiv`). After scalar extension to a field `E` of
-characteristic zero in which `K` splits, the norm is the product over the `[K : ℚ]` embeddings
-`σ : K → E` of the maps `a ⊗ y ↦ a σ(y)`
-(`TauCeti.NumberField.PadicIntegralAlgebra.algebraMap_norm_eq_prod_embeddings`). This is a
-statement about the generic fibre: integrally, at a ramified prime, `O_p` does not split.
+A $`\mathbb{Z}_p`-algebra map $`O_p \to E` is the same as a ring map $`\sigma : \mathcal{O} K \to E`
+({forward}`TauCeti.NumberField.PadicIntegralAlgebra.liftEquiv`). After scalar extension to a field
+$`E` of characteristic zero in which $`K` splits, the norm is the product over the
+$`[K : \mathbb{Q}]` embeddings $`\sigma : K \to E` of the maps $`a \otimes y \mapsto a \sigma(y)`
+({forward}`TauCeti.NumberField.PadicIntegralAlgebra.algebraMap_norm_eq_prod_embeddings`). This is a
+statement about the generic fibre: integrally, at a ramified prime, $`O_p` does not split.
 
-For `r : ℕ` the **principal unit group** `H_r ≤ O_pˣ` consists of the units `u` with
-`u ≡ 1 (mod p ^ r O_p)`; it is the kernel of reduction of units modulo `p ^ r`. The groups `H_r`
-decrease with `r`, start at `H_0 = O_pˣ`, are open of finite index, and meet in the identity.
-Being compact, they form a basis of neighbourhoods of `1`; in particular `u ^ p ^ n → 1` for every
-`u ∈ H_1`. So `O_pˣ` is a nonarchimedean group, and each `H_r` is a compact, totally disconnected
-group.
+For $`r : \mathbb{N}` the *principal unit group* $`H_r \le O_p^x` consists of the units $`u` with
+$`u \equiv 1 \pmod{p^r O_p}`; it is the kernel of reduction of units modulo $`p^r`. The groups
+$`H_r` decrease with $`r`, start at $`H_0 = O_p^x`, are open of finite index, and meet in the
+identity. Being compact, they form a basis of neighbourhoods of $`1`; in particular $`u^{p^n} \to 1`
+for every $`u \in H_1`. So $`O_p^x` is a nonarchimedean group, and each $`H_r` is a compact, totally
+disconnected group.
 
 ## Main definitions
 
-* `TauCeti.NumberField.PadicIntegralAlgebra K p`: the integral `p`-adic algebra `ℤ_p ⊗[ℤ] 𝓞 K`,
-  with its module topology over `ℤ_p`.
-* `TauCeti.NumberField.PadicIntegralAlgebra.tensorProductEquiv`: its identification with the
-  tensor product `ℤ_p ⊗[ℤ] 𝓞 K`.
-* `TauCeti.NumberField.PadicIntegralAlgebra.liftEquiv`: `ℤ_p`-algebra maps out of `O_p` are ring
-  maps out of `𝓞 K`.
-* `TauCeti.NumberField.PadicIntegralAlgebra.liftUnitsHom`: the continuous homomorphism
-  `O_pˣ →ₜ* Eˣ` on units induced by a ring map `𝓞 K →+* E`.
-* `TauCeti.NumberField.PadicIntegralAlgebra.principalUnits K p r`: the principal unit group `H_r`.
-* `TauCeti.NumberField.PadicIntegralAlgebra.normUnitsContinuous`: the continuous norm on units
-  `O_pˣ →ₜ* ℤ_pˣ`.
-* `TauCeti.NumberField.PadicIntegralAlgebra.ratAlgEquiv`,
-  `TauCeti.NumberField.PadicIntegralAlgebra.ratUnitsEquiv`, the algebra and unit group
-  identifications for `K = ℚ`.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra` applied to $`K` and $`p`: the integral
+  $`p`-adic algebra $`\mathbb{Z}_p \otimes_{\mathbb{Z}} \mathcal{O} K`, with its module topology
+  over $`\mathbb{Z}_p`.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.tensorProductEquiv`: its identification with
+  the tensor product $`\mathbb{Z}_p \otimes_{\mathbb{Z}} \mathcal{O} K`.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.liftEquiv`: $`\mathbb{Z}_p`-algebra maps out of
+  $`O_p` are ring maps out of $`\mathcal{O} K`.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.liftUnitsHom`: the continuous homomorphism
+  from $`O_p^x` to $`E^x` on units induced by a ring map from $`\mathcal{O} K` to $`E`.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.principalUnits` of $`K`, $`p` and $`r`: the
+  principal unit group $`H_r`.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.normUnitsContinuous`: the continuous norm on
+  units from $`O_p^x` to $`\mathbb{Z}_p^x`.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.ratAlgEquiv`,
+  {forward}`TauCeti.NumberField.PadicIntegralAlgebra.ratUnitsEquiv`, the algebra and unit group
+  identifications for $`K = \mathbb{Q}`.
 
 ## Main results
 
-* `TauCeti.NumberField.PadicIntegralAlgebra.normUnitsContinuous_mem_unitsPrincipal`:
-  `N_p` maps the principal unit group `H_r` into `1 + pʳ ℤ_p`.
-* `TauCeti.NumberField.PadicIntegralAlgebra.finrank_eq`: `O_p` has rank `[K : ℚ]` over `ℤ_p`, so
-  the norm of a scalar `a` is `a ^ [K : ℚ]`.
-* `TauCeti.NumberField.PadicIntegralAlgebra.tendsto_prime_pow_atTop_nhds_zero`: `pⁿ → 0` in
-  `O_p`.
-* `TauCeti.NumberField.PadicIntegralAlgebra.norm_algebraMap_ringOfIntegers`,
-  `TauCeti.NumberField.PadicIntegralAlgebra.normUnits_unitsMap_algebraMap`: the norm of `1 ⊗ x`
-  is the global norm of `x`, for integers and for units.
-* `TauCeti.NumberField.PadicIntegralAlgebra.algebraMap_norm_eq_prod_embeddings`: over a splitting
-  field of characteristic zero, the norm is the product over all embeddings of `K`.
-* `TauCeti.NumberField.PadicIntegralAlgebra.mem_principalUnits_iff`: `u ∈ H_r ↔ pʳ ∣ u - 1`.
-* `TauCeti.NumberField.PadicIntegralAlgebra.isOpen_principalUnits` and the `FiniteIndex`
-  instance: each `H_r` is an open subgroup of finite index.
-* `TauCeti.NumberField.PadicIntegralAlgebra.iInf_principalUnits`: the `H_r` meet in `1`.
-* `TauCeti.NumberField.PadicIntegralAlgebra.hasBasis_nhds_one_principalUnits`: the `H_r` form a
-  basis of neighbourhoods of `1` in `O_pˣ`; the instances record that `O_pˣ` is a nonarchimedean
-  group and that each `H_r` is compact.
-* `TauCeti.NumberField.PadicIntegralAlgebra.tendsto_pow_prime_pow_of_mem_principalUnits`:
-  `u ^ p ^ n → 1` for `u ∈ H_1`.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.normUnitsContinuous_mem_unitsPrincipal`:
+  $`N_p` maps the principal unit group $`H_r` into $`1 + p^r \mathbb{Z}_p`.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.finrank_eq`: $`O_p` has rank
+  $`[K : \mathbb{Q}]` over $`\mathbb{Z}_p`, so the norm of a scalar $`a` is $`a^{[K : \mathbb{Q}]}`.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.tendsto_prime_pow_atTop_nhds_zero`:
+  $`p^n \to 0` in $`O_p`.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.norm_algebraMap_ringOfIntegers`,
+  {forward}`TauCeti.NumberField.PadicIntegralAlgebra.normUnits_unitsMap_algebraMap`: the norm of
+  $`1 \otimes x` is the global norm of $`x`, for integers and for units.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.algebraMap_norm_eq_prod_embeddings`: over a
+  splitting field of characteristic zero, the norm is the product over all embeddings of $`K`.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.mem_principalUnits_iff`:
+  $`u \in H_r \leftrightarrow p^r \mid u - 1`.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.isOpen_principalUnits` and the
+  {name}`Subgroup.FiniteIndex` instance: each $`H_r` is an open subgroup of finite index.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.iInf_principalUnits`: the $`H_r` meet in $`1`.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.hasBasis_nhds_one_principalUnits`: the $`H_r`
+  form a basis of neighbourhoods of $`1` in $`O_p^x`; the instances record that $`O_p^x` is a
+  nonarchimedean group and that each $`H_r` is compact.
+* {forward}`TauCeti.NumberField.PadicIntegralAlgebra.tendsto_pow_prime_pow_of_mem_principalUnits`:
+  $`u^{p^n} \to 1` for $`u \in H_1`.
 
 ## References
 
 * C. Birkbeck, B. Heuer, C. Williams, *Overconvergent Hilbert modular forms via perfectoid
   modular varieties*, Ann. Inst. Fourier 73 (2023), §6.1.
-* F. Andreatta, A. Iovita, V. Pilloni, *The adic, cuspidal, Hilbert eigenvarieties*, Res. Math.
+* F. Andreatta, A. Iovita, V. Pilloni, _The adic, cuspidal, Hilbert eigenvarieties_, Res. Math.
   Sci. 3 (2016), §2.
 -/
 
@@ -132,10 +141,10 @@ namespace TauCeti.NumberField
 
 variable (K : Type*) [Field K] (p : ℕ) [Fact p.Prime]
 
-/-- The **integral `p`-adic algebra** `O_p = ℤ_p ⊗[ℤ] 𝓞 K` of a number field `K` at a prime `p`,
-with the scalars `ℤ_p` on the left. It carries the module topology over `ℤ_p`. The definition
-makes sense for any field `K`; its finiteness and topological properties use that `K` is a number
-field. -/
+/-- The *integral {lean}`p`-adic algebra* $`O_p = \mathbb{Z}_p \otimes_{\mathbb{Z}} \mathcal{O} K`
+of a number field {lean}`K` at a prime {lean}`p`, with the scalars $`\mathbb{Z}_p` on the left. It
+carries the module topology over $`\mathbb{Z}_p`. The definition makes sense for any field
+{lean}`K`; its finiteness and topological properties use that {lean}`K` is a number field. -/
 def PadicIntegralAlgebra : Type _ :=
   ℤ_[p] ⊗[ℤ] 𝓞 K
 
@@ -147,36 +156,39 @@ noncomputable instance : CommRing (PadicIntegralAlgebra K p) :=
 noncomputable instance : Algebra ℤ_[p] (PadicIntegralAlgebra K p) :=
   inferInstanceAs (Algebra ℤ_[p] (ℤ_[p] ⊗[ℤ] 𝓞 K))
 
-/-- The ring of integers acts on `O_p` through the right tensor factor, `x ↦ 1 ⊗ x`. -/
+/-- The ring of integers acts on $`O_p` through the right tensor factor, $`x \mapsto 1 \otimes x`.
+-/
 noncomputable instance : Algebra (𝓞 K) (PadicIntegralAlgebra K p) :=
   letI : Algebra (𝓞 K) (ℤ_[p] ⊗[ℤ] 𝓞 K) := Algebra.TensorProduct.rightAlgebra
   inferInstanceAs (Algebra (𝓞 K) (ℤ_[p] ⊗[ℤ] 𝓞 K))
 
-/-- `O_p` carries the module topology over `ℤ_p`; for a number field this is the coordinate
-topology of any `ℤ_p`-basis. -/
+/-- $`O_p` carries the module topology over $`\mathbb{Z}_p`; for a number field this is the
+coordinate topology of any $`\mathbb{Z}_p`-basis. -/
 noncomputable instance : TopologicalSpace (PadicIntegralAlgebra K p) :=
   moduleTopology ℤ_[p] _
 
 instance : IsModuleTopology ℤ_[p] (PadicIntegralAlgebra K p) :=
   ⟨rfl⟩
 
-/-- The integral `p`-adic algebra is the tensor product `ℤ_p ⊗[ℤ] 𝓞 K`. -/
+/-- The integral {lean}`p`-adic algebra is the tensor product
+$`\mathbb{Z}_p \otimes_{\mathbb{Z}} \mathcal{O} K`. -/
 noncomputable def tensorProductEquiv : ℤ_[p] ⊗[ℤ] 𝓞 K ≃ₐ[ℤ_[p]] PadicIntegralAlgebra K p :=
   AlgEquiv.refl
 
-/-- The inclusion of the ring of integers is `x ↦ 1 ⊗ x`. -/
+/-- The inclusion of the ring of integers is $`x \mapsto 1 \otimes x`. -/
 theorem tensorProductEquiv_one_tmul (x : 𝓞 K) :
     tensorProductEquiv K p (1 ⊗ₜ x) = algebraMap (𝓞 K) (PadicIntegralAlgebra K p) x :=
   -- The algebra structure over `𝓞 K` is `Algebra.TensorProduct.rightAlgebra`, whose algebra map
   -- is the right tensor inclusion `x ↦ 1 ⊗ x`.
   (rfl)
 
-/-- The inclusion of the scalars is `a ↦ a ⊗ 1`. -/
+/-- The inclusion of the scalars is $`a \mapsto a \otimes 1`. -/
 theorem tensorProductEquiv_tmul_one (a : ℤ_[p]) :
     tensorProductEquiv K p (a ⊗ₜ 1) = algebraMap ℤ_[p] (PadicIntegralAlgebra K p) a := by
   simpa using (tensorProductEquiv K p).commutes a
 
-/-- The pure tensor `a ⊗ x` is the product of the scalar `a` and the integer `x`. -/
+/-- The pure tensor $`a \otimes x` is the product of the scalar {lean}`a` and the integer {lean}`x`.
+-/
 @[simp]
 theorem tensorProductEquiv_tmul (a : ℤ_[p]) (x : 𝓞 K) :
     tensorProductEquiv K p (a ⊗ₜ x) =
@@ -188,8 +200,9 @@ section Lift
 
 variable (E : Type*) [CommRing E] [Algebra ℤ_[p] E]
 
-/-- **The universal property of `O_p`.** A `ℤ_p`-algebra map `O_p → E` is the same as a ring map
-`σ : 𝓞 K → E`; the map attached to `σ` sends `a ⊗ x` to `a σ(x)`. -/
+/-- *The universal property of $`O_p`.* A $`\mathbb{Z}_p`-algebra map $`O_p \to E` is the same as a
+ring map $`\sigma : \mathcal{O} K \to E`; the map attached to $`\sigma` sends $`a \otimes x` to
+$`a \sigma(x)`. -/
 noncomputable def liftEquiv : (𝓞 K →+* E) ≃ (PadicIntegralAlgebra K p →ₐ[ℤ_[p]] E) :=
   (RingHom.equivIntAlgHom (𝓞 K) E).trans <|
     (Algebra.TensorProduct.liftEquivRight ℤ ℤ_[p] (𝓞 K) E).trans <|
@@ -212,7 +225,8 @@ theorem liftEquiv_symm_apply (f : PadicIntegralAlgebra K p →ₐ[ℤ_[p]] E) (x
   conv_rhs => rw [← (liftEquiv K p E).apply_symm_apply f]
   rw [liftEquiv_apply_algebraMap]
 
-/-- Two `ℤ_p`-algebra maps out of `O_p` agree once they agree on the image of `𝓞 K`. -/
+/-- Two $`\mathbb{Z}_p`-algebra maps out of $`O_p` agree once they agree on the image of
+{lean}`𝓞 K`. -/
 @[ext]
 theorem algHom_ext {f g : PadicIntegralAlgebra K p →ₐ[ℤ_[p]] E}
     (h : ∀ x : 𝓞 K, f (algebraMap (𝓞 K) _ x) = g (algebraMap (𝓞 K) _ x)) : f = g :=
@@ -220,14 +234,14 @@ theorem algHom_ext {f g : PadicIntegralAlgebra K p →ₐ[ℤ_[p]] E}
 
 variable [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℤ_[p] E]
 
-/-- Every `ℤ_p`-algebra homomorphism `O_p →ₐ[ℤ_p] E` induced by `σ : 𝓞 K →+* E` is continuous for
-the module topology on `O_p`. -/
+/-- Every $`\mathbb{Z}_p`-algebra homomorphism from $`O_p` to $`E` induced by {lean}`σ : 𝓞 K →+* E`
+is continuous for the module topology on $`O_p`. -/
 @[continuity, fun_prop]
 theorem continuous_liftEquiv (σ : 𝓞 K →+* E) : Continuous (liftEquiv K p E σ) :=
   IsModuleTopology.continuous_of_linearMap (liftEquiv K p E σ).toLinearMap
 
-/-- The continuous homomorphism `O_pˣ →ₜ* Eˣ` on units induced by a ring homomorphism
-`σ : 𝓞 K →+* E` via `liftEquiv`. -/
+/-- The continuous homomorphism from $`O_p^x` to $`E^x` on units induced by a ring homomorphism
+{lean}`σ : 𝓞 K →+* E` via {name}`liftEquiv`. -/
 noncomputable def liftUnitsHom (σ : 𝓞 K →+* E) : (PadicIntegralAlgebra K p)ˣ →ₜ* Eˣ :=
   ContinuousMonoidHom.unitsMap
     ⟨(liftEquiv K p E σ : PadicIntegralAlgebra K p →* E), continuous_liftEquiv σ⟩
@@ -239,7 +253,7 @@ theorem coe_liftUnitsHom_apply (σ : 𝓞 K →+* E) (x : (PadicIntegralAlgebra 
 
 end Lift
 
-/-- The powers of `p` tend to `0` in `O_p`. -/
+/-- The powers of {lean}`p` tend to $`0` in $`O_p`. -/
 theorem tendsto_prime_pow_atTop_nhds_zero :
     Filter.Tendsto (fun n : ℕ ↦ (p : PadicIntegralAlgebra K p) ^ n) Filter.atTop (nhds 0) := by
   have h : Filter.Tendsto (fun n : ℕ ↦ (p : ℤ_[p]) ^ n) Filter.atTop (nhds 0) :=
@@ -267,15 +281,16 @@ instance : CompactSpace (PadicIntegralAlgebra K p) :=
 instance : T2Space (PadicIntegralAlgebra K p) :=
   TauCeti.ModuleTopology.t2Space (Module.Free.chooseBasis ℤ_[p] (PadicIntegralAlgebra K p))
 
-/-- **The rank of the integral `p`-adic algebra.** `O_p` is free of rank `[K : ℚ]` over `ℤ_p`,
-whatever the decomposition of `p` in `K`. In particular a scalar `a ∈ ℤ_p` has norm
-`a ^ [K : ℚ]` in `O_p` (`Algebra.norm_algebraMap`). -/
+/-- *The rank of the integral {lean}`p`-adic algebra.* $`O_p` is free of rank $`[K : \mathbb{Q}]`
+over $`\mathbb{Z}_p`, whatever the decomposition of {lean}`p` in {lean}`K`. In particular a scalar
+$`a \in \mathbb{Z}_p` has norm $`a^{[K : \mathbb{Q}]}` in $`O_p` ({name}`Algebra.norm_algebraMap`).
+-/
 @[simp]
 theorem finrank_eq : Module.finrank ℤ_[p] (PadicIntegralAlgebra K p) = Module.finrank ℚ K := by
   rw [← (tensorProductEquiv K p).toLinearEquiv.finrank_eq, Module.finrank_baseChange,
     NumberField.RingOfIntegers.rank]
 
-/-- The inclusion `𝓞 K → O_p`, `x ↦ 1 ⊗ x`, is injective. -/
+/-- The inclusion $`\mathcal{O} K \to O_p`, $`x \mapsto 1 \otimes x`, is injective. -/
 theorem algebraMap_ringOfIntegers_injective :
     Function.Injective (algebraMap (𝓞 K) (PadicIntegralAlgebra K p)) := by
   have h : ⇑(algebraMap (𝓞 K) (PadicIntegralAlgebra K p)) =
@@ -286,16 +301,16 @@ theorem algebraMap_ringOfIntegers_injective :
   exact (tensorProductEquiv K p).injective.comp
     (Algebra.TensorProduct.includeRight_injective (algebraMap ℤ ℤ_[p]).injective_int)
 
-/-- **The norm of a global integer.** The norm of `1 ⊗ x` over `ℤ_p` is the norm of `x` over `ℤ`,
-that is, the norm `N_{K/ℚ}(x)` read in `ℤ_p`. -/
+/-- *The norm of a global integer.* The norm of $`1 \otimes x` over $`\mathbb{Z}_p` is the norm of
+{lean}`x` over $`\mathbb{Z}`, that is, the norm $`N_{K/\mathbb{Q}}(x)` read in $`\mathbb{Z}_p`. -/
 @[simp]
 theorem norm_algebraMap_ringOfIntegers (x : 𝓞 K) :
     Algebra.norm ℤ_[p] (algebraMap (𝓞 K) (PadicIntegralAlgebra K p) x) = Algebra.norm ℤ x := by
   rw [← tensorProductEquiv_one_tmul, Algebra.norm_eq_of_algEquiv,
     TauCeti.Algebra.norm_baseChange_tmul, eq_intCast]
 
-/-- **The norm of a global unit.** The image of a unit `u` of `𝓞 K` in `O_pˣ` has norm `N(u)`,
-which is `±1`, read in `ℤ_pˣ`. -/
+/-- *The norm of a global unit.* The image of a unit {lean}`u` of {lean}`𝓞 K` in $`O_p^x` has norm
+$`N(u)`, which is $`\pm1`, read in $`\mathbb{Z}_p^x`. -/
 @[simp]
 theorem normUnits_unitsMap_algebraMap (u : (𝓞 K)ˣ) :
     TauCeti.Algebra.normUnits ℤ_[p]
@@ -304,13 +319,13 @@ theorem normUnits_unitsMap_algebraMap (u : (𝓞 K)ˣ) :
       Units.map (Int.castRingHom ℤ_[p] : ℤ →* ℤ_[p]) (TauCeti.Algebra.normUnits ℤ u) :=
   Units.ext <| by simp
 
-/-- **The norm as a product over embeddings.** Let `E` be a field of characteristic zero
-over `ℤ_p` in which `K` splits, that is, with `[K : ℚ]` embeddings `σ : K → E`. Then the image in
-`E` of the norm of `x ∈ O_p` is the product of the values at `x` of the maps
-`O_p → E`, `a ⊗ y ↦ a σ(y)`.
+/-- *The norm as a product over embeddings.* Let {lean}`E` be a field of characteristic zero over
+$`\mathbb{Z}_p` in which {lean}`K` splits, that is, with $`[K : \mathbb{Q}]` embeddings
+$`\sigma : K \to E`. Then the image in {lean}`E` of the norm of $`x \in O_p` is the product of the
+values at {lean}`x` of the maps $`O_p \to E`, $`a \otimes y \mapsto a \sigma(y)`.
 
-This is a statement after scalar extension to `E`; `O_p` itself need not be a product of copies
-of `ℤ_p`. -/
+This is a statement after scalar extension to {lean}`E`; $`O_p` itself need not be a product of
+copies of $`\mathbb{Z}_p`. -/
 theorem algebraMap_norm_eq_prod_embeddings {E : Type*} [Field E] [CharZero E] [Algebra ℤ_[p] E]
     (hE : Module.finrank ℚ K ≤ Fintype.card (K →+* E)) (x : PadicIntegralAlgebra K p) :
     algebraMap ℤ_[p] E (Algebra.norm ℤ_[p] x) =
@@ -342,13 +357,13 @@ end NumberField
 
 section PrincipalUnits
 
-/-- The **principal unit group** `H_r = 1 + pʳ O_p` of the integral `p`-adic algebra: the units
-congruent to `1` modulo the ideal generated by `p ^ r`. For `r = 0` it is all of `O_pˣ`. -/
+/-- The *principal unit group* $`H_r = 1 + p^r O_p` of the integral {lean}`p`-adic algebra: the
+units congruent to $`1` modulo the ideal generated by $`p^r`. For $`r = 0` it is all of $`O_p^x`. -/
 noncomputable def principalUnits (r : ℕ) : Subgroup (PadicIntegralAlgebra K p)ˣ :=
   (Ideal.span {(p : PadicIntegralAlgebra K p)} ^ r).principalUnitGroup
 
 variable {K p} in
-/-- A unit lies in `H_r` exactly when `p ^ r` divides `u - 1`. -/
+/-- A unit lies in $`H_r` exactly when $`p^r` divides $`u - 1`. -/
 @[simp]
 theorem mem_principalUnits_iff {r : ℕ} {u : (PadicIntegralAlgebra K p)ˣ} :
     u ∈ principalUnits K p r ↔
@@ -356,7 +371,7 @@ theorem mem_principalUnits_iff {r : ℕ} {u : (PadicIntegralAlgebra K p)ˣ} :
   rw [principalUnits, Ideal.mem_principalUnitGroup, Ideal.span_singleton_pow,
     Ideal.mem_span_singleton]
 
-/-- `H_r` is the kernel of reduction of units modulo the ideal generated by `p ^ r`. -/
+/-- $`H_r` is the kernel of reduction of units modulo the ideal generated by $`p^r`. -/
 theorem principalUnits_eq_ker (r : ℕ) :
     principalUnits K p r =
       (Units.map (Ideal.Quotient.mk
@@ -367,11 +382,12 @@ theorem principalUnits_eq_ker (r : ℕ) :
 theorem principalUnits_zero : principalUnits K p 0 = ⊤ := by
   simp [principalUnits]
 
-/-- The principal unit groups decrease: `H_s ≤ H_r` when `r ≤ s`. -/
+/-- The principal unit groups decrease: $`H_s \le H_r` when $`r \le s`. -/
 theorem principalUnits_antitone : Antitone (principalUnits K p) :=
   Ideal.principalUnitGroup_pow_antitone _
 
-/-- The ideal of `O_p` generated by `p ^ r`, as a `ℤ_p`-submodule, is `pʳ ℤ_p • O_p`. -/
+/-- The ideal of $`O_p` generated by $`p^r`, as a $`\mathbb{Z}_p`-submodule, is
+$`p^r \mathbb{Z}_p \cdot O_p`. -/
 private theorem restrictScalars_span_pow (r : ℕ) :
     (Ideal.span {(p : PadicIntegralAlgebra K p)} ^ r).restrictScalars ℤ_[p] =
       Ideal.span {(p : ℤ_[p])} ^ r • (⊤ : Submodule ℤ_[p] (PadicIntegralAlgebra K p)) := by
@@ -379,7 +395,7 @@ private theorem restrictScalars_span_pow (r : ℕ) :
 
 variable [NumberField K]
 
-/-- The ideal of `O_p` generated by `p ^ r` is open. -/
+/-- The ideal of $`O_p` generated by $`p^r` is open. -/
 private theorem isOpen_span_pow (r : ℕ) :
     IsOpen ((Ideal.span {(p : PadicIntegralAlgebra K p)} ^ r : Ideal (PadicIntegralAlgebra K p)) :
       Set (PadicIntegralAlgebra K p)) := by
@@ -389,18 +405,18 @@ private theorem isOpen_span_pow (r : ℕ) :
   have h' := IsModuleTopology.isOpen_smul_top (M := PadicIntegralAlgebra K p) h
   rwa [← restrictScalars_span_pow, Submodule.coe_restrictScalars] at h'
 
-/-- Each principal unit group `H_r` is open in `O_pˣ`. -/
+/-- Each principal unit group $`H_r` is open in $`O_p^x`. -/
 theorem isOpen_principalUnits (r : ℕ) :
     IsOpen (principalUnits K p r : Set (PadicIntegralAlgebra K p)ˣ) :=
   Ideal.isOpen_principalUnitGroup (isOpen_span_pow K p r)
 
-/-- Each principal unit group `H_r` has finite index in the compact group `O_pˣ`. -/
+/-- Each principal unit group $`H_r` has finite index in the compact group $`O_p^x`. -/
 instance finiteIndex_principalUnits (r : ℕ) : (principalUnits K p r).FiniteIndex :=
   have := Subgroup.quotient_finite_of_isOpen _ (isOpen_principalUnits K p r)
   Subgroup.finiteIndex_of_finite_quotient
 
-/-- The principal unit groups meet in the identity: a unit congruent to `1` modulo every power of
-`p` is `1`. -/
+/-- The principal unit groups meet in the identity: a unit congruent to $`1` modulo every power of
+{lean}`p` is $`1`. -/
 theorem iInf_principalUnits : ⨅ r, principalUnits K p r = ⊥ := by
   refine eq_bot_iff.mpr fun u hu ↦ Subgroup.mem_bot.mpr <| Units.val_eq_one.mp <| sub_eq_zero.mp ?_
   have h := Ideal.iInf_pow_smul_eq_bot_of_isLocalRing (M := PadicIntegralAlgebra K p)
@@ -410,13 +426,13 @@ theorem iInf_principalUnits : ⨅ r, principalUnits K p r = ⊥ := by
   rw [← restrictScalars_span_pow, Submodule.restrictScalars_mem]
   exact Ideal.mem_principalUnitGroup.mp (Subgroup.mem_iInf.mp hu r)
 
-/-- Each principal unit group `H_r` is compact, being an open, hence closed, subgroup of the
-compact group `O_pˣ`. -/
+/-- Each principal unit group $`H_r` is compact, being an open, hence closed, subgroup of the
+compact group $`O_p^x`. -/
 theorem isCompact_principalUnits (r : ℕ) :
     IsCompact (principalUnits K p r : Set (PadicIntegralAlgebra K p)ˣ) :=
   (Subgroup.isClosed_of_isOpen _ (isOpen_principalUnits K p r)).isCompact
 
-/-- The principal unit groups `H_r` form a basis of neighbourhoods of `1` in `O_pˣ`. -/
+/-- The principal unit groups $`H_r` form a basis of neighbourhoods of $`1` in $`O_p^x`. -/
 theorem hasBasis_nhds_one_principalUnits :
     (𝓝 (1 : (PadicIntegralAlgebra K p)ˣ)).HasBasis (fun _ ↦ True)
       fun r ↦ (principalUnits K p r : Set (PadicIntegralAlgebra K p)ˣ) := by
@@ -431,20 +447,21 @@ theorem hasBasis_nhds_one_principalUnits :
     (by rwa [hinter, nhdsSet_singleton])
   exact ⟨r, trivial, hr⟩
 
-/-- The unit group `O_pˣ` is a nonarchimedean group: the open subgroups `H_r` form a basis of
-neighbourhoods of `1`. Each `H_r` is then totally disconnected, by
-`NonarchimedeanGroup.instTotallySeparated`. -/
+/-- The unit group $`O_p^x` is a nonarchimedean group: the open subgroups $`H_r` form a basis of
+neighbourhoods of $`1`. Each $`H_r` is then totally disconnected, by
+{name}`NonarchimedeanGroup.instTotallySeparated`. -/
 instance : NonarchimedeanGroup (PadicIntegralAlgebra K p)ˣ where
   is_nonarchimedean U hU := by
     obtain ⟨r, -, hr⟩ := (hasBasis_nhds_one_principalUnits K p).mem_iff.mp hU
     exact ⟨⟨principalUnits K p r, isOpen_principalUnits K p r⟩, hr⟩
 
-/-- Each principal unit group `H_r` is a compact group. -/
+/-- Each principal unit group $`H_r` is a compact group. -/
 instance (r : ℕ) : CompactSpace (principalUnits K p r) :=
   isCompact_iff_compactSpace.mp (isCompact_principalUnits K p r)
 
 variable {K p} in
-/-- The `p`-power powers of a principal unit `u ∈ H_1` tend to `1`: `u ^ p ^ n ∈ H_(n + 1)`. -/
+/-- The {lean}`p`-power powers of a principal unit $`u \in H_1` tend to $`1`:
+$`u^{p^n} \in H_{n + 1}`. -/
 theorem tendsto_pow_prime_pow_of_mem_principalUnits {u : (PadicIntegralAlgebra K p)ˣ}
     (hu : u ∈ principalUnits K p 1) : Tendsto (fun n ↦ u ^ p ^ n) atTop (𝓝 1) := by
   refine (hasBasis_nhds_one_principalUnits K p).tendsto_right_iff.mpr fun r _ ↦ ?_
@@ -457,12 +474,12 @@ theorem tendsto_pow_prime_pow_of_mem_principalUnits {u : (PadicIntegralAlgebra K
 
 end PrincipalUnits
 
-/-! ### The continuous norm on `O_pˣ` -/
+/-! ### The continuous norm on $`O_p^x` -/
 
 section NormUnits
 
-/-- The **continuous norm on units** `N_p : O_pˣ →ₜ* ℤ_pˣ`, given by `TauCeti.Algebra.normUnits`
-equipped with continuity from the module topology on `O_p`. -/
+/-- The *continuous norm on units* $`N_p`, from $`O_p^x` to $`\mathbb{Z}_p^x`, given by
+{name}`TauCeti.Algebra.normUnits` equipped with continuity from the module topology on $`O_p`. -/
 noncomputable def normUnitsContinuous : (PadicIntegralAlgebra K p)ˣ →ₜ* ℤ_[p]ˣ :=
   ContinuousMonoidHom.unitsMap
     ⟨Algebra.norm ℤ_[p], TauCeti.continuous_algebraNorm ℤ_[p] (PadicIntegralAlgebra K p)⟩
@@ -480,8 +497,8 @@ theorem coe_normUnitsContinuous_apply (x : (PadicIntegralAlgebra K p)ˣ) :
     (normUnitsContinuous K p x : ℤ_[p]) = Algebra.norm ℤ_[p] (x : PadicIntegralAlgebra K p) := by
   simp [normUnitsContinuous]
 
-/-- The norm maps the principal unit group `H_r = 1 + pʳ O_p` into the principal unit group
-`1 + pʳ ℤ_p`. -/
+/-- The norm maps the principal unit group $`H_r = 1 + p^r O_p` into the principal unit group
+$`1 + p^r \mathbb{Z}_p`. -/
 theorem normUnitsContinuous_mem_unitsPrincipal {r : ℕ} {u : (PadicIntegralAlgebra K p)ˣ}
     (hu : u ∈ principalUnits K p r) :
     normUnitsContinuous K p u ∈ TauCeti.unitsPrincipal p r := by
@@ -497,7 +514,7 @@ section NumberField
 
 variable [NumberField K]
 
-/-- On a scalar unit `a ∈ ℤ_pˣ`, the norm is `a ^ [K : ℚ]`. -/
+/-- On a scalar unit $`a \in \mathbb{Z}_p^x`, the norm is $`a^{[K : \mathbb{Q}]}`. -/
 @[simp]
 theorem normUnitsContinuous_unitsMap_algebraMap_padicInt (a : ℤ_[p]ˣ) :
     normUnitsContinuous K p
@@ -507,7 +524,7 @@ theorem normUnitsContinuous_unitsMap_algebraMap_padicInt (a : ℤ_[p]ˣ) :
   exact (DFunLike.congr_fun (toMonoidHom_normUnitsContinuous (K := K) (p := p)) _).trans
     (TauCeti.Algebra.normUnits_unitsMap_algebraMap ℤ_[p] a)
 
-/-- The norm of `-1 ∈ O_pˣ` is `(-1) ^ [K : ℚ]`. -/
+/-- The norm of $`-1 \in O_p^x` is $`(-1)^{[K : \mathbb{Q}]}`. -/
 @[simp]
 theorem normUnitsContinuous_neg_one :
     normUnitsContinuous K p (-1) = (-1 : ℤ_[p]ˣ) ^ Module.finrank ℚ K := by
@@ -516,7 +533,8 @@ theorem normUnitsContinuous_neg_one :
     Units.ext (by simp)
   rw [h, normUnitsContinuous_unitsMap_algebraMap_padicInt]
 
-/-- On the image of a global unit `u ∈ (𝓞 K)ˣ`, the norm is `N_{K/ℚ}(u)` read in `ℤ_pˣ`. -/
+/-- On the image of a global unit $`u \in (\mathcal{O} K)^x`, the norm is $`N_{K/\mathbb{Q}}(u)`
+read in $`\mathbb{Z}_p^x`. -/
 @[simp]
 theorem normUnitsContinuous_unitsMap_algebraMap_ringOfIntegers (u : (𝓞 K)ˣ) :
     normUnitsContinuous K p
@@ -525,21 +543,21 @@ theorem normUnitsContinuous_unitsMap_algebraMap_ringOfIntegers (u : (𝓞 K)ˣ) 
   (DFunLike.congr_fun (toMonoidHom_normUnitsContinuous (K := K) (p := p)) _).trans
     (normUnits_unitsMap_algebraMap K p u)
 
-/-- A global unit of norm `1` has norm `1` in `O_pˣ`. -/
+/-- A global unit of norm $`1` has norm $`1` in $`O_p^x`. -/
 theorem normUnitsContinuous_unitsMap_algebraMap_eq_one_of_norm_eq_one {u : (𝓞 K)ˣ}
     (hu : Algebra.norm ℤ (u : 𝓞 K) = 1) :
     normUnitsContinuous K p
         (Units.map (algebraMap (𝓞 K) (PadicIntegralAlgebra K p) : 𝓞 K →* _) u) = 1 :=
   Units.ext <| by simp [hu]
 
-/-- A global unit of norm `-1` has norm `-1` in `O_pˣ`. -/
+/-- A global unit of norm $`-1` has norm $`-1` in $`O_p^x`. -/
 theorem normUnitsContinuous_unitsMap_algebraMap_eq_neg_one_of_norm_eq_neg_one {u : (𝓞 K)ˣ}
     (hu : Algebra.norm ℤ (u : 𝓞 K) = -1) :
     normUnitsContinuous K p
         (Units.map (algebraMap (𝓞 K) (PadicIntegralAlgebra K p) : 𝓞 K →* _) u) = -1 :=
   Units.ext <| by simp [hu]
 
-/-- A totally positive global unit has norm `1` in `O_pˣ`. -/
+/-- A totally positive global unit has norm $`1` in $`O_p^x`. -/
 theorem normUnitsContinuous_unitsMap_algebraMap_eq_one_of_isTotallyPositive {u : (𝓞 K)ˣ}
     (hu : NumberField.IsTotallyPositive ((u : 𝓞 K) : K)) :
     normUnitsContinuous K p
@@ -547,8 +565,8 @@ theorem normUnitsContinuous_unitsMap_algebraMap_eq_one_of_isTotallyPositive {u :
   normUnitsContinuous_unitsMap_algebraMap_eq_one_of_norm_eq_one
     (Units.norm_eq_one_of_isTotallyPositive u hu)
 
-/-- A global unit congruent to `1` modulo an integer `N` not dividing `2` (in particular any
-`N ≥ 4`) has norm `1` in `O_pˣ`, with no total-positivity or prime-to-`p` hypothesis. -/
+/-- A global unit congruent to $`1` modulo an integer {lean}`N` not dividing $`2` (in particular any
+$`N \ge 4`) has norm $`1` in $`O_p^x`, with no total-positivity or prime-to-{lean}`p` hypothesis. -/
 theorem normUnitsContinuous_unitsMap_algebraMap_eq_one_of_congruent_one {u : (𝓞 K)ˣ} {N : ℤ}
     (hN : ¬ N ∣ (2 : ℤ)) (hu : (u : 𝓞 K) - 1 ∈ Ideal.span {(N : 𝓞 K)}) :
     normUnitsContinuous K p
@@ -562,8 +580,9 @@ end NormUnits
 
 section Rat
 
-/-- For `K = ℚ`, the integral `p`-adic algebra `ℤ_p ⊗[ℤ] 𝓞 ℚ` is canonically isomorphic as a
-`ℤ_p`-algebra to `ℤ_p`. -/
+/-- For $`K = \mathbb{Q}`, the integral {lean}`p`-adic algebra
+$`\mathbb{Z}_p \otimes_{\mathbb{Z}} \mathcal{O} \mathbb{Q}` is canonically isomorphic as a
+$`\mathbb{Z}_p`-algebra to $`\mathbb{Z}_p`. -/
 noncomputable def ratAlgEquiv : PadicIntegralAlgebra ℚ p ≃ₐ[ℤ_[p]] ℤ_[p] :=
   (tensorProductEquiv ℚ p).symm.trans <|
     (Algebra.TensorProduct.congr AlgEquiv.refl Rat.ringOfIntegersEquiv.toIntAlgEquiv).trans
@@ -581,7 +600,8 @@ theorem ratAlgEquiv_algebraMap_ringOfIntegers (x : 𝓞 ℚ) :
   rw [← tensorProductEquiv_one_tmul]
   simp [ratAlgEquiv, -tensorProductEquiv_tmul]
 
-/-- For `K = ℚ`, the continuous isomorphism of unit groups `O_pˣ ≃ₜ* ℤ_pˣ`. -/
+/-- For $`K = \mathbb{Q}`, the continuous isomorphism of unit groups between $`O_p^x` and
+$`\mathbb{Z}_p^x`. -/
 noncomputable def ratUnitsEquiv : (PadicIntegralAlgebra ℚ p)ˣ ≃ₜ* ℤ_[p]ˣ :=
   Units.mapContinuousMulEquiv
     { toMulEquiv := (ratAlgEquiv p).toMulEquiv
@@ -605,7 +625,8 @@ theorem coe_ratUnitsEquiv_symm_apply (a : ℤ_[p]ˣ) :
   rw [← coe_ratUnitsEquiv_apply, ContinuousMulEquiv.apply_symm_apply, AlgEquiv.commutes]
   simp
 
-/-- For `K = ℚ`, the continuous norm on `O_pˣ` is the canonical identification `O_pˣ ≃ₜ* ℤ_pˣ`. -/
+/-- For $`K = \mathbb{Q}`, the continuous norm on $`O_p^x` is the canonical identification
+between $`O_p^x` and $`\mathbb{Z}_p^x`. -/
 @[simp]
 theorem normUnitsContinuous_rat (x : (PadicIntegralAlgebra ℚ p)ˣ) :
     normUnitsContinuous ℚ p x = ratUnitsEquiv p x := by

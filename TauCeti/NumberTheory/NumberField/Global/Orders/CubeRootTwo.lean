@@ -9,45 +9,57 @@ public import TauCeti.NumberTheory.NumberField.Global.Orders.IdealClassMonoid
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.Tactic.LinearCombination
 import TauCeti.FieldTheory.GaloisGroups.Cubic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A proper noninvertible ideal in a cubic order
 
-Every invertible fractional ideal of an order is proper, but the converse fails for orders that
-are not Gorenstein. This file verifies the standard counterexample. Let `K = ℚ(α)` with `α³ = 2`,
-let `O = ℤ + 2ℤα + 2ℤα²`, and let `A = 8ℤ + 2ℤα + 2ℤα²`. Then:
+Every invertible fractional ideal of an order is proper, but the converse fails for orders that are
+not Gorenstein. This file verifies the standard counterexample. Let $`K = \mathbb{Q}(\alpha)` with
+$`\alpha^3 = 2`, let $`O = \mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2`, and let
+$`A = 8\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2`. Then:
 
-* `O` is an order of `K`;
-* `A` is an ideal of `O` whose multiplier ring is exactly `O`, so `A` is proper;
-* `A` is not invertible: every element `b` with `b • A ⊆ O` has coordinates in `ℤ × ℤ × ½ℤ` in the
-  basis `1, α, α²`, so every product of an element of `A` with such a `b` has even coordinates and
-  `A * B` never contains `1`;
-* consequently the class of `A` in `IdealClassMonoid O` is not a unit, so `A` is a proper ideal
-  that has a class in the ideal class monoid but none in `Pic O`.
+* $`O` is an order of $`K`;
+* $`A` is an ideal of $`O` whose multiplier ring is exactly $`O`, so $`A` is proper;
+* $`A` is not invertible: every element $`b` with $`b \cdot A \subseteq O` has coordinates in
+  $`\mathbb{Z} \times \mathbb{Z} \times \tfrac{1}{2}\mathbb{Z}` in the basis $`1, \alpha, \alpha^2`,
+  so every product of an element of $`A` with such a $`b` has even coordinates and $`A \cdot B`
+  never contains $`1`;
+* consequently the class of $`A` in $`\operatorname{IdealClassMonoid}(O)` is not a unit, so $`A` is
+  a proper ideal that has a class in the ideal class monoid but none in $`\operatorname{Pic} O`.
 
-The statements are made for an arbitrary number field `K` of degree three over `ℚ` containing an
-element `α` with `α³ = 2`; `exists_finrank_eq_three_properFractionalIdeal_not_isUnit` records that
-`AdjoinRoot (X³ - 2)` is such a field.
+The statements are made for an arbitrary number field $`K` of degree three over $`\mathbb{Q}`
+containing an element $`\alpha` with $`\alpha^3 = 2`;
+{forward (full := TauCeti.GlobalNumberFields.exists_finrank_eq_three_properFractionalIdeal_not_isUnit)}`exists_finrank_eq_three_properFractionalIdeal_not_isUnit`
+records that $`\operatorname{AdjoinRoot}(X^3 - 2)` is such a field.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.cubeRootTwoOrder`: the order `ℤ + 2ℤα + 2ℤα²`.
-* `TauCeti.GlobalNumberFields.cubeRootTwoIdeal`: the fractional ideal `8ℤ + 2ℤα + 2ℤα²` of
-  `cubeRootTwoOrder`.
+* {forward}`TauCeti.GlobalNumberFields.cubeRootTwoOrder`: the order
+  $`\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2`.
+* {forward}`TauCeti.GlobalNumberFields.cubeRootTwoIdeal`: the fractional ideal
+  $`8\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2` of
+  {forward (full := TauCeti.GlobalNumberFields.cubeRootTwoOrder)}`cubeRootTwoOrder`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.isProperFractionalIdeal_cubeRootTwoIdeal`: the multiplier ring of
-  `cubeRootTwoIdeal` is `cubeRootTwoOrder`.
-* `TauCeti.GlobalNumberFields.not_isUnit_cubeRootTwoIdeal`: `cubeRootTwoIdeal` is not invertible.
-* `TauCeti.GlobalNumberFields.not_isUnit_mkIdealClassMonoid_cubeRootTwoIdeal`: its class in the
-  ideal class monoid is not a unit.
-* `TauCeti.GlobalNumberFields.exists_finrank_eq_three_properFractionalIdeal_not_isUnit`: some cubic
-  number field has an order with a proper fractional ideal whose ideal class is not a unit.
+* {forward}`TauCeti.GlobalNumberFields.isProperFractionalIdeal_cubeRootTwoIdeal`: the multiplier
+  ring of {forward (full := TauCeti.GlobalNumberFields.cubeRootTwoIdeal)}`cubeRootTwoIdeal` is
+  {forward (full := TauCeti.GlobalNumberFields.cubeRootTwoOrder)}`cubeRootTwoOrder`.
+* {forward}`TauCeti.GlobalNumberFields.not_isUnit_cubeRootTwoIdeal`:
+  {forward (full := TauCeti.GlobalNumberFields.cubeRootTwoIdeal)}`cubeRootTwoIdeal` is not
+  invertible.
+* {forward}`TauCeti.GlobalNumberFields.not_isUnit_mkIdealClassMonoid_cubeRootTwoIdeal`: its class in
+  the ideal class monoid is not a unit.
+* {forward}`TauCeti.GlobalNumberFields.exists_finrank_eq_three_properFractionalIdeal_not_isUnit`:
+  some cubic number field has an order with a proper fractional ideal whose ideal class is not a
+  unit.
 
 ## References
 
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2, where this
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2, where this
   order and ideal are the explicit proper noninvertible example.
 -/
 
@@ -61,12 +73,12 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K] {α : K}
 
-/-! ### Coordinates in the basis `1, α, α²` -/
+/-! ### Coordinates in the basis $`1, \alpha, \alpha^2` -/
 
 section Coordinates
 
-/-- If `α³ = 2`, then `1, α, α²` are linearly independent over `ℚ`, since `X³ - 2` is irreducible
-over `ℚ`. -/
+/-- If $`\alpha^3 = 2`, then $`1, \alpha, \alpha^2` are linearly independent over $`\mathbb{Q}`,
+since $`X^3 - 2` is irreducible over $`\mathbb{Q}`. -/
 private theorem linearIndependent_pow_of_pow_three_eq_two (hα : α ^ 3 = 2) :
     LinearIndependent ℚ fun i : Fin 3 => α ^ (i : ℕ) := by
   have hmin : minpoly ℚ α = X ^ 3 - 2 := minpoly_eq_X_pow_three_sub_two hα
@@ -76,7 +88,7 @@ private theorem linearIndependent_pow_of_pow_three_eq_two (hα : α ^ 3 = 2) :
   have h := linearIndependent_pow (K := ℚ) α
   rwa [hdeg] at h
 
-/-- Rational coordinates in the basis `1, α, α²` are unique. -/
+/-- Rational coordinates in the basis $`1, \alpha, \alpha^2` are unique. -/
 private theorem coords_eq_of_pow_three_eq_two (hα : α ^ 3 = 2) {a b c a' b' c' : ℚ}
     (h : (a : K) + b * α + c * α ^ 2 = a' + b' * α + c' * α ^ 2) :
     a = a' ∧ b = b' ∧ c = c' := by
@@ -91,8 +103,8 @@ private theorem coords_eq_of_pow_three_eq_two (hα : α ^ 3 = 2) {a b c a' b' c'
   · simpa [sub_eq_zero] using h0 1
   · simpa [sub_eq_zero] using h0 2
 
-/-- In a cubic field containing `α` with `α³ = 2`, every element has rational coordinates in the
-basis `1, α, α²`. -/
+/-- In a cubic field containing {lean}`α` with $`\alpha^3 = 2`, every element has rational
+coordinates in the basis $`1, \alpha, \alpha^2`. -/
 private theorem exists_coords_of_pow_three_eq_two (hα : α ^ 3 = 2)
     (hK : Module.finrank ℚ K = 3) (x : K) :
     ∃ a b c : ℚ, x = a + b * α + c * α ^ 2 := by
@@ -106,11 +118,12 @@ private theorem exists_coords_of_pow_three_eq_two (hα : α ^ 3 = 2)
 
 end Coordinates
 
-/-! ### The order `ℤ + 2ℤα + 2ℤα²` -/
+/-! ### The order $`\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2` -/
 
 section Order
 
-/-- The `ℤ`-subalgebra `ℤ + 2ℤα + 2ℤα²` of `K`, for `α³ = 2`. -/
+/-- The $`\mathbb{Z}`-subalgebra $`\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2` of
+{lean}`K`, for $`\alpha^3 = 2`. -/
 private def cubeRootTwoSubalgebra (hα : α ^ 3 = 2) : Subalgebra ℤ K where
   carrier := {x | ∃ a b c : ℤ, x = a + 2 * b * α + 2 * c * α ^ 2}
   mul_mem' := by
@@ -124,7 +137,8 @@ private def cubeRootTwoSubalgebra (hα : α ^ 3 = 2) : Subalgebra ℤ K where
     exact ⟨a + a', b + b', c + c', by push_cast; ring⟩
   algebraMap_mem' n := ⟨n, 0, 0, by simp⟩
 
-/-- The order `ℤ + 2ℤα + 2ℤα²` in a cubic field containing a cube root `α` of `2`. -/
+/-- The order $`\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2` in a cubic field containing a
+cube root {lean}`α` of $`2`. -/
 def cubeRootTwoOrder (hα : α ^ 3 = 2) (hK : Module.finrank ℚ K = 3) : NumberFieldOrder K where
   toSubalgebra := cubeRootTwoSubalgebra hα
   finite := by
@@ -156,7 +170,8 @@ def cubeRootTwoOrder (hα : α ^ 3 = 2) (hK : Module.finrank ℚ K = 3) : Number
 
 variable (hα : α ^ 3 = 2) (hK : Module.finrank ℚ K = 3)
 
-/-- Membership in `cubeRootTwoOrder`: the elements `a + 2bα + 2cα²` with `a, b, c ∈ ℤ`. -/
+/-- Membership in {name}`cubeRootTwoOrder`: the elements $`a + 2b\alpha + 2c\alpha^2` with
+$`a, b, c \in \mathbb{Z}`. -/
 @[simp]
 theorem mem_cubeRootTwoOrder {x : K} :
     x ∈ (cubeRootTwoOrder hα hK).toSubalgebra ↔
@@ -165,13 +180,14 @@ theorem mem_cubeRootTwoOrder {x : K} :
 
 end Order
 
-/-! ### The ideal `8ℤ + 2ℤα + 2ℤα²` -/
+/-! ### The ideal $`8\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2` -/
 
 section Ideal
 
 variable (hα : α ^ 3 = 2) (hK : Module.finrank ℚ K = 3)
 
-/-- The `cubeRootTwoOrder`-submodule `8ℤ + 2ℤα + 2ℤα²` of `K`. -/
+/-- The {name}`cubeRootTwoOrder`-submodule $`8\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2`
+of {lean}`K`. -/
 private def cubeRootTwoSubmodule : Submodule (cubeRootTwoOrder hα hK).toSubalgebra K where
   carrier := {x | ∃ a b c : ℤ, x = 8 * a + 2 * b * α + 2 * c * α ^ 2}
   add_mem' := by
@@ -186,23 +202,26 @@ private def cubeRootTwoSubmodule : Submodule (cubeRootTwoOrder hα hK).toSubalge
     push_cast
     linear_combination (4 * c * b' + 4 * b * c' + 4 * c * c' * α) * hα
 
-/-- The fractional ideal `8ℤ + 2ℤα + 2ℤα²` of the order `ℤ + 2ℤα + 2ℤα²`. It is contained in the
-order, it is proper (`isProperFractionalIdeal_cubeRootTwoIdeal`), and it is not invertible
-(`not_isUnit_cubeRootTwoIdeal`). -/
+/-- The fractional ideal $`8\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2` of the order
+$`\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2`. It is contained in the order, it is proper
+({forward}`isProperFractionalIdeal_cubeRootTwoIdeal`), and it is not invertible
+({forward}`not_isUnit_cubeRootTwoIdeal`). -/
 def cubeRootTwoIdeal : FractionalIdeal (cubeRootTwoOrder hα hK).toSubalgebra⁰ K :=
   ⟨cubeRootTwoSubmodule hα hK, 1, Submonoid.one_mem _, by
     rintro _ ⟨a, b, c, rfl⟩
     rw [one_smul]
     exact ⟨⟨8 * a + 2 * b * α + 2 * c * α ^ 2, 8 * a, b, c, by push_cast; ring⟩, rfl⟩⟩
 
-/-- Membership in `cubeRootTwoIdeal`: the elements `8a + 2bα + 2cα²` with `a, b, c ∈ ℤ`. -/
+/-- Membership in {name}`cubeRootTwoIdeal`: the elements $`8a + 2b\alpha + 2c\alpha^2` with
+$`a, b, c \in \mathbb{Z}`. -/
 @[simp]
 theorem mem_cubeRootTwoIdeal {x : K} :
     x ∈ cubeRootTwoIdeal hα hK ↔ ∃ a b c : ℤ, x = 8 * a + 2 * b * α + 2 * c * α ^ 2 :=
   Iff.rfl
 
-/-- The multiplier ring of `8ℤ + 2ℤα + 2ℤα²` is exactly `ℤ + 2ℤα + 2ℤα²`, so this ideal is a
-proper fractional ideal of the order. -/
+/-- The multiplier ring of $`8\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2` is exactly
+$`\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2`, so this ideal is a proper fractional ideal
+of the order. -/
 theorem isProperFractionalIdeal_cubeRootTwoIdeal :
     (cubeRootTwoOrder hα hK).IsProperFractionalIdeal (cubeRootTwoIdeal hα hK) := by
   rw [NumberFieldOrder.isProperFractionalIdeal_iff]
@@ -226,8 +245,9 @@ theorem isProperFractionalIdeal_cubeRootTwoIdeal :
   push_cast
   ring
 
-/-- If `x` multiplies `8ℤ + 2ℤα + 2ℤα²` into `ℤ + 2ℤα + 2ℤα²`, then every product of `x` with an
-element of the ideal has even integer coordinates in the basis `1, α, α²`. -/
+/-- If {lean}`x` multiplies $`8\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2` into
+$`\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2`, then every product of {lean}`x` with an
+element of the ideal has even integer coordinates in the basis $`1, \alpha, \alpha^2`. -/
 private theorem exists_even_coords_mul (x : K)
     (hx : ∀ y ∈ cubeRootTwoIdeal hα hK, y * x ∈ (cubeRootTwoOrder hα hK).toSubalgebra)
     {y : K} (hy : y ∈ cubeRootTwoIdeal hα hK) :
@@ -253,8 +273,9 @@ private theorem exists_even_coords_mul (x : K)
   push_cast
   linear_combination (v * b' + 2 * w * c + w * b' * α) * hα
 
-/-- The fractional ideal `8ℤ + 2ℤα + 2ℤα²` of `ℤ + 2ℤα + 2ℤα²` is not invertible, although it is
-proper by `isProperFractionalIdeal_cubeRootTwoIdeal`. -/
+/-- The fractional ideal $`8\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2` of
+$`\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2` is not invertible, although it is proper by
+{name}`isProperFractionalIdeal_cubeRootTwoIdeal`. -/
 theorem not_isUnit_cubeRootTwoIdeal : ¬ IsUnit (cubeRootTwoIdeal hα hK) := by
   intro hA
   obtain ⟨B, hAB⟩ := hA.exists_right_inv
@@ -276,8 +297,9 @@ theorem not_isUnit_cubeRootTwoIdeal : ¬ IsUnit (cubeRootTwoIdeal hα hK) := by
   have h0' : (1 : ℤ) = 2 * a := by exact_mod_cast h0
   omega
 
-/-- The class of the proper ideal `8ℤ + 2ℤα + 2ℤα²` in the ideal class monoid of
-`ℤ + 2ℤα + 2ℤα²` is not a unit, so it is not the image of any class in the Picard group. -/
+/-- The class of the proper ideal $`8\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2` in the
+ideal class monoid of $`\mathbb{Z} + 2\mathbb{Z}\alpha + 2\mathbb{Z}\alpha^2` is not a unit, so it
+is not the image of any class in the Picard group. -/
 theorem not_isUnit_mkIdealClassMonoid_cubeRootTwoIdeal :
     ¬ IsUnit ((cubeRootTwoOrder hα hK).mkIdealClassMonoid
       ⟨cubeRootTwoIdeal hα hK, isProperFractionalIdeal_cubeRootTwoIdeal hα hK⟩) := by
@@ -289,8 +311,10 @@ end Ideal
 /-! ### A cubic field containing a cube root of two -/
 
 /-- Some cubic number field has an order with a proper fractional ideal whose class in the ideal
-class monoid is not a unit. The field is `ℚ(∛2) = AdjoinRoot (X³ - 2)`, the order is
-`ℤ + 2ℤ∛2 + 2ℤ∛4`, and the ideal is `8ℤ + 2ℤ∛2 + 2ℤ∛4`. -/
+class monoid is not a unit. The field is $`\mathbb{Q}(\sqrt[3]{2})` =
+{lean}`AdjoinRoot (X ^ 3 - 2 : ℚ[X])`, the order is
+$`\mathbb{Z} + 2\mathbb{Z}\sqrt[3]{2} + 2\mathbb{Z}\sqrt[3]{4}`, and the ideal is
+$`8\mathbb{Z} + 2\mathbb{Z}\sqrt[3]{2} + 2\mathbb{Z}\sqrt[3]{4}`. -/
 theorem exists_finrank_eq_three_properFractionalIdeal_not_isUnit :
     ∃ (F : Type) (_ : Field F) (_ : NumberField F), Module.finrank ℚ F = 3 ∧
       ∃ (O : NumberFieldOrder F) (I : O.properFractionalIdeals),

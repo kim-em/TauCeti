@@ -7,64 +7,71 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMType.Basic
 public import TauCeti.NumberTheory.NumberField.Global.InfinityType.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical algebraic infinity types
 
-Let `Φ` be a CM type of a field `K`, and write `ιΦ = star Φ` for the complementary type. An
-algebraic infinity type `μ` of `K`, an integer exponent at each complex embedding, is **critical
-for `Φ`** when it is negative exactly on `Φ`. Equivalently `μ = β - α` with `α : Φ → ℕ` strictly
-positive and `β : ιΦ → ℕ`: the value index `α = -μ` on `Φ` and the dual index `β = μ` on `ιΦ`.
-The derivative index is `a = α - 1`, so `μ = -(a + 1)` on `Φ`. The monomial of `μ` is then
-`λ ↦ λ ^ (β - α) = ∏_{σ ∈ ιΦ} σ(λ) ^ β(σ) / ∏_{σ ∈ Φ} σ(λ) ^ α(σ)`; it is the value at `(λ)`,
-for `λ ≡ 1` modulo the conductor, of an algebraic Hecke character with ideal exponent `μ`. Such
-characters, indexed by `(a, β)`, are the ones whose `L`-values at `s = 0` are critical.
+Let $`\Phi` be a CM type of a field $`K`, and write $`\iota\Phi = \operatorname{star}(\Phi)` for the
+complementary type. An algebraic infinity type $`\mu` of $`K`, an integer exponent at each complex
+embedding, is *critical for $`\Phi`* when it is negative exactly on $`\Phi`. Equivalently
+$`\mu = \beta - \alpha` with $`\alpha : \Phi \to \mathbb{N}` strictly positive and
+$`\beta : \iota\Phi \to \mathbb{N}`: the value index $`\alpha = -\mu` on $`\Phi` and the dual index
+$`\beta = \mu` on $`\iota\Phi`. The derivative index is $`a = \alpha - 1`, so $`\mu = -(a + 1)` on
+$`\Phi`. The monomial of $`\mu` is then
+$`\lambda \mapsto \lambda^{\beta - \alpha} = \prod_{\sigma \in \iota\Phi} \sigma(\lambda)^{\beta(\sigma)} / \prod_{\sigma \in \Phi} \sigma(\lambda)^{\alpha(\sigma)}`;
+it is the value at $`(\lambda)`, for $`\lambda \equiv 1` modulo the conductor, of an algebraic Hecke
+character with ideal exponent $`\mu`. Such characters, indexed by $`(a, \beta)`, are the ones whose
+$`L`-values at $`s = 0` are critical.
 
-Without a choice of `Φ`, the type `μ` is **critical** when its negative support
-`Σ_μ = {σ | μ σ < 0}` is a CM type; this CM type is then the only one for which `μ` is critical.
-An algebraic infinity type that takes the same value at an embedding and its conjugate, such as a
-constant one, is never critical.
+Without a choice of $`\Phi`, the type $`\mu` is *critical* when its negative support
+$`\Sigma_\mu = \{\sigma \mid \mu(\sigma) < 0\}` is a CM type; this CM type is then the only one for
+which $`\mu` is critical. An algebraic infinity type that takes the same value at an embedding and
+its conjugate, such as a constant one, is never critical.
 
-Norm pullback along an extension `L / K` preserves criticality, from `Φ` to the induced CM type
-on `L`, and keeps the indices at every embedding of `L` above a fixed embedding of `K`. For an
+Norm pullback along an extension $`L / K` preserves criticality, from $`\Phi` to the induced CM type
+on $`L`, and keeps the indices at every embedding of $`L` above a fixed embedding of $`K`. For an
 algebraic extension criticality also descends, so the negative support of a pulled-back critical
 type is the CM type induced from the negative support below.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.IsCriticalFor μ Φ`: `μ` is negative exactly
-  on the CM type `Φ`.
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.IsCritical μ`: `μ` is critical for some CM
-  type, and `TauCeti.GlobalNumberFields.AlgebraicInfinityType.criticalCMType μ h`: that CM type,
-  the negative support `{σ | μ σ < 0}`.
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.valueIndex`,
-  `TauCeti.GlobalNumberFields.AlgebraicInfinityType.derivIndex`,
-  `TauCeti.GlobalNumberFields.AlgebraicInfinityType.dualIndex`: the indices `α = -μ` and
-  `a = α - 1` on `Φ`, and `β = μ` on `ιΦ`.
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.ofIndices Φ a β`: the critical type
-  `β - (a + 1)` for `Φ`.
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.criticalIndexEquiv Φ`: the critical types for
-  `Φ` correspond to the pairs `(a, β)` of natural-number indices.
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.IsCriticalFor` μ Φ: $`\mu` is negative
+  exactly on the CM type $`\Phi`.
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.IsCritical` μ: $`\mu` is critical for
+  some CM type, and {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.criticalCMType` μ h:
+  that CM type, the negative support $`\{\sigma \mid \mu(\sigma) < 0\}`.
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.valueIndex`,
+  {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.derivIndex`,
+  {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.dualIndex`: the indices
+  $`\alpha = -\mu` and $`a = \alpha - 1` on $`\Phi`, and $`\beta = \mu` on $`\iota\Phi`.
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.ofIndices` Φ a β: the critical type
+  $`\beta - (a + 1)` for $`\Phi`.
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.criticalIndexEquiv` Φ: the critical
+  types for $`\Phi` correspond to the pairs $`(a, \beta)` of natural-number indices.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.isCritical_iff`: `μ` is critical exactly when
-  `μ` is negative at the conjugate of each embedding at which it is nonnegative, and conversely.
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.isCriticalFor_iff_eq_criticalCMType`: a
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.isCritical_iff`: $`\mu` is critical
+  exactly when $`\mu` is negative at the conjugate of each embedding at which it is nonnegative, and
+  conversely.
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.isCriticalFor_iff_eq_criticalCMType`: a
   critical type is critical for exactly one CM type.
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.not_isCritical_of_apply_star_eq`: a type with
-  equal exponents at an embedding and its conjugate is not critical.
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.IsCriticalFor.coe_embeddingCharacter_apply`:
-  the monomial of a critical type is `x ^ (β - α)`.
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.isCriticalFor_baseChange_induced_iff`,
-  `TauCeti.GlobalNumberFields.AlgebraicInfinityType.isCritical_baseChange_iff`: along an
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.not_isCritical_of_apply_star_eq`: a
+  type with equal exponents at an embedding and its conjugate is not critical.
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.IsCriticalFor.coe_embeddingCharacter_apply`:
+  the monomial of a critical type is $`x^{\beta - \alpha}`.
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.isCriticalFor_baseChange_induced_iff`,
+  {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.isCritical_baseChange_iff`: along an
   algebraic extension, norm pullback preserves and reflects criticality.
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.criticalCMType_baseChange`: the negative
-  support of a pulled-back critical type is induced from the negative support below.
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.valueIndex_baseChange`,
-  `TauCeti.GlobalNumberFields.AlgebraicInfinityType.derivIndex_baseChange`,
-  `TauCeti.GlobalNumberFields.AlgebraicInfinityType.dualIndex_baseChange`: the indices of a pulled
-  back type are those of the type below at the restricted embedding.
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.criticalCMType_baseChange`: the
+  negative support of a pulled-back critical type is induced from the negative support below.
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.valueIndex_baseChange`,
+  {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.derivIndex_baseChange`,
+  {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.dualIndex_baseChange`: the indices of a
+  pulled back type are those of the type below at the restricted embedding.
 
 ## References
 
@@ -87,8 +94,9 @@ variable {K : Type*} [Field K]
 
 /-! ### Negative support and criticality -/
 
-/-- An algebraic infinity type `μ` is **critical for the CM type `Φ`** when it is negative
-exactly on `Φ`: `μ = β - α` with `α ≥ 1` on `Φ` and `β ≥ 0` on the complementary type. -/
+/-- An algebraic infinity type {lean}`μ` is *critical for the CM type {lean}`Φ`* when it is negative
+exactly on {lean}`Φ`: $`\mu = \beta - \alpha` with $`\alpha \ge 1` on {lean}`Φ` and $`\beta \ge 0`
+on the complementary type. -/
 def IsCriticalFor (μ : AlgebraicInfinityType K) (Φ : CMType K) : Prop :=
   ∀ σ : K →+* ℂ, σ ∈ Φ ↔ μ σ < 0
 
@@ -96,13 +104,13 @@ theorem isCriticalFor_def {μ : AlgebraicInfinityType K} {Φ : CMType K} :
     μ.IsCriticalFor Φ ↔ ∀ σ : K →+* ℂ, σ ∈ Φ ↔ μ σ < 0 :=
   Iff.rfl
 
-/-- `μ` is critical for `Φ` exactly when `Φ` is its negative support. -/
+/-- {lean}`μ` is critical for {lean}`Φ` exactly when {lean}`Φ` is its negative support. -/
 theorem isCriticalFor_iff_coe_eq {μ : AlgebraicInfinityType K} {Φ : CMType K} :
     μ.IsCriticalFor Φ ↔ (Φ : Set (K →+* ℂ)) = {σ | μ σ < 0} := by
   simp only [IsCriticalFor, Set.ext_iff, Set.mem_ofPred_eq, SetLike.mem_coe]
 
-/-- Criticality for `Φ` as sign conditions: `μ` is negative on `Φ` and nonnegative on the
-complementary type `ιΦ`. -/
+/-- Criticality for {lean}`Φ` as sign conditions: {lean}`μ` is negative on {lean}`Φ` and nonnegative
+on the complementary type $`\iota\Phi`. -/
 theorem isCriticalFor_iff {μ : AlgebraicInfinityType K} {Φ : CMType K} :
     μ.IsCriticalFor Φ ↔ (∀ σ ∈ Φ, μ σ < 0) ∧ ∀ σ ∈ star Φ, 0 ≤ μ σ := by
   simp only [IsCriticalFor, CMType.mem_star]
@@ -133,7 +141,7 @@ theorem unique {Ψ : CMType K} (hΦ : μ.IsCriticalFor Φ) (hΨ : μ.IsCriticalF
 
 end IsCriticalFor
 
-/-- An algebraic infinity type is **critical** when it is critical for some CM type, that is,
+/-- An algebraic infinity type is *critical* when it is critical for some CM type, that is,
 when its negative support is a CM type. -/
 def IsCritical (μ : AlgebraicInfinityType K) : Prop :=
   ∃ Φ : CMType K, μ.IsCriticalFor Φ
@@ -142,16 +150,17 @@ theorem IsCriticalFor.isCritical {μ : AlgebraicInfinityType K} {Φ : CMType K}
     (h : μ.IsCriticalFor Φ) : μ.IsCritical :=
   ⟨Φ, h⟩
 
-/-- `μ` is critical exactly when, for each embedding `σ`, the exponent at the conjugate of `σ`
-is negative if and only if the exponent at `σ` is not: the negative support contains exactly one
-embedding of each conjugate pair. -/
+/-- {lean}`μ` is critical exactly when, for each embedding $`\sigma`, the exponent at the conjugate
+of $`\sigma` is negative if and only if the exponent at $`\sigma` is not: the negative support
+contains exactly one embedding of each conjugate pair. -/
 theorem isCritical_iff {μ : AlgebraicInfinityType K} :
     μ.IsCritical ↔ ∀ σ : K →+* ℂ, μ (star σ) < 0 ↔ 0 ≤ μ σ := by
   refine ⟨fun ⟨Φ, h⟩ σ ↦ ?_, fun h ↦ ⟨⟨{σ | μ σ < 0}, fun σ ↦ ?_⟩, fun σ ↦ Iff.rfl⟩⟩
   · rw [← h, Φ.star_mem_iff, h, not_lt]
   · rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, h, not_lt]
 
-/-- The CM type `Σ_μ = {σ | μ σ < 0}` of a critical type `μ`: its negative support. -/
+/-- The CM type $`\Sigma_\mu = \{\sigma \mid \mu(\sigma) < 0\}` of a critical type {lean}`μ`: its
+negative support. -/
 def criticalCMType (μ : AlgebraicInfinityType K) (h : μ.IsCritical) : CMType K where
   carrier := {σ | μ σ < 0}
   star_mem_iff' σ := by
@@ -178,24 +187,24 @@ theorem isCriticalFor_iff_eq_criticalCMType {μ : AlgebraicInfinityType K} (h : 
     fun hΦ ↦ hΦ ▸ isCriticalFor_criticalCMType h⟩
 
 /-- A type with equal exponents at some embedding and its conjugate is not critical. In
-particular a constant type is not critical once `K` has a complex embedding. -/
+particular a constant type is not critical once {lean}`K` has a complex embedding. -/
 theorem not_isCritical_of_apply_star_eq {μ : AlgebraicInfinityType K} (σ : K →+* ℂ)
     (h : μ (star σ) = μ σ) : ¬μ.IsCritical :=
   fun ⟨_, hΦ⟩ ↦ hΦ.apply_star_ne σ h
 
 /-! ### Critical indices -/
 
-/-- The **value index** `α = -μ` of `μ` on the embeddings of `Φ`, truncated at zero. For a type
-critical for `Φ` it is strictly positive. -/
+/-- The *value index* $`\alpha = -\mu` of {lean}`μ` on the embeddings of {lean}`Φ`, truncated at
+zero. For a type critical for {lean}`Φ` it is strictly positive. -/
 def valueIndex (μ : AlgebraicInfinityType K) (Φ : CMType K) (σ : Φ) : ℕ :=
   (-μ σ).toNat
 
-/-- The **derivative index** `a = α - 1` of `μ` on the embeddings of `Φ`. -/
+/-- The *derivative index* $`a = \alpha - 1` of {lean}`μ` on the embeddings of {lean}`Φ`. -/
 def derivIndex (μ : AlgebraicInfinityType K) (Φ : CMType K) (σ : Φ) : ℕ :=
   μ.valueIndex Φ σ - 1
 
-/-- The **dual index** `β = μ` of `μ` on the embeddings of the complementary type `ιΦ`,
-truncated at zero. -/
+/-- The *dual index* $`\beta = \mu` of {lean}`μ` on the embeddings of the complementary type
+$`\iota\Phi`, truncated at zero. -/
 def dualIndex (μ : AlgebraicInfinityType K) (Φ : CMType K) (σ : ↥(star Φ)) : ℕ :=
   (μ σ).toNat
 
@@ -215,7 +224,7 @@ namespace IsCriticalFor
 
 variable {μ : AlgebraicInfinityType K} {Φ : CMType K}
 
-/-- On `Φ` a critical type is minus its value index. -/
+/-- On {lean}`Φ` a critical type is minus its value index. -/
 theorem apply_eq_neg_valueIndex (h : μ.IsCriticalFor Φ) (σ : Φ) :
     μ σ = -(μ.valueIndex Φ σ : ℤ) := by
   have := h.apply_neg σ.property
@@ -240,16 +249,18 @@ theorem valueIndex_eq_derivIndex_add_one (h : μ.IsCriticalFor Φ) (σ : Φ) :
   rw [derivIndex_def]
   omega
 
-/-- On `Φ` a critical type is `-(a + 1)` for its derivative index `a`. -/
+/-- On {lean}`Φ` a critical type is $`-(a + 1)` for its derivative index $`a`. -/
 theorem apply_eq_neg_derivIndex_sub_one (h : μ.IsCriticalFor Φ) (σ : Φ) :
     μ σ = -(μ.derivIndex Φ σ : ℤ) - 1 := by
   rw [h.apply_eq_neg_valueIndex, h.valueIndex_eq_derivIndex_add_one]
   push_cast
   ring
 
-/-- **The monomial of a critical type.** For `μ` critical for `Φ`, with value index `α` and dual
-index `β`, the monomial `x ↦ ∏ σ, σ(x) ^ μ(σ)` is
-`x ^ (β - α) = ∏_{σ ∈ ιΦ} σ(x) ^ β(σ) / ∏_{σ ∈ Φ} σ(x) ^ α(σ)`. -/
+/-- *The monomial of a critical type.* For {lean}`μ` critical for {lean}`Φ`, with value index
+$`\alpha` and dual index $`\beta`, the monomial $`x \mapsto \prod_{\sigma} \sigma(x)^{\mu(\sigma)}`
+is
+$`x^{\beta - \alpha} = \prod_{\sigma \in \iota\Phi} \sigma(x)^{\beta(\sigma)} / \prod_{\sigma \in \Phi} \sigma(x)^{\alpha(\sigma)}`.
+-/
 theorem coe_embeddingCharacter_apply [NumberField K] [Fintype Φ] [Fintype ↥(star Φ)]
     (h : μ.IsCriticalFor Φ) (x : Kˣ) :
     (μ.embeddingCharacter x : ℂ) =
@@ -271,9 +282,9 @@ end IsCriticalFor
 /-! ### Critical types from their indices -/
 
 open Classical in
-/-- The algebraic infinity type `β - (a + 1)` with derivative index `a` on the CM type `Φ` and
-dual index `β` on the complementary type `ιΦ`: it is `-(a σ + 1)` at `σ ∈ Φ` and `β σ` at
-`σ ∈ ιΦ`. -/
+/-- The algebraic infinity type $`\beta - (a + 1)` with derivative index {lean}`a` on the CM type
+{lean}`Φ` and dual index {lean}`β` on the complementary type $`\iota\Phi`: it is $`-(a \sigma + 1)`
+at $`\sigma \in \Phi` and $`\beta \sigma` at $`\sigma \in \iota\Phi`. -/
 def ofIndices (Φ : CMType K) (a : Φ → ℕ) (β : ↥(star Φ) → ℕ) : AlgebraicInfinityType K :=
   fun σ ↦ if hσ : σ ∈ Φ then -(a ⟨σ, hσ⟩ : ℤ) - 1 else β ⟨σ, CMType.mem_star.2 hσ⟩
 
@@ -313,7 +324,7 @@ theorem dualIndex_ofIndices (Φ : CMType K) (a : Φ → ℕ) (β : ↥(star Φ) 
     (ofIndices Φ a β).dualIndex Φ = β :=
   funext fun σ ↦ by rw [dualIndex_def, ofIndices_apply_of_mem_star, Int.toNat_natCast]
 
-/-- A type critical for `Φ` is recovered from its derivative and dual indices. -/
+/-- A type critical for {lean}`Φ` is recovered from its derivative and dual indices. -/
 theorem IsCriticalFor.ofIndices_derivIndex_dualIndex {μ : AlgebraicInfinityType K}
     {Φ : CMType K} (h : μ.IsCriticalFor Φ) :
     ofIndices Φ (μ.derivIndex Φ) (μ.dualIndex Φ) = μ := by
@@ -323,7 +334,7 @@ theorem IsCriticalFor.ofIndices_derivIndex_dualIndex {μ : AlgebraicInfinityType
   · have hσ' := CMType.mem_star.2 hσ
     rw [ofIndices_apply_of_mem_star Φ _ _ ⟨σ, hσ'⟩, h.apply_eq_dualIndex ⟨σ, hσ'⟩]
 
-/-- The indices determine a critical type: `ofIndices Φ` is injective. -/
+/-- The indices determine a critical type: {lean}`ofIndices Φ` is injective. -/
 theorem ofIndices_injective (Φ : CMType K) :
     Function.Injective fun p : (Φ → ℕ) × (↥(star Φ) → ℕ) ↦ ofIndices Φ p.1 p.2 := by
   rintro ⟨a, β⟩ ⟨a', β'⟩ h
@@ -337,9 +348,9 @@ theorem ofIndices_inj {Φ : CMType K} {a a' : Φ → ℕ} {β β' : ↥(star Φ)
     ofIndices Φ a β = ofIndices Φ a' β' ↔ a = a' ∧ β = β' :=
   (ofIndices_injective Φ).eq_iff.trans Prod.mk_inj
 
-/-- **Critical indices.** The algebraic infinity types critical for the CM type `Φ` correspond
-to the pairs `(a, β)` of a derivative index `a : Φ → ℕ` and a dual index `β : ιΦ → ℕ`, through
-`μ = β - (a + 1)`. -/
+/-- *Critical indices.* The algebraic infinity types critical for the CM type {lean}`Φ` correspond
+to the pairs $`(a, \beta)` of a derivative index $`a : \Phi \to \mathbb{N}` and a dual index
+$`\beta : \iota\Phi \to \mathbb{N}`, through $`\mu = \beta - (a + 1)`. -/
 def criticalIndexEquiv (Φ : CMType K) :
     {μ : AlgebraicInfinityType K // μ.IsCriticalFor Φ} ≃ (Φ → ℕ) × (↥(star Φ) → ℕ) where
   toFun μ := (μ.val.derivIndex Φ, μ.val.dualIndex Φ)
@@ -364,7 +375,7 @@ section BaseChange
 
 variable {L : Type*} [Field L] [Algebra K L]
 
-/-- The norm pullback of a type critical for `Φ` is critical for the induced CM type. -/
+/-- The norm pullback of a type critical for {lean}`Φ` is critical for the induced CM type. -/
 theorem IsCriticalFor.baseChange {μ : AlgebraicInfinityType K} {Φ : CMType K}
     (h : μ.IsCriticalFor Φ) : (baseChange L μ).IsCriticalFor (Φ.induced (algebraMap K L)) :=
   fun τ ↦ by rw [CMType.mem_induced, baseChange_apply]; exact h _
@@ -385,8 +396,8 @@ theorem criticalCMType_baseChange {μ : AlgebraicInfinityType K} (h : μ.IsCriti
 
 variable [Algebra.IsAlgebraic K L]
 
-/-- Along an algebraic extension, the norm pullback of `μ` is critical for the CM type induced
-by `Φ` exactly when `μ` is critical for `Φ`. -/
+/-- Along an algebraic extension, the norm pullback of {lean}`μ` is critical for the CM type induced
+by {lean}`Φ` exactly when {lean}`μ` is critical for {lean}`Φ`. -/
 @[simp]
 theorem isCriticalFor_baseChange_induced_iff {μ : AlgebraicInfinityType K} {Φ : CMType K} :
     (baseChange L μ).IsCriticalFor (Φ.induced (algebraMap K L)) ↔ μ.IsCriticalFor Φ := by
@@ -394,7 +405,8 @@ theorem isCriticalFor_baseChange_induced_iff {μ : AlgebraicInfinityType K} {Φ 
   have := h (ComplexEmbedding.lift L σ)
   rwa [CMType.mem_induced, baseChange_apply, ComplexEmbedding.lift_comp_algebraMap] at this
 
-/-- Along an algebraic extension, the norm pullback of `μ` is critical exactly when `μ` is. -/
+/-- Along an algebraic extension, the norm pullback of {lean}`μ` is critical exactly when {lean}`μ`
+is. -/
 @[simp]
 theorem isCritical_baseChange_iff {μ : AlgebraicInfinityType K} :
     (baseChange L μ).IsCritical ↔ μ.IsCritical := by
@@ -409,24 +421,24 @@ section BaseChangeIndex
 
 variable {L : Type*} [Field L] [Algebra K L] (μ : AlgebraicInfinityType K) (Φ : CMType K)
 
-/-- The value index of a pulled-back type at an embedding of `L` is the value index below at
-its restriction to `K`. -/
+/-- The value index of a pulled-back type at an embedding of {lean}`L` is the value index below at
+its restriction to {lean}`K`. -/
 @[simp]
 theorem valueIndex_baseChange (τ : Φ.induced (algebraMap K L)) :
     (baseChange L μ).valueIndex (Φ.induced (algebraMap K L)) τ =
       μ.valueIndex Φ ⟨(τ : L →+* ℂ).comp (algebraMap K L), CMType.mem_induced.1 τ.property⟩ := by
   rw [valueIndex_def, valueIndex_def, baseChange_apply]
 
-/-- The derivative index of a pulled-back type at an embedding of `L` is the derivative index
-below at its restriction to `K`. -/
+/-- The derivative index of a pulled-back type at an embedding of {lean}`L` is the derivative index
+below at its restriction to {lean}`K`. -/
 @[simp]
 theorem derivIndex_baseChange (τ : Φ.induced (algebraMap K L)) :
     (baseChange L μ).derivIndex (Φ.induced (algebraMap K L)) τ =
       μ.derivIndex Φ ⟨(τ : L →+* ℂ).comp (algebraMap K L), CMType.mem_induced.1 τ.property⟩ := by
   rw [derivIndex_def, derivIndex_def, valueIndex_baseChange]
 
-/-- The dual index of a pulled-back type at an embedding of `L` is the dual index below at its
-restriction to `K`. -/
+/-- The dual index of a pulled-back type at an embedding of {lean}`L` is the dual index below at its
+restriction to {lean}`K`. -/
 @[simp]
 theorem dualIndex_baseChange (τ : ↥(star (Φ.induced (algebraMap K L)))) :
     (baseChange L μ).dualIndex (Φ.induced (algebraMap K L)) τ =

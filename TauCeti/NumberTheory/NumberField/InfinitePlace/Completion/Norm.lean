@@ -10,21 +10,26 @@ public import TauCeti.RingTheory.Norm.Units
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.RingTheory.Complex
 import Mathlib.FieldTheory.IsRealClosed.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local norms at the infinite places
 
-Let `L / K` be an extension of fields and let `w` be an infinite place of `L` lying over the
-infinite place `v` of `K`. Through the extension embeddings `K_v → ℂ` and `L_w → ℂ`, the norm
-`N_{L_w/K_v}` of the completed extension is one of three explicit maps.
+Let $`L / K` be an extension of fields and let $`w` be an infinite place of $`L` lying over the
+infinite place $`v` of $`K`. Through the extension embeddings $`K_v \to \mathbb{C}` and
+$`L_w \to \mathbb{C}`, the norm $`N_{L_w/K_v}` of the completed extension is one of three explicit
+maps.
 
-* If `w` is unramified over `v`, then `L_w = K_v` and the norm is the inverse of the completion
-  map. Read in `ℂ`, it is the identity when `w.embedding` extends `v.embedding`, and complex
-  conjugation when the conjugate of `w.embedding` extends it.
-* If `w` is ramified over `v`, so that `w` is complex and `v` is real, then the norm is
-  `z ↦ |z|²`, and the norm group `N_{L_w/K_v}(L_wˣ)` consists of the positive elements.
+* If $`w` is unramified over $`v`, then $`L_w = K_v` and the norm is the inverse of the completion
+  map. Read in $`\mathbb{C}`, it is the identity when {name}`NumberField.InfinitePlace.embedding` of
+  $`w` extends {name}`NumberField.InfinitePlace.embedding` of $`v`, and complex conjugation when the
+  conjugate of {name}`NumberField.InfinitePlace.embedding` of $`w` extends it.
+* If $`w` is ramified over $`v`, so that $`w` is complex and $`v` is real, then the norm is
+  $`z \mapsto |z|^2`, and the norm group $`N_{L_w/K_v}(L_w^x)` consists of the positive elements.
 
-At a complex place every unit is moreover an `n`-th power for every `n ≠ 0`.
+At a complex place every unit is moreover an $`n`-th power for every $`n \ne 0`.
 
 These formulas compute the archimedean components of the norm map of ideles. The norm preserves
 the normalized absolute value: at a complex place over a real place the source uses the square
@@ -32,27 +37,27 @@ of the ordinary absolute value, exactly as the norm does.
 
 ## Main results
 
-* `NumberField.InfinitePlace.Completion.exists_algebraMap_eq_and_norm_eq`: at an unramified
-  place, every element of `L_w` comes from an element of `K_v`, which is its norm.
-* `NumberField.InfinitePlace.completionNormalizedAbsValue_norm`: the norm preserves normalized
-  absolute values at infinite places.
-* `NumberField.InfinitePlace.Completion.extensionEmbedding_norm_of_isUnramified`: at an
-  unramified place, the norm is the identity in `ℂ`.
-* `NumberField.InfinitePlace.Completion.extensionEmbedding_norm_of_isUnramified_conjugate`: the
-  same, when the conjugate of `w.embedding` extends `v.embedding`; the norm is then complex
-  conjugation.
-* `NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal_norm_of_isReal`: at a real
-  place over a real place, the norm is the identity of `ℝ`.
-* `NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal_norm_of_isRamified`: at a
-  complex place over a real place, the norm is `Complex.normSq`.
-* `NumberField.InfinitePlace.Completion.mem_normGroup_iff_of_isRamified`: at a complex place over
-  a real place, the norms are the positive elements.
-* `NumberField.InfinitePlace.Completion.mem_range_powMonoidHom`: a unit of an archimedean
-  completion that is positive at a real place is an `n`-th power.
+* {forward}`NumberField.InfinitePlace.Completion.exists_algebraMap_eq_and_norm_eq`: at an unramified
+  place, every element of $`L_w` comes from an element of $`K_v`, which is its norm.
+* {forward}`NumberField.InfinitePlace.completionNormalizedAbsValue_norm`: the norm preserves
+  normalized absolute values at infinite places.
+* {forward}`NumberField.InfinitePlace.Completion.extensionEmbedding_norm_of_isUnramified`: at an
+  unramified place, the norm is the identity in $`\mathbb{C}`.
+* {forward}`NumberField.InfinitePlace.Completion.extensionEmbedding_norm_of_isUnramified_conjugate`:
+  the same, when the conjugate of {name}`NumberField.InfinitePlace.embedding` of $`w` extends
+  {name}`NumberField.InfinitePlace.embedding` of $`v`; the norm is then complex conjugation.
+* {forward}`NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal_norm_of_isReal`: at a
+  real place over a real place, the norm is the identity of $`\mathbb{R}`.
+* {forward}`NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal_norm_of_isRamified`: at
+  a complex place over a real place, the norm is {name}`Complex.normSq`.
+* {forward}`NumberField.InfinitePlace.Completion.mem_normGroup_iff_of_isRamified`: at a complex
+  place over a real place, the norms are the positive elements.
+* {forward}`NumberField.InfinitePlace.Completion.mem_range_powMonoidHom`: a unit of an archimedean
+  completion that is positive at a real place is an $`n`-th power.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §8.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §8.
 -/
 
 public section
@@ -65,9 +70,9 @@ namespace NumberField.InfinitePlace.Completion
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {v : InfinitePlace K}
   {w : InfinitePlace L} [w.LiesOver v]
 
-/-- **The local norm inverts the completion map at an unramified infinite place.** If `w` is
-unramified over `K`, every `y` in `L_w` is the image of an element `a` of `K_v`, and the norm
-`N_{L_w/K_v}(y)` is `a`. -/
+/-- *The local norm inverts the completion map at an unramified infinite place.* If {lean}`w` is
+unramified over {lean}`K`, every {lean}`y` in $`L_w` is the image of an element $`a` of $`K_v`, and
+the norm $`N_{L_w/K_v}(y)` is $`a`. -/
 theorem exists_algebraMap_eq_and_norm_eq (h : w.IsUnramified K) (y : w.Completion) :
     ∃ a : v.Completion, algebraMap v.Completion w.Completion a = y ∧
       Algebra.norm v.Completion y = a := by
@@ -75,8 +80,9 @@ theorem exists_algebraMap_eq_and_norm_eq (h : w.IsUnramified K) (y : w.Completio
     (Module.Free.bijective_algebraMap_of_finrank_eq_one (h.finrank_eq_one v)).2 y
   exact ⟨a, rfl, by rw [Algebra.norm_algebraMap, h.finrank_eq_one v, pow_one]⟩
 
-/-- **The local norm at an unramified infinite place.** If `w.embedding` extends `v.embedding`,
-the norm `N_{L_w/K_v}` is the identity when read in `ℂ` through the extension embeddings. -/
+/-- *The local norm at an unramified infinite place.* If {lean}`w.embedding` extends
+{lean}`v.embedding`, the norm $`N_{L_w/K_v}` is the identity when read in $`\mathbb{C}` through the
+extension embeddings. -/
 theorem extensionEmbedding_norm_of_isUnramified (h : w.IsUnramified K)
     [ComplexEmbedding.LiesOver w.embedding v.embedding] (y : w.Completion) :
     extensionEmbedding v (Algebra.norm v.Completion y) = extensionEmbedding w y := by
@@ -84,9 +90,9 @@ theorem extensionEmbedding_norm_of_isUnramified (h : w.IsUnramified K)
   have := liesOver_extensionEmbedding w v
   rw [ha, liesOver_extensionEmbedding_apply]
 
-/-- **The local norm at an unramified infinite place, conjugate case.** If the conjugate of
-`w.embedding` extends `v.embedding`, the norm `N_{L_w/K_v}` is complex conjugation when read in
-`ℂ` through the extension embeddings. -/
+/-- *The local norm at an unramified infinite place, conjugate case.* If the conjugate of
+{lean}`w.embedding` extends {lean}`v.embedding`, the norm $`N_{L_w/K_v}` is complex conjugation when
+read in $`\mathbb{C}` through the extension embeddings. -/
 theorem extensionEmbedding_norm_of_isUnramified_conjugate (h : w.IsUnramified K)
     [ComplexEmbedding.LiesOver (conjugate w.embedding) v.embedding] (y : w.Completion) :
     extensionEmbedding v (Algebra.norm v.Completion y) = conj (extensionEmbedding w y) := by
@@ -94,8 +100,8 @@ theorem extensionEmbedding_norm_of_isUnramified_conjugate (h : w.IsUnramified K)
   have := liesOver_conjugate_extensionEmbedding w v
   rw [ha, ← conjugate_coe_eq, liesOver_extensionEmbedding_apply]
 
-/-- **The local norm at a real place over a real place** is the identity of `ℝ`, read through
-the real extension embeddings. -/
+/-- *The local norm at a real place over a real place* is the identity of $`\mathbb{R}`, read
+through the real extension embeddings. -/
 theorem extensionEmbeddingOfIsReal_norm_of_isReal (hv : v.IsReal) (hw : w.IsReal)
     (y : w.Completion) :
     extensionEmbeddingOfIsReal hv (Algebra.norm v.Completion y) =
@@ -105,8 +111,8 @@ theorem extensionEmbeddingOfIsReal_norm_of_isReal (hv : v.IsReal) (hw : w.IsReal
     ((extensionEmbedding_norm_of_isUnramified (hw.isUnramified (k := K)) y).trans
       (extensionEmbeddingOfIsReal_apply hw y).symm)
 
-/-- **The local norm at a complex place over a real place** is `z ↦ |z|²`, read through the
-extension embeddings `K_v → ℝ` and `L_w → ℂ`. -/
+/-- *The local norm at a complex place over a real place* is $`z \mapsto |z|^2`, read through the
+extension embeddings $`K_v \to \mathbb{R}` and $`L_w \to \mathbb{C}`. -/
 theorem extensionEmbeddingOfIsReal_norm_of_isRamified (h : w.IsRamified K) (hv : v.IsReal)
     (y : w.Completion) :
     extensionEmbeddingOfIsReal hv (Algebra.norm v.Completion y) =
@@ -117,8 +123,8 @@ theorem extensionEmbeddingOfIsReal_norm_of_isRamified (h : w.IsRamified K) (hv :
     ← ringEquivRealOfIsReal_apply, RingEquiv.apply_symm_apply, ringEquivComplexOfIsComplex_apply,
     Algebra.norm_complex_apply]
 
-/-- **The norm group at a complex place over a real place** consists of the positive elements:
-read in `ℝ` and `ℂ`, the norm `N_{L_w/K_v}` is `z ↦ |z|²`. -/
+/-- *The norm group at a complex place over a real place* consists of the positive elements:
+read in $`\mathbb{R}` and $`\mathbb{C}`, the norm $`N_{L_w/K_v}` is $`z \mapsto |z|^2`. -/
 theorem mem_normGroup_iff_of_isRamified (h : w.IsRamified K) (hv : v.IsReal)
     {x : v.Completionˣ} :
     x ∈ TauCeti.normGroup v.Completion w.Completion ↔
@@ -169,15 +175,15 @@ theorem completionNormalizedAbsValue_norm (v : InfinitePlace K) (w : InfinitePla
 
 end NumberField.InfinitePlace
 
-/-! ### `n`-th powers at an infinite place -/
+/-! ### $`n`-th powers at an infinite place -/
 
 namespace NumberField.InfinitePlace.Completion
 
 variable {K : Type*} [Field K] {w : InfinitePlace K}
 
-/-- **Units of an archimedean completion that are positive at a real place are `n`-th powers.**
-At a real place this is the existence of real `n`-th roots of positive numbers; at a complex place
-every unit is an `n`-th power. -/
+/-- *Units of an archimedean completion that are positive at a real place are {lean}`n`-th powers.*
+At a real place this is the existence of real {lean}`n`-th roots of positive numbers; at a complex
+place every unit is an {lean}`n`-th power. -/
 theorem mem_range_powMonoidHom {n : ℕ} (hn : n ≠ 0) (y : w.Completionˣ)
     (hy : ∀ hw : w.IsReal, 0 < extensionEmbeddingOfIsReal hw y) :
     y ∈ (powMonoidHom n : w.Completionˣ →* w.Completionˣ).range := by

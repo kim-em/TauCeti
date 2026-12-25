@@ -9,6 +9,9 @@ public import TauCeti.NumberTheory.NumberField.NarrowClassGroup.Basic
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import TauCeti.LinearAlgebra.Span.Basic
 public import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coprime representatives of narrow ideal classes
@@ -17,23 +20,23 @@ Every narrow ideal class of a number field has an integral representative coprim
 nonzero ideal. This is the finite-place approximation input needed to evaluate genus characters on
 narrow ideal classes.
 
-The proof starts with the Dedekind-domain approximation
-`IsDedekindDomain.exists_sup_span_eq`, applied to `I * M ≤ I`. It gives an element `a ∈ I` such
-that `I * M + (a) = I`; consequently the quotient `(a) / I` is coprime to `M`. Moving `a` inside
-`I * M` by `NumberField.exists_isTotallyPositive_sub_mem` makes it nonzero and totally positive
-without changing this ideal identity. Thus `(a) / I` represents the inverse narrow class of `I`.
+The proof starts with the Dedekind-domain approximation {name}`IsDedekindDomain.exists_sup_span_eq`,
+applied to $`I \cdot M \le I`. It gives an element $`a \in I` such that $`I \cdot M + (a) = I`;
+consequently the quotient $`(a) / I` is coprime to $`M`. Moving $`a` inside $`I \cdot M` by
+{name}`NumberField.exists_isTotallyPositive_sub_mem` makes it nonzero and totally positive without
+changing this ideal identity. Thus $`(a) / I` represents the inverse narrow class of $`I`.
 
 This is the usual finite-prime form of strong approximation for ideal classes. See J. W. S. Cassels
-and A. Fröhlich, *Algebraic Number Theory*, Chapter II.
+and A. Fröhlich, _Algebraic Number Theory_, Chapter II.
 
 ## Main results
 
-* `NumberField.exists_isTotallyPositive_span_eq_mul_isCoprime`: a totally positive principal
-  multiple of a nonzero ideal whose quotient is coprime to a prescribed ideal.
-* `NumberField.NarrowClassGroup.exists_mk0_eq_and_isCoprime`: every narrow ideal class has a
-  nonzero integral representative coprime to a prescribed nonzero ideal.
-* `NumberField.NarrowClassGroup.exists_mk0_eq_and_isCoprime_absNorm`: the representative may be
-  chosen with absolute norm coprime to a prescribed nonzero integer.
+* {forward}`NumberField.exists_isTotallyPositive_span_eq_mul_isCoprime`: a totally positive
+  principal multiple of a nonzero ideal whose quotient is coprime to a prescribed ideal.
+* {forward}`NumberField.NarrowClassGroup.exists_mk0_eq_and_isCoprime`: every narrow ideal class has
+  a nonzero integral representative coprime to a prescribed nonzero ideal.
+* {forward}`NumberField.NarrowClassGroup.exists_mk0_eq_and_isCoprime_absNorm`: the representative
+  may be chosen with absolute norm coprime to a prescribed nonzero integer.
 -/
 
 public section
@@ -46,13 +49,13 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **A totally positive coprime quotient of an ideal.** Given nonzero integral ideals `I` and `M`,
-there are a nonzero totally positive algebraic integer `a` and a nonzero ideal `J`, coprime to `M`,
-such that `(a) = I * J`.
+/-- *A totally positive coprime quotient of an ideal.* Given nonzero integral ideals {lean}`I` and
+{lean}`M`, there are a nonzero totally positive algebraic integer $`a` and a nonzero ideal $`J`,
+coprime to {lean}`M`, such that $`(a) = I \cdot J`.
 
-Equivalently, `J = (a) / I`. The element `a` may be chosen totally positive while retaining the
-finite-place coprimality because `NumberField.exists_isTotallyPositive_sub_mem` moves it inside
-`I * M`, which does not change the ideal it generates together with `I * M`. -/
+Equivalently, $`J = (a) / I`. The element $`a` may be chosen totally positive while retaining the
+finite-place coprimality because {name}`NumberField.exists_isTotallyPositive_sub_mem` moves it
+inside $`I \cdot M`, which does not change the ideal it generates together with $`I \cdot M`. -/
 theorem exists_isTotallyPositive_span_eq_mul_isCoprime (I M : (Ideal (𝓞 K))⁰) :
     ∃ (a : 𝓞 K) (J : (Ideal (𝓞 K))⁰), a ≠ 0 ∧ IsTotallyPositive (a : K) ∧
       Ideal.span {a} = (I : Ideal (𝓞 K)) * (J : Ideal (𝓞 K)) ∧
@@ -90,9 +93,9 @@ theorem exists_isTotallyPositive_span_eq_mul_isCoprime (I M : (Ideal (𝓞 K))�
 
 namespace NarrowClassGroup
 
-/-- **Every narrow ideal class has a coprime integral representative.** For every class `C` and
-nonzero integral ideal `M`, there is a nonzero integral ideal `J`, coprime to `M`, whose narrow
-class is `C`.
+/-- *Every narrow ideal class has a coprime integral representative.* For every class {lean}`C` and
+nonzero integral ideal {lean}`M`, there is a nonzero integral ideal $`J`, coprime to {lean}`M`,
+whose narrow class is {lean}`C`.
 
 This is the strong-approximation input used to define ideal-class characters from arithmetic
 functions that are only multiplicative away from a fixed modulus. -/
@@ -114,12 +117,12 @@ theorem exists_mk0_eq_and_isCoprime (C : NarrowClassGroup K) (M : (Ideal (𝓞 K
     simpa using hmul.symm
   exact ⟨J, hJC, hcop⟩
 
-/-- **Every narrow ideal class has a representative of norm coprime to a modulus.** For a nonzero
-integer `m`, every narrow ideal class is represented by a nonzero integral ideal `J` whose absolute
-norm is coprime to `m`.
+/-- *Every narrow ideal class has a representative of norm coprime to a modulus.* For a nonzero
+integer {lean}`m`, every narrow ideal class is represented by a nonzero integral ideal $`J` whose
+absolute norm is coprime to {lean}`m`.
 
-This is the integer-modulus form consumed by genus characters, whose value on `J` is evaluated at
-`Ideal.absNorm J`. -/
+This is the integer-modulus form consumed by genus characters, whose value on $`J` is evaluated at
+{name}`Ideal.absNorm` of $`J`. -/
 theorem exists_mk0_eq_and_isCoprime_absNorm (C : NarrowClassGroup K) {m : ℤ} (hm : m ≠ 0) :
     ∃ J : (Ideal (𝓞 K))⁰, mk0 J = C ∧ IsCoprime (Ideal.absNorm (J : Ideal (𝓞 K)) : ℤ) m := by
   have hmabs : m.natAbs ≠ 0 := Int.natAbs_ne_zero.mpr hm

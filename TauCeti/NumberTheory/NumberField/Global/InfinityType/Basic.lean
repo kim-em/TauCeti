@@ -19,12 +19,15 @@ set_option doc.verso true
 This file defines three carriers for the archimedean parameters of characters of a number field.
 They deliberately record different kinds of data:
 
-* `ContinuousInfinityType K` has a complex modulus exponent and a parity at every real place, and a
-  complex modulus exponent and an integral angular frequency at every complex place. These are the
-  parameters in the classification of continuous characters of $`\mathbb{R}^x` and $`\mathbb{C}^x`.
-* `AlgebraicInfinityType K` assigns an integer exponent to every embedding $`K \to \mathbb{C}`.
-* `FiniteOrderInfinityType K` assigns only a parity to every real place.  There is no datum at a
-  complex place because a finite-order continuous character of $`\mathbb{C}^x` is trivial.
+* {forward}`TauCeti.GlobalNumberFields.ContinuousInfinityType` $`K` has a complex modulus exponent
+  and a parity at every real place, and a complex modulus exponent and an integral angular frequency
+  at every complex place. These are the parameters in the classification of continuous characters of
+  $`\mathbb{R}^x` and $`\mathbb{C}^x`.
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType` $`K` assigns an integer exponent to
+  every embedding $`K \to \mathbb{C}`.
+* {forward}`TauCeti.GlobalNumberFields.FiniteOrderInfinityType` $`K` assigns only a parity to every
+  real place. There is no datum at a complex place because a finite-order continuous character of
+  $`\mathbb{C}^x` is trivial.
 
 The map
 {forward (full := TauCeti.GlobalNumberFields.AlgebraicInfinityType.toContinuous)}`AlgebraicInfinityType.toContinuous`
@@ -257,8 +260,8 @@ theorem equivProd_apply (t : ContinuousInfinityType K) :
       (t.complexExponent, t.complexAngularFrequency)) :=
   (rfl)
 
-/-- `equivProd.symm` assembles a continuous infinity type from its four families of local
-parameters. -/
+/-- {lean}`(equivProd (K := K)).symm` assembles a continuous infinity type from its four families of
+local parameters. -/
 @[simp]
 theorem equivProd_symm_apply
     (t : (({w : InfinitePlace K // w.IsReal} → ℂ) ×
@@ -290,7 +293,7 @@ namespace AlgebraicInfinityType
 variable {K : Type*} [Field K]
 
 /-- The multiplicative monomial of an algebraic infinity type on global nonzero elements:
-`x ↦ ∏ σ, σ(x) ^ n σ`, with its nonzero value bundled as a complex unit.
+$`x \mapsto \prod_{\sigma} \sigma(x)^{n(\sigma)}`, with its nonzero value bundled as a complex unit.
 
 This is the algebraic character {lean}`TauCeti.algebraicCharacter ℚ K ℂ`, with the ring embeddings
 $`K \to \mathbb{C}` read as $`\mathbb{Q}`-algebra maps. -/

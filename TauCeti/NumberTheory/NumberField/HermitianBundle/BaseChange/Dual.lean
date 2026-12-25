@@ -7,33 +7,38 @@ module
 
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.BaseChange
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of hermitian vector bundles commutes with duals
 
-Let `L/K` be an extension of fields and `E` a hermitian vector bundle over `Spec 𝓞 K`. Base change
-to `𝓞 L` commutes with the dual: the scalar-extended evaluation
-`TauCeti.Module.Dual.baseChangeEvaluationEquiv`,
-`𝓞 L ⊗_{𝓞 K} Hom(E, 𝓞 K) ≅ Hom_{𝓞 L}(𝓞 L ⊗_{𝓞 K} E, 𝓞 L)`, `a ⊗ f ↦ (b ⊗ x ↦ a b f(x))`, an
-equivalence because `E` is finitely generated projective, is an isometry from `(E^∨)_{𝓞 L}` to
-`(E_{𝓞 L})^∨` (`TauCeti.HermitianMetric.isometryEquivBaseChangeDual`,
-`TauCeti.HermitianBundle.isometryEquivBaseChangeDual`) (Bost, Appendice A.2–A.3).
+Let $`L/K` be an extension of fields and $`E` a hermitian vector bundle over
+$`\operatorname{Spec} \mathcal{O} K`. Base change to $`\mathcal{O} L` commutes with the dual: the
+scalar-extended evaluation {name}`TauCeti.Module.Dual.baseChangeEvaluationEquiv`,
+$`\mathcal{O} L \otimes_{\mathcal{O} K} \operatorname{Hom}(E, \mathcal{O} K) \cong \operatorname{Hom}_{\mathcal{O} L}(\mathcal{O} L \otimes_{\mathcal{O} K} E, \mathcal{O} L)`,
+$`a \otimes f \mapsto (b \otimes x \mapsto a b f(x))`, an equivalence because $`E` is finitely
+generated projective, is an isometry from $`(E^\vee)_{\mathcal{O} L}` to $`(E_{\mathcal{O} L})^\vee`
+({forward}`TauCeti.HermitianMetric.isometryEquivBaseChangeDual`,
+{forward}`TauCeti.HermitianBundle.isometryEquivBaseChangeDual`) (Bost, Appendice A.2–A.3).
 
-At a complex embedding `τ` of `L` with restriction `σ = τ|K`, both fibres are identified with the
-fibre of `E` at `σ` (`TauCeti.HermitianMetric.baseChangeFiberEquiv`), and under these
-identifications the pairing of the dual of the base change with the base change is the pairing of
-`E^∨` with `E` at `σ` (`TauCeti.HermitianMetric.dualPairing_baseChangeEvaluation`). So the Riesz
-vectors of the base-changed metric are the Riesz vectors of `h_σ`
-(`TauCeti.HermitianMetric.baseChangeFiberEquiv_dualVector_baseChange`), and both dual forms are
-`h^∨_σ`.
+At a complex embedding $`\tau` of $`L` with restriction $`\sigma = \tau|K`, both fibres are
+identified with the fibre of $`E` at $`\sigma`
+({name}`TauCeti.HermitianMetric.baseChangeFiberEquiv`), and under these identifications the pairing
+of the dual of the base change with the base change is the pairing of $`E^\vee` with $`E` at
+$`\sigma` ({forward}`TauCeti.HermitianMetric.dualPairing_baseChangeEvaluation`). So the Riesz
+vectors of the base-changed metric are the Riesz vectors of $`h_{\sigma}`
+({forward}`TauCeti.HermitianMetric.baseChangeFiberEquiv_dualVector_baseChange`), and both dual forms
+are $`h^\vee_{\sigma}`.
 
 ## Main declarations
 
-* `TauCeti.HermitianMetric.isometryEquivBaseChangeDual`: the isometry
-  `(E^∨)_{𝓞 L} ≅ (E_{𝓞 L})^∨` of hermitian metrics, with its value
-  `isometryEquivBaseChangeDual_tmul_tmul`.
-* `TauCeti.HermitianBundle.isometryEquivBaseChangeDual`: the same for hermitian vector bundles,
-  with its value `TauCeti.HermitianBundle.isometryEquivBaseChangeDual_tmul_tmul`.
+* {forward}`TauCeti.HermitianMetric.isometryEquivBaseChangeDual`: the isometry
+  $`(E^\vee)_{\mathcal{O} L} \cong (E_{\mathcal{O} L})^\vee` of hermitian metrics, with its value
+  {forward}`TauCeti.HermitianMetric.isometryEquivBaseChangeDual_tmul_tmul`.
+* {forward}`TauCeti.HermitianBundle.isometryEquivBaseChangeDual`: the same for hermitian vector
+  bundles, with its value {forward}`TauCeti.HermitianBundle.isometryEquivBaseChangeDual_tmul_tmul`.
 
 ## References
 
@@ -53,9 +58,9 @@ namespace HermitianMetric
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 variable {E : Type*} [AddCommGroup E] [Module (𝓞 K) E]
 
-/-- Under the fibre identifications of `TauCeti.HermitianMetric.baseChangeFiberEquiv`, the pairing
-at `τ` of the base change of `E^∨` with the base change of `E`, through the scalar-extended
-evaluation, is the pairing of `E^∨` with `E` at `τ|K`. -/
+/-- Under the fibre identifications of {name}`TauCeti.HermitianMetric.baseChangeFiberEquiv`, the
+pairing at {lean}`τ` of the base change of $`E^\vee` with the base change of {lean}`E`, through the
+scalar-extended evaluation, is the pairing of $`E^\vee` with {lean}`E` at $`\tau|K`. -/
 theorem dualPairing_baseChangeEvaluation (τ : L →+* ℂ)
     (z : Codomain τ ⊗[𝓞 L] (𝓞 L ⊗[𝓞 K] Module.Dual (𝓞 K) E))
     (v : Codomain τ ⊗[𝓞 L] (𝓞 L ⊗[𝓞 K] E)) :
@@ -82,9 +87,9 @@ theorem dualPairing_baseChangeEvaluation (τ : L →+* ℂ)
 
 variable [Module.Finite (𝓞 K) E] (h : HermitianMetric K E)
 
-/-- The Riesz vector, for the base-changed metric, of the image of `z` under the scalar-extended
-evaluation is, through the fibre identification, the Riesz vector for `h_{τ|K}` of the image of
-`z`. -/
+/-- The Riesz vector, for the base-changed metric, of the image of {lean}`z` under the
+scalar-extended evaluation is, through the fibre identification, the Riesz vector for $`h_{\tau|K}`
+of the image of {lean}`z`. -/
 theorem baseChangeFiberEquiv_dualVector_baseChange (τ : L →+* ℂ)
     (z : Codomain τ ⊗[𝓞 L] (𝓞 L ⊗[𝓞 K] Module.Dual (𝓞 K) E)) :
     baseChangeFiberEquiv K E τ (h.baseChange.dualVector τ
@@ -99,8 +104,9 @@ theorem baseChangeFiberEquiv_dualVector_baseChange (τ : L →+* ℂ)
 
 variable [Module.Projective (𝓞 K) E]
 
-/-- **Base change commutes with duals**: the isometry `(E^∨)_{𝓞 L} ≅ (E_{𝓞 L})^∨`,
-`a ⊗ f ↦ (b ⊗ x ↦ a b f(x))`. -/
+/-- *Base change commutes with duals*: the isometry
+$`(E^\vee)_{\mathcal{O} L} \cong (E_{\mathcal{O} L})^\vee`,
+$`a \otimes f \mapsto (b \otimes x \mapsto a b f(x))`. -/
 def isometryEquivBaseChangeDual :
     IsometryEquiv (h.dual.baseChange (L := L)) h.baseChange.dual where
   toLinearEquiv := TauCeti.Module.Dual.baseChangeEvaluationEquiv (R := 𝓞 K) (M := E) (A := 𝓞 L)
@@ -118,7 +124,7 @@ theorem toLinearEquiv_isometryEquivBaseChangeDual :
       TauCeti.Module.Dual.baseChangeEvaluationEquiv (R := 𝓞 K) (M := E) (A := 𝓞 L) :=
   (rfl)
 
-/-- The isometry sends `a ⊗ f` to the functional `b ⊗ x ↦ a b f(x)`. -/
+/-- The isometry sends $`a \otimes f` to the functional $`b \otimes x \mapsto a b f(x)`. -/
 @[simp]
 theorem isometryEquivBaseChangeDual_tmul_tmul (a b : 𝓞 L) (f : Module.Dual (𝓞 K) E) (x : E) :
     h.isometryEquivBaseChangeDual (a ⊗ₜ f) (b ⊗ₜ x) = a * b * algebraMap (𝓞 K) (𝓞 L) (f x) := by
@@ -134,8 +140,8 @@ universe u u' v
 
 variable {K : Type u} {L : Type u'} [Field K] [Field L] [Algebra K L]
 
-/-- **Base change commutes with duals** of hermitian vector bundles:
-`(E^∨)_{𝓞 L} ≅ (E_{𝓞 L})^∨` isometrically. -/
+/-- *Base change commutes with duals* of hermitian vector bundles:
+$`(E^\vee)_{\mathcal{O} L} \cong (E_{\mathcal{O} L})^\vee` isometrically. -/
 def isometryEquivBaseChangeDual (E : HermitianBundle.{u, v} K) :
     HermitianMetric.IsometryEquiv (E.dual.baseChange (L := L)).metric
       (E.baseChange (L := L)).dual.metric :=
@@ -147,8 +153,9 @@ theorem toLinearEquiv_isometryEquivBaseChangeDual (E : HermitianBundle.{u, v} K)
       TauCeti.Module.Dual.baseChangeEvaluationEquiv (R := 𝓞 K) (M := E) (A := 𝓞 L) :=
   (rfl)
 
-/-- The isometry sends `a ⊗ f` to the functional `b ⊗ x ↦ a b f(x)`. The image, an element of the
-carrier of `(E_{𝓞 L})^∨`, is applied as an element of `Module.Dual`. -/
+/-- The isometry sends $`a \otimes f` to the functional $`b \otimes x \mapsto a b f(x)`. The image,
+an element of the carrier of $`(E_{\mathcal{O} L})^\vee`, is applied as an element of
+{name}`Module.Dual`. -/
 @[simp]
 theorem isometryEquivBaseChangeDual_tmul_tmul (E : HermitianBundle.{u, v} K) (a b : 𝓞 L)
     (f : Module.Dual (𝓞 K) E) (x : E) :

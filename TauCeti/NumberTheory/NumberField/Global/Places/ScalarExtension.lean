@@ -8,24 +8,28 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 public import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension at places of a number field
 
-This file defines the scalar extension of a vector space over a number field to a finite
-completion, to `ℝ` through a real place, and to `ℂ` through a chosen infinite-place embedding.
+This file defines the scalar extension of a vector space over a number field to a finite completion,
+to $`\mathbb{R}` through a real place, and to $`\mathbb{C}` through a chosen infinite-place
+embedding.
 
-These are the local vector spaces `K_v ⊗[K] V` attached to a global vector space `V`. They are
-shared by the localization of quadratic forms at the places of `K` and by weak approximation of
+These are the local vector spaces $`K_v \otimes_{K} V` attached to a global vector space $`V`. They
+are shared by the localization of quadratic forms at the places of $`K` and by weak approximation of
 vectors at finite and real places, so that both speak about the same local spaces. Their finite
 dimensions are preserved by each scalar extension.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.finrank_FiniteScalarExtension`,
-  `TauCeti.finrank_atRealPlace`, and
-  `NumberField.InfinitePlace.finrank_ComplexScalarExtension`: scalar extension preserves finite
-  dimension at finite, real, and complex places.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.finrank_FiniteScalarExtension`,
+  {forward}`TauCeti.finrank_atRealPlace`, and
+  {forward}`NumberField.InfinitePlace.finrank_ComplexScalarExtension`: scalar extension preserves
+  finite dimension at finite, real, and complex places.
 -/
 
 public section
@@ -40,11 +44,11 @@ namespace IsDedekindDomain.HeightOneSpectrum
 variable {K : Type u} [Field K]
 variable {V : Type v} [AddCommGroup V] [Module K V]
 
-/-- The scalar extension of `V` to the finite completion of `K` at `v`. -/
+/-- The scalar extension of {lean}`V` to the finite completion of {lean}`K` at {lean}`v`. -/
 abbrev FiniteScalarExtension [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :=
   v.adicCompletion K ⊗[K] V
 
-/-- The finite rank of `V` is unchanged by extension to a finite-place completion. -/
+/-- The finite rank of {lean}`V` is unchanged by extension to a finite-place completion. -/
 @[simp high]
 theorem finrank_FiniteScalarExtension [NumberField K]
     (v : HeightOneSpectrum (𝓞 K)) :
@@ -59,7 +63,8 @@ namespace TauCeti
 variable {K : Type u} [Field K]
 variable {V : Type v} [AddCommGroup V] [Module K V]
 
-/-- The scalar extension of `V` to `ℝ` through the embedding belonging to a real place. -/
+/-- The scalar extension of {lean}`V` to $`\mathbb{R}` through the embedding belonging to a real
+place. -/
 abbrev RealScalarExtension (w : {w : InfinitePlace K // w.IsReal}) :=
   letI : Algebra K ℝ := (embedding_of_isReal w.property).toAlgebra
   ℝ ⊗[K] V
@@ -71,12 +76,13 @@ namespace NumberField.InfinitePlace
 variable {K : Type u} [Field K]
 variable {V : Type v} [AddCommGroup V] [Module K V]
 
-/-- The scalar extension of `V` to `ℂ` through the chosen embedding of an infinite place. -/
+/-- The scalar extension of {lean}`V` to $`\mathbb{C}` through the chosen embedding of an infinite
+place. -/
 abbrev ComplexScalarExtension (w : InfinitePlace K) :=
   letI : Algebra K ℂ := w.embedding.toAlgebra
   ℂ ⊗[K] V
 
-/-- The finite rank of `V` is unchanged by extension through a complex embedding. -/
+/-- The finite rank of {lean}`V` is unchanged by extension through a complex embedding. -/
 @[simp]
 theorem finrank_ComplexScalarExtension
     (w : InfinitePlace K) :
@@ -92,7 +98,7 @@ namespace TauCeti
 variable {K : Type u} [Field K]
 variable {V : Type v} [AddCommGroup V] [Module K V]
 
-/-- The finite rank of `V` is unchanged by extension through a real place. -/
+/-- The finite rank of {lean}`V` is unchanged by extension through a real place. -/
 @[simp]
 theorem finrank_atRealPlace
     (w : {w : InfinitePlace K // w.IsReal}) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Picard
 public import TauCeti.NumberTheory.NumberField.TotallyPositive
 
+set_option doc.verso true
+
 /-!
 # The narrow Picard group of a number-field order
 
@@ -19,9 +21,9 @@ ideals enter the quotient.
 
 ## References
 
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
-* `TauCeti/NumberTheory/NumberField/NarrowClassGroup/Basic.lean`, for the maximal-order quotient
-  and its forgetful map; the construction here adapts that API to arbitrary orders.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
+* {module -checked}`TauCeti.NumberTheory.NumberField.NarrowClassGroup.Basic`, for the maximal-order
+  quotient and its forgetful map; the construction here adapts that API to arbitrary orders.
 -/
 
 public section
@@ -140,7 +142,7 @@ theorem mkPrincipal_eq_one_of_isTotallyPositive (O : NumberFieldOrder K) {x : K�
     (hx : IsTotallyPositive (x : K)) : mkPrincipal O x = 1 :=
   (mkPrincipal_eq_one_iff O).mpr ⟨1, by simpa using hx⟩
 
-/-- Two units of `K` whose quotient is totally positive have the same narrow Picard class. -/
+/-- Two units of {lean}`K` whose quotient is totally positive have the same narrow Picard class. -/
 theorem mkPrincipal_eq_of_isTotallyPositive_mul_inv (O : NumberFieldOrder K) {x y : Kˣ}
     (h : IsTotallyPositive ((x * y⁻¹ : Kˣ) : K)) : mkPrincipal O x = mkPrincipal O y := by
   rw [← mul_inv_eq_one, ← map_inv, ← map_mul]

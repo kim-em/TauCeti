@@ -12,52 +12,56 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.LocalDegree
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal
 public import TauCeti.RingTheory.DedekindDomain.PrimesAbove
 public import TauCeti.RingTheory.Ideal.PrimesOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological and number-field aspects of the semi-local decomposition
 
-Let `L/K` be an extension of number fields and `v` a finite place of `K`. Every finite place `w`
-of `L` above `v` gives a completion `L_w`, which is a `K_v`-algebra through the canonical
-completion map `completionAlgHom v w`. The algebraic semi-local decomposition
-`K_v ⊗[K] L ≃ₐ[K_v] ∏_{w ∣ v} L_w`
-(`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`) and the degree identity
-`∑_{w ∣ v} [L_w : K_v] = [L : K]`
-(`IsDedekindDomain.HeightOneSpectrum.sum_finrank_adicCompletion_of_finite`) are proved for general
-Dedekind domains in `TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal`.
+Let $`L/K` be an extension of number fields and $`v` a finite place of $`K`. Every finite place $`w`
+of $`L` above $`v` gives a completion $`L_w`, which is a $`K_v`-algebra through the canonical
+completion map $`\operatorname{completionAlgHom}(v, w)`. The algebraic semi-local decomposition
+the $`K_v`-algebra isomorphism $`K_v \otimes_{K} L \simeq_{K_v\text{-alg}} \prod_{w \mid v} L_w`
+({name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`) and the degree identity
+$`\sum_{w \mid v} [L_w : K_v] = [L : K]`
+({name}`IsDedekindDomain.HeightOneSpectrum.sum_finrank_adicCompletion_of_finite`) are proved for
+general Dedekind domains in {module}`TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal`.
 
-This file supplies the number-field weak-approximation density result above `v`, the extension of
-embeddings into `K_v`-domains, and the topological enhancement of the semi-local isomorphism when
-`K_v ⊗[K] L` carries its `K_v`-module topology.
+This file supplies the number-field weak-approximation density result above $`v`, the extension of
+embeddings into $`K_v`-domains, and the topological enhancement of the semi-local isomorphism when
+$`K_v \otimes_{K} L` carries its $`K_v`-module topology.
 
 ## Main definitions
 
-* `TauCeti.semilocalContinuousEquiv`: the semi-local decomposition as a continuous algebra
-  equivalence when the tensor product carries its module topology over `K_v`.
+* {forward}`TauCeti.semilocalContinuousEquiv`: the semi-local decomposition as a continuous algebra
+  equivalence when the tensor product carries its module topology over $`K_v`.
 
 ## Main results
 
-* `TauCeti.denseRange_algebraMap_pi_liesOver`: `L` is dense in `∏_{w ∣ v} L_w`.
-* `TauCeti.exists_algHom_adicCompletion_eq`: a `K`-algebra map from `L` to a `K_v`-algebra that
-  is a domain extends to the completion `L_w` at some place `w` above `v`.
+* {forward}`TauCeti.denseRange_algebraMap_pi_liesOver`: $`L` is dense in $`\prod_{w \mid v} L_w`.
+* {forward}`TauCeti.exists_algHom_adicCompletion_eq`: a $`K`-algebra map from $`L` to a
+  $`K_v`-algebra that is a domain extends to the completion $`L_w` at some place $`w` above $`v`.
 
 ## Topology
 
-Both sides of the semi-local decomposition are finite-dimensional `K_v`-vector spaces. Each
-carries its canonical `K_v`-module topology, which on `∏_{w ∣ v} L_w` is the product topology,
-and `K_v`-linear maps between such spaces are continuous. So when `K_v ⊗[K] L` carries its module
-topology, `v.adicCompletionSemilocalEquiv K (𝒪 L) L` is a homeomorphism. This placewise
-identification of topological rings is the finite-place input for identifying the finite adeles of
-`L` with the scalar extension of the finite adeles of `K` to `L`.
+Both sides of the semi-local decomposition are finite-dimensional $`K_v`-vector spaces. Each carries
+its canonical $`K_v`-module topology, which on $`\prod_{w \mid v} L_w` is the product topology, and
+$`K_v`-linear maps between such spaces are continuous. So when $`K_v \otimes_{K} L` carries its
+module topology, {name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv` applied to
+$`v`, $`K`, $`𝒪 L` and $`L` is a homeomorphism. This placewise identification of topological rings
+is the finite-place input for identifying the finite adeles of $`L` with the scalar extension of the
+finite adeles of $`K` to $`L`.
 
 ## Provenance
 
 The continuous equivalence and its companion formulas follow the archimedean analogue
-`TauCeti.GlobalNumberFields.infiniteSemilocalContinuousEquiv` in
-`TauCeti.NumberTheory.NumberField.Global.Places.Semilocal`.
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Places.Semilocal")}`TauCeti.GlobalNumberFields.infiniteSemilocalContinuousEquiv`
+in {module -checked}`TauCeti.NumberTheory.NumberField.Global.Places.Semilocal`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Proposition (8.3).
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Proposition (8.3).
 -/
 
 public section
@@ -76,8 +80,8 @@ variable {K : Type*} [Field K] [NumberField K] (L : Type*) [Field L] [NumberFiel
   (v : HeightOneSpectrum (𝒪 K))
 
 omit [NumberField K] in
-/-- **Weak approximation above `v`.** The diagonal image of `L` is dense in the product of the
-completions of `L` at the places above `v`. -/
+/-- *Weak approximation above {lean}`v`.* The diagonal image of {lean}`L` is dense in the product of
+the completions of {lean}`L` at the places above {lean}`v`. -/
 theorem denseRange_algebraMap_pi_liesOver :
     DenseRange fun (x : L) (w : {w : HeightOneSpectrum (𝒪 L) // w.asIdeal.LiesOver v.asIdeal}) ↦
       algebraMap L (w.val.adicCompletion L) x := by
@@ -103,11 +107,12 @@ theorem denseRange_algebraMap_pi_liesOver :
     (TauCeti.GlobalNumberFields.weakApproximation_denseRange S ∅) Φ.continuous
 
 attribute [local instance] Fintype.ofFinite in
-/-- **An embedding of `L` into a `K_v`-domain extends to a completion of `L` above `v`.** For a
-domain `M` that is a `K_v`-algebra, every `K`-algebra map `φ : L → M` is the restriction to `L` of
-a `K_v`-algebra map `L_w → M` from the completion of `L` at some place `w` above `v`. Indeed `φ`
-induces a `K_v`-algebra map `K_v ⊗[K] L ≃ ∏_{w ∣ v} L_w → M`, and a ring homomorphism from a
-finite product of rings to a domain factors through one of the factors. -/
+/-- *An embedding of {lean}`L` into a $`K_v`-domain extends to a completion of {lean}`L` above
+{lean}`v`.* For a domain {lean}`M` that is a $`K_v`-algebra, every {lean}`K`-algebra map
+$`\varphi : L \to M` is the restriction to {lean}`L` of a $`K_v`-algebra map $`L_w \to M` from the
+completion of {lean}`L` at some place $`w` above {lean}`v`. Indeed {lean}`φ` induces a
+$`K_v`-algebra map $`K_v \otimes_{K} L \simeq \prod_{w \mid v} L_w \to M`, and a ring homomorphism
+from a finite product of rings to a domain factors through one of the factors. -/
 theorem exists_algHom_adicCompletion_eq {M : Type*} [CommRing M] [IsDomain M] [Algebra K M]
     [Algebra (v.adicCompletion K) M] [IsScalarTower K (v.adicCompletion K) M] (φ : L →ₐ[K] M) :
     ∃ (w : HeightOneSpectrum (𝒪 L)) (_ : w.asIdeal.LiesOver v.asIdeal)
@@ -159,7 +164,7 @@ variable [TopologicalSpace (v.adicCompletion K ⊗[K] L)]
   [IsModuleTopology (v.adicCompletion K) (v.adicCompletion K ⊗[K] L)]
 
 /-- The semi-local decomposition is topological when the tensor product carries the module
-topology over `K_v`. Both the comparison and its inverse are continuous. -/
+topology over $`K_v`. Both the comparison and its inverse are continuous. -/
 def semilocalContinuousEquiv :
     v.adicCompletion K ⊗[K] L ≃A[v.adicCompletion K]
       ((w : {w : HeightOneSpectrum (𝒪 L) // w.asIdeal.LiesOver v.asIdeal}) →
@@ -194,7 +199,7 @@ theorem semilocalContinuousEquiv_tmul (a : v.adicCompletion K) (x : L)
   rw [← ContinuousAlgEquiv.coe_toAlgEquiv, semilocalContinuousEquiv_toAlgEquiv]
   exact v.adicCompletionSemilocalEquiv_tmul a x w
 
-/-- The inverse continuous comparison sends a diagonal field element to `1 ⊗ x`. -/
+/-- The inverse continuous comparison sends a diagonal field element to $`1 \otimes x`. -/
 @[simp]
 theorem semilocalContinuousEquiv_symm_algebraMap (x : L) :
     (semilocalContinuousEquiv L v).symm
@@ -204,7 +209,7 @@ theorem semilocalContinuousEquiv_symm_algebraMap (x : L) :
     semilocalContinuousEquiv_toAlgEquiv]
   exact v.adicCompletionSemilocalEquiv_symm_algebraMap x
 
-/-- The continuous semi-local comparison sends `1 ⊗ x` to the diagonal field element. -/
+/-- The continuous semi-local comparison sends $`1 \otimes x` to the diagonal field element. -/
 theorem semilocalContinuousEquiv_one_tmul (x : L) :
     semilocalContinuousEquiv L v (1 ⊗ₜ[K] x) =
       algebraMap L

@@ -7,23 +7,26 @@ module
 
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Basic
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of normalized absolute values over finite completions
 
-For an extension of number fields `L/K`, the canonical map `K_v → L_w` raises normalized
-absolute values to the local degree `[L_w : K_v]`. Taking the product over `w ∣ v` raises
-the norm to the global degree `[L : K]`. This is the finite-place input to the idele norm
+For an extension of number fields $`L/K`, the canonical map $`K_v \to L_w` raises normalized
+absolute values to the local degree $`[L_w : K_v]`. Taking the product over $`w \mid v` raises
+the norm to the global degree $`[L : K]`. This is the finite-place input to the idele norm
 formula for extension of scalars.
 
 ## Main results
 
-* `TauCeti.prod_norm_adicCompletionExtension_eq_norm_pow`: the product of the normalized
+* {forward}`TauCeti.prod_norm_adicCompletionExtension_eq_norm_pow`: the product of the normalized
   absolute values of the images in all completions above a finite place.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §8.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §8.
 -/
 
 public section
@@ -36,8 +39,8 @@ namespace TauCeti
 variable {K : Type*} [Field K] [NumberField K]
 
 attribute [local instance] Fintype.ofFinite in
-/-- The product of the normalized absolute values of the images of `x ∈ K_v` in all the
-completions above `v` is `‖x‖ ^ [L : K]`. This includes `x = 0`. -/
+/-- The product of the normalized absolute values of the images of $`x \in K_v` in all the
+completions above {lean}`v` is {lean}`‖x‖ ^ Module.finrank K L`. This includes $`x = 0`. -/
 @[simp↓]
 theorem prod_norm_adicCompletionExtension_eq_norm_pow
     (L : Type*) [Field L] [NumberField L] [Algebra K L]

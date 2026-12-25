@@ -13,78 +13,88 @@ import TauCeti.Algebra.BigOperators.Perm
 import TauCeti.NumberTheory.NumberField.Embeddings
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Mult
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinity types trivial on a finite-index group of units
 
-An algebraic infinity type `μ` of a number field `K`, an integer exponent at each embedding
-`σ : K →+* ℂ`, has the monomial `x ↦ ∏_σ σ(x) ^ μ(σ)` on `Kˣ`. This file proves **Weil's
-classification** of the types whose monomial is trivial on a finite-index subgroup of the units
-of `K`: they are exactly the norm pullbacks of types `μ₀` of the largest totally real or CM
-subfield `E_K` (`TauCeti.NumberField.maximalRealOrCMSubfield K`) whose conjugate sums
-`μ₀(σ) + μ₀(conj ∘ σ)` do not depend on `σ`. When `K` has no CM subfield, they are exactly the
-constant types. If an algebraic infinity type agrees with the archimedean type of a Hecke
-character on the identity component, its monomial is trivial on a finite-index group of units
-(`TauCeti.GlobalNumberFields.HeckeCharacter.finiteIndex_embeddingCharacter_units_ker`), so it has
-this form.
+An algebraic infinity type $`\mu` of a number field $`K`, an integer exponent at each embedding
+$`\sigma`, a ring homomorphism from $`K` to $`\mathbb{C}`, has the monomial
+$`x \mapsto \prod_{\sigma} \sigma(x)^{\mu}(\sigma)` on $`K^x`. This file proves *Weil's
+classification* of the types whose monomial is trivial on a finite-index subgroup of the units of
+$`K`: they are exactly the norm pullbacks of types $`\mu_0` of the largest totally real or CM
+subfield $`E_K` ({name}`TauCeti.NumberField.maximalRealOrCMSubfield` of $`K`) whose conjugate sums
+$`\mu_0(\sigma) + \mu_0(\operatorname{conj} \circ \sigma)` do not depend on $`\sigma`. When $`K` has
+no CM subfield, they are exactly the constant types. If an algebraic infinity type agrees with the
+archimedean type of a Hecke character on the identity component, its monomial is trivial on a
+finite-index group of units
+({name (scope := "TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.UnitCompatibility")}`TauCeti.GlobalNumberFields.HeckeCharacter.finiteIndex_embeddingCharacter_units_ker`),
+so it has this form.
 
 ## Main results
 
-All in the namespace `TauCeti.GlobalNumberFields.AlgebraicInfinityType`:
+All in the namespace {name}`TauCeti.GlobalNumberFields.AlgebraicInfinityType`:
 
-* `forall_norm_embeddingCharacter_units_eq_one_iff`: the monomial has absolute value one on all
-  units exactly when the conjugate sum is constant.
-* `exists_forall_add_apply_comp_eq_of_finiteIndex`: a type trivial on a finite-index group of
-  units has a constant conjugate sum for every complex conjugation of an algebraically closed
-  field.
-* `apply_eq_apply_of_finiteIndex_of_eqOn`: such a type takes the same value at two embeddings
-  that agree on `E_K`.
-* `finiteIndex_embeddingCharacter_units_ker_baseChange`: norm pullbacks from totally real or CM
-  subfields of types with constant conjugate sum are trivial on a finite-index group of units.
-* `finiteIndex_embeddingCharacter_units_ker_iff`: **Weil's classification**, the types trivial
-  on a finite-index group of units are the norm pullbacks from `E_K` of types with constant
-  conjugate sum.
-* `finiteIndex_embeddingCharacter_units_ker_iff_of_forall_not_isCMField`: without a CM
-  subfield, they are the constant types.
+* {forward (full := TauCeti.GlobalNumberFields.AlgebraicInfinityType.forall_norm_embeddingCharacter_units_eq_one_iff)}`forall_norm_embeddingCharacter_units_eq_one_iff`:
+  the monomial has absolute value one on all units exactly when the conjugate sum is constant.
+* {forward (full := TauCeti.GlobalNumberFields.AlgebraicInfinityType.exists_forall_add_apply_comp_eq_of_finiteIndex)}`exists_forall_add_apply_comp_eq_of_finiteIndex`:
+  a type trivial on a finite-index group of units has a constant conjugate sum for every complex
+  conjugation of an algebraically closed field.
+* {forward (full := TauCeti.GlobalNumberFields.AlgebraicInfinityType.apply_eq_apply_of_finiteIndex_of_eqOn)}`apply_eq_apply_of_finiteIndex_of_eqOn`:
+  such a type takes the same value at two embeddings that agree on $`E_K`.
+* {forward (full := TauCeti.GlobalNumberFields.AlgebraicInfinityType.finiteIndex_embeddingCharacter_units_ker_baseChange)}`finiteIndex_embeddingCharacter_units_ker_baseChange`:
+  norm pullbacks from totally real or CM subfields of types with constant conjugate sum are trivial
+  on a finite-index group of units.
+* {forward (full := TauCeti.GlobalNumberFields.AlgebraicInfinityType.finiteIndex_embeddingCharacter_units_ker_iff)}`finiteIndex_embeddingCharacter_units_ker_iff`:
+  *Weil's classification*, the types trivial on a finite-index group of units are the norm pullbacks
+  from $`E_K` of types with constant conjugate sum.
+* {forward (full := TauCeti.GlobalNumberFields.AlgebraicInfinityType.finiteIndex_embeddingCharacter_units_ker_iff_of_forall_not_isCMField)}`finiteIndex_embeddingCharacter_units_ker_iff_of_forall_not_isCMField`:
+  without a CM subfield, they are the constant types.
 
 ## Implementation notes
 
 The forward direction has three steps.
 
-* *Dirichlet's unit theorem.* The monomial of `μ` has absolute value one on every unit if and
-  only if the conjugate sum `μ(σ) + μ(conj ∘ σ)` is a constant `w`. Indeed
-  `2 log |∏_σ σ(u) ^ μ(σ)| = ∑_v s_v · mult(v) log v(u)`, summed over the infinite places, with
-  `s_v` the conjugate sum at `v`. The vectors `(mult(v) log v(u))_v` span the trace-zero
-  hyperplane (Mathlib's `NumberField.Units.dirichletUnitTheorem.unitLattice_span_eq_top`), so
-  this vanishes for all units exactly when `s` is constant.
-* *Galois twisting.* Fix an algebraically closed field `Ω` of characteristic zero and an
-  embedding `ι₀ : Ω →+* ℂ`, and transport `μ` to the embeddings `τ : K →+* Ω`. If the monomial
-  is trivial on a finite-index group of units then every value `∏_τ τ(u) ^ μ(ι₀ ∘ τ)` is a root
-  of unity in `Ω`. Its image under any other embedding `ι : Ω →+* ℂ` is still a root of unity, so
-  it has absolute value one. The first step for `ι` then gives
-  `μ(ι₀ ∘ c ∘ τ) + μ(ι₀ ∘ τ) = w` for the complex conjugation `c` of `ι`, with the same `w` for
-  all `c` by summing over `τ` (`Equiv.Perm.eq_of_forall_apply_add_eq`).
-* *Artin–Weil factorization.* For `Ω` an algebraic closure of `ℚ`, this relation for every
-  complex conjugation makes `μ` depend only on the restriction of `σ` to `E_K`
-  (`TauCeti.NumberField.apply_eq_apply_of_eqOn_maximalRealOrCMSubfield`).
+* _Dirichlet's unit theorem._ The monomial of $`\mu` has absolute value one on every unit if and
+  only if the conjugate sum $`\mu(\sigma) + \mu(\operatorname{conj} \circ \sigma)` is a constant
+  $`w`. Indeed
+  $`2 \log \left|\prod_{\sigma} \sigma(u)^{\mu(\sigma)}\right| = \sum_v s_v \cdot \operatorname{mult}(v) \log v(u)`,
+  summed over the infinite places, with $`s_v` the conjugate sum at $`v`. The vectors
+  $`(\operatorname{mult}(v) \log v(u))_v` span the trace-zero hyperplane (Mathlib's
+  {name}`NumberField.Units.dirichletUnitTheorem.unitLattice_span_eq_top`), so this vanishes for all
+  units exactly when $`s` is constant.
+* _Galois twisting._ Fix an algebraically closed field $`\Omega` of characteristic zero and an
+  embedding $`\iota_0`, a ring homomorphism from $`\Omega` to $`\mathbb{C}`, and transport $`\mu` to
+  the embeddings $`\tau` from $`K` to $`\Omega`. If the monomial is trivial on a finite-index group
+  of units then every value $`\prod_{\tau} \tau(u)^{\mu}(\iota_0 \circ \tau)` is a root of unity in
+  $`\Omega`. Its image under any other embedding $`\iota \colon \Omega \to \mathbb{C}` is still
+  a root of unity, so it has absolute value one. The first step for $`\iota` then gives
+  $`\mu(\iota_0 \circ c \circ \tau) + \mu(\iota_0 \circ \tau) = w` for the complex conjugation $`c`
+  of $`\iota`, with the same $`w` for all $`c` by summing over $`\tau`
+  ({name}`Equiv.Perm.eq_of_forall_apply_add_eq`).
+* _Artin–Weil factorization._ For $`\Omega` an algebraic closure of $`\mathbb{Q}`, this relation for
+  every complex conjugation makes $`\mu` depend only on the restriction of $`\sigma` to $`E_K`
+  ({name}`TauCeti.NumberField.apply_eq_apply_of_eqOn_maximalRealOrCMSubfield`).
 
-When `K` has no CM subfield, `E_K` is totally real, so a constant conjugate sum on `E_K` means
-that the type on `E_K`, and hence its norm pullback, is constant.
+When $`K` has no CM subfield, $`E_K` is totally real, so a constant conjugate sum on $`E_K` means
+that the type on $`E_K`, and hence its norm pullback, is constant.
 
-Conversely, let `F` be totally real or CM, with complex conjugation `s` (the identity when `F` is
-totally real), and `μ₀` a type of `F` with constant conjugate sum `w`. Its monomial `χ`
-satisfies `χ(u) χ(s u) = N(u) ^ w = ± 1`. The unit `u / s(u)` has absolute value one at every
-place, so it is a root of unity by Kronecker's theorem (Mathlib's
-`NumberField.Units.mem_torsion`). Hence `χ(u)` has order dividing `4` times the number of roots
-of unity in `F`. Pulling back along the norm, the same holds for the pullback of `μ₀` to any
-`K ⊇ F`.
+Conversely, let $`F` be totally real or CM, with complex conjugation $`s` (the identity when $`F` is
+totally real), and $`\mu_0` a type of $`F` with constant conjugate sum $`w`. Its monomial $`\chi`
+satisfies $`\chi(u) \chi(s u) = N(u)^w = \pm 1`. The unit $`u / s(u)` has absolute value one at
+every place, so it is a root of unity by Kronecker's theorem (Mathlib's
+{name}`NumberField.Units.mem_torsion`). Hence $`\chi(u)` has order dividing $`4` times the number of
+roots of unity in $`F`. Pulling back along the norm, the same holds for the pullback of $`\mu_0` to
+any $`K \supseteq F`.
 
 ## References
 
 * A. Weil, *On a certain type of characters of the idèle-class group of an algebraic
   number-field*, Proceedings of the International Symposium on Algebraic Number Theory,
   Tokyo–Nikko, 1955.
-* J. S. Milne, *Complex Multiplication*, Chapter I, §4, infinity types.
+* J. S. Milne, _Complex Multiplication_, Chapter I, §4, infinity types.
 * G. Kings and J. Sprang, *Eisenstein–Kronecker classes, integrality of critical values of Hecke
   L-functions and p-adic interpolation*, arXiv:1912.03657v4, §1.1.
 -/
@@ -99,9 +109,9 @@ namespace TauCeti.GlobalNumberFields.AlgebraicInfinityType
 
 variable {K : Type*} [Field K]
 
-/-! ### Constant conjugate sums and Dirichlet's unit theorem -/
+/-! # Constant conjugate sums and Dirichlet's unit theorem -/
 
-/-- The conjugate sum of `μ` at the embedding of an infinite place. -/
+/-- The conjugate sum of {lean}`μ` at the embedding of an infinite place. -/
 private noncomputable def placeConjSum (μ : AlgebraicInfinityType K) (v : InfinitePlace K) : ℤ :=
   μ v.embedding + μ (conjugate v.embedding)
 
@@ -139,10 +149,11 @@ private theorem two_mul_log_norm_embeddingCharacter (μ : AlgebraicInfinityType 
   refine (sum_comp_mk (fun v ↦ (placeConjSum μ v : ℝ) * Real.log (v x))).trans ?_
   simp [nsmul_eq_mul, mul_left_comm]
 
-/-- **The embedding monomial has absolute value one on all units exactly when the conjugate sum
-is constant.** For an algebraic infinity type `μ` of a number field, `|∏_σ σ(u) ^ μ(σ)| = 1` for
-every unit `u` if and only if `μ(σ) + μ(conj ∘ σ)` does not depend on `σ`. At a real embedding
-the conjugate sum is `2 μ(σ)`. -/
+/-- *The embedding monomial has absolute value one on all units exactly when the conjugate sum is
+constant.* For an algebraic infinity type {lean}`μ` of a number field,
+$`|\prod_{\sigma} \sigma(u)^{\mu}(\sigma)| = 1` for every unit $`u` if and only if
+$`\mu(\sigma) + \mu(\operatorname{conj} \circ \sigma)` does not depend on $`\sigma`. At a real
+embedding the conjugate sum is $`2 \mu(\sigma)`. -/
 theorem forall_norm_embeddingCharacter_units_eq_one_iff (μ : AlgebraicInfinityType K) :
     (∀ u : (𝓞 K)ˣ,
       ‖(μ.embeddingCharacter (Units.map (algebraMap (𝓞 K) K).toMonoidHom u) : ℂ)‖ = 1) ↔
@@ -189,9 +200,9 @@ theorem forall_norm_embeddingCharacter_units_eq_one_iff (μ : AlgebraicInfinityT
       MonoidHom.coe_ofClass, sum_mult_mul_log, mul_zero] at this ⊢
     exact Real.eq_one_of_pos_of_log_eq_zero (norm_pos_iff.mpr (Units.ne_zero _)) (by linarith)
 
-/-- **The absolute value of the embedding monomial for a constant conjugate sum.** If
-`μ(σ) + μ(conj ∘ σ) = w` for every embedding `σ`, then `|∏_σ σ(x) ^ μ(σ)| = |N(x)| ^ (w / 2)`
-for every `x ∈ Kˣ`. -/
+/-- *The absolute value of the embedding monomial for a constant conjugate sum.* If
+$`\mu(\sigma) + \mu(\operatorname{conj} \circ \sigma) = w` for every embedding $`\sigma`, then
+$`|\prod_{\sigma} \sigma(x)^{\mu}(\sigma)| = |N(x)|^{w / 2}` for every $`x \in K^x`. -/
 theorem norm_embeddingCharacter_of_forall_add_apply_conjugate_eq (μ : AlgebraicInfinityType K)
     {w : ℤ} (hw : ∀ σ : K →+* ℂ, μ σ + μ (conjugate σ) = w) (x : Kˣ) :
     ‖(μ.embeddingCharacter x : ℂ)‖ = |(Algebra.norm ℚ (x : K) : ℝ)| ^ ((w : ℝ) / 2) := by
@@ -228,17 +239,18 @@ theorem norm_embeddingCharacter_units_eq_one_of_finiteIndex (μ : AlgebraicInfin
   Complex.norm_eq_one_of_pow_eq_one (embeddingCharacter_units_pow_index_eq_one μ u)
     (Subgroup.finiteIndex_iff.mp hμ)
 
-/-! ### Every complex conjugation -/
+/-! # Every complex conjugation -/
 
 section Galois
 
 variable {Ω : Type*} [Field Ω] [CharZero Ω]
 
-/-- **A type trivial on a finite-index group of units has a constant conjugate sum for every
-complex conjugation.** Let `Ω` be algebraically closed of characteristic zero and
-`ι₀ : Ω →+* ℂ`. If the monomial of `μ` is trivial on a finite-index subgroup of the units, then
-`μ(ι₀ ∘ c ∘ τ) + μ(ι₀ ∘ τ)` is one integer `w` for all embeddings `τ : K →+* Ω` and all complex
-conjugations `c` of `Ω`, the automorphisms with `ι ∘ c = conj ∘ ι` for some `ι : Ω →+* ℂ`. -/
+/-- *A type trivial on a finite-index group of units has a constant conjugate sum for every complex
+conjugation.* Let {lean}`Ω` be algebraically closed of characteristic zero and {lean}`ι₀ : Ω →+* ℂ`.
+If the monomial of {lean}`μ` is trivial on a finite-index subgroup of the units, then
+$`\mu(\iota_0 \circ c \circ \tau) + \mu(\iota_0 \circ \tau)` is one integer $`w` for all embeddings
+$`\tau` in {lean}`K →+* Ω` and all complex conjugations $`c` of {lean}`Ω`, the automorphisms with
+$`\iota \circ c = \operatorname{conj} \circ \iota` for some $`\iota` in {lean}`Ω →+* ℂ`. -/
 theorem exists_forall_add_apply_comp_eq_of_finiteIndex [IsAlgClosed Ω]
     (μ : AlgebraicInfinityType K)
     (hμ : (μ.embeddingCharacter.comp
@@ -289,9 +301,9 @@ theorem exists_forall_add_apply_comp_eq_of_finiteIndex [IsAlgClosed Ω]
 
 end Galois
 
-/-- **A type trivial on a finite-index group of units depends only on the restriction to `E_K`.**
-If the embeddings `σ` and `σ'` agree on the largest totally real or CM subfield `E_K`, then
-`μ(σ) = μ(σ')`. -/
+/-- *A type trivial on a finite-index group of units depends only on the restriction to $`E_K`.* If
+the embeddings {lean}`σ` and {lean}`σ'` agree on the largest totally real or CM subfield $`E_K`,
+then $`\mu(\sigma) = \mu(\sigma')`. -/
 theorem apply_eq_apply_of_finiteIndex_of_eqOn (μ : AlgebraicInfinityType K)
     (hμ : (μ.embeddingCharacter.comp
       (Units.map (algebraMap (𝓞 K) K).toMonoidHom)).ker.FiniteIndex)
@@ -303,14 +315,15 @@ theorem apply_eq_apply_of_finiteIndex_of_eqOn (μ : AlgebraicInfinityType K)
   exact TauCeti.NumberField.apply_eq_apply_of_eqOn_maximalRealOrCMSubfield
     (m := fun τ ↦ μ (ι.comp τ)) hw fun x hx ↦ ι.injective (h x hx)
 
-/-! ### Norm pullbacks from totally real or CM subfields -/
+/-! # Norm pullbacks from totally real or CM subfields -/
 
 section BaseChange
 
 variable {F : Type*} [Field F] [NumberField F]
 
-/-- If an automorphism `s` of `F` induces complex conjugation along every embedding, and `μ₀` has
-constant conjugate sum `w`, then `χ(x) χ(s x) = N(x) ^ w` for the embedding monomial `χ`. -/
+/-- If an automorphism {lean}`s` of {lean}`F` induces complex conjugation along every embedding, and
+{lean}`μ₀` has constant conjugate sum {lean}`w`, then $`\chi(x) \chi(s x) = N(x)^w` for the
+embedding monomial $`\chi`. -/
 private theorem embeddingCharacter_mul_embeddingCharacter_map_eq (μ₀ : AlgebraicInfinityType F)
     {w : ℤ} (hw : ∀ σ, μ₀ σ + μ₀ (conjugate σ) = w) (s : F ≃+* F)
     (hs : ∀ σ : F →+* ℂ, σ.comp (s : F →+* F) = conjugate σ) (x : Fˣ) :
@@ -328,9 +341,9 @@ private theorem embeddingCharacter_mul_embeddingCharacter_map_eq (μ₀ : Algebr
   refine Finset.prod_congr rfl fun σ _ ↦ ?_
   rw [← zpow_add₀ (hx σ), hw]
 
-/-- Under the hypotheses of `embeddingCharacter_mul_embeddingCharacter_map_eq`, the embedding
-monomial of every unit of `F` is a root of unity of order dividing four times the number of roots
-of unity in `F`. -/
+/-- Under the hypotheses of {name}`embeddingCharacter_mul_embeddingCharacter_map_eq`, the embedding
+monomial of every unit of {lean}`F` is a root of unity of order dividing four times the number of
+roots of unity in {lean}`F`. -/
 private theorem embeddingCharacter_units_pow_eq_one (μ₀ : AlgebraicInfinityType F)
     {w : ℤ} (hw : ∀ σ, μ₀ σ + μ₀ (conjugate σ) = w) (s : F ≃+* F)
     (hs : ∀ σ : F →+* ℂ, σ.comp (s : F →+* F) = conjugate σ) (u : (𝓞 F)ˣ) :
@@ -369,10 +382,11 @@ private theorem embeddingCharacter_units_pow_eq_one (μ₀ : AlgebraicInfinityTy
   rw [show 4 * torsionOrder F = 2 * (2 * torsionOrder F) by ring, pow_mul, hsq, mul_pow, pow_mul,
     pow_mul', hnorm, htors', one_pow, one_pow, one_mul]
 
-/-- **Hecke types are trivial on a finite-index group of units.** Let `F` be a totally real or
-CM subfield of `K`, and `μ₀` an infinity type of `F` with `μ₀(σ) + μ₀(conj ∘ σ)` independent of
-`σ`. Then the embedding monomial of the norm pullback of `μ₀` to `K` is trivial on a
-finite-index subgroup of the units of `K`. -/
+/-- *Hecke types are trivial on a finite-index group of units.* Let {lean}`F` be a totally real or
+CM subfield of {lean}`K`, and {lean}`μ₀` an infinity type of {lean}`F` with
+$`\mu_0(\sigma) + \mu_0(\operatorname{conj} \circ \sigma)` independent of $`\sigma`. Then the
+embedding monomial of the norm pullback of {lean}`μ₀` to {lean}`K` is trivial on a finite-index
+subgroup of the units of {lean}`K`. -/
 theorem finiteIndex_embeddingCharacter_units_ker_baseChange [Algebra F K]
     (hF : IsTotallyReal F ∨ IsCMField F) (μ₀ : AlgebraicInfinityType F)
     (hμ₀ : ∃ w : ℤ, ∀ σ, μ₀ σ + μ₀ (conjugate σ) = w) :
@@ -407,13 +421,13 @@ theorem finiteIndex_embeddingCharacter_units_ker_baseChange [Algebra F K]
 
 end BaseChange
 
-/-! ### Weil's classification -/
+/-! # Weil's classification -/
 
-/-- **Weil's classification of infinity types trivial on units.** The embedding monomial of an
-algebraic infinity type `μ` of a number field `K` is trivial on a finite-index subgroup of the
-units of `K` if and only if `μ` is the norm pullback of an infinity type `μ₀` of the largest
-totally real or CM subfield `E_K` whose conjugate sum `μ₀(σ) + μ₀(conj ∘ σ)` does not depend on
-`σ`. -/
+/-- *Weil's classification of infinity types trivial on units.* The embedding monomial of an
+algebraic infinity type {lean}`μ` of a number field {lean}`K` is trivial on a finite-index subgroup
+of the units of {lean}`K` if and only if {lean}`μ` is the norm pullback of an infinity type $`\mu_0`
+of the largest totally real or CM subfield $`E_K` whose conjugate sum
+$`\mu_0(\sigma) + \mu_0(\operatorname{conj} \circ \sigma)` does not depend on $`\sigma`. -/
 theorem finiteIndex_embeddingCharacter_units_ker_iff (μ : AlgebraicInfinityType K) :
     (μ.embeddingCharacter.comp
       (Units.map (algebraMap (𝓞 K) K).toMonoidHom)).ker.FiniteIndex ↔
@@ -435,9 +449,9 @@ theorem finiteIndex_embeddingCharacter_units_ker_iff (μ : AlgebraicInfinityType
   · rw [baseChange_apply]
     exact hfac (by simp)
 
-/-- **Weil's classification without a CM subfield.** If `K` has no CM subfield, the embedding
-monomial of an algebraic infinity type `μ` is trivial on a finite-index subgroup of the units if
-and only if `μ` is constant. -/
+/-- *Weil's classification without a CM subfield.* If {lean}`K` has no CM subfield, the embedding
+monomial of an algebraic infinity type {lean}`μ` is trivial on a finite-index subgroup of the units
+if and only if {lean}`μ` is constant. -/
 theorem finiteIndex_embeddingCharacter_units_ker_iff_of_forall_not_isCMField
     (hK : ∀ F : Subfield K, ¬ IsCMField F) (μ : AlgebraicInfinityType K) :
     (μ.embeddingCharacter.comp

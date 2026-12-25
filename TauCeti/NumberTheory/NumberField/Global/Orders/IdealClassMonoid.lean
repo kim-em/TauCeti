@@ -9,45 +9,53 @@ public import TauCeti.NumberTheory.NumberField.Global.Orders.Picard
 public import TauCeti.RingTheory.FractionalIdeal.Basic
 public import Mathlib.GroupTheory.Congruence.Hom
 import TauCeti.RingTheory.FractionalIdeal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal class monoid of a number-field order
 
-The nonzero fractional ideals of an order `O` in a number field `K` form a commutative monoid under
-multiplication, but when `O` is not the maximal order some of them are not invertible, so they
-cannot all be classes in the Picard group `Pic O`. Two nonzero fractional ideals are *homothetic*
-when one is a nonzero scalar multiple of the other. The ideal class monoid `IdealClassMonoid O` is
-the quotient of the monoid of nonzero fractional ideals by homothety. Every nonzero fractional
-ideal has a class here, including the proper noninvertible ideals of a non-Gorenstein order, and no
-class is given an inverse it does not have: a class is a unit exactly when its representatives are
-invertible fractional ideals, and the unit group of the ideal class monoid is the Picard group.
+The nonzero fractional ideals of an order $`O` in a number field $`K` form a commutative monoid
+under multiplication, but when $`O` is not the maximal order some of them are not invertible, so
+they cannot all be classes in the Picard group $`\operatorname{Pic} O`. Two nonzero fractional
+ideals are _homothetic_ when one is a nonzero scalar multiple of the other. The ideal class monoid
+$`\operatorname{IdealClassMonoid}(O)` is the quotient of the monoid of nonzero fractional ideals by
+homothety. Every nonzero fractional ideal has a class here, including the proper noninvertible
+ideals of a non-Gorenstein order, and no class is given an inverse it does not have: a class is a
+unit exactly when its representatives are invertible fractional ideals, and the unit group of the
+ideal class monoid is the Picard group.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.homothetyCon`: the homothety congruence on the
-  nonzero fractional ideals of an order.
-* `TauCeti.GlobalNumberFields.IdealClassMonoid`: the ideal class monoid of an order.
-* `TauCeti.GlobalNumberFields.IdealClassMonoid.mk`: the class of a nonzero fractional ideal.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.mkIdealClassMonoid`: the class of a proper
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.homothetyCon`: the homothety congruence on
+  the nonzero fractional ideals of an order.
+* {forward}`TauCeti.GlobalNumberFields.IdealClassMonoid`: the ideal class monoid of an order.
+* {forward}`TauCeti.GlobalNumberFields.IdealClassMonoid.mk`: the class of a nonzero fractional
+  ideal.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.mkIdealClassMonoid`: the class of a proper
   fractional ideal.
-* `TauCeti.GlobalNumberFields.IdealClassMonoid.lift`: the universal property of the quotient.
-* `TauCeti.GlobalNumberFields.IdealClassMonoid.multiplierRing`: the multiplier ring of a class,
-  with `IdealClassMonoid.IsProper` for the classes of proper fractional ideals.
-* `TauCeti.GlobalNumberFields.IdealClassMonoid.picEquivUnits`: the Picard group of an order is the
-  unit group of its ideal class monoid.
+* {forward}`TauCeti.GlobalNumberFields.IdealClassMonoid.lift`: the universal property of the
+  quotient.
+* {forward}`TauCeti.GlobalNumberFields.IdealClassMonoid.multiplierRing`: the multiplier ring of a
+  class, with
+  {forward (full := TauCeti.GlobalNumberFields.IdealClassMonoid.IsProper)}`IdealClassMonoid.IsProper`
+  for the classes of proper fractional ideals.
+* {forward}`TauCeti.GlobalNumberFields.IdealClassMonoid.picEquivUnits`: the Picard group of an order
+  is the unit group of its ideal class monoid.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.IdealClassMonoid.mk_eq_mk_iff`: two nonzero fractional ideals have
-  the same class exactly when they are homothetic.
-* `TauCeti.GlobalNumberFields.IdealClassMonoid.mk_eq_one_iff`: the class of a nonzero fractional
-  ideal is trivial exactly when the ideal is principal.
-* `TauCeti.GlobalNumberFields.IdealClassMonoid.isUnit_mk_iff`: the class of a nonzero fractional
-  ideal is a unit exactly when the ideal is invertible.
+* {forward}`TauCeti.GlobalNumberFields.IdealClassMonoid.mk_eq_mk_iff`: two nonzero fractional ideals
+  have the same class exactly when they are homothetic.
+* {forward}`TauCeti.GlobalNumberFields.IdealClassMonoid.mk_eq_one_iff`: the class of a nonzero
+  fractional ideal is trivial exactly when the ideal is principal.
+* {forward}`TauCeti.GlobalNumberFields.IdealClassMonoid.isUnit_mk_iff`: the class of a nonzero
+  fractional ideal is a unit exactly when the ideal is invertible.
 
 ## References
 
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
 -/
 
 public section
@@ -65,8 +73,8 @@ namespace NumberFieldOrder
 variable (O : NumberFieldOrder K)
 
 /-- The monoid of nonzero fractional ideals of an order. Unlike
-`NumberFieldOrder.invertibleProperFractionalIdeals`, it contains the noninvertible ideals.
-Membership is nonvanishing, by `mem_nonZeroDivisors_iff_ne_zero`. -/
+{name}`NumberFieldOrder.invertibleProperFractionalIdeals`, it contains the noninvertible ideals.
+Membership is nonvanishing, by {name}`mem_nonZeroDivisors_iff_ne_zero`. -/
 abbrev nonzeroFractionalIdeals := (FractionalIdeal (nonZeroDivisors O.toSubalgebra) K)⁰
 
 /-- Two nonzero fractional ideals of an order are homothetic when one is a nonzero scalar multiple
@@ -101,8 +109,8 @@ theorem homothetyCon_iff {I J : O.nonzeroFractionalIdeals} :
 end NumberFieldOrder
 
 /-- The ideal class monoid of an order: its nonzero fractional ideals up to homothety. Noninvertible
-fractional ideals have a class here, and `IdealClassMonoid.picEquivUnits` identifies the unit group
-with the Picard group `Pic O`. -/
+fractional ideals have a class here, and {forward}`IdealClassMonoid.picEquivUnits` identifies the
+unit group with the Picard group {lean}`Pic O`. -/
 def IdealClassMonoid (O : NumberFieldOrder K) : Type _ :=
   O.homothetyCon.Quotient
 
@@ -170,7 +178,7 @@ section Lift
 
 variable {M : Type*} [Monoid M]
 
-/-- **The universal property of the ideal class monoid.** A homomorphism on nonzero fractional
+/-- *The universal property of the ideal class monoid.* A homomorphism on nonzero fractional
 ideals that is constant on homothety classes descends to the ideal class monoid. -/
 def lift (φ : O.nonzeroFractionalIdeals →* M) (h : O.homothetyCon ≤ Con.ker φ) :
     IdealClassMonoid O →* M :=
@@ -193,7 +201,7 @@ end Lift
 variable {O}
 
 /-- The multiplier ring of an ideal class: the common multiplier ring of its representatives, which
-`NumberFieldOrder.multiplierRing_mul_spanSingleton` shows is unchanged by homothety. -/
+{name}`NumberFieldOrder.multiplierRing_mul_spanSingleton` shows is unchanged by homothety. -/
 def multiplierRing (c : IdealClassMonoid O) : Subring K :=
   Con.liftOn c (fun I => O.multiplierRing I) fun I J h => by
     obtain ⟨x, hx⟩ := h
@@ -253,15 +261,15 @@ theorem unitsMk_surjective : Function.Surjective (unitsMk O) := by
   exact congrArg (mk O) (Subtype.ext hI'.unit_spec)
 
 /-- An invertible fractional ideal has trivial unit class exactly when it is principal: the kernel
-of `unitsMk` is the image of `Kˣ` under `toPrincipalIdeal`. -/
+of {name}`unitsMk` is the image of $`K^x` under {name}`toPrincipalIdeal`. -/
 theorem ker_unitsMk : (unitsMk O).ker = (toPrincipalIdeal O.toSubalgebra K).range := by
   ext I
   rw [MonoidHom.mem_ker, MonoidHom.mem_range, Units.ext_iff, Units.val_one, coe_unitsMk,
     mk_eq_one_iff]
   simp only [toPrincipalIdeal_eq_iff]
 
-/-- **The Picard group is the unit group of the ideal class monoid.** The class of an invertible
-fractional ideal in `Pic O` corresponds to its class in `IdealClassMonoid O`. -/
+/-- *The Picard group is the unit group of the ideal class monoid.* The class of an invertible
+fractional ideal in {lean}`Pic O` corresponds to its class in {lean}`IdealClassMonoid O`. -/
 def picEquivUnits : Pic O ≃* (IdealClassMonoid O)ˣ :=
   (ClassGroup.equiv K).trans
     ((QuotientGroup.quotientMulEquivOfEq (ker_unitsMk O).symm).trans

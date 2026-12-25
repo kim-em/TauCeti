@@ -11,47 +11,56 @@ public import TauCeti.NumberTheory.NumberField.HermitianBundle.ExteriorPower.Pro
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Submodule
 
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of a hermitian vector bundle along a saturated sub-bundle
 
-Let `Ē` be a hermitian vector bundle over `Spec 𝓞 K` and `F ⊂ E` a saturated submodule
-(`E ⧸ F` torsion-free), with the restricted metric on `F` and the quotient metric on `E ⧸ F`. For
-the short exact sequence `0 → F → Ē → Ē ⧸ F → 0` the determinants satisfy
+Let {forward_lean}`Ē` be a hermitian vector bundle over $`\operatorname{Spec} \mathcal{O} K` and
+$`F \subset E` a saturated submodule ($`E / F` torsion-free), with the restricted metric on $`F` and
+the quotient metric on $`E / F`. For the short exact sequence
+$`0 \to F \to \bar{E} \to \bar{E} / F \to 0` the determinants satisfy
 
-`det F ⊗ det (Ē ⧸ F) ≅ det Ē`
+$`\det F \otimes \det(\bar{E} / F) \cong \det \bar{E}`
 
-isometrically. The map sends `(x₁ ∧ ⋯ ∧ x_p) ⊗ (y₁ ∧ ⋯ ∧ y_q)` to
-`x₁ ∧ ⋯ ∧ x_p ∧ s y₁ ∧ ⋯ ∧ s y_q` for a section `s` of `E → E ⧸ F`, which exists because
-`E ⧸ F` is projective (`TauCeti.HermitianBundle.quotientSection`). Through the splitting
-`F × E ⧸ F ≃ E`, `(x, y) ↦ x + s y` (`Submodule.prodEquivOfSection`), it is the wedge product
-`TauCeti.exteriorPower.wedgeTensorEquivOfFinrank` (the map of
-`TauCeti.HermitianBundle.isometryEquivDetProd`) followed by the induced map of top exterior
+isometrically. The map sends $`(x_1 \land \cdots \land x_p) \otimes (y_1 \land \cdots \land y_q)` to
+$`x_1 \land \cdots \land x_p \land s y_1 \land \cdots \land s y_q` for a section $`s` of
+$`E \to E / F`, which exists because $`E / F` is projective
+({name}`TauCeti.HermitianBundle.quotientSection`). Through the splitting $`F \times E / F \simeq E`,
+$`(x, y) \mapsto x + s y` ({name}`Submodule.prodEquivOfSection`), it is the wedge product
+{name}`TauCeti.exteriorPower.wedgeTensorEquivOfFinrank` (the map of
+{name}`TauCeti.HermitianBundle.isometryEquivDetProd`) followed by the induced map of top exterior
 powers. The isometry does not depend on the choice of section, so
-`TauCeti.HermitianBundle.isometryEquivDetQuotient` is canonical.
+{forward}`TauCeti.HermitianBundle.isometryEquivDetQuotient` is canonical.
 
-It is an isometry by a Gram determinant computation at each embedding `σ`. Write
-`s yⱼ = Lⱼ + wⱼ` in `E_σ` with `Lⱼ` orthogonal to `F_σ` (the lift defining the quotient metric)
-and `wⱼ ∈ F_σ`. If `x₁, …, x_p` are linearly dependent, both sides vanish. Otherwise they span
-`F_σ`, which has dimension `p`, so each `wⱼ` is a combination of the `xᵢ`, and the Gram matrix of
-`x₁, …, x_p, s y₁, …, s y_q` factors as a block unitriangular matrix times the block triangular
-matrix with diagonal blocks the Gram matrices of the `xᵢ` and of the `Lⱼ`.
+It is an isometry by a Gram determinant computation at each embedding $`\sigma`. Write
+$`s y_j = L_j + w_j` in $`E_{\sigma}` with $`L_j` orthogonal to $`F_{\sigma}` (the lift defining the
+quotient metric) and $`w_j \in F_{\sigma}`. If $`x_1, \ldots, x_p` are linearly dependent, both
+sides vanish. Otherwise they span $`F_{\sigma}`, which has dimension $`p`, so each $`w_j` is a
+combination of the $`x_i`, and the Gram matrix of $`x_1, \ldots, x_p, s y_1, \ldots, s y_q` factors
+as a block unitriangular matrix times the block triangular matrix with diagonal blocks the Gram
+matrices of the $`x_i` and of the $`L_j`.
 
 ## Main definitions
 
-* `TauCeti.HermitianMetric.isometryEquivWedgeQuotient`: for `F` and `E ⧸ F` finitely generated
-  projective of ranks `p` and `q`, the isometry `⋀ᵖ h|_F ⊗ ⋀^q (h on E ⧸ F) ≅ ⋀ⁿ h`, `n = p + q`.
-* `TauCeti.HermitianBundle.isometryEquivDetQuotient`: the isometry
-  `det F ⊗ det (Ē ⧸ F) ≅ det Ē`.
+* {forward}`TauCeti.HermitianMetric.isometryEquivWedgeQuotient`: for $`F` and $`E / F` finitely
+  generated projective of ranks $`p` and $`q`, the isometry
+  $`{\textstyle\bigwedge}^p h|_F \otimes {\textstyle\bigwedge}^q (h \text{ on } E / F) \cong {\textstyle\bigwedge}^n h`,
+  $`n = p + q`.
+* {forward}`TauCeti.HermitianBundle.isometryEquivDetQuotient`: the isometry
+  $`\det F \otimes \det(\bar{E} / F) \cong \det \bar{E}`.
 
 ## Main results
 
-* `TauCeti.HermitianMetric.exteriorPower_form_wedgeQuotient`: the map multiplies the exterior
-  power forms.
-* `TauCeti.HermitianMetric.isometryEquivWedgeQuotient_eq`: the isometries built from any two
-  sections are equal.
-* `TauCeti.HermitianBundle.isometryEquivDetQuotient_eq`: `det F ⊗ det (Ē ⧸ F) ≅ det Ē` is the
-  isometry `x ⊗ y ↦ x ∧ s y` for every section `s`.
+* {forward}`TauCeti.HermitianMetric.exteriorPower_form_wedgeQuotient`: the map multiplies the
+  exterior power forms.
+* {forward}`TauCeti.HermitianMetric.isometryEquivWedgeQuotient_eq`: the isometries built from any
+  two sections are equal.
+* {forward}`TauCeti.HermitianBundle.isometryEquivDetQuotient_eq`:
+  $`\det F \otimes \det(\bar{E} / F) \cong \det \bar{E}` is the isometry
+  $`x \otimes y \mapsto x \land s y` for every section $`s`.
 
 ## References
 
@@ -85,8 +94,8 @@ private theorem det_form_eq_zero {ι : Type*} [Fintype ι] [DecidableEq ι] (σ 
     simpa [Matrix.vecMul, dotProduct, map_sum, LinearMap.sum_apply, LinearMap.map_smulₛₗ₂] using
       congrArg (fun w ↦ h.form σ w (b j)) hc
 
-/-- Expanding a vector `L + ∑ cₖ xₖ` in the first argument of the form, with `L` orthogonal to
-`F_σ` and the `xₖ` in `F_σ`. -/
+/-- Expanding a vector $`L + \sum_k c_k x_k` in the first argument of the form, with $`L` orthogonal
+to $`F_{\sigma}` and the $`x_k` in $`F_{\sigma}`. -/
 private theorem form_quotientLift_add_sum [Module.Finite (𝓞 K) E] (σ : K →+* ℂ) {p : ℕ}
     (u : Fin p → Codomain σ ⊗[𝓞 K] F) (c : Fin p → ℂ) (y : Codomain σ ⊗[𝓞 K] (E ⧸ F))
     (b : Codomain σ ⊗[𝓞 K] E) :
@@ -95,8 +104,8 @@ private theorem form_quotientLift_add_sum [Module.Finite (𝓞 K) E] (σ : K →
         ∑ k, star (c k) * h.form σ (F.subtype.baseChange (Codomain σ) (u k)) b := by
   simp [map_sum, LinearMap.sum_apply]
 
-/-- If `u` is a basis of `F_σ`, every vector of `E_σ` is the orthogonal lift of its class plus a
-combination of the `uₖ`. -/
+/-- If {lean}`u` is a basis of $`F_{\sigma}`, every vector of $`E_{\sigma}` is the orthogonal lift
+of its class plus a combination of the $`u_k`. -/
 private theorem exists_eq_quotientLift_add_sum [NumberField K] [Module.Finite (𝓞 K) E]
     (σ : K →+* ℂ) {p : ℕ} (hp : Module.finrank ℂ (Codomain σ ⊗[𝓞 K] F) = p)
     {u : Fin p → Codomain σ ⊗[𝓞 K] F} (hu : LinearIndependent ℂ u) (v : Codomain σ ⊗[𝓞 K] E) :
@@ -112,8 +121,9 @@ private theorem exists_eq_quotientLift_add_sum [NumberField K] [Module.Finite (�
   rw [← hc, map_sum]
   simp [LinearMap.map_smul_of_tower]
 
-/-- The Gram determinant along a saturated submodule, when the vectors `u` of `F_σ` form a basis:
-the Gram matrix factors as a block unitriangular matrix times a block triangular one. -/
+/-- The Gram determinant along a saturated submodule, when the vectors {lean}`u` of $`F_{\sigma}`
+form a basis: the Gram matrix factors as a block unitriangular matrix times a block triangular one.
+-/
 private theorem det_form_append_of_linearIndependent [NumberField K] [Module.Finite (𝓞 K) E]
     (σ : K →+* ℂ) {p q : ℕ} (hp : Module.finrank ℂ (Codomain σ ⊗[𝓞 K] F) = p)
     {u : Fin p → Codomain σ ⊗[𝓞 K] F} (hu : LinearIndependent ℂ u)
@@ -165,9 +175,9 @@ private theorem det_form_append_of_linearIndependent [NumberField K] [Module.Fin
   rw [hblocks, Matrix.det_mul, Matrix.det_fromBlocks_zero₁₂, Matrix.det_fromBlocks_zero₂₁,
     Matrix.det_one, Matrix.det_one, one_mul, one_mul]
 
-/-- **The Gram determinant along a saturated submodule.** For `p = dim F_σ`, vectors
-`u, u'` of `F_σ` and `a, a'` of `E_σ`, the Gram determinant of the concatenated families is the
-Gram determinant of `u, u'` times that of the classes of `a, a'` for the quotient metric. -/
+/-- *The Gram determinant along a saturated submodule.* For $`p = \dim F_{\sigma}`, vectors $`u, u'`
+of $`F_{\sigma}` and $`a, a'` of $`E_{\sigma}`, the Gram determinant of the concatenated families is
+the Gram determinant of $`u, u'` times that of the classes of $`a, a'` for the quotient metric. -/
 private theorem det_form_append [NumberField K] [Module.Finite (𝓞 K) E] (σ : K →+* ℂ) {p q : ℕ}
     (hp : Module.finrank ℂ (Codomain σ ⊗[𝓞 K] F) = p)
     (u u' : Fin p → Codomain σ ⊗[𝓞 K] F) (a a' : Fin q → Codomain σ ⊗[𝓞 K] E) :
@@ -193,10 +203,13 @@ variable [NumberField K] [Module.Finite (𝓞 K) E] [Module.Projective (𝓞 K) 
 variable (s : E ⧸ F →ₗ[𝓞 K] E) (hs : F.mkQ ∘ₗ s = LinearMap.id)
 
 omit [Module.Projective (𝓞 K) F] [Module.Projective (𝓞 K) (E ⧸ F)] in
-/-- **The wedge product along a saturated submodule multiplies the exterior power forms**: for a
-section `s` of `E → E ⧸ F` and `p` the rank of `F`, the map
-`x ⊗ y ↦ x ∧ s y`, `⋀ᵖ F ⊗ ⋀^q (E ⧸ F) → ⋀ⁿ E`, `p + q = n`, satisfies
-`(⋀ⁿ h)_σ(x ∧ s y, x' ∧ s y') = (⋀ᵖ h|_F)_σ(x, x') (⋀^q (h on E ⧸ F))_σ(y, y')`. -/
+/-- *The wedge product along a saturated submodule multiplies the exterior power forms*: for a
+section {lean}`s` of $`E \to E / F` and {lean}`p` the rank of {lean}`F`, the map
+$`x \otimes y \mapsto x \land s y`,
+$`{\textstyle\bigwedge}^p F \otimes {\textstyle\bigwedge}^q (E / F) \to {\textstyle\bigwedge}^n E`,
+$`p + q = n`, satisfies
+$`({\textstyle\bigwedge}^n h)_\sigma(x \land s y, x' \land s y') = ({\textstyle\bigwedge}^p h|_F)_\sigma(x, x') \, ({\textstyle\bigwedge}^q (h \text{ on } E / F))_\sigma(y, y')`.
+-/
 theorem exteriorPower_form_wedgeQuotient (σ : K →+* ℂ) {p q n : ℕ}
     (hp : Module.finrank (𝓞 K) F = p) (hpq : p + q = n) (x x' : ⋀[𝓞 K]^p F)
     (y y' : ⋀[𝓞 K]^q (E ⧸ F)) :
@@ -236,9 +249,11 @@ theorem exteriorPower_form_wedgeQuotient (σ : K →+* ℂ) {p q n : ℕ}
   rw [h.det_form_append F σ ((Codomain.finrank_baseChange σ F).trans hp)]
   simp only [hπ, LinearMap.baseChange_tmul, Submodule.subtype_apply]
 
-/-- For a submodule `F` with `F` and `E ⧸ F` finitely generated projective of ranks `p` and `q`,
-and a section `s` of `E → E ⧸ F`, the map `x ⊗ y ↦ x ∧ s y` is an isometry
-`⋀ᵖ h|_F ⊗ ⋀^q (h on E ⧸ F) ≅ ⋀ⁿ h`, `n = p + q`, for the restricted and quotient metrics. -/
+/-- For a submodule {lean}`F` with {lean}`F` and $`E / F` finitely generated projective of ranks
+{lean}`p` and {lean}`q`, and a section {lean}`s` of $`E \to E / F`, the map
+$`x \otimes y \mapsto x \land s y` is an isometry
+$`{\textstyle\bigwedge}^p h|_F \otimes {\textstyle\bigwedge}^q (h \text{ on } E / F) \cong {\textstyle\bigwedge}^n h`,
+$`n = p + q`, for the restricted and quotient metrics. -/
 def isometryEquivWedgeQuotient {p q n : ℕ} (hp : Module.finrank (𝓞 K) F = p)
     (hq : Module.finrank (𝓞 K) (E ⧸ F) = q) (hpq : p + q = n) :
     IsometryEquiv (((h.comap F.subtype F.injective_subtype).exteriorPower p).tmul
@@ -260,9 +275,10 @@ theorem isometryEquivWedgeQuotient_apply {p q n : ℕ} (hp : Module.finrank (�
   congrArg ((F.prodEquivOfSection s hs).exteriorPower n)
     (exteriorPower.wedgeTensorEquivOfFinrank_apply hp hq hpq t)
 
-/-- **The isometry does not depend on the section**: for two sections `s, s'` of `E → E ⧸ F`,
-the isometries `x ⊗ y ↦ x ∧ s y` and `x ⊗ y ↦ x ∧ s' y` are equal. The underlying algebraic
-statement is `TauCeti.exteriorPower.prodEquivOfSection_wedgeTensor_eq`. -/
+/-- *The isometry does not depend on the section*: for two sections $`s, s'` of $`E \to E / F`, the
+isometries $`x \otimes y \mapsto x \land s y` and $`x \otimes y \mapsto x \land s' y` are equal. The
+underlying algebraic statement is {name}`TauCeti.exteriorPower.prodEquivOfSection_wedgeTensor_eq`.
+-/
 theorem isometryEquivWedgeQuotient_eq (s' : E ⧸ F →ₗ[𝓞 K] E) (hs' : F.mkQ ∘ₗ s' = LinearMap.id)
     {p q n : ℕ} (hp : Module.finrank (𝓞 K) F = p) (hq : Module.finrank (𝓞 K) (E ⧸ F) = q)
     (hpq : p + q = n) :
@@ -283,10 +299,11 @@ universe u v
 variable {K : Type u} [Field K] [NumberField K] (Ē : HermitianBundle.{u, v} K)
   (F : Submodule (𝓞 K) Ē) [Module.IsTorsionFree (𝓞 K) (Ē ⧸ F)]
 
-/-- **The determinant along a saturated sub-bundle**: for `F ⊂ E` saturated, with the restricted
-metric on `F` and the quotient metric on `E ⧸ F`, the map
-`(x₁ ∧ ⋯ ∧ x_p) ⊗ (y₁ ∧ ⋯ ∧ y_q) ↦ x₁ ∧ ⋯ ∧ x_p ∧ s y₁ ∧ ⋯ ∧ s y_q`, for the section
-`s = quotientSection Ē F`, is an isometry `det F ⊗ det (Ē ⧸ F) ≅ det Ē`. -/
+/-- *The determinant along a saturated sub-bundle*: for $`F \subset E` saturated, with the
+restricted metric on {lean}`F` and the quotient metric on $`E / F`, the map
+$`(x_1 \land \cdots \land x_p) \otimes (y_1 \land \cdots \land y_q) \mapsto x_1 \land \cdots \land x_p \land s y_1 \land \cdots \land s y_q`,
+for the section $`s` = {lean}`quotientSection Ē F`, is an isometry
+$`\det F \otimes \det(\bar{E} / F) \cong \det \bar{E}`. -/
 def isometryEquivDetQuotient :
     HermitianMetric.IsometryEquiv ((Ē.ofSubmodule F).det.tmul (Ē.quotient F).det).metric
       Ē.det.metric :=
@@ -294,8 +311,8 @@ def isometryEquivDetQuotient :
     (rank_def (Ē.ofSubmodule F)).symm (rank_def (Ē.quotient F)).symm
     (Ē.rank_ofSubmodule_add_rank_quotient F)
 
-/-- The isometry `det F ⊗ det (Ē ⧸ F) ≅ det Ē` sends `a ⊗ b` to `a ∧ s b`, for the section
-`s = quotientSection Ē F`. -/
+/-- The isometry $`\det F \otimes \det(\bar{E} / F) \cong \det \bar{E}` sends $`a \otimes b` to
+$`a \land s b`, for the section $`s` = {lean}`quotientSection Ē F`. -/
 @[simp]
 theorem isometryEquivDetQuotient_apply
     (t : ⋀[𝓞 K]^(Ē.ofSubmodule F).rank F ⊗[𝓞 K] ⋀[𝓞 K]^(Ē.quotient F).rank (Ē ⧸ F)) :
@@ -314,8 +331,9 @@ theorem toLinearEquiv_isometryEquivDetQuotient :
           (Ē.mkQ_comp_quotientSection F)).exteriorPower Ē.rank) :=
   (rfl)
 
-/-- **`det F ⊗ det (Ē ⧸ F) ≅ det Ē` does not depend on the section**: it is the isometry
-`x ⊗ y ↦ x ∧ s y` for every section `s` of `E → E ⧸ F`, not only for `quotientSection Ē F`. -/
+/-- *$`\det F \otimes \det(\bar{E} / F) \cong \det \bar{E}` does not depend on the section*: it is
+the isometry $`x \otimes y \mapsto x \land s y` for every section {lean}`s` of $`E \to E / F`, not
+only for {lean}`quotientSection Ē F`. -/
 theorem isometryEquivDetQuotient_eq (s : Ē ⧸ F →ₗ[𝓞 K] Ē) (hs : F.mkQ ∘ₗ s = LinearMap.id) :
     Ē.isometryEquivDetQuotient F =
       Ē.metric.isometryEquivWedgeQuotient F s hs (rank_def (Ē.ofSubmodule F)).symm

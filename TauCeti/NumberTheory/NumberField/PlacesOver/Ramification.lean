@@ -8,35 +8,46 @@ module
 public import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import Mathlib.RingTheory.RamificationInertia.Basic
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification vocabulary for finite places
 
-A finite place of an extension lies over a finite place of the base when their prime ideals
-lie over one another; every finite place lies over the place below it
-(`NumberField.FinitePlace.under`). Its local degree is the product of the ramification index and
-the residue degree. The local degrees above any fixed place sum to the degree of the extension.
-Over a finite set `S` of places of the base, `NumberField.FinitePlace.placesAbove F S` collects
-the places above it, and a product over them of local-degree powers of values of the base places
-is the `[F : K]`-th power of the product over `S` (`NumberField.FinitePlace.prod_placesAbove`).
+A finite place of an extension lies over a finite place of the base when their prime ideals lie over
+one another; every finite place lies over the place below it
+({forward}`NumberField.FinitePlace.under`). Its local degree is the product of the ramification
+index and the residue degree. The local degrees above any fixed place sum to the degree of the
+extension. Over a finite set $`S` of places of the base,
+{forward}`NumberField.FinitePlace.placesAbove` applied to $`F` and $`S` collects the places above
+it, and a product over them of local-degree powers of values of the base places is the $`[F : K]`-th
+power of the product over $`S` ({forward}`NumberField.FinitePlace.prod_placesAbove`).
 
 Unlike at infinite places, lying over in this sense does not mean equality of the restricted
-absolute values: `w (algebraMap K F x) = v x ^ w.localDegree K`. The two meanings agree exactly
-when the local degree is one. This distinction is essential when conjugating systems of linear
-forms over an extension: the local degrees are the exponents in the product of local factors.
+absolute values: $`w(\operatorname{algebraMap}_{K,F}(x)) = v(x)^{\operatorname{localDegree}_K(w)}`.
+The two meanings agree exactly when the local degree is one. This distinction is essential when
+conjugating systems of linear forms over an extension: the local degrees are the exponents in the
+product of local factors.
 
-The equivalence `placesOverEquivPrimesOver` transports Mathlib's ideal-theoretic ramification
-API to finite places. In particular, the sum formula reuses
-`Ideal.sum_ramification_inertia_eq_finrank` rather than proving a new degree formula.
+The equivalence
+{forward (full := NumberField.FinitePlace.placesOverEquivPrimesOver)}`placesOverEquivPrimesOver`
+transports Mathlib's ideal-theoretic ramification API to finite places. In particular, the sum
+formula reuses {name}`Ideal.sum_ramification_inertia_eq_finrank` rather than proving a new degree
+formula.
 
 The statements and the normalization test follow Ralf Stephan's
-`DiophantineApproximation/LocalExtension.lean` in `rwst/Subspace-Theorems` at
-`09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0). The equivalence uses Mathlib's
-`FinitePlace.equivHeightOneSpectrum` and `HeightOneSpectrum.equivPrimesOver`.
+[DiophantineApproximation/LocalExtension.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/LocalExtension.lean)
+in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) at
+[09835cb23557ae5ae0cf55a9c4ab9055f5d60338](https://github.com/rwst/Subspace-Theorems/commit/09835cb23557ae5ae0cf55a9c4ab9055f5d60338)
+(Apache 2.0). The equivalence uses Mathlib's
+{name (full := NumberField.FinitePlace.equivHeightOneSpectrum)}`FinitePlace.equivHeightOneSpectrum`
+and
+{name (full := IsDedekindDomain.HeightOneSpectrum.equivPrimesOver)}`HeightOneSpectrum.equivPrimesOver`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, §1.3, Corollary 1.3.2.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, §1.3, Corollary 1.3.2.
 -/
 
 public section
@@ -48,7 +59,7 @@ namespace NumberField.FinitePlace
 variable {K F : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Algebra K F]
 
 /-- A finite place lies over another when the corresponding prime ideals lie over one another.
-This differs from `AbsoluteValue.LiesOver`, which requires equality on the base field. -/
+This differs from {name}`AbsoluteValue.LiesOver`, which requires equality on the base field. -/
 protected abbrev LiesOver (w : FinitePlace F) (v : FinitePlace K) : Prop :=
   w.maximalIdeal.asIdeal.LiesOver v.maximalIdeal.asIdeal
 
@@ -58,8 +69,8 @@ theorem mk_liesOver_mk_iff (w : HeightOneSpectrum (𝓞 F)) (v : HeightOneSpectr
   simp only [FinitePlace.LiesOver, maximalIdeal_mk]
 
 variable (K) in
-/-- The finite place of `K` below a finite place `w` of `F`: the place of the prime of `𝓞 K`
-under the prime of `w`. -/
+/-- The finite place of {lean}`K` below a finite place {lean}`w` of {lean}`F`: the place of the
+prime of {lean}`𝓞 K` under the prime of {lean}`w`. -/
 noncomputable def under (w : FinitePlace F) : FinitePlace K :=
   mk (w.maximalIdeal.under (𝓞 K))
 
@@ -74,7 +85,7 @@ instance (w : FinitePlace F) : w.LiesOver (w.under K) := by
   exact ⟨rfl⟩
 
 variable (K) in
-/-- The local degree of a finite place over `K`: ramification index times residue degree. -/
+/-- The local degree of a finite place over {lean}`K`: ramification index times residue degree. -/
 noncomputable def localDegree (w : FinitePlace F) : ℕ :=
   w.maximalIdeal.asIdeal.ramificationIdx (𝓞 K) * w.maximalIdeal.asIdeal.inertiaDeg (𝓞 K)
 
@@ -97,7 +108,7 @@ theorem apply_algebraMap (w : FinitePlace F) (v : FinitePlace K) [w.LiesOver v] 
     equivHeightOneSpectrum_symm_apply_algebraMap v.maximalIdeal w.maximalIdeal x
 
 variable (F) in
-/-- The finite places of `F` lying over a given finite place of `K`. -/
+/-- The finite places of {lean}`F` lying over a given finite place of {lean}`K`. -/
 def placesOver (v : FinitePlace K) : Set (FinitePlace F) := {w | w.LiesOver v}
 
 @[simp]
@@ -105,7 +116,7 @@ theorem mem_placesOver {w : FinitePlace F} {v : FinitePlace K} :
     w ∈ v.placesOver F ↔ w.LiesOver v := Iff.rfl
 
 variable (F) in
-/-- Finite places above `v` correspond to prime ideals above its maximal ideal. -/
+/-- Finite places above {lean}`v` correspond to prime ideals above its maximal ideal. -/
 noncomputable def placesOverEquivPrimesOver (v : FinitePlace K) :
     v.placesOver F ≃ v.maximalIdeal.asIdeal.primesOver (𝓞 F) :=
   (equivHeightOneSpectrum.subtypeEquiv fun w ↦
@@ -136,8 +147,8 @@ theorem nonempty_placesOver (v : FinitePlace K) : (v.placesOver F).Nonempty := b
   exact Set.nonempty_coe_sort.mp
     (placesOverEquivPrimesOver F v).nonempty
 
-/-- A finite place above `v` restricts to its absolute value exactly when its local degree is one.
-In particular, a ramified or nonsplit place need not satisfy `AbsoluteValue.LiesOver`. -/
+/-- A finite place above {lean}`v` restricts to its absolute value exactly when its local degree is
+one. In particular, a ramified or nonsplit place need not satisfy {name}`AbsoluteValue.LiesOver`. -/
 theorem liesOver_val_iff_localDegree_eq_one (w : FinitePlace F) (v : FinitePlace K)
     [w.LiesOver v] : w.val.LiesOver v.val ↔ w.localDegree K = 1 := by
   constructor
@@ -167,7 +178,7 @@ theorem sum_localDegree (v : FinitePlace K) :
   rw [← (placesOverEquivPrimesOver F v).sum_comp]
   simp only [placesOverEquivPrimesOver_apply, ← localDegree_def, Finset.sum_set_coe]
 
-/-- A finite place of `F` lies over at most one finite place of `K`. -/
+/-- A finite place of {lean}`F` lies over at most one finite place of {lean}`K`. -/
 theorem eq_of_liesOver {w : FinitePlace F} {v₁ v₂ : FinitePlace K} [w.LiesOver v₁]
     [w.LiesOver v₂] : v₁ = v₂ := by
   apply maximalIdeal_injective
@@ -176,7 +187,7 @@ theorem eq_of_liesOver {w : FinitePlace F} {v₁ v₂ : FinitePlace K} [w.LiesOv
     Ideal.over_def w.maximalIdeal.asIdeal v₂.maximalIdeal.asIdeal]
 
 variable (F) in
-/-- The finite places of `F` lying over a finite place in `S`. -/
+/-- The finite places of {lean}`F` lying over a finite place in {lean}`S`. -/
 noncomputable def placesAbove (S : Finset (FinitePlace K)) : Finset (FinitePlace F) := by
   classical
   exact S.biUnion fun v ↦ (finite_placesOver (F := F) v).toFinset
@@ -187,9 +198,9 @@ theorem mem_placesAbove {S : Finset (FinitePlace K)} {w : FinitePlace F} :
   classical
   simp [placesAbove]
 
-/-- Grouping the finite places of `F` above a finite set `S` of finite places of `K` by the place
-below them: if `f w = g v ^ e_w f_w` whenever `w` lies over `v ∈ S`, then
-`∏_{w ∣ S} f w = (∏_{v ∈ S} g v) ^ [F : K]`. -/
+/-- Grouping the finite places of {lean}`F` above a finite set {lean}`S` of finite places of
+{lean}`K` by the place below them: if $`f w = g v^e_w f_w` whenever $`w` lies over $`v \in S`, then
+$`\prod_{w \mid S} f(w) = \left(\prod_{v \in S} g(v)\right)^{[F : K]}`. -/
 theorem prod_placesAbove {M : Type*} [CommMonoid M] (S : Finset (FinitePlace K))
     (f : FinitePlace F → M) (g : FinitePlace K → M)
     (hfg : ∀ v ∈ S, ∀ w : FinitePlace F, w.LiesOver v → f w = g v ^ w.localDegree K) :

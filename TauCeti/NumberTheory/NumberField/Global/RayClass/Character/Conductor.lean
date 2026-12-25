@@ -7,52 +7,59 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Conductor
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conductor of a ray class character
 
-For a ray class character `η` of `𝔪`, the conductor of its Hecke character
-(`HeckeCharacter.conductor`) is the least modulus from which `η` is induced.  It divides `𝔪`, it
-does not change when `η` is induced to a larger modulus, and `η` is primitive exactly when its
-conductor is `𝔪`.  Every ray class character is induced from a primitive character of its
-conductor, `RayClassCharacter.primitiveCharacter`, and every finite-order Hecke character is the
-pullback of a primitive ray class character of its conductor.  Primitive characters are the
-normalization in which ray class L-functions are studied.
+For a ray class character $`\eta` of $`\mathfrak{m}`, the conductor of its Hecke character
+({name (full := TauCeti.GlobalNumberFields.HeckeCharacter.conductor)}`HeckeCharacter.conductor`) is
+the least modulus from which $`\eta` is induced. It divides $`\mathfrak{m}`, it does not change when
+$`\eta` is induced to a larger modulus, and $`\eta` is primitive exactly when its conductor is
+$`\mathfrak{m}`. Every ray class character is induced from a primitive character of its conductor,
+{forward (full := TauCeti.GlobalNumberFields.RayClassCharacter.primitiveCharacter)}`RayClassCharacter.primitiveCharacter`,
+and every finite-order Hecke character is the pullback of a primitive ray class character of its
+conductor. Primitive characters are the normalization in which ray class L-functions are studied.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.RayClassCharacter.conductor`: the least modulus from which a ray
-  class character is induced.
-* `TauCeti.GlobalNumberFields.RayClassCharacter.primitiveCharacter`: the primitive character of
-  the conductor inducing a ray class character.
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.conductor`: the least modulus from which a
+  ray class character is induced.
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.primitiveCharacter`: the primitive
+  character of the conductor inducing a ray class character.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.RayClassCharacter.conductor_dvd_iff`: a ray class character is
-  induced from a divisor `𝔫` of its modulus exactly when its conductor divides `𝔫`.
-* `TauCeti.GlobalNumberFields.RayClassCharacter.conductor_induced`: inducing a character to a
-  larger modulus does not change its conductor.
-* `TauCeti.GlobalNumberFields.RayClassCharacter.conductor_eq_of_induced_eq`: two characters that
-  induce the same character of a common multiple of their moduli have the same conductor.
-* `TauCeti.GlobalNumberFields.RayClassCharacter.isPrimitive_iff_conductor_eq`: a ray class
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.conductor_dvd_iff`: a ray class character
+  is induced from a divisor $`\mathfrak{n}` of its modulus exactly when its conductor divides
+  $`\mathfrak{n}`.
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.conductor_induced`: inducing a character to
+  a larger modulus does not change its conductor.
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.conductor_eq_of_induced_eq`: two characters
+  that induce the same character of a common multiple of their moduli have the same conductor.
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.isPrimitive_iff_conductor_eq`: a ray class
   character is primitive exactly when its conductor is its modulus.
-* `TauCeti.GlobalNumberFields.RayClassCharacter.induced_primitiveCharacter` and
-  `TauCeti.GlobalNumberFields.RayClassCharacter.isPrimitive_primitiveCharacter`: every ray class
-  character is induced from a primitive character of its conductor.
-* `TauCeti.GlobalNumberFields.RayClassCharacter.conductor_inv`,
-  `TauCeti.GlobalNumberFields.RayClassCharacter.conductor_zpow_dvd`, and
-  `TauCeti.GlobalNumberFields.RayClassCharacter.conductor_mul_dvd_lcm_conductor`: the
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.induced_primitiveCharacter` and
+  {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.isPrimitive_primitiveCharacter`: every ray
+  class character is induced from a primitive character of its conductor.
+* {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.conductor_inv`,
+  {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.conductor_zpow_dvd`, and
+  {forward}`TauCeti.GlobalNumberFields.RayClassCharacter.conductor_mul_dvd_lcm_conductor`: the
   conductor and the group operations.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.isPrimitive_rayClassCharacterAt_conductor`: a
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.isPrimitive_rayClassCharacterAt_conductor`: a
   finite-order Hecke character is the pullback of a primitive ray class character of its
   conductor, namely its representative there.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1 and Chapter VII, §6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1 and Chapter VII, §6.
 * The API follows Mathlib's conductor of Dirichlet characters,
-  `Mathlib.NumberTheory.DirichletCharacter.Basic` (`DirichletCharacter.conductor`,
-  `DirichletCharacter.primitiveCharacter`, `DirichletCharacter.conductor_changeLevel`).
+  {module -checked}`Mathlib.NumberTheory.DirichletCharacter.Basic`
+  ({name (scope := "Mathlib.NumberTheory.DirichletCharacter.Basic")}`DirichletCharacter.conductor`,
+  {name (scope := "Mathlib.NumberTheory.DirichletCharacter.Basic")}`DirichletCharacter.primitiveCharacter`,
+  {name (scope := "Mathlib.NumberTheory.DirichletCharacter.Basic")}`DirichletCharacter.conductor_changeLevel`).
 -/
 
 public section
@@ -69,8 +76,9 @@ namespace RayClassCharacter
 
 variable {𝔪 𝔫 : Modulus K}
 
-/-- **The conductor of a ray class character**: the conductor of its Hecke character, that is, the
-least modulus from which the character is induced (`RayClassCharacter.conductor_dvd_iff`). -/
+/-- *The conductor of a ray class character*: the conductor of its Hecke character, that is, the
+least modulus from which the character is induced ({forward}`RayClassCharacter.conductor_dvd_iff`).
+-/
 def conductor (η : RayClassCharacter 𝔪) : Modulus K :=
   (HeckeCharacter.ofRayClassCharacter 𝔪 η).conductor
     (HeckeCharacter.isFiniteOrder_ofRayClassCharacter η)
@@ -84,9 +92,9 @@ theorem _root_.TauCeti.GlobalNumberFields.HeckeCharacter.conductor_ofRayClassCha
     (HeckeCharacter.ofRayClassCharacter 𝔪 η).conductor hη = η.conductor :=
   (rfl)
 
-/-- **The conductor is the least modulus from which a ray class character is induced**: a ray
-class character of `𝔪` is induced from a divisor `𝔫` of `𝔪` exactly when its conductor divides
-`𝔫`. -/
+/-- *The conductor is the least modulus from which a ray class character is induced*: a ray class
+character of {lean}`𝔪` is induced from a divisor {lean}`𝔫` of {lean}`𝔪` exactly when its conductor
+divides {lean}`𝔫`. -/
 theorem conductor_dvd_iff (h : 𝔫 ∣ 𝔪) {η : RayClassCharacter 𝔪} :
     η.conductor ∣ 𝔫 ↔ ∃ ψ : RayClassCharacter 𝔫, ψ.induced h = η := by
   rw [exists_induced_eq_iff_mem_range, conductor, HeckeCharacter.conductor_dvd_iff]
@@ -101,9 +109,9 @@ theorem conductor_infinitePart_eq_empty_of_infinitePart_eq_empty (h : 𝔪.infin
   rw [← Finset.subset_empty, ← h]
   exact (Modulus.dvd_iff.mp η.conductor_dvd).2
 
-/-- **The primitive character inducing a ray class character**: the character of the conductor
-from which the ray class character is induced (`RayClassCharacter.induced_primitiveCharacter`).
-It is primitive (`RayClassCharacter.isPrimitive_primitiveCharacter`). -/
+/-- *The primitive character inducing a ray class character*: the character of the conductor from
+which the ray class character is induced ({forward}`RayClassCharacter.induced_primitiveCharacter`).
+It is primitive ({forward}`RayClassCharacter.isPrimitive_primitiveCharacter`). -/
 def primitiveCharacter (η : RayClassCharacter 𝔪) : RayClassCharacter η.conductor :=
   ((conductor_dvd_iff η.conductor_dvd).mp (Modulus.dvd_refl _)).choose
 
@@ -113,7 +121,7 @@ theorem induced_primitiveCharacter (η : RayClassCharacter 𝔪) :
     η.primitiveCharacter.induced η.conductor_dvd = η :=
   ((conductor_dvd_iff η.conductor_dvd).mp (Modulus.dvd_refl _)).choose_spec
 
-/-- **Inducing a ray class character to a larger modulus does not change its conductor.** -/
+/-- *Inducing a ray class character to a larger modulus does not change its conductor.* -/
 @[simp]
 theorem conductor_induced (h : 𝔪 ∣ 𝔫) (η : RayClassCharacter 𝔪) :
     (η.induced h).conductor = η.conductor := by
@@ -126,7 +134,7 @@ theorem conductor_eq_of_induced_eq {𝔐 : Modulus K} (h : 𝔪 ∣ 𝔐) (h' : 
     η.conductor = η'.conductor := by
   rw [← conductor_induced h, hη, conductor_induced]
 
-/-- **A ray class character is primitive exactly when its conductor is its modulus.** -/
+/-- *A ray class character is primitive exactly when its conductor is its modulus.* -/
 theorem isPrimitive_iff_conductor_eq (η : RayClassCharacter 𝔪) :
     η.IsPrimitive ↔ η.conductor = 𝔪 := by
   refine ⟨fun hη ↦ (isPrimitive_iff η).mp hη _ η.conductor_dvd _ η.induced_primitiveCharacter,
@@ -135,7 +143,7 @@ theorem isPrimitive_iff_conductor_eq (η : RayClassCharacter 𝔪) :
   rw [hη] at hdvd
   exact Modulus.dvd_antisymm h hdvd
 
-/-- **The primitive character of a ray class character is primitive.** -/
+/-- *The primitive character of a ray class character is primitive.* -/
 theorem isPrimitive_primitiveCharacter (η : RayClassCharacter 𝔪) :
     η.primitiveCharacter.IsPrimitive := by
   rw [isPrimitive_iff_conductor_eq, ← conductor_induced η.conductor_dvd,
@@ -160,7 +168,7 @@ theorem primitiveCharacter_one : (1 : RayClassCharacter 𝔪).primitiveCharacter
   induced_injective (1 : RayClassCharacter 𝔪).conductor_dvd <| by
     rw [induced_primitiveCharacter, map_one]
 
-/-- **Inverting a ray class character does not change its conductor.** -/
+/-- *Inverting a ray class character does not change its conductor.* -/
 @[simp]
 theorem conductor_inv (η : RayClassCharacter 𝔪) : η⁻¹.conductor = η.conductor := by
   -- `map_inv` needs its arguments: the inverse of `RayClassCharacter 𝔪` is `MonoidHom.instInv`,
@@ -191,8 +199,8 @@ end RayClassCharacter
 
 namespace HeckeCharacter
 
-/-- **The representative of a finite-order Hecke character at its conductor is primitive.**
-Since its pullback is the character itself (`ofRayClassCharacter_rayClassCharacterAt`), a
+/-- *The representative of a finite-order Hecke character at its conductor is primitive.*
+Since its pullback is the character itself ({name}`ofRayClassCharacter_rayClassCharacterAt`), a
 finite-order Hecke character is the pullback of a primitive ray class character of its
 conductor. -/
 theorem isPrimitive_rayClassCharacterAt_conductor {χ : HeckeCharacter K} (hχ : χ.IsFiniteOrder) :

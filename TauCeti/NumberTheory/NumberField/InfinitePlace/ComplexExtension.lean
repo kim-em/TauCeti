@@ -8,19 +8,22 @@ module
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.RingTheory.Norm.Embeddings
 
+set_option doc.verso true
+
 /-!
 # Infinite places over a complex place
 
-Fix a nonreal embedding `σ : K →+* ℂ`. Each infinite place of an extension `L/K` above the
-place of `σ` has exactly one representative extending `σ`: of the two conjugate embeddings
-representing the place, the other one extends `conjugate σ` instead. In a finite extension the
-relative norm evaluated at `σ` is the product of these representatives, with one factor per
-infinite place over the place of `σ`.
-For an imaginary quadratic base this product runs over all infinite places of `L`.
+Fix a nonreal embedding $`\sigma`, a ring homomorphism from $`K` to $`\mathbb{C}`. Each infinite
+place of an extension $`L/K` above the place of $`\sigma` has exactly one representative extending
+$`\sigma`: of the two conjugate embeddings representing the place, the other one extends
+$`\operatorname{conjugate}(\sigma)` instead. In a finite extension the relative norm evaluated at
+$`\sigma` is the product of these representatives, with one factor per infinite place over the place
+of $`\sigma`. For an imaginary quadratic base this product runs over all infinite places of $`L`.
 
-For the cyclotomic case over an imaginary quadratic field, see `New.Parameters.prod_phi_eq` in
-lsernau/grh-lean, `New/Reduction/Data/FieldsAndPlaces.lean` at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`.
+For the cyclotomic case over an imaginary quadratic field, see the source's product lemma for the
+cyclotomic places in lsernau/grh-lean, [New.Parameters.prod\_phi\_eq\_norm][FieldsAndPlaces-514].
+
+[FieldsAndPlaces-514]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L514
 -/
 
 public noncomputable section
@@ -32,8 +35,8 @@ open NumberField.InfinitePlace hiding LiesOver
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {σ : K →+* ℂ}
 
-/-- When `σ` is nonreal, passing to the infinite place identifies the extensions of `σ` with
-all infinite places over the place of `σ`. -/
+/-- When {lean}`σ` is nonreal, passing to the infinite place identifies the extensions of {lean}`σ`
+with all infinite places over the place of {lean}`σ`. -/
 def equivPlacesOver (hσ : ¬ IsReal σ) :
     ComplexEmbedding.Extension L σ ≃ placesOver L (InfinitePlace.mk σ) :=
   Equiv.ofBijective (fun τ ↦ ⟨InfinitePlace.mk τ.val, by
@@ -64,8 +67,8 @@ theorem mk_equivPlacesOver_symm_apply (hσ : ¬ IsReal σ)
     InfinitePlace.mk ((equivPlacesOver hσ).symm w).val = w.val := by
   rw [← coe_equivPlacesOver_apply hσ, Equiv.apply_symm_apply]
 
-/-- If the base has a unique infinite place and `σ` is nonreal, every infinite place of the
-extension has a unique representative extending `σ`. -/
+/-- If the base has a unique infinite place and {lean}`σ` is nonreal, every infinite place of the
+extension has a unique representative extending {lean}`σ`. -/
 def equivInfinitePlace [Subsingleton (InfinitePlace K)] (hσ : ¬ IsReal σ) :
     ComplexEmbedding.Extension L σ ≃ InfinitePlace L :=
   (equivPlacesOver hσ).trans <|
@@ -76,14 +79,14 @@ def equivInfinitePlace [Subsingleton (InfinitePlace K)] (hσ : ¬ IsReal σ) :
 theorem equivInfinitePlace_apply [Subsingleton (InfinitePlace K)] (hσ : ¬ IsReal σ)
     (τ : ComplexEmbedding.Extension L σ) : equivInfinitePlace hσ τ = InfinitePlace.mk τ.val := (rfl)
 
-/-- The chosen representative extending `σ` induces the original infinite place. -/
+/-- The chosen representative extending {lean}`σ` induces the original infinite place. -/
 @[simp]
 theorem mk_equivInfinitePlace_symm_apply [Subsingleton (InfinitePlace K)] (hσ : ¬ IsReal σ)
     (w : InfinitePlace L) : InfinitePlace.mk ((equivInfinitePlace hσ).symm w).val = w := by
   rw [← equivInfinitePlace_apply hσ, Equiv.apply_symm_apply]
 
-/-- In a finite extension, the relative norm at `σ` is the product of the values of the unique
-representatives extending `σ`, one for each infinite place over the place of `σ`. -/
+/-- In a finite extension, the relative norm at {lean}`σ` is the product of the values of the unique
+representatives extending {lean}`σ`, one for each infinite place over the place of {lean}`σ`. -/
 theorem prod_equivPlacesOver_symm_apply [FiniteDimensional K L] (hσ : ¬ IsReal σ) (x : L) :
     ∏ᶠ w : placesOver L (InfinitePlace.mk σ), ((equivPlacesOver hσ).symm w).val x =
       σ (Algebra.norm K x) := by
@@ -93,7 +96,7 @@ theorem prod_equivPlacesOver_symm_apply [FiniteDimensional K L] (hσ : ¬ IsReal
     (Equiv.subtypeEquivRight fun _ ↦ liesOver_iff)) (f := fun τ ↦ τ.val x)
 
 /-- In a finite extension whose base has only one infinite place, the relative norm at a nonreal
-embedding `σ` is a product over all infinite places of the extension. -/
+embedding {lean}`σ` is a product over all infinite places of the extension. -/
 theorem prod_equivInfinitePlace_symm_apply [FiniteDimensional K L] [Subsingleton (InfinitePlace K)]
     (hσ : ¬ IsReal σ) (x : L) :
     ∏ᶠ w : InfinitePlace L, ((equivInfinitePlace hσ).symm w).val x = σ (Algebra.norm K x) := by

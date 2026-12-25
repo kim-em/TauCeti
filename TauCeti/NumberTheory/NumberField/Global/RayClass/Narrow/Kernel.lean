@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Narrow.Basic
 
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the narrow-to-wide class map
@@ -16,32 +19,33 @@ The difference between the narrow and ordinary class groups is controlled by sig
 places.  The signature of every field unit is realized, while the signatures of integer units
 act trivially on principal ideals.  Consequently the quotient of all real sign patterns by the
 signatures of integer units is canonically the kernel of the transition
-`RayClassGroup (narrowModulus K) → RayClassGroup (Modulus.one K)`.
+{forward_lean (ns := TauCeti.GlobalNumberFields)}`RayClassGroup (narrowModulus K) → RayClassGroup (Modulus.one K)`.
 
 This file constructs the boundary from sign patterns to the kernel and proves the resulting
 isomorphism.  Together with surjectivity of the transition map, this gives the exact
 narrow-to-wide sequence
 
-```text
+```
 (𝒪 K)ˣ → {±1}ʳ¹ → Cl⁺(K) → Cl(K) → 1.
 ```
 
-The sign carrier is the one already used by `NumberField.fieldUnitSignature`: at each real place,
-`realsˣ / realsˣ₊`.  It is canonically a two-element group at every coordinate.
+The sign carrier is the one already used by {name}`NumberField.fieldUnitSignature`: at each real
+place, $`\mathbb{R}^\times / \mathbb{R}^\times_{+}`. It is canonically a two-element group at every
+coordinate.
 
 ## Main definitions and results
 
-* `TauCeti.GlobalNumberFields.NarrowSignQuotient`: real sign patterns modulo the signatures of
-  integer units.
-* `TauCeti.GlobalNumberFields.narrowSignBoundary`: the boundary from sign patterns to the kernel
-  of the narrow-to-wide transition.
-* `TauCeti.GlobalNumberFields.narrowSignQuotientEquivKerClassMap`: the canonical equivalence from
-  the sign quotient to that kernel.
+* {forward}`TauCeti.GlobalNumberFields.NarrowSignQuotient`: real sign patterns modulo the signatures
+  of integer units.
+* {forward}`TauCeti.GlobalNumberFields.narrowSignBoundary`: the boundary from sign patterns to the
+  kernel of the narrow-to-wide transition.
+* {forward}`TauCeti.GlobalNumberFields.narrowSignQuotientEquivKerClassMap`: the canonical
+  equivalence from the sign quotient to that kernel.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* S. Lang, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* S. Lang, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section
@@ -64,7 +68,8 @@ noncomputable def integerUnitSignatures :
     (NumberField.unitSignature (K := K))
 
 omit [NumberField K] in
-/-- A sign pattern belongs to `integerUnitSignatures` exactly when an integer unit realizes it. -/
+/-- A sign pattern belongs to {name}`integerUnitSignatures` exactly when an integer unit realizes
+it. -/
 @[simp] theorem mem_integerUnitSignatures_iff
     {s : {w : InfinitePlace K // w.IsReal} → (ℝˣ ⧸ Units.posSubgroup ℝ)} :
     s ∈ integerUnitSignatures (K := K) ↔
@@ -205,7 +210,8 @@ private theorem coe_narrowSignBoundary
     (narrowSignBoundary (K := K) s : RayClassGroup (narrowModulus K)) =
       narrowSignRayClass s := rfl
 
-/-- The boundary of the signature of `x` is the narrow ray class of the principal ideal `(x)`. -/
+/-- The boundary of the signature of {lean}`x` is the narrow ray class of the principal ideal
+$`(x)`. -/
 @[simp] theorem coe_narrowSignBoundary_fieldUnitSignature (x : Kˣ) :
     (narrowSignBoundary (K := K) (NumberField.fieldUnitSignature x) :
       RayClassGroup (narrowModulus K)) = narrowRayClassPrincipal x := by
@@ -243,8 +249,8 @@ theorem narrowSignBoundary_surjective :
   obtain ⟨s, rfl⟩ := (narrowSignResidueEquiv (K := K)).surjective a
   exact ⟨s, Subtype.ext ha⟩
 
-/-- **The kernel of the narrow-to-wide class map is the quotient of real sign patterns by the
-signatures of integer units.** -/
+/-- *The kernel of the narrow-to-wide class map is the quotient of real sign patterns by the
+signatures of integer units.* -/
 noncomputable def narrowSignQuotientEquivKerClassMap :
     NarrowSignQuotient K ≃*
       MonoidHom.ker (classMap (Modulus.one_dvd (narrowModulus K))) :=

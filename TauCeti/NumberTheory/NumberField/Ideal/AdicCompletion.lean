@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 public import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
+set_option doc.verso true
+
 /-!
 # Valuations of rational primes in adic completions
 
@@ -21,7 +23,7 @@ open NumberField Ideal
 
 namespace IsDedekindDomain.HeightOneSpectrum
 
-/-- The valuation of a rational prime in a completion above it is `exp (-e)`, where `e`
+/-- The valuation of a rational prime in a completion above it is $`\exp (-e)`, where $`e`
 is the ramification index over the rational integers. -/
 theorem valued_natCast_eq_exp_neg_ramificationIdx {K : Type*} [Field K]
     [NumberField K] {p : ℕ} (w : HeightOneSpectrum (𝓞 K))

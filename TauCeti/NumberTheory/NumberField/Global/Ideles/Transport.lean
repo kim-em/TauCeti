@@ -14,8 +14,8 @@ set_option doc.verso true
 /-!
 # Transport of ideles along a field isomorphism, place by place
 
-A field isomorphism {lean}`(e : L ≃+* M)` of number fields transports ideles of $`L` to ideles of $`M` by
-{name}`Units.map` of {name}`TauCeti.GlobalNumberFields.adeleEquiv`. This file describes the
+A field isomorphism $`e : L \simeq_{+*} M` of number fields transports ideles of $`L` to ideles of
+$`M` by {name}`Units.map` of {name}`TauCeti.GlobalNumberFields.adeleEquiv`. This file describes the
 transport at the finite places. Let $`e` carry the valuation of the finite place $`w` of $`L` to the
 valuation of the finite place $`w'` of $`M`. Then the coordinate at $`w'` of the transport of $`x`
 is the coordinate of $`x` at $`w`, transported along the isomorphism $`L_w \simeq M_{w'}` that

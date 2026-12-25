@@ -8,44 +8,49 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Units
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders of class number one in imaginary quadratic fields
 
-Let `K` be an imaginary quadratic field with discriminant `D` and let `O_f = ℤ + f 𝓞 K` be its
-order of conductor `f ≥ 1`. The class number formula for orders, written as a product of local
-factors (`card_pic_intAddMulOrder_mul_index_eq`), reads
+Let $`K` be an imaginary quadratic field with discriminant $`D` and let
+$`O_f = \mathbb{Z} + f \mathcal{O} K` be its order of conductor $`f \ge 1`. The class number formula
+for orders, written as a product of local factors
+({name (full := TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_intAddMulOrder_mul_index_eq)}`card_pic_intAddMulOrder_mul_index_eq`),
+reads
 
-```text
+```
 #Pic O_f · [(𝓞 K)ˣ : O_fˣ] = h_K · ∏_{p ∣ f} p ^ (v_p(f) - 1) · (p - χ_D(p)).
 ```
 
-Every local factor is a positive integer, at least `p - χ_D(p) ≥ p - 1`, and it equals `1` only
-for `p = 2` with `v_2(f) = 1` and `χ_D(2) = 1`. The unit index is `1` unless `f > 1` and
-`D ∈ {-3, -4}`, when it is `3` or `2`. The Picard group surjects onto the class group, so `O_f` has
-class number one only if `K` does, and comparing the two sides then shows that `O_f` has class
-number one iff `h_K = 1` and
+Every local factor is a positive integer, at least $`p - \chi_D(p) \ge p - 1`, and it equals $`1`
+only for $`p = 2` with $`v_2(f) = 1` and $`\chi_D(2) = 1`. The unit index is $`1` unless $`f > 1`
+and $`D \in \{-3, -4\}`, when it is $`3` or $`2`. The Picard group surjects onto the class group, so
+$`O_f` has class number one only if $`K` does, and comparing the two sides then shows that $`O_f`
+has class number one iff $`h_K = 1` and
 
-* `f = 1`, or
-* `f = 2` and `D ≡ 1 (mod 8)`, that is, `2` splits in `K`, or
-* `D = -3` and `f ∈ {2, 3}`, or
-* `D = -4` and `f = 2`.
+* $`f = 1`, or
+* $`f = 2` and $`D \equiv 1 (\operatorname{mod}(8))`, that is, $`2` splits in $`K`, or
+* $`D = -3` and $`f \in \{2, 3\}`, or
+* $`D = -4` and $`f = 2`.
 
-This bounds the conductor of an imaginary quadratic order of class number one by `3`. Combined
-with the list of the nine imaginary quadratic fields of class number one, in which only `D = -7`
-has `D ≡ 1 (mod 8)`, it gives the thirteen discriminants `f² D` of such orders.
+This bounds the conductor of an imaginary quadratic order of class number one by $`3`. Combined with
+the list of the nine imaginary quadratic fields of class number one, in which only $`D = -7` has
+$`D \equiv 1 (\operatorname{mod}(8))`, it gives the thirteen discriminants $`f^2 D` of such orders.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_intAddMulOrder_eq_one_iff`: the order of
-  conductor `f` in an imaginary quadratic field has class number one iff `h_K = 1` and `(D, f)` is
-  as above.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_eq_one_iff`: the same criterion for an
-  arbitrary order of an imaginary quadratic field, with `f` its index.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_intAddMulOrder_eq_one_iff`: the
+  order of conductor $`f` in an imaginary quadratic field has class number one iff $`h_K = 1` and
+  $`(D, f)` is as above.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_eq_one_iff`: the same criterion for
+  an arbitrary order of an imaginary quadratic field, with $`f` its index.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7 (Theorem 7.24 and the orders of class number
+* D. A. Cox, _Primes of the Form x² + ny²_, §7 (Theorem 7.24 and the orders of class number
   one).
 -/
 
@@ -61,21 +66,23 @@ namespace TauCeti.GlobalNumberFields.NumberFieldOrder
 
 /-! ### The local factors
 
-Throughout, `c : ℕ → ℤ` stands for the values `χ_D(p) ≤ 1` of the character, and the local factor
-of `f` at a prime `p ∣ f` is `p ^ (v_p(f) - 1) · (p - c(p))`.
+Throughout, $`c : \mathbb{N} \to \mathbb{Z}` stands for the values $`\chi_D(p) \le 1` of the
+character, and the local factor of $`f` at a prime $`p \mid f` is
+$`p^{v_p(f) - 1} \cdot (p - c(p))`.
 -/
 
 variable {c : ℕ → ℤ} {f : ℕ}
 
-/-- A local factor is at least `p - c(p) ≥ 1`. -/
+/-- A local factor is at least $`p - c(p) \ge 1`. -/
 private theorem sub_le_pow_mul_sub (hc : ∀ p, c p ≤ 1) {p : ℕ} (hp : p ∈ f.primeFactors) :
     1 ≤ (p : ℤ) - c p ∧ (p : ℤ) - c p ≤ (p : ℤ) ^ (f.factorization p - 1) * (p - c p) := by
   have h2 : (2 : ℤ) ≤ p := by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).two_le
   have h1 : (1 : ℤ) ≤ (p : ℤ) ^ (f.factorization p - 1) := one_le_pow₀ (by linarith)
   exact ⟨by linarith [hc p], le_mul_of_one_le_left (by linarith [hc p]) h1⟩
 
-/-- If the product of the local factors of `f` is `n`, then every prime factor `p` of `f`
-satisfies `p - c(p) ≤ n`, and if `p - c(p) = n`, then `p` divides `f` exactly once. -/
+/-- If the product of the local factors of {lean}`f` is {lean}`n`, then every prime factor {lean}`p`
+of {lean}`f` satisfies $`p - c(p) \le n`, and if $`p - c(p) = n`, then {lean}`p` divides {lean}`f`
+exactly once. -/
 private theorem sub_le_of_prod_eq (hc : ∀ p, c p ≤ 1) {n : ℤ}
     (h : ∏ p ∈ f.primeFactors, (p : ℤ) ^ (f.factorization p - 1) * (p - c p) = n) {p : ℕ}
     (hp : p ∈ f.primeFactors) :
@@ -93,7 +100,8 @@ private theorem sub_le_of_prod_eq (hc : ∀ p, c p ≤ 1) {n : ℤ}
   have : (p : ℤ) ≤ (p : ℤ) ^ (f.factorization p - 1) := le_self_pow₀ (by linarith) (by omega)
   nlinarith
 
-/-- If `q` is the only prime factor of `f ≠ 0` and it divides `f` exactly once, then `f = q`. -/
+/-- If {lean}`q` is the only prime factor of $`f \ne 0` and it divides {lean}`f` exactly once, then
+$`f = q`. -/
 private theorem eq_of_forall_mem_primeFactors_eq {q : ℕ} (hf : f ≠ 0) (hq : q.Prime)
     (h : ∀ p ∈ f.primeFactors, p = q) (hv : f.factorization q = 1) : f = q := by
   have hfq := Nat.eq_prime_pow_of_unique_prime_dvd (p := q) hf fun hd hdvd ↦
@@ -101,7 +109,7 @@ private theorem eq_of_forall_mem_primeFactors_eq {q : ℕ} (hf : f ≠ 0) (hq : 
   rw [hfq, Nat.factorization_pow_self hq] at hv
   rwa [hv, pow_one] at hfq
 
-/-- If the local factors of `f > 1` multiply to `1`, then `f = 2` and `c(2) = 1`. -/
+/-- If the local factors of $`f > 1` multiply to $`1`, then $`f = 2` and $`c(2) = 1`. -/
 private theorem eq_two_of_prod_eq_one (hc : ∀ p, c p ≤ 1) (hf : 1 < f)
     (h : ∏ p ∈ f.primeFactors, (p : ℤ) ^ (f.factorization p - 1) * (p - c p) = 1) :
     f = 2 ∧ c 2 = 1 := by
@@ -118,7 +126,8 @@ private theorem eq_two_of_prod_eq_one (hc : ∀ p, c p ≤ 1) (hf : 1 < f)
   exact ⟨eq_of_forall_mem_primeFactors_eq (by omega) Nat.prime_two (fun p hp ↦ (hpf p hp).1) hv,
     h21⟩
 
-/-- If `c(2) = 0`, `c(3) = -1` and the local factors of `f > 1` multiply to `2`, then `f = 2`. -/
+/-- If $`c(2) = 0`, $`c(3) = -1` and the local factors of $`f > 1` multiply to $`2`, then $`f = 2`.
+-/
 private theorem eq_two_of_prod_eq_two (hc : ∀ p, c p ≤ 1) (hc2 : c 2 = 0) (hc3 : c 3 = -1)
     (hf : 1 < f)
     (h : ∏ p ∈ f.primeFactors, (p : ℤ) ^ (f.factorization p - 1) * (p - c p) = 2) : f = 2 := by
@@ -138,8 +147,8 @@ private theorem eq_two_of_prod_eq_two (hc : ∀ p, c p ≤ 1) (hc2 : c 2 = 0) (h
   -- `2` is the only prime factor of `f`, and it occurs once.
   exact eq_of_forall_mem_primeFactors_eq (by omega) Nat.prime_two (fun p hp ↦ (hpf p hp).1) hv
 
-/-- If `c(2) = -1`, `c(3) = 0` and the local factors of `f > 1` multiply to `3`, then `f = 2` or
-`f = 3`. -/
+/-- If $`c(2) = -1`, $`c(3) = 0` and the local factors of $`f > 1` multiply to $`3`, then $`f = 2`
+or $`f = 3`. -/
 private theorem eq_two_or_eq_three_of_prod_eq_three (hc : ∀ p, c p ≤ 1) (hc2 : c 2 = -1)
     (hc3 : c 3 = 0) (hf : 1 < f)
     (h : ∏ p ∈ f.primeFactors, (p : ℤ) ^ (f.factorization p - 1) * (p - c p) = 3) :
@@ -171,16 +180,16 @@ private theorem eq_two_or_eq_three_of_prod_eq_three (hc : ∀ p, c p ≤ 1) (hc2
   obtain ⟨hq23, hv⟩ := hpf q hq
   rwa [eq_of_forall_mem_primeFactors_eq (by omega) (Nat.prime_of_mem_primeFactors hq) hall hv]
 
-/-- The product of the local factors of a prime `p` is `p - c(p)`. -/
+/-- The product of the local factors of a prime {lean}`p` is $`p - c(p)`. -/
 private theorem prod_pow_mul_sub_prime {p : ℕ} (hp : p.Prime) :
     ∏ q ∈ p.primeFactors, (q : ℤ) ^ (p.factorization q - 1) * (q - c q) = p - c p := by
   simp [hp.primeFactors, hp.factorization_self]
 
-/-! ### The character at `2` and `3` -/
+/-! ### The character at $`2` and $`3` -/
 
 variable {D : ℤ}
 
-/-- For `D = -4`, `χ_D(2) = 0` and `χ_D(3) = -1`. -/
+/-- For $`D = -4`, $`\chi_D(2) = 0` and $`\chi_D(3) = -1`. -/
 private theorem fundamentalDiscriminantChar_two_three_of_eq_neg_four
     (hD : Int.IsFundamentalDiscr D) (h : D = -4) :
     fundamentalDiscriminantChar D hD (2 : ℕ) = 0 ∧
@@ -189,7 +198,7 @@ private theorem fundamentalDiscriminantChar_two_three_of_eq_neg_four
   exact ⟨TauCeti.Multiquadratic.fundamentalDiscriminantChar_neg_four_two hD,
     TauCeti.Multiquadratic.fundamentalDiscriminantChar_neg_four_three hD⟩
 
-/-- For `D = -3`, `χ_D(2) = -1` and `χ_D(3) = 0`. -/
+/-- For $`D = -3`, $`\chi_D(2) = -1` and $`\chi_D(3) = 0`. -/
 private theorem fundamentalDiscriminantChar_two_three_of_eq_neg_three
     (hD : Int.IsFundamentalDiscr D) (h : D = -3) :
     fundamentalDiscriminantChar D hD (2 : ℕ) = -1 ∧
@@ -202,11 +211,11 @@ private theorem fundamentalDiscriminantChar_two_three_of_eq_neg_three
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The orders of class number one in an imaginary quadratic field.** Let `K` be an imaginary
-quadratic field with discriminant `D` and `f ≥ 1`. The order `O_f = ℤ + f 𝓞 K` of conductor `f`
-has class number one iff `K` has class number one and either `f = 1`, or `f = 2` and
-`D ≡ 1 (mod 8)` (so that `2` splits in `K`), or `D = -3` and `f ∈ {2, 3}`, or `D = -4` and
-`f = 2`. -/
+/-- *The orders of class number one in an imaginary quadratic field.* Let {lean}`K` be an imaginary
+quadratic field with discriminant $`D` and $`f \ge 1`. The order
+$`O_f = \mathbb{Z} + f \mathcal{O} K` of conductor {lean}`f` has class number one iff {lean}`K` has
+class number one and either $`f = 1`, or $`f = 2` and $`D \equiv 1 (\operatorname{mod}(8))` (so that
+$`2` splits in {lean}`K`), or $`D = -3` and $`f \in \{2, 3\}`, or $`D = -4` and $`f = 2`. -/
 theorem card_pic_intAddMulOrder_eq_one_iff [IsTotallyComplex K] (hK : finrank ℚ K = 2) (f : ℕ)
     [NeZero f] :
     Nat.card (Pic (intAddMulOrder K f)) = 1 ↔ Nat.card (ClassGroup (𝓞 K)) = 1 ∧
@@ -260,10 +269,11 @@ theorem card_pic_intAddMulOrder_eq_one_iff [IsTotallyComplex K] (hK : finrank �
     · have h20 : c 2 = 0 := (fundamentalDiscriminantChar_two_three_of_eq_neg_four hD h4).1
       simpa [prod_pow_mul_sub_prime Nat.prime_two, h20, h4] using key
 
-/-- **The orders of class number one, by index.** An order `O` of an imaginary quadratic field `K`
-with discriminant `D` has trivial Picard group iff `K` has class number one and either `O` is
-maximal (index `1`), or `O` has index `2` and `D ≡ 1 (mod 8)`, or `D = -3` and `O` has index `2`
-or `3`, or `D = -4` and `O` has index `2`. -/
+/-- *The orders of class number one, by index.* An order {lean}`O` of an imaginary quadratic field
+{lean}`K` with discriminant $`D` has trivial Picard group iff {lean}`K` has class number one and
+either {lean}`O` is maximal (index $`1`), or {lean}`O` has index $`2` and
+$`D \equiv 1 (\operatorname{mod}(8))`, or $`D = -3` and {lean}`O` has index $`2` or $`3`, or
+$`D = -4` and {lean}`O` has index $`2`. -/
 theorem card_pic_eq_one_iff [IsTotallyComplex K] (hK : finrank ℚ K = 2) (O : NumberFieldOrder K) :
     Nat.card (Pic O) = 1 ↔ classNumber K = 1 ∧
       (O.index = 1 ∨ (O.index = 2 ∧ NumberField.discr K % 8 = 1) ∨

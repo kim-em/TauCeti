@@ -9,44 +9,53 @@ public import TauCeti.NumberTheory.NumberField.Global.Orders.Basic
 public import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.RingTheory.Localization.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fractional ideals of an order as lattices
 
-A fractional ideal `I` of an order `O` in a number field `K` is a finitely generated free
-`ℤ`-module, and when `I ≠ 0` it spans `K` over `ℚ`, so its `ℤ`-rank is the degree `[K : ℚ]`.
-Any `ℤ`-basis of `I` is therefore a `ℚ`-basis of `K`. These are the facts that let one compute
-with a fractional ideal of an order through coordinates, as one does for the lattices `[α, β]` of
-a quadratic order.
+A fractional ideal $`I` of an order $`O` in a number field $`K` is a finitely generated free
+$`\mathbb{Z}`-module, and when $`I \ne 0` it spans $`K` over $`\mathbb{Q}`, so its
+$`\mathbb{Z}`-rank is the degree $`[K : \mathbb{Q}]`. Any $`\mathbb{Z}`-basis of $`I` is therefore a
+$`\mathbb{Q}`-basis of $`K`. These are the facts that let one compute with a fractional ideal of an
+order through coordinates, as one does for the lattices $`[\alpha, \beta]` of a quadratic order.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.span_rat_eq_top`: a nonzero fractional ideal of
-  an order spans its number field over `ℚ`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.span_int_range_basis`: the members of a `ℤ`-basis
-  of a fractional ideal span it over `ℤ`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.span_rat_range_basis`: the members of any
-  `ℤ`-basis of a nonzero fractional ideal span the number field over `ℚ`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.finrank_int_eq_finrank_rat`: a nonzero
-  fractional ideal has `ℤ`-rank `[K : ℚ]`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.exists_basis_restrictScalars_eq_span`: a nonzero
-  fractional ideal of an order is the `ℤ`-span of a `ℚ`-basis of the number field.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.span_rat_eq_top`: a nonzero fractional ideal
+  of an order spans its number field over $`\mathbb{Q}`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.span_int_range_basis`: the members of a
+  $`\mathbb{Z}`-basis of a fractional ideal span it over $`\mathbb{Z}`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.span_rat_range_basis`: the members of any
+  $`\mathbb{Z}`-basis of a nonzero fractional ideal span the number field over $`\mathbb{Q}`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.finrank_int_eq_finrank_rat`: a nonzero
+  fractional ideal has $`\mathbb{Z}`-rank $`[K : \mathbb{Q}]`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.exists_basis_restrictScalars_eq_span`: a
+  nonzero fractional ideal of an order is the $`\mathbb{Z}`-span of a $`\mathbb{Q}`-basis of the
+  number field.
 
 ## Implementation notes
 
-This generalises Mathlib's treatment of fractional ideals of the maximal order `𝓞 K` in
-`Mathlib/NumberTheory/NumberField/FractionalIdeal.lean`. The `Module.Finite ℤ` and
-`Module.Free ℤ` instances follow its instances for `𝓞 K`, which transport the ideal to its
-numerator (there along `FractionalIdeal.equivNum`, here along
-`FractionalIdeal.equivNumOfIsLocalization`). The results `span_int_range_basis` and
-`finrank_int_eq_finrank_rat` are the order analogues of
-`NumberField.mem_span_basisOfFractionalIdeal` and `NumberField.fractionalIdeal_rank`, which
-Mathlib states only for `𝓞 K`.
+This generalises Mathlib's treatment of fractional ideals of the maximal order $`\mathcal{O} K` in
+{module -checked}`Mathlib.NumberTheory.NumberField.FractionalIdeal`. The {lean}`Module.Finite ℤ` and
+{lean}`Module.Free ℤ` instances follow its instances for $`\mathcal{O} K`, which transport the ideal
+to its numerator (there along {name}`FractionalIdeal.equivNum`, here along
+{name}`FractionalIdeal.equivNumOfIsLocalization`). The results
+{forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.span_int_range_basis)}`span_int_range_basis`
+and
+{forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.finrank_int_eq_finrank_rat)}`finrank_int_eq_finrank_rat`
+are the order analogues of
+{name (scope := "Mathlib.NumberTheory.NumberField.FractionalIdeal")}`NumberField.mem_span_basisOfFractionalIdeal`
+and
+{name (scope := "Mathlib.NumberTheory.NumberField.FractionalIdeal")}`NumberField.fractionalIdeal_rank`,
+which Mathlib states only for $`\mathcal{O} K`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §2 and §12.
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §2 and §12.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
 -/
 
 public section
@@ -58,20 +67,21 @@ namespace NumberFieldOrder
 
 variable {K : Type*} [Field K] [NumberField K] {O : NumberFieldOrder K}
 
-/-- A fractional ideal of an order is a finitely generated `ℤ`-module: it is isomorphic to its
-numerator, an ideal of the order, which lies in the finitely generated `ℤ`-module `O`. -/
+/-- A fractional ideal of an order is a finitely generated $`\mathbb{Z}`-module: it is isomorphic to
+its numerator, an ideal of the order, which lies in the finitely generated $`\mathbb{Z}`-module
+{lean}`O`. -/
 instance (I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K) : Module.Finite ℤ I := by
   have : Module.Finite ℤ I.num :=
     .of_injective (I.num.subtype.restrictScalars ℤ) (Submodule.injective_subtype _)
   exact .of_surjective (I.equivNumOfIsLocalization.restrictScalars ℤ).symm.toLinearMap
     (LinearEquiv.surjective _)
 
-/-- A fractional ideal of an order is a free `ℤ`-module. -/
+/-- A fractional ideal of an order is a free $`\mathbb{Z}`-module. -/
 instance (I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K) : Module.Free ℤ I :=
   Module.free_of_finite_type_torsion_free'
 
-/-- **A nonzero fractional ideal of an order spans its number field over `ℚ`.** It contains
-`x O` for each of its nonzero elements `x`, and `O` spans `K` over `ℚ`. -/
+/-- *A nonzero fractional ideal of an order spans its number field over $`\mathbb{Q}`.* It contains
+$`x O` for each of its nonzero elements $`x`, and {lean}`O` spans {lean}`K` over $`\mathbb{Q}`. -/
 theorem span_rat_eq_top {I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K} (hI : I ≠ 0) :
     Submodule.span ℚ (I : Set K) = ⊤ := by
   obtain ⟨x, hxI, hx⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
@@ -86,7 +96,7 @@ theorem span_rat_eq_top {I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K}
   rw [Submodule.span_image]
   exact ⟨y * x⁻¹, hy, by simp [mul_comm x, inv_mul_cancel_right₀ hx]⟩
 
-/-- **The members of a `ℤ`-basis of a fractional ideal span it over `ℤ`.** -/
+/-- *The members of a $`\mathbb{Z}`-basis of a fractional ideal span it over $`\mathbb{Z}`.* -/
 theorem span_int_range_basis {I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K}
     {ι : Type*} (b : Module.Basis ι ℤ I) :
     (Submodule.span ℤ (Set.range fun i ↦ (b i : K)) : Set K) = I := by
@@ -97,15 +107,17 @@ theorem span_int_range_basis {I : FractionalIdeal (nonZeroDivisors O.toSubalgebr
   rw [hf, Submodule.span_image, b.span_eq, Submodule.map_top, LinearMap.range_restrictScalars,
     Submodule.range_subtype, Submodule.coe_restrictScalars, FractionalIdeal.coeToSet_coeToSubmodule]
 
-/-- **A `ℤ`-basis of a nonzero fractional ideal spans the number field over `ℚ`.** -/
+/-- *A $`\mathbb{Z}`-basis of a nonzero fractional ideal spans the number field over $`\mathbb{Q}`.*
+-/
 theorem span_rat_range_basis {I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K}
     (hI : I ≠ 0) {ι : Type*} (b : Module.Basis ι ℤ I) :
     Submodule.span ℚ (Set.range fun i ↦ (b i : K)) = ⊤ := by
   rw [← Submodule.span_span_of_tower ℤ, span_int_range_basis b]
   exact span_rat_eq_top hI
 
-/-- **A nonzero fractional ideal of an order has `ℤ`-rank `[K : ℚ]`.** A `ℤ`-basis of the ideal is
-linearly independent over `ℚ` and spans `K`, so it is a `ℚ`-basis of `K`. -/
+/-- *A nonzero fractional ideal of an order has $`\mathbb{Z}`-rank $`[K : \mathbb{Q}]`.* A
+$`\mathbb{Z}`-basis of the ideal is linearly independent over $`\mathbb{Q}` and spans {lean}`K`, so
+it is a $`\mathbb{Q}`-basis of {lean}`K`. -/
 theorem finrank_int_eq_finrank_rat {I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K}
     (hI : I ≠ 0) :
     Module.finrank ℤ I = Module.finrank ℚ K := by
@@ -118,8 +130,9 @@ theorem finrank_int_eq_finrank_rat {I : FractionalIdeal (nonZeroDivisors O.toSub
     Module.finrank_eq_card_basis (Module.Basis.mk hli (span_rat_range_basis hI b).ge)]
 
 variable (O) in
-/-- **A nonzero fractional ideal of an order is the `ℤ`-span of a `ℚ`-basis of the number
-field.** A `ℤ`-basis of the ideal is linearly independent over `ℚ` and spans `K`. -/
+/-- *A nonzero fractional ideal of an order is the $`\mathbb{Z}`-span of a $`\mathbb{Q}`-basis of
+the number field.* A $`\mathbb{Z}`-basis of the ideal is linearly independent over $`\mathbb{Q}` and
+spans {lean}`K`. -/
 theorem exists_basis_restrictScalars_eq_span
     {I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K} (hI : I ≠ 0) :
     ∃ b : Module.Basis (Fin (Module.finrank ℚ K)) ℚ K,

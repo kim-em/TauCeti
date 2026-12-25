@@ -9,15 +9,19 @@ public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.Dimension.IsQuadraticExtension
 
-/-!
-# The `{1, x}` rational basis of algebraic integers in a quadratic number field
+set_option doc.verso true
 
-Internal helper: in a quadratic number field `K`, an integral element `x` that is not rational
-packages the pair `{1, x}` as a `ℚ`-basis of `K` whose two vectors are algebraic integers. It is
-*not* claimed to be a `ℤ`-basis of the full ring of integers `𝓞 K`. This construction is shared by
-the effective discriminant bound `NumberField.abs_discr_le_of_sq_intCast` and the
-`ℚ(i)` discriminant worked example, so it lives in the generic `NumberField.Internal`
-namespace rather than being duplicated inline or exposed from either headline API file.
+/-!
+# The $`\{1, x\}` rational basis of algebraic integers in a quadratic number field
+
+Internal helper: in a quadratic number field $`K`, an integral element $`x` that is not rational
+packages the pair $`\{1, x\}` as a $`\mathbb{Q}`-basis of $`K` whose two vectors are algebraic
+integers. It is _not_ claimed to be a $`\mathbb{Z}`-basis of the full ring of integers
+$`\mathcal{O} K`. This construction is shared by the effective discriminant bound
+{name (scope := "TauCeti.NumberTheory.EffectiveBounds.Discriminant.Basic")}`NumberField.abs_discr_le_of_sq_intCast`
+and the $`\mathbb{Q}(i)` discriminant worked example, so it lives in the generic
+NumberField.Internal namespace rather than being duplicated inline or exposed from either headline
+API file.
 -/
 
 public section
@@ -26,8 +30,8 @@ open Module
 
 namespace NumberField.Internal
 
-/-- In a quadratic number field, an integral non-rational element `x` gives the `ℚ`-basis
-`{1, x}` of algebraic integers. -/
+/-- In a quadratic number field, an integral non-rational element {lean}`x` gives the
+$`\mathbb{Q}`-basis $`\{1, x\}` of algebraic integers. -/
 theorem exists_basis_eq_one_self_of_notMem_range_of_isIntegral {K : Type*} [Field K]
     [NumberField K] {x : K} (hfin : finrank ℚ K = 2)
     (hx : x ∉ (algebraMap ℚ K).range) (hxint : IsIntegral ℤ x) :

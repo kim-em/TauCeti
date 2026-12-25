@@ -8,23 +8,26 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Basic
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal weights of ray class characters
 
 A ray class character is defined on the ray class group of its modulus. Extending its induced
-evaluation `χ.onIdeals` on prime-to integral ideals by zero on the remaining ideals gives a
-completely multiplicative ideal weight. Its bad primes are
-exactly the prime divisors of the finite part of the modulus. Finiteness of the ray class group
-also makes the weight unitary, so its norm coefficients can be used in the Dirichlet series of
-arithmetic characters.
+evaluation $`\chi` restricted to ideals on prime-to integral ideals by zero on the remaining ideals
+gives a completely multiplicative ideal weight. Its bad primes are exactly the prime divisors of the
+finite part of the modulus. Finiteness of the ray class group also makes the weight unitary, so its
+norm coefficients can be used in the Dirichlet series of arithmetic characters.
 
 The trivial character extends to the indicator of ideals prime to the modulus, which is generally
 different from the everywhere-good unitary weight, except at the trivial modulus
-(`toUnitaryIdealWeight_one`). Pointwise products still commute with the extension.
+({forward (full := TauCeti.GlobalNumberFields.RayClassCharacter.toUnitaryIdealWeight_one)}`toUnitaryIdealWeight_one`).
+Pointwise products still commute with the extension.
 
 The zero extension here is the usual convention for the Dirichlet series of a ray class
-character. See Neukirch, *Algebraic Number Theory*, Chapter VII, §6.
+character. See Neukirch, _Algebraic Number Theory_, Chapter VII, §6.
 -/
 
 public section
@@ -36,8 +39,8 @@ namespace TauCeti.GlobalNumberFields.RayClassCharacter
 
 variable {K : Type*} [Field K] [NumberField K] {𝔪 𝔫 : Modulus K}
 
-/-- Extend the induced evaluation `χ.onIdeals` on prime-to integral ideals by zero on all other
-ideals. -/
+/-- Extend the induced evaluation {lean}`χ.onIdeals` on prime-to integral ideals by zero on all
+other ideals. -/
 noncomputable def toMultiplicativeIdealWeight (χ : RayClassCharacter 𝔪) :
     TauCeti.MultiplicativeIdealWeight K :=
   TauCeti.MultiplicativeIdealWeight.ofIntegralIdealsAway 𝔪.support χ.onIdeals
@@ -177,9 +180,9 @@ theorem toUnitaryIdealWeight_injective :
   apply toMultiplicativeIdealWeight_injective
   simpa only [← val_toUnitaryIdealWeight] using congrArg Subtype.val h
 
-/-- The extended weight of `χ` takes the same value on principal ideals `(a)` and `(b)` whenever
-`a ≠ 0`, `b ≠ 0`, `b - a ∈ 𝔪.finitePart`, and `a`, `b` have the same strict sign at every real
-place of `𝔪.infinitePart`. -/
+/-- The extended weight of {lean}`χ` takes the same value on principal ideals $`(a)` and $`(b)`
+whenever $`a \ne 0`, $`b \ne 0`, {lean}`b - a ∈ 𝔪.finitePart`, and {lean}`a`, {lean}`b` have the
+same strict sign at every real place of {lean}`𝔪.infinitePart`. -/
 theorem toMultiplicativeIdealWeight_span_eq_of_sub_mem (χ : RayClassCharacter 𝔪) {a b : 𝓞 K}
     (ha0 : a ≠ 0) (hb0 : b ≠ 0) (hsub : b - a ∈ 𝔪.finitePart)
     (hsign : ∀ w ∈ 𝔪.infinitePart,
@@ -198,9 +201,9 @@ theorem toMultiplicativeIdealWeight_span_eq_of_sub_mem (χ : RayClassCharacter �
     rw [toMultiplicativeIdealWeight_apply_of_not_isPrimeTo χ hb,
       toMultiplicativeIdealWeight_apply_of_not_isPrimeTo χ ha]
 
-/-- **Periodicity of a ray class weight on positive natural integers.** For `k ≥ 1`, shifting `k`
-by `Ideal.absNorm 𝔪.finitePart` leaves `χ.toMultiplicativeIdealWeight (Ideal.span {(k : 𝓞 K)})`
-unchanged. -/
+/-- *Periodicity of a ray class weight on positive natural integers.* For $`k \ge 1`, shifting
+{lean}`k` by {lean}`Ideal.absNorm 𝔪.finitePart` leaves
+{lean}`χ.toMultiplicativeIdealWeight (Ideal.span {(k : 𝓞 K)})` unchanged. -/
 theorem toMultiplicativeIdealWeight_span_natCast_add_absNorm (χ : RayClassCharacter 𝔪) {k : ℕ}
     (hk : 1 ≤ k) :
     χ.toMultiplicativeIdealWeight (Ideal.span {((k + Ideal.absNorm 𝔪.finitePart : ℕ) : 𝓞 K)}) =

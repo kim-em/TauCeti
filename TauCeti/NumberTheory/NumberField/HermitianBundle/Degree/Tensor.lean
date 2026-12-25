@@ -10,29 +10,33 @@ public import TauCeti.NumberTheory.NumberField.HermitianBundle.TensorProduct
 public import TauCeti.RingTheory.PicardGroup.CardQuot
 public import TauCeti.Algebra.Module.Torsion.GenericRankOne
 public import Mathlib.RingTheory.Flat.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Arakelov degree of a tensor product of hermitian lines
 
-For hermitian metrics `h` on `E` and `h'` on `F` over the ring of integers `𝓞 K` of a number
-field, with `E` flat and `F` invertible, the degree of `E ⊗ F` computed with a pure tensor
-`s ⊗ t` of nonzero sections is the sum of the degrees computed with `s` and with `t`
-(`TauCeti.HermitianMetric.sectionDegree_tmul`):
+For hermitian metrics $`h` on $`E` and $`h'` on $`F` over the ring of integers $`\mathcal{O} K` of a
+number field, with $`E` flat and $`F` invertible, the degree of $`E \otimes F` computed with a pure
+tensor $`s \otimes t` of nonzero sections is the sum of the degrees computed with $`s` and with $`t`
+({forward}`TauCeti.HermitianMetric.sectionDegree_tmul`):
 
-`deg(s ⊗ t) = deg(s) + deg(t)`.
+$`\deg(s \otimes t) = \deg(s) + \deg(t)`.
 
-Both terms of the degree are additive: the norms by `‖s ⊗ t‖_σ = ‖s‖_σ ‖t‖_σ`
-(`TauCeti.HermitianMetric.norm_tmul_tmul`), and the lattice index by
-`#((E ⊗ F) / 𝓞 K (s ⊗ t)) = #(E / 𝓞 K s) · #(F / 𝓞 K t)`
-(`Submodule.cardQuot_span_singleton_tmul`).
-Together with the independence of the degree from the chosen section, this gives the additivity
-`deg(L ⊗ M) = deg L + deg M` of the Arakelov degree on tensor products of hermitian line bundles.
+Both terms of the degree are additive: the norms by
+$`\|s \otimes t\|_{\sigma} = \|s\|_{\sigma} \|t\|_{\sigma}`
+({name}`TauCeti.HermitianMetric.norm_tmul_tmul`), and the lattice index by
+$`\#((E \otimes F) / \mathcal{O}_K (s \otimes t)) = \#(E / \mathcal{O}_K s) \cdot \#(F / \mathcal{O}_K t)`
+({name}`Submodule.cardQuot_span_singleton_tmul`). Together with the independence of the degree from
+the chosen section, this gives the additivity $`\deg(L \otimes M) = \deg L + \deg M` of the Arakelov
+degree on tensor products of hermitian line bundles.
 
 ## References
 
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795, Appendice A.
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127, §1.
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127, §1.
 -/
 
 public noncomputable section
@@ -45,10 +49,11 @@ namespace TauCeti.HermitianMetric
 variable {K : Type*} [Field K] [NumberField K] {E F : Type*} [AddCommGroup E] [Module (𝓞 K) E]
   [AddCommGroup F] [Module (𝓞 K) F] (h : HermitianMetric K E) (h' : HermitianMetric K F)
 
-/-- **The degree is additive on tensor products of hermitian lines.** For `E` flat and `F`
-invertible, a nonzero section `s` of `E` spanning a sublattice of finite index and a nonzero
-section `t` of `F`, the degree of `E ⊗ F` computed with `s ⊗ t` is the degree of `E` computed
-with `s` plus the degree of `F` computed with `t`. -/
+/-- *The degree is additive on tensor products of hermitian lines.* For {lean}`E` flat and {lean}`F`
+invertible, a nonzero section {lean}`s` of {lean}`E` spanning a sublattice of finite index and a
+nonzero section {lean}`t` of {lean}`F`, the degree of $`E \otimes F` computed with $`s \otimes t` is
+the degree of {lean}`E` computed with {lean}`s` plus the degree of {lean}`F` computed with
+{lean}`t`. -/
 theorem sectionDegree_tmul [Module.Flat (𝓞 K) E] [Module.Invertible (𝓞 K) F] {s : E}
     (hs : s ≠ 0) {t : F} (ht : t ≠ 0) [Finite (E ⧸ Submodule.span (𝓞 K) {s})] :
     (h.tmul h').sectionDegree (s ⊗ₜ t) = h.sectionDegree s + h'.sectionDegree t := by

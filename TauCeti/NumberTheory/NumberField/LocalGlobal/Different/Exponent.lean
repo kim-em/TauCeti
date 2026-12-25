@@ -13,10 +13,12 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Multiplicity
 import TauCeti.RingTheory.DedekindDomain.Different.Monogenic
 import TauCeti.RingTheory.DiscreteValuationRing.Monogenic
 
+set_option doc.verso true
+
 /-!
 # The global different exponent
 
-The coefficient of the different ideal of a number-field extension at a prime `w` equals the
+The coefficient of the different ideal of a number-field extension at a prime $`w` equals the
 coefficient of the different ideal of the completed integer-ring extension at its maximal ideal.
 The global different extends to the completed different, and completion preserves the
 multiplicity of an ideal at the selected prime. This is the coefficient comparison needed to
@@ -24,12 +26,12 @@ transport local different-exponent theorems to number fields.
 
 For a Galois extension, Hilbert's local different formula and the comparison between global and
 local ramification groups then express this coefficient as
-`\sum_{i \ge 0} (\# G_i - 1)`.
+$`\sum_{i \ge 0} (\# G_i - 1)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter III, Proposition 2.2 and Theorem 2.6.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §1, Proposition 4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter III, Proposition 2.2 and Theorem 2.6.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §1, Proposition 4.
 -/
 
 public section
@@ -152,7 +154,7 @@ theorem map_minpoly_integerEquivAdicCompletionIntegers
     rw [degree_map_eq_of_injective (f := eK.symm.toRingHom) eK.symm.injective] at hdegree
     exact hdegree
 
-/-- The identification of the abstract valuation rings of `K_v ⊆ L_w` with the concrete
+/-- The identification of the abstract valuation rings of $`K_v \subseteq L_w` with the concrete
 completed integer rings carries the local different ideal to the completed different ideal. -/
 @[simp]
 theorem map_differentIdeal_integerEquivAdicCompletionIntegers :
@@ -194,7 +196,7 @@ theorem map_differentIdeal_integerEquivAdicCompletionIntegers :
         (derivative (minpoly (v.adicCompletionIntegers K) (eL.toRingHom x))) := by
       rw [← derivative_map, hmin]
 
-/-- The local different exponent of `L_w/K_v` is the multiplicity of the completed different
+/-- The local different exponent of $`L_w/K_v` is the multiplicity of the completed different
 ideal in the maximal ideal of the concrete completed integer ring. -/
 theorem differentExponent_adicCompletion_eq_multiplicity_differentIdeal :
     TauCeti.differentExponent (v.adicCompletion K) (w.adicCompletion L) =
@@ -219,8 +221,8 @@ theorem differentExponent_adicCompletion_eq_multiplicity_differentIdeal :
 
 variable [IsGalois K L]
 
-/-- **Hilbert's formula for a number-field different exponent.** For a finite Galois extension
-`L/K`, the multiplicity of a prime `w` in the global different is the sum of the orders of the
+/-- *Hilbert's formula for a number-field different exponent.* For a finite Galois extension $`L/K`,
+the multiplicity of a prime {lean}`w` in the global different is the sum of the orders of the
 nonnegative-index lower ramification groups, minus one in each degree. -/
 theorem multiplicity_differentIdeal_eq_finsum_card_ramificationGroup_sub_one :
     multiplicity w.asIdeal

@@ -11,37 +11,47 @@ public import TauCeti.NumberTheory.NumberField.Global.RayClass.Finite
 import Mathlib.GroupTheory.FiniteAbelian.Duality
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conductor of a subgroup of a ray class group
 
-For a subgroup `H` of the ray class group of a modulus `𝔪`, the **conductor** of `H` is the least
-modulus `𝔣` such that every ray class character trivial on `H` has conductor dividing `𝔣`. For a
-divisor `𝔫` of `𝔪`, the conductor of `H` divides `𝔫` exactly when the kernel of the transition map
-`classMap : RayClassGroup 𝔪 →* RayClassGroup 𝔫` lies in `H`, that is, when the projection to
-`RayClassGroup 𝔪 ⧸ H` factors through `RayClassGroup 𝔫`. So the conductor of `H` is the least
-modulus through which `H` is defined, and it divides `𝔪`.
+For a subgroup $`H` of the ray class group of a modulus $`\mathfrak{m}`, the *conductor* of $`H` is
+the least modulus $`\mathfrak{f}` such that every ray class character trivial on $`H` has conductor
+dividing $`\mathfrak{f}`. For a divisor $`\mathfrak{n}` of $`\mathfrak{m}`, the conductor of $`H`
+divides $`\mathfrak{n}` exactly when the kernel of the transition map
+{name (full := TauCeti.GlobalNumberFields.classMap)}`classMap`, the monoid homomorphism from
+{name (full := TauCeti.GlobalNumberFields.RayClassGroup)}`RayClassGroup` 𝔪 to
+{name (full := TauCeti.GlobalNumberFields.RayClassGroup)}`RayClassGroup` 𝔫 lies in $`H`, that is,
+when the projection to the quotient of
+{name (full := TauCeti.GlobalNumberFields.RayClassGroup)}`RayClassGroup` 𝔪 by $`H` factors through
+{name (full := TauCeti.GlobalNumberFields.RayClassGroup)}`RayClassGroup` 𝔫. So the conductor of $`H`
+is the least modulus through which $`H` is defined, and it divides $`\mathfrak{m}`.
 
 This is the conductor of an abelian extension in its ideal-theoretic form: if the Artin map of an
-abelian extension factors through `RayClassGroup 𝔪`, the conductor of its kernel is the least
-modulus through which the Artin map factors.
+abelian extension factors through
+{name (full := TauCeti.GlobalNumberFields.RayClassGroup)}`RayClassGroup` 𝔪, the conductor of its
+kernel is the least modulus through which the Artin map factors.
 
 ## Main definitions
 
-* `Subgroup.rayClassConductor`: the conductor of a subgroup of a ray class
+* {forward}`Subgroup.rayClassConductor`: the conductor of a subgroup of a ray class
   group.
 
 ## Main results
 
-* `Subgroup.rayClassConductor_dvd_iff_forall_conductor_dvd`: the conductor of
-  `H` divides `𝔫` exactly when the conductor of every ray class character trivial on `H` does.
-* `Subgroup.rayClassConductor_dvd_iff`: for `𝔫 ∣ 𝔪`, the conductor of `H`
-  divides `𝔫` exactly when the kernel of `classMap` lies in `H`.
-* `Subgroup.rayClassConductor_dvd`: the conductor of `H` divides `𝔪`.
+* {forward}`Subgroup.rayClassConductor_dvd_iff_forall_conductor_dvd`: the conductor of $`H` divides
+  $`\mathfrak{n}` exactly when the conductor of every ray class character trivial on $`H` does.
+* {forward}`Subgroup.rayClassConductor_dvd_iff`: for $`\mathfrak{n} \mid \mathfrak{m}`, the
+  conductor of $`H` divides $`\mathfrak{n}` exactly when the kernel of
+  {name (full := TauCeti.GlobalNumberFields.classMap)}`classMap` lies in $`H`.
+* {forward}`Subgroup.rayClassConductor_dvd`: the conductor of $`H` divides $`\mathfrak{m}`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §6.
 -/
 
 public section
@@ -54,10 +64,14 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K] {𝔪 𝔫 : Modulus K}
 
-/-- **A transition map has kernel in `H` exactly when the characters trivial on `H` come from the
-smaller modulus.** For `𝔫 ∣ 𝔪` and a subgroup `H` of `RayClassGroup 𝔪`, the kernel of
-`classMap : RayClassGroup 𝔪 →* RayClassGroup 𝔫` lies in `H` exactly when every ray class
-character of `𝔪` trivial on `H` has conductor dividing `𝔫`. -/
+/-- *A transition map has kernel in {lean}`H` exactly when the characters trivial on {lean}`H` come
+from the smaller modulus.* For $`\mathfrak{n} \mid \mathfrak{m}` and a subgroup {lean}`H` of
+{lean}`RayClassGroup 𝔪`, the kernel of
+{name (full := TauCeti.GlobalNumberFields.classMap)}`classMap`, the monoid homomorphism from
+{name (full := TauCeti.GlobalNumberFields.RayClassGroup)}`RayClassGroup` 𝔪 to
+{name (full := TauCeti.GlobalNumberFields.RayClassGroup)}`RayClassGroup` 𝔫 lies in {lean}`H` exactly
+when every ray class character of {lean}`𝔪` trivial on {lean}`H` has conductor dividing {lean}`𝔫`.
+-/
 theorem ker_classMap_le_iff (h : 𝔫 ∣ 𝔪) (H : Subgroup (RayClassGroup 𝔪)) :
     (classMap h).ker ≤ H ↔
       ∀ η : RayClassCharacter 𝔪, H ≤ η.ker → η.conductor ∣ 𝔫 := by
@@ -85,7 +99,8 @@ open TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K] {𝔪 𝔫 : Modulus K}
 
-/-- The moduli dividing the conductor of every ray class character of `𝔪` trivial on `H`. -/
+/-- The moduli dividing the conductor of every ray class character of {lean}`𝔪` trivial on
+{lean}`H`. -/
 private def conductorBounds (H : Subgroup (RayClassGroup 𝔪)) : Set (Modulus K) :=
   {𝔫 | ∀ η : RayClassCharacter 𝔪, H ≤ η.ker → η.conductor ∣ 𝔫}
 
@@ -93,17 +108,20 @@ private theorem mem_conductorBounds_self (H : Subgroup (RayClassGroup 𝔪)) :
     𝔪 ∈ conductorBounds H :=
   fun η _ ↦ η.conductor_dvd
 
-/-- **The conductor of a subgroup of a ray class group**: the least modulus divisible by the
-conductor of every ray class character trivial on the subgroup
-(`rayClassConductor_dvd_iff_forall_conductor_dvd`). For `𝔫 ∣ 𝔪` it divides `𝔫` exactly when the
-subgroup contains the kernel of `classMap : RayClassGroup 𝔪 →* RayClassGroup 𝔫`
-(`rayClassConductor_dvd_iff`). -/
+/-- *The conductor of a subgroup of a ray class group*: the least modulus divisible by the conductor
+of every ray class character trivial on the subgroup
+({forward}`rayClassConductor_dvd_iff_forall_conductor_dvd`). For $`\mathfrak{n} \mid \mathfrak{m}`
+it divides $`\mathfrak{n}` exactly when the subgroup contains the kernel of
+{name (full := TauCeti.GlobalNumberFields.classMap)}`classMap`, the monoid homomorphism from
+{name (full := TauCeti.GlobalNumberFields.RayClassGroup)}`RayClassGroup` 𝔪 to
+{name (full := TauCeti.GlobalNumberFields.RayClassGroup)}`RayClassGroup` 𝔫
+({forward}`rayClassConductor_dvd_iff`). -/
 def rayClassConductor (H : Subgroup (RayClassGroup 𝔪)) : Modulus K :=
   Modulus.wellFounded_dvd_and_ne.min (conductorBounds H) ⟨𝔪, mem_conductorBounds_self H⟩
 
-/-- **The conductor of a subgroup is the least common multiple of the conductors of the
-characters trivial on it**: it divides `𝔫` exactly when the conductor of every ray class character
-trivial on the subgroup divides `𝔫`. -/
+/-- *The conductor of a subgroup is the least common multiple of the conductors of the characters
+trivial on it*: it divides {lean}`𝔫` exactly when the conductor of every ray class character trivial
+on the subgroup divides {lean}`𝔫`. -/
 theorem rayClassConductor_dvd_iff_forall_conductor_dvd (H : Subgroup (RayClassGroup 𝔪)) :
     rayClassConductor H ∣ 𝔫 ↔ ∀ η : RayClassCharacter 𝔪, H ≤ η.ker → η.conductor ∣ 𝔫 := by
   have hmem : rayClassConductor H ∈ conductorBounds H :=
@@ -118,18 +136,21 @@ theorem rayClassConductor_dvd_iff_forall_conductor_dvd (H : Subgroup (RayClassGr
     not_not.mp fun hne ↦ hmin ⟨Modulus.gcd_dvd_left _ _, hne⟩
   exact heq ▸ Modulus.gcd_dvd_right _ _
 
-/-- **The conductor of a subgroup is the least modulus through which it is defined**: for
-`𝔫 ∣ 𝔪`, the conductor of `H` divides `𝔫` exactly when the kernel of
-`classMap : RayClassGroup 𝔪 →* RayClassGroup 𝔫` lies in `H`. -/
+/-- *The conductor of a subgroup is the least modulus through which it is defined*: for
+$`\mathfrak{n} \mid \mathfrak{m}`, the conductor of {lean}`H` divides {lean}`𝔫` exactly when the
+kernel of {name (full := TauCeti.GlobalNumberFields.classMap)}`classMap`, the monoid homomorphism
+from {name (full := TauCeti.GlobalNumberFields.RayClassGroup)}`RayClassGroup` 𝔪 to
+{name (full := TauCeti.GlobalNumberFields.RayClassGroup)}`RayClassGroup` 𝔫 lies in {lean}`H`. -/
 theorem rayClassConductor_dvd_iff (h : 𝔫 ∣ 𝔪) (H : Subgroup (RayClassGroup 𝔪)) :
     rayClassConductor H ∣ 𝔫 ↔ (classMap h).ker ≤ H := by
   rw [rayClassConductor_dvd_iff_forall_conductor_dvd, ker_classMap_le_iff]
 
-/-- The conductor of a subgroup of the ray class group of `𝔪` divides `𝔪`. -/
+/-- The conductor of a subgroup of the ray class group of {lean}`𝔪` divides {lean}`𝔪`. -/
 theorem rayClassConductor_dvd (H : Subgroup (RayClassGroup 𝔪)) : rayClassConductor H ∣ 𝔪 :=
   (rayClassConductor_dvd_iff_forall_conductor_dvd H).mpr fun η _ ↦ η.conductor_dvd
 
-/-- The kernel of the transition map from `𝔪` to the conductor of `H` lies in `H`. -/
+/-- The kernel of the transition map from {lean}`𝔪` to the conductor of {lean}`H` lies in {lean}`H`.
+-/
 theorem ker_classMap_rayClassConductor_le (H : Subgroup (RayClassGroup 𝔪)) :
     (classMap (rayClassConductor_dvd H)).ker ≤ H :=
   (rayClassConductor_dvd_iff (rayClassConductor_dvd H) H).mp (Modulus.dvd_refl _)
@@ -146,7 +167,8 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K] {𝔪 : Modulus K}
 
-/-- The conductor of a ray class character trivial on `H` divides the conductor of `H`. -/
+/-- The conductor of a ray class character trivial on {lean}`H` divides the conductor of {lean}`H`.
+-/
 theorem RayClassCharacter.conductor_dvd_rayClassConductor {H : Subgroup (RayClassGroup 𝔪)}
     {η : RayClassCharacter 𝔪} (hη : H ≤ η.ker) : η.conductor ∣ H.rayClassConductor :=
   (H.rayClassConductor_dvd_iff_forall_conductor_dvd).mp (Modulus.dvd_refl _) η hη

@@ -13,51 +13,62 @@ import TauCeti.Analysis.Normed.Algebra.RealField
 import TauCeti.Analysis.Normed.Field.WithAbs
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute values of a field extension lying over an infinite place
 
-Let `F / K` be a field extension and `v` an infinite place of `K`. Unlike at finite places, where
-an absolute value `w : AbsoluteValue F ℝ` lying over a finite place of `K` is in general a
-fractional power `FinitePlace.mk 𝔓 ^ (e * f)⁻¹`, an absolute value of `F` lying over `v` is
-already the underlying absolute value of a unique infinite place of `F` lying over `v`
-(`NumberField.isInfinitePlace_of_liesOver`, `NumberField.existsUnique_infinitePlace_of_liesOver`).
-No algebraicity or number-field hypothesis on `F / K` is required: in fact, an absolute value on
-`F` lying over an absolute value on `K` is an infinite place of `F` if and only if the base
-absolute value is an infinite place of `K` (`NumberField.isInfinitePlace_iff_of_liesOver`).
+Let $`F / K` be a field extension and $`v` an infinite place of $`K`. Unlike at finite places, where
+a real absolute value $`w` on $`F` lying over a finite place of $`K` is in general a fractional
+power $`w = |\cdot|_{\mathfrak{P}}^{(e f)^{-1}}` of the place [FinitePlace.mk][FinitePlace-mk] of a
+prime $`\mathfrak{P}`, an absolute value of $`F` lying over $`v` is already the underlying absolute
+value of a unique infinite place of $`F` lying over $`v`
+({forward}`NumberField.isInfinitePlace_of_liesOver`,
+{forward}`NumberField.existsUnique_infinitePlace_of_liesOver`). No algebraicity or number-field
+hypothesis on $`F / K` is required: in fact, an absolute value on $`F` lying over an absolute value
+on $`K` is an infinite place of $`F` if and only if the base absolute value is an infinite place of
+$`K` ({forward}`NumberField.isInfinitePlace_iff_of_liesOver`).
 
-The proof embeds `ℝ` isometrically into `v.Completion` via
-`NumberField.InfinitePlace.Completion.ofReal`, composes with the isometric completion map
-`v.Completion →+* w.Completion` (`AbsoluteValue.Completion.norm_map`), and applies the isometric
-real Gelfand–Mazur embedding `RingHom.exists_comp_eq_ofRealHom_and_norm_eq` to obtain a complex
-embedding of `w.Completion`, whose restriction to `F` realizes `w`.
+The proof embeds $`\mathbb{R}` isometrically into {name}`NumberField.InfinitePlace.Completion` of
+$`v` via {name}`NumberField.InfinitePlace.Completion.ofReal`, composes with the isometric completion
+map a ring homomorphism from the completion of $`v` to the completion of $`w`
+({name}`AbsoluteValue.Completion.norm_map`), and applies the isometric real Gelfand–Mazur embedding
+{name}`RingHom.exists_comp_eq_ofRealHom_and_norm_eq` to obtain a complex embedding of
+the completion {name}`AbsoluteValue.Completion` of $`w`, whose restriction to $`F` realizes $`w`.
 
-When `F / K` is algebraic, every infinite place of `K` has an absolute value of `F` lying over it
-(`NumberField.nonempty_setOf_liesOver_infinitePlace`); when `F / K` is a finite field extension,
-only finitely many do (`NumberField.finite_setOf_liesOver_infinitePlace`), and accordingly only
-finitely many infinite places of `F` lie over `v` (`NumberField.InfinitePlace.finite_placesOver`).
+When $`F / K` is algebraic, every infinite place of $`K` has an absolute value of $`F` lying over it
+({forward}`NumberField.nonempty_setOf_liesOver_infinitePlace`); when $`F / K` is a finite field
+extension, only finitely many do ({forward}`NumberField.finite_setOf_liesOver_infinitePlace`), and
+accordingly only finitely many infinite places of $`F` lie over $`v`
+({forward}`NumberField.InfinitePlace.finite_placesOver`).
 
 ## Main results
 
-* `NumberField.isInfinitePlace_of_liesOver`: an absolute value on `F` lying over an infinite place
-  of `K` is an infinite place of `F`.
-* `NumberField.isInfinitePlace_iff_of_liesOver`: for `w` on `F` lying over `v` on `K`, `w` is an
-  infinite place of `F` if and only if `v` is an infinite place of `K`.
-* `NumberField.existsUnique_infinitePlace_of_liesOver` and
-  `NumberField.liesOver_infinitePlace_iff`: `w` lies over `v : InfinitePlace K` if and only if it
-  is `w'.1` for a (unique) `w' : InfinitePlace F` lying over `v`.
-* `NumberField.exists_injective_infinitePlace_eq_of_liesOver`: absolute values over distinct
-  infinite places of `K` come from distinct infinite places of `F`.
-* `NumberField.nonempty_setOf_liesOver_infinitePlace` and
-  `NumberField.finite_setOf_liesOver_infinitePlace`: nonemptiness (for algebraic extensions) and
-  finiteness (for finite field extensions) of `{w : AbsoluteValue F ℝ | w.LiesOver v.1}`.
-* `NumberField.InfinitePlace.finite_placesOver`: in a finite field extension, finitely many
-  infinite places lie over `v`.
+* {forward}`NumberField.isInfinitePlace_of_liesOver`: an absolute value on $`F` lying over an
+  infinite place of $`K` is an infinite place of $`F`.
+* {forward}`NumberField.isInfinitePlace_iff_of_liesOver`: for $`w` on $`F` lying over $`v` on $`K`,
+  $`w` is an infinite place of $`F` if and only if $`v` is an infinite place of $`K`.
+* {forward}`NumberField.existsUnique_infinitePlace_of_liesOver` and
+  {forward}`NumberField.liesOver_infinitePlace_iff`: $`w` lies over $`v`, an infinite place of $`K`
+  if and only if it is $`w'` (as an absolute value) for a (unique) infinite place $`w'` of $`F`
+  lying over $`v`.
+* {forward}`NumberField.exists_injective_infinitePlace_eq_of_liesOver`: absolute values over
+  distinct infinite places of $`K` come from distinct infinite places of $`F`.
+* {forward}`NumberField.nonempty_setOf_liesOver_infinitePlace` and
+  {forward}`NumberField.finite_setOf_liesOver_infinitePlace`: nonemptiness (for algebraic
+  extensions) and finiteness (for finite field extensions) of
+  the set $`\{w \mid w \text{ a real absolute value on } F \text{ lying over } v\}`.
+* {forward}`NumberField.InfinitePlace.finite_placesOver`: in a finite field extension, finitely many
+  infinite places lie over $`v`.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   §1.3.
+
+[FinitePlace-mk]: https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Completion/FinitePlace.html#NumberField.FinitePlace.mk
 -/
 
 public section
@@ -76,8 +87,8 @@ section Field
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-/-- **Absolute values over an infinite place.** For any field extension `F / K`, an absolute value
-on `F` lying over an infinite place of `K` is an infinite place of `F`. -/
+/-- *Absolute values over an infinite place.* For any field extension $`F / K`, an absolute value
+on {lean}`F` lying over an infinite place of {lean}`K` is an infinite place of {lean}`F`. -/
 theorem isInfinitePlace_of_liesOver (v : InfinitePlace K) (w : AbsoluteValue F ℝ)
     [w.LiesOver v.val] : IsInfinitePlace w := by
   let ι : ℝ →+* w.Completion :=
@@ -90,8 +101,9 @@ theorem isInfinitePlace_of_liesOver (v : InfinitePlace K) (w : AbsoluteValue F �
     WithAbs.algebraMap_right_apply, Algebra.algebraMap_self_apply,
     AbsoluteValue.Completion.norm_coe, WithAbs.ofAbs_toAbs]
 
-/-- For any field extension `F / K` and absolute values `w` on `F` lying over `v` on `K`, `w` is
-an infinite place of `F` if and only if `v` is an infinite place of `K`. -/
+/-- For any field extension $`F / K` and absolute values {lean}`w` on {lean}`F` lying over {lean}`v`
+on {lean}`K`, {lean}`w` is an infinite place of {lean}`F` if and only if {lean}`v` is an infinite
+place of {lean}`K`. -/
 theorem isInfinitePlace_iff_of_liesOver (v : AbsoluteValue K ℝ) (w : AbsoluteValue F ℝ)
     [w.LiesOver v] : IsInfinitePlace w ↔ IsInfinitePlace v := by
   refine ⟨?_, fun hv ↦ ?_⟩
@@ -102,17 +114,18 @@ theorem isInfinitePlace_iff_of_liesOver (v : AbsoluteValue K ℝ) (w : AbsoluteV
   · obtain ⟨v', rfl⟩ := (isInfinitePlace_iff v).mp hv
     exact isInfinitePlace_of_liesOver v' w
 
-/-- **Unique infinite place representing a restricted absolute value.** An absolute value `w` on
-`F` lying over an infinite place `v` of `K` is the underlying absolute value of a unique infinite
-place of `F` lying over `v`. -/
+/-- *Unique infinite place representing a restricted absolute value.* An absolute value {lean}`w` on
+{lean}`F` lying over an infinite place {lean}`v` of {lean}`K` is the underlying absolute value of a
+unique infinite place of {lean}`F` lying over {lean}`v`. -/
 theorem existsUnique_infinitePlace_of_liesOver (v : InfinitePlace K) (w : AbsoluteValue F ℝ)
     [w.LiesOver v.val] :
     ∃! w' : InfinitePlace F, w'.LiesOver v ∧ w'.val = w := by
   obtain ⟨w', rfl⟩ := (isInfinitePlace_iff w).mp (isInfinitePlace_of_liesOver v w)
   exact ⟨w', ⟨inferInstance, rfl⟩, fun u ⟨_, hu⟩ ↦ Subtype.ext hu⟩
 
-/-- An absolute value `w` on `F` lies over an infinite place `v` of `K` if and only if `w` is the
-underlying absolute value of an infinite place of `F` lying over `v`. -/
+/-- An absolute value {lean}`w` on {lean}`F` lies over an infinite place {lean}`v` of {lean}`K` if
+and only if {lean}`w` is the underlying absolute value of an infinite place of {lean}`F` lying over
+{lean}`v`. -/
 theorem liesOver_infinitePlace_iff {v : InfinitePlace K} {w : AbsoluteValue F ℝ} :
     w.LiesOver v.val ↔ ∃ w' : InfinitePlace F, w'.LiesOver v ∧ w'.val = w := by
   refine ⟨fun _ ↦ (existsUnique_infinitePlace_of_liesOver v w).exists, ?_⟩
@@ -163,14 +176,14 @@ theorem finite_setOf_liesOver_infinitePlace [Module.Finite K F] (v : InfinitePla
       congrArg Subtype.val ((InfinitePlace.mk_conjugate_eq u.embedding).trans
         (InfinitePlace.mk_embedding u))⟩
 
-/-- In a finite field extension `F / K`, only finitely many infinite places of `F` lie over a
-given infinite place `v` of `K`. -/
+/-- In a finite field extension $`F / K`, only finitely many infinite places of {lean}`F` lie over a
+given infinite place {lean}`v` of {lean}`K`. -/
 theorem InfinitePlace.finite_placesOver [Module.Finite K F] (v : InfinitePlace K) :
     (v.placesOver F).Finite :=
   (finite_setOf_liesOver_infinitePlace F v).preimage Subtype.val_injective.injOn
 
-/-- The infinite places of a finite field extension `F / K` above an infinite place `v` of `K`
-form a finite type. -/
+/-- The infinite places of a finite field extension $`F / K` above an infinite place {lean}`v` of
+{lean}`K` form a finite type. -/
 instance [Module.Finite K F] (v : InfinitePlace K) : Finite (v.placesOver F) :=
   (InfinitePlace.finite_placesOver v).to_subtype
 

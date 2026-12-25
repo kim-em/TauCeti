@@ -13,36 +13,40 @@ import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Basic
 import TauCeti.NumberTheory.NumberField.Global.Approximation.Weak
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of number fields with full local degrees at prescribed places
 
-Let `K` be a number field, `S` a finite set of finite places of `K` and `n ≥ 1`. This file
-constructs an extension `L/K` of degree `n` whose local degree is `n` at every place above a place
-of `S`, and which has no real place when `n` is even
-(`TauCeti.NumberField.exists_forall_finrank_adicCompletion_eq`).
+Let $`K` be a number field, $`S` a finite set of finite places of $`K` and $`n \ge 1`. This file
+constructs an extension $`L/K` of degree $`n` whose local degree is $`n` at every place above a
+place of $`S`, and which has no real place when $`n` is even
+({forward}`TauCeti.NumberField.exists_forall_finrank_adicCompletion_eq`).
 
-The extension is a radical one. Weak approximation gives `b ∈ Kˣ` which is a uniformizer at every
-place of `S` and negative at every real place of `K`. In `L = K(ⁿ√b)` every place of `S` is totally
-ramified, and for `n` even `L` has no real place (`NumberField.isTotallyComplex_of_pow_eq_of_neg`).
+The extension is a radical one. Weak approximation gives $`b \in K^x` which is a uniformizer at
+every place of $`S` and negative at every real place of $`K`. In $`L = K(\sqrt[n]{b})` every place
+of $`S` is totally ramified, and for $`n` even $`L` has no real place
+({name}`NumberField.isTotallyComplex_of_pow_eq_of_neg`).
 
-Such an extension splits every Brauer class of `K` that is killed by `n` and ramified only at `S`
-and at the infinite places. For that purpose `L/K` need not be Galois. A cyclic `L/K` with the same
-local degrees also exists, by the Grunwald–Wang theorem; that is a deeper statement and is not
+Such an extension splits every Brauer class of $`K` that is killed by $`n` and ramified only at $`S`
+and at the infinite places. For that purpose $`L/K` need not be Galois. A cyclic $`L/K` with the
+same local degrees also exists, by the Grunwald–Wang theorem; that is a deeper statement and is not
 proved here.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_forall_finrank_adicCompletion_eq`: the extension of degree `n` with
-  full local degree at the places of `S`, totally complex for `n` even.
+* {forward}`TauCeti.NumberField.exists_forall_finrank_adicCompletion_eq`: the extension of degree
+  $`n` with full local degree at the places of $`S`, totally complex for $`n` even.
 
-* `TauCeti.NumberField.exists_intermediateField_finrank_adicCompletion_eq` gives the same
+* {forward}`TauCeti.NumberField.exists_intermediateField_finrank_adicCompletion_eq` gives the same
   local degrees inside a specified real completion by taking a positive radical.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §§3 and 6.
-* B. Poonen, *Rational Points on Varieties*, Theorem 1.5.36.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §§3 and 6.
+* B. Poonen, _Rational Points on Varieties_, Theorem 1.5.36.
 -/
 
 public section
@@ -80,10 +84,10 @@ private theorem radical_full_local_degree {K : Type u} [Field K] [NumberField K]
     v.finrank_adicCompletion_eq_of_pow_eq w (hbS v (Finset.mem_insert_of_mem hv))
       (isCoprime_one_right.neg_right) hyL hL.le⟩
 
-/-- **Extensions with full local degree at prescribed places.** For a finite set `S` of finite
-places of a number field `K` and `n ≠ 0` there is an extension `L/K` of degree `n` whose local
-degree `[L_w : K_v]` is `n` at every place `w` above a place `v ∈ S`, and which is totally complex
-if `n` is even. -/
+/-- *Extensions with full local degree at prescribed places.* For a finite set {lean}`S` of finite
+places of a number field {lean}`K` and $`n \ne 0` there is an extension $`L/K` of degree {lean}`n`
+whose local degree $`[L_w : K_v]` is {lean}`n` at every place $`w` above a place $`v \in S`, and
+which is totally complex if {lean}`n` is even. -/
 theorem exists_forall_finrank_adicCompletion_eq (K : Type u) [Field K] [NumberField K]
     (S : Finset (HeightOneSpectrum (𝓞 K))) {n : ℕ} (hn : n ≠ 0) :
     ∃ (L : Type u) (_ : Field L) (_ : NumberField L) (_ : Algebra K L),
@@ -105,9 +109,9 @@ theorem exists_forall_finrank_adicCompletion_eq (K : Type u) [Field K] [NumberFi
       (fun w hw ↦ ?_) hyL⟩
   exact (GlobalNumberFields.signHom_apply_eq_neg_one_iff b ⟨w, hw⟩).1 (congrFun hbsign _)
 
-/-- A degree-`n` extension inside a given real completion, of full local degree at each
-place above `S`. In particular it admits a real embedding extending the specified one even
-when `n` is even. -/
+/-- A degree-{lean}`n` extension inside a given real completion, of full local degree at each
+place above {lean}`S`. In particular it admits a real embedding extending the specified one even
+when {lean}`n` is even. -/
 theorem exists_intermediateField_finrank_adicCompletion_eq {K : Type u} [Field K] [NumberField K]
     (S : Finset (HeightOneSpectrum (𝓞 K))) {n : ℕ} (hn : n ≠ 0)
     {w : InfinitePlace K} (hw : w.IsReal) :

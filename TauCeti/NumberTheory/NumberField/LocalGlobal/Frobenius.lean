@@ -7,30 +7,34 @@ module
 
 public import TauCeti.NumberTheory.LocalField.ResidueCorrespondence
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius under the decomposition-group equivalence
 
-Let `L/K` be a Galois extension of number fields, and let `w` be a finite place of `L` above a
-finite place `v` of `K`. The decomposition-group equivalence identifies the stabilizer of `w`
-with the Galois group of the completed extension `L_w/K_v`. This file proves that the
+Let $`L/K` be a Galois extension of number fields, and let $`w` be a finite place of $`L` above a
+finite place $`v` of $`K`. The decomposition-group equivalence identifies the stabilizer of $`w`
+with the Galois group of the completed extension $`L_w/K_v`. This file proves that the
 identification respects reduction to residue fields. Consequently it carries an arithmetic
-Frobenius at `w` to the Frobenius automorphism of an unramified local extension.
+Frobenius at $`w` to the Frobenius automorphism of an unramified local extension.
 
 The residue compatibility is stated pointwise through the canonical equivalences
-`R ⧸ v ≃ 𝓀[K_v]` and `S ⧸ w ≃ 𝓀[L_w]`. This avoids choosing a second algebra structure on either
-residue extension.
+$`R / v \simeq \mathcal{k}[K_v]` and $`S / w \simeq \mathcal{k}[L_w]`. This avoids choosing a second
+algebra structure on either residue extension.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.residueFieldEquivAdicCompletion_stabilizerHom`: reduction
-  intertwines the global decomposition action with the action on the completed residue field.
-* `IsDedekindDomain.HeightOneSpectrum.decompositionHom_eq_frobeniusAlgEquiv`: a global
+* {forward}`IsDedekindDomain.HeightOneSpectrum.residueFieldEquivAdicCompletion_stabilizerHom`:
+  reduction intertwines the global decomposition action with the action on the completed residue
+  field.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.decompositionHom_eq_frobeniusAlgEquiv`: a global
   arithmetic Frobenius maps to the local Frobenius.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter II, §9.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter II, §9.
 -/
 
 public section
@@ -45,9 +49,9 @@ local notation "𝒪" => _root_.NumberField.RingOfIntegers
 
 variable {K L : Type*} [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
 
-/-- **The global and local residue actions agree.** Under the canonical identification of the
-residue field of `w` with the residue field of `L_w`, the action of an element of the global
-decomposition group is the residue action of its continuous extension to `L_w`. -/
+/-- *The global and local residue actions agree.* Under the canonical identification of the
+residue field of {lean}`w` with the residue field of $`L_w`, the action of an element of the global
+decomposition group is the residue action of its continuous extension to $`L_w`. -/
 theorem residueFieldEquivAdicCompletion_stabilizerHom
     (v : HeightOneSpectrum (𝒪 K)) (w : HeightOneSpectrum (𝒪 L))
     [w.asIdeal.LiesOver v.asIdeal]
@@ -77,9 +81,9 @@ theorem residueFieldEquivAdicCompletion_stabilizerHom
   exact congrArg (algebraMap L (w.adicCompletion L))
     (NumberField.algebraMap_smul_eq_apply (σ : L ≃ₐ[K] L) x)
 
-/-- **The decomposition-group map carries global arithmetic Frobenius to local Frobenius.**
-If the completed extension `L_w/K_v` is Galois and unramified, the continuous extension to `L_w`
-of an arithmetic Frobenius at `w` is its canonical Frobenius automorphism. -/
+/-- *The decomposition-group map carries global arithmetic Frobenius to local Frobenius.*
+If the completed extension $`L_w/K_v` is Galois and unramified, the continuous extension to $`L_w`
+of an arithmetic Frobenius at {lean}`w` is its canonical Frobenius automorphism. -/
 theorem decompositionHom_eq_frobeniusAlgEquiv
     (v : HeightOneSpectrum (𝒪 K)) (w : HeightOneSpectrum (𝒪 L))
     [w.asIdeal.LiesOver v.asIdeal]

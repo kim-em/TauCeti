@@ -8,55 +8,66 @@ module
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Norm
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Basic
 public import TauCeti.Order.Northcott.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting the integral ideals of a ray class
 
-Let `𝔪` be a modulus of a number field `K` and `c` a ray class of `𝔪`.  This file introduces
-`rayClassIdealCountingFunction 𝔪 c x`, the number of nonzero integral ideals prime to the finite
-part of `𝔪` that lie in the class `c` and have norm at most `x`, and proves the two facts that
-make it a counting function at all: the sets being counted are finite, and summing over the ray
-class group recovers the unrestricted count.
+Let $`\mathfrak{m}` be a modulus of a number field $`K` and $`c` a ray class of $`\mathfrak{m}`.
+This file introduces $`\operatorname{rayClassIdealCountingFunction}(\mathfrak{m}, c, x)`, the number
+of nonzero integral ideals prime to the finite part of $`\mathfrak{m}` that lie in the class $`c`
+and have norm at most $`x`, and proves the two facts that make it a counting function at all: the
+sets being counted are finite, and summing over the ray class group recovers the unrestricted count.
 
-The carrier is `integralIdealsPrimeTo 𝔪`, the monoid on which `idealClass` is defined, so
-coprimality and nonvanishing are forced by the type rather than imposed as side conditions; the
-zero ideal and ideals sharing a prime with the finite part cannot enter the count.
+The carrier is $`\operatorname{integralIdealsPrimeTo}(\mathfrak{m})`, the monoid on which
+{name}`TauCeti.GlobalNumberFields.idealClass` is defined, so coprimality and nonvanishing are forced
+by the type rather than imposed as side conditions; the zero ideal and ideals sharing a prime with
+the finite part cannot enter the count.
 
-Finiteness is not proved here. `TauCeti.Order.Northcott.Basic` already fixes the project's
-convention
-for counting by an *inclusive real* cutoff, and supplies `finite_setOf_natCast_le` for any
-natural-valued Northcott function.  All this file adds is the `Northcott` instance for the absolute
-norm on `integralIdealsPrimeTo 𝔪`; the finiteness, and with it `normLE`, `summatory` and
-`Nat.card_coe_normLE`, then come from that shared layer.  The bound is taken in `ℝ` rather than `ℕ`
-because the asymptotics that consume this count are.
+Finiteness is not proved here. {module}`TauCeti.Order.Northcott.Basic` already fixes the project's
+convention for counting by an _inclusive real_ cutoff, and supplies
+{name (full := TauCeti.finite_setOf_natCast_le)}`finite_setOf_natCast_le` for any natural-valued
+Northcott function. All this file adds is the {name}`Northcott` instance for the absolute norm on
+$`\operatorname{integralIdealsPrimeTo}(\mathfrak{m})`; the finiteness, and with it
+{forward_lean (ns := TauCeti.GlobalNumberFields)}`normLE`,
+{forward_lean (ns := TauCeti.GlobalNumberFields)}`summatory` and
+{name (full := TauCeti.Nat.card_coe_normLE)}`Nat.card_coe_normLE`, then come from that shared layer.
+The bound is taken in $`\mathbb{R}` rather than $`\mathbb{N}` because the asymptotics that consume
+this count are.
 
-The partition is stated first as an equivalence, `idealClassSigmaEquiv`, and only then in counting
-form.  The equivalence needs no finiteness at all, and it is what a consumer weighting the classes
-by a character reaches for; the counting statement is its `Nat.card` shadow.
+The partition is stated first as an equivalence,
+{forward (full := TauCeti.GlobalNumberFields.idealClassSigmaEquiv)}`idealClassSigmaEquiv`, and only
+then in counting form. The equivalence needs no finiteness at all, and it is what a consumer
+weighting the classes by a character reaches for; the counting statement is its {name}`Nat.card`
+shadow.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.rayClassIdealCountingFunction`: the number of nonzero integral ideals
-  prime to `𝔪` in a fixed ray class with norm at most `x`.
-* `TauCeti.GlobalNumberFields.idealClassSigmaEquiv`: the ideals prime to `𝔪` of norm at most `x`,
-  partitioned into their ray classes.
+* {forward}`TauCeti.GlobalNumberFields.rayClassIdealCountingFunction`: the number of nonzero
+  integral ideals prime to $`\mathfrak{m}` in a fixed ray class with norm at most $`x`.
+* {forward}`TauCeti.GlobalNumberFields.idealClassSigmaEquiv`: the ideals prime to $`\mathfrak{m}` of
+  norm at most $`x`, partitioned into their ray classes.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.sum_rayClassIdealCountingFunction`: the class counts sum to the
-  unrestricted count of nonzero integral ideals prime to `𝔪` of norm at most `x`.
-* `TauCeti.GlobalNumberFields.rayClassIdealCountingFunction_def`,
-  `TauCeti.GlobalNumberFields.idealClassSigmaEquiv_apply_coe` and
-  `TauCeti.GlobalNumberFields.idealClassSigmaEquiv_symm_apply_fst`: the characteristic lemmas of
-  the two definitions, so that a consumer never has to unfold either.
+* {forward}`TauCeti.GlobalNumberFields.sum_rayClassIdealCountingFunction`: the class counts sum to
+  the unrestricted count of nonzero integral ideals prime to $`\mathfrak{m}` of norm at most $`x`.
+* {forward}`TauCeti.GlobalNumberFields.rayClassIdealCountingFunction_def`,
+  {forward}`TauCeti.GlobalNumberFields.idealClassSigmaEquiv_apply_coe` and
+  {forward}`TauCeti.GlobalNumberFields.idealClassSigmaEquiv_symm_apply_fst`: the characteristic
+  lemmas of the two definitions, so that a consumer never has to unfold either.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* `CBirkbeck/AINTLIB` @ `2622c61d2502159c62865a1b59fc1de473519113` (Apache-2.0, Chris Birkbeck),
-  `projects/Chebotarev/CebotarevDensity/ForMathlib/IdealCongruenceCount.lean`:
-  `card_norm_le_residue_eq_sum_class` is the corresponding partition step, stated there for the
-  ordinary class group together with a norm-residue condition.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* [CBirkbeck/AINTLIB](https://github.com/CBirkbeck/AINTLIB) @
+  [2622c61d2502159c62865a1b59fc1de473519113](https://github.com/CBirkbeck/AINTLIB/commit/2622c61d2502159c62865a1b59fc1de473519113)
+  (Apache-2.0, Chris Birkbeck),
+  [projects/Chebotarev/CebotarevDensity/ForMathlib/IdealCongruenceCount.lean](https://github.com/CBirkbeck/AINTLIB/blob/2622c61d2502159c62865a1b59fc1de473519113/projects/Chebotarev/CebotarevDensity/ForMathlib/IdealCongruenceCount.lean):
+  the source's partition lemma is the corresponding partition step, stated there for the ordinary
+  class group together with a norm-residue condition.
 -/
 
 public section
@@ -70,16 +81,18 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### Finiteness of the sets being counted -/
 
-/-- **The absolute norm is Northcott on the ideals prime to a modulus**: only finitely many have
-norm below any bound. This mirrors `TauCeti.instNorthcottAbsNormNonZeroDivisors`, which does the
-same for `(Ideal R)⁰`. -/
+/-- *The absolute norm is Northcott on the ideals prime to a modulus*: only finitely many have norm
+below any bound. This mirrors
+{name (scope := "TauCeti.RingTheory.Ideal.Quotient.HasFiniteQuotients.Norm")}`TauCeti.instNorthcottAbsNormNonZeroDivisors`,
+which does the same for $`\operatorname{Ideal}(R)^{0}`. -/
 instance (𝔪 : Modulus K) :
     Northcott (fun I : integralIdealsPrimeTo 𝔪 ↦ Ideal.absNorm (I : Ideal (𝓞 K))) where
   finite_le B :=
     (Ring.HasFiniteQuotients.finite_absNorm_le (S := 𝓞 K) B).preimage Subtype.val_injective.injOn
 
-/-- The nonzero integral ideals prime to `𝔪` of norm at most a real bound form a finite type. The
-cutoff is real, and inclusive, per the convention `TauCeti.Order.Northcott.Basic` fixes. -/
+/-- The nonzero integral ideals prime to {lean}`𝔪` of norm at most a real bound form a finite type.
+The cutoff is real, and inclusive, per the convention {module}`TauCeti.Order.Northcott.Basic` fixes.
+-/
 instance (𝔪 : Modulus K) (x : ℝ) :
     Finite {I : integralIdealsPrimeTo 𝔪 // (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ x} :=
   (TauCeti.finite_setOf_natCast_le _ x).to_subtype
@@ -94,25 +107,27 @@ instance (𝔪 : Modulus K) (c : RayClassGroup 𝔪) (x : ℝ) :
 
 /-! ### The counting function and the class partition -/
 
-/-- **The ray class ideal counting function.**  The number of nonzero integral ideals in the ray
-class `c` of `𝔪`, prime to the finite part of `𝔪`, whose norm is at most `x`.  The carrier already
-forces coprimality and nonvanishing, so the zero ideal and other classes cannot enter. -/
+/-- *The ray class ideal counting function.* The number of nonzero integral ideals in the ray class
+{lean}`c` of {lean}`𝔪`, prime to the finite part of {lean}`𝔪`, whose norm is at most {lean}`x`. The
+carrier already forces coprimality and nonvanishing, so the zero ideal and other classes cannot
+enter. -/
 noncomputable def rayClassIdealCountingFunction
     (𝔪 : Modulus K) (c : RayClassGroup 𝔪) (x : ℝ) : ℕ :=
   Nat.card {I : integralIdealsPrimeTo 𝔪 //
     idealClass 𝔪 I = c ∧ (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ x}
 
-/-- **The counting function as the cardinality defining it.**  The rewrite rule turning
-`rayClassIdealCountingFunction` into the set of ideals of class `c` whose norm is at most `x`. -/
+/-- *The counting function as the cardinality defining it.* The rewrite rule turning
+{name}`rayClassIdealCountingFunction` into the set of ideals of class {lean}`c` whose norm is at
+most {lean}`x`. -/
 theorem rayClassIdealCountingFunction_def (𝔪 : Modulus K) (c : RayClassGroup 𝔪) (x : ℝ) :
     rayClassIdealCountingFunction 𝔪 c x =
       Nat.card {I : integralIdealsPrimeTo 𝔪 //
         idealClass 𝔪 I = c ∧ (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ x} :=
   (rfl)
 
-/-- **The ray classes partition the ideals of bounded norm.**  An ideal prime to `𝔪` of norm at
-most `x` is the same thing as a ray class together with an ideal of that class and that norm
-bound, because `idealClass 𝔪` is a function on the carrier and the summands are exactly its
+/-- *The ray classes partition the ideals of bounded norm.*  An ideal prime to {lean}`𝔪` of norm at
+most {lean}`x` is the same thing as a ray class together with an ideal of that class and that norm
+bound, because {lean}`idealClass 𝔪` is a function on the carrier and the summands are exactly its
 fibres. -/
 noncomputable def idealClassSigmaEquiv (𝔪 : Modulus K) (x : ℝ) :
     (Σ c : RayClassGroup 𝔪, {I : integralIdealsPrimeTo 𝔪 //
@@ -130,19 +145,22 @@ theorem idealClassSigmaEquiv_apply_coe (𝔪 : Modulus K) (x : ℝ)
   (rfl)
 
 /-- Filing an ideal under its own ray class is the inverse of forgetting it: the class component is
-`idealClass 𝔪 I` and the ideal component is `I` again. -/
+{lean}`idealClass 𝔪 I` and the ideal component is {lean}`I` again. -/
 @[simp]
 theorem idealClassSigmaEquiv_symm_apply_fst (𝔪 : Modulus K) (x : ℝ)
     (I : {I : integralIdealsPrimeTo 𝔪 // (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ x}) :
     ((idealClassSigmaEquiv 𝔪 x).symm I).1 = idealClass 𝔪 I :=
   (rfl)
 
-/-- **The class counts sum to the total.**  Summing `rayClassIdealCountingFunction` over the ray
-class group recovers the number of nonzero integral ideals prime to `𝔪` of norm at most `x`.
+/-- *The class counts sum to the total.* Summing {name}`rayClassIdealCountingFunction` over the ray
+class group recovers the number of nonzero integral ideals prime to {lean}`𝔪` of norm at most
+{lean}`x`.
 
-The ray class group is always finite (`finite_rayClassGroup`), but it carries no canonical
-`Fintype`, so the enumeration is taken as a hypothesis rather than fixed to `Fintype.ofFinite`
-here; that keeps the statement usable against whichever enumeration the caller holds. -/
+The ray class group is always finite
+({name (scope := "TauCeti.NumberTheory.NumberField.Global.RayClass.Finite")}`TauCeti.GlobalNumberFields.finite_rayClassGroup`),
+but it carries no canonical {name}`Fintype`, so the enumeration is taken as a hypothesis rather than
+fixed to {name}`Fintype.ofFinite` here; that keeps the statement usable against whichever
+enumeration the caller holds. -/
 theorem sum_rayClassIdealCountingFunction (𝔪 : Modulus K) [Fintype (RayClassGroup 𝔪)] (x : ℝ) :
     ∑ c : RayClassGroup 𝔪, rayClassIdealCountingFunction 𝔪 c x =
       Nat.card {I : integralIdealsPrimeTo 𝔪 // (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ x} :=

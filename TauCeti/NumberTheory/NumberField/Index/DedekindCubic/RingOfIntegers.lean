@@ -10,18 +10,21 @@ public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 import TauCeti.NumberTheory.NumberField.Index.Basic
 import TauCeti.NumberTheory.NumberField.Discriminant.OfIntegralBasis
 import Mathlib.Tactic.NormNum.Prime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ring of integers of Dedekind's cubic field
 
-Let `θ` be an algebraic integer with minimal polynomial
-`X³ - X² - 2X - 8` which generates a number field.  The order with basis
-`(1, θ, (θ² - θ) / 2)` is the full ring of integers.  In particular, the displayed basis
-is an integral basis, `TauCeti.NumberField.dedekindIntegralBasis`, for computing the field
-discriminant and studying the splitting of prime ideals, including the primes above `2` in
-Dedekind's classical example.
+Let $`\theta` be an algebraic integer with minimal polynomial $`X^3 - X^2 - 2X - 8` which generates
+a number field. The order with basis $`(1, \theta, (\theta^2 - \theta) / 2)` is the full ring of
+integers. In particular, the displayed basis is an integral basis,
+{forward}`TauCeti.NumberField.dedekindIntegralBasis`, for computing the field discriminant and
+studying the splitting of prime ideals, including the primes above $`2` in Dedekind's classical
+example.
 
-The result follows Neukirch, *Algebraic Number Theory*, Chapter III, §2, Exercise 1.
+The result follows Neukirch, _Algebraic Number Theory_, Chapter III, §2, Exercise 1.
 -/
 
 public section
@@ -133,15 +136,15 @@ theorem index_dedekindOrder_sq_mul_discr
     hsf _ (by rw [← sq]; exact ⟨_, hformula⟩)
   exact_mod_cast Int.isUnit_iff_natAbs_eq.mp hu
 
-/-- The order with basis `(1, θ, (θ² - θ) / 2)` is the full ring of integers. -/
+/-- The order with basis $`(1, \theta, (\theta^2 - \theta) / 2)` is the full ring of integers. -/
 @[simp] theorem dedekindOrder_eq_ringOfIntegers
     (hmin : minpoly ℤ θ = X ^ 3 - X ^ 2 - C 2 * X - C 8)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     dedekindOrder (dedekindCubic_relation hmin) = ⊤ :=
   (dedekindOrderIndex_eq_one_iff _).mp (dedekindOrderIndex_eq_one hmin hgen)
 
-/-- The integral basis `(1, θ, (θ² - θ) / 2)` of the full ring of integers of Dedekind's cubic
-field. -/
+/-- The integral basis $`(1, \theta, (\theta^2 - \theta) / 2)` of the full ring of integers of
+Dedekind's cubic field. -/
 def dedekindIntegralBasis
     (hmin : minpoly ℤ θ = X ^ 3 - X ^ 2 - C 2 * X - C 8)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) : Basis (Fin 3) ℤ (𝓞 K) :=
@@ -149,7 +152,7 @@ def dedekindIntegralBasis
     ((Subalgebra.equivOfEq _ _ (dedekindOrder_eq_ringOfIntegers hmin hgen)).trans
       Subalgebra.topEquiv).toLinearEquiv
 
-/-- The vectors of the integral basis are `1`, `θ`, and `(θ² - θ) / 2`. -/
+/-- The vectors of the integral basis are $`1`, {lean}`θ`, and $`(\theta^2 - \theta) / 2`. -/
 @[simp] theorem dedekindIntegralBasis_apply
     (hmin : minpoly ℤ θ = X ^ 3 - X ^ 2 - C 2 * X - C 8)
     (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (i : Fin 3) :

@@ -10,57 +10,61 @@ public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Congruence
 
 import TauCeti.RingTheory.Ideal.Quotient.DedekindDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction modulo the finite part of a modulus
 
-For a modulus `𝔪` of a number field `K`, this file constructs the reduction homomorphism from
-the elements of `Kˣ` that are units at the primes dividing `𝔪.finitePart` to the units of
-`𝓞 K ⧸ 𝔪.finitePart`.
+For a modulus $`\mathfrak{m}` of a number field $`K`, this file constructs the reduction
+homomorphism from the elements of $`K^x` that are units at the primes dividing the finite part of
+$`\mathfrak{m}` to the units of $`\mathcal{O}_K / \operatorname{finitePart}(\mathfrak{m})`.
 
-The generic ring map `Ideal.sIntegerToQuotient` supplies the construction. An element `x` in
-`primeToSubgroup 𝔪` can be written as `x = a / b` with the denominator
-congruent to one modulo the finite part. The class of `a` modulo `𝔪.finitePart` is independent
-of this presentation and defines `residueHom 𝔪`. Its kernel records exactly the finite-place
-conditions in `IsCongrOne`, and every residue unit is attained: a nonzero integral representative
-of a unit class is already prime to the finite part, so it is itself a field unit reducing to that
-class.
+The generic ring map {name}`Ideal.sIntegerToQuotient` supplies the construction. An element $`x` in
+$`\operatorname{primeToSubgroup}(\mathfrak{m})` can be written as $`x = a / b` with the denominator
+congruent to one modulo the finite part. The class of $`a` modulo the finite part of $`\mathfrak{m}`
+is independent of this presentation and defines the map
+{forward}`TauCeti.GlobalNumberFields.residueHom` for $`\mathfrak{m}`. Its kernel records exactly the
+finite-place conditions in {name (full := TauCeti.GlobalNumberFields.IsCongrOne)}`IsCongrOne`, and
+every residue unit is attained: a nonzero integral representative of a unit class is already prime
+to the finite part, so it is itself a field unit reducing to that class.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.residue`: the residue-ring-valued reduction homomorphism.
-* `TauCeti.GlobalNumberFields.residueHom`: its residue-unit-valued form.
-* `TauCeti.GlobalNumberFields.finiteUnitsMap`: the transition map on residue units when the
+* {forward}`TauCeti.GlobalNumberFields.residue`: the residue-ring-valued reduction homomorphism.
+* {forward}`TauCeti.GlobalNumberFields.residueHom`: its residue-unit-valued form.
+* {forward}`TauCeti.GlobalNumberFields.finiteUnitsMap`: the transition map on residue units when the
   modulus grows.
 
 ## Main results
 
-* `Ideal.exists_algebraMap_eq_mul_and_sub_one_mem_of_valuation_le_one`: a locally integral element
-  has a denominator congruent to one modulo an ideal, over an arbitrary Dedekind domain.
-* `TauCeti.GlobalNumberFields.residue_eq_one_iff`: reduction to one is equivalent to the
-  finite-place conditions in `IsCongrOne`.
-* `TauCeti.GlobalNumberFields.residueHom_eq_one_of_mem_congruenceSubgroup`: an element congruent to
-  one maps to one under reduction.
-* `TauCeti.GlobalNumberFields.isCongrOne_iff_residueHom_eq_one_of_finitePart_eq`: for two moduli
-  with the same finite part, congruence to one modulo one of them is reduction to one modulo the
-  other together with positivity at its real places.
-* `IsCongrOne.exists_sub_one_mem_and_ne_zero_and_isTotallyPositive_and_algebraMap_eq_mul`:
+* {name}`Ideal.exists_algebraMap_eq_mul_and_sub_one_mem_of_valuation_le_one`: a locally integral
+  element has a denominator congruent to one modulo an ideal, over an arbitrary Dedekind domain.
+* {forward}`TauCeti.GlobalNumberFields.residue_eq_one_iff`: reduction to one is equivalent to the
+  finite-place conditions in {name (full := TauCeti.GlobalNumberFields.IsCongrOne)}`IsCongrOne`.
+* {forward}`TauCeti.GlobalNumberFields.residueHom_eq_one_of_mem_congruenceSubgroup`: an element
+  congruent to one maps to one under reduction.
+* {forward}`TauCeti.GlobalNumberFields.isCongrOne_iff_residueHom_eq_one_of_finitePart_eq`: for two
+  moduli with the same finite part, congruence to one modulo one of them is reduction to one modulo
+  the other together with positivity at its real places.
+* {forward (full := TauCeti.GlobalNumberFields.IsCongrOne.exists_sub_one_mem_and_ne_zero_and_isTotallyPositive_and_algebraMap_eq_mul)}`IsCongrOne.exists_sub_one_mem_and_ne_zero_and_isTotallyPositive_and_algebraMap_eq_mul`:
   an element congruent to one is a quotient of two algebraic integers congruent to one, the
   denominator nonzero and totally positive.
-* `TauCeti.GlobalNumberFields.residueHom_surjective`: every residue unit modulo the finite part is
-  the reduction of an element of `Kˣ` that is a unit at that finite part.
-* `TauCeti.GlobalNumberFields.finiteUnitsMap_refl` and
-  `TauCeti.GlobalNumberFields.finiteUnitsMap_comp_finiteUnitsMap`: the transition maps are
+* {forward}`TauCeti.GlobalNumberFields.residueHom_surjective`: every residue unit modulo the finite
+  part is the reduction of an element of $`K^x` that is a unit at that finite part.
+* {forward}`TauCeti.GlobalNumberFields.finiteUnitsMap_refl` and
+  {forward}`TauCeti.GlobalNumberFields.finiteUnitsMap_comp_finiteUnitsMap`: the transition maps are
   functorial in finite-part divisibility.
-* `TauCeti.GlobalNumberFields.finiteUnitsMap_residueHom`: reduction commutes with changing the
-  modulus.
-* `TauCeti.GlobalNumberFields.finiteUnitsMap_surjective`: every residue unit lifts to a larger
-  finite modulus.
+* {forward}`TauCeti.GlobalNumberFields.finiteUnitsMap_residueHom`: reduction commutes with changing
+  the modulus.
+* {forward}`TauCeti.GlobalNumberFields.finiteUnitsMap_surjective`: every residue unit lifts to a
+  larger finite modulus.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* S. Lang, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* S. Lang, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section
@@ -74,9 +78,9 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### Reduction modulo the finite part -/
 
-/-- **The reduction of an element that is a unit at the finite part of `𝔪`**: the class modulo
-`𝔪.finitePart` of a numerator in any presentation `x = a / b` with `b ≡ 1 mod 𝔪.finitePart`.  The
-class does not depend on the presentation (`residue_eq`). -/
+/-- *The reduction of an element that is a unit at the finite part of {lean}`𝔪`*: the class modulo
+{lean}`𝔪.finitePart` of a numerator in any presentation $`x = a / b` with $`b \equiv 1` modulo
+{lean}`𝔪.finitePart`. The class does not depend on the presentation ({forward}`residue_eq`). -/
 noncomputable def residue (𝔪 : Modulus K) : primeToSubgroup 𝔪 →* 𝓞 K ⧸ 𝔪.finitePart where
   toFun x := 𝔪.finitePart.sIntegerToQuotient (K := K)
     ⟨((x : Kˣ) : K), fun v hv ↦ (mem_primeToSubgroup.mp x.property v (by simpa using hv)).le⟩
@@ -85,15 +89,15 @@ noncomputable def residue (𝔪 : Modulus K) : primeToSubgroup 𝔪 →* 𝓞 K 
     ⟨((x : Kˣ) : K), fun v hv ↦ (mem_primeToSubgroup.mp x.property v (by simpa using hv)).le⟩
     ⟨((y : Kˣ) : K), fun v hv ↦ (mem_primeToSubgroup.mp y.property v (by simpa using hv)).le⟩
 
-/-- **The reduction is computed by any presentation with denominator congruent to one.** -/
+/-- *The reduction is computed by any presentation with denominator congruent to one.* -/
 theorem residue_eq {𝔪 : Modulus K} (x : primeToSubgroup 𝔪) {a b : 𝓞 K}
     (hb : b - 1 ∈ 𝔪.finitePart)
     (hab : algebraMap (𝓞 K) K a = algebraMap (𝓞 K) K b * ((x : Kˣ) : K)) :
     residue 𝔪 x = Ideal.Quotient.mk 𝔪.finitePart a := by
   exact 𝔪.finitePart.sIntegerToQuotient_eq _ hb hab
 
-/-- **Reduction modulo the finite part of a modulus**, as a homomorphism from the elements that are
-units at the primes dividing `𝔪.finitePart` to the residue units.  This is the carrier of the
+/-- *Reduction modulo the finite part of a modulus*, as a homomorphism from the elements that are
+units at the primes dividing {lean}`𝔪.finitePart` to the residue units.  This is the carrier of the
 residue-unit factor in the ray class number formula. -/
 noncomputable def residueHom (𝔪 : Modulus K) :
     primeToSubgroup 𝔪 →* (𝓞 K ⧸ 𝔪.finitePart)ˣ :=
@@ -103,8 +107,8 @@ noncomputable def residueHom (𝔪 : Modulus K) :
     ((residueHom 𝔪 x : (𝓞 K ⧸ 𝔪.finitePart)ˣ) : 𝓞 K ⧸ 𝔪.finitePart) = residue 𝔪 x :=
   MonoidHom.coe_toHomUnits _ x
 
-/-- **Reduction to one is exactly congruence to one at the primes dividing the finite part.**  The
-reduction carries the finite conditions of `IsCongrOne` and nothing else, so the archimedean
+/-- *Reduction to one is exactly congruence to one at the primes dividing the finite part.*  The
+reduction carries the finite conditions of {name}`IsCongrOne` and nothing else, so the archimedean
 conditions are independent of it and have to be supplied separately. -/
 theorem residue_eq_one_iff {𝔪 : Modulus K} (x : primeToSubgroup 𝔪) :
     residue 𝔪 x = 1 ↔ ∀ v : HeightOneSpectrum (𝓞 K), v.asIdeal ∣ 𝔪.finitePart →
@@ -113,17 +117,18 @@ theorem residue_eq_one_iff {𝔪 : Modulus K} (x : primeToSubgroup 𝔪) :
   exact 𝔪.finitePart.sIntegerToQuotient_eq_one_iff 𝔪.finitePart_ne_bot
       ⟨((x : Kˣ) : K), fun v hv ↦ (mem_primeToSubgroup.mp x.property v (by simpa using hv)).le⟩
 
-/-- **An element reducing to one and positive at the real places of `𝔪` is congruent to one.** -/
+/-- *An element reducing to one and positive at the real places of {lean}`𝔪` is congruent to one.*
+-/
 theorem isCongrOne_of_residue_eq_one {𝔪 : Modulus K} {x : Kˣ} (hx : x ∈ primeToSubgroup 𝔪)
     (hres : residue 𝔪 ⟨x, hx⟩ = 1)
     (hpos : ∀ w ∈ 𝔪.infinitePart, 0 < InfinitePlace.embedding_of_isReal w.property (x : K)) :
     IsCongrOne 𝔪 x :=
   isCongrOne_iff.mpr ⟨(residue_eq_one_iff ⟨x, hx⟩).mp hres, hpos⟩
 
-/-- **Congruence to one sees the finite part only through the reduction.**  For two moduli with the
-same finite part, an element that is a unit at that finite part is congruent to one modulo `𝔪`
-exactly when it reduces to one modulo `𝔫` and is positive at the real places of `𝔪`.  This is how
-the finite conditions of one modulus are read off the reduction attached to another. -/
+/-- *Congruence to one sees the finite part only through the reduction.* For two moduli with the
+same finite part, an element that is a unit at that finite part is congruent to one modulo {lean}`𝔪`
+exactly when it reduces to one modulo {lean}`𝔫` and is positive at the real places of {lean}`𝔪`.
+This is how the finite conditions of one modulus are read off the reduction attached to another. -/
 theorem isCongrOne_iff_residueHom_eq_one_of_finitePart_eq {𝔪 𝔫 : Modulus K}
     (hfin : 𝔪.finitePart = 𝔫.finitePart) {x : Kˣ} (hx : x ∈ primeToSubgroup 𝔫) :
     IsCongrOne 𝔪 x ↔ residueHom 𝔫 ⟨x, hx⟩ = 1 ∧
@@ -133,8 +138,8 @@ theorem isCongrOne_iff_residueHom_eq_one_of_finitePart_eq {𝔪 𝔫 : Modulus K
   rw [isCongrOne_iff, Units.ext_iff, coe_residueHom, Units.val_one, residue_eq_one_iff]
   simp only [hfin, hexp]
 
-/-- **An element congruent to one modulo `𝔪` reduces to one**: the congruence subgroup lies in the
-kernel of `residueHom 𝔪`. -/
+/-- *An element congruent to one modulo {lean}`𝔪` reduces to one*: the congruence subgroup lies in
+the kernel of {lean}`residueHom 𝔪`. -/
 theorem residueHom_eq_one_of_mem_congruenceSubgroup {𝔪 : Modulus K} {x : primeToSubgroup 𝔪}
     (hx : (x : Kˣ) ∈ congruenceSubgroup 𝔪) : residueHom 𝔪 x = 1 := by
   refine Units.ext ?_
@@ -142,10 +147,10 @@ theorem residueHom_eq_one_of_mem_congruenceSubgroup {𝔪 : Modulus K} {x : prim
   exact (residue_eq_one_iff x).mpr fun v hv ↦
     (mem_congruenceSubgroup.mp hx).valuation_sub_one_le hv
 
-/-- **An element congruent to one is a quotient of integers congruent to one, with a nonzero
-totally positive denominator.** If `IsCongrOne 𝔪 x`, then `x = a / b` with `a b : 𝓞 K` both
-congruent to one modulo `𝔪.finitePart` and `b` nonzero and totally positive. In particular `a` is
-nonzero and has the sign of `x` at every real place. -/
+/-- *An element congruent to one is a quotient of integers congruent to one, with a nonzero totally
+positive denominator.* If {lean}`IsCongrOne 𝔪 x`, then $`x = a / b` with $`a b : \mathcal{O} K` both
+congruent to one modulo {lean}`𝔪.finitePart` and $`b` nonzero and totally positive. In particular
+$`a` is nonzero and has the sign of {lean}`x` at every real place. -/
 theorem IsCongrOne.exists_sub_one_mem_and_ne_zero_and_isTotallyPositive_and_algebraMap_eq_mul
     {𝔪 : Modulus K} {x : Kˣ} (hx : IsCongrOne 𝔪 x) :
     ∃ a b : 𝓞 K, a - 1 ∈ 𝔪.finitePart ∧ b - 1 ∈ 𝔪.finitePart ∧ b ≠ 0 ∧
@@ -183,9 +188,9 @@ theorem IsCongrOne.exists_sub_one_mem_and_ne_zero_and_isTotallyPositive_and_alge
 
 /-! ### Surjectivity of the reduction -/
 
-/-- **Every residue unit modulo the finite part is the reduction of a field unit prime to it.**
-This is what makes the residue-unit factor of the ray class number formula the *whole* of
-`(𝓞 K ⧸ 𝔪.finitePart)ˣ` rather than the image of the algebraic integers prime to `𝔪`. -/
+/-- *Every residue unit modulo the finite part is the reduction of a field unit prime to it.*
+This is what makes the residue-unit factor of the ray class number formula the _whole_ of
+{lean}`(𝓞 K ⧸ 𝔪.finitePart)ˣ` rather than the image of the algebraic integers prime to {lean}`𝔪`. -/
 theorem residueHom_surjective (𝔪 : Modulus K) : Function.Surjective (residueHom 𝔪) := by
   intro u
   obtain ⟨z, hz⟩ := 𝔪.finitePart.units_map_sIntegerToQuotient_surjective

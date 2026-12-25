@@ -7,25 +7,31 @@ module
 
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.BaseChange
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of hermitian vector bundles commutes with tensor products
 
-Let `L/K` be an extension of fields and `E`, `F` hermitian vector bundles over `Spec 𝓞 K`. Base
-change to `𝓞 L` commutes with the tensor product: Mathlib's
-`TensorProduct.AlgebraTensorModule.distribBaseChange`,
-`𝓞 L ⊗_{𝓞 K} (E ⊗_{𝓞 K} F) ≅ (𝓞 L ⊗_{𝓞 K} E) ⊗_{𝓞 L} (𝓞 L ⊗_{𝓞 K} F)`,
-`a ⊗ (x ⊗ y) ↦ (a ⊗ x) ⊗ (1 ⊗ y)`, is an isometry from `(E ⊗ F)_{𝓞 L}` to
-`E_{𝓞 L} ⊗ F_{𝓞 L}` (`TauCeti.HermitianMetric.isometryEquivBaseChangeTmul`,
-`TauCeti.HermitianBundle.isometryEquivBaseChangeTmul`): at a complex embedding `τ` of `L` both
-forms are `h_{τ|K} ⊗ h'_{τ|K}` (Bost, Appendice A.2–A.3).
+Let $`L/K` be an extension of fields and $`E`, $`F` hermitian vector bundles over
+$`\operatorname{Spec} \mathcal{O} K`. Base change to $`\mathcal{O} L` commutes with the tensor
+product: Mathlib's {name}`TensorProduct.AlgebraTensorModule.distribBaseChange`,
+$`\mathcal{O} L \otimes_{\mathcal{O} K} (E \otimes_{\mathcal{O} K} F) \cong (\mathcal{O} L \otimes_{\mathcal{O} K} E) \otimes_{\mathcal{O} L} (\mathcal{O} L \otimes_{\mathcal{O} K} F)`,
+$`a \otimes (x \otimes y) \mapsto (a \otimes x) \otimes (1 \otimes y)`, is an isometry from
+$`(E \otimes F)_{\mathcal{O} L}` to $`E_{\mathcal{O} L} \otimes F_{\mathcal{O} L}`
+({forward}`TauCeti.HermitianMetric.isometryEquivBaseChangeTmul`,
+{forward}`TauCeti.HermitianBundle.isometryEquivBaseChangeTmul`): at a complex embedding $`\tau` of
+$`L` both forms are $`h_{\tau|K} \otimes h'_{\tau|K}` (Bost, Appendice A.2–A.3).
 
 ## Main declarations
 
-* `TauCeti.HermitianMetric.isometryEquivBaseChangeTmul`: the isometry
-  `(E ⊗ F)_{𝓞 L} ≅ E_{𝓞 L} ⊗ F_{𝓞 L}` of hermitian metrics, with its values
-  `isometryEquivBaseChangeTmul_tmul` and `isometryEquivBaseChangeTmul_symm_tmul`.
-* `TauCeti.HermitianBundle.isometryEquivBaseChangeTmul`: the same for hermitian vector bundles.
+* {forward}`TauCeti.HermitianMetric.isometryEquivBaseChangeTmul`: the isometry
+  $`(E \otimes F)_{\mathcal{O} L} \cong E_{\mathcal{O} L} \otimes F_{\mathcal{O} L}` of hermitian
+  metrics, with its values {forward}`TauCeti.HermitianMetric.isometryEquivBaseChangeTmul_tmul` and
+  {forward}`TauCeti.HermitianMetric.isometryEquivBaseChangeTmul_symm_tmul`.
+* {forward}`TauCeti.HermitianBundle.isometryEquivBaseChangeTmul`: the same for hermitian vector
+  bundles.
 
 ## References
 
@@ -46,8 +52,9 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 variable {E F : Type*} [AddCommGroup E] [Module (𝓞 K) E] [AddCommGroup F] [Module (𝓞 K) F]
 variable (h : HermitianMetric K E) (h' : HermitianMetric K F)
 
-/-- **Base change commutes with tensor products**: the isometry
-`(E ⊗ F)_{𝓞 L} ≅ E_{𝓞 L} ⊗ F_{𝓞 L}`, `a ⊗ (x ⊗ y) ↦ (a ⊗ x) ⊗ (1 ⊗ y)`. -/
+/-- *Base change commutes with tensor products*: the isometry
+$`(E \otimes F)_{\mathcal{O} L} \cong E_{\mathcal{O} L} \otimes F_{\mathcal{O} L}`,
+$`a \otimes (x \otimes y) \mapsto (a \otimes x) \otimes (1 \otimes y)`. -/
 def isometryEquivBaseChangeTmul :
     IsometryEquiv ((h.tmul h').baseChange (L := L)) (h.baseChange.tmul h'.baseChange) where
   toLinearEquiv := TensorProduct.AlgebraTensorModule.distribBaseChange (𝓞 K) (𝓞 L) E F
@@ -80,7 +87,8 @@ theorem toLinearEquiv_isometryEquivBaseChangeTmul :
       TensorProduct.AlgebraTensorModule.distribBaseChange (𝓞 K) (𝓞 L) E F :=
   (rfl)
 
-/-- The inverse isometry sends `(a ⊗ x) ⊗ (b ⊗ y)` to `(a b) ⊗ (x ⊗ y)`. -/
+/-- The inverse isometry sends $`(a \otimes x) \otimes (b \otimes y)` to
+$`(a b) \otimes (x \otimes y)`. -/
 @[simp]
 theorem isometryEquivBaseChangeTmul_symm_tmul (a b : 𝓞 L) (x : E) (y : F) :
     (h.isometryEquivBaseChangeTmul h').symm ((a ⊗ₜ x) ⊗ₜ (b ⊗ₜ y)) = (a * b) ⊗ₜ (x ⊗ₜ y) := by
@@ -96,8 +104,8 @@ universe u u' v
 
 variable {K : Type u} {L : Type u'} [Field K] [Field L] [Algebra K L]
 
-/-- **Base change commutes with tensor products** of hermitian vector bundles:
-`(E ⊗ F)_{𝓞 L} ≅ E_{𝓞 L} ⊗ F_{𝓞 L}` isometrically. -/
+/-- *Base change commutes with tensor products* of hermitian vector bundles:
+$`(E \otimes F)_{\mathcal{O} L} \cong E_{\mathcal{O} L} \otimes F_{\mathcal{O} L}` isometrically. -/
 def isometryEquivBaseChangeTmul (E F : HermitianBundle.{u, v} K) :
     HermitianMetric.IsometryEquiv ((E.tmul F).baseChange (L := L)).metric
       ((E.baseChange (L := L)).tmul (F.baseChange (L := L))).metric :=
@@ -115,7 +123,8 @@ theorem toLinearEquiv_isometryEquivBaseChangeTmul (E F : HermitianBundle.{u, v} 
       TensorProduct.AlgebraTensorModule.distribBaseChange (𝓞 K) (𝓞 L) E F :=
   (rfl)
 
-/-- The inverse isometry sends `(a ⊗ x) ⊗ (b ⊗ y)` to `(a b) ⊗ (x ⊗ y)`. -/
+/-- The inverse isometry sends $`(a \otimes x) \otimes (b \otimes y)` to
+$`(a b) \otimes (x \otimes y)`. -/
 @[simp]
 theorem isometryEquivBaseChangeTmul_symm_tmul (E F : HermitianBundle.{u, v} K) (a b : 𝓞 L)
     (x : E) (y : F) :

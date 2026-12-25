@@ -11,48 +11,55 @@ public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.NumberTheory.NumberField.Discriminant.OfIntegralBasis
 import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 import Mathlib.RingTheory.Localization.NormTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index and discriminant of a number-field order
 
-An order `O` of a number field `K` is a full-rank sublattice of the maximal order `𝓞 K`, so it has
-a finite index `[𝓞 K : O]`. Its discriminant is the discriminant of any `ℤ`-basis of `O`. The
-two are tied to the field discriminant by the classical formula
+An order $`O` of a number field $`K` is a full-rank sublattice of the maximal order
+$`\mathcal{O} K`, so it has a finite index $`[\mathcal{O} K : O]`. Its discriminant is the
+discriminant of any $`\mathbb{Z}`-basis of $`O`. The two are tied to the field discriminant by the
+classical formula
 
-  `disc O = [𝓞 K : O] ^ 2 * disc K`,
+  $`\operatorname{disc}(O) = [\mathcal{O} K : O]^2 \cdot \operatorname{disc}(K)`,
 
-which follows by expressing a basis of `O` in a basis of `𝓞 K`: the change of basis matrix has
-determinant `± [𝓞 K : O]`. This is the argument of
-`TauCeti.NumberField.IntegralPrimitiveElement.discr_minpoly_eq_index_sq_mul_discr` for a monogenic
-order `ℤ[θ]`, run with an arbitrary `ℤ`-basis of `O` in place of a power basis.
+which follows by expressing a basis of $`O` in a basis of $`\mathcal{O} K`: the change of basis
+matrix has determinant $`\pm [\mathcal{O} K : O]`. This is the argument of
+{name (scope := "TauCeti.NumberTheory.NumberField.Index.Discriminant")}`TauCeti.NumberField.IntegralPrimitiveElement.discr_minpoly_eq_index_sq_mul_discr`
+for a monogenic order $`\mathbb{Z}[\theta]`, run with an arbitrary $`\mathbb{Z}`-basis of $`O` in
+place of a power basis.
 
-The index annihilates `𝓞 K / O`, so it lies in the conductor of `O`. Consequently the conductor
-is a nonzero ideal, and a prime of `𝓞 K` containing the conductor lies above a prime number whose
-square divides `disc O`. In particular an order with squarefree discriminant is maximal.
+The index annihilates $`\mathcal{O} K / O`, so it lies in the conductor of $`O`. Consequently the
+conductor is a nonzero ideal, and a prime of $`\mathcal{O} K` containing the conductor lies above a
+prime number whose square divides $`\operatorname{disc}(O)`. In particular an order with squarefree
+discriminant is maximal.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.index`: the index `[𝓞 K : O]`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.discr`: the discriminant of an order.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.index`: the index $`[\mathcal{O} K : O]`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.discr`: the discriminant of an order.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.discr_eq_index_sq_mul`:
-  `disc O = [𝓞 K : O] ^ 2 * disc K`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.index_dvd_index_of_le`: a larger order has an
-  index dividing that of a smaller one.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.natCast_index_mem_conductor`: the index lies in
-  the conductor.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.conductor_ne_bot`: the conductor is nonzero.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.sq_ringChar_dvd_discr_of_conductor_le`: the
-  residue characteristic of a prime containing the conductor has square dividing `disc O`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.eq_maximal_of_squarefree_discr`: an order with
-  squarefree discriminant is the maximal order.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.discr_eq_index_sq_mul`:
+  $`\operatorname{disc}(O) = [\mathcal{O} K : O]^2 \cdot \operatorname{disc}(K)`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.index_dvd_index_of_le`: a larger order has
+  an index dividing that of a smaller one.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.natCast_index_mem_conductor`: the index lies
+  in the conductor.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.conductor_ne_bot`: the conductor is nonzero.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.sq_ringChar_dvd_discr_of_conductor_le`: the
+  residue characteristic of a prime containing the conductor has square dividing
+  $`\operatorname{disc}(O)`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.eq_maximal_of_squarefree_discr`: an order
+  with squarefree discriminant is the maximal order.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §2 and §12.
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §2 and §12.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
 -/
 
 public section
@@ -67,26 +74,26 @@ namespace NumberFieldOrder
 
 variable {K : Type*} [Field K] [NumberField K] (O : NumberFieldOrder K)
 
-/-- The index `[𝓞 K : O]` of an order in the maximal order. -/
+/-- The index $`[\mathcal{O} K : O]` of an order in the maximal order. -/
 def index : ℕ :=
   (Subalgebra.toSubmodule O.toRingOfIntegers).cardQuot
 
-/-- The index of an order is the cardinality of the additive quotient `𝓞 K / O`. -/
+/-- The index of an order is the cardinality of the additive quotient $`\mathcal{O} K / O`. -/
 theorem index_def : O.index = Nat.card (𝓞 K ⧸ Subalgebra.toSubmodule O.toRingOfIntegers) :=
   Submodule.cardQuot_apply _
 
-/-- The index of an order is the index of `O` as an additive subgroup of `𝓞 K`. This
-unfolds `Submodule.cardQuot`, through which `NumberFieldOrder.index` is defined. -/
+/-- The index of an order is the index of {lean}`O` as an additive subgroup of {lean}`𝓞 K`. This
+unfolds {name}`Submodule.cardQuot`, through which {name}`NumberFieldOrder.index` is defined. -/
 theorem index_eq_addSubgroup_index :
     O.index = (Subalgebra.toSubmodule O.toRingOfIntegers).toAddSubgroup.index := by
   rw [index, Submodule.cardQuot]
 
-/-- The discriminant of an order: the discriminant of a `ℤ`-basis of it. By
-`NumberFieldOrder.discr_eq_discr` it does not depend on the basis. -/
+/-- The discriminant of an order: the discriminant of a $`\mathbb{Z}`-basis of it. By
+{forward}`NumberFieldOrder.discr_eq_discr` it does not depend on the basis. -/
 def discr : ℤ :=
   Algebra.discr ℤ (Module.Free.chooseBasis ℤ O.toSubalgebra)
 
-/-- Any `ℤ`-basis of an order computes its discriminant. -/
+/-- Any $`\mathbb{Z}`-basis of an order computes its discriminant. -/
 theorem discr_eq_discr {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι ℤ O.toSubalgebra) : Algebra.discr ℤ b = O.discr := by
   classical
@@ -101,7 +108,7 @@ theorem discr_ne_zero : O.discr ≠ 0 := by
     ← Algebra.discr_localizationLocalization ℤ ℤ⁰ K]
   exact Algebra.discr_not_zero_of_basis ℚ _
 
-/-- An order is `ℤ`-linearly equivalent to its copy inside the maximal order. -/
+/-- An order is $`\mathbb{Z}`-linearly equivalent to its copy inside the maximal order. -/
 private def equivToRingOfIntegers :
     O.toSubalgebra ≃ₗ[ℤ] Subalgebra.toSubmodule O.toRingOfIntegers where
   toFun x := ⟨⟨x, O.le_ringOfIntegers x.property⟩, O.mem_toRingOfIntegers.mpr x.property⟩
@@ -111,7 +118,7 @@ private def equivToRingOfIntegers :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- **The index formula for discriminants.** The discriminant of an order is the square of its
+/-- *The index formula for discriminants.* The discriminant of an order is the square of its
 index in the maximal order times the discriminant of the number field. -/
 theorem discr_eq_index_sq_mul : O.discr = O.index ^ 2 * NumberField.discr K := by
   classical
@@ -152,13 +159,14 @@ theorem index_ne_zero : O.index ≠ 0 := by
 instance : NeZero O.index :=
   ⟨O.index_ne_zero⟩
 
-/-- A larger order has smaller index: if `O ⊆ O'`, then `[𝓞 K : O']` divides `[𝓞 K : O]`. -/
+/-- A larger order has smaller index: if $`O \subseteq O'`, then $`[\mathcal{O} K : O']` divides
+$`[\mathcal{O} K : O]`. -/
 theorem index_dvd_index_of_le {O O' : NumberFieldOrder K} (h : O.toSubalgebra ≤ O'.toSubalgebra) :
     O'.index ∣ O.index := by
   rw [index_eq_addSubgroup_index, index_eq_addSubgroup_index]
   exact AddSubgroup.index_dvd_of_le fun _ hx ↦ toRingOfIntegers_le_toRingOfIntegers_iff.mpr h hx
 
-/-- The index annihilates `𝓞 K / O`, so it lies in the conductor of `O`. -/
+/-- The index annihilates $`\mathcal{O} K / O`, so it lies in the conductor of {lean}`O`. -/
 theorem natCast_index_mem_conductor : (O.index : 𝓞 K) ∈ O.conductor := by
   rw [mem_conductor_iff]
   intro y
@@ -172,7 +180,7 @@ theorem conductor_ne_bot : O.conductor ≠ ⊥ := by
   rw [h, Ideal.mem_bot, Nat.cast_eq_zero] at hmem
   exact O.index_ne_zero hmem
 
-/-- The residue characteristic of an ideal of `𝓞 K` containing the conductor divides the
+/-- The residue characteristic of an ideal of {lean}`𝓞 K` containing the conductor divides the
 index. -/
 theorem ringChar_dvd_index_of_conductor_le {P : Ideal (𝓞 K)} (h : O.conductor ≤ P) :
     ringChar (𝓞 K ⧸ P) ∣ O.index :=
@@ -180,7 +188,7 @@ theorem ringChar_dvd_index_of_conductor_le {P : Ideal (𝓞 K)} (h : O.conductor
     rw [← map_natCast (Ideal.Quotient.mk P), Ideal.Quotient.eq_zero_iff_mem]
     exact h O.natCast_index_mem_conductor
 
-/-- The square of the residue characteristic of an ideal of `𝓞 K` containing the conductor
+/-- The square of the residue characteristic of an ideal of {lean}`𝓞 K` containing the conductor
 divides the discriminant of the order. -/
 theorem sq_ringChar_dvd_discr_of_conductor_le {P : Ideal (𝓞 K)} (h : O.conductor ≤ P) :
     (ringChar (𝓞 K ⧸ P) : ℤ) ^ 2 ∣ O.discr :=

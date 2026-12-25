@@ -7,16 +7,20 @@ module
 
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 
+set_option doc.verso true
+
 /-!
 # Norms of complex conjugates over a subfield
 
-An automorphism of `ℂ` can be replaced by a base-field-linear automorphism without changing
-any of the resulting complex norms if and only if it preserves the infinite place on the base.
-In particular, bounds on the norms of all conjugates over an imaginary quadratic field are
-also bounds for the norms of all conjugates under arbitrary field automorphisms of `ℂ`.
+An automorphism of $`\mathbb{C}` can be replaced by a base-field-linear automorphism without
+changing any of the resulting complex norms if and only if it preserves the infinite place on the
+base. In particular, bounds on the norms of all conjugates over an imaginary quadratic field are
+also bounds for the norms of all conjugates under arbitrary field automorphisms of $`\mathbb{C}`.
 
-The imaginary quadratic case is `New.Parameters.exists_algEquiv_norm_eq` in
-`grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean` of lsernau/grh-lean (revision `72fead1`).
+The imaginary quadratic case is the source's lemma on the existence of a norm-preserving algebra
+equivalence in
+[grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
@@ -25,9 +29,9 @@ open NumberField
 
 namespace RingEquiv
 
-/-- An automorphism of `ℂ` has the same norms on all elements as a `K`-algebra automorphism
-exactly when its restriction and the structural embedding of `K` induce the same infinite
-place. The replacement can be the original automorphism or its composite with complex
+/-- An automorphism of $`\mathbb{C}` has the same norms on all elements as a {lean}`K`-algebra
+automorphism exactly when its restriction and the structural embedding of {lean}`K` induce the same
+infinite place. The replacement can be the original automorphism or its composite with complex
 conjugation. -/
 theorem exists_algEquiv_complex_norm_eq_iff {K : Type*} [Field K] [Algebra K ℂ]
     (σ : ℂ ≃+* ℂ) : (∃ τ : ℂ ≃ₐ[K] ℂ, ∀ z, ‖τ z‖ = ‖σ z‖) ↔

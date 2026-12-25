@@ -7,39 +7,42 @@ module
 
 public import Mathlib.NumberTheory.JacobiSum.Basic
 public import TauCeti.NumberTheory.NumberField.PowerResidueSymbol.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi sums of power residue symbols
 
-Let `K` be a number field whose ring of integers contains a primitive `n`-th root of unity, let
-`P` be a maximal ideal of `𝓞 K` whose absolute norm `q = N P` is prime to `n`, and let
-`χ = (· / P)_n` be the `n`-th power residue symbol at `P`, a character of order `n` of the
-residue field `𝓞 K ⧸ P` with values in `𝓞 K`. This file records two properties of the Jacobi
-sums of powers of `χ`, which are elements of `𝓞 K`.
+Let $`K` be a number field whose ring of integers contains a primitive $`n`-th root of unity, let
+$`P` be a maximal ideal of $`\mathcal{O} K` whose absolute norm $`q = N P` is prime to $`n`, and let
+$`\chi = (\cdot / P)_n` be the $`n`-th power residue symbol at $`P`, a character of order $`n` of
+the residue field $`\mathcal{O} K / P` with values in $`\mathcal{O} K`. This file records two
+properties of the Jacobi sums of powers of $`\chi`, which are elements of $`\mathcal{O} K`.
 
-* Modulo `P`, `χ(x) ≡ x ^ k` with `k = (q - 1) / n`, so `J(χ ^ a, χ ^ b)` is congruent to
-  `∑ x, x ^ (a k) (1 - x) ^ (b k)`. When `a, b ≥ 1` and `a + b < n` this is a combination of
-  power sums `∑ x, x ^ j` with `0 < j < q - 1`, all of which vanish over the residue field.
-  Hence `J(χ ^ a, χ ^ b) ∈ P`.
-* For `n ≥ 3`, the characters `χ` and `χ ^ 2` are nontrivial, and Mathlib's
-  `jacobiSum_mul_jacobiSum_inv` gives `J(χ, χ) J(χ⁻¹, χ⁻¹) = q`.
+* Modulo $`P`, $`\chi(x) \equiv x^k` with $`k = (q - 1) / n`, so $`J(\chi^a, \chi^b)` is congruent
+  to $`\sum_x x^{a k} (1 - x)^{b k}`. When $`a, b \ge 1` and $`a + b < n` this is a combination of
+  power sums $`\sum_x x^j` with $`0 < j < q - 1`, all of which vanish over the residue field. Hence
+  $`J(\chi^a, \chi^b) \in P`.
+* For $`n \ge 3`, the characters $`\chi` and $`\chi^2` are nontrivial, and Mathlib's
+  {name}`jacobiSum_mul_jacobiSum_inv` gives $`J(\chi, \chi) J(\chi^{-1}, \chi^{-1}) = q`.
 
-For `n = 3` and `K = ℚ(ζ₃)` these are the two facts identifying `J(χ, χ)` with the primary
-generator of `P`, the input to the proof of cubic reciprocity.
+For $`n = 3` and $`K = \mathbb{Q}(\zeta_3)` these are the two facts identifying $`J(\chi, \chi)`
+with the primary generator of $`P`, the input to the proof of cubic reciprocity.
 
 ## Main results
 
-* `Ideal.jacobiSum_powerResidueSymbol_pow_mem`: `J(χ ^ a, χ ^ b) ∈ P` for `a, b ≠ 0` with
-  `a + b < n`.
-* `Ideal.jacobiSum_powerResidueSymbol_mul_jacobiSum_inv`: `J(χ, χ) J(χ⁻¹, χ⁻¹) = N P` for
-  `n ≥ 3`.
+* {forward}`Ideal.jacobiSum_powerResidueSymbol_pow_mem`: $`J(\chi^a, \chi^b) \in P` for
+  $`a, b \ne 0` with $`a + b < n`.
+* {forward}`Ideal.jacobiSum_powerResidueSymbol_mul_jacobiSum_inv`:
+  $`J(\chi, \chi) J(\chi^{-1}, \chi^{-1}) = N P` for $`n \ge 3`.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 8, §3,
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 8, §3,
   and Chapter 9, §4.
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §3, proof of Lemma 3.2.
-* N. Xu, *Reciprocity Laws*, proof of Proposition 4.8.
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §3, proof of Lemma 3.2.
+* N. Xu, _Reciprocity Laws_, proof of Proposition 4.8.
 -/
 
 public section
@@ -51,9 +54,9 @@ namespace Ideal
 variable {K : Type*} [Field K] [NumberField K] {P : Ideal (𝓞 K)} [P.IsMaximal]
   [Fintype (𝓞 K ⧸ P)] {n : ℕ} [NeZero n] [HasEnoughRootsOfUnity (𝓞 K) n]
 
-/-- **Jacobi sums of power residue symbols lie in the prime.** If `N P` is prime to `n` and
-`χ = (· / P)_n`, then `J(χ ^ a, χ ^ b) ≡ 0 (mod P)` whenever `a` and `b` are positive with
-`a + b < n`. -/
+/-- *Jacobi sums of power residue symbols lie in the prime.* If $`N P` is prime to {lean}`n` and
+$`\chi = (\cdot / P)_n`, then $`J(\chi^a, \chi^b) \equiv 0 (\operatorname{mod}(P))` whenever
+{lean}`a` and {lean}`b` are positive with $`a + b < n`. -/
 theorem jacobiSum_powerResidueSymbol_pow_mem (hP : (absNorm P).Coprime n) {a b : ℕ}
     (ha : a ≠ 0) (hb : b ≠ 0) (hab : a + b < n) :
     jacobiSum (powerResidueSymbol P n ^ a) (powerResidueSymbol P n ^ b) ∈ P := by
@@ -85,8 +88,8 @@ theorem jacobiSum_powerResidueSymbol_pow_mem (hP : (absNorm P).Coprime n) {a b :
         ring
     _ = 0 := by rw [FiniteField.sum_pow_lt_card_sub_one _ _ hlt, mul_zero]
 
-/-- **The product of conjugate Jacobi sums is the norm.** If `n ≥ 3`, `N P` is prime to `n` and
-`χ = (· / P)_n`, then `J(χ, χ) J(χ⁻¹, χ⁻¹) = N P` in `𝓞 K`. -/
+/-- *The product of conjugate Jacobi sums is the norm.* If $`n \ge 3`, $`N P` is prime to {lean}`n`
+and $`\chi = (\cdot / P)_n`, then $`J(\chi, \chi) J(\chi^{-1}, \chi^{-1}) = N P` in {lean}`𝓞 K`. -/
 theorem jacobiSum_powerResidueSymbol_mul_jacobiSum_inv (hP : (absNorm P).Coprime n)
     (hn : 3 ≤ n) :
     jacobiSum (powerResidueSymbol P n) (powerResidueSymbol P n) *

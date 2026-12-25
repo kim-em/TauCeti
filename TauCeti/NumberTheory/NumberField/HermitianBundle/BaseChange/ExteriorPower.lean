@@ -9,19 +9,22 @@ public import TauCeti.NumberTheory.NumberField.HermitianBundle.BaseChange
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.ExteriorPower
 
 import TauCeti.LinearAlgebra.ExteriorPower.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of hermitian exterior powers and determinants
 
-`TauCeti.HermitianMetric.isometryEquivBaseChangeExteriorPower` lifts the algebraic
-exterior-power comparison `exteriorPower.baseChangeEquiv` to an isometry, using
+{forward}`TauCeti.HermitianMetric.isometryEquivBaseChangeExteriorPower` lifts the algebraic
+exterior-power comparison {name}`exteriorPower.baseChangeEquiv` to an isometry, using
 the Gram-determinant formula on decomposable vectors. It is natural in isometries.
-`TauCeti.HermitianBundle.isometryEquivBaseChangeDet` specializes the comparison to
+{forward}`TauCeti.HermitianBundle.isometryEquivBaseChangeDet` specializes the comparison to
 determinants, using preservation of rank by base change.
 
 ## References
 
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795, Appendice A.2.
 -/
 
@@ -57,14 +60,14 @@ private theorem baseChange_exteriorPower_form_tmul (n : ℕ) (τ : L →+* ℂ)
     exteriorPower_form_tmul_ιMulti, baseChange_form_tmul_tmul, map_one, one_mul]
 
 /-- The canonical scalar-extension comparison is an isometry from the base change of the
-`n`-th exterior power metric to the exterior power of the base-changed metric
+{lean}`n`-th exterior power metric to the exterior power of the base-changed metric
 (Bost, Appendice A.2). -/
 def isometryEquivBaseChangeExteriorPower (n : ℕ) :
     IsometryEquiv ((h.exteriorPower n).baseChange (L := L)) (h.baseChange.exteriorPower n) where
   toLinearEquiv := exteriorPower.baseChangeEquiv (𝓞 K) E (𝓞 L) n
   form_tmul := h.baseChange_exteriorPower_form_tmul n
 
-/-- The underlying map is `exteriorPower.baseChangeEquiv`, from the
+/-- The underlying map is {name}`exteriorPower.baseChangeEquiv`, from the
 base change of the exterior power to the exterior power of the base change. -/
 @[simp]
 theorem toLinearEquiv_isometryEquivBaseChangeExteriorPower (n : ℕ) :
@@ -98,7 +101,7 @@ namespace IsometryEquiv
 variable {h} {h' : HermitianMetric K F}
 
 /-- The exterior-power base-change comparison commutes with the maps induced by an isometry
-`e`, for any fixed exterior degree `n`. -/
+{lean}`e`, for any fixed exterior degree {lean}`n`. -/
 theorem baseChange_exteriorPower_trans_isometryEquivBaseChangeExteriorPower
     (e : IsometryEquiv h h') (n : ℕ) :
     ((e.exteriorPower n).baseChange (L := L)).trans (h'.isometryEquivBaseChangeExteriorPower n) =
@@ -138,7 +141,7 @@ def isometryEquivBaseChangeDet {L : Type*} [Field L] [Algebra K L] (Ē : Hermiti
       (rank_baseChange (L := L) Ē).symm)
 
 /-- The determinant comparison is the inverse exterior-power base-change equivalence followed
-by the linear cast from `Ē.rank` to the rank of the base-changed bundle. -/
+by the linear cast from {lean}`Ē.rank` to the rank of the base-changed bundle. -/
 @[simp]
 theorem toLinearEquiv_isometryEquivBaseChangeDet {L : Type*} [Field L] [Algebra K L]
     (Ē : HermitianBundle.{u, v} K) :
@@ -155,8 +158,8 @@ theorem toLinearEquiv_isometryEquivBaseChangeDet {L : Type*} [Field L] [Algebra 
     HermitianMetric.toLinearEquiv_isometryEquivExteriorPowerOfEq]
 
 /-- The determinant comparison sends a scalar tensored with a decomposable vector to that scalar
-times the wedge of the base-changed factors. The factors are reindexed by `Fin.cast` along
-`rank_baseChange` to the rank of the base-changed bundle. -/
+times the wedge of the base-changed factors. The factors are reindexed by {name}`Fin.cast` along
+{name}`rank_baseChange` to the rank of the base-changed bundle. -/
 @[simp]
 theorem isometryEquivBaseChangeDet_tmul_ιMulti {L : Type*} [Field L] [Algebra K L]
     (Ē : HermitianBundle.{u, v} K) (a : 𝓞 L) (x : Fin Ē.rank → Ē) :
@@ -173,7 +176,7 @@ theorem isometryEquivBaseChangeDet_tmul_ιMulti {L : Type*} [Field L] [Algebra K
     (fun i ↦ (1 : 𝓞 L) ⊗ₜ x i))
 
 /-- The inverse determinant comparison collects the scalars of a wedge of pure tensors
-and transports its factors along `rank_baseChange`. -/
+and transports its factors along {name}`rank_baseChange`. -/
 @[simp]
 theorem isometryEquivBaseChangeDet_symm_ιMulti_tmul {L : Type*} [Field L] [Algebra K L]
     (Ē : HermitianBundle.{u, v} K)

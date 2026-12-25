@@ -13,21 +13,26 @@ import TauCeti.NumberTheory.NumberField.Global.Counting.RayFundamentalDomain.Mai
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Count.Reindex
 import TauCeti.RingTheory.Ideal.CoprimeCoset
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The asymptotic count of the integral ideals of a ray class
 
-Let `𝔪` be a modulus of a number field `K` of degree `n`.  This file proves that the number of
-nonzero integral ideals prime to `𝔪` in a fixed ray class with absolute norm at most `x` is
-`rayClassIdealMainTerm 𝔪 * x + O(x ^ (1 - 1 / n))`, with the same main term and the same power
-saving for every class.
+Let $`\mathfrak{m}` be a modulus of a number field $`K` of degree $`n`. This file proves that the
+number of nonzero integral ideals prime to $`\mathfrak{m}` in a fixed ray class with absolute norm
+at most $`x` is $`\operatorname{rayClassIdealMainTerm}(\mathfrak{m}) \cdot x + O(x^{1 - 1 / n})`,
+with the same main term and the same power saving for every class.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.isBigO_rayClassIdealCountingFunction_sub`: the ray class ideal
-  counting function of a class is `rayClassIdealMainTerm 𝔪 * x + O(x ^ (1 - 1 / [K : ℚ]))`.
-* `TauCeti.GlobalNumberFields.rayClassIdealCount`: the ray class ideal counting function is
-  `rayClassIdealMainTerm 𝔪 * x + O(x ^ (1 - δ))` for some `δ > 0` uniform in the class.
+* {forward}`TauCeti.GlobalNumberFields.isBigO_rayClassIdealCountingFunction_sub`: the ray class
+  ideal counting function of a class is
+  $`\operatorname{rayClassIdealMainTerm}(\mathfrak{m}) \cdot x + O(x^{1 - 1 / [K : \mathbb{Q}]})`.
+* {forward}`TauCeti.GlobalNumberFields.rayClassIdealCount`: the ray class ideal counting function is
+  $`\operatorname{rayClassIdealMainTerm}(\mathfrak{m}) \cdot x + O(x^{1 - \delta})` for some
+  $`\delta > 0` uniform in the class.
 -/
 
 public section
@@ -90,9 +95,9 @@ private theorem exists_abs_rayClassIdealCountingFunction_sub_le (𝔪 : Modulus 
   · ring_nf
   · ring
 
-/-- **The ray class ideal count of a single class, with an explicit power saving.**  The number
-of nonzero integral ideals prime to `𝔪` in the ray class `c` with norm at most `x` is
-`rayClassIdealMainTerm 𝔪 * x + O(x ^ (1 - 1 / [K : ℚ]))`. -/
+/-- *The ray class ideal count of a single class, with an explicit power saving.*  The number
+of nonzero integral ideals prime to {lean}`𝔪` in the ray class {lean}`c` with norm at most $`x` is
+$`\operatorname{rayClassIdealMainTerm}(\mathfrak{m}) \cdot x + O(x^{1 - 1 / [K : \mathbb{Q}]})`. -/
 theorem isBigO_rayClassIdealCountingFunction_sub (𝔪 : Modulus K) (c : RayClassGroup 𝔪) :
     (fun x : ℝ => (rayClassIdealCountingFunction 𝔪 c x : ℝ) - rayClassIdealMainTerm 𝔪 * x) =O[atTop]
       fun x : ℝ => x ^ (1 - (finrank ℚ K : ℝ)⁻¹) := by
@@ -105,10 +110,12 @@ theorem isBigO_rayClassIdealCountingFunction_sub (𝔪 : Modulus K) (c : RayClas
   rw [Real.norm_eq_abs, Real.norm_of_nonneg (Real.rpow_nonneg (zero_le_one.trans hx) _)]
   exact hC x hx
 
-/-- **The ray class ideal count.**  For every modulus `𝔪` there is a power saving `δ > 0` such
-that, in each ray class `c` of `𝔪`, the number of nonzero integral ideals prime to `𝔪` of norm at
-most `x` is `rayClassIdealMainTerm 𝔪 * x + O(x ^ (1 - δ))`.  One can take `δ = 1 / [K : ℚ]`;
-for that explicit exponent, use `isBigO_rayClassIdealCountingFunction_sub` instead. -/
+/-- *The ray class ideal count.* For every modulus {lean}`𝔪` there is a power saving $`\delta > 0`
+such that, in each ray class $`c` of {lean}`𝔪`, the number of nonzero integral ideals prime to
+{lean}`𝔪` of norm at most $`x` is
+$`\operatorname{rayClassIdealMainTerm}(\mathfrak{m}) \cdot x + O(x^{1 - \delta})`. One can take
+$`\delta = 1 / [K : \mathbb{Q}]`; for that explicit exponent, use
+{name}`isBigO_rayClassIdealCountingFunction_sub` instead. -/
 theorem rayClassIdealCount (𝔪 : Modulus K) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ c : RayClassGroup 𝔪,
       (fun x : ℝ =>
@@ -117,8 +124,8 @@ theorem rayClassIdealCount (𝔪 : Modulus K) :
   ⟨(finrank ℚ K : ℝ)⁻¹, by simp [finrank_pos], isBigO_rayClassIdealCountingFunction_sub 𝔪⟩
 
 open scoped Topology in
-/-- **In every ray class the count divided by `x` tends to the main term.**  The power saving of
-`rayClassIdealCount` is negligible against `x`. -/
+/-- *In every ray class the count divided by $`x` tends to the main term.*  The power saving of
+{name}`rayClassIdealCount` is negligible against $`x`. -/
 theorem tendsto_rayClassIdealCountingFunction_div (𝔪 : Modulus K) (c : RayClassGroup 𝔪) :
     Tendsto (fun x : ℝ => (rayClassIdealCountingFunction 𝔪 c x : ℝ) / x) atTop
       (𝓝 (rayClassIdealMainTerm 𝔪)) := by

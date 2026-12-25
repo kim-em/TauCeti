@@ -7,21 +7,24 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Sum
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Count.Asymptotic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation in the partial sums of a nontrivial ray class character
 
-Let `𝔪` be a modulus of a number field `K` and `χ` a nontrivial ray class character of `𝔪`.
-This file shows that the sum of `χ` over the nonzero integral ideals prime to `𝔪` of norm at
-most `x` is `O(x ^ (1 - 1 / [K : ℚ]))`, in explicit form and in the form `O(x ^ (1 - δ))` for
-some `δ > 0`.
+Let $`\mathfrak{m}` be a modulus of a number field $`K` and $`\chi` a nontrivial ray class character
+of $`\mathfrak{m}`. This file shows that the sum of $`\chi` over the nonzero integral ideals prime
+to $`\mathfrak{m}` of norm at most $`x` is $`O(x^{1 - 1 / [K : \mathbb{Q}]})`, in explicit form and
+in the form $`O(x^{1 - \delta})` for some $`\delta > 0`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.isBigO_rayClassCharacterPartialSum`: the partial sums of a
-  nontrivial ray class character are `O(x ^ (1 - 1 / [K : ℚ]))`.
-* `TauCeti.GlobalNumberFields.rayClassCharacter_partialSums`: the partial sums of a nontrivial
-  ray class character are `O(x ^ (1 - δ))` for some `δ > 0`.
+* {forward}`TauCeti.GlobalNumberFields.isBigO_rayClassCharacterPartialSum`: the partial sums of a
+  nontrivial ray class character are $`O(x^{1 - 1 / [K : \mathbb{Q}]})`.
+* {forward}`TauCeti.GlobalNumberFields.rayClassCharacter_partialSums`: the partial sums of a
+  nontrivial ray class character are $`O(x^{1 - \delta})` for some $`\delta > 0`.
 -/
 
 public section
@@ -32,9 +35,9 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Cancellation of a nontrivial ray class character, with an explicit power saving.**  The
-partial sums of a nontrivial ray class character over the integral ideals of norm at most `x` are
-`O(x ^ (1 - 1 / [K : ℚ]))`. -/
+/-- *Cancellation of a nontrivial ray class character, with an explicit power saving.*  The
+partial sums of a nontrivial ray class character over the integral ideals of norm at most $`x` are
+$`O(x^{1 - 1 / [K : \mathbb{Q}]})`. -/
 theorem isBigO_rayClassCharacterPartialSum (𝔪 : Modulus K) (χ : RayClassCharacter 𝔪) (hχ : χ ≠ 1) :
     (fun x : ℝ => rayClassCharacterPartialSum 𝔪 χ x) =O[atTop]
       (fun x : ℝ => x ^ (1 - (Module.finrank ℚ K : ℝ)⁻¹)) := by
@@ -55,11 +58,11 @@ theorem isBigO_rayClassCharacterPartialSum (𝔪 : Modulus K) (χ : RayClassChar
   exact IsBigO.fun_sum fun c _ ↦ (Complex.isBigO_ofReal_left.mpr
     (isBigO_rayClassIdealCountingFunction_sub 𝔪 c)).const_mul_left _
 
-/-- **Cancellation of a nontrivial ray class character.**  The partial sums of a nontrivial ray
-class character over the integral ideals of norm at most `x` are `O(x ^ (1 - δ))` for some
-`δ > 0`, with the comparison function coerced to `ℂ`.  For the explicit saving
-`δ = 1 / [K : ℚ]` against a real comparison function, use
-`isBigO_rayClassCharacterPartialSum`. -/
+/-- *Cancellation of a nontrivial ray class character.*  The partial sums of a nontrivial ray
+class character over the integral ideals of norm at most $`x` are $`O(x^{1 - \delta})` for some
+$`\delta > 0`, with the comparison function coerced to $`\mathbb{C}`.  For the explicit saving
+$`\delta = 1 / [K : \mathbb{Q}]` against a real comparison function, use
+{name}`isBigO_rayClassCharacterPartialSum`. -/
 theorem rayClassCharacter_partialSums (𝔪 : Modulus K) (χ : RayClassCharacter 𝔪) (hχ : χ ≠ 1) :
     ∃ δ : ℝ, 0 < δ ∧
       (fun x : ℝ => rayClassCharacterPartialSum 𝔪 χ x) =O[atTop]

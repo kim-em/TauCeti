@@ -8,39 +8,49 @@ module
 public import TauCeti.NumberTheory.NumberField.PlacesOver.Basic
 public import TauCeti.NumberTheory.Height.FundamentalInequality
 import TauCeti.NumberTheory.Height.NumberField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Height bounds above places, and Liouville's inequality
 
-Absolute values of a number field extension `F / K` lying over distinct places of `K` give local
-factors whose product is bounded by the relative height `mulHeight₁` in `F`:
+Absolute values of a number field extension $`F / K` lying over distinct places of $`K` give local
+factors whose product is bounded by the relative height {name}`Height.mulHeight₁` in $`F`:
 
-* Above distinct infinite places `v ∈ Sinf`, the chosen absolute values are distinct infinite
-  places `W v` of `F` (`NumberField.exists_injective_infinitePlace_eq_of_liesOver`), with
-  `v.mult ≤ (W v).mult` (`NumberField.InfinitePlace.mult_comap_le`), so raising `max (w x) 1 ≥ 1`
-  to `v.mult` does not exceed the `F`-normalized factor `max (W v x) 1 ^ (W v).mult`.
-* Above distinct finite places `v ∈ Sfin`, the chosen absolute values are roots `V v ^ t v` of
-  distinct finite places of `F` with `0 < t v ≤ 1`, which again shrinks `max (w x) 1` toward `1`.
+* Above distinct infinite places $`v \in \mathit{Sinf}`, the chosen absolute values are distinct
+  infinite places $`W(v)` of $`F`
+  ({name}`NumberField.exists_injective_infinitePlace_eq_of_liesOver`), with
+  {name}`NumberField.InfinitePlace.mult` of $`v` at most that of $`W(v)`
+  ({name}`NumberField.InfinitePlace.mult_comap_le`), so raising $`\max(w(x), 1) \ge 1` to
+  $`\operatorname{mult}(v)` does not exceed the $`F`-normalized factor
+  $`\max(W(v)(x), 1)^{\operatorname{mult}(W(v))}`.
+* Above distinct finite places $`v \in \mathit{Sfin}`, the chosen absolute values are roots
+  $`V v^t v` of distinct finite places of $`F` with $`0 < t v \le 1`, which again shrinks
+  $`\max(w(x), 1)` toward $`1`.
 
-Multiplying both halves bounds the combined `(Sinf, Sfin)` truncated product by `mulHeight₁ x`
-(`NumberField.prod_max_apply_one_pow_mult_mul_prod_le_mulHeight₁_of_liesOver`), and for `x ≠ 0`
-inversion bounds the lower truncated product below by `(mulHeight₁ x)⁻¹`
-(`NumberField.inv_mulHeight₁_le_prod_min_one_apply_pow_mult_mul_prod_of_liesOver`). Specializing
-gives the archimedean-only, nonarchimedean-only, and single-place bounds (including the uniform
-single-place bounds `NumberField.max_apply_one_le_mulHeight₁_of_liesOver` and
-`NumberField.inv_mulHeight₁_le_min_one_apply_of_liesOver` for
-`IsInfinitePlace v ∨ IsFinitePlace v`).
+Multiplying both halves bounds the combined $`(\mathit{Sinf}, \mathit{Sfin})` truncated product by
+{name}`Height.mulHeight₁` of $`x`
+({forward}`NumberField.prod_max_apply_one_pow_mult_mul_prod_le_mulHeight₁_of_liesOver`), and for
+$`x \ne 0` inversion bounds the lower truncated product below by the inverse of
+{name}`Height.mulHeight₁` of $`x`
+({forward}`NumberField.inv_mulHeight₁_le_prod_min_one_apply_pow_mult_mul_prod_of_liesOver`).
+Specializing gives the archimedean-only, nonarchimedean-only, and single-place bounds (including the
+uniform single-place bounds {forward}`NumberField.max_apply_one_le_mulHeight₁_of_liesOver` and
+{forward}`NumberField.inv_mulHeight₁_le_min_one_apply_of_liesOver` for
+$`\operatorname{IsInfinitePlace}(v) \lor \operatorname{IsFinitePlace}(v)`).
 
-**Liouville's inequality over a number field** (`NumberField.inv_le_prod_min_one_sub`) is the
-lower bound at `x = β - α` for `α ∈ F` and `β ∈ K`, with the height of `β - α` bounded by
-`2 ^ [F : ℚ] H(α) H(β) ^ [F : K]`, the height of `β` over `F` being its height over `K` raised
-to `[F : K]`. It is the local step of the proofs of Roth's theorem and of the Subspace Theorem: a
-point of `K` cannot approximate an algebraic number `α ≠ β` better, over finitely many places,
-than a power of its height allows.
+*Liouville's inequality over a number field* ({forward}`NumberField.inv_le_prod_min_one_sub`) is the
+lower bound at $`x = \beta - \alpha` for $`\alpha \in F` and $`\beta \in K`, with the height of
+$`\beta - \alpha` bounded by $`2^{[F : \mathbb{Q}]} H(\alpha) H(\beta)^{[F : K]}`, the height of
+$`\beta` over $`F` being its height over $`K` raised to $`[F : K]`. It is the local step of the
+proofs of Roth's theorem and of the Subspace Theorem: a point of $`K` cannot approximate an
+algebraic number $`\alpha \ne \beta` better, over finitely many places, than a power of its height
+allows.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry* (2006), §§1.3 and 1.5, and
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_ (2006), §§1.3 and 1.5, and
   Theorem 1.5.21 (Liouville's inequality).
 -/
 
@@ -74,8 +84,9 @@ section Infinite
 
 variable {K F : Type*} [Field K] [Field F] [NumberField F] [Algebra K F]
 
-/-- The product of the `v.mult`-weighted upper truncated local factors at absolute values lying
-over distinct infinite places of `K` is at most the relative height in `F`. -/
+/-- The product of the $`\operatorname{mult}(v)`-weighted upper truncated local factors at absolute
+values lying over distinct infinite places of {lean}`K` is at most the relative height in {lean}`F`.
+-/
 theorem prod_max_apply_one_pow_mult_le_mulHeight₁_of_liesOver
     (S : Finset (InfinitePlace K)) (w : InfinitePlace K → AbsoluteValue F ℝ)
     (hw : ∀ v ∈ S, (w v).LiesOver v.val) (x : F) :
@@ -83,8 +94,9 @@ theorem prod_max_apply_one_pow_mult_le_mulHeight₁_of_liesOver
   obtain ⟨T, hT⟩ := exists_finset_prod_max_apply_one_pow_mult_le S w hw x
   exact hT.trans (by simpa using prod_max_apply_one_le_mulHeight₁ T (∅ : Finset (FinitePlace F)) x)
 
-/-- The product of the `v.mult`-weighted lower truncated local factors at absolute values lying
-over distinct infinite places of `K` is at least the reciprocal relative height of `x ≠ 0`. -/
+/-- The product of the $`\operatorname{mult}(v)`-weighted lower truncated local factors at absolute
+values lying over distinct infinite places of {lean}`K` is at least the reciprocal relative height
+of $`x \ne 0`. -/
 theorem inv_mulHeight₁_le_prod_min_one_apply_pow_mult_of_liesOver
     (S : Finset (InfinitePlace K)) (w : InfinitePlace K → AbsoluteValue F ℝ)
     (hw : ∀ v ∈ S, (w v).LiesOver v.val) {x : F} (hx : x ≠ 0) :
@@ -96,8 +108,8 @@ theorem inv_mulHeight₁_le_prod_min_one_apply_pow_mult_of_liesOver
   exact (inv_le_comm₀ (Finset.prod_pos fun v _ ↦ pow_pos (lt_min zero_lt_one ((w v).pos hx)) _)
     (mulHeight₁_pos x)).mp h
 
-/-- At an absolute value above an infinite place `v`, the `v.mult`-weighted upper truncated factor
-is at most the relative height in the extension. -/
+/-- At an absolute value above an infinite place {lean}`v`, the {lean}`v.mult`-weighted upper
+truncated factor is at most the relative height in the extension. -/
 theorem InfinitePlace.max_apply_one_pow_mult_le_mulHeight₁_of_liesOver (v : InfinitePlace K)
     (w : AbsoluteValue F ℝ) [w.LiesOver v.val] (x : F) :
     max (w x) 1 ^ v.mult ≤ mulHeight₁ x := by
@@ -112,8 +124,8 @@ theorem InfinitePlace.max_apply_one_le_mulHeight₁_of_liesOver (v : InfinitePla
   (le_self_pow₀ (le_max_right _ _) v.mult_ne_zero).trans
     (v.max_apply_one_pow_mult_le_mulHeight₁_of_liesOver w x)
 
-/-- At an absolute value above an infinite place `v`, the `v.mult`-weighted lower truncated factor
-of a nonzero element is at least its reciprocal relative height. -/
+/-- At an absolute value above an infinite place {lean}`v`, the {lean}`v.mult`-weighted lower
+truncated factor of a nonzero element is at least its reciprocal relative height. -/
 theorem InfinitePlace.inv_mulHeight₁_le_min_one_apply_pow_mult_of_liesOver (v : InfinitePlace K)
     (w : AbsoluteValue F ℝ) [w.LiesOver v.val] {x : F} (hx : x ≠ 0) :
     (mulHeight₁ x)⁻¹ ≤ min 1 (w x) ^ v.mult := by
@@ -134,9 +146,10 @@ section NumberField
 
 variable {K F : Type*} [Field K] [Field F] [NumberField K] [NumberField F] [Algebra K F]
 
-/-- **Truncated fundamental inequality in an extension, upper bound.** For absolute values of `F`
-lying over distinct infinite places `Sinf` (weighted by `v.mult`) and distinct finite places
-`Sfin` of `K`, the product of the upper truncated local factors is at most `mulHeight₁ x` in `F`. -/
+/-- *Truncated fundamental inequality in an extension, upper bound.* For absolute values of
+{lean}`F` lying over distinct infinite places {lean}`Sinf` (weighted by $`\operatorname{mult}(v)`)
+and distinct finite places {lean}`Sfin` of {lean}`K`, the product of the upper truncated local
+factors is at most {lean}`mulHeight₁ x` in {lean}`F`. -/
 theorem prod_max_apply_one_pow_mult_mul_prod_le_mulHeight₁_of_liesOver
     (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FinitePlace K))
     (winf : InfinitePlace K → AbsoluteValue F ℝ) (wfin : FinitePlace K → AbsoluteValue F ℝ)
@@ -157,10 +170,10 @@ theorem prod_max_apply_one_pow_mult_mul_prod_le_mulHeight₁_of_liesOver
     (Finset.prod_nonneg fun _ _ ↦ by positivity)).trans
     (prod_max_apply_one_le_mulHeight₁ Tinf (Sfin.attach.image V) x)
 
-/-- **Truncated fundamental inequality in an extension, lower bound.** For a nonzero `x : F` and
-absolute values of `F` lying over distinct infinite places `Sinf` (weighted by `v.mult`) and
-distinct finite places `Sfin` of `K`, the product of the lower truncated local factors is at least
-`(mulHeight₁ x)⁻¹`. -/
+/-- *Truncated fundamental inequality in an extension, lower bound.* For a nonzero $`x : F` and
+absolute values of {lean}`F` lying over distinct infinite places {lean}`Sinf` (weighted by
+$`\operatorname{mult}(v)`) and distinct finite places {lean}`Sfin` of {lean}`K`, the product of the
+lower truncated local factors is at least {lean}`(mulHeight₁ x)⁻¹`. -/
 theorem inv_mulHeight₁_le_prod_min_one_apply_pow_mult_mul_prod_of_liesOver
     (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FinitePlace K))
     (winf : InfinitePlace K → AbsoluteValue F ℝ) (wfin : FinitePlace K → AbsoluteValue F ℝ)
@@ -214,8 +227,8 @@ theorem FinitePlace.inv_mulHeight₁_le_min_one_apply_of_liesOver (v : FinitePla
   simpa using inv_mulHeight₁_le_prod_min_one_apply_of_liesOver {v} (fun _ ↦ w)
     (by intro u hu; obtain rfl := Finset.mem_singleton.mp hu; infer_instance) hx
 
-/-- An absolute value of `F` lying over any infinite or finite place of `K` is bounded above by
-`mulHeight₁ x`. -/
+/-- An absolute value of {lean}`F` lying over any infinite or finite place of {lean}`K` is bounded
+above by {lean}`mulHeight₁ x`. -/
 theorem max_apply_one_le_mulHeight₁_of_liesOver {v : AbsoluteValue K ℝ}
     (hv : IsInfinitePlace v ∨ IsFinitePlace v)
     (w : AbsoluteValue F ℝ) [w.LiesOver v] (x : F) :
@@ -226,8 +239,8 @@ theorem max_apply_one_le_mulHeight₁_of_liesOver {v : AbsoluteValue K ℝ}
   · obtain ⟨v', rfl⟩ := (isFinitePlace_iff v).mp hfin
     exact v'.max_apply_one_le_mulHeight₁_of_liesOver w x
 
-/-- At an absolute value of `F` lying over any infinite or finite place of `K`, `min 1 (w x)` for
-`x ≠ 0` is bounded below by `(mulHeight₁ x)⁻¹`. -/
+/-- At an absolute value of {lean}`F` lying over any infinite or finite place of {lean}`K`,
+{lean}`min 1 (w x)` for $`x \ne 0` is bounded below by {lean}`(mulHeight₁ x)⁻¹`. -/
 theorem inv_mulHeight₁_le_min_one_apply_of_liesOver {v : AbsoluteValue K ℝ}
     (hv : IsInfinitePlace v ∨ IsFinitePlace v)
     (w : AbsoluteValue F ℝ) [w.LiesOver v] {x : F} (hx : x ≠ 0) :
@@ -238,11 +251,11 @@ theorem inv_mulHeight₁_le_min_one_apply_of_liesOver {v : AbsoluteValue K ℝ}
   · obtain ⟨v', rfl⟩ := (isFinitePlace_iff v).mp hfin
     exact v'.inv_mulHeight₁_le_min_one_apply_of_liesOver w hx
 
-/-- **Liouville's inequality over a number field** (Bombieri–Gubler, Theorem 1.5.21): for
-`α ∈ F` and `β ∈ K` with `β ≠ α`, and absolute values `w v` of `F` lying over distinct places
-`v` of `K`, the truncated local factors of `β - α` multiply to at least
-`(2 ^ [F : ℚ] H(α) H(β) ^ [F : K])⁻¹`. The heights are relative: that of `α` over `F` and that
-of `β` over `K`. -/
+/-- *Liouville's inequality over a number field* (Bombieri–Gubler, Theorem 1.5.21): for
+$`\alpha \in F` and $`\beta \in K` with $`\beta \ne \alpha`, and absolute values $`w(v)` of
+{lean}`F` lying over distinct places $`v` of {lean}`K`, the truncated local factors of
+$`\beta - \alpha` multiply to at least $`(2^{[F : \mathbb{Q}]} H(\alpha) H(\beta)^{[F : K]})^{-1}`.
+The heights are relative: that of {lean}`α` over {lean}`F` and that of {lean}`β` over {lean}`K`. -/
 theorem inv_le_prod_min_one_sub
     (Sinf : Finset (InfinitePlace K)) (Sfin : Finset (FinitePlace K))
     (w : AbsoluteValue K ℝ → AbsoluteValue F ℝ)

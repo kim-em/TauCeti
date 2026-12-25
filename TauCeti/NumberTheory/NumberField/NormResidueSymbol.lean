@@ -13,22 +13,25 @@ import TauCeti.NumberTheory.LocalField.NormResidueSymbol.Tame
 import TauCeti.RingTheory.DedekindDomain.SelmerGroup
 import TauCeti.RingTheory.RootsOfUnity.Basic
 
+set_option doc.verso true
+
 /-!
 # Norm-residue symbols at finite places of a number field
 
-For a number field `K` containing the `n`-th roots of unity, we read the norm-residue symbol of
-the images of `a, b ∈ Kˣ` in a completion `K_v` as an element of `rootsOfUnity n K`. All the
-values then belong to the same group, as required to take their product. At a place where `n`,
-`a` and `b` are units, the symbol is trivial, so only finitely many finite places contribute.
+For a number field $`K` containing the $`n`-th roots of unity, we read the norm-residue symbol of
+the images of $`a, b \in K^x` in a completion $`K_v` as an element of
+$`\operatorname{rootsOfUnity}(n, K)`. All the values then belong to the same group, as required to
+take their product. At a place where $`n`, $`a` and $`b` are units, the symbol is trivial, so only
+finitely many finite places contribute.
 
-The first argument acts through arithmetic local reciprocity, as in `TauCeti.normResidueSymbol`.
-The Artin characterization expresses each value by the action of
-`TauCeti.ClassFieldTheory.localArtinAt` on an `n`-th root of the second argument in a finite normal
-extension of `K`.
+The first argument acts through arithmetic local reciprocity, as in
+{name}`TauCeti.normResidueSymbol`. The Artin characterization expresses each value by the action of
+{name}`TauCeti.ClassFieldTheory.localArtinAt` on an $`n`-th root of the second argument in a finite
+normal extension of $`K`.
 
 ## References
 
-* Parvati Shastri, *Reciprocity Laws: Artin–Hilbert*, §§5–8.
+* Parvati Shastri, _Reciprocity Laws: Artin–Hilbert_, §§5–8.
 -/
 
 public section
@@ -41,8 +44,8 @@ namespace IsDedekindDomain.HeightOneSpectrum
 
 variable {K : Type} [Field K] [NumberField K] {n : ℕ} [NeZero n] [HasEnoughRootsOfUnity K n]
 
-/-- The degree-`n` norm-residue symbol at the finite place `v`, with values in the roots of unity
-of the number field. The first argument acts through the local Artin map. -/
+/-- The degree-{lean}`n` norm-residue symbol at the finite place {lean}`v`, with values in the roots
+of unity of the number field. The first argument acts through the local Artin map. -/
 def normResidueSymbolAtFinitePlace (v : HeightOneSpectrum (𝓞 K)) (n : ℕ) [NeZero n]
     [HasEnoughRootsOfUnity K n] (a b : Kˣ) : rootsOfUnity n K :=
   v.adicCompletionRootsOfUnityEquiv.symm (normResidueSymbol (v.adicCompletion K) n
@@ -63,13 +66,13 @@ theorem restrictRootsOfUnity_normResidueSymbolAtFinitePlace (a b : Kˣ) :
   rw [normResidueSymbolAtFinitePlace,
     restrictRootsOfUnity_adicCompletionRootsOfUnityEquiv_symm_apply]
 
-/-- The finite-place symbol is trivial when the Artin argument is `1`. -/
+/-- The finite-place symbol is trivial when the Artin argument is $`1`. -/
 @[simp]
 theorem normResidueSymbolAtFinitePlace_one_left (b : Kˣ) :
     v.normResidueSymbolAtFinitePlace n 1 b = 1 := by
   simp only [normResidueSymbolAtFinitePlace, map_one, normResidueSymbol_one_left]
 
-/-- The finite-place symbol is trivial when the radical argument is `1`. -/
+/-- The finite-place symbol is trivial when the radical argument is $`1`. -/
 @[simp]
 theorem normResidueSymbolAtFinitePlace_one_right (a : Kˣ) :
     v.normResidueSymbolAtFinitePlace n a 1 = 1 := by
@@ -87,8 +90,9 @@ theorem normResidueSymbolAtFinitePlace_mul_right (a b b' : Kˣ) :
       v.normResidueSymbolAtFinitePlace n a b * v.normResidueSymbolAtFinitePlace n a b' := by
   simp only [normResidueSymbolAtFinitePlace, map_mul, normResidueSymbol_mul_right]
 
-/-- An automorphism representing the local Artin symbol of `a` at `v` acts on every
-`n`-th root of `b` in a finite normal extension by multiplication by the finite-place symbol. -/
+/-- An automorphism representing the local Artin symbol of {lean}`a` at {lean}`v` acts on every
+{lean}`n`-th root of {lean}`b` in a finite normal extension by multiplication by the finite-place
+symbol. -/
 theorem normResidueSymbolAtFinitePlace_spec {L : Type} [Field L] [Algebra K L]
     [FiniteDimensional K L] [Normal K L] (a b : Kˣ) (σ : Gal(L/K))
     (hσ : Group.Abelianization.of σ =
@@ -118,8 +122,8 @@ theorem normResidueSymbolAtFinitePlace_spec {L : Type} [Field L] [Algebra K L]
         IsScalarTower.algebraMap_apply K F (AlgebraicClosure F), hμ]
       exact normResidueSymbol_spec _ _ τ hτ hjβ)
 
-/-- If `v` does not divide `n` and both arguments are units at `v`, the finite-place symbol is
-trivial. -/
+/-- If {lean}`v` does not divide {lean}`n` and both arguments are units at {lean}`v`, the
+finite-place symbol is trivial. -/
 theorem normResidueSymbolAtFinitePlace_eq_one (hn : (n : 𝓞 K) ∉ v.asIdeal) {a b : Kˣ}
     (ha : v.valuation K (a : K) = 1) (hb : v.valuation K (b : K) = 1) :
     v.normResidueSymbolAtFinitePlace n a b = 1 := by
@@ -132,7 +136,7 @@ theorem normResidueSymbolAtFinitePlace_eq_one (hn : (n : 𝓞 K) ∉ v.asIdeal) 
   rw [v.restrictRootsOfUnity_normResidueSymbolAtFinitePlace, map_one]
   exact heq
 
-/-- The degree-`n` norm-residue symbol of two global elements is trivial at all but finitely
+/-- The degree-{lean}`n` norm-residue symbol of two global elements is trivial at all but finitely
 many finite places. -/
 theorem hasFiniteMulSupport_normResidueSymbolAtFinitePlace (a b : Kˣ) :
     Function.HasFiniteMulSupport fun v : HeightOneSpectrum (𝓞 K) ↦

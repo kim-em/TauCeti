@@ -8,18 +8,20 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Orders.ProperIdeal
 public import TauCeti.RingTheory.ClassGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Invertible ideals and the Picard group of an order
 
 For an order in a number field, the invertible fractional ideals are precisely the units of its
 fractional-ideal monoid. Every such ideal is proper, although a proper ideal need not be invertible.
-The wide Picard group is their quotient by nonzero principal ideals. Mathlib's `ClassGroup` already
-forms this quotient for every domain, so the Picard group of an order uses that carrier rather than
-constructing a second quotient.
+The wide Picard group is their quotient by nonzero principal ideals. Mathlib's {name}`ClassGroup`
+already forms this quotient for every domain, so the Picard group of an order uses that carrier
+rather than constructing a second quotient.
 
 ## References
 
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
 -/
 
 public section
@@ -30,7 +32,7 @@ namespace TauCeti.GlobalNumberFields
 variable {K : Type*} [Field K] [NumberField K]
 
 /-- The wide Picard group of an order: invertible fractional ideals modulo principal ideals.
-`ClassGroup` already implements this quotient for every integral domain. -/
+{name}`ClassGroup` already implements this quotient for every integral domain. -/
 abbrev Pic (O : NumberFieldOrder K) := ClassGroup O.toSubalgebra
 
 namespace NumberFieldOrder

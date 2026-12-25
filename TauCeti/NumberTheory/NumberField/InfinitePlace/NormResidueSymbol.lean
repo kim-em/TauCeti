@@ -9,64 +9,72 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Global.LocalArtin.InfinitePl
 import TauCeti.FieldTheory.Kummer.Character
 import TauCeti.FieldTheory.Kummer.Degree
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm-residue symbols at the infinite places of a field
 
-Let `K` be a field containing the `n`-th roots of unity and `v` an infinite place of `K`, with
-completion `K_v`, which is `ℝ` or `ℂ`. For `a, b ∈ Kˣ` the **degree-`n` norm-residue symbol at
-`v`** is the root of unity
+Let $`K` be a field containing the $`n`-th roots of unity and $`v` an infinite place of $`K`, with
+completion $`K_v`, which is $`\mathbb{R}` or $`\mathbb{C}`. For $`a, b \in K^x` the *degree-$`n`
+norm-residue symbol at $`v`* is the root of unity
 
-```text
+```
 (a, b)_v = Art_v(a)(β) / β ∈ μ_n(K),        βⁿ = b,
 ```
 
-where `Art_v = TauCeti.ClassFieldTheory.infiniteArtinAt v` is the archimedean Artin map of `K_v`
-and `β` is an `n`-th root of the image of `b` in an algebraic closure of `K_v`. As for the
-finite-place symbol `IsDedekindDomain.HeightOneSpectrum.normResidueSymbolAtFinitePlace`, the first
-argument enters the Artin map, the second supplies the radical, and the value is read in
-`rootsOfUnity n K`, so that the symbols at all places of a number field lie in one group.
+where $`\operatorname{Art}_v`, given by {name}`TauCeti.ClassFieldTheory.infiniteArtinAt` applied to
+$`v`, is the archimedean Artin map of $`K_v` and $`\beta` is an $`n`-th root of the image of $`b` in
+an algebraic closure of $`K_v`. As for the finite-place symbol
+{name (scope := "TauCeti.NumberTheory.NumberField.NormResidueSymbol")}`IsDedekindDomain.HeightOneSpectrum.normResidueSymbolAtFinitePlace`,
+the first argument enters the Artin map, the second supplies the radical, and the value is read in
+$`\operatorname{rootsOfUnity}(n, K)`, so that the symbols at all places of a number field lie in one
+group.
 
-The absolute Galois group of `K_v` has order at most two, so `Art_v(a)` has a unique
-representative and the value does not depend on the radical `β`
-(`NumberField.InfinitePlace.normResidueSymbol_spec`). In a finite normal extension `L/K` the
-symbol is the action of the local Artin symbol
-`TauCeti.ClassFieldTheory.infiniteLocalArtinAt K L v` on any `n`-th root of `b` in `L`
-(`NumberField.InfinitePlace.normResidueSymbol_spec_of_infiniteLocalArtinAt`); this is the form in
-which the archimedean factors enter Hilbert's product formula.
+The absolute Galois group of $`K_v` has order at most two, so $`\operatorname{Art}_v(a)` has a
+unique representative and the value does not depend on the radical $`\beta`
+({forward}`NumberField.InfinitePlace.normResidueSymbol_spec`). In a finite normal extension $`L/K`
+the symbol is the action of the local Artin symbol
+{name}`TauCeti.ClassFieldTheory.infiniteLocalArtinAt` applied to $`K`, $`L` and $`v` on any $`n`-th
+root of $`b` in $`L`
+({forward}`NumberField.InfinitePlace.normResidueSymbol_spec_of_infiniteLocalArtinAt`); this is the
+form in which the archimedean factors enter Hilbert's product formula.
 
 The values are explicit. The symbol is trivial at a complex place, hence at every infinite place
-when `n > 2`, since then no infinite place is real. At a real place it is trivial as soon as `a`
-or `b` is positive there, while `(a, b)_v = -1` when both are negative and `n = 2`.
+when $`n > 2`, since then no infinite place is real. At a real place it is trivial as soon as $`a`
+or $`b` is positive there, while $`(a, b)_v = -1` when both are negative and $`n = 2`.
 
 ## Main definitions
 
-* `NumberField.InfinitePlace.normResidueSymbol v n a b`: the degree-`n` norm-residue symbol at the
-  infinite place `v`, with values in `rootsOfUnity n K`.
+* {forward}`NumberField.InfinitePlace.normResidueSymbol` applied to $`v`, $`n`, $`a` and $`b`: the
+  degree-$`n` norm-residue symbol at the infinite place $`v`, with values in
+  $`\operatorname{rootsOfUnity}(n, K)`.
 
 ## Main results
 
-* `NumberField.InfinitePlace.normResidueSymbol_spec`: every representative of `Art_v(a)` moves every
-  `n`-th root of `b` by the symbol.
-* `NumberField.InfinitePlace.normResidueSymbol_spec_of_infiniteLocalArtinAt`: the same
+* {forward}`NumberField.InfinitePlace.normResidueSymbol_spec`: every representative of
+  $`\operatorname{Art}_v(a)` moves every $`n`-th root of $`b` by the symbol.
+* {forward}`NumberField.InfinitePlace.normResidueSymbol_spec_of_infiniteLocalArtinAt`: the same
   characterization through the local Artin symbol in a finite normal extension.
-* `NumberField.InfinitePlace.normResidueSymbol_mul_left`,
-  `NumberField.InfinitePlace.normResidueSymbol_mul_right`: bimultiplicativity.
-* `NumberField.InfinitePlace.normResidueSymbol_eq_one_of_infiniteArtinAt_eq_one`: the symbol is
-  trivial when the Artin symbol of its first argument is.
-* `NumberField.InfinitePlace.normResidueSymbol_eq_one_of_isComplex`,
-  `NumberField.InfinitePlace.normResidueSymbol_eq_one_of_two_lt`: triviality at complex places,
-  and at every infinite place when `n > 2`.
-* `NumberField.InfinitePlace.normResidueSymbol_eq_one_of_pos_left`,
-  `NumberField.InfinitePlace.normResidueSymbol_eq_one_of_pos_right`,
-  `NumberField.InfinitePlace.coe_normResidueSymbol_two_eq_neg_one`,
-  `NumberField.InfinitePlace.coe_normResidueSymbol_two_eq_neg_one_iff`: the values at a real place.
+* {forward}`NumberField.InfinitePlace.normResidueSymbol_mul_left`,
+  {forward}`NumberField.InfinitePlace.normResidueSymbol_mul_right`: bimultiplicativity.
+* {forward}`NumberField.InfinitePlace.normResidueSymbol_eq_one_of_infiniteArtinAt_eq_one`: the
+  symbol is trivial when the Artin symbol of its first argument is.
+* {forward}`NumberField.InfinitePlace.normResidueSymbol_eq_one_of_isComplex`,
+  {forward}`NumberField.InfinitePlace.normResidueSymbol_eq_one_of_two_lt`: triviality at complex
+  places, and at every infinite place when $`n > 2`.
+* {forward}`NumberField.InfinitePlace.normResidueSymbol_eq_one_of_pos_left`,
+  {forward}`NumberField.InfinitePlace.normResidueSymbol_eq_one_of_pos_right`,
+  {forward}`NumberField.InfinitePlace.coe_normResidueSymbol_two_eq_neg_one`,
+  {forward}`NumberField.InfinitePlace.coe_normResidueSymbol_two_eq_neg_one_iff`: the values at a
+  real place.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VIII, §5, the paragraph after Theorem 5.11, p. 248,
+* J. S. Milne, _Class Field Theory_, Chapter VIII, §5, the paragraph after Theorem 5.11, p. 248,
   for the archimedean values of the Hilbert symbol.
-* I. B. Fesenko and S. V. Vostokov, *Local Fields and Their Extensions*, Chapter IV, §5, (5.1),
+* I. B. Fesenko and S. V. Vostokov, _Local Fields and Their Extensions_, Chapter IV, §5, (5.1),
   p. 143, for the orientation of the symbol.
 -/
 
@@ -82,7 +90,7 @@ variable {K : Type} [Field K] (v : InfinitePlace K)
 
 variable {n : ℕ} [NeZero n] [HasEnoughRootsOfUnity K n]
 
-/-- The `n`-th roots of unity of `K` are those of the algebraic closure of `K_v`. -/
+/-- The {lean}`n`-th roots of unity of {lean}`K` are those of the algebraic closure of $`K_v`. -/
 private def rootsEquiv : rootsOfUnity n K ≃* rootsOfUnity n (AlgebraicClosure v.Completion) :=
   rootsOfUnityEquivOfPrimitiveRoots (algebraMap K (AlgebraicClosure v.Completion)).injective
     (HasEnoughRootsOfUnity.primitiveRoots_nonempty K n)
@@ -112,23 +120,25 @@ private theorem radical_pow (b : Kˣ) :
     (NeZero.pos n)).choose_spec
 
 omit [NeZero n] [HasEnoughRootsOfUnity K n] in
-/-- Roots of unity of `K` are compared in the algebraic closure of `K_v`. -/
+/-- Roots of unity of {lean}`K` are compared in the algebraic closure of $`K_v`. -/
 private theorem rootsOfUnity_ext_iff {ζ ζ' : rootsOfUnity n K} :
     ζ = ζ' ↔ algebraMap K (AlgebraicClosure v.Completion) ((ζ : Kˣ) : K) =
       algebraMap K (AlgebraicClosure v.Completion) ((ζ' : Kˣ) : K) :=
   ⟨fun h ↦ h ▸ rfl, fun h ↦ Subtype.ext (Units.ext ((algebraMap K _).injective h))⟩
 
 omit [NeZero n] [HasEnoughRootsOfUnity K n] in
-/-- A root of unity of `K` is trivial when it is trivial in the algebraic closure of `K_v`. -/
+/-- A root of unity of {lean}`K` is trivial when it is trivial in the algebraic closure of $`K_v`.
+-/
 private theorem rootsOfUnity_eq_one_iff {ζ : rootsOfUnity n K} :
     ζ = 1 ↔ algebraMap K (AlgebraicClosure v.Completion) ((ζ : Kˣ) : K) = 1 := by
   rw [v.rootsOfUnity_ext_iff, OneMemClass.coe_one, Units.val_one, map_one]
 
 variable (n) in
-/-- The **degree-`n` norm-residue symbol at the infinite place `v`**, with values in the roots of
-unity of `K`: the root of unity by which the archimedean Artin symbol of `a` moves an `n`-th root
-of `b`. The first argument enters the Artin map, as for
-`IsDedekindDomain.HeightOneSpectrum.normResidueSymbolAtFinitePlace`. -/
+/-- The *degree-{lean}`n` norm-residue symbol at the infinite place {lean}`v`*, with values in the
+roots of unity of {lean}`K`: the root of unity by which the archimedean Artin symbol of {lean}`a`
+moves an {lean}`n`-th root of {lean}`b`. The first argument enters the Artin map, as for
+{name (scope := "TauCeti.NumberTheory.NumberField.NormResidueSymbol")}`IsDedekindDomain.HeightOneSpectrum.normResidueSymbolAtFinitePlace`.
+-/
 def normResidueSymbol (a b : Kˣ) : rootsOfUnity n K :=
   (rootsEquiv v).symm (rootsOfUnity.mkOfPowEq
     (v.artinRep a (radical v n b) / radical v n b)
@@ -136,8 +146,9 @@ def normResidueSymbol (a b : Kˣ) : rootsOfUnity n K :=
       (by rw [radical_pow, IsScalarTower.algebraMap_apply K v.Completion, AlgEquiv.commutes,
         ← IsScalarTower.algebraMap_apply])))
 
-/-- The norm-residue symbol at `v`, read in the algebraic closure of `K_v`, is `σ β / β` for the
-representative `σ` of the Artin symbol of `a` and every `n`-th root `β` of `b`. -/
+/-- The norm-residue symbol at {lean}`v`, read in the algebraic closure of $`K_v`, is
+{lean}`σ β / β` for the representative {lean}`σ` of the Artin symbol of {lean}`a` and every
+{lean}`n`-th root {lean}`β` of {lean}`b`. -/
 theorem algebraMap_normResidueSymbol (a b : Kˣ)
     (σ : Gal(AlgebraicClosure v.Completion/v.Completion))
     (hσ : (σ : TopologicalAbelianization Gal(AlgebraicClosure v.Completion/v.Completion)) =
@@ -155,8 +166,9 @@ theorem algebraMap_normResidueSymbol (a b : Kˣ)
     rootsOfUnity.coe_mkOfPowEq, hout]
   exact (σ.restrictScalars K).apply_div_self_eq_of_pow_eq ((radical_pow v b).trans hβ.symm)
 
-/-- **The Artin characterization of the norm-residue symbol at an infinite place.** The
-representative of `Art_v(a)` moves every `n`-th root of `b` by the root of unity `(a, b)_v`. -/
+/-- *The Artin characterization of the norm-residue symbol at an infinite place.* The representative
+of $`\operatorname{Art}_v(a)` moves every {lean}`n`-th root of {lean}`b` by the root of unity
+$`(a, b)_v`. -/
 theorem normResidueSymbol_spec (a b : Kˣ) (σ : Gal(AlgebraicClosure v.Completion/v.Completion))
     (hσ : (σ : TopologicalAbelianization Gal(AlgebraicClosure v.Completion/v.Completion)) =
       infiniteArtinAt v (Units.map (algebraMap K v.Completion).toMonoidHom a))
@@ -167,9 +179,9 @@ theorem normResidueSymbol_spec (a b : Kˣ) (σ : Gal(AlgebraicClosure v.Completi
   rw [v.algebraMap_normResidueSymbol a b σ hσ hβ,
     div_mul_cancel₀ _ (ne_zero_of_pow_eq_algebraMap hβ)]
 
-/-- **The Artin characterization in a finite normal extension.** An automorphism representing the
-local Artin symbol of `a` at `v` acts on every `n`-th root of `b` in a finite normal extension `L`
-of `K` by multiplication by `(a, b)_v`. -/
+/-- *The Artin characterization in a finite normal extension.* An automorphism representing the
+local Artin symbol of {lean}`a` at {lean}`v` acts on every {lean}`n`-th root of {lean}`b` in a
+finite normal extension {lean}`L` of {lean}`K` by multiplication by $`(a, b)_v`. -/
 theorem normResidueSymbol_spec_of_infiniteLocalArtinAt {L : Type} [Field L] [Algebra K L]
     [FiniteDimensional K L] [Normal K L] (a b : Kˣ) (σ : Gal(L/K))
     (hσ : Group.Abelianization.of σ =
@@ -192,7 +204,7 @@ theorem normResidueSymbol_spec_of_infiniteLocalArtinAt {L : Type} [Field L] [Alg
     exact v.normResidueSymbol_spec a b τ hτ hjβ
   exact j.injective key
 
-/-- The norm-residue symbol at `v` is multiplicative in the Artin argument. -/
+/-- The norm-residue symbol at {lean}`v` is multiplicative in the Artin argument. -/
 theorem normResidueSymbol_mul_left (a a' b : Kˣ) :
     v.normResidueSymbol n (a * a') b = v.normResidueSymbol n a b * v.normResidueSymbol n a' b := by
   obtain ⟨σ, hσ⟩ :=
@@ -213,7 +225,7 @@ theorem normResidueSymbol_mul_left (a a' b : Kˣ) :
   exact (σ.restrictScalars K).mul_apply_div_self_of_pow_eq (σ'.restrictScalars K)
     (radical_pow v b)
 
-/-- The norm-residue symbol at `v` is multiplicative in the radical argument. -/
+/-- The norm-residue symbol at {lean}`v` is multiplicative in the radical argument. -/
 theorem normResidueSymbol_mul_right (a b b' : Kˣ) :
     v.normResidueSymbol n a (b * b') = v.normResidueSymbol n a b * v.normResidueSymbol n a b' := by
   obtain ⟨σ, hσ⟩ :=
@@ -226,17 +238,17 @@ theorem normResidueSymbol_mul_right (a b b' : Kˣ) :
     v.algebraMap_normResidueSymbol a b σ hσ (radical_pow v b),
     v.algebraMap_normResidueSymbol a b' σ hσ (radical_pow v b'), map_mul, mul_div_mul_comm]
 
-/-- The norm-residue symbol at `v` is trivial when the Artin argument is `1`. -/
+/-- The norm-residue symbol at {lean}`v` is trivial when the Artin argument is $`1`. -/
 @[simp]
 theorem normResidueSymbol_one_left (b : Kˣ) : v.normResidueSymbol n 1 b = 1 := by
   simpa using v.normResidueSymbol_mul_left (n := n) 1 1 b
 
-/-- The norm-residue symbol at `v` is trivial when the radical argument is `1`. -/
+/-- The norm-residue symbol at {lean}`v` is trivial when the radical argument is $`1`. -/
 @[simp]
 theorem normResidueSymbol_one_right (a : Kˣ) : v.normResidueSymbol n a 1 = 1 := by
   simpa using v.normResidueSymbol_mul_right (n := n) a 1 1
 
-/-- The norm-residue symbol at `v` is trivial when the archimedean Artin symbol of its first
+/-- The norm-residue symbol at {lean}`v` is trivial when the archimedean Artin symbol of its first
 argument is trivial. -/
 theorem normResidueSymbol_eq_one_of_infiniteArtinAt_eq_one {a : Kˣ}
     (ha : infiniteArtinAt v (Units.map (algebraMap K v.Completion).toMonoidHom a) = 1) (b : Kˣ) :
@@ -248,15 +260,16 @@ theorem normResidueSymbol_eq_one_of_infiniteArtinAt_eq_one {a : Kˣ}
   rw [v.rootsOfUnity_eq_one_iff, v.algebraMap_normResidueSymbol a b 1 h1 (radical_pow v b),
     AlgEquiv.one_apply, div_self (ne_zero_of_pow_eq_algebraMap (radical_pow v b))]
 
-/-- **The norm-residue symbol is trivial at a complex place**: the absolute Galois group of
-`K_v ≅ ℂ` is trivial. -/
+/-- *The norm-residue symbol is trivial at a complex place*: the absolute Galois group of
+$`K_v \cong \mathbb{C}` is trivial. -/
 theorem normResidueSymbol_eq_one_of_isComplex (hv : v.IsComplex) (a b : Kˣ) :
     v.normResidueSymbol n a b = 1 :=
   v.normResidueSymbol_eq_one_of_infiniteArtinAt_eq_one
     (infiniteArtinAt_eq_one_of_isComplex v hv _) b
 
-/-- **The norm-residue symbol is trivial at every infinite place when `n > 2`**: every infinite
-place is then complex, since a real place would carry a primitive `n`-th root of unity to `±1`. -/
+/-- *The norm-residue symbol is trivial at every infinite place when $`n > 2`*: every infinite place
+is then complex, since a real place would carry a primitive {lean}`n`-th root of unity to $`\pm1`.
+-/
 theorem normResidueSymbol_eq_one_of_two_lt (hn : 2 < n) (a b : Kˣ) :
     v.normResidueSymbol n a b = 1 := by
   refine v.normResidueSymbol_eq_one_of_isComplex (not_isReal_iff_isComplex.mp fun hv ↦ ?_) a b
@@ -274,7 +287,8 @@ section Real
 variable {v} (hv : v.IsReal)
 include hv
 
-/-- The image in `ℝ` of a unit of `K`, read through `K_v`, is its image under the real embedding. -/
+/-- The image in $`\mathbb{R}` of a unit of {lean}`K`, read through $`K_v`, is its image under the
+real embedding. -/
 private theorem extensionEmbeddingOfIsReal_unitsMap (x : Kˣ) :
     Completion.extensionEmbeddingOfIsReal hv
       ((Units.map (algebraMap K v.Completion).toMonoidHom x : v.Completionˣ) : v.Completion) =
@@ -291,7 +305,7 @@ theorem normResidueSymbol_eq_one_of_pos_left {a : Kˣ} (ha : 0 < embedding_of_is
     b
 
 /-- At a real place the symbol is trivial when the radical argument is positive there: it then
-has an `n`-th root in `K_v ≅ ℝ`, which every automorphism fixes. -/
+has an {lean}`n`-th root in $`K_v \cong \mathbb{R}`, which every automorphism fixes. -/
 theorem normResidueSymbol_eq_one_of_pos_right (a : Kˣ) {b : Kˣ}
     (hb : 0 < embedding_of_isReal hv (b : K)) : v.normResidueSymbol n a b = 1 := by
   obtain ⟨σ, hσ⟩ :=
@@ -310,9 +324,9 @@ theorem normResidueSymbol_eq_one_of_pos_right (a : Kˣ) {b : Kˣ}
   rw [v.rootsOfUnity_eq_one_iff, v.algebraMap_normResidueSymbol a b σ hσ hβ, AlgEquiv.commutes,
     div_self (ne_zero_of_pow_eq_algebraMap hβ)]
 
-/-- **The real symbol of two negative elements.** At a real place, if `a` and `b` are both
-negative there, then `(a, b)_v = -1` for `n = 2`: the Artin symbol of `a` is complex
-conjugation, which negates the imaginary square root of `b`. -/
+/-- *The real symbol of two negative elements.* At a real place, if {lean}`a` and {lean}`b` are both
+negative there, then $`(a, b)_v = -1` for $`n = 2`: the Artin symbol of {lean}`a` is complex
+conjugation, which negates the imaginary square root of {lean}`b`. -/
 theorem coe_normResidueSymbol_two_eq_neg_one [HasEnoughRootsOfUnity K 2] {a b : Kˣ}
     (ha : embedding_of_isReal hv (a : K) < 0) (hb : embedding_of_isReal hv (b : K) < 0) :
     ((v.normResidueSymbol 2 a b : Kˣ) : K) = -1 := by
@@ -346,8 +360,8 @@ theorem coe_normResidueSymbol_two_eq_neg_one [HasEnoughRootsOfUnity K 2] {a b : 
   apply (algebraMap K (AlgebraicClosure v.Completion)).injective
   rw [v.algebraMap_normResidueSymbol a b σ hσ hβ, hσβ, neg_div, div_self hβ0, map_neg, map_one]
 
-/-- **The quadratic symbol at a real place.** For `n = 2`, `(a, b)_v = -1` exactly when `a` and
-`b` are both negative at `v`. -/
+/-- *The quadratic symbol at a real place.* For $`n = 2`, $`(a, b)_v = -1` exactly when {lean}`a`
+and {lean}`b` are both negative at {lean}`v`. -/
 theorem coe_normResidueSymbol_two_eq_neg_one_iff [HasEnoughRootsOfUnity K 2] (a b : Kˣ) :
     ((v.normResidueSymbol 2 a b : Kˣ) : K) = -1 ↔
       embedding_of_isReal hv (a : K) < 0 ∧ embedding_of_isReal hv (b : K) < 0 := by

@@ -12,68 +12,78 @@ public import TauCeti.NumberTheory.NumberField.Global.RayClass.Exact
 
 import TauCeti.NumberTheory.NumberField.Global.Orders.Overorder
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class number of an order
 
-Let `O` be an order in a number field `K`, with conductor `𝔣`. Extending invertible ideals of `O`
-to `𝓞 K` gives a surjection `Pic O → Cl(K)`, and its kernel is described by residues modulo the
+Let $`O` be an order in a number field $`K`, with conductor $`\mathfrak{f}`. Extending invertible
+ideals of $`O` to $`\mathcal{O} K` gives a surjection
+$`\operatorname{Pic} O \to \operatorname{Cl}(K)`, and its kernel is described by residues modulo the
 conductor: there is an exact sequence
 
-```text
+```
 1 → (𝓞 K)ˣ / Oˣ → (𝓞 K ⧸ 𝔣)ˣ / (O ⧸ 𝔣)ˣ → Pic O → Cl(K) → 1.
 ```
 
-Here a residue unit `u` modulo `𝔣` goes to the Picard class of the contraction `β 𝓞 K ∩ O` for any
-algebraic integer `β` reducing to `u`. Such a class is trivial exactly when `u` is the product of
-the residue of a unit of `O ⧸ 𝔣` and the residue of a unit of `𝓞 K`, and a unit of `𝓞 K` has
-residue in `(O ⧸ 𝔣)ˣ` exactly when it is a unit of `O`. Counting gives the class number formula
+Here a residue unit $`u` modulo $`\mathfrak{f}` goes to the Picard class of the contraction
+$`\beta \mathcal{O} K \cap O` for any algebraic integer $`\beta` reducing to $`u`. Such a class is
+trivial exactly when $`u` is the product of the residue of a unit of $`O / \mathfrak{f}` and the
+residue of a unit of $`\mathcal{O} K`, and a unit of $`\mathcal{O} K` has residue in
+$`(O / \mathfrak{f})^x` exactly when it is a unit of $`O`. Counting gives the class number formula
 for orders
 
-```text
+```
 #Pic O · [(𝓞 K)ˣ : Oˣ] · #(O ⧸ 𝔣)ˣ = h_K · #(𝓞 K ⧸ 𝔣)ˣ.
 ```
 
 The proof runs through the congruence description of the Picard group
-(`NumberFieldOrder.rayClassToPic`), which presents `Pic O` as a quotient of the ray class group
-modulo `𝔣`, and through the ray class exact sequence of the conductor modulus, whose residue part
-is `(𝓞 K ⧸ 𝔣)ˣ` since the conductor modulus has no real places. No hypothesis on the degree of `K`
-is needed. For an order `ℤ + f 𝓞 K` in a quadratic field, where `𝔣 = f 𝓞 K`, this is the starting
-point of the classical expression of the class number of the order of conductor `f` through `h_K`;
-computing the two residue-unit counts there is a separate matter.
+({name (full := TauCeti.GlobalNumberFields.NumberFieldOrder.rayClassToPic)}`NumberFieldOrder.rayClassToPic`),
+which presents $`\operatorname{Pic} O` as a quotient of the ray class group modulo $`\mathfrak{f}`,
+and through the ray class exact sequence of the conductor modulus, whose residue part is
+$`(\mathcal{O} K / \mathfrak{f})^x` since the conductor modulus has no real places. No hypothesis on
+the degree of $`K` is needed. For an order $`\mathbb{Z} + f \mathcal{O} K` in a quadratic field,
+where $`\mathfrak{f} = f \mathcal{O} K`, this is the starting point of the classical expression of
+the class number of the order of conductor $`f` through $`h_K`; computing the two residue-unit
+counts there is a separate matter.
 
-Inside `(𝓞 K ⧸ 𝔣)ˣ`, the units of `O ⧸ 𝔣` are the image `NumberFieldOrder.orderResidueUnits` of
-the injective map induced by `O ⊆ 𝓞 K`, and the units of `O` inside `(𝓞 K)ˣ` are the image of
-`Units.map` of the inclusion.
+Inside $`(\mathcal{O} K / \mathfrak{f})^x`, the units of $`O / \mathfrak{f}` are the image
+{forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.orderResidueUnits)}`NumberFieldOrder.orderResidueUnits`
+of the injective map induced by $`O \subseteq \mathcal{O} K`, and the units of $`O` inside
+$`(\mathcal{O} K)^x` are the image of {name}`Units.map` of the inclusion.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.picToClassGroup`: the extension map
-  `Pic O → Cl(K)`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.residueUnitsToPic`: the map `(𝓞 K ⧸ 𝔣)ˣ → Pic O`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.orderResidueUnits`: the units of `O ⧸ 𝔣` as a
-  subgroup of `(𝓞 K ⧸ 𝔣)ˣ`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.picToClassGroup`: the extension map
+  $`\operatorname{Pic} O \to \operatorname{Cl}(K)`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.residueUnitsToPic`: the map
+  $`(\mathcal{O} K / \mathfrak{f})^x \to \operatorname{Pic} O`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.orderResidueUnits`: the units of
+  $`O / \mathfrak{f}` as a subgroup of $`(\mathcal{O} K / \mathfrak{f})^x`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.picToClassGroup_picClass`: extension of the
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.picToClassGroup_picClass`: extension of the
   contraction of an ideal prime to the conductor recovers its ideal class.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.picToClassGroup_surjective`: every ideal class of
-  `K` comes from `Pic O`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.range_residueUnitsToPic`: exactness at `Pic O`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.ker_residueUnitsToPic`: exactness at the residue
-  units.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.comap_orderResidueUnits`: a unit of `𝓞 K` has
-  residue in `(O ⧸ 𝔣)ˣ` exactly when it is a unit of `O`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_mul_index_mul_card_units`: the class
-  number formula for orders.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.index_range_unitsMap_ne_zero`: the units of an
-  order have finite index in the units of `𝓞 K`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.picToClassGroup_surjective`: every ideal
+  class of $`K` comes from $`\operatorname{Pic} O`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.range_residueUnitsToPic`: exactness at
+  $`\operatorname{Pic} O`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.ker_residueUnitsToPic`: exactness at the
+  residue units.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.comap_orderResidueUnits`: a unit of
+  $`\mathcal{O} K` has residue in $`(O / \mathfrak{f})^x` exactly when it is a unit of $`O`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_mul_index_mul_card_units`: the
+  class number formula for orders.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.index_range_unitsMap_ne_zero`: the units of
+  an order have finite index in the units of $`\mathcal{O} K`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §12, Proposition 12.9 and Theorem 12.12.
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Theorem 7.24 (the quadratic case).
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §12, Proposition 12.9 and Theorem 12.12.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Theorem 7.24 (the quadratic case).
 -/
 
 public section
@@ -92,14 +102,14 @@ variable (O : NumberFieldOrder K)
 
 /-! ### Extension of Picard classes to the maximal order -/
 
-/-- **Extension of ideal classes to the maximal order.** The Picard class of an invertible
-fractional ideal `I` of `O` goes to the ideal class of `I 𝓞 K`. -/
+/-- *Extension of ideal classes to the maximal order.* The Picard class of an invertible
+fractional ideal $`I` of {lean}`O` goes to the ideal class of $`I \mathcal{O} K`. -/
 def picToClassGroup : Pic O →* ClassGroup (𝓞 K) :=
   (maximalOrderPicEquiv K).toMonoidHom.comp
     (Hom.ofLE (O.le_ringOfIntegers.trans_eq (maximalNumberFieldOrder_toSubalgebra K).symm)).mapPic
 
-/-- On the class of an invertible ideal `I`, `picToClassGroup` gives the ideal class of the
-extension of `I` to the maximal order. -/
+/-- On the class of an invertible ideal {lean}`I`, {name}`picToClassGroup` gives the ideal class of
+the extension of {lean}`I` to the maximal order. -/
 @[simp]
 theorem picToClassGroup_mkPic (I : O.invertibleProperFractionalIdeals) :
     O.picToClassGroup (O.mkPic I) = ClassGroup.mk K (maximalOrderUnitsEquiv K
@@ -108,8 +118,9 @@ theorem picToClassGroup_mkPic (I : O.invertibleProperFractionalIdeals) :
   rw [picToClassGroup, MonoidHom.comp_apply, Hom.mapPic_mkPic, MulEquiv.coe_toMonoidHom,
     maximalOrderPicEquiv_mkPic]
 
-/-- For the maximal order, whose conductor is `𝓞 K`, the contraction `J ∩ 𝓞 K` of an ideal `J` of
-`𝓞 K` is `J` itself, so its Picard class is the ideal class of `J`. -/
+/-- For the maximal order, whose conductor is {lean}`𝓞 K`, the contraction $`J \cap \mathcal{O} K`
+of an ideal {lean}`J` of {lean}`𝓞 K` is {lean}`J` itself, so its Picard class is the ideal class of
+{lean}`J`. -/
 private theorem maximalOrderPicEquiv_picClass
     (J : integralIdealsPrimeTo (maximalNumberFieldOrder K).conductorModulus) :
     maximalOrderPicEquiv K ((maximalNumberFieldOrder K).picClass J) =
@@ -126,8 +137,9 @@ private theorem maximalOrderPicEquiv_picClass
   rw [mem_toRingOfIntegers, maximalNumberFieldOrder_toSubalgebra]
   exact j.isIntegral_coe
 
-/-- **Extension recovers the ideal class.** For an ideal `J` of `𝓞 K` prime to the conductor, the
-extension of the Picard class of its contraction `J ∩ O` is the ideal class of `J`. -/
+/-- *Extension recovers the ideal class.* For an ideal {lean}`J` of {lean}`𝓞 K` prime to the
+conductor, the extension of the Picard class of its contraction $`J \cap O` is the ideal class of
+{lean}`J`. -/
 @[simp]
 theorem picToClassGroup_picClass (J : integralIdealsPrimeTo O.conductorModulus) :
     O.picToClassGroup (O.picClass J) =
@@ -139,15 +151,15 @@ theorem picToClassGroup_picClass (J : integralIdealsPrimeTo O.conductorModulus) 
   rw [NumberFieldArithmetic.coe_integralIdealsAwayHom,
     NumberFieldArithmetic.coe_integralIdealsAwayHom, coe_integralIdealsPrimeToInclusion]
 
-/-- Extension of Picard classes after the congruence description of `Pic O` is the ordinary class
-of a ray class. -/
+/-- Extension of Picard classes after the congruence description of {lean}`Pic O` is the ordinary
+class of a ray class. -/
 theorem picToClassGroup_comp_rayClassToPic :
     O.picToClassGroup.comp O.rayClassToPic = rayClassToClassGroup O.conductorModulus := by
   refine MonoidHom.ext fun c => ?_
   obtain ⟨J, rfl⟩ := idealClass_surjective _ c
   rw [MonoidHom.comp_apply, rayClassToPic_idealClass, picToClassGroup_picClass]
 
-/-- **Every ideal class of `K` is the extension of a Picard class of `O`.** -/
+/-- *Every ideal class of {lean}`K` is the extension of a Picard class of {lean}`O`.* -/
 theorem picToClassGroup_surjective : Function.Surjective O.picToClassGroup := by
   rw [picToClassGroup, MonoidHom.coe_comp]
   exact (maximalOrderPicEquiv K).surjective.comp (mapPic_ofLE_surjective _)
@@ -193,10 +205,11 @@ private theorem exists_residueSignHom_conductorModulus {x : primeToSubgroup O.co
   · rw [MulEquiv.apply_symm_apply]
     exact Prod.ext (residueSignHom_fst _ x) (O.conductorModulus_signs_eq_one _)
 
-/-- **The Picard class of a residue unit modulo the conductor.** A unit `u` of `𝓞 K ⧸ 𝔣` is the
-residue of an algebraic integer `β` prime to the conductor `𝔣`, and it goes to the Picard class of
-the contraction `β 𝓞 K ∩ O` (`residueUnitsToPic_eq_picClass`). It is the principal ray class of
-`β` modulo `𝔣`, mapped to `Pic O`. -/
+/-- *The Picard class of a residue unit modulo the conductor.* A unit $`u` of
+$`\mathcal{O} K / \mathfrak{f}` is the residue of an algebraic integer $`\beta` prime to the
+conductor $`\mathfrak{f}`, and it goes to the Picard class of the contraction
+$`\beta \mathcal{O} K \cap O` ({forward}`residueUnitsToPic_eq_picClass`). It is the principal ray
+class of $`\beta` modulo $`\mathfrak{f}`, mapped to {lean}`Pic O`. -/
 def residueUnitsToPic : (𝓞 K ⧸ O.conductor)ˣ →* Pic O :=
   O.rayClassToPic.comp ((residueSignRayClass O.conductorModulus).comp
     ((MonoidHom.inl _ _).comp O.residueEquiv.toMonoidHom))
@@ -206,9 +219,9 @@ private theorem residueUnitsToPic_apply (u : (𝓞 K ⧸ O.conductor)ˣ) :
       O.rayClassToPic (residueSignRayClass O.conductorModulus (O.residueEquiv u, 1)) :=
   (rfl)
 
-/-- **The Picard class of a residue unit is that of a principal ideal.** If the residue unit `u`
-is the reduction of a generator `β` of an ideal `J` of `𝓞 K` prime to the conductor, then `u`
-goes to the Picard class of the contraction `J ∩ O`. -/
+/-- *The Picard class of a residue unit is that of a principal ideal.* If the residue unit {lean}`u`
+is the reduction of a generator {lean}`β` of an ideal {lean}`J` of {lean}`𝓞 K` prime to the
+conductor, then {lean}`u` goes to the Picard class of the contraction $`J \cap O`. -/
 theorem residueUnitsToPic_eq_picClass {u : (𝓞 K ⧸ O.conductor)ˣ}
     {J : integralIdealsPrimeTo O.conductorModulus} {β : 𝓞 K}
     (hJ : (J : Ideal (𝓞 K)) = Ideal.span {β})
@@ -220,8 +233,8 @@ theorem residueUnitsToPic_eq_picClass {u : (𝓞 K ⧸ O.conductor)ˣ}
   rw [← rayClassToPic_idealClass, hJx, ← residueSignRayClass_residueSignHom, hsign,
     residueUnitsToPic_apply]
 
-/-- **Exactness at `Pic O`.** A Picard class extends to the trivial ideal class of `K` exactly
-when it is the class of a residue unit modulo the conductor. -/
+/-- *Exactness at {lean}`Pic O`.* A Picard class extends to the trivial ideal class of {lean}`K`
+exactly when it is the class of a residue unit modulo the conductor. -/
 theorem range_residueUnitsToPic : O.residueUnitsToPic.range = O.picToClassGroup.ker := by
   ext c
   constructor
@@ -241,29 +254,31 @@ theorem range_residueUnitsToPic : O.residueUnitsToPic.range = O.picToClassGroup.
     refine ⟨O.residueEquiv.symm a, ?_⟩
     rw [residueUnitsToPic_apply, MulEquiv.apply_symm_apply, O.conductorModulus_signs_eq_one s]
 
-/-- Exactness at `Pic O`, as a `Function.MulExact` statement. -/
+/-- Exactness at {lean}`Pic O`, as a {name}`Function.MulExact` statement. -/
 theorem mulExact_residueUnitsToPic_picToClassGroup :
     Function.MulExact O.residueUnitsToPic O.picToClassGroup :=
   MonoidHom.mulExact_iff.mpr O.range_residueUnitsToPic.symm
 
 /-! ### Residue units of the order -/
 
-/-- **The residue units of the order.** The units of `O ⧸ 𝔣`, embedded in `(𝓞 K ⧸ 𝔣)ˣ` by the
-injective map induced by the inclusion `O ⊆ 𝓞 K`; here `𝔣 = O.conductor`, viewed in `O` through
-its contraction. -/
+/-- *The residue units of the order.* The units of $`O / \mathfrak{f}`, embedded in
+$`(\mathcal{O} K / \mathfrak{f})^x` by the injective map induced by the inclusion
+$`O \subseteq \mathcal{O} K`; here $`\mathfrak{f}` = {lean}`O.conductor`, viewed in {lean}`O`
+through its contraction.
+-/
 def orderResidueUnits : Subgroup (𝓞 K ⧸ O.conductor)ˣ :=
   (Units.map (Ideal.quotientMap O.conductor
     (O.toRingOfIntegers.val : O.toRingOfIntegers →+* 𝓞 K) le_rfl).toMonoidHom).range
 
-/-- The residue units of the order are as many as the units of `O ⧸ 𝔣`. -/
+/-- The residue units of the order are as many as the units of $`O / \mathfrak{f}`. -/
 theorem card_orderResidueUnits :
     Nat.card O.orderResidueUnits = Nat.card (O.toRingOfIntegers ⧸
       O.conductor.comap (O.toRingOfIntegers.val : O.toRingOfIntegers →+* 𝓞 K))ˣ :=
   (Nat.card_congr (MonoidHom.ofInjective
     (Units.map_injective Ideal.quotientMap_injective)).toEquiv).symm
 
-/-- **A residue unit modulo the conductor lies in `(O ⧸ 𝔣)ˣ` exactly when it is the residue of an
-element of `O`.** -/
+/-- *A residue unit modulo the conductor lies in $`(O / \mathfrak{f})^x` exactly when it is the
+residue of an element of {lean}`O`.* -/
 theorem mem_orderResidueUnits_iff {u : (𝓞 K ⧸ O.conductor)ˣ} :
     u ∈ O.orderResidueUnits ↔
       ∃ β ∈ O.toRingOfIntegers, (u : 𝓞 K ⧸ O.conductor) = Ideal.Quotient.mk O.conductor β := by
@@ -293,9 +308,9 @@ theorem mem_orderResidueUnits_iff {u : (𝓞 K ⧸ O.conductor)ˣ} :
         rwa [map_mul, map_zero, hqv, Units.mul_left_eq_zero] at h
     exact ⟨hv.unit, Units.ext (by simpa using hqv)⟩
 
-/-- **The units of the order are the units of `𝓞 K` with residue in `(O ⧸ 𝔣)ˣ`.** A unit `ε` of
-`𝓞 K` whose residue modulo the conductor is the residue of an element of `O` lies in `O`, and so
-does `ε⁻¹`. -/
+/-- *The units of the order are the units of {lean}`𝓞 K` with residue in $`(O / \mathfrak{f})^x`.* A
+unit $`\varepsilon` of {lean}`𝓞 K` whose residue modulo the conductor is the residue of an element
+of {lean}`O` lies in {lean}`O`, and so does $`\varepsilon^{-1}`. -/
 theorem comap_orderResidueUnits :
     O.orderResidueUnits.comap (Units.map (Ideal.Quotient.mk O.conductor).toMonoidHom) =
       (Units.map (O.toRingOfIntegers.val : O.toRingOfIntegers →* 𝓞 K)).range := by
@@ -312,8 +327,8 @@ theorem comap_orderResidueUnits :
   · rintro ⟨w, rfl⟩
     exact O.mem_orderResidueUnits_iff.mpr ⟨_, (w : O.toRingOfIntegers).property, rfl⟩
 
-/-- A residue unit of the order has trivial Picard class: it is the residue of a generator in `O`
-of an ideal prime to the conductor. -/
+/-- A residue unit of the order has trivial Picard class: it is the residue of a generator in
+{lean}`O` of an ideal prime to the conductor. -/
 private theorem orderResidueUnits_le_ker_residueUnitsToPic :
     O.orderResidueUnits ≤ O.residueUnitsToPic.ker := by
   intro u hu
@@ -336,7 +351,7 @@ private theorem orderResidueUnits_le_ker_residueUnitsToPic :
     picClass_eq_one_iff]
   exact ⟨β, hβ, rfl⟩
 
-/-- The residue of a unit of `𝓞 K` has trivial Picard class. -/
+/-- The residue of a unit of {lean}`𝓞 K` has trivial Picard class. -/
 private theorem range_unitsMap_le_ker_residueUnitsToPic :
     (Units.map (Ideal.Quotient.mk O.conductor).toMonoidHom).range ≤ O.residueUnitsToPic.ker := by
   rintro _ ⟨ε, rfl⟩
@@ -347,9 +362,9 @@ private theorem range_unitsMap_le_ker_residueUnitsToPic :
   rw [MonoidHom.mem_ker, residueUnitsToPic_apply, ← O.unitsResidueSignHom_conductorModulus,
     MonoidHom.mem_ker.mp hε, map_one]
 
-/-- **Exactness at the residue units.** A residue unit modulo the conductor has trivial Picard
+/-- *Exactness at the residue units.* A residue unit modulo the conductor has trivial Picard
 class exactly when it is the product of a residue unit of the order and the residue of a unit of
-`𝓞 K`. -/
+{lean}`𝓞 K`. -/
 theorem ker_residueUnitsToPic :
     O.residueUnitsToPic.ker = O.orderResidueUnits ⊔
       (Units.map (Ideal.Quotient.mk O.conductor).toMonoidHom).range := by
@@ -383,11 +398,11 @@ theorem ker_residueUnitsToPic :
 
 /-! ### The class number formula -/
 
-/-- **The class number formula for orders.** For an order `O` with conductor `𝔣`,
+/-- *The class number formula for orders.* For an order {lean}`O` with conductor $`\mathfrak{f}`,
 
-`#Pic O · [(𝓞 K)ˣ : Oˣ] · #(O ⧸ 𝔣)ˣ = h_K · #(𝓞 K ⧸ 𝔣)ˣ`,
+$`\#\operatorname{Pic}(O) \cdot [(\mathcal{O} K)^\times : O^\times] \cdot \#(O / \mathfrak{f})^\times = h_K \cdot \#(\mathcal{O} K / \mathfrak{f})^\times`,
 
-where `Oˣ` is the image of the units of `O` in `(𝓞 K)ˣ`. -/
+where $`O^x` is the image of the units of {lean}`O` in {lean}`(𝓞 K)ˣ`. -/
 theorem card_pic_mul_index_mul_card_units :
     Nat.card (Pic O) *
         (Units.map (O.toRingOfIntegers.val : O.toRingOfIntegers →* 𝓞 K)).range.index *
@@ -409,8 +424,9 @@ theorem card_pic_mul_index_mul_card_units :
     ← Subgroup.relIndex_mul_index (le_sup_left : H ≤ H ⊔ U)]
   ring
 
-/-- **The units of an order have finite index** in the units of `𝓞 K`: by the class number
-formula for orders, `[(𝓞 K)ˣ : Oˣ]` divides `h_K · #(𝓞 K ⧸ 𝔣)ˣ`, which is nonzero. -/
+/-- *The units of an order have finite index* in the units of {lean}`𝓞 K`: by the class number
+formula for orders, $`[(\mathcal{O} K)^x : O^x]` divides
+$`h_K \cdot \#(\mathcal{O} K / \mathfrak{f})^\times`, which is nonzero. -/
 theorem index_range_unitsMap_ne_zero :
     (Units.map (O.toRingOfIntegers.val : O.toRingOfIntegers →* 𝓞 K)).range.index ≠ 0 := by
   have : Finite (𝓞 K ⧸ O.conductor) := Ideal.finiteQuotientOfFreeOfNeBot _ O.conductor_ne_bot

@@ -10,32 +10,38 @@ public import TauCeti.NumberTheory.NumberField.Global.RayClass.Rat
 
 import Mathlib.Data.Nat.Totient
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The conductor of the trivial subgroup of a ray class group of `ℚ`
+# The conductor of the trivial subgroup of a ray class group of $`\mathbb{Q}`
 
-The ray class group of `ℚ` modulo `(n)·∞` is `(ZMod n)ˣ` (`ratModulusEquivZMod`), and it is the
-Galois group of `ℚ(ζ_n)/ℚ`. This file computes the conductor of its trivial subgroup, that is,
-the least modulus `𝔣` of `ℚ` for which the transition map from `(n)·∞` to `𝔣` is injective:
+The ray class group of $`\mathbb{Q}` modulo $`(n)\cdot\infty` is {forward_lean}`(ZMod n)ˣ`
+({forward_lean (ns := TauCeti.GlobalNumberFields)}`ratModulusEquivZMod`), and it is the Galois group
+of $`\mathbb{Q}(\zeta_n)/\mathbb{Q}`. This file computes the conductor of its trivial subgroup, that
+is, the least modulus $`\mathfrak{f}` of $`\mathbb{Q}` for which the transition map from
+$`(n)\cdot\infty` to $`\mathfrak{f}` is injective:
 
-* for `n ≤ 2` it is the trivial modulus, as the ray class group is trivial;
-* for `n > 2` with `n` not `2` modulo `4` it is `(n)·∞`;
-* for `n > 2` with `n` equal to `2` modulo `4` it is `(n / 2)·∞`.
+* for $`n \le 2` it is the trivial modulus, as the ray class group is trivial;
+* for $`n > 2` with $`n` not $`2` modulo $`4` it is $`(n)\cdot\infty`;
+* for $`n > 2` with $`n` equal to $`2` modulo $`4` it is $`(n / 2)\cdot\infty`.
 
-The real place always occurs for `n > 2`, as the class of `-1` is nontrivial modulo `(n)·∞` but
-trivial modulo `(n)`. For `n = 2d` with `d` odd the reduction `(ZMod n)ˣ → (ZMod d)ˣ` is a
-bijection, which is why the finite part drops to `(d)`.
+The real place always occurs for $`n > 2`, as the class of $`-1` is nontrivial modulo
+$`(n)\cdot\infty` but trivial modulo $`(n)`. For $`n = 2d` with $`d` odd the reduction
+{forward_lean}`(ZMod n)ˣ → (ZMod d)ˣ` is a bijection, which is why the finite part drops to $`(d)`.
 
 ## Main results
 
-* `Subgroup.rayClassConductor_bot_ratModulus_of_le_two`,
-  `Subgroup.rayClassConductor_bot_ratModulus`, and
-  `Subgroup.rayClassConductor_bot_ratModulus_of_mod_four_eq_two`: the conductor
-  of the trivial subgroup of `RayClassGroup (ratModulus n _)`.
+* {forward}`Subgroup.rayClassConductor_bot_ratModulus_of_le_two`,
+  {forward}`Subgroup.rayClassConductor_bot_ratModulus`, and
+  {forward}`Subgroup.rayClassConductor_bot_ratModulus_of_mod_four_eq_two`: the conductor of the
+  trivial subgroup of
+  {forward_lean (ns := TauCeti.GlobalNumberFields)}`RayClassGroup (ratModulus n _)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §6.
 -/
 
 public section
@@ -47,7 +53,7 @@ namespace TauCeti.GlobalNumberFields
 
 variable {n : ℕ} (hn : n ≠ 0)
 
-/-- The ray class group of `ℚ` modulo `(n)·∞` has `φ n` elements. -/
+/-- The ray class group of $`\mathbb{Q}` modulo $`(n)\cdot\infty` has $`\varphi n` elements. -/
 @[simp] theorem card_rayClassGroup_ratModulus :
     Nat.card (RayClassGroup (ratModulus n hn)) = n.totient := by
   have : NeZero n := ⟨hn⟩
@@ -56,8 +62,9 @@ variable {n : ℕ} (hn : n ≠ 0)
 
 variable {hn}
 
-/-- **The transition map from `(n)·∞` to `(d)·∞` is injective exactly when `φ n = φ d`.** It is
-surjective, between finite groups of orders `φ n` and `φ d`. -/
+/-- *The transition map from $`(n)\cdot\infty` to $`(d)\cdot\infty` is injective exactly when
+$`\varphi n = \varphi d`.* It is surjective, between finite groups of orders $`\varphi n` and
+$`\varphi d`. -/
 theorem ker_classMap_ratModulus_eq_bot_iff {d : ℕ} {hd : d ≠ 0}
     (h : ratModulus d hd ∣ ratModulus n hn) :
     (classMap h).ker = ⊥ ↔ n.totient = d.totient := by
@@ -108,8 +115,8 @@ open TauCeti.GlobalNumberFields
 
 variable {n : ℕ} {hn : n ≠ 0}
 
-/-- **The conductor of the trivial subgroup modulo `(n)·∞` for `n ≤ 2` is trivial**: the ray class
-group is then trivial. -/
+/-- *The conductor of the trivial subgroup modulo $`(n)\cdot\infty` for $`n \le 2` is trivial*: the
+ray class group is then trivial. -/
 @[simp] theorem rayClassConductor_bot_ratModulus_of_le_two (h2 : n ≤ 2) :
     rayClassConductor (⊥ : Subgroup (RayClassGroup (ratModulus n hn))) = Modulus.one ℚ := by
   refine Modulus.eq_one_of_dvd_one ((rayClassConductor_dvd_iff (Modulus.one_dvd _) ⊥).mpr ?_)
@@ -140,8 +147,8 @@ private theorem exists_rayClassConductor_bot_ratModulus_eq (h2 : 2 < n) :
     exact absurd ((key h').mp (heq ▸ Modulus.dvd_refl _))
       (ker_classMap_spanNat_ne_bot h2 h')
 
-/-- **The conductor of the trivial subgroup modulo `(n)·∞` is `(n)·∞`** for `n > 2` not equal to
-`2` modulo `4`. -/
+/-- *The conductor of the trivial subgroup modulo $`(n)\cdot\infty` is $`(n)\cdot\infty`* for
+$`n > 2` not equal to $`2` modulo $`4`. -/
 @[simp] theorem rayClassConductor_bot_ratModulus (h2 : 2 < n) (h4 : n % 4 ≠ 2) :
     rayClassConductor (⊥ : Subgroup (RayClassGroup (ratModulus n hn))) = ratModulus n hn := by
   obtain ⟨d, hd, hdn, hφ, heq, -⟩ := exists_rayClassConductor_bot_ratModulus_eq h2
@@ -153,8 +160,9 @@ private theorem exists_rayClassConductor_bot_ratModulus_eq (h2 : 2 < n) :
     obtain ⟨k, hk⟩ := hodd
     omega
 
-/-- **The conductor of the trivial subgroup modulo `(n)·∞` is `(n / 2)·∞`** for `n > 2` equal to
-`2` modulo `4`: reduction `(ZMod n)ˣ → (ZMod (n / 2))ˣ` is then a bijection. -/
+/-- *The conductor of the trivial subgroup modulo $`(n)\cdot\infty` is $`(n / 2)\cdot\infty`* for
+$`n > 2` equal to $`2` modulo $`4`: reduction {lean}`(ZMod n)ˣ → (ZMod (n / 2))ˣ` is then a
+bijection. -/
 @[simp] theorem rayClassConductor_bot_ratModulus_of_mod_four_eq_two (h2 : 2 < n) (h4 : n % 4 = 2) :
     rayClassConductor (⊥ : Subgroup (RayClassGroup (ratModulus n hn))) =
       ratModulus (n / 2) (by omega) := by

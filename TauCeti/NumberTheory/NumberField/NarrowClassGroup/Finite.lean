@@ -8,21 +8,29 @@ module
 public import Mathlib.GroupTheory.PGroup
 public import Mathlib.NumberTheory.NumberField.ClassNumber
 public import TauCeti.NumberTheory.NumberField.NarrowClassGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The narrow class group of a number field is finite
 
-The narrow class group `Cl⁺(K)` is finite. It surjects onto the finite ordinary class group `Cl(K)`
-(`NarrowClassGroup.toClassGroup`), and by exactness (`toClassGroup_ker`) the kernel of that
-surjection is the image of the principal-class map `mkPrincipal`, which factors through
-`Kˣ ⧸ totallyPositiveUnits` — finite because `totallyPositiveUnits` has finite index
-(`finiteIndex_totallyPositiveUnits`).
+The narrow class group $`\operatorname{Cl}^+(K)` is finite. It surjects onto the finite ordinary
+class group $`\operatorname{Cl}(K)`
+({name (full := NumberField.NarrowClassGroup.toClassGroup)}`NarrowClassGroup.toClassGroup`), and by
+exactness ({name (full := NumberField.NarrowClassGroup.toClassGroup_ker)}`toClassGroup_ker`) the
+kernel of that surjection is the image of the principal-class map
+{name (full := NumberField.NarrowClassGroup.mkPrincipal)}`mkPrincipal`, which factors through the
+quotient of $`K^\times` by {name (full := NumberField.totallyPositiveUnits)}`totallyPositiveUnits` —
+finite because {name (full := NumberField.totallyPositiveUnits)}`totallyPositiveUnits` has finite
+index
+({name (full := NumberField.finiteIndex_totallyPositiveUnits)}`finiteIndex_totallyPositiveUnits`).
 
 ## Main results
 
-* `NumberField.NarrowClassGroup.instFinite`: `Cl⁺(K)` is finite.
-* `NumberField.NarrowClassGroup.exists_card_eq_card_classGroup_mul_two_pow`: the narrow
-  class number is the ordinary class number times a power of `2`.
+* {forward}`NumberField.NarrowClassGroup.instFinite`: $`\operatorname{Cl}^+(K)` is finite.
+* {forward}`NumberField.NarrowClassGroup.exists_card_eq_card_classGroup_mul_two_pow`: the narrow
+  class number is the ordinary class number times a power of $`2`.
 -/
 
 public section
@@ -34,7 +42,7 @@ namespace NumberField.NarrowClassGroup
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The narrow class group is **finite**. -/
+/-- The narrow class group is *finite*. -/
 instance instFinite : Finite (NarrowClassGroup K) := by
   have : Finite (ClassGroup (𝓞 K)) := Finite.of_fintype _
   refine (MonoidHom.finite_iff_finite_ker_range (toClassGroup (K := K))).mpr ⟨?_, inferInstance⟩
@@ -46,8 +54,8 @@ instance instFinite : Finite (NarrowClassGroup K) := by
   have : (mkPrincipal (K := K)).ker.FiniteIndex := Subgroup.finiteIndex_of_le htp
   exact (QuotientGroup.quotientKerEquivRange (mkPrincipal (K := K))).finite_iff.mp inferInstance
 
-/-- The kernel of the forgetful map `Cl⁺(K) → Cl(K)` is a `2`-group: it is `2`-torsion
-(`sq_eq_one_of_mem_ker_toClassGroup`). -/
+/-- The kernel of the forgetful map $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)` is a
+$`2`-group: it is $`2`-torsion ({name}`sq_eq_one_of_mem_ker_toClassGroup`). -/
 theorem isPGroup_two_ker_toClassGroup :
     IsPGroup 2 (MonoidHom.ker (toClassGroup (K := K))) := fun g =>
   ⟨1, Subtype.ext <| by
@@ -55,7 +63,7 @@ theorem isPGroup_two_ker_toClassGroup :
     exact sq_eq_one_of_mem_ker_toClassGroup g.property⟩
 
 /-- The narrow class number is the ordinary class number times the order of the kernel of the
-forgetful map `Cl⁺(K) → Cl(K)`. -/
+forgetful map $`\operatorname{Cl}^+(K) \to \operatorname{Cl}(K)`. -/
 theorem card_eq_card_classGroup_mul_card_ker :
     Nat.card (NarrowClassGroup K) =
       Nat.card (ClassGroup (𝓞 K)) * Nat.card (MonoidHom.ker (toClassGroup (K := K))) := by
@@ -63,8 +71,9 @@ theorem card_eq_card_classGroup_mul_card_ker :
     Nat.card_congr (QuotientGroup.quotientKerEquivOfSurjective (toClassGroup (K := K))
       toClassGroup_surjective).toEquiv]
 
-/-- **The narrow class number is the ordinary class number times a power of `2`.** The extra factor
-is the order of the elementary abelian `2`-group `ker(Cl⁺(K) → Cl(K))`. -/
+/-- *The narrow class number is the ordinary class number times a power of $`2`.* The extra factor
+is the order of the elementary abelian $`2`-group
+$`\ker(\operatorname{Cl}^+(K) \to \operatorname{Cl}(K))`. -/
 theorem exists_card_eq_card_classGroup_mul_two_pow :
     ∃ k, Nat.card (NarrowClassGroup K) = Nat.card (ClassGroup (𝓞 K)) * 2 ^ k := by
   obtain ⟨k, hk⟩ := IsPGroup.iff_card.1 (isPGroup_two_ker_toClassGroup (K := K))

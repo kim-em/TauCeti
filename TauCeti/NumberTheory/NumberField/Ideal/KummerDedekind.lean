@@ -10,50 +10,57 @@ public import TauCeti.RingTheory.Polynomial.FactorDegrees
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Factorization
 import TauCeti.NumberTheory.NumberField.Index.Exponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime counts and residue degrees by Kummer–Dedekind
 
 Mathlib's number-field Kummer–Dedekind theorem
-(`NumberField.Ideal.primesOverSpanEquivMonicFactorsMod`) is a bijection between the primes of
-`𝓞 K` above a rational prime `p` and the monic irreducible factors of `minpoly ℤ θ` modulo `p`,
-valid whenever `p` does not divide the conductor exponent of the algebraic integer `θ`. This file
-records both its cardinality form and its residue-degree multiset form: the number of primes above
-`p` is the number of distinct factors, and their residue degrees are the factors' degrees, using
-Mathlib's pointwise statement
-`NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_apply`. When the
-reduction is squarefree, its factor-degree multiset gives the splitting type directly. These
-forms are used to read splitting laws from a generator, for instance the quadratic laws of
-`TauCeti.NumberTheory.NumberField.Quadratic.Splitting`.
+({name}`NumberField.Ideal.primesOverSpanEquivMonicFactorsMod`) is a bijection between the primes of
+$`\mathcal{O} K` above a rational prime $`p` and the monic irreducible factors of
+$`\operatorname{minpoly}(\mathbb{Z}, \theta)` modulo $`p`, valid whenever $`p` does not divide the
+conductor exponent of the algebraic integer $`\theta`. This file records both its cardinality form
+and its residue-degree multiset form: the number of primes above $`p` is the number of distinct
+factors, and their residue degrees are the factors' degrees, using Mathlib's pointwise statement
+{name}`NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_apply`. When the reduction is
+squarefree, its factor-degree multiset gives the splitting type directly. These forms are used to
+read splitting laws from a generator, for instance the quadratic laws of
+{module -checked}`TauCeti.NumberTheory.NumberField.Quadratic.Splitting`.
 
-The first instance is the prime `2` for a generator `ω` with minimal polynomial `X² - X + c` and
-odd conductor exponent: the reduction `X² + X + c` mod `2` is `X (X + 1)` when `c` is even and the
-third cyclotomic polynomial `X² + X + 1`, irreducible over `𝔽₂`, when `c` is odd, so there are two
-primes above `2` in the first case and one in the second. The conductor exponent of such a
-generator is automatically odd, since `X² + X + c` is separable over `𝔽₂`.
+The first instance is the prime $`2` for a generator $`\omega` with minimal polynomial
+$`X^2 - X + c` and odd conductor exponent: the reduction $`X^2 + X + c` mod $`2` is $`X(X + 1)` when
+$`c` is even and the third cyclotomic polynomial $`X^2 + X + 1`, irreducible over $`\mathbb{F}_2`,
+when $`c` is odd, so there are two primes above $`2` in the first case and one in the second. The
+conductor exponent of such a generator is automatically odd, since $`X^2 + X + c` is separable over
+$`\mathbb{F}_2`.
 
 ## Main results
 
-* `RingOfIntegers.ncard_primesOver_eq_card_monicFactorsMod`: the number of primes of `𝓞 K` above
-  `p` equals the number of monic irreducible factors of `minpoly ℤ θ` mod `p`, for
-  `p ∤ exponent θ`.
-* `RingOfIntegers.map_inertiaDeg_primesOver_eq_map_natDegree_monicFactorsMod`: the multiset of
-  residue degrees is the multiset of degrees of those distinct factors.
-* `RingOfIntegers.map_inertiaDeg_primesOver_eq_factorDegrees`: when the reduction is squarefree,
-  the same multiset is the factor-degree multiset with multiplicity.
-* `NumberField.card_monicFactorsMod_two_of_minpoly_eq_X_sq_sub_X_add`: the reduction mod `2` of
-  `X² - X + c` has `if 2 ∣ c then 2 else 1` monic irreducible factors.
-* `NumberField.ncard_primesOver_two_of_minpoly_eq_X_sq_sub_X_add`: for a generator with minimal
-  polynomial `X² - X + c` and odd conductor exponent, the number of primes above `2` is
-  `if 2 ∣ c then 2 else 1`.
-* `NumberField.not_two_dvd_exponent_of_minpoly_eq_X_sq_sub_X_add`: a generator of `K` with
-  minimal polynomial `X² - X + c` has odd conductor exponent.
-* `NumberField.Ideal.absNorm_span_sub_intCast`: for `p ∤ exponent θ` and a root `a` of
-  `minpoly ℤ θ` modulo `p`, the prime `(p, θ - a)` has absolute norm `p`.
+* {forward}`RingOfIntegers.ncard_primesOver_eq_card_monicFactorsMod`: the number of primes of
+  $`\mathcal{O} K` above $`p` equals the number of monic irreducible factors of
+  $`\operatorname{minpoly}(\mathbb{Z}, \theta)` mod $`p`, for
+  $`p \nmid \operatorname{exponent}(\theta)`.
+* {forward}`RingOfIntegers.map_inertiaDeg_primesOver_eq_map_natDegree_monicFactorsMod`: the multiset
+  of residue degrees is the multiset of degrees of those distinct factors.
+* {forward}`RingOfIntegers.map_inertiaDeg_primesOver_eq_factorDegrees`: when the reduction is
+  squarefree, the same multiset is the factor-degree multiset with multiplicity.
+* {forward}`NumberField.card_monicFactorsMod_two_of_minpoly_eq_X_sq_sub_X_add`: the reduction mod
+  $`2` of $`X^2 - X + c` has {forward_lean}`if 2 ∣ c then 2 else 1` monic irreducible factors.
+* {forward}`NumberField.ncard_primesOver_two_of_minpoly_eq_X_sq_sub_X_add`: for a generator with
+  minimal polynomial $`X^2 - X + c` and odd conductor exponent, the number of primes above $`2` is
+  {forward_lean}`if 2 ∣ c then 2 else 1`.
+* {forward}`NumberField.not_two_dvd_exponent_of_minpoly_eq_X_sq_sub_X_add`: a generator of $`K` with
+  minimal polynomial $`X^2 - X + c` has odd conductor exponent.
+* {forward}`NumberField.Ideal.absNorm_span_sub_intCast`: for
+  $`p \nmid \operatorname{exponent}(\theta)` and a root $`a` of
+  $`\operatorname{minpoly}(\mathbb{Z}, \theta)` modulo $`p`, the prime $`(p, \theta - a)` has
+  absolute norm $`p`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §8, Proposition (8.3).
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §8, Proposition (8.3).
 -/
 
 public section
@@ -65,8 +72,9 @@ namespace RingOfIntegers
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The Kummer–Dedekind count.** When `p` does not divide the conductor exponent of `θ`, the
-primes of `𝓞 K` above `p` are counted by the monic irreducible factors of `minpoly ℤ θ` mod `p`. -/
+/-- *The Kummer–Dedekind count.* When {lean}`p` does not divide the conductor exponent of {lean}`θ`,
+the primes of {lean}`𝓞 K` above {lean}`p` are counted by the monic irreducible factors of
+{lean}`minpoly ℤ θ` mod {lean}`p`. -/
 theorem ncard_primesOver_eq_card_monicFactorsMod (θ : 𝓞 K) {p : ℕ} [Fact p.Prime]
     (hp : ¬ p ∣ NumberField.RingOfIntegers.exponent θ) :
     (primesOver (span {(p : ℤ)}) (𝓞 K)).ncard = (NumberField.RingOfIntegers.monicFactorsMod θ
@@ -75,8 +83,8 @@ theorem ncard_primesOver_eq_card_monicFactorsMod (θ : 𝓞 K) {p : ℕ} [Fact p
     Nat.card_congr (NumberField.Ideal.primesOverSpanEquivMonicFactorsMod hp)]
   exact Nat.card_eq_finsetCard _
 
-/-- The residue degrees of the primes above `p` are the degrees of the distinct monic
-irreducible factors of the minimal polynomial modulo `p`, when Kummer–Dedekind applies. -/
+/-- The residue degrees of the primes above {lean}`p` are the degrees of the distinct monic
+irreducible factors of the minimal polynomial modulo {lean}`p`, when Kummer–Dedekind applies. -/
 theorem map_inertiaDeg_primesOver_eq_map_natDegree_monicFactorsMod (θ : 𝓞 K)
     {p : ℕ} [Fact p.Prime] (hp : ¬ p ∣ NumberField.RingOfIntegers.exponent θ) :
     (Finset.univ : Finset ((span {(p : ℤ)}).primesOver (𝓞 K))).val.map
@@ -93,7 +101,7 @@ theorem map_inertiaDeg_primesOver_eq_map_natDegree_monicFactorsMod (θ : 𝓞 K)
   · intro Q _
     exact NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_apply hp Q
 
-/-- At a prime where the reduction of `minpoly ℤ θ` is squarefree, the splitting type is its
+/-- At a prime where the reduction of {lean}`minpoly ℤ θ` is squarefree, the splitting type is its
 multiset of factor degrees. The conductor-exponent hypothesis permits the Kummer–Dedekind
 correspondence. -/
 theorem map_inertiaDeg_primesOver_eq_factorDegrees (θ : 𝓞 K) {p : ℕ} [Fact p.Prime]
@@ -115,10 +123,10 @@ namespace NumberField
 variable {K : Type*} [Field K] [NumberField K]
 
 omit [NumberField K] in
-/-- **The monic irreducible factors of `X² - X + c` modulo `2`.** For `ω` with minimal polynomial
-`X² - X + c` over `ℤ`, the reduction of that polynomial modulo `2` has two monic irreducible
-factors when `c` is even, since `X² + X = X (X + 1)` over `𝔽₂`, and one when `c` is odd, since
-`X² + X + 1` has no root in `𝔽₂`. -/
+/-- *The monic irreducible factors of $`X^2 - X + c` modulo $`2`.* For {lean}`ω` with minimal
+polynomial $`X^2 - X + c` over $`\mathbb{Z}`, the reduction of that polynomial modulo $`2` has two
+monic irreducible factors when {lean}`c` is even, since $`X^2 + X = X (X + 1)` over $`\mathbb{F}_2`,
+and one when {lean}`c` is odd, since $`X^2 + X + 1` has no root in $`\mathbb{F}_2`. -/
 theorem card_monicFactorsMod_two_of_minpoly_eq_X_sq_sub_X_add {ω : 𝓞 K} {c : ℤ}
     (hmin : minpoly ℤ ω = X ^ 2 - X + C c) :
     (NumberField.RingOfIntegers.monicFactorsMod ω 2).card = if 2 ∣ c then 2 else 1 := by
@@ -166,8 +174,8 @@ theorem card_monicFactorsMod_two_of_minpoly_eq_X_sq_sub_X_add {ω : 𝓞 K} {c :
           decide)
     rw [h2]
 
-/-- A generator of `K` with minimal polynomial `X² - X + c` over `ℤ` has odd conductor exponent:
-its minimal polynomial is separable modulo `2`. -/
+/-- A generator of {lean}`K` with minimal polynomial $`X^2 - X + c` over $`\mathbb{Z}` has odd
+conductor exponent: its minimal polynomial is separable modulo $`2`. -/
 theorem not_two_dvd_exponent_of_minpoly_eq_X_sq_sub_X_add {ω : 𝓞 K} {c : ℤ}
     (hmin : minpoly ℤ ω = X ^ 2 - X + C c) (hgen : Algebra.adjoin ℚ {(ω : K)} = ⊤) :
     ¬ 2 ∣ NumberField.RingOfIntegers.exponent ω := by
@@ -184,10 +192,11 @@ theorem not_two_dvd_exponent_of_minpoly_eq_X_sq_sub_X_add {ω : 𝓞 K} {c : ℤ
     ⟨ω, hgen⟩ hsq ((TauCeti.NumberField.IntegralPrimitiveElement.dvd_index_iff_dvd_exponent
       ⟨ω, hgen⟩).mpr h)
 
-/-- **The number of primes above `2` for a generator with minimal polynomial `X² - X + c`.** Let
-`K` be generated over `ℚ` by an algebraic integer `ω` with minimal polynomial `X² - X + c` over
-`ℤ`, and suppose `2` does not divide the conductor exponent of `ω`. Then there are two primes of
-`𝓞 K` above `2` when `c` is even and one when `c` is odd. -/
+/-- *The number of primes above $`2` for a generator with minimal polynomial $`X^2 - X + c`.* Let
+{lean}`K` be generated over $`\mathbb{Q}` by an algebraic integer {lean}`ω` with minimal polynomial
+$`X^2 - X + c` over $`\mathbb{Z}`, and suppose $`2` does not divide the conductor exponent of
+{lean}`ω`. Then there are two primes of {lean}`𝓞 K` above $`2` when {lean}`c` is even and one when
+{lean}`c` is odd. -/
 theorem ncard_primesOver_two_of_minpoly_eq_X_sq_sub_X_add {ω : 𝓞 K} {c : ℤ}
     (hmin : minpoly ℤ ω = X ^ 2 - X + C c) (hexp : ¬ 2 ∣ NumberField.RingOfIntegers.exponent ω) :
     (primesOver (span {(2 : ℤ)}) (𝓞 K)).ncard = if 2 ∣ c then 2 else 1 := by
@@ -201,8 +210,9 @@ namespace NumberField.Ideal
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- If `p` does not divide the conductor exponent of `θ` and `a` is a root of `minpoly ℤ θ`
-modulo `p`, then the prime `(p, θ - a)` of residue degree one has absolute norm `p`. -/
+/-- If {lean}`p` does not divide the conductor exponent of {lean}`θ` and {lean}`a` is a root of
+{lean}`minpoly ℤ θ` modulo {lean}`p`, then the prime $`(p, \theta - a)` of residue degree one has
+absolute norm {lean}`p`. -/
 theorem absNorm_span_sub_intCast {θ : 𝓞 K} {p : ℕ} [Fact p.Prime]
     (hp : ¬ p ∣ NumberField.RingOfIntegers.exponent θ) {a : ℤ}
     (ha : ((minpoly ℤ θ).map (Int.castRingHom (ZMod p))).IsRoot a) :

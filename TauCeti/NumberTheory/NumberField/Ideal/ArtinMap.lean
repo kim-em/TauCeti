@@ -10,52 +10,60 @@ public import TauCeti.NumberTheory.NumberField.ArtinSymbol
 public import TauCeti.RingTheory.DedekindDomain.Ideal.Away
 import Mathlib.Algebra.Group.IsCommutative
 import TauCeti.Algebra.Group.Conj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal-theoretic Artin map away from a finite set of primes
 
-Let `L/K` be a finite abelian extension of number fields and let `S` be a finite set of finite
-places of `K` outside which `L/K` is unramified. At a prime `v ∉ S` the Artin symbol is a
+Let $`L/K` be a finite abelian extension of number fields and let $`S` be a finite set of finite
+places of $`K` outside which $`L/K` is unramified. At a prime $`v \notin S` the Artin symbol is a
 conjugacy class in an abelian group, hence a single automorphism, and extending that assignment
-multiplicatively over the unique factorization of fractional ideals gives the **Artin map**
+multiplicatively over the unique factorization of fractional ideals gives the *Artin map*
 
-`artinHomAway : idealsAway K S →* (L ≃ₐ[K] L)`
+{forward}`TauCeti.NumberFieldArithmetic.artinHomAway`, a monoid homomorphism into the group of
+$`K`-algebra automorphisms $`L \simeq_{\mathrm{alg}[K]} L`,
 
-on the group `idealsAway K S` of invertible fractional ideals of multiplicity zero along `S`.
+on the group $`\operatorname{idealsAway}(K, S)` of invertible fractional ideals of multiplicity zero
+along $`S`.
 
-The excluded set `S` is a parameter: no relation between `S` and the ramified primes is assumed
-beyond the hypothesis `hur` that every prime outside `S` is unramified. Specializing `S` to the
+The excluded set $`S` is a parameter: no relation between $`S` and the ramified primes is assumed
+beyond the hypothesis hur that every prime outside $`S` is unramified. Specializing $`S` to the
 support of the relative discriminant, or to the support of a modulus, is a separate matter.
 
-Commutativity of `Gal(L/K)` enters as an explicit hypothesis `hab` rather than as an instance,
-because the ambient group is a Galois group of a general extension. Where the construction needs
-a bundled commutative structure — for the bijection between the group and its conjugacy classes,
-and for the finitely supported product over all primes — the scoped `Group` plus
-`IsMulCommutative` instance supplies it.
+Commutativity of $`\operatorname{Gal}(L/K)` enters as an explicit hypothesis hab rather than as an
+instance, because the ambient group is a Galois group of a general extension. Where the construction
+needs a bundled commutative structure — for the bijection between the group and its conjugacy
+classes, and for the finitely supported product over all primes — the scoped {name}`Group` plus
+{name}`IsMulCommutative` instance supplies it.
 
 Nothing about the kernel, the image, or a factorization through ray class groups is proved here.
 
-The construction follows Jürgen Neukirch, *Algebraic Number Theory*, Chapter VI, §7.
+The construction follows Jürgen Neukirch, _Algebraic Number Theory_, Chapter VI, §7.
 
 ## Main definitions
 
-* `TauCeti.NumberFieldArithmetic.artinElement`: the Artin automorphism at an unramified prime.
-* `TauCeti.NumberFieldArithmetic.artinElementAway`: the local Artin automorphism, extended by `1`
-  on `S`.
-* `TauCeti.NumberFieldArithmetic.artinHomAway`: the Artin map on `idealsAway K S`.
-* `TauCeti.NumberFieldArithmetic.artinHomAwayIntegral`: its restriction to the integral ideals
-  prime to `S`.
+* {forward}`TauCeti.NumberFieldArithmetic.artinElement`: the Artin automorphism at an unramified
+  prime.
+* {forward}`TauCeti.NumberFieldArithmetic.artinElementAway`: the local Artin automorphism, extended
+  by $`1` on $`S`.
+* {forward}`TauCeti.NumberFieldArithmetic.artinHomAway`: the Artin map on
+  $`\operatorname{idealsAway}(K, S)`.
+* {forward}`TauCeti.NumberFieldArithmetic.artinHomAwayIntegral`: its restriction to the integral
+  ideals prime to $`S`.
 
 ## Main results
 
-* `TauCeti.NumberFieldArithmetic.artinHomAway_apply`: the value at an ideal is the product of the
-  local Artin automorphisms with the multiplicities of the ideal as exponents.
-* `TauCeti.NumberFieldArithmetic.artinHomAway_apply_prime`: the value at a prime outside `S` is
-  the Frobenius there.
-* `TauCeti.NumberFieldArithmetic.artinHomAway_eq_of_apply_prime`: those values determine the map.
-* `TauCeti.NumberFieldArithmetic.artinHomAway_mono`: enlarging `S` restricts the map.
-* `TauCeti.NumberFieldArithmetic.artinHomAway_restrict`: restriction of automorphisms to an
-  intermediate field carries the Artin map of `L/K` to the Artin map of `M/K`.
+* {forward}`TauCeti.NumberFieldArithmetic.artinHomAway_apply`: the value at an ideal is the product
+  of the local Artin automorphisms with the multiplicities of the ideal as exponents.
+* {forward}`TauCeti.NumberFieldArithmetic.artinHomAway_apply_prime`: the value at a prime outside
+  $`S` is the Frobenius there.
+* {forward}`TauCeti.NumberFieldArithmetic.artinHomAway_eq_of_apply_prime`: those values determine
+  the map.
+* {forward}`TauCeti.NumberFieldArithmetic.artinHomAway_mono`: enlarging $`S` restricts the map.
+* {forward}`TauCeti.NumberFieldArithmetic.artinHomAway_restrict`: restriction of automorphisms to an
+  intermediate field carries the Artin map of $`L/K` to the Artin map of $`M/K`.
 -/
 
 public section
@@ -76,10 +84,10 @@ variable {L : Type*} [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
     ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver v.asIdeal], Algebra.IsUnramifiedAt (𝓞 K) Q)
 
 open scoped Classical in
-/-- The Artin automorphism at an unramified prime of `K` in an abelian extension `L/K`.
+/-- The Artin automorphism at an unramified prime of {lean}`K` in an abelian extension $`L/K`.
 
 This is the unique element of the Artin symbol, taken through the bijection
-`ConjClasses.mkEquiv` between an abelian group and its conjugacy classes. -/
+{name}`ConjClasses.mkEquiv` between an abelian group and its conjugacy classes. -/
 noncomputable def artinElement (hab : ∀ σ τ : L ≃ₐ[K] L, Commute σ τ)
     (𝔭 : Ideal (𝓞 K)) [𝔭.IsMaximal]
     (hur : ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver 𝔭],
@@ -130,12 +138,13 @@ theorem artinElement_eq_of_isArithFrobAt (𝔭 : Ideal (𝓞 K)) [𝔭.IsMaximal
   exact isArithFrobAt_eq_of_isUnramifiedAt (isArithFrobAt_artinElement hab 𝔭 hur P) hσP
 
 open scoped Classical in
-/-- The Artin automorphism at a finite place of `K`, extended by `1` inside the excluded set `S`.
+/-- The Artin automorphism at a finite place of {lean}`K`, extended by $`1` inside the excluded set
+{lean}`S`.
 
-At `v ∉ S` this is the unique element of the Artin symbol of `v`, taken through the bijection
-`ConjClasses.mkEquiv` between an abelian group and its conjugacy classes. The commutativity
-hypothesis `hab` is what makes that bijection available, so without it there is no automorphism
-here to name and only the class `artinSymbol` is defined. -/
+At $`v \notin S` this is the unique element of the Artin symbol of {lean}`v`, taken through the
+bijection {name}`ConjClasses.mkEquiv` between an abelian group and its conjugacy classes. The
+commutativity hypothesis {lean}`hab` is what makes that bijection available, so without it there is
+no automorphism here to name and only the class {name}`artinSymbol` is defined. -/
 noncomputable def artinElementAway (hab : ∀ σ τ : L ≃ₐ[K] L, Commute σ τ)
     (S : Finset (HeightOneSpectrum (𝓞 K)))
     (hur : ∀ v : HeightOneSpectrum (𝓞 K), v ∉ S →
@@ -149,7 +158,7 @@ theorem artinElementAway_eq_one_of_mem {v : HeightOneSpectrum (𝓞 K)} (hv : v 
     artinElementAway (L := L) hab S hur v = 1 :=
   dite_eq_left hv
 
-/-- Outside the excluded set, `artinElementAway` is the ordinary Artin automorphism at the
+/-- Outside the excluded set, {name}`artinElementAway` is the ordinary Artin automorphism at the
 prime. -/
 theorem artinElementAway_eq_artinElement {v : HeightOneSpectrum (𝓞 K)} (hv : v ∉ S) :
     artinElementAway (L := L) hab S hur v = artinElement hab v.asIdeal (hur v hv) := by
@@ -163,9 +172,10 @@ theorem artinSymbol_eq_mk_artinElementAway {v : HeightOneSpectrum (𝓞 K)} (hv 
   exact artinSymbol_eq_mk_artinElement hab v.asIdeal (hur v hv)
 
 include hab in
-/-- **The Artin automorphism at `v ∉ S` is an arithmetic Frobenius at every prime above `v`.**
-For a general Galois extension only the conjugacy class of a Frobenius is attached to `v`; here
-the class is a single element, so it is a Frobenius at each prime above `v` at once. -/
+/-- *The Artin automorphism at $`v \notin S` is an arithmetic Frobenius at every prime above
+{lean}`v`.* For a general Galois extension only the conjugacy class of a Frobenius is attached to
+{lean}`v`; here the class is a single element, so it is a Frobenius at each prime above {lean}`v` at
+once. -/
 theorem isArithFrobAt_artinElementAway {v : HeightOneSpectrum (𝓞 K)} (hv : v ∉ S)
     (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver v.asIdeal] :
     IsArithFrobAt (𝓞 K) (artinElementAway hab S hur v) Q := by
@@ -173,9 +183,10 @@ theorem isArithFrobAt_artinElementAway {v : HeightOneSpectrum (𝓞 K)} (hv : v 
   exact isArithFrobAt_artinElement hab v.asIdeal (hur v hv) Q
 
 include hab in
-/-- **The Artin automorphism at `v ∉ S` is the Frobenius there.** Any arithmetic Frobenius at any
-prime above `v` equals it, which is what makes the assignment `v ↦ artinElementAway hab S hur v`
-well defined without a choice of prime above `v`. -/
+/-- *The Artin automorphism at $`v \notin S` is the Frobenius there.* Any arithmetic Frobenius at
+any prime above {lean}`v` equals it, which is what makes the assignment
+{lean}`fun v ↦ artinElementAway hab S hur v` well defined without a choice of prime above {lean}`v`.
+-/
 theorem artinElementAway_eq_of_isArithFrobAt {v : HeightOneSpectrum (𝓞 K)} (hv : v ∉ S)
     (Q : Ideal (𝓞 L)) [Q.LiesOver v.asIdeal] {σ : L ≃ₐ[K] L}
     (hσ : IsArithFrobAt (𝓞 K) σ Q) :
@@ -183,9 +194,9 @@ theorem artinElementAway_eq_of_isArithFrobAt {v : HeightOneSpectrum (𝓞 K)} (h
   rw [artinElementAway, dite_eq_right hv]
   exact artinElement_eq_of_isArithFrobAt hab v.asIdeal (hur v hv) Q hσ
 
-/-- **The ideal-theoretic Artin map.** The multiplicative extension of `artinElementAway` along
+/-- *The ideal-theoretic Artin map.* The multiplicative extension of {name}`artinElementAway` along
 the unique factorization of an invertible fractional ideal, on the group of fractional ideals
-with multiplicity zero at every prime of `S`. -/
+with multiplicity zero at every prime of {lean}`S`. -/
 noncomputable def artinHomAway : idealsAway K S →* (L ≃ₐ[K] L) :=
   letI := IsMulCommutative.of_comm fun σ τ ↦ (hab σ τ).eq
   MonoidHom.mk' (fun I ↦ ∏ᶠ v : HeightOneSpectrum (𝓞 K), artinElementAway hab S hur v ^
@@ -197,9 +208,9 @@ noncomputable def artinHomAway : idealsAway K S →* (L ≃ₐ[K] L) :=
       rw [Subgroup.coe_mul, Units.val_mul,
         FractionalIdeal.count_mul K v (Units.ne_zero _) (Units.ne_zero _), zpow_add]
 
-/-- **The Artin map is the product of the local Artin automorphisms, with the multiplicities of
-the ideal as exponents.** The product is over all finite places of `K`, all but finitely many
-factors being trivial. It is taken in the commutative structure that `hab` itself supplies, so
+/-- *The Artin map is the product of the local Artin automorphisms, with the multiplicities of
+the ideal as exponents.* The product is over all finite places of {lean}`K`, all but finitely many
+factors being trivial. It is taken in the commutative structure that {lean}`hab` itself supplies, so
 no bundled commutativity is asked of the caller. -/
 theorem artinHomAway_apply (I : idealsAway K S) :
     artinHomAway (L := L) hab S hur I =
@@ -210,7 +221,7 @@ theorem artinHomAway_apply (I : idealsAway K S) :
   -- above supplies the same commutative structure as the one in the definition.
   (rfl)
 
-/-- **The value of the Artin map at a prime outside `S` is its local Artin automorphism.** -/
+/-- *The value of the Artin map at a prime outside {lean}`S` is its local Artin automorphism.* -/
 theorem artinHomAway_apply_eq_artinElementAway (I : idealsAway K S)
     (v : HeightOneSpectrum (𝓞 K))
     (hI : ((I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) : FractionalIdeal (𝓞 K)⁰ K) =
@@ -222,7 +233,7 @@ theorem artinHomAway_apply_eq_artinElementAway (I : idealsAway K S)
   intro w hw
   rw [hI, FractionalIdeal.count_maximal_coprime K w (Ne.symm hw), zpow_zero]
 
-/-- **The value of the Artin map at a prime outside `S` is the Frobenius there.** -/
+/-- *The value of the Artin map at a prime outside {lean}`S` is the Frobenius there.* -/
 theorem artinHomAway_apply_prime (I : idealsAway K S) (v : HeightOneSpectrum (𝓞 K))
     (hI : ((I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) : FractionalIdeal (𝓞 K)⁰ K) =
       (v.asIdeal : FractionalIdeal (𝓞 K)⁰ K))
@@ -232,8 +243,8 @@ theorem artinHomAway_apply_prime (I : idealsAway K S) (v : HeightOneSpectrum (�
   rw [artinHomAway_apply_eq_artinElementAway hab S hur I v hI,
     artinElementAway_eq_of_isArithFrobAt hab S hur (notMem_of_coe_eq_asIdeal I.property hI) Q hσ]
 
-/-- **The values on the primes outside `S` determine the Artin map.** The carrier is generated by
-those primes, so a homomorphism taking the Frobenius value at each of them is the Artin map. -/
+/-- *The values on the primes outside {lean}`S` determine the Artin map.* The carrier is generated
+by those primes, so a homomorphism taking the Frobenius value at each of them is the Artin map. -/
 theorem artinHomAway_eq_of_apply_prime (φ : idealsAway K S →* (L ≃ₐ[K] L))
     (hφ : ∀ (I : idealsAway K S) (v : HeightOneSpectrum (𝓞 K)), v ∉ S →
       ((I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) : FractionalIdeal (𝓞 K)⁰ K) =
@@ -246,8 +257,8 @@ theorem artinHomAway_eq_of_apply_prime (φ : idealsAway K S →* (L ≃ₐ[K] L)
   obtain ⟨σ, hσ⟩ := exists_isArithFrobAt K Q (Ideal.ne_bot_of_liesOver_of_ne_bot v.ne_bot Q)
   rw [hφ I v hv hI Q ‹_› ‹_› σ hσ, artinHomAway_apply_prime hab S hur I v hI Q σ hσ]
 
-/-- **Enlarging the excluded set restricts the Artin map.** For `S ⊆ S'` the Artin map for `S'`
-is the Artin map for `S` composed with the inclusion of carriers. -/
+/-- *Enlarging the excluded set restricts the Artin map.* For $`S \subseteq S'` the Artin map for
+{lean}`S'` is the Artin map for {lean}`S` composed with the inclusion of carriers. -/
 theorem artinHomAway_mono (S' : Finset (HeightOneSpectrum (𝓞 K))) (h : S ⊆ S')
     (hur' : ∀ v : HeightOneSpectrum (𝓞 K), v ∉ S' →
       ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver v.asIdeal], Algebra.IsUnramifiedAt (𝓞 K) Q) :
@@ -268,10 +279,10 @@ variable {L : Type*} [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
   (hur : ∀ v : HeightOneSpectrum (𝓞 K), v ∉ S →
     ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver v.asIdeal], Algebra.IsUnramifiedAt (𝓞 K) Q)
 
-/-- **The Artin map is functorial in the top field.** Restriction of automorphisms to a normal
-intermediate field `M` carries the Artin map of `L/K` to the Artin map of `M/K`, over the same
-excluded set and with both the commutativity and the unramifiedness hypothesis for `M/K` derived
-from the ones for `L/K`. -/
+/-- *The Artin map is functorial in the top field.* Restriction of automorphisms to a normal
+intermediate field {lean}`M` carries the Artin map of $`L/K` to the Artin map of $`M/K`, over the
+same excluded set and with both the commutativity and the unramifiedness hypothesis for $`M/K`
+derived from the ones for $`L/K`. -/
 theorem artinHomAway_restrict (M : Type*) [Field M] [NumberField M] [Algebra K M] [Algebra M L]
     [IsScalarTower K M L] [IsGalois K M] :
     (AlgEquiv.restrictNormalHom (F := K) (K₁ := L) M).comp (artinHomAway (L := L) hab S hur) =
@@ -303,21 +314,21 @@ variable {L : Type*} [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
   (hur : ∀ v : HeightOneSpectrum (𝓞 K), v ∉ S →
     ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver v.asIdeal], Algebra.IsUnramifiedAt (𝓞 K) Q)
 
-/-- **The integral Artin homomorphism.** The Artin map read on the monoid of nonzero integral
-ideals divisible by no prime of `S`; this is the shape the classical statements take. -/
+/-- *The integral Artin homomorphism.* The Artin map read on the monoid of nonzero integral
+ideals divisible by no prime of {lean}`S`; this is the shape the classical statements take. -/
 noncomputable def artinHomAwayIntegral : integralIdealsAway (R := 𝓞 K) S →* (L ≃ₐ[K] L) :=
   (artinHomAway (L := L) hab S hur).comp (integralIdealsAwayHom K S)
 
-/-- **The integral Artin homomorphism is the Artin map read through the inclusion of the integral
-ideals prime to `S` into `idealsAway K S`.** -/
+/-- *The integral Artin homomorphism is the Artin map read through the inclusion of the integral
+ideals prime to {lean}`S` into {lean}`idealsAway K S`.* -/
 @[simp]
 theorem artinHomAwayIntegral_apply (I : integralIdealsAway (R := 𝓞 K) S) :
     artinHomAwayIntegral (L := L) hab S hur I =
       artinHomAway (L := L) hab S hur (integralIdealsAwayHom K S I) :=
   (rfl)
 
-/-- **The value of the integral Artin homomorphism at a prime outside `S` is the Frobenius
-there.** -/
+/-- *The value of the integral Artin homomorphism at a prime outside {lean}`S` is the Frobenius
+there.* -/
 theorem artinHomAwayIntegral_apply_prime (v : HeightOneSpectrum (𝓞 K))
     (hmem : v.asIdeal ∈ integralIdealsAway (R := 𝓞 K) S)
     (Q : Ideal (𝓞 L)) [Q.LiesOver v.asIdeal] (σ : L ≃ₐ[K] L)

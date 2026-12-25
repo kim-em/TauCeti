@@ -6,15 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.Global.Orders.AwayConductor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fractional ideals of an order away from its conductor
 
-For an order `O`, the invertible fractional ideals prime to its conductor are the quotients
-`A / B` of integral ideals of `O` coprime to the conductor. Extension to the maximal order gives
-an isomorphism from this subgroup to `idealsPrimeTo O.conductorModulus`. Its inverse contracts
-an integral numerator and denominator separately and then takes their quotient. In particular,
-it is not unrestricted set-theoretic contraction of a fractional ideal.
+For an order $`O`, the invertible fractional ideals prime to its conductor are the quotients
+$`A / B` of integral ideals of $`O` coprime to the conductor. Extension to the maximal order gives
+an isomorphism from this subgroup to the group
+{name (full := TauCeti.GlobalNumberFields.idealsPrimeTo)}`idealsPrimeTo` of fractional ideals of
+the maximal order prime to the conductor modulus
+{name (full := TauCeti.GlobalNumberFields.NumberFieldOrder.conductorModulus)}`NumberFieldOrder.conductorModulus`
+of $`O`. Its inverse contracts an integral numerator and denominator separately and then takes
+their quotient. In particular, it is not unrestricted set-theoretic contraction of a fractional
+ideal.
 
 The integral extension/contraction comparison supplies the isomorphism of integral monoids.
 Mathlib's universal property of monoid localization extends it to the fractional groups, so the
@@ -23,17 +30,17 @@ condition are built into both carriers; no assertion about noninvertible ideals 
 
 ## Main results
 
-* `NumberFieldOrder.fractionalIdealsAwayConductorEquiv`: the fractional extension/contraction
-  comparison away from the conductor.
-* `NumberFieldOrder.fractionalIdealsAwayConductorEquiv_integralIdealsAwayConductorHom`:
+* {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.fractionalIdealsAwayConductorEquiv)}`NumberFieldOrder.fractionalIdealsAwayConductorEquiv`:
+  the fractional extension/contraction comparison away from the conductor.
+* {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.fractionalIdealsAwayConductorEquiv_integralIdealsAwayConductorHom)}`NumberFieldOrder.fractionalIdealsAwayConductorEquiv_integralIdealsAwayConductorHom`:
   compatibility with integral extension.
-* `NumberFieldOrder.fractionalIdealsAwayConductorEquiv_symm_integralIdealsAwayHom`:
+* {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.fractionalIdealsAwayConductorEquiv_symm_integralIdealsAwayHom)}`NumberFieldOrder.fractionalIdealsAwayConductorEquiv_symm_integralIdealsAwayHom`:
   compatibility with integral contraction.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §12, Proposition 12.10.
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §12, Proposition 12.10.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
 -/
 
 public section
@@ -46,8 +53,8 @@ namespace TauCeti.GlobalNumberFields.NumberFieldOrder
 
 variable {K : Type*} [Field K] [NumberField K] (O : NumberFieldOrder K)
 
-/-- The invertible fractional ideals of `O` prime to its conductor: quotients of integral ideals
-coprime to the conductor. -/
+/-- The invertible fractional ideals of {lean}`O` prime to its conductor: quotients of integral
+ideals coprime to the conductor. -/
 def fractionalIdealsAwayConductor : Subgroup O.invertibleProperFractionalIdeals where
   carrier := {I | ∃ A B : O.integralIdealsAwayConductor,
     I = O.integralIdealsAwayConductorToInvertible A /
@@ -108,7 +115,7 @@ private theorem fractionalLocalizationMap_apply (I : O.integralIdealsAwayConduct
     O.fractionalLocalizationMap I = O.integralIdealsAwayConductorHom I :=
   (rfl)
 
-/-- **Extension and contraction of invertible fractional ideals away from the conductor.**
+/-- *Extension and contraction of invertible fractional ideals away from the conductor.*
 On quotients of integral ideals, extension extends numerator and denominator; the inverse
 contracts both separately. -/
 def fractionalIdealsAwayConductorEquiv :

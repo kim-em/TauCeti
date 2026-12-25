@@ -14,42 +14,50 @@ import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.NumberTheory.NumberField.FractionalIdeal.Basic
 import TauCeti.RingTheory.FractionalIdeal.Norm
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Mult
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Arakelov degree of a hermitian line
 
-For a hermitian metric `h` on an `𝓞 K`-module `E` and a section `s : E`, the expression
-`deg(s) = log #(E / 𝓞 K • s) - Σ_σ log ‖s‖_σ`, summed over the complex embeddings `σ`, is the
-Arakelov degree of the hermitian line `(E, h)` when `E` has rank one and `s ≠ 0`. Summed over the
-infinite places it is `log #(E / 𝓞 K • s) - Σ_v mult(v) log ‖s‖_v`, the multiplicity `mult(v)`
-counting the embeddings inducing `v`. It is `TauCeti.sectionDegreeOfNorms` for the norms
-`x ↦ ‖1 ⊗ x‖_σ`.
+For a hermitian metric $`h` on an $`\mathcal{O} K`-module $`E` and a section $`s : E`, the
+expression $`\deg(s) = \log \#(E / \mathcal{O} K \cdot s) - \sum_{\sigma} \log \|s\|_{\sigma}`,
+summed over the complex embeddings $`\sigma`, is the Arakelov degree of the hermitian line $`(E, h)`
+when $`E` has rank one and $`s \ne 0`. Summed over the infinite places it is
+$`\log \#(E / \mathcal{O} K \cdot s) - \sum_{v} \operatorname{mult}(v) \log \|s\|_{v}`, the
+multiplicity $`\operatorname{mult}(v)` counting the embeddings inducing $`v`. It is
+{name}`TauCeti.sectionDegreeOfNorms` for the norms $`x \mapsto \|1 \otimes x\|_{\sigma}`.
 
 ## Main definitions
 
-* `TauCeti.HermitianMetric.sectionDegree`: the degree computed with a section.
+* {forward}`TauCeti.HermitianMetric.sectionDegree`: the degree computed with a section.
 
 ## Main statements
 
-* `TauCeti.HermitianMetric.sectionDegree_eq_sum_infinitePlace`: the sum over infinite places.
-* `TauCeti.HermitianMetric.sectionDegree_trivial_one`: `deg(Ō_K) = 0`.
-* `TauCeti.HermitianMetric.sectionDegree_rescale`: `deg(Ē(c)) = deg(Ē) + [K : ℚ] c`.
-* `TauCeti.HermitianMetric.IsometryEquiv.sectionDegree_map`: isometric lines have equal degree.
-* `TauCeti.HermitianMetric.sectionDegree_fractionalIdeal`:
-  `deg(𝔞, e^{-λ_v} |·|_v) = -log N(𝔞) + Σ_v mult(v) λ_v`.
-* `TauCeti.HermitianMetric.sectionDegree_eq_sectionDegree`,
-  `TauCeti.HermitianBundle.sectionDegree_eq_sectionDegree`: on a line, any two nonzero sections
-  compute the same degree (the product formula).
-* `TauCeti.HermitianMetric.sectionDegree_map_eq_add_log_cardQuot_range`: the lattice index term
-  `deg(L') = deg(L) + log #(L' / L)`.
-* `TauCeti.HermitianBundle.sectionDegree_trivial`: every nonzero section of `Ō_K` has degree `0`.
+* {forward}`TauCeti.HermitianMetric.sectionDegree_eq_sum_infinitePlace`: the sum over infinite
+  places.
+* {forward}`TauCeti.HermitianMetric.sectionDegree_trivial_one`: $`\deg(\overline{O}_K) = 0`.
+* {forward}`TauCeti.HermitianMetric.sectionDegree_rescale`:
+  $`\deg(\overline{E}(c)) = \deg(\overline{E}) + [K : \mathbb{Q}]\, c`.
+* {forward}`TauCeti.HermitianMetric.IsometryEquiv.sectionDegree_map`: isometric lines have equal
+  degree.
+* {forward}`TauCeti.HermitianMetric.sectionDegree_fractionalIdeal`:
+  $`\deg(\mathfrak{a}, e^{-\lambda_v} |\cdot|_v) = -\log N(\mathfrak{a}) + \sum_{v} \operatorname{mult}(v) \lambda_v`.
+* {forward}`TauCeti.HermitianMetric.sectionDegree_eq_sectionDegree`,
+  {forward}`TauCeti.HermitianBundle.sectionDegree_eq_sectionDegree`: on a line, any two nonzero
+  sections compute the same degree (the product formula).
+* {forward}`TauCeti.HermitianMetric.sectionDegree_map_eq_add_log_cardQuot_range`: the lattice index
+  term $`\deg(L') = \deg(L) + \log \#(L' / L)`.
+* {forward}`TauCeti.HermitianBundle.sectionDegree_trivial`: every nonzero section of
+  $`\overline{O}_K` has degree $`0`.
 
 ## References
 
-* P. Deligne, *Preuves des conjectures de Tate et de Shafarevitch*, Séminaire Bourbaki 616,
+* P. Deligne, _Preuves des conjectures de Tate et de Shafarevitch_, Séminaire Bourbaki 616,
   §1.1, pp. 25–26, and §2.1, p. 36.
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127, §1.1–1.2, Corollaire, p. 14.
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127, §1.1–1.2, Corollaire, p. 14.
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795, Appendice A.3, p. 147.
 -/
 
@@ -63,19 +71,20 @@ namespace TauCeti.HermitianMetric
 variable {K : Type*} [Field K] [NumberField K] {E F : Type*} [AddCommGroup E] [Module (𝓞 K) E]
   [AddCommGroup F] [Module (𝓞 K) F] (h : HermitianMetric K E)
 
-/-- The expression `log #(E / 𝓞 K • s) - Σ_σ log ‖s‖_σ` attached to a section `s`, the sum
-running over all field embeddings `σ : K →+* ℂ`. For a nonzero section of a hermitian line
-bundle this is its Arakelov degree. -/
+/-- The expression $`\log \#(E / \mathcal{O} K \cdot s) - \sum_{\sigma} \log \|s\|_{\sigma}`
+attached to a section {lean}`s`, the sum running over all field embeddings $`\sigma` of type
+{lean}`K →+* ℂ`. For a nonzero section of a hermitian line bundle this is its Arakelov degree. -/
 def sectionDegree (s : E) : ℝ :=
   sectionDegreeOfNorms (fun σ x => h.norm σ (1 ⊗ₜ x)) s
 
-/-- The degree computed with `s` is `log #(E / 𝓞 K • s) - Σ_σ log ‖s‖_σ`. -/
+/-- The degree computed with {lean}`s` is
+$`\log \#(E / \mathcal{O} K \cdot s) - \sum_{\sigma} \log \|s\|_{\sigma}`. -/
 theorem sectionDegree_def (s : E) : h.sectionDegree s =
     Real.log (Submodule.span (𝓞 K) {s}).cardQuot - ∑ σ : K →+* ℂ, Real.log (h.norm σ (1 ⊗ₜ s)) :=
   sectionDegreeOfNorms_def _ _
 
-/-- The degree computed with `s`, summed over the infinite places with their multiplicities:
-`log #(E / 𝓞 K • s) - Σ_v mult(v) log ‖s‖_v`. -/
+/-- The degree computed with {lean}`s`, summed over the infinite places with their multiplicities:
+$`\log \#(E / \mathcal{O} K \cdot s) - \sum_{v} \operatorname{mult}(v) \log \|s\|_{v}`. -/
 theorem sectionDegree_eq_sum_infinitePlace (s : E) : h.sectionDegree s =
     Real.log (Submodule.span (𝓞 K) {s}).cardQuot -
       ∑ v : InfinitePlace K, v.mult * Real.log (h.placeNorm v s) := by
@@ -85,16 +94,16 @@ theorem sectionDegree_eq_sum_infinitePlace (s : E) : h.sectionDegree s =
   simpa only [nsmul_eq_mul] using
     InfinitePlace.sum_comp_mk (fun v ↦ Real.log (h.placeNorm v s))
 
-/-- Rescaling the metric by `e^{-c}` adds `[K : ℚ] c` to the degree computed with a nonzero
-section of a flat module. -/
+/-- Rescaling the metric by $`e^{-c}` adds $`[K : \mathbb{Q}] c` to the degree computed with a
+nonzero section of a flat module. -/
 theorem sectionDegree_rescale [Module.Flat (𝓞 K) E] (c : ℝ) {s : E} (hs : s ≠ 0) :
     (h.rescale c).sectionDegree s = h.sectionDegree s + Module.finrank ℚ K * c := by
   simp only [sectionDegree, norm_rescale]
   exact sectionDegreeOfNorms_exp_neg_mul _ c fun σ =>
     (h.norm_pos (Codomain.one_tmul_ne_zero σ hs)).ne'
 
-/-- Isometric bundles have the same degree: the degree computed with `e s` is the degree computed
-with `s`. -/
+/-- Isometric bundles have the same degree: the degree computed with {lean}`e s` is the degree
+computed with {lean}`s`. -/
 @[simp]
 theorem _root_.TauCeti.HermitianMetric.IsometryEquiv.sectionDegree_map {h' : HermitianMetric K F}
     (e : IsometryEquiv h h') (s : E) : h'.sectionDegree (e s) = h.sectionDegree s := by
@@ -102,13 +111,14 @@ theorem _root_.TauCeti.HermitianMetric.IsometryEquiv.sectionDegree_map {h' : Her
     Submodule.cardQuot_span_singleton_map_equiv e.toLinearEquiv s
   simp only [sectionDegree_def, hcard, e.norm_tmul_map]
 
-/-- The degree of `Ō_K` computed with the section `1` is zero. -/
+/-- The degree of $`\overline{O}_K` computed with the section $`1` is zero. -/
 @[simp]
 theorem sectionDegree_trivial_one : (trivial K).sectionDegree 1 = 0 :=
   sectionDegreeOfNorms_eq_zero Ideal.span_singleton_one fun σ => by simp
 
-/-- The degree of the hermitian line `(𝔞, e^{-λ_v} |·|_v)` of a nonzero fractional ideal, computed
-with any nonzero section, is `-log N(𝔞) + Σ_v mult(v) λ_v`. -/
+/-- The degree of the hermitian line $`(\mathfrak{a}, e^{-\lambda_v} |\cdot|_v)` of a nonzero
+fractional ideal, computed with any nonzero section, is
+$`-\log N(\mathfrak{a}) + \sum_{v} \operatorname{mult}(v) \lambda_v`. -/
 theorem sectionDegree_fractionalIdeal {I : FractionalIdeal (𝓞 K)⁰ K} (hI : I ≠ 0)
     (w : InfinitePlace K → ℝ) {s : (I : Submodule (𝓞 K) K)} (hs : s ≠ 0) :
     (fractionalIdeal I hI w).sectionDegree s =
@@ -138,13 +148,14 @@ theorem sectionDegree_fractionalIdeal {I : FractionalIdeal (𝓞 K)⁰ K} (hI : 
   ring
 
 omit [NumberField K] in
-/-- An integer `a` of `K` scales the norm at `σ` by `|σ(a)|`: `‖a • x‖_σ = |σ(a)| ‖x‖_σ`. -/
+/-- An integer {lean}`a` of {lean}`K` scales the norm at {lean}`σ` by $`|\sigma(a)|`:
+$`\|a \cdot x\|_{\sigma} = |\sigma(a)| \|x\|_{\sigma}`. -/
 theorem norm_one_tmul_smul (σ : K →+* ℂ) (a : 𝓞 K) (x : E) :
     h.norm σ (1 ⊗ₜ (a • x)) = ‖σ (algebraMap (𝓞 K) K a)‖ * h.norm σ (1 ⊗ₜ x) := by
   rw [Codomain.tmul_smul, norm_smul]
 
-/-- **Independence of the multiple.** On a line, the degree computed with `a • s` equals the one
-computed with `s`, for every nonzero integer `a` of `K`. -/
+/-- *Independence of the multiple.* On a line, the degree computed with $`a \cdot s` equals the one
+computed with {lean}`s`, for every nonzero integer {lean}`a` of {lean}`K`. -/
 theorem sectionDegree_smul [Module.Finite (𝓞 K) E] [Module.Flat (𝓞 K) E]
     (hE : Module.finrank K (K ⊗[𝓞 K] E) = 1) {a : 𝓞 K} (ha : a ≠ 0) (s : E) :
     h.sectionDegree (a • s) = h.sectionDegree s := by
@@ -154,9 +165,9 @@ theorem sectionDegree_smul [Module.Finite (𝓞 K) E] [Module.Flat (𝓞 K) E]
   exact sectionDegreeOfNorms_smul hE (h.norm_one_tmul_smul) hs
     (fun σ ↦ (h.norm_pos (Codomain.one_tmul_ne_zero σ hs)).ne') ha
 
-/-- **Independence of the section.** On a line, any two nonzero sections compute the same degree
-`log #(E / 𝓞 K • s) - Σ_σ log ‖s‖_σ`. This is the product formula; it makes the expression an
-invariant of the hermitian line, its Arakelov degree. -/
+/-- *Independence of the section.* On a line, any two nonzero sections compute the same degree
+$`\log \#(E / \mathcal{O} K \cdot s) - \sum_{\sigma} \log \|s\|_{\sigma}`. This is the product
+formula; it makes the expression an invariant of the hermitian line, its Arakelov degree. -/
 theorem sectionDegree_eq_sectionDegree [Module.Finite (𝓞 K) E] [Module.Flat (𝓞 K) E]
     (hE : Module.finrank K (K ⊗[𝓞 K] E) = 1) {s t : E} (hs : s ≠ 0) (ht : t ≠ 0) :
     h.sectionDegree s = h.sectionDegree t := by
@@ -164,10 +175,12 @@ theorem sectionDegree_eq_sectionDegree [Module.Finite (𝓞 K) E] [Module.Flat (
   exact sectionDegreeOfNorms_eq_of_finrank_eq_one hE (h.norm_one_tmul_smul)
     (fun σ _ hx ↦ (h.norm_pos (Codomain.one_tmul_ne_zero σ hx)).ne') hs ht
 
-/-- **Lattice index term.** Let `f : E → F` be an injective `𝓞 K`-linear map preserving the norms,
-so that `E` is a sublattice of `F` with the same metrics. For a section `s` of `E` generating a
-sublattice of finite index, and `F / f E` finite, the degree of `F` computed with `f s` is the
-degree of `E` computed with `s` plus `log #(F / f E)`. -/
+/-- *Lattice index term.* Let $`f : E \to F` be an injective {lean}`𝓞 K`-linear map preserving the
+norms, so that {lean}`E` is a sublattice of {lean}`F` with the same metrics. For a section {lean}`s`
+of {lean}`E` generating a sublattice of finite index, and $`F / f(E)` finite, the degree of
+{lean}`F` computed with {lean}`f s` is the degree of {lean}`E` computed with {lean}`s` plus
+$`\log \#(F / f(E))`.
+-/
 theorem sectionDegree_map_eq_add_log_cardQuot_range {g : HermitianMetric K F}
     (f : E →ₗ[𝓞 K] F) (hf : Function.Injective f)
     (hnorm : ∀ σ x, g.norm σ (1 ⊗ₜ f x) = h.norm σ (1 ⊗ₜ x)) (s : E)
@@ -182,13 +195,13 @@ namespace TauCeti.HermitianBundle
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Independence of the section** for a hermitian line bundle: if `Ē` has rank one, any two
+/-- *Independence of the section* for a hermitian line bundle: if {lean}`Ē` has rank one, any two
 nonzero sections compute the same degree. -/
 theorem sectionDegree_eq_sectionDegree (Ē : HermitianBundle K) (hĒ : Ē.rank = 1) {s t : Ē}
     (hs : s ≠ 0) (ht : t ≠ 0) : Ē.metric.sectionDegree s = Ē.metric.sectionDegree t :=
   Ē.metric.sectionDegree_eq_sectionDegree (Ē.rank_eq_finrank_tensorProduct ▸ hĒ) hs ht
 
-/-- Every nonzero section of `Ō_K` has degree `0`. -/
+/-- Every nonzero section of $`\overline{O}_K` has degree $`0`. -/
 theorem sectionDegree_trivial {s : 𝓞 K} (hs : s ≠ 0) : (trivial K).metric.sectionDegree s = 0 :=
   ((trivial K).sectionDegree_eq_sectionDegree (rank_trivial K) (t := (1 : 𝓞 K)) hs
     (one_ne_zero (α := 𝓞 K))).trans

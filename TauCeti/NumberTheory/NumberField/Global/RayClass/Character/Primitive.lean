@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Basic
 
+set_option doc.verso true
+
 /-!
 # Primitive ray class characters
 
@@ -20,7 +22,7 @@ character and when comparing ray class characters with Dirichlet characters.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section

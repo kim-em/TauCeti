@@ -8,33 +8,42 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Projective
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.Basic
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of hermitian vector bundles
 
-For hermitian metrics `h` on `E` and `h'` on `F` over the ring of integers `O_K` of a number
-field, the tensor product metric on `E ⊗[𝓞 K] F` has, at every complex embedding `σ`, the form
-determined by `(h ⊗ h')_σ(x ⊗ y, x' ⊗ y') = h_σ(x, x') h'_σ(y, y')` on the complex fibre
-`(E ⊗ F)_σ = E_σ ⊗_ℂ F_σ`. This makes `E ⊗ F` a hermitian vector bundle, with
-`‖x ⊗ y‖_σ = ‖x‖_σ ‖y‖_σ`. Tensor products of hermitian line bundles give the group law of the
-arithmetic Picard group, along which the Arakelov degree is additive.
+For hermitian metrics $`h` on $`E` and $`h'` on $`F` over the ring of integers $`O_K` of a number
+field, the tensor product metric on $`E \otimes_{\mathcal{O} K} F` has, at every complex embedding
+$`\sigma`, the form determined by
+$`(h \otimes h')_{\sigma}(x \otimes y, x' \otimes y') = h_{\sigma}(x, x') h'_{\sigma}(y, y')` on the
+complex fibre $`(E \otimes F)_{\sigma} = E_{\sigma} \otimes_{\mathbb{C}} F_{\sigma}`. This makes
+$`E \otimes F` a hermitian vector bundle, with
+$`\|x \otimes y\|_{\sigma} = \|x\|_{\sigma} \|y\|_{\sigma}`. Tensor products of hermitian line
+bundles give the group law of the arithmetic Picard group, along which the Arakelov degree is
+additive.
 
 ## Main definitions
 
-* `TauCeti.HermitianMetric.tmul`: the tensor product metric on `E ⊗[𝓞 K] F`.
-* `TauCeti.HermitianMetric.IsometryEquiv.tmul`: the tensor product of two isometries.
-* `TauCeti.HermitianMetric.tensorComm`, `TauCeti.HermitianMetric.tensorAssoc`: the isometries
-  `E ⊗ F ≅ F ⊗ E` and `(E ⊗ F) ⊗ G ≅ E ⊗ (F ⊗ G)`.
-* `TauCeti.HermitianMetric.tensorLId`, `TauCeti.HermitianMetric.tensorRId`: the isometries
-  `Ō_K ⊗ E ≅ E` and `E ⊗ Ō_K ≅ E`.
-* `TauCeti.HermitianBundle.tmul`: the tensor product `E ⊗ F` of hermitian vector bundles, of rank
-  `rank E * rank F` (`TauCeti.HermitianBundle.rank_tmul`).
+* {forward}`TauCeti.HermitianMetric.tmul`: the tensor product metric on
+  $`E \otimes_{\mathcal{O} K} F`.
+* {forward}`TauCeti.HermitianMetric.IsometryEquiv.tmul`: the tensor product of two isometries.
+* {forward}`TauCeti.HermitianMetric.tensorComm`, {forward}`TauCeti.HermitianMetric.tensorAssoc`: the
+  isometries $`E \otimes F \cong F \otimes E` and
+  $`(E \otimes F) \otimes G \cong E \otimes (F \otimes G)`.
+* {forward}`TauCeti.HermitianMetric.tensorLId`, {forward}`TauCeti.HermitianMetric.tensorRId`: the
+  isometries $`\overline{O}_K \otimes E \cong E` and $`E \otimes \overline{O}_K \cong E`.
+* {forward}`TauCeti.HermitianBundle.tmul`: the tensor product $`E \otimes F` of hermitian vector
+  bundles, of rank $`\operatorname{rank} E \cdot \operatorname{rank} F`
+  ({forward}`TauCeti.HermitianBundle.rank_tmul`).
 
 ## References
 
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795, Appendice A.2.
-* P. Deligne, *Preuves des conjectures de Tate et de Shafarevitch*, Séminaire Bourbaki 616,
+* P. Deligne, _Preuves des conjectures de Tate et de Shafarevitch_, Séminaire Bourbaki 616,
   §1.1.
 -/
 
@@ -54,9 +63,10 @@ variable {E F G E' F' : Type*} [AddCommGroup E] [Module (𝓞 K) E] [AddCommGrou
   [AddCommGroup F'] [Module (𝓞 K) F']
 variable (h : HermitianMetric K E) (h' : HermitianMetric K F)
 
-/-- The **tensor product** of hermitian metrics on `E` and `F`: the metric on `E ⊗[𝓞 K] F` whose
-form at `σ` is the tensor product form `LinearMap.sesqTmul` on `E_σ ⊗_ℂ F_σ`, determined by
-`(h ⊗ h')_σ(x ⊗ y, x' ⊗ y') = h_σ(x, x') h'_σ(y, y')`. -/
+/-- The *tensor product* of hermitian metrics on {lean}`E` and {lean}`F`: the metric on
+{lean}`E ⊗[𝓞 K] F` whose form at $`\sigma` is the tensor product form {name}`LinearMap.sesqTmul` on
+$`E_{\sigma} \otimes_{\mathbb{C}} F_{\sigma}`, determined by
+$`(h \otimes h')_{\sigma}(x \otimes y, x' \otimes y') = h_{\sigma}(x, x') h'_{\sigma}(y, y')`. -/
 def tmul : HermitianMetric K (E ⊗[𝓞 K] F) where
   form σ := ((h.form σ).sesqTmul (h'.form σ) ∘ₛₗ
     (Codomain.tensorProductEquiv σ E F).toLinearMap).compl₂
@@ -79,8 +89,9 @@ def tmul : HermitianMetric K (E ⊗[𝓞 K] F) where
           Codomain.tensorProductEquiv_tmul, LinearMap.sesqTmul_tmul_tmul, map_mul,
           h.form_conjugate_tmul, h'.form_conjugate_tmul]
 
-/-- The tensor product form at `σ`, read through the identification
-`(E ⊗ F)_σ = E_σ ⊗_ℂ F_σ`, is the tensor product of the forms `h_σ` and `h'_σ`. -/
+/-- The tensor product form at {lean}`σ`, read through the identification
+$`(E \otimes F)_{\sigma} = E_{\sigma} \otimes_{\mathbb{C}} F_{\sigma}`, is the tensor product of the
+forms $`h_{\sigma}` and $`h'_{\sigma}`. -/
 theorem tmul_form_apply (σ : K →+* ℂ) (u v : Codomain σ ⊗[𝓞 K] (E ⊗[𝓞 K] F)) :
     (h.tmul h').form σ u v =
       (h.form σ).sesqTmul (h'.form σ) (Codomain.tensorProductEquiv σ E F u)
@@ -88,7 +99,7 @@ theorem tmul_form_apply (σ : K →+* ℂ) (u v : Codomain σ ⊗[𝓞 K] (E ⊗
   (rfl)
 
 /-- On pure tensors, the tensor product form is
-`(h ⊗ h')_σ(x ⊗ y, x' ⊗ y') = h_σ(x, x') h'_σ(y, y')`. -/
+$`(h \otimes h')_{\sigma}(x \otimes y, x' \otimes y') = h_{\sigma}(x, x') h'_{\sigma}(y, y')`. -/
 @[simp]
 theorem tmul_form_tmul_tmul (σ : K →+* ℂ) (x x' : E) (y y' : F) :
     (h.tmul h').form σ (1 ⊗ₜ (x ⊗ₜ y)) (1 ⊗ₜ (x' ⊗ₜ y')) =
@@ -96,7 +107,7 @@ theorem tmul_form_tmul_tmul (σ : K →+* ℂ) (x x' : E) (y y' : F) :
   rw [tmul_form_apply, Codomain.tensorProductEquiv_tmul, Codomain.tensorProductEquiv_tmul,
     LinearMap.sesqTmul_tmul_tmul]
 
-/-- In the tensor product, `‖x ⊗ y‖_σ = ‖x‖_σ ‖y‖_σ`. -/
+/-- In the tensor product, $`\|x \otimes y\|_{\sigma} = \|x\|_{\sigma} \|y\|_{\sigma}`. -/
 @[simp]
 theorem norm_tmul_tmul (σ : K →+* ℂ) (x : E) (y : F) :
     (h.tmul h').norm σ (1 ⊗ₜ (x ⊗ₜ y)) = h.norm σ (1 ⊗ₜ x) * h'.norm σ (1 ⊗ₜ y) := by
@@ -104,7 +115,8 @@ theorem norm_tmul_tmul (σ : K →+* ℂ) (x : E) (y : F) :
     ← Complex.ofReal_mul, Complex.ofReal_re, ← mul_pow,
     Real.sqrt_sq (mul_nonneg (h.norm_nonneg _ _) (h'.norm_nonneg _ _))]
 
-/-- In the tensor product, `‖x ⊗ y‖_v = ‖x‖_v ‖y‖_v` at every infinite place `v`. -/
+/-- In the tensor product, $`\|x \otimes y\|_v = \|x\|_v \|y\|_v` at every infinite place {lean}`v`.
+-/
 @[simp]
 theorem placeNorm_tmul (v : InfinitePlace K) (x : E) (y : F) :
     (h.tmul h').placeNorm v (x ⊗ₜ y) = h.placeNorm v x * h'.placeNorm v y := by
@@ -113,8 +125,9 @@ theorem placeNorm_tmul (v : InfinitePlace K) (x : E) (y : F) :
 
 variable {h h'}
 
-/-- The forms of a metric on `E ⊗[𝓞 K] F` and of a metric on `G`, pulled back along a linear map
-`f : E ⊗[𝓞 K] F → G`, agree on all of `E ⊗[𝓞 K] F` once they agree on pure tensors. -/
+/-- The forms of a metric on {lean}`E ⊗[𝓞 K] F` and of a metric on {lean}`G`, pulled back along a
+linear map {lean}`f : E ⊗[𝓞 K] F → G`, agree on all of {lean}`E ⊗[𝓞 K] F` once they agree on pure
+tensors. -/
 theorem form_tmul_map_eq_of_tmul_tmul {g : HermitianMetric K (E ⊗[𝓞 K] F)}
     {g' : HermitianMetric K G} (f : E ⊗[𝓞 K] F →ₗ[𝓞 K] G) (σ : K →+* ℂ)
     (hf : ∀ (x x' : E) (y y' : F), g'.form σ (1 ⊗ₜ f (x ⊗ₜ y)) (1 ⊗ₜ f (x' ⊗ₜ y')) =
@@ -130,7 +143,8 @@ theorem form_tmul_map_eq_of_tmul_tmul {g : HermitianMetric K (E ⊗[𝓞 K] F)}
 
 variable (h h')
 
-/-- Rescaling the two factors by `c` and `d` rescales their tensor product by `c + d`. -/
+/-- Rescaling the two factors by {lean}`c` and {lean}`d` rescales their tensor product by $`c + d`.
+-/
 theorem rescale_tmul_rescale (c d : ℝ) :
     (h.rescale c).tmul (h'.rescale d) = (h.tmul h').rescale (c + d) :=
   ext_tmul _ fun σ t t' ↦ form_tmul_map_eq_of_tmul_tmul (g := (h.tmul h').rescale (c + d))
@@ -143,7 +157,7 @@ namespace IsometryEquiv
 
 variable {h h'} {g : HermitianMetric K E'} {g' : HermitianMetric K F'}
 
-/-- The tensor product `e ⊗ e'` of two isometries. -/
+/-- The tensor product $`e \otimes e'` of two isometries. -/
 def tmul (e : IsometryEquiv h g) (e' : IsometryEquiv h' g') :
     IsometryEquiv (h.tmul h') (g.tmul g') where
   toLinearEquiv := TensorProduct.congr e.toLinearEquiv e'.toLinearEquiv
@@ -158,7 +172,7 @@ theorem tmul_apply_tmul (e : IsometryEquiv h g) (e' : IsometryEquiv h' g') (x : 
 
 end IsometryEquiv
 
-/-- The tensor products `E ⊗ F` and `F ⊗ E` are isometric, by swapping the factors. -/
+/-- The tensor products $`E \otimes F` and $`F \otimes E` are isometric, by swapping the factors. -/
 def tensorComm : IsometryEquiv (h.tmul h') (h'.tmul h) where
   toLinearEquiv := TensorProduct.comm (𝓞 K) E F
   form_tmul σ := form_tmul_map_eq_of_tmul_tmul _ σ fun x x' y y' ↦ by
@@ -168,7 +182,8 @@ def tensorComm : IsometryEquiv (h.tmul h') (h'.tmul h) where
 theorem tensorComm_apply_tmul (x : E) (y : F) : tensorComm h h' (x ⊗ₜ y) = y ⊗ₜ x :=
   (rfl)
 
-/-- The tensor products `(E ⊗ F) ⊗ G` and `E ⊗ (F ⊗ G)` are isometric, by reassociating. -/
+/-- The tensor products $`(E \otimes F) \otimes G` and $`E \otimes (F \otimes G)` are isometric, by
+reassociating. -/
 def tensorAssoc (h'' : HermitianMetric K G) :
     IsometryEquiv ((h.tmul h').tmul h'') (h.tmul (h'.tmul h'')) where
   toLinearEquiv := TensorProduct.assoc (𝓞 K) E F G
@@ -195,7 +210,8 @@ section NumberField
 
 variable [NumberField K]
 
-/-- The tensor product `Ō_K ⊗ E` is isometric to `E`, through `a ⊗ x ↦ a • x`. -/
+/-- The tensor product $`\overline{O}_K \otimes E` is isometric to {lean}`E`, through
+$`a \otimes x \mapsto a \cdot x`. -/
 def tensorLId : IsometryEquiv ((trivial K).tmul h) h where
   toLinearEquiv := TensorProduct.lid (𝓞 K) E
   form_tmul σ := form_tmul_map_eq_of_tmul_tmul _ σ fun a b x y ↦ by
@@ -215,7 +231,8 @@ theorem tensorLId_symm_apply (x : E) : (tensorLId h).symm x = 1 ⊗ₜ x := by
   rw [← IsometryEquiv.coe_toLinearEquiv, IsometryEquiv.toLinearEquiv_symm,
     toLinearEquiv_tensorLId, TensorProduct.lid_symm_apply]
 
-/-- The tensor product `E ⊗ Ō_K` is isometric to `E`, through `x ⊗ a ↦ a • x`. -/
+/-- The tensor product $`E \otimes \overline{O}_K` is isometric to {lean}`E`, through
+$`x \otimes a \mapsto a \cdot x`. -/
 def tensorRId : IsometryEquiv (h.tmul (trivial K)) h where
   toLinearEquiv := TensorProduct.rid (𝓞 K) E
   form_tmul σ := form_tmul_map_eq_of_tmul_tmul _ σ fun x y a b ↦ by
@@ -245,8 +262,8 @@ universe u v
 
 variable {K : Type u} [Field K]
 
-/-- The **tensor product** `E ⊗ F` of hermitian vector bundles: the module `E ⊗[𝓞 K] F` with the
-tensor product metric. -/
+/-- The *tensor product* $`E \otimes F` of hermitian vector bundles: the module {lean}`E ⊗[𝓞 K] F`
+with the tensor product metric. -/
 @[expose] def tmul (E F : HermitianBundle.{u, v} K) : HermitianBundle.{u, v} K where
   carrier := E ⊗[𝓞 K] F
   metric := E.metric.tmul F.metric

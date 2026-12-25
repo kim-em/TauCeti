@@ -7,35 +7,39 @@ module
 
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Norm.LocalNorm
 import TauCeti.Analysis.Normed.Field.Powers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local norms at a finite place from limits of global norms
 
-For a finite extension `L` of a number field `K` and a finite place `v` of `K`, this file shows
-that `x ∈ Kˣ` is a local norm at `v`, that is a norm from the local étale algebra `K_v ⊗[K] L`,
-as soon as its image in `K_v` is a limit of global norms `N_{L/K}(y)`, `y ∈ L`.
+For a finite extension $`L` of a number field $`K` and a finite place $`v` of $`K`, this file shows
+that $`x \in K^x` is a local norm at $`v`, that is a norm from the local étale algebra
+$`K_v \otimes_{K} L`, as soon as its image in $`K_v` is a limit of global norms $`N_{L/K}(y)`,
+$`y \in L`.
 
-The `[L : K]`-th powers of `K_vˣ` are local norms (the norm of a scalar) and are open in `K_vˣ`
-(`TauCeti.isOpen_range_powMonoidHom_units`), so the local norms form an open, hence closed,
-subgroup of `K_vˣ`. Since the units are open in `K_v`, the local norms together with `0` form a
-closed subset of `K_v`. It contains the image of every global norm, hence their closure: a nonzero
-element of the closure of `N_{L/K}(L)` in `K_v` is a local norm.
+The $`[L : K]`-th powers of $`K_v^x` are local norms (the norm of a scalar) and are open in $`K_v^x`
+({name}`TauCeti.isOpen_range_powMonoidHom_units`), so the local norms form an open, hence closed,
+subgroup of $`K_v^x`. Since the units are open in $`K_v`, the local norms together with $`0` form a
+closed subset of $`K_v`. It contains the image of every global norm, hence their closure: a nonzero
+element of the closure of $`N_{L/K}(L)` in $`K_v` is a local norm.
 
 The corresponding statements at the infinite places are
-`TauCeti.GlobalNumberFields.isInfiniteLocalNorm_of_pos` and
-`TauCeti.GlobalNumberFields.isInfiniteLocalNorm_of_isTotallyPositive`.
+{name}`TauCeti.GlobalNumberFields.isInfiniteLocalNorm_of_pos` and
+{name}`TauCeti.GlobalNumberFields.isInfiniteLocalNorm_of_isTotallyPositive`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.isOpen_range_finiteLocalNormMap`: the local norms at a
-  finite place form an open subgroup of `K_vˣ`.
-* `IsDedekindDomain.HeightOneSpectrum.isFiniteLocalNorm_of_mem_closure`: if the image of
-  `x ∈ Kˣ` in `K_v` lies in the closure of the image of `N_{L/K}(L)`, then `x` is a local norm
-  at `v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isOpen_range_finiteLocalNormMap`: the local norms at
+  a finite place form an open subgroup of $`K_v^x`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.isFiniteLocalNorm_of_mem_closure`: if the image of
+  $`x \in K^x` in $`K_v` lies in the closure of the image of $`N_{L/K}(L)`, then $`x` is a local
+  norm at $`v`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §2.
 -/
 
 public section
@@ -48,9 +52,9 @@ namespace IsDedekindDomain.HeightOneSpectrum
 
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [Algebra K L] [FiniteDimensional K L]
 
-/-- **The local norms at a finite place form an open subgroup.** For a finite extension `L/K`
-and a finite place `v` of the number field `K`, the norms from `K_v ⊗[K] L` contain the
-`[L : K]`-th powers, which are open in `K_vˣ`. -/
+/-- *The local norms at a finite place form an open subgroup.* For a finite extension $`L/K` and a
+finite place {lean}`v` of the number field {lean}`K`, the norms from $`K_v \otimes_{K} L` contain
+the $`[L : K]`-th powers, which are open in $`K_v^x`. -/
 theorem isOpen_range_finiteLocalNormMap (v : HeightOneSpectrum (𝓞 K)) :
     IsOpen ((finiteLocalNormMap K L v).range : Set (v.adicCompletion K)ˣ) := by
   have : CharZero (v.adicCompletion K) :=
@@ -59,9 +63,10 @@ theorem isOpen_range_finiteLocalNormMap (v : HeightOneSpectrum (𝓞 K)) :
     (TauCeti.Algebra.range_powMonoidHom_le_range_normUnits_baseChange K L (v.adicCompletion K))
     (TauCeti.isOpen_range_powMonoidHom_units (Nat.cast_ne_zero.2 Module.finrank_pos.ne'))
 
-/-- **Elements of the closure of the norms are local norms.** For a finite extension `L` of a
-number field `K` and a finite place `v` of `K`, if the image of `x ∈ Kˣ` in `K_v` lies in the
-closure of the image of `N_{L/K}(L)`, then `x` is a norm from `K_v ⊗[K] L`. -/
+/-- *Elements of the closure of the norms are local norms.* For a finite extension {lean}`L` of a
+number field {lean}`K` and a finite place {lean}`v` of {lean}`K`, if the image of $`x \in K^x` in
+$`K_v` lies in the closure of the image of $`N_{L/K}(L)`, then {lean}`x` is a norm from
+$`K_v \otimes_{K} L`. -/
 theorem isFiniteLocalNorm_of_mem_closure (v : HeightOneSpectrum (𝓞 K)) {x : Kˣ}
     (hx : algebraMap K (v.adicCompletion K) x ∈
       closure (Set.range fun y : L ↦ algebraMap K (v.adicCompletion K) (Algebra.norm K y))) :

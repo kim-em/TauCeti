@@ -10,41 +10,46 @@ public import TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup
 public import TauCeti.RingTheory.DedekindDomain.Discriminant.Basic
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Different.Exponent
 import TauCeti.RingTheory.DedekindDomain.Discriminant.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative discriminant from the local discriminant exponents
 
-Let `L/K` be an extension of number fields, `v` a finite place of `K` and `w` a finite place of
-`L` above it. The discriminant exponent `δ(L_w/K_v)` of the completion is the residue degree
-`f(w ∣ v)` times the coefficient of the different of `L/K` at `w`
-(`IsDedekindDomain.HeightOneSpectrum.discriminantExponent_adicCompletion`): both factors are
-unchanged by completion. Since the coefficient of the relative discriminant at `v` is the sum of
-these products over the places above `v`, it is the sum of the local discriminant exponents.
+Let $`L/K` be an extension of number fields, $`v` a finite place of $`K` and $`w` a finite place of
+$`L` above it. The discriminant exponent $`\delta(L_w/K_v)` of the completion is the residue degree
+$`f(w \mid v)` times the coefficient of the different of $`L/K` at $`w`
+({forward}`IsDedekindDomain.HeightOneSpectrum.discriminantExponent_adicCompletion`): both factors
+are unchanged by completion. Since the coefficient of the relative discriminant at $`v` is the sum
+of these products over the places above $`v`, it is the sum of the local discriminant exponents.
 
-For `L/K` Galois, the places above `v` form one orbit of `Gal(L/K)`, of size the index of the
-decomposition group `D_w`. Conjugate places have isomorphic completions over `K_v`, so the
-coefficient of the relative discriminant at `v` is `[Gal(L/K) : D_w] · δ(L_w/K_v)`
-(`IsDedekindDomain.HeightOneSpectrum.multiplicity_relDiscr_eq_index_mul_discriminantExponent`).
+For $`L/K` Galois, the places above $`v` form one orbit of $`\operatorname{Gal}(L/K)`, of size the
+index of the decomposition group $`D_w`. Conjugate places have isomorphic completions over $`K_v`,
+so the coefficient of the relative discriminant at $`v` is
+$`[\operatorname{Gal}(L/K) : D_w] \cdot \delta(L_w/K_v)`
+({forward}`IsDedekindDomain.HeightOneSpectrum.multiplicity_relDiscr_eq_index_mul_discriminantExponent`).
 This is the form in which local discriminant formulas, such as the local conductor–discriminant
-formula, pass to number fields. Since `D_w` has order `[L_w : K_v]`, its index is
-`[L : K] / [L_w : K_v]`, and the same coefficient is `[L : K]` times the normalized different
-`d(L_w/K_v) / e(L_w/K_v)` of the completion (`TauCeti.localRootDiscrExp`)
-(`IsDedekindDomain.HeightOneSpectrum.multiplicity_relDiscr_eq_finrank_mul_localRootDiscrExp`).
+formula, pass to number fields. Since $`D_w` has order $`[L_w : K_v]`, its index is
+$`[L : K] / [L_w : K_v]`, and the same coefficient is $`[L : K]` times the normalized different
+$`d(L_w/K_v) / e(L_w/K_v)` of the completion ({name}`TauCeti.localRootDiscrExp`)
+({forward}`IsDedekindDomain.HeightOneSpectrum.multiplicity_relDiscr_eq_finrank_mul_localRootDiscrExp`).
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.discriminantExponent_adicCompletion`: the discriminant
-  exponent of `L_w/K_v` is `f(w ∣ v)` times the coefficient of the different at `w`.
-* `IsDedekindDomain.HeightOneSpectrum.multiplicity_relDiscr_eq_index_mul_discriminantExponent`:
-  for `L/K` Galois, the coefficient of the relative discriminant at `v` is the index of the
-  decomposition group of `w` times the discriminant exponent of `L_w/K_v`.
-* `IsDedekindDomain.HeightOneSpectrum.multiplicity_relDiscr_eq_finrank_mul_localRootDiscrExp`:
-  for `L/K` Galois, the coefficient of the relative discriminant at `v` is `[L : K]` times the
-  normalized different of `L_w/K_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.discriminantExponent_adicCompletion`: the
+  discriminant exponent of $`L_w/K_v` is $`f(w \mid v)` times the coefficient of the different at
+  $`w`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.multiplicity_relDiscr_eq_index_mul_discriminantExponent`:
+  for $`L/K` Galois, the coefficient of the relative discriminant at $`v` is the index of the
+  decomposition group of $`w` times the discriminant exponent of $`L_w/K_v`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.multiplicity_relDiscr_eq_finrank_mul_localRootDiscrExp`:
+  for $`L/K` Galois, the coefficient of the relative discriminant at $`v` is $`[L : K]` times the
+  normalized different of $`L_w/K_v`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §9 and Chapter III, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §9 and Chapter III, §2.
 -/
 
 public section
@@ -58,9 +63,10 @@ variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
   [Algebra K L] (v : HeightOneSpectrum (𝓞 K)) (w : HeightOneSpectrum (𝓞 L))
   [w.asIdeal.LiesOver v.asIdeal]
 
-/-- **The local discriminant exponent of a completion.** For a finite place `w` of `L` above the
-finite place `v` of `K`, the discriminant exponent of `L_w/K_v` is the residue degree of `w` over
-`v` times the coefficient at `w` of the different of `L/K`. -/
+/-- *The local discriminant exponent of a completion.* For a finite place {lean}`w` of {lean}`L`
+above the finite place {lean}`v` of {lean}`K`, the discriminant exponent of $`L_w/K_v` is the
+residue degree of {lean}`w` over {lean}`v` times the coefficient at {lean}`w` of the different of
+$`L/K`. -/
 theorem discriminantExponent_adicCompletion :
     TauCeti.discriminantExponent (v.adicCompletion K) (w.adicCompletion L) =
       w.asIdeal.inertiaDeg (𝓞 K) * multiplicity w.asIdeal (differentIdeal (𝓞 K) (𝓞 L)) := by
@@ -69,10 +75,10 @@ theorem discriminantExponent_adicCompletion :
     differentExponent_adicCompletion_eq_multiplicity_differentIdeal,
     multiplicity_differentIdeal_adicCompletionIntegers (K := K) (L := L) v w]
 
-/-- **The relative discriminant of a Galois extension from one completion.** For `L/K` Galois and
-a finite place `w` of `L` above the finite place `v` of `K`, the coefficient at `v` of the relative
-discriminant of `L/K` is the index of the decomposition group of `w` times the discriminant
-exponent of `L_w/K_v`. -/
+/-- *The relative discriminant of a Galois extension from one completion.* For $`L/K` Galois and a
+finite place {lean}`w` of {lean}`L` above the finite place {lean}`v` of {lean}`K`, the coefficient
+at {lean}`v` of the relative discriminant of $`L/K` is the index of the decomposition group of
+{lean}`w` times the discriminant exponent of $`L_w/K_v`. -/
 theorem multiplicity_relDiscr_eq_index_mul_discriminantExponent [IsGalois K L] :
     multiplicity v.asIdeal (TauCeti.relDiscr (𝓞 K) (𝓞 L)) =
       (MulAction.stabilizer Gal(L/K) w.asIdeal).index *
@@ -96,10 +102,10 @@ theorem multiplicity_relDiscr_eq_index_mul_discriminantExponent [IsGalois K L] :
   rw [← hw', ← discriminantExponent_adicCompletion v w']
   exact (TauCeti.discriminantExponent_eq_of_algEquiv _ _ _ (completionCongr v σ hw')).symm
 
-/-- **The relative discriminant of a Galois extension from the normalized different.** For `L/K`
-Galois and a finite place `w` of `L` above the finite place `v` of `K`, the coefficient at `v` of
-the relative discriminant of `L/K` is `[L : K]` times the normalized different
-`d(L_w/K_v) / e(L_w/K_v)` of the completion. -/
+/-- *The relative discriminant of a Galois extension from the normalized different.* For $`L/K`
+Galois and a finite place {lean}`w` of {lean}`L` above the finite place {lean}`v` of {lean}`K`, the
+coefficient at {lean}`v` of the relative discriminant of $`L/K` is $`[L : K]` times the normalized
+different $`d(L_w/K_v) / e(L_w/K_v)` of the completion. -/
 theorem multiplicity_relDiscr_eq_finrank_mul_localRootDiscrExp [IsGalois K L] :
     (multiplicity v.asIdeal (TauCeti.relDiscr (𝓞 K) (𝓞 L)) : ℚ) =
       Module.finrank K L *

@@ -9,43 +9,49 @@ public import TauCeti.LinearAlgebra.ExteriorPower.Prod.Top
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.ExteriorPower
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Prod
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of an orthogonal sum of hermitian vector bundles
 
-For hermitian vector bundles `E` and `F` over `Spec 𝓞 K`, of ranks `p` and `q`, the wedge
-product `a ⊗ b ↦ a ∧ b` is an isometry
+For hermitian vector bundles $`E` and $`F` over $`\operatorname{Spec} \mathcal{O} K`, of ranks $`p`
+and $`q`, the wedge product $`a \otimes b \mapsto a \land b` is an isometry
 
-`det E ⊗ det F ≅ det (E ⊕ F)`.
+$`\det E \otimes \det F \cong \det (E \oplus F)`.
 
-The underlying `𝓞 K`-linear isomorphism `⋀ᵖ E ⊗ ⋀^q F ≃ ⋀^{p + q} (E × F)` is
-`TauCeti.exteriorPower.wedgeTensorEquivOfFinrank`. It is an isometry because the Gram matrix of
-the concatenated family `(x₁, 0), …, (x_p, 0), (0, y₁), …, (0, y_q)` for the orthogonal sum
-metric is block diagonal, with blocks the Gram matrices of the `xᵢ` and of the `yⱼ`, so its
-determinant is the product of theirs:
+The underlying $`\mathcal{O} K`-linear isomorphism
+$`\bigwedge^p E \otimes \bigwedge^q F \simeq \bigwedge^{p + q} (E \times F)` is
+{name}`TauCeti.exteriorPower.wedgeTensorEquivOfFinrank`. It is an isometry because the Gram matrix
+of the concatenated family $`(x_1, 0), \ldots, (x_p, 0), (0, y_1), \ldots, (0, y_q)` for the
+orthogonal sum metric is block diagonal, with blocks the Gram matrices of the $`x_i` and of the
+$`y_j`, so its determinant is the product of theirs:
 
-`(⋀ⁿ (h ⊕ h'))_σ(x ∧ y, x' ∧ y') = (⋀ᵖ h)_σ(x, x') (⋀^q h')_σ(y, y')`.
+$`\left(\bigwedge^n (h \oplus h')\right)_\sigma(x \wedge y, x' \wedge y') = \left(\bigwedge^p h\right)_\sigma(x, x') \left(\bigwedge^q h'\right)_\sigma(y, y')`.
 
-The identity of forms holds for all degrees `p + q = n` and arbitrary modules
-(`TauCeti.HermitianMetric.exteriorPower_prod_form_wedgeTensor`); only bijectivity of the wedge
-product uses that `p` and `q` are the ranks.
+The identity of forms holds for all degrees $`p + q = n` and arbitrary modules
+({forward}`TauCeti.HermitianMetric.exteriorPower_prod_form_wedgeTensor`); only bijectivity of the
+wedge product uses that $`p` and $`q` are the ranks.
 
 ## Main definitions
 
-* `TauCeti.HermitianMetric.isometryEquivWedgeTensor`: for finitely generated projective `E` and
-  `F` of ranks `p` and `q`, the isometry `⋀ᵖ h ⊗ ⋀^q h' ≅ ⋀^{p + q} (h ⊕ h')`.
-* `TauCeti.HermitianBundle.isometryEquivDetProd`: the isometry `det E ⊗ det F ≅ det (E ⊕ F)`.
+* {forward}`TauCeti.HermitianMetric.isometryEquivWedgeTensor`: for finitely generated projective
+  $`E` and $`F` of ranks $`p` and $`q`, the isometry
+  $`\bigwedge^p h \otimes \bigwedge^q h' \cong \bigwedge^{p + q} (h \oplus h')`.
+* {forward}`TauCeti.HermitianBundle.isometryEquivDetProd`: the isometry
+  $`\det E \otimes \det F \cong \det (E \oplus F)`.
 
 ## Main results
 
-* `TauCeti.HermitianMetric.exteriorPower_prod_form_wedgeTensor`: the wedge product multiplies
-  the exterior power forms.
+* {forward}`TauCeti.HermitianMetric.exteriorPower_prod_form_wedgeTensor`: the wedge product
+  multiplies the exterior power forms.
 
 ## References
 
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795, Appendice A.2–A.3.
-* P. Deligne, *Preuves des conjectures de Tate et de Shafarevitch*, Séminaire Bourbaki 616,
+* P. Deligne, _Preuves des conjectures de Tate et de Shafarevitch_, Séminaire Bourbaki 616,
   §2.1.
 -/
 
@@ -63,9 +69,9 @@ variable {K : Type*} [Field K]
 variable {E F : Type*} [AddCommGroup E] [Module (𝓞 K) E] [AddCommGroup F] [Module (𝓞 K) F]
 variable (h : HermitianMetric K E) (h' : HermitianMetric K F)
 
-/-- The Gram matrix of a concatenated family `(x₁, 0), …, (x_p, 0), (0, y₁), …, (0, y_q)` for the
-orthogonal sum metric is block diagonal, so its determinant is the product of the Gram
-determinants of the two families. -/
+/-- The Gram matrix of a concatenated family
+$`(x_1, 0), \ldots, (x_p, 0), (0, y_1), \ldots, (0, y_q)` for the orthogonal sum metric is block
+diagonal, so its determinant is the product of the Gram determinants of the two families. -/
 private theorem det_prod_form_append (σ : K →+* ℂ) {p q : ℕ} (u u' : Fin p → E)
     (v v' : Fin q → F) :
     (Matrix.of fun i j ↦ (h.prod h').form σ
@@ -85,9 +91,9 @@ private theorem det_prod_form_append (σ : K →+* ℂ) {p q : ℕ} (u u' : Fin 
       simp
   rw [hmat, Matrix.det_submatrix_equiv_self, Matrix.det_fromBlocks_zero₂₁]
 
-/-- **The wedge product multiplies the exterior power forms**: for the orthogonal sum metric,
-`(⋀ⁿ (h ⊕ h'))_σ(x ∧ y, x' ∧ y') = (⋀ᵖ h)_σ(x, x') (⋀^q h')_σ(y, y')` for `x, x' ∈ ⋀ᵖ E` and
-`y, y' ∈ ⋀^q F`, `p + q = n`. -/
+/-- *The wedge product multiplies the exterior power forms*: for the orthogonal sum metric,
+$`\left(\bigwedge^n (h \oplus h')\right)_\sigma(x \wedge y, x' \wedge y') = \left(\bigwedge^p h\right)_\sigma(x, x') \left(\bigwedge^q h'\right)_\sigma(y, y')`
+for $`x, x' \in \bigwedge^p E` and $`y, y' \in \bigwedge^q F`, $`p + q = n`. -/
 theorem exteriorPower_prod_form_wedgeTensor (σ : K →+* ℂ) {p q n : ℕ} (hpq : p + q = n)
     (x x' : ⋀[𝓞 K]^p E) (y y' : ⋀[𝓞 K]^q F) :
     ((h.prod h').exteriorPower n).form σ
@@ -115,9 +121,10 @@ theorem exteriorPower_prod_form_wedgeTensor (σ : K →+* ℂ) {p q n : ℕ} (hp
 variable [Module.Finite (𝓞 K) E] [Module.Projective (𝓞 K) E] [Module.Finite (𝓞 K) F]
   [Module.Projective (𝓞 K) F]
 
-/-- For finitely generated projective `E` and `F` of ranks `p` and `q`, the wedge product
-`a ⊗ b ↦ a ∧ b` is an isometry `⋀ᵖ h ⊗ ⋀^q h' ≅ ⋀ⁿ (h ⊕ h')`, `n = p + q`: the determinant of
-an orthogonal sum is the tensor product of the determinants. -/
+/-- For finitely generated projective {lean}`E` and {lean}`F` of ranks {lean}`p` and {lean}`q`, the
+wedge product $`a \otimes b \mapsto a \land b` is an isometry
+$`\bigwedge^p h \otimes \bigwedge^q h' \cong \bigwedge^n (h \oplus h')`, $`n = p + q`: the
+determinant of an orthogonal sum is the tensor product of the determinants. -/
 def isometryEquivWedgeTensor {p q n : ℕ} (hp : Module.finrank (𝓞 K) E = p)
     (hq : Module.finrank (𝓞 K) F = q) (hpq : p + q = n) :
     IsometryEquiv ((h.exteriorPower p).tmul (h'.exteriorPower q))
@@ -148,14 +155,15 @@ universe u v
 
 variable {K : Type u} [Field K]
 
-/-- **The determinant of an orthogonal sum**: the wedge product is an isometry
-`det E ⊗ det F ≅ det (E ⊕ F)`. -/
+/-- *The determinant of an orthogonal sum*: the wedge product is an isometry
+$`\det E \otimes \det F \cong \det (E \oplus F)`. -/
 def isometryEquivDetProd (E F : HermitianBundle.{u, v} K) :
     HermitianMetric.IsometryEquiv (E.det.tmul F.det).metric (E.prod F).det.metric :=
   E.metric.isometryEquivWedgeTensor F.metric (rank_def E).symm (rank_def F).symm
     (rank_prod E F).symm
 
-/-- The isometry `det E ⊗ det F ≅ det (E ⊕ F)` sends `a ⊗ b` to `a ∧ b`. -/
+/-- The isometry $`\det E \otimes \det F \cong \det (E \oplus F)` sends $`a \otimes b` to
+$`a \land b`. -/
 @[simp]
 theorem isometryEquivDetProd_apply (E F : HermitianBundle.{u, v} K)
     (t : ⋀[𝓞 K]^E.rank E ⊗[𝓞 K] ⋀[𝓞 K]^F.rank F) :

@@ -9,12 +9,15 @@ public import Mathlib.NumberTheory.NumberField.Discriminant.Different
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Trace
 public import TauCeti.RingTheory.FractionalIdeal.Norm
 
+set_option doc.verso true
+
 /-!
 # Trace lower bounds for fractional ideals
 
-For a nonzero member of a fractional ideal that is nonnegative at every complex embedding,
-the arithmetic–geometric mean inequality bounds its trace from below in terms of the ideal norm.
-For the inverse of `𝔇_K² J`, this gives a bound in terms of the discriminant and the norm of `J`.
+For a nonzero member of a fractional ideal that is nonnegative at every complex embedding, the
+arithmetic–geometric mean inequality bounds its trace from below in terms of the ideal norm. For the
+inverse of $`\mathfrak{D}_K^2 J`, this gives a bound in terms of the discriminant and the norm of
+$`J`.
 -/
 
 public section
@@ -50,8 +53,9 @@ namespace Ideal
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- If `x` is nonzero, nonnegative at every complex embedding, and belongs to the inverse of
-`𝔇_K² J`, its trace is at least `[K : ℚ] · (|disc K|² N(J))^(-1/[K : ℚ])`. -/
+/-- If {lean}`x` is nonzero, nonnegative at every complex embedding, and belongs to the inverse of
+$`\mathfrak{D}_K^2 J`, its trace is at least
+$`[K : \mathbb{Q}] \cdot (|\operatorname{disc}(K)|^2 N(J))^{-1/[K : \mathbb{Q}]}`. -/
 theorem finrank_mul_discr_sq_mul_absNorm_rpow_neg_inv_le_trace (J : Ideal (𝓞 K)) {x : K}
     (hx : x ∈ ((differentIdeal ℤ (𝓞 K) ^ 2 * J : Ideal (𝓞 K)) :
       FractionalIdeal (𝓞 K)⁰ K)⁻¹) (hx₀ : x ≠ 0)

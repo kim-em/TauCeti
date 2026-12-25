@@ -12,32 +12,37 @@ public import Mathlib.RingTheory.PicardGroup
 
 import TauCeti.NumberTheory.NumberField.HermitianBundle.Line
 import TauCeti.RingTheory.PicardGroup.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contraction of a hermitian line with its dual is an isometry
 
-Let `(E, h)` be a hermitian line over the ring of integers `𝓞 K` of a number field: `E` an
-invertible `𝓞 K`-module. The contraction `E^∨ ⊗ E ≃ 𝓞 K`, `f ⊗ s ↦ f s`
-(`Module.Invertible.linearEquiv`), is an isometry from `Ē^∨ ⊗ Ē` to the trivial hermitian line
-`Ō_K`. Both sides are lines, so it suffices to compare one norm: at `f ⊗ s` with `f s ≠ 0` the
-norms are `‖f‖_σ ‖s‖_σ` and `|σ(f s)|`, which agree by
-`TauCeti.HermitianMetric.norm_dual_one_tmul_mul_norm`. Hence `Ē^∨` is an inverse of `Ē` for the
-tensor product of hermitian lines.
+Let $`(E, h)` be a hermitian line over the ring of integers $`\mathcal{O} K` of a number field: $`E`
+an invertible $`\mathcal{O} K`-module. The contraction $`E^\vee \otimes E \simeq \mathcal{O} K`,
+$`f \otimes s \mapsto f s` ({name}`Module.Invertible.linearEquiv`), is an isometry from
+$`\bar{E}^\vee \otimes \bar{E}` to the trivial hermitian line $`\overline{\mathcal{O}}_K`. Both
+sides are lines, so it suffices to compare one norm: at $`f \otimes s` with $`f s \ne 0` the norms
+are $`\|f\|_{\sigma} \|s\|_{\sigma}` and $`|\sigma(f s)|`, which agree by
+{name}`TauCeti.HermitianMetric.norm_dual_one_tmul_mul_norm`. Hence $`\bar{E}^\vee` is an inverse of
+{forward_lean}`Ē` for the tensor product of hermitian lines.
 
 ## Main definitions
 
-* `TauCeti.HermitianMetric.isometryEquivDualTmul`: the contraction `Ē^∨ ⊗ Ē ≃ Ō_K` as an
-  isometry.
+* {forward}`TauCeti.HermitianMetric.isometryEquivDualTmul`: the contraction
+  $`\bar{E}^\vee \otimes \bar{E} \simeq \overline{\mathcal{O}}_K` as an isometry.
 
 ## Main results
 
-* `TauCeti.HermitianMetric.comap_trivial_contraction`: the pullback of the trivial metric along
-  the contraction is the tensor product metric on `E^∨ ⊗ E`.
-* `TauCeti.HermitianMetric.isometryEquivDualTmul_apply`: the isometry sends `f ⊗ s` to `f s`.
+* {forward}`TauCeti.HermitianMetric.comap_trivial_contraction`: the pullback of the trivial metric
+  along the contraction is the tensor product metric on $`E^\vee \otimes E`.
+* {forward}`TauCeti.HermitianMetric.isometryEquivDualTmul_apply`: the isometry sends $`f \otimes s`
+  to $`f s`.
 
 ## References
 
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795, Appendice A.3, p. 147.
 -/
 
@@ -51,8 +56,9 @@ namespace TauCeti.HermitianMetric
 variable {K : Type*} [Field K] [NumberField K] {E : Type*} [AddCommGroup E] [Module (𝓞 K) E]
   (h : HermitianMetric K E)
 
-/-- **The pullback of `Ō_K` along the contraction `E^∨ ⊗ E ≃ 𝓞 K` is `Ē^∨ ⊗ Ē`**, for a
-hermitian line `Ē`. -/
+/-- *The pullback of $`\overline{\mathcal{O}}_K` along the contraction
+$`E^\vee \otimes E \simeq \mathcal{O} K` is $`\bar{E}^\vee \otimes \bar{E}`*, for a hermitian line
+{forward_lean}`Ē`. -/
 theorem comap_trivial_contraction [Module.Invertible (𝓞 K) E] :
     (trivial K).comap (Module.Invertible.linearEquiv (𝓞 K) E).toLinearMap
       (Module.Invertible.linearEquiv (𝓞 K) E).injective = h.dual.tmul h := by
@@ -70,8 +76,8 @@ theorem comap_trivial_contraction [Module.Invertible (𝓞 K) E] :
       norm_tmul_tmul, h.norm_dual_one_tmul_mul_norm σ
         (Module.Invertible.finrank_eq_one K (K ⊗[𝓞 K] E))]
 
-/-- **The contraction of a hermitian line with its dual is an isometry** `Ē^∨ ⊗ Ē ≃ Ō_K`,
-`f ⊗ s ↦ f s`. -/
+/-- *The contraction of a hermitian line with its dual is an isometry*
+$`\bar{E}^\vee \otimes \bar{E} \simeq \overline{\mathcal{O}}_K`, $`f \otimes s \mapsto f s`. -/
 def isometryEquivDualTmul [Module.Invertible (𝓞 K) E] :
     IsometryEquiv (h.dual.tmul h) (trivial K) where
   toLinearEquiv := Module.Invertible.linearEquiv (𝓞 K) E

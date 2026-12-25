@@ -14,70 +14,85 @@ import TauCeti.Analysis.AbsoluteValue.Equivalence
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.RingTheory.DedekindDomain.PrimesAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute values of a finite extension lying over a finite place
 
-Let `F / K` be a finite extension of number fields and `𝔭` a nonzero prime of `𝓞 K`. This file
-classifies the absolute values `w : AbsoluteValue F ℝ` lying over the finite place
-`FinitePlace.mk 𝔭` of `K`, in the sense of Mathlib's `AbsoluteValue.LiesOver`, that is, whose
-restriction to `K` is that place on the nose. They are exactly the functions
-`y ↦ FinitePlace.mk 𝔓 y ^ (e * f)⁻¹` for the primes `𝔓` of `𝓞 F` over `𝔭`, where `e` and `f` are
-the ramification index and the inertia degree of `𝔓` over `𝔭`, and the prime `𝔓` is determined
-by `w`.
+Let $`F / K` be a finite extension of number fields and $`\mathfrak{p}` a nonzero prime of
+$`\mathcal{O} K`. This file classifies the absolute values $`w`, a real-valued absolute value on
+$`F` lying over the finite place $`\operatorname{FinitePlace.mk}(\mathfrak{p})` of $`K`, in the
+sense of Mathlib's {name}`AbsoluteValue.LiesOver`, that is, whose restriction to $`K` is that place
+on the nose. They are exactly the functions
+$`y \mapsto \operatorname{FinitePlace.mk}(\mathfrak{P})(y)^{(e \cdot f)^{-1}}` for the primes
+$`\mathfrak{P}` of $`\mathcal{O} F` over $`\mathfrak{p}`, where $`e` and $`f` are the ramification
+index and the inertia degree of $`\mathfrak{P}` over $`\mathfrak{p}`, and the prime $`\mathfrak{P}`
+is determined by $`w`.
 
-Such a `w` is in general **not** the absolute value of a finite place of `F`: restricted to `K`,
-the finite place `FinitePlace.mk 𝔓` is the `e * f`-th power of `FinitePlace.mk 𝔭`
-(Mathlib's `FinitePlace.equivHeightOneSpectrum_symm_apply_algebraMap`), so its root is what lies
-over `𝔭`. This is what lets statements about a finite extension take an absolute value lying over
-a place of the base without passing to a completion.
+Such a $`w` is in general *not* the absolute value of a finite place of $`F`: restricted to $`K`,
+the finite place $`\operatorname{FinitePlace.mk}(\mathfrak{P})` is the $`e \cdot f`-th power of
+$`\operatorname{FinitePlace.mk}(\mathfrak{p})` (Mathlib's
+{name (full := NumberField.FinitePlace.equivHeightOneSpectrum_symm_apply_algebraMap)}`FinitePlace.equivHeightOneSpectrum_symm_apply_algebraMap`),
+so its root is what lies over $`\mathfrak{p}`. This is what lets statements about a finite extension
+take an absolute value lying over a place of the base without passing to a completion.
 
 ## Main definitions
 
-* `NumberField.primeOfLiesOver 𝔭 w`: the prime of `𝓞 F` attached to an absolute value `w` lying
-  over `FinitePlace.mk 𝔭`, the integers at which `w` is less than `1`.
+* {forward}`NumberField.primeOfLiesOver` applied to 𝔭 and $`w`: the prime of $`\mathcal{O} F`
+  attached to an absolute value $`w` lying over $`\operatorname{FinitePlace.mk}(\mathfrak{p})`, the
+  integers at which $`w` is less than $`1`.
 
 ## Main results
 
-* `NumberField.mem_primeOfLiesOver`, `NumberField.liesOver_primeOfLiesOver`: the prime attached to
-  `w` consists of the integers at which `w` is less than `1`, and it lies over `𝔭`.
-* `NumberField.relativeAbsValue_primeOfLiesOver`, `NumberField.isEquiv_primeOfLiesOver`: `w` is the
-  local-degree root of the finite place of its prime, in particular equivalent to it.
-* `NumberField.existsUnique_finitePlace_rpow_inv_eq_of_liesOver`: an absolute value of `F` lying
-  over `FinitePlace.mk 𝔭` is `FinitePlace.mk 𝔓 ^ (e * f)⁻¹` for a unique prime `𝔓` of `𝓞 F` over
-  `𝔭`.
-* `NumberField.exists_finitePlace_rpow_inv_eq_of_liesOver`: the same for an arbitrary finite place
-  `v` of `K`, with the exponent recorded as some `0 < t ≤ 1`.
-* `NumberField.liesOver_finitePlace_mk_iff`: conversely, every such root lies over
-  `FinitePlace.mk 𝔭`, so the classification is an equivalence.
-* `NumberField.exists_liesOver_forall_mem_iff_apply_lt_one` and
-  `NumberField.eq_of_liesOver_of_forall_apply_lt_one_iff`: the integers at which an absolute value
-  `w` lying over `FinitePlace.mk 𝔭` is less than `1` form a prime over `𝔭`, and this prime
-  determines `w`.
-* `NumberField.finite_setOf_liesOver_finitePlace_mk`,
-  `NumberField.nonempty_setOf_liesOver_finitePlace_mk`,
-  `NumberField.finite_setOf_liesOver_finitePlace`, and
-  `NumberField.nonempty_setOf_liesOver_finitePlace`: the absolute values of `F` over a finite
-  place of `K` form a finite nonempty set.
+* {forward}`NumberField.mem_primeOfLiesOver`, {forward}`NumberField.liesOver_primeOfLiesOver`: the
+  prime attached to $`w` consists of the integers at which $`w` is less than $`1`, and it lies over
+  $`\mathfrak{p}`.
+* {forward}`NumberField.relativeAbsValue_primeOfLiesOver`,
+  {forward}`NumberField.isEquiv_primeOfLiesOver`: $`w` is the local-degree root of the finite place
+  of its prime, in particular equivalent to it.
+* {forward}`NumberField.existsUnique_finitePlace_rpow_inv_eq_of_liesOver`: an absolute value of $`F`
+  lying over $`\operatorname{FinitePlace.mk}(\mathfrak{p})` is
+  $`\operatorname{FinitePlace.mk}(\mathfrak{P})^{(e \cdot f)^{-1}}` for a unique prime
+  $`\mathfrak{P}` of $`\mathcal{O} F` over $`\mathfrak{p}`.
+* {forward}`NumberField.exists_finitePlace_rpow_inv_eq_of_liesOver`: the same for an arbitrary
+  finite place $`v` of $`K`, with the exponent recorded as some $`0 < t \le 1`.
+* {forward}`NumberField.liesOver_finitePlace_mk_iff`: conversely, every such root lies over
+  $`\operatorname{FinitePlace.mk}(\mathfrak{p})`, so the classification is an equivalence.
+* {forward}`NumberField.exists_liesOver_forall_mem_iff_apply_lt_one` and
+  {forward}`NumberField.eq_of_liesOver_of_forall_apply_lt_one_iff`: the integers at which an
+  absolute value $`w` lying over $`\operatorname{FinitePlace.mk}(\mathfrak{p})` is less than $`1`
+  form a prime over $`\mathfrak{p}`, and this prime determines $`w`.
+* {forward}`NumberField.finite_setOf_liesOver_finitePlace_mk`,
+  {forward}`NumberField.nonempty_setOf_liesOver_finitePlace_mk`,
+  {forward}`NumberField.finite_setOf_liesOver_finitePlace`, and
+  {forward}`NumberField.nonempty_setOf_liesOver_finitePlace`: the absolute values of $`F` over a
+  finite place of $`K` form a finite nonempty set.
 
 ## Implementation notes
 
-The prime attached to `w` is `{y ∈ 𝓞 F | w y < 1}`. That it is an ideal uses that `w` is
-nonarchimedean, `AbsoluteValue.isNonarchimedean_of_liesOver`, and hence bounded by `1` on `𝓞 F`,
-which is integral over `ℤ`. The absolute value `w` is then equivalent to the finite place of this
-prime by `AbsoluteValue.isEquiv_of_lt_one_imp`, after writing an element of `F` as a quotient of
-integers with denominator outside the prime, and the exponent is read off on a nonzero element of
-`𝔭` through `AbsoluteValue.IsEquiv.eq_of_apply_eq`. The prime is unique because equivalent finite
-places are equal, `NumberField.FinitePlace.eq_iff_isEquiv`.
+The prime attached to $`w` is $`\{y \in \mathcal{O} F \mid w(y) < 1\}`. That it is an ideal uses
+that $`w` is nonarchimedean, {name}`AbsoluteValue.isNonarchimedean_of_liesOver`, and hence bounded
+by $`1` on $`\mathcal{O} F`, which is integral over $`\mathbb{Z}`. The absolute value $`w` is then
+equivalent to the finite place of this prime by {name}`AbsoluteValue.isEquiv_of_lt_one_imp`, after
+writing an element of $`F` as a quotient of integers with denominator outside the prime, and the
+exponent is read off on a nonzero element of $`\mathfrak{p}` through
+{name}`AbsoluteValue.IsEquiv.eq_of_apply_eq`. The prime is unique because equivalent finite places
+are equal, {name}`NumberField.FinitePlace.eq_iff_isEquiv`.
 
-The same classification, along the same route through the prime `{y ∈ 𝓞 F | w y < 1}` and
-`AbsoluteValue.isEquiv_of_lt_one_imp`, is formalized in Ralf Stephan's `rwst/Subspace-Theorems`
-at `09835cb23557ae5ae0cf55a9c4ab9055f5d60338`, file `DiophantineApproximation/PlacesOverFinite.lean`
+The same classification, along the same route through the prime
+$`\{y \in \mathcal{O} F \mid w(y) < 1\}` and {name}`AbsoluteValue.isEquiv_of_lt_one_imp`, is
+formalized in Ralf Stephan's [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) at
+commit
+[09835cb23557ae5ae0cf55a9c4ab9055f5d60338](https://github.com/rwst/Subspace-Theorems/commit/09835cb23557ae5ae0cf55a9c4ab9055f5d60338),
+file
+[DiophantineApproximation/PlacesOverFinite.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/PlacesOverFinite.lean)
 (Apache 2.0).
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   §1.3.
 -/
 
@@ -90,15 +105,15 @@ namespace NumberField
 variable {K F : Type*} [Field K] [Field F] [NumberField K] [NumberField F] [Algebra K F]
   {𝔭 : HeightOneSpectrum (𝓞 K)} {w : AbsoluteValue F ℝ}
 
-/-- An absolute value of a finite extension lying over a finite place is at most `1` on the ring
+/-- An absolute value of a finite extension lying over a finite place is at most $`1` on the ring
 of integers. -/
 private theorem apply_le_one_of_liesOver (v : FinitePlace K) [w.LiesOver v.val] (y : 𝓞 F) :
     w (y : F) ≤ 1 :=
   w.apply_le_one_of_isIntegral_int (isNonarchimedean_of_liesOver (u := v.val) v.add_le)
     (RingOfIntegers.isIntegral_coe y)
 
-/-- An element of the ring of integers of `K` lies in `𝔭` if and only if an absolute value lying
-over `FinitePlace.mk 𝔭` is less than `1` on it. -/
+/-- An element of the ring of integers of {lean}`K` lies in {lean}`𝔭` if and only if an absolute
+value lying over {lean}`FinitePlace.mk 𝔭` is less than $`1` on it. -/
 private theorem apply_algebraMap_lt_one_iff [w.LiesOver (FinitePlace.mk 𝔭).val] (a : 𝓞 K) :
     w (algebraMap (𝓞 K) (𝓞 F) a : F) < 1 ↔ a ∈ 𝔭.asIdeal := by
   rw [RingOfIntegers.coe_eq_algebraMap, ← IsScalarTower.algebraMap_apply,
@@ -106,9 +121,10 @@ private theorem apply_algebraMap_lt_one_iff [w.LiesOver (FinitePlace.mk 𝔭).va
     ← FinitePlace.coe_apply, FinitePlace.mk_apply, FinitePlace.norm_lt_one_iff_mem]
 
 variable (𝔭 w) in
-/-- The prime of `𝓞 F` attached to an absolute value `w` lying over `FinitePlace.mk 𝔭`: the
-integers at which `w` is less than `1` (`NumberField.mem_primeOfLiesOver`). It lies over `𝔭`, and
-`w` is the local-degree root of its finite place (`NumberField.relativeAbsValue_primeOfLiesOver`).
+/-- The prime of {lean}`𝓞 F` attached to an absolute value {lean}`w` lying over
+{lean}`FinitePlace.mk 𝔭`: the integers at which {lean}`w` is less than $`1`
+({forward}`NumberField.mem_primeOfLiesOver`). It lies over {lean}`𝔭`, and {lean}`w` is the
+local-degree root of its finite place ({forward}`NumberField.relativeAbsValue_primeOfLiesOver`).
 -/
 noncomputable def primeOfLiesOver [w.LiesOver (FinitePlace.mk 𝔭).val] :
     HeightOneSpectrum (𝓞 F) where
@@ -139,21 +155,22 @@ noncomputable def primeOfLiesOver [w.LiesOver (FinitePlace.mk 𝔭).val] :
       exact (apply_algebraMap_lt_one_iff a).mpr ha
     simp_all
 
-/-- The prime attached to an absolute value lying over `FinitePlace.mk 𝔭` consists of the integers
-at which it is less than `1`. -/
+/-- The prime attached to an absolute value lying over {lean}`FinitePlace.mk 𝔭` consists of the
+integers at which it is less than $`1`. -/
 @[simp]
 theorem mem_primeOfLiesOver [w.LiesOver (FinitePlace.mk 𝔭).val] {y : 𝓞 F} :
     y ∈ (primeOfLiesOver 𝔭 w).asIdeal ↔ w (y : F) < 1 :=
   Iff.rfl
 
-/-- The prime attached to an absolute value lying over `FinitePlace.mk 𝔭` lies over `𝔭`. -/
+/-- The prime attached to an absolute value lying over {lean}`FinitePlace.mk 𝔭` lies over {lean}`𝔭`.
+-/
 instance liesOver_primeOfLiesOver [w.LiesOver (FinitePlace.mk 𝔭).val] :
     (primeOfLiesOver 𝔭 w).asIdeal.LiesOver 𝔭.asIdeal :=
   ⟨Ideal.ext fun a ↦ by
     rw [Ideal.under_def, Ideal.mem_comap, mem_primeOfLiesOver,
       apply_algebraMap_lt_one_iff (𝔭 := 𝔭)]⟩
 
-/-- An absolute value lying over `FinitePlace.mk 𝔭` is equivalent to the finite place of its
+/-- An absolute value lying over {lean}`FinitePlace.mk 𝔭` is equivalent to the finite place of its
 prime. -/
 theorem isEquiv_primeOfLiesOver [w.LiesOver (FinitePlace.mk 𝔭).val] :
     (FinitePlace.mk (primeOfLiesOver 𝔭 w)).val.IsEquiv w := by
@@ -180,16 +197,17 @@ section RootOfFinitePlace
 
 variable (K) (𝔓 : HeightOneSpectrum (𝓞 F))
 
-/-- The product `e * f` of the ramification index and the inertia degree of `𝔓` over its
-contraction to `𝓞 K` is positive. -/
+/-- The product $`e \cdot f` of the ramification index and the inertia degree of {lean}`𝔓` over its
+contraction to {lean}`𝓞 K` is positive. -/
 private theorem ramificationIdx_mul_inertiaDeg_pos :
     0 < 𝔓.asIdeal.ramificationIdx (𝓞 K) * 𝔓.asIdeal.inertiaDeg (𝓞 K) :=
   mul_pos (𝔓.asIdeal.ramificationIdx_pos (𝓞 K)) (𝔓.asIdeal.inertiaDeg_pos (𝓞 K))
 
 end RootOfFinitePlace
 
-/-- An absolute value lying over `FinitePlace.mk 𝔭` is the root `FinitePlace.mk 𝔓 ^ (e * f)⁻¹` of
-the finite place of its prime `𝔓`. -/
+/-- An absolute value lying over {lean}`FinitePlace.mk 𝔭` is the root
+$`\operatorname{FinitePlace.mk}(\mathfrak{P})^{(e \cdot f)^{-1}}` of the finite place of its prime
+$`\mathfrak{P}`. -/
 theorem relativeAbsValue_primeOfLiesOver [w.LiesOver (FinitePlace.mk 𝔭).val] :
     (FinitePlace.mk (primeOfLiesOver 𝔭 w)).relativeAbsValue K = w := by
   have : (FinitePlace.mk (primeOfLiesOver 𝔭 w)).LiesOver (FinitePlace.mk 𝔭) :=
@@ -207,10 +225,11 @@ theorem relativeAbsValue_primeOfLiesOver [w.LiesOver (FinitePlace.mk 𝔭).val] 
       LiesOver.apply_algebraMap (FinitePlace.mk 𝔭).val,
       FinitePlace.coe_apply]
 
-/-- **Absolute values over a finite place.** Let `F / K` be a finite extension of number fields.
-An absolute value `w` of `F` lying over the finite place `FinitePlace.mk 𝔭` of `K` is
-`y ↦ FinitePlace.mk 𝔓 y ^ (e * f)⁻¹` for a unique prime `𝔓` of `𝓞 F` over `𝔭`, where `e` and `f`
-are the ramification index and the inertia degree of `𝔓` over `𝔭`. -/
+/-- *Absolute values over a finite place.* Let $`F / K` be a finite extension of number fields. An
+absolute value {lean}`w` of {lean}`F` lying over the finite place {lean}`FinitePlace.mk 𝔭` of
+{lean}`K` is $`y \mapsto \operatorname{FinitePlace.mk}(\mathfrak{P})(y)^{(e \cdot f)^{-1}}` for a
+unique prime $`\mathfrak{P}` of {lean}`𝓞 F` over {lean}`𝔭`, where $`e` and $`f` are the ramification
+index and the inertia degree of $`\mathfrak{P}` over {lean}`𝔭`. -/
 theorem existsUnique_finitePlace_rpow_inv_eq_of_liesOver [w.LiesOver (FinitePlace.mk 𝔭).val] :
     ∃! 𝔓 : HeightOneSpectrum (𝓞 F), 𝔓.asIdeal.LiesOver 𝔭.asIdeal ∧ ∀ y, w y =
       FinitePlace.mk 𝔓 y ^
@@ -229,10 +248,12 @@ theorem existsUnique_finitePlace_rpow_inv_eq_of_liesOver [w.LiesOver (FinitePlac
   exact FinitePlace.relativeAbsValue_injective
     (hw.trans relativeAbsValue_primeOfLiesOver.symm)
 
-/-- **Absolute values over a finite place.** Let `F / K` be a finite extension of number fields.
-An absolute value `w` of `F` lies over the finite place `FinitePlace.mk 𝔭` of `K` if and only if it
-is `y ↦ FinitePlace.mk 𝔓 y ^ (e * f)⁻¹` for a prime `𝔓` of `𝓞 F` over `𝔭`, where `e` and `f` are
-the ramification index and the inertia degree of `𝔓` over `𝔭`. -/
+/-- *Absolute values over a finite place.* Let $`F / K` be a finite extension of number fields. An
+absolute value {lean}`w` of {lean}`F` lies over the finite place {lean}`FinitePlace.mk 𝔭` of
+{lean}`K` if and only if it is
+$`y \mapsto \operatorname{FinitePlace.mk}(\mathfrak{P})(y)^{(e \cdot f)^{-1}}` for a prime
+$`\mathfrak{P}` of {lean}`𝓞 F` over {lean}`𝔭`, where $`e` and $`f` are the ramification index and
+the inertia degree of $`\mathfrak{P}` over {lean}`𝔭`. -/
 theorem liesOver_finitePlace_mk_iff :
     w.LiesOver (FinitePlace.mk 𝔭).val ↔ ∃ 𝔓 : HeightOneSpectrum (𝓞 F),
       𝔓.asIdeal.LiesOver 𝔭.asIdeal ∧ ∀ y, w y = FinitePlace.mk 𝔓 y ^
@@ -247,15 +268,15 @@ theorem liesOver_finitePlace_mk_iff :
     (FinitePlace.mk_liesOver_mk_iff _ _).mpr h𝔓
   infer_instance
 
-/-- The integers at which an absolute value lying over `FinitePlace.mk 𝔭` is less than `1` form a
-prime of `𝓞 F` lying over `𝔭`. -/
+/-- The integers at which an absolute value lying over {lean}`FinitePlace.mk 𝔭` is less than $`1`
+form a prime of {lean}`𝓞 F` lying over {lean}`𝔭`. -/
 theorem exists_liesOver_forall_mem_iff_apply_lt_one [w.LiesOver (FinitePlace.mk 𝔭).val] :
     ∃ 𝔓 : HeightOneSpectrum (𝓞 F), 𝔓.asIdeal.LiesOver 𝔭.asIdeal ∧
       ∀ y : 𝓞 F, y ∈ 𝔓.asIdeal ↔ w y < 1 :=
   ⟨primeOfLiesOver 𝔭 w, liesOver_primeOfLiesOver, fun _ ↦ mem_primeOfLiesOver⟩
 
-/-- An absolute value lying over `FinitePlace.mk 𝔭` is determined by the integers at which it is
-less than `1`. -/
+/-- An absolute value lying over {lean}`FinitePlace.mk 𝔭` is determined by the integers at which it
+is less than $`1`. -/
 theorem eq_of_liesOver_of_forall_apply_lt_one_iff {w' : AbsoluteValue F ℝ}
     [w.LiesOver (FinitePlace.mk 𝔭).val] [w'.LiesOver (FinitePlace.mk 𝔭).val]
     (h : ∀ y : 𝓞 F, w y < 1 ↔ w' y < 1) : w = w' := by
@@ -265,10 +286,11 @@ theorem eq_of_liesOver_of_forall_apply_lt_one_iff {w' : AbsoluteValue F ℝ}
     ← relativeAbsValue_primeOfLiesOver (𝔭 := 𝔭) (w := w'), this]
 
 variable (w) in
-/-- **Absolute values over a finite place.** Let `F / K` be a finite extension of number fields.
-An absolute value `w` of `F` lying over a finite place `v` of `K` is `y ↦ FinitePlace.mk 𝔓 y ^ t`
-for a prime `𝔓` of `𝓞 F` and an exponent `0 < t ≤ 1`, namely `t = (e * f)⁻¹` as in
-`NumberField.existsUnique_finitePlace_rpow_inv_eq_of_liesOver`. -/
+/-- *Absolute values over a finite place.* Let $`F / K` be a finite extension of number fields. An
+absolute value {lean}`w` of {lean}`F` lying over a finite place {lean}`v` of {lean}`K` is
+$`y \mapsto \operatorname{FinitePlace.mk}(\mathfrak{P})(y)^{t}` for a prime $`\mathfrak{P}` of
+{lean}`𝓞 F` and an exponent $`0 < t \le 1`, namely $`t = (e \cdot f)^{-1}` as in
+{name}`NumberField.existsUnique_finitePlace_rpow_inv_eq_of_liesOver`. -/
 theorem exists_finitePlace_rpow_inv_eq_of_liesOver (v : FinitePlace K) [w.LiesOver v.val] :
     ∃ (𝔓 : HeightOneSpectrum (𝓞 F)) (t : ℝ), 0 < t ∧ t ≤ 1 ∧
       ∀ y, w y = FinitePlace.mk 𝔓 y ^ t := by
@@ -279,7 +301,7 @@ theorem exists_finitePlace_rpow_inv_eq_of_liesOver (v : FinitePlace K) [w.LiesOv
   exact ⟨𝔓, _, inv_pos.mpr (one_pos.trans_le h), inv_le_one_of_one_le₀ h, hw⟩
 
 /-- Absolute values over distinct finite places are roots of distinct finite places of the
-extension. The exponents are positive and at most `1`. This permits comparing products of local
+extension. The exponents are positive and at most $`1`. This permits comparing products of local
 factors without counting an extension place twice. -/
 theorem exists_injective_finitePlace_rpow_eq_of_liesOver
     (S : Set (FinitePlace K)) (w : S → AbsoluteValue F ℝ)
@@ -332,16 +354,16 @@ theorem nonempty_setOf_liesOver_finitePlace_mk :
     (FinitePlace.mk_liesOver_mk_iff _ _).mpr inferInstance
   exact ⟨(FinitePlace.mk 𝔓).relativeAbsValue K, inferInstance⟩
 
-/-- A finite extension of number fields `F / K` has only finitely many absolute values lying over a
-given finite place `v` of `K`. -/
+/-- A finite extension of number fields $`F / K` has only finitely many absolute values lying over a
+given finite place {lean}`v` of {lean}`K`. -/
 theorem finite_setOf_liesOver_finitePlace (v : FinitePlace K) :
     {w : AbsoluteValue F ℝ | w.LiesOver v.val}.Finite := by
   have hv : (FinitePlace.mk v.maximalIdeal).val = v.val :=
     congrArg Subtype.val v.mk_maximalIdeal
   simpa only [hv] using finite_setOf_liesOver_finitePlace_mk F v.maximalIdeal
 
-/-- Every finite place `v` of `K` has an absolute value of a finite extension of number fields
-`F / K` lying over it. -/
+/-- Every finite place {lean}`v` of {lean}`K` has an absolute value of a finite extension of number
+fields $`F / K` lying over it. -/
 theorem nonempty_setOf_liesOver_finitePlace (v : FinitePlace K) :
     {w : AbsoluteValue F ℝ | w.LiesOver v.val}.Nonempty := by
   have hv : (FinitePlace.mk v.maximalIdeal).val = v.val :=

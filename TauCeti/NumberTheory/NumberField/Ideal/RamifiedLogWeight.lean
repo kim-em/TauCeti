@@ -11,20 +11,22 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.RingTheory.RamificationInertia.Basic
 import TauCeti.NumberTheory.NumberField.Ideal.LogNorm
 
+set_option doc.verso true
+
 /-!
 # Ramification-weighted logarithmic prime sums
 
-Above a rational prime `p`, the local weights `e(v/p) log(N v) / [K : ℚ]` add up to `log p`.
-Thus a finite sum of local gains that depend only on the prime below the place can be computed
-as a sum over rational primes, even when the heights or colengths defining the gains come from
-an auxiliary number field. No Galois assumption on that field is needed.
-Without the ramification factor, the degree-normalized sum over a finite set of places is bounded
-by the log mass of the distinct rational primes below that set.
+Above a rational prime $`p`, the local weights $`e(v/p) \log(N v) / [K : \mathbb{Q}]` add up to
+$`\log p`. Thus a finite sum of local gains that depend only on the prime below the place can be
+computed as a sum over rational primes, even when the heights or colengths defining the gains come
+from an auxiliary number field. No Galois assumption on that field is needed. Without the
+ramification factor, the degree-normalized sum over a finite set of places is bounded by the log
+mass of the distinct rational primes below that set.
 
 ## References
 
 * The application to the ledger of local gains, grouping a sum over places by the rational prime
-  below each place, follows L. Alpöge's `Formalism.L2.GlobalTheoryTheory.Loss.unitRule_at` in
+  below each place, follows L. Alpöge's unit-rule lemma from his project in
   [`PowFourLtCeilThresholdPrime.lean`][alpoege-rh], from his Lean formalization of the Riemann
   hypothesis for Dirichlet L-functions.
 
@@ -39,8 +41,8 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The ramification-weighted logarithmic norms of the primes above `p`, divided by the
-field degree, sum to `log p`. -/
+/-- The ramification-weighted logarithmic norms of the primes above {lean}`p`, divided by the
+field degree, sum to $`\log p`. -/
 theorem finsum_ramificationIdx_mul_log_absNorm_div_finrank_eq_log {p : ℕ} (hp : p.Prime) :
     (∑ᶠ v ∈ {v : HeightOneSpectrum (𝓞 K) | rationalPrimeBelow v = p},
       (v.asIdeal.ramificationIdx ℤ : ℝ) * Real.log v.asIdeal.absNorm / Module.finrank ℚ K) =
@@ -90,7 +92,7 @@ theorem finsum_ramificationIdx_mul_log_absNorm_div_finrank_eq_log {p : ℕ} (hp 
       rw [hsum, mul_comm, mul_div_cancel_right₀ _ hd]
 
 /-- Reindex a finite sum of ramification-weighted logarithmic norms with a coefficient depending
-only on the prime below the place. The sum uses every prime of `𝓞 K` lying over `S`. -/
+only on the prime below the place. The sum uses every prime of {lean}`𝓞 K` lying over {lean}`S`. -/
 theorem finsum_ramificationIdx_mul_log_absNorm_div_finrank_mul_comp_rationalPrimeBelow_eq_sum
     (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime) (g : ℕ → ℝ) :
     (∑ᶠ v ∈ {v : HeightOneSpectrum (𝓞 K) | rationalPrimeBelow v ∈ S},
@@ -126,9 +128,9 @@ theorem finsum_ramificationIdx_mul_log_absNorm_div_finrank_mul_comp_rationalPrim
           finsum_ramificationIdx_mul_log_absNorm_div_finrank_eq_log (K := K) (hS p hp)
       · exact hfinite p hp
 
-/-- The sum of log norms of prime ideals in `S` is bounded by the field degree times the
-logarithmic sum over the distinct rational primes below `S`. This counts a rational prime
-only once even when several members of `S` lie above it. -/
+/-- The sum of log norms of prime ideals in {lean}`S` is bounded by the field degree times the
+logarithmic sum over the distinct rational primes below {lean}`S`. This counts a rational prime
+only once even when several members of {lean}`S` lie above it. -/
 theorem sum_log_absNorm_le_finrank_mul_sum_log_rationalPrimeBelow
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     ∑ v ∈ S, Real.log v.asIdeal.absNorm ≤

@@ -10,18 +10,21 @@ public import Mathlib.RingTheory.Unramified.Locus
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Norm.Units
 import TauCeti.RingTheory.Norm.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local quadratic norm equations at unramified places
 
-Let `L = K(θ)` be a quadratic extension of number fields with `θ² = d`. At a finite place `v` of
-`K` above which `L / K` is unramified at some place, every unit of `K_v` is a value of
-`x² - d y²` over `K_v` (`TauCeti.exists_sq_sub_mul_sq_of_isUnramifiedAt`): the norm maps the units
-of an unramified extension of local fields onto the units.
+Let $`L = K(\theta)` be a quadratic extension of number fields with $`\theta^2 = d`. At a finite
+place $`v` of $`K` above which $`L / K` is unramified at some place, every unit of $`K_v` is a value
+of $`x^2 - d y^2` over $`K_v` ({forward}`TauCeti.exists_sq_sub_mul_sq_of_isUnramifiedAt`): the norm
+maps the units of an unramified extension of local fields onto the units.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter V, §2 (norms of units in unramified extensions).
+* J.-P. Serre, _Local Fields_, Chapter V, §2 (norms of units in unramified extensions).
 -/
 
 public section
@@ -33,10 +36,10 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Local norms of units in an unramified quadratic extension.** Let `L = K(θ)` be a quadratic
-extension of number fields with `θ² = d`, and `v` a finite place of `K` such that `L / K` is
-unramified at some place of `L` above `v`. Then every unit `a` of the completion `K_v` is a value
-`x² - d y²` with `x, y ∈ K_v`. -/
+/-- *Local norms of units in an unramified quadratic extension.* Let $`L = K(\theta)` be a quadratic
+extension of number fields with $`\theta^2 = d`, and {lean}`v` a finite place of {lean}`K` such that
+$`L / K` is unramified at some place of {lean}`L` above {lean}`v`. Then every unit {lean}`a` of the
+completion $`K_v` is a value $`x^2 - d y^2` with $`x, y \in K_v`. -/
 theorem exists_sq_sub_mul_sq_of_isUnramifiedAt {L : Type*} [Field L] [NumberField L]
     [Algebra K L] [Algebra.IsQuadraticExtension K L] {θ : L} {d : K}
     (hθ : θ ∉ Set.range (algebraMap K L)) (hθ2 : θ ^ 2 = algebraMap K L d)

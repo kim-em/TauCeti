@@ -8,43 +8,57 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Hom
 public import TauCeti.NumberTheory.NumberField.Global.Orders.NarrowPic
 public import Mathlib.RingTheory.FractionalIdeal.Extended
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of Picard groups of orders
 
-A morphism of orders `f : O → O'` extends fractional ideals: an `O`-fractional ideal `I` of `K`
-goes to the `O'`-submodule of `L` spanned by `f '' I`. This is a ring homomorphism of
+A morphism of orders $`f : O \to O'` extends fractional ideals: an $`O`-fractional ideal $`I` of
+$`K` goes to the $`O'`-submodule of $`L` spanned by $`f '' I`. This is a ring homomorphism of
 fractional-ideal semirings, so it maps invertible ideals to invertible ideals. It takes the
-principal ideal `(x)` to `(f x)`, and `f x` is totally positive whenever `x` is. Consequently it
-descends both to the wide Picard groups and to the narrow Picard groups, and the forgetful map
+principal ideal $`(x)` to $`(f(x))`, and $`f(x)` is totally positive whenever $`x` is. Consequently
+it descends both to the wide Picard groups and to the narrow Picard groups, and the forgetful map
 from narrow to wide Picard groups is natural. Each of these maps respects identities and
 composition.
 
-An order morphism `NumberFieldOrder.Hom` packages its ambient field map explicitly, and the
-extension of fractional ideals is described through that map. This is no extra choice: the
-localization of the ring homomorphism `f.toOrderHom` on fraction fields is exactly the ambient
-field map (`NumberFieldOrder.Hom.isLocalization_map_toOrderHom`).
+An order morphism
+{name (full := TauCeti.GlobalNumberFields.NumberFieldOrder.Hom)}`NumberFieldOrder.Hom` packages its
+ambient field map explicitly, and the extension of fractional ideals is described through that map.
+This is no extra choice: the localization of the ring homomorphism
+{name (full := TauCeti.GlobalNumberFields.NumberFieldOrder.Hom.toOrderHom)}`NumberFieldOrder.Hom.toOrderHom`
+of $`f` on fraction fields is exactly the ambient field map
+({name (full := TauCeti.GlobalNumberFields.NumberFieldOrder.Hom.isLocalization_map_toOrderHom)}`NumberFieldOrder.Hom.isLocalization_map_toOrderHom`).
 
 ## Main definitions
 
-* `NumberFieldOrder.Hom.mapFractionalIdeal`: extension of fractional ideals along an order
-  morphism, a specialisation of Mathlib's `FractionalIdeal.extendedHom'`.
-* `NumberFieldOrder.Hom.mapInvertible`: the induced map of invertible fractional ideals.
-* `NumberFieldOrder.Hom.mapPic`: the induced map of wide Picard groups.
-* `NumberFieldOrder.Hom.mapNarrowPic`: the induced map of narrow Picard groups.
+* {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.Hom.mapFractionalIdeal)}`NumberFieldOrder.Hom.mapFractionalIdeal`:
+  extension of fractional ideals along an order morphism, a specialisation of Mathlib's
+  {name}`FractionalIdeal.extendedHom'`.
+* {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.Hom.mapInvertible)}`NumberFieldOrder.Hom.mapInvertible`:
+  the induced map of invertible fractional ideals.
+* {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.Hom.mapPic)}`NumberFieldOrder.Hom.mapPic`:
+  the induced map of wide Picard groups.
+* {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.Hom.mapNarrowPic)}`NumberFieldOrder.Hom.mapNarrowPic`:
+  the induced map of narrow Picard groups.
 
 ## Main results
 
-* `NumberFieldOrder.Hom.mapFractionalIdeal_spanSingleton`: principal ideals go to principal ideals.
-* `NumberFieldOrder.Hom.mapPic_mkPic`, `NumberFieldOrder.Hom.mapNarrowPic_mk`: the maps on ideal
-  classes.
-* `NumberFieldOrder.Hom.mapPic_comp`, `NumberFieldOrder.Hom.mapNarrowPic_comp` and the identity
-  lemmas: functoriality.
-* `NumberFieldOrder.narrowToPic_natural`: the forgetful map `NarrowPic → Pic` is natural.
+* {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.Hom.mapFractionalIdeal_spanSingleton)}`NumberFieldOrder.Hom.mapFractionalIdeal_spanSingleton`:
+  principal ideals go to principal ideals.
+* {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.Hom.mapPic_mkPic)}`NumberFieldOrder.Hom.mapPic_mkPic`,
+  {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.Hom.mapNarrowPic_mk)}`NumberFieldOrder.Hom.mapNarrowPic_mk`:
+  the maps on ideal classes.
+* {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.Hom.mapPic_comp)}`NumberFieldOrder.Hom.mapPic_comp`,
+  {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.Hom.mapNarrowPic_comp)}`NumberFieldOrder.Hom.mapNarrowPic_comp`
+  and the identity lemmas: functoriality.
+* {forward (full := TauCeti.GlobalNumberFields.NumberFieldOrder.narrowToPic_natural)}`NumberFieldOrder.narrowToPic_natural`:
+  the forgetful map $`\operatorname{NarrowPic} \to \operatorname{Pic}` is natural.
 
 ## References
 
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
 -/
 
 public section
@@ -63,14 +77,14 @@ variable {O : NumberFieldOrder K} {O' : NumberFieldOrder L} {O'' : NumberFieldOr
 
 namespace Hom
 
-/-- Extension of fractional ideals along a morphism of orders: `I` goes to the `O'`-submodule of
-`L` spanned by its image. -/
+/-- Extension of fractional ideals along a morphism of orders: $`I` goes to the {lean}`O'`-submodule
+of {lean}`L` spanned by its image. -/
 def mapFractionalIdeal (f : Hom O O') :
     FractionalIdeal (nonZeroDivisors O.toSubalgebra) K →+*
       FractionalIdeal (nonZeroDivisors O'.toSubalgebra) L :=
   FractionalIdeal.extendedHom' L f.nonZeroDivisors_le_comap
 
-/-- The extension of a fractional ideal is the `O'`-span of its image under the field map. -/
+/-- The extension of a fractional ideal is the {lean}`O'`-span of its image under the field map. -/
 theorem coe_mapFractionalIdeal (f : Hom O O')
     (I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K) :
     (f.mapFractionalIdeal I : Submodule O'.toSubalgebra L) =
@@ -78,7 +92,8 @@ theorem coe_mapFractionalIdeal (f : Hom O O')
   rw [mapFractionalIdeal, FractionalIdeal.extendedHom'_apply,
     FractionalIdeal.coeToSubmodule_extended_eq_span, isLocalization_map_toOrderHom, coe_fieldHom]
 
-/-- An element of the extension is an `O'`-linear combination of images of elements of `I`. -/
+/-- An element of the extension is an {lean}`O'`-linear combination of images of elements of
+{lean}`I`. -/
 theorem mem_mapFractionalIdeal_iff (f : Hom O O')
     (I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K) (y : L) :
     y ∈ f.mapFractionalIdeal I ↔ y ∈ Submodule.span O'.toSubalgebra (f '' I) := by
@@ -90,7 +105,7 @@ theorem map_mem_mapFractionalIdeal (f : Hom O O')
     f x ∈ f.mapFractionalIdeal I :=
   (f.mem_mapFractionalIdeal_iff I (f x)).mpr (Submodule.subset_span ⟨x, hx, rfl⟩)
 
-/-- The extension of the principal fractional ideal `(x)` is the principal ideal `(f x)`. -/
+/-- The extension of the principal fractional ideal $`(x)` is the principal ideal {lean}`(f x)`. -/
 @[simp]
 theorem mapFractionalIdeal_spanSingleton (f : Hom O O') (x : K) :
     f.mapFractionalIdeal (FractionalIdeal.spanSingleton _ x) =
@@ -120,7 +135,7 @@ def mapInvertible (f : Hom O O') :
     O.invertibleProperFractionalIdeals →* O'.invertibleProperFractionalIdeals :=
   Units.map f.mapFractionalIdeal.toMonoidHom
 
-/-- The underlying fractional ideal of `f.mapInvertible I` is the extension of `I`. -/
+/-- The underlying fractional ideal of {lean}`f.mapInvertible I` is the extension of {lean}`I`. -/
 @[simp]
 theorem coe_mapInvertible (f : Hom O O') (I : O.invertibleProperFractionalIdeals) :
     (f.mapInvertible I : FractionalIdeal (nonZeroDivisors O'.toSubalgebra) L) =
@@ -159,7 +174,7 @@ theorem mapInvertible_mem_narrowPrincipal (f : Hom O O')
     ⟨Units.map f.fieldHom x, by simpa using f.isTotallyPositive_map hx,
       (f.mapInvertible_toPrincipalIdeal x).symm⟩
 
-/-- The map of wide Picard groups induced by a morphism of orders: the class of `I` goes to the
+/-- The map of wide Picard groups induced by a morphism of orders: the class of $`I` goes to the
 class of its extension. -/
 def mapPic (f : Hom O O') : Pic O →* Pic O' :=
   O.mkPic.liftOfSurjective O.mkPic_surjective
@@ -167,20 +182,20 @@ def mapPic (f : Hom O O') : Pic O →* Pic O' :=
       obtain ⟨x, rfl⟩ := ClassGroup.mk_eq_one_iff_exists.mp (MonoidHom.mem_ker.mp hI)
       simp⟩
 
-/-- On the class of an invertible ideal, `mapPic` gives the class of its extension. -/
+/-- On the class of an invertible ideal, {name}`mapPic` gives the class of its extension. -/
 @[simp]
 theorem mapPic_mkPic (f : Hom O O') (I : O.invertibleProperFractionalIdeals) :
     f.mapPic (O.mkPic I) = O'.mkPic (f.mapInvertible I) :=
   O.mkPic.liftOfRightInverse_comp_apply _ _ _ I
 
-/-- The map of narrow Picard groups induced by a morphism of orders: the narrow class of `I` goes
+/-- The map of narrow Picard groups induced by a morphism of orders: the narrow class of $`I` goes
 to the narrow class of its extension. This is well defined because the image of a totally positive
 generator is totally positive. -/
 def mapNarrowPic (f : Hom O O') : NarrowPic O →* NarrowPic O' :=
   NarrowPic.lift O ((NarrowPic.mk O').comp f.mapInvertible) fun I hI => by
     simpa using f.mapInvertible_mem_narrowPrincipal hI
 
-/-- On the narrow class of an invertible ideal, `mapNarrowPic` gives the narrow class of its
+/-- On the narrow class of an invertible ideal, {name}`mapNarrowPic` gives the narrow class of its
 extension. -/
 @[simp]
 theorem mapNarrowPic_mk (f : Hom O O') (I : O.invertibleProperFractionalIdeals) :
@@ -219,8 +234,9 @@ theorem narrowToPic_mapNarrowPic (f : Hom O O') (c : NarrowPic O) :
   obtain ⟨I, rfl⟩ := NarrowPic.mk_surjective O c
   simp
 
-/-- **Naturality of the forgetful map.** For a morphism of orders `f : O → O'`, the square formed
-by `narrowToPic` and the maps induced by `f` on narrow and wide Picard groups commutes. -/
+/-- *Naturality of the forgetful map.* For a morphism of orders $`f : O \to O'`, the square formed
+by {name}`narrowToPic` and the maps induced by {lean}`f` on narrow and wide Picard groups commutes.
+-/
 theorem narrowToPic_natural (f : Hom O O') :
     O'.narrowToPic.comp f.mapNarrowPic = f.mapPic.comp O.narrowToPic :=
   MonoidHom.ext (narrowToPic_mapNarrowPic f)

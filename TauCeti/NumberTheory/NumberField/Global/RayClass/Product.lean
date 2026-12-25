@@ -6,32 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of moduli
 
 The product of two moduli of a number field multiplies their finite parts and takes the union of
-their infinite parts. Unlike the least common multiple `Modulus.lcm`, it raises the exponent of a
-prime dividing both finite parts to the sum of the two exponents. This is the operation behind
-moduli such as `pⁿ 𝔣`, whose ray class fields form the towers `K(p^∞ 𝔣) = ⋃ₙ K(pⁿ 𝔣)` of
-Iwasawa theory.
+their infinite parts. Unlike the least common multiple
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.RayClass.Lattice")}`TauCeti.GlobalNumberFields.Modulus.lcm`,
+it raises the exponent of a prime dividing both finite parts to the sum of the two exponents. This
+is the operation behind moduli such as $`p^n \mathfrak{f}`, whose ray class fields form the towers
+$`K(p^\infty \mathfrak{f}) = \bigcup_n K(p^n \mathfrak{f})` of Iwasawa theory.
 
 ## Main definitions
 
-* The `Mul (Modulus K)` instance: the product of two moduli.
+* The {name}`Mul` for {name (full := TauCeti.GlobalNumberFields.Modulus)}`Modulus` $`K` instance:
+  the product of two moduli.
 
 ## Main results
 
-* `Modulus.mul_finitePart`, `Modulus.mul_infinitePart`: the components of a product.
-* `Modulus.dvd_mul_right`, `Modulus.dvd_mul_left`, `Modulus.mul_dvd_mul`: a product is divisible
-  by its factors, and is monotone in both of them.
-* `Modulus.one_mul`, `Modulus.mul_one`, `Modulus.mul_comm`, `Modulus.mul_assoc`: the trivial
+* {forward (full := TauCeti.GlobalNumberFields.Modulus.mul_finitePart)}`Modulus.mul_finitePart`,
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.mul_infinitePart)}`Modulus.mul_infinitePart`:
+  the components of a product.
+* {forward (full := TauCeti.GlobalNumberFields.Modulus.dvd_mul_right)}`Modulus.dvd_mul_right`,
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.dvd_mul_left)}`Modulus.dvd_mul_left`,
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.mul_dvd_mul)}`Modulus.mul_dvd_mul`: a product
+  is divisible by its factors, and is monotone in both of them.
+* {forward (full := TauCeti.GlobalNumberFields.Modulus.one_mul)}`Modulus.one_mul`,
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.mul_one)}`Modulus.mul_one`,
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.mul_comm)}`Modulus.mul_comm`,
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.mul_assoc)}`Modulus.mul_assoc`: the trivial
   modulus is a unit for the product, which is commutative and associative.
-* `Modulus.support_mul`, `Modulus.exponent_mul`: a product has the union of the supports and the
-  sum of the exponents.
-* `Modulus.ofIdeal_mul_ofIdeal`, `Modulus.spanNat_mul`: the product of purely finite moduli is
-  the modulus of the product ideal.
-* `Modulus.exists_forall_dvd`: finitely many moduli have a common multiple.
+* {forward (full := TauCeti.GlobalNumberFields.Modulus.support_mul)}`Modulus.support_mul`,
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.exponent_mul)}`Modulus.exponent_mul`: a
+  product has the union of the supports and the sum of the exponents.
+* {forward (full := TauCeti.GlobalNumberFields.Modulus.ofIdeal_mul_ofIdeal)}`Modulus.ofIdeal_mul_ofIdeal`,
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.spanNat_mul)}`Modulus.spanNat_mul`: the
+  product of purely finite moduli is the modulus of the product ideal.
+* {forward (full := TauCeti.GlobalNumberFields.Modulus.exists_forall_dvd)}`Modulus.exists_forall_dvd`:
+  finitely many moduli have a common multiple.
 -/
 
 public section
@@ -47,7 +62,7 @@ attribute [local instance] Classical.decEq
 
 namespace Modulus
 
-/-- The **product of two moduli**: its finite part is the product of the two finite ideals and its
+/-- The *product of two moduli*: its finite part is the product of the two finite ideals and its
 infinite part contains every real place occurring in either modulus. -/
 noncomputable instance : Mul (Modulus K) where
   mul m n :=
@@ -112,7 +127,7 @@ theorem ofIdeal_mul_ofIdeal {I J : Ideal (𝓞 K)} (hI : I ≠ ⊥) (hJ : J ≠ 
       ofIdeal (I * J) (Ideal.mul_eq_bot.not.mpr (by simp [hI, hJ])) := by
   ext <;> simp
 
-/-- **Finitely many moduli have a common multiple**, for instance their product. -/
+/-- *Finitely many moduli have a common multiple*, for instance their product. -/
 theorem exists_forall_dvd {ι : Type*} [Finite ι] (𝔮 : ι → Modulus K) :
     ∃ 𝔫 : Modulus K, ∀ i, 𝔮 i ∣ 𝔫 := by
   have := Fintype.ofFinite ι
@@ -126,7 +141,7 @@ theorem exists_forall_dvd {ι : Type*} [Finite ι] (𝔮 : ι → Modulus K) :
     refine ⟨𝔮 a * 𝔫, Finset.forall_mem_insert _ _ _ |>.mpr
       ⟨dvd_mul_right _ _, fun i hi ↦ dvd_trans (h𝔫 i hi) (dvd_mul_left _ _)⟩⟩
 
-/-- The modulus `(a b)` is the product of the moduli `(a)` and `(b)`. -/
+/-- The modulus $`(a b)` is the product of the moduli $`(a)` and $`(b)`. -/
 theorem spanNat_mul (a b : ℕ) [NeZero a] [NeZero b] :
     spanNat K (a * b) = spanNat K a * spanNat K b := by
   ext <;> simp [Ideal.span_singleton_mul_span_singleton]

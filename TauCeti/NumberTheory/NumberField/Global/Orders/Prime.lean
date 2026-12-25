@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Conductor
 public import TauCeti.RingTheory.Ideal.Conductor
 
+set_option doc.verso true
+
 /-!
 # Primes and residue rings away from the conductor of an order
 
@@ -21,8 +23,8 @@ orders. They make no assertion that a general proper fractional ideal is inverti
 
 ## References
 
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §12.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §12.
 -/
 
 public section

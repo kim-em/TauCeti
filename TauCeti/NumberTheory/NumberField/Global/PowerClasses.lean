@@ -10,11 +10,13 @@ public import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.RingTheory.DedekindDomain.PowerClasses
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
+set_option doc.verso true
+
 /-!
 # Global power classes of a number field
 
-For a prime `p`, the groups of `p^m`th power classes are finite over finite extensions
-of `ℚ_ℓ`. Over a number field they are infinite at every level `m > 0`.
+For a prime $`p`, the groups of $`p^m`th power classes are finite over finite extensions
+of $`\mathbb{Q}_{\mathcal{l}}`. Over a number field they are infinite at every level $`m > 0`.
 Over the rationals the classes of rational primes already witness this infinitude.
 -/
 
@@ -24,7 +26,7 @@ open NumberField
 
 namespace TauCeti
 
-/-- A number field has finite `n`th power class group exactly for `n = 1`. -/
+/-- A number field has finite {lean}`n`th power class group exactly for $`n = 1`. -/
 @[simp]
 theorem finite_powerClassQuotient_numberField_iff (K : Type*) [Field K] [NumberField K]
     (n : ℕ) : Finite (powerClassQuotient Kˣ n) ↔ n = 1 := by
@@ -38,7 +40,8 @@ theorem finite_powerClassQuotient_numberField_iff (K : Type*) [Field K] [NumberF
   · rintro rfl
     exact Nat.finite_of_card_ne_zero (by simp)
 
-/-- Distinct rational primes have distinct `n`th power classes in the rationals for `n ≠ 1`. -/
+/-- Distinct rational primes have distinct {lean}`n`th power classes in the rationals for
+$`n \ne 1`. -/
 theorem injective_powerClassHom_rat_primes {n : ℕ} (hn : n ≠ 1) :
     Function.Injective fun p : Nat.Primes ↦
       powerClassHom ℚˣ n (Units.mk0 (p : ℚ) (Nat.cast_ne_zero.mpr p.prop.ne_zero)) := by

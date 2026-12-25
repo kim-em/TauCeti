@@ -6,45 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical maps between number-field completions
 
-Let `L/K` be an extension of number fields, and let `w` be a finite place of `L` above a finite
-place `v` of `K`. The embedding `K → L` extends uniquely to a continuous map `K_v → L_w`.
-This file packages that map as the algebra homomorphism `completionAlgHom`, provides the algebra
-and topological scalar structures it induces in the `AdicCompletionExtension` scope, and proves
-its compatibility in towers.
+Let $`L/K` be an extension of number fields, and let $`w` be a finite place of $`L` above a finite
+place $`v` of $`K`. The embedding $`K \to L` extends uniquely to a continuous map $`K_v \to L_w`.
+This file packages that map as the algebra homomorphism
+{forward (full := IsDedekindDomain.HeightOneSpectrum.completionAlgHom)}`completionAlgHom`, provides
+the algebra and topological scalar structures it induces in the AdicCompletionExtension scope, and
+proves its compatibility in towers.
 
 The underlying continuous ring homomorphism is
-`IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension`. Packaging it over `K` is what makes
-the completion map usable by scalar extension and tensor-product constructions without choosing
-an unrelated algebra structure on `L_w` over `K_v`.
+{name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionExtension`. Packaging it over $`K` is what
+makes the completion map usable by scalar extension and tensor-product constructions without
+choosing an unrelated algebra structure on $`L_w` over $`K_v`.
 
 ## Main definitions
 
-* `IsDedekindDomain.HeightOneSpectrum.completionAlgHom`: the canonical `K`-algebra homomorphism
-  `K_v → L_w`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.completionAlgHom`: the canonical $`K`-algebra
+  homomorphism $`K_v \to L_w`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.continuous_completionAlgHom`: continuity of the canonical
-  map.
-* `IsDedekindDomain.HeightOneSpectrum.eq_completionAlgHom_of_continuous`: its continuous
+* {forward}`IsDedekindDomain.HeightOneSpectrum.continuous_completionAlgHom`: continuity of the
+  canonical map.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.eq_completionAlgHom_of_continuous`: its continuous
   universal property.
-* `IsDedekindDomain.HeightOneSpectrum.completionAlgHom_comp`: compatibility in a tower of number
-  fields.
-* `IsDedekindDomain.HeightOneSpectrum.completionAlgHom_vle_iff_vle`: the canonical map preserves
-  and reflects the valuative relations of the completions.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.completionAlgHom_comp`: compatibility in a tower of
+  number fields.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.completionAlgHom_vle_iff_vle`: the canonical map
+  preserves and reflects the valuative relations of the completions.
 
-In the `AdicCompletionExtension` scope, `L_w` is moreover a `ValuativeExtension` of `K_v`
-(`completionValuativeExtension`), and Mathlib's finiteness instance for completions of number
-fields applies to the canonical algebra structure, so `Module.Finite K_v L_w` holds for it by
-instance search.
+In the AdicCompletionExtension scope, $`L_w` is moreover a {name}`ValuativeExtension` of $`K_v`
+({forward}`IsDedekindDomain.HeightOneSpectrum.completionValuativeExtension`), and Mathlib's
+finiteness instance for completions of number fields applies to the canonical algebra structure, so
+{name}`Module.Finite` for $`L_w` over $`K_v` holds for it by instance search.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter II, §6.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter II, §6.
 -/
 
 public section
@@ -59,8 +63,8 @@ local notation "𝒪" => _root_.NumberField.RingOfIntegers
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The canonical map `K_v → L_w` for a finite place `w` of `L` above a finite place `v` of
-`K`, as a `K`-algebra homomorphism. -/
+/-- The canonical map $`K_v \to L_w` for a finite place {lean}`w` of {lean}`L` above a finite place
+{lean}`v` of {lean}`K`, as a {lean}`K`-algebra homomorphism. -/
 def completionAlgHom {L : Type*} [Field L] [NumberField L] [Algebra K L]
     (v : HeightOneSpectrum (𝒪 K)) (w : HeightOneSpectrum (𝒪 L))
     [w.asIdeal.LiesOver v.asIdeal] :
@@ -68,7 +72,7 @@ def completionAlgHom {L : Type*} [Field L] [NumberField L] [Algebra K L]
   toRingHom := v.adicCompletionExtension K L w
   commutes' x := v.adicCompletionExtension_coe K L w x
 
-/-- The algebra map of the canonical completion algebra is `completionAlgHom`. -/
+/-- The algebra map of the canonical completion algebra is {name}`completionAlgHom`. -/
 -- Not `@[simp]`: `algebraMap_adicCompletionExtensionAlgebra` already simplifies the left-hand side
 -- to the underlying `adicCompletionExtension`, so the `simpNF` linter rejects this wrapper theorem.
 theorem algebraMap_eq_completionAlgHom {L : Type*} [Field L] [NumberField L] [Algebra K L]
@@ -87,7 +91,7 @@ theorem continuous_completionAlgHom {L : Type*} [Field L] [NumberField L] [Algeb
     Continuous (completionAlgHom v w) :=
   v.continuous_adicCompletionExtension K L w
 
-/-- A continuous ring homomorphism `K_v → L_w` extending `K → L` is the canonical completion
+/-- A continuous ring homomorphism $`K_v \to L_w` extending $`K \to L` is the canonical completion
 map. -/
 theorem eq_completionAlgHom_of_continuous {L : Type*} [Field L] [NumberField L] [Algebra K L]
     (v : HeightOneSpectrum (𝒪 K)) (w : HeightOneSpectrum (𝒪 L))
@@ -137,7 +141,7 @@ theorem completionIsScalarTower {L : Type*} [Field L] [NumberField L] [Algebra K
 scoped[AdicCompletionExtension] attribute [instance]
   IsDedekindDomain.HeightOneSpectrum.completionIsScalarTower
 
-/-- Scalar multiplication by `K_v` on `L_w` is continuous for the canonical completion
+/-- Scalar multiplication by $`K_v` on $`L_w` is continuous for the canonical completion
 algebra. -/
 theorem completionContinuousSMul {L : Type*} [Field L] [NumberField L] [Algebra K L]
     (v : HeightOneSpectrum (𝒪 K)) (w : HeightOneSpectrum (𝒪 L))

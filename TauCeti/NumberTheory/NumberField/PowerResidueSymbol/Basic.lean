@@ -10,51 +10,58 @@ public import TauCeti.NumberTheory.NumberField.Ideal.RootsOfUnity
 import TauCeti.FieldTheory.Finite.RootsOfUnity
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `n`-th power residue symbol at a prime of a number field
+# The $`n`-th power residue symbol at a prime of a number field
 
-Let `K` be a number field whose ring of integers contains a primitive `n`-th root of unity, and
-let `P` be a maximal ideal of `𝓞 K` whose absolute norm `N P` is prime to `n`. Then
-`n ∣ N P - 1` (`NumberField.dvd_absNorm_sub_one`), and reduction modulo `P` identifies the
-`n`-th roots of unity of `𝓞 K` with those of the residue field (`Ideal.rootsOfUnityEquivQuot`).
-For `x ≠ 0` in `𝓞 K ⧸ P` the power `x ^ ((N P - 1) / n)` is an `n`-th root of unity of the
-residue field; the `n`-th power residue symbol `(x / P)_n` is its unique lift to an `n`-th root
-of unity of `𝓞 K`. Together with `(0 / P)_n = 0` this is a multiplicative character
-`Ideal.powerResidueSymbol P n` of the residue field with values in `𝓞 K`, of order exactly `n`.
+Let $`K` be a number field whose ring of integers contains a primitive $`n`-th root of unity, and
+let $`P` be a maximal ideal of $`\mathcal{O} K` whose absolute norm $`N P` is prime to $`n`. Then
+$`n \mid N P - 1` ({name}`NumberField.dvd_absNorm_sub_one`), and reduction modulo $`P` identifies
+the $`n`-th roots of unity of $`\mathcal{O} K` with those of the residue field
+({name}`Ideal.rootsOfUnityEquivQuot`). For $`x \ne 0` in $`\mathcal{O} K / P` the power
+$`x^{(N P - 1) / n}` is an $`n`-th root of unity of the residue field; the $`n`-th power residue
+symbol $`(x / P)_n` is its unique lift to an $`n`-th root of unity of $`\mathcal{O} K`. Together
+with $`(0 / P)_n = 0` this is a multiplicative character {forward}`Ideal.powerResidueSymbol` at $`P`
+and $`n` of the residue field with values in $`\mathcal{O} K`, of order exactly $`n`.
 
-At primes whose norm is not prime to `n` the symbol is, by convention, the trivial character.
-Most lemmas below that describe its values assume `N P` prime to `n`, but
-`powerResidueSymbol_pow_eq_one`, `powerResidueSymbol_pow_eq_self` and `map_powerResidueSymbol`
-hold at every maximal `P`. The symbol is the basic object of the higher (cubic, quartic and
-Eisenstein) reciprocity laws.
+At primes whose norm is not prime to $`n` the symbol is, by convention, the trivial character. Most
+lemmas below that describe its values assume $`N P` prime to $`n`, but
+{forward (full := Ideal.powerResidueSymbol_pow_eq_one)}`powerResidueSymbol_pow_eq_one`,
+{forward (full := Ideal.powerResidueSymbol_pow_eq_self)}`powerResidueSymbol_pow_eq_self` and
+{forward (full := Ideal.map_powerResidueSymbol)}`map_powerResidueSymbol` hold at every maximal $`P`.
+The symbol is the basic object of the higher (cubic, quartic and Eisenstein) reciprocity laws.
 
 ## Main definitions and results
 
-* `Ideal.powerResidueSymbol P n`: the `n`-th power residue symbol at `P`.
-* `Ideal.mk_powerResidueSymbol`: `(x / P)_n ≡ x ^ ((N P - 1) / n) (mod P)`.
-* `Ideal.powerResidueSymbol_pow_eq_one`: `(x / P)_n` is an `n`-th root of unity for `x ≠ 0`.
-* `Ideal.powerResidueSymbol_eq_iff`: for `x ≠ 0`, `(x / P)_n` is the only `n`-th root of unity of
-  `𝓞 K` congruent to `x ^ ((N P - 1) / n)`; the equivalence also holds at `x = 0`, where both
-  sides are false.
-* `Ideal.powerResidueSymbol_mk_of_pow_eq_one`: `(ζ / P)_n = ζ ^ ((N P - 1) / n)` for an `n`-th
-  root of unity `ζ` of `𝓞 K`.
-* `Ideal.powerResidueSymbol_pow_div`: `((x / P)_n) ^ (n / d) = (x / P)_d` for `d ∣ n`.
-* `Ideal.orderOf_powerResidueSymbol`: the symbol has order `n`.
-* `Ideal.powerResidueSymbol_pow_eq_self`: the `q`-th power of the symbol is itself when
-  `n ∣ q - 1`.
-* `Ideal.powerResidueSymbol_intCast_eq_one`: `(m / P)_n = 1` for an integer `m` prime to the
-  rational prime `q ∈ P` when `n (q - 1) ∣ N P - 1`.
-* `Ideal.map_powerResidueSymbol`: Galois equivariance, `σ ((α / P)_n) = (σ α / σ P)_n` for a ring
-  isomorphism `σ : 𝓞 K ≃+* 𝓞 L`.
-* `Ideal.powerResidueSymbol_ringHomComp_eq_pow`: read in an extension `L` with a prime `𝔓` over
-  `P`, the symbol is the power `ω ^ ((N P - 1) / n)` of any multiplicative character `ω` lifting
-  the map of residue fields, such as the Teichmüller character.
+* {forward}`Ideal.powerResidueSymbol` at $`P` and $`n`: the $`n`-th power residue symbol at $`P`.
+* {forward}`Ideal.mk_powerResidueSymbol`: $`(x / P)_n \equiv x^{(N P - 1) / n} \pmod{P}`.
+* {forward}`Ideal.powerResidueSymbol_pow_eq_one`: $`(x / P)_n` is an $`n`-th root of unity for
+  $`x \ne 0`.
+* {forward}`Ideal.powerResidueSymbol_eq_iff`: for $`x \ne 0`, $`(x / P)_n` is the only $`n`-th root
+  of unity of $`\mathcal{O} K` congruent to $`x^{(N P - 1) / n}`; the equivalence also holds at
+  $`x = 0`, where both sides are false.
+* {forward}`Ideal.powerResidueSymbol_mk_of_pow_eq_one`: $`(\zeta / P)_n = \zeta^{(N P - 1) / n}` for
+  an $`n`-th root of unity $`\zeta` of $`\mathcal{O} K`.
+* {forward}`Ideal.powerResidueSymbol_pow_div`: $`((x / P)_n)^{n / d} = (x / P)_d` for $`d \mid n`.
+* {forward}`Ideal.orderOf_powerResidueSymbol`: the symbol has order $`n`.
+* {forward}`Ideal.powerResidueSymbol_pow_eq_self`: the $`q`-th power of the symbol is itself when
+  $`n \mid q - 1`.
+* {forward}`Ideal.powerResidueSymbol_intCast_eq_one`: $`(m / P)_n = 1` for an integer $`m` prime to
+  the rational prime $`q \in P` when $`n (q - 1) \mid N P - 1`.
+* {forward}`Ideal.map_powerResidueSymbol`: Galois equivariance,
+  $`\sigma ((\alpha / P)_n) = (\sigma \alpha / \sigma P)_n` for a ring isomorphism
+  $`\sigma : \mathcal{O} K \simeq_{+*} \mathcal{O} L`.
+* {forward}`Ideal.powerResidueSymbol_ringHomComp_eq_pow`: read in an extension $`L` with a prime
+  $`\mathfrak{P}` over $`P`, the symbol is the power $`\omega^{(N P - 1) / n}` of any multiplicative
+  character $`\omega` lifting the map of residue fields, such as the Teichmüller character.
 
 ## References
 
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §4, Proposition 4.1.
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 14, §2.
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §4, Proposition 4.1.
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 14, §2.
 -/
 
 public section
@@ -67,11 +74,11 @@ variable {K : Type*} [Field K] [NumberField K] {P : Ideal (𝓞 K)} [P.IsMaximal
   [HasEnoughRootsOfUnity (𝓞 K) n]
 
 variable (P n) in
-/-- **The `n`-th power residue symbol** `(· / P)_n` at a maximal ideal `P` of `𝓞 K`, as a
-multiplicative character of the residue field `𝓞 K ⧸ P` with values in `𝓞 K`. If `N P` is prime
-to `n`, it sends `x ≠ 0` to the unique `n`-th root of unity of `𝓞 K` congruent to
-`x ^ ((N P - 1) / n)` modulo `P`. If `N P` is not prime to `n`, it is the trivial character by
-convention. -/
+/-- *The {lean}`n`-th power residue symbol* $`(\cdot / P)_n` at a maximal ideal {lean}`P` of
+{lean}`𝓞 K`, as a multiplicative character of the residue field {lean}`𝓞 K ⧸ P` with values in
+{lean}`𝓞 K`. If $`N P` is prime to {lean}`n`, it sends $`x \ne 0` to the unique {lean}`n`-th root of
+unity of {lean}`𝓞 K` congruent to $`x^{(N P - 1) / n}` modulo {lean}`P`. If $`N P` is not prime to
+{lean}`n`, it is the trivial character by convention. -/
 noncomputable def powerResidueSymbol : MulChar (𝓞 K ⧸ P) (𝓞 K) :=
   if hP : (absNorm P).Coprime n then
     MulChar.ofUnitHom <| (rootsOfUnity n (𝓞 K)).subtype.comp <|
@@ -81,14 +88,14 @@ noncomputable def powerResidueSymbol : MulChar (𝓞 K ⧸ P) (𝓞 K) :=
           exact pow_absNorm_sub_one_div_mem_rootsOfUnity hP u
   else 1
 
-/-- At a prime whose norm is not prime to `n`, the `n`-th power residue symbol is trivial by
-convention. -/
+/-- At a prime whose norm is not prime to {lean}`n`, the {lean}`n`-th power residue symbol is
+trivial by convention. -/
 theorem powerResidueSymbol_of_not_coprime (hP : ¬(absNorm P).Coprime n) :
     powerResidueSymbol P n = 1 :=
   dite_eq_right hP
 
-/-- The value of the power residue symbol at a unit `u`: the lift to `𝓞 K` of the root of unity
-`u ^ ((N P - 1) / n)`. -/
+/-- The value of the power residue symbol at a unit {lean}`u`: the lift to {lean}`𝓞 K` of the root
+of unity $`u^{(N P - 1) / n}`. -/
 private theorem powerResidueSymbol_coe_unit (hP : (absNorm P).Coprime n) (u : (𝓞 K ⧸ P)ˣ) :
     powerResidueSymbol P n u = (((rootsOfUnityEquivQuot P n hP).symm
       ⟨u ^ ((absNorm P - 1) / n), pow_absNorm_sub_one_div_mem_rootsOfUnity hP u⟩ :
@@ -96,8 +103,8 @@ private theorem powerResidueSymbol_coe_unit (hP : (absNorm P).Coprime n) (u : (�
   rw [powerResidueSymbol, dite_eq_left hP, MulChar.ofUnitHom_coe]
   simp [MonoidHom.codRestrict_apply]
 
-/-- **The defining congruence of the power residue symbol.** If `N P` is prime to `n`, then
-`(x / P)_n ≡ x ^ ((N P - 1) / n) (mod P)`. Both sides vanish at `x = 0`. -/
+/-- *The defining congruence of the power residue symbol.* If $`N P` is prime to {lean}`n`, then
+$`(x / P)_n \equiv x^{(N P - 1) / n} \pmod{P}`. Both sides vanish at $`x = 0`. -/
 theorem mk_powerResidueSymbol (hP : (absNorm P).Coprime n) {x : 𝓞 K ⧸ P} :
     Ideal.Quotient.mk P (powerResidueSymbol P n x) = x ^ ((absNorm P - 1) / n) := by
   let _ := Ideal.Quotient.field P
@@ -107,8 +114,8 @@ theorem mk_powerResidueSymbol (hP : (absNorm P).Coprime n) {x : 𝓞 K ⧸ P} :
   rw [powerResidueSymbol_coe_unit hP, mk_coe_rootsOfUnityEquivQuot_symm_apply,
     Units.val_pow_eq_pow_val]
 
-/-- If `x ≠ 0`, then `(x / P)_n` is an `n`-th root of unity. At a prime whose norm is not prime
-to `n` the symbol is trivial by convention. -/
+/-- If $`x \ne 0`, then $`(x / P)_n` is an {lean}`n`-th root of unity. At a prime whose norm is not
+prime to {lean}`n` the symbol is trivial by convention. -/
 theorem powerResidueSymbol_pow_eq_one {x : 𝓞 K ⧸ P} (hx : x ≠ 0) :
     powerResidueSymbol P n x ^ n = 1 := by
   let _ := Ideal.Quotient.field P
@@ -118,11 +125,11 @@ theorem powerResidueSymbol_pow_eq_one {x : 𝓞 K ⧸ P} (hx : x ≠ 0) :
       (mem_rootsOfUnity _ _).mp (SetLike.coe_mem _), Units.val_one]
   · rw [powerResidueSymbol_of_not_coprime hP, MulChar.one_apply hx.isUnit, one_pow]
 
-/-- **Characterisation of the power residue symbol.** If `N P` is prime to `n` and `x ≠ 0`, then
-`(x / P)_n` is the unique `n`-th root of unity of `𝓞 K` congruent to `x ^ ((N P - 1) / n)` modulo
-`P`. The equivalence is stated for every `x`: at `x = 0` the symbol is `0` and `x ^ ((N P - 1) / n)`
-is `0` modulo `P`, while a root of unity is a unit, so it is neither `0` nor in `P`, and both sides
-are false. -/
+/-- *Characterisation of the power residue symbol.* If $`N P` is prime to {lean}`n` and $`x \ne 0`,
+then $`(x / P)_n` is the unique {lean}`n`-th root of unity of {lean}`𝓞 K` congruent to
+$`x^{(N P - 1) / n}` modulo {lean}`P`. The equivalence is stated for every {lean}`x`: at $`x = 0`
+the symbol is $`0` and $`x^{(N P - 1) / n}` is $`0` modulo {lean}`P`, while a root of unity is a
+unit, so it is neither $`0` nor in {lean}`P`, and both sides are false. -/
 theorem powerResidueSymbol_eq_iff (hP : (absNorm P).Coprime n) {x : 𝓞 K ⧸ P}
     {μ : 𝓞 K} (hμ : μ ^ n = 1) :
     powerResidueSymbol P n x = μ ↔ Ideal.Quotient.mk P μ = x ^ ((absNorm P - 1) / n) := by
@@ -136,16 +143,16 @@ theorem powerResidueSymbol_eq_iff (hP : (absNorm P).Coprime n) {x : 𝓞 K ⧸ P
   exact eq_of_pow_eq_one_of_mk_eq IsPrime.ne_top' hP (powerResidueSymbol_pow_eq_one hx) hμ
     (by rw [mk_powerResidueSymbol hP, h])
 
-/-- **The power residue symbol of a root of unity.** If `N P` is prime to `n` and `ζ` is an
-`n`-th root of unity of `𝓞 K`, then `(ζ / P)_n = ζ ^ ((N P - 1) / n)`. -/
+/-- *The power residue symbol of a root of unity.* If $`N P` is prime to {lean}`n` and {lean}`ζ` is
+an {lean}`n`-th root of unity of {lean}`𝓞 K`, then $`(\zeta / P)_n = \zeta^{(N P - 1) / n}`. -/
 theorem powerResidueSymbol_mk_of_pow_eq_one (hP : (absNorm P).Coprime n) {ζ : 𝓞 K}
     (hζ : ζ ^ n = 1) :
     powerResidueSymbol P n (Ideal.Quotient.mk P ζ) = ζ ^ ((absNorm P - 1) / n) := by
   rw [powerResidueSymbol_eq_iff hP (by rw [← pow_mul, mul_comm, pow_mul, hζ, one_pow]),
     map_pow]
 
-/-- **Compatibility with divisors of `n`.** If `d ∣ n` and `N P` is prime to `n`, then
-`((x / P)_n) ^ (n / d) = (x / P)_d`. -/
+/-- *Compatibility with divisors of {lean}`n`.* If $`d \mid n` and $`N P` is prime to {lean}`n`,
+then $`((x / P)_n)^{n / d} = (x / P)_d`. -/
 theorem powerResidueSymbol_pow_div (hP : (absNorm P).Coprime n) {d : ℕ} [NeZero d]
     [HasEnoughRootsOfUnity (𝓞 K) d] (hd : d ∣ n) (x : 𝓞 K ⧸ P) :
     powerResidueSymbol P n x ^ (n / d) = powerResidueSymbol P d x := by
@@ -158,7 +165,7 @@ theorem powerResidueSymbol_pow_div (hP : (absNorm P).Coprime n) {d : ℕ} [NeZer
   · rw [map_pow, mk_powerResidueSymbol hP, ← pow_mul,
       Nat.div_mul_div (dvd_absNorm_sub_one hP) hd]
 
-/-- **The power residue symbol has order `n`** when `N P` is prime to `n`. -/
+/-- *The power residue symbol has order {lean}`n`* when $`N P` is prime to {lean}`n`. -/
 theorem orderOf_powerResidueSymbol (hP : (absNorm P).Coprime n) :
     orderOf (powerResidueSymbol P n) = n := by
   let _ := Ideal.Quotient.field P
@@ -188,9 +195,9 @@ theorem orderOf_powerResidueSymbol (hP : (absNorm P).Coprime n) :
 theorem powerResidueSymbol_one : powerResidueSymbol P 1 = 1 :=
   orderOf_eq_one_iff.mp (orderOf_powerResidueSymbol (Nat.coprime_one_right _))
 
-/-- The `q`-th power of the power residue symbol of `P` is itself when `q` is positive and `n`
-divides `q - 1`. No condition on `N P` is needed, as the symbol is trivial when `N P` is not prime
-to `n`. -/
+/-- The {lean}`q`-th power of the power residue symbol of {lean}`P` is itself when {lean}`q` is
+positive and {lean}`n` divides $`q - 1`. No condition on $`N P` is needed, as the symbol is trivial
+when $`N P` is not prime to {lean}`n`. -/
 theorem powerResidueSymbol_pow_eq_self {q : ℕ} (hnq : n ∣ q - 1) (hq : 0 < q) :
     powerResidueSymbol P n ^ q = powerResidueSymbol P n := by
   by_cases hP : (absNorm P).Coprime n
@@ -199,10 +206,11 @@ theorem powerResidueSymbol_pow_eq_self {q : ℕ} (hnq : n ∣ q - 1) (hq : 0 < q
     simpa only [pow_one] using (pow_eq_pow_of_modEq ((Nat.modEq_iff_dvd' hq).2 hnq) h0).symm
   · rw [powerResidueSymbol_of_not_coprime hP, one_pow]
 
-/-- **Rational integers at a prime of large residue degree.** Let `q` be a rational prime in `P`
-with `n (q - 1) ∣ N P - 1`. Then `(m / P)_n = 1` for every integer `m` prime to `q`, since
-`m ^ (q - 1) ≡ 1 (mod q)`. For instance, this applies with `n = 4` at a rational prime
-`q ≡ 3 (mod 4)` of norm `N P = q²` in `ℤ[i]`. -/
+/-- *Rational integers at a prime of large residue degree.* Let {lean}`q` be a rational prime in
+{lean}`P` with $`n (q - 1) \mid N P - 1`. Then $`(m / P)_n = 1` for every integer {lean}`m` prime to
+{lean}`q`, since $`m^{q - 1} \equiv 1 (\operatorname{mod}(q))`. For instance, this applies with
+$`n = 4` at a rational prime $`q \equiv 3 (\operatorname{mod}(4))` of norm $`N P = q^2` in
+$`\mathbb{Z}[i]`. -/
 theorem powerResidueSymbol_intCast_eq_one {q : ℕ} (hq : q.Prime)
     (hqP : (q : 𝓞 K) ∈ P) (hdvd : n * (q - 1) ∣ absNorm P - 1) {m : ℤ} (hm : IsCoprime m q) :
     powerResidueSymbol P n (m : 𝓞 K ⧸ P) = 1 := by
@@ -228,11 +236,12 @@ theorem powerResidueSymbol_intCast_eq_one {q : ℕ} (hq : q.Prime)
 
 variable {L : Type*} [Field L] [NumberField L] [HasEnoughRootsOfUnity (𝓞 L) n]
 
-/-- **Galois equivariance of the power residue symbol.** A ring isomorphism `σ : 𝓞 K ≃+* 𝓞 L`
-carries the symbol at `P` to the symbol at `σ P`: `σ ((α / P)_n) = (σ α / σ P)_n`. Taking `L = K`,
-this applies to every ring automorphism of `𝓞 K`, the restrictions of the automorphisms of `K`.
-No coprimality is assumed: since `N (σ P) = N P`, if `N P` is not prime to `n` then both
-symbols are the trivial character. -/
+/-- *Galois equivariance of the power residue symbol.* A ring isomorphism {lean}`σ : 𝓞 K ≃+* 𝓞 L`
+carries the symbol at {lean}`P` to the symbol at $`\sigma P`:
+$`\sigma ((\alpha / P)_n) = (\sigma \alpha / \sigma P)_n`. Taking $`L = K`, this applies to every
+ring automorphism of {lean}`𝓞 K`, the restrictions of the automorphisms of {lean}`K`. No coprimality
+is assumed: since $`N(\sigma P) = N P`, if $`N P` is not prime to {lean}`n` then both symbols are
+the trivial character. -/
 theorem map_powerResidueSymbol (P : Ideal (𝓞 K)) [P.IsMaximal] (σ : 𝓞 K ≃+* 𝓞 L) (α : 𝓞 K) :
     σ (powerResidueSymbol P n (Quotient.mk P α)) =
       powerResidueSymbol (P.map (σ : 𝓞 K →+* 𝓞 L)) n
@@ -271,11 +280,12 @@ section Extension
 
 variable {L : Type*} [Field L] [NumberField L] [Algebra K L]
 
-/-- **The power residue symbol through a multiplicative lift at a prime above.** Let `𝔓` be a
-maximal ideal of `𝓞 L` over `P`, and let `ω` be a multiplicative
-character of `𝓞 K ⧸ P` with values in `𝓞 L` lifting the residue map `𝓞 K ⧸ P → 𝓞 L ⧸ 𝔓`, such
-as the Teichmüller character (`Ideal.exists_mulChar_mk_eq`). If `N P` is prime to `n`, then the
-`n`-th power residue symbol at `P`, read in `𝓞 L`, is `ω ^ ((N P - 1) / n)`. -/
+/-- *The power residue symbol through a multiplicative lift at a prime above.* Let {lean}`𝔓` be a
+maximal ideal of {lean}`𝓞 L` over {lean}`P`, and let {lean}`ω` be a multiplicative character of
+{lean}`𝓞 K ⧸ P` with values in {lean}`𝓞 L` lifting the residue map {lean}`𝓞 K ⧸ P → 𝓞 L ⧸ 𝔓`, such
+as the Teichmüller character ({name}`Ideal.exists_mulChar_mk_eq`). If $`N P` is prime to {lean}`n`,
+then the {lean}`n`-th power residue symbol at {lean}`P`, read in {lean}`𝓞 L`, is
+$`\omega^{(N P - 1) / n}`. -/
 theorem powerResidueSymbol_ringHomComp_eq_pow (P : Ideal (𝓞 K)) [P.IsMaximal]
     (𝔓 : Ideal (𝓞 L)) [𝔓.IsMaximal] [𝔓.LiesOver P] (hP : (absNorm P).Coprime n)
     {ω : MulChar (𝓞 K ⧸ P) (𝓞 L)}

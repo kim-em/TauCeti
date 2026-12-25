@@ -9,23 +9,26 @@ public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.RingTheory.Ideal.Over
 import TauCeti.RingTheory.Ideal.Contraction
 import TauCeti.RingTheory.Ideal.PrimesOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primes in an increasing union of intermediate fields
 
-Let `D 0 ≤ D 1 ≤ ⋯` be intermediate fields of `L / ℚ`. The rings of integers `𝓞 (D n)` embed
-as an increasing chain of subrings whose union is the ring of integers of `⨆ n, D n`, so the
-primes of the union above an ideal `p` of `ℤ` are controlled by the primes of the layers. If the
-layer counts are finite and eventually constant, the union has that many primes above `p`; if they
-are finite and uniformly bounded, the union has finitely many primes above `p`, within the same
-bound.
+Let $`D 0 \le D 1 \le \cdots` be intermediate fields of $`L / \mathbb{Q}`. The rings of integers
+$`\mathcal{O}(D(n))` embed as an increasing chain of subrings whose union is the ring of integers of
+$`\bigsqcup_n D(n)`, so the primes of the union above an ideal $`p` of $`\mathbb{Z}` are controlled
+by the primes of the layers. If the layer counts are finite and eventually constant, the union has
+that many primes above $`p`; if they are finite and uniformly bounded, the union has finitely many
+primes above $`p`, within the same bound.
 
 ## Main results
 
-* `IntermediateField.ncard_primesOver_iSup_eq_of_stable`: stable layer counts give the count in
-  the union.
-* `IntermediateField.finite_ncard_primesOver_iSup_le`: uniformly bounded layer counts bound the
+* {forward}`IntermediateField.ncard_primesOver_iSup_eq_of_stable`: stable layer counts give the
   count in the union.
+* {forward}`IntermediateField.finite_ncard_primesOver_iSup_le`: uniformly bounded layer counts bound
+  the count in the union.
 -/
 
 public section
@@ -37,9 +40,9 @@ namespace IntermediateField
 
 variable {L : Type*} [Field L] [Algebra ℚ L]
 
-/-- The images of the rings of integers of an increasing family `D` of intermediate fields form an
-increasing chain of subalgebras covering the ring of integers of `⨆ n, D n`, with the same primes
-above `p` as the layers. -/
+/-- The images of the rings of integers of an increasing family {lean}`D` of intermediate fields
+form an increasing chain of subalgebras covering the ring of integers of {lean}`⨆ n, D n`, with the
+same primes above {lean}`p` as the layers. -/
 private theorem exists_subalgebra_ringOfIntegers_iSup (p : Ideal ℤ)
     (D : ℕ → IntermediateField ℚ L) (hD : Monotone D) :
     ∃ S : ℕ → Subalgebra ℤ (𝓞 ↥(⨆ n, D n)), Monotone S ∧ (∀ x, ∃ n, x ∈ S n) ∧
@@ -77,9 +80,9 @@ private theorem exists_subalgebra_ringOfIntegers_iSup (p : Ideal ℤ)
     (RingHom.isIntegral_of_surjective _ e.symm.surjective)]
   exact hfin.image _
 
-/-- Along an increasing family `D` of intermediate fields, if the sets of primes above `p` are
-finite and of the same size from the layer `n₀` on, then `⨆ n, D n` has as many primes above `p`
-as `D n₀`. -/
+/-- Along an increasing family {lean}`D` of intermediate fields, if the sets of primes above
+{lean}`p` are finite and of the same size from the layer {lean}`n₀` on, then {lean}`⨆ n, D n` has as
+many primes above {lean}`p` as {lean}`D n₀`. -/
 theorem ncard_primesOver_iSup_eq_of_stable (p : Ideal ℤ) (D : ℕ → IntermediateField ℚ L)
     (hD : Monotone D) (n₀ : ℕ)
     (hstable : ∀ n ≥ n₀, (p.primesOver (𝓞 (D n))).Finite ∧
@@ -91,9 +94,9 @@ theorem ncard_primesOver_iSup_eq_of_stable (p : Ideal ℤ) (D : ℕ → Intermed
   rw [(hSD n).2, (hSD n₀).2]
   exact (hstable n hn).2
 
-/-- Along an increasing family `D` of intermediate fields, if the sets of primes above `p` are
-finite of size at most `d` in every layer, then the primes of `⨆ n, D n` above `p` form a finite
-set of size at most `d`. -/
+/-- Along an increasing family {lean}`D` of intermediate fields, if the sets of primes above
+{lean}`p` are finite of size at most {lean}`d` in every layer, then the primes of {lean}`⨆ n, D n`
+above {lean}`p` form a finite set of size at most {lean}`d`. -/
 theorem finite_ncard_primesOver_iSup_le (p : Ideal ℤ) (D : ℕ → IntermediateField ℚ L)
     (hD : Monotone D) {d : ℕ}
     (hbound : ∀ n, (p.primesOver (𝓞 (D n))).Finite ∧ (p.primesOver (𝓞 (D n))).ncard ≤ d) :

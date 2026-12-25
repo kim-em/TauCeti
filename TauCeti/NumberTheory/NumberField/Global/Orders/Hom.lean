@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Basic
 public import TauCeti.NumberTheory.NumberField.TotallyPositive
 
+set_option doc.verso true
+
 /-!
 # Morphisms of number-field orders
 
@@ -18,7 +20,7 @@ ingredients needed for maps on wide and narrow Picard groups.
 
 ## References
 
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
 -/
 
 public section
@@ -104,7 +106,8 @@ theorem nonZeroDivisors_le_comap (f : Hom O O') :
       (nonZeroDivisors O'.toSubalgebra).comap f.toOrderHom :=
   nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ f.toOrderHom_injective
 
-/-- On fraction fields, the localization of `f.toOrderHom` is the ambient field map of `f`. -/
+/-- On fraction fields, the localization of {lean}`f.toOrderHom` is the ambient field map of
+{lean}`f`. -/
 @[simp]
 theorem isLocalization_map_toOrderHom (f : Hom O O') :
     IsLocalization.map L f.toOrderHom f.nonZeroDivisors_le_comap = f.fieldHom :=

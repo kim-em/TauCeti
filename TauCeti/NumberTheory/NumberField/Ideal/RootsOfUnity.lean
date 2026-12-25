@@ -9,41 +9,46 @@ public import Mathlib.NumberTheory.MulChar.Basic
 public import Mathlib.NumberTheory.NumberField.Ideal.Basic
 public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
 import Mathlib.FieldTheory.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of unity modulo a prime of a ring of integers
 
-Let `K` be a number field whose ring of integers contains a primitive `n`-th root of unity, and
-let `P` be a prime of `𝓞 K` whose absolute norm `N P` is prime to `n`. Then reduction modulo `P`
-identifies the `n`-th roots of unity of `𝓞 K` with those of the residue field `𝓞 K ⧸ P`, and in
-particular `N P ≡ 1 (mod n)`.
+Let $`K` be a number field whose ring of integers contains a primitive $`n`-th root of unity, and
+let $`P` be a prime of $`\mathcal{O} K` whose absolute norm $`N(P)` is prime to $`n`. Then reduction
+modulo $`P` identifies the $`n`-th roots of unity of $`\mathcal{O} K` with those of the residue
+field $`\mathcal{O} K / P`, and in particular $`N(P) \equiv 1 (\operatorname{mod}(n))`.
 
-This is the input needed to define the `n`-th power residue symbol at `P`: an `n`-th root of
-unity of the residue field, such as `x ^ ((N P - 1) / n)`, lifts uniquely to `𝓞 K`. Applied to
-all of the units of a finite field `F` with `q` elements mapping to `𝓞 K ⧸ P`, which are
-`(q - 1)`-th roots of unity, it gives the Teichmüller character `ω : F → 𝓞 K` lifting the map to
-the residue field; this is the character whose powers Stickelberger's congruence evaluates.
+This is the input needed to define the $`n`-th power residue symbol at $`P`: an $`n`-th root of
+unity of the residue field, such as $`x^{(N P - 1) / n}`, lifts uniquely to $`\mathcal{O} K`.
+Applied to all of the units of a finite field $`F` with $`q` elements mapping to
+$`\mathcal{O} K / P`, which are $`(q - 1)`-th roots of unity, it gives the Teichmüller character
+$`\omega : F \to \mathcal{O} K` lifting the map to the residue field; this is the character whose
+powers Stickelberger's congruence evaluates.
 
 ## Main results
 
-* `NumberField.dvd_absNorm_sub_one`: `n ∣ N P - 1`.
-* `NumberField.absNorm_modEq_one`: more generally, `N 𝔞 ≡ 1 (mod n)` for every ideal `𝔞` whose
-  norm is prime to `n`.
-* `Ideal.eq_of_pow_eq_one_of_mk_eq`: two `n`-th roots of unity of `𝓞 K` congruent modulo a
-  proper ideal `P` with `N P` prime to `n` are equal.
-* `Ideal.rootsOfUnityEquivQuot`: reduction modulo `P` as an isomorphism between the `n`-th roots
-  of unity of `𝓞 K` and those of `𝓞 K ⧸ P`.
-* `Ideal.pow_absNorm_sub_one_div_mem_rootsOfUnity`: `u ^ ((N P - 1) / n)` is an `n`-th root of
-  unity for every unit `u` of `𝓞 K ⧸ P`.
-* `Ideal.absNorm_sub_one_div_ne_zero`: the exponent `(N P - 1) / n` is positive.
-* `Ideal.exists_mulChar_mk_eq`: a ring homomorphism from a finite field with `q` elements to
-  `𝓞 K ⧸ P` lifts to a multiplicative character with values in `𝓞 K`, the Teichmüller character,
-  when `𝓞 K` contains a primitive `(q - 1)`-th root of unity.
+* {forward}`NumberField.dvd_absNorm_sub_one`: $`n \mid N P - 1`.
+* {forward}`NumberField.absNorm_modEq_one`: more generally,
+  $`N(\mathfrak{a}) \equiv 1 (\operatorname{mod}(n))` for every ideal $`\mathfrak{a}` whose norm is
+  prime to $`n`.
+* {forward}`Ideal.eq_of_pow_eq_one_of_mk_eq`: two $`n`-th roots of unity of $`\mathcal{O} K`
+  congruent modulo a proper ideal $`P` with $`N(P)` prime to $`n` are equal.
+* {forward}`Ideal.rootsOfUnityEquivQuot`: reduction modulo $`P` as an isomorphism between the
+  $`n`-th roots of unity of $`\mathcal{O} K` and those of $`\mathcal{O} K / P`.
+* {forward}`Ideal.pow_absNorm_sub_one_div_mem_rootsOfUnity`: $`u^{(N P - 1) / n}` is an $`n`-th root
+  of unity for every unit $`u` of $`\mathcal{O} K / P`.
+* {forward}`Ideal.absNorm_sub_one_div_ne_zero`: the exponent $`(N(P) - 1) / n` is positive.
+* {forward}`Ideal.exists_mulChar_mk_eq`: a ring homomorphism from a finite field with $`q` elements
+  to $`\mathcal{O} K / P` lifts to a multiplicative character with values in $`\mathcal{O} K`, the
+  Teichmüller character, when $`\mathcal{O} K` contains a primitive $`(q - 1)`-th root of unity.
 
 ## References
 
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §4.
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 14, §2.
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §4.
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 14, §2.
 -/
 
 public section
@@ -52,10 +57,11 @@ open NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The norm of a prime not dividing `n` is one modulo `n`.** If `𝓞 K` contains a primitive
-`n`-th root of unity and the absolute norm of the prime `P` is prime to `n`, then
-`n ∣ N P - 1`. The proof adapts Mathlib's `NumberField.torsionOrder_dvd_absNorm_sub_one`, with `n`
-in place of the torsion order. -/
+/-- *The norm of a prime not dividing {lean}`n` is one modulo {lean}`n`.* If {lean}`𝓞 K` contains a
+primitive {lean}`n`-th root of unity and the absolute norm of the prime {lean}`P` is prime to
+{lean}`n`, then $`n \mid N P - 1`. The proof adapts Mathlib's
+{name}`NumberField.torsionOrder_dvd_absNorm_sub_one`, with {lean}`n` in place of the torsion order.
+-/
 theorem NumberField.dvd_absNorm_sub_one {n : ℕ} [HasEnoughRootsOfUnity (𝓞 K) n]
     {P : Ideal (𝓞 K)} [P.IsPrime]
     (hP : (Ideal.absNorm P).Coprime n) : n ∣ Ideal.absNorm P - 1 := by
@@ -74,9 +80,10 @@ theorem NumberField.dvd_absNorm_sub_one {n : ℕ} [HasEnoughRootsOfUnity (𝓞 K
   rwa [HasEnoughRootsOfUnity.natCard_rootsOfUnity, Nat.card_units,
     ← Ideal.absNorm_eq_natCard] at h
 
-/-- **The norm of an ideal prime to `n` is one modulo `n`.** If `𝓞 K` contains a primitive
-`n`-th root of unity and the absolute norm of the ideal `𝔞` is prime to `n`, then
-`N 𝔞 ≡ 1 (mod n)`. For a prime `𝔞` this is `NumberField.dvd_absNorm_sub_one`. -/
+/-- *The norm of an ideal prime to {lean}`n` is one modulo {lean}`n`.* If {lean}`𝓞 K` contains a
+primitive {lean}`n`-th root of unity and the absolute norm of the ideal {lean}`𝔞` is prime to
+{lean}`n`, then $`N(\mathfrak{a}) \equiv 1 (\operatorname{mod}(n))`. For a prime {lean}`𝔞` this is
+{name}`NumberField.dvd_absNorm_sub_one`. -/
 theorem NumberField.absNorm_modEq_one {n : ℕ} [HasEnoughRootsOfUnity (𝓞 K) n]
     {𝔞 : Ideal (𝓞 K)} (h𝔞 : (Ideal.absNorm 𝔞).Coprime n) : Ideal.absNorm 𝔞 ≡ 1 [MOD n] := by
   -- Induct on the factorisation of `𝔞` into primes; the norm is multiplicative.
@@ -96,8 +103,8 @@ theorem NumberField.absNorm_modEq_one {n : ℕ} [HasEnoughRootsOfUnity (𝓞 K) 
 
 namespace Ideal
 
-/-- Two `n`-th roots of unity of `𝓞 K` that are congruent modulo a proper ideal `P` with `N P`
-prime to `n` are equal. -/
+/-- Two {lean}`n`-th roots of unity of {lean}`𝓞 K` that are congruent modulo a proper ideal
+{lean}`P` with $`N(P)` prime to {lean}`n` are equal. -/
 theorem eq_of_pow_eq_one_of_mk_eq {n : ℕ} {P : Ideal (𝓞 K)} (hP₁ : P ≠ ⊤)
     (hP : (absNorm P).Coprime n) {μ ν : 𝓞 K} (hμ : μ ^ n = 1) (hν : ν ^ n = 1)
     (h : Ideal.Quotient.mk P μ = Ideal.Quotient.mk P ν) : μ = ν := by
@@ -111,22 +118,23 @@ theorem eq_of_pow_eq_one_of_mk_eq {n : ℕ} {P : Ideal (𝓞 K)} (hP₁ : P ≠ 
 
 variable (P : Ideal (𝓞 K)) [P.IsMaximal]
 
-/-- Every unit of the residue field `𝓞 K ⧸ P` has order dividing `N P - 1`. -/
+/-- Every unit of the residue field {lean}`𝓞 K ⧸ P` has order dividing $`N(P) - 1`. -/
 theorem pow_absNorm_sub_one_eq_one (u : (𝓞 K ⧸ P)ˣ) : u ^ (absNorm P - 1) = 1 := by
   let _ := Ideal.Quotient.field P
   rw [absNorm_eq_natCard, ← Nat.card_units]
   exact pow_card_eq_one'
 
-/-- The absolute norm of a maximal ideal `P` satisfies `N P - 1 ≠ 0`: this is the number of units
-of the residue field `𝓞 K ⧸ P`. -/
+/-- The absolute norm of a maximal ideal {lean}`P` satisfies $`N P - 1 \ne 0`: this is the number of
+units of the residue field {lean}`𝓞 K ⧸ P`. -/
 theorem absNorm_sub_one_ne_zero : absNorm P - 1 ≠ 0 := by
   let _ := Ideal.Quotient.field P
   rw [absNorm_eq_natCard, ← Nat.card_units]
   exact Nat.card_pos.ne'
 
-/-- **Reduction of roots of unity modulo a prime not dividing `n`.** If `𝓞 K` contains a
-primitive `n`-th root of unity and `N P` is prime to `n`, then reduction modulo `P` is an
-isomorphism from the `n`-th roots of unity of `𝓞 K` onto those of the residue field. -/
+/-- *Reduction of roots of unity modulo a prime not dividing {lean}`n`.* If {lean}`𝓞 K` contains a
+primitive {lean}`n`-th root of unity and $`N(P)` is prime to {lean}`n`, then reduction modulo
+{lean}`P` is an isomorphism from the {lean}`n`-th roots of unity of {lean}`𝓞 K` onto those of the
+residue field. -/
 noncomputable def rootsOfUnityEquivQuot (n : ℕ) [NeZero n] [HasEnoughRootsOfUnity (𝓞 K) n]
     (hP : (absNorm P).Coprime n) : rootsOfUnity n (𝓞 K) ≃* rootsOfUnity n (𝓞 K ⧸ P) :=
   MulEquiv.ofBijective (restrictRootsOfUnity (Ideal.Quotient.mk P) n) <| by
@@ -142,15 +150,15 @@ noncomputable def rootsOfUnityEquivQuot (n : ℕ) [NeZero n] [HasEnoughRootsOfUn
 
 variable {P} {n : ℕ} [NeZero n] [HasEnoughRootsOfUnity (𝓞 K) n]
 
-/-- The isomorphism `rootsOfUnityEquivQuot` is reduction modulo `P`. -/
+/-- The isomorphism {name}`rootsOfUnityEquivQuot` is reduction modulo {lean}`P`. -/
 @[simp]
 theorem coe_rootsOfUnityEquivQuot_apply (hP : (absNorm P).Coprime n) (ζ : rootsOfUnity n (𝓞 K)) :
     ((rootsOfUnityEquivQuot P n hP ζ : (𝓞 K ⧸ P)ˣ) : 𝓞 K ⧸ P) =
       Ideal.Quotient.mk P ((ζ : (𝓞 K)ˣ) : 𝓞 K) :=
   restrictRootsOfUnity_coe_apply _ ζ
 
-/-- The inverse of `rootsOfUnityEquivQuot` lifts a root of unity of the residue field to the
-unique root of unity of `𝓞 K` reducing to it. -/
+/-- The inverse of {name}`rootsOfUnityEquivQuot` lifts a root of unity of the residue field to the
+unique root of unity of {lean}`𝓞 K` reducing to it. -/
 @[simp]
 theorem mk_coe_rootsOfUnityEquivQuot_symm_apply (hP : (absNorm P).Coprime n)
     (ζ : rootsOfUnity n (𝓞 K ⧸ P)) :
@@ -159,17 +167,19 @@ theorem mk_coe_rootsOfUnityEquivQuot_symm_apply (hP : (absNorm P).Coprime n)
   rw [← coe_rootsOfUnityEquivQuot_apply hP, MulEquiv.apply_symm_apply]
 
 omit [NeZero n] in
-/-- If `N P` is prime to `n` and `𝓞 K` contains a primitive `n`-th root of unity, then the
-`(N P - 1) / n`-th power of a unit of the residue field is an `n`-th root of unity. -/
+/-- If $`N(P)` is prime to {lean}`n` and {lean}`𝓞 K` contains a primitive {lean}`n`-th root of
+unity, then the $`(N(P) - 1) / n`-th power of a unit of the residue field is an {lean}`n`-th root of
+unity.
+-/
 theorem pow_absNorm_sub_one_div_mem_rootsOfUnity (hP : (absNorm P).Coprime n)
     (u : (𝓞 K ⧸ P)ˣ) : u ^ ((absNorm P - 1) / n) ∈ rootsOfUnity n (𝓞 K ⧸ P) := by
   rw [mem_rootsOfUnity, ← pow_mul, Nat.div_mul_cancel (dvd_absNorm_sub_one hP),
     pow_absNorm_sub_one_eq_one]
 
 omit [NeZero n] in
-/-- If `N P` is prime to `n` and `𝓞 K` contains a primitive `n`-th root of unity, then the
-exponent `(N P - 1) / n` is positive. Here `n ≠ 0`, since `N P` is prime to `0` only if `N P = 1`,
-which a maximal ideal excludes. -/
+/-- If $`N(P)` is prime to {lean}`n` and {lean}`𝓞 K` contains a primitive {lean}`n`-th root of
+unity, then the exponent $`(N(P) - 1) / n` is positive. Here $`n \ne 0`, since $`N(P)` is prime to
+$`0` only if $`N(P) = 1`, which a maximal ideal excludes. -/
 theorem absNorm_sub_one_div_ne_zero (hP : (absNorm P).Coprime n) : (absNorm P - 1) / n ≠ 0 := by
   have hn : n ≠ 0 := by
     rintro rfl
@@ -178,10 +188,11 @@ theorem absNorm_sub_one_div_ne_zero (hP : (absNorm P).Coprime n) : (absNorm P - 
     ⟨absNorm_sub_one_ne_zero P, hn⟩
 
 variable (P) in
-/-- **The Teichmüller character.** Let `F` be a finite field with `q` elements and
-`f : F →+* 𝓞 K ⧸ P`. If `𝓞 K` contains a primitive `(q - 1)`-th root of unity, then `f` lifts
-to a multiplicative character `ω` of `F` with values in `𝓞 K`: `ω x ≡ f x (mod P)` for every `x`.
-On `x ≠ 0`, `ω x` is the unique `(q - 1)`-th root of unity of `𝓞 K` reducing to `f x`. -/
+/-- *The Teichmüller character.* Let {lean}`F` be a finite field with $`q` elements and
+{lean}`f : F →+* 𝓞 K ⧸ P`. If {lean}`𝓞 K` contains a primitive $`(q - 1)`-th root of unity, then
+{lean}`f` lifts to a multiplicative character $`\omega` of {lean}`F` with values in {lean}`𝓞 K`:
+$`\omega(x) \equiv f(x, \operatorname{mod}(P))` for every $`x`. On $`x \ne 0`, $`\omega x` is the
+unique $`(q - 1)`-th root of unity of {lean}`𝓞 K` reducing to $`f(x)`. -/
 theorem exists_mulChar_mk_eq {F : Type*} [Field F] [Fintype F] (f : F →+* 𝓞 K ⧸ P)
     [HasEnoughRootsOfUnity (𝓞 K) (Fintype.card F - 1)] :
     ∃ ω : MulChar F (𝓞 K), ∀ x, Ideal.Quotient.mk P (ω x) = f x := by

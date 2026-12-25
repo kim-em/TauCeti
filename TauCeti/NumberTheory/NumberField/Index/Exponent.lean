@@ -8,36 +8,44 @@ module
 public import Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind
 public import TauCeti.NumberTheory.NumberField.Index.Discriminant
 import Mathlib.GroupTheory.Perm.Cycle.Type
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index and the conductor exponent have the same prime divisors
 
-For an integral primitive element `θ` of a number field `K`, two integers measure how far the
-order `ℤ[θ]` is from `𝓞 K`: the index `[𝓞 K : ℤ[θ]]` (`IntegralPrimitiveElement.index`) and the
-conductor exponent `NumberField.RingOfIntegers.exponent θ`, the least positive integer `e` with
-`e • 𝓞 K ⊆ ℤ[θ]`. They are different integers in general, but they have the same prime
-divisors: the exponent divides the index, since the finite group `𝓞 K / ℤ[θ]` is killed by its
-order, and every prime dividing the order of that group divides its exponent, by Cauchy's
-theorem.
+For an integral primitive element $`\theta` of a number field $`K`, two integers measure how far the
+order $`\mathbb{Z}[\theta]` is from $`\mathcal{O} K`: the index
+$`[\mathcal{O} K : \mathbb{Z}[\theta]]`
+({name (full := TauCeti.NumberField.IntegralPrimitiveElement.index)}`IntegralPrimitiveElement.index`)
+and the conductor exponent $`\operatorname{exponent}(\theta)`, the least positive integer $`e` with
+$`e \cdot \mathcal{O} K \subseteq \mathbb{Z}[\theta]`. They are different integers in general, but
+they have the same prime divisors: the exponent divides the index, since the finite group
+$`\mathcal{O} K / \mathbb{Z}[\theta]` is killed by its order, and every prime dividing the order of
+that group divides its exponent, by Cauchy's theorem.
 
-Combined with the index formula `disc (minpoly ℤ θ) = [𝓞 K : ℤ[θ]]² · disc K`, this gives the
-hypothesis of the Kummer–Dedekind theorem in checkable form: a prime not dividing the
+Combined with the index formula
+$`\operatorname{disc}(\operatorname{minpoly}(\mathbb{Z}, \theta)) = [\mathcal{O} K : \mathbb{Z}[\theta]]^2 \cdot \operatorname{disc}(K)`,
+this gives the hypothesis of the Kummer–Dedekind theorem in checkable form: a prime not dividing the
 discriminant of the minimal polynomial does not divide the conductor exponent.
 
 ## Main results
 
-* `RingOfIntegers.exponent_dvd_iff`: the conductor exponent of `θ` divides `n` exactly
-  when `n` lies in the conductor of `ℤ[θ]`.
-* `TauCeti.NumberField.IntegralPrimitiveElement.dvd_index_iff_dvd_exponent`: a prime divides the
-  index exactly when it divides the conductor exponent.
-* `TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_exponent_of_not_dvd_discr_minpoly`: a
-  natural number not dividing `disc (minpoly ℤ θ)` does not divide the conductor exponent.
-* `TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_index_of_conductor_sup_span_eq_top`: an
-  integer `p ≠ 1` comaximal with the conductor of `ℤ[θ]` does not divide the index.
+* {forward}`RingOfIntegers.exponent_dvd_iff`: the conductor exponent of $`\theta` divides $`n`
+  exactly when $`n` lies in the conductor of $`\mathbb{Z}[\theta]`.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.dvd_index_iff_dvd_exponent`: a prime
+  divides the index exactly when it divides the conductor exponent.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_exponent_of_not_dvd_discr_minpoly`:
+  a natural number not dividing $`\operatorname{disc}(\operatorname{minpoly}(\mathbb{Z}, \theta))`
+  does not divide the conductor exponent.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_index_of_conductor_sup_span_eq_top`:
+  an integer $`p \ne 1` comaximal with the conductor of $`\mathbb{Z}[\theta]` does not divide the
+  index.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §8.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §8.
 -/
 
 public section
@@ -49,8 +57,8 @@ namespace RingOfIntegers
 
 variable {K : Type*} [Field K]
 
-/-- The conductor exponent of `θ` divides `n` exactly when `n` lies in the conductor of
-`ℤ[θ]`. -/
+/-- The conductor exponent of {lean}`θ` divides {lean}`n` exactly when {lean}`n` lies in the
+conductor of $`\mathbb{Z}[\theta]`. -/
 theorem exponent_dvd_iff (θ : 𝓞 K) {n : ℕ} : θ.exponent ∣ n ↔ (n : 𝓞 K) ∈ conductor ℤ θ := by
   rw [← Int.natCast_dvd_natCast, NumberField.RingOfIntegers.exponent, ← Int.cast_mem_ideal_iff,
     Int.cast_natCast]
@@ -61,14 +69,16 @@ namespace TauCeti.NumberField.IntegralPrimitiveElement
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The conductor exponent of `θ` divides the index `[𝓞 K : ℤ[θ]]`. -/
+/-- The conductor exponent of {lean}`θ` divides the index $`[\mathcal{O} K : \mathbb{Z}[\theta]]`.
+-/
 theorem exponent_dvd_index (θ : IntegralPrimitiveElement K) : θ.val.exponent ∣ θ.index := by
   rw [exponent_dvd_iff, mem_conductor_iff]
   intro b
   rw [← adjoin_def, ← nsmul_mkQ_eq_zero_iff, index_def]
   exact card_nsmul_eq_zero'
 
-/-- A prime dividing the index `[𝓞 K : ℤ[θ]]` divides the conductor exponent of `θ`. -/
+/-- A prime dividing the index $`[\mathcal{O} K : \mathbb{Z}[\theta]]` divides the conductor
+exponent of {lean}`θ`. -/
 theorem dvd_exponent_of_dvd_index (θ : IntegralPrimitiveElement K) {p : ℕ} [Fact p.Prime]
     (hp : p ∣ θ.index) : p ∣ θ.val.exponent := by
   classical
@@ -83,13 +93,14 @@ theorem dvd_exponent_of_dvd_index (θ : IntegralPrimitiveElement K) {p : ℕ} [F
   rw [nsmul_mkQ_eq_zero_iff, adjoin_def]
   exact mem_conductor_iff.mp ((exponent_dvd_iff θ.val).mp dvd_rfl) b
 
-/-- **Index and exponent have the same prime divisors.** A prime divides the index
-`[𝓞 K : ℤ[θ]]` exactly when it divides the conductor exponent of `θ`. -/
+/-- *Index and exponent have the same prime divisors.* A prime divides the index
+$`[\mathcal{O} K : \mathbb{Z}[\theta]]` exactly when it divides the conductor exponent of {lean}`θ`.
+-/
 theorem dvd_index_iff_dvd_exponent (θ : IntegralPrimitiveElement K) {p : ℕ} [Fact p.Prime] :
     p ∣ θ.index ↔ p ∣ θ.val.exponent :=
   ⟨θ.dvd_exponent_of_dvd_index, fun h => h.trans θ.exponent_dvd_index⟩
 
-/-- The prime case of `not_dvd_index_of_conductor_sup_span_eq_top`. -/
+/-- The prime case of {forward}`not_dvd_index_of_conductor_sup_span_eq_top`. -/
 private theorem not_dvd_index_of_conductor_sup_span_eq_top_of_prime
     (θ : IntegralPrimitiveElement K) {p : ℕ} [Fact p.Prime]
     (h : conductor ℤ θ.val ⊔ Ideal.span {(p : 𝓞 K)} = ⊤) : ¬ p ∣ θ.index := by
@@ -115,8 +126,8 @@ private theorem not_dvd_index_of_conductor_sup_span_eq_top_of_prime
   have := (Fact.out : p.Prime).two_le
   linarith [Nat.pos_of_ne_zero he0, Nat.mul_le_mul_right e' this]
 
-/-- If the conductor of `ℤ[θ]` in `𝓞 K` is comaximal with `p ≠ 1`, then `p` does not divide the
-index `[𝓞 K : ℤ[θ]]`. -/
+/-- If the conductor of $`\mathbb{Z}[\theta]` in {lean}`𝓞 K` is comaximal with $`p \ne 1`, then
+{lean}`p` does not divide the index $`[\mathcal{O} K : \mathbb{Z}[\theta]]`. -/
 theorem not_dvd_index_of_conductor_sup_span_eq_top (θ : IntegralPrimitiveElement K) {p : ℕ}
     (hp : p ≠ 1) (h : conductor ℤ θ.val ⊔ Ideal.span {(p : 𝓞 K)} = ⊤) : ¬ p ∣ θ.index := by
   intro hdvd
@@ -126,8 +137,9 @@ theorem not_dvd_index_of_conductor_sup_span_eq_top (θ : IntegralPrimitiveElemen
   rw [eq_top_iff, ← h]
   exact sup_le_sup_left (Ideal.span_singleton_le_span_singleton.mpr (Nat.cast_dvd_cast hqp)) _
 
-/-- **The checkable Kummer–Dedekind hypothesis.** A natural number not dividing the discriminant
-of `minpoly ℤ θ` does not divide the conductor exponent of `θ`. -/
+/-- *The checkable Kummer–Dedekind hypothesis.* A natural number not dividing the discriminant of
+$`\operatorname{minpoly}(\mathbb{Z}, \theta)` does not divide the conductor exponent of {lean}`θ`.
+-/
 theorem not_dvd_exponent_of_not_dvd_discr_minpoly (θ : IntegralPrimitiveElement K) {p : ℕ}
     (hp : ¬ (p : ℤ) ∣ (minpoly ℤ θ.val).discr) : ¬ p ∣ θ.val.exponent := by
   intro h

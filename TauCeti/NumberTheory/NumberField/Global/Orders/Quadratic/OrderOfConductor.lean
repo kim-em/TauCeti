@@ -13,57 +13,61 @@ public import TauCeti.NumberTheory.QuadraticOrder.Embedding
 import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 import TauCeti.Data.Nat.Totient
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.IntCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The order of conductor `f` in a quadratic field
+# The order of conductor $`f` in a quadratic field
 
-In a quadratic number field `K` with discriminant `D`, the order `O_f = ℤ + f 𝓞 K` has index `f`,
-conductor `f 𝓞 K` and discriminant `f² D`, and every order of `K` is `O_f` for exactly one `f ≥ 1`,
-namely its index. In particular an order of `K` is determined by its conductor.
+In a quadratic number field $`K` with discriminant $`D`, the order
+$`O_f = \mathbb{Z} + f \mathcal{O} K` has index $`f`, conductor $`f \mathcal{O} K` and discriminant
+$`f^2 D`, and every order of $`K` is $`O_f` for exactly one $`f \ge 1`, namely its index. In
+particular an order of $`K` is determined by its conductor.
 
-Since the residue ring of `O_f` modulo its conductor is `ℤ / f`, the class number formula for
-orders becomes
+Since the residue ring of $`O_f` modulo its conductor is $`\mathbb{Z} / f`, the class number formula
+for orders becomes
 
-```text
+```
 #Pic O_f · [(𝓞 K)ˣ : O_fˣ] · φ(f) = h_K · #(𝓞 K ⧸ f 𝓞 K)ˣ.
 ```
 
-Counting the residue units `(𝓞 K ⧸ f 𝓞 K)ˣ` through the splitting of the primes dividing `f`
-(`TauCeti.NumberField.card_units_quotient_span_natCast_mul_prod`) turns this identity into the
-classical formula
+Counting the residue units $`(\mathcal{O} K / f \mathcal{O} K)^x` through the splitting of the
+primes dividing $`f` ({name}`TauCeti.NumberField.card_units_quotient_span_natCast_mul_prod`) turns
+this identity into the classical formula
 
-```text
+```
 h(O_f) = h_K f / [(𝓞 K)ˣ : O_fˣ] · ∏_{p ∣ f} (1 - χ_D(p) / p)
 ```
 
-(Cox, Theorem 7.24), where `χ_D = TauCeti.Multiquadratic.fundamentalDiscriminantChar D` is the
-quadratic character of `K`, with `χ_D(p) = 0` at the ramified primes.
+(Cox, Theorem 7.24), where $`\chi_D` = {name}`TauCeti.Multiquadratic.fundamentalDiscriminantChar`
+$`D` is the quadratic character of $`K`, with $`\chi_D(p) = 0` at the ramified primes.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.conductor_intAddMulOrder`: the conductor of
-  `O_f` is `f 𝓞 K`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.discr_intAddMulOrder_of_finrank_eq_two`: the
-  discriminant of `O_f` is `f² D`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.eq_intAddMulOrder_iff`: an order is `O_f` exactly
-  when its index is `f`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.eq_intAddMulOrder_iff_discr_eq`: an order is
-  `O_f` exactly when its discriminant is `f² D`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.conductor_injective`: an order of a quadratic field
-  is determined by its conductor.
-* `TauCeti.QuadraticOrder.numberFieldOrderOfSqrt_eq_intAddMulOrder`: `O_f` is the canonical order
-  `ℤ[(f² D + √(f² D)) / 2]` of discriminant `f² D`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_intAddMulOrder_mul_index_mul_totient`:
-  the class number formula for `O_f` in terms of the residue units modulo `f`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_intAddMulOrder_mul_index_mul_prod` and
-  `TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_intAddMulOrder_eq`: the class number of
-  `O_f` in terms of `h_K`, `f`, the unit index and `χ_D`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_intAddMulOrder_mul_index_eq`: the same
-  formula as a product of the integer local factors `p ^ (v_p(f) - 1) (p - χ_D(p))`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.conductor_intAddMulOrder`: the conductor of
+  $`O_f` is $`f \mathcal{O} K`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.discr_intAddMulOrder_of_finrank_eq_two`: the
+  discriminant of $`O_f` is $`f^2 D`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.eq_intAddMulOrder_iff`: an order is $`O_f`
+  exactly when its index is $`f`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.eq_intAddMulOrder_iff_discr_eq`: an order is
+  $`O_f` exactly when its discriminant is $`f^2 D`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.conductor_injective`: an order of a
+  quadratic field is determined by its conductor.
+* {forward}`TauCeti.QuadraticOrder.numberFieldOrderOfSqrt_eq_intAddMulOrder`: $`O_f` is the
+  canonical order $`\mathbb{Z}[(f^2 D + \sqrt{f^2 D}) / 2]` of discriminant $`f^2 D`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_intAddMulOrder_mul_index_mul_totient`:
+  the class number formula for $`O_f` in terms of the residue units modulo $`f`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_intAddMulOrder_mul_index_mul_prod`
+  and {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_intAddMulOrder_eq`: the class
+  number of $`O_f` in terms of $`h_K`, $`f`, the unit index and $`\chi_D`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_intAddMulOrder_mul_index_eq`: the
+  same formula as a product of the integer local factors $`p^{v_p(f) - 1} (p - \chi_D(p))`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Lemma 7.2 and Theorem 7.24.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Lemma 7.2 and Theorem 7.24.
 -/
 
 public section
@@ -77,17 +81,19 @@ namespace TauCeti.GlobalNumberFields.NumberFieldOrder
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The conductor of the order `ℤ + f 𝓞 K` of a quadratic field is `f 𝓞 K`. -/
+/-- The conductor of the order $`\mathbb{Z} + f \mathcal{O} K` of a quadratic field is
+$`f \mathcal{O} K`. -/
 theorem conductor_intAddMulOrder (hK : Module.finrank ℚ K = 2) (f : ℕ) [NeZero f] :
     (intAddMulOrder K f).conductor = Ideal.span {(f : 𝓞 K)} := by
   rw [conductor_eq_span_index _ hK, index_intAddMulOrder, hK, pow_one]
 
-/-- The order `ℤ + f 𝓞 K` of a quadratic field of discriminant `D` has discriminant `f² D`. -/
+/-- The order $`\mathbb{Z} + f \mathcal{O} K` of a quadratic field of discriminant $`D` has
+discriminant $`f^2 D`. -/
 theorem discr_intAddMulOrder_of_finrank_eq_two (hK : Module.finrank ℚ K = 2) (f : ℕ)
     [NeZero f] : (intAddMulOrder K f).discr = (f : ℤ) ^ 2 * NumberField.discr K := by
   rw [discr_intAddMulOrder, hK]
 
-/-- **Every order of a quadratic field is `ℤ + f 𝓞 K`**, with `f` its index. -/
+/-- *Every order of a quadratic field is $`\mathbb{Z} + f \mathcal{O} K`*, with $`f` its index. -/
 theorem eq_intAddMulOrder_index (hK : Module.finrank ℚ K = 2) (O : NumberFieldOrder K) :
     O = intAddMulOrder K O.index := by
   refine toRingOfIntegers_injective (Subalgebra.ext fun x ↦ ?_)
@@ -99,8 +105,8 @@ theorem apply_mem_iff_of_finrank_eq_two (hK : Module.finrank ℚ K = 2) (O : Num
   rw [eq_intAddMulOrder_index hK O]
   exact map_mem_intAddMulOrder_iff σ.toRingEquiv
 
-/-- **The order of conductor `f` is unique.** An order of a quadratic field is `ℤ + f 𝓞 K`
-exactly when its index is `f`. -/
+/-- *The order of conductor {lean}`f` is unique.* An order of a quadratic field is
+$`\mathbb{Z} + f \mathcal{O} K` exactly when its index is {lean}`f`. -/
 theorem eq_intAddMulOrder_iff (hK : Module.finrank ℚ K = 2) {O : NumberFieldOrder K} {f : ℕ}
     [NeZero f] : O = intAddMulOrder K f ↔ O.index = f := by
   constructor
@@ -109,15 +115,15 @@ theorem eq_intAddMulOrder_iff (hK : Module.finrank ℚ K = 2) {O : NumberFieldOr
   · rintro rfl
     exact eq_intAddMulOrder_index hK O
 
-/-- **The order of discriminant `f² D`.** An order of a quadratic field of discriminant `D` is
-`ℤ + f 𝓞 K` exactly when its discriminant is `f² D`. -/
+/-- *The order of discriminant $`f^2 D`.* An order of a quadratic field of discriminant $`D` is
+$`\mathbb{Z} + f \mathcal{O} K` exactly when its discriminant is $`f^2 D`. -/
 theorem eq_intAddMulOrder_iff_discr_eq (hK : Module.finrank ℚ K = 2) {O : NumberFieldOrder K}
     {f : ℕ} [NeZero f] : O = intAddMulOrder K f ↔ O.discr = (f : ℤ) ^ 2 * NumberField.discr K := by
   rw [eq_intAddMulOrder_iff hK, O.discr_eq_index_sq_mul,
     mul_left_inj' (NumberField.discr_ne_zero K)]
   exact_mod_cast (Nat.pow_left_injective two_ne_zero).eq_iff.symm
 
-/-- **An order of a quadratic field is determined by its conductor.** -/
+/-- *An order of a quadratic field is determined by its conductor.* -/
 theorem conductor_injective (hK : Module.finrank ℚ K = 2) :
     Function.Injective (conductor : NumberFieldOrder K → Ideal (𝓞 K)) := by
   intro O O' h
@@ -128,7 +134,8 @@ theorem conductor_injective (hK : Module.finrank ℚ K = 2) :
     (RingOfIntegers.natCast_dvd_natCast.mp h.symm.dvd)
   exact ((eq_intAddMulOrder_iff hK).mpr hindex).trans (eq_intAddMulOrder_index hK O').symm
 
-/-- The residue ring of `ℤ + f 𝓞 K` modulo its conductor has `φ(f)` units. -/
+/-- The residue ring of $`\mathbb{Z} + f \mathcal{O} K` modulo its conductor has $`\varphi(f)`
+units. -/
 theorem card_units_quotient_conductor_intAddMulOrder (hK : Module.finrank ℚ K = 2) (f : ℕ)
     [NeZero f] :
     Nat.card ((intAddMulOrder K f).toRingOfIntegers ⧸ (intAddMulOrder K f).conductor.comap
@@ -136,12 +143,12 @@ theorem card_units_quotient_conductor_intAddMulOrder (hK : Module.finrank ℚ K 
         (intAddMulOrder K f).toRingOfIntegers →+* 𝓞 K))ˣ = f.totient := by
   rw [conductor_intAddMulOrder hK, card_units_quotientIntAddMulOrder]
 
-/-- **The class number formula for the order of conductor `f`.** For the order `O_f = ℤ + f 𝓞 K`
-of a quadratic field,
+/-- *The class number formula for the order of conductor {lean}`f`.* For the order
+$`O_f = \mathbb{Z} + f \mathcal{O} K` of a quadratic field,
 
-`#Pic O_f · [(𝓞 K)ˣ : O_fˣ] · φ(f) = h_K · #(𝓞 K ⧸ f 𝓞 K)ˣ`,
+$`\#\operatorname{Pic} O_f \cdot [(\mathcal{O}_K)^\times : O_f^\times] \cdot \varphi(f) = h_K \cdot \#(\mathcal{O}_K / f \mathcal{O}_K)^\times`,
 
-where `O_fˣ` is the image of the units of `O_f` in `(𝓞 K)ˣ`. -/
+where $`O_f^x` is the image of the units of $`O_f` in {lean}`(𝓞 K)ˣ`. -/
 theorem card_pic_intAddMulOrder_mul_index_mul_totient (hK : Module.finrank ℚ K = 2) (f : ℕ)
     [NeZero f] :
     Nat.card (Pic (intAddMulOrder K f)) *
@@ -151,10 +158,11 @@ theorem card_pic_intAddMulOrder_mul_index_mul_totient (hK : Module.finrank ℚ K
   have h := (intAddMulOrder K f).card_pic_mul_index_mul_card_units
   rwa [card_units_quotient_conductor_intAddMulOrder hK, conductor_intAddMulOrder hK] at h
 
-/-- **The class number of the order of conductor `f`**, without denominators. For the order
-`O_f = ℤ + f 𝓞 K` of a quadratic field `K` with discriminant `D`,
+/-- *The class number of the order of conductor {lean}`f`*, without denominators. For the order
+$`O_f = \mathbb{Z} + f \mathcal{O} K` of a quadratic field {lean}`K` with discriminant $`D`,
 
-`#Pic O_f · [(𝓞 K)ˣ : O_fˣ] · ∏_{p ∣ f} p = h_K · f · ∏_{p ∣ f} (p - χ_D(p))`. -/
+$`\#\operatorname{Pic} O_f \cdot [(\mathcal{O}_K)^\times : O_f^\times] \cdot \prod_{p \mid f} p = h_K \cdot f \cdot \prod_{p \mid f} (p - \chi_D(p))`.
+-/
 theorem card_pic_intAddMulOrder_mul_index_mul_prod (hK : Module.finrank ℚ K = 2) (f : ℕ)
     [NeZero f] :
     (Nat.card (Pic (intAddMulOrder K f)) : ℤ) *
@@ -186,13 +194,13 @@ theorem card_pic_intAddMulOrder_mul_index_mul_prod (hK : Module.finrank ℚ K = 
       (∏ p ∈ f.primeFactors, (p : ℤ)) ^ 3 * hA +
       (Nat.card (ClassGroup (𝓞 K)) * ∏ p ∈ f.primeFactors, (p : ℤ)) * hU
 
-/-- **The class number of the order of conductor `f` as a product of local factors.** For the
-order `O_f = ℤ + f 𝓞 K` of a quadratic field `K` with discriminant `D`,
+/-- *The class number of the order of conductor {lean}`f` as a product of local factors.* For the
+order $`O_f = \mathbb{Z} + f \mathcal{O} K` of a quadratic field {lean}`K` with discriminant $`D`,
 
-`#Pic O_f · [(𝓞 K)ˣ : O_fˣ] = h_K · ∏_{p ∣ f} p ^ (v_p(f) - 1) · (p - χ_D(p))`.
+$`\#\operatorname{Pic} O_f \cdot [(\mathcal{O}_K)^\times : O_f^\times] = h_K \cdot \prod_{p \mid f} p^{v_p(f) - 1} \cdot (p - \chi_D(p))`.
 
-Each local factor is a positive integer, and it is `1` only for `p = 2` with `v_2(f) = 1` and `2`
-split in `K`. -/
+Each local factor is a positive integer, and it is $`1` only for $`p = 2` with $`v_2(f) = 1` and
+$`2` split in {lean}`K`. -/
 theorem card_pic_intAddMulOrder_mul_index_eq (hK : Module.finrank ℚ K = 2) (f : ℕ) [NeZero f] :
     (Nat.card (Pic (intAddMulOrder K f)) : ℤ) *
         (Units.map ((intAddMulOrder K f).toRingOfIntegers.val :
@@ -219,10 +227,10 @@ theorem card_pic_intAddMulOrder_mul_index_eq (hK : Module.finrank ℚ K = 2) (f 
       fundamentalDiscriminantChar (NumberField.discr K)
         (@isFundamentalDiscr_discr K _ _ ⟨hK⟩) p)) * hf
 
-/-- **The class number of the order of conductor `f`** (Cox, Theorem 7.24). For the order
-`O_f = ℤ + f 𝓞 K` of a quadratic field `K` with discriminant `D`,
+/-- *The class number of the order of conductor {lean}`f`* (Cox, Theorem 7.24). For the order
+$`O_f = \mathbb{Z} + f \mathcal{O} K` of a quadratic field {lean}`K` with discriminant $`D`,
 
-`h(O_f) = h_K · f / [(𝓞 K)ˣ : O_fˣ] · ∏_{p ∣ f} (1 - χ_D(p) / p)`,
+$`h(O_f) = h_K \cdot f / [(\mathcal{O} K)^x : O_f^x] \cdot \prod_{p \mid f} (1 - \chi_D(p) / p)`,
 
 in any field of characteristic zero. -/
 theorem card_pic_intAddMulOrder_eq {F : Type*} [Field F] [CharZero F]
@@ -263,9 +271,10 @@ namespace TauCeti.QuadraticOrder
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The order of conductor `f` is the canonical order of discriminant `f² D`.** In a quadratic
-field `K` of discriminant `D`, if `δ` is a square root of `f² D`, then the canonical order
-`ℤ[(f² D + δ) / 2]` of discriminant `f² D` is `ℤ + f 𝓞 K`. -/
+/-- *The order of conductor {lean}`f` is the canonical order of discriminant $`f^2 D`.* In a
+quadratic field {lean}`K` of discriminant {lean}`D`, if {lean}`δ` is a square root of $`f^2 D`, then
+the canonical order $`\mathbb{Z}[(f^2 D + \delta) / 2]` of discriminant $`f^2 D` is
+$`\mathbb{Z} + f \mathcal{O} K`. -/
 theorem numberFieldOrderOfSqrt_eq_intAddMulOrder (hK : Module.finrank ℚ K = 2) {f : ℕ} [NeZero f]
     {D : ℤ} (hD : D % 4 = 0 ∨ D % 4 = 1) [Fact (¬ IsSquare D)]
     (hDf : D = f ^ 2 * NumberField.discr K) (δ : K) (hδ : δ ^ 2 = (D : K)) :

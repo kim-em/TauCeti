@@ -14,75 +14,88 @@ public import TauCeti.NumberTheory.RamificationInertia.Galois
 import Mathlib.FieldTheory.AlgebraicClosure
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.FieldTheory.Galois.SquareRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inertia subgroups generate the Galois group of a number field
 
-Let `K` be a number field that is Galois over `ℚ`, with Galois group `G` acting on the ring of
-integers `𝓞 K`. Each maximal ideal `P` of `𝓞 K` carries an inertia subgroup `P.inertia G`, the
-elements of `G` acting trivially on `𝓞 K ⧸ P`, and its cardinality is the ramification index of
-`P` over `ℤ` (`Ideal.card_inertia_eq_ramificationIdx`, in
-`TauCeti/NumberTheory/RamificationInertia/Galois.lean`). This file proves that these subgroups
-generate all of `G`:
+Let $`K` be a number field that is Galois over $`\mathbb{Q}`, with Galois group $`G` acting on
+the ring of integers $`\mathcal{O}_K`. Each maximal ideal $`P` of $`\mathcal{O}_K` carries an
+inertia subgroup $`I_G(P)`, the elements of $`G` acting trivially on $`\mathcal{O}_K / P`, and its
+cardinality is the ramification index of $`P` over $`\mathbb{Z}`
+({name}`Ideal.card_inertia_eq_ramificationIdx`, in
+{module}`TauCeti.NumberTheory.RamificationInertia.Galois`). This file proves that these subgroups
+generate all of $`G`:
 
-`⨆ P : MaximalSpectrum (𝓞 K), P.asIdeal.inertia G = ⊤`.
+$`\bigvee_{P \in \operatorname{MaxSpec}(\mathcal{O}_K)} I_G(P) = \top`.
 
 The engine is a dictionary between ramification in an intermediate field and containment of
-inertia subgroups. For a subgroup `H` with fixed field `F` and a prime `P` of `𝓞 K`, the prime of
-`𝓞 F` below `P` is unramified over `ℤ` exactly when `P.inertia G ≤ H`: multiplicativity of
-ramification in the tower `ℤ ⊆ 𝓞 F ⊆ 𝓞 K` writes `e(P / ℤ)` as `e(𝔮 / ℤ) * e(P / 𝓞 F)`, and the
-two absolute indices are the cardinalities of `P.inertia G` and of `P.inertia H`, which is
-`P.inertia G ⊓ H`. Quantifying over the primes above a rational prime `p` turns this into a test
-for ramification of `p` in `F`, and when the Galois group is commutative all those primes share an
-inertia subgroup, so a single prime upstairs suffices.
+inertia subgroups. For a subgroup $`H` with fixed field $`F` and a prime $`P` of $`\mathcal{O}_K`,
+the prime of $`\mathcal{O}_F` below $`P` is unramified over $`\mathbb{Z}` exactly when
+$`I_G(P) \le H`: multiplicativity of ramification in the tower
+$`\mathbb{Z} \subseteq \mathcal{O}_F \subseteq \mathcal{O}_K` writes $`e(P / \mathbb{Z})` as
+$`e(\mathfrak{q} / \mathbb{Z}) \cdot e(P / \mathcal{O}_F)`, and the two absolute indices are the
+cardinalities of $`I_G(P)` and of $`I_H(P)`, which is $`I_G(P) \sqcap H`. Quantifying over the
+primes above a rational prime $`p` turns this into a test for ramification of $`p` in $`F`, and
+when the Galois group is commutative all those primes share an inertia subgroup, so a single prime
+upstairs suffices.
 
-Generation is then Minkowski's theorem. If `H` contains every inertia subgroup, the dictionary
-makes its fixed field `F` unramified over `ℚ` at every finite prime, and Minkowski's bound on the
-discriminant (`NumberField.exists_not_isUnramifiedIn`) leaves `F = ℚ`, that is `H = ⊤`.
+Generation is then Minkowski's theorem. If $`H` contains every inertia subgroup, the dictionary
+makes its fixed field $`F` unramified over $`\mathbb{Q}` at every finite prime, and Minkowski's
+bound on the discriminant ({name}`NumberField.exists_not_isUnramifiedIn`) leaves
+$`F = \mathbb{Q}`, that is $`H = \top`.
 
-This is the missing input flagged as a TODO of `Mathlib/RingTheory/Polynomial/Morse.lean`, whose
-`Polynomial.Splits.surjective_toPermHom_of_iSup_inertia_eq_top` takes generation by inertia
-subgroups as a hypothesis.
+This is the missing input flagged as a TODO of
+{module -checked}`Mathlib.RingTheory.Polynomial.Morse`, whose
+[Polynomial.Splits.surjective\_toPermHom\_of\_iSup\_inertia\_eq\_top][morse-surjective] takes
+generation by inertia subgroups as a hypothesis.
 
-The second half of the file draws the consequence that genus theory needs. If `M` is abelian over
-`ℚ` and unramified at all finite places over the fixed field `F` of a subgroup `H`, then the
-inertia subgroup of a prime of `𝓞 M` meets `Gal(M/F)` trivially, so every element of it is killed
-by the index of `H`. Generation by inertia promotes this to all of `Gal(M/ℚ)`, whose exponent
-therefore divides `H.index = [F : ℚ]`. Taking `F` quadratic is the classical first step towards
-the genus field being multiquadratic; the passage from exponent `2` to a compositum of quadratic
-fields is Kummer theory over `ℚ` and is not formalised here.
+The second half of the file draws the consequence that genus theory needs. If $`M` is abelian over
+$`\mathbb{Q}` and unramified at all finite places over the fixed field $`F` of a subgroup $`H`,
+then the inertia subgroup of a prime of $`\mathcal{O}_M` meets $`\operatorname{Gal}(M/F)`
+trivially, so every element of it is killed by the index of $`H`. Generation by inertia promotes
+this to all of $`\operatorname{Gal}(M/\mathbb{Q})`, whose exponent therefore divides
+$`[\operatorname{Gal}(M/\mathbb{Q}) : H] = [F : \mathbb{Q}]`. Taking $`F` quadratic is the
+classical first step towards the genus field being multiquadratic; the passage from exponent $`2`
+to a compositum of quadratic fields is Kummer theory over $`\mathbb{Q}` and is not formalised here.
 
 ## Main results
 
-* `NumberField.ramificationIdx_under_eq_one_iff_inertia_le`: unramifiedness of the intermediate
-  prime below `P` is containment of the inertia subgroup of `P`.
-* `NumberField.notMem_ramifiedPrimes_iff_forall_inertia_le`: the same dictionary for a rational
-  prime, quantified over the primes of `𝓞 K` above it.
-* `NumberField.notMem_ramifiedPrimes_iff_inertia_le`: for a commutative Galois group, one prime
-  upstairs suffices.
-* `NumberField.eq_top_of_forall_inertia_le`: a subgroup of `G` containing every inertia subgroup
-  is `⊤`.
-* `NumberField.iSup_inertia_eq_top`: the packaged generation statement.
-* `NumberField.disjoint_inertia_of_ramificationIdx_eq_one`: if `P` is unramified over the fixed
-  field of `H`, then the inertia subgroup at `P` meets `H` trivially.
-* `NumberField.pow_index_eq_one_of_isUnramifiedIn`: if `G` is abelian and `K` is unramified over
-  the fixed field `F` of `H` at every prime of `𝓞 F`, then the exponent of `G` divides `H.index`,
-  which is `Module.finrank ℚ F` by `IsGaloisGroup.index_eq_finrank` (in
-  `TauCeti/FieldTheory/Galois/IsGaloisGroup.lean`).
-* `NumberField.aut_exponent_dvd_finrank_of_isUnramifiedIn`: the resulting degree bound for the
-  automorphism group of an abelian number-field extension and an arbitrary intermediate field.
-* `NumberField.ramifiedPrimes_iSup`: a compositum of intermediate fields of a number field
-  ramifies exactly at the primes ramifying in one of them.
-* `TauCeti.NumberField.exists_mem_inertia_apply_eq_neg`: if a prime `p` ramifies in the quadratic
-  field generated by a square root `x` of a rational number, then every prime above `p` has an
-  inertia element negating `x`.
+* {forward}`NumberField.ramificationIdx_under_eq_one_iff_inertia_le`: unramifiedness of the
+  intermediate prime below $`P` is containment of the inertia subgroup of $`P`.
+* {forward}`NumberField.notMem_ramifiedPrimes_iff_forall_inertia_le`: the same dictionary for a
+  rational prime, quantified over the primes of $`\mathcal{O}_K` above it.
+* {forward}`NumberField.notMem_ramifiedPrimes_iff_inertia_le`: for a commutative Galois group, one
+  prime upstairs suffices.
+* {forward}`NumberField.eq_top_of_forall_inertia_le`: a subgroup of $`G` containing every inertia
+  subgroup is $`\top`.
+* {forward}`NumberField.iSup_inertia_eq_top`: the packaged generation statement.
+* {forward}`NumberField.disjoint_inertia_of_ramificationIdx_eq_one`: if $`P` is unramified over
+  the fixed field of $`H`, then the inertia subgroup at $`P` meets $`H` trivially.
+* {forward}`NumberField.pow_index_eq_one_of_isUnramifiedIn`: if $`G` is abelian and $`K` is
+  unramified over the fixed field $`F` of $`H` at every prime of $`\mathcal{O}_F`, then the
+  exponent of $`G` divides the index $`[G : H]`, which is the degree $`[F : \mathbb{Q}]`
+  ({name}`Module.finrank`) by {name}`IsGaloisGroup.index_eq_finrank` (in
+  {module}`TauCeti.FieldTheory.Galois.IsGaloisGroup`).
+* {forward}`NumberField.aut_exponent_dvd_finrank_of_isUnramifiedIn`: the resulting degree bound
+  for the automorphism group of an abelian number-field extension and an arbitrary intermediate
+  field.
+* {forward}`NumberField.ramifiedPrimes_iSup`: a compositum of intermediate fields of a number
+  field ramifies exactly at the primes ramifying in one of them.
+* {forward}`TauCeti.NumberField.exists_mem_inertia_apply_eq_neg`: if a prime $`p` ramifies in the
+  quadratic field generated by a square root $`x` of a rational number, then every prime above
+  $`p` has an inertia element negating $`x`.
 
 ## References
 
-Generation of a Galois group by inertia subgroups is Section 4.4 of [J. P. Serre, *Topics in
-Galois Theory*][serre-galois]; the genus-theoretic consequence is the standard proof that the
-genus field is multiquadratic, as in D. A. Cox, *Primes of the Form x² + ny²*, §6.A, and
-F. Lemmermeyer, *Reciprocity Laws: from Euler to Eisenstein*, §2.2.
+Generation of a Galois group by inertia subgroups is Section 4.4 of J. P. Serre, _Topics in
+Galois Theory_; the genus-theoretic consequence is the standard proof that the
+genus field is multiquadratic, as in D. A. Cox, _Primes of the Form x² + ny²_, §6.A, and
+F. Lemmermeyer, _Reciprocity Laws: from Euler to Eisenstein_, §2.2.
+
+[morse-surjective]: https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Polynomial/Morse.html#Polynomial.Splits.surjective_toPermHom_of_iSup_inertia_eq_top
 -/
 
 public section
@@ -91,9 +104,9 @@ open scoped NumberField
 
 namespace NumberField
 
-/-- **A number field unramified at every finite prime is `ℚ`.** If every nonzero prime of `𝓞 F`
-is unramified over `ℤ`, then `Module.finrank ℚ F = 1`. This is Minkowski's bound on the
-discriminant, in the form `NumberField.exists_not_isUnramifiedIn`. -/
+/-- *A number field unramified at every finite prime is $`\mathbb{Q}`.* If every nonzero prime of
+{lean}`𝓞 F` is unramified over $`\mathbb{Z}`, then {lean}`Module.finrank ℚ F = 1`. This is
+Minkowski's bound on the discriminant, in the form {name}`NumberField.exists_not_isUnramifiedIn`. -/
 theorem finrank_eq_one_of_forall_ramificationIdx_eq_one {F : Type*} [Field F] [NumberField F]
     (h : ∀ q : Ideal (𝓞 F), q.IsPrime → q ≠ ⊥ → q.ramificationIdx ℤ = 1) :
     Module.finrank ℚ F = 1 := by
@@ -111,18 +124,20 @@ variable {K : Type*} [Field K] [NumberField K] {G : Type*} [Group G]
   {F : Type*} [Field F] [NumberField F] [Algebra F K]
 
 omit [NumberField F] in
-/-- **Unramifiedness in an intermediate field is containment of inertia.** Let `H` be a subgroup
-of `G` with fixed field `F`, and let `P` be a prime of `𝓞 K`. The prime of `𝓞 F` below `P` is
-unramified over `ℤ` exactly when the inertia subgroup of `P` is contained in `H`.
+/-- *Unramifiedness in an intermediate field is containment of inertia.* Let {lean}`H` be a subgroup
+of {lean}`G` with fixed field {lean}`F`, and let {lean}`P` be a prime of {lean}`𝓞 K`. The prime of
+{lean}`𝓞 F` below {lean}`P` is unramified over $`\mathbb{Z}` exactly when the inertia subgroup of
+{lean}`P` is contained in {lean}`H`.
 
 Both directions come from one computation: multiplicativity of ramification in the tower
-`ℤ ⊆ 𝓞 F ⊆ 𝓞 K` writes `e(P / ℤ)` as `e(𝔮 / ℤ) * e(P / 𝓞 F)`, while
-`Ideal.card_inertia_eq_ramificationIdx` reads the two absolute indices as the cardinalities of
-`P.inertia G` and of `P.inertia H = P.inertia G ⊓ H`. So `e(𝔮 / ℤ) = 1` says exactly that the
-intersection is everything.
+$`\mathbb{Z} \subseteq \mathcal{O} F \subseteq \mathcal{O} K` writes $`e(P / \mathbb{Z})` as
+$`e(\mathfrak{q} / \mathbb{Z}) \cdot e(P / \mathcal{O}(F))`, while
+{name}`Ideal.card_inertia_eq_ramificationIdx` reads the two absolute indices as the cardinalities of
+{lean}`P.inertia G` and of {lean}`P.inertia H`, which is {lean}`P.inertia G ⊓ H`. So
+$`e(\mathfrak{q} / \mathbb{Z}) = 1` says exactly that the intersection is everything.
 
-`NumberField.disjoint_inertia_of_ramificationIdx_eq_one` is the complementary statement, about
-`P` being unramified over `𝓞 F` rather than `𝔮` over `ℤ`. -/
+{forward}`NumberField.disjoint_inertia_of_ramificationIdx_eq_one` is the complementary statement,
+about {lean}`P` being unramified over {lean}`𝓞 F` rather than $`\mathfrak{q}` over $`\mathbb{Z}`. -/
 theorem ramificationIdx_under_eq_one_iff_inertia_le (H : Subgroup G) [IsGaloisGroup H F K]
     (P : Ideal (𝓞 K)) (hP : P.IsPrime) :
     (P.under (𝓞 F)).ramificationIdx ℤ = 1 ↔ P.inertia G ≤ H := by
@@ -154,12 +169,14 @@ theorem ramificationIdx_under_eq_one_iff_inertia_le (H : Subgroup G) [IsGaloisGr
     exact Nat.eq_of_mul_eq_mul_right (Nat.card_pos (α := P.inertia G))
       (by rw [one_mul]; exact htower.symm)
 
-/-- **Ramification of a rational prime in an intermediate field, read off the inertia subgroups.**
-Let `H` be a subgroup of `G` with fixed field `F`. A rational prime `p` is unramified in `F`
-exactly when the inertia subgroup of every prime of `𝓞 K` above `p` is contained in `H`.
+/-- *Ramification of a rational prime in an intermediate field, read off the inertia subgroups.* Let
+{lean}`H` be a subgroup of {lean}`G` with fixed field {lean}`F`. A rational prime {lean}`p` is
+unramified in {lean}`F` exactly when the inertia subgroup of every prime of {lean}`𝓞 K` above
+{lean}`p` is contained in {lean}`H`.
 
-Every prime of `𝓞 F` above `p` is the prime below some prime of `𝓞 K` above `p`, so this is
-`NumberField.ramificationIdx_under_eq_one_iff_inertia_le` quantified over the primes upstairs. -/
+Every prime of {lean}`𝓞 F` above {lean}`p` is the prime below some prime of {lean}`𝓞 K` above
+{lean}`p`, so this is {name}`NumberField.ramificationIdx_under_eq_one_iff_inertia_le` quantified
+over the primes upstairs. -/
 theorem notMem_ramifiedPrimes_iff_forall_inertia_le (H : Subgroup G) [IsGaloisGroup H F K]
     {p : ℕ} (hp : p.Prime) :
     p ∉ ramifiedPrimes F ↔ ∀ P : Ideal (𝓞 K), P.IsPrime →
@@ -185,14 +202,14 @@ theorem notMem_ramifiedPrimes_iff_forall_inertia_le (H : Subgroup G) [IsGaloisGr
       (hle P' hP'p hP'p2)
     rwa [← Ideal.over_def (A := 𝓞 F) P' r] at this
 
-/-- **Ramification of a rational prime in an intermediate field, tested at one prime upstairs.**
-Let `H` be a subgroup of the abelian Galois group `G` with fixed field `F`, and let `P` be a prime
-of `𝓞 K` above the rational prime `p`. Then `p` is unramified in `F` exactly when the inertia
-subgroup of `P` is contained in `H`.
+/-- *Ramification of a rational prime in an intermediate field, tested at one prime upstairs.* Let
+{lean}`H` be a subgroup of the abelian Galois group {lean}`G` with fixed field {lean}`F`, and let
+{lean}`P` be a prime of {lean}`𝓞 K` above the rational prime {lean}`p`. Then {lean}`p` is unramified
+in {lean}`F` exactly when the inertia subgroup of {lean}`P` is contained in {lean}`H`.
 
-Only one prime `P` above `p` has to be inspected: a commutative Galois group acts transitively on
-the primes above `p` and translation conjugates inertia subgroups, so they all share one inertia
-subgroup (`Ideal.inertia_eq_of_liesOver`). -/
+Only one prime {lean}`P` above {lean}`p` has to be inspected: a commutative Galois group acts
+transitively on the primes above {lean}`p` and translation conjugates inertia subgroups, so they all
+share one inertia subgroup ({name}`Ideal.inertia_eq_of_liesOver`). -/
 theorem notMem_ramifiedPrimes_iff_inertia_le [IsMulCommutative G] (H : Subgroup G)
     [IsGaloisGroup H F K] {p : ℕ} (hp : p.Prime) (P : Ideal (𝓞 K)) (hP : P.IsPrime)
     (hPp : P.LiesOver (Ideal.span {(p : ℤ)})) :
@@ -214,14 +231,15 @@ variable {K : Type*} [Field K] [NumberField K] (G : Type*) [Group G]
   [MulSemiringAction G K] [IsGaloisGroup G ℚ K]
 
 variable {G} in
-/-- **A subgroup containing every inertia subgroup is everything.** Let `K` be a number field
-Galois over `ℚ` with Galois group `G`. If a subgroup `H` of `G` contains the inertia subgroup of
-every maximal ideal of `𝓞 K`, then `H = ⊤`.
+/-- *A subgroup containing every inertia subgroup is everything.* Let {lean}`K` be a number field
+Galois over $`\mathbb{Q}` with Galois group {lean}`G`. If a subgroup {lean}`H` of {lean}`G` contains
+the inertia subgroup of every maximal ideal of {lean}`𝓞 K`, then $`H = \top`.
 
-The fixed field `F` of `H` inherits no ramification: for a prime `P` of `𝓞 K` the inertia
-subgroups of `P` in `H` and in `G` coincide, so the ramification indices `e(P / ℤ)` and
-`e(P / 𝓞 F)` agree and the intermediate index `e(𝔮 / ℤ)` is `1`. By Minkowski's theorem a number
-field unramified over `ℚ` is `ℚ`, so `F = ℚ`. -/
+The fixed field $`F` of {lean}`H` inherits no ramification: for a prime $`P` of {lean}`𝓞 K` the
+inertia subgroups of $`P` in {lean}`H` and in {lean}`G` coincide, so the ramification indices
+$`e(P / \mathbb{Z})` and $`e(P / \mathcal{O} F)` agree and the intermediate index
+$`e(\mathfrak{q} / \mathbb{Z})` is $`1`. By Minkowski's theorem a number field unramified over
+$`\mathbb{Q}` is $`\mathbb{Q}`, so $`F = \mathbb{Q}`. -/
 theorem eq_top_of_forall_inertia_le {H : Subgroup G}
     (h : ∀ P : Ideal (𝓞 K), P.IsMaximal → P.inertia G ≤ H) : H = ⊤ := by
   classical
@@ -242,9 +260,9 @@ theorem eq_top_of_forall_inertia_le {H : Subgroup G}
   exact Subgroup.index_eq_one.mp ((IsGaloisGroup.index_eq_finrank H ℚ F K).trans
     (finrank_eq_one_of_forall_ramificationIdx_eq_one hq))
 
-/-- **The inertia subgroups generate the Galois group.** For a number field `K` Galois over `ℚ`
-with Galois group `G`, the supremum of the inertia subgroups of the maximal ideals of `𝓞 K`
-is `⊤`. -/
+/-- *The inertia subgroups generate the Galois group.* For a number field {lean}`K` Galois over
+$`\mathbb{Q}` with Galois group {lean}`G`, the supremum of the inertia subgroups of the maximal
+ideals of {lean}`𝓞 K` is {lean}`(⊤ : Subgroup G)`. -/
 @[simp] theorem iSup_inertia_eq_top : ⨆ P : MaximalSpectrum (𝓞 K), P.asIdeal.inertia G = ⊤ :=
   eq_top_of_forall_inertia_le fun P hP =>
     le_iSup (fun Q : MaximalSpectrum (𝓞 K) => Q.asIdeal.inertia G) ⟨P, hP⟩
@@ -258,10 +276,11 @@ variable {K : Type*} [Field K] [NumberField K] {G : Type*} [Group G]
   {F : Type*} [Field F] [Algebra F K]
 
 omit [IsGaloisGroup G ℚ K] in
-/-- **The inertia subgroup at an unramified prime meets `H` trivially.** Let `H` be a subgroup of
-`G` whose fixed field is `F`. If `P` is unramified over `𝓞 F`, then the inertia subgroup of `P`
-is disjoint from `H`, since its intersection with `H` is the inertia subgroup of `P` over `𝓞 F`,
-of order `e(P / 𝓞 F) = 1`. -/
+/-- *The inertia subgroup at an unramified prime meets {lean}`H` trivially.* Let {lean}`H` be a
+subgroup of {lean}`G` whose fixed field is {lean}`F`. If {lean}`P` is unramified over {lean}`𝓞 F`,
+then the inertia subgroup of {lean}`P` is disjoint from {lean}`H`, since its intersection with
+{lean}`H` is the inertia subgroup of {lean}`P` over {lean}`𝓞 F`, of order
+$`e(P / \mathcal{O} F) = 1`. -/
 theorem disjoint_inertia_of_ramificationIdx_eq_one (H : Subgroup G) [IsGaloisGroup H F K]
     (P : Ideal (𝓞 K)) (hP : P.IsPrime) (hunr : P.ramificationIdx (𝓞 F) = 1) :
     Disjoint (P.inertia G) H := by
@@ -275,11 +294,12 @@ theorem disjoint_inertia_of_ramificationIdx_eq_one (H : Subgroup G) [IsGaloisGro
   exact hunr
 
 omit [IsGaloisGroup G ℚ K] in
-/-- **The index of `H` kills inertia at a prime unramified over the fixed field.** If `H` is a
-normal subgroup of `G` with fixed field `F` and `P` is unramified over `𝓞 F`, then every element
-of the inertia subgroup at `P` is killed by `H.index`: its `H.index`-th power lies in `H`, and it
-lies in the inertia subgroup, which meets `H` trivially. If the index is infinite,
-`H.index = 0` and the equality is immediate; no finiteness assumption on `G` is needed. -/
+/-- *The index of {lean}`H` kills inertia at a prime unramified over the fixed field.* If {lean}`H`
+is a normal subgroup of {lean}`G` with fixed field {lean}`F` and {lean}`P` is unramified over
+{lean}`𝓞 F`, then every element of the inertia subgroup at {lean}`P` is killed by {lean}`H.index`:
+its {lean}`H.index`-th power lies in {lean}`H`, and it lies in the inertia subgroup, which meets
+{lean}`H` trivially. If the index is infinite, {lean}`H.index = 0` and the equality is immediate; no
+finiteness assumption on {lean}`G` is needed. -/
 theorem pow_index_eq_one_of_ramificationIdx_eq_one {H : Subgroup G} [H.Normal]
     [IsGaloisGroup H F K] {P : Ideal (𝓞 K)} (hP : P.IsPrime)
     (hunr : P.ramificationIdx (𝓞 F) = 1) {g : G} (hg : g ∈ P.inertia G) : g ^ H.index = 1 := by
@@ -296,19 +316,20 @@ theorem pow_index_eq_one_of_ramificationIdx_eq_one {H : Subgroup G} [H.Normal]
     (pow_mem hg _) (H.pow_index_mem g)
 
 open scoped IsMulCommutative in
-/-- **An abelian extension of `ℚ` unramified over a subfield has exponent dividing its degree.**
-Let `K` be a number field, Galois over `ℚ` with abelian Galois group `G`, and let `H` be a
-subgroup whose fixed field `F` has every prime unramified in `𝓞 K`. Then `g ^ H.index = 1` for
-every `g : G`, and `H.index` is `Module.finrank ℚ F` by `IsGaloisGroup.index_eq_finrank`.
+/-- *An abelian extension of $`\mathbb{Q}` unramified over a subfield has exponent dividing its
+degree.* Let {lean}`K` be a number field, Galois over $`\mathbb{Q}` with abelian Galois group
+{lean}`G`, and let {lean}`H` be a subgroup whose fixed field {lean}`F` has every prime unramified in
+{lean}`𝓞 K`. Then {lean}`g ^ H.index = 1` for every $`g : G`, and {lean}`H.index` is
+$`[F : \mathbb{Q}]` by {name}`IsGaloisGroup.index_eq_finrank`.
 
-Indeed each inertia subgroup is killed by `H.index`
-(`NumberField.pow_index_eq_one_of_ramificationIdx_eq_one`), and in an abelian group the elements
-killed by a fixed exponent form a subgroup; since the inertia subgroups generate `G`
-(`NumberField.eq_top_of_forall_inertia_le`), that subgroup is all of `G`.
+Indeed each inertia subgroup is killed by {lean}`H.index`
+({name}`NumberField.pow_index_eq_one_of_ramificationIdx_eq_one`), and in an abelian group the
+elements killed by a fixed exponent form a subgroup; since the inertia subgroups generate {lean}`G`
+({name}`NumberField.eq_top_of_forall_inertia_le`), that subgroup is all of {lean}`G`.
 
-For `F` quadratic this says that an abelian extension of `ℚ` unramified over a quadratic subfield
-has exponent dividing `2`; by Kummer theory over `ℚ` — not formalised here — such an extension is
-a compositum of quadratic fields. -/
+For {lean}`F` quadratic this says that an abelian extension of $`\mathbb{Q}` unramified over a
+quadratic subfield has exponent dividing $`2`; by Kummer theory over $`\mathbb{Q}` — not formalised
+here — such an extension is a compositum of quadratic fields. -/
 theorem pow_index_eq_one_of_isUnramifiedIn [IsMulCommutative G] (H : Subgroup G)
     [IsGaloisGroup H F K]
     (hunr : ∀ q : Ideal (𝓞 F), q.IsPrime → Algebra.IsUnramifiedIn (𝓞 K) q) (g : G) :
@@ -334,9 +355,10 @@ open scoped IsMulCommutative NumberField
 
 variable {M : Type*} [Field M] [NumberField M] [IsAbelianGalois ℚ M]
 
-/-- **An abelian extension unramified over a subfield has exponent dividing its degree.**
-Let `M / ℚ` be an abelian number-field extension and let `F ⊆ M`. If every finite prime of `F`
-is unramified in `M`, then `Monoid.exponent Gal(M/ℚ) ∣ [F : ℚ]`. -/
+/-- *An abelian extension unramified over a subfield has exponent dividing its degree.* Let
+$`M / \mathbb{Q}` be an abelian number-field extension and let $`F \subseteq M`. If every finite
+prime of {lean}`F` is unramified in {lean}`M`, then
+$`\operatorname{exponent}(\operatorname{Gal}(M/\mathbb{Q})) \mid [F : \mathbb{Q}]`. -/
 theorem aut_exponent_dvd_finrank_of_isUnramifiedIn (F : IntermediateField ℚ M)
     (hunr : ∀ q : Ideal (𝓞 F), q.IsPrime → q ≠ ⊥ → Algebra.IsUnramifiedIn (𝓞 M) q) :
     Monoid.exponent (M ≃ₐ[ℚ] M) ∣ Module.finrank ℚ F := by
@@ -374,9 +396,9 @@ private theorem ramifiedPrimes_iSup_of_isGalois
     exact ⟨fun h i P hP hPp => h P hP hPp i, fun h P hP hPp i => h i P hP hPp⟩
   · simp [mem_ramifiedPrimes_iff, hp]
 
-/-- **The ramified primes of a compositum.** Let `K` be a number field and let `E i` be
-intermediate fields of `K`. A rational prime ramifies in the compositum `⨆ i, E i` exactly when
-it ramifies in one of the `E i`. -/
+/-- *The ramified primes of a compositum.* Let {lean}`K` be a number field and let $`E(i)` be
+intermediate fields of {lean}`K`. A rational prime ramifies in the compositum {lean}`⨆ i, E i`
+exactly when it ramifies in one of the $`E(i)`. -/
 @[simp] theorem ramifiedPrimes_iSup {K : Type*} [Field K] [NumberField K]
     {ι : Sort*} (E : ι → IntermediateField ℚ K) :
     ramifiedPrimes (⨆ i, E i : IntermediateField ℚ K) = ⋃ i, ramifiedPrimes (E i) := by
@@ -407,10 +429,10 @@ namespace TauCeti.NumberField
 
 open _root_.NumberField
 
-/-- **Inertia negates a square root generating a ramified quadratic field.** Let `K / ℚ` be
-Galois, let `x ∈ K` square to a rational number, and let `p` be a prime ramifying in `ℚ(x)`. Then
-the inertia group of every prime `Q` of `𝓞 K` above `p` contains an automorphism `τ` with
-`τ x = -x`. -/
+/-- *Inertia negates a square root generating a ramified quadratic field.* Let $`K / \mathbb{Q}` be
+Galois, let $`x \in K` square to a rational number, and let {lean}`p` be a prime ramifying in
+$`\mathbb{Q}(x)`. Then the inertia group of every prime {lean}`Q` of {lean}`𝓞 K` above {lean}`p`
+contains an automorphism $`\tau` with $`\tau x = -x`. -/
 theorem exists_mem_inertia_apply_eq_neg {K : Type*} [Field K] [NumberField K] [IsGalois ℚ K]
     {x : K} {c : ℚ} (hx : x ^ 2 = algebraMap ℚ K c) {p : ℕ}
     (hp : p ∈ ramifiedPrimes (IntermediateField.adjoin ℚ {x} : IntermediateField ℚ K))

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.InfinityType.Basic
 
+set_option doc.verso true
+
 /-!
 # Infinity types on the identity component
 
@@ -18,7 +20,7 @@ archimedean criterion used for algebraic Hecke characters.
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter VII, §3.
+* A. Weil, _Basic Number Theory_, Chapter VII, §3.
 -/
 
 public section
@@ -81,7 +83,7 @@ theorem agreesOnIdentityComponent_iff_exists_finiteOrderInfinityType
       simp
 
 /-- Algebraicity of archimedean parameters on the identity component: their restrictions
-agree with the parameters of integer exponents at the embeddings into `ℂ`. -/
+agree with the parameters of integer exponents at the embeddings into $`\mathbb{C}`. -/
 def IsAlgebraicOnIdentityComponent (t : ContinuousInfinityType K) : Prop :=
   ∃ n : AlgebraicInfinityType K, t.AgreesOnIdentityComponent
     (AlgebraicInfinityType.toContinuous n)
@@ -125,9 +127,9 @@ namespace AlgebraicInfinityType
 
 variable {K : Type*} [Field K]
 
-/-- **Algebraic infinity types are determined on the identity component.** The real parity of
-`toContinuous n` is the reduction of its real exponent, so the sign twists that agreement on the
-identity component allows are invisible between two algebraic infinity types. -/
+/-- *Algebraic infinity types are determined on the identity component.* The real parity of
+{lean}`toContinuous n` is the reduction of its real exponent, so the sign twists that agreement on
+the identity component allows are invisible between two algebraic infinity types. -/
 @[simp]
 theorem agreesOnIdentityComponent_toContinuous_iff {n m : AlgebraicInfinityType K} :
     (toContinuous n).AgreesOnIdentityComponent (toContinuous m) ↔ n = m := by

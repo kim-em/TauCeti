@@ -16,16 +16,17 @@ set_option doc.verso true
 /-!
 # Critical infinity types trivial on a group of units
 
-A weight can be used on unit orbits precisely when its embedding monomial is trivial on
-the acting group $`\Gamma`. We define the additive group `admissibleTypes Γ` (HCI), its subset
-`criticalTypes Γ` (Crit), and the fibre `criticalTypesFor Γ Φ` (CI) with negative support
-the specified CM type $`\Phi`. The indices belong to the weight itself, so restriction to a
-smaller group of units leaves them unchanged.
+A weight can be used on unit orbits precisely when its embedding monomial is trivial on the acting
+group $`\Gamma`. We define the additive group $`\operatorname{admissibleTypes}(\Gamma)` (HCI), its
+subset $`\operatorname{criticalTypes}(\Gamma)` (Crit), and the fibre
+$`\operatorname{criticalTypesFor}(\Gamma, \Phi)` (CI) with negative support the specified CM type
+$`\Phi`. The indices belong to the weight itself, so restriction to a smaller group of units leaves
+them unchanged.
 
-For finite-index $`\Gamma`, Weil's classification forces both the weight and its negative support
-to descend to the largest totally real or CM subfield. Conversely every CM type induced
-from there occurs, even for the full unit group. In particular `criticalTypes Γ` is nonempty
-exactly when the field contains a CM subfield. This applies also to totally imaginary
+For finite-index $`\Gamma`, Weil's classification forces both the weight and its negative support to
+descend to the largest totally real or CM subfield. Conversely every CM type induced from there
+occurs, even for the full unit group. In particular $`\operatorname{criticalTypes}(\Gamma)` is
+nonempty exactly when the field contains a CM subfield. This applies also to totally imaginary
 fields which are not themselves CM.
 
 ## References

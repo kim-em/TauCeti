@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Greatest common divisors and least common multiples of moduli
@@ -17,29 +20,39 @@ the sum and intersection of ideals, respectively; on infinite parts they are int
 union.
 
 The least common multiple combines congruence conditions: an element of the field is congruent to
-one modulo `lcm 𝔪 𝔫` exactly when it is congruent to one modulo both `𝔪` and `𝔫`.  This is the
-form used when several ray conditions are replaced by one modulus.  The support and exponent
-formulas record that finite prime exponents combine by `min` for `gcd` and by `max` for `lcm`.
+one modulo $`\operatorname{lcm}(\mathfrak{m}, \mathfrak{n})` exactly when it is congruent to one
+modulo both $`\mathfrak{m}` and $`\mathfrak{n}`. This is the form used when several ray conditions
+are replaced by one modulus. The support and exponent formulas record that finite prime exponents
+combine by {name}`min` for {name}`gcd` and by {name}`max` for {name}`lcm`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.Modulus.gcd`: the greatest common divisor of two moduli.
-* `TauCeti.GlobalNumberFields.Modulus.lcm`: the least common multiple of two moduli.
+* {forward}`TauCeti.GlobalNumberFields.Modulus.gcd`: the greatest common divisor of two moduli.
+* {forward}`TauCeti.GlobalNumberFields.Modulus.lcm`: the least common multiple of two moduli.
 
 ## Main results
 
-* `Modulus.gcd_dvd_left`, `Modulus.gcd_dvd_right`, and `Modulus.dvd_gcd`: the universal property
-  of `gcd`.
-* `Modulus.dvd_lcm_left`, `Modulus.dvd_lcm_right`, and `Modulus.lcm_dvd`: the universal property
-  of `lcm`.
-* `Modulus.support_gcd`, `Modulus.support_lcm`, `Modulus.exponent_gcd`, and
-  `Modulus.exponent_lcm`: the primewise formulas.
-* `isCongrOne_lcm_iff` and `congruenceSubgroup_lcm`: an `lcm` imposes both congruence conditions.
+* {forward (full := TauCeti.GlobalNumberFields.Modulus.gcd_dvd_left)}`Modulus.gcd_dvd_left`,
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.gcd_dvd_right)}`Modulus.gcd_dvd_right`, and
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.dvd_gcd)}`Modulus.dvd_gcd`: the universal
+  property of {name}`gcd`.
+* {forward (full := TauCeti.GlobalNumberFields.Modulus.dvd_lcm_left)}`Modulus.dvd_lcm_left`,
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.dvd_lcm_right)}`Modulus.dvd_lcm_right`, and
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.lcm_dvd)}`Modulus.lcm_dvd`: the universal
+  property of {name}`lcm`.
+* {forward (full := TauCeti.GlobalNumberFields.Modulus.support_gcd)}`Modulus.support_gcd`,
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.support_lcm)}`Modulus.support_lcm`,
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.exponent_gcd)}`Modulus.exponent_gcd`, and
+  {forward (full := TauCeti.GlobalNumberFields.Modulus.exponent_lcm)}`Modulus.exponent_lcm`: the
+  primewise formulas.
+* {forward (full := TauCeti.GlobalNumberFields.Modulus.isCongrOne_lcm_iff)}`isCongrOne_lcm_iff` and
+  {forward (full := TauCeti.GlobalNumberFields.congruenceSubgroup_lcm)}`congruenceSubgroup_lcm`: an
+  {name}`lcm` imposes both congruence conditions.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* S. Lang, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* S. Lang, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section
@@ -59,14 +72,14 @@ namespace Modulus
 
 /-! ### Definitions and universal properties -/
 
-/-- The **greatest common divisor of two moduli**.  Its finite part is the sum of the two finite
+/-- The *greatest common divisor of two moduli*.  Its finite part is the sum of the two finite
 ideals and its infinite part contains the real places common to both moduli. -/
 noncomputable def gcd (m n : Modulus K) : Modulus K where
   finitePart := m.finitePart ⊔ n.finitePart
   finitePart_ne_bot := ne_bot_of_le_ne_bot m.finitePart_ne_bot le_sup_left
   infinitePart := m.infinitePart ∩ n.infinitePart
 
-/-- The **least common multiple of two moduli**.  Its finite part is the intersection of the two
+/-- The *least common multiple of two moduli*.  Its finite part is the intersection of the two
 finite ideals and its infinite part contains every real place occurring in either modulus. -/
 noncomputable def lcm (m n : Modulus K) : Modulus K where
   finitePart := m.finitePart ⊓ n.finitePart

@@ -8,24 +8,26 @@ module
 public import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
 import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 
+set_option doc.verso true
+
 /-!
 # A norm bound for a nonzero congruence
 
-Let `I` be an ideal of the integers of a number field `K`, contracting to `(ℓ)` in `ℤ`.
-If a nonzero algebraic integer `x` lies in `I` and every complex conjugate of `x` has
-absolute value at most `B`, then
+Let $`I` be an ideal of the integers of a number field $`K`, contracting to $`(\mathcal{l})` in
+$`\mathbb{Z}`. If a nonzero algebraic integer $`x` lies in $`I` and every complex conjugate of $`x`
+has absolute value at most $`B`, then
 
-```text
+```
 ℓ ≤ |Norm(K/ℚ)(x)| ≤ B ^ [K : ℚ].
 ```
 
 This is the norm argument that turns a congruence between Hecke eigenvalues and rational
 integers into a bound on the residue characteristic; see Bennett–Siksek, proof of Lemma 2.2.
-The upper estimate reuses `NumberField.abs_norm_le_pow`. For the lower estimate, the
-absolute ideal norm belongs to `I` and divides the integral norm of `x`.
+The upper estimate reuses {name}`NumberField.abs_norm_le_pow`. For the lower estimate, the
+absolute ideal norm belongs to $`I` and divides the integral norm of $`x`.
 
-The result applies to any ideal with the stated contraction, including a prime above `ℓ`.
-It requires neither a Galois hypothesis on `K` nor a separate sign assumption on `B`.
+The result applies to any ideal with the stated contraction, including a prime above $`\mathcal{l}`.
+It requires neither a Galois hypothesis on $`K` nor a separate sign assumption on $`B`.
 
 ## References
 
@@ -39,9 +41,9 @@ open scoped NumberField
 
 namespace Ideal
 
-/-- A nonzero algebraic integer in an ideal above `(ℓ)` has norm at least `ℓ` in absolute
-value. Bounds on all its complex conjugates give the matching degree-power upper bound.
-Primality of the ideal and of `ℓ` is unnecessary: the contraction identity suffices. -/
+/-- A nonzero algebraic integer in an ideal above $`(\mathcal{l})` has norm at least {lean}`ℓ` in
+absolute value. Bounds on all its complex conjugates give the matching degree-power upper bound.
+Primality of the ideal and of {lean}`ℓ` is unnecessary: the contraction identity suffices. -/
 theorem norm_bound {K : Type*} [Field K] [NumberField K] (I : Ideal (𝓞 K)) {ℓ : ℕ}
     (hI : I.comap (algebraMap ℤ (𝓞 K)) = span {(ℓ : ℤ)}) {x : 𝓞 K}
     (hx : x ∈ I) (hx0 : x ≠ 0) {B : ℝ}

@@ -8,18 +8,20 @@ module
 public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 
+set_option doc.verso true
+
 /-!
 # Integral radicals of local units
 
-An `n`-th root of a local unit in a number field can be multiplied by an integer outside
-the chosen prime to obtain an integral radical whose radicand is still a local unit.
-This allows ramification and Frobenius criteria for integral radicals to apply to radicals
-with denominators. The denominator is supplied by
-`HeightOneSpectrum.exists_primeCompl_mul_eq_of_integer`.
+An $`n`-th root of a local unit in a number field can be multiplied by an integer outside the chosen
+prime to obtain an integral radical whose radicand is still a local unit. This allows ramification
+and Frobenius criteria for integral radicals to apply to radicals with denominators. The denominator
+is supplied by
+{name (full := IsDedekindDomain.HeightOneSpectrum.exists_primeCompl_mul_eq_of_integer)}`HeightOneSpectrum.exists_primeCompl_mul_eq_of_integer`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, Lemma 6.3 and Appendix, Proposition A.5.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, Lemma 6.3 and Appendix, Proposition A.5.
 -/
 
 public section

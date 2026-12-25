@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Basic
 public import TauCeti.MeasureTheory.Measure.Haar.DistribChar
 
+set_option doc.verso true
+
 /-!
 # Haar scaling at infinite places
 

@@ -13,24 +13,32 @@ import TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal
 import TauCeti.RingTheory.NormTrace.Pi
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The local factors of the integral `p`-adic algebra
+# The local factors of the integral $`p`-adic algebra
 
-For a number field `K`, `semilocalEquiv` identifies `ℤ_[p] ⊗[ℤ] 𝓞 K` with the product
-of the completed integer rings at primes above `p`, as topological `ℤ_[p]`-algebras.
-At a completely split prime, `semilocalEquivPiPadicInt` identifies each factor with `ℤ_[p]`.
+For a number field $`K`,
+{forward (full := TauCeti.NumberField.PadicIntegralAlgebra.semilocalEquiv)}`semilocalEquiv`
+identifies $`\mathbb{Z}_p \otimes_{\mathbb{Z}} \mathcal{O} K` with the product of the completed
+integer rings at primes above $`p`, as topological $`\mathbb{Z}_p`-algebras. At a completely split
+prime,
+{forward (full := TauCeti.NumberField.PadicIntegralAlgebra.semilocalEquivPiPadicInt)}`semilocalEquivPiPadicInt`
+identifies each factor with $`\mathbb{Z}_p`.
 
-Geometric Hilbert weights are continuous characters of the units of this algebra
-(Birkbeck, Heuer and Williams, *Overconvergent Hilbert modular forms via perfectoid modular
-varieties*, Ann. Inst. Fourier 73 (2023), §6.1). The coordinates of `unitsSemilocalEquiv`
-preserve the topology. A unit in `principalUnits K p r` has local depth at least
-`e(w ∣ p) * r` at each `w`, and these local conditions suffice.
+Geometric Hilbert weights are continuous characters of the units of this algebra (Birkbeck, Heuer
+and Williams, *Overconvergent Hilbert modular forms via perfectoid modular varieties*, Ann. Inst.
+Fourier 73 (2023), §6.1). The coordinates of
+{forward (full := TauCeti.NumberField.PadicIntegralAlgebra.unitsSemilocalEquiv)}`unitsSemilocalEquiv`
+preserve the topology. A unit in $`\operatorname{principalUnits}(K, p, r)` has local depth at least
+$`e(w \mid p) \cdot r` at each $`w`, and these local conditions suffice.
 
 The tensor and unit comparisons adapt the construction of the Tau Ceti contributors in
 [TauCeti #56803](https://github.com/TauCetiProject/TauCeti/pull/56803), using
-`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersSemilocalEquiv` and
-Mathlib's `PadicInt.adicCompletionIntegersEquiv` to change the base.
+{name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersSemilocalEquiv` and
+Mathlib's {name}`PadicInt.adicCompletionIntegersEquiv` to change the base.
 -/
 
 public section
@@ -63,8 +71,8 @@ private theorem semilocalRingEquiv_tmul (a : ℤ_[p]) (x : 𝓞 K) (w : Primes) 
   simp [-tensorProductEquiv_tmul, semilocalRingEquiv,
     HeightOneSpectrum.algebraMap_padicInt_adicCompletionIntegers]
 
-/-- The integral `p`-adic algebra, with its module topology, is the product of the completed
-integer rings above `p`, with their valuation topologies. -/
+/-- The integral {lean}`p`-adic algebra, with its module topology, is the product of the completed
+integer rings above {lean}`p`, with their valuation topologies. -/
 noncomputable def semilocalEquiv :
     PadicIntegralAlgebra K p ≃A[ℤ_[p]] (∀ w : Primes, Integers w) := by
   let e : PadicIntegralAlgebra K p ≃ₐ[ℤ_[p]] (∀ w : Primes, Integers w) :=
@@ -74,7 +82,7 @@ noncomputable def semilocalEquiv :
   exact e.toContinuousAlgEquivOfIsModuleTopology
 
 /-- Each coordinate of a scalar is its image under the local scalar map. Together with
-`semilocalEquiv_algebraMap` this evaluates pure tensors by simplification. -/
+{forward}`semilocalEquiv_algebraMap` this evaluates pure tensors by simplification. -/
 @[simp]
 theorem semilocalEquiv_algebraMap_padicInt (a : ℤ_[p]) (w : Primes) :
     semilocalEquiv K p (algebraMap ℤ_[p] (PadicIntegralAlgebra K p) a) w =
@@ -106,7 +114,7 @@ theorem norm_eq_finprod_norm_semilocalEquiv (x : PadicIntegralAlgebra K p) :
   rw [← Algebra.norm_eq_of_algEquiv (semilocalEquiv K p).toAlgEquiv, TauCeti.Algebra.norm_pi,
     finprod_eq_prod_of_fintype, ContinuousAlgEquiv.coe_toAlgEquiv]
 
-/-- The topological product decomposition on units. Mathlib's `ContinuousMulEquiv.piUnits`
+/-- The topological product decomposition on units. Mathlib's {name}`ContinuousMulEquiv.piUnits`
 identifies the units of the product with the product of the local unit groups. -/
 noncomputable def unitsSemilocalEquiv :
     (PadicIntegralAlgebra K p)ˣ ≃ₜ* (∀ w : Primes, (Integers w)ˣ) :=
@@ -130,15 +138,15 @@ theorem val_unitsSemilocalEquiv_symm_apply (u : ∀ w : Primes, (Integers w)ˣ) 
   funext w
   rw [← val_unitsSemilocalEquiv_apply, ContinuousMulEquiv.apply_symm_apply]
 
-/-- Depth `r` means congruence to one modulo `p ^ r` in every completed integer ring. -/
+/-- Depth {lean}`r` means congruence to one modulo $`p^r` in every completed integer ring. -/
 theorem mem_principalUnits_iff_forall_dvd (r : ℕ) (u : (PadicIntegralAlgebra K p)ˣ) :
     u ∈ principalUnits K p r ↔
       ∀ w : Primes, (p : Integers w) ^ r ∣ (unitsSemilocalEquiv K p u w : Integers w) - 1 := by
   rw [mem_principalUnits_iff, ← map_dvd_iff (semilocalEquiv K p).toAlgEquiv, pi_dvd_iff]
   simp
 
-/-- In powers of the local maximal ideal, global depth `r` corresponds to depth
-`e(w ∣ p) * r` at `w`. -/
+/-- In powers of the local maximal ideal, global depth {lean}`r` corresponds to depth
+$`e(w \mid p) \cdot r` at $`w`. -/
 theorem mem_principalUnits_iff_forall_sub_mem_maximalIdeal_pow (r : ℕ)
     (u : (PadicIntegralAlgebra K p)ˣ) :
     u ∈ principalUnits K p r ↔ ∀ w : Primes,
@@ -150,7 +158,7 @@ theorem mem_principalUnits_iff_forall_sub_mem_maximalIdeal_pow (r : ℕ)
     Ideal.span_singleton_pow, Ideal.mem_span_singleton]
 
 /-- At a completely split prime, each local degree is one and the integral algebra is a
-product of copies of `ℤ_[p]`, indexed by the primes above `p`. -/
+product of copies of $`\mathbb{Z}_p`, indexed by the primes above {lean}`p`. -/
 noncomputable def semilocalEquivPiPadicInt
     (h : ∀ w : Primes, w.val.asIdeal.ramificationIdx ℤ * w.val.asIdeal.inertiaDeg ℤ = 1) :
     PadicIntegralAlgebra K p ≃A[ℤ_[p]] (Primes → ℤ_[p]) := by

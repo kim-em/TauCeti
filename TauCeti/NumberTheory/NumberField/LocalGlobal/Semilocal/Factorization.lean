@@ -9,40 +9,44 @@ public import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Basic
 public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.FieldTheory.PrimitiveElement
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The factor-field construction of the semi-local decomposition
 
-For a finite extension of number fields `L/K`, choose a primitive element `α` and factor its
-minimal polynomial over the completion `K_v`. The irreducible factors are in bijection with the
-places `w` of `L` above `v`; their quotient fields are the completions `L_w`. The Chinese
+For a finite extension of number fields $`L/K`, choose a primitive element $`\alpha` and factor its
+minimal polynomial over the completion $`K_v`. The irreducible factors are in bijection with the
+places $`w` of $`L` above $`v`; their quotient fields are the completions $`L_w`. The Chinese
 remainder assembly of these factor fields agrees with
-`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`.
+{name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`.
 
 This is the factor/CRT realization of Neukirch II, Proposition (8.3). The underlying semi-local
-equivalence is constructed in `TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal` without
-choosing a primitive element.
+equivalence is constructed in {module}`TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal`
+without choosing a primitive element.
 
 ## Main definitions
 
-* `TauCeti.semilocalPowerBasis`: the chosen primitive power basis of `L/K`.
-* `TauCeti.completionPolynomial`: its minimal polynomial, extended to `K_v`.
-* `TauCeti.completionFactors`: the normalized irreducible factors of that polynomial.
-* `TauCeti.completionFactorsEquivPlaces`: the factors correspond to the places above `v`.
-* `TauCeti.factorFieldEquivCompletion`: each factor field is the corresponding completion.
-* `TauCeti.semilocalCrtEquiv`: the Chinese remainder assembly through the factor fields.
+* {forward}`TauCeti.semilocalPowerBasis`: the chosen primitive power basis of $`L/K`.
+* {forward}`TauCeti.completionPolynomial`: its minimal polynomial, extended to $`K_v`.
+* {forward}`TauCeti.completionFactors`: the normalized irreducible factors of that polynomial.
+* {forward}`TauCeti.completionFactorsEquivPlaces`: the factors correspond to the places above $`v`.
+* {forward}`TauCeti.factorFieldEquivCompletion`: each factor field is the corresponding completion.
+* {forward}`TauCeti.semilocalCrtEquiv`: the Chinese remainder assembly through the factor fields.
 
 ## Main results
 
-* `TauCeti.completionPolynomial_eq_prod`: the completed minimal polynomial is the product of the
-  factors attached to the places above `v`.
-* `TauCeti.factorFieldEquivCompletion_algebraMap`: the factor-field equivalence is compatible
-  with the canonical map from `L`.
-* `TauCeti.semilocalEquiv_eq_crt`: the factor/CRT assembly is `adicCompletionSemilocalEquiv`.
+* {forward}`TauCeti.completionPolynomial_eq_prod`: the completed minimal polynomial is the product
+  of the factors attached to the places above $`v`.
+* {forward}`TauCeti.factorFieldEquivCompletion_algebraMap`: the factor-field equivalence is
+  compatible with the canonical map from $`L`.
+* {forward}`TauCeti.semilocalEquiv_eq_crt`: the factor/CRT assembly is
+  {name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv)}`adicCompletionSemilocalEquiv`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Proposition (8.3).
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Proposition (8.3).
 -/
 
 public section
@@ -64,12 +68,12 @@ variable {K : Type*} [Field K] [NumberField K] (L : Type*) [Field L] [NumberFiel
 def semilocalPowerBasis : PowerBasis K L :=
   Field.powerBasisOfFiniteOfSeparable K L
 
-/-- The minimal polynomial of the chosen primitive element of `L/K`, extended to `K_v`. -/
+/-- The minimal polynomial of the chosen primitive element of $`L/K`, extended to $`K_v`. -/
 def completionPolynomial : (v.adicCompletion K)[X] :=
   (minpoly K (semilocalPowerBasis (K := K) L).gen).map
     (algebraMap K (v.adicCompletion K))
 
-/-- The normalized irreducible factors over `K_v` of the chosen primitive element's minimal
+/-- The normalized irreducible factors over $`K_v` of the chosen primitive element's minimal
 polynomial. -/
 abbrev completionFactors :=
   {q : (v.adicCompletion K)[X] //
@@ -94,8 +98,8 @@ private def semilocalPiPowerBasis :
         w.val.adicCompletion L) :=
   (semilocalTensorPowerBasis L v).map (v.adicCompletionSemilocalEquiv K (𝒪 L) L)
 
-/-- The irreducible factor over `K_v` associated with a place `w` above `v`: the minimal
-polynomial of the chosen primitive element in `L_w`. -/
+/-- The irreducible factor over $`K_v` associated with a place {lean}`w` above {lean}`v`: the
+minimal polynomial of the chosen primitive element in $`L_w`. -/
 abbrev completionFactor
     (w : {w : HeightOneSpectrum (𝒪 L) // w.asIdeal.LiesOver v.asIdeal}) :
     (v.adicCompletion K)[X] :=
@@ -203,9 +207,9 @@ private theorem completionPolynomial_monic : (completionPolynomial L v).Monic :=
     (semilocalPowerBasis (K := K) L).gen)).map _
 
 attribute [local instance] Fintype.ofFinite in
-/-- **The factorization of the completed primitive polynomial.** Over `K_v`, the minimal
-polynomial of the chosen primitive element of `L/K` is the product of the completion factors of
-the places of `L` above `v`. -/
+/-- *The factorization of the completed primitive polynomial.* Over $`K_v`, the minimal
+polynomial of the chosen primitive element of $`L/K` is the product of the completion factors of
+the places of {lean}`L` above {lean}`v`. -/
 theorem completionPolynomial_eq_prod :
     completionPolynomial L v =
       ∏ w : {w : HeightOneSpectrum (𝒪 L) // w.asIdeal.LiesOver v.asIdeal},
@@ -250,15 +254,16 @@ private theorem completionFactorOfPlace_bijective :
       (completionFactor_monic L v w) hassoc
     exact ⟨w, Subtype.ext heq.symm⟩
 
-/-- **The factor-place correspondence.** The normalized irreducible factors over `K_v` of the
-chosen primitive element's minimal polynomial are in bijection with the places of `L` above `v`. -/
+/-- *The factor-place correspondence.* The normalized irreducible factors over $`K_v` of the chosen
+primitive element's minimal polynomial are in bijection with the places of {lean}`L` above
+{lean}`v`. -/
 def completionFactorsEquivPlaces :
     completionFactors L v ≃
       {w : HeightOneSpectrum (𝒪 L) // w.asIdeal.LiesOver v.asIdeal} :=
   (Equiv.ofBijective (completionFactorOfPlace L v)
     (completionFactorOfPlace_bijective L v)).symm
 
-/-- The factor corresponding to a place under `completionFactorsEquivPlaces` is its completion
+/-- The factor corresponding to a place under {name}`completionFactorsEquivPlaces` is its completion
 factor. -/
 @[simp]
 theorem completionFactorsEquivPlaces_symm_apply_val
@@ -269,7 +274,7 @@ theorem completionFactorsEquivPlaces_symm_apply_val
     rfl
 
 /-- The completion factor of the place corresponding to a factor under
-`completionFactorsEquivPlaces` is that factor. -/
+{name}`completionFactorsEquivPlaces` is that factor. -/
 @[simp]
 theorem completionFactor_completionFactorsEquivPlaces (q : completionFactors L v) :
     completionFactor L v (completionFactorsEquivPlaces L v q) = q.val := by
@@ -285,22 +290,22 @@ private theorem completionPrimitive_primitive
   rw [← semilocalPiPowerBasis_gen L v w]
   exact completionFactor_primitive L v w
 
-/-- The canonical map from `L` to a factor field, obtained by sending the chosen primitive
-element to the residue class of `X`. -/
+/-- The canonical map from {lean}`L` to a factor field, obtained by sending the chosen primitive
+element to the residue class of {name}`X`. -/
 def factorFieldAlgHom (q : completionFactors L v) : L →ₐ[K] AdjoinRoot q.val := by
   apply (semilocalPowerBasis (K := K) L).lift (AdjoinRoot.root q.val)
   rw [← aeval_map_algebraMap (v.adicCompletion K)]
   exact aeval_eq_zero_of_dvd_aeval_eq_zero q.property.2.2 (AdjoinRoot.eval₂_root q.val)
 
 /-- The canonical map to a factor field sends the chosen primitive element to the residue class
-of `X`. -/
+of {name}`X`. -/
 @[simp]
 theorem factorFieldAlgHom_gen (q : completionFactors L v) :
     factorFieldAlgHom L v q (semilocalPowerBasis (K := K) L).gen = AdjoinRoot.root q.val := by
   simp [factorFieldAlgHom]
 
-/-- **A factor field is the corresponding completion.** For an irreducible factor of the
-completed primitive polynomial, quotienting `K_v[X]` by that factor gives the completion `L_w`
+/-- *A factor field is the corresponding completion.* For an irreducible factor of the
+completed primitive polynomial, quotienting $`K_v[X]` by that factor gives the completion $`L_w`
 at the corresponding place. -/
 def factorFieldEquivCompletion (q : completionFactors L v) :
     AdjoinRoot q.val ≃ₐ[v.adicCompletion K]
@@ -316,7 +321,7 @@ def factorFieldEquivCompletion (q : completionFactors L v) :
       ((IntermediateField.equivOfEq (completionPrimitive_primitive L v w)).trans
         (IntermediateField.topEquiv)))
 
-/-- The factor-field equivalence sends the residue class of `X` to the image of the chosen
+/-- The factor-field equivalence sends the residue class of {name}`X` to the image of the chosen
 primitive generator in the corresponding completion. -/
 @[simp]
 theorem factorFieldEquivCompletion_root (q : completionFactors L v) :
@@ -328,7 +333,7 @@ theorem factorFieldEquivCompletion_root (q : completionFactors L v) :
     IntermediateField.adjoinRootEquivAdjoin_apply_root]
   rfl
 
-/-- The factor-field/completion equivalence commutes with the canonical maps from `L`. -/
+/-- The factor-field/completion equivalence commutes with the canonical maps from {lean}`L`. -/
 @[simp]
 theorem factorFieldEquivCompletion_algebraMap (q : completionFactors L v) (x : L) :
     factorFieldEquivCompletion L v q (factorFieldAlgHom L v q x) =
@@ -395,7 +400,7 @@ private theorem factorFieldsEquivCompletions_semilocalCrtHom
         factorFieldEquivCompletion_algebraMap]
   | add x y hx hy => simp [map_add, hx, hy]
 
-/-- **The Chinese remainder assembly.** The scalar extension `K_v ⊗[K] L` is the product of
+/-- *The Chinese remainder assembly.* The scalar extension $`K_v \otimes_{K} L` is the product of
 the quotient fields of the irreducible factors of the completed primitive polynomial: the
 semi-local decomposition, read through the factor fields. -/
 def semilocalCrtEquiv :
@@ -403,7 +408,7 @@ def semilocalCrtEquiv :
       ((q : completionFactors L v) → AdjoinRoot q.val) :=
   (v.adicCompletionSemilocalEquiv K (𝒪 L) L).trans (factorFieldsEquivCompletions L v).symm
 
-/-- The underlying map of the Chinese remainder equivalence is `semilocalCrtHom`. -/
+/-- The underlying map of the Chinese remainder equivalence is {name}`semilocalCrtHom`. -/
 @[simp]
 theorem coe_semilocalCrtEquiv : ⇑(semilocalCrtEquiv L v) = semilocalCrtHom L v := by
   funext z
@@ -419,9 +424,9 @@ theorem semilocalCrtEquiv_tmul (a : v.adicCompletion K) (x : L)
   rw [coe_semilocalCrtEquiv]
   simp [semilocalCrtHom, semilocalFactorHom]
 
-/-- **The CRT assembly is the semi-local decomposition.** After identifying every factor field
-with its corresponding completion and reindexing factors by places, `semilocalCrtEquiv` agrees
-with `adicCompletionSemilocalEquiv`. -/
+/-- *The CRT assembly is the semi-local decomposition.* After identifying every factor field
+with its corresponding completion and reindexing factors by places, {name}`semilocalCrtEquiv` agrees
+with {name}`adicCompletionSemilocalEquiv`. -/
 theorem semilocalEquiv_eq_crt :
     v.adicCompletionSemilocalEquiv K (𝒪 L) L =
       (semilocalCrtEquiv L v).trans (factorFieldsEquivCompletions L v) :=

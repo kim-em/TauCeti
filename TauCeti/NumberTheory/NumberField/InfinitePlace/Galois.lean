@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 
+set_option doc.verso true
+
 /-!
 # Galois parametrization of infinite places
 
@@ -18,7 +20,9 @@ When the base has only one infinite place, this parametrizes all the infinite pl
 allows the group law to be transported from the Galois group.
 
 The parametrization with a complex embedding as basepoint is used in lsernau/grh-lean,
-`New/Reduction/Data/FieldsAndPlaces.lean` (`New.Parameters.galOfPlace`, at revision `72fead1`).
+[New/Reduction/Data/FieldsAndPlaces.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean) (the source's definition
+[New.Parameters.galOfPlace](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L278), at
+revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
@@ -29,8 +33,8 @@ namespace NumberField.InfinitePlace
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [IsGalois K L]
 
-/-- The places with the same restriction as an unramified infinite place `w` are parametrized
-by the Galois group via the inverse action on `w`. -/
+/-- The places with the same restriction as an unramified infinite place {lean}`w` are parametrized
+by the Galois group via the inverse action on {lean}`w`. -/
 noncomputable def galEquivPlacesOver (w : InfinitePlace L) (hw : w.IsUnramified K) :
     Gal(L/K) ≃ placesOver L (w.comap (algebraMap K L)) := by
   refine Equiv.ofBijective (fun σ ↦ ⟨σ⁻¹ • w, ?_⟩) ⟨?_, ?_⟩
@@ -44,13 +48,13 @@ noncomputable def galEquivPlacesOver (w : InfinitePlace L) (hw : w.IsUnramified 
     obtain ⟨σ, hσ⟩ := exists_smul_eq_of_comap_eq (liesOver_iff_comap_eq.mp hv).symm
     exact ⟨σ⁻¹, Subtype.ext (by simpa only [inv_inv] using hσ)⟩
 
-/-- The Galois parametrization has underlying place `σ⁻¹ • w`. -/
+/-- The Galois parametrization has underlying place $`\sigma^{-1} \cdot w`. -/
 @[simp]
 theorem coe_galEquivPlacesOver_apply (w : InfinitePlace L) (hw : w.IsUnramified K)
     (σ : Gal(L/K)) :
     (w.galEquivPlacesOver hw σ : InfinitePlace L) = σ⁻¹ • w := (rfl)
 
-/-- In the fiber of `w`, the place `σ⁻¹ • w` is labeled by `σ`. -/
+/-- In the fiber of {lean}`w`, the place $`\sigma^{-1} \cdot w` is labeled by {lean}`σ`. -/
 @[simp]
 theorem galEquivPlacesOver_symm_inv_smul (w : InfinitePlace L) (hw : w.IsUnramified K)
     (σ : Gal(L/K)) (hσ : σ⁻¹ • w ∈ placesOver L (w.comap (algebraMap K L))) :
@@ -59,8 +63,8 @@ theorem galEquivPlacesOver_symm_inv_smul (w : InfinitePlace L) (hw : w.IsUnramif
   rw [Equiv.apply_symm_apply]
   exact Subtype.ext (w.coe_galEquivPlacesOver_apply hw σ).symm
 
-/-- If the base has a unique infinite place, all infinite places of `L` are parametrized by the
-Galois group, based at any unramified infinite place `w` of `L`. -/
+/-- If the base has a unique infinite place, all infinite places of {lean}`L` are parametrized by
+the Galois group, based at any unramified infinite place {lean}`w` of {lean}`L`. -/
 noncomputable def galEquivOfSubsingleton [Subsingleton (InfinitePlace K)]
     (w : InfinitePlace L) (hw : w.IsUnramified K) : Gal(L/K) ≃ InfinitePlace L :=
   (w.galEquivPlacesOver hw).trans <| Equiv.subtypeUnivEquiv fun v ↦ by
@@ -85,7 +89,7 @@ acting automorphism. -/
   simpa only [galEquivOfSubsingleton_apply, mul_inv_rev, inv_inv] using
     (w.galEquivOfSubsingleton hw).symm_apply_apply (τ * σ⁻¹)
 
-/-- The basepoint has Galois label `1`. -/
+/-- The basepoint has Galois label $`1`. -/
 @[simp]
 theorem galEquivOfSubsingleton_symm_self [Subsingleton (InfinitePlace K)]
     (w : InfinitePlace L) (hw : w.IsUnramified K) :
@@ -93,22 +97,22 @@ theorem galEquivOfSubsingleton_symm_self [Subsingleton (InfinitePlace K)]
   simpa only [galEquivOfSubsingleton_apply, inv_one, one_smul] using
     (w.galEquivOfSubsingleton hw).symm_apply_apply 1
 
-/-- For a parametrization based at the place of `φ`, the place indexed by `σ` is the place of
-`φ ∘ σ`. -/
+/-- For a parametrization based at the place of {lean}`φ`, the place indexed by {lean}`σ` is the
+place of $`\varphi \circ \sigma`. -/
 theorem galEquivOfSubsingleton_mk_apply [Subsingleton (InfinitePlace K)]
     (φ : L →+* ℂ) (hφ : (mk φ).IsUnramified K) (σ : Gal(L/K)) :
     (mk φ).galEquivOfSubsingleton hφ σ = mk (φ.comp σ) := by
   rw [galEquivOfSubsingleton_apply, smul_mk, AlgEquiv.aut_inv, AlgEquiv.symm_symm]
 
-/-- The representative obtained by precomposing `φ` with the automorphism indexing `w`
-induces `w`. -/
+/-- The representative obtained by precomposing {lean}`φ` with the automorphism indexing {lean}`w`
+induces {lean}`w`. -/
 @[simp]
 theorem mk_comp_galEquivOfSubsingleton_symm [Subsingleton (InfinitePlace K)]
     (φ : L →+* ℂ) (hφ : (mk φ).IsUnramified K) (w : InfinitePlace L) :
     mk (φ.comp (((mk φ).galEquivOfSubsingleton hφ).symm w : L →+* L)) = w := by
   rw [← galEquivOfSubsingleton_mk_apply φ hφ, Equiv.apply_symm_apply]
 
-/-- An embedding extending the same restriction as `φ` is recovered by precomposing `φ`
+/-- An embedding extending the same restriction as {lean}`φ` is recovered by precomposing {lean}`φ`
 with the automorphism indexed by its infinite place. -/
 theorem eq_comp_galEquivOfSubsingleton_symm [Subsingleton (InfinitePlace K)]
     {φ ψ : L →+* ℂ} (hφ : (mk φ).IsUnramified K)

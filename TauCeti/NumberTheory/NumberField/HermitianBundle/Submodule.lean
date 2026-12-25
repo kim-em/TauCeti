@@ -13,47 +13,54 @@ public import Mathlib.RingTheory.Flat.TorsionFree
 
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sub-bundles and quotients of hermitian vector bundles
 
-Let `K` be a number field and `h` a hermitian metric on an `𝓞 K`-module `E`. For an `𝓞 K`-submodule
-`F ⊂ E`:
+Let $`K` be a number field and $`h` a hermitian metric on an $`\mathcal{O} K`-module $`E`. For an
+$`\mathcal{O} K`-submodule $`F \subset E`:
 
-* `F` carries the **restricted metric**, `h_σ` on the complex fibre `F_σ ⊂ E_σ`. More generally,
-  `h` pulls back along any injective `𝓞 K`-linear map `f : F → E`, since its complexifications
-  `f_σ` stay injective (`ℂ` is flat over `𝓞 K`).
-* `E ⧸ F` carries the **quotient metric**: its complex fibre `(E ⧸ F)_σ = E_σ ⧸ F_σ` is identified
-  with the orthogonal complement of `F_σ` in `E_σ`, and `h_σ` is restricted to it. The norm of a
-  class is the norm of its orthogonal lift (`norm_quotient_baseChange_mkQ`), and at most the norm
-  of any lift (`norm_quotient_baseChange_mkQ_le`).
+* $`F` carries the *restricted metric*, $`h_{\sigma}` on the complex fibre
+  $`F_{\sigma} \subset E_{\sigma}`. More generally, $`h` pulls back along any injective
+  $`\mathcal{O} K`-linear map $`f : F \to E`, since its complexifications $`f_{\sigma}` stay
+  injective ($`\mathbb{C}` is flat over $`\mathcal{O} K`).
+* $`E / F` carries the *quotient metric*: its complex fibre
+  $`(E / F)_{\sigma} = E_{\sigma} / F_{\sigma}` is identified with the orthogonal complement of
+  $`F_{\sigma}` in $`E_{\sigma}`, and $`h_{\sigma}` is restricted to it. The norm of a class is the
+  norm of its orthogonal lift
+  ({forward (full := TauCeti.HermitianMetric.norm_quotient_baseChange_mkQ)}`norm_quotient_baseChange_mkQ`),
+  and at most the norm of any lift
+  ({forward (full := TauCeti.HermitianMetric.norm_quotient_baseChange_mkQ_le)}`norm_quotient_baseChange_mkQ_le`).
 
-When `E` is a hermitian vector bundle, `F` is finitely generated projective, and so is `E ⧸ F` when
-`F` is saturated, that is, `E ⧸ F` is torsion-free; both are then hermitian vector bundles.
+When $`E` is a hermitian vector bundle, $`F` is finitely generated projective, and so is $`E / F`
+when $`F` is saturated, that is, $`E / F` is torsion-free; both are then hermitian vector bundles.
 
 ## Main definitions
 
-* `TauCeti.HermitianMetric.comap`: the pullback of a metric along an injective linear map.
-* `TauCeti.HermitianMetric.isometryEquivComap`: a metric is isometric to its pullback along a
-  linear isomorphism.
-* `TauCeti.HermitianMetric.quotientLift`: the identification of the complex fibre of `E ⧸ F` with
-  the orthogonal complement of the fibre of `F`, as a section of the projection.
-* `TauCeti.HermitianMetric.quotient`: the quotient metric on `E ⧸ F`.
-* `TauCeti.HermitianBundle.ofSubmodule`, `TauCeti.HermitianBundle.quotient`: the hermitian vector
-  bundles on a submodule, and on the quotient by a saturated submodule.
-* `TauCeti.HermitianBundle.quotientSection`: a section of the quotient map `Ē → Ē ⧸ F` for a
-  saturated submodule `F`.
+* {forward}`TauCeti.HermitianMetric.comap`: the pullback of a metric along an injective linear map.
+* {forward}`TauCeti.HermitianMetric.isometryEquivComap`: a metric is isometric to its pullback along
+  a linear isomorphism.
+* {forward}`TauCeti.HermitianMetric.quotientLift`: the identification of the complex fibre of
+  $`E / F` with the orthogonal complement of the fibre of $`F`, as a section of the projection.
+* {forward}`TauCeti.HermitianMetric.quotient`: the quotient metric on $`E / F`.
+* {forward}`TauCeti.HermitianBundle.ofSubmodule`, {forward}`TauCeti.HermitianBundle.quotient`: the
+  hermitian vector bundles on a submodule, and on the quotient by a saturated submodule.
+* {forward}`TauCeti.HermitianBundle.quotientSection`: a section of the quotient map
+  $`\bar{E} \to \bar{E} / F` for a saturated submodule $`F`.
 
 ## Main results
 
-* `TauCeti.HermitianBundle.rank_ofSubmodule_add_rank_quotient`: ranks add along a saturated
+* {forward}`TauCeti.HermitianBundle.rank_ofSubmodule_add_rank_quotient`: ranks add along a saturated
   sub-bundle.
 
 ## References
 
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795, Appendice A.2–A.3.
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127, §1.2.
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127, §1.2.
 -/
 
 public noncomputable section
@@ -73,8 +80,9 @@ variable (h : HermitianMetric K E)
 
 /-! ### Pulling back along injective maps -/
 
-/-- The **pullback** of a hermitian metric `h` on `E` along an injective `𝓞 K`-linear map
-`f : F → E`: the form at `σ` is `h_σ(f_σ u, f_σ v)`, where `f_σ` is the complexification of `f`.
+/-- The *pullback* of a hermitian metric {lean}`h` on {lean}`E` along an injective
+{lean}`𝓞 K`-linear map $`f : F \to E`: the form at $`\sigma` is
+$`h_{\sigma}(f_{\sigma} u, f_{\sigma} v)`, where $`f_{\sigma}` is the complexification of {lean}`f`.
 For the inclusion of a submodule this is the restricted metric. -/
 def comap [NumberField K] (f : F →ₗ[𝓞 K] E) (hf : Function.Injective f) :
     HermitianMetric K F where
@@ -95,13 +103,13 @@ theorem comap_form_apply [NumberField K] (f : F →ₗ[𝓞 K] E) (hf : Function
       h.form σ (f.baseChange (Codomain σ) u) (f.baseChange (Codomain σ) v) :=
   (rfl)
 
-/-- The pullback metric agrees with `h` on vectors of `F`. -/
+/-- The pullback metric agrees with {lean}`h` on vectors of {lean}`F`. -/
 theorem comap_form_tmul [NumberField K] (f : F →ₗ[𝓞 K] E) (hf : Function.Injective f)
     (σ : K →+* ℂ) (x y : F) :
     (h.comap f hf).form σ (1 ⊗ₜ x) (1 ⊗ₜ y) = h.form σ (1 ⊗ₜ f x) (1 ⊗ₜ f y) := by
   rw [comap_form_apply, LinearMap.baseChange_tmul, LinearMap.baseChange_tmul]
 
-/-- The norms of the pullback metric are those of `h`. -/
+/-- The norms of the pullback metric are those of {lean}`h`. -/
 @[simp]
 theorem norm_comap [NumberField K] (f : F →ₗ[𝓞 K] E) (hf : Function.Injective f)
     (σ : K →+* ℂ) (u : Codomain σ ⊗[𝓞 K] F) :
@@ -114,8 +122,8 @@ theorem placeNorm_comap [NumberField K] (f : F →ₗ[𝓞 K] E) (hf : Function.
     (h.comap f hf).placeNorm v x = h.placeNorm v (f x) := by
   rw [← v.mk_embedding, placeNorm_mk, placeNorm_mk, norm_comap, LinearMap.baseChange_tmul]
 
-/-- A hermitian metric `h` on `E` is isometric, by `e⁻¹`, to its pullback along a linear
-isomorphism `e : F ≃ E`. -/
+/-- A hermitian metric {lean}`h` on {lean}`E` is isometric, by $`e^{-1}`, to its pullback along a
+linear isomorphism $`e : F \simeq E`. -/
 def isometryEquivComap [NumberField K] (e : F ≃ₗ[𝓞 K] E) :
     IsometryEquiv h (h.comap e.toLinearMap e.injective) where
   toLinearEquiv := e.symm
@@ -140,8 +148,8 @@ theorem isometryEquivComap_symm_apply [NumberField K] (e : F ≃ₗ[𝓞 K] E) (
 
 variable (F' : Submodule (𝓞 K) E)
 
-/-- The complexification of `E → E ⧸ F` is surjective with kernel the image of the complexified
-fibre of `F`. -/
+/-- The complexification of $`E \to E / F` is surjective with kernel the image of the complexified
+fibre of $`F`. -/
 private theorem exact_baseChange (σ : K →+* ℂ) :
     Function.Exact (F'.subtype.baseChange (Codomain σ)) (F'.mkQ.baseChange (Codomain σ)) := by
   rw [LinearMap.baseChange_eq_lTensor, LinearMap.baseChange_eq_lTensor]
@@ -152,7 +160,8 @@ private theorem baseChange_mkQ_surjective (σ : K →+* ℂ) :
   rw [LinearMap.baseChange_eq_lTensor]
   exact LinearMap.lTensor_surjective _ (Submodule.mkQ_surjective F')
 
-/-- A vector `v` of `E_σ` is `h_σ`-orthogonal to the fibre `F_σ` of a submodule. -/
+/-- A vector {lean}`v` of $`E_{\sigma}` is $`h_{\sigma}`-orthogonal to the fibre $`F_{\sigma}` of a
+submodule. -/
 def IsOrthogonalFiber (σ : K →+* ℂ) (v : Codomain σ ⊗[𝓞 K] E) : Prop :=
   ∀ w : Codomain σ ⊗[𝓞 K] F', h.form σ (F'.subtype.baseChange (Codomain σ) w) v = 0
 
@@ -161,7 +170,7 @@ theorem isOrthogonalFiber_iff {σ : K →+* ℂ} {v : Codomain σ ⊗[𝓞 K] E}
       ∀ w : Codomain σ ⊗[𝓞 K] F', h.form σ (F'.subtype.baseChange (Codomain σ) w) v = 0 :=
   Iff.rfl
 
-/-- Vectors orthogonal to `F_σ` with the same image in `(E ⧸ F)_σ` are equal. -/
+/-- Vectors orthogonal to $`F_{\sigma}` with the same image in $`(E / F)_{\sigma}` are equal. -/
 theorem eq_of_isOrthogonalFiber {σ : K →+* ℂ} {v v' : Codomain σ ⊗[𝓞 K] E}
     (hv : h.IsOrthogonalFiber F' σ v) (hv' : h.IsOrthogonalFiber F' σ v')
     (he : F'.mkQ.baseChange (Codomain σ) v = F'.mkQ.baseChange (Codomain σ) v') : v = v' := by
@@ -170,8 +179,8 @@ theorem eq_of_isOrthogonalFiber {σ : K →+* ℂ} {v v' : Codomain σ ⊗[𝓞 
   nth_rewrite 1 [← hw]
   rw [map_sub, hv w, hv' w, sub_zero]
 
-/-- Every vector of `(E ⧸ F)_σ` lifts to a vector of `E_σ` orthogonal to `F_σ`: subtract from any
-lift its orthogonal projection onto `F_σ`. -/
+/-- Every vector of $`(E / F)_{\sigma}` lifts to a vector of $`E_{\sigma}` orthogonal to
+$`F_{\sigma}`: subtract from any lift its orthogonal projection onto $`F_{\sigma}`. -/
 private theorem exists_isOrthogonalFiber [Module.Finite (𝓞 K) E] (σ : K →+* ℂ)
     (u : Codomain σ ⊗[𝓞 K] (E ⧸ F')) :
     ∃ v, F'.mkQ.baseChange (Codomain σ) v = u ∧ h.IsOrthogonalFiber F' σ v := by
@@ -189,10 +198,11 @@ private theorem exists_isOrthogonalFiber [Module.Finite (𝓞 K) E] (σ : K →+
     rw [← h.inner_toCore]
     exact key
 
-/-- The lift of a vector of `(E ⧸ F)_σ` to the orthogonal complement of `F_σ` in `E_σ`. Together
-with the projection it identifies `(E ⧸ F)_σ` with that orthogonal complement: it is a section of
-the projection (`baseChange_mkQ_quotientLift`) with values orthogonal to `F_σ`
-(`isOrthogonalFiber_quotientLift`), and these characterize it (`quotientLift_eq`). -/
+/-- The lift of a vector of $`(E / F)_{\sigma}` to the orthogonal complement of $`F_{\sigma}` in
+$`E_{\sigma}`. Together with the projection it identifies $`(E / F)_{\sigma}` with that orthogonal
+complement: it is a section of the projection ({forward}`baseChange_mkQ_quotientLift`) with values
+orthogonal to $`F_{\sigma}` ({forward}`isOrthogonalFiber_quotientLift`), and these characterize it
+({forward}`quotientLift_eq`). -/
 def quotientLift [Module.Finite (𝓞 K) E] (σ : K →+* ℂ) :
     Codomain σ ⊗[𝓞 K] (E ⧸ F') →ₗ[ℂ] Codomain σ ⊗[𝓞 K] E :=
   have hex := h.exists_isOrthogonalFiber F' σ
@@ -216,14 +226,15 @@ theorem isOrthogonalFiber_quotientLift (σ : K →+* ℂ) (u : Codomain σ ⊗[�
     h.IsOrthogonalFiber F' σ (h.quotientLift F' σ u) :=
   (h.exists_isOrthogonalFiber F' σ u).choose_spec.2
 
-/-- `quotientLift` is the unique lift orthogonal to `F_σ`. -/
+/-- {name}`quotientLift` is the unique lift orthogonal to $`F_{\sigma}`. -/
 theorem quotientLift_eq {σ : K →+* ℂ} {v : Codomain σ ⊗[𝓞 K] E}
     (hv : h.IsOrthogonalFiber F' σ v) :
     h.quotientLift F' σ (F'.mkQ.baseChange (Codomain σ) v) = v :=
   h.eq_of_isOrthogonalFiber F' (h.isOrthogonalFiber_quotientLift F' σ _) hv
     (h.baseChange_mkQ_quotientLift F' σ _)
 
-/-- Every vector of `E_σ` is its orthogonal lift through `(E ⧸ F)_σ` plus a vector of `F_σ`. -/
+/-- Every vector of $`E_{\sigma}` is its orthogonal lift through $`(E / F)_{\sigma}` plus a vector
+of $`F_{\sigma}`. -/
 theorem exists_eq_quotientLift_add (σ : K →+* ℂ) (v : Codomain σ ⊗[𝓞 K] E) :
     ∃ w, v = h.quotientLift F' σ (F'.mkQ.baseChange (Codomain σ) v) +
       F'.subtype.baseChange (Codomain σ) w := by
@@ -232,8 +243,8 @@ theorem exists_eq_quotientLift_add (σ : K →+* ℂ) (v : Codomain σ ⊗[𝓞 
   exact ⟨w, by rw [hw, add_sub_cancel]⟩
 
 omit [Module.Finite (𝓞 K) E] in
-/-- Complex conjugation of fibres maps vectors orthogonal to `F_σ` to vectors orthogonal to
-`F_{conj σ}`. -/
+/-- Complex conjugation of fibres maps vectors orthogonal to $`F_{\sigma}` to vectors orthogonal to
+$`F_{\operatorname{conj}(\sigma)}`. -/
 theorem IsOrthogonalFiber.fiberConj {σ : K →+* ℂ} {v : Codomain σ ⊗[𝓞 K] E}
     (hv : h.IsOrthogonalFiber F' σ v) :
     h.IsOrthogonalFiber F' (conjugate σ) (fiberConj E σ v) := by
@@ -254,10 +265,10 @@ theorem quotientLift_fiberConj (σ : K →+* ℂ) (u : Codomain σ ⊗[𝓞 K] (
   conv_lhs => rw [← h.baseChange_mkQ_quotientLift F' σ u, fiberConj_baseChange]
   exact h.quotientLift_eq F' ((h.isOrthogonalFiber_quotientLift F' σ u).fiberConj h F')
 
-/-- The **quotient metric** on `E ⧸ F`: the complex fibre `(E ⧸ F)_σ` is identified with the
-orthogonal complement of `F_σ` in `E_σ` by `quotientLift`, and carries the restriction of `h_σ`.
-The norm of a class is the smallest norm of its lifts (`norm_quotient_baseChange_mkQ`,
-`norm_quotient_baseChange_mkQ_le`). -/
+/-- The *quotient metric* on $`E / F`: the complex fibre $`(E / F)_{\sigma}` is identified with the
+orthogonal complement of $`F_{\sigma}` in $`E_{\sigma}` by {name}`quotientLift`, and carries the
+restriction of $`h_{\sigma}`. The norm of a class is the smallest norm of its lifts
+({forward}`norm_quotient_baseChange_mkQ`, {forward}`norm_quotient_baseChange_mkQ_le`). -/
 def quotient : HermitianMetric K (E ⧸ F') where
   form σ := ((h.form σ).comp (h.quotientLift F' σ)).compl₂ (h.quotientLift F' σ)
   isSymm_form σ := LinearMap.isSymm_def.mpr fun u v ↦ (h.isSymm_form σ).eq _ _
@@ -273,15 +284,15 @@ theorem quotient_form_apply (σ : K →+* ℂ) (u v : Codomain σ ⊗[𝓞 K] (E
     (h.quotient F').form σ u v = h.form σ (h.quotientLift F' σ u) (h.quotientLift F' σ v) :=
   (rfl)
 
-/-- On vectors orthogonal to `F_σ`, the quotient metric is `h_σ`. -/
+/-- On vectors orthogonal to $`F_{\sigma}`, the quotient metric is $`h_{\sigma}`. -/
 theorem quotient_form_baseChange_mkQ {σ : K →+* ℂ} {v v' : Codomain σ ⊗[𝓞 K] E}
     (hv : h.IsOrthogonalFiber F' σ v) (hv' : h.IsOrthogonalFiber F' σ v') :
     (h.quotient F').form σ (F'.mkQ.baseChange (Codomain σ) v)
       (F'.mkQ.baseChange (Codomain σ) v') = h.form σ v v' := by
   rw [quotient_form_apply, h.quotientLift_eq F' hv, h.quotientLift_eq F' hv']
 
-/-- The quotient norm of the class of `v` is at most the norm of `v`. The lifts orthogonal to
-`F_σ` attain it (`norm_quotient_baseChange_mkQ`). -/
+/-- The quotient norm of the class of {lean}`v` is at most the norm of {lean}`v`. The lifts
+orthogonal to $`F_{\sigma}` attain it ({forward}`norm_quotient_baseChange_mkQ`). -/
 theorem norm_quotient_baseChange_mkQ_le (σ : K →+* ℂ) (v : Codomain σ ⊗[𝓞 K] E) :
     (h.quotient F').norm σ (F'.mkQ.baseChange (Codomain σ) v) ≤ h.norm σ v := by
   set u := h.quotientLift F' σ (F'.mkQ.baseChange (Codomain σ) v)
@@ -295,14 +306,16 @@ theorem norm_quotient_baseChange_mkQ_le (σ : K →+* ℂ) (v : Codomain σ ⊗[
   rw [hv, h.norm_add_sq_eq_norm_sq_add_norm_sq_of_form_eq_zero horth]
   exact le_add_of_nonneg_right (sq_nonneg _)
 
-/-- The quotient norm of the class of `x` at a place is at most the norm of `x` there. -/
+/-- The quotient norm of the class of {lean}`x` at a place is at most the norm of {lean}`x` there.
+-/
 theorem placeNorm_quotient_mk_le (v : InfinitePlace K) (x : E) :
     (h.quotient F').placeNorm v (Submodule.Quotient.mk x) ≤ h.placeNorm v x := by
   rw [← v.mk_embedding, placeNorm_mk, placeNorm_mk, ← Submodule.mkQ_apply,
     ← LinearMap.baseChange_tmul]
   exact h.norm_quotient_baseChange_mkQ_le F' _ _
 
-/-- On a lift `v` orthogonal to `F_σ`, the quotient norm of its class is `‖v‖_σ`. -/
+/-- On a lift {lean}`v` orthogonal to $`F_{\sigma}`, the quotient norm of its class is
+$`\|v\|_{\sigma}`. -/
 theorem norm_quotient_baseChange_mkQ {σ : K →+* ℂ} {v : Codomain σ ⊗[𝓞 K] E}
     (hv : h.IsOrthogonalFiber F' σ v) :
     (h.quotient F').norm σ (F'.mkQ.baseChange (Codomain σ) v) = h.norm σ v := by
@@ -314,9 +327,10 @@ namespace HermitianBundle
 
 variable [NumberField K] (Ē : HermitianBundle K) (F : Submodule (𝓞 K) Ē)
 
-/-- The **sub-bundle** of a hermitian vector bundle `Ē` on an `𝓞 K`-submodule `F`, with the
-restricted metric. It is a hermitian vector bundle: `F` is finitely generated since `𝓞 K` is
-Noetherian, and projective since it is torsion-free over the Dedekind domain `𝓞 K`. -/
+/-- The *sub-bundle* of a hermitian vector bundle {lean}`Ē` on an {lean}`𝓞 K`-submodule {lean}`F`,
+with the restricted metric. It is a hermitian vector bundle: {lean}`F` is finitely generated since
+{lean}`𝓞 K` is Noetherian, and projective since it is torsion-free over the Dedekind domain
+{lean}`𝓞 K`. -/
 @[expose] def ofSubmodule : HermitianBundle K where
   carrier := F
   isProjective :=
@@ -329,12 +343,13 @@ theorem ofSubmodule_metric :
   (rfl)
 
 /-- A submodule of a hermitian vector bundle is projective, being the carrier of the sub-bundle
-`Ē.ofSubmodule F`. -/
+{lean}`Ē.ofSubmodule F`. -/
 instance instProjectiveSubmodule : Module.Projective (𝓞 K) F :=
   (Ē.ofSubmodule F).isProjective
 
-/-- The **quotient bundle** `Ē ⧸ F` of a hermitian vector bundle by a saturated submodule `F`
-(`Ē ⧸ F` torsion-free), with the quotient metric. Saturation makes `Ē ⧸ F` projective. -/
+/-- The *quotient bundle* {lean}`Ē ⧸ F` of a hermitian vector bundle by a saturated submodule
+{lean}`F` ({lean}`Ē ⧸ F` torsion-free), with the quotient metric. Saturation makes {lean}`Ē ⧸ F`
+projective. -/
 @[expose] def quotient [Module.IsTorsionFree (𝓞 K) (Ē ⧸ F)] : HermitianBundle K where
   carrier := Ē ⧸ F
   isProjective :=
@@ -349,18 +364,19 @@ theorem quotient_metric [Module.IsTorsionFree (𝓞 K) (Ē ⧸ F)] :
 variable [Module.IsTorsionFree (𝓞 K) (Ē ⧸ F)]
 
 /-- The quotient of a hermitian vector bundle by a saturated submodule is projective, being the
-carrier of the quotient bundle `Ē.quotient F`. -/
+carrier of the quotient bundle {lean}`Ē.quotient F`. -/
 instance instProjectiveQuotient : Module.Projective (𝓞 K) (Ē ⧸ F) :=
   (Ē.quotient F).isProjective
 
-/-- **Ranks add along a saturated sub-bundle**: `rank F + rank (Ē ⧸ F) = rank Ē`. -/
+/-- *Ranks add along a saturated sub-bundle*:
+$`\operatorname{rank} F + \operatorname{rank}(\bar{E} / F) = \operatorname{rank} \bar{E}`. -/
 theorem rank_ofSubmodule_add_rank_quotient :
     (Ē.ofSubmodule F).rank + (Ē.quotient F).rank = Ē.rank := by
   rw [rank_def, rank_def, rank_def, add_comm]
   exact Submodule.finrank_quotient_add_finrank F
 
-/-- A section of the quotient map `Ē → Ē ⧸ F` of a saturated submodule, which exists because
-`Ē ⧸ F` is projective. -/
+/-- A section of the quotient map {lean}`Ē → Ē ⧸ F` of a saturated submodule, which exists because
+{lean}`Ē ⧸ F` is projective. -/
 def quotientSection : (Ē ⧸ F) →ₗ[𝓞 K] Ē :=
   (Module.projective_lifting_property F.mkQ LinearMap.id (Submodule.mkQ_surjective F)).choose
 

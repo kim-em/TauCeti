@@ -19,66 +19,78 @@ public import TauCeti.RingTheory.FractionalIdeal.LinearEquiv
 import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.RingTheory.Localization.BaseChange
 import TauCeti.LinearAlgebra.TensorProduct.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermitian vector bundles over the ring of integers of a number field
 
-Let `K` be a number field with ring of integers `O_K`. A hermitian vector bundle over `Spec O_K`
-is a finitely generated projective `O_K`-module `E` together with, for every complex embedding
-`σ : K → ℂ`, a positive definite hermitian form `h_σ` on the complex fibre `E ⊗_{O_K,σ} ℂ`, such
-that `h_{conj σ}(1 ⊗ x, 1 ⊗ y)` is the complex conjugate of `h_σ(1 ⊗ x, 1 ⊗ y)` for `x, y ∈ E`,
-where `conj σ` is the complex conjugate embedding. At a real embedding this says that `h_σ` is the
-complexification of a real inner product. The Arakelov degree of these objects computes
-heights of points, and the Hodge line of an abelian variety with its Faltings metric is one of
-them.
+Let $`K` be a number field with ring of integers $`O_K`. A hermitian vector bundle over
+$`\operatorname{Spec} O_K` is a finitely generated projective $`O_K`-module $`E` together with, for
+every complex embedding $`\sigma : K \to \mathbb{C}`, a positive definite hermitian form
+$`h_{\sigma}` on the complex fibre $`E \otimes_{O_K,\sigma} \mathbb{C}`, such that
+$`h_{\operatorname{conj}(\sigma)}(1 \otimes x, 1 \otimes y)` is the complex conjugate of
+$`h_{\sigma}(1 \otimes x, 1 \otimes y)` for $`x, y \in E`, where $`\operatorname{conj}(\sigma)` is
+the complex conjugate embedding. At a real embedding this says that $`h_{\sigma}` is the
+complexification of a real inner product. The Arakelov degree of these objects computes heights of
+points, and the Hodge line of an abelian variety with its Faltings metric is one of them.
 
-To form the fibre `E ⊗_{O_K,σ} ℂ` for every `σ` at once, the fibre at `σ` is the scalar
-extension `Codomain σ ⊗[𝓞 K] E`, a complex vector space, where
-`NumberField.ComplexEmbedding.Codomain σ` is a copy of `ℂ` carrying the `K`-algebra structure
-given by `σ`. The hermitian forms are complex sesquilinear forms on these fibres,
-conjugate-linear in the first argument as in Mathlib.
+To form the fibre $`E \otimes_{O_K,\sigma} \mathbb{C}` for every $`\sigma` at once, the fibre at
+$`\sigma` is the scalar extension $`\operatorname{Codomain}(\sigma) \otimes_{\mathcal{O} K} E`, a
+complex vector space, where {name}`NumberField.ComplexEmbedding.Codomain` applied to $`\sigma` is
+a copy of $`\mathbb{C}` carrying the $`K`-algebra structure given by $`\sigma`. The hermitian
+forms are complex sesquilinear forms on these fibres, conjugate-linear in the first argument as in
+Mathlib.
 
-The lemma `TauCeti.HermitianMetric.form_tmul_map_tmul_map_eq_mul_of_span_eq_top` extends
+The lemma {forward}`TauCeti.HermitianMetric.form_tmul_map_tmul_map_eq_mul_of_span_eq_top` extends
 a comparison of pulled-back metric forms from a spanning family to all vectors.
 
 ## Main definitions
 
-* `TauCeti.HermitianMetric K E`: a hermitian metric on an `𝓞 K`-module `E`, a family of positive
-  definite hermitian forms on the complex fibres compatible with complex conjugation of the
-  embeddings.
-* `TauCeti.HermitianMetric.toCore`: the form at `σ` as an inner product core on the complex
-  fibre at `σ`.
-* `TauCeti.HermitianMetric.norm`: the norm `‖u‖_σ` of a vector in the complex fibre at `σ`.
-* `TauCeti.HermitianMetric.genericNorm`: the norm of a generic-fibre vector after scalar
-  extension to the complex fibre at `σ`.
-* `TauCeti.HermitianMetric.fiberConj`: complex conjugation `c ⊗ x ↦ conj c ⊗ x` from the complex
-  fibre at `σ` to the one at `conj σ`; it is antiunitary
-  (`TauCeti.HermitianMetric.form_fiberConj`).
-* `TauCeti.HermitianMetric.placeNorm`: the norm `‖x‖_v` of `x ∈ E` at an infinite place `v`,
-  computed at either complex embedding inducing `v` (`TauCeti.HermitianMetric.placeNorm_mk`).
-* `TauCeti.HermitianMetric.rescale`: the metric `Ē(c)` with all norms multiplied by `e^{-c}`.
-* `TauCeti.HermitianMetric.IsometryEquiv`: an `𝓞 K`-linear isomorphism whose complexifications
-  are unitary at every embedding.
-* `TauCeti.HermitianMetric.ofIsBaseChange`: the metric `‖x‖_σ = e^{-λ_v} |σ(ι x)|` on an
-  `𝓞 K`-module `E` whose scalar extension to `K` is identified with `K` by `ι`, for real weights
-  `λ_v` indexed by the infinite places.
-* `TauCeti.HermitianMetric.trivial`: the trivial hermitian line `Ō_K = (O_K, |·|)`.
-* `TauCeti.HermitianMetric.fractionalIdeal`: the hermitian line `(𝔞, e^{-λ_v} |·|_v)` of a
-  nonzero fractional ideal `𝔞`; `TauCeti.HermitianMetric.isometryEquivTrivialFractionalIdealOne`
-  identifies the line of `(1)` with zero weights with `Ō_K`.
-* `TauCeti.HermitianMetric.isometryEquivFractionalIdealMul`: multiplication by `f ∈ Kˣ` is an
-  isometry from the line of `f⁻¹ 𝔞` with weights `λ_v - log |f|_v` to the line of `𝔞` with weights
-  `λ_v`.
-* `TauCeti.HermitianBundle K`: a finitely generated projective `𝓞 K`-module with a hermitian
-  metric, with its `TauCeti.HermitianBundle.rank`, and its rescaling
-  `TauCeti.HermitianBundle.rescale`.
+* {forward}`TauCeti.HermitianMetric` $`K` $`E`: a hermitian metric on an $`\mathcal{O} K`-module
+  $`E`, a family of positive definite hermitian forms on the complex fibres compatible with complex
+  conjugation of the embeddings.
+* {forward}`TauCeti.HermitianMetric.toCore`: the form at $`\sigma` as an inner product core on the
+  complex fibre at $`\sigma`.
+* {forward}`TauCeti.HermitianMetric.norm`: the norm $`\|u\|_{\sigma}` of a vector in the complex
+  fibre at $`\sigma`.
+* {forward}`TauCeti.HermitianMetric.genericNorm`: the norm of a generic-fibre vector after scalar
+  extension to the complex fibre at $`\sigma`.
+* {forward}`TauCeti.HermitianMetric.fiberConj`: complex conjugation
+  $`c \otimes x \mapsto \operatorname{conj}(c) \otimes x` from the complex fibre at $`\sigma` to the
+  one at $`\operatorname{conj}(\sigma)`; it is antiunitary
+  ({forward}`TauCeti.HermitianMetric.form_fiberConj`).
+* {forward}`TauCeti.HermitianMetric.placeNorm`: the norm $`\|x\|_v` of $`x \in E` at an infinite
+  place $`v`, computed at either complex embedding inducing $`v`
+  ({forward}`TauCeti.HermitianMetric.placeNorm_mk`).
+* {forward}`TauCeti.HermitianMetric.rescale`: the metric $`\bar{E}(c)` with all norms multiplied by
+  $`e^{-c}`.
+* {forward}`TauCeti.HermitianMetric.IsometryEquiv`: an $`\mathcal{O} K`-linear isomorphism whose
+  complexifications are unitary at every embedding.
+* {forward}`TauCeti.HermitianMetric.ofIsBaseChange`: the metric
+  $`\|x\|_{\sigma} = e^{-\lambda_v} |\sigma(\iota(x))|` on an $`\mathcal{O} K`-module $`E` whose
+  scalar extension to $`K` is identified with $`K` by $`\iota`, for real weights $`\lambda_v`
+  indexed by the infinite places.
+* {forward}`TauCeti.HermitianMetric.trivial`: the trivial hermitian line
+  $`\bar{O}_K = (O_K, |\cdot|)`.
+* {forward}`TauCeti.HermitianMetric.fractionalIdeal`: the hermitian line
+  $`(\mathfrak{a}, e^{-\lambda_v} |\cdot|_v)` of a nonzero fractional ideal $`\mathfrak{a}`;
+  {forward}`TauCeti.HermitianMetric.isometryEquivTrivialFractionalIdealOne` identifies the line of
+  $`(1)` with zero weights with $`\bar{O}_K`.
+* {forward}`TauCeti.HermitianMetric.isometryEquivFractionalIdealMul`: multiplication by $`f \in K^x`
+  is an isometry from the line of $`f^{-1} \mathfrak{a}` with weights $`\lambda_v - \log |f|_v` to
+  the line of $`\mathfrak{a}` with weights $`\lambda_v`.
+* {forward}`TauCeti.HermitianBundle` $`K`: a finitely generated projective $`\mathcal{O} K`-module
+  with a hermitian metric, with its {forward}`TauCeti.HermitianBundle.rank`, and its rescaling
+  {forward}`TauCeti.HermitianBundle.rescale`.
 
 ## References
 
-* P. Deligne, *Preuves des conjectures de Tate et de Shafarevitch*, Séminaire Bourbaki 616,
+* P. Deligne, _Preuves des conjectures de Tate et de Shafarevitch_, Séminaire Bourbaki 616,
   §1.1.
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127, §1.2.
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127, §1.2.
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795, Appendice A.1–A.2.
 -/
 
@@ -92,21 +104,23 @@ open NumberField NumberField.ComplexEmbedding
 
 variable (K : Type*) [Field K] (E : Type*) [AddCommGroup E] [Module (𝓞 K) E]
 
-/-- A **hermitian metric** on an `𝓞 K`-module `E`: for every complex embedding `σ` of `K`, a
-positive definite hermitian form on the complex fibre `E ⊗_{O_K,σ} ℂ`, conjugate-linear in the
-first argument, such that `h_{conj σ}(1 ⊗ x, 1 ⊗ y) = conj (h_σ(1 ⊗ x, 1 ⊗ y))` for `x, y ∈ E`,
-where `conj σ` is the complex conjugate embedding `NumberField.ComplexEmbedding.conjugate σ`.
-A finitely generated projective `𝓞 K`-module with such a metric is a hermitian vector bundle
-over `Spec 𝓞 K` (`TauCeti.HermitianBundle`). -/
+/-- A *hermitian metric* on an {lean}`𝓞 K`-module {lean}`E`: for every complex embedding $`\sigma`
+of {lean}`K`, a positive definite hermitian form on the complex fibre
+$`E \otimes_{O_K,\sigma} \mathbb{C}`, conjugate-linear in the first argument, such that
+$`h_{\operatorname{conj}(\sigma)}(1 \otimes x, 1 \otimes y) = \operatorname{conj}(h_{\sigma}(1 \otimes x, 1 \otimes y))`
+for $`x, y \in E`, where $`\operatorname{conj}(\sigma)` is the complex conjugate embedding
+{name}`NumberField.ComplexEmbedding.conjugate` applied to $`\sigma`. A finitely generated
+projective {lean}`𝓞 K`-module with such a metric is a hermitian vector bundle over
+$`\operatorname{Spec} \mathcal{O} K` ({forward}`TauCeti.HermitianBundle`). -/
 @[ext]
 structure HermitianMetric where
-  /-- The hermitian form `h_σ` on the complex fibre at `σ`. -/
+  /-- The hermitian form $`h_{\sigma}` on the complex fibre at {lean}`σ`. -/
   form (σ : K →+* ℂ) : Codomain σ ⊗[𝓞 K] E →ₗ⋆[ℂ] Codomain σ ⊗[𝓞 K] E →ₗ[ℂ] ℂ
   /-- Each form is hermitian. -/
   isSymm_form (σ : K →+* ℂ) : (form σ).IsSymm
   /-- Each form is positive definite. -/
   form_self_pos (σ : K →+* ℂ) {u : Codomain σ ⊗[𝓞 K] E} : u ≠ 0 → 0 < form σ u u
-  /-- The forms at complex conjugate embeddings are complex conjugate on `E`. -/
+  /-- The forms at complex conjugate embeddings are complex conjugate on {lean}`E`. -/
   form_conjugate_tmul (σ : K →+* ℂ) (x y : E) :
     form (conjugate σ) (1 ⊗ₜ x) (1 ⊗ₜ y) = conj (form σ (1 ⊗ₜ x) (1 ⊗ₜ y))
 
@@ -129,8 +143,8 @@ theorem form_self_eq_zero_iff {σ : K →+* ℂ} {u : Codomain σ ⊗[𝓞 K] E}
     h.form σ u u = 0 ↔ u = 0 :=
   ⟨fun h0 ↦ by_contra fun hu ↦ (h.form_self_pos σ hu).ne' h0, fun hu ↦ by simp [hu]⟩
 
-/-- The hermitian form `h_σ` as an inner product core on the complex fibre at `σ`. Its norm is
-`HermitianMetric.norm`, whose basic properties come from this core. -/
+/-- The hermitian form $`h_{\sigma}` as an inner product core on the complex fibre at {lean}`σ`. Its
+norm is {forward}`HermitianMetric.norm`, whose basic properties come from this core. -/
 @[instance_reducible]
 def toCore (σ : K →+* ℂ) : InnerProductSpace.Core ℂ (Codomain σ ⊗[𝓞 K] E) where
   inner u v := h.form σ u v
@@ -140,14 +154,14 @@ def toCore (σ : K →+* ℂ) : InnerProductSpace.Core ℂ (Codomain σ ⊗[𝓞
   smul_left u v r := by simp only [LinearMap.map_smulₛₗ₂, smul_eq_mul]
   definite _ hu := h.form_self_eq_zero_iff.mp hu
 
-/-- The inner product of the core `h.toCore σ` is the form `h_σ`. -/
+/-- The inner product of the core {lean}`h.toCore σ` is the form $`h_{\sigma}`. -/
 @[simp]
 theorem inner_toCore (σ : K →+* ℂ) (u v : Codomain σ ⊗[𝓞 K] E) :
     @inner ℂ _ (h.toCore σ).toInner u v = h.form σ u v :=
   (rfl)
 
-/-- The norm `‖u‖_σ = h_σ(u, u)^{1/2}` of a vector in the complex fibre at `σ`, the norm of the
-inner product core `h.toCore σ`. -/
+/-- The norm $`\|u\|_{\sigma} = h_{\sigma}(u, u)^{1/2}` of a vector in the complex fibre at
+{lean}`σ`, the norm of the inner product core {lean}`h.toCore σ`. -/
 protected def norm (σ : K →+* ℂ) (u : Codomain σ ⊗[𝓞 K] E) : ℝ :=
   letI := h.toCore σ
   (InnerProductSpace.Core.toNorm (𝕜 := ℂ)).norm u
@@ -163,14 +177,14 @@ theorem form_tmul_tmul (σ : K →+* ℂ) (c d : Codomain σ) (x y : E) :
   rw [Codomain.tmul_eq_smul σ c, Codomain.tmul_eq_smul σ d, LinearMap.map_smulₛₗ₂, map_smul,
     smul_eq_mul, smul_eq_mul, mul_assoc]
 
-/-- Integers of `K` come out of the form on vectors of `E` through `σ`: conjugate-linearly on the
-left and linearly on the right. -/
+/-- Integers of {lean}`K` come out of the form on vectors of {lean}`E` through {lean}`σ`:
+conjugate-linearly on the left and linearly on the right. -/
 theorem form_tmul_smul_tmul_smul (σ : K →+* ℂ) (a b : 𝓞 K) (x y : E) :
     h.form σ (1 ⊗ₜ (a • x)) (1 ⊗ₜ (b • y)) = conj (σ a) * σ b * h.form σ (1 ⊗ₜ x) (1 ⊗ₜ y) := by
   rw [Codomain.tmul_smul, Codomain.tmul_smul, LinearMap.map_smulₛₗ₂, map_smul, smul_eq_mul,
     smul_eq_mul, mul_assoc]
 
-/-- Two hermitian metrics are equal when their forms agree on vectors of `E`, since these span
+/-- Two hermitian metrics are equal when their forms agree on vectors of {lean}`E`, since these span
 every complex fibre. -/
 theorem ext_tmul {h' : HermitianMetric K E}
     (hh : ∀ σ (x y : E), h.form σ (1 ⊗ₜ x) (1 ⊗ₜ y) = h'.form σ (1 ⊗ₜ x) (1 ⊗ₜ y)) : h = h' := by
@@ -182,8 +196,8 @@ theorem ext_tmul {h' : HermitianMetric K E}
     | add v₁ v₂ h₁ h₂ => simp only [map_add, h₁, h₂]
     | tmul d y => rw [h.form_tmul_tmul, h'.form_tmul_tmul, hh]
 
-/-- Two pullbacks of the arguments of a metric form along `f` and `f'` give `c` times
-another metric form if this holds on pairs from a spanning family `w`. -/
+/-- Two pullbacks of the arguments of a metric form along {lean}`f` and {lean}`f'` give {lean}`c`
+times another metric form if this holds on pairs from a spanning family {lean}`w`. -/
 theorem form_tmul_map_tmul_map_eq_mul_of_span_eq_top {F ι : Type*}
     [AddCommGroup F] [Module (𝓞 K) F] {w : ι → E}
     {g : HermitianMetric K E} {g' : HermitianMetric K F} (f f' : E →ₗ[𝓞 K] F)
@@ -209,15 +223,17 @@ theorem form_tmul_map_tmul_map_eq_mul_of_span_eq_top {F ι : Type*}
     LinearMap.restrictScalars_apply, LinearMap.baseChange_tmul, a, b] using
     LinearMap.congr_fun (LinearMap.congr_fun he (1 ⊗ₜ x)) (1 ⊗ₜ y)
 
-/-- The normed group structure on the complex fibre at `σ` given by the core `h.toCore σ`, whose
-norm is `HermitianMetric.norm`; used locally to read off the norm axioms. -/
+/-- The normed group structure on the complex fibre at {lean}`σ` given by the core
+{lean}`h.toCore σ`, whose norm is {name}`HermitianMetric.norm`; used locally to read off the norm
+axioms. -/
 private abbrev normedAddCommGroup (σ : K →+* ℂ) : NormedAddCommGroup (Codomain σ ⊗[𝓞 K] E) :=
   letI := h.toCore σ
   InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ)
 
-/-- The norm at `σ` is the norm of `h.normedAddCommGroup σ`. This holds by definition: Mathlib
-builds `InnerProductSpace.Core.toNormedAddCommGroup` from the same square root `√(re ⟪u, u⟫)` that
-defines `InnerProductSpace.Core.toNorm`. The norm axioms below are read off through this bridge. -/
+/-- The norm at {lean}`σ` is the norm of {lean}`h.normedAddCommGroup σ`. This holds by definition:
+Mathlib builds {name}`InnerProductSpace.Core.toNormedAddCommGroup` from the same square root
+$`\sqrt{\operatorname{re} \langle u, u \rangle}` that defines {name}`InnerProductSpace.Core.toNorm`.
+The norm axioms below are read off through this bridge. -/
 private theorem norm_eq_normedAddCommGroup (σ : K →+* ℂ) (u : Codomain σ ⊗[𝓞 K] E) :
     h.norm σ u = (h.normedAddCommGroup σ).norm u :=
   rfl
@@ -237,12 +253,12 @@ theorem norm_sq (σ : K →+* ℂ) (u : Codomain σ ⊗[𝓞 K] E) :
     h.norm σ u ^ 2 = (h.form σ u u).re := by
   rw [h.form_self_eq_norm_sq, Complex.ofReal_re]
 
-/-- Orthogonality for the form at `σ` is symmetric. -/
+/-- Orthogonality for the form at {lean}`σ` is symmetric. -/
 theorem form_eq_zero_symm {σ : K →+* ℂ} {u v : Codomain σ ⊗[𝓞 K] E} :
     h.form σ u v = 0 ↔ h.form σ v u = 0 := by
   rw [← h.conj_form σ v u, map_eq_zero]
 
-/-- **Pythagoras' theorem** for vectors orthogonal for the form at `σ`. -/
+/-- *Pythagoras' theorem* for vectors orthogonal for the form at {lean}`σ`. -/
 theorem norm_add_sq_eq_norm_sq_add_norm_sq_of_form_eq_zero {σ : K →+* ℂ}
     {u v : Codomain σ ⊗[𝓞 K] E} (huv : h.form σ u v = 0) :
     h.norm σ (u + v) ^ 2 = h.norm σ u ^ 2 + h.norm σ v ^ 2 := by
@@ -267,31 +283,31 @@ theorem norm_smul (σ : K →+* ℂ) (c : ℂ) (u : Codomain σ ⊗[𝓞 K] E) :
   rw [norm_eq_normedAddCommGroup, norm_eq_normedAddCommGroup]
   exact (h.toCore σ).toNormedSpaceCore.norm_smul c u
 
-/-- The triangle inequality for the norm at `σ`. -/
+/-- The triangle inequality for the norm at {lean}`σ`. -/
 theorem norm_add_le (σ : K →+* ℂ) (u v : Codomain σ ⊗[𝓞 K] E) :
     h.norm σ (u + v) ≤ h.norm σ u + h.norm σ v := by
   let := h.normedAddCommGroup σ
   simp only [norm_eq_normedAddCommGroup]
   exact (h.toCore σ).toNormedSpaceCore.norm_triangle u v
 
-/-- The Cauchy–Schwarz inequality for the form at `σ`. -/
+/-- The Cauchy–Schwarz inequality for the form at {lean}`σ`. -/
 theorem norm_form_le (σ : K →+* ℂ) (u v : Codomain σ ⊗[𝓞 K] E) :
     ‖h.form σ u v‖ ≤ h.norm σ u * h.norm σ v :=
   letI := h.toCore σ
   InnerProductSpace.Core.norm_inner_le_norm (𝕜 := ℂ) u v
 
-/-- At the complex conjugate embedding, vectors of `E` have the same norm. -/
+/-- At the complex conjugate embedding, vectors of {lean}`E` have the same norm. -/
 @[simp]
 theorem norm_conjugate_tmul (σ : K →+* ℂ) (x : E) :
     h.norm (conjugate σ) (1 ⊗ₜ x) = h.norm σ (1 ⊗ₜ x) := by
   rw [norm_def, norm_def, h.form_conjugate_tmul, Complex.conj_re]
 
-/-- The norm of a generic-fibre vector after scalar extension to the complex embedding `σ`. -/
+/-- The norm of a generic-fibre vector after scalar extension to the complex embedding {lean}`σ`. -/
 def genericNorm (σ : K →+* ℂ) (t : K ⊗[𝓞 K] E) : ℝ :=
   h.norm σ (((TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K (Codomain σ)
     (Codomain σ) E).restrictScalars ℂ) (1 ⊗ₜ[K] t))
 
-/-- The generic norm is the complex-fibre norm of the scalar extension of `t` at `σ`. -/
+/-- The generic norm is the complex-fibre norm of the scalar extension of {lean}`t` at {lean}`σ`. -/
 theorem genericNorm_def (σ : K →+* ℂ) (t : K ⊗[𝓞 K] E) :
     h.genericNorm σ t =
       h.norm σ (((TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K (Codomain σ)
@@ -304,7 +320,7 @@ theorem genericNorm_one_tmul (σ : K →+* ℂ) (x : E) :
     h.genericNorm σ (1 ⊗ₜ[𝓞 K] x) = h.norm σ (1 ⊗ₜ[𝓞 K] x) := by
   simp [genericNorm_def, LinearEquiv.restrictScalars_apply]
 
-/-- Multiplying a generic vector by `a` multiplies its norm at `σ` by `|σ(a)|`. -/
+/-- Multiplying a generic vector by {lean}`a` multiplies its norm at {lean}`σ` by $`|\sigma(a)|`. -/
 @[simp]
 theorem genericNorm_smul (σ : K →+* ℂ) (a : K) (t : K ⊗[𝓞 K] E) :
     h.genericNorm σ (a • t) = ‖σ a‖ * h.genericNorm σ t := by
@@ -329,8 +345,8 @@ theorem genericNorm_pos_iff (σ : K →+* ℂ) {t : K ⊗[𝓞 K] E} :
   · intro ht
     exact h.norm_pos ((LinearEquiv.map_ne_zero_iff _).2 (TauCeti.tmul_ne_zero one_ne_zero ht))
 
-/-- At a real embedding, the form takes real values on vectors of `E`: it is the
-complexification of a real inner product on `E ⊗_σ ℝ`. -/
+/-- At a real embedding, the form takes real values on vectors of {lean}`E`: it is the
+complexification of a real inner product on $`E \otimes_{\sigma} \mathbb{R}`. -/
 theorem conj_form_tmul_of_isReal {σ : K →+* ℂ} (hσ : IsReal σ) (x y : E) :
     conj (h.form σ (1 ⊗ₜ x) (1 ⊗ₜ y)) = h.form σ (1 ⊗ₜ x) (1 ⊗ₜ y) := by
   rw [← h.form_conjugate_tmul]
@@ -348,8 +364,9 @@ section FiberConj
 variable {F : Type*} [AddCommGroup F] [Module (𝓞 K) F]
 
 variable (E) in
-/-- Complex conjugation `c ⊗ x ↦ conj c ⊗ x` from the complex fibre `E_σ` to `E_{conj σ}`: it
-fixes the vectors `1 ⊗ x` of `E` and is conjugate-linear (`fiberConj_smul`). -/
+/-- Complex conjugation $`c \otimes x \mapsto \operatorname{conj}(c) \otimes x` from the complex
+fibre $`E_{\sigma}` to $`E_{\operatorname{conj}(\sigma)}`: it fixes the vectors $`1 \otimes x` of
+{lean}`E` and is conjugate-linear ({forward}`fiberConj_smul`). -/
 def fiberConj (σ : K →+* ℂ) :
     Codomain σ ⊗[𝓞 K] E →ₗ[𝓞 K] Codomain (conjugate σ) ⊗[𝓞 K] E :=
   (Codomain.conj σ).rTensor E
@@ -383,8 +400,8 @@ theorem fiberConj_baseChange (σ : K →+* ℂ) (f : F →ₗ[𝓞 K] E) (u : Co
   | add u v hu hv => simp only [map_add, hu, hv]
   | tmul d x => simp
 
-/-- Complex conjugation of fibres is antiunitary: the form at `conj σ` of the conjugates
-of `u, v` is `conj h_σ(u, v)`. -/
+/-- Complex conjugation of fibres is antiunitary: the form at $`\operatorname{conj}(\sigma)` of the
+conjugates of $`u, v` is $`\operatorname{conj}(h_{\sigma}(u, v))`. -/
 theorem form_fiberConj (σ : K →+* ℂ) (u v : Codomain σ ⊗[𝓞 K] E) :
     h.form (conjugate σ) (fiberConj E σ u) (fiberConj E σ v) = conj (h.form σ u v) := by
   induction u using TensorProduct.inductionOn with
@@ -398,12 +415,13 @@ theorem form_fiberConj (σ : K →+* ℂ) (u v : Codomain σ ⊗[𝓞 K] E) :
 
 end FiberConj
 
-/-- The norm `‖x‖_v` of `x ∈ E` at an infinite place `v` of `K`, computed at a complex embedding
-inducing `v`; it does not depend on the choice of embedding (`placeNorm_mk`). -/
+/-- The norm $`\|x\|_v` of $`x \in E` at an infinite place {lean}`v` of {lean}`K`, computed at a
+complex embedding inducing {lean}`v`; it does not depend on the choice of embedding
+({forward}`placeNorm_mk`). -/
 def placeNorm (v : InfinitePlace K) (x : E) : ℝ :=
   h.norm v.embedding (1 ⊗ₜ x)
 
-/-- The norm at the place induced by `σ` is the norm at `σ`. -/
+/-- The norm at the place induced by {lean}`σ` is the norm at {lean}`σ`. -/
 @[simp]
 theorem placeNorm_mk (σ : K →+* ℂ) (x : E) :
     h.placeNorm (InfinitePlace.mk σ) x = h.norm σ (1 ⊗ₜ x) := by
@@ -427,13 +445,14 @@ instance [Subsingleton E] : Unique (HermitianMetric K E) where
 
 /-! ### Rescaling -/
 
-/-- `√(e^{-2c} a) = e^{-c} √a`: multiplying a form by `e^{-2c}` multiplies its norm by `e^{-c}`. -/
+/-- $`\sqrt{e^{-2c} a} = e^{-c} \sqrt{a}`: multiplying a form by $`e^{-2c}` multiplies its norm by
+$`e^{-c}`. -/
 private theorem sqrt_exp_neg_two_mul_mul (c a : ℝ) :
     √(Real.exp (-2 * c) * a) = Real.exp (-c) * √a := by
   rw [Real.sqrt_mul (Real.exp_pos _).le, ← Real.exp_half, show -2 * c / 2 = -c by ring]
 
-/-- The metric `Ē(c)`: every form multiplied by `e^{-2c}`, so that every norm is multiplied by
-`e^{-c}`. -/
+/-- The metric $`\bar{E}(c)`: every form multiplied by $`e^{-2c}`, so that every norm is multiplied
+by $`e^{-c}`. -/
 def rescale (c : ℝ) : HermitianMetric K E where
   form σ := ((Real.exp (-2 * c) : ℝ) : ℂ) • h.form σ
   isSymm_form σ := LinearMap.isSymm_def.mpr fun u v ↦ by
@@ -474,9 +493,9 @@ theorem rescale_rescale (c d : ℝ) : (h.rescale c).rescale d = h.rescale (c + d
 
 variable {F G : Type*} [AddCommGroup F] [Module (𝓞 K) F] [AddCommGroup G] [Module (𝓞 K) G]
 
-/-- An **isometry** between hermitian metrics: an `𝓞 K`-linear isomorphism `E ≃ F` whose
-complexification is unitary at every complex embedding. Unitarity is tested on vectors of `E`;
-`HermitianMetric.IsometryEquiv.form_toLinearMap_baseChange` gives it on the whole complex
+/-- An *isometry* between hermitian metrics: an {lean}`𝓞 K`-linear isomorphism $`E \simeq F` whose
+complexification is unitary at every complex embedding. Unitarity is tested on vectors of {lean}`E`;
+{forward}`HermitianMetric.IsometryEquiv.form_toLinearMap_baseChange` gives it on the whole complex
 fibre. -/
 structure IsometryEquiv (h : HermitianMetric K E) (h' : HermitianMetric K F)
     extends E ≃ₗ[𝓞 K] F where
@@ -603,14 +622,15 @@ theorem toLinearEquiv_trans (e : IsometryEquiv h h') (e' : IsometryEquiv h' h'')
 
 end IsometryEquiv
 
-/-! ### Hermitian lines inside `K` -/
+/-! ### Hermitian lines inside $`K` -/
 
 section OfIsBaseChange
 
 variable {ι : E →ₗ[𝓞 K] K} (hι : IsBaseChange K ι)
 
-/-- For `ι : E → K` identifying the scalar extension of `E` to `K` with `K`, the complex fibre of
-`E` at `σ` is `ℂ`, through `c ⊗ x ↦ c σ(ι x)`. -/
+/-- For $`\iota : E \to K` identifying the scalar extension of {lean}`E` to {lean}`K` with
+{lean}`K`, the complex fibre of {lean}`E` at {lean}`σ` is $`\mathbb{C}`, through
+$`c \otimes x \mapsto c \sigma(\iota x)`. -/
 def fiberEquiv (σ : K →+* ℂ) : Codomain σ ⊗[𝓞 K] E ≃ₗ[ℂ] ℂ :=
   ((hι.comp (IsBaseChange.linearMap K (Codomain σ))).equiv.restrictScalars ℂ).trans
     (Codomain.equiv σ).toLinearEquiv
@@ -622,14 +642,16 @@ theorem fiberEquiv_tmul (σ : K →+* ℂ) (c : Codomain σ) (x : E) :
     IsBaseChange.equiv_tmul]
   simp
 
-/-- A vector `x` with `ι x ≠ 0` has nonzero coordinate `σ (ι x)` in every complex fibre. -/
+/-- A vector {lean}`x` with {lean}`ι x ≠ 0` has nonzero coordinate {lean}`σ (ι x)` in every complex
+fibre. -/
 theorem fiberEquiv_one_tmul_ne_zero {x : E} (hx : ι x ≠ 0) (σ : K →+* ℂ) :
     fiberEquiv hι σ (1 ⊗ₜ x) ≠ 0 := by
   rw [fiberEquiv_tmul, map_one, one_mul]
   exact (map_ne_zero σ).mpr hx
 
-/-- The hermitian metric `‖x‖_σ = e^{-λ_v} |σ(ι x)|`, where `v` is the place induced by `σ`, on an
-`𝓞 K`-module `E` whose scalar extension to `K` is identified with `K` by `ι`. -/
+/-- The hermitian metric $`\|x\|_{\sigma} = e^{-\lambda_v} |\sigma(\iota(x))|`, where $`v` is the
+place induced by $`\sigma`, on an {lean}`𝓞 K`-module {lean}`E` whose scalar extension to {lean}`K`
+is identified with {lean}`K` by {lean}`ι`. -/
 def ofIsBaseChange (w : InfinitePlace K → ℝ) : HermitianMetric K E where
   form σ := LinearMap.mk₂'ₛₗ (starRingEnd ℂ) (RingHom.id ℂ)
     (fun u v ↦ (Real.exp (-2 * w (InfinitePlace.mk σ)) : ℂ) *
@@ -657,14 +679,15 @@ theorem ofIsBaseChange_form_apply (σ : K →+* ℂ) (u v : Codomain σ ⊗[𝓞
       Real.exp (-2 * w (InfinitePlace.mk σ)) * (conj (fiberEquiv hι σ u) * fiberEquiv hι σ v) :=
   (rfl)
 
-/-- The form of `ofIsBaseChange hι w` on vectors of `E`. This is not `@[simp]`: `simp` proves it
-from `ofIsBaseChange_form_apply` and `fiberEquiv_tmul`. -/
+/-- The form of {lean}`ofIsBaseChange hι w` on vectors of {lean}`E`. This is not {attr}`@[simp]`:
+{tactic}`simp` proves it from {name}`ofIsBaseChange_form_apply` and {name}`fiberEquiv_tmul`. -/
 theorem ofIsBaseChange_form_tmul (σ : K →+* ℂ) (x y : E) :
     (ofIsBaseChange hι w).form σ (1 ⊗ₜ x) (1 ⊗ₜ y) =
       Real.exp (-2 * w (InfinitePlace.mk σ)) * (conj (σ (ι x)) * σ (ι y)) := by
   simp
 
-/-- In the metric `ofIsBaseChange hι w`, `‖x‖_σ = e^{-λ_v} |σ(ι x)|`. -/
+/-- In the metric {lean}`ofIsBaseChange hι w`,
+$`\|x\|_{\sigma} = e^{-\lambda_v} |\sigma(\iota(x))|`. -/
 @[simp]
 theorem norm_ofIsBaseChange_tmul (σ : K →+* ℂ) (x : E) :
     (ofIsBaseChange hι w).norm σ (1 ⊗ₜ x) =
@@ -689,8 +712,8 @@ theorem rescale_ofIsBaseChange (c : ℝ) :
 variable {F : Type*} [AddCommGroup F] [Module (𝓞 K) F] {ι' : F →ₗ[𝓞 K] K}
   (hι' : IsBaseChange K ι')
 
-/-- A linear isomorphism compatible with the embeddings into `K` is an isometry between the
-metrics `ofIsBaseChange` with the same weights. -/
+/-- A linear isomorphism compatible with the embeddings into {lean}`K` is an isometry between the
+metrics {name}`ofIsBaseChange` with the same weights. -/
 def isometryEquivOfIsBaseChange (e : E ≃ₗ[𝓞 K] F) (he : ∀ x, ι' (e x) = ι x) :
     IsometryEquiv (ofIsBaseChange hι w) (ofIsBaseChange hι' w) where
   toLinearEquiv := e
@@ -706,7 +729,8 @@ section NumberField
 
 variable (K) [NumberField K]
 
-/-- The **trivial hermitian line** `Ō_K = (O_K, |·|)`: `‖x‖_σ = |σ(x)|` at every embedding. -/
+/-- The *trivial hermitian line* $`\bar{O}_K = (O_K, |\cdot|)`: $`\|x\|_{\sigma} = |\sigma(x)|` at
+every embedding. -/
 def trivial : HermitianMetric K (𝓞 K) :=
   ofIsBaseChange (IsLocalizedModule.isBaseChange (𝓞 K)⁰ K (Algebra.linearMap (𝓞 K) K)) 0
 
@@ -722,7 +746,7 @@ theorem trivial_form_tmul (σ : K →+* ℂ) (x y : 𝓞 K) :
     (trivial K).form σ (1 ⊗ₜ x) (1 ⊗ₜ y) = conj (σ x) * σ y := by
   simp [trivial]
 
-/-- The trivial line has `h_σ(1, 1) = 1` at every embedding. -/
+/-- The trivial line has $`h_{\sigma}(1, 1) = 1` at every embedding. -/
 theorem trivial_form_one (σ : K →+* ℂ) :
     (trivial K).form σ (1 ⊗ₜ 1) (1 ⊗ₜ 1) = 1 := by
   simp [trivial_form_tmul]
@@ -737,8 +761,9 @@ theorem placeNorm_trivial (v : InfinitePlace K) (x : 𝓞 K) :
     (trivial K).placeNorm v x = v x := by
   simp [trivial]
 
-/-- The **hermitian line of a nonzero fractional ideal** `𝔞` with weights `λ_v` at the infinite
-places: `‖x‖_σ = e^{-λ_v} |σ(x)|` for `x ∈ 𝔞`, where `v` is the place induced by `σ`. -/
+/-- The *hermitian line of a nonzero fractional ideal* $`\mathfrak{a}` with weights $`\lambda_v` at
+the infinite places: $`\|x\|_{\sigma} = e^{-\lambda_v} |\sigma(x)|` for $`x \in \mathfrak{a}`, where
+$`v` is the place induced by $`\sigma`. -/
 def fractionalIdeal (I : FractionalIdeal (𝓞 K)⁰ K) (hI : I ≠ 0)
     (w : InfinitePlace K → ℝ) : HermitianMetric K I :=
   ofIsBaseChange (FractionalIdeal.isBaseChange_subtype hI) w
@@ -762,8 +787,8 @@ theorem placeNorm_fractionalIdeal {I : FractionalIdeal (𝓞 K)⁰ K} (hI : I �
   simp [fractionalIdeal]
 
 variable (K) in
-/-- The hermitian line of the unit ideal `(1)` with all weights zero is isometric to `Ō_K`, through
-the identification of `O_K` with `(1)`. -/
+/-- The hermitian line of the unit ideal $`(1)` with all weights zero is isometric to $`\bar{O}_K`,
+through the identification of $`O_K` with $`(1)`. -/
 def isometryEquivTrivialFractionalIdealOne :
     IsometryEquiv (trivial K) (fractionalIdeal (1 : FractionalIdeal (𝓞 K)⁰ K) one_ne_zero 0) :=
   isometryEquivOfIsBaseChange _ 0 _ (FractionalIdeal.linearEquivOne (𝓞 K)⁰ K) fun x ↦ by
@@ -776,9 +801,10 @@ theorem isometryEquivTrivialFractionalIdealOne_apply (x : 𝓞 K) :
   (congrArg Subtype.val (isometryEquivOfIsBaseChange_apply _ _ _ _ _ x)).trans
     (FractionalIdeal.coe_linearEquivOne_apply x)
 
-/-- **Multiplication by a unit is an isometry up to a shift of the weights**: for `f ∈ Kˣ`,
-`x ↦ f x` is an isometry from the hermitian line of `J = f⁻¹ I` with weights `w_v - log |f|_v`
-to the line of `I` with weights `w_v`, since `e^{-(w_v - log |f|_v)} |x|_v = e^{-w_v} |f x|_v`. -/
+/-- *Multiplication by a unit is an isometry up to a shift of the weights*: for $`f \in K^x`,
+$`x \mapsto f x` is an isometry from the hermitian line of $`J = f^{-1} I` with weights
+$`w_v - \log |f|_v` to the line of {lean}`I` with weights $`w_v`, since
+$`e^{-(w_v - \log |f|_v)} |x|_v = e^{-w_v} |f x|_v`. -/
 def isometryEquivFractionalIdealMul {I J : FractionalIdeal (𝓞 K)⁰ K} (hI : I ≠ 0) (hJ : J ≠ 0)
     (f : Kˣ) (hIJ : J = FractionalIdeal.spanSingleton _ (f : K)⁻¹ * I)
     {w w' : InfinitePlace K → ℝ} (hw : ∀ v, w' v = w v - Real.log (v f)) :
@@ -826,10 +852,10 @@ end HermitianMetric
 
 universe u v
 
-/-- A **hermitian vector bundle** over `Spec 𝓞 K`: a finitely generated projective `𝓞 K`-module
-with a hermitian metric. -/
+/-- A *hermitian vector bundle* over $`\operatorname{Spec} \mathcal{O} K`: a finitely generated
+projective {lean}`𝓞 K`-module with a hermitian metric. -/
 structure HermitianBundle (K : Type u) [Field K] where
-  /-- The underlying `𝓞 K`-module. -/
+  /-- The underlying {lean}`𝓞 K`-module. -/
   carrier : Type v
   [isAddCommGroup : AddCommGroup carrier]
   [isModule : Module (𝓞 K) carrier]
@@ -846,18 +872,19 @@ variable {K : Type u} [Field K]
 
 instance : CoeSort (HermitianBundle.{u, v} K) (Type v) := ⟨carrier⟩
 
-/-- The rank of a hermitian vector bundle: the rank of its underlying `𝓞 K`-module. -/
+/-- The rank of a hermitian vector bundle: the rank of its underlying {lean}`𝓞 K`-module. -/
 def rank (Ē : HermitianBundle K) : ℕ := Module.finrank (𝓞 K) Ē
 
 theorem rank_def (Ē : HermitianBundle K) : Ē.rank = Module.finrank (𝓞 K) Ē := (rfl)
 
-/-- The rank of a hermitian vector bundle is the dimension of its generic fibre `Ē ⊗ K`. -/
+/-- The rank of a hermitian vector bundle is the dimension of its generic fibre
+$`\bar{E} \otimes K`. -/
 theorem rank_eq_finrank_tensorProduct (Ē : HermitianBundle K) :
     Ē.rank = Module.finrank K (K ⊗[𝓞 K] Ē) :=
   (TensorProduct.isBaseChange (𝓞 K) Ē K).finrank_eq.symm
 
-/-- The **rescaled bundle** `Ē(c)`: the same module with every norm multiplied by `e^{-c}`
-(`TauCeti.HermitianMetric.rescale`). -/
+/-- The *rescaled bundle* $`\bar{E}(c)`: the same module with every norm multiplied by $`e^{-c}`
+({name}`TauCeti.HermitianMetric.rescale`). -/
 @[expose] def rescale (Ē : HermitianBundle.{u, v} K) (c : ℝ) : HermitianBundle.{u, v} K where
   carrier := Ē
   metric := Ē.metric.rescale c
@@ -873,7 +900,7 @@ theorem rank_rescale (Ē : HermitianBundle.{u, v} K) (c : ℝ) : (Ē.rescale c).
 
 variable (K)
 
-/-- The **trivial hermitian line bundle** `Ō_K = (O_K, |·|)`. -/
+/-- The *trivial hermitian line bundle* $`\bar{O}_K = (O_K, |\cdot|)`. -/
 @[expose] def trivial [NumberField K] : HermitianBundle.{u, u} K where
   carrier := 𝓞 K
   metric := HermitianMetric.trivial K
@@ -882,7 +909,7 @@ variable (K)
 theorem rank_trivial [NumberField K] : (trivial K).rank = 1 :=
   Module.finrank_self (𝓞 K)
 
-/-- The **zero hermitian vector bundle**, the zero module with the zero form on every (zero)
+/-- The *zero hermitian vector bundle*, the zero module with the zero form on every (zero)
 fibre. -/
 @[expose] def zero : HermitianBundle.{u, v} K where
   carrier := PUnit

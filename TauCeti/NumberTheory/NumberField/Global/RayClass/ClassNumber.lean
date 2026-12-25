@@ -7,63 +7,71 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Exact
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ray class number formula
 
-Let `𝔪` be a modulus of a number field `K`, and write
-`A 𝔪 = (𝓞 K ⧸ 𝔪.finitePart)ˣ × (𝔪.infinitePart → ℤˣ)` for its residue units and prescribed signs.
-The exact sequence constructed in `TauCeti.NumberTheory.NumberField.Global.RayClass.Exact` is
+Let $`\mathfrak{m}` be a modulus of a number field $`K`, and write
+$`A(\mathfrak{m}) = (\mathcal{O} K / \operatorname{finitePart}(\mathfrak{m}))^\times \times (\operatorname{infinitePart}(\mathfrak{m}) \to \mathbb{Z}^\times)`
+for its residue units and prescribed signs. The exact sequence constructed in
+{module}`TauCeti.NumberTheory.NumberField.Global.RayClass.Exact` is
 
-```text
-1 → unitsCongruenceSubgroup 𝔪 → (𝓞 K)ˣ → A 𝔪 → RayClassGroup 𝔪 → ClassGroup (𝓞 K) → 1
-```
+$$`1 \to \operatorname{unitsCongruenceSubgroup}(\mathfrak{m}) \to (\mathcal{O} K)^\times \to A(\mathfrak{m}) \to \operatorname{RayClassGroup}(\mathfrak{m}) \to \operatorname{ClassGroup}(\mathcal{O} K) \to 1`
 
 and this file reads off the ray class number formula
 
-```text
+```
 #(RayClassGroup 𝔪) * [(𝓞 K)ˣ : unitsCongruenceSubgroup 𝔪]
   = #(ClassGroup (𝓞 K)) * #(𝓞 K ⧸ 𝔪.finitePart)ˣ * 2 ^ #𝔪.infinitePart.
 ```
 
-The right-hand tail `A 𝔪 → RayClassGroup 𝔪 → ClassGroup (𝓞 K) → 1` refines the exact tail of
-`TauCeti.NumberTheory.NumberField.Global.RayClass.Exact`, whose left-hand term is the larger group
-`primeToSubgroup 𝔪`: by `residueSignEquiv`, the principal ray class of an element prime to `𝔪`
-depends only on its residue and its signs, so `principalRayClass 𝔪` descends to `A 𝔪`.
+The right-hand tail
+$`A(\mathfrak{m}) \to \operatorname{RayClassGroup}(\mathfrak{m}) \to \operatorname{ClassGroup}(\mathcal{O} K) \to 1`
+refines the exact tail of {module}`TauCeti.NumberTheory.NumberField.Global.RayClass.Exact`, whose
+left-hand term is the larger group $`\operatorname{primeToSubgroup}(\mathfrak{m})`: by
+{name (full := TauCeti.GlobalNumberFields.residueSignEquiv)}`residueSignEquiv`, the principal ray
+class of an element prime to $`\mathfrak{m}` depends only on its residue and its signs, so
+$`\operatorname{principalRayClass}(\mathfrak{m})` descends to $`A \mathfrak{m}`.
 
-The left-hand part is the unit obstruction.  An element prime to `𝔪` has trivial principal ray
-class exactly when it becomes congruent to one after multiplication by a global unit
-(`principalRayClass_eq_one_iff`), so the kernel of `A 𝔪 → RayClassGroup 𝔪` is the image of the
-integer units, and the kernel of `(𝓞 K)ˣ → A 𝔪` is the group of units congruent to one.  That image
-is what glues the residue units, the signs and the ordinary class group together inside the ray
-class group.  The ray class number therefore equals the order of the product of the three exactly
-when every integer unit is congruent to one modulo `𝔪`, and otherwise `RayClassGroup 𝔪` is not
-isomorphic to that product.  Since `-1` is a unit, the decomposition fails whenever `𝔪` selects a
-real place or `2` does not lie in its finite part.
+The left-hand part is the unit obstruction. An element prime to $`\mathfrak{m}` has trivial
+principal ray class exactly when it becomes congruent to one after multiplication by a global unit
+({name (full := TauCeti.GlobalNumberFields.principalRayClass_eq_one_iff)}`principalRayClass_eq_one_iff`),
+so the kernel of $`A(\mathfrak{m}) \to \operatorname{RayClassGroup}(\mathfrak{m})` is the image of
+the integer units, and the kernel of $`(\mathcal{O} K)^x \to A \mathfrak{m}` is the group of units
+congruent to one. That image is what glues the residue units, the signs and the ordinary class group
+together inside the ray class group. The ray class number therefore equals the order of the product
+of the three exactly when every integer unit is congruent to one modulo $`\mathfrak{m}`, and
+otherwise $`\operatorname{RayClassGroup}(\mathfrak{m})` is not isomorphic to that product. Since
+$`-1` is a unit, the decomposition fails whenever $`\mathfrak{m}` selects a real place or $`2` does
+not lie in its finite part.
 
 At the narrow modulus the residue factor is trivial and the formula becomes
-`#(RayClassGroup (narrowModulus K)) * [(𝓞 K)ˣ : (𝓞 K)ˣ⁺] = #(ClassGroup (𝓞 K)) * 2 ^ r₁`, with
-`(𝓞 K)ˣ⁺` the totally positive units and `r₁` the number of real places.
+$`\#\operatorname{RayClassGroup}(\operatorname{narrowModulus}(K)) \cdot [(\mathcal{O} K)^\times : (\mathcal{O} K)^{\times +}] = \#\operatorname{ClassGroup}(\mathcal{O} K) \cdot 2^{r_1}`,
+with $`(\mathcal{O} K)^{x+}` the totally positive units and $`r_1` the number of real places.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.card_ker_rayClassToClassGroup_mul_index` and
-  `TauCeti.GlobalNumberFields.card_ker_rayClassToClassGroup_mul_index_of_infinitePart_eq_empty`:
-  the order of the kernel of `RayClassGroup 𝔪 → ClassGroup (𝓞 K)`.
-* `TauCeti.GlobalNumberFields.card_rayClassGroup_mul_index` and
-  `TauCeti.GlobalNumberFields.card_rayClassGroup`: the ray class number formula.
-* `TauCeti.GlobalNumberFields.card_rayClassGroup_narrowModulus_mul_index`: its narrow case.
-* `TauCeti.GlobalNumberFields.card_rayClassGroup_eq_iff` and
-  `TauCeti.GlobalNumberFields.nonempty_rayClassGroup_equiv_prod_iff`: the ray class number is the
-  order of the product of residue units, signs and the class group exactly when every integer unit
-  is congruent to one.
-* `TauCeti.GlobalNumberFields.isEmpty_rayClassGroup_mulEquiv_prod`: otherwise the ray class group
-  is not the direct product of the three.
+* {forward}`TauCeti.GlobalNumberFields.card_ker_rayClassToClassGroup_mul_index` and
+  {forward}`TauCeti.GlobalNumberFields.card_ker_rayClassToClassGroup_mul_index_of_infinitePart_eq_empty`:
+  the order of the kernel of
+  $`\operatorname{RayClassGroup}(\mathfrak{m}) \to \operatorname{ClassGroup}(\mathcal{O} K)`.
+* {forward}`TauCeti.GlobalNumberFields.card_rayClassGroup_mul_index` and
+  {forward}`TauCeti.GlobalNumberFields.card_rayClassGroup`: the ray class number formula.
+* {forward}`TauCeti.GlobalNumberFields.card_rayClassGroup_narrowModulus_mul_index`: its narrow case.
+* {forward}`TauCeti.GlobalNumberFields.card_rayClassGroup_eq_iff` and
+  {forward}`TauCeti.GlobalNumberFields.nonempty_rayClassGroup_equiv_prod_iff`: the ray class number
+  is the order of the product of residue units, signs and the class group exactly when every integer
+  unit is congruent to one.
+* {forward}`TauCeti.GlobalNumberFields.isEmpty_rayClassGroup_mulEquiv_prod`: otherwise the ray class
+  group is not the direct product of the three.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, (1.10) and (1.11).
-* S. Lang, *Algebraic Number Theory*, Chapter VI, §1, Theorem 1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, (1.10) and (1.11).
+* S. Lang, _Algebraic Number Theory_, Chapter VI, §1, Theorem 1.
 -/
 
 public section
@@ -77,9 +85,9 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### The ray class number formula -/
 
-/-- **The order of the kernel of `RayClassGroup 𝔪 → ClassGroup (𝓞 K)`.**  The kernel is the group of
-residue units and sign patterns modulo the image of the integer units, and that image has order the
-index of the units congruent to one. -/
+/-- *The order of the kernel of {lean}`RayClassGroup 𝔪 → ClassGroup (𝓞 K)`.* The kernel is the group
+of residue units and sign patterns modulo the image of the integer units, and that image has order
+the index of the units congruent to one. -/
 theorem card_ker_rayClassToClassGroup_mul_index (𝔪 : Modulus K) :
     Nat.card (rayClassToClassGroup 𝔪).ker * (unitsCongruenceSubgroup 𝔪).index =
       Nat.card (𝓞 K ⧸ 𝔪.finitePart)ˣ * 2 ^ 𝔪.infinitePart.card := by
@@ -94,16 +102,16 @@ theorem card_ker_rayClassToClassGroup_mul_index (𝔪 : Modulus K) :
   rw [← range_residueSignRayClass, ← hunits, ← hA, ← (residueSignRayClass 𝔪).ker.card_mul_index,
     Subgroup.index_ker, ker_residueSignRayClass, mul_comm]
 
-/-- When `𝔪.infinitePart = ∅`, the order of `(rayClassToClassGroup 𝔪).ker` times the index of the
-congruent global units equals `#(𝓞 K ⧸ 𝔪.finitePart)ˣ`. -/
+/-- When {lean}`𝔪.infinitePart = ∅`, the order of {lean}`(rayClassToClassGroup 𝔪).ker` times the
+index of the congruent global units equals {lean}`Nat.card (𝓞 K ⧸ 𝔪.finitePart)ˣ`. -/
 theorem card_ker_rayClassToClassGroup_mul_index_of_infinitePart_eq_empty {𝔪 : Modulus K}
     (h : 𝔪.infinitePart = ∅) :
     Nat.card (rayClassToClassGroup 𝔪).ker * (unitsCongruenceSubgroup 𝔪).index =
       Nat.card (𝓞 K ⧸ 𝔪.finitePart)ˣ := by
   simpa [h] using card_ker_rayClassToClassGroup_mul_index 𝔪
 
-/-- **The ray class number formula.**  The order of the ray class group, times the index of the
-units congruent to one modulo `𝔪`, is the class number times the number of residue units modulo the
+/-- *The ray class number formula.* The order of the ray class group, times the index of the units
+congruent to one modulo {lean}`𝔪`, is the class number times the number of residue units modulo the
 finite part times two for each real place of the infinite part. -/
 theorem card_rayClassGroup_mul_index (𝔪 : Modulus K) :
     Nat.card (RayClassGroup 𝔪) * (unitsCongruenceSubgroup 𝔪).index =
@@ -114,8 +122,9 @@ theorem card_rayClassGroup_mul_index (𝔪 : Modulus K) :
     Subgroup.card_top]
   ring
 
-/-- **The ray class number formula**, solved for the ray class number:
-`h_𝔪 = h · #(𝓞 K ⧸ 𝔪₀)ˣ · 2 ^ #𝔪∞ / [(𝓞 K)ˣ : unitsCongruenceSubgroup 𝔪]`. -/
+/-- *The ray class number formula*, solved for the ray class number:
+$`h_{\mathfrak{m}} = h \cdot \#(\mathcal{O} K / \mathfrak{m}_0)^\times \cdot 2^{\#\mathfrak{m}_\infty} / [(\mathcal{O} K)^\times : \operatorname{unitsCongruenceSubgroup}(\mathfrak{m})]`.
+-/
 theorem card_rayClassGroup (𝔪 : Modulus K) :
     Nat.card (RayClassGroup 𝔪) =
       Nat.card (ClassGroup (𝓞 K)) *
@@ -123,9 +132,9 @@ theorem card_rayClassGroup (𝔪 : Modulus K) :
           (unitsCongruenceSubgroup 𝔪).index :=
   Nat.eq_div_of_mul_eq_left Subgroup.FiniteIndex.index_ne_zero (card_rayClassGroup_mul_index 𝔪)
 
-/-- **The narrow class number formula.**  At the narrow modulus there are no residue units to count,
+/-- *The narrow class number formula.*  At the narrow modulus there are no residue units to count,
 and the units congruent to one are the totally positive units, so
-`h⁺ · [(𝓞 K)ˣ : (𝓞 K)ˣ⁺] = h · 2 ^ r₁`. -/
+$`h^+ \cdot [(\mathcal{O} K)^x : (\mathcal{O} K)^{x+}] = h \cdot 2^r_1`. -/
 theorem card_rayClassGroup_narrowModulus_mul_index :
     Nat.card (RayClassGroup (narrowModulus K)) *
         (totallyPositiveIntegerUnits (K := K)).index =
@@ -144,8 +153,8 @@ theorem card_rayClassGroup_narrowModulus_mul_index :
 
 /-! ### The ray class group is not the product of its pieces -/
 
-/-- **The ray class number equals the product of the class number, the number of residue units and
-the number of sign patterns exactly when every integer unit is congruent to one modulo `𝔪`.**
+/-- *The ray class number equals the product of the class number, the number of residue units and
+the number of sign patterns exactly when every integer unit is congruent to one modulo {lean}`𝔪`.*
 Otherwise it is smaller by a factor of the index of the units congruent to one. -/
 theorem card_rayClassGroup_eq_iff (𝔪 : Modulus K) :
     Nat.card (RayClassGroup 𝔪) =
@@ -155,8 +164,8 @@ theorem card_rayClassGroup_eq_iff (𝔪 : Modulus K) :
   rw [← Subgroup.index_eq_one, ← card_rayClassGroup_mul_index, eq_comm,
     Nat.mul_eq_left Finite.card_pos.ne']
 
-/-- **The ray class group is in bijection with the product of the residue units, the sign patterns
-and the class group exactly when every integer unit is congruent to one modulo `𝔪`.**  This is a
+/-- *The ray class group is in bijection with the product of the residue units, the sign patterns
+and the class group exactly when every integer unit is congruent to one modulo {lean}`𝔪`.* This is a
 statement about cardinalities only; it does not assert that the group extension of the class group
 by the residue units and signs splits. -/
 theorem nonempty_rayClassGroup_equiv_prod_iff (𝔪 : Modulus K) :
@@ -166,10 +175,10 @@ theorem nonempty_rayClassGroup_equiv_prod_iff (𝔪 : Modulus K) :
   rw [← Finite.card_eq, ← card_rayClassGroup_eq_iff]
   simp [Nat.card_fun, mul_comm]
 
-/-- **The ray class group is not the direct product of the residue units, the sign patterns and the
-class group** as soon as some integer unit is not congruent to one modulo `𝔪`, for instance when `𝔪`
-selects a real place (`unitsCongruenceSubgroup_ne_top`).  The residues and signs of the integer
-units glue the three factors together. -/
+/-- *The ray class group is not the direct product of the residue units, the sign patterns and the
+class group* as soon as some integer unit is not congruent to one modulo {lean}`𝔪`, for instance
+when {lean}`𝔪` selects a real place ({name}`unitsCongruenceSubgroup_ne_top`). The residues and signs
+of the integer units glue the three factors together. -/
 theorem isEmpty_rayClassGroup_mulEquiv_prod {𝔪 : Modulus K} (h𝔪 : unitsCongruenceSubgroup 𝔪 ≠ ⊤) :
     IsEmpty (RayClassGroup 𝔪 ≃*
       ((𝓞 K ⧸ 𝔪.finitePart)ˣ × (𝔪.infinitePart → ℤˣ)) × ClassGroup (𝓞 K)) :=

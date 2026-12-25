@@ -9,25 +9,31 @@ public import Mathlib.Basic.Complex.Basic
 public import Mathlib.NumberTheory.MulChar.Basic
 public import TauCeti.NumberTheory.NumberField.ResidueDegree
 import TauCeti.NumberTheory.MulChar.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue characters with prescribed orders and triviality on roots of unity
 
-Given an ideal containing a rational level `M`, one can prescribe the same order for the
+Given an ideal containing a rational level $`M`, one can prescribe the same order for the
 characters at the primes dividing that ideal, and take the principal character elsewhere. A
-sufficient congruence on the rational primes dividing `M` guarantees that the characters can
+sufficient congruence on the rational primes dividing $`M` guarantees that the characters can
 be made trivial on a prescribed subgroup of roots of unity in each residue field. This is
 useful for choosing a tame part compatible with global roots of unity.
 
-`Ideal.exists_residueCharacterFamily` uses `MulChar.exists_mulChar_orderOf` and
-`MulChar.forall_apply_eq_one_of_pow_eq_one_iff` to impose the order and torsion conditions.
+{forward}`Ideal.exists_residueCharacterFamily` uses {name}`MulChar.exists_mulChar_orderOf` and
+{name}`MulChar.forall_apply_eq_one_of_pow_eq_one_iff` to impose the order and torsion conditions.
 
 ## References
 
-* The local order and triviality conditions follow the choice `New.Data.chiMLocal` in
-  `New/Derivatives/Field/ChosenPlaces.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-  (Apache 2.0, Copyright 2026 Anthropic, PBC) at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`.
+* The local order and triviality conditions follow the choice the source's definition of the local
+  character in [New/Derivatives/Field/ChosenPlaces.lean][ChosenPlaces] of
+  [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic,
+  PBC) at commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[ChosenPlaces]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/ChosenPlaces.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -37,10 +43,11 @@ open scoped NumberField
 
 namespace Ideal
 
-/-- Let `I` contain the rational integer `M`. If `r * m` divides `p - 1` for every rational
-prime `p` dividing `M`, there is a family of complex residue characters of order `m` at all
-primes containing `I`, principal elsewhere, and trivial on `r`-torsion at every prime.
-The primes containing `I` are finite when `M ≠ 0`, by `Ideal.finite_factors`. -/
+/-- Let {lean}`I` contain the rational integer {lean}`M`. If $`r \cdot m` divides $`p - 1` for every
+rational prime $`p` dividing {lean}`M`, there is a family of complex residue characters of order
+{lean}`m` at all primes containing {lean}`I`, principal elsewhere, and trivial on {lean}`r`-torsion
+at every prime. The primes containing {lean}`I` are finite when $`M \ne 0`, by
+{name (scope := "Mathlib.RingTheory.DedekindDomain.Factorization")}`Ideal.finite_factors`. -/
 theorem exists_residueCharacterFamily {K : Type*} [Field K] [NumberField K] (I : Ideal (𝓞 K))
     {M r m : ℕ} (hM : (M : 𝓞 K) ∈ I) (h : ∀ p : ℕ, p.Prime → p ∣ M → r * m ∣ p - 1) :
     ∃ ω : (v : HeightOneSpectrum (𝓞 K)) → MulChar (𝓞 K ⧸ v.asIdeal) ℂ,

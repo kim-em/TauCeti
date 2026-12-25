@@ -7,6 +7,9 @@ module
 
 public import Mathlib.FieldTheory.Normal.Closure
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramifiedness at infinity in composita and normal closures
@@ -20,14 +23,14 @@ This supplies the archimedean part of passing from an everywhere-unramified exte
 everywhere-unramified Galois extension. In particular it applies to the second step of a Hilbert
 class-field tower, where transfer is applied over the original ground field.
 
-The compositum theorem `IsUnramifiedAtInfinitePlaces.iSup` and preservation under embedding
-images `AlgHom.isUnramifiedAtInfinitePlaces_fieldRange` give the normal-closure result.
+The compositum theorem {forward}`IsUnramifiedAtInfinitePlaces.iSup` and preservation under embedding
+images {forward}`AlgHom.isUnramifiedAtInfinitePlaces_fieldRange` give the normal-closure result.
 The ambient field need only be algebraic over the ground field; it need not be normal or
 algebraically closed. No number-field hypothesis is needed.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9, and Chapter VI, §7.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9, and Chapter VI, §7.
 -/
 
 public noncomputable section

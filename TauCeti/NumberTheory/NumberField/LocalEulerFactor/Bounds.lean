@@ -9,17 +9,21 @@ public import TauCeti.NumberTheory.NumberField.LocalEulerFactor.Basic
 public import TauCeti.NumberTheory.NumberField.PrimeIdeal
 public import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for local Euler factors at one
 
-For a rational prime `p`, the local Euler factor of a number field of degree `n` lies
-between one and `(p / (p - 1)) ^ n`. Equality in the upper bound characterizes complete
+For a rational prime $`p`, the local Euler factor of a number field of degree $`n` lies
+between one and $`(p / (p - 1))^n`. Equality in the upper bound characterizes complete
 splitting, without a Galois hypothesis. These estimates control the contribution of a
 small rational prime in explicit bounds for Dedekind zeta residues.
 
-The product defining `localEulerFactorAtOne` is expressed as a finite product over the
-primes above `p`. In the inert case it is a single factor with norm `p ^ n`.
+The product defining {forward_lean (ns := TauCeti.NumberField)}`localEulerFactorAtOne` is expressed
+as a finite product over the primes above $`p`. In the inert case it is a single factor with norm
+$`p^n`.
 
 ## References
 
@@ -47,7 +51,8 @@ theorem one_le_localEulerFactorAtOne (p : ℕ) : 1 ≤ localEulerFactorAtOne K p
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
-/-- For a prime input, the defining `finprod` is the finite product over the primes above it. -/
+/-- For a prime input, the defining {name}`finprod` is the finite product over the primes above it.
+-/
 theorem localEulerFactorAtOne_eq_prod :
     localEulerFactorAtOne K p = ∏ P ∈ heightOneSpectrumPrimesOverFinset K p,
       (1 - (absNorm P.asIdeal : ℝ)⁻¹)⁻¹ := by
@@ -58,8 +63,8 @@ theorem localEulerFactorAtOne_eq_prod :
     exact mem_heightOneSpectrumPrimesOverFinset_iff.symm
   rw [localEulerFactorAtOne_eq_finprod, hset, finprod_mem_coe_finset]
 
-/-- Bounding each factor by `p / (p - 1)` gives an upper bound using the number of
-primes above `p`, which can be sharper than the bound using the field degree. -/
+/-- Bounding each factor by $`p / (p - 1)` gives an upper bound using the number of
+primes above {lean}`p`, which can be sharper than the bound using the field degree. -/
 theorem localEulerFactorAtOne_le_pow_card :
     localEulerFactorAtOne K p ≤ ((p : ℝ) / (p - 1)) ^
       (heightOneSpectrumPrimesOverFinset K p).card := by
@@ -90,7 +95,8 @@ theorem localEulerFactorAtOne_le :
     (pow_le_pow_right₀ ((le_div_iff₀ (by linarith : 0 < (p : ℝ) - 1)).mpr
       (by linarith)) card_heightOneSpectrumPrimesOverFinset_le_finrank)
 
-/-- At a completely split prime, every local norm is `p` and there are `[K : ℚ]` factors. -/
+/-- At a completely split prime, every local norm is {lean}`p` and there are $`[K : \mathbb{Q}]`
+factors. -/
 theorem localEulerFactorAtOne_eq_of_ncard_primesOver_eq_finrank
     (hsplit : ((span {(p : ℤ)}).primesOver (𝓞 K)).ncard = finrank ℚ K) :
     localEulerFactorAtOne K p = ((p : ℝ) / (p - 1)) ^ finrank ℚ K := by
@@ -119,15 +125,15 @@ theorem localEulerFactorAtOne_eq_pow_iff :
   rw [← card_heightOneSpectrumPrimesOverFinset_eq_ncard]
   exact le_antisymm card_heightOneSpectrumPrimesOverFinset_le_finrank hle
 
-/-- The local Euler factor for the rational field is `p / (p - 1)`. -/
+/-- The local Euler factor for the rational field is $`p / (p - 1)`. -/
 @[simp]
 theorem localEulerFactorAtOne_rat : localEulerFactorAtOne ℚ p = (p : ℝ) / (p - 1) := by
   simpa using localEulerFactorAtOne_eq_of_ncard_primesOver_eq_finrank ℚ
     (by simpa using _root_.NumberField.ncard_primesOver_ringOfIntegers_rat p)
 
 omit [Fact p.Prime] in
-/-- A single unramified height-one prime above `p` gives the inert local factor.
-Primality of `p` follows from the singleton hypothesis. -/
+/-- A single unramified height-one prime above {lean}`p` gives the inert local factor.
+Primality of {lean}`p` follows from the singleton hypothesis. -/
 theorem localEulerFactorAtOne_eq_of_primesOver_eq_singleton (P : HeightOneSpectrum (𝓞 K))
     (hP : (span {(p : ℤ)}).primesOver (𝓞 K) = {P.asIdeal})
     (he : P.asIdeal.ramificationIdx ℤ = 1) :

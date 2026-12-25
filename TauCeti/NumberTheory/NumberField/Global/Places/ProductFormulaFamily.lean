@@ -13,20 +13,23 @@ import Mathlib.NumberTheory.NumberField.ProductFormula
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.FinitePlace.InfinitePlace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product formula family of a number field
 
-The places of a number field `K`, with the exponent `mult w` (`1` at a real place, `2` at a
-complex place) at an infinite place `w` and the exponent `1` at a finite place, form a product
-formula family (`TauCeti.isProductFormulaFamily_numberField`). The product formula is Mathlib's
-`NumberField.prod_abs_eq_one`; the members are pairwise inequivalent because equivalent infinite
-places, and equivalent finite places, are equal, and an infinite place is archimedean while a
-finite place is not.
+The places of a number field $`K`, with the exponent $`\operatorname{mult}(w)` ($`1` at a real
+place, $`2` at a complex place) at an infinite place $`w` and the exponent $`1` at a finite place,
+form a product formula family ({forward}`TauCeti.isProductFormulaFamily_numberField`). The product
+formula is Mathlib's {name}`NumberField.prod_abs_eq_one`; the members are pairwise inequivalent
+because equivalent infinite places, and equivalent finite places, are equal, and an infinite place
+is archimedean while a finite place is not.
 
 This is the product formula family with which a number field satisfies the axioms of Artin and
-Whaples. With the exponent `1` at a complex place the product formula fails: for
-`x = 3 / (1 + i)` in `ℚ(i)` the product is `(3 / √2) · 2 · (1 / 9) ≠ 1`.
+Whaples. With the exponent $`1` at a complex place the product formula fails: for
+$`x = 3 / (1 + i)` in $`\mathbb{Q}(i)` the product is $`(3 / \sqrt{2}) \cdot 2 \cdot (1 / 9) \ne 1`.
 
 ## References
 
@@ -42,8 +45,8 @@ namespace TauCeti
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- **The product formula family of a number field**: its infinite places, with exponent
-`mult w`, together with its finite places, with exponent `1`. -/
+/-- *The product formula family of a number field*: its infinite places, with exponent
+$`\operatorname{mult}(w)`, together with its finite places, with exponent $`1`. -/
 theorem isProductFormulaFamily_numberField :
     IsProductFormulaFamily
       (Sum.elim (fun w : InfinitePlace K ↦ w.val) fun w : FinitePlace K ↦ w.val)

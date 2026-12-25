@@ -9,55 +9,62 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.GaloisAction
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Basic
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.IntegralUnits
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-local component of a finite adele
 
-Let `L/K` be an extension of number fields and `v` a finite place of `K`. A finite adele `a` of
-`L` has a component `a_w ∈ L_w` at each of the finitely many places `w` of `L` above `v`. Read
-through the semi-local decomposition `K_v ⊗[K] L ≃ ∏_{w ∣ v} L_w`
-(`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`), this family is an element of
-the scalar extension `K_v ⊗[K] L`, and
+Let $`L/K` be an extension of number fields and $`v` a finite place of $`K`. A finite adele $`a` of
+$`L` has a component $`a_w \in L_w` at each of the finitely many places $`w` of $`L` above $`v`.
+Read through the semi-local decomposition $`K_v \otimes_{K} L \simeq \prod_{w \mid v} L_w`
+({name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`), this family is an element
+of the scalar extension $`K_v \otimes_{K} L`, and
 
-```text
+```
 finiteAdeleSemilocalHom L v : 𝔸_L^f → K_v ⊗[K] L
 ```
 
-is a ring homomorphism. It sends a diagonal field element `x ∈ L` to `1 ⊗ x`, and it is natural:
-it carries the extension map of finite adeles along a tower `L ⊆ M` to `id ⊗ (L → M)`, and the
-transport of finite adeles along a `K`-automorphism `σ` of `L` to `id ⊗ σ`. The ring `K_v ⊗[K] L`
-receives `K`-algebra maps out of `L` more easily than the product of completions does, so this
-is how the components above `v` of adeles are mapped into extensions of `K_v`, for instance into
-a separable closure of `K_v`.
+is a ring homomorphism. It sends a diagonal field element $`x \in L` to $`1 \otimes x`, and it is
+natural: it carries the extension map of finite adeles along a tower $`L \subseteq M` to
+$`id \otimes (L \to M)`, and the transport of finite adeles along a $`K`-automorphism $`\sigma` of
+$`L` to $`id \otimes \sigma`. The ring $`K_v \otimes_{K} L` receives $`K`-algebra maps out of $`L`
+more easily than the product of completions does, so this is how the components above $`v` of adeles
+are mapped into extensions of $`K_v`, for instance into a separable closure of $`K_v`.
 
-On units, the components above `v` of a finite idele form a unit of `K_v ⊗[K] L`
-(`finiteIdeleSemilocalHom`), and a finite idele is determined by these semi-local components.
-Conversely, a family of semi-local units which are integral at all but finitely many places is the
-family of semi-local components of a finite idele (`finiteIdeleOfSemilocalUnits`).
+On units, the components above $`v` of a finite idele form a unit of $`K_v \otimes_{K} L`
+({forward (full := TauCeti.finiteIdeleSemilocalHom)}`finiteIdeleSemilocalHom`), and a finite idele
+is determined by these semi-local components. Conversely, a family of semi-local units which are
+integral at all but finitely many places is the family of semi-local components of a finite idele
+({forward (full := TauCeti.finiteIdeleOfSemilocalUnits)}`finiteIdeleOfSemilocalUnits`).
 
 ## Main definitions
 
-* `TauCeti.finiteAdeleSemilocalHom L v`: the components above `v` of a finite adele of `L`, as an
-  element of `K_v ⊗[K] L`.
-* `TauCeti.finiteIdeleSemilocalHom L v`: the components above `v` of a finite idele of `L`, as a
-  unit of `K_v ⊗[K] L`.
-* `TauCeti.finiteIdeleOfSemilocalUnits`: the finite idele with prescribed semi-local components.
+* {forward}`TauCeti.finiteAdeleSemilocalHom` applied to $`L` and $`v`: the components above $`v` of
+  a finite adele of $`L`, as an element of $`K_v \otimes_{K} L`.
+* {forward}`TauCeti.finiteIdeleSemilocalHom` applied to $`L` and $`v`: the components above $`v` of
+  a finite idele of $`L`, as a unit of $`K_v \otimes_{K} L`.
+* {forward}`TauCeti.finiteIdeleOfSemilocalUnits`: the finite idele with prescribed semi-local
+  components.
 
 ## Main results
 
-* `TauCeti.semilocalEquiv_finiteAdeleSemilocalHom`: under the semi-local decomposition it is the
-  family of components above `v`.
-* `TauCeti.finiteAdeleSemilocalHom_algebraMap`: it sends `x ∈ L` to `1 ⊗ x`.
-* `TauCeti.finiteAdeleSemilocalHom_finiteAdeleExtension`: naturality along a tower `L ⊆ M`.
-* `TauCeti.finiteAdeleSemilocalHom_finiteAdeleEquiv`: naturality under `K`-automorphisms of `L`.
-* `TauCeti.eq_of_forall_finiteIdeleSemilocalHom_eq`: a finite idele is determined by its
+* {forward}`TauCeti.semilocalEquiv_finiteAdeleSemilocalHom`: under the semi-local decomposition it
+  is the family of components above $`v`.
+* {forward}`TauCeti.finiteAdeleSemilocalHom_algebraMap`: it sends $`x \in L` to $`1 \otimes x`.
+* {forward}`TauCeti.finiteAdeleSemilocalHom_finiteAdeleExtension`: naturality along a tower
+  $`L \subseteq M`.
+* {forward}`TauCeti.finiteAdeleSemilocalHom_finiteAdeleEquiv`: naturality under $`K`-automorphisms
+  of $`L`.
+* {forward}`TauCeti.eq_of_forall_finiteIdeleSemilocalHom_eq`: a finite idele is determined by its
   semi-local components.
-* `TauCeti.finiteIdeleSemilocalHom_map_finiteAdeleGaloisAction`: taking semi-local components of
-  finite ideles is Galois equivariant.
+* {forward}`TauCeti.finiteIdeleSemilocalHom_map_finiteAdeleGaloisAction`: taking semi-local
+  components of finite ideles is Galois equivariant.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Proposition (8.3), and Chapter VI, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Proposition (8.3), and Chapter VI, §2.
 -/
 
 public section
@@ -75,9 +82,10 @@ local notation "𝒪" => _root_.NumberField.RingOfIntegers
 variable {K : Type*} [Field K] [NumberField K] (L : Type*) [Field L] [NumberField L] [Algebra K L]
   (v : HeightOneSpectrum (𝒪 K))
 
-/-- **The semi-local component of a finite adele.** The components `a_w` of a finite adele `a` of
-`L` at the places `w` of `L` above the finite place `v` of `K`, read in `K_v ⊗[K] L` through the
-semi-local decomposition `K_v ⊗[K] L ≃ ∏_{w ∣ v} L_w`. -/
+/-- *The semi-local component of a finite adele.* The components $`a_w` of a finite adele $`a` of
+{lean}`L` at the places $`w` of {lean}`L` above the finite place {lean}`v` of {lean}`K`, read in
+$`K_v \otimes_{K} L` through the semi-local decomposition
+$`K_v \otimes_{K} L \simeq \prod_{w \mid v} L_w`. -/
 def finiteAdeleSemilocalHom : FiniteAdeleRing (𝒪 L) L →+* v.adicCompletion K ⊗[K] L :=
   (v.adicCompletionSemilocalEquiv K (𝒪 L) L).symm.toRingHom.comp
     (RingHom.pi fun w : {w : HeightOneSpectrum (𝒪 L) // w.asIdeal.LiesOver v.asIdeal} ↦
@@ -86,7 +94,7 @@ def finiteAdeleSemilocalHom : FiniteAdeleRing (𝒪 L) L →+* v.adicCompletion 
 variable {L v}
 
 /-- The semi-local component of a finite adele is the inverse semi-local decomposition of its
-family of components at the places above `v`. -/
+family of components at the places above {lean}`v`. -/
 theorem finiteAdeleSemilocalHom_apply (a : FiniteAdeleRing (𝒪 L) L) :
     finiteAdeleSemilocalHom L v a =
       (v.adicCompletionSemilocalEquiv K (𝒪 L) L).symm
@@ -94,14 +102,14 @@ theorem finiteAdeleSemilocalHom_apply (a : FiniteAdeleRing (𝒪 L) L) :
   (rfl)
 
 /-- Under the semi-local decomposition, the semi-local component of a finite adele is its family
-of components at the places above `v`. -/
+of components at the places above {lean}`v`. -/
 @[simp]
 theorem semilocalEquiv_finiteAdeleSemilocalHom (a : FiniteAdeleRing (𝒪 L) L) :
     v.adicCompletionSemilocalEquiv K (𝒪 L) L (finiteAdeleSemilocalHom L v a) =
       fun w : {w : HeightOneSpectrum (𝒪 L) // w.asIdeal.LiesOver v.asIdeal} ↦ a w.val := by
   rw [finiteAdeleSemilocalHom_apply, AlgEquiv.apply_symm_apply]
 
-/-- The semi-local component of a diagonal field element `x` is `1 ⊗ x`. -/
+/-- The semi-local component of a diagonal field element {lean}`x` is $`1 \otimes x`. -/
 @[simp]
 theorem finiteAdeleSemilocalHom_algebraMap (x : L) :
     finiteAdeleSemilocalHom L v (algebraMap L _ x) = 1 ⊗ₜ[K] x := by
@@ -116,9 +124,9 @@ section Naturality
 
 variable {M : Type*} [Field M] [NumberField M] [Algebra K M]
 
-/-- A `K_v`-linear map `K_v ⊗[K] L → K_v ⊗[K] M` applied to semi-local components is continuous
-on the finite adeles of `L`, after the semi-local decomposition of `K_v ⊗[K] M`: both tensor
-products are finite-dimensional over `K_v`. -/
+/-- A $`K_v`-linear map $`K_v \otimes_{K} L \to K_v \otimes_{K} M` applied to semi-local components
+is continuous on the finite adeles of {lean}`L`, after the semi-local decomposition of
+$`K_v \otimes_{K} M`: both tensor products are finite-dimensional over $`K_v`. -/
 private theorem continuous_semilocalEquiv_linearMap_finiteAdeleSemilocalHom
     (φ : v.adicCompletion K ⊗[K] L →ₗ[v.adicCompletion K] v.adicCompletion K ⊗[K] M) :
     Continuous fun a : FiniteAdeleRing (𝒪 L) L ↦
@@ -139,8 +147,9 @@ private theorem continuous_semilocalEquiv_linearMap_finiteAdeleSemilocalHom
     finiteAdeleSemilocalHom_apply]
 
 omit [Algebra K L] in
-/-- Two ring homomorphisms from the finite adeles of `L` to `K_v ⊗[K] M` agree once they agree
-on `L` and are continuous after the semi-local decomposition, by strong approximation. -/
+/-- Two ring homomorphisms from the finite adeles of {lean}`L` to $`K_v \otimes_{K} M` agree once
+they agree on {lean}`L` and are continuous after the semi-local decomposition, by strong
+approximation. -/
 private theorem finiteAdeleSemilocal_ringHom_ext
     {f g : FiniteAdeleRing (𝒪 L) L →+* v.adicCompletion K ⊗[K] M}
     (hf : Continuous fun a ↦ v.adicCompletionSemilocalEquiv K (𝒪 M) M (f a))
@@ -151,9 +160,9 @@ private theorem finiteAdeleSemilocal_ringHom_ext
       (funext fun x ↦ congrArg (v.adicCompletionSemilocalEquiv K (𝒪 M) M) (h x))) a
 
 variable (v) in
-/-- **Naturality under isomorphisms**: transporting a finite adele of `L` along a `K`-algebra
-isomorphism `e : L ≃ M`, for instance a `K`-automorphism of `L`, applies `id ⊗ e` to its
-semi-local component. -/
+/-- *Naturality under isomorphisms*: transporting a finite adele of {lean}`L` along a
+{lean}`K`-algebra isomorphism $`e : L \simeq M`, for instance a {lean}`K`-automorphism of {lean}`L`,
+applies $`id \otimes e` to its semi-local component. -/
 theorem finiteAdeleSemilocalHom_finiteAdeleEquiv (e : L ≃ₐ[K] M) (a : FiniteAdeleRing (𝒪 L) L) :
     finiteAdeleSemilocalHom M v (GlobalNumberFields.finiteAdeleEquiv L M e.toRingEquiv a) =
       Algebra.TensorProduct.map (AlgHom.id (v.adicCompletion K) (v.adicCompletion K))
@@ -179,8 +188,9 @@ theorem finiteAdeleSemilocalHom_finiteAdeleEquiv (e : L ≃ₐ[K] M) (a : Finite
 variable [Algebra L M] [IsScalarTower K L M]
 
 variable (v) in
-/-- **Naturality along a tower `L ⊆ M`**: the semi-local component of the extension to `M` of a
-finite adele of `L` is the image of its semi-local component under `id ⊗ (L → M)`. -/
+/-- *Naturality along a tower $`L \subseteq M`*: the semi-local component of the extension to
+{lean}`M` of a finite adele of {lean}`L` is the image of its semi-local component under
+$`id \otimes (L \to M)`. -/
 theorem finiteAdeleSemilocalHom_finiteAdeleExtension (a : FiniteAdeleRing (𝒪 L) L) :
     finiteAdeleSemilocalHom M v (finiteAdeleExtension (𝒪 L) L (𝒪 M) M a) =
       Algebra.TensorProduct.map (AlgHom.id (v.adicCompletion K) (v.adicCompletion K))
@@ -213,15 +223,16 @@ universe u
 variable {K : Type u} [Field K] [NumberField K] (L : Type u) [Field L] [NumberField L]
   [Algebra K L] (v : HeightOneSpectrum (𝒪 K))
 
-/-- **The semi-local component of a finite idele.** The components of a finite idele of `L` at
-the places of `L` above the finite place `v` of `K`, as a unit of `K_v ⊗[K] L`. -/
+/-- *The semi-local component of a finite idele.* The components of a finite idele of {lean}`L` at
+the places of {lean}`L` above the finite place {lean}`v` of {lean}`K`, as a unit of
+$`K_v \otimes_{K} L`. -/
 def finiteIdeleSemilocalHom : (FiniteAdeleRing (𝒪 L) L)ˣ →* (v.adicCompletion K ⊗[K] L)ˣ :=
   Units.map (finiteAdeleSemilocalHom L v)
 
 variable {L v}
 
-/-- The semi-local component of a finite idele, as a unit of `K_v ⊗[K] L`, has the semi-local
-component of the underlying finite adele as its value. -/
+/-- The semi-local component of a finite idele, as a unit of $`K_v \otimes_{K} L`, has the
+semi-local component of the underlying finite adele as its value. -/
 @[simp]
 theorem coe_finiteIdeleSemilocalHom (a : (FiniteAdeleRing (𝒪 L) L)ˣ) :
     (finiteIdeleSemilocalHom L v a : v.adicCompletion K ⊗[K] L) =
@@ -229,14 +240,14 @@ theorem coe_finiteIdeleSemilocalHom (a : (FiniteAdeleRing (𝒪 L) L)ˣ) :
   (rfl)
 
 /-- Under the semi-local decomposition, the semi-local component of a finite idele is its family
-of components at the places above `v`. -/
+of components at the places above {lean}`v`. -/
 theorem semilocalEquiv_finiteIdeleSemilocalHom (a : (FiniteAdeleRing (𝒪 L) L)ˣ)
     (w : {w : HeightOneSpectrum (𝒪 L) // w.asIdeal.LiesOver v.asIdeal}) :
     v.adicCompletionSemilocalEquiv K (𝒪 L) L (finiteIdeleSemilocalHom L v a) w =
       (a : FiniteAdeleRing (𝒪 L) L) w.val := by
   rw [coe_finiteIdeleSemilocalHom, semilocalEquiv_finiteAdeleSemilocalHom]
 
-/-- **A finite idele is determined by its semi-local components.** -/
+/-- *A finite idele is determined by its semi-local components.* -/
 theorem eq_of_forall_finiteIdeleSemilocalHom_eq {a b : (FiniteAdeleRing (𝒪 L) L)ˣ}
     (h : ∀ v : HeightOneSpectrum (𝒪 K),
       finiteIdeleSemilocalHom L v a = finiteIdeleSemilocalHom L v b) :
@@ -247,9 +258,9 @@ theorem eq_of_forall_finiteIdeleSemilocalHom_eq {a b : (FiniteAdeleRing (𝒪 L)
     h (w.under (𝒪 K))]
 
 variable (v) in
-/-- **Taking semi-local components is Galois equivariant.** The semi-local component of the
-transport of a finite idele along `σ ∈ Aut(L/K)` is the image of its semi-local component under
-`id ⊗ σ`. -/
+/-- *Taking semi-local components is Galois equivariant.* The semi-local component of the transport
+of a finite idele along $`\sigma \in \operatorname{Aut}(L/K)` is the image of its semi-local
+component under $`id \otimes \sigma`. -/
 theorem finiteIdeleSemilocalHom_map_finiteAdeleGaloisAction (σ : L ≃ₐ[K] L)
     (a : (FiniteAdeleRing (𝒪 L) L)ˣ) :
     finiteIdeleSemilocalHom L v
@@ -263,9 +274,10 @@ theorem finiteIdeleSemilocalHom_map_finiteAdeleGaloisAction (σ : L ≃ₐ[K] L)
   simpa [GlobalNumberFields.finiteAdeleGaloisAction_apply,
     finiteAdeleSemilocalHom_finiteAdeleEquiv] using (DFunLike.congr_fun h _).symm
 
-/-- **The finite idele with prescribed semi-local components.** A family of units
-`y v ∈ (K_v ⊗[K] L)ˣ`, integral in every component for all but finitely many `v`, assembles to a
-finite idele of `L` whose component at a place `w` above `v` is the component of `y v` at `w`. -/
+/-- *The finite idele with prescribed semi-local components.* A family of units
+$`y v \in (K_v \otimes_{K} L)^x`, integral in every component for all but finitely many $`v`,
+assembles to a finite idele of {lean}`L` whose component at a place $`w` above $`v` is the component
+of $`y(v)` at $`w`. -/
 def finiteIdeleOfSemilocalUnits (y : ∀ v : HeightOneSpectrum (𝒪 K), (v.adicCompletion K ⊗[K] L)ˣ)
     (hy : ∀ᶠ v in Filter.cofinite, y v ∈ semilocalIntegralUnits L v) :
     (FiniteAdeleRing (𝒪 L) L)ˣ :=
@@ -279,8 +291,9 @@ def finiteIdeleOfSemilocalUnits (y : ∀ v : HeightOneSpectrum (𝒪 K), (v.adic
       exact adicCompletionIntegers.mem_units_iff_valued_eq_one.2
         ((mem_semilocalIntegralUnits_iff _ _).1 hw ⟨w, inferInstance⟩))
 
-/-- The component of `finiteIdeleOfSemilocalUnits y hy` at a place `w` of `L` is the component
-at `w` of the prescribed unit `y v`, for `v` the place of `K` below `w`. -/
+/-- The component of {lean}`finiteIdeleOfSemilocalUnits y hy` at a place {lean}`w` of {lean}`L` is
+the component at {lean}`w` of the prescribed unit $`y(v)`, for $`v` the place of {lean}`K` below
+{lean}`w`. -/
 @[simp]
 theorem coe_finiteIdeleOfSemilocalUnits_apply
     (y : ∀ v : HeightOneSpectrum (𝒪 K), (v.adicCompletion K ⊗[K] L)ˣ)
@@ -293,8 +306,8 @@ theorem coe_finiteIdeleOfSemilocalUnits_apply
   -- in the definition of `finiteIdeleOfSemilocalUnits`
   (rfl)
 
-/-- The semi-local components of `finiteIdeleOfSemilocalUnits y hy` are the prescribed units
-`y v`. -/
+/-- The semi-local components of {lean}`finiteIdeleOfSemilocalUnits y hy` are the prescribed units
+{lean}`y v`. -/
 @[simp]
 theorem finiteIdeleSemilocalHom_finiteIdeleOfSemilocalUnits
     (y : ∀ v : HeightOneSpectrum (𝒪 K), (v.adicCompletion K ⊗[K] L)ˣ)

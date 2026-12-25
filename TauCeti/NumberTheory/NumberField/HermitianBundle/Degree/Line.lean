@@ -9,35 +9,42 @@ public import TauCeti.NumberTheory.NumberField.HermitianBundle.Degree.Tensor
 
 import TauCeti.LinearAlgebra.TensorProduct.Separation
 import TauCeti.RingTheory.PicardGroup.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Arakelov degree of a hermitian line
 
-For a hermitian line `(E, h)` over the ring of integers `𝓞 K` of a number field, every nonzero
-section `s` computes the same degree `log #(E / 𝓞 K • s) - Σ_σ log ‖s‖_σ`
-(`TauCeti.HermitianMetric.sectionDegree_eq_sectionDegree`, the product formula). This file names
-that common value `TauCeti.HermitianMetric.lineDegree h`, the **Arakelov degree** `deg^(Ē)`, and
-proves that it is an invariant of the isometry class and additive on tensor products.
+For a hermitian line $`(E, h)` over the ring of integers $`\mathcal{O} K` of a number field, every
+nonzero section $`s` computes the same degree
+$`\log \#(E / \mathcal{O} K \cdot s) - \sum_\sigma \log \|s\|_\sigma`
+({name}`TauCeti.HermitianMetric.sectionDegree_eq_sectionDegree`, the product formula). This file
+names that common value {forward}`TauCeti.HermitianMetric.lineDegree` applied to $`h`, the *Arakelov
+degree* $`\deg^{\bar{E}}`, and proves that it is an invariant of the isometry class and additive on
+tensor products.
 
 ## Main definitions
 
-* `TauCeti.HermitianMetric.lineDegree`: the Arakelov degree of a hermitian line, the degree
+* {forward}`TauCeti.HermitianMetric.lineDegree`: the Arakelov degree of a hermitian line, the degree
   computed with a chosen nonzero section.
 
 ## Main results
 
-* `TauCeti.HermitianMetric.lineDegree_eq_sectionDegree`: on a line, the degree computed with any
-  nonzero section.
-* `TauCeti.HermitianMetric.IsometryEquiv.lineDegree_eq`: isometric lines have the same degree.
-* `TauCeti.HermitianMetric.lineDegree_tmul`: `deg^(L ⊗ M) = deg^(L) + deg^(M)` for invertible
-  `L` and `M`.
-* `TauCeti.HermitianMetric.lineDegree_rescale`: `deg^(L(c)) = deg^(L) + [K : ℚ] c`.
-* `TauCeti.HermitianMetric.lineDegree_trivial`: `deg^(Ō_K) = 0`.
+* {forward}`TauCeti.HermitianMetric.lineDegree_eq_sectionDegree`: on a line, the degree computed
+  with any nonzero section.
+* {forward}`TauCeti.HermitianMetric.IsometryEquiv.lineDegree_eq`: isometric lines have the same
+  degree.
+* {forward}`TauCeti.HermitianMetric.lineDegree_tmul`: $`\deg^{L \otimes M} = \deg^L + \deg^M` for
+  invertible $`L` and $`M`.
+* {forward}`TauCeti.HermitianMetric.lineDegree_rescale`:
+  $`\deg^{L(c)} = \deg^L + [K : \mathbb{Q}] c`.
+* {forward}`TauCeti.HermitianMetric.lineDegree_trivial`: $`\deg^{\bar{O}_K} = 0`.
 
 ## References
 
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127, §1.1–1.2.
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127, §1.1–1.2.
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795, Appendice A.3.
 -/
 
@@ -51,14 +58,14 @@ namespace TauCeti.HermitianMetric
 variable {K : Type*} [Field K] [NumberField K] {E F : Type*} [AddCommGroup E] [Module (𝓞 K) E]
   [AddCommGroup F] [Module (𝓞 K) F] (h : HermitianMetric K E) (h' : HermitianMetric K F)
 
-/-- The **Arakelov degree of a hermitian line** `(E, h)`: the degree
-`log #(E / 𝓞 K • s) - Σ_σ log ‖s‖_σ` computed with a chosen nonzero section `s` (with `s = 0` if
-`E = 0`). On a line every nonzero section gives the same value
-(`TauCeti.HermitianMetric.lineDegree_eq_sectionDegree`). -/
+/-- The *Arakelov degree of a hermitian line* $`(E, h)`: the degree
+$`\log \#(E / \mathcal{O} K \cdot s) - \sum_\sigma \log \|s\|_\sigma` computed with a chosen nonzero
+section $`s` (with $`s = 0` if $`E = 0`). On a line every nonzero section gives the same value
+({forward}`TauCeti.HermitianMetric.lineDegree_eq_sectionDegree`). -/
 def lineDegree : ℝ :=
   h.sectionDegree (Classical.epsilon fun s : E ↦ s ≠ 0)
 
-/-- **The degree of a line is computed by any nonzero section.** -/
+/-- *The degree of a line is computed by any nonzero section.* -/
 theorem lineDegree_eq_sectionDegree [Module.Finite (𝓞 K) E] [Module.Flat (𝓞 K) E]
     (hE : Module.finrank K (K ⊗[𝓞 K] E) = 1) {s : E} (hs : s ≠ 0) :
     h.lineDegree = h.sectionDegree s :=
@@ -70,7 +77,7 @@ theorem lineDegree_eq_sectionDegree_of_invertible [Module.Invertible (𝓞 K) E]
   h.lineDegree_eq_sectionDegree (Module.Invertible.finrank_eq_one K (K ⊗[𝓞 K] E)) hs
 
 variable {h h'} in
-/-- **Isometric lines have the same degree.** -/
+/-- *Isometric lines have the same degree.* -/
 theorem IsometryEquiv.lineDegree_eq [Module.Finite (𝓞 K) E] [Module.Flat (𝓞 K) E]
     (hE : Module.finrank K (K ⊗[𝓞 K] E) = 1) (e : IsometryEquiv h h') :
     h.lineDegree = h'.lineDegree := by
@@ -85,8 +92,8 @@ theorem IsometryEquiv.lineDegree_eq [Module.Finite (𝓞 K) E] [Module.Flat (�
   rw [h.lineDegree_eq_sectionDegree hE hs, ← IsometryEquiv.sectionDegree_map h e s,
     h'.lineDegree_eq_sectionDegree hF ((map_ne_zero_iff e e.toLinearEquiv.injective).2 hs)]
 
-/-- **Additivity of the degree on tensor products**: `deg^(L ⊗ M) = deg^(L) + deg^(M)` for
-invertible `𝓞 K`-modules `L` and `M`. -/
+/-- *Additivity of the degree on tensor products*: $`\deg^{L \otimes M} = \deg^L + \deg^M` for
+invertible {lean}`𝓞 K`-modules $`L` and $`M`. -/
 @[simp]
 theorem lineDegree_tmul [Module.Invertible (𝓞 K) E] [Module.Invertible (𝓞 K) F] :
     (h.tmul h').lineDegree = h.lineDegree + h'.lineDegree := by
@@ -101,15 +108,15 @@ theorem lineDegree_tmul [Module.Invertible (𝓞 K) E] [Module.Invertible (𝓞 
     h.lineDegree_eq_sectionDegree_of_invertible hs, h'.lineDegree_eq_sectionDegree_of_invertible ht,
     h.sectionDegree_tmul h' hs ht]
 
-/-- Rescaling the metric by `e^{-c}` adds `[K : ℚ] c` to the degree of a nonzero flat bundle:
-both degrees are computed with the same chosen section. -/
+/-- Rescaling the metric by $`e^{-c}` adds $`[K : \mathbb{Q}] c` to the degree of a nonzero flat
+bundle: both degrees are computed with the same chosen section. -/
 @[simp]
 theorem lineDegree_rescale [Module.Flat (𝓞 K) E] [Nontrivial E] (c : ℝ) :
     (h.rescale c).lineDegree = h.lineDegree + Module.finrank ℚ K * c := by
   unfold lineDegree
   exact h.sectionDegree_rescale c (Classical.epsilon_spec (p := fun s : E ↦ s ≠ 0) (exists_ne 0))
 
-/-- The trivial hermitian line `Ō_K` has degree `0`. -/
+/-- The trivial hermitian line $`\bar{O}_K` has degree $`0`. -/
 @[simp]
 theorem lineDegree_trivial : (trivial K).lineDegree = 0 := by
   rw [(trivial K).lineDegree_eq_sectionDegree_of_invertible one_ne_zero, sectionDegree_trivial_one]

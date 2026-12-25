@@ -8,51 +8,59 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
 public import TauCeti.NumberTheory.NumberField.Quadratic.Model
 import TauCeti.Algebra.Algebra.Subalgebra.Adjoin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The order of conductor `f` in the model `ℚ(√d)`
+# The order of conductor $`f` in the model $`\mathbb{Q}(\sqrt{d})`
 
-Let `d` be a squarefree integer other than `1` and `K = ℚ(√d) = QuadraticAlgebra ℚ d 0`.
-Write `ω = √d` and let `ω_D` be the integral generator of `𝓞 K`. For each `f ≥ 1`, the order
-`O_f = ℤ + f 𝓞 K` of conductor `f` (`TauCeti.GlobalNumberFields.intAddMulOrder`) satisfies
+Let $`d` be a squarefree integer other than $`1` and $`K = \mathbb{Q}(\sqrt{d})`, i.e.
+{forward_lean}`QuadraticAlgebra ℚ d 0`. Write $`\omega = \sqrt{d}` and let $`\omega_D` be the
+integral generator of $`\mathcal{O} K`. For each $`f \ge 1`, the order
+$`O_f = \mathbb{Z} + f \mathcal{O} K` of conductor $`f`
+({name}`TauCeti.GlobalNumberFields.intAddMulOrder`) satisfies
 
-```text
+```
 O_f = ℤ + ℤ · f ω_D = ℤ[f ω_D].
 ```
 
-The choice of `ω_D` determines the coordinate test for membership in `O_f`.
+The choice of $`\omega_D` determines the coordinate test for membership in $`O_f`.
 
-* If `d ≢ 1 (mod 4)`, then `ω_D = ω`. We have `x ∈ O_f` iff `x.re ∈ ℤ` and `x.im ∈ fℤ`.
-* If `d ≡ 1 (mod 4)`, then `ω_D = (1 + ω)/2`. We have `x ∈ O_f` iff `x.re - x.im ∈ ℤ`
-  and `2 x.im ∈ fℤ`.
+* If $`d \not\equiv 1 \pmod{4}`, then $`\omega_D = \omega`. We have $`x \in O_f` iff
+  $`\operatorname{re}(x) \in \mathbb{Z}` and $`\operatorname{im}(x) \in f\mathbb{Z}`.
+* If $`d \equiv 1 (\operatorname{mod}(4))`, then $`\omega_D = (1 + \omega)/2`. We have $`x \in O_f`
+  iff $`\operatorname{re}(x) - \operatorname{im}(x) \in \mathbb{Z}` and
+  $`2 \operatorname{im}(x) \in f\mathbb{Z}`.
 
-For `f = 1` these criteria recover the integrality tests
-`QuadraticAlgebra.isIntegral_iff_of_mod_four_ne_one` and
-`QuadraticAlgebra.isIntegral_iff_of_mod_four_eq_one`.
+For $`f = 1` these criteria recover the integrality tests
+{name}`QuadraticAlgebra.isIntegral_iff_of_mod_four_ne_one` and
+{name}`QuadraticAlgebra.isIntegral_iff_of_mod_four_eq_one`.
 
 ## Main results
 
-* `QuadraticAlgebra.mem_intAddMulOrder_iff_exists_of_mod_four_ne_one`,
-  `QuadraticAlgebra.mem_intAddMulOrder_iff_exists_of_mod_four_eq_one`: the elements of `O_f` are the
-  `a + b f ω_D` with `a, b ∈ ℤ`.
-* `QuadraticAlgebra.mem_intAddMulOrder_iff_of_mod_four_ne_one`,
-  `QuadraticAlgebra.mem_intAddMulOrder_iff_of_mod_four_eq_one`: the coordinate tests.
-* `QuadraticAlgebra.toSubmodule_intAddMulOrder_eq_span_of_mod_four_ne_one`,
-  `QuadraticAlgebra.toSubmodule_intAddMulOrder_eq_span_of_mod_four_eq_one`:
-  `O_f = ℤ + ℤ · f ω_D` as `ℤ`-modules.
-* `QuadraticAlgebra.intAddMulOrder_eq_adjoin_of_mod_four_ne_one`,
-  `QuadraticAlgebra.intAddMulOrder_eq_adjoin_of_mod_four_eq_one`: `O_f = ℤ[f ω_D]`.
-* `QuadraticAlgebra.intAddMulOrder_two_eq_adjoin_omega_of_mod_four_eq_one`: `O_2 = ℤ[√d]` when
-  `d ≡ 1 (mod 4)`.
+* {forward}`QuadraticAlgebra.mem_intAddMulOrder_iff_exists_of_mod_four_ne_one`,
+  {forward}`QuadraticAlgebra.mem_intAddMulOrder_iff_exists_of_mod_four_eq_one`: the elements of
+  $`O_f` are the $`a + b f \omega_D` with $`a, b \in \mathbb{Z}`.
+* {forward}`QuadraticAlgebra.mem_intAddMulOrder_iff_of_mod_four_ne_one`,
+  {forward}`QuadraticAlgebra.mem_intAddMulOrder_iff_of_mod_four_eq_one`: the coordinate tests.
+* {forward}`QuadraticAlgebra.toSubmodule_intAddMulOrder_eq_span_of_mod_four_ne_one`,
+  {forward}`QuadraticAlgebra.toSubmodule_intAddMulOrder_eq_span_of_mod_four_eq_one`:
+  $`O_f = \mathbb{Z} + \mathbb{Z} \cdot f \omega_D` as $`\mathbb{Z}`-modules.
+* {forward}`QuadraticAlgebra.intAddMulOrder_eq_adjoin_of_mod_four_ne_one`,
+  {forward}`QuadraticAlgebra.intAddMulOrder_eq_adjoin_of_mod_four_eq_one`:
+  $`O_f = \mathbb{Z}[f \omega_D]`.
+* {forward}`QuadraticAlgebra.intAddMulOrder_two_eq_adjoin_omega_of_mod_four_eq_one`:
+  $`O_2 = \mathbb{Z}[\sqrt{d}]` when $`d \equiv 1 (\operatorname{mod}(4))`.
 
 ## Related results
 
-The general result for number fields with `𝓞 K = ℤ + ℤ θ` is
-`TauCeti.GlobalNumberFields.NumberFieldOrder.mem_intAddMulOrder_iff_exists_of_forall_exists`.
+The general result for number fields with $`\mathcal{O} K = \mathbb{Z} + \mathbb{Z} \theta` is
+{name}`TauCeti.GlobalNumberFields.NumberFieldOrder.mem_intAddMulOrder_iff_exists_of_forall_exists`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Lemma 7.2.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Lemma 7.2.
 -/
 
 public section
@@ -63,15 +71,15 @@ namespace QuadraticAlgebra
 
 variable {d : ℤ} [Fact (¬ IsSquare d)] {f : ℕ} [NeZero f] (hsf : Squarefree d)
 
-/-! ### The case `d ≢ 1 (mod 4)`: `O_f = ℤ + ℤ · f √d` -/
+/-! ### The case $`d \not\equiv 1 \pmod{4}`: $`O_f = \mathbb{Z} + \mathbb{Z} \cdot f \sqrt{d}` -/
 
 section ModFourNeOne
 
 variable (hd4 : d % 4 ≠ 1)
 include hsf hd4
 
-/-- **The order of conductor `f` in `ℚ(√d)`, `d ≢ 1 (mod 4)`.** Its elements are the
-`a + b f √d` with `a, b ∈ ℤ`. -/
+/-- *The order of conductor {lean}`f` in $`\mathbb{Q}(\sqrt{d})`, $`d \not\equiv 1 \pmod{4}`.* Its
+elements are the $`a + b f \sqrt{d}` with $`a, b \in \mathbb{Z}`. -/
 theorem mem_intAddMulOrder_iff_exists_of_mod_four_ne_one {x : QuadraticAlgebra ℚ (d : ℚ) 0} :
     x ∈ (intAddMulOrder (QuadraticAlgebra ℚ (d : ℚ) 0) f).toSubalgebra ↔
       ∃ a b : ℤ, x = a + b * (f * (ω : QuadraticAlgebra ℚ (d : ℚ) 0)) := by
@@ -79,15 +87,16 @@ theorem mem_intAddMulOrder_iff_exists_of_mod_four_ne_one {x : QuadraticAlgebra �
     (exists_eq_intCast_add_mul_ringOfIntegersEquiv_symm_omega hsf hd4),
     ringOfIntegersEquiv_symm_omega_coe]
 
-/-- For `d ≢ 1 (mod 4)`, an element `x` lies in the order of conductor `f` exactly when
-`x.re` is an integer and `x.im` is an integer multiple of `f`. -/
+/-- For $`d \not\equiv 1 \pmod{4}`, an element {lean}`x` lies in the order of conductor {lean}`f`
+exactly when {lean}`x.re` is an integer and {lean}`x.im` is an integer multiple of {lean}`f`. -/
 theorem mem_intAddMulOrder_iff_of_mod_four_ne_one (x : QuadraticAlgebra ℚ (d : ℚ) 0) :
     x ∈ (intAddMulOrder (QuadraticAlgebra ℚ (d : ℚ) 0) f).toSubalgebra ↔
       (∃ m : ℤ, x.re = m) ∧ ∃ n : ℤ, x.im = f * n := by
   rw [mem_intAddMulOrder_iff_exists_of_mod_four_ne_one hsf hd4]
   simp [QuadraticAlgebra.ext_iff, mul_comm, exists_and_left, exists_and_right]
 
-/-- **`O_f = ℤ + ℤ · f √d`** for `d ≢ 1 (mod 4)`, as `ℤ`-modules. -/
+/-- *$`O_f = \mathbb{Z} + \mathbb{Z} \cdot f \sqrt{d}`* for $`d \not\equiv 1 \pmod{4}`, as
+$`\mathbb{Z}`-modules. -/
 theorem toSubmodule_intAddMulOrder_eq_span_of_mod_four_ne_one :
     Subalgebra.toSubmodule (intAddMulOrder (QuadraticAlgebra ℚ (d : ℚ) 0) f).toSubalgebra =
       Submodule.span ℤ {1, (f : QuadraticAlgebra ℚ (d : ℚ) 0) * ω} := by
@@ -95,7 +104,7 @@ theorem toSubmodule_intAddMulOrder_eq_span_of_mod_four_ne_one :
     (exists_eq_intCast_add_mul_ringOfIntegersEquiv_symm_omega hsf hd4),
     ringOfIntegersEquiv_symm_omega_coe]
 
-/-- **`O_f = ℤ[f √d]`** for `d ≢ 1 (mod 4)`. -/
+/-- *$`O_f = \mathbb{Z}[f \sqrt{d}]`* for $`d \not\equiv 1 \pmod{4}`. -/
 theorem intAddMulOrder_eq_adjoin_of_mod_four_ne_one :
     (intAddMulOrder (QuadraticAlgebra ℚ (d : ℚ) 0) f).toSubalgebra =
       Algebra.adjoin ℤ {(f : QuadraticAlgebra ℚ (d : ℚ) 0) * ω} := by
@@ -105,15 +114,17 @@ theorem intAddMulOrder_eq_adjoin_of_mod_four_ne_one :
 
 end ModFourNeOne
 
-/-! ### The case `d ≡ 1 (mod 4)`: `O_f = ℤ + ℤ · f (1 + √d)/2` -/
+/-! ### The case $`d \equiv 1 (\operatorname{mod}(4))`:
+$`O_f = \mathbb{Z} + \mathbb{Z} \cdot f (1 + \sqrt{d})/2` -/
 
 section ModFourEqOne
 
 variable (hd4 : d % 4 = 1)
 include hsf hd4
 
-/-- **The order of conductor `f` in `ℚ(√d)`, `d ≡ 1 (mod 4)`.** Its elements are the
-`a + b f (1 + √d)/2` with `a, b ∈ ℤ`. -/
+/-- *The order of conductor {lean}`f` in $`\mathbb{Q}(\sqrt{d})`,
+$`d \equiv 1 (\operatorname{mod}(4))`.* Its elements are the $`a + b f (1 + \sqrt{d})/2` with
+$`a, b \in \mathbb{Z}`. -/
 theorem mem_intAddMulOrder_iff_exists_of_mod_four_eq_one {x : QuadraticAlgebra ℚ (d : ℚ) 0} :
     x ∈ (intAddMulOrder (QuadraticAlgebra ℚ (d : ℚ) 0) f).toSubalgebra ↔
       ∃ a b : ℤ, x = a + b * (f * ((1 + ω) / 2 : QuadraticAlgebra ℚ (d : ℚ) 0)) := by
@@ -121,8 +132,9 @@ theorem mem_intAddMulOrder_iff_exists_of_mod_four_eq_one {x : QuadraticAlgebra �
     (exists_eq_intCast_add_mul_ringOfIntegersEquivHalf_symm_omega hsf hd4),
     ringOfIntegersEquivHalf_symm_omega_coe_eq_one_add_omega_div_two]
 
-/-- For `d ≡ 1 (mod 4)`, an element `x` lies in the order of conductor `f` exactly when
-`x.re - x.im` is an integer and `2 x.im` is an integer multiple of `f`. -/
+/-- For $`d \equiv 1 (\operatorname{mod}(4))`, an element {lean}`x` lies in the order of conductor
+{lean}`f` exactly when {lean}`x.re - x.im` is an integer and {lean}`2 * x.im` is an integer multiple
+of {lean}`f`. -/
 theorem mem_intAddMulOrder_iff_of_mod_four_eq_one (x : QuadraticAlgebra ℚ (d : ℚ) 0) :
     x ∈ (intAddMulOrder (QuadraticAlgebra ℚ (d : ℚ) 0) f).toSubalgebra ↔
       (∃ m : ℤ, x.re - x.im = m) ∧ ∃ n : ℤ, 2 * x.im = f * n := by
@@ -136,7 +148,8 @@ theorem mem_intAddMulOrder_iff_of_mod_four_eq_one (x : QuadraticAlgebra ℚ (d :
     · linear_combination hm + hn / 2
     · linear_combination hn / 2
 
-/-- **`O_f = ℤ + ℤ · f (1 + √d)/2`** for `d ≡ 1 (mod 4)`, as `ℤ`-modules. -/
+/-- *$`O_f = \mathbb{Z} + \mathbb{Z} \cdot f (1 + \sqrt{d})/2`* for
+$`d \equiv 1 (\operatorname{mod}(4))`, as $`\mathbb{Z}`-modules. -/
 theorem toSubmodule_intAddMulOrder_eq_span_of_mod_four_eq_one :
     Subalgebra.toSubmodule (intAddMulOrder (QuadraticAlgebra ℚ (d : ℚ) 0) f).toSubalgebra =
       Submodule.span ℤ {1, (f : QuadraticAlgebra ℚ (d : ℚ) 0) * ((1 + ω) / 2)} := by
@@ -144,7 +157,7 @@ theorem toSubmodule_intAddMulOrder_eq_span_of_mod_four_eq_one :
     (exists_eq_intCast_add_mul_ringOfIntegersEquivHalf_symm_omega hsf hd4),
     ringOfIntegersEquivHalf_symm_omega_coe_eq_one_add_omega_div_two]
 
-/-- **`O_f = ℤ[f (1 + √d)/2]`** for `d ≡ 1 (mod 4)`. -/
+/-- *$`O_f = \mathbb{Z}[f (1 + \sqrt{d})/2]`* for $`d \equiv 1 (\operatorname{mod}(4))`. -/
 theorem intAddMulOrder_eq_adjoin_of_mod_four_eq_one :
     (intAddMulOrder (QuadraticAlgebra ℚ (d : ℚ) 0) f).toSubalgebra =
       Algebra.adjoin ℤ {(f : QuadraticAlgebra ℚ (d : ℚ) 0) * ((1 + ω) / 2)} := by
@@ -152,7 +165,8 @@ theorem intAddMulOrder_eq_adjoin_of_mod_four_eq_one :
     (exists_eq_intCast_add_mul_ringOfIntegersEquivHalf_symm_omega hsf hd4),
     ringOfIntegersEquivHalf_symm_omega_coe_eq_one_add_omega_div_two]
 
-/-- For `d ≡ 1 (mod 4)`, the order of conductor `2` is `ℤ[√d]`. -/
+/-- For $`d \equiv 1 (\operatorname{mod}(4))`, the order of conductor $`2` is
+$`\mathbb{Z}[\sqrt{d}]`. -/
 theorem intAddMulOrder_two_eq_adjoin_omega_of_mod_four_eq_one :
     (intAddMulOrder (QuadraticAlgebra ℚ (d : ℚ) 0) 2).toSubalgebra = Algebra.adjoin ℤ {ω} := by
   rw [intAddMulOrder_eq_adjoin_of_mod_four_eq_one hsf hd4, Nat.cast_ofNat,

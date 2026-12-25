@@ -8,33 +8,39 @@ module
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 public import Mathlib.RingTheory.RootsOfUnity.CyclotomicUnits
 public import TauCeti.NumberTheory.NumberField.LocalDepthOrder.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local-depth order in a prime-power cyclotomic field
 
-Let `K = ℚ(ζ)` with `ζ` a primitive `p ^ (k + 1)`-th root of unity, `p` prime. The prime `p` has
-exactly one prime above it, `𝔓 = (ζ - 1)`, totally ramified with `e(𝔓 | p) = p ^ k (p - 1)`, and
-`K` contains exactly `p ^ (k + 1)` roots of unity, doubled when `p` is odd. Along the levels
-`𝔓 ^ h` the local-depth order therefore depends only on the `p`-part:
+Let $`K = \mathbb{Q}(\zeta)` with $`\zeta` a primitive $`p^{k + 1}`-th root of unity, $`p` prime.
+The prime $`p` has exactly one prime above it, $`\mathfrak{P} = (\zeta - 1)`, totally ramified with
+$`e(\mathfrak{P} | p) = p^k (p - 1)`, and $`K` contains exactly $`p^{k + 1}` roots of unity, doubled
+when $`p` is odd. Along the levels $`\mathfrak{P}^h` the local-depth order therefore depends only on
+the $`p`-part:
 
-`r(𝔓 ^ h) = p ^ min(k + 1, max(0, ⌊h / (p ^ k (p - 1)) - 1 / (p - 1)⌋))`.
+$`r(\mathfrak{P}^h) = p^{\min(k + 1, \max(0, \lfloor h / (p^k (p - 1)) - 1 / (p - 1) \rfloor))}`.
 
-For the Gaussian field `ℚ(i)` (`p = 2`, `k = 1`, `𝔓 = (1 + i)` up to a unit) this is `1` for
-`h ≤ 3`, `2` for `h = 4, 5` and `4 = |μ(ℚ(i))|` for `h ≥ 6`; the ramification index `2` enters
-through the denominator.
+For the Gaussian field $`\mathbb{Q}(i)` ($`p = 2`, $`k = 1`, $`\mathfrak{P} = (1 + i)` up to a unit)
+this is $`1` for $`h \le 3`, $`2` for $`h = 4, 5` and $`4 = |\mu(\mathbb{Q}(i))|` for $`h \ge 6`;
+the ramification index $`2` enters through the denominator.
 
 ## Main results
 
-* `TauCeti.NumberField.localDepthExponent_span_zeta_sub_one_pow`: the exponent at `p` of the level
-  `𝔓 ^ h`.
-* `TauCeti.NumberField.localDepthExponent_span_zeta_sub_one_pow_eq_zero_of_ne`: the exponent at
-  every other `q` vanishes.
-* `TauCeti.NumberField.localDepthOrder_span_zeta_sub_one_pow`: the local-depth order of `𝔓 ^ h`.
+* {forward}`TauCeti.NumberField.localDepthExponent_span_zeta_sub_one_pow`: the exponent at $`p` of
+  the level $`\mathfrak{P}^h`.
+* {forward}`TauCeti.NumberField.localDepthExponent_span_zeta_sub_one_pow_eq_zero_of_ne`: the
+  exponent at every other $`q` vanishes.
+* {forward}`TauCeti.NumberField.localDepthOrder_span_zeta_sub_one_pow`: the local-depth order of
+  $`\mathfrak{P}^h`.
 
 ## References
 
-* H. Bass, J. Milnor and J.-P. Serre, *Solution of the congruence subgroup problem for `SLₙ`
-  (`n ≥ 3`) and `Sp₂ₙ` (`n ≥ 2`)*, Publ. Math. IHÉS 33 (1967), (3.3) and Theorem 3.6.
+* H. Bass, J. Milnor and J.-P. Serre, *Solution of the congruence subgroup problem for
+  $`\operatorname{SL}_n` ($`n \ge 3`) and $`\operatorname{Sp}_{2n}` ($`n \ge 2`)*, Publ. Math. IHÉS
+  33 (1967), (3.3) and Theorem 3.6.
 -/
 
 public section
@@ -47,8 +53,9 @@ namespace TauCeti.NumberField
 variable {p k : ℕ} [hp : Fact p.Prime] {K : Type*} [Field K] [NumberField K]
   [IsCyclotomicExtension {p ^ (k + 1)} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ (p ^ (k + 1)))
 
-/-- The truncated local-depth exponent at `p` of the level `(ζ - 1) ^ h` of
-`ℚ(ζ_{p ^ (k + 1)})` is `min(k + 1, max(0, ⌊h / (p ^ k (p - 1)) - 1 / (p - 1)⌋))`. -/
+/-- The truncated local-depth exponent at {lean}`p` of the level $`(\zeta - 1)^h` of
+$`\mathbb{Q}(\zeta_{p^{k + 1}})` is
+$`\min(k + 1, \max(0, \lfloor h / (p^k (p - 1)) - 1 / (p - 1)\rfloor))`. -/
 theorem localDepthExponent_span_zeta_sub_one_pow (h : ℕ) :
     localDepthExponent K (span {hζ.toInteger - 1} ^ h) p =
       min (k + 1) ⌊(h : ℚ) / (p ^ k * (p - 1) : ℕ) - 1 / ((p : ℚ) - 1)⌋.toNat := by
@@ -79,8 +86,8 @@ theorem localDepthExponent_span_zeta_sub_one_pow (h : ℕ) :
     ramificationIdx_span_zeta_sub_one p k hζ, le_min_iff]
 
 omit [IsCyclotomicExtension {p ^ (k + 1)} ℚ K] in
-/-- At a prime `q ≠ p`, the truncated local-depth exponent of the level `(ζ - 1) ^ h` vanishes,
-for `ζ` a primitive `p ^ (k + 1)`-th root of unity in any number field `K`. -/
+/-- At a prime $`q \ne p`, the truncated local-depth exponent of the level $`(\zeta - 1)^h`
+vanishes, for {lean}`ζ` a primitive $`p^{k + 1}`-th root of unity in any number field {lean}`K`. -/
 theorem localDepthExponent_span_zeta_sub_one_pow_eq_zero_of_ne (h : ℕ) {q : ℕ} (hqp : q ≠ p) :
     localDepthExponent K (span {hζ.toInteger - 1} ^ h) q = 0 := by
   by_cases hq : q.Prime
@@ -102,8 +109,8 @@ theorem localDepthExponent_span_zeta_sub_one_pow_eq_zero_of_ne (h : ℕ) {q : �
   · exact localDepthExponent_eq_zero_of_notMem_primeFactors _
       fun h ↦ hq (Nat.prime_of_mem_primeFactors h)
 
-/-- The local-depth order of the level `(ζ - 1) ^ h` of `ℚ(ζ_{p ^ (k + 1)})` is
-`p ^ min(k + 1, max(0, ⌊h / (p ^ k (p - 1)) - 1 / (p - 1)⌋))`. -/
+/-- The local-depth order of the level $`(\zeta - 1)^h` of $`\mathbb{Q}(\zeta_{p^{k + 1}})` is
+$`p^{\min(k + 1, \max(0, \lfloor h / (p^k (p - 1)) - 1 / (p - 1) \rfloor))}`. -/
 theorem localDepthOrder_span_zeta_sub_one_pow (h : ℕ) :
     localDepthOrder K (span {hζ.toInteger - 1} ^ h) =
       p ^ min (k + 1) ⌊(h : ℚ) / (p ^ k * (p - 1) : ℕ) - 1 / ((p : ℚ) - 1)⌋.toNat := by

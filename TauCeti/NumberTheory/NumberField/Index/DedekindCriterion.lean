@@ -11,44 +11,54 @@ import Mathlib.RingTheory.Conductor
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import TauCeti.Algebra.Polynomial.Map.ZMod
 import TauCeti.NumberTheory.NumberField.Index.Exponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dedekind's criterion
 
-Let `θ` be an integral primitive element of a number field `K`, with minimal polynomial
-`f = minpoly ℤ θ`, and let `p` be a prime. Factor the reduction of `f` modulo `p` as
+Let $`\theta` be an integral primitive element of a number field $`K`, with minimal polynomial
+$`f = \operatorname{minpoly}(\mathbb{Z}, \theta)`, and let $`p` be a prime. Factor the reduction of
+$`f` modulo $`p` as
 
-`f mod p = ∏ i, φ i ^ e i`,
+$`f \bmod p = \prod_i (\varphi i)^{e i}`,
 
-with the `φ i` distinct monic irreducible polynomials over `ZMod p` and every `e i > 0`. Choose
-lifts `Φ i : ℤ[X]` of the `φ i`. Then `f - ∏ i, Φ i ^ e i` reduces to zero modulo `p`, so it is
-`p H` for an integer polynomial `H` (`exists_C_mul_eq_minpoly_sub_prod`). **Dedekind's
-criterion** (`not_dvd_index_iff`) states that
+with the $`\varphi i` distinct monic irreducible polynomials over {forward_lean}`ZMod p` and every
+$`e i > 0`. Choose lifts $`\Phi i : \mathbb{Z}[X]` of the $`\varphi i`. Then
+$`f - \prod_i (\Phi i)^{e i}` reduces to zero modulo $`p`, so it is $`p H` for an integer polynomial
+$`H`
+({forward (full := TauCeti.NumberField.IntegralPrimitiveElement.exists_C_mul_eq_minpoly_sub_prod)}`exists_C_mul_eq_minpoly_sub_prod`).
+*Dedekind's criterion*
+({forward (full := TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_index_iff)}`not_dvd_index_iff`)
+states that
 
-`p ∤ [𝓞 K : ℤ[θ]]  ↔  ∀ i, e i = 1 ∨ ¬ φ i ∣ (H mod p)`.
+$`p \nmid [\mathcal{O} K : \mathbb{Z}[\theta]] \iff \forall i,\ e i = 1 \lor \neg (\varphi i \mid (H \bmod p))`.
 
-The criterion decides, from `f`, `p`, the factorisation of `f mod p` and any choice of lifts,
-whether `p` divides the index of the order `ℤ[θ]` in `𝓞 K`, that is, whether `ℤ[θ]` is
-`p`-maximal; in particular it makes the hypothesis of the Kummer–Dedekind theorem at `p`
-checkable. Its truth value does not depend on which lifts `Φ i`, and hence which `H`, are chosen
-(`forall_eq_one_or_not_dvd_map_iff`).
+The criterion decides, from $`f`, $`p`, the factorisation of $`f \bmod p` and any choice of lifts,
+whether $`p` divides the index of the order $`\mathbb{Z}[\theta]` in $`\mathcal{O} K`, that is,
+whether $`\mathbb{Z}[\theta]` is $`p`-maximal; in particular it makes the hypothesis of the
+Kummer–Dedekind theorem at $`p` checkable. Its truth value does not depend on which lifts $`\Phi i`,
+and hence which $`H`, are chosen
+({forward (full := TauCeti.NumberField.IntegralPrimitiveElement.forall_eq_one_or_not_dvd_map_iff)}`forall_eq_one_or_not_dvd_map_iff`).
 
 ## Main results
 
-* `TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_index_iff`: Dedekind's criterion.
-* `TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_index_of_forall_eq_one_or_not_dvd_map`,
-  `TauCeti.NumberField.IntegralPrimitiveElement.dvd_index_of_ne_one_of_dvd_map`: its sufficient
-  and its necessary direction.
-* `TauCeti.NumberField.IntegralPrimitiveElement.forall_eq_one_or_not_dvd_map_iff`: the criterion
-  does not depend on the lifts.
-* `TauCeti.NumberField.IntegralPrimitiveElement.exists_notMem_mul_mem_adjoin`: the element of
-  `ℤ[θ]` outside a prime above `p` that carries the sufficient direction.
-* `TauCeti.NumberField.IntegralPrimitiveElement.exists_aeval_eq_of_mem_adjoin_of_mem`: an
-  element of `ℤ[θ]` lying in a prime above `p` containing `Φ(θ)` is `Φ(θ) Q(θ) + p D(θ)`.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_index_iff`: Dedekind's criterion.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.not_dvd_index_of_forall_eq_one_or_not_dvd_map`,
+  {forward}`TauCeti.NumberField.IntegralPrimitiveElement.dvd_index_of_ne_one_of_dvd_map`: its
+  sufficient and its necessary direction.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.forall_eq_one_or_not_dvd_map_iff`: the
+  criterion does not depend on the lifts.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.exists_notMem_mul_mem_adjoin`: the element
+  of $`\mathbb{Z}[\theta]` outside a prime above $`p` that carries the sufficient direction.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.exists_aeval_eq_of_mem_adjoin_of_mem`: an
+  element of $`\mathbb{Z}[\theta]` lying in a prime above $`p` containing $`\Phi(\theta)` is
+  $`\Phi(\theta) Q(\theta) + p D(\theta)`.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, Theorem 6.1.4.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, Theorem 6.1.4.
 -/
 
 public section
@@ -62,9 +72,10 @@ variable {K : Type*} [Field K] [NumberField K] {p : ℕ}
 
 variable (θ : IntegralPrimitiveElement K)
 
-/-- **The minimal polynomial differs from the product of the lifts by a multiple of `p`.** If
-`minpoly ℤ θ` reduces to `∏ i, φ i ^ e i` modulo `p` and each `Φ i` lifts `φ i`, then
-`minpoly ℤ θ - ∏ i, Φ i ^ e i` is `p` times an integer polynomial `H`. -/
+/-- *The minimal polynomial differs from the product of the lifts by a multiple of {lean}`p`.* If
+$`\operatorname{minpoly}(\mathbb{Z}, \theta)` reduces to {lean}`∏ i, φ i ^ e i` modulo {lean}`p` and
+each $`\Phi i` lifts $`\varphi i`, then {lean}`minpoly ℤ θ.val - ∏ i, Φ i ^ e i` is {lean}`p` times
+an integer polynomial $`H`. -/
 theorem exists_C_mul_eq_minpoly_sub_prod {ι : Type*} [Fintype ι] {φ : ι → (ZMod p)[X]}
     {e : ι → ℕ} {Φ : ι → ℤ[X]}
     (hfact : (minpoly ℤ θ.val).map (Int.castRingHom (ZMod p)) = ∏ i, φ i ^ e i)
@@ -74,8 +85,8 @@ theorem exists_C_mul_eq_minpoly_sub_prod {ι : Type*} [Fintype ι] {φ : ι → 
     rw [hfact, Polynomial.map_prod]
     simp only [Polynomial.map_pow, hΦ])
 
-/-- Conversely, `p H = minpoly ℤ θ - ∏ i, Φ i ^ e i` recovers the factorisation of
-`minpoly ℤ θ` modulo `p` from the lifts. -/
+/-- Conversely, {lean}`C (p : ℤ) * H = minpoly ℤ θ.val - ∏ i, Φ i ^ e i` recovers the factorisation
+of $`\operatorname{minpoly}(\mathbb{Z}, \theta)` modulo {lean}`p` from the lifts. -/
 theorem map_minpoly_eq_prod_of_C_mul_eq {ι : Type*} [Fintype ι] {φ : ι → (ZMod p)[X]}
     {e : ι → ℕ} {Φ : ι → ℤ[X]} {H : ℤ[X]}
     (hΦ : ∀ i, (Φ i).map (Int.castRingHom (ZMod p)) = φ i)
@@ -88,7 +99,7 @@ theorem map_minpoly_eq_prod_of_C_mul_eq {ι : Type*} [Fintype ι] {φ : ι → (
   simp only [Polynomial.map_pow, hΦ] at h0
   exact sub_eq_zero.mp h0
 
-/-- Evaluating `C p * H = minpoly ℤ θ - ∏ i, Φ i ^ e i` at `θ`. -/
+/-- Evaluating {lean}`C (p : ℤ) * H = minpoly ℤ θ.val - ∏ i, Φ i ^ e i` at {lean}`θ`. -/
 theorem natCast_mul_aeval_eq_neg_prod {ι : Type*} [Fintype ι] {e : ι → ℕ} {Φ : ι → ℤ[X]}
     {H : ℤ[X]} (hH : C (p : ℤ) * H = minpoly ℤ θ.val - ∏ i, Φ i ^ e i) :
     (p : 𝓞 K) * aeval θ.val H = -∏ i, aeval θ.val (Φ i) ^ e i := by
@@ -100,9 +111,9 @@ section Prime
 
 variable [Fact p.Prime]
 
-/-- An element of `ℤ[θ]` lying in a proper ideal `P` of `𝓞 K` that contains `p` and `Φ(θ)`,
-where `Φ` reduces modulo `p` to an irreducible polynomial, is `Φ(θ) Q(θ) + p D(θ)` for integer
-polynomials `Q`, `D`. -/
+/-- An element of $`\mathbb{Z}[\theta]` lying in a proper ideal {lean}`P` of {lean}`𝓞 K` that
+contains {lean}`p` and $`\Phi(\theta)`, where {lean}`Φ` reduces modulo {lean}`p` to an irreducible
+polynomial, is $`\Phi(\theta) Q(\theta) + p D(\theta)` for integer polynomials $`Q`, $`D`. -/
 theorem exists_aeval_eq_of_mem_adjoin_of_mem {Φ : ℤ[X]}
     (hirr : Irreducible (Φ.map (Int.castRingHom (ZMod p)))) {P : Ideal (𝓞 K)} (hP : P ≠ ⊤)
     (hp : (p : 𝓞 K) ∈ P) (hΦ : aeval θ.val Φ ∈ P) {g : 𝓞 K} (hgA : g ∈ θ.adjoin) (hgP : g ∈ P) :
@@ -115,9 +126,10 @@ theorem exists_aeval_eq_of_mem_adjoin_of_mem {Φ : ℤ[X]}
   simp only [map_add, map_mul, map_natCast] at h
   exact h
 
-/-- Let `P` be a proper ideal of `𝓞 K` containing `p` and `a = Φ(θ)`, where `Φ` reduces modulo
-`p` to an irreducible polynomial and `a ≠ 0`, and let `t, h ∈ ℤ[θ]` satisfy
-`p h = -(a ^ (k + 1) t)`. If `a ^ m t w ∈ ℤ[θ]`, then `t h ^ m w ∈ ℤ[θ]`. -/
+/-- Let {lean}`P` be a proper ideal of {lean}`𝓞 K` containing {lean}`p` and $`a = \Phi(\theta)`,
+where {lean}`Φ` reduces modulo {lean}`p` to an irreducible polynomial and $`a \ne 0`, and let
+$`t, h \in \mathbb{Z}[\theta]` satisfy $`p h = -(a^{k + 1} t)`. If
+$`a^m t w \in \mathbb{Z}[\theta]`, then $`t h^m w \in \mathbb{Z}[\theta]`. -/
 private theorem mul_pow_mul_mem_adjoin_of_pow_mul_mul_mem {Φ : ℤ[X]}
     (hirr : Irreducible (Φ.map (Int.castRingHom (ZMod p)))) {P : Ideal (𝓞 K)} (hP : P ≠ ⊤)
     (hp : (p : 𝓞 K) ∈ P) (hi : aeval θ.val Φ ∈ P) (ha0 : aeval θ.val Φ ≠ 0) {t h : 𝓞 K}
@@ -142,8 +154,9 @@ private theorem mul_pow_mul_mem_adjoin_of_pow_mul_mul_mem {Φ : ℤ[X]}
     ring
 
 omit [Fact p.Prime] in
-/-- Let `p ≠ 0`, let `g, q, d ∈ ℤ[θ]` and `a, h ∈ 𝓞 K`, and let `β ∈ K` satisfy `p β = a g` and
-`a β = -h`, where `h = a q + p d`. Then `β` is an algebraic integer. -/
+/-- Let $`p \ne 0`, let $`g, q, d \in \mathbb{Z}[\theta]` and $`a, h \in \mathcal{O} K`, and let
+$`\beta \in K` satisfy $`p \beta = a g` and $`a \beta = -h`, where
+{lean}`h = a * q + (p : 𝓞 K) * d`. Then {lean}`β` is an algebraic integer. -/
 private theorem isIntegral_of_natCast_mul_eq_of_mul_eq_neg (hp : p ≠ 0) {a g h q d : 𝓞 K}
     (hg : g ∈ θ.adjoin) (hq : q ∈ θ.adjoin) (hd : d ∈ θ.adjoin) {β : K}
     (hβp : (p : K) * β = algebraMap (𝓞 K) K a * algebraMap (𝓞 K) K g)
@@ -183,9 +196,10 @@ private theorem isIntegral_of_natCast_mul_eq_of_mul_eq_neg (hp : p ≠ 0) {a g h
       linear_combination -(algebraMap (𝓞 K) K a') * hβp - (algebraMap (𝓞 K) K b) * hβa +
         (algebraMap (𝓞 K) K b) * hh'
 
-/-- Let `Φ` reduce modulo `p` to an irreducible polynomial `φ`, and let `minpoly ℤ θ` reduce to
-`φ * (φ * ψ)` with `ψ` the reduction of `G₁`. Then no `β ∈ 𝓞 K` with `p β = Φ(θ) G₁(θ)` lies in
-`ℤ[θ]`. -/
+/-- Let {lean}`Φ` reduce modulo {lean}`p` to an irreducible polynomial $`\varphi`, and let
+$`\operatorname{minpoly}(\mathbb{Z}, \theta)` reduce to $`\varphi \cdot (\varphi \cdot \psi)` with
+$`\psi` the reduction of {lean}`G₁`. Then no $`\beta \in \mathcal{O} K` with
+$`p \beta = \Phi(\theta) G_1(\theta)` lies in $`\mathbb{Z}[\theta]`. -/
 private theorem notMem_adjoin_of_natCast_mul_eq {Φ G₁ : ℤ[X]}
     (hirr : Irreducible (Φ.map (Int.castRingHom (ZMod p))))
     (hf : (minpoly ℤ θ.val).map (Int.castRingHom (ZMod p)) =
@@ -233,9 +247,9 @@ variable {ι : Type*} [Fintype ι] {φ : ι → (ZMod p)[X]} {e : ι → ℕ} {�
   index (`dvd_index_of_ne_one_of_dvd_map`). -/
 
 open scoped Classical in
-/-- If `P` is a prime of `𝓞 K` containing `p` and `Φ i (θ)`, then the product of the
-`Φ j (θ) ^ e j` over the indices `j ≠ i` is not in `P`, as the `φ j` are distinct irreducible
-monic polynomials. -/
+/-- If {lean}`P` is a prime of {lean}`𝓞 K` containing {lean}`p` and $`\Phi i (\theta)`, then the
+product of the $`\Phi j (\theta)^e j` over the indices $`j \ne i` is not in {lean}`P`, as the
+$`\varphi j` are distinct irreducible monic polynomials. -/
 private theorem prod_erase_pow_notMem (hφ : ∀ i, Irreducible (φ i))
     (hφm : ∀ i, (φ i).Monic) (hinj : Function.Injective φ)
     (hΦ : ∀ i, (Φ i).map (Int.castRingHom (ZMod p)) = φ i)
@@ -253,9 +267,10 @@ private theorem prod_erase_pow_notMem (hφ : ∀ i, Irreducible (φ i))
   exact (Finset.mem_erase.mp hj).1 (hinj (eq_of_monic_of_associated (hφm i) (hφm j)
     ((hφ i).associated_of_dvd (hφ j) hdvd))).symm
 
-/-- **The key step of Dedekind's criterion.** Let `P` be a prime of `𝓞 K` containing `p` and
-`Φ i (θ)`. If `e i = 1`, or if `φ i` does not divide the reduction of `H`, then there is
-`σ ∈ ℤ[θ]` outside `P` such that `σ z ∈ ℤ[θ]` whenever `p z ∈ ℤ[θ]`. -/
+/-- *The key step of Dedekind's criterion.* Let {lean}`P` be a prime of {lean}`𝓞 K` containing
+{lean}`p` and $`\Phi i (\theta)`. If {lean}`e i = 1`, or if {lean}`φ i` does not divide the
+reduction of {lean}`H`, then there is $`\sigma \in \mathbb{Z}[\theta]` outside {lean}`P` such that
+$`\sigma z \in \mathbb{Z}[\theta]` whenever $`p z \in \mathbb{Z}[\theta]`. -/
 theorem exists_notMem_mul_mem_adjoin (hφ : ∀ i, Irreducible (φ i)) (hφm : ∀ i, (φ i).Monic)
     (hinj : Function.Injective φ) (hΦ : ∀ i, (Φ i).map (Int.castRingHom (ZMod p)) = φ i)
     (hH : C (p : ℤ) * H = minpoly ℤ θ.val - ∏ i, Φ i ^ e i)
@@ -311,7 +326,8 @@ theorem exists_notMem_mul_mem_adjoin (hφ : ∀ i, Irreducible (φ i)) (hφm : �
       exact θ.adjoin.neg_mem (θ.adjoin.mul_mem (θ.aeval_mem_adjoin _) hz)
 
 omit [Fact p.Prime] in
-/-- If `σ z ∈ ℤ[θ]` whenever `p z ∈ ℤ[θ]`, then `σ ^ k z ∈ ℤ[θ]` whenever `p ^ k z ∈ ℤ[θ]`. -/
+/-- If $`\sigma z \in \mathbb{Z}[\theta]` whenever $`p z \in \mathbb{Z}[\theta]`, then
+$`\sigma^k z \in \mathbb{Z}[\theta]` whenever $`p^k z \in \mathbb{Z}[\theta]`. -/
 private theorem pow_mul_mem_adjoin_of_forall_mul_mem {σ : 𝓞 K}
     (hσ : ∀ z : 𝓞 K, (p : 𝓞 K) * z ∈ θ.adjoin → σ * z ∈ θ.adjoin) (k : ℕ) :
     ∀ z : 𝓞 K, (p : 𝓞 K) ^ k * z ∈ θ.adjoin → σ ^ k * z ∈ θ.adjoin := by
@@ -328,8 +344,9 @@ private theorem pow_mul_mem_adjoin_of_forall_mul_mem {σ : 𝓞 K}
     rw [pow_succ, mul_assoc]
     exact ih _ h2
 
-/-- **Dedekind's criterion, the sufficient direction.** If for every `i` either `e i = 1` or
-`φ i` does not divide the reduction of `H`, then `p` does not divide the index `[𝓞 K : ℤ[θ]]`. -/
+/-- *Dedekind's criterion, the sufficient direction.* If for every $`i` either $`e i = 1` or
+$`\varphi i` does not divide the reduction of {lean}`H`, then {lean}`p` does not divide the index
+$`[\mathcal{O} K : \mathbb{Z}[\theta]]`. -/
 theorem not_dvd_index_of_forall_eq_one_or_not_dvd_map (hφ : ∀ i, Irreducible (φ i))
     (hφm : ∀ i, (φ i).Monic) (hinj : Function.Injective φ) (he : ∀ i, 0 < e i)
     (hΦ : ∀ i, (Φ i).map (Int.castRingHom (ZMod p)) = φ i)
@@ -378,8 +395,9 @@ theorem not_dvd_index_of_forall_eq_one_or_not_dvd_map (hφ : ∀ i, Irreducible 
     rw [h1]
     exact P.add_mem (P.mul_mem_left _ hp) (P.mul_mem_left _ h)
 
-/-- **Dedekind's criterion, the necessary direction.** If `e i ≥ 2` and `φ i` divides the
-reduction of `H` for some `i`, then `p` divides the index `[𝓞 K : ℤ[θ]]`. -/
+/-- *Dedekind's criterion, the necessary direction.* If {lean}`e i ≥ 2` and {lean}`φ i` divides the
+reduction of {lean}`H` for some {lean}`i`, then {lean}`p` divides the index
+$`[\mathcal{O} K : \mathbb{Z}[\theta]]`. -/
 theorem dvd_index_of_ne_one_of_dvd_map (i : ι) (hφi : Irreducible (φ i))
     (hΦ : ∀ i, (Φ i).map (Int.castRingHom (ZMod p)) = φ i)
     (hH : C (p : ℤ) * H = minpoly ℤ θ.val - ∏ i, Φ i ^ e i) (h1 : e i ≠ 1)
@@ -433,13 +451,14 @@ theorem dvd_index_of_ne_one_of_dvd_map (i : ι) (hφi : Irreducible (φ i))
   exact θ.dvd_index_of_natCast_mul_mem_adjoin hβA
     (hpβ ▸ θ.adjoin.mul_mem (θ.aeval_mem_adjoin _) (θ.aeval_mem_adjoin _))
 
-/-- **Dedekind's criterion.** Let `θ` be an integral primitive element of `K` with minimal
-polynomial `f = minpoly ℤ θ`, let `p` be a prime, and factor `f mod p = ∏ i, φ i ^ e i` into
-distinct monic irreducible polynomials `φ i` over `ZMod p`, each with multiplicity `e i > 0`.
-Choose lifts `Φ i : ℤ[X]` of the `φ i` and let `H : ℤ[X]` satisfy `p H = f - ∏ i, Φ i ^ e i`
-(which records the factorisation, by `map_minpoly_eq_prod_of_C_mul_eq`). Then `p` does not
-divide the index `[𝓞 K : ℤ[θ]]` if and only if, for every `i`, either `e i = 1` or `φ i` does
-not divide `H mod p`. -/
+/-- *Dedekind's criterion.* Let {lean}`θ` be an integral primitive element of {lean}`K` with minimal
+polynomial $`f = \operatorname{minpoly}(\mathbb{Z}, \theta)`, let {lean}`p` be a prime, and factor
+$`f \bmod p = \prod_i (\varphi i)^{e i}` into distinct monic irreducible polynomials $`\varphi i`
+over {lean}`ZMod p`, each with multiplicity $`e i > 0`. Choose lifts $`\Phi i : \mathbb{Z}[X]` of
+the $`\varphi i` and let $`H : \mathbb{Z}[X]` satisfy $`p H = f - \prod_i (\Phi i)^{e i}` (which
+records the factorisation, by {name}`map_minpoly_eq_prod_of_C_mul_eq`). Then {lean}`p` does not
+divide the index $`[\mathcal{O} K : \mathbb{Z}[\theta]]` if and only if, for every $`i`, either
+$`e i = 1` or $`\varphi i` does not divide $`H \bmod p`. -/
 theorem not_dvd_index_iff (hφ : ∀ i, Irreducible (φ i)) (hφm : ∀ i, (φ i).Monic)
     (hinj : Function.Injective φ) (he : ∀ i, 0 < e i)
     (hΦ : ∀ i, (Φ i).map (Int.castRingHom (ZMod p)) = φ i)
@@ -451,7 +470,7 @@ theorem not_dvd_index_iff (hφ : ∀ i, Irreducible (φ i)) (hφm : ∀ i, (φ i
   exact h (θ.dvd_index_of_ne_one_of_dvd_map i (hφ i) hΦ hH hcon.1 (he i) hcon.2)
 
 /-- The right-hand side of Dedekind's criterion does not depend on the choice of the lifts
-`Φ i` of the `φ i`, nor on the resulting `H`. -/
+$`\Phi i` of the $`\varphi i`, nor on the resulting {lean}`H`. -/
 theorem forall_eq_one_or_not_dvd_map_iff (hφ : ∀ i, Irreducible (φ i))
     (hφm : ∀ i, (φ i).Monic) (hinj : Function.Injective φ) (he : ∀ i, 0 < e i)
     {Φ' : ι → ℤ[X]} {H' : ℤ[X]}

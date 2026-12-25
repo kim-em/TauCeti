@@ -10,23 +10,25 @@ public import TauCeti.RingTheory.RootsOfUnity.Basic
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.RingTheory.Ideal.Quotient.Coprime
 
+set_option doc.verso true
+
 /-!
 # Sextic residue characters at composite moduli
 
-For a number field containing the sixth roots of unity, `Ideal.sexticResidueSymbol 𝔞 ι`
-is the sextic character modulo `𝔞` with values transported by `ι`. In particular, given a
-complex embedding of the Eisenstein integers, take `𝔞 = Ideal.span {c}` to obtain `χ_c`.
-Indexing by the ideal makes the symbol independent of the choice of generator. Its domain
-is the residue ring, so numerator multiplicativity is `map_mul`. For `𝔞 ≠ ⊥`, the character
-can be passed to `gaussSum` once a `Fintype (𝓞 K ⧸ 𝔞)` instance is supplied.
+For a number field containing the sixth roots of unity, `Ideal.sexticResidueSymbol 𝔞 ι` is the
+sextic character modulo $`\mathfrak{a}` with values transported by $`\iota`. In particular, given a
+complex embedding of the Eisenstein integers, take $`\mathfrak{a} = \operatorname{span}\{c\}` to obtain $`\chi_c`.
+Indexing by the ideal makes the symbol independent of the choice of generator. Its domain is the
+residue ring, so numerator multiplicativity is {name}`map_mul`. For $`\mathfrak{a} \ne \bot`, the
+character can be passed to `gaussSum` once a `Fintype (𝓞 K ⧸ 𝔞)` instance is supplied.
 
 The square and cube are the cubic and quadratic characters when the modulus is prime to six.
-These are equalities of `MulChar`s: even the zeroth and sixth powers take value zero on
+These are equalities of {name}`MulChar`s: even the zeroth and sixth powers take value zero on
 nonunits. This convention matters when decomposing Gauss sums into local factors.
 
 ## Reference
 
-OpenAI, *The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re(s) > 7/8*, §4.1.
+OpenAI, _The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re(s) > 7/8_, §4.1.
 -/
 
 public section
@@ -39,8 +41,8 @@ variable {K R : Type*} [Field K] [NumberField K] [HasEnoughRootsOfUnity (𝓞 K)
   [CommRing R] {𝔞 𝔟 : Ideal (𝓞 K)} (ι : 𝓞 K →+* R)
 
 variable (𝔞) in
-/-- The sextic residue character modulo `𝔞`, read through `ι`. As for
-`Ideal.powerResidueSymbolIdeal`, primes over two and three contribute trivial characters. -/
+/-- The sextic residue character modulo {lean}`𝔞`, read through {lean}`ι`. As for
+{name}`Ideal.powerResidueSymbolIdeal`, primes over two and three contribute trivial characters. -/
 noncomputable def sexticResidueSymbol : MulChar (𝓞 K ⧸ 𝔞) R :=
   (powerResidueSymbolIdeal 𝔞 6).ringHomComp ι
 
@@ -64,7 +66,7 @@ theorem sexticResidueSymbol_top (x : 𝓞 K ⧸ (⊤ : Ideal (𝓞 K))) :
 theorem sexticResidueSymbol_bot : sexticResidueSymbol (⊥ : Ideal (𝓞 K)) ι = 1 := by
   rw [sexticResidueSymbol_def, powerResidueSymbolIdeal_bot, MulChar.ringHomComp_one]
 
-/-- The sextic symbol of `a` vanishes precisely when `(a)` is not coprime to the modulus. -/
+/-- The sextic symbol of {lean}`a` vanishes precisely when $`(a)` is not coprime to the modulus. -/
 theorem sexticResidueSymbol_mk_eq_zero_iff [Nontrivial R] {a : 𝓞 K} :
     sexticResidueSymbol 𝔞 ι (Quotient.mk 𝔞 a) = 0 ↔ ¬IsCoprime (span {a}) 𝔞 := by
   rw [MulChar.apply_eq_zero_iff, Quotient.isUnit_mk_iff, isCoprime_iff_sup_eq]
@@ -93,7 +95,8 @@ theorem sexticResidueSymbol_sq_right_pow_three : sexticResidueSymbol (𝔞 ^ 2) 
   rw [sexticResidueSymbol_def, MulChar.ringHomComp_pow,
     powerResidueSymbolIdeal_pow_right_pow_eq_one (by decide : 6 ∣ 2 * 3), MulChar.ringHomComp_one]
 
-/-- When `N 𝔞` is prime to six, the square of the sextic character is the cubic character. -/
+/-- When $`N \mathfrak{a}` is prime to six, the square of the sextic character is the cubic
+character. -/
 theorem sexticResidueSymbol_sq (h𝔞 : (absNorm 𝔞).Coprime 6) :
     haveI := HasEnoughRootsOfUnity.of_dvd (𝓞 K) (by decide : 3 ∣ 6)
     sexticResidueSymbol 𝔞 ι ^ 2 = (powerResidueSymbolIdeal 𝔞 3).ringHomComp ι := by
@@ -101,7 +104,8 @@ theorem sexticResidueSymbol_sq (h𝔞 : (absNorm 𝔞).Coprime 6) :
   rw [sexticResidueSymbol_def, MulChar.ringHomComp_pow]
   exact congrArg (MulChar.ringHomComp · ι) (powerResidueSymbolIdeal_pow_div h𝔞 (by decide : 3 ∣ 6))
 
-/-- When `N 𝔞` is prime to six, the cube of the sextic character is the quadratic character. -/
+/-- When $`N \mathfrak{a}` is prime to six, the cube of the sextic character is the quadratic
+character. -/
 theorem sexticResidueSymbol_pow_three (h𝔞 : (absNorm 𝔞).Coprime 6) :
     sexticResidueSymbol 𝔞 ι ^ 3 = (powerResidueSymbolIdeal 𝔞 2).ringHomComp ι := by
   rw [sexticResidueSymbol_def, MulChar.ringHomComp_pow]

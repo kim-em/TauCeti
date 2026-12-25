@@ -9,32 +9,36 @@ public import TauCeti.NumberTheory.NumberField.InfinitePlace.Mult
 public import TauCeti.NumberTheory.NumberField.PlacesOver.FinitePlace
 public import TauCeti.NumberTheory.NumberField.PlacesOver.InfinitePlace.Basic
 public import TauCeti.NumberTheory.NumberField.PlacesOver.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local extension formula for absolute values above a place
 
-Above a finite place `v` of a number field `K` (in an extension `F / K` of number fields), the
-finite places of `F` correspond bijectively to the absolute values restricting to `v` on the nose
-(`NumberField.FinitePlace.placesOverEquivAbsValues`), by taking the local-degree root of each
-finite place, and local-degree-weighted products over those absolute values agree with unweighted
-products over the finite places above `v` (`NumberField.FinitePlace.prod_apply_pow_localDegree`).
-Above an infinite place `v` (in any field extension `F / K`), the infinite places of `F` correspond
-bijectively to the absolute values restricting to `v` directly, without any root
-(`NumberField.InfinitePlace.placesOverEquivAbsValues`), and whenever the fibres are finite (in
-particular for any finite extension `F / K`), multiplicity-weighted products over those absolute
-values agree with products over the infinite places of `F` above `v`
-(`NumberField.InfinitePlace.prod_apply_pow_mult`).
+Above a finite place $`v` of a number field $`K` (in an extension $`F / K` of number fields), the
+finite places of $`F` correspond bijectively to the absolute values restricting to $`v` on the nose
+({forward}`NumberField.FinitePlace.placesOverEquivAbsValues`), by taking the local-degree root of
+each finite place, and local-degree-weighted products over those absolute values agree with
+unweighted products over the finite places above $`v`
+({forward}`NumberField.FinitePlace.prod_apply_pow_localDegree`). Above an infinite place $`v` (in
+any field extension $`F / K`), the infinite places of $`F` correspond bijectively to the absolute
+values restricting to $`v` directly, without any root
+({forward}`NumberField.InfinitePlace.placesOverEquivAbsValues`), and whenever the fibres are finite
+(in particular for any finite extension $`F / K`), multiplicity-weighted products over those
+absolute values agree with products over the infinite places of $`F` above $`v`
+({forward}`NumberField.InfinitePlace.prod_apply_pow_mult`).
 
-Evaluating these weighted products at an element of `K` gives the normalized base value raised to
-the degree `[F : K]` (`NumberField.FinitePlace.prod_algebraMap_pow_localDegree` for number fields,
-`NumberField.InfinitePlace.prod_algebraMap_pow_mult` for any finite extension `F / K`). At an
-infinite place, the weighted product at any `y : F` is the normalized base value of the norm
-`N_{F/K} y` (`NumberField.InfinitePlace.prod_apply_pow_mult_eq_apply_norm`). No Galois hypothesis
-is required.
+Evaluating these weighted products at an element of $`K` gives the normalized base value raised to
+the degree $`[F : K]` ({forward}`NumberField.FinitePlace.prod_algebraMap_pow_localDegree` for number
+fields, {forward}`NumberField.InfinitePlace.prod_algebraMap_pow_mult` for any finite extension
+$`F / K`). At an infinite place, the weighted product at any $`y : F` is the normalized base value
+of the norm $`N_{F/K} y` ({forward}`NumberField.InfinitePlace.prod_apply_pow_mult_eq_apply_norm`).
+No Galois hypothesis is required.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, §1.3, Corollary 1.3.2.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, §1.3, Corollary 1.3.2.
 -/
 
 public section
@@ -44,8 +48,8 @@ namespace NumberField.FinitePlace
 variable {K F : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Algebra K F]
 
 variable (F) in
-/-- Finite places above `v` correspond to absolute values restricting to `v` exactly, by taking
-the reciprocal local-degree power of the finite place. -/
+/-- Finite places above {lean}`v` correspond to absolute values restricting to {lean}`v` exactly, by
+taking the reciprocal local-degree power of the finite place. -/
 noncomputable def placesOverEquivAbsValues (v : FinitePlace K) :
     v.placesOver F ≃ {w : AbsoluteValue F ℝ // w.LiesOver v.val} := by
   let f : v.placesOver F → {w : AbsoluteValue F ℝ // w.LiesOver v.val} := fun w ↦
@@ -93,8 +97,8 @@ instance (v : FinitePlace K) : Finite {w : AbsoluteValue F ℝ // w.LiesOver v.v
 attribute [local instance] Fintype.ofFinite
 
 open scoped Classical in
-/-- A local-degree weighted product over the absolute values above `v` is the unweighted
-product over the finite places above `v`. -/
+/-- A local-degree weighted product over the absolute values above {lean}`v` is the unweighted
+product over the finite places above {lean}`v`. -/
 theorem prod_apply_pow_localDegree (v : FinitePlace K) (y : F) :
     (∏ w : {w : AbsoluteValue F ℝ // w.LiesOver v.val},
       w.val y ^ ((placesOverEquivAbsValues F v).symm w).val.localDegree K) =
@@ -106,7 +110,7 @@ theorem prod_apply_pow_localDegree (v : FinitePlace K) (y : F) :
       (Finset.prod_set_coe (f := fun w : FinitePlace F ↦ w y) (v.placesOver F))
 
 open scoped Classical in
-/-- **The local extension formula.** On a base-field element, the product over all absolute
+/-- *The local extension formula.* On a base-field element, the product over all absolute
 values above a finite place, weighted by their local degrees, is the base absolute value to
 the degree of the extension. -/
 theorem prod_algebraMap_pow_localDegree (v : FinitePlace K) (x : K) :
@@ -150,8 +154,8 @@ section Field
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 variable (F) in
-/-- Infinite places of `F` above `v` correspond bijectively to absolute values of `F` restricting
-to `v`, via their underlying absolute values. -/
+/-- Infinite places of {lean}`F` above {lean}`v` correspond bijectively to absolute values of
+{lean}`F` restricting to {lean}`v`, via their underlying absolute values. -/
 noncomputable def placesOverEquivAbsValues (v : InfinitePlace K) :
     v.placesOver F ≃ {w : AbsoluteValue F ℝ // w.LiesOver v.val} := by
   refine Equiv.ofBijective (fun w ↦ ⟨w.val.val, mem_placesOver.mp w.property⟩) ⟨?_, ?_⟩
@@ -162,14 +166,15 @@ noncomputable def placesOverEquivAbsValues (v : InfinitePlace K) :
     obtain ⟨w, ⟨hw, hval⟩, -⟩ := NumberField.existsUnique_infinitePlace_of_liesOver v u.val
     exact ⟨⟨w, mem_placesOver.mpr hw⟩, Subtype.ext hval⟩
 
-/-- The forward correspondence sends an infinite place above `v` to its underlying absolute
+/-- The forward correspondence sends an infinite place above {lean}`v` to its underlying absolute
 value. -/
 @[simp]
 theorem placesOverEquivAbsValues_apply (v : InfinitePlace K) (w : v.placesOver F) :
     (placesOverEquivAbsValues F v w).val = w.val.val :=
   (rfl)
 
-/-- The inverse correspondence recovers an infinite place whose underlying absolute value is `w`. -/
+/-- The inverse correspondence recovers an infinite place whose underlying absolute value is
+{lean}`w`. -/
 @[simp]
 theorem placesOverEquivAbsValues_symm_apply_val (v : InfinitePlace K)
     (w : {w : AbsoluteValue F ℝ // w.LiesOver v.val}) :
@@ -184,16 +189,17 @@ theorem placesOverEquivAbsValues_symm_mk (v : InfinitePlace K) (u : InfinitePlac
     ((placesOverEquivAbsValues F v).symm ⟨u.val, hu⟩).val = u :=
   Subtype.ext (placesOverEquivAbsValues_symm_apply_val v ⟨u.val, hu⟩)
 
-/-- Evaluating the infinite place recovered by `(placesOverEquivAbsValues F v).symm` gives `w`. -/
+/-- Evaluating the infinite place recovered by {lean}`(placesOverEquivAbsValues F v).symm` gives
+{lean}`w`. -/
 @[simp]
 theorem placesOverEquivAbsValues_symm_apply_val_apply (v : InfinitePlace K)
     (w : {w : AbsoluteValue F ℝ // w.LiesOver v.val}) (y : F) :
     ((placesOverEquivAbsValues F v).symm w).val y = w.val y :=
   congrArg (fun u : AbsoluteValue F ℝ ↦ u y) (placesOverEquivAbsValues_symm_apply_val v w)
 
-/-- For a field extension `F / K` with finite fibres above an infinite place `v`, a
-multiplicity-weighted product over the absolute values of `F` above `v` is the
-multiplicity-weighted product over the infinite places of `F` above `v`. -/
+/-- For a field extension $`F / K` with finite fibres above an infinite place {lean}`v`, a
+multiplicity-weighted product over the absolute values of {lean}`F` above {lean}`v` is the
+multiplicity-weighted product over the infinite places of {lean}`F` above {lean}`v`. -/
 theorem prod_apply_pow_mult (v : InfinitePlace K)
     [Fintype {w : AbsoluteValue F ℝ // w.LiesOver v.val}] [Fintype (v.placesOver F)] (y : F) :
     (∏ w : {w : AbsoluteValue F ℝ // w.LiesOver v.val},
@@ -214,9 +220,10 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F] [Module.Finite K F]
 instance (v : InfinitePlace K) : Finite {w : AbsoluteValue F ℝ // w.LiesOver v.val} :=
   (NumberField.finite_setOf_liesOver_infinitePlace F v).to_subtype
 
-/-- **The norm at an infinite place, for absolute values.** For a finite field extension `F / K`
-and `y : F`, the product over all absolute values of `F` above an infinite place `v`, weighted by
-their multiplicities `w.mult`, equals `v (N_{F/K} y) ^ v.mult`. -/
+/-- *The norm at an infinite place, for absolute values.* For a finite field extension $`F / K` and
+$`y : F`, the product over all absolute values of {lean}`F` above an infinite place {lean}`v`,
+weighted by their multiplicities {name}`NumberField.InfinitePlace.mult` of $`w`, equals
+$`v(N_{F/K}(y))^{\operatorname{mult}(v)}`. -/
 theorem prod_apply_pow_mult_eq_apply_norm (v : InfinitePlace K)
     [Fintype {w : AbsoluteValue F ℝ // w.LiesOver v.val}] (y : F) :
     (∏ w : {w : AbsoluteValue F ℝ // w.LiesOver v.val},
@@ -225,10 +232,10 @@ theorem prod_apply_pow_mult_eq_apply_norm (v : InfinitePlace K)
   have := Fintype.ofFinite (v.placesOver F)
   rw [prod_apply_pow_mult, prod_placesOver_pow_mult_eq_apply_norm]
 
-/-- **The local extension formula at an infinite place.** For a finite field extension `F / K`
-and a base-field element `x : K`, the product over all absolute values of `F` above an infinite
-place `v`, weighted by their multiplicities `w.mult`, equals the normalized base value
-`v x ^ v.mult` raised to `[F : K]`. -/
+/-- *The local extension formula at an infinite place.* For a finite field extension $`F / K` and a
+base-field element $`x : K`, the product over all absolute values of {lean}`F` above an infinite
+place {lean}`v`, weighted by their multiplicities {name}`NumberField.InfinitePlace.mult` of $`w`,
+equals the normalized base value {lean}`v x ^ v.mult` raised to $`[F : K]`. -/
 theorem prod_algebraMap_pow_mult (v : InfinitePlace K)
     [Fintype {w : AbsoluteValue F ℝ // w.LiesOver v.val}] (x : K) :
     (∏ w : {w : AbsoluteValue F ℝ // w.LiesOver v.val},
@@ -236,8 +243,9 @@ theorem prod_algebraMap_pow_mult (v : InfinitePlace K)
         (v x ^ v.mult) ^ Module.finrank K F := by
   rw [prod_apply_pow_mult_eq_apply_norm, Algebra.norm_algebraMap, map_pow, pow_right_comm]
 
-/-! At a ramified infinite place (`w` complex above `v` real), the normalized factor `w ^ w.mult`
-is the square of `v ^ v.mult` on the base, whereas `w` itself restricts to `v` without a power. -/
+/-! At a ramified infinite place ($`w` complex above $`v` real), the normalized factor
+$`w^{\operatorname{mult}(w)}` is the square of $`v^{\operatorname{mult}(v)}` on the base, whereas
+$`w` itself restricts to $`v` without a power. -/
 
 example (v : InfinitePlace K) [Fintype {w : AbsoluteValue F ℝ // w.LiesOver v.val}] :
     (∏ w : {w : AbsoluteValue F ℝ // w.LiesOver v.val},

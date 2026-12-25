@@ -8,38 +8,45 @@ module
 public import Mathlib.LinearAlgebra.Dimension.Localization
 public import Mathlib.LinearAlgebra.TensorProduct.Projective
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of hermitian vector bundles along a field extension
 
-Let `L/K` be an extension of fields and `Ē = (E, (h_σ)_σ)` a hermitian vector bundle over
-`Spec 𝓞 K`. Its base change `Ē_{𝓞 L}` is the `𝓞 L`-module `𝓞 L ⊗_{𝓞 K} E` with, at a complex
-embedding `τ : L → ℂ`, the form `h_{τ|K}` of the restriction `τ|K = τ ∘ (K → L)`. This uses the
-identification of the complex fibres
+Let $`L/K` be an extension of fields and $`\bar{E} = (E, (h_{\sigma})_{\sigma})` a hermitian vector
+bundle over $`\operatorname{Spec} \mathcal{O} K`. Its base change $`\bar{E}_{\mathcal{O} L}` is the
+$`\mathcal{O} L`-module $`\mathcal{O} L \otimes_{\mathcal{O} K} E` with, at a complex embedding
+$`\tau : L \to \mathbb{C}`, the form $`h_{\tau|K}` of the restriction
+$`\tau|K = \tau \circ (K \to L)`. This uses the identification of the complex fibres
 
-`ℂ ⊗_{𝓞 L, τ} (𝓞 L ⊗_{𝓞 K} E) ≅ ℂ ⊗_{𝓞 K, τ|K} E`, `c ⊗ (a ⊗ x) ↦ c τ(a) ⊗ x`,
+$`\mathbb{C} \otimes_{\mathcal{O} L, \tau} (\mathcal{O} L \otimes_{\mathcal{O} K} E) \cong \mathbb{C} \otimes_{\mathcal{O} K, \tau|K} E`,
+$`c \otimes (a \otimes x) \mapsto c \tau(a) \otimes x`,
 
-which is Mathlib's `TensorProduct.AlgebraTensorModule.cancelBaseChange`. The conjugation
-condition holds because the conjugate of `τ|K` is the restriction of the conjugate of `τ`.
+which is Mathlib's {name}`TensorProduct.AlgebraTensorModule.cancelBaseChange`. The conjugation
+condition holds because the conjugate of $`\tau|K` is the restriction of the conjugate of $`\tau`.
 
 ## Main declarations
 
-* `TauCeti.HermitianMetric.baseChangeFiberEquiv`: the fibre identification above.
-* `TauCeti.HermitianMetric.baseChange`: the base-changed metric `(h_{τ|K})_τ` on
-  `𝓞 L ⊗_{𝓞 K} E`.
-* `TauCeti.HermitianMetric.IsometryEquiv.baseChange`: base change is functorial on isometries,
-  compatibly with `refl`, `symm` and `trans`.
-* `TauCeti.HermitianMetric.isometryEquivBaseChangeSelf`: base change along the identity of `K` is
-  isometric to the original metric, through `𝓞 K ⊗_{𝓞 K} E ≅ E`.
-* `TauCeti.HermitianMetric.isometryEquivBaseChangeBaseChange`: base change along `K → L → M` is
-  isometric to base change along `K → M`, through
-  `𝓞 M ⊗_{𝓞 L} (𝓞 L ⊗_{𝓞 K} E) ≅ 𝓞 M ⊗_{𝓞 K} E`.
-* `TauCeti.HermitianBundle.baseChange`: the hermitian vector bundle `Ē_{𝓞 L}`, with
-  `TauCeti.HermitianBundle.rank_baseChange`: base change preserves the rank.
+* {forward}`TauCeti.HermitianMetric.baseChangeFiberEquiv`: the fibre identification above.
+* {forward}`TauCeti.HermitianMetric.baseChange`: the base-changed metric $`(h_{\tau|K})_{\tau}` on
+  $`\mathcal{O} L \otimes_{\mathcal{O} K} E`.
+* {forward}`TauCeti.HermitianMetric.IsometryEquiv.baseChange`: base change is functorial on
+  isometries, compatibly with {name}`refl`, {name}`symm` and {tactic}`trans`.
+* {forward}`TauCeti.HermitianMetric.isometryEquivBaseChangeSelf`: base change along the identity of
+  $`K` is isometric to the original metric, through
+  $`\mathcal{O} K \otimes_{\mathcal{O} K} E \cong E`.
+* {forward}`TauCeti.HermitianMetric.isometryEquivBaseChangeBaseChange`: base change along
+  $`K \to L \to M` is isometric to base change along $`K \to M`, through
+  $`\mathcal{O} M \otimes_{\mathcal{O} L} (\mathcal{O} L \otimes_{\mathcal{O} K} E) \cong \mathcal{O} M \otimes_{\mathcal{O} K} E`.
+* {forward}`TauCeti.HermitianBundle.baseChange`: the hermitian vector bundle
+  $`\bar{E}_{\mathcal{O} L}`, with {forward}`TauCeti.HermitianBundle.rank_baseChange`: base change
+  preserves the rank.
 
 ## References
 
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795, Appendice A.2–A.3, p. 147.
 -/
 
@@ -57,8 +64,9 @@ variable {E : Type*} [AddCommGroup E] [Module (𝓞 K) E]
 namespace HermitianMetric
 
 variable (K E) in
-/-- The complex fibre at `τ : L → ℂ` of the base change `𝓞 L ⊗_{𝓞 K} E` is the complex fibre of
-`E` at the restriction `τ|K`, through `c ⊗ (a ⊗ x) ↦ c τ(a) ⊗ x`. -/
+/-- The complex fibre at $`\tau : L \to \mathbb{C}` of the base change
+$`\mathcal{O} L \otimes_{\mathcal{O} K} E` is the complex fibre of {lean}`E` at the restriction
+$`\tau|K`, through $`c \otimes (a \otimes x) \mapsto c \tau(a) \otimes x`. -/
 def baseChangeFiberEquiv (τ : L →+* ℂ) :
     Codomain τ ⊗[𝓞 L] (𝓞 L ⊗[𝓞 K] E) ≃ₗ[ℂ] Codomain (τ.comp (algebraMap K L)) ⊗[𝓞 K] E :=
   letI : Algebra (𝓞 K) (Codomain τ) :=
@@ -67,7 +75,7 @@ def baseChangeFiberEquiv (τ : L →+* ℂ) :
   (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) (𝓞 L) (Codomain τ) (Codomain τ)
     E).restrictScalars ℂ
 
-/-- The fibre identification sends `1 ⊗ (a ⊗ x)` to `τ(a) (1 ⊗ x)`. -/
+/-- The fibre identification sends $`1 \otimes (a \otimes x)` to $`\tau(a) (1 \otimes x)`. -/
 theorem baseChangeFiberEquiv_one_tmul_tmul (τ : L →+* ℂ) (a : 𝓞 L) (x : E) :
     baseChangeFiberEquiv K E τ (1 ⊗ₜ (a ⊗ₜ x)) = τ a • (1 ⊗ₜ x) := by
   -- `cancelBaseChange` sends `1 ⊗ (a ⊗ x)` to `(a • 1) ⊗ x`, and `a • 1 = τ(a) • 1` in `ℂ`. This
@@ -77,7 +85,7 @@ theorem baseChangeFiberEquiv_one_tmul_tmul (τ : L →+* ℂ) (a : 𝓞 L) (x : 
   change ((τ a : ℂ) • (1 : Codomain (τ.comp (algebraMap K L)))) ⊗ₜ[𝓞 K] x = _
   exact (TensorProduct.smul_tmul' _ _ _).symm
 
-/-- The fibre identification sends `c ⊗ (a ⊗ x)` to `c τ(a) (1 ⊗ x)`. -/
+/-- The fibre identification sends $`c \otimes (a \otimes x)` to $`c \tau(a) (1 \otimes x)`. -/
 @[simp]
 theorem baseChangeFiberEquiv_tmul_tmul (τ : L →+* ℂ) (c : Codomain τ) (a : 𝓞 L) (x : E) :
     baseChangeFiberEquiv K E τ (c ⊗ₜ (a ⊗ₜ x)) = (Codomain.equiv τ c * τ a) • (1 ⊗ₜ x) := by
@@ -85,9 +93,10 @@ theorem baseChangeFiberEquiv_tmul_tmul (τ : L →+* ℂ) (c : Codomain τ) (a :
 
 variable (h : HermitianMetric K E)
 
-/-- The **base change** of a hermitian metric along `K → L`: on `𝓞 L ⊗_{𝓞 K} E`, the form at a
-complex embedding `τ` of `L` is the form `h_{τ|K}` of `E` at the restriction of `τ` to `K`, through
-`TauCeti.HermitianMetric.baseChangeFiberEquiv`. -/
+/-- The *base change* of a hermitian metric along $`K \to L`: on
+$`\mathcal{O} L \otimes_{\mathcal{O} K} E`, the form at a complex embedding $`\tau` of {lean}`L` is
+the form $`h_{\tau|K}` of {lean}`E` at the restriction of $`\tau` to {lean}`K`, through
+{name}`TauCeti.HermitianMetric.baseChangeFiberEquiv`. -/
 def baseChange : HermitianMetric L (𝓞 L ⊗[𝓞 K] E) where
   form τ := ((h.form (τ.comp (algebraMap K L))).comp
     (baseChangeFiberEquiv K E τ).toLinearMap).compl₂ (baseChangeFiberEquiv K E τ).toLinearMap
@@ -116,7 +125,8 @@ theorem baseChange_form_apply (τ : L →+* ℂ) (u v : Codomain τ ⊗[𝓞 L] 
         (baseChangeFiberEquiv K E τ v) :=
   (rfl)
 
-/-- On pure tensors, `h_{𝓞 L}(a ⊗ x, b ⊗ y)` at `τ` is `conj (τ a) τ(b) h_{τ|K}(x, y)`. -/
+/-- On pure tensors, $`h_{\mathcal{O} L}(a \otimes x, b \otimes y)` at {lean}`τ` is
+$`\operatorname{conj}(\tau(a)) \tau(b) h_{\tau|K}(x, y)`. -/
 theorem baseChange_form_tmul_tmul (τ : L →+* ℂ) (a b : 𝓞 L) (x y : E) :
     h.baseChange.form τ (1 ⊗ₜ (a ⊗ₜ x)) (1 ⊗ₜ (b ⊗ₜ y)) =
       conj (τ a) * τ b * h.form (τ.comp (algebraMap K L)) (1 ⊗ₜ x) (1 ⊗ₜ y) := by
@@ -124,7 +134,7 @@ theorem baseChange_form_tmul_tmul (τ : L →+* ℂ) (a b : 𝓞 L) (x y : E) :
     map_smul, smul_eq_mul]
   ring
 
-/-- `‖a ⊗ x‖_τ = |τ(a)| ‖x‖_{τ|K}` in the base-changed metric. -/
+/-- $`\|a \otimes x\|_{\tau} = |\tau(a)| \|x\|_{\tau|K}` in the base-changed metric. -/
 @[simp]
 theorem norm_baseChange_tmul_tmul (τ : L →+* ℂ) (a : 𝓞 L) (x : E) :
     h.baseChange.norm τ (1 ⊗ₜ (a ⊗ₜ x)) =
@@ -132,14 +142,15 @@ theorem norm_baseChange_tmul_tmul (τ : L →+* ℂ) (a : 𝓞 L) (x : E) :
   rw [norm_def, baseChange_form_apply, baseChangeFiberEquiv_one_tmul_tmul, ← norm_def,
     norm_smul]
 
-/-- Base change commutes with rescaling: `Ē(c)_{𝓞 L} = Ē_{𝓞 L}(c)`. -/
+/-- Base change commutes with rescaling: $`\bar{E}(c)_{\mathcal{O} L} = \bar{E}_{\mathcal{O} L}(c)`.
+-/
 @[simp]
 theorem baseChange_rescale (c : ℝ) :
     (h.rescale c).baseChange (L := L) = h.baseChange.rescale c := by
   ext τ u v
   simp only [baseChange_form_apply, rescale_form_apply]
 
-/-- The identification of the complex fibres of `E` at two equal embeddings. -/
+/-- The identification of the complex fibres of {lean}`E` at two equal embeddings. -/
 private def fiberCongr {σ σ' : K →+* ℂ} (hσ : σ = σ') :
     Codomain σ ⊗[𝓞 K] E ≃ₗ[ℂ] Codomain σ' ⊗[𝓞 K] E :=
   hσ ▸ LinearEquiv.refl ℂ _
@@ -154,13 +165,15 @@ private theorem form_fiberCongr {σ σ' : K →+* ℂ} (hσ : σ = σ') (u v : C
   subst hσ
   rfl
 
-/-- Along the identity of `K`, the fibre identification sends `1 ⊗ z` to `1 ⊗ z'`, where `z'` is
-the image of `z` under `𝓞 K ⊗_{𝓞 K} E ≅ E`.
+/-- Along the identity of {lean}`K`, the fibre identification sends $`1 \otimes z` to
+$`1 \otimes z'`, where $`z'` is the image of {lean}`z` under
+$`\mathcal{O} K \otimes_{\mathcal{O} K} E \cong E`.
 
-The `𝓞 K`-module `𝓞 K ⊗_{𝓞 K} E` appears here with two instances: the one of `TensorProduct.lid`
-comes from `Algebra.id (𝓞 K)`, and the one of the base change from
-`NumberField.inst_ringOfIntegersAlgebra K K`. They agree only after unfolding, not at the
-transparency `rw` and `simp` use, so the proof crosses between them with `congrArg`. -/
+The {lean}`𝓞 K`-module $`\mathcal{O} K \otimes_{\mathcal{O} K} E` appears here with two instances:
+the one of {name}`TensorProduct.lid` comes from {lean}`Algebra.id (𝓞 K)`, and the one of the base
+change from {lean}`NumberField.inst_ringOfIntegersAlgebra K K`. They agree only after unfolding, not
+at the transparency {tactic}`rw` and {tactic}`simp` use, so the proof crosses between them with
+{name}`congrArg`. -/
 private theorem baseChangeFiberEquiv_self_one_tmul (σ : K →+* ℂ) (z : 𝓞 K ⊗[𝓞 K] E) :
     fiberCongr (σ := σ.comp (algebraMap K K)) (RingHom.comp_id σ)
         (baseChangeFiberEquiv K E (L := K) σ (1 ⊗ₜ z)) =
@@ -175,8 +188,8 @@ private theorem baseChangeFiberEquiv_self_one_tmul (σ : K →+* ℂ) (z : 𝓞 
     refine (congrArg (fiberCongr _) (baseChangeFiberEquiv_one_tmul_tmul σ a x)).trans ?_
     rw [fiberCongr_smul_one_tmul, TensorProduct.lid_tmul, Codomain.tmul_smul]
 
-/-- Base change along the identity of `K` is isometric to the original metric, through
-`𝓞 K ⊗_{𝓞 K} E ≅ E`. -/
+/-- Base change along the identity of {lean}`K` is isometric to the original metric, through
+$`\mathcal{O} K \otimes_{\mathcal{O} K} E \cong E`. -/
 def isometryEquivBaseChangeSelf : IsometryEquiv (h.baseChange (L := K)) h where
   toLinearEquiv := TensorProduct.lid (𝓞 K) E
   form_tmul σ x y := by
@@ -195,7 +208,7 @@ section Functoriality
 variable {F G : Type*} [AddCommGroup F] [Module (𝓞 K) F] [AddCommGroup G] [Module (𝓞 K) G]
 
 /-- The fibre identifications are natural in the module: base change of a linear map
-`f : E → F` along `K → L` corresponds to the complexification of `f` at `τ|K`. -/
+$`f : E \to F` along $`K \to L` corresponds to the complexification of {lean}`f` at $`\tau|K`. -/
 theorem baseChangeFiberEquiv_one_tmul_baseChange (f : E →ₗ[𝓞 K] F) (τ : L →+* ℂ)
     (z : 𝓞 L ⊗[𝓞 K] E) :
     baseChangeFiberEquiv K F τ (1 ⊗ₜ f.baseChange (𝓞 L) z) =
@@ -210,8 +223,9 @@ namespace IsometryEquiv
 
 variable {h} {h' : HermitianMetric K F} {h'' : HermitianMetric K G}
 
-/-- Base change is functorial on isometries: an isometry `e` from `h` to `h'` gives an isometry
-between their base changes along `K → L`, through `𝓞 L ⊗_{𝓞 K} E ≅ 𝓞 L ⊗_{𝓞 K} F`. -/
+/-- Base change is functorial on isometries: an isometry {lean}`e` from {lean}`h` to {lean}`h'`
+gives an isometry between their base changes along $`K \to L`, through
+$`\mathcal{O} L \otimes_{\mathcal{O} K} E \cong \mathcal{O} L \otimes_{\mathcal{O} K} F`. -/
 def baseChange (e : IsometryEquiv h h') :
     IsometryEquiv (h.baseChange (L := L)) (h'.baseChange (L := L)) where
   toLinearEquiv := e.toLinearEquiv.baseChange (𝓞 K) (𝓞 L) E F
@@ -259,8 +273,10 @@ section Composite
 
 variable {M : Type*} [Field M] [Algebra L M] [Algebra K M] [IsScalarTower K L M]
 
-/-- The fibre identifications of an iterated base change agree with that of the direct base
-change, through `𝓞 M ⊗_{𝓞 L} (𝓞 L ⊗_{𝓞 K} E) ≅ 𝓞 M ⊗_{𝓞 K} E`. -/
+/-- The fibre identifications of an iterated base change agree with that of the direct base change,
+through
+$`\mathcal{O} M \otimes_{\mathcal{O} L} (\mathcal{O} L \otimes_{\mathcal{O} K} E) \cong \mathcal{O} M \otimes_{\mathcal{O} K} E`.
+-/
 private theorem baseChangeFiberEquiv_baseChangeFiberEquiv_one_tmul (μ : M →+* ℂ)
     (z : 𝓞 M ⊗[𝓞 L] (𝓞 L ⊗[𝓞 K] E)) :
     fiberCongr (σ := (μ.comp (algebraMap L M)).comp (algebraMap K L))
@@ -284,8 +300,10 @@ private theorem baseChangeFiberEquiv_baseChangeFiberEquiv_one_tmul (μ : M →+*
       rw [mul_comm, ← IsScalarTower.algebraMap_apply (𝓞 L) (𝓞 M) M,
         IsScalarTower.algebraMap_apply (𝓞 L) L M]
 
-/-- Base change along `K → L → M` agrees with base change along `K → M` up to canonical isometry,
-through `𝓞 M ⊗_{𝓞 L} (𝓞 L ⊗_{𝓞 K} E) ≅ 𝓞 M ⊗_{𝓞 K} E`. -/
+/-- Base change along $`K \to L \to M` agrees with base change along $`K \to M` up to canonical
+isometry, through
+$`\mathcal{O} M \otimes_{\mathcal{O} L} (\mathcal{O} L \otimes_{\mathcal{O} K} E) \cong \mathcal{O} M \otimes_{\mathcal{O} K} E`.
+-/
 def isometryEquivBaseChangeBaseChange :
     IsometryEquiv (h.baseChange (L := L)).baseChange (h.baseChange (L := M)) where
   toLinearEquiv := TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) (𝓞 L) (𝓞 M) (𝓞 M) E
@@ -309,13 +327,15 @@ universe u u' v
 
 variable {K : Type u} {L : Type u'} [Field K] [Field L] [Algebra K L]
 
-/-- The **base change** `Ē_{𝓞 L}` of a hermitian vector bundle along `K → L`: the module
-`𝓞 L ⊗_{𝓞 K} E` with the metric `(h_{τ|K})_τ` of `TauCeti.HermitianMetric.baseChange`. -/
+/-- The *base change* $`\bar{E}_{\mathcal{O} L}` of a hermitian vector bundle along $`K \to L`: the
+module $`\mathcal{O} L \otimes_{\mathcal{O} K} E` with the metric $`(h_{\tau|K})_{\tau}` of
+{name}`TauCeti.HermitianMetric.baseChange`. -/
 @[expose] def baseChange (Ē : HermitianBundle.{u, v} K) : HermitianBundle.{u', max u' v} L where
   carrier := 𝓞 L ⊗[𝓞 K] Ē
   metric := Ē.metric.baseChange
 
-/-- Base change along an extension of fields preserves the rank: `rank Ē_{𝓞 L} = rank Ē`. -/
+/-- Base change along an extension of fields preserves the rank:
+$`\operatorname{rank} \bar{E}_{\mathcal{O} L} = \operatorname{rank} \bar{E}`. -/
 @[simp]
 theorem rank_baseChange (Ē : HermitianBundle.{u, v} K) :
     (Ē.baseChange (L := L)).rank = Ē.rank := by

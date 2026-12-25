@@ -12,30 +12,35 @@ public import Mathlib.RingTheory.Norm.Defs
 
 import TauCeti.RingTheory.NormTrace.BaseChange
 import TauCeti.RingTheory.NormTrace.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilocal decomposition at infinite places
 
-For an extension of number fields `L/K` and an infinite place `v` of `K`, scalar extension
-identifies `v.Completion ⊗[K] L` with the product of the completions at the places of `L`
-above `v`. The tensor product has the module topology over `v.Completion`, and the comparison
-is a continuous algebra equivalence. This is the local archimedean comparison used to assemble
-base change of infinite adele rings. Through it, the norm of `L/K` is the product of the local
-norms at the places above `v` (`algebraMap_norm_eq_prod_norm_infiniteCompletion`), which is the
-archimedean input to the norm map of adeles.
+For an extension of number fields $`L/K` and an infinite place $`v` of $`K`, scalar extension
+identifies $`K_v \otimes_K L`, where $`K_v` is the completion of $`K` at $`v`, with the product of
+the completions at the places of $`L` above $`v`. The tensor product has the module topology over
+{name}`NumberField.InfinitePlace.Completion` of $`v`, and the comparison is a continuous algebra
+equivalence. This is the local archimedean comparison used to assemble base change of infinite adele
+rings. Through it, the norm of $`L/K` is the product of the local norms at the places above $`v`
+({forward (full := TauCeti.GlobalNumberFields.algebraMap_norm_eq_prod_norm_infiniteCompletion)}`algebraMap_norm_eq_prod_norm_infiniteCompletion`),
+which is the archimedean input to the norm map of adeles.
 
-The map sends `a ⊗ x` to `(a x)_w`. Weak approximation makes its image dense, finite
+The map sends $`a \otimes x` to $`(a x)_w`. Weak approximation makes its image dense, finite
 dimensionality makes that image closed, and the sum of local degrees proves injectivity.
 In particular, a complex place above a real place contributes dimension two, rather than one.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Proposition (8.3).
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Proposition (8.3).
 
 The completion algebra structures and local degrees are Mathlib's
-`AbsoluteValue.Completion.map` and `NumberField.InfinitePlace.inertiaDeg`.
-The argument parallels `IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`, the
-finite-place decomposition.
+{name}`AbsoluteValue.Completion.map` and {name}`NumberField.InfinitePlace.inertiaDeg`. The argument
+parallels
+{name (scope := "TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal")}`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`,
+the finite-place decomposition.
 -/
 
 public section
@@ -89,7 +94,7 @@ theorem denseRange_algebraMap_pi_infinitePlaceLiesOver :
 
 omit [NumberField K] in
 open scoped Classical in
-/-- The sum of the archimedean completed degrees above `v` is the global degree. -/
+/-- The sum of the archimedean completed degrees above {lean}`v` is the global degree. -/
 theorem sum_finrank_infiniteCompletion_eq_finrank :
     ∑ w : {w : InfinitePlace L // w.LiesOver v},
       finrank v.Completion w.val.Completion = finrank K L := by
@@ -105,7 +110,7 @@ theorem sum_finrank_infiniteCompletion_eq_finrank :
     _ = finrank K L := sum_inertiaDeg_eq_finrank K L v
 
 omit [NumberField K] in
-/-- Every tuple of archimedean local elements above `v` comes from the scalar extension. -/
+/-- Every tuple of archimedean local elements above {lean}`v` comes from the scalar extension. -/
 theorem infiniteSemilocalHom_surjective : Function.Surjective (infiniteSemilocalHom L v) := by
   let s := LinearMap.range (infiniteSemilocalHom L v).toLinearMap
   have hs : Set.range (fun (x : L) (w : {w : InfinitePlace L // w.LiesOver v}) ↦
@@ -147,7 +152,7 @@ theorem infiniteSemilocalEquiv_tmul (a : v.Completion) (x : L)
 
 variable (L v)
 
-/-- The inverse algebraic comparison sends a diagonal field element to `1 ⊗ x`. -/
+/-- The inverse algebraic comparison sends a diagonal field element to $`1 \otimes x`. -/
 theorem infiniteSemilocalEquiv_symm_algebraMap (x : L) :
     (infiniteSemilocalEquiv L v).symm
       (fun w : {w : InfinitePlace L // w.LiesOver v} ↦ algebraMap L w.val.Completion x) =
@@ -159,10 +164,11 @@ theorem infiniteSemilocalEquiv_symm_algebraMap (x : L) :
 
 omit [NumberField K] in
 open scoped Classical in
-/-- **The norm is the product of the archimedean local norms.** For `x ∈ L` and an infinite place
-`v` of `K`, the image of `N_{L/K}(x)` in `K_v` is the product over the places `w ∣ v` of the norms
-`N_{L_w/K_v}(x)`. This is the archimedean counterpart of
-`IsDedekindDomain.HeightOneSpectrum.algebraMap_norm_eq_prod_norm_adicCompletion`. -/
+/-- *The norm is the product of the archimedean local norms.* For $`x \in L` and an infinite place
+{lean}`v` of {lean}`K`, the image of $`N_{L/K}(x)` in $`K_v` is the product over the places
+$`w \mid v` of the norms $`N_{L_w/K_v}(x)`. This is the archimedean counterpart of
+{name (scope := "TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal")}`IsDedekindDomain.HeightOneSpectrum.algebraMap_norm_eq_prod_norm_adicCompletion`.
+-/
 theorem algebraMap_norm_eq_prod_norm_infiniteCompletion (x : L) :
     algebraMap K v.Completion (Algebra.norm K x) =
       ∏ w : {w : InfinitePlace L // w.LiesOver v},
@@ -208,7 +214,7 @@ theorem infiniteSemilocalContinuousEquiv_tmul (a : v.Completion) (x : L)
   rw [← ContinuousAlgEquiv.coe_toAlgEquiv, infiniteSemilocalContinuousEquiv_toAlgEquiv]
   exact infiniteSemilocalEquiv_tmul a x w
 
-/-- The inverse comparison sends a diagonal field element to `1 ⊗ x`. -/
+/-- The inverse comparison sends a diagonal field element to $`1 \otimes x`. -/
 theorem infiniteSemilocalContinuousEquiv_symm_algebraMap (x : L) :
     (infiniteSemilocalContinuousEquiv L v).symm
       (fun w : {w : InfinitePlace L // w.LiesOver v} ↦ algebraMap L w.val.Completion x) =
@@ -217,7 +223,7 @@ theorem infiniteSemilocalContinuousEquiv_symm_algebraMap (x : L) :
     infiniteSemilocalContinuousEquiv_toAlgEquiv]
   exact infiniteSemilocalEquiv_symm_algebraMap L v x
 
-/-- The continuous semilocal comparison sends `1 ⊗ x` to the diagonal field element. -/
+/-- The continuous semilocal comparison sends $`1 \otimes x` to the diagonal field element. -/
 theorem infiniteSemilocalContinuousEquiv_one_tmul (x : L) :
     infiniteSemilocalContinuousEquiv L v (1 ⊗ₜ[K] x) =
       algebraMap L ((w : {w : InfinitePlace L // w.LiesOver v}) → w.val.Completion) x := by

@@ -11,63 +11,74 @@ public import Mathlib.Data.ZMod.QuotientRing
 public import Mathlib.NumberTheory.NumberField.Units.Basic
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.IntCast
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The order `ℤ + f 𝓞 K`
+# The order $`\mathbb{Z} + f \mathcal{O} K`
 
-For a positive integer `f`, the set `ℤ + f 𝓞 K` of algebraic integers congruent to a rational
-integer modulo `f` is an order of the number field `K`. In a quadratic field it is the order of
-conductor `f`, and every order arises this way for exactly one `f`; that comparison lives in
-`TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor`. This file collects
-what holds in every degree `n = [K : ℚ]`.
+For a positive integer $`f`, the set $`\mathbb{Z} + f \mathcal{O} K` of algebraic integers congruent
+to a rational integer modulo $`f` is an order of the number field $`K`. In a quadratic field it is
+the order of conductor $`f`, and every order arises this way for exactly one $`f`; that comparison
+lives in
+{module -checked}`TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor`. This
+file collects what holds in every degree $`n = [K : \mathbb{Q}]`.
 
-Modulo `f 𝓞 K`, the order `ℤ + f 𝓞 K` is the image of `ℤ`. Since a rational integer divisible
-by `f` in `𝓞 K` is divisible by `f` in `ℤ`, this image is `ℤ / f`, of size `f` inside a ring of
-size `f ^ n`. Hence `[𝓞 K : ℤ + f 𝓞 K] = f ^ (n - 1)`, the discriminant is
-`f ^ (2 (n - 1)) disc K`, and the residue ring of the order modulo `f 𝓞 K` is `ℤ / f`. Moreover,
-for `f > 1`, the only roots of unity in `ℤ + f 𝓞 K` are `±1`: replacing `a` in `ζ = a + f y` by
-its balanced residue modulo `f` places `y` strictly inside the unit disk at every infinite place,
-forcing `y = 0`.
+Modulo $`f \mathcal{O} K`, the order $`\mathbb{Z} + f \mathcal{O} K` is the image of $`\mathbb{Z}`.
+Since a rational integer divisible by $`f` in $`\mathcal{O} K` is divisible by $`f` in
+$`\mathbb{Z}`, this image is $`\mathbb{Z} / f`, of size $`f` inside a ring of size $`f^n`. Hence
+$`[\mathcal{O} K : \mathbb{Z} + f \mathcal{O} K] = f^{n - 1}`, the discriminant is
+$`f^{2(n - 1)} \operatorname{disc}(K)`, and the residue ring of the order modulo $`f \mathcal{O} K`
+is $`\mathbb{Z} / f`. Moreover, for $`f > 1`, the only roots of unity in
+$`\mathbb{Z} + f \mathcal{O} K` are $`\pm1`: replacing $`a` in $`\zeta = a + f y` by its balanced
+residue modulo $`f` places $`y` strictly inside the unit disk at every infinite place, forcing
+$`y = 0`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.intAddMulOrder K f`: the order `ℤ + f 𝓞 K`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.quotientIntAddMulOrderEquiv`: the residue ring
-  of `ℤ + f 𝓞 K` modulo `f 𝓞 K` is `ZMod f`; it sends the class of `a + f y` to `a`
-  (`TauCeti.GlobalNumberFields.NumberFieldOrder.quotientIntAddMulOrderEquiv_mk`).
+* {forward}`TauCeti.GlobalNumberFields.intAddMulOrder` of $`K` and $`f`: the order
+  $`\mathbb{Z} + f \mathcal{O} K`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.quotientIntAddMulOrderEquiv`: the residue
+  ring of $`\mathbb{Z} + f \mathcal{O} K` modulo $`f \mathcal{O} K` is {forward_lean}`ZMod f`; it
+  sends the class of $`a + f y` to $`a`
+  ({forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.quotientIntAddMulOrderEquiv_mk`).
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.index_intAddMulOrder`:
-  `[𝓞 K : ℤ + f 𝓞 K] = f ^ (n - 1)`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.discr_intAddMulOrder`: the discriminant of
-  `ℤ + f 𝓞 K` is `f ^ (2 (n - 1)) disc K`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.intAddMulOrder_le_intAddMulOrder_iff`: for
-  `n ≥ 2`, `ℤ + f 𝓞 K ⊆ ℤ + g 𝓞 K` exactly when `g ∣ f`; the inclusion for `g ∣ f` holds in every
-  degree (`TauCeti.GlobalNumberFields.NumberFieldOrder.intAddMulOrder_le_intAddMulOrder_of_dvd`).
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.intAddMulOrder_inj`: for `n ≥ 2`, the orders
-  `ℤ + f 𝓞 K` are pairwise distinct.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.mem_intAddMulOrder_iff_exists_of_forall_exists`,
-  `TauCeti.GlobalNumberFields.NumberFieldOrder.toSubmodule_intAddMulOrder_eq_span_of_forall_exists`,
-  `TauCeti.GlobalNumberFields.NumberFieldOrder.intAddMulOrder_eq_adjoin_of_forall_exists`: if
-  `𝓞 K = ℤ + ℤ θ`, as in a quadratic field, then `ℤ + f 𝓞 K = ℤ + ℤ · f θ = ℤ[f θ]`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.map_mem_intAddMulOrder_iff`: an isomorphism of
-  number fields `K ≃+* L` carries `ℤ + f 𝓞 K` onto `ℤ + f 𝓞 L`; conversely, for `n ≥ 2`, it
-  carries `ℤ + f 𝓞 K` onto `ℤ + g 𝓞 L` only if `f = g`
-  (`TauCeti.GlobalNumberFields.NumberFieldOrder.eq_of_forall_map_mem_intAddMulOrder_iff`).
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_intAddMulOrder_one`: the Picard group of
-  `ℤ + 1 𝓞 K` has `h_K` elements.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.index_range_unitsMap_intAddMulOrder_one`: the
-  units of `ℤ + 1 𝓞 K` have index `1` in the units of `𝓞 K`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.eq_one_or_eq_neg_one_of_mem_intAddMulOrder`: for
-  `f > 1`, the only roots of unity in `ℤ + f 𝓞 K` are `±1`.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.card_units_quotientIntAddMulOrder`: the residue
-  ring of `ℤ + f 𝓞 K` modulo `f 𝓞 K` has `φ(f)` units.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.index_intAddMulOrder`:
+  $`[\mathcal{O} K : \mathbb{Z} + f \mathcal{O} K] = f^{n - 1}`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.discr_intAddMulOrder`: the discriminant of
+  $`\mathbb{Z} + f \mathcal{O} K` is $`f^{2(n - 1)} \operatorname{disc}(K)`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.intAddMulOrder_le_intAddMulOrder_iff`: for
+  $`n \ge 2`, $`\mathbb{Z} + f \mathcal{O} K \subseteq \mathbb{Z} + g \mathcal{O} K` exactly when
+  $`g \mid f`; the inclusion for $`g \mid f` holds in every degree
+  ({forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.intAddMulOrder_le_intAddMulOrder_of_dvd`).
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.intAddMulOrder_inj`: for $`n \ge 2`, the
+  orders $`\mathbb{Z} + f \mathcal{O} K` are pairwise distinct.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.mem_intAddMulOrder_iff_exists_of_forall_exists`,
+  {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.toSubmodule_intAddMulOrder_eq_span_of_forall_exists`,
+  {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.intAddMulOrder_eq_adjoin_of_forall_exists`:
+  if $`\mathcal{O} K = \mathbb{Z} + \mathbb{Z} \theta`, as in a quadratic field, then
+  $`\mathbb{Z} + f \mathcal{O} K = \mathbb{Z} + \mathbb{Z} \cdot f \theta = \mathbb{Z}[f \theta]`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.map_mem_intAddMulOrder_iff`: an isomorphism
+  of number fields $`K \simeq_{+*} L` carries $`\mathbb{Z} + f \mathcal{O} K` onto
+  $`\mathbb{Z} + f \mathcal{O} L`; conversely, for $`n \ge 2`, it carries
+  $`\mathbb{Z} + f \mathcal{O} K` onto $`\mathbb{Z} + g \mathcal{O} L` only if $`f = g`
+  ({forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.eq_of_forall_map_mem_intAddMulOrder_iff`).
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_intAddMulOrder_one`: the Picard
+  group of $`\mathbb{Z} + 1 \mathcal{O} K` has $`h_K` elements.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.index_range_unitsMap_intAddMulOrder_one`:
+  the units of $`\mathbb{Z} + 1 \mathcal{O} K` have index $`1` in the units of $`\mathcal{O} K`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.eq_one_or_eq_neg_one_of_mem_intAddMulOrder`:
+  for $`f > 1`, the only roots of unity in $`\mathbb{Z} + f \mathcal{O} K` are $`\pm1`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.card_units_quotientIntAddMulOrder`: the
+  residue ring of $`\mathbb{Z} + f \mathcal{O} K` modulo $`f \mathcal{O} K` has $`\varphi(f)` units.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Lemma 7.2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §12.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Lemma 7.2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §12.
 -/
 
 public section
@@ -79,7 +90,7 @@ namespace TauCeti.GlobalNumberFields
 
 variable (K : Type*) [Field K] [NumberField K] (f : ℕ) [NeZero f]
 
-/-- The `ℤ`-subalgebra `ℤ + f 𝓞 K` of `K`. -/
+/-- The $`\mathbb{Z}`-subalgebra $`\mathbb{Z} + f \mathcal{O} K` of {lean}`K`. -/
 private def intAddMulSubalgebra : Subalgebra ℤ K where
   carrier := {x | ∃ a : ℤ, ∃ y : 𝓞 K, x = a + f * (y : K)}
   mul_mem' := by
@@ -93,7 +104,8 @@ private def intAddMulSubalgebra : Subalgebra ℤ K where
     exact ⟨a + b, y + z, by simp only [map_add]; push_cast; ring⟩
   algebraMap_mem' a := ⟨a, 0, by simp⟩
 
-/-- **The order `ℤ + f 𝓞 K`**: the algebraic integers congruent to a rational integer modulo `f`.
+/-- *The order $`\mathbb{Z} + f \mathcal{O} K`*: the algebraic integers congruent to a rational
+integer modulo {lean}`f`.
 -/
 def intAddMulOrder : NumberFieldOrder K where
   toSubalgebra := intAddMulSubalgebra K f
@@ -121,15 +133,15 @@ namespace NumberFieldOrder
 
 variable {K f}
 
-/-- An element of `K` lies in `ℤ + f 𝓞 K` exactly when it is a rational integer plus `f` times an
-algebraic integer. -/
+/-- An element of {lean}`K` lies in $`\mathbb{Z} + f \mathcal{O} K` exactly when it is a rational
+integer plus {lean}`f` times an algebraic integer. -/
 @[simp]
 theorem mem_intAddMulOrder {x : K} :
     x ∈ (intAddMulOrder K f).toSubalgebra ↔ ∃ a : ℤ, ∃ y : 𝓞 K, x = a + f * (y : K) :=
   Iff.rfl
 
-/-- An algebraic integer lies in `ℤ + f 𝓞 K` exactly when it is a rational integer plus `f` times an
-algebraic integer. -/
+/-- An algebraic integer lies in $`\mathbb{Z} + f \mathcal{O} K` exactly when it is a rational
+integer plus {lean}`f` times an algebraic integer. -/
 theorem mem_toRingOfIntegers_intAddMulOrder {x : 𝓞 K} :
     x ∈ (intAddMulOrder K f).toRingOfIntegers ↔ ∃ a : ℤ, ∃ y : 𝓞 K, x = a + f * y := by
   rw [mem_toRingOfIntegers, mem_intAddMulOrder]
@@ -137,8 +149,8 @@ theorem mem_toRingOfIntegers_intAddMulOrder {x : 𝓞 K} :
   rw [← RingOfIntegers.coe_injective.eq_iff]
   simp
 
-/-- An algebraic integer lies in `ℤ + f 𝓞 K` exactly when its residue modulo `f` is the residue
-of a rational integer. -/
+/-- An algebraic integer lies in $`\mathbb{Z} + f \mathcal{O} K` exactly when its residue modulo
+{lean}`f` is the residue of a rational integer. -/
 private theorem mem_toRingOfIntegers_intAddMulOrder_iff_mk {x : 𝓞 K} :
     x ∈ (intAddMulOrder K f).toRingOfIntegers ↔
       ∃ a : ℤ, (a : 𝓞 K ⧸ Ideal.span {(f : 𝓞 K)}) = Ideal.Quotient.mk _ x := by
@@ -154,8 +166,8 @@ private theorem mem_toRingOfIntegers_intAddMulOrder_iff_mk {x : 𝓞 K} :
 
 variable (K f)
 
-/-- **The index of `ℤ + f 𝓞 K`.** For a number field of degree `n`,
-`[𝓞 K : ℤ + f 𝓞 K] = f ^ (n - 1)`. -/
+/-- *The index of $`\mathbb{Z} + f \mathcal{O} K`.* For a number field of degree $`n`,
+$`[\mathcal{O} K : \mathbb{Z} + f \mathcal{O} K] = f^{n - 1}`. -/
 @[simp]
 theorem index_intAddMulOrder :
     (intAddMulOrder K f).index = f ^ (Module.finrank ℚ K - 1) := by
@@ -181,8 +193,8 @@ theorem index_intAddMulOrder :
   rw [hone, hcard, ← pow_sub_one_mul Module.finrank_pos.ne'] at hmul
   exact hindex.trans (Nat.eq_of_mul_eq_mul_right (Nat.pos_of_neZero f) hmul)
 
-/-- **The discriminant of `ℤ + f 𝓞 K`.** For a number field of degree `n`, the order
-`ℤ + f 𝓞 K` has discriminant `f ^ (2 (n - 1)) disc K`. -/
+/-- *The discriminant of $`\mathbb{Z} + f \mathcal{O} K`.* For a number field of degree $`n`, the
+order $`\mathbb{Z} + f \mathcal{O} K` has discriminant $`f^{2(n - 1)} \operatorname{disc}(K)`. -/
 theorem discr_intAddMulOrder :
     (intAddMulOrder K f).discr =
       (f : ℤ) ^ (2 * (Module.finrank ℚ K - 1)) * NumberField.discr K := by
@@ -190,19 +202,20 @@ theorem discr_intAddMulOrder :
   push_cast
   ring
 
-/-- `ℤ + 1 𝓞 K` is the maximal order. -/
+/-- $`\mathbb{Z} + 1 \mathcal{O} K` is the maximal order. -/
 @[simp]
 theorem intAddMulOrder_one : intAddMulOrder K 1 = maximalNumberFieldOrder K :=
   (index_eq_one_iff _).mp (by simp [index_intAddMulOrder])
 
-/-- **The maximal-order specialization.** The Picard group of `ℤ + 1 𝓞 K` has `h_K` elements. -/
+/-- *The maximal-order specialization.* The Picard group of $`\mathbb{Z} + 1 \mathcal{O} K` has
+$`h_K` elements. -/
 theorem card_pic_intAddMulOrder_one :
     Nat.card (Pic (intAddMulOrder K 1)) = Nat.card (ClassGroup (𝓞 K)) := by
   rw [intAddMulOrder_one]
   exact Nat.card_congr (maximalOrderPicEquiv K).toEquiv
 
-/-- **The unit index of the maximal order.** Every unit of `𝓞 K` is a unit of `ℤ + 1 𝓞 K`, so
-`[(𝓞 K)ˣ : O_1ˣ] = 1`. -/
+/-- *The unit index of the maximal order.* Every unit of {lean}`𝓞 K` is a unit of
+$`\mathbb{Z} + 1 \mathcal{O} K`, so $`[(\mathcal{O} K)^x : O_1^x] = 1`. -/
 @[simp]
 theorem index_range_unitsMap_intAddMulOrder_one :
     (Units.map ((intAddMulOrder K 1).toRingOfIntegers.val :
@@ -214,7 +227,7 @@ theorem index_range_unitsMap_intAddMulOrder_one :
   exact ⟨⟨⟨ε, hmem _⟩, ⟨_, hmem _⟩, Subtype.ext ε.mul_inv, Subtype.ext ε.inv_mul⟩,
     Units.ext rfl⟩
 
-/-- If `g ∣ f`, then `ℤ + f 𝓞 K ⊆ ℤ + g 𝓞 K`. -/
+/-- If $`g \mid f`, then $`\mathbb{Z} + f \mathcal{O} K \subseteq \mathbb{Z} + g \mathcal{O} K`. -/
 theorem intAddMulOrder_le_intAddMulOrder_of_dvd {f g : ℕ} [NeZero f] [NeZero g] (h : g ∣ f) :
     (intAddMulOrder K f).toSubalgebra ≤ (intAddMulOrder K g).toSubalgebra := by
   obtain ⟨k, rfl⟩ := h
@@ -223,8 +236,8 @@ theorem intAddMulOrder_le_intAddMulOrder_of_dvd {f g : ℕ} [NeZero f] [NeZero g
 
 variable {K}
 
-/-- For `z` on the unit circle with `z ≠ -1` and a balanced residue `-n < 2 r ≤ n` modulo `n > 1`,
-the distance `‖z - r‖` is strictly less than `n`. -/
+/-- For {lean}`z` on the unit circle with $`z \ne -1` and a balanced residue $`-n < 2 r \le n`
+modulo $`n > 1`, the distance $`\|z - r\|` is strictly less than {lean}`n`. -/
 private theorem norm_sub_intCast_lt_of_norm_eq_one {z : ℂ} (hz : ‖z‖ = 1) (hne : z ≠ -1)
     {n : ℕ} (hn : 1 < n) {r : ℤ} (hlo : -(n : ℤ) < 2 * r) (hhi : 2 * r ≤ n) :
     ‖z - (r : ℂ)‖ < (n : ℝ) := by
@@ -246,8 +259,8 @@ private theorem norm_sub_intCast_lt_of_norm_eq_one {z : ℂ} (hz : ‖z‖ = 1) 
       _ < n := h1r
 
 variable {f} in
-/-- **Roots of unity in `ℤ + f 𝓞 K`.** In any number field, a root of unity lying in the order
-`ℤ + f 𝓞 K` with `f > 1` is `1` or `-1`. -/
+/-- *Roots of unity in $`\mathbb{Z} + f \mathcal{O} K`.* In any number field, a root of unity lying
+in the order $`\mathbb{Z} + f \mathcal{O} K` with $`f > 1` is $`1` or $`-1`. -/
 theorem eq_one_or_eq_neg_one_of_mem_intAddMulOrder (hf : 1 < f)
     {u : (𝓞 K)ˣ} (hu : u ∈ NumberField.Units.torsion K)
     (huf : (u : 𝓞 K) ∈ (intAddMulOrder K f).toRingOfIntegers) : u = 1 ∨ u = -1 := by
@@ -294,8 +307,8 @@ theorem eq_one_or_eq_neg_one_of_mem_intAddMulOrder (hf : 1 < f)
   · exact Or.inl (Units.ext (by simpa using hur))
   · exact Or.inr (Units.ext (by simpa using hur))
 
-/-- **Inclusions between the orders `ℤ + f 𝓞 K`.** In degree at least two,
-`ℤ + f 𝓞 K ⊆ ℤ + g 𝓞 K` exactly when `g ∣ f`. -/
+/-- *Inclusions between the orders $`\mathbb{Z} + f \mathcal{O} K`.* In degree at least two,
+$`\mathbb{Z} + f \mathcal{O} K \subseteq \mathbb{Z} + g \mathcal{O} K` exactly when $`g \mid f`. -/
 theorem intAddMulOrder_le_intAddMulOrder_iff (hK : 1 < Module.finrank ℚ K) {f g : ℕ}
     [NeZero f] [NeZero g] :
     (intAddMulOrder K f).toSubalgebra ≤ (intAddMulOrder K g).toSubalgebra ↔ g ∣ f := by
@@ -303,7 +316,7 @@ theorem intAddMulOrder_le_intAddMulOrder_iff (hK : 1 < Module.finrank ℚ K) {f 
   have hdvd := index_dvd_index_of_le h
   rwa [index_intAddMulOrder, index_intAddMulOrder, Nat.pow_dvd_pow_iff (by omega)] at hdvd
 
-/-- **The orders `ℤ + f 𝓞 K` are pairwise distinct** in degree at least two. -/
+/-- *The orders $`\mathbb{Z} + f \mathcal{O} K` are pairwise distinct* in degree at least two. -/
 theorem intAddMulOrder_inj (hK : 1 < Module.finrank ℚ K) {f g : ℕ} [NeZero f] [NeZero g] :
     intAddMulOrder K f = intAddMulOrder K g ↔ f = g := by
   refine ⟨fun h ↦ ?_, fun h ↦ by subst h; rfl⟩
@@ -313,14 +326,15 @@ theorem intAddMulOrder_inj (hK : 1 < Module.finrank ℚ K) {f g : ℕ} [NeZero f
 
 section Generator
 
-/-! ### Rings of integers of the form `ℤ + ℤ θ` -/
+/-! ### Rings of integers of the form $`\mathbb{Z} + \mathbb{Z} \theta` -/
 
 variable {f} {θ : 𝓞 K} (hθ : ∀ y : 𝓞 K, ∃ m n : ℤ, y = m + n * θ)
 include hθ
 
-/-- **`ℤ + f 𝓞 K = ℤ + ℤ · f θ`.** If every algebraic integer of `K` is `m + n θ` with
-`m, n ∈ ℤ`, as in a quadratic field, then the elements of `ℤ + f 𝓞 K` are the `a + b f θ` with
-`a, b ∈ ℤ`. -/
+/-- *$`\mathbb{Z} + f \mathcal{O} K = \mathbb{Z} + \mathbb{Z} \cdot f \theta`.* If every algebraic
+integer of {lean}`K` is $`m + n \theta` with $`m, n \in \mathbb{Z}`, as in a quadratic field, then
+the elements of $`\mathbb{Z} + f \mathcal{O} K` are the $`a + b f \theta` with
+$`a, b \in \mathbb{Z}`. -/
 theorem mem_intAddMulOrder_iff_exists_of_forall_exists {x : K} :
     x ∈ (intAddMulOrder K f).toSubalgebra ↔ ∃ a b : ℤ, x = a + b * (f * (θ : K)) := by
   rw [mem_intAddMulOrder]
@@ -331,8 +345,9 @@ theorem mem_intAddMulOrder_iff_exists_of_forall_exists {x : K} :
   · rintro ⟨a, b, rfl⟩
     exact ⟨a, b * θ, by simp; ring⟩
 
-/-- **`ℤ + f 𝓞 K = ℤ + ℤ · f θ`** as `ℤ`-modules, when every algebraic integer of `K` is
-`m + n θ` with `m, n ∈ ℤ`. -/
+/-- *$`\mathbb{Z} + f \mathcal{O} K = \mathbb{Z} + \mathbb{Z} \cdot f \theta`* as
+$`\mathbb{Z}`-modules, when every algebraic integer of {lean}`K` is $`m + n \theta` with
+$`m, n \in \mathbb{Z}`. -/
 theorem toSubmodule_intAddMulOrder_eq_span_of_forall_exists :
     Subalgebra.toSubmodule (intAddMulOrder K f).toSubalgebra =
       Submodule.span ℤ {1, (f : K) * θ} := by
@@ -341,8 +356,8 @@ theorem toSubmodule_intAddMulOrder_eq_span_of_forall_exists :
     Submodule.mem_span_pair]
   simp only [zsmul_eq_mul, mul_one, eq_comm]
 
-/-- **`ℤ + f 𝓞 K = ℤ[f θ]`** when every algebraic integer of `K` is `m + n θ` with
-`m, n ∈ ℤ`. -/
+/-- *$`\mathbb{Z} + f \mathcal{O} K = \mathbb{Z}[f \theta]`* when every algebraic integer of
+{lean}`K` is $`m + n \theta` with $`m, n \in \mathbb{Z}`. -/
 theorem intAddMulOrder_eq_adjoin_of_forall_exists :
     (intAddMulOrder K f).toSubalgebra = Algebra.adjoin ℤ {(f : K) * θ} := by
   refine le_antisymm (fun x hx ↦ ?_) (Algebra.adjoin_le (Set.singleton_subset_iff.mpr
@@ -357,21 +372,24 @@ section Map
 
 variable {L : Type*} [Field L] [NumberField L] {f}
 
-/-- A ring homomorphism of number fields `K →+* L` maps `ℤ + f 𝓞 K` into `ℤ + f 𝓞 L`. -/
+/-- A ring homomorphism of number fields {lean}`K →+* L` maps $`\mathbb{Z} + f \mathcal{O} K` into
+$`\mathbb{Z} + f \mathcal{O} L`. -/
 theorem map_mem_intAddMulOrder (e : K →+* L) {x : K}
     (hx : x ∈ (intAddMulOrder K f).toSubalgebra) : e x ∈ (intAddMulOrder L f).toSubalgebra := by
   obtain ⟨a, y, rfl⟩ := hx
   exact ⟨a, RingOfIntegers.mapRingHom e y, by simp⟩
 
-/-- **Isomorphisms of number fields preserve the orders `ℤ + f 𝓞 K`**: an isomorphism
-`e : K ≃+* L` carries `ℤ + f 𝓞 K` onto `ℤ + f 𝓞 L`. -/
+/-- *Isomorphisms of number fields preserve the orders $`\mathbb{Z} + f \mathcal{O} K`*: an
+isomorphism {lean}`e : K ≃+* L` carries $`\mathbb{Z} + f \mathcal{O} K` onto
+$`\mathbb{Z} + f \mathcal{O} L`. -/
 theorem map_mem_intAddMulOrder_iff (e : K ≃+* L) {x : K} :
     e x ∈ (intAddMulOrder L f).toSubalgebra ↔ x ∈ (intAddMulOrder K f).toSubalgebra :=
   ⟨fun h ↦ by simpa using map_mem_intAddMulOrder (e.symm : L →+* K) h,
     map_mem_intAddMulOrder (e : K →+* L)⟩
 
-/-- **The integer `f` is an isomorphism invariant of `ℤ + f 𝓞 K`.** In degree at least two, if an
-isomorphism of number fields `e : K ≃+* L` carries `ℤ + f 𝓞 K` onto `ℤ + g 𝓞 L`, then `f = g`. -/
+/-- *The integer {lean}`f` is an isomorphism invariant of $`\mathbb{Z} + f \mathcal{O} K`.* In
+degree at least two, if an isomorphism of number fields {lean}`e : K ≃+* L` carries
+$`\mathbb{Z} + f \mathcal{O} K` onto $`\mathbb{Z} + g \mathcal{O} L`, then $`f = g`. -/
 theorem eq_of_forall_map_mem_intAddMulOrder_iff (hK : 1 < Module.finrank ℚ K) (e : K ≃+* L)
     {f g : ℕ} [NeZero f] [NeZero g]
     (h : ∀ x, e x ∈ (intAddMulOrder L g).toSubalgebra ↔ x ∈ (intAddMulOrder K f).toSubalgebra) :
@@ -382,7 +400,8 @@ theorem eq_of_forall_map_mem_intAddMulOrder_iff (hK : 1 < Module.finrank ℚ K) 
 end Map
 
 variable {f} in
-/-- An element `a + f y` of `ℤ + f 𝓞 K` is congruent to `a` modulo `f 𝓞 K`. -/
+/-- An element $`a + f y` of $`\mathbb{Z} + f \mathcal{O} K` is congruent to {lean}`a` modulo
+$`f \mathcal{O} K`. -/
 private theorem mk_eq_intCast {x : (intAddMulOrder K f).toRingOfIntegers} {a : ℤ} {y : 𝓞 K}
     (hxy : (x : 𝓞 K) = a + f * y) :
     Ideal.Quotient.mk ((Ideal.span {(f : 𝓞 K)}).comap
@@ -392,9 +411,10 @@ private theorem mk_eq_intCast {x : (intAddMulOrder K f).toRingOfIntegers} {a : �
 
 variable (K)
 
-/-- **The residue ring of `ℤ + f 𝓞 K` modulo `f 𝓞 K` is `ℤ / f`.** Every element of the order is
-congruent to a rational integer modulo `f 𝓞 K`, and a rational integer lies in `f 𝓞 K` exactly when
-`f` divides it. -/
+/-- *The residue ring of $`\mathbb{Z} + f \mathcal{O} K` modulo $`f \mathcal{O} K` is
+$`\mathbb{Z} / f`.* Every element of the order is congruent to a rational integer modulo
+$`f \mathcal{O} K`, and a rational integer lies in $`f \mathcal{O} K` exactly when {lean}`f` divides
+it. -/
 def quotientIntAddMulOrderEquiv :
     (intAddMulOrder K f).toRingOfIntegers ⧸ (Ideal.span {(f : 𝓞 K)}).comap
       ((intAddMulOrder K f).toRingOfIntegers.val :
@@ -417,13 +437,14 @@ def quotientIntAddMulOrderEquiv :
     (Int.quotientSpanNatEquivZMod f)
 
 variable {f} in
-/-- The residue of `a + f y` in `ℤ / f` is the residue of `a`. -/
+/-- The residue of $`a + f y` in $`\mathbb{Z} / f` is the residue of {lean}`a`. -/
 theorem quotientIntAddMulOrderEquiv_mk {x : (intAddMulOrder K f).toRingOfIntegers} {a : ℤ}
     {y : 𝓞 K} (hxy : (x : 𝓞 K) = a + f * y) :
     quotientIntAddMulOrderEquiv K f (Ideal.Quotient.mk _ x) = a := by
   rw [mk_eq_intCast hxy, map_intCast]
 
-/-- **The residue ring of `ℤ + f 𝓞 K` modulo `f 𝓞 K` has `φ(f)` units.** -/
+/-- *The residue ring of $`\mathbb{Z} + f \mathcal{O} K` modulo $`f \mathcal{O} K` has $`\varphi(f)`
+units.* -/
 theorem card_units_quotientIntAddMulOrder :
     Nat.card ((intAddMulOrder K f).toRingOfIntegers ⧸ (Ideal.span {(f : 𝓞 K)}).comap
       ((intAddMulOrder K f).toRingOfIntegers.val :

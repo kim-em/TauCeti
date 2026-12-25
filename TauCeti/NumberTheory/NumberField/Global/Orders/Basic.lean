@@ -8,47 +8,50 @@ module
 public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.RingTheory.FractionalIdeal.Basic
 import TauCeti.Algebra.Algebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders in number fields
 
-An order in a number field `K` is a subalgebra over `ℤ` that is finite as a `ℤ`-module and spans
-`K` over `ℚ`.  The spanning condition ensures that `K` is the fraction field of the order; this
-file installs that instance, so fractional ideals and Picard groups can be formed directly over an
-order.
+An order in a number field $`K` is a subalgebra over $`\mathbb{Z}` that is finite as a
+$`\mathbb{Z}`-module and spans $`K` over $`\mathbb{Q}`. The spanning condition ensures that $`K` is
+the fraction field of the order; this file installs that instance, so fractional ideals and Picard
+groups can be formed directly over an order.
 
-Every order consists of algebraic integers, because module-finiteness implies integrality.  Thus it
-embeds canonically in the maximal order `𝓞 K`; in particular it is never the whole field.  The
-maximal order itself is packaged as `maximalNumberFieldOrder K`.
+Every order consists of algebraic integers, because module-finiteness implies integrality. Thus it
+embeds canonically in the maximal order $`\mathcal{O} K`; in particular it is never the whole field.
+The maximal order itself is packaged as {forward}`maximalNumberFieldOrder` applied to $`K`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder`: an order in a number field.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.ofIsFractionRing`: the image of a finite
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder`: an order in a number field.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.ofIsFractionRing`: the image of a finite
   integer algebra in its fraction field, packaged as an order.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.toRingOfIntegers`: an order as a subalgebra of the
-  maximal order.
-* `TauCeti.GlobalNumberFields.maximalNumberFieldOrder`: the ring of integers as an order.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.toRingOfIntegers`: an order as a subalgebra
+  of the maximal order.
+* {forward}`TauCeti.GlobalNumberFields.maximalNumberFieldOrder`: the ring of integers as an order.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.isFractionRing`: the ambient number field is the
-  fraction field of any order.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.le_ringOfIntegers`: every order is contained in the
-  ring of integers.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.toSubalgebra_ne_top`: an order is a proper subring
-  of its number field.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.toRingOfIntegers_injective`: an order is determined
-  by its copy inside the maximal order.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.range_unitsMap_le_range_unitsMap`: inside
-  `(𝓞 K)ˣ`, the units of `O` lie among the units of `O'`.
-* `Ideal.restrictScalars_coeIdeal_map_toRingOfIntegersEquiv_mul_one`:
-  over `ℤ`, an ideal of an order times `𝓞 K` is its extension to `𝓞 K`.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.isFractionRing`: the ambient number field is
+  the fraction field of any order.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.le_ringOfIntegers`: every order is contained
+  in the ring of integers.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.toSubalgebra_ne_top`: an order is a proper
+  subring of its number field.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.toRingOfIntegers_injective`: an order is
+  determined by its copy inside the maximal order.
+* {forward}`TauCeti.GlobalNumberFields.NumberFieldOrder.range_unitsMap_le_range_unitsMap`: inside
+  $`(\mathcal{O} K)^x`, the units of $`O` lie among the units of $`O'`.
+* {forward}`Ideal.restrictScalars_coeIdeal_map_toRingOfIntegersEquiv_mul_one`: over $`\mathbb{Z}`,
+  an ideal of an order times $`\mathcal{O} K` is its extension to $`\mathcal{O} K`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §2.
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §2.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
 -/
 
 public section
@@ -61,12 +64,12 @@ namespace TauCeti.GlobalNumberFields
 
 universe u
 
-/-- An order in a number field `K`: a subring containing `ℤ`, finite as a `ℤ`-module, whose
-`ℚ`-span is all of `K`. -/
+/-- An order in a number field {lean}`K`: a subring containing $`\mathbb{Z}`, finite as a
+$`\mathbb{Z}`-module, whose $`\mathbb{Q}`-span is all of {lean}`K`. -/
 structure NumberFieldOrder (K : Type u) [Field K] [NumberField K] where
-  /-- The order as a `ℤ`-subalgebra of its ambient number field. -/
+  /-- The order as a $`\mathbb{Z}`-subalgebra of its ambient number field. -/
   toSubalgebra : Subalgebra ℤ K
-  /-- An order is finitely generated as a `ℤ`-module. -/
+  /-- An order is finitely generated as a $`\mathbb{Z}`-module. -/
   finite : Module.Finite ℤ toSubalgebra
   /-- An order has full rank in its ambient number field. -/
   spans : Submodule.span ℚ (toSubalgebra : Set K) = ⊤
@@ -78,7 +81,8 @@ section FractionRing
 variable (R : Type*) (K : Type u) [CommRing R] [IsDomain R] [Field K] [NumberField K]
 variable [Module.Finite ℤ R] [Algebra R K] [IsFractionRing R K]
 
-/-- A domain finite over `ℤ` is an order in its fraction field when that field is a number field. -/
+/-- A domain finite over $`\mathbb{Z}` is an order in its fraction field when that field is a number
+field. -/
 def ofIsFractionRing : NumberFieldOrder K where
   toSubalgebra := (IsScalarTower.toAlgHom ℤ R K).range
   finite := inferInstance
@@ -117,7 +121,7 @@ theorem ext {O O' : NumberFieldOrder K} (h : O.toSubalgebra = O'.toSubalgebra) :
   cases h
   rfl
 
-/-- Every element of an order is integral over `ℤ`. -/
+/-- Every element of an order is integral over $`\mathbb{Z}`. -/
 theorem isIntegral (O : NumberFieldOrder K) (x : O.toSubalgebra) :
     IsIntegral ℤ (x : K) :=
   (IsIntegral.of_finite ℤ x).map O.toSubalgebra.val
@@ -127,19 +131,20 @@ theorem le_ringOfIntegers (O : NumberFieldOrder K) :
     O.toSubalgebra ≤ integralClosure ℤ K :=
   fun x hx ↦ O.isIntegral ⟨x, hx⟩
 
-/-- An order `O`, viewed as a `ℤ`-subalgebra of the maximal order `𝓞 K`. -/
+/-- An order {lean}`O`, viewed as a $`\mathbb{Z}`-subalgebra of the maximal order {lean}`𝓞 K`. -/
 def toRingOfIntegers (O : NumberFieldOrder K) : Subalgebra ℤ (𝓞 K) :=
   O.toSubalgebra.comap (IsScalarTower.toAlgHom ℤ (𝓞 K) K)
 
-/-- An algebraic integer lies in the copy of `O` inside `𝓞 K` exactly when it lies in `O`. -/
+/-- An algebraic integer lies in the copy of {lean}`O` inside {lean}`𝓞 K` exactly when it lies in
+{lean}`O`. -/
 @[simp]
 theorem mem_toRingOfIntegers (O : NumberFieldOrder K) {x : 𝓞 K} :
     x ∈ O.toRingOfIntegers ↔ (x : K) ∈ O.toSubalgebra :=
   Iff.rfl
 
-/-- The copy `O.toRingOfIntegers` of an order inside `𝓞 K` is isomorphic to the order itself.
-This moves ideals of the order between the two models: comparisons with ideals of `𝓞 K` use the
-former, fractional ideals and Picard groups the latter. -/
+/-- The copy {lean}`O.toRingOfIntegers` of an order inside {lean}`𝓞 K` is isomorphic to the order
+itself. This moves ideals of the order between the two models: comparisons with ideals of
+{lean}`𝓞 K` use the former, fractional ideals and Picard groups the latter. -/
 def toRingOfIntegersEquiv (O : NumberFieldOrder K) : O.toRingOfIntegers ≃+* O.toSubalgebra where
   toFun x := ⟨((x : 𝓞 K) : K), x.property⟩
   invFun y := ⟨⟨y, O.le_ringOfIntegers y.property⟩, O.mem_toRingOfIntegers.mpr y.property⟩
@@ -148,13 +153,15 @@ def toRingOfIntegersEquiv (O : NumberFieldOrder K) : O.toRingOfIntegers ≃+* O.
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
 
-/-- The isomorphism `toRingOfIntegersEquiv` does not change the underlying element of `K`. -/
+/-- The isomorphism {name}`toRingOfIntegersEquiv` does not change the underlying element of
+{lean}`K`. -/
 @[simp]
 theorem coe_toRingOfIntegersEquiv (O : NumberFieldOrder K) (x : O.toRingOfIntegers) :
     (O.toRingOfIntegersEquiv x : K) = ((x : 𝓞 K) : K) :=
   (rfl)
 
-/-- The inverse of `toRingOfIntegersEquiv` does not change the underlying element of `K`. -/
+/-- The inverse of {name}`toRingOfIntegersEquiv` does not change the underlying element of
+{lean}`K`. -/
 @[simp]
 theorem coe_toRingOfIntegersEquiv_symm (O : NumberFieldOrder K) (y : O.toSubalgebra) :
     (((O.toRingOfIntegersEquiv.symm y : O.toRingOfIntegers) : 𝓞 K) : K) = y :=
@@ -167,8 +174,8 @@ theorem toRingOfIntegers_le_toRingOfIntegers_iff {O O' : NumberFieldOrder K} :
   ⟨fun h x hx ↦ O'.mem_toRingOfIntegers (x := ⟨x, O.le_ringOfIntegers hx⟩) |>.mp
     (h (O.mem_toRingOfIntegers.mpr hx)), fun h _ hx ↦ h hx⟩
 
-/-- **Units of an order are units of an overorder.** For orders `O ⊆ O'`, the image of `Oˣ` in
-`(𝓞 K)ˣ` lies in the image of `O'ˣ`. -/
+/-- *Units of an order are units of an overorder.* For orders $`O \subseteq O'`, the image of $`O^x`
+in {lean}`(𝓞 K)ˣ` lies in the image of $`O'^x`. -/
 theorem range_unitsMap_le_range_unitsMap {O O' : NumberFieldOrder K}
     (h : O.toSubalgebra ≤ O'.toSubalgebra) :
     (Units.map (O.toRingOfIntegers.val : O.toRingOfIntegers →* 𝓞 K)).range ≤
@@ -207,8 +214,8 @@ section
 
 variable {O : NumberFieldOrder K}
 
-/-- An element of `K` lies in the fractional ideal of `O` attached to an ideal `I` of
-`O.toRingOfIntegers` exactly when it is an element of `I`. -/
+/-- An element of {lean}`K` lies in the fractional ideal of {lean}`O` attached to an ideal {lean}`I`
+of {lean}`O.toRingOfIntegers` exactly when it is an element of {lean}`I`. -/
 theorem mem_coeIdeal_map_toRingOfIntegersEquiv {I : Ideal O.toRingOfIntegers} {y : K} :
     y ∈ ((I.map O.toRingOfIntegersEquiv : Ideal O.toSubalgebra) :
         FractionalIdeal (nonZeroDivisors O.toSubalgebra) K) ↔
@@ -221,8 +228,8 @@ theorem mem_coeIdeal_map_toRingOfIntegersEquiv {I : Ideal O.toRingOfIntegers} {y
   · rintro ⟨x, hx, rfl⟩
     exact ⟨_, Ideal.mem_map_of_mem _ hx, by simp⟩
 
-/-- Over `ℤ`, the product of an ideal `I` of the order with `𝓞 K` is the extension of `I` to
-`𝓞 K`. -/
+/-- Over $`\mathbb{Z}`, the product of an ideal {lean}`I` of the order with {lean}`𝓞 K` is the
+extension of {lean}`I` to {lean}`𝓞 K`. -/
 theorem _root_.Ideal.restrictScalars_coeIdeal_map_toRingOfIntegersEquiv_mul_one
     (I : Ideal O.toRingOfIntegers) :
     (((I.map O.toRingOfIntegersEquiv : Ideal O.toSubalgebra) :
@@ -258,8 +265,8 @@ theorem _root_.Ideal.restrictScalars_coeIdeal_map_toRingOfIntegersEquiv_mul_one
 
 end
 
-/-- The image of the unit fractional ideal of an order `O` under a ring homomorphism `σ` is the
-image `σ(O)` of the order. -/
+/-- The image of the unit fractional ideal of an order {lean}`O` under a ring homomorphism {lean}`σ`
+is the image $`\sigma(O)` of the order. -/
 theorem image_one_fractionalIdeal_eq_map (O : NumberFieldOrder K) {A : Type*} [Ring A]
     (σ : K →+* A) :
     σ '' ((1 : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K) : Set K) =
@@ -281,7 +288,8 @@ def maximalNumberFieldOrder (K : Type u) [Field K] [NumberField K] : NumberField
   spans := top_unique <| (integralBasis K).span_eq.ge.trans <| Submodule.span_mono <|
     Set.range_subset_iff.mpr fun i ↦ integralBasis_apply K i ▸ (RingOfIntegers.basis K i).property
 
-/-- The maximal order has the integral closure of `ℤ` in `K` as its underlying subalgebra. -/
+/-- The maximal order has the integral closure of $`\mathbb{Z}` in {lean}`K` as its underlying
+subalgebra. -/
 @[simp]
 theorem maximalNumberFieldOrder_toSubalgebra
     (K : Type u) [Field K] [NumberField K] :

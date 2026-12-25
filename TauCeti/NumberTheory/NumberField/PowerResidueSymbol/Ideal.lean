@@ -9,60 +9,76 @@ public import TauCeti.NumberTheory.NumberField.PowerResidueSymbol.Basic
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
 import TauCeti.RingTheory.Ideal.Quotient.Coprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `n`-th power residue symbol at an ideal of a number field
+# The $`n`-th power residue symbol at an ideal of a number field
 
-Let `K` be a number field whose ring of integers contains a primitive `n`-th root of unity. For an
-ideal `𝔞 = P₁ ⋯ Pᵣ` of `𝓞 K`, factored into maximal ideals with repetition, the `n`-th power
-residue symbol at `𝔞` is the product of the symbols at the prime factors,
-`(α / 𝔞)_n = ∏ᵢ (α / Pᵢ)_n`. It is the analogue for `𝓞 K` of the Jacobi symbol, and is the form
-of the symbol in which the general power reciprocity laws relate `(α / β)_n` and `(β / α)_n`
-for elements `α, β`, read at the principal ideals they generate.
+Let $`K` be a number field whose ring of integers contains a primitive $`n`-th root of unity. For an
+ideal $`\mathfrak{a} = P_1 \cdots P_r` of $`\mathcal{O} K`, factored into maximal ideals with
+repetition, the $`n`-th power residue symbol at $`\mathfrak{a}` is the product of the symbols at the
+prime factors, $`(\alpha / \mathfrak{a})_n = \prod_i (\alpha / P_i)_n`. It is the analogue for
+$`\mathcal{O} K` of the Jacobi symbol, and is the form of the symbol in which the general power
+reciprocity laws relate $`(\alpha / \beta)_n` and $`(\beta / \alpha)_n` for elements
+$`\alpha, \beta`, read at the principal ideals they generate.
 
-We define it as a multiplicative character `Ideal.powerResidueSymbolIdeal 𝔞 n` of `𝓞 K ⧸ 𝔞` with
-values in `𝓞 K`. On a unit `α mod 𝔞` it is the product above, and it vanishes on nonunits. Since
-it is a function of the residue class, `(α / 𝔞)_n` depends only on `α` modulo `𝔞`, and
-multiplicativity `(α β / 𝔞)_n = (α / 𝔞)_n (β / 𝔞)_n` is `map_mul`. The prime factors whose norm is
-not prime to `n` contribute the trivial character, following the convention of
-`Ideal.powerResidueSymbol`; when `N 𝔞` is prime to `n` there are no such factors. The value at the
-zero ideal, which has no prime factors, is the trivial character.
+We define it as a multiplicative character `Ideal.powerResidueSymbolIdeal 𝔞 n` of
+$`\mathcal{O} K / \mathfrak{a}` with values in $`\mathcal{O} K`. On a unit
+$`\alpha \bmod \mathfrak{a}` it is the product above, and it vanishes on nonunits. Since it is a
+function of the residue class, $`(\alpha / \mathfrak{a})_n` depends only on $`\alpha` modulo
+$`\mathfrak{a}`, and multiplicativity
+$`(\alpha \beta / \mathfrak{a})_n = (\alpha / \mathfrak{a})_n (\beta / \mathfrak{a})_n` is
+{name}`map_mul`. The prime factors whose norm is not prime to $`n` contribute the trivial character,
+following the convention of {name}`Ideal.powerResidueSymbol`; when $`N \mathfrak{a}` is prime to
+$`n` there are no such factors. The value at the zero ideal, which has no prime factors, is the
+trivial character.
 
 ## Main definitions and results
 
-* `Ideal.powerResidueSymbolIdeal 𝔞 n`: the `n`-th power residue symbol at the ideal `𝔞`.
-* `Ideal.powerResidueSymbolIdeal_of_isMaximal`: at a maximal ideal it is the prime symbol
-  `Ideal.powerResidueSymbol`.
-* `Ideal.powerResidueSymbolIdeal_mul_right`: `(α / 𝔞 𝔟)_n = (α / 𝔞)_n (α / 𝔟)_n` for nonzero
-  `𝔞` and `𝔟`.
-* `Ideal.powerResidueSymbolIdeal_mul_right_intCast`: the same for a rational integer `m`, read in
-  each quotient.
-* `Ideal.powerResidueSymbolIdeal_prod_right`: multiplicativity in a finite product of nonzero
-  ideals.
-* `Ideal.powerResidueSymbolIdeal_pow_right`: `(α / 𝔞 ^ k)_n = ((α / 𝔞)_n) ^ k`.
-* `Ideal.powerResidueSymbolIdeal_prod_right`: `(α / ∏ᵢ 𝔞ᵢ)_n = ∏ᵢ (α / 𝔞ᵢ)_n` for nonzero ideals
-  `𝔞ᵢ`.
-* `Ideal.powerResidueSymbolIdeal_top`: `(α / 𝓞 K)_n = 1`.
-* `Ideal.powerResidueSymbolIdeal_bot`: the symbol at the zero ideal is the trivial character.
-* `Ideal.powerResidueSymbolIdeal_mk_eq_zero_iff`: `(α / 𝔞)_n = 0` exactly when `α` and `𝔞` are
-  not coprime.
-* `Ideal.powerResidueSymbolIdeal_pow_eq_one`: on units the symbol is an `n`-th root of unity.
-* `Ideal.powerResidueSymbolIdeal_eq_zero_or_pow_eq_one`: every value of the symbol is either `0` or
-  an `n`-th root of unity.
-* `Ideal.powerResidueSymbolIdeal_pow_div`: when `d ∣ n` and `N 𝔞` is prime to `n`, raising the
-  character to `n / d` gives the `d`-th power residue character.
-* `Ideal.powerResidueSymbolIdeal_neg`: `(-x / 𝔞)_n = (x / 𝔞)_n` for odd `n`.
-* `Ideal.powerResidueSymbolIdeal_span_singleton_neg`: `(b / -a)_n = (b / a)_n` at principal
-  ideals.
-* `Ideal.powerResidueSymbolIdeal_mk_of_pow_eq_one`: `(ζ / 𝔞)_n = ζ ^ ((N 𝔞 - 1) / n)` for an
-  `n`-th root of unity `ζ` of `𝓞 K`, when `N 𝔞` is prime to `n`.
-* `Ideal.map_powerResidueSymbolIdeal`: Galois equivariance, `σ ((α / 𝔞)_n) = (σ α / σ 𝔞)_n` for a
-  ring isomorphism `σ : 𝓞 K ≃+* 𝓞 L`.
+* `Ideal.powerResidueSymbolIdeal 𝔞 n`: the $`n`-th power residue symbol at the ideal
+  $`\mathfrak{a}`.
+* {forward}`Ideal.powerResidueSymbolIdeal_of_isMaximal`: at a maximal ideal it is the prime symbol
+  {name}`Ideal.powerResidueSymbol`.
+* {forward}`Ideal.powerResidueSymbolIdeal_mul_right`:
+  $`(\alpha / \mathfrak{a} \mathfrak{b})_n = (\alpha / \mathfrak{a})_n (\alpha / \mathfrak{b})_n`
+  for nonzero $`\mathfrak{a}` and $`\mathfrak{b}`.
+* {forward}`Ideal.powerResidueSymbolIdeal_mul_right_intCast`: the same for a rational integer $`m`,
+  read in each quotient.
+* {forward}`Ideal.powerResidueSymbolIdeal_prod_right`: multiplicativity in a finite product of
+  nonzero ideals.
+* {forward}`Ideal.powerResidueSymbolIdeal_pow_right`:
+  $`(\alpha / \mathfrak{a}^k)_n = ((\alpha / \mathfrak{a})_n)^k`.
+* {forward}`Ideal.powerResidueSymbolIdeal_prod_right`:
+  $`(\alpha / \prod_i \mathfrak{a}_i)_n = \prod_i (\alpha / \mathfrak{a}_i)_n` for nonzero ideals
+  $`\mathfrak{a}_i`.
+* {forward}`Ideal.powerResidueSymbolIdeal_top`: $`(\alpha / \mathcal{O} K)_n = 1`.
+* {forward}`Ideal.powerResidueSymbolIdeal_bot`: the symbol at the zero ideal is the trivial
+  character.
+* {forward}`Ideal.powerResidueSymbolIdeal_mk_eq_zero_iff`: $`(\alpha / \mathfrak{a})_n = 0` exactly
+  when $`\alpha` and $`\mathfrak{a}` are not coprime.
+* {forward}`Ideal.powerResidueSymbolIdeal_pow_eq_one`: on units the symbol is an $`n`-th root of
+  unity.
+* {forward}`Ideal.powerResidueSymbolIdeal_eq_zero_or_pow_eq_one`: every value of the symbol is
+  either $`0` or an $`n`-th root of unity.
+* {forward}`Ideal.powerResidueSymbolIdeal_pow_div`: when $`d \mid n` and $`N \mathfrak{a}` is prime
+  to $`n`, raising the character to $`n / d` gives the $`d`-th power residue character.
+* {forward}`Ideal.powerResidueSymbolIdeal_neg`: $`(-x / \mathfrak{a})_n = (x / \mathfrak{a})_n` for
+  odd $`n`.
+* {forward}`Ideal.powerResidueSymbolIdeal_span_singleton_neg`: $`(b / -a)_n = (b / a)_n` at
+  principal ideals.
+* {forward}`Ideal.powerResidueSymbolIdeal_mk_of_pow_eq_one`:
+  $`(\zeta / \mathfrak{a})_n = \zeta^{(N \mathfrak{a} - 1) / n}` for an $`n`-th root of unity
+  $`\zeta` of $`\mathcal{O} K`, when $`N \mathfrak{a}` is prime to $`n`.
+* {forward}`Ideal.map_powerResidueSymbolIdeal`: Galois equivariance,
+  $`\sigma ((\alpha / \mathfrak{a})_n) = (\sigma \alpha / \sigma \mathfrak{a})_n` for a ring
+  isomorphism $`\sigma : \mathcal{O} K \simeq_{+*} \mathcal{O} L`.
 
 ## References
 
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §4, Proposition 4.1.
-* P. Shastri, *Reciprocity laws: Artin–Hilbert*, §9.
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §4, Proposition 4.1.
+* P. Shastri, _Reciprocity laws: Artin–Hilbert_, §9.
 -/
 
 public section
@@ -76,9 +92,9 @@ variable {K : Type*} [Field K] [NumberField K] {𝔞 𝔟 : Ideal (𝓞 K)} {n :
 
 open scoped Classical in
 variable (𝔞 n) in
-/-- The `n`-th power residue symbol at `P`, read on the units of `𝓞 K ⧸ 𝔞` through the reduction
-`𝓞 K ⧸ 𝔞 → 𝓞 K ⧸ P`, when `P` is a maximal ideal containing `𝔞`; the trivial homomorphism
-otherwise. -/
+/-- The {lean}`n`-th power residue symbol at {lean}`P`, read on the units of {lean}`𝓞 K ⧸ 𝔞` through
+the reduction {lean}`𝓞 K ⧸ 𝔞 → 𝓞 K ⧸ P`, when {lean}`P` is a maximal ideal containing {lean}`𝔞`; the
+trivial homomorphism otherwise. -/
 private noncomputable def unitsSymbolAt (P : Ideal (𝓞 K)) : (𝓞 K ⧸ 𝔞)ˣ →* (𝓞 K)ˣ :=
   if h : P.IsMaximal ∧ 𝔞 ≤ P then
     letI := h.1
@@ -88,8 +104,8 @@ private noncomputable def unitsSymbolAt (P : Ideal (𝓞 K)) : (𝓞 K ⧸ 𝔞)
 
 open scoped Classical in
 variable (n) in
-/-- The `n`-th power residue symbol at `P` of an element of `𝓞 K`, when `P` is maximal; `1`
-otherwise. -/
+/-- The {lean}`n`-th power residue symbol at {lean}`P` of an element of {lean}`𝓞 K`, when {lean}`P`
+is maximal; $`1` otherwise. -/
 private noncomputable def symbolAt (P : Ideal (𝓞 K)) (α : 𝓞 K) : 𝓞 K :=
   if h : P.IsMaximal then
     letI := h
@@ -97,15 +113,16 @@ private noncomputable def symbolAt (P : Ideal (𝓞 K)) (α : 𝓞 K) : 𝓞 K :
   else 1
 
 variable (𝔞 n) in
-/-- **The `n`-th power residue symbol at an ideal** `𝔞` of `𝓞 K`, as a multiplicative character of
-`𝓞 K ⧸ 𝔞` with values in `𝓞 K`. If `𝔞 = P₁ ⋯ Pᵣ` is the factorisation of `𝔞` into maximal
-ideals, it sends the class of `α` coprime to `𝔞` to `∏ᵢ (α / Pᵢ)_n`, and it vanishes on the
-classes not coprime to `𝔞`. -/
+/-- *The {lean}`n`-th power residue symbol at an ideal* {lean}`𝔞` of {lean}`𝓞 K`, as a
+multiplicative character of {lean}`𝓞 K ⧸ 𝔞` with values in {lean}`𝓞 K`. If
+$`\mathfrak{a} = P_1 \cdots P_r` is the factorisation of {lean}`𝔞` into maximal ideals, it sends the
+class of $`\alpha` coprime to {lean}`𝔞` to $`\prod_i (\alpha / P_i)_n`, and it vanishes on the
+classes not coprime to {lean}`𝔞`. -/
 noncomputable def powerResidueSymbolIdeal : MulChar (𝓞 K ⧸ 𝔞) (𝓞 K) :=
   MulChar.ofUnitHom ((normalizedFactors 𝔞).map (unitsSymbolAt 𝔞 n)).prod
 
-/-- **The product formula.** On the class of `α` coprime to `𝔞`, the symbol at `𝔞` is the product
-of the symbols at the prime factors of `𝔞`. -/
+/-- *The product formula.* On the class of {lean}`α` coprime to {lean}`𝔞`, the symbol at {lean}`𝔞`
+is the product of the symbols at the prime factors of {lean}`𝔞`. -/
 private theorem powerResidueSymbolIdeal_mk_eq_prod {α : 𝓞 K} (hα : IsUnit (Quotient.mk 𝔞 α)) :
     powerResidueSymbolIdeal 𝔞 n (Quotient.mk 𝔞 α) =
       ((normalizedFactors 𝔞).map (symbolAt n · α)).prod := by
@@ -119,7 +136,8 @@ private theorem powerResidueSymbolIdeal_mk_eq_prod {α : 𝓞 K} (hα : IsUnit (
   have hle := le_of_dvd (dvd_of_mem_normalizedFactors hP)
   simp [unitsSymbolAt, symbolAt, hPm, hle, Quotient.factor_mk]
 
-/-- At a maximal ideal `P`, the symbol at the ideal `P` is the prime symbol at `P`. -/
+/-- At a maximal ideal {lean}`P`, the symbol at the ideal {lean}`P` is the prime symbol at
+{lean}`P`. -/
 @[simp]
 theorem powerResidueSymbolIdeal_of_isMaximal (P : Ideal (𝓞 K)) [P.IsMaximal] :
     powerResidueSymbolIdeal P n = powerResidueSymbol P n := by
@@ -130,7 +148,7 @@ theorem powerResidueSymbolIdeal_of_isMaximal (P : Ideal (𝓞 K)) [P.IsMaximal] 
     normalizedFactors_irreducible (prime_of_isPrime hP inferInstance).irreducible, normalize_eq,
     Multiset.map_singleton, Multiset.prod_singleton, symbolAt, dite_eq_left ‹_›]
 
-/-- The symbol at the unit ideal is identically `1`. -/
+/-- The symbol at the unit ideal is identically $`1`. -/
 @[simp]
 theorem powerResidueSymbolIdeal_top (x : 𝓞 K ⧸ (⊤ : Ideal (𝓞 K))) :
     powerResidueSymbolIdeal ⊤ n x = 1 := by
@@ -145,13 +163,15 @@ theorem powerResidueSymbolIdeal_bot : powerResidueSymbolIdeal (⊥ : Ideal (𝓞
   refine MulChar.ext fun u ↦ ?_
   simp [powerResidueSymbolIdeal, h]
 
-/-- The symbol at `𝔞` vanishes exactly at the classes of the elements not coprime to `𝔞`. -/
+/-- The symbol at {lean}`𝔞` vanishes exactly at the classes of the elements not coprime to
+{lean}`𝔞`. -/
 theorem powerResidueSymbolIdeal_mk_eq_zero_iff {α : 𝓞 K} :
     powerResidueSymbolIdeal 𝔞 n (Quotient.mk 𝔞 α) = 0 ↔ ¬IsCoprime (span {α}) 𝔞 := by
   rw [MulChar.apply_eq_zero_iff, Quotient.isUnit_mk_iff, isCoprime_iff_sup_eq]
 
-/-- **Multiplicativity in the ideal.** `(α / 𝔞 𝔟)_n = (α / 𝔞)_n (α / 𝔟)_n` for nonzero ideals
-`𝔞` and `𝔟`. -/
+/-- *Multiplicativity in the ideal.*
+$`(\alpha / \mathfrak{a} \mathfrak{b})_n = (\alpha / \mathfrak{a})_n (\alpha / \mathfrak{b})_n` for
+nonzero ideals {lean}`𝔞` and {lean}`𝔟`. -/
 theorem powerResidueSymbolIdeal_mul_right (h𝔞 : 𝔞 ≠ ⊥) (h𝔟 : 𝔟 ≠ ⊥) (α : 𝓞 K) :
     powerResidueSymbolIdeal (𝔞 * 𝔟) n (Quotient.mk (𝔞 * 𝔟) α) =
       powerResidueSymbolIdeal 𝔞 n (Quotient.mk 𝔞 α) *
@@ -168,15 +188,17 @@ theorem powerResidueSymbolIdeal_mul_right (h𝔞 : 𝔞 ≠ ⊥) (h𝔟 : 𝔟 �
     · rw [powerResidueSymbolIdeal_mk_eq_zero_iff.mpr h, zero_mul]
     · rw [powerResidueSymbolIdeal_mk_eq_zero_iff.mpr h, mul_zero]
 
-/-- **Multiplicativity in the ideal for a rational integer.** `(m / 𝔞 𝔟)_n = (m / 𝔞)_n (m / 𝔟)_n`
-for nonzero ideals `𝔞` and `𝔟`, with `m` cast directly into each quotient. -/
+/-- *Multiplicativity in the ideal for a rational integer.*
+$`(m / \mathfrak{a} \mathfrak{b})_n = (m / \mathfrak{a})_n (m / \mathfrak{b})_n` for nonzero ideals
+{lean}`𝔞` and {lean}`𝔟`, with {lean}`m` cast directly into each quotient. -/
 theorem powerResidueSymbolIdeal_mul_right_intCast (h𝔞 : 𝔞 ≠ ⊥) (h𝔟 : 𝔟 ≠ ⊥) (m : ℤ) :
     powerResidueSymbolIdeal (𝔞 * 𝔟) n (m : 𝓞 K ⧸ 𝔞 * 𝔟) =
       powerResidueSymbolIdeal 𝔞 n (m : 𝓞 K ⧸ 𝔞) * powerResidueSymbolIdeal 𝔟 n (m : 𝓞 K ⧸ 𝔟) := by
   simpa using powerResidueSymbolIdeal_mul_right (n := n) h𝔞 h𝔟 (m : 𝓞 K)
 
-/-- **Multiplicativity in a finite product of ideals.**
-`(α / ∏ i ∈ s, f i)_n = ∏ i ∈ s, (α / f i)_n` when none of the ideals `f i` (`i ∈ s`) is zero. -/
+/-- *Multiplicativity in a finite product of ideals.*
+$`(\alpha / \prod_{i \in s} f(i))_n = \prod_{i \in s} (\alpha / f(i))_n` when none of the ideals
+$`f(i)` ($`i \in s`) is zero. -/
 theorem powerResidueSymbolIdeal_prod_right {ι : Type*} (s : Finset ι) (f : ι → Ideal (𝓞 K))
     (hf : ∀ i ∈ s, f i ≠ ⊥) (α : 𝓞 K) :
     powerResidueSymbolIdeal (∏ i ∈ s, f i) n (Quotient.mk (∏ i ∈ s, f i) α) =
@@ -192,7 +214,7 @@ theorem powerResidueSymbolIdeal_prod_right {ι : Type*} (s : Finset ι) (f : ι 
     rw [Finset.prod_insert hi, Finset.prod_insert hi, powerResidueSymbolIdeal_mul_right hfi hfs,
       ih fun j hj ↦ hf j (Finset.mem_insert_of_mem hj)]
 
-/-- `(α / 𝔞 ^ k)_n = ((α / 𝔞)_n) ^ k`. -/
+/-- $`(\alpha / \mathfrak{a}^k)_n = ((\alpha / \mathfrak{a})_n)^k`. -/
 theorem powerResidueSymbolIdeal_pow_right (𝔞 : Ideal (𝓞 K)) (α : 𝓞 K) (k : ℕ) :
     powerResidueSymbolIdeal (𝔞 ^ k) n (Quotient.mk (𝔞 ^ k) α) =
       powerResidueSymbolIdeal 𝔞 n (Quotient.mk 𝔞 α) ^ k := by
@@ -208,7 +230,7 @@ theorem powerResidueSymbolIdeal_pow_right (𝔞 : Ideal (𝓞 K)) (α : 𝓞 K) 
       · rw [MulChar.map_nonunit _ hα, zero_pow k.succ_ne_zero]
     rw [pow_succ, powerResidueSymbolIdeal_mul_right (pow_ne_zero k h𝔞) h𝔞, ih, pow_succ]
 
-/-- On the units of `𝓞 K ⧸ 𝔞`, the symbol at `𝔞` is an `n`-th root of unity. -/
+/-- On the units of {lean}`𝓞 K ⧸ 𝔞`, the symbol at {lean}`𝔞` is an {lean}`n`-th root of unity. -/
 theorem powerResidueSymbolIdeal_pow_eq_one {x : 𝓞 K ⧸ 𝔞} (hx : IsUnit x) :
     powerResidueSymbolIdeal 𝔞 n x ^ n = 1 := by
   obtain ⟨α, rfl⟩ := Quotient.mk_surjective x
@@ -222,23 +244,23 @@ theorem powerResidueSymbolIdeal_pow_eq_one {x : 𝓞 K ⧸ 𝔞} (hx : IsUnit x)
   rw [symbolAt, dite_eq_left hPm]
   exact powerResidueSymbol_pow_eq_one hαP.ne_zero
 
-/-- Every value of the `n`-th power residue symbol at an ideal is either `0` or an `n`-th root of
-unity. -/
+/-- Every value of the {lean}`n`-th power residue symbol at an ideal is either $`0` or an
+{lean}`n`-th root of unity. -/
 theorem powerResidueSymbolIdeal_eq_zero_or_pow_eq_one (𝔞 : Ideal (𝓞 K)) (x : 𝓞 K ⧸ 𝔞) :
     powerResidueSymbolIdeal 𝔞 n x = 0 ∨ powerResidueSymbolIdeal 𝔞 n x ^ n = 1 := by
   by_cases hx : IsUnit x
   · exact Or.inr (powerResidueSymbolIdeal_pow_eq_one hx)
   · exact Or.inl (MulChar.map_nonunit _ hx)
 
-/-- The `n`-th power of the residue character is the trivial character, which still vanishes on
-nonunits. -/
+/-- The {lean}`n`-th power of the residue character is the trivial character, which still vanishes
+on nonunits. -/
 @[simp]
 theorem powerResidueSymbolIdeal_pow_self : powerResidueSymbolIdeal 𝔞 n ^ n = 1 := by
   refine MulChar.ext fun u ↦ ?_
   rw [MulChar.pow_apply_coe, MulChar.one_apply_coe, powerResidueSymbolIdeal_pow_eq_one u.isUnit]
 
-/-- At the modulus `𝔞 ^ k`, the `m`-th power of the `n`-th power residue character is trivial
-whenever `n ∣ k * m`. -/
+/-- At the modulus $`\mathfrak{a}^k`, the {lean}`m`-th power of the {lean}`n`-th power residue
+character is trivial whenever $`n \mid k \cdot m`. -/
 theorem powerResidueSymbolIdeal_pow_right_pow_eq_one {k m : ℕ} (h : n ∣ k * m) :
     powerResidueSymbolIdeal (𝔞 ^ k) n ^ m = 1 := by
   refine MulChar.ext fun u ↦ ?_
@@ -254,9 +276,9 @@ theorem powerResidueSymbolIdeal_pow_right_pow_eq_one {k m : ℕ} (h : n ∣ k * 
   obtain ⟨l, hl⟩ := h
   rw [hl, pow_mul, powerResidueSymbolIdeal_pow_eq_one hu', one_pow]
 
-/-- **Compatibility with divisors of `n` at composite moduli.** At an ideal of norm prime to `n`,
-the `n / d`-th power of the `n`-th power residue character is the `d`-th power residue character.
-No squarefreeness is required. -/
+/-- *Compatibility with divisors of {lean}`n` at composite moduli.* At an ideal of norm prime to
+{lean}`n`, the $`n / d`-th power of the {lean}`n`-th power residue character is the {lean}`d`-th
+power residue character. No squarefreeness is required. -/
 theorem powerResidueSymbolIdeal_pow_div (h𝔞 : (absNorm 𝔞).Coprime n) {d : ℕ} [NeZero d]
     [HasEnoughRootsOfUnity (𝓞 K) d] (hd : d ∣ n) :
     powerResidueSymbolIdeal 𝔞 n ^ (n / d) = powerResidueSymbolIdeal 𝔞 d := by
@@ -270,27 +292,28 @@ theorem powerResidueSymbolIdeal_pow_div (h𝔞 : (absNorm 𝔞).Coprime n) {d : 
   have hPn := h𝔞.coprime_dvd_left (map_dvd absNorm (dvd_of_mem_normalizedFactors hP))
   simp only [symbolAt, dite_eq_left hPm, powerResidueSymbol_pow_div hPn hd]
 
-/-- For odd `n`, `(-x / 𝔞)_n = (x / 𝔞)_n` at every ideal `𝔞`: the symbol is a character of odd
-order dividing `n`, so its value at `-1` is `1`. -/
+/-- For odd {lean}`n`, $`(-x / \mathfrak{a})_n = (x / \mathfrak{a})_n` at every ideal {lean}`𝔞`: the
+symbol is a character of odd order dividing {lean}`n`, so its value at $`-1` is $`1`. -/
 @[simp]
 theorem powerResidueSymbolIdeal_neg (hn : Odd n) (x : 𝓞 K ⧸ 𝔞) :
     powerResidueSymbolIdeal 𝔞 n (-x) = powerResidueSymbolIdeal 𝔞 n x := by
   rw [neg_eq_neg_one_mul, map_mul,
     MulChar.val_neg_one_eq_one_of_odd_order hn powerResidueSymbolIdeal_pow_self, one_mul]
 
-/-- The symbol at the principal ideal `a 𝓞 K` is unchanged when `a` changes sign:
-`(b / -a)_n = (b / a)_n`. It is stated for the whole application so that `simp` can strip the
-sign; `simp` cannot rewrite with `Ideal.span_singleton_neg` alone, since the quotient type
-depends on the ideal. -/
+/-- The symbol at the principal ideal $`a \mathcal{O} K` is unchanged when {lean}`a` changes sign:
+$`(b / -a)_n = (b / a)_n`. It is stated for the whole application so that {tactic}`simp` can strip
+the sign; {tactic}`simp` cannot rewrite with {name}`Ideal.span_singleton_neg` alone, since the
+quotient type depends on the ideal. -/
 @[simp]
 theorem powerResidueSymbolIdeal_span_singleton_neg (a b : 𝓞 K) :
     powerResidueSymbolIdeal (span {-a}) n (Quotient.mk _ b) =
       powerResidueSymbolIdeal (span {a}) n (Quotient.mk _ b) := by
   rw [span_singleton_neg]
 
-/-- **The power residue symbol of a root of unity at an ideal.** If `N 𝔞` is prime to `n` and `ζ`
-is an `n`-th root of unity of `𝓞 K`, then `(ζ / 𝔞)_n = ζ ^ ((N 𝔞 - 1) / n)`. At a prime this is
-`Ideal.powerResidueSymbol_mk_of_pow_eq_one`. -/
+/-- *The power residue symbol of a root of unity at an ideal.* If $`N \mathfrak{a}` is prime to
+{lean}`n` and {lean}`ζ` is an {lean}`n`-th root of unity of {lean}`𝓞 K`, then
+$`(\zeta / \mathfrak{a})_n = \zeta^{(N \mathfrak{a} - 1) / n}`. At a prime this is
+{name}`Ideal.powerResidueSymbol_mk_of_pow_eq_one`. -/
 theorem powerResidueSymbolIdeal_mk_of_pow_eq_one (h𝔞 : (absNorm 𝔞).Coprime n) {ζ : 𝓞 K}
     (hζ : ζ ^ n = 1) :
     powerResidueSymbolIdeal 𝔞 n (Quotient.mk 𝔞 ζ) = ζ ^ ((absNorm 𝔞 - 1) / n) := by
@@ -321,10 +344,11 @@ theorem powerResidueSymbolIdeal_mk_of_pow_eq_one (h𝔞 : (absNorm 𝔞).Coprime
     rw [hu, hv, hmul]
     simp [NeZero.pos n, pow_add, pow_mul, hζ]
 
-/-- **Galois equivariance of the power residue symbol at an ideal.** A ring isomorphism
-`σ : 𝓞 K ≃+* 𝓞 L` carries the symbol at `𝔞` to the symbol at `σ 𝔞`:
-`σ ((α / 𝔞)_n) = (σ α / σ 𝔞)_n`. Taking `L = K`, this applies to every ring automorphism of
-`𝓞 K`. No hypothesis on `𝔞` is needed; in particular `𝔞` may be zero or not prime to `n`. -/
+/-- *Galois equivariance of the power residue symbol at an ideal.* A ring isomorphism
+{lean}`σ : 𝓞 K ≃+* 𝓞 L` carries the symbol at {lean}`𝔞` to the symbol at $`\sigma \mathfrak{a}`:
+$`\sigma ((\alpha / \mathfrak{a})_n) = (\sigma \alpha / \sigma \mathfrak{a})_n`. Taking $`L = K`,
+this applies to every ring automorphism of {lean}`𝓞 K`. No hypothesis on {lean}`𝔞` is needed; in
+particular {lean}`𝔞` may be zero or not prime to {lean}`n`. -/
 theorem map_powerResidueSymbolIdeal {L : Type*} [Field L] [NumberField L]
     [HasEnoughRootsOfUnity (𝓞 L) n] (𝔞 : Ideal (𝓞 K)) (σ : 𝓞 K ≃+* 𝓞 L) (α : 𝓞 K) :
     σ (powerResidueSymbolIdeal 𝔞 n (Quotient.mk 𝔞 α)) =

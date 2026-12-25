@@ -11,29 +11,33 @@ public import TauCeti.NumberTheory.NumberField.Index.Basic
 import Mathlib.RingTheory.Adjoin.PowerBasis
 import TauCeti.NumberTheory.NumberField.Minpoly
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The power basis of an integral primitive element and its discriminant
 
-An integral primitive element `θ` of a number field `K` generates `K` over `ℚ`, so its powers
-`1, θ, …, θ ^ (n - 1)` form a `ℚ`-basis of `K`, where `n = [K : ℚ]`. This file packages that
-basis as a `PowerBasis ℚ K` and identifies its discriminant with the discriminant of the minimal
-polynomial of `θ` over `ℤ`, cast to `ℚ`.
+An integral primitive element $`\theta` of a number field $`K` generates $`K` over $`\mathbb{Q}`, so
+its powers $`1, \theta, \ldots, \theta^{n - 1}` form a $`\mathbb{Q}`-basis of $`K`, where
+$`n = [K : \mathbb{Q}]`. This file packages that basis as a {name}`PowerBasis` of $`K` over
+$`\mathbb{Q}` and identifies its discriminant with the discriminant of the minimal polynomial of
+$`\theta` over $`\mathbb{Z}`, cast to $`\mathbb{Q}`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.IntegralPrimitiveElement.powerBasis`: the power basis
-  `1, θ, …, θ ^ (n - 1)` of `K` over `ℚ`.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.powerBasis`: the power basis
+  $`1, \theta, \ldots, \theta^{n - 1}` of $`K` over $`\mathbb{Q}`.
 
 ## Main results
 
-* `TauCeti.NumberField.IntegralPrimitiveElement.discr_powerBasis_eq_minpoly_discr`: the
-  discriminant of the power basis of `θ` is the polynomial discriminant of `minpoly ℤ θ`, cast to
-  `ℚ`.
+* {forward}`TauCeti.NumberField.IntegralPrimitiveElement.discr_powerBasis_eq_minpoly_discr`: the
+  discriminant of the power basis of $`\theta` is the polynomial discriminant of
+  $`\operatorname{minpoly}(\mathbb{Z}, \theta)`, cast to $`\mathbb{Q}`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §2.
 -/
 
 public section
@@ -44,18 +48,18 @@ namespace TauCeti.NumberField.IntegralPrimitiveElement
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The power basis `1, θ, …, θ ^ (n - 1)` of `K` over `ℚ` attached to an integral primitive
-element `θ`, where `n = [K : ℚ]`. -/
+/-- The power basis $`1, \theta, \ldots, \theta^{n - 1}` of {lean}`K` over $`\mathbb{Q}` attached to
+an integral primitive element {lean}`θ`, where $`n = [K : \mathbb{Q}]`. -/
 noncomputable def powerBasis (θ : IntegralPrimitiveElement K) : PowerBasis ℚ K :=
   PowerBasis.ofAdjoinEqTop (IsIntegral.of_finite ℚ (θ.val : K)) θ.property
 
-/-- The generator of the power basis of `θ` is `θ`. -/
+/-- The generator of the power basis of {lean}`θ` is {lean}`θ`. -/
 @[simp]
 theorem powerBasis_gen (θ : IntegralPrimitiveElement K) : θ.powerBasis.gen = (θ.val : K) := by
   rw [powerBasis, PowerBasis.ofAdjoinEqTop_gen]
 
-/-- **The discriminant of the power basis of an integral primitive element** is the polynomial
-discriminant of its minimal polynomial over `ℤ`, cast to `ℚ`. -/
+/-- *The discriminant of the power basis of an integral primitive element* is the polynomial
+discriminant of its minimal polynomial over $`\mathbb{Z}`, cast to $`\mathbb{Q}`. -/
 theorem discr_powerBasis_eq_minpoly_discr (θ : IntegralPrimitiveElement K) :
     Algebra.discr ℚ θ.powerBasis.basis = algebraMap ℤ ℚ (minpoly ℤ θ.val).discr := by
   rw [Algebra.discr_powerBasis_eq_minpoly_discr, powerBasis_gen,
